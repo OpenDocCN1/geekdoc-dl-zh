@@ -1,0 +1,2 @@
++   [Python 自然语言处理：NumPy、scikit-learn、Keras 和 PyTorch 编程指南（认知技术）](README.md)
++   [Python 自然语言处理：NumPy、scikit-learn、Keras 和 PyTorch 编程指南（认知技术）](python-for-natural-language-processing-programming-with-nump.md)

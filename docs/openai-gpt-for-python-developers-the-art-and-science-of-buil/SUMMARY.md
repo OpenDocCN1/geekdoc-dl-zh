@@ -1,0 +1,2 @@
++   [Python 开发者的 OpenAI GPT 指南：使用 GPT-4、Whisper、Weaviate 等构建 AI 驱动应用的艺术与科学](README.md)
++   [Python 开发者的 OpenAI GPT 指南：使用 GPT-4、Whisper、Weaviate 等构建 AI 驱动应用的艺术与科学](openai-gpt-for-python-developers-the-art-and-science-of-buil.md)

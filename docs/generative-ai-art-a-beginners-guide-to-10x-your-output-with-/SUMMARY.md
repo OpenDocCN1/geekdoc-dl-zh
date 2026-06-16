@@ -1,0 +1,2 @@
++   [生成式 AI 艺术：通过杀手级文本提示将产出提升 10 倍的初学者指南（Midjourney、DALL-E 2、Craiyon）（AI、数据科学、Python 与统计学初学者指南）](README.md)
++   [生成式 AI 艺术：通过杀手级文本提示将产出提升 10 倍的初学者指南（Midjourney、DALL-E 2、Craiyon）（AI、数据科学、Python 与统计学初学者指南）](generative-ai-art-a-beginners-guide-to-10x-your-output-with-.md)

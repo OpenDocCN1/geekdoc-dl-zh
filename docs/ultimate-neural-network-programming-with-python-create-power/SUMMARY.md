@@ -1,0 +1,2 @@
++   [Python 神经网络编程终极指南：利用 Python、Keras 和 TensorFlow 掌握神经网络，构建强大现代 AI 系统](README.md)
++   [Python 神经网络编程终极指南：利用 Python、Keras 和 TensorFlow 掌握神经网络，构建强大现代 AI 系统](ultimate-neural-network-programming-with-python-create-power.md)

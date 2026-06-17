@@ -1,20 +1,7 @@
 
 
-# 使用Transformer和Python进行自然语言处理
+# Python Transformers 自然语言处理：实用 AI 解决方案
 
-![](img/aaa4af6444f4a292116354ee301b39ff_0_0.png)
-
-实用AI解决方案
-
-RAUL D. KNOTTS
-
-## 使用Transformer和Python进行自然语言处理：实用AI解决方案
-
-Raul D. Knotts
-
-### 版权所有 2025, Raul D. Knotts
-
-保留所有权利。未经版权所有者事先书面许可，不得以任何形式或任何方式（电子、机械、影印、录制或其他方式）复制、存储在检索系统中或传播本书的任何部分。
 
 ## 前言
 
@@ -63,44 +50,6 @@ Raul D. Knotts
 
 Transformer开启了AI驱动NLP的新时代，本书是你掌握它们的指南。无论你是想**提升职业生涯、构建创新的AI应用，还是仅仅满足对前沿NLP的好奇心**，我希望你觉得这本书既有价值又鼓舞人心。
 
-## 目录
-
-- [前言](Preface)
-- 第一部分：NLP和Transformer的基础
-  - [第1章：NLP和Transformer简介](Chapter 1: Introduction to NLP and Transformers)
-    - [1.1 什么是NLP？从基于规则的方法到深度学习的演变](1.1 What is NLP? Evolution from Rule-Based Methods to Deep Learning)
-    - [1.2 关键NLP应用](1.2 Key NLP Applications)
-    - [1.3 为什么Transformer革命性地改变了NLP](1.3 Why Transformers Revolutionized NLP)
-  - [第2章：Transformer如何工作](Chapter 2: How Transformers Work)
-    - [2.1 自注意力机制和位置编码](2.1 Self-Attention Mechanism and Positional Encoding)
-    - [2.2 比较RNN、LSTM和Transformer](2.2 Comparing RNNs, LSTMs, and Transformers)
-    - [2.3 流行Transformer架构概述](2.3 Overview of Popular Transformer Architectures)
-  - [第3章：设置你的开发环境](Chapter 3: Setting Up Your Development Environment)
-    - [3.1 安装Python、Jupyter Notebook和依赖项](3.1 Installing Python, Jupyter Notebook, and Dependencies)
-    - [3.2 Hugging Face Transformers、PyTorch和TensorFlow简介](3.2 Introduction to Hugging Face Transformers, PyTorch, and TensorFlow)
-    - [3.3 加载和使用预训练Transformer模型](3.3 Loading and Using Pre-Trained Transformer Models)
-- 第二部分：核心Transformer模型实战
-  - [第4章：使用BERT进行文本分类和命名实体识别](Chapter 4: Text Classification and Named Entity Recognition with BERT)
-    - [4.1 理解BERT的双向学习](4.1 Understanding BERT’s Bidirectional Learning)
-    - [4.2 实现文本分类和命名实体识别](4.2 Implementing Text Classification and Named Entity Recognition)
-    - [4.3 为特定领域任务微调BERT](4.3 Fine-Tuning BERT for Domain-Specific Tasks)
-  - [第5章：使用GPT和LLaMA生成文本](Chapter 5: Generative Text with GPT and LLaMA)
-    - [5.1 GPT和LLaMA如何生成类人文本](5.1 How GPT and LLaMA Generate Human-Like Text)
-    - [5.2 实现文本生成和聊天机器人应用](5.2 Implementing Text Generation and Chatbot Applications)
-    - [5.3 为自定义内容生成微调GPT](5.3 Fine-Tuning GPT for Custom Content Generation)
-  - [第6章：使用T5和BART进行摘要、翻译和问答](Chapter 6: Summarization, Translation, and Question Answering with T5 and BART)
-    - [6.1 使用T5进行文本到文本的NLP任务](6.1 Using T5 for Text-to-Text NLP Tasks)
-    - [6.2 使用BART实现文档摘要和翻译](6.2 Implementing BART for Document Summarization and Translation)
-  - [第7章：多模态NLP – 视觉、语音和语言模型](Chapter 7: Multimodal NLP – Vision, Speech, and Language Models)
-    - [7.1 DeepSeek-VL、GPT-4V和Whisper简介](7.1 Introduction to DeepSeek-VL, GPT-4V, and Whisper)
-    - [7.2 使用Transformer进行图像描述和语音转文本](7.2 Image Captioning and Speech-to-Text with Transformers)
-- 第三部分：使用Python进行动手NLP
-  - [第8章：为Transformer预处理文本](Chapter 8: Preprocessing Text for Transformers)
-    - [8.1 分词技术（WordPiece、字节对编码）](8.1 Tokenization Techniques (WordPiece, Byte-Pair Encoding))
-    - [8.2 处理停用词、词形还原和词干提取](8.2 Handling Stopwords, Lemmatization, and Stemming)
-    - [8.3 句子嵌入和特征提取](8.3 Sentence Embeddings and Feature Extraction)
-  - [第9章：在自定义数据集上微调Transformer模型](Chapter 9. Fine-Tuning Transformer Models on Custom Datasets)
-    - [9.1 为文本分类微调BERT](9.1 Fine-Tuning BERT for Text Classification)
 
 ### 第一章：NLP与Transformer简介
 

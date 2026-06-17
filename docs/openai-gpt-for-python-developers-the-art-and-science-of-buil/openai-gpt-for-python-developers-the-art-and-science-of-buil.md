@@ -1,38 +1,7 @@
 
 
-# 面向Python开发者的OpenAI GPT
+# Python 开发者的 OpenAI GPT 指南：使用 GPT-4、Whisper、Weaviate 等构建 AI 驱动应用的艺术与科学
 
-运用GPT-4、Whisper、Weaviate等技术构建AI驱动应用的艺术与科学
-
-适合所有水平的学习者
-
-Aymen EL Amri
-
-# 面向Python开发者的OpenAI GPT
-
-运用GPT-4、Whisper、Weaviate等技术构建AI驱动应用的艺术与科学
-
-Aymen El Amri @eon01
-
-本书可在 http://leanpub.com/openaigptforpythondevelopers 购买
-
-本版本发布于 2024-02-14
-
-这是一本Leanpub图书。Leanpub通过精益出版流程赋能作者和出版商。精益出版是指使用轻量级工具和多次迭代来发布进行中的电子书，以获取读者反馈，不断调整直到获得合适的书籍，并在完成后建立影响力。
-
-© 2023 - 2024 Aymen El Amri @eon01
-
-## 目录
-
-- 前言
-
-## 目录
-
-频率惩罚与存在惩罚
-
-## 目录
-
-- 没有上下文 = 随机性的混乱与困惑
 
 ## 前言
 

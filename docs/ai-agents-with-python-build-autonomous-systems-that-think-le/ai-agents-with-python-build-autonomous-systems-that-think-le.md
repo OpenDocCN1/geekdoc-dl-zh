@@ -1,49 +1,7 @@
 
 
-# 使用Python构建AI智能体
+# Python AI 智能体：构建能思考、学习和行动的自主系统
 
-无需编写一行代码，打造智能系统
-
-# 使用Python构建AI智能体
-
-构建能思考、学习和行动的自主系统
-
-Hayden Van Der Post
-
-Reactive Publishing
-
-![](img/58c803006e384d58f821e978c74057c5_1_0.png)
-
-# 目录
-
-- [书名页](Title Page)
-- 版权所有 © 2025 Reactive Publishing。保留所有权利。
-- [前言](Preface)
-- [第1章：AI智能体的定义与历史](Chapter 1: Definition and History of AI Agents)
-- [第2章：理解机器学习基础](Chapter 2: Understanding the Basics of Machine Learning)
-- [第3章：深入神经网络](Chapter 3: Deep Dive into Neural Networks)
-- [第4章：创建智能智能体](Chapter 4: Creating Intelligent Agents)
-- [第5章：自主智能体的强化学习](Chapter 5: Reinforcement Learning for Autonomous Agents)
-- [第6章：AI智能体中的自然语言处理](Chapter 6: Natural Language Processing in AI Agents)
-- [第7章：自主系统中的决策](Chapter 7: Decision-Making in Autonomous Systems)
-- [第8章：多智能体系统中的学习](Chapter 8: Learning in Multi-Agent Systems)
-- [第9章：AI智能体在机器人与自动化中的应用](Chapter 9: Robotics and Automation with AI Agents)
-- [第10章：AI智能体在游戏开发中的应用](Chapter 10: AI Agents for Game Development)
-- [第11章：AI系统中的安全与隐私](Chapter 11: Security and Privacy in AI Systems)
-- [第12章：分布式AI系统](Chapter 12: Distributed AI Systems)
-- [第13章：评估与基准测试AI智能体](Chapter 13: Evaluating and Benchmarking AI Agents)
-- [第14章：AI智能体开发的高级主题](Chapter 14: Advanced Topics in AI Agent Development)
-- [第15章：AI与自主系统的未来](Chapter 15: The Future of AI and Autonomous Systems)
-
-# 版权所有 © 2025
-REACTIVE PUBLISHING。
-保留所有权利。
-
-未经出版商事先书面许可，不得以任何形式或任何方式（电子、机械、影印、录音或其他方式）复制、存储在检索系统中或传播本书的任何部分，评论或文章中使用的简短引文除外。
-
-由 Reactive Publishing 出版
-
-本书提供的信息仅供教育和信息目的。作者和出版商对本书内容的错误、遗漏或相反解释不承担任何责任。
 
 # 前言
 
@@ -4715,7 +4673,7 @@ plt.show()
 群体智能的研究为根植于自然系统中观察到的效率和适应性的创新铺平了道路——这证明了观察自然如何指导我们设计能够相互学习并协作增强其能力的智能体。
 
 # 多智能体系统的学习算法
-```
+
 
 多智能体系统的学习算法在促进共享环境中智能体之间的合作、竞争与共存方面发挥着至关重要的作用。这些算法建立在适应性的基础之上，使智能体能够通过与环境及其他智能体的交互来优化自身行为。理解这些算法的工作原理，对于设计能够从经验中有效学习的智能体至关重要。
 

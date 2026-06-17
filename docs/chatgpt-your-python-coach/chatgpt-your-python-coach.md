@@ -1,36 +1,13 @@
 
 
-# ChatGPT：你的Python教练
+# ChatGPT：你的 Python 教练
 
-通过100个提示掌握核心要点
-
-Sergio Rojas-Galeano，博士
-
-哥伦比亚，波哥大
 
 ## 关于作者
 
 Sergio Rojas-Galeano是一位充满热情的计算机科学家，专注于人工智能、机器学习、进化计算、自然语言处理、软件工程和科学编辑的交叉领域。凭借在哥伦比亚和英国的学术与行业双重职业经验，他致力于维护伦理标准并推动计算机科学领域的发展。目前，他担任哥伦比亚弗朗西斯科·何塞·德·卡尔达斯地区大学的全职教授，教授编程和计算智能课程已超过二十年。他于2009年获得英国伦敦大学学院计算机科学博士学位，并于2022年和2023年分别在伦敦大学学院和西班牙马拉加大学担任访问学者。他是70多篇科学论文的作者或合著者，并曾出版《数据科学家的学习与优化模型》（LeanPub，2019）一书。
 
 邮箱：sargaleano@gmail.com
-
-## 许可证
-
-本文档的许可如下：
-
-![](img/20aac4b9b8b5943f6a88152c0acb20cc_3_0.png)
-
-使用本文档须遵守许可协议；任何其他用途均被严格禁止。本文档内容按“原样”提供，不附带任何明示或暗示的保证。作者对因使用本文档而产生的任何后果不承担任何责任或义务，包括但不限于错误、遗漏或不准确之处。读者需自行承担应用本书所述概念和技术的全部责任。
-
-© 2023 Sergio Rojas-Galeano
-
-## 版权页
-
-本文档使用$\LaTeX$和`kaobook`类进行排版。作者借助OpenAI的`ChatGPT`内容生成系统，基于自身理念、目的和风格创作了内容。封面设计由作者使用`Canva`图形设计平台提供的模板和素材制作。所有产品名称、标识、品牌、商标和注册商标均为其各自所有者的财产。本书中提及的所有公司、产品和服务名称，以及名人、书籍、角色、乐队、团队或电影名称，仅用于识别和教育目的。使用这些名称、商标和品牌并不意味着认可。
-
-*第一版*
-*2023年6月*
-*哥伦比亚，波哥大*
 
 > > 代码就像幽默。当你*不得不*解释它时，它就很糟糕。
 > 
@@ -64,96 +41,6 @@ https://github.com/Sargaleano/chatgpt-python-coach
 
 Sergio Rojas-Galeano
 哥伦比亚，波哥大，2023年6月23日
-
-## 目录
-
-前言
-
-目录
-
-引言
-
-- 这本书适合你吗？
-- 关于Python
-- 编程周期
-- 工具
-- 使用Colab
-- 使用PythonTutor
-- ChatGPT作为编程教练
-- 使用ChatGPT
-- ChatGPT提示模板
-
-1 了解你的基础
-
-- 1.1 Hello, World!
-- 1.2 字符串和字符串格式化
-- 1.3 动手实践！
-
-2 数据构建块
-
-- 2.1 数据类型
-- 2.2 基本输入/输出
-- 2.3 编程伙伴
-- 2.4 动手实践！
-
-3 操作室
-
-- 3.1 算术运算符
-- 3.2 比较运算符
-- 3.3 逻辑运算符
-- 3.4 位运算符
-- 3.5 赋值运算符
-- 3.6 身份运算符
-- 3.7 成员运算符
-- 3.8 指数运算符
-- 3.9 高级数学运算符
-- 3.10 动手实践！
-
-4 控制塔
-
-- 4.1 If/Else语句
-
-## 4.2 Match-case 语句
-
-Match-case 语句是一种控制流结构，允许你根据变量的值执行不同的代码块。这类似于其他编程语言中的 switch-case 语句，但具有更高的灵活性和更强的功能。
-
-match-case 语句的基本语法如下：
-
-```python
-match variable:
-    case value1:
-        # code to execute if variable == value1
-    case value2:
-        # code to execute if variable == value2
-    case _:
-        # code to execute if no other case matches
-```
-
-`match` 关键字后面跟着你要检查的变量。每个 `case` 语句指定一个与变量进行比较的值。如果变量与该值匹配，则执行该 case 下的代码块。下划线 `_` 是一个通配符，可以匹配任何值，类似于默认情况。
-
-下面是一个简单的例子：
-
-```python
-day = "Monday"
-
-match day:
-    case "Monday":
-        print("Start of the work week.")
-    case "Friday":
-        print("Almost the weekend!")
-    case "Saturday" | "Sunday":
-        print("It's the weekend!")
-    case _:
-        print("It's a regular weekday.")
-```
-
-在这个例子中，变量 `day` 会与每个 case 进行比较。由于 `day` 是 "Monday"，第一个 case 匹配并打印 "Start of the work week."。
-
-Match-case 语句也可以用于更复杂的模式，例如序列、映射和类实例。这使得它们成为处理 Python 程序中复杂数据结构和控制流逻辑的强大工具。
-
-## 图表列表
-
-- 1 程序开发周期
 
 ## 引言
 

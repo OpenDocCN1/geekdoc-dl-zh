@@ -1,12 +1,7 @@
 
 
-# 面向云、移动和边缘的大规模 Azure AI 服务
+# Azure AI 服务大规模应用：使用 Azure 认知服务和机器学习构建智能应用
 
-使用 Azure 认知服务和机器学习构建智能应用
-
-Simon Bisson, Mary Branscombe, Chris Hoder & Anand Raman
-
-# 面向云、移动和边缘的大规模 Azure AI 服务
 
 利用云计算和最新 AI 技术的力量。无论你是希望用 AI 驱动的功能来改进应用的资深开发者，还是想通过让 AI 承担部分工作来使业务流程更智能，本书都能满足你的需求。Simon Bisson、Mary Branscombe、Chris Hoder 和 Anand Raman 将向你展示如何通过实践方法，为云、移动、浏览器和边缘设备构建实用的智能应用。
 
@@ -30,14 +25,6 @@ Chris Hoder 是 Microsoft 认知服务团队的首席项目经理。他负责 Az
 
 Anand Raman 领导 Microsoft AI 服务平台的项目管理。此前，他曾担任 Microsoft Azure AI 和数据集团的幕僚长。
 
-机器学习
-
-Twitter: @oreillymedia
-linkedin.com/company/oreilly-media
-youtube.com/oreillymedia
-
-美国售价 $59.99 加拿大售价 $74.99
-ISBN: 978-1-098-10804-5
 
 # 对 *面向云、移动和边缘的大规模 Azure AI 服务* 的赞誉
 
@@ -58,153 +45,6 @@ ISBN: 978-1-098-10804-5
 
 > 对于那些希望从 Microsoft 云服务提供的 AI 民主化中受益的人来说，本书是关于“是什么、怎么做、为什么”以及“是否应该”的一站式指南。
 > —Eric Boyd, CVP, Azure AI Platform, Microsoft*
-
-# 面向云、移动和边缘的大规模 Azure AI 服务
-
-使用 Azure 认知服务和机器学习构建智能应用
-
-Simon Bisson, Mary Branscombe, Chris Hoder, and Anand Raman
-
-北京 • 波士顿 • 法纳姆 • 塞瓦斯托波尔 • 东京
-
-# 面向云、移动和边缘的大规模 Azure AI 服务
-
-作者：Simon Bisson, Mary Branscombe, Chris Hoder, and Anand Raman
-
-版权所有 © 2022 O’Reilly Media, Inc. 保留所有权利。
-
-印刷于美国。
-
-由 O’Reilly Media, Inc. 出版，地址：1005 Gravenstein Highway North, Sebastopol, CA 95472。
-
-O’Reilly 图书可用于教育、商业或销售推广用途。大多数图书也提供在线版本（http://oreilly.com）。更多信息，请联系我们的企业/机构销售部门：800-998-9938 或 corporate@oreilly.com。
-
-**策划编辑：** Rebecca Novack
-**开发编辑：** Gary O’Brien
-**制作编辑：** Beth Kelly
-**文字编辑：** nSight, Inc.
-**校对：** Piper Editorial Consulting, LLC
-
-**索引编制：** Ellen Troutman-Zaig
-**内页设计：** David Futato
-**封面设计：** Karen Montgomery
-**插图：** Kate Dullea
-
-2022年4月：第一版
-
-# 第一版修订历史
-
-2022-04-11：首次发布
-
-详情请参见 http://oreilly.com/catalog/errata.csp?isbn=9781098108045。
-
-O’Reilly 标志是 O’Reilly Media, Inc. 的注册商标。*面向云、移动和边缘的大规模 Azure AI 服务*、封面图片及相关商业外观是 O’Reilly Media, Inc. 的商标。
-
-本书所表达的观点为作者个人观点，不代表出版商观点。虽然出版商和作者已尽最大努力确保本书所含信息和说明的准确性，但出版商和作者对任何错误或遗漏不承担任何责任，包括但不限于因使用或依赖本书而造成的损害责任。使用本书所含信息和说明的风险由您自行承担。如果本书包含或描述的任何代码示例或其他技术受开源许可或他人知识产权约束，您有责任确保您的使用符合此类许可和/或权利。
-
-本书是 O’Reilly 与 Microsoft 合作的一部分。请参阅我们的[编辑独立性声明](http://www.oreilly.com/policy/editorial-independence.html)。
-
-978-1-098-10804-5
-
-[LSI]
-
-# 目录
-
-前言 ................................................................................................ ix
-
-# 第一部分. 理解面向 AI 的架构
-
-1. 面向 AI 的架构简介。........................................ 3
-    AI 能做什么 3
-    从里程碑到模型再到架构 4
-    准备好开始了吗？ 7
-
-# 第二部分. 帮助你构建面向 AI 架构的工具和服务
-
-2. 理解 AI 产品和服务。........................................ 11
-    面向所有类型用户的 AI 服务 11
-    Microsoft 的 AI 产品 14
-        Azure 中的托管 AI 服务和基础设施选项 15
-    具有可扩展 AI 的业务平台 17
-    面向大数据和关系型数据的 AI 17
-    使机器学习更具可移植性 18
-    认知服务 19
-    如何确定最适合你的工具 21
-
-3. 使用 Azure Machine Learning、ONNX 和 PyTorch 训练、调整和部署模型。. 27
-    理解 Azure Machine Learning 27
-    理解 Azure Machine Learning Studio 28
-    Azure Machine Learning 入门 29
-        设置机器学习环境 29
-
-## 4. 使用 Azure 认知服务构建智能应用程序
-
-- 使用预构建 AI 49
-- Azure 认知服务核心 54
-  - 语言 55
-  - Azure OpenAI 服务 61
-  - 语音 64
-  - 视觉 69
-  - 决策 74
-- 总结 77
-
-## 5. 使用 Azure 应用 AI 服务处理常见场景
-
-- Azure 应用 AI 服务 79
-  - Azure 视频分析器 81
-  - 认知搜索 83
-  - Azure 表单识别器 86
-  - Azure 机器人服务 91
-  - 沉浸式阅读器 93
-- 使用迁移学习在几分钟内训练视觉、语音和语言模型 94
-  - 创建自定义视觉模型 95
-  - 创建自定义语音模型 99
-- 总结 101
-
-## 6. 面向所有人的机器学习：低代码和无代码体验
-
-- Microsoft Power 平台
-- Power BI 和 AI
-  - Power BI 中的 AI 可视化
-  - 在 Power BI 中使用 AI 进行数据准备
-  - 在 Power BI 中使用自定义机器学习模型
-  - 在 Power BI 中构建自己的自定义模型
-- AI Builder
-  - 训练自定义表单处理模型
-  - 使用 AI Builder 模型
-  - 在 Power Automate 中使用认知服务和其他 AI 模型
-- Logic Apps 和 AI
-- 总结
-
-## 7. 负责任的 AI 开发与使用
-
-- 理解负责任的 AI
-  - 负责任的 AI 提升性能和成果
-  - 实验与迭代
-- 交付负责任 AI 的工具
-  - 透明度工具
-  - AI 公平性工具
-  - 可靠性与错误理解工具
-  - 人在回路监督
-- 总结
-- 进一步资源
-
-## 8. 机器学习项目的最佳实践
-
-- 良好地处理数据
-  - 共享数据
-  - 数据溯源与治理
-- 使机器学习项目成功
-  - 准备数据集
-  - 建立性能指标
-  - 透明度与信任
-  - 实验、更新并继续前进
-  - 协作，而非孤岛
-- 总结
-
-## 第三部分：现实世界中的面向 AI 的架构
-
-- 9. Microsoft 如何为数百万用户运行认知服务
 
 # 前言
 
@@ -4194,14 +4034,3 @@ Text Analytics, 55, 84
 大壁虎的保护状况是无危。O'Reilly封面上的许多动物都是濒危物种；它们对世界都很重要。
 
 封面插图由Karen Montgomery绘制，基于Adobe Stock中的一幅古董线刻版画。封面字体是Gilroy Semibold和Guardian Sans。正文字体是Adobe Minion Pro；标题字体是Adobe Myriad Condensed；代码字体是Dalton Maag的Ubuntu Mono。
-
-### O'REILLY®
-
-### 向专家学习。
-成为专家。
-
-书籍 | 在线直播课程
-即时答案 | 虚拟活动
-视频 | 互动学习
-
-在oreilly.com开始。

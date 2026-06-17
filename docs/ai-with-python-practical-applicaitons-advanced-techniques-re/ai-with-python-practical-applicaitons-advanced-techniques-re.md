@@ -1,35 +1,8 @@
 
 
-# 基于Python的人工智能
+# Python AI：实用应用与高级技术：响应式发布
 
-实践应用与高级技术
 
-海登·范德波斯特
-
-反应出版社
-
-## 目录
-
-- [书名页](Title Page)
-- [第1章：Python在人工智能中的应用入门](Chapter 1: Introduction to Python for AI)
-- [第2章：理解数据及其重要性](Chapter 2: Understanding Data and Its Importance)
-- [第3章：机器学习入门](Chapter 3: Introduction to Machine Learning)
-- [第4章：监督学习：分类技术](Chapter 4: Supervised Learning: Classification Techniques)
-- [第5章：监督学习：回归技术](Chapter 5: Supervised Learning: Regression Techniques)
-- [第6章：无监督学习：聚类技术](Chapter 6: Unsupervised Learning: Clustering Techniques)
-- [第7章：神经网络与深度学习基础](Chapter 7: Neural Networks and Deep Learning Basics)
-- [第8章：自然语言处理（NLP）基础](Chapter 8: Natural Language Processing (NLP) Fundamentals)
-- [第9章：强化学习导论](Chapter 9: Reinforcement Learning Introduction)
-- [第10章：人工智能伦理与最佳实践](Chapter 10: AI Ethics and Best Practices)
-- [第11章：部署人工智能模型](Chapter 11: Deploying AI Models)
-- [附录A：教程](Appendix A: Tutorials)
-- [附录B：术语表](Appendix B: Glossary of Terms)
-
-## 版权所有 © 2025 反应出版社。保留所有权利。
-
-未经出版商事先书面许可，不得以任何形式或任何方式（电子、机械、影印、录音或其他方式）复制、存储在检索系统中或传播本书的任何部分，评论或文章中使用的简短引文除外。
-
-由反应出版社出版。本书提供的信息仅供教育和信息参考之用。作者和出版商对本书内容的错误、遗漏或相反解释不承担任何责任。
 
 ## 第1章：Python在人工智能中的应用入门
 

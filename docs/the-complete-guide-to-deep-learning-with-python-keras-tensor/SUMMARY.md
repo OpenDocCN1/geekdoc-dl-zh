@@ -1,0 +1,2 @@
++   [Python 深度学习完全指南：使用 Keras、Tensorflow 和 Pytorch 构建与部署复杂神经网络，实现图像识别、自然语言处理等](README.md)
++   [Python 深度学习完全指南：使用 Keras、Tensorflow 和 Pytorch 构建与部署复杂神经网络，实现图像识别、自然语言处理等](the-complete-guide-to-deep-learning-with-python-keras-tensor.md)

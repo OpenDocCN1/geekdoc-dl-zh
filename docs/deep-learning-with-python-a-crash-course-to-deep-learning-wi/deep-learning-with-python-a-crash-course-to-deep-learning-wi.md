@@ -1,71 +1,7 @@
 
 
-# 使用Python进行深度学习
+# Python 深度学习：Python 编程语言图解深度学习速成课程
 
-一本通过Python编程语言插图讲解的深度学习速成课程
-
-Robert Kissinger
-
-# 版权信息
-
-**版权所有©2021 Robert Kissinger**
-
-保留所有权利。未经版权所有者事先书面许可，不得以任何方式复制或使用本书的任何部分，书评中简短引用的使用除外。
-
-虽然本书中的建议和信息在出版时被认为是真实和准确的，但作者、编辑和出版商均不对可能存在的任何错误或遗漏承担任何法律责任。出版商对本文所含材料不作任何明示或暗示的保证。
-
-印刷于无酸纸上。
-
-印刷于美国
-© 2021 Robert Kissinger
-
-# 目录
-
-- [版权信息](Copyright)
-- 第一章
-  - [人工智能、机器学习和深度学习：它们之间的关系](ARTIFICIAL%20INTELLIGENCE,%20MACHINE%20LEARNING%20AND%20DEEP%20LEARNING:%20HOW%20THEY%20ALL%20RELATE)
-  - [人工智能与机器学习的历史](The%20History%20of%20AI%20and%20Machine%20Learning)
-  - [人工智能与机器学习](Artificial%20Intelligence%20and%20Machine%20Learning)
-  - [人工智能的现状如何？](Where%20are%20we%20now%20with%20Artificial%20Intelligence?)
-  - [从数据中学习表征](Learning%20representation%20from%20data)
-  - [深度学习迄今的成就](What%20Deep%20Learning%20has%20done%20so%20far)
-  - [人工智能的前景](The%20promise%20of%20AI)
-  - [机器学习：深度学习的前奏](Machine%20Learning:%20Just%20before%20Deep%20learning)
-  - [概率建模](Probabilistic%20Modeling)
-  - [早期神经网络](Early%20Neural%20networks)
-  - [核方法](Kernel%20Methods)
-  - [为什么是深度学习？](Why%20Deep%20learning?)
-  - [硬件](Hardware)
-  - [数据](Data)
-  - [算法](Algorithm)
-  - [让深度学习变得简单](Making%20Deep%20Learning%20easy)
-- 第二章
-  - [理解神经网络](UNDERSTANDING%20THE%20NEURAL%20NETWORK)
-  - [关于Keras](About%20Keras)
-  - [Keras与TensorFlow 2.0](Keras%20&%20TensorFlow%202.0)
-  - [与Keras的初次接触](Making%20your%20first%20contact%20with%20Keras)
-  - [Keras的安装与兼容性](Installation%20&%20compatibility%20of%20Keras)
-  - 成为Keras专家
-    - 函数式API
-    - 训练、评估与推理
-    - 自定义损失函数
-    - 处理不符合标准签名的损失和指标
-    - 自动划分验证集
-    - 从tf.data数据集进行训练与评估
-    - 使用验证数据集
-    - 支持的其他输入格式
-    - 将keras.utils.Sequence对象部署为输入
-    - 使用类别权重和样本权重
-      - 类别权重
-      - 样本权重
-    - 向多输入、多输出模型传递数据
-- 第三章
-  - TensorFlow：单层感知机
-    - 单层感知机
-    - 设计算法进行线性回归的步骤
-    - 多层感知机
-    - TensorFlow的应用
-- 关于作者
 
 # 第一章
 ## 人工智能、机器学习和深度学习：它们之间的关系

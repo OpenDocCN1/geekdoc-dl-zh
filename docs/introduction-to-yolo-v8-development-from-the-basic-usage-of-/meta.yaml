@@ -1,0 +1,5037 @@
+groups:
+- md: "## Introduction to YOLO v8 Development\n\nFrom the basic usage of YOLO v8 to\
+    \ implementing applications\n\nUnderstanding by Doing! Acquire Practical Skills!\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_0_0.png)\n\nBy Joe\n\n## Introduction\n\
+    \nThank you for picking up this book.\n\nIn it, we will learn by actually using\
+    \ YOLOv8. Starting with the basics, we will gradually progress to building real-time\
+    \ object detection applications using YOLOv8.\n\nBy experiencing and understanding\
+    \ YOLOv8 in depth, I hope it will inspire you to create your own unique applications.\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_1_0.png)\n\nApply YOLOv8 to free materials\n\
+    \n## Table of Contents\n\nIntroduction\n\n### Chapter 1: Overview\n\n- 1.1 Preface\n\
+    - 1.2 What is YOLO?\n- 1.3 YOLOv8 License\n- 1.4 Key Points of This Book\n\n###\
+    \ Chapter 2: Preparing for Implementation\n\n- 2.1 Environment\n- 2.2 Workflow\
+    \ of Implementation\n\n### Chapter 3: Implementation Steps\n\n- Chapter 3-1: Setting\
+    \ Up Python Virtual Environment\n- Chapter 3-2: How to Run YOLOv8\n- Chapter 3-3:\
+    \ Modes of YOLOv8\n- Chapter 3-4: YOLOv8 Models\n- Chapter 3-5: Predictions with\
+    \ YOLOv8\n- Chapter 3-6: Implementing Applications with YOLOv8\n\n### Chapter\
+    \ 4: In Conclusion\n\n## Chapter 1: Overview\n\n### 1.1 Preface\n\nIn this book,\
+    \ you will learn the basic usage of YOLOv8 and implement simple Python applications\
+    \ utilizing the results detected by YOLOv8 in real-time.\n\nWhile there is an\
+    \ abundance of guides explaining YOLOv8, there are few that delve into how to\
+    \ use the detection results with YOLOv8. However, when employing YOLOv8 in business\
+    \ scenarios, it is considered crucial not only to perform object detection but\
+    \ also to understand how to integrate these detections into custom applications.\n\
+    \nAfter learning the basic commands and usage of YOLOv8, this book will guide\
+    \ you through detecting objects in real-time video captured by a webcam and implementing\
+    \ a Python application that utilizes these detection results.\n\n### 1.2 What\
+    \ is YOLO?\n\nYOLO (You Only Look Once) is a deep learning-based algorithm designed\
+    \ for detecting objects within images. The objective of object detection tasks\
+    \ is to identify objects in images and pinpoint their locations. YOLO accomplishes\
+    \ this task by examining the image only once, enabling it to perform both rapidly\
+    \ and efficiently. This makes it highly suitable for real-time applications and\
+    \ video processing.\n\n![](img/527da0a1d869095819c703160cfdec4a_6_0.png)\n\n###\
+    \ Features of YOLO\n\n- Balance of Speed and Accuracy\n  YOLO operates at incredibly\
+    \ high speeds, making it capable of object detection in real-time. Continuous\
+    \ improvements are made to achieve high accuracy without compromising speed.\n\
+    - Integrated Framework\n  Traditional object detection systems detected objects\
+    \ through multiple steps, identifying candidate regions for objects and then applying\
+    \ classifiers to each region. YOLO simplifies and speeds up this process by performing\
+    \ it within a single network.\n- Generalization Ability\n  YOLO is robust against\
+    \ background errors and has the ability to generalize, meaning it can detect objects\
+    \ regardless of how they appear in the image. This is thanks to its integrated\
+    \ approach that simultaneously performs object detection and classification.\n\
+    \n### How YOLO Works\n\nYOLO divides the image into a grid and detects objects\
+    \ when a grid cell contains the center of an object. Each cell predicts the object\
+    \ class and the bounding box (a rectangle indicating the object's location and\
+    \ size). This process is carried out in one go using a single convolutional neural\
+    \ network (CNN), predicting class probabilities, bounding box coordinates, and\
+    \ objectness scores (the probability that a bounding box contains an object) for\
+    \ each image.\n\n### Features of YOLO v8\n\nThe \"v8\" version, released in January\
+    \ 2023 and referenced at the time of writing this book (February 2024), is the\
+    \ latest model, offering enhanced speed and accuracy compared to its predecessors.\
+    \ Besides object detection, it can also be used for segmentation and image classification.\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_8_0.png)\n\nSources: [YOLOv8 - GitHub](https://github.com/ultralytics/ultralytics)\n\
+    \n### 1.3 YOLOv8 License\n\nThe license for YOLOv8 is the \"GNU Affero General\
+    \ Public License v3.0.\" It allows for free commercial use, provided that certain\
+    \ conditions, such as disclosing the license, copyright, and sources, are met.\
+    \ Its availability as open source is also one of the reasons for its popularity.\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_9_0.png)\n\nSources: [YOLOv8 License](https://github.com/ultralytics/ultralytics/blob/main/LICENSE)\n\
+    \n### 1.4 Key Points of This Book\n\n#### What You Can Learn from This Book\n\n\
+    - The basic usage of YOLOv8\n- How to perform real-time object detection with\
+    \ YOLOv8\n- How to utilize real-time detection results\n- and more\n\n#### Practical\
+    \ Applications (Examples)\n\n- Detecting specific objects to act as the eyes of\
+    \ a robot arm\n- Using the detection of specific objects as a key for cryptographic\
+    \ keys\n- Employing the detection of specific objects to trigger mechanisms in\
+    \ puzzle-solving\n- and more\n\n## Chapter 2: Preparing for Implementation\n\n\
+    ### 2.1 Environment\n\nIn this book, we will use the following development environment\
+    \ and tools:\n\n#### Development Environment\n\nOS: Windows or Mac\nEditor: Any\
+    \ text editor of your choice (such as Sakura Editor, Visual Studio Code, CotEditor,\
+    \ etc.)\nOther: Webcam (either built-in to the PC or an external camera)\n\n####\
+    \ Tools\n\n- Python (version 3.7 or higher)\n- ultralytics\n\n#### Setting Up\
+    \ the Environment\n\nIf Python (version 3.7 or higher) is not already installed,\
+    \ you will need to install it.\n(If you have already installed it, you can skip\
+    \ this step.)\n(Other requirements will be explained in the implementation steps.)\n\
+    \n- Python\n  Download and install the module from the \"Downloads\" section on\
+    \ the [official Python website](https://www.python.org/downloads/).\n\n### 2.2\
+    \ Workflow of Implementation\n\nIn this book, we will learn through implementation\
+    \ in the following sequence:\n\n1. Setting up Python virtual environment\n2. How\
+    \ to run YOLOv8\n3. Modes of YOLOv8\n4. YOLOv8 models\n5. Predictions with YOLOv8\n\
+    6. Implementing applications using YOLOv8\n\n\"1\" prepares you for the implementation.\n\
+    \nFrom \"2\" to \"5,\" you will learn the basic usage of YOLO by executing YOLO\
+    \ commands.\n\nIn \"6,\" you will implement an application using YOLO.\n\n*For\
+    \ implementation, we recommend \"transcription coding,\" which involves manually\
+    \ typing the code rather than copy-pasting it. Moving your hands and actively\
+    \ typing helps deepen your understanding, so if you have the time, please proceed\
+    \ with transcription coding.\n\n## Chapter 3: Implementation Steps\n\n### Chapter\
+    \ 3-1: Setting Up Python Virtual Environment\n\nWe will set up a Python virtual\
+    \ environment.\n\nThis time, we will use the \"venv\" command, which comes standard\
+    \ with Python 3.5 and later. If you prefer another environment, such as \"Anaconda,\"\
+    \ please adapt the instructions accordingly.\n\n#### For Windows:\n\n(1) Create\
+    \ an empty folder in any location for development purposes.\n(The author created\
+    \ a folder named \"yolo_study\" on the desktop.)\n(This will be referred to as\
+    \ the \"project folder.\")\n\n(2) Open Command Prompt.\n\n(3) Move to the project\
+    \ folder created in step (1) with the following command.\n(The brackets [ ] are\
+    \ for explanation purposes and are not needed when executing the command.)\n\n\
+    ```\ncd [Directory of the project folder created in (1)]\n```\n\n(4) Create a\
+    \ virtual environment named \"env\" with the following command.\n\n```\npython\
+    \ -m venv env\n```\n\nAn \"env\" folder will be created.\n\n(5) Activate the virtual\
+    \ environment with the following command.\n\n```\n.\\env\\Scripts\\activate\n\
+    ```\n\n(6) Install the packages used in this book with the following command.\n\
+    \n```\npip install ultralytics\n```\n\n\"Ultralytics\" is a Python library that\
+    \ includes YOLO.\n\nOnce the installation is complete, the \"yolo\" command will\
+    \ become available.\n\nTry running the \"yolo\" command to see if it works.\n\n\
+    ```\nyolo\n```\n\nIf you see a command description like the following, it was\
+    \ successful.\n\n```\nArguments received: ['yolo']. Ultralytics 'yolo' commands\
+    \ use the following syntax:\n\nyolo TASK MODE ARGS\n\nWhere   TASK (optional)\
+    \ is one of ('detect', 'segment', 'classify', 'pose')\n        MODE (required)\
+    \ is one of ('train', 'val', 'predict', 'export', 'track', 'benchmark')\n    \
+    \    ARGS (optional) are any number of custom 'arg=value' pairs like 'imgsz=320'\n\
+    ```"
+  mdcn: "## YOLO v8 开发入门\n\n从 YOLO v8 的基础用法到实现应用\n\n边做边学！掌握实用技能！\n\n![](img/527da0a1d869095819c703160cfdec4a_0_0.png)\n\
+    \n作者：Joe\n\n## 引言\n\n感谢你选择这本书。\n\n在本书中，我们将通过实际使用 YOLOv8 来学习。从基础开始，我们将逐步深入，学习如何使用\
+    \ YOLOv8 构建实时目标检测应用。\n\n通过深入体验和理解 YOLOv8，我希望能激发你创造出自己独特的应用。\n\n![](img/527da0a1d869095819c703160cfdec4a_1_0.png)\n\
+    \n将 YOLOv8 应用于免费素材\n\n## 目录\n\n引言\n\n### 第 1 章：概述\n\n- 1.1 前言\n- 1.2 什么是 YOLO？\n\
+    - 1.3 YOLOv8 许可证\n- 1.4 本书要点\n\n### 第 2 章：实现准备\n\n- 2.1 环境\n- 2.2 实现工作流程\n\n###\
+    \ 第 3 章：实现步骤\n\n- 第 3-1 章：设置 Python 虚拟环境\n- 第 3-2 章：如何运行 YOLOv8\n- 第 3-3 章：YOLOv8\
+    \ 的模式\n- 第 3-4 章：YOLOv8 模型\n- 第 3-5 章：使用 YOLOv8 进行预测\n- 第 3-6 章：使用 YOLOv8 实现应用\n\
+    \n### 第 4 章：总结\n\n## 第 1 章：概述\n\n### 1.1 前言\n\n在本书中，你将学习 YOLOv8 的基础用法，并实现一个简单的\
+    \ Python 应用，该应用利用 YOLOv8 实时检测的结果。\n\n虽然市面上有大量讲解 YOLOv8 的指南，但深入探讨如何使用 YOLOv8 检测结果的却寥寥无几。然而，在商业场景中应用\
+    \ YOLOv8 时，不仅执行目标检测至关重要，理解如何将这些检测结果集成到自定义应用中也被认为是关键所在。\n\n在学习了 YOLOv8 的基本命令和用法后，本书将指导你如何检测网络摄像头捕获的实时视频中的目标，并实现一个利用这些检测结果的\
+    \ Python 应用。\n\n### 1.2 什么是 YOLO？\n\nYOLO（You Only Look Once）是一种基于深度学习的算法，专为检测图像中的目标而设计。目标检测任务的目标是识别图像中的目标并确定其位置。YOLO\
+    \ 通过仅检查一次图像来完成此任务，使其能够快速高效地执行。这使其非常适合实时应用和视频处理。\n\n![](img/527da0a1d869095819c703160cfdec4a_6_0.png)\n\
+    \n### YOLO 的特点\n\n- 速度与精度的平衡\n  YOLO 以极高的速度运行，使其能够实时进行目标检测。持续改进以在不牺牲速度的情况下实现高精度。\n\
+    - 集成框架\n  传统的目标检测系统通过多个步骤检测目标，先识别目标的候选区域，然后对每个区域应用分类器。YOLO 通过在单个网络中执行此过程，简化并加速了这一流程。\n\
+    - 泛化能力\n  YOLO 对背景错误具有鲁棒性，并且具有泛化能力，这意味着无论目标在图像中如何呈现，它都能进行检测。这得益于其同时执行目标检测和分类的集成方法。\n\
+    \n### YOLO 的工作原理\n\nYOLO 将图像划分为网格，当网格单元包含目标的中心时，便检测该目标。每个单元预测目标类别和边界框（一个表示目标位置和大小的矩形）。此过程使用单个卷积神经网络（CNN）一次性完成，为每张图像预测类别概率、边界框坐标和目标性分数（边界框包含目标的概率）。\n\
+    \n### YOLO v8 的特点\n\n“v8”版本于 2023 年 1 月发布，在撰写本书时（2024 年 2 月）是最新模型，与前代相比提供了增强的速度和精度。除了目标检测，它还可用于分割和图像分类。\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_8_0.png)\n\n来源：[YOLOv8 - GitHub](https://github.com/ultralytics/ultralytics)\n\
+    \n### 1.3 YOLOv8 许可证\n\nYOLOv8 的许可证是“GNU Affero 通用公共许可证 v3.0”。它允许免费商业使用，前提是满足某些条件，例如公开许可证、版权和来源。其作为开源软件的可用性也是其受欢迎的原因之一。\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_9_0.png)\n\n来源：[YOLOv8 许可证](https://github.com/ultralytics/ultralytics/blob/main/LICENSE)\n\
+    \n### 1.4 本书要点\n\n#### 从本书中你能学到什么\n\n- YOLOv8 的基础用法\n- 如何使用 YOLOv8 进行实时目标检测\n\
+    - 如何利用实时检测结果\n- 等等\n\n#### 实际应用（示例）\n\n- 检测特定物体以充当机械臂的“眼睛”\n- 使用特定物体的检测作为加密密钥\n\
+    - 利用特定物体的检测来触发解谜机制\n- 等等\n\n## 第 2 章：实现准备\n\n### 2.1 环境\n\n在本书中，我们将使用以下开发环境和工具：\n\
+    \n#### 开发环境\n\n操作系统：Windows 或 Mac\n编辑器：任何你选择的文本编辑器（如 Sakura Editor、Visual Studio\
+    \ Code、CotEditor 等）\n其他：网络摄像头（PC 内置或外接摄像头均可）\n\n#### 工具\n\n- Python（版本 3.7 或更高）\n\
+    - ultralytics\n\n#### 环境设置\n\n如果尚未安装 Python（版本 3.7 或更高），你需要进行安装。\n（如果已安装，可以跳过此步骤。）\n\
+    （其他要求将在实现步骤中说明。）\n\n- Python\n  从 [Python 官方网站](https://www.python.org/downloads/)\
+    \ 的“Downloads”部分下载并安装该模块。\n\n### 2.2 实现工作流程\n\n在本书中，我们将按照以下顺序通过实现来学习：\n\n1. 设置\
+    \ Python 虚拟环境\n2. 如何运行 YOLOv8\n3. YOLOv8 的模式\n4. YOLOv8 模型\n5. 使用 YOLOv8 进行预测\n\
+    6. 使用 YOLOv8 实现应用\n\n“1”为你进行实现做好准备。\n\n从“2”到“5”，你将通过执行 YOLO 命令来学习 YOLO 的基础用法。\n\
+    \n在“6”中，你将使用 YOLO 实现一个应用。\n\n*关于实现，我们推荐“抄写编码”，即手动输入代码而不是复制粘贴。动手并积极输入有助于加深理解，因此如果有时间，请进行抄写编码。\n\
+    \n## 第 3 章：实现步骤\n\n### 第 3-1 章：设置 Python 虚拟环境\n\n我们将设置一个 Python 虚拟环境。\n\n这次，我们将使用\
+    \ Python 3.5 及更高版本自带的“venv”命令。如果你更喜欢其他环境，如“Anaconda”，请相应调整说明。\n\n#### 对于 Windows\
+    \ 用户：\n\n(1) 在任意位置创建一个用于开发的空文件夹。\n（作者在桌面上创建了一个名为“yolo_study”的文件夹。）\n（这将被称为“项目文件夹”。）\n\
+    \n(2) 打开命令提示符。\n\n(3) 使用以下命令移动到步骤 (1) 中创建的项目文件夹。\n（方括号 [ ] 仅用于说明，执行命令时不需要。）\n\n\
+    ```\ncd [在 (1) 中创建的项目文件夹的目录]\n```\n\n(4) 使用以下命令创建一个名为“env”的虚拟环境。\n\n```\npython\
+    \ -m venv env\n```\n\n将创建一个“env”文件夹。\n\n(5) 使用以下命令激活虚拟环境。\n\n```\n.\\env\\Scripts\\\
+    activate\n```\n\n(6) 使用以下命令安装本书中使用的包。\n\n```\npip install ultralytics\n```\n\n\
+    “Ultralytics”是一个包含 YOLO 的 Python 库。\n\n安装完成后，“yolo”命令将可用。\n\n尝试运行“yolo”命令，看看是否有效。\n\
+    \n```\nyolo\n```\n\n如果你看到类似以下的命令描述，则表示成功。\n\n```\nArguments received: ['yolo'].\
+    \ Ultralytics 'yolo' commands use the following syntax:\n\nyolo TASK MODE ARGS\n\
+    \nWhere   TASK (optional) is one of ('detect', 'segment', 'classify', 'pose')\n\
+    \        MODE (required) is one of ('train', 'val', 'predict', 'export', 'track',\
+    \ 'benchmark')\n        ARGS (optional) are any number of custom 'arg=value' pairs\
+    \ like 'imgsz=320'\n```"
+  merge: -1
+  raw:
+  - '[PAGE 0]
+
+
+    Using Python
+
+
+    Building to Understand
+
+
+    # Introduction to YOLO v8 Development
+
+
+    From the basic usage of YOLO v8 to implementing applications
+
+
+    Understanding by Doing! Acquire Practical Skills!
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_0_0.png)
+
+
+    By Joe'
+  - '[PAGE 1]
+
+
+    # # Introduction
+
+
+    Thank you for picking up this book.
+
+
+    In it, we will learn by actually using YOLOv8. Starting with the basics, we will
+    gradually progress to building real-time object detection applications using YOLOv8.
+
+
+    By experiencing and understanding YOLOv8 in depth, I hope it will inspire you
+    to create your own unique applications.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_1_0.png)
+
+
+    Apply YOLOv8 to free materials'
+  - '[PAGE 2]
+
+
+    # # Table of Contents
+
+
+    Introduction
+
+
+    Chapter 1: Overview
+
+
+    +   1.1 Preface
+
+    1.2 What is YOLO?
+
+    1.3 YOLOv8 License
+
+    1.4 Key Points of This Book
+
+
+    Chapter 2: Preparing for Implementation
+
+
+    +   2.1 Environment
+
+    2.2 Workflow of Implementation
+
+
+    Chapter 3: Implementation Steps
+
+
+    +   Chapter 3-1: Setting Up Python Virtual Environment
+
+    Chapter 3-2: How to Run YOLOv8
+
+    Chapter 3-3: Modes of YOLOv8
+
+    Chapter 3-4: YOLOv8 Models
+
+    Chapter 3-5: Predictions with YOLOv8'
+  - '[PAGE 3]
+
+
+    # Chapter 3-6: Implementing Applications with YOLOv8
+
+
+    # Chapter 4: In Conclusion'
+  - '[PAGE 4]
+
+
+    # # Chapter 1: Overview'
+  - '[PAGE 5]
+
+
+    # 1.1 Preface
+
+
+    In this book, you will learn the basic usage of YOLOv8 and implement simple Python
+    applications utilizing the results detected by YOLOv8 in real-time.
+
+
+    While there is an abundance of guides explaining YOLOv8, there are few that delve
+    into how to use the detection results with YOLOv8. However, when employing YOLOv8
+    in business scenarios, it is considered crucial not only to perform object detection
+    but also to understand how to integrate these detections into custom applications.
+
+
+    After learning the basic commands and usage of YOLOv8, this book will guide you
+    through detecting objects in real-time video captured by a webcam and implementing
+    a Python application that utilizes these detection results.'
+  - '[PAGE 6]
+
+
+    # 1.2 What is YOLO?
+
+
+    YOLO (You Only Look Once) is a deep learning-based algorithm designed for detecting
+    objects within images. The objective of object detection tasks is to identify
+    objects in images and pinpoint their locations. YOLO accomplishes this task by
+    examining the image only once, enabling it to perform both rapidly and efficiently.
+    This makes it highly suitable for real-time applications and video processing.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_6_0.png)'
+  - "[PAGE 7]\n\n# Features of YOLO\n\n+   - Balance of Speed and Accuracy\n  YOLO\
+    \ operates at incredibly high speeds, making it capable of object detection in\
+    \ real-time. Continuous improvements are made to achieve high accuracy without\
+    \ compromising speed.\n- Integrated Framework\n  Traditional object detection\
+    \ systems detected objects through multiple steps, identifying candidate regions\
+    \ for objects and then applying classifiers to each region. YOLO simplifies and\
+    \ speeds up this process by performing it within a single network.\n- Generalization\
+    \ Ability\n  YOLO is robust against background errors and has the ability to generalize,\
+    \ meaning it can detect objects regardless of how they appear in the image. This\
+    \ is thanks to its integrated approach that simultaneously performs object detection\
+    \ and classification."
+  - '[PAGE 8]
+
+
+    # How YOLO Works
+
+
+    YOLO divides the image into a grid and detects objects when a grid cell contains
+    the center of an object. Each cell predicts the object class and the bounding
+    box (a rectangle indicating the object''s location and size). This process is
+    carried out in one go using a single convolutional neural network (CNN), predicting
+    class probabilities, bounding box coordinates, and objectness scores (the probability
+    that a bounding box contains an object) for each image.
+
+
+    # Features of YOLO v8
+
+
+    The "v8" version, released in January 2023 and referenced at the time of writing
+    this book (February 2024), is the latest model, offering enhanced speed and accuracy
+    compared to its predecessors. Besides object detection, it can also be used for
+    segmentation and image classification.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_8_0.png)
+
+
+    Sources：[YOLOv8 - GitHub](https://github.com/ultralytics/ultralytics)'
+  - '[PAGE 9]
+
+
+    # 1.3 YOLOv8 License
+
+
+    The license for YOLOv8 is the "GNU Affero General Public License v3.0." It allows
+    for free commercial use, provided that certain conditions, such as disclosing
+    the license, copyright, and sources, are met. Its availability as open source
+    is also one of the reasons for its popularity.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_9_0.png)
+
+
+    Sources: [YOLOv8 License](https://github.com/ultralytics/ultralytics/blob/main/LICENSE)'
+  - '[PAGE 10]
+
+
+    # 1.4 Key Points of This Book
+
+
+    # What You Can Learn from This Book
+
+
+    +   - The basic usage of YOLOv8
+
+    - How to perform real-time object detection with YOLOv8
+
+    - How to utilize real-time detection results
+
+    and more
+
+
+    # Practical Applications (Examples)
+
+
+    +   - Detecting specific objects to act as the eyes of a robot arm
+
+    - Using the detection of specific objects as a key for cryptographic keys
+
+    - Employing the detection of specific objects to trigger mechanisms in puzzle-solving
+
+    and more'
+  - '[PAGE 11]
+
+
+    # # Chapter 2:
+
+    ## Preparing for Implementation'
+  - '[PAGE 12]
+
+
+    # 2.1 Environment
+
+
+    In this book, we will use the following development environment and tools:
+
+
+    # Development Environment
+
+
+    OS: Windows or Mac
+
+    Editor: Any text editor of your choice (such as Sakura Editor, Visual Studio Code,
+    CotEditor, etc.)
+
+    Other: Webcam (either built-in to the PC or an external camera)
+
+
+    # Tools
+
+
+    +   - Python (version 3.7 or higher)
+
+    - ultralytics
+
+
+    # Setting Up the Environment
+
+
+    If Python (version 3.7 or higher) is not already installed, you will need to install
+    it.
+
+    (If you have already installed it, you can skip this step.)
+
+    (Other requirements will be explained in the implementation steps.)
+
+
+    +   - Python
+
+    Download and install the module from the "Downloads" section on the [official
+    Python website](https://www.python.org/downloads/).'
+  - '[PAGE 13]
+
+
+    # 2.2 Workflow of Implementation
+
+
+    In this book, we will learn through implementation in the following sequence:
+
+
+    +   1. Setting up Python virtual environment
+
+    2. How to run YOLOv8
+
+    3. Modes of YOLOv8
+
+    4. YOLOv8 models
+
+    5. Predictions with YOLOv8
+
+    6. Implementing applications using YOLOv8
+
+
+    "1" prepares you for the implementation.
+
+
+    From "2" to "5," you will learn the basic usage of YOLO by executing YOLO commands.
+
+
+    In "6," you will implement an application using YOLO.
+
+
+    *For implementation, we recommend "transcription coding," which involves manually
+    typing the code rather than copy-pasting it. Moving your hands and actively typing
+    helps deepen your understanding, so if you have the time, please proceed with
+    transcription coding.'
+  - '[PAGE 14]
+
+
+    # Chapter 3:
+
+    Implementation Steps'
+  - '[PAGE 15]
+
+
+    # Chapter 3-1:
+
+    Setting Up
+
+    Python Virtual Environment'
+  - '[PAGE 16]
+
+
+    We will set up a Python virtual environment.
+
+
+    This time, we will use the "venv" command, which comes standard with Python 3.5
+    and later. If you prefer another environment, such as "Anaconda," please adapt
+    the instructions accordingly.
+
+
+    # For Windows:
+
+
+    +   (1) Create an empty folder in any location for development purposes.
+
+    (The author created a folder named "yolo_study" on the desktop.)
+
+    (This will be referred to as the "project folder." )
+
+
+    +   (2) Open Command Prompt.
+
+
+    +   (3) Move to the project folder created in step (1) with the following command.
+
+    (The brackets [ ] are for explanation purposes and are not needed when executing
+    the command.)
+
+
+    ```
+
+    cd [Directory of the project folder created in (1)]
+
+    ```
+
+
+    +   (4) Create a virtual environment named "env" with the following command.
+
+
+    ```
+
+    python -m venv env
+
+    ```
+
+
+    An "env" folder will be created.
+
+
+    +   (5) Activate the virtual environment with the following command.'
+  - "[PAGE 17]\n\n```\n.\\env\\Scripts\\activate\n```\n\n(6) Install the packages\
+    \ used in this book with the following command.\n\n```\npip install ultralytics\n\
+    ```\n\n\"Ultralytics\" is a Python library that includes YOLO.\n\nOnce the installation\
+    \ is complete, the \"yolo\" command will become available.\n\nTry running the\
+    \ \"yolo\" command to see if it works.\n\n```\nyolo\n```\n\nIf you see a command\
+    \ description like the following, it was successful.\n\n```\nArguments received:\
+    \ ['yolo']. Ultralytics 'yolo' commands use the following syntax:\n\nyolo TASK\
+    \ MODE ARGS\n\nWhere   TASK (optional) is one of ('detect', 'segment', 'classify',\
+    \ 'pose')\n        MODE (required) is one of ('train', 'val', 'predict', 'export',\
+    \ 'track', 'benchmark')\n        ARGS (optional) are any number of custom 'arg=value'\
+    \ pairs like 'imgsz=320'\n```"
+- md: "## Chapter 3-1: Setting Up the Environment\n\n> 320' that override defaults.\n\
+    See all ARGS at https://docs.ultralytics.com/usage/cfg or with 'yolo cfg'\n~ Abbreviated\
+    \ ~\n\nIf an error occurs, it may not have been installed correctly. Check the\
+    \ error message and reinstall if there are installation problems.\n\n*Keep the\
+    \ Command Prompt open as we will continue to use it. If it is closed, reactivate\
+    \ the virtual environment with the command in step (5).\n\n### For Mac:\n\n(1)\
+    \ Create an empty folder in any location for development purposes.\n(The author\
+    \ created a folder named \"yolo_study\" on the desktop.)\n(This will be referred\
+    \ to as the \"project folder.\")\n\n(2) Open Terminal.\n\n(3) Move to the project\
+    \ folder created in step (1) with the following command.\n(The brackets [ ] are\
+    \ for explanation purposes and are not needed when executing the command.)\n\n\
+    ```\ncd [Directory of the project folder created in (1)]\n```\n\n(4) Create a\
+    \ virtual environment named \"env\" with the following command.\n\n```\npython\
+    \ -m venv env\n```\n\nAn \"env\" folder will be created.\n\n(5) Activate the virtual\
+    \ environment with the following command.\n\n```\nsource env/bin/activate\n```\n\
+    \n(6) Install the packages used in this book with the following command.\n\n```\n\
+    pip install ultralytics\n```\n\n\"Ultralytics\" is a Python library that includes\
+    \ YOLO.\n\nOnce the installation is complete, the \"yolo\" command will become\
+    \ available.\n\nTry running the \"yolo\" command to see if it works.\n\n```\n\
+    yolo\n```\n\nIf you see a command description like the following, it was successful.\n\
+    \n```\nArguments received: ['yolo']. Ultralytics 'yolo' commands use the following\
+    \ syntax:\n\nyolo TASK MODE ARGS\n\nWhere   TASK (optional) is one of ('detect',\
+    \ 'segment', 'classify', 'pose')\n        MODE (required) is one of ('train',\
+    \ 'val', 'predict', 'export', 'track', 'benchmark')\n        ARGS (optional) are\
+    \ any number of custom 'arg=value' pairs like 'imgsz=320' that override defaults.\n\
+    \        See all ARGS at https://docs.ultralytics.com/usage/cfg or with 'yolo\
+    \ cfg'\n~ Abbreviated ~\n```\n\nIf an error occurs, it may not have been installed\
+    \ correctly. Check the error message and reinstall if there are installation problems.\n\
+    \n*Keep the Terminal open as we will continue to use it. If it is closed, reactivate\
+    \ the virtual environment with the command in step (5).\n\n### (Supplement) What\
+    \ is the \"pip\" command?\n\n\"pip\" is the package management system for Python,\
+    \ used to install, uninstall, and manage packages from the Python Package Index\
+    \ (PyPI). pip is included by default with Python versions 3.4 and later. Using\
+    \ pip, developers can easily find and install Python libraries and tools created\
+    \ by people around the world, simplifying the management of project dependencies.\n\
+    \n### Basic Commands\n\n```\npip install <package>\n```\n\nInstalls the specified\
+    \ package. Dependencies are also automatically resolved and installed.\n\n```\n\
+    pip uninstall <package>\n```\n\nUninstalls the specified package.\n\n```\npip\
+    \ list\n```\n\nDisplays a list of installed packages.\n\n```\npip show <package>\n\
+    ```\n\nDisplays information about the specified package.\n\n```\npip install --upgrade\
+    \ pip\n```\n\nUpgrades pip itself to the latest version.\n\nThis concludes the\
+    \ chapter.\n\nNext, we will move on to explaining YOLO.\n\n## Chapter 3-2: How\
+    \ to Run YOLOv8\n\nFrom this chapter to Chapter 3-5, we will learn about the basic\
+    \ usage of YOLOv8 and what it is capable of.\n\nThis explanation is based on the\
+    \ following official documentation:\n\n(Reference)\n[ultralytics - GitHub](https://github.com/ultralytics/ultralytics)\n\
+    [YOLOv8 Docs](https://docs.ultralytics.com/)\n\nIn this chapter, we will learn\
+    \ about how to execute YOLOv8.\n\nThere are two ways to run YOLOv8: via the command\
+    \ line interface (CLI) and using Python. The CLI method involves directly using\
+    \ the \"yolo\" command, while the Python method involves executing YOLO through\
+    \ a Python program.\n\nLet's try to perform a simple object detection in both\
+    \ formats.\n\nFirst, for the CLI format, enter and execute the following in the\
+    \ command prompt (terminal) at the project folder (the \"project folder\" is the\
+    \ folder created in Chapter 3-1 (1)):\n\n```\nyolo predict model=yolov8n.pt source='https://ultralytics.com/images/bus.jpg'\n\
+    ```\n\n*We will explain each argument in Chapter 3-5.\n\nThe first time might\
+    \ take a while due to model download etc. Once execution is complete, the original\
+    \ file \"bus.jpg\" will be saved directly under the project folder, and the prediction\
+    \ result will be saved in \"runs/detect/predict/bus.jpg\" as follows.\n\n![](img/527da0a1d869095819c703160cfdec4a_26_0.png)\n\
+    \nNext, let's try it in Python format as well.\n\nCreate a file named \"yolo_test.py\"\
+    \ directly under the project folder.\n\n+   - yolo_test.py\n\n```\nfrom ultralytics\
+    \ import YOLO\n\n# Loading the Model\nmodel = YOLO(\"yolov8n.pt\")\n\n# Executing\
+    \ the Prediction\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n```\n\nExecute \"yolo_test.py\" from the Command Prompt (Terminal).\n\
+    \n```\npython yolo_test.py\n```\n\nThe prediction results similar to those obtained\
+    \ via CLI will be saved in \"runs/detect/predict2/bus.jpg\" (the \"2\" in \"predict2\"\
+    \ increases with each run).\n\n![](img/527da0a1d869095819c703160cfdec4a_28_0.png)\n\
+    \nThus, there are two modes of execution: via the command line (CLI) and through\
+    \ Python.\n\nThe CLI mode allows for convenient execution, while the Python mode\
+    \ can be integrated into Python programs for more complex uses.\n\nBoth CLI and\
+    \ Python modes can use similar arguments, so there is no difference in the functionalities\
+    \ of YOLOv8 that can be utilized with either approach.\n\nHowever, when operating\
+    \ programs that use YOLOv8's execution results, the Python mode, which allows\
+    \ for directly receiving the results with \"results =\", is considered more desirable.\
+    \ (In CLI mode, the results are output to standard output, which provides less\
+    \ information compared to the Python mode.)\n\nAssuming integration into applications,\
+    \ this book will focus on explanations specific to the Python mode from here onwards.\n\
+    \n## Chapter 3-3: Modes of YOLOv8\n\nIn this chapter, we will learn about the\
+    \ modes of YOLOv8.\n\nThere are six modes available for execution with YOLOv8.\n\
+    \n| No. | Mode | Description |\n|---|---|---|\n| 1 | Train | Train the YOLOv8\
+    \ model with an original dataset |\n| 2 | Val | Validate the YOLOv8 model after\
+    \ training |\n| 3 | Predict | Use the YOLOv8 model to make predictions on images\
+    \ and videos |\n| 4 | Export | Convert the YOLOv8 model into a different format\
+    \ |\n| 5 | Track | Use the YOLOv8 model to track objects in real-time |\n| 6 |\
+    \ Benchmark | Measure the speed and accuracy of the YOLOv8 model |\n\nBelow, we\
+    \ provide specific explanations and sample code for each mode.\n\nNote that the\
+    \ sample codes in this chapter are for reference only, and it would be best if\
+    \ only those with spare time attempt to run them.\n\n### 1 . Train Mode\n\nThis\
+    \ mode is for training YOLOv8 with custom data.\n\nIf you have specific objects\
+    \ you want to detect for your business or research, you can prepare your training\
+    \ data and use this mode to train YOLOv8.\n\nFor example, to train with the COCO\
+    \ dataset, you would use a Python program like the following. (Note: The following\
+    \ commands may take a considerable amount of time depending on your machine's\
+    \ specifications.)\n\n```\nfrom ultralytics import YOLO\n\n# Load the model\n\
+    model = YOLO('yolov8n.pt')\n\n# Train the model\nmodel.train(data='coco128.yaml',\
+    \ epochs=100, imgsz=640)\n```\n\n### 2 . Val Mode\n\nThis mode is for validating\
+    \ the YOLOv8 model after training.\n\nFor example, to validate the \"yolov8n.pt\"\
+    \ model, you would use a Python program like the following. (Note: This command\
+    \ may also take a considerable amount of time depending on your machine's specifications.)\n\
+    \n```\nfrom ultralytics import YOLO\n\n# Load the model\nmodel = YOLO('yolov8n.pt')\n\
+    \n# Evaluate the model\nmetrics = model.val()\n```\n\n### 3 . Predict Mode\n\n\
+    This is essentially YOLO's main feature, where you input images or videos and\
+    \ use the YOLOv8 model to perform object detection. The details will be explained\
+    \ in \"Step 3-5\".\n\nAs a sample program, which was also introduced in \"Step\
+    \ 3-2\", it would look like this:\n\n```\nfrom ultralytics import YOLO\n\n# Load\
+    \ the model\nmodel = YOLO(\"yolov8n.pt\")\n\n# Execute the prediction\nresults\
+    \ = model.predict(source=\"https://ultralytics.com/images/bus.jpg\", save=True)\n\
+    ```\n\nBy the way, the \".predict\" in \"model.predict\" can be omitted. However,\
+    \ for clarity, this book will not"
+  mdcn: "## 第3-1章：环境设置\n\n> 320' 覆盖默认值。\n所有参数请参阅 https://docs.ultralytics.com/usage/cfg\
+    \ 或使用 'yolo cfg'\n~ 已省略 ~\n\n如果出现错误，可能是安装不正确。请检查错误信息，如有安装问题请重新安装。\n\n*请保持命令提示符打开，因为我们将继续使用它。如果已关闭，请使用步骤(5)中的命令重新激活虚拟环境。\n\
+    \n### 对于 Mac：\n\n(1) 在任意位置创建一个空文件夹用于开发。\n（作者在桌面上创建了一个名为 \"yolo_study\" 的文件夹。）\n\
+    （这将被称为 \"项目文件夹\"。）\n\n(2) 打开终端。\n\n(3) 使用以下命令移动到步骤(1)中创建的项目文件夹。\n（方括号 [ ] 仅用于说明，执行命令时不需要。）\n\
+    \n```\ncd [在(1)中创建的项目文件夹的目录]\n```\n\n(4) 使用以下命令创建一个名为 \"env\" 的虚拟环境。\n\n```\n\
+    python -m venv env\n```\n\n将创建一个 \"env\" 文件夹。\n\n(5) 使用以下命令激活虚拟环境。\n\n```\nsource\
+    \ env/bin/activate\n```\n\n(6) 使用以下命令安装本书中使用的包。\n\n```\npip install ultralytics\n\
+    ```\n\n\"Ultralytics\" 是一个包含 YOLO 的 Python 库。\n\n安装完成后，\"yolo\" 命令将变得可用。\n\n尝试运行\
+    \ \"yolo\" 命令以查看是否正常工作。\n\n```\nyolo\n```\n\n如果看到如下所示的命令描述，则表示成功。\n\n```\n接收到的参数:\
+    \ ['yolo']。Ultralytics 'yolo' 命令使用以下语法：\n\nyolo TASK MODE ARGS\n\n其中   TASK（可选）是\
+    \ ('detect', 'segment', 'classify', 'pose') 之一\n        MODE（必需）是 ('train', 'val',\
+    \ 'predict', 'export', 'track', 'benchmark') 之一\n        ARGS（可选）是任意数量的自定义 'arg=value'\
+    \ 对，如 'imgsz=320'，用于覆盖默认值。\n        所有参数请参阅 https://docs.ultralytics.com/usage/cfg\
+    \ 或使用 'yolo cfg'\n~ 已省略 ~\n```\n\n如果出现错误，可能是安装不正确。请检查错误信息，如有安装问题请重新安装。\n\n*请保持终端打开，因为我们将继续使用它。如果已关闭，请使用步骤(5)中的命令重新激活虚拟环境。\n\
+    \n### （补充）什么是 \"pip\" 命令？\n\n\"pip\" 是 Python 的包管理系统，用于从 Python 包索引 (PyPI) 安装、卸载和管理包。pip\
+    \ 默认包含在 Python 3.4 及更高版本中。使用 pip，开发者可以轻松找到并安装世界各地人们创建的 Python 库和工具，从而简化项目依赖的管理。\n\
+    \n### 基本命令\n\n```\npip install <package>\n```\n\n安装指定的包。依赖项也会自动解析并安装。\n\n```\n\
+    pip uninstall <package>\n```\n\n卸载指定的包。\n\n```\npip list\n```\n\n显示已安装包的列表。\n\n\
+    ```\npip show <package>\n```\n\n显示指定包的信息。\n\n```\npip install --upgrade pip\n\
+    ```\n\n将 pip 本身升级到最新版本。\n\n本章到此结束。\n\n接下来，我们将开始讲解 YOLO。\n\n## 第3-2章：如何运行 YOLOv8\n\
+    \n从本章到第3-5章，我们将学习 YOLOv8 的基本用法及其功能。\n\n本讲解基于以下官方文档：\n\n（参考）\n[ultralytics - GitHub](https://github.com/ultralytics/ultralytics)\n\
+    [YOLOv8 文档](https://docs.ultralytics.com/)\n\n在本章中，我们将学习如何执行 YOLOv8。\n\n运行 YOLOv8\
+    \ 有两种方式：通过命令行界面 (CLI) 和使用 Python。CLI 方法涉及直接使用 \"yolo\" 命令，而 Python 方法涉及通过 Python\
+    \ 程序执行 YOLO。\n\n让我们尝试以两种格式执行一个简单的对象检测。\n\n首先，对于 CLI 格式，在项目文件夹（“项目文件夹”是第3-1章(1)中创建的文件夹）的命令提示符（终端）中输入并执行以下命令：\n\
+    \n```\nyolo predict model=yolov8n.pt source='https://ultralytics.com/images/bus.jpg'\n\
+    ```\n\n*我们将在第3-5章解释每个参数。\n\n第一次运行可能需要一些时间，因为需要下载模型等。执行完成后，原始文件 \"bus.jpg\" 将直接保存在项目文件夹下，预测结果将保存在\
+    \ \"runs/detect/predict/bus.jpg\" 中，如下所示。\n\n![](img/527da0a1d869095819c703160cfdec4a_26_0.png)\n\
+    \n接下来，让我们也尝试一下 Python 格式。\n\n在项目文件夹下创建一个名为 \"yolo_test.py\" 的文件。\n\n+   - yolo_test.py\n\
+    \n```\nfrom ultralytics import YOLO\n\n# 加载模型\nmodel = YOLO(\"yolov8n.pt\")\n\n\
+    # 执行预测\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n```\n\n从命令提示符（终端）执行 \"yolo_test.py\"。\n\n```\npython yolo_test.py\n\
+    ```\n\n与通过 CLI 获得的预测结果类似的结果将保存在 \"runs/detect/predict2/bus.jpg\" 中（\"predict2\"\
+    \ 中的 \"2\" 随每次运行而增加）。\n\n![](img/527da0a1d869095819c703160cfdec4a_28_0.png)\n\n\
+    因此，有两种执行模式：通过命令行 (CLI) 和通过 Python。\n\nCLI 模式允许方便地执行，而 Python 模式可以集成到 Python 程序中以实现更复杂的用途。\n\
+    \nCLI 和 Python 模式都可以使用类似的参数，因此使用任一方法可以利用的 YOLOv8 功能没有差异。\n\n但是，在操作使用 YOLOv8 执行结果的程序时，Python\
+    \ 模式（允许通过 \"results =\" 直接接收结果）被认为更可取。（在 CLI 模式下，结果输出到标准输出，与 Python 模式相比提供的信息较少。）\n\
+    \n假设要集成到应用程序中，本书将从这里开始重点讲解特定于 Python 模式的内容。\n\n## 第3-3章：YOLOv8 的模式\n\n在本章中，我们将学习\
+    \ YOLOv8 的模式。\n\nYOLOv8 有六种可用的执行模式。\n\n| 编号 | 模式 | 描述 |\n|---|---|---|\n| 1 |\
+    \ 训练 (Train) | 使用原始数据集训练 YOLOv8 模型 |\n| 2 | 验证 (Val) | 训练后验证 YOLOv8 模型 |\n| 3\
+    \ | 预测 (Predict) | 使用 YOLOv8 模型对图像和视频进行预测 |\n| 4 | 导出 (Export) | 将 YOLOv8 模型转换为不同的格式\
+    \ |\n| 5 | 追踪 (Track) | 使用 YOLOv8 模型实时追踪对象 |\n| 6 | 基准测试 (Benchmark) | 测量 YOLOv8\
+    \ 模型的速度和准确性 |\n\n下面，我们将为每种模式提供具体的解释和示例代码。\n\n请注意，本章中的示例代码仅供参考，最好只有有空闲时间的人尝试运行它们。\n\
+    \n### 1 . 训练模式 (Train Mode)\n\n此模式用于使用自定义数据训练 YOLOv8。\n\n如果您有业务或研究中想要检测的特定对象，可以准备训练数据并使用此模式训练\
+    \ YOLOv8。\n\n例如，要使用 COCO 数据集进行训练，您将使用如下所示的 Python 程序。（注意：以下命令可能需要相当长的时间，具体取决于您的机器规格。）\n\
+    \n```\nfrom ultralytics import YOLO\n\n# 加载模型\nmodel = YOLO('yolov8n.pt')\n\n\
+    # 训练模型\nmodel.train(data='coco128.yaml', epochs=100, imgsz=640)\n```\n\n### 2\
+    \ . 验证模式 (Val Mode)\n\n此模式用于在训练后验证 YOLOv8 模型。\n\n例如，要验证 \"yolov8n.pt\" 模型，您将使用如下所示的\
+    \ Python 程序。（注意：此命令也可能需要相当长的时间，具体取决于您的机器规格。）\n\n```\nfrom ultralytics import YOLO\n\
+    \n# 加载模型\nmodel = YOLO('yolov8n.pt')\n\n# 评估模型\nmetrics = model.val()\n```\n\n\
+    ### 3 . 预测模式 (Predict Mode)\n\n这本质上是 YOLO 的主要功能，您输入图像或视频并使用 YOLOv8 模型执行对象检测。详细信息将在“第3-5步”中解释。\n\
+    \n作为示例程序，也在“第3-2步”中介绍过，如下所示：\n\n```\nfrom ultralytics import YOLO\n\n# 加载模型\n\
+    model = YOLO(\"yolov8n.pt\")\n\n# 执行预测\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n```\n\n顺便说一下，\"model.predict\" 中的 \".predict\" 可以省略。但是，为了清晰起见，本书将不会"
+  merge: 0
+  raw:
+  - '[PAGE 18]
+
+
+    > 320'' that override defaults.
+
+    See all ARGS at https://docs.ultralytics.com/usage/cfg or with ''yolo cfg''
+
+    ~ Abbreviated ~
+
+
+    If an error occurs, it may not have been installed correctly. Check the error
+    message and reinstall if there are installation problems.
+
+
+    *Keep the Command Prompt open as we will continue to use it. If it is closed,
+    reactivate the virtual environment with the command in step (5).'
+  - '[PAGE 19]
+
+
+    # For Mac:
+
+
+    (1) Create an empty folder in any location for development purposes.
+
+    (The author created a folder named "yolo_study" on the desktop.)
+
+    (This will be referred to as the "project folder.")
+
+
+    (2) Open Terminal.。
+
+
+    (3) Move to the project folder created in step (1) with the following command.
+
+    (The brackets [ ] are for explanation purposes and are not needed when executing
+    the command.)
+
+
+    ```
+
+    cd [Directory of the project folder created in (1)]
+
+    ```
+
+
+    (4) Create a virtual environment named "env" with the following command.
+
+
+    ```
+
+    python -m venv env
+
+    ```
+
+
+    An "env" folder will be created.
+
+
+    (5) Activate the virtual environment with the following command.
+
+
+    ```
+
+    source env/bin/activate
+
+    ```
+
+
+    (6) Install the packages used in this book with the following command.
+
+
+    ```
+
+    pip install ultralytics
+
+    ```'
+  - "[PAGE 20]\n\n\"Ultralytics\" is a Python library that includes YOLO.\n\nOnce\
+    \ the installation is complete, the \"yolo\" command will become available.\n\n\
+    Try running the \"yolo\" command to see if it works.\n\n```\nyolo\n```\n\nIf you\
+    \ see a command description like the following, it was successful.\n\n```\nArguments\
+    \ received: ['yolo']. Ultralytics 'yolo' commands use the following syntax:\n\n\
+    yolo TASK MODE ARGS\n\nWhere   TASK (optional) is one of ('detect', 'segment',\
+    \ 'classify', 'pose')\n        MODE (required) is one of ('train', 'val', 'predict',\
+    \ 'export', 'track', 'benchmark')\n        ARGS (optional) are any number of custom\
+    \ 'arg=value' pairs like 'imgsz=320' that override defaults.\n        See all\
+    \ ARGS at https://docs.ultralytics.com/usage/cfg or with 'yolo cfg'\n~ Abbreviated\
+    \ ~\n```"
+  - '[PAGE 21]
+
+
+    If an error occurs, it may not have been installed correctly. Check the error
+    message and reinstall if there are installation problems.
+
+
+    *Keep the Terminal open as we will continue to use it. If it is closed, reactivate
+    the virtual environment with the command in step (5).'
+  - '[PAGE 22]
+
+
+    # (Supplement) What is the "pip" command?
+
+
+    "pip" is the package management system for Python, used to install, uninstall,
+    and manage packages from the Python Package Index (PyPI). pip is included by default
+    with Python versions 3.4 and later. Using pip, developers can easily find and
+    install Python libraries and tools created by people around the world, simplifying
+    the management of project dependencies.
+
+
+    # Basic Commands
+
+
+    ```
+
+    pip install <package>
+
+    ```
+
+
+    Installs the specified package. Dependencies are also automatically resolved and
+    installed.
+
+
+    ```
+
+    pip uninstall <package>
+
+    ```
+
+
+    Uninstalls the specified package.
+
+
+    ```
+
+    pip list
+
+    ```
+
+
+    Displays a list of installed packages.
+
+
+    ```
+
+    pip show <package>
+
+    ```
+
+
+    Displays information about the specified package.'
+  - '[PAGE 23]
+
+
+    ```
+
+    pip install --upgrade pip
+
+    ```
+
+
+    Upgrades pip itself to the latest version.
+
+
+    This concludes the chapter.
+
+
+    Next, we will move on to explaining YOLO.'
+  - '[PAGE 24]
+
+
+    # Chapter 3-2:
+
+    How to Run YOLOv8'
+  - '[PAGE 25]
+
+
+    From this chapter to Chapter 3-5, we will learn about the basic usage of YOLOv8
+    and what it is capable of.
+
+
+    This explanation is based on the following official documentation:
+
+
+    (Reference)
+
+    [ultralytics - GitHub](https://github.com/ultralytics/ultralytics)
+
+    [YOLOv8 Docs](https://docs.ultralytics.com/)
+
+
+    In this chapter, we will learn about how to execute YOLOv8.
+
+
+    There are two ways to run YOLOv8: via the command line interface (CLI) and using
+    Python. The CLI method involves directly using the "yolo" command, while the Python
+    method involves executing YOLO through a Python program.
+
+
+    Let''s try to perform a simple object detection in both formats.
+
+
+    First, for the CLI format, enter and execute the following in the command prompt
+    (terminal) at the project folder (the "project folder" is the folder created in
+    Chapter 3-1 (1)):
+
+
+    ```
+
+    yolo predict model=yolov8n.pt source=''https://ultralytics.com/images/bus.jpg''
+
+    ```
+
+
+    *We will explain each argument in Chapter 3-5.
+
+
+    The first time might take a while due to model download etc. Once execution is
+    complete, the original file "bus.jpg" will be saved directly under the project
+    folder, and the prediction result will be saved'
+  - '[PAGE 26]
+
+
+    in "runs/detect/predict/bus.jpg" as follows.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_26_0.png)
+
+
+    Next, let''s try it in Python format as well.
+
+
+    Create a file named "yolo_test.py" directly under the project folder.
+
+
+    +   - yolo_test.py'
+  - '[PAGE 27]
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Loading the Model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Executing the Prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    Execute "yolo_test.py" from the Command Prompt (Terminal).
+
+
+    ```
+
+    python yolo_test.py
+
+    ```
+
+
+    The prediction results similar to those obtained via CLI will be saved in "runs/detect/predict2/bus.jpg"
+    (the "2" in "predict2" increases with each run).'
+  - '[PAGE 28]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_28_0.png)'
+  - '[PAGE 29]
+
+
+    Thus, there are two modes of execution: via the command line (CLI) and through
+    Python.
+
+
+    The CLI mode allows for convenient execution, while the Python mode can be integrated
+    into Python programs for more complex uses.
+
+
+    Both CLI and Python modes can use similar arguments, so there is no difference
+    in the functionalities of YOLOv8 that can be utilized with either approach.
+
+
+    However, when operating programs that use YOLOv8''s execution results, the Python
+    mode, which allows for directly receiving the results with "results =", is considered
+    more desirable. (In CLI mode, the results are output to standard output, which
+    provides less information compared to the Python mode.)
+
+
+    Assuming integration into applications, this book will focus on explanations specific
+    to the Python mode from here onwards.'
+  - '[PAGE 30]
+
+
+    # Chapter 3-3:
+
+    Modes of YOLOv8'
+  - '[PAGE 31]
+
+
+    In this chapter, we will learn about the modes of YOLOv8.
+
+
+    There are six modes available for execution with YOLOv8.
+
+
+    | No. | Mode | Description |
+
+    |---|---|---|
+
+    | 1 | Train | Train the YOLOv8 model with an original dataset |
+
+    | 2 | Val | Validate the YOLOv8 model after training |
+
+    | 3 | Predict | Use the YOLOv8 model to make predictions on images and videos
+    |
+
+    | 4 | Export | Convert the YOLOv8 model into a different format |
+
+    | 5 | Track | Use the YOLOv8 model to track objects in real-time |
+
+    | 6 | Benchmark | Measure the speed and accuracy of the YOLOv8 model |
+
+
+    Below, we provide specific explanations and sample code for each mode.
+
+
+    Note that the sample codes in this chapter are for reference only, and it would
+    be best if only those with spare time attempt to run them.
+
+
+    # 1 . Train Mode
+
+
+    This mode is for training YOLOv8 with custom data.
+
+
+    If you have specific objects you want to detect for your business or research,
+    you can prepare your training data and use this mode to train YOLOv8.
+
+
+    For example, to train with the COCO dataset, you would use a Python program like
+    the following. (Note:'
+  - '[PAGE 32]
+
+
+    The following commands may take a considerable amount of time depending on your
+    machine''s specifications.)
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO(''yolov8n.pt'')
+
+
+    # Train the model
+
+    model.train(data=''coco128.yaml'', epochs=100, imgsz=640)
+
+    ```
+
+
+    # 2 . Val Mode
+
+
+    This mode is for validating the YOLOv8 model after training.
+
+
+    For example, to validate the "yolov8n.pt" model, you would use a Python program
+    like the following. (Note: This command may also take a considerable amount of
+    time depending on your machine''s specifications.)
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    ```'
+  - '[PAGE 33]
+
+
+    ```
+
+    model = YOLO(''yolov8n.pt'')
+
+
+    # Evaluate the model
+
+    metrics = model.val()
+
+    ```
+
+
+    # 3 . Predict Mode
+
+
+    This is essentially YOLO''s main feature, where you input images or videos and
+    use the YOLOv8 model to perform object detection. The details will be explained
+    in "Step 3-5".
+
+
+    As a sample program, which was also introduced in "Step 3-2", it would look like
+    this:
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    By the way, the ".predict" in "model.predict" can be omitted. However, for clarity,
+    this book will not'
+- md: "omit \".predict\".\n\n## 4. Export Mode\n\nThis mode converts the YOLOv8 model\
+    \ to a different format.\n\nThe YOLOv8 model is provided in a \".pt\" file format,\
+    \ which is used by the PyTorch library. While there is no issue using it with\
+    \ Python, converting it to a more versatile format like \".onnx\" makes it easier\
+    \ to use with other programming languages or environments.\n\nFor example, to\
+    \ convert the \"yolov8n.pt\" file to \".onnx\" format, you would use the following\
+    \ Python program:\n\n```\nfrom ultralytics import YOLO\n\n# Load the model\nmodel\
+    \ = YOLO('yolov8n.pt')\n\n# Convert the model\nmodel.export(format='onnx')\n```\n\
+    \n## 5. Track Mode\n\nThis mode is for tracking objects.\n\nIt identifies the\
+    \ location and class of objects detected by YOLO and assigns a unique ID to track\
+    \ them.\n\nFor example, to apply it to a YouTube video by \"Ultralytics\", you\
+    \ would use the following Python program:\n\n```\nfrom ultralytics import YOLO\n\
+    \n# Load a model\nmodel = YOLO('yolov8n.pt')  # load an official detection model\n\
+    \n# Track with the model\nresults = model.track(source=\"https://youtu.be/Zgi9g1ksQHc\"\
+    , show=True)\n```\n\nDetected objects are assigned an \"id\", allowing you to\
+    \ see that the same ID is maintained as the object moves. (It seems that when\
+    \ the screen changes, a different ID may be assigned to the same person.)\n\n\
+    ![](img/527da0a1d869095819c703160cfdec4a_36_0.png)\n\n(Supplement)\n\nIf an error\
+    \ occurs indicating that \"lap\" is not installed, enter and execute the following\
+    \ command in the Command Prompt (Terminal) to install \"lap\":\n\n```\npip install\
+    \ lap\n```\n\nIf the above command results in an error, download \"lap\" from\
+    \ PyPI and install it.\n\n- Steps to download and install \"lap\":\n  1. Open\
+    \ the page to [download the lap file](https://pypi.org/project/lap/) from PyPI.\n\
+    \  2. Click to download \"lap-0.4.0.tar.gz\".\n  3. Move \"lap-0.4.0.tar.gz\"\
+    \ to the \"env\" folder under the project folder.\n  4. Enter and execute the\
+    \ following command in the Command Prompt (Terminal) to install \"lap\":\n\n```\n\
+    python -m pip install ./env/lap-0.4.0.tar.gz\n```\n\n## 6. Benchmark Mode\n\n\
+    This mode measures the speed and accuracy of the YOLOv8 model.\n\nFor example,\
+    \ to validate the \"yolov8n.pt\" model on a CPU, you would use the following Python\
+    \ program. (Note: This command may also take a considerable amount of time depending\
+    \ on your machine's specifications.)\n\n```\nfrom ultralytics.yolo.utils.benchmarks\
+    \ import benchmark\n\n# Benchmark\nbenchmark(model='yolov8n.pt', imgsz=640, device='cpu')\n\
+    ```\n\nA \"benchmarks.log\" file will be saved directly under the project folder,\
+    \ containing the measurement results. If an invalid format is specified, an error\
+    \ will be displayed during execution, and the log file will indicate \"Status\"\
+    \ as \"×\".\n\n## Chapter 3-4: YOLOv8 Models\n\nIn this chapter, we will learn\
+    \ about the models of YOLOv8.\n\nYOLOv8 provides four main types of models.\n\n\
+    | No. | Model | Description |\n|---|---|---|\n| 1 | Detection | Object detection.\
+    \ Identifies the location of objects. |\n| 2 | Segmentation | Instance segmentation.\
+    \ Identifies the shape of objects. |\n| 3 | Classification | Image classification.\
+    \ Classifies the contents of an image into a single class. |\n| 4 | Pose | Pose\
+    \ estimation. Recognizes the posture of people. |\n\nWe will explain each with\
+    \ sample programs in sequence.\n\nNote that if you want to run any of the sample\
+    \ programs, you should modify the \"yolo_test.py\" file and execute the following\
+    \ command in the Command Prompt (Terminal):\n\n```\npython yolo_test.py\n```\n\
+    \n### 1. Detection Model\n\nThis model detects objects and encloses them with\
+    \ boxes indicating the size of the objects.\n\nAs a sample program, which was\
+    \ also introduced in Chapter 3-2, it would be like this:\n\n- yolo_test.py\n\n\
+    ```\nfrom ultralytics import YOLO\n\n# Load the model\nmodel = YOLO(\"yolov8n.pt\"\
+    )\n\n# Execute the prediction\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n```\n\nThe results will be saved in \"runs/detect/predict[n]/bus.jpg\"\
+    \ under the project folder. ([n] varies depending on the execution number. For\
+    \ the third execution, it would be \"3\".)\n\n![](img/527da0a1d869095819c703160cfdec4a_41_0.png)\n\
+    \n### 2. Segmentation Model\n\nThis model detects objects in more detail than\
+    \ the Detection model, identifying the shape of the objects. As a sample program,\
+    \ it would be like this:\n\n- yolo_test.py\n\n```\nfrom ultralytics import YOLO\n\
+    \n# Load the model\nmodel = YOLO(\"yolov8n-seg.pt\")\n\n# Execute the prediction\n\
+    results = model.predict(source=\"https://ultralytics.com/images/bus.jpg\", save=True)\n\
+    ```\n\nThe results will be saved in \"runs/segment/predict/bus.jpg\" under the\
+    \ project folder, with each object color-coded according to its shape.\n\n![](img/527da0a1d869095819c703160cfdec4a_43_0.png)\n\
+    \n### 3. Classification Model\n\nThis is a simpler identification method that\
+    \ classifies the contents of an image into a single class.\n\nAs a sample program,\
+    \ it would be like this:\n\n- yolo_test.py\n\n```\nfrom ultralytics import YOLO\n\
+    \n# Load the model\nmodel = YOLO(\"yolov8n-cls.pt\")\n\n# Execute the prediction\n\
+    results = model.predict(source=\"https://ultralytics.com/images/bus.jpg\", save=True)\n\
+    ```\n\nThe results will be saved in \"runs/classify/predict/bus.jpg\" under the\
+    \ project folder, with labels and scores displayed at the top of the image for\
+    \ the prominent objects photographed.\n\n![](img/527da0a1d869095819c703160cfdec4a_45_0.png)\n\
+    \n### 4. Pose Model\n\nThis model is a bit different; it recognizes the posture\
+    \ of people. Joints, landmarks, and other feature points are detected to understand\
+    \ the person's pose.\n\nAs a sample program, it would be like this:\n\n- yolo_test.py\n\
+    \n```\nfrom ultralytics import YOLO\n\n# Load the model\nmodel = YOLO(\"yolov8n-pose.pt\"\
+    )\n\n# Execute the prediction\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n```\n\nThe results will be saved in \"runs/pose/predict/bus.jpg\"\
+    \ under the project folder, with points and lines drawn on the person, showing\
+    \ the recognized posture. Body parts are color-coded for clarity: green for the\
+    \ head, blue for arms, pink for the torso, and orange for legs, accurately recognized.\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_47_0.png)\n\nSo far, we have been using\
+    \ the \"yolov8n....pt\" models, but different model files are available depending\
+    \ on recognition speed and accuracy.\n\n| Model | size (pixels) | mAPval 50-95\
+    \ | Speed CPU ONNX (ms) | Speed A100 TensorRT (ms) | params (M) | FLOPs (B) |\n\
+    | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| YOLOv8n | 640 | 37.3 | 80.4\
+    \ | 0.99 | 3.2 | 8.7 |\n| YOLOv8s | 640 | 44.9 | 128.4 | 1.20 | 11.2 | 28.6 |\n\
+    | YOLOv8m | 640 | 50.2 | 234.7 | 1.83 | 25.9 | 78.9 |\n| YOLOv8l | 640 | 52.9\
+    \ | 375.2 | 2.39 | 43.7 | 165.2 |\n| YOLOv8x | 640 | 53.9 | 479.1 | 3.53 | 68.2\
+    \ | 257.8 |\n\nSource: [ultralytics - GitHub - Models](https://github.com/ultralytics/ultralytics)\n\
+    \nThe \"yolov8n....pt\" models are the fastest and lightest.\n\nChoose the optimal\
+    \ model according to the specifications of your machine and the detection accuracy\
+    \ and speed required for your business or research.\n\n## Chapter 3-5: Predictions\
+    \ with YOLOv8\n\nIn this chapter, we delve deeper into YOLOv8's \"Predict\" mode.\n\
+    \n### Arguments\n\nIn YOLOv8's \"Predict\" mode, various adjustments can be made\
+    \ by changing the arguments. A wide range of arguments is available, as listed\
+    \ below.\n\n| No. | Argument | Default Value | Description |\n|---|---|---|---|\n\
+    | 1 | source | 'ultralytics/assets' | Specifies the directory for images or videos,\
+    \ or camera, etc. |\n| 2 | conf | 0.25 | Threshold for object detection confidence\
+    \ score |\n| 3 | iou | 0.7 | IoU threshold for Non-Maximum Suppression (NMS) |\n\
+    | 4 | half | False | Use half precision (FP16) |\n| 5 | device | None | Device\
+    \ to execute on (e.g., cpu) |\n| 6 | show | False | If possible, display the results\
+    \ |\n| 7 | save | False | Save images including the results |\n| 8 | save_txt\
+    \ | False | Save results as a .txt file |\n| 9 | save_conf | False | Save results\
+    \ with confidence scores |\n| 10 | save_crop | False | Save cropped images with\
+    \ results |\n| 11 | hide_labels | False | Hide labels |\n| 12 | hide_conf | False\
+    \ | Hide confidence scores |\n| 13 | max_det | 300 | Maximum detections per image\
+    \ |\n| 14 | vid_stride | False | Stride of video frame rate |\n| 15 | line_width\
+    \ | None | Line width of bounding boxes (adjusted according to image size if None)\
+    \ |\n| 16 | visualize | False | Visualize model features |\n| 17 | augment | False\
+    \ | Apply image augmentation to prediction source |\n| 18 | agnostic_nms | False\
+    \ | Class-agnostic NMS |\n| 19 | retina_masks | False | Use high-resolution segmentation\
+    \ masks |\n| 20 | classes | None | Filter results by class |\n| 21 | boxes | True\
+    \ | Show boxes in segmentation predictions |\n| 22 | stream | False | Perform\
+    \ streaming |"
+  mdcn: "省略 \".predict\"。\n\n## 4. 导出模式\n\n此模式将 YOLOv8 模型转换为其他格式。\n\nYOLOv8 模型以 \"\
+    .pt\" 文件格式提供，该格式由 PyTorch 库使用。虽然在 Python 中使用它没有问题，但将其转换为更通用的格式（如 \".onnx\"）可以更轻松地在其他编程语言或环境中使用。\n\
+    \n例如，要将 \"yolov8n.pt\" 文件转换为 \".onnx\" 格式，您需要使用以下 Python 程序：\n\n```\nfrom ultralytics\
+    \ import YOLO\n\n# 加载模型\nmodel = YOLO('yolov8n.pt')\n\n# 转换模型\nmodel.export(format='onnx')\n\
+    ```\n\n## 5. 追踪模式\n\n此模式用于追踪对象。\n\n它识别 YOLO 检测到的对象的位置和类别，并分配一个唯一的 ID 来追踪它们。\n\n\
+    例如，要将其应用于 \"Ultralytics\" 的 YouTube 视频，您需要使用以下 Python 程序：\n\n```\nfrom ultralytics\
+    \ import YOLO\n\n# 加载模型\nmodel = YOLO('yolov8n.pt')  # 加载官方检测模型\n\n# 使用模型进行追踪\n\
+    results = model.track(source=\"https://youtu.be/Zgi9g1ksQHc\", show=True)\n```\n\
+    \n检测到的对象会被分配一个 \"id\"，这样您就可以看到同一个 ID 在对象移动时保持不变。（似乎当画面变化时，同一个人可能会被分配不同的 ID。）\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_36_0.png)\n\n（补充）\n\n如果出现指示 \"lap\"\
+    \ 未安装的错误，请在命令提示符（终端）中输入并执行以下命令以安装 \"lap\"：\n\n```\npip install lap\n```\n\n如果上述命令导致错误，请从\
+    \ PyPI 下载 \"lap\" 并安装。\n\n- 下载和安装 \"lap\" 的步骤：\n  1. 打开从 PyPI [下载 lap 文件](https://pypi.org/project/lap/)\
+    \ 的页面。\n  2. 点击下载 \"lap-0.4.0.tar.gz\"。\n  3. 将 \"lap-0.4.0.tar.gz\" 移动到项目文件夹下的\
+    \ \"env\" 文件夹。\n  4. 在命令提示符（终端）中输入并执行以下命令以安装 \"lap\"：\n\n```\npython -m pip install\
+    \ ./env/lap-0.4.0.tar.gz\n```\n\n## 6. 基准测试模式\n\n此模式测量 YOLOv8 模型的速度和准确性。\n\n例如，要在\
+    \ CPU 上验证 \"yolov8n.pt\" 模型，您需要使用以下 Python 程序。（注意：根据您的机器规格，此命令也可能需要相当长的时间。）\n\n\
+    ```\nfrom ultralytics.yolo.utils.benchmarks import benchmark\n\n# 基准测试\nbenchmark(model='yolov8n.pt',\
+    \ imgsz=640, device='cpu')\n```\n\n一个 \"benchmarks.log\" 文件将直接保存在项目文件夹下，其中包含测量结果。如果指定了无效格式，执行期间将显示错误，并且日志文件将显示\
+    \ \"Status\" 为 \"×\"。\n\n## 第 3-4 章：YOLOv8 模型\n\n在本章中，我们将了解 YOLOv8 的模型。\n\nYOLOv8\
+    \ 提供四种主要类型的模型。\n\n| 编号 | 模型 | 描述 |\n|---|---|---|\n| 1 | 检测 | 目标检测。识别对象的位置。 |\n\
+    | 2 | 分割 | 实例分割。识别对象的形状。 |\n| 3 | 分类 | 图像分类。将图像内容分类为单一类别。 |\n| 4 | 姿态 | 姿态估计。识别人的姿势。\
+    \ |\n\n我们将依次用示例程序进行解释。\n\n请注意，如果您想运行任何示例程序，您应该修改 \"yolo_test.py\" 文件并在命令提示符（终端）中执行以下命令：\n\
+    \n```\npython yolo_test.py\n```\n\n### 1. 检测模型\n\n此模型检测对象并用框将其包围，以指示对象的大小。\n\n\
+    作为示例程序（在第 3-2 章中也已介绍），它将是这样的：\n\n- yolo_test.py\n\n```\nfrom ultralytics import\
+    \ YOLO\n\n# 加载模型\nmodel = YOLO(\"yolov8n.pt\")\n\n# 执行预测\nresults = model.predict(source=\"\
+    https://ultralytics.com/images/bus.jpg\", save=True)\n```\n\n结果将保存在项目文件夹下的 \"\
+    runs/detect/predict[n]/bus.jpg\" 中。（[n] 根据执行次数而变化。对于第三次执行，它将是 \"3\"。）\n\n![](img/527da0a1d869095819c703160cfdec4a_41_0.png)\n\
+    \n### 2. 分割模型\n\n此模型比检测模型更详细地检测对象，识别对象的形状。作为示例程序，它将是这样的：\n\n- yolo_test.py\n\n\
+    ```\nfrom ultralytics import YOLO\n\n# 加载模型\nmodel = YOLO(\"yolov8n-seg.pt\")\n\
+    \n# 执行预测\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n```\n\n结果将保存在项目文件夹下的 \"runs/segment/predict/bus.jpg\" 中，每个对象根据其形状进行颜色编码。\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_43_0.png)\n\n### 3. 分类模型\n\n这是一种更简单的识别方法，将图像内容分类为单一类别。\n\
+    \n作为示例程序，它将是这样的：\n\n- yolo_test.py\n\n```\nfrom ultralytics import YOLO\n\n# 加载模型\n\
+    model = YOLO(\"yolov8n-cls.pt\")\n\n# 执行预测\nresults = model.predict(source=\"\
+    https://ultralytics.com/images/bus.jpg\", save=True)\n```\n\n结果将保存在项目文件夹下的 \"\
+    runs/classify/predict/bus.jpg\" 中，标签和分数显示在图像顶部，用于拍摄到的主要对象。\n\n![](img/527da0a1d869095819c703160cfdec4a_45_0.png)\n\
+    \n### 4. 姿态模型\n\n此模型有点不同；它识别人的姿势。检测关节、地标和其他特征点以理解人的姿势。\n\n作为示例程序，它将是这样的：\n\n-\
+    \ yolo_test.py\n\n```\nfrom ultralytics import YOLO\n\n# 加载模型\nmodel = YOLO(\"\
+    yolov8n-pose.pt\")\n\n# 执行预测\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n```\n\n结果将保存在项目文件夹下的 \"runs/pose/predict/bus.jpg\" 中，点和线绘制在人身上，显示识别出的姿势。身体部位用颜色编码以示清晰：头部为绿色，手臂为蓝色，躯干为粉色，腿部为橙色，识别准确。\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_47_0.png)\n\n到目前为止，我们一直在使用 \"yolov8n....pt\"\
+    \ 模型，但根据识别速度和准确性，有不同的模型文件可供选择。\n\n| 模型 | 尺寸（像素） | mAPval 50-95 | 速度 CPU ONNX (ms)\
+    \ | 速度 A100 TensorRT (ms) | 参数量 (M) | FLOPs (B) |\n| :--- | :--- | :--- | :---\
+    \ | :--- | :--- | :--- |\n| YOLOv8n | 640 | 37.3 | 80.4 | 0.99 | 3.2 | 8.7 |\n\
+    | YOLOv8s | 640 | 44.9 | 128.4 | 1.20 | 11.2 | 28.6 |\n| YOLOv8m | 640 | 50.2\
+    \ | 234.7 | 1.83 | 25.9 | 78.9 |\n| YOLOv8l | 640 | 52.9 | 375.2 | 2.39 | 43.7\
+    \ | 165.2 |\n| YOLOv8x | 640 | 53.9 | 479.1 | 3.53 | 68.2 | 257.8 |\n\n来源：[ultralytics\
+    \ - GitHub - 模型](https://github.com/ultralytics/ultralytics)\n\n\"yolov8n....pt\"\
+    \ 模型是最快和最轻量的。\n\n根据您的机器规格以及您的业务或研究所需的检测精度和速度，选择最佳模型。\n\n## 第 3-5 章：YOLOv8 的预测\n\
+    \n在本章中，我们将深入探讨 YOLOv8 的 \"预测\" 模式。\n\n### 参数\n\n在 YOLOv8 的 \"预测\" 模式中，可以通过更改参数进行各种调整。可用的参数范围很广，如下所列。\n\
+    \n| 编号 | 参数 | 默认值 | 描述 |\n|---|---|---|---|\n| 1 | source | 'ultralytics/assets'\
+    \ | 指定图像或视频的目录，或摄像头等。 |\n| 2 | conf | 0.25 | 目标检测置信度分数的阈值 |\n| 3 | iou | 0.7 |\
+    \ 非极大值抑制 (NMS) 的 IoU 阈值 |\n| 4 | half | False | 使用半精度 (FP16) |\n| 5 | device |\
+    \ None | 执行设备（例如，cpu） |\n| 6 | show | False | 如果可能，显示结果 |\n| 7 | save | False\
+    \ | 保存包含结果的图像 |\n| 8 | save_txt | False | 将结果保存为 .txt 文件 |\n| 9 | save_conf |\
+    \ False | 保存带有置信度分数的结果 |\n| 10 | save_crop | False | 保存带有结果的裁剪图像 |\n| 11 | hide_labels\
+    \ | False | 隐藏标签 |\n| 12 | hide_conf | False | 隐藏置信度分数 |\n| 13 | max_det | 300\
+    \ | 每张图像的最大检测数 |\n| 14 | vid_stride | False | 视频帧率步长 |\n| 15 | line_width | None\
+    \ | 边界框的线宽（如果为 None，则根据图像大小调整） |\n| 16 | visualize | False | 可视化模型特征 |\n| 17 |\
+    \ augment | False | 对预测源应用图像增强 |\n| 18 | agnostic_nms | False | 类别无关的 NMS |\n\
+    | 19 | retina_masks | False | 使用高分辨率分割掩码 |\n| 20 | classes | None | 按类别过滤结果 |\n\
+    | 21 | boxes | True | 在分割预测中显示框 |\n| 22 | stream | False | 执行流式传输 |"
+  merge: 1
+  raw:
+  - '[PAGE 34]
+
+
+    omit ".predict".
+
+
+    # 4 . Export Mode
+
+
+    This mode converts the YOLOv8 model to a different format.
+
+
+    The YOLOv8 model is provided in a ".pt" file format, which is used by the PyTorch
+    library. While there is no issue using it with Python, converting it to a more
+    versatile format like ".onnx" makes it easier to use with other programming languages
+    or environments.
+
+
+    For example, to convert the "yolov8n.pt" file to ".onnx" format, you would use
+    the following Python program:
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO(''yolov8n.pt'')
+
+
+    # Convert the model
+
+    model.export(format=''onnx'')
+
+    ```'
+  - '[PAGE 35]
+
+
+    # 5. Track Mode
+
+
+    This mode is for tracking objects.
+
+
+    It identifies the location and class of objects detected by YOLO and assigns a
+    unique ID to track them.
+
+
+    For example, to apply it to a YouTube video by "Ultralytics", you would use the
+    following Python program:
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load a model
+
+    model = YOLO(''yolov8n.pt'')  # load an official detection model
+
+
+    # Track with the model
+
+    results = model.track(source="https://youtu.be/Zgi9g1ksQHc", show=True)
+
+    ```
+
+
+    Detected objects are assigned an "id", allowing you to see that the same ID is
+    maintained as the object moves. (It seems that when the screen changes, a different
+    ID may be assigned to the same person.)'
+  - "[PAGE 36]\n\n![](img/527da0a1d869095819c703160cfdec4a_36_0.png)\n\n(Supplement)\n\
+    \nIf an error occurs indicating that \"lap\" is not installed, enter and execute\
+    \ the following command in the Command Prompt (Terminal) to install \"lap\":\n\
+    \n```\npip install lap\n```\n\nIf the above command results in an error, download\
+    \ \"lap\" from PyPI and install it.\n\n+   - Steps to download and install \"\
+    lap\":\n  1. Open the page to [download the lap file](https://pypi.org/project/lap/)\
+    \ from PyPI.\n  2. Click to download \"lap-0.4.0.tar.gz\".\n  3. Move \"lap-0.4.0.tar.gz\"\
+    \ to the \"env\" folder under the project folder.\n  4. Enter and execute the\
+    \ following command in the Command Prompt (Terminal) to install \"lap\":"
+  - '[PAGE 37]
+
+
+    ```
+
+    python -m pip install ./env/lap-0.4.0.tar.gz
+
+    ```
+
+
+    # 6 . Benchmark Mode
+
+
+    This mode measures the speed and accuracy of the YOLOv8 model.
+
+
+    For example, to validate the "yolov8n.pt" model on a CPU, you would use the following
+    Python program. (Note: This command may also take a considerable amount of time
+    depending on your machine''s specifications.)
+
+
+    ```
+
+    from ultralytics.yolo.utils.benchmarks import benchmark
+
+
+    # Benchmark
+
+    benchmark(model=''yolov8n.pt'', imgsz=640, device=''cpu'')
+
+    ```
+
+
+    A "benchmarks.log" file will be saved directly under the project folder, containing
+    the measurement results. If an invalid format is specified, an error will be displayed
+    during execution, and the log file will indicate "Status" as "×".'
+  - '[PAGE 38]
+
+
+    # Chapter 3-4:
+
+    YOLOv8 Models'
+  - '[PAGE 39]
+
+
+    In this chapter, we will learn about the models of YOLOv8.
+
+
+    YOLOv8 provides four main types of models.
+
+
+    | No. | Model | Description |
+
+    |---|---|---|
+
+    | 1 | Detection | Object detection. Identifies the location of objects. |
+
+    | 2 | Segmentation | Instance segmentation. Identifies the shape of objects. |
+
+    | 3 | Classification | Image classification. Classifies the contents of an image
+    into a single class. |
+
+    | 4 | Pose | Pose estimation. Recognizes the posture of people. |
+
+
+    We will explain each with sample programs in sequence.
+
+
+    Note that if you want to run any of the sample programs, you should modify the
+    "yolo_test.py" file and execute the following command in the Command Prompt (Terminal):
+
+
+    ```
+
+    python yolo_test.py
+
+    ```'
+  - '[PAGE 40]
+
+
+    # 1. Detection Model
+
+
+    This model detects objects and encloses them with boxes indicating the size of
+    the objects.
+
+
+    As a sample program, which was also introduced in Chapter 3-2, it would be like
+    this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/detect/predict[n]/bus.jpg" under the project
+    folder. ([n] varies depending on the execution number. For the third execution,
+    it would be "3".)'
+  - '[PAGE 41]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_41_0.png)'
+  - '[PAGE 42]
+
+
+    # 2. Segmentation Model
+
+
+    This model detects objects in more detail than the Detection model, identifying
+    the shape of the objects. As a sample program, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n-seg.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/segment/predict/bus.jpg" under the project
+    folder, with each object color-coded according to its shape.'
+  - '[PAGE 43]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_43_0.png)'
+  - '[PAGE 44]
+
+
+    # 3. Classification Model
+
+
+    This is a simpler identification method that classifies the contents of an image
+    into a single class.
+
+
+    As a sample program, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n-cls.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/classify/predict/bus.jpg" under the project
+    folder, with labels and scores displayed at the top of the image for the prominent
+    objects photographed.'
+  - '[PAGE 45]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_45_0.png)'
+  - '[PAGE 46]
+
+
+    # 4. Pose Model
+
+
+    This model is a bit different; it recognizes the posture of people. Joints, landmarks,
+    and other feature points are detected to understand the person''s pose.
+
+
+    As a sample program, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n-pose.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/pose/predict/bus.jpg" under the project folder,
+    with points and lines drawn on the person, showing the recognized posture. Body
+    parts are color-coded for clarity: green for the head, blue for arms, pink for
+    the torso, and orange for legs, accurately recognized.'
+  - '[PAGE 47]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_47_0.png)'
+  - '[PAGE 48]
+
+
+    So far, we have been using the "yolov8n....pt" models, but different model files
+    are available depending on recognition speed and accuracy.
+
+
+    | Model | size (pixels) | mAPval 50-95 | Speed CPU ONNX (ms) | Speed A100 TensorRT
+    (ms) | params (M) | FLOPs (B) |
+
+    | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+
+    | YOLOv8n | 640 | 37.3 | 80.4 | 0.99 | 3.2 | 8.7 |
+
+    | YOLOv8s | 640 | 44.9 | 128.4 | 1.20 | 11.2 | 28.6 |
+
+    | YOLOv8m | 640 | 50.2 | 234.7 | 1.83 | 25.9 | 78.9 |
+
+    | YOLOv8l | 640 | 52.9 | 375.2 | 2.39 | 43.7 | 165.2 |
+
+    | YOLOv8x | 640 | 53.9 | 479.1 | 3.53 | 68.2 | 257.8 |
+
+
+    Source：[ultralytics - GitHub - Models](https://github.com/ultralytics/ultralytics)
+
+
+    The "yolov8n....pt" models are the fastest and lightest.
+
+
+    Choose the optimal model according to the specifications of your machine and the
+    detection accuracy and speed required for your business or research.'
+  - '[PAGE 49]
+
+
+    # Chapter 3-5:
+
+    Predictions with YOLOv8'
+  - '[PAGE 50]
+
+
+    # In this chapter, we delve deeper into YOLOv8''s "Predict" mode.
+
+
+    # Arguments
+
+
+    In YOLOv8''s "Predict" mode, various adjustments can be made by changing the arguments.
+    A wide range of arguments is available, as listed below.
+
+
+    | No. | Argument | Default Value | Description |
+
+    |---|---|---|---|
+
+    | 1 | source | ''ultralytics/assets'' | Specifies the directory for images or
+    videos, or camera, etc. |
+
+    | 2 | conf | 0.25 | Threshold for object detection confidence score |
+
+    | 3 | iou | 0.7 | IoU threshold for Non-Maximum Suppression (NMS) |
+
+    | 4 | half | False | Use half precision (FP16) |
+
+    | 5 | device | None | Device to execute on (e.g., cpu) |
+
+    | 6 | show | False | If possible, display the results |
+
+    | 7 | save | False | Save images including the results |
+
+    | 8 | save_txt | False | Save results as a .txt file |
+
+    | 9 | save_conf | False | Save results with confidence scores |
+
+    | 10 | save_crop | False | Save cropped images with results |
+
+    | 11 | hide_labels | False | Hide labels |
+
+    | 12 | hide_conf | False | Hide confidence scores |
+
+    | 13 | max_det | 300 | Maximum detections per image |
+
+    | 14 | vid_stride | False | Stride of video frame rate |
+
+    | 15 | line_width | None | Line width of bounding boxes (adjusted according to
+    image size if None) |
+
+    | 16 | visualize | False | Visualize model features |
+
+    | 17 | augment | False | Apply image augmentation to prediction source |
+
+    | 18 | agnostic_nms | False | Class-agnostic NMS |
+
+    | 19 | retina_masks | False | Use high-resolution segmentation masks |
+
+    | 20 | classes | None | Filter results by class |
+
+    | 21 | boxes | True | Show boxes in segmentation predictions |
+
+    | 22 | stream | False | Perform streaming |'
+- md: "Reference: [ultralytics - Predict - Arguments](https://github.com/ultralytics/ultralytics/blob/main/docs/en/modes/predict.md#arguments)\n\
+    \nDue to the large number, we will pick and explain some of the representative\
+    \ ones.\n\n## 1. source\n\nSpecifies the images, videos, or camera to be recognized\
+    \ by YOLOv8.\n\nSo far, we have specified URLs for image files and YouTube videos,\
+    \ but as mentioned here, various formats such as video files, screenshots, and\
+    \ OpenCV (an open-source image processing library) can be input.\n\nFor example,\
+    \ when using a webcam, it would be like this:\n\n- yolo_test.py\n\n```python\n\
+    from ultralytics import YOLO\n\n# Load the model\nmodel = YOLO(\"yolov8n.pt\"\
+    )\n\n# Execute the prediction\nresults = model.predict(source=0, show=True)\n\
+    ```\n\n※ \"0\" in \"source=0\" may vary depending on the environment, so if \"\
+    0\" does not work, try changing the number to \"1\", \"2\", etc., to check if\
+    \ the webcam works.\n※ If a dialog asking for camera permission appears, grant\
+    \ it.\n※ It's possible to omit \"source=\" in \"source=0\", but for clarity, this\
+    \ book will not omit \"source=\".\n\n![](img/527da0a1d869095819c703160cfdec4a_53_0.png)\n\
+    \nImage of real-time object detection with a webcam\n\nPress the \"q\" key to\
+    \ stop.\n\nBy changing \"yolov8n.pt\" to \"yolov8n-seg.pt\", real-time segmentation\
+    \ with a webcam can be performed.\n\n![](img/527da0a1d869095819c703160cfdec4a_53_1.png)\n\
+    \nImage of real-time segmentation with a webcam\n\n## 2. conf\n\nSets the confidence\
+    \ score threshold for displaying detected objects in boxes (the confidence score\
+    \ is the number displayed on top of the box). The default value is \"0.25\", meaning\
+    \ objects are considered detected if the score is above \"0.25\". Let's try changing\
+    \ it to \"0.5\" and execute.\n\n- yolo_test.py\n\n```python\nfrom ultralytics\
+    \ import YOLO\n\n# Load the model\nmodel = YOLO(\"yolov8n.pt\")\n\n# Execute the\
+    \ prediction\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True, conf=0.5)\n```\n\nThe results will be saved in \"runs/detect/predict[n]/bus.jpg\"\
+    \ under the project folder. The \"person\" at the bottom left and \"stop sign\"\
+    \ at the top left, which had scores below \"0.5\", will no longer be displayed.\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_55_0.png)\n\n## 6. show\n\nWhen using\
+    \ a webcam or similar, setting \"show=True\" displays the object detection process\
+    \ on the screen. For example, executing the source code shown in \"1. source\"\
+    \ with \"show=False\" will operate the webcam, but nothing will be displayed on\
+    \ the screen.\n\n## 7. save\n\nSetting \"save=True\" saves the prediction results\
+    \ in the \"runs\" folder as image or video files. We have executed several commands\
+    \ with \"save=True\" so far.\n\n## 11. hide_labels\n\nSetting \"hide_labels=True\"\
+    \ will hide the labels. Executing this will result in only the boxes being displayed,\
+    \ without any labels.\n\n![](img/527da0a1d869095819c703160cfdec4a_57_0.png)\n\n\
+    ## 12. hide_conf\n\nSetting \"hide_conf=True\" will hide the confidence scores.\
+    \ Executing this will display only the labels and boxes, without confidence scores.\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_58_0.png)\n\n## 13. max_det\n\nSpecifies\
+    \ the maximum number of detections per image. The default value is \"300\", allowing\
+    \ for simultaneous detection of up to 300 objects. If you need to detect a large\
+    \ number of objects at once, such as in crowd detection, increase this value.\n\
+    \n## 15. line_width\n\nAdjusts the width of the box lines. For example, setting\
+    \ \"line_width=1\" will result in thinner lines.\n\n![](img/527da0a1d869095819c703160cfdec4a_60_0.png)\n\
+    \n## 21. boxes\n\nSetting \"boxes=False\" will hide the boxes. This is used, for\
+    \ example, when you want to keep the display on the screen unchanged while obtaining\
+    \ only the prediction results.\n\n![](img/527da0a1d869095819c703160cfdec4a_61_0.png)\n\
+    \n## 2.2. stream\n\nSetting \"stream=True\" enables streaming. This is used when\
+    \ you want to process and obtain prediction results in real-time.\n\n## • Prediction\
+    \ Results\n\nNext, let's check what can be obtained as prediction results.\n\n\
+    In summary, the following information can be obtained:\n\n| No. | Prediction Result\
+    \ | Model | Description |\n|---|---|---|---|\n| 1 | Results.boxes | Detection\
+    \ | Related to bounding boxes |\n| 2 | Results.masks | Segmentation | Related\
+    \ to masks |\n| 3 | Results.probs | Classification | Related to class probabilities\
+    \ |\n| 4 | Results.orig_img | All | The original image loaded into memory |\n\
+    | 5 | Results.path | All | Path to the input image |\n\nReference: [ultralytics\
+    \ - Predict - Working with Results](https://docs.ultralytics.com/modes/predict/#working-with-results)\n\
+    \nFor 1-3, prediction results can be obtained for each model, while 4 and 5 are\
+    \ common items.\n\nLet's break down the typical \"Results.boxes\" a bit more.\n\
+    \nFrom \"Results.boxes\", you can specifically obtain the following values:\n\n\
+    | No. | Results.boxes | Description |\n|---|---|---|\n| 1 | boxes.xyxy | Coordinates\
+    \ of the boxes in xyxy format |\n| 2 | boxes.xywh | Coordinates of the boxes in\
+    \ xywh format |\n| 3 | boxes.xyxyn | Coordinates of the boxes in xyxyn format\
+    \ |\n| 4 | boxes.xywhn | Coordinates of the boxes in xywhn format |\n| 5 | boxes.conf\
+    \ | Confidence scores |\n| 6 | boxes.cls | Class |\n| 7 | boxes.data | Box data\
+    \ (tensor of items 1, 5, 6) |\n\nReference: [ultralytics - Predict - Properties\
+    \ and conversions](https://docs.ultralytics.com/modes/predict/#boxes)\n\nYou can\
+    \ see that the coordinates of the box and the values of the prediction results\
+    \ are obtained.\n\nRegarding \"class\", since YOLOv8 is trained on the COCO dataset,\
+    \ it corresponds to the 80 types listed in the COCO dataset's \"# Classes\".\n\
+    \nNow, let's actually run it and check. For now, let's dump everything in \"Results.boxes\"\
+    .\n\n- yolo_test.py\n\n```python\nfrom ultralytics import YOLO\n\n# Load the model\n\
+    model = YOLO(\"yolov8n.pt\")\n\n# Execute the prediction\nresults = model.predict(source=\"\
+    https://ultralytics.com/images/bus.jpg\", save=True)\n\nfor result in results:\n\
+    \    print(result.boxes)\n```\n\nThe following output will be displayed in the\
+    \ Command Prompt (Terminal). Since six objects were detected, they are output\
+    \ as tensors of six elements each.\n\n```\n~ omitted ~\n\ncls: tensor([ 5., 0.,\
+    \ 0., 0., 11., 0.])\nconf: tensor([0.8705, 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])\n\
+    data: tensor([[1.7286e+01, 2.3059e+02, 8.0152e+02, 7.6841e+02, 8.7055e-01, 5.0000e+00],\n\
+    \        [4.8739e+01, 3.9926e+02, 2.4450e+02, 9.0250e+02, 8.6898e-01, 0.0000e+00],\n\
+    \        [6.7027e+02, 3.8028e+02, 8.0986e+02, 8.7569e+02, 8.5360e-01, 0.0000e+00],\n\
+    \        [2.2139e+02, 4.0579e+02, 3.4472e+02, 8.5739e+02, 8.1931e-01, 0.0000e+00],\n\
+    \        [6.4347e-02, 2.5464e+02, 3.2288e+01, 3.2504e+02, 3.4607e-01, 1.1000e+01],\n\
+    \        [0.0000e+00, 5.5101e+02, 6.7105e+01, 8.7394e+02, 3.0129e-01, 0.0000e+00]])\n\
+    ```\n\n~ omitted ~\n\n```\nxywh: tensor([[409.4020, 499.4990, 784.2325, 537.8136],\n\
+    \       [146.6206, 650.8826, 195.7623, 503.2372],\n       [740.0637, 627.9874,\
+    \ 139.5888, 495.4068],\n       [283.0555, 631.5919, 123.3234, 451.6003],\n   \
+    \    [ 16.1764, 289.8419, 32.2241, 70.3949],\n       [ 33.5525, 712.4718, 67.1049,\
+    \ 322.9276]])\n```\n\n```\nxywhn: tensor([[0.5054, 0.4625, 0.9682, 0.4980],\n\
+    \       [0.1810, 0.6027, 0.2417, 0.4660],\n       [0.9137, 0.5815, 0.1723, 0.4587],\n\
+    \       [0.3495, 0.5848, 0.1523, 0.4181],\n       [0.0200, 0.2684, 0.0398, 0.0652],\n\
+    \       [0.0414, 0.6597, 0.0828, 0.2990]])\n```\n\n```\nxyxy: tensor([[1.7286e+01,\
+    \ 2.3059e+02, 8.0152e+02, 7.6841e+02],\n       [4.8739e+01, 3.9926e+02, 2.4450e+02,\
+    \ 9.0250e+02],\n       [6.7027e+02, 3.8028e+02, 8.0986e+02, 8.7569e+02],\n   \
+    \    [2.2139e+02, 4.0579e+02, 3.4472e+02, 8.5739e+02],\n       [6.4347e-02, 2.5464e+02,\
+    \ 3.2288e+01, 3.2504e+02],\n       [0.0000e+00, 5.5101e+02, 6.7105e+01, 8.7394e+02]])\n\
+    ```\n\n```\nxyxyn: tensor([[2.1340e-02, 2.1351e-01, 9.8953e-01, 7.1149e-01],\n\
+    \       [6.0172e-02, 3.6969e-01, 3.0185e-01, 8.3565e-01],\n       [8.2749e-01,\
+    \ 3.5211e-01, 9.9982e-01, 8.1082e-01],\n       [2.7333e-01, 3.7573e-01, 4.2558e-01,\
+    \ 7.9388e-01],\n       [7.9441e-05, 2.3578e-01, 3.9862e-02, 3.0096e-01],\n   \
+    \    [0.0000e+00, 5.1019e-01, 8.2846e-02, 8.0920e-01]])\n```\n\n\"cls: tensor([\
+    \ 5., 0., 0., 0., 11., 0.])\" corresponds to the \"# Classes\" in the COCO dataset\
+    \ mentioned earlier, where \"5\" is \"bus\", \"0\" is \"person\", and \"11\" is\
+    \ \"stop sign\".\n\n\"conf: tensor([0.8705, 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])\"\
+    \ represents the confidence scores for each detection.\n\nOther information such\
+    \ as coordinates is output.\n\nThus, we can see that YOLOv8's prediction results\
+    \ can be obtained comprehensively.\n\nWhen integrating prediction results into\
+    \ an app, for example, you can create processes like \"do xx when a bus is detected\
+    \ using 'cls'\" or \"do yy when an object is detected in the top left corner based\
+    \ on 'xyxy' coordinates\". It seems quite versatile."
+  mdcn: "参考：[ultralytics - Predict - Arguments](https://github.com/ultralytics/ultralytics/blob/main/docs/en/modes/predict.md#arguments)\n\
+    \n由于参数数量众多，我们将挑选并解释一些具有代表性的参数。\n\n## 1. source\n\n指定 YOLOv8 要识别的图像、视频或摄像头。\n\n\
+    到目前为止，我们已经指定了图像文件和 YouTube 视频的 URL，但正如这里提到的，可以输入各种格式，例如视频文件、截图和 OpenCV（一个开源图像处理库）。\n\
+    \n例如，使用网络摄像头时，代码如下：\n\n- yolo_test.py\n\n```python\nfrom ultralytics import YOLO\n\
+    \n# 加载模型\nmodel = YOLO(\"yolov8n.pt\")\n\n# 执行预测\nresults = model.predict(source=0,\
+    \ show=True)\n```\n\n※ \"source=0\" 中的 \"0\" 可能因环境而异，因此如果 \"0\" 不起作用，请尝试将数字更改为\
+    \ \"1\"、\"2\" 等，以检查网络摄像头是否工作。\n※ 如果出现询问摄像头权限的对话框，请授予权限。\n※ 在 \"source=0\" 中可以省略\
+    \ \"source=\"，但为了清晰起见，本书将不会省略 \"source=\"。\n\n![](img/527da0a1d869095819c703160cfdec4a_53_0.png)\n\
+    \n使用网络摄像头进行实时目标检测的图像\n\n按 \"q\" 键停止。\n\n通过将 \"yolov8n.pt\" 更改为 \"yolov8n-seg.pt\"\
+    ，可以使用网络摄像头执行实时分割。\n\n![](img/527da0a1d869095819c703160cfdec4a_53_1.png)\n\n使用网络摄像头进行实时分割的图像\n\
+    \n## 2. conf\n\n设置显示检测到的目标的边界框的置信度分数阈值（置信度分数是显示在框顶部的数字）。默认值为 \"0.25\"，意味着如果分数高于\
+    \ \"0.25\"，则认为目标被检测到。让我们尝试将其更改为 \"0.5\" 并执行。\n\n- yolo_test.py\n\n```python\n\
+    from ultralytics import YOLO\n\n# 加载模型\nmodel = YOLO(\"yolov8n.pt\")\n\n# 执行预测\n\
+    results = model.predict(source=\"https://ultralytics.com/images/bus.jpg\", save=True,\
+    \ conf=0.5)\n```\n\n结果将保存在项目文件夹下的 \"runs/detect/predict[n]/bus.jpg\" 中。左下角的 \"\
+    person\" 和左上角的 \"stop sign\"，其分数低于 \"0.5\"，将不再显示。\n\n![](img/527da0a1d869095819c703160cfdec4a_55_0.png)\n\
+    \n## 6. show\n\n使用网络摄像头等设备时，设置 \"show=True\" 会在屏幕上显示目标检测过程。例如，使用 \"show=False\"\
+    \ 执行 \"1. source\" 中显示的源代码，将运行网络摄像头，但屏幕上不会显示任何内容。\n\n## 7. save\n\n设置 \"save=True\"\
+    \ 会将预测结果作为图像或视频文件保存在 \"runs\" 文件夹中。到目前为止，我们已经使用 \"save=True\" 执行了多个命令。\n\n## 11.\
+    \ hide_labels\n\n设置 \"hide_labels=True\" 将隐藏标签。执行此操作将只显示边界框，不显示任何标签。\n\n![](img/527da0a1d869095819c703160cfdec4a_57_0.png)\n\
+    \n## 12. hide_conf\n\n设置 \"hide_conf=True\" 将隐藏置信度分数。执行此操作将只显示标签和边界框，不显示置信度分数。\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_58_0.png)\n\n## 13. max_det\n\n指定每张图像的最大检测数量。默认值为\
+    \ \"300\"，允许同时检测最多 300 个目标。如果需要一次性检测大量目标，例如在人群检测中，请增加此值。\n\n## 15. line_width\n\
+    \n调整边界框线条的宽度。例如，设置 \"line_width=1\" 将使线条更细。\n\n![](img/527da0a1d869095819c703160cfdec4a_60_0.png)\n\
+    \n## 21. boxes\n\n设置 \"boxes=False\" 将隐藏边界框。这用于例如，当您希望保持屏幕上的显示不变，同时仅获取预测结果时。\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_61_0.png)\n\n## 2.2. stream\n\n设置 \"\
+    stream=True\" 启用流式传输。这用于您希望实时处理并获取预测结果时。\n\n## • 预测结果\n\n接下来，让我们检查可以获得哪些预测结果。\n\
+    \n总结一下，可以获得以下信息：\n\n| 编号 | 预测结果 | 模型 | 描述 |\n|---|---|---|---|\n| 1 | Results.boxes\
+    \ | 检测 | 与边界框相关 |\n| 2 | Results.masks | 分割 | 与掩码相关 |\n| 3 | Results.probs | 分类\
+    \ | 与类别概率相关 |\n| 4 | Results.orig_img | 所有 | 加载到内存中的原始图像 |\n| 5 | Results.path\
+    \ | 所有 | 输入图像的路径 |\n\n参考：[ultralytics - Predict - Working with Results](https://docs.ultralytics.com/modes/predict/#working-with-results)\n\
+    \n对于 1-3，可以为每个模型获取预测结果，而 4 和 5 是通用项。\n\n让我们更详细地分解典型的 \"Results.boxes\"。\n\n从 \"\
+    Results.boxes\" 中，可以具体获取以下值：\n\n| 编号 | Results.boxes | 描述 |\n|---|---|---|\n|\
+    \ 1 | boxes.xyxy | xyxy 格式的边界框坐标 |\n| 2 | boxes.xywh | xywh 格式的边界框坐标 |\n| 3 |\
+    \ boxes.xyxyn | xyxyn 格式的边界框坐标 |\n| 4 | boxes.xywhn | xywhn 格式的边界框坐标 |\n| 5 |\
+    \ boxes.conf | 置信度分数 |\n| 6 | boxes.cls | 类别 |\n| 7 | boxes.data | 边界框数据（第 1、5、6\
+    \ 项的张量） |\n\n参考：[ultralytics - Predict - Properties and conversions](https://docs.ultralytics.com/modes/predict/#boxes)\n\
+    \n可以看到，获取了边界框的坐标和预测结果的值。\n\n关于 \"class\"，由于 YOLOv8 是在 COCO 数据集上训练的，它对应于 COCO 数据集的\
+    \ \"# Classes\" 中列出的 80 种类型。\n\n现在，让我们实际运行并检查。目前，让我们转储 \"Results.boxes\" 中的所有内容。\n\
+    \n- yolo_test.py\n\n```python\nfrom ultralytics import YOLO\n\n# 加载模型\nmodel =\
+    \ YOLO(\"yolov8n.pt\")\n\n# 执行预测\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n\nfor result in results:\n    print(result.boxes)\n```\n\n以下输出将显示在命令提示符（终端）中。由于检测到六个对象，因此输出为六个元素的张量。\n\
+    \n```\n~ 省略 ~\n\ncls: tensor([ 5., 0., 0., 0., 11., 0.])\nconf: tensor([0.8705,\
+    \ 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])\ndata: tensor([[1.7286e+01, 2.3059e+02,\
+    \ 8.0152e+02, 7.6841e+02, 8.7055e-01, 5.0000e+00],\n        [4.8739e+01, 3.9926e+02,\
+    \ 2.4450e+02, 9.0250e+02, 8.6898e-01, 0.0000e+00],\n        [6.7027e+02, 3.8028e+02,\
+    \ 8.0986e+02, 8.7569e+02, 8.5360e-01, 0.0000e+00],\n        [2.2139e+02, 4.0579e+02,\
+    \ 3.4472e+02, 8.5739e+02, 8.1931e-01, 0.0000e+00],\n        [6.4347e-02, 2.5464e+02,\
+    \ 3.2288e+01, 3.2504e+02, 3.4607e-01, 1.1000e+01],\n        [0.0000e+00, 5.5101e+02,\
+    \ 6.7105e+01, 8.7394e+02, 3.0129e-01, 0.0000e+00]])\n```\n\n~ 省略 ~\n\n```\nxywh:\
+    \ tensor([[409.4020, 499.4990, 784.2325, 537.8136],\n       [146.6206, 650.8826,\
+    \ 195.7623, 503.2372],\n       [740.0637, 627.9874, 139.5888, 495.4068],\n   \
+    \    [283.0555, 631.5919, 123.3234, 451.6003],\n       [ 16.1764, 289.8419, 32.2241,\
+    \ 70.3949],\n       [ 33.5525, 712.4718, 67.1049, 322.9276]])\n```\n\n```\nxywhn:\
+    \ tensor([[0.5054, 0.4625, 0.9682, 0.4980],\n       [0.1810, 0.6027, 0.2417, 0.4660],\n\
+    \       [0.9137, 0.5815, 0.1723, 0.4587],\n       [0.3495, 0.5848, 0.1523, 0.4181],\n\
+    \       [0.0200, 0.2684, 0.0398, 0.0652],\n       [0.0414, 0.6597, 0.0828, 0.2990]])\n\
+    ```\n\n```\nxyxy: tensor([[1.7286e+01, 2.3059e+02, 8.0152e+02, 7.6841e+02],\n\
+    \       [4.8739e+01, 3.9926e+02, 2.4450e+02, 9.0250e+02],\n       [6.7027e+02,\
+    \ 3.8028e+02, 8.0986e+02, 8.7569e+02],\n       [2.2139e+02, 4.0579e+02, 3.4472e+02,\
+    \ 8.5739e+02],\n       [6.4347e-02, 2.5464e+02, 3.2288e+01, 3.2504e+02],\n   \
+    \    [0.0000e+00, 5.5101e+02, 6.7105e+01, 8.7394e+02]])\n```\n\n```\nxyxyn: tensor([[2.1340e-02,\
+    \ 2.1351e-01, 9.8953e-01, 7.1149e-01],\n       [6.0172e-02, 3.6969e-01, 3.0185e-01,\
+    \ 8.3565e-01],\n       [8.2749e-01, 3.5211e-01, 9.9982e-01, 8.1082e-01],\n   \
+    \    [2.7333e-01, 3.7573e-01, 4.2558e-01, 7.9388e-01],\n       [7.9441e-05, 2.3578e-01,\
+    \ 3.9862e-02, 3.0096e-01],\n       [0.0000e+00, 5.1019e-01, 8.2846e-02, 8.0920e-01]])\n\
+    ```\n\n\"cls: tensor([ 5., 0., 0., 0., 11., 0.])\" 对应于前面提到的 COCO 数据集中的 \"# Classes\"\
+    ，其中 \"5\" 是 \"bus\"，\"0\" 是 \"person\"，\"11\" 是 \"stop sign\"。\n\n\"conf: tensor([0.8705,\
+    \ 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])\" 表示每个检测的置信度分数。\n\n输出了其他信息，例如坐标。\n\n\
+    因此，我们可以看到 YOLOv8 的预测结果可以全面获取。\n\n当将预测结果集成到应用程序中时，例如，可以创建诸如“当使用 'cls' 检测到公交车时执行\
+    \ xx”或“当根据 'xyxy' 坐标在左上角检测到目标时执行 yy”之类的流程。它似乎非常通用。"
+  merge: 0
+  raw:
+  - '[PAGE 51]
+
+
+    Reference: [ultralytics - Predict - Arguments](https://github.com/ultralytics/ultralytics/blob/main/docs/en/modes/predict.md#arguments)
+
+
+    Due to the large number, we will pick and explain some of the representative ones.'
+  - '[PAGE 52]
+
+
+    # 1. source
+
+
+    Specifies the images, videos, or camera to be recognized by YOLOv8.
+
+
+    So far, we have specified URLs for image files and YouTube videos, but as mentioned
+    here, various formats such as video files, screenshots, and OpenCV (an open-source
+    image processing library) can be input.
+
+
+    For example, when using a webcam, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source=0, show=True)
+
+    ```
+
+
+    ※ "0" in "source=0" may vary depending on the environment, so if "0" does not
+    work, try changing the number to "1", "2", etc., to check if the webcam works.
+
+    ※ If a dialog asking for camera permission appears, grant it.
+
+    ※ It''s possible to omit "source=" in "source=0", but for clarity, this book will
+    not omit "source=".'
+  - '[PAGE 53]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_53_0.png)
+
+
+    Image of real-time object detection with a webcam
+
+
+    Press the "q" key to stop.
+
+
+    By changing "yolov8n.pt" to "yolov8n-seg.pt", real-time segmentation with a webcam
+    can be performed.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_53_1.png)
+
+
+    Image of real-time segmentation with a webcam'
+  - '[PAGE 54]
+
+
+    # 2. conf
+
+
+    Sets the confidence score threshold for displaying detected objects in boxes (the
+    confidence score is the number displayed on top of the box). The default value
+    is "0.25", meaning objects are considered detected if the score is above "0.25".
+    Let''s try changing it to "0.5" and execute.
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True,
+    conf=0.5)
+
+    ```
+
+
+    The results will be saved in "runs/detect/predict[n]/bus.jpg" under the project
+    folder. The "person" at the bottom left and "stop sign" at the top left, which
+    had scores below "0.5", will no longer be displayed.'
+  - '[PAGE 55]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_55_0.png)'
+  - '[PAGE 56]
+
+
+    # 6. show
+
+
+    When using a webcam or similar, setting "show=True" displays the object detection
+    process on the screen. For example, executing the source code shown in "1. source"
+    with "show=False" will operate the webcam, but nothing will be displayed on the
+    screen.
+
+
+    # 7. save
+
+
+    Setting "save=True" saves the prediction results in the "runs" folder as image
+    or video files. We have executed several commands with "save=True" so far.
+
+
+    # 11. hide_labels
+
+
+    Setting "hide_labels=True" will hide the labels. Executing this will result in
+    only the boxes being displayed, without any labels.'
+  - '[PAGE 57]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_57_0.png)'
+  - '[PAGE 58]
+
+
+    # 12. hide_conf
+
+
+    Setting "hide_conf=True" will hide the confidence scores. Executing this will
+    display only the labels and boxes, without confidence scores.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_58_0.png)'
+  - '[PAGE 59]
+
+
+    # 13. max_det
+
+
+    Specifies the maximum number of detections per image. The default value is "300",
+    allowing for simultaneous detection of up to 300 objects. If you need to detect
+    a large number of objects at once, such as in crowd detection, increase this value.
+
+
+    # 15. line_width
+
+
+    Adjusts the width of the box lines. For example, setting "line_width=1" will result
+    in thinner lines.'
+  - '[PAGE 60]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_60_0.png)'
+  - '[PAGE 61]
+
+
+    # 21. boxes
+
+
+    Setting "boxes=False" will hide the boxes. This is used, for example, when you
+    want to keep the display on the screen unchanged while obtaining only the prediction
+    results.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_61_0.png)'
+  - '[PAGE 62]
+
+
+    # 2.2. stream
+
+
+    Setting "stream=True" enables streaming. This is used when you want to process
+    and obtain prediction results in real-time.'
+  - '[PAGE 63]
+
+
+    # • Prediction Results
+
+
+    Next, let''s check what can be obtained as prediction results.
+
+
+    In summary, the following information can be obtained:
+
+
+    | No. | Prediction Result | Model | Description |
+
+    |---|---|---|---|
+
+    | 1 | Results.boxes | Detection | Related to bounding boxes |
+
+    | 2 | Results.masks | Segmentation | Related to masks |
+
+    | 3 | Results.probs | Classification | Related to class probabilities |
+
+    | 4 | Results.orig_img | All | The original image loaded into memory |
+
+    | 5 | Results.path | All | Path to the input image |
+
+
+    Reference: [ultralytics - Predict - Working with Results](https://docs.ultralytics.com/modes/predict/#working-with-results)
+
+
+    For 1-3, prediction results can be obtained for each model, while 4 and 5 are
+    common items.
+
+
+    Let''s break down the typical "Results.boxes" a bit more.
+
+
+    From "Results.boxes", you can specifically obtain the following values:'
+  - '[PAGE 64]
+
+
+    | No. | Results.boxes | Description |
+
+    |---|---|---|
+
+    | 1 | boxes.xyxy | Coordinates of the boxes in xyxy format |
+
+    | 2 | boxes.xywh | Coordinates of the boxes in xywh format |
+
+    | 3 | boxes.xyxyn | Coordinates of the boxes in xyxyn format |
+
+    | 4 | boxes.xywhn | Coordinates of the boxes in xywhn format |
+
+    | 5 | boxes.conf | Confidence scores |
+
+    | 6 | boxes.cls | Class |
+
+    | 7 | boxes.data | Box data (tensor of items 1, 5, 6) |
+
+
+    Reference: [ultralytics - Predict - Properties and conversions](https://docs.ultralytics.com/modes/predict/#boxes)
+
+
+    You can see that the coordinates of the box and the values of the prediction results
+    are obtained.
+
+
+    Regarding "class", since YOLOv8 is trained on the COCO dataset, it corresponds
+    to the 80 types listed in the COCO dataset''s "# Classes".
+
+
+    Now, let''s actually run it and check. For now, let''s dump everything in "Results.boxes".
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+    ```'
+  - "[PAGE 65]\n\n```\n# Load the model\nmodel = YOLO(\"yolov8n.pt\")\n\n# Execute\
+    \ the prediction\nresults = model.predict(source=\"https://ultralytics.com/images/bus.jpg\"\
+    , save=True)\n\nfor result in results:\n    print(result.boxes)\n```\n\nThe following\
+    \ output will be displayed in the Command Prompt (Terminal). Since six objects\
+    \ were detected, they are output as tensors of six elements each.\n\n```\n~ omitted\
+    \ ~\n\ncls: tensor([ 5., 0., 0., 0., 11., 0.])\nconf: tensor([0.8705, 0.8690,\
+    \ 0.8536, 0.8193, 0.3461, 0.3013])\ndata: tensor([[1.7286e+01, 2.3059e+02, 8.0152e+02,\
+    \ 7.6841e+02, 8.7055e-01, 5.0000e+00],\n        [4.8739e+01, 3.9926e+02, 2.4450e+02,\
+    \ 9.0250e+02, 8.6898e-01, 0.0000e+00],\n        [6.7027e+02, 3.8028e+02, 8.0986e+02,\
+    \ 8.7569e+02, 8.5360e-01, 0.0000e+00],\n        [2.2139e+02, 4.0579e+02, 3.4472e+02,\
+    \ 8.5739e+02, 8.1931e-01, 0.0000e+00],\n        [6.4347e-02, 2.5464e+02, 3.2288e+01,\
+    \ 3.2504e+02, 3.4607e-01, 1.1000e+01],\n```"
+  - "[PAGE 66]\n\n```\n[0.0000e+00, 5.5101e+02, 6.7105e+01, 8.7394e+02, 3.0129e-01,\
+    \ 0.0000e+00]])\n```\n\n~ omitted ~\n\n```\nxywh: tensor([[409.4020, 499.4990,\
+    \ 784.2325, 537.8136],\n       [146.6206, 650.8826, 195.7623, 503.2372],\n   \
+    \    [740.0637, 627.9874, 139.5888, 495.4068],\n       [283.0555, 631.5919, 123.3234,\
+    \ 451.6003],\n       [ 16.1764, 289.8419, 32.2241, 70.3949],\n       [ 33.5525,\
+    \ 712.4718, 67.1049, 322.9276]])\n```\n\n```\nxywhn: tensor([[0.5054, 0.4625,\
+    \ 0.9682, 0.4980],\n       [0.1810, 0.6027, 0.2417, 0.4660],\n       [0.9137,\
+    \ 0.5815, 0.1723, 0.4587],\n       [0.3495, 0.5848, 0.1523, 0.4181],\n       [0.0200,\
+    \ 0.2684, 0.0398, 0.0652],\n       [0.0414, 0.6597, 0.0828, 0.2990]])\n```\n\n\
+    ```\nxyxy: tensor([[1.7286e+01, 2.3059e+02, 8.0152e+02, 7.6841e+02],\n       [4.8739e+01,\
+    \ 3.9926e+02, 2.4450e+02, 9.0250e+02],\n       [6.7027e+02, 3.8028e+02, 8.0986e+02,\
+    \ 8.7569e+02],\n       [2.2139e+02, 4.0579e+02, 3.4472e+02, 8.5739e+02],\n```"
+  - '[PAGE 67]
+
+
+    ```
+
+    [6.4347e-02, 2.5464e+02, 3.2288e+01, 3.2504e+02],
+
+    [0.0000e+00, 5.5101e+02, 6.7105e+01, 8.7394e+02]])
+
+    xyxyn: tensor([[2.1340e-02, 2.1351e-01, 9.8953e-01, 7.1149e-01],
+
+    [6.0172e-02, 3.6969e-01, 3.0185e-01, 8.3565e-01],
+
+    [8.2749e-01, 3.5211e-01, 9.9982e-01, 8.1082e-01],
+
+    [2.7333e-01, 3.7573e-01, 4.2558e-01, 7.9388e-01],
+
+    [7.9441e-05, 2.3578e-01, 3.9862e-02, 3.0096e-01],
+
+    [0.0000e+00, 5.1019e-01, 8.2846e-02, 8.0920e-01]])
+
+    ```
+
+
+    "cls: tensor([ 5., 0., 0., 0., 11., 0.])" corresponds to the "# Classes" in the
+    COCO dataset mentioned earlier, where "5" is "bus", "0" is "person", and "11"
+    is "stop sign".
+
+
+    "conf: tensor([0.8705, 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])" represents the
+    confidence scores for each detection.
+
+
+    Other information such as coordinates is output.
+
+
+    Thus, we can see that YOLOv8''s prediction results can be obtained comprehensively.
+
+
+    When integrating prediction results into an app, for example, you can create processes
+    like "do xx when a bus is detected using ''cls''" or "do yy when an object is
+    detected in the top left corner based on ''xyxy'' coordinates". It seems quite
+    versatile.'
+- md: "## Chapter 3-6: Implementing Applications with YOLOv8\n\nIn this chapter, we\
+    \ will implement a simple Python application utilizing YOLOv8's prediction results.\
+    \ Here, we will create an app that displays a message when \"cup\" is detected\
+    \ by YOLOv8. Since we want to modify the camera image, we will use OpenCV (an\
+    \ open-source image processing library) for real-time image processing. (The license\
+    \ for OpenCV 4.5 and later is Apache License 2.0.) Now, let's get started.\n\n\
+    (1) Install OpenCV if it's not already installed. (It's generally installed along\
+    \ with \"ultralytics.\")\n\n- To check installation, execute the following command\
+    \ in the Command Prompt (Terminal):\n\n```\npip list\n```\n\n→ If \"opencv-python\"\
+    \ is listed, it's already installed.\n\n- If it's not installed, execute the following\
+    \ command to install it:\n\n```\npip install opencv-python\n```\n\n(2) Add an\
+    \ empty \"yolo_app.py\" file under the project folder.\n\n(3) Create a process\
+    \ to operate the webcam with OpenCV. Write the following in the \"yolo_app.py\"\
+    \ file:\n\n- yolo_app.py (new)\n\n```python\nimport cv2\n\n# Start capturing from\
+    \ the camera\ncap = cv2.VideoCapture(0) # \"0\" may need to be changed depending\
+    \ on the environment\n\nwhile True:\n    # Read image from the camera\n    ret,\
+    \ frame = cap.read()\n\n    # Display the image\n    cv2.imshow('frame',frame)\n\
+    \n    # Wait for key input\n    if cv2.waitKey(1) & 0xFF == ord('q'):\n      \
+    \  break\n\n# Release the capture\ncap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n\
+    ```\n\n\"cap = cv2.VideoCapture(0)\" - \"0\" may vary depending on the environment,\
+    \ so if \"0\" doesn't work, try changing the number to \"1\", \"2\", etc., to\
+    \ check if the webcam works.\n\n(4) Try executing it.\n\nEnter the following in\
+    \ the Command Prompt (Terminal) and execute:\n\n```\npython yolo_app.py\n```\n\
+    \nIf the webcam image is displayed, it's a success.\n\nPress the \"q\" key to\
+    \ stop.\n\n(5) Modify it to detect objects with YOLOv8.\n\nChange \"yolo_app.py\"\
+    \ as follows. (Changes are marked with \" ★★ Added ★★ \" and \" ★★ Changed ★★\
+    \ \".)\n\n- yolo_app.py (modified)\n\n```python\nimport cv2\nfrom ultralytics\
+    \ import YOLO # ★★ Added ★★\n\n# Start capturing from the camera\ncap = cv2.VideoCapture(0)\
+    \ # \"0\" may need to be changed depending on the environment\n\n# Load the model\
+    \ ★★ Added ★★\nmodel = YOLO(\"yolov8n.pt\")\n\nwhile True:\n    # Read image from\
+    \ the camera\n    ret, frame = cap.read()\n\n    # Execute the prediction ★★ Added\
+    \ ★★\n    results = model.predict(source=frame, show=True)\n\n    # Display the\
+    \ image ★★ Changed ★★\n    # cv2.imshow( ‘frame',frame)\n\n    # Wait for key\
+    \ input\n    if cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n\n# Release\
+    \ the capture\ncap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n\
+    ```\n\n\"results = model.predict(source=frame, show=True)\" - Here, the camera\
+    \ capture obtained with OpenCV is passed to YOLOv8.\n\n(6) Try executing it again.\n\
+    \nMake sure \"cap = cv2.VideoCapture(0)\" is correctly modified according to your\
+    \ environment, then enter the following in the Command Prompt (Terminal) and execute:\n\
+    \n```\npython yolo_app.py\n```\n\nIf object detection boxes by YOLOv8 are displayed\
+    \ on the webcam image, it's a success.\n\n![](img/527da0a1d869095819c703160cfdec4a_75_0.png)\n\
+    \nImage of real-time object detection with a webcam\n\n(7) Add a process to display\
+    \ a message in the camera image.\n\nModify \"yolo_app.py\" as follows. (Changes\
+    \ are marked with \" ★★ Added ★★ \".)\n\n- yolo_app.py (modified)\n\n```python\n\
+    import cv2\nfrom ultralytics import YOLO\n\n# Start capturing from the camera\n\
+    cap = cv2.VideoCapture(0) # \"0\" may need to be changed depending on the environment\n\
+    \n# Load the model\nmodel = YOLO(\"yolov8n.pt\")\n\n# Set a message ★★ Added ★★\n\
+    message = \"Please give me a cup.\"\n\nwhile True:\n    # Read image from the\
+    \ camera\n    ret, frame = cap.read()\n\n    # Display the message ★★ Added ★★\n\
+    \    cv2.putText(frame, message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255,\
+    \ 0), 3)\n\n    # Display the image\n    # cv2.imshow('frame',frame)\n\n    #\
+    \ Execute the prediction\n    results = model.predict(source=frame, show=True)\n\
+    \n    # Wait for key input\n    if cv2.waitKey(1) & 0xFF == ord('q'):\n      \
+    \  break\n\n# Release the capture\ncap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n\
+    ```\n\nThe message \"Please give me a cup.\" will be displayed at the top left\
+    \ of the camera image. \"cv2.putText(frame, message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX,\
+    \ 2, (0, 255, 0), 3)\" - The parameters mean the following:\n\n- (50, 50): The\
+    \ position coordinates for displaying\n- cv2.FONT_HERSHEY_SIMPLEX: The font\n\
+    - 2: The font size\n- (0, 255, 0): The font color\n- 3: The font thickness\n\n\
+    Adjust the above values if there are issues such as the text overflowing due to\
+    \ your environment.\n\n(8) Add a process to display a new message when \"cup\"\
+    \ is detected.\n\nModify \"yolo_app.py\" as follows. (Changes are marked with\
+    \ \" ★★ Added ★★ \".)\n\n- yolo_app.py (modified)\n\n```python\nimport cv2\nfrom\
+    \ ultralytics import YOLO\n\n# Start capturing from the camera\ncap = cv2.VideoCapture(0)\
+    \ # \"0\" may need to be changed depending on the environment\n\n# Load the model\n\
+    model = YOLO(\"yolov8n.pt\")\n\n# Set a message\nmessage = \"Please give me a\
+    \ cup.\"\n\n# Cup detection flag ★★ Added ★★\ncup_flg = False\n\n# Cup ID ★★ Added\
+    \ ★★\nCUP_ID = 41\n\nwhile True:\n    # Read image from the camera\n    ret, frame\
+    \ = cap.read()\n\n    # Display the message\n    cv2.putText(frame, message, (50,\
+    \ 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)\n\n    # If a cup is detected,\
+    \ display the message ★★ Added ★★\n    if cup_flg:\n        cv2.putText(frame,\
+    \ 'Thank you!', (50, 120), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 255), 3)\n\n  \
+    \  # Display the image\n    # cv2.imshow('frame',frame)\n\n    # Execute the prediction\n\
+    \    results = model.predict(source=frame, show=True)\n\n    # Get prediction\
+    \ results ★★ Added ★★\n    for result in results:\n        for cls in result.boxes.cls:\n\
+    \            cls_num = int(cls.item())\n            print(cls_num)\n\n       \
+    \     # If a cup is detected, set the flag to True ★★ Added ★★\n            if\
+    \ (cls_num == CUP_ID):\n                cup_flg = True\n\n    # Wait for key input\n\
+    \    if cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n\n# Release the capture\n\
+    cap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n```\n\nWhen \"\
+    cup\" is detected, \"cup_flg\" is set to \"True\", and the message \"Thank you!\"\
+    \ is displayed. It's simple.\n\n\"CUP_ID\" is set to \"41\" because \"cup\" is\
+    \ \"41\" in the COCO dataset.\n\n(9) It's complete. Let's execute it.\n\nEnter\
+    \ the following in the Command Prompt (Terminal) and execute:\n\n```\npython yolo_app.py\n\
+    ```\n\nTry holding up a cup to the webcam. If the message \"Thank you!\" is displayed\
+    \ when the cup is detected (in red text at the top left of the screen), it's a\
+    \ success.\n\n![](img/527da0a1d869095819c703160cfdec4a_81_0.png)\n\n↓ Detecting\
+    \ \"cup\"\n\n![](img/527da0a1d869095819c703160cfdec4a_82_0.png)\n\n\"Thank you!\"\
+    \ in red text at the top left of the screen\n\nThis time, we simply created an\
+    \ app that displays a message when a \"cup\" is detected.\n\nWhile we only used\
+    \ the detection result of a specific object this time, combining it with coordinate\
+    \ information or using detection results of multiple objects can make it applicable\
+    \ in various scenarios.\n\nFor example, the following cases can be considered:\n\
+    \n## Practical Applications (Examples) (Reiterated)\n\n- Using detected specific\
+    \ objects as the eyes of a robot arm\n- Using the detection of specific objects\
+    \ as a key for cryptographic keys\n- Using the detection of specific objects to\
+    \ trigger mechanisms in puzzle-solving\n\nand so on\n\nThis concludes the chapter.\n\
+    \n## Chapter 4: In Conclusion\n\nWell done.\n\nI hope this serves as a starting\
+    \ point for all readers to create their own applications using YOLOv8.\n\nFurthermore,\
+    \ I would be extremely grateful if you could leave a comment if you have any questions\
+    \ or feedback."
+  mdcn: "## 第3-6章：使用YOLOv8实现应用程序\n\n在本章中，我们将实现一个利用YOLOv8预测结果的简单Python应用程序。这里，我们将创建一个当YOLOv8检测到“杯子”时显示消息的应用。由于我们希望修改摄像头图像，我们将使用OpenCV（一个开源图像处理库）进行实时图像处理。（OpenCV\
+    \ 4.5及更高版本的许可证是Apache License 2.0。）现在，让我们开始吧。\n\n(1) 如果尚未安装OpenCV，请安装它。（通常随“ultralytics”一起安装。）\n\
+    \n- 要检查安装情况，请在命令提示符（终端）中执行以下命令：\n\n```\npip list\n```\n\n→ 如果列出了“opencv-python”，则表示已安装。\n\
+    \n- 如果未安装，请执行以下命令进行安装：\n\n```\npip install opencv-python\n```\n\n(2) 在项目文件夹下添加一个空的“yolo_app.py”文件。\n\
+    \n(3) 创建一个使用OpenCV操作网络摄像头的过程。在“yolo_app.py”文件中写入以下内容：\n\n- yolo_app.py（新建）\n\n\
+    ```python\nimport cv2\n\n# Start capturing from the camera\ncap = cv2.VideoCapture(0)\
+    \ # \"0\" may need to be changed depending on the environment\n\nwhile True:\n\
+    \    # Read image from the camera\n    ret, frame = cap.read()\n\n    # Display\
+    \ the image\n    cv2.imshow('frame',frame)\n\n    # Wait for key input\n    if\
+    \ cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n\n# Release the capture\n\
+    cap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n```\n\n“cap = cv2.VideoCapture(0)”\
+    \ - “0”可能因环境而异，因此如果“0”不起作用，请尝试将数字更改为“1”、“2”等，以检查网络摄像头是否工作。\n\n(4) 尝试执行它。\n\n在命令提示符（终端）中输入以下内容并执行：\n\
+    \n```\npython yolo_app.py\n```\n\n如果显示了网络摄像头图像，则表示成功。\n\n按“q”键停止。\n\n(5) 修改它以使用YOLOv8检测对象。\n\
+    \n按如下方式更改“yolo_app.py”。（更改处标有“ ★★ 已添加 ★★ ”和“ ★★ 已更改 ★★ ”。）\n\n- yolo_app.py（已修改）\n\
+    \n```python\nimport cv2\nfrom ultralytics import YOLO # ★★ 已添加 ★★\n\n# Start capturing\
+    \ from the camera\ncap = cv2.VideoCapture(0) # \"0\" may need to be changed depending\
+    \ on the environment\n\n# Load the model ★★ 已添加 ★★\nmodel = YOLO(\"yolov8n.pt\"\
+    )\n\nwhile True:\n    # Read image from the camera\n    ret, frame = cap.read()\n\
+    \n    # Execute the prediction ★★ 已添加 ★★\n    results = model.predict(source=frame,\
+    \ show=True)\n\n    # Display the image ★★ 已更改 ★★\n    # cv2.imshow( ‘frame',frame)\n\
+    \n    # Wait for key input\n    if cv2.waitKey(1) & 0xFF == ord('q'):\n      \
+    \  break\n\n# Release the capture\ncap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n\
+    ```\n\n“results = model.predict(source=frame, show=True)” - 这里，使用OpenCV获取的摄像头捕获被传递给YOLOv8。\n\
+    \n(6) 再次尝试执行。\n\n确保“cap = cv2.VideoCapture(0)”已根据您的环境正确修改，然后在命令提示符（终端）中输入以下内容并执行：\n\
+    \n```\npython yolo_app.py\n```\n\n如果YOLOv8的目标检测框显示在网络摄像头图像上，则表示成功。\n\n![](img/527da0a1d869095819c703160cfdec4a_75_0.png)\n\
+    \n使用网络摄像头进行实时目标检测的图像\n\n(7) 添加一个在摄像头图像中显示消息的过程。\n\n按如下方式修改“yolo_app.py”。（更改处标有“\
+    \ ★★ 已添加 ★★ ”。）\n\n- yolo_app.py（已修改）\n\n```python\nimport cv2\nfrom ultralytics\
+    \ import YOLO\n\n# Start capturing from the camera\ncap = cv2.VideoCapture(0)\
+    \ # \"0\" may need to be changed depending on the environment\n\n# Load the model\n\
+    model = YOLO(\"yolov8n.pt\")\n\n# Set a message ★★ 已添加 ★★\nmessage = \"Please\
+    \ give me a cup.\"\n\nwhile True:\n    # Read image from the camera\n    ret,\
+    \ frame = cap.read()\n\n    # Display the message ★★ 已添加 ★★\n    cv2.putText(frame,\
+    \ message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)\n\n    # Display\
+    \ the image\n    # cv2.imshow('frame',frame)\n\n    # Execute the prediction\n\
+    \    results = model.predict(source=frame, show=True)\n\n    # Wait for key input\n\
+    \    if cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n\n# Release the capture\n\
+    cap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n```\n\n消息“Please\
+    \ give me a cup.”将显示在摄像头图像的左上角。“cv2.putText(frame, message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX,\
+    \ 2, (0, 255, 0), 3)” - 参数含义如下：\n\n- (50, 50)：显示的位置坐标\n- cv2.FONT_HERSHEY_SIMPLEX：字体\n\
+    - 2：字体大小\n- (0, 255, 0)：字体颜色\n- 3：字体粗细\n\n如果由于您的环境导致文本溢出等问题，请调整上述值。\n\n(8) 添加一个当检测到“杯子”时显示新消息的过程。\n\
+    \n按如下方式修改“yolo_app.py”。（更改处标有“ ★★ 已添加 ★★ ”。）\n\n- yolo_app.py（已修改）\n\n```python\n\
+    import cv2\nfrom ultralytics import YOLO\n\n# Start capturing from the camera\n\
+    cap = cv2.VideoCapture(0) # \"0\" may need to be changed depending on the environment\n\
+    \n# Load the model\nmodel = YOLO(\"yolov8n.pt\")\n\n# Set a message\nmessage =\
+    \ \"Please give me a cup.\"\n\n# Cup detection flag ★★ 已添加 ★★\ncup_flg = False\n\
+    \n# Cup ID ★★ 已添加 ★★\nCUP_ID = 41\n\nwhile True:\n    # Read image from the camera\n\
+    \    ret, frame = cap.read()\n\n    # Display the message\n    cv2.putText(frame,\
+    \ message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)\n\n    # If\
+    \ a cup is detected, display the message ★★ 已添加 ★★\n    if cup_flg:\n        cv2.putText(frame,\
+    \ 'Thank you!', (50, 120), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 255), 3)\n\n  \
+    \  # Display the image\n    # cv2.imshow('frame',frame)\n\n    # Execute the prediction\n\
+    \    results = model.predict(source=frame, show=True)\n\n    # Get prediction\
+    \ results ★★ 已添加 ★★\n    for result in results:\n        for cls in result.boxes.cls:\n\
+    \            cls_num = int(cls.item())\n            print(cls_num)\n\n       \
+    \     # If a cup is detected, set the flag to True ★★ 已添加 ★★\n            if (cls_num\
+    \ == CUP_ID):\n                cup_flg = True\n\n    # Wait for key input\n  \
+    \  if cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n\n# Release the capture\n\
+    cap.release()\n\n# Close all windows\ncv2.destroyAllWindows()\n```\n\n当检测到“杯子”时，“cup_flg”被设置为“True”，并显示消息“Thank\
+    \ you!”。很简单。\n\n“CUP_ID”设置为“41”，因为在COCO数据集中“杯子”是“41”。\n\n(9) 完成了。让我们执行它。\n\n在命令提示符（终端）中输入以下内容并执行：\n\
+    \n```\npython yolo_app.py\n```\n\n尝试将杯子举到网络摄像头前。如果检测到杯子时显示消息“Thank you!”（屏幕左上角的红色文本），则表示成功。\n\
+    \n![](img/527da0a1d869095819c703160cfdec4a_81_0.png)\n\n↓ 检测到“杯子”\n\n![](img/527da0a1d869095819c703160cfdec4a_82_0.png)\n\
+    \n屏幕左上角的红色文本“Thank you!”\n\n这次，我们简单地创建了一个当检测到“杯子”时显示消息的应用程序。\n\n虽然这次我们只使用了特定对象的检测结果，但将其与坐标信息结合或使用多个对象的检测结果，可以使其适用于各种场景。\n\
+    \n例如，可以考虑以下情况：\n\n## 实际应用（示例）（重申）\n\n- 使用检测到的特定对象作为机械臂的眼睛\n- 使用特定对象的检测作为加密密钥的密钥\n\
+    - 使用特定对象的检测来触发解谜机制\n\n等等\n\n本章到此结束。\n\n## 第4章：总结\n\n做得好。\n\n我希望这能成为所有读者使用YOLOv8创建自己应用程序的起点。\n\
+    \n此外，如果您有任何问题或反馈，我将非常感激您能留下评论。"
+  merge: 0
+  raw:
+  - '[PAGE 68]
+
+
+    This concludes the chapter.
+
+
+    So far, we have learned the basic usage of YOLOv8.
+
+
+    Next, as the final step, we will implement a simple application using what we
+    have learned.'
+  - '[PAGE 69]
+
+
+    # Chapter 3-6:
+
+    Implementing Applications
+
+    with YOLOv8'
+  - '[PAGE 70]
+
+
+    In this chapter, we will implement a simple Python application utilizing YOLOv8''s
+    prediction results. Here, we will create an app that displays a message when "cup"
+    is detected by YOLOv8. Since we want to modify the camera image, we will use OpenCV
+    (an open-source image processing library) for real-time image processing. (The
+    license for OpenCV 4.5 and later is Apache License 2.0.) Now, let''s get started.
+
+
+    (1) Install OpenCV if it''s not already installed. (It''s generally installed
+    along with "ultralytics.")
+
+
+    +   - To check installation
+
+    execute the following command in the Command Prompt (Terminal):
+
+
+    ```
+
+    pip list
+
+    ```
+
+
+    → If "opencv-python" is listed, it''s already installed.
+
+
+    +   - If it''s not installed
+
+    execute the following command to install it:
+
+
+    ```
+
+    pip install opencv-python
+
+    ```
+
+
+    (2) Add an empty "yolo_app.py" file under the project folder.
+
+
+    (3) Create a process to operate the webcam with OpenCV. Write the following in
+    the "yolo_app.py" file:
+
+
+    +   - yolo_app.py (new)'
+  - "[PAGE 71]\n\n```\nimport cv2\n\n# Start capturing from the camera\ncap = cv2.VideoCapture(0)\
+    \ # \"0\" may need to be changed depending on the environment\n\nwhile True:\n\
+    \    # Read image from the camera\n    ret, frame = cap.read()\n\n    # Display\
+    \ the image\n    cv2.imshow('frame',frame)\n\n    # Wait for key input\n    if\
+    \ cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n\n# Release the capture\n\
+    cap.release()\n\n# Close all windows\n```"
+  - '[PAGE 72]
+
+
+    ```
+
+    cv2.destroyAllWindows()
+
+    ```
+
+
+    "cap = cv2.VideoCapture(0)" - "0" may vary depending on the environment, so if
+    "0" doesn''t work, try changing the number to "1", "2", etc., to check if the
+    webcam works.
+
+
+    (4) Try executing it.
+
+
+    Enter the following in the Command Prompt (Terminal) and execute:
+
+
+    ```
+
+    python yolo_app.py
+
+    ```
+
+
+    If the webcam image is displayed, it''s a success.
+
+
+    Press the "q" key to stop.
+
+
+    (5) Modify it to detect objects with YOLOv8.
+
+
+    Change "yolo_app.py" as follows. (Changes are marked with " ★★ Added ★★ " and
+    " ★★ Changed ★★ ".)
+
+
+    +   - yolo_app.py (modified)
+
+
+    ```
+
+    import cv2
+
+    from ultralytics import YOLO # ★★ Added ★★
+
+    ```'
+  - "[PAGE 73]\n\n```\n# Start capturing from the camera\ncap = cv2.VideoCapture(0)\
+    \ # \"0\" may need to be changed depending on the environment\n\n# Load the model\
+    \ ★★ Added ★★\nmodel = YOLO(\"yolov8n.pt\")\n\nwhile True:\n    # Read image from\
+    \ the camera\n    ret, frame = cap.read()\n\n    # Execute the prediction ★★ Added\
+    \ ★★\n    results = model.predict(source=frame, show=True)\n\n    # Display the\
+    \ image ★★ Changed ★★\n    # cv2.imshow( ‘frame',frame)\n\n    # Wait for key\
+    \ input\n    if cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n```"
+  - '[PAGE 74]
+
+
+    ```
+
+    # Release the capture
+
+    cap.release()
+
+
+    # Close all windows
+
+    cv2.destroyAllWindows()
+
+    ```
+
+
+    "results = model.predict(source=frame, show=True)" - Here, the camera capture
+    obtained with OpenCV is passed to YOLOv8.
+
+
+    (6) Try executing it again.
+
+
+    Make sure "cap = cv2.VideoCapture(0)" is correctly modified according to your
+    environment, then enter the following in the Command Prompt (Terminal) and execute:
+
+
+    ```
+
+    python yolo_app.py
+
+    ```
+
+
+    If object detection boxes by YOLOv8 are displayed on the webcam image, it''s a
+    success.'
+  - '[PAGE 75]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_75_0.png)
+
+
+    Image of real-time object detection with a webcam
+
+
+    (7) Add a process to display a message in the camera image.
+
+
+    Modify "yolo_app.py" as follows. (Changes are marked with " ★★ Added ★★ ".)
+
+
+    +   - yolo_app.py (modified)
+
+
+    ```
+
+    import cv2
+
+    from ultralytics import YOLO
+
+
+    # Start capturing from the camera
+
+    cap = cv2.VideoCapture(0) # "0" may need to be changed depending on the environment
+
+
+    # Load the model
+
+    ```'
+  - "[PAGE 76]\n\n```\nmodel = YOLO(\"yolov8n.pt\")\n\n# Set a message ★★ Added ★★\n\
+    message = \"Please give me a cup.\"\n\nwhile True:\n    # Read image from the\
+    \ camera\n    ret, frame = cap.read()\n\n    # Display the message ★★ Added ★★\n\
+    \    cv2.putText(frame, message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255,\
+    \ 0), 3)\n\n    # Display the image\n    # cv2.imshow('frame',frame)\n\n    #\
+    \ Execute the prediction\n    results = model.predict(source=frame, show=True)\n\
+    \n    # Wait for key input\n    if cv2.waitKey(1) & 0xFF == ord('q'):\n```"
+  - '[PAGE 77]
+
+
+    ```
+
+    break
+
+
+    # Release the capture
+
+    cap.release()
+
+
+    # Close all windows
+
+    cv2.destroyAllWindows()
+
+    ```
+
+
+    The message "Please give me a cup."
+
+
+    will be displayed at the top left of the camera image. "cv2.putText(frame, message,
+    (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)" - The parameters mean
+    the following:
+
+
+    +   - (50, 50): The position coordinates for displaying
+
+    - cv2.FONT_HERSHEY_SIMPLEX: The font
+
+    - 2: The font size
+
+    - (0, 255, 0): The font color
+
+    - 3: The font thickness
+
+
+    Adjust the above values if there are issues such as the text overflowing due to
+    your environment.'
+  - '[PAGE 78]
+
+
+    (8) Add a process to display a new message when "cup" is detected.
+
+
+    Modify "yolo_app.py" as follows. (Changes are marked with " ★★ Added ★★ ".)
+
+
+    +   - yolo_app.py (modified)
+
+
+    ```
+
+    import cv2
+
+    from ultralytics import YOLO
+
+
+    # Start capturing from the camera
+
+    cap = cv2.VideoCapture(0) # "0" may need to be changed depending on the environment
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Set a message
+
+    message = "Please give me a cup."
+
+
+    # Cup detection flag ★★ Added ★★
+
+    cup_flg = False
+
+
+    # Cup ID ★★ Added ★★
+
+    ```'
+  - "[PAGE 79]\n\n```\nCUP_ID = 41\n\nwhile True:\n    # Read image from the camera\n\
+    \    ret, frame = cap.read()\n\n    # Display the message\n    cv2.putText(frame,\
+    \ message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)\n\n    # If\
+    \ a cup is detected, display the message ★★ Added ★★\n    if cup_flg:\n      \
+    \  cv2.putText(frame, 'Thank you!', (50, 120), cv2.FONT_HERSHEY_SIMPLEX, 2, (0,\
+    \ 0, 255), 3)\n\n    # Display the image\n    # cv2.imshow('frame',frame)\n\n\
+    \    # Execute the prediction\n    results = model.predict(source=frame, show=True)\n\
+    \n    # Get prediction results ★★ Added ★★\n```"
+  - "[PAGE 80]\n\n```\nfor result in results:\n    for cls in result.boxes.cls:\n\
+    \        cls_num = int(cls.item())\n        print(cls_num)\n\n        # If a cup\
+    \ is detected, set the flag to True ★★ Added ★★\n        if (cls_num == CUP_ID):\n\
+    \            cup_flg = True\n\n    # Wait for key input\n    if cv2.waitKey(1)\
+    \ & 0xFF == ord('q'):\n        break\n\n# Release the capture\ncap.release()\n\
+    \n# Close all windows\ncv2.destroyAllWindows()\n```\n\nWhen \"cup\" is detected,\
+    \ \"cup_flg\" is set to \"True\", and the message \"Thank you!\" is displayed.\
+    \ It's simple."
+  - '[PAGE 81]
+
+
+    "CUP_ID" is set to "41" because "cup" is "41" in the COCO dataset.
+
+
+    (9) It''s complete. Let''s execute it.
+
+
+    Enter the following in the Command Prompt (Terminal) and execute:
+
+
+    ```
+
+    python yolo_app.py
+
+    ```
+
+
+    Try holding up a cup to the webcam. If the message "Thank you!" is displayed when
+    the cup is detected (in red text at the top left of the screen), it''s a success.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_81_0.png)
+
+
+    ↓ Detecting "cup"'
+  - '[PAGE 82]
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_82_0.png)
+
+
+    "Thank you!" in red text at the top left of the screen
+
+
+    This time, we simply created an app that displays a message when a "cup" is detected.
+
+
+    While we only used the detection result of a specific object this time, combining
+    it with coordinate information or using detection results of multiple objects
+    can make it applicable in various scenarios.
+
+
+    For example, the following cases can be considered:
+
+
+    # Practical Applications (Examples) (Reiterated)
+
+
+    +   - Using detected specific objects as the eyes of a robot arm
+
+    - Using the detection of specific objects as a key for cryptographic keys
+
+    - Using the detection of specific objects to trigger mechanisms in puzzle-solving'
+  - '[PAGE 83]
+
+
+    and so on
+
+
+    This concludes the chapter.'
+  - '[PAGE 84]
+
+
+    # Chapter 4:
+
+    In Conclusion'
+  - '[PAGE 85]
+
+
+    Well done.
+
+
+    I hope this serves as a starting point for all readers to create their own applications
+    using YOLOv8.
+
+
+    Furthermore, I would be extremely grateful if you could leave a comment if you
+    have any questions or feedback.'
+- md: '## Introduction to YOLO v8 Development
+
+
+    From the basic usage of YOLO v8 to implementing applications
+
+
+    First Edition Published on March 1, 2024
+
+
+    Author: Joe'
+  mdcn: '## YOLO v8 开发入门
+
+
+    从 YOLO v8 的基础用法到实现应用
+
+
+    第一版发布于 2024 年 3 月 1 日
+
+
+    作者：Joe'
+  merge: 0
+  raw:
+  - '[PAGE 86]
+
+
+    # Introduction to YOLO v8 Development
+
+
+    From the basic usage of YOLO v8 to implementing applications
+
+
+    First Edition Published on March 1, 2024
+
+
+    Author：Joe'
+pages:
+- img_proc: true
+  md: 'Using Python
+
+
+    Building to Understand
+
+
+    # Introduction to YOLO v8 Development
+
+
+    From the basic usage of YOLO v8 to implementing applications
+
+
+    Understanding by Doing! Acquire Practical Skills!
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_0_0.png)
+
+
+    By Joe'
+  merge: -1
+  pgno: 0
+- img_proc: true
+  md: '# # Introduction
+
+
+    Thank you for picking up this book.
+
+
+    In it, we will learn by actually using YOLOv8. Starting with the basics, we will
+    gradually progress to building real-time object detection applications using YOLOv8.
+
+
+    By experiencing and understanding YOLOv8 in depth, I hope it will inspire you
+    to create your own unique applications.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_1_0.png)
+
+
+    Apply YOLOv8 to free materials'
+  merge: -1
+  pgno: 1
+- img_proc: true
+  md: '# # Table of Contents
+
+
+    Introduction
+
+
+    Chapter 1: Overview
+
+
+    +   1.1 Preface
+
+    1.2 What is YOLO?
+
+    1.3 YOLOv8 License
+
+    1.4 Key Points of This Book
+
+
+    Chapter 2: Preparing for Implementation
+
+
+    +   2.1 Environment
+
+    2.2 Workflow of Implementation
+
+
+    Chapter 3: Implementation Steps
+
+
+    +   Chapter 3-1: Setting Up Python Virtual Environment
+
+    Chapter 3-2: How to Run YOLOv8
+
+    Chapter 3-3: Modes of YOLOv8
+
+    Chapter 3-4: YOLOv8 Models
+
+    Chapter 3-5: Predictions with YOLOv8'
+  merge: -1
+  pgno: 2
+- img_proc: true
+  md: '# Chapter 3-6: Implementing Applications with YOLOv8
+
+
+    # Chapter 4: In Conclusion'
+  merge: -1
+  pgno: 3
+- img_proc: true
+  md: '# # Chapter 1: Overview'
+  merge: -1
+  pgno: 4
+- img_proc: true
+  md: '# 1.1 Preface
+
+
+    In this book, you will learn the basic usage of YOLOv8 and implement simple Python
+    applications utilizing the results detected by YOLOv8 in real-time.
+
+
+    While there is an abundance of guides explaining YOLOv8, there are few that delve
+    into how to use the detection results with YOLOv8. However, when employing YOLOv8
+    in business scenarios, it is considered crucial not only to perform object detection
+    but also to understand how to integrate these detections into custom applications.
+
+
+    After learning the basic commands and usage of YOLOv8, this book will guide you
+    through detecting objects in real-time video captured by a webcam and implementing
+    a Python application that utilizes these detection results.'
+  merge: -1
+  pgno: 5
+- img_proc: true
+  md: '# 1.2 What is YOLO?
+
+
+    YOLO (You Only Look Once) is a deep learning-based algorithm designed for detecting
+    objects within images. The objective of object detection tasks is to identify
+    objects in images and pinpoint their locations. YOLO accomplishes this task by
+    examining the image only once, enabling it to perform both rapidly and efficiently.
+    This makes it highly suitable for real-time applications and video processing.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_6_0.png)'
+  merge: -1
+  pgno: 6
+- img_proc: true
+  md: "# Features of YOLO\n\n+   - Balance of Speed and Accuracy\n  YOLO operates\
+    \ at incredibly high speeds, making it capable of object detection in real-time.\
+    \ Continuous improvements are made to achieve high accuracy without compromising\
+    \ speed.\n- Integrated Framework\n  Traditional object detection systems detected\
+    \ objects through multiple steps, identifying candidate regions for objects and\
+    \ then applying classifiers to each region. YOLO simplifies and speeds up this\
+    \ process by performing it within a single network.\n- Generalization Ability\n\
+    \  YOLO is robust against background errors and has the ability to generalize,\
+    \ meaning it can detect objects regardless of how they appear in the image. This\
+    \ is thanks to its integrated approach that simultaneously performs object detection\
+    \ and classification."
+  merge: -1
+  pgno: 7
+- img_proc: true
+  md: '# How YOLO Works
+
+
+    YOLO divides the image into a grid and detects objects when a grid cell contains
+    the center of an object. Each cell predicts the object class and the bounding
+    box (a rectangle indicating the object''s location and size). This process is
+    carried out in one go using a single convolutional neural network (CNN), predicting
+    class probabilities, bounding box coordinates, and objectness scores (the probability
+    that a bounding box contains an object) for each image.
+
+
+    # Features of YOLO v8
+
+
+    The "v8" version, released in January 2023 and referenced at the time of writing
+    this book (February 2024), is the latest model, offering enhanced speed and accuracy
+    compared to its predecessors. Besides object detection, it can also be used for
+    segmentation and image classification.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_8_0.png)
+
+
+    Sources：[YOLOv8 - GitHub](https://github.com/ultralytics/ultralytics)'
+  merge: -1
+  pgno: 8
+- img_proc: true
+  md: '# 1.3 YOLOv8 License
+
+
+    The license for YOLOv8 is the "GNU Affero General Public License v3.0." It allows
+    for free commercial use, provided that certain conditions, such as disclosing
+    the license, copyright, and sources, are met. Its availability as open source
+    is also one of the reasons for its popularity.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_9_0.png)
+
+
+    Sources: [YOLOv8 License](https://github.com/ultralytics/ultralytics/blob/main/LICENSE)'
+  merge: -1
+  pgno: 9
+- img_proc: true
+  md: '# 1.4 Key Points of This Book
+
+
+    # What You Can Learn from This Book
+
+
+    +   - The basic usage of YOLOv8
+
+    - How to perform real-time object detection with YOLOv8
+
+    - How to utilize real-time detection results
+
+    and more
+
+
+    # Practical Applications (Examples)
+
+
+    +   - Detecting specific objects to act as the eyes of a robot arm
+
+    - Using the detection of specific objects as a key for cryptographic keys
+
+    - Employing the detection of specific objects to trigger mechanisms in puzzle-solving
+
+    and more'
+  merge: -1
+  pgno: 10
+- img_proc: true
+  md: '# # Chapter 2:
+
+    ## Preparing for Implementation'
+  merge: -1
+  pgno: 11
+- img_proc: true
+  md: '# 2.1 Environment
+
+
+    In this book, we will use the following development environment and tools:
+
+
+    # Development Environment
+
+
+    OS: Windows or Mac
+
+    Editor: Any text editor of your choice (such as Sakura Editor, Visual Studio Code,
+    CotEditor, etc.)
+
+    Other: Webcam (either built-in to the PC or an external camera)
+
+
+    # Tools
+
+
+    +   - Python (version 3.7 or higher)
+
+    - ultralytics
+
+
+    # Setting Up the Environment
+
+
+    If Python (version 3.7 or higher) is not already installed, you will need to install
+    it.
+
+    (If you have already installed it, you can skip this step.)
+
+    (Other requirements will be explained in the implementation steps.)
+
+
+    +   - Python
+
+    Download and install the module from the "Downloads" section on the [official
+    Python website](https://www.python.org/downloads/).'
+  merge: -1
+  pgno: 12
+- img_proc: true
+  md: '# 2.2 Workflow of Implementation
+
+
+    In this book, we will learn through implementation in the following sequence:
+
+
+    +   1. Setting up Python virtual environment
+
+    2. How to run YOLOv8
+
+    3. Modes of YOLOv8
+
+    4. YOLOv8 models
+
+    5. Predictions with YOLOv8
+
+    6. Implementing applications using YOLOv8
+
+
+    "1" prepares you for the implementation.
+
+
+    From "2" to "5," you will learn the basic usage of YOLO by executing YOLO commands.
+
+
+    In "6," you will implement an application using YOLO.
+
+
+    *For implementation, we recommend "transcription coding," which involves manually
+    typing the code rather than copy-pasting it. Moving your hands and actively typing
+    helps deepen your understanding, so if you have the time, please proceed with
+    transcription coding.'
+  merge: -1
+  pgno: 13
+- img_proc: true
+  md: '# Chapter 3:
+
+    Implementation Steps'
+  merge: -1
+  pgno: 14
+- img_proc: true
+  md: '# Chapter 3-1:
+
+    Setting Up
+
+    Python Virtual Environment'
+  merge: -1
+  pgno: 15
+- img_proc: true
+  md: 'We will set up a Python virtual environment.
+
+
+    This time, we will use the "venv" command, which comes standard with Python 3.5
+    and later. If you prefer another environment, such as "Anaconda," please adapt
+    the instructions accordingly.
+
+
+    # For Windows:
+
+
+    +   (1) Create an empty folder in any location for development purposes.
+
+    (The author created a folder named "yolo_study" on the desktop.)
+
+    (This will be referred to as the "project folder." )
+
+
+    +   (2) Open Command Prompt.
+
+
+    +   (3) Move to the project folder created in step (1) with the following command.
+
+    (The brackets [ ] are for explanation purposes and are not needed when executing
+    the command.)
+
+
+    ```
+
+    cd [Directory of the project folder created in (1)]
+
+    ```
+
+
+    +   (4) Create a virtual environment named "env" with the following command.
+
+
+    ```
+
+    python -m venv env
+
+    ```
+
+
+    An "env" folder will be created.
+
+
+    +   (5) Activate the virtual environment with the following command.'
+  merge: -1
+  pgno: 16
+- img_proc: true
+  md: "```\n.\\env\\Scripts\\activate\n```\n\n(6) Install the packages used in this\
+    \ book with the following command.\n\n```\npip install ultralytics\n```\n\n\"\
+    Ultralytics\" is a Python library that includes YOLO.\n\nOnce the installation\
+    \ is complete, the \"yolo\" command will become available.\n\nTry running the\
+    \ \"yolo\" command to see if it works.\n\n```\nyolo\n```\n\nIf you see a command\
+    \ description like the following, it was successful.\n\n```\nArguments received:\
+    \ ['yolo']. Ultralytics 'yolo' commands use the following syntax:\n\nyolo TASK\
+    \ MODE ARGS\n\nWhere   TASK (optional) is one of ('detect', 'segment', 'classify',\
+    \ 'pose')\n        MODE (required) is one of ('train', 'val', 'predict', 'export',\
+    \ 'track', 'benchmark')\n        ARGS (optional) are any number of custom 'arg=value'\
+    \ pairs like 'imgsz=320'\n```"
+  merge: -1
+  pgno: 17
+- img_proc: true
+  md: '> 320'' that override defaults.
+
+    See all ARGS at https://docs.ultralytics.com/usage/cfg or with ''yolo cfg''
+
+    ~ Abbreviated ~
+
+
+    If an error occurs, it may not have been installed correctly. Check the error
+    message and reinstall if there are installation problems.
+
+
+    *Keep the Command Prompt open as we will continue to use it. If it is closed,
+    reactivate the virtual environment with the command in step (5).'
+  merge: -1
+  pgno: 18
+- img_proc: true
+  md: '# For Mac:
+
+
+    (1) Create an empty folder in any location for development purposes.
+
+    (The author created a folder named "yolo_study" on the desktop.)
+
+    (This will be referred to as the "project folder.")
+
+
+    (2) Open Terminal.。
+
+
+    (3) Move to the project folder created in step (1) with the following command.
+
+    (The brackets [ ] are for explanation purposes and are not needed when executing
+    the command.)
+
+
+    ```
+
+    cd [Directory of the project folder created in (1)]
+
+    ```
+
+
+    (4) Create a virtual environment named "env" with the following command.
+
+
+    ```
+
+    python -m venv env
+
+    ```
+
+
+    An "env" folder will be created.
+
+
+    (5) Activate the virtual environment with the following command.
+
+
+    ```
+
+    source env/bin/activate
+
+    ```
+
+
+    (6) Install the packages used in this book with the following command.
+
+
+    ```
+
+    pip install ultralytics
+
+    ```'
+  merge: -1
+  pgno: 19
+- img_proc: true
+  md: "\"Ultralytics\" is a Python library that includes YOLO.\n\nOnce the installation\
+    \ is complete, the \"yolo\" command will become available.\n\nTry running the\
+    \ \"yolo\" command to see if it works.\n\n```\nyolo\n```\n\nIf you see a command\
+    \ description like the following, it was successful.\n\n```\nArguments received:\
+    \ ['yolo']. Ultralytics 'yolo' commands use the following syntax:\n\nyolo TASK\
+    \ MODE ARGS\n\nWhere   TASK (optional) is one of ('detect', 'segment', 'classify',\
+    \ 'pose')\n        MODE (required) is one of ('train', 'val', 'predict', 'export',\
+    \ 'track', 'benchmark')\n        ARGS (optional) are any number of custom 'arg=value'\
+    \ pairs like 'imgsz=320' that override defaults.\n        See all ARGS at https://docs.ultralytics.com/usage/cfg\
+    \ or with 'yolo cfg'\n~ Abbreviated ~\n```"
+  merge: -1
+  pgno: 20
+- img_proc: true
+  md: 'If an error occurs, it may not have been installed correctly. Check the error
+    message and reinstall if there are installation problems.
+
+
+    *Keep the Terminal open as we will continue to use it. If it is closed, reactivate
+    the virtual environment with the command in step (5).'
+  merge: -1
+  pgno: 21
+- img_proc: true
+  md: '# (Supplement) What is the "pip" command?
+
+
+    "pip" is the package management system for Python, used to install, uninstall,
+    and manage packages from the Python Package Index (PyPI). pip is included by default
+    with Python versions 3.4 and later. Using pip, developers can easily find and
+    install Python libraries and tools created by people around the world, simplifying
+    the management of project dependencies.
+
+
+    # Basic Commands
+
+
+    ```
+
+    pip install <package>
+
+    ```
+
+
+    Installs the specified package. Dependencies are also automatically resolved and
+    installed.
+
+
+    ```
+
+    pip uninstall <package>
+
+    ```
+
+
+    Uninstalls the specified package.
+
+
+    ```
+
+    pip list
+
+    ```
+
+
+    Displays a list of installed packages.
+
+
+    ```
+
+    pip show <package>
+
+    ```
+
+
+    Displays information about the specified package.'
+  merge: -1
+  pgno: 22
+- img_proc: true
+  md: '```
+
+    pip install --upgrade pip
+
+    ```
+
+
+    Upgrades pip itself to the latest version.
+
+
+    This concludes the chapter.
+
+
+    Next, we will move on to explaining YOLO.'
+  merge: -1
+  pgno: 23
+- img_proc: true
+  md: '# Chapter 3-2:
+
+    How to Run YOLOv8'
+  merge: -1
+  pgno: 24
+- img_proc: true
+  md: 'From this chapter to Chapter 3-5, we will learn about the basic usage of YOLOv8
+    and what it is capable of.
+
+
+    This explanation is based on the following official documentation:
+
+
+    (Reference)
+
+    [ultralytics - GitHub](https://github.com/ultralytics/ultralytics)
+
+    [YOLOv8 Docs](https://docs.ultralytics.com/)
+
+
+    In this chapter, we will learn about how to execute YOLOv8.
+
+
+    There are two ways to run YOLOv8: via the command line interface (CLI) and using
+    Python. The CLI method involves directly using the "yolo" command, while the Python
+    method involves executing YOLO through a Python program.
+
+
+    Let''s try to perform a simple object detection in both formats.
+
+
+    First, for the CLI format, enter and execute the following in the command prompt
+    (terminal) at the project folder (the "project folder" is the folder created in
+    Chapter 3-1 (1)):
+
+
+    ```
+
+    yolo predict model=yolov8n.pt source=''https://ultralytics.com/images/bus.jpg''
+
+    ```
+
+
+    *We will explain each argument in Chapter 3-5.
+
+
+    The first time might take a while due to model download etc. Once execution is
+    complete, the original file "bus.jpg" will be saved directly under the project
+    folder, and the prediction result will be saved'
+  merge: -1
+  pgno: 25
+- img_proc: true
+  md: 'in "runs/detect/predict/bus.jpg" as follows.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_26_0.png)
+
+
+    Next, let''s try it in Python format as well.
+
+
+    Create a file named "yolo_test.py" directly under the project folder.
+
+
+    +   - yolo_test.py'
+  merge: -1
+  pgno: 26
+- img_proc: true
+  md: '```
+
+    from ultralytics import YOLO
+
+
+    # Loading the Model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Executing the Prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    Execute "yolo_test.py" from the Command Prompt (Terminal).
+
+
+    ```
+
+    python yolo_test.py
+
+    ```
+
+
+    The prediction results similar to those obtained via CLI will be saved in "runs/detect/predict2/bus.jpg"
+    (the "2" in "predict2" increases with each run).'
+  merge: -1
+  pgno: 27
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_28_0.png)'
+  merge: -1
+  pgno: 28
+- img_proc: true
+  md: 'Thus, there are two modes of execution: via the command line (CLI) and through
+    Python.
+
+
+    The CLI mode allows for convenient execution, while the Python mode can be integrated
+    into Python programs for more complex uses.
+
+
+    Both CLI and Python modes can use similar arguments, so there is no difference
+    in the functionalities of YOLOv8 that can be utilized with either approach.
+
+
+    However, when operating programs that use YOLOv8''s execution results, the Python
+    mode, which allows for directly receiving the results with "results =", is considered
+    more desirable. (In CLI mode, the results are output to standard output, which
+    provides less information compared to the Python mode.)
+
+
+    Assuming integration into applications, this book will focus on explanations specific
+    to the Python mode from here onwards.'
+  merge: -1
+  pgno: 29
+- img_proc: true
+  md: '# Chapter 3-3:
+
+    Modes of YOLOv8'
+  merge: -1
+  pgno: 30
+- img_proc: true
+  md: 'In this chapter, we will learn about the modes of YOLOv8.
+
+
+    There are six modes available for execution with YOLOv8.
+
+
+    | No. | Mode | Description |
+
+    |---|---|---|
+
+    | 1 | Train | Train the YOLOv8 model with an original dataset |
+
+    | 2 | Val | Validate the YOLOv8 model after training |
+
+    | 3 | Predict | Use the YOLOv8 model to make predictions on images and videos
+    |
+
+    | 4 | Export | Convert the YOLOv8 model into a different format |
+
+    | 5 | Track | Use the YOLOv8 model to track objects in real-time |
+
+    | 6 | Benchmark | Measure the speed and accuracy of the YOLOv8 model |
+
+
+    Below, we provide specific explanations and sample code for each mode.
+
+
+    Note that the sample codes in this chapter are for reference only, and it would
+    be best if only those with spare time attempt to run them.
+
+
+    # 1 . Train Mode
+
+
+    This mode is for training YOLOv8 with custom data.
+
+
+    If you have specific objects you want to detect for your business or research,
+    you can prepare your training data and use this mode to train YOLOv8.
+
+
+    For example, to train with the COCO dataset, you would use a Python program like
+    the following. (Note:'
+  merge: -1
+  pgno: 31
+- img_proc: true
+  md: 'The following commands may take a considerable amount of time depending on
+    your machine''s specifications.)
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO(''yolov8n.pt'')
+
+
+    # Train the model
+
+    model.train(data=''coco128.yaml'', epochs=100, imgsz=640)
+
+    ```
+
+
+    # 2 . Val Mode
+
+
+    This mode is for validating the YOLOv8 model after training.
+
+
+    For example, to validate the "yolov8n.pt" model, you would use a Python program
+    like the following. (Note: This command may also take a considerable amount of
+    time depending on your machine''s specifications.)
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    ```'
+  merge: -1
+  pgno: 32
+- img_proc: true
+  md: '```
+
+    model = YOLO(''yolov8n.pt'')
+
+
+    # Evaluate the model
+
+    metrics = model.val()
+
+    ```
+
+
+    # 3 . Predict Mode
+
+
+    This is essentially YOLO''s main feature, where you input images or videos and
+    use the YOLOv8 model to perform object detection. The details will be explained
+    in "Step 3-5".
+
+
+    As a sample program, which was also introduced in "Step 3-2", it would look like
+    this:
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    By the way, the ".predict" in "model.predict" can be omitted. However, for clarity,
+    this book will not'
+  merge: -1
+  pgno: 33
+- img_proc: true
+  md: 'omit ".predict".
+
+
+    # 4 . Export Mode
+
+
+    This mode converts the YOLOv8 model to a different format.
+
+
+    The YOLOv8 model is provided in a ".pt" file format, which is used by the PyTorch
+    library. While there is no issue using it with Python, converting it to a more
+    versatile format like ".onnx" makes it easier to use with other programming languages
+    or environments.
+
+
+    For example, to convert the "yolov8n.pt" file to ".onnx" format, you would use
+    the following Python program:
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO(''yolov8n.pt'')
+
+
+    # Convert the model
+
+    model.export(format=''onnx'')
+
+    ```'
+  merge: -1
+  pgno: 34
+- img_proc: true
+  md: '# 5. Track Mode
+
+
+    This mode is for tracking objects.
+
+
+    It identifies the location and class of objects detected by YOLO and assigns a
+    unique ID to track them.
+
+
+    For example, to apply it to a YouTube video by "Ultralytics", you would use the
+    following Python program:
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load a model
+
+    model = YOLO(''yolov8n.pt'')  # load an official detection model
+
+
+    # Track with the model
+
+    results = model.track(source="https://youtu.be/Zgi9g1ksQHc", show=True)
+
+    ```
+
+
+    Detected objects are assigned an "id", allowing you to see that the same ID is
+    maintained as the object moves. (It seems that when the screen changes, a different
+    ID may be assigned to the same person.)'
+  merge: -1
+  pgno: 35
+- img_proc: true
+  md: "![](img/527da0a1d869095819c703160cfdec4a_36_0.png)\n\n(Supplement)\n\nIf an\
+    \ error occurs indicating that \"lap\" is not installed, enter and execute the\
+    \ following command in the Command Prompt (Terminal) to install \"lap\":\n\n```\n\
+    pip install lap\n```\n\nIf the above command results in an error, download \"\
+    lap\" from PyPI and install it.\n\n+   - Steps to download and install \"lap\"\
+    :\n  1. Open the page to [download the lap file](https://pypi.org/project/lap/)\
+    \ from PyPI.\n  2. Click to download \"lap-0.4.0.tar.gz\".\n  3. Move \"lap-0.4.0.tar.gz\"\
+    \ to the \"env\" folder under the project folder.\n  4. Enter and execute the\
+    \ following command in the Command Prompt (Terminal) to install \"lap\":"
+  merge: -1
+  pgno: 36
+- img_proc: true
+  md: '```
+
+    python -m pip install ./env/lap-0.4.0.tar.gz
+
+    ```
+
+
+    # 6 . Benchmark Mode
+
+
+    This mode measures the speed and accuracy of the YOLOv8 model.
+
+
+    For example, to validate the "yolov8n.pt" model on a CPU, you would use the following
+    Python program. (Note: This command may also take a considerable amount of time
+    depending on your machine''s specifications.)
+
+
+    ```
+
+    from ultralytics.yolo.utils.benchmarks import benchmark
+
+
+    # Benchmark
+
+    benchmark(model=''yolov8n.pt'', imgsz=640, device=''cpu'')
+
+    ```
+
+
+    A "benchmarks.log" file will be saved directly under the project folder, containing
+    the measurement results. If an invalid format is specified, an error will be displayed
+    during execution, and the log file will indicate "Status" as "×".'
+  merge: -1
+  pgno: 37
+- img_proc: true
+  md: '# Chapter 3-4:
+
+    YOLOv8 Models'
+  merge: -1
+  pgno: 38
+- img_proc: true
+  md: 'In this chapter, we will learn about the models of YOLOv8.
+
+
+    YOLOv8 provides four main types of models.
+
+
+    | No. | Model | Description |
+
+    |---|---|---|
+
+    | 1 | Detection | Object detection. Identifies the location of objects. |
+
+    | 2 | Segmentation | Instance segmentation. Identifies the shape of objects. |
+
+    | 3 | Classification | Image classification. Classifies the contents of an image
+    into a single class. |
+
+    | 4 | Pose | Pose estimation. Recognizes the posture of people. |
+
+
+    We will explain each with sample programs in sequence.
+
+
+    Note that if you want to run any of the sample programs, you should modify the
+    "yolo_test.py" file and execute the following command in the Command Prompt (Terminal):
+
+
+    ```
+
+    python yolo_test.py
+
+    ```'
+  merge: -1
+  pgno: 39
+- img_proc: true
+  md: '# 1. Detection Model
+
+
+    This model detects objects and encloses them with boxes indicating the size of
+    the objects.
+
+
+    As a sample program, which was also introduced in Chapter 3-2, it would be like
+    this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/detect/predict[n]/bus.jpg" under the project
+    folder. ([n] varies depending on the execution number. For the third execution,
+    it would be "3".)'
+  merge: -1
+  pgno: 40
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_41_0.png)'
+  merge: -1
+  pgno: 41
+- img_proc: true
+  md: '# 2. Segmentation Model
+
+
+    This model detects objects in more detail than the Detection model, identifying
+    the shape of the objects. As a sample program, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n-seg.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/segment/predict/bus.jpg" under the project
+    folder, with each object color-coded according to its shape.'
+  merge: -1
+  pgno: 42
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_43_0.png)'
+  merge: -1
+  pgno: 43
+- img_proc: true
+  md: '# 3. Classification Model
+
+
+    This is a simpler identification method that classifies the contents of an image
+    into a single class.
+
+
+    As a sample program, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n-cls.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/classify/predict/bus.jpg" under the project
+    folder, with labels and scores displayed at the top of the image for the prominent
+    objects photographed.'
+  merge: -1
+  pgno: 44
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_45_0.png)'
+  merge: -1
+  pgno: 45
+- img_proc: true
+  md: '# 4. Pose Model
+
+
+    This model is a bit different; it recognizes the posture of people. Joints, landmarks,
+    and other feature points are detected to understand the person''s pose.
+
+
+    As a sample program, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n-pose.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
+
+    ```
+
+
+    The results will be saved in "runs/pose/predict/bus.jpg" under the project folder,
+    with points and lines drawn on the person, showing the recognized posture. Body
+    parts are color-coded for clarity: green for the head, blue for arms, pink for
+    the torso, and orange for legs, accurately recognized.'
+  merge: -1
+  pgno: 46
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_47_0.png)'
+  merge: -1
+  pgno: 47
+- img_proc: true
+  md: 'So far, we have been using the "yolov8n....pt" models, but different model
+    files are available depending on recognition speed and accuracy.
+
+
+    | Model | size (pixels) | mAPval 50-95 | Speed CPU ONNX (ms) | Speed A100 TensorRT
+    (ms) | params (M) | FLOPs (B) |
+
+    | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+
+    | YOLOv8n | 640 | 37.3 | 80.4 | 0.99 | 3.2 | 8.7 |
+
+    | YOLOv8s | 640 | 44.9 | 128.4 | 1.20 | 11.2 | 28.6 |
+
+    | YOLOv8m | 640 | 50.2 | 234.7 | 1.83 | 25.9 | 78.9 |
+
+    | YOLOv8l | 640 | 52.9 | 375.2 | 2.39 | 43.7 | 165.2 |
+
+    | YOLOv8x | 640 | 53.9 | 479.1 | 3.53 | 68.2 | 257.8 |
+
+
+    Source：[ultralytics - GitHub - Models](https://github.com/ultralytics/ultralytics)
+
+
+    The "yolov8n....pt" models are the fastest and lightest.
+
+
+    Choose the optimal model according to the specifications of your machine and the
+    detection accuracy and speed required for your business or research.'
+  merge: -1
+  pgno: 48
+- img_proc: true
+  md: '# Chapter 3-5:
+
+    Predictions with YOLOv8'
+  merge: -1
+  pgno: 49
+- img_proc: true
+  md: '# In this chapter, we delve deeper into YOLOv8''s "Predict" mode.
+
+
+    # Arguments
+
+
+    In YOLOv8''s "Predict" mode, various adjustments can be made by changing the arguments.
+    A wide range of arguments is available, as listed below.
+
+
+    | No. | Argument | Default Value | Description |
+
+    |---|---|---|---|
+
+    | 1 | source | ''ultralytics/assets'' | Specifies the directory for images or
+    videos, or camera, etc. |
+
+    | 2 | conf | 0.25 | Threshold for object detection confidence score |
+
+    | 3 | iou | 0.7 | IoU threshold for Non-Maximum Suppression (NMS) |
+
+    | 4 | half | False | Use half precision (FP16) |
+
+    | 5 | device | None | Device to execute on (e.g., cpu) |
+
+    | 6 | show | False | If possible, display the results |
+
+    | 7 | save | False | Save images including the results |
+
+    | 8 | save_txt | False | Save results as a .txt file |
+
+    | 9 | save_conf | False | Save results with confidence scores |
+
+    | 10 | save_crop | False | Save cropped images with results |
+
+    | 11 | hide_labels | False | Hide labels |
+
+    | 12 | hide_conf | False | Hide confidence scores |
+
+    | 13 | max_det | 300 | Maximum detections per image |
+
+    | 14 | vid_stride | False | Stride of video frame rate |
+
+    | 15 | line_width | None | Line width of bounding boxes (adjusted according to
+    image size if None) |
+
+    | 16 | visualize | False | Visualize model features |
+
+    | 17 | augment | False | Apply image augmentation to prediction source |
+
+    | 18 | agnostic_nms | False | Class-agnostic NMS |
+
+    | 19 | retina_masks | False | Use high-resolution segmentation masks |
+
+    | 20 | classes | None | Filter results by class |
+
+    | 21 | boxes | True | Show boxes in segmentation predictions |
+
+    | 22 | stream | False | Perform streaming |'
+  merge: -1
+  pgno: 50
+- img_proc: true
+  md: 'Reference: [ultralytics - Predict - Arguments](https://github.com/ultralytics/ultralytics/blob/main/docs/en/modes/predict.md#arguments)
+
+
+    Due to the large number, we will pick and explain some of the representative ones.'
+  merge: -1
+  pgno: 51
+- img_proc: true
+  md: '# 1. source
+
+
+    Specifies the images, videos, or camera to be recognized by YOLOv8.
+
+
+    So far, we have specified URLs for image files and YouTube videos, but as mentioned
+    here, various formats such as video files, screenshots, and OpenCV (an open-source
+    image processing library) can be input.
+
+
+    For example, when using a webcam, it would be like this:
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source=0, show=True)
+
+    ```
+
+
+    ※ "0" in "source=0" may vary depending on the environment, so if "0" does not
+    work, try changing the number to "1", "2", etc., to check if the webcam works.
+
+    ※ If a dialog asking for camera permission appears, grant it.
+
+    ※ It''s possible to omit "source=" in "source=0", but for clarity, this book will
+    not omit "source=".'
+  merge: -1
+  pgno: 52
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_53_0.png)
+
+
+    Image of real-time object detection with a webcam
+
+
+    Press the "q" key to stop.
+
+
+    By changing "yolov8n.pt" to "yolov8n-seg.pt", real-time segmentation with a webcam
+    can be performed.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_53_1.png)
+
+
+    Image of real-time segmentation with a webcam'
+  merge: -1
+  pgno: 53
+- img_proc: true
+  md: '# 2. conf
+
+
+    Sets the confidence score threshold for displaying detected objects in boxes (the
+    confidence score is the number displayed on top of the box). The default value
+    is "0.25", meaning objects are considered detected if the score is above "0.25".
+    Let''s try changing it to "0.5" and execute.
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Execute the prediction
+
+    results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True,
+    conf=0.5)
+
+    ```
+
+
+    The results will be saved in "runs/detect/predict[n]/bus.jpg" under the project
+    folder. The "person" at the bottom left and "stop sign" at the top left, which
+    had scores below "0.5", will no longer be displayed.'
+  merge: -1
+  pgno: 54
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_55_0.png)'
+  merge: -1
+  pgno: 55
+- img_proc: true
+  md: '# 6. show
+
+
+    When using a webcam or similar, setting "show=True" displays the object detection
+    process on the screen. For example, executing the source code shown in "1. source"
+    with "show=False" will operate the webcam, but nothing will be displayed on the
+    screen.
+
+
+    # 7. save
+
+
+    Setting "save=True" saves the prediction results in the "runs" folder as image
+    or video files. We have executed several commands with "save=True" so far.
+
+
+    # 11. hide_labels
+
+
+    Setting "hide_labels=True" will hide the labels. Executing this will result in
+    only the boxes being displayed, without any labels.'
+  merge: -1
+  pgno: 56
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_57_0.png)'
+  merge: -1
+  pgno: 57
+- img_proc: true
+  md: '# 12. hide_conf
+
+
+    Setting "hide_conf=True" will hide the confidence scores. Executing this will
+    display only the labels and boxes, without confidence scores.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_58_0.png)'
+  merge: -1
+  pgno: 58
+- img_proc: true
+  md: '# 13. max_det
+
+
+    Specifies the maximum number of detections per image. The default value is "300",
+    allowing for simultaneous detection of up to 300 objects. If you need to detect
+    a large number of objects at once, such as in crowd detection, increase this value.
+
+
+    # 15. line_width
+
+
+    Adjusts the width of the box lines. For example, setting "line_width=1" will result
+    in thinner lines.'
+  merge: -1
+  pgno: 59
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_60_0.png)'
+  merge: -1
+  pgno: 60
+- img_proc: true
+  md: '# 21. boxes
+
+
+    Setting "boxes=False" will hide the boxes. This is used, for example, when you
+    want to keep the display on the screen unchanged while obtaining only the prediction
+    results.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_61_0.png)'
+  merge: -1
+  pgno: 61
+- img_proc: true
+  md: '# 2.2. stream
+
+
+    Setting "stream=True" enables streaming. This is used when you want to process
+    and obtain prediction results in real-time.'
+  merge: -1
+  pgno: 62
+- img_proc: true
+  md: '# • Prediction Results
+
+
+    Next, let''s check what can be obtained as prediction results.
+
+
+    In summary, the following information can be obtained:
+
+
+    | No. | Prediction Result | Model | Description |
+
+    |---|---|---|---|
+
+    | 1 | Results.boxes | Detection | Related to bounding boxes |
+
+    | 2 | Results.masks | Segmentation | Related to masks |
+
+    | 3 | Results.probs | Classification | Related to class probabilities |
+
+    | 4 | Results.orig_img | All | The original image loaded into memory |
+
+    | 5 | Results.path | All | Path to the input image |
+
+
+    Reference: [ultralytics - Predict - Working with Results](https://docs.ultralytics.com/modes/predict/#working-with-results)
+
+
+    For 1-3, prediction results can be obtained for each model, while 4 and 5 are
+    common items.
+
+
+    Let''s break down the typical "Results.boxes" a bit more.
+
+
+    From "Results.boxes", you can specifically obtain the following values:'
+  merge: -1
+  pgno: 63
+- img_proc: true
+  md: '| No. | Results.boxes | Description |
+
+    |---|---|---|
+
+    | 1 | boxes.xyxy | Coordinates of the boxes in xyxy format |
+
+    | 2 | boxes.xywh | Coordinates of the boxes in xywh format |
+
+    | 3 | boxes.xyxyn | Coordinates of the boxes in xyxyn format |
+
+    | 4 | boxes.xywhn | Coordinates of the boxes in xywhn format |
+
+    | 5 | boxes.conf | Confidence scores |
+
+    | 6 | boxes.cls | Class |
+
+    | 7 | boxes.data | Box data (tensor of items 1, 5, 6) |
+
+
+    Reference: [ultralytics - Predict - Properties and conversions](https://docs.ultralytics.com/modes/predict/#boxes)
+
+
+    You can see that the coordinates of the box and the values of the prediction results
+    are obtained.
+
+
+    Regarding "class", since YOLOv8 is trained on the COCO dataset, it corresponds
+    to the 80 types listed in the COCO dataset''s "# Classes".
+
+
+    Now, let''s actually run it and check. For now, let''s dump everything in "Results.boxes".
+
+
+    +   - yolo_test.py
+
+
+    ```
+
+    from ultralytics import YOLO
+
+    ```'
+  merge: -1
+  pgno: 64
+- img_proc: true
+  md: "```\n# Load the model\nmodel = YOLO(\"yolov8n.pt\")\n\n# Execute the prediction\n\
+    results = model.predict(source=\"https://ultralytics.com/images/bus.jpg\", save=True)\n\
+    \nfor result in results:\n    print(result.boxes)\n```\n\nThe following output\
+    \ will be displayed in the Command Prompt (Terminal). Since six objects were detected,\
+    \ they are output as tensors of six elements each.\n\n```\n~ omitted ~\n\ncls:\
+    \ tensor([ 5., 0., 0., 0., 11., 0.])\nconf: tensor([0.8705, 0.8690, 0.8536, 0.8193,\
+    \ 0.3461, 0.3013])\ndata: tensor([[1.7286e+01, 2.3059e+02, 8.0152e+02, 7.6841e+02,\
+    \ 8.7055e-01, 5.0000e+00],\n        [4.8739e+01, 3.9926e+02, 2.4450e+02, 9.0250e+02,\
+    \ 8.6898e-01, 0.0000e+00],\n        [6.7027e+02, 3.8028e+02, 8.0986e+02, 8.7569e+02,\
+    \ 8.5360e-01, 0.0000e+00],\n        [2.2139e+02, 4.0579e+02, 3.4472e+02, 8.5739e+02,\
+    \ 8.1931e-01, 0.0000e+00],\n        [6.4347e-02, 2.5464e+02, 3.2288e+01, 3.2504e+02,\
+    \ 3.4607e-01, 1.1000e+01],\n```"
+  merge: -1
+  pgno: 65
+- img_proc: true
+  md: "```\n[0.0000e+00, 5.5101e+02, 6.7105e+01, 8.7394e+02, 3.0129e-01, 0.0000e+00]])\n\
+    ```\n\n~ omitted ~\n\n```\nxywh: tensor([[409.4020, 499.4990, 784.2325, 537.8136],\n\
+    \       [146.6206, 650.8826, 195.7623, 503.2372],\n       [740.0637, 627.9874,\
+    \ 139.5888, 495.4068],\n       [283.0555, 631.5919, 123.3234, 451.6003],\n   \
+    \    [ 16.1764, 289.8419, 32.2241, 70.3949],\n       [ 33.5525, 712.4718, 67.1049,\
+    \ 322.9276]])\n```\n\n```\nxywhn: tensor([[0.5054, 0.4625, 0.9682, 0.4980],\n\
+    \       [0.1810, 0.6027, 0.2417, 0.4660],\n       [0.9137, 0.5815, 0.1723, 0.4587],\n\
+    \       [0.3495, 0.5848, 0.1523, 0.4181],\n       [0.0200, 0.2684, 0.0398, 0.0652],\n\
+    \       [0.0414, 0.6597, 0.0828, 0.2990]])\n```\n\n```\nxyxy: tensor([[1.7286e+01,\
+    \ 2.3059e+02, 8.0152e+02, 7.6841e+02],\n       [4.8739e+01, 3.9926e+02, 2.4450e+02,\
+    \ 9.0250e+02],\n       [6.7027e+02, 3.8028e+02, 8.0986e+02, 8.7569e+02],\n   \
+    \    [2.2139e+02, 4.0579e+02, 3.4472e+02, 8.5739e+02],\n```"
+  merge: -1
+  pgno: 66
+- img_proc: true
+  md: '```
+
+    [6.4347e-02, 2.5464e+02, 3.2288e+01, 3.2504e+02],
+
+    [0.0000e+00, 5.5101e+02, 6.7105e+01, 8.7394e+02]])
+
+    xyxyn: tensor([[2.1340e-02, 2.1351e-01, 9.8953e-01, 7.1149e-01],
+
+    [6.0172e-02, 3.6969e-01, 3.0185e-01, 8.3565e-01],
+
+    [8.2749e-01, 3.5211e-01, 9.9982e-01, 8.1082e-01],
+
+    [2.7333e-01, 3.7573e-01, 4.2558e-01, 7.9388e-01],
+
+    [7.9441e-05, 2.3578e-01, 3.9862e-02, 3.0096e-01],
+
+    [0.0000e+00, 5.1019e-01, 8.2846e-02, 8.0920e-01]])
+
+    ```
+
+
+    "cls: tensor([ 5., 0., 0., 0., 11., 0.])" corresponds to the "# Classes" in the
+    COCO dataset mentioned earlier, where "5" is "bus", "0" is "person", and "11"
+    is "stop sign".
+
+
+    "conf: tensor([0.8705, 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])" represents the
+    confidence scores for each detection.
+
+
+    Other information such as coordinates is output.
+
+
+    Thus, we can see that YOLOv8''s prediction results can be obtained comprehensively.
+
+
+    When integrating prediction results into an app, for example, you can create processes
+    like "do xx when a bus is detected using ''cls''" or "do yy when an object is
+    detected in the top left corner based on ''xyxy'' coordinates". It seems quite
+    versatile.'
+  merge: -1
+  pgno: 67
+- img_proc: true
+  md: 'This concludes the chapter.
+
+
+    So far, we have learned the basic usage of YOLOv8.
+
+
+    Next, as the final step, we will implement a simple application using what we
+    have learned.'
+  merge: -1
+  pgno: 68
+- img_proc: true
+  md: '# Chapter 3-6:
+
+    Implementing Applications
+
+    with YOLOv8'
+  merge: -1
+  pgno: 69
+- img_proc: true
+  md: 'In this chapter, we will implement a simple Python application utilizing YOLOv8''s
+    prediction results. Here, we will create an app that displays a message when "cup"
+    is detected by YOLOv8. Since we want to modify the camera image, we will use OpenCV
+    (an open-source image processing library) for real-time image processing. (The
+    license for OpenCV 4.5 and later is Apache License 2.0.) Now, let''s get started.
+
+
+    (1) Install OpenCV if it''s not already installed. (It''s generally installed
+    along with "ultralytics.")
+
+
+    +   - To check installation
+
+    execute the following command in the Command Prompt (Terminal):
+
+
+    ```
+
+    pip list
+
+    ```
+
+
+    → If "opencv-python" is listed, it''s already installed.
+
+
+    +   - If it''s not installed
+
+    execute the following command to install it:
+
+
+    ```
+
+    pip install opencv-python
+
+    ```
+
+
+    (2) Add an empty "yolo_app.py" file under the project folder.
+
+
+    (3) Create a process to operate the webcam with OpenCV. Write the following in
+    the "yolo_app.py" file:
+
+
+    +   - yolo_app.py (new)'
+  merge: -1
+  pgno: 70
+- img_proc: true
+  md: "```\nimport cv2\n\n# Start capturing from the camera\ncap = cv2.VideoCapture(0)\
+    \ # \"0\" may need to be changed depending on the environment\n\nwhile True:\n\
+    \    # Read image from the camera\n    ret, frame = cap.read()\n\n    # Display\
+    \ the image\n    cv2.imshow('frame',frame)\n\n    # Wait for key input\n    if\
+    \ cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n\n# Release the capture\n\
+    cap.release()\n\n# Close all windows\n```"
+  merge: -1
+  pgno: 71
+- img_proc: true
+  md: '```
+
+    cv2.destroyAllWindows()
+
+    ```
+
+
+    "cap = cv2.VideoCapture(0)" - "0" may vary depending on the environment, so if
+    "0" doesn''t work, try changing the number to "1", "2", etc., to check if the
+    webcam works.
+
+
+    (4) Try executing it.
+
+
+    Enter the following in the Command Prompt (Terminal) and execute:
+
+
+    ```
+
+    python yolo_app.py
+
+    ```
+
+
+    If the webcam image is displayed, it''s a success.
+
+
+    Press the "q" key to stop.
+
+
+    (5) Modify it to detect objects with YOLOv8.
+
+
+    Change "yolo_app.py" as follows. (Changes are marked with " ★★ Added ★★ " and
+    " ★★ Changed ★★ ".)
+
+
+    +   - yolo_app.py (modified)
+
+
+    ```
+
+    import cv2
+
+    from ultralytics import YOLO # ★★ Added ★★
+
+    ```'
+  merge: -1
+  pgno: 72
+- img_proc: true
+  md: "```\n# Start capturing from the camera\ncap = cv2.VideoCapture(0) # \"0\" may\
+    \ need to be changed depending on the environment\n\n# Load the model ★★ Added\
+    \ ★★\nmodel = YOLO(\"yolov8n.pt\")\n\nwhile True:\n    # Read image from the camera\n\
+    \    ret, frame = cap.read()\n\n    # Execute the prediction ★★ Added ★★\n   \
+    \ results = model.predict(source=frame, show=True)\n\n    # Display the image\
+    \ ★★ Changed ★★\n    # cv2.imshow( ‘frame',frame)\n\n    # Wait for key input\n\
+    \    if cv2.waitKey(1) & 0xFF == ord('q'):\n        break\n```"
+  merge: -1
+  pgno: 73
+- img_proc: true
+  md: '```
+
+    # Release the capture
+
+    cap.release()
+
+
+    # Close all windows
+
+    cv2.destroyAllWindows()
+
+    ```
+
+
+    "results = model.predict(source=frame, show=True)" - Here, the camera capture
+    obtained with OpenCV is passed to YOLOv8.
+
+
+    (6) Try executing it again.
+
+
+    Make sure "cap = cv2.VideoCapture(0)" is correctly modified according to your
+    environment, then enter the following in the Command Prompt (Terminal) and execute:
+
+
+    ```
+
+    python yolo_app.py
+
+    ```
+
+
+    If object detection boxes by YOLOv8 are displayed on the webcam image, it''s a
+    success.'
+  merge: -1
+  pgno: 74
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_75_0.png)
+
+
+    Image of real-time object detection with a webcam
+
+
+    (7) Add a process to display a message in the camera image.
+
+
+    Modify "yolo_app.py" as follows. (Changes are marked with " ★★ Added ★★ ".)
+
+
+    +   - yolo_app.py (modified)
+
+
+    ```
+
+    import cv2
+
+    from ultralytics import YOLO
+
+
+    # Start capturing from the camera
+
+    cap = cv2.VideoCapture(0) # "0" may need to be changed depending on the environment
+
+
+    # Load the model
+
+    ```'
+  merge: -1
+  pgno: 75
+- img_proc: true
+  md: "```\nmodel = YOLO(\"yolov8n.pt\")\n\n# Set a message ★★ Added ★★\nmessage =\
+    \ \"Please give me a cup.\"\n\nwhile True:\n    # Read image from the camera\n\
+    \    ret, frame = cap.read()\n\n    # Display the message ★★ Added ★★\n    cv2.putText(frame,\
+    \ message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)\n\n    # Display\
+    \ the image\n    # cv2.imshow('frame',frame)\n\n    # Execute the prediction\n\
+    \    results = model.predict(source=frame, show=True)\n\n    # Wait for key input\n\
+    \    if cv2.waitKey(1) & 0xFF == ord('q'):\n```"
+  merge: -1
+  pgno: 76
+- img_proc: true
+  md: '```
+
+    break
+
+
+    # Release the capture
+
+    cap.release()
+
+
+    # Close all windows
+
+    cv2.destroyAllWindows()
+
+    ```
+
+
+    The message "Please give me a cup."
+
+
+    will be displayed at the top left of the camera image. "cv2.putText(frame, message,
+    (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)" - The parameters mean
+    the following:
+
+
+    +   - (50, 50): The position coordinates for displaying
+
+    - cv2.FONT_HERSHEY_SIMPLEX: The font
+
+    - 2: The font size
+
+    - (0, 255, 0): The font color
+
+    - 3: The font thickness
+
+
+    Adjust the above values if there are issues such as the text overflowing due to
+    your environment.'
+  merge: -1
+  pgno: 77
+- img_proc: true
+  md: '(8) Add a process to display a new message when "cup" is detected.
+
+
+    Modify "yolo_app.py" as follows. (Changes are marked with " ★★ Added ★★ ".)
+
+
+    +   - yolo_app.py (modified)
+
+
+    ```
+
+    import cv2
+
+    from ultralytics import YOLO
+
+
+    # Start capturing from the camera
+
+    cap = cv2.VideoCapture(0) # "0" may need to be changed depending on the environment
+
+
+    # Load the model
+
+    model = YOLO("yolov8n.pt")
+
+
+    # Set a message
+
+    message = "Please give me a cup."
+
+
+    # Cup detection flag ★★ Added ★★
+
+    cup_flg = False
+
+
+    # Cup ID ★★ Added ★★
+
+    ```'
+  merge: -1
+  pgno: 78
+- img_proc: true
+  md: "```\nCUP_ID = 41\n\nwhile True:\n    # Read image from the camera\n    ret,\
+    \ frame = cap.read()\n\n    # Display the message\n    cv2.putText(frame, message,\
+    \ (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)\n\n    # If a cup is\
+    \ detected, display the message ★★ Added ★★\n    if cup_flg:\n        cv2.putText(frame,\
+    \ 'Thank you!', (50, 120), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 255), 3)\n\n  \
+    \  # Display the image\n    # cv2.imshow('frame',frame)\n\n    # Execute the prediction\n\
+    \    results = model.predict(source=frame, show=True)\n\n    # Get prediction\
+    \ results ★★ Added ★★\n```"
+  merge: -1
+  pgno: 79
+- img_proc: true
+  md: "```\nfor result in results:\n    for cls in result.boxes.cls:\n        cls_num\
+    \ = int(cls.item())\n        print(cls_num)\n\n        # If a cup is detected,\
+    \ set the flag to True ★★ Added ★★\n        if (cls_num == CUP_ID):\n        \
+    \    cup_flg = True\n\n    # Wait for key input\n    if cv2.waitKey(1) & 0xFF\
+    \ == ord('q'):\n        break\n\n# Release the capture\ncap.release()\n\n# Close\
+    \ all windows\ncv2.destroyAllWindows()\n```\n\nWhen \"cup\" is detected, \"cup_flg\"\
+    \ is set to \"True\", and the message \"Thank you!\" is displayed. It's simple."
+  merge: -1
+  pgno: 80
+- img_proc: true
+  md: '"CUP_ID" is set to "41" because "cup" is "41" in the COCO dataset.
+
+
+    (9) It''s complete. Let''s execute it.
+
+
+    Enter the following in the Command Prompt (Terminal) and execute:
+
+
+    ```
+
+    python yolo_app.py
+
+    ```
+
+
+    Try holding up a cup to the webcam. If the message "Thank you!" is displayed when
+    the cup is detected (in red text at the top left of the screen), it''s a success.
+
+
+    ![](img/527da0a1d869095819c703160cfdec4a_81_0.png)
+
+
+    ↓ Detecting "cup"'
+  merge: -1
+  pgno: 81
+- img_proc: true
+  md: '![](img/527da0a1d869095819c703160cfdec4a_82_0.png)
+
+
+    "Thank you!" in red text at the top left of the screen
+
+
+    This time, we simply created an app that displays a message when a "cup" is detected.
+
+
+    While we only used the detection result of a specific object this time, combining
+    it with coordinate information or using detection results of multiple objects
+    can make it applicable in various scenarios.
+
+
+    For example, the following cases can be considered:
+
+
+    # Practical Applications (Examples) (Reiterated)
+
+
+    +   - Using detected specific objects as the eyes of a robot arm
+
+    - Using the detection of specific objects as a key for cryptographic keys
+
+    - Using the detection of specific objects to trigger mechanisms in puzzle-solving'
+  merge: -1
+  pgno: 82
+- img_proc: true
+  md: 'and so on
+
+
+    This concludes the chapter.'
+  merge: -1
+  pgno: 83
+- img_proc: true
+  md: '# Chapter 4:
+
+    In Conclusion'
+  merge: -1
+  pgno: 84
+- img_proc: true
+  md: 'Well done.
+
+
+    I hope this serves as a starting point for all readers to create their own applications
+    using YOLOv8.
+
+
+    Furthermore, I would be extremely grateful if you could leave a comment if you
+    have any questions or feedback.'
+  merge: -1
+  pgno: 85
+- img_proc: true
+  md: '# Introduction to YOLO v8 Development
+
+
+    From the basic usage of YOLO v8 to implementing applications
+
+
+    First Edition Published on March 1, 2024
+
+
+    Author：Joe'
+  merge: -1
+  pgno: 86
+toc:
+- - '#'
+  - YOLO v8 开发入门
+- - '##'
+  - 引言
+- - '##'
+  - 目录
+- - '###'
+  - 第 1 章：概述
+- - '###'
+  - 第 2 章：实现准备
+- - '###'
+  - 第 3 章：实现步骤
+- - '###'
+  - 第 4 章：总结
+- - '##'
+  - 第 1 章：概述
+- - '###'
+  - 1.1 前言
+- - '###'
+  - 1.2 什么是 YOLO？
+- - '####'
+  - YOLO 的特点
+- - '####'
+  - YOLO 的工作原理
+- - '####'
+  - YOLO v8 的特点
+- - '###'
+  - 1.3 YOLOv8 许可证
+- - '###'
+  - 1.4 本书要点
+- - '####'
+  - 从本书中你能学到什么
+- - '####'
+  - 实际应用（示例）
+- - '##'
+  - 第 2 章：实现准备
+- - '###'
+  - 2.1 环境
+- - '####'
+  - 开发环境
+- - '####'
+  - 工具
+- - '####'
+  - 环境设置
+- - '###'
+  - 2.2 实现工作流程
+- - '##'
+  - 第 3 章：实现步骤
+- - '###'
+  - 第 3-1 章：设置 Python 虚拟环境
+- - '####'
+  - 对于 Windows 用户：
+- - '##'
+  - 第3-1章：环境设置
+- - '###'
+  - 对于 Mac：
+- - '###'
+  - （补充）什么是 "pip" 命令？
+- - '####'
+  - 基本命令
+- - '##'
+  - 第3-2章：如何运行 YOLOv8
+- - '###'
+  - 加载模型
+- - '###'
+  - 执行预测
+- - '##'
+  - 第3-3章：YOLOv8 的模式
+- - '###'
+  - 1 . 训练模式 (Train Mode)
+- - '####'
+  - 加载模型
+- - '####'
+  - 训练模型
+- - '###'
+  - 2 . 验证模式 (Val Mode)
+- - '####'
+  - 加载模型
+- - '####'
+  - 评估模型
+- - '###'
+  - 3 . 预测模式 (Predict Mode)
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '###'
+  - 4. 导出模式
+- - '####'
+  - 加载模型
+- - '####'
+  - 转换模型
+- - '###'
+  - 5. 追踪模式
+- - '####'
+  - 加载模型
+- - '####'
+  - 使用模型进行追踪
+- - '###'
+  - 6. 基准测试模式
+- - '####'
+  - 基准测试
+- - '##'
+  - 第 3-4 章：YOLOv8 模型
+- - '###'
+  - 1. 检测模型
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '###'
+  - 2. 分割模型
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '###'
+  - 3. 分类模型
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '###'
+  - 4. 姿态模型
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '##'
+  - 第 3-5 章：YOLOv8 的预测
+- - '###'
+  - 参数
+- - '###'
+  - 1. source
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '###'
+  - 2. conf
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '###'
+  - 6. show
+- - '###'
+  - 7. save
+- - '###'
+  - 11. hide_labels
+- - '###'
+  - 12. hide_conf
+- - '###'
+  - 13. max_det
+- - '###'
+  - 15. line_width
+- - '###'
+  - 21. boxes
+- - '###'
+  - 2.2. stream
+- - '###'
+  - • 预测结果
+- - '####'
+  - 加载模型
+- - '####'
+  - 执行预测
+- - '##'
+  - 第3-6章：使用YOLOv8实现应用程序
+- - '###'
+  - Start capturing from the camera
+- - '###'
+  - Release the capture
+- - '###'
+  - Close all windows
+- - '###'
+  - Start capturing from the camera
+- - '###'
+  - Load the model ★★ 已添加 ★★
+- - '###'
+  - Release the capture
+- - '###'
+  - Close all windows
+- - '###'
+  - Start capturing from the camera
+- - '###'
+  - Load the model
+- - '###'
+  - Set a message ★★ 已添加 ★★
+- - '###'
+  - Release the capture
+- - '###'
+  - Close all windows
+- - '###'
+  - Start capturing from the camera
+- - '###'
+  - Load the model
+- - '###'
+  - Set a message
+- - '###'
+  - Cup detection flag ★★ 已添加 ★★
+- - '###'
+  - Cup ID ★★ 已添加 ★★
+- - '###'
+  - Release the capture
+- - '###'
+  - Close all windows
+- - '##'
+  - 实际应用（示例）（重申）
+- - '##'
+  - 第4章：总结
+- - '##'
+  - YOLO v8 开发入门

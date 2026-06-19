@@ -1,45 +1,7 @@
+# Python 脚本驱动的工业物联网与无线传感器网络安全：AI 与机器学习实战
 
 ![](img/cover.jpg)
 
-![封面：《AI 与机器学习驱动的网络安全：工业物联网与无线传感器网络及 Python 脚本》，作者：Buja, Atdhe，由 CRC Press 出版，CRC Press 是 Taylor & Francis Group, LLC 的旗下品牌](img/cover.jpg)
-
-封面设计：Shutterstock
-
-第一版于 2026 年出版
-
-由 CRC Press 出版
-
-地址：2385 NW Executive Center Drive, Suite 320, Boca Raton FL 33431
-
-以及由 CRC Press 出版
-
-地址：4 Park Square, Milton Park, Abingdon, Oxon, OX14 4RN
-
-*CRC Press 是 Taylor & Francis Group, LLC 的旗下品牌*
-
-© 2026 Atdhe Buja
-
-我们已尽合理努力确保所发布数据和信息的可靠性，但作者和出版商无法对所有材料的有效性或其使用后果承担责任。作者和出版商已尽力追溯本出版物中所有复制材料的版权持有者，若未获得以本形式出版的许可，特此向版权持有者致歉。如有任何版权材料未被确认，请来信告知，以便我们在任何未来的重印中予以更正。
-
-除美国版权法允许的情况外，未经出版商书面许可，不得以任何电子、机械或其他方式（无论是目前已知或未来发明的，包括影印、缩微拍摄和录音）或任何信息存储或检索系统，对本书的任何部分进行重印、复制、传播或利用。
-
-如需获得影印或以电子方式使用本作品材料的许可，请访问 [www.copyright.com](http://www.copyright.com) 或联系版权结算中心（CCC），地址：222 Rosewood Drive, Danvers, MA 01923, 978-750-8400。对于 CCC 上未提供的作品，请联系 mpkbookspermissions@tandf.co.uk
-
-*商标声明*：产品或公司名称可能是商标或注册商标，仅用于识别和解释，无意侵权。
-
-ISBN: 978-1-041-05039-1 (精装)
-
-ISBN: 978-1-041-05141-1 (平装)
-
-ISBN: 978-1-003-63151-4 (电子书)
-
-DOI: [10.1201/9781003631514](https://doi.org/10.1201/9781003631514)
-
-由 Newgen Publishing UK 使用 Adobe Casion 字体排版
-
-*谨以此书献给我的家人，妻子 Donika，以及女儿 Oda 和 Jeta*
-
-*衷心感谢我的审稿人，Akihiko Mutoh 教授和 Blent Kurtalani*
 
 # 编辑
 

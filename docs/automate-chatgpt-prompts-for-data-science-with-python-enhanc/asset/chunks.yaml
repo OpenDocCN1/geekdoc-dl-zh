@@ -1,0 +1,4603 @@
+- fmt: '![](image_rsrcZV.jpg)
+
+
+    # About the Authors
+
+
+    Thomas Carroll is currently a professional software developer. After spending
+    almost a decade working as a teacher in a prestigious school in his hometown,
+    he decides to devote herself to his greatest passion, programming. Having dedicated
+    his initial working life to teaching, he decided, in addition to teaching through
+    private courses, to write some programming books for beginners. If you want to
+    know more about programming and machine learning I can help you.
+
+
+    # Table of Contents
+
+
+    [About the Authors](#part0001.xhtml)
+
+
+    [Table of Contents](#part0001.xhtml_aW0)
+
+
+    [Automate ChatGPT Prompts for Data Science with Python](#part0001.xhtml_aW1)
+
+
+    [Chapter 1: ChatGPT Prompts for Data Science (Tried, Tested, and Rated)](#part0001.xhtml_aW2)
+
+
+    [Automate data science tasks with ChatGPT](#part0001.xhtml_aW3)
+
+
+    [How to Read this](#part0001.xhtml_aW4)
+
+
+    [Table of Contents](#part0001.xhtml_aW5)
+
+
+    [Write python](#part0001.xhtml_aW6)
+
+
+    [Explain code](#part0001.xhtml_aW7)
+
+
+    [Optimize code](#part0001.xhtml_aW8)
+
+
+    [Format code](#part0001.xhtml_aW9)
+
+
+    [Translate code from one language to another](#part0001.xhtml_aWA)
+
+
+    [Explain concepts](#part0001.xhtml_aWB)
+
+
+    [Suggest ideas](#part0001.xhtml_aWC)
+
+
+    [Troubleshoot problem](#part0001.xhtml_aWD)
+
+
+    [Write SQL](#part0001.xhtml_aWE)
+
+
+    [Write other Code](#part0001.xhtml_aWF)
+
+
+    [Miscellaneous](#part0001.xhtml_aWG)
+
+
+    [Chapter 2: WRITE PYTHON](#part0001.xhtml_aWH)
+
+
+    [1. Train Classification Model](#part0001.xhtml_aWJ)
+
+
+    [2. Automatic Machine Learning](#part0001.xhtml_aWK)
+
+
+    [3. Tune Hyperparameter](#part0001.xhtml_aWM)
+
+
+    [4. Explore Data](#part0001.xhtml_aWN)
+
+
+    [5. Generate Data](#part0001.xhtml_aWP)
+
+
+    [6. Write Regex](#part0001.xhtml_aWR)
+
+
+    [7. Train Time Series](#part0001.xhtml_aWS)
+
+
+    [8. Address Imbalance Data](#part0001.xhtml_aWT)
+
+
+    [9. Get Feature Importance](#part0001.xhtml_aWU)
+
+
+    [10. Visualize Data with Matplotlib](#part0001.xhtml_aWV)
+
+
+    [11. Visualize Image Grid Matplotlib](#part0001.xhtml_aWW)
+
+
+    [12. Explain Model with Lime](#part0001.xhtml_aWX)
+
+
+    [13. Explain Model with Shap](#part0001.xhtml_aWY)
+
+
+    [14. Write Multithreaded Functions](#part0001.xhtml_aWZ)
+
+
+    [15. Compare Function Speed](#part0001.xhtml_aX0)
+
+
+    [16. Create NumPy Array](#part0001.xhtml_aX1)
+
+
+    [17. Write Unit Test](#part0001.xhtml_aX2)
+
+
+    [18. Validate Column](#part0001.xhtml_aX3)
+
+
+    [Chapter 3: EXPLAIN CODE](#part0001.xhtml_aX4)
+
+
+    [19. Explain Python](#part0001.xhtml_aX5)
+
+
+    [20. Explain SQL](#part0001.xhtml_aX6)
+
+
+    [21. Explain Google Sheets Formula](#part0001.xhtml_aX7)
+
+
+    [Chapter 4: OPTIMIZE CODE](#part0001.xhtml_aX8)
+
+
+    [22. Improve Code Speed](#part0001.xhtml_aX9)
+
+
+    [23. Optimize Pandas](#part0001.xhtml_aXA)
+
+
+    [24. Optimize Pandas Again](#part0001.xhtml_aXB)
+
+
+    [25. Optimize Python](#part0001.xhtml_aXC)
+
+
+    [26. Optimize SQL](#part0001.xhtml_aXD)
+
+
+    [27. Simplify Python](#part0001.xhtml_aXE)
+
+
+    [Chapter 5: FORMAT CODE](#part0001.xhtml_aXF)
+
+
+    [28. Write Documentation](#part0001.xhtml_aXG)
+
+
+    [29. Improve Readability](#part0001.xhtml_aXH)
+
+
+    [30. Format SQL](#part0001.xhtml_aXJ)
+
+
+    [Chapter 6: TRANSLATE CODE](#part0001.xhtml_aXK)
+
+
+    [31. Translate Between DBMS](#part0001.xhtml_aXM)
+
+
+    [32. Translate Python to R](#part0001.xhtml_aXN)
+
+
+    [33. Translate R to Python](#part0001.xhtml_aXP)
+
+
+    [Chapter 7: EXPLAIN CONCEPTS](#part0001.xhtml_aXR)
+
+
+    [34. Explain to Five-Year-Old](#part0001.xhtml_aXS)
+
+
+    [35. Explain to Undergraduate](#part0001.xhtml_aXT)
+
+
+    [36. Explain to Professor](#part0001.xhtml_aXU)
+
+
+    [37. Explain to Business Stakeholder](#part0001.xhtml_aXV)
+
+
+    [38. Explain Like StackOverflow](#part0001.xhtml_aXW)
+
+
+    [Chapter 8: SUGGEST IDEAS](#part0001.xhtml_aXX)
+
+
+    [39. Suggest Edge Cases](#part0001.xhtml_aXY)
+
+
+    [40. Suggest Dataset](#part0001.xhtml_aXZ)
+
+
+    [41. Suggest Portfolio Ideas](#part0001.xhtml_aY0)
+
+
+    [42. Suggest Resources](#part0001.xhtml_aY1)
+
+
+    [43. Suggest Time Complexity](#part0001.xhtml_aY2)
+
+
+    [44. Suggest Feature Engineering](#part0001.xhtml_aY3)
+
+
+    [45. Suggest A/B Testing Steps](#part0001.xhtml_aY4)
+
+
+    [46. Career Coaching](#part0001.xhtml_aY5)
+
+
+    [Chapter 9: TROUBLESHOOT PROBLEM](#part0001.xhtml_aY6)
+
+
+    [47. Correct Own ChatGPT Code](#part0001.xhtml_aY7)
+
+
+    [48. Correct Python Code](#part0001.xhtml_aY8)
+
+
+    [49. Correct SQL Code](#part0001.xhtml_aY9)
+
+
+    [50. Troubleshoot PowerBI Model](#part0001.xhtml_aYA)
+
+
+    [Chapter 10: WRITE SQL](#part0001.xhtml_aYB)
+
+
+    [51. Create Running Average](#part0001.xhtml_aYC)
+
+
+    [52. Solve Leetcode Question](#part0001.xhtml_aYD)
+
+
+    [Chapter 11: WRITE OTHER CODE](#part0001.xhtml_aYE)
+
+
+    [53. Write Google Sheets Formula](#part0001.xhtml_aYF)
+
+
+    [54. Write R](#part0001.xhtml_aYG)
+
+
+    [55. Write Shell](#part0001.xhtml_aYH)
+
+
+    [56. Write VBA](#part0001.xhtml_aYJ)
+
+
+    [Chapter 12: MISCELLANEOUS](#part0001.xhtml_aYK)
+
+
+    [57. Format Tables](#part0001.xhtml_aYM)
+
+
+    [58. Summarize Book](#part0001.xhtml_aYN)
+
+
+    [59. Summarize Paper](#part0001.xhtml_aYP)
+
+
+    [60. Provide Emotional Support (My Favourite)](#part0001.xhtml_aYR)
+
+
+    [Closing](#part0001.xhtml_aYS)
+
+
+    # Automate ChatGPT Prompts for Data Science with Python
+
+
+    ## Chapter 1: ChatGPT Prompts for Data Science (Tried, Tested, and Rated)
+
+
+    Automate data science tasks with ChatGPT
+
+
+    I rated 60 ChatGPT functions for Data Science. Use these prompts and ask ChatGPT
+    to write, and explain code, optimize data science code. It can also explain data
+    science concepts, suggest ideas, and troubleshoot problems.
+
+
+    ### How to Read this
+
+
+    The table of content contains all 60 prompts. Click on the links in the table
+    of content to navigate to the prompt, ChatGPT’s response and the rating.
+
+
+    ### Table of Contents
+
+
+    Write python
+
+
+    *   Train Classification Model
+
+
+    *   Automatic Machine Learning
+
+
+    *   Tune Hyperparameter
+
+
+    *   Explore Data
+
+
+    *   Generate Data
+
+
+    *   Write Regex
+
+
+    *   Train Time Series
+
+
+    *   Address Imbalance Data
+
+
+    *   Get Feature Importance
+
+
+    *   Visualize Data with Matplotlib
+
+
+    *   Visualize Image Grid Matplotlib
+
+
+    *   Explain Model with Lime
+
+
+    *   Explain Model with Shap
+
+
+    *   Write Multithreaded Functions
+
+
+    *   Compare Function Speeds
+
+
+    *   Create NumPy Array
+
+
+    *   Write Unit Test
+
+
+    *   Validate Column
+
+
+    Explain code
+
+
+    *   Explain Python
+
+
+    *   Explain SQL
+
+
+    *   Explain Google Sheets Formula
+
+
+    Optimize code
+
+
+    *   Improve Code Speed
+
+
+    *   Optimize Pandas
+
+
+    *   Optimize Pandas Again
+
+
+    *   Optimize Python
+
+
+    *   Optimize SQL
+
+
+    Format code
+
+
+    *   Simplify Python
+
+
+    *   Write Documentation
+
+
+    *   Improve Readability
+
+
+    *   Format SQL
+
+
+    Translate code from one language to another
+
+
+    *   Translate Between DBMS
+
+
+    *   Translate Python to R
+
+
+    *   Translate R to Python
+
+
+    Explain concepts
+
+
+    *   Explain to Five-Year-Old
+
+
+    *   Explain to Undergraduate
+
+
+    *   Explain to Professor
+
+
+    *   Explain to Business Stakeholder
+
+
+    *   Explain Like Stackoverflow
+
+
+    Suggest ideas
+
+
+    *   Suggest Edge Cases
+
+
+    *   Suggest Dataset
+
+
+    *   Suggest Portfolio Ideas
+
+
+    *   Suggest Resources
+
+
+    *   Suggest Time Complexity
+
+
+    *   Suggest Feature Engineering
+
+
+    *   Suggest A/B Testing Steps
+
+
+    *   Career Coaching
+
+
+    Troubleshoot problem
+
+
+    *   Correct ChatGPT Code
+
+
+    *   Correct Python Code
+
+
+    *   Correct SQL Code
+
+
+    *   Troubleshoot PowerBI Model
+
+
+    Write SQL
+
+
+    *   Create Running Average
+
+
+    *   Solve Leetcode Question
+
+
+    Write other Code
+
+
+    *   Write Google Sheets Formula
+
+
+    *   Write R
+
+
+    *   Write Shell
+
+
+    *   Write VBA
+
+
+    Miscellaneous
+
+
+    *   Format Tables
+
+
+    *   Summarize Book
+
+
+    *   Summarize Paper
+
+
+    *   Provide Emotional Support
+
+
+    ## Chapter 2: WRITE PYTHON
+
+
+    ### 1. Train Classification Model
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have a dataset
+    of [describe dataset]. Please build a machine learning model that predict [target
+    variable].
+
+
+    ![](image_rsrcZW.jpg)![](image_rsrcZX.jpg)![](image_rsrcZY.jpg)![](image_rsrcZZ.jpg)
+
+
+    ChatGPT is able to provide satisfactory code that:
+
+
+    *   provide the regular preprocessing (scaling the data and encoding categorical
+    variable),
+
+
+    *   drop the testing column
+
+
+    *   provide the train-test split
+
+
+    *   evaluate the model'
+  raw: '
+
+
+    ![](image_rsrcZV.jpg)
+
+
+    # About the Authors
+
+
+    Thomas Carroll is currently a professional software developer. After spending
+    almost a decade working as a teacher in a prestigious school in his hometown,
+    he decides to devote herself to his greatest passion, programming. Having dedicated
+    his initial working life to teaching, he decided, in addition to teaching through
+    private courses, to write some programming books for beginners. If you want to
+    know more about programming and machine learning I can help you.
+
+
+    # Table of Contents
+
+
+    Table of Contents
+
+
+    [About the Authors](#part0001.xhtml)
+
+
+    [Table of Contents](#part0001.xhtml_aW0)
+
+
+    [Automate ChatGPT Prompts for Data Science with Python](#part0001.xhtml_aW1)
+
+
+    [Chapter 1:   ChatGPT Prompts for Data Science (Tried, Tested, and Rated)](#part0001.xhtml_aW2)
+
+
+    [Automate data science tasks with ChatGPT](#part0001.xhtml_aW3)
+
+
+    [How to Read this](#part0001.xhtml_aW4)
+
+
+    [Table of Contents](#part0001.xhtml_aW5)
+
+
+    [Write python](#part0001.xhtml_aW6)
+
+
+    [Explain code](#part0001.xhtml_aW7)
+
+
+    [Optimize code](#part0001.xhtml_aW8)
+
+
+    [Format code](#part0001.xhtml_aW9)
+
+
+    [Translate code from one language to another](#part0001.xhtml_aWA)
+
+
+    [Explain concepts](#part0001.xhtml_aWB)
+
+
+    [Suggest ideas](#part0001.xhtml_aWC)
+
+
+    [Troubleshoot problem](#part0001.xhtml_aWD)
+
+
+    [Write SQL](#part0001.xhtml_aWE)
+
+
+    [Write other Code](#part0001.xhtml_aWF)
+
+
+    [Miscellaneous](#part0001.xhtml_aWG)
+
+
+    [Chapter 2:   WRITE PYTHON](#part0001.xhtml_aWH)
+
+
+    [1\. Train Classification Model](#part0001.xhtml_aWJ)
+
+
+    [2\. Automatic Machine Learning](#part0001.xhtml_aWK)
+
+
+    [3\. Tune Hyperparameter](#part0001.xhtml_aWM)
+
+
+    [4\. Explore Data](#part0001.xhtml_aWN)
+
+
+    [5\. Generate Data](#part0001.xhtml_aWP)
+
+
+    [6\. Write Regex](#part0001.xhtml_aWR)
+
+
+    [7\. Train Time Series](#part0001.xhtml_aWS)
+
+
+    [8\. Address Imbalance Data](#part0001.xhtml_aWT)
+
+
+    [9\. Get Feature Importance](#part0001.xhtml_aWU)
+
+
+    [10\. Visualize Data with Matplotlib](#part0001.xhtml_aWV)
+
+
+    [11\. Visualize Image Grid Matplotlib](#part0001.xhtml_aWW)
+
+
+    [12\. Explain Model with Lime](#part0001.xhtml_aWX)
+
+
+    [13\. Explain Model with Shap](#part0001.xhtml_aWY)
+
+
+    [14\. Write Multithreaded Functions](#part0001.xhtml_aWZ)
+
+
+    [15\. Compare Function Speed](#part0001.xhtml_aX0)
+
+
+    [16\. Create NumPy Array](#part0001.xhtml_aX1)
+
+
+    [17\. Write Unit Test](#part0001.xhtml_aX2)
+
+
+    [18\. Validate Column](#part0001.xhtml_aX3)
+
+
+    [Chapter 3:   EXPLAIN CODE](#part0001.xhtml_aX4)
+
+
+    [19\. Explain Python](#part0001.xhtml_aX5)
+
+
+    [20\. Explain SQL](#part0001.xhtml_aX6)
+
+
+    [21\. Explain Google Sheets Formula](#part0001.xhtml_aX7)
+
+
+    [Chapter 4:   OPTIMIZE CODE](#part0001.xhtml_aX8)
+
+
+    [22\. Improve Code Speed](#part0001.xhtml_aX9)
+
+
+    [23\. Optimize Pandas](#part0001.xhtml_aXA)
+
+
+    [24\. Optimize Pandas Again](#part0001.xhtml_aXB)
+
+
+    [25\. Optimize Python](#part0001.xhtml_aXC)
+
+
+    [26\. Optimize SQL](#part0001.xhtml_aXD)
+
+
+    [27\. Simplify Python](#part0001.xhtml_aXE)
+
+
+    [Chapter 5:   FORMAT CODE](#part0001.xhtml_aXF)
+
+
+    [28\. Write Documentation](#part0001.xhtml_aXG)
+
+
+    [29\. Improve Readability](#part0001.xhtml_aXH)
+
+
+    [30\. Format SQL](#part0001.xhtml_aXJ)
+
+
+    [Chapter 6:   TRANSLATE CODE](#part0001.xhtml_aXK)
+
+
+    [31\. Translate Between DBMS](#part0001.xhtml_aXM)
+
+
+    [32\. Translate Python to R](#part0001.xhtml_aXN)
+
+
+    [33\. Translate R to Python](#part0001.xhtml_aXP)
+
+
+    [Chapter 7:   EXPLAIN CONCEPTS](#part0001.xhtml_aXR)
+
+
+    [34\. Explain to Five-Year-Old](#part0001.xhtml_aXS)
+
+
+    [35\. Explain to Undergraduate](#part0001.xhtml_aXT)
+
+
+    [36\. Explain to Professor](#part0001.xhtml_aXU)
+
+
+    [37\. Explain to Business Stakeholder](#part0001.xhtml_aXV)
+
+
+    [38\. Explain Like StackOverflow](#part0001.xhtml_aXW)
+
+
+    [Chapter 8:   SUGGEST IDEAS](#part0001.xhtml_aXX)
+
+
+    [39\. Suggest Edge Cases](#part0001.xhtml_aXY)
+
+
+    [40\. Suggest Dataset](#part0001.xhtml_aXZ)
+
+
+    [41\. Suggest Portfolio Ideas](#part0001.xhtml_aY0)
+
+
+    [42\. Suggest Resources](#part0001.xhtml_aY1)
+
+
+    [43\. Suggest Time Complexity](#part0001.xhtml_aY2)
+
+
+    [44\. Suggest Feature Engineering](#part0001.xhtml_aY3)
+
+
+    [45\. Suggest A/B Testing Steps](#part0001.xhtml_aY4)
+
+
+    [46\. Career Coaching](#part0001.xhtml_aY5)
+
+
+    [Chapter 9:   TROUBLESHOOT PROBLEM](#part0001.xhtml_aY6)
+
+
+    [47\. Correct Own ChatGPT Code](#part0001.xhtml_aY7)
+
+
+    [48\. Correct Python Code](#part0001.xhtml_aY8)
+
+
+    [49\. Correct SQL Code](#part0001.xhtml_aY9)
+
+
+    [50\. Troubleshoot PowerBI Model](#part0001.xhtml_aYA)
+
+
+    [Chapter 10:   WRITE SQL](#part0001.xhtml_aYB)
+
+
+    [51\. Create Running Average](#part0001.xhtml_aYC)
+
+
+    [52\. Solve Leetcode Question](#part0001.xhtml_aYD)
+
+
+    [Chapter 11:   WRITE OTHER CODE](#part0001.xhtml_aYE)
+
+
+    [53\. Write Google Sheets Formula](#part0001.xhtml_aYF)
+
+
+    [54\. Write R](#part0001.xhtml_aYG)
+
+
+    [55\. Write Shell](#part0001.xhtml_aYH)
+
+
+    [56\. Write VBA](#part0001.xhtml_aYJ)
+
+
+    [Chapter 12:   MISCALLANEOUS](#part0001.xhtml_aYK)
+
+
+    [57\. Format Tables](#part0001.xhtml_aYM)
+
+
+    [58\. Summarize Book](#part0001.xhtml_aYN)
+
+
+    [59\. Summarize Paper](#part0001.xhtml_aYP)
+
+
+    [60\. Provide Emotional Support (My Favourite)](#part0001.xhtml_aYR)
+
+
+    [Closing](#part0001.xhtml_aYS)
+
+
+    # Automate ChatGPT Prompts for Data Science with Python
+
+
+    # Chapter 1:   ChatGPT Prompts for Data Science (Tried, Tested, and Rated)
+
+
+    Automate data science tasks with ChatGPT
+
+
+    I rated 60 ChatGPT functions for Data Science. Use these prompts and ask ChatGPT
+    to write, and explain code, optimize data science code. It can also explain data
+    science concepts, suggest ideas, and troubleshoot problems.
+
+
+    How to Read this
+
+
+    The table of content contains all 60 prompts. Click on the links in the table
+    of content to navigate to the prompt, ChatGPT’s response and the rating.
+
+
+    # Table of Contents
+
+
+    Write python
+
+
+    *   Train Classification Model
+
+
+    *   Automatic Machine Learning
+
+
+    *   Tune Hyperparameter
+
+
+    *   Explore Data
+
+
+    *   Generate Data
+
+
+    *   Write Regex
+
+
+    *   Train Time Series
+
+
+    *   Address Imbalance Data
+
+
+    *   Get Feature Importance
+
+
+    *   Visualize Data with Matplotlib
+
+
+    *   Visualize Image Grid Matplotlib
+
+
+    *   Explain Model with Lime
+
+
+    *   Explain Model with Shap
+
+
+    *   Write Multithreaded Functions
+
+
+    *   Compare Function Speeds
+
+
+    *   Create NumPy Array
+
+
+    *   Write Unit Test
+
+
+    *   Validate Column
+
+
+    Explain code
+
+
+    *   Explain Python
+
+
+    *   Explain SQL
+
+
+    *   Explain Google Sheets Formula
+
+
+    Optimize code
+
+
+    *   Improve Code Speed
+
+
+    *   Optimize Pandas
+
+
+    *   Optimize Pandas Again
+
+
+    *   Optimize Python
+
+
+    *   Optimize SQL
+
+
+    Format code
+
+
+    *   Simplify Python
+
+
+    *   Write Documentation
+
+
+    *   Improve Readability
+
+
+    *   Format SQL
+
+
+    Translate code from one language to another
+
+
+    *   Translate Between DBMS
+
+
+    *   Translate Python to R
+
+
+    *   Translate R to Python
+
+
+    Explain concepts
+
+
+    *   Explain to Five-Year-Old
+
+
+    *   Explain to Undergraduate
+
+
+    *   Explain to Professor
+
+
+    *   Explain to Business Stakeholder
+
+
+    *   Explain Like Stackoverflow
+
+
+    Suggest ideas
+
+
+    *   Suggest Edge Cases
+
+
+    *   Suggest Dataset
+
+
+    *   Suggest Portfolio Ideas
+
+
+    *   Suggest Resources
+
+
+    *   Suggest Time Complexity
+
+
+    *   Suggest Feature Engineering
+
+
+    *   Suggest A/B Testing Steps
+
+
+    *   Career Coaching
+
+
+    Troubleshoot problem
+
+
+    *   Correct ChatGPT Code
+
+
+    *   Correct Python Code
+
+
+    *   Correct SQL Code
+
+
+    *   Troubleshoot PowerBI Model
+
+
+    Write SQL
+
+
+    *   Create Running Average
+
+
+    *   Solve Leetcode Question
+
+
+    Write other Code
+
+
+    *   Write Google Sheets Formula
+
+
+    *   Write R
+
+
+    *   Write Shell
+
+
+    *   Write VBA
+
+
+    Miscellaneous
+
+
+    *   Format Tables
+
+
+    *   Summarize Book
+
+
+    *   Summarize Paper
+
+
+    *   Provide Emotional Support
+
+
+    # Chapter 2:   WRITE PYTHON
+
+
+    1\. Train Classification Model
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have a dataset
+    of [describe dataset]. Please build a machine learning model that predict [target
+    variable].
+
+
+    ![](image_rsrcZW.jpg)![](image_rsrcZX.jpg)![](image_rsrcZY.jpg)![](image_rsrcZZ.jpg)
+
+
+    ChatGPT is able to provide satisfactory code that:
+
+
+    *   provide the regular preprocessing (scaling the data and encoding categorical
+    variable),
+
+
+    *   drop the testing column
+
+
+    *   provide the train-test split
+
+
+    *   evaluate the model'
+  trans: '
+
+    ![](img/image_rsrcZV.jpg)
+
+
+    # 关于作者
+
+
+    托马斯·卡罗尔目前是一名专业软件开发者。在家乡一所名校担任了近十年的教师后，他决定投身于自己最大的热情——编程。在将职业生涯初期奉献给教学之后，他决定，除了通过私人课程进行教学外，还要为初学者编写一些编程书籍。如果你想了解更多关于编程和机器学习的知识，我可以提供帮助。
+
+
+    # 目录
+
+
+    关于作者
+
+
+    目录
+
+
+    使用 Python 自动化 ChatGPT 提示词以应用于数据科学
+
+
+    第 1 章：用于数据科学的 ChatGPT 提示词（经过尝试、测试和评级）
+
+
+    使用 ChatGPT 自动化数据科学任务
+
+
+    如何阅读本文
+
+
+    目录
+
+
+    编写 Python 代码
+
+
+    解释代码
+
+
+    优化代码
+
+
+    格式化代码
+
+
+    将代码从一种语言翻译成另一种语言
+
+
+    解释概念
+
+
+    提供想法建议
+
+
+    解决问题
+
+
+    编写 SQL
+
+
+    编写其他代码
+
+
+    杂项
+
+
+    第 2 章：编写 PYTHON 代码
+
+
+    1. 训练分类模型
+
+
+    2. 自动化机器学习
+
+
+    3. 调整超参数
+
+
+    4. 探索数据
+
+
+    5. 生成数据
+
+
+    6. 编写正则表达式
+
+
+    7. 训练时间序列模型
+
+
+    8. 处理不平衡数据
+
+
+    9. 获取特征重要性
+
+
+    10. 使用 Matplotlib 可视化数据
+
+
+    11. 使用 Matplotlib 可视化图像网格
+
+
+    12. 使用 Lime 解释模型
+
+
+    13. 使用 Shap 解释模型
+
+
+    14. 编写多线程函数
+
+
+    15. 比较函数速度
+
+
+    16. 创建 NumPy 数组
+
+
+    17. 编写单元测试
+
+
+    18. 验证列
+
+
+    第 3 章：解释代码
+
+
+    19. 解释 Python 代码
+
+
+    20. 解释 SQL 代码
+
+
+    21. 解释 Google Sheets 公式
+
+
+    第 4 章：优化代码
+
+
+    22. 提升代码速度
+
+
+    23. 优化 Pandas
+
+
+    24. 再次优化 Pandas
+
+
+    25. 优化 Python
+
+
+    26. 优化 SQL
+
+
+    27. 简化 Python
+
+
+    第 5 章：格式化代码
+
+
+    28. 编写文档
+
+
+    29. 提升可读性
+
+
+    30. 格式化 SQL
+
+
+    第 6 章：翻译代码
+
+
+    31. 在不同数据库管理系统间翻译
+
+
+    32. 将 Python 翻译为 R
+
+
+    33. 将 R 翻译为 Python
+
+
+    第 7 章：解释概念
+
+
+    34. 向五岁小孩解释
+
+
+    35. 向本科生解释
+
+
+    36. 向教授解释
+
+
+    37. 向业务利益相关者解释
+
+
+    38. 像 StackOverflow 那样解释
+
+
+    第 8 章：提供想法建议
+
+
+    39. 建议边界情况
+
+
+    40. 建议数据集
+
+
+    41. 建议作品集创意
+
+
+    42. 建议资源
+
+
+    43. 建议时间复杂度
+
+
+    44. 建议特征工程
+
+
+    45. 建议 A/B 测试步骤
+
+
+    46. 职业指导
+
+
+    第 9 章：解决问题
+
+
+    47. 修正自己的 ChatGPT 代码
+
+
+    48. 修正 Python 代码
+
+
+    49. 修正 SQL 代码
+
+
+    50. 排查 PowerBI 模型问题
+
+
+    第 10 章：编写 SQL
+
+
+    51. 创建滚动平均值
+
+
+    52. 解决 Leetcode 问题
+
+
+    第 11 章：编写其他代码
+
+
+    53. 编写 Google Sheets 公式
+
+
+    54. 编写 R 代码
+
+
+    55. 编写 Shell 脚本
+
+
+    56. 编写 VBA 代码
+
+
+    第 12 章：杂项
+
+
+    57. 格式化表格
+
+
+    58. 总结书籍
+
+
+    59. 总结论文
+
+
+    60. 提供情感支持（我最喜欢的）
+
+
+    结语
+
+
+    # 使用 Python 自动化 ChatGPT 提示词以应用于数据科学
+
+
+    ## 第 1 章：用于数据科学的 ChatGPT 提示词（经过尝试、测试和评级）
+
+
+    使用 ChatGPT 自动化数据科学任务
+
+
+    我为数据科学评估了 60 个 ChatGPT 功能。使用这些提示词，让 ChatGPT 编写和解释代码，优化数据科学代码。它还可以解释数据科学概念、提供想法建议并解决问题。
+
+
+    ### 如何阅读本文
+
+
+    目录包含了所有 60 个提示词。点击目录中的链接，可以导航到相应的提示词、ChatGPT 的响应以及评级。
+
+
+    ### 目录
+
+
+    编写 Python 代码
+
+
+    *   训练分类模型
+
+
+    *   自动化机器学习
+
+
+    *   调整超参数
+
+
+    *   探索数据
+
+
+    *   生成数据
+
+
+    *   编写正则表达式
+
+
+    *   训练时间序列模型
+
+
+    *   处理不平衡数据
+
+
+    *   获取特征重要性
+
+
+    *   使用 Matplotlib 可视化数据
+
+
+    *   使用 Matplotlib 可视化图像网格
+
+
+    *   使用 Lime 解释模型
+
+
+    *   使用 Shap 解释模型
+
+
+    *   编写多线程函数
+
+
+    *   比较函数速度
+
+
+    *   创建 NumPy 数组
+
+
+    *   编写单元测试
+
+
+    *   验证列
+
+
+    解释代码
+
+
+    *   解释 Python 代码
+
+
+    *   解释 SQL 代码
+
+
+    *   解释 Google Sheets 公式
+
+
+    优化代码
+
+
+    *   提升代码速度
+
+
+    *   优化 Pandas
+
+
+    *   再次优化 Pandas
+
+
+    *   优化 Python
+
+
+    *   优化 SQL
+
+
+    格式化代码
+
+
+    *   简化 Python
+
+
+    *   编写文档
+
+
+    *   提升可读性
+
+
+    *   格式化 SQL
+
+
+    将代码从一种语言翻译成另一种语言
+
+
+    *   在不同数据库管理系统间翻译
+
+
+    *   将 Python 翻译为 R
+
+
+    *   将 R 翻译为 Python
+
+
+    解释概念
+
+
+    *   向五岁小孩解释
+
+
+    *   向本科生解释
+
+
+    *   向教授解释
+
+
+    *   向业务利益相关者解释
+
+
+    *   像 StackOverflow 那样解释
+
+
+    提供想法建议
+
+
+    *   建议边界情况
+
+
+    *   建议数据集
+
+
+    *   建议作品集创意
+
+
+    *   建议资源
+
+
+    *   建议时间复杂度
+
+
+    *   建议特征工程
+
+
+    *   建议 A/B 测试步骤
+
+
+    *   职业指导
+
+
+    解决问题
+
+
+    *   修正 ChatGPT 代码
+
+
+    *   修正 Python 代码
+
+
+    *   修正 SQL 代码
+
+
+    *   排查 PowerBI 模型问题
+
+
+    编写 SQL
+
+
+    *   创建滚动平均值
+
+
+    *   解决 Leetcode 问题
+
+
+    编写其他代码
+
+
+    *   编写 Google Sheets 公式
+
+
+    *   编写 R 代码
+
+
+    *   编写 Shell 脚本
+
+
+    *   编写 VBA 代码
+
+
+    杂项
+
+
+    *   格式化表格
+
+
+    *   总结书籍
+
+
+    *   总结论文
+
+
+    *   提供情感支持
+
+
+    ## 第 2 章：编写 PYTHON 代码
+
+
+    ### 1. 训练分类模型
+
+
+    提示词：我希望你扮演一名数据科学家并为我编写代码。我有一个[描述数据集]的数据集。请构建一个机器学习模型来预测[目标变量]。
+
+
+    ![](img/image_rsrcZW.jpg)![](img/image_rsrcZX.jpg)![](img/image_rsrcZY.jpg)![](img/image_rsrcZZ.jpg)
+
+
+    ChatGPT 能够提供令人满意的代码，该代码：
+
+
+    *   提供了常规的预处理（数据缩放和分类变量编码），
+
+
+    *   删除了测试列
+
+
+    *   提供了训练集-测试集划分
+
+
+    *   评估了模型
+
+    '
+- fmt: 'This is good because it provides enough code to start off a model. It is also
+    technically sound and correct. However, it’s lacking because it only uses accuracy
+    for evaluation.
+
+
+    ## 2. Automatic Machine Learning
+
+
+    Prompt: I want you to act as an automatic machine learning (AutoML) bot using
+    TPOT for me. I am working on a model that predicts [...]. Please write python
+    code to find the best classification model with the highest AUC score on the test
+    set.
+
+
+    ![](image_rsrc100.jpg)![](image_rsrc101.jpg)
+
+
+    ChatGPT provided good code (it runs!) that:
+
+
+    *   provide the train-test split
+
+    *   instantiated the AutoML classifier
+
+    *   fit it to the AutoML classifier
+
+    *   export the classifier
+
+
+    I’m not at all surprised that ChatGPT excels here since the code is pretty much
+    only boilerplate code. This can be copied and pasted from the documentation as
+    is.
+
+
+    ## 3. Tune Hyperparameter
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have trained
+    a [model name]. Please write the code to tune the hyper parameters.
+
+
+    ![](image_rsrc102.jpg)![](image_rsrc103.jpg)
+
+
+    For a decision tree classifier, ChatGPT wrote code that:
+
+
+    *   performed a grid search
+
+    *   suggested the best parameters.
+
+
+    Not bad at all, and the code runs! Grid search is the most popular method for
+    hyperparameter tuning, so it’s no surprise that it came up on top.
+
+
+    However, note that grid search goes through the search space exhaustively. The
+    larger the search space, the longer time it will take. An alternative is the randomized
+    search, which implements a randomized search over parameters. Once assigned a
+    budget, randomized search takes the same amount of time regardless of the search
+    space.
+
+
+    ## 4. Explore Data
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have a dataset
+    of [describe dataset]. Please write code for data visualisation and exploration.
+
+
+    ![](image_rsrc104.jpg)![](image_rsrc105.jpg)![](image_rsrc106.jpg)
+
+
+    For an exploration, ChatGPT wrote code that:
+
+
+    *   used `df.describe()` to provide descriptive statistics
+
+    *   created count plots for visualizing the distribution of categorical variable
+
+    *   created a heatmap to determine the between numerical variables
+
+    *   determined the relationship of numerical variables and the target variable
+    with box plots of numerical columns
+
+    *   determined the relationship of categorical variables and the target variable
+    with barplot.
+
+
+    The above choices of charts are indeed correct.
+
+
+    ## 5. Generate Data
+
+
+    Prompt: I want you to act as a fake data generator. I need a dataset that has
+    x rows and y columns: [insert column names]
+
+
+    ![](image_rsrc107.jpg)![](image_rsrc108.jpg)
+
+
+    ChatGPT produced code that generated the data as per my requirements completely.
+    It only used the `pandas` library and the inhouse `random` library, making it
+    portable. I actually did use the synthetic dataset for other tasks.
+
+
+    ## 6. Write Regex
+
+
+    Prompt: I want you to act as a coder. Please write me a regex in Python that [describe
+    regex]
+
+
+    ![](image_rsrc109.jpg)![](image_rsrc10A.jpg)
+
+
+    Here, ChatGPT provided code that matched a regex as per requirements in Python.
+
+
+    However, note that I have cherrypicked this example. Before this, I had tried
+    asking ChatGPT to create more complex other regex patterns but it failed. It even
+    sounded confident when it explained the regex, but the regex it produced didn’t
+    work.
+
+
+    ## 7. Train Time Series
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have a time series
+    dataset [describe dataset]. Please build a machine learning model that predict
+    [target variable]. Please use [time range] as train and [time range] as validation.
+
+
+    ![](image_rsrc10B.jpg)![](image_rsrc10C.jpg)![](image_rsrc10D.jpg)![](image_rsrc10E.jpg)
+
+
+    ChatGPT provided code that:
+
+
+    *   preprocessed the data using standard scaling
+
+    *   Created lag variables
+
+    *   Trained a `RandomForestRegressor` for the evaluation
+
+    *   Used Mean Absolute Error for evaluation
+
+
+    Alright, here’s a controversial one. ChatGPT is not able to properly write code
+    for time series validation.
+
+
+    Here’s why: Without the prompt “please use data from A to B as training. Please
+    use data from Y to Z as validation”, ChatGPT uses sklearn’s `train_test_split`
+    to randomly splits the data points into train and validation. This is a huge no-no
+    because the `train_test_split` function randomly splits the data with no regard
+    for the temporal relationship between the datasets. Instead, it should have used
+    all data points from an earlier timeframe as train and later timeframe as test.
+
+
+    ## 8. Address Imbalance Data
+
+
+    Prompt: I want you to act as a coder. I have trained a machine learning model
+    on an imbalanced dataset. The predictor variable is the column [Insert column
+    name]. In python, how do I oversample and/or undersample my data?
+
+
+    ![](image_rsrc10F.jpg)![](image_rsrc10G.jpg)
+
+
+    ChatGPT used the `imblearn` library to write boilerplate code that randomly under
+    and oversamples the dataset.
+
+
+    The code is sound, but I would nitpick on its understanding of over and undersampling.
+
+
+    Undersampling and oversampling should only be done on the train dataset. It should
+    not be done on the entire dataset, which includes the test dataset. Otherwise,
+    the evaluation will be done on a resampled test set that no longer reflects the
+    actual distribution of the real dataset.
+
+
+    Thus, it should have attempted to split the dataset into train and test sets first,
+    before performing the under and oversampling.
+
+
+    ## 9. Get Feature Importance
+
+
+    Prompt: I want you to act as a data scientist and explain the model’s results.
+    I have trained a decision tree model and I would like to find the most important
+    features. Please write the code.
+
+
+    ![](image_rsrc10H.jpg)
+
+
+    ChatGPT correctly provided the code for plotting the feature importance of a decision
+    tree. It even ranked the feature importances from the most important to the least
+    important. Kudos!
+
+
+    ## 10. Visualize Data with Matplotlib
+
+
+    Prompt: I want you to act as a coder in python. I have a dataset [name] with columns
+    [name]. [Describe graph requirements]
+
+
+    ![](image_rsrc10J.jpg)![](image_rsrc10K.jpg)
+
+
+    ChatGPT could provide the correct code for plotting visualizations in Matplotlib.
+
+
+    I am particularly impressed because I provided very long and rather convoluted
+    instructions, and ChatGPT followed them to a tee. Here is the output from the
+    code:
+
+
+    ![](image_rsrc10M.jpg)
+
+
+    ## 11. Visualize Image Grid Matplotlib
+
+
+    Prompt: I want you to act as a coder. I have a folder of images. [Describe how
+    files are organised in directory] [Describe how you want images to be printed]
+
+
+    ![](image_rsrc10N.jpg)![](image_rsrc10P.jpg)
+
+
+    Again, ChatGPT can provide the correct code for plotting grid of images with Matplotlib.
+
+
+    Again, I provided convoluted and long instructions, but ChatGPT could follow them
+    to a tee. (I personally loathe creating charts with Matplotlib. It is extremely
+    flexible but writing code in it is rather painful.)
+
+
+    ## 12. Explain Model with Lime
+
+
+    Prompt: I want you to act as a data scientist and explain the model’s results.
+    I have trained a [library name] model and I would like to explain the output using
+    LIME. Please write the code.
+
+
+    ![](image_rsrc10R.jpg)![](image_rsrc10S.jpg)
+
+
+    ChatGPT provided code for explaining the model with `LimeTabularExplainer` and
+    explained an instance with the correct commands.
+
+
+    Personally, I find this helpful because I do not need to refer to the documentations
+    for the boilerplate code. Overall, ChatGPT provided accurate code that does not
+    violate any principles.
+
+
+    ## 13. Explain Model with Shap
+
+
+    Prompt: I want you to act as a data scientist and explain the model’s results.
+    I have trained a scikit-learn XGBoost model and I would like to explain the output
+    using a series of plots with Shap. Please write the code.
+
+
+    ![](image_rsrc10T.jpg)![](image_rsrc10U.jpg)
+
+
+    ## 14. Write Multithreaded Functions
+
+
+    Prompt: I want you to act as a coder. Can you help me parallelize this code across
+    threads in python?
+
+
+    ![](image_rsrc10V.jpg)![](image_rsrc10W.jpg)'
+  raw: 'This is good because it provides enough code to start off a model. It is also
+    technically sound and correct. However, it’s lacking because it only uses accuracy
+    for evaluation.
+
+
+    2\. Automatic Machine Learning
+
+
+    Prompt: I want you to act as an automatic machine learning (AutoML) bot using
+    TPOT for me. I am working on a model that predicts [...]. Please write python
+    code to find the best classification model with the highest AUC score on the test
+    set.
+
+
+    ![](image_rsrc100.jpg)![](image_rsrc101.jpg)
+
+
+    ChatGPT provided good code (it runs!) that:
+
+
+    *   provide the train-test split
+
+
+    *   instantiated the AutoML classifier
+
+
+    *   fit it to the AutoML classifier
+
+
+    *   export the classifier
+
+
+    I’m not at all surprised that ChatGPT excels here since the code is pretty much
+    only boilerplate code. This can be copied and pasted from the documentation as
+    is.
+
+
+    3\. Tune Hyperparameter
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have trained
+    a [model name]. Please write the code to tune the hyper parameters.
+
+
+    ![](image_rsrc102.jpg)![](image_rsrc103.jpg)
+
+
+    For a decision tree classifier, ChatGPT wrote code that:
+
+
+    *   performed a grid search
+
+
+    *   suggested the best parameters.
+
+
+    Not bad at all, and the code runs! Grid search is the most popular method for
+    hyperparameter tuning, so it’s no surprise that it came up on top.
+
+
+    However, note that grid search goes through the search space exhaustively. The
+    larger the search space, the longer time it will take. An alternative is the randomized
+    search, which implements a randomized search over parameters. Once assigned a
+    budget, randomized search takes the same amount of time regardless of the search
+    space.
+
+
+    4\. Explore Data
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have a dataset
+    of [describe dataset]. Please write code for data visualisation and exploration.
+
+
+    ![](image_rsrc104.jpg)![](image_rsrc105.jpg)![](image_rsrc106.jpg)
+
+
+    For an exploration, ChatGPT wrote code that:
+
+
+    *   used df.describe() to provide descriptive statistics
+
+
+    *   created count plots for visualizing the distribution of categorical variable
+
+
+    *   created a heatmap to determine the between numerical variables
+
+
+    *   determined the relationship of numerical variables and the target variable
+    with box plots of numerical columns
+
+
+    *   determined the relationship of categorical variables and the target variable
+    with barplot.
+
+
+    The above choices of charts are indeed correct.
+
+
+    5\. Generate Data
+
+
+    Prompt: I want you to act as a fake data generator. I need a dataset that has
+    x rows and y columns: [insert column names]
+
+
+    ![](image_rsrc107.jpg)![](image_rsrc108.jpg)
+
+
+    ChatGPT produced code that generated the data as per my requirements completely.
+    It only used the pandas library and the inhouse random library, making it portable.
+    I actually did use the synthetic dataset for other tasks.
+
+
+    6\. Write Regex
+
+
+    Prompt: I want you to act as a coder. Please write me a regex in Python that [describe
+    regex]
+
+
+    ![](image_rsrc109.jpg)![](image_rsrc10A.jpg)
+
+
+    Here, ChatGPT provided code that matched a regex as per requirements in Python.
+
+
+    However, note that I have cherrypicked this example. Before this, I had tried
+    asking ChatGPT to create more complex other regex patterns but it failed. It even
+    sounded confident when it explained the regex, but the regex it produced didn’t
+    work.
+
+
+    7\. Train Time Series
+
+
+    Prompt: I want you to act as a data scientist and code for me. I have a time series
+    dataset [describe dataset]. Please build a machine learning model that predict [target
+    variable]. Please use [time range] as train and [time range] as validation.
+
+
+    ![](image_rsrc10B.jpg)![](image_rsrc10C.jpg)![](image_rsrc10D.jpg)![](image_rsrc10E.jpg)
+
+
+    ChatGPT provided code that:
+
+
+    *   preprocessed the data using standard scaling
+
+
+    *   Created lag variables
+
+
+    *   Trained a RandomForestRegressor for the evaluation
+
+
+    *   Used Mean Absolute Error for evaluation
+
+
+    Alright, here’s a controversial one. ChatGPT is not able to properly write code
+    for time series validation.
+
+
+    Here’s why: Without the prompt “please use data from A to B as training. Please
+    use data from Y to Z as validation”, ChatGPT uses sklearn’s train_test_split to
+    randomly splits the data points into train and validation. This is a huge no-no
+    because the train_test_split function randomly splits the data with no regard
+    for the temporal relationship between the datasets. Instead, it should have used
+    all data points from an earlier timeframe as train and later timeframe as test.
+
+
+    8\. Address Imbalance Data
+
+
+    Prompt: I want you to act as a coder. I have trained a machine learning model
+    on an imbalanced dataset. The predictor variable is the column [Insert column
+    name]. In python, how do I oversample and/or undersample my data?
+
+
+    ![](image_rsrc10F.jpg)![](image_rsrc10G.jpg)
+
+
+    ChatGPT used the imblearn library to write boilerplate code that randomly under
+    and oversamples the dataset.
+
+
+    The code is sound, but I would nitpick on its understanding of over and undersampling.
+
+
+    Undersampling and oversampling should only be done on the train dataset. It should
+    not be done on the entire dataset, which includes the test dataset. Otherwise,
+    the evaluation will be done on a resampled test set that no longer reflects the
+    actual distribution of the real dataset.
+
+
+    Thus, it should have attempted to split the dataset into train and test sets first,
+    before performing the under and oversampling.
+
+
+    9\. Get Feature Importance
+
+
+    Prompt: I want you to act as a data scientist and explain the model’s results.
+    I have trained a decision tree model and I would like to find the most important
+    features. Please write the code.
+
+
+    ![](image_rsrc10H.jpg)
+
+
+    ChatGPT correctly provided the code for plotting the feature importance of a decision
+    tree. It even ranked the feature importances from the most important to the least
+    important. Kudos!
+
+
+    10\. Visualize Data with Matplotlib
+
+
+    Prompt: I want you to act as a coder in python. I have a dataset [name] with columns [name]. [Describe
+    graph requirements]
+
+
+    ![](image_rsrc10J.jpg)![](image_rsrc10K.jpg)
+
+
+    ChatGPT could provide the correct code for plotting visualizations in Matplotlib.
+
+
+    I am particularly impressed because I provided very long and rather convoluted
+    instructions, and ChatGPT followed them to a tee. Here is the output from the
+    code:
+
+
+    ![](image_rsrc10M.jpg)
+
+
+    11\. Visualize Image Grid Matplotlib
+
+
+    Prompt: I want you to act as a coder. I have a folder of images. [Describe how
+    files are organised in directory] [Describe how you want images to be printed]
+
+
+    ![](image_rsrc10N.jpg)![](image_rsrc10P.jpg)
+
+
+    Again, ChatGPT can provide the correct code for plotting grid of images with Matplotlib.
+
+
+    Again, I provided convoluted and long instructions, but ChatGPT could follow them
+    to a tee. (I personally loathe creating charts with Matplotlib. It is extremely
+    flexible but writing code in it is rather painful.)
+
+
+    ## 12\. Explain Model with Lime
+
+
+    Prompt: I want you to act as a data scientist and explain the model’s results.
+    I have trained a [library name] model and I would like to explain the output using
+    LIME. Please write the code.
+
+
+    ![](image_rsrc10R.jpg)![](image_rsrc10S.jpg)
+
+
+    ChatGPT provided code for explaining the model with LimeTabularExplainer and explained
+    an instance with the correct commands.
+
+
+    Personally, I find this helpful because I do not need to refer to the documentations
+    for the boilerplate code. Overall, ChatGPT provided accurate code that does not
+    violate any principles.
+
+
+    13\. Explain Model with Shap
+
+
+    Prompt: I want you to act as a data scientist and explain the model’s results.
+    I have trained a scikit-learn XGBoost model and I would like to explain the output
+    using a series of plots with Shap. Please write the code.
+
+
+    ![](image_rsrc10T.jpg)![](image_rsrc10U.jpg)
+
+
+    14\. Write Multithreaded Functions
+
+
+    Prompt: I want you to act as a coder. Can you help me parallelize this code across
+    threads in python?
+
+
+    ![](image_rsrc10V.jpg)![](image_rsrc10W.jpg)'
+  trans: '
+
+    这很好，因为它提供了足够的代码来启动一个模型。从技术上讲，它也是合理且正确的。然而，它的不足之处在于仅使用准确率进行评估。
+
+
+    ## 2. 自动化机器学习
+
+
+    提示：我希望你扮演一个使用 TPOT 的自动化机器学习（AutoML）机器人。我正在开发一个预测[...]的模型。请编写 Python 代码，以在测试集上找到具有最高
+    AUC 分数的最佳分类模型。
+
+
+    ![](img/image_rsrc100.jpg)![](img/image_rsrc101.jpg)
+
+
+    ChatGPT 提供了很好的代码（它能运行！），该代码：
+
+
+    *   提供了训练-测试集划分
+
+    *   实例化了 AutoML 分类器
+
+    *   将其拟合到 AutoML 分类器
+
+    *   导出了分类器
+
+
+    我一点也不惊讶 ChatGPT 在这里表现出色，因为代码几乎全是样板代码。这些代码可以直接从文档中复制粘贴。
+
+
+    ## 3. 调整超参数
+
+
+    提示：我希望你扮演一名数据科学家并为我编写代码。我已经训练了一个[模型名称]。请编写代码来调整超参数。
+
+
+    ![](img/image_rsrc102.jpg)![](img/image_rsrc103.jpg)
+
+
+    对于决策树分类器，ChatGPT 编写的代码：
+
+
+    *   执行了网格搜索
+
+    *   建议了最佳参数。
+
+
+    代码运行良好，而且能运行！网格搜索是超参数调整中最流行的方法，因此它脱颖而出并不奇怪。
+
+
+    然而，请注意网格搜索会详尽地遍历搜索空间。搜索空间越大，所需时间就越长。另一种选择是随机搜索，它在参数上实现随机搜索。一旦分配了预算，无论搜索空间大小，随机搜索所需的时间都是相同的。
+
+
+    ## 4. 探索数据
+
+
+    提示：我希望你扮演一名数据科学家并为我编写代码。我有一个[描述数据集]的数据集。请编写用于数据可视化和探索的代码。
+
+
+    ![](img/image_rsrc104.jpg)![](img/image_rsrc105.jpg)![](img/image_rsrc106.jpg)
+
+
+    对于探索，ChatGPT 编写的代码：
+
+
+    *   使用`df.describe()`提供描述性统计
+
+    *   创建计数图以可视化分类变量的分布
+
+    *   创建热力图以确定数值变量之间的关系
+
+    *   通过数值列的箱线图确定数值变量与目标变量的关系
+
+    *   通过条形图确定分类变量与目标变量的关系。
+
+
+    上述图表的选择确实是正确的。
+
+
+    ## 5. 生成数据
+
+
+    提示：我希望你扮演一个假数据生成器。我需要一个有 x 行和 y 列的数据集：[插入列名]
+
+
+    ![](img/image_rsrc107.jpg)![](img/image_rsrc108.jpg)
+
+
+    ChatGPT 生成的代码完全按照我的要求生成了数据。它只使用了`pandas`库和内置的`random`库，使其具有可移植性。我实际上确实将这个合成数据集用于其他任务。
+
+
+    ## 6. 编写正则表达式
+
+
+    提示：我希望你扮演一名程序员。请用 Python 为我编写一个正则表达式，该表达式[描述正则表达式]
+
+
+    ![](img/image_rsrc109.jpg)![](img/image_rsrc10A.jpg)
+
+
+    在这里，ChatGPT 提供了在 Python 中根据要求匹配正则表达式的代码。
+
+
+    然而，请注意我精心挑选了这个例子。在此之前，我曾尝试让 ChatGPT 创建更复杂的其他正则表达式模式，但它失败了。它在解释正则表达式时甚至听起来很自信，但它生成的正则表达式并不起作用。
+
+
+    ## 7. 训练时间序列
+
+
+    提示：我希望你扮演一名数据科学家并为我编写代码。我有一个时间序列数据集[描述数据集]。请构建一个机器学习模型来预测[目标变量]。请使用[时间范围]作为训练集，[时间范围]作为验证集。
+
+
+    ![](img/image_rsrc10B.jpg)![](img/image_rsrc10C.jpg)![](img/image_rsrc10D.jpg)![](img/image_rsrc10E.jpg)
+
+
+    ChatGPT 提供的代码：
+
+
+    *   使用标准缩放预处理了数据
+
+    *   创建了滞后变量
+
+    *   训练了一个`RandomForestRegressor`用于评估
+
+    *   使用平均绝对误差进行评估
+
+
+    好吧，这里有一个有争议的点。ChatGPT 无法正确编写时间序列验证的代码。
+
+
+    原因如下：如果没有提示“请使用从 A 到 B 的数据作为训练集。请使用从 Y 到 Z 的数据作为验证集”，ChatGPT 会使用 sklearn 的`train_test_split`随机将数据点划分为训练集和验证集。这是一个巨大的禁忌，因为`train_test_split`函数在划分数据时完全忽略了数据集之间的时间关系。相反，它应该使用较早时间段的所有数据点作为训练集，较晚时间段的数据点作为测试集。
+
+
+    ## 8. 处理不平衡数据
+
+
+    提示：我希望你扮演一名程序员。我已经在一个不平衡的数据集上训练了一个机器学习模型。预测变量是[插入列名]列。在 Python 中，我该如何对数据进行过采样和/或欠采样？
+
+
+    ![](img/image_rsrc10F.jpg)![](img/image_rsrc10G.jpg)
+
+
+    ChatGPT 使用了`imblearn`库来编写样板代码，随机对数据集进行欠采样和过采样。
+
+
+    代码是合理的，但我对其对过采样和欠采样的理解有些挑剔。
+
+
+    欠采样和过采样应该只在训练数据集上进行。不应该在整个数据集（包括测试数据集）上进行。否则，评估将在一个重采样的测试集上进行，该测试集不再反映真实数据集的实际分布。
+
+
+    因此，它应该首先尝试将数据集划分为训练集和测试集，然后再执行欠采样和过采样。
+
+
+    ## 9. 获取特征重要性
+
+
+    提示：我希望你扮演一名数据科学家并解释模型的结果。我已经训练了一个决策树模型，我想找到最重要的特征。请编写代码。
+
+
+    ![](img/image_rsrc10H.jpg)
+
+
+    ChatGPT 正确地提供了绘制决策树特征重要性的代码。它甚至将特征重要性从最重要到最不重要进行了排序。干得好！
+
+
+    ## 10. 使用 Matplotlib 可视化数据
+
+
+    提示：我希望你扮演一名 Python 程序员。我有一个名为[名称]的数据集，包含列[名称]。[描述图表要求]
+
+
+    ![](img/image_rsrc10J.jpg)![](img/image_rsrc10K.jpg)
+
+
+    ChatGPT 能够提供在 Matplotlib 中绘制可视化的正确代码。
+
+
+    我印象特别深刻，因为我提供了非常长且相当复杂的指令，而 ChatGPT 完全遵循了它们。以下是代码的输出：
+
+
+    ![](img/image_rsrc10M.jpg)
+
+
+    ## 11. 使用 Matplotlib 可视化图像网格
+
+
+    提示：我希望你扮演一名程序员。我有一个包含图像的文件夹。[描述文件在目录中的组织方式] [描述你希望如何打印图像]
+
+
+    ![](img/image_rsrc10N.jpg)![](img/image_rsrc10P.jpg)
+
+
+    同样，ChatGPT 能够提供使用 Matplotlib 绘制图像网格的正确代码。
+
+
+    同样，我提供了复杂而冗长的指令，但 ChatGPT 能够完全遵循它们。（我个人很讨厌用 Matplotlib 创建图表。它非常灵活，但用它编写代码相当痛苦。）
+
+
+    ## 12. 使用 Lime 解释模型
+
+
+    提示：我希望你扮演一名数据科学家并解释模型的结果。我已经训练了一个[库名称]模型，我想使用 LIME 来解释输出。请编写代码。
+
+
+    ![](img/image_rsrc10R.jpg)![](img/image_rsrc10S.jpg)
+
+
+    ChatGPT 提供了使用`LimeTabularExplainer`解释模型的代码，并使用正确的命令解释了一个实例。
+
+
+    就个人而言，我觉得这很有帮助，因为我不需要查阅文档来获取样板代码。总的来说，ChatGPT 提供了准确的代码，没有违反任何原则。
+
+
+    ## 13. 使用 Shap 解释模型
+
+
+    提示：我希望你扮演一名数据科学家并解释模型的结果。我已经训练了一个 scikit-learn XGBoost 模型，我想使用一系列 Shap 图来解释输出。请编写代码。
+
+
+    ![](img/image_rsrc10T.jpg)![](img/image_rsrc10U.jpg)
+
+
+    ## 14. 编写多线程函数
+
+
+    提示：我希望你扮演一名程序员。你能帮我用 Python 将这段代码并行化到多个线程中吗？
+
+
+    ![](img/image_rsrc10V.jpg)![](img/image_rsrc10W.jpg)
+
+    '
+- fmt: 'I’m pleasantly surprised to find that this code actually works without any
+    modifications. I can foresee myself doing this often in the future.
+
+
+    ## 15. Compare Function Speed
+
+
+    **Prompt:** I want you to act as a software developer. I would like to compare
+    the efficiency of two algorithms that performs the same thing in python. Please
+    write code that helps me run an experiment that can be repeated for 5 times. Please
+    output the runtime and other summary statistics of the experiment. [Insert functions]
+
+
+    ![](image_rsrc10X.jpg)![](image_rsrc10Y.jpg)
+
+
+    ChatGPT is able to write code that compares two function speeds with built-in
+    packages.
+
+
+    The code runs and is correct. Though, I would rather ChatGPT use the `%%timeit`
+    magic in Python instead of writing verbose code.
+
+
+    ## 16. Create NumPy Array
+
+
+    **Prompt:** I want you to act as a data scientist. I need to create a numpy array.
+    This numpy array should have the shape of `(x,y,z)`. Please initialize the numpy
+    array with random values.
+
+
+    ![](image_rsrc10Z.jpg)
+
+
+    This simple command results in a simple function. Here, ChatGPT demonstrated its
+    ability to translate human language into an appropriate function and parameter.
+
+
+    The code is correct, and I have zero complaints here.
+
+
+    ## 17. Write Unit Test
+
+
+    **Prompt:** I want you to act as a software developer. Please write unit tests
+    for the function [Insert function]. The test cases are: [Insert test cases]
+
+
+    ## 18. Validate Column
+
+
+    **Prompt:** I want you to act as a data scientist. Please write code to test if
+    that my pandas Dataframe [insert requirements here]
+
+
+    # Chapter 3: EXPLAIN CODE
+
+
+    ## 19. Explain Python
+
+
+    **Prompt:** I want you to act as a code explainer. What is this code doing? [Insert
+    code]
+
+
+    ![](image_rsrc110.jpg)
+
+
+    I am extremely pleased with ChatGPT’s response with this. Not only is it able
+    to explain concepts for each function. It is also able to guess why the programmer
+    is performing a certain action. For example, it explained the line `np.clip(reconstructed,
+    0, 1)` by saying that “this is likely done to ensure that the values are within
+    the valid range for pixel intensity value”, which is absolutely correct.
+
+
+    ChatGPT’s ability to understand code is pretty good and robust, in my opinion.
+    For that, I would strongly suggest any coders who face problems understanding
+    a code use ChatGPT as a complement to the API’s documentation.
+
+
+    ## 20. Explain SQL
+
+
+    **Prompt:** I want you to act as a data science instructor. Can you please explain
+    to me what this SQL code is doing? [Insert SQL code]
+
+
+    ![](image_rsrc111.jpg)
+
+
+    Again, a correct and an awesome explanation. Much like its explanations for Python,
+    ChatGPT is able to understand and explain SQL code.
+
+
+    I like its explanation of the line `SUM(Revenue) OVER (ROWS BETWEEN UNBOUNDED
+    PRECEDING AND CURRENT ROW)`. Note that it’s not only able to provide a high level
+    explanation of what the line is doing, but also provide a breakdown of what the
+    `OVER()`, `UNBOUNDED PRECEDING` and `CURRENT ROW` clauses are doing.
+
+
+    ## 21. Explain Google Sheets Formula
+
+
+    **Prompt:** I want you to act as a Google Sheets formula explainer. Explain the
+    following Google Sheets command. [Insert formula]
+
+
+    ![](image_rsrc112.jpg)![](image_rsrc113.jpg)
+
+
+    ChatGPT is able to explain the `FILTER` function well. I like that it provided
+    the generalize code snippet like one would see in the documentation, and proceeded
+    to explain the general snippet with the specific arguments provided by the users.
+
+
+    In particular, the line `the "Filter" function is being used to filter the range
+    "C2:C12" based on the condition "A2:A12=F2"` is an excellent explanation is contextualized
+    to the user’s arguments.
+
+
+    # Chapter 4: OPTIMIZE CODE
+
+
+    ## 22. Improve Code Speed
+
+
+    **Prompt:** I want you to act as a software developer. Please help me improve
+    the time complexity of the code below. [Insert code]
+
+
+    ![](image_rsrc114.jpg)
+
+
+    A correct optimization made by ChatGPT from `O(n)` to `O(1)`. However, note that
+    this is a simple example. You might want to test it on more complex cases to see
+    if this holds up.
+
+
+    ## 23. Optimize Pandas
+
+
+    **Prompt:** I want you to act as a code optimizer. Can you point out what’s wrong
+    with the following Pandas code and optimize it? [Insert code here]
+
+
+    ![](image_rsrc115.jpg)![](image_rsrc116.jpg)
+
+
+    I personally think these suggestions are particularly salient. It pointed out
+    that there is nothing wrong with the code (a correct observation) and moved to
+    to suggest good code practices.
+
+
+    ## 24. Optimize Pandas Again
+
+
+    **Prompt:** I want you to act as a code optimizer. Can you point out what’s wrong
+    with the following Pandas code and optimize it? [Insert code here]
+
+
+    ![](image_rsrc117.jpg)![](image_rsrc118.jpg)
+
+
+    Of course ChatGPT is able to catch `iterrow` as an anti-pattern in Pandas. Love
+    this optimization.
+
+
+    ## 25. Optimize Python
+
+
+    **Prompt:** I want you to act as a code optimizer. The code is poorly written.
+    How do I correct it? [Insert code here]
+
+
+    ![](image_rsrc119.jpg)![](image_rsrc11A.jpg)
+
+
+    ## 26. Optimize SQL
+
+
+    **Prompt:** I want you to act as an SQL code optimizer. The following code is
+    slow. Can you help me speed it up? [Insert SQL]
+
+
+    ![](image_rsrc11B.jpg)
+
+
+    The first two suggestions here are valid suggestions for optimization. Howeve,
+    the third tip is incorrect. In fact, `DATEPART` is actually faster than `EXTRACT`.
+    For that reason, I’ll have to dock stars off for this category.
+
+
+    ## 27. Simplify Python
+
+
+    **Prompt:** I want you to act as a code simplifier. Can you simplify the following
+    code?
+
+
+    ![](image_rsrc11C.jpg)
+
+
+    If you’ve written spaghetti code in Python, ChatGPT might be able to help you
+    simplify it.
+
+
+    # Chapter 5: FORMAT CODE
+
+
+    ## 28. Write Documentation
+
+
+    **Prompt:** I want you to act as a software developer. Please provide documentation
+    for `func1` below. [Insert function]
+
+
+    ![](image_rsrc11D.jpg)
+
+
+    ChatGPT could provide a correct, nicely formatted docstring. It also provides
+    a one-liner that captures the essence of the function (“calculates the sum of
+    the integers”). This is neat and I foresee myself doing this a lot.
+
+
+    ## 29. Improve Readability
+
+
+    **Prompt:** I want you to act as a code analyzer. Can you improve the following
+    code for readability and maintainability? [Insert code]
+
+
+    ![](image_rsrc11E.jpg)
+
+
+    I am slightly disappointed here because I had hope ChatGPT would help me remove
+    the redundant variables in the function. That said, its suggestions already did
+    help with readability.
+
+
+    ## 30. Format SQL
+
+
+    **Prompt:** I want you to act as a SQL formatter. Please format the following
+    SQL code. Please convert all reserved keywords to uppercase [Insert requirements].
+    [Insert Code]
+
+
+    ![](image_rsrc11F.jpg)
+
+
+    The code is formatted nicely and neatly with the correct indentation and casing.
+
+
+    # Chapter 6: TRANSLATE CODE
+
+
+    ## 31. Translate Between DBMS
+
+
+    **Prompt:** I want you to act as a coder and write SQL code for MySQL. What is
+    the equivalent of PostgreSQL’s `DATE_TRUNC` for MySQL?
+
+
+    ![](image_rsrc11G.jpg)
+
+
+    While ChatGPT is able to translate the `DATE_TRUNC` function in this example,
+    it failed on other instances. In particular, it failed to translate the Redshift’s
+    `PIVOT` into a query that contains a series of `CASE WHEN`. Thus, this translation
+    might work well only for simple use cases.
+
+
+    ## 32. Translate Python to R
+
+
+    **Prompt:** I want you to act as a code translator. Can you please convert the
+    following code from python to R? [Insert code]
+
+
+    ![](image_rsrc11H.jpg)
+
+
+    This is a correct translation! However, note that this is a very straightforward
+    function. ChatGPT might fail on on more complex code blocks.
+
+
+    ## 33. Translate R to Python
+
+
+    **Prompt:** I want you to act as a code translator. Can you please convert the
+    following code from R to python? [Insert code]
+
+
+    ![](image_rsrc11J.jpg)
+
+
+    Again, a correct translation here. However, note that this is a very straightforward
+    function. ChatGPT might fail on on more complex code blocks.
+
+
+    # Chapter 7: EXPLAIN CONCEPTS'
+  raw: 'I’m pleasantly surprised to find that this code actually works without any
+    modifications. I can foresee myself doing this often in the future.
+
+
+    15\. Compare Function Speed
+
+
+    Prompt: I want you to act as a software developer. I would like to compare the
+    efficiency of two algorithms that performs the same thing in python. Please write
+    code that helps me run an experiment that can be repeated for 5 times. Please
+    output the runtime and other summary statistics of the experiment. [Insert functions]
+
+
+    ![](image_rsrc10X.jpg)![](image_rsrc10Y.jpg)
+
+
+    ChatGPT is able to write code that compares two function speeds with built-in
+    packages.
+
+
+    The code runs and is correct. Though, I would rather ChatGPT use the %%timeit magic
+    in Python instead of writing verbose code.
+
+
+    16\. Create NumPy Array
+
+
+    Prompt: I want you to act as a data scientist. I need to create a numpy array.
+    This numpy array should have the shape of (x,y,z). Please initialize the numpy
+    array with random values.
+
+
+    ![](image_rsrc10Z.jpg)
+
+
+    This simple command results in a simple function. Here, ChatGPT demonstrated its
+    ability to translate human language into an appropriate function and parameter.
+
+
+    The code is correct, and I have zero complaints here.
+
+
+    17\. Write Unit Test
+
+
+    Prompt: I want you to act as a software developer. Please write unit tests for
+    the function [Insert function]. The test cases are: [Insert test cases]
+
+
+    18\. Validate Column
+
+
+    Prompt: I want you to act as a data scientist. Please write code to test if that
+    my pandas Dataframe [insert requirements here]
+
+
+    # Chapter 3:   EXPLAIN CODE
+
+
+    19\. Explain Python
+
+
+    Prompt: I want you to act as a code explainer. What is this code doing? [Insert
+    code]
+
+
+    ![](image_rsrc110.jpg)
+
+
+    I am extremely pleased with ChatGPT’s response with this. Not only is it able
+    to explain concepts for each function. It is also able to guess why the programmer
+    is performing a certain action. For example, it explained the line np.clip(reconstructed,
+    0, 1) by saying that “this is likely done to ensure that the values are within
+    the valid range for pixel intensity value”, which is absolutely correct.
+
+
+    ChatGPT’s ability to understand code is pretty good and robust, in my opinion.
+    For that, I would strongly suggest any coders who face problems understanding
+    a code use ChatGPT as a complement to the API’s documentation.
+
+
+    20\. Explain SQL
+
+
+    Prompt: I want you to act as a data science instructor. Can you please explain
+    to me what this SQL code is doing? [Insert SQL code]
+
+
+    ![](image_rsrc111.jpg)
+
+
+    Again, a correct and an awesome explanation. Much like its explanations for Python,
+    ChatGPT is able to understand and explain SQL code.
+
+
+    I like its explanation of the line SUM(Revenue) OVER (ROWS BETWEEN UNBOUNDED PRECEDING
+    AND CURRENT ROW). Note that it’s not only able to provide a high level explanation
+    of what the line is doing, but also provide a breakdown of what the OVER(),UNBOUNDED
+    PRECEDING and CURRENT ROW clauses are doing.
+
+
+    21\. Explain Google Sheets Formula
+
+
+    Prompt: I want you to act as a Google Sheets formula explainer. Explain the following
+    Google Sheets command. [Insert formula]
+
+
+    ![](image_rsrc112.jpg)![](image_rsrc113.jpg)
+
+
+    ChatGPT is able to explain the FILTER function well. I like that it provided the
+    generalize code snippet like one would see in the documentation, and proceeded
+    to explain the general snippet with the specific arguments provided by the users.
+
+
+    In particular, the line the "Filter" function is being used to filter the range
+    "C2:C12" based on the condition "A2:A12=F2" is an excellent explanation is contextualized
+    to the user’s arguments.
+
+
+    # Chapter 4:   OPTIMIZE CODE
+
+
+    22\. Improve Code Speed
+
+
+    Prompt: I want you to act as a software developer. Please help me improve the
+    time complexity of the code below. [Insert code]
+
+
+    ![](image_rsrc114.jpg)
+
+
+    A correct optimization made by ChatGPT from O(n) to O(1). However, note that this
+    is a simple example. You might want to test it on more complex cases to see if
+    this holds up.
+
+
+    23\. Optimize Pandas
+
+
+    Prompt: I want you to act as a code optimizer. Can you point out what’s wrong
+    with the following Pandas code and optimize it? [Insert code here]
+
+
+    ![](image_rsrc115.jpg)![](image_rsrc116.jpg)
+
+
+    I personally think these suggestions are particularly salient. It pointed out
+    that there is nothing wrong with the code (a correct observation) and moved to
+    to suggest good code practices.
+
+
+    24\. Optimize Pandas Again
+
+
+    Prompt: I want you to act as a code optimizer. Can you point out what’s wrong
+    with the following Pandas code and optimize it? [Insert code here]
+
+
+    ![](image_rsrc117.jpg)![](image_rsrc118.jpg)
+
+
+    Of course ChatGPT is able to catch iterrow as an anti-pattern in Pandas. Love
+    this optimization.
+
+
+    25\. Optimize Python
+
+
+    Prompt: I want you to act as a code optimizer. The code is poorly written. How
+    do I correct it? [Insert code here]
+
+
+    ![](image_rsrc119.jpg)![](image_rsrc11A.jpg)
+
+
+    26\. Optimize SQL
+
+
+    Prompt: I want you to act as an SQL code optimizer. The following code is slow.
+    Can you help me speed it up? [Insert SQL]
+
+
+    ![](image_rsrc11B.jpg)
+
+
+    The first two suggestions here are valid suggestions for optimization. Howeve,
+    the third tip is incorrect. In fact, DATEPART is actually faster than EXTRACT.
+    For that reason, I’ll have to dock stars off for this category.
+
+
+    27\. Simplify Python
+
+
+    Prompt: I want you to act as a code simplifier. Can you simplify the following
+    code?
+
+
+    ![](image_rsrc11C.jpg)
+
+
+    If you’ve written spaghetti code in Python, ChatGPT might be able to help you
+    simplify it.
+
+
+    # Chapter 5:   FORMAT CODE
+
+
+    28\. Write Documentation
+
+
+    Prompt: I want you to act as a software developer. Please provide documentation
+    for func1 below. [Insert function]
+
+
+    ![](image_rsrc11D.jpg)
+
+
+    ChatGPT could provide a correct, nicely formatted docstring. It also provides
+    a one-liner that captures the essence of the function (“calculates the sum of
+    the integers”). This is neat and I foresee myself doing this a lot.
+
+
+    29\. Improve Readability
+
+
+    Prompt: I want you to act as a code analyzer. Can you improve the following code
+    for readability and maintainability? [Insert code]
+
+
+    ![](image_rsrc11E.jpg)
+
+
+    I am slightly disappointed here because I had hope ChatGPT would help me remove
+    the redundant variables in the function. That said, its suggestions already did
+    help with readability.
+
+
+    30\. Format SQL
+
+
+    Prompt: I want you to act as a SQL formatter. Please format the following SQL
+    code. Please convert all reserved keywords to uppercase [Insert requirements]. [Insert
+    Code]
+
+
+    ![](image_rsrc11F.jpg)
+
+
+    The code is formatted nicely and neatly with the correct indentation and casing.
+
+
+    # Chapter 6:   TRANSLATE CODE
+
+
+    31\. Translate Between DBMS
+
+
+    Prompt: I want you to act as a coder and write SQL code for MySQL. What is the
+    equivalent of PostgreSQL’s DATE_TRUNC for MySQL?
+
+
+    ![](image_rsrc11G.jpg)
+
+
+    While ChatGPT is able to translate the DATE_TRUNC function in this example, it
+    failed on other instances. In particular, it failed to translate the Redshift’s
+    PIVOT into a query that contains a series of CASE WHEN. Thus, this translation
+    might work well only for simple use cases.
+
+
+    32\. Translate Python to R
+
+
+    Prompt: I want you to act as a code translator. Can you please convert the following
+    code from python to R? [Insert code]
+
+
+    ![](image_rsrc11H.jpg)
+
+
+    This is a correct translation! However, note that this is a very straightforward
+    function. ChatGPT might fail on on more complex code blocks.
+
+
+    33\. Translate R to Python
+
+
+    Prompt: I want you to act as a code translator. Can you please convert the following
+    code from R to python? [Insert code]
+
+
+    ![](image_rsrc11J.jpg)
+
+
+    Again, a correct translation here. However, note that this is a very straightforward
+    function. ChatGPT might fail on on more complex code blocks.
+
+
+    # Chapter 7:   EXPLAIN CONCEPTS'
+  trans: '
+
+    我很惊喜地发现这段代码无需任何修改就能正常运行。我可以预见自己将来会经常这样做。
+
+
+    ## 15. 比较函数速度
+
+
+    **提示：** 我希望你扮演一名软件开发人员。我想比较两个在 Python 中执行相同功能的算法的效率。请编写代码帮助我进行一个可以重复 5 次的实验。请输出实验的运行时间和其他汇总统计信息。[插入函数]
+
+
+    ![](img/image_rsrc10X.jpg)![](img/image_rsrc10Y.jpg)
+
+
+    ChatGPT 能够使用内置包编写比较两个函数速度的代码。
+
+
+    代码运行正确。不过，我更希望 ChatGPT 使用 Python 中的`%%timeit`魔法命令，而不是编写冗长的代码。
+
+
+    ## 16. 创建 NumPy 数组
+
+
+    **提示：** 我希望你扮演一名数据科学家。我需要创建一个 numpy 数组。这个 numpy 数组的形状应为`(x,y,z)`。请用随机值初始化这个 numpy
+    数组。
+
+
+    ![](img/image_rsrc10Z.jpg)
+
+
+    这个简单的命令生成了一个简单的函数。在这里，ChatGPT 展示了其将人类语言转化为合适函数和参数的能力。
+
+
+    代码是正确的，我对此毫无异议。
+
+
+    ## 17. 编写单元测试
+
+
+    **提示：** 我希望你扮演一名软件开发人员。请为函数[插入函数]编写单元测试。测试用例是：[插入测试用例]
+
+
+    ## 18. 验证列
+
+
+    **提示：** 我希望你扮演一名数据科学家。请编写代码来测试我的 pandas 数据框[在此插入要求]
+
+
+    # 第三章：解释代码
+
+
+    ## 19. 解释 Python
+
+
+    **提示：** 我希望你扮演一名代码解释者。这段代码在做什么？[插入代码]
+
+
+    ![](img/image_rsrc110.jpg)
+
+
+    我对 ChatGPT 的这个回答非常满意。它不仅能解释每个函数的概念，还能猜测程序员执行某个操作的原因。例如，它解释`np.clip(reconstructed,
+    0, 1)`这一行时说，“这很可能是为了确保值在像素强度值的有效范围内”，这完全正确。
+
+
+    在我看来，ChatGPT 理解代码的能力相当好且稳健。因此，我强烈建议任何在理解代码时遇到问题的程序员，将 ChatGPT 作为 API 文档的补充。
+
+
+    ## 20. 解释 SQL
+
+
+    **提示：** 我希望你扮演一名数据科学讲师。你能向我解释这段 SQL 代码在做什么吗？[插入 SQL 代码]
+
+
+    ![](img/image_rsrc111.jpg)
+
+
+    同样，这是一个正确且出色的解释。就像它对 Python 的解释一样，ChatGPT 能够理解和解释 SQL 代码。
+
+
+    我喜欢它对`SUM(Revenue) OVER (ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`这一行的解释。请注意，它不仅能提供该行功能的高层次解释，还能分解说明`OVER()`、`UNBOUNDED
+    PRECEDING`和`CURRENT ROW`子句的作用。
+
+
+    ## 21. 解释 Google Sheets 公式
+
+
+    **提示：** 我希望你扮演一名 Google Sheets 公式解释者。解释以下 Google Sheets 命令。[插入公式]
+
+
+    ![](img/image_rsrc112.jpg)![](img/image_rsrc113.jpg)
+
+
+    ChatGPT 能够很好地解释`FILTER`函数。我喜欢它提供了文档中常见的通用代码片段，然后使用用户提供的具体参数来解释这个通用片段。
+
+
+    特别是，“‘Filter’函数用于根据条件‘A2:A12=F2’筛选范围‘C2:C12’”这一行，是一个针对用户参数进行情境化解释的优秀示例。
+
+
+    # 第四章：优化代码
+
+
+    ## 22. 提升代码速度
+
+
+    **提示：** 我希望你扮演一名软件开发人员。请帮助我改进下面代码的时间复杂度。[插入代码]
+
+
+    ![](img/image_rsrc114.jpg)
+
+
+    ChatGPT 做出了一个正确的优化，将时间复杂度从`O(n)`改进到`O(1)`。但请注意，这是一个简单的例子。你可能需要在更复杂的案例上测试一下，看看这个优化是否依然有效。
+
+
+    ## 23. 优化 Pandas
+
+
+    **提示：** 我希望你扮演一名代码优化者。你能指出下面 Pandas 代码的问题并进行优化吗？[在此插入代码]
+
+
+    ![](img/image_rsrc115.jpg)![](img/image_rsrc116.jpg)
+
+
+    我个人认为这些建议特别中肯。它指出代码本身没有问题（一个正确的观察），然后转而建议良好的编码实践。
+
+
+    ## 24. 再次优化 Pandas
+
+
+    **提示：** 我希望你扮演一名代码优化者。你能指出下面 Pandas 代码的问题并进行优化吗？[在此插入代码]
+
+
+    ![](img/image_rsrc117.jpg)![](img/image_rsrc118.jpg)
+
+
+    ChatGPT 当然能够识别出`iterrow`是 Pandas 中的一个反模式。我喜欢这个优化。
+
+
+    ## 25. 优化 Python
+
+
+    **提示：** 我希望你扮演一名代码优化者。这段代码写得很糟糕。我该如何修正它？[在此插入代码]
+
+
+    ![](img/image_rsrc119.jpg)![](img/image_rsrc11A.jpg)
+
+
+    ## 26. 优化 SQL
+
+
+    **提示：** 我希望你扮演一名 SQL 代码优化者。下面的代码运行很慢。你能帮我加速吗？[插入 SQL]
+
+
+    ![](img/image_rsrc11B.jpg)
+
+
+    这里的前两个优化建议是有效的。然而，第三个建议是错误的。事实上，`DATEPART`实际上比`EXTRACT`更快。因此，我不得不在这个类别上扣分。
+
+
+    ## 27. 简化 Python
+
+
+    **提示：** 我希望你扮演一名代码简化者。你能简化下面的代码吗？
+
+
+    ![](img/image_rsrc11C.jpg)
+
+
+    如果你在 Python 中写过意大利面条式的代码，ChatGPT 或许能帮你简化它。
+
+
+    # 第五章：格式化代码
+
+
+    ## 28. 编写文档
+
+
+    **提示：** 我希望你扮演一名软件开发人员。请为下面的`func1`提供文档。[插入函数]
+
+
+    ![](img/image_rsrc11D.jpg)
+
+
+    ChatGPT 能够提供正确、格式良好的文档字符串。它还提供了一行摘要，抓住了函数的本质（“计算整数的总和”）。这很简洁，我预见自己将来会经常这样做。
+
+
+    ## 29. 提升可读性
+
+
+    **提示：** 我希望你扮演一名代码分析者。你能改进下面代码的可读性和可维护性吗？[插入代码]
+
+
+    ![](img/image_rsrc11E.jpg)
+
+
+    我对此有点失望，因为我原本希望 ChatGPT 能帮我移除函数中的冗余变量。话虽如此，它的建议确实已经提升了可读性。
+
+
+    ## 30. 格式化 SQL
+
+
+    **提示：** 我希望你扮演一名 SQL 格式化者。请格式化下面的 SQL 代码。请将所有保留关键字转换为大写[插入要求]。[插入代码]
+
+
+    ![](img/image_rsrc11F.jpg)
+
+
+    代码格式化得很好，缩写和大小写都正确。
+
+
+    # 第六章：翻译代码
+
+
+    ## 31. 在数据库管理系统之间翻译
+
+
+    **提示：** 我希望你扮演一名程序员，为 MySQL 编写 SQL 代码。PostgreSQL 的`DATE_TRUNC`在 MySQL 中的等价物是什么？
+
+
+    ![](img/image_rsrc11G.jpg)
+
+
+    虽然 ChatGPT 在这个例子中能够翻译`DATE_TRUNC`函数，但在其他情况下它失败了。特别是，它未能将 Redshift 的`PIVOT`翻译成包含一系列`CASE
+    WHEN`的查询。因此，这种翻译可能只适用于简单的用例。
+
+
+    ## 32. 将 Python 翻译为 R
+
+
+    **提示：** 我希望你扮演一名代码翻译者。你能将下面的代码从 python 转换为 R 吗？[插入代码]
+
+
+    ![](img/image_rsrc11H.jpg)
+
+
+    这是一个正确的翻译！但请注意，这是一个非常直接的函数。ChatGPT 在处理更复杂的代码块时可能会失败。
+
+
+    ## 33. 将 R 翻译为 Python
+
+
+    **提示：** 我希望你扮演一名代码翻译者。你能将下面的代码从 R 转换为 python 吗？[插入代码]
+
+
+    ![](img/image_rsrc11J.jpg)
+
+
+    同样，这里也是一个正确的翻译。但请注意，这是一个非常直接的函数。ChatGPT 在处理更复杂的代码块时可能会失败。
+
+
+    # 第七章：解释概念
+
+    '
+- fmt: 'Overall, I love ChatGPT’s ability to explain concepts correctly with an awareness
+    of the audience. Through the examples below, you can see how ChatGPT is able to
+    explain different concepts to audiences of different caliber. When explaining
+    a difficult concept to a child, it uses an appropriate analogy. When explaining
+    the concept to a professor, it uses the appropriate tone and language. When explaining
+    the concept to a business stakeholder, it drew parallels to the business jargons
+    and contexts. five stars for each of this.
+
+
+    ## 34. Explain to Five-Year-Old
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to a
+    five-year-old.
+
+
+    ![](image_rsrc11K.jpg)
+
+
+    ## 35. Explain to Undergraduate
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to an
+    undergraduate.
+
+
+    ![](image_rsrc11M.jpg)
+
+
+    ## 36. Explain to Professor
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to a
+    professor.
+
+
+    ![](image_rsrc11N.jpg)
+
+
+    ## 37. Explain to Business Stakeholder
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to a
+    business stakeholder.
+
+
+    ![](image_rsrc11P.jpg)
+
+
+    ## 38. Explain Like StackOverflow
+
+
+    Prompt: I want you to act as an answerer on StackOverflow. You can provide code
+    snippets, sample tables and outputs to support your answer. [Insert technical
+    question]
+
+
+    ![](image_rsrc11R.jpg)![](image_rsrc11S.jpg)
+
+
+    Not only is the answer correct and succinct, it also came with relevant information
+    (the different types of constraints) and the code snippets.
+
+
+    One tip that I have here is to explicitly prompt ChatGPT for code snippets, sample
+    tables and outputs for a more comprehensive answer.
+
+
+    # Chapter 8: SUGGEST IDEAS
+
+
+    ## 39. Suggest Edge Cases
+
+
+    Prompt: I want you to act as a software developer. Please help me catch edge cases
+    for this function [insert function]
+
+
+    ![](image_rsrc11T.jpg)
+
+
+    For a relatively simple function, ChatGPT is able to correctly and exhaustively
+    suggests the edge cases. It exhaustively considered all cases without being prompted
+    on what the cases are.
+
+
+    ## 40. Suggest Dataset
+
+
+    Prompt: I want you to act as a data science career coach. I want to build a predictive
+    model for [...]. At the same time, I would like to showcase my knowledge in [...].
+    Can you please suggest the five most relevant datasets for my use case?
+
+
+    ![](image_rsrc11U.jpg)
+
+
+    I like ChatGPT’s dataset suggestions because they are customized to my use case.
+    I have also tested this prompt for different personas and use cases, and the suggestions
+    it gives are consistently excellent.
+
+
+    However, note that I have only tested relatively simple use cases. For more complex
+    use cases that requires niche datasets, ChatGPT might not do well.
+
+
+    ## 41. Suggest Portfolio Ideas
+
+
+    Prompt: I want you to act as a data science coach. My background is in [...] and
+    I would like to [career goal]. I need to build a portfolio of data science projects
+    that will help me land a role in [...] as a [...]. Can you suggest five specific
+    portfolio projects that will showcase my expertise in [...] and are of relevance
+    to [company]?
+
+
+    ![](image_rsrc11V.jpg)
+
+
+    This is one of my favourite prompts. Its suggestions are relevant not only to
+    myself, but also to the industry that I am gunning for, and also for my dream
+    company. It does not suggest any generic projects like the Titanic or Iris project.
+    Instead, it makes salient suggestions based on its knowledge of the company (Tesla,
+    in this case), the industry (data science), and my background in engineering.
+
+
+    I love this feature and I hope more people will try it out!
+
+
+    ## 42. Suggest Resources
+
+
+    Prompt: I want you to act as a data science coach. I would like to learn about
+    [topic]. Please suggest 3 best specific resources. You can include [specify resource
+    type]
+
+
+    ![](image_rsrc11W.jpg)
+
+
+    This one is for those looking to learn a new skill. I find that the resources
+    that it has suggested are not only relevant, but also critically acclaimed. It
+    also does not provide an overwhelming list of resources and instead provide only
+    a few. I like this because it certainly provides a good starting point for anyone
+    hunting for new resources.
+
+
+    ## 43. Suggest Time Complexity
+
+
+    Prompt: I want you to act as a software developer. Please compare the time complexity
+    of the two algorithms below. [Insert two functions]
+
+
+    ![](image_rsrc11X.jpg)
+
+
+    For this very simple example, ChatGPT is able to deduce the time complexity.
+
+
+    ## 44. Suggest Feature Engineering
+
+
+    Prompt: I want you to act as a data scientist and perform feature engineering.
+    I am working on a model that predicts [insert feature name]. There are columns:
+    [Describe columns]. Can you suggest features that we can engineer for this machine
+    learning problem?
+
+
+    ![](image_rsrc11Y.jpg)
+
+
+    I absolutely loved ChatGPT’s reponse here. The features it suggested are sound
+    and actually useful for the use case.
+
+
+    ## 45. Suggest A/B Testing Steps
+
+
+    Prompt: I want you to act as a statistician. [Describe context] Please design
+    an A/B test for this purpose. Please include the concrete steps on which statistical
+    test I should run.
+
+
+    ![](image_rsrc11Z.jpg)![](image_rsrc120.jpg)
+
+
+    While ChatGPT’s steps for A/B testing is correct. I did find it a requirement
+    to explicitly ask it to include the statistical test required.
+
+
+    ## 46. Career Coaching
+
+
+    Prompt: I want you to act as a career advisor. I am looking for a role as a [role
+    name]. My background is [...]. How do I land the role and with what resources
+    exactly in 6 months?
+
+
+    ![](image_rsrc121.jpg)![](image_rsrc122.jpg)
+
+
+    I have no surprises that ChatGPT did well here. It is able to regurgigate oft-repeated
+    advice for career changers. While this is technically correct, I didn’t find it
+    overwhelming impressive.
+
+
+    Side note: One can combine this tip with Tip 41 (Suggest portfolio ideas) and
+    42 (Suggest dataset) when building one’s portfolio.
+
+
+    # Chapter 9: TROUBLESHOOT PROBLEM
+
+
+    ## 47. Correct Own ChatGPT Code
+
+
+    Prompt: Your above code is wrong. [Point out what is wrong]. Can you try again?
+
+
+    ![](image_rsrc123.jpg)![](image_rsrc124.jpg)
+
+
+    ChatGPT is quick to admit its mistakes and correct its code. In the above example,
+    I asked ChatGPT to create a shell command. I realized that it does not actually
+    run, so I pointed out what was wrong. ChatGPT is able to provide the correct code
+    on the second attempt.
+
+
+    This is good enough if you know where the bug is exactly. But in cases where you
+    do not know where the bug is, ChatGPT might not be able to pinpoint where the
+    fault is. The onus is still on the coder to figure things out.
+
+
+    ## 48. Correct Python Code
+
+
+    Prompt: I want you to act as a software developer. This code is supposed to [expected
+    function]. Please help me debug this python code that cannot be run. [Insert function]
+
+
+    ![](image_rsrc125.jpg)
+
+
+    I provided ChatGPT with a simple incorrect function and it is able to tell me
+    why it is wrong correctly.
+
+
+    ## 49. Correct SQL Code
+
+
+    Prompt: I want you to act as a SQL code corrector. This code does not run in [your
+    DBMS, e.g. PostgreSQL]. Can you correct it for me? [SQL code here]
+
+
+    ![](image_rsrc126.jpg)
+
+
+    A correct explanation for a simple query. However, upon further testing, I did
+    find ChatGPT’s understanding of complex SQL query to be somewhat lacking. It’s
+    not able to debug more complex SQL queries containing multiple tables.
+
+
+    ## 50. Troubleshoot PowerBI Model
+
+
+    Prompt: I want you to act as a PowerBl modeler. Here is the details of my current
+    project. [Insert details]. Do you see any problems with the table?
+
+
+    ![](image_rsrc127.jpg)![](image_rsrc128.jpg)
+
+
+    ChatGPT is able to suggest relevant improvements to the PowerBI model. It also
+    admitted its shortcoming (“It’s difficult to determine if there are any problems
+    without more context”)
+
+
+    Mathias Halkjær Petersen had a good chat with ChatGPT on this topic. He showed
+    that ChatGPT is able to troubleshoot PowerBI models effectively when more context
+    is provided. It is also able to write the models relatively independently.
+
+
+    # Chapter 10: WRITE SQL
+
+
+    ## 51. Create Running Average'
+  raw: 'Overall, I love ChatGPT’s ability to explain concepts correctly with an awareness
+    of the audience. Through the examples below, you can see how ChatGPT is able to
+    explain different concepts to audiences of different caliber. When explaining
+    a difficult concept to a child, it uses an appropriate analogy. When explaining
+    the concept to a professor, it uses the appropriate tone and language. When explaining
+    the concept to a business stakeholder, it drew parallels to the business jargons
+    and contexts. five stars for each of this.
+
+
+    34\. Explain to Five-Year-Old
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to a
+    five-year-old.
+
+
+    ![](image_rsrc11K.jpg)
+
+
+    35\. Explain to Undergraduate
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to an
+    undergraduate.
+
+
+    ![](image_rsrc11M.jpg)
+
+
+    36\. Explain to Professor
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to a
+    professor.
+
+
+    ![](image_rsrc11N.jpg)
+
+
+    37\. Explain to Business Stakeholder
+
+
+    Prompt: I want you to act as a data science instructor. Explain [concept] to a
+    business stakeholder.
+
+
+    ![](image_rsrc11P.jpg)
+
+
+    38\. Explain Like StackOverflow
+
+
+    Prompt: I want you to act as an answerer on StackOverflow. You can provide code
+    snippets, sample tables and outputs to support your answer. [Insert technical
+    question]
+
+
+    ![](image_rsrc11R.jpg)![](image_rsrc11S.jpg)
+
+
+    Not only is the answer correct and succinct, it also came with relevant information
+    (the different types of constraints) and the code snippets.
+
+
+    One tip that I have here is to explicitly prompt ChatGPT for code snippets, sample
+    tables and outputs for a more comprehensive answer.
+
+
+    # Chapter 8:   SUGGEST IDEAS
+
+
+    39\. Suggest Edge Cases
+
+
+    Prompt: I want you to act as a software developer. Please help me catch edge cases
+    for this function [insert function]
+
+
+    ![](image_rsrc11T.jpg)
+
+
+    For a relatively simple function, ChatGPT is able to correctly and exhaustively
+    suggests the edge cases. It exhaustively considered all cases without being prompted
+    on what the cases are.
+
+
+    40\. Suggest Dataset
+
+
+    Prompt: I want you to act as a data science career coach. I want to build a predictive
+    model for [...]. At the same time, I would like to showcase my knowledge in [...].
+    Can you please suggest the five most relevant datasets for my use case?
+
+
+    ![](image_rsrc11U.jpg)
+
+
+    I like ChatGPT’s dataset suggestions because they are customized to my use case.
+    I have also tested this prompt for different personas and use cases, and the suggestions
+    it gives are consistently excellent.
+
+
+    However, note that I have only tested relatively simple use cases. For more complex
+    use cases that requires niche datasets, ChatGPT might not do well.
+
+
+    41\. Suggest Portfolio Ideas
+
+
+    Prompt: I want you to act as a data science coach. My background is in [...] and
+    I would like to [career goal]. I need to build a portfolio of data science projects
+    that will help me land a role in [...] as a [...]. Can you suggest five specific
+    portfolio projects that will showcase my expertise in [...] and are of relevance
+    to [company]?
+
+
+    ![](image_rsrc11V.jpg)
+
+
+    This is one of my favourite prompts. Its suggestions are relevant not only to
+    myself, but also to the industry that I am gunning for, and also for my dream
+    company. It does not suggest any generic projects like the Titanic or Iris project.
+    Instead, it makes salient suggestions based on its knowledge of the company (Tesla,
+    in this case), the industry (data science), and my background in engineering.
+
+
+    I love this feature and I hope more people will try it out!
+
+
+    42\. Suggest Resources
+
+
+    Prompt: I want you to act as a data science coach. I would like to learn about [topic].
+    Please suggest 3 best specific resources. You can include [specify resource type]
+
+
+    ![](image_rsrc11W.jpg)
+
+
+    This one is for those looking to learn a new skill. I find that the resources
+    that it has suggested are not only relevant, but also critically acclaimed. It
+    also does not provide an overwhelming list of resources and instead provide only
+    a few. I like this because it certainly provides a good starting point for anyone
+    hunting for new resources.
+
+
+    43\. Suggest Time Complexity
+
+
+    Prompt: I want you to act as a software developer. Please compare the time complexity
+    of the two algorithms below. [Insert two functions]
+
+
+    ![](image_rsrc11X.jpg)
+
+
+    For this very simple example, ChatGPT is able to deduce the time complexity.
+
+
+    44\. Suggest Feature Engineering
+
+
+    Prompt: I want you to act as a data scientist and perform feature engineering.
+    I am working on a model that predicts [insert feature name]. There are columns: [Describe
+    columns]. Can you suggest features that we can engineer for this machine learning
+    problem?
+
+
+    ![](image_rsrc11Y.jpg)
+
+
+    I absolutely loved ChatGPT’s reponse here. The features it suggested are sound
+    and actually useful for the use case.
+
+
+    45\. Suggest A/B Testing Steps
+
+
+    Prompt: I want you to act as a statistician. [Describe context] Please design
+    an A/B test for this purpose. Please include the concrete steps on which statistical
+    test I should run.
+
+
+    ![](image_rsrc11Z.jpg)![](image_rsrc120.jpg)
+
+
+    While ChatGPT’s steps for A/B testing is correct. I did find it a requirement
+    to explicitly ask it to include the statistical test required.
+
+
+    46\. Career Coaching
+
+
+    Prompt: I want you to act as a career advisor. I am looking for a role as a [role
+    name]. My background is [...]. How do I land the role and with what resources
+    exactly in 6 months?
+
+
+    ![](image_rsrc121.jpg)![](image_rsrc122.jpg)
+
+
+    I have no surprises that ChatGPT did well here. It is able to regurgigate oft-repeated
+    advice for career changers. While this is technically correct, I didn’t find it
+    overwhelming impressive.
+
+
+    Side note: One can combine this tip with Tip 41 (Suggest portfolio ideas) and
+    42 (Suggest dataset) when building one’s portfolio.
+
+
+    # Chapter 9:   TROUBLESHOOT PROBLEM
+
+
+    47\. Correct Own ChatGPT Code
+
+
+    Prompt: Your above code is wrong. [Point out what is wrong]. Can you try again?
+
+
+    ![](image_rsrc123.jpg)![](image_rsrc124.jpg)
+
+
+    ChatGPT is quick to admit its mistakes and correct its code. In the above example,
+    I asked ChatGPT to create a shell command. I realized that it does not actually
+    run, so I pointed out what was wrong. ChatGPT is able to provide the correct code
+    on the second attempt.
+
+
+    This is good enough if you know where the bug is exactly. But in cases where you
+    do not know where the bug is, ChatGPT might not be able to pinpoint where the
+    fault is. The onus is still on the coder to figure things out.
+
+
+    48\. Correct Python Code
+
+
+    Prompt: I want you to act as a software developer. This code is supposed to [expected
+    function]. Please help me debug this python code that cannot be run. [Insert function]
+
+
+    ![](image_rsrc125.jpg)
+
+
+    I provided ChatGPT with a simple incorrect function and it is able to tell me
+    why it is wrong correctly.
+
+
+    49\. Correct SQL Code
+
+
+    Prompt: I want you to act as a SQL code corrector. This code does not run in [your
+    DBMS, e.g. PostgreSQL]. Can you correct it for me? [SQL code here]
+
+
+    ![](image_rsrc126.jpg)
+
+
+    A correct explanation for a simple query. However, upon further testing, I did
+    find ChatGPT’s understanding of complex SQL query to be somewhat lacking. It’s
+    not able to debug more complex SQL queries containing multiple tables.
+
+
+    50\. Troubleshoot PowerBI Model
+
+
+    Prompt: I want you to act as a PowerBl modeler. Here is the details of my current
+    project. [Insert details]. Do you see any problems with the table?
+
+
+    ![](image_rsrc127.jpg)![](image_rsrc128.jpg)
+
+
+    ChatGPT is able to suggest relevant improvements to the PowerBI model. It also
+    admitted its shortcoming (“It’s difficult to determine if there are any problems
+    without more context”)
+
+
+    Mathias Halkjær Petersen had a good chat with ChatGPT on this topic. He showed
+    that ChatGPT is able to troubleshoot PowerBI models effectively when more context
+    is provided. It is also able to write the models relatively independently.
+
+
+    # Chapter 10:   WRITE SQL
+
+
+    51\. Create Running Average'
+  trans: '
+
+    总的来说，我欣赏 ChatGPT 能够根据受众的理解水平正确解释概念的能力。通过下面的示例，你可以看到 ChatGPT 如何向不同水平的受众解释不同的概念。当向孩子解释一个难懂的概念时，它会使用恰当的类比。当向教授解释概念时，它会使用恰当的语气和语言。当向商业利益相关者解释概念时，它会将其与商业术语和背景联系起来。每一项都值得五星好评。
+
+
+    ## 34. 向五岁儿童解释
+
+
+    提示词：我希望你扮演一名数据科学讲师。向一个五岁的孩子解释[概念]。
+
+
+    ![](img/image_rsrc11K.jpg)
+
+
+    ## 35. 向本科生解释
+
+
+    提示词：我希望你扮演一名数据科学讲师。向一名本科生解释[概念]。
+
+
+    ![](img/image_rsrc11M.jpg)
+
+
+    ## 36. 向教授解释
+
+
+    提示词：我希望你扮演一名数据科学讲师。向一位教授解释[概念]。
+
+
+    ![](img/image_rsrc11N.jpg)
+
+
+    ## 37. 向商业利益相关者解释
+
+
+    提示词：我希望你扮演一名数据科学讲师。向一位商业利益相关者解释[概念]。
+
+
+    ![](img/image_rsrc11P.jpg)
+
+
+    ## 38. 像 StackOverflow 那样解释
+
+
+    提示词：我希望你扮演 StackOverflow 上的回答者。你可以提供代码片段、示例表格和输出来支持你的回答。[插入技术问题]
+
+
+    ![](img/image_rsrc11R.jpg)![](img/image_rsrc11S.jpg)
+
+
+    答案不仅正确简洁，还包含了相关信息（不同类型的约束）和代码片段。
+
+
+    我这里的一个小技巧是，明确提示 ChatGPT 提供代码片段、示例表格和输出，以获得更全面的答案。
+
+
+    # 第八章：建议创意
+
+
+    ## 39. 建议边界情况
+
+
+    提示词：我希望你扮演一名软件开发者。请帮我找出这个函数的边界情况 [插入函数]
+
+
+    ![](img/image_rsrc11T.jpg)
+
+
+    对于一个相对简单的函数，ChatGPT 能够正确且详尽地建议边界情况。它详尽地考虑了所有情况，而无需提示具体有哪些情况。
+
+
+    ## 40. 建议数据集
+
+
+    提示词：我希望你扮演一名数据科学职业教练。我想为 [...] 构建一个预测模型。同时，我想展示我在 [...] 方面的知识。你能为我的用例建议五个最相关的数据集吗？
+
+
+    ![](img/image_rsrc11U.jpg)
+
+
+    我喜欢 ChatGPT 的数据集建议，因为它们是根据我的用例定制的。我也为不同的角色和用例测试过这个提示词，它给出的建议始终非常出色。
+
+
+    然而，请注意，我只测试了相对简单的用例。对于需要特定数据集的更复杂用例，ChatGPT 可能表现不佳。
+
+
+    ## 41. 建议作品集创意
+
+
+    提示词：我希望你扮演一名数据科学教练。我的背景是 [...]，我希望 [职业目标]。我需要构建一个数据科学项目作品集，以帮助我在 [...] 获得 [...]
+    的职位。你能建议五个具体的作品集项目吗？这些项目应能展示我在 [...] 方面的专业知识，并且与 [公司] 相关。
+
+
+    ![](img/image_rsrc11V.jpg)
+
+
+    这是我最喜欢的提示词之一。它的建议不仅与我本人相关，也与我追求的行业以及我的梦想公司相关。它没有建议任何像泰坦尼克号或鸢尾花数据集这样的通用项目。相反，它基于对公司（本例中是特斯拉）、行业（数据科学）以及我的工程背景的了解，给出了突出的建议。
+
+
+    我喜欢这个功能，希望更多人能尝试一下！
+
+
+    ## 42. 建议资源
+
+
+    提示词：我希望你扮演一名数据科学教练。我想学习 [主题]。请建议 3 个最好的具体资源。你可以包括 [指定资源类型]
+
+
+    ![](img/image_rsrc11W.jpg)
+
+
+    这个提示词适用于那些想学习新技能的人。我发现它建议的资源不仅相关，而且备受好评。它也没有提供一个令人眼花缭乱的资源列表，而是只提供了几个。我喜欢这样，因为它确实为任何寻找新资源的人提供了一个良好的起点。
+
+
+    ## 43. 建议时间复杂度
+
+
+    提示词：我希望你扮演一名软件开发者。请比较以下两个算法的时间复杂度。[插入两个函数]
+
+
+    ![](img/image_rsrc11X.jpg)
+
+
+    对于这个非常简单的例子，ChatGPT 能够推导出时间复杂度。
+
+
+    ## 44. 建议特征工程
+
+
+    提示词：我希望你扮演一名数据科学家并进行特征工程。我正在开发一个预测 [插入特征名称] 的模型。有以下列：[描述列]。你能为这个机器学习问题建议我们可以工程化的特征吗？
+
+
+    ![](img/image_rsrc11Y.jpg)
+
+
+    我绝对喜欢 ChatGPT 在这里的回答。它建议的特征是合理的，并且对这个用例确实有用。
+
+
+    ## 45. 建议 A/B 测试步骤
+
+
+    提示词：我希望你扮演一名统计学家。[描述背景] 请为此目的设计一个 A/B 测试。请包括我应该运行哪个统计测试的具体步骤。
+
+
+    ![](img/image_rsrc11Z.jpg)![](img/image_rsrc120.jpg)
+
+
+    虽然 ChatGPT 的 A/B 测试步骤是正确的。但我确实发现，需要明确要求它包含所需的统计测试。
+
+
+    ## 46. 职业指导
+
+
+    提示词：我希望你扮演一名职业顾问。我正在寻找一个 [职位名称] 的职位。我的背景是 [...]。我如何在 6 个月内获得这个职位，具体需要哪些资源？
+
+
+    ![](img/image_rsrc121.jpg)![](img/image_rsrc122.jpg)
+
+
+    ChatGPT 在这里表现出色，我并不意外。它能够复述那些对转行者经常重复的建议。虽然这在技术上是正确的，但我并不觉得它特别令人印象深刻。
+
+
+    旁注：在构建个人作品集时，可以将此技巧与技巧 41（建议作品集创意）和 42（建议数据集）结合使用。
+
+
+    # 第九章：故障排除
+
+
+    ## 47. 纠正自己的 ChatGPT 代码
+
+
+    提示词：你上面的代码是错的。[指出哪里错了]。你能再试一次吗？
+
+
+    ![](img/image_rsrc123.jpg)![](img/image_rsrc124.jpg)
+
+
+    ChatGPT 很快承认了自己的错误并纠正了代码。在上面的例子中，我让 ChatGPT 创建一个 shell 命令。我意识到它实际上无法运行，于是指出了错误所在。ChatGPT
+    在第二次尝试时提供了正确的代码。
+
+
+    如果你确切知道错误在哪里，这就足够了。但在你不知道错误在哪里的情况下，ChatGPT 可能无法准确定位错误所在。找出问题的责任仍然在程序员身上。
+
+
+    ## 48. 纠正 Python 代码
+
+
+    提示词：我希望你扮演一名软件开发者。这段代码应该 [预期功能]。请帮我调试这段无法运行的 Python 代码。[插入函数]
+
+
+    ![](img/image_rsrc125.jpg)
+
+
+    我向 ChatGPT 提供了一个简单的错误函数，它能够正确地告诉我为什么它是错的。
+
+
+    ## 49. 纠正 SQL 代码
+
+
+    提示词：我希望你扮演一名 SQL 代码纠正器。这段代码在 [你的数据库管理系统，例如 PostgreSQL] 中无法运行。你能帮我纠正它吗？[SQL 代码]
+
+
+    ![](img/image_rsrc126.jpg)
+
+
+    对于一个简单的查询，解释是正确的。然而，经过进一步测试，我确实发现 ChatGPT 对复杂 SQL 查询的理解有些欠缺。它无法调试包含多个表的更复杂的 SQL
+    查询。
+
+
+    ## 50. 故障排除 PowerBI 模型
+
+
+    提示词：我希望你扮演一名 PowerBI 建模师。这是我当前项目的详细信息。[插入详细信息]。你看到这个表有什么问题吗？
+
+
+    ![](img/image_rsrc127.jpg)![](img/image_rsrc128.jpg)
+
+
+    ChatGPT 能够为 PowerBI 模型建议相关的改进。它也承认了自己的不足（“在没有更多上下文的情况下，很难确定是否有任何问题”）。
+
+
+    Mathias Halkjær Petersen 就这个话题与 ChatGPT 进行了一次很好的对话。他展示了当提供更多上下文时，ChatGPT 能够有效地对
+    PowerBI 模型进行故障排除。它也能够相对独立地编写模型。
+
+
+    # 第十章：编写 SQL
+
+
+    ## 51. 创建移动平均
+
+    '
+- fmt: '# Chapter 11: WRITE OTHER CODE
+
+
+    ## 53. Write Google Sheets Formula
+
+
+    Prompt: I want you to act as a bot that generates Google Sheets formula. Please
+    generate a formula that [describe requirements]
+
+
+    ![](image_rsrc12C.jpg)![](image_rsrc12D.jpg)
+
+
+    ChatGPT excels at acting as a lookup table for all commands. As you can see, I
+    asked it for a function that pulls one sheet and puts it into another. It faithfully
+    provided the correct `importrange`.
+
+
+    However, again, I cherrypicked this example. ChatGPT fails when asked to provide
+    more complex formulas. In particular, I asked it to provide a formula that outputs
+    the number of Mondays in 2023. It failed to produce a formula that works. Yet,
+    it still confidently explained it as though it performed splendidly.
+
+
+    ## 54. Write R
+
+
+    Prompt: I want you to act as a data scientist using R. Can you write an R script
+    that [Insert requirement here]
+
+
+    ![](image_rsrc12E.jpg)
+
+
+    ChatGPT sure excelled at this basic R command. This code runs and indeed creates
+    the plot as requested.
+
+
+    However, do note that I did not test ChatGPT on R coding extensively. I can imagine
+    it failing or producing incorrect codes for more complex cases.
+
+
+    ## 55. Write Shell
+
+
+    Prompt: I want you to act as a Linux terminal expert. Please write the code to
+    [describe requirements]
+
+
+    ![](image_rsrc12F.jpg)
+
+
+    These are the correct commands for the requested instructions. It even provided
+    a line for granting the necessary permission to the file without me explicitly
+    asking it to.
+
+
+    However, note that I cherrypicked this example out of all the prompts for writing
+    shell commands. In particular, when I asked ChatGPT to copy files from a folder
+    recursively, it gave an incorrect output that could not be executed. In its defense,
+    it’s able to correct its own code (See “47. Correct Own ChatGPT Code” above.)
+
+
+    ## 56. Write VBA
+
+
+    Prompt: I want you to act as an Excel VBA developer. Can you write a VBA that
+    [Insert function here]?
+
+
+    ![](image_rsrc12G.jpg)
+
+
+    # Chapter 12: MISCELLANEOUS
+
+
+    ## 57. Format Tables
+
+
+    Prompt: I want you to act as a document formatter. Please format the following
+    into a nice table for me to place in Google Docs? [insert text table here]
+
+
+    ![](image_rsrc12H.jpg)
+
+
+    The output speaks for itself. It is able to convert a table that I copied from
+    the internet into a nicely formatted table.
+
+
+    However, ChatGPT cannot offer any customization to the table. I asked it to change
+    the colors and font, but it was not able to.
+
+
+    ## 58. Summarize Book
+
+
+    Prompt: I want you to act as a technical book summarizer. Can you please summarize
+    the book [name] with 5 main points?
+
+
+    ![](image_rsrc12J.jpg)
+
+
+    Knaflic’s book is a gold mine of data storytelling tips. I personally feel that
+    the summary was too generic and did not capture the tips sufficiently.
+
+
+    ## 59. Summarize Paper
+
+
+    Prompt: I want you to act as an academic. Please summarise the paper [...] in
+    simple terms in one paragraph.
+
+
+    ![](image_rsrc12K.jpg)
+
+
+    I asked ChatGPT to summarize a relatively old paper “Distilling the knowledge
+    in a neural network”. It is able to explain the most important concepts in a relatively
+    straightforward and jargon-free manner.
+
+
+    However, note that this is possible because enough people have written reviews
+    or summaries of the above paper. It will not be able to summarize papers that
+    are not as popular well.
+
+
+    Also, ChatGPT does not have an understanding of the world beyond 2021. Thus, it
+    will not be able to help you understand new papers.
+
+
+    ## 60. Provide Emotional Support (My Favourite)
+
+
+    Prompt: I want you to provide emotional support to me. [Explain problem here.]
+
+
+    ![](image_rsrc12M.jpg)
+
+
+    Alright I’m no psychologist, so I do not think I am qualified to judge this. That
+    said, I personally think that this is a response that is both empathetic and practical.
+    It also showed a good understanding of the data science process.
+
+
+    # Closing
+
+
+    ChatGPT performs well in explaining things and providing boilerplate code. However,
+    it falters when it comes to debugging or creating complex code snippets.
+
+
+    Will ChatGPT replace data scientists? No, I don’t think so. At least not yet.
+    However someone using ChatGPT might.'
+  raw: 'Prompt: I want you to act as a data scientist and write SQL code for me. I
+    have a table with two columns [Insert column names]. I would like to calculate
+    a running average for [which value]. What is the SQL code that works for PostgreSQL
+    14?
+
+
+    ![](image_rsrc129.jpg)![](image_rsrc12A.jpg)
+
+
+    ChatGPT did provide a good response to the requesst here! It correctly provided
+    the output for creating running averages in SQL. It also provided a correct explanation
+    and breakdown.
+
+
+    One tip that I have is to provide ChatGPT with the exact version and flavour of
+    SQL. This allows it to create versions of the data.
+
+
+    I would encourage practitioners to create test ChatGPT with their own SQL questions
+    and see if it creates a correct response.
+
+
+    52\. Solve Leetcode Question
+
+
+    Prompt: Assume you are given the tables… with the columns… Output the following…
+
+
+    ![](image_rsrc12B.jpg)
+
+
+    ChatGPT could solve an introductory Leetcode question (Difficulty: Simple) on
+    SQL. The above code is sound and answers the question correctly.
+
+
+    However, it failed to produce runnable SQL code for a Leetcode question with medium
+    difficulty when I tested it.
+
+
+    # Chapter 11:   WRITE OTHER CODE
+
+
+    53\. Write Google Sheets Formula
+
+
+    Prompt: I want you to act as a bot that generates Google Sheets formula. Please
+    generate a formula that [describe requirements]
+
+
+    ![](image_rsrc12C.jpg)![](image_rsrc12D.jpg)
+
+
+    ChatGPT excels at acting as a lookup table for all commands. As you can see, I
+    asked it for a function that pulls one sheet and puts it into another. It faithfully
+    provided the correct importrange.
+
+
+    However, again, I cherrypicked this example. ChatGPT fails when asked to provide
+    more complex formulas. In particular, I asked it to provide a formula that outputs
+    the number of Mondays in 2023\. It failed to produce a formula that works. Yet,
+    it still confidently explained it as though it performed splendidly.
+
+
+    54\. Write R
+
+
+    Prompt: I want you to act as a data scientist using R. Can you write an R script
+    that [Insert requirement here]
+
+
+    ![](image_rsrc12E.jpg)
+
+
+    ChatGPT sure excelled at this basic R command. This code runs and indeed creates
+    the plot as requested.
+
+
+    However, do note that I did not test ChatGPT on R coding extensively. I can imagine
+    it failing or producing incorrect codes for more complex cases.
+
+
+    55\. Write Shell
+
+
+    Prompt: I want you to act as a Linux terminal expert. Please write the code to [describe
+    requirements]
+
+
+    ![](image_rsrc12F.jpg)
+
+
+    These are the correct commands for the requested instructions. It even provided
+    a line for granting the necessary permission to the file without me explicitly
+    asking it to
+
+
+    However, note that I cherrypicked this example out of all the prompts for writing
+    shell commands. In particular, when I asked ChatGPT to copy files from a folder
+    recursively, it gave an incorrect output that could not be executed. In its defense,
+    it’s able to correct its own code (See “47. Correct Own ChatGPT Code” above.)
+
+
+    56\. Write VBA
+
+
+    Prompt: I want you to act as an Excel VBA developer. Can you write a VBA that [Insert
+    function here]?
+
+
+    ![](image_rsrc12G.jpg)
+
+
+    # Chapter 12:   MISCALLANEOUS
+
+
+    57\. Format Tables
+
+
+    Prompt: I want you to act as a document formatter. Please format the following
+    into a nice table for me to place in Google Docs? [insert text table here]
+
+
+    ![](image_rsrc12H.jpg)
+
+
+    The output speaks for itself. It is able to convert a table that I copied from
+    the internet into a nicely formatted table.
+
+
+    However, ChatGPT cannot offer any customization to the table. I asked it to change
+    the colors and font, but it was not able to.
+
+
+    58\. Summarize Book
+
+
+    Prompt: I want you to act as a technical book summarizer. Can you please summarize
+    the book [name] with 5 main points?
+
+
+    ![](image_rsrc12J.jpg)
+
+
+    Knaflic’s book is a gold mine of data storytelling tips. I personally feel that
+    the summary was too generic and did not capture the tips sufficiently.
+
+
+    59\. Summarize Paper
+
+
+    Prompt: I want you to act as an academic. Please summarise the paper [...] in
+    simple terms in one paragraph.
+
+
+    ![](image_rsrc12K.jpg)
+
+
+    I asked ChatGPT to summarize a relatively old paper “Distilling the knowledge
+    in a neural network”. It is able to explain the most important concepts in a relatively
+    straightforward and jargon-free manner.
+
+
+    However, note that this is possible because enough people have written reviews
+    or summaries of the above paper. It will not be able to summarize papers that
+    are not as popular well.
+
+
+    Also, ChatGPT does not have an understanding of the world beyond 2021\. Thus,
+    it will not be able to help you understand new papers.
+
+
+    60\. Provide Emotional Support (My Favourite)
+
+
+    Prompt: I want you to provide emotional support to me. [Explain problem here.]
+
+
+    ![](image_rsrc12M.jpg)
+
+
+    Alright I’m no psychologist, so I do not think I am qualified to judge this. That
+    said, I personally think that this is a response that is both empathetic and practical.
+    It also showed a good understanding of the data science process.
+
+
+    # Closing
+
+
+    ChatGPT performs well in explaining things and providing boilerplate code. However,
+    it falters when it comes to debugging or creating complex code snippets.
+
+
+    Will ChatGPT replace data scientists? No, I don’t think so. At least not yet.
+    However someone using ChatGPT might.'
+  trans: '
+
+    # 第十一章：编写其他代码
+
+
+    ## 53. 编写 Google 表格公式
+
+
+    提示词：我希望你扮演一个生成 Google 表格公式的机器人。请生成一个公式来[描述需求]
+
+
+    ![](img/image_rsrc12C.jpg)![](img/image_rsrc12D.jpg)
+
+
+    ChatGPT 擅长充当所有命令的查找表。如你所见，我要求它提供一个函数，将一个工作表的内容提取到另一个工作表中。它忠实地提供了正确的 `importrange`
+    函数。
+
+
+    然而，我再次精选了这个例子。当被要求提供更复杂的公式时，ChatGPT 就会失败。特别是，我要求它提供一个公式来输出 2023 年中星期一的数量。它未能生成一个可用的公式。尽管如此，它仍然自信地解释，仿佛它表现得非常出色。
+
+
+    ## 54. 编写 R 代码
+
+
+    提示词：我希望你扮演一个使用 R 语言的数据科学家。你能编写一个 R 脚本来[在此插入需求]吗？
+
+
+    ![](img/image_rsrc12E.jpg)
+
+
+    ChatGPT 在这个基础的 R 命令上确实表现出色。这段代码可以运行，并且确实按照要求创建了图表。
+
+
+    然而，请注意，我并没有广泛测试 ChatGPT 在 R 编码方面的能力。我可以想象在更复杂的情况下，它可能会失败或生成不正确的代码。
+
+
+    ## 55. 编写 Shell 命令
+
+
+    提示词：我希望你扮演一个 Linux 终端专家。请编写代码来[描述需求]
+
+
+    ![](img/image_rsrc12F.jpg)
+
+
+    这些是针对所请求指令的正确命令。它甚至在没有我明确要求的情况下，提供了一行授予文件必要权限的命令。
+
+
+    然而，请注意，我是在所有编写 shell 命令的提示词中精选了这个例子。特别是，当我要求 ChatGPT 递归复制文件夹中的文件时，它给出了一个无法执行的错误输出。为它辩护一下，它能够纠正自己的代码（参见上面的“47.
+    纠正 ChatGPT 自身的代码”）。
+
+
+    ## 56. 编写 VBA 代码
+
+
+    提示词：我希望你扮演一个 Excel VBA 开发者。你能编写一个 VBA 来[在此插入功能]吗？
+
+
+    ![](img/image_rsrc12G.jpg)
+
+
+    # 第十二章：杂项
+
+
+    ## 57. 格式化表格
+
+
+    提示词：我希望你扮演一个文档格式化器。请将以下内容格式化成一个漂亮的表格，以便我放入 Google 文档中？[在此插入文本表格]
+
+
+    ![](img/image_rsrc12H.jpg)
+
+
+    输出不言自明。它能够将我从网上复制的表格转换成一个格式精美的表格。
+
+
+    然而，ChatGPT 无法对表格进行任何自定义。我要求它更改颜色和字体，但它无法做到。
+
+
+    ## 58. 总结书籍
+
+
+    提示词：我希望你扮演一个技术书籍总结者。你能用 5 个要点总结一下《[书名]》这本书吗？
+
+
+    ![](img/image_rsrc12J.jpg)
+
+
+    Knaflic 的书是数据叙事技巧的宝库。我个人觉得总结过于笼统，没有充分捕捉到这些技巧。
+
+
+    ## 59. 总结论文
+
+
+    提示词：我希望你扮演一个学者。请用一段话，用简单的术语总结一下论文[...]。
+
+
+    ![](img/image_rsrc12K.jpg)
+
+
+    我要求 ChatGPT 总结一篇相对较旧的论文《神经网络中的知识蒸馏》。它能够以相对直接且无术语的方式解释最重要的概念。
+
+
+    然而，请注意，这是可能的，因为有足够多的人写过关于上述论文的评论或总结。它将无法很好地总结那些不那么流行的论文。
+
+
+    此外，ChatGPT 对 2021 年之后的世界没有理解。因此，它将无法帮助你理解新的论文。
+
+
+    ## 60. 提供情感支持（我的最爱）
+
+
+    提示词：我希望你为我提供情感支持。[在此解释问题。]
+
+
+    ![](img/image_rsrc12M.jpg)
+
+
+    好吧，我不是心理学家，所以我认为我没有资格评判这个。话虽如此，我个人认为这是一个既富有同理心又实用的回答。它也展示了对数据科学流程的良好理解。
+
+
+    # 结语
+
+
+    ChatGPT 在解释事物和提供样板代码方面表现良好。然而，在调试或创建复杂的代码片段时，它就会力不从心。
+
+
+    ChatGPT 会取代数据科学家吗？不，我不这么认为。至少目前还不会。但是，使用 ChatGPT 的人可能会。
+
+    '

@@ -1,0 +1,61 @@
+name: AI Web Chatbot From Scratch With Python Flask and tensorflow： Build Intelligent
+  Web Chatbots with Python, Flask, and TensorFlow
+name_cn: Python Flask 与 TensorFlow 构建智能网页聊天机器人实战
+slug: ai-web-chatbot-from-scratch-with-python-flask-and-tensorflow
+toc:
+- - '#'
+  - 引言
+- - '##'
+  - 第 1 节：项目设置
+- - '##'
+  - 第 2 节：模型训练
+- - '##'
+  - 第 3 节：Flask 后端
+- - '##'
+  - 第 4 节：前端开发
+- - '#'
+  - 结论
+- - '#'
+  - 书籍结构提案
+- - '##'
+  - 第 1 章：Python 与 Flask 入门
+- - '##'
+  - 第 2 章：设置 Flask 项目
+- - '##'
+  - 第 3 章：设计与构建聊天机器人模型
+- - '##'
+  - 第 4 章：将模型与 Flask 集成
+- - '##'
+  - 第 5 章：设计用户界面
+- - '##'
+  - 第 6 章：测试与调试项目
+- - '##'
+  - 第 7 章：部署项目
+- - '#'
+  - 章节：创建 `intents.json` 文件
+- - '##'
+  - 理解 `intents.json` 文件
+- - '##'
+  - '`intents.json` 文件的关键组成部分'
+- - '##'
+  - '`intents.json` 文件在模型中的使用方式'
+- - '#'
+  - 章节：编写 Flask 与模型交互所需的代码（`utils.py`）
+- - '##'
+  - '`utils.py` 的逐步解析'
+- - '##'
+  - 清理用户输入
+- - '##'
+  - 将句子转换为词袋
+- - '#'
+  - 章节：将聊天机器人模型连接到 Flask 应用程序（`app.py`）
+- - '###'
+  - '`app.py` 的逐步分解：'
+- - '###'
+  - 处理主页路由：
+- - '###'
+  - 处理聊天机器人消息：
+- - '###'
+  - 运行 Flask 应用程序：
+- - '##'
+  - 你的项目最终结构可能如下所示

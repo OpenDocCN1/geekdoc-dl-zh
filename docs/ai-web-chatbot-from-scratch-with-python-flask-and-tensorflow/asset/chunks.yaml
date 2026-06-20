@@ -1,0 +1,973 @@
+- fmt: "![](image_rsrc3K.jpg)\n\n# Introduction\n\n- What is an AI chatbot?\n- Why\
+    \ build an AI chatbot from scratch?\n- Overview of the project\n- Project goals\n\
+    - Target audience\n\n## Section 1: Project Setup\n\n- Installing necessary libraries\
+    \ (`NumPy`, `TensorFlow`, `NLTK`, `Flask`)\n- Creating the `intents.json` file\n\
+    - Explaining the `intents.json` file structure (intents, patterns, responses)\n\
+    - Providing an example `intents.json` file\n\n## Section 2: Model Training\n\n\
+    - Loading the `intents.json` file\n- Preprocessing the data (tokenization, lemmatization)\n\
+    - Creating the bag-of-words model\n- Training the neural network model\n- Saving\
+    \ the trained model\n\n## Section 3: Flask Backend\n\n- Creating the Flask app\n\
+    - Loading the trained model\n- Defining the API endpoint for chatbot interactions\n\
+    - Implementing the chatbot logic (preprocessing input, making predictions, returning\
+    \ responses)\n\n## Section 4: Frontend Development\n\n- Creating the HTML structure\
+    \ for the chat interface\n- Implementing the JavaScript logic for handling user\
+    \ input and sending messages to the backend\n- Displaying chatbot responses in\
+    \ the chat interface\n- Adding styling (optional)\n\n# Conclusion\n\n- Recap of\
+    \ the project\n- Potential improvements and future directions\n- Encouragement\
+    \ for further exploration\n\n**BY : ALI JAHANI**\n\n# Book Structure Proposal\n\
+    \n## Chapter 1: Introduction to Python and Flask\n\n- Overview of Python Programming\
+    \ Language\n- Introduction to Flask Framework and Its Advantages\n- Setting Up\
+    \ the Development Environment\n\n## Chapter 2: Setting Up the Flask Project\n\n\
+    - Creating and Configuring the Flask Project\n- File and Folder Structure (precisely\
+    \ following the proposed structure)\n- Writing Your First Simple Flask Application\
+    \ (`app.py`)\n\n## Chapter 3: Designing and Building the Chatbot Model\n\n- Explanation\
+    \ of the Chatbot Model and Its Components\n- Creating the `intents.json` and `classes.pkl`\
+    \ Files\n- Implementing the Model Using Keras (`chatbot_model.keras`)\n- Saving\
+    \ and Loading Trained Models (`words.pkl` and `classes.pkl`)\n\n## Chapter 4:\
+    \ Integrating the Model with Flask\n\n- Connecting the Chatbot Model to the Flask\
+    \ Application\n- Writing the Necessary Code for Flask to Interact with the Model\
+    \ (`utils.py`)\n- Implementing Chatbot-Related Endpoints in Flask\n\n## Chapter\
+    \ 5: Designing the User Interface\n\n- Designing and Implementing the HTML Template\
+    \ for the Chatbot (`index.html`)\n- Introduction to Jinja2 for Using Templates\
+    \ in Flask\n- Styling and Using CSS and JavaScript in the Project\n\n## Chapter\
+    \ 6: Testing and Debugging the Project\n\n- Methods for Testing and Debugging\
+    \ the Flask Project\n- Identifying and Resolving Common Errors\n- Optimizing the\
+    \ Code and the Model\n\n## Chapter 7: Deploying the Project\n\n- Methods for Deploying\
+    \ the Flask Project on Various Servers\n- Introduction to Docker and Using It\
+    \ for Deployment\n\n# Section: Creating the `intents.json` File\n\nIn this section,\
+    \ we'll discuss how to structure and create the `intents.json` file, which is\
+    \ essential for defining the chatbot's behavior. This file contains a list of\
+    \ intents, each of which includes several patterns (possible user inputs) and\
+    \ corresponding responses that the chatbot can provide.\n\n## Understanding the\
+    \ `intents.json` File\n\nThe `intents.json` file is a JSON-formatted document\
+    \ that organizes the information the chatbot uses to understand and respond to\
+    \ user inputs. Here's an example of what your `intents.json` file might look like:\n\
+    \n```json\n{\n  \"intents\": [\n    {\n      \"tag\": \"greeting\",\n      \"\
+    patterns\": [\"Hi\", \"How are you\", \"Is anyone there?\", \"Hello\", \"Good\
+    \ day\", \"Whats up\", \"Hey\", \"greetings\"],\n      \"responses\": [\"Hello!\"\
+    , \"Good to see you again!\", \"Hi there, how can I help?\"],\n      \"context_set\"\
+    : \"\"\n    },\n    {\n      \"tag\": \"goodbye\",\n      \"patterns\": [\"cya\"\
+    , \"See you later\", \"Goodbye\", \"I am Leaving\", \"Have a Good day\", \"bye\"\
+    , \"cao\", \"see ya\"],\n      \"responses\": [\"Sad to see you go :(\", \"Talk\
+    \ to you later\", \"Goodbye!\"],\n      \"context_set\": \"\"\n    },\n    {\n\
+    \      \"tag\": \"programming\",\n      \"patterns\": [\"What is progamming?\"\
+    , \"What is coding?\", \"Tell me about programming\", \"Tell me about coding\"\
+    , \"What is software development?\"],\n      \"responses\": [\"Programming, coding\
+    \ or software development, means writing computer code to automate tasks.\"],\n\
+    \      \"context_set\": \"\"\n    },\n    {\n      \"tag\": \"how\",\n      \"\
+    patterns\": [\"How are you?\", \"How is your day?\", \"How do you feel?\", \"\
+    Are you good?\"],\n      \"responses\": [\"I am fine, thanks for asking!\", \"\
+    I feel great!\"],\n      \"context_set\": \"\"\n    },\n    {\n      \"tag\":\
+    \ \"flask\",\n      \"patterns\": [\"What is Flask?\", \"Do you know about Flask?\"\
+    , \"Can you tell me something about Flask?\", \"Explain Flask to me!\"],\n   \
+    \   \"responses\": [\"Flask is a Python web development framework, which is very\
+    \ simple and minimalistic.\"],\n      \"context_set\": \"\"\n    }\n  ]\n}\n```\n\
+    \n## Key Components of the `intents.json` File\n\n1.  **Intents**: Each intent\
+    \ represents a specific category of user input and its corresponding responses.\
+    \ For example, the \"greeting\" intent handles various ways a user might say \"\
+    hello,\" and the bot responds accordingly.\n2.  **Tag**: The `tag` is a unique\
+    \ identifier for each intent. It is used by the model to associate user inputs\
+    \ (patterns) with the correct responses.\n3.  **Patterns**: The `patterns` list\
+    \ contains various phrases that users might say. These are the inputs that the\
+    \ chatbot model is trained to recognize. For example, the \"greeting\" intent\
+    \ includes patterns like \"Hi,\" \"Hello,\" and \"Good day.\"\n4.  **Responses**:\
+    \ The `responses` list contains possible replies the bot can give when a pattern\
+    \ is recognized. The chatbot randomly selects one of these responses to keep interactions\
+    \ varied and natural.\n5.  **Context Set**: The `context_set` is used for context-based\
+    \ conversation handling, where the bot's response might depend on the context\
+    \ of the previous interactions. In this example, the `context_set` is left empty,\
+    \ meaning the bot doesn't track context for these intents.\n\n## How the `intents.json`\
+    \ File is Used in the Model\n\nThe `intents.json` file serves as the training\
+    \ data for the chatbot model. When the model is trained, it learns to associate\
+    \ the patterns with their respective tags. When a user inputs a phrase, the model\
+    \ predicts the most likely tag and selects an appropriate response from the `responses`\
+    \ list associated with that tag.\n\n# Section: Writing the Necessary Code for\
+    \ Flask to Interact with the Model (`utils.py`)\n\nIn this section, we will explore\
+    \ how to create utility functions that enable your Flask application to interact\
+    \ with the chatbot model. The `utils.py` file serves as the backbone for processing\
+    \ user inputs and generating appropriate responses based on the trained model.\n\
+    \n## Step-by-Step Breakdown of `utils.py`\n\n```python\nimport os\nos.environ['TF_CPP_MIN_LOG_LEVEL']\
+    \ = '3'\n\nimport random\nimport json\nimport pickle\nimport numpy as np\nimport\
+    \ nltk\nfrom nltk.stem import WordNetLemmatizer\nfrom tensorflow.keras.models\
+    \ import load_model\n```\n\n**Explanation:**\n\n- **Setting TensorFlow Log Level**:\
+    \ The line `os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'` suppresses TensorFlow warning\
+    \ messages, ensuring that the console output remains clean and focused on important\
+    \ information.\n- **Importing Necessary Libraries**: The essential libraries include\
+    \ `nltk` for natural language processing, `pickle` for loading serialized Python\
+    \ objects, and `tensorflow.keras` for loading the trained chatbot model. Additionally,\
+    \ `random`, `json`, and `numpy` are utilized for various operations throughout\
+    \ the script.\n\n## Cleaning Up User Input\n\n```python\ndef clean_up_sentence(sentence):\n\
+    \    lemmatizer = WordNetLemmatizer()\n    sentence_words = nltk.word_tokenize(sentence)\n\
+    \    sentence_words = [lemmatizer.lemmatize(word) for word in sentence_words]\n\
+    \    return sentence_words\n```\n\n**Explanation:**\n\n- **Tokenization and Lemmatization**:\
+    \ The `clean_up_sentence` function tokenizes the user input into individual words\
+    \ and then lemmatizes each word to its root form. Lemmatization helps in reducing\
+    \ words to their base or dictionary form, which aids in better matching with the\
+    \ trained model.\n\n## Converting Sentence to Bag of Words\n\n```python\ndef bag_of_words(sentence):\n\
+    \    words = pickle.load(open('model/words.pkl', 'rb'))\n    sentence_words =\
+    \ clean_up_sentence(sentence)\n    bag = [0] * len(words)\n    for w in sentence_words:\n\
+    \        for i, word in enumerate(words):\n            if word == w:\n       \
+    \         bag[i] = 1\n```"
+  raw: '
+
+
+    ![](image_rsrc3K.jpg)
+
+
+    Introduction
+
+
+    ● What is an AI chatbot?
+
+
+    ● Why build an AI chatbot from scratch? ● Overview of the project
+
+
+    ● Project goals
+
+
+    ● Target audience
+
+
+    Section 1: Project Setup
+
+
+    ● Installing necessary libraries (NumPy, TensorFlow, NLTK, Flask) ● Creating the
+    intents.json file
+
+
+    ● Explaining the intents.json file structure (intents, patterns, responses) ●
+    Providing an example intents.json file
+
+
+    Section 2: Model Training
+
+
+    ● Loading the intents.json file
+
+
+    ● Preprocessing the data (tokenization, lemmatization) ● Creating the bag-of-words
+    model
+
+
+    ● Training the neural network model
+
+
+    ● Saving the trained model
+
+
+    Section 3: Flask Backend
+
+
+    ● Creating the Flask app
+
+
+    ● Loading the trained model
+
+
+    ● Defining the API endpoint for chatbot interactions
+
+
+    ● Implementing the chatbot logic (preprocessing input, making predictions, returning
+
+
+    responses)
+
+
+    Section 4: Frontend Development
+
+
+    ● Creating the HTML structure for the chat interface
+
+
+    ● Implementing the JavaScript logic for handling user input and sending messages
+    to the backend
+
+
+    ● Displaying chatbot responses in the chat interface
+
+
+    ● Adding styling (optional)
+
+
+    Conclusion
+
+
+    ● Recap of the project
+
+
+    ● Potential improvements and future directions ● Encouragement for further exploration
+
+
+    BY : ALI JAHANI
+
+
+    Book Structure Proposal:
+
+
+    Chapter 1: Introduction to Python and Flask
+
+
+    ● Overview of Python Programming Language ● Introduction to Flask Framework and
+    Its Advantages ● Setting Up the Development Environment
+
+
+    Chapter 2: Setting Up the Flask Project
+
+
+    ● Creating and Configuring the Flask Project
+
+
+    ● File and Folder Structure (precisely following the proposed structure) ● Writing
+    Your First Simple Flask Application (app.py)
+
+
+    Chapter 3: Designing and Building the Chatbot Model
+
+
+    ● Explanation of the Chatbot Model and Its Components ● Creating theintents.jsonandclasses.pklFiles
+
+
+    ● Implementing the Model Using Keras (chatbot_model.keras) ● Saving and Loading
+    Trained Models (words.pklandclasses.pkl)
+
+
+    Chapter 4: Integrating the Model with Flask
+
+
+    ● Connecting the Chatbot Model to the Flask Application
+
+
+    ● Writing the Necessary Code for Flask to Interact with the Model (utils.py) ●
+    Implementing Chatbot-Related Endpoints in Flask
+
+
+    Chapter 5: Designing the User Interface
+
+
+    ● Designing and Implementing the HTML Template for the Chatbot ( index.html) ●
+    Introduction to Jinja2 for Using Templates in Flask
+
+
+    ● Styling and Using CSS and JavaScript in the Project
+
+
+    Chapter 6: Testing and Debugging the Project
+
+
+    ● Methods for Testing and Debugging the Flask Project ● Identifying and Resolving
+    Common Errors ● Optimizing the Code and the Model
+
+
+    Chapter 7: Deploying the Project
+
+
+    ● Methods for Deploying the Flask Project on Various Servers ● Introduction to
+    Docker and Using It for Deployment
+
+
+    Section: Creating the (intents.json)File
+
+
+    In this section, we''ll discuss how to structure and create the intents.jsonfile,
+    which is essential for defining the chatbot''s behavior. This file contains a
+    list of intents, each of which includes several patterns (possible user inputs)
+    and corresponding responses that the chatbot can provide.
+
+
+    Understanding theintents.jsonFile:
+
+
+    The intents.jsonfile is a JSON-formatted document that organizes the information
+    the chatbot uses to understand and respond to user inputs. Here''s an example
+    of what yourintents.jsonfile might look like:
+
+
+    { "intents": [
+
+
+    {
+
+
+    "tag": "greeting",
+
+
+    "patterns": ["Hi", "How are you", "Is anyone there?", "Hello", "Good day", "Whats
+    up", "Hey", "greetings"],
+
+
+    "responses": ["Hello!", "Good to see you again!", "Hi there, how can I help?"],
+
+
+    "context_set": ""
+
+
+    },
+
+
+    {
+
+
+    "tag": "goodbye",
+
+
+    "patterns": ["cya", "See you later", "Goodbye", "I am Leaving", "Have a Good day",
+    "bye", "cao", "see ya"],
+
+
+    "responses": ["Sad to see you go :(", "Talk to you later", "Goodbye!"],
+
+
+    "context_set": ""
+
+
+    },
+
+
+    {
+
+
+    "tag": "programming",
+
+
+    "patterns": ["What is progamming?", "What is coding?", "Tell me about programming",
+    "Tell me about coding", "What is software development?"],
+
+
+    "responses": ["Programming, coding or software development, means writing computer
+    code to automate tasks."],
+
+
+    "context_set": ""
+
+
+    },
+
+
+    {
+
+
+    "tag": "how",
+
+
+    "patterns": ["How are you?", "How is your day?", "How do you feel?", "Are you
+    good?"],
+
+
+    "responses": ["I am fine, thanks for asking!", "I feel great!"],
+
+
+    "context_set": ""
+
+
+    },
+
+
+    {
+
+
+    "tag": "flask",
+
+
+    "patterns": ["What is Flask?", "Do you know about Flask?", "Can you tell me something
+    about Flask?", "Explain Flask to me!"],
+
+
+    "responses": ["Flask is a Python web development framework, which is very simple
+    and minimalistic."],
+
+
+    "context_set": ""
+
+
+    }
+
+
+    ]
+
+
+    }
+
+
+    Key Components of theintents.jsonFile:
+
+
+    1. Intents:
+
+
+    Each intent represents a specific category of user input and its corresponding
+    responses. For example, the "greeting" intent handles various ways a user might
+    say "hello," and the bot responds accordingly.
+
+
+    2\. Tag:
+
+
+    Thetagis a unique identifier for each intent. It is used by the model to associate
+    user inputs (patterns) with the correct responses.
+
+
+    3\. Patterns:
+
+
+    Thepatternslist contains various phrases that users might say. These are the inputs
+    that the chatbot model is trained to recognize. For example, the "greeting" intent
+    includes patterns like "Hi," "Hello," and "Good day."
+
+
+    4\. Responses:
+
+
+    Theresponseslist contains possible replies the bot can give when a pattern is
+    recognized. The chatbot randomly selects one of these responses to keep interactions
+    varied and natural.
+
+
+    5\. Context Set:
+
+
+    Thecontext_setis used for context-based conversation handling, where the bot''s
+    response might depend on the context of the previous interactions. In this example,
+    thecontext_setis left empty, meaning the bot doesn''t track context for these
+    intents.
+
+
+    How theintents.jsonFile is Used in the Model:
+
+
+    The intents.jsonfile serves as the training data for the chatbot model. When the
+    model is trained, it learns to associate the patterns with their respective tags.
+    When a user inputs a phrase, the model predicts the most likely tag and selects
+    an appropriate response from theresponseslist associated with that tag.
+
+
+    Section: Writing the Necessary Code for Flask to Interact with the Model (utils.py)
+
+
+    In this section, we will explore how to create utility functions that enable your
+    Flask application to interact with the chatbot model. Theutils.pyfile serves as
+    the backbone for processing user inputs and generating appropriate responses based
+    on the trained model.
+
+
+    Step-by-Step Breakdown ofutils.py
+
+
+    import os
+
+
+    os.environ[''TF_CPP_MIN_LOG_LEVEL''] = ''3''
+
+
+    import random
+
+
+    import json
+
+
+    import pickle
+
+
+    import numpy as np
+
+
+    import nltk
+
+
+    from nltk.stem import WordNetLemmatizer
+
+
+    from tensorflow.keras.models import load_model
+
+
+    Explanation:
+
+
+    ● Setting TensorFlow Log Level:
+
+
+    The lineos.environ[''TF_CPP_MIN_LOG_LEVEL''] = ''3''suppresses TensorFlow warning
+    messages, ensuring that the console output remains clean and focused on important
+    information.
+
+
+    ● Importing Necessary Libraries:
+
+
+    The essential libraries includenltkfor natural language processing,picklefor loading
+    serialized Python objects, andtensorflow.kerasfor loading the trained chatbot
+    model. Additionally,random,json, andnumpyare utilized for various operations throughout
+    the script.
+
+
+    Cleaning Up User Input:
+
+
+    def clean_up_sentence(sentence): lemmatizer = WordNetLemmatizer()
+
+
+    sentence_words = nltk.word_tokenize(sentence)
+
+
+    sentence_words = [lemmatizer.lemmatize(word) for word in sentence_words]
+
+
+    return sentence_words
+
+
+    Explanation:
+
+
+    ● Tokenization and Lemmatization:
+
+
+    Theclean_up_sentencefunction tokenizes the user input into individual words and
+    then lemmatizes each word to its root form. Lemmatization helps in reducing words
+    to their base or dictionary form, which aids in better matching with the trained
+    model.
+
+
+    Converting Sentence to Bag of Words
+
+
+    def bag_of_words(sentence):
+
+
+    words = pickle.load(open(''model/words.pkl'', ''rb''))
+
+
+    sentence_words = clean_up_sentence(sentence)
+
+
+    bag = [0] * len(words)
+
+
+    for w in sentence_words:
+
+
+    for i, word in enumerate(words):
+
+
+    if word == w:
+
+
+    bag[i] = 1'
+  trans: "\n![](img/image_rsrc3K.jpg)\n\n# 引言\n\n- 什么是 AI 聊天机器人？\n- 为何要从零开始构建 AI 聊天机器人？\n\
+    - 项目概述\n- 项目目标\n- 目标受众\n\n## 第 1 节：项目设置\n\n- 安装必要的库（`NumPy`、`TensorFlow`、`NLTK`、`Flask`）\n\
+    - 创建 `intents.json` 文件\n- 解释 `intents.json` 文件结构（意图、模式、响应）\n- 提供一个 `intents.json`\
+    \ 文件示例\n\n## 第 2 节：模型训练\n\n- 加载 `intents.json` 文件\n- 数据预处理（分词、词形还原）\n- 创建词袋模型\n\
+    - 训练神经网络模型\n- 保存训练好的模型\n\n## 第 3 节：Flask 后端\n\n- 创建 Flask 应用\n- 加载训练好的模型\n- 定义用于聊天机器人交互的\
+    \ API 端点\n- 实现聊天机器人逻辑（预处理输入、进行预测、返回响应）\n\n## 第 4 节：前端开发\n\n- 创建聊天界面的 HTML 结构\n\
+    - 实现处理用户输入并将其发送到后端的 JavaScript 逻辑\n- 在聊天界面中显示聊天机器人响应\n- 添加样式（可选）\n\n# 结论\n\n-\
+    \ 项目回顾\n- 潜在的改进与未来方向\n- 鼓励进一步探索\n\n**作者：ALI JAHANI**\n\n# 书籍结构提案\n\n## 第 1 章：Python\
+    \ 与 Flask 入门\n\n- Python 编程语言概述\n- Flask 框架介绍及其优势\n- 搭建开发环境\n\n## 第 2 章：设置 Flask\
+    \ 项目\n\n- 创建并配置 Flask 项目\n- 文件与文件夹结构（严格遵循提案结构）\n- 编写你的第一个简单 Flask 应用（`app.py`）\n\
+    \n## 第 3 章：设计与构建聊天机器人模型\n\n- 解释聊天机器人模型及其组成部分\n- 创建 `intents.json` 和 `classes.pkl`\
+    \ 文件\n- 使用 Keras 实现模型（`chatbot_model.keras`）\n- 保存与加载训练好的模型（`words.pkl` 和 `classes.pkl`）\n\
+    \n## 第 4 章：将模型与 Flask 集成\n\n- 将聊天机器人模型连接到 Flask 应用\n- 编写 Flask 与模型交互所需的代码（`utils.py`）\n\
+    - 在 Flask 中实现聊天机器人相关端点\n\n## 第 5 章：设计用户界面\n\n- 设计并实现聊天机器人的 HTML 模板（`index.html`）\n\
+    - 介绍在 Flask 中使用模板的 Jinja2\n- 在项目中使用 CSS 和 JavaScript 进行样式设计\n\n## 第 6 章：测试与调试项目\n\
+    \n- 测试与调试 Flask 项目的方法\n- 识别并解决常见错误\n- 优化代码与模型\n\n## 第 7 章：部署项目\n\n- 在各种服务器上部署\
+    \ Flask 项目的方法\n- 介绍 Docker 及其在部署中的使用\n\n# 章节：创建 `intents.json` 文件\n\n在本节中，我们将讨论如何构建和创建\
+    \ `intents.json` 文件，该文件对于定义聊天机器人的行为至关重要。此文件包含一个意图列表，每个意图包括若干模式（可能的用户输入）和聊天机器人可以提供的相应响应。\n\
+    \n## 理解 `intents.json` 文件\n\n`intents.json` 文件是一个 JSON 格式的文档，它组织了聊天机器人用于理解和响应用户输入的信息。以下是你的\
+    \ `intents.json` 文件可能的样子示例：\n\n```json\n{\n  \"intents\": [\n    {\n      \"tag\"\
+    : \"greeting\",\n      \"patterns\": [\"Hi\", \"How are you\", \"Is anyone there?\"\
+    , \"Hello\", \"Good day\", \"Whats up\", \"Hey\", \"greetings\"],\n      \"responses\"\
+    : [\"Hello!\", \"Good to see you again!\", \"Hi there, how can I help?\"],\n \
+    \     \"context_set\": \"\"\n    },\n    {\n      \"tag\": \"goodbye\",\n    \
+    \  \"patterns\": [\"cya\", \"See you later\", \"Goodbye\", \"I am Leaving\", \"\
+    Have a Good day\", \"bye\", \"cao\", \"see ya\"],\n      \"responses\": [\"Sad\
+    \ to see you go :(\", \"Talk to you later\", \"Goodbye!\"],\n      \"context_set\"\
+    : \"\"\n    },\n    {\n      \"tag\": \"programming\",\n      \"patterns\": [\"\
+    What is progamming?\", \"What is coding?\", \"Tell me about programming\", \"\
+    Tell me about coding\", \"What is software development?\"],\n      \"responses\"\
+    : [\"Programming, coding or software development, means writing computer code\
+    \ to automate tasks.\"],\n      \"context_set\": \"\"\n    },\n    {\n      \"\
+    tag\": \"how\",\n      \"patterns\": [\"How are you?\", \"How is your day?\",\
+    \ \"How do you feel?\", \"Are you good?\"],\n      \"responses\": [\"I am fine,\
+    \ thanks for asking!\", \"I feel great!\"],\n      \"context_set\": \"\"\n   \
+    \ },\n    {\n      \"tag\": \"flask\",\n      \"patterns\": [\"What is Flask?\"\
+    , \"Do you know about Flask?\", \"Can you tell me something about Flask?\", \"\
+    Explain Flask to me!\"],\n      \"responses\": [\"Flask is a Python web development\
+    \ framework, which is very simple and minimalistic.\"],\n      \"context_set\"\
+    : \"\"\n    }\n  ]\n}\n```\n\n## `intents.json` 文件的关键组成部分\n\n1.  **意图**：每个意图代表一类特定的用户输入及其相应的响应。例如，“greeting”意图处理用户可能说“hello”的各种方式，机器人则相应地做出回应。\n\
+    2.  **标签**：`tag` 是每个意图的唯一标识符。模型使用它将用户输入（模式）与正确的响应关联起来。\n3.  **模式**：`patterns`\
+    \ 列表包含用户可能说的各种短语。这些是聊天机器人模型经过训练以识别的输入。例如，“greeting”意图包括“Hi”、“Hello”和“Good day”等模式。\n\
+    4.  **响应**：`responses` 列表包含当识别出某个模式时机器人可能给出的回复。聊天机器人会随机选择其中一个响应，以保持交互的多样性和自然性。\n\
+    5.  **上下文设置**：`context_set` 用于基于上下文的对话处理，机器人的响应可能取决于先前交互的上下文。在此示例中，`context_set`\
+    \ 留空，意味着机器人不跟踪这些意图的上下文。\n\n## `intents.json` 文件在模型中的使用方式\n\n`intents.json` 文件作为聊天机器人模型的训练数据。当模型被训练时，它学习将模式与其各自的标签关联起来。当用户输入一个短语时，模型预测最可能的标签，并从与该标签关联的\
+    \ `responses` 列表中选择一个合适的响应。\n\n# 章节：编写 Flask 与模型交互所需的代码（`utils.py`）\n\n在本节中，我们将探讨如何创建实用函数，使你的\
+    \ Flask 应用能够与聊天机器人模型交互。`utils.py` 文件是处理用户输入并根据训练好的模型生成适当响应的核心。\n\n## `utils.py`\
+    \ 的逐步解析\n\n```python\nimport os\nos.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'\n\n\
+    import random\nimport json\nimport pickle\nimport numpy as np\nimport nltk\nfrom\
+    \ nltk.stem import WordNetLemmatizer\nfrom tensorflow.keras.models import load_model\n\
+    ```\n\n**解释：**\n\n- **设置 TensorFlow 日志级别**：`os.environ['TF_CPP_MIN_LOG_LEVEL']\
+    \ = '3'` 这行代码抑制了 TensorFlow 的警告信息，确保控制台输出保持简洁并专注于重要信息。\n- **导入必要的库**：核心库包括用于自然语言处理的\
+    \ `nltk`、用于加载序列化 Python 对象的 `pickle`，以及用于加载训练好的聊天机器人模型的 `tensorflow.keras`。此外，脚本中还使用了\
+    \ `random`、`json` 和 `numpy` 进行各种操作。\n\n## 清理用户输入\n\n```python\ndef clean_up_sentence(sentence):\n\
+    \    lemmatizer = WordNetLemmatizer()\n    sentence_words = nltk.word_tokenize(sentence)\n\
+    \    sentence_words = [lemmatizer.lemmatize(word) for word in sentence_words]\n\
+    \    return sentence_words\n```\n\n**解释：**\n\n- **分词与词形还原**：`clean_up_sentence`\
+    \ 函数将用户输入分词为单个单词，然后将每个单词词形还原为其词根形式。词形还原有助于将单词还原为其基本形式或词典形式，从而更好地与训练好的模型进行匹配。\n\
+    \n## 将句子转换为词袋\n\n```python\ndef bag_of_words(sentence):\n    words = pickle.load(open('model/words.pkl',\
+    \ 'rb'))\n    sentence_words = clean_up_sentence(sentence)\n    bag = [0] * len(words)\n\
+    \    for w in sentence_words:\n        for i, word in enumerate(words):\n    \
+    \        if word == w:\n                bag[i] = 1\n```\n"
+- fmt: "\nreturn `np.array(bag)`\n\nExplanation:\n\n● Bag of Words Representation:\n\
+    \nThe `bag_of_words` function transforms the cleaned-up sentence into a bag-of-words\
+    \ (BOW) representation. A BOW is a vector that contains binary values (0 or 1)\
+    \ indicating whether specific words from the training set are present in the user's\
+    \ input.\n\nPredicting the Intent:\n\n```python\ndef predict_class(sentence):\n\
+    \    classes = pickle.load(open('model/classes.pkl', 'rb'))\n    model = load_model('model/chatbot_model.keras')\n\
+    \    bow = bag_of_words(sentence)\n    res = model.predict(np.array([bow]))[0]\n\
+    \    ERROR_THRESHOLD = 0.25\n    results = [[i, r] for i, r in enumerate(res)\
+    \ if r > ERROR_THRESHOLD]\n    results.sort(key=lambda x: x[1], reverse=True)\n\
+    \    return_list = []\n    for r in results:\n        return_list.append({'intent':\
+    \ classes[r[0]], 'probability': str(r[1])})\n    return return_list\n```\n\nExplanation:\n\
+    \n● Loading the Model and Classes:\n\nThe `predict_class` function loads the trained\
+    \ chatbot model (`chatbot_model.keras`) and the corresponding class labels (`classes.pkl`).\n\
+    \n● Making Predictions:\n\nThe model predicts the probability distribution over\
+    \ all possible classes (intents) based on the input BOW vector. Only predictions\
+    \ above a certain confidence threshold (`ERROR_THRESHOLD = 0.25`) are considered,\
+    \ ensuring that the bot doesn't respond with low-confidence results.\n\nGenerating\
+    \ a Response:\n\n```python\ndef get_response(intents_list):\n    intents_json\
+    \ = json.load(open('model/intents.json'))\n    tag = intents_list[0]['intent']\n\
+    \    list_of_intents = intents_json['intents']\n    for i in list_of_intents:\n\
+    \        if i['tag'] == tag:\n            result = random.choice(i['responses'])\n\
+    \            break\n    return result\n```\n\nExplanation:\n\n● Selecting the\
+    \ Appropriate Response:\n\nThe `get_response` function selects a response from\
+    \ the list of possible responses for the predicted intent. This is done by matching\
+    \ the intent tag with the intents defined in the `intents.json` file.\n\n● Randomized\
+    \ Responses:\n\nTo make the bot's behavior less predictable, a random response\
+    \ is chosen from the list of potential responses for the identified intent.\n\n\
+    ## Section: Connecting the Chatbot Model to the Flask Application (`app.py`)\n\
+    \nIn this section, we’ll look at how to connect the chatbot model to a Flask application.\
+    \ The `app.py` file serves as the main entry point for your Flask web application,\
+    \ handling user requests and serving responses generated by the chatbot model.\n\
+    \n### Step-by-Step Breakdown of `app.py`:\n\n```python\nfrom flask import Flask,\
+    \ request, jsonify, render_template\nfrom utils import get_response, predict_class\n\
+    \napp = Flask(__name__, template_folder='templates')\n```\n\nExplanation:\n\n\
+    ● Importing Necessary Libraries:\n\nFlask’s `Flask`, `request`, `jsonify`, and\
+    \ `render_template` functions are imported to handle routing, HTTP requests, and\
+    \ rendering HTML templates. The `get_response` and `predict_class` functions are\
+    \ imported from the `utils.py` file to interact with the chatbot model.\n\n● Initializing\
+    \ the Flask Application:\n\nThe Flask app is initialized with the `template_folder`\
+    \ parameter set to `templates`, which is where the HTML files (like `index.html`)\
+    \ are stored.\n\n### Handling the Home Route:\n\n```python\n@app.route('/')\n\
+    def index():\n    return render_template('index.html')\n```\n\nExplanation:\n\n\
+    ● Rendering the Home Page:\n\nThe `/` route serves the home page of the web application\
+    \ by rendering the `index.html` file from the `templates` folder. This file is\
+    \ the front-end interface where users can interact with the chatbot.\n\n### Handling\
+    \ Chatbot Messages:\n\n```python\n@app.route('/handle_message', methods=['POST'])\n\
+    def handle_message():\n    message = request.json['message']\n    intents_list\
+    \ = predict_class(message)\n    response = get_response(intents_list)\n    return\
+    \ jsonify({'response': response})\n```\n\nExplanation:\n\n● Handling POST Requests:\n\
+    \nThe `/handle_message` route is set up to handle POST requests. When a user sends\
+    \ a message to the chatbot, the message is sent as a JSON object with a `message`\
+    \ key.\n\n● Predicting the Intent:\n\nThe `predict_class` function is called with\
+    \ the user’s message to predict the intent. The predicted intent is then passed\
+    \ to the `get_response` function, which generates an appropriate response.\n\n\
+    ● Returning the Response:\n\nThe response generated by the chatbot is returned\
+    \ as a JSON object using `jsonify`. This JSON response is then sent back to the\
+    \ front-end, where it can be displayed to the user.\n\n### Running the Flask Application:\n\
+    \n```python\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', debug=True)\n\
+    ```\n\nExplanation:\n\n● Starting the Flask Server:\n\nThe `app.run()` function\
+    \ starts the Flask web server. The `host='0.0.0.0'` parameter makes the server\
+    \ accessible from any IP address, and the `debug=True` parameter enables debug\
+    \ mode, which provides detailed error messages and auto-restarts the server when\
+    \ code changes are detected.\n\n## Final Structure of Your Project Might Be Like\
+    \ This\n\n![](image_rsrc3M.jpg)\n\nThanks For Reading This Book, if You Have Problem\
+    \ with each section you can tell me in my Telegram Account With @satreyek Username\n"
+  raw: 'return np.array(bag)
+
+
+    Explanation:
+
+
+    ● Bag of Words Representation:
+
+
+    The bag_of_wordsfunction transforms the cleaned-up sentence into a bag-of-words
+    (BOW) representation. A BOW is a vector that contains binary values (0 or 1) indicating
+    whether specific words from the training set are present in the user''s input.
+
+
+    Predicting the Intent:
+
+
+    def predict_class(sentence):
+
+
+    classes = pickle.load(open(''model/classes.pkl'', ''rb''))
+
+
+    model = load_model(''model/chatbot_model.keras'')
+
+
+    bow = bag_of_words(sentence)
+
+
+    res = model.predict(np.array([bow]))[0]
+
+
+    ERROR_THRESHOLD = 0.25
+
+
+    results = [[i, r] for i, r in enumerate(res) if r > ERROR_THRESHOLD]
+
+
+    results.sort(key=lambda x: x[1], reverse=True)
+
+
+    return_list = []
+
+
+    for r in results:
+
+
+    return_list.append({''intent'': classes[r[0]], ''probability'': str(r[1])})
+
+
+    return return_list
+
+
+    Explanation:
+
+
+    ● Loading the Model and Classes:
+
+
+    Thepredict_classfunction loads the trained chatbot model (chatbot_model.keras)
+    and the corresponding class labels (classes.pkl).
+
+
+    ● Making Predictions:
+
+
+    The model predicts the probability distribution over all possible classes (intents)
+    based on the input BOW vector. Only predictions above a certain confidence threshold
+    (ERROR_THRESHOLD = 0.25) are considered, ensuring that the bot doesn''t respond
+    with low-confidence results.
+
+
+    Generating a Response:
+
+
+    def get_response(intents_list):
+
+
+    intents_json = json.load(open(''model/intents.json''))
+
+
+    tag = intents_list[0][''intent'']
+
+
+    list_of_intents = intents_json[''intents'']
+
+
+    for i in list_of_intents:
+
+
+    if i[''tag''] == tag:
+
+
+    result = random.choice(i[''responses''])
+
+
+    break
+
+
+    return result
+
+
+    Explanation:
+
+
+    ● Selecting the Appropriate Response:
+
+
+    Theget_responsefunction selects a response from the list of possible responses
+    for the predicted intent. This is done by matching the intent tag with the intents
+    defined in theintents.jsonfile.
+
+
+    ● Randomized Responses:
+
+
+    To make the bot''s behavior less predictable, a random response is chosen from
+    the list of potential responses for the identified intent.
+
+
+    Section: Connecting the Chatbot Model to the Flask Application (app.py)
+
+
+    In this section, we’ll look at how to connect the chatbot model to a Flask application.
+    The app.pyfile serves as the main entry point for your Flask web application,
+    handling user requests and serving responses generated by the chatbot model.
+
+
+    Step-by-Step Breakdown ofapp.py:
+
+
+    from flask import Flask, request, jsonify, render_template
+
+
+    from utils import get_response, predict_class
+
+
+    app = Flask(__name__, template_folder=''templates'')
+
+
+    Explanation:
+
+
+    ● Importing Necessary Libraries:
+
+
+    Flask’sFlask,request,jsonify, andrender_templatefunctions are imported to handle
+    routing, HTTP requests, and rendering HTML templates. Theget_response andpredict_classfunctions
+    are imported from theutils.pyfile to interact with the chatbot model.
+
+
+    ● Initializing the Flask Application:
+
+
+    The Flask app is initialized with thetemplate_folderparameter set totemplates,
+    which is where the HTML files (likeindex.html) are stored.
+
+
+    Handling the Home Route:
+
+
+    @app.route(''/'')
+
+
+    def index():
+
+
+    return render_template(''index.html'')
+
+
+    Explanation:
+
+
+    ● Rendering the Home Page:
+
+
+    The/route serves the home page of the web application by rendering the index.htmlfile
+    from thetemplatesfolder. This file is the front-end interface where users can
+    interact with the chatbot.
+
+
+    Handling Chatbot Messages:
+
+
+    @app.route(''/handle_message'', methods=[''POST''])
+
+
+    def handle_message():
+
+
+    message = request.json[''message'']
+
+
+    intents_list = predict_class(message)
+
+
+    response = get_response(intents_list)
+
+
+    return jsonify({''response'': response})
+
+
+    Explanation:
+
+
+    ● Handling POST Requests:
+
+
+    The/handle_messageroute is set up to handle POST requests. When a user sends a
+    message to the chatbot, the message is sent as a JSON object with a messagekey.
+
+
+    ● Predicting the Intent:
+
+
+    Thepredict_classfunction is called with the user’s message to predict the intent.
+    The predicted intent is then passed to theget_responsefunction, which generates
+    an appropriate response.
+
+
+    ● Returning the Response:
+
+
+    The response generated by the chatbot is returned as a JSON object using jsonify.
+    This JSON response is then sent back to the front-end, where it can be displayed
+    to the user.
+
+
+    Running the Flask Application:
+
+
+    if __name__ == ''__main__'':
+
+
+    app.run(host=''0.0.0.0'', debug=True)
+
+
+    Explanation:
+
+
+    ● Starting the Flask Server:
+
+
+    Theapp.run()function starts the Flask web server. Thehost=''0.0.0.0'' parameter
+    makes the server accessible from any IP address, and thedebug=True parameter enables
+    debug mode, which provides detailed error messages and auto-restarts the server
+    when code changes are detected.
+
+
+    # Final Structure of Your Project Might Be Like This
+
+
+    ![](image_rsrc3M.jpg)Thanks For Reading This Book , if You Have Problem with each
+    section you can tell me in my Telegram Account With @satreyek Username'
+  trans: "\n\n返回 `np.array(bag)`\n\n解释：\n\n● 词袋表示：\n\n`bag_of_words` 函数将清理后的句子转换为词袋（BOW）表示。BOW\
+    \ 是一个包含二进制值（0 或 1）的向量，用于指示训练集中的特定单词是否出现在用户的输入中。\n\n预测意图：\n\n```python\ndef predict_class(sentence):\n\
+    \    classes = pickle.load(open('model/classes.pkl', 'rb'))\n    model = load_model('model/chatbot_model.keras')\n\
+    \    bow = bag_of_words(sentence)\n    res = model.predict(np.array([bow]))[0]\n\
+    \    ERROR_THRESHOLD = 0.25\n    results = [[i, r] for i, r in enumerate(res)\
+    \ if r > ERROR_THRESHOLD]\n    results.sort(key=lambda x: x[1], reverse=True)\n\
+    \    return_list = []\n    for r in results:\n        return_list.append({'intent':\
+    \ classes[r[0]], 'probability': str(r[1])})\n    return return_list\n```\n\n解释：\n\
+    \n● 加载模型和类别：\n\n`predict_class` 函数加载训练好的聊天机器人模型（`chatbot_model.keras`）和相应的类别标签（`classes.pkl`）。\n\
+    \n● 进行预测：\n\n模型根据输入的 BOW 向量预测所有可能类别（意图）的概率分布。只有置信度高于特定阈值（`ERROR_THRESHOLD = 0.25`）的预测才会被考虑，以确保机器人不会给出低置信度的结果。\n\
+    \n生成响应：\n\n```python\ndef get_response(intents_list):\n    intents_json = json.load(open('model/intents.json'))\n\
+    \    tag = intents_list[0]['intent']\n    list_of_intents = intents_json['intents']\n\
+    \    for i in list_of_intents:\n        if i['tag'] == tag:\n            result\
+    \ = random.choice(i['responses'])\n            break\n    return result\n```\n\
+    \n解释：\n\n● 选择合适的响应：\n\n`get_response` 函数从预测意图对应的可能响应列表中选择一个响应。这是通过将意图标签与 `intents.json`\
+    \ 文件中定义的意图进行匹配来完成的。\n\n● 随机响应：\n\n为了使机器人的行为不那么可预测，会从已识别意图的潜在响应列表中随机选择一个响应。\n\n\
+    ## 章节：将聊天机器人模型连接到 Flask 应用程序（`app.py`）\n\n在本节中，我们将探讨如何将聊天机器人模型连接到 Flask 应用程序。`app.py`\
+    \ 文件作为 Flask Web 应用程序的主入口点，处理用户请求并提供由聊天机器人模型生成的响应。\n\n### `app.py` 的逐步分解：\n\n\
+    ```python\nfrom flask import Flask, request, jsonify, render_template\nfrom utils\
+    \ import get_response, predict_class\n\napp = Flask(__name__, template_folder='templates')\n\
+    ```\n\n解释：\n\n● 导入必要的库：\n\n导入 Flask 的 `Flask`、`request`、`jsonify` 和 `render_template`\
+    \ 函数，用于处理路由、HTTP 请求和渲染 HTML 模板。从 `utils.py` 文件导入 `get_response` 和 `predict_class`\
+    \ 函数，以便与聊天机器人模型交互。\n\n● 初始化 Flask 应用程序：\n\nFlask 应用程序使用 `template_folder` 参数初始化为\
+    \ `templates`，这是存储 HTML 文件（如 `index.html`）的位置。\n\n### 处理主页路由：\n\n```python\n@app.route('/')\n\
+    def index():\n    return render_template('index.html')\n```\n\n解释：\n\n● 渲染主页：\n\
+    \n`/` 路由通过渲染 `templates` 文件夹中的 `index.html` 文件来提供 Web 应用程序的主页。此文件是用户可以与聊天机器人交互的前端界面。\n\
+    \n### 处理聊天机器人消息：\n\n```python\n@app.route('/handle_message', methods=['POST'])\n\
+    def handle_message():\n    message = request.json['message']\n    intents_list\
+    \ = predict_class(message)\n    response = get_response(intents_list)\n    return\
+    \ jsonify({'response': response})\n```\n\n解释：\n\n● 处理 POST 请求：\n\n`/handle_message`\
+    \ 路由设置为处理 POST 请求。当用户向聊天机器人发送消息时，消息作为带有 `message` 键的 JSON 对象发送。\n\n● 预测意图：\n\n\
+    使用用户的消息调用 `predict_class` 函数来预测意图。然后将预测的意图传递给 `get_response` 函数，该函数生成适当的响应。\n\n\
+    ● 返回响应：\n\n聊天机器人生成的响应使用 `jsonify` 作为 JSON 对象返回。然后将此 JSON 响应发送回前端，以便显示给用户。\n\n\
+    ### 运行 Flask 应用程序：\n\n```python\nif __name__ == '__main__':\n    app.run(host='0.0.0.0',\
+    \ debug=True)\n```\n\n解释：\n\n● 启动 Flask 服务器：\n\n`app.run()` 函数启动 Flask Web 服务器。`host='0.0.0.0'`\
+    \ 参数使服务器可以从任何 IP 地址访问，`debug=True` 参数启用调试模式，该模式提供详细的错误信息，并在检测到代码更改时自动重启服务器。\n\n\
+    ## 你的项目最终结构可能如下所示\n\n![](img/image_rsrc3M.jpg)\n\n感谢阅读本书，如果你对每个章节有任何问题，可以通过我的\
+    \ Telegram 账户 @satreyek 用户名告诉我。\n\n"

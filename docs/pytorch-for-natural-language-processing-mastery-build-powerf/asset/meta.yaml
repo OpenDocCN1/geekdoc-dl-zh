@@ -1,0 +1,333 @@
+name: PyTorch for Natural Language Processing Mastery ： Build powerful dialogue models
+  with Python
+name_cn: ' 自然语言处理精通：Python 对话模型构建指南'
+slug: pytorch-for-natural-language-processing-mastery-build-powerf
+toc:
+- - '##'
+  - 1.2 解锁人机交互：自然语言处理（NLP）的魔力
+- - '###'
+  - 安装
+- - '###'
+  - 基本语法和操作
+- - '####'
+  - 创建一个数字张量
+- - '####'
+  - 创建一个文本张量
+- - '####'
+  - 加法
+- - '####'
+  - 乘法
+- - '####'
+  - 逐元素操作（应用于每个元素）
+- - '###'
+  - 2. 损失函数：衡量与成功的距离
+- - '###'
+  - 3. 高效的张量操作：优化工作流程
+- - '###'
+  - 实践示例：揭示 PyTorch 核心功能
+- - '####'
+  - Import libraries
+- - '####'
+  - Define some data
+- - '####'
+  - Define a simple linear model (y = mx + b)
+- - '####'
+  - Initialize model parameters (weights and bias)
+- - '####'
+  - Define the loss function (Mean Squared Error)
+- - '####'
+  - 'Forward pass: Calculate model prediction'
+- - '####'
+  - Calculate the loss
+- - '####'
+  - Print the initial loss
+- - '####'
+  - 'Automatic differentiation: Calculate gradients'
+- - '####'
+  - Update model parameters based on gradients and learning rate
+- - '####'
+  - Zero out gradients for the next iteration (optional)
+- - '####'
+  - Forward pass again with updated parameters
+- - '####'
+  - Calculate the loss after update
+- - '####'
+  - Print the updated loss
+- - '##'
+  - 2. 损失函数：衡量与成功的距离
+- - '##'
+  - 3. 高效的张量操作：优化工作流程
+- - '###'
+  - 2. Transformers：释放注意力机制的力量，应对高级 NLP 任务
+- - '###'
+  - 2. 自然语言理解（NLU）：解码用户意图
+- - '###'
+  - 3. 自然语言生成（NLG）：构建有意义的回应
+- - '##'
+  - 2. 检索式系统：利用预先存在的回复的力量
+- - '###'
+  - 优势：
+- - '###'
+  - 局限性：
+- - '##'
+  - 3. 生成式模型：拥抱语言生成的力量
+- - '###'
+  - 优势：
+- - '###'
+  - 选择合适的方法：
+- - '###'
+  - 构建一个简单的基于规则的对话系统：代码示例
+- - '####'
+  - 1. 导入库：
+- - '####'
+  - 2. 定义问候语和回复：
+- - '####'
+  - 3. 主对话循环：
+- - '##'
+  - 1. 自动指标：量化相似度和流畅度
+- - '###'
+  - 优势：
+- - '###'
+  - 局限性：
+- - '##'
+  - 2. 人工评估：捕捉对话的细微差别
+- - '###'
+  - 优势：
+- - '###'
+  - 局限性：
+- - '###'
+  - 选择合适的评估方法
+- - '###'
+  - 4.2 超越简单：探索对话系统的前沿
+- - '####'
+  - 1. 基于规则的系统的局限性
+- - '####'
+  - 2. 为先进技术铺平道路
+- - '####'
+  - 3. 旅程继续
+- - '###'
+  - 5.1 理解 Seq2seq：对话式 AI 的支柱
+- - '####'
+  - 1. 编码器-解码器架构：理解与回应的舞蹈
+- - '####'
+  - 2. 训练模型：从对话中学习
+- - '####'
+  - 3. Seq2seq 在对话生成中的威力：
+- - '###'
+  - 5.2 编码器-解码器架构：揭示核心组件
+- - '####'
+  - 1. 编码器：掌握输入的本质
+- - '####'
+  - 2. 解码器：一步一步生成回应
+- - '####'
+  - 3. 整合在一起：协同努力
+- - '###'
+  - 5.3 构建用于对话生成的简单 Seq2seq 模型（PyTorch 示例）
+- - '####'
+  - 1. 库和数据准备：
+- - '#####'
+  - Sample dialogue data (replace with your actual dataset)
+- - '#####'
+  - Separate input and output sentences
+- - '#####'
+  - Tokenization (converting text to numerical representation)
+- - '#####'
+  - (This is a simplified example, more robust tokenization is needed in practice)
+- - '#####'
+  - Convert sentences to sequences of indices
+- - '#####'
+  - Pad sequences to ensure they have the same length (optional for this example)
+- - '####'
+  - 2. 构建编码器和解码器：
+- - '#####'
+  - Define model hyperparameters (adjust as needed)
+- - '#####'
+  - 1. EncoderRNN 类：
+- - '#####'
+  - 2. DecoderRNN 类：
+- - '#####'
+  - 3. 模型实例化：
+- - '#####'
+  - Define loss function and optimizer
+- - '#####'
+  - Training loop (limited iterations for this example)
+- - '####'
+  - 3. 生成回复
+- - '#####'
+  - Example usage
+- - '###'
+  - 什么是 Transformer？
+- - '###'
+  - Transformer 对对话建模的影响
+- - '###'
+  - 编码器-解码器架构的强大之处
+- - '###'
+  - T5：统一的文本到文本方法
+- - '###'
+  - BART：为对话式 AI 量身定制
+- - '###'
+  - 预训练 Transformer 的魅力
+- - '###'
+  - 微调：定制强大模型
+- - '###'
+  - PyTorch 的强大功能
+- - '###'
+  - 综合应用
+- - '###'
+  - 在 PyTorch 中微调 BART 模型进行对话生成（示例）
+- - '####'
+  - Imports
+- - '####'
+  - Define model name and tokenizer
+- - '####'
+  - Load pre-trained BART model (freeze encoder weights optionally)
+- - '####'
+  - 'To freeze encoder weights:'
+- - '####'
+  - 'for param in model.get_encoder().parameters():'
+- - '####'
+  - param.requires_grad = False
+- - '####'
+  - Define your dialogue generation task (replace with your specific task)
+- - '####'
+  - Sample dialogue data (replace with your actual dataset)
+- - '####'
+  - This should be formatted as pairs of (input utterance, desired response)
+- - '####'
+  - Encode data using tokenizer
+- - '####'
+  - Convert data to tensors
+- - '####'
+  - Define optimizer and loss function
+- - '####'
+  - Training loop (simplified example)
+- - '####'
+  - 'After training, you can use the fine-tuned model for generating responses:'
+- - '####'
+  - Example usage
+- - '###'
+  - 说明
+- - '###'
+  - 对话状态追踪的不同方法
+- - '###'
+  - 长期依赖的挑战
+- - '###'
+  - LSTM 登场：长期记忆的冠军
+- - '###'
+  - LSTM 对对话状态追踪的影响
+- - '###'
+  - 注意力的力量：聚焦最重要的部分
+- - '###'
+  - 在 PyTorch 中实现带有注意力的 LSTM
+- - '###'
+  - 带有注意力的 LSTM 的优势
+- - '###'
+  - 为什么要为对话系统微调预训练模型？
+- - '###'
+  - 为对话系统微调 PLM 的优势
+- - '###'
+  - 2. 基于提示词的微调
+- - '###'
+  - 3. 适配器模块
+- - '###'
+  - 1. 对话生成的微调
+- - '####'
+  - 用于数据加载和处理的其他库
+- - '####'
+  - 样本数据格式：(问题, 答案)
+- - '####'
+  - 使用分词器编码数据
+- - '####'
+  - 将数据转换为张量
+- - '####'
+  - 训练循环（简化版）
+- - '####'
+  - 示例用法
+- - '###'
+  - 2. 意图分类的微调
+- - '####'
+  - 添加用于意图分类的新线性层
+- - '####'
+  - 假设数据已预处理并带有意图标签
+- - '####'
+  - 示例用法
+- - '##'
+  - 第 9 章：开放域对话系统——下一个前沿领域
+- - '###'
+  - 9.1 挑战与方法： navigating 开放域 landscape
+- - '###'
+  - 9.2 扩展工具包：赋能开放域对话系统
+- - '##'
+  - 第 10 章：评估与部署：让你的模型投入实际任务
+- - '###'
+  - 10.1 评估性能：超越准确率的衡量成功之道
+- - '###'
+  - 选择合适的评估方法
+- - '##'
+  - 10.2 现实世界部署：让你的对话系统焕发生机
+- - '###'
+  - 现实世界部署的考量
+- - '###'
+  - 与其他系统的集成
+- - '##'
+  - 第 11 章：伦理考量与未来趋势：展望未来
+- - '###'
+  - 11.1 识别和应对伦理关切
+- - '##'
+  - 11.2 新兴趋势与进展：窥见对话系统的未来
+- - '###'
+  - 1. 个性化与用户适应
+- - '###'
+  - 2. 多模态交互
+- - '###'
+  - 3. 情感识别与理解
+- - '###'
+  - 可解释的人工智能与可信赖的系统
+- - '###'
+  - 与外部系统和知识源的集成
+- - '###'
+  - 保持领先地位
+- - '#'
+  - 附录 A：术语表
+- - '##'
+  - A
+- - '##'
+  - B
+- - '##'
+  - C
+- - '##'
+  - D
+- - '##'
+  - E
+- - '##'
+  - F
+- - '##'
+  - G
+- - '##'
+  - H
+- - '##'
+  - I
+- - '##'
+  - K
+- - '##'
+  - L
+- - '##'
+  - M
+- - '##'
+  - P
+- - '##'
+  - R
+- - '#'
+  - 附录 B：代码示例和资源
+- - '##'
+  - 代码示例
+- - '##'
+  - 进一步学习与探索的资源
+- - '###'
+  - 开源库与框架
+- - '###'
+  - 数据集
+- - '###'
+  - 在线课程与教程
+- - '###'
+  - 研究论文与博客

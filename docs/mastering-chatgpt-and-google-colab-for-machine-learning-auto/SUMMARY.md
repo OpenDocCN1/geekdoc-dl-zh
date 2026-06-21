@@ -1,0 +1,2 @@
++   [精通 ChatGPT 与 Google Colab 机器学习：利用 ChatGPT、Google Colab 和 Python 的力量自动化 AI 工作流并加速机器学习任务](README.md)
++   [精通 ChatGPT 与 Google Colab：机器学习实战指南](mastering-chatgpt-and-google-colab-for-machine-learning-auto_0.md)

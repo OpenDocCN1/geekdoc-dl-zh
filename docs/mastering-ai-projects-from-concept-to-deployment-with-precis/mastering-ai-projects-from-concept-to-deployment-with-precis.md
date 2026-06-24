@@ -1,48 +1,13 @@
 
 
-**响应式出版**
 
-海登·范德·波斯特
 
-# **精通AI项目**
 
-从概念到部署，精准与规模化
 
-# **精通AI项目**
-
-用Python简化AI
-
-海登·范德·波斯特
-
-响应式出版
 
 ![](img/fc37d495227136932601f6006bf9b9fd_1_0.png)
 
-# **目录**
 
-- [书名页](Title Page)
-- [前言](Preface)
-- [第1章：Python在AI中的应用入门](Chapter 1: Introduction to Python for AI)
-- [第2章：理解数据及其重要性](Chapter 2: Understanding Data and Its Importance)
-- [第3章：机器学习入门](Chapter 3: Introduction to Machine Learning)
-- [第4章：监督学习：分类技术](Chapter 4: Supervised Learning: Classification Techniques)
-- [第5章：监督学习：回归技术](Chapter 5: Supervised Learning: Regression Techniques)
-- [第6章：无监督学习：聚类技术](Chapter 6: Unsupervised Learning: Clustering Techniques)
-- [第7章：神经网络与深度学习基础](Chapter 7: Neural Networks and Deep Learning Basics)
-- [第8章：自然语言处理（NLP）基础](Chapter 8: Natural Language Processing (NLP) Fundamentals)
-- [第9章：强化学习导论](Chapter 9: Reinforcement Learning Introduction)
-- [第10章：AI伦理与最佳实践](Chapter 10: AI Ethics and Best Practices)
-- [第11章：部署AI模型](Chapter 11: Deploying AI Models)
-- [第12章：AI与Python的未来趋势](Chapter 12: Future Trends in AI and Python)
-- [附录A：教程](Appendix A: Tutorials)
-- [附录B：术语表](Appendix B: Glossary of Terms)
-- [附录C：补充资源](Appendix C: Additional Resources)
-
-# **版权 © 2025 响应式出版。保留所有权利。**
-
-未经出版商事先书面许可，不得以任何形式或任何方式（电子、机械、影印、录音或其他方式）复制、存储在检索系统中或传播本书的任何部分，评论或文章中使用的简短引文除外。
-
-由响应式出版出版。本书提供的信息仅供教育和信息目的。作者和出版商对本书主题的错误、遗漏或相反解释不承担任何责任。
 
 # **前言**
 

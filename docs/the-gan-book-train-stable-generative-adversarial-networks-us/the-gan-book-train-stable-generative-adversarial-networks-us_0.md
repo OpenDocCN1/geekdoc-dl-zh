@@ -1,3 +1,5 @@
+# GAN 秘籍：使用 TensorFlow2、Keras 和 Python 训练稳定生成对抗网络
+
 
 ![](img/cover.jpg)
 
@@ -5,11 +7,6 @@
 
 ![image](img/image010.jpg)
 
-# GAN 书籍
-
-使用 TensorFlow2、Keras 和 Python 训练稳定的生成对抗网络。
-
-Kartik Chaudhary
 
 献给我的母亲 Smt. Sarita Devi 和我的父亲 Mr. Inderpal Singh，感谢他们的牺牲、持续的爱和无尽的支持。谢谢你们教会我相信自己、相信上帝、相信我的梦想。
 
@@ -35,193 +32,6 @@ Kartik 热爱分享知识，并运营着自己的人工智能博客，名为 [Dr
 
 我要感谢我的父母、我的兄弟和我的朋友们，感谢他们持续的爱与支持。
 
-# 目录
-
-前言
-
-技能 1：生成式学习
-
-什么是生成模型？
-
-生成式学习 vs 判别式学习
-
-生成式学习是如何工作的？
-
-什么是深度生成模型？
-
-什么是自回归生成模型？
-
-什么是变分自编码器？
-
-什么是生成对抗网络？
-
-一个好的生成模型应具备哪些特质？
-
-实验：用于数字生成的 VAE
-
-实验：用于手写数字的 Pixel CNN
-
-技能 2：生成对抗网络
-
-什么是生成对抗网络？
-
-什么是 GAN 的目标？
-
-如何训练基于 GAN 的模型？
-
-GAN 的优缺点是什么？
-
-实验：用于手写数字生成的 GAN
-
-技能 3：GAN 的失败模式
-
-为什么 GAN 训练不稳定？
-
-什么是 GAN 的失败模式？
-
-什么是 GAN 训练中的模式崩溃？
-
-什么是 GAN 训练中的收敛失败？
-
-实验：GAN 训练中的模式崩溃
-
-实验：GAN 中的收敛失败
-
-技能 4：深度卷积 GAN
-
-什么是深度卷积 GAN 或 DCGAN？
-
-DCGAN 稳定训练的指南
-
-DCGAN 令人印象深刻的图像生成结果
-
-无监督表示学习
-
-实验：用于 Fashion MNIST 的 DCGAN
-
-实验：用于动漫人脸生成的 DCGAN
-
-实验：用于人脸生成的 DCGAN
-
-技能 4(II)：深入潜在空间
-
-理解潜在空间
-
-实验：深入潜在空间：动漫模型
-
-实验：深入潜在空间：人脸模型
-
-技能 5：迈向稳定的 GAN
-
-训练稳定 GAN 的最佳实践
-
-技能 6：条件 GAN
-
-什么是条件 GAN？
-
-CGAN 简介
-
-SGAN 简介
-
-Info-GAN 简介
-
-ACGAN 简介
-
-实验：用于 MNIST 的 CGAN
-
-实验：用于 Fashion MNIST 的 SSGAN 或 SGAN
-
-实验：用于 MNIST 手写数字的 Info GAN
-
-实验：在 Fashion MNIST 上的 ACGAN
-
-技能 7：更好的损失函数
-
-为什么需要其他损失函数？
-
-什么是 Wasserstein GAN (WGAN)？
-
-实验：在 MNIST 数字数据集上的 WGAN
-
-什么是最小二乘 GAN (LSGAN)？
-
-实验：用于 MNIST 手写数字的 LSGAN
-
-使用梯度惩罚改进 WGAN (WGAN-GP)
-
-实验：用于 Fashion MNIST 数据集的 WGAN-GP
-
-技能 8：图像到图像翻译
-
-使用 GAN 进行图像到图像翻译
-
-有监督的图像到图像翻译
-
-无监督的图像到图像翻译
-
-实验：用于黑白图像转彩色的 Pix2Pix
-
-实验：用于 Google 地图的 Pix2Pix
-
-实验：用于苹果到橙子翻译的 Cycle GAN
-
-实验：用于马到斑马翻译的 Cycle GAN
-
-技能 9：其他 GAN 和实验
-
-超分辨率 GAN 或 SRGAN
-
-实验：超分辨率 GAN 或 SRGAN
-
-Disco GAN
-
-实验：用于男性到女性转换的 Disco GAN
-
-Cartoon-GAN
-
-实验：用于 3 个实验的定制 Cartoon GAN
-
-上下文编码器
-
-实验：上下文编码器实验
-
-技能 9(II)：GAN 的高级扩展
-
-用于生成高分辨率图像的 BigGAN
-
-生成对抗网络的渐进式增长
-
-用于生成逼真人脸的 StyleGAN
-
-技能 10：如何评估 GAN？
-
-评估 GAN 的挑战
-
-GAN 的手动评估
-
-GAN 的定性评估
-
-GAN 的定量评估
-
-技能 11：对抗样本
-
-什么是对抗性机器学习？
-
-常见的对抗攻击类型有哪些？
-
-如何防御对抗攻击？
-
-为什么防御对抗攻击如此困难？
-
-技能 12：GAN 的令人印象深刻的应用
-
-GAN 的 10 个令人印象深刻的应用
-
-技能 13：顶级研究论文
-
-关于 GAN 的 20 篇顶级研究论文
-
-参考文献
 
 | ![image](img/chapter_title_corner_decoration_left.png) |  | ![image](img/chapter_title_corner_decoration_right.png) |
 
@@ -322,12 +132,6 @@ LinkedIn：[`www.linkedin.com/in/chaudharykartik/`](https://www.linkedin.com/in/
 ## 免责声明
 
 本电子书中的信息仅供教育目的。如果你希望应用本电子书中包含的想法，你将对自己的行为承担全部责任。作者已尽一切努力确保本书中的信息在出版时是准确的。作者不承担任何责任，并特此否认对任何一方因错误或遗漏造成的任何损失、损害或中断承担任何责任，无论此类错误或遗漏是由于事故、疏忽还是任何其他原因造成的。未经作者书面许可，不得以任何形式或任何方式（电子或机械、录制或任何信息存储和检索系统）复制或传输本电子书的任何部分。
-
-## 版权
-
-GAN 书籍
-
-© 版权所有 2024 Kartik Chaudhary。保留所有权利。
 
 让我们开始吧！
 

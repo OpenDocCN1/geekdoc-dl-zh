@@ -1,0 +1,2 @@
++   [Python 大语言模型开发：从文本到任务：借助大语言模型的 Python 编程！5 个项目精通 Python 大语言模型开发](README.md)
++   [Python 大语言模型开发：从文本到任务：借助大语言模型的 Python 编程！5 个项目精通 Python 大语言模型开发](python-development-with-large-language-models-from-text-to-t.md)

@@ -1,7 +1,4 @@
-
-![](img/9781394267668.jpg)
-
-![封面：《Hands-on AI Trading with Python™, QuantConnect™, and AWS》作者：Jiri Pik, Ernest P. Chan, Jared Broad, Philip Sun, Vivek Singh](img/9781394267668.jpg)
+# Python、QuantConnect.com 和 AWS 实用 AI 交易指南
 
 ## 插图列表
 
@@ -261,26 +258,6 @@
 2.  表 9.2 亚马逊云服务（AWS）上流行模型的按需定价。
 3. 表 9.3 RAG 应用月度成本。
 
-## 指南
-
-1.  封面
-2.  目录
-3.  书名页
-4.  版权
-5.  献词
-6.  作者简介
-7.  前言：QuantConnect
-8.  引言
-9.  开始阅读
-10. 参考文献
-11. 代码索引
-12. 主题索引
-
-
-
-
-
-13. 最终用户许可协议
 
 ## 页面
 
@@ -540,47 +517,6 @@ Philip Sun
 Vivek Singh
 
 ![Logo:Wiley](img/Wiley_Wordmark_black.png)
-
-版权所有 © 2025，Jiri Pik、Ernest P. Chan、Jared Broad、Philip Sun 和 Vivek Singh。保留所有权利。
-
-由 John Wiley & Sons, Inc. 出版，地址：新泽西州霍博肯市。
-
-加拿大同步出版。
-
-未经出版商事先书面许可，或未经向版权结算中心（Copyright Clearance Center, Inc.）支付适当的每份费用授权，不得以任何形式或任何方式（电子、机械、影印、录音、扫描或其他方式）复制、存储在检索系统中或传播本出版物的任何部分，除非符合 1976 年美国版权法第 107 或 108 条的规定。版权结算中心地址：222 Rosewood Drive, Danvers, MA 01923，电话：(978) 750-8400，传真：(978) 750-4470，或访问网站 [www.copyright.com](https://www.copyright.com)。向出版商请求许可应致函：Permissions Department, John Wiley & Sons, Inc., 111 River Street, Hoboken, NJ 07030，电话：(201) 748-6011，传真：(201) 748-6008，或在线访问 [`www.wiley.com/go/permission`](http://www.wiley.com/go/permission)。
-
-商标：Wiley 和 Wiley 标志是 John Wiley & Sons, Inc. 和/或其关联公司在美国和其他国家的商标或注册商标，未经书面许可不得使用。所有其他商标均为其各自所有者的财产。John Wiley & Sons, Inc. 与本书中提及的任何产品或供应商均无关联。
-
-
-
-
-**责任限制/免责声明：** 尽管出版商和作者在编写本书时已尽最大努力，但他们对本书内容的准确性或完整性不作任何陈述或保证，并明确否认对适销性或特定用途适用性的任何默示保证。销售代表或书面销售材料不得创建或扩展任何保证。本书所含的建议和策略可能不适用于您的情况。您应在适当情况下咨询专业人士。此外，读者应注意，在本书撰写完成至阅读期间，书中列出的网站可能已发生变更或消失。对于任何利润损失或任何其他商业损害，包括但不限于特殊、附带、后果性或其他损害，出版商和作者均不承担任何责任。
-
-有关我们其他产品和服务的一般信息或技术支持，请在美国境内致电 (800) 762-2974 联系我们的客户服务部，在美国境外致电 (317) 572-3993 或传真 (317) 572-4002。
-
-Wiley 还以多种电子格式出版其书籍。印刷版中出现的部分内容可能无法以电子格式获取。有关 Wiley 产品的更多信息，请访问我们的网站 [www.wiley.com](https://www.wiley.com)。
-
-## 美国国会图书馆编目出版数据
-
-**作者：** Pik, Jiri, author. | Chan, Ernest P., author. | Broad, Jared, author. | Sun, Philip, author. | Singh, Vivek, author.
-
-**书名：** Hands-on AI trading with Python, QuantConnect and AWS / Jiri Pik, Ernest P. Chan, Jared Broad, Philip Sun, Vivek Singh.
-
-**描述：** 本书是一本综合指南，专为旨在利用人工智能提升交易策略的金融学生、交易员和量化分析师设计。它针对具备 Python 基础知识和基本金融概念的读者量身定制。它提供了一种将 AI 整合到交易中的实用方法，强调直觉、现实世界应用和易于实验。关键概念包括 AI 算法、数据预处理和模型选择，侧重于实际实现。本书采用使用 QuantConnect 的实践方法，无需复杂的数据管理或基础设施设置。它涵盖了基本的 AI 技术，如回归模型、隐马尔可夫模型、强化学习和生成式 AI，重点介绍了这些方法如何优化风险管理、趋势预测和交易效率。利用来自 AWS Bedrock 和 [PredictNow.ai](http://PredictNow.ai) 的预训练模型，使 AI 应用易于访问和操作。本书通过提供超过 20 个完全实现的 AI 算法及详细的源代码示例，揭开了算法交易的神秘面纱。它平衡了理论知识和实践见解，使读者能够理解 AI 对现代金融的影响，有效地进行实验，并使交易策略适应不断变化的市场条件。本书是那些寻求利用 AI 实现财务成功的人的宝贵资源。
-
-**标识符：** LCCN 2024039575 (print) | LCCN 2024039576 (ebook) | ISBN 9781394268436 (hardback) | ISBN 9781394267675 (ebook) | ISBN 9781394267668 (epub)
-
-**主题：** LCSH: Artificial Intelligence – Applications in Finance. | Algorithmic Trading – Computer Programs. | Financial Engineering – Data Processing. | Machine Learning – Financial Applications. | Investment Analysis – Technological Innovations. | Quantitative Finance – Software.
-
-**分类：** LCC HG4515.95 .P428 2025 (print) | LCC HG4515.95 (ebook) | DDC 332.64/20285—dc23/eng/20240911
-
-LC 记录可在 [`lccn.loc.gov/2024039575`](https://lccn.loc.gov/2024039575) 获取
-
-LC 电子书记录可在 [`lccn.loc.gov/2024039576`](https://lccn.loc.gov/2024039576) 获取
-
-**封面图片：** © sore.studios/Shutterstock, © Troundless/Shutterstock
-
-**封面设计：** Jon Boylan
 
 *本书献给新加坡，这个已成为我的家园并促进我专业成长的地方。我深深感谢新加坡提供的支持性和启发性的环境，这极大地促进了本书的完成。谢谢你，新加坡，成为我灵感和支持的持续源泉。*
 

@@ -1,70 +1,7 @@
+# Python AI 入门指南：图像识别与AI驱动欺诈检测的Python代码破解者
+
 
 ![](img/cover.jpeg)
-
-# 学习 Python AI
-
-图像识别与 AI 驱动欺诈检测的 Python 解码器：初学者指南
-
-作者
-
-Roronoa Hatake
-
-## 目录
-
-- OPENAI 概述
-- 速成课程：GPT 如何工作
-- 速成课程：DALL-E 如何工作
-- OPENAI 账户设置
-- AI 安全与对齐
-- OPENAI 更新！
-- OPENAI 定价
-- NLP 转 SQL - 项目概述
-- 表格数据设置
-- 自然语言请求
-- 文本补全 API - 参数概述
-- OPENAI API 调用与请求处理
-- 自动考试生成 - 项目概述
-- 提示设计
-- 根据提示生成考试
-- 问答提取
-- 考试模拟
-- Python 脚本详解
-- 食谱项目介绍
-- 通过补全 API 生成食谱文本
-- 通过图像 API (DALL-E) 生成菜品图像
-- 完整 Python 脚本详解
-- 自动博客文章项目介绍
-- GitHub 页面设置
-- GITPYTHON - 自动更新功能 - 第一部分
-- GITPYTHON - 自动更新功能 - 第二部分
-- OPENAI API 调用
-- Python 脚本详解
-- Reddit 情感分析介绍
-- Reddit API 设置
-- Reddit 评论与标题
-- 通过 OPENAI 进行情感分析
-- 代码解释器介绍
-- OPENAI API 调用 – 文档字符串
-- 合并 Python 函数与文档字符串
-- Python 脚本详解
-- 翻译新闻摘要项目介绍
-- 抓取国际新闻网站
-- OPENAI 翻译与摘要
-- 微调与聊天机器人介绍
-- 数据设置
-- 微调过程与价格估算
-- 使用微调模型
-- 文本嵌入介绍
-- 模型幻觉
-- 文档数据
-- Token 计数与定价
-- 文档相似性与上下文注入
-- CHAT GPT API 介绍
-- 聊天机器人 API 历史导师
-- 聊天机器人 API 历史导师 - 第二部分
-- WHISPER API 介绍
-- WHISPER API - 音频摘要
-- 命令行基础
 
 ## OPENAI 概述
 

@@ -1,33 +1,4 @@
-
-![](img/title_page.png)
-
-![面向 Python 开发者的 OpenAI GPT](img/title_page.png)
-
-# 面向 Python 开发者的 OpenAI GPT
-
-## 利用 GPT-4、Whisper、Weaviate 等技术构建 AI 驱动应用的艺术与科学
-
-### Aymen El Amri @eon01
-
-本书可在 [`leanpub.com/openaigptforpythondevelopers`](http://leanpub.com/openaigptforpythondevelopers) 购买
-
-本版本发布于 2024-02-14
-
-![出版商标志](img/leanpub-logo.png)
-
-*   *   *   *   *
-
-这是一本 [Leanpub](https://leanpub.com) 图书。Leanpub 通过精益出版流程赋能作者和出版商。[精益出版](https://leanpub.com/manifesto) 是指使用轻量级工具和多次迭代来发布进行中的电子书，以获取读者反馈，不断调整直到找到合适的书籍，并在完成后建立影响力。
-
-*   *   *   *   *
-
-© 2023 - 2024 Aymen El Amri @eon01
-
-# 目录
-
-# 指南
-
-1.  开始阅读
+# Python 开发者的 OpenAI GPT 指南
 
 # 前言
 

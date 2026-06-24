@@ -1,6 +1,7 @@
+# Python 3 使用指南：ChatGPT / GPT-4（MLI 生成式 AI 系列）
 
 
-# Python 3 使用指南：ChatGPT / GPT-4
+
 
 # 前言
 

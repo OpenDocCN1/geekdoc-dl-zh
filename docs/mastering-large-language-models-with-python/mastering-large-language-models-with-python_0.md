@@ -1,40 +1,11 @@
+# Python 精通大语言模型
+
 
 ![](img/cover.jpg)
 
 ![image](img/cover.jpg)
 
-# 精通 Python 大语言模型
 
-![](img/line.jpg)
-
-## 利用 Python 大语言模型（LLMs）释放高级自然语言处理的力量，推动企业创新与效率提升
-
-![](img/line.jpg)
-
-## Raj Arun R
-
-![](img/logo.jpg)
-
-[www.orangeava.com](http://www.orangeava.com)
-
-版权所有 © 2024 Orange Education Pvt Ltd, AVA™
-
-保留所有权利。未经出版商事先书面许可，不得以任何形式或任何方式复制、存储于检索系统或传播本书的任何部分，除非在评论文章或书评中嵌入简短引用。
-
-本书的编写已尽一切努力确保所呈现信息的准确性。然而，本书所含信息按"原样"出售，不附带任何明示或暗示的保证。作者、`Orange Education Pvt Ltd` 或其经销商和分销商均不对因本书直接或间接造成的任何损害或声称造成的损害承担责任。
-
-`Orange Education Pvt Ltd` 已尽力通过适当使用大写字母提供本书中提及的所有公司和产品的商标信息。然而，`Orange Education Pvt Ltd` 无法保证此信息的准确性。本出版物中使用的一般性描述名称、注册名称、商标、服务标志等，即使没有具体声明，也不意味着这些名称不受相关保护性法律法规的约束，因此可以自由使用。
-
-**首次出版：** 2024 年 4 月
-
-**出版方：** Orange Education Pvt Ltd, AVA™
-
-**地址：** 9, Daryaganj, Delhi, 110002, India
-275 New North Road Islington Suite 1314 London, N1 7AA, United Kingdom
-
-**ISBN：** 978-81-97081-82-8
-
-[www.orangeava.com](http://www.orangeava.com)
 
 ## 献词
 

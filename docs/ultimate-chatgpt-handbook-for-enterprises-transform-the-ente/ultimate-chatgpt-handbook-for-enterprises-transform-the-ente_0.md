@@ -1,47 +1,9 @@
+# 企业级 ChatGPT 终极手册：利用 AI 能力、提示工程、GPT 解决方案周期，结合 Python 与 Java 转型企业格局
+
 
 ![](img/cover.jpg)
 
 ![image](img/cover.jpg)
-
-# 终极 ChatGPT
-
-企业手册
-
-![](img/line.jpg)
-
-## 通过利用 AI 能力、提示工程、GPT 解决方案周期以及 Python 和 Java，变革企业格局
-
-![](img/line.jpg)
-
-### Harald Gunia 博士
-
-### Massimiliano Zattera
-
-### Karolina Galinska
-
-![](img/logo.jpg)
-
-[www.orangeava.com](http://www.orangeava.com)
-
-版权所有 © 2023 Orange Education Pvt Ltd, AVA™
-
-保留所有权利。未经出版商事先书面许可，不得以任何形式或任何方式复制、存储在检索系统中或传播本书的任何部分，除非在评论文章或评论中嵌入简短引用。
-
-在编写本书时，我们已尽一切努力确保所提供信息的准确性。然而，本书所含信息按“原样”出售，不附带任何明示或暗示的保证。作者、`Orange Education Pvt Ltd` 或其经销商和分销商均不对因本书直接或间接造成的任何损害或声称造成的损害负责。
-
-`Orange Education Pvt Ltd` 已尽力通过适当使用大写字母来提供本书中提及的所有公司和产品的商标信息。然而，`Orange Education Pvt Ltd` 无法保证此信息的准确性。在本出版物中使用通用描述性名称、注册名称、商标、服务标志等，即使没有具体声明，也并不意味着这些名称不受相关保护性法律法规的约束，因此可以自由使用。
-
-ChatGPT^® 是 OpenAI 公司的注册商标。
-
-**首次出版：** 2023 年 11 月
-
-**出版者：** Orange Education Pvt Ltd, AVA™
-
-**地址：** 9, Daryaganj, Delhi, 110002
-
-**ISBN：** 978-81-19416-40-0
-
-[www.orangeava.com](http://www.orangeava.com)
 
 ## 关于作者
 

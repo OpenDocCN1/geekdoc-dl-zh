@@ -1,59 +1,6 @@
+# Python 人工智能：使用 scikit-learn、TensorFlow 和 Keras 构建智能系统
 
-![](img/image_rsrc205.jpg)
 
-亚历克斯·科德
-
-Python 人工智能
-
-使用 scikit-learn、TensorFlow 和 Keras 构建智能系统
-
-由 TechWhales Prints 于 2024 年首次出版
-
-版权所有 © 2024 亚历克斯·科德
-
-保留所有权利。未经出版商书面许可，不得以任何形式或任何方式（电子、机械、影印、录音、扫描或其他方式）复制、存储或传播本出版物的任何部分。未经许可复制本书、将其发布到网站或以任何其他方式分发均属非法。
-
-第一版
-
-本书由 Reedsy 专业排版
-
-了解更多请访问 [reedsy.com](https://reedsy.com)
-
-# 目录
-
-免责声明
-
-第 1 章：什么是人工智能？
-
-第 2 章：Python 在 AI 中的概述
-
-第 3 章：理解机器学习
-
-第 4 章：数据预处理
-
-第 5 章：探索性数据分析
-
-第 6 章：scikit-learn 简介
-
-第 7 章：使用 scikit-learn 进行监督学习
-
-第 8 章：使用 scikit-learn 进行无监督学习
-
-第 9 章：模型优化与评估
-
-第 10 章：使用 TensorFlow 和 Keras 进行深度学习简介
-
-第 11 章：Python 在 AI 中的实际应用
-
-第 12 章：AI 在现实世界中的应用
-
-第 13 章：AI 的未来趋势
-
-第 14 章：附加资源
-
-结论
-
-附录
 
 # 免责声明
 

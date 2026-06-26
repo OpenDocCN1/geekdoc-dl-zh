@@ -1,0 +1,2 @@
++   [Python 开发者 OpenAI GPT 实战：使用 OpenAI GPT-3、DALL·E 2、CLIP 和 Whisper 开发智能应用的艺术与科学。一本适合所有水平学习者的全面且示例丰富的指南](README.md)
++   [Python 开发者 OpenAI GPT 实战：使用 OpenAI GPT-3、DALL·E 2、CLIP 和 Whisper 开发智能应用的艺术与科学。一本适合所有水平学习者的全面且示例丰富的指南](openai-gpt-for-python-developers-the-art-and-science-of-deve.md)

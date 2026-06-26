@@ -1,0 +1,2667 @@
+<p><img src="Image00000.jpg" /></p>
+<p><span id="text00000.html"></span></p>
+<div>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" height="100%" preserveaspectratio="xMidYMid meet" version="1.1" viewbox="0 0 1344 1920" width="100%">
+<image height="1920" width="1344" xlink:href="Image00000.jpg"></image>
+</svg>
+</div>
+<p><span id="text00001.html"></span></p>
+<div class="class_sF">
+Copyright ©
+</div>
+<div class="class_sH">
+All rights reserved
+</div>
+<div class="class_sK">
+No part of this book may be reproduced, or stored in a retrieval system,
+or transmitted in any form or by any means, electronic, mechanical,
+photocopying, recording, or otherwise, without express written
+permission of the publisher.
+</div>
+<p><span id="text00002.html"></span></p>
+<div class="class_sU">
+I would like to dedicate the book to the students who will be using it.
+I wish you future career success and hope you never stop learning.
+</div>
+<p><span id="text00003.html"></span></p>
+<div class="class_s11">
+TABLE OF CONTENT
+</div>
+<div id="text00003.html_Table_of_Contents" class="class_s13">
+<a href="#text00004.html_aVK" class="class_sVC">Introduction</a>
+</div>
+<div class="class_s13">
+<a href="#text00005.html_aVM" class="class_sVC">Environment</a>
+</div>
+<div class="class_s13">
+<a href="#text00006.html_aVP" class="class_sVC">Python Deep Basic
+Machine Learning</a>
+</div>
+<div class="class_s13">
+<a href="#text00007.html_aVD" class="class_sVC">Artificial Neural
+Networks</a>
+</div>
+<div class="class_s13">
+<a href="#text00008.html_aVS" class="class_sVC">Deep Neural Networks</a>
+</div>
+<div class="class_s13">
+<a href="#text00009.html_aVR" class="class_sVC">Fundamentals</a>
+</div>
+<div class="class_s13">
+<a href="#text00009.html_aUZ" class="class_sVC">Training a Neural
+Network</a>
+</div>
+<div class="class_s13">
+<a href="#text00010.html_aVT" class="class_sVC">Computational Graphs</a>
+</div>
+<div class="class_s13">
+<a href="#text00011.html_aVF" class="class_sVC">Applications</a>
+</div>
+<div class="class_s13">
+<a href="#text00012.html_aVJ" class="class_sVC">Libraries and
+Frameworks</a>
+</div>
+<div class="class_s1E">
+<a href="#text00013.html_aVE" class="class_sVC">Implementations</a>
+</div>
+<p><span id="text00004.html"></span></p>
+<div id="text00004.html_aVK" class="heading_s1N">
+Introduction
+</div>
+<div class="class_s1R">
+Deep structured learning or hierarchical learning or deep learning in
+short is part of the family of machine learning methods which are
+themselves a subset of the broader field of Artificial Intelligence.
+</div>
+<div class="class_s1R">
+Deep learning is a class of machine learning algorithms that use several
+layers of nonlinear processing units for feature extraction and
+transformation. Each successive layer uses the output from the previous
+layer as input.
+</div>
+<div class="class_s1R">
+Deep neural networks, deep belief networks and recurrent neural networks
+have been applied to fields such as computer vision, speech recognition,
+natural language processing, audio recognition, social network
+filtering, machine translation, and bioinformatics where they produced
+results comparable to and in some cases better than human experts have.
+</div>
+<div class="class_s1R">
+Deep Learning Algorithms and Networks −
+</div>
+<ul>
+<li><div class="class_s1W">
+are based on the unsupervised learning of multiple levels of features or
+representations of the data. Higher-level features are derived from
+lower level features to form a hierarchical representation.
+</div></li>
+<li><div class="class_s1W">
+use some form of gradient descent for training.
+</div></li>
+</ul>
+<p><span id="text00005.html"></span></p>
+<div id="text00005.html_aVM" class="class_s2A">
+Environment
+</div>
+<div class="class_s1R">
+In this chapter, we will learn about the environment set up for Python
+Deep Learning. We have to install the following software for making deep
+learning algorithms.
+</div>
+<ul>
+<li>Python 2.7+</li>
+<li>Scipy with Numpy</li>
+<li>Matplotlib</li>
+<li>Theano</li>
+<li>Keras</li>
+<li>TensorFlow</li>
+</ul>
+<div class="class_s1R">
+It is strongly recommend that Python, NumPy, SciPy, and Matplotlib are
+installed through the Anaconda distribution. It comes with all of those
+packages.
+</div>
+<div class="class_s1R">
+We need to ensure that the different types of software are installed
+properly.
+</div>
+<div class="class_s1R">
+Let us go to our command line program and type in the following command
+−
+</div>
+<div class="class_s2U">
+$ python
+</div>
+<div class="class_s2U">
+Python 3.6.3 |Anaconda custom (32-bit)| (default, Oct 13 2017, 14:21:34)
+</div>
+<div class="class_s2U">
+[GCC 7.2.0] on linux
+</div>
+<div class="class_s1R">
+Next, we can import the required libraries and print their versions −
+</div>
+<div class="class_s2U">
+import numpy
+</div>
+<div class="class_s2U">
+print numpy.__version__
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s2U">
+1.14.2
+</div>
+<div class="class_s34">
+Installation of Theano, TensorFlow and Keras
+</div>
+<div class="class_s1R">
+Before we begin with the installation of the packages − Theano,
+TensorFlow and Keras, we need to confirm if the <span
+class="class_sV8">pip</span>  is installed. The package management
+system in Anaconda is called the pip.
+</div>
+<div class="class_s1R">
+To confirm the installation of pip, type the following in the command
+line −
+</div>
+<div class="class_s2U">
+$ pip
+</div>
+<div class="class_s1R">
+Once the installation of pip is confirmed, we can install TensorFlow and
+Keras by executing the following command −
+</div>
+<div class="class_s3G">
+<div class="class_s3A">
+$pip install theano
+</div>
+<div class="class_s3C">
+$pip install tensorflow
+</div>
+<div class="class_s3E">
+$pip install keras
+</div>
+</div>
+<div class="class_s1R">
+Confirm the installation of Theano by executing the following line of
+code −
+</div>
+<div class="class_s3M">
+$python <span class="class_sV5">–</span> c <span
+class="class_sV5">“</span> <span class="class_sV6">import</span>
+theano<span class="class_sV5">:</span> <span
+class="class_sV6">print</span> <span class="class_sV5">(</span>
+theano<span class="class_sV5">.</span> __version__<span
+class="class_sV5">)”</span>
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s2U">
+1.0.1
+</div>
+<div class="class_s1R">
+Confirm the installation of Tensorflow by executing the following line
+of code −
+</div>
+<div class="class_s2U">
+$python –c “import tensorflow: print tensorflow.__version__”
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s2U">
+1.7.0
+</div>
+<div class="class_s1R">
+Confirm the installation of Keras by executing the following line of
+code −
+</div>
+<div class="class_s2U">
+$python –c “import keras: print keras.__version__”
+</div>
+<div class="class_s2U">
+Using TensorFlow backend
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s40">
+2.1.5
+</div>
+<p><span id="text00006.html"></span></p>
+<div id="text00006.html_aVP" class="class_s2A">
+Python Deep Basic Machine Learning
+</div>
+<div class="class_s1R">
+Artificial Intelligence (AI) is any code, algorithm or technique that
+enables a computer to mimic human cognitive behaviour or intelligence.
+Machine Learning (ML) is a subset of AI that uses statistical methods to
+enable machines to learn and improve with experience. Deep Learning is a
+subset of Machine Learning, which makes the computation of multi-layer
+neural networks feasible. Machine Learning is seen as shallow learning
+while Deep Learning is seen as hierarchical learning with abstraction.
+</div>
+<div class="class_s1R">
+Machine learning deals with a wide range of concepts. The concepts are
+listed below −
+</div>
+<ul>
+<li>supervised</li>
+<li>unsupervised</li>
+<li>reinforcement learning</li>
+<li>linear regression</li>
+<li>cost functions</li>
+<li>overfitting</li>
+<li>under-fitting</li>
+<li>hyper-parameter, etc.</li>
+</ul>
+<div class="class_s1R">
+In supervised learning, we learn to predict values from labelled data.
+One ML technique that helps here is classification, where target values
+are discrete values; for example,cats and dogs. Another technique in
+machine learning that could come of help is regression. Regression works
+onthe target values. The target values are continuous values; for
+example, the stock market data can be analysed using Regression.
+</div>
+<div class="class_s1R">
+In unsupervised learning, we make inferences from the input data that is
+not labelled or structured. If we have a million medical records and we
+have to make sense of it, find the underlying structure, outliers or
+detect anomalies, we use clustering technique to divide data into broad
+clusters.
+</div>
+<div class="class_s1R">
+Data sets are divided into training sets, testing sets, validation sets
+and so on.
+</div>
+<div class="class_s1R">
+A breakthrough in 2012 brought the concept of Deep Learning into
+prominence. An algorithm classified 1 million images into 1000
+categories successfully using 2 GPUs and latest technologies like Big
+Data.
+</div>
+<div class="class_s34">
+Relating Deep Learning and Traditional Machine Learning
+</div>
+<div class="class_s1R">
+One of the major challenges encountered in traditional machine learning
+models is a process called feature extraction. The programmer needs to
+be specific and tell the computer the features to be looked out for.
+These features will help in making decisions.
+</div>
+<div class="class_s1R">
+Entering raw data into the algorithm rarely works, so feature extraction
+is a critical part of the traditional machine learning workflow.
+</div>
+<div class="class_s1R">
+This places a huge responsibility on the programmer, and the algorithm's
+efficiency relies heavily on how inventive the programmer is. For
+complex problems such as object recognition or handwriting recognition,
+this is a huge issue.
+</div>
+<div class="class_s4V">
+Deep learning, with the ability to learn multiple layers of
+representation, is one of the few methods that has help us with
+automatic feature extraction. The lower layers can be assumed to be
+performing automatic feature extraction, requiring little or no guidance
+from the programmer.
+</div>
+<p><span id="text00007.html"></span></p>
+<div id="text00007.html_aVD" class="class_s2A">
+Artificial Neural Networks
+</div>
+<div class="class_s1R">
+The Artificial Neural Network, or just neural network for short, is not
+a new idea. It has been around for about 80 years.
+</div>
+<div class="class_s1R">
+It was not until 2011, when Deep Neural Networks became popular with the
+use of new techniques, huge dataset availability, and powerful
+computers.
+</div>
+<div class="class_s1R">
+A neural network mimics a neuron, which has dendrites, a nucleus, axon,
+and terminal axon.
+</div>
+<div class="class_s58-0">
+<img src="Image00002.jpg" class="class_s58-1" alt="Terminal Axon" />
+</div>
+<div class="class_s1R">
+For a network, we need two neurons. These neurons transfer information
+via synapse between the dendrites of one and the terminal axon of
+another.
+</div>
+<div class="class_s5D-0">
+<img src="Image00003.jpg" class="class_s5D-1"
+alt="Neurons Transfer Information" />
+</div>
+<div class="class_s1R">
+A probable model of an artificial neuron looks like this −
+</div>
+<div class="class_s5J-0">
+<img src="Image00004.jpg" class="class_s5J-1" alt="Probable Model" />
+</div>
+<div class="class_s1R">
+A neural network will look like as shown below −
+</div>
+<div class="class_s5J-0">
+<img src="Image00005.jpg" class="class_s5J-1" alt="Neural Network" />
+</div>
+<div class="class_s1R">
+The circles are neurons or nodes, with their functions on the data and
+the lines/edges connecting them are the weights/information being passed
+along.
+</div>
+<div class="class_s1R">
+Each column is a layer. The first layer of your data is the input layer.
+Then, all the layers between the input layer and the output layer are
+the hidden layers.
+</div>
+<div class="class_s1R">
+If you have one or a few hidden layers, then you have a shallow neural
+network. If you have many hidden layers, then you have a deep neural
+network.
+</div>
+<div class="class_s1R">
+In this model, you have input data, you weight it, and pass it through
+the function in the neuron that is called threshold function or
+activation function.
+</div>
+<div class="class_s1R">
+Basically, it is the sum of all of the values after comparing it with a
+certain value. If you fire a signal, then the result is (1) out, or
+nothing is fired out, then (0). That is then weighted and passed along
+to the next neuron, and the same sort of function is run.
+</div>
+<div class="class_s1R">
+We can have a sigmoid (s-shape) function as the activation function.
+</div>
+<div class="class_s1R">
+As for the weights, they are just random to start, and they are unique
+per input into the node/neuron.
+</div>
+<div class="class_s1R">
+In a typical "feed forward", the most basic type of neural network, you
+have your information pass straight through the network you created, and
+you compare the output to what you hoped the output would have been
+using your sample data.
+</div>
+<div class="class_s1R">
+From here, you need to adjust the weights to help you get your output to
+match your desired output.
+</div>
+<div class="class_s1R">
+The act of sending data straight through a neural network is called
+a <span class="class_sV8">feed forward neural network.</span>
+</div>
+<div class="class_s1R">
+Our data goes from input, to the layers, in order, then to the output.
+</div>
+<div class="class_s1R">
+When we go backwards and begin adjusting weights to minimize loss/cost,
+this is called <span class="class_sV8">back propagation.</span>
+</div>
+<div class="class_s1R">
+This is an <span class="class_sV8">optimization problem.</span>  With
+the neural network, in real practice, we have to deal with hundreds of
+thousands of variables, or millions, or more.
+</div>
+<div class="class_s1R">
+The first solution was to use stochastic gradient descent as
+optimization method. Now, there are options like AdaGrad, Adam Optimizer
+and so on. Either way, this is a massive computational operation. That
+is why Neural Networks were mostly left on the shelf for over half a
+century. It was only very recently that we even had the power and
+architecture in our machines to even consider doing these operations,
+and the properly sized datasets to match.
+</div>
+<div class="class_s4V">
+For simple classification tasks, the neural network is relatively close
+in performance to other simple algorithms like K Nearest Neighbors. The
+real utility of neural networks is realized when we have much larger
+data, and much more complex questions, both of which outperform other
+machine learning models.
+</div>
+<p><span id="text00008.html"></span></p>
+<div id="text00008.html_aVS" class="class_s2A">
+Deep Neural Networks
+</div>
+<div class="class_s1R">
+A deep neural network (DNN) is an ANN with multiple hidden layers
+between the input and output layers. Similar to shallow ANNs, DNNs can
+model complex non-linear relationships.
+</div>
+<div class="class_s1R">
+The main purpose of a neural network is to receive a set of inputs,
+perform progressively complex calculations on them, and give output to
+solve real world problems like classification. We restrict ourselves to
+feed forward neural networks.
+</div>
+<div class="class_s1R">
+We have an input, an output, and a flow of sequential data in a deep
+network.
+</div>
+<div class="class_s6J-0">
+<img src="Image00006.jpg" class="class_s6J-1" alt="Deep Network" />
+</div>
+<div class="class_s1R">
+Neural networks are widely used in supervised learning and reinforcement
+learning problems. These networks are based on a set of layers connected
+to each other.
+</div>
+<div class="class_s1R">
+In deep learning, the number of hidden layers, mostly non-linear, can be
+large; say about 1000 layers.
+</div>
+<div class="class_s1R">
+DL models produce much better results than normal ML networks.
+</div>
+<div class="class_s1R">
+We mostly use the gradient descent method for optimizing the network and
+minimising the loss function.
+</div>
+<div class="class_s1R">
+We can use the <span class="class_sV8">Imagenet</span> , a repository of
+millions of digital images to classify a dataset into categories like
+cats and dogs. DL nets are increasingly used for dynamic images apart
+from static ones and for time series and text analysis.
+</div>
+<div class="class_s1R">
+Training the data sets forms an important part of Deep Learning models.
+In addition, Backpropagation is the main algorithm in training DL
+models.
+</div>
+<div class="class_s1R">
+DL deals with training large neural networks with complex input output
+transformations.
+</div>
+<div class="class_s1R">
+One example of DL is the mapping of a photo to the name of the person(s)
+in photo as they do on social networks and describing a picture with a
+phrase is another recent application of DL.
+</div>
+<div class="class_s6Y-0">
+<img src="Image00007.jpg" class="class_s6Y-1" alt="DL Mapping" />
+</div>
+<div class="class_s1R">
+Neural networks are functions that have inputs like x1,x2,x3…that are
+transformed to outputs like z1,z2,z3 and so on in two (shallow networks)
+or several intermediate operations also called layers (deep networks).
+</div>
+<div class="class_s1R">
+The weights and biases change from layer to layer. ‘w’ and ‘v’ are the
+weights or synapses of layers of the neural networks.
+</div>
+<div class="class_s1R">
+The best use case of deep learning is the supervised learning
+problem.Here,we have large set of data inputs with a desired set of
+outputs.
+</div>
+<div class="class_s75-1">
+<img src="Image00008.jpg" class="class_s75-0"
+alt="Backpropagation Algorithm" />
+</div>
+<div class="class_s1R">
+Here we apply back propagation algorithm to get correct output
+prediction.
+</div>
+<div class="class_s1R">
+The most basic data set of deep learning is the MNIST, a dataset of
+handwritten digits.
+</div>
+<div class="class_s1R">
+We can train deep a Convolutional Neural Network with Keras to classify
+images of handwritten digits from this dataset.
+</div>
+<div class="class_s1R">
+The firing or activation of a neural net classifier produces a score.
+For example,to classify patients as sick and healthy,we consider
+parameters such as height, weight and body temperature, blood pressure
+etc.
+</div>
+<div class="class_s1R">
+A high score means patient is sick and a low score means he is healthy.
+</div>
+<div class="class_s1R">
+Each node in output and hidden layers has its own classifiers. The input
+layer takes inputs and passes on its scores to the next hidden layer for
+further activation and this goes on till the output is reached.
+</div>
+<div class="class_s1R">
+This progress from input to output from left to right in the forward
+direction is called <span class="class_sV8">forward propagation.</span>
+</div>
+<div class="class_s1R">
+Credit assignment path (CAP) in a neural network is the series of
+transformations starting from the input to the output. CAPs elaborate
+probable causal connections between the input and the output.
+</div>
+<div class="class_s1R">
+CAP depth for a given feed forward neural network or the CAP depth is
+the number of hidden layers plus one as the output layer is included.
+For recurrent neural networks, where a signal may propagate through a
+layer several times, the CAP depth can be potentially limitless.
+</div>
+<div class="class_s34">
+Deep Nets and Shallow Nets
+</div>
+<div class="class_s1R">
+There is no clear threshold of depth that divides shallow learning from
+deep learning; but it is mostly agreed that for deep learning which has
+multiple non-linear layers, CAP must be greater than two.
+</div>
+<div class="class_s1R">
+Basic node in a neural net is a perception mimicking a neuron in a
+biological neural network. Then we have multi-layered Perception or MLP.
+Each set of inputs is modified by a set of weights and biases; each edge
+has a unique weight and each node has a unique bias.
+</div>
+<div class="class_s1R">
+The prediction <span class="class_sV8">accuracy</span>  of a neural net
+depends on its <span class="class_sV8">weights and biases.</span>
+</div>
+<div class="class_s1R">
+The process of improving the accuracy of neural network is called <span
+class="class_sV8">training.</span>  The output from a forward prop net
+is compared to that value which is known to be correct.
+</div>
+<div class="class_s1R">
+The <span class="class_sV8">cost function or the loss function</span>
+ is the difference between the generated output and the actual output.
+</div>
+<div class="class_s1R">
+The point of training is to make the cost of training as small as
+possible across millions of training examples.To do this, the network
+tweaks the weights and biases until the prediction matches the correct
+output.
+</div>
+<div class="class_s1R">
+Once trained well, a neural net has the potential to make an accurate
+prediction every time.
+</div>
+<div class="class_s1R">
+When the pattern gets complex and you want your computer to recognise
+them, you have to go for neural networks.In such complex pattern
+scenarios, neural network outperformsall other competing algorithms.
+</div>
+<div class="class_s1R">
+There are now GPUs that can train them faster than ever before. Deep
+neural networks are already revolutionizing the field of AI
+</div>
+<div class="class_s1R">
+Computers have proved to be good at performing repetitive calculations
+and following detailed instructions but have been not so good at
+recognising complex patterns.
+</div>
+<div class="class_s1R">
+If there is the problem of recognition of simple patterns, a support
+vector machine (svm) or a logistic regression classifier can do the job
+well, but as the complexity of patternincreases, there is no way but to
+go for deep neural networks.
+</div>
+<div class="class_s1R">
+Therefore, for complex patterns like a human face, shallow neural
+networks fail and have no alternative but to go for deep neural networks
+with more layers. The deep nets are able to do their job by breaking
+down the complex patterns into simpler ones. For example, human face;
+adeep net would use edges to detect parts like lips, nose, eyes, ears
+and so on and then re-combine these together to form a human face
+</div>
+<div class="class_s1R">
+The accuracy of correct prediction has become so accurate that recently
+at a Google Pattern Recognition Challenge, a deep net beat a human.
+</div>
+<div class="class_s1R">
+This idea of a web of layered perceptrons has been around for some time;
+in this area, deep nets mimic the human brain. But one downside to this
+is that they take long time to train, a hardware constraint
+</div>
+<div class="class_s1R">
+However recent high performance GPUs have been able to train such deep
+nets under a week; while fast cpus could have taken weeks or perhaps
+months to do the same.
+</div>
+<div class="class_s34">
+Choosing a Deep Net
+</div>
+<div class="class_s1R">
+How to choose a deep net? We have to decide if we are building a
+classifier or if we are trying to find patterns in the data and if we
+are going to use unsupervised learning. To extract patterns from a set
+of unlabelled data, we use a Restricted Boltzman machine or an Auto
+encoder.
+</div>
+<div class="class_s1R">
+Consider the following points while choosing a deep net −
+</div>
+<ul>
+<li><div class="class_s1W">
+For text processing, sentiment analysis, parsing and name entity
+recognition, we use a recurrent net or recursive neural tensor network
+or RNTN;
+</div></li>
+<li><div class="class_s1W">
+For any language model that operates at character level, we use the
+recurrent net.
+</div></li>
+<li><div class="class_s1W">
+For image recognition, we use deep belief network DBN or convolutional
+network.
+</div></li>
+<li><div class="class_s1W">
+For object recognition, we use a RNTN or a convolutional network.
+</div></li>
+<li><div class="class_s1W">
+For speech recognition, we use recurrent net.
+</div></li>
+</ul>
+<div class="class_s1R">
+In general, deep belief networks and multilayer perceptrons with
+rectified linear units or RELU are both good choices for classification.
+</div>
+<div class="class_s1R">
+For time series analysis, it is always recommended to use recurrent net.
+</div>
+<div class="class_s1R">
+Neural nets have been around for more than 50 years; but only now they
+have risen into prominence. The reason is that they are hard to train;
+when we try to train them with a method called back propagation, we run
+into a problem called vanishing or exploding gradients.When that
+happens, training takes a longer time and accuracy takes a back-seat.
+When training a data set, we are constantly calculating the cost
+function, which is the difference between predicted output and the
+actual output from a set of labelled training data.The cost function is
+then minimized by adjusting the weights and biases values until the
+lowest value is obtained. The training process uses a gradient, which is
+the rate at which the cost will change with respect to change in weight
+or bias values.
+</div>
+<div class="class_s34">
+Restricted Boltzman Networks or Autoencoders - RBNs
+</div>
+<div class="class_s1R">
+In 2006, a breakthrough was achieved in tackling the issue of vanishing
+gradients. Geoff Hinton devised a novel strategy that led to the
+development of <span class="class_sV8">Restricted Boltzman Machine -
+RBM</span> , a shallow two layer net.
+</div>
+<div class="class_s1R">
+The first layer is the <span class="class_sV8">visible</span>  layer and
+the second layer is the <span class="class_sV8">hidden</span>  layer.
+Each node in the visible layer is connected to every node in the hidden
+layer. The network is known as restricted as no two layers within the
+same layer are allowed to share a connection.
+</div>
+<div class="class_s1R">
+Autoencoders are networks that encode input data as vectors. They create
+a hidden, or compressed, representation of the raw data. The vectors are
+useful in dimensionality reduction; the vector compresses the raw data
+into smaller number of essential dimensions. Autoencoders are paired
+with decoders, which allows the reconstruction of input data based on
+its hidden representation.
+</div>
+<div class="class_s1R">
+RBM is the mathematical equivalent of a two-way translator. A forward
+pass takes inputs and translates them into a set of numbers that encodes
+the inputs. A backward pass meanwhile takes this set of numbers and
+translates them back into reconstructed inputs. A well-trained net
+performs back prop with a high degree of accuracy.
+</div>
+<div class="class_s1R">
+In either steps, the weights and the biases have a critical role; they
+help the RBM in decoding the interrelationships between the inputs and
+in deciding which inputs are essential in detecting patterns. Through
+forward and backward passes, the RBM is trained to re-construct the
+input with different weights and biases until the input and
+there-construction are as close as possible. An interesting aspect of
+RBM is that data need not be labelled. This turns out to be very
+important for real world data sets like photos, videos, voices and
+sensor data, all of which tend to be unlabelled. Instead of manually
+labelling data by humans, RBM automatically sorts through data; by
+properly adjusting the weights and biases, an RBM is able to extract
+important features and reconstruct the input. RBM is a part of family of
+feature extractor neural nets, which are designed to recognize inherent
+patterns in data. These are also called auto-encoders because they have
+to encode their own structure.
+</div>
+<div class="class_s8T-0">
+<img src="Image00009.jpg" class="class_s8T-1" alt="RBM Structure" />
+</div>
+<div class="class_s34">
+Deep Belief Networks - DBNs
+</div>
+<div class="class_s1R">
+Deep belief networks (DBNs) are formed by combining RBMs and introducing
+a clever training method. We have a new model that finally solves the
+problem of vanishing gradient. Geoff Hinton invented the RBMs and also
+Deep Belief Nets as alternative to back propagation.
+</div>
+<div class="class_s1R">
+A DBN is similar in structure to a MLP (Multi-layer perceptron), but
+very different when it comes to training. it is the training that
+enables DBNs to outperform their shallow counterparts
+</div>
+<div class="class_s1R">
+A DBN can be visualized as a stack of RBMs where the hidden layer of one
+RBM is the visible layer of the RBM above it. The first RBM is trained
+to reconstruct its input as accurately as possible.
+</div>
+<div class="class_s1R">
+The hidden layer of the first RBM is taken as the visible layer of the
+second RBM and the second RBM is trained using the outputs from the
+first RBM. This process is iterated till every layer in the network is
+trained.
+</div>
+<div class="class_s1R">
+In a DBN, each RBM learns the entire input. A DBN works globally by
+fine-tuning the entire input in succession as the model slowly improves
+like a camera lens slowly focussing a picture. A stack of RBMs
+outperforms a single RBM as a multi-layer perceptron MLP outperforms a
+single perceptron.
+</div>
+<div class="class_s1R">
+At this stage, the RBMs have detected inherent patterns in the data but
+without any names or label. To finish training of the DBN, we have to
+introduce labels to the patterns and fine tune the net with supervised
+learning.
+</div>
+<div class="class_s1R">
+We need a very small set of labelled samples so that the features and
+patterns can be associated with a name. This small-labelled set of data
+is used for training. This set of labelled data can be very small when
+compared to the original data set.
+</div>
+<div class="class_s1R">
+The weights and biases are altered slightly, resulting in a small change
+in the net's perception of the patterns and often a small increase in
+the total accuracy.
+</div>
+<div class="class_s1R">
+The training can also be completed in a reasonable amount of time by
+using GPUs giving very accurate results as compared to shallow nets and
+we see a solution to vanishing gradient problem too.
+</div>
+<div class="class_s34">
+Generative Adversarial Networks - GANs
+</div>
+<div class="class_s1R">
+Generative adversarial networks are deep neural nets comprising two
+nets, pitted one against the other, thus the “adversarial” name.
+</div>
+<div class="class_s1R">
+GANs were introduced in a paper published by researchers at the
+University of Montreal in 2014. Facebook’s AI expert Yann LeCun,
+referring to GANs, called adversarial training “the most interesting
+idea in the last 10 years in ML.”
+</div>
+<div class="class_s1R">
+GANs’ potential is huge, as the network-scan learn to mimic any
+distribution of data. GANs can be taught to create parallel worlds
+strikingly similar to our own in any domain: images, music, speech,
+prose. They are robot artists in a way, and their output is quite
+impressive.
+</div>
+<div class="class_s1R">
+In a GAN, one neural network, known as the generator, generates new data
+instances, while the other, the discriminator, evaluates them for
+authenticity.
+</div>
+<div class="class_s1R">
+Let us say we are trying to generate hand-written numerals like those
+found in the MNIST dataset, which is taken from the real world. The work
+of the discriminator, when shown an instance from the true MNIST
+dataset, is to recognize them as authentic.
+</div>
+<div class="class_s1R">
+Now consider the following steps of the GAN −
+</div>
+<ul>
+<li><div class="class_s1W">
+The generator network takes input in the form of random numbers and
+returns an image.
+</div></li>
+<li><div class="class_s1W">
+This generated image is given as input to the discriminator network
+along with a stream of images taken from the actual dataset.
+</div></li>
+<li><div class="class_s1W">
+The discriminator takes in both real and fake images and returns
+probabilities, a number between 0 and 1, with 1 representing a
+prediction of authenticity and 0 representing fake.
+</div></li>
+<li><div class="class_s1W">
+So you have a double feedback loop −
+</div></li>
+</ul>
+<ul>
+<li><div class="class_s1W">
+The discriminator is in a feedback loop with the ground truth of the
+images, which we know.
+</div></li>
+<li><div class="class_s1W">
+The generator is in a feedback loop with the discriminator.
+</div></li>
+</ul>
+<div class="class_s34">
+Recurrent Neural Networks - RNNs
+</div>
+<div class="class_s1R">
+<span class="class_sV8">RNN</span> Sare neural networks in which data
+can flow in any direction. These networks are used for applications such
+as language modelling or Natural Language Processing (NLP).
+</div>
+<div class="class_s1R">
+The basic concept underlying RNNs is to utilize sequential information.
+In a normal neural network it is assumed that all inputs and outputs are
+independent of each other. If we want to predict the next word in a
+sentence we have to know which words came before it.
+</div>
+<div class="class_s1R">
+RNNs are called recurrent as they repeat the same task for every element
+of a sequence, with the output being based on the previous computations.
+RNNs thus can be said to have a “memory” that captures information about
+what has been previously calculated. In theory, RNNs can use information
+in very long sequences, but in reality, they can look back only a few
+steps.
+</div>
+<div class="class_sA2-0">
+<img src="Image00010.jpg" class="class_sA2-1"
+alt="Recurrent Neural Networks" />
+</div>
+<div class="class_s1R">
+Long short-term memory networks (LSTMs) are most commonly used RNNs.
+</div>
+<div class="class_s1R">
+Together with convolutional Neural Networks, RNNs have been used as part
+of a model to generate descriptions for unlabelled images. It is quite
+amazing how well this seems to work.
+</div>
+<div class="class_s34">
+Convolutional Deep Neural Networks - CNNs
+</div>
+<div class="class_s1R">
+If we increase the number of layers in a neural network to make it
+deeper, it increases the complexity of the network and allows us to
+model functions that are more complicated. However, the number of
+weights and biases will exponentially increase. As a matter of fact,
+learning such difficult problems can become impossible for normal neural
+networks. This leads to a solution, the convolutional neural networks.
+</div>
+<div class="class_s1R">
+CNNs are extensively used in computer vision; have been applied also in
+acoustic modelling for automatic speech recognition.
+</div>
+<div class="class_s1R">
+The idea behind convolutional neural networks is the idea of a “moving
+filter” which passes through the image. This moving filter, or
+convolution, applies to a certain neighbourhood of nodes which for
+example may be pixels, where the filter applied is 0.5 x the node value
+−
+</div>
+<div class="class_s1R">
+Noted researcher Yann LeCun pioneered convolutional neural networks.
+Facebook as facial recognition software uses these nets. CNN have been
+the go to solution for machine vision projects. There are many layers to
+a convolutional network. In Imagenet challenge, a machine was able to
+beat a human at object recognition in 2015.
+</div>
+<div class="class_s1R">
+In a nutshell, Convolutional Neural Networks (CNNs) are multi-layer
+neural networks. The layers are sometimes up to 17 or more and assume
+the input data to be images.
+</div>
+<div class="class_sAE-0">
+<img src="Image00011.jpg" class="class_sAE-1"
+alt="Convolutional Neural Networks" />
+</div>
+<div class="class_s4V">
+CNNs drastically reduce the number of parameters that need to be tuned.
+So, CNNs efficiently handle the high dimensionality of raw images.
+</div>
+<p><span id="text00009.html"></span></p>
+<div id="text00009.html_aVR" class="class_s2A">
+Fundamentals
+</div>
+<div class="class_s1R">
+In this chapter, we will look into the fundamentals of Python Deep
+Learning.
+</div>
+<div class="class_s34">
+Deep learning models/algorithms
+</div>
+<div class="class_s1R">
+Let us now learn about the different deep learning models/ algorithms.
+</div>
+<div class="class_s1R">
+Some of the popular models within deep learning are as follows −
+</div>
+<ul>
+<li>Convolutional neural networks</li>
+<li>Recurrent neural networks</li>
+<li>Deep belief networks</li>
+<li>Generative adversarial networks</li>
+<li>Auto-encoders and so on</li>
+</ul>
+<div class="class_s1R">
+The inputs and outputs are represented as vectors or tensors. For
+example, a neural network may have the inputs where individual pixel RGB
+values in an image are represented as vectors.
+</div>
+<div class="class_s1R">
+The layers of neurons that lie between the input layer and the output
+layer are called hidden layers. This is where most of the work happens
+when the neural net tries to solve problems. Taking a closer look at the
+hidden layers can reveal a lot about the features the network has
+learned to extract from the data.
+</div>
+<div class="class_s1R">
+Different architectures of neural networks are formed by choosing which
+neurons to connect to the other neurons in the next layer.
+</div>
+<div class="class_s31">
+Pseudocode for calculating output
+</div>
+<div class="class_s1R">
+Following is the pseudocode for calculating output of <span
+class="class_sV8">Forward-propagating Neural Network</span>  −
+</div>
+<ul>
+<li># node[] := array of topologically sorted nodes</li>
+<li># An edge from a to b means a is to the left of b</li>
+<li># If the Neural Network has R inputs and S outputs,</li>
+<li># then first R nodes are input nodes and last S nodes are output
+nodes.</li>
+<li># incoming[x] := nodes connected to node x</li>
+<li># weight[x] := weights of incoming edges to x</li>
+</ul>
+<div class="class_s1R">
+For each neuron x, from left to right −
+</div>
+<ul>
+<li>if x &lt;= R: do nothing # its an input node</li>
+<li>inputs[x] = [output[i] for i in incoming[x]]</li>
+<li>weighted_sum = dot_product(weights[x], inputs[x])</li>
+<li>output[x] = Activation_function(weighted_sum)</li>
+</ul>
+<div id="text00009.html_aUZ" class="class_s2A">
+Training a Neural Network
+</div>
+<div class="class_s1R">
+We will now learn how to train a neural network. We will also learn back
+propagation algorithm and backward pass in Python Deep Learning.
+</div>
+<div class="class_s1R">
+We have to find the optimal values of the weights of a neural network to
+get the desired output. To train a neural network, we use the iterative
+gradient descent method. We start initially with random initialization
+of the weights. After random initialization, we make predictions on some
+subset of the data with forward-propagation process, compute the
+corresponding cost function C, and update each weight w by an amount
+proportional to dC/dw, i.e., the derivative of the cost functions w.r.t.
+the weight. The proportionality constant is known as the learning rate.
+</div>
+<div class="class_s1R">
+The gradients can be calculated efficiently using the back-propagation
+algorithm. The key observation of backward propagation or backward prop
+is that because of the chain rule of differentiation, the gradient at
+each neuron in the neural network can be calculated using the gradient
+at the neurons, it has outgoing edges to. Hence, we calculate the
+gradients backwards, i.e., first calculate the gradients of the output
+layer, then the top-most hidden layer, followed by the preceding hidden
+layer, and so on, ending at the input layer.
+</div>
+<div class="class_s1R">
+The back-propagation algorithm is implemented mostly using the idea of a
+computational graph, where each neuron is expanded to many nodes in the
+computational graph and performs a simple mathematical operation like
+addition, multiplication. The computational graph does not have any
+weights on the edges; all weights are assigned to the nodes, so the
+weights become their own nodes. The backward propagation algorithm is
+then run on the computational graph. Once the calculation is complete,
+only the gradients of the weight nodes are required for update. The rest
+of the gradients can be discarded.
+</div>
+<div class="class_s34">
+Gradient Descent Optimization Technique
+</div>
+<div class="class_s1R">
+One commonly used optimization function that adjusts weights according
+to the error they caused is called the “gradient descent.”
+</div>
+<div class="class_s1R">
+Gradient is another name for slope, and slope, on an x-y graph,
+represents how two variables are related to each other: the rise over
+the run, the change in distance over the change in time, etc. In this
+case, the slope is the ratio between the network’s error and a single
+weight; i.e., how does the error change as the weight is varied.
+</div>
+<div class="class_s1R">
+To put it more precisely, we want to find which weight produces the
+least error. We want to find the weight that correctly represents the
+signals contained in the input data, and translates them to a correct
+classification.
+</div>
+<div class="class_s1R">
+As a neural network learns, it slowly adjusts many weights so that they
+can map signal to meaning correctly. The ratio between network Error and
+each of those weights is a derivative, dE/dw that calculates the extent
+to which a slight change in a weight causes a slight change in the
+error.
+</div>
+<div class="class_s1R">
+Each weight is just one factor in a deep network that involves many
+transforms; the signal of the weight passes through activations and sums
+over several layers, so we use the chain rule of calculus to work back
+through the network activations and outputs.This leads us to the weight
+in question, and its relationship to overall error.
+</div>
+<div class="class_s1R">
+Given two variables, error and weight, are mediated by a third
+variable, <span class="class_sV8">activation</span> , through which the
+weight is passed. We can calculate how a change in weight affects a
+change in error by first calculating how a change in activation affects
+a change in Error, and how a change in weight affects a change in
+activation.
+</div>
+<div class="class_s1R">
+The basic idea in deep learning is nothing more than that: adjusting a
+model’s weights in response to the error it produces, until you cannot
+reduce the error any more.
+</div>
+<div class="class_s1R">
+The deep net trains slowly if the gradient value is small and fast if
+the value is high. Any inaccuracies in training leads to inaccurate
+outputs. The process of training the nets from the output back to the
+input is called back propagation or back prop. We know that forward
+propagation starts with the input and works forward. Back prop does the
+reverse/opposite calculating the gradient from right to left.
+</div>
+<div class="class_s1R">
+Each time we calculate a gradient, we use all the previous gradients up
+to that point.
+</div>
+<div class="class_s1R">
+Let us start at a node in the output layer. The edge uses the gradient
+at that node. As we go back into the hidden layers, it gets more
+complex. The product of two numbers between 0 and 1 gives youa smaller
+number. The gradient value keeps getting smaller and as a result back
+prop takes a lot of time to train and accuracy suffers.
+</div>
+<div class="class_s34">
+Challenges in Deep Learning Algorithms
+</div>
+<div class="class_s1R">
+There are certain challenges for both shallow neural networks and deep
+neural networks, like overfitting and computation time. DNNs are
+affected by overfitting because the use of added layers of abstraction
+which allow them to model rare dependencies in the training data.
+</div>
+<div class="class_s1R">
+<span class="class_sV8">Regularization</span>  methods such as drop out,
+early stopping, data augmentation, transfer learning are applied during
+training to combat overfitting. Drop out regularization randomly omits
+units from the hidden layers during training which helps in avoiding
+rare dependencies. DNNs take into consideration several training
+parameters such as the size, i.e., the number of layers and the number
+of units per layer, the learning rate and initial weights. Finding
+optimal parameters is not always practical due to the high cost in time
+and computational resources. Several hacks such as batching can speed up
+computation. The large processing power of GPUs has significantly helped
+the training process, as the matrix and vector computations required are
+well-executed on the GPUs.
+</div>
+<div class="class_s34">
+Dropout
+</div>
+<div class="class_s1R">
+Dropout is a popular regularization technique for neural networks. Deep
+neural networks are particularly prone to overfitting.
+</div>
+<div class="class_s1R">
+Let us now see what dropout is and how it works.
+</div>
+<div class="class_s1R">
+In the words of Geoffrey Hinton, one of the pioneers of Deep Learning,
+‘If you have a deep neural net and it's not overfitting, you should
+probably be using a bigger one and using dropout’.
+</div>
+<div class="class_s1R">
+Dropout is a technique where during each iteration of gradient descent,
+we drop a set of randomly selected nodes. This means that we ignore some
+nodes randomly as if they do not exist.
+</div>
+<div class="class_s1R">
+Each neuron is kept with a probability of q and dropped randomly with
+probability 1-q. The value q may be different for each layer in the
+neural network. A value of 0.5 for the hidden layers, and 0 for input
+layer works well on a wide range of tasks.
+</div>
+<div class="class_s1R">
+During evaluation and prediction, no dropout is used. The output of each
+neuron is multiplied by q so that the input to the next layer has the
+same expected value.
+</div>
+<div class="class_s1R">
+The idea behind Dropout is as follows − In a neural network without
+dropout regularization, neurons develop co-dependency amongst each other
+that leads to overfitting.
+</div>
+<div class="class_s31">
+Implementation trick
+</div>
+<div class="class_s1R">
+Dropout is implemented in libraries such as TensorFlow and Pytorch by
+keeping the output of the randomly selected neurons as 0. That is,
+though the neuron exists, its output is overwritten as 0.
+</div>
+<div class="class_s34">
+Early Stopping
+</div>
+<div class="class_s1R">
+We train neural networks using an iterative algorithm called gradient
+descent.
+</div>
+<div class="class_s1R">
+The idea behind early stopping is intuitive; we stop training when the
+error starts to increase. Here, by error, we mean the error measured on
+validation data, which is the part of training data used for tuning
+hyper-parameters. In this case, the hyper-parameter is the stop
+criteria.
+</div>
+<div class="class_s34">
+Data Augmentation
+</div>
+<div class="class_s1R">
+The process where we increase the quantum of data we have or augment it
+by using existing data and applying some transformations on it. The
+exact transformations used depend on the task we intend to achieve.
+Moreover, the transformations that help the neural net depend on its
+architecture.
+</div>
+<div class="class_s1R">
+For instance, in many computer vision tasks such as object
+classification, an effective data augmentation technique is adding new
+data points that are cropped or translated versions of original data.
+</div>
+<div class="class_s1R">
+When a computer accepts an image as an input, it takes in an array of
+pixel values. Let us say that the whole image is shifted left by 15
+pixels. We apply many different shifts in different directions,
+resulting in an augmented dataset many times the size of the original
+dataset.
+</div>
+<div class="class_s34">
+Transfer Learning
+</div>
+<div class="class_s1R">
+The process of taking a pre-trained model and “fine-tuning” the model
+with our own dataset is called transfer learning. There are several ways
+to do this.A few ways are described below −
+</div>
+<ul>
+<li><div class="class_s1W">
+We train the pre-trained model on a large dataset. Then, we remove the
+last layer of the network and replace it with a new layer with random
+weights.
+</div></li>
+<li><div class="class_s1W">
+We then freeze the weights of all the other layers and train the network
+normally. Here freezing the layers is not changing the weights during
+gradient descent or optimization.
+</div></li>
+</ul>
+<div class="class_s4V">
+The concept behind this is that the pre-trained model will act as a
+feature extractor, and only the last layer will be trained on the
+current task.
+</div>
+<p><span id="text00010.html"></span></p>
+<div id="text00010.html_aVT" class="class_s2A">
+Computational Graphs
+</div>
+<div class="class_s1R">
+Backpropagation is implemented in deep learning frameworks like
+Tensorflow, Torch, Theano, etc., by using computational graphs. More
+significantly, understanding back propagation on computational graphs
+combines several different algorithms and its variations such as
+backprop through time and backprop with shared weights. Once everything
+is converted into a computational graph, they are still the same
+algorithm − just back propagation on computational graphs.
+</div>
+<div class="class_s31">
+What is Computational Graph
+</div>
+<div class="class_s1R">
+A computational graph is defined as a directed graph where the nodes
+correspond to mathematical operations. Computational graphs are a way of
+expressing and evaluating a mathematical expression.
+</div>
+<div class="class_s1R">
+For example, here is a simple mathematical equation −
+</div>
+<div class="class_sD9">
+[Math Processing Error]p=x+y
+</div>
+<div class="class_s1R">
+We can draw a computational graph of the above equation as follows.
+</div>
+<div class="class_sDE-0">
+<img src="Image00012.jpg" class="class_sDE-1"
+alt="Computational Graph Equation1" />
+</div>
+<div class="class_s1R">
+The above computational graph has an addition node (node with "+" sign)
+with two input variables x and y and one output q.
+</div>
+<div class="class_s1R">
+Let us take another example, slightly more complex. We have the
+following equation.
+</div>
+<div class="class_sDJ">
+<span class="class_sVG">[Math Processing Error]g=(x+y)</span> <span
+class="class_sVH">∗</span> <span class="class_sVG">z</span>
+</div>
+<div class="class_s1R">
+The above equation is represented by the following computational graph.
+</div>
+<div class="class_sDR-0">
+<img src="Image00013.jpg" class="class_sDR-1"
+alt="Computational Graph Equation2" />
+</div>
+<div class="class_s34">
+Computational Graphs and Backpropagation
+</div>
+<div class="class_s1R">
+Computational graphs and backpropagation, both are important core
+concepts in deep learning for training neural networks.
+</div>
+<div class="class_s31">
+Forward Pass
+</div>
+<div class="class_s1R">
+Forward pass is the procedure for evaluating the value of the
+mathematical expression represented by computational graphs. Doing
+forward pass means we are passing the value from variables in forward
+direction from the left (input) to the right where the output is.
+</div>
+<div class="class_s1R">
+Let us consider an example by giving some value to all of the inputs.
+Suppose, the following values are given to all of the inputs.
+</div>
+<div class="class_sD9">
+[Math Processing Error]x=1,y=3,z=−3
+</div>
+<div class="class_s1R">
+By giving these values to the inputs, we can perform forward pass and
+get the following values for the outputs on each node.
+</div>
+<div class="class_s1R">
+First, we use the value of x = 1 and y = 3, to get p = 4.
+</div>
+<div class="class_sE3-0">
+<img src="Image00014.jpg" class="class_sE3-1" alt="Forward Pass" />
+</div>
+<div class="class_s1R">
+Then we use p = 4 and z = -3 to get g = -12. We go from left to right,
+forwards.
+</div>
+<div class="class_sE8-1">
+<img src="Image00015.jpg" class="class_sE8-0"
+alt="Forward Pass Equation" />
+</div>
+<div class="class_s34">
+Objectives of Backward Pass
+</div>
+<div class="class_s1R">
+In the backward pass, our intention is to compute the gradients for each
+input with respect to the final output. These gradients are essential
+for training the neural network using gradient descent.
+</div>
+<div class="class_s1R">
+For example, we desire the following gradients.
+</div>
+<div class="class_s31">
+Desired gradients
+</div>
+<div class="class_sD9">
+[Math Processing Error]∂x∂f,∂y∂f,∂z∂f
+</div>
+<div class="class_s31">
+Backward pass (backpropagation)
+</div>
+<div class="class_s1R">
+We start the backward pass by finding the derivative of the final output
+with respect to the final output (itself!). Thus, it will result in the
+identity derivation and the value is equal to one.
+</div>
+<div class="class_sD9">
+[Math Processing Error]∂g∂g=1
+</div>
+<div class="class_s1R">
+Our computational graph now looks as shown below −
+</div>
+<div class="class_sEN-0">
+<img src="Image00016.jpg" class="class_sEN-1" alt="Backward Pass" />
+</div>
+<div class="class_s1R">
+Next, we will do the backward pass through the "*" operation. We will
+calculate the gradients at p and z. Since g = p*z, we know that −
+</div>
+<div class="class_sD9">
+[Math Processing Error]∂g∂z=p
+</div>
+<div class="class_sD9">
+[Math Processing Error]∂g∂p=z
+</div>
+<div class="class_s1R">
+We already know the values of z and p from the forward pass. Hence, we
+get −
+</div>
+<div class="class_sD9">
+[Math Processing Error]∂g∂z=p=4
+</div>
+<div class="class_sEW">
+and
+</div>
+<div class="class_sD9">
+[Math Processing Error]∂g∂p=z=−3
+</div>
+<div class="class_s1R">
+We want to calculate the gradients at x and y −
+</div>
+<div class="class_sD9">
+[Math Processing Error]∂g∂x,∂g∂y
+</div>
+<div class="class_s1R">
+However, we want to do this efficiently (although x and g are only two
+hops away in this graph, imagine them being really far from each other).
+To calculate these values efficiently, we will use the chain rule of
+differentiation. From chain rule, we have −
+</div>
+<div class="class_sDJ">
+<span class="class_sVG">[Math Processing Error]∂g∂x=∂g∂p</span> <span
+class="class_sVH">∗</span> <span class="class_sVG">∂p∂x</span>
+</div>
+<div class="class_sDJ">
+<span class="class_sVG">[Math Processing Error]∂g∂y=∂g∂p</span> <span
+class="class_sVH">∗</span> <span class="class_sVG">∂p∂y</span>
+</div>
+<div class="class_s1R">
+But we already know the dg/dp = -3, dp/dx and dp/dy are easy since p
+directly depends on x and y. We have −
+</div>
+<div class="class_sDJ">
+<span class="class_sVG">[Math Processing Error]p=x+y</span> <span
+class="class_sVH">⇒</span> <span class="class_sVG">∂x∂p=1,∂y∂p=1</span>
+</div>
+<div class="class_s1R">
+Hence, we get −
+</div>
+<div class="class_sDJ">
+<span class="class_sVG">[Math Processing Error]∂g∂f=∂g∂p</span> <span
+class="class_sVH">∗</span> <span class="class_sVG">∂p∂x=(−3).1=−3</span>
+</div>
+<div class="class_s1R">
+In addition, for the input y −
+</div>
+<div class="class_sDJ">
+<span class="class_sVG">[Math Processing Error]∂g∂y=∂g∂p</span> <span
+class="class_sVH">∗</span> <span class="class_sVG">∂p∂y=(−3).1=−3</span>
+</div>
+<div class="class_s1R">
+The main reason for doing this backwards is that when we had to
+calculate the gradient at x, we only used already computed values, and
+dq/dx (derivative of node output with respect to the same node's input).
+We used local information to compute a global value.
+</div>
+<div class="class_s31">
+Steps for training a neural network
+</div>
+<div class="class_s1R">
+Follow these steps to train a neural network −
+</div>
+<p><span id="text00011.html"></span></p>
+<div id="text00011.html_aVF" class="class_s2A">
+Applications
+</div>
+<div class="class_s1R">
+Deep learning has produced good results for a few applications such as
+computer vision, language translation, image captioning, audio
+transcription, molecular biology, speech recognition, natural language
+processing, self-driving cars, brain tumour detection, real-time speech
+translation, music composition, automatic game playing and so on.
+</div>
+<div class="class_s1R">
+Deep learning is the next big leap after machine learning with a more
+advanced implementation. Currently, it is heading towards becoming an
+industry standard bringing a strong promise of being a game changer when
+dealing with raw unstructured data.
+</div>
+<div class="class_s1R">
+Deep learning is currently one of the best solution providers fora wide
+range of real-world problems. Developers are building AI programs that,
+instead of using previously given rules, learn from examples to solve
+complicated tasks. With deep learning being used by many data
+scientists, deeper neural networks are delivering results that are ever
+more accurate.
+</div>
+<div class="class_s1R">
+The idea is to develop deep neural networks by increasing the number of
+training layers for each network; machine learns more about the data
+until it is as accurate as possible. Developers can use deep learning
+techniques to implement complex machine learning tasks, and train AI
+networks to have high levels of perceptual recognition.
+</div>
+<div class="class_s4V">
+Deep learning finds its popularity in Computer vision. Here one of the
+tasks achieved is image classification where given input images are
+classified as cat, dog, etc. or as a class or label that best describe
+the image. We as humans learn how to do this task very early in our
+lives and have these skills of quickly recognizing patterns,
+generalizing from prior knowledge, and adapting to different image
+environments.
+</div>
+<p><span id="text00012.html"></span></p>
+<div id="text00012.html_aVJ" class="class_s2A">
+Libraries and Frameworks
+</div>
+<div class="class_s1R">
+In this chapter, we will relate deep learning to the different libraries
+and frameworks.
+</div>
+<div class="class_s34">
+Deep learning and Theano
+</div>
+<div class="class_s1R">
+If we want to start coding a deep neural network, it is better we have
+an idea how different frameworks like Theano, TensorFlow, Keras, PyTorch
+etc work.
+</div>
+<div class="class_s1R">
+Theano is python library which provides a set of functions for building
+deep nets that train quickly on our machine.
+</div>
+<div class="class_s1R">
+Theano was developed at the University of Montreal, Canada under the
+leadership of Yoshua Bengio a deep net pioneer.
+</div>
+<div class="class_s1R">
+Theano lets us define and evaluate mathematical expressions with vectors
+and matrices which are rectangular arrays of numbers.
+</div>
+<div class="class_s1R">
+Technically speaking, both neural nets and input data can be represented
+as matrices and all standard net operations can be redefined as matrix
+operations. This is important since computers can carry out matrix
+operations very quickly.
+</div>
+<div class="class_s1R">
+We can process multiple matrix values in parallel and if we build a
+neural net with this underlying structure, we can use a single machine
+with a GPU to train enormous nets in a reasonable time window.
+</div>
+<div class="class_s1R">
+However if we use Theano, we have to build the deep net from ground up.
+The library does not provide complete functionality for creating a
+specific type of deep net.
+</div>
+<div class="class_s1R">
+Instead, we have to code every aspect of the deep net like the model,
+the layers, the activation, the training method and any special methods
+to stop overfitting.
+</div>
+<div class="class_s1R">
+The good news however is that Theano allows the building our
+implementation over a top of vectorized functions providing us with a
+highly optimized solution.
+</div>
+<div class="class_s1R">
+There are many other libraries that extend the functionality of Theano.
+TensorFlow and Keras can be used with Theano as backend.
+</div>
+<div class="class_s34">
+Deep Learning with TensorFlow
+</div>
+<div class="class_s1R">
+Googles TensorFlow is a python library. This library is a great choice
+for building commercial grade deep learning applications.
+</div>
+<div class="class_s1R">
+TensorFlow grew out of another library DistBelief V2 that was a part of
+Google Brain Project. This library aims to extend the portability of
+machine learning so that research models could be applied to
+commercial-grade applications.
+</div>
+<div class="class_s1R">
+Much like the Theano library, TensorFlow is based on computational
+graphs where a node represents persistent data or math operation and
+edges represent the flow of data between nodes, which is a
+multidimensional array or tensor; hence the name TensorFlow
+</div>
+<div class="class_s1R">
+The output from an operation or a set of operations is fed as input into
+the next.
+</div>
+<div class="class_s1R">
+Even though TensorFlow was designed for neural networks, it works well
+for other nets where computation can be modelled as data flow graph.
+</div>
+<div class="class_s1R">
+TensorFlow also uses several features from Theano such as common and
+sub-expression elimination, auto differentiation, shared and symbolic
+variables.
+</div>
+<div class="class_s1R">
+Different types of deep nets can be built using TensorFlow like
+convolutional nets, Autoencoders, RNTN, RNN, RBM, DBM/MLP and so on.
+</div>
+<div class="class_s1R">
+However, there is no support for hyper parameter configuration in
+TensorFlow.For this functionality, we can use Keras.
+</div>
+<div class="class_s34">
+Deep Learning and Keras
+</div>
+<div class="class_s1R">
+Keras is a powerful easy-to-use Python library for developing and
+evaluating deep learning models.
+</div>
+<div class="class_s1R">
+It has a minimalist design that allows us to build a net layer by layer;
+train it, and run it.
+</div>
+<div class="class_s1R">
+It wraps the efficient numerical computation libraries Theano and
+TensorFlow and allows us to define and train neural network models in a
+few short lines of code.
+</div>
+<div class="class_s4V">
+It is a high-level neural network API, helping to make wide use of deep
+learning and artificial intelligence. It runs on top of a number of
+lower-level libraries including TensorFlow, Theano,and so on. Keras code
+is portable; we can implement a neural network in Keras using Theano or
+TensorFlow as a back ended without any changes in code.
+</div>
+<p><span id="text00013.html"></span></p>
+<div id="text00013.html_aVE" class="class_s2A">
+Implementations
+</div>
+<div class="class_s1R">
+In this implementation of Deep learning, our objective is to predict the
+customer attrition or churning data for a certain bank - which customers
+are likely to leave this bank service. The Dataset used is relatively
+small and contains 10000 rows with 14 columns. We are using Anaconda
+distribution, and frameworks like Theano, TensorFlow and Keras. Keras is
+built on top of Tensorflow and Theano which function as its backends.
+</div>
+<div class="class_s2U">
+# Artificial Neural Network
+</div>
+<div class="class_s2U">
+# Installing Theano
+</div>
+<div class="class_s2U">
+pip install --upgrade theano
+</div>
+<div class="class_sHB">
+# Installing Tensorflow
+</div>
+<div class="class_s2U">
+pip install –upgrade tensorflow
+</div>
+<div class="class_sHB">
+# Installing Keras
+</div>
+<div class="class_s2U">
+pip install --upgrade keras
+</div>
+<div class="class_s31">
+Step 1: Data preprocessing
+</div>
+<div class="class_s2U">
+In[]:
+</div>
+<div class="class_sHB">
+# Importing the libraries
+</div>
+<div class="class_sHK">
+import numpy as np
+</div>
+<div class="class_sHK">
+import matplotlib.pyplot as plt
+</div>
+<div class="class_sHK">
+import pandas as pd
+</div>
+<div class="class_s2U">
+# Importing the database
+</div>
+<div class="class_sHK">
+dataset = pd.read_csv('Churn_Modelling.csv')
+</div>
+<div class="class_s31">
+Step 2
+</div>
+<div class="class_s1R">
+We create matrices of the features of dataset and the target variable,
+which is column 14, labeled as “Exited”.
+</div>
+<div class="class_s1R">
+The initial look of data is as shown below −
+</div>
+<div class="class_s2U">
+In[]:
+</div>
+<div class="class_s2U">
+X = dataset.iloc[:, 3:13].values
+</div>
+<div class="class_s2U">
+Y = dataset.iloc[:, 13].values
+</div>
+<div class="class_s2U">
+X
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_sJ3-1">
+<img src="Image00017.jpg" class="class_sJ3-0" alt="Step Output" />
+</div>
+<div class="class_s31">
+Step 3
+</div>
+<div class="class_s2U">
+Y
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s2U">
+array([1, 0, 1, ..., 1, 1, 0], dtype = int64)
+</div>
+<div class="class_s31">
+Step 4
+</div>
+<div class="class_s1R">
+We make the analysis simpler by encoding string variables. We are using
+the ScikitLearn function ‘LabelEncoder’ to automatically encode the
+different labels in the columns with values between 0 to n_classes-1.
+</div>
+<div class="class_s2U">
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+</div>
+<div class="class_s2U">
+labelencoder_X_1 = LabelEncoder()
+</div>
+<div class="class_s2U">
+X[:,1] = labelencoder_X_1.fit_transform(X[:,1])
+</div>
+<div class="class_s2U">
+labelencoder_X_2 = LabelEncoder()
+</div>
+<div class="class_s2U">
+X[:, 2] = labelencoder_X_2.fit_transform(X[:, 2])
+</div>
+<div class="class_s2U">
+X
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_sJM-1">
+<img src="Image00018.jpg" class="class_sJM-0" alt="Step4 Output" />
+</div>
+<div class="class_s1R">
+In the above output,country names are replaced by 0, 1 and 2; while male
+and female are replaced by 0 and 1.
+</div>
+<div class="class_s31">
+Step 5
+</div>
+<div class="class_sJS">
+Labelling Encoded Data
+</div>
+<div class="class_s1R">
+We use the same <span class="class_sV8">ScikitLearn</span>  library and
+another function called the <span class="class_sV8">OneHotEncoder</span>
+ to just pass the column number creating a dummy variable.
+</div>
+<div class="class_s3G">
+<div class="class_s3A">
+onehotencoder <span class="class_sV5">=</span> <span
+class="class_sVB">OneHotEncoder</span> <span class="class_sV5">(</span>
+categorical features <span class="class_sV5">=</span> <span
+class="class_sV5">[</span> <span class="class_sVA">1</span> <span
+class="class_sV5">])</span>
+</div>
+<div class="class_s3C">
+X <span class="class_sV5">=</span> onehotencoder<span
+class="class_sV5">.</span> fit_transform<span class="class_sV5">(</span>
+X<span class="class_sV5">).</span> toarray<span
+class="class_sV5">()</span>
+</div>
+<div class="class_s3C">
+X <span class="class_sV5">=</span> X<span class="class_sV5">[:,</span>
+<span class="class_sVA">1</span> <span class="class_sV5">:]</span>
+</div>
+<div class="class_s3E">
+X
+</div>
+</div>
+<div class="class_s1R">
+Now, the first 2 columns represent the country and the 4th column
+represents the gender.
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_sK4-1">
+<img src="Image00019.jpg" class="class_sK4-0" alt="Step5 Output" />
+</div>
+<div class="class_s1R">
+We always divide our data into training and testing part; we train our
+model on training data and then we check the accuracy of a model on
+testing data which helps in evaluating the efficiency of model.
+</div>
+<div class="class_s31">
+Step 6
+</div>
+<div class="class_s1R">
+We are using ScikitLearn’s <span
+class="class_sV8">train_test_split</span>  function to split our data
+into training set and test set. We keep the train- to- test split ratio
+as 80:20.
+</div>
+<div class="class_s2U">
+#Splitting the dataset into the Training set and the Test Set
+</div>
+<div class="class_s2U">
+from sklearn.model_selection import train_test_split
+</div>
+<div class="class_s2U">
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size =
+0.2)
+</div>
+<div class="class_s1R">
+Some variables have values in thousands while some have values in tens
+or ones. We scale the data so that they are more representative.
+</div>
+<div class="class_s31">
+Step 7
+</div>
+<div class="class_s1R">
+In this code, we are fitting and transforming the training data using
+the <span class="class_sV8">StandardScaler</span>  function. We
+standardize our scaling so that we use the same fitted method to
+transform/scale test data.
+</div>
+<div class="class_s2U">
+# Feature Scaling
+</div>
+<div class="class_s2U">
+fromsklearn.preprocessing import StandardScaler
+</div>
+<div class="class_s2U">
+sc = StandardScaler()
+</div>
+<div class="class_s2U">
+X_train = sc.fit_transform(X_train)
+</div>
+<div class="class_s2U">
+X_test = sc.transform(X_test)
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_sKR-1">
+<img src="Image00020.jpg" class="class_sKR-0" alt="step7 output" />
+</div>
+<div class="class_s1R">
+The data is now scaled properly. Finally, we are done with our data
+pre-processing. Now,we will start with our model.
+</div>
+<div class="class_s31">
+Step 8
+</div>
+<div class="class_s1R">
+We import the required Modules here. We need the Sequential module for
+initializing the neural network and the dense module to add the hidden
+layers.
+</div>
+<div class="class_s2U">
+# Importing the Keras libraries and packages
+</div>
+<div class="class_s2U">
+import keras
+</div>
+<div class="class_s2U">
+from keras.models import Sequential
+</div>
+<div class="class_s2U">
+from keras.layers import Dense
+</div>
+<div class="class_s31">
+Step 9
+</div>
+<div class="class_s1R">
+We will name the model as Classifier as our aim is to classify customer
+churn. Then we use the Sequential module for initialization.
+</div>
+<div class="class_s2U">
+#Initializing Neural Network
+</div>
+<div class="class_s2U">
+classifier = Sequential()
+</div>
+<div class="class_s31">
+Step 10
+</div>
+<div class="class_s1R">
+We add the hidden layers one by one using the dense function. In the
+code below, we will see many arguments.
+</div>
+<div class="class_s1R">
+Our first parameter is <span class="class_sV8">output_dim</span> . It is
+the number of nodes we add to this layer. <span
+class="class_sV8">init</span>  is the initialization of the Stochastic
+Gradient Decent. In a Neural Network we assign weights to each node. At
+initialization, weights should be near to zero and we randomly
+initialize weights using the uniform function. The <span
+class="class_sV8">input_dim</span>  parameter is needed only for first
+layer, as the model does not know the number of our input variables.
+Here the total number of input variables is 11. In the second layer, the
+model automatically knows the number of input variables from the first
+hidden layer.
+</div>
+<div class="class_s1R">
+Execute the following line of code to addthe input layer and the first
+hidden layer −
+</div>
+<div class="class_s2U">
+classifier.add(Dense(units = 6, kernel_initializer = 'uniform',
+</div>
+<div class="class_s2U">
+activation = 'relu', input_dim = 11))
+</div>
+<div class="class_s1R">
+Execute the following line of code to add the second hidden layer −
+</div>
+<div class="class_s2U">
+classifier.add(Dense(units = 6, kernel_initializer = 'uniform',
+</div>
+<div class="class_s2U">
+activation = 'relu'))
+</div>
+<div class="class_s1R">
+Execute the following line of code to add the output layer −
+</div>
+<div class="class_s2U">
+classifier.add(Dense(units = 1, kernel_initializer = 'uniform',
+</div>
+<div class="class_s2U">
+activation = 'sigmoid'))
+</div>
+<div class="class_s31">
+Step 11
+</div>
+<div class="class_sJS">
+Compiling the ANN
+</div>
+<div class="class_s1R">
+We have added multiple layers to our classifier until now. We will now
+compile them using the <span class="class_sV8">compile</span>  method.
+Arguments added in final compilation control complete the neural
+network.So,we need to be careful in this step.
+</div>
+<div class="class_s1R">
+Here is a brief explanation of the arguments.
+</div>
+<div class="class_s1R">
+First argument is <span class="class_sV8">Optimizer</span> .This is an
+algorithm used to find the optimal set of weights. This algorithm is
+called the <span class="class_sV8">Stochastic Gradient Descent
+(SGD)</span> . Here we are using one among several types, called the
+‘Adam optimizer’. The SGD depends on loss, so our second parameter is
+loss. If our dependent variable is binary, we use logarithmic loss
+function called <span class="class_sV8">‘binary_crossentropy’</span> ,
+and if our dependent variable has more than two categories in output,
+then we use <span class="class_sV8">‘categorical_crossentropy’</span> .
+We want to improve performance of our neural network based on <span
+class="class_sV8">accuracy</span> , so we add <span
+class="class_sV8">metrics</span>  as accuracy.
+</div>
+<div class="class_s2U">
+# Compiling Neural Network
+</div>
+<div class="class_s2U">
+classifier.compile(optimizer = 'adam', loss = 'binary_crossentropy',
+metrics = ['accuracy'])
+</div>
+<div class="class_s31">
+Step 12
+</div>
+<div class="class_s1R">
+A number of codes need to be executed in this step.
+</div>
+<div class="class_s31">
+Fitting the ANN to the Training Set
+</div>
+<div class="class_s1R">
+We now train our model on the training data. We use the <span
+class="class_sV8">fit</span>  method to fit our model. We also optimize
+the weights to improve model efficiency. For this, we have to update the
+weights. <span class="class_sV8">Batch size</span>  is the number of
+observations after which we update the weights. <span
+class="class_sV8">Epoch</span>  is the total number of iterations. The
+values of batch size and epoch are chosen by the trial and error method.
+</div>
+<div class="class_s2U">
+classifier.fit(X_train, y_train, batch_size = 10, epochs = 50)
+</div>
+<div class="class_s31">
+Making predictions and evaluating the model
+</div>
+<div class="class_s2U">
+# Predicting the Test set results
+</div>
+<div class="class_s2U">
+y_pred = classifier.predict(X_test)
+</div>
+<div class="class_s2U">
+y_pred = (y_pred &gt; 0.5)
+</div>
+<div class="class_s31">
+Predicting a single new observation
+</div>
+<div class="class_s2U">
+# Predicting a single new observation
+</div>
+<div class="class_s2U">
+"""Our goal is to predict if the customer with the following data will
+leave the bank:
+</div>
+<div class="class_s2U">
+Geography: Spain
+</div>
+<div class="class_s2U">
+Credit Score: 500
+</div>
+<div class="class_s2U">
+Gender: Female
+</div>
+<div class="class_s2U">
+Age: 40
+</div>
+<div class="class_s2U">
+Tenure: 3
+</div>
+<div class="class_s2U">
+Balance: 50000
+</div>
+<div class="class_s2U">
+Number of Products: 2
+</div>
+<div class="class_s2U">
+Has Credit Card: Yes
+</div>
+<div class="class_s2U">
+Is Active Member: Yes
+</div>
+<div class="class_s31">
+Step 13
+</div>
+<div class="class_sJS">
+Predicting the test set result
+</div>
+<div class="class_s1R">
+The prediction result will give you probability of the customer leaving
+the company. We will convert that probability into binary 0 and 1.
+</div>
+<div class="class_s2U">
+# Predicting the Test set results
+</div>
+<div class="class_s2U">
+y_pred = classifier.predict(X_test)
+</div>
+<div class="class_s2U">
+y_pred = (y_pred &gt; 0.5)
+</div>
+<div class="class_s2U">
+new_prediction = classifier.predict(sc.transform
+</div>
+<div class="class_s2U">
+(np.array([[0.0, 0, 500, 1, 40, 3, 50000, 2, 1, 1, 40000]])))
+</div>
+<div class="class_s2U">
+new_prediction = (new_prediction &gt; 0.5)
+</div>
+<div class="class_s31">
+Step 14
+</div>
+<div class="class_s1R">
+This is the last step where we evaluate our model performance. We
+already have original results and thus we can build confusion matrix to
+check the accuracy of our model.
+</div>
+<div class="class_sJS">
+Making the Confusion Matrix
+</div>
+<div class="class_s2U">
+from sklearn.metrics import confusion_matrix
+</div>
+<div class="class_s2U">
+cm = confusion_matrix(y_test, y_pred)
+</div>
+<div class="class_s2U">
+print (cm)
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s2U">
+loss: 0.3384 acc: 0.8605
+</div>
+<div class="class_s2U">
+[ [1541 54]
+</div>
+<div class="class_s2U">
+[230 175] ]
+</div>
+<div class="class_s1R">
+From the confusion matrix, the Accuracy of our model can be calculated
+as −
+</div>
+<div class="class_s2U">
+Accuracy = 1541+175/2000=0.858
+</div>
+<div class="class_s1R">
+<span class="class_sV8">We achieved 85.8% accuracy</span> , which is
+good.
+</div>
+<div class="class_s34">
+The Forward Propagation Algorithm
+</div>
+<div class="class_s1R">
+In this section, we will learn how to write code to do forward
+propagation (prediction) for a simple neural network −
+</div>
+<div class="class_sP6-1">
+<img src="Image00021.jpg" class="class_sP6-0"
+alt="Forward Propagation Algorithm" />
+</div>
+<div class="class_s1R">
+Each data point is a customer. The first input is how many accounts they
+have, and the second input is how many children they have. The model
+will predict how many transactions the user makes in the next year.
+</div>
+<div class="class_s1R">
+The input data is pre-loaded as input data, and the weights are in a
+dictionary called weights. The array of weights for the first node in
+the hidden layer are in weights [‘node_0’], and for the second node in
+the hidden layer are in weights[‘node_1’] respectively.
+</div>
+<div class="class_s1R">
+The weights feeding into the output node are available in weights.
+</div>
+<div class="class_s34">
+The Rectified Linear Activation Function
+</div>
+<div class="class_s1R">
+An "activation function" is a function that works at each node. It
+transforms the node's input into some output.
+</div>
+<div class="class_s1R">
+The rectified linear activation function (called <span
+class="class_sVN">ReLU</span> ) is widely used in very high-performance
+networks. This function takes a single number as an input, returning 0
+if the input is negative, and input as the output if the input is
+positive.
+</div>
+<div class="class_s1R">
+Here are some examples −
+</div>
+<ul>
+<li>relu(4) = 4</li>
+<li>relu(-2) = 0</li>
+</ul>
+<div class="class_s1R">
+We fill in the definition of the relu() function−
+</div>
+<ul>
+<li>We use the max() function to calculate the value for the output of
+relu().</li>
+<li>We apply the relu() function to node_0_input to calculate
+node_0_output.</li>
+<li>We apply the relu() function to node_1_input to calculate
+node_1_output.</li>
+</ul>
+<div class="class_s3G">
+<div class="class_s3A">
+<span class="class_sV6">import</span> numpy <span
+class="class_sV6">as</span> np
+</div>
+<div class="class_s3C">
+input_data <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> array<span class="class_sV5">([-</span> <span
+class="class_sVA">1</span> <span class="class_sV5">,</span> <span
+class="class_sVA">2</span> <span class="class_sV5">])</span>
+</div>
+<div class="class_s3C">
+weights <span class="class_sV5">=</span> <span
+class="class_sV5">{</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'node_0'</span> <span class="class_sV5">:</span>
+np<span class="class_sV5">.</span> array<span
+class="class_sV5">([</span> <span class="class_sVA">3</span> <span
+class="class_sV5">,</span> <span class="class_sVA">3</span> <span
+class="class_sV5">]),</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'node_1'</span> <span class="class_sV5">:</span>
+np<span class="class_sV5">.</span> array<span
+class="class_sV5">([</span> <span class="class_sVA">1</span> <span
+class="class_sV5">,</span> <span class="class_sVA">5</span> <span
+class="class_sV5">]),</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'output'</span> <span class="class_sV5">:</span>
+np<span class="class_sV5">.</span> array<span
+class="class_sV5">([</span> <span class="class_sVA">2</span> <span
+class="class_sV5">,</span> <span class="class_sV5">-</span> <span
+class="class_sVA">1</span> <span class="class_sV5">])</span>
+</div>
+<div class="class_sPY">
+}
+</div>
+<div class="class_s3C">
+node_0_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data <span class="class_sV5">*</span>
+weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_0'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_s3C">
+node_0_output <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> tanh<span class="class_sV5">(</span>
+node_0_input<span class="class_sV5">)</span>
+</div>
+<div class="class_s3C">
+node_1_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data <span class="class_sV5">*</span>
+weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_1'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_s3C">
+node_1_output <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> tanh<span class="class_sV5">(</span>
+node_1_input<span class="class_sV5">)</span>
+</div>
+<div class="class_s3C">
+hidden_layer_output <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> array<span class="class_sV5">(</span>
+node_0_output<span class="class_sV5">,</span> node_1_output<span
+class="class_sV5">)</span>
+</div>
+<div class="class_s3C">
+output <span class="class_sV5">=(</span> hidden_layer_output <span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'output'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_s3C">
+<span class="class_sV6">print</span> <span class="class_sV5">(</span>
+output<span class="class_sV5">)</span>
+</div>
+<div class="class_s3C">
+<span class="class_sV6">def</span> relu<span class="class_sV5">(</span>
+input<span class="class_sV5">):</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'''Define your relu activation function
+here'''</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV7"># Calculate the value for the output of the relu
+function: output</span>
+</div>
+<div class="class_sPU">
+output <span class="class_sV5">=</span> max<span
+class="class_sV5">(</span> input<span class="class_sV5">,</span> <span
+class="class_sVA">0</span> <span class="class_sV5">)</span>
+</div>
+<div class="class_sRB">
+<span class="class_sV7"># Return the value just calculated</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV6">return</span> <span class="class_sV5">(</span>
+output<span class="class_sV5">)</span>
+</div>
+<div class="class_sRE">
+# Calculate node 0 value: node_0_output
+</div>
+<div class="class_s3C">
+node_0_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data <span class="class_sV5">*</span>
+weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_0'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_s3C">
+node_0_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_0_input<span class="class_sV5">)</span>
+</div>
+<div class="class_sRE">
+# Calculate node 1 value: node_1_output
+</div>
+<div class="class_s3C">
+node_1_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data <span class="class_sV5">*</span>
+weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_1'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_s3C">
+node_1_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_1_input<span class="class_sV5">)</span>
+</div>
+<div class="class_sRE">
+# Put node values into array: hidden_layer_outputs
+</div>
+<div class="class_s3C">
+hidden_layer_outputs <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> array<span class="class_sV5">([</span>
+node_0_output<span class="class_sV5">,</span> node_1_output<span
+class="class_sV5">])</span>
+</div>
+<div class="class_sRE">
+# Calculate model output (do not apply relu)
+</div>
+<div class="class_s3C">
+odel_output <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> hidden_layer_outputs <span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'output'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_s3E">
+<span class="class_sV6">print</span> <span class="class_sV5">(</span>
+model_output<span class="class_sV5">)#</span> <span
+class="class_sVB">Print</span> model output
+</div>
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s2U">
+0.9950547536867305
+</div>
+<div class="class_s2U">
+-3
+</div>
+<div class="class_s34">
+Applying the network to many Observations/rows of data
+</div>
+<div class="class_s1R">
+In this section, we will learn how to define a function called
+predict_with_network(). This function will generate predictions for
+multiple data observations, taken from network above taken as
+input_data. The weights given in above network are being used. The
+relu() function definition is also being used.
+</div>
+<div class="class_s1R">
+Let us define a function called predict_with_network() that accepts two
+arguments - input_data_row and weights - and returns a prediction from
+the network as the output.
+</div>
+<div class="class_s1R">
+We calculate the input and output values for each node, storing them as:
+node_0_input, node_0_output, node_1_input, and node_1_output.
+</div>
+<div class="class_s1R">
+To calculate the input value of a node, we multiply the relevant arrays
+together and compute their sum.
+</div>
+<div class="class_s1R">
+To calculate the output value of a node, we apply the relu()function to
+the input value of the node. We use a ‘for loop’ to iterate over
+input_data −
+</div>
+<div class="class_s1R">
+We also use our predict_with_network() to generate predictions for each
+row of the input_data - input_data_row. We also append each prediction
+to results.
+</div>
+<div class="class_s3G">
+<div class="class_sS5">
+# Define predict_with_network()
+</div>
+<div class="class_s3C">
+<span class="class_sV6">def</span> predict_with_network<span
+class="class_sV5">(</span> input_data_row<span
+class="class_sV5">,</span> weights<span class="class_sV5">):</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV7"># Calculate node 0 value</span>
+</div>
+<div class="class_sPU">
+node_0_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data_row <span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_0'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sPU">
+node_0_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_0_input<span class="class_sV5">)</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Calculate node 1 value</span>
+</div>
+<div class="class_sPU">
+node_1_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data_row <span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_1'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sPU">
+node_1_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_1_input<span class="class_sV5">)</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Put node values into array:
+hidden_layer_outputs</span>
+</div>
+<div class="class_sPU">
+hidden_layer_outputs <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> array<span class="class_sV5">([</span>
+node_0_output<span class="class_sV5">,</span> node_1_output<span
+class="class_sV5">])</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Calculate model output</span>
+</div>
+<div class="class_sPU">
+input_to_final_layer <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> hidden_layer_outputs<span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'output'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sPU">
+model_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> input_to_final_layer<span
+class="class_sV5">)</span>
+</div>
+<div class="class_sRE">
+# Return model output
+</div>
+<div class="class_sPU">
+<span class="class_sV6">return</span> <span class="class_sV5">(</span>
+model_output<span class="class_sV5">)</span>
+</div>
+<div class="class_sRE">
+# Create empty list to store prediction results
+</div>
+<div class="class_s3C">
+results <span class="class_sV5">=</span> <span
+class="class_sV5">[]</span>
+</div>
+<div class="class_s3C">
+<span class="class_sV6">for</span> input_data_row <span
+class="class_sV6">in</span> input_data<span class="class_sV5">:</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV7"># Append prediction to results</span>
+</div>
+<div class="class_sPU">
+results<span class="class_sV5">.</span> append<span
+class="class_sV5">(</span> predict_with_network<span
+class="class_sV5">(</span> input_data_row<span
+class="class_sV5">,</span> weights<span class="class_sV5">))</span>
+</div>
+<div class="class_s3E">
+<span class="class_sV6">print</span> <span class="class_sV5">(</span>
+results<span class="class_sV5">)#</span> <span
+class="class_sVB">Print</span> results
+</div>
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_s2U">
+[0, 12]
+</div>
+<div class="class_s1R">
+Here we have used the relu function where relu(26) = 26 and relu(-13)=0
+and so on.
+</div>
+<div class="class_s34">
+Deep multi-layer neural networks
+</div>
+<div class="class_s1R">
+Here we are writing code to do forward propagation for a neural network
+with two hidden layers. Each hidden layer has two nodes. The input data
+has been preloaded as <span class="class_sV8">input_data</span> . The
+nodes in the first hidden layer are called node_0_0 and node_0_1.
+</div>
+<div class="class_s1R">
+Their weights are pre-loaded as weights['node_0_0'] and
+weights['node_0_1'] respectively.
+</div>
+<div class="class_s1R">
+The nodes in the second hidden layer are called <span
+class="class_sV8">node_1_0 and node_1_1</span> . Their weights are
+pre-loaded as <span class="class_sV8">weights['node_1_0']</span>
+ and <span class="class_sV8">weights['node_1_1']</span>  respectively.
+</div>
+<div class="class_s1R">
+We then create a model output from the hidden nodes using weights
+pre-loaded as <span class="class_sV8">weights['output']</span> .
+</div>
+<div class="class_sT7-1">
+<img src="Image00022.jpg" class="class_sT7-0" alt="Deep Multi Layer" />
+</div>
+<div class="class_s1R">
+We calculate node_0_0_input using its weights weights['node_0_0'] and
+the given input_data. Then apply the relu() function to get
+node_0_0_output.
+</div>
+<div class="class_s1R">
+We do the same as above for node_0_1_input to get node_0_1_output.
+</div>
+<div class="class_s1R">
+We calculate node_1_0_input using its weights weights['node_1_0'] and
+the outputs from the first hidden layer - hidden_0_outputs. We then
+apply the relu() function to get node_1_0_output.
+</div>
+<div class="class_s1R">
+We do the same as above for node_1_1_input to get node_1_1_output.
+</div>
+<div class="class_s1R">
+We calculate model_output using weights['output'] and the outputs from
+the second hidden layer hidden_1_outputs array. We do not apply the
+relu()function to this output.
+</div>
+<div class="class_sTG-1">
+<img src="Image00023.jpg" class="class_sTG-0"
+alt="Multi Hidden Layer" />
+</div>
+<div class="class_s3G">
+<div class="class_s3A">
+<span class="class_sV6">import</span> numpy <span
+class="class_sV6">as</span> np
+</div>
+<div class="class_s3C">
+input_data <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> array<span class="class_sV5">([</span> <span
+class="class_sVA">3</span> <span class="class_sV5">,</span> <span
+class="class_sVA">5</span> <span class="class_sV5">])</span>
+</div>
+<div class="class_s3C">
+weights <span class="class_sV5">=</span> <span
+class="class_sV5">{</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'node_0_0'</span> <span
+class="class_sV5">:</span> np<span class="class_sV5">.</span> array<span
+class="class_sV5">([</span> <span class="class_sVA">2</span> <span
+class="class_sV5">,</span> <span class="class_sVA">4</span> <span
+class="class_sV5">]),</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'node_0_1'</span> <span
+class="class_sV5">:</span> np<span class="class_sV5">.</span> array<span
+class="class_sV5">([</span> <span class="class_sVA">4</span> <span
+class="class_sV5">,</span> <span class="class_sV5">-</span> <span
+class="class_sVA">5</span> <span class="class_sV5">]),</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'node_1_0'</span> <span
+class="class_sV5">:</span> np<span class="class_sV5">.</span> array<span
+class="class_sV5">([-</span> <span class="class_sVA">1</span> <span
+class="class_sV5">,</span> <span class="class_sVA">1</span> <span
+class="class_sV5">]),</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'node_1_1'</span> <span
+class="class_sV5">:</span> np<span class="class_sV5">.</span> array<span
+class="class_sV5">([</span> <span class="class_sVA">2</span> <span
+class="class_sV5">,</span> <span class="class_sVA">2</span> <span
+class="class_sV5">]),</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV9">'output'</span> <span class="class_sV5">:</span>
+np<span class="class_sV5">.</span> array<span
+class="class_sV5">([</span> <span class="class_sVA">2</span> <span
+class="class_sV5">,</span> <span class="class_sVA">7</span> <span
+class="class_sV5">])</span>
+</div>
+<div class="class_sPY">
+}
+</div>
+<div class="class_s3C">
+<span class="class_sV6">def</span> predict_with_network<span
+class="class_sV5">(</span> input_data<span class="class_sV5">):</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV7"># Calculate node 0 in the first hidden
+layer</span>
+</div>
+<div class="class_sPU">
+node_0_0_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data <span class="class_sV5">*</span>
+weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_0_0'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sPU">
+node_0_0_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_0_0_input<span
+class="class_sV5">)</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Calculate node 1 in the first hidden
+layer</span>
+</div>
+<div class="class_sPU">
+node_0_1_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> input_data<span class="class_sV5">*</span>
+weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_0_1'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sPU">
+node_0_1_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_0_1_input<span
+class="class_sV5">)</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Put node values into array:
+hidden_0_outputs</span>
+</div>
+<div class="class_sPU">
+hidden_0_outputs <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> array<span class="class_sV5">([</span>
+node_0_0_output<span class="class_sV5">,</span> node_0_1_output<span
+class="class_sV5">])</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Calculate node 0 in the second hidden
+layer</span>
+</div>
+<div class="class_sPU">
+node_1_0_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> hidden_0_outputs<span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_1_0'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sPU">
+node_1_0_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_1_0_input<span
+class="class_sV5">)</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Calculate node 1 in the second hidden
+layer</span>
+</div>
+<div class="class_sPU">
+node_1_1_input <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> hidden_0_outputs<span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'node_1_1'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sPU">
+node_1_1_output <span class="class_sV5">=</span> relu<span
+class="class_sV5">(</span> node_1_1_input<span
+class="class_sV5">)</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Put node values into array:
+hidden_1_outputs</span>
+</div>
+<div class="class_sPU">
+hidden_1_outputs <span class="class_sV5">=</span> np<span
+class="class_sV5">.</span> array<span class="class_sV5">([</span>
+node_1_0_output<span class="class_sV5">,</span> node_1_1_output<span
+class="class_sV5">])</span>
+</div>
+<div class="class_sSB">
+<span class="class_sV7"># Calculate model output: model_output</span>
+</div>
+<div class="class_sPU">
+model_output <span class="class_sV5">=</span> <span
+class="class_sV5">(</span> hidden_1_outputs<span
+class="class_sV5">*</span> weights<span class="class_sV5">[</span> <span
+class="class_sV9">'output'</span> <span class="class_sV5">]).</span>
+sum<span class="class_sV5">()</span>
+</div>
+<div class="class_sRB">
+<span class="class_sV7"># Return model_output</span>
+</div>
+<div class="class_sPU">
+<span class="class_sV6">return</span> <span class="class_sV5">(</span>
+model_output<span class="class_sV5">)</span>
+</div>
+<div class="class_s3C">
+output <span class="class_sV5">=</span> predict_with_network<span
+class="class_sV5">(</span> input_data<span class="class_sV5">)</span>
+</div>
+<div class="class_s3E">
+<span class="class_sV6">print</span> <span class="class_sV5">(</span>
+output<span class="class_sV5">)</span>
+</div>
+<div class="class_s31">
+Output
+</div>
+<div class="class_sUM">
+364
+</div>
+</div>

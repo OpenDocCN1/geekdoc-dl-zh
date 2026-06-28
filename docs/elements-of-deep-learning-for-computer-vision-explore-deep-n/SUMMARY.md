@@ -1,0 +1,2 @@
++   [计算机视觉深度学习基础：深入神经网络架构、PyTorch、目标检测算法及Python编码者计算机视觉应用（英文版）](README.md)
++   [计算机视觉深度学习基础：深入神经网络架构、PyTorch、目标检测算法及Python编码者计算机视觉应用（英文版）](elements-of-deep-learning-for-computer-vision-explore-deep-n.md)

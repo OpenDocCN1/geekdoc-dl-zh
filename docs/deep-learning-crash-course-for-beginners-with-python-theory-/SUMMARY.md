@@ -1,0 +1,2 @@
++   [Python 深度学习速成课 初学者指南：使用 TensorFlow 2.0 分步讲解理论与应用 附大量练习与实践项目](README.md)
++   [Python 深度学习速成课 初学者指南：使用 TensorFlow 2.0 分步讲解理论与应用 附大量练习与实践项目](deep-learning-crash-course-for-beginners-with-python-theory-.md)

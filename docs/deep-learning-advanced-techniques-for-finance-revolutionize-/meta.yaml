@@ -1,0 +1,2930 @@
+groups: []
+pages:
+- img_proc: false
+  md: 'REACTIVE PUBLISHING
+
+
+    # DEEP
+
+
+    ![](bbox=[0.06, 0.18, 0.94, 0.7])
+
+
+    # LEARNING
+
+
+    ADVANCED TECHNIQUES FOR FINANCE
+
+
+    HAYDEN VAN DER POST'
+  merge: -1
+  pgno: 0
+- img_proc: false
+  md: '# # DEEP LEARNING: ADVANCED TECHNIQUES FOR FINANCE
+
+
+    Hayden Van Der Post
+
+
+    Reactive Publishing
+
+
+    ![](bbox=[0.44, 0.55, 0.56, 0.64])'
+  merge: -1
+  pgno: 1
+- img_proc: false
+  md: To my daughter, may she know anything is possible.
+  merge: -1
+  pgno: 2
+- img_proc: false
+  md: "# # CONTENTS\n\n+   - [Title Page]\n- [Dedication]\n- [Preface]\n- [Foreword]\n\
+    - [Chapter 1: Introduction to Deep Learning in Finance]\n  - [1. Key Concepts]\n\
+    \  - [1.Project: Exploring Deep Learning Applications in Finance]\n- [Chapter\
+    \ 2: Fundamentals of Deep Learning]\n  - [2.Key Concepts]\n  - [2.Project: Building\
+    \ and Evaluating a Deep Learning Model for Stock Price Prediction]\n- [Chapter\
+    \ 3: Analyzing Financial Time Series Data]\n  - [3.Key Concepts]\n  - [3.Project:\
+    \ Forecasting Stock Prices Using Time Series Analysis and Deep Learning]\n- [Chapter\
+    \ 4: Sentiment Analysis and Natural Language Processing (NLP) in Finance]\n  -\
+    \ [4. Key Concepts]\n  - [4.Project: Sentiment Analysis of Financial News for\
+    \ Market Prediction]\n- [Chapter 5: Reinforcement Learning for Financial Trading]\n\
+    \  - [5.Key Concepts]\n  - [5.Project: Developing and Evaluating Reinforcement\
+    \ Learning Strategies for Financial Trading]"
+  merge: -1
+  pgno: 3
+- img_proc: false
+  md: '# Chapter 6: Anomaly Detection and Fraud Detection
+
+
+    - 6.Key Concepts
+
+
+    - 6.Project: Anomaly Detection and Fraud Detection in Financial Transactions
+
+
+    # Chapter 7: Advanced Topics and Future Directions
+
+
+    - Final Project: Comprehensive Deep Learning Project for Financial Analysis
+
+
+    Additional Resources
+
+
+    Data Visualization Guide
+
+
+    Time Series Plot
+
+
+    Correlation Matrix
+
+
+    Histogram
+
+
+    Scatter Plot
+
+
+    Bar Chart
+
+
+    Pie Chart
+
+
+    Box and Whisker Plot
+
+
+    Risk Heatmaps
+
+
+    How to install python
+
+
+    Python Libraries
+
+
+    Key Python Programming Concepts
+
+
+    How to write a Python Program'
+  merge: -1
+  pgno: 4
+- img_proc: false
+  md: '# PREFACE
+
+
+    The financial industry is undergoing a profound transformation driven by advancements
+    in technology and the exponential growth of data. In this rapidly evolving landscape,
+    deep learning has emerged as a powerful tool, capable of analyzing vast amounts
+    of data to uncover patterns, make predictions, and optimize financial strategies.
+    This book, "Deep Learning: Advanced Techniques for Finance." aims to provide a
+    comprehensive guide to the application of deep learning techniques in finance,
+    equipping you with the knowledge and tools needed to harness the power of deep
+    learning for financial analysis.
+
+
+    # The Importance of Deep Learning in Finance
+
+
+    Deep learning, a subset of machine learning, utilizes neural networks with multiple
+    layers to model complex relationships in data. Its ability to automatically extract
+    features and learn representations from large datasets makes it particularly well-suited
+    for financial applications. From predicting stock prices and optimizing trading
+    strategies to managing risk and analyzing sentiment, deep learning has the potential
+    to revolutionize financial analysis and decision-making processes.
+
+
+    # The Scope of This Book
+
+
+    This book is structured to take you on a journey from the foundational concepts
+    of deep learning to advanced techniques and real-world applications in finance.
+    Each chapter builds on the previous one, providing a step-by-step approach to
+    understanding and implementing deep learning'
+  merge: -1
+  pgno: 5
+- img_proc: false
+  md: 'models. By the end of this book, you will have a solid grasp of how to apply
+    deep learning to solve complex financial problems.
+
+
+    # What You Will Learn
+
+
+    +   1. **Introduction to Deep Learning in Finance**: Explore the historical context,
+    evolution, and importance of deep learning in modern financial analysis.
+
+    2. **Fundamentals of Deep Learning**: Gain a thorough understanding of neural
+    networks, activation functions, loss functions, optimization algorithms, and the
+    backpropagation algorithm.
+
+    3. **Analyzing Financial Time Series Data**: Learn techniques for processing and
+    analyzing time series data, including ARIMA models, recurrent neural networks
+    (RNNs), and long short-term memory (LSTM) networks.
+
+    4. **Sentiment Analysis and Natural Language Processing (NLP) in Finance**: Discover
+    how to use NLP techniques to analyze financial news and social media, and how
+    sentiment analysis can inform market predictions.
+
+    5. **Reinforcement Learning for Financial Trading**: Delve into reinforcement
+    learning methods, including Q-learning, deep Q-networks (DQN), and actor-critic
+    methods, and their applications in trading and portfolio management.
+
+    6. **Anomaly Detection and Fraud Detection**: Understand how to detect anomalies
+    in financial data using statistical techniques, machine learning models, and real-time
+    monitoring systems.
+
+    7. **Advanced Topics and Future Directions**: Explore cutting-edge topics such
+    as transfer learning, explainable AI, and the integration of deep learning with
+    blockchain technology.
+
+
+    # Who Should Read This Book'
+  merge: -1
+  pgno: 6
+- img_proc: false
+  md: 'This book is intended for financial analysts, data scientists, quants, and
+    anyone interested in applying deep learning techniques to finance. Whether you
+    are a beginner looking to understand the basics or an experienced professional
+    seeking advanced knowledge, this book provides a comprehensive resource for leveraging
+    deep learning in financial analysis.
+
+
+    # How to Use This Book
+
+
+    Each chapter includes detailed explanations, practical examples, and code snippets
+    to help you understand and implement the concepts discussed. You are encouraged
+    to follow along with the examples and try out the code on your own datasets to
+    gain hands-on experience. The additional resources section at the end of the book
+    provides further reading and tools to deepen your understanding and enhance your
+    skills.
+
+
+    In an era where data-driven decision-making is becoming increasingly critical,
+    the ability to harness deep learning for financial analysis offers a significant
+    competitive advantage. This book equips you with the knowledge and skills needed
+    to apply advanced deep learning techniques to finance, transforming the way you
+    analyze data and make financial decisions. Mastering the concepts and methods
+    presented in this book, you will be well-prepared to tackle the challenges and
+    opportunities in the dynamic field of financial analysis.
+
+
+    Welcome to the world of deep learning for finance. Let''s get started'
+  merge: -1
+  pgno: 7
+- img_proc: false
+  md: '# # FOREWORD
+
+
+    Dear Reader,
+
+
+    As I sit down to write this foreword, I am filled with a sense of excitement and
+    anticipation. The world of finance is undergoing a seismic shift, driven by unprecedented
+    advancements in technology and the limitless potential of data. At the heart of
+    this transformation lies deep learning, a powerful tool that has the ability to
+    revolutionize the way we analyze, interpret, and act on financial information.
+
+
+    My name is Hayden Van Der Post, and I have dedicated my career to exploring the
+    intersection of finance and technology. I have seen firsthand the challenges and
+    opportunities that arise in this dynamic landscape, and it is my firm belief that
+    deep learning holds the key to unlocking new levels of insight and innovation
+    in financial analysis.
+
+
+    This book, "Deep Learning: Advanced Techniques for Finance" is the culmination
+    of years of research, experimentation, and practical application. It is a labor
+    of love, born out of a desire to share the knowledge and tools that have the potential
+    to transform your approach to financial analysis.
+
+
+    I remember the countless hours spent poring over data, testing algorithms, and
+    refining models, driven by the relentless pursuit of understanding. I recall the
+    thrill of discovering patterns that were previously hidden, the satisfaction of
+    making accurate predictions, and the profound impact of these insights on financial
+    decision-making. These experiences have shaped my journey, and it is my hope that
+    this book will serve as a guide and inspiration for your own exploration of deep
+    learning in finance.
+
+
+    In these pages, you will find a comprehensive roadmap, from the foundational concepts
+    of deep learning to the most advanced techniques and'
+  merge: -1
+  pgno: 8
+- img_proc: false
+  md: 'real-world applications. Each chapter is designed to equip you with the knowledge
+    and skills needed to harness the power of deep learning, transforming data into
+    actionable insights and strategic advantages.
+
+
+    But beyond the technical details and practical examples, I want to emphasize the
+    deeper significance of this journey. In a world where financial markets are increasingly
+    complex and interconnected, the ability to make informed, data-driven decisions
+    is more important than ever. Deep learning offers a way to navigate this complexity,
+    to see beyond the noise, and to uncover the underlying truths that drive financial
+    markets.
+
+
+    As you embark on this exciting journey into the world of deep learning for finance,
+    know that I am here to support you every step of the way. Your success and growth
+    in this field matter deeply to me, and I am committed to helping you navigate
+    any challenges you may encounter. If you have questions, need guidance, or simply
+    want to share your progress, please feel free to connect with me on Instagram.
+    Your journey is important, and I am eager to be a part of it, offering my support
+    and encouragement whenever you need it. Let''s learn and grow together.
+
+
+    Thank you for joining me on this exciting journey. Let''s dive in and explore
+    the transformative power of deep learning in finance.
+
+
+    With best regards,
+
+
+    Hayden Van Der Post'
+  merge: -1
+  pgno: 9
+- img_proc: false
+  md: '# CHAPTER 1: INTRODUCTION TO DEEP LEARNING IN FINANCE
+
+
+    Deep learning is fundamentally grounded in the concept of artificial neural networks
+    (ANNs). These networks consist of interconnected layers of nodes, or "neurons,"
+    each mimicking the synaptic connections in the human brain. These layers are typically
+    categorized into three types: input layers, hidden layers, and output layers.
+
+
+    The input layer receives raw data, the hidden layers process the data through
+    a series of transformations, and the output layer delivers the final prediction
+    or classification. The depth of a network, referring to the number of hidden layers,
+    is what distinguishes deep learning from traditional, shallow neural networks.
+    A simple ANN with one hidden layer can capture linear relationships, but a deep
+    network with multiple hidden layers can model complex, non-linear relationships
+    with remarkable accuracy.'
+  merge: -1
+  pgno: 10
+- img_proc: false
+  md: "# The Mechanisms of Learning\n\ndeep learning is the backpropagation algorithm,\
+    \ a method used to adjust the weights of the connections within the network. During\
+    \ the training phase, the network makes predictions, which are then compared to\
+    \ the actual outcomes using a loss function. The loss function quantifies the\
+    \ difference between the predicted and actual values. Backpropagation then propagates\
+    \ this error backward through the network, adjusting the weights to minimize the\
+    \ loss. This iterative process, known as gradient descent, continues until the\
+    \ network's predictions converge to the actual outcomes.\n\nHere's a simple Python\
+    \ example of implementing backpropagation in a neural network using the popular\
+    \ deep learning library TensorFlow:\n\n```\nimport tensorflow as tf\n\nDefine\
+    \ a simple neural network\nmodel = tf.keras.Sequential([\n    tf.keras.layers.Dense(units=128,\
+    \ activation='relu', input_shape=(784,)),\n    tf.keras.layers.Dense(units=64,\
+    \ activation='relu'),\n    tf.keras.layers.Dense(units=10, activation='softmax')\n\
+    ])\n\nCompile the model with a loss function and an optimizer\nmodel.compile(optimizer='adam',\n\
+    \              loss='sparse_categorical_crossentropy',\n              metrics=['accuracy'])\n\
+    \nTrain the model on a dataset\nmodel.fit(x_train, y_train, epochs=10)\n```"
+  merge: -1
+  pgno: 11
+- img_proc: false
+  md: 'In this example, the model is trained to recognize handwritten digits from
+    the MNIST dataset. The `adam` optimizer is a variant of gradient descent, and
+    `sparse_categorical_crossentropy` is a common loss function for classification
+    tasks.
+
+
+    # Evolution of Deep Learning
+
+
+    The journey of deep learning traces back to the 1940s, with the advent of the
+    first artificial neuron, the McCulloch-Pitts neuron. However, it wasn''t until
+    the 1980s and 1990s, with the development of backpropagation and the advent of
+    more powerful computing resources, that deep learning gained traction. The real
+    breakthrough came in the 2010s, driven by the proliferation of big data and advancements
+    in hardware, particularly Graphics Processing Units (GPUs) which made it feasible
+    to train deep networks on large datasets.
+
+
+    Key milestones in the evolution of deep learning include:
+
+
+    +   - 1986: Geoffrey Hinton, David Rumelhart, and Ronald Williams popularized
+    backpropagation.
+
+    - 2006: Hinton introduced deep belief networks (DBNs), sparking renewed interest.
+
+    - 2012: AlexNet, developed by Alex Krizhevsky, Ilya Sutskever, and Hinton, won
+    the ImageNet Large Scale Visual Recognition Challenge, demonstrating the practical
+    power of deep learning.
+
+    - 2014: The introduction of Generative Adversarial Networks (GANs) by Ian Goodfellow,
+    and the development of sequence-to-sequence models for machine translation.
+
+    - 2017: The release of the Transformer model by Vaswani et al., revolutionizing
+    natural language processing.
+
+
+    # Applications Across Industries'
+  merge: -1
+  pgno: 12
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 13
+- img_proc: false
+  md: '```
+
+    Dense(1)
+
+    ])
+
+    ```
+
+
+    Compile and fit the model
+
+    model.compile(optimizer=''adam'', loss=''mse'')
+
+    model.fit(x_train, y_train, epochs=200, verbose=0)
+
+
+    Make predictions
+
+    predictions = model.predict(x_train)
+
+
+    Plot the results
+
+    import matplotlib.pyplot as plt
+
+
+    plt.plot(data, label=''True Data'')
+
+    plt.plot(range(1, 1000), predictions, label=''LSTM Predictions'')
+
+    plt.legend()
+
+    plt.show()
+
+
+    This example demonstrates how an LSTM network can learn to predict future values
+    in a time series, a technique widely used in financial forecasting.
+
+
+    # Challenges and Opportunities
+
+
+    Despite its many successes, deep learning is not without challenges. Training
+    deep networks requires large amounts of data and computational resources. Moreover,
+    these models are often considered "black boxes," as their decision-making processes
+    can be opaque. This lack of interpretability can be problematic, especially in
+    fields like finance and healthcare, where understanding the rationale behind predictions
+    is crucial.'
+  merge: -1
+  pgno: 14
+- img_proc: false
+  md: 'However, ongoing research in areas such as explainable AI (XAI) seeks to address
+    these challenges, providing insights into the inner workings of deep learning
+    models. Additionally, advancements in hardware, such as the development of Tensor
+    Processing Units (TPUs) and quantum computing, promise to further enhance the
+    capabilities of deep learning.
+
+
+    The impact of deep learning on the financial industry is profound and far-reaching.
+    As we continue to push the boundaries of what is possible with these powerful
+    algorithms, we open up new avenues for innovation and efficiency. The subsequent
+    chapters will delve deeper into specific applications and techniques, equipping
+    you with the knowledge and tools to harness the full potential of deep learning
+    in finance.
+
+
+    # Historical Context and Evolution
+
+
+    The journey of deep learning, now a linchpin of modern artificial intelligence,
+    traces its roots back to the mid-20th century. Over decades, this field has evolved
+    through a series of pivotal milestones, driven by relentless research and technological
+    advances. Understanding its historical context provides a framework for appreciating
+    the breakthroughs that have made deep learning indispensable, especially in financial
+    analysis.
+
+
+    # Early Beginnings: The Birth of Neural Networks
+
+
+    The origins of deep learning can be traced to the 1940s, with the introduction
+    of the McCulloch-Pitts neuron by Warren McCulloch and Walter Pitts. This early
+    model, designed to mimic the neural activity in the human brain, laid the groundwork
+    for future developments. Though rudimentary by today''s standards, the McCulloch-Pitts
+    neuron was significant for its binary threshold logic, a precursor to modern neural
+    networks.
+
+
+    In the ensuing years, the concept of learning in machines gained traction. The
+    1950s witnessed the advent of the perceptron, introduced by Frank Rosenblatt.
+    The perceptron was capable of binary classification and'
+  merge: -1
+  pgno: 15
+- img_proc: false
+  md: 'learning through adjustments in its weights—a primitive form of what we now
+    call supervised learning. Despite its limitations, particularly its inability
+    to solve non-linear problems as highlighted by Marvin Minsky and Seymour Papert
+    in their 1969 book "Perceptrons," the perceptron set a critical precedent.
+
+
+    # The Winter of AI: Challenges and Setbacks
+
+
+    The period following the initial excitement around neural networks was marked
+    by disillusionment, often referred to as the "AI Winter." The limitations of early
+    models, combined with the computational constraints of the time, led to waning
+    interest and reduced funding. Researchers struggled with the complexity of training
+    multi-layer neural networks, and the lack of significant breakthroughs stymied
+    progress.
+
+
+    However, this era was not entirely devoid of progress. In the 1980s, a significant
+    breakthrough emerged with the development of the backpropagation algorithm. Introduced
+    by Geoffrey Hinton, David Rumelhart, and Ronald Williams, backpropagation provided
+    a method for efficiently training multi-layer neural networks by propagating error
+    gradients backward through the network. This algorithm addressed key challenges
+    in training deep networks and breathed new life into the field.
+
+
+    # The Resurgence: Rise of Deep Learning
+
+
+    The late 20th and early 21st centuries marked a resurgence in interest and advancements
+    in neural networks, now under the banner of "deep learning." This resurgence was
+    fueled by several factors:
+
+
+    +   1. Advancements in Hardware: The development of more powerful computing resources,
+    particularly Graphics Processing Units (GPUs), enabled the training of larger
+    and more complex models.
+
+    2. Availability of Data: The proliferation of digital data provided the vast datasets
+    necessary for training deep learning models.'
+  merge: -1
+  pgno: 16
+- img_proc: false
+  md: '3. Algorithmic Innovations: Key innovations, including convolutional neural
+    networks (CNNs) for image processing and recurrent neural networks (RNNs) for
+    sequence data, expanded the applicability of deep learning.
+
+
+    The 2006 introduction of deep belief networks (DBNs) by Geoffrey Hinton and his
+    collaborators marked another pivotal moment. DBNs demonstrated the feasibility
+    of training deep architectures, sparking renewed interest and research. This was
+    followed by the landmark success of AlexNet in 2012. Developed by Alex Krizhevsky,
+    Ilya Sutskever, and Hinton, AlexNet''s victory in the ImageNet Large Scale Visual
+    Recognition Challenge showcased the practical power of deep learning, achieving
+    unprecedented accuracy in image classification.
+
+
+    # Modern Breakthroughs: Expanding Horizons
+
+
+    The 2010s heralded a golden age for deep learning, characterized by rapid advancements
+    and expanding applications. Several key innovations during this period include:
+
+
+    +   - Generative Adversarial Networks (GANs): Introduced by Ian Goodfellow in
+    2014, GANs consist of two neural networks—a generator and a discriminator—that
+    compete against each other, leading to the generation of highly realistic synthetic
+    data. GANs have found applications in diverse fields, including image generation,
+    data augmentation, and anomaly detection.
+
+
+    +   - Sequence-to-Sequence Models: Developed for machine translation, these models,
+    including the use of Long Short-Term Memory (LSTM) networks and Gated Recurrent
+    Units (GRUs), demonstrated the ability to handle sequential data effectively.
+    This had profound implications for natural language processing (NLP) and time-series
+    forecasting.
+
+
+    +   - Transformer Models: The introduction of the Transformer model by Vaswani
+    et al. in 2017 revolutionized NLP. Unlike RNNs, transformers do not rely on sequential
+    processing, enabling more efficient training and the handling of longer contexts.
+    Models like BERT (Bidirectional Encoder'
+  merge: -1
+  pgno: 17
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 18
+- img_proc: false
+  md: "```\nNormalize the data\nfrom sklearn.preprocessing import MinMaxScaler\nscaler\
+    \ = MinMaxScaler(feature_range=(0, 1))\nprices = scaler.fit_transform(prices)\n\
+    ```\n\n```\nPrepare training data\ndef create_dataset(prices, time_step=1):\n\
+    \    X, Y = [], []\n    for i in range(len(prices) - time_step - 1):\n       \
+    \ X.append(prices[i:(i + time_step), 0])\n        Y.append(prices[i + time_step,\
+    \ 0])\n    return np.array(X), np.array(Y)\n```\n\n```\ntime_step = 60\nX_train,\
+    \ y_train = create_dataset(prices, time_step)\nX_train = X_train.reshape(X_train.shape[0],\
+    \ X_train.shape[1], 1)\n```\n\n```\nDefine the LSTM model\nmodel = Sequential([\n\
+    \    LSTM(50, return_sequences=True, input_shape=(time_step, 1)),\n    LSTM(50,\
+    \ return_sequences=False),\n    Dense(25),\n    Dense(1)\n])\n```\n\n```\nCompile\
+    \ and train the model\nmodel.compile(optimizer='adam', loss='mean_squared_error')\n\
+    model.fit(X_train, y_train, epochs=100, batch_size=32, verbose=1)\n```"
+  merge: -1
+  pgno: 19
+- img_proc: false
+  md: '```
+
+    Make predictions
+
+    predictions = model.predict(X_train)
+
+    predictions = scaler.inverse_transform(predictions)
+
+
+    Plot the results
+
+    import matplotlib.pyplot as plt
+
+
+    plt.figure(figsize=(12, 6))
+
+    plt.plot(data[''Date''], data[''Close''], label=''True Prices'')
+
+    plt.plot(data[''Date''][:len(predictions)], predictions, label=''Predicted Prices'')
+
+    plt.legend()
+
+    plt.show()
+
+    ...
+
+    ```
+
+
+    In this example, an LSTM model is trained on historical stock prices to predict
+    future values. The model''s ability to capture temporal dependencies makes it
+    particularly suited for time-series forecasting, a common task in financial analysis.
+
+
+    # Challenges
+
+
+    While deep learning has achieved remarkable success, it is not without challenges.
+    Training deep networks requires significant computational resources and large
+    amounts of data. Moreover, deep learning models are often considered "black boxes,"
+    with their decision-making processes being opaque. This lack of interpretability
+    can be problematic, especially in fields like finance where understanding the
+    rationale behind predictions is crucial.
+
+
+    To address these challenges, ongoing research focuses on developing explainable
+    AI (XAI) techniques, which aim to make the inner workings of deep learning models
+    more transparent. Additionally, advancements in hardware, such as the development
+    of Tensor Processing Units (TPUs) and'
+  merge: -1
+  pgno: 20
+- img_proc: false
+  md: 'the exploration of quantum computing, promise to further enhance the capabilities
+    of deep learning.
+
+
+    The evolution of deep learning, from its early beginnings to its present-day prominence,
+    is a testament to the relentless pursuit of innovation in artificial intelligence.
+    As we continue to push the boundaries of what is possible, deep learning holds
+    the potential to revolutionize various industries, including finance. By understanding
+    its historical context, we can better appreciate the breakthroughs that have shaped
+    this field and be better prepared to navigate its future developments.
+
+
+    # Importance in Modern Financial Analysis
+
+
+    Financial markets today are more dynamic and interconnected than ever before.
+    The sheer volume and variety of data generated daily—from transaction records
+    and market indices to news articles and social media posts—render traditional
+    analytical methods insufficient. Enter deep learning, a subset of machine learning
+    characterized by its ability to learn and model complex patterns through artificial
+    neural networks. This technology has become indispensable in modern financial
+    analysis, providing unprecedented accuracy, efficiency, and predictive power.
+
+
+    # Enhancing Predictive Analytics
+
+
+    Predictive analytics has always been a cornerstone of financial decision-making.
+    Traditional models—such as linear regression, time-series analysis, and econometric
+    models—have served well but often fall short in capturing the non-linear and relationships
+    within financial data. Deep learning models, on the other hand, excel in this
+    domain. They can process vast amounts of data, identify subtle patterns, and make
+    highly accurate predictions.
+
+
+    Consider the task of stock price prediction. Unlike traditional methods that may
+    rely on a limited set of features, deep learning models can incorporate a wide
+    array of inputs, including historical prices, trading volumes,'
+  merge: -1
+  pgno: 21
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 22
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 23
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 24
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 25
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 26
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 27
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 28
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 29
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 30
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 31
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 32
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 33
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 34
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 35
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 36
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 37
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 38
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 39
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 40
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 41
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 42
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 43
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 44
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 45
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 46
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 47
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 48
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 49
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 50
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 51
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 52
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 53
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 54
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 55
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 56
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 57
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 58
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 59
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 60
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 61
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 62
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 63
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 64
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 65
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 66
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 67
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 68
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 69
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 70
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 71
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 72
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 73
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 74
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 75
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 76
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 77
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 78
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 79
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 80
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 81
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 82
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 83
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 84
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 85
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 86
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 87
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 88
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 89
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 90
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 91
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 92
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 93
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 94
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 95
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 96
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 97
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 98
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 99
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 100
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 101
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 102
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 103
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 104
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 105
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 106
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 107
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 108
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 109
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 110
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 111
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 112
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 113
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 114
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 115
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 116
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 117
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 118
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 119
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 120
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 121
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 122
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 123
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 124
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 125
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 126
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 127
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 128
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 129
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 130
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 131
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 132
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 133
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 134
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 135
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 136
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 137
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 138
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 139
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 140
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 141
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 142
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 143
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 144
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 145
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 146
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 147
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 148
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 149
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 150
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 151
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 152
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 153
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 154
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 155
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 156
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 157
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 158
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 159
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 160
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 161
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 162
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 163
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 164
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 165
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 166
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 167
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 168
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 169
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 170
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 171
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 172
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 173
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 174
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 175
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 176
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 177
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 178
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 179
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 180
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 181
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 182
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 183
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 184
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 185
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 186
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 187
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 188
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 189
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 190
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 191
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 192
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 193
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 194
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 195
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 196
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 197
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 198
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 199
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 200
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 201
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 202
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 203
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 204
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 205
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 206
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 207
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 208
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 209
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 210
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 211
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 212
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 213
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 214
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 215
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 216
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 217
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 218
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 219
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 220
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 221
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 222
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 223
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 224
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 225
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 226
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 227
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 228
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 229
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 230
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 231
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 232
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 233
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 234
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 235
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 236
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 237
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 238
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 239
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 240
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 241
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 242
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 243
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 244
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 245
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 246
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 247
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 248
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 249
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 250
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 251
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 252
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 253
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 254
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 255
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 256
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 257
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 258
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 259
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 260
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 261
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 262
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 263
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 264
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 265
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 266
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 267
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 268
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 269
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 270
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 271
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 272
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 273
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 274
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 275
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 276
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 277
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 278
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 279
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 280
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 281
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 282
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 283
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 284
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 285
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 286
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 287
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 288
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 289
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 290
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 291
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 292
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 293
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 294
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 295
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 296
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 297
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 298
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 299
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 300
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 301
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 302
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 303
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 304
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 305
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 306
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 307
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 308
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 309
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 310
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 311
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 312
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 313
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 314
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 315
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 316
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 317
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 318
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 319
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 320
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 321
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 322
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 323
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 324
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 325
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 326
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 327
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 328
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 329
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 330
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 331
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 332
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 333
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 334
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 335
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 336
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 337
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 338
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 339
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 340
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 341
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 342
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 343
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 344
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 345
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 346
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 347
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 348
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 349
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 350
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 351
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 352
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 353
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 354
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 355
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 356
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 357
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 358
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 359
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 360
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 361
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 362
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 363
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 364
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 365
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 366
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 367
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 368
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 369
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 370
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 371
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 372
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 373
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 374
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 375
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 376
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 377
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 378
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 379
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 380
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 381
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 382
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 383
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 384
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 385
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 386
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 387
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 388
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 389
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 390
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 391
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 392
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 393
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 394
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 395
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 396
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 397
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 398
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 399
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 400
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 401
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 402
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 403
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 404
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 405
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 406
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 407
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 408
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 409
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 410
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 411
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 412
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 413
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 414
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 415
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 416
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 417
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 418
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 419
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 420
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 421
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 422
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 423
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 424
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 425
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 426
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 427
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 428
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 429
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 430
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 431
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 432
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 433
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 434
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 435
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 436
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 437
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 438
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 439
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 440
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 441
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 442
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 443
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 444
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 445
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 446
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 447
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 448
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 449
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 450
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 451
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 452
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 453
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 454
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 455
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 456
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 457
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 458
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 459
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 460
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 461
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 462
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 463
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 464
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 465
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 466
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 467
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 468
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 469
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 470
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 471
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 472
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 473
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 474
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 475
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 476
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 477
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 478
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 479
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 480
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 481
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 482
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 483
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 484
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 485
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 486
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 487
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 488
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 489
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 490
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 491
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 492
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 493
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 494
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 495
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 496
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 497
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 498
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 499
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 500
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 501
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 502
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 503
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 504
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 505
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 506
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 507
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 508
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 509
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 510
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 511
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 512
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 513
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 514
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 515
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 516
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 517
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 518
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 519
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 520
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 521
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 522
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 523
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 524
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 525
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 526
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 527
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 528
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 529
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 530
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 531
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 532
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 533
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 534
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 535
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 536
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 537
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 538
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 539
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 540
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 541
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 542
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 543
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 544
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 545
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 546
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 547
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 548
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 549
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 550
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 551
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 552
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 553
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 554
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 555
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 556
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 557
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 558
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 559
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 560
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 561
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 562
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 563
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 564
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 565
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 566
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 567
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 568
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 569
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 570
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 571
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 572
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 573
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 574
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 575
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 576
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 577
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 578
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 579
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 580
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 581
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 582
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 583
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 584
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 585
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 586
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 587
+- img_proc: false
+  md: ''
+  merge: -1
+  pgno: 588
+toc: []

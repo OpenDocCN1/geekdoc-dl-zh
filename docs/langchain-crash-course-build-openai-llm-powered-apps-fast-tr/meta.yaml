@@ -1,0 +1,538 @@
+groups:
+- md: "# &+ $ 3 7 ( 5 , 6 3 / ( & $ , 1 6\n\nIn this walkthrough, we will show how\
+    \ to chain LLM prompts together.\n\n## Importing the Modules\n\n```python\nfrom\
+    \ langchain import LLMChain\nfrom langchain.prompts import PromptTemplate\n```\n\
+    \n## Basic Prompt Template\n\nA basic prompt template requires two inputs:\n-\
+    \ A topic\n- A language\n\n```python\nfrom langchain import OpenAI\n\nllm = OpenAI(temperature=0.5)\n\
+    ```\n\n## Creating the Chains\n\nFirst, we need to define the chains. We will\
+    \ create two chains:\n1. A chain that generates a title for a medium article based\
+    \ on a topic.\n2. A chain that generates content based on the title.\n\n### Title\
+    \ Chain\n\n```python\ntitle_template = PromptTemplate(\n    input_variables=[\"\
+    topic\", \"language\"],\n    template=\"Give me a medium article title on {topic}\
+    \ in {language}\"\n)\n\ntitle_chain = LLMChain(llm=llm, prompt=title_template)\n\
+    ```\n\n### Content Chain\n\n```python\ncontent_template = PromptTemplate(\n  \
+    \  input_variables=[\"title\"],\n    template=\"Write a medium article based on\
+    \ this title: {title}\"\n)\n\ncontent_chain = LLMChain(llm=llm, prompt=content_template)\n\
+    ```\n\n## Chaining the Chains\n\nNow, we can chain the two chains together. The\
+    \ output of the title chain will be the input to the content chain.\n\n```python\n\
+    from langchain.chains import SimpleSequentialChain\n\noverall_chain = SimpleSequentialChain(\n\
+    \    chains=[title_chain, content_chain],\n    verbose=True\n)\n```\n\n## Running\
+    \ the Chains\n\nFinally, we can run the overall chain with a topic and language.\n\
+    \n```python\nresult = overall_chain.run(topic=\"aeroplane\", language=\"english\"\
+    )\nprint(result)\n```\n\n### Output\n\nThe output will be a medium article about\
+    \ aeroplanes in English.\n\n## Extending the Chains\n\nWe can easily extend this\
+    \ pattern to add more chains. For example, we could add a chain that generates\
+    \ an introduction, a chain that generates the body, and a chain that generates\
+    \ a conclusion.\n\n### Single Chain Example\n\n```python\nfrom langchain import\
+    \ OpenAI\nfrom langchain.prompts import PromptTemplate\nfrom langchain.chains\
+    \ import LLMChain\n\nllm = OpenAI(temperature=0.5)\n\nprompt = PromptTemplate(\n\
+    \    input_variables=[\"topic\"],\n    template=\"Give me a short poem about {topic}\"\
+    \n)\n\nchain = LLMChain(llm=llm, prompt=prompt)\n\nresult = chain.run(topic=\"\
+    life\")\nprint(result)\n```\n\n### Parallel Chains Example\n\nWe can also run\
+    \ chains in parallel. For example, we could generate a title and a summary at\
+    \ the same time.\n\n```python\nfrom langchain.chains import ParallelChain\n\n\
+    title_chain = LLMChain(llm=llm, prompt=title_template)\nsummary_chain = LLMChain(llm=llm,\
+    \ prompt=summary_template)\n\nparallel_chain = ParallelChain(\n    chains=[title_chain,\
+    \ summary_chain],\n    input_variables=[\"topic\", \"language\"]\n)\n\nresult\
+    \ = parallel_chain.run(topic=\"aeroplane\", language=\"english\")\nprint(result)\n\
+    ```\n\n## Conclusion\n\nChains are a powerful way to build complex LLM applications.\
+    \ By combining simple chains, we can create sophisticated workflows that can perform\
+    \ a wide variety of tasks."
+  mdcn: "\n# &+ $ 3 7 ( 5 , 6 3 / ( & $ , 1 6\n\n在本指南中，我们将展示如何将LLM提示链接在一起。\n\n## 导入模块\n\
+    \n```python\nfrom langchain import LLMChain\nfrom langchain.prompts import PromptTemplate\n\
+    ```\n\n## 基本提示模板\n\n一个基本的提示模板需要两个输入：\n- 一个主题\n- 一种语言\n\n```python\nfrom langchain\
+    \ import OpenAI\n\nllm = OpenAI(temperature=0.5)\n```\n\n## 创建链\n\n首先，我们需要定义这些链。我们将创建两个链：\n\
+    1. 一个根据主题生成Medium文章标题的链。\n2. 一个根据标题生成内容的链。\n\n### 标题链\n\n```python\ntitle_template\
+    \ = PromptTemplate(\n    input_variables=[\"topic\", \"language\"],\n    template=\"\
+    Give me a medium article title on {topic} in {language}\"\n)\n\ntitle_chain =\
+    \ LLMChain(llm=llm, prompt=title_template)\n```\n\n### 内容链\n\n```python\ncontent_template\
+    \ = PromptTemplate(\n    input_variables=[\"title\"],\n    template=\"Write a\
+    \ medium article based on this title: {title}\"\n)\n\ncontent_chain = LLMChain(llm=llm,\
+    \ prompt=content_template)\n```\n\n## 链接链\n\n现在，我们可以将两个链链接在一起。标题链的输出将作为内容链的输入。\n\
+    \n```python\nfrom langchain.chains import SimpleSequentialChain\n\noverall_chain\
+    \ = SimpleSequentialChain(\n    chains=[title_chain, content_chain],\n    verbose=True\n\
+    )\n```\n\n## 运行链\n\n最后，我们可以使用一个主题和一种语言来运行整个链。\n\n```python\nresult = overall_chain.run(topic=\"\
+    aeroplane\", language=\"english\")\nprint(result)\n```\n\n### 输出\n\n输出将是一篇关于飞机的英文Medium文章。\n\
+    \n## 扩展链\n\n我们可以轻松地扩展此模式以添加更多链。例如，我们可以添加一个生成引言的链，一个生成正文的链，以及一个生成结论的链。\n\n### 单链示例\n\
+    \n```python\nfrom langchain import OpenAI\nfrom langchain.prompts import PromptTemplate\n\
+    from langchain.chains import LLMChain\n\nllm = OpenAI(temperature=0.5)\n\nprompt\
+    \ = PromptTemplate(\n    input_variables=[\"topic\"],\n    template=\"Give me\
+    \ a short poem about {topic}\"\n)\n\nchain = LLMChain(llm=llm, prompt=prompt)\n\
+    \nresult = chain.run(topic=\"life\")\nprint(result)\n```\n\n### 并行链示例\n\n我们也可以并行运行链。例如，我们可以同时生成一个标题和一个摘要。\n\
+    \n```python\nfrom langchain.chains import ParallelChain\n\ntitle_chain = LLMChain(llm=llm,\
+    \ prompt=title_template)\nsummary_chain = LLMChain(llm=llm, prompt=summary_template)\n\
+    \nparallel_chain = ParallelChain(\n    chains=[title_chain, summary_chain],\n\
+    \    input_variables=[\"topic\", \"language\"]\n)\n\nresult = parallel_chain.run(topic=\"\
+    aeroplane\", language=\"english\")\nprint(result)\n```\n\n## 结论\n\n链是构建复杂LLM应用程序的一种强大方式。通过组合简单的链，我们可以创建能够执行各种任务的复杂工作流。\n"
+  merge: -1
+  raw:
+  - '[PAGE 0]
+
+
+    # &+ $ 3 7 ( 5 , 6 3 / ( & $ , 1 6
+
+
+    , Q W K L V I Z K H D Z L W K D U G H O Y H L Q W R F K D L Q V E I D S S S N
+    P S R U W / / 0 & K D L Q Z L W K
+
+
+    L P S R U W R V
+
+    I U R P D S L N H \ L P S R U W D S L N H \
+
+
+    L P S R U W V W U H D P O L W D V V W
+
+    I U R P O D Q J F K D L Q O O P V L P S R U W 2 S H Q $,
+
+    I U R P O D Q J F K D L Q S U R P S N O H Q H U W 3 U R P S W 7
+
+    I R P O D Q J F K D L Q F K D L Q V L P S R U W / / 0 & K D L Q
+
+
+    % X W I L U V W Z K \ G R Z H Q H H G F K D L Q V "
+
+
+    : K L O H R X U O D Q J X D J H P R G H O V F D Q K D Q G O H F R Q V W U D L
+    Q H G Z K H Q R S H U D W L Q J L Q L V R O I / / 0 V I R U V W U D L J K W L
+    R U Z D U G W D V N V X V L Q O D Q J X D J H P R G H O D Q G R H W D L Q O Q
+    J X J R U U H H V F W D V N V Z H O O Q H H G F K D L Q V V W D U W L Q J Z :
+    H Y H D O U H D G \ L P S R U W H G R X U / / 0 & R D G L Q
+
+
+    I U R P O D Q J F K D L Q F K D L Q L P S R U W / / 0 & K D L Q
+
+
+    R V H Q Y L U R Q > 2 3 ( 1 $ , B $ 3 , B . ( < @ D S L N H \
+
+
+    V W W L W O H 0 H G L X P $ U W L F O H * H Q H U D W R U W R S L F V W W H [
+    W B L Q S X W , Q S X W \ R X U W R S L F R I L Q W H U H O D Q J X D J H V W
+    W H [ W B L Q S X W , Q S X W O D Q J X D J H
+
+
+    W L W O H B W H P S Q H W O H W 3 U R P S W 7 L Q S X W B Y D U L D E O H V >
+    W R S L F O D Q J X D J H @ W H P S O D W H * L Y H P H P H G L X P D U W L F
+    O H W L W O H R Q ^ W R
+
+
+    O O P 2 S H Q $ , W H P S H U D W X U H W L W O H B F K D L Q / / 0 & K D L Q
+    S O N H W R O W O U P B W H P S O N H W H Y H U R V F
+
+
+    L I W R S L F U H V R Q V H O O P W L W O H B W H P S O D W H I R U P D W W R
+    S L F W R S U H V R Q V H W L W O H B F K D L Q U X Q ^ W R S L F W R S L F O
+    D Q J X V W Z U L W H U H V R Q V H'
+  - '[PAGE 1]
+
+
+    &RGH ([SODQDWLRQ
+
+    VW WLWOH 0HGLXP $UWLFOH *HQHUDWRU
+
+    WRSLF VW WH[WBLQSXW ,QSXW \RXU WRSLF RI LQWHUHVW
+
+    ODQJXDJH VW WH[WBLQSXW ,QSXW ODQJXDJH
+
+
+    ,Q RXU 6WUHDPOLW LQWHUIDFH ZH OHW X
+
+    ZLWK WH[W LQSXWV
+
+
+    WLWOHBFKDLQ //0 & KHPQLWODZ ZDWDYHULWBWLRQVOLPWLQJ
+
+    $IWHU FUHDWLQJ D 2SHQ$, LQYRNLQJ ZH
+
+    WLWOHBFKDLQ 7KLV FKDLQ H[SHFWV ERZV
+
+
+    ~~UHVRXUVH OOP WLWOHBUHVRXUFH IRUPDWLQJ WRSLFUHVXOWV WRV~~
+
+    UHVRXUVH WLWOHBFKDLQ UXQ ^ WRSLF WRSLF ODQJXDJH
+
+
+    ,QYRNLQJ RI GLUHFWO\ LQYRNLQJ WKH //0 :
+
+    ZKH FKDLQ LWVHOI
+
+    % H[DFXWLRQ RXU WLWOH UHVRXUFH UHTXLULQJ
+
+    /DWD WHOO GHYHORSHUV KRZ WR H[SHFW
+
+
+    5XQQLQJ RXU $$$
+
+
+    # Medium Article Generator
+
+
+    Input your topic of interest
+
+
+    aeroplane
+
+
+    Input language
+
+
+    english
+
+
+    "The History and Evolution of the Modern Aeroplane"
+
+
+    6SHFLI\ D WRSLF RI LQWHUHVW DQG LQSXW
+
+    DUWLFOH WLWOH DV UHVRXUFH'
+  - '[PAGE 2]
+
+
+    # Medium Article Generator
+
+
+    Input your topic of interest
+
+
+    aeroplane
+
+
+    Input language
+
+
+    german
+
+
+    > "Fliegen wie ein Vogel: Alles über Aeroplanflüge"
+
+
+    ```
+
+    ,I \RX REVHUYH WKH WHUPLQDO ZKLOH WK
+
+    GHWDLOLQJ WKH FKDOLQ V\HURX[FWLRQW LW.
+
+    WLWOHBFKDLQ //0&KDLQ OOP OY\R\XHFWLW WLWOHBWH
+
+
+    > Entering new LLMChain chain...
+
+    Prompt after formatting:
+
+    Give me medium article title on aeroplane in english
+
+
+    > Finished chain.
+
+
+    > Entering new LLMChain chain...
+
+    Prompt after formatting:
+
+    Give me medium article title on aeroplane in german
+
+
+    > Finished chain.
+
+    ```
+
+
+    # 6LQJOH DQXDWLQJ QH
+
+
+    ,I ZH VLPSOLI\ RXU LQSXW WR MXVW D VLC
+
+    SDUDPHWHU WKH FKDOLQ V\HURX[FWLRQ EH
+
+
+    ```
+
+    IURP ODQJKXDLQJ FKDOLQ LPSRUW //0&KDLQ
+
+    RV HQYLURQ > 23(1$,B$3,B.(< @ DSLNH\
+
+    VW WLWOH 0HGLXP $XWLEOH *HQHUDWRU
+
+    WRXUI VW WH[WBLQSXW ,QSXW \RXU WRXRI IL U\LQWHU
+
+    ODQJXDJH VW WH[WBLQSXW ,QSXW ODQJXDJH
+
+    WLWOHBWHPSODWH RQO\YHFWLW RQO\YHFWLW
+
+    ```
+
+
+    WLWOHBWHPSODWH LV YHU\ VLPSOH LURU RQH
+
+    LQSXW YDULDEOH LV DOO WKDW LV QHHGHG L
+
+    WZLFOH V\E\DULH EXLWKODMHQ\XU V\HURX[H
+
+    WHPSODWH *LYH PH PHGLXP DQJOH ODQJXDJH RQ ^ZRU'
+  - '[PAGE 3]
+
+
+    OOP 2SHQ$, WHPSHUDWXUH
+
+
+    WLWOBFKDLQ //0&KDLQ OOP OOP SURPHV W WLWOBWH
+
+
+    LI WRSLF
+
+
+    +   - UHVSROVH WLWKHOHFKDLQ UXQ
+
+    - VW ZULWH UHVSROVH
+
+
+    ,QWLWOBFKQVW HUUXQLQJ RI **D** GLVWULEXWLRQ QHWZRUN OLMHV
+
+
+    ,Q VXEPLWWLQJ FKDLQ DV XFKDV ORZOHYHO OQXUJH ILOLQJ VDLPSV
+
+
+    FKDLQ 7KH\ UH HDY\ WRDQGW SORIWHU VHQHV EDVDLU LOI
+
+
+    RSHUDWLQJ ZH RIWHQ QHHG WR XHUVHW
+
+
+    LQ WKH QH[W FKDLQ'
+pages:
+- img_proc: true
+  md: '# &+ $ 3 7 ( 5 , 6 3 / ( & $ , 1 6
+
+
+    , Q W K L V I Z K H D Z L W K D U G H O Y H L Q W R F K D L Q V E I D S S S N
+    P S R U W / / 0 & K D L Q Z L W K
+
+
+    L P S R U W R V
+
+    I U R P D S L N H \ L P S R U W D S L N H \
+
+
+    L P S R U W V W U H D P O L W D V V W
+
+    I U R P O D Q J F K D L Q O O P V L P S R U W 2 S H Q $,
+
+    I U R P O D Q J F K D L Q S U R P S N O H Q H U W 3 U R P S W 7
+
+    I R P O D Q J F K D L Q F K D L Q V L P S R U W / / 0 & K D L Q
+
+
+    % X W I L U V W Z K \ G R Z H Q H H G F K D L Q V "
+
+
+    : K L O H R X U O D Q J X D J H P R G H O V F D Q K D Q G O H F R Q V W U D L
+    Q H G Z K H Q R S H U D W L Q J L Q L V R O I / / 0 V I R U V W U D L J K W L
+    R U Z D U G W D V N V X V L Q O D Q J X D J H P R G H O D Q G R H W D L Q O Q
+    J X J R U U H H V F W D V N V Z H O O Q H H G F K D L Q V V W D U W L Q J Z :
+    H Y H D O U H D G \ L P S R U W H G R X U / / 0 & R D G L Q
+
+
+    I U R P O D Q J F K D L Q F K D L Q L P S R U W / / 0 & K D L Q
+
+
+    R V H Q Y L U R Q > 2 3 ( 1 $ , B $ 3 , B . ( < @ D S L N H \
+
+
+    V W W L W O H 0 H G L X P $ U W L F O H * H Q H U D W R U W R S L F V W W H [
+    W B L Q S X W , Q S X W \ R X U W R S L F R I L Q W H U H O D Q J X D J H V W
+    W H [ W B L Q S X W , Q S X W O D Q J X D J H
+
+
+    W L W O H B W H P S Q H W O H W 3 U R P S W 7 L Q S X W B Y D U L D E O H V >
+    W R S L F O D Q J X D J H @ W H P S O D W H * L Y H P H P H G L X P D U W L F
+    O H W L W O H R Q ^ W R
+
+
+    O O P 2 S H Q $ , W H P S H U D W X U H W L W O H B F K D L Q / / 0 & K D L Q
+    S O N H W R O W O U P B W H P S O N H W H Y H U R V F
+
+
+    L I W R S L F U H V R Q V H O O P W L W O H B W H P S O D W H I R U P D W W R
+    S L F W R S U H V R Q V H W L W O H B F K D L Q U X Q ^ W R S L F W R S L F O
+    D Q J X V W Z U L W H U H V R Q V H'
+  merge: -1
+  pgno: 0
+- img_proc: true
+  md: '&RGH ([SODQDWLRQ
+
+    VW WLWOH 0HGLXP $UWLFOH *HQHUDWRU
+
+    WRSLF VW WH[WBLQSXW ,QSXW \RXU WRSLF RI LQWHUHVW
+
+    ODQJXDJH VW WH[WBLQSXW ,QSXW ODQJXDJH
+
+
+    ,Q RXU 6WUHDPOLW LQWHUIDFH ZH OHW X
+
+    ZLWK WH[W LQSXWV
+
+
+    WLWOHBFKDLQ //0 & KHPQLWODZ ZDWDYHULWBWLRQVOLPWLQJ
+
+    $IWHU FUHDWLQJ D 2SHQ$, LQYRNLQJ ZH
+
+    WLWOHBFKDLQ 7KLV FKDLQ H[SHFWV ERZV
+
+
+    ~~UHVRXUVH OOP WLWOHBUHVRXUFH IRUPDWLQJ WRSLFUHVXOWV WRV~~
+
+    UHVRXUVH WLWOHBFKDLQ UXQ ^ WRSLF WRSLF ODQJXDJH
+
+
+    ,QYRNLQJ RI GLUHFWO\ LQYRNLQJ WKH //0 :
+
+    ZKH FKDLQ LWVHOI
+
+    % H[DFXWLRQ RXU WLWOH UHVRXUFH UHTXLULQJ
+
+    /DWD WHOO GHYHORSHUV KRZ WR H[SHFW
+
+
+    5XQQLQJ RXU $$$
+
+
+    # Medium Article Generator
+
+
+    Input your topic of interest
+
+
+    aeroplane
+
+
+    Input language
+
+
+    english
+
+
+    "The History and Evolution of the Modern Aeroplane"
+
+
+    6SHFLI\ D WRSLF RI LQWHUHVW DQG LQSXW
+
+    DUWLFOH WLWOH DV UHVRXUFH'
+  merge: -1
+  pgno: 1
+- img_proc: true
+  md: '# Medium Article Generator
+
+
+    Input your topic of interest
+
+
+    aeroplane
+
+
+    Input language
+
+
+    german
+
+
+    > "Fliegen wie ein Vogel: Alles über Aeroplanflüge"
+
+
+    ```
+
+    ,I \RX REVHUYH WKH WHUPLQDO ZKLOH WK
+
+    GHWDLOLQJ WKH FKDOLQ V\HURX[FWLRQW LW.
+
+    WLWOHBFKDLQ //0&KDLQ OOP OY\R\XHFWLW WLWOHBWH
+
+
+    > Entering new LLMChain chain...
+
+    Prompt after formatting:
+
+    Give me medium article title on aeroplane in english
+
+
+    > Finished chain.
+
+
+    > Entering new LLMChain chain...
+
+    Prompt after formatting:
+
+    Give me medium article title on aeroplane in german
+
+
+    > Finished chain.
+
+    ```
+
+
+    # 6LQJOH DQXDWLQJ QH
+
+
+    ,I ZH VLPSOLI\ RXU LQSXW WR MXVW D VLC
+
+    SDUDPHWHU WKH FKDOLQ V\HURX[FWLRQ EH
+
+
+    ```
+
+    IURP ODQJKXDLQJ FKDOLQ LPSRUW //0&KDLQ
+
+    RV HQYLURQ > 23(1$,B$3,B.(< @ DSLNH\
+
+    VW WLWOH 0HGLXP $XWLEOH *HQHUDWRU
+
+    WRXUI VW WH[WBLQSXW ,QSXW \RXU WRXRI IL U\LQWHU
+
+    ODQJXDJH VW WH[WBLQSXW ,QSXW ODQJXDJH
+
+    WLWOHBWHPSODWH RQO\YHFWLW RQO\YHFWLW
+
+    ```
+
+
+    WLWOHBWHPSODWH LV YHU\ VLPSOH LURU RQH
+
+    LQSXW YDULDEOH LV DOO WKDW LV QHHGHG L
+
+    WZLFOH V\E\DULH EXLWKODMHQ\XU V\HURX[H
+
+    WHPSODWH *LYH PH PHGLXP DQJOH ODQJXDJH RQ ^ZRU'
+  merge: -1
+  pgno: 2
+- img_proc: true
+  md: 'OOP 2SHQ$, WHPSHUDWXUH
+
+
+    WLWOBFKDLQ //0&KDLQ OOP OOP SURPHV W WLWOBWH
+
+
+    LI WRSLF
+
+
+    +   - UHVSROVH WLWKHOHFKDLQ UXQ
+
+    - VW ZULWH UHVSROVH
+
+
+    ,QWLWOBFKQVW HUUXQLQJ RI **D** GLVWULEXWLRQ QHWZRUN OLMHV
+
+
+    ,Q VXEPLWWLQJ FKDLQ DV XFKDV ORZOHYHO OQXUJH ILOLQJ VDLPSV
+
+
+    FKDLQ 7KH\ UH HDY\ WRDQGW SORIWHU VHQHV EDVDLU LOI
+
+
+    RSHUDWLQJ ZH RIWHQ QHHG WR XHUVHW
+
+
+    LQ WKH QH[W FKDLQ'
+  merge: -1
+  pgno: 3
+toc:
+- - '#'
+  - LangChain 速成课：构建 OpenAI LLM 驱动应用：使用 Python 快速构建 OpenAI LLM 驱动应用

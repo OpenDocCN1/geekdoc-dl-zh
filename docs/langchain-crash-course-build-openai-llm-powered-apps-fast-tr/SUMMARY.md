@@ -1,0 +1,2 @@
++   [LangChain 速成课：构建 OpenAI LLM 驱动应用：使用 Python 快速构建 OpenAI LLM 驱动应用](README.md)
++   [LangChain 速成课：构建 OpenAI LLM 驱动应用：使用 Python 快速构建 OpenAI LLM 驱动应用](langchain-crash-course-build-openai-llm-powered-apps-fast-tr.md)

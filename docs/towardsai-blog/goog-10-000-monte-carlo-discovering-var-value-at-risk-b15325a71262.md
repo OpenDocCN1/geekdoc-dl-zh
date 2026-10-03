@@ -1,4 +1,5 @@
-# 谷歌 10，000 蒙特卡洛，发现风险价值
+
+# 谷歌 10,000 蒙特卡洛，发现风险价值
 
 > 原文：<https://pub.towardsai.net/goog-10-000-monte-carlo-discovering-var-value-at-risk-b15325a71262?source=collection_archive---------1----------------------->
 
@@ -6,13 +7,14 @@
 
 ## 用去年的 APPL 回报率进行数百次模拟，以发现风险价值。全部代码可在我的 Github repo 获得[。](https://github.com/arditoibryan/Projects/tree/master/20200906_GOOG_Monte-Carlo)
 
-在本文中，我将对谷歌股票去年的历史数据的 RoR 执行一个被称为蒙特卡罗模拟的随机过程。在 10，000 次模拟后，我将根据我选择输入的信心水平，估计我在 GOOG 上分配的投资组合有多少处于风险之中。
+在本文中，我将对谷歌股票去年的历史数据的 RoR 执行一个被称为蒙特卡罗模拟的随机过程。在 10,000 次模拟后，我将根据我选择输入的信心水平，估计我在 GOOG 上分配的投资组合有多少处于风险之中。
 
 # 用 Alpha Vantage 下载股票价格
 
 为了下载历史股票价格，我将使用一款名为 Alpha Vantage 的软件。你需要什么:
 
 *   [您的 API 密钥](https://www.alphavantage.co/)
+
 *   运行代码的笔记本(如果您是专家，可以放在本地机器上)
 
 下载限制是可管理的:每分钟 5 个请求，每天 500 个请求。
@@ -90,7 +92,7 @@ import matplotlib.pyplot as plt
 
 ## 绘图功能
 
-我将创建两个不同的函数:第一个函数允许我将股票绘制成时间序列图(以了解价格变动)，第二个函数检查柱状图中的回报。 **graph_stock** 函数允许我一次绘制多只股票的图形。我将使用这个函数一次绘制不同的模拟图。
+我将创建两个不同的函数:第一个函数允许我将股票绘制成时间序列图(以了解价格变动)，第二个函数检查柱状图中的回报。`graph_stock` 函数允许我一次绘制多只股票的图形。我将使用这个函数一次绘制不同的模拟图。
 
 ```
 #graphing timeseries
@@ -138,7 +140,9 @@ graph_returns(returns)
 我将使用下面的函数来创建一只股票的模拟。创建一个模拟只需要三个输入:
 
 *   模拟股票的初始价格
+
 *   天数
+
 *   收益的概率分布函数
 
 有了这些参数，你就可以很好地控制整个模拟，这要归功于 pdf 以及它的方向和波动性。
@@ -165,7 +169,7 @@ def simulate_stock(initial_price, days, pdf): def create_empty_df(days):
 
 ## 创建模拟数据集
 
-使用蒙特卡罗方法的真正价值不在于进行随机模拟，而在于进行成千上万次模拟。使用函数 **create_simulation，**我可以创建任意多的模拟。我将传递 pdf _ probabilty 分布函数作为参数，因为它将被传递给 **simulate_stock** 函数。
+使用蒙特卡罗方法的真正价值不在于进行随机模拟，而在于进行成千上万次模拟。使用函数 `create_simulation`，我可以创建任意多的模拟。我将传递 pdf 概率分布函数作为参数，因为它将被传递给 `simulate_stock` 函数。
 
 ```
 def create_simulation(n_iter, pdf):
@@ -191,15 +195,16 @@ def create_simulation(n_iter, pdf):
 
 # 具有可用回报的蒙特卡洛
 
-为了模拟每个分布，我将使用 GOOG 股票去年的 RoR 回报率。这将作为我的 pdf _ 概率分布函数。**我将简单地从分布中选取随机值，而不是使用 GOOG 股票参数(均值、标准差、alpha)** 重新创建高斯函数。此外，这是一种有效的概率方法。我将进一步解释我为什么做这个决定。
+为了模拟每个分布，我将使用 GOOG 股票去年的 RoR 回报率。这将作为我的 pdf 概率分布函数。**我将简单地从分布中选取随机值，而不是使用 GOOG 股票参数(均值、标准差、alpha)** 重新创建高斯函数。此外，这是一种有效的概率方法。我将进一步解释我为什么做这个决定。
 
 ![](img/9aff4b6155ea129c8a0dbd2095f45cfc.png)
 
 谷歌的回报，1 年
 
-因为我已经准备好了函数，所以我将简单地调用 **create_simulation** 函数来创建 n 个模拟。在这种情况下，如果您查看 **create_simulation** 函数的参数:
+因为我已经准备好了函数，所以我将简单地调用 `create_simulation` 函数来创建 n 个模拟。在这种情况下，如果您查看 `create_simulation` 函数的参数:
 
 *   100 代表我希望在数据集+ 1 基准中的模拟总数
+
 *   概率分布函数是 GOOG 的回报，我会从中随机挑选
 
 ```
@@ -251,7 +256,7 @@ float(x[0].sample(n=1))simulation_gen = create_simulation(100, x[0])
 simulation_gen
 ```
 
-我将遵循第一次实验的相同步骤。我将创建 100 个蒙特卡洛模拟，并将使用 x[0]作为 pdf，软件将从中随机选择 RoR。
+我将遵循第一次实验的相同步骤。我将创建 100 个蒙特卡洛模拟，并将使用 `x[0]` 作为 pdf，软件将从中随机选择 RoR。
 
 ![](img/a24be7c36970d169c1af9cc5983c4002.png)
 
@@ -281,12 +286,18 @@ graph_stocks(simulation_gen)
 
 为了找到风险 VaR 值，或者我确信在一定程度上我会损失的整个投资组合的最大百分比，我将使用收益总体的百分位数。
 
+
+
 ```
-import numpy as npprint('VaR')#VaR at 90%
+import numpy as np
+print('VaR')
+#VaR at 90%
 price = np.quantile(sorted(simulation_real.loc['2020-12-18 00:00:00']), 1-.90)
-print('.90:', (price/1557)-1)#VaR at 95%
+print('.90:', (price/1557)-1)
+#VaR at 95%
 price = np.quantile(sorted(simulation_real.loc['2020-12-18 00:00:00']), 1-.95)
-print('.95:', (price/1557)-1)#VaR at 99%
+print('.95:', (price/1557)-1)
+#VaR at 99%
 price = np.quantile(sorted(simulation_real.loc['2020-12-18 00:00:00']), 1-.99)
 print('.99:', (price/1557)-1)
 ```

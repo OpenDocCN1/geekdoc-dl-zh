@@ -1,3 +1,5 @@
+
+
 # 用 OpenCV 保存关键事件视频剪辑
 
 > 原文：<https://pyimagesearch.com/2016/02/29/saving-key-event-video-clips-with-opencv/>
@@ -6,9 +8,9 @@
 
 上周的博客文章教我们如何使用 OpenCV 和 Python 将视频写入文件。这是一项了不起的技能，但它也提出了一个问题:
 
-> ***我如何把包含*******有趣事件的*** **视频剪辑到文件中而不是把***** ****整个视频** ***？*****
+> ***我如何把包含有趣事件的视频剪辑到文件中而不是把整个视频？***
 
- **在这种情况下，总体目标是构建一个 ***视频梗概*** ，将视频流中最关键、最显著、最有趣的部分提取到一系列短视频文件中。
+在这种情况下，总体目标是构建一个 ***视频梗概*** ，将视频流中最关键、最显著、最有趣的部分提取到一系列短视频文件中。
 
 什么真正定义了“关键或有趣的事件”完全取决于您和您的应用程序。关键事件的潜在示例包括:
 
@@ -43,8 +45,8 @@
 
 此外，我们的实现将具有许多理想的特性，包括:
 
-1.  在 动作发生前几秒 ***向我们的视频文件写入帧。***
-2.  在 动作结束后几秒钟 ***编写帧文件——在这两种情况下，我们的目标不仅是捕捉*整个事件*，还包括事件*的*上下文。***
+1.  在动作发生前几秒 ***向我们的视频文件写入帧。***
+2.  在动作结束后几秒钟 ***编写帧文件——在这两种情况下，我们的目标不仅是捕捉*整个事件*，还包括事件*的*上下文。***
 3.  利用线程来确保我们的主程序在输入流和输出视频剪辑文件上执行 I/O 时不会变慢。
 4.  利用内置的 Python 数据结构，比如`deque`和`Queue`，所以我们不需要依赖外部库(当然，除了 OpenCV 和 [imutils](https://github.com/jrosebr1/imutils) )。
 
@@ -58,7 +60,6 @@
 |    |--- __init__.py
 |    |--- keyclipwriter.py
 |--- save_key_events.py
-
 ```
 
 在`pyimagesearch`模块中，我们将在`keyclipwriter.py`文件中定义一个名为`KeyClipWriter`的类。这个类将处理从一个输入视频流中接收帧，并以一种安全、高效和线程化的方式将它们写入文件。
@@ -71,7 +72,7 @@
 
 本课中的代码在技术上与 Python 2.7 的*兼容(同样，假设你使用的是带有 OpenCV 3 绑定的 Python 2.7)，但是你需要修改一些`import`语句(我会在后面指出)。*
 
- *### 使用 OpenCV 将关键/有趣的视频剪辑写入文件
+### 使用 OpenCV 将关键/有趣的视频剪辑写入文件
 
 让我们开始复习我们的`KeyClipWriter`课:
 
@@ -98,7 +99,6 @@ class KeyClipWriter:
 		self.writer = None
 		self.thread = None
 		self.recording = False
-
 ```
 
 我们从在**2-6 行**导入我们需要的 Python 包开始。本教程假设你使用的是 Python 3，所以如果你使用的是 Python 2.7，你需要将**第 4 行**从`from queue import Queue`改为简单的`import Queue`。
@@ -126,7 +126,6 @@ class KeyClipWriter:
 		# if we are recording, update the queue as well
 		if self.recording:
 			self.Q.put(frame)
-
 ```
 
 `update`函数需要一个参数，即从视频流中读取的`frame`。我们获取这个`frame`，并将其存储在我们的`frames`缓冲区中(**第 26 行**)。如果我们已经处于录制模式，我们还会将`frame`存储在`Queue`中，这样它就可以刷新到视频文件(**第 29 行和第 30 行**)。
@@ -152,7 +151,6 @@ class KeyClipWriter:
 		self.thread = Thread(target=self.write, args=())
 		self.thread.daemon = True
 		self.thread.start()
-
 ```
 
 首先，我们更新我们的`recording`布尔值来表明我们处于“记录模式”。然后，我们使用提供给`start`方法的`outputPath`、`fourcc`和`fps`以及帧空间尺寸(即宽度和高度)来初始化`cv2.VideoWriter`。关于`cv2.VideoWriter`参数的完整回顾，[请参考这篇博文](https://pyimagesearch.com/2016/02/22/writing-to-video-with-opencv/)。
@@ -182,7 +180,6 @@ class KeyClipWriter:
 			# so we don't waste CPU cycles
 			else:
 				time.sleep(self.timeout)
-
 ```
 
 第 53 行开始一个无限循环，将继续轮询新帧并将它们写入文件，直到我们的视频录制完成。
@@ -201,7 +198,6 @@ class KeyClipWriter:
 		while not self.Q.empty():
 			frame = self.Q.get()
 			self.writer.write(frame)
-
 ```
 
 当视频录制完成后，我们需要立即将所有帧刷新到文件中时，就会使用这样的方法。
@@ -217,7 +213,6 @@ class KeyClipWriter:
 		self.thread.join()
 		self.flush()
 		self.writer.release()
-
 ```
 
 这个方法表示记录已经完成，将 writer 线程与主脚本连接，将`Q`中的剩余帧刷新到文件，最后释放`cv2.VideoWriter`指针。
@@ -240,12 +235,18 @@ class KeyClipWriter:
 
 ```py
 $ pip install imutils
-
 ```
 
 这将确保您可以使用`VideoStream`类来创建对内置/USB 网络摄像头和 Raspberry Pi 摄像头模块的[统一访问。](https://pyimagesearch.com/2016/01/04/unifying-picamera-and-cv2-videocapture-into-a-single-class-with-opencv/)
 
 让我们开始吧。打开`save_key_events.py`文件并插入以下代码:
+
+
+
+
+# 视频关键事件提取与保存
+
+## 导入必要的包
 
 ```py
 # import the necessary packages
@@ -256,7 +257,11 @@ import datetime
 import imutils
 import time
 import cv2
+```
 
+## 解析命令行参数
+
+```py
 # construct the argument parse and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-o", "--output", required=True,
@@ -270,18 +275,17 @@ ap.add_argument("-c", "--codec", type=str, default="MJPG",
 ap.add_argument("-b", "--buffer-size", type=int, default=32,
 	help="buffer size of video clip writer")
 args = vars(ap.parse_args())
-
 ```
 
-**第 2-8 行**导入我们需要的 Python 包，而**第 11-22 行**解析我们的命令行参数。下面详细介绍了一组命令行参数:
+第 2-8 行导入我们需要的 Python 包，而第 11-22 行解析我们的命令行参数。下面详细介绍了一组命令行参数：
 
-*   `--output`:这是到*输出目录*的路径，我们将在这里存储输出的视频剪辑。
-*   `--picamera`:如果你想使用你的 Raspberry Pi 摄像头(而不是内置/USB 摄像头)，那么提供一个值`--picamera 1`。你可以在这篇文章中阅读更多关于访问内置/USB 网络摄像头和 Raspberry Pi 摄像头模块的信息(无需更改一行代码)[。](https://pyimagesearch.com/2016/01/04/unifying-picamera-and-cv2-videocapture-into-a-single-class-with-opencv/)
-*   `--fps`:此开关控制输出视频的所需 FPS。这个值应该类似于您的图像处理管道每秒可以处理的帧数。
-*   `--codec`:输出视频剪辑的 [FourCC](http://www.fourcc.org/codecs.php) 编解码器。更多信息请见[前贴](https://pyimagesearch.com/2016/02/22/writing-to-video-with-opencv/)。
-*   `--buffer-size`:内存缓冲区的大小，用于存储摄像头传感器最近轮询的帧。较大的`--buffer-size`将允许在输出视频剪辑中包含“关键事件”前后的更多上下文，而较小的`--buffer-size`将在“关键事件”前后存储较少的帧。
+- `--output`：这是到*输出目录*的路径，我们将在这里存储输出的视频剪辑。
+- `--picamera`：如果你想使用你的 Raspberry Pi 摄像头（而不是内置/USB 摄像头），那么提供一个值`--picamera 1`。你可以在这篇文章中阅读更多关于访问内置/USB 网络摄像头和 Raspberry Pi 摄像头模块的信息（无需更改一行代码）[。](https://pyimagesearch.com/2016/01/04/unifying-picamera-and-cv2-videocapture-into-a-single-class-with-opencv/)
+- `--fps`：此开关控制输出视频的所需 FPS。这个值应该类似于您的图像处理管道每秒可以处理的帧数。
+- `--codec`：输出视频剪辑的 [FourCC](http://www.fourcc.org/codecs.php) 编解码器。更多信息请见[前贴](https://pyimagesearch.com/2016/02/22/writing-to-video-with-opencv/)。
+- `--buffer-size`：内存缓冲区的大小，用于存储摄像头传感器最近轮询的帧。较大的`--buffer-size`将允许在输出视频剪辑中包含“关键事件”前后的更多上下文，而较小的`--buffer-size`将在“关键事件”前后存储较少的帧。
 
-让我们执行一些初始化:
+## 初始化视频流
 
 ```py
 # initialize the video stream and allow the camera sensor to
@@ -299,16 +303,15 @@ greenUpper = (64, 255, 255)
 # frames that have *not* contained any action
 kcw = KeyClipWriter(bufSize=args["buffer_size"])
 consecFrames = 0
-
 ```
 
-**第 26-28 行**初始化我们的`VideoStream`并允许摄像机传感器预热。
+第 26-28 行初始化我们的`VideoStream`并允许摄像机传感器预热。
 
-从那里，**行 32 和 33** 定义了 HSV 颜色空间中绿色球的较低和较高颜色阈值边界。关于我们如何定义这些颜色阈值的更多信息，[请看这篇文章](https://pyimagesearch.com/2015/09/14/ball-tracking-with-opencv/)。
+从那里，第 32 和 33 行定义了 HSV 颜色空间中绿色球的较低和较高颜色阈值边界。关于我们如何定义这些颜色阈值的更多信息，[请看这篇文章](https://pyimagesearch.com/2015/09/14/ball-tracking-with-opencv/)。
 
-**第 37 行**使用我们提供的`--buffer-size`实例化我们的`KeyClipWriter`，同时初始化一个整数，用于计数*没有*包含任何有趣事件的*连续帧*的数量。
+第 37 行使用我们提供的`--buffer-size`实例化我们的`KeyClipWriter`，同时初始化一个整数，用于计数*没有*包含任何有趣事件的*连续帧*的数量。
 
-我们现在准备开始处理视频流中的帧:
+## 处理视频帧
 
 ```py
 # keep looping
@@ -335,20 +338,19 @@ while True:
 	cnts = cv2.findContours(mask.copy(), cv2.RETR_EXTERNAL,
 		cv2.CHAIN_APPROX_SIMPLE)
 	cnts = imutils.grab_contours(cnts)
-
 ```
 
-在第 41 行上，我们开始循环播放视频流中的帧。**第 45 行和第 46 行**从视频流中读取下一个`frame`，然后将它的宽度调整为 600 像素。
+在第 41 行上，我们开始循环播放视频流中的帧。第 45 行和第 46 行从视频流中读取下一个`frame`，然后将它的宽度调整为 600 像素。
 
-通过稍微模糊图像，然后将图像从 RGB 颜色空间转换到 HSV 颜色空间，对第 50 和 51 行进行进一步的预处理(因此我们可以应用我们的颜色阈值)。
+通过稍微模糊图像，然后将图像从 RGB 颜色空间转换到 HSV 颜色空间，对第 50 和 51 行进行进一步的预处理（因此我们可以应用我们的颜色阈值）。
 
-使用`cv2.inRange`功能在**线 56** 上执行实际的颜色阈值处理。这个方法找到所有为`greenLower <= p <= greenUpper`的像素 *p* 。然后，我们执行一系列的腐蚀和扩张，以消除任何小斑点留在面具。
+使用`cv2.inRange`功能在第 56 行上执行实际的颜色阈值处理。这个方法找到所有为`greenLower <= p <= greenUpper`的像素 *p*。然后，我们执行一系列的腐蚀和扩张，以消除任何小斑点留在面具。
 
-最后，**行 61-63** 在阈值图像中找到轮廓。
+最后，第 61-63 行在阈值图像中找到轮廓。
 
 如果你对这个处理流程的任何一步感到困惑，我建议回到我们之前关于[球跟踪](https://pyimagesearch.com/2015/09/14/ball-tracking-with-opencv/)和[物体移动](https://pyimagesearch.com/2015/09/21/opencv-track-object-movement/)的帖子，进一步熟悉这个主题。
 
-我们现在准备检查并查看是否在我们的图像中找到了绿色球:
+## 检测绿色球
 
 ```py
 	# only proceed if at least one contour was found
@@ -375,16 +377,15 @@ while True:
 					timestamp.strftime("%Y%m%d-%H%M%S"))
 				kcw.start(p, cv2.VideoWriter_fourcc(*args["codec"]),
 					args["fps"])
-
 ```
 
-**第 66 行**进行检查以确保至少找到一个轮廓，如果找到，则**第 69 行和第 70 行**在掩模中找到最大的轮廓(根据面积)并使用该轮廓计算最小封闭圆。
+第 66 行进行检查以确保至少找到一个轮廓，如果找到，则第 69 行和第 70 行在掩模中找到最大的轮廓（根据面积）并使用该轮廓计算最小封闭圆。
 
-如果圆的半径满足 10 个像素的最小尺寸(**第 74 行**，那么我们将假设我们已经找到了绿色的球。**第 78-80 行**重置不包含任何有趣事件的`consecFrames`的数量(因为一个有趣的事件“当前正在发生”)，并画一个圆圈突出显示我们在帧中的球。
+如果圆的半径满足 10 个像素的最小尺寸（第 74 行），那么我们将假设我们已经找到了绿色的球。第 78-80 行重置不包含任何有趣事件的`consecFrames`的数量（因为一个有趣的事件“当前正在发生”），并画一个圆圈突出显示我们在帧中的球。
 
-最后，我们检查我们是否正在录制一个视频剪辑(**第 83 行**)。如果没有，我们基于当前时间戳为视频剪辑生成一个输出文件名，并调用`KeyClipWriter`的`start`方法。
+最后，我们检查我们是否正在录制一个视频剪辑（第 83 行）。如果没有，我们基于当前时间戳为视频剪辑生成一个输出文件名，并调用`KeyClipWriter`的`start`方法。
 
-否则，我们将假设没有关键/有趣的事件发生:
+## 处理无事件帧
 
 ```py
 	# otherwise, no action has taken place in this frame, so
@@ -408,16 +409,15 @@ while True:
 	# if the `q` key was pressed, break from the loop
 	if key == ord("q"):
 		break
-
 ```
 
 如果没有有趣的事件发生，我们更新`consecFrames`并将`frame`传递到我们的缓冲区。
 
-**第 101 行**做了一个重要的检查——如果我们*正在记录*并且已经达到足够数量的*连续帧* ***而没有关键事件*** ，那么我们应该停止记录。
+第 101 行做了一个重要的检查——如果我们*正在记录*并且已经达到足够数量的*连续帧* ***而没有关键事件***，那么我们应该停止记录。
 
-最后，**行 105-110** 将输出`frame`显示到我们的屏幕上，并等待按键。
+最后，第 105-110 行将输出`frame`显示到我们的屏幕上，并等待按键。
 
-我们的最后一个代码块确保视频已经成功关闭，然后执行一点清理:
+## 清理与结束
 
 ```py
 # if we are in the middle of recording a clip, wrap it up
@@ -427,18 +427,16 @@ if kcw.recording:
 # do a bit of cleanup
 cv2.destroyAllWindows()
 vs.stop()
-
 ```
 
-### 视频概要结果
+## 视频概要结果
 
-要为关键事件生成视频剪辑(例如，视频流中出现的绿色球)，只需执行以下命令:
+要为关键事件生成视频剪辑（例如，视频流中出现的绿色球），只需执行以下命令：
 
 ```py
 $ python save_key_events.py --output output
-
 ```
 
-我把完整的**1 米 46 秒**的视频(*没有*提取突出的剪辑)放在下面:
+我把完整的**1 米 46 秒**的视频（*没有*提取突出的剪辑）放在下面：
 
-<https://www.youtube.com/embed/QQxf0xV1WK0?feature=oembed>***
+<https://www.youtube.com/embed/QQxf0xV1WK0?feature=oembed>

@@ -1,3 +1,4 @@
+
 # CMU 电竞产业之夜回答的 6 个问题
 
 > 原文：<https://pub.towardsai.net/6-questions-answered-at-cmus-esports-industry-night-c140e63ec424?source=collection_archive---------3----------------------->
@@ -18,12 +19,12 @@
 
 在加入 NIVIDA 和动视暴雪之前，小组成员曾在 NBA 和 NFL 等传统体育运动中工作。这个讲座很有启发性，我想如果我能写一篇关于我在这个过程中所获得的东西的文章会很棒。我将范围缩小到整个活动中回答的前 6 个问题:
 
-1.  **什么是电竞？**
-2.  **为什么电竞这么受欢迎？**
-3.  **传统体育和电子竞技有什么区别？**
-4.  **技术和分析在电子竞技中扮演什么角色？**
-5.  **招聘人员在找什么样的人？**
-6.  **未来的电竞是什么？**
+1. **什么是电竞？**
+2. **为什么电竞这么受欢迎？**
+3. **传统体育和电子竞技有什么区别？**
+4. **技术和分析在电子竞技中扮演什么角色？**
+5. **招聘人员在找什么样的人？**
+6. **未来的电竞是什么？**
 
 # 什么是电子竞技？
 
@@ -43,7 +44,7 @@
 
 照片由[尼古拉斯·格林](https://unsplash.com/@nickxshotz?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
 
-正如一位与会者提到的，**这是从我们小时候开始的！过去我们有过这些经历！记得 09 年英雄联盟刚开始的时候，我自己也是 LoL 玩家。我和我的朋友们在裂缝上玩了几个小时，这是一段美好的记忆，这些年来一直留在我的脑海里。当竞技游戏出现时，包括我在内的所有玩家都看到了我们习惯的东西:**
+正如一位与会者提到的，**这是从我们小时候开始的！**过去我们有过这些经历！记得 09 年英雄联盟刚开始的时候，我自己也是 LoL 玩家。我和我的朋友们在裂缝上玩了几个小时，这是一段美好的记忆，这些年来一直留在我的脑海里。当竞技游戏出现时，包括我在内的所有玩家都看到了我们习惯的东西:
 
 > 游戏！！那种兴奋！乐趣！
 
@@ -79,7 +80,7 @@
 
 ### 在现代电子竞技中，任何为国际声誉而战的团队都不仅仅由球员和教练组成…
 
-www.hotspawn.com](https://www.hotspawn.com/league-of-legends/news/how-g2-analysts-make-their-players-soar) 
+www.hotspawn.com](https://www.hotspawn.com/league-of-legends/news/how-g2-analysts-make-their-players-soar)
 
 # 招聘人员在找什么样的人？
 
@@ -107,7 +108,7 @@ www.hotspawn.com](https://www.hotspawn.com/league-of-legends/news/how-g2-analyst
 
 ### 腾讯游戏和它的英雄联盟职业联赛今年都开始了地理定位，到目前为止，实验已经…
 
-www.espn.com](https://www.espn.com/esports/story/_/id/22373346/league-legends-pro-league-geolocation-creates-road-map-other-organizations) 
+www.espn.com](https://www.espn.com/esports/story/_/id/22373346/league-legends-pro-league-geolocation-creates-road-map-other-organizations)
 
 # 收场白
 

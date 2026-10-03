@@ -1,3 +1,4 @@
+
 # 使用 OpenCV、scikit-image 和 Python 进行直方图匹配
 
 > 原文：<https://pyimagesearch.com/2021/02/08/histogram-matching-with-opencv-scikit-image-and-python/>
@@ -10,9 +11,9 @@
 
 例如，假设我们有一个输入图像和一个参考图像。我们的目标是:
 
-1.  计算每个图像的直方图
-2.  取参考图像直方图
-3.  使用参考直方图更新输入图像中的像素亮度值，使它们匹配
+1. 计算每个图像的直方图
+2. 取参考图像直方图
+3. 使用参考直方图更新输入图像中的像素亮度值，使它们匹配
 
 我们在这篇博文顶部的图中看到了结果。请注意输入图像是如何更新以匹配参考图像的颜色分布的。
 
@@ -22,7 +23,7 @@
 
 **要了解如何使用 OpenCV 和 scikit-image 执行直方图匹配，*继续阅读。***
 
-## **使用 OpenCV、scikit-image 和 Python 进行直方图匹配**
+## 使用 OpenCV、scikit-image 和 Python 进行直方图匹配
 
 在本教程的第一部分，我们将讨论直方图匹配，并使用 OpenCV 和 scikit-image 实现直方图匹配。
 
@@ -30,14 +31,14 @@
 
 一旦我们理解了我们的项目结构，我们将实现一个 Python 脚本，它将:
 
-1.  加载输入图像(即“源”图像)
-2.  加载参考图像
-3.  计算两幅图像的直方图
-4.  获取输入图像并将其与参考图像进行匹配，从而将颜色/强度分布从参考图像转移到源图像中
+1. 加载输入图像(即“源”图像)
+2. 加载参考图像
+3. 计算两幅图像的直方图
+4. 获取输入图像并将其与参考图像进行匹配，从而将颜色/强度分布从参考图像转移到源图像中
 
 我们将讨论我们的结果来结束本教程。
 
-### **什么是直方图匹配？**
+### 什么是直方图匹配？
 
 直方图匹配最好被认为是一种“转换”我们的目标是获取一幅输入图像(“源”)并更新其像素强度，使输入图像直方图的分布与参考图像的分布相匹配。
 
@@ -47,9 +48,9 @@
 
 此外，我们可以使用直方图匹配作为基本颜色校正/颜色恒常性的一种形式，允许我们建立更好、更可靠的图像处理管道*，而无需*利用复杂、计算昂贵的机器学习和深度学习算法。我们将在下周的指南中讨论这个概念。
 
-### **OpenCV 和 scikit-image 如何用于直方图匹配？**
+### OpenCV 和 scikit-image 如何用于直方图匹配？
 
-手工实现直方图匹配可能很痛苦，但对我们来说幸运的是，scikit-image 库已经有了一个`match_histograms`函数(你可以在这里找到[的文档)。](https://scikit-image.org/docs/dev/api/skimage.exposure.html#skimage.exposure.match_histograms)
+手工实现直方图匹配可能很痛苦，但对我们来说幸运的是，scikit-image 库已经有了一个`match_histograms`函数(你可以在这里找到[的文档](https://scikit-image.org/docs/dev/api/skimage.exposure.html#skimage.exposure.match_histograms))。
 
 因此，应用直方图匹配就像用 OpenCV 的`cv2.imread`加载两幅图像，然后调用 scikit-image 的`match_histograms`函数一样简单:
 
@@ -62,7 +63,7 @@ matched = exposure.match_histograms(src, ref, multichannel=multi)
 
 我们将在本指南的后面更详细地介绍如何使用`match_histograms`函数。
 
-### **配置您的开发环境**
+### 配置您的开发环境
 
 要了解如何执行直方图匹配，您需要安装 OpenCV 和 scikit-image:
 
@@ -75,14 +76,14 @@ $ pip install scikit-image==0.18.1
 
 **如果你需要帮助为 OpenCV 配置开发环境，我*强烈推荐*阅读我的** [***pip 安装 OpenCV* 指南**](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)——它将在几分钟内让你启动并运行。
 
-### **在配置开发环境时遇到了问题？**
+### 在配置开发环境时遇到了问题？
 
 说了这么多，你是:
 
-*   时间紧迫？
-*   了解你雇主的行政锁定系统？
-*   想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
-*   准备好在您的 Windows、macOS 或 Linux 系统上运行代码*了吗*？
+* 时间紧迫？
+* 了解你雇主的行政锁定系统？
+* 想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
+* 准备好在您的 Windows、macOS 或 Linux 系统上运行代码*了吗*？
 
 那今天就加入 [PyImageSearch 加](https://pyimagesearch.com/pyimagesearch-plus/)吧！
 
@@ -114,7 +115,7 @@ $ tree . --dirsfirst
 
 在这种情况下，我们可以将阴天拍摄的照片转换成美丽的日落！
 
-### **用 OpenCV 和 scikit-image 实现直方图匹配**
+### 用 OpenCV 和 scikit-image 实现直方图匹配
 
 准备好实现直方图匹配了吗？
 
@@ -148,8 +149,8 @@ args = vars(ap.parse_args())
 
 接下来是我们的命令行参数:
 
-1.  `--source`:我们输入图像的路径。
-2.  `--reference`:参考图像的路径。
+1. `--source`:我们输入图像的路径。
+2. `--reference`:参考图像的路径。
 
 **请记住，我们在这里做的是从*参考*获取颜色分布，然后将其传输到*源。*** 源图像本质上是将更新其颜色分布的图像。
 
@@ -220,10 +221,10 @@ for (i, image) in enumerate((src, ref, matched)):
 
 接下来是实际的绘图:
 
-*   **第 45 和 46 行**计算当前`image`的当前通道的直方图
-*   然后我们在第 47 行绘制直方图
-*   类似地，**行 51 和 52** 计算当前通道的累积分布函数，然后将其绘制出来
-*   **第 56 行**设置颜色的 *y* 轴标签
+* **第 45 和 46 行**计算当前`image`的当前通道的直方图
+* 然后我们在第 47 行绘制直方图
+* 类似地，**行 51 和 52** 计算当前通道的累积分布函数，然后将其绘制出来
+* **第 56 行**设置颜色的 *y* 轴标签
 
 最后一步是显示绘图:
 
@@ -240,7 +241,7 @@ plt.show()
 
 这里，我们设置每个轴的标题，然后在屏幕上显示直方图。
 
-### **直方图匹配结果**
+### 直方图匹配结果
 
 我们现在准备用 OpenCV 应用直方图匹配！
 
@@ -265,9 +266,9 @@ $ python match_histograms.py --source empire_state_cloudy.png \
 
 在回家的飞机上，我们打开笔记本电脑开始工作:
 
-*   我们从从磁盘*(左)*加载原始输入图像开始
-*   然后我们打开谷歌图片，找到一张日落时帝国大厦的照片(*右)*
-*   最后，我们应用直方图匹配将色彩强度分布从日落照片(参考图像)转移到我们的输入图像(源图像)
+* 我们从从磁盘*(左)*加载原始输入图像开始
+* 然后我们打开谷歌图片，找到一张日落时帝国大厦的照片(*右)*
+* 最后，我们应用直方图匹配将色彩强度分布从日落照片(参考图像)转移到我们的输入图像(源图像)
 
 结果是它现在看起来像我们在白天拍摄的原始图像，现在看起来像是在黄昏时拍摄的(图 4)！
 
@@ -283,15 +284,15 @@ $ python match_histograms.py --source empire_state_cloudy.png \
 
 在下周的博客文章中，我将向您展示如何执行这种类型的规范化。
 
-### **学分**
+### 学分
 
 本教程的来源和参考图片分别来自[这篇文章](https://newyorkyimby.com/2020/09/empire-state-building-restoration-nearly-complete.html)和[这篇文章](https://www.great-towers.com/tower/empire-state-building)。感谢你让我有机会使用这些示例图像来教授直方图匹配。
 
-此外，我想亲自感谢 scikit-image 库的开发人员和维护人员。我的直方图匹配实现基于 scikit-image 的[官方示例。](https://scikit-image.org/docs/dev/auto_examples/color_exposure/plot_histogram_matching.html)
+此外，我想亲自感谢 scikit-image 库的开发人员和维护人员。我的直方图匹配实现基于 scikit-image 的[官方示例](https://scikit-image.org/docs/dev/auto_examples/color_exposure/plot_histogram_matching.html)。
 
 我的主要贡献是演示了如何将 OpenCV 与 scikit-image 的`match_histograms`函数一起使用，并提供了对代码的更详细的讨论。
 
-## **总结**
+## 总结
 
 在本教程中，您学习了如何使用 OpenCV 和 scikit-image 执行直方图匹配。
 
@@ -303,4 +304,6 @@ $ python match_histograms.py --source empire_state_cloudy.png \
 
 我将在下周的教程中向你展示如何执行这种类型的颜色匹配和规范化。
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***
+
+
+要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！

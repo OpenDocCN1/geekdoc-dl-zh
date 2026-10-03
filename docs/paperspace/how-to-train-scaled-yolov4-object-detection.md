@@ -1,3 +1,4 @@
+
 # 如何训练缩放的 YOLOv4 对象检测模型
 
 > 原文：<https://blog.paperspace.com/how-to-train-scaled-yolov4-object-detection/>
@@ -257,6 +258,8 @@ python -m torch.distributed.launch --nproc_per_node 4 train.py --batch-size 64 -
 
 并且推理发生得很快(特别是在 GPU 上)
 
+
+
 ```py
 /content/ScaledYOLOv4
 Namespace(agnostic_nms=False, augment=False, classes=None, conf_thres=0.4, device='', img_size=416, iou_thres=0.5, output='inference/output', save_txt=False, source='../test/images', update=False, view_img=False, weights=['./runs/exp1_yolov4-csp-results/weights/best.pt'])
@@ -271,28 +274,28 @@ image 5/32 /content/teimg/DJI_0262_JPG.rf.66b031d30a28587d2c06f38af05cb4ec.jpg: 
 image 6/32 /content/teimg/DJI_0262_JPG.rf.8c378a23b8822f63a44ad24c8787fab3.jpg: 416x416 1 lifts, Done. (0.025s)
 ```
 
-Inference speed of YOLOv4-CSP on Colab V100, single batch, 50FPS
+`YOLOv4-CSP`在`Colab V100`上的推理速度为单批次`50FPS`。
 
 然后，我们可以可视化我们的网络测试推理。
 
 ![](img/a2886ffcf600eda11be9fc1a4856184a.png)
 
-Test inference on an image the model has never seen. 
+在模型从未见过的图像上进行测试推理。
 
 ## 导出重量和部署
 
-最后，在笔记本的最后，我们可以下载我们定制的模型重量。这些目前在 PyTorch 框架中，您可以使用我们用于培训的相同软件来调用它们。你也可以把这些权重转换成其他框架，比如`Tensor RT`、`ONNX`、`TorchScript`、`TensorFlow Saved Graph`、`TFLite`。
+最后，在笔记本的最后，我们可以下载我们定制的模型重量。这些目前在`PyTorch`框架中，您可以使用我们用于培训的相同软件来调用它们。你也可以把这些权重转换成其他框架，比如`Tensor RT`、`ONNX`、`TorchScript`、`TensorFlow Saved Graph`、`TFLite`。
 
 这些其他格式的实现将是具有新依赖性的新软件。旅程开始了！
 
 ## 后续步骤
 
-一旦您对在笔记本中训练您的网络有了感觉，您可以考虑在存储库中正式化您的训练和推理流程，并利用 Paperspace 的自动缩放功能来[部署您的推理网络](https://docs.paperspace.com/gradient/tutorials/dealing-with-gradient-deployments)。
+一旦您对在笔记本中训练您的网络有了感觉，您可以考虑在存储库中正式化您的训练和推理流程，并利用`Paperspace`的自动缩放功能来[部署您的推理网络](https://docs.paperspace.com/gradient/tutorials/dealing-with-gradient-deployments)。
 
 ## 结论
 
-恭喜你！您已经学习了如何使用 Scaled-YOLOv4 在自定义对象上训练最先进的技术。
+恭喜你！您已经学习了如何使用`Scaled-YOLOv4`在自定义对象上训练最先进的技术。
 
-在 Paperspace 和 Roboflow，我们总是对您下一步可能要做的事情感到兴奋。
+在`Paperspace`和`Roboflow`，我们总是对您下一步可能要做的事情感到兴奋。
 
 一如既往，快乐训练！

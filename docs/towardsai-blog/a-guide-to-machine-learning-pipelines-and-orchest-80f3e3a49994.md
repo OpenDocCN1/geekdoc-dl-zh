@@ -1,3 +1,4 @@
+
 # 机器学习流水线和核心指南
 
 > 原文：<https://pub.towardsai.net/a-guide-to-machine-learning-pipelines-and-orchest-80f3e3a49994?source=collection_archive---------4----------------------->
@@ -27,7 +28,9 @@
 当您必须将这些模型部署到生产中时，问题就出现了。您需要灵活地扩展您的系统，跟踪变化，并在整个生态系统中维护相似的版本。
 
 *   **Volume** :当部署多个版本的模型时，您需要运行一个类似的工作流，在超参数、数据后处理或删除额外步骤方面做一些更改。管道提供了实验的灵活性和再现性。
+
 *   **多样性**:当向工作流程添加额外流程时，复制粘贴是一种糟糕的方法。
+
 *   **版本控制**:当您想要对工作流中常用的部分进行更改时，如果您没有使用管道，则必须在每个工作流中手动进行更改。这会为错误创造空间，而且效率不高。[ML 管道及其重要性| Algorithmia 博客](https://www.algorithmia.com/blog/ml-pipeline)
 
 # 什么是 Orchest？
@@ -57,8 +60,11 @@ Orchest 还提供外部集成，例如通过 **TensorBoard** 进行模型度量�
 按照以下步骤成功安装平台，更多信息请查看[安装(orchest.readthedocs.io)](https://orchest.readthedocs.io/en/stable/getting_started/installation.html)
 
 *   Docker [引擎最新](https://docs.docker.com/engine/install/)版本:运行`docker version`检查。
+
 *   Docker 必须配置为使用 [WSL 2](https://docs.microsoft.com/en-us/windows/wsl/install-win10) 。
+
 *   [Windows 版 Ubuntu 20.04 LTS](https://www.microsoft.com/en-us/p/ubuntu-2004-lts/9n6svws3rx71?activetab=pivot:overviewtab) 。
+
 *   在 Ubuntu 环境中运行下面的脚本。
 
 ## Linux 操作系统
@@ -90,17 +96,23 @@ git clone https://github.com/orchest/orchest.git && cd orchest
 
 **文件**
 
-*   **train.csv** —训练集
-*   **test.csv** —测试集
-*   **sample _ submission . CSV**—格式正确的样本提交文件
+*   `train.csv` —训练集
+
+*   `test.csv` —测试集
+
+*   `sample_submission.csv` —格式正确的样本提交文件
 
 **列**
 
 *   `id` -每条推文的唯一标识符
+
 *   `text` -推文的文本
+
 *   `location` -发送推文的位置(可能为空)
+
 *   `keyword` -推文中的特定关键词(可能为空)
-*   `target`——仅在 **train.csv** 中，真实灾难推文(`1`)或不(`0`)
+
+*   `target`——仅在 `train.csv` 中，真实灾难推文(`1`)或不(`0`)
 
 ## 初始化
 
@@ -120,20 +132,23 @@ git clone https://github.com/orchest/orchest.git && cd orchest
 
 ## 添加步骤
 
-按下**新步骤**按钮，然后为您的步骤添加图块。在我们的例子中，是**“数据”**。警告标志表示数据文件不存在。您可以单击警告标志并创建. ipynb 或。py 文件。
+按下**新步骤**按钮，然后为您的步骤添加图块。在我们的例子中，是**“数据”**。警告标志表示数据文件不存在。您可以单击警告标志并创建 `.ipynb` 或 `.py` 文件。
 
 ![](img/ee5979cd7a396968e1e3d0c1ab6e3691.png)
 
 ## 朱庇特实验室
 
-创建 data.py 文件后，让我们通过单击 JUPYTERLAB 中的 EDIT 按钮添加 python 代码。
+创建 `data.py` 文件后，让我们通过单击 JUPYTERLAB 中的 EDIT 按钮添加 python 代码。
 
 1.  导入训练和测试 CSV 文件
-2.  显示每个数据帧的前三个样本
-3.  使用 orchest 库转发数据。
 
-*   要导出数据，请使用**或 chest.output((variable1，variable2，…)，name = )**
-*   要导入数据，首先创建对象: **data=orchest.get_inputs()，然后是 variable1，variable2，…= data [""]**
+2.  显示每个数据帧的前三个样本
+
+3.  使用 `orchest` 库转发数据。
+
+*   要导出数据，请使用 `orchest.output((variable1, variable2, ...), name = )`
+
+*   要导入数据，首先创建对象: `data = orchest.get_inputs()`，然后是 `variable1, variable2, ... = data[""]`
 
 ```
 import pandas as pd
@@ -159,13 +174,16 @@ print("Success!")
 
 ## 添加数据分析步骤
 
-让我们添加另一个称为**“数据分析”**的步骤。我们将创建 ipynb，以便我们可以查看笔记本格式的每个单元输出。
+让我们添加另一个称为**“数据分析”**的步骤。我们将创建 `.ipynb`，以便我们可以查看笔记本格式的每个单元输出。
 
 ![](img/fbabef50dabdf250f657002ce265388d.png)
 
 1.  检查缺失值
+
 2.  目标值的分布
+
 3.  位置分布
+
 4.  灾难和非灾难推文的词云
 
 ```
@@ -249,25 +267,32 @@ ax2.set_title('Non Disaster Tweets',fontsize=40);
 
 让我们运行数据分析步骤，正如您在下图中看到的，它从“数据”步骤中获取数据，并使用它来分析训练和测试数据集。
 
-在本例中，我们使用的是**->data = or chest . get _ inputs()；训练，测试=数据[“数据”]。**如果你过去一直在做数据可视化，代码非常简单易懂，所以我不会深入到编码部分。
+在本例中，我们使用的是 `data = orchest.get_inputs(); train, test = data["data"]`。如果你过去一直在做数据可视化，代码非常简单易懂，所以我不会深入到编码部分。
 
 ![](img/bd6f4b56e07811805dffcdd2ae661f2a.png)
 
 # 使用 Orchest 进行预处理
 
-从现在开始，我们将创建步骤并开始添加代码。如前所述，我们将使用 orchest 库将数据从一个步骤转移到另一个步骤。
+从现在开始，我们将创建步骤并开始添加代码。如前所述，我们将使用 `orchest` 库将数据从一个步骤转移到另一个步骤。
 
 让我们从加载数据步骤中的数据开始。
 
-```
-## NLP library
+
+
+# NLP Library
+
+```python
 import re
 import string
 import nltk
 from nltk.corpus import stopwords
-## ML Library
-from sklearn.feature_extraction.text import CountVectorizer,TfidfVectorizer, TfidfTransformer
-from sklearn.model_selection import RepeatedStratifiedKFold,cross_val_score
+```
+
+# ML Library
+
+```python
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer, TfidfTransformer
+from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
@@ -278,11 +303,15 @@ import orchest
 
 data = orchest.get_inputs()
 train, test = data["data"]
-train.text.head() 0 Our Deeds are the Reason of this #earthquake M...
-1 Forest fire near La Ronge Sask. Canada
-2 All residents asked to 'shelter in place' are ...
-3 13,000 people receive #wildfires evacuation or...
-4 Just got sent this photo from Ruby #Alaska as ...
+train.text.head()
+```
+
+```
+0    Our Deeds are the Reason of this #earthquake M...
+1    Forest fire near La Ronge Sask. Canada
+2    All residents asked to 'shelter in place' are ...
+3    13,000 people receive #wildfires evacuation or...
+4    Just got sent this photo from Ruby #Alaska as ...
 Name: text, dtype: object
 ```
 
@@ -290,30 +319,37 @@ Name: text, dtype: object
 
 在这一部分，我们将删除特殊字符，网页链接和标点符号。
 
-```
+```python
 def text_processing(data):
- # lowering the text
- data.text=data.text.apply(lambda x:x.lower() )
- #removing square brackets
- data.text=data.text.apply(lambda x:re.sub('[.*?]', '', x) )
- data.text=data.text.apply(lambda x:re.sub('+', '', x) )
- #removing hyperlink
- data.text=data.text.apply(lambda x:re.sub('https?://S+|www.S+', '',x) )
- #removing puncuation
- data.text=data.text.apply(lambda x:re.sub(
-'[%s]' % re.escape(string.punctuation), '', x
- ))
- data.text=data.text.apply(lambda x:re.sub('n' , '', x) )
- #remove words containing numbers
- data.text=data.text.apply(lambda x:re.sub('w*dw*' , '', x) )
- return datatrain = text_processing(train)
+    # lowering the text
+    data.text = data.text.apply(lambda x: x.lower())
+    # removing square brackets
+    data.text = data.text.apply(lambda x: re.sub('[.*?]', '', x))
+    data.text = data.text.apply(lambda x: re.sub('+', '', x))
+    # removing hyperlink
+    data.text = data.text.apply(lambda x: re.sub('https?://S+|www.S+', '', x))
+    # removing puncuation
+    data.text = data.text.apply(lambda x: re.sub(
+        '[%s]' % re.escape(string.punctuation), '', x
+    ))
+    data.text = data.text.apply(lambda x: re.sub('n', '', x))
+    # remove words containing numbers
+    data.text = data.text.apply(lambda x: re.sub('w*dw*', '', x))
+    return data
+```
+
+```python
+train = text_processing(train)
 test = text_processing(test)
 train.text.head()
-0 our deeds are the reason of this earthquake ma...
-1 forest fire near la ronge sask canada
-2 all residents asked to shelter in place are be...
-3 people receive wildfires evacuation orders in...
-4 just got sent this photo from ruby alaska as s...
+```
+
+```
+0    our deeds are the reason of this earthquake ma...
+1    forest fire near la ronge sask canada
+2    all residents asked to shelter in place are be...
+3    people receive wildfires evacuation orders in...
+4    just got sent this photo from ruby alaska as s...
 Name: text, dtype: object
 ```
 
@@ -321,18 +357,21 @@ Name: text, dtype: object
 
 标记化是将字符串、文本标记化或拆分成标记列表的过程。你可以把一个标记看作一个部分，就像一个单词是一个句子中的标记，一个句子是一个段落中的标记。
 
-```
-token=nltk.tokenize.RegexpTokenizer(r'w+')
-#applying token
-train.text=train.text.apply(lambda x:token.tokenize(x))
-test.text=test.text.apply(lambda x:token.tokenize(x))
-#view
+```python
+token = nltk.tokenize.RegexpTokenizer(r'w+')
+# applying token
+train.text = train.text.apply(lambda x: token.tokenize(x))
+test.text = test.text.apply(lambda x: token.tokenize(x))
+# view
 display(train.text.head())
-0 [our, deeds, are, the, reason, of, this, earth...
-1 [forest, fire, near, la, ronge, sask, canada]
-2 [all, residents, asked, to, shelter, in, place...
-3 [people, receive, wildfires, evacuation, order...
-4 [just, got, sent, this, photo, from, ruby, ala...
+```
+
+```
+0    [our, deeds, are, the, reason, of, this, earth...
+1    [forest, fire, near, la, ronge, sask, canada]
+2    [all, residents, asked, to, shelter, in, place...
+3    [people, receive, wildfires, evacuation, order...
+4    [just, got, sent, this, photo, from, ruby, ala...
 Name: text, dtype: object
 ```
 
@@ -340,20 +379,23 @@ Name: text, dtype: object
 
 在大多数情况下，删除停用词可以提高模型性能。
 
-```
+```python
 nltk.download('stopwords')
-#removing stop words
-train.text=train.text.apply(lambda x:[w for w in x if w not in stopwords.words('english')])
-test.text=test.text.apply(lambda x:[w for w in x if w not in stopwords.words('english')])
-#view
+# removing stop words
+train.text = train.text.apply(lambda x: [w for w in x if w not in stopwords.words('english')])
+test.text = test.text.apply(lambda x: [w for w in x if w not in stopwords.words('english')])
+# view
 train.text.head()
+```
+
+```
 [nltk_data] Downloading package stopwords to /home/jovyan/nltk_data...
 [nltk_data] Unzipping corpora/stopwords.zip.
-0 [deeds, reason, earthquake, may, allah, forgiv...
-1 [forest, fire, near, la, ronge, sask, canada]
-2 [residents, asked, shelter, place, notified, o...
-3 [people, receive, wildfires, evacuation, order...
-4 [got, sent, photo, ruby, alaska, smoke, wildfi...
+0    [deeds, reason, earthquake, may, allah, forgiv...
+1    [forest, fire, near, la, ronge, sask, canada]
+2    [residents, asked, shelter, place, notified, o...
+3    [people, receive, wildfires, evacuation, order...
+4    [got, sent, photo, ruby, alaska, smoke, wildfi...
 Name: text, dtype: object
 ```
 
@@ -361,20 +403,23 @@ Name: text, dtype: object
 
 Python NLTK 中的词干化和词汇化是用于自然语言处理的文本规范化技术。这些技术广泛用于文本预处理。词干化和词汇化的区别在于，词干化速度更快，因为它在不知道上下文的情况下切割单词，而词汇化速度较慢，因为它在处理之前知道单词的上下文。
 
-在这种情况下，PoerterStemmer 比 lemmatization 表现得更好
+在这种情况下，`PoerterStemmer` 比 lemmatization 表现得更好。
+
+```python
+# stemmering the text and joining
+stemmer = nltk.stem.PorterStemmer()
+train.text = train.text.apply(lambda x: " ".join(stemmer.stem(token) for token in x))
+test.text = test.text.apply(lambda x: " ".join(stemmer.stem(token) for token in x))
+# View
+train.text.head()
+```
 
 ```
-#stemmering the text and joining
-stemmer = nltk.stem.PorterStemmer()
-train.text=train.text.apply(lambda x:" ".join(stemmer.stem(token) for token in x))
-test.text=test.text.apply(lambda x:" ".join(stemmer.stem(token) for token in x))
-#View
-train.text.head()
-0 deed reason earthquak may allah forgiv us
-1 forest fire near la rong sask canada
-2 resid ask shelter place notifi offic evacu she...
-3 peopl receiv wildfir evacu order california
-4 got sent photo rubi alaska smoke wildfir pour ...
+0    deed reason earthquak may allah forgiv us
+1    forest fire near la rong sask canada
+2    resid ask shelter place notifi offic evacu she...
+3    peopl receiv wildfir evacu order california
+4    got sent photo rubi alaska smoke wildfir pour ...
 Name: text, dtype: object
 ```
 
@@ -384,12 +429,12 @@ Name: text, dtype: object
 
 在我们的例子中，**计数矢量器**是性能最好的。我们将把您的训练数据集分为训练和验证两部分。
 
-```
+```python
 vectorizer = TfidfVectorizer()
 train_vectors_count = vectorizer.fit_transform(train['text'])
 test_vectors_count = vectorizer.transform(test["text"])
-X_train, X_val, y_train, y_val = train_test_split(train_vectors_count, train["target"], test_size=0.2, random_state=40,stratify=train["target"])
-orchest.output((X_train, y_train,X_val, y_val,test_vectors_count), name='train_val_test')
+X_train, X_val, y_train, y_val = train_test_split(train_vectors_count, train["target"], test_size=0.2, random_state=40, stratify=train["target"])
+orchest.output((X_train, y_train, X_val, y_val, test_vectors_count), name='train_val_test')
 ```
 
 正如我们在下图中看到的，我是如何使用 Jupyter notebook 进行实验并提出更好的解决方案的。一旦您建立了一个管道，您就可以很容易地进行更改和评估您的模型的性能。
@@ -398,97 +443,244 @@ orchest.output((X_train, y_train,X_val, y_val,test_vectors_count), name='train_v
 
 # EvalML: AutoML
 
-我们将在 AutoML 步骤中使用 EvalML，这样我们就可以挑选性能更好的模型。下面的代码非常简单易懂，如果你想了解更多训练模型的方法，你可以查看 evaml 0 . 35 . 0 文档
+我们将在 AutoML 步骤中使用 EvalML，这样我们就可以挑选性能更好的模型。下面的代码非常简单易懂，如果你想了解更多训练模型的方法，你可以查看 evaml 0.35.0 文档。
 
 EvalML 是一个 AutoML 库，它使用特定领域的目标函数来构建、优化和评估机器学习管道。
 
 **关键功能**
 
-*   自动化——让机器学习更容易。避免手动训练和调整模型。包括数据质量检查、交叉验证等。
-*   数据检查-在建模前捕捉数据和问题设置中的问题并发出警告。
-*   端到端-构建和优化管线，包括最先进的预处理、特征工程、特征选择和各种建模技术。
-*   模型理解——提供工具来理解和反思模型，以了解它们在您的问题领域中的行为。
-*   特定领域—包括特定领域目标函数的存储库和定义您自己的目标函数的接口。
+- 自动化——让机器学习更容易。避免手动训练和调整模型。包括数据质量检查、交叉验证等。
+- 数据检查——在建模前捕捉数据和问题设置中的问题并发出警告。
+- 端到端——构建和优化管线，包括最先进的预处理、特征工程、特征选择和各种建模技术。
+- 模型理解——提供工具来理解和反思模型，以了解它们在您的问题领域中的行为。
+- 特定领域——包括特定领域目标函数的存储库和定义您自己的目标函数的接口。
+
+```python
+import orchest
+## EVALML
+from evalml.automl import AutoMLSearch
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import f1_score
+import warnings
+
+warnings.filterwarnings("ignore")
+
+data = orchest.get_inputs()
+train, test = data["data"]
+X = train.drop(['target'], axis=1)
+y = train['target']
+
+import woodwork as ww
+# X = ww.DataTable(X)
+# Note: We could have also manually set the text column to
+# natural language if Woodwork had not automatically detected
+from evalml.utils import infer_feature_types
+X = infer_feature_types(X, {'text': 'NaturalLanguage'})
+# y = ww.DataColumn(y)
+
+from evalml.preprocessing import split_data
+X_train, X_holdout, y_train, y_holdout = split_data(X, y, problem_type='binary', test_size=0.2)
+
+automl = AutoMLSearch(X_train=X_train, y_train=y_train,
+                      additional_objectives=['f1'], problem_type='binary',
+                      max_time=300)
+automl.search()
+```
+
+```python
+%%time
+pipeline = automl.best_pipeline
+pipeline.fit(X_train, y_train)
+```
 
 ```
-import orchest ## EVALML from evalml.automl import AutoMLSearch from sklearn.model_selection import train_test_split from sklearn.metrics import f1_score import warnings  warnings.filterwarnings("ignore")data = orchest.get_inputs() train,test = data["data"]X = train.drop(['target'], axis=1) y = train['target']import woodwork as ww # X = ww.DataTable(X)  # Note: We could have also manually set the text column to  # natural language if Woodwork had not automatically detected from evalml.utils import infer_feature_types X = infer_feature_types(X, {'text': 'NaturalLanguage'}) # y = ww.DataColumn(y)from evalml.preprocessing import split_data  X_train, X_holdout, y_train, y_holdout = split_data(X, y, problem_type='binary', test_size=0.2)automl = AutoMLSearch(X_train=X_train, y_train=y_train,additional_objectives=['f1'], problem_type='binary',max_time=300)automl.search()%%time pipeline = automl.best_pipeline pipeline.fit(X_train, y_train)CPU times: user 7.44 s, sys: 437 ms, total: 7.88 s Wall time: 7.28 spipeline = BinaryClassificationPipeline(component_graph={'Drop Columns Transformer': ['Drop Columns Transformer', 'X', 'y'], 'Text Featurization Component': ['Text Featurization Component', 'Drop Columns Transformer.x', 'y'], 'Imputer': ['Imputer', 'Text Featurization Component.x', 'y'], 'One Hot Encoder': ['One Hot Encoder', 'Imputer.x', 'y'], 'XGBoost Classifier': ['XGBoost Classifier', 'One Hot Encoder.x', 'y']}, parameters={'Drop Columns Transformer':{'columns': ['location']}, 'Imputer':{'categorical_impute_strategy': 'most_frequent', 'numeric_impute_strategy': 'mean', 'categorical_fill_value': None, 'numeric_fill_value': None}, 'One Hot Encoder':{'top_n': 10, 'features_to_encode': None, 'categories': None, 'drop': 'if_binary', 'handle_unknown': 'ignore', 'handle_missing': 'error'}, 'XGBoost Classifier':{'eta': 0.1, 'max_depth': 6, 'min_child_weight': 1, 'n_estimators': 100, 'n_jobs': -1, 'eval_metric': 'logloss'}}, random_seed=0)preds = pipeline.predict(X_holdout)print("F1 score:",f1_score(y_holdout,preds)) orchest.output(automl,name='automl')F1 score: 0.6962457337883959
+CPU times: user 7.44 s, sys: 437 ms, total: 7.88 s
+Wall time: 7.28 s
+```
+
+```python
+pipeline = BinaryClassificationPipeline(component_graph={
+    'Drop Columns Transformer': ['Drop Columns Transformer', 'X', 'y'],
+    'Text Featurization Component': ['Text Featurization Component', 'Drop Columns Transformer.x', 'y'],
+    'Imputer': ['Imputer', 'Text Featurization Component.x', 'y'],
+    'One Hot Encoder': ['One Hot Encoder', 'Imputer.x', 'y'],
+    'XGBoost Classifier': ['XGBoost Classifier', 'One Hot Encoder.x', 'y']
+}, parameters={
+    'Drop Columns Transformer': {'columns': ['location']},
+    'Imputer': {'categorical_impute_strategy': 'most_frequent', 'numeric_impute_strategy': 'mean', 'categorical_fill_value': None, 'numeric_fill_value': None},
+    'One Hot Encoder': {'top_n': 10, 'features_to_encode': None, 'categories': None, 'drop': 'if_binary', 'handle_unknown': 'ignore', 'handle_missing': 'error'},
+    'XGBoost Classifier': {'eta': 0.1, 'max_depth': 6, 'min_child_weight': 1, 'n_estimators': 100, 'n_jobs': -1, 'eval_metric': 'logloss'}
+}, random_seed=0)
+
+preds = pipeline.predict(X_holdout)
+print("F1 score:", f1_score(y_holdout, preds))
+orchest.output(automl, name='automl')
+```
+
+```
+F1 score: 0.6962457337883959
 ```
 
 # 结果
 
 让我们为 AutoML 步骤创建另一个步骤，以显示性能最佳的库。
 
+
+
+```python
+import orchest
+data = orchest.get_inputs()
+automl = data["automl"]
+automl.rankings
+orchest.output(automl.rankings, name='automl_results')
+best_pipeline_id = automl.rankings.iloc[0]["id"]
+automl.describe_pipeline(best_pipeline_id)
 ```
-import orchestdata = orchest.get_inputs() automl = data["automl"]automl.rankingsorchest.output(automl.rankings,name='automl_results')best_pipeline_id = automl.rankings.iloc[0]["id"] automl.describe_pipeline(best_pipeline_id)************************************************************************************************************* * XGBoost Classifier w/ Drop Columns Transformer + Text Featurization Component + Imputer + One Hot Encoder * *************************************************************************************************************  Problem Type: binary Model Family: XGBoost  Pipeline Steps ============== 1\. Drop Columns Transformer 	 * columns : ['location'] 2\. Text Featurization Component 3\. Imputer 	 * categorical_impute_strategy : most_frequent 	 * numeric_impute_strategy : mean 	 * categorical_fill_value : None 	 * numeric_fill_value : None 4\. One Hot Encoder 	 * top_n : 10 	 * features_to_encode : None 	 * categories : None 	 * drop : if_binary 	 * handle_unknown : ignore 	 * handle_missing : error 5\. XGBoost Classifier 	 * eta : 0.1 	 * max_depth : 6 	 * min_child_weight : 1 	 * n_estimators : 100 	 * n_jobs : -1 	 * eval_metric : logloss  Training ======== Training for binary problems. Total training time (including CV): 46.9 seconds  Cross Validation ----------------              Log Loss Binary    F1 # Training # Validation 0                      0.531 0.675      4,060        2,030 1                      0.582 0.657      4,060        2,030 2                      0.556 0.678      4,060        2,030 mean                   0.556 0.670          -            - std                    0.026 0.011          -            - coef of var            0.046 0.017          -            -automl.best_pipeline.component_graph.graph()
+
+```
+*************************************************************************************************************
+ * XGBoost Classifier w/ Drop Columns Transformer + Text Featurization Component + Imputer + One Hot Encoder *
+*************************************************************************************************************
+
+Problem Type: binary
+Model Family: XGBoost
+
+Pipeline Steps
+==============
+
+1. Drop Columns Transformer
+   * columns : ['location']
+
+2. Text Featurization Component
+
+3. Imputer
+   * categorical_impute_strategy : most_frequent
+   * numeric_impute_strategy : mean
+   * categorical_fill_value : None
+   * numeric_fill_value : None
+
+4. One Hot Encoder
+   * top_n : 10
+   * features_to_encode : None
+   * categories : None
+   * drop : if_binary
+   * handle_unknown : ignore
+   * handle_missing : error
+
+5. XGBoost Classifier
+   * eta : 0.1
+   * max_depth : 6
+   * min_child_weight : 1
+   * n_estimators : 100
+   * n_jobs : -1
+   * eval_metric : logloss
+
+Training
+========
+
+Training for binary problems. Total training time (including CV): 46.9 seconds
+
+Cross Validation
+----------------
+
+              Log Loss Binary    F1 # Training # Validation
+0                      0.531 0.675      4,060        2,030
+1                      0.582 0.657      4,060        2,030
+2                      0.556 0.678      4,060        2,030
+mean                   0.556 0.670          -            -
+std                    0.026 0.011          -            -
+coef of var            0.046 0.017          -            -
+```
+
+```python
+automl.best_pipeline.component_graph.graph()
 ```
 
 ## 逻辑回归
 
 我们将创建另外三个步骤，这些步骤将从预处理步骤中获取数据，并运行各种分类模型。
 
-1.  使用默认超参数构建逻辑回归。
-2.  运行重复分层 K 折叠
-3.  观察每一次折叠的分数
-4.  最后，训练和评估我们的模型
+1. 使用默认超参数构建逻辑回归。
+2. 运行重复分层 K 折叠。
+3. 观察每一次折叠的分数。
+4. 最后，训练和评估我们的模型。
 
-不错 0.75 的 F1 成绩对于香草车型来说已经相当不错了。
+不错，0.75 的 F1 成绩对于香草车型来说已经相当不错了。
 
 我们将使用这段代码，并为其他三个步骤更改模型的名称。
 
-*   朴素贝叶斯
-*   轻型 GBM
-*   随机森林
+* 朴素贝叶斯
+* 轻型 GBM
+* 随机森林
 
-```
+```python
 import orchest
 from sklearn.metrics import f1_score
 import warnings
 warnings.filterwarnings("ignore")
-from sklearn.model_selection import RepeatedStratifiedKFold,cross_val_score
+from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score
 from sklearn.linear_model import LogisticRegression
 
 data = orchest.get_inputs()
-X_train,y_train, X_val,y_val,test = data["train_val_test"]
+X_train, y_train, X_val, y_val, test = data["train_val_test"]
 LR = LogisticRegression()
 cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=1)
 scores = cross_val_score(LR, X_train, y_train, cv=cv, scoring="f1")
 scores
+```
+
+```python
 array([0.70939227, 0.7405765 , 0.74273412, 0.69690265, 0.73456121,
        0.72246696, 0.70509978, 0.68673356, 0.75349839, 0.70792617,
        0.70707071, 0.72668113, 0.7211329 , 0.72766885, 0.72628135])
-LR.fit(X_train,y_train)
+```
+
+```python
+LR.fit(X_train, y_train)
 y_pred = LR.predict(X_val)
 print("F1 score :", f1_score(y_pred, y_val))
+```
+
+```
 F1 score : 0.7532244196044712
-orchest.output((LR, y_pred,),name="LR")
+```
+
+```python
+orchest.output((LR, y_pred,), name="LR")
 ```
 
 ## 全体
 
-我们将创建一个集成步骤，它将从所有三个模型步骤中获取数据，并使用 VotingClassifier 来训练和评估结果。
+我们将创建一个集成步骤，它将从所有三个模型步骤中获取数据，并使用 `VotingClassifier` 来训练和评估结果。
 
-1.  摄取所有四个模型的数据
-2.  使用所有四个模型构建投票分类器模型
-3.  训练数据集上的训练模型
-4.  验证数据集上的评估模型
-5.  通过以热图形式显示令人困惑的矩阵进行评估。
+1. 摄取所有四个模型的数据。
+2. 使用所有四个模型构建投票分类器模型。
+3. 训练数据集上的训练模型。
+4. 验证数据集上的评估模型。
+5. 通过以热图形式显示令人困惑的矩阵进行评估。
 
 我们得到了 0.73 的 F1 分数，这比简单的逻辑回归还要差。
 
-```
+```python
 import orchest
 import seaborn as sns
 import matplotlib.pyplot as plt
-from sklearn.ensemble import RandomForestClassifier,VotingClassifier
-from sklearn.metrics import f1_score,accuracy_score,classification_report,confusion_matrix
+from sklearn.ensemble import RandomForestClassifier, VotingClassifier
+from sklearn.metrics import f1_score, accuracy_score, classification_report, confusion_matrix
+```
+
+```
 /opt/conda/lib/python3.7/site-packages/requests/__init__.py:91: RequestsDependencyWarning: urllib3 (1.26.7) or chardet (3.0.4) doesn't match a supported version!
   RequestsDependencyWarning)
+```
+
+```python
 data = orchest.get_inputs()
 lgbm, pred_lgbm = data["lgbm"]
 rf, pred_rf, X_train, y_train, X_val, y_val, test = data["RF"]
 nb, pred_nb = data["NB"]
 lr, pred_lr = data["LR"]
-total_score=[]
+total_score = []
 model = VotingClassifier(
     estimators=[("lr", lr), ("RF", rf), ("NB", nb), ("LGBM", lgbm)],
     voting="hard",
@@ -499,10 +691,22 @@ y_pred = model.predict(X_val)
 f1_score = f1_score(y_val, y_pred)
 # Check the F1 score of the model
 print("F1 score:", f1_score)
+```
+
+```
 F1 score: 0.7347670250896057
-accuracy_score = accuracy_score(y_val,y_pred)
-print("Accuracy Score:",accuracy_score)
+```
+
+```python
+accuracy_score = accuracy_score(y_val, y_pred)
+print("Accuracy Score:", accuracy_score)
+```
+
+```
 Accuracy Score: 0.8056467498358503
+```
+
+```python
 plt.figure(figsize=(10, 10))
 cm = confusion_matrix(y_val, y_pred)
 sns.heatmap(
@@ -521,29 +725,29 @@ plt.ylabel("Actual")
 
 ![](img/470c274235c3ce27070f5321c05395b5.png)
 
-```
-orchest.output((model, test, f1_score, accuracy_score),name='ensemble')
+```python
+orchest.output((model, test, f1_score, accuracy_score), name='ensemble')
 ```
 
-我跳过了一些步骤，因为它们遵循相似的模式。如果你想看到整个管道的代码，你应该看看我的 GitHub 库。[kingabzpro/ML-Pipeline-Disaster-tweets](https://github.com/kingabzpro/ML-Pipeline-Disaster-tweets)
+我跳过了一些步骤，因为它们遵循相似的模式。如果你想看到整个管道的代码，你应该看看我的 GitHub 库：[kingabzpro/ML-Pipeline-Disaster-tweets](https://github.com/kingabzpro/ML-Pipeline-Disaster-tweets)
 
 # 使用 Orchest 的最终管道
 
-我们的最终渠道包括:
+我们的最终渠道包括：
 
-*   **数据**:从 CVS 文件中摄取数据。
-*   **数据分析**:可视化和分析推文分布
-*   **预处理**:清洗、分词、切分数据集
-*   **Automl** :使用 EvalML 用几行代码进行训练
-*   **结果**:分析 AutoML 结果
-*   **逻辑回归**:训练简单的逻辑分类器
-*   **朴素贝叶斯**:训练和评估
-*   **LGBM** :培训和评估
-*   **随机森林**:训练和评估
-*   **评估**:评估所有模型
-*   **集合**:集合所有三个模型
-*   **比较**:将集合模型结果与简单模型进行比较
-*   **提交**:预测测试数据集，准备提交文件。
+* **数据**：从 CVS 文件中摄取数据。
+* **数据分析**：可视化和分析推文分布。
+* **预处理**：清洗、分词、切分数据集。
+* **Automl**：使用 EvalML 用几行代码进行训练。
+* **结果**：分析 AutoML 结果。
+* **逻辑回归**：训练简单的逻辑分类器。
+* **朴素贝叶斯**：训练和评估。
+* **LGBM**：培训和评估。
+* **随机森林**：训练和评估。
+* **评估**：评估所有模型。
+* **集合**：集合所有三个模型。
+* **比较**：将集合模型结果与简单模型进行比较。
+* **提交**：预测测试数据集，准备提交文件。
 
 ![](img/78722663df1fb6c961ba1f33d66c379a.png)
 
@@ -573,25 +777,37 @@ AutoML 结果比我上面提到的任何模型都差。也许如果我们通过�
 
 # 提交
 
-在提交步骤中，最好的执行模型和测试数据集被接收。我们还将使用 pandas read_csv 加载 sample_submission 文件。
+在提交步骤中，最好的执行模型和测试数据集被接收。我们还将使用 `pandas.read_csv` 加载 `sample_submission` 文件。
 
-```
+```python
 import pandas as pd
 import orchest
+```
+
+```
   RequestsDependencyWarning)
+```
+
+```python
 sub = pd.read_csv("Data/sample_submission.csv")
 data = orchest.get_inputs()
-model,test = data["sub"]
+model, test = data["sub"]
 pred_test = model.predict(test)
 sub["target"] = pred_test
 sub.head()
+```
+
+```
 id	target
 0	0	0
 1	2	1
 2	3	1
 3	9	1
 4	11	1
-sub.to_csv("submission.csv",index=False)
+```
+
+```python
+sub.to_csv("submission.csv", index=False)
 ```
 
 ![](img/4e0c017aab768bd1e572e46f7142e9ee.png)
@@ -608,7 +824,7 @@ sub.to_csv("submission.csv",index=False)
 
 # 密码
 
-你可以在 [GitHub](https://github.com/kingabzpro/ML-Pipeline-Disaster-tweets) 和 [DAGsHub](https://dagshub.com/kingabzpro/ML-Pipeline-Disaster-tweets) 上找到整个项目
+你可以在 [GitHub](https://github.com/kingabzpro/ML-Pipeline-Disaster-tweets) 和 [DAGsHub](https://dagshub.com/kingabzpro/ML-Pipeline-Disaster-tweets) 上找到整个项目。
 
 ![](img/e40e3c74a7ac86ba5b29d4d2ec49c318.png)
 
@@ -616,25 +832,27 @@ sub.to_csv("submission.csv",index=False)
 
 # 学习资源
 
-*   关于竞争数据特征的数据分析 NLP 的工程思想、清理和文本处理思想、基线 BERT 模型或带有标签的测试集:[带有灾难推文的 NLP—EDA、清理和 BERT | Kaggle](https://www.kaggle.com/gunesevitan/nlp-with-disaster-tweets-eda-cleaning-and-bert)
-*   执行推文分析的逐步指南:[使用 NLP 的推文分析](https://medium.com/analytics-vidhya/tweet-analytics-using-nlp-f83b9f7f7349)
-*   自然语言处理和推文情感分析:[卡珊德拉·科拉莱斯的中型文章](https://medium.com/@cmcorrales3/natural-language-processing-and-tweet-sentiment-analysis-fa1edbb5ddd5)
-*   使用 Orchest: [用几行代码设计你的第一个机器学习管道一种构建机器学习管道的新方法](/a-new-way-of-building-machine-learning-pipelines-54700ed1aded)
+* 关于竞争数据特征的数据分析 NLP 的工程思想、清理和文本处理思想、基线 BERT 模型或带有标签的测试集：[带有灾难推文的 NLP—EDA、清理和 BERT | Kaggle](https://www.kaggle.com/gunesevitan/nlp-with-disaster-tweets-eda-cleaning-and-bert)
+* 执行推文分析的逐步指南：[使用 NLP 的推文分析](https://medium.com/analytics-vidhya/tweet-analytics-using-nlp-f83b9f7f7349)
+* 自然语言处理和推文情感分析：[卡珊德拉·科拉莱斯的中型文章](https://medium.com/@cmcorrales3/natural-language-processing-and-tweet-sentiment-analysis-fa1edbb5ddd5)
+* 使用 Orchest：[用几行代码设计你的第一个机器学习管道一种构建机器学习管道的新方法](/a-new-way-of-building-machine-learning-pipelines-54700ed1aded)
 
 # Orchest 示例项目
 
-*   使用 Orchest 用几行代码设计你的第一个机器学习管道。你将学习对数据进行预处理，训练机器学习模型，并评估结果:[kingabzpro/covid 19-Vaccine-ML-Pipeline](https://github.com/kingabzpro/Covid19-Vaccine-ML-Pipeline)
-*   这个存储库演示了一个 Orchest 管道，它使用 Quoki TTS 引擎生成一个音频片段，并在 Slack 上将其作为消息发送:[Rick lamers/Orchest-coqui-TTS](https://github.com/ricklamers/orchest-coqui-tts)
+* 使用 Orchest 用几行代码设计你的第一个机器学习管道。你将学习对数据进行预处理，训练机器学习模型，并评估结果：[kingabzpro/covid19-Vaccine-ML-Pipeline](https://github.com/kingabzpro/Covid19-Vaccine-ML-Pipeline)
+* 这个存储库演示了一个 Orchest 管道，它使用 Quoki TTS 引擎生成一个音频片段，并在 Slack 上将其作为消息发送：[Rick lamers/Orchest-coqui-TTS](https://github.com/ricklamers/orchest-coqui-tts)
 
 # 关于作者
 
-[阿比德·阿里·阿万](https://www.polywork.com/kingabzpro) ( [@1abidaliawan](https://twitter.com/1abidaliawan) )是一名认证数据科学家专业人士，热爱构建机器学习模型和研究最新的 AI 技术。目前在 PEC-PITC 测试人工智能产品，他们的工作后来获得批准用于人体试验，如乳腺癌分类器。
+[阿比德·阿里·阿万](https://www.polywork.com/kingabzpro)（[@1abidaliawan](https://twitter.com/1abidaliawan)）是一名认证数据科学家专业人士，热爱构建机器学习模型和研究最新的 AI 技术。目前在 PEC-PITC 测试人工智能产品，他们的工作后来获得批准用于人体试验，如乳腺癌分类器。
 
-# 图像来源:
+# 图像来源
 
-*   图片 1—[https://www . free pik . com/free-vector/pipeline-maintenance-concept-illustration _ 13795579 . htm # page = 1&query = pipeline&position = 45&from _ view = search](https://www.freepik.com/free-vector/pipeline-maintenance-concept-illustration_13795579.htm#page=1&query=pipeline&position=45&from_view=search)
-*   图片 2—[https://docs . Microsoft . com/en-us/azure/machine-learning/service/concept-ml-pipelines](https://docs.microsoft.com/en-us/azure/machine-learning/service/concept-ml-pipelines)
-*   图 3—[https://www.algorithmia.com/blog/ml-pipeline](https://www.algorithmia.com/blog/ml-pipeline)
-*   图 4—【https://www.orchest.io/?ref=producthunt 
+
+
+* 图片 1—[https://www.freepik.com/free-vector/pipeline-maintenance-concept-illustration_13795579.htm#page=1&query=pipeline&position=45&from_view=search](https://www.freepik.com/free-vector/pipeline-maintenance-concept-illustration_13795579.htm#page=1&query=pipeline&position=45&from_view=search)
+* 图片 2—[https://docs.microsoft.com/en-us/azure/machine-learning/service/concept-ml-pipelines](https://docs.microsoft.com/en-us/azure/machine-learning/service/concept-ml-pipelines)
+* 图 3—[https://www.algorithmia.com/blog/ml-pipeline](https://www.algorithmia.com/blog/ml-pipeline)
+* 图 4—[https://www.orchest.io/?ref=producthunt](https://www.orchest.io/?ref=producthunt)
 
 *原载于 2021 年 10 月 18 日*[*https://www.analyticsvidhya.com*](https://www.analyticsvidhya.com/blog/2021/10/a-guide-to-machine-learning-pipelines-and-orchest/)*。*

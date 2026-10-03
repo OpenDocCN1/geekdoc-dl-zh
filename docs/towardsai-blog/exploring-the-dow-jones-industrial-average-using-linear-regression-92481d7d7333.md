@@ -1,3 +1,5 @@
+
+
 # 使用线性回归探索道琼斯工业平均指数
 
 > 原文：<https://pub.towardsai.net/exploring-the-dow-jones-industrial-average-using-linear-regression-92481d7d7333?source=collection_archive---------0----------------------->
@@ -8,7 +10,7 @@
 
 ## 特征选择和模型漂移的简单例子
 
-道琼斯工业平均指数(DJIA)于 1896 年由 T2·查尔斯·道(Charles Dow)首次推出，此后成为 T4 证券交易所(New York Stock Exchange)股票市场表现的主要参考指标之一。
+道琼斯工业平均指数(DJIA)于 1896 年由查尔斯·道(Charles Dow)首次推出，此后成为纽约证券交易所(New York Stock Exchange)股票市场表现的主要参考指标之一。
 
 在这篇文章中，我们将使用它来更好地理解简单线性回归模型的优缺点，它们所依赖的假设，以及我们如何使用它们进行特征选择。
 
@@ -39,6 +41,7 @@ statsmodels 为我们提供了模型的每个系数的详细统计分析，以�
 这里我们看到每个模型特征的 6 列结果。特别是，我们有
 
 *   **coeff** —该模型参数的估计值(分配给该特征的权重)
+
 *   标准误差(STD err)—我们估计的标准误差(
 
 根据这两个值，我们可以计算出估计值的 t 值:
@@ -54,7 +57,9 @@ statsmodels 为我们提供了模型的每个系数的详细统计分析，以�
 p 值的典型阈值为:
 
 *   p<0.05 —中度证据
+
 *   p<0.01 —强有力的证据
+
 *   p<0.001 —非常有力的证据
 
 现在，我们可以仔细浏览上表，以确定哪些特征不重要，或者，我们可以绘制每个特征的 p 值，并快速获得所需的所有信息:
@@ -123,10 +128,11 @@ p 值的典型阈值为:
 
 尽管如此，我们还是得到了很好的结果，这证明了线性模型的强大。我们获得的不同权重是由于[协方差矩阵](https://www.stat.purdue.edu/~boli/stat512/lectures/topic3.pdf)的形式以及每只股票在考虑的时间内与指数相关的方式，但这是一个超出这篇已经很长的帖子范围的主题。
 
-最后，你可以在笔记本上记下上述[的分析要点](https://gist.github.com/bmtgoncalves/cd2533cc6c9286ac3d4c0927fabe8096)。你应该仔细阅读代码以确保你理解了它。
+最后，你可以在笔记本上记下上述的[分析要点](https://gist.github.com/bmtgoncalves/cd2533cc6c9286ac3d4c0927fabe8096)。你应该仔细阅读代码以确保你理解了它。
 
 ![](img/5f4ff3c09e29f86e26806dec2263eaa9.png)
 
 如果你喜欢这篇文章，你可以通过使用我的链接[https://bgoncalves.medium.com/membership](https://bgoncalves.medium.com/membership)关注我并成为媒体的一员来支持我
 
 我还出版了[周日简报](https://data4sci.com/newsletter)，这是一份每周时事通讯，我在其中涵盖了所有与数据科学、机器学习和人工智能相关的最新新闻、教程和博客帖子。
+

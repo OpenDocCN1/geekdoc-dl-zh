@@ -1,4 +1,6 @@
-# 神经结构研究第 3 部分:控制器和精度预测器
+
+
+# 神经结构研究第 3 部分：控制器和精度预测器
 
 > 原文：<https://blog.paperspace.com/neural-architecture-search-controllers/>
 
@@ -6,16 +8,16 @@
 
 为了得到这些编码序列，我们需要另一种机制，以对应于 MLP 的有效架构的方式生成序列。我们还想确保我们不会两次训练同一个架构。这就是我们将在这里讨论的内容。
 
-具体来说，我们将在本文中讨论以下主题:
+具体来说，我们将在本文中讨论以下主题：
 
-*   控制器在 NAS 中的角色
-*   创建控制器
-*   控制器架构
-*   准确性预测
-*   培训管制员
-*   采样架构
-*   获得预测精度
-*   结论
+- 控制器在 NAS 中的角色
+- 创建控制器
+- 控制器架构
+- 准确性预测
+- 培训管制员
+- 采样架构
+- 获得预测精度
+- 结论
 
 ## 控制器在 NAS 中的角色
 
@@ -23,7 +25,7 @@
 
 我们将把代码分成几个部分，但是完整的代码也可以在这里找到。
 
-在[第 2 部分](https://blog.paperspace.com/neural-architecture-search-one-shot-training/)中，我们看到我们的 NAS 项目的总体流程如下所示:
+在[第 2 部分](https://blog.paperspace.com/neural-architecture-search-one-shot-training/)中，我们看到我们的 NAS 项目的总体流程如下所示：
 
 ```py
 def search(self):
@@ -53,31 +55,31 @@ def search(self):
 		train_controller(controller_model, xc, yc, val_acc_target)
 ```
 
-搜索的内环主要是模型生成器的任务，而外环是控制器的任务。内循环和外循环中都有一些函数，涉及准备数据和存储模型度量，这是我们的生成器和控制器顺利工作所必需的。这些是主`MLPNAS`类的一部分，我们将在本系列的下一部分(也是最后一部分)研究它们。
+搜索的内环主要是模型生成器的任务，而外环是控制器的任务。内循环和外循环中都有一些函数，涉及准备数据和存储模型度量，这是我们的生成器和控制器顺利工作所必需的。这些是主`MLPNAS`类的一部分，我们将在本系列的下一部分（也是最后一部分）研究它们。
 
-现在，我们将特别关注控制器:
+现在，我们将特别关注控制器：
 
-*   它是如何设计的，以及控制器设计的不同替代方案
-*   如何生成可以传递给 MLP 生成器以创建和训练架构的有效序列
-*   如何训练管制员本身
+- 它是如何设计的，以及控制器设计的不同替代方案
+- 如何生成可以传递给 MLP 生成器以创建和训练架构的有效序列
+- 如何训练管制员本身
 
 控制器架构可以设计为包含精度预测器。这也可以通过多种方式来实现，例如，通过共享控制器和精度预测器的 LSTM 权重。使用准确度预测器有一些缺点。我们也会谈到这些。
 
 ## 创建控制器
 
-控制器是一个递归系统，它根据我们在搜索空间中设计的映射生成编码序列(在系列的第[第二部分](https://blog.paperspace.com/neural-architecture-search-one-shot-training/))。这个控制器将是一个模型，可以根据它生成的序列进行迭代训练。这从一个控制器开始，该控制器在不知道性能良好的架构看起来像什么的情况下生成序列。我们创建一些序列，训练这些序列，评估它们，并从这些序列中创建一个数据集来训练我们的控制器。**本质上，在每个控制器时期，都会创建一个新的数据集供控制器学习。**
+控制器是一个递归系统，它根据我们在搜索空间中设计的映射生成编码序列（在系列的第[第二部分](https://blog.paperspace.com/neural-architecture-search-one-shot-training/)）。这个控制器将是一个模型，可以根据它生成的序列进行迭代训练。这从一个控制器开始，该控制器在不知道性能良好的架构看起来像什么的情况下生成序列。我们创建一些序列，训练这些序列，评估它们，并从这些序列中创建一个数据集来训练我们的控制器。**本质上，在每个控制器时期，都会创建一个新的数据集供控制器学习。**
 
 为了做到这些，我们需要在控制器类中初始化一些参数——我们需要的常量。控制器将继承我们在本系列第二部分中创建的`MLPSearchSpace`类。
 
-这些常数包括:
+这些常数包括：
 
-*   控制器 LSTM 隐藏层数
-*   用于培训的优化器
-*   用于培训的学习率
-*   衰减到用于训练
-*   培训的动力(在 SGD 优化器的情况下)
-*   是否使用精度预测器
-*   建筑的最大长度
+- 控制器 LSTM 隐藏层数
+- 用于培训的优化器
+- 用于培训的学习率
+- 衰减到用于训练
+- 培训的动力（在 SGD 优化器的情况下）
+- 是否使用精度预测器
+- 建筑的最大长度
 
 ```py
 class Controller(MLPSearchSpace):
@@ -106,9 +108,9 @@ class Controller(MLPSearchSpace):
         self.controller_classes = len(self.vocab) + 1
 ```
 
-我们还初始化一个空列表来存储我们的控制器已经创建并测试的所有编码架构。这将防止我们的控制器一次又一次地采样相同的序列。我们需要在开始时初始化这个序列(而不是在函数中),因为这个序列数据需要在多个控制器时期中保持不变，而用于采样的函数要被调用几次。
+我们还初始化一个空列表来存储我们的控制器已经创建并测试的所有编码架构。这将防止我们的控制器一次又一次地采样相同的序列。我们需要在开始时初始化这个序列（而不是在函数中），因为这个序列数据需要在多个控制器时期中保持不变，而用于采样的函数要被调用几次。
 
-如果您不仅要设计 MLP，还要设计基于深度 CNN 的架构(类似于 Inception 或 ResNets)，您可能要考虑不要将这些架构存储在列表中，而是将其保存在某个临时文件中以释放内存。
+如果您不仅要设计 MLP，还要设计基于深度 CNN 的架构（类似于 Inception 或 ResNets），您可能要考虑不要将这些架构存储在列表中，而是将其保存在某个临时文件中以释放内存。
 
 ## 控制器架构
 
@@ -127,19 +129,19 @@ class Controller(MLPSearchSpace):
         return model
 ```
 
-上面显示的架构非常简单。有:
+上面显示的架构非常简单。有：
 
-*   一个输入层，其大小取决于输入形状和批处理形状
-*   具有用户指定尺寸的 LSTM 图层
-*   密集层，节点取决于词汇表的大小
+- 一个输入层，其大小取决于输入形状和批处理形状
+- 具有用户指定尺寸的 LSTM 图层
+- 密集层，节点取决于词汇表的大小
 
 这是一个顺序架构，可以使用我们选择的优化器和损失函数进行训练。
 
-但是，除了利用上面提到的架构，还有其他方法来设计这些控制器。我们可以:
+但是，除了利用上面提到的架构，还有其他方法来设计这些控制器。我们可以：
 
-*   改变我们建筑中 LSTM 层的 LSTM 维度
-*   添加更多的 LSTM 层，并改变其尺寸
-*   添加密集层，并改变节点和激活函数的数量
+- 改变我们建筑中 LSTM 层的 LSTM 维度
+- 添加更多的 LSTM 层，并改变其尺寸
+- 添加密集层，并改变节点和激活函数的数量
 
 其他方法包括建立可以同时输出两种东西的模型。
 
@@ -229,7 +231,10 @@ def train_control_model(self, model, x_data, y_data, loss_func, controller_batch
     model.save_weights(self.controller_weights)
 ```
 
-为了训练具有准确度预测器的模型，在两个地方修改上述函数:编译模型阶段和训练阶段。它需要包括用于两个不同输出的两个损失，以及用于每个损失的权重。类似地，训练命令需要在输出字典中包含第二个输出。对于预测器，我们使用均方误差作为损失函数。
+
+
+
+为了训练具有准确度预测器的模型，需要在两个地方修改上述函数：编译模型阶段和训练阶段。它需要包括用于两个不同输出的两个损失，以及用于每个损失的权重。类似地，训练命令需要在输出字典中包含第二个输出。对于预测器，我们使用均方误差作为损失函数。
 
 ```py
 def train_control_model(self, model, x_data, y_data, loss_func, controller_batch_size, nb_epochs):
@@ -268,77 +273,77 @@ def train_control_model(self, model, x_data, y_data, loss_func, controller_batch
 
 一旦模型架构和训练功能完成，我们需要最终使用这些模型来预测架构序列。如果使用精度预测器，还需要一个函数来获取预测的精度。
 
-取样过程要求我们对 MLP 架构的设计规则进行编码，以避免无效的架构。我们也不希望一次又一次地创建相同的架构。其他需要考虑的事项包括:
+取样过程要求我们对 MLP 架构的设计规则进行编码，以避免无效的架构。我们也不希望一次又一次地创建相同的架构。其他需要考虑的事项包括：
 
-*   脱落层出现的时间和位置
-*   建筑的最大长度
-*   建筑的最小长度
-*   每个控制器时期要采样多少架构
+- 脱落层出现的时间和位置
+- 建筑的最大长度
+- 建筑的最小长度
+- 每个控制器时期要采样多少架构
 
 这些问题在下面的采样结构序列的函数中被考虑。我们运行一个嵌套循环；外部循环继续进行，直到我们获得所需数量的采样序列。内部循环使用控制器模型来预测每个架构序列中的下一个元素，从空序列开始，以具有一个或多个隐藏层的架构结束。其他约束条件是，辍学不能在第一层，最后一层不能重复。
 
 在生成序列中的下一个元素时，我们根据所有可能元素的概率分布对其进行随机采样。这允许我们利用从控制器获得的 softmax 分布来导航搜索空间。概率采样有助于搜索空间的有效探索，同时不会偏离控制器模型所指示的太多。
 
 ```py
- def sample_architecture_sequences(self, model, number_of_samples):
-        # define values needed for sampling 
-        final_layer_id = len(self.vocab)
-        dropout_id = final_layer_id - 1
-        vocab_idx = [0] + list(self.vocab.keys())
+def sample_architecture_sequences(self, model, number_of_samples):
+    # define values needed for sampling 
+    final_layer_id = len(self.vocab)
+    dropout_id = final_layer_id - 1
+    vocab_idx = [0] + list(self.vocab.keys())
 
-        # initialize list for architecture samples
-        samples = []
-        print("GENERATING ARCHITECTURE SAMPLES...")
-        print('------------------------------------------------------')
+    # initialize list for architecture samples
+    samples = []
+    print("GENERATING ARCHITECTURE SAMPLES...")
+    print('------------------------------------------------------')
 
-        # while number of architectures sampled is less than required
-        while len(samples) < number_of_samples:
+    # while number of architectures sampled is less than required
+    while len(samples) < number_of_samples:
 
-            # initialise the empty list for architecture sequence
-            seed = []
+        # initialise the empty list for architecture sequence
+        seed = []
 
-            # while len of generated sequence is less than maximum architecture length
-            while len(seed) < self.max_len:
+        # while len of generated sequence is less than maximum architecture length
+        while len(seed) < self.max_len:
 
-                # pad sequence for correctly shaped input for controller
-                sequence = pad_sequences([seed], maxlen=self.max_len - 1, padding='post')
-                sequence = sequence.reshape(1, 1, self.max_len - 1)
+            # pad sequence for correctly shaped input for controller
+            sequence = pad_sequences([seed], maxlen=self.max_len - 1, padding='post')
+            sequence = sequence.reshape(1, 1, self.max_len - 1)
 
-                # given the previous elements, get softmax distribution for the next element
-                if self.use_predictor:
-                    (probab, _) = model.predict(sequence)
-                else:
-                    probab = model.predict(sequence)
-                probab = probab[0][0]
+            # given the previous elements, get softmax distribution for the next element
+            if self.use_predictor:
+                (probab, _) = model.predict(sequence)
+            else:
+                probab = model.predict(sequence)
+            probab = probab[0][0]
 
-                # sample the next element randomly given the probability of next elements (the softmax distribution)
-                next = np.random.choice(vocab_idx, size=1, p=probab)[0]
+            # sample the next element randomly given the probability of next elements (the softmax distribution)
+            next = np.random.choice(vocab_idx, size=1, p=probab)[0]
 
-                # first layer isn't dropout
-                if next == dropout_id and len(seed) == 0:
-                    continue
-                # first layer is not final layer
-                if next == final_layer_id and len(seed) == 0:
-                    continue
-                # if final layer, break out of inner loop
-                if next == final_layer_id:
-                    seed.append(next)
-                    break
-                # if sequence length is 1 less than maximum, add final
-                # layer and break out of inner loop
-                if len(seed) == self.max_len - 1:
-                    seed.append(final_layer_id)
-                    break
-                # ignore padding
-                if not next == 0:
-                    seed.append(next)
+            # first layer isn't dropout
+            if next == dropout_id and len(seed) == 0:
+                continue
+            # first layer is not final layer
+            if next == final_layer_id and len(seed) == 0:
+                continue
+            # if final layer, break out of inner loop
+            if next == final_layer_id:
+                seed.append(next)
+                break
+            # if sequence length is 1 less than maximum, add final
+            # layer and break out of inner loop
+            if len(seed) == self.max_len - 1:
+                seed.append(final_layer_id)
+                break
+            # ignore padding
+            if not next == 0:
+                seed.append(next)
 
-            # check if the generated sequence has been generated before.
-            # if not, add it to the sequence data. 
-            if seed not in self.seq_data:
-                samples.append(seed)
-                self.seq_data.append(seed)
-        return samples
+        # check if the generated sequence has been generated before.
+        # if not, add it to the sequence data. 
+        if seed not in self.seq_data:
+            samples.append(seed)
+            self.seq_data.append(seed)
+    return samples
 ```
 
 ## 获得预测精度
@@ -346,16 +351,16 @@ def train_control_model(self, model, x_data, y_data, loss_func, controller_batch
 获得预测的另一部分是获得每个模型的预测精度。该函数的输入将是模型和生成的序列。输出将是一个介于 0 和 1 之间的数字，即模型的预测验证精度。
 
 ```py
- def get_predicted_accuracies_hybrid_model(self, model, seqs):
-        pred_accuracies = []        
-        for seq in seqs:
-            # pad each sequence
-            control_sequences = pad_sequences([seq], maxlen=self.max_len, padding='post')
-            xc = control_sequences[:, :-1].reshape(len(control_sequences), 1, self.max_len - 1)
-            # get predicted accuracies
-            (_, pred_accuracy) = [x[0][0] for x in model.predict(xc)]
-            pred_accuracies.append(pred_accuracy[0])
-        return pred_accuracies
+def get_predicted_accuracies_hybrid_model(self, model, seqs):
+    pred_accuracies = []        
+    for seq in seqs:
+        # pad each sequence
+        control_sequences = pad_sequences([seq], maxlen=self.max_len, padding='post')
+        xc = control_sequences[:, :-1].reshape(len(control_sequences), 1, self.max_len - 1)
+        # get predicted accuracies
+        (_, pred_accuracy) = [x[0][0] for x in model.predict(xc)]
+        pred_accuracies.append(pred_accuracy[0])
+    return pred_accuracies
 ```
 
 我们已经完成了控制器的构建。

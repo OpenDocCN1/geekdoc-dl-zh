@@ -1,3 +1,4 @@
+
 # 2023 年深度学习、机器学习(ML)和数据科学最佳笔记本电脑
 
 > 原文：<https://pub.towardsai.net/best-laptops-for-machine-learning-deep-learning-data-science-ml-f55602197593?source=collection_archive---------0----------------------->
@@ -50,7 +51,7 @@
 *   GPU:专用 NVIDIA GeForce RTX 3050 Ti 4 GB GDDR6，提升时钟高达 1695MHz，TGP 高达 95W
 *   计算能力:8.6 [ [9](https://developer.nvidia.com/cuda-gpus)
 *   端口:1 个 USB-C 3.2 Gen 2(支持数据传输、电源传输和显示端口 1.4)、1 个 USB-C 3.2 Gen 2(支持数据传输和显示端口 1.4)、1 个 USB 3.2 Gen 1(始终开启)、3 个 USB 3.2 Gen 1
-    1 个 HDMI 2.1、1 个以太网(RJ-45)、1 个耳机/麦克风组合插孔(3.5 毫米)
+*   1 个 HDMI 2.1、1 个以太网(RJ-45)、1 个耳机/麦克风组合插孔(3.5 毫米)
 *   操作系统:Windows 11 家庭版
 *   重量:5.3 磅
 *   显示屏:15.6 英寸全高清(1920 x 1080)IPS 250 尼特防眩光，45% NTSC，120Hz，FreeSync
@@ -239,103 +240,105 @@ RTX 4070 Ti 对 RTX 3080 Ti [ [14](https://gpu.userbenchmark.com/Compare/Nvidia-
 
 在 [**亚马逊**](https://amzn.to/3KXLLtG) 上抢一个
 
+
+
 [![](img/79a48165ac57c175e98a3f94f944606e.png)](https://amzn.to/3EYc1QO)
 
-来源:[亚马逊](https://amzn.to/3EYc1QO)
+来源：[亚马逊](https://amzn.to/3EYc1QO)
 
 ## [微星攻略 GE77Hx](https://amzn.to/3EYc1QO)
 
 > **3k 美元以下的最佳钻机之一**。这款微星突袭机也是一款猛兽。这种人工智能装备是倾向于**英特尔 CPU**的数据领导者的首选。
 
-**规格:**
+**规格：**
 
-*   处理器:英特尔酷睿 i9–12900 hx 5 GHz
-*   内存:32GB 内存 DDR5
-*   硬盘:2TB PCle Gen 4 固态硬盘。
-*   GPU:英伟达 RTX 3080 Ti
-*   计算能力:8.6 [ [9](https://developer.nvidia.com/cuda-gpus)
-*   端口:Thunderbolt 4，USB-C 型
-*   操作系统:Windows 11 专业版
-*   重量:9.9 磅
-*   显示:17.3，2560–1440 QHD 240 赫兹
-*   连接:WiFi 802.11ac，千兆局域网(以太网)，蓝牙。
-*   电池寿命:更好~ 5 小时。
+*   处理器：英特尔酷睿 i9–12900 hx 5 GHz
+*   内存：32GB 内存 DDR5
+*   硬盘：2TB PCle Gen 4 固态硬盘
+*   GPU：英伟达 RTX 3080 Ti
+*   计算能力：8.6 [ [9](https://developer.nvidia.com/cuda-gpus) ]
+*   端口：Thunderbolt 4，USB-C 型
+*   操作系统：Windows 11 专业版
+*   重量：9.9 磅
+*   显示：17.3，2560–1440 QHD 240 赫兹
+*   连接：WiFi 802.11ac，千兆局域网（以太网），蓝牙
+*   电池寿命：更好 ~ 5 小时
 
 在 [**亚马逊**](https://amzn.to/3EYc1QO) 上抢一个
 
 [![](img/b7e33749aec69e271b77ac67b861e775.png)](https://amzn.to/3ZpGyPE)
 
-来源:[亚马逊](https://amzn.to/3ZpGyPE)
+来源：[亚马逊](https://amzn.to/3ZpGyPE)
 
 ## [宏碁 Predator Triton 500 SE](https://amzn.to/3ZpGyPE)
 
-> **更新:**最适合那些希望以低于 2.5k 美元的价格获得顶级性能的人。
+> **更新：**最适合那些希望以低于 2.5k 美元的价格获得顶级性能的人。
 
-**规格:**
+**规格：**
 
-*   处理器:英特尔 i9–12900h 5 GHz
-*   内存:32GB 内存 LPDDR5
-*   硬盘:1TB NVMe 固态硬盘
-*   GPU:英伟达 RTX 3080 Ti 16GB
-*   计算能力:8.6 [ [9](https://developer.nvidia.com/cuda-gpus)
-*   端口:1 个 HDMI 接口、1 个雷电 3 接口、1 个 USB-C 接口、2 个 USB 3.2 接口
-*   操作系统:Windows 10 专业版
-*   重量:5.29
-*   显示器:16 WQXGA 240 Hz
-*   连接:黑仔 Wi-Fi 6E
-*   电池寿命:尚未进行基准测试
+*   处理器：英特尔 i9–12900h 5 GHz
+*   内存：32GB 内存 LPDDR5
+*   硬盘：1TB NVMe 固态硬盘
+*   GPU：英伟达 RTX 3080 Ti 16GB
+*   计算能力：8.6 [ [9](https://developer.nvidia.com/cuda-gpus) ]
+*   端口：1 个 HDMI 接口、1 个雷电 3 接口、1 个 USB-C 接口、2 个 USB 3.2 接口
+*   操作系统：Windows 10 专业版
+*   重量：5.29
+*   显示器：16 WQXGA 240 Hz
+*   连接：黑仔 Wi-Fi 6E
+*   电池寿命：尚未进行基准测试
 
 在 [**亚马逊**](https://amzn.to/3ZpGyPE) 上抢一个
 
-# 怪物钻机(无限预算)
+# 怪物钻机（无限预算）
 
 [![](img/cc8f2fff51990bcb9068d84beb3565d4.png)](https://amzn.to/3L2LHJ9)
 
-来源:[亚马逊](https://amzn.to/3L2LHJ9)
+来源：[亚马逊](https://amzn.to/3L2LHJ9)
 
 ## [戴尔 Precision 7770 人工智能](https://amzn.to/3L2LHJ9)
 
 > **疯狂的钻机**，最适合倾向于英特尔 CPU 的数据领导者，他们寻求各方面的顶级性能，以及非常知名的品牌，如拥有 128GB 内存的戴尔。
 
-**规格:**
+**规格：**
 
-*   处理器:英特尔第 12 代 i9–12950 hx
-*   内存:128GB RAM DDR5。
-*   硬盘:8TB NVMe 固态硬盘。
-*   GPU:英伟达 RTX A5500 16GB GDDR6[ [1](https://www.nvidia.com/en-us/geforce/gaming-laptops/max-q/) ]。
-*   计算能力:8.6 [ [9](https://developer.nvidia.com/cuda-gpus) ]
-*   端口:1 个 HDMI 接口、1 个雷电 3 接口、1 个 USB-C 接口、2 个 USB 3.2 接口。
-*   操作系统:Windows 11 专业版
-*   重量:6.73 磅
-*   显示屏:17.3 UHD
-*   连接:英特尔 Wifi 6E (6GHz) AX211 2x2，带蓝牙无线主设备
-*   电池寿命:尚未进行基准测试。
+*   处理器：英特尔第 12 代 i9–12950 hx
+*   内存：128GB RAM DDR5
+*   硬盘：8TB NVMe 固态硬盘
+*   GPU：英伟达 RTX A5500 16GB GDDR6 [ [1](https://www.nvidia.com/en-us/geforce/gaming-laptops/max-q/) ]
+*   计算能力：8.6 [ [9](https://developer.nvidia.com/cuda-gpus) ]
+*   端口：1 个 HDMI 接口、1 个雷电 3 接口、1 个 USB-C 接口、2 个 USB 3.2 接口
+*   操作系统：Windows 11 专业版
+*   重量：6.73 磅
+*   显示屏：17.3 UHD
+*   连接：英特尔 Wifi 6E (6GHz) AX211 2x2，带蓝牙无线主设备
+*   电池寿命：尚未进行基准测试
 
-在[上抢一个**亚马逊**](https://amzn.to/3L2LHJ9)
+在 [**亚马逊**](https://amzn.to/3L2LHJ9) 上抢一个
 
 [![](img/dc9c0135098a6e8e0379b8a95a05c361.png)](https://amzn.to/3kMSLij)
 
-来源:[亚马逊](https://amzn.to/3kMSLij)
+来源：[亚马逊](https://amzn.to/3kMSLij)
 
 ## [微星 WE76 11UM](https://amzn.to/3kMSLij)
 
 > 数据领导者的最佳怪兽装备，倾向于寻求各方面最高性能的 AMD CPUs。这款普罗米修斯笔记本也是一款野兽，顶配我们的 [**Eluktronics 推荐**](https://amzn.to/3DDU4o2) 基于 specs。
 
-**规格:**
+**规格：**
 
-*   处理器:英特尔酷睿 i9–11980 hk
-*   内存:64GB 内存 DDR4
-*   硬盘:1TB NVME 固态硬盘
-*   GPU:英伟达 RTX A5000 16GB [ [1](https://www.nvidia.com/en-us/geforce/gaming-laptops/max-q/)
-*   计算能力:8.6 [ [9](https://developer.nvidia.com/cuda-gpus)
-*   端口:1 个 HDMI 接口、1 个雷电 3 接口、1 个第 2 代 USB 3.1 接口、2 个 USB 3.2 接口
-*   操作系统:Windows 10 专业版
-*   重量:6.39 磅
-*   显示屏:17.3，1920x1080
-*   连接:WiFi 802.11ac、千兆局域网(以太网)、蓝牙
-*   电池寿命:更长约 5 小时
+*   处理器：英特尔酷睿 i9–11980 hk
+*   内存：64GB 内存 DDR4
+*   硬盘：1TB NVME 固态硬盘
+*   GPU：英伟达 RTX A5000 16GB [ [1](https://www.nvidia.com/en-us/geforce/gaming-laptops/max-q/) ]
+*   计算能力：8.6 [ [9](https://developer.nvidia.com/cuda-gpus) ]
+*   端口：1 个 HDMI 接口、1 个雷电 3 接口、1 个第 2 代 USB 3.1 接口、2 个 USB 3.2 接口
+*   操作系统：Windows 10 专业版
+*   重量：6.39 磅
+*   显示屏：17.3，1920x1080
+*   连接：WiFi 802.11ac、千兆局域网（以太网）、蓝牙
+*   电池寿命：更长约 5 小时
 
-[上抢一个**亚马逊**上抢一个](https://amzn.to/3kMSLij)
+在 [**亚马逊**](https://amzn.to/3kMSLij) 上抢一个
 
 # 最后的想法
 
@@ -351,28 +354,28 @@ RTX 4070 Ti 对 RTX 3080 Ti [ [14](https://gpu.userbenchmark.com/Compare/Nvidia-
 
 [1] Max-Q 设计，英伟达，[https://www.nvidia.com/en-us/geforce/gaming-laptops/max-q/](https://www.nvidia.com/en-us/geforce/gaming-laptops/max-q/)
 
-[2]英特尔 10750H Q2 2020，英特尔，[https://www . Intel . com/content/www/us/en/products/processors/core/i7-processors/i7-10750h . html](https://www.intel.com/content/www/us/en/products/processors/core/i7-processors/i7-10750h.html)
+[2] 英特尔 10750H Q2 2020，英特尔，[https://www.intel.com/content/www/us/en/products/processors/core/i7-processors/i7-10750h.html](https://www.intel.com/content/www/us/en/products/processors/core/i7-processors/i7-10750h.html)
 
-[3]英特尔 9750H，英特尔，[https://www . Intel . com/content/www/us/en/products/processors/core/i7-processors/i7-9750h . html](https://www.intel.com/content/www/us/en/products/processors/core/i7-processors/i7-9750h.html)
+[3] 英特尔 9750H，英特尔，[https://www.intel.com/content/www/us/en/products/processors/core/i7-processors/i7-9750h.html](https://www.intel.com/content/www/us/en/products/processors/core/i7-processors/i7-9750h.html)
 
-[4]AMD https://www.amd.com/en/products/apu/amd-ryzen-7-4800h 7 7800h，[AMD](https://www.amd.com/en/products/apu/amd-ryzen-7-4800h)
+[4] AMD Ryzen 7 4800H，[AMD](https://www.amd.com/en/products/apu/amd-ryzen-7-4800h)
 
-[5]英特尔 10980 HK，英特尔，[https://ark . Intel . com/content/www/us/en/ark/products/201838/Intel-core-i9-10980 HK-processor-16m-cache-up-to-5-30-GHz . html](https://ark.intel.com/content/www/us/en/ark/products/201838/intel-core-i9-10980hk-processor-16m-cache-up-to-5-30-ghz.html)
+[5] 英特尔 10980 HK，英特尔，[https://ark.intel.com/content/www/us/en/ark/products/201838/intel-core-i9-10980hk-processor-16m-cache-up-to-5-30-ghz.html](https://ark.intel.com/content/www/us/en/ark/products/201838/intel-core-i9-10980hk-processor-16m-cache-up-to-5-30-ghz.html)
 
-[6]英特尔 10875 HK。英特尔，[https://ark . Intel . com/content/www/us/en/ark/products/202329/Intel-core-i7-10875h-处理器-16m-cache-up-to-5-10-GHz . html](https://ark.intel.com/content/www/us/en/ark/products/202329/intel-core-i7-10875h-processor-16m-cache-up-to-5-10-ghz.html)
+[6] 英特尔 10875 HK，英特尔，[https://ark.intel.com/content/www/us/en/ark/products/202329/intel-core-i7-10875h-processor-16m-cache-up-to-5-10-ghz.html](https://ark.intel.com/content/www/us/en/ark/products/202329/intel-core-i7-10875h-processor-16m-cache-up-to-5-10-ghz.html)
 
-[7]RTX 2080 vs AMD 镭龙 Pro 5500M，用户基准，[https://GPU . User Benchmark . com/Compare/Nvidia-RTX-2080-vs-AMD-镭龙-Pro-5500M/4026vsm960765](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-2080-vs-AMD-Radeon-Pro-5500M/4026vsm960765)
+[7] RTX 2080 vs AMD 镭龙 Pro 5500M，用户基准，[https://gpu.userbenchmark.com/Compare/Nvidia-RTX-2080-vs-AMD-Radeon-Pro-5500M/4026vsm960765](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-2080-vs-AMD-Radeon-Pro-5500M/4026vsm960765)
 
-[8]亚马逊的 RTX 高性能笔记本电脑，[https://www.amazon.com/s?k=rtx+laptop&RH = n % 3a 565108&ref = nb _ sb _ noss](https://www.amazon.com/s?k=rtx+laptop&rh=n%3A565108&ref=nb_sb_noss)
+[8] 亚马逊的 RTX 高性能笔记本电脑，[https://www.amazon.com/s?k=rtx+laptop&rh=n%3A565108&ref=nb_sb_noss](https://www.amazon.com/s?k=rtx+laptop&rh=n%3A565108&ref=nb_sb_noss)
 
-[9]NVidia CUDA Geforce GPU，NVidia，[https://developer.nvidia.com/cuda-gpus](https://developer.nvidia.com/cuda-gpus)
+[9] NVidia CUDA Geforce GPU，NVidia，[https://developer.nvidia.com/cuda-gpus](https://developer.nvidia.com/cuda-gpus)
 
-[10]Nvidia CUDA Quadro GPU，Nvidia，[https://www . Nvidia . com/object/Quadro-for-mobile-workstations . html](https://www.nvidia.com/object/quadro-for-mobile-workstations.html)
+[10] Nvidia CUDA Quadro GPU，Nvidia，[https://www.nvidia.com/object/quadro-for-mobile-workstations.html](https://www.nvidia.com/object/quadro-for-mobile-workstations.html)
 
-[11] GPU UserBenchmark，[https://GPU . user benchmark . com/Compare/Nvidia-RTX-3060-vs-Nvidia-RTX-2070s-Super-Mobile-Max-Q/4105 VSM 1168355](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-3060-vs-Nvidia-RTX-2070S-Super-Mobile-Max-Q/4105vsm1168355)
+[11] GPU UserBenchmark，[https://gpu.userbenchmark.com/Compare/Nvidia-RTX-3060-vs-Nvidia-RTX-2070S-Super-Mobile-Max-Q/4105vsm1168355](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-3060-vs-Nvidia-RTX-2070S-Super-Mobile-Max-Q/4105vsm1168355)
 
-[12] GPU UserBenchmark，[https://GPU . user benchmark . com/Compare/Nvidia-RTX-3080-Laptop-vs-Nvidia-RTX-2080s-Super-Mobile-Max-Q/m 1443565 VSM 1114823](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-3080-Laptop-vs-Nvidia-RTX-2080S-Super-Mobile-Max-Q/m1443565vsm1114823)
+[12] GPU UserBenchmark，[https://gpu.userbenchmark.com/Compare/Nvidia-RTX-3080-Laptop-vs-Nvidia-RTX-2080S-Super-Mobile-Max-Q/m1443565vsm1114823](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-3080-Laptop-vs-Nvidia-RTX-2080S-Super-Mobile-Max-Q/m1443565vsm1114823)
 
-[13]支持 CUDA 的 GeForce 和 TITAN 产品，【https://developer.nvidia.com/cuda-gpus 
+[13] 支持 CUDA 的 GeForce 和 TITAN 产品，[https://developer.nvidia.com/cuda-gpus](https://developer.nvidia.com/cuda-gpus)
 
-[14] GPU UserBenchmark，[https://GPU . user benchmark . com/Compare/Nvidia-RTX-4070-Ti-vs-Nvidia-RTX-3080-Ti/4146 vs 4115](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-4070-Ti-vs-Nvidia-RTX-3080-Ti/4146vs4115)
+[14] GPU UserBenchmark，[https://gpu.userbenchmark.com/Compare/Nvidia-RTX-4070-Ti-vs-Nvidia-RTX-3080-Ti/4146vs4115](https://gpu.userbenchmark.com/Compare/Nvidia-RTX-4070-Ti-vs-Nvidia-RTX-3080-Ti/4146vs4115)

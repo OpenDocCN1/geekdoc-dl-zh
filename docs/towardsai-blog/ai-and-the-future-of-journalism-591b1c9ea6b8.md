@@ -1,3 +1,4 @@
+
 # 艾与新闻业的未来
 
 > 原文：<https://pub.towardsai.net/ai-and-the-future-of-journalism-591b1c9ea6b8?source=collection_archive---------0----------------------->
@@ -14,11 +15,11 @@
 
 # 人工智能媒体项目
 
-首先，我已经通过 [PetaCrunch](http://petacrunch.com) 项目冒险进入人工智能新闻业(针对公关发布的 [PetaPR](http://petapr.com) ，在此之前，我写了关于[合成内容](https://medium.com/swlh/synthetic-content-9cf5838d8e80)，这是进入这个方向的第一步)。PetaCrunch 的目标是了解记者工作流程中的真正瓶颈，如发送电子邮件、接收材料、发布故事。我的论点是 99.9%的非调查性新闻可以自动化——也就是说，收集数据是最难的部分。在与 PetaCrunch 接触六个月后，我基本上可以确认这个论点。
+首先，我已经通过 [PetaCrunch](http://petacrunch.com) 项目冒险进入人工智能新闻业(针对公关发布的 [PetaPR](http://petapr.com) ，在此之前，我写了关于[合成内容](https://medium.com/swlh/synthetic-content-9cf5838d8e80)，这是进入这个方向的第一步)。`PetaCrunch`的目标是了解记者工作流程中的真正瓶颈，如发送电子邮件、接收材料、发布故事。我的论点是 99.9%的非调查性新闻可以自动化——也就是说，收集数据是最难的部分。在与 `PetaCrunch` 接触六个月后，我基本上可以确认这个论点。
 
-PetaCrunch 和 PetaPR 成为关注商业新闻和采访的半自动媒体。值得注意的是 [PetaCrunch](http://petacrunch.com) 只发布原创内容；也就是说，与企业高管和初创企业创始人的面试是通过电子邮件进行的。电子邮件处理的自动化使我们能够联系成千上万的企业。我们针对那些获得资金的人，询问他们的计划，并进行一次简短的采访。我们对世界各地的公司进行了 1000 多次采访。所有这些都是在三个月内完成的。这向我展示了全自动化所缺少的东西，并引出了 [Contentyze](http://contentyze.com) 。
+`PetaCrunch` 和 `PetaPR` 成为关注商业新闻和采访的半自动媒体。值得注意的是 [PetaCrunch](http://petacrunch.com) 只发布原创内容；也就是说，与企业高管和初创企业创始人的面试是通过电子邮件进行的。电子邮件处理的自动化使我们能够联系成千上万的企业。我们针对那些获得资金的人，询问他们的计划，并进行一次简短的采访。我们对世界各地的公司进行了 1000 多次采访。所有这些都是在三个月内完成的。这向我展示了全自动化所缺少的东西，并引出了 [Contentyze](http://contentyze.com) 。
 
-PetaCrunch 仍然做得很好，如果你[跟随链接](http://petacrunch.com)你可以自己看到它。然而，这只是迈向一个普遍方向的一步:大规模的内容创作。
+`PetaCrunch` 仍然做得很好，如果你[跟随链接](http://petacrunch.com)你可以自己看到它。然而，这只是迈向一个普遍方向的一步:大规模的内容创作。
 
 # 人工智能内容营销
 

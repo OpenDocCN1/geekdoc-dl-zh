@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:27
-
--->
 
 # [为什么我们熬夜](http://blog.ezyang.com/2010/02/why-mit-students-stay-up-late/) : ezyang 的博客
 

@@ -1,3 +1,5 @@
+
+
 # DataU 学院为柬埔寨青年提供全球数据革命所需的技能
 
 > 原文：<https://web.archive.org/web/20221129040116/https://www.datacamp.com/blog/datau-academy-equips-cambodian-youth-with-in-demand-skills-for-the-global-data-revolution>
@@ -6,13 +8,13 @@
 
 ## 请介绍一下 DataU Academy 以及您与 DataCamp 的合作关系。
 
-[DataU Academy](https://web.archive.org/web/20220529052311/https://mydatau.org/) 成立于 2019 年，是柬埔寨首家致力于数据科学、数据 IT 和数字营销的技能培训学院。我们项目的独特之处在于，超过 30%的课程致力于软技能培训，以确保我们的学员完全具备工作能力。我们位于金边，与柬埔寨电信、银行、金融科技、消费品、制造等行业的领先组织合作，通过招聘、培训和部署高技能毕业生来释放数据的力量。DataCamp 在通过按需学习提供硬数据科学技能和在线内容方面发挥着关键作用。
+[DataU Academy](https://web.archive.org/web/20220529052311/https://mydatau.org/) 成立于 2019 年，是柬埔寨首家致力于数据科学、数据 IT 和数字营销的技能培训学院。我们项目的独特之处在于，超过 30% 的课程致力于软技能培训，以确保我们的学员完全具备工作能力。我们位于金边，与柬埔寨电信、银行、金融科技、消费品、制造等行业的领先组织合作，通过招聘、培训和部署高技能毕业生来释放数据的力量。DataCamp 在通过按需学习提供硬数据科学技能和在线内容方面发挥着关键作用。
 
 DataCamp 的课程将视频与动手编码实践相结合，以优化学生的学习和信息记忆。由于该平台的灵活性和数字弹性，我们的学生能够很好地适应并提高工作效率，即使在新冠肺炎封锁期间也是如此。我们能够轻松跟踪学生的进步和表现，他们更喜欢 DataCamp 的边做边学方法，而不是视频讲座。
 
 因此，在四到六个月内，我们的毕业生能够从零到很少的数据背景成为具有热门技能的专业人士。通过 DataCamp，柬埔寨青年有机会发展世界级的数据技能，建立梦想职业，提高生活水平，并参与全球数据革命。
 
-> 我们很高兴能够从全球教师社区中学习，这非常符合我们的愿景。Sokhna Vor
+> 我们很高兴能够从全球教师社区中学习，这非常符合我们的愿景。——Sokhna Vor
 
 ## 你希望解决的最大挑战和需求是什么？
 
@@ -26,7 +28,7 @@ DataCamp 的课程将视频与动手编码实践相结合，以优化学生的�
 
 ## 你喜欢 DataCamp 的什么？
 
-DataU 的教学结合了现场学习和 DataCamp 上的在线学习。传统的面对面教学提供有限的课程内容，并且教师的标准各不相同。此外，与快速变化的行业需求相比，它可能会很慢—我们希望我们的解决方案更广泛、更具可扩展性。我们发现，MOOCs 有很好的理论课程内容，但都是在筒仓中教授的，我们的需求需要更全面的计划，如数据营的[评估](https://web.archive.org/web/20220529052311/http://datacamp.com/signal)和[实践](https://web.archive.org/web/20220529052311/http://datacamp.com/practice)练习。
+DataU 的教学结合了现场学习和 DataCamp 上的在线学习。传统的面对面教学提供有限的课程内容，并且教师的标准各不相同。此外，与快速变化的行业需求相比，它可能会很慢——我们希望我们的解决方案更广泛、更具可扩展性。我们发现，MOOCs 有很好的理论课程内容，但都是在筒仓中教授的，我们的需求需要更全面的计划，如 DataCamp 的[评估](https://web.archive.org/web/20220529052311/http://datacamp.com/signal)和[实践](https://web.archive.org/web/20220529052311/http://datacamp.com/practice)练习。
 
 我们评估了许多基于文本和视频的学习平台，有些有，有些没有平台内编码，有些没有实际练习和项目。我们的目标是通过概念和实践机制的平衡组合，提供最大化学生知识记忆的内容。与此同时，我们想要一些足够灵活和强大的东西来结合在线和离线的讲师指导教学和辅导。
 
@@ -34,13 +36,13 @@ DataU 的教学结合了现场学习和 DataCamp 上的在线学习。传统的�
 
 到目前为止，我们发现 DataCamp 是一个高效、直观、实用的学习平台，提供了灵活、互动的学习体验。DataCamp 拥有大量受过国际培训的教师，他们提供高质量的内容。我们很高兴能够从全球教师社区中学习，这非常符合我们的愿景。DataCamp 支持我们的综合培训计划，并帮助我们培养具有各种技能的成熟数据科学家。
 
-> DataCamp 支持我们的综合培训计划，并帮助我们培养具有各种技能的成熟数据科学家。Sokhna Vor
+> DataCamp 支持我们的综合培训计划，并帮助我们培养具有各种技能的成熟数据科学家。——Sokhna Vor
 
 ## 自从实施 DataCamp 以来，你看到了什么结果？
 
 我们的 alpha 团队在六个月的时间里使用了 DataCamp 平台，最近已经毕业并过渡到全职岗位。我们调整了我们从第一批学生中学到的知识，推出了第二批学生。我们所有的学生都在利用 DataCamp 世界一流的内容、评估和平台内编码练习。我们的内部数据科学家、讲师、项目总监和管理层监督学生在平台中的进度，并管理他们的学习路径。
 
-我们的学员来自不同的背景——从计算机科学到英语再到会计——并且拥有不同的行业经验。超过 65%的学员来自省级地区，约 45%为女性。此外，超过 90%的人通过了我们自己的标准化测验和考试，并展示了在实验项目环境中应用技能的能力。
+我们的学员来自不同的背景——从计算机科学到英语再到会计——并且拥有不同的行业经验。超过 65% 的学员来自省级地区，约 45% 为女性。此外，超过 90% 的人通过了我们自己的标准化测验和考试，并展示了在实验项目环境中应用技能的能力。
 
 有了 DataCamp，我们能够最大限度地提高学生的学习效果，培养出具有高需求技能的毕业生来振兴柬埔寨的经济。我们的目标是成为数据人才的世界中心，并加强全球技术社区。
 
@@ -54,6 +56,7 @@ DataU 的教学结合了现场学习和 DataCamp 上的在线学习。传统的�
 
 如果您所在的组织希望提高员工的技能和技能，以提高组织数据的流畅性，我们绝对可以推荐 DataCamp。
 
-了解更多关于[达图学院](https://web.archive.org/web/20220529052311/https://mydatau.org/)的信息，并在 LinkedIn 上联系索克娜[。索克纳也是](https://web.archive.org/web/20220529052311/https://www.linkedin.com/in/sokhnavor/)[湄公河大数据](https://web.archive.org/web/20220529052311/https://mekongbigdata.com/)的联合创始人。
+了解更多关于 [DataU 学院](https://web.archive.org/web/20220529052311/https://mydatau.org/) 的信息，并在 LinkedIn 上联系 Sokhna [。Sokhna 也是](https://web.archive.org/web/20220529052311/https://www.linkedin.com/in/sokhnavor/) [湄公河大数据](https://web.archive.org/web/20220529052311/https://mekongbigdata.com/) 的联合创始人。
 
-点击了解更多关于 DataCamp 合作关系的信息[。要成为合作伙伴，请联系](https://web.archive.org/web/20220529052311/https://www.datacamp.com/community/blog/free-datacamp-subscriptions) [【邮箱保护】](/web/20220529052311/https://www.datacamp.com/cdn-cgi/l/email-protection#84e3edf2e1e5f3e5fdc4e0e5f0e5e7e5e9f4aae7ebe9) 。
+点击了解更多关于 DataCamp 合作关系的信息[。要成为合作伙伴，请联系](https://web.archive.org/web/20220529052311/https://www.datacamp.com/community/blog/free-datacamp-subscriptions) [【邮箱保护】](/web/20220529052311/https://www.datacamp.com/cdn-cgi/l/email-protection#84e3edf2e1e5f3e5fdc4e0e5f0e5e7e5e9f4aae7ebe9)。
+

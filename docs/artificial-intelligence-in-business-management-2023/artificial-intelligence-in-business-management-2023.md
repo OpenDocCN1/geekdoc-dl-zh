@@ -1,8 +1,9 @@
 
 
-机器学习：基础、方法与应用
+# 机器学习：基础、方法与应用
 
 Teik Toe Teoh
+
 Yu Jin Goh
 
 # 商业管理中的人工智能
@@ -12,7 +13,9 @@ Yu Jin Goh
 # 机器学习：基础、方法与应用
 
 **丛书编辑**
+
 Kay Chen Tan，香港理工大学计算系，中国香港
+
 Dacheng Tao，悉尼科技大学，澳大利亚
 
 本丛书出版的书籍聚焦于机器学习的理论与计算基础、先进方法论及实际应用，理想情况下将机器学习当代主题的数学严谨处理与相关算法设计的具体示例及现实世界应用演示相结合。目标读者包括计算机科学、计算机工程、电气工程、数据科学及相关领域的研究学生和研究人员，他们寻求一种便捷的媒介来追踪机器学习在基础、方法论和应用方面取得的进展。
@@ -45,27 +48,41 @@ Teik Toe Teoh • Yu Jin Goh
 ![](img/bceb168784e25043b055828414392650_3_0.png)
 
 Teik Toe Teoh
+
 信息技术与运营管理
+
 南洋理工大学
+
 新加坡，新加坡
 
 Yu Jin Goh
+
 新加坡，新加坡
 
 ISSN 2730-9908
+
 机器学习：基础、方法与应用
+
 ISBN 978-981-99-4557-3
+
 https://doi.org/10.1007/978-981-99-4558-0
 
 ISSN 2730-9916（电子版）
+
 ISBN 978-981-99-4558-0（电子书）
 
 © 编者（如适用）和作者，根据与 Springer Nature Singapore Pte Ltd. 的独家许可，2023
+
 本作品受版权保护。所有权利均由出版商独家许可，无论涉及材料的全部还是部分，特别是翻译、转载、插图重用、朗诵、广播、在微缩胶片或任何其他物理方式上复制，以及信息存储和检索、电子改编、计算机软件，或通过现在已知或未来开发的类似或不同方法进行传输的权利。
+
 在本出版物中使用通用描述性名称、注册名称、商标、服务标志等，即使没有具体声明，也不意味着这些名称不受相关保护性法律法规的约束，因此可以自由使用。
+
 出版商、作者和编辑有理由相信本书中的建议和信息在出版之日是真实和准确的。出版商、作者或编辑均不对本文所含材料或可能存在的任何错误或遗漏提供任何明示或暗示的保证。出版商对已出版地图中的管辖权主张和机构隶属关系保持中立。
+
 本 Springer 印记由注册公司 Springer Nature Singapore Pte Ltd. 出版。
+
 注册公司地址为：152 Beach Road, #21-01/04 Gateway East, Singapore 189721, Singapore
+
 本产品中的纸张可回收利用。
 
 # 前言
@@ -89,6 +106,7 @@ Yu Jin 是一名拥有四年工作经验的人工智能工程师。他喜欢利�
 新加坡，新加坡
 
 Teik Toe Teoh
+
 Yu Jin Goh
 
 # 致谢
@@ -340,16 +358,17 @@ Yu Jin Goh
 
 这些算法可以针对不同数据类型的各种任务进行开发。人工智能算法可以用于的一些任务示例包括：
 
-- 1. 图像识别
-- 2. 语音识别
-- 3. 光学字符识别
-- 4. 智能数据分析
-- 5. 定制数据类型
-- 6. 传感数据分析
+1. 图像识别
+2. 语音识别
+3. 光学字符识别
+4. 智能数据分析
+5. 定制数据类型
+6. 传感数据分析
 
 人工智能算法通常用于解决图 1.2 所示的四种不同类型问题中的一种：
 
 **1. 分类**
+
 分类任务用于对输入数据进行分类。算法旨在将数据归入各种预定义的类别，这些类别可以是二元的（例如，垃圾邮件与非垃圾邮件），也可以是多类的（例如，狗、猫、鸟、鱼）。
 
 ## 机器学习任务
@@ -359,12 +378,15 @@ Yu Jin Goh
 图 1.2 机器学习任务的类型 [3]
 
 **2. 回归**
+
 回归任务用于预测真实或连续的值，例如年龄和薪水。可以进行进一步分析，以了解因变量将如何受到自变量的影响。
 
 **3. 聚类**
+
 聚类旨在根据数据点之间的相似性将其分组到特定的组中。它通常是一个无监督学习问题，旨在识别数据中自然存在的模式。
 
 **4. 异常检测**
+
 异常检测旨在通过学习什么是正常的，并将所有偏离正常的事物预测为异常来识别异常。异常可能不会经常发生，因此开发了专门的技术来尝试解决这些任务。
 
 ## 1.2 人工智能的历史
@@ -381,14 +403,21 @@ Yu Jin Goh
 
 如图 1.3 所示，人工智能算法通常有三种主要类型。每种类型都有其自身的优点和缺点：
 
-- 1. **监督学习**
+
+
+
+# 1. 监督学习
+
 监督学习算法是三种算法中应用最广泛的一种。这些算法旨在从人类标注的数据中学习，以识别数据中所需的模式，从而预测和模仿标注者提供的答案。这些算法在学习手头任务方面非常有效，但需要标注者投入大量劳动力来标注所需的海量数据。
-- 2. **无监督学习**
+
+# 2. 无监督学习
+
 无监督学习算法旨在从无标签的数据中学习，以识别底层数据中自然存在的模式和聚类。此类算法在从数据中发现自然存在的模式方面非常有效，并且可以轻松使用大量数据，因为它们不需要监督学习所需的巨大标注工作。然而，呈现的结果可能难以理解，并且可能难以适应特定任务，因为算法不知道我们希望它从底层数据中学习什么。
 
 ![](img/bceb168784e25043b055828414392650_18_0.png)
 
-- 3. **强化学习**
+# 3. 强化学习
+
 强化学习算法是使用奖励和惩罚系统开发的。这些算法通过最大化执行某些动作时可获得的奖励，并最小化执行受到惩罚的动作时的惩罚来学习。此类算法在学习那些难以定义、人类可能不知道如何实现的任务时非常有效。另一方面，与监督算法相比，它在学习那些已有答案的任务时效果较差，因为算法还需要测试和探索新的结果。深蓝和AlphaGo就是强化学习算法的例子。ChatGPT也使用了强化学习进行微调，以进一步改善用户体验。
 
 ## 1.4 本书的组织结构
@@ -404,19 +433,21 @@ Yu Jin Goh
 ## 参考文献
 
 - 1. upGrad (2020) Introduction to AI: History, components, pros & cons, examples & applications. In: Medium. https://medium.com/@upGrad/introduction-to-ai-history-components-pros-cons-examples-applications-c626692fcc86. Accessed 27 Apr 2023
+
 - 2. VectorMine (2023) Free machine learning vector illustration – VectorMine. https://vectormine.com/item/machine-learning-illustrated-vector-diagram-with-icons/
+
 - 3. VectorMine (2023) Machine Learning Tasks Graphic Scheme Classic Stock Vector (Royalty Free) 2215598449 | Shutterstock. https://www.shutterstock.com/image-vector/machine-learning-tasks-graphic-scheme-classic-2215598449. Accessed 13 May 2023
+
 - 4. VectorMine (2023) Types Machine Learning Algorithms Classification Outline Stock Vector (Royalty Free) 2220216845 | Shutterstock. https://www.shutterstock.com/image-vector/types-machine-learning-algorithms-classification-outline-2220216845. Accessed 13 May 2023
 
-# 第2章
-回归
+# 第2章 回归
 
-学习目标
+## 学习目标
 
-- 学习并应用使用 sklearn 和 keras 进行回归任务的基本模型。
+- 学习并应用使用`sklearn`和`keras`进行回归任务的基本模型。
 - 学习数据处理技术以获得更好的结果。
 - 学习如何使用简单的特征选择技术来改进我们的模型。
-- 数据清洗以帮助提高模型的 RMSE。
+- 数据清洗以帮助提高模型的`RMSE`。
 
 回归旨在寻找变量之间的关系。例如，你可以观察某公司的几名员工，并试图理解他们的薪水如何取决于各种特征，如经验、教育水平、职位、工作所在的城市等。
 
@@ -427,13 +458,14 @@ Yu Jin Goh
 通常，在回归分析中，你通常会考虑某个感兴趣的现象，并拥有多个观测值。每个观测值有两个或更多特征。基于（至少）其中一个特征依赖于其他特征的假设，你试图建立它们之间的关系。
 
 因特征被称为因变量、输出或响应。
+
 自特征被称为自变量、输入或预测变量。
 
 回归问题通常有一个连续且无界的因变量。然而，输入可以是连续的、离散的，甚至是分类数据，如性别、国籍、品牌等。
 
 图 2.1 虚假相关的示例 [5]
 
-通常用 $y$ 表示输出，用 $x$ 表示输入。如果有两个或更多自变量，它们可以表示为向量 $\mathbf{x} = (x_1, \dots, x_r)$，其中 $r$ 是输入的数量。
+通常用`y`表示输出，用`x`表示输入。如果有两个或更多自变量，它们可以表示为向量`\mathbf{x} = (x_1, \dots, x_r)`，其中`r`是输入的数量。
 
 通常，当你需要回答某个现象是否影响另一个现象以及它们如何相互影响时，就需要回归。你也可能需要回归来理解几个变量之间的关系。例如，你可以用它来确定经验或性别是否以及在多大程度上影响薪水。
 
@@ -451,7 +483,7 @@ Yu Jin Goh
 https://www.dropbox.com/s/veak3ugc4wj9luz/Alumni%20Giving%20Regression%20%28Edited%29.csv?dl=0.
 ```
 
-此外，你可以在 google colab 中运行以下代码来下载数据集：
+此外，你可以在`google colab`中运行以下代码来下载数据集：
 
 ```
 !wget https://www.dropbox.com/s/veak3ugc4wj9luz/Alumni%20Giving%20Regression%20%28Edited%29.csv?dl=0 -O --quiet  "./Alumni Giving Regression (Edited).csv"
@@ -480,7 +512,7 @@ import csv
 
 使用 TensorFlow 后端。
 
-通常，我们将使用 pandas 导入结构化数据集的数据集。我们还将演示使用 numpy 加载数据集的代码，以展示两个库之间的差异。这里，我们使用 pandas 中一个名为 `read_csv` 的方法，它接受 csv 文件的路径。CSV 中的 'CS' 代表逗号分隔。因此，如果你在 excel 中打开该文件，你会看到值是用逗号分隔的。
+通常，我们将使用`pandas`导入结构化数据集的数据集。我们还将演示使用`numpy`加载数据集的代码，以展示两个库之间的差异。这里，我们使用`pandas`中一个名为`read_csv`的方法，它接受`csv`文件的路径。CSV中的'CS'代表逗号分隔。因此，如果你在`excel`中打开该文件，你会看到值是用逗号分隔的。
 
 ```
 # 固定随机种子以确保可重复性
@@ -497,7 +529,7 @@ df.head()
 | 3 | 8 | 0.74 | 0.00 | 0.81 | 0.88 | 0.11 |
 | 4 | 8 | 0.95 | 0.00 | 0.86 | 0.92 | 0.28 |
 
-在 pandas 中，处理数值数据非常方便。在进行任何建模之前，最好先查看一些数据集的统计信息，以“感受”一下数据。这里，我们可以简单地调用 `df.describe`，这是 pandas `dataframe` 中的一个方法。
+在`pandas`中，处理数值数据非常方便。在进行任何建模之前，最好先查看一些数据集的统计信息，以“感受”一下数据。这里，我们可以简单地调用`df.describe`，这是`pandas` `dataframe`中的一个方法。
 
 ```
 python
@@ -515,7 +547,7 @@ df.describe()
 | 75% | 20.000000 | 0.460000 | 0.180000 | 0.785000 | 0.910000 | 0.170000 |
 | max | 31.000000 | 0.950000 | 0.310000 | 0.960000 | 0.980000 | 0.410000 |
 
-此外，pandas 提供了一个有用的方法来计算两个变量之间的成对相关性。
+此外，`pandas`提供了一个有用的方法来计算两个变量之间的成对相关性。
 
 相关性是指数量（数值）之间的相互关系或关联。在几乎任何业务中，用一个量与其他量的关系来表示该量都非常有帮助。我们之所以关注这一点，是因为业务计划和部门并非孤立存在！例如，当市场部门在广告上花费更多时，销售额可能会增加，或者客户在在线网站上的平均购买金额可能取决于他或她的特征。通常，相关性是理解这些关系并随后构建更好的业务和统计模型的第一步。
 
@@ -536,9 +568,9 @@ corr
 | E | -0.521985 | 0.376735 | 0.055766 | 0.934396 | 1.000000 | 0.647625 |
 | F | -0.549244 | 0.540427 | -0.175102 | 0.681660 | 0.647625 | 1.000000 |
 
-通常，我们需要测试我们的模型。`train_test_split` 是 Sklearn 模型选择中的一个函数，用于将数据数组分割成两个子集，用于训练-ing data and for testing data. With this function, you do not need to divide the dataset manually. You can use the function `train_test_split` using the following code `sklearn.model_selection import train_test_split`. By default, Sklearn `train_test_split` will make random partitions for the two subsets. However, you can also specify a random state for the operation.
+通常，我们需要测试我们的模型。`train_test_split`是`Sklearn`模型选择中的一个函数，用于将数据数组分割成两个子集，用于训练数据和测试数据。使用这个函数，你不需要手动划分数据集。你可以使用`sklearn.model_selection import train_test_split`中的`train_test_split`函数。默认情况下，`Sklearn`的`train_test_split`会为两个子集进行随机划分。但是，你也可以为操作指定一个随机状态。
 
-Here, take note that we will need to pass in the X and Y to the function. X refers to the features, while Y refers to the target of the dataset.
+这里，请注意我们需要将`X`和`Y`传递给函数。`X`指的是特征，而`Y`指的是数据集的目标。
 
 ```
 Y_POSITION = 5
@@ -553,53 +585,54 @@ X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.20, random
 
 线性回归是一种基础的预测分析技术，它使用历史数据来预测输出变量。它因其易于理解且能用通俗语言解释而成为预测建模的热门选择。
 
-其基本思想是，如果我们能为观测数据拟合一个线性回归模型，那么我们就可以用这个模型来预测任何未来的值。例如，假设我们从历史数据中发现，房屋的价格（P）与其大小（S）呈线性关系——事实上，我们发现房屋价格恰好是其大小的90倍。方程将如下所示：P = 90*S。
+其基本思想是，如果我们能为观测数据拟合一个线性回归模型，那么我们就可以用这个模型来预测任何未来的值。例如，假设我们从历史数据中发现，房屋的价格（P）与其大小（S）呈线性关系——事实上，我们发现房屋价格恰好是其大小的90倍。方程将如下所示：`P = 90*S`。
 
-有了这个模型，我们就可以预测任何房屋的成本。如果我们有一栋1500平方英尺的房子，我们可以计算出它的价格为：P = 90*1500 = $135,000。
+有了这个模型，我们就可以预测任何房屋的成本。如果我们有一栋1500平方英尺的房子，我们可以计算出它的价格为：`P = 90*1500 = $135,000`。
 
 线性回归模型中有两种变量：
 
-- 输入或预测变量是帮助预测输出变量值的变量。通常称为 X。
-- 输出变量是我们想要预测的变量。通常称为 Y。
+- 输入或预测变量是帮助预测输出变量值的变量。通常称为`X`。
+- 输出变量是我们想要预测的变量。通常称为`Y`。
 
-为了使用线性回归估计 Y，我们假设方程：
+为了使用线性回归估计`Y`，我们假设方程：
 
-$Y_e = \alpha + \beta X$
+`Y_e = \alpha + \beta X`
 
-其中 $Y_e$ 是基于我们的线性方程对 Y 的估计或预测值。我们的目标是找到参数 $\alpha$ 和 $\beta$ 的统计显著值，以最小化 Y 和 $Y_e$ 之间的差异。如果我们能确定这两个参数的最佳值，那么我们就得到了最佳拟合线，给定 X 的值，我们就可以用它来预测 $Y$ 的值。那么，我们如何估计 $\alpha$ 和 $\beta$ 呢？我们可以使用一种叫做普通最小二乘法的方法。
+其中`Y_e`是基于我们的线性方程对`Y`的估计或预测值。我们的目标是找到参数`\alpha`和`\beta`的统计显著值，以最小化`Y`和`Y_e`之间的差异。如果我们能确定这两个参数的最佳值，那么我们就得到了最佳拟合线，给定`X`的值，我们就可以用它来预测`Y`的值。那么，我们如何估计`\alpha`和`\beta`呢？我们可以使用一种叫做普通最小二乘法的方法。
 
-最小二乘法的目标是找到使 $Y$ 和 $Y_e$ 之间差值的平方和最小的 $\alpha$ 和 $\beta$ 值。优化参数 $\alpha$ 和 $\beta$ 将为我们提供如图 2.2 所示的拟合线。
+最小二乘法的目标是找到使`Y`和`Y_e`之间差值的平方和最小的`\alpha`和`\beta`值。优化参数`\alpha`和`\beta`将为我们提供如图 2.2 所示的拟合线。
 
-这里，我们注意到当 E 增加 1 时，我们的 Y 增加 0.175399。同样，当 C 增加 1 时，我们的 Y 减少 0.044160。
+这里，我们注意到当`E`增加 1 时，我们的`Y`增加 0.175399。同样，当`C`增加 1 时，我们的`Y`减少 0.044160。
 
-```
-#Model 1 : linear regression
 
+
+# Model 1：线性回归
+
+```python
 model1 = linear_model.LinearRegression()
 model1.fit(X_train, y_train)
 y_pred_train1 = model1.predict(X_train)
 print("Regression")
 print("========================================")
-RMSE_train1 = mean_squared_error(y_train,y_pred_train1)
-
+RMSE_train1 = mean_squared_error(y_train, y_pred_train1)
 print("Regression Train set: RMSE {}".format(RMSE_train1))
 print("========================================")
 ```
 
-```
+```python
 y_pred1 = model1.predict(X_test)
-RMSE_test1 = mean_squared_error(y_test,y_pred1)
+RMSE_test1 = mean_squared_error(y_test, y_pred1)
 print("Regression Test set: RMSE {}".format(RMSE_test1))
 print("========================================")
 
 coef_dict = {}
-for coef, feat in zip(model1.coef_,model_1_features):
+for coef, feat in zip(model1.coef_, model_1_features):
     coef_dict[df.columns[feat]] = coef
 
 print(coef_dict)
 ```
 
-```
+```text
 Regression
 ========================================
 Regression Train set: RMSE 0.0027616933222892287
@@ -613,7 +646,7 @@ Regression Test set: RMSE 0.0042098240263563754
 
 决策树是通过向数据提出一系列问题来得出估计值，每个问题都缩小了我们可能的值范围，直到模型足够确信可以做出单一预测。问题的顺序及其内容由模型决定。此外，所提出的问题都是真/假形式。
 
-这有点难以理解，因为它不是人类自然的思维方式，也许展示这种差异的最佳方式是创建一个真实的决策树。在图 2.3 中，我们可以可视化特征如何通过从根节点开始并经过各个决策节点细化的真/假问题来用于预测目标变量 y。最终获得的结果将是终端节点中找到的值。
+这有点难以理解，因为它不是人类自然的思维方式，也许展示这种差异的最佳方式是创建一个真实的决策树。在图 2.3 中，我们可以可视化特征如何通过从根节点开始并经过各个决策节点细化的真/假问题来用于预测目标变量 `y`。最终获得的结果将是终端节点中找到的值。
 
 进行战略性分裂的决策极大地影响了树的准确性。分类树和回归树的决策标准不同。决策树回归通常使用均方误差（MSE）来决定将一个节点分裂成两个或更多子节点。假设我们正在构建一个二叉树，算法首先会选择一个值并将数据分成两个子集。对于每个子集，它将分别计算 MSE。树会选择产生最小 MSE 值的那个值。
 
@@ -621,7 +654,7 @@ Regression Test set: RMSE 0.0042098240263563754
 
 1. 为了创建有效的分裂，我们需要选择一个变量和分裂值，使得两个组彼此尽可能不同。
 2. 对于每个变量，对于该变量的每个可能值，看看它是否更好。
-3. 取两个新节点的加权平均值（mse*num_samples）。
+3. 取两个新节点的加权平均值（`mse * num_samples`）。
 
 总结一下，我们现在有：
 
@@ -630,29 +663,29 @@ Regression Test set: RMSE 0.0042098240263563754
 
 决策树回归器的训练将在满足某些停止条件时停止：
 
-1. 当达到请求的限制时（例如：max_depth）
+1. 当达到请求的限制时（例如：`max_depth`）
 2. 当你的叶节点只包含一个项目时（无法进一步分裂，训练集的 MSE 将为零，但对任何其他集合都会过拟合——不是一个有用的模型）
 
-```
-#Model 2 decision tree
+```python
+# Model 2 decision tree
 model2 = tree.DecisionTreeRegressor()
 model2.fit(X_train, y_train)
 print("Decision Tree")
 print("========================================")
 ```
 
-```
+```python
 y_pred_train2 = model2.predict(X_train)
-RMSE_train2 = mean_squared_error(y_train,y_pred_train2)
+RMSE_train2 = mean_squared_error(y_train, y_pred_train2)
 print("Decision Tree Train set: RMSE {}".format(RMSE_train2))
 print("============================")
 y_pred_test2 = model2.predict(X_test)
-RMSE_test2 = mean_squared_error(y_test,y_pred_test2)
+RMSE_test2 = mean_squared_error(y_test, y_pred_test2)
 print("Decision Tree Test set: RMSE {}".format(RMSE_test2))
 print("============================")
 ```
 
-```
+```text
 Decision Tree
 ============================
 Decision Tree Train set: RMSE 1.4739259778473743e-36
@@ -672,35 +705,37 @@ Decision Tree Test set: RMSE 0.008496
 
 那么，随机森林如何确保每棵决策树的行为与模型中其他任何树的行为不太相关呢？它使用了以下两种方法：
 
-1.  **Bagging（自助聚合）**——决策树对其训练数据非常敏感——训练集的微小变化可能导致树结构产生显著差异。随机森林利用了这一点，允许每棵决策树从数据集中进行有放回的随机抽样，从而生成不同的树。这个过程被称为Bagging。
-2.  **特征随机性**——在普通的决策树中，当需要分裂一个节点时，我们会考虑所有可能的特征，并选择那个能在左节点和右节点的观测值之间产生最大分离度的特征。相比之下，随机森林中的每棵树只能从特征的随机子集中进行选择。这迫使模型中的树产生更多的差异，最终导致树之间的相关性降低，多样性增加。
+1. **Bagging（自助聚合）**——决策树对其训练数据非常敏感——训练集的微小变化可能导致树结构产生显著差异。随机森林利用了这一点，允许每棵决策树从数据集中进行有放回的随机抽样，从而生成不同的树。这个过程被称为 Bagging。
+2. **特征随机性**——在普通的决策树中，当需要分裂一个节点时，我们会考虑所有可能的特征，并选择那个能在左节点和右节点的观测值之间产生最大分离度的特征。相比之下，随机森林中的每棵树只能从特征的随机子集中进行选择。这迫使模型中的树产生更多的差异，最终导致树之间的相关性降低，多样性增加。
 
 由于随机森林实际上是决策树的集合，这使得该算法在实时预测时速度较慢且效率较低。一般来说，随机森林的训练速度可能很快，但一旦训练完成，进行预测则相当缓慢。这是因为它必须在每棵决策树上运行预测，然后对它们的预测结果取平均值，以生成最终预测。
 
 随机森林中的每棵决策树都会输出一个类别预测，得票最多的类别就成为我们模型的预测结果。决策树确实存在过拟合问题，而随机森林可以防止过拟合，从而在大多数情况下获得更好的预测效果。
 
 ```python
-#Model 3 Random Forest
+# Model 3 Random Forest
 model3 = RandomForestRegressor()
 model3.fit(X_train, y_train)
 print("Random Forest Regressor")
 print("============================")
 y_pred_train3 = model3.predict(X_train)
-RMSE_train3 = mean_squared_error(y_train,y_pred_train3)
+RMSE_train3 = mean_squared_error(y_train, y_pred_train3)
 print("Random Forest Regressor TrainSet: RMSE {}".format(RMSE_train3))
 print("============================")
 y_pred_test3 = model3.predict(X_test)
-RMSE_test3 = mean_squared_error(y_test,y_pred_test3)
+RMSE_test3 = mean_squared_error(y_test, y_pred_test3)
 print("Random Forest Regressor TestSet: RMSE {}".format(RMSE_test3))
 print("============================")
 ```
 
+```text
 Random Forest Regressor
 ============================
 Random Forest Regressor TrainSet: RMSE 0.0004964972448979589
 ========================================
 Random Forest Regressor TestSet: RMSE 0.004843255999999997
 ========================================
+```
 
 ## 2.4 神经网络
 
@@ -708,26 +743,26 @@ Random Forest Regressor TestSet: RMSE 0.004843255999999997
 
 神经网络的运作方式很直接：每一层的变量作为输入被接收（例如，如果神经网络需要识别图像内容，输入可能是一张图像），并产生多个输出（例如，判断图像是否为猫的概率）。
 
-如图2.4所示，每个蓝色圆圈代表输入x，每个橙色圆圈代表一个执行操作的顶点。顶点之间由具有各自对应权重值w的边连接，这些权重在训练时学习。每个顶点会将权重与对应的输入相乘
+如图 2.4 所示，每个蓝色圆圈代表输入 `x`，每个橙色圆圈代表一个执行操作的顶点。顶点之间由具有各自对应权重值 `w` 的边连接，这些权重在训练时学习。每个顶点会将权重与对应的输入相乘
 
 ![](img/bceb168784e25043b055828414392650_30_0.png)
 
-图2.4 神经网络示例 [4]
+图 2.4 神经网络示例 [4]
 
 并将所有值相加。得到的值将传递到下一层，直到到达输出层。
 
 当给神经网络一个输入时，它会返回一个输出。在第一次尝试时，它无法自己得到正确的输出（除非运气好），这就是为什么在学习阶段，每个输入都带有其标签，说明神经网络应该猜出什么输出。如果选择正确，当前的参数就会被保留，然后给出下一个输入。然而，如果得到的输出与标签不匹配，权重就会被改变。这些是学习阶段唯一可以改变的变量。这个过程可以想象成多个按钮，每次输入猜错时，这些按钮就会被调整到不同的可能性。为了确定修改哪个权重更好，会执行一个称为“反向传播”的特定过程。
 
-以下是在Python中创建一个简单神经网络的代码：
+以下是在 Python 中创建一个简单神经网络的代码：
 
 ```python
 model.add(Dense(64, input_dim=Y_position, activation='relu'))
 ```
 
-以下代码告诉Python向神经网络添加一层64个神经元。我们可以通过添加更多神经元层来堆叠模型。或者我们可以简单地增加神经元的数量。这可以看作是增加一个人大脑中的“神经元”数量，从而提高其学习能力。
+以下代码告诉 Python 向神经网络添加一层 64 个神经元。我们可以通过添加更多神经元层来堆叠模型。或者我们可以简单地增加神经元的数量。这可以看作是增加一个人大脑中的“神经元”数量，从而提高其学习能力。
 
 ```python
-#Model 5: neural network
+# Model 5: neural network
 print("Neural Network")
 print("============================")
 model = Sequential()
@@ -751,27 +786,31 @@ print("Neural Network TestSet: RMSE {}".format(RMSE_test5))
 print("========================================")
 ```
 
+```text
 Neural Network
 ========================================
 Neural Network TrainSet: RMSE 0.02496122448979592
 ========================================
 Neural Network TestSet: RMSE 0.032824
 ========================================
+```
 
 ## 2.5 提高回归性能
 
 ### 2.5.1 箱线图
 
-箱线图是一种基于五数概括（“最小值”、第一四分位数(Q1)、中位数、第三四分位数(Q3)和“最大值”）来显示数据分布的标准方法，如图2.5所示。它告诉你关于异常值的信息及其数值。它还可以告诉你数据是否对称、数据分组有多紧密，以及数据是否偏斜以及如何偏斜。
+箱线图是一种基于五数概括（“最小值”、第一四分位数（Q1）、中位数、第三四分位数（Q3）和“最大值”）来显示数据分布的标准方法，如图 2.5 所示。它告诉你关于异常值的信息及其数值。它还可以告诉你数据是否对称、数据分组有多紧密，以及数据是否偏斜以及如何偏斜。
 
 ![](img/bceb168784e25043b055828414392650_32_0.png)
 
 ![](img/bceb168784e25043b055828414392650_33_0.png)
 
-图2.6 箱线图示例 [2]
+图 2.6 箱线图示例 [2]
 
-图2.6展示了箱线图如何表示正态分布中的值：
-如图所示，箱线图是可视化数据集的好方法。现在，让我们尝试使用箱线图来移除异常值。这可以使用pandas数据框轻松实现。但请注意，数据集必须是数值型才能这样做。
+图 2.6 展示了箱线图如何表示正态分布中的值：
+
+如图所示，箱线图是可视化数据集的好方法。现在，让我们尝试使用箱线图来移除异常值。这可以使用 pandas 数据框轻松实现。但请注意，数据集必须是数值型才能这样做。
+
 箱线图代码：
 
 ```python
@@ -782,46 +821,46 @@ boxplot = df.boxplot()
 
 ![](img/bceb168784e25043b055828414392650_34_0.png)
 
-如图2.7所示，第0列中存在异常值，这些值是极大或极小的值。这会使我们的数据集产生偏斜。数据集中存在异常值的一个后果是，我们的模型无法学习到正确的参数。因此，这会导致预测效果变差。
+如图 2.7 所示，第 0 列中存在异常值，这些值是极大或极小的值。这会使我们的数据集产生偏斜。数据集中存在异常值的一个后果是，我们的模型无法学习到正确的参数。因此，这会导致预测效果变差。
 
 ### 2.5.2 移除异常值
 
-下面的代码移除了超过第99百分位数的异常值。结果如图2.8所示。
+下面的代码移除了超过第 99 百分位数的异常值。结果如图 2.8 所示。
 
 ```python
-quantile99 = df.iloc[:,0].quantile(0.99)
-df1 = df[df.iloc[:,0] < quantile99]
+quantile99 = df.iloc[:, 0].quantile(0.99)
+df1 = df[df.iloc[:, 0] < quantile99]
 df1.boxplot()
 ```
 
-接下来，让我们对低于第1百分位数的值应用此操作。
+接下来，让我们对低于第 1 百分位数的值应用此操作。
 
 ```python
-quantile1 = df.iloc[:,0].quantile(0.01)
-quantile99 = df.iloc[:,0].quantile(0.99)
-df2 = df[(df.iloc[:,0] > quantile1) & (df.iloc[:,0] < quantile99)]
+quantile1 = df.iloc[:, 0].quantile(0.01)
+quantile99 = df.iloc[:, 0].quantile(0.99)
+df2 = df[(df.iloc[:, 0] > quantile1) & (df.iloc[:, 0] < quantile99)]
 df2.boxplot()
 ```
 
-如图2.9所示，我们已成功从数据中移除了第99百分位数的异常值。
+如图 2.9 所示，我们已成功从数据中移除了第 99 百分位数的异常值。
 
 ![](img/bceb168784e25043b055828414392650_35_0.png)
 
-图2.8 移除第99百分位数异常值后的箱线图
+图 2.8 移除第 99 百分位数异常值后的箱线图
 
 ![](img/bceb168784e25043b055828414392650_35_1.png)
 
-图2.9 移除第1和第99百分位数异常值后的箱线图
+图 2.9 移除第 1 和第 99 百分位数异常值后的箱线图
 
 ### 2.5.3 移除缺失值
 
-要删除所有包含NaN值的行，你可以使用：
+要删除所有包含 `NaN` 值的行，你可以使用：
 
-```
+```python
 df.dropna()
 ```
 
-```
+```python
 df1 = df1.dropna()
 ```
 
@@ -831,121 +870,13 @@ df1 = df1.dropna()
 
 了解机器学习模型指示的特征重要性可以从多个方面使你受益，例如：
 
-- 1. 通过更好地理解模型的逻辑，你不仅可以验证其正确性，还可以通过只关注重要变量来改进模型。
-- 2. 上述方法可用于变量选择——你可以移除那些不那么显著的变量，从而在更短的训练时间内获得相似或更好的性能。
-- 3. 在某些业务场景中，为了可解释性而牺牲一些准确性是合理的。例如，当银行拒绝贷款申请时，它必须有一个决策依据，这个依据也可以向客户展示。
+1. 通过更好地理解模型的逻辑，你不仅可以验证其正确性，还可以通过只关注重要变量来改进模型。
+2. 上述方法可用于变量选择——你可以移除那些不那么显著的变量，从而在更短的训练时间内获得相似或更好的性能。
 
-我们可以使用以下代码获取特征重要性：
 
-```
-importances = RF.feature_importances_
-```
-
-然后，我们可以对特征重要性进行排序以进行排名和索引。
-
-```
-indices = numpy.argsort(importances)[::-1]
-```
-
-```
-import numpy
-RF = model3
-importances = RF.feature_importances_
-std = numpy.std([tree.feature_importances_ for tree in RF.estimators_],axis=0)
-indices = numpy.argsort(importances)[::-1]
-
-# 打印特征排名
-print("Feature ranking:")
-
-for f in range(X.shape[1]):
-    print("%d. feature (Column index) %s (%f)" % (f + 1, indices[f], importances[indices[f]]))
-```
-
-```
-Feature ranking:
-1. feature (Column index) 3 (0.346682)
-2. feature (Column index) 1 (0.217437)
-3. feature (Column index) 0 (0.174081)
-4. feature (Column index) 4 (0.172636)
-5. feature (Column index) 2 (0.089163)
-```
-
-让我们使用前3个特征重新训练另一个模型。在这里，我们训练模型的时间更短，但由于特征更少，RMSE并没有受到影响。
-
-```
-indices_top3 = indices[:3]
-print(indices_top3)
-dataset=df
-df = pd.DataFrame(df)
-
-Y_position = 5
-TOP_N_FEATURE = 3
-
-X = dataset.iloc[:,indices_top3]
-Y = dataset.iloc[:,Y_position]
-# 创建模型
-X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.20, random_state=2020)
-```
-
-```
-#模型1：线性回归
-
-model1 = linear_model.LinearRegression()
-model1.fit(X_train, y_train)
-y_pred_train1 = model1.predict(X_train)
-print("Regression")
-print("============================")
-RMSE_train1 = mean_squared_error(y_train,y_pred_train1)
-
-print("Regression TrainSet: RMSE {}".format(RMSE_train1))
-print("============================")
-y_pred1 = model1.predict(X_test)
-RMSE_test1 = mean_squared_error(y_test,y_pred1)
-print("Regression Testset: RMSE {}".format(RMSE_test1))
-print("============================")
-```
-
-```
-[3 1 0]
-Regression
-============================
-Regression TrainSet: RMSE 0.0027952079052752685
-============================
-Regression Testset: RMSE 0.004341758028139643
-============================
-```
-
-## 练习
-
-我们将使用此数据集[1]：
-https://www.kaggle.com/datasets/ashydv/advertising-dataset
-该广告数据集包含产品的销售量（以千为单位）以及在电视、广播和报纸上的广告支出（以千美元为单位）。
-在本练习中，尝试根据分配给各种广告媒介的广告预算来预测产生的销售量。
-在这里，你可以通过创建、测试和调整各种回归模型的性能，将所学知识付诸实践。
-
-```
-import pandas as pd
-df = pd.read_csv('advertising.csv')
-df.head()
-```
-
-| TV | Radio | Newspaper | Sales |
-|---|---|---|---|
-| 0 | 230.1 | 37.8 | 69.2 | 22.1 |
-| 1 | 44.5 | 39.3 | 45.1 | 10.4 |
-| 2 | 17.2 | 45.9 | 69.3 | 12.0 |
-| 3 | 151.5 | 41.3 | 58.5 | 16.5 |
-| 4 | 180.8 | 10.8 | 58.4 | 17.9 |
-
-## 参考文献
-
-- 1. Ashish (2019) Advertising dataset. https://www.kaggle.com/datasets/ashydv/advertising-dataset
-- 2. Galarnyk M (2019) Understanding boxplots - KDnuggets. In: KDnuggets. https://www.kdnuggets.com/understanding-boxplots.html. Accessed 27 Apr 2023
-- 3. Nicholson C (2023) Decision tree. In: Pathmind. http://wiki.pathmind.com/decision-tree. Accessed 27 Apr 2023
-- 4. Stanford University (2013) Unsupervised feature learning and deep learning tutorial. In: Unsupervised Feature Learning and Deep Learning Tutorial. http://ufldl.stanford.edu/tutorial/supervised/MultiLayerNeuralNetworks/. Accessed 27 Apr 2023
-- 5. Vigen T (2013) Spurious correlations. In: Spurious Correlations. http://tylervigen.com/spurious-correlations. Accessed 27 Apr 2023
 
 # 第3章
+
 ## 分类
 
 ![](img/bceb168784e25043b055828414392650_40_0.png)
@@ -953,12 +884,12 @@ df.head()
 ## 学习成果
 
 - 了解分类与回归的区别。能够区分分类和回归问题。
-- 学习并应用使用sklearn和keras进行分类任务的基本模型。
+- 学习并应用使用`sklearn`和`keras`进行分类任务的基本模型。
 - 学习数据处理技术以获得更好的分类结果。
 
 我们之前学习了回归。现在，让我们来看看分类。从根本上说，分类是关于预测标签，而回归是关于预测数值。
 
-分类预测建模是近似一个从输入变量（X）到离散输出变量（y）的映射函数（f）的任务。输出变量通常被称为标签或类别。映射函数预测给定观测值的类别或类别。
+分类预测建模是近似一个从输入变量（`X`）到离散输出变量（`y`）的映射函数（`f`）的任务。输出变量通常被称为标签或类别。映射函数预测给定观测值的类别或类别。
 
 例如，一封电子邮件文本可以被分类为属于两个类别之一：“垃圾邮件”和“非垃圾邮件”。分类可以具有实值或离散的输入变量。
 
@@ -970,13 +901,13 @@ df.head()
 
 分类模型通常预测一个连续值作为给定样本属于每个输出类别的概率。这些概率可以被解释为给定样本属于每个类别的可能性或置信度。预测概率可以通过选择具有最高概率的类别标签转换为类别值。
 
-例如，一封特定的电子邮件文本可能被分配为“垃圾邮件”的概率为0.1，为“非垃圾邮件”的概率为0.9。我们可以通过选择“非垃圾邮件”标签（因为它具有最高的预测可能性）将这些概率转换为类别标签。
+例如，一封特定的电子邮件文本可能被分配为“垃圾邮件”的概率为`0.1`，为“非垃圾邮件”的概率为`0.9`。我们可以通过选择“非垃圾邮件”标签（因为它具有最高的预测可能性）将这些概率转换为类别标签。
 
 有许多方法可以评估分类预测模型的能力，但最常见的方法是计算分类准确率。
 
 分类准确率是正确分类的样本数占所有预测总数的百分比。
 
-例如，如果一个分类预测模型进行了5次预测，其中3次正确，2次错误，那么仅基于这些预测的模型分类准确率将是：
+例如，如果一个分类预测模型进行了`5`次预测，其中`3`次正确，`2`次错误，那么仅基于这些预测的模型分类准确率将是：
 
 ```
 accuracy = correct predictions / total predictions * 100
@@ -990,7 +921,7 @@ accuracy = 60%
 
 你可以从以下链接获取数据集 https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%20%28Edited%29.csv?dl=0
 
-此外，你可以在google colab中运行以下代码来下载数据集：
+此外，你可以在`google colab`中运行以下代码来下载数据集：
 
 ```
 !wget https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%20%28Edited%29.csv?dl=0 -O --quiet "Diabetes (Edited).csv"
@@ -1010,7 +941,7 @@ import pandas as pd
 import csv
 ```
 
-使用TensorFlow后端。
+使用`TensorFlow`后端。
 
 首先，我们将进行数据预处理。对于数值型数据，通常我们通过缩放来进行预处理。在我们的示例中，我们应用了标准缩放器，这是一种流行的预处理技术。
 
@@ -1028,7 +959,7 @@ scaled_X_test = scaler.transform(X_test)
 
 请注意，我们使用的是在`X_train`上拟合的缩放器来转换`X_test`中的值。这是为了确保我们的模型不会从测试数据中学习。通常，我们在应用缩放之前会先拆分数据。在完整数据集上进行缩放是一种不好的做法。
 
-除了标准缩放，我们还可以使用其他缩放器，例如`MinMaxScaler`。`feature_range`指的是缩放后的最高和最低值。默认情况下，`feature_range`是-1到1。然而，这个范围可能被证明太小，因为我们的变量变化将被压缩到最大-1到1之间。
+除了标准缩放，我们还可以使用其他缩放器，例如`MinMaxScaler`。`feature_range`指的是缩放后的最高和最低值。默认情况下，`feature_range`是`-1`到`1`。然而，这个范围可能被证明太小，因为我们的变量变化将被压缩到最大`-1`到`1`之间。
 
 ```
 from sklearn.preprocessing import MinMaxScaler
@@ -1083,46 +1014,171 @@ scaled_X_test = scaler.transform(X_test)
 |    std |   3.369578  |  31.972618  |  19.355807  |  15.952218  | 115.244002  |   7.884160  |   0.331329  |  11.760232  |   0.476951  |
 |    min |   0.000000  |   0.000000  |   0.000000  |   0.000000  |   0.000000  |   0.000000  |   0.078000  |  21.000000  |   0.000000  |
 |    25% |   1.000000  |  99.000000  |  62.000000  |   0.000000  |   0.000000  |  27.300000  |   0.243750  |  24.000000  |   0.000000  |
-|    50% |   3.000000  | 117.000000  |  72.000000  |  23.000000  |  30.500000  |  32.000000  |   0.372500  |  29.000000  |   0.000000  |
-|    75% |   6.000000  | 140.250000  |  80.000000  |  32.000000  | 127.250000  |  36.600000  |   0.626250  |  41.000000  |   1.000000  |
-|    max |  17.000000  | 199.000000  | 122.000000  |  99.000000  | 846.000000  |  67.100000  |   2.420000  |  81.000000  |   1.000000  |
+
+## 练习
+
+我们将使用此数据集[1]：
+
+https://www.kaggle.com/datasets/ashydv/advertising-dataset
+
+该广告数据集包含产品的销售量（以千为单位）以及在电视、广播和报纸上的广告支出（以千美元为单位）。
+
+在本练习中，尝试根据分配给各种广告媒介的广告预算来预测产生的销售量。
+
+在这里，你可以通过创建、测试和调整各种回归模型的性能，将所学知识付诸实践。
+
+```
+import pandas as pd
+df = pd.read_csv('advertising.csv')
+df.head()
+```
+
+| TV | Radio | Newspaper | Sales |
+|---|---|---|---|
+| 0 | 230.1 | 37.8 | 69.2 | 22.1 |
+| 1 | 44.5 | 39.3 | 45.1 | 10.4 |
+| 2 | 17.2 | 45.9 | 69.3 | 12.0 |
+| 3 | 151.5 | 41.3 | 58.5 | 16.5 |
+| 4 | 180.8 | 10.8 | 58.4 | 17.9 |
+
+## 参考文献
+
+- 1. Ashish (2019) Advertising dataset. https://www.kaggle.com/datasets/ashydv/advertising-dataset
+- 2. Galarnyk M (2019) Understanding boxplots - KDnuggets. In: KDnuggets. https://www.kdnuggets.com/understanding-boxplots.html. Accessed 27 Apr 2023
+- 3. Nicholson C (2023) Decision tree. In: Pathmind. http://wiki.pathmind.com/decision-tree. Accessed 27 Apr 2023
+- 4. Stanford University (2013) Unsupervised feature learning and deep learning tutorial. In: Unsupervised Feature Learning and Deep Learning Tutorial. http://ufldl.stanford.edu/tutorial/supervised/MultiLayerNeuralNetworks/. Accessed 27 Apr 2023
+- 5. Vigen T (2013) Spurious correlations. In: Spurious Correlations. http://tylervigen.com/spurious-correlations. Accessed 27 Apr 2023
+
+## 特征重要性
+
+在某些业务场景中，为了可解释性而牺牲一些准确性是合理的。例如，当银行拒绝贷款申请时，它必须有一个决策依据，这个依据也可以向客户展示。
+
+我们可以使用以下代码获取特征重要性：
+
+```
+importances = RF.feature_importances_
+```
+
+然后，我们可以对特征重要性进行排序以进行排名和索引。
+
+```
+indices = numpy.argsort(importances)[::-1]
+```
+
+```
+import numpy
+RF = model3
+importances = RF.feature_importances_
+std = numpy.std([tree.feature_importances_ for tree in RF.estimators_],axis=0)
+indices = numpy.argsort(importances)[::-1]
+
+# 打印特征排名
+print("Feature ranking:")
+
+for f in range(X.shape[1]):
+    print("%d. feature (Column index) %s (%f)" % (f + 1, indices[f], importances[indices[f]]))
+```
+
+```
+Feature ranking:
+1. feature (Column index) 3 (0.346682)
+2. feature (Column index) 1 (0.217437)
+3. feature (Column index) 0 (0.174081)
+4. feature (Column index) 4 (0.172636)
+5. feature (Column index) 2 (0.089163)
+```
+
+让我们使用前`3`个特征重新训练另一个模型。在这里，我们训练模型的时间更短，但由于特征更少，`RMSE`并没有受到影响。
+
+```
+indices_top3 = indices[:3]
+print(indices_top3)
+dataset=df
+df = pd.DataFrame(df)
+
+Y_position = 5
+TOP_N_FEATURE = 3
+
+X = dataset.iloc[:,indices_top3]
+Y = dataset.iloc[:,Y_position]
+# 创建模型
+X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.20, random_state=2020)
+```
+
+```
+#模型1：线性回归
+
+model1 = linear_model.LinearRegression()
+model1.fit(X_train, y_train)
+y_pred_train1 = model1.predict(X_train)
+print("Regression")
+print("============================")
+RMSE_train1 = mean_squared_error(y_train,y_pred_train1)
+
+print("Regression TrainSet: RMSE {}".format(RMSE_train1))
+print("============================")
+y_pred1 = model1.predict(X_test)
+RMSE_test1 = mean_squared_error(y_test,y_pred1)
+print("Regression Testset: RMSE {}".format(RMSE_test1))
+print("============================")
+```
+
+```
+[3 1 0]
+Regression
+============================
+Regression TrainSet: RMSE 0.0027952079052752685
+============================
+Regression Testset: RMSE 0.004341758028139643
+============================
+```
+
+
+
+| 统计量 | 特征1 | 特征2 | 特征3 | 特征4 | 特征5 | 特征6 | 特征7 | 特征8 | 特征9 |
+|--------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+| 50% | 3.000000 | 117.000000 | 72.000000 | 23.000000 | 30.500000 | 32.000000 | 0.372500 | 29.000000 | 0.000000 |
+| 75% | 6.000000 | 140.250000 | 80.000000 | 32.000000 | 127.250000 | 36.600000 | 0.626250 | 41.000000 | 1.000000 |
+| max | 17.000000 | 199.000000 | 122.000000 | 99.000000 | 846.000000 | 67.100000 | 2.420000 | 81.000000 | 1.000000 |
 
 为了减少如回归章节中所见的代码重复，我们可以抽象模型并创建一个函数来帮助我们进行训练和预测。以下是代码的解释：
 
-```
+```python
 model.fit(scaled_X_train, y_train)
 ```
 
 我们使用`scaled_X_train`训练模型，并提供其标签`y_train`。
 
-```
+```python
 y_predicted = model3.predict(scaled_X_test)
 ```
 
 我们在测试数据上预测模型，并将结果存储在变量`y_predicted`中。
 
-```
-cm_test = confusion_matrix(y_test,y_pred)
+```python
+cm_test = confusion_matrix(y_test, y_pred)
 ```
 
 我们根据`y_test`和`y_pred`创建一个混淆矩阵。那么，什么是混淆矩阵？
-混淆矩阵是一个N x N的矩阵，用于评估分类模型的性能，其中N是目标类别的数量。该矩阵将实际目标值与机器学习模型预测的值进行比较。这让我们全面了解分类模型的性能以及它正在犯哪些类型的错误：
 
--   侧边的期望值：矩阵的每一行对应一个预测的类别。
--   顶部的预测值：矩阵的每一列对应一个实际的类别。
+混淆矩阵是一个`N x N`的矩阵，用于评估分类模型的性能，其中`N`是目标类别的数量。该矩阵将实际目标值与机器学习模型预测的值进行比较。这让我们全面了解分类模型的性能以及它正在犯哪些类型的错误：
 
-```
+- 侧边的期望值：矩阵的每一行对应一个预测的类别。
+- 顶部的预测值：矩阵的每一列对应一个实际的类别。
+
+```python
 acc_test = (cm_test[0,0] + cm_test[1,1]) / sum(sum(cm_test))
 ```
 
 最后，这段代码为我们计算准确率。准确率是正确预测的数据点数量占所有数据点数量的比例。更正式地说，它被定义为真正例和真负例的数量除以真正例、真负例、假正例和假负例的数量之和。这些值是混淆矩阵的输出。
-这里，我们假设这是一个二分类问题。对于多分类问题，我强烈建议使用sklearn的准确率函数进行计算。
 
-```
-def train_and_predict_using_model(model_name= " ", model=None):
+这里，我们假设这是一个二分类问题。对于多分类问题，我强烈建议使用`sklearn`的准确率函数进行计算。
+
+```python
+def train_and_predict_using_model(model_name=" ", model=None):
     model.fit(scaled_X_train, y_train)
     y_pred_train = model.predict(scaled_X_train)
-    cm_train = confusion_matrix(y_train,y_pred_train)
+    cm_train = confusion_matrix(y_train, y_pred_train)
     print(model_name)
     print("========================================")
     print("Training confusion matrix: ")
@@ -1131,7 +1187,7 @@ def train_and_predict_using_model(model_name= " ", model=None):
     print("TrainSet: Accuracy %.2f%%" % (acc_train*100))
     print("========================================")
     y_pred = model.predict(scaled_X_test)
-    cm_test = confusion_matrix(y_test,y_pred)
+    cm_test = confusion_matrix(y_test, y_pred)
     print(cm_test)
     acc_test = (cm_test[0,0] + cm_test[1,1]) / sum(sum(cm_test))
     print("Testset: Accuracy %.2f%%" % (acc_test*100))
@@ -1141,10 +1197,14 @@ def train_and_predict_using_model(model_name= " ", model=None):
 ## 3.1 逻辑回归
 
 为什么不使用线性回归？
-假设我们有一些肿瘤大小与恶性程度的数据，其值由绘制的X表示。作为一个分类问题，绘图显示所有值都落在0和1之间。从图中我们可以看到，将最佳回归线拟合并将阈值设置为0.5可以很好地对我们的数据进行分类[2]。如图3.1所示，我们能够在x轴上选择一个点，其左侧的所有数字为负，右侧的数字为正。
+
+假设我们有一些肿瘤大小与恶性程度的数据，其值由绘制的`X`表示。作为一个分类问题，绘图显示所有值都落在0和1之间。从图中我们可以看到，将最佳回归线拟合并将阈值设置为0.5可以很好地对我们的数据进行分类[2]。如图3.1所示，我们能够在`x`轴上选择一个点，其左侧的所有数字为负，右侧的数字为正。
+
 然而，如果数据中存在异常值，情况就会开始变得混乱。在图3.2中，我们说明了如果存在多个肿瘤大小为14厘米的异常值会发生什么。
+
 在上面的例子中，如果我们保持原始阈值0.5，找到的最佳回归线将不足以帮助区分这两个类别。它会将一些正类样本插入到负类中。最初用于区分恶性肿瘤和良性肿瘤的决策边界将导致错误分类。当存在异常值时，以这种方式使用线性回归可能会导致结果偏差。因此，对于分类任务，我们通常采用逻辑回归。
-如前所述，逻辑回归采用sigmoid函数，该函数在分类任务中对异常值更具抵抗力。逻辑函数是一个sigmoid函数，它接受零到一之间的任何实数值，并用于
+
+如前所述，逻辑回归采用`sigmoid`函数，该函数在分类任务中对异常值更具抵抗力。逻辑函数是一个`sigmoid`函数，它接受零到一之间的任何实数值，并用于
 
 ## 3.1 逻辑回归
 
@@ -1160,7 +1220,7 @@ def train_and_predict_using_model(model_name= " ", model=None):
 
 $$\sigma(t) = \frac{e^t}{e^t + 1} = \frac{1}{1 + e^{-t}}$$
 
-如果我们绘制它，得到的图形将呈S形曲线，如图3.3所示。
+如果我们绘制它，得到的图形将呈`S`形曲线，如图3.3所示。
 
 ![](img/bceb168784e25043b055828414392650_47_0.png)
 
@@ -1171,14 +1231,15 @@ $$\sigma(t) = \frac{e^t}{e^t + 1} = \frac{1}{1 + e^{-t}}$$
 图 3.4 存在异常值时用于分类的逻辑回归
 
 如图3.4所示，在二元分类任务中，逻辑回归模型比线性回归对异常值更具鲁棒性。
+
 假设我们正在尝试解决一个分类问题，而理想的结果是一个概率值。我们的概率输出范围将在0到1之间，代表事件发生的概率。然而，应用线性回归将产生从1到无穷大的结果。另一方面，当数据点被映射到一个`sigmoid`函数时，它们会根据线性回归的结果被映射到0和1之间。
 
 ```python
-#https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html
+# https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html
 linear_classifier = linear_model.LogisticRegression(random_state=123)
 linear_classifier.fit(scaled_X_train, y_train)
 y_pred_train1 = linear_classifier.predict(scaled_X_train)
-cm1_train = confusion_matrix(y_train,y_pred_train1)
+cm1_train = confusion_matrix(y_train, y_pred_train1)
 print("Regression")
 print("=============================")
 print(cm1_train)
@@ -1186,7 +1247,7 @@ acc_train1 = (cm1_train[0,0] + cm1_train[1,1]) / sum(sum(cm1_train))
 print("Regression TrainSet: Accuracy %.2f%%" % (acc_train1*100))
 print("=============================")
 y_pred1 = linear_classifier.predict(scaled_X_test)
-cm1 = confusion_matrix(y_test,y_pred1)
+cm1 = confusion_matrix(y_test, y_pred1)
 print(cm1)
 acc1 = (cm1[0,0] + cm1[1,1]) / sum(sum(cm1))
 print("Regression Testset: Accuracy %.2f%%" % (acc1*100))
@@ -1221,7 +1282,7 @@ Regression TrainSet: Accuracy 79.78%
  [ 62  93]]
 ```
 
-以下是Python中混淆矩阵的一个示例：
+以下是`Python`中混淆矩阵的一个示例：
 
 - 274 表示实际类别为真且预测类别也为真。
 - 31 表示实际类别为真但预测类别为假。
@@ -1298,13 +1359,13 @@ Testset: Accuracy 70.45%
 
 ## 3.3 神经网络
 
-在本节中，我们将介绍神经网络。与逻辑回归类似，我们需要将输出从负无穷到正无穷映射到0到1之间。这里，我们将需要添加一个带有sigmoid激活函数的Dense层。对于多分类问题，我们应该使用softmax激活函数。
+在本节中，我们将介绍神经网络。与逻辑回归类似，我们需要将输出从负无穷到正无穷映射到0到1之间。这里，我们将需要添加一个带有`sigmoid`激活函数的`Dense`层。对于多分类问题，我们应该使用`softmax`激活函数。
 
 ```python
 model.add(Dense(1, activation='sigmoid'))
 ```
 
-这里，我们添加了最后一个映射到sigmoid函数的层。注意，这一层有1个神经元，因为我们希望得到1个预测结果。对于多分类问题，这可能不同，我们应该始终查阅文档。
+这里，我们添加了最后一个映射到`sigmoid`函数的层。注意，这一层有1个神经元，因为我们希望得到1个预测结果。对于多分类问题，这可能不同，我们应该始终查阅文档。
 
 ```python
 model.compile(loss='binary_crossentropy', optimizer='Adamax', metrics=['accuracy'])
@@ -1313,8 +1374,8 @@ model.compile(loss='binary_crossentropy', optimizer='Adamax', metrics=['accuracy
 此外，我们需要告诉模型我们需要使用不同的损失函数。这里，对于二元问题（是/否），`binary_crossentropy`是合适的选择。对于多分类问题，我们可能需要使用`categorical_crossentropy`作为损失函数。
 
 ```python
-#Neural network
-#https://www.tensorflow.org/guide/keras/train_and_evaluate
+# Neural network
+# https://www.tensorflow.org/guide/keras/train_and_evaluate
 model = Sequential()
 model.add(Dense(5, input_dim=Y_position, activation='relu'))
 model.add(Dense(1, activation='sigmoid'))
@@ -1336,7 +1397,7 @@ print("Neural Network Trainset: \n%s: %.2f%%" % (model.metrics_names[1], scores[
 predictions = model.predict(scaled_X_test)
 
 y_pred = (predictions > 0.5)
-y_pred = y_pred*1 #convert to 0,1 instead of True, False
+y_pred = y_pred*1 # convert to 0,1 instead of True, False
 cm = confusion_matrix(y_test, y_pred)
 print("========================================")
 print("========================================")
@@ -1361,11 +1422,15 @@ Neural Network on testset confusion matrix
 Neural Network on TestSet: Accuracy 68.83%
 ```
 
-从上面可以看出，训练准确率为71%，这可能是欠拟合的情况。欠拟合发生在我们训练的模型过于简单，无法捕捉底层数据分布的复杂性时。为了改进我们的模型，我们可以增加神经元/层数或增加训练的epoch数。
+从上面可以看出，训练准确率为71%，这可能是欠拟合的情况。欠拟合发生在我们训练的模型过于简单，无法捕捉底层数据分布的复杂性时。为了改进我们的模型，我们可以增加神经元/层数或增加训练的`epoch`数。
+
+
+
+# 神经网络
 
 ```python
-#Neural network
-#https://www.tensorflow.org/guide/keras/train_and_evaluate
+# Neural network
+# https://www.tensorflow.org/guide/keras/train_and_evaluate
 model = Sequential()
 model.add(Dense(10, input_dim=Y_position, activation='relu'))
 model.add(Dense(256, activation='relu'))
@@ -1410,16 +1475,21 @@ accuracy: 99.57%
 ========================================
 ```
 
-神经网络在测试集上的混淆矩阵
+神经网络在测试集上的混淆矩阵：
+
+```
 [[152  43]
  [ 43  70]]
+```
+
 神经网络在测试集上的准确率：72.08%
 
-目前，我们在训练集上的准确率已达到99%。然而，测试集的准确率仍然较低。这可能是因为测试数据集与训练数据集存在差异，或者是由于过拟合。对于过拟合问题，我们将探讨一些正则化技术。目前，添加Dropout层并减少训练轮次就能取得不错的效果。
+目前，我们在训练集上的准确率已达到99%。然而，测试集的准确率仍然较低。这可能是因为测试数据集与训练数据集存在差异，或者是由于过拟合。对于过拟合问题，我们将探讨一些正则化技术。目前，添加`Dropout`层并减少训练轮次就能取得不错的效果。
 
 ## 3.4 支持向量机
 
 支持向量机是一种广泛使用的机器学习算法，常用于分类任务，但有时也用于回归和异常值检测任务。支持向量机算法旨在多维空间中找到一个合适的超平面，将数据分为两个不同的类别。
+
 然而，有许多可能的超平面都能满足上述标准。因此，支持向量机算法不是简单地选择一个合适的超平面，而是选择最佳的超平面。这是通过找到一个能最大化两个类别之间距离的超平面来实现的。决定这个超平面位置的数据点被称为支持向量，它们位于最靠近最终超平面的位置。
 
 ```python
@@ -1443,20 +1513,19 @@ Testset: Accuracy 74.03%
 ========================================
 ```
 
-![](img/bceb168784e25043b055828414392650_55_0.png)
-
-图 3.5 使用径向基函数核的支持向量机
+![图 3.5 使用径向基函数核的支持向量机](img/bceb168784e25043b055828414392650_55_0.png)
 
 ### 3.4.1 重要超参数
 
 对于支持向量机，以下是一些需要注意的重要参数：
 
 **核函数**
+
 核函数通常将数据进行变换，使得非线性决策面在更高维度的空间中转化为线性决策面。一些可能的核函数如下：
 
-- 径向基函数 (rbf)
+- 径向基函数 (`rbf`)
 - 多项式
-- Sigmoid
+- `Sigmoid`
 
 图 3.5 展示了径向基函数核的使用示例。径向基函数核通过计算与训练集中数据的点积和平方，将数据映射到更高维度的空间。映射到这个更高维度的空间后，我们就可以应用支持向量机进行最终的线性分类。
 
@@ -1549,6 +1618,7 @@ Testset: Accuracy 74.03%
 朴素贝叶斯模型易于构建，对于非常大的数据集特别有用。除了简单性之外，众所周知，朴素贝叶斯甚至能超越高度复杂的分类方法。
 
 贝叶斯定理提供了一种从 $P(c)$、$P(x)$ 和 $P(x|c)$ 计算后验概率 $P(c|x)$ 的方法，如下方公式所示：
+
 $P(c|x) = \frac{P(x|c)P(c)}{P(x)}$
 
 ```python
@@ -1681,24 +1751,34 @@ print(cm2_train)
 acc_train2 = (cm2_train[0,0] + cm2_train[1,1]) / sum(sum(cm2_train))
 ```
 
+
+
+# 决策树、随机森林、XGBoost与神经网络模型评估
+
+## 决策树模型
+
+```python
 print("决策树训练集：准确率 %.2f%%" % (acc_train2*100))
 print("=============================")
 y_pred2 = clf.predict(scaled_X_test)
-cm2 = confusion_matrix(y_test,y_pred2)
+cm2 = confusion_matrix(y_test, y_pred2)
 acc2 = (cm2[0,0] + cm2[1,1]) / sum(sum(cm2))
 print(cm2)
 print("决策树测试集：准确率 %.2f%%" % (acc2*100))
 print("=============================")
 print("=============================")
 print("=============================")
+```
 
-#模型3 随机森林
-model3 = RandomForestClassifier(n_estimators=100, max_depth=2,random_state=0)
+## 随机森林模型
+
+```python
+# 模型3 随机森林
+model3 = RandomForestClassifier(n_estimators=100, max_depth=2, random_state=0)
 model3.fit(scaled_X_train, y_train)
 y_predicted3 = model3.predict(scaled_X_test)
-
 y_pred_train3 = model3.predict(scaled_X_train)
-cm3_train = confusion_matrix(y_train,y_pred_train3)
+cm3_train = confusion_matrix(y_train, y_pred_train3)
 print("随机森林")
 print("=============================")
 print(cm3_train)
@@ -1706,29 +1786,31 @@ acc_train3 = (cm3_train[0,0] + cm3_train[1,1]) / sum(sum(cm3_train))
 print("随机森林训练集：准确率 %.2f%%" % (acc_train3*100))
 print("=============================")
 y_pred3 = model3.predict(scaled_X_test)
-cm_test3 = confusion_matrix(y_test,y_pred3)
+cm_test3 = confusion_matrix(y_test, y_pred3)
 print(cm_test3)
 acc_test3 = (cm_test3[0,0] + cm_test3[1,1]) / sum(sum(cm_test3))
 print("随机森林测试集：准确率 %.2f%%" % (acc_test3*100))
 print("=============================")
 print("=============================")
 print("=============================")
+```
 
-#模型4：XGBoost
+## XGBoost模型
 
+```python
+# 模型4：XGBoost
 print("Xgboost")
 print("============================")
-
 model4 = GradientBoostingClassifier(random_state=0)
 model4.fit(scaled_X_train, y_train)
 y_pred_train4 = model4.predict(scaled_X_train)
-cm4_train = confusion_matrix(y_train,y_pred_train4)
+cm4_train = confusion_matrix(y_train, y_pred_train4)
 print(cm4_train)
 acc_train4 = (cm4_train[0,0] + cm4_train[1,1]) / sum(sum(cm4_train))
 print("Xgboost训练集：准确率 %.2f%%" % (acc_train4*100))
 predictions = model4.predict(scaled_X_test)
 y_pred4 = (predictions > 0.5)
-y_pred4 =y_pred4*1 #转换为0,1而不是True/False
+y_pred4 = y_pred4 * 1  # 转换为0,1而不是True/False
 cm4 = confusion_matrix(y_test, y_pred4)
 print("============================")
 print("Xgboost在测试集上的混淆矩阵")
@@ -1736,44 +1818,53 @@ print(cm4)
 acc4 = (cm4[0,0] + cm4[1,1]) / sum(sum(cm4))
 print("Xgboost在测试集上：准确率 %.2f%%" % (acc4*100))
 print("============================")
+```
 
-#模型5：神经网络
+## 神经网络模型
+
+```python
+# 模型5：神经网络
 model = Sequential()
 model.add(Dense(10, input_dim=TOP_N_FEATURE, activation='relu'))
-#model.add(Dense(10, activation='relu'))
-#model.add(Dropout(0.2))
+# model.add(Dense(10, activation='relu'))
+# model.add(Dropout(0.2))
 model.add(Dense(1, activation='sigmoid'))
+
 # 编译模型
 # https://www.tensorflow.org/guide/keras/train_and_evaluate
-
 model.compile(loss='binary_crossentropy', optimizer='Adamax', metrics=['accuracy'])
 
 # 训练模型
 model.fit(X_train, y_train, epochs=100, batch_size=5, verbose=0)
+
 # 评估模型
 scores = model.evaluate(X_train, y_train)
-#print(scores)
+# print(scores)
 print("神经网络训练集：\n%s: %.2f%%" % (model.metrics_names[1], scores[1]*100))
 
 predictions5 = model.predict(X_test)
-#print(predictions)
-#print('predictions shape:', predictions.shape)
-
+# print(predictions)
+# print('predictions shape:', predictions.shape)
 y_pred5 = (predictions5 > 0.5)
-y_pred5 = y_pred5*1 #转换为0,1而不是True False
+y_pred5 = y_pred5 * 1  # 转换为0,1而不是True False
 cm5 = confusion_matrix(y_test, y_pred5)
 print("==================================")
 print("==================================")
 print("神经网络在测试集上的混淆矩阵")
 print(cm5)
 
-## 从混淆矩阵获取准确率
-## 位置0,0和1,1是正确的预测
+# 从混淆矩阵获取准确率
+# 位置0,0和1,1是正确的预测
 acc5 = (cm5[0,0] + cm5[1,1]) / sum(sum(cm5))
 print("神经网络在测试集上：准确率 %.2f%%" % (acc5*100))
+```
 
+## 模型评估结果汇总
+
+### 回归模型
+
+```
 [1 7 0]
-回归
 ==================================
 [[361  46]
  [105 102]]
@@ -1785,7 +1876,11 @@ print("神经网络在测试集上：准确率 %.2f%%" % (acc5*100))
 ==================================
 ==================================
 ==================================
-决策树
+```
+
+### 决策树模型
+
+```
 ========================================
 [[407   0]
  [  0 207]]
@@ -1797,7 +1892,11 @@ print("神经网络在测试集上：准确率 %.2f%%" % (acc5*100))
 ========================================
 ========================================
 ========================================
-随机森林
+```
+
+### 随机森林模型
+
+```
 ========================================
 [[377  30]
  [128  79]]
@@ -1809,7 +1908,11 @@ print("神经网络在测试集上：准确率 %.2f%%" % (acc5*100))
 ========================================
 ========================================
 ========================================
-Xgboost
+```
+
+### XGBoost模型
+
+```
 ========================================
 [[389  18]
  [ 58 149]]
@@ -1820,6 +1923,11 @@ Xgboost在测试集上的混淆矩阵
  [29 32]]
 Xgboost在测试集上：准确率 72.73%
 ========================================
+```
+
+### 神经网络模型
+
+```
 20/20 [==============================] - 0s 1ms/step - loss: 0.5480 - accuracy: 0.7671
 神经网络训练集：
 accuracy: 76.71%
@@ -1829,28 +1937,34 @@ accuracy: 76.71%
 [[81 12]
  [29 32]]
 神经网络在测试集上：准确率 73.38%
+```
 
-## 练习
+---
+
+# 练习
 
 我们将使用这个数据集[1]：
+
 https://www.kaggle.com/datasets/yasserh/titanic-dataset
+
 泰坦尼克号数据集包含了泰坦尼克号上乘客的详细信息，以及他们是否在沉船中幸存。以下是所用变量的描述：
 
 | 变量 | 定义 | 关键值 |
 | --- | --- | --- |
-| Survived | 乘客是否幸存 | 0 = 否，1 = 是 |
-| Pclass | 乘客等级 | 1 = 一等舱，2 = 二等舱，3 = 三等舱 |
-| Name | 乘客姓名 | 文本 |
-| Sex | 乘客性别 | 男性或女性 |
-| Age | 年龄（岁） | 数值 |
-| SibSp | 泰坦尼克号上的兄弟姐妹/配偶数量 | 数值 |
-| Parch | 泰坦尼克号上的父母/子女数量 | 数值 |
-| Ticket | 船票号码 | 文本 |
-| Fare | 乘客票价 | 数值 |
-| Cabin | 船舱号码 | 文本 |
-| Embarked | 登船港口 | C = 瑟堡，Q = 皇后镇，S = 南安普顿 |
+| `Survived` | 乘客是否幸存 | 0 = 否，1 = 是 |
+| `Pclass` | 乘客等级 | 1 = 一等舱，2 = 二等舱，3 = 三等舱 |
+| `Name` | 乘客姓名 | 文本 |
+| `Sex` | 乘客性别 | 男性或女性 |
+| `Age` | 年龄（岁） | 数值 |
+| `SibSp` | 泰坦尼克号上的兄弟姐妹/配偶数量 | 数值 |
+| `Parch` | 泰坦尼克号上的父母/子女数量 | 数值 |
+| `Ticket` | 船票号码 | 文本 |
+| `Fare` | 乘客票价 | 数值 |
+| `Cabin` | 船舱号码 | 文本 |
+| `Embarked` | 登船港口 | C = 瑟堡，Q = 皇后镇，S = 南安普顿 |
 
 在这个练习中，尝试预测每位乘客是否幸存。
+
 在这里，你可以将所学知识付诸实践。尝试：
 
 - 通过清洗数据集并将其转换为合适的形式来进行数据准备。
@@ -1863,7 +1977,7 @@ df = pd.read_csv('Titanic-Dataset.csv')
 df.head()
 ```
 
-| PassengerId | Survived | Pclass | Name | Sex | Age | SibSp | Parch | Ticket | Fare | Cabin | Embarked |
+| `PassengerId` | `Survived` | `Pclass` | `Name` | `Sex` | `Age` | `SibSp` | `Parch` | `Ticket` | `Fare` | `Cabin` | `Embarked` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 0 | 3 | Braund, Mr. Owen Harris | male | 22.0 | 1 | 0 | A/5 21171 | 7.2500 | NaN | S |
 | 2 | 1 | 1 | Cumings, Mrs. John Bradley (Florence Briggs Th...) | female | 38.0 | 1 | 0 | PC 17599 | 71.2833 | C85 | C |
@@ -1876,7 +1990,10 @@ df.head()
 1. M Yasser H (2021) Titanic dataset. https://www.kaggle.com/datasets/yasserh/titanic-dataset
 2. Singh S (2020) Logistic Regression Algorithm Using Data Mining WEKA TOOL. https://medium.com/@singhsiddharth.1998/logistic-regression-algorithm-using-data-mining-weka-tool-d1c88cad7c97. Accessed 27 Apr 2023
 
+---
+
 # 第4章
+
 ## 聚类
 
 ![](img/bceb168784e25043b055828414392650_67_0.png)
@@ -1884,7 +2001,7 @@ df.head()
 **学习成果**
 
 - 理解监督算法和无监督算法之间的区别。
-- 学习并应用K-means算法进行聚类任务，使用scikit-learn库。
+- 学习并应用K-means算法进行聚类任务，使用`scikit-learn`库。
 - 学习肘部法则以选择合适的聚类数量。
 
 ### 4.1 聚类简介
@@ -1901,21 +2018,21 @@ K-means用于多种场景[1]，例如：
 
 ### 4.3 肘部法则
 
-K-means算法通过尝试将样本分离到具有相等方差的n个组中来对数据进行聚类，最小化一个被称为惯性或组内平方和的标准。K-means算法旨在选择能使惯性或组内平方和标准最小化的质心：
+K-means算法通过尝试将样本分离到具有相等方差的`n`个组中来对数据进行聚类，最小化一个被称为惯性或组内平方和的标准。K-means算法旨在选择能使惯性或组内平方和标准最小化的质心：
 
 $$\sum_{i=0}^{n} \min_{\mu_j \in C} (||x_i - \mu_j||)^2$$
 
 K-means算法的过程如下：
 
-1.  询问用户希望有多少个聚类（例如，$k = 5$）。
-2.  随机猜测$k$个聚类中心的位置。
-3.  每个数据点根据平方和标准确定它最接近哪个中心。（因此每个中心“拥有”一组数据点。）
-4.  通过最小化平方和标准来重新定位$k$个聚类中心的位置。这可以通过将新位置设置为聚类中所有点的平均值来实现。
-5.  重复步骤3和4，直到所有聚类中没有新的数据点被添加或移除，或者达到预定义的最大迭代次数。
+1. 询问用户希望有多少个聚类（例如，`k = 5`）。
+2. 随机猜测`k`个聚类中心的位置。
+3. 每个数据点根据平方和标准确定它最接近哪个中心。（因此每个中心“拥有”一组数据点。）
+4. 通过最小化平方和标准来重新定位`k`个聚类中心的位置。这可以通过将新位置设置为聚类中所有点的平均值来实现。
+5. 重复步骤3和4，直到所有聚类中没有新的数据点被添加或移除，或者达到预定义的最大迭代次数。
 
 随着时间的推移，与每个聚类的关联将稳定并收敛到一个稳定的解。图4.2显示了聚类关联在每次迭代中的进展过程。
 
-正如你在K-means算法的第一步中看到的，用户必须指定算法要使用的聚类数量。我们可以通过尝试不同K值的K-means，并使用如图4.3所示的肘部法则直观地选择K值来实现这一点。我们希望平方和误差较小；然而，随着k值的增加，平方和误差往往会趋向于0。平方和会随着k的增加而趋向于0，因为当k等于数据点的数量时，每个数据点本身就是一个聚类，它与其中心之间将没有误差。
+正如你在K-means算法的第一步中看到的，用户必须指定算法要使用的聚类数量。我们可以通过尝试不同`K`值的K-means，并使用如图4.3所示的肘部法则直观地选择`K`值来实现这一点。我们希望平方和误差较小；然而，随着`k`值的增加，平方和误差往往会趋向于0。平方和会随着`k`的增加而趋向于0，因为当`k`等于数据点的数量时，每个数据点本身就是一个聚类，它与其中心之间将没有误差。
 
 以下代码示例展示了K-means算法和图4.3中的肘部可视化，使用的是可以从[3]获取的鸢尾花数据集：https://www.kaggle.com/uciml/iris
 
@@ -1926,28 +2043,30 @@ df = pd.read_csv("iris.csv")
 print(df)
 df["Species"].unique()
 df = df.replace("Iris-setosa", 0)
-df=df.replace("Iris-versicolor", 1)
+df = df.replace("Iris-versicolor", 1)
 df = df.replace("Iris-virginica", 2)
 
-X=df.loc[:, ["SepalLengthCm","SepalWidthCm",
-    "PetalLengthCm","PetalWidthCm"]]
-Y=df['Species']
+X = df.loc[:, ["SepalLengthCm", "SepalWidthCm",
+    "PetalLengthCm", "PetalWidthCm"]]
+Y = df['Species']
 print(X)
 print(Y)
 
 from sklearn.cluster import KMeans
-model=KMeans(n_clusters=3, random_state=2021)
-model.fit(X,Y)
-pred=model.predict(X)
+model = KMeans(n_clusters=3, random_state=2021)
+model.fit(X, Y)
+pred = model.predict(X)
 
 from sklearn.metrics import confusion_matrix
-cm=confusion_matrix(pred, Y)
+cm = confusion_matrix(pred, Y)
 print(cm)
 
-accuracy=(cm[0,0]+cm[1,1]+cm[2,2])/sum(sum(cm))
-#cm[rows, columns]
+accuracy = (cm[0,0] + cm[1,1] + cm[2,2]) / sum(sum(cm))
+# cm[rows, columns]
 print(accuracy)
 ```
+
+
 
 ```python
 from yellowbrick.cluster import KElbowVisualizer
@@ -2000,14 +2119,17 @@ visualizer.show()
 ## 练习
 
 我们将使用这个数据集[4]：
+
 https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering
 
 该葡萄酒数据集包含对在意大利同一地区种植的葡萄酒进行化学分析的结果，但可能来自不同的栽培品种。分析确定了葡萄酒品种中存在的13种化合物的数量。为了便于进行无监督分类问题，已移除了葡萄酒所属品种的信息。
 
 在这个练习中，尝试将数据聚类成不同的葡萄酒类型。
+
 在这里，你可以将所学知识付诸实践。尝试：
 
 - 使用本章涵盖的聚类技术对数据集进行聚类。
+
 - 选择合适的聚类数量。
 
 ```python
@@ -2042,29 +2164,40 @@ df.head()
 
 ## 参考文献
 
-1.  Madushan D (2017) K-means聚类简介。见：Medium。https://medium.com/@dilekamadushan/introduction-to-k-means-clustering-7c0ebc997e00。访问于2023年4月27日
-2.  Perera A (2017) 通过肘部法则使用数学方法与图形方法寻找k-means的最佳聚类数。https://www.linkedin.com/pulse/finding-optimal-number-clusters-k-means-through-elbow-asanka-perera
-3.  UCIML (2016) 鸢尾花物种。见：Kaggle。https://www.kaggle.com/uciml/iris。访问于2023年4月27日
-4.  Wang H (2020) 用于聚类的葡萄酒数据集。https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering
+1. Madushan D (2017) K-means聚类简介。见：Medium。https://medium.com/@dilekamadushan/introduction-to-k-means-clustering-7c0ebc997e00。访问于2023年4月27日
+
+2. Perera A (2017) 通过肘部法则使用数学方法与图形方法寻找k-means的最佳聚类数。https://www.linkedin.com/pulse/finding-optimal-number-clusters-k-means-through-elbow-asanka-perera
+
+3. UCIML (2016) 鸢尾花物种。见：Kaggle。https://www.kaggle.com/uciml/iris。访问于2023年4月27日
+
+4. Wang H (2020) 用于聚类的葡萄酒数据集。https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering
 
 # 第5章
+
 时间序列
 
 学习成果：
 
 - 理解什么是平稳性以及如何检验它。
+
 - 理解水平、趋势和季节性等概念。
+
 - 学习使用简单、双重和三重指数平滑对时间序列数据进行建模。
+
 - 理解自回归模型和移动平均模型之间的区别。
+
 - 了解SARIMA模型。
+
 - 了解异方差性以及如何预测时间序列数据的波动性。
 
 ## 5.1 时间序列简介
 
 时间序列是按时间顺序排列的数据点集合。通常，经过清理的时间序列数据还确保任何两个连续数据点之间具有固定的、定义好的时间间隔。我们进行时间序列分析是为了从时间序列数据中揭示潜在模式并发现有用的见解。时间序列数据分析在金融、制药、社交媒体、在线服务提供商、研究以及许多其他业务等多个行业中变得越来越重要。
+
 在本章中，我们将涵盖各种形式的时间序列分析，并演示如何对单变量时间序列问题进行建模。
 
 我们将使用的数据集来自AirPassengers数据集，可以通过此链接[6]获取：
+
 https://www.kaggle.com/datasets/rakannimer/air-passengers
 
 ```python
@@ -2144,10 +2277,15 @@ print(dicky[1])
 ## 5.3 水平、趋势和季节性
 
 水平：序列的平均值。
+
 趋势：序列中递增或递减的值。
+
 季节性：序列中重复出现的短期周期。
+
 噪声：序列中的随机波动。
+
 趋势和季节性都可以是加性的或乘性的，如图5.2所示。
+
 我们可以使用加性模型将时间序列分解为其各个组成部分，如下所示。
 
 ```python
@@ -2296,16 +2434,24 @@ plt.show()
 ### 5.4.3 三重指数平滑（霍尔特-温特斯指数平滑）
 
 三重指数平滑基于水平、趋势和季节性来预测未来值[1]。它适用于具有趋势和季节性的时间序列。
+
 该模型只包含一个水平分量、一个趋势分量和一个季节性分量。季节性可以是加性的或乘性的，以下显示了加性模型的公式。
 
 $$\ell_t = \alpha(y_t - s_{t-p}) + (1 - \alpha)(\ell_{t-1} + b_{t-1})$$
+
 $$b_t = \beta(\ell_t - \ell_{t-1}) + (1 - \beta)(b_{t-1})$$
+
 $$s_t = \gamma(y_t - \ell_t) + (1 - \gamma)s_{t-p}$$
+
+
+
 $$\hat{y}_{t+m} = \ell_t + mb_t + s_{t-p+1+(m-1)modp}$$
 
-季节性等同于先前季节性值和当前水平与时间t观测值之间差异的混合。Gamma是赋予季节性变化的权重，是另一个平滑常数。p是季节性周期。
-当Gamma等于1时，预测值仅依赖于当前观测值与水平值之间的最近差异。
-当Gamma等于0时，预测值仅依赖于过去的季节性。
+季节性等同于先前季节性值和当前水平与时间 `t` 观测值之间差异的混合。`Gamma` 是赋予季节性变化的权重，是另一个平滑常数。`p` 是季节性周期。
+
+当 `Gamma` 等于 `1` 时，预测值仅依赖于当前观测值与水平值之间的最近差异。
+
+当 `Gamma` 等于 `0` 时，预测值仅依赖于过去的季节性。
 
 ```python
 #参数 https://www.statsmodels.org/dev/generated/statsmodels.tsa.holtwinters.ExponentialSmoothing.html
@@ -2336,18 +2482,22 @@ plt.show()
 术语“移动平均”指的是由窗口大小指示的值窗口如何沿着时间序列移动，以确定新序列中的值。简单移动平均、加权移动平均和指数移动平均是时间序列预测中最常用的移动平均平滑技术。
 
 简单移动平均：$SMA_t = \frac{X_1+X_2+...+X_n}{n}$
+
 加权移动平均：$WMA_t = (W_1X_1 + W_2X_2 + .... + W_nX_n)$
+
 指数移动平均：$EMA_t = EMA_{t-1} + \alpha(X_t - EMA_{t-1})$
 
-```
+```python
 pred['SMA'] = df.iloc[:,0].rolling(12).mean()
 
 mean_squared_error(pred['SMA'], test[column_name]) ** 0.5
 ```
 
-71.81844893395912
-
 ```
+71.81844893395912
+```
+
+```python
 plt.plot(train)
 plt.plot(test)
 plt.plot(pred['SMA'])
@@ -2361,15 +2511,16 @@ plt.show()
 回归模型，如线性回归，从输入值的线性组合预测输出值。
 
 $y = b_0 + b_1 * X_1$
-其中 $y$ 是预测值，$b_0$ 和 $b_1$ 是从训练数据中学习到的系数，$X$ 是输入值。
+
+其中 `y` 是预测值，`b_0` 和 `b_1` 是从训练数据中学习到的系数，`X` 是输入值。
 
 这种方法可以应用于时间序列，其中输入变量被视为过去时间步长的观测值，这些被称为滞后变量。这被称为自回归。
 
-例如，我们可以使用前两个时间步长（$t-1$ 和 $t-2$）的观测值来估计时间步长 t 的值。
+例如，我们可以使用前两个时间步长（`t-1` 和 `t-2`）的观测值来估计时间步长 `t` 的值。
 
 $X_t = b_0 + b_1 * X_{t-1} + b_2 * X_{t-2}$
 
-```
+```python
 from matplotlib import pyplot
 from statsmodels.tsa.ar_model import AutoReg
 from math import sqrt
@@ -2390,18 +2541,21 @@ rmse = sqrt(mean_squared_error(test, predictions))
 print('Test RMSE: %.3f' % rmse)
 ```
 
+```
 Test RMSE: 43.255
+```
 
 ## 5.7 移动平均过程
 
 这里的移动平均模型指的是移动平均过程，它与移动平均平滑不同。移动平均模型用于预测未来值，而移动平均平滑用于估计先前的值趋势周期[4]。移动平均模型使用先前预测的误差来估计未来的误差。
 
 $y_t = c + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2} + ... + \theta_q \varepsilon_{t-q}$
-其中 $\varepsilon_t$ 被假定为白噪声。
 
-阶数为 q 的移动平均模型称为 MA(q) 模型。从上面的公式可以看出，$y_t$ 的每个值都可以看作是过去几个预测误差的加权移动平均。
+其中 `\varepsilon_t` 被假定为白噪声。
 
-```
+阶数为 `q` 的移动平均模型称为 `MA(q)` 模型。从上面的公式可以看出，`y_t` 的每个值都可以看作是过去几个预测误差的加权移动平均。
+
+```python
 # ARMA example
 from statsmodels.tsa.arima.model import ARIMA
 model = ARIMA(train.iloc[:,0], order=(12, 0, 12)).fit()
@@ -2410,9 +2564,11 @@ pred['ARMA'] = model.forecast(max(test.index))
 mean_squared_error(pred['ARMA'], pred[column_name])**0.5
 ```
 
-69.89049777416116
-
 ```
+69.89049777416116
+```
+
+```python
 plt.plot(train)
 plt.plot(test)
 plt.plot(pred['ARMA'])
@@ -2422,19 +2578,30 @@ plt.show()
 ## 5.8 SARIMA
 
 SARIMA 是季节性自回归积分移动平均模型的缩写。该模型通过添加季节性成分扩展了 ARIMA 算法。因此，SARIMA 结合了季节性、自回归、差分和移动平均过程，并有许多参数需要调整。
-ARIMA 模型由 3 个项表征：p, d, q。
-其中
-p 是 AR 项的阶数，
-q 是 MA 项的阶数，
-d 是使时间序列平稳所需差分的次数。
-季节性元素
-有四个季节性元素不是 ARIMA 的一部分，必须配置；它们是：
-P：季节性自回归阶数。
-D：季节性差分阶数。
-Q：季节性移动平均阶数。
-m：单个季节周期的时间步长数。
 
-```
+ARIMA 模型由 3 个项表征：`p`, `d`, `q`。
+
+其中
+
+`p` 是 AR 项的阶数，
+
+`q` 是 MA 项的阶数，
+
+`d` 是使时间序列平稳所需差分的次数。
+
+季节性元素
+
+有四个季节性元素不是 ARIMA 的一部分，必须配置；它们是：
+
+`P`：季节性自回归阶数。
+
+`D`：季节性差分阶数。
+
+`Q`：季节性移动平均阶数。
+
+`m`：单个季节周期的时间步长数。
+
+```python
 import statsmodels.api as sm
 
 model = sm.tsa.statespace.SARIMAX(train.iloc[:,0],
@@ -2444,17 +2611,18 @@ pred['SARIMA'] = model.forecast(max(test.index))
 mean_squared_error(pred['SARIMA'],pred[column_name])**0.5
 ```
 
-25.61952170892105
-
 ```
+25.61952170892105
+```
+
+```python
 plt.plot(train)
 plt.plot(test)
 plt.plot(pred['SARIMA'])
 plt.show()
 ```
 
-```
-python
+```python
 # check dicky fuller on the residual
 
 result = adfuller(residual)
@@ -2463,7 +2631,9 @@ print('p-value: %f' % result[1])
 # p value > 0.05 means there non-stationary, need to use non stationary model
 ```
 
+```
 p-value: 0.000004
+```
 
 ## 5.9 ARCH/GARCH
 
@@ -2473,19 +2643,20 @@ p-value: 0.000004
 
 GARCH 适用于误差项的方差遵循自回归移动平均过程进行序列自相关的时间序列数据。
 
-创新项是变量在时间 t 的观测值与基于时间 t 之前可用信息对该值的最优预测之间的差值。
+创新项是变量在时间 `t` 的观测值与基于时间 `t` 之前可用信息对该值的最优预测之间的差值。
 
-p：滞后方差的数量。
+`p`：滞后方差的数量。
 
-q：滞后残差误差的数量。
+`q`：滞后残差误差的数量。
 
-```
+```python
 from arch import arch_model
 model = arch_model(df, vol="ARCH", p=1)
 results = model.fit()
 results.summary()
 ```
 
+```
 Iteration: 1, Func. Count: 5, Neg. LLF: 854.6007658170145
 Iteration: 2, Func. Count: 11, Neg. LLF: 854.5884325691222
 Iteration: 3, Func. Count: 16, Neg. LLF: 854.2541165562286
@@ -2521,6 +2692,7 @@ Current function value: 840.5335343695717
 Iterations: 30
 Function evaluations: 159
 Gradient evaluations: 30
+```
 
 ```
 <class 'statsmodels.iolib.summary.Summary'>
@@ -2546,9 +2718,11 @@ Volatility Model
 ==============================================================================
                  coef    std err          t      P>|t|      95.0% Conf. Int.
 ------------------------------------------------------------------------------
+"""
 ```
 
 # 第6章
+
 卷积神经网络
 
 **学习成果：**
@@ -2560,23 +2734,29 @@ Volatility Model
 -   通过对先前在单独任务上训练的卷积神经网络进行微调，来执行图像分类任务。
 -   了解卷积神经网络的各种应用。
 
-全连接神经网络由一系列全连接层组成，这些层将一层中的每个神经元与其他层中的每个神经元连接起来。全连接神经网络的主要问题是，对于某些类型的数据，所需的权重数量非常大。例如，一张224 × 224 × 3的图像仅在第一个隐藏层就需要150,528个权重，并且对于更大的图像，这个数量会迅速增长。你可以想象，一旦图像达到8K分辨率图像（7680 × 4320）这样的大尺寸，计算会变得多么密集，训练这样的网络将需要大量的时间和资源。
+全连接神经网络由一系列全连接层组成，这些层将一层中的每个神经元与其他层中的每个神经元连接起来。全连接神经网络的主要问题是，对于某些类型的数据，所需的权重数量非常大。例如，一张 `224 × 224 × 3` 的图像仅在第一个隐藏层就需要 `150,528` 个权重，并且对于更大的图像，这个数量会迅速增长。你可以想象，一旦图像达到 `8K` 分辨率图像（`7680 × 4320`）这样的大尺寸，计算会变得多么密集，训练这样的网络将需要大量的时间和资源。
 
-然而，对于图像数据，重复的模式可能出现在不同的位置。因此，我们可以训练许多较小的检测器，使其能够在图像上滑动，以利用这些重复的模式，如图6.1所示。这将减少需要训练的权重数量。
+然而，对于图像数据，重复的模式可能出现在不同的位置。因此，我们可以训练许多较小的检测器，使其能够在图像上滑动，以利用这些重复的模式，如图 `6.1` 所示。这将减少需要训练的权重数量。
 
 卷积神经网络是一种包含一些卷积层（以及其他一些层）的神经网络。一个卷积层包含多个滤波器，这些滤波器执行
 
 ## 练习
 
 我们将使用此数据集[7]：
-https://www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production
+
+
+
+`https://www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production`
+
 该时间序列数据集以磅为单位，衡量每头奶牛每月的产奶量，时间范围从1962年1月到1975年12月。
+
 在本练习中，尝试使用时间序列技术预测牛奶产量。
+
 在这里，你可以将所学知识付诸实践。尝试：
 
--   检验平稳性。
--   尝试移动平均平滑。
--   创建、测试并调整本章涵盖的各种时间序列预测技术的性能。
+- 检验平稳性。
+- 尝试移动平均平滑。
+- 创建、测试并调整本章涵盖的各种时间序列预测技术的性能。
 
 ```python
 import pandas as pd
@@ -2595,15 +2775,15 @@ df.head()
 
 ## 参考文献
 
-1.  Baysan (2022) 时间序列预测导论：平滑方法。https://medium.com/codex/introduction-to-time-series-forecasting-smoothing-methods-9a904c00d0fd。访问于2023年4月27日
-2.  Brownlee J (2016) 用于数据准备和时间序列预测的移动平均平滑。https://machinelearningmastery.com/moving-average-smoothing-for-time-series-forecasting-python/。访问于2023年4月27日
-3.  Brownlee J (2017) 用于时间序列预测的自回归模型。https://machinelearningmastery.com/autoregression-models-time-series-forecasting-python。访问于2023年4月27日
-4.  Hyndman RJ, Athanasopoulos G (2021) 预测：原理与实践。OTexts
-5.  iPredict (2004) iPredict——时间序列预测软件。见：iPredict。http://www.ipredict.it/TimeSeriesForecasting/。访问于2023年4月27日
-6.  Rakannimer (2017) 航空乘客。见：Kaggle。https://www.kaggle.com/datasets/rakannimer/air-passengers。访问于2023年4月27日
-7.  Sonagra B (2020) 月度牛奶产量。https://www.kaggle.com//datasets/bhaveshsonagra/monthly-milk-production
+1. Baysan (2022) 时间序列预测导论：平滑方法。`https://medium.com/codex/introduction-to-time-series-forecasting-smoothing-methods-9a904c00d0fd`。访问于2023年4月27日
+2. Brownlee J (2016) 用于数据准备和时间序列预测的移动平均平滑。`https://machinelearningmastery.com/moving-average-smoothing-for-time-series-forecasting-python/`。访问于2023年4月27日
+3. Brownlee J (2017) 用于时间序列预测的自回归模型。`https://machinelearningmastery.com/autoregression-models-time-series-forecasting-python`。访问于2023年4月27日
+4. Hyndman RJ, Athanasopoulos G (2021) 预测：原理与实践。OTexts
+5. iPredict (2004) iPredict——时间序列预测软件。见：iPredict。`http://www.ipredict.it/TimeSeriesForecasting/`。访问于2023年4月27日
+6. Rakannimer (2017) 航空乘客。见：Kaggle。`https://www.kaggle.com/datasets/rakannimer/air-passengers`。访问于2023年4月27日
+7. Sonagra B (2020) 月度牛奶产量。`https://www.kaggle.com//datasets/bhaveshsonagra/monthly-milk-production`
 
-```
+```python
 from arch import arch_model
 model = arch_model(df, vol="GARCH", p=1,q=1)
 results = model.fit()
@@ -2690,9 +2870,9 @@ Covariance estimator: robust
 
 有三个超参数决定了输出特征图的空间尺寸：
 
--   步幅（S）是我们每次滑动滤波器的步长。当步幅为 1 时，我们每次移动滤波器一个像素。当步幅为 2（或不常见的 3 或更多，尽管这在实践中很少见）时，滤波器在滑动时每次跳跃 2 个像素。这将产生空间上更小的输出体积。
--   填充（P）：输入将根据指定的值用特定大小的边界进行填充。最常用的是零填充来填充这些位置。在神经网络框架（Caffe、TensorFlow、Pytorch、MXNet）中，这种零填充的大小是一个超参数。零填充的大小也可用于控制输出体积的空间尺寸。
--   深度（D）：输出体积的深度也是一个超参数，它对应于我们为卷积层使用的滤波器数量。
+- 步幅（S）是我们每次滑动滤波器的步长。当步幅为 1 时，我们每次移动滤波器一个像素。当步幅为 2（或不常见的 3 或更多，尽管这在实践中很少见）时，滤波器在滑动时每次跳跃 2 个像素。这将产生空间上更小的输出体积。
+- 填充（P）：输入将根据指定的值用特定大小的边界进行填充。最常用的是零填充来填充这些位置。在神经网络框架（Caffe、TensorFlow、Pytorch、MXNet）中，这种零填充的大小是一个超参数。零填充的大小也可用于控制输出体积的空间尺寸。
+- 深度（D）：输出体积的深度也是一个超参数，它对应于我们为卷积层使用的滤波器数量。
 
 给定输入宽度为 W，滤波器宽度为 F，填充为 P，步幅为 S，则输出宽度为：(W + 2P–F)/S + 1。通常，当步幅 S=1 时，设置 P = (F – 1)/2 可确保输入体积和输出体积在空间上具有相同的大小。
 
@@ -2701,8 +2881,11 @@ Covariance estimator: robust
 在图 6.4 所示的示例中，滤波器 W1 的每个卷积核的输出如下：
 
 卷积核 1 的输出 = 1
+
 卷积核 2 的输出 = –2
+
 卷积核 3 的输出 = 2
+
 滤波器 W1 的输出 = 卷积核 1 的输出 + 卷积核 2 的输出 + 卷积核 3 的输出 + 偏置 = 1–2 + 2 + 0 = 1
 
 ### 6.2 池化
@@ -2733,7 +2916,7 @@ Covariance estimator: robust
 
 我们将使用的数据集是 fruits 360 数据集。你可以从这个链接 [5] 获取数据集：
 
-[https://www.kaggle.com/moltean/fruits](https://www.kaggle.com/moltean/fruits)
+`https://www.kaggle.com/moltean/fruits`
 
 ```python
 import numpy as np # linear algebra
@@ -2762,6 +2945,8 @@ test_root = pathlib.Path("D:/Programming Stuff/Teoh's Slides/book-ai-potato (doc
 batch_size = 10
 ```
 
+
+
 ```python
 from skimage import io
 image = io.imread("D:/Programming Stuff/Teoh's Slides/book-ai-potato (docs)/fruits-360_dataset/fruits-360/Training/Apple Braeburn/101_100.jpg")
@@ -2769,9 +2954,9 @@ print(image.shape)
 io.imshow(image)
 ```
 
-(100, 100, 3)
+`(100, 100, 3)`
 
-<matplotlib.image.AxesImage at 0x1543232f070>
+`<matplotlib.image.AxesImage at 0x1543232f070>`
 
 ![](img/bceb168784e25043b055828414392650_101_0.png)
 
@@ -2783,15 +2968,16 @@ test_data = Generator.flow_from_directory(test_root,
     (100, 100), batch_size=batch_size)
 ```
 
-Found 67692 images belonging to 131 classes.
-Found 22688 images belonging to 131 classes.
+`Found 67692 images belonging to 131 classes.`
+
+`Found 22688 images belonging to 131 classes.`
 
 ```python
 num_classes = len([i for i in os.listdir(train_root)])
 print(num_classes)
 ```
 
-131
+`131`
 
 ```python
 model = Sequential()
@@ -2859,11 +3045,11 @@ print(score)
 
 ### 6.5 CNN 架构
 
-有多种网络架构被用于图像分类任务。VGG16、Inception Net (GoogLeNet) 和 ResNet 是一些比较著名的架构，如图 6.7 所示。
+有多种网络架构被用于图像分类任务。`VGG16`、`Inception Net (GoogLeNet)` 和 `ResNet` 是一些比较著名的架构，如图 6.7 所示。
 
 #### 6.5.1 VGG16
 
-VGG16 架构在 2014 年获得了广泛关注。它通过将大尺寸卷积核滤波器（第一和第二卷积层中分别为 11 和 5）替换为多个堆叠的 3 × 3 卷积核滤波器，对其前身 AlexNet 进行了改进。
+`VGG16` 架构在 2014 年获得了广泛关注。它通过将大尺寸卷积核滤波器（第一和第二卷积层中分别为 11 和 5）替换为多个堆叠的 3 × 3 卷积核滤波器，对其前身 `AlexNet` 进行了改进。
 
 ![](img/bceb168784e25043b055828414392650_103_0.png)
 
@@ -2872,32 +3058,34 @@ VGG16 架构在 2014 年获得了广泛关注。它通过将大尺寸卷积核�
 在密集层（位于网络末端）之前，每当我们添加一个新层时，我们面临两个主要决策：
 
 - (1) 决定是采用池化操作还是卷积操作
+
 - (2) 决定通过前一层输出的滤波器的大小和数量
 
-谷歌研究人员开发了如图6.8所示的inception模块，它允许我们在一个单一的层中同时应用不同的选项。
+谷歌研究人员开发了如图6.8所示的`inception`模块，它允许我们在一个单一的层中同时应用不同的选项。
 
-inception模块的主要思想是并行运行多个具有不同滤波器大小（3 × 3, 5 × 5...）的操作（池化、卷积），这样我们就不必面临任何权衡取舍。
+`inception`模块的主要思想是并行运行多个具有不同滤波器大小（3 × 3, 5 × 5...）的操作（池化、卷积），这样我们就不必面临任何权衡取舍。
 
 #### 6.5.3 ResNet
 
 研究人员曾认为增加更多的层会提高模型的准确性。但这存在两个问题：
 
 - (1) 梯度消失问题——通过批归一化等正则化方法得到了一定程度的解决。随着网络加深，梯度变得越来越小，使得训练深层网络变得更加困难。
+
 - (2) 作者观察到，增加更多的层并没有提高准确性。而且，这也不是过拟合，因为训练误差也在增加。
 
-因此，他们开发了如图6.9所示的残差连接。残差连接的基本直觉是，在每个卷积层，网络学习数据的一些特征F(x)，并将剩余的误差进一步传递到网络中。因此，我们可以说卷积层的输出误差是H(x) = F(x) -x。
+因此，他们开发了如图6.9所示的残差连接。残差连接的基本直觉是，在每个卷积层，网络学习数据的一些特征`F(x)`，并将剩余的误差进一步传递到网络中。因此，我们可以说卷积层的输出误差是`H(x) = F(x) - x`。
 
 这个解决方案也有助于缓解梯度消失问题，因为梯度可以通过残差连接流动。
 
 ### 6.6 微调
 
-神经网络通常用随机权重初始化。这些权重在经过一系列epoch的训练后会收敛到某些值，使我们能够正确地对输入图像进行分类。然而，我们不是随机初始化，而是可以将这些权重初始化为已经能够很好地对不同数据集进行分类的值。
+神经网络通常用随机权重初始化。这些权重在经过一系列`epoch`的训练后会收敛到某些值，使我们能够正确地对输入图像进行分类。然而，我们不是随机初始化，而是可以将这些权重初始化为已经能够很好地对不同数据集进行分类的值。
 
 迁移学习是训练一个已经在某个任务上表现良好的网络，使其执行不同任务的过程。微调是迁移学习的一个例子，我们使用另一个在更大数据集上训练的网络来初始化，并简单地训练它进行分类。在微调中，我们可以保留早期层的权重，因为观察到早期层包含更通用的特征、边缘和颜色块，并且对许多视觉任务更为常见。因此，我们只需微调那些更特定于类别细节的后期层。
 
 通过迁移学习，与从头开始训练网络相比，我们不需要那么大的数据集。我们可以将所需的图像数量从数十万甚至数百万减少到只有几千张。在重新训练过程中，训练时间也加快了，因为由于初始化，训练变得容易得多。
 
-在下面的练习中，我们将微调一个在imagenet（超过1400万张图像，包含1000个类别）上预训练的ResNet50，用于相同的水果分类任务。为了加快训练过程，我们将冻结ResNet，只训练最后一个线性层。
+在下面的练习中，我们将微调一个在`imagenet`（超过1400万张图像，包含1000个类别）上预训练的`ResNet50`，用于相同的水果分类任务。为了加快训练过程，我们将冻结`ResNet`，只训练最后一个线性层。
 
 ```python
 from tensorflow.keras.applications.resnet import ResNet50
@@ -2961,11 +3149,11 @@ print(score)
 
 ### 6.7 使用CNN的其他任务
 
-除了图像分类，CNN还用于许多其他任务。
+除了图像分类，`CNN`还用于许多其他任务。
 
 #### 6.7.1 目标检测
 
-分类任务只告诉我们图像中有什么，而不告诉我们物体在哪里。目标检测是在图像中定位物体的任务。CNN，如ResNets，通常用作目标检测网络的特征提取器。图6.10展示了一个目标检测任务的示例。
+分类任务只告诉我们图像中有什么，而不告诉我们物体在哪里。目标检测是在图像中定位物体的任务。`CNN`，如`ResNets`，通常用作目标检测网络的特征提取器。图6.10展示了一个目标检测任务的示例。
 
 #### 6.7.2 语义分割
 
@@ -2974,15 +3162,21 @@ print(score)
 ## 练习
 
 我们将使用这个数据集[2]：
-https://www.kaggle.com/datasets/gauravduttakiit/ants-bees
+
+`https://www.kaggle.com/datasets/gauravduttakiit/ants-bees`
+
 这个数据集包含膜翅目物种，即蚂蚁和蜜蜂。
 
 在这个练习中，尝试开发一个卷积神经网络来对这两个物种进行分类。
+
 在这里，你可以将所学知识付诸实践。尝试：
 
-- 使用keras中的ImageDataGenerator准备和加载数据。
+- 使用`keras`中的`ImageDataGenerator`准备和加载数据。
+
 - 构建你自己的卷积神经网络并从头开始训练它。
-- 微调一个预训练的CNN来完成此任务。
+
+- 微调一个预训练的`CNN`来完成此任务。
+
 - 通过尝试不同的参数（如学习率）来提高网络的性能。
 
 ```python
@@ -3007,18 +3201,30 @@ plt.show()
 
 ## 参考文献
 
-1. Bansal S (2020) Convolutional neural networks explained. https://medium.datadriveninvestor.com/convolutional-neural-networks-explained-7fafea4de9c9
-2. Dutta G (2021) Ants and bees. https://www.kaggle.com/datasets/gauravduttakiit/ants-bees
-3. He K, Zhang X, Ren S, Sun J (2015) Deep residual learning for image recognition. CoRR abs/1512.03385. http://arxiv.org/abs/1512.03385. 1512.03385
-4. Li M (2017) Cs 898: Deep learning and its applications. https://cs.uwaterloo.ca/~mli/Deep-Learning-2017-Lecture5CNN.ppt
-5. Moltean (2021) Fruits 360. In: Kaggle. https://www.kaggle.com/moltean/fruits. Accessed 27 Apr 2023
-6. Potrimba P (2023) What is a convolutional neural network? https://blog.roboflow.com/what-is-a-convolutional-neural-network/
+1. Bansal S (2020) Convolutional neural networks explained. `https://medium.datadriveninvestor.com/convolutional-neural-networks-explained-7fafea4de9c9`
+
+2. Dutta G (2021) Ants and bees. `https://www.kaggle.com/datasets/gauravduttakiit/ants-bees`
+
+3. He K, Zhang X, Ren S, Sun J (2015) Deep residual learning for image recognition. CoRR abs/1512.03385. `http://arxiv.org/abs/1512.03385`. 1512.03385
+
+4. Li M (2017) Cs 898: Deep learning and its applications. `https://cs.uwaterloo.ca/~mli/Deep-Learning-2017-Lecture5CNN.ppt`
+
+5. Moltean (2021) Fruits 360. In: Kaggle. `https://www.kaggle.com/moltean/fruits`. Accessed 27 Apr 2023
+
+6. Potrimba P (2023) What is a convolutional neural network? `https://blog.roboflow.com/what-is-a-convolutional-neural-network/`
+
 7. Simonyan K, Zisserman A (2015) Very deep convolutional networks for large-scale image recognition. In: Bengio Y, LeCun Y (eds) 3rd international conference on learning representations, ICLR 2015, San Diego, CA, USA, May 7–9, 2015, Conference Track Proceedings
+
+
+
 8. Szegedy C, Liu W, Jia Y, Sermanet P, Reed SE, Anguelov D, Erhan D, Vanhoucke V, Rabinovich A (2014) Going deeper with convolutions. CoRR abs/1409.4842. http://arxiv.org/abs/1409.4842. 1409.4842
+
 9. University S (2017) Cs231n: Deep learning for computer vision. http://cs231n.stanford.edu/slides/2017/cs231n_2017_lecture11.pdf
+
 10. University S (2020) CS231n convolutional neural networks for visual recognition. https://cs231n.github.io/convolutional-networks/
 
 # 第7章
+
 文本挖掘
 
 **学习成果：**
@@ -3130,7 +3336,7 @@ df['category'].value_counts().plot(kind='bar',color=rgba)
 
 ## 7.2 用于分类的文本
 
-在我们的示例中，我们将仅使用标题来预测类别。此外，为简单起见，我们将仅使用2个类别。我们将使用数据集中的CRIME和COMEDY类别。
+在我们的示例中，我们将仅使用标题来预测类别。此外，为简单起见，我们将仅使用2个类别。我们将使用数据集中的`CRIME`和`COMEDY`类别。
 
 ```python
 df_orig=df.copy()
@@ -3162,10 +3368,12 @@ df['category'].value_counts().plot(kind='bar',color = ['r','b'])
 - Word2Vec
 
 **二元词频**
-二元词频捕获文档中词项的存在（1）或不存在（0）。对于这一部分，在TfidfVectorizer下，我们将binary参数设置为true，以便它只显示存在或不存在。
+
+二元词频捕获文档中词项的存在（1）或不存在（0）。对于这一部分，在`TfidfVectorizer`下，我们将`binary`参数设置为`true`，以便它只显示存在或不存在。
 
 **词袋（BoW）词频**
-词袋（BoW）词频捕获文档中词项的频率。在TfidfVectorizer下，我们将binary参数设置为false，以便它显示词项的实际频率，并将norm参数设置为none。
+
+词袋（BoW）词频捕获文档中词项的频率。在`TfidfVectorizer`下，我们将`binary`参数设置为`false`，以便它显示词项的实际频率，并将`norm`参数设置为`none`。
 
 以下代码是词袋词频的一个示例：
 
@@ -3215,7 +3423,7 @@ cv.vocabulary_
  'jill': 4}
 ```
 
-让我们继续看我们的代码示例。现在，让我们看看我们词汇表中的10个词。我们还移除了出现在95%文档中的词。在文本分析中，这样的词（停用词）没有意义。理解移除停用词的一个直观方法是，在一个句子中，许多词的存在是由于语法规则，它们不增加额外的内容或含义。忽略这些词将使我们能够提炼出文档和句子的关键精髓。很好，通过设置maxdf=0.95移除停用词后，我们的关键词大多与犯罪和喜剧相关。
+让我们继续看我们的代码示例。现在，让我们看看我们词汇表中的10个词。我们还移除了出现在95%文档中的词。在文本分析中，这样的词（停用词）没有意义。理解移除停用词的一个直观方法是，在一个句子中，许多词的存在是由于语法规则，它们不增加额外的内容或含义。忽略这些词将使我们能够提炼出文档和句子的关键精髓。很好，通过设置`maxdf=0.95`移除停用词后，我们的关键词大多与犯罪和喜剧相关。
 
 ```python
 from sklearn.feature_extraction.text import CountVectorizer
@@ -3295,16 +3503,26 @@ Accuracy of a simple linear model with TF-IDF is .... 94.76%
 除了文本分类，我们还可以使用TF-IDF来发现“重要”的关键词。这里有几个例子，展示了每个单独词项的重要性
 
 ### 使用TF-IDF提取重要关键词
+
+```python
 print(df.iloc[1].headline)
+
 vector = cv.transform([df.iloc[1].headline])
+
 tfidf_vector = tfidf_transformer.transform(vector)
+
 coo_matrix = tfidf_vector.tocoo()
+
 tuples = zip(coo_matrix.col, coo_matrix.data)
+
 sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
+
 [(cv.get_feature_names()[i[0]],i[1]) for i in sorted_tuple]
+```
 
 Rachel Dolezal面临福利欺诈重罪指控
 
+```
 [('welfare', 0.413332601468908),
  ('felony', 0.413332601468908),
  ('dolezal', 0.413332601468908),
@@ -3313,45 +3531,79 @@ Rachel Dolezal面临福利欺诈重罪指控
  ('faces', 0.3103803916742406),
  ('charges', 0.2954500640160872),
  ('for', 0.15262948420298186)]
+```
 
 ### 使用TF-IDF提取重要关键词
+
+```python
 print(df.iloc[5].headline)
+
 vector = cv.transform([df.iloc[5].headline])
+
 tfidf_vector = tfidf_transformer.transform(vector)
+
 coo_matrix = tfidf_vector.tocoo()
+
 tuples = zip(coo_matrix.col, coo_matrix.data)
+
 sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
+
 [(cv.get_feature_names()[i[0]],i[1]) for i in sorted_tuple]
+```
 
 男子在麦当劳对穆斯林学生亮出刀和电击枪后面临指控
 
+```
 [('stun', 0.37604716794652987),
- ('pulling', 0.3658447343442784),
- ('knife', 0.32581708572483403),
- ('mcdonald', 0.32215742177499496),
- ('students', 0.30480662832662847),
- ('faces', 0.2922589939460096),
- ('muslim', 0.28707744879148683),
- ('charges', 0.27820036570239326),
- ('gun', 0.24718607863715278),
- ('at', 0.17925932409191916),
- ('after', 0.17428789091260877),
- ('man', 0.17199120825269787),
- ('on', 0.15323370190782204)]
+```
 
-comedy_1 = df[~df['category_is_crime']].iloc[0].headline
-print(comedy_1)
+
+
+('pulling', 0.3658447343442784),
+
+('knife', 0.32581708572483403),
+
+('mcdonald', 0.32215742177499496),
+
+('students', 0.30480662832662847),
+
+('faces', 0.2922589939460096),
+
+('muslim', 0.28707744879148683),
+
+('charges', 0.27820036570239326),
+
+('gun', 0.24718607863715278),
+
+('at', 0.17925932409191916),
+
+('after', 0.17428789091260877),
+
+('man', 0.17199120825269787),
+
+('on', 0.15323370190782204)]
+
+`comedy_1 = df[~df['category_is_crime']].iloc[0].headline`
+
+`print(comedy_1)`
 
 特朗普新款"MAGA"主题泳装在推特上遇冷
 
 ### 使用TF-IDF提取重要关键词
-vector = cv.transform([comedy_1])
-tfidf_vector = tfidf_transformer.transform(vector)
-coo_matrix = tfidf_vector.tocoo()
-tuples = zip(coo_matrix.col, coo_matrix.data)
-sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
-[(cv.get_feature_names()[i[0]], i[1]) for i in sorted_tuple]
 
+`vector = cv.transform([comedy_1])`
+
+`tfidf_vector = tfidf_transformer.transform(vector)`
+
+`coo_matrix = tfidf_vector.tocoo()`
+
+`tuples = zip(coo_matrix.col, coo_matrix.data)`
+
+`sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)`
+
+`[(cv.get_feature_names()[i[0]], i[1]) for i in sorted_tuple]`
+
+```
 [('swimwear', 0.4735563110982704),
  ('sinks', 0.4735563110982704),
  ('maga', 0.4735563110982704),
@@ -3360,10 +3612,11 @@ sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
  ('new', 0.22822300865931006),
  ('on', 0.17796879475963143),
  ('trump', 0.15344404805174222)]
+```
 
 ## 7.5 网页抓取
 
-BeautifulSoup4包用于向各种网站发送请求并返回其HTML页面。然后，你可以搜索并提取相关的文本信息以进行分析。
+`BeautifulSoup4`包用于向各种网站发送请求并返回其HTML页面。然后，你可以搜索并提取相关的文本信息以进行分析。
 
 ```
 import requests
@@ -3412,7 +3665,7 @@ print(tagged)
 
 ## 7.8 词干提取与词形还原
 
-词干提取通过移除常见的后缀，试图将单词转换回其词根形式。例如，marketing、markets、marketed和marketer这四个单词，其词根都是market。因此，词干提取用于将它们全部转换为market。
+词干提取通过移除常见的后缀，试图将单词转换回其词根形式。例如，`marketing`、`markets`、`marketed`和`marketer`这四个单词，其词根都是`market`。因此，词干提取用于将它们全部转换为`market`。
 
 ```
 from nltk.stem import PorterStemmer
@@ -3435,7 +3688,7 @@ marketed -> market
 marketer -> market
 ```
 
-然而，这并不总是效果良好。例如，busy和business这样的词最终会映射到busi，但它们具有完全不同的含义。另一方面，词形还原通过将单词转换为其有意义的基本形式（也称为词元）来正确处理此问题。它需要使用词汇表和对所用单词的形态分析。
+然而，这并不总是效果良好。例如，`busy`和`business`这样的词最终会映射到`busi`，但它们具有完全不同的含义。另一方面，词形还原通过将单词转换为其有意义的基本形式（也称为词元）来正确处理此问题。它需要使用词汇表和对所用单词的形态分析。
 
 ```
 from nltk.stem import WordNetLemmatizer
@@ -3459,12 +3712,17 @@ happy
 ## 练习
 
 我们将使用此数据集[1]：
+
 https://www.kaggle.com/datasets/team-ai/spam-text-message-classification
-此数据集包含标记为垃圾邮件或非垃圾邮件（分别标记为spam和ham）的短信文本消息。
+
+此数据集包含标记为垃圾邮件或非垃圾邮件（分别标记为`spam`和`ham`）的短信文本消息。
+
 在此练习中，尝试开发一个文本分类模型来对两种类型的文本进行分类。
+
 在这里，你可以将所学知识付诸实践。尝试：
 
 - 分析标签分布。
+
 - 使用本章涵盖的各种文本向量化器与各种分类模型进行实验。
 
 ```
@@ -3476,11 +3734,17 @@ df.head()
 ```
 
 | Message | Spam |
+
 |---|---|
+
 | 0 Go until jurong point, crazy.. Available only ... | False |
+
 | 1 Ok lar... Joking wif u oni... | False |
+
 | 2 Free entry in 2 a wkly comp to win FA Cup fina... | True |
+
 | 3 U dun say so early hor... U c already then say... | False |
+
 | 4 Nah I don't think he goes to usf, he lives aro... | False |
 
 ## 参考文献
@@ -3488,20 +3752,24 @@ df.head()
 1. AI T (2017) Spam text message classification. https://www.kaggle.com/datasets/team-ai/spam-text-message-classification
 
 # 第8章
+
 聊天机器人、语音与自然语言处理
 
 ## 学习成果
 
-- 探索Python中的语音转文本功能。
+- 探索`Python`中的语音转文本功能。
+
 - 为聊天机器人以结构化且易于使用的格式表示文本数据。
+
 - 熟悉编码器-解码器架构。
+
 - 开发一个聊天机器人来回答问题。
 
-在本章中，我们将探索Python的语音转文本功能，然后我们将使用Keras函数式API组装一个序列到序列的长短期记忆（LSTM）模型，以创建一个示例聊天机器人，该机器人将回答向其提出的问题。你可以尝试将两个程序集成在一起。但是，请注意，我们提供的代码并未集成这两个组件。
+在本章中，我们将探索`Python`的语音转文本功能，然后我们将使用`Keras`函数式API组装一个序列到序列的长短期记忆（`LSTM`）模型，以创建一个示例聊天机器人，该机器人将回答向其提出的问题。你可以尝试将两个程序集成在一起。但是，请注意，我们提供的代码并未集成这两个组件。
 
 聊天机器人本身已成为应用程序。你可以选择领域或流，并收集有关各种问题的数据。我们可以为电子商务网站或学校网站构建一个聊天机器人，家长可以在那里获取有关学校的信息。
 
-像Allo这样的消息平台已经实现了聊天机器人服务来吸引用户。著名的https://assistant.google.com/Google Assistant、https://www.apple.com/in/siri/Siri、https://www.microsoft.com/en-in/windows/cortanaCortana和https://www.alexa.com/Alexa都是使用类似的模型构建的。
+像`Allo`这样的消息平台已经实现了聊天机器人服务来吸引用户。著名的`https://assistant.google.com/Google Assistant`、`https://www.apple.com/in/siri/Siri`、`https://www.microsoft.com/en-in/windows/cortanaCortana`和`https://www.alexa.com/Alexa`都是使用类似的模型构建的。
 
 那么，让我们开始构建我们的聊天机器人。
 
@@ -3517,18 +3785,25 @@ df.head()
 ### 8.2.1 下载数据
 
 我们将使用的数据集来自此链接[1]：
+
 https://github.com/shubham0204/Dataset_Archives/blob/master/chatbot_nlp.zip?raw=true
+
 该数据集包含基于多个主题（如食物、历史、人工智能等）的问答对。
+
 首先，我们需要下载数据集并解压文件。应该会有一个名为 `chatbot_nlp` 的文件夹，其中包含我们将要使用的数据。
 
 ### 8.2.2 从文件中读取数据
 
-我们将导入 TensorFlow 和我们喜爱的 Keras。同时，我们导入其他有助于定义模型层的模块。
+我们将导入 `TensorFlow` 和我们喜爱的 `Keras`。同时，我们导入其他有助于定义模型层的模块。
+
 我们解析每个 `.yaml` 文件：
 
 - 如果答案包含两个或多个句子，则将它们连接起来。
+
 - 移除解析数据时产生的不需要的数据类型。
+
 - 为所有答案添加 `<START>` 和 `<END>` 标记。
+
 - 创建一个分词器，并将整个词汇表（问题 + 答案）加载到其中。
 
 ```python
@@ -3581,6 +3856,7 @@ VOCAB SIZE : 1894
 ### 8.2.3 为 Seq2Seq 模型准备数据
 
 我们的模型需要三个数组，即 `encoder_input_data`、`decoder_input_data` 和 `decoder_output_data`。
+
 对于 `encoder_input_data`：
 
 - 对问题进行分词。将它们填充到最大长度。
@@ -3592,6 +3868,8 @@ VOCAB SIZE : 1894
 对于 `decoder_output_data`：
 
 - 对答案进行分词。从所有分词后的答案中移除第一个元素。这是我们之前添加的 `<START>` 元素。
+
+
 
 ```python
 from gensim.models import Word2Vec
@@ -3662,16 +3940,22 @@ padded_questions[0].shape
 
 该模型将包含嵌入层、LSTM 层和全连接层。基本配置如图 8.1 所示：
 
-- 2 个输入层：一个用于 `encoder_input_data`，另一个用于 `decoder_input_data`。
-- 嵌入层：用于将分词向量转换为固定大小的稠密向量。（注意：不要忘记这里的 `mask_zero=True` 参数。）
+- 2 个输入层：一个用于`encoder_input_data`，另一个用于`decoder_input_data`。
+
+- 嵌入层：用于将分词向量转换为固定大小的稠密向量。（注意：不要忘记这里的`mask_zero=True`参数。）
+
 - LSTM 层：提供对长短期记忆单元的访问。
 
 工作原理：
 
-1. `encoder_input_data` 进入嵌入层（`encoder_embedding`）。
-2. 嵌入层的输出进入 LSTM 单元，产生 2 个状态向量（h 和 c，即 `encoder_states`）。
+1. `encoder_input_data`进入嵌入层（`encoder_embedding`）。
+
+2. 嵌入层的输出进入 LSTM 单元，产生 2 个状态向量（h 和 c，即`encoder_states`）。
+
 3. 这些状态被设置到解码器的 LSTM 单元中。
-4. `decoder_input_data` 通过嵌入层输入。
+
+4. `decoder_input_data`通过嵌入层输入。
+
 5. 嵌入向量进入 LSTM 单元（该单元已具有状态）以生成序列。
 
 ```python
@@ -3769,21 +4053,37 @@ pd.DataFrame.from_dict(tokenizer_dict, orient='index'
 ```
 
 | 0 | |
+
 |---|---|
+
 | 1879 | par |
+
 | 1880 | dont |
+
 | 1881 | richard |
+
 | 1882 | nixon |
+
 | 1883 | 1963 |
+
 | 1884 | soviet |
+
 | 1885 | union |
+
 | 1886 | sputnik |
+
 | 1887 | gyroscope |
+
 | 1888 | edwin |
+
 | 1889 | andromeda |
+
 | 1890 | kingdom |
+
 | 1891 | britain |
+
 | 1892 | europe |
+
 | 1893 | echolocation |
 
 ```python
@@ -3861,6 +4161,8 @@ Model prediction: a ratchet jaw
 print_train_result(32)
 ```
 
+
+
 ```
 Question is : Bend over
 Answer is : <START> That's personal! <END>
@@ -3871,9 +4173,9 @@ Model prediction: that's personal
 
 我们创建用于预测答案的推理模型。
 
-**编码器推理模型** 以问题作为输入，输出 LSTM 状态（h 和 c）。
+**编码器推理模型**以问题作为输入，输出 LSTM 状态（`h`和`c`）。
 
-**解码器推理模型** 接受两个输入，一个是 LSTM 状态（编码器模型的输出），另一个是答案输入序列（不包含 `<start>` 标签的序列）。它将输出我们输入到编码器模型的问题的答案及其状态值。
+**解码器推理模型**接受两个输入，一个是 LSTM 状态（编码器模型的输出），另一个是答案输入序列（不包含`<start>`标签的序列）。它将输出我们输入到编码器模型的问题的答案及其状态值。
 
 ```python
 def make_inference_models():
@@ -3895,7 +4197,7 @@ def make_inference_models():
 
 ## 8.6 与我们的聊天机器人对话
 
-首先，我们定义一个方法 `str_to_tokens`，将 `str` 类型的问题转换为带填充的整数 token。
+首先，我们定义一个方法`str_to_tokens`，将`str`类型的问题转换为带填充的整数 token。
 
 ```python
 def str_to_tokens(sentence: str):
@@ -3906,12 +4208,12 @@ def str_to_tokens(sentence: str):
     return preprocessing.sequence.pad_sequences([tokens_list], maxlen=maxlen_questions, padding='post')
 ```
 
-1.  首先，我们输入一个问题，并使用 `enc_model` 预测状态值。
-2.  我们将状态值设置到解码器的 LSTM 中。
-3.  然后，我们生成一个包含 `<start>` 元素的序列。
-4.  我们将此序列输入到 `dec_model` 中。
-5.  我们用 `dec_model` 预测的元素替换 `<start>` 元素，并更新状态值。
-6.  我们迭代执行上述步骤，直到遇到 `<end>` 标签或达到最大答案长度。
+1. 首先，我们输入一个问题，并使用`enc_model`预测状态值。
+2. 我们将状态值设置到解码器的 LSTM 中。
+3. 然后，我们生成一个包含`<start>`元素的序列。
+4. 我们将此序列输入到`dec_model`中。
+5. 我们用`dec_model`预测的元素替换`<start>`元素，并更新状态值。
+6. 我们迭代执行上述步骤，直到遇到`<end>`标签或达到最大答案长度。
 
 ```python
 enc_model, dec_model = make_inference_models()
@@ -3952,15 +4254,19 @@ Enter question : what is capitalism
 ## 练习
 
 我们将使用此数据集[2]：
+
 https://www.kaggle.com/datasets/rtatman/questionanswer-dataset/
+
 该数据集包含关于许多不同主题的各种问答对。
+
 在本练习中，尝试开发一个能够回答数据集中提供问题的聊天机器人。
+
 在这里，你可以将所学知识付诸实践。尝试：
 
--   通过将问题和答案转换为标记来执行数据准备。
--   考虑使用所学技术清理问题和答案。
--   尝试各种网络层配置，例如增加隐藏层数量。
--   通过为输入添加语音转文本模块、为输出添加文本转语音模块来完善界面。
+- 通过将问题和答案转换为标记来执行数据准备。
+- 考虑使用所学技术清理问题和答案。
+- 尝试各种网络层配置，例如增加隐藏层数量。
+- 通过为输入添加语音转文本模块、为输出添加文本转语音模块来完善界面。
 
 ```python
 import pandas as pd
@@ -3986,23 +4292,25 @@ df.head()
 
 ## 参考文献
 
-1.  Kausr25 (2019) Chatterbot English. In: Kaggle. https://www.kaggle.com/datasets/kausr25/chatterbotenglish. Accessed 27 Apr 2023
-2.  Tatman R (2019) Question-answer dataset. https://www.kaggle.com/datasets/rtatman/questionanswer-dataset
+1. Kausr25 (2019) Chatterbot English. In: Kaggle. https://www.kaggle.com/datasets/kausr25/chatterbotenglish. Accessed 27 Apr 2023
+2. Tatman R (2019) Question-answer dataset. https://www.kaggle.com/datasets/rtatman/questionanswer-dataset
 
 # 第二部分
+
 人工智能在商业管理中的应用
 
 # 第9章
+
 人工智能在人力资源管理中的应用
 
 ![](img/bceb168784e25043b055828414392650_141_0.png)
 
 ## 学习成果
 
--   理解人力资源部门的角色和职责。
--   能够列出人力资源部门面临的一些挑战。
--   识别人工智能可以应用于人力资源管理的方式。
--   开发用于推荐薪资、招聘、推荐课程和预测人员流失的人工智能解决方案。
+- 理解人力资源部门的角色和职责。
+- 能够列出人力资源部门面临的一些挑战。
+- 识别人工智能可以应用于人力资源管理的方式。
+- 开发用于推荐薪资、招聘、推荐课程和预测人员流失的人工智能解决方案。
 
 ## 9.1 人力资源管理简介
 
@@ -4016,30 +4324,48 @@ df.head()
 
 人力资源员工负责的一些任务包括：
 
--   **招聘**
+- **招聘**
+
 人力资源负责填补组织内的空缺职位。招聘过程包括创建和发布职位描述、接收申请、筛选候选人、组织面试、录用和入职。这些招聘流程中的每一个都包括规划工作流程并以雇佣到最佳候选人的方式执行。许多团队依靠招聘软件来协助自动化这些流程。
--   **薪酬与福利**
+
+- **薪酬与福利**
+
 处理员工薪资和福利是人力资源职责的关键组成部分。薪酬在招聘和留住顶尖员工方面起着至关重要的作用。人力资源必须想出创新的方法来补偿员工，以鼓励他们留在公司并寻求发展。除了薪资管理外，它还包括差旅费用、带薪休假、病假、退休、健康和其他福利。
--   **人才管理**
+
+- **人才管理**
+
 员工流失是许多公司面临的严重问题，因为失去有价值的员工在财务上代价高昂，且替换过程耗时。高流失率表明组织内部存在严重问题，可能由多种因素引起，从薪资不满到管理不善。在这种情况下，高流失率是需要解决的更深层次问题的症状。这些问题可能会损害组织的品牌，使其更难吸引优秀人才加入公司。
--   **定义组织文化**
+
+- **定义组织文化**
+
 人力资源的职责不仅仅是招聘员工，还包括确保环境有利于最佳绩效。组织需要统一的文化才能有效运作。人力资源必须通过与高层管理人员合作制定工作场所政策，并确保在整个公司范围内实施，来建立所需的企业文化。
--   **遵守劳动法**
+
+- **遵守劳动法**
+
 人力资源经理还应熟悉国家的法律法规，以便有效管理部门并处理工作场所可能出现的任何法律问题。了解法律将使他们能够打击歧视和虐待、避免承担责任，并在人力资源管理中处理法律问题。劳动法由政府颁布，以保护每个人、解决争端并促进健康的工作场所。人力资源专业人士必须透彻理解法律，并有能力向雇主和员工阐明法律。人力资源部门还有责任确保公司遵守并维护劳动和就业法规。
 
 ## 9.2 人力资源中的人工智能
 
 人力资源管理的格局不断变化，人力资源经理必须适应不断演变的工作场所。例如，随着经济日益全球化和远程工作趋势开始兴起，向远程工作的转变日益明显。组织和员工都必须适应这种转变，而人力资源部门则负责制定和执行政策，以重新定义公司的未来工作模式。人工智能有能力协助人力资源部门，帮助人力资源组织自动化重复性任务，并提供洞察力以推动人力资源决策。以下是人工智能在人力资源管理中带来的一些潜在用例：
 
-1.  **招聘**
+1. **招聘**
+
 目前，招聘顶尖人才竞争非常激烈[3]。在你联系候选人时，他们可能已经被其他竞争对手录用。在这方面，人工智能能够通过浏览大量申请人并根据其与职位的匹配度进行排名来加速招聘过程。此外，筛选软件可以通过排除种族、年龄和性别等个人信息特征来帮助消除无意识偏见。聊天机器人也可以在招聘过程中提供帮助，例如安排会议、回答潜在问题以及提供有关面试流程的重要信息。
-2.  **员工留任**
+
+2. **员工留任**
+
 在招聘到优秀员工后，下一个挑战是留住他们。人工智能能够通过分析大量数据并提供洞察力来帮助人力资源部门减少人员流失。人工智能可用于通过分析薪资以跟上市场水平来帮助确保员工获得公平的薪酬。此外，人工智能可以利用从薪资、调查和绩效评估中收集的数据来预测流失的可能性。这可用于帮助识别面临高于正常流失率风险的群体，并协助资源和政策规划。
-3.  **人力资源政策制定**
+
+3. **人力资源政策制定**
+
 人力资源在制定塑造组织文化和劳动力的政策方面发挥着重要作用。因此，他们能够关注劳动力市场的最新变化非常重要。这可以通过分析大量评论来识别重要特征和新兴趋势来实现，例如工作与生活的平衡或远程工作，这些都有助于吸引或留住员工。
-4.  **学习与发展**
+
+4. **学习与发展**
+
 人工智能可用于学习与发展，为每位员工创建个性化的培训推荐。这可以通过开发推荐系统来实现，该系统可以排名并推荐员工可能感兴趣的课程。改善学习与发展有助于培养组织的劳动力并提高员工敬业度。
-5.  **减少行政工作量**
+
+5. **减少行政工作量**
+
 人工智能可用于帮助自动化各种人力资源职能，例如安排和处理休假请求。这有助于减少行政摩擦，提高员工满意度，并为人力资源员工腾出宝贵时间来执行其他重要任务。
 
 总之，人工智能有潜力通过各种应用改变和塑造人力资源的未来，从简化招聘流程到为员工制定个性化学习计划。这有助于提高组织的整体效率，并为员工提供更好的工作体验。现在，我们将通过一些简单的例子来了解人工智能如何应用于人力资源管理。
@@ -4055,7 +4381,9 @@ df.head()
 对任何企业的长期成功都至关重要。支付良好薪酬的公司能更好地吸引和留住优秀人才，这是建立成功企业的关键。在这方面，人工智能可以用来根据职位描述和技能预测员工薪资。这可以用来为潜在员工提供更好的薪资报价，并确保现有员工的工作得到合理补偿。能够利用人工智能准确预测员工薪资的公司，将能更好地吸引和留住最优秀的人才，从而建立更成功的企业。
 
 在这个例子中，我们将开发一个模型来预测数据科学家的薪资，数据来自Glassdoor [5]。我们可以从以下地址获取数据集：
+
 https://www.kaggle.com/datasets/lokkagle/glassdoor-data
+
 该数据集包含美国各地数据科学家的各种职位名称、描述、评分、公司和薪资信息。
 
 现在，让我们从导入相关包开始。
@@ -4083,23 +4411,37 @@ data.head(3)
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 数据科学家 | $53K-$91K (Glassdoor估算) | 数据科学家\n地点：新墨西哥州阿尔伯克基\n教育... | 3.8 | Tocolote Research\n3.8 | 新墨西哥州阿尔伯克基 | 加利福尼亚州戈利塔 | 501至1000名员工 | 1973 | 私营公司 |
 | 1 | 医疗保健数据科学家 | $63K-$112K (Glassdoor估算) | 你将做什么：\n\nf. 概要\n\n该... | 3.4 | 马里兰大学医疗系统\n3.4 | 马里兰州林西库姆 | | | | |
+
+
+
 | 2 | 数据科学家 | $80K-$90K (Glassdoor估算) | KnowBe4, Inc. 是一家高速增长的信息安... | 4.8 | KnowBe4\n4.8 | 佛罗里达州克利尔沃特 | | | | |
 
 | | | | | |
+
 |---|---|---|---|---|
+
 | 1 | 马里兰州巴尔的摩 | 10000+名员工 | 1984 | 其他组织 |
+
 | 2 | 佛罗里达州克利尔沃特 | 501至1000名员工 | 2010 | 私营公司 |
 
 | 行业 | 部门 |
+
 |---|---|
+
 | 航空航天与国防 | 航空航天与国防 |
+
 | 医疗保健服务与医院 | 医疗保健 |
+
 | 安全服务 | 商业服务 |
 
 | 收入 | 竞争对手 |
+
 |---|---|
+
 | 5000万至1亿美元（美元） | -1 |
+
 | 20亿至50亿美元（美元） | -1 |
+
 | 1亿至5亿美元（美元） | -1 |
 
 ```python
@@ -4190,27 +4532,45 @@ emp_data.head()
 ```
 
 | 行业 | 部门 |
+
 |---|---|
+
 | 航空航天与国防 | 航空航天与国防 |
+
 | 医疗保健服务与医院 | 医疗保健 |
+
 | 安全服务 | 商业服务 |
+
 | 能源 | 石油、天然气、能源与公用事业 |
+
 | 广告与营销 | 商业服务 |
 
 | 收入 |
+
 |---|
+
 | 5000万至1亿美元（美元） |
+
 | 20亿至50亿美元（美元） |
+
 | 1亿至5亿美元（美元） |
+
 | 5亿至10亿美元（美元） |
+
 | 未知/不适用 |
 
 | 竞争对手 |
+
 |---|
+
 | -1 |
+
 | -1 |
+
 | -1 |
+
 | 橡树岭国家实验室，国家可再生... |
+
 | Commerce Signals, Cardlytics, Yodlee |
 
 接下来，职位名称存在许多变体，让我们通过将它们分类到相关类别中来清理它。
@@ -4290,8 +4650,11 @@ jobs_list = ['python', 'excel','r studio', 'spark',
 ```
 
 for i in jobs_list:
+
     emp_data[i+'_'+'job'] = emp_data['Job Description '].apply(lambda x : 1 if i in x.lower() else 0)
+
 for i in jobs_list:
+
     print(emp_data[i+'_'+'job'].value_counts())
 
 ```
@@ -4421,7 +4784,9 @@ Name: Size, dtype: int64
 
 现在，我们需要从glassdoor提供的薪资范围数据中提取最低、最高和平均薪资。这需要清理文本数据，并用平均值填充空行。
 
-```
+
+
+```python
 import warnings
 warnings.simplefilter(action='ignore', category=FutureWarning)
 emp_data['min_sal'] = emp_data['Salary Estimate'].str.split(',').str[0].str.replace('(Glassdoor est.)', '')
@@ -4430,7 +4795,7 @@ emp_data['min_sal'] = emp_data['min_sal'].str.replace('K', '')
 emp_data['min_sal'] = emp_data['min_sal'].str.replace('Employer Provided Salary:', '')
 ```
 
-```
+```python
 emp_data['min_sal'] = pd.to_numeric(emp_data['min_sal'], errors='coerce')
 emp_data['min_sal'] = emp_data['min_sal'].replace(np.nan, emp_data['min_sal'].mean())
 
@@ -4446,7 +4811,7 @@ emp_data['avg.salary'] = (emp_data['min_sal'] + emp_data['max_sal'])/ 2
 
 现在文本数据都已清理完毕，让我们创建虚拟变量来表示我们的分类数据列。
 
-```
+```python
 processed_data = emp_data[['Rating',
        'Company Name', 'Size',
        'Type of ownership','Sector', 'Revenue',
@@ -4521,7 +4886,7 @@ processed_data.head()
 
 我们将应用最小-最大缩放器将所有特征缩放到0和1之间，这样所有特征在数量级上权重相等，不会因极端数字而扭曲数据。
 
-```
+```python
 ms = MinMaxScaler()
 scaled_data = processed_data.copy()
 scaled_data[['Rating', 'avg.salary']] = ms.fit_transform(processed_data[['Rating', 'avg.salary']])
@@ -4532,7 +4897,7 @@ y = scaled_data["avg.salary"].values
 
 现在我们完成了，让我们分割数据并训练我们的模型。
 
-```
+```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, random_state = 0)
 # 创建随机森林回归模型
 model = RandomForestRegressor(n_estimators=100, criterion='mse', random_state=0)
@@ -4550,7 +4915,7 @@ test_error = test_error * (max_avg_salary - min_avg_salary) * 1000
 print("Average test error: ${0}".format(round(test_error, 2)))
 ```
 
-```
+```python
 Average training error: $3799.53
 Average test error: $9666.36
 ```
@@ -4562,6 +4927,7 @@ Average test error: $9666.36
 招聘中最具挑战性的部分之一是从长长的申请列表中筛选候选人。这非常耗时且繁琐。一名普通的招聘人员大约需要花费15小时才能确定一个合适的候选人[6]。在数字时代，职位搜索的便捷性加剧了这个问题。由于通过快速的网络搜索就能轻松找到成千上万的职位，申请数量持续显著增加。在人力相同的情况下，人力资源人员必须更高效地筛选简历。这就是人工智能可以在招聘过程中大放异彩的地方，因为它可以有助于自动化处理并筛选大量简历，从而提供候选人适用性的排名。此外，通过这种初步筛选过程，可以减少无意识的人为偏见。在这个示例中，我们将开发一个简单的AI算法来演示它如何在招聘流程中被使用[9]。
 
 我们将使用来自此链接[8]提供的数据：
+
 https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data
 
 该数据集包含招聘过程中各种候选人的特征。结果标签位于`Recruitment_Status`列，该列指示候选人最终是否被录用。
@@ -4617,7 +4983,7 @@ df = df.drop('Serial_no', axis=1)
 df.head()
 ```
 
-```
+```python
    Gender  Python_exp  Experience_Years  Education  Internship  Score  \n0     1.0         1.0               0.0          1         0.0   5139   
 1     1.0         0.0               1.0          1         0.0   4583   
 2     1.0         0.0               0.0          1         1.0   3000   
@@ -4638,7 +5004,7 @@ df.head()
 df.isna().sum()
 ```
 
-```
+```python
 Gender                13
 Python_exp             3
 Experience_Years      15
@@ -4653,6 +5019,10 @@ dtype: int64
 ```
 
 我们将把女性设为默认性别，假设空白处表示没有先前的录用通知或实习经历，将工作年限和Python经验设为0，并将薪资空白处设为平均值。
+
+
+
+首先，我们对数据集中的缺失值进行处理。对于数值型特征，使用`0`填充缺失值；对于`Salary * 10E4`列，使用该列的均值进行填充。
 
 ```python
 df['Gender'].fillna(0, inplace=True)
@@ -4669,6 +5039,8 @@ df['Salary * 10E4'].fillna(np.mean(df['Salary * 10E4']), inplace=True)
 
 df.describe()
 ```
+
+处理完成后，我们查看数据的描述性统计信息：
 
 | | Gender | Python_exp | Experience_Years | Education | Internship |
 |---|---|---|---|---|---|
@@ -4764,7 +5136,7 @@ df.columns[8]
 
 'Location'
 
-如您所见，模型对Location（x[7]）和Gender（x[0]）赋予了显著的权重，这可能并不理想。通过简单地将这些特征从模型中排除，可以消除性别偏见；如果公司愿意花更多钱来支持在全球范围内招聘顶尖人才，地理位置可能就不那么重要了。让我们看看移除这些特征后会发生什么。
+如您所见，模型对`Location`（`x[7]`）和`Gender`（`x[0]`）赋予了显著的权重，这可能并不理想。通过简单地将这些特征从模型中排除，可以消除性别偏见；如果公司愿意花更多钱来支持在全球范围内招聘顶尖人才，地理位置可能就不那么重要了。让我们看看移除这些特征后会发生什么。
 
 ```python
 x_train2 = x_train.drop(['Gender', 'Location'], axis=1)
@@ -4827,7 +5199,7 @@ print(most_suitable_candidates, probs[most_suitable_candidates])
 
 如您所见，该模型能够推荐出它认为合适的前几位候选人。这是一个简单的模型，展示了如何利用分类变量和数值变量进行推荐。通过更多数据和更具描述性的特征，可以开发出更复杂的模型。例如，简历中的句子可以通过自然语言处理进行处理，并根据其简历与查询职位描述的匹配程度来评估其适用性，从而进一步提高与每个职位申请的相关性。
 
-### 9.3.3 课程推荐
+## 9.3.3 课程推荐
 
 专业人士需要培训来填补他们的知识缺口，这既是为了满足当前职责的要求，也是为了职业发展。培训和发展在培养员工的工作信心和幸福感方面发挥着重要作用。因此，人力资源部门必须识别员工的技能差距，并为他们开展培训项目。
 
@@ -4836,6 +5208,7 @@ print(most_suitable_candidates, probs[most_suitable_candidates])
 协同过滤是推荐系统中用于用户物品推荐的技术之一。这种方法基于用户共同拥有的物品来识别相似用户。对于每个用户，系统会推荐相似用户喜欢或购买过的物品。许多电子商务网站利用这种方法为访客生成产品推荐。在本练习中，我们将演示如何修改该过程来开发一个课程推荐系统。
 
 我们将使用来自此链接[1]的员工课程评分数据集：
+
 https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai?select=employee_course_ratings.csv
 
 该数据集包含从员工完成的培训项目中收集的评估数据。数据集包括员工ID、完成课程的员工姓名、课程ID、课程名称以及课程结束时提供的相关评分。评分范围在1到5之间，其中5为最高分。
@@ -4921,6 +5294,8 @@ test_dataloader = torch.utils.data.DataLoader(test_dataset, batch_size=64, shuff
 词嵌入是一种常见的语言建模和特征学习技术，常用于深度学习，尤其是在自然语言处理领域。词嵌入将文本转换为数值，并使用向量表示单词之间的联系。在数据集上训练后，它能捕捉到不同单词之间的关系，共现的词语会获得更高的相似度分数。
 
 在这个用例中，我们将使用员工ID和课程ID来构建嵌入，而不是使用单词。每个员工ID和课程ID都将由其自身的嵌入表示。对于每个数据点，我们将在将其输入网络之前，将课程ID嵌入与员工ID嵌入连接起来。
+
+
 
 ```python
 class CourseRecommender(torch.nn.Module):
@@ -5010,32 +5385,59 @@ Epoch: 21, Training Loss: 1.540119693829463, Validation Loss: 2.172857403755188
 ```
 
 轮次：22，训练损失：1.522446687404926，验证损失：2.1322072743469507
+
 轮次：23，训练损失：1.5124563019460356，验证损失：2.1579567193984985
+
 轮次：24，训练损失：1.4868639065669134，验证损失：2.0146883726119995
+
 轮次：25，训练损失：1.4815703722214684，验证损失：1.9257043600082397
+
 轮次：26，训练损失：1.4848324427237878，验证损失：1.9063563346862793
+
 轮次：27，训练损失：1.453480234512916，验证损失：2.0531848073005676
+
 轮次：28，训练损失：1.4430676698684692，验证损失：2.1641669869422913
+
 轮次：29，训练损失：1.4371415835160475，验证损失：2.0135166645005005
+
 轮次：30，训练损失：1.423480189933528，验证损失：1.915759265422821
+
 轮次：31，训练损失：1.4072460578038142，验证损失：2.134285807609558
+
 轮次：32，训练损失：1.3975641268950243，验证损失：2.0174754858016968
+
 轮次：33，训练损失：1.3734032190763032，验证损失：1.9743831157684326
+
 轮次：34，训练损失：1.3530409473639269，验证损失：1.9249634146690369
+
 轮次：35，训练损失：1.3571633192209096，验证损失：1.9951313734054565
+
 轮次：36，训练损失：1.3370022498644316，验证损失：1.6750591397285461
+
 轮次：37，训练损失：1.3319801550645094，验证损失：2.0654801726341248
+
 轮次：38，训练损失：1.2990752091774573，验证损失：1.8388822674751282
+
 轮次：39，训练损失：1.2814254027146559，验证损失：1.896884262561798
+
 轮次：40，训练损失：1.277358889579773，验证损失：1.8458614945411682
+
 轮次：41，训练损失：1.2613131541472216，验证损失：1.7650485634803772
+
 轮次：42，训练损失：1.2367007961363999，验证损失：2.0034565329551697
+
 轮次：43，训练损失：1.2196704332645123，验证损失：1.8137983083724976
+
 轮次：44，训练损失：1.2169052912638738，验证损失：1.90548837184906
+
 轮次：45，训练损失：1.1830403438330965，验证损失：1.9475241303443909
+
 轮次：46，训练损失：1.1710590766026423，验证损失：2.053204596042633
+
 轮次：47，训练损失：1.1692262979654164，验证损失：1.7238733768463135
+
 轮次：48，训练损失：1.1471708921285777，验证损失：1.804313838481903
+
 轮次：49，训练损失：1.1309779653182397，验证损失：2.1029959321022034
 
 现在，让我们在测试集上评估我们的模型。
@@ -5091,28 +5493,40 @@ for idx in (-flat_ratings).argsort()[:5]:
 ```
 
 课程评分：[3.1841657 2.7555847 3.086042  3.3539135 3.1158957 3.5255125 3.583489
+
  3.2019932 3.8597908 3.9257545 3.8376594 2.8970377 2.7350543 2.8152738
+
  3.6061487 3.576098  2.9578328 2.6336784 3.0504766 3.4058409 2.6937842
+
  3.0530422 3.5699735]
 
 | 评分 | 课程ID | 课程名称 |
+
 |--------|----------|------------|
+
 | 3.9    | 11       | 分析推理 |
+
 | 3.9    | 10       | 移动开发 |
+
 | 3.8    | 12       | 人员管理 |
+
 | 3.6    | 16       | 音频制作 |
+
 | 3.6    | 8        | IT架构 |
 
 如您所见，我们的模型为Harriot Laflin推荐了分析推理、移动开发、人员管理、音频制作和IT架构这些课程。
 
 ### 9.3.4 员工流失预测
 
+
+
 由于招聘成本高昂且顶尖人才稀缺，确保已入职的员工尽可能长期留在公司至关重要。人力资源部门负责与管理层合作，为新员工或经验丰富的员工提供培训和发展。鉴于我们社会日益互联的特性，竞争对手现在更容易挖走顶尖员工。为了留住公司的人才，人力资源部门制定了各种计划以鼓励员工忠诚度和留任。留住员工需要付出巨大努力来促进职业发展、提供指导、进行继任规划以及促进部门间调动。通过使用人工智能，我们可以利用从内部调查中收集的数据来预测员工离开组织的可能性。这有助于识别有离职风险的人员，并可以采取预防措施来缓解他们可能面临的问题。
 
 在这个例子中，我们将使用以下链接中的数据集[4]：
-https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
 
-该数据集包含从公司内部不同员工收集的各种调查结果和个人信息。已离职的员工将在“Attrition”列中标记为“Yes”。我们将使用这些历史信息来训练一个模型，以预测特定员工离开公司的可能性。
+`https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset`
+
+该数据集包含从公司内部不同员工收集的各种调查结果和个人信息。已离职的员工将在`Attrition`列中标记为`Yes`。我们将使用这些历史信息来训练一个模型，以预测特定员工离开公司的可能性。
 
 ```python
 import pandas as pd
@@ -5135,11 +5549,17 @@ employee_attrition_data.head()
 ```
 
 | 年龄 | 流失 | 商务旅行 | 日薪 | 部门 | 离家距离 | 教育程度 | 教育领域 | 员工人数 | 员工编号 | ... | 关系满意度 | 标准工时 | 股票期权级别 | 总工作年限 | 去年培训次数 | 工作生活平衡 | 在公司年数 | 在当前岗位年数 | 自上次晋升年数 | 与现任经理共事年数 |
+
 |-----|-----------|----------------|-----------|------------|------------------|-----------|----------------|---------------|----------------|-----|-------------------------|---------------|------------------|-------------------|----------------------|-----------------|----------------|--------------------|------------------------|----------------------|
+
 | 41  | 是       | 偶尔出差  | 1102      | 销售部      | 1                | 2         | 生命科学  | 1             | 1              | ... | 1                       | 80            | 0                | 8                 | 0                    | 1               | 6              | 4                  | 0                      | 5                    |
+
 | 49  | 否        | 经常出差 | 279    | 研发部 | 8 | 1 | 生命科学 | 1 | 2 | ... | 4 | 80 | 1 | 10 | 3 | 3 | 10 | 7 | 1 | 7 |
+
 | 37  | 是       | 偶尔出差  | 1373      | 研发部 | 2 | 2 | 其他 | 1 | 4 | ... | 2 | 80 | 0 | 7 | 3 | 3 | 0 | 0 | 0 | 0 |
+
 | 33  | 否        | 经常出差 | 1392 | 研发部 | 3 | 4 | 生命科学 | 1 | 5 | ... | 3 | 80 | 0 | 8 | 3 | 3 | 8 | 7 | 3 | 0 |
+
 | 27  | 否        | 偶尔出差  | 591       | 研发部 | 2 | 1 | 医学 | 1 | 7 | ... | 4 | 80 | 1 | 6 | 3 | 3 | 2 | 2 | 2 | 2 |
 
 [5行 x 35列]
@@ -5191,16 +5611,24 @@ dtypes: int64(26), object(9)
 memory usage: 402.1+ KB
 ```
 
-我们总共收集了34个特征和1个名为“Attrition”的真实标签列。以下是收集到的分类特征中每个数字所代表含义的解释。
+我们总共收集了34个特征和1个名为`Attrition`的真实标签列。以下是收集到的分类特征中每个数字所代表含义的解释。
 
 | 变量 | 键值 |
+
 | --- | --- |
+
 | 教育程度 | 1 = '大学以下', 2 = '大学', 3 = '学士', 4 = '硕士', 5 = '博士' |
+
 | 环境满意度 | 1 = '低', 2 = '中', 3 = '高', 4 = '非常高' |
+
 | 工作投入度 | 1 = '低', 2 = '中', 3 = '高', 4 = '非常高' |
+
 | 工作满意度 | 1 = '低', 2 = '中', 3 = '高', 4 = '非常高' |
+
 | 绩效评级 | 1 = '低', 2 = '良好', 3 = '优秀', 4 = '卓越' |
+
 | 人际关系满意度 | 1 = '低', 2 = '中', 3 = '高', 4 = '非常高' |
+
 | 工作生活平衡 | 1 = '差', 2 = '好', 3 = '更好', 4 = '最好' |
 
 让我们首先将二元变量映射为数字。
@@ -5220,6 +5648,8 @@ df = employee_attrition_data.drop(["Over18", "OverTime", "Gender", "Attrition"],
 df = pd.get_dummies(df)
 df.head()
 ```
+
+
 
 ```
    Age  DailyRate  DistanceFromHome  Education  EmployeeCount  EmployeeNumber 
@@ -5482,6 +5912,163 @@ balanced_accuracy_score(y_test, model.predict(X_test))
 from imblearn.over_sampling import SMOTE
 ```
 
+
+
+# 第10章 销售中的人工智能
+
+![](img/bceb168784e25043b055828414392650_180_0.png)
+
+**学习成果**
+
+- 理解销售部门的角色和职责。
+- 能够解释销售周期的各个阶段。
+- 识别人工智能可以应用于商业销售的方式。
+- 为潜在客户评分、聊天机器人和产品推荐开发人工智能解决方案。
+
+## 10.1 销售简介
+
+销售是说服潜在客户购买商品和服务的过程。典型的销售流程通常要求销售人员联系符合其目标客户画像的潜在客户。这些潜在客户通常首先由市场部门识别，然后移交给销售团队。销售团队随后会对市场团队产生的潜在客户进行资格筛选。通过筛选的潜在客户被称为销售合格潜在客户，已准备好由销售团队接洽。销售人员随后会通过强调使用该产品可以解决的问题来说服潜在客户进行购买。
+
+这是通过制定和执行销售计划来实现的。销售策略为销售团队提供了明确的指导方针和目标。制定这些策略是为了帮助最大化销售额，并确保销售团队步调一致。寻找潜在客户、筛选潜在客户以及制定有说服力的信息以向潜在买家展示产品价值，都是成功销售策略的重要组成部分。
+
+销售代表通常需要承担以下职责：
+
+1. **转化潜在客户**
+
+   任何公司销售团队的根本目标都是通过创造更多收入来提升公司利润。一个成功的销售团队将能够实现高转化率，从而提升公司利润。
+
+2. **通过建立关系拓展业务**
+
+   当绝大多数客户对他们所接受的服务感到满意时，关于你公司的消息就会迅速传播开来。如果新客户能轻易从你现有的客户那里获得高度推荐，那么他们就更容易转化为付费客户。一个高效的销售团队通过与客户建立积极、持久的关系，为未来的扩张奠定基础。
+
+3. **维系现有客户**
+
+   获取新客户的成本远远高于维系老客户的成本。这就是为什么销售和客户团队在交易完成后跟进客户、确保他们满意如此重要。
+
+### 10.1.1 销售周期
+
+图10.1所示的销售周期代表了销售人员为了将客户从潜在客户转化为实际客户所需完成的各个阶段。良好的销售最终会带来更积极的口碑宣传和重复购买，从而再次启动销售周期。
+
+1. **寻找潜在客户**
+
+   销售周期的第一阶段始于寻找潜在客户线索。在这个阶段，你将识别理想的客户，并制定策略来最好地向他们定位你的产品或服务。你还需要识别并编制一份潜在客户名单，以便在活动开始后联系。
+
+   你可能希望在名单中包含潜在客户的公司、职位和其他信息，并按行业或其他因素对他们进行分类。
+
+2. **建立联系**
+
+   下一步是与潜在客户取得联系。有很多方法可以做到这一点——通过电子邮件、电话、面对面会议等。这些方法很有用，但前提是潜在客户在联系后能立即看到你产品的价值。首先建立联系，说服他们相信你能够提供的价值，并安排一次正式会议。
+
+3. **筛选潜在客户**
+
+   这个阶段发生在与潜在客户初次会面之后。并非所有你添加到潜在客户名单中的人都适合，合适的潜在客户通常被称为合格潜在客户。这就是为什么你需要一个强有力的计划来筛选你的潜在客户。
+
+   只联系那些对购买你的产品或服务表现出兴趣的销售合格潜在客户，可以节省大量的时间和精力。
+
+   ![](img/bceb168784e25043b055828414392650_182_0.png)
+
+   **图 10.1** 销售周期
+
+   在初次会面中，通过提问来更好地了解潜在客户的需求，并确定你可能能够提供帮助的领域。他们的预期时间表和预算是需要考虑的两个重要信息。这将有助于你评估与他们合作是否有益。
+
+4. **培育潜在客户**
+
+   一旦潜在客户成功通过筛选，下一步就是开始培育他们。首先确定哪些潜在客户最有可能转化，并开始向他们提供有关你产品的针对性信息。这可以通过电子邮件或社交媒体渠道轻松完成。
+
+   然而，培育潜在客户不仅仅是向潜在客户提供与品牌相关的信息。这个过程需要让潜在客户相信他们需要类似你公司提供的产品或服务。
+
+5. **提出报价**
+
+   向潜在客户提出报价是销售周期中关键的下一步。这意味着销售人员需要说服客户相信你的产品或服务是他们最佳的选择。这个阶段不仅需要付出最多的努力，而且如果执行得当，还提供了转化的可能性。
+
+6. **处理异议**
+
+   当收到报价时，绝大多数潜在客户要么会直接拒绝，要么会向销售人员提出大量问题。因此，销售团队必须快速有效地回应，以解决他们的问题和疑虑。
+
+   可能出现的一些常见问题包括“为什么价格这么高？”或“你们与竞争对手有何不同/你们的独特销售主张（USP）是什么？”。你必须准备好自信而冷静地回答他们的问题。
+
+7. **完成销售**
+
+   如果之前的所有步骤都执行得当，销售团队在这一步会更容易。这个阶段的结果取决于之前阶段的执行情况。
+
+   你在这一阶段应采取的策略取决于你的客户在之前阶段如何与你的品牌建立联系。如果你确信已经解决了他们所有的问题，并且他们积极倾听你要说的话，那么直接的方法是合适的。否则，如果你认为他们没有得到充分的培育，那么采用更温和的方法会更合适。
+
+8. **交付**
+
+   完成销售后，过程并未结束。你仍然需要持续努力来赢得客户。良好的产品或服务交付可以带来口碑宣传和满意客户的更多购买。这是你给他们留下深刻印象并兑现早期承诺的机会。
+
+## 10.2 人工智能在销售中的应用
+
+由人工智能和机器学习驱动的高度精简的销售流程概念不仅仅是一个幻想；它已经成为现实[3]。
+
+通过利用强大的算法和深入的数据，智能的、集成的AI赋能销售解决方案有潜力增强决策能力、提高销售代表的生产力，并提升销售流程的效率，从而提供卓越的客户体验。
+
+将人工智能赋能的工具纳入你的销售流程，为你提供了一个与竞争对手区分开来的新机会。目前，公司正试图将其销售流程与客户感到舒适的方式对齐。
+
+那些能够识别、传播和使用最佳销售技巧的企业可以获得可持续的竞争优势。这意味着供应商的表现现在是决定成功率的最重要因素。
+
+在某种程度上，人工智能本身可能给销售团队带来问题。然而，当与深思熟虑的策略相结合时，人工智能在提高生产力、效率和销售成功率方面具有巨大潜力。
+
+人工智能改变销售的方式：
+
+- 潜在客户评分
+- 价格优化
+- 绩效管理
+- 追加销售和交叉销售
+- 预测
+- 客户改进
+- 实践改进
+- 更轻松的优先级排序
+- 销售额增长
+- 成本和时间降低
+- 人际互动增加
+
+## 10.3 人工智能在销售中的应用
+
+### 10.3.1 潜在客户评分
+
+潜在客户评分是为每个生成的潜在客户分配分数的过程[6]。大多数企业使用积分制：潜在客户的匹配度和兴趣越高，其分数就越高。潜在客户评分帮助市场营销和销售团队集中精力，使他们始终专注于最有希望转化的潜在客户。
+
+集客营销很棒，因为它能带来潜在客户。当你的集客营销方法全面展开时，你会注意到合格的潜在客户源源不断地进入你的网站和收件箱。
+
+然而，并非所有潜在客户都是平等的，你的销售团队每天只有有限的时间来完成交易。潜在客户评分为你市场营销和销售团队提供了一个标准化的评分框架，以确定哪些潜在客户需要优先处理。
+
+因此，潜在客户评分对于帮助销售团队避免倦怠并专注于完成更多相关潜在客户的交易是必要的。
+
+大多数潜在客户评分模型使用积分制，根据潜在客户具有的属性或特质分配积分。积分可以是正分或负分。随着每个潜在客户积分的累计，得分最高的将是最合格的。
+
+潜在客户的匹配度指的是他们与你的产品或服务的契合程度。如果他们位于你的服务区域，从事相关行业，并且在其组织中拥有合适的职位或角色，那么他们很可能符合你的买家画像。他们可能是你产品或服务的绝佳匹配。
+
+然而，即使一个潜在客户是完美匹配，如果他们对你的组织、产品或服务缺乏兴趣，他们也不是高质量的潜在客户。在评估潜在客户时，必须同时考虑其**适配度**和**兴趣度**。网页访问、与优惠活动的互动以及查看定价页面等行为，是量化买家对产品或服务兴趣的一些方式。
+
+潜在客户评分使得确定哪些新进线索最有可能转化变得简单。因此，您的销售团队将花费更少的时间培育线索，而将更多时间用于促成交易。
+
+当他们能够一目了然地看到最优质的线索时，就可以将时间投入到能为您的**最终利润**带来最大影响的地方。这可以通过首先接触并与这些线索互动来实现。
+
+潜在客户评分对于那些希望将精力集中在能带来最大回报的潜在客户身上的企业非常有用。
+
+制定一个适合您公司的潜在客户评分策略需要前期的一些努力，但结果是您的营销和销售团队能够：
+
+- 1. 就哪些线索最有价值达成一致。
+- 2. 集中精力于最有可能产生利润的线索。
+
+在此数据集中，一家教育公司 XEducation 销售在线课程。在这个例子中，我们将创建一个潜在客户评分系统，以帮助识别和选择最有可能转化为付费客户的优质线索。这将通过为每个潜在客户分配评分来实现，使得拥有高评分的客户有更高的转化机会。
+
+数据集可以从 [2] 获取：
+
+https://www.kaggle.com/datasets/ashydv/leads-dataset
+
+```python
+# https://www.kaggle.com/code/adityamishra0708/lead-scoring/notebook
+import pandas as pd
+import numpy as np
+
+leads = pd.read_csv('Sales_Marketing/Leads.csv')
+leads.head()
+```
+
+---
+
 ```python
 oversample = SMOTE(random_state=42)
 X_train, y_train = oversample.fit_resample(X_train, y_train)
@@ -5551,176 +6138,61 @@ print(balanced_accuracy_score(y_test, selected_model.predict(X_test)))
 
 ## 练习
 
-1.  列出人力资源部门至少三个不同的角色和职责。
-2.  列出人力资源部门面临的三个不同挑战。
-3.  针对第2点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
-4.  预测医疗保健工作者的员工流失情况。
-    我们将使用此数据集[7]：
-    https://www.kaggle.com/datasets/jpmiller/employee-attrition-for-healthcare
-    该数据集包含关于医疗保健行业各种员工的信息，以及一个标签，指示是否存在人员流失。
+1. 列出人力资源部门至少三个不同的角色和职责。
+
+2. 列出人力资源部门面临的三个不同挑战。
+
+3. 针对第2点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
+
+4. 预测医疗保健工作者的员工流失情况。
+
+   我们将使用此数据集[7]：
+
+   https://www.kaggle.com/datasets/jpmiller/employee-attrition-for-healthcare
+
+   该数据集包含关于医疗保健行业各种员工的信息，以及一个标签，指示是否存在人员流失。
 
 在本练习中，尝试运用你目前所学的知识，开发一个模型来预测员工是否可能离开公司。
 
 ## 参考文献
 
-1.  Aryashah2k (2022) Hr analytics. In: Kaggle. https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai. Accessed 27 Apr 2023
-2.  Aryashah2k (2022) Recommending employee training courses. https://www.kaggle.com/code/aryashah2k/recommending-employee-training-courses. Accessed 27 Apr 2023
-3.  Christina P (2022) Ai in HR: benefits, limitations, and challenges of artificial intelligence in the workplace. https://www.efrontlearning.com/blog/2022/05/ai-in-hr.html. Accessed 27 Apr 2023
-4.  IBM (2017) Ibm hr analytics employee attrition & performance. In: Kaggle. https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset. Accessed 27 Apr 2023
-5.  Lokkagle (2020) Glassdoor data scientist salary prediction. https://www.kaggle.com/code/lokkagle/glassdoor-data-scientist-salary-prediction/notebook. Accessed 27 Apr 2023
-6.  Melanie J (2022) 7 effective uses of AI in recruitment. https://www.unleash.ai/artificial-intelligence/7-effective-uses-of-ai-in-recruitment/. Accessed 27 Apr 2023
-7.  Miller J (2022) Employee attrition for healthcare. https://www.kaggle.com/datasets/jpmiller/employee-attrition-for-healthcare
-8.  Rafunlearnhub (2021) Recruitment data. In: Kaggle. https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data. Accessed 27 Apr 2023
-9.  Rafunlearnhub (2021) should recruit or not. https://www.kaggle.com/code/rafunlearnhub/should-recruit-or-not. Accessed 27 Apr 2023
+1. Aryashah2k (2022) Hr analytics. In: Kaggle. https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai. Accessed 27 Apr 2023
+
+2. Aryashah2k (2022) Recommending employee training courses. https://www.kaggle.com/code/aryashah2k/recommending-employee-training-courses. Accessed 27 Apr 2023
+
+3. Christina P (2022) Ai in HR: benefits, limitations, and challenges of artificial intelligence in the workplace. https://www.efrontlearning.com/blog/2022/05/ai-in-hr.html. Accessed 27 Apr 2023
+
+4. IBM (2017) Ibm hr analytics employee attrition & performance. In: Kaggle. https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset. Accessed 27 Apr 2023
+
+5. Lokkagle (2020) Glassdoor data scientist salary prediction. https://www.kaggle.com/code/lokkagle/glassdoor-data-scientist-salary-prediction/notebook. Accessed 27 Apr 2023
+
+6. Melanie J (2022) 7 effective uses of AI in recruitment. https://www.unleash.ai/artificial-intelligence/7-effective-uses-of-ai-in-recruitment/. Accessed 27 Apr 2023
+
+7. Miller J (2022) Employee attrition for healthcare. https://www.kaggle.com/datasets/jpmiller/employee-attrition-for-healthcare
+
+8. Rafunlearnhub (2021) Recruitment data. In: Kaggle. https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data. Accessed 27 Apr 2023
+
+9. Rafunlearnhub (2021) should recruit or not. https://www.kaggle.com/code/rafunlearnhub/should-recruit-or-not. Accessed 27 Apr 2023
+
 10. Shweta (2022) What is human resources? The ultimate guide. https://www.forbes.com/advisor/business/what-is-human-resources/. Accessed 27 Apr 2023
+
 11. VectorMine (2023) Human resource management employee job Research stock vector (royalty free) 2010439232 | Shutterstock. https://www.shutterstock.com/image-vector/human-resource-management-employee-job-research-2010439232. Accessed 13 May 2023
 
-# 第10章
-销售中的人工智能
 
-![](img/bceb168784e25043b055828414392650_180_0.png)
-
-**学习成果**
-
--   理解销售部门的角色和职责。
--   能够解释销售周期的各个阶段。
--   识别人工智能可以应用于商业销售的方式。
--   为潜在客户评分、聊天机器人和产品推荐开发人工智能解决方案。
-
-## 10.1 销售简介
-
-销售是说服潜在客户购买商品和服务的过程。典型的销售流程通常要求销售人员联系符合其目标客户画像的潜在客户。这些潜在客户通常首先由市场部门识别，然后移交给销售团队。销售团队随后会对市场团队产生的潜在客户进行资格筛选。通过筛选的潜在客户被称为销售合格潜在客户，已准备好由销售团队接洽。销售人员随后会通过强调使用该产品可以解决的问题来说服潜在客户进行购买。
-
-这是通过制定和执行销售计划来实现的。销售策略为销售团队提供了明确的指导方针和目标。制定这些策略是为了帮助最大化销售额，并确保销售团队步调一致。寻找潜在客户、筛选潜在客户以及制定有说服力的信息以向潜在买家展示产品价值，都是成功销售策略的重要组成部分。
-
-销售代表通常需要承担以下职责：
-
-1.  **转化潜在客户**
-    任何公司销售团队的根本目标都是通过创造更多收入来提升公司利润。一个成功的销售团队将能够实现高转化率，从而提升公司利润。
-
-2.  **通过建立关系拓展业务**
-    当绝大多数客户对他们所接受的服务感到满意时，关于你公司的消息就会迅速传播开来。如果新客户能轻易从你现有的客户那里获得高度推荐，那么他们就更容易转化为付费客户。一个高效的销售团队通过与客户建立积极、持久的关系，为未来的扩张奠定基础。
-
-3.  **维系现有客户**
-    获取新客户的成本远远高于维系老客户的成本。这就是为什么销售和客户团队在交易完成后跟进客户、确保他们满意如此重要。
-
-### 10.1.1 销售周期
-
-图10.1所示的销售周期代表了销售人员为了将客户从潜在客户转化为实际客户所需完成的各个阶段。良好的销售最终会带来更积极的口碑宣传和重复购买，从而再次启动销售周期。
-
-1.  **寻找潜在客户**
-    销售周期的第一阶段始于寻找潜在客户线索。在这个阶段，你将识别理想的客户，并制定策略来最好地向他们定位你的产品或服务。你还需要识别并编制一份潜在客户名单，以便在活动开始后联系。
-    你可能希望在名单中包含潜在客户的公司、职位和其他信息，并按行业或其他因素对他们进行分类。
-
-2.  **建立联系**
-    下一步是与潜在客户取得联系。有很多方法可以做到这一点——通过电子邮件、电话、面对面会议等。这些方法很有用，但前提是潜在客户在联系后能立即看到你产品的价值。首先建立联系，说服他们相信你能够提供的价值，并安排一次正式会议。
-
-3.  **筛选潜在客户**
-    这个阶段发生在与潜在客户初次会面之后。并非所有你添加到潜在客户名单中的人都适合，合适的潜在客户通常被称为合格潜在客户。这就是为什么你需要一个强有力的计划来筛选你的潜在客户。
-    只联系那些对购买你的产品或服务表现出兴趣的销售合格潜在客户，可以节省大量的时间和精力。
-
-    ![](img/bceb168784e25043b055828414392650_182_0.png)
-
-    **图 10.1** 销售周期
-
-    在初次会面中，通过提问来更好地了解潜在客户的需求，并确定你可能能够提供帮助的领域。他们的预期时间表和预算是需要考虑的两个重要信息。这将有助于你评估与他们合作是否有益。
-
-4.  **培育潜在客户**
-    一旦潜在客户成功通过筛选，下一步就是开始培育他们。首先确定哪些潜在客户最有可能转化，并开始向他们提供有关你产品的针对性信息。这可以通过电子邮件或社交媒体渠道轻松完成。
-    然而，培育潜在客户不仅仅是向潜在客户提供与品牌相关的信息。这个过程需要让潜在客户相信他们需要类似你公司提供的产品或服务。
-
-5.  **提出报价**
-    向潜在客户提出报价是销售周期中关键的下一步。这意味着销售人员需要说服客户相信你的产品或服务是他们最佳的选择。这个阶段不仅需要付出最多的努力，而且如果执行得当，还提供了转化的可能性。
-
-6.  **处理异议**
-    当收到报价时，绝大多数潜在客户要么会直接拒绝，要么会向销售人员提出大量问题。因此，销售团队必须快速有效地回应，以解决他们的问题和疑虑。
-    可能出现的一些常见问题包括“为什么价格这么高？”或“你们与竞争对手有何不同/你们的独特销售主张（USP）是什么？”。你必须准备好自信而冷静地回答他们的问题。
-
-7.  **完成销售**
-    如果之前的所有步骤都执行得当，销售团队在这一步会更容易。这个阶段的结果取决于之前阶段的执行情况。
-    你在这一阶段应采取的策略取决于你的客户在之前阶段如何与你的品牌建立联系。如果你确信已经解决了他们所有的问题，并且他们积极倾听你要说的话，那么直接的方法是合适的。否则，如果你认为他们没有得到充分的培育，那么采用更温和的方法会更合适。
-
-8.  **交付**
-    完成销售后，过程并未结束。你仍然需要持续努力来赢得客户。良好的产品或服务交付可以带来口碑宣传和满意客户的更多购买。这是你给他们留下深刻印象并兑现早期承诺的机会。
-
-## 10.2 人工智能在销售中的应用
-
-由人工智能和机器学习驱动的高度精简的销售流程概念不仅仅是一个幻想；它已经成为现实[3]。
-
-通过利用强大的算法和深入的数据，智能的、集成的AI赋能销售解决方案有潜力增强决策能力、提高销售代表的生产力，并提升销售流程的效率，从而提供卓越的客户体验。
-
-将人工智能赋能的工具纳入你的销售流程，为你提供了一个与竞争对手区分开来的新机会。目前，公司正试图将其销售流程与客户感到舒适的方式对齐。
-
-那些能够识别、传播和使用最佳销售技巧的企业可以获得可持续的竞争优势。这意味着供应商的表现现在是决定成功率的最重要因素。
-
-在某种程度上，人工智能本身可能给销售团队带来问题。然而，当与深思熟虑的策略相结合时，人工智能在提高生产力、效率和销售成功率方面具有巨大潜力。
-
-人工智能改变销售的方式：
-
--   潜在客户评分
--   价格优化
--   绩效管理
--   追加销售和交叉销售
--   预测
--   客户改进
--   实践改进
--   更轻松的优先级排序
--   销售额增长
--   成本和时间降低
--   人际互动增加
 
 ## 10.3 人工智能在销售中的应用
 
-### 10.3.1 潜在客户评分
-
-潜在客户评分是为每个生成的潜在客户分配分数的过程[6]。大多数企业使用积分制：潜在客户的匹配度和兴趣越高，其分数就越高。潜在客户评分帮助市场营销和销售团队集中精力，使他们始终专注于最有希望转化的潜在客户。
-
-集客营销很棒，因为它能带来潜在客户。当你的集客营销方法全面展开时，你会注意到合格的潜在客户源源不断地进入你的网站和收件箱。
-
-然而，并非所有潜在客户都是平等的，你的销售团队每天只有有限的时间来完成交易。潜在客户评分为你市场营销和销售团队提供了一个标准化的评分框架，以确定哪些潜在客户需要优先处理。
-
-因此，潜在客户评分对于帮助销售团队避免倦怠并专注于完成更多相关潜在客户的交易是必要的。
-
-大多数潜在客户评分模型使用积分制，根据潜在客户具有的属性或特质分配积分。积分可以是正分或负分。随着每个潜在客户积分的累计，得分最高的将是最合格的。
-
-潜在客户的匹配度指的是他们与你的产品或服务的契合程度。如果他们位于你的服务区域，从事相关行业，并且在其组织中拥有合适的职位或角色，那么他们很可能符合你的买家画像。他们可能是你产品或服务的绝佳匹配。
-
-然而，即使一个潜在客户是完美匹配，如果他们对你的组织、产品或服务缺乏兴趣，他们也不是高质量的潜在客户。在评估潜在客户时，在评估潜在客户时，必须同时考虑其**适配度**和**兴趣度**。网页访问、与优惠活动的互动以及查看定价页面等行为，是量化买家对产品或服务兴趣的一些方式。
-
-潜在客户评分使得确定哪些新进线索最有可能转化变得简单。因此，您的销售团队将花费更少的时间培育线索，而将更多时间用于促成交易。
-
-当他们能够一目了然地看到最优质的线索时，就可以将时间投入到能为您的**最终利润**带来最大影响的地方。这可以通过首先接触并与这些线索互动来实现。
-
-潜在客户评分对于那些希望将精力集中在能带来最大回报的潜在客户身上的企业非常有用。
-
-制定一个适合您公司的潜在客户评分策略需要前期的一些努力，但结果是您的营销和销售团队能够：
-
-- 1. 就哪些线索最有价值达成一致。
-- 2. 集中精力于最有可能产生利润的线索。
-
-在此数据集中，一家教育公司 XEducation 销售在线课程。在这个例子中，我们将创建一个潜在客户评分系统，以帮助识别和选择最有可能转化为付费客户的优质线索。这将通过为每个潜在客户分配评分来实现，使得拥有高评分的客户有更高的转化机会。
-
-数据集可以从 [2] 获取：
-https://www.kaggle.com/datasets/ashydv/leads-dataset
-
-```python
-# https://www.kaggle.com/code/adityamishra0708/lead-scoring/notebook
-import pandas as pd
-import numpy as np
-
-leads = pd.read_csv('Sales_Marketing/Leads.csv')
-leads.head()
-```
+首先，我们查看数据集的前几行，了解数据结构：
 
 | | Prospect ID | Lead Number | Lead Origin | Lead Source | Do Not Email | Do Not Call | Converted | TotalVisits | Total Time Spent on Website | Page Views Per Visit | ... |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 7927b2df-8bba-4d29-b9a2-b6e0beafe620 | 660737 | API | Olark Chat | No | No | 0 | 0.0 | 0 | 0.0 | ... |
-| 1 | 2a272436-5132-4136-86fa-dcc88c88f482 | 660728 | API | Organic Search | No | No | 0 | 5.0 | 674 | 2.5 | ... |
-| 2 | 8cc8c611-a219-4f35-ad23-fdfd2656bd8a | 660727 | Landing Page Submission | Direct Traffic | No | No | 1 | 2.0 | | | ... |
-| 3 | 0cc2df48-7cf4-4e39-9de9-1979f9b38cc | 660719 | Landing Page Submission | Direct Traffic | No | No | 0 | 1.0 | | | ... |
-| 4 | 3256f628-e534-4826-9d63-4a8b88782852 | 660681 | Landing Page Submission | Google | No | No | 1 | 2.0 | | | ... |
+| 0 | `7927b2df-8bba-4d29-b9a2-b6e0beafe620` | `660737` | API | Olark Chat | No | No | 0 | 0.0 | 0 | 0.0 | ... |
+| 1 | `2a272436-5132-4136-86fa-dcc88c88f482` | `660728` | API | Organic Search | No | No | 0 | 5.0 | 674 | 2.5 | ... |
+| 2 | `8cc8c611-a219-4f35-ad23-fdfd2656bd8a` | `660727` | Landing Page Submission | Direct Traffic | No | No | 1 | 2.0 | | | ... |
+| 3 | `0cc2df48-7cf4-4e39-9de9-1979f9b38cc` | `660719` | Landing Page Submission | Direct Traffic | No | No | 0 | 1.0 | | | ... |
+| 4 | `3256f628-e534-4826-9d63-4a8b88782852` | `660681` | Landing Page Submission | Google | No | No | 1 | 2.0 | | | ... |
 
-## 10.3 人工智能在销售中的应用
+继续查看其他列的数据分布：
 
 ```python
 2                   1532         2.0 ...
@@ -5761,11 +6233,13 @@ A free copy of Mastering The Interview Last Notable Activity
 [5 rows x 37 columns]
 ```
 
-让我们查看数据集中的列
+让我们查看数据集中的列：
 
 ```python
 leads.info()
 ```
+
+输出结果如下：
 
 ```
 <class 'pandas.core.frame.DataFrame'>
@@ -5815,22 +6289,23 @@ Data columns (total 37 columns):
 | 35 | A free copy of Mastering The Interview | 9240 non-null | object |
 | 36 | Last Notable Activity | 9240 non-null | object |
 
-dtypes: float64(4), int64(3), object(30)
-memory usage: 2.6+ MB
+`dtypes: float64(4), int64(3), object(30)`
+
+`memory usage: 2.6+ MB`
 
 现在我们需要删除：
 
-- 1. 不相关的列，因为它们不提供有用信息。
-- 2. 包含过多不完整信息的列，为了简化，我们选择删除它们，而不是研究如何填充缺失值。
-- 3. 删除那些99%的答案都是同一个选项的列，因为这对区分潜在客户没有帮助。
+1. 不相关的列，因为它们不提供有用信息。
+2. 包含过多不完整信息的列，为了简化，我们选择删除它们，而不是研究如何填充缺失值。
+3. 删除那些99%的答案都是同一个选项的列，因为这对区分潜在客户没有帮助。
 
 ```python
-#删除 prospect id, lead number, country 和 city，因为
-#它们对潜在客户评分没有帮助
+# 删除 prospect id, lead number, country 和 city，因为
+# 它们对潜在客户评分没有帮助
 leads.drop(['Prospect ID', 'Lead Number', 'Country',
 'City'], axis = 1, inplace = True)
 
-#删除列
+# 删除列
 cols = leads.columns
 
 for i in cols:
@@ -5851,6 +6326,8 @@ for i in cols:
 ```python
 leads.info()
 ```
+
+输出结果如下：
 
 ```
 <class 'pandas.core.frame.DataFrame'>
@@ -5878,7 +6355,7 @@ memory usage: 1010.8+ KB
 
 对于剩余的每一列，我们删除空值行。
 
-```
+```python
 cols = leads.columns
 
 for i in cols:
@@ -5887,19 +6364,21 @@ for i in cols:
 print(len(leads))
 ```
 
+输出结果：
+
 ```
 6372
 ```
 
 我们现在仍有6000多行数据可供处理。让我们将所有包含“Select”的值替换为“Others”。
 
-```
+```python
 leads = leads.replace('Select', 'Others')
 ```
 
 我们需要为非数值型列创建独热编码分类变量。
 
-```
+```python
 dummy_cols= leads.loc[:, leads.dtypes == 'object']
 
 print(dummy_cols.columns)
@@ -5911,6 +6390,8 @@ leads = pd.concat([leads, dummy], axis=1)
 
 leads = leads.drop(dummy_cols.columns, 1)
 ```
+
+输出结果：
 
 ```
 Index(['Lead Origin', 'Lead Source', 'Do Not Email',
@@ -5924,6 +6405,12 @@ Index(['Lead Origin', 'Lead Source', 'Do Not Email',
 
 现在，我们将数值特征缩放到0到1之间。
 
+
+
+### 10.3.1 潜在客户评分
+
+首先，我们使用`MinMaxScaler`对数值特征进行归一化处理：
+
 ```
 from sklearn.preprocessing import MinMaxScaler
 
@@ -5931,6 +6418,8 @@ scaler = MinMaxScaler()
 leads[['TotalVisits', 'Page Views Per Visit', 'Total Time Spent on Website']] = scaler.fit_transform(leads[['TotalVisits', 'Page Views Per Visit', 'Total Time Spent on Website']])
 leads.head()
 ```
+
+归一化后的数据如下：
 
 | Converted | TotalVisits | Total Time Spent on Website | Page Views Per Visit |
 |---|---|---|---|
@@ -6022,7 +6511,7 @@ leads.head()
 
 [5 rows x 89 columns]
 
-现在数据已全部清理完毕，我们可以将数据集拆分为训练集和测试集。我们将从特征中删除目标变量“Converted”，它代表成功转化的潜在客户。我们将用它作为标签。
+现在数据已全部清理完毕，我们可以将数据集拆分为训练集和测试集。我们将从特征中删除目标变量`Converted`，它代表成功转化的潜在客户。我们将用它作为标签。
 
 ```
 from sklearn.model_selection import train_test_split
@@ -6051,6 +6540,8 @@ predicted = logreg.predict(X_test)
 print(confusion_matrix(y_test,predicted))
 print(classification_report(y_test,predicted))
 ```
+
+输出结果如下：
 
 ```
 Training Accuracy
@@ -6081,6 +6572,8 @@ print(sorted_leads[0:10])
 print(lead_score[sorted_leads][0:10])
 ```
 
+输出结果如下：
+
 ```
 [ 399  430 1323  905 1546  160   79   91  131 1744]
 [0.99916925 0.99838004 0.99774375 0.99766929 0.99766929 0.99763192
@@ -6103,29 +6596,40 @@ print(lead_score[sorted_leads][0:10])
 
 好处包括：
 
--   **1. 更好的客户参与度和通过即时响应减少客户流失**
-    研究表明，如果你在最初的五分钟内快速响应，潜在客户更有可能转化为客户[5]。聊天机器人支持全天候即时对话，因此允许人们随时随地与企业互动。这使企业能够与潜在客户互动，并增加将他们转化为付费客户的机会。
-    对话式商务也通过即时通讯应用兴起，聊天机器人可以通过WhatsApp、Telegram和Facebook Messenger等平台帮助企业推动业务和销售。
+- **1. 更好的客户参与度和通过即时响应减少客户流失**
 
--   **2. 以客户为中心的对话**
-    个性化是聊天机器人的一个关键特性，因为它们可以分析客户数据、对话和行为，以有效地响应、推荐或引导他们进行购买。这有助于提高客户满意度并提高销售效率。
+  研究表明，如果你在最初的五分钟内快速响应，潜在客户更有可能转化为客户[5]。聊天机器人支持全天候即时对话，因此允许人们随时随地与企业互动。这使企业能够与潜在客户互动，并增加将他们转化为付费客户的机会。
 
-    例如，聊天机器人能够重新定位那些在购买过程中途放弃的潜在客户，从而在没有人工干预的情况下创造新的机会[1]。机器人会重新与这些客户互动，回答他们的问题，并通过提供独家优惠来说服他们完成购买。以及限时折扣。这有潜力将客户参与度提高15%，并将销售速度加快15-20%。
+  对话式商务也通过即时通讯应用兴起，聊天机器人可以通过WhatsApp、Telegram和Facebook Messenger等平台帮助企业推动业务和销售。
 
-## 3. 让销售团队更好地专注于销售
+- **2. 以客户为中心的对话**
 
-销售团队能够更好地专注于销售任务，而非可以由聊天机器人处理的行政职责。这有助于提高业务转化率，因为销售团队能够与潜在客户进行更高质量的互动，并接触更多潜在客户。此外，对话引导可以帮助向销售代表推荐想法和信息，以帮助他们根据客户情况量身定制，并改进他们的销售话术。
+  个性化是聊天机器人的一个关键特性，因为它们可以分析客户数据、对话和行为，以有效地响应、推荐或引导他们进行购买。这有助于提高客户满意度并提高销售效率。
 
-售后，客户服务也可以通过聊天机器人发送跟进消息和收集反馈来提供协助。这将帮助销售团队提高客户满意度。
+  例如，聊天机器人能够重新定位那些在购买过程中途放弃的潜在客户，从而在没有人工干预的情况下创造新的机会[1]。机器人会重新与这些客户互动，回答他们的问题，并通过提供独家优惠来说服他们完成购买。以及限时折扣。这有潜力将客户参与度提高15%，并将销售速度加快15-20%。
+
+- **3. 让销售团队更好地专注于销售**
+
+  销售团队能够更好地专注于销售任务，而非可以由聊天机器人处理的行政职责。这有助于提高业务转化率，因为销售团队能够与潜在客户进行更高质量的互动，并接触更多潜在客户。此外，对话引导可以帮助向销售代表推荐想法和信息，以帮助他们根据客户情况量身定制，并改进他们的销售话术。
+
+  售后，客户服务也可以通过聊天机器人发送跟进消息和收集反馈来提供协助。这将帮助销售团队提高客户满意度。
 
 在这里，我们将演示如何使用SnatchBot平台开发一个简单的Telegram聊天机器人。
+
 首先，请访问 https://snatchbot.me/ 并注册一个免费账户。
+
 完成后，登录您的账户，您应该会被引导至您的仪表板，左侧有一个导航侧边栏。如图10.2所示，点击侧边栏上的“My Bots”来管理您的聊天机器人。
+
 此页面将允许您查看所有机器人。
+
 如图10.3所示，点击“Create Bot”来创建您的第一个机器人。
+
 现在，如图10.4所示，点击“Blank Bot”。
+
 为您的机器人确定一个名称，撰写描述，选择您选择的语言，并为您的机器人上传一张个人资料照片，如图10.5所示。
+
 机器人创建后，我们需要开发聊天界面。
+
 如图10.6所示，点击“Add new interaction/Plugin”来创建开场消息。
 
 ![](img/bceb168784e25043b055828414392650_194_0.png)
@@ -6159,18 +6663,24 @@ print(lead_score[sorted_leads][0:10])
 图 10.6 添加交互
 
 让我们通过再次点击“Add new interaction / plugin”来创建一个新的回复，就像创建欢迎语一样。
+
 再次选择“Bot Statement”选项，将交互命名为“Response”，然后点击“Add。”
+
 编写一个回复，例如“我们三月份新增的最新运动鞋是阿迪达斯NMD 360和耐克Air Max 270。”
+
 现在您已经编写了回复，您需要设置一个连接。
+
 返回“Welcome”（图10.9）。
+
 在图10.10所示的选项卡中，选择“Connections。”
+
 输入一个快速回复选项，例如“查看新品”，然后点击“+”按钮添加快速回复。系统会提示您是否要为快速回复添加新连接。点击“Yes”继续。您将看到图10.11中的对话框。
 
 ![](img/bceb168784e25043b055828414392650_197_0.png)
 
 图 10.7 添加机器人语句
 
-在Item下，选择“Response to this interaction。”在condition下，选择“contains (any part)。”在interaction下，选择“Response。”如图10.11所示，点击“Add Quick Reply”。
+在`Item`下，选择“Response to this interaction。”在`condition`下，选择“contains (any part)。”在`interaction`下，选择“Response。”如图10.11所示，点击“Add Quick Reply”。
 
 - 恭喜！您已经创建了您的第一个聊天机器人！
 - 现在让我们将其部署到Telegram上。
@@ -6179,7 +6689,7 @@ print(lead_score[sorted_leads][0:10])
 - 访问Telegram网页版 https://web.telegram.org/
 - 在图10.12所示的搜索栏中输入BotFather。
 - 点击开始按钮，现在您将看到图10.13中的提示。
-- 输入 /new bot。
+- 输入 `/new bot`。
 - 输入您的Telegram机器人的名称，例如“XYZ store。”
 
 10.3 人工智能在销售中的应用
@@ -6198,8 +6708,8 @@ print(lead_score[sorted_leads][0:10])
 
 - 复制图10.14中显示的令牌。
 - 返回SnatchBot网页。
-- 点击channels。
-- 如图10.15所示，点击telegram。
+- 点击`channels`。
+- 如图10.15所示，点击`telegram`。
 - 向下滚动，点击步骤3。
 
 ![](img/bceb168784e25043b055828414392650_199_0.png)
@@ -6210,14 +6720,14 @@ print(lead_score[sorted_leads][0:10])
 
 在此示例中，我们展示了如何通过SnatchBot平台创建一个简单的聊天机器人。聊天机器人还可以做更多事情。
 
-1.  使用自然语言处理技术可以实现更复杂的对话和更好的洞察。
-2.  当需要更多帮助时，可以将人工客服引导至聊天机器人。
-3.  收集和验证个人详细信息，如电子邮件、电话号码、地址和身份证号码。
-4.  安排和安排交货日期、会议和其他预约。
-5.  将用户重定向到适当的网站。
-6.  通过搜索引擎引导用户找到答案。
-7.  执行不同语言之间的翻译。
-8.  使用支付网关销售商品并收取付款。
+1. 使用自然语言处理技术可以实现更复杂的对话和更好的洞察。
+2. 当需要更多帮助时，可以将人工客服引导至聊天机器人。
+3. 收集和验证个人详细信息，如电子邮件、电话号码、地址和身份证号码。
+4. 安排和安排交货日期、会议和其他预约。
+5. 将用户重定向到适当的网站。
+6. 通过搜索引擎引导用户找到答案。
+7. 执行不同语言之间的翻译。
+8. 使用支付网关销售商品并收取付款。
 
 善用人工智能聊天机器人可以极大地帮助企业在推动销售和缩短销售周期方面受益。
 
@@ -6243,21 +6753,27 @@ print(lead_score[sorted_leads][0:10])
 
 推荐系统通常有2种主要类型[7]：
 
-1.  **基于内容的过滤**
-    这是创建最快的推荐系统。对于单个用户，系统可以开始研究其活动并生成定制化推荐。它根据客户的浏览活动提供个性化推荐。
-    最著名的例子是Netflix和Spotify，它们建立在个性化算法之上，评估每个访问者的内容消费情况，以推荐符合其偏好的电影、电视节目和音乐。
+1. **基于内容的过滤**
+
+  这是创建最快的推荐系统。对于单个用户，系统可以开始研究其活动并生成定制化推荐。它根据客户的浏览活动提供个性化推荐。
+
+  最著名的例子是Netflix和Spotify，它们建立在个性化算法之上，评估每个访问者的内容消费情况，以推荐符合其偏好的电影、电视节目和音乐。
 
 ![](img/bceb168784e25043b055828414392650_202_0.png)
 
 基于内容的建议分析客户之前的访问和购买情况，以确定哪些产品最符合其明显偏好。这种系统的缺点是它需要大量持续的数据输入，并且如果商店流量很大，必须评估海量数据。这需要数小时的分析，并且每当新买家访问或产品目录更新时，都需要重复和修订预测。
+
 此外，为了使此类推荐系统成功并有益于消费者，产品内容必须组织良好且分类清晰。只有这样，系统才能返回最相关的建议。
 
-2.  **协同过滤**
-    推荐是通过向访问者提供具有相似特征的用户给予高评价的产品或物品的建议来生成的。该系统不是基于每个用户的偏好生成个性化推荐，而是充当相似用户之间的桥梁
+2. **协同过滤**
+
+
+
+推荐是通过向访问者提供具有相似特征的用户给予高评价的产品或物品的建议来生成的。该系统不是基于每个用户的偏好生成个性化推荐，而是充当相似用户之间的桥梁。
 
 ### 10.3.4 基于成对关联购买的推荐
 
-推荐经常一起购买的产品的一种简单方法是使用相关性来识别在同一交易中经常一起购买的物品。当两个物品经常一起购买时，相关性分数会很高。另一方面，如果它们不经常一起购买，相关性分数就会很低。在这个例子中，我们可以进一步筛选结果，要求最小相关性为0.3，以过滤掉弱相关性。
+推荐经常一起购买的产品的一种简单方法是使用相关性来识别在同一交易中经常一起购买的物品。当两个物品经常一起购买时，相关性分数会很高。另一方面，如果它们不经常一起购买，相关性分数就会很低。在这个例子中，我们可以进一步筛选结果，要求最小相关性为`0.3`，以过滤掉弱相关性。
 
 ```python
 def get_recommendations(df, item, threshold=0.3):
@@ -6280,7 +6796,7 @@ def get_recommendations(df, item, threshold=0.3):
     return recommendations[recommendations["correlation"] > threshold]
 ```
 
-通过查询“WHITE HANGING HEART T-LIGHT HOLDER”，我们可以看到“GIN + TONIC DIET METAL SIGN”和“FAIRY CAKE FLANNEL ASSORTED COLOUR”的相关性分数很高，分别为0.8，这将是一个很好的推荐。
+通过查询`WHITE HANGING HEART T-LIGHT HOLDER`，我们可以看到`GIN + TONIC DIET METAL SIGN`和`FAIRY CAKE FLANNEL ASSORTED COLOUR`的相关性分数很高，分别为`0.8`，这将是一个很好的推荐。
 
 ```python
 recommendations = get_recommendations(df_items, 'WHITE HANGING HEART T-LIGHT HOLDER')
@@ -6302,43 +6818,47 @@ recommendations
 
 关联规则是“如果-那么”语句，有助于展示在各种类型数据库的大型数据集中，数据项之间关系的概率。
 
-关联规则挖掘是将工程数据转化为预测特征的过程，以满足要求或提高机器学习模型的性能。Apriori算法是一种用于在结构化数据集上执行关联规则挖掘的算法。
+关联规则挖掘是将工程数据转化为预测特征的过程，以满足要求或提高机器学习模型的性能。`Apriori`算法是一种用于在结构化数据集上执行关联规则挖掘的算法。
 
-物品集是交易中的一组物品。大小为3的物品集意味着集合中有3个项目。通常，它可以是任何大小，除非另有说明。
+物品集是交易中的一组物品。大小为`3`的物品集意味着集合中有`3`个项目。通常，它可以是任何大小，除非另有说明。
 
 **关联规则**
 
-- 形式：X => Y。
-- X 与 Y 相关联。
-
-• X 是“前项”项集，Y 是“后项”项集。
-• X 或 Y 中可能包含多个项。
+- 形式：`X => Y`。
+- `X`与`Y`相关联。
+- `X`是“前项”项集，`Y`是“后项”项集。
+- `X`或`Y`中可能包含多个项。
 
 为了从这个小型商业场景的多种可能规则中筛选出有趣的规则，我们将使用以下度量标准：
 
-• 支持度
+**支持度**
+
 支持度表示项在数据集中出现的频率。例如，某个产品在商店中的受欢迎程度。
 
-> A 和 B 组合的支持度为，
-- P(AB) 或单个 A 的 P(A)
+> `A`和`B`组合的支持度为，
+> - `P(AB)`或单个`A`的`P(A)`
 
-• 置信度
+**置信度**
+
 置信度表示规则被发现为真的频率。它表明了规则的可靠性。例如，某人购买牙刷时购买牙膏的可能性有多大。
 
 > 换句话说，置信度是在给定前项的情况下后项的条件概率，
-- P(B|A)，其中 P(B|A) = P(AB)/P(A)
+> - `P(B|A)`，其中`P(B|A) = P(AB)/P(A)`
 
-• 提升度
+**提升度**
+
 提升度是一个度量指标，用于衡量在统计独立的情况下，产品同时出现的置信度比率。例如，在控制另一个产品受欢迎程度的情况下，购买某个产品时购买另一个产品的可能性。
-提升度分数小于 1 表示前项和后项是彼此的替代品。这意味着前项的出现对后项的出现有负面影响。提升度分数大于 1 表示前项和后项相互依赖，前项的出现对后项的出现有积极影响。提升度分数小于 1 表示前项和后项是彼此的替代品，这意味着前项的存在对后项有负面影响，反之亦然。
 
-> 考虑关联规则 ``if A then B''。该规则的提升度定义为
-- P(B|A)/P(B)，也等于 P(AB)/(P(A)*P(B))。
-如公式所示，提升度是对称的，``if A then B'' 的提升度与 ``if B then A'' 的提升度相同。
+提升度分数小于`1`表示前项和后项是彼此的替代品。这意味着前项的出现对后项的出现有负面影响。提升度分数大于`1`表示前项和后项相互依赖，前项的出现对后项的出现有积极影响。提升度分数小于`1`表示前项和后项是彼此的替代品，这意味着前项的存在对后项有负面影响，反之亦然。
 
-图 10.17 示例事务数据库
+> 考虑关联规则`if A then B`。该规则的提升度定义为
+> - `P(B|A)/P(B)`，也等于`P(AB)/(P(A)*P(B))`。
 
-包含 5 个事务和 5 个项的示例数据库
+如公式所示，提升度是对称的，`if A then B`的提升度与`if B then A`的提升度相同。
+
+**图 10.17 示例事务数据库**
+
+包含`5`个事务和`5`个项的示例数据库
 
 | 事务 ID | 牛奶 | 面包 | 黄油 | 啤酒 | 尿布 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -6348,31 +6868,34 @@ recommendations
 | 4 | 1 | 1 | 1 | 0 | 0 |
 | 5 | 0 | 1 | 0 | 0 | 0 |
 
-• 确信度
-确信度分数是一个比率，表示在它们相互依赖的情况下，一个产品出现而另一个产品不出现的概率，与一个产品存在而另一个产品不存在的实际概率之比。它衡量了规则从统计独立性中隐含的强度，例如，如果（橙子）→（苹果）关联的置信度分数为 1.5；那么如果两者之间的关联完全独立，该规则出错的频率将高出 1.5 倍（高出 50%）。
+**确信度**
 
-> A -> B 的确信度分数定义为：
-- (1 - 支持度(B)) / (1 - 置信度(A -> B))
+确信度分数是一个比率，表示在它们相互依赖的情况下，一个产品出现而另一个产品不出现的概率，与一个产品存在而另一个产品不存在的实际概率之比。它衡量了规则从统计独立性中隐含的强度，例如，如果`（橙子）→（苹果）`关联的置信度分数为`1.5`；那么如果两者之间的关联完全独立，该规则出错的频率将高出`1.5`倍（高出`50%`）。
+
+> `A -> B`的确信度分数定义为：
+> - `(1 - 支持度(B)) / (1 - 置信度(A -> B))`
 
 使用图 10.17 中的这个小例子，我们可以计算规则的支持度、置信度和提升度。
-例如，对于规则 {牛奶, 面包} => 黄油，我们可以计算以下度量：
 
-- 支持度 ({牛奶}) = 2/5 = 0.4
-- 支持度 ({牛奶, 面包}) = 2/5 = 0.4
-- 置信度 ({牛奶, 面包} => 黄油) = 1/2 = 0.5
-- 提升度 ({牛奶, 面包} => 黄油) = (1/2) / (2/5) = 1.25
+例如，对于规则`{牛奶, 面包} => 黄油`，我们可以计算以下度量：
+
+- 支持度（`{牛奶}`）= `2/5 = 0.4`
+- 支持度（`{牛奶, 面包}`）= `2/5 = 0.4`
+- 置信度（`{牛奶, 面包} => 黄油`）= `1/2 = 0.5`
+- 提升度（`{牛奶, 面包} => 黄油`）= `(1/2) / (2/5) = 1.25`
 
 我们可以从这个场景中发现多条规则。例如，在购买牛奶和面包的交易中，如果购买了牛奶，那么顾客也会购买面包。
+
 在下面的例子中，我们将通过分析数据来挖掘良好的关联规则，以识别好的推荐。
 
-```
+```python
 import numpy as np
 df_associations = (df_items >= 1).astype(np.int)
 ```
 
-我们将使用一个较小的支持度 0.02，因为数据是稀疏的，我们的客户有许多交易和许多商品选项可供购买。设置置信度阈值为 0.5，以便我们选择良好的关联。
+我们将使用一个较小的支持度`0.02`，因为数据是稀疏的，我们的客户有许多交易和许多商品选项可供购买。设置置信度阈值为`0.5`，以便我们选择良好的关联。
 
-```
+```python
 from mlxtend.frequent_patterns import apriori, association_rules
 item = apriori(df_associations, use_colnames=True, min_support=0.02)
 item.head()
@@ -6386,7 +6909,7 @@ item.head()
 | 0.025157 | (72 SWEETHEART FAIRY CAKE CASES) |
 | 0.040088 | (ALARM CLOCK BAKELIKE GREEN) |
 
-```
+```python
 rules = association_rules(item, metric = 'confidence', min_threshold=0.5)
 rules.head()
 ```
@@ -6399,20 +6922,20 @@ rules.head()
 | (RED RETROSPOT CHARLOTTE BAG) | (CHARLOTTE BAG PINK POLKADOT) | 0.042297 | 0.030394 | 0.021353 | 0.504836 | 16.609974 | 0.020068 | 1.958151 |
 | (CHARLOTTE BAG SUKI DESIGN) | (RED RETROSPOT CHARLOTTE BAG) | 0.036080 | 0.042297 | 0.020740 | 0.574830 | 13.590225 | 0.019214 | 2.252517 |
 
-从之前的分析中，我们可以看到购买 ALARM CLOCK BAKELIKE RED 的人往往也会购买 ALARM CLOCK BAKELIKE GREEN。因此，考虑创建闹钟的折扣组合包以鼓励更多购买可能是有意义的。
+从之前的分析中，我们可以看到购买`ALARM CLOCK BAKELIKE RED`的人往往也会购买`ALARM CLOCK BAKELIKE GREEN`。因此，考虑创建闹钟的折扣组合包以鼓励更多购买可能是有意义的。
 
 此外，我们能够推荐其他类似的产品，帮助客户在相关搜索中挑选更好的产品。这可以通过让客户选择更符合他们需求的产品来提高客户满意度。
 
-在这个例子中，我们将实现一个基于文本的搜索引擎
+在这个例子中，我们将实现一个基于文本的搜索引擎。
 
-```
+```python
 import pandas as pd
 df = pd.read_excel("Sales_Marketing/Online Retail.xlsx")
 ```
 
-在这个例子中，我们将搜索描述与“WHITE HANGING HEART T-LIGHT HOLDER”相似的产品。为此，我们将使用 flair 库将数据集中找到的所有描述转换为文档嵌入，并将其与“WHITE HANGING HEART T-LIGHT HOLDER”的文档嵌入进行比较。
+在这个例子中，我们将搜索描述与`WHITE HANGING HEART T-LIGHT HOLDER`相似的产品。为此，我们将使用`flair`库将数据集中找到的所有描述转换为文档嵌入，并将其与`WHITE HANGING HEART T-LIGHT HOLDER`的文档嵌入进行比较。
 
-```
+```python
 from flair.Embeddings import WordEmbeddings, DocumentPoolEmbeddings
 from flair.data import Sentence
 import torch
@@ -6426,7 +6949,7 @@ document_embeddings = DocumentPoolEmbeddings([glove_embedding])
 
 首先，我们需要将数据集中的所有描述转换为嵌入。
 
-```
+```python
 product_description = df["Description"].dropna().unique()
 
 Embeddings = []
@@ -6440,9 +6963,9 @@ for description in product_description:
 Embeddings = torch.stack(Embeddings)
 ```
 
-现在让我们获取“WHITE HANGING HEART T-LIGHT HOLDER”的文档嵌入。我们将使用余弦相似度来识别前 5 个最相似的描述。在这种情况下，我们可以看到“RED HANGING HEART T-LIGHT HOLDER”和“PINK HANGING HEART T-LIGHT HOLDER”是用户可能感兴趣的其他相关项。
+现在让我们获取`WHITE HANGING HEART T-LIGHT HOLDER`的文档嵌入。我们将使用余弦相似度来识别前`5`个最相似的描述。在这种情况下，我们可以看到`RED HANGING HEART T-LIGHT HOLDER`和`PINK HANGING HEART T-LIGHT HOLDER`是用户可能感兴趣的其他相关项。
 
-```
+```python
 # 创建一个示例句子
 sentence = Sentence('WHITE HANGING HEART T-LIGHT HOLDER')
 
@@ -6455,7 +6978,7 @@ output.argsort(descending=True)
 product_description[output.argsort(descending=True)[1:6].cpu()]
 ```
 
-```
+```python
 array(['RED HANGING HEART T-LIGHT HOLDER',
        'PINK HANGING HEART T-LIGHT HOLDER', 'BLACK HEART CARD HOLDER',
        'CREAM HANGING HEART T-LIGHT HOLDER',
@@ -6479,49 +7002,62 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 3. 列出销售部门面临的三个不同挑战。
 4. 对于第 2 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
 
-# 第11章
-人工智能在市场营销中的应用
+# 第11章 人工智能在市场营销中的应用
 
 ## 学习成果
 
--   理解市场营销部门的角色与职责。
--   能够解释销售团队与市场营销团队在角色上的差异。
--   识别人工智能可应用于市场营销的领域。
--   为客户细分开发人工智能解决方案，并识别品牌与哪些词汇相关联。
+- 理解市场营销部门的角色与职责。
+- 能够解释销售团队与市场营销团队在角色上的差异。
+- 识别人工智能可应用于市场营销的领域。
+- 为客户细分开发人工智能解决方案，并识别品牌与哪些词汇相关联。
 
 ## 11.1 市场营销简介
 
-市场营销是将潜在客户吸引到公司产品或服务的过程。市场营销的总体目的是通过沟通产品或服务能带来的益处来说服顾客购买。市场调研帮助企业确定目标受众并理解其需求。基于调研结果，市场营销团队将制定营销策略，即营销的4P：产品、定价、促销和渠道。
+市场营销是将潜在客户吸引到公司产品或服务的过程。市场营销的总体目的是通过沟通产品或服务能带来的益处来说服顾客购买。市场调研帮助企业确定目标受众并理解其需求。基于调研结果，市场营销团队将制定营销策略，即营销的`4P`：产品、定价、促销和渠道。
 
 市场营销部门负责培养对公司产品的兴趣，同时也负责创建和维护公司形象。市场营销团队的职责范围包括：
 
-1.  **品牌形象与认知**
-    品牌形象是客户对品牌的印象，是随着时间逐渐形成的。客户对品牌的认知基于他们与品牌的体验和互动。这些互动可以通过多种方式发生，而不仅仅是购买或使用产品或服务。
-    当消费者进行购买时，他们也在购买与该产品或服务相关的形象。因此，品牌需要具有独特性、正面性，并且能被立即识别。品牌传播，如产品包装、广告、口碑营销和其他形式的促销，也可用于提升品牌声誉。
+1. **品牌形象与认知**
 
-2.  **市场调研**
-    市场调研提供理解市场和竞争格局所需的关键信息。了解目标受众如何看待你的企业对于业务扩展至关重要。它可以提供洞察，帮助我们更好地与受众互动、分析我们相对于竞争对手的表现，并指明前进的方向。所有这些洞察都将带来更好的产品开发、广告投资回报率、客户满意度和潜在客户生成。
+   品牌形象是客户对品牌的印象，是随着时间逐渐形成的。客户对品牌的认知基于他们与品牌的体验和互动。这些互动可以通过多种方式发生，而不仅仅是购买或使用产品或服务。
 
-3.  **开发和传播推广内容**
-    内容营销在回答受众疑问的同时，也培养关系、提高转化率并生成潜在客户。如果客户确信他们是在与行业专家打交道，他们就更有可能与公司开展业务。因此，内容营销是证明你的品牌在特定领域知识和可信度的好方法。内容营销有助于建立对品牌的信任，同时提供有用信息，使读者在购买时能做出更明智的选择。
+   当消费者进行购买时，他们也在购买与该产品或服务相关的形象。因此，品牌需要具有独特性、正面性，并且能被立即识别。品牌传播，如产品包装、广告、口碑营销和其他形式的促销，也可用于提升品牌声誉。
 
-4.  **跟踪趋势和监控竞争对手活动**
-    紧跟最新趋势有助于产生更多原创想法，了解哪些趋势受欢迎可能帮助你制作类似内容并保持相关性。通过监控和分析这些趋势，市场营销团队可以找到改进的方法，更好地触达和吸引目标受众。为了保持竞争优势，关注最新的行业趋势并找出如何将其应用到自己的公司非常重要。
-    了解竞争对手将使企业能够更好地预测对手的创新，并制定应对策略。关注竞争对手也有助于避免做出糟糕的商业决策。此外，我们可以从他们的失败中吸取教训，避免重蹈覆辙。
+2. **市场调研**
 
-5.  **执行营销活动优化**
-    改进营销活动可以通过多种方式进行，例如进行搜索引擎优化、提高内容评分、识别更好的目标受众等。通过搜索引擎优化，我们可以提高在线流量，增加产品和服务对更多人的覆盖范围。这将使我们能够产生更多潜在客户，理想情况下会增加销售额。
-    内容评分使我们能够通过监控先前单个内容在潜在客户生成和转化方面的表现，来评估和衡量一篇内容的潜力。提高内容质量对于营销活动的成功至关重要，并有助于改善与受众的互动。
+   市场调研提供理解市场和竞争格局所需的关键信息。了解目标受众如何看待你的企业对于业务扩展至关重要。它可以提供洞察，帮助我们更好地与受众互动、分析我们相对于竞争对手的表现，并指明前进的方向。所有这些洞察都将带来更好的产品开发、广告投资回报率、客户满意度和潜在客户生成。
+
+3. **开发和传播推广内容**
+
+   内容营销在回答受众疑问的同时，也培养关系、提高转化率并生成潜在客户。如果客户确信他们是在与行业专家打交道，他们就更有可能与公司开展业务。因此，内容营销是证明你的品牌在特定领域知识和可信度的好方法。内容营销有助于建立对品牌的信任，同时提供有用信息，使读者在购买时能做出更明智的选择。
+
+4. **跟踪趋势和监控竞争对手活动**
+
+   紧跟最新趋势有助于产生更多原创想法，了解哪些趋势受欢迎可能帮助你制作类似内容并保持相关性。通过监控和分析这些趋势，市场营销团队可以找到改进的方法，更好地触达和吸引目标受众。为了保持竞争优势，关注最新的行业趋势并找出如何将其应用到自己的公司非常重要。
+
+   了解竞争对手将使企业能够更好地预测对手的创新，并制定应对策略。关注竞争对手也有助于避免做出糟糕的商业决策。此外，我们可以从他们的失败中吸取教训，避免重蹈覆辙。
+
+
+
+## 5. 执行营销活动优化
+
+改进营销活动可以通过多种方式进行，例如进行搜索引擎优化、提高内容评分、识别更好的目标受众等。通过搜索引擎优化，我们可以提高在线流量，增加产品和服务对更多人的覆盖范围。这将使我们能够产生更多潜在客户，理想情况下会增加销售额。
+
+内容评分使我们能够通过监控先前单个内容在潜在客户生成和转化方面的表现，来评估和衡量一篇内容的潜力。提高内容质量对于营销活动的成功至关重要，并有助于改善与受众的互动。
 
 ### 11.1.1 销售与市场营销
 
 销售和市场营销团队似乎有许多相似的目标，例如获得更多潜在客户、将这些潜在客户转化为新客户以及尽可能多地赚钱。虽然这两个部门必须合作才能成功实现目标，但存在一些关键差异。
 
-1.  **目标：** 市场营销专注于激发对企业产品或服务的兴趣，而销售团队旨在说服潜在客户进行购买。
-2.  **方法：** 销售团队通常使用更个人化的互动方式联系潜在客户，例如展会交流、面对面会议、陌生电话拜访和零售互动。市场营销策略通常采用更非个人化的方式，例如印刷和电视广告、社交媒体营销、电子邮件营销、搜索引擎优化和数字营销。
-3.  **范围：** 销售绩效指标侧重于完成短期配额，而市场营销目标通常关注长期的宏观目标。
-4.  **职责：** 销售团队负责销售现有产品和服务。而市场营销团队可能通过提供市场调研获得的洞察，并将其转化为对目标人群有吸引力的产品特性，从而参与到产品开发过程中。
-5.  **工具：** 销售部门通过使用CRM软件（客户关系管理）来管理销售周期、组织与潜在客户的沟通并确定任务优先级。另一方面，市场营销部门主要利用营销自动化软件来管理其数字和电子邮件营销活动，并跟踪营销合格的潜在客户。
+1. **目标：** 市场营销专注于激发对企业产品或服务的兴趣，而销售团队旨在说服潜在客户进行购买。
+
+2. **方法：** 销售团队通常使用更个人化的互动方式联系潜在客户，例如展会交流、面对面会议、陌生电话拜访和零售互动。市场营销策略通常采用更非个人化的方式，例如印刷和电视广告、社交媒体营销、电子邮件营销、搜索引擎优化和数字营销。
+
+3. **范围：** 销售绩效指标侧重于完成短期配额，而市场营销目标通常关注长期的宏观目标。
+
+4. **职责：** 销售团队负责销售现有产品和服务。而市场营销团队可能通过提供市场调研获得的洞察，并将其转化为对目标人群有吸引力的产品特性，从而参与到产品开发过程中。
+
+5. **工具：** 销售部门通过使用`CRM`软件（客户关系管理）来管理销售周期、组织与潜在客户的沟通并确定任务优先级。另一方面，市场营销部门主要利用营销自动化软件来管理其数字和电子邮件营销活动，并跟踪营销合格的潜在客户。
 
 ## 11.2 人工智能在市场营销中的应用
 
@@ -6531,25 +7067,31 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 
 人工智能的使用也可能使市场营销团队能够通过建议的回复快速回复这些客户，同时保持相关性和帮助性。博客发布和内容创作也可以通过人工智能生成想法和创建内容来辅助。
 
-## 5. 开发一个帮助回答客户查询并将对话流程引导至不同销售团队的聊天机器人。
+## 5. 开发一个帮助回答客户查询并将对话流程引导至不同销售团队的聊天机器人
 
 假设你在一家销售美容产品的公司工作。该公司销售针对不同年龄组和性别的护肤品、沐浴露、洗发水和化妆品。
 
 在这个练习中，尝试运用你目前所学的知识，开发一个能够：
 
--   将潜在买家引导至相关的销售团队。
--   帮助回答潜在客户的常见问题。
--   与销售人员安排会议。
+- 将潜在买家引导至相关的销售团队。
+- 帮助回答潜在客户的常见问题。
+- 与销售人员安排会议。
 
 ## 参考文献
 
-1.  Alagh H (2022) 7 Ways to Shorten the Sales Cycle Using Customer Experience Automation. https://yellow.ai/customer-experience/enhance-sales-cycle-with-cx-automation/. Accessed 27 Apr 2023
-2.  Ashydv (2019) Leads dataset. In: Kaggle. https://www.kaggle.com/datasets/ashydv/leads-dataset. Accessed 27 Apr 2023
-3.  Brian A (2020) How Artificial Intelligence in Sales is Changing the Selling Process. https://www.ai-bees.io/post/how-artificial-intelligence-in-sales-is-changing-the-selling-process. Accessed 27 Apr 2023
-4.  Brudner E (2021) Salespeople Only Spent One-Third of Their Time Selling Last Year [Infographic]. https://blog.hubspot.com/sales/salespeople-only-spent-one-third-of-their-time-selling-last-year. Accessed 27 Apr 2023
-5.  James O, Kristina M, David E (2011) Harvard Business Review. https://hbr.org/2011/03/the-short-life-of-online-sales-leads. Accessed 27 Apr 2023
-6.  Mackenzie (2020) What is Lead Scoring? and Why It’s Important to Sales Success. https://evenbound.com/blog/what-is-lead-scoring. Accessed 27 Apr 2023
-7.  Muñoz A (2021) How Recommendation Systems Can Boost Sales | Sales Layer. https://blog.saleslayer.com/recommendation-systems-ecommerce. Accessed 27 Apr 2023
+1. Alagh H (2022) 7 Ways to Shorten the Sales Cycle Using Customer Experience Automation. https://yellow.ai/customer-experience/enhance-sales-cycle-with-cx-automation/. Accessed 27 Apr 2023
+
+2. Ashydv (2019) Leads dataset. In: Kaggle. https://www.kaggle.com/datasets/ashydv/leads-dataset. Accessed 27 Apr 2023
+
+3. Brian A (2020) How Artificial Intelligence in Sales is Changing the Selling Process. https://www.ai-bees.io/post/how-artificial-intelligence-in-sales-is-changing-the-selling-process. Accessed 27 Apr 2023
+
+4. Brudner E (2021) Salespeople Only Spent One-Third of Their Time Selling Last Year [Infographic]. https://blog.hubspot.com/sales/salespeople-only-spent-one-third-of-their-time-selling-last-year. Accessed 27 Apr 2023
+
+5. James O, Kristina M, David E (2011) Harvard Business Review. https://hbr.org/2011/03/the-short-life-of-online-sales-leads. Accessed 27 Apr 2023
+
+6. Mackenzie (2020) What is Lead Scoring? and Why It’s Important to Sales Success. https://evenbound.com/blog/what-is-lead-scoring. Accessed 27 Apr 2023
+
+7. Muñoz A (2021) How Recommendation Systems Can Boost Sales | Sales Layer. https://blog.saleslayer.com/recommendation-systems-ecommerce. Accessed 27 Apr 2023
 
 ## 11.3 人工智能在市场营销中的应用
 
@@ -6564,6 +7106,7 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 在确定客户细分实践时，需要考虑许多因素，例如人口统计、地理位置、心理特征和行为属性。
 
 我们将使用的数据集可以从链接[3]获取：
+
 https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python
 
 该数据集包含访问特定超市商场的客户信息。他们的消费习惯信息是从会员卡注册和消费习惯中收集的。消费评分是根据已知的客户行为、偏好和购买数据分配给客户的。我们这里的任务是为营销团队提供关于不同客户群体的洞察，并描述他们的消费习惯，以便进行有针对性的广告活动。
@@ -6590,6 +7133,7 @@ cust.head()
 ```
 
 数据集中有200个观测值和5列。
+
 数据中有0个缺失值。
 
 | CustomerID | Gender | Age | Annual Income | Spending Score |
@@ -6605,14 +7149,14 @@ cust.drop('CustomerID', axis=1, inplace=True)
 pd.DataFrame(cust.describe()).style.set_caption("Summary Statistics of Numeric Variables")
 ```
 
-<pandas.io.formats.style.Styler at 0x1813d5da820>
+`<pandas.io.formats.style.Styler at 0x1813d5da820>`
 
 ```python
 cust['Gender'] = ['Women' if i == 'Female' else 'Men' for i in cust.Gender]
 pd.DataFrame(cust.select_dtypes('object').describe().T).style.set_caption("Summary Statistics of Categorical Variables")
 ```
 
-<pandas.io.formats.style.Styler at 0x1815edc7eb0>
+`<pandas.io.formats.style.Styler at 0x1815edc7eb0>`
 
 ```python
 import matplotlib.pyplot as plt
@@ -6712,6 +7256,8 @@ plt.show()
 
 看起来6个聚类能很好地表达数据。使用年收入属性时，5个聚类似乎很清晰，但当查看年龄属性时，聚类2和4的中心聚类可以进一步细分为2个更明显的聚类。让我们绘制这两个属性的图。
 
+
+
 ```python
 for cluster_id in range(best_cluster_number):
     plt.scatter(plot_km[plot_km["K-Means Cluster"] == cluster_id]["Annual Income"],
@@ -6789,7 +7335,7 @@ reviews["processed_text"] = reviews["review"].apply(lambda row: " ".join([word f
 reviews["processed_text"] = reviews["processed_text"].apply(lambda row: " ".join([i[0] for i in nltk.tag.pos_tag(word_tokenize(row)) if not i[1].startswith('NN')]))
 ```
 
-现在我们需要移除停用词、品牌名称、将单词转换为小写，并使用CountVectorizer来统计每个单词的出现次数。然后我们可以将数据分割为训练集和测试集。
+现在我们需要移除停用词、品牌名称、将单词转换为小写，并使用`CountVectorizer`来统计每个单词的出现次数。然后我们可以将数据分割为训练集和测试集。
 
 ```python
 docs=reviews["processed_text"].tolist()
@@ -6808,7 +7354,7 @@ X_train, X_test, y_train, y_test = train_test_split(word_count_vector, reviews["
 np.unique(y_train, return_counts=True)
 ```
 
-```
+```python
 (array([0, 1, 2, 3, 4], dtype=int64),
  array([4839, 4895, 3436, 6454, 5926], dtype=int64))
 ```
@@ -6847,47 +7393,66 @@ for brand, brand_idx in label_map.items():
 
 宝马 ['idrive' 'ultimate' 'xdrive' 'flat' 'convertible' 'steptronic' 'hugs' 'manual' 'active' 'wow' 'provide' 'throttle' 'assembly' 'classic' 'polarized' 'window' 'cup' 'master' 'bavarian' 'ordered' 'cooling' 'cold' 'balanced' 'handled' 'automatic']
 
-梅赛德斯-奔驰 ['mercedes' 'amg' 'airmatic' 'matic' 'retractable' 'electrical' 'ml'
- 'benz' 'diesel' 'tall' 'mb' 'solid' 'fails' 'raise' 'classic' 'clk'
- 'breaking' 'safest' 'half' 'repair' 'various' 'modern' 'repaired'
- 'updated' 'sophisticated']
+梅赛德斯-奔驰 ['mercedes' 'amg' 'airmatic' 'matic' 'retractable' 'electrical' 'ml' 'benz' 'diesel' 'tall' 'mb' 'solid' 'fails' 'raise' 'classic' 'clk' 'breaking' 'safest' 'half' 'repair' 'various' 'modern' 'repaired' 'updated' 'sophisticated']
 
 对于排名靠前的词语，我们可以识别出人们与品牌相关联的描述性词语。
+
 奥迪更常与涡轮增压和增压等词语相关联。
+
 雷克萨斯更常与安静、平顺和豪华等词语相关联。
+
 英菲尼迪更常与智能、宽敞和可靠等词语相关联。
+
 宝马更常与终极和敞篷等词语相关联。
+
 梅赛德斯-奔驰更常与最安全、现代和精致等词语相关联。
 
 ## 练习
 
 1. 列出营销部门至少三个不同的角色和职责。
+
 2. 列出销售团队和营销团队在以下每个方面的区别：
+
    - 目标
    - 方法
    - 范围
    - 职责
    - 使用的工具
+
 3. 识别人力资源部门面临的三个不同挑战。
+
 4. 对于第3点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
+
 5. 为银行的潜在定期存款客户预测一个营销线索评分。
+
    我们将使用此数据集[1]：
+
    https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset
+
    此数据集包含关于先前联系过的各种潜在客户的信息，以及他们最终是否开设了存款账户。
+
    在本练习中，尝试使用你目前所学的知识来开发一个模型，该模型可以提供营销线索评分，以帮助营销人员识别适合定向广告的潜在客户。
+
 6. 对汽车客户进行客户细分。
+
    我们将使用此数据集[2]：
+
    https://www.kaggle.com/datasets/akashdeepkuila/automobile-customer
+
    此数据集包含关于各种汽车客户的信息。
+
    在本练习中，丢弃提供的细分分组，并尝试使用你目前所学的知识来开发一个模型，该模型可以将客户细分为不同的群体，以实现更好的定向营销。
 
 ## 参考文献
 
 1. Bachmann JM (2017) 银行营销数据集。 https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset
+
 2. Kuila A (2021) 汽车客户。 https://www.kaggle.com/datasets/akashdeepkuila/automobile-customer
+
 3. Vjchoudhary7 (2018) 商场客户细分数据。见于：Kaggle。 https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python. 访问于 2023年4月27日
 
 # 第12章
+
 ## 人工智能在供应链管理中的应用
 
 ![](img/bceb168784e25043b055828414392650_229_0.png)
@@ -6917,45 +7482,55 @@ for brand, brand_idx in label_map.items():
 
 如图12.1所示，供应链循环包含5个运营环节：计划、采购、制造、交付和退货。
 
-1.  **计划**
+1. **计划**
+
 供应链管理（SCM）流程通常始于计划，以使供应与客户及生产预期保持一致。企业需要预测其在供应链流程各环节对原材料可用性和数量的未来需求，以及相关设备的能力和限制，还有所需员工的数量。大型组织通常依赖企业资源规划（ERP）系统模块来汇总数据并制定这些计划。
 
-2.  **采购**
+2. **采购**
+
 有效的供应链管理运营主要依赖于可靠的供应商关系。采购需要与供应商合作，以获取生产过程所需的原材料。企业可以提前规划并与供应商合作采购商品。然而，不同企业有不同的采购需求。通常，供应链管理采购涉及确保：
--   原材料满足制造商品所需的生产要求。
--   支付的价格符合市场预期。
--   供应商有能力在不可预见的情况下发送紧急物资。
--   供应商有按时交付高质量产品的记录。
+
+- 原材料满足制造商品所需的生产要求。
+- 支付的价格符合市场预期。
+- 供应商有能力在不可预见的情况下发送紧急物资。
+- 供应商有按时交付高质量产品的记录。
 
 当企业处理易腐商品时，供应链管理至关重要。在采购材料时，企业应考虑交货周期以及供应商满足这些要求的能力。
 
-3.  **制造**
+3. **制造**
+
 供应链管理的核心在于企业通过投入能源、时间和其他资源，将原材料转化为新产品的最终产品是制造过程的结果，尽管它并非供应链管理的最后一步。
+
 制造过程可以细分为组装、测试、检验和包装等任务。在生产过程中，企业必须注意浪费和其他可能导致偏离计划的可控因素。例如，如果由于员工培训不足，公司使用了比计划和采购更多的原材料，该组织必须解决此问题或重新审视供应链管理的先前阶段。
 
-4.  **交付**
+4. **交付**
+
 一旦产品生产完成并完成销售，企业必须将其交付给客户。由于此时客户尚未与产品互动，分销通常被视为影响企业品牌形象的重要因素。拥有良好供应链管理程序的组织拥有可靠的物流资源和分销渠道，以确保货物及时、无风险且经济高效地运输。这包括在一种运输方式暂时不可用时，拥有备用分销方式或多种分销方式。
 
-5.  **退货**
+5. **退货**
+
 供应链管理的最后环节是支持产品和客户退货。当客户必须退货时情况很糟糕，而当退货是由于公司方面的错误时则更糟。此过程被称为逆向物流，组织必须有能力处理退货产品并适当退款。无论退货原因如何，是产品召回还是客户不满意，都必须执行退货并纠正根本问题。
+
 许多人将客户退货视为客户与企业之间的一种接触形式。然而，企业之间为确定缺陷原因而进行的沟通对于客户退货流程的成功至关重要。如果不解决客户退货的根本原因，后续的退货很可能会继续发生。
 
 ### 12.1.2 供应链模型类型
 
 供应链管理因公司而异。每个组织的供应链管理流程都由其自身的目标、限制和优势塑造。通常，企业可以利用六种主要模型来指导其供应链管理活动。
 
--   **持续流模型**
+- **持续流模型**
+
 这种模型是较经典的供应链策略之一，通常最适合成熟的行业。持续流方法依赖于公司反复生产相同产品，并预期消费者需求波动最小。
--   **敏捷模型**
+
+- **敏捷模型**
+
+
+
 这种模型非常适合需求不可预测或产品按订单生产的企业。这种方法促进了适应性，因为公司可能随时有特殊需求，必须准备好相应地调整。该模型通常适用于生命周期短、需要快速周转的产品。
--   **快速模型**
-当使用快速链模型时，企业旨在利用趋势，快速生产商品，并确保所有产品在趋势结束前售罄。
--   **灵活模型**
-灵活模型对季节性企业最为有效。一些企业在旺季可能有显著更高的需求，而另一些企业可能需求量很小。灵活的供应链管理形式有助于提高或降低产量。
--   **高效模型**
-对于在利润率极低的行业运营的企业，最高效的供应链管理技术可能提供竞争优势。这包括设备和机械的优化利用，以及库存管理和订单处理。
--   **定制模型**
-如果上述模型都不能满足公司需求，它总是可以选择定制模型。这通常出现在具有严格技术标准的高度专业化行业，例如汽车行业。
+
+- **快速模型**：当使用快速链模型时，企业旨在利用趋势，快速生产商品，并确保所有产品在趋势结束前售罄。
+- **灵活模型**：灵活模型对季节性企业最为有效。一些企业在旺季可能有显著更高的需求，而另一些企业可能需求量很小。灵活的供应链管理形式有助于提高或降低产量。
+- **高效模型**：对于在利润率极低的行业运营的企业，最高效的供应链管理技术可能提供竞争优势。这包括设备和机械的优化利用，以及库存管理和订单处理。
+- **定制模型**：如果上述模型都不能满足公司需求，它总是可以选择定制模型。这通常出现在具有严格技术标准的高度专业化行业，例如汽车行业。
 
 ### 12.1.3 牛鞭效应
 
@@ -6965,37 +7540,27 @@ for brand, brand_idx in label_map.items():
 
 ### 12.1.4 订单波动的原因
 
--   **结构性**
-    -   **订单批量**：为了简化，供应链成员可能会将订单四舍五入，或者等到特定日期才下订单，这使得需求预测变得困难。
-    -   **促销**：折扣、促销和其他特价活动会影响正常需求，并可能导致错误的估计，因为买家试图调整其通常的预测指标以适应这些交易。
-    -   **长交货周期**：如果补货商品需要很长时间才能到达卖家，它将无法与需求同步，并阻碍卖家满足客户需求的能力。
--   **行为性**
-    -   **短缺博弈**：当上游库存变低时，零售商和供应商会订购更大量的货物并建立自己的库存，以确保他们能够满足需求，这通常会损害整个供应链。
-    -   **对积压订单的过度反应**：满足客户需求通常需要额外的选择，例如店内提货和直接从供应商发货。这些不同的要求可能会使供应链变得更加复杂，也可能增加备货的压力。试图确保所有可能选择的供应可能导致库存过剩。
-    -   **对空库存的恐惧**：供应链成员可能担心库存空空如也并因此失去客户。在高需求下，他们可能会下过多的订单并导致牛鞭效应。
+- **结构性**
+  - **订单批量**：为了简化，供应链成员可能会将订单四舍五入，或者等到特定日期才下订单，这使得需求预测变得困难。
+  - **促销**：折扣、促销和其他特价活动会影响正常需求，并可能导致错误的估计，因为买家试图调整其通常的预测指标以适应这些交易。
+  - **长交货周期**：如果补货商品需要很长时间才能到达卖家，它将无法与需求同步，并阻碍卖家满足客户需求的能力。
+- **行为性**
+  - **短缺博弈**：当上游库存变低时，零售商和供应商会订购更大量的货物并建立自己的库存，以确保他们能够满足需求，这通常会损害整个供应链。
+  - **对积压订单的过度反应**：满足客户需求通常需要额外的选择，例如店内提货和直接从供应商发货。这些不同的要求可能会使供应链变得更加复杂，也可能增加备货的压力。试图确保所有可能选择的供应可能导致库存过剩。
+  - **对空库存的恐惧**：供应链成员可能担心库存空空如也并因此失去客户。在高需求下，他们可能会下过多的订单并导致牛鞭效应。
 
 ### 12.1.5 减少牛鞭效应
 
 牛鞭效应加剧的原因是供应链利益相关者缺乏对买家为何增加需求的全面了解。提高全链可见性可以帮助每个人理解需求变化的背景。例如，订单的增加可能归因于促销、季节性需求或其他原因。成员可以识别过度反应的潜在原因，并在情况失控之前解决它们。
+
 拥有精确、最新的需求信息是应对牛鞭效应的最佳方法[8]。为此，我们必须从预测驱动的订单系统转向一个能够与供应链合作伙伴共享信息，从而完全了解实际客户需求的系统。看板系统、供应商管理库存（VMI）、战略供应链合作伙伴关系、精益管理、实时信息共享和准时制库存补充系统是全球众多企业为应对牛鞭效应、建立需求驱动型供应链所采用的一些常见措施。
 
-- **供应商管理库存**
-VMI项目使供应商能够实时获取下游合作伙伴的销售和预测数据。结合预设的最低/最高货架库存等参数，算法通过机器学习分析这些数据，生成补货建议。通过运用VMI，供应商不再需要等待零售商或分销商库存耗尽才进行补货。相反，企业可以规划在最佳时间安排新货运输，以避免缺货和库存积压。
-
-- **看板系统**
-看板是一种优化供应链的工具，组织可以利用它来提高生产力。它是一种精益或准时制生产方法，仅在需要时补充必要的零部件和库存。这使企业能够在减少库存的同时提高生产力。
-
-- **战略供应链合作伙伴关系**
-通过寻找本地供应商来缩短产品的必要运输距离，可以减少交货周期和成本。这种方法并非总是可行，但总有可能找到可靠、快速的合作伙伴来帮助缩短交货周期。战略协作涉及与合作伙伴共同努力，提高预测准确性、加强联系，并在问题发生之前就加以预防。统一关键绩效指标（KPI）和其他绩效衡量标准有助于确保所有人目标一致。强有力的合作是抵御牛鞭效应最有效的保障之一，而牛鞭效应通常是由分散的库存管理实践引起的。
-
-- **精益管理**
-精益供应链管理旨在最大限度地减少浪费，从而节约成本。精益战略强调高效、简化的流程，并消除任何不为面向客户的产品或服务增加价值的环节。精益供应链管理优先考虑可靠性和可预测性，而非适应性和灵活性。
-
-- **实时信息共享**
-为了减轻“牛鞭效应”的影响，供应链中的参与者应协调其行动。在这种情况下，信息共享至关重要，因为它让不同的团队能够协同工作，并看到比他们各自控制的部分更广阔的供应链图景。在日益全球化的供应链中，协作至关重要，因为物品可能跨越国界并经过众多企业。
-
-- **准时制库存补货系统**
-准时制库存管理确保库存恰好在制造或满足消费者需求时到达，不早不晚。其目标是消除浪费并提高运营效率。这需要与可靠的供应商签订长期合同，因为主要关注点是频率和质量，而非价格。准时制是精益管理的一个例子。在准时制中，制造或服务系统的所有组成部分，包括人员，都被整合在一起。它们相互依存，共同致力于产生良好成果。
+- **供应商管理库存**：VMI项目使供应商能够实时获取下游合作伙伴的销售和预测数据。结合预设的最低/最高货架库存等参数，算法通过机器学习分析这些数据，生成补货建议。通过运用VMI，供应商不再需要等待零售商或分销商库存耗尽才进行补货。相反，企业可以规划在最佳时间安排新货运输，以避免缺货和库存积压。
+- **看板系统**：看板是一种优化供应链的工具，组织可以利用它来提高生产力。它是一种精益或准时制生产方法，仅在需要时补充必要的零部件和库存。这使企业能够在减少库存的同时提高生产力。
+- **战略供应链合作伙伴关系**：通过寻找本地供应商来缩短产品的必要运输距离，可以减少交货周期和成本。这种方法并非总是可行，但总有可能找到可靠、快速的合作伙伴来帮助缩短交货周期。战略协作涉及与合作伙伴共同努力，提高预测准确性、加强联系，并在问题发生之前就加以预防。统一关键绩效指标（KPI）和其他绩效衡量标准有助于确保所有人目标一致。强有力的合作是抵御牛鞭效应最有效的保障之一，而牛鞭效应通常是由分散的库存管理实践引起的。
+- **精益管理**：精益供应链管理旨在最大限度地减少浪费，从而节约成本。精益战略强调高效、简化的流程，并消除任何不为面向客户的产品或服务增加价值的环节。精益供应链管理优先考虑可靠性和可预测性，而非适应性和灵活性。
+- **实时信息共享**：为了减轻“牛鞭效应”的影响，供应链中的参与者应协调其行动。在这种情况下，信息共享至关重要，因为它让不同的团队能够协同工作，并看到比他们各自控制的部分更广阔的供应链图景。在日益全球化的供应链中，协作至关重要，因为物品可能跨越国界并经过众多企业。
+- **准时制库存补货系统**：准时制库存管理确保库存恰好在制造或满足消费者需求时到达，不早不晚。其目标是消除浪费并提高运营效率。这需要与可靠的供应商签订长期合同，因为主要关注点是频率和质量，而非价格。准时制是精益管理的一个例子。在准时制中，制造或服务系统的所有组成部分，包括人员，都被整合在一起。它们相互依存，共同致力于产生良好成果。
 
 通过整合上述一种或多种方法和管理理念，我们不仅可以减轻供应链中的牛鞭效应，还能从改善的长期战略联盟中获益。
 
@@ -7003,34 +7568,20 @@ VMI项目使供应商能够实时获取下游合作伙伴的销售和预测数�
 
 人工智能在供应链管理中有许多用例，并能推动供应链多个环节的进步[7]。这些应用包括：
 
-1.  **后台自动化**
-    通过将对话式人工智能与机器人流程自动化（RPA）相结合，可以实现文档处理等劳动密集型和重复性任务的自动化。
-2.  **物流自动化**
-    人工智能和自动化流程也有助于改善供应链物流。对运输自动化技术（如无人驾驶卡车）的大量投资，将能够提高我们供应链的效率和规模。
-3.  **仓库自动化**
-    由人工智能赋能的技术（如协作机器人）支持的自动仓库管理，提高了仓库的效率、生产力和安全性。
-4.  **自动化质量检查**
-    人工智能驱动的计算机视觉系统可以辅助进行产品质量检查。由于这些系统不会疲劳，它们可以提高质量保证过程中的生产力和准确性。通过运用计算机视觉，可以自动检测缺陷，从而实现产品检测的自动化并提升产品质量。
-5.  **自动化库存管理**
-    具备计算机视觉和人工智能/机器学习能力的机器人可用于自动化库存管理中的重复性操作，例如实时库存扫描。此类库存扫描机器人也可用于零售业务。然而，在实施此类解决方案之前，分析其可行性并评估其长期效益非常重要。
-6.  **库存优化**
-    通过分析历史需求和供应数据及模式，人工智能驱动的系统可以帮助确定理想的库存水平。
-7.  **区域性预测**
-    供应链人工智能还可以提供全面的区域需求数据，以帮助企业管理层做出更好的决策。例如，每个地区都有自己的节日、假期、时尚潮流等。人工智能驱动的预测系统可以通过采用特定区域的参数，帮助根据区域特定需求定制履行流程。
-8.  **牛鞭效应预防**
-    牛鞭效应是供应链管理中一个重大的关注点。这是因为供应链一端的微小变化在向上游/下游传递时会被放大。通过整合从客户、供应商、制造商和分销商收集的数据，人工智能驱动的预测解决方案可以帮助缓解需求和供应波动，从而调控牛鞭效应。这将有助于减少缺货和积压订单。
-9.  **改进供应商选择**
-    人工智能赋能的供应商关系管理（SRM）软件可以根据价格、采购历史、可持续性等因素帮助进行供应商选择。人工智能驱动的系统还可以协助跟踪、分析和评估供应商绩效数据。
-10. **改善供应商沟通**
-    RPA和其他人工智能驱动的工具有助于自动化典型的供应商沟通，例如发票共享和付款提醒。这些活动的自动化有助于避免延误，例如忘记按时向供应商付款，这可能会对运输和产出产生不利影响。
-11. **更绿色的运输物流**
-    利用交通、道路封闭和天气等因素，人工智能驱动的系统可以通过减少行驶距离来帮助优化运输路线。例如，人工智能可用于优化车辆路线并减少燃料消耗，从而降低排放并增强可持续性。
-12. **更绿色的仓储**
-    通过运用人工智能维持理想的库存水平，可以最大限度地减少与过量库存存储和运输相关的碳排放。智能能源使用解决方案也有助于减少与仓库能源消耗相关的温室气体排放。
-13. **路线优化**
-    利用人工智能可以找到并规划更短、更具成本效益的路线，通过建议更好的路线来帮助优化并降低所产生的成本。还可以进行实时路线建议，以帮助减少天气和交通拥堵等道路状况带来的影响。
-14. **资源分配**
-    人工智能还可以通过考虑供应链不同环节的生产和需求，帮助自动化资源规划需求，从而最大限度地减少交付次数和物流运输所需时间。
+1. **后台自动化**：通过将对话式人工智能与机器人流程自动化（RPA）相结合，可以实现文档处理等劳动密集型和重复性任务的自动化。
+2. **物流自动化**：人工智能和自动化流程也有助于改善供应链物流。对运输自动化技术（如无人驾驶卡车）的大量投资，将能够提高我们供应链的效率和规模。
+3. **仓库自动化**：由人工智能赋能的技术（如协作机器人）支持的自动仓库管理，提高了仓库的效率、生产力和安全性。
+4. **自动化质量检查**：人工智能驱动的计算机视觉系统可以辅助进行产品质量检查。由于这些系统不会疲劳，它们可以提高质量保证过程中的生产力和准确性。通过运用计算机视觉，可以自动检测缺陷，从而实现产品检测的自动化并提升产品质量。
+5. **自动化库存管理**：具备计算机视觉和人工智能/机器学习能力的机器人可用于自动化库存管理中的重复性操作，例如实时库存扫描。此类库存扫描机器人也可用于零售业务。然而，在实施此类解决方案之前，分析其可行性并评估其长期效益非常重要。
+6. **库存优化**：通过分析历史需求和供应数据及模式，人工智能驱动的系统可以帮助确定理想的库存水平。
+7. **区域性预测**：供应链人工智能还可以提供全面的区域需求数据，以帮助企业管理层做出更好的决策。例如，每个地区都有自己的节日、假期、时尚潮流等。人工智能驱动的预测系统可以通过采用特定区域的参数，帮助根据区域特定需求定制履行流程。
+8. **牛鞭效应预防**：牛鞭效应是供应链管理中一个重大的关注点。这是因为供应链一端的微小变化在向上游/下游传递时会被放大。通过整合从客户、供应商、制造商和分销商收集的数据，人工智能驱动的预测解决方案可以帮助缓解需求和供应波动，从而调控牛鞭效应。这将有助于减少缺货和积压订单。
+9. **改进供应商选择**：人工智能赋能的供应商关系管理（SRM）软件可以根据价格、采购历史、可持续性等因素帮助进行供应商选择。人工智能驱动的系统还可以协助跟踪、分析和评估供应商绩效数据。
+10. **改善供应商沟通**：RPA和其他人工智能驱动的工具有助于自动化典型的供应商沟通，例如发票共享和付款提醒。这些活动的自动化有助于避免延误，例如忘记按时向供应商付款，这可能会对运输和产出产生不利影响。
+11. **更绿色的运输物流**：利用交通、道路封闭和天气等因素，人工智能驱动的系统可以通过减少行驶距离来帮助优化运输路线。例如，人工智能可用于优化车辆路线并减少燃料消耗，从而降低排放并增强可持续性。
+12. **更绿色的仓储**：通过运用人工智能维持理想的库存水平，可以最大限度地减少与过量库存存储和运输相关的碳排放。智能能源使用解决方案也有助于减少与仓库能源消耗相关的温室气体排放。
+13. **路线优化**：利用人工智能可以找到并规划更短、更具成本效益的路线，通过建议更好的路线来帮助优化并降低所产生的成本。还可以进行实时路线建议，以帮助减少天气和交通拥堵等道路状况带来的影响。
+14. **资源分配**：人工智能还可以通过考虑供应链不同环节的生产和需求，帮助自动化资源规划需求，从而最大限度地减少交付次数和物流运输所需时间。
 
 ## 12.3 人工智能在供应链管理中的应用
 
@@ -7042,7 +7593,7 @@ VMI项目使供应商能够实时获取下游合作伙伴的销售和预测数�
 
 通过在需求预测中使用人工智能，组织能够快速、准确地捕捉消费者行为的宏观和微观趋势，并减少对需求变化驱动因素做出反应所需的时间，从而为组织带来更高的盈利能力。
 
-在这个示例中，我们将使用 `pytrends` 库提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球关于防晒霜的 Google 趋势数据。这将为我们提供对特定类型产品兴趣度的估算。
+在这个示例中，我们将使用`pytrends`库提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球关于防晒霜的 Google 趋势数据。这将为我们提供对特定类型产品兴趣度的估算。
 
 ```python
 import pytrends
@@ -7055,7 +7606,7 @@ tr = TrendReq(hl='en-US', tz=360)
 tr.build_payload(kw_list = ["sunscreen"], cat=0, timeframe='2017-01-01 2022-01-01', geo='', gprop='')
 ```
 
-`tr.interest_over_time()` 返回一个 pandas dataframe 对象。我们将重置索引，使索引对应于行号。我们将使用 `head` 打印前几行，以可视化数据框的样子。
+`tr.interest_over_time()`返回一个 pandas dataframe 对象。我们将重置索引，使索引对应于行号。我们将使用`head`打印前几行，以可视化数据框的样子。
 
 ```python
 df = tr.interest_over_time().reset_index()
@@ -7137,9 +7688,13 @@ plt.show()
 置信区间是用于分类数据点是否被视为异常的区间。当数据点高于上界或低于下界时，它们被视为异常。Brutlag 算法的置信区间如下 [2]：
 
 $$\hat{y}_{max_t} = L_{t-1} + P_{t-1} + S_{t-p} + md_{t-p}$$
+
 $$\hat{y}_{min_t} = L_{t-1} + P_{t-1} + S_{t-p} - md_{t-p}$$
+
 $$d_t = \gamma|y_t - \hat{y}_t| + (1 - \gamma)d_{t-p}$$
+
 $$\hat{y}_{max_t} = \hat{y}_t + m(\gamma|y_{t-p} - \hat{y}_{t-p}| + (1 - \gamma)d_{t-2p})$$
+
 $$\hat{y}_{min_t} = \hat{y}_t - m(\gamma|y_{t-p} - \hat{y}_{t-p}| + (1 - \gamma)d_{t-2p})$$
 
 其中
@@ -7194,6 +7749,8 @@ for i in range(len(predictions)):
     UB.append(predictions[i] + abs(predictions[i])*SF*dt[i])
     LB.append(predictions[i] - abs(predictions[i])*SF*dt[i])
 ```
+
+
 
 ```python
 print("\nDifference between actual and predicted\n")
@@ -7265,6 +7822,7 @@ Data points classified as anomaly are represented in red and normal in green.
 plt.figure(figsize=(20,20))
 ```
 
+```python
 plt.plot(predictions.index, predictions)
 plt.plot(df.index, df["sunscreen"])
 plt.plot(normal.index, normal, 'o', color='green')
@@ -7273,11 +7831,11 @@ plt.plot(anomaly.index, anomaly, 'o', color='red')
 plt.plot(df.index, UB, linestyle='--', color='grey')
 plt.plot(df.index, LB, linestyle='--', color='grey')
 # 格式化图表
-plt.legend(['正常', '异常', '上界',
-            '下界'])
+plt.legend(['正常', '异常', '上界', '下界'])
 plt.gcf().autofmt_xdate()
 plt.xlabel("时间")
 plt.show()
+```
 
 ![](img/bceb168784e25043b055828414392650_243_0.png)
 
@@ -7286,6 +7844,7 @@ plt.show()
 将人工智能应用于供应链的另一个重要用例是质量保证。通过使用计算机视觉，供应链中的质量保证可以实现自动化，全天候运行并保持良好的准确率。这有助于减少有缺陷产品的出货量，从而提高客户满意度并增强品牌可靠性。
 
 在本练习中，我们将使用来自[5]的数据集：
+
 https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product
 
 该数据集将用于检测铸造制造产品中的缺陷。铸造是一种制造过程，通常将液体材料倒入具有所需形状空腔的模具中，然后使其凝固。然而，这些铸件中可能会出现铸造缺陷，这些缺陷是在金属铸造过程中形成的、需要被检测出来的不期望的不规则性。
@@ -7302,14 +7861,16 @@ https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-ca
 - 2. 正常
 
 数据已按以下分布划分：
-训练集：deffront 有 3758 张图像，okfront 有 2875 张图像
-测试集：deffront 有 453 张图像，ok_front 有 262 张图像
+
+训练集：`deffront` 有 3758 张图像，`okfront` 有 2875 张图像
+
+测试集：`deffront` 有 453 张图像，`ok_front` 有 262 张图像
 
 在本例中，我们将应用迁移学习，使用先前在单独任务上训练过的其他模型的权重。我们将通过仅训练模型的最后几层来实现这一点。迁移学习在训练小数据集模型时非常有效，因为它使用来自其他大数据集的预训练特征，并仅为新任务微调网络。这之所以有效，是因为卷积神经网络在较大数据集上学习到的特征能够捕获各种描述性特征，这些特征足以描述数据，因此我们只需训练最后一层来区分有缺陷的样本和正常的样本。
 
 我们将从导入相关包并可视化用于训练的数据集开始。
 
-```
+```python
 import numpy as np
 import pandas as pd
 import cv2
@@ -7319,12 +7880,12 @@ import tensorflow, os
 from tensorflow.keras.layers import Conv2D, MaxPool2D, Dropout, Flatten, Dense
 ```
 
-```
+```python
 from tensorflow.keras.preprocessing import image
 from tensorflow.keras.models import Sequential
 ```
 
-```
+```python
 okay_folder = "Supply_Chain/casting_data/casting_data/train/ok_front"
 okay_sample = os.path.join(okay_folder, os.listdir(okay_folder)[0])
 okay_image = cv2.cvtColor(cv2.imread(okay_sample), cv2.COLOR_BGR2RGB)
@@ -7344,31 +7905,36 @@ plt.show()
 
 如你所见，有缺陷的样本中有微小的凹痕，这使其与正常样本区分开来。我们将训练我们的卷积神经网络来区分这两者。为此，我们首先需要创建我们的数据生成器。
 
-```
+```python
 train_data_gen = image.ImageDataGenerator(rescale= 1./255)
 train= train_data_gen.flow_from_directory(directory="Supply_Chain/casting_data/casting_data/train" , target_size=(256,256) , batch_size=32, class_mode = 'binary')
 ```
 
-Found 6633 images belonging to 2 classes.
-
 ```
+Found 6633 images belonging to 2 classes.
+```
+
+```python
 train_data_gen = image.ImageDataGenerator(rescale= 1./255)
 test= train_data_gen.flow_from_directory(directory="Supply_Chain/casting_data/casting_data/test" , target_size=(256,256) , batch_size=32, class_mode = 'binary')
 ```
 
-Found 715 images belonging to 2 classes.
-
-在这种情况下，我们将微调最初在 ImageNet 上训练的 Xception 网络。
-我们需要指定将输入模型的图像的输入形状，并将 `include_top` 设置为 `False`，因为我们希望在 Xception 模型的末尾添加其他层，以便在我们自己的数据上进行训练。
-
 ```
+Found 715 images belonging to 2 classes.
+```
+
+在这种情况下，我们将微调最初在 ImageNet 上训练的 `Xception` 网络。
+
+我们需要指定将输入模型的图像的输入形状，并将 `include_top` 设置为 `False`，因为我们希望在 `Xception` 模型的末尾添加其他层，以便在我们自己的数据上进行训练。
+
+```python
 from tensorflow.keras.applications import Xception
 xcept = Xception(input_shape = (256, 256, 3), include_top = False, weights = 'imagenet')
 ```
 
 在这种情况下，我们将设置 `xcept.layers` 为不可训练，因为我们希望保留已经训练好的权重。我们只会在末尾添加额外的层用于分类任务。
 
-```
+```python
 for layer in xcept.layers:
     layer.trainable = False
 
@@ -7381,11 +7947,11 @@ model = tensorflow.keras.Sequential([
 ])
 ```
 
-```
+```python
 model.compile(optimizer="adam",loss='binary_crossentropy',metrics=['accuracy'])
 ```
 
-```
+```python
 model.summary()
 ```
 
@@ -7409,7 +7975,7 @@ Trainable params: 33,554,945
 Non-trainable params: 20,861,480
 ```
 
-```
+```python
 model.fit(train,epochs=10,steps_per_epoch=7,validation_data=test,validation_steps=len(test))
 ```
 
@@ -7436,10 +8002,13 @@ Epoch 9/10
 
 ### 12.3.3 估算配送时间
 
+
+
 为了高效分配资源，供应链管理者必须能够估算将一种资源或产品从一个地点转移到另一个地点所需的时间。低估资源配送所需时间可能导致供应链后续环节出现延误，而高估所需时间则会导致资源分配效率低下。因此，供应链管理者能够监控和预测配送所需时间至关重要。人工智能能够综合来自众多来源的信息，以准确预测配送时间，从而使供应链管理者能够据此进行规划。在本示例中，我们将开发一个模型来预测从餐厅到配送地点的食品配送时间。
 
 我们将使用的数据集来自此链接 [3]：
-https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset?select=train.csv
+
+`https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset?select=train.csv`
 
 让我们从导入所需的包和数据开始。
 
@@ -7545,7 +8114,7 @@ df["Delivery_person_Age"] = df["Delivery_person_Age"].astype(np.int_)
 df["Delivery_person_Ratings"] = df["Delivery_person_Ratings"].astype(np.float16)
 ```
 
-非数值变量需要转换为虚拟变量，以表示特定条件的存在或不存在。例如，在晴朗的天气下，Sunny 列将为 True 值，而 Windy、Stormy、Cloudy、Fog 和 Sandstorms 列将为 False。
+非数值变量需要转换为虚拟变量，以表示特定条件的存在或不存在。例如，在晴朗的天气下，`Sunny`列将为`True`值，而`Windy`、`Stormy`、`Cloudy`、`Fog`和`Sandstorms`列将为`False`。
 
 ```python
 df = pd.get_dummies(df)
@@ -7595,7 +8164,7 @@ import ot
 
 我们使用的数据是通过Google地图查询曼哈顿的面包店和咖啡馆提取的。我们合成了虚构的生产和销售数值，两者总和均为相同数量的可颂面包。该文件可从[6]下载：
 
-https://github.com/PythonOT/POT/blob/master/data/manhattan.npz?raw=true
+`https://github.com/PythonOT/POT/blob/master/data/manhattan.npz?raw=true`
 
 在此案例中，解决方案将通过计算推土机距离生成。推土机距离是指在给定成本矩阵的情况下，将一个分布（可颂面包的生产）转换为另一个分布（可颂面包的消费）所产生的最小成本。
 
@@ -7613,9 +8182,11 @@ print('Cafe sale: {}'.format(cafe_prod))
 print('Total croissants : {}'.format(cafe_prod.sum()))
 ```
 
-Bakery production: [31. 48. 82. 30. 40. 48. 89. 73.]
-Cafe sale: [82. 88. 92. 88. 91.]
-Total croissants : 441.0
+`Bakery production: [31. 48. 82. 30. 40. 48. 89. 73.]`
+
+`Cafe sale: [82. 88. 92. 88. 91.]`
+
+`Total croissants : 441.0`
 
 让我们在地图上绘制位置和供应/需求数量。较大的圆圈代表较大的需求/供应量。
 
@@ -7629,13 +8200,15 @@ plt.legend()
 plt.title('Manhattan Bakeries and Cafés')
 ```
 
-Text(0.5, 1.0, 'Manhattan Bakeries and Cafés')
+`Text(0.5, 1.0, 'Manhattan Bakeries and Cafés')`
 
 # 曼哈顿面包店与咖啡馆
 
 ![](img/bceb168784e25043b055828414392650_255_0.png)
 
 现在，我们将计算面包店和咖啡馆之间的成本矩阵，即运输成本矩阵。`ot.dist`将返回各位置之间的欧几里得距离平方。它也可以返回其他距离度量，例如曼哈顿距离。该成本矩阵也可以使用其他方法填充，例如前面示例中的预估配送时间，甚至是多种度量的融合。
+
+
 
 ```python
 C = ot.dist(bakery_pos, cafe_pos)
@@ -7668,6 +8241,7 @@ plt.tight_layout()
 ![](img/bceb168784e25043b055828414392650_256_0.png)
 
 矩阵图像中的红色单元格表示距离较远、因此运输成本较高的面包店和咖啡馆，而蓝色单元格则表示彼此距离较近的面包店和咖啡馆（基于欧几里得距离平方）。
+
 现在，让我们使用`ot.emd`来寻找解决方案。
 
 ```python
@@ -7677,7 +8251,7 @@ time_emd = time.time() - start
 print(time_emd, "seconds")
 ```
 
-0.0009844303131103516 seconds
+`0.0009844303131103516 seconds`
 
 现在让我们可视化解决方案。粗线应显示需要从一个面包店运输到另一个面包店的较大量可颂面包。
 
@@ -7726,26 +8300,42 @@ W = np.sum(ot_emd * C)
 print('Wasserstein loss (EMD) = {0:.2f}'.format(W))
 ```
 
-Wasserstein loss (EMD) = 10838179.41
+`Wasserstein loss (EMD) = 10838179.41`
 
 ## 练习
 
 1. 列出供应链部门的三个不同角色及其职责。
+
 2. 对于下面供应链周期的每个阶段，解释改进每个阶段将如何影响供应链。
+
    - 计划
+
    - 采购
+
    - 制造
+
    - 配送
+
    - 退货
+
 3. 列出三个供应链模型的例子并说明其优势。
+
 4. 定义牛鞭效应。
+
 5. 列出导致订单数量波动的三个潜在原因。
+
 6. 提供三个减少牛鞭效应的解决方案。
+
 7. 指出供应链管理中的三个不同挑战。
+
 8. 对于第7点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
+
 9. 使用几个产品的谷歌趋势数据进行需求预测：
+
    - 无檐小便帽
+
    - 托特包
+
    - 自行车
 
 观察产品趋势之间的差异，并确定哪种趋势和季节性更适合它们。
@@ -7753,24 +8343,36 @@ Wasserstein loss (EMD) = 10838179.41
 ## 参考文献
 
 1. Ashley M (2022) Understanding the Supply Chain Bullwhip Effect. https://www.truecommerce.com/blog/bullwhip-effect-supply-chain. Accessed 27 Apr 2023
+
 2. Brutlag J (2000) Aberrant behavior detection in time series for network monitoring. In: Proceedings of the 14th USENIX conference on System administration, pp 139–146
+
 3. Gaurav M (2022) Food delivery dataset. In: Kaggle. https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset. Accessed 27 Apr 2023
+
 4. Jason F (2022) Supply Chain Management (SCM): How It Works and Why It Is Important. https://www.investopedia.com/terms/s/scm.asp. Accessed 27 Apr 2023
+
 5. ravirajsinh45 (2020) casting product image data for quality inspection. https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product. Accessed 27 Apr 2023
+
 6. Rémi F, Nicolas C (2016) Introduction to Optimal Transport with Python & —POT Python Optimal Transport 0.8.2 documentation. https://pythonot.github.io/auto_examples/plot_Intro_OT.html#sphx-glr-auto-examples-plot-intro-ot-py. Accessed 27 Apr 2023
+
 7. Shehmir J (2023) Top 12 AI Use Cases for Supply Chain Optimization in 2023. https://research.aimultiple.com/supply-chain-ai/. Accessed 27 Apr 2023
+
 8. Stitchdiary (2017) The Bullwhip Effect. https://medium.com/@stitchdiary/the-bullwhip-effect-c40751d768ba. Accessed 27 Apr 2023
 
 # 第13章
+
 运营管理中的人工智能
 
 ## 学习成果
 
--   理解运营部门的角色与职责。
--   解释业务流程管理中执行的步骤。
--   解释六西格玛中执行的步骤。
--   识别人工智能可应用于运营管理的方式。
--   开发用于预测根本原因、预测机器故障和执行流程自动化的人工智能解决方案。
+- 理解运营部门的角色与职责。
+
+- 解释业务流程管理中执行的步骤。
+
+- 解释六西格玛中执行的步骤。
+
+- 识别人工智能可应用于运营管理的方式。
+
+- 开发用于预测根本原因、预测机器故障和执行流程自动化的人工智能解决方案。
 
 ## 13.1 运营管理简介
 
@@ -7781,8 +8383,11 @@ Wasserstein loss (EMD) = 10838179.41
 运营管理负责各种关键的组织决策。一些例子包括确定制造工厂的规模、项目管理流程以及维护信息技术基础设施。其他运营难题包括库存水平管理（涉及业务流程水平和原材料采购）、质量控制、人工处理和维护标准。
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2023
+
 T. T. Teoh, Y. J. Goh, *Artificial Intelligence in Business Management*,
+
 Machine Learning: Foundations, Methodologies, and Applications,
+
 https://doi.org/10.1007/978-981-99-4558-0_13
 
 257
@@ -7793,11 +8398,15 @@ https://doi.org/10.1007/978-981-99-4558-0_13
 
 业务流程管理的生命周期包括五个步骤，如图13.1所示：
 
-1.  设计和分析如何改进和优化流程的想法。
-2.  建模变更将如何影响流程和整个组织。
-3.  使用允许您轻松创建和编辑流程的软件来执行您的新流程。
-4.  监控和控制您的流程，以确保它们正常运行。
-5.  持续优化和完善您的实施。
+1. 设计和分析如何改进和优化流程的想法。
+
+2. 建模变更将如何影响流程和整个组织。
+
+3. 使用允许您轻松创建和编辑流程的软件来执行您的新流程。
+
+4. 监控和控制您的流程，以确保它们正常运行。
+
+5. 持续优化和完善您的实施。
 
 图13.1 业务流程管理[5]
 
@@ -7806,49 +8415,70 @@ https://doi.org/10.1007/978-981-99-4558-0_13
 ### 13.1.2 六西格玛
 
 六西格玛是一种管理方法，旨在通过识别当前流程中的问题来帮助提高商品和服务的质量。六西格玛的目标是在一百万个机会中实现少于3.4个缺陷或低效。
+
 DMAIC是实施六西格玛方法论最广泛使用的工具。它通过5个简单的步骤来改进制造流程，如图13.2所示：
+
 定义 – 测量 – 分析 – 改进 – 控制
 
--   **定义**：确定特定制造流程的问题以及如何改进它。确定要使用的适当工具或资源。
--   **测量**：量化流程的性能。这有助于找出提高性能的最佳前进道路。
--   **分析**：分析流程，找出哪里做错了或可以改进的地方。
--   **改进**：确定解决方案并确定最佳前进选项。
--   **控制**：在每个新流程中进行微小的更改，以便结果可以轻松地与之前的结果进行比较，以确定情况是否正在改善。
+- **定义**：确定特定制造流程的问题以及如何改进它。确定要使用的适当工具或资源。
+
+- **测量**：量化流程的性能。这有助于找出提高性能的最佳前进道路。
+
+- **分析**：分析流程，找出哪里做错了或可以改进的地方。
+
+- **改进**：确定解决方案并确定最佳前进选项。
+
+- **控制**：在每个新流程中进行微小的更改，以便结果可以轻松地与之前的结果进行比较，以确定情况是否正在改善。
 
 ### 13.1.3 供应链管理（SCM）与运营管理（OM）
 
 供应链管理和运营管理是两个密切相关的领域，两个领域的一些管理者都精通两者[4]。两种类型的管理者所处理的内容存在差异，包括他们监督组织的不同部分。如果您擅长组织、传递和管理信息，那么这两个领域中的任何一个都可能适合您。
+
 以下是供应链管理和运营管理之间的一些区别[4]：
 
--   **力量管理与职能管理**
-    供应链管理主要是管理商品和服务的流动。而运营管理主要是管理运营或职能。
+- **力量管理与职能管理**
+
+  供应链管理主要是管理商品和服务的流动。而运营管理主要是管理运营或职能。
 
 图13.2 六西格玛[6]
 
--   **公司内部关注与公司外部关注**
-    供应链管理主要关注发生在公司或贸易之外的事件，例如将产品交付到适当的区域、获取材料等，而运营管理主要关注发生在企业或贸易内部的事件。
--   **供应与流程**
-    供应链管理管理商品和产品的供应或移动，而运营管理管理商品和产品的流程。
--   **评估与规划**
-    供应链管理的大部分时间用于评估（即根据定性和定量标准分析和批准分销商）和可协商合同（即在各方之间创建合同）。
+- **公司内部关注与公司外部关注**
 
-相比之下，运营管理的大部分时间用于规划、指导、安排和执行。
+  供应链管理主要关注发生在公司或贸易之外的事件，例如将产品交付到适当的区域、获取材料等，而运营管理主要关注发生在企业或贸易内部的事件。
 
--   **供应链活动与发展活动**
-    供应链管理流程涉及所有供应链活动的设计、规划、执行、控制和监控。运营管理流程包括规划、协调和指导工作，从而促进发展。
--   **降低运营成本与增加收入**
-    供应链管理的好处包括降低运营成本、增加现金流、降低风险、改善质量控制等。运营管理的好处包括增加收入、提高员工敬业度、提高客户满意度、提高产品质量等。
--   **目标差异**
-    供应链管理的主要目标是增加产生的总价值、提高整体组织绩效、有效管理库存等，而运营管理的主要目标是利用组织资源开发产品、服务或商品、提高客户满意度以及按时提供所需质量的物品。
+- **供应与流程**
+
+  供应链管理管理商品和产品的供应或移动，而运营管理管理商品和产品的流程。
+
+- **评估与规划**
+
+  供应链管理的大部分时间用于评估（即根据定性和定量标准分析和批准分销商）和可协商合同（即在各方之间创建合同）。
+
+  相比之下，运营管理的大部分时间用于规划、指导、安排和执行。
+
+- **供应链活动与发展活动**
+
+  供应链管理流程涉及所有供应链活动的设计、规划、执行、控制和监控。运营管理流程包括规划、协调和指导工作，从而促进发展。
+
+- **降低运营成本与增加收入**
+
+  供应链管理的好处包括降低运营成本、增加现金流、降低风险、改善质量控制等。运营管理的好处包括增加收入、提高员工敬业度、提高客户满意度、提高产品质量等。
+
+- **目标差异**
+
+  供应链管理的主要目标是增加产生的总价值、提高整体组织绩效、有效管理库存等，而运营管理的主要目标是利用组织资源开发产品、服务或商品、提高客户满意度以及按时提供所需质量的物品。
 
 ## 13.2 运营管理中的人工智能
 
 人工智能可以通过高效利用数据来预测事件，以多种方式提高业务运营效率。这可以帮助运营经理减少员工完成的重复性工作量，或提供有助于降低组织成本的见解。人工智能应用于业务运营的一些示例如下：
 
-1.  **预测运营故障**：这有助于标记异常情况，使组织能够避免重大灾难。此类支持人工智能的系统应能够监控材料、机器和设备，以预测潜在故障。此外，它们还可以扩展到与客户交互的系统，例如订单和供应采购。
-2.  **自动化重复性流程**：由于将日常事务外包给“智能”技术，员工可以专注于更多增值工作，单位可以用更少的人员更高效地运行。
-3.  **预测故障原因**：经常发生的常见问题可以输入到这些智能算法中，这些算法可以帮助推荐处理运营过程中发生的事件的最佳方法。
-4.  **改进产品质量检查**：通过使用人工智能利用过去的数据训练模型来检测缺陷，可以在质量检查过程中标记异常，从而减少制造过程中的产品缺陷，从而提高制造过程的质量。
+1. **预测运营故障**：这有助于标记异常情况，使组织能够避免重大灾难。此类支持人工智能的系统应能够监控材料、机器和设备，以预测潜在故障。此外，它们还可以扩展到与客户交互的系统，例如订单和供应采购。
+
+2. **自动化重复性流程**：由于将日常事务外包给“智能”技术，员工可以专注于更多增值工作，单位可以用更少的人员更高效地运行。
+
+3. **预测故障原因**：经常发生的常见问题可以输入到这些智能算法中，这些算法可以帮助推荐处理运营过程中发生的事件的最佳方法。
+
+4. **改进产品质量检查**：通过使用人工智能利用过去的数据训练模型来检测缺陷，可以在质量检查过程中标记异常，从而减少制造过程中的产品缺陷，从而提高制造过程的质量。
 
 ## 13.3 人工智能在运维中的应用
 
@@ -7862,7 +8492,7 @@ IT运维每天会收到用户报告的大量服务事件。这些事件通常只
 
 例如，表象可能是用户看到一条消息：“我们无法保存您的更改。请联系管理员。”这可能是由于数据库没有磁盘空间造成的。IT运维人员需要时间来找出根本原因，而这个调查过程可能会显著影响解决时间。这可能需要其他专家的帮助，可能是开发人员或产品供应商，这可能会延长解决时间。人工智能可以通过观察表象并帮助对可能的根本原因进行数据驱动的猜测，从而帮助员工更快地修复根本原因。在这个例子中，我们将构建一个AI模型，该模型可以利用从日志中提取的特征来帮助预测所面临问题的根本原因。
 
-我们将使用的数据名为 `root_cause_analysis.csv`。可以从[1]获取：
+我们将使用的数据名为`root_cause_analysis.csv`。可以从[1]获取：
 
 https://www.kaggle.com/datasets/aryashah2k/datasets-in-it-ops-applied-ai.
 
@@ -7872,9 +8502,11 @@ https://www.kaggle.com/datasets/aryashah2k/datasets-in-it-ops-applied-ai.
 
 我们将首先加载数据集并对其进行预处理，使其准备好供机器学习使用。
 
-首先，我们使用 `read_csv` 方法将CSV加载到Pandas数据框中。然后，我们打印数据框的数据类型和内容，以检查加载是否成功。
+首先，我们使用`read_csv`方法将CSV加载到Pandas数据框中。然后，我们打印数据框的数据类型和内容，以检查加载是否成功。
 
-接下来，我们需要将数据转换为可用的格式。在这种情况下，根本原因是文本，需要转换为整数。我们将使用Scikit-learn中的标签编码器将根本原因转换为整数。然后，我们将特征分离为X，标签分离为Y。
+
+
+接下来，我们需要将数据转换为可用的格式。在这种情况下，根本原因是文本，需要转换为整数。我们将使用`Scikit-learn`中的标签编码器将根本原因转换为整数。然后，我们将特征分离为`X`，标签分离为`Y`。
 
 ```python
 # Importing necessary libraries
@@ -7938,7 +8570,8 @@ Shape of feature variables : (1000, 7)
 Shape of target variable : (1000,)
 ```
 
-让我们创建一个决策树模型，根据表象预测根本原因。决策树模型允许我们追溯可能导致观察到的错误的各种条件。为了用一个更简单的例子来说明这一点，我们将 `max_depth` 设置为3，并可视化训练好的模型。
+让我们创建一个决策树模型，根据表象预测根本原因。决策树模型允许我们追溯可能导致观察到的错误的各种条件。为了用一个更简单的例子来说明这一点，我们将`max_depth`设置为3，并可视化训练好的模型。
+
 为了测试，我们将留出20%的记录用于评估我们的模型。
 
 ```python
@@ -7965,7 +8598,7 @@ Accuracy score: 73.50%
 
 ![](img/bceb168784e25043b055828414392650_268_0.png)
 
-深度为3时，该树能够很好地隔离某些网络延迟的情况。在基尼系数为0.039且训练样本包含类别[3, 0, 148]的叶节点中，这些情况被定义为DELAY为True，但CPU_LOAD和MEMORY_LOAD均为False。这是合理的，因为错误不是由计算机引起的，而是网络问题。
+深度为3时，该树能够很好地隔离某些网络延迟的情况。在基尼系数为0.039且训练样本包含类别[3, 0, 148]的叶节点中，这些情况被定义为`DELAY`为True，但`CPU_LOAD`和`MEMORY_LOAD`均为False。这是合理的，因为错误不是由计算机引起的，而是网络问题。
 
 在上面的例子中，为了简单可视化，我们将模型限制为仅深度为3。但正因为如此，它只能查看3个二进制特征。我们现在将移除此限制，并执行k折交叉验证来估计训练模型的预期准确率。K折交叉验证使用5种不同的数据划分训练5个模型。完成后，我们可以计算5个模型的平均准确率，以可靠地估计模型部署时的性能。
 
@@ -7997,11 +8630,11 @@ Accuracy score: 86.00%
 
 我们当前的模型正确预测了86%的测试集。现在我们将演示如何使用此模型来预测根本原因。
 
-既然我们已经开发了一个根因分析模型，我们可以用它来预测新事件的原因。当新事件发生时，我们可以识别事件的表象并在此填充相关的特征变量，如CPU负载、内存负载、延迟和错误代码。
+既然我们已经开发了一个根因分析模型，我们可以用它来预测新事件的原因。当新事件发生时，我们可以识别事件的表象并在此填充相关的特征变量，如`CPU_LOAD`、`MEMORY_LOAD`、`DELAY`和错误代码。
 
-然后将这些特征传递给模型的预测函数，该函数将返回根本原因的类别预测。然后，该类别将被转换为根本原因，在本例中可能是DATABASE_ISSUE、MEMORY或NETWORK_DELAY。
+然后将这些特征传递给模型的预测函数，该函数将返回根本原因的类别预测。然后，该类别将被转换为根本原因，在本例中可能是`DATABASE_ISSUE`、`MEMORY`或`NETWORK_DELAY`。
 
-在下面的例子中，我们演示了当CPU_LOAD较高且ERROR_1003出现时，很可能是由于MEMORY问题。这可以帮助IT运维人员通过检查服务器内存来快速尝试隔离问题。
+在下面的例子中，我们演示了当`CPU_LOAD`较高且`ERROR_1003`出现时，很可能是由于`MEMORY`问题。这可以帮助IT运维人员通过检查服务器内存来快速尝试隔离问题。
 
 ```python
 CPU_LOAD=1
@@ -8024,7 +8657,7 @@ print(label_encoder.inverse_transform(prediction))
 
 改进的根因分析有可能帮助加快解决IT运维问题的时间，因为员工能够更快地识别和修复问题。
 
-### 13.3.2 预测性维护
+## 13.3.2 预测性维护
 
 预测性维护软件运用数据科学和预测分析来预估设备何时可能发生故障，从而在问题出现之前安排补救性维护。其目标是在最便捷且最具成本效益的时间规划维护，以在设备受损前，尽可能最大化设备的使用寿命。
 
@@ -8042,12 +8675,17 @@ print(label_encoder.inverse_transform(prediction))
 
 已在`aps_failure_training_set_processed_8bit.csv`和`aps_failure_test_set_processed_8bit.csv`中应用的数据预处理步骤如下：
 
-1.  将“na”等缺失字段替换为NaN。
-2.  对于使用双曲正切函数`tanh()`作为激活函数的神经网络模型，将二值列“class”映射为{−1,1}，而非1和0。
-3.  分别使用`fancyimpute` Python包的K近邻估计填充训练和测试数据中的缺失字段。
-4.  在训练数据中将特征列归一化为零均值、单位方差。将为训练数据计算的归一化系数应用于测试数据。
-5.  将特征列裁剪到[-1, 1]范围，以减弱异常值的影响。
-6.  降低数据精度，使每个值能放入单个字节。在此步骤之前，所有字段都在[-1, 1]范围内，且为`np.float32`数据类型。在此步骤之后，它们位于[-0.9921875, 0.9921875]范围内。
+1. 将“na”等缺失字段替换为`NaN`。
+
+2. 对于使用双曲正切函数`tanh()`作为激活函数的神经网络模型，将二值列“class”映射为{−1,1}，而非1和0。
+
+3. 分别使用`fancyimpute` Python包的K近邻估计填充训练和测试数据中的缺失字段。
+
+4. 在训练数据中将特征列归一化为零均值、单位方差。将为训练数据计算的归一化系数应用于测试数据。
+
+5. 将特征列裁剪到[-1, 1]范围，以减弱异常值的影响。
+
+6. 降低数据精度，使每个值能放入单个字节。在此步骤之前，所有字段都在[-1, 1]范围内，且为`np.float32`数据类型。在此步骤之后，它们位于[-0.9921875, 0.9921875]范围内。
 
 让我们从导入数据开始。
 
@@ -8085,9 +8723,11 @@ print("cost of not checking trucks:", ignore_breakdowns_cost, "dollars")
 print("minimum cost is", min(check_all_trucks_cost, ignore_breakdowns_cost), "dollars per", len(y_test), "truck-days")
 ```
 
+```
 cost of checking all trucks everyday: 187500 dollars
 cost of not checking trucks: 156250 dollars
 minimum cost is 156250 dollars per 16000 truck-days
+```
 
 根据我们的计算，如果不检查任何卡车，仅在故障后进行修理，公司产生的成本将是156250美元。利用人工智能预测故障发生的可能性，我们可以尝试降低维护卡车车队的成本。
 
@@ -8098,7 +8738,9 @@ model.fit(X_train, y_train)
 print("Test Accuracy: {:.4f}%".format(model.score(X_test, y_test) * 100))
 ```
 
+```
 Test Accuracy: 98.9500%
+```
 
 在这种情况下，我们开发了一个准确率达到98.95%的模型。这看起来很好，但实际上，常规准确率可能无法很好地代表数据，因为无故障的情况比有故障的情况更多。相反，我们应该使用平衡准确率分数指标，它计算每个类别的准确率分数并取平均值，使所有类别获得相等的权重。
 
@@ -8109,10 +8751,11 @@ print()
 print("Balanced accuracy score: {:.4f}%".format(balanced_accuracy_score(y_test, model.predict(X_test)) * 100))
 ```
 
+```
 Number of operational truck-days: 15625
 Number of breakdowns: 375
-
 Balanced accuracy score: 83.5861%
+```
 
 ```python
 predictions = model.predict(X_test)
@@ -8122,10 +8765,15 @@ cost = fp * cost_1 + fn * cost_2
 print("cost is", cost, "dollars per", len(y_test), "truck-days")
 ```
 
+```
 cost is 61460 dollars per 16000 truck-days
+```
 
 使用当前模型，我们已将每16000个卡车日的运营成本从156250美元降低到61460美元。
-已知数据不平衡，无故障情况比有故障情况多59倍，模型会倾向于预测没有故障。因此，我们可以通过应用SMOTE来尝试减少这种影响，通过在故障特征之间插值创建更多合成样本来增加代表性不足的类别的样本。
+
+
+
+已知数据不平衡，无故障情况比有故障情况多59倍，模型会倾向于预测没有故障。因此，我们可以通过应用`SMOTE`来尝试减少这种影响，通过在故障特征之间插值创建更多合成样本来增加代表性不足的类别的样本。
 
 ```python
 from imblearn.over_sampling import SMOTE
@@ -8143,14 +8791,15 @@ cost = fp * cost_1 + fn * cost_2
 print("cost is", cost, "dollars per", len(y_test), "truck-days")
 ```
 
-Balanced accuracy score: 95.3696%
-cost is 16470 dollars per 16000 truck-days
+`Balanced accuracy score: 95.3696%`
+
+`cost is 16470 dollars per 16000 truck-days`
 
 ```python
 print("cost savings in percent = {:.4f}%".format((1 - cost/min(check_all_trucks_cost, ignore_breakdowns_cost)) * 100))
 ```
 
-cost savings in percent = 89.4592%
+`cost savings in percent = 89.4592%`
 
 在考虑了类别不平衡之后，我们能够进一步将成本降低到每16000个卡车日16470美元。通过这个例子，我们证明了为预测性维护训练的模型能够将运营成本降低89.45%。
 
@@ -8158,43 +8807,43 @@ cost savings in percent = 89.4592%
 
 通过使用人工智能进行流程自动化，运营可以进一步精简。与其让人类执行平凡和重复性的任务，我们可以通过使用机器人流程自动化来自动化这些任务。
 
-机器人流程自动化（RPA）是一种通过使用模拟人类动作的机器人来自动化数字操作的技术。机器人可以模仿和学习基于规则的动作，并以与人类相同的方式与任何系统或程序交互。另一方面，RPA机器人可以全天候工作而不疲劳，并且在程序中不会像人类那样表现出偏见。人工智能被用于RPA中，以帮助处理来自各种媒体（如文本、图像、网页、PDF和视频）的半结构化和非结构化数据。例如，光学字符识别是应用于RPA中最常见的人工智能形式之一，用于识别扫描文档上的打印和手写字符。
+机器人流程自动化（`RPA`）是一种通过使用模拟人类动作的机器人来自动化数字操作的技术。机器人可以模仿和学习基于规则的动作，并以与人类相同的方式与任何系统或程序交互。另一方面，`RPA`机器人可以全天候工作而不疲劳，并且在程序中不会像人类那样表现出偏见。人工智能被用于`RPA`中，以帮助处理来自各种媒体（如文本、图像、网页、`PDF`和视频）的半结构化和非结构化数据。例如，光学字符识别是应用于`RPA`中最常见的人工智能形式之一，用于识别扫描文档上的打印和手写字符。
 
-因此，RPA服务已成为业务运营的重要组成部分。许多企业运营职责，包括市场营销、信息技术（IT）、调度和时间跟踪，都可以实现自动化。IT系统作为任何公司的支柱，是RPA技术的最大受益者。
+因此，`RPA`服务已成为业务运营的重要组成部分。许多企业运营职责，包括市场营销、信息技术（`IT`）、调度和时间跟踪，都可以实现自动化。`IT`系统作为任何公司的支柱，是`RPA`技术的最大受益者。
 
-在本例中，我们将介绍如何使用UiPath [3]通过RPA自动化表单填写过程。
+在本例中，我们将介绍如何使用`UiPath` [3]通过`RPA`自动化表单填写过程。
 
--   步骤1：让我们首先创建一个包含虚假个人详细信息的csv文件，如下图13.3所示。Google表单将使用这些数据填充。
--   步骤2：打开你的UiPath工作室，点击“Process”，如图13.4所示。
--   步骤3：为你的流程选择一个名称，然后点击“Create”按钮，如图13.5所示。
--   步骤4：点击“Open Main Workflow”，如图13.6所示。
--   步骤5：点击“Drop Activity Here”，然后从活动框中搜索“Sequence”活动，如图13.7所示。
+- 步骤1：让我们首先创建一个包含虚假个人详细信息的`csv`文件，如下图13.3所示。`Google`表单将使用这些数据填充。
+- 步骤2：打开你的`UiPath`工作室，点击“Process”，如图13.4所示。
+- 步骤3：为你的流程选择一个名称，然后点击“Create”按钮，如图13.5所示。
+- 步骤4：点击“Open Main Workflow”，如图13.6所示。
+- 步骤5：点击“Drop Activity Here”，然后从活动框中搜索“Sequence”活动，如图13.7所示。
 
 ## 13.3 人工智能在运营中的应用
 
-第6步：选择一个序列活动后，点击“在此处放置活动”，搜索“读取CSV”活动，并按图13.8所示添加它。“读取CSV”活动用于读取CSV文件。
+第6步：选择一个序列活动后，点击“在此处放置活动”，搜索“读取CSV”活动，并按图13.8所示添加它。“读取CSV”活动用于读取`CSV`文件。
 
-第7步：点击文件夹图标，提供CSV文件的地址。然后，通过点击“+”图标，再点击“创建变量”，创建一个新的输出变量，如图13.9所示。勾选CSV表头文件，这样我们就可以使用CSV的表头，例如“姓名”、“地址”和“联系方式”。
+第7步：点击文件夹图标，提供`CSV`文件的地址。然后，通过点击“+”图标，再点击“创建变量”，创建一个新的输出变量，如图13.9所示。勾选`CSV`表头文件，这样我们就可以使用`CSV`的表头，例如“姓名”、“地址”和“联系方式”。
 
 第8步：将变量命名为`data`并按回车键，如图13.10所示。
 
-第9步：现在，通过点击“+”按钮并在搜索栏中搜索，添加“遍历每一行”活动，如图13.11所示。这将允许我们逐行处理CSV文件的每一行。
+第9步：现在，通过点击“+”按钮并在搜索栏中搜索，添加“遍历每一行”活动，如图13.11所示。这将允许我们逐行处理`CSV`文件的每一行。
 
 第10步：在“遍历”下，提供一个名为`CurrentRow`的迭代变量，如图13.12所示。在“输入”下，点击我们之前在`read_csv`过程中定义的`data`变量。
 
-第11步：现在，在你选择的浏览器中打开要填写的Google表单链接，如图13.13所示。
+第11步：现在，在你选择的浏览器中打开要填写的`Google`表单链接，如图13.13所示。
 
 第12步：现在，在每个行活动的主体中，点击“+”按钮并添加“使用应用程序/浏览器”活动，如图13.14所示。这将允许我们打开浏览器。
 
 第13步：点击“指示要自动化的应用程序”按钮，如图13.15所示。
 
-第14步：在“浏览器URL”下提供Google表单链接。点击“+”号，搜索“键入”活动，并将其添加到序列中，如图13.16所示。在此示例中，我们将创建3组“键入”活动，因为我的Google表单中有3个字段，但你可以根据需要添加任意数量。
+第14步：在“浏览器URL”下提供`Google`表单链接。点击“+”号，搜索“键入”活动，并将其添加到序列中，如图13.16所示。在此示例中，我们将创建3组“键入”活动，因为我的`Google`表单中有3个字段，但你可以根据需要添加任意数量。
 
-第15步：首先确保你的Google表单已在UiPath的后台打开，然后点击“在Edge中指示”（图13.17）。
+第15步：首先确保你的`Google`表单已在`UiPath`的后台打开，然后点击“在Edge中指示”（图13.17）。
 
 第16步：点击网页上要键入/添加数据的字段，并将其锚定到某个描述性内容上，如图13.18所示。
 
-第17步：键入`CurrentRow("Name").ToString`以引用CSV文件中的“姓名”变量，如图13.19所示。对所有需要“键入活动”操作的字段重复步骤14到17。
+第17步：键入`CurrentRow("Name").ToString`以引用`CSV`文件中的“姓名”变量，如图13.19所示。对所有需要“键入活动”操作的字段重复步骤14到17。
 
 第18步：现在搜索“点击活动”并按图13.20所示添加它。
 
@@ -8204,9 +8853,9 @@ cost savings in percent = 89.4592%
 
 第21步：选择“关闭标签页”以关闭表单，如图13.23所示。
 
-第22步：现在我们的流程已准备就绪，你只需点击绿色的“播放”按钮即可运行。RPA脚本将读取CSV文件中所有可用的行，并将它们逐一填入Google表单，无需任何人工交互。
+第22步：现在我们的流程已准备就绪，你只需点击绿色的“播放”按钮即可运行。`RPA`脚本将读取`CSV`文件中所有可用的行，并将它们逐一填入`Google`表单，无需任何人工交互。
 
-此示例演示了如何使用RPA来自动化重复性任务，例如将详细信息填入Google表单。RPA还有许多其他有用的应用，例如发票自动化、员工入职、工资自动化等等。各种业务运营的自动化可以帮助减少人类完成的任务量，从而提高整个业务的运营效率。
+此示例演示了如何使用`RPA`来自动化重复性任务，例如将详细信息填入`Google`表单。`RPA`还有许多其他有用的应用，例如发票自动化、员工入职、工资自动化等等。各种业务运营的自动化可以帮助减少人类完成的任务量，从而提高整个业务的运营效率。
 
 ## 练习
 
@@ -8215,7 +8864,7 @@ cost savings in percent = 89.4592%
 3. 解释六西格玛的目的，并列出涉及的五个步骤。
 4. 识别运营管理中的三个不同挑战。
 5. 对于第4点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
-6. 开发一个流程自动化机器人，该机器人可以使用UiPath帮助创建新账户并发送确认电子邮件。
+6. 开发一个流程自动化机器人，该机器人可以使用`UiPath`帮助创建新账户并发送确认电子邮件。
 
 ## 参考文献
 
@@ -8228,6 +8877,7 @@ cost savings in percent = 89.4592%
 7. UCIML (2016) 斯堪尼亚卡车的空气压力系统故障。https://www.kaggle.com/datasets/uciml/aps-failure-at-scania-trucks-data-set。访问于2023年4月27日
 
 # 第14章
+
 ## 人工智能在公司财务中的应用
 
 **学习成果：**
@@ -8266,30 +8916,34 @@ cost savings in percent = 89.4592%
 将人工智能应用于企业金融至关重要。企业金融投资和交易是企业活动的关键形式，不仅对特定行业，而且对国家和地区经济，乃至整个社会都有重大影响。
 
 - (1) **流程自动化**
+
 流程自动化可用于财务部门，以简化重复性流程。通过提取信息并验证交易的合法性来处理索赔，可以使用人工智能和机器人流程自动化来检测和识别发票中的文本。文档也可以被分类，以便正确标记并路由到合适的团队。此类示例有助于减少财务团队花费的时间，并使他们能够执行更复杂的任务。
 
 - (2) **信用违约**
+
 破产和违约是公司面临的重大风险，因为它们可能永远无法收回提供服务所得的现金，甚至无法收回借给债务人的资本。我们可以利用人工智能来预测破产，同时考虑与我们交易的公司的财务状况。更高的违约预测准确性将使企业能够更好地预测并计划有效地收回款项。
 
 - (3) **欺诈检测**
+
 欺诈是企业面临的另一种财务风险。企业可能因不良行为者进行的欺诈交易而损失金钱或库存。退款欺诈就是一个例子，客户在收到货物后，通过退款流程直接向支付处理器请求退款，而未通知企业。此类情况会导致库存损失，因为成本将由企业承担。人工智能可用于通过标记潜在的欺诈活动并提供交易是否为欺诈的概率来降低此类风险。
 
 - (4) **执行监管**
+
 业务运营需要遵守所在国家的金融法规，不遵守这些法规可能会给企业带来有害后果。其中一个例子是反洗钱法，该法旨在防止非法资金被伪装成合法交易。在这种情况下，人工智能可用于通过协助身份验证和进行客户尽职调查来帮助遵守监管要求。
 
 ## 14.3 人工智能在企业金融中的应用
 
 ### 14.3.1 违约预测
 
-信用风险建模是评估借款人违约可能性的过程[2]。这是通过从先前借款人的历史数据中提取见解来实现的。银行和其他金融机构利用信用风险模型来改进其关于向谁贷款、贷款多少以及何时收回的决策过程。同样，企业可以应用相同的技术来确定其客户对企业（B2B）信用交易的信用风险。
+信用风险建模是评估借款人违约可能性的过程[2]。这是通过从先前借款人的历史数据中提取见解来实现的。银行和其他金融机构利用信用风险模型来改进其关于向谁贷款、贷款多少以及何时收回的决策过程。同样，企业可以应用相同的技术来确定其客户对企业（`B2B`）信用交易的信用风险。
 
 当企业更好地理解导致借款人违约风险的因素时，他们就能就向谁贷款、提供多少贷款以及何时收回做出更明智的决策。他们实现这一目标的一种方法是通过使用机器学习来提高其预测信用风险的能力。机器学习模型能够从过去的数据中提取见解，并识别可能违约的客户。此外，使用机器学习的算法可以随着时间的推移从数据中获取新知识，这使它们能够在收集更多数据时改进预测。
 
-在本练习中，我们将预测一家公司是否会破产，从而违约支付。我们将使用带有SMOTE的支持向量机来实现这一目标。
+在本练习中，我们将预测一家公司是否会破产，从而违约支付。我们将使用带有`SMOTE`的支持向量机来实现这一目标。
 
 首先，让我们开始下载和导入数据。我们将使用的数据集可以从[3]获取：https://www.kaggle.com/datasets/lupitaastari/bankruptcy?select=bankruptcy_Train.csv。
 
-我们将把bankruptcy_Train中提供的数据分为训练集和测试集，因为提供的测试集没有为我们提供标签来验证我们的模型在预测破产方面的成功程度。
+我们将把`bankruptcy_Train`中提供的数据分为训练集和测试集，因为提供的测试集没有为我们提供标签来验证我们的模型在预测破产方面的成功程度。
 
 ```python
 import pandas as pd
@@ -8310,19 +8964,31 @@ df
 | 3 | -0.069376 | 0.044641 | -0.181684 | -0.140032 | 0.007477 | -0.010915 | -0.005599 | -0.462971 | -0.286746 | -0.085266 | ... | 0.010683 | 0.005384 | -0.010840 | 0.001381 | -0.042828 | -0.350519 | 0.002969 | -0.554685 | -0.046823 | 0 |
 | 4 | 0.236424 | -0.051912 | 0.678337 | -0.014680 | 0.007879 | -0.016047 | 0.057418 | 0.097183 | 0.423405 | 0.076880 | ... | 0.010970 | 0.025295 | -0.011056 | -0.022535 | -0.035892 | -0.181557 | -0.015623 | -0.027841 | -0.023694 | 0 |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
+
+
+
 | 9995 | -0.079533 | 0.034814 | -0.492082 | -0.189873 | 0.006687 | -0.006462 | -0.008582 | -0.374739 | -0.372026 | -0.034110 | ... | 0.009554 | 0.003007 | -0.009712 | -0.020924 | 0.068399 | -0.214478 | -0.013915 | -0.173939 | -0.046788 | 0 |
+
 | 9996 | -0.081046 | -0.095260 | 0.184167 | 0.021280 | 0.007497 | -0.034968 | -0.009689 | 0.689695 | -0.393121 | 0.123218 | ... | 0.009243 | 0.002485 | -0.009400 | -0.023095 | -0.033498 | -0.205796 | -0.015174 | -0.073056 | -0.027236 | 0 |
+
 | 9997 | -0.230571 | 0.061341 | -0.830634 | -0.222373 | 0.006716 | -0.013742 | -0.042210 | -0.471830 | -0.351828 | -0.084068 | ... | 0.009841 | -0.025046 | -0.009998 | -0.007919 | -0.043455 | 0.019740 | -0.011736 | -0.291624 | -0.033580 | 0 |
+
 | 9998 | -0.108156 | 0.029524 | 0.102420 | -0.042692 | 0.008123 | -0.018374 | -0.013544 | -0.355796 | -0.480877 | -0.026274 | ... | 0.009595 | -0.000439 | -0.009101 | 0.001381 | -0.042828 | -0.350519 | 0.002969 | -0.554685 | -0.046823 | 0 |
+
 | 9999 | -0.068674 | -0.081793 | 0.734155 | 0.039538 | 0.007850 | 0.001952 | -0.005791 | 0.293253 | -0.398417 | 0.066852 | ... | 0.009162 | 0.003478 | -0.009319 | -0.022535 | -0.035892 | -0.181557 | -0.015623 | -0.027841 | -0.023694 | 0 |
 
 ## 14.3 人工智能在公司金融中的应用
 
 ... ... ... ... ... ... ... ...
+
 9995 -0.016201 -0.043479 -0.320006 0.002964 -0.554635 -0.043685 0
+
 9996 -0.021760 -0.040991 0.081487 -0.017605 0.275468 -0.040571 0
+
 9997 -0.009408 -0.038734 -0.250595 -0.005232 -0.463932 -0.040395 0
+
 9998 -0.005170 -0.022103 -0.298745 -0.013596 -0.194810 -0.043671 0
+
 9999 -0.023124 -0.015060 -0.029375 -0.018460 0.503620 -0.017615 0
 
 [10000 行 x 65 列]
@@ -8436,7 +9102,7 @@ pd.value_counts(df["class"])[1] / pd.value_counts(df["class"])[0]
 0.020720628763907317
 ```
 
-让我们将数据拆分为特征 (X) 和标签 (Y)。
+让我们将数据拆分为特征 (`X`) 和标签 (`Y`)。
 
 ```python
 from collections import Counter
@@ -8491,7 +9157,7 @@ array([0.99846861, 0.        ])
 
 SMOTE 的工作原理是选择特征空间中两个相近的样本，计算它们在特征空间中的一条线，并通过沿该线采样一个新点来生成一个新点。
 
-具体来说，首先从少数类中随机选择一个样本。然后我们为该样本搜索其 k 个最近邻。从这些选定的邻居中选择一个，并在特征空间中两个示例之间的选定点随机创建一个新示例。
+具体来说，首先从少数类中随机选择一个样本。然后我们为该样本搜索其 `k` 个最近邻。从这些选定的邻居中选择一个，并在特征空间中两个示例之间的选定点随机创建一个新示例。
 
 让我们看看它是如何工作的。
 
@@ -8596,11 +9262,19 @@ df.head()
 数据概览:
 
 | Time | V1 | V2 | V3 | V4 | V5 | V6 | V7 | V8 | V9 | ... | V21 | V22 | V23 | V24 | V25 | V26 | V27 | V28 | Amount | Class |
+
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+
+
 | 0 | 0.0 | -1.359807 | -0.072781 | 2.536347 | 1.378155 | -0.338321 | 0.462388 | 0.239599 | 0.098698 | 0.363787 | ... | -0.018307 | 0.277838 | -0.110474 | 0.066928 | 0.128539 | -0.189115 | 0.133558 | -0.021053 | 149.62 | 0 |
+
 | 1 | 0.0 | 1.191857 | 0.266151 | 0.166480 | 0.448154 | 0.060018 | -0.082361 | -0.078803 | 0.085102 | -0.255425 | ... | -0.225775 | -0.638672 | 0.101288 | -0.339846 | 0.167170 | 0.125895 | -0.008983 | 0.014724 | 2.69 | 0 |
+
 | 2 | 1.0 | -1.358354 | -1.340163 | 1.773209 | 0.379780 | -0.503198 | 1.800499 | 0.791461 | 0.247676 | -1.514654 | ... | 0.247998 | 0.771679 | 0.909412 | -0.689281 | -0.327642 | -0.139097 | -0.055353 | -0.059752 | 378.66 | 0 |
+
 | 3 | 1.0 | -0.966272 | -0.185226 | 1.792993 | -0.863291 | -0.010309 | 1.247203 | 0.237609 | 0.377436 | -1.387024 | ... | -0.108300 | 0.005274 | -0.190321 | -1.175575 | 0.647376 | -0.221929 | 0.062723 | 0.061458 | 123.50 | 0 |
+
 | 4 | 2.0 | -1.158233 | 0.877737 | 1.548718 | 0.403034 | -0.407193 | 0.095921 | 0.592941 | -0.270533 | 0.817739 | ... | -0.009431 | 0.798278 | -0.137458 | 0.141267 | -0.206010 | 0.502292 | 0.219422 | 0.215153 | 69.99 | 0 |
 
 [5 行 x 31 列]
@@ -8655,60 +9329,105 @@ df.describe()
 ```
 
 | | Time | V1 | V2 | V3 | V4 |
+
 |---|---|---|---|---|---|
+
 | count | 284807.000000 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 |
+
 | mean | 94813.859575 | 1.168375e-15 | 3.416908e-16 | -1.379537e-15 | 2.074095e-15 |
+
 | std | 47488.145955 | 1.958696e+00 | 1.651309e+00 | 1.516255e+00 | 1.415869e+00 |
+
 | min | 0.000000 | -5.640751e+01 | -7.271573e+01 | -4.832559e+01 | -5.683171e+00 |
+
 | 25% | 54201.500000 | -9.203734e-01 | -5.985499e-01 | -8.903648e-01 | -8.486401e-01 |
+
 | 50% | 84692.000000 | 1.810880e-02 | 6.548556e-02 | 1.798463e-01 | -1.984653e-02 |
+
 | 75% | 139320.500000 | 1.315642e+00 | 8.037239e-01 | 1.027196e+00 | 7.433413e-01 |
+
 | max | 172792.000000 | 2.454930e+00 | 2.205773e+01 | 9.382558e+00 | 1.687534e+01 |
 
 | | V5 | V6 | V7 | V8 | V9 |
+
 |---|---|---|---|---|---|
+
 | count | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 |
+
 | mean | 9.604066e-16 | 1.487313e-15 | -5.556467e-16 | 1.213481e-16 | -2.406331e-15 |
+
 | std | 1.380247e+00 | 1.332271e+00 | 1.237094e+00 | 1.194353e+00 | 1.098632e+00 |
+
 | min | -1.137433e+02 | -2.616051e+01 | -4.355724e+01 | -7.321672e+01 | -1.343407e+01 |
+
 | 25% | -6.915971e-01 | -7.682956e-01 | -5.540759e-01 | -2.086297e-01 | -6.430976e-01 |
+
 | 50% | -5.433583e-02 | -2.741871e-01 | 4.010308e-02 | 2.235804e-02 | -5.142873e-02 |
+
 | 75% | 6.119264e-01 | 3.985649e-01 | 5.704361e-01 | 3.273459e-01 | 5.971390e-01 |
+
 | max | 3.480167e+01 | 7.330163e+01 | 1.205895e+02 | 2.000721e+01 | 1.559499e+01 |
 
 ... V21 V22 V23 V24
 
 | | | | | |
+
 |---|---|---|---|---|
+
 | 计数 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 |
+
 | 均值 | 1.654067e-16 | -3.568593e-16 | 2.578648e-16 | 4.473266e-15 |
+
 | 标准差 | 7.345240e-01 | 7.257016e-01 | 6.244603e-01 | 6.056471e-01 |
+
 | 最小值 | -3.483038e+01 | -1.093314e+01 | -4.480774e+01 | -2.836627e+00 |
+
 | 25% | -2.283949e-01 | -5.423504e-01 | -1.618463e-01 | -3.545861e-01 |
+
 | 50% | -2.945017e-02 | 6.781943e-03 | -1.19293e-02 | 4.097606e-02 |
+
 | 75% | 1.863772e-01 | 5.285536e-01 | 1.476421e-01 | 4.395266e-01 |
+
 | 最大值 | 2.720284e+01 | 1.050309e+01 | 2.252841e+01 | 4.584549e+00 |
 
 | | V25 | V26 | V27 | V28 | 金额 |
+
 |---|---|---|---|---|---|
+
 | 计数 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 | 2.848070e+05 | 284807.000000 |
+
 | 均值 | 5.340915e-16 | 1.683437e-15 | -3.660091e-16 | -1.227390e-16 | 88.349619 |
+
 | 标准差 | 5.212781e-01 | 4.822270e-01 | 4.036325e-01 | 3.300833e-01 | 250.120109 |
+
 | 最小值 | -1.029540e+01 | -2.604551e+00 | -2.256568e+01 | -1.543008e+01 | 0.000000 |
+
 | 25% | -3.171451e-01 | -3.269839e-01 | -7.083953e-02 | -5.295979e-02 | 5.600000 |
+
 | 50% | 1.659350e-02 | -5.213911e-02 | 1.342146e-03 | 1.124383e-02 | 22.000000 |
+
 | 75% | 3.507156e-01 | 2.409522e-01 | 9.104512e-02 | 7.827995e-02 | 77.165000 |
+
 | 最大值 | 7.519589e+00 | 3.517346e+00 | 3.161220e+01 | 3.384781e+01 | 25691.160000 |
 
 | 类别 |
+
 |---|
+
 | 计数 284807.000000 |
+
 | 均值 0.001727 |
+
 | 标准差 0.041527 |
+
 | 最小值 0.000000 |
+
 | 25% 0.000000 |
+
 | 50% 0.000000 |
+
 | 75% 0.000000 |
+
 | 最大值 1.000000 |
 
 [8 行 x 31 列]
@@ -8805,6 +9524,8 @@ plt.show()
 ![](img/bceb168784e25043b055828414392650_303_8.png)
 
 ![](img/bceb168784e25043b055828414392650_303_9.png)
+
+
 
 ![](img/bceb168784e25043b055828414392650_303_10.png)
 
@@ -8912,29 +9633,29 @@ Balanced Accuracy Score: 0.947
 
 ## 参考文献
 
-- 1. Team IE (2023) What is the role of the finance department in business? In: Indeed. https://sg.indeed.com/career-advice/career-development/role-of-finance-department. Accessed 27 Apr 2023
-- 2. Ajitesh K (2022) Credit risk modeling and machine learning use cases—data analytics. https://vitalflux.com/credit-risk-modeling-machine-learning-use-cases/. Accessed 27 Apr 2023
+1. Team IE (2023) What is the role of the finance department in business? In: Indeed. https://sg.indeed.com/career-advice/career-development/role-of-finance-department. Accessed 27 Apr 2023
 
-## 参考文献
+2. Ajitesh K (2022) Credit risk modeling and machine learning use cases—data analytics. https://vitalflux.com/credit-risk-modeling-machine-learning-use-cases/. Accessed 27 Apr 2023
 
-3.  Lupitaastari (2020) 破产数据集。载于：Kaggle。https://www.kaggle.com/datasets/lupitaastari/bankruptcy。访问于 2023 年 4 月 27 日
+3. Lupitaastari (2020) 破产数据集。载于：Kaggle。https://www.kaggle.com/datasets/lupitaastari/bankruptcy。访问于 2023 年 4 月 27 日
 
-4.  Team F (2022) 拒付欺诈：是什么以及如何预防。https://www.forter.com/blog/chargeback-fraud-what-it-is-and-how-to-prevent-it/。访问于 2023 年 4 月 27 日
+4. Team F (2022) 拒付欺诈：是什么以及如何预防。https://www.forter.com/blog/chargeback-fraud-what-it-is-and-how-to-prevent-it/。访问于 2023 年 4 月 27 日
 
-5.  Mlg-ulb (2019) 信用卡欺诈检测。https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud。[在线；访问于 2023-02-13]，访问于 2023 年 4 月 27 日
+5. Mlg-ulb (2019) 信用卡欺诈检测。https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud。[在线；访问于 2023-02-13]，访问于 2023 年 4 月 27 日
 
-6.  Vu B (2018) 欺诈性电子商务。https://www.kaggle.com/datasets/vbinh002/fraud-ecommerce
+6. Vu B (2018) 欺诈性电子商务。https://www.kaggle.com/datasets/vbinh002/fraud-ecommerce
 
 # 第 15 章
+
 商业法中的人工智能
 
 学习成果：
 
--   认识构成商业法的要素。
--   分析不同商业结构之间的差异，并记住选择使用时的考虑因素。
--   能够列出不同类型的商业法律。
--   识别人工智能如何应用于商业法律领域。
--   开发用于法律文件摘要、合同审查和法律研究的人工智能解决方案。
+- 认识构成商业法的要素。
+- 分析不同商业结构之间的差异，并记住选择使用时的考虑因素。
+- 能够列出不同类型的商业法律。
+- 识别人工智能如何应用于商业法律领域。
+- 开发用于法律文件摘要、合同审查和法律研究的人工智能解决方案。
 
 ## 15.1 商业法导论
 
@@ -8944,75 +9665,63 @@ Balanced Accuracy Score: 0.947
 
 商业法，也称为商法或商事法，是管理从事商业活动的企业的法规体系 [5]。商业法涵盖了与企业相关的所有法律，包括设立法、雇佣法、知识产权法、合同法与谈判、税收、诉讼、破产法和反垄断法。这些法规可能通过以下方式颁布：
 
--   协议
--   公约
--   国际或国内立法
+- 协议
+- 公约
+- 国际或国内立法
 
 所有类型的企业都有一个共同点：它们必须遵守必要的准则和法规 [5]。无论是帮助企业起步的设立法，还是帮助企业解散的破产法，企业的整个生命周期都建立在这些规范和约束其并赋予其结构的规则之上。
 
 存在多种类型的企业结构，每种结构都受到法律的不同监管。以下是选择合适企业结构时的一些考虑因素 [3]：
 
--   **税收**
-    税务义务、纳税人和适用的税收豁免因企业的组织方式而异。
--   **责任**
-    在某些企业结构中，如果企业未能履行其财务义务，所有者的个人资产可能面临风险。
--   **层级结构**
-    企业层级的规模和职责因所选的企业组建结构而异。
--   **文件和许可**
-    向实体备案和获得必要许可的过程将因企业结构类型而异。因此，年度报告和文件要求也会有所不同。
+- **税收**：税务义务、纳税人和适用的税收豁免因企业的组织方式而异。
+- **责任**：在某些企业结构中，如果企业未能履行其财务义务，所有者的个人资产可能面临风险。
+- **层级结构**：企业层级的规模和职责因所选的企业组建结构而异。
+- **文件和许可**：向实体备案和获得必要许可的过程将因企业结构类型而异。因此，年度报告和文件要求也会有所不同。
 
 ### 15.1.1 企业类型
 
 选择合适的企业类型进行运营是一项重要的战略，将影响企业的运营方式。不同类型的企业结构具有不同的责任、义务、特权和限制。以下是一些不同的企业结构类型：
 
--   **独资企业**
-    在独资企业中，你和你的企业是一体的。优点是设立成本较低，并且你对所有业务决策拥有完全控制权。缺点是你没有责任保护，个人资产面临风险。
--   **合伙企业**
-    合伙企业是由几个人共享资源来经营企业时形成的。这可以通过多种方式完成，但通常通过合伙协议正式确定，该协议规定了合伙人在企业中的所有权和损益百分比。
-    -   普通合伙：普通合伙中的所有合伙人都享有平等的权利和义务。公司的日常管理由合伙人分担。
-    -   有限合伙：这种企业结构中的一些合伙人是“沉默合伙人”，这意味着他们不承担公司的责任。他们的主要义务是投资资金。在有限合伙中，至少有一名普通合伙人负责决策。由于沉默合伙人对业务的参与极少，他们的个人资产免受责任影响。普通合伙人是承担自身资金风险的人。
-    -   有限责任合伙：每个合伙人都对业务决策负责。然而，每个合伙人都免受其他合伙人的责任影响。如果其他合伙人被起诉，合伙人可以免于失去个人资产的可能性。
-    -   有限责任有限合伙：这些是普通合伙人和沉默合伙人都受到责任保护的有限合伙企业。
+- **独资企业**：在独资企业中，你和你的企业是一体的。优点是设立成本较低，并且你对所有业务决策拥有完全控制权。缺点是你没有责任保护，个人资产面临风险。
+- **合伙企业**：合伙企业是由几个人共享资源来经营企业时形成的。这可以通过多种方式完成，但通常通过合伙协议正式确定，该协议规定了合伙人在企业中的所有权和损益百分比。
+  - 普通合伙：普通合伙中的所有合伙人都享有平等的权利和义务。公司的日常管理由合伙人分担。
+  - 有限合伙：这种企业结构中的一些合伙人是“沉默合伙人”，这意味着他们不承担公司的责任。他们的主要义务是投资资金。在有限合伙中，至少有一名普通合伙人负责决策。由于沉默合伙人对业务的参与极少，他们的个人资产免受责任影响。普通合伙人是承担自身资金风险的人。
+  - 有限责任合伙：每个合伙人都对业务决策负责。然而，每个合伙人都免受其他合伙人的责任影响。如果其他合伙人被起诉，合伙人可以免于失去个人资产的可能性。
+  - 有限责任有限合伙：这些是普通合伙人和沉默合伙人都受到责任保护的有限合伙企业。
 
 #### 公司
 
 公司是由投资者和董事会拥有的企业实体。营利性公司的目的是在符合股东最佳利益的前提下实现盈利。股东可以从获得投资回报的机会中受益，同时免受贷款人追索其个人资产的风险。
 
--   S 型公司：S 型公司企业免于纳税。S 型公司最多只能有 100 名股东。
--   C 型公司：C 型公司需缴纳双重征税，因此企业必须支付其税款。然而，其股东需缴纳个人所得税。C 型公司的成员数量不受限制。
--   B 型公司：B 型公司，通常称为“公益公司”，是一种公司认证，确保公司的目标是造福公众（员工、客户、供应商等）而非其股东。目标是在创造利润的同时造福社会。B 型公司与 C 型公司一样，采用双重征税制度。
+- S 型公司：S 型公司企业免于纳税。S 型公司最多只能有 100 名股东。
+- C 型公司：C 型公司需缴纳双重征税，因此企业必须支付其税款。然而，其股东需缴纳个人所得税。C 型公司的成员数量不受限制。
+- B 型公司：B 型公司，通常称为“公益公司”，是一种公司认证，确保公司的目标是造福公众（员工、客户、供应商等）而非其股东。目标是在创造利润的同时造福社会。B 型公司与 C 型公司一样，采用双重征税制度。
 
 #### 有限责任公司
 
 有限责任公司是一种流行的企业结构。作为公司的优势包括潜在责任较低。有限责任公司防止公司成员披露个人资产来支付罚款。有限责任公司是穿透实体。成员在其个人纳税申报表上记录公司的利润和损失。这避免了公司面临的双重征税问题。
 
--   单人有限责任公司：单人有限责任公司由个人或团体拥有。
--   多人有限责任公司：多人有限责任公司有多个个人或团体注册为业务所有者。与其他企业一样，多人有限责任公司必须提交纳税申报表。
+- 单人有限责任公司：单人有限责任公司由个人或团体拥有。
+- 多人有限责任公司：多人有限责任公司有多个个人或团体注册为业务所有者。与其他企业一样，多人有限责任公司必须提交纳税申报表。
 
--   **非营利组织**
-    非营利组织的成立是为了协助各类群体和公共实体。与其他企业不同，其使命宣言并非纯粹为了盈利，通常包含公司寻求服务的社会群体的语言。此外，许多公司的慈善性质使其有资格获得州和联邦税收减免。
-    非营利组织和 B 型公司相似，但存在显著差异。非营利组织不为任何人所有，而 B 型公司由股东持有。另一方面，非营利组织由董事会管理。非营利组织还可以举办筹款活动并向投资者募捐以筹集收入。同时，B 型公司仅限于传统方法，如借款或出售股票。
+- **非营利组织**：非营利组织的成立是为了协助各类群体和公共实体。与其他企业不同，其使命宣言并非纯粹为了盈利，通常包含公司寻求服务的社会群体的语言。此外，许多公司的慈善性质使其有资格获得州和联邦税收减免。
+
+非营利组织和 B 型公司相似，但存在显著差异。非营利组织不为任何人所有，而 B 型公司由股东持有。另一方面，非营利组织由董事会管理。非营利组织还可以举办筹款活动并向投资者募捐以筹集收入。同时，B 型公司仅限于传统方法，如借款或出售股票。
 
 ### 15.1.2 商业法律类型
 
 商业法是指管理企业的所有法律。因此，有许多不同类型的法律属于商业法范畴，例如 [5]：
 
--   **设立法**
-    设立法是公司为成立并被承认为法律实体必须遵守的规则。在获得法律的正式认可之前，公司不能合法运营。为确保公司分类的合法性，必须填写适当的文件并满足相关标准。这在设立和公司法的许多领域都是如此。企业必须确定其分类和运营方式。所创立的企业类型将影响所缴纳的税款、管理风格、需要遵守的国家和州级规则等等。
--   **雇佣法**
-    雇佣法规定了雇主和雇员的权利和责任。性骚扰、不当工作场所行为、工资、工作场所健康与安全以及非法歧视都是雇佣法涵盖的主题。招聘人员和员工都有根据雇佣法必须遵守的特定权利和义务。雇佣法定义了管理这些法律的规则，也处理未能遵守既定雇佣规范的情况和组织。
--   **知识产权法**
-    企业不断投入资金开发新的、突破性的和前瞻性的概念。由于有如此多的尖端不断发展的解决方案，他们希望确保自己的概念没有被窃取或由他人创造。
+- **设立法**：设立法是公司为成立并被承认为法律实体必须遵守的规则。在获得法律的正式认可之前，公司不能合法运营。为确保公司分类的合法性，必须填写适当的文件并满足相关标准。这在设立和公司法的许多领域都是如此。企业必须确定其分类和运营方式。所创立的企业类型将影响所缴纳的税款、管理风格、需要遵守的国家和州级规则等等。
+- **雇佣法**：雇佣法规定了雇主和雇员的权利和责任。性骚扰、不当工作场所行为、工资、工作场所健康与安全以及非法歧视都是雇佣法涵盖的主题。招聘人员和员工都有根据雇佣法必须遵守的特定权利和义务。雇佣法定义了管理这些法律的规则，也处理未能遵守既定雇佣规范的情况和组织。
+- **知识产权法**：企业不断投入资金开发新的、突破性的和前瞻性的概念。由于有如此多的尖端不断发展的解决方案，他们希望确保自己的概念没有被窃取或由他人创造。
+
 知识产权包括发明、智力与创意作品、设计、商标、品牌以及用于商业的标识。知识产权法允许企业保护其创造性人才。知识产权法分为多个部分，包括版权和商标。
 
-- **税法**
-税款是由联邦和州政府征收并强制执行的货币费用。企业必须缴纳其应缴的税款，否则可能面临严重后果。这些处罚包括巨额罚款和/或严厉的监禁。税款的一些例子包括销售税、员工和工资税、所得税以及财产税。
-- **合同法**
-合同法规范商业合同的制定、实施和执行。商业合同法使企业和团体更容易达成协议。合同法是商法的重要组成部分。由于许多公司和企业涉及众多协议和讨论，因此必须找到能够承担满足各方需求和愿望并协助他们达成协议的责任的人。
-- **反垄断法**
-反垄断法是旨在帮助企业维持公平竞争的建议。反垄断立法的目的是为特定行业中的所有参与者或企业建立一个公平的竞争环境。这些法规旨在帮助打击那些积累过多权力并以不公平方式损害他人利益的企业。市场分配、价格固定和垄断是反垄断法试图解决的一些问题。
-- **破产法**
-尽管没有人愿意申请破产，但这是某些公司必须做的事情。申请破产为企业提供了多种选择，每种选择都有其自身的优点和缺点。宣布破产法律程序的一部分是选择最佳方案来帮助陷入困境的公司。破产由联邦法律管辖。当一家公司决定申请破产时，它必须出庭宣布并重组其债务。
+- **税法**：税款是由联邦和州政府征收并强制执行的货币费用。企业必须缴纳其应缴的税款，否则可能面临严重后果。这些处罚包括巨额罚款和/或严厉的监禁。税款的一些例子包括销售税、员工和工资税、所得税以及财产税。
+- **合同法**：合同法规范商业合同的制定、实施和执行。商业合同法使企业和团体更容易达成协议。合同法是商法的重要组成部分。由于许多公司和企业涉及众多协议和讨论，因此必须找到能够承担满足各方需求和愿望并协助他们达成协议的责任的人。
+- **反垄断法**：反垄断法是旨在帮助企业维持公平竞争的建议。反垄断立法的目的是为特定行业中的所有参与者或企业建立一个公平的竞争环境。这些法规旨在帮助打击那些积累过多权力并以不公平方式损害他人利益的企业。市场分配、价格固定和垄断是反垄断法试图解决的一些问题。
+- **破产法**：尽管没有人愿意申请破产，但这是某些公司必须做的事情。申请破产为企业提供了多种选择，每种选择都有其自身的优点和缺点。宣布破产法律程序的一部分是选择最佳方案来帮助陷入困境的公司。破产由联邦法律管辖。当一家公司决定申请破产时，它必须出庭宣布并重组其债务。
 
 ## 15.2 商业法律中的人工智能
 
@@ -9026,21 +9735,27 @@ Balanced Accuracy Score: 0.947
 
 自然语言处理（NLP）在法律活动的五个方面正变得越来越普遍[4]：
 
-- **法律研究**
-通过法律研究来寻找用于法律决策的信息。这通常涉及搜寻法规和案例法，以发现与手头特定问题相关的内容。法规是由立法机构产生的文件，而案例法是由法院产生的。
-- **电子发现**
-电子发现或电子取证是指在法律程序或调查中，为响应制作要求而定位和收集电子存储信息的过程。这里的一个主要挑战是从标准硬盘驱动器上可能数十万个文件中进行筛选，以确定哪些内容相关，哪些不相关。
-- **合同审查**
-律师经常评估合同，提供改进建议，并就是否签署或争取更好条款向客户提供建议。所讨论的合同可以从小而简单（如保密协议）到相当大而复杂（长达数百页）不等。
+- **法律研究**：通过法律研究来寻找用于法律决策的信息。这通常涉及搜寻法规和案例法，以发现与手头特定问题相关的内容。法规是由立法机构产生的文件，而案例法是由法院产生的。
+- **电子发现**：电子发现或电子取证是指在法律程序或调查中，为响应制作要求而定位和收集电子存储信息的过程。这里的一个主要挑战是从标准硬盘驱动器上可能数十万个文件中进行筛选，以确定哪些内容相关，哪些不相关。
+- **合同审查**：律师经常评估合同，提供改进建议，并就是否签署或争取更好条款向客户提供建议。所讨论的合同可以从小而简单（如保密协议）到相当大而复杂（长达数百页）不等。
+
+
+
+# 自动化合同审查工具
+
 自动化合同审查工具可用于检查内容大致规范且可预测的文件。该过程涉及将合同分解为组成部分或条款，然后分析每个部分，要么提取重要信息，要么与某些标准（可能是公司持有的其他类似合同集合）进行比较。因此，例如，合同审查系统可能会标记缺少处理贿赂的短语，或突出显示价格上涨条款缺少百分比限制。
-- **文档自动化**
+
+## 文档自动化
+
 文档自动化系统通常采用填空方法，允许根据一组标准创建定制的法律文件。然而，生成文件所需的信息可以通过迭代的问答对话（如聊天机器人）来获取。在这种情况下，文档自动化系统的用户界面与法律咨询系统的用户界面相似。
-- **法律建议**
+
+## 法律建议
+
 法律顾问是交互式系统，根据其提出的一系列问题，生成针对用户需求和情况的建议。通常，这涉及针对手头案件的问答格式。法律建议可以以文档自动化的形式提供，因为结果通常是某种法律文件。
 
-## 15.3 人工智能在商业法律中的应用
+# 15.3 人工智能在商业法律中的应用
 
-### 15.3.1 法律文件摘要
+## 15.3.1 法律文件摘要
 
 法律研究是一个劳动密集型且耗时的过程。例如，法律从业者必须阅读长达100页的法院案件，仅为了总结最关键的信息并确定他们的企业是否应该接手此案。因此，自然语言处理（NLP）方法，如信息提取和摘要，为律所节省时间提供了极好的前景。
 
@@ -9059,25 +9774,39 @@ tokenizer = AutoTokenizer.from_pretrained("nsi319/legal-led-base-16384")
 model = AutoModelForSeq2SeqLM.from_pretrained("nsi319/legal-led-base-16384")
 ```
 
+```python
 padding = "max_length"
+```
 
+```python
 text="""2018年3月2日，美国证券交易委员会宣布对一家英国经纪交易商及其投资经理提起证券欺诈指控，指控其涉及对美国小型上市公司HD View 360 Inc.证券的操纵性交易。美国证券交易委员会还宣布对HD View的首席执行官、另一名个人以及他们控制的三家公司提起指控，指控其操纵HD View的证券以及另一家小型上市公司West Coast Ventures Group Corp.的证券。美国证券交易委员会进一步宣布下达命令暂停HD View证券的交易。这些指控部分源于联邦调查局的一项卧底行动，该行动也导致美国纽约东区联邦检察官办公室对这些被告提起了相关刑事诉讼。在美国纽约东区联邦地区法院提交的起诉书中，美国证券交易委员会指控Beaufort Securities Ltd.及其投资经理Peter Kyriacou操纵了HD View普通股的市场。该计划涉及一名卧底联邦调查局特工，他自称其业务是通过拉高出货计划操纵美国股票。Kyriacou与该特工讨论了在Beaufort账户中存入大量小型公司股票，通过促销推高股价，通过匹配交易操纵股票价格和交易量，然后出售股票以获取巨额利润。美国证券交易委员会对Beaufort和Kyriacou的起诉书指控他们：以代名人名义为卧底特工开设经纪账户，以隐瞒其身份及其与账户中预期交易活动的关联；建议卧底特工可以通过“操纵市场”制造HD View股票流动性的假象，为拉高出货做准备，即通过匹配交易执行多笔HD View股票购买订单，同时理解Beaufort的客户已安排关联方以相同价格同时出售同等数量的股票。美国证券交易委员会在纽约东区联邦地区法院提交的第二份起诉书指控，在与卧底特工的一系列录音电话交谈中，HD View首席执行官Dennis Mancino和William T. Hirschy同意通过使用该特工的经纪人网络为股票制造虚假的散户需求，以换取交易收益的回扣，从而操纵HD View的普通股。根据起诉书，这三人同意Mancino和Hirschy将HD View股票操纵至更高价格，然后使用该特工的经纪人在人为抬高的价格下清算其头寸。美国证券交易委员会的起诉书还指控，Mancino和Hirschy于2018年1月31日执行了一笔由该特工协调的“测试交易”，包括被告下达的卖单由一名经纪人在Beaufort账户中下达的对手买单成交。Mancino和Hirschy并不知道，用于此交易的Beaufort账户是一个由该特工开设并注资的名义账户。美国证券交易委员会的起诉书还指控，在与卧底特工接触之前，Mancino和Hirschy使用他们拥有、控制或关联的经纪账户——包括TJM Investments Inc.、DJK Investments 10 Inc.、WT Consulting Group LLC——进行操纵性的“匹配交易”，操纵了HD View和West Coast的市场。
 
 ... 请参考提供的链接获取全文
-"""
 
+"""
+```
+
+```python
 input_tokenized = tokenizer.encode(text, return_tensors='pt', padding=padding, pad_to_max_length=True, max_length=6144, truncation=True)
+
 summary_ids = model.generate(input_tokenized,
+
     num_beams=4,
+
     no_repeat_ngram_size=3,
+
     length_penalty=2,
+
     min_length=250,
+
     max_length=500)
+
 summary = [tokenizer.decode(g, skip_special_tokens=True, clean_up_tokenization_spaces=False) for g in summary_ids][0]
+```
 
 现在让我们看看模型生成了什么。
 
-```
+```python
 print(summary)
 ```
 
@@ -9085,17 +9814,17 @@ print(summary)
 
 让我们看看模型能够总结多少内容。
 
-```
+```python
 print("Summarized", len(text.split(" ")), "words into", len(summary.split(" ")), "words")
 ```
 
-```
+```python
 Summarized 818 words into 301 words
 ```
 
 该模型能够将文章压缩63%，缩减为301个单词。
 
-### 15.3.2 合同审查助手
+## 15.3.2 合同审查助手
 
 管理合同的传统方法需要大量人工操作，并且耗时很长[13]。更不用说，这是对计费人员本可用于向客户收费并为公司创造业务的时间的巨大浪费。
 
@@ -9107,13 +9836,13 @@ AI能够从海量文本中发现模式，并找到各种合同之间的联系。
 
 在本例中，我们将演示如何利用人工智能通过回答所提供合同中文本的问题来协助合同审查过程[7, 8]。
 
-首先，让我们从下面的链接下载数据集[6]：https://github.com/TheAtticusProject/cuad/raw/main/data.zip。并将内容解压到名为cuad-data的文件夹中。
+首先，让我们从下面的链接下载数据集[6]：https://github.com/TheAtticusProject/cuad/raw/main/data.zip。并将内容解压到名为`cuad-data`的文件夹中。
 
-然后，我们将从https://zenodo.org/record/4599830/files/roberta-base.zip?download=1下载模型权重，并将内容解压到名为cuad-model的文件夹中。
+然后，我们将从https://zenodo.org/record/4599830/files/roberta-base.zip?download=1下载模型权重，并将内容解压到名为`cuad-model`的文件夹中。
 
 然后，我们可以开始导入预训练模型、分词器和问答数据集。该模型此前已在该数据集上进行过训练，该数据集是为商业合同理解而策划的，将能够回答有关合同的问题。
 
-```
+```python
 import torch
 from transformers import AutoConfig, AutoModelForQuestionAnswering, AutoTokenizer
 import json
@@ -9133,7 +9862,7 @@ paragraph = ' '.join(data['data'][0]['paragraphs'][0]['context'].split())
 
 这是一个关于合同可能被问到的问题示例。
 
-```
+```python
 questions[2]
 ```
 
@@ -9252,14 +9981,20 @@ eval_sampler = SequentialSampler(dataset)
 eval_dataloader = DataLoader(dataset, sampler=eval_sampler, batch_size=10)
 ```
 
-```
-convert squad examples to features: 100%
-|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
 
-让我们从logits中整合答案。
+
+`convert squad examples to features: 100%`
+
+让我们从`logits`中整合答案。
 
 ```python
-answers = compute_predictions_logits(
+```
+
+
+
+`answers = compute_predictions_logits(`
+
+```
     all_examples=examples,
     all_features=features,
     all_results=all_results,
@@ -9319,7 +10054,7 @@ for q, a in zip(questions, answers.values()):
 
 当律师面对一个情况（可能导致提起案件）时，如果有一个自动系统能够识别出一系列涉及类似情况的相关先前案例，以及最适合当前情况的成文法/法案，这将对他/她非常有益。这样的系统不仅有助于律师，也能让普通人在寻求律师帮助之前，获得初步的理解。它将协助他/她确定其法律问题属于哪一类，可以采取哪些法律行动（通过成文法），以及类似案件的结果是什么（通过判例）。
 
-在本练习中，我们将开发一个人工智能法律研究助手，帮助按相关性对案件进行排序[1]。这将有助于提高律师进行法律研究时的效率，因为相关的案件更有可能首先呈现给他们。首先，我们需要下载数据集并将其放入名为AILA_2019_dataset的文件夹中。数据集可从以下网站获取[10]：https://www.kaggle.com/datasets/ananyapam7/legalai
+在本练习中，我们将开发一个人工智能法律研究助手，帮助按相关性对案件进行排序[1]。这将有助于提高律师进行法律研究时的效率，因为相关的案件更有可能首先呈现给他们。首先，我们需要下载数据集并将其放入名为`AILA_2019_dataset`的文件夹中。数据集可从以下网站获取[10]：https://www.kaggle.com/datasets/ananyapam7/legalai
 
 完成后，我们可以开始导入相关的包和数据集。
 
@@ -9442,6 +10177,7 @@ df
 
 ```python
 import re
+
 #Convert lowercase remove punctuation and Character
 #and then strip
 text = df.iloc[0]["Text"]
@@ -9464,16 +10200,33 @@ txt = [word for word in txt if word not in lst_stopwords]
 print(txt[0:100])
 ```
 
-['masud', 'khan', 'v', 'state', 'uttar', 'pradesh', 'supreme', 'court', 'india', '26', 'september', '1973', 'writ', 'petition', '117', '1973', 'judgment', 'delivered', 'alagiriswami', 'j', '1', 'petitioner', 'masud', 'khan', 'prays', 'release', 'ground', 'indian', 'citizen', 'illegally', 'arrested', 'confined', 'jail', 'paragraph', '5', 'foreigners', 'internment', 'order', '1962', 'come', 'india', 'pakistan', 'basis', 'pakistani', 'passport', 'dated', '1371954and', 'indian', 'visa', 'dated', '941956', 'application', 'visa', 'stated', 'migrated', 'pakistan', '1948', 'government', 'service', 'pakistan', 'pwd', 'darogha', 'given', 'permanent', 'address', 'hyderabad', 'sind', '2', 'statements', 'correct', 'petitioner', 'would', 'clearly', 'pakistani', 'national', 'fact', 'brought', 'counter', 'affidavit', 'filled', 'behalf', 'respondent', 'petitioner', 'filed', 'affidavit', 'stating', 'appointed', 'police', 'constable', 'hasanganj', 'police', 'station', 'district', 'fatehpur', 'february', '1947', 'continued', 'police', 'constable', 'till']
 
+
+# 文本预处理与检索流程
+
+## 1. 初始文本数据
+
+以下为原始文本数据（分词后的列表形式）：
+
+```
+['masud', 'khan', 'v', 'state', 'uttar', 'pradesh', 'supreme', 'court', 'india', '26', 'september', '1973', 'writ', 'petition', '117', '1973', 'judgment', 'delivered', 'alagiriswami', 'j', '1', 'petitioner', 'masud', 'khan', 'prays', 'release', 'ground', 'indian', 'citizen', 'illegally', 'arrested', 'confined', 'jail', 'paragraph', '5', 'foreigners', 'internment', 'order', '1962', 'come', 'india', 'pakistan', 'basis', 'pakistani', 'passport', 'dated', '1371954and', 'indian', 'visa', 'dated', '941956', 'application', 'visa', 'stated', 'migrated', 'pakistan', '1948', 'government', 'service', 'pakistan', 'pwd', 'darogha', 'given', 'permanent', 'address', 'hyderabad', 'sind', '2', 'statements', 'correct', 'petitioner', 'would', 'clearly', 'pakistani', 'national', 'fact', 'brought', 'counter', 'affidavit', 'filled', 'behalf', 'respondent', 'petitioner', 'filed', 'affidavit', 'stating', 'appointed', 'police', 'constable', 'hasanganj', 'police', 'station', 'district', 'fatehpur', 'february', '1947', 'continued', 'police', 'constable', 'till']
+```
+
+## 2. 下载停用词数据
+
+```
 [nltk_data] Downloading package stopwords to
 [nltk_data]     C:\Users\YuJin\AppData\Roaming\nltk_data...
 [nltk_data]   Package stopwords is already up-to-date!
+```
 
-最后，我们需要执行词形还原。词形还原使我们能够获取给定单词的词根形式。这有助于减少文本中使用的词元变体，因为具有相同含义的词会被归为一组。例如，`run`、`runs`和`running`都会被还原为`run`。
+## 3. 词形还原（Lemmatization）
+
+词形还原使我们能够获取给定单词的词根形式。这有助于减少文本中使用的词元变体，因为具有相同含义的词会被归为一组。例如，`run`、`runs`和`running`都会被还原为`run`。
 
 ```python
-#Lemmetization
+# Lemmetization
+
 nltk.download('omw-1.4')
 nltk.download('wordnet')
 nltk.download('averaged_perceptron_tagger')
@@ -9507,30 +10260,31 @@ lem = nltk.stem.wordnet.WordNetLemmatizer()
 print([lem.lemmatize(word, penn_to_wn(pos)) for word, pos in nltk.pos_tag(txt)][0:100])
 ```
 
+词形还原后的结果：
+
+```
 ['masud', 'khan', 'v', 'state', 'uttar', 'pradesh', 'supreme', 'court', 'india', '26', 'september', '1973', 'writ', 'petition', '117', '1973', 'judgment', 'deliver', 'alagiriswami', 'j', '1', 'petitioner', 'masud', 'khan', 'prays', 'release', 'ground', 'indian', 'citizen', 'illegally', 'arrest', 'confine', 'jail', 'paragraph', '5', 'foreigner', 'internment', 'order', '1962', 'come', 'india', 'pakistan', 'basis', 'pakistani', 'passport', 'date', '1371954and', 'indian', 'visa', 'date', '941956', 'application', 'visa', 'state', 'migrate', 'pakistan', '1948', 'government', 'service', 'pakistan', 'pwd', 'darogha', 'give', 'permanent', 'address', 'hyderabad', 'sind', '2', 'statement', 'correct', 'petitioner', 'would', 'clearly', 'pakistani', 'national', 'fact', 'bring', 'counter', 'affidavit', 'fill', 'behalf', 'respondent', 'petitioner', 'file', 'affidavit', 'state', 'appoint', 'police', 'constable', 'hasanganj', 'police', 'station', 'district', 'fatehpur', 'february', '1947', 'continued', 'police', 'constable', 'till']
+```
+
+## 4. 整合预处理函数
 
 现在，让我们将所有这些步骤整合到一个函数中，用于预处理我们的数据集。
 
 ```python
-#to apply all the technique to all the records on dataset
+# to apply all the technique to all the records on dataset
 def utils_preprocess_text(text, flg_lemm=True, lst_stopwords=None, remove_numbers=True):
-    text = re.sub(r'[^\w\s]', '', str(text).lower().strip()) #\w\s
-
+    text = re.sub(r'[^\w\s]', '', str(text).lower().strip())  # \w\s
     if remove_numbers:
         text = re.sub(r'\d+', '', text)
-
-    #tokenization(convert from string to List)
+    # tokenization (convert from string to List)
     lst_text = text.split()
-
-    #remove stopwords
+    # remove stopwords
     if lst_stopwords is not None:
         lst_text = [word for word in lst_text if word not in lst_stopwords]
-
-    #Lemmentization
+    # Lemmentization
     if flg_lemm == True:
         lem = nltk.stem.wordnet.WordNetLemmatizer()
         lst_text = [lem.lemmatize(word, penn_to_wn(pos)) for word, pos in nltk.pos_tag(lst_text)]
-
     # back to string from list
     text = " ".join(lst_text)
     return text
@@ -9541,6 +10295,8 @@ stopwords = nltk.corpus.stopwords.words("english")
 CHARS_TO_REMOVE = list('''.()",-;''')
 stopwords.extend(CHARS_TO_REMOVE)
 ```
+
+## 5. 应用预处理函数
 
 让我们在所有文本上运行我们的函数，并将输出保存在`clean_text`列下。
 
@@ -9562,22 +10318,27 @@ train = df["clean_text"]
 train.head(5)
 ```
 
+```
 0    masud khan v state uttar pradesh supreme court...
 1    prabhakaran nair etc v state tamil nadu or sup...
 2    hiten p dalal v bratindranath banerjee supreme...
 3    ashok kumar others v state tamil nadu supreme ...
 4    ashok dhingra v nct delhi supreme court india ...
 Name: clean_text, dtype: object
+```
+
+## 6. 查询文档预处理
 
 现在，我们将读取查询文档，并执行相同的预处理步骤。
 
+```python
 test = pd.read_csv("Business_Law/AILA_2019_dataset/Query_doc.txt", delimiter="|", header=None)
 test.columns = ["AILA", "NAN", "Query"]
 test = test.drop(columns=["AILA", "NAN"])
 
 test['Query_processed'] = test['Query'].apply(lambda x: utils_preprocess_text(x, flg_lemm=True, lst_stopwords=stopwords))
-
 test.head(5)
+```
 
 | | Query | Query_processed |
 |---|---|---|
@@ -9587,22 +10348,23 @@ test.head(5)
 | 3 | The Petitioner was married to the Respondent N... | petitioner marry respondent th november per hi... |
 | 4 | This appeal is preferred against the judgment ... | appeal preferred judgment date pass high court ... |
 
+## 7. 分词处理
+
 在对文本进行预处理后，我们需要将它们分词成各种标记，以便输入到我们的模型中。分词会将句子拆分成一系列的单词。
 
 ```python
 from nltk.tokenize import word_tokenize
-nltk.download("punkt")
-query_array_processed = [0]*len(test)
 
+nltk.download("punkt")
+
+query_array_processed = [0]*len(test)
 corpus_array_processed = [0]*len(train)
 
-train_array=df.iloc[:, 2:].values
-
+train_array = df.iloc[:, 2:].values
 for i in range(len(train_array)):
     corpus_array_processed[i] = train_array[i][0]
 
-query_array=test.iloc[:,1:].values
-
+query_array = test.iloc[:,1:].values
 for i in range(len(query_array)):
     query_array_processed[i] = query_array[i][0]
 ```
@@ -9618,7 +10380,9 @@ tokenized_query_array = [word_tokenize(_d.lower()) for _d in query_array_process
 [nltk_data]   Package punkt is already up-to-date!
 ```
 
-我们将去除每个案件文档前的“.txt”扩展名和“C”，以便于我们轻松比较结果。
+## 8. 文档ID处理
+
+我们将去除每个案件文档前的`.txt`扩展名和`C`，以便于我们轻松比较结果。
 
 ```python
 ID = df["Name"]
@@ -9641,12 +10405,15 @@ ID
 Name: Name, Length: 2914, dtype: object
 ```
 
+## 9. 检索算法：BM25+
+
 对于检索算法，我们将使用BM25+，它是最佳匹配25（BM25）排序函数的一个改进变体。BM25建立在TF-IDF的基础上，以更好地表示相关性函数。与TF-IDF一样，BM25奖励词频并惩罚文档频率，但考虑到了其假设的局限性。例如，一个高频词的频率翻倍并不会使文本的相关性翻倍。此外，文档长度与平均文档长度的比较也应被考虑在内，因为更多的文本但相同数量的词频会使文档的相关性降低。
 
-我们将k1值设置得较高，为10，因为在法律应用中文本明显更长，且一个词的更高出现频率更为重要。
+我们将`k1`值设置得较高，为10，因为在法律应用中文本明显更长，且一个词的更高出现频率更为重要。
 
 ```python
 from rank_bm25 import BM25Plus
+
 bm25Plus = BM25Plus(tokenized_corpus_array, k1=10)
 bm25Plus
 ```
@@ -9659,58 +10426,13 @@ bm25Plus
 count = 0
 topn = 15
 for i in range(len(query_array_processed)):
-    for j in bm25Plus.get_top_n(tokenized_query_array[i], ID, n=topn):
-        temp = evaluate.loc[evaluate['Query_Number'] == "AILA_Q"+str(i+1)]
-        temp = temp[temp["Relevance"] == 1]["Document"]
-        for k in temp.str.replace('C', ''):
-            if (j==k):
-                count=count+1
-count
 ```
 
-38
 
-```python
-Precision = count/(len(query_array_processed)*topn)
-Recall = count/len(evaluate[evaluate["Relevance"]==1])
 
-print(Precision)
-print(Recall)
-```
+# 第16章 商业战略中的人工智能
 
-0.050666666666666665
-0.19487179487179487
-
-如你所见，通过应用我们的算法，我们可以在2914个文档中搜索前15个文档，从而检索出19.5%的相关文本。
-
-## 练习
-
-- (1) 解释有限合伙与有限责任合伙的区别。
-- (2) 解释C型公司与S型公司的区别。
-- (3) 列出至少五种不同类型的商业法律。
-- (4) 识别人工智能在商业法律中可能应用的三种方式。
-- (5) 开发用于预测法院判决的人工智能解决方案。我们将使用此数据集[2]：https://www.kaggle.com/datasets/deepcontractor/supreme-court-judgment-prediction 该数据集包含关于各种法庭程序以及第一方是否胜诉的信息。在本练习中，尝试运用你目前所学的知识，开发一个可以分类谁胜诉的模型。
-
-## 参考文献
-
-1. Ananyapam7 (2021) GitHub-Ananyapam7/AILA-Artificial-Intelligence-for-Legal-Assistance: Python implementations of the various methods used in FIRE 2019 conference. https://github.com/Ananyapam7/AILA-Artificial-Intelligence-for-Legal-Assistance. Accessed 27 Apr 2023
-2. Contractor D (2022) Supreme court judgment prediction. https://www.kaggle.com/datasets/deepcontractor/supreme-court-judgment-prediction
-3. ContractsCounsel (2020) Business formation. https://www.contractscounsel.com/v/us/business-formation. Accessed 27 Apr 2023
-4. Dale R (2021) Law and Word Order: NLP in Legal Tech. https://towardsdatascience.com/law-and-word-order-nlp-in-legal-tech-bd14257ebd06. Accessed 27 Apr 2023
-5. Elawtalk (2022) What are the types of business law? https://elawtalk.com/types-of-business-law/. Accessed 27 Apr 2023
-6. Hendrycks D, Burns C, Chen A, Ball S (2021) CUAD: an expert-annotated NLP dataset for legal contract review. https://github.com/TheAtticusProject/cuad/. In: CoRR. https://arxiv.org/abs/2103.06268, 2103.06268. Accessed 27 Apr 2023
-7. Hotz H (2021a) How to set up a machine learning model for legal contract review. https://towardsdatascience.com/how-to-set-up-a-machine-learning-model-for-legal-contract-review-fe3b48b05a0e. Accessed 27 Apr 2023
-8. Hotz H (2021b) How to set up a machine learning model for legal contract review—Part 2. https://towardsdatascience.com/how-to-set-up-a-machine-learning-model-for-legal-contract-review-part-2-6ecbbe680ba. Accessed 27 Apr 2023
-9. Naren S (2021) nsi319/legal-led-base-16384 · Hugging Face. https://huggingface.co/nsi319/legal-led-base-16384. Accessed 27 Apr 2023
-10. Paheli B, Kripabandhu G, Saptarshi G, Arindam P, Parth M, Arnab B, Prasenjit M (2019) Artificial intelligence for legal assistance (AILA). https://www.kaggle.com/datasets/ananyapam7/legalai. Accessed 27 Apr 2023
-11. Toews R (2019) Ai will transform the field of law. https://www.forbes.com/sites/robtoews/2019/12/19/ai-will-transform-the-field-of-law/. Accessed 27 Apr 2023
-12. UpCounsel (2023) Business law definition | UpCounsel 2023. https://www.upcounsel.com/business-law-definition. Accessed 27 Apr 2023
-13. Zaremba Y (2022) Understanding the impact and role of AI in contract management. https://itchronicles.com/artificial-intelligence/understanding-the-impact-and-role-of-ai-in-contract-management/. Accessed 27 Apr 2023
-
-# 第16章
-## 商业战略中的人工智能
-
-学习成果：
+## 学习成果
 
 - 能够定义什么是商业战略。
 - 能够列举商业战略的例子。
@@ -9725,8 +10447,9 @@ print(Recall)
 
 ### 16.1.1 商业战略的类型
 
-1. 成本领先
-该战略涉及成为市场中成本最低的生产者。使用此战略的公司旨在以低于其
+#### 1. 成本领先
+
+该战略涉及成为市场中成本最低的生产者。使用此战略的公司旨在以低于其竞争对手的价格提供产品或服务。
 
 #### 2. 差异化
 
@@ -9764,12 +10487,12 @@ print(Recall)
 
 战略框架是帮助企业在成长和实现目标过程中构建想法并提供指导的工具。它们通常用于分析和制定战略。以下是一些常用的战略框架：
 
-- 1. 波特五力模型：如图16.1所示，该框架由迈克尔·波特开发，分析行业中的竞争力量及其对公司盈利能力的影响。它可以帮助公司了解竞争格局，并识别差异化或成本领先的潜在机会。
-- 2. BCG矩阵：波士顿咨询集团（BCG）矩阵，如图16.2所示，是分析公司产品或业务单元组合的工具。它在年度增长率与市场份额的图表上列出各种产品。它帮助公司直观地了解哪些业务单元产生最多利润，哪些使用最多资源。这些信息可用于做出关于投资、剥离或发展哪些业务单元的战略决策。
-- 3. 价值链分析：如图16.3所示，价值链分析是一种帮助识别公司执行的活动以及每个步骤所增加价值的工具。它帮助公司理解其如何创造价值以及在哪里可以创造更多价值。
-- 4. PESTLE分析：如图16.4所示，PESTLE分析是一种帮助识别可能影响公司的外部因素的工具。它考察可能影响企业的政治、经济、社会、技术、法律和环境因素。
-- 5. 产品生命周期分析：分析产品生命周期可以通过提供产品或服务在其生命周期中所处位置的见解，以及企业应采取哪些行动以最大化其收入和利润，来帮助企业制定战略。通过了解产品或服务在其生命周期中的位置，企业可以就如何分配资源以及进行战略调整以优化收入和利润做出更明智的决策。图16.5展示了产品生命周期的不同阶段。
-- 6. SWOT分析：如图16.6所示，SWOT分析是一种可用于评估公司内部优势和劣势以及外部机会和威胁的工具。它通常作为制定商业战略的起点，提供公司在市场中当前地位的概览。
+1. **波特五力模型**：如图16.1所示，该框架由迈克尔·波特开发，分析行业中的竞争力量及其对公司盈利能力的影响。它可以帮助公司了解竞争格局，并识别差异化或成本领先的潜在机会。
+2. **BCG矩阵**：波士顿咨询集团（BCG）矩阵，如图16.2所示，是分析公司产品或业务单元组合的工具。它在年度增长率与市场份额的图表上列出各种产品。它帮助公司直观地了解哪些业务单元产生最多利润，哪些使用最多资源。这些信息可用于做出关于投资、剥离或发展哪些业务单元的战略决策。
+3. **价值链分析**：如图16.3所示，价值链分析是一种帮助识别公司执行的活动以及每个步骤所增加价值的工具。它帮助公司理解其如何创造价值以及在哪里可以创造更多价值。
+4. **PESTLE分析**：如图16.4所示，PESTLE分析是一种帮助识别可能影响公司的外部因素的工具。它考察可能影响企业的政治、经济、社会、技术、法律和环境因素。
+5. **产品生命周期分析**：分析产品生命周期可以通过提供产品或服务在其生命周期中所处位置的见解，以及企业应采取哪些行动以最大化其收入和利润，来帮助企业制定战略。通过了解产品或服务在其生命周期中的位置，企业可以就如何分配资源以及进行战略调整以优化收入和利润做出更明智的决策。图16.5展示了产品生命周期的不同阶段。
+6. **SWOT分析**：如图16.6所示，SWOT分析是一种可用于评估公司内部优势和劣势以及外部机会和威胁的工具。它通常作为制定商业战略的起点，提供公司在市场中当前地位的概览。
 
 所有这些框架都旨在帮助公司理解其内部和外部环境，识别机会和风险，并就其商业战略做出明智的决策。选择使用哪种框架取决于公司的目标及其想要实现的成果。
 
@@ -9779,18 +10502,14 @@ print(Recall)
 
 公司可以建立各种进入壁垒来阻止来自其他公司的潜在威胁。其中一些例子包括：
 
-- 1. **技术壁垒**：开发和维护高质量、可靠且可扩展的解决方案需要大量的技术专长和资源。这对新公司来说可能是一个重大的进入壁垒，因为他们可能没有必要的经验或资源来开发具有竞争力的产品。
-- 2. **规模经济**：已经建立了庞大客户群的公司可以从规模经济中获益，这可能使新公司难以在价格上竞争。
-- 3. **网络效应**：在某些情况下，随着更多客户使用产品，其价值会增加。这会产生网络效应，可能使新公司难以吸引客户，因为他们的产品在没有庞大客户群的情况下可能不那么有价值。
-- 4. **品牌认知度**：现有公司通常拥有强大的品牌认知度和声誉，这可能使新公司难以吸引客户。
-- 5. **资本要求**：开发和扩展某些业务可能是资本密集型的，新公司可能没有资源或获得资金的渠道来与现有参与者竞争。
-- 6. **知识产权**：强大的专利、商标和版权可以保护公司的产品或流程，使新公司难以进入市场。
-
-#### 7. **客户关系**
-一家与客户建立了牢固关系的公司，例如通过忠诚度计划，可以对新进入者形成显著优势，因为新公司可能很难吸引这些客户。
-
-#### 8. **政府法规**
-某些行业，如医疗保健和能源，受到严格监管，获取许可证、执照和批准的过程可能成为新公司进入市场的重大障碍。
+1. **技术壁垒**：开发和维护高质量、可靠且可扩展的解决方案需要大量的技术专长和资源。这对新公司来说可能是一个重大的进入壁垒，因为他们可能没有必要的经验或资源来开发具有竞争力的产品。
+2. **规模经济**：已经建立了庞大客户群的公司可以从规模经济中获益，这可能使新公司难以在价格上竞争。
+3. **网络效应**：在某些情况下，随着更多客户使用产品，其价值会增加。这会产生网络效应，可能使新公司难以吸引客户，因为他们的产品在没有庞大客户群的情况下可能不那么有价值。
+4. **品牌认知度**：现有公司通常拥有强大的品牌认知度和声誉，这可能使新公司难以吸引客户。
+5. **资本要求**：开发和扩展某些业务可能是资本密集型的，新公司可能没有资源或获得资金的渠道来与现有参与者竞争。
+6. **知识产权**：强大的专利、商标和版权可以保护公司的产品或流程，使新公司难以进入市场。
+7. **客户关系**：一家与客户建立了牢固关系的公司，例如通过忠诚度计划，可以对新进入者形成显著优势，因为新公司可能很难吸引这些客户。
+8. **政府法规**：某些行业，如医疗保健和能源，受到严格监管，获取许可证、执照和批准的过程可能成为新公司进入市场的重大障碍。
 
 ## 16.2 人工智能在商业战略中的应用
 
@@ -9806,19 +10525,15 @@ print(Recall)
 
 并购活动已被证明与公司业绩高度相关，并且在当今社会正成为成功商业战略中日益重要的方面。收购成功的初创企业可以为大型企业带来诸多好处。通过利用被收购公司目标的优势，收购公司可以扩展其主要业务或进入全新的市场以实现收入增长。以下是收购初创企业可能成为良好商业战略的一些原因[2]：
 
-- 1. **填补产品空白**
-   企业通常不是从头开始开发技术，而是收购并将其整合到自己的产品线中。为了补充其主要产品，企业经常在新的产品类别中购买一个核心组件。收购是公司可以用来改进其向客户提供的主要产品或服务的一种策略。
-- 2. **扩大客户群**
-   公司可以通过收购拥有相关客户群的目标公司来扩大规模。这可以帮助组织进入新市场并提高产品/服务的声誉，从而获得更大的市场份额。
-- 3. **招募领域专家**
-   拥有合适的能力可以提供相对于竞争对手的显著优势，并且应该是任何企业的优先事项。通过收购经验丰富的人员，并购可以增强收购方的内部能力和核心产品。这些是相对较小的收购，将补充收购方的主要数字业务战略和技能。
+1. **填补产品空白**：企业通常不是从头开始开发技术，而是收购并将其整合到自己的产品线中。为了补充其主要产品，企业经常在新的产品类别中购买一个核心组件。收购是公司可以用来改进其向客户提供的主要产品或服务的一种策略。
+2. **扩大客户群**：公司可以通过收购拥有相关客户群的目标公司来扩大规模。这可以帮助组织进入新市场并提高产品/服务的声誉，从而获得更大的市场份额。
+3. **招募领域专家**：拥有合适的能力可以提供相对于竞争对手的显著优势，并且应该是任何企业的优先事项。通过收购经验丰富的人员，并购可以增强收购方的内部能力和核心产品。这些是相对较小的收购，将补充收购方的主要数字业务战略和技能。
 
 对于那些希望将战略收购作为商业战略的公司来说，监控和识别成功的初创企业进行收购将非常重要。然而，调查一家公司是否值得收购需要大量的研究，并且可能非常耗时。当全球有数十万家初创企业时，识别合适的收购目标可能非常具有挑战性，这使得事情变得更加困难。在这方面，预测初创企业的成功可用于预先筛选潜在的收购目标并促进战略收购。
 
 在这个例子中，我们将致力于预测一家初创企业是否值得收购的可能性[1]。
 
-数据可以从[3]获取：
-https://www.kaggle.com/datasets/manishkc06/startup-success-prediction
+数据可以从[3]获取：`https://www.kaggle.com/datasets/manishkc06/startup-success-prediction`
 
 ```python
 import pandas as pd
@@ -9837,10 +10552,54 @@ from sklearn.ensemble import RandomForestClassifier
 让我们读取数据。
 
 ```python
-df=pd.read_csv("Business_Strategy/startup data.csv")
-
+df = pd.read_csv("Business_Strategy/startup data.csv")
 df.head()
 ```
+
+```python
+for j in bm25Plus.get_top_n(tokenized_query_array[i], ID, n=topn):
+    temp = evaluate.loc[evaluate['Query_Number'] == "AILA_Q" + str(i + 1)]
+    temp = temp[temp["Relevance"] == 1]["Document"]
+    for k in temp.str.replace('C', ''):
+        if (j == k):
+            count = count + 1
+count
+```
+
+```python
+Precision = count / (len(query_array_processed) * topn)
+Recall = count / len(evaluate[evaluate["Relevance"] == 1])
+print(Precision)
+print(Recall)
+```
+
+如你所见，通过应用我们的算法，我们可以在2914个文档中搜索前15个文档，从而检索出19.5%的相关文本。
+
+## 练习
+
+1. 解释有限合伙与有限责任合伙的区别。
+2. 解释C型公司与S型公司的区别。
+3. 列出至少五种不同类型的商业法律。
+4. 识别人工智能在商业法律中可能应用的三种方式。
+5. 开发用于预测法院判决的人工智能解决方案。我们将使用此数据集[2]：`https://www.kaggle.com/datasets/deepcontractor/supreme-court-judgment-prediction`。该数据集包含关于各种法庭程序以及第一方是否胜诉的信息。在本练习中，尝试运用你目前所学的知识，开发一个可以分类谁胜诉的模型。
+
+## 参考文献
+
+1. Ananyapam7 (2021) GitHub-Ananyapam7/AILA-Artificial-Intelligence-for-Legal-Assistance: Python implementations of the various methods used in FIRE 2019 conference. `https://github.com/Ananyapam7/AILA-Artificial-Intelligence-for-Legal-Assistance`. Accessed 27 Apr 2023
+2. Contractor D (2022) Supreme court judgment prediction. `https://www.kaggle.com/datasets/deepcontractor/supreme-court-judgment-prediction`
+3. ContractsCounsel (2020) Business formation. `https://www.contractscounsel.com/v/us/business-formation`. Accessed 27 Apr 2023
+4. Dale R (2021) Law and Word Order: NLP in Legal Tech. `https://towardsdatascience.com/law-and-word-order-nlp-in-legal-tech-bd14257ebd06`. Accessed 27 Apr 2023
+5. Elawtalk (2022) What are the types of business law? `https://elawtalk.com/types-of-business-law/`. Accessed 27 Apr 2023
+6. Hendrycks D, Burns C, Chen A, Ball S (2021) CUAD: an expert-annotated NLP dataset for legal contract review. `https://github.com/TheAtticusProject/cuad/`. In: CoRR. `https://arxiv.org/abs/2103.06268`, 2103.06268. Accessed 27 Apr 2023
+7. Hotz H (2021a) How to set up a machine learning model for legal contract review. `https://towardsdatascience.com/how-to-set-up-a-machine-learning-model-for-legal-contract-review-fe3b48b05a0e`. Accessed 27 Apr 2023
+8. Hotz H (2021b) How to set up a machine learning model for legal contract review—Part 2. `https://towardsdatascience.com/how-to-set-up-a-machine-learning-model-for-legal-contract-review-part-2-6ecbbe680ba`. Accessed 27 Apr 2023
+9. Naren S (2021) nsi319/legal-led-base-16384 · Hugging Face. `https://huggingface.co/nsi319/legal-led-base-16384`. Accessed 27 Apr 2023
+10. Paheli B, Kripabandhu G, Saptarshi G, Arindam P, Parth M, Arnab B, Prasenjit M (2019) Artificial intelligence for legal assistance (AILA). `https://www.kaggle.com/datasets/ananyapam7/legalai`. Accessed 27 Apr 2023
+11. Toews R (2019) Ai will transform the field of law. `https://www.forbes.com/sites/robtoews/2019/12/19/ai-will-transform-the-field-of-law/`. Accessed 27 Apr 2023
+12. UpCounsel (2023) Business law definition | UpCounsel 2023. `https://www.upcounsel.com/business-law-definition`. Accessed 27 Apr 2023
+13. Zaremba Y (2022) Understanding the impact and role of AI in contract management. `https://itchronicles.com/artificial-intelligence/understanding-the-impact-and-role-of-ai-in-contract-management/`. Accessed 27 Apr 2023
+
+
 
 | Unnamed: 0 | state_code | latitude | longitude | zip_code | id | city | Unnamed: 6 | name | labels | object_id | has_VC | has_angel | has_roundA | has_roundB | has_roundC | has_roundD | avg_participants | is_top500 | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -9931,6 +10690,7 @@ from nltk.corpus import stopwords
 import string
 from nltk.corpus import stopwords, wordnet
 from nltk.stem import WordNetLemmatizer
+
 nltk.download('stopwords')
 nltk.download('wordnet')
 nltk.download('punkt')
@@ -9955,7 +10715,6 @@ df.drop(["Unnamed: 0","Unnamed: 6","id","state_code",
        "closed_at","founded_at","first_funding_at",
        "last_funding_at","object_id"], axis=1,
        inplace=True)
-
 df.head()
 ```
 
@@ -10015,7 +10774,7 @@ is_ecommerce                  0
 dtype: int64
 ```
 
-我们在“age_first_milestone_year”和“age_last_milestone_year”列中都有152个空值。我们将用这些列的中位数来填充这些空值。
+我们在`age_first_milestone_year`和`age_last_milestone_year`列中都有152个空值。我们将用这些列的中位数来填充这些空值。
 
 ```python
 df.age_first_milestone_year.fillna(df["age_first_milestone_year"].median(), inplace=True)
@@ -10032,8 +10791,11 @@ Y=df.labels
 我们将数据集按70%训练和30%测试的比例分成训练集和测试集。
 
 ```python
-X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.30, random_state=42)
 ```
+
+
+
+`X_train`, `X_test`, `Y_train`, `Y_test = train_test_split(X, Y, test_size=0.30, random_state=42)`
 
 我们将每个特征标准化为均值为0，标准差为1。这将使我们的特征在使用PCA进行降维时具有相等的权重。
 
@@ -10048,7 +10810,6 @@ X_test = scaler.transform(X_test)
 
 ```python
 pca=PCA(n_components=len(X.columns)-1)
-
 X_pca=pca.fit_transform(X_train)
 exp_var=pca.explained_variance_ratio_
 cumsum_var=np.cumsum(exp_var)
@@ -10070,7 +10831,6 @@ plt.grid()
 ```python
 pca_new=PCA(n_components=(cumsum_var > 0.9).nonzero()[0][0])
 X_new=pca_new.fit_transform(X_train)
-
 exp_var_new=pca_new.explained_variance_ratio_
 cumsum_var_new=np.cumsum(exp_var_new)
 ```
@@ -10098,11 +10858,9 @@ forest=RandomForestClassifier(n_estimators=20,
                             criterion="gini",
                             random_state=42,
                             )
-
 forest.fit(X_train,Y_train)
 y_test_pred_forest=forest.predict(X_test)
 y_train_pred_forest=forest.predict(X_train)
-
 print("Classification Report:","\n",classification_report(Y_test,y_test_pred_forest),"\n")
 ```
 
@@ -10116,10 +10874,8 @@ accuracy_score(Y_test,y_test_pred_forest))
 ```
 Classification Report:
               precision    recall  f1-score   support
-
            0       0.83      0.60      0.70       100
            1       0.80      0.93      0.86       177
-
     accuracy                           0.81       277
    macro avg       0.82      0.77      0.78       277
 weighted avg       0.82      0.81      0.80       277
@@ -10284,6 +11040,7 @@ def token_(x):
     x = x.strip(' \r.\n')
     token = word_tokenize(x)
     return token
+
 df['Comment_token'] = df.apply(lambda row : token_(row['Comment1']), axis = 1)
 ```
 
@@ -10318,12 +11075,17 @@ def lower_case(x):
         words = words.lower()
         ret.append(words)
     return ret
+
 df['Comment_token'] = df.apply(lambda row : lower_case(row['Comment_token']), axis = 1)
 ```
 
 ```python
 df.head()
 ```
+
+
+
+### 数据预览
 
 | Counter | Date | User | Comment | Comment1 | Comment_token |
 |---|---|---|---|---|---|
@@ -10333,7 +11095,7 @@ df.head()
 | 4 | April 12, 2007 8:43AM | \r\npat | \r\nModel vs. model is exactly what we're here... | \r\nModel vs. model is exactly what we are her... | [model, vs., model, is, exactly, what, we, are...] |
 | 5 | April 13, 2007 11:49AM | \r\nperna | \r\nThe Altima is my favorite of the bunch. It... | \r\nThe Altima is my favorite of the bunch. It... | [the, altima, is, my, favorite, of, the, bunch...] |
 
-##### 模型详情表小写转换
+### 模型详情表小写转换
 
 我们将对模型详情表执行相同的操作。
 
@@ -10341,12 +11103,13 @@ df.head()
 def lower(x):
     l = x.lower()
     return l
+
 # Applying the 'lower' function to model_details dataframe in both the columns
 model_details['brand'] = model_details.apply(lambda row : lower(row['brand']), axis = 1)
 model_details['model'] = model_details.apply(lambda row : lower(row['model']), axis = 1)
 ```
 
-##### 模型名称替换为品牌名称
+### 模型名称替换为品牌名称
 
 为了确定中型轿车之间的整体品牌评价，我们将首先用相应的汽车品牌替换讨论的所有车型。这将允许我们聚合特定品牌中各种车型提供的信息。
 
@@ -10372,10 +11135,13 @@ df.head()
 
 现在，我们也将从评论中移除标点符号，并删除所有包含空字符串的标记。
 
+### 移除标点符号
+
 ```python
-##### 移除标点符号
 import re
+
 punctuation = re.compile(r'[-.?!,;:()%\/|0-9"\']')
+
 def post_punctuation(x):
     ret = []
     for words in x:
@@ -10383,27 +11149,32 @@ def post_punctuation(x):
         if len(item) >0:
             ret.append(item)
     return ret
+
 df['Comment_token_punct'] = df.apply(lambda row : post_punctuation(row['Comment_token']), axis = 1)
 ```
 
 像“a”、“the”和“and”这样的停用词不提供关于评论的额外信息，应该被移除，以减少不必要的计算并增加对更重要词语的关注。
 
+### 停用词
+
 ```python
-##### 停用词
 stop_words = set(stopwords.words('english'))
+
 def remove_stopwords(x):
     filtered_sentence = []
     for w in x:
         if w not in stop_words:
             filtered_sentence.append(w)
     return filtered_sentence
+
 df['Comment_token_punct_stopwords'] = df.apply(lambda row : remove_stopwords(row['Comment_token_punct']), axis = 1)
 ```
 
 在这里，我们将对词语进行词形还原，以便将诸如“fuel”、“fueling”和“fueled”之类的相似词转换为“fuel”。最好通过向词形还原器提供词性标签来完成此操作。词性标签描述了一个词是用作名词、形容词、动词还是副词。下面，我们将使用平均感知器标注器为句子中的每个标记提供词性标签。
 
+### 词性标注
+
 ```python
-##### 词性标注
 nltk.download('averaged_perceptron_tagger')
 df['pos_tags'] = df['Comment_token_punct_stopwords'].apply(nltk.tag.pos_tag)
 ```
@@ -10415,8 +11186,9 @@ df['pos_tags'] = df['Comment_token_punct_stopwords'].apply(nltk.tag.pos_tag)
 [nltk_data] date!
 ```
 
+### WordNet词性 - 这能让我们获得更准确的词形还原
+
 ```python
-##### WordNet词性 - 这能让我们获得更准确的词形还原
 def get_wordnet_pos(tag):
     if tag.startswith('J'):
         return wordnet.ADJ
@@ -10428,9 +11200,14 @@ def get_wordnet_pos(tag):
         return wordnet.ADV
     else:
         return wordnet.NOUN
+
 df['wordnet_pos'] = df['pos_tags'].apply(lambda x:
     [(word, get_wordnet_pos(pos_tag)) for (word, pos_tag) in x])
-##### 词形还原
+```
+
+### 词形还原
+
+```python
 wnl = WordNetLemmatizer()
 df['lemmatized'] = df['wordnet_pos'].apply(lambda x:
     [wnl.lemmatize(word, tag) for word, tag in x])
@@ -10447,6 +11224,7 @@ def unique_(test_list):
         if i not in res:
             res.append(i)
     return res
+
 df['Comment_token_punct_stopwords_unique'] = df.apply(lambda row : unique_(row['lemmatized']), axis = 1)
 ```
 
@@ -10463,7 +11241,8 @@ df.head()
 | 4 | 5 | April 13, 2007 11:49AM | \r\nperna |
 
 ```
-Comment \n0       \r\nHi Pat:You forgot the Chrysler Sebring
+Comment
+0       \r\nHi Pat:You forgot the Chrysler Sebring
 1   \r\nI'm sure some folks would appreciate havin...
 2   \r\nYou can try to revive this topic but witho...
 3   \r\nModel vs. model is exactly what we're here...
@@ -10471,7 +11250,8 @@ Comment \n0       \r\nHi Pat:You forgot the Chrysler Sebring
 ```
 
 ```
-Comment1 \n0       \r\nHi Pat:You forgot the Chrysler Sebring
+Comment1
+0       \r\nHi Pat:You forgot the Chrysler Sebring
 1   \r\nI am sure some folks would appreciate havi...
 2   \r\nYou can try to revive this topic but witho...
 3   \r\nModel vs. model is exactly what we are her...
@@ -10479,7 +11259,8 @@ Comment1 \n0       \r\nHi Pat:You forgot the Chrysler Sebring
 ```
 
 ```
-Comment_token \n0   [hi, pat, :, you, forgot, the, chrysler, chrys...
+Comment_token
+0   [hi, pat, :, you, forgot, the, chrysler, chrys...
 1   [i, am, sure, some, folks, would, appreciate, ...
 2   [you, can, try, to, revive, this, topic, but, ...
 3   [model, vs., model, is, exactly, what, we, are...
@@ -10487,7 +11268,8 @@ Comment_token \n0   [hi, pat, :, you, forgot, the, chrysler, chrys...
 ```
 
 ```
-Comment_token_punct \n0   [hi, pat, you, forgot, the, chrysler, chrysler]
+Comment_token_punct
+0   [hi, pat, you, forgot, the, chrysler, chrysler]
 1   [i, am, sure, some, folks, would, appreciate, ...
 2   [you, can, try, to, revive, this, topic, but, ...
 3   [model, vs, model, is, exactly, what, we, are,...
@@ -10495,7 +11277,8 @@ Comment_token_punct \n0   [hi, pat, you, forgot, the, chrysler, chrysler]
 ```
 
 ```
-Comment_token_punct_stopwords \n0   [hi, pat, forgot, chrysler, chrysler]
+Comment_token_punct_stopwords
+0   [hi, pat, forgot, chrysler, chrysler]
 1   [sure, folks, would, appreciate, chevrolet, in...
 2   [try, revive, topic, without, able, discuss, h...
 3   [model, vs, model, exactly, manufacturer, vs, ...
@@ -10503,7 +11286,8 @@ Comment_token_punct_stopwords \n0   [hi, pat, forgot, chrysler, chrysler]
 ```
 
 ```
-pos_tags \n0   [(hi, NN), (pat, NN), (forgot, VBD), (chrysler...
+pos_tags
+0   [(hi, NN), (pat, NN), (forgot, VBD), (chrysler...
 1   [(sure, JJ), (folks, NNS), (would, MD), (appre...
 2   [(try, VB), (revive, JJ), (topic, NN), (withou...
 3   [(model, NN), (vs, NN), (model, NN), (exactly,...
@@ -10511,7 +11295,8 @@ pos_tags \n0   [(hi, NN), (pat, NN), (forgot, VBD), (chrysler...
 ```
 
 ```
-wordnet_pos \n0   [(hi, n), (pat, n), (forgot, v), (chrysler, n)...
+wordnet_pos
+0   [(hi, n), (pat, n), (forgot, v), (chrysler, n)...
 1   [(sure, a), (folks, n), (would, n), (appreciat...
 2   [(try, v), (revive, a), (topic, n), (without, ...
 3   [(model, n), (vs, n), (model, n), (exactly, r)...
@@ -10519,7 +11304,8 @@ wordnet_pos \n0   [(hi, n), (pat, n), (forgot, v), (chrysler, n)...
 ```
 
 ```
-lemmatized \n0   [hi, pat, forget, chrysler, chrysler]
+lemmatized
+0   [hi, pat, forget, chrysler, chrysler]
 1   [sure, folk, would, appreciate, chevrolet, inc...
 2   [try, revive, topic, without, able, discus, ho...
 3   [model, v, model, exactly, manufacturer, vs, m...
@@ -10528,31 +11314,49 @@ lemmatized \n0   [hi, pat, forget, chrysler, chrysler]
 
 ```
 Comment_token_punct_stopwords_unique
-0 [hi, pat, forget, chrysler]
-1 [sure, folk, would, appreciate, chevrolet, inc...
-2 [try, revive, topic, without, able, discus, ho...
-3 [model, v, exactly, manufacturer, vs, belongs,...
-4 [nissan, favorite, bunch, amongst, fast, best,...
 ```
+
+
+
+0 [hi, pat, forget, chrysler]
+
+1 [sure, folk, would, appreciate, chevrolet, inc...
+
+2 [try, revive, topic, without, able, discus, ho...
+
+3 [model, v, exactly, manufacturer, vs, belongs,...
+
+4 [nissan, favorite, bunch, amongst, fast, best,...
 
 在本次练习中，我们将重点关注数据点充足的前10个最常被讨论的品牌。
 
 ```python
 ##### 频率分布
+
 from nltk.probability import FreqDist
+
 fdist = FreqDist()
+
 for i in range(len(df)):
+
     for word in df['Comment_token_punct_stopwords_unique'][i]:
+
         fdist[word]+=1
 ```
 
 ```python
 freq_list = []
+
 for i in range(len(model_details['brand'].unique())):
+
     if model_details['brand'].unique()[i] in fdist:
+
         l = model_details['brand'].unique()[i], fdist[model_details['brand'].unique()[i]]
+
         freq_list.append(l)
+
 freq_table = pd.DataFrame(freq_list, columns=["Model", "Frequency"])
+
 freq_table.sort_values(by = 'Frequency', ascending = False, inplace = True, ignore_index=True)
 ```
 
@@ -10575,6 +11379,7 @@ freq_table.head(10)
 
 ```python
 col_req = 10
+
 model_list = freq_table.head(col_req)['Model'].tolist()
 ```
 
@@ -10586,11 +11391,17 @@ cooccur_mat = pd.DataFrame(np.zeros((col_req,col_req)), columns=model_list, inde
 
 ```python
 for rows in range(len(df)):
+
     for i in range(len(model_list)):
+
         if model_list[i] in df['Comment_token_punct_stopwords_unique'][rows]:
+
             for j in range(i+1,len(model_list)):
+
                 if model_list[j] in df['Comment_token_punct_stopwords_unique'][rows]:
+
                     cooccur_mat[model_list[i]][model_list[j]] = cooccur_mat[model_list[i]][model_list[j]] + 1
+
                     cooccur_mat[model_list[j]][model_list[i]] = cooccur_mat[model_list[i]][model_list[j]]
 ```
 
@@ -10613,21 +11424,25 @@ cooccur_mat
 
 很好，现在我们已经创建了共现矩阵。然而，这需要进一步处理，因为被讨论得更多的品牌会有更高的计数。为了表示两个汽车之间的比较是否超过正常水平，我们将计算两个汽车品牌的提升度（lift）。提升度大于1表示这两个品牌的比较频率高于正常水平，而提升度小于1则表示比较频率低于正常水平。
 
-```
+```python
 len(df)
 ```
 
 5000
 
-```
+```python
 lift = pd.DataFrame(np.zeros((col_req,col_req)), columns=model_list, index=model_list)
 ```
 
-```
+```python
 total = len(df)
+
 for i in range(col_req):
+
     for j in range(col_req):
+
         lift[model_list[i]][model_list[j]] = total*(cooccur_mat[model_list[i]][model_list[j]]/(freq_table.iloc[i,1]*freq_table.iloc[j,1]))
+
 lift
 ```
 
@@ -10646,63 +11461,101 @@ lift
 
 现在我们将生成一个相异度矩阵。为此，我们需要计算该函数的倒数，并将无穷大值替换为零。这是因为在距离度量中，提升度值较高的品牌应该比提升度值较低的品牌彼此更接近。例如，马自达和斯巴鲁之间的高提升度值意味着它们之间的距离应该更小。
 
-```
+```python
 test = 1/lift
+
 test = test.replace(np.inf, 0)
+
 test
 ```
 
-```
+```python
           honda      ford    toyota   hyundai     mazda    nissan  \
+
 honda   0.000000  0.859171  0.583520  0.696219  0.873007  0.693437  
+
 ford    0.859171  0.000000  0.709456  0.850489  0.850708  0.861382  
+
 toyota  0.583520  0.709456  0.000000  0.529971  1.049842  0.450268  
+
 hyundai 0.696219  0.850489  0.529971  0.000000  0.918528  0.624578  
+
 mazda   0.873007  0.850708  1.049842  0.918528  0.000000  0.691200  
+
 nissan  0.693437  0.861382  0.450268  0.624578  0.691200  0.000000  
+
 chevrolet 0.748415  0.742975  0.528080  0.565800  0.977214  0.504524  
+
 saturn  0.779511  0.748364  0.434257  0.542630  0.910452  0.358909  
+
 chrysler 0.731054  0.771491  0.805608  0.614688  1.212343  0.890314  
+
 subaru  0.739937  1.213440  0.847933  0.539909  0.308502  0.509211  
 
           chevrolet    saturn   chrysler     subaru  
+
 honda     0.748415  0.779511   0.731054   0.739937  
+
 ford      0.742975  0.748364   0.771491   1.213440  
+
 toyota    0.528080  0.434257   0.805608   0.847933  
+
 hyundai   0.565800  0.542630   0.614688   0.539909  
+
 mazda     0.977214  0.910452   1.212343   0.308502  
+
 nissan    0.504524  0.358909   0.890314   0.509211  
+
 chevrolet 0.000000  0.172200   0.494236   0.647800  
+
 saturn    0.172200  0.000000   0.902417   0.553000  
+
 chrysler  0.494236  0.902417   0.000000   0.997657  
+
 subaru    0.647800  0.553000   0.997657   0.000000
 ```
 
 现在，我们将通过对数据集执行多维尺度分析（Multidimensional Scaling）来绘制结果。多维尺度分析寻找一个非线性映射，将我们提供的相异度矩阵映射到一个保留相异度的二维坐标系中。这使我们能够直观地可视化哪些品牌彼此更为相似。
 
-```
+```python
 #Need to replace 'inf' with zero, otherwise the MDS
+
 #function does not work
+
 from sklearn.manifold import MDS
 
 mds = MDS(n_components=2, dissimilarity="precomputed",
+
           random_state=42)
+
 results = mds.fit(test)
+
 mds_coords = results.fit_transform(test)
 ```
 
-```
+```python
 #ANOTHER WAY TO PLOT THE MDS
+
 coords = results.embedding_
+
 plt.figure()
+
 plt.scatter(mds_coords[:,0],mds_coords[:,1],
+
     facecolors = 'none', edgecolors = 'none')  # points in white (invisible)
+
 labels = freq_table['Model']
+
 for label, x, y in zip(labels, mds_coords[:,0], mds_coords[:,1]):
+
     plt.annotate(label, (x,y), xycoords = 'data')
+
 plt.xlabel('First Dimension')
+
 plt.ylabel('Second Dimension')
+
 plt.title('Dissimilarity among car brands')
+
 plt.show()
 ```
 
@@ -10728,10 +11581,11 @@ SWOT 分析是了解公司当前状况并识别潜在机会和风险的有用工
 
 首先，让我们重新加载之前的数据框，因为我们将把评论分解成更小的句子。
 
-```
-df = pd.read_csv(r"Business_Strategy\Text-Mining-Car-Review-Data\edmunds_extraction.csv")
-df.head()
-```
+
+
+`df = pd.read_csv(r"Business_Strategy\Text-Mining-Car-Review-Data\edmunds_extraction.csv")`
+
+`df.head()`
 
 | Counter | Date | User | Comment |
 |---|---|---|---|
@@ -10743,10 +11597,9 @@ df.head()
 
 我们将再次执行缩略语展开。
 
-```
-df['Comment1'] = df.apply(lambda row : decontracted(row['Comment']), axis = 1)
-df
-```
+`df['Comment1'] = df.apply(lambda row : decontracted(row['Comment']), axis = 1)`
+
+`df`
 
 | 计数器 | 日期 | 用户 |
 | --- | --- | --- |
@@ -10798,15 +11651,21 @@ df
 from nltk.tokenize import sent_tokenize
 
 sent_df = {i:[] for i in df.columns}
+
 sent_df["Sentence"] = []
+
 for idx, line in df.iterrows():
+
     for sent in sent_tokenize(line["Comment1"].strip("\r\n. ")):
+
         for col in df.columns:
+
             sent_df[col].append(line[col])
 ```
 
 ```python
 sent_df["Sentence"].append(sent)
+
 sent_df = pd.DataFrame.from_dict(sent_df)
 ```
 
@@ -10826,9 +11685,11 @@ sent_df.head()
 
 ```python
 sent_df['Sentence_token'] = sent_df.apply(lambda row : token_(row['Sentence']), axis = 1)
+
 sent_df['Sentence_token'] = sent_df.apply(lambda row : lower_case(row['Sentence_token']), axis = 1)
 
 model_details['brand'] = model_details.apply(lambda row : lower(row['brand']), axis = 1)
+
 model_details['model'] = model_details.apply(lambda row : lower(row['model']), axis = 1)
 
 sent_df['Brands'] = sent_df.apply(lambda row : set([]), axis = 1)
@@ -10836,20 +11697,30 @@ sent_df['Brands'] = sent_df.apply(lambda row : set([]), axis = 1)
 
 ```python
 for i in range(len(sent_df)):
+
     for j in range(len(sent_df['Sentence_token'][i])):
+
         if sent_df['Sentence_token'][i][j] in model_details['brand'].tolist():
+
             sent_df["Brands"][i].add(sent_df['Sentence_token'][i][j])
 
         if sent_df['Sentence_token'][i][j] in model_details['model'].tolist():
+
             sent_df['Sentence_token'][i][j] = model_details['brand'][model_details['model'].tolist().index(sent_df['Sentence_token'][i][j])]
+
             sent_df["Brands"][i].add(sent_df['Sentence_token'][i][j])
 
-#替换某些相关词语以形成更大的属性类别
+# 替换某些相关词语以形成更大的属性类别
 sent_df['Attributes'] = sent_df.apply(lambda row : set([]), axis = 1)
+
 for i in range(len(sent_df)):
+
     for j in range(len(sent_df['Sentence_token'][i])):
+
         if sent_df['Sentence_token'][i][j] in attributes['word'].tolist():
+
             sent_df["Attributes"][i].add(attributes['category'][attributes['word'].tolist().index(sent_df['Sentence_token'][i][j])])
+
             sent_df['Sentence_token'][i][j] = attributes['category'][attributes['word'].tolist().index(sent_df['Sentence_token'][i][j])]
 ```
 
@@ -10857,7 +11728,9 @@ for i in range(len(sent_df)):
 
 ```python
 sent_df.drop(sent_df[sent_df["Brands"].apply(lambda x: len(x)) == 0].index, inplace=True)
+
 sent_df.drop(sent_df[sent_df["Attributes"].apply(lambda x: len(x)) == 0].index, inplace=True)
+
 len(sent_df)
 ```
 
@@ -10867,6 +11740,7 @@ len(sent_df)
 
 ```python
 sent_df['Sentence_token_punct_stopwords_unique'] = \
+
 sent_df.apply(lambda row : unique_(row['Sentence_token']), axis = 1)
 ```
 
@@ -10874,6 +11748,7 @@ sent_df.apply(lambda row : unique_(row['Sentence_token']), axis = 1)
 
 ```python
 sent_df['Processed_Sentence'] = sent_df.apply(lambda \
+
 row : ' '.join(row['Sentence_token_punct_stopwords_unique']), axis = 1)
 ```
 
@@ -10881,12 +11756,17 @@ row : ' '.join(row['Sentence_token_punct_stopwords_unique']), axis = 1)
 
 ```python
 from nltk.sentiment.vader import \
+
 SentimentIntensityAnalyzer
+
 nltk.download('vader_lexicon')
 
 sid = SentimentIntensityAnalyzer()
+
 sent_df["vader_score"] = sent_df.apply(lambda row : \
+
 sid.polarity_scores(row['Processed_Sentence']), \
+
 axis = 1)
 ```
 
@@ -10900,6 +11780,7 @@ axis = 1)
 
 ```python
 sent_df['neutral'] = sent_df.apply(lambda row : row['vader_score']["neu"], axis = 1)
+
 sent_df['sentiment'] = sent_df.apply(lambda row : row['vader_score']["compound"], axis = 1)
 ```
 
@@ -10907,6 +11788,7 @@ sent_df['sentiment'] = sent_df.apply(lambda row : row['vader_score']["compound"]
 
 ```python
 sent_df.drop(sent_df[sent_df['neutral'] == 1.0].index, \
+
 inplace=True)
 ```
 
@@ -10914,27 +11796,39 @@ inplace=True)
 
 ```python
 discussed_attributes = {}
+
 for attrs in sent_df["Attributes"]:
+
     for attr in attrs:
+
         if attr in discussed_attributes:
+
             discussed_attributes[attr] += 1
+
         else:
+
             discussed_attributes[attr] = 1
 
 discussed_attributes = pd.DataFrame.from_dict(dussed_attributes, orient="index", columns=["Frequency"])
+
 discussed_attributes = discussed_attributes.reset_index()
+
 discussed_attributes.sort_values(by = 'Frequency', ascending = False, inplace = True, ignore_index=True)
+
 attr_list = discussed_attributes['index'].tolist()
+
 attr_list
 ```
 
-['performance', 'look', 'cost', 'gas', 'size']
+`['performance', 'look', 'cost', 'gas', 'size']`
 
 现在我们可以看到讨论最多的话题是性能，频率最高。让我们将数据框分解成更小的数据框，针对每个已识别的主题。
 
 ```python
 topic_dfs = {}
+
 for attr in attr_list:
+
     topic_dfs[attr] = sent_df[sent_df.apply(lambda row: attr in row["Attributes"], axis = 1)]
 ```
 
@@ -10950,19 +11844,32 @@ for attr in attr_list:
 
 ```python
 def get_brand_sentiment_scores(brand, attr_list, topic_dfs):
+
     brand_scores = {}
+
     industry_scores = {}
+
     for attr in attr_list:
+
         topic_df = topic_dfs[attr]
+
         industry_score = topic_dfs[attr]["sentiment"].mean()
+
         brand_topic_df = topic_df[topic_df.apply(lambda row: (brand in row["Brands"]) and (len(row["Brands"]) == 1), axis = 1)]
+
         brand_score = brand_topic_df["sentiment"].mean()
+
         if np.isnan(brand_score):
+
             # 对于评论中未提及的属性，我们将其设置为等于行业平均值
             brand_scores[attr] = industry_score
+
         else:
+
             brand_scores[attr] = brand_score
+
         industry_scores[attr] = industry_score
+
     return brand_scores, industry_scores
 ```
 
@@ -10970,11 +11877,15 @@ def get_brand_sentiment_scores(brand, attr_list, topic_dfs):
 
 ```python
 brand = "chevrolet"
+
 chevrolet_scores, industry_scores = get_brand_sentiment_scores(brand, attr_list, topic_dfs)
 
 for attr, score in chevrolet_scores.items():
-    print(attr, round(score, 3), round(industry_scores[attr], 3))
 ```
+
+
+
+`print(attr, round(score, 3), round(industry_scores[attr], 3))`
 
 ```
 performance 0.108 0.229
@@ -10984,10 +11895,9 @@ gas 0.219 0.229
 size 0.178 0.296
 ```
 
-我们的评分看起来相当不错。
-既然我们已经获得了品牌相对于整个汽车行业的评分，让我们将它们归类为优势和劣势。
+我们的评分看起来相当不错。既然我们已经获得了品牌相对于整个汽车行业的评分，让我们将它们归类为优势和劣势。
 
-让我们设定一些阈值来定义什么会被视为优势或劣势。在这里，我们将定义评分比行业平均值至少高出0.05的属性为优势，评分比行业平均值至少低0.05的属性为劣势。
+让我们设定一些阈值来定义什么会被视为优势或劣势。在这里，我们将定义评分比行业平均值至少高出`0.05`的属性为优势，评分比行业平均值至少低`0.05`的属性为劣势。
 
 ```python
 Strengths = []
@@ -11023,7 +11933,7 @@ brand = "saturn"
 saturn_scores, industry_scores = get_brand_sentiment_scores(brand, attr_list, topic_dfs)
 
 for attr, score in saturn_scores.items():
-    print(attr, round(score, 3), round(industry_scores[attr], 3) )
+    print(attr, round(score, 3), round(industry_scores[attr], 3))
 ```
 
 ```
@@ -11034,7 +11944,7 @@ gas 0.229 0.229
 size 0.129 0.296
 ```
 
-我们现在将雪佛兰的评分与竞争对手的评分进行比较。这次我们将更加严格，因为监控在表现上与我们接近的公司非常重要。因此，我们将列出评分与我们相差在0.05以内的竞争对手作为需要监控的威胁。随后，我们将列出竞争对手中评分比我们相应评分高出0.05以上的属性作为比我们更强的威胁。最后，我们将列出竞争对手中评分比我们相应评分低0.05以上的属性作为机会。
+我们现在将雪佛兰的评分与竞争对手的评分进行比较。这次我们将更加严格，因为监控在表现上与我们接近的公司非常重要。因此，我们将列出评分与我们相差在`0.05`以内的竞争对手作为需要监控的威胁。随后，我们将列出竞争对手中评分比我们相应评分高出`0.05`以上的属性作为比我们更强的威胁。最后，我们将列出竞争对手中评分比我们相应评分低`0.05`以上的属性作为机会。
 
 ```python
 Opportunities = []
@@ -11104,27 +12014,29 @@ Saturn's gas is close to our's, we will need to monitor the situation carefully
 Saturn's size is close to our's, we will need to monitor the situation carefully
 ```
 
+
+
 很好，现在我们知道我们通过成本优势和更美观的汽车，在与丰田和土星的竞争中保持了竞争力。另一方面，我们需要改进我们的性能和尺寸。
 
 ## 练习
 
-1.  定义什么是商业战略。
-2.  列出三个不同的商业战略示例。
-3.  列出三个不同的常用商业战略框架，并解释它如何帮助企业制定商业战略。
-4.  列出三个不同的进入壁垒示例。
-5.  识别两种人工智能可以应用于商业战略的方式。
+1. 定义什么是商业战略。
+2. 列出三个不同的商业战略示例。
+3. 列出三个不同的常用商业战略框架，并解释它如何帮助企业制定商业战略。
+4. 列出三个不同的进入壁垒示例。
+5. 识别两种人工智能可以应用于商业战略的方式。
 
 ## 参考文献
 
-1.  Afranur (2020) Machine learning algorithms with PCA. https://www.kaggle.com/code/afranur/machine-learning-algorithms-with-pca. Accessed 27 Apr 2023
-2.  FasterCapital (2022) The business community's guide to acquiring a successful startup. https://fastercapital.com/content/The-Business-Community-s-Guide-to-Acquiring-a-Successful-Startup.html. Accessed 27 Apr 2023
-3.  Manishkc06 (2020) Startup success prediction. https://www.kaggle.com/datasets/manishkc06/startup-success-prediction. Accessed 27 Apr 2023
-4.  Shapiro D (2019) Can artificial intelligence generate corporate strategy? https://www.forbes.com/sites/danielshapiro1/2019/08/19/can-artificial-intelligence-generate-corporate-strategy/. Accessed 27 Apr 2023
-5.  Tarashjain (2021) Github—tarashjain/text-mining-car-review-data. https://github.com/tarashjain/Text-Mining-Car-Review-Data. Accessed 27 Apr 2023
-6.  VectorMine (2023) BCG Matrix vector illustration outlined cash stock vector (royalty free) 1341905255 | Shutterstock. https://www.shutterstock.com/image-vector/bcg-matrix-vector-illustration-outlined-cash-1341905255. Accessed 13 May 2023
-7.  VectorMine (2023) Free swot vector illustration—vectormine. https://vectormine.com/item/free-swot-scheme-outline-vector-illustration-icons/. Accessed 13 May 2023
-8.  VectorMine (2023) Pestle vector illustration labeled market cognition stock vector (royalty free) 1329752819 | Shutterstock. https://www.shutterstock.com/image-vector/pestle-vector-illustration-labeled-market-cognition-1329752819. Accessed 13 May 2023
-9.  VectorMine (2023) Product life cycle vector illustration outlined stock vector (royalty free) 1344410870 | Shutterstock. https://www.shutterstock.com/image-vector/product-life-cycle-vector-illustration-outlined-1344410870. Accessed 13 May 2023
+1. Afranur (2020) Machine learning algorithms with PCA. https://www.kaggle.com/code/afranur/machine-learning-algorithms-with-pca. Accessed 27 Apr 2023
+2. FasterCapital (2022) The business community's guide to acquiring a successful startup. https://fastercapital.com/content/The-Business-Community-s-Guide-to-Acquiring-a-Successful-Startup.html. Accessed 27 Apr 2023
+3. Manishkc06 (2020) Startup success prediction. https://www.kaggle.com/datasets/manishkc06/startup-success-prediction. Accessed 27 Apr 2023
+4. Shapiro D (2019) Can artificial intelligence generate corporate strategy? https://www.forbes.com/sites/danielshapiro1/2019/08/19/can-artificial-intelligence-generate-corporate-strategy/. Accessed 27 Apr 2023
+5. Tarashjain (2021) Github—tarashjain/text-mining-car-review-data. https://github.com/tarashjain/Text-Mining-Car-Review-Data. Accessed 27 Apr 2023
+6. VectorMine (2023) BCG Matrix vector illustration outlined cash stock vector (royalty free) 1341905255 | Shutterstock. https://www.shutterstock.com/image-vector/bcg-matrix-vector-illustration-outlined-cash-1341905255. Accessed 13 May 2023
+7. VectorMine (2023) Free swot vector illustration—vectormine. https://vectormine.com/item/free-swot-scheme-outline-vector-illustration-icons/. Accessed 13 May 2023
+8. VectorMine (2023) Pestle vector illustration labeled market cognition stock vector (royalty free) 1329752819 | Shutterstock. https://www.shutterstock.com/image-vector/pestle-vector-illustration-labeled-market-cognition-1329752819. Accessed 13 May 2023
+9. VectorMine (2023) Product life cycle vector illustration outlined stock vector (royalty free) 1344410870 | Shutterstock. https://www.shutterstock.com/image-vector/product-life-cycle-vector-illustration-outlined-1344410870. Accessed 13 May 2023
 10. VectorMine (2023) Value chain vector illustration outlined product stock vector (royalty free) 1341923684 | Shutterstock. https://www.shutterstock.com/image-vector/value-chain-vector-illustration-outlined-product-1341923684. Accessed 13 May 2023
 
 ## 索引

@@ -1,3 +1,4 @@
+
 # 使用 OpenAI 和 Flask 中的 Whisper 创建您自己的语音转文本应用程序
 
 > 原文：<https://blog.paperspace.com/whisper-openai-flask-application-deployment/>
@@ -16,7 +17,7 @@ Whisper 接受了 680，000 小时的多语言和多任务监督数据训练，�
 
 ## 能力
 
-Whisper 的功能本质上可以归结为 3 个主要的关键功能:语音到文本的转录、语言识别和一种语言到另一种语言的翻译。
+Whisper 的功能本质上可以归结为 3 个主要的关键功能：语音到文本的转录、语言识别和一种语言到另一种语言的翻译。
 
 ### 抄本
 
@@ -66,7 +67,7 @@ Whisper 模型的核心是基于经典的编码器-解码器转换器模型。�
 
 这些型号在性能上差异很大，因此请确保根据您的使用案例和 GPU 能力来选择型号。您可以预期参数的数量越多，您的模型推断就越通用和有能力。此外，带有`.en`后缀的型号在所有英语任务上的表现都更好。
 
-现在让我们看看如何在我们的两个渐变工具中使用这些不同的模型:笔记本和部署。
+现在让我们看看如何在我们的两个渐变工具中使用这些不同的模型：笔记本和部署。
 
 ## 笔记本
 
@@ -97,7 +98,7 @@ audio = whisper.load_audio("audio.mp3")
 audio = whisper.pad_or_trim(audio)
 ```
 
-接下来，我们使用`whisper.load_audio()`载入音频数据。然后，我们使用 pad_or_trim()方法来确保样本具有正确的推断形式。
+接下来，我们使用`whisper.load_audio()`载入音频数据。然后，我们使用`pad_or_trim()`方法来确保样本具有正确的推断形式。
 
 ```py
 # make log-Mel spectrogram and move to the same device as the model
@@ -131,7 +132,7 @@ print(result.text)
 
 ## 部署
 
-我们已经创建了一个`small`预训练模型的示例部署，供您使用，并基于它开发您自己的应用程序。这个支架本身改编自一个类似的面部修复模型 [GFPGAN](https://github.com/gradient-ai/GFPGAN) 的应用程序。在本节中，我们将演练使用梯度部署启动该应用程序的两种方法:梯度 CLI 和部署 GUI。我们建议使用后者，您很快就会明白为什么。
+我们已经创建了一个`small`预训练模型的示例部署，供您使用，并基于它开发您自己的应用程序。这个支架本身改编自一个类似的面部修复模型 [GFPGAN](https://github.com/gradient-ai/GFPGAN) 的应用程序。在本节中，我们将演练使用梯度部署启动该应用程序的两种方法：梯度 CLI 和部署 GUI。我们建议使用后者，您很快就会明白为什么。
 
 有关从头开始创建自己的渐变部署的更多信息，请务必阅读[教程，了解我们如何制作这个用于启动具有渐变部署的深度学习 Flask 应用程序的脚手架。](https://blog.paperspace.com/deployment-gan-to-flask/)
 
@@ -141,7 +142,7 @@ print(result.text)
 
 为此，请在您的浏览器上登录您的 Gradient 帐户，将鼠标导航到右上角的下拉菜单，然后选择“团队设置”。然后，打开“API 密钥”选项卡，并创建一个 API 密钥。保存此 API 键以备后用，并导航回渐变控制台。在那里，为您选择的团队中的部署选择或创建一个项目空间。将项目 ID 保存在保存 API 密钥的相同位置。
 
-然后，我们将通过在本地计算机的终端中输入以下内容来登录我们的帐户:
+然后，我们将通过在本地计算机的终端中输入以下内容来登录我们的帐户：
 
 ```py
 pip install gradient
@@ -165,7 +166,7 @@ gradient deployments create --projectId <your project id of choice>  --name <nam
 
 ### 梯度部署 GUI
 
-启动演示部署的下一种方法是推荐的方法:使用部署 GUI。
+启动演示部署的下一种方法是推荐的方法：使用部署 GUI。
 
 ![](img/c91fdf64198e3ec7af127c869b7de35f.png)
 
@@ -189,8 +190,6 @@ Click the URL after the 'Endpoint' section to view your application's deployment
 
 <https://blog.paperspace.com/content/media/2022/10/upload.mp4>
 
-
-
 一旦您的模型部署正在运行，您可以通过在 GUI 的“详细信息”部分中单击“端点”字段后面的链接来访问它。或者，当部署构建完成后使用 CLI 时，这也将在终端中自动打印出来。
 
 一旦你打开链接，你将会看到一个简单的上传音频文件的界面。当你选择文件，并点击应用程序中的“上传”，该模型将开始转录你的文本。当模型预测完成时，应用程序将在输出页面中将文本输出为 HTML。
@@ -199,12 +198,16 @@ Click the URL after the 'Endpoint' section to view your application's deployment
 
 在这个阶段，改变这种部署会很复杂，但是这个框架的未来版本旨在使其更加灵活。尽管如此，我们还是邀请读者尽可能多地尝试这个应用程序。这个脚手架是设计用来扩充和改进的。
 
-目前要开始，可能需要分叉 Whisper Github repo 的 [Gradient-AI fork](https://github.com/gradient-ai/whisper) 。然后，切换到该目录并执行以下步骤:
+目前要开始，可能需要分叉 Whisper Github repo 的 [Gradient-AI fork](https://github.com/gradient-ai/whisper) 。然后，切换到该目录并执行以下步骤：
 
 1.  将 docker 文件的第 17 行和第 20 行编辑为您的新 fork 的 URL 和您想要使用的模型类型(模型的 URL 可以在`whisper/__init__.py`中找到)
+
 2.  编辑`whisper/transcribe.py`的第 313 行，以包含新模型运行的参数。如果您愿意，这将允许您添加`--task translation`标签，并将型号从`small`更改为您的新型号类型。
-3.  在“app.py”中根据需要对应用程序 HTML 进行其他更改
+
+3.  在`app.py`中根据需要对应用程序 HTML 进行其他更改
+
 4.  用这个新目录构建一个新的 Docker 映像，并推送到 Dockerhub
+
 5.  使用新容器启动您的部署
 
 # 结束语

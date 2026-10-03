@@ -1,4 +1,3 @@
-# 实验 10.4 mnist nn deep
 
 # 实验 10.4 mnist nn deep
 
@@ -110,5 +109,5 @@ Epoch: 0014 cost = 0.004781207
 Epoch: 0015 cost = 0.004342310
 Learning Finished!
 Accuracy: 0.9742
-''' 
+'''
 ```

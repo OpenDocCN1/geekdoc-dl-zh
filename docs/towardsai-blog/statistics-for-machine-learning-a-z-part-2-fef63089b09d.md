@@ -1,3 +1,4 @@
+
 # 机器学习统计学 A-Z 第 2 部分
 
 > 原文：<https://pub.towardsai.net/statistics-for-machine-learning-a-z-part-2-fef63089b09d?source=collection_archive---------0----------------------->
@@ -53,7 +54,7 @@
 
 作者图片
 
-由于我的陈述，显而易见，如果你想成为 ***机器学习*** 中的 ***机器*** ，你应该对这些话题有广泛的了解。
+由于我的陈述，显而易见，如果你想成为`机器学习`中的`机器`，你应该对这些话题有广泛的了解。
 
 如果你是那篇文章的读者之一，我想，你已经选修了其中一两门课程。
 
@@ -65,7 +66,7 @@
 
 由于那篇文章的第一部分得到了积极的反馈，我现在将试着发表那篇文章的续篇。
 
-即使那篇文章的第一部分已经非常令人满意了，但是在一些应用中，还存在一些可能与 ***机器学习*** 相关的其他术语。
+即使那篇文章的第一部分已经非常令人满意了，但是在一些应用中，还存在一些可能与`机器学习`相关的其他术语。
 
 如果你还没有读过我的第一篇文章，这里
 
@@ -81,7 +82,7 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 # 条款
 
-## **均方误差**
+## 均方误差
 
 最常用于线性回归，它是一个评估指标。
 
@@ -89,27 +90,27 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 **均方差-作者图片**
 
-## **两两比较**
+## 两两比较
 
 统计方法，成对比较多个平均值，以确定它们之间是否存在显著差异。也被称为科普兰方法。
 
-## **自举**
+## 自举
 
 这是一种统计方法，在数据集较小时非常有用，它对数据集进行重新采样以创建足够的模拟。
 
-## **卡方**
+## 卡方
 
 ![](img/4c028d89d105360b816aa243e5d853ce.png)
 
 **卡方——作者图片**
 
-## **相关性**
+## 相关性
 
 它描述了两个变量相互依赖的程度。
 
 比如你改变一个，另一个会改变多少。
 
-## **剩余**
+## 剩余
 
 这意味着你的预测和实际值之间的差异。
 
@@ -117,9 +118,9 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 [https://www.statology.org/standardized-residuals-python/](https://www.statology.org/standardized-residuals-python/)
 
-## **拦截**
+## 拦截
 
-数学上，当 x=0 时，这就是截距。
+数学上，当`x=0`时，这就是截距。
 
 ![](img/54e99ef88ab1f33b1cc7d9364eef8633.png)
 
@@ -129,7 +130,7 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 [https://statisticsbyjim . com/regression/interpret-constant-y-intercept-regression/](https://statisticsbyjim.com/regression/interpret-constant-y-intercept-regression/)
 
-## **斜坡**
+## 斜坡
 
 假设你的函数是；
 
@@ -139,12 +140,13 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 当...的时候
 
-*   x = 1 你的 y = 13
-*   x = 2 你的 y = 21
+*   `x = 1` 你的`y = 13`
 
-这意味着当你增加 x 1 时，你的 y 改变 8。
+*   `x = 2` 你的`y = 21`
 
-你的 ***斜率*** 是 8 而 ***截距*** 是 5。
+这意味着当你增加`x` 1 时，你的`y`改变 8。
+
+你的`斜率`是 8 而`截距`是 5。
 
 下面这个，试着预测一下。
 
@@ -152,7 +154,7 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 [参考](https://support.minitab.com/en-us/minitab-express/1/help-and-how-to/modeling-statistics/regression/supporting-topics/regression-models/slope-and-intercept-of-the-regression-line/)
 
-## **外推**
+## 外推
 
 如果要预测超出线性模型范围的值。
 
@@ -164,7 +166,7 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 如果要预测线性模型范围内的值。
 
-## **线性度**
+## 线性度
 
 如果你能用直线解释你的数据点。
 
@@ -172,11 +174,11 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 https://rahsoft . com/2021/04/23/非线性及其对射频系统的影响/
 
-## **接近正常残差**
+## 接近正常残差
 
 当你的残差服从正态分布时。
 
-## **恒定可变性**
+## 恒定可变性
 
 在做了一个预测，并绘制出你的预测与实际数字相差多少之后，数据点的误差应该在范围之内。
 
@@ -186,11 +188,11 @@ https://rahsoft . com/2021/04/23/非线性及其对射频系统的影响/
 
 ## 说明变数
 
-为了预测 y，我们将使用 x 的，责任变量= x
+为了预测`y`，我们将使用`x`的，责任变量= `x`
 
 ## 责任变量
 
-我们想要预测的 y。
+我们想要预测的`y`。
 
 ## 共线性
 
@@ -208,11 +210,11 @@ https://rahsoft . com/2021/04/23/非线性及其对射频系统的影响/
 
 从零个变量开始，根据负责变量之间关系添加变量。
 
-## **离群值**
+## 离群值
 
-如果你的数据点是< from Q1 -1.5 x IQR &
+如果你的数据点是`< from Q1 -1.5 x IQR` &
 
-> Q3 + 1.5 x IQR
+`> Q3 + 1.5 x IQR`
 
 那么它可以被定义为异常值。
 
@@ -220,7 +222,7 @@ https://rahsoft . com/2021/04/23/非线性及其对射频系统的影响/
 
 [https://commons.wikimedia.org/wiki/File:Boxplot_vs_PDF.svg](https://commons.wikimedia.org/wiki/File:Boxplot_vs_PDF.svg)
 
-顺便说一下，IQR 的意思是四分位范围，这已经在文章的第一部分解释过了
+顺便说一下，`IQR`的意思是四分位范围，这已经在文章的第一部分解释过了
 
 [](/statistics-for-machine-learning-a-z-66a82fbf2622) [## 机器学习统计学 A-Z
 
@@ -228,7 +230,7 @@ https://rahsoft . com/2021/04/23/非线性及其对射频系统的影响/
 
 pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622) 
 
-## **精度**
+## 精度
 
 分类算法的评估指标。
 
@@ -238,9 +240,9 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 **作者提供的精确图片**
 
-## **回忆**
+## 回忆
 
-灵敏度/ **真阳性率。**
+灵敏度/ `真阳性率`。
 
 这是分类算法的另一个评价标准。
 
@@ -248,7 +250,7 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 **回忆-作者图片**
 
-## **F1 得分**
+## F1 得分
 
 精确度和召回率的算术平均值。
 
@@ -256,7 +258,7 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 **F1 得分-作者图片**
 
-## **平方和总计**
+## 平方和总计
 
 ![](img/e138cd522561c943c8a40036eaf45a70.png)
 
@@ -270,17 +272,17 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 其中一个人。
 
-## **A/B 测试**
+## A/B 测试
 
 如果你申请了一份机器学习的工作，你肯定会看到这一点。
 
-A/B 测试是指对不同机器学习模型的评估。
+`A/B`测试是指对不同机器学习模型的评估。
 
 ![](img/592c675c28b15610e6783767b8f603cc.png)
 
 作者图片
 
-上述 A/B 测试在以下文章中进行。
+上述`A/B`测试在以下文章中进行。
 
 [](https://medium.com/@geencay/past-loan-data-75710e4552ed) [## 将分类算法应用于过去的贷款数据
 
@@ -292,7 +294,7 @@ medium.com](https://medium.com/@geencay/past-loan-data-75710e4552ed)
 
 我希望那篇文章对你有所帮助。
 
-如果你想继续阅读那种教育类文章，大概大多是关于 ***机器学习*** 和 ***编程*** ，最特别的是 ***Python、*** 别忘了关注和发鼓掌。
+如果你想继续阅读那种教育类文章，大概大多是关于`机器学习`和`编程`，最特别的是`Python`、别忘了关注和发鼓掌。
 
 [https://gi phy . com/gifs/NBA-dance-Stephen-curry-x8bdfafealz 8 tkkuwn](https://giphy.com/gifs/nba-dance-stephen-curry-X8bDfAfeALz8tkkUWN)
 
@@ -308,7 +310,7 @@ medium.com](https://medium.com/@geencay/membership)
 
 为我订阅阅读那样的文章，免费的 Numpy 备忘单，以及更多。
 
-***更新***
+**更新**
 
 查看我的其他 A-Z 机器学习文章。
 

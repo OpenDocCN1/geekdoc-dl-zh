@@ -1,3 +1,5 @@
+
+
 # 用 R 个例子深入介绍方差分析(ANOVA)
 
 > 原文：<https://pub.towardsai.net/in-depth-introduction-of-analysis-of-variance-anova-with-r-examples-47c2805d9524?source=collection_archive---------2----------------------->
@@ -12,13 +14,13 @@
 
 方差分析技术是由罗纳德·费雪于 1918 年创立的。之所以这样命名，是因为这种方法使用方差来确定三组或更多组数据(样本)之间的均值是相同还是不同。
 
-为什么是三组或更多组？因为，每当我们有两个组时，t 检验是优选的，但是对于两个以上的组，方差分析是优选的。
+为什么是三组或更多组？因为，每当我们有两个组时，`t`检验是优选的，但是对于两个以上的组，方差分析是优选的。
 
 它基本上有三种类型。
 
-*   单向方差分析
-*   双向方差分析
-*   n 向方差分析
+* 单向方差分析
+* 双向方差分析
+* `n`向方差分析
 
 在继续之前，我们必须了解自变量(也称为因子)和因变量。顾名思义，因变量依赖于其他变量，自变量不依赖于其他变量。例如，酒精会影响驾驶表现。这里，酒精被认为是自变量，驾驶表现被认为是因变量。
 
@@ -36,19 +38,19 @@
 
 ## ***必要假设***
 
-*   *独立性*
+* *独立性*
 
 确保从总体(超集)中抽取的样本(子集)是独立的，这意味着一个样本不能影响另一个样本。要做到这一点，应该正确地进行随机取样的实验。应该是适当的随机选择。
 
-*   *常态*
+* *常态*
 
 数据应该服从正态分布
 
-*   *方差齐性(相同)*
+* *方差齐性(相同)*
 
 每个样本内的方差与其余样本相同。
 
-*   *因变量类型*
+* *因变量类型*
 
 必须是可测量的。例如，距离(单位为米)、重量(单位为千克)等。
 
@@ -76,21 +78,21 @@ Let’s say the mean score obtained by students is82 ,83 ,97 ,93 ,58 ,64 ,53 ,83
 
 ## **实用带 R**
 
-*   ***输入数据***
+* ***输入数据***
 
 ![](img/5b3ec25339205786dbfe2470e5bdb729.png)
 
-*   ***创建一个数据帧***
+* ***创建一个数据帧***
 
 ![](img/256674bbdc089702a1cf1dcbdfe47b82.png)
 
-*   ***进行测试***
+* ***进行测试***
 
 ![](img/7e70d62ac6c6d647648edf999dff3320.png)
 
 独立变量是这里的“行的类型”,我们可以在输出中看到残差。这是完全无法解释的变化，也就是自变量无法解释的变化。
 
-Df 列是“行类型”和残差的自由度。
+`Df`列是“行类型”和残差的自由度。
 
 ```
 DF for row= 2 (we are taking only category rows)DF for residuals= Total observations — 1 — DF of row = 24–1–2= 21Sum Sq: It stands for the sum of squares
@@ -102,7 +104,7 @@ DF for row= 2 (we are taking only category rows)DF for residuals= Total observat
 Mean Sq: Mean sum of squaresIt is (Sum Sq/ DF) for each cell
 ```
 
-检验统计量是从 f 检验中得到的。它是平均 Sq(行)和平均 Sq(残差)的比值
+检验统计量是从`f`检验中得到的。它是平均`Sq`(行)和平均`Sq`(残差)的比值
 
 ```
 PR (>F): p-value of F-statistic
@@ -110,7 +112,7 @@ PR (>F): p-value of F-statistic
 
 ## ***结论***
 
-此处 p 值为 0.00928，即<0.05\. We, reject the null hypothesis.
+此处`p`值为 0.00928，即<0.05\. We, reject the null hypothesis.
 
 We have compared the obtained statistic value to 0.05 because this is the standard value of alpha, that is level of significance.
 
@@ -160,7 +162,7 @@ medium.com](https://medium.com/pythoneers/forget-html-and-flask-start-using-stre
 
 ## **举例**
 
-这些数据是从一些实验室收集的，这些实验室在 48 只蝙蝠身上测试有毒物质，这些蝙蝠被分配到 3 种药物——M1、M2、M3，以及 4 种治疗方法，即 T1、T2、T3、T4。
+这些数据是从一些实验室收集的，这些实验室在 48 只蝙蝠身上测试有毒物质，这些蝙蝠被分配到 3 种药物——`M1`、`M2`、`M3`，以及 4 种治疗方法，即 `T1`、`T2`、`T3`、`T4`。
 
 我们有 4 个重复的数据，这意味着每个细胞 4 次观察。
 
@@ -168,15 +170,15 @@ medium.com](https://medium.com/pythoneers/forget-html-and-flask-start-using-stre
 
 数据在每个单元格中都有许多条目。
 
-*   对于 M1 医学，观察结果是
+* 对于 `M1` 医学，观察结果是
 
 ![](img/aed88a0948f5682b6977ef65cd4f57fb.png)
 
-*   对于 M2 医学，观察结果是
+* 对于 `M2` 医学，观察结果是
 
 ![](img/783cf05494e59c7b32bb7a39071cdbf1.png)
 
-*   对于 M3 医学，观察结果是
+* 对于 `M3` 医学，观察结果是
 
 ![](img/629a1090349d677648061622b6ec37b2.png)
 
@@ -184,19 +186,19 @@ medium.com](https://medium.com/pythoneers/forget-html-and-flask-start-using-stre
 
 **每当我们在双向方差分析中进行假设检验时，我们都有三组数据。**
 
-*   ***设置一个*** *(考虑自变量‘药品’)*
+* ***设置一个*** *(考虑自变量‘药品’)*
 
 空:变量“药物”的均值没有差异，意味着均值相等。
 
 交替:手段不对等
 
-*   **(考虑自变量‘处理’)**
+* **(考虑自变量‘处理’)**
 
 *空:变量“处理”的均值没有差异，意味着均值相等。*
 
 *交替:手段不对等*
 
-*   ****设定 C*** *(考虑两个自变量)**
+* ****设定 C*** *(考虑两个自变量)**
 
 *空:两个独立变量之间没有交互作用*
 
@@ -204,33 +206,33 @@ medium.com](https://medium.com/pythoneers/forget-html-and-flask-start-using-stre
 
 ## ***实用带 R***
 
-*   ****输入数据****
+* ****输入数据****
 
 *![](img/748f3c6743677cdf66df649b85a619a1.png)*
 
-*   ****创建数据帧****
+* ****创建数据帧****
 
 *![](img/8cf9b6f9d1d88acddac0dee3e8c6cb78.png)*
 
-*   ****执行测试****
+* ****执行测试****
 
 *![](img/a105f0f273e346725c0c4d4952b26a52.png)*
 
 *当我们进行双向方差分析时，总是考虑因素之间的交互作用项。*
 
-*在输出表中，我们可以看到 med:处理(交互作用)不显著，但主要影响显著。*
+*在输出表中，我们可以看到`med:处理`(交互作用)不显著，但主要影响显著。*
 
-*这可以从分析输出表中他们前面的***中看到。*
+*这可以从分析输出表中它们前面的***中看到。*
 
 ## ****结论****
 
 *这里我们有三个效应值要考虑。一个交互效应和两个主效应。*
 
-*药物和治疗之间相互作用的 p 值为 0.1031，大于标准α值(0.05)。在这种情况下，我们不拒绝零假设。*
+*药物和治疗之间相互作用的`p`值为 0.1031，大于标准`α`值(0.05)。在这种情况下，我们不拒绝零假设。*
 
-*medicine 变量的 p 值为 0.0000005957，远小于 0.05。我们拒绝我们的无效假设。*
+*`medicine`变量的`p`值为 0.0000005957，远小于 0.05。我们拒绝我们的无效假设。*
 
-*治疗变量的 p 值是 0.000005087，也远小于 0.05。我们在这里也拒绝我们的无效假设。*
+*`治疗`变量的`p`值是 0.000005087，也远小于 0.05。我们在这里也拒绝我们的无效假设。*
 
 ## ****释义****
 
@@ -245,11 +247,20 @@ medium.com](https://medium.com/pythoneers/forget-html-and-flask-start-using-stre
 # *推荐文章*
 
 *1.[8 Python 的主动学习见解收集模块](/8-active-learning-insights-of-python-collection-module-6c9e0cc16f6b?source=friends_link&sk=4a5c9f9ad552005636ae720a658281b1)
+
 2。 [NumPy:图像上的线性代数](/numpy-linear-algebra-on-images-ed3180978cdb?source=friends_link&sk=d9afa4a1206971f9b1f64862f6291ac0)3。[Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
+
 4。[熊猫:处理分类数据](/pandas-dealing-with-categorical-data-7547305582ff?source=friends_link&sk=11c6809f6623dd4f6dd74d43727297cf)
+
 5。[超参数:机器学习中的 RandomSeachCV 和 GridSearchCV](/hyper-parameters-randomseachcv-and-gridsearchcv-in-machine-learning-b7d091cf56f4?source=friends_link&sk=cab337083fb09601114a6e466ec59689)
+
 6。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+
 7 全面讲解了线性回归。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+
 充分解释了 Logistic 回归 8。[数据分发使用 Numpy 与 Python](/data-distribution-using-numpy-with-python-3b64aae6f9d6?source=friends_link&sk=809e75802cbd25ddceb5f0f6496c9803)
+
 9。[机器学习中的决策树 vs 随机森林](/decision-trees-vs-random-forests-in-machine-learning-be56c093b0f?source=friends_link&sk=91377248a43b62fe7aeb89a69e590860)
+
 10。[用 Python 实现数据预处理的标准化](/standardization-in-data-preprocessing-with-python-96ae89d2f658?source=friends_link&sk=f348435582e8fbb47407e9b359787e41)*
+

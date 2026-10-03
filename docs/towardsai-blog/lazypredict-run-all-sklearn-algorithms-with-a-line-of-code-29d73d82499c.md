@@ -1,20 +1,21 @@
-# Lazypredict:用一行代码运行所有 Sklearn 算法
+
+# Lazypredict：用一行代码运行所有 Sklearn 算法
 
 > 原文：<https://pub.towardsai.net/lazypredict-run-all-sklearn-algorithms-with-a-line-of-code-29d73d82499c?source=collection_archive---------1----------------------->
 
-## 如何(以及为什么不应该)使用它
+## 如何（以及为什么不应该）使用它
 
 ![](img/e200bcf03aeb2b2462d2a67512584dbe.png)
 
-lazypredict 的输出。
+`lazypredict` 的输出。
 
-以下是数据科学家的两个痛点:
+以下是数据科学家的两个痛点：
 
-## 难点 1:数据科学生命周期的时间有限
+## 难点 1：数据科学生命周期的时间有限
 
 数据科学家必须分清主次。这可能意味着花更多的时间来理解业务问题并确定最合适的方法，而不是仅仅专注于开发机器学习算法。
 
-## 痛点 2:机器学习建模可能很耗时
+## 痛点 2：机器学习建模可能很耗时
 
 微调机器学习算法包括找到这些超参数的最佳值，这可能是一个反复试验的过程。这需要很长时间。
 
@@ -24,33 +25,33 @@ lazypredict 的输出。
 
 # AutoML 拯救世界
 
-AutoML 可以解决这些问题。一个新生的图书馆是 lazypredict。在这篇文章中，我浏览了以下内容:
+AutoML 可以解决这些问题。一个新生的库是 `lazypredict`。在这篇文章中，我浏览了以下内容：
 
-*   什么是 lazypredict
-*   安装 lazypredict
-*   如何使用它来自动拟合 scikit-learn 回归算法
+*   什么是 `lazypredict`
+*   安装 `lazypredict`
+*   如何使用它来自动拟合 `scikit-learn` 回归算法
 *   如何将它用于自动拟合分类算法
-*   为什么不应该使用它(以及还可以使用什么)
+*   为什么不应该使用它（以及还可以使用什么）
 
-*注意:我不隶属于 lazypredict。*
+*注意：我不隶属于 `lazypredict`。*
 
 # 什么是 Lazypredict
 
-Lazypredict 是一个 Python 包，旨在自动化机器学习建模过程。它对回归和分类任务都有效。
+`Lazypredict` 是一个 Python 包，旨在自动化机器学习建模过程。它对回归和分类任务都有效。
 
 它的关键特征是能够自动训练和评估机器学习模型。它提供了一个简单的界面来定义一系列超参数，然后使用这些超参数的各种不同组合来训练和评估模型。
 
 # 安装 Lazypredict
 
-在您的终端上，运行以下命令
+在您的终端上，运行以下命令：
 
 ```
 pip install lazypredict
 ```
 
-但是，您可能需要手动安装 lazypredict 的一些依赖项。如果遇到需要安装 scikit-learn、xgboost 或 lightgbm 的问题，可以运行 pip install 来安装必要的库。
+但是，您可能需要手动安装 `lazypredict` 的一些依赖项。如果遇到需要安装 `scikit-learn`、`xgboost` 或 `lightgbm` 的问题，可以运行 `pip install` 来安装必要的库。
 
-就我个人而言，我通过下面的`requirements.txt`让它在`python 3.9.13`上工作
+就我个人而言，我通过下面的 `requirements.txt` 让它在 `python 3.9.13` 上工作：
 
 ```
 pandas==1.4.4
@@ -59,13 +60,13 @@ scikit-learn==1.0.2
 lazypredict==0.2.12
 ```
 
-我通过在终端上运行这个命令安装了以下库:`pip install -r requirements.txt`。
+我通过在终端上运行这个命令安装了以下库：`pip install -r requirements.txt`。
 
 这种情况下使用虚拟环境就更好了。
 
 # 使用 Lazypredict 进行回归
 
-让我们浏览一下代码。(如果你只是想要完整的代码，在本文中搜索“完整代码”。)
+让我们浏览一下代码。（如果你只是想要完整的代码，在本文中搜索“完整代码”。）
 
 我们将首先导入必要的库。
 
@@ -102,7 +103,7 @@ X_train, y_train = X[:offset], y[:offset]
 X_test, y_test = X[offset:], y[offset:] 
 ```
 
-接下来，我们初始化 LazyRegressor 对象。
+接下来，我们初始化 `LazyRegressor` 对象。
 
 ```
 # Running the Lazypredict library and fit multiple regression libraries
@@ -131,17 +132,17 @@ reg = LazyRegressor(verbose=0,
 #       When function is provided, trains the chosen regressor(s). 
 ```
 
-现在，我们将使用 lazypredict 库`fit`多重回归算法。这一步总共花了 3 秒钟。
+现在，我们将使用 `lazypredict` 库 `fit` 多重回归算法。这一步总共花了 3 秒钟。
 
-在幕后，`fit`方法执行以下操作:
+在幕后，`fit` 方法执行以下操作：
 
-1.  将所有特征分为三类:数字(数字特征)或分类(文本特征)
-2.  进一步将分类特征分成两类:“高”分类特征(*，其唯一值比特征总数多)*和“低”分类特征(*，其唯一值比特征总数少)*
-3.  然后，以这种方式预处理每个特征:
+1.  将所有特征分为三类：数字（数字特征）或分类（文本特征）
+2.  进一步将分类特征分成两类：“高”分类特征（*，其唯一值比特征总数多*）和“低”分类特征（*，其唯一值比特征总数少*）
+3.  然后，以这种方式预处理每个特征：
 
-*   数字特征:用平均值估算缺失值，然后标准化特征*(去除平均值并除以方差)*
-*   “高”分类特征:用值“缺失”估算缺失值，然后执行一键编码。
-*   “低”分类特性:用值“missing”估算缺失值，然后执行顺序编码(*将每个唯一的字符串值转换为整数。*在性别列的示例中—“男性”编码为 0，“女性”编码为 1。)
+*   数字特征：用平均值估算缺失值，然后标准化特征（*去除平均值并除以方差*）
+*   “高”分类特征：用值“缺失”估算缺失值，然后执行一键编码。
+*   “低”分类特性：用值“missing”估算缺失值，然后执行顺序编码（*将每个唯一的字符串值转换为整数。*在性别列的示例中—“男性”编码为 0，“女性”编码为 1。）
 *   使训练数据集适合每个算法。
 *   在测试集上测试每个算法。默认情况下，这些指标是经过调整的 R 平方、R 平方、均方根误差和所用时间。
 
@@ -202,8 +203,10 @@ models
 
 这是糖尿病数据集回归的完整代码。
 
-```
- from lazypredict.Supervised import LazyRegressor
+
+
+```python
+from lazypredict.Supervised import LazyRegressor
 from sklearn import datasets
 from sklearn.utils import shuffle
 import numpy as np
@@ -232,33 +235,33 @@ models
 
 # 使用 Lazypredict 进行分类
 
-让我们用 Lazypredict 进行分类。(如果你只是想要完整的代码，在本文中搜索“完整代码”。
+让我们用 Lazypredict 进行分类。(如果你只是想要完整的代码，在本文中搜索“完整代码”。)
 
 首先，导入必要的库。
 
-```
- from lazypredict.Supervised import LazyClassifier
- from sklearn.datasets import load_iris
- from sklearn.model_selection import train_test_split
+```python
+from lazypredict.Supervised import LazyClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
 ```
 
 接下来，我们加载数据，Iris 数据集，并将其分成训练集和测试集。这是它包含的内容。
 
-> 数据集由三种鸢尾*([*鸢尾*](https://en.wikipedia.org/wiki/Iris_setosa) 、 [*北美鸢尾*](https://en.wikipedia.org/wiki/Iris_virginica) 和 [*杂色鸢尾*](https://en.wikipedia.org/wiki/Iris_versicolor) )各 50 个样本组成。从每个样品中测量四个[特征](https://en.wikipedia.org/wiki/Features_(pattern_recognition)):萼片[和花瓣](https://en.wikipedia.org/wiki/Sepal)的长度和宽度，单位为厘米。*
+> 数据集由三种鸢尾（[鸢尾](https://en.wikipedia.org/wiki/Iris_setosa)、[北美鸢尾](https://en.wikipedia.org/wiki/Iris_virginica)和[杂色鸢尾](https://en.wikipedia.org/wiki/Iris_versicolor)）各 50 个样本组成。从每个样品中测量四个[特征](https://en.wikipedia.org/wiki/Features_(pattern_recognition))：萼片[和花瓣](https://en.wikipedia.org/wiki/Sepal)的长度和宽度，单位为厘米。
 
-```
- *data = load_iris()
- X = data.data
- y= data.target
- X_train, X_test, y_train, y_test = train_test_split(X, y,test_size=.5,random_state =123)*
+```python
+data = load_iris()
+X = data.data
+y = data.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.5, random_state=123)
 ```
 
-*接下来，我们初始化 LazyClassifier 对象。*
+接下来，我们初始化`LazyClassifier`对象。
 
-```
-*# Running the Lazypredict library and fit multiple regression libraries
+```python
+# Running the Lazypredict library and fit multiple regression libraries
 # for the same dataset
-clf = LazyClassifier(verbose=0,ignore_warnings=True, custom_metric=None)
+clf = LazyClassifier(verbose=0, ignore_warnings=True, custom_metric=None)
 
 """
     Parameters
@@ -274,29 +277,28 @@ clf = LazyClassifier(verbose=0,ignore_warnings=True, custom_metric=None)
         When set to True, the predictions of all the models models are returned as dataframe.
     classifiers : list, optional (default="all")
         When function is provided, trains the chosen classifier(s).
-"""* 
+"""
 ```
 
-*然后，我们调用 lazy regressor 的`fit`方法，它将多重分类算法与 lazypredict 库相匹配。对于这个小数据集，这一步总共花了 1 秒钟。*
+然后，我们调用 lazy regressor 的`fit`方法，它将多重分类算法与 lazypredict 库相匹配。对于这个小数据集，这一步总共花了 1 秒钟。
 
-*(在引擎盖下搜索关键字“*，fit 方法*，跳转到我解释`fit`是做什么的部分。)*
+（在引擎盖下搜索关键字“fit 方法”，跳转到我解释`fit`是做什么的部分。）
 
-```
- *models,predictions = clf.fit(X_train, X_test, y_train, y_test)* 
-```
-
-*最后，我们可以使用`provide_models`来看看每个模型的表现。这报告了测试集的准确性、平衡准确性、ROC AUC 和 F1 得分。*
-
-```
-*# Calculate performance of all models on test dataset
- model_dictionary = clf.provide_models(X_train,X_test,y_train,y_test)
- models*
+```python
+models, predictions = clf.fit(X_train, X_test, y_train, y_test)
 ```
 
-*这是完整的结果。*
+最后，我们可以使用`provide_models`来看看每个模型的表现。这报告了测试集的准确性、平衡准确性、ROC AUC 和 F1 得分。
 
+```python
+# Calculate performance of all models on test dataset
+model_dictionary = clf.provide_models(X_train, X_test, y_train, y_test)
+models
 ```
-*| Model                         |   Accuracy |   Balanced Accuracy | ROC AUC   |   F1 Score |   Time Taken |
+
+这是完整的结果。
+
+| Model                         |   Accuracy |   Balanced Accuracy | ROC AUC   |   F1 Score |   Time Taken |
 |:------------------------------|-----------:|--------------------:|:----------|-----------:|-------------:|
 | LinearDiscriminantAnalysis    |       0.99 |                0.99 |           |       0.99 |         0.01 |
 | AdaBoostClassifier            |       0.97 |                0.98 |           |       0.97 |         0.13 |
@@ -324,65 +326,67 @@ clf = LazyClassifier(verbose=0,ignore_warnings=True, custom_metric=None)
 | LabelSpreading                |       0.89 |                0.90 |           |       0.90 |         0.01 |
 | RidgeClassifier               |       0.88 |                0.89 |           |       0.88 |         0.01 |
 | BernoulliNB                   |       0.79 |                0.75 |           |       0.77 |         0.01 |
-| DummyClassifier               |       0.27 |                0.33 |           |       0.11 |         0.01 |*
-```
+| DummyClassifier               |       0.27 |                0.33 |           |       0.11 |         0.01 |
 
-*这里是分类的完整代码。*
+这里是分类的完整代码。
 
-```
- *from lazypredict.Supervised import LazyClassifier
+```python
+from lazypredict.Supervised import LazyClassifier
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
 
 # Load dataset
 data = load_breast_cancer()
 X = data.data
-y= data.target
+y = data.target
 
 # Split data into train and test with a 90:10 ratio
-X_train, X_test, y_train, y_test = train_test_split(X, y,test_size=.1,random_state =123)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.1, random_state=123)
 
 # Initialize the Lazypredict library
-clf = LazyClassifier(verbose=0,ignore_warnings=True, custom_metric=None)
+clf = LazyClassifier(verbose=0, ignore_warnings=True, custom_metric=None)
 
 # Fit all classification algorithms on training dataset
-models,predictions = clf.fit(X_train, X_test, y_train, y_test)
+models, predictions = clf.fit(X_train, X_test, y_train, y_test)
 
 # Calculate performance of all models on test dataset
-model_dictionary = clf.provide_models(X_train,X_test,y_train,y_test)
-models*
+model_dictionary = clf.provide_models(X_train, X_test, y_train, y_test)
+models
 ```
 
-# *我推荐 lazypredict 吗？*
+# 我推荐 lazypredict 吗？
 
-*如果你要安装它，lazypredict 使用起来非常简单。它的语法非常接近 scikit-learn，使得学习曲线非常平缓。*
+如果你要安装它，lazypredict 使用起来非常简单。它的语法非常接近 scikit-learn，使得学习曲线非常平缓。
 
-*但是它有一些致命的弱点。*
+但是它有一些致命的弱点。
 
-1.  *安装困难:许多人报告了安装库的困难，因为开发人员没有添加记录他们所需依赖关系的`requirements.txt`。*
-2.  *有限的文档:我不得不梳理[源代码](https://github.com/shankarpandala/lazypredict/blob/dev/lazypredict/Supervised.py)来找出预处理是如何运行的。这并不理想。我也不知道用于执行每个分类和回归任务的超参数。*
-3.  *有限的可定制性:我仍然没有找到定制预处理步骤的方法。*
-4.  *不清楚如何在 lazypredict 之后使用模型:一旦你完成了 lazypredict 库，你会理想地想要选择最好的算法。Lazypredict 没有让这变得容易，因为您没有导出最佳算法的简单方法。*
+1. 安装困难：许多人报告了安装库的困难，因为开发人员没有添加记录他们所需依赖关系的`requirements.txt`。
 
-# *主要外卖*
+2. 有限的文档：我不得不梳理[源代码](https://github.com/shankarpandala/lazypredict/blob/dev/lazypredict/Supervised.py)来找出预处理是如何运行的。这并不理想。我也不知道用于执行每个分类和回归任务的超参数。
 
-*Lazypredict 的致命弱点限制了它的实用性。很好，但是还不发达。*
+3. 有限的可定制性：我仍然没有找到定制预处理步骤的方法。
 
-*我强烈建议您查看一下在文档和可定制性方面更优秀的*其他* *AutoML 库*。*
+4. 不清楚如何在 lazypredict 之后使用模型：一旦你完成了 lazypredict 库，你会理想地想要选择最好的算法。Lazypredict 没有让这变得容易，因为您没有导出最佳算法的简单方法。
 
-*以下是一些替代方案。*
+# 主要外卖
 
-1.  ***TPOT(此处查看如何使用**[**)TPOT**](https://medium.com/analytics-vidhya/automate-your-machine-learning-training-process-97e63c584716)**)***
-2.  ***自动 Sklearn***
-3.  ***自动 ViML***
-4.  *H2O 汽车公司*
-5.  ***自动角膜刀***
-6.  ***MLBox***
-7.  ***超视 Sklearn***
-8.  ***自动增长***
+Lazypredict 的致命弱点限制了它的实用性。很好，但是还不发达。
 
-*![](img/73b9bf9e4fd31d91c153a5b3541f48c4.png)*
+我强烈建议您查看一下在文档和可定制性方面更优秀的其他 AutoML 库。
 
-*数据科学家+机器人=魔法。安迪·凯利在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片*
+以下是一些替代方案。
 
-*我是 Travis Tang，技术部的数据科学家。我分享你如何在媒体上使用开源库。我还每天在 LinkedIn 上分享数据分析和科学技巧。喜欢这个内容就关注我吧。*
+1. [TPOT（此处查看如何使用 TPOT）](https://medium.com/analytics-vidhya/automate-your-machine-learning-training-process-97e63c584716)
+2. 自动 Sklearn
+3. 自动 ViML
+4. H2O 汽车公司
+5. 自动角膜刀
+6. MLBox
+7. 超视 Sklearn
+8. 自动增长
+
+![](img/73b9bf9e4fd31d91c153a5b3541f48c4.png)
+
+数据科学家+机器人=魔法。安迪·凯利在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
+
+我是 Travis Tang，技术部的数据科学家。我分享你如何在媒体上使用开源库。我还每天在 LinkedIn 上分享数据分析和科学技巧。喜欢这个内容就关注我吧。

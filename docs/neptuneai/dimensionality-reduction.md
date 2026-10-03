@@ -1,17 +1,18 @@
+
 # 机器学习的降维
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/dimensionality-reduction>
 
 数据构成了任何机器学习算法的基础，没有它，数据科学就不可能发生。有时，它可能包含大量的特性，有些甚至不是必需的。这种冗余信息使得建模变得复杂。此外，由于高维度，通过可视化来解释和理解数据变得困难。这就是降维发挥作用的地方。
 
-在本文中，您将了解到:
+在本文中，您将了解到：
 
-1.  什么是降维？
-2.  什么是维度的诅咒？
-3.  用于降维的工具和库
-4.  用于降维的算法
-5.  应用程序
-6.  优点和缺点
+1. 什么是降维？
+2. 什么是维度的诅咒？
+3. 用于降维的工具和库
+4. 用于降维的算法
+5. 应用程序
+6. 优点和缺点
 
 ## 什么是降维？
 
@@ -31,29 +32,29 @@
 
 当数据稀疏时，训练数据集中的观察值或样本很难聚类，因为高维数据会导致数据集中的每个观察值看起来彼此等距。如果数据是有意义的和非冗余的，那么将存在相似数据点聚集在一起的区域，此外，它们必须具有统计显著性。
 
-高维数据带来的问题有:
+高维数据带来的问题有：
 
-1.  冒着过度适应机器学习模型的风险。
-2.  相似特征聚类困难。
-3.  增加了空间和计算时间的复杂性。
+1. 冒着过度适应机器学习模型的风险。
+2. 相似特征聚类困难。
+3. 增加了空间和计算时间的复杂性。
 
 另一方面，非稀疏数据或密集数据是具有非零特征的数据。除了包含非零特征之外，它们还包含有意义且非冗余的信息。
 
 为了解决维数灾难，使用了降维等方法。降维技术对于将稀疏特征转换为密集特征非常有用。此外，降维还用于清洗数据和特征提取。
 
-最流行的降维库是 **scikit-learn** (sklearn)。该库由三个主要的降维算法模块组成:
+最流行的降维库是 **scikit-learn** (sklearn)。该库由三个主要的降维算法模块组成：
 
-1.  分解算法
-    *   主成分分析
-    *   核主成分分析
-    *   非负矩阵分解
-    *   奇异值分解
-2.  流形学习算法
-    *   t 分布随机邻居嵌入
-    *   光谱嵌入
-    *   局部线性嵌入
-3.  判别分析
-    *   线性判别分析
+1. 分解算法
+   - 主成分分析
+   - 核主成分分析
+   - 非负矩阵分解
+   - 奇异值分解
+2. 流形学习算法
+   - t 分布随机邻居嵌入
+   - 光谱嵌入
+   - 局部线性嵌入
+3. 判别分析
+   - 线性判别分析
 
 当谈到深度学习时，可以构建像自动编码器这样的算法来降低维度，并学习特征和表示。Pytorch、Pytorch Lightning、Keras 和 TensorFlow 等框架用于创建自动编码器。
 
@@ -63,7 +64,7 @@
 
 ### 分解算法
 
-scikit-learn 中的分解算法涉及维数约减算法。我们可以使用以下命令调用各种技术:
+scikit-learn 中的分解算法涉及维数约减算法。我们可以使用以下命令调用各种技术：
 
 ```py
 from sklearn.decomposition import PCA, KernelPCA, NMF
@@ -89,18 +90,18 @@ def pca(X=np.array([]), no_dims=50):
     return Y
 ```
 
-PCA 的实现非常简单。我们可以将整个过程定义为四个步骤:
+PCA 的实现非常简单。我们可以将整个过程定义为四个步骤：
 
-1.  **标准化**:通过取原始数据集与整个数据集的平均值之间的差值，将数据转换到一个通用的标度。这将使分布 0 居中。
-2.  **求协方差**:协方差会帮助我们理解均值和原始数据之间的关系。
-3.  **确定主成分**:主成分可以通过计算特征向量和特征值来确定。**特征向量**是一组特殊的向量，帮助我们理解数据的结构和属性，这些数据将成为主要成分。另一方面，**特征值**帮助我们确定主成分。最高的特征值及其对应的特征向量构成了最重要的主分量。
-4.  **最终输出**:是标准化矩阵和特征向量的点积。请注意，列或特征的数量将会改变。
+1. **标准化**：通过取原始数据集与整个数据集的平均值之间的差值，将数据转换到一个通用的标度。这将使分布 0 居中。
+2. **求协方差**：协方差会帮助我们理解均值和原始数据之间的关系。
+3. **确定主成分**：主成分可以通过计算特征向量和特征值来确定。**特征向量**是一组特殊的向量，帮助我们理解数据的结构和属性，这些数据将成为主要成分。另一方面，**特征值**帮助我们确定主成分。最高的特征值及其对应的特征向量构成了最重要的主分量。
+4. **最终输出**：是标准化矩阵和特征向量的点积。请注意，列或特征的数量将会改变。
 
 减少数据变量的数量不仅降低了复杂性，还降低了机器学习模型的准确性。然而，由于特征数量较少，因此易于探索、可视化和分析，这也使得机器学习算法的计算成本较低。简而言之，主成分分析的思想是减少数据集的变量数量，同时尽可能多地保留信息。
 
 我们也来看看 sklearn 为 PCA 提供的模块和函数。
 
-我们可以从加载最多的数据集开始:
+我们可以从加载最多的数据集开始：
 
 ```py
 from sklearn.datasets import load_digits
@@ -110,7 +111,7 @@ digits.data.shape
 
 (1797, 64)
 
-数据由 8×8 像素图像组成，这意味着它们是 64 维的。为了了解这些点之间的关系，我们可以使用 PCA 将它们投影到更低的维度，如 2-D:
+数据由 8×8 像素图像组成，这意味着它们是 64 维的。为了了解这些点之间的关系，我们可以使用 PCA 将它们投影到更低的维度，如 2-D：
 
 ```py
 from sklearn.decomposition import PCA
@@ -154,9 +155,9 @@ plt.colorbar();
 
 核 PCA 使用核函数ϕ来计算非线性映射的数据的点积。换句话说，函数ϕ通过创建原始特征的非线性组合，将原始 d 维特征映射到更大的 k 维特征空间。
 
-假设数据集 x 包含两个特征 x1 和 x2:
+假设数据集 x 包含两个特征 x1 和 x2：
 
-应用内核技巧后，我们得到:
+应用内核技巧后，我们得到：
 
 为了更直观地理解内核 PCA，让我们定义一个不能线性分离的特征空间。
 
@@ -341,6 +342,8 @@ NMF 是一种无监督的机器学习算法。当一个维数为 mXn 的非负�
 
 首先，我们将使模型符合数据。
 
+
+
 ```py
 from sklearn.decomposition import NMF
 model = NMF(n_components=200, init='nndsvd', random_state=0)
@@ -348,7 +351,7 @@ W = model.fit_transform(X)
 V = model.components_
 ```
 
-NMF 需要一点时间来分解数据。一旦数据被分解，我们就可以可视化分解的组件。
+`NMF`需要一点时间来分解数据。一旦数据被分解，我们就可以可视化分解的组件。
 
 ```py
 num_faces = 20
@@ -363,19 +366,19 @@ for i in range(0, num_faces):
 
 *Dimensionality reduction technique: NMF | Source: Author*
 
-从上图我们可以看出，NMF 捕捉数据底层结构的效率非常高。同样值得一提的是，NMF 只获取了线性属性。
+从上图我们可以看出，`NMF`捕捉数据底层结构的效率非常高。同样值得一提的是，`NMF`只获取了线性属性。
 
 **NMF 的优势**:
 
-1.  数据压缩和可视化
-2.  对噪声的鲁棒性
-3.  更容易理解
+1. 数据压缩和可视化
+2. 对噪声的鲁棒性
+3. 更容易理解
 
 ### 流形学习
 
 到目前为止，我们已经看到了只涉及线性变换的方法。但是，当我们有一个非线性数据集时，我们该怎么办呢？
 
-流形学习是一种无监督学习，旨在对非线性数据集进行降维。同样，scikit-learn 提供了一个由各种非线性降维技术组成的模块。我们可以通过这个命令调用这些类或技术:
+流形学习是一种无监督学习，旨在对非线性数据集进行降维。同样，`scikit-learn`提供了一个由各种非线性降维技术组成的模块。我们可以通过这个命令调用这些类或技术:
 
 ```py
 from sklearn.manifold import TSNE, LocallyLinearEmbedding, SpectralEmbedding
@@ -383,15 +386,15 @@ from sklearn.manifold import TSNE, LocallyLinearEmbedding, SpectralEmbedding
 
 #### t 分布随机邻居嵌入(t-SNE)
 
-t-分布式随机邻居嵌入或 t-SNE 是一种非常适合数据可视化的降维技术。与简单地最大化方差的 PCA 不同，t-SNE 最小化两个分布之间的差异。本质上，它在低维空间中重建了高维空间的分布，而不是最大化方差，甚至没有使用核技巧。
+t-分布式随机邻居嵌入或 t-SNE 是一种非常适合数据可视化的降维技术。与简单地最大化方差的 `PCA` 不同，t-SNE 最小化两个分布之间的差异。本质上，它在低维空间中重建了高维空间的分布，而不是最大化方差，甚至没有使用核技巧。
 
 我们可以通过三个简单的步骤对 SNE 霸王龙有一个高层次的了解:
 
-1.  它首先为高维样本创建一个概率分布。
-2.  然后，它为低维嵌入中的点定义了类似的分布。
-3.  最后，它试图最小化两个分布之间的 KL-散度。
+1. 它首先为高维样本创建一个概率分布。
+2. 然后，它为低维嵌入中的点定义了类似的分布。
+3. 最后，它试图最小化两个分布之间的 KL-散度。
 
-现在我们用代码来理解一下。对于 SNE 霸王龙，我们将再次使用 MNIST 数据集。首先，我们导入 TSNE，然后导入数据。
+现在我们用代码来理解一下。对于 SNE 霸王龙，我们将再次使用 MNIST 数据集。首先，我们导入 `TSNE`，然后导入数据。
 
 ```py
 from sklearn.manifold import TSNE
@@ -410,7 +413,7 @@ for i in range(0,5):
 
 *Dimensionality reduction technique: t-SNE | Source: Author*
 
-然后我们将使用 np.vstack 按顺序存储这些数字。
+然后我们将使用 `np.vstack` 按顺序存储这些数字。
 
 ```py
 X = np.vstack([digits.data[digits.target==i] for i in range(10)])
@@ -454,19 +457,19 @@ plot(digits_final,Y)
 
 *Dimensionality reduction technique: t-SNE | Source: Author*
 
-可以看出，SNE 霸王龙对数据进行了完美的聚类。与 PCA 相比，t-SNE 在非线性数据上表现良好。t-SNE 的缺点是，当数据很大时，它会消耗大量的时间。所以最好先进行主成分分析，然后再进行 t-SNE。
+可以看出，SNE 霸王龙对数据进行了完美的聚类。与 `PCA` 相比，t-SNE 在非线性数据上表现良好。t-SNE 的缺点是，当数据很大时，它会消耗大量的时间。所以最好先进行主成分分析，然后再进行 t-SNE。
 
 #### 局部线性嵌入(LLE)
 
-局部线性嵌入或 LLE 是一种非线性和无监督的降维机器学习方法。LLE 利用数据的局部结构或拓扑，并将其保存在低维特征空间中。
+局部线性嵌入或 LLE 是一种非线性和无监督的降维机器学习方法。`LLE` 利用数据的局部结构或拓扑，并将其保存在低维特征空间中。
 
-LLE 优化速度更快，但在噪音数据上失败。
+`LLE` 优化速度更快，但在噪音数据上失败。
 
 让我们将整个过程分成三个简单的步骤:
 
-1.  找到数据点的最近邻。
-2.  通过将每个数据点近似为其 k 个最近邻点的加权线性组合并最小化它们与其线性表示之间的平方距离来构建权重矩阵。
-3.  通过使用基于**特征向量的优化**技术将权重映射到低维空间。
+1. 找到数据点的最近邻。
+2. 通过将每个数据点近似为其 k 个最近邻点的加权线性组合并最小化它们与其线性表示之间的平方距离来构建权重矩阵。
+3. 通过使用基于**特征向量的优化**技术将权重映射到低维空间。
 
 ![Locally Linear Embedding](img/395f6ddd9b242eb0c5e6ad4dc56d0163.png)
 
@@ -482,15 +485,15 @@ LLE 优化速度更快，但在噪音数据上失败。
 
 我们可以再次将整个过程分成三个简单的步骤:
 
-1.  **预处理**:构建数据或图形的拉普拉斯矩阵表示。
-2.  **分解**:计算构造好的矩阵的特征值和特征向量，然后将每个点映射到一个更低维的表示上。谱嵌入利用了第二小特征值及其对应的特征向量。
-3.  **聚类**:根据表示法，将点分配给两个或多个聚类。聚类通常使用 k-means 聚类来完成。
+1. **预处理**:构建数据或图形的拉普拉斯矩阵表示。
+2. **分解**:计算构造好的矩阵的特征值和特征向量，然后将每个点映射到一个更低维的表示上。谱嵌入利用了第二小特征值及其对应的特征向量。
+3. **聚类**:根据表示法，将点分配给两个或多个聚类。聚类通常使用 k-means 聚类来完成。
 
 **应用**:光谱嵌入在图像**分割中得到应用**。
 
 ### 判别分析
 
-判别分析是 scikit-learn 提供的另一个模块。可以使用以下命令调用它:
+判别分析是 `scikit-learn` 提供的另一个模块。可以使用以下命令调用它:
 
 ```py
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -498,11 +501,11 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 
 #### 线性判别分析(LDA)
 
-LDA 是一种算法，用于查找数据集中要素的线性组合。像 PCA 一样，LDA 也是一种基于线性变换的技术。但与 PCA 不同，它是一种监督学习算法。
+`LDA` 是一种算法，用于查找数据集中要素的线性组合。像 `PCA` 一样，`LDA` 也是一种基于线性变换的技术。但与 `PCA` 不同，它是一种监督学习算法。
 
-LDA 计算方向，即可以创建决策边界并最大化多个类之间的分离的线性判别式。对于多类分类任务也非常有效。
+`LDA` 计算方向，即可以创建决策边界并最大化多个类之间的分离的线性判别式。对于多类分类任务也非常有效。
 
-为了对 LDA 有一个更直观的理解，考虑绘制两个类的关系，如下图所示。
+为了对 `LDA` 有一个更直观的理解，考虑绘制两个类的关系，如下图所示。
 
 解决这个问题的一种方法是将所有数据点投影到 x 轴上。
 
@@ -512,40 +515,40 @@ LDA 计算方向，即可以创建决策边界并最大化多个类之间的分�
 
 这条新线最小化了方差，并通过最大化两个类之间的距离来有效地对它们进行分类。
 
-LDA 也可以用于多元数据。它使数据推断变得非常简单。可以使用以下 5 个步骤计算 LDA:
+`LDA` 也可以用于多元数据。它使数据推断变得非常简单。可以使用以下 5 个步骤计算 `LDA`:
 
-1.  计算数据集中不同类别的 d 维均值向量。
-2.  计算散布矩阵(类间和类内散布矩阵)。散布矩阵用于估计协方差矩阵。当协方差矩阵难以计算或者两个随机变量的联合可变性难以计算时，就要这样做。
-3.  计算散布矩阵的特征向量(e1，e2，e3…ed)和相应的特征值(λ1，λ2，…，λd)。
-4.  将特征向量按特征值递减排序，选择 k 个特征值最大的特征向量，形成 d×k 维矩阵 W(其中每列代表一个特征向量)。
-5.  使用这个 d×k 特征向量矩阵将样本变换到新的子空间上。这可以通过矩阵乘法来概括:Y=X×W(其中 X 是表示 n 个样本的 n×d 维矩阵，Y 是新子空间中的变换后的 n×k 维样本)。
+1. 计算数据集中不同类别的 d 维均值向量。
+2. 计算散布矩阵(类间和类内散布矩阵)。散布矩阵用于估计协方差矩阵。当协方差矩阵难以计算或者两个随机变量的联合可变性难以计算时，就要这样做。
+3. 计算散布矩阵的特征向量(e1，e2，e3…ed)和相应的特征值(λ1，λ2，…，λd)。
+4. 将特征向量按特征值递减排序，选择 k 个特征值最大的特征向量，形成 d×k 维矩阵 W(其中每列代表一个特征向量)。
+5. 使用这个 d×k 特征向量矩阵将样本变换到新的子空间上。这可以通过矩阵乘法来概括:Y=X×W(其中 X 是表示 n 个样本的 n×d 维矩阵，Y 是新子空间中的变换后的 n×k 维样本)。
 
-要了解 LDA，你可以看看这篇文章。
+要了解 `LDA`，你可以看看这篇文章。
 
 ## 降维的应用
 
 降维在许多实际应用中都有应用，其中包括:
 
-*   客户关系管理
-*   文本分类
-*   图像检索
-*   入侵检测
-*   医学图像分割
+* 客户关系管理
+* 文本分类
+* 图像检索
+* 入侵检测
+* 医学图像分割
 
 ## 降维的利与弊
 
 **降维的优势**:
 
-*   它通过减少特征来帮助数据压缩。
-*   它减少了存储。
-*   它使机器学习算法在计算上高效。
-*   它还有助于移除多余的特征和噪声。
-*   它解决了维度的诅咒
+* 它通过减少特征来帮助数据压缩。
+* 它减少了存储。
+* 它使机器学习算法在计算上高效。
+* 它还有助于移除多余的特征和噪声。
+* 它解决了维度的诅咒
 
 **降维的缺点**:
 
-*   这可能会导致一些数据丢失。
-*   准确性大打折扣。
+* 这可能会导致一些数据丢失。
+* 准确性大打折扣。
 
 ## 最后的想法
 
@@ -559,14 +562,14 @@ LDA 也可以用于多元数据。它使数据推断变得非常简单。可以�
 
 ### 参考
 
-1.  [降维介绍–GeeksforGeeks](https://web.archive.org/web/20221219034305/https://www.geeksforgeeks.org/dimensionality-reduction/)
-2.  [机器学习降维介绍](https://web.archive.org/web/20221219034305/https://machinelearningmastery.com/dimensionality-reduction-for-machine-learning/)
-3.  [主成分分析:回顾与最新进展](https://web.archive.org/web/20221219034305/https://royalsocietypublishing.org/doi/10.1098/rsta.2015.0202)
-4.  [Python 中的线性判别分析|作者 Cory Maklin](https://web.archive.org/web/20221219034305/https://towardsdatascience.com/linear-discriminant-analysis-in-python-76b8b17817c2)
-5.  [在机器学习模型中使用稀疏特征](https://web.archive.org/web/20221219034305/https://www.kdnuggets.com/2021/01/sparse-features-machine-learning-models.html)
-6.  [必知:什么是维度的诅咒？](https://web.archive.org/web/20221219034305/https://www.kdnuggets.com/2017/04/must-know-curse-dimensionality.html)
-7.  [维数灾难和初学者应该如何克服它](https://web.archive.org/web/20221219034305/https://analyticsindiamag.com/curse-of-dimensionality-and-what-beginners-should-do-to-overcome-it/)
-8.  [Python 的 6 种降维算法](https://web.archive.org/web/20221219034305/https://machinelearningmastery.com/dimensionality-reduction-algorithms-with-python/)
-9.  硬化 API 参考
-10.  [t 分布随机邻居嵌入](https://web.archive.org/web/20221219034305/https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)
-11.  [特征选择和提取](https://web.archive.org/web/20221219034305/https://www.sciencedirect.com/science/article/pii/B9780124095458000029)
+1. [降维介绍–GeeksforGeeks](https://web.archive.org/web/20221219034305/https://www.geeksforgeeks.org/dimensionality-reduction/)
+2. [机器学习降维介绍](https://web.archive.org/web/20221219034305/https://machinelearningmastery.com/dimensionality-reduction-for-machine-learning/)
+3. [主成分分析:回顾与最新进展](https://web.archive.org/web/20221219034305/https://royalsocietypublishing.org/doi/10.1098/rsta.2015.0202)
+4. [Python 中的线性判别分析|作者 Cory Maklin](https://web.archive.org/web/20221219034305/https://towardsdatascience.com/linear-discriminant-analysis-in-python-76b8b17817c2)
+5. [在机器学习模型中使用稀疏特征](https://web.archive.org/web/20221219034305/https://www.kdnuggets.com/2021/01/sparse-features-machine-learning-models.html)
+6. [必知:什么是维度的诅咒？](https://web.archive.org/web/20221219034305/https://www.kdnuggets.com/2017/04/must-know-curse-dimensionality.html)
+7. [维数灾难和初学者应该如何克服它](https://web.archive.org/web/20221219034305/https://analyticsindiamag.com/curse-of-dimensionality-and-what-beginners-should-do-to-overcome-it/)
+8. [Python 的 6 种降维算法](https://web.archive.org/web/20221219034305/https://machinelearningmastery.com/dimensionality-reduction-algorithms-with-python/)
+9. 硬化 API 参考
+10. [t 分布随机邻居嵌入](https://web.archive.org/web/20221219034305/https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)
+11. [特征选择和提取](https://web.archive.org/web/20221219034305/https://www.sciencedirect.com/science/article/pii/B9780124095458000029)

@@ -1,3 +1,4 @@
+
 # 如何构建 DHT22/AM2302 传感器的 Prometheus Exporter
 
 > 原文：<https://pub.towardsai.net/monitor-home-temperature-and-humidity-with-a-raspberry-pi-and-prometheus-e863c62b6219?source=collection_archive---------2----------------------->
@@ -18,16 +19,16 @@ Prometheus 是一个用于监控和警告指标的开源项目。它依赖于非
 
 ## 介绍会；展示会
 
-AM2302 是 DHT22 传感器的有线版本。[数据表](https://learn.adafruit.com/dht)呈现以下特征:
+AM2302 是 DHT22 传感器的有线版本。[数据表](https://learn.adafruit.com/dht)呈现以下特征：
 
-*   低成本
-*   3v 至 5v 电源和 I/O
-*   转换期间(请求数据时)最大电流为 2.5 mA
-*   适用于 0–100%湿度读数，精确度为 2–5%
-*   适用于-40 至 80°C 的温度读数，精度为 0.5°C
-*   采样率不超过 0.5 Hz(每 2 秒一次)
-*   机身尺寸 15.1 毫米 x 25mm 毫米 x 7.7mm 毫米
-*   4 个间距为 0.1 英寸的引脚
+- 低成本
+- 3v 至 5v 电源和 I/O
+- 转换期间（请求数据时）最大电流为 2.5 mA
+- 适用于 0–100%湿度读数，精确度为 2–5%
+- 适用于-40 至 80°C 的温度读数，精度为 0.5°C
+- 采样率不超过 0.5 Hz（每 2 秒一次）
+- 机身尺寸 15.1 毫米 x 25mm 毫米 x 7.7mm 毫米
+- 4 个间距为 0.1 英寸的引脚
 
 ![](img/3702690eeee000976c6baf859f9f1060.png)
 
@@ -35,11 +36,11 @@ AM2302/DHT22 传感器
 
 ## 关系
 
-传感器是即插即用的，它连接到 Raspberry Pi 的方式如下:
+传感器是即插即用的，它连接到 Raspberry Pi 的方式如下：
 
-*   GPIO 引脚上的 DAT(GPIO 3)
-*   3v 和 5v 之间的营养引脚上的 VCC(引脚 1)
-*   GCC 接地引脚(引脚 6)
+- GPIO 引脚上的 DAT（GPIO 3）
+- 3v 和 5v 之间的营养引脚上的 VCC（引脚 1）
+- GCC 接地引脚（引脚 6）
 
 ![](img/af853edb0fe18179d07aa433aeddece8.png)
 
@@ -47,7 +48,7 @@ AM2302/DHT22 传感器
 
 ## 数据采集
 
-更新可用软件包列表并安装`python3`和`pip`:
+更新可用软件包列表并安装`python3`和`pip`：
 
 ```
 $ sudo apt-get update
@@ -55,13 +56,13 @@ $ sudo apt-get install python3 python3-pip
 $ python3 -m pip install --upgrade pip
 ```
 
-安装`Adafruit-DHT` pip 包:
+安装`Adafruit-DHT` pip 包：
 
 ```
 $ python3 -m pip install Adafruit-DHT
 ```
 
-使脚本可执行并启动它:
+使脚本可执行并启动它：
 
 ```
 $ chmod +x am2302_tester.py
@@ -75,37 +76,37 @@ Temp=19.2*C  Humidity=55.0%
 
 ## 配置
 
-该配置是一个 YAML 文件，其位置与优先级不同:
+该配置是一个 YAML 文件，其位置与优先级不同：
 
-*   `/etc/dht-prometheus-exporter.yml`
-*   `$HOME/dht-prometheus-exporter.yml`
-*   `$PWD/dht-prometheus-exporter.yml`
+- `/etc/dht-prometheus-exporter.yml`
+- `$HOME/dht-prometheus-exporter.yml`
+- `$PWD/dht-prometheus-exporter.yml`
 
 viper 包管理配置文件并将值存储到一个结构中。项目的其他部分可以访问重复出现的信息。
 
 ## 记录
 
-logrus 包管理日志记录并重用配置中定义的级别:
+logrus 包管理日志记录并重用配置中定义的级别：
 
 ## 传感器
 
-go-dht 包与传感器接口。它已经具有从 gpio 引脚读取数据的功能。结构包含收集的指标:
+go-dht 包与传感器接口。它已经具有从 gpio 引脚读取数据的功能。结构包含收集的指标：
 
 ## 普罗米修斯收集器
 
-普罗米修斯包装提供了收集器。它列出了收集和公开它们的不同指标。湿度和温度指标在同一个收集器中。指标有标签来提供更多的上下文:
+普罗米修斯包装提供了收集器。它列出了收集和公开它们的不同指标。湿度和温度指标在同一个收集器中。指标有标签来提供更多的上下文：
 
-*   *dht_name* :易于识别的传感器名称(多传感器时)
-*   *主机名*
-*   *单位*:温度单位为华氏度或摄氏度
+- `dht_name`：易于识别的传感器名称（多传感器时）
+- `主机名`
+- `单位`：温度单位为华氏度或摄氏度
 
-`Describe`和`Collector`功能已经在 Prometheus 包中实现。我们需要重新定义它们，以便用我们的指标来重载这些功能:
+`Describe`和`Collector`功能已经在 Prometheus 包中实现。我们需要重新定义它们，以便用我们的指标来重载这些功能：
 
 ## 主要的
 
-主文件粘合了前一个文件的函数。它创建了负责从 gpio 引脚读取数据的客户端。然后，它用这个客户机实例化收集器并注册它。最后，它用日志配置 promhttp 服务器并启动它。这些指标可通过`/metrics`路径获得:
+主文件粘合了前一个文件的函数。它创建了负责从 gpio 引脚读取数据的客户端。然后，它用这个客户机实例化收集器并注册它。最后，它用日志配置 promhttp 服务器并启动它。这些指标可通过`/metrics`路径获得：
 
-启动后，二进制文件会根据请求显示收集的指标:
+启动后，二进制文件会根据请求显示收集的指标：
 
 ```
 $ pi@raspberrypi:~/go/src/github.com/guivin/dht-prometheus-exporter $ ./dht-exporter
@@ -114,7 +115,103 @@ time="2021-02-17T20:19:20Z" level=info msg="Starting http server on TCP/8080 por
 time="2021-02-17T20:19:36Z" level=info msg="Retrieved humidity=62.70%, temperature=68.90°F from the sensor"
 ```
 
-该请求是在 TCP/8080 端口上完成的:
+该请求是在 TCP/8080 端口上完成的：
+
+
+
+# 普罗米修斯出口装置
+
+## 先决条件
+
+安装`golang`和`make`来构建源代码：
+
+```
+$ sudo apt install golang make
+```
+
+为 Golang 定义环境变量：
+
+```
+$ export GOPATH=$HOME/go
+$ export GOBIN=$GOPATH/bin
+$ export PATH=$PATH:$GOBIN
+```
+
+下载`dep`包：
+
+```
+go get -u github.com/golang/dep/cmd/dep
+```
+
+## 建设
+
+克隆 git 存储库并构建源代码：
+
+```
+$ go get -u github.com/guivin/dht-prometheus-exporter.git
+$ cd $GOPATH/src/guivin/dht-prometheus-exporter
+$ git checkout tags/v0.1
+$ make all
+```
+
+## 部署
+
+安装`systemd`维修单元：
+
+```
+$ sudo cp dht-prometheus-exporter.service /etc/systemd/system
+```
+
+部署配置文件：
+
+```
+$ sudo cp dht-prometheus-exporter.yml /etc
+$ sudo chown dht-prometheus-exporter:dht-prometheus-exporter /etc/dht-prometheus-exporter.yml
+$ sudo chmod 0640 /etc/dht-prometheus-exporter.yml
+```
+
+为导出者创建一个`dht-prometheus-exporter`系统用户和组。该系统用户也属于`gpio`作为读取 gpio 引脚的第二组：
+
+```
+$ sudo useradd --user-group --groups gpio --no-create-home --system --shell /usr/sbin/nologin dht-prometheus-exporter
+```
+
+启动`systemd`单元：
+
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl start dht-prometheus-exporter
+```
+
+检查`systemd`单元的日志：
+
+```
+$ sudo journalctl -u dht-prometheus-exporter -f
+Feb 18 07:14:25 raspberrypi dht-prometheus-exporter[4031]: time="2021-02-18T07:14:25Z" level=info msg="Initializing the DHT22/AM2302 sensor on the host"
+Feb 18 07:14:25 raspberrypi dht-prometheus-exporter[4031]: time="2021-02-18T07:14:25Z" level=info msg="Starting http server on TCP/8080 port"
+```
+
+# 普罗米修斯
+
+## 安装和配置
+
+创建`prometheus`系统用户和组：
+
+```
+$ useradd --home-dir /opt/prometheus --user-group --shell /usr/sbin/nologin --system prometheus
+```
+
+下载`prometheus`二进制文件并根据您的 Raspberry Pi 架构进行调整（这里我们使用`armv7`）：
+
+```
+$ cd /tmp
+$ wget https://github.com/prometheus/prometheus/releases/download/v2.25.0/prometheus-2.25.0.linux-armv7.tar.gz
+$ tar xzf prometheus-2.25.0.linux-armv7.tar.gz
+```
+
+## 指标输出示例
+
+以下为`dht-prometheus-exporter`输出的 Prometheus 指标示例，展示了传感器数据及 Go 运行时指标：
 
 ```
 # HELP dht_humidity_percent Humidity percent measured by the sensor
@@ -236,97 +333,9 @@ process_virtual_memory_bytes 8.93046784e+08
 process_virtual_memory_max_bytes 1.8446744073709552e+19
 ```
 
-# 普罗米修斯出口装置
 
-## 先决条件
 
-安装`golang`和`make`来构建源代码:
-
-```
-$ sudo apt install golang make
-```
-
-为 Golang 定义环境变量:
-
-```
-$ export GOPATH=$HOME/go
-$ export GOBIN=$GOPATH/bin
-$ export PATH=$PATH:$GOBIN
-```
-
-下载`dep`包:
-
-```
-go get -u github.com/golang/dep/cmd/dep
-```
-
-## 建设
-
-克隆 git 存储库并构建源代码:
-
-```
-$ go get -u [github.com/guivin/dht-prometheus-exporter.git](https://github.com/guivin/dht-prometheus-exporter.git)
-$ cd $GOPATH/src/guivin/dht-prometheus-exporter
-$ git checkout tags/v0.1
-$ make all
-```
-
-## 部署
-
-安装`systemd`维修单元:
-
-```
-$ sudo cp dht-prometheus-exporter.service /etc/systemd/system
-```
-
-部署配置文件:
-
-```
-$ sudo cp dht-prometheus-exporter.yml /etc
-$ sudo chown dht-prometheus-exporter:dht-prometheus-exporter /etc/dht-prometheus-exporter.yml
-$ sudo chmod 0640 /etc/dht-prometheus-exporter.yml
-```
-
-为导出者创建一个`dht-prometheus-exporter`系统用户和组。该系统用户也属于`gpio`作为读取 gpio 引脚的第二组:
-
-```
-$ sudo useradd --user-group --groups gpio --no-create-home --system --shell /usr/sbin/nologin dht-prometheus-exporter
-```
-
-启动`systemd`单元:
-
-```
-$ sudo systemctl daemon-reload
-$ sudo systemctl start dht-prometheus-exporter
-```
-
-检查`systemd`单元的日志；
-
-```
-$ sudo journalctl -u dht-prometheus-exporter -f
-Feb 18 07:14:25 raspberrypi dht-prometheus-exporter[4031]: time="2021-02-18T07:14:25Z" level=info msg="Initializing the DHT22/AM2302 sensor on the host"
-Feb 18 07:14:25 raspberrypi dht-prometheus-exporter[4031]: time="2021-02-18T07:14:25Z" level=info msg="Starting http server on TCP/8080 port"
-```
-
-# 普罗米修斯
-
-## 安装和配置
-
-创建`prometheus`系统用户和组:
-
-```
-$ useradd --home-dir /opt/prometheus --user-group --shell /usr/sbin/nologin --system prometheus
-```
-
-下载`prometheus`二进制文件并根据您的 Raspberry Pi 架构进行调整(这里我们使用`armv7`):
-
-```
-$ cd /tmp
-$ wget [https://github.com/prometheus/prometheus/releases/download/v2.25.0/prometheus-2.25.0.linux-armv7.tar.gz](https://github.com/prometheus/prometheus/releases/download/v2.25.0/prometheus-2.25.0.linux-armv7.tar.gz)
-$ tar xzf [prometheus-2.25.0.linux-armv7.tar.gz](https://github.com/prometheus/prometheus/releases/download/v2.25.0/prometheus-2.25.0.linux-armv7.tar.gz)
-```
-
-在`/opt/prometheus`中为`prometheus`用户创建主目录:
+在`/opt/prometheus`中为`prometheus`用户创建主目录：
 
 ```
 $ sudo cp -r [prometheus-2.25.0.linux-armv7](https://github.com/prometheus/prometheus/releases/download/v2.25.0/prometheus-2.25.0.linux-armv7.tar.gz) /opt/prometheus
@@ -334,7 +343,7 @@ $ sudo chown prometheus:prometheus /opt/prometheus
 $ sudo chmod 0740 -R /opt/prometheus
 ```
 
-为`tsdb`(时序数据库)存储创建具有良好权限的`/var/lib/prometheus`目录:
+为`tsdb`（时序数据库）存储创建具有良好权限的`/var/lib/prometheus`目录：
 
 ```
 $ sudo mkdir /var/lib/prometheus
@@ -342,13 +351,13 @@ $ sudo chown -R prometheus:prometheus /var/lib/prometheus
 $ sudo chmod -R 0740 /var/lib/prometheus
 ```
 
-从`/opt/prometheus`到`/etc`中的配置创建一个符号链接:
+从`/opt/prometheus`到`/etc`中的配置创建一个符号链接：
 
 ```
 sudo ln -s /opt/prometheus/prometheus.yml /etc/prometheus.yml
 ```
 
-更新`/etc/prometheus.yml`并在`scrape_configs`块中添加一个新任务:
+更新`/etc/prometheus.yml`并在`scrape_configs`块中添加一个新任务：
 
 ```
 - job_name: 'dht-prometheus-exporter'
@@ -356,7 +365,7 @@ sudo ln -s /opt/prometheus/prometheus.yml /etc/prometheus.yml
     - targets: ['localhost:8080']
 ```
 
-在`/etc/systemd/system/prometheus.service`中为`prometheus`创建一个`systemd`单元，如下所示:
+在`/etc/systemd/system/prometheus.service`中为`prometheus`创建一个`systemd`单元，如下所示：
 
 ```
 [Service]
@@ -378,7 +387,7 @@ Restart=always[Install]
 WantedBy=multi-user.target
 ```
 
-启动并启用`prometheus`服务:
+启动并启用`prometheus`服务：
 
 ```
 $ sudo systemctl daemon-reload
@@ -386,7 +395,7 @@ $ sudo systemctl start prometheus
 $ sudo systemctl enable prometheus
 ```
 
-确保`prometheus`正常:
+确保`prometheus`正常：
 
 ```
 sudo systemctl status prometheus --no-pager
@@ -411,43 +420,39 @@ Hint: Some lines were ellipsized, use -l to show in full.
 
 ## 网络界面
 
-使用`ip a`命令记录您的 Raspberry Pi 私有 IP。打开浏览器，通过 TCP/8080 端口用 HTTP 模式连接到浏览器(例如[HTTP://<RASPBERRY _ IP>:8080](/<RASPBERRY_IP>:8080))。出口商在“目标”菜单中注册良好:
+使用`ip a`命令记录您的 Raspberry Pi 私有 IP。打开浏览器，通过 TCP/8080 端口用 HTTP 模式连接到浏览器（例如`HTTP://<RASPBERRY_IP>:8080`）。出口商在“目标”菜单中注册良好：
 
 ![](img/7a625bd0b14a447686b1739e9daed079.png)
 
 出口商在普罗米修斯目标公司注册良好，健康状况良好
 
-在 Prometheus UI 的主页上，我们键入来自导出器的两个指标的名称。它们会出现并显示我们之前定义的标签:
+在 Prometheus UI 的主页上，我们键入来自导出器的两个指标的名称。它们会出现并显示我们之前定义的标签：
 
 ![](img/5bf0096914a9f04990aa21926b1f72c2.png)
 
-带标签的 dht_temperature_degree 度量存在于 Prometheus 中
+带标签的`dht_temperature_degree`度量存在于 Prometheus 中
 
 ![](img/34b654ef55caa4390dd39613ecd20334.png)
 
-带标签的 dht _ 湿度 _ 百分比指标存在于 Prometheus 中
+带标签的`dht_humidity_percentage`指标存在于 Prometheus 中
 
-我们还可以有一个出口商指标的图表:
+我们还可以有一个出口商指标的图表：
 
 ![](img/84c50390f26bd9f480d311774cae43a7.png)
 
-图表显示了普罗米修斯中 dht 湿度百分比指标的不同值
+图表显示了普罗米修斯中`dht_humidity_percentage`指标的不同值
 
 # 格拉夫纳
 
 ## 安装和配置
 
-对于 Grafana，您可以遵循以下链接中的说明:
+对于 Grafana，您可以遵循以下链接中的说明：
 
-[](https://grafana.com/tutorials/install-grafana-on-raspberry-pi/#3) [## 在树莓墩上安装 Grafana
-
-### Raspberry Pi 是一款小巧、经济、功能强大的电脑，可以运行一系列不同的应用程序。甚至…
-
-grafana.com](https://grafana.com/tutorials/install-grafana-on-raspberry-pi/#3) 
+[在树莓墩上安装 Grafana](https://grafana.com/tutorials/install-grafana-on-raspberry-pi/#3)
 
 ## 仪表板创建
 
-我们连接到 Grafana 界面并创建一个新的仪表板。在这个控制面板中，我们为每个指标添加了一个图表:温度和湿度。对于这两者，我们使用 avg_over_time 函数，向量为 1 分钟。这是为了避免不连续的图表:
+我们连接到 Grafana 界面并创建一个新的仪表板。在这个控制面板中，我们为每个指标添加了一个图表：温度和湿度。对于这两者，我们使用`avg_over_time`函数，向量为 1 分钟。这是为了避免不连续的图表：
 
 ![](img/c6792c9f413668d4709038c84764630d.png)
 
@@ -477,28 +482,14 @@ grafana.com](https://grafana.com/tutorials/install-grafana-on-raspberry-pi/#3)
 
 # 资源
 
-[](https://learn.adafruit.com/dht) [## DHT11、DHT22 和 AM2302 传感器
+[DHT11、DHT22 和 AM2302 传感器](https://learn.adafruit.com/dht)
 
-### 本指南涵盖了低成本 DHT 温度和湿度传感器。这些传感器非常简单和缓慢，但非常棒…
+[写作出口商 | 普罗米修斯](https://prometheus.io/docs/instrumenting/writing_exporters/)
 
-learn.adafruit.com](https://learn.adafruit.com/dht) [](https://prometheus.io/docs/instrumenting/writing_exporters/) [## 写作出口商|普罗米修斯
+[GPIO](https://www.raspberrypi.org/documentation/usage/gpio/)
 
-### 如果您正在检测自己的代码，那么如何使用 Prometheus 客户端库检测代码的一般规则…
+[阿达果木卫一](https://pypi.org/project/adafruit-io/)
 
-普罗米修斯](https://prometheus.io/docs/instrumenting/writing_exporters/) [](https://www.raspberrypi.org/documentation/usage/gpio/) [## GPIO
+[普罗米修斯/客户_golang](https://github.com/prometheus/client_golang)
 
-### Raspberry Pi 的一个强大功能是沿顶部边缘的一排 GPIO(通用输入/输出)引脚…
-
-www.raspberrypi.org](https://www.raspberrypi.org/documentation/usage/gpio/) [](https://pypi.org/project/adafruit-io/) [## 阿达果木卫一
-
-### 如果您已经安装了 PIP(通常在基于 Debian/Ubuntu 的系统上使用 apt-get 安装 python-pip ),那么运行:pip3…
-
-pypi.org](https://pypi.org/project/adafruit-io/) [](https://github.com/prometheus/client_golang) [## 普罗米修斯/客户 _golang
-
-### 这是普罗米修斯的 Go 客户端库。它有两个独立的部分，一部分用于检测应用程序代码，另一部分…
-
-github.com](https://github.com/prometheus/client_golang) [](https://github.com/MichaelS11/go-dht) [## 迈克尔 11/go-dht
-
-### 使用 periph.io 驱动程序的 Golang DHT22 / AM2302 / DHT11 接口请确保设置您的 DHT22 / AM2302 / DHT11…
-
-github.com](https://github.com/MichaelS11/go-dht)
+[迈克尔11/go-dht](https://github.com/MichaelS11/go-dht)

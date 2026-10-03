@@ -1,23 +1,25 @@
+
+
 # 使用 Keras、TensorFlow 和 OpenCV 将任何 CNN 图像分类器转换为对象检测器
 
 > 原文：<https://pyimagesearch.com/2020/06/22/turning-any-cnn-image-classifier-into-an-object-detector-with-keras-tensorflow-and-opencv/>
 
 在本教程中，您将学习如何使用 Keras、TensorFlow 和 OpenCV 将*任何*预先训练的深度学习图像分类器转化为对象检测器。
 
-**今天，我们开始一个关于深度学习和物体检测的四部分系列:**
+**今天，我们开始一个关于深度学习和物体检测的四部分系列：**
 
-*   **第一部分:** *用 Keras 和 TensorFlow 把任何深度学习图像分类器变成物体检测器*(今日帖)
-*   **第二部分:** *OpenCV 对象检测选择性搜索*
-*   **第三部分:** *使用 OpenCV、Keras 和 TensorFlow 进行目标检测的区域提议*
-*   **第四部分:** *用 Keras 和 TensorFlow 进行 R-CNN 物体检测*
+- **第一部分：** *用 Keras 和 TensorFlow 把任何深度学习图像分类器变成物体检测器*（今日帖）
+- **第二部分：** *OpenCV 对象检测选择性搜索*
+- **第三部分：** *使用 OpenCV、Keras 和 TensorFlow 进行目标检测的区域提议*
+- **第四部分：** *用 Keras 和 TensorFlow 进行 R-CNN 物体检测*
 
-这一系列帖子的目标是更深入地了解基于深度学习的对象检测器是如何工作的，更具体地说:
+这一系列帖子的目标是更深入地了解基于深度学习的对象检测器是如何工作的，更具体地说：
 
-1.  传统的计算机视觉对象检测算法如何与深度学习相结合
-2.  端到端可训练物体检测器背后的动机是什么，以及与之相关的挑战是什么
-3.  **最重要的是，开创性的更快的 R-CNN 架构是如何形成的(我们将在本系列中构建 R-CNN 架构的变体)**
+1. 传统的计算机视觉对象检测算法如何与深度学习相结合
+2. 端到端可训练物体检测器背后的动机是什么，以及与之相关的挑战是什么
+3. **最重要的是，开创性的更快的 R-CNN 架构是如何形成的（我们将在本系列中构建 R-CNN 架构的变体）**
 
-今天，我们将从物体检测的基础开始，包括如何采用预先训练的图像分类器，并利用**图像金字塔**、**滑动窗口**和**非极大值抑制**来构建一个基本的物体检测器(想想猪+线性 SVM 启发)。
+今天，我们将从物体检测的基础开始，包括如何采用预先训练的图像分类器，并利用**图像金字塔**、**滑动窗口**和**非极大值抑制**来构建一个基本的物体检测器（想想猪+线性 SVM 启发）。
 
 在接下来的几周里，我们将学习如何从头开始构建一个端到端的可训练网络。
 
@@ -25,7 +27,7 @@
 
 **要学习如何用 Keras 和 TensorFlow 将任何卷积神经网络图像分类器变成对象检测器，*继续阅读。***
 
-## **使用 Keras、TensorFlow 和 OpenCV 将任何 CNN 图像分类器转变为对象检测器**
+## 使用 Keras、TensorFlow 和 OpenCV 将任何 CNN 图像分类器转变为对象检测器
 
 在本教程的第一部分，我们将讨论图像分类和目标检测任务之间的主要区别。
 
@@ -35,47 +37,47 @@
 
 最后，我们将回顾我们的工作结果，指出我们的实现中的一些问题和限制，包括我们如何改进这种方法。
 
-### **图像分类与目标检测**
+### 图像分类与目标检测
 
-当执行**图像分类时，**给定一个输入图像，我们将其呈现给我们的神经网络，并且我们获得单个类别标签和与类别标签预测相关联的概率(**图 1** ，*左*)。
+当执行**图像分类时，**给定一个输入图像，我们将其呈现给我们的神经网络，并且我们获得单个类别标签和与类别标签预测相关联的概率（**图 1**，*左*）。
 
 此类标签旨在表征整个图像的内容，或者至少是图像中最主要的可见内容。
 
-**因此我们可以把图像分类看作:**
+**因此我们可以把图像分类看作：**
 
-*   一个图像在
-*   一类标签出来了
+- 一个图像在
+- 一类标签出来了
 
-**对象检测，**另一方面，不仅通过边界框 *(x，y)*-坐标(**图 1，** *右*)告诉我们*图像中的*是什么(即类别标签)，还告诉我们*图像中的*位置。
+**对象检测，**另一方面，不仅通过边界框 *(x，y)*-坐标（**图 1，** *右*）告诉我们*图像中的*是什么（即类别标签），还告诉我们*图像中的*位置。
 
-**因此，物体检测算法允许我们:**
+**因此，物体检测算法允许我们：**
 
-*   输入一幅图像
-*   获得*多个*边界框和类标签作为输出
+- 输入一幅图像
+- 获得*多个*边界框和类标签作为输出
 
-最核心的是，任何对象检测算法(无论传统的计算机视觉还是最先进的深度学习)都遵循相同的模式:
+最核心的是，任何对象检测算法（无论传统的计算机视觉还是最先进的深度学习）都遵循相同的模式：
 
-*   **1。输入:**我们希望对其应用对象检测的图像
-*   **2。输出:**三个值，包括:
-    *   2a。图像中每个对象的**边界框列表、**或(x，y)坐标
-    *   2b。与每个边界框相关联的**类标签**
-    *   2c。与每个边界框和类别标签相关联的**概率/置信度得分**
+- **1. 输入：**我们希望对其应用对象检测的图像
+- **2. 输出：**三个值，包括：
+  - 2a. 图像中每个对象的**边界框列表、**或 (x，y) 坐标
+  - 2b. 与每个边界框相关联的**类标签**
+  - 2c. 与每个边界框和类别标签相关联的**概率/置信度得分**
 
 今天，您将看到这种模式的一个实例。
 
-### **怎样才能把任何深度学习图像分类器变成物体检测器？**
+### 怎样才能把任何深度学习图像分类器变成物体检测器？
 
-在这一点上，你可能想知道:
+在这一点上，你可能想知道：
 
 > 嘿，阿德里安，如果我有一个为图像分类而训练的卷积神经网络，我到底要怎么用它来进行物体检测呢？
-> 
+>
 > 根据你上面的解释，图像分类和目标检测似乎是根本不同的，需要两种不同类型的网络架构。
 
 从本质上说，*是*正确的——物体检测*不需要专门的网络架构。*
 
-任何读过关于更快的 R-CNN、单发探测器(SSDs)、YOLO、RetinaNet 等的论文的人。知道与传统的图像分类相比，目标检测网络更复杂，涉及面更广，需要多倍的数量级和更多的工作来实施。
+任何读过关于更快的 R-CNN、单发探测器（SSDs）、YOLO、RetinaNet 等的论文的人。知道与传统的图像分类相比，目标检测网络更复杂，涉及面更广，需要多倍的数量级和更多的工作来实施。
 
-也就是说，我们可以利用一种黑客技术将我们的 CNN 图像分类器变成一个物体检测器——秘方在于传统的计算机视觉 T2 算法。
+也就是说，我们可以利用一种黑客技术将我们的 CNN 图像分类器变成一个物体检测器——秘方在于传统的计算机视觉算法。
 
 回到基于深度学习的对象检测器之前，最先进的技术是使用 [HOG +线性 SVM](https://pyimagesearch.com/2014/11/10/histogram-oriented-gradients-object-detection/) 来检测图像中的对象。
 
@@ -83,25 +85,25 @@
 
 **HOG+线性 SVM 的第一个关键要素是使用*图像金字塔。***
 
-“图像金字塔”是图像的**多尺度表示**:
+“图像金字塔”是图像的**多尺度表示**：
 
-利用图像金字塔允许我们**在图像的不同比例(即大小)**(图 2 )下找到图像中的对象。
+利用图像金字塔允许我们**在图像的不同比例（即大小）**（图 2）下找到图像中的对象。
 
-在金字塔的底部，我们有原始大小的原始图像(就宽度和高度而言)。
+在金字塔的底部，我们有原始大小的原始图像（就宽度和高度而言）。
 
-并且在每个后续层，图像被调整大小(二次采样)并且可选地被平滑(通常通过高斯模糊)。
+并且在每个后续层，图像被调整大小（二次采样）并且可选地被平滑（通常通过高斯模糊）。
 
 图像被渐进地二次采样，直到满足某个停止标准，这通常是当已经达到最小尺寸并且不再需要进行二次采样时。
 
-我们需要的第二个关键要素是*滑动窗口:*
+我们需要的第二个关键要素是*滑动窗口：*
 
-顾名思义，滑动窗口是一个固定大小的矩形，在一幅图像中从左到右和从上到下滑动。(正如**图 3** 所示，我们的滑动窗口可以用来检测输入图像中的人脸)。
+顾名思义，滑动窗口是一个固定大小的矩形，在一幅图像中从左到右和从上到下滑动。（正如**图 3** 所示，我们的滑动窗口可以用来检测输入图像中的人脸）。
 
-在窗口的每一站，我们将:
+在窗口的每一站，我们将：
 
-1.  提取 ROI
-2.  通过我们的图像分类器(例如。、线性 SVM、CNN 等。)
-3.  获得输出预测
+1. 提取 ROI
+2. 通过我们的图像分类器（例如。、线性 SVM、CNN 等。）
+3. 获得输出预测
 
 **结合图像金字塔，滑动窗口允许我们在输入图像**的*不同位置*和*多尺度*定位物体
 
@@ -113,101 +115,101 @@
 
 当然，多个边界框带来了一个问题——那里只有*一个*对象，我们需要以某种方式折叠/移除无关的边界框。
 
-该问题的解决方案是应用非最大值抑制(NMS ),它折叠弱的、重叠的边界框，支持更有把握的边界框:
+该问题的解决方案是应用非最大值抑制（NMS），它折叠弱的、重叠的边界框，支持更有把握的边界框：
 
 在左边的*，*我们有多个检测，而在右边的*，*我们有非最大值抑制的输出，其将多个边界框折叠成一个*单个*检测。
 
-### **结合传统计算机视觉和深度学习构建物体检测器**
+### 结合传统计算机视觉和深度学习构建物体检测器
 
-为了采用任何为*图像分类*而训练的卷积神经网络，并将其用于*物体检测*，我们将利用传统计算机视觉的三个关键要素:
+为了采用任何为*图像分类*而训练的卷积神经网络，并将其用于*物体检测*，我们将利用传统计算机视觉的三个关键要素：
 
-1.  **图像金字塔:**以不同的比例/大小定位对象。
-2.  **滑动窗口:**精确检测给定物体在图像中的位置*。*
-3.  **非最大值抑制:**折叠弱的重叠包围盒。
+1. **图像金字塔：**以不同的比例/大小定位对象。
+2. **滑动窗口：**精确检测给定物体在图像中的位置*。*
+3. **非最大值抑制：**折叠弱的重叠包围盒。
 
-我们算法的一般流程是:
+我们算法的一般流程是：
 
-*   **步骤#1:** 输入图像
-*   **步骤#2:** 构建图像金字塔
-*   **步骤#3:** 对于图像金字塔的每个比例，运行一个滑动窗口
-    *   **步骤#3a:** 对于滑动窗口的每次停止，提取 ROI
-    *   **步骤#3b:** 获取感兴趣区域，并将其通过我们最初为图像分类而训练的 CNN
-    *   **步骤#3c:** 检查 CNN 的顶级类别标签的概率，并且如果满足最小置信度，则记录(1)类别标签和(2)滑动窗口的位置
-*   **步骤#4:** 对边界框应用类别式非最大值抑制
-*   **步骤#5:** 将结果返回给调用函数
+- **步骤 #1：** 输入图像
+- **步骤 #2：** 构建图像金字塔
+- **步骤 #3：** 对于图像金字塔的每个比例，运行一个滑动窗口
+  - **步骤 #3a：** 对于滑动窗口的每次停止，提取 ROI
+  - **步骤 #3b：** 获取感兴趣区域，并将其通过我们最初为图像分类而训练的 CNN
+  - **步骤 #3c：** 检查 CNN 的顶级类别标签的概率，并且如果满足最小置信度，则记录 (1) 类别标签和 (2) 滑动窗口的位置
+- **步骤 #4：** 对边界框应用类别式非最大值抑制
+- **步骤 #5：** 将结果返回给调用函数
 
-这看起来似乎是一个复杂的过程，但是正如你将在这篇文章的剩余部分看到的，**我们可以用< 200 行代码实现整个物体检测过程！**
+这看起来似乎是一个复杂的过程，但是正如你将在这篇文章的剩余部分看到的，**我们可以用 < 200 行代码实现整个物体检测过程！**
 
-### **配置您的开发环境**
+### 配置您的开发环境
 
-要针对本教程配置您的系统，我首先建议您遵循以下任一教程:
+要针对本教程配置您的系统，我首先建议您遵循以下任一教程：
 
-*   [*如何在 Ubuntu 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-ubuntu/)
-*   [*如何在 macOS 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-macos/)
+- [*如何在 Ubuntu 上安装 TensorFlow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-ubuntu/)
+- [*如何在 macOS 上安装 TensorFlow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-macos/)
 
 这两个教程都将帮助您在一个方便的 Python 虚拟环境中，用这篇博文所需的所有软件来配置您的系统。
 
 请注意 [PyImageSearch 不推荐也不支持 CV/DL 项目](https://pyimagesearch.com/faqs/single-faq/can-you-help-me-do-___-on-windows/)的窗口。
 
-### **项目结构**
+### 项目结构
 
-一旦你提取了。zip 从这篇博文的 ***【下载】*** 部分，你的目录将被组织如下:
+一旦你提取了 `.zip` 从这篇博文的 ***【下载】*** 部分，你的目录将被组织如下：
 
 ```py
 .
 ├── images
-│   ├── hummingbird.jpg
-│   ├── lawn_mower.jpg
-│   └── stingray.jpg
+│   ├── hummingbird.jpg
+│   ├── lawn_mower.jpg
+│   └── stingray.jpg
 ├── pyimagesearch
-│   ├── __init__.py
-│   └── detection_helpers.py
+│   ├── __init__.py
+│   └── detection_helpers.py
 └── detect_with_classifier.py
 
 2 directories, 6 files
 ```
 
-### **实现我们的图像金字塔和滑动窗口实用功能**
+### 实现我们的图像金字塔和滑动窗口实用功能
 
 为了将我们的 CNN 图像分类器变成一个对象检测器，我们必须首先实现助手工具来构造滑动窗口和图像金字塔。
 
-现在让我们实现这个助手函数——打开`pyimagesearch`模块中的`detection_helpers.py`文件，并插入以下代码:
+现在让我们实现这个助手函数——打开`pyimagesearch`模块中的`detection_helpers.py`文件，并插入以下代码：
 
 ```py
 # import the necessary packages
 import imutils
 
 def sliding_window(image, step, ws):
-	# slide a window across the image
-	for y in range(0, image.shape[0] - ws[1], step):
-		for x in range(0, image.shape[1] - ws[0], step):
-			# yield the current window
-			yield (x, y, image[y:y + ws[1], x:x + ws[0]])
+    # slide a window across the image
+    for y in range(0, image.shape[0] - ws[1], step):
+        for x in range(0, image.shape[1] - ws[0], step):
+            # yield the current window
+            yield (x, y, image[y:y + ws[1], x:x + ws[0]])
 ```
 
 ```py
 def image_pyramid(image, scale=1.5, minSize=(224, 224)):
-	# yield the original image
-	yield image
+    # yield the original image
+    yield image
 
-	# keep looping over the image pyramid
-	while True:
-		# compute the dimensions of the next image in the pyramid
-		w = int(image.shape[1] / scale)
-		image = imutils.resize(image, width=w)
+    # keep looping over the image pyramid
+    while True:
+        # compute the dimensions of the next image in the pyramid
+        w = int(image.shape[1] / scale)
+        image = imutils.resize(image, width=w)
 
-		# if the resized image does not meet the supplied minimum
-		# size, then stop constructing the pyramid
-		if image.shape[0] < minSize[1] or image.shape[1] < minSize[0]:
-			break
+        # if the resized image does not meet the supplied minimum
+        # size, then stop constructing the pyramid
+        if image.shape[0] < minSize[1] or image.shape[1] < minSize[0]:
+            break
 
-		# yield the next image in the pyramid
-		yield image
+        # yield the next image in the pyramid
+        yield image
 ```
 
 更多细节，请参考我的 *[用 Python 和 OpenCV](https://pyimagesearch.com/2015/03/16/image-pyramids-with-python-and-opencv/)* 实现图像金字塔的文章，其中还包括一个替代的 scikit-image 图像金字塔实现，可能对你有用。
 
-### **使用 Keras 和 TensorFlow 将预先训练的图像分类器转变为对象检测器**
+### 使用 Keras 和 TensorFlow 将预先训练的图像分类器转变为对象检测器
 
 ```py
 # import the necessary packages
@@ -229,13 +231,13 @@ import cv2
 # construct the argument parse and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--image", required=True,
-	help="path to the input image")
+    help="path to the input image")
 ap.add_argument("-s", "--size", type=str, default="(200, 150)",
-	help="ROI size (in pixels)")
+    help="ROI size (in pixels)")
 ap.add_argument("-c", "--min-conf", type=float, default=0.9,
-	help="minimum probability to filter weak detections")
+    help="minimum probability to filter weak detections")
 ap.add_argument("-v", "--visualize", type=int, default=-1,
-	help="whether or not to show extra visualizations for debugging")
+    help="whether or not to show extra visualizations for debugging")
 args = vars(ap.parse_args())
 ```
 
@@ -250,7 +252,7 @@ INPUT_SIZE = (224, 224)
 
 理解上述每个常量控制什么，对于理解如何使用 Keras、TensorFlow 和 OpenCV 将图像分类器转变为对象检测器至关重要。在继续下一步之前，一定要在心里区分这些。
 
-让我们加载我们的 ResNet 分类 CNN 并输入图像:
+让我们加载我们的 ResNet 分类 CNN 并输入图像：
 
 ```py
 # load our network weights from disk
@@ -280,6 +282,9 @@ locs = []
 # sliding window locations
 start = time.time()
 ```
+
+
+
 
 ```py
 # loop over the image pyramid
@@ -419,7 +424,7 @@ for label in labels.keys():
 
 干得好！在下一节中，我们将分析使用图像分类器进行对象检测的方法的结果。
 
-### **使用 Keras 和 TensorFlow 对物体检测器结果进行图像分类**
+### 使用 Keras 和 TensorFlow 对物体检测器结果进行图像分类
 
 在这一点上，我们准备看到我们努力工作的成果。
 
@@ -490,29 +495,34 @@ $ python detect_with_classifier.py --image images/lawn_mower.jpg --size "(200, 2
 
 在本系列的剩余部分中，我们将学习如何改进我们的对象检测结果，并构建一个更加健壮的基于深度学习的对象检测器。
 
-### **问题、限制和后续步骤**
+### 问题、限制和后续步骤
 
 如果您仔细检查我们的对象检测程序的结果，您会注意到一些关键的要点:
 
 1.  **实际物体探测器是*慢*。**构建所有图像金字塔和滑动窗口位置需要大约 1/10 秒，这还不包括网络对所有感兴趣区域进行预测所需的时间(在 3 GHz CPU 上为 4-9 秒)！
+
 2.  边界框的位置不一定准确。这种对象检测算法的最大问题是，我们检测的准确性取决于我们对图像金字塔比例、滑动窗口步长和 ROI 大小的选择。如果这些值中的任何一个是关闭的，那么我们的检测器将执行次优。
+
 3.  网络不是端到端可训练的。原因基于深度学习的物体检测器如更快的 R-CNN、SSDs、YOLO 等。表现如此之好是因为它们是*端到端可训练的，*这意味着边界框预测中的任何误差都可以通过反向传播和更新网络的权重来变得更准确——因为我们使用的是具有固定权重的预训练图像分类器，所以我们不能通过网络反向传播误差项。
 
 在这个由四部分组成的系列中，我们将研究如何解决这些问题，并构建一个类似于 R-CNN 网络家族的对象检测器。
 
-## **总结**
+## 总结
 
 在本教程中，您学习了如何使用 Keras、TensorFlow 和 OpenCV 将任何预先训练的深度学习图像分类器转化为对象检测器。
 
 为了完成这项任务，我们将**深度学习**与**传统计算机视觉**算法结合起来:
 
 *   为了检测在**不同比例**(即尺寸)的物体，我们利用了**图像金字塔、**，其获取我们的输入图像并对其重复下采样。
+
 *   为了检测在**不同位置**的物体，我们使用了**滑动窗口**，它从左到右和从上到下在输入图像上滑动一个固定大小的窗口——在窗口的每一站，我们提取 ROI 并将其通过我们的图像分类器。
+
 *   对象检测算法为图像中的对象产生多个重叠的边界框是很自然的；为了将这些重叠的边界框“折叠”成单个检测，我们应用了**非最大值抑制。**
 
 我们拼凑的对象检测例程的最终结果相当合理，但是有两个主要问题:
 
 1.  网络不是端到端可训练的。我们实际上并不是在“学习”探测物体；相反，我们只是采用感兴趣区域，并使用为图像分类而训练的 CNN 对它们进行分类。
+
 2.  **物体检测结果慢得令人难以置信。**在我的英特尔至强 W 3 Ghz 处理器上，根据输入图像的分辨率，对单幅图像应用物体检测大约需要 4-9.5 秒。这种物体检测器不能实时应用。
 
 为了解决这两个问题，下周，我们将开始探索从 R-CNN、快速 R-CNN 和更快 R-CNN 家族构建对象检测器所需的算法。

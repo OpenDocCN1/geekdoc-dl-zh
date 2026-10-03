@@ -1,6 +1,5 @@
-# 实验 11.5 mnist 卷积神经网络集成层
 
-# 实验 11.5 mnist 卷积神经网络集成层
+# 实验 11.5 MNIST 卷积神经网络集成层
 
 ```
 # Lab 11 MNIST and Deep learning CNN
@@ -152,5 +151,5 @@ print('Ensemble accuracy:', sess.run(ensemble_accuracy))
 6 Accuracy: 0.9941
 
 Ensemble accuracy: 0.9952
-''' 
+'''
 ```

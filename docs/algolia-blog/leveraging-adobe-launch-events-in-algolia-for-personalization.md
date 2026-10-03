@@ -1,3 +1,5 @@
+
+
 # 了解如何在 Adobe Launch 中个性化您的 Algolia 搜索
 
 > 原文：<https://www.algolia.com/blog/product/leveraging-adobe-launch-events-in-algolia-for-personalization/>
@@ -6,15 +8,15 @@
 
 我们之前的文章向您展示了各种[数据摄取](https://www.algolia.com/blog/product/ingesting-data-from-adobe-experience-manager-aem-for-search-discovery/)方法，让您开始使用 Adobe Experience Manager (AEM)。本文向您展示如何通过捕捉用户的点击和转换事件来[个性化](https://www.algolia.com/doc/guides/personalization/what-is-personalization/)您的用户的搜索结果。
 
-## [](#how-it-works)工作原理
+## 工作原理
 
 Adobe Launch 是一个标签管理器和分发容器，允许数字团队在其 web 属性上收集用户行为，并在其工作流程中利用这些事件。当客户浏览网站时，Launch 会在页面上添加一个 Javascript。该脚本执行并绑定页面上可操作元素的启动规则，比如搜索或点击。
 
 Launch 允许营销人员在一个地方管理跟踪脚本，他们希望将这些脚本添加到基于表单的体验页面中。例如，营销人员可以创建一个启动规则，在按钮上发生事件(例如，单击或鼠标悬停)时发送用户、页面和浏览器属性。
 
-我们为 Adobe Launch 构建了一个 [Algolia Insights 扩展](https://github.com/algolia/algolia-launch-extension) ，它提供了两个预打包的[Algolia Insights](https://www.algolia.com/doc/rest-api/insights/)事件(“搜索后单击”和“搜索后转换”)。这段代码是启发性的(不支持)，但是可以给你一个如何开始和添加更多事件的想法。
+我们为 Adobe Launch 构建了一个 [Algolia Insights 扩展](https://github.com/algolia/algolia-launch-extension) ，它提供了两个预打包的[Algolia Insights](https://www.algolia.com/doc/rest-api/insights/)事件（“搜索后单击”和“搜索后转换”）。这段代码是启发性的（不支持），但是可以给你一个如何开始和添加更多事件的想法。
 
-## [](#extension-dashboard)扩展仪表板
+## 扩展仪表板
 
 扩展仪表板提供了一种浏览可用安装启动扩展的方式。它还允许根据您的需求进行扩展配置。
 
@@ -22,7 +24,7 @@ Launch 允许营销人员在一个地方管理跟踪脚本，他们希望将这�
 
 Adobe Launch Extensions dashboard
 
-### [](#extension-configuration)分机配置
+### 分机配置
 
 Algolia Insights 扩展需要在使用前进行配置。
 
@@ -32,7 +34,7 @@ Algolia dashboard
 
 这两个事件——“搜索后点击”和“搜索后转换”——被创建为“Adobe 动作”。这些操作需要输入，比如查询 ID、产品 ID、位置和用户 ID，我们可以从搜索结果中获得这些信息。我们可以将这些属性直接添加到 DOM 中，放在动作可以获取的 HTML 元素上。用户 ID 来自 API 调用。
 
-## [](#creating-the-rules-and-events)创建规则和事件
+## 创建规则和事件
 
 使用 Algolia Insights 操作需要启动规则。
 
@@ -40,12 +42,12 @@ Algolia dashboard
 
 Algolia Rules dashboard
 
-### [](#clicked-after-search)点击后搜索
+### 点击后搜索
 
-Algolia Insights API 包含在一个启动操作中。此操作必须配置如下:
+Algolia Insights API 包含在一个启动操作中。此操作必须配置如下：
 
-*   事件名称–在 Algolia 中识别事件的任意标签
-*   类名 HTML 元素上使用的 CSS 类，该元素包含 Algolia Hit widget 设置的数据属性
+- 事件名称——在 Algolia 中识别事件的任意标签
+- 类名 HTML 元素上使用的 CSS 类，该元素包含 Algolia Hit widget 设置的数据属性
 
 [文档](https://github.com/algolia/algolia-launch-extension) 提供了关于此操作的更多详细信息。
 
@@ -57,13 +59,13 @@ Algolia’s dashboard screen to create the click event Rule
 
 Algolia’s dashboard screen to configure the click event
 
-### [](#convert-after-search)搜索后转换
+### 搜索后转换
 
-Algolia Insights API 包装在一个启动动作上。该动作需要以下配置:
+Algolia Insights API 包装在一个启动动作上。该动作需要以下配置：
 
-*   事件名称–在 Algolia 中识别事件的任意标签
+- 事件名称——在 Algolia 中识别事件的任意标签
 
-附加属性是必需的，但从 url 中提取。Algolia Hit 小部件需要在可操作的链接上添加查询字符串。 [文档](https://github.com/algolia/algolia-launch-extension) 提供了关于此操作的更多详细信息。
+附加属性是必需的，但从 url 中提取。Algolia Hit 小部件需要在可操作的链接上添加查询字符串。[文档](https://github.com/algolia/algolia-launch-extension) 提供了关于此操作的更多详细信息。
 
 ![algolia dashboard rules convert](img/bcf1f21fa5cdd529eb2f40b9baacbc31.png)
 
@@ -73,7 +75,7 @@ Algolia’s dashboard screen to create the click event
 
 Algolia’s dashboard screen to configure the conversion event
 
-## [](#conclusion)
+## 结论
 
 ![algolia dashboard personalization](img/3739f3814b3fd79cf7ca18405ab6e391.png)
 
@@ -84,3 +86,4 @@ Algolia Personalization dashboard
 我们欢迎您来到我们的助手 的 [build off，与我们分享您如何利用 Adobe 发布活动在 Algolia 中推动动态重新排名和搜索个性化！在 adobe-algolia-solutions@algolia.com](https://github.com/algolia/algolia-launch-extension)联系我们。
 
 查看“Algolia x Adobe Integrations”系列中的其他博客，关于[如何将 AEM 内容导入 Algolia](https://www.algolia.com/blog/product/ingesting-data-from-adobe-experience-manager-aem-for-search-discovery/) 以及[如何利用 Adobe Analytics 指标进行搜索排名](https://www.algolia.com/blog/product/leveraging-adobe-analytics-for-algolia-search/)。
+

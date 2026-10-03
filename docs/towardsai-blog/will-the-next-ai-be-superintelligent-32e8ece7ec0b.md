@@ -1,3 +1,5 @@
+
+
 # 下一个 AI 会是超智能的吗？
 
 > 原文：<https://pub.towardsai.net/will-the-next-ai-be-superintelligent-32e8ece7ec0b?source=collection_archive---------4----------------------->
@@ -12,9 +14,9 @@
 
 2005 年，雷·库兹韦尔说，“奇点临近了。”现在，人工智能可以用任何语言编写代码，我们正在向更好的人工智能迈进。超级智能就快到了。
 
-GPT-3 通过对大量数据进行训练获得了“令人难以置信”的结果:基本上是整个互联网。它不需要针对您的特定用例进行训练(零射击学习)。它能骗过 88%的人，我们还在婴儿阶段。👶
+GPT-3 通过对大量数据进行训练获得了“令人难以置信”的结果：基本上是整个互联网。它不需要针对您的特定用例进行训练（零射击学习）。它能骗过 88% 的人，我们还在婴儿阶段。👶
 
-我将阐述为什么我们不会达到超智能的三个常见论点: **(1)** 我们将触及数据和处理极限， **(2)** 我们不理解意识， **(3)** 人工智能现在是愚蠢的，所以它将永远是。
+我将阐述为什么我们不会达到超智能的三个常见论点：**(1)** 我们将触及数据和处理极限，**(2)** 我们不理解意识，**(3)** 人工智能现在是愚蠢的，所以它将永远是。
 
 # “我们将达到数据和处理极限”
 
@@ -28,7 +30,7 @@ GPT-3 通过对大量数据进行训练获得了“令人难以置信”的结�
 
 按作者。
 
-一种范式的死亡导致一种新的范式已经发生了很多次:“从电磁计算器到基于继电器的计算机到真空管到分立晶体管到集成电路，”正如库兹韦尔在 2005 年写道。
+一种范式的死亡导致一种新的范式已经发生了很多次：“从电磁计算器到基于继电器的计算机到真空管到分立晶体管到集成电路，”正如库兹韦尔在 2005 年写道。
 
 此外，6G 有望将数据速率提高 50 倍，将延迟减少 10 倍，并将能效提高一倍——使用太赫兹频率和新型天线等技术——从而实现更大的人工智能。
 
@@ -36,7 +38,7 @@ GPT-3 通过对大量数据进行训练获得了“令人难以置信”的结�
 
 ### 探索三星的 6G 白皮书。
 
-medium.com](https://medium.com/towards-artificial-intelligence/6g-and-its-implications-for-ai-288d403cec0c) 
+medium.com](https://medium.com/towards-artificial-intelligence/6g-and-its-implications-for-ai-288d403cec0c)
 
 随着计算和网络速度的指数级增长，我们也将看到数据爆炸。光是亚洲就有 [33](https://news.microsoft.com/en-hk/2020/01/02/2020-2030-the-data-decade/) ZB 的数据。到 2025 年，将会有 175 个 ZB，到 2030 年，亚洲可能会达到万亿字节。
 
@@ -58,7 +60,7 @@ medium.com](https://medium.com/towards-artificial-intelligence/6g-and-its-implic
 
 ### 应用神经科学实现更高效、更智能的人工智能。
 
-towardsdatascience.com](https://towardsdatascience.com/brainos-the-most-brain-like-ai-61b334c7658b) 
+towardsdatascience.com](https://towardsdatascience.com/brainos-the-most-brain-like-ai-61b334c7658b)
 
 在很多方面，机器已经很优越了。
 
@@ -90,4 +92,5 @@ towardsdatascience.com](https://towardsdatascience.com/brainos-the-most-brain-li
 
 人工智能不断取得突破，我们将继续看到数据爆炸、量子计算和 6G 等技术以及架构创新带来的指数级改进。批评家倾向于忽略这些事情，嘲笑人工智能的现状，忽视未来。
 
-关于人工智能未来的更多信息，请了解[无代码分析](https://towardsdatascience.com/towards-no-code-analytics-making-everyone-a-data-scientist-f7693bd0abfd)和 [AutoML](https://towardsdatascience.com/will-automl-be-the-end-of-data-scientists-9af3e63990e0) 。像 [Apteo](http://apteo.co/) 这样的工具结合了这些趋势，所以任何人都可以不用编码就能构建 AI。
+关于人工智能未来的更多信息，请了解[无代码分析](https://towardsdatascience.com/towards-no-code-analytics-making-everyone-a-data-scientist-f7693bd0abfd)和 [AutoML](https://towardsdatascience.com/will-automl-be-the-end-of-data-scientists-9af3e63990e0)。像 [Apteo](http://apteo.co/) 这样的工具结合了这些趋势，所以任何人都可以不用编码就能构建 AI。
+

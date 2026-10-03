@@ -1,10 +1,12 @@
-# **多臂赌博问题及其解决方案**
+
+
+# 多臂赌博问题及其解决方案
 
 > 原文：[`lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/`](https://lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/)
 
 该算法在[lilianweng/multi-armed-bandit](http://github.com/lilianweng/multi-armed-bandit)中实现。
 
-# 开发与勘探
+## 开发与勘探
 
 探索与开发困境存在于我们生活的许多方面。比如，你最喜欢的餐厅就在附近。如果你每天去那里，你会对你会得到什么很有信心，但会错过发现更好选择的机会。如果你一直尝试新的地方，很可能你会不时地吃到不好吃的食物。同样，在线广告商努力在已知最具吸引力的广告和可能更成功的新广告之间取得平衡。
 
@@ -14,7 +16,7 @@
 
 如果我们已经了解了环境的所有信息，甚至只需模拟蛮力，就能找到最佳策略，更不用说许多其他聪明的方法了。困境来自于*不完整*的信息：我们需要收集足够的信息以做出最佳的整体决策，同时控制风险。通过开发，我们利用我们所知道的最佳选项。通过勘探，我们冒一些风险来收集有关未知选项的信息。最佳的长期策略可能涉及短期的牺牲。例如，一个勘探试验可能完全失败，但它警告我们不要在将来经常采取那种行动。
 
-# 什么是多臂赌博？
+## 什么是多臂赌博？
 
 [多臂赌博](https://en.wikipedia.org/wiki/Multi-armed_bandit)问题是一个经典问题，很好地展示了勘探与开发之间的困境。想象一下，你在赌场面对多台老虎机，每台机器都配置有一个未知的概率，表示你在一次游戏中获得奖励的可能性有多大。问题是：*如何制定最佳策略以获得最高的长期回报？*
 
@@ -26,7 +28,7 @@
 
 一个天真的方法可能是你继续与一个老虎机玩很多轮，以便最终根据[大数定律](https://en.wikipedia.org/wiki/Law_of_large_numbers)估计“真实”奖励概率。然而，这是相当浪费的，肯定不能保证最佳的长期奖励。
 
-## 定义
+### 定义
 
 现在让我们给它一个科学的定义。
 
@@ -52,7 +54,7 @@ $$ \theta^{*}=Q(a^{*})=\max_{a \in \mathcal{A}} Q(a) = \max_{1 \leq i \leq K} \t
 
 $$ \mathcal{L}_T = \mathbb{E} \Big[ \sum_{t=1}^T \big( \theta^{*} - Q(a_t) \big) \Big] $$
 
-## 老虎机策略
+### 老虎机策略
 
 根据我们进行探索的方式，有几种解决多臂老虎机问题的方法。
 
@@ -62,7 +64,7 @@ $$ \mathcal{L}_T = \mathbb{E} \Big[ \sum_{t=1}^T \big( \theta^{*} - Q(a_t) \big)
 
 +   智能地探索，偏好于不确定性
 
-# ε-Greedy 算法
+## ε-Greedy 算法
 
 ε-贪心算法大部分时间选择最佳动作，但偶尔进行随机探索。根据过去的经验，通过平均观察到目标动作 a 相关的奖励来估计动作值（直到当前时间步骤 t）：
 
@@ -74,7 +76,7 @@ $$ \hat{Q}_t(a) = \frac{1}{N_t(a)} \sum_{\tau=1}^t r_\tau \mathbb{1}[a_\tau = a]
 
 查看我的玩具实现[这里](https://github.com/lilianweng/multi-armed-bandit/blob/master/solvers.py#L45)。
 
-# 上限置信度
+## 上限置信度
 
 随机探索给了我们一个机会尝试我们不太了解的选项。然而，由于随机性，我们可能最终会探索到一个我们过去确认过的不好的动作（倒霉！）。为了避免这种低效的探索，一种方法是随着时间减少参数ε，另一种方法是对*高不确定性*的选项持乐观态度，因此更倾向于那些我们尚未对其价值进行自信估计的动作。换句话说，我们更倾向于探索具有最优值潜力的动作。
 
@@ -86,7 +88,7 @@ $$ a^{UCB}_t = argmax_{a \in \mathcal{A}} \hat{Q}_t(a) + \hat{U}_t(a) $$
 
 现在，问题是*如何估计上限置信度*。
 
-## Hoeffding’s Inequality
+### Hoeffding’s Inequality
 
 如果我们不想对分布的外观做任何先验知识，我们可以从[“Hoeffding’s Inequality”](http://cs229.stanford.edu/extra-notes/hoeffding.pdf)获得帮助——这是适用于任何有界分布的定理。
 
@@ -112,13 +114,13 @@ $$ \mathbb{P} [ Q(a) > \hat{Q}_t(a) + U_t(a)] \leq e^{-2t{U_t(a)}²} $$
 
 $$ e^{-2t U_t(a)²} = p \text{ 因此，} U_t(a) = \sqrt{\frac{-\log p}{2 N_t(a)}} $$
 
-## UCB1
+### UCB1
 
 一个启发式方法是随着时间减少阈值 p，因为我们希望随着观察到更多奖励而做出更有信心的边界估计。设定$p=t^{-4}$我们得到**UCB1**算法：
 
 $$ U_t(a) = \sqrt{\frac{2 \log t}{N_t(a)}} \text{ and } a^{UCB1}_t = \arg\max_{a \in \mathcal{A}} Q(a) + \sqrt{\frac{2 \log t}{N_t(a)}} $$
 
-## 贝叶斯 UCB
+### 贝叶斯 UCB
 
 在 UCB 或 UCB1 算法中，我们不假设奖励分布的任何先验，因此我们必须依赖 Hoeffding 不等式进行非常一般化的估计。如果我们能事先了解分布，我们将能够做出更好的边界估计。
 
@@ -130,7 +132,7 @@ $$ U_t(a) = \sqrt{\frac{2 \log t}{N_t(a)}} \text{ and } a^{UCB1}_t = \arg\max_{a
 
 查看我对[UCB1](https://github.com/lilianweng/multi-armed-bandit/blob/master/solvers.py#L76)和[Bayesian UCB](https://github.com/lilianweng/multi-armed-bandit/blob/master/solvers.py#L99)的玩具实现，其中 θ 采用 Beta 先验。
 
-# 汤普森采样
+## 汤普森采样
 
 汤普森采样有一个简单的想法，但对解决多臂老虎机问题非常有效。
 
@@ -160,7 +162,7 @@ $$ \begin{aligned} \alpha_i & \leftarrow \alpha_i + r_t \mathbb{1}[a^{TS}_t = a_
 
 然而，对于许多实际和复杂的问题，使用贝叶斯推断估计观察到的真实奖励的后验分布可能在计算上是棘手的。如果我们能够使用吉布斯采样、拉普拉斯近似和自助法等方法来近似后验分布，汤普森抽样仍然可以奏效。如果您想更多了解汤普森抽样，这个[tutorial](https://arxiv.org/pdf/1707.02038.pdf)提供了全面的评论；强烈推荐阅读。
 
-# 案例研究
+## 案例研究
 
 我在[lilianweng/multi-armed-bandit](https://github.com/lilianweng/multi-armed-bandit)中实现了上述算法。可以使用一组随机或预定义的奖励概率构建一个[BernoulliBandit](https://github.com/lilianweng/multi-armed-bandit/blob/master/bandits.py#L13)对象。这些老虎机算法被实现为[Solver](https://github.com/lilianweng/multi-armed-bandit/blob/master/solvers.py#L9)的子类，以 Bandit 对象作为目标问题。累积遗憾在时间上被跟踪。
 
@@ -170,7 +172,7 @@ $$ \begin{aligned} \alpha_i & \leftarrow \alpha_i + r_t \mathbb{1}[a^{TS}_t = a_
 
 （左）时间步长与累积遗憾的图。 （中）真实奖励概率与估计概率的图。 （右）在 10000 步运行中每个动作被选择的比例。
 
-# 总结
+## 总结
 
 我们需要探索，因为信息是宝贵的。在探索策略方面，我们可以完全不进行探索，专注于短期回报。或者我们偶尔随机探索。甚至更进一步，我们探索并且挑剔要探索哪些选项——因为具有更高不确定性的动作更受青睐，因为它们可以提供更高的信息增益。
 
@@ -190,7 +192,7 @@ $$ \begin{aligned} \alpha_i & \leftarrow \alpha_i + r_t \mathbb{1}[a^{TS}_t = a_
 } 
 ```
 
-# 参考文献
+## 参考文献
 
 [1] CS229 附加讲座笔记: [Hoeffding’s 不等式](http://cs229.stanford.edu/extra-notes/hoeffding.pdf).
 
@@ -199,3 +201,4 @@ $$ \begin{aligned} \alpha_i & \leftarrow \alpha_i + r_t \mathbb{1}[a^{TS}_t = a_
 [3] Olivier Chapelle 和 Lihong Li. [“Thompson Sampling 的实证评估.”](http://papers.nips.cc/paper/4321-an-empirical-evaluation-of-thompson-sampling.pdf) NIPS. 2011.
 
 [4] Russo, Daniel, 等人. [“Thompson Sampling 教程.”](https://arxiv.org/pdf/1707.02038.pdf) arXiv:1707.02038 (2017).
+

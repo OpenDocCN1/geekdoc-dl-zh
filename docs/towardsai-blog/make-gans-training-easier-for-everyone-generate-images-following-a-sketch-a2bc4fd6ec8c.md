@@ -1,10 +1,12 @@
-# 让 GANs 训练对每个人都更容易:根据草图生成图像
+
+
+# 让 GANs 训练对每个人都更容易：根据草图生成图像
 
 > 原文：<https://pub.towardsai.net/make-gans-training-easier-for-everyone-generate-images-following-a-sketch-a2bc4fd6ec8c?source=collection_archive---------1----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
-## 根据你能提供的最简单的知识类型控制 GANs 输出:手绘草图。
+## 根据你能提供的最简单的知识类型控制 GANs 输出：手绘草图。
 
 > 原载于 [louisbouchard.ai](https://www.louisbouchard.ai/make-gans-training-easier/) ，前两天在[我的博客](https://www.louisbouchard.ai/make-gans-training-easier/)上看到的！
 
@@ -22,7 +24,7 @@
 
 这种强大的架构基本上是采用一堆图像，并试图模仿它们。通常有两个网络，发生器和鉴别器。它们的名字包含了相当多的信息……生成器试图生成新的图像，鉴别器试图鉴别这些图像。
 
-训练过程如下:向鉴别器显示来自我们的训练数据集的图像，这是我们的真实图像集，或者是由生成器制作的称为假图像的图像。然后，鉴别者试图判断图像是真的还是假的。如果发送的图像 guessed real 是假的，我们说鉴别器被愚弄了，我们更新其参数以提高其下次尝试的检测能力。反过来，如果鉴别器猜对了，说它是假的，生成器被惩罚，并以同样的方式更新，从而提高未来生成的图像的质量。这个过程一遍又一遍地重复，直到鉴别器被骗了一半时间，这意味着生成的图像与我们在真实数据集中的图像非常相似。因此，生成的图像现在看起来像是从我们的数据集中挑选出来的，具有相同的风格。
+训练过程如下：向鉴别器显示来自我们的训练数据集的图像，这是我们的真实图像集，或者是由生成器制作的称为假图像的图像。然后，鉴别者试图判断图像是真的还是假的。如果发送的图像 guessed real 是假的，我们说鉴别器被愚弄了，我们更新其参数以提高其下次尝试的检测能力。反过来，如果鉴别器猜对了，说它是假的，生成器被惩罚，并以同样的方式更新，从而提高未来生成的图像的质量。这个过程一遍又一遍地重复，直到鉴别器被骗了一半时间，这意味着生成的图像与我们在真实数据集中的图像非常相似。因此，生成的图像现在看起来像是从我们的数据集中挑选出来的，具有相同的风格。
 
 [![](img/d6d4f598ae72cf7f2fb082a3e0a0d220.png)](https://www.louisbouchard.ai/learnai/)
 
@@ -32,15 +34,13 @@
 
 ## 素描自己的 GAN[【1】](https://arxiv.org/pdf/2108.02774v1.pdf)
 
-传统上，建立一个控制生成图像风格的模型来产生我们想要的东西，就像生成具有特定位置的猫的图像一样，
-需要深度学习的专业知识，工程工作，耐心和大量的试错。它还需要大量的图像示例，手动策划，你的目标是生成什么，以及对模型如何工作的理解，以适应你自己的需求正确。并重复这一过程，以进行您想要的任何更改。
+传统上，建立一个控制生成图像风格的模型来产生我们想要的东西，就像生成具有特定位置的猫的图像一样，需要深度学习的专业知识，工程工作，耐心和大量的试错。它还需要大量的图像示例，手动策划，你的目标是生成什么，以及对模型如何工作的理解，以适应你自己的需求正确。并重复这一过程，以进行您想要的任何更改。
 
 ![](img/c359e210fcb0175e7950ee72b76093a0.png)
 
 根据卡特彼勒示例绘制草图。图片来自[赶集](https://github.com/peterwang512/GANSketching)。
 
-相反，来自卡耐基梅隆大学和麻省理工学院的盛·等人提出的这种新方法名为 Sketch Your Own GAN，它可以采用现有的模型，例如，经过训练可以生成猫的新图像的生成器
-，并根据你可以提供的最简单的知识类型来控制输出:手绘草图。任何人都可以做的事情，让 GANs 训练变得更加容易。没有更多的艰苦工作和模型调整几个小时来生成猫在你想要的位置，通过计算出模型的哪个部分负责图像中的哪个组件！
+相反，来自卡耐基梅隆大学和麻省理工学院的盛·等人提出的这种新方法名为 Sketch Your Own GAN，它可以采用现有的模型，例如，经过训练可以生成猫的新图像的生成器，并根据你可以提供的最简单的知识类型来控制输出：手绘草图。任何人都可以做的事情，让 GANs 训练变得更加容易。没有更多的艰苦工作和模型调整几个小时来生成猫在你想要的位置，通过计算出模型的哪个部分负责图像中的哪个组件！
 
 [![](img/ed1077f630abc839a6810e0cfb488b40.png)](http://eepurl.com/huGLT5)
 
@@ -80,14 +80,15 @@
 
 如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户( [LinkedIn](https://www.linkedin.com/in/whats-ai/) 、 [Twitter](https://twitter.com/Whats_AI) )并订阅我的每周人工智能[简讯](http://eepurl.com/huGLT5) ！
 
-## 支持我:
+## 支持我：
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。**
 *   **在经济上支持我在 T21 的工作**
 *   **跟我来这里上 [**中**](https://whats-ai.medium.com/)**
 
-## **参考资料:**
+## **参考资料：**
 
 *   **盛-等著，《素描你自己的甘》，2021，**
-*   **项目链接:[https://peterwang512.github.io/GANSketching/](https://peterwang512.github.io/GANSketching/)**
-*   **代号:[https://github.com/PeterWang512/GANSketching](https://github.com/PeterWang512/GANSketching)**
+*   **项目链接：[https://peterwang512.github.io/GANSketching/](https://peterwang512.github.io/GANSketching/)**
+*   **代号：[https://github.com/PeterWang512/GANSketching](https://github.com/PeterWang512/GANSketching)**
+

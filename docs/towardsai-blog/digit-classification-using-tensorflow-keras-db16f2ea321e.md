@@ -1,10 +1,11 @@
+
 # 使用张量流的数字分类，Keras
 
 > 原文：<https://pub.towardsai.net/digit-classification-using-tensorflow-keras-db16f2ea321e?source=collection_archive---------1----------------------->
 
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
+## 深度学习
 
-## 全部代码可在我的 Github repo 的[获得。来源可以在](https://github.com/arditoibryan/Projects/tree/master/20200724_Image_Classification)[网站](https://www.sitepoint.com/keras-digit-recognition-tutorial/)上找到。
+## 全部代码可在我的 Github repo 的获得。来源可以在网站上找到。
 
 当开始在卷积神经网络上工作时，数字分类是一个经典的练习。深度学习在图像分类上的表现令人难以置信。我曾在网上搜索过类似的教程，但它们中的许多都没有使用标准化的数据集，其他的在代码中有错误或者已经过时，所以我从现有的一个教程中取了一些代码来编写这个详细的指南。
 
@@ -19,17 +20,24 @@ Mnist 数据集中的数字
 ```
 from keras.datasets import mnist
 %matplotlib inline
-import matplotlib.pyplot as pltOutput: Using TensorFlow backend
+import matplotlib.pyplot as plt
 ```
+
+输出：`Using TensorFlow backend`
 
 ## 导入数据
 
-我可以访问这个数据集的最简单的方法是通过访问 **mnist 库**。数据集已经被拆分，可以在四个分区中使用。
+我可以访问这个数据集的最简单的方法是通过访问 `mnist` 库。数据集已经被拆分，可以在四个分区中使用。
 
 ```
 (X_train, y_train), (X_test, y_test) = mnist.load_data()
 print(X_train.shape)
-print(X_test.shape)Output:
+print(X_test.shape)
+```
+
+输出：
+
+```
 (60000, 28, 28)
 (10000, 28, 28)
 ```
@@ -38,7 +46,7 @@ print(X_test.shape)Output:
 
 ## 显示数据集中的图像
 
-在开始创建模型之前，我想知道我正在使用哪种数据。本质上，我将所有特征(图像)存储在 **X** 数据集中(训练和测试)，而所有标签存储在 **y** 数据集中(训练和测试)。
+在开始创建模型之前，我想知道我正在使用哪种数据。本质上，我将所有特征(图像)存储在 `X` 数据集中(训练和测试)，而所有标签存储在 `y` 数据集中(训练和测试)。
 
 ```
 #show one image with label
@@ -49,7 +57,7 @@ plt.show()
 
 ![](img/a4a4302fb4b7632ffc683b504f45f111.png)
 
-X_train[0]
+`X_train[0]`
 
 ## 预处理
 
@@ -80,7 +88,9 @@ X_test /= 255
 ```
 import tensorflow
 from keras.models import Sequential
-from keras.layers import Dense, Dropout, Flatten, Conv2D, MaxPooling2Dmodel = Sequential()
+from keras.layers import Dense, Dropout, Flatten, Conv2D, MaxPooling2D
+
+model = Sequential()
 model.add(Conv2D(32, kernel_size=(3, 3),
      activation='relu',
      input_shape=(28, 28, 1))) #image size
@@ -90,14 +100,22 @@ model.add(Dropout(0.25))
 model.add(Flatten())
 model.add(Dense(128, activation='relu'))
 model.add(Dropout(0.5))
-model.add(Dense(10, activation='softmax')) #number of classesmodel.compile(loss='sparse_categorical_crossentropy',
+model.add(Dense(10, activation='softmax')) #number of classes
+
+model.compile(loss='sparse_categorical_crossentropy',
       optimizer='adam',
-      metrics=['accuracy'])batch_size = 128
-epochs = 10model.fit(X_train, y_train,
+      metrics=['accuracy'])
+
+batch_size = 128
+epochs = 10
+
+model.fit(X_train, y_train,
           batch_size=batch_size,
           epochs=epochs,
           verbose=2,
-          validation_data=(X_test, y_test))score = model.evaluate(X_test, y_test, verbose=0)
+          validation_data=(X_test, y_test))
+
+score = model.evaluate(X_test, y_test, verbose=0)
 print('Test loss:', score[0])
 print('Test accuracy:', score[1])
 ```

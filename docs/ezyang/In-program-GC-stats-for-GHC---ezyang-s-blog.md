@@ -1,18 +1,12 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:42
-
--->
 
 # In-program GC stats for GHC : ezyang’s blog
 
 > 来源：[`blog.ezyang.com/2011/07/in-program-gc-stats-for-ghc/`](http://blog.ezyang.com/2011/07/in-program-gc-stats-for-ghc/)
 
--   我将参加今年的[Hac Phi](http://www.haskell.org/haskellwiki/Hac_%CF%86)（将在一周半后举行），我计划在 GHC 的程序中工作，收集垃圾收集器的统计信息。这个任务并不是技术上的难题（我们只需要在运行时系统中暴露一些函数），但迄今尚未完成。我知道许多注重性能和长期运行服务器的人都希望看到这样的功能。
+我将参加今年的[Hac Phi](http://www.haskell.org/haskellwiki/Hac_%CF%86)（将在一周半后举行），我计划在 GHC 的程序中工作，收集垃圾收集器的统计信息。这个任务并不是技术上的难题（我们只需要在运行时系统中暴露一些函数），但迄今尚未完成。我知道许多注重性能和长期运行服务器的人都希望看到这样的功能。
 
--   我想问你的问题是：你希望这样的 API 看起来如何？它应该提供哪些功能，你希望如何与之交互？
+我想问你的问题是：你希望这样的 API 看起来如何？它应该提供哪些功能，你希望如何与之交互？
 
 Here’s one sample API to get the ball rolling:
 
@@ -128,5 +122,5 @@ data SparkStats = SparkStats
     }
 sparkStats :: IO SparkStats
 sparkStatsCapability :: Int -> IO SparkStats
-
 ```
+

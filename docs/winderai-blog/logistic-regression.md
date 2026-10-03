@@ -1,10 +1,9 @@
+
 # 逻辑回归
 
 > 原文：<https://winder.ai/logistic-regression/>
 
-# 逻辑回归
-
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
 我觉得逻辑回归这个名字很讨厌。除了分类，我们通常不使用逻辑回归；但是统计学很久以前就创造了这个名字。
 
@@ -35,7 +34,7 @@ colors = "bry"
 X = preprocessing.StandardScaler().fit_transform(X) 
 ```
 
-当然，SKLearn 有一个逻辑回归的实现，它使用常用的`fit` API。
+当然，`SKLearn`有一个逻辑回归的实现，它使用常用的`fit` API。
 
 ```py
 from sklearn.linear_model import LogisticRegression
@@ -45,7 +44,7 @@ log_reg = LogisticRegression().fit(X, y)
 因为我想显示概率等值线，所以绘图代码比通常要复杂一些。
 
 ```py
-# Create a grid of points then calculate the probability at each point. This creates a "mesh" of points.
+# Create a grid of points then calculate the probability at each point. This creates a "mesh" of points.
 x0, x1 = np.meshgrid(
         np.linspace(-3, 3, 500).reshape(-1, 1),
         np.linspace(-3, 3, 200).reshape(-1, 1),

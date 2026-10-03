@@ -1,3 +1,4 @@
+
 # 脸书开源混合机器人 2.0，一个可以讨论任何话题的聊天机器人，具有长期记忆，可以在互联网上搜索实时答案
 
 > 原文：<https://pub.towardsai.net/facebook-open-sourced-blenderbot-2-0-fae7848fade1?source=collection_archive---------2----------------------->
@@ -16,7 +17,7 @@
 
 ### 订阅人工智能世界中最相关的项目和研究论文。受到 85，000 多人的信任…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 去年，脸书人工智能研究所(FAIR)开源了有史以来最大的开放域聊天机器人 [BlenderBot 1.0](https://parl.ai/projects/blender/) 。BlenderBot 能够参与几乎任何主题的各种各样的对话，同时表现出类似人类的特征，如同理心和友好的参与程度。BlenderBot 的第一个版本是首批将移情、个性和知识结合在一个系统中的聊天机器人之一。
 

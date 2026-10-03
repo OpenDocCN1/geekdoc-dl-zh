@@ -1,3 +1,4 @@
+
 # 人工智能可以帮助人类
 
 > 原文：<https://pub.towardsai.net/artificial-intelligence-can-help-humanity-574f17684923?source=collection_archive---------0----------------------->
@@ -6,7 +7,7 @@
 
 ![](img/0334bb7a7ef609741e105e0676e36115.png)
 
-信用:[法兰克五世](https://unsplash.com/@franckinjapan)。
+信用：[法兰克五世](https://unsplash.com/@franckinjapan)。
 
 由人工智能驱动的技术正被应用于一些世界上最复杂的人类发展问题。人工智能有相当大的潜力来帮助人类。
 
@@ -16,15 +17,20 @@
 
 ![](img/8cac40cea01f9f552feb4cb58aa4d6dd.png)
 
-学分:[麦肯锡全球研究院](https://www.mckinsey.com/featured-insights/artificial-intelligence/applying-artificial-intelligence-for-social-good)
+学分：[麦肯锡全球研究院](https://www.mckinsey.com/featured-insights/artificial-intelligence/applying-artificial-intelligence-for-social-good)
 
 人工智能已经在改变我们应对人类发展挑战的方式。
 
 *   麻省理工学院的研究人员在一项实验中使用深度学习技术来预测一个人是否患有**精神疾病**。聊天机器人问一个人各种各样的问题，给出 85%的准确预测。
+
 *   [Corti](https://corti.ai/) 监听**紧急呼叫**并实时分析对话。利用机器学习，Corti 可以帮助调度员诊断疾病，并为有效的行动提供提示。
+
 *   最近几年，我们已经看到人工智能及其技术在**天气和气候预测**中的应用。“气候信息学”领域正在不断发展，因为它激发了数据科学家和气候科学家之间富有成果的合作。
+
 *   波士顿附近的麻省理工学院媒体实验室，研究人员在涉及胶质母细胞瘤患者的模拟临床试验中使用了[强化学习](http://news.mit.edu/2018/artificial-intelligence-model-learns-patient-data-cancer-treatment-less-toxic-0810)，以减少化疗剂量，胶质母细胞瘤是最具攻击性的**脑癌**的一种形式。正如我们所知，人工智能的崛起将重塑卫生部门，从后台办公室到医生办公室。
+
 *   **贩卖人口**在印度是一大挑战。在过去的 5 年里，有 25 万儿童被称为失踪。印度项目[追踪儿童](https://trackthemissingchild.gov.in/trackchild/index.php)使用最新的人脸识别技术来比较失踪儿童和孤儿院儿童的照片。
+
 *   野生动物保护包括清点动物，这是一项艰巨的任务。运动敏感相机可以自动拍摄野生动物，提供大量数据。在[快照中，塞伦盖蒂项目](https://www.pnas.org/content/115/25/E5716)科学家使用深度学习来分析这些图像。该系统可以节省 99.3%的人工劳动(17，000 小时)，同时具有与人类志愿者相同的 96.6%的准确性水平。
 
 这些例子显示了人工智能已经在不同领域得到应用。此外，这只是可能的一小部分。

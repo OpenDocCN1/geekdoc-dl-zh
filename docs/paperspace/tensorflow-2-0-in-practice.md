@@ -1,10 +1,12 @@
+
+
 # TensorFlow 2.0 in Action
 
 > 原文：<https://blog.paperspace.com/tensorflow-2-0-in-practice/>
 
-TensorFlow 是用于深度学习项目的最受欢迎的框架之一，即将推出一个主要的新版本- TensorFlow 2.0。幸运的是，我们不必等待官方发布。测试版可在官方网站[上进行测试，您也可以在 Paperspace Gradient 上使用预配置的模板。在本教程中，我们将介绍 TensorFlow 2.0 中的一些新的主要功能，以及如何在深度学习项目中利用它们。这些特性是急切执行、tf.function 装饰器和新的分布接口。本教程假设您熟悉 TensorFlow、Keras API 和创成式模型。](https://www.tensorflow.org/install)
+TensorFlow 是用于深度学习项目的最受欢迎的框架之一，即将推出一个主要的新版本 - TensorFlow 2.0。幸运的是，我们不必等待官方发布。测试版可在官方网站 <https://www.tensorflow.org/install> 上进行测试，您也可以在 Paperspace Gradient 上使用预配置的模板。在本教程中，我们将介绍 TensorFlow 2.0 中的一些新的主要功能，以及如何在深度学习项目中利用它们。这些特性是急切执行、`tf.function` 装饰器和新的分布接口。本教程假设您熟悉 TensorFlow、Keras API 和创成式模型。
 
-为了演示 TensorFlow 2.0 的功能，我们将实现一个 GAN 模型。我们将在这里实现的 GAN 论文是 [MSG-GAN](https://arxiv.org/pdf/1903.06048.pdf) :用于稳定图像合成的多尺度梯度 GAN。这里，发生器产生多个不同分辨率的图像，鉴别器决定给予它的多个分辨率。通过让生成器生成多分辨率图像，我们确保整个网络中的潜在特征与输出图像相关。
+为了演示 TensorFlow 2.0 的功能，我们将实现一个 GAN 模型。我们将在这里实现的 GAN 论文是 [MSG-GAN](https://arxiv.org/pdf/1903.06048.pdf)：用于稳定图像合成的多尺度梯度 GAN。这里，发生器产生多个不同分辨率的图像，鉴别器决定给予它的多个分辨率。通过让生成器生成多分辨率图像，我们确保整个网络中的潜在特征与输出图像相关。
 
 ## 数据集设置
 
@@ -33,7 +35,7 @@ def image_reshape(x):
     ] 
 ```
 
-TensorFlow 2.0 中实现的急切执行消除了初始化变量和创建会话的需要。有了热切的执行，我们现在可以以更 pythonic 化的方式使用 TensorFlow，并随时进行调试。这扩展到了 TensorFlow 中的数据集 api，使我们能够通过迭代与数据管道交互。
+TensorFlow 2.0 中实现的急切执行消除了初始化变量和创建会话的需要。有了热切的执行，我们现在可以以更 pythonic 化的方式使用 TensorFlow，并随时进行调试。这扩展到了 TensorFlow 中的数据集 API，使我们能够通过迭代与数据管道交互。
 
 ```py
 # use matplotlib to plot a given tensor sample
@@ -155,7 +157,7 @@ discriminator_optimizer = tf.keras.optimizers.Adam(1e-3)
 
 ## 用 tf.functions 训练
 
-创建了生成器和鉴别器模型后，进行训练的最后一步是构建我们的训练循环。我们不会在这里使用 Keras 模型拟合方法来展示定制训练循环如何与 tf.functions 和分布式训练一起工作。tf.function 装饰器是 TensorFlow 2.0 中最有趣的工具之一。Tf.functions 获取给定的本机 python 函数，并将其签名到 TensorFlow 执行图上。与使用传统的 python 函数相比，这提供了性能提升，传统的 python 函数必须使用上下文切换，而不能利用图优化。要获得这种性能提升，有许多注意事项。性能下降最大的是将 python 对象作为参数传递，而不是 TensorFlow 类。考虑到这一点，我们可以使用函数装饰器创建自定义的训练循环和损失函数。
+创建了生成器和鉴别器模型后，进行训练的最后一步是构建我们的训练循环。我们不会在这里使用 Keras 模型拟合方法来展示定制训练循环如何与 `tf.functions` 和分布式训练一起工作。`tf.function` 装饰器是 TensorFlow 2.0 中最有趣的工具之一。`Tf.functions` 获取给定的本机 python 函数，并将其签名到 TensorFlow 执行图上。与使用传统的 python 函数相比，这提供了性能提升，传统的 python 函数必须使用上下文切换，而不能利用图优化。要获得这种性能提升，有许多注意事项。性能下降最大的是将 python 对象作为参数传递，而不是 TensorFlow 类。考虑到这一点，我们可以使用函数装饰器创建自定义的训练循环和损失函数。
 
 ```py
 # this is the custom training loop
@@ -219,6 +221,9 @@ MSG-GAN Training for 300 Epochs
 
 ## 2.0 中的分布
 
+
+
+
 在我们的自定义训练循环建立之后，是时候将它分布在多个 GPU 上了。在我看来，新的专注于策略的分布式 API 是 2.0 中最令人兴奋的特性。这也是最具实验性的，并不是所有的发行版特性目前都被每个场景所支持。使用分布式 API 很简单，只需要对当前代码做一些修改。首先，我们必须选择我们想要用于分布式培训的策略。这里我们将使用镜像策略。这种策略将工作分配给单台机器上的可用 GPU。还有其他策略在工作中，但这是目前唯一支持自定义训练循环的策略。使用策略很简单；选择策略，然后将代码放入范围内。
 
 ```py
@@ -237,7 +242,7 @@ dataset =  mnist_dataset(BATCH_SIZE * NUM_GPUS)
 dataset = strategy.experimental_distribute_dataset(dataset) 
 ```
 
-最后一步是用分布式训练函数包装训练阶跃函数。这里我们必须使用另一个实验函数。这个需要我们给它一个非 tf.function 来分配。
+最后一步是用分布式训练函数包装训练阶跃函数。这里我们必须使用另一个实验函数。这个需要我们给它一个非 `tf.function` 来分配。
 
 ```py
 @tf.function
@@ -260,11 +265,12 @@ def train(dataset, epochs):
 现在，当我运行分配程序时，我得到了以下 1070 的数字。
 
 *   1 个 GPU:平均 200.26 毫秒/图像
+
 *   3 个 GPU:平均 39.27 毫秒/图像
 
 我们预计性能会提高 3 倍，而不是 5 倍，但是，嘿，这只是测试版。
 
-现在，我们已经使用了急切执行来检查数据管道，使用 tf.functions 进行训练，并使用带有自定义丢失函数的新分布式 api。
+现在，我们已经使用了急切执行来检查数据管道，使用 `tf.functions` 进行训练，并使用带有自定义丢失函数的新分布式 API。
 
 享受探索和使用 TensorFlow 2.0 的乐趣。提醒一下，您可以使用 TensorFlow 2.0 和所有必要的库、驱动程序(CUDA、cuDNN 等)启动一个支持 GPU 的实例。)只需点击几下鼠标。
 

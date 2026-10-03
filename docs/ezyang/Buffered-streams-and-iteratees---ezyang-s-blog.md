@@ -1,10 +1,4 @@
-<!--yml
 
-分类：未分类
-
-日期：2024-07-01 18:18:12
-
--->
 
 # 缓冲流和迭代器：ezyang 的博客
 
@@ -33,7 +27,6 @@ int feedBuf() {
   assert(end != -1);
   return end;
 }
-
 ```
 
 导出的接口是`readChar`，每次用户调用时提供一个转换为`int`的单个`char`，但在幕后仅在缓冲区耗尽时实际从输入中读取（`pos >= end`）。
@@ -47,7 +40,6 @@ int feedBuf() {
 ```
 data Strict.ByteString = PS !(ForeignPtr Word8) !Int !Int
 data Lazy.ByteString = Empty | Chunk !Strict.ByteString Lazy.ByteString
-
 ```
 
 在 C 中，这些将是：
@@ -67,7 +59,6 @@ struct lazy_bytestring {
     void (*thunk)(struct lazy_bytestring*);
   }
 }
-
 ```
 
 严格字节串只不过是一个精心设计的、内存管理的缓冲区：两个整数跟踪偏移量和长度。在持久性存在的情况下，选择偏移量是一个特别好的选择：从字符串中取子串不再需要复制：只需创建一个新的严格字节串，适当设置偏移量和长度，并使用相同的基指针。
@@ -80,7 +71,6 @@ struct lazy_bytestring {
 
 ```
 data IO.ByteString = Empty | Chunk !Strict.ByteString (IO IO.ByteString)
-
 ```
 
 但是这种数据类型有些问题：没有人阻止多次调用`IO IO.ByteString`。事实上，将 IO 操作放在`Chunk`值中没有任何意义：由于文件描述符的状态性质，每次都是相同的代码：`hReadByteString handle`。我们又回到基于句柄的 IO。
@@ -91,8 +81,9 @@ data IO.ByteString = Empty | Chunk !Strict.ByteString (IO IO.ByteString)
 
 总结一下：
 
-+   使用*严格的字节串*作为构建更有趣的结构的原语，这些结构具有缓冲区（尽管避免重新实现惰性字节串或迭代器）。当数据量较小、全部可以一次性初始化或随机访问、切片和其他非线性访问模式很重要时，请使用它们。
++ 使用*严格的字节串*作为构建更有趣的结构的原语，这些结构具有缓冲区（尽管避免重新实现惰性字节串或迭代器）。当数据量较小、全部可以一次性初始化或随机访问、切片和其他非线性访问模式很重要时，请使用它们。
 
-+   使用*lazy bytestrings*作为表示纯计算生成的无限数据流的机制。考虑在执行主要适合于惰性列表的操作（`concat`、`append`、`reverse`等）时使用它们。尽管模块上写着，避免在惰性 IO 时使用它们。
++ 使用*lazy bytestrings*作为表示纯计算生成的无限数据流的机制。考虑在执行主要适合于惰性列表的操作（`concat`、`append`、`reverse`等）时使用它们。尽管模块上写着，避免在惰性 IO 时使用它们。
 
-+   使用*iteratees*表示可以逐步处理的来自 IO 源的数据：这通常意味着大型数据集。迭代器特别适合多层逐步处理：它们可以自动且安全地“融合”处理。
++ 使用*iteratees*表示可以逐步处理的来自 IO 源的数据：这通常意味着大型数据集。迭代器特别适合多层逐步处理：它们可以自动且安全地“融合”处理。
+

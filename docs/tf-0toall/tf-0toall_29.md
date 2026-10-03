@@ -1,8 +1,7 @@
-# 实验 09.x 异或神经网络反向传播
 
 # 实验 09.x 异或神经网络反向传播
 
-```
+```python
 # lab 9.XOR-back_prop
 import tensorflow as tf
 import numpy as np

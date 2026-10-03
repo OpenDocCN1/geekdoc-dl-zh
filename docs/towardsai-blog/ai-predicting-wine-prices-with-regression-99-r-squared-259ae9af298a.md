@@ -1,3 +1,4 @@
+
 # 人工智能，回归预测葡萄酒价格，99% r 平方
 
 > 原文：<https://pub.towardsai.net/ai-predicting-wine-prices-with-regression-99-r-squared-259ae9af298a?source=collection_archive---------2----------------------->
@@ -37,9 +38,9 @@
 
 # 1.编辑 Excel 文件
 
-在开始编码之前，我不得不处理数据集中的一列，这实在让我抓狂。我决定使用 Excel 函数来快速解决问题。在存储库中，编辑后的数据集被命名为 **wines_。csv** 。这是我将在代码中导入的数据集。我分享这个过程是为了更详细地说明我为解决这个问题所采取的步骤。
+在开始编码之前，我不得不处理数据集中的一列，这实在让我抓狂。我决定使用 Excel 函数来快速解决问题。在存储库中，编辑后的数据集被命名为 `wines_.csv`。这是我将在代码中导入的数据集。我分享这个过程是为了更详细地说明我为解决这个问题所采取的步骤。
 
-**Excel 函数:** =IF(J6= " "，K6，J6)
+**Excel 函数:** `=IF(J6= " "，K6，J6)`
 
 ![](img/30e7c3890c69c2d754f250a2d614cd21.png)
 
@@ -51,7 +52,7 @@
 
 # 2.导入模块
 
-为了简化分类数据的编码，我将使用 Github 上的一个工具，[TF _ dataset _ extractor _ v 1.2 . py](https://github.com/arditoibryan/General/blob/master/tf_dataset_extractor_v1.2.py)。这将允许我对多个列执行 one_hot 编码，而无需手动分离和重新附加它们。
+为了简化分类数据的编码，我将使用 Github 上的一个工具，[TF_dataset_extractor_v1.2.py](https://github.com/arditoibryan/General/blob/master/tf_dataset_extractor_v1.2.py)。这将允许我对多个列执行 one_hot 编码，而无需手动分离和重新附加它们。
 
 ```
 import sys
@@ -74,11 +75,11 @@ X = pd.read_csv('/content/drive/My Drive/Colab Notebooks/Projects/20200612_Wine_
 
 ![](img/2e2e6a696aa73016709fb70da9dbb25e.png)
 
-葡萄酒 _。战斗支援车
+`wines_.csv`
 
 # 4.预处理
 
-我可以开始预处理数据了。我将首先删除包含旧价格的列，因为我已经选择了要在新列中分析的列(“未命名:11”)。我还将删除不同葡萄的百分比列；它有随机缺失值，可能会破坏结果。
+我可以开始预处理数据了。我将首先删除包含旧价格的列，因为我已经选择了要在新列中分析的列(`Unnamed: 11`)。我还将删除不同葡萄的百分比列；它有随机缺失值，可能会破坏结果。
 
 ```
 X = X.drop(['Unnamed: 0', '8', '9', '5'], axis=1)
@@ -91,20 +92,30 @@ def clean_string(string1):
   char1 = "["
   char2 = "]"
   mystr = string1
-  return mystr[mystr.find(char1)+1 : mystr.find(char2)]def clean_commas(string1):
+  return mystr[mystr.find(char1)+1 : mystr.find(char2)]
+
+def clean_commas(string1):
   string1 = string1[1:]
   string1 = string1[:-1]
-  return string1def clean(string1):
+  return string1
+
+def clean(string1):
   string1 = clean_string(string1)
   string1 = clean_commas(string1)
-  return string1def clean_price(string1):
+  return string1
+
+def clean_price(string1):
   string1 = clean_string(string1)
   string1 = clean_commas(string1)
   string1 = string1.split(' ')[1]
   string1 = string1.replace(',', '.', 1)
-  return string1def comma_dot(string1):
+  return string1
+
+def comma_dot(string1):
   string1 = string1.replace(',', '.', 1)
-  return string1def delete_n(string1):
+  return string1
+
+def delete_n(string1):
   string1 = string1.replace('\n', '')
   return string1
 ```
@@ -137,8 +148,12 @@ X.columns = ['Producer', 'Kind', 'Year', 'Location', 'Region', 'Alchohol', 'Volu
 
 ```
 #drop N/A column in Year
-X = X[~X['Year'].isin(['N/A'])]#drop "\\n', '\\n" column in Location
-X = X[~X['Location'].isin(["\\n', '\\n"])]X['Alchohol'] = X['Alchohol'].apply(lambda x : x[0:4])
+X = X[~X['Year'].isin(['N/A'])]
+
+#drop "\\n', '\\n" column in Location
+X = X[~X['Location'].isin(["\\n', '\\n"])]
+
+X['Alchohol'] = X['Alchohol'].apply(lambda x : x[0:4])
 X['Alchohol'] = X['Alchohol'].apply(lambda x : float(comma_dot(x)))
 ```
 
@@ -167,7 +182,9 @@ y = pd.DataFrame(y)
 ```
 #splitting
 import numpy as np
-from sklearn.model_selection import train_test_splitX_train, X_test, y_train, y_test = train_test_split(e.X, y, test_size=0.1, random_state=42)
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(e.X, y, test_size=0.1, random_state=42)
 ```
 
 # 7.支持向量回归机
@@ -204,7 +221,8 @@ print(r2_score(y_test, y_pred))
 
 ```
 #performance evalutation
-v.cross_validation(clf, e.X, y, 10)Accuracy: 1.00 (+/- 0.00),
+v.cross_validation(clf, e.X, y, 10)
+Accuracy: 1.00 (+/- 0.00),
 array([
 0.99990355, 
 0.99996721, 
@@ -223,12 +241,14 @@ array([
 
 # 8.比较结果
 
-因为我被这个模型不可思议的准确性震惊了，所以我必须亲眼看看。我把预测结果附上了模型从未见过的 y_test。他们几乎一模一样！！！
+因为我被这个模型不可思议的准确性震惊了，所以我必须亲眼看看。我把预测结果附上了模型从未见过的 `y_test`。他们几乎一模一样！！！
 
 ```
 #comparing results
 y_test = y_test.reset_index()
-y_test.pop('index')y_pred = pd.DataFrame(y_pred)
+y_test.pop('index')
+
+y_pred = pd.DataFrame(y_pred)
 total = pd.concat([y_test, y_pred], axis=1)
 total.columns = ['Price', 'Predicted']
 ```

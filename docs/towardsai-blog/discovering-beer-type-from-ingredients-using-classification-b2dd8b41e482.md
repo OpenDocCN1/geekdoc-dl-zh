@@ -1,10 +1,11 @@
+
 # 利用分类从配料中发现啤酒类型
 
 > 原文：<https://pub.towardsai.net/discovering-beer-type-from-ingredients-using-classification-b2dd8b41e482?source=collection_archive---------2----------------------->
 
 ## [机器学习](https://towardsai.net/p/category/machine-learning)
 
-## 使用支持向量机的啤酒分类器:全部代码可在我的 Github repo 获得[。](https://github.com/arditoibryan/Projects/tree/master/20200827_Beer_Recipe_Classifier)
+## 使用支持向量机的啤酒分类器：全部代码可在我的 Github repo 获得[。](https://github.com/arditoibryan/Projects/tree/master/20200827_Beer_Recipe_Classifier)
 
 在本文中，我将分析一个包含近 80，000 个样本的数据集中的啤酒配方数据。通过使用监督学习，我将尝试从配方过程中估计啤酒的类型。该数据集已通过链接从 Kaggle [下载。](https://www.kaggle.com/jtrofe/beer-recipes)
 
@@ -18,7 +19,7 @@
 
 *   导入数据集
 *   创建函数
-*   预处理(2 个阶段)
+*   预处理（2 个阶段）
 *   提取要素和标注
 *   剧烈的
 *   训练模型
@@ -31,7 +32,9 @@
 ```
 import pandas as pd
 from sklearn import preprocessing
-import numpy as np#   importing dataset
+import numpy as np
+
+#   importing dataset
 df = pd.read_csv('/content/drive/My Drive/Colab Notebooks/Projects/20200827_Beer_Classifier/recipeData.csv', engine='python')
 df
 ```
@@ -58,7 +61,9 @@ def one_hot(df, partitions):
 这个数据集的处理相当困难。我将预处理分为两个独立的阶段。
 
 ```
-#   preprocessing_1#getting rid of columns I do not need
+#   preprocessing_1
+
+#getting rid of columns I do not need
 df = df.drop(['BeerID', 'Name', 'StyleID'], axis=1)
 ```
 
@@ -75,18 +80,29 @@ df
 
 ```
 #   preprocessing_2
+
 #saving one_hot columns
 df_ = df[['SugarScale', 'BrewMethod', 'Style']]
-df_#transform
+df_
+
+#transform
 scaler = preprocessing.MinMaxScaler(feature_range=(0, 1))
 df = scaler.fit_transform(df.drop(['SugarScale', 'BrewMethod', 'Style'], axis=1))
-df = pd.DataFrame(df)#standardizziamo datasets
+df = pd.DataFrame(df)
+
+#standardizziamo datasets
 df.index = df_.index
-df#reattach datasets
+df
+
+#reattach datasets
 df = pd.concat([df, df_], axis=1)
-df#one_hot
+df
+
+#one_hot
 df = one_hot(df, ['SugarScale', 'BrewMethod'])
-df#dropna
+df
+
+#dropna
 df = df.dropna(axis=0)
 df
 ```
@@ -116,7 +132,9 @@ y
 现在，我将按照 80:20 的比例将我的模型分为训练集和测试集。
 
 ```
-from sklearn.model_selection import train_test_splitX_train , X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+from sklearn.model_selection import train_test_split
+
+X_train , X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 ```
 
 ## 训练模型
@@ -131,7 +149,7 @@ clf.fit(X_train, y_train)
 
 ## 预言；预测；预告
 
-y_pred 是我刚刚在测试集上创建的模型的估计。
+`y_pred` 是我刚刚在测试集上创建的模型的估计。
 
 ```
 y_pred = clf.predict(X_test)
@@ -139,12 +157,16 @@ y_pred = clf.predict(X_test)
 
 ## 评估性能
 
-为了评估性能，我将比较 y_pred 和 y_test。
+为了评估性能，我将比较 `y_pred` 和 `y_test`。
 
 ```
 from sklearn import metrics
-print("Accuracy:", metrics.accuracy_score(y_test, y_pred))#Using SyleID as label
-#Accuracy: 0.22434812055536743#Using Style as label
+print("Accuracy:", metrics.accuracy_score(y_test, y_pred))
+
+#Using SyleID as label
+#Accuracy: 0.22434812055536743
+
+#Using Style as label
 #Accuracy: 0.22631877481565513
 ```
 

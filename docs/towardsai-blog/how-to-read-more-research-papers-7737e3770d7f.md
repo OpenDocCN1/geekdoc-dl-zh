@@ -1,10 +1,11 @@
+
 # 每个机器学习从业者应该使用的最佳工具
 
 > 原文：<https://pub.towardsai.net/how-to-read-more-research-papers-7737e3770d7f?source=collection_archive---------0----------------------->
 
-## [研究](https://towardsai.net/p/category/research)
+## 研究
 
-## 你读研究论文吗？乍一看可能会让人不知所措，但是下面的方法可以让它变得更加友好和高效。
+你读研究论文吗？乍一看可能会让人不知所措，但是下面的方法可以让它变得更加友好和高效。
 
 > 原载于 [louisbouchard.ai](https://www.louisbouchard.ai/research-papers/) ，前两天在[我的博客](https://www.louisbouchard.ai/research-papers/)上看到的！
 
@@ -91,20 +92,33 @@ CVPR2021 **最佳学生论文荣誉奖**[实时高分辨率背景抠图](https:/
 # 支持我:
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在 [**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 上订阅我的频道。
+
 *   在经济上支持我在 [**地区**](https://www.patreon.com/whatsai) 的工作
+
 *   在 [**中**](https://whats-ai.medium.com/) 跟我来
 
 ## 参考
 
 *   [42 篇论文](https://42papers.com/) —查找趋势论文
+
 *   Arxiv 理智保护者—Arxiv 论文策展列表
+
 *   [带代码的论文](https://paperswithcode.com/) —为你的任务寻找带代码的论文！
+
 *   [日报](https://papers.labml.ai/papers/daily)——在 Twitter 上查找热门报纸
+
 *   [Crossminds.ai](https://crossminds.ai/video/swin-transformer-hierarchical-vision-transformer-using-shifted-windows-606d0de375292b321dd08f80/) —多篇 Arxiv 论文的视频讲解
+
 *   [catalyst ex](https://www.catalyzex.com/)—大多数 Arxiv 文件的代码实现
+
 *   [相关论文](https://www.connectedpapers.com/) —用你论文的引用关系创建一个可视化图表。
+
 *   [Zotero](https://www.zotero.org/) —参考管理软件
+
 *   Yannic kil cher——覆盖人工智能论文的优秀 youtube 频道
+
 *   [什么是人工智能](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)——涵盖人工智能论文的优秀 youtube 频道
+
 *   [Letitia](https://www.youtube.com/channel/UCobqgqE4i5Kf7wrxRxhToQA)——覆盖人工智能论文的优秀 youtube 频道
+
 *   [两分钟论文](https://www.youtube.com/user/keeroyz)——YouTube 上一个很棒的频道，可以快速浏览人工智能论文

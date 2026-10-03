@@ -1,3 +1,4 @@
+
 # 可视化日志，我调试 OpenCV 和 Python 应用程序的新宠工具
 
 > 原文：<https://pyimagesearch.com/2014/12/22/visual-logging-new-favorite-tool-debugging-opencv-python-apps/>
@@ -23,15 +24,15 @@
 ***再次感谢德米特里！***
 
 **OpenCV 和 Python 版本:**
+
 这个例子将运行在 **Python 2.7** 和 **OpenCV 2.4.X/OpenCV 3.0+** 上。
 
-# 可视化日志，我调试 OpenCV 和 Python 应用程序的新宠工具
+## 可视化日志，我调试 OpenCV 和 Python 应用程序的新宠工具
 
 在撰写本文时，[视觉记录](https://github.com/dchaplinsky/visual-logging)文档声称这个包是`pip`可安装的:
 
 ```py
 $ pip install visual-logging
-
 ```
 
 然而，当我执行上面的命令时，我得到了可怕的“没有为可视化日志找到任何发行版”。我假设这个包还没有向 PyPi 注册。
@@ -48,7 +49,6 @@ Resolving deltas: 100% (70/70), done.
 Checking connectivity... done.
 (cv)annalee:VisualLogging adrianrosebrock$ cd visual-logging/
 (cv)annalee:visual-logging adrianrosebrock$ python setup.py install
-
 ```
 
 现在我们已经安装了`visual-logging`，让我们创建一个简单的脚本来演示如何使用`visual-logging`来帮助我们可视化我们的管道:
@@ -79,7 +79,6 @@ for s in xrange(3, 11, 2):
 	edged = cv2.Canny(blurred, 75, 200)
 	logger.debug(VisualRecord(("Detected edges using sigma = %d" % (s)),
 		[blurred, edged], fmt = "png"))
-
 ```
 
 这里的代码相当简单。在第 2-5 行上，我们导入我们需要的包。
@@ -100,7 +99,6 @@ for s in xrange(3, 11, 2):
 
 ```py
 $ python visual_logging_example.py
-
 ```
 
 假设脚本执行无误，那么在当前工作目录中应该有一个名为`demo.html`的新文件。
@@ -117,7 +115,7 @@ $ python visual_logging_example.py
 
 相反，只需使用[视觉记录](https://github.com/dchaplinsky/visual-logging)——你的生活会简单得多。
 
-# 摘要
+## 摘要
 
 在这篇博文中，我们探索了[可视化日志](https://github.com/dchaplinsky/visual-logging)，这是我调试 Python + OpenCV 应用程序的新宠工具。
 

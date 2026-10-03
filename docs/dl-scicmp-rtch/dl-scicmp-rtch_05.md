@@ -1,4 +1,5 @@
-# 2  关于 torch，以及如何获取它
+
+# 2 关于 `torch`，以及如何获取它
 
 > 原文：[`skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/what_is_torch.html`](https://skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/what_is_torch.html)
 
@@ -12,7 +13,7 @@
 
 尽管如此，有三个包我在这里会提到，因为它们在书中被使用：`torchvision`、`torchaudio`和`luz`。前两个打包了特定领域的转换、深度学习模型、数据集以及用于图像（包括视频）和音频数据的实用工具。第三个是一个高级、直观、易于使用的`torch`接口，允许通过几行代码定义、训练和评估神经网络。与`torch`本身一样，所有这三个包都可以从 CRAN 安装。
 
-## 2.2 安装和运行 torch
+## 2.2 安装和运行 `torch`
 
 `torch`适用于 Windows、MacOS 和 Linux。如果你有一个兼容的 GPU，并且安装了必要的 NVidia 软件，你可以从显著的加速中受益，这种加速将取决于训练的模型类型。然而，本书中的所有示例都经过选择，可以在 CPU 上运行，而不会对你的耐心提出过高要求。
 

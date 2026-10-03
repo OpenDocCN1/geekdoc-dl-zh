@@ -1,3 +1,4 @@
+
 # 通过 Gradio 在 Jupyter 中构建快速交互式仪表板
 
 > 原文：<https://pub.towardsai.net/building-a-fast-interactive-dashboard-in-jupyter-through-gradio-95a1981772aa?source=collection_archive---------0----------------------->
@@ -63,7 +64,9 @@ Gradio 提供了一个基础类，名为`Interface()`，包含了构建接口所
 首先，我定义了一个名为`anonymise_text()`的函数，它接受一个文本作为输入，然后用 HTML 文本替换文本中包含的所有日期，这突出显示了匿名化的日期。
 
 ```
-import redef anonymise_date(txt):
+import re
+
+def anonymise_date(txt):
     date_RE="(\d{1,2}[\.-/]\d{1,2}[\.-/]\d{4})|(\d{4})"
     matches=re.findall(date_RE,txt)
     if matches:
@@ -83,7 +86,9 @@ import redef anonymise_date(txt):
 *   一些默认文本的列表，通过关键字`examples`识别，用户可以使用。
 
 ```
-import gradio as griface = gr.Interface(
+import gradio as gr
+
+iface = gr.Interface(
     anonymise_date,
     gr.inputs.Textbox(placeholder="Enter sentence here..."),
     gr.outputs.HTML(),
@@ -115,7 +120,8 @@ def process_text(tmp_file):
     if not tmp_file.name.endswith('.plain'):
         return 'Not Supported File. Please provide a txt file', ''
     with open(tmp_file.name, 'r') as f:
-        txt = f.read()return txt, anonymise_date(txt)
+        txt = f.read()
+    return txt, anonymise_date(txt)
 ```
 
 现在我可以构建接口了。关于前面的例子，我传递了一个`gr.inputs.File()`对象作为输入，并构建了一个输出文件列表。
@@ -125,7 +131,9 @@ iface = gr.Interface(
     process_text,
     gr.inputs.File(label='Upload TXT file'),
     [gr.outputs.HTML(label='Original Text'),gr.outputs.HTML(label='Anonymised Text')],
-)iface.launch()
+)
+
+iface.launch()
 ```
 
 ![](img/f7801e65696d3e57e70e156b3fdf3f5a.png)

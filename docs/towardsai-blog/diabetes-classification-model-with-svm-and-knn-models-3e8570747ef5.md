@@ -1,3 +1,4 @@
+
 # 糖尿病分类模型有 SVM 模型和 KNN 模型
 
 > 原文：<https://pub.towardsai.net/diabetes-classification-model-with-svm-and-knn-models-3e8570747ef5?source=collection_archive---------0----------------------->
@@ -15,7 +16,7 @@
 ## 涵盖的主题:
 
 *   关于数据的介绍
-*   使用 matplotlib 和 sweetviz 进行探索性数据分析(EDA)
+*   使用 `matplotlib` 和 `sweetviz` 进行探索性数据分析(EDA)
 *   用 SVM 和 KNN 分类器进行预测
 
 ## 关于数据的介绍
@@ -34,13 +35,13 @@ pub.towardsai.net](/data-preprocessing-concepts-with-python-b93c63f14bb6) [](/z-
 
 ### 机器学习统计学中的定义和概念
 
-pub.towardsai.net](/z-statistics-t-statistics-p-statistics-are-still-confusing-you-87557047e20a) 
+pub.towardsai.net](/z-statistics-t-statistics-p-statistics-are-still-confusing-you-87557047e20a)
 
 从[这里](https://www.kaggle.com/uciml/pima-indians-diabetes-database)下载数据。
 
-## 使用 matplotlib 和 sweetviz 进行探索性数据分析(EDA)
+## 使用 `matplotlib` 和 `sweetviz` 进行探索性数据分析(EDA)
 
-我们将使用 jupyter 笔记本来做分析
+我们将使用 `jupyter` 笔记本来做分析
 
 ```
 #importing necessary libraries 
@@ -51,7 +52,7 @@ import matplotlib.pyplot as plt
 warnings.filterwarnings('ignore')
 ```
 
-现在我们将使用 pandas 读取数据，并查看数据的前五行。
+现在我们将使用 `pandas` 读取数据，并查看数据的前五行。
 
 ```
 df = pd.read_csv('healthcare.csv') 
@@ -62,7 +63,7 @@ df.head()
 
 作者的照片
 
-现在我们将使用“dtypes”检查是否有任何对象特征。
+现在我们将使用 `dtypes` 检查是否有任何对象特征。
 
 ```
 df.dtypes#output:
@@ -78,7 +79,7 @@ Outcome                       int64
 dtype: object
 ```
 
-通过 isna()方法检查是否有空值。
+通过 `isna()` 方法检查是否有空值。
 
 ```
 df.isna().sum()#output:
@@ -96,7 +97,7 @@ dtype: int64
 
 因此，没有任何空值，现在检查数据中是否有零值。
 
-使用 seaborn 库的通用可视化
+使用 `seaborn` 库的通用可视化
 
 ```
 import seaborn as sns
@@ -107,7 +108,7 @@ sns.pairplot(df)
 
 散点图可视化。作者的照片
 
-使用 matplotlib 检查要素的直方图，如下所示:
+使用 `matplotlib` 检查要素的直方图，如下所示:
 
 ```
 plt.hist(df['Glucose'])
@@ -127,7 +128,7 @@ plt.hist(df['SkinThickness'])
 
 皮肤厚度直方图。作者的照片
 
-我们可以使用 sweetviz 库进行可视化，如下所示:
+我们可以使用 `sweetviz` 库进行可视化，如下所示:
 
 ```
 # importing sweetviz
@@ -146,7 +147,7 @@ health_report = sv.analyze([df, "df"], target_feat = 'Outcome')
 
 ![](img/cc70b9bcaf368579be0edd7c116d8629.png)
 
-使用 sweetviz 库实现可视化。作者的照片
+使用 `sweetviz` 库实现可视化。作者的照片
 
 这个库的美妙之处在于它一步就给出了所有列的图表和统计描述。
 
@@ -154,7 +155,7 @@ health_report = sv.analyze([df, "df"], target_feat = 'Outcome')
 
 ### 如何用一个真实的例子解决分类问题。
 
-pub.towardsai.net](/fully-explained-svm-classification-with-python-eda124997bcd) 
+pub.towardsai.net](/fully-explained-svm-classification-with-python-eda124997bcd)
 
 ## 用 SVM 和 KNN 分类器进行预测
 
@@ -287,11 +288,21 @@ plt.legend()
 # 推荐文章
 
 [1。NLP —零到英雄与 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
+
 2。 [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)3 .[Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
+
 4。[用 Python 进行主成分分析降维](/principal-component-analysis-in-dimensionality-reduction-with-python-1a613006d531?source=friends_link&sk=3ed0671fdc04ba395dd36478bcea8a55)
+
 5。[用 Python 全面讲解 K-means 聚类](https://medium.com/towards-artificial-intelligence/fully-explained-k-means-clustering-with-python-e7caa573176a?source=friends_link&sk=9c5c613ceb10f2d203712634f3b6fb28)
+
 6。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+
 7 全面讲解了线性回归。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+
 充分解释了 Logistic 回归 8。[用 Python 实现时间序列的基础知识](https://medium.com/towards-artificial-intelligence/basic-of-time-series-with-python-a2f7cb451a76?source=friends_link&sk=09d77be2d6b8779973e41ab54ebcf6c5)
-9。[与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)
-10。[机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)
+
+
+
+9. [与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)
+
+10. [机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)

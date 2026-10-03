@@ -1,8 +1,13 @@
-# 实验 10.7 mnist nn 高级 API
 
-# 实验 10.7 mnist nn 高级 API
+# 实验 10.7 MNIST NN 高级 API
 
-```
+## 实验概述
+
+本实验使用 TensorFlow 高级 API（如 `arg_scope`、`fully_connected`、`batch_norm` 和 `dropout`）构建一个多层神经网络，用于 MNIST 手写数字识别任务。通过利用批归一化（Batch Normalization）和 Dropout 技术，可以在较大的学习率下稳定训练模型，并达到较高的分类准确率。
+
+## 代码实现
+
+```python
 # Lab 10 MNIST and High-level TF API
 from tensorflow.contrib.layers import fully_connected, batch_norm, dropout
 from tensorflow.contrib.framework import arg_scope
@@ -101,8 +106,11 @@ print("Prediction: ", sess.run(
 # plt.imshow(mnist.test.images[r:r + 1].
 #           reshape(28, 28), cmap='Greys', interpolation='nearest')
 # plt.show()
+```
 
-'''
+## 训练结果
+
+```
 [Epoch:    1] cost = 0.519417209
 [Epoch:    2] cost = 0.432551052
 [Epoch:    3] cost = 0.404978843
@@ -120,5 +128,4 @@ print("Prediction: ", sess.run(
 [Epoch:   15] cost = 0.35230893
 Learning Finished!
 Accuracy: 0.9826
-''' 
 ```

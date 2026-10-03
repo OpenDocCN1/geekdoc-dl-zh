@@ -1,3 +1,4 @@
+
 # 从零开始使用 K-Means 聚类的 Airbnb 数据探索
 
 > 原文：<https://pub.towardsai.net/airbnb-data-exploration-with-k-means-clustering-from-scratch-cc2688476272?source=collection_archive---------2----------------------->
@@ -12,7 +13,7 @@
 
 在我们深入研究 Airbnb 数据集和我们的发现之前，让我们对 K-Means 聚类算法做一个深入的回顾。
 
-一个*无监督学习器*接收未标记的训练数据，并对看不见的点进行预测。*聚类分析*属于无监督学习。*群集*是同一组中彼此相似(或相关)的数据对象的集合，*或*与其他组中的对象不相似(或不相关)。“好的”聚类将具有以下特征:高的类内相似性(在聚类内的内聚性*)和低的类间相似性(在*聚类之间的独特的*)。*
+一个*无监督学习器*接收未标记的训练数据，并对看不见的点进行预测。*聚类分析*属于无监督学习。*群集*是同一组中彼此相似(或相关)的数据对象的集合，*或*与其他组中的对象不相似(或不相关)。“好的”聚类将具有以下特征:高的类内相似性(在聚类内的内聚性*)和低的类间相似性(在*聚类之间的独特的*)。
 
 **K-Means 算法**是常见的一种聚类分析。它使用一种*分区方法*，其中各种分区被构建，然后通过某种标准进行评估，例如最小化误差平方和。
 
@@ -22,27 +23,26 @@
 
 **算法:**
 
-1.  初始化群集质心
-2.  随机选择 K 个点，并将其指定为质心
-3.  在集群分配保持不变的情况下重复
+1. 初始化群集质心
+2. 随机选择 K 个点，并将其指定为质心
+3. 在集群分配保持不变的情况下重复
+   - 使用距离度量将每个点分配到最近的质心
+   - 计算新分配中所有点的平均值作为新的聚类质心 *k*
 
-*   使用距离度量将每个点分配到最近的质心
-*   计算新分配中所有点的平均值作为新的聚类质心 *k*
+**强项:**
 
-**强项**:
+- 容易理解
+- 简单实现
+- 效率
+- 经常终止于局部最优
+- 已经被证明在实践中工作良好
 
-*   容易理解
-*   简单实现
-*   效率
-*   经常终止于局部最优
-*   已经被证明在实践中工作良好
+**弱点:**
 
-**弱点**:
-
-*   需要预先指定 K(先验数据直觉可以帮助选择这个值)
-*   对异常值和噪声数据敏感
-*   仅适用于连续 n 维空间中的对象
-*   仅对数字数据进行操作(通过使用欧几里德距离)
+- 需要预先指定 K(先验数据直觉可以帮助选择这个值)
+- 对异常值和噪声数据敏感
+- 仅适用于连续 n 维空间中的对象
+- 仅对数字数据进行操作(通过使用欧几里德距离)
 
 # 纽约 Airbnb 数据
 
@@ -54,36 +54,38 @@
 
 纽约 Airbnb 房源
 
-# **K-意味着从零开始**
+# K-意味着从零开始
 
 我们将从头开始构建算法。让我们从读入数据并过滤到所需的子集开始。在本例中，我们有兴趣探索更多关于斯塔滕岛附近的“全屋/公寓”房型的信息。我们希望探究评论的数量如何与列表的价格相关联。
 
 ```
-import pandas as pddf = pd.read_csv('data/new-york-city-airbnb-open-data/AB_NYC_2019.csv')# Entire Home / Apartment - Listings for Staten Island
+import pandas as pd
+df = pd.read_csv('data/new-york-city-airbnb-open-data/AB_NYC_2019.csv')
+# Entire Home / Apartment - Listings for Staten Island
 df = df[df['room_type'] == 'Entire home/apt']
 df = df[df['neighbourhood_group'] == 'Staten Island']
 df = df[['price_normalized', 'number_of_reviews']]
 ```
 
-## **记得预处理！**
+## 记得预处理！
 
 注意:在运行算法之前，记住对数据进行相应的预处理是很重要的，因为 K-Means 对异常值很敏感。筛选出异常值的一个简单方法是使用统计学中的分位数方法。
 
 ```
-import pandas.api.types as ptypeslow = .10 #.05
-    high = .90 #.95
-    quant_df = df.quantile([low, high])
-    for col_name in list(df.columns):
-        if ptypes.is_numeric_dtype(df[col_name]):
-             df = df[(df[col_name] > quant_df.loc[low, col_name]) &
-\
-             (df[col_name] < quant_df.loc[high, col_name])]
+import pandas.api.types as ptypes
+low = .10 #.05
+high = .90 #.95
+quant_df = df.quantile([low, high])
+for col_name in list(df.columns):
+    if ptypes.is_numeric_dtype(df[col_name]):
+        df = df[(df[col_name] > quant_df.loc[low, col_name]) &
+                (df[col_name] < quant_df.loc[high, col_name])]
 ```
 
 让我们把熊猫数据帧转换成一个矩阵。
 
 ```
-data = df.values 
+data = df.values
 m = data.shape[0] # num training examples
 n = data.shape[1] # num of features
 ```
@@ -92,27 +94,27 @@ n = data.shape[1] # num of features
 
 ```
 temp_centroids = np.array([]).reshape(self.n, 0)
-    for i in range(self.K):
-        rand = rd.randint(0, self.m-1)
-        temp_centroids = np.c_[temp_centroids, self.data[rand]]
+for i in range(self.K):
+    rand = rd.randint(0, self.m-1)
+    temp_centroids = np.c_[temp_centroids, self.data[rand]]
 ```
 
 接下来，我们将使用欧几里德距离度量开始迭代。我们将这些距离存储在一个数组中，并在每次迭代中更新它们。
 
 ```
 EucDist = np.array([]).reshape(self.m, 0)
-    for k in range(self.K):
-        dist = np.sum((self.data - self.centroids[:,k])**2, axis=1)
-        EucDist = np.c_[EucDist, dist]
+for k in range(self.K):
+    dist = np.sum((self.data - self.centroids[:,k])**2, axis=1)
+    EucDist = np.c_[EucDist, dist]
 ```
 
-## **结果**
+## 结果
 
 ![](img/14f3864af187f86ffaeb582fc4c81edd.png)
 
 正如我们所看到的，有各种各样的价格和评论。一般来说，斯塔滕岛价格在每晚 20-80 美元之间的“全屋/公寓”的房源评论数量最多。随着越贵的商品越不受欢迎，评论的数量也在减少。
 
-## **使用肘法**
+## 使用肘法
 
 肘方法是一种我们可以用来确定 k 值的技术。当没有关于如何选择 k 的先验数据直觉时，这就很方便了。需要注意的是，如果数据不是非常聚类，肘方法不会产生好的结果。
 
@@ -127,9 +129,9 @@ wcss_vals = np.array([])
 for k_val in range(1, self.K):
     results, centroids = self.predict()
     wcss=0
-        for k in range(k_val):
-            wcss += np.sum((results[k+1] - centroids[k,:])**2)
-        wcss_vals = np.append(wcss_vals, wcss)
+    for k in range(k_val):
+        wcss += np.sum((results[k+1] - centroids[k,:])**2)
+    wcss_vals = np.append(wcss_vals, wcss)
 ```
 
 ![](img/ef246d505c83b2b5b1d24cceac30a171.png)

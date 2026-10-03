@@ -1,18 +1,20 @@
+
+
 # 用抽象的方法概括新闻
 
 > 原文：<https://pub.towardsai.net/summarizing-news-by-abstractive-approach-358b715a4038?source=collection_archive---------3----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 抽象概括
 
-在自然语言处理中，有两种方法可以进行文本摘要。第一种是[提取方法](https://towardsdatascience.com/text-summarization-extractive-approach-567fe4b85c23)，这是一种从文章中提取关键词或句子的简单方法。有一些局限性，证明了性能不是很好。这种方法存在不相关和冗余的问题。第二种是抽象方法，即根据给定的文章生成新的句子。它需要更先进的技术，但要达到更好的效果。
+在自然语言处理中，有两种方法可以进行文本摘要。第一种是提取方法，这是一种从文章中提取关键词或句子的简单方法。有一些局限性，证明了性能不是很好。这种方法存在不相关和冗余的问题。第二种是抽象方法，即根据给定的文章生成新的句子。它需要更先进的技术，但要达到更好的效果。
 
 ![](img/87c2744d91fdb4b48b9ce9ab1dc51d0e.png)
 
 由[凯利·西克玛](https://unsplash.com/@kellysikkema?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-> 这主要应用于文本。抽象方法构建原始内容的内部语义表示，然后使用该表示创建更接近人类可能表达的摘要。抽象可以通过[解释源文档的](https://en.wikipedia.org/wiki/Automated_paraphrasing)部分来转换提取的内容，从而比提取更有力地压缩文本。然而，这种转换在计算上比提取更具挑战性，既涉及[自然语言处理](https://en.wikipedia.org/wiki/Natural_language_processing)，在原始文档涉及特定知识领域的情况下，通常还涉及对原始文本领域的深入理解。
+> 这主要应用于文本。抽象方法构建原始内容的内部语义表示，然后使用该表示创建更接近人类可能表达的摘要。抽象可以通过解释源文档的部分来转换提取的内容，从而比提取更有力地压缩文本。然而，这种转换在计算上比提取更具挑战性，既涉及自然语言处理，在原始文档涉及特定知识领域的情况下，通常还涉及对原始文本领域的深入理解。
 
 # 日常使用
 
@@ -63,4 +65,6 @@ API 展示
 # 延伸阅读
 
 *   [通过结合提取和抽象步骤对文档进行总结](https://medium.com/dataseries/summarize-document-by-combing-extractive-and-abstractive-steps-40295310526)
+
 *   [摘要提取方式说明](https://towardsdatascience.com/text-summarization-extractive-approach-567fe4b85c23)
+

@@ -1,17 +1,19 @@
-# 迁移学习指南:带有 Keras 中图像和文本示例的实用教程
+
+
+# 迁移学习指南：带有 Keras 中图像和文本示例的实用教程
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/transfer-learning-guide-examples-for-images-and-text-in-keras>
 
 在大型数据集上训练一个神经网络可能需要数周时间。幸运的是，由于预训练模型的模型权重，这个时间可以缩短——换句话说，应用**迁移学习**。
 
-[迁移学习](https://web.archive.org/web/20230131180149/https://machinelearningmastery.com/transfer-learning-for-deep-learning/)是一种在图像分类任务和自然语言处理任务中起作用的技术。在本文中，您将深入了解:
+[迁移学习](https://web.archive.org/web/20230131180149/https://machinelearningmastery.com/transfer-learning-for-deep-learning/)是一种在图像分类任务和自然语言处理任务中起作用的技术。在本文中，您将深入了解：
 
-*   什么是迁移学习，
-*   如何实现迁移学习(在 Keras 中)，
-*   图像分类的迁移学习，
-*   自然语言处理中的迁移学习
+- 什么是迁移学习，
+- 如何实现迁移学习（在 Keras 中），
+- 图像分类的迁移学习，
+- 自然语言处理中的迁移学习
 
-那么，让我们开始学习吧！(无意双关…好吧，可能有一点)
+那么，让我们开始学习吧！（无意双关……好吧，可能有一点）
 
 ## 什么是迁移学习？
 
@@ -27,10 +29,10 @@
 
 *The idea of transfer learning*
 
-预训练模型的优势在于它们足够通用，可用于其他真实世界的应用程序。例如:
+预训练模型的优势在于它们足够通用，可用于其他真实世界的应用程序。例如：
 
-*   **在 ImageNet 上训练的模型**可以用于现实世界的图像分类问题。这是因为数据集包含 1000 多个类。假设你是一名昆虫研究者。你可以使用这些模型，并对它们进行微调来对昆虫进行分类。
-*   对文本进行分类需要了解一些向量空间中的单词表示。你可以自己训练矢量表示。这里的挑战是，您可能没有足够的数据来训练嵌入。此外，培训需要很长时间。在这种情况下，您可以使用像 GloVe 这样的预训练单词嵌入来加快您的开发过程。
+- **在 ImageNet 上训练的模型**可以用于现实世界的图像分类问题。这是因为数据集包含 1000 多个类。假设你是一名昆虫研究者。你可以使用这些模型，并对它们进行微调来对昆虫进行分类。
+- 对文本进行分类需要了解一些向量空间中的单词表示。你可以自己训练矢量表示。这里的挑战是，您可能没有足够的数据来训练嵌入。此外，培训需要很长时间。在这种情况下，您可以使用像 GloVe 这样的预训练单词嵌入来加快您的开发过程。
 
 稍后您将探索这些用例。
 
@@ -42,15 +44,15 @@
 
 ### 为什么要用迁移学习？
 
-假设您有 100 张猫和 100 只狗的图像，并且想要建立一个模型来对这些图像进行分类。如何使用这个小数据集训练一个模型？您可以从头开始训练您的模型，但它很可能会过度拟合。进入迁移学习。一般来说，你想使用迁移学习有两大原因:
+假设您有 100 张猫和 100 只狗的图像，并且想要建立一个模型来对这些图像进行分类。如何使用这个小数据集训练一个模型？您可以从头开始训练您的模型，但它很可能会过度拟合。进入迁移学习。一般来说，你想使用迁移学习有两大原因：
 
-*   **高精度的训练模型需要大量的数据**。例如，ImageNet 数据集包含超过 100 万张图像。在现实世界中，你不太可能有这么大的数据集。
-*   假设你有那种数据集，你可能仍然**没有在如此大的数据集上训练模型**所需的资源。因此，如果你没有在大型数据集上训练模型所需的计算资源，迁移学习就很有意义。
-*   即使你有可以支配的计算资源，你仍然需要等待几天或几周来训练这样一个模型。因此，使用预先训练好的模型会节省你的宝贵时间。
+- **高精度的训练模型需要大量的数据**。例如，ImageNet 数据集包含超过 100 万张图像。在现实世界中，你不太可能有这么大的数据集。
+- 假设你有那种数据集，你可能仍然**没有在如此大的数据集上训练模型**所需的资源。因此，如果你没有在大型数据集上训练模型所需的计算资源，迁移学习就很有意义。
+- 即使你有可以支配的计算资源，你仍然需要等待几天或几周来训练这样一个模型。因此，使用预先训练好的模型会节省你的宝贵时间。
 
 ### 迁移学习什么时候不起作用？
 
-当底层学习的高级特征不足以区分问题中的类别时，迁移学习将不起作用。例如，预先训练的模型可能非常擅长识别门，但不擅长识别门是关闭的还是打开的。在这种情况下，可以使用(预训练网络的)低级特征，而不是高级特征。在这种情况下，您必须重新训练模型的更多层或使用早期层中的特征。
+当底层学习的高级特征不足以区分问题中的类别时，迁移学习将不起作用。例如，预先训练的模型可能非常擅长识别门，但不擅长识别门是关闭的还是打开的。在这种情况下，可以使用（预训练网络的）低级特征，而不是高级特征。在这种情况下，您必须重新训练模型的更多层或使用早期层中的特征。
 
 当数据集不相似时，要素传递效果不佳。这篇[论文](https://web.archive.org/web/20230131180149/https://arxiv.org/pdf/1411.1792.pdf)更详细地调查了数据集的相似性。也就是说，如论文中所示，用预先训练的权重初始化网络比使用随机权重会产生更好的性能。
 
@@ -104,7 +106,7 @@ base_model.trainable = False
 
 #### Keras 预训练模型
 
-Keras 提供了 20 多种预先训练好的模型。它们是通过 [**Keras 应用**](https://web.archive.org/web/20230131180149/https://keras.io/api/applications/) **送达的。**每个模特旁边都有预先训练好的重量。下载模型时，重量会自动下载。它们将存储在` ~/中。keras/models/`所有的 keras 应用程序都用于图像任务。例如，下面是如何初始化在 ImageNet 上训练的 MobileNet 架构。
+Keras 提供了 20 多种预先训练好的模型。它们是通过 [**Keras 应用**](https://web.archive.org/web/20230131180149/https://keras.io/api/applications/) **送达的。**每个模特旁边都有预先训练好的重量。下载模型时，重量会自动下载。它们将存储在`~/。keras/models/`所有的 keras 应用程序都用于图像任务。例如，下面是如何初始化在 ImageNet 上训练的 MobileNet 架构。
 
 ```py
 model = tf.keras.applications.MobileNet(
@@ -137,16 +139,16 @@ model = tf.keras.Sequential([
 
 #### 预训练单词嵌入
 
-**单词嵌入**通常用于文本分类问题。因为你可以训练你的单词嵌入，使用一个预先训练好的会快得多。这里有几个单词嵌入，您可以考虑用于自然语言处理问题:
+**单词嵌入**通常用于文本分类问题。因为你可以训练你的单词嵌入，使用一个预先训练好的会快得多。这里有几个单词嵌入，您可以考虑用于自然语言处理问题：
 
 #### 拥抱脸
 
-[**抱脸**](https://web.archive.org/web/20230131180149/https://github.com/huggingface) 提供了数千个预先训练好的模型，用于在文本上执行任务。一些受支持的功能包括:
+[**抱脸**](https://web.archive.org/web/20230131180149/https://github.com/huggingface) 提供了数千个预先训练好的模型，用于在文本上执行任务。一些受支持的功能包括：
 
-*   问题回答
-*   摘要
-*   翻译和
-*   文本生成，仅举几例
+- 问题回答
+- 摘要
+- 翻译和
+- 文本生成，仅举几例
 
 拥抱脸支持 100 多种语言。
 
@@ -164,11 +166,11 @@ classifier('We are very happy to include pipeline into the transformers reposito
 
 ### 如何使用预先训练好的模型
 
-有三种方法可以使用预训练模型:
+有三种方法可以使用预训练模型：
 
-*   **预测**，
-*   **特征提取**，
-*   **微调**。
+- **预测**，
+- **特征提取**，
+- **微调**。
 
 #### 预言；预测；预告
 
@@ -205,7 +207,7 @@ print('Predicted:', decode_predictions(preds, top=3)[0])
 
 #### 微调
 
-当你的新分类器准备好时，你可以使用**微调来提高它的精确度**。为了做到这一点，你**解冻分类器**，或者它的一部分，并且用低学习率的新数据重新训练它。如果要使基础模型(从预训练模型中获得)的要素制图表达与您的特定任务更加相关，微调至关重要。
+当你的新分类器准备好时，你可以使用**微调来提高它的精确度**。为了做到这一点，你**解冻分类器**，或者它的一部分，并且用低学习率的新数据重新训练它。如果要使基础模型（从预训练模型中获得）的要素制图表达与您的特定任务更加相关，微调至关重要。
 
 您还可以使用预训练模型中的权重来初始化新模型中的权重。这里的最佳选择取决于你的问题，在你得到正确的答案之前，你可能需要做一些实验。
 
@@ -249,9 +251,12 @@ validation_dir = os.path.join(base_dir, 'test_set')
 
 #### 从目录中加载数据集
 
-现在让我们从它们的位置加载图像。可以使用“image_dataset_from_directory”函数，因为它可以推断类标签。
+现在让我们从它们的位置加载图像。可以使用`image_dataset_from_directory`函数，因为它可以推断类标签。
 
-该函数将从目录中创建一个` [tf.data.Dataset](https://web.archive.org/web/20230131180149/https://www.tensorflow.org/api_docs/python/tf/data/Dataset) `。请注意，要实现这一点，目录结构应该如下所示:
+
+
+
+该函数将从目录中创建一个`[tf.data.Dataset](https://web.archive.org/web/20230131180149/https://www.tensorflow.org/api_docs/python/tf/data/Dataset)`。请注意，要实现这一点，目录结构应该如下所示：
 
 ![](img/2b3061433df7ac8c72791318cd8ba34c.png)
 
@@ -269,19 +274,18 @@ val_dataset = image_dataset_from_directory(validation_dir,
                                                   shuffle=True,
                                                   batch_size=32,
                                                   image_size=(150, 150))
-
 ```
 
 #### 数据预处理
 
 虽然数据预处理不是迁移学习中的一个特定步骤，但它是训练机器学习模型的一个重要步骤。因此，让我们对图像进行一些放大。将增强应用于训练集时，可以防止过度拟合，因为增强会将图像的不同方面暴露给模型。
 
-当没有大量数据用于训练时，您尤其希望扩充数据。您可以使用各种转换来扩充它，例如:
+当没有大量数据用于训练时，您尤其希望扩充数据。您可以使用各种转换来扩充它，例如：
 
-*   随机旋转，
-*   水平翻转，
-*   缩放，
-*   剪毛。
+* 随机旋转，
+* 水平翻转，
+* 缩放，
+* 剪毛。
 
 您可以在加载数据时应用这些转换。或者，正如你在下面看到的，你可以通过引入独特的层来增加。
 
@@ -295,7 +299,7 @@ data_augmentation = keras.Sequential(
 
 这些层将仅在培训过程中应用。
 
-通过将图层应用到同一张图像，您可以看到上述变换的结果。代码如下:
+通过将图层应用到同一张图像，您可以看到上述变换的结果。代码如下：
 
 ```py
 import numpy as np
@@ -312,13 +316,13 @@ for images, labels in training_set.take(1):
         plt.axis("off")
 ```
 
-下面是结果的样子(因为图像被打乱了，你可能会得到不同的结果):
+下面是结果的样子（因为图像被打乱了，你可能会得到不同的结果）：
 
 #### 从预训练的异常模型创建基础模型
 
-让我们用 ImageNet 上训练的重量来加载**模型。完成后，就定义了所需的输入形状。**
+让我们用 ImageNet 上训练的重量来加载模型。完成后，就定义了所需的输入形状。
 
-**`include_top=False`** 表示您对模型的最后一层不感兴趣。因为模型是自下而上可视化的，所以这一层被称为顶层。**排除顶层对于特征提取很重要**。
+`include_top=False`表示您对模型的最后一层不感兴趣。因为模型是自下而上可视化的，所以这一层被称为顶层。排除顶层对于特征提取很重要。
 
 ```py
 base_model = keras.applications.Xception(
@@ -327,9 +331,9 @@ base_model = keras.applications.Xception(
     include_top=False)  
 ```
 
-接下来，**冻结基础模型层**，这样它们在训练过程中就不会更新。
+接下来，冻结基础模型层，这样它们在训练过程中就不会更新。
 
-由于许多预训练模型都有一个“TF . keras . layers . batch normalization”层，因此冻结这些层非常重要。否则，将更新层均值和方差，这将破坏模型已经学习的内容。让我们冻结这种情况下的所有层。
+由于许多预训练模型都有一个`tf.keras.layers.BatchNormalization`层，因此冻结这些层非常重要。否则，将更新层均值和方差，这将破坏模型已经学习的内容。让我们冻结这种情况下的所有层。
 
 ```py
 base_model.trainable = False
@@ -337,7 +341,7 @@ base_model.trainable = False
 
 #### 创建最终的密集层
 
-加载模型时，您使用了“include_top=False ”,这意味着不包括预训练模型的最终密集层。现在是时候**为这个模型**定义一个最终输出层了。
+加载模型时，您使用了`include_top=False`，这意味着不包括预训练模型的最终密集层。现在是时候为这个模型定义最终输出层了。
 
 让我们从标准化输入图像的大小开始。
 
@@ -359,12 +363,12 @@ x = data_augmentation(inputs)
 x = tf.keras.applications.xception.preprocess_input(x)
 ```
 
-现在，让我们将模型定义如下:
+现在，让我们将模型定义如下：
 
-*   确保**基础模型在推理模式**下运行，以便在微调阶段(设置“training=False ”)不会更新批量标准化层；
-*   **使用“GlobalAveragePooling2D ”,将基础模型的特征转换为矢量**;
-*   应用辍学正规化；
-*   **添加一个最终的密集层** r(当你使用` include_top=False 时，最终的输出层不包括在内，所以你必须自己定义)。
+* 确保基础模型在推理模式下运行，以便在微调阶段（设置`training=False`）不会更新批量标准化层；
+* 使用`GlobalAveragePooling2D`，将基础模型的特征转换为矢量；
+* 应用辍学正规化；
+* 添加一个最终的密集层（当你使用`include_top=False`时，最终的输出层不包括在内，所以你必须自己定义）。
 
 ```py
 x = base_model(x, training=False)
@@ -376,7 +380,7 @@ model = keras.Model(inputs, outputs)
 
 #### 训练模型
 
-现在可以**训练顶层**了。请注意，由于您使用的是预训练模型，验证准确性从一个已经很高的值开始。
+现在可以训练顶层了。请注意，由于您使用的是预训练模型，验证准确性从一个已经很高的值开始。
 
 ![Transfer learning epoch](img/a3d41a35065d8f0aef68caf1e257a30a.png)
 
@@ -387,7 +391,7 @@ model.fit(training_set, epochs=20, validation_data=val_dataset)
 
 ### 微调模型
 
-可以通过**解冻基础模型**并以非常低的学习速率重新训练它来改进模型。
+可以通过解冻基础模型并以非常低的学习速率重新训练它来改进模型。
 
 您需要监控这一步，因为错误的实现会导致过度拟合。首先，解冻基本模型。
 
@@ -395,7 +399,7 @@ model.fit(training_set, epochs=20, validation_data=val_dataset)
 base_model.trainable = True
 ```
 
-更新可训练属性后，必须再次编译模型**以实现更改。**
+更新可训练属性后，必须再次编译模型以实现更改。
 
 ```py
 model.compile(optimizer=keras.optimizers.Adam(1e-5),
@@ -416,7 +420,7 @@ callbacks = [
             ]
 ```
 
-好了，到了**重新训练模型**的时候了。当它完成时，你会注意到与以前的模型相比有了一点改进。
+好了，到了重新训练模型的时候了。当它完成时，你会注意到与以前的模型相比有了一点改进。
 
 ```py
 model.fit(training_set, epochs=15,validation_data=val_dataset,callbacks=callbacks)
@@ -428,13 +432,13 @@ model.fit(training_set, epochs=15,validation_data=val_dataset,callbacks=callback
 
 ## 自然语言处理中迁移学习的例子
 
-在自然语言处理领域，你可以使用**预先训练的单词嵌入来解决文本分类问题**。我们举个例子。
+在自然语言处理领域，你可以使用预先训练的单词嵌入来解决文本分类问题。我们举个例子。
 
 ### 预训练单词嵌入
 
-嵌入的一个**字是一个表示文档的密集向量。在向量中，意思相似的单词看起来靠得更近。你可以使用 Keras 中的嵌入层来学习单词 embedding。训练单词嵌入需要很多时间，尤其是在大型数据集上，所以让我们使用已经训练好的单词嵌入。**
+嵌入的一个字是一个表示文档的密集向量。在向量中，意思相似的单词看起来靠得更近。你可以使用 Keras 中的嵌入层来学习单词 embedding。训练单词嵌入需要很多时间，尤其是在大型数据集上，所以让我们使用已经训练好的单词嵌入。
 
-几个流行的预训练单词嵌入是 [**Word2vec**](https://web.archive.org/web/20230131180149/https://en.wikipedia.org/wiki/Word2vec) 和 [**GloVe**](https://web.archive.org/web/20230131180149/https://nlp.stanford.edu/projects/glove/) 。
+几个流行的预训练单词嵌入是 [Word2vec](https://web.archive.org/web/20230131180149/https://en.wikipedia.org/wiki/Word2vec) 和 [GloVe](https://web.archive.org/web/20230131180149/https://nlp.stanford.edu/projects/glove/) 。
 
 让我们看一个在迁移学习中使用手套单词嵌入的完整例子。
 
@@ -463,7 +467,7 @@ df = pd.read_csv('/tmp/sentiment.csv')
 
 ![Text sentiment](img/b18b5405aca99f3f80228c2f775bd872.png)
 
-目标是**预测上面的情绪**栏。由于这是文本数据，所以必须将其转换为数字形式，因为这是深度学习模型所期望的。
+目标是预测上面的情绪栏。由于这是文本数据，所以必须将其转换为数字形式，因为这是深度学习模型所期望的。
 
 选择特征，然后目标将数据分成训练集和测试集。
 
@@ -480,9 +484,9 @@ X_train, X_test , y_train, y_test = train_test_split(X, y , test_size = 0.20)
 
 #### 修饰词语
 
-要将句子转换成数字表示，请使用“Tokenizer”。Tokenizer 删除标点符号和特殊字符，并将句子转换为小写。
+要将句子转换成数字表示，请使用`Tokenizer`。`Tokenizer`删除标点符号和特殊字符，并将句子转换为小写。
 
-只需创建一个“tokenizer”实例，并使其适合训练集。你必须定义你想要的词汇量。还定义了一个词外标记来表示测试集中词汇表中找不到的词。
+只需创建一个`tokenizer`实例，并使其适合训练集。你必须定义你想要的词汇量。还定义了一个词外标记来表示测试集中词汇表中找不到的词。
 
 ```py
 vocab_size = 10000
@@ -499,7 +503,7 @@ word_index = tokenizer.word_index
 
 ![Word index](img/c16373bd36ecfb839ddd55d7b8f9b8b5.png)
 
-让我们把单词转换成序列，这样一个完整的数字序列就可以代表每个句子。这是通过使用来自记号赋予器的“texts_to_sequences”完成的。
+让我们把单词转换成序列，这样一个完整的数字序列就可以代表每个句子。这是通过使用来自记号赋予器的`texts_to_sequences`完成的。
 
 ```py
 X_train_sequences = tokenizer.texts_to_sequences(X_train)
@@ -509,7 +513,7 @@ X_train_sequences = tokenizer.texts_to_sequences(X_train)
 
 由于句子的长度不同，序列也将有不同的长度。但是，对于机器学习模型，序列需要具有相等的长度。这可以通过截断较长的句子并用零填充较短的句子来实现。
 
-使用“post”进行填充会在序列末尾添加零。截断类型的“post”将在末尾截断长度超过 100 的句子。
+使用`post`进行填充会在序列末尾添加零。截断类型的`post`将在末尾截断长度超过 100 的句子。
 
 ```py
 padding_type='post'
@@ -521,7 +525,7 @@ max_length = 100
 
 ### 使用手套嵌入
 
-现在，这是**特定于自然语言处理**中的迁移学习。首先，让我们下载预先训练好的单词嵌入。
+现在，这是特定于自然语言处理中的迁移学习。首先，让我们下载预先训练好的单词嵌入。
 
 ```py
 !wget --no-check-certificate
@@ -536,7 +540,7 @@ with zipfile.ZipFile('/tmp/glove.6B.zip', 'r') as zip_ref:
     zip_ref.extractall('/tmp/glove')
 ```
 
-现在，使用这些[单词嵌入](https://web.archive.org/web/20230131180149/https://keras.io/examples/nlp/pretrained_word_embeddings/)到**创建你自己的嵌入层**。加载手套嵌入，并将它们添加到字典中。
+现在，使用这些[单词嵌入](https://web.archive.org/web/20230131180149/https://keras.io/examples/nlp/pretrained_word_embeddings/)到创建你自己的嵌入层。加载手套嵌入，并将它们添加到字典中。
 
 ```py
 embeddings_index = {}
@@ -551,7 +555,7 @@ f.close()
 print('Found %s word vectors.' % len(embeddings_index))
 ```
 
-使用此字典为训练集中的每个单词创建嵌入矩阵。为此，使用‘embedding _ index’获得每个单词的嵌入向量。
+使用此字典为训练集中的每个单词创建嵌入矩阵。为此，使用`embedding_index`获得每个单词的嵌入向量。
 
 ```py
 embedding_matrix = np.zeros((len(word_index) + 1, max_length))
@@ -572,12 +576,14 @@ embeddings_index.get("bakery")
 
 ### 创建嵌入层
 
-此时，您可以创建嵌入层。以下是一些需要注意的事项:
+此时，您可以创建嵌入层。以下是一些需要注意的事项：
 
-*   将“可训练”设置为假是至关重要的，因为你要确保这一层不会被重新训练；
-*   **权重被设置为你刚刚创建的嵌入矩阵**；
-*   ` len(word_index) + 1 '是加上 1 的词汇表的大小，因为 0 被保留用于填充；
-*   “输入长度”是输入序列的长度。
+* 将`trainable`设置为假是至关重要的，因为你要确保这一层不会被重新训练；
+* 权重被设置为你刚刚创建的嵌入矩阵；
+* `len(word_index) + 1`是加上 1 的词汇表的大小，因为 0 被保留用于填充；
+* `input_length`是输入序列的长度。
+
+
 
 ```py
 embedding_layer = Embedding(len(word_index) + 1,
@@ -640,6 +646,6 @@ print('Test accuracy :', accuracy)
 
 在本文中，您探索了迁移学习，并举例说明了如何使用它来更快地开发模型。你在图像分类和自然语言处理任务中使用了预先训练好的模型。我希望你喜欢它，谢谢你的阅读！
 
-PS。:下面是[图像分类 Colab](https://web.archive.org/web/20230131180149/https://colab.research.google.com/drive/1M9U0rEmSnKkZE9DuD7Ei8gK3-NGZvIdv?usp=sharing) 和[自然语言处理 Google Colab](https://web.archive.org/web/20230131180149/https://colab.research.google.com/drive/1ypzcfS3_tcRxitdi_xHI1VURSE-SErc6?usp=sharing) 供大家参考。
+PS.：下面是[图像分类 Colab](https://web.archive.org/web/20230131180149/https://colab.research.google.com/drive/1M9U0rEmSnKkZE9DuD7Ei8gK3-NGZvIdv?usp=sharing) 和[自然语言处理 Google Colab](https://web.archive.org/web/20230131180149/https://colab.research.google.com/drive/1ypzcfS3_tcRxitdi_xHI1VURSE-SErc6?usp=sharing) 供大家参考。
 
 如果你想了解更多关于迁移学习的内容，请随意查看其他资源:

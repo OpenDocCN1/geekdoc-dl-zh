@@ -1,3 +1,5 @@
+
+
 # 将 NLU 应用于现实世界的挑战，以数据为中心的人工智能革命，等等！
 
 > 原文：<https://pub.towardsai.net/applying-nlu-to-real-world-challenges-the-data-centric-ai-revolution-and-more-e2eaec6452c5?source=collection_archive---------1----------------------->
@@ -107,3 +109,4 @@
 ***关注我们↓***
 
 ***[](https://www.facebook.com/towardsAl/)****|***[***推特***](https://twitter.com/towards_ai?lang=en)***|***[***insta gram***](https://www.instagram.com/towards_ai/)***|*******
+

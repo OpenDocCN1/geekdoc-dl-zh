@@ -1,12 +1,13 @@
+
 # 这份人工智能时事通讯是你所需要的#7
 
 > 原文：<https://pub.towardsai.net/this-ai-newsletter-is-all-you-need-7-af749790e33b?source=collection_archive---------1----------------------->
 
-[](https://mailchi.mp/8353bab846e6/this-ai-newsletter-is-all-you-need-16532072) [## 订阅↓这份 AI 时事通讯就是你需要的全部| #1
+## 订阅↓这份 AI 时事通讯就是你需要的全部| #1
 
 ### 我们本周的人工智能亮点是 DALL E mini 模型(现已更名为 craiyon ),该模型因其…
 
-mailchi.mp](https://mailchi.mp/8353bab846e6/this-ai-newsletter-is-all-you-need-16532072) 
+mailchi.mp](https://mailchi.mp/8353bab846e6/this-ai-newsletter-is-all-you-need-16532072)
 
 # 这个星期在 AI 发生了什么
 
@@ -14,20 +15,23 @@ mailchi.mp](https://mailchi.mp/8353bab846e6/this-ai-newsletter-is-all-you-need-1
 
 那么这个故事的寓意是什么呢？不要想太多你的研究领域，继续关注 NLP 模型，因为它可以推广到其他重要领域！；)
 
-别忘了，如果你对[mineral 竞赛](https://minerl.io/)或 OpenAI/DeepMind 感兴趣，但不太了解在那里工作是什么样子，[加入我们的对话，在我们的 discord 频道提出你的问题](https://discord.com/channels/702624558536065165/1003686803401867294)！
+别忘了，如果你对 mineral 竞赛或 OpenAI/DeepMind 感兴趣，但不太了解在那里工作是什么样子，加入我们的对话，在我们的 discord 频道提出你的问题！
 
 ## 最热门新闻
 
-1.  [DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构](https://www.deepmind.com/blog/alphafold-reveals-the-structure-of-the-protein-universe?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构。它将 AlphaFold 数据库扩展 200 倍以上——从近 100 万个结构扩展到超过 2 亿个结构。
-2.  [人工智能使设计新型蛋白质成为可能](https://phys.org/news/2022-08-proteins-natural-language-artificial-intelligence.html?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 人工智能(AI)为设计量身定制的蛋白质创造了新的可能性，以解决从医学到生态等各种问题。ProtGPT2 模型设计了能够稳定折叠的新蛋白质，并可以在更大的分子背景下接管定义的功能。
-3.  [多亏了他们，Louis 的视频在 PetaPixel 和一些其他新闻网站上出现了！
-    在最大的图片新闻网站 PetaPixal 上进行专题报道。阅读更多关于朝的人工智能。](https://petapixel.com/2022/07/28/gfpgan-is-a-new-free-ai-tool-that-can-fix-most-old-photos-instantly/?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter)
+1. [DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构](https://www.deepmind.com/blog/alphafold-reveals-the-structure-of-the-protein-universe?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构。它将 AlphaFold 数据库扩展 200 倍以上——从近 100 万个结构扩展到超过 2 亿个结构。
+
+2. [人工智能使设计新型蛋白质成为可能](https://phys.org/news/2022-08-proteins-natural-language-artificial-intelligence.html?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 人工智能(AI)为设计量身定制的蛋白质创造了新的可能性，以解决从医学到生态等各种问题。ProtGPT2 模型设计了能够稳定折叠的新蛋白质，并可以在更大的分子背景下接管定义的功能。
+
+3. [多亏了他们，Louis 的视频在 PetaPixel 和一些其他新闻网站上出现了！在最大的图片新闻网站 PetaPixal 上进行专题报道。阅读更多关于朝的人工智能。](https://petapixel.com/2022/07/28/gfpgan-is-a-new-free-ai-tool-that-can-fix-most-old-photos-instantly/?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter)
 
 ## 本周最有趣的报纸
 
-1.  [生成艺术内容的快速文本驱动方法](https://arxiv.org/pdf/2208.01748.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 是的，另一个图像生成模型！如上图所示，图像(a)可以根据用户的要求用文本提示、样式图像(b)和、或样式参数的组合进行风格化。
-2.  [原始图像突发的高动态范围和超分辨率](https://arxiv.org/pdf/2207.14671.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 本文介绍了第一种从具有曝光包围的手持相机(手机)捕获的原始摄影突发重建高分辨率、高动态范围彩色图像的方法。
-3.  [从单个 GAN 图像生成具有可控表情的 3D 卡通人脸](https://arxiv.org/pdf/2207.14425.pdf) 从 2D 人脸图像到使用单个 GAN 生成的人脸图像且没有 3D 注释的 3D 卡通风格的化身。
+1. [生成艺术内容的快速文本驱动方法](https://arxiv.org/pdf/2208.01748.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 是的，另一个图像生成模型！如上图所示，图像(a)可以根据用户的要求用文本提示、样式图像(b)和、或样式参数的组合进行风格化。
+
+2. [原始图像突发的高动态范围和超分辨率](https://arxiv.org/pdf/2207.14671.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 本文介绍了第一种从具有曝光包围的手持相机(手机)捕获的原始摄影突发重建高分辨率、高动态范围彩色图像的方法。
+
+3. [从单个 GAN 图像生成具有可控表情的 3D 卡通人脸](https://arxiv.org/pdf/2207.14425.pdf) 从 2D 人脸图像到使用单个 GAN 生成的人脸图像且没有 3D 注释的 3D 卡通风格的化身。
 
 *享受这些论文和新闻摘要？* [*在你的收件箱里获得每日回顾*](https://www.linkedin.com/newsletters/what-s-ai-daily-research-tl-dr-6935956459641876480/) *！*
 
@@ -37,21 +41,21 @@ mailchi.mp](https://mailchi.mp/8353bab846e6/this-ai-newsletter-is-all-you-need-1
 
 ![](img/0b4dd4a66ea3b3298a2b1b4b24c03c37.png)
 
-0wnlife#8511 分享的迷因。[加入对话](https://ws.towardsai.net/discord)并与我们分享你的迷因！
+0wnlife#8511 分享的迷因。加入对话并与我们分享你的迷因！
 
 ## 来自 Discord 的特色社区帖子
 
 该社区的一名成员孙铁麟开设了一个 YouTube 频道，在那里他用短片解释与人工智能相关的话题。如果你喜欢快速的信息密集型视频，看看他的频道，支持这个社区的一个成员，给他竖起大拇指并订阅！
 
-看看他解释[60 秒](https://youtu.be/qa-l2G-qrYo)ResNets 的视频，让他知道你对他的视频的看法。当你开始一个 YouTube 频道、博客或类似的冒险时，很难得到反馈，如果你们中的一些人点击他的视频并给出诚实的反馈，我们将不胜感激。:)
+看看他解释 60 秒 ResNets 的视频，让他知道你对他的视频的看法。当你开始一个 YouTube 频道、博客或类似的冒险时，很难得到反馈，如果你们中的一些人点击他的视频并给出诚实的反馈，我们将不胜感激。:)
 
 ![](img/0f03aca64c3f64b415a7a7424400af8f.png)
 
-## 本周最佳人工智能投票！
+## 本周最佳 AI 投票！
 
 ![](img/03f5b8951b82deba205d81b12f46677d.png)
 
-[加入关于不和的讨论](https://discord.com/channels/702624558536065165/833660976196354079)。
+加入关于不和的讨论。
 
 # 泰策展组
 
@@ -79,4 +83,4 @@ mailchi.mp](https://mailchi.mp/8353bab846e6/this-ai-newsletter-is-all-you-need-1
 
 [**高级 ML 工程师—语义搜索@ Algolia** (混合远程)](http://ws.towardsai.net/july-22-1-job-2)
 
-有兴趣在这里分享工作机会吗？联系【sponsors@towardsai.net】[](mailto:sponsors@towardsai.net)**或在我们的*[*#招聘频道上发布机会不和谐*](https://discord.gg/FjjshSMC) *！**
+有兴趣在这里分享工作机会吗？联系 sponsors@towardsai.net 或在我们的 #招聘频道上发布机会不和谐！

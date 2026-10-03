@@ -1,3 +1,5 @@
+
+
 # 使用 Keras、TensorFlow 和深度学习进行标签平滑
 
 > 原文：<https://pyimagesearch.com/2019/12/30/label-smoothing-with-keras-tensorflow-and-deep-learning/>
@@ -6,67 +8,68 @@
 
 在本教程中，您将学习使用 Keras、TensorFlow 和深度学习实现标注平滑的两种方法。
 
-当训练你自己的定制深度神经网络时，有两个关键问题你应该不断地问自己:
+当训练你自己的定制深度神经网络时，有两个关键问题你应该不断地问自己：
 
-1.  我是否让过度适应我的训练数据？
-2.  我的模型*会将*推广到我的训练和测试分割之外的数据吗？
+1. 我是否让过度适应我的训练数据？
+2. 我的模型*会将*推广到我的训练和测试分割之外的数据吗？
 
 **正则化方法**用于帮助克服过度拟合，并帮助我们的模型泛化。正则化方法的例子包括丢弃、L2 权重衰减、数据扩充等。
 
 然而，还有另一个我们还没有讨论的正则化技术*—**标签平滑。***
 
-标签平滑:
+标签平滑：
 
-*   将“硬”类别标签分配转换为“软”标签分配。
-*   对标签本身直接操作*。*
-**   实现起来非常简单。*   可以产生一个更好的模型。*
+* 将“硬”类别标签分配转换为“软”标签分配。
+* 对标签本身直接操作*。*
+* 实现起来非常简单。
+* 可以产生一个更好的模型。
 
- *在本教程的剩余部分，我将向您展示如何实现标签平滑，并在训练您自己的自定义神经网络时使用它。
+在本教程的剩余部分，我将向您展示如何实现标签平滑，并在训练您自己的自定义神经网络时使用它。
 
 **要了解更多关于使用 Keras 和 TensorFlow 进行标签平滑的信息，*请继续阅读！***
 
 ## 使用 Keras、TensorFlow 和深度学习进行标签平滑
 
-在本教程的第一部分，我将解决三个问题:
+在本教程的第一部分，我将解决三个问题：
 
-1.  什么是标签平滑？
-2.  为什么我们要应用标签平滑？
-3.  标签平滑如何改进我们的输出模型？
+1. 什么是标签平滑？
+2. 为什么我们要应用标签平滑？
+3. 标签平滑如何改进我们的输出模型？
 
-在这里，我将向您展示使用 Keras 和 TensorFlow 实现标注平滑的两种方法:
+在这里，我将向您展示使用 Keras 和 TensorFlow 实现标注平滑的两种方法：
 
-1.  通过**显式更新你的标签列表**来平滑标签
-2.  使用损失函数进行标签平滑
+1. 通过**显式更新你的标签列表**来平滑标签
+2. 使用损失函数进行标签平滑
 
- **然后，我们将使用这两种方法训练我们自己的定制模型，并检查结果。
+然后，我们将使用这两种方法训练我们自己的定制模型，并检查结果。
 
 ### 什么是标注平滑，我们为什么要使用它？
 
 当执行图像分类任务时，我们通常认为标签是硬的二进制分配。
 
-例如，让我们考虑来自 MNIST 数据集的以下图像:
+例如，让我们考虑来自 MNIST 数据集的以下图像：
 
 [![](img/fe803dc90e6e1f9885add86b2119d524.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/keras_label_smoothing_mnist_digit.png)
 
 **Figure 1:** Label smoothing with Keras, TensorFlow, and Deep Learning is a regularization technique with a goal of enabling your model to generalize to new data better.
 
-这个数字显然是一个*“7”*，如果我们写出这个数据点的独热编码标签向量，它将看起来像下面这样:
+这个数字显然是一个*“7”*，如果我们写出这个数据点的独热编码标签向量，它将看起来像下面这样：
 
 `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]`
 
-注意我们在这里是如何执行**硬标签赋值的:**向量中的所有条目都是 `0` *，除了第 8 个索引(对应于数字 7)的*是一个`1`。
+注意我们在这里是如何执行**硬标签赋值的**：向量中的所有条目都是 `0` *，除了第 8 个索引（对应于数字 7）的*是一个`1`。
 
 硬标签分配对我们来说是很自然的，并映射到我们的大脑希望如何有效地将信息分类并存储在标签和包装整齐的盒子中。
 
-例如，我们会看着**图 1** 并说类似这样的话:
+例如，我们会看着**图 1** 并说类似这样的话：
 
 “我确定那是一个 7。我要给它贴上 7 的标签，把它放进‘7’的盒子里。”
 
-说下面的话会觉得尴尬和不直观:
+说下面的话会觉得尴尬和不直观：
 
-“嗯，我肯定那是一个 7。但即使我 100%确定这是一个 7，我还是会把这 7 的 90%放在“7”框中，然后把剩下的 10%分到所有的框中，这样我的大脑就不会过度适应“7”的样子。”
+“嗯，我肯定那是一个 7。但即使我 100%确定这是一个 7，我还是会把这 7 的 90%放在‘7’框中，然后把剩下的 10%分到所有的框中，这样我的大脑就不会过度适应‘7’的样子。”
 
-如果我们将软标签分配应用到上面的独热编码向量，它现在看起来像这样:
+如果我们将软标签分配应用到上面的独热编码向量，它现在看起来像这样：
 
 `[0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.91 0.01 0.01]`
 
@@ -74,10 +77,10 @@
 
 这种类型的标签分配称为**软标签分配**。
 
-与类别标签为二元的硬标签分配不同(即一个类别为正，所有其他类别为负)，软标签分配允许:
+与类别标签为二元的硬标签分配不同（即一个类别为正，所有其他类别为负），软标签分配允许：
 
-*   概率最大的正类
-*   而所有其他类别的概率非常小
+* 概率最大的正类
+* 而所有其他类别的概率非常小
 
 那么，为什么要大费周章呢？
 
@@ -87,7 +90,7 @@
 
 对于标签平滑的数学讨论，我推荐阅读毛蕾的文章。
 
-此外，请务必阅读 Müller 等人 2019 年的论文 *[标签平滑何时有帮助？](https://arxiv.org/abs/1906.02629)*同贺在艾尔讯 s *[卷积神经网络图像分类小窍门](https://arxiv.org/abs/1812.01187)* 标签平滑详细研究。
+此外，请务必阅读 Müller 等人 2019 年的论文 *[标签平滑何时有帮助？](https://arxiv.org/abs/1906.02629)* 同贺在艾尔讯 s *[卷积神经网络图像分类小窍门](https://arxiv.org/abs/1812.01187)* 标签平滑详细研究。
 
 在本教程的剩余部分，我将向您展示如何使用 Keras 和 TensorFlow 实现标签平滑。
 
@@ -95,41 +98,40 @@
 
 继续从今天教程的 ***【下载】*** 部分获取今天的文件。
 
-一旦您提取了文件，您可以使用如图所示的`tree`命令来查看项目结构:
+一旦您提取了文件，您可以使用如图所示的`tree`命令来查看项目结构：
 
 ```py
 $ tree --dirsfirst
 .
 ├── pyimagesearch
-│   ├── __init__.py
-│   ├── learning_rate_schedulers.py
-│   └── minigooglenet.py
+│   ├── __init__.py
+│   ├── learning_rate_schedulers.py
+│   └── minigooglenet.py
 ├── label_smoothing_func.py
 ├── label_smoothing_loss.py
 ├── plot_func.png
 └── plot_loss.png
 
 1 directory, 7 files
-
 ```
 
-在`pyimagesearch`模块中，您会发现两个文件:
+在`pyimagesearch`模块中，您会发现两个文件：
 
-*   `learning_rate_schedulers.py`:一定要参考之前的 PyImageSearch 教程 [*Keras 学习率调度器和衰减*](https://pyimagesearch.com/2019/07/22/keras-learning-rate-schedules-and-decay/) 。
-*   迷你谷歌网是我们将利用的 CNN 架构。关于模型架构的更多细节，一定要参考我的书， [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) 。
+* `learning_rate_schedulers.py`：一定要参考之前的 PyImageSearch 教程 [*Keras 学习率调度器和衰减*](https://pyimagesearch.com/2019/07/22/keras-learning-rate-schedules-and-decay/)。
+* 迷你谷歌网是我们将利用的 CNN 架构。关于模型架构的更多细节，一定要参考我的书， [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) 。
 
-我们今天将*不*讨论上述实现，而是将重点放在我们的两种标签平滑方法上:
+我们今天将*不*讨论上述实现，而是将重点放在我们的两种标签平滑方法上：
 
-1.  **方法#1** 通过显式更新`label_smoothing_func.py`中的标签列表来使用标签平滑。
-2.  **方法#2** 包括使用`label_smoothing_loss.py`中的张量流/Keras 损失函数进行标签平滑。
+1. **方法#1** 通过显式更新`label_smoothing_func.py`中的标签列表来使用标签平滑。
+2. **方法#2** 包括使用`label_smoothing_loss.py`中的张量流/Keras 损失函数进行标签平滑。
 
-### 方法 1:通过显式更新标注列表来平滑标注
+### 方法 1：通过显式更新标注列表来平滑标注
 
 我们将看到的第一个标签平滑实现**在一次性编码**后直接修改我们的标签——我们需要做的就是实现一个简单的定制函数。
 
 让我们开始吧。
 
-打开项目结构中的`label_smoothing_func.py`文件，插入以下代码:
+打开项目结构中的`label_smoothing_func.py`文件，插入以下代码：
 
 ```py
 # set the matplotlib backend so figures can be saved in the background
@@ -148,38 +150,36 @@ from tensorflow.keras.datasets import cifar10
 import matplotlib.pyplot as plt
 import numpy as np
 import argparse
-
 ```
 
-**第 2-16 行**导入我们的包、模块、类和函数。特别是，我们将使用 scikit-learn `LabelBinarizer` ( **第 9 行**)。
+**第 2-16 行**导入我们的包、模块、类和函数。特别是，我们将使用 scikit-learn `LabelBinarizer`（**第 9 行**）。
 
-方法#1 的**核心在于`smooth_labels`函数:**
+方法#1 的**核心在于`smooth_labels`函数**：
 
 ```py
 def smooth_labels(labels, factor=0.1):
-	# smooth the labels
-	labels *= (1 - factor)
-	labels += (factor / labels.shape[1])
+    # smooth the labels
+    labels *= (1 - factor)
+    labels += (factor / labels.shape[1])
 
-	# returned the smoothed labels
-	return labels
-
+    # returned the smoothed labels
+    return labels
 ```
 
-**第 18 行**定义了`smooth_labels`功能。该函数接受两个参数:
+**第 18 行**定义了`smooth_labels`功能。该函数接受两个参数：
 
-*   `labels`:包含数据集中所有数据点的*的独热编码标签。*
-*   `factor`:可选的“平滑因子”默认设置为 10%。
+* `labels`：包含数据集中所有数据点的*的独热编码标签。
+* `factor`：可选的“平滑因子”默认设置为 10%。
 
 `smooth_labels`函数的其余部分是**,最好用一个两步示例来解释。**
 
-**首先，**让我们假设下面的独热编码向量被提供给我们的函数:
+**首先，**让我们假设下面的独热编码向量被提供给我们的函数：
 
 `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]`
 
 注意我们在这里有一个硬标签分配——真正的类标签是`1`而所有其他的都是 `0`。
 
-**第 20 行**将我们的`1`硬分配标签减去供应的`factor`数量。使用`factor=0.1`，在**线 20** 上的操作产生以下向量:
+**第 20 行**将我们的`1`硬分配标签减去供应的`factor`数量。使用`factor=0.1`，在**线 20** 上的操作产生以下向量：
 
 `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 0.0, 0.0]`
 
@@ -187,7 +187,7 @@ def smooth_labels(labels, factor=0.1):
 
 下一步是对向量中的其余类别标签应用*非常小的*置信度。
 
-我们通过用`factor`除以可能的类标签总数来完成这个任务。在我们的例子中，有`10`个可能的类标签，因此当`factor=0.1`时，我们有`0.1 / 10 = 0.01`——那个值被加到我们在**行 21** 的向量上，结果是:
+我们通过用`factor`除以可能的类标签总数来完成这个任务。在我们的例子中，有`10`个可能的类标签，因此当`factor=0.1`时，我们有`0.1 / 10 = 0.01`——那个值被加到我们在**行 21** 的向量上，结果是：
 
 `[0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.91 0.01 0.01]`
 
@@ -195,27 +195,26 @@ def smooth_labels(labels, factor=0.1):
 
 最后，**第 24 行**将平滑后的标签返回给调用函数。
 
-***注:**`smooth_labels`函数部分来自[程维的文章](https://www.dlology.com/blog/bag-of-tricks-for-image-classification-with-convolutional-neural-networks-in-keras/)，其中他们讨论了**用卷积神经网络进行图像分类的技巧**论文。如果您对文章中的实现感兴趣，请务必阅读这篇文章。*
+***注：**`smooth_labels`函数部分来自[程维的文章](https://www.dlology.com/blog/bag-of-tricks-for-image-classification-with-convolutional-neural-networks-in-keras/)，其中他们讨论了**用卷积神经网络进行图像分类的技巧**论文。如果您对文章中的实现感兴趣，请务必阅读这篇文章。*
 
-让我们继续实施:
+让我们继续实施：
 
 ```py
 # construct the argument parse and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-s", "--smoothing", type=float, default=0.1,
-	help="amount of label smoothing to be applied")
+    help="amount of label smoothing to be applied")
 ap.add_argument("-p", "--plot", type=str, default="plot.png",
-	help="path to output plot file")
+    help="path to output plot file")
 args = vars(ap.parse_args())
-
 ```
 
-我们的两个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)包括:
+我们的两个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)包括：
 
-*   `--smoothing`:平滑`factor`(参考上面的`smooth_labels`函数和例子)。
-*   `--plot`:输出绘图文件的路径。
+* `--smoothing`：平滑`factor`（参考上面的`smooth_labels`函数和例子）。
+* `--plot`：输出绘图文件的路径。
 
-让我们准备好超参数和数据:
+让我们准备好超参数和数据：
 
 ```py
 # define the total number of epochs to train for, initial learning
@@ -226,7 +225,7 @@ BATCH_SIZE = 64
 
 # initialize the label names for the CIFAR-10 dataset
 labelNames = ["airplane", "automobile", "bird", "cat", "deer", "dog",
-	"frog", "horse", "ship", "truck"]
+    "frog", "horse", "ship", "truck"]
 
 # load the training and testing data, converting the images from
 # integers to floats
@@ -239,7 +238,6 @@ testX = testX.astype("float")
 mean = np.mean(trainX, axis=0)
 trainX -= mean
 testX -= mean
-
 ```
 
 **第 36-38 行**初始化三个训练超参数，包括要训练的总时期数、初始学习率和批量大小。
@@ -248,9 +246,9 @@ testX -= mean
 
 **第 47-49 行**处理加载 CIFAR-10 数据集。
 
-均值减法(Mean subtraction)是一种标准化形式，包含在使用 Python 的 [*计算机视觉深度学习的*实践者包*中，通过**行 52-54** 应用于数据。*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)
+均值减法（Mean subtraction）是一种标准化形式，包含在使用 Python 的 [*计算机视觉深度学习的*实践者包*中，通过**行 52-54** 应用于数据。*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)
 
-让我们**通过方法#1 应用标签平滑:**
+让我们**通过方法#1 应用标签平滑**：
 
 ```py
 # convert the labels from integers to vectors, converting the data
@@ -266,14 +264,22 @@ print("[INFO] smoothing amount: {}".format(args["smoothing"]))
 print("[INFO] before smoothing: {}".format(trainY[0]))
 trainY = smooth_labels(trainY, args["smoothing"])
 print("[INFO] after smoothing: {}".format(trainY[0]))
-
 ```
 
 **第 58-62 行**对标签进行一次性编码，并将其转换为浮点数。
 
 **第 67 行**使用我们的`smooth_labels`函数应用标签平滑。
 
-在这里，我们将准备数据扩充和我们的学习率调度程序:
+在这里，我们将准备数据扩充和我们的学习率调度程序：
+
+
+
+
+# 使用 Keras/TensorFlow 实现标签平滑
+
+## 方法 1：自定义标签平滑函数
+
+首先，我们构建用于数据增强的图像生成器：
 
 ```py
 # construct the image generator for data augmentation
@@ -304,16 +310,15 @@ H = model.fit_generator(
 	epochs=NUM_EPOCHS,
 	callbacks=callbacks,
 	verbose=1)
-
 ```
 
 第 71-75 行实例化我们的[数据扩充](https://pyimagesearch.com/2019/07/08/keras-imagedatagenerator-and-data-augmentation/)对象。
 
-**第 78-80 行**通过将在每个时期开始时执行的回调来初始化学习率衰减。要了解如何创建自己的定制 Keras 回调，请务必参考使用 Python 进行计算机视觉深度学习的 [*的*入门包*。*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)
+第 78-80 行通过将在每个时期开始时执行的回调来初始化学习率衰减。要了解如何创建自己的定制 Keras 回调，请务必参考使用 Python 进行计算机视觉深度学习的 [*的*入门包*。*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)
 
-然后我们编译并训练我们的模型(**第 84-97 行**)。
+然后我们编译并训练我们的模型（第 84-97 行）。
 
-一旦模型完全训练完毕，我们将继续生成分类报告和训练历史图:
+一旦模型完全训练完毕，我们将继续生成分类报告和训练历史图：
 
 ```py
 # evaluate the network
@@ -335,14 +340,13 @@ plt.xlabel("Epoch #")
 plt.ylabel("Loss/Accuracy")
 plt.legend(loc="lower left")
 plt.savefig(args["plot"])
-
 ```
 
-### 方法 2:使用张量流/Keras 损失函数进行标注平滑
+## 方法 2：使用张量流/Keras 损失函数进行标注平滑
 
 我们实现标签平滑的第二种方法直接利用 Keras/TensorFlow 的`CategoricalCrossentropy`类。
 
-这里的好处是，我们*不需要*实现任何定制函数——标签平滑可以在用`label_smoothing`参数实例化`CategoricalCrossentropy`类时动态应用，如下所示:
+这里的好处是，我们*不需要*实现任何定制函数——标签平滑可以在用`label_smoothing`参数实例化`CategoricalCrossentropy`类时动态应用，如下所示：
 
 `CategoricalCrossentropy(label_smoothing=0.1)`
 
@@ -354,7 +358,7 @@ plt.savefig(args["plot"])
 
 **我们的实现*与前一部分的*非常相似，但有一些例外**——我将一路指出不同之处。要详细查看我们的培训脚本，请参考上一节。
 
-打开目录结构中的`label_smoothing_loss.py`文件，我们将开始:
+打开目录结构中的`label_smoothing_loss.py`文件，我们将开始：
 
 ```py
 # set the matplotlib backend so figures can be saved in the background
@@ -382,14 +386,13 @@ ap.add_argument("-s", "--smoothing", type=float, default=0.1,
 ap.add_argument("-p", "--plot", type=str, default="plot.png",
 	help="path to output plot file")
 args = vars(ap.parse_args())
-
 ```
 
 第 2-17 行处理我们的进口。最值得注意的**10 号线**进口`CategoricalCrossentropy`。
 
 我们的`--smoothing`和`--plot`命令行参数与**方法#1** 中的相同。
 
-我们的下一个代码块与**方法#1** 几乎相同，除了最后一部分:
+我们的下一个代码块与**方法#1** 几乎相同，除了最后一部分：
 
 ```py
 # define the total number of epochs to train for initial learning
@@ -418,21 +421,20 @@ testX -= mean
 lb = LabelBinarizer()
 trainY = lb.fit_transform(trainY)
 testY = lb.transform(testY)
-
 ```
 
-在这里我们:
+在这里我们：
 
-*   初始化训练超参数(**第 29-31 行**)。
-*   初始化我们的 CIFAR-10 类名(**第 34 和 35 行**)。
-*   加载 CIFAR-10 数据(**第 40-42 行**)。
-*   应用平均减法(**第 45-47 行**)。
+*   初始化训练超参数（第 29-31 行）。
+*   初始化我们的 CIFAR-10 类名（第 34 和 35 行）。
+*   加载 CIFAR-10 数据（第 40-42 行）。
+*   应用平均减法（第 45-47 行）。
 
 这些步骤中的每一步都与**方法#1** 相同。
 
-**第 50-52 行**与我们之前的方法相比，一次性编码标签**带有*警告*。**`CategoricalCrossentropy`类会为我们处理标签平滑，所以不需要像我们之前做的那样直接修改`trainY`和`testY`列表。
+第 50-52 行与我们之前的方法相比，一次性编码标签**带有*警告*。**`CategoricalCrossentropy`类会为我们处理标签平滑，所以不需要像我们之前做的那样直接修改`trainY`和`testY`列表。
 
-让我们实例化我们的数据扩充和学习率调度回调:
+让我们实例化我们的数据扩充和学习率调度回调：
 
 ```py
 # construct the image generator for data augmentation
@@ -446,10 +448,9 @@ aug = ImageDataGenerator(
 schedule = PolynomialDecay(maxEpochs=NUM_EPOCHS, initAlpha=INIT_LR,
 	power=1.0)
 callbacks = [LearningRateScheduler(schedule)]
-
 ```
 
-从那里我们将**用标签平滑参数** 初始化我们的损失
+从那里我们将**用标签平滑参数**初始化我们的损失：
 
 ```py
 # initialize the optimizer and loss
@@ -460,16 +461,15 @@ loss = CategoricalCrossentropy(label_smoothing=args["smoothing"])
 print("[INFO] compiling model...")
 model = MiniGoogLeNet.build(width=32, height=32, depth=3, classes=10)
 model.compile(loss=loss, optimizer=opt, metrics=["accuracy"])
-
 ```
 
 第 84 和 85 行初始化我们的优化器和损失函数。
 
-**方法#2 的核心在带有标签平滑的损失方法中:**注意我们如何将`label_smoothing`参数传递给`CategoricalCrossentropy`类。这个类将自动为我们应用标签平滑。
+**方法#2 的核心在带有标签平滑的损失方法中：**注意我们如何将`label_smoothing`参数传递给`CategoricalCrossentropy`类。这个类将自动为我们应用标签平滑。
 
 然后我们编译这个模型，传入带有标签平滑的`loss`。
 
-最后，我们将训练我们的模型，评估它，并绘制训练历史:
+最后，我们将训练我们的模型，评估它，并绘制训练历史：
 
 ```py
 # train the network
@@ -501,16 +501,17 @@ plt.xlabel("Epoch #")
 plt.ylabel("Loss/Accuracy")
 plt.legend(loc="lower left")
 plt.savefig(args["plot"])
-
 ```
 
-### 标注平滑结果
+## 标注平滑结果
 
 既然我们已经实现了我们的标签平滑脚本，让我们把它们投入工作。
 
 首先使用本教程的 ***【下载】*** 部分下载源代码。
 
-从那里，打开一个终端，执行以下命令，使用我们的自定义`smooth_labels`函数应用标签平滑:
+从那里，打开一个终端，执行以下命令，使用我们的自定义`smooth_labels`函数应用标签平滑：
+
+
 
 ```py
 $ python label_smoothing_func.py --smoothing 0.1
@@ -558,7 +559,6 @@ Epoch 70/70
     accuracy                           0.89     10000
    macro avg       0.89      0.89      0.89     10000
 weighted avg       0.89      0.89      0.89     10000
-
 ```
 
 [![](img/0bbb23d33c92f293451eb3e2c9c12001.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/plot_func.png)
@@ -567,14 +567,14 @@ weighted avg       0.89      0.89      0.89     10000
 
 这里你可以看到我们在测试集上获得了 **~89%的准确率**。
 
-但是*真正有趣的*要研究的是 ****图二**中我们的训练历史情节。**
+但是*真正有趣的*要研究的是 **图二**中我们的训练历史情节。
 
 请注意:
 
 1.  验证损失 ***明显低于培训损失*** 。
 2.  然而训练精度比验证精度好*。*
 
- *这是非常奇怪的行为——通常，*较低的损耗*与*较高的精度*相关。
+*这是非常奇怪的行为——通常，*较低的损耗*与*较高的精度*相关。
 
 验证损失低于训练损失，而训练精度又高于验证精度，这怎么可能呢？
 
@@ -632,7 +632,6 @@ Epoch 70/70
     accuracy                           0.90     10000
    macro avg       0.90      0.90      0.90     10000
 weighted avg       0.90      0.90      0.90     10000
-
 ```
 
 [![](img/70945c38dad32f9e04ed5978a3551f40.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/plot_loss.png)
@@ -678,4 +677,4 @@ weighted avg       0.90      0.90      0.90     10000
 
 我希望你喜欢这个教程！
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！********
+**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***

@@ -1,10 +1,13 @@
+
 # 为算法交易设置羊驼 API
 
 > 原文：<https://pub.towardsai.net/setting-up-alpaca-api-for-algorithmic-trading-490db5be4e4?source=collection_archive---------1----------------------->
 
 ## API，[教育](https://towardsai.net/p/category/education)，[编程](https://towardsai.net/p/category/programming)
 
-## 使用 API 向经纪公司下订单。完整的参考代码[可以在这个 Github 库](https://github.com/alpacahq)获得。这个代码[在我的回购](https://github.com/arditoibryan/Projects/tree/master/20200722_Alpaca_API)。
+## 使用 API 向经纪公司下订单
+
+完整的参考代码[可以在这个 Github 库](https://github.com/alpacahq)获得。这个代码[在我的回购](https://github.com/arditoibryan/Projects/tree/master/20200722_Alpaca_API)。
 
 在网上，你可以找到几家允许你交易的经纪公司。羊驼提供了一个非常先进的界面，让您通过浏览器与其主终端进行通信，甚至使用代码进行信息交流。
 
@@ -12,7 +15,7 @@
 
 ![](img/5ce8ea9e24f7c700ee9d4d520e55e14c.png)
 
-来源:[https://alpaca.markets/](https://alpaca.markets/)
+来源：[https://alpaca.markets/](https://alpaca.markets/)
 
 > ***如果你是编码/金融初学者，要知道每个经纪公司都提供一个简单的界面，你可以在那里放置你的头寸。我所做的是绕过接口，通过使用代码来放置事务。***
 
@@ -45,16 +48,18 @@
 这是如何找到两把钥匙
 
 ```
-import alpaca_trade_api as tradeapi#estabilish connection
+import alpaca_trade_api as tradeapi
+
+#estabilish connection
 api = tradeapi.REST(
 'key #1', 
 'key #2', 
-'[https://paper-api.alpaca.markets'](https://paper-api.alpaca.markets'), 'v2')
+'https://paper-api.alpaca.markets', 'v2')
 ```
 
-通过使用上面的代码，您已经创建了 **api** 对象，它充当您和代理之间的连接。
+通过使用上面的代码，您已经创建了`api`对象，它充当您和代理之间的连接。
 
-## 获取请求:获取输入
+## 获取请求：获取输入
 
 ```
 #get open positions
@@ -62,17 +67,17 @@ pos = api.list_positions()
 pos
 ```
 
-通过这行代码，您将创建您的 **pos** 对象。这是您当前投资组合中所有未平仓头寸的列表。要访问它的任何变量，请记住这是一个类:
+通过这行代码，您将创建您的`pos`对象。这是您当前投资组合中所有未平仓头寸的列表。要访问它的任何变量，请记住这是一个类：
 
-## 市场如何运作:下单与持仓
+## 市场如何运作：下单与持仓
 
-这个概念很简单:在你下单之前，它会变成一个头寸。这就像你在向券商申请进入市场的许可。如果你有足够的资金，并且所有的信息都是正确的，那么订单就被下了，并且现在在队列中。
+这个概念很简单：在你下单之前，它会变成一个头寸。这就像你在向券商申请进入市场的许可。如果你有足够的资金，并且所有的信息都是正确的，那么订单就被下了，并且现在在队列中。
 
 在等待接受的队列中，订单和空缺职位之间有很大的区别。在未平仓的情况下，您的押注目前活跃在市场上，您可能会盈利或亏损。有些职位是可以立即开仓的，除非你要求具体的参数。例如，您可能希望只在一只股票达到特定的价格限制时才买入它。**只有当条件满足**时，该指令才成为持仓指令。
 
-## 发布请求:下订单
+## 发布请求：下订单
 
-我们可以使用以下代码在交易平台上轻松下单:
+我们可以使用以下代码在交易平台上轻松下单：
 
 ```
 try:

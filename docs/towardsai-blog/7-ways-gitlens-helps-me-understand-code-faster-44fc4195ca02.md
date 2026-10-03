@@ -1,3 +1,4 @@
+
 # GitLens 帮助我更快理解代码的 7 种方法
 
 > 原文：<https://pub.towardsai.net/7-ways-gitlens-helps-me-understand-code-faster-44fc4195ca02?source=collection_archive---------1----------------------->
@@ -28,9 +29,9 @@
 
 ## 场景 1:谁写了那句台词？
 
-根据撰写本文时 rasa 的文档，socketio 通道支持 JWT 认证，但 REST 通道不支持。
+根据撰写本文时 rasa 的文档，`socketio`通道支持 JWT 认证，但 REST 通道不支持。
 
-假设我们对 REST 通道实现 JWT 认证感兴趣。一个好的第一步是联系实现 socketio 通道的人，寻求建议。怎么才能找出实施的人？
+假设我们对 REST 通道实现 JWT 认证感兴趣。一个好的第一步是联系实现 `socketio` 通道的人，寻求建议。怎么才能找出实施的人？
 
 使用 GitLens，我们只需要选择任何实现 JWT 认证逻辑的行，GitLens 就会显示一个注释，告诉我们最后编辑该行的人。例如:
 
@@ -38,7 +39,7 @@
 
 图 1:找出最后编辑一行的人
 
-在图 1 中，我们将光标放在第 138 行，因为这显然与 JWT 身份验证有关，我们了解到最后写这一行的人是用户 b-quachtran。它写于 7 个月前的 PR #8103。
+在图 1 中，我们将光标放在第 138 行，因为这显然与 JWT 身份验证有关，我们了解到最后写这一行的人是用户 `b-quachtran`。它写于 7 个月前的 PR #8103。
 
 ## 场景 2:还需要改变什么？
 
@@ -66,7 +67,7 @@
 
 假设您想知道一个文件自上次处理以来发生了怎样的变化。
 
-例如，假设我们让[这个](https://github.com/RasaHQ/rasa/pull/6859/commits/55c840745a3bc118ea6d9048b28b9e821e088321)提交到 responses.mdx 文件，并想知道从那时起它发生了什么变化。
+例如，假设我们让[这个](https://github.com/RasaHQ/rasa/pull/6859/commits/55c840745a3bc118ea6d9048b28b9e821e088321)提交到 `responses.mdx` 文件，并想知道从那时起它发生了什么变化。
 
 我们可以使用文件历史视图来定位我们的提交，然后查看在它之后还有什么其他的提交:
 

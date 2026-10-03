@@ -1,3 +1,5 @@
+
+
 # 可能让您付出代价的 5 个数据粒度错误
 
 > 原文：<https://pub.towardsai.net/5-data-granularity-mistakes-that-may-cost-you-df5f718ad88f?source=collection_archive---------2----------------------->
@@ -138,8 +140,9 @@ towardsdatascience.com](https://towardsdatascience.com/learn-the-secret-psycholo
 
 ### 转变 5 个核心时尚流程
 
-towardsdatascience.com](https://towardsdatascience.com/fashion-is-broken-science-is-fixing-it-b771b1ab5b59) 
+towardsdatascience.com](https://towardsdatascience.com/fashion-is-broken-science-is-fixing-it-b771b1ab5b59)
 
 ```
 Monthly summary of Business Science, plus free software and University-level learning launching October 2020:[Free access to the Evo Business Science platform](https://evouser.com/register)Any questions? Please follow Evo and reach out on [Linkedin](https://www.linkedin.com/company/evo-pricing)
 ```
+

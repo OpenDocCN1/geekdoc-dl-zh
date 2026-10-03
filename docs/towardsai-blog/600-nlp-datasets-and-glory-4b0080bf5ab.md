@@ -1,3 +1,4 @@
+
 # 600 个 NLP 数据集和荣耀
 
 > 原文：<https://pub.towardsai.net/600-nlp-datasets-and-glory-4b0080bf5ab?source=collection_archive---------1----------------------->
@@ -16,7 +17,7 @@ Clark Van Der Beken 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_me
 
 ### 自然语言处理中各种任务的数据集
 
-datasets.quantumstat.com](https://datasets.quantumstat.com/) 
+datasets.quantumstat.com](https://datasets.quantumstat.com/)
 
 首先，我想提一下，今天，我们用 10 个新数据集更新了数据库，使我们在 9 月份总共获得了 600 个或 50 个新数据集！我们想借此机会感谢所有在过去一年里为 BBND 做出贡献的人，他们使这个储存库成为一个永恒的储存库。
 
@@ -63,7 +64,9 @@ quantumstat [dot] com。
 ✌✌
 
 > 每周日，我们都会对来自世界各地研究人员的 NLP 新闻和代码进行一次每周综述。
+
 > 
+
 > *如需完整报道，请关注我们的推特:*[*@ Quantum _ Stat*](http://twitter.com/Quantum_Stat)
 
 ![](img/cf8668c3143a42b6bd6292096c3552a9.png)

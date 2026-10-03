@@ -1,3 +1,4 @@
+
 # 使用 OpenCV、Python 和 dlib 进行实时面部标志检测
 
 > 原文：<https://pyimagesearch.com/2017/04/17/real-time-facial-landmark-detection-opencv-python-dlib/>
@@ -36,7 +37,6 @@ import imutils
 import time
 import dlib
 import cv2
-
 ```
 
 **第 2-9 行**导入我们需要的 Python 包。
@@ -45,12 +45,11 @@ import cv2
 
 ```py
 $ pip install --upgrade imutils
-
 ```
 
 ***注意:*** *如果您正在使用 Python 虚拟环境，请注意确保您正在正确的环境中安装/升级`imutils`。*
 
-我们还将在`imutils`中使用`VideoStream`实现，允许你以更高效的*、*更快的线程方式访问你的网络摄像头/USB 摄像头/Raspberry Pi 摄像头模块。在这篇博文中，你可以读到更多关于`VideoStream`类以及它如何实现一个更高的框架。**
+我们还将在`imutils`中使用`VideoStream`实现，允许你以更高效的*、*更快的线程方式访问你的网络摄像头/USB 摄像头/Raspberry Pi 摄像头模块。在这篇博文中，你可以读到更多关于`VideoStream`类以及它如何实现一个更高的框架。
 
 如果你想使用*视频文件*而不是*视频流*，一定要参考[这篇关于有效帧轮询的博文](https://pyimagesearch.com/2017/02/06/faster-video-file-fps-with-cv2-videocapture-and-opencv/)来自一个预先录制的视频文件，用`FileVideoStream`代替`VideoStream`。
 
@@ -66,7 +65,6 @@ ap.add_argument("-p", "--shape-predictor", required=True,
 ap.add_argument("-r", "--picamera", type=int, default=-1,
 	help="whether or not the Raspberry Pi camera should be used")
 args = vars(ap.parse_args())
-
 ```
 
 我们的脚本需要一个命令行参数，后跟第二个可选参数，每个参数的详细信息如下:
@@ -82,7 +80,6 @@ args = vars(ap.parse_args())
 print("[INFO] loading facial landmark predictor...")
 detector = dlib.get_frontal_face_detector()
 predictor = dlib.shape_predictor(args["shape_predictor"])
-
 ```
 
 下一个代码块只是处理初始化我们的`VideoStream`并允许相机传感器预热:
@@ -92,7 +89,6 @@ predictor = dlib.shape_predictor(args["shape_predictor"])
 print("[INFO] camera sensor warming up...")
 vs = VideoStream(usePiCamera=args["picamera"] > 0).start()
 time.sleep(2.0)
-
 ```
 
 我们视频处理管道的核心可以在下面的`while`循环中找到:
@@ -109,12 +105,9 @@ while True:
 
 	# detect faces in the grayscale frame
 	rects = detector(gray, 0)
-
 ```
 
-在第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第 31 行第
-
-第 35 行从我们的视频流中抓取下一帧。
+**第 35 行**从我们的视频流中抓取下一帧。
 
 然后我们预处理这个帧，将它的宽度调整为 400 像素，并将其转换为灰度(**行 36 和 37** )。
 
@@ -143,10 +136,9 @@ while True:
 	# if the `q` key was pressed, break from the loop
 	if key == ord("q"):
 		break
-
 ```
 
-在第 43 行第 43 行第 43 行第 43 行第 43 行第 43 行第 43 行第 41 行，我们对每个检测到的人脸进行循环。
+**第 43 行**，我们对每个检测到的人脸进行循环。
 
 **第 47 行**将面部标志检测器应用到面部区域，返回一个`shape`对象，我们将其转换为一个 NumPy 数组(**第 48 行**)。
 
@@ -160,7 +152,6 @@ while True:
 # do a bit of cleanup
 cv2.destroyAllWindows()
 vs.stop()
-
 ```
 
 正如你所看到的，在*图像* 中检测面部标志的[与在*视频流*中检测面部标志的](https://pyimagesearch.com/2017/04/03/facial-landmarks-dlib-opencv-python/)[之间几乎没有区别——代码中的主要区别只是涉及设置我们的视频流指针，然后轮询视频流中的帧。](https://pyimagesearch.com/2017/04/03/facial-landmarks-dlib-opencv-python/)
@@ -176,7 +167,6 @@ vs.stop()
 ```py
 $ python video_facial_landmarks.py \
 	--shape-predictor shape_predictor_68_face_landmarks.dat
-
 ```
 
 否则，如果您使用的是 Raspberry Pi，请确保将`--picamera 1`开关附加到命令中:
@@ -185,7 +175,6 @@ $ python video_facial_landmarks.py \
 $ python video_facial_landmarks.py \
 	--shape-predictor shape_predictor_68_face_landmarks.dat \
 	--picamera 1
-
 ```
 
 这是一个简短的 GIF 输出，您可以看到面部标志已经成功地实时检测到我的面部:

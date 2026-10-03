@@ -1,12 +1,12 @@
+
+
 # 如果你正考虑从现有职业转向数据科学，请阅读本文
 
 > 原文：<https://pub.towardsai.net/switching-into-data-science-from-your-existing-career-cad074cf5694?source=collection_archive---------0----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
 ## 你有我们没有的有价值的东西。
-
-![](img/3cb092a09452d419811910170a2ada53.png)
 
 图片由 Freepik 上的 Lookstudio 提供
 
@@ -14,9 +14,9 @@
 
 她一直在零售业的供应链领域工作，但对数据科学和数据驱动的决策充满热情。她一直在考虑做出改变，但对转变有多种担忧。
 
-*   当她转换到职业生涯中的一个新角色时，她觉得她必须从头开始。
-*   因为这个领域是不断发展的，她必须学习和掌握大量的技能来完成转变。
-*   她觉得自己可能不得不接受较低的薪酬，因为即使是应届毕业生也有技能，并愿意为较低的薪酬工作。
+- 当她转换到职业生涯中的一个新角色时，她觉得她必须从头开始。
+- 因为这个领域是不断发展的，她必须学习和掌握大量的技能来完成转变。
+- 她觉得自己可能不得不接受较低的薪酬，因为即使是应届毕业生也有技能，并愿意为较低的薪酬工作。
 
 我相信你也有类似的担忧。这些肯定是有效的，一个错误的决定会毁了你的职业生涯。想象一下，如果你做了所有的艰苦工作，并意识到这不是你所期望的，不值得。
 
@@ -30,13 +30,13 @@
 
 我在*任何*领域都没有 12 年以上的经验，更不用说零售业了。我的同事都没有。
 
-换个角度来看:99.9%的数据科学家没有这种经历。不到 10 年前，甚至数据科学炒作也开始发挥作用[。](https://hbr.org/2012/10/data-scientist-the-sexiest-job-of-the-21st-century)
+换个角度来看:99.9%的数据科学家没有这种经历。不到 10 年前，甚至数据科学炒作也开始发挥作用。
 
-根据[数据科学维恩图](https://www.google.com/imgres?imgurl=https://e7.pngegg.com/pngimages/936/41/png-clipart-data-science-venn-diagram-computer-science-machine-learning-science-text-scientist.png&imgrefurl=https://www.pngegg.com/en/png-crcvx&tbnid=FiKRhGwkUK26LM&vet=1&docid=DCEtPyP4PCI_xM&w=900&h=831&source=sh/x/im)，与其他领域不同，数据科学结合了计算机科学、数学/统计学和领域专业知识。因此，根据你从事的职业，你至少应该掌握其中一项技能。
+根据数据科学维恩图，与其他领域不同，数据科学结合了计算机科学、数学/统计学和领域专业知识。因此，根据你从事的职业，你至少应该掌握其中一项技能。
 
 换句话说，我对你的问题是:从你现有的职业生涯中，你已经拥有的优势是什么？停下来想一想。
 
-数据科学在大多数领域都有应用；如果你来自[医疗](https://builtin.com/artificial-intelligence/artificial-intelligence-healthcare)，[社会科学](https://www.researchgate.net/publication/325398286_How_to_Apply_Artificial_Intelligence_in_Social_Sciences)，[经济学](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7204330/)，[软件工程](https://www.sei.cmu.edu/our-work/artificial-intelligence-engineering/)，[市场营销](https://nogood.io/2020/05/26/data-science-marketing-guide/)，[会计](https://www.icaew.com/technical/business-and-management/financial-management/business-intelligence-and-management-reporting/accountants-and-data-scientists)等等，人工智能和数据科学在所有这些方面都取得了进步。
+数据科学在大多数领域都有应用；如果你来自医疗、社会科学、经济学、软件工程、市场营销、会计等等，人工智能和数据科学在所有这些方面都取得了进步。
 
 你必须意识到这些特定于你的专业领域的进步。只有当你能让面试官和商业领袖相信你的领域专长可以很容易地转化为数据科学技能时，他们才很有可能雇佣你。
 
@@ -92,12 +92,12 @@
 
 这是我们给出可操作的要点的部分。
 
-*   如果你来自另一个职业，很可能你已经有一些可以转移的技能。确定你的优势。
-*   专注于你的优势，慢慢获得其余的技能。
-*   研究你的领域和人工智能/数据科学的交集，以了解需要解决的常见问题。
-*   构想或熟悉这些问题的几种可能的解决方案。
-*   继续一个持续的学习模式。如果你不喜欢这个，你可能也不会喜欢数据科学职业。
-*   展示你的领域专长和适应能力，作为你谈判有竞争力的薪酬的优势。
+- 如果你来自另一个职业，很可能你已经有一些可以转移的技能。确定你的优势。
+- 专注于你的优势，慢慢获得其余的技能。
+- 研究你的领域和人工智能/数据科学的交集，以了解需要解决的常见问题。
+- 构想或熟悉这些问题的几种可能的解决方案。
+- 继续一个持续的学习模式。如果你不喜欢这个，你可能也不会喜欢数据科学职业。
+- 展示你的领域专长和适应能力，作为你谈判有竞争力的薪酬的优势。
 
 转型会很容易吗？不。你做完后会喜欢吗？当然了。听着，你并不孤单。许多人正在这样做。
 
@@ -108,3 +108,4 @@
 我说你可以。数据科学界认为你可以。证明我们是对的。
 
 *要获得更多关于进入数据科学、真实体验和学习的有用见解，请考虑* [***加入我的电子邮件好友私人列表*** *。*](https://friends.arunnthevapalan.com/)
+

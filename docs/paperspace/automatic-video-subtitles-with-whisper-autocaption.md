@@ -1,3 +1,5 @@
+
+
 # 使用 Whisper AutoCaption 从任何语言生成自动视频字幕
 
 > 原文：<https://blog.paperspace.com/automatic-video-subtitles-with-whisper-autocaption/>
@@ -46,8 +48,6 @@ Whisper AutoCaption 使用 MoviePy 和 Whisper 为任何视频文件自动生成
 
 <https://blog.paperspace.com/content/media/2022/10/special.mp4>
 
-
-
 [Source](https://www.youtube.com/watch?v=4jXEuIHY9ic&t=7s&ab_channel=mr.bruh)
 
 让我们首先在渐变笔记本中浏览代码，看看这是如何一起工作的。之后，我们将展示如何在应用程序中进行部署。
@@ -77,6 +77,7 @@ os._exit(00)
 #### 该功能
 
 `subtitle_video`函数为我们做了所有的工作，在正确的时间戳自动为提供的视频加上 Whisper 生成的文本字幕。
+
 这适用于 Youtube 链接和直接上传到笔记本工作区的视频。此外，它会自动缩放字幕的大小，以适应视频的大小。
 
 ```py
@@ -195,8 +196,6 @@ subtitle_video(
 
 <https://blog.paperspace.com/content/media/2022/10/modelasfas-1.mp4>
 
-
-
 [Source](https://www.youtube.com/watch?v=C-WFK7iKPb0&ab_channel=BuzzFeedCeleb)
 
 ### 部署和使用应用程序的指南
@@ -205,9 +204,14 @@ subtitle_video(
 
 #### 设置
 
+
+
+
+# 开始
+
 要开始，我们需要一个付费帐户与纸空间梯度。登录到控制台，导航到选择的项目，然后打开“部署”选项卡。单击“创建”进行新部署。
 
-在部署创建页面中，用`spec.yaml`中相应保存的值填充网页中的字段
+在部署创建页面中，用`spec.yaml`中相应保存的值填充网页中的字段。
 
 ```py
 image: paperspace/whisper-autocaption:v1.0
@@ -225,7 +229,7 @@ gradient deployments create --projectId <your id> --name <name for deployment> -
 
 让我们来看看引擎盖下运行的是什么。
 
-#### 应用代码
+## 应用代码
 
 ```py
 from __future__ import unicode_literals
@@ -404,11 +408,9 @@ def main():
 
 最后，我们使用`write_videofile`方法将字幕逐帧添加到原始输入视频的底部中央。Flask 应用程序会将我们重定向到一个页面，上面有 HTML 格式的视频。这个播放器允许右击下载。如果我们想给一个新视频加字幕，那么我们只需点击“返回主页”链接就可以重新开始。
 
-这里有一个例子，使用了《辛普森一家》电影中的同一句台词，用不同的语言重复:
+这里有一个例子，使用了《辛普森一家》电影中的同一句台词，用不同的语言重复：
 
 <https://blog.paperspace.com/content/media/2022/10/seved.mp4>
-
-
 
 [Source](https://www.youtube.com/watch?v=LfGYq5KJ80Y&t=12s&ab_channel=MovieSceneinDifferentLanguages)
 

@@ -1,3 +1,4 @@
+
 # 介绍 DataCamp 竞赛！
 
 > 原文：<https://web.archive.org/web/20230101103145/https://www.datacamp.com/blog/introducing-datacamp-competitions>
@@ -12,7 +13,7 @@
 
 ## 首届 DataCamp 数据科学大赛是什么？
 
-我们的第一次数据科学竞赛“为一家饮料公司设计促销策略[”现已开始，如果你很好奇，可以去看看。](https://web.archive.org/web/20220705003324/https://app.datacamp.com/learn/competitions/russian-alcohol-promotions)
+我们的第一次数据科学竞赛“为一家饮料公司设计促销策略”现已开始，如果你很好奇，可以去看看。
 
 ![](img/d2f8c0d4d9d00be50e55962af50d2892.png)
 
@@ -30,16 +31,16 @@ DataCamp 竞赛旨在帮助用户获得真实世界的数据科学经验，类�
 
 一旦你提交了你的分析，你就可以在你的社交媒体上和你的朋友分享你的出版物来获得投票。这也将使他们能够在更广泛的公众投票开始之前，尽早投赞成票。
 
-提交截止日期后，评审过程开始。这一步是双重的:
+提交截止日期后，评审过程开始。这一步是双重的：
 
-*   数据营学习者和其他数据科学爱好者给出版物投票，最受欢迎的将由评委评审。
-*   评委们将在接下来的一周评估这些出版物，并从中选出他们自己的前五名。
+- 数据营学习者和其他数据科学爱好者给出版物投票，最受欢迎的将由评委评审。
+- 评委们将在接下来的一周评估这些出版物，并从中选出他们自己的前五名。
 
-在“为一家饮料公司设计促销策略”的案例中:
+在“为一家饮料公司设计促销策略”的案例中：
 
-*   提交将于 2021 年 10 月 31 日下午 11:59 PT 结束，投票将于 11 月 1 日开始。在这一天，所有 workspace 笔记本出版物都将开放给更广泛的公众投票，您将能够投票支持您最喜爱的出版物，以增加其获奖的机会。
-*   投票将于 11 月 7 日结束。
-*   评委将确定 5 名获胜者，然后在 11 月 12 日宣布。
+- 提交将于 2021 年 10 月 31 日下午 11:59 PT 结束，投票将于 11 月 1 日开始。在这一天，所有 workspace 笔记本出版物都将开放给更广泛的公众投票，您将能够投票支持您最喜爱的出版物，以增加其获奖的机会。
+- 投票将于 11 月 7 日结束。
+- 评委将确定 5 名获胜者，然后在 11 月 12 日宣布。
 
 ## 什么技能水平的数据营比赛？
 
@@ -53,8 +54,8 @@ DataCamp 竞赛旨在帮助用户获得真实世界的数据科学经验，类�
 
 好奇？您可以在这里了解有关我们的[数据科学竞赛的更多信息，如果您想要一些灵感，您可以查看我们的工作空间竞赛的获奖出版物。](https://web.archive.org/web/20220705003324/https://support.datacamp.com/hc/en-us/articles/4410791195031)
 
-*   [第一名 Kok Kwang 的贷款数据](https://web.archive.org/web/20220705003324/https://tinyurl.com/5cfv44k7)
-*   [第二名 Nikolaos Christoforidis 的贷款数据](https://web.archive.org/web/20220705003324/https://tinyurl.com/4sz37tww)
-*   [第三名 Patrick Coulombe 的《优化特征工程中的高尔砝码》](https://web.archive.org/web/20220705003324/https://tinyurl.com/sazjdemc)
-*   [第四名 Renaat de Rudere 的《互联网新闻与消费者参与》](https://web.archive.org/web/20220705003324/https://tinyurl.com/xcfx3aks)
-*   [第五名——互联网新闻和消费者参与度](https://web.archive.org/web/20220705003324/https://tinyurl.com/cm6nxsbx)
+- [第一名 Kok Kwang 的贷款数据](https://web.archive.org/web/20220705003324/https://tinyurl.com/5cfv44k7)
+- [第二名 Nikolaos Christoforidis 的贷款数据](https://web.archive.org/web/20220705003324/https://tinyurl.com/4sz37tww)
+- [第三名 Patrick Coulombe 的《优化特征工程中的高尔砝码》](https://web.archive.org/web/20220705003324/https://tinyurl.com/sazjdemc)
+- [第四名 Renaat de Rudere 的《互联网新闻与消费者参与》](https://web.archive.org/web/20220705003324/https://tinyurl.com/xcfx3aks)
+- [第五名——互联网新闻和消费者参与度](https://web.archive.org/web/20220705003324/https://tinyurl.com/cm6nxsbx)

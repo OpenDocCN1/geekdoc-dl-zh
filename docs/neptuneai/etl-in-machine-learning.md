@@ -1,3 +1,4 @@
+
 # 机器学习教程中的深度 ETL——Neptune 案例研究
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/etl-in-machine-learning>
@@ -10,14 +11,14 @@
 
 在本文中，我将介绍一组构建数据基础设施的概念和过程，以及成功的数据管道的不同构件。我将重点介绍:
 
-*   **解释通用数据管道**
-*   **涉及 ML 实践的 ETL(提取、转换、加载)过程**
-*   **使用 Apache Airflow 实现数据工作流程自动化**
-*   **在 Neptune 培训和管理不同的 ML 模型解决方案**
+* **解释通用数据管道**
+* **涉及 ML 实践的 ETL(提取、转换、加载)过程**
+* **使用 Apache Airflow 实现数据工作流程自动化**
+* **在 Neptune 培训和管理不同的 ML 模型解决方案**
 
 为了让这篇文章更加实用和有指导意义，我将使用一个**信用评分**数据集来运行所有的实验。我坚信边做边学，所以让我们马上开始吧！
 
-***注*** : *完整的代码可以在我的 [Github repo](https://web.archive.org/web/20221117203556/https://github.com/aymanehachcham/ETL-Processing-ML) 中找到。不要犹豫，克隆它，自己尝试。*
+***注***：完整的代码可以在我的 [Github repo](https://web.archive.org/web/20221117203556/https://github.com/aymanehachcham/ETL-Processing-ML) 中找到。不要犹豫，克隆它，自己尝试。
 
 ## 数据管道和工作流
 
@@ -25,15 +26,15 @@
 
 高效的数据传输依赖于三个重要的模块:
 
-1.  **数据生产者**
+1. **数据生产者**
 
 数据源指向原始数据准备好被获取的地方。
 
-2.  **转换和运输工作流程**
+2. **转换和运输工作流程**
 
 ETL 子流程，涉及一堆*提取、转换和数据加载*层，将数据路由到相应的端点。
 
-3.  **数据消费者**
+3. **数据消费者**
 
 利用干净和预处理信息执行高端 taks 的最终端点。
 
@@ -51,20 +52,20 @@ ETL 子流程，涉及一堆*提取、转换和数据加载*层，将数据路�
 
 ### 数据特征
 
-*   **无担保额度的循环使用**:信用卡和个人信用额度的总余额，除了房地产，没有分期付款债务，如汽车贷款，除以信用额度的总和
-*   **年龄**:借款人的年龄，以年为单位
-*   **逾期 30-59 天未恶化的次数**:在过去 2 年中，借款人逾期 30-59 天未恶化的次数
-*   **债务比率**:每月的债务支付、赡养费、生活费用除以每月总收入
-*   **月收入**:人均月收入
-*   **未结清的信用额度和贷款数量**:未结清的贷款(汽车贷款或抵押贷款等分期付款)和信用额度(如信用卡)数量
-*   **逾期 90 天的次数**:借款人逾期 90 天或以上的次数
-*   **房地产贷款数量或额度**:包括房屋净值信用额度在内的抵押和房地产贷款数量
-*   **逾期 60-89 天的次数没有恶化**:在过去 2 年中，借款人逾期 60-89 天的次数没有恶化
-*   **被赡养人数**:家庭中除自己以外的被赡养人数(配偶、子女等)。)
+* **无担保额度的循环使用**：信用卡和个人信用额度的总余额，除了房地产，没有分期付款债务，如汽车贷款，除以信用额度的总和
+* **年龄**：借款人的年龄，以年为单位
+* **逾期 30-59 天未恶化的次数**：在过去 2 年中，借款人逾期 30-59 天未恶化的次数
+* **债务比率**：每月的债务支付、赡养费、生活费用除以每月总收入
+* **月收入**：人均月收入
+* **未结清的信用额度和贷款数量**：未结清的贷款(汽车贷款或抵押贷款等分期付款)和信用额度(如信用卡)数量
+* **逾期 90 天的次数**：借款人逾期 90 天或以上的次数
+* **房地产贷款数量或额度**：包括房屋净值信用额度在内的抵押和房地产贷款数量
+* **逾期 60-89 天的次数没有恶化**：在过去 2 年中，借款人逾期 60-89 天的次数没有恶化
+* **被赡养人数**：家庭中除自己以外的被赡养人数(配偶、子女等)。)
 
 ### 目标
 
-*   **两年内严重拖欠**:逾期拖欠 90 天或更长时间的人
+* **两年内严重拖欠**：逾期拖欠 90 天或更长时间的人
 
 该目标表明在两年的时间窗内衡量的债务人的拖欠情况。值为 1 表示借款人拖欠贷款，并且在过去 2 年中一直拖欠贷款。值为 0 表示借款人是一个好客户，并且在最近两年中按时偿还了债务。
 
@@ -72,7 +73,7 @@ ETL 子流程，涉及一堆*提取、转换和数据加载*层，将数据路�
 
 因此，我们将应用数据转换来消除所有会改变建模和训练阶段结果的差异。
 
-**现在，让我们专注于描述性分析**:
+**现在，让我们专注于描述性分析**：
 
 不出所料，目标特性高度不平衡，会导致模型训练出现严重问题。将 **86.3** %的债务人归类为不良付款人将导致模型过度适合这一特定类别，而完全忽略其他类别。
 
@@ -147,10 +148,10 @@ class DataETLManager:
 
 需要仔细研究的三种重要方法:
 
-*   extract_data():返回我们刚刚创建的信用评分数据框架
-*   fetch_columns():返回数据中的所有列
-*   data_description():如果我们想快速浏览一下数据的结构，这很有用
-*   fetch _ categorical():返回数据框中的分类值
+* `extract_data()`：返回我们刚刚创建的信用评分数据框架
+* `fetch_columns()`：返回数据中的所有列
+* `data_description()`：如果我们想快速浏览一下数据的结构，这很有用
+* `fetch_categorical()`：返回数据框中的分类值
 
 我们将把列名改得更短:
 
@@ -169,8 +170,8 @@ credit_df.columns = ['Target', 'Revolving', 'Age', '30-59PastDue', 'DbtRatio', '
 
 我们将关注两个转型阶段:
 
-*   预处理转换
-*   分析转换
+* 预处理转换
+* 分析转换
 
 这个想法是，我们绝对需要预处理传入的原始数据，消除重复，丢弃空值和缺失值。此外，进行单变量分析时，我们很快会发现许多样本的比率变量超出了范围。通常，我们需要检测和删除异常值。
 
@@ -190,9 +191,9 @@ def transform_data(self):
 
 **去除异常值:**
 
-*   年龄特征是从 0 到最大值 100 的连续变量。有某些记录，价值为零，没有意义，不能作为借款人的资格，该人必须是 18 岁的成年人。
-*   检查值大于 1 的债务和周转比率的上限和顶部编码方法，这意味着所有高于上限的值都将被删除。
-*   从模型中排除具有显著(超过 50%)缺失值的特征或记录，尤其是当缺失的程度对于数据不平衡率(相当高)来说足够重要时。
+* 年龄特征是从 0 到最大值 100 的连续变量。有某些记录，价值为零，没有意义，不能作为借款人的资格，该人必须是 18 岁的成年人。
+* 检查值大于 1 的债务和周转比率的上限和顶部编码方法，这意味着所有高于上限的值都将被删除。
+* 从模型中排除具有显著(超过 50%)缺失值的特征或记录，尤其是当缺失的程度对于数据不平衡率(相当高)来说足够重要时。
 
 ```py
 clean_credit = self.credit_scoring_df.loc[self.credit_scoring_df['Revolving'] <= 1]
@@ -200,7 +201,6 @@ clean_credit = clean_credit.loc[clean_credit['DbtRatio'] <= 1]
 clean_credit = clean_credit.loc[clean_credit['Age'] <= 100]
 clean_credit = clean_credit.loc[clean_credit['Age'] >= 18]
 clean_credit = clean_credit.loc[clean_credit['FamMemb'] < 20]
-
 ```
 
 #### 分析转换
@@ -253,15 +253,15 @@ chi_square, p_value = barlett_test(clean_scaled_df)
 (1003666.113272278, 0.0)
 ```
 
-**高度适合** : *观察到的相关性不同于单位矩阵，H0 和 H1 假设得到验证。*
+**高度适合**：*观察到的相关性不同于单位矩阵，H0 和 H1 假设得到验证。*
 
-我们将使用 factor_analyzer python 包，通过以下命令安装它:
+我们将使用 `factor_analyzer` python 包，通过以下命令安装它:
 
 ```py
 pip install factor_analyzer
 ```
 
-将数据拟合到 FactorAnalyzer 类，我们将运行 Kaiser criterion 内部统计以得出数据中的特征值。
+将数据拟合到 `FactorAnalyzer` 类，我们将运行 Kaiser criterion 内部统计以得出数据中的特征值。
 
 ```py
 from factor_analyzer import FactorAnalyzer
@@ -283,6 +283,8 @@ eigen_values
 *Eigen Values after Running Factor Analysis*
 
 绘制碎石图我们可以很容易地想象出我们需要的四个相关因素:
+
+
 
 ```py
 import matplotlib.pyplot as plt
@@ -327,19 +329,19 @@ fac_rotation.get_factor_variance()
 
 **我的观察**
 
-*   变量*30-59 过期*、*60-89 过期现在*和*num 90 延迟*在**工厂 1** 上加载高。这意味着这一因素导致借款人越来越拖欠。因此我们可以把这个因素命名为 ***财务斗争*** 。
+*   变量`30-59 过期`、`60-89 过期现在`和`num 90 延迟`在**工厂 1** 上加载高。这意味着这一因素导致借款人越来越拖欠。因此我们可以把这个因素命名为 ***财务斗争*** 。
 
 **二观察**
 
-*   变量 *DbtRatio* 、 *NumOpenLines* 和 *NumRealEstLines* 在 **Factor2** 上加载高。这意味着这一因素导致借款人承担更多的债务和更多的信贷额度。我们可以将其命名为 ***财务要求*** 。
+*   变量 `DbtRatio` 、 `NumOpenLines` 和 `NumRealEstLines` 在 **Factor2** 上加载高。这意味着这一因素导致借款人承担更多的债务和更多的信贷额度。我们可以将其命名为 ***财务要求*** 。
 
 **三观察**
 
-*   变量*年龄*、*家庭成员*和*旋转*在**因子 3** 上负载高，年龄与因子 3 成间接比例。这个因素被命名为 ***消耗性收入*** ，因为随着年龄的增长，消耗性收入也会增加。
+*   变量`年龄`、`家庭成员`和`旋转`在**因子 3** 上负载高，年龄与因子 3 成间接比例。这个因素被命名为 ***消耗性收入*** ，因为随着年龄的增长，消耗性收入也会增加。
 
 **四观察**
 
-*   变量*收入*和*家庭成员*加载到**工厂 4** 上。所以我们可以很容易地将其命名为 ***行为生活方式*** 因为随着收入的增加，我们的生活方式和我们家庭成员的生活方式也会增加。
+*   变量`收入`和`家庭成员`加载到**工厂 4** 上。所以我们可以很容易地将其命名为 ***行为生活方式*** 因为随着收入的增加，我们的生活方式和我们家庭成员的生活方式也会增加。
 
 现在我们有了 ML 分析的四个因素:
 
@@ -352,7 +354,7 @@ fac_rotation.get_factor_variance()
 
 一旦提取和转换管道形成并准备好进行部署，我们就可以开始考虑将以前的数据存储在数据库中的方法。
 
-为了简化和便于说明，我们将使用 Sql_Alchemy python 包将之前转换的数据框加载到本地 MySQL 数据库中。
+为了简化和便于说明，我们将使用 `Sql_Alchemy` python 包将之前转换的数据框加载到本地 MySQL 数据库中。
 
 ```py
 pip install SQLAlchemy
@@ -425,7 +427,7 @@ etl_dag = DAG(
 )
 ```
 
-负责运行每个 ETL 过程的 PyhtonOperators:
+负责运行每个 ETL 过程的 `PyhtonOperators`:
 
 ```py
 etl_manager = DataETLManager(DATA_PATH, 'OnlineRetail.csv')
@@ -499,9 +501,9 @@ jupyter nbextension enable --py neptune-notebooks
 
 ![ML-development-API](img/fbebb4c833672af60262b6d9cd07ba05.png)
 
-*Set up your Neptune Token from the website *
+*Set up your Neptune Token from the website*
 
-要完成设置，请在笔记本中导入 neptune 客户端库，并调用 neptune.init()方法初始化连接:
+要完成设置，请在笔记本中导入 neptune 客户端库，并调用 `neptune.init()` 方法初始化连接:
 
 ```py
 import neptune
@@ -607,6 +609,8 @@ dtest = xgb.DMatrix(x_test, label=y_test)
 
 让我们开始训练模型，并使用[Neptune XGBoost integration](https://web.archive.org/web/20221117203556/https://docs.neptune.ai/essentials/integrations/machine-learning-frameworks/xgboost)跟踪每个指标。
 
+
+
 ```py
 import xgboost as xgb
 import neptune
@@ -622,7 +626,7 @@ xgb_classifer.fit(
 neptune.stop()
 ```
 
-回到 Neptune 查看损失指标和特性重要性图:
+回到 Neptune 查看损失指标和特性重要性图：
 
 ![Charts of train and eval loss](img/53aab21fb9043ed4430c21f3b8ada323.png)
 
@@ -632,15 +636,15 @@ neptune.stop()
 
 *Feature importance graph for the 4 factors*
 
-我们甚至可以看看模型的内部估计器:XGBoost 内部使用的树的图形。
+我们甚至可以看看模型的内部估计器：XGBoost 内部使用的树的图形。
 
 [![Internal XGBoost estimators](img/37637cd366efa264f208a0655c8288b4.png)](https://web.archive.org/web/20221117203556/https://i0.wp.com/neptune.ai/wp-content/uploads/2022/10/Internal-XGBoost-estimators.png?ssl=1)
 
 *Internal XGBoost estimators (click to enlarge)*
 
-XGBoost 结果:
+## XGBoost 结果
 
-准确(性)
+准确（性）
 
 | 回忆 | 精确 | f1-分数 |  |
 | --- | --- | --- | --- |
@@ -656,9 +660,9 @@ XGBoost 结果:
 
 ### 训练模型
 
-结果:
+结果：
 
-准确(性)
+准确（性）
 
 ### 回忆
 
@@ -680,37 +684,34 @@ f1-分数
 
 |  |  |  |  |
 | --- | --- | --- | --- |
-| 三个模型的基准 | 在多次训练逻辑回归(LR)、决策树(DT)和极端梯度推进(XGBoost)以避免单一结果偏差之后，将使用每个模型的最佳执行迭代来进行比较。 |  |  |
+| 三个模型的基准 | 在多次训练逻辑回归（LR）、决策树（DT）和极端梯度推进（XGBoost）以避免单一结果偏差之后，将使用每个模型的最佳执行迭代来进行比较。 |  |  |
 
-我们看到所有的模型在准确性方面都非常接近，尽管总的来说 **XGBoost** 做得更好。最有趣的度量是 F1 分数，它更好地评估了模型在识别正确类别方面的混乱程度。 **XGBoost** 在预测正确的类别和区分“*坏*”和“*好*”债务人方面做得更好。
+我们看到所有的模型在准确性方面都非常接近，尽管总的来说 **XGBoost** 做得更好。最有趣的度量是 F1 分数，它更好地评估了模型在识别正确类别方面的混乱程度。**XGBoost** 在预测正确的类别和区分“*坏*”和“*好*”债务人方面做得更好。
 
-结论
+## 结论
 
 ![](img/3b55c843ba1c377bbd80d43ee6292f62.png)
 
 *ROC Curve and Confusion Matrix for the Decision Tree model*
 
-### 在本教程中，我们对数据科学工作中涉及的不同方面进行了全面考察，例如:
+在本教程中，我们对数据科学工作中涉及的不同方面进行了全面考察，例如：
 
-数据预处理和转换，
+- 数据预处理和转换，
+- 数据管道自动化，
+- 统计分析和降维，
+- ML 开发和培训，
+- 对多个模型变量进行基准测试并选择正确的一个，
+- 使用 Neptune 的 ML 工作流。
 
-数据管道自动化，
+我希望这篇教程对你有用，因为我已经把它设计成完全覆盖真实数据科学用例的不同方面。如果你觉得你对知识的渴望仍然需要冷却，请查看下面的参考资料。玩得开心！
 
-统计分析和降维，
+## 参考
 
-ML 开发和培训，
+- Statistical Analysis and Dimensionality reduction,
+- ML development and training,
+- Benchmarking multiple model variants and picking the right one,
+- ML workflow using Neptune.
 
-## 对多个模型变量进行基准测试并选择正确的一个，
-
-使用 Neptune 的 ML 工作流。
-
-*   我希望这篇教程对你有用，因为我已经把它设计成完全覆盖真实数据科学用例的不同方面。如果你觉得你对知识的渴望仍然需要冷却，请查看下面的参考资料。玩得开心！
-*   参考
-*   Statistical Analysis and Dimensionality reduction,
-*   ML development and training,
-*   Benchmarking multiple model variants and picking the right one,
-*   ML workflow using Neptune.
-
-I hope this tutorial was useful to you, as I’ve designed it to fully cover different aspects of real data science use-cases.  If you feel that your thirst for knowledge still needs quenching go ahead check the references below. Have fun!
+I hope this tutorial was useful to you, as I’ve designed it to fully cover different aspects of real data science use-cases. If you feel that your thirst for knowledge still needs quenching go ahead check the references below. Have fun!
 
 ### References

@@ -1,8 +1,9 @@
-# 你的生意在 AI 面前安全吗？:一个关于你的企业是否免受人工智能威胁的博客
+
+# 你的生意在 AI 面前安全吗？
 
 > 原文：<https://pub.towardsai.net/is-your-business-safe-from-ai-a-blog-on-whether-your-business-is-safe-from-ai-or-not-3c583607e93e?source=collection_archive---------5----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
 ## 你的生意真的安全吗？点击此处了解更多信息
 
@@ -12,7 +13,7 @@
 
 是时候思考人工智能将如何影响你的业务了。似乎每天我们都会听到一些即将问世的新东西，它们将改变我们做生意的方式。那么，这项新技术对您的企业有多安全呢？
 
-# 如何准备 AI
+## 如何准备 AI
 
 人工智能每天都在获得越来越多的关注。不幸的是，它也获得越来越多的恐惧和偏执。多年来，人工智能一直是工程师和科幻迷的梦想。现在，它正在变成一件真实的事情。虽然这可能会令人害怕，但有许多方法可以让您的企业为日益增长的威胁做好准备。随着你的商业生活在互联网上如此之多，你将会想要开始考虑如何保护你的商业免受人工智能的侵害。这似乎是一个巨大的问题，但有一些方法可以保护你自己免受这种日益增长的威胁。
 
@@ -24,7 +25,7 @@
 
 [附身摄影](https://unsplash.com/@possessedphotography?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍照
 
-# 如何避免被 AI 取代
+## 如何避免被 AI 取代
 
 市场充斥着人工智能(AI)是带来下一次工业革命的下一件大事的说法。但是，AI 不是科幻。人工智能是一个现实，它会一直存在，并且能够做很多事情。人工智能基本上是一个行为像人一样的计算机系统。它有能力在没有指令或程序的情况下自己学习和做决定。这是一种让计算机表现得更像人类的技术。如果你认为人工智能是遥不可及的东西，那么你需要再想想。就目前而言，人工智能已经是你日常生活的一部分。它是驱动你的 GPS、你的数字个人助理、甚至你的在线搜索结果的技术。这不再是一个疯狂的理论了。这是一个无法改变的现实。
 
@@ -38,7 +39,7 @@
 
 [附身摄影](https://unsplash.com/@possessedphotography?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍照
 
-# 如何成为人工智能的早期使用者
+## 如何成为人工智能的早期使用者
 
 人工智能(AI)和机器学习(ML)是最近的热门话题。它们越来越成为我们日常生活的一部分。什么是人工智能？人工智能是指计算机可以做通常需要人类智能的事情，例如识别图片中的对象，进行商业预测和玩游戏。机器学习是人工智能的一个子集。它是计算机在没有明确编程的情况下从数据中学习的能力。机器学习最流行的例子可能是面部识别软件。计算机科学家正在非常努力地将人工智能带到下一个水平。他们想创造能被大众使用的人工智能。他们想为大众创造人工智能。他们想为大众创造人工智能。
 
@@ -50,7 +51,7 @@
 
 由 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上的 [Alexas_Fotos](https://unsplash.com/@alexas_fotos?utm_source=medium&utm_medium=referral) 拍摄的照片
 
-> **结论**
+## 结论
 
 随着技术的不断发展，跟上最新趋势和进步非常重要。人工智能(AI)是目前备受关注的技术进步之一。我们希望这篇文章能帮助你理解人工智能的潜力以及它对当今企业的意义。如果您对贵公司如何防范 AI 有任何疑问，请联系我们。
 

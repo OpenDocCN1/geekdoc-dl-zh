@@ -1,8 +1,9 @@
+
 # 利用人工智能识别有价值的非功能性食物
 
 > 原文：<https://pub.towardsai.net/leverage-ai-to-identify-valuable-nfts-54ad1eccb98e?source=collection_archive---------1----------------------->
 
-## [NFT](https://towardsai.net/ai/nft?swcfpc=1)
+## NFT
 
 ## 不要依赖市场繁荣——利用机器学习和人工智能来充分利用 Web3 革命。
 

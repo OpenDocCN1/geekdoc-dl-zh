@@ -1,8 +1,10 @@
+
+
 # 通过情感对美国新闻进行意识形态分类
 
 > 原文：<https://pub.towardsai.net/ideology-classification-of-u-s-news-through-sentiment-37d911f31f8c?source=collection_archive---------2----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 揭露新闻提供者的党派偏见。
 
@@ -40,13 +42,14 @@
 
 Axios 是一家新闻提供商，应该“为观众和广告商提供最清晰、最智能、最高效和最值得信赖的体验。”他们声称不遵循任何意识形态。此外，他们的写作风格被描述为 Twitter 和《经济学人》的混合。
 
-政治的主要话题是政治和政策，他们的目标是成为这些话题的主要新闻来源。代表“获取可靠信息、无党派新闻和实时工具”，以“创造、通知和参与全球公民。”
+政治的主要话题是政治和政策，他们的目标是成为这些话题的主要新闻来源。代表“获取可靠信息、无党派新闻和实时工具”，以“创造、 inform 和参与全球公民。”
 
 最后，FiveThirtyEight 跟踪数据驱动的政治和体育报道，并使用常见的数据可视化和统计分析来提供独特的新闻体验。
 
 不得不承认:这是一个狂野的组合。不是你在研究论文中能找到的典型新闻提供者。那么，我为什么选择这些新闻提供商呢？
 
 *   首先，我需要一些不同于布赖特巴特新闻的新闻来源。Axios 明确表示，它不遵循任何意识形态。所以在意识形态上应该是中立的。代表无党派新闻报道的政治也是如此。对于 FiveThirtyEight，就不那么清楚了。由于他们在 2016 年大选中的报道，我采取了更左倾的立场，他们认为“[唐纳德·川普不是真正的候选人](https://fivethirtyeight.com/features/why-donald-trump-isnt-a-real-candidate-in-one-chart/)”，并给他赢得选举的机会微乎其微。
+
 *   第二，我喜欢收集更多知名左倾新闻提供商的文章，比如《纽约时报》或《华盛顿邮报》。可悲的是，我看到的提供商的网站通常基于 Javascript(而不是 HTML)，这使得我使用的方法更难提取信息。此外，许多新闻提供商有一个付费墙，不付费就不可能提取文章。
 
 在我决定了要分析哪些新闻提供商之后，我收集了这些新闻提供商的政治文章。此外，我只从 2020 年的作品中提取了有限的主题。
@@ -64,7 +67,9 @@ Axios 是一家新闻提供商，应该“为观众和广告商提供最清晰�
 该模型使用可概括的情感词典。该列表的灵感来自于著名的单词库 LIWC、ANEW 和 G.I .，但研究人员也将表情符号和俚语纳入了词典。有趣的是，它不仅依赖于每个单词的固定情感分数，还结合了语法和句法线索。举一些他们论文中的例子:
 
 *   宣传词:“这里的服务*非常好*”比“服务*很好*”有更强的正面情绪
+
 *   对比连接词:“这里的食物很棒，*但是服务很糟糕。”VADER 会感觉到一种复杂的情绪，这句话的后半部分占主导地位。*
+
 *   极性的转变:“这里的食物真的没有那么好。”虽然这句话包含了积极的词语*伟大的*，但是 VADER 可以将消极的情绪归类。
 
 尽管 VADER 不是用报纸上的文章建立起来的，但我最终决定，它的理论基础对我的分析来说是“足够好”的。
@@ -74,6 +79,7 @@ Axios 是一家新闻提供商，应该“为观众和广告商提供最清晰�
 当绘制每周文章的平均情绪时，两个惊人的见解对我来说变得很明显:
 
 *   新闻提供者之间的情感分数存在差异。与其他新闻提供商相比，FiveThirtyEight 的平均正面文章最多，而 Breitbart News 的平均负面文章最多。
+
 *   随着时间的推移，新闻提供者的情绪会有相似的发展。例如，所有新闻提供商都看到情绪得分在第 23 周和第 24 周大幅下降，随后几周有所回升。这一发现表明，一些话题或事件被 VADER 归类为比其他问题更积极或消极。例如，一个重大的不利事件可能发生在第 23 周，因为情绪得分如此之低。
 
 ![](img/def3a543fba75330f805226d8e542b32.png)
@@ -152,7 +158,7 @@ Title: "Police Cars in LA, Chicago Damaged and Destroyed by Protesters" (Breitba
 
 在我为情感和主题分析生成变量之后，我终于能够进行回归估计了。首先，我运行了一个多元线性回归，以查看主题和新闻提供者(自变量)与新闻文章的情绪(因变量)之间的关系。我使用稳健的标准误差，因为误差是异方差的。
 
-sentimentᵢ=β₀+β₁⨯dominant_topicᵢ+β₂⨯newsproviderᵢ+𝜀ᵢ
+`sentimentᵢ=β₀+β₁⨯dominant_topicᵢ+β₂⨯newsproviderᵢ+𝜀ᵢ`
 
 Axios 和 Topic 0 是基本情况，隐藏在截距系数中。
 
@@ -166,7 +172,7 @@ Axios 和 Topic 0 是基本情况，隐藏在截距系数中。
 
 因此，我决定用交互效应进行多元线性回归。通过使用互动效应，现在可以分析主导话题和新闻提供者的综合效应。此外，我仍然在估计中使用稳健的标准误差。
 
-sentimentᵢ=β₀+β₁⨯dominant_topicᵢ+β₂⨯newsproviderᵢ+β₃⨯(dominant_topicᵢ⨯newsproviderᵢ)+𝜀ᵢ[(想看输出就点这里)](https://gist.github.com/JRatschat/7c3548b8d130e3d399d7fa51edcc479c)
+`sentimentᵢ=β₀+β₁⨯dominant_topicᵢ+β₂⨯newsproviderᵢ+β₃⨯(dominant_topicᵢ⨯newsproviderᵢ)+𝜀ᵢ`[(想看输出就点这里)](https://gist.github.com/JRatschat/7c3548b8d130e3d399d7fa51edcc479c)
 
 一些主题的 p 值以及 Breitbart News 和政治没有接近常用的显著性水平。
 
@@ -208,11 +214,14 @@ Politico: 0.66
 
 尽管如此，我还是为进一步的调查做了一些基础工作。如果我有更多的时间，并且你对此感兴趣，我可以想象自己回到黑人的命也是命的话题。找到一些方法，可以客观地显示我指出的差异，这将是可怕的。
 
-如果您有任何问题或意见，请在下面留下您的反馈。另外，如果你想和我联系，你可以通过 [*LinkedIn*](http://www.linkedin.com/in/jonathan-ratschat) *联系我。*
 
-*敬请期待，下期见！*
 
-[1][https://edition . CNN . com/interactive/2019/11/opinions/fracted-States-of-America/part-one-fredrick/](https://edition.cnn.com/interactive/2019/11/opinions/fractured-states-of-america/part-one-fredrick/)
+
+如果您有任何问题或意见，请在下面留下您的反馈。另外，如果你想和我联系，你可以通过 [LinkedIn](http://www.linkedin.com/in/jonathan-ratschat) 联系我。
+
+敬请期待，下期见！
+
+[1][https://edition.cnn.com/interactive/2019/11/opinions/fractured-states-of-america/part-one-fredrick/](https://edition.cnn.com/interactive/2019/11/opinions/fractured-states-of-america/part-one-fredrick/)
 
 [2][https://en.wikipedia.org/wiki/Breitbart_News](https://en.wikipedia.org/wiki/Breitbart_News)
 

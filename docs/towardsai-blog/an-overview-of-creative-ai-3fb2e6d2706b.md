@@ -1,3 +1,4 @@
+
 # 创造性人工智能概述
 
 > 原文：<https://pub.towardsai.net/an-overview-of-creative-ai-3fb2e6d2706b?source=collection_archive---------2----------------------->
@@ -114,20 +115,26 @@ medium.com](https://medium.com/dataseries/my-favorite-free-or-free-to-audit-cour
 
 ### 这是开始学习新东西的完美时刻，为什么不从人工智能开始呢？
 
-medium.com](https://medium.com/swlh/21-amazing-youtube-channels-for-you-to-learn-ai-machine-learning-and-data-science-for-free-486c1b41b92a) [](https://towardsdatascience.com/the-top-youtube-channels-for-you-to-learn-powerbi-and-data-analytics-for-free-8f8eb434b48d) [## 这些是一些最好的 Youtube 频道，您可以在那里学习 PowerBI 和数据分析…
+
+
+[medium.com](https://medium.com/swlh/21-amazing-youtube-channels-for-you-to-learn-ai-machine-learning-and-data-science-for-free-486c1b41b92a) [](https://towardsdatascience.com/the-top-youtube-channels-for-you-to-learn-powerbi-and-data-analytics-for-free-8f8eb434b48d)
+
+## 这些是一些最好的 Youtube 频道，您可以在那里学习 PowerBI 和数据分析…
 
 ### Power BI 是一个专注于商业智能的“强大的”微软程序，您应该明确地学习如何…
 
-towardsdatascience.com](https://towardsdatascience.com/the-top-youtube-channels-for-you-to-learn-powerbi-and-data-analytics-for-free-8f8eb434b48d) [](https://towardsdatascience.com/about-reinforcement-learning-2ff0dafe9b75) [## 什么是强化学习，你能用它做什么的 9 个例子？
+[towardsdatascience.com](https://towardsdatascience.com/the-top-youtube-channels-for-you-to-learn-powerbi-and-data-analytics-for-free-8f8eb434b48d) [](https://towardsdatascience.com/about-reinforcement-learning-2ff0dafe9b75)
+
+## 什么是强化学习，你能用它做什么的 9 个例子？
 
 ### 作为我的新系列短篇小说的一部分，我将会以概述的方式探索一些有趣的话题，从…
 
-towardsdatascience.com](https://towardsdatascience.com/about-reinforcement-learning-2ff0dafe9b75) 
+[towardsdatascience.com](https://towardsdatascience.com/about-reinforcement-learning-2ff0dafe9b75)
 
-此外，我刚刚在亚马逊 上出版了一本新的电子书 [**，并且我已经开始着手在今年出版一些其他的新书……让我们保持联系，让我们一起努力。**](https://www.amazon.com/Jair-Ribeiro/e/B08RW788MS?ref_=dbs_p_ebk_r00_abau_000000)
+此外，我刚刚在亚马逊上出版了一本新的电子书，并且我已经开始着手在今年出版一些其他的新书……让我们保持联系，让我们一起努力。
 
-[](https://www.amazon.com/Jair-Ribeiro/e/B08RW788MS?ref_=dbs_p_ebk_r00_abau_000000) [## 贾伊尔·里贝罗
+[贾伊尔·里贝罗](https://www.amazon.com/Jair-Ribeiro/e/B08RW788MS?ref_=dbs_p_ebk_r00_abau_000000)
 
 ### Jair Ribeiro 出生于巴西，自 1998 年以来曾在多个国家居住过；三个女儿的父亲，他住在…
 
-www.amazon.com](https://www.amazon.com/Jair-Ribeiro/e/B08RW788MS?ref_=dbs_p_ebk_r00_abau_000000)
+[www.amazon.com](https://www.amazon.com/Jair-Ribeiro/e/B08RW788MS?ref_=dbs_p_ebk_r00_abau_000000)

@@ -1,3 +1,4 @@
+
 # 深度学习和机器学习 Python 教程的基础线性代数
 
 > 原文：<https://pub.towardsai.net/basic-linear-algebra-for-deep-learning-and-machine-learning-ml-python-tutorial-444e23db3e9e?source=collection_archive---------0----------------------->
@@ -96,7 +97,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 图 2:一个矢量积。
 
-# [数]矩阵
+# 矩阵
 
 矩阵是线性代数的重要组成部分。它存储 *m*n* 个数据元素，我们用它来计算线性方程组或线性映射。它是实值元素[ [11](https://d2l.ai/chapter_preliminaries/linear-algebra.html) ]的一个 *m*n* 元组。
 
@@ -221,8 +222,10 @@ members.towardsai.net](https://members.towardsai.net/)
 创建特征 x 和目标 y 的矩阵:
 
 ```
-import numpy as np Features
-x = np.array([[2, 1834, 1],[3, 1534, 2],[2, 962, 3]])# Target or Price
+import numpy as np
+# Features
+x = np.array([[2, 1834, 1],[3, 1534, 2],[2, 962, 3]])
+# Target or Price
 y = [8500, 9600, 258800]
 ```
 
@@ -230,7 +233,8 @@ y = [8500, 9600, 258800]
 
 ```
 # Transpose of x
-transpose_x = x.transpose()transpose_x
+transpose_x = x.transpose()
+transpose_x
 ```
 
 ![](img/f419915f5769185fb03ecffca0f48235.png)
@@ -240,7 +244,8 @@ transpose_x = x.transpose()transpose_x
 转置矩阵与原始矩阵 x 的乘法:
 
 ```
-multi_transpose_x_to_x = np.dot(transpose_x, x)multi_transpose_x_to_x
+multi_transpose_x_to_x = np.dot(transpose_x, x)
+multi_transpose_x_to_x
 ```
 
 ![](img/afa83749afbf4660ff5669ad7736e6cf.png)
@@ -250,7 +255,8 @@ multi_transpose_x_to_x = np.dot(transpose_x, x)multi_transpose_x_to_x
 转置矩阵与原始矩阵相乘的逆
 
 ```
-inverse_of_multi_transpose_x_to_x = np.linalg.inv(multi_transpose_x_to_x)inverse_of_multi_transpose_x_to_x
+inverse_of_multi_transpose_x_to_x = np.linalg.inv(multi_transpose_x_to_x)
+inverse_of_multi_transpose_x_to_x
 ```
 
 ![](img/f5267bf8903faffbdf5750c1507914ff.png)
@@ -260,7 +266,8 @@ inverse_of_multi_transpose_x_to_x = np.linalg.inv(multi_transpose_x_to_x)inverse
 转置的 x 与 y 相乘:
 
 ```
-multiplication_transposed_x_y = np.dot(transpose_x, y)multiplication_transposed_x_y
+multiplication_transposed_x_y = np.dot(transpose_x, y)
+multiplication_transposed_x_y
 ```
 
 ![](img/c5e38ab2b580ce1ea3f980cbdf6ba602.png)
@@ -270,7 +277,8 @@ multiplication_transposed_x_y = np.dot(transpose_x, y)multiplication_transposed_
 θ值的计算:
 
 ```
-theta = np.dot(inverse_of_multi_transpose_x_to_x, multiplication_transposed_x_y)theta
+theta = np.dot(inverse_of_multi_transpose_x_to_x, multiplication_transposed_x_y)
+theta
 ```
 
 ![](img/6107f5ec8f96a78ae7f1b8e8649bcb0e.png)
@@ -316,7 +324,9 @@ theta = np.dot(inverse_of_multi_transpose_x_to_x, multiplication_transposed_x_y)
 读取房价数据:
 
 ```
-import pandas as pddf = pd.read_csv('house_price.csv')df.head()
+import pandas as pd
+df = pd.read_csv('house_price.csv')
+df.head()
 ```
 
 ![](img/8670c9a704a5cf13e9ab21fe2753852b.png)
@@ -362,15 +372,18 @@ def get_covariance(value1, value2):
 def linear_regression(df):
     X = df['square_feet']
     Y = df['price']
-    m = len(X)    square_feet_mean = get_mean(X)
+    m = len(X)
+
+    square_feet_mean = get_mean(X)
     price_mean = get_mean(Y)
 
-    #variance of X
+    # variance of X
     square_feet_variance = get_variance(X)
     price_variance = get_variance(Y)
 
     covariance_of_price_and_square_feet = get_covariance(X, Y)
-    w1 = covariance_of_price_and_square_feet        float(square_feet_variance)    w0 = price_mean - w1 * square_feet_mean
+    w1 = covariance_of_price_and_square_feet / float(square_feet_variance)
+    w0 = price_mean - w1 * square_feet_mean
 
     # prediction --> Linear Equation
     prediction = w0 + w1 * X
@@ -379,7 +392,9 @@ def linear_regression(df):
     return df['price (prediction)']
 ```
 
-调用'*线性 _ 回归*'方法:
+
+
+调用`线性_回归`方法：
 
 ```
 linear_regression(df)
@@ -387,94 +402,94 @@ linear_regression(df)
 
 ![](img/44fbb481862d23ad9447a3540c54fd82.png)
 
-图 29:预测价格。
+图 29：预测价格。
 
-“线性回归”方法中使用的线性方程:
+`线性回归`方法中使用的线性方程：
 
 ![](img/8029a0e12f822a2dcf3acaafd808f1a1.png)
 
-图 30:线性回归的线性方程。
+图 30：线性回归的线性方程。
 
 # 向量范数
 
-向量范数测量向量的大小[ [5](https://www.slideserve.com/jaimie/vector-norms) ]。从根本上讲，给定变量 *x* 的大小可以用它的范数||x||来表示，范数表示两个变量 x 和 y 之间的距离，用||x-y||来表示。
+向量范数测量向量的大小[[5](https://www.slideserve.com/jaimie/vector-norms)]。从根本上讲，给定变量`x`的大小可以用它的范数`||x||`来表示，范数表示两个变量`x`和`y`之间的距离，用`||x-y||`来表示。
 
-向量范数的一般方程:
+向量范数的一般方程：
 
 ![](img/9ccc40e7d95d0a6593e33a5497ad4a11.png)
 
-图 31:向量范数方程||x||。
+图 31：向量范数方程`||x||`。
 
-这些是 p-范数的一般类别:
+这些是`p`-范数的一般类别：
 
-*   L1 标准或曼哈顿标准。
-*   L2 范数或欧几里德范数。
+- `L1`标准或曼哈顿标准。
+- `L2`范数或欧几里德范数。
 
-L1 和 L2 规范用于正则化。
+`L1`和`L2`规范用于正则化。
 
 # L1 标准还是曼哈顿标准
 
-对于 x ∈ **R^** n，定义了 **R** ^ *n* 上的 L1 范数，如图 31 所示:
+对于`x ∈ R^n`，定义了`R^n`上的`L1`范数，如图 31 所示：
 
 ![](img/b81531e869c35b6ef140c4fd631d6691.png)
 
-图 32: L1 范数或曼哈顿范数方程。
+图 32：`L1`范数或曼哈顿范数方程。
 
 ![](img/d66a0ccfef3e6444eaa8ccaad408cdbd.png)
 
-图 33: L1 标准表示法。
+图 33：`L1`标准表示法。
 
-如图 32 所示，红线代表 L1 范数方程的向量集。
+如图 32 所示，红线代表`L1`范数方程的向量集。
 
 # L2 范数或欧几里德范数
 
-x∈**r**t28】^n 的 L2 范数定义为:
+`x ∈ R^n`的`L2`范数定义为：
 
 ![](img/63ddcef3fdde7caf457d360eae39a564.png)
 
-图 34: L2 范数或欧几里德范数方程。
+图 34：`L2`范数或欧几里德范数方程。
 
 ![](img/6c7ef034b1dea5b44cf708c30a4f5ab3.png)
 
-图 35: L2 标准表示法。
+图 35：`L2`标准表示法。
 
-如图 34 所示，红线代表 L2 范数方程的向量集。
+如图 34 所示，红线代表`L2`范数方程的向量集。
 
 # 机器学习中的正则化
 
 正则化是修改损失函数以惩罚学习权重的特定值的过程。正规化有助于我们避免过度拟合。
 
-对于以下操作，它是机器学习中的一个优秀补充:
+对于以下操作，它是机器学习中的一个优秀补充：
 
-*   来处理共线性。
-*   从数据中滤除噪声。
-*   以防止过度拟合。
-*   以获得良好的性能。
+- 来处理共线性。
+- 从数据中滤除噪声。
+- 以防止过度拟合。
+- 以获得良好的性能。
 
-这些是标准的正则化技术:
+这些是标准的正则化技术：
 
-*   L1 正则化
-*   L2 正则化(岭)
+- `L1`正则化
+- `L2`正则化（岭）
 
 正则化是规范的应用。
 
 ## L1 正则化
 
-套索是一种普遍的正规化技术。其公式如图 35 所示:
+套索是一种普遍的正规化技术。其公式如图 35 所示：
 
 ![](img/8212d40167a8742a0148293dc232ee6a.png)
 
-图 36: L1 正则化方程。
+图 36：`L1`正则化方程。
 
-## L2 正则化(岭)
+## L2 正则化（岭）
 
-L2 正则化方程(岭):
+`L2`正则化方程（岭）：
 
 ![](img/6f360c33ac89a71c162a088a47cc6de1.png)
 
-图 37: L2 正则化(山脊)。
+图 37：`L2`正则化（山脊）。
 
-其中，λ =通过调整惩罚项的权重来控制复杂度的权衡。
+其中，`λ` = 通过调整惩罚项的权重来控制复杂度的权衡。
 
 # 特征提取和特征选择
 
@@ -486,7 +501,7 @@ L2 正则化方程(岭):
 
 ![](img/15161ffb9ca3c14f257dc66b53961e75.png)
 
-图 38:特征提取。
+图 38：特征提取。
 
 ## 特征选择
 
@@ -494,33 +509,33 @@ L2 正则化方程(岭):
 
 ![](img/4fdbc24da972c3a487b5185d4356f7ff.png)
 
-图 39:特性选择。
+图 39：特性选择。
 
-主要的特征提取方法有:
+主要的特征提取方法有：
 
-*   主成分分析
-*   线性判别分析(LDA)
+- 主成分分析
+- 线性判别分析（`LDA`）
 
-PCA 是一种关键的特征提取方法，了解协方差矩阵、特征值或特征向量的概念对于理解 PCA 的概念是至关重要的。
+`PCA`是一种关键的特征提取方法，了解协方差矩阵、特征值或特征向量的概念对于理解`PCA`的概念是至关重要的。
 
 # 协方差矩阵
 
-协方差矩阵是 PCA 推导的组成部分。以下概念对于计算协方差矩阵非常重要:
+协方差矩阵是`PCA`推导的组成部分。以下概念对于计算协方差矩阵非常重要：
 
-*   方差。
-*   协方差。
+- 方差。
+- 协方差。
 
 ## 差异
 
 ![](img/dcb56cd5b65ed5343198a7e5c53d6ba0.png)
 
-图 40:方差方程。
+图 40：方差方程。
 
 或者
 
 ![](img/48f2584853ff080caf71d7f6bdafee10.png)
 
-图 41:扩展形式的方差方程。
+图 41：扩展形式的方差方程。
 
 方差的局限性在于它不探究变量之间的关系。
 
@@ -530,7 +545,7 @@ PCA 是一种关键的特征提取方法，了解协方差矩阵、特征值或�
 
 ![](img/ba5c3a8f74a768efc696ef4f473196a6.png)
 
-图 42:协方差方程。
+图 42：协方差方程。
 
 # 协方差矩阵
 
@@ -538,221 +553,233 @@ PCA 是一种关键的特征提取方法，了解协方差矩阵、特征值或�
 
 ![](img/6d6b290590646442e4ecf07596dfdcce.png)
 
-图 43:协方差矩阵。
+图 43：协方差矩阵。
 
-协方差矩阵的等式:
+协方差矩阵的等式：
 
 ![](img/0e3b0fe78d2195932302baa3ff1c943b.png)
 
-图 44:协方差矩阵方程。
+图 44：协方差矩阵方程。
 
 # 特征值和特征向量
 
-特征值的定义:
+特征值的定义：
 
-> *设 m 是一个 n*n 矩阵。如果在* ***R*** *^n 中存在非零向量 x，使得 mx = λx.* ，则标量λ称为 m 的特征值
+> 设`m`是一个`n*n`矩阵。如果在`R^n`中存在非零向量`x`，使得`mx = λx`，则标量`λ`称为`m`的特征值。
 
-对于特征向量:
+对于特征向量：
 
-> *向量 x 称为λ对应的特征向量。*
+> 向量`x`称为`λ`对应的特征向量。
 
 ## 特征值和特征向量的计算
 
-设 m 为 **n*n** 矩阵，有特征值 ***λ*** *和*对应的特征向量 x .所以， **mx = *λx*** *。*这个等式可以写成如下:
+设`m`为`n*n`矩阵，有特征值`λ`和对应的特征向量`x`。所以，`mx = λx`。这个等式可以写成如下：
 
-**mx — λx *=* 0**
+`mx — λx = 0`
 
-所以，等式:
+所以，等式：
 
 ![](img/c08768e47374cab7912a1e5145c6ab4b.png)
 
-图 45:求解λ的这个方程，我们得到了 m 的所有特征值。
+图 45：求解`λ`的这个方程，我们得到了`m`的所有特征值。
 
-**例子**:
+**例子**：
 
-计算给定矩阵 ***m*** 的特征值和特征向量:
+计算给定矩阵`m`的特征值和特征向量：
 
 ![](img/a62a640d3f50e8c3f539ccce3e6f1433.png)
 
-图 46:矩阵 m。
+图 46：矩阵`m`。
 
-解决方案:
+解决方案：
 
-这里，矩阵的大小是 2。所以:
+这里，矩阵的大小是 2。所以：
 
 ![](img/eb38f450bcbc8ebbfb6fbc05fb0b99df.png)
 
-图 47:派生的第一步。
+图 47：派生的第一步。
 
 ![](img/7a33f0061a265229b5d04d674008014b.png)
 
-图 48:派生的第二步。
+图 48：派生的第二步。
 
 ![](img/075534e0e028a41c2438e301da6668ff.png)
 
-图 49:派生的第三步。
+图 49：派生的第三步。
 
 ![](img/cb09f913095c9fdeb8d7a546009abb1e.png)
 
-图 50:派生的第四步。
+图 50：派生的第四步。
 
 ![](img/0d5ba07b3272e2819f44edd1ca120f3c.png)
 
-图 51:衍生的第五步。
+图 51：衍生的第五步。
 
 ![](img/a9f012a3c315f900f2790de135a0ec42.png)
 
-图 52:推导的第六步。
+图 52：推导的第六步。
 
-这里 **m** 的特征值为 **2** 和 **-1** 。
+这里`m`的特征值为`2`和`-1`。
 
 每个特征值有多个可用的特征向量。
 
 # 正交性
 
-如果两个向量 v 和 w 的点积为零，则称它们正交[ [7](http://people.math.harvard.edu/~knill/teaching/math19b_2011/handouts/math19b_2011.pdf) ]。
+如果两个向量`v`和`w`的点积为零，则称它们正交[[7](http://people.math.harvard.edu/~knill/teaching/math19b_2011/handouts/math19b_2011.pdf)]。
 
-> ***v.w = 0***
+> `v.w = 0`
 
-示例:
+示例：
 
 ![](img/78331cb746f7590fb4977d4da576f5e2.png)
 
-图 53:正交性。
+图 53：正交性。
 
 # 标准正交集
 
-如果集合中的所有向量都是相互正交的，并且所有向量的长度都是单位长度，那么这个集合称为正交集合[ [8](https://en.wikipedia.org/wiki/Orthonormality) ]。构成一个基的标准正交集叫做标准正交基。
+如果集合中的所有向量都是相互正交的，并且所有向量的长度都是单位长度，那么这个集合称为正交集合[[8](https://en.wikipedia.org/wiki/Orthonormality)]。构成一个基的标准正交集叫做标准正交基。
 
 # 跨度
 
-设 **V** 为向量空间，其元素为 v *1* ，v *2* ，…..，v *n* ∈ V。
+设`V`为向量空间，其元素为`v1`，`v2`，...，`vn ∈ V`。
 
 这些元素的总和乘以代表图 53 所示等式的标量，所有线性组合的集合称为跨度。
 
 ![](img/e559ce30350db2aef13db467eac2a141.png)
 
-图 54:跨度方程。
+图 54：跨度方程。
 
-示例:
+示例：
 
 ![](img/82f931fdeb5962f66af82ccd058e67f4.png)
 
-图 55:三个不同的向量。
+图 55：三个不同的向量。
 
-因此:
+因此：
 
-> *Span (v1，v2，v3) = av1 + bv2 + cv3*
+> `Span(v1, v2, v3) = av1 + bv2 + cv3`
 
 ![](img/286838a38b2e6963ba1dc78e1cf5a3ed.png)
 
-图 56:跨度方程的计算。
+图 56：跨度方程的计算。
 
 # 基础
 
-向量空间的基础是一系列向量，这些向量构成一个线性独立的集合，并且跨越空间[ [9](https://en.wikibooks.org/wiki/Linear_Algebra/Basis) 。
+向量空间的基础是一系列向量，这些向量构成一个线性独立的集合，并且跨越空间[[9](https://en.wikibooks.org/wiki/Linear_Algebra/Basis)]。
 
-示例:
+示例：
 
-下面的向量序列是一个基础:
+下面的向量序列是一个基础：
 
 ![](img/58a149e8f5e90dd6130e67e07f54ff2d.png)
 
-图 57:基本表示。
+图 57：基本表示。
 
-它是线性独立的，如下所示:
+它是线性独立的，如下所示：
 
 ![](img/678808a51e3bbfdc4da02482080bf4a3.png)
 
-图 58:线性独立性。
+图 58：线性独立性。
 
 ![](img/3cc92f0973bd7df15a9f3aeb36528ce1.png)
 
-图 59:基本方程。
+图 59：基本方程。
 
 # 主成分分析
 
 主成分分析致力于合理地处理尽可能多的数据知识。这是一种降维技术。它找到方差最大的方向，并用它们来投影数据以降低维数。
 
-主成分分析的计算步骤:
+主成分分析的计算步骤：
 
-假设有一个值为 x *1* ，x *2* 的 **N*1** 向量，…..，x *m.*
+假设有一个值为`x1`，`x2`，...，`xm`的`N*1`向量。
 
-*   计算样本平均值:
+- 计算样本平均值：
 
 ![](img/69be01f71c78701f0d1e68278f7d44fe.png)
 
-图 60:样本均值方程。
+图 60：样本均值方程。
 
-*   用向量值减去样本平均值:
+- 用向量值减去样本平均值：
 
 ![](img/d523981159ea9f602ec157e0a5136171.png)
 
-图 61:减去样本均值。
+图 61：减去样本均值。
 
-*   计算样本协方差矩阵:
+- 计算样本协方差矩阵：
 
 ![](img/ee7feea5c58820d6a42f72536e4988cd.png)
 
-图 62:协方差矩阵的方程。
+图 62：协方差矩阵的方程。
 
-*   计算协方差矩阵的特征值和特征向量
+- 计算协方差矩阵的特征值和特征向量
 
 ![](img/48f34f0826ba74dd6031f66f70b3b3e1.png)
 
-图 63:特征值和特征向量。
+图 63：特征值和特征向量。
 
-*   **降维**:仅用前 k 个特征向量近似 x(k<N)。
+- **降维**：仅用前`k`个特征向量近似`x`（`k < N`）。
 
 ## 主成分分析的 Python 实现
 
-Python 实现 PCA 的主要目标是:
+`Python`实现`PCA`的主要目标是：
 
-*   实现协方差矩阵。
-*   求特征值和特征向量。
-*   从主成分分析中理解降维的概念。
+- 实现协方差矩阵。
+- 求特征值和特征向量。
+- 从主成分分析中理解降维的概念。
 
 **加载虹膜数据**
 
 ```
-import numpy as npimport pylab as plimport pandas as pdfrom sklearn import datasetsimport matplotlib.pyplot as pltfrom sklearn.preprocessing import StandardScalerload_iris = datasets.load_iris()iris_df = pd.DataFrame(load_iris.data, columns=[load_iris.feature_names])iris_df.head()
+import numpy as np
+import pylab as pl
+import pandas as pd
+from sklearn import datasets
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+
+load_iris = datasets.load_iris()
+iris_df = pd.DataFrame(load_iris.data, columns=[load_iris.feature_names])
+iris_df.head()
 ```
 
 ![](img/2bfe9e8a3fab1e0cb76722443358d975.png)
 
-图 64: Iris 数据集表格。
+图 64：`Iris`数据集表格。
 
 **标准化**
 
 对数据进行标准化总是有好处的，这样可以使数据的所有要素保持相同的比例。
 
 ```
-standardized_x = StandardScaler().fit_transform(load_iris.data)standardized_x[:2]
+standardized_x = StandardScaler().fit_transform(load_iris.data)
+standardized_x[:2]
 ```
 
 ![](img/804a33394913bc7e8614cc3d0b3854a1.png)
 
-图 65:标准化数据集。
+图 65：标准化数据集。
 
 **计算协方差矩阵**
 
 ```
-covariance_matrix_x = np.cov(standardized_x.T)covariance_matrix_x
+covariance_matrix_x = np.cov(standardized_x.T)
+covariance_matrix_x
 ```
 
 ![](img/c9d4e44101494009899128823c36349a.png)
 
-图 iris 数据集的协方差矩阵。
+图 66：`iris`数据集的协方差矩阵。
 
 **从协方差矩阵计算特征值和特征向量**
 
 ```
-eigenvalues, eigenvectors = np.linalg.eig(covariance_matrix_x)eigenvalues
+eigenvalues, eigenvectors = np.linalg.eig(covariance_matrix_x)
+eigenvalues
 ```
 
 ![](img/463d487a76c00c37e0ab6a7907d0cd5c.png)
 
-图 67:特征值阵列。
+图 67：特征值阵列。
 
 ```
 eigenvectors
@@ -760,63 +787,74 @@ eigenvectors
 
 ![](img/04a3bfe24cd9d6b1806db1a34b870fe3.png)
 
-图 68:特征向量数组。
+图 68：特征向量数组。
 
 **检查特征值的方差**
 
 ```
-total_of_eigenvalues = sum(eigenvalues)varariance = [(i / total_of_eigenvalues)*100 for i in sorted(eigenvalues, reverse=True)]varariance
+total_of_eigenvalues = sum(eigenvalues)
+varariance = [(i / total_of_eigenvalues)*100 for i in sorted(eigenvalues, reverse=True)]
+varariance
 ```
 
 ![](img/58187c6d347d980cf050d6c1b2d7b188.png)
 
-图 69:虹膜数据集特征值的方差。
+图 69：虹膜数据集特征值的方差。
 
-图 68 所示的值表示方差，分析如下:
+图 68 所示的值表示方差，分析如下：
 
-*   第一成分= 72.96%
-*   第二成分= 22.85%
-*   第三部分= 3.5%
-*   第四成分= 0.5%
+- 第一成分 = 72.96%
+- 第二成分 = 22.85%
+- 第三部分 = 3.5%
+- 第四成分 = 0.5%
 
 因此，**第三**和**第四**组件分别具有非常低的方差。这些都可以放下。因为这些组件不能增加任何价值。
 
 **仅取第一和第二组件并整形**
 
 ```
-eigenpairs = [(np.abs(eigenvalues[i]), eigenvectors[:,i]) for i in range(len(eigenvalues))]# Sorting from Higher values to lower valueeigenpairs.sort(key=lambda x: x[0], reverse=True)eigenpairs
+eigenpairs = [(np.abs(eigenvalues[i]), eigenvectors[:,i]) for i in range(len(eigenvalues))]
+
+# Sorting from Higher values to lower value
+eigenpairs.sort(key=lambda x: x[0], reverse=True)
+eigenpairs
 ```
 
 ![](img/34f950fdd03374d6a4a51989003590a1.png)
 
-图 70:特征对的结果。
+图 70：特征对的结果。
 
 **执行 Eigenparis 的矩阵称重**
 
 ```
-matrix_weighing = np.hstack((eigenpairs[0][1].reshape(4,1),eigenpairs[1][1].reshape(4,1)))matrix_weighing
+matrix_weighing = np.hstack((eigenpairs[0][1].reshape(4,1),eigenpairs[1][1].reshape(4,1)))
+matrix_weighing
 ```
 
 ![](img/5d4ba8c6a77d9a7de2d2eb505c1423d4.png)
 
-图 71:矩阵加权的结果。
+图 71：矩阵加权的结果。
 
-将标准化矩阵乘以矩阵权重:
+将标准化矩阵乘以矩阵权重：
 
 ```
-Y = standardized_x.dot(matrix_weighing)Y
+Y = standardized_x.dot(matrix_weighing)
+Y
 ```
 
 ![](img/97b57973694ee847cb8a954e8e4a7b82.png)
 
-图 72:产品结果。
+图 72：产品结果。
 
 **绘图**
 
 ```
-plt.figure()target_names = load_iris.target_names
-y = load_iris.targetfor c, i, target_name in zip("rgb", [0, 1, 2], target_names):
-    plt.scatter(Y[y==i,0], Y[y==i,1], c=c, label=target_name)plt.xlabel('PCA 1')
+plt.figure()
+target_names = load_iris.target_names
+y = load_iris.target
+for c, i, target_name in zip("rgb", [0, 1, 2], target_names):
+    plt.scatter(Y[y==i,0], Y[y==i,1], c=c, label=target_name)
+plt.xlabel('PCA 1')
 plt.ylabel('PCA 2')
 plt.legend()
 plt.title('PCA')
@@ -825,39 +863,39 @@ plt.show()
 
 ![](img/5df7e7bee18a9264c34402f57e29ceb1.png)
 
-图 73:第一个数据集的 PCA 1 和 PCA 2 的绘制结果。
+图 73：第一个数据集的`PCA 1`和`PCA 2`的绘制结果。
 
 # 矩阵分解或矩阵分解
 
 矩阵分解或因式分解也是机器学习中使用的线性代数的重要组成部分。基本上，它是将矩阵分解成矩阵的乘积。
 
-有几种矩阵分解技术，如 LU 分解、奇异值分解(SVD)等。
+有几种矩阵分解技术，如`LU`分解、奇异值分解（`SVD`）等。
 
 **奇异值分解**
 
-这是一种降维技术。根据奇异值分解矩阵:
+这是一种降维技术。根据奇异值分解矩阵：
 
-设 M 是一个矩形矩阵，可以分解成三个矩阵的乘积——(1)正交矩阵(U)，(2)对角矩阵(S)，和(3)正交矩阵(V)的转置。
+设`M`是一个矩形矩阵，可以分解成三个矩阵的乘积——（1）正交矩阵（`U`），（2）对角矩阵（`S`），和（3）正交矩阵（`V`）的转置。
 
 ![](img/8961edd3f2cb97370c34786533a79581.png)
 
-图 74:矩阵的三个乘积。
+图 74：矩阵的三个乘积。
 
 # 结论
 
 机器学习和深度学习已经建立在数学概念的基础上。一个广阔的数学领域被用来建立算法和计算数据。
 
-线性代数是研究向量[ [10](https://math.libretexts.org/Bookshelves/Linear_Algebra) ]以及操纵向量的若干规则。它是一个关键的基础设施，它涵盖了机器学习的许多领域，如线性回归、分类变量中的一键编码、用于降维的 PCA(主成分分析)、用于推荐系统的矩阵分解。
+线性代数是研究向量[[10](https://math.libretexts.org/Bookshelves/Linear_Algebra)]以及操纵向量的若干规则。它是一个关键的基础设施，它涵盖了机器学习的许多领域，如线性回归、分类变量中的一键编码、用于降维的`PCA`（主成分分析）、用于推荐系统的矩阵分解。
 
 深度学习完全基于线性代数和微积分。它也用于多种优化技术，如梯度下降、随机梯度下降等。
 
 矩阵是线性代数的重要组成部分，我们用它来简洁地表示线性方程组、线性映射等。此外，向量是唯一的对象，可以加在一起并与标量相乘，从而产生另一个类似的对象。任何建议或反馈对于继续改进都至关重要。如果你有任何问题，请在评论中告诉我们。
 
-**免责声明:**本文中表达的观点仅代表作者个人，不代表卡耐基梅隆大学或其他(直接或间接)与作者相关的公司的观点。这些文章并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
+**免责声明：** 本文中表达的观点仅代表作者个人，不代表卡耐基梅隆大学或其他（直接或间接）与作者相关的公司的观点。这些文章并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
 
 通过[向艾](https://towardsai.net/)发布
 
-# 资源:
+# 资源：
 
 [Google colab 实现](https://colab.research.google.com/drive/1WhzsrEQ-JatDbaaJ81Wh8aYY9jqGWdsw?usp=sharing)。
 
@@ -865,26 +903,28 @@ plt.show()
 
 线性代数，潜入深度学习，[https://d2l.ai/chapter_preliminaries/linear-algebra.html](https://mktg.best/llmqk)
 
+
+
 # 参考
 
-[1]线性代数，维基百科，[https://en.wikipedia.org/wiki/Linear_algebra](https://en.wikipedia.org/wiki/Linear_algebra)
+[1] 线性代数，维基百科，[https://en.wikipedia.org/wiki/Linear_algebra](https://en.wikipedia.org/wiki/Linear_algebra)
 
-[2]欧几里得空间，维基百科，[https://en.wikipedia.org/wiki/Euclidean_space](https://en.wikipedia.org/wiki/Euclidean_space)
+[2] 欧几里得空间，维基百科，[https://en.wikipedia.org/wiki/Euclidean_space](https://en.wikipedia.org/wiki/Euclidean_space)
 
-[3]用于超度量搜索的高维 Simplexes，Richard Connor，Lucia Vadicamo，Fausto Rabitti，ResearchGate，[https://www . research gate . net/publication/318720793 _ High-Dimensional _ simple xes _ for _ super metric _ Search](https://www.researchgate.net/publication/318720793_High-Dimensional_Simplexes_for_Supermetric_Search)
+[3] 用于超度量搜索的高维 Simplexes，Richard Connor，Lucia Vadicamo，Fausto Rabitti，ResearchGate，[https://www.researchgate.net/publication/318720793_High-Dimensional_Simplexes_for_Supermetric_Search](https://www.researchgate.net/publication/318720793_High-Dimensional_Simplexes_for_Supermetric_Search)
 
-[4] ML |线性回归中的正规方程，GeeksforGeeks，[https://www . geeks forgeeks . org/ML-Normal-Equation-in-Linear-Regression/](https://www.geeksforgeeks.org/ml-normal-equation-in-linear-regression/)
+[4] ML | 线性回归中的正规方程，GeeksforGeeks，[https://www.geeksforgeeks.org/ml-normal-equation-in-linear-regression/](https://www.geeksforgeeks.org/ml-normal-equation-in-linear-regression/)
 
-[5]https://www.slideserve.com/jaimie/vector-norms[石溪大学计算机科学系 CSE541 的 Roger Crawfis 的矢量规范](https://www.slideserve.com/jaimie/vector-norms)
+[5] 石溪大学计算机科学系 CSE541 的 Roger Crawfis 的矢量规范，[https://www.slideserve.com/jaimie/vector-norms](https://www.slideserve.com/jaimie/vector-norms)
 
-[6]方差估计模拟，莱斯大学在线统计书，[http://Online Stat Book . com/2/summaring _ distributions/Variance _ est . html](http://onlinestatbook.com/2/summarizing_distributions/variance_est.html)
+[6] 方差估计模拟，莱斯大学在线统计书，[http://onlinestatbook.com/2/summarizing_distributions/variance_est.html](http://onlinestatbook.com/2/summarizing_distributions/variance_est.html)
 
-[7]哈佛大学奥利弗·克尼尔第十七讲:正交性[http://people . math . Harvard . edu/~ knill/teaching/math 19b _ 2011/讲义/math19b_2011.pdf](http://people.math.harvard.edu/~knill/teaching/math19b_2011/handouts/math19b_2011.pdf)
+[7] 哈佛大学奥利弗·克尼尔第十七讲：正交性，[http://people.math.harvard.edu/~knill/teaching/math19b_2011/handouts/math19b_2011.pdf](http://people.math.harvard.edu/~knill/teaching/math19b_2011/handouts/math19b_2011.pdf)
 
-[8]标准正交，维基百科，[https://en.wikipedia.org/wiki/Orthonormality](https://en.wikipedia.org/wiki/Orthonormality)
+[8] 标准正交，维基百科，[https://en.wikipedia.org/wiki/Orthonormality](https://en.wikipedia.org/wiki/Orthonormality)
 
-[9]线性代数/基础，Wikibooks，[https://en.wikibooks.org/wiki/Linear_Algebra/Basis](https://en.wikibooks.org/wiki/Linear_Algebra/Basis)
+[9] 线性代数/基础，Wikibooks，[https://en.wikibooks.org/wiki/Linear_Algebra/Basis](https://en.wikibooks.org/wiki/Linear_Algebra/Basis)
 
-[10]线性代数，LibreTexts，[https://math.libretexts.org/Bookshelves/Linear_Algebra](https://math.libretexts.org/Bookshelves/Linear_Algebra)
+[10] 线性代数，LibreTexts，[https://math.libretexts.org/Bookshelves/Linear_Algebra](https://math.libretexts.org/Bookshelves/Linear_Algebra)
 
-[11]线性代数，潜入深度学习，阿斯顿·张，扎克·c·利普顿，，亚历克斯·j·斯莫拉，
+[11] 线性代数，潜入深度学习，阿斯顿·张，扎克·c·利普顿，亚历克斯·j·斯莫拉

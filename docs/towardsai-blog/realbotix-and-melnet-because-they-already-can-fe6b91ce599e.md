@@ -1,8 +1,8 @@
+
+
 # Realbotix 和 MelNet……因为他们已经可以了
 
 > 原文：<https://pub.towardsai.net/realbotix-and-melnet-because-they-already-can-fe6b91ce599e?source=collection_archive---------1----------------------->
-
-![](img/77a03c64e0f9f8dcdaf6bf51d4f94594.png)
 
 在 15 世纪，人体模型是一种真人大小的玩偶，具有固定的关节式四肢，进化成支持裁缝的工作。
 
@@ -18,9 +18,7 @@
 
 如果你没有意识到的话，Realbotix 是数学中长期趋势和进化人类专注于创造多种伪装的人工形式的结合。除了在这种情况下，由于语音识别、机器人、模式分析和材料方面的技术进步，他们可以模仿语音反应，并假装“移情”。
 
-或许类似于第九届围棋大师李·塞多尔(Lee Sedol)对 AlphaGo 的“创造力”的惊叹，根据《好奇》杂志最近关于 DeepMind 的 AlphaGo 的观点[帖子](https://curiousnews.tech/the-art-of-go-and-the-art-of-dont-bother/)。
-
-![](img/be34032f117bee0a3875c917be35d01b.png)
+或许类似于第九届围棋大师李·塞多尔(Lee Sedol)对 AlphaGo 的“创造力”的惊叹，根据《好奇》杂志最近关于 DeepMind 的 AlphaGo 观点[帖子](https://curiousnews.tech/the-art-of-go-and-the-art-of-dont-bother/)。
 
 现在，这是技术进化的一个方面，经常是在没有需求，没有问题，甚至没有市场的情况下创造发明或改变。
 
@@ -67,3 +65,4 @@ Realbotix 可能已经在寻求利用*发布的* MelNet advancement 来提供机
 [1]拉丁文的倒置 *Ignoramus et ignorabimus。事实上，因 DeepMind 而出名的戴密斯·哈萨比斯最近引用了这句话来强调他在人工智能方面的成就，以帮助克服人类知识的局限性。*
 
 *原发布于*[*https://curious news . tech*](https://curiousnews.tech/realbotix-and-melnet-because-they-already-can/)*。*
+

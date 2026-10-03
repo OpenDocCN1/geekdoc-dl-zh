@@ -1,3 +1,5 @@
+
+
 # 登录强化学习框架——你需要知道什么
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/logging-in-reinforcement-learning-frameworks>
@@ -6,17 +8,17 @@
 
 在我的前一篇文章中，我讨论了如何理解强化学习代理，以及在训练和调试期间应该记录什么以及为什么要记录。
 
-在本教程中，**我将向您展示日志如何在不同的框架中工作，以及如何轻松地向它们添加您自己的日志记录器**(我将以 Neptune 为例)。框架包括 [Acme](https://web.archive.org/web/20221206025247/https://github.com/deepmind/acme) 、 [RLlib](https://web.archive.org/web/20221206025247/https://docs.ray.io/en/master/rllib.html) 、 [SpinningUp](https://web.archive.org/web/20221206025247/https://spinningup.openai.com/en/latest/) 和[稳定基线](https://web.archive.org/web/20221206025247/https://stable-baselines.readthedocs.io/en/master/)。
+在本教程中，**我将向您展示日志如何在不同的框架中工作，以及如何轻松地向它们添加您自己的日志记录器**（我将以 Neptune 为例）。框架包括 [Acme](https://web.archive.org/web/20221206025247/https://github.com/deepmind/acme)、[RLlib](https://web.archive.org/web/20221206025247/https://docs.ray.io/en/master/rllib.html)、[SpinningUp](https://web.archive.org/web/20221206025247/https://spinningup.openai.com/en/latest/) 和[稳定基线](https://web.archive.org/web/20221206025247/https://stable-baselines.readthedocs.io/en/master/)。
 
 我创建了一个 GitHub 存储库，里面有本教程的所有补充材料[在这里](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging)。
 
 ## 强化学习中的登录方法
 
-有两种最常见的日志记录方法，我称之为**“存储然后记录”**和**“现在写”**(一语双关)**。**
+有两种最常见的日志记录方法，我称之为**“存储然后记录”**和**“现在写”**（一语双关）。
 
 ## 存储然后记录
 
-在这种方法中，**您首先在运行时存储指标，在指定的时间间隔(比如每 10 000 个时间步长)之后，您计算这些指标的聚合统计信息并记录它们**。
+在这种方法中，**您首先在运行时存储指标，在指定的时间间隔（比如每 10 000 个时间步长）之后，您计算这些指标的聚合统计信息并记录它们**。
 
 原则上，这意味着您可以存储，例如，跨许多集的集回报，并汇总结果以获得跨存储值的平均集回报。
 
@@ -24,13 +26,13 @@
 
 这种日志记录方法可以在旋转上升和稳定基线框架中找到。
 
-### **旋转起来**
+### 旋转起来
 
 在 spin Up 中，更容易看到“存储然后记录”的方法，因为代码非常简单，所以我们将使用它来描述这种方法，然后我将讨论如何将这样的自定义日志程序添加到上述两个框架中。
 
-### **示例中的“存储然后记录”**
+### 示例中的“存储然后记录”
 
- **下面是旋转(纪元)记录器 API。我删掉了不太重要的代码。
+下面是旋转（纪元）记录器 API。我删掉了不太重要的代码。
 
 ```py
 class Logger:
@@ -82,13 +84,15 @@ class Logger:
         [...]
 ```
 
-可以看到，logger 有三个主要方法: *store* 、 *log_tabular、*和 *dump_tabular* 。
+可以看到，logger 有三个主要方法：`store`、`log_tabular` 和 `dump_tabular`。
 
-*   ***存储*** 每次被调用的数量要汇总并计算日志。它只是存储值，如剧集回报或一些学习指标，用于未来的计算。
-*   ***log_tabular*** 在 epoch 结束时被调用，记录存储的指标的统计数据。您可以选择记录平均值和标准差(参数 *average_only=False* )，或仅记录平均值(参数 *average_only=True* )，或另外记录最小值和最大值(参数 *with_min_and_max=True* )。
-*   ***dump_tabular*** 在命令行中完成操作并打印日志。**这是为计算的统计数据添加您的自定义目的地的地方，例如将它们发送到 Neptune。**
+- **`store`** 每次被调用的数量要汇总并计算日志。它只是存储值，如剧集回报或一些学习指标，用于未来的计算。
 
-现在让我们看一下在旋转 VPG 实现中使用“存储然后记录”方法和 EpochLogger 的代码示例(同样，为了清楚起见，稍微做了修改和删减)。
+- **`log_tabular`** 在 epoch 结束时被调用，记录存储的指标的统计数据。您可以选择记录平均值和标准差（参数 `average_only=False`），或仅记录平均值（参数 `average_only=True`），或另外记录最小值和最大值（参数 `with_min_and_max=True`）。
+
+- **`dump_tabular`** 在命令行中完成操作并打印日志。**这是为计算的统计数据添加您的自定义目的地的地方，例如将它们发送到 Neptune。**
+
+现在让我们看一下在旋转 VPG 实现中使用“存储然后记录”方法和 `EpochLogger` 的代码示例（同样，为了清楚起见，稍微做了修改和删减）。
 
 ```py
 def update():
@@ -121,11 +125,11 @@ for epoch in range(epochs):
     logger.dump_tabular()
 ```
 
-### **定制记录器**
+### 定制记录器
 
-正在旋转的日志程序存在于 *logx.py* 文件中，不幸的是，没有简单的方法来覆盖它以将日志发送到 Neptune。在其设计中非常简单的旋转是非常硬编码的，这阻碍了在不修改原始代码的情况下扩展它的能力。也就是说，我为你修改了代码，你可以从[这里](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/spinning_up)得到。在链接中，您还可以找到一个示例运行脚本。
+正在旋转的日志程序存在于 `logx.py` 文件中，不幸的是，没有简单的方法来覆盖它以将日志发送到 Neptune。在其设计中非常简单的旋转是非常硬编码的，这阻碍了在不修改原始代码的情况下扩展它的能力。也就是说，我为你修改了代码，你可以从[这里](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/spinning_up)得到。在链接中，您还可以找到一个示例运行脚本。
 
-要使用日志程序，请用上面提供的实现替换正在运行的代码中的 *logx.py* 文件(在[安装](https://web.archive.org/web/20221206025247/https://spinningup.openai.com/en/latest/user/installation.html#installing-spinning-up)期间克隆的)。然后，您可以在启动中运行任何现有的代理，如下所示:
+要使用日志程序，请用上面提供的实现替换正在运行的代码中的 `logx.py` 文件（在[安装](https://web.archive.org/web/20221206025247/https://spinningup.openai.com/en/latest/user/installation.html#installing-spinning-up)期间克隆的）。然后，您可以在启动中运行任何现有的代理，如下所示：
 
 ```py
 import gym
@@ -146,12 +150,11 @@ logger_kwargs = dict(output_dir='path/to/output_dir',
                      neptune_experiment=experiment)
 
 ppo(env_fn=env_fn, ac_kwargs=ac_kwargs, steps_per_epoch=5000, epochs=250, logger_kwargs=logger_kwargs)
-
 ```
 
 更多信息请参见 Spinning Up 网站的[运行实验](https://web.archive.org/web/20221206025247/https://spinningup.openai.com/en/latest/user/running.html#launching-from-scripts)部分。
 
-### **稳定基线**
+### 稳定基线
 
 稳定基线是一个更高级的框架，就日志记录方法而言，它在本质上非常类似于向上旋转，但是，与向上旋转相比，它是可扩展的。[在这里](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/stable_baselines)你可以找到我为你准备的 Neptune 记录器代码和运行示例。你可以根据自己的需要进行调整。
 
@@ -189,10 +192,9 @@ logger_ = logger.Logger.CURRENT
 logger_.output_formats.append(NeptuneLogger(experiment))
 
 ...further training code...
-
 ```
 
-您可以在此找到更多关于培训稳定基线代理[的信息。](https://web.archive.org/web/20221206025247/https://stable-baselines.readthedocs.io/en/master/guide/quickstart.html)
+您可以在此找到更多关于培训稳定基线代理[的信息](https://web.archive.org/web/20221206025247/https://stable-baselines.readthedocs.io/en/master/guide/quickstart.html)。
 
 ## 现在写
 
@@ -202,29 +204,29 @@ logger_.output_formats.append(NeptuneLogger(experiment))
 
 在命令行中查看每一集的打印值将是一场噩梦。但是只要我们使用像 Neptune 这样的实验跟踪工具，这并不是什么大问题。
 
-Neptune 将获取所有这些细粒度的值，对它们进行平均，并将它们与最大值和最小值一起呈现在可解释的图表上(如图 1 中的阴影区域所示)。
+Neptune 将获取所有这些细粒度的值，对它们进行平均，并将它们与最大值和最小值一起呈现在可解释的图表上（如图 1 中的阴影区域所示）。
 
 ![RL visualization Neptune](img/3d8c227e4d35b0c04071498749ce1312.png)
 
-*Figure 1\. DDPG’s critic loss on the Y-axis and timesteps on the X-axis. The agent was trained on the Humanoid MuJoCo environment.*
+*Figure 1\. DDPG's critic loss on the Y-axis and timesteps on the X-axis. The agent was trained on the Humanoid MuJoCo environment.*
 
-### **过滤器**
+### 过滤器
 
 如果您仍然希望手动修复日志中差异较大的问题，可以使用过滤器。
 
 过滤器是记录器上的包装器，它在记录值之前对值进行一些转换。
 
-对于 Acme，我为你准备了两个。一个用于值平滑(参见本系列讲座的[指数加权移动平均线](https://web.archive.org/web/20221206025247/https://www.youtube.com/watch?v=lAq96T8FkTw)，或 EMA，来自吴恩达)，另一个用于计算聚集统计数据，如“存储然后记录”。
+对于 Acme，我为你准备了两个。一个用于值平滑（参见本系列讲座的[指数加权移动平均线](https://web.archive.org/web/20221206025247/https://www.youtube.com/watch?v=lAq96T8FkTw)，或 EMA，来自吴恩达），另一个用于计算聚集统计数据，如“存储然后记录”。
 
 所有这些最好用一个例子来描述，所以让我们跳到极致。
 
-### **极致**
+### 极致
 
 和以前一样，我将使用两者中更简单的框架来介绍这种方法。然后我们将讨论自定义记录器和过滤器的实现。
 
-### **示例中的“现在写”**
+### 示例中的“现在写”
 
- **下面是取自 Acme *EnvironmentLoop* 类的“立即编写”方法(为了清楚起见，稍作修改)。
+下面是取自 Acme `EnvironmentLoop` 类的“立即编写”方法（为了清楚起见，稍作修改）。
 
 ```py
 def run_episode():
@@ -252,13 +254,16 @@ def run_episode():
     logger.write(result)
 ```
 
+
+
+
 如您所见，记录器是一个简单的对象。每集之后，你把结果写到里面。结果是一个字典，其中的键是日志名，值是度量。没什么复杂的。
 
-### **定制记录器**
+## 定制记录器
 
-让我们来看看我为您准备的自定义 Neptune 日志程序代码和过滤器。记录器和过滤器在示例运行脚本旁的[处](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/acme)可用。
+让我们来看看我为您准备的自定义 Neptune 日志程序代码和过滤器。记录器和过滤器在示例运行脚本旁的[此处](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/acme)可用。
 
-#### **记录器**
+### 记录器
 
 ```py
 import collections
@@ -267,8 +272,10 @@ import re
 import acme.utils.loggers as acme_loggers
 import acme.utils.tree_utils as acme_tree
 import numpy as np
+
 class NeptuneLogger(acme_loggers.base.Logger):
     """Neptune logger for Acme.
+
     Args:
         prefix (string): The string used to prefix data keys in a name of a log.
           Can be None in which case no prefix is used.
@@ -294,20 +301,22 @@ class NeptuneLogger(acme_loggers.base.Logger):
                 self._experiment.log_metric(prefixed_key, value)
 ```
 
-这很简单，你只需要实现一个方法--如 Neptune 记录器所示。
+这很简单，你只需要实现一个方法——如 Neptune 记录器所示。
 
 现在让我们跳到过滤器。
 
-#### **平滑滤波器**
+### 平滑滤波器
 
 ```py
 class SmoothingFilter(acme_loggers.base.Logger):
     """Logger which writes to another logger, smoothing matching data.
+
     Args:
         to (Logger): An object to which the current object will forward the
           original data and its results when `write` is called.
         smoothing_regex (string): A regex of data keys which should be smoothed.
         smoothing_coeff (float): A desired smoothing strength between 0 and 1.
+
     Note:
         For example values of regex = 'return' and coeff = 0.99 will calculate
         the running average of all data which contain 'return' in their key.
@@ -346,22 +355,24 @@ class SmoothingFilter(acme_loggers.base.Logger):
         self._to.write(values_)
 ```
 
-您将一个正则表达式传递给平滑过滤器，**它将平滑匹配正则表达式**的日志值。您还可以使用 *smoothing_coeff* 参数在 0 和 1 之间控制平滑强度。
+您将一个正则表达式传递给平滑过滤器，它将平滑匹配正则表达式的日志值。您还可以使用`smoothing_coeff`参数在 0 和 1 之间控制平滑强度。
 
-例如，regex = 'return '和 coeff = 0.99 的值将计算键中包含' return '的所有数据的移动平均值。它是根据:平均值= 0.99 *平均值+ 0.01 *值来计算的。还应用了长度为 10 的预热期(参见代码中的注释)。它有助于解决 EMA 上[链接的](https://web.archive.org/web/20221206025247/https://www.youtube.com/watch?v=lWzo8CajF5s)讲座中描述的不准确的早期值。
+例如，`regex = 'return'`和`coeff = 0.99`的值将计算键中包含`'return'`的所有数据的移动平均值。它是根据：平均值 = 0.99 * 平均值 + 0.01 * 值来计算的。还应用了长度为 10 的预热期（参见代码中的注释）。它有助于解决 EMA 上[链接的](https://web.archive.org/web/20221206025247/https://www.youtube.com/watch?v=lWzo8CajF5s)讲座中描述的不准确的早期值。
 
-注意，一个正则表达式可以很容易地用“or”操作符匹配多个不同的指标名称(在这里阅读更多)。
+注意，一个正则表达式可以很容易地用"or"操作符匹配多个不同的指标名称（[在此处阅读更多](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/acme)）。
 
-#### **聚集过滤器**
+### 聚集过滤器
 
 ```py
 class AggregateFilter(acme_loggers.base.Logger):
     """Logger which writes to another logger, aggregating matching data.
+
     Args:
         to (Logger): An object to which the current object will forward the
           aggregated data when `dump` is called.
         aggregate_regex (string): A regex of data keys which should be
           aggregated.
+
     Note:
         For not matched keys the last value will be forwarded.
     """
@@ -397,11 +408,11 @@ class AggregateFilter(acme_loggers.base.Logger):
         self._cache.clear()
 ```
 
-**这个非常类似于“存储然后记录”方法**的行为。方法 *write* 不会立即记录这些值，而是存储它们。然后，您还有一个方法 *dump* 来计算聚合统计数据，如 average、std。戴夫。、min 和 max，并将它们写入过滤器包装的记录器。
+这个非常类似于"存储然后记录"方法的行为。方法`write`不会立即记录这些值，而是存储它们。然后，您还有一个方法`dump`来计算聚合统计数据，如平均值、标准差、最小值、最大值，并将它们写入过滤器包装的记录器。
 
-有关详细信息，请参见此代码和以前的过滤器代码。此外，[在这里](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/acme)您将找到一个完整的示例，说明如何使用我们的定制记录器和过滤器运行 Acme 培训和评估。
+有关详细信息，请参见此代码和以前的过滤器代码。此外，[在此处](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/acme)您将找到一个完整的示例，说明如何使用我们的定制记录器和过滤器运行 Acme 培训和评估。
 
-#### 如何做到这一切？
+### 如何做到这一切？
 
 您可以通过包装记录器来使用过滤器。请看下面的摘录。
 
@@ -447,7 +458,13 @@ def make_logger(experiment,
     return logger
 ```
 
-然后，使用这个方法为代理、训练循环和评估循环创建记录器。下面我包括了代码片段，完整的运行示例是[这里是](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/blob/master/acme/run_d4pg.py)。
+然后，使用这个方法为代理、训练循环和评估循环创建记录器。下面我包括了代码片段，完整的运行示例[在此处](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/blob/master/acme/run_d4pg.py)。
+
+
+
+### D4PG 示例
+
+以下代码展示了如何使用 Acme 框架配置并运行 D4PG 智能体：
 
 ```py
 [...]
@@ -489,7 +506,7 @@ def make_logger(experiment,
 
 您将在 repo 中找到关于运行 Acme 的更多信息，包括示例，[在这里](https://web.archive.org/web/20221206025247/https://github.com/deepmind/acme/tree/master/examples)。
 
-### **RLlib**
+### RLlib
 
 与稳定基线的情况一样，RLlib 是一个更高级的框架，它使用与 Acme 相同的日志记录策略。我为您提供了允许您将 Neptune 日志添加到 RLlib 的代码。[在这里](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging/tree/master/rllib)您将找到日志程序代码和示例运行脚本。让我们先看看伐木工。
 
@@ -501,21 +518,37 @@ class NeptuneLogger(tune.logger.Logger):
     """RLlib Neptune logger.
     Example usage:
     ```
+
     import ray
+
     from ray import tune
+
     ray.init()
+
     tune.run(
+
         "PPO",
+
         stop={"episode_reward_mean": 200},
+
         config={
+
             "env": "CartPole-v0",
+
             "num_gpus": 0,
+
             "num_workers": 1,
+
             "lr": tune.grid_search([0.01, 0.001, 0.0001]),
+
             "logger_config": {"neptune_project_name": '<user name>/sandbox'},
+
         },
+
         loggers=tune.logger.DEFAULT_LOGGERS + (NeptuneLogger,),
+
     )
+
     ```py
     """
 
@@ -576,7 +609,7 @@ class NeptuneLogger(tune.logger.Logger):
         neptune.stop()
 ```
 
-上面的海王星记录器的例子可能看起来很可怕，但它真的不是。它所做的只是从嵌套的结果字典中访问 list_to_traverse 中列出的日志。在这个过程中，它会为每个值添加前缀，这些值是根据原始嵌套数据结构中的键构建的。然后它会处理值数据类型，瞧！请随意复制这段代码，并根据您的日志需求进行修改。
+上面的海王星记录器的例子可能看起来很可怕，但它真的不是。它所做的只是从嵌套的结果字典中访问`list_to_traverse`中列出的日志。在这个过程中，它会为每个值添加前缀，这些值是根据原始嵌套数据结构中的键构建的。然后它会处理值数据类型，瞧！请随意复制这段代码，并根据您的日志需求进行修改。
 
 下面你可以看到如何添加您的自定义记录器到 RLlib 培训。
 
@@ -605,4 +638,4 @@ tune.run(
 
 现在你有了它，两种日志方法和四个框架。[在这里](https://web.archive.org/web/20221206025247/https://github.com/piojanu/RLlogging)你会发现所有的代码与示例运行脚本。
 
-玩得开心，祝你的 RL 实验好运！****
+玩得开心，祝你的 RL 实验好运！

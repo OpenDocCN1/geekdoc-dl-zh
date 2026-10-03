@@ -1,3 +1,5 @@
+
+
 # 艾面临再老化
 
 > 原文：<https://pub.towardsai.net/ai-face-re-aging-c6446be94d92?source=collection_archive---------5----------------------->
@@ -59,6 +61,10 @@ FRAN 模型概述。左图:U-Net 模型，用于生成再老化的预测掩膜�
 ## 参考
 
 Loss 等人，DisneyResearch，2022: FRAN，[https://studios . Disney research . com/2022/11/30/production-ready-face-re-age-for-visual-effects/](https://studios.disneyresearch.com/2022/11/30/production-ready-face-re-aging-for-visual-effects/)
+
 甘斯解释:[https://youtu.be/ZnpZsiy_p2M](https://youtu.be/ZnpZsiy_p2M)
+
 山姆:[https://yuval-alaluf.github.io/SAM/](https://yuval-alaluf.github.io/SAM/)
+
 不和:[https://www.louisbouchard.ai/learn-ai-together/](https://www.louisbouchard.ai/learn-ai-together/)
+

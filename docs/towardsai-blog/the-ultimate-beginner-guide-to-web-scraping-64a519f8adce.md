@@ -1,8 +1,9 @@
+
 # 网页抓取的最终初学者指南
 
 > 原文：<https://pub.towardsai.net/the-ultimate-beginner-guide-to-web-scraping-64a519f8adce?source=collection_archive---------0----------------------->
 
-## [网页抓取](https://towardsai.net/p/category/web-scraping)
+## 网页抓取
 
 ## 一步一步的教程，为傻瓜提供 Python 代码。
 
@@ -10,7 +11,7 @@
 
 约翰·施诺布里奇在 Unsplash 上的照片
 
-在这篇文章中，我将带你了解一些简单的自制工具，它们可以自动阅读网站，并为你总结关于你的名人或其他任何东西的信息:网络抓取。
+在这篇文章中，我将带你了解一些简单的自制工具，它们可以自动阅读网站，并为你总结关于你的名人或其他任何东西的信息：网络抓取。
 
 # 什么是网页抓取？
 
@@ -22,11 +23,11 @@ Web 抓取，也称为 web 采集或 web 数据提取，是一种用于从网站
 
 ![](img/a4cfcdaef0abfc7da1c3ea06a251c919.png)
 
-来自互联网电影数据库的信息是一个臭名昭著的地方，在那里你会找到，例如 2020 年的前 100 名明星([https://www.imdb.com/list/ls025814950](https://www.imdb.com/list/ls082599715/))。让我们用它来说明网页抓取。
+来自互联网电影数据库的信息是一个臭名昭著的地方，在那里你会找到，例如 2020 年的前 100 名明星（<https://www.imdb.com/list/ls025814950>）。让我们用它来说明网页抓取。
 
 ![](img/c30118661e6ca7450fa9d0669196f73c.png)
 
-图片来自 IMDb——2020 年最佳电影明星([来源](https://www.imdb.com/list/ls082599715/))
+图片来自 IMDb——2020 年最佳电影明星（[来源](https://www.imdb.com/list/ls082599715/)）
 
 # 如何用 Python 下载一个网页？
 
@@ -38,7 +39,7 @@ Web 抓取，也称为 web 采集或 web 数据提取，是一种用于从网站
 
 每个星号都在一个`<div>`元素中描述，其 class 属性设置为`lister-item mode-detail`。在该元素中，女演员的名字 Ana 出现在类为`lister-item-header`的元素的`<a>`标签中。
 
-你可能还会注意到安娜名字上的一个链接，这个链接把我们带到了她的个人资料页面([https://www.imdb.com/name/nm1869101/?ref_=nmls_hd](https://www.imdb.com/name/nm1869101/?ref_=nmls_hd))，在那里可以找到关于她的更多信息。
+你可能还会注意到安娜名字上的一个链接，这个链接把我们带到了她的个人资料页面（<https://www.imdb.com/name/nm1869101/?ref_=nmls_hd>），在那里可以找到关于她的更多信息。
 
 # 如何用 Python 从 HTML 代码中提取数据？
 

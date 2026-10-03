@@ -1,8 +1,9 @@
-# 实验 11.2 MNIST 深度卷积神经网络
 
 # 实验 11.2 MNIST 深度卷积神经网络
 
-```
+## 实验 11.2 MNIST 深度卷积神经网络
+
+```python
 # Lab 11 MNIST and Deep learning CNN
 import tensorflow as tf
 import random

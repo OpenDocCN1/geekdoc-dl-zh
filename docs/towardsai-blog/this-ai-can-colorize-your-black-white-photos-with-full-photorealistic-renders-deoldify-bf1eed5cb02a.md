@@ -1,8 +1,9 @@
+
 # 这个人工智能可以为你的黑白照片着色，呈现出真实的照片效果！(解密)
 
 > 原文：<https://pub.towardsai.net/this-ai-can-colorize-your-black-white-photos-with-full-photorealistic-renders-deoldify-bf1eed5cb02a?source=collection_archive---------0----------------------->
 
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
+## 深度学习
 
 ## 这种方法被称为 DeOldify，几乎适用于任何图片。如果你不相信我，你甚至可以免费亲自尝试一下，正如我将在本文中展示的那样。
 
@@ -40,13 +41,15 @@ DeOldify 是一种彩色化和恢复旧黑白图像甚至电影胶片的技术�
 
 如果你喜欢我的工作并想支持我，我会非常感谢你在我的社交媒体频道上关注我:
 
-*   支持我的最好方式就是跟随我上[](https://medium.com/@whats_ai)**。**
-*   **订阅我 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。**
-*   **在 [**LinkedIn**](https://www.linkedin.com/company/what-is-artificial-intelligence) 上关注我的项目**
-*   **一起学 AI，加入我们的 [**Discord 社区**](https://discord.gg/SVse4Sr) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！***
+* 支持我的最好方式就是跟随我上 [Medium](https://medium.com/@whats_ai)。
+* 订阅我 [YouTube 频道](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)。
+* 在 [LinkedIn](https://www.linkedin.com/company/what-is-artificial-intelligence) 上关注我的项目。
+* 一起学 AI，加入我们的 [Discord 社区](https://discord.gg/SVse4Sr)，分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！
 
-****参考文献:****
+## 参考文献
 
-**GitHub，带完整代码，深度讲解，还有 Colabs:[https://github.com/jantic/DeOldify](https://github.com/jantic/DeOldify)
-免费 DeepAI 图像着色 API 使用 DeOldify:[https://deepai.org/machine-learning-model/colorizer](https://deepai.org/machine-learning-model/colorizer)
-my heritage 着色工具(deol dify 可用的最好版本，已付费):[https://www.myheritage.com/incolor](https://www.myheritage.com/incolor)**
+GitHub，带完整代码，深度讲解，还有 Colabs: <https://github.com/jantic/DeOldify>
+
+免费 DeepAI 图像着色 API 使用 DeOldify: <https://deepai.org/machine-learning-model/colorizer>
+
+MyHeritage 着色工具（DeOldify 可用的最好版本，已付费）: <https://www.myheritage.com/incolor>

@@ -1,3 +1,4 @@
+
 # 在谷歌云上创建资源的 6 分钟咒语
 
 > 原文：<https://pub.towardsai.net/6-minutes-mantra-to-create-computing-resources-on-google-cloud-4d3b9dcfdb9f?source=collection_archive---------2----------------------->
@@ -158,4 +159,5 @@ Google Cloud Deployment Manager 允许我们定义一个包含所有资源的模
 > 编码快乐！！
 
 如果你发现有改进的地方，请随时提出修改建议。我会很快赶上你的。在那之前，呆在家里，注意安全！
+
 如果您想联系，**在**[**LinkedIn**](https://www.linkedin.com/in/ritheesh-baradwaj-yellenki-8a6988173/)**上联系我。**

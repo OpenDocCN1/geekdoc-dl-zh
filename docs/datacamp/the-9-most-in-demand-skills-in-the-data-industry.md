@@ -1,3 +1,5 @@
+
+
 # 数据行业最受欢迎的 9 项技能
 
 > 原文：<https://web.archive.org/web/20230101102924/https://www.datacamp.com/blog/the-9-most-in-demand-skills-in-the-data-industry>
@@ -10,7 +12,7 @@
 
 自从大数据兴起以来，对数据专业人员的需求一直很大。由于这一趋势没有放缓的迹象，我们重点介绍了一些业内最受欢迎的数据技能。
 
-## 1.Python 技能
+## 1. Python 技能
 
 Python 是一种流行的开源编程语言，也是数据专业人员的必备技能。2017 年，福布斯[报道](https://web.archive.org/web/20220810142550/https://www.forbes.com/sites/jeffkauflin/2017/01/08/the-10-technical-skills-with-explosive-growth-in-job-demand/?sh=72a390b04f5c)Python 经历了比前一年 456%的增长率，这一飞跃部分归因于该语言对数据行业的适用性。
 
@@ -26,7 +28,7 @@ Python 是一种流行的开源编程语言，也是数据专业人员的必备�
 
 从我们的在线课程开始您的 Python 之旅，[Python 简介](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/intro-to-python-for-data-science)或[Python 数据科学简介](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-data-science-in-python)。
 
-## 2.SQL 和 NoSQL 技能
+## 2. SQL 和 NoSQL 技能
 
 虽然 SQL 从 60 年代就已经存在，但它的重要性不能低估，它在今天的相关性也不能低估。根据 Emsi 的研究，仅在 2021 年 5 月，就有 [217，968 个独特的职位发布](https://web.archive.org/web/20220810142550/https://www.economicmodeling.com/2021/06/25/skill-spotlight-sql/)列出了 SQL。
 
@@ -42,23 +44,23 @@ SQL 代表结构化查询语言。这个数据-工业本质有一个重要的工
 
 通过 SQL 简介的[开始你的关系数据库查询技能，或者在 SQL 关系数据库简介](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-sql)的[中学习如何创建你自己的数据库。接下来，掌握](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-relational-databases-in-sql) [NoSQL 概念](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/nosql-concepts)。
 
-## 3.r 技能
+## 3. R 技能
 
 R 是一种统计工具，是全球学术研究的首选语言。由于它在数据任务中的灵活性和多功能性，它在数据行业中也有很高的使用率。
 
 R 最初是由统计学家为统计计算而构建的，可用于探索、建模和可视化数据。它还可以处理、存储和分析数据，并执行统计建模。
 
-r 是许多机器学习工程师、数据科学家和分析师的首选语言。因此，有大量的包和库支持数据专业人员的工作并扩展 R 的功能。例如，在 2017 年，Revolution Analytics [注意到](https://web.archive.org/web/20220810142550/https://blog.revolutionanalytics.com/2017/01/cran-10000.html)在综合 R 分析网络(CRAN)上有超过 10，000 个包，这是一个 R 工具的公共存储库。
+R 是许多机器学习工程师、数据科学家和分析师的首选语言。因此，有大量的包和库支持数据专业人员的工作并扩展 R 的功能。例如，在 2017 年，Revolution Analytics [注意到](https://web.archive.org/web/20220810142550/https://blog.revolutionanalytics.com/2017/01/cran-10000.html)在综合 R 分析网络(CRAN)上有超过 10，000 个包，这是一个 R 工具的公共存储库。
 
 在撰写本文时(2022 年 6 月)，R 在 Pluralsight 的[技术指数](https://web.archive.org/web/20220810142550/https://www.pluralsight.com/tech-index)数据中占据领先地位，该指数每月聚合数十亿个数据点，以揭示增长率和各种技术工具和技能的受欢迎程度。
 
 不仅仅是需求，R 技能也是 IT 和数据行业收入最高的技能之一。
 
-### 发展你的休闲技能
+### 发展你的 R 技能
 
-在我们的[R](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/free-introduction-to-r)入门课程中发现基础知识，然后在[中级 R](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/intermediate-r) 中更上一层楼。接下来，在[tidy verse](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-the-tidyverse)简介中学习一套专用的 R 工具如何帮助你争论和可视化数据。
+在我们的[R](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/free-introduction-to-r)入门课程中发现基础知识，然后在[中级 R](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/intermediate-r) 中更上一层楼。接下来，在[tidyverse](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-the-tidyverse)简介中学习一套专用的 R 工具如何帮助你争论和可视化数据。
 
-## 4.数据可视化技能
+## 4. 数据可视化技能
 
 数据包含秘密，数据专业人员的工作是提取秘密并将其转换为每个人都能理解的格式。
 
@@ -74,7 +76,7 @@ r 是许多机器学习工程师、数据科学家和分析师的首选语言。
 
 参加[数据可视化的免费介绍](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/data-visualization-for-everyone)或阅读 DataCamp 的全系列[数据可视化课程](https://web.archive.org/web/20220810142550/https://www.datacamp.com/search?q=data+visualization&tab=courses&facets%5Btopic%5D%5B%5D=Data+Visualization)。从 plotly 到 Power BI，您将找到涵盖您首选工具和技术的课程。
 
-## 5.机器学习和自然语言处理(NLP)技能
+## 5. 机器学习和自然语言处理(NLP)技能
 
 到 2029 年，全球机器学习市场预计将达到令人印象深刻的 2090 亿美元，对拥有这些类型数据技能的人的需求也相应增加。
 
@@ -92,7 +94,7 @@ r 是许多机器学习工程师、数据科学家和分析师的首选语言。
 
 在[Python 自然语言处理简介](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-natural-language-processing-in-python)中，了解 Python 如何帮助您从文本中获得洞察力，或者在[R 自然语言处理简介](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-natural-language-processing-in-r)中，将您的 R 技能提升到一个新的水平。
 
-## 6.亚马逊网络服务(AWS)和云驱动的计算技能
+## 6. 亚马逊网络服务(AWS)和云驱动的计算技能
 
 随着公共和私人组织收集和存储的数据比以往任何时候都多，他们需要一种聪明的方法来管理海量信息，这种方法不需要庞大的现场服务器(或相关的维护成本)。
 
@@ -108,7 +110,7 @@ r 是许多机器学习工程师、数据科学家和分析师的首选语言。
 
 通过我们的无代码课程深入了解基础知识:[面向所有人的云计算](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/cloud-computing-for-everyone)和 [AWS 云概念](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/aws-cloud-concepts)。接下来，在[Python 中的 AWS Boto 简介](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/introduction-to-aws-boto-in-python)中学习如何优化你的工作流。
 
-## 7.提取、转换、加载(ETL)技能
+## 7. 提取、转换、加载(ETL)技能
 
 数据工程技能非常抢手。DICE 的 [2020 年技术工作报告](https://web.archive.org/web/20220810142550/https://techhub.dice.com/Dice-2020-Tech-Job-Report.html)显示，数据工程是增长最快的工作，甚至超过了数据科学。提取、转换和加载(ETL)是一项数据工程技能，可以帮助我们高效地处理大数据。
 
@@ -122,13 +124,13 @@ ETL 意味着从一系列结构化和非结构化来源收集数据，并使其�
 
 通过我们的[Python 中的 ETL](https://web.archive.org/web/20220810142550/https://www.datacamp.com/courses/etl-in-python)课程，了解如何创建您自己的数据管道，在该课程中，您将了解如何高效地提取、转换数据，并将数据加载到您公司常用的系统中。
 
-## 8.统计技能
+## 8. 统计技能
 
 虽然你不需要统计学或数学的硕士或博士学位来处理数据，但对几个关键概念的扎实理解是很重要的。
 
 统计学作为一个领域是关于收集、组织、分析和解释信息的，所以你可以看到数理统计和数据科学实践之间有一个重要的交叉。
 
-了解某些统计原理和统计技术意味着数据专业人员可以构建'['稳健的](https://web.archive.org/web/20220810142550/https://www.datacamp.com/podcast/robust-data-science-with-statistical-modeling)'数学和统计模型，并正确理解他们正在分析的数据。
+了解某些统计原理和统计技术意味着数据专业人员可以构建[稳健的](https://web.archive.org/web/20220810142550/https://www.datacamp.com/podcast/robust-data-science-with-statistical-modeling)数学和统计模型，并正确理解他们正在分析的数据。
 
 如果你想提高你的数学能力，目标是掌握重要性、概率、假设检验和回归的工作知识。
 
@@ -140,7 +142,7 @@ ETL 意味着从一系列结构化和非结构化来源收集数据，并使其�
 
 DataCamp 提供了 70 多门侧重于[统计和概率](https://web.archive.org/web/20220810142550/https://www.datacamp.com/search?q=statistics&tab=courses&facets%5Btopic%5D%5B%5D=Probability+%26+Statistics)的课程，所以你可以挑选你喜欢的技术，温习你的统计技术。
 
-## 9.人工智能技能
+## 9. 人工智能技能
 
 知道如何使用和微调人工智能工具可以将数据专业人员变成分析专家，能够比没有人工智能帮助的人更快地整理和分析庞大的数据集。
 
@@ -158,13 +160,16 @@ ZDNet 报道称，每个月大约有 10，000 个人工智能和数据科学职�
 
 例如，如果没有对机器学习的扎实理解，你就不可能成为一名机器学习工程师。同样，如果没有良好的 SQL 和 NoSQL 工作知识，你也找不到数据库管理员的工作。另一方面，对于入门级的数据分析师工作，您可能不需要高级 ETL 技能。
 
-那么每个数据角色中哪些技能最重要呢？看看下面的信息图:
+那么每个数据角色中哪些技能最重要呢？看看下面的信息图：
+
+
+
 
 ![data role skills infographic](img/e42c156c5cc1afcd81fcfd6283a3de24.png)
 
 ## 结论
 
-数据行业正在蓬勃发展，世界各地都需要数据专业人员。获得你梦想中的数据工作是发展雇主寻求的核心技能的问题——查看 DataCamp Jobs 上的[最新数据工作以了解更多。](https://web.archive.org/web/20220810142550/https://www.datacamp.com/data-jobs)
+数据行业正在蓬勃发展，世界各地都需要数据专业人员。获得你梦想中的数据工作是发展雇主寻求的核心技能的问题——查看 DataCamp Jobs 上的[最新数据工作以了解更多](https://web.archive.org/web/20220810142550/https://www.datacamp.com/data-jobs)。
 
 无论您是想在数据管道的分析端，还是在云中开发数据架构和系统，或者构建高级 NLP 工具，DataCamp 都可以帮助您实现这一目标。
 

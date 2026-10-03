@@ -1,8 +1,10 @@
+
+
 # 用 Keras 微调浅层网络进行有效的图像分类
 
 > 原文：<https://blog.paperspace.com/fine-tuning-shallow-networks-keras/>
 
-具有广泛深度架构的神经网络通常包含数百万个参数，这使得训练它们在计算上既昂贵又耗时。在本教程中，我们将使用 DenseNet 实现最先进的图像分类性能，最初只有一个隐藏层。在这项研究中，我们系统地调整了隐藏层中神经元的数量，并在基准图像分类数据集上训练了我们的模型。这项研究表明，建立更深层次的神经网络并不总是必要的；相反，更重要的是关注每层神经元的正确数量。
+具有广泛深度架构的神经网络通常包含数百万个参数，这使得训练它们在计算上既昂贵又耗时。在本教程中，我们将使用`DenseNet`实现最先进的图像分类性能，最初只有一个隐藏层。在这项研究中，我们系统地调整了隐藏层中神经元的数量，并在基准图像分类数据集上训练了我们的模型。这项研究表明，建立更深层次的神经网络并不总是必要的；相反，更重要的是关注每层神经元的正确数量。
 
 您可以跟随代码并从 [ML Showcase](https://ml-showcase.paperspace.com/projects/fine-tuning-shallow-neural-networks-with-keras) 中免费运行它。
 
@@ -22,12 +24,14 @@
 
 时尚-MNIST 数据集包含 60，000 个训练和 10，000 个测试 28×28 像素灰度图像，跨越 10 个类别$[3]$。据马等报道，AlexNet 在时尚数据集上的准确率为 86.43% $[4]$。
 
-关于 AlexNet 输入的说明(从[到此处](https://www.learnopencv.com/understanding-alexnet/#:~:text=The%20input%20to%20AlexNet%20is,of%20size%20256%C3%97256.)):
+关于 AlexNet 输入的说明(从[到此处](https://www.learnopencv.com/understanding-alexnet/#:~:text=The%20input%20to%20AlexNet%20is,of%20size%20256%C3%97256.))：
 
 > AlexNet 的输入是大小为 256×256 的 RGB 图像。这意味着训练集中的所有图像和所有测试图像的大小都需要为 256×256。
 
 > 如果输入图像不是 256×256，则需要将其转换为 256×256，然后再用于训练网络。为此，将较小的尺寸调整为 256，然后裁剪生成的图像以获得 256×256 的图像。
+
 > ...
+
 > 如果输入图像是灰度图像，则通过复制单通道以获得 3 通道 RGB 图像，将其转换为 RGB 图像。
 
 我们将在本文中为每一步提供相应的代码片段。我们将 Keras 用于实现目的。注意你可以在 Gradient 上免费运行代码[。](https://ml-showcase.paperspace.com/projects/fine-tuning-shallow-neural-networks-with-keras)
@@ -45,7 +49,7 @@ print('x_test.shape =',x_test.shape)
 print('y_test.shape =',y_test.shape) 
 ```
 
-预期产出:
+预期产出：
 
 ```py
 x_train.shape = (60000, 28, 28)
@@ -63,7 +67,7 @@ num_classes = np.unique(y_test).shape[0]
 print('num_classes =', num_classes) 
 ```
 
-预期产出:
+预期产出：
 
 ```py
 num_classes = 10 
@@ -71,14 +75,14 @@ num_classes = 10
 
 #### 数据准备
 
-归一化数据集中＄[ 0，1]$范围内的每个图像矩阵中的值:
+归一化数据集中＄[ 0，1]$范围内的每个图像矩阵中的值：
 
 ```py
 x_train_norm = x_train/255
 x_test_norm = x_test/255 
 ```
 
-密集网络期望输入形状为(batch_size，width，height，channel)。因此，扩展了训练和测试数据集的维度:
+密集网络期望输入形状为(batch_size，width，height，channel)。因此，扩展了训练和测试数据集的维度：
 
 ```py
 final_train_imageset = np.expand_dims(x_train_norm, axis = 3)
@@ -93,7 +97,7 @@ print('y_train2.shape =', y_train2.shape)
 print('y_test2.shape =', y_test2.shape) 
 ```
 
-预期产出:
+预期产出：
 
 ```py
 final_train_imageset.shape = (60000, 28, 28, 1)
@@ -112,7 +116,7 @@ print('final_train_label.shape =',final_train_label.shape)
 print('final_test_label.shape =',final_test_label.shape) 
 ```
 
-预期产出:
+预期产出：
 
 ```py
 final_train_label.shape = (60000, 10)
@@ -129,9 +133,9 @@ final_test_label.shape = (10000, 10)
 
 Fig 1\. A generic Dense network with single hidden layer.
 
-在图 1 中，我们已经可视化了带有一个隐藏层的通用 DenseNet 结构。它包含三层:输入层、隐藏层和输出层。在输入层，28×28 像素的图像被提供给网络。输出层具有对应于十个类别的十个神经元。我们根据图像中的总像素数来调整隐藏层中神经元的数量。一幅图像有 28×28 (784)个像素。我们开始用相当于总像素数 1%的神经元数量( *n* )来训练我们的模型，也就是只有 7 个神经元(784×0.01)。然后，我们逐渐增加了 78 (10%)、392 (50%)和 784 (100%)个神经元。隐藏层的输出在输出层之前被展平。
+在图 1 中，我们已经可视化了带有一个隐藏层的通用 DenseNet 结构。它包含三层：输入层、隐藏层和输出层。在输入层，28×28 像素的图像被提供给网络。输出层具有对应于十个类别的十个神经元。我们根据图像中的总像素数来调整隐藏层中神经元的数量。一幅图像有 28×28 (784)个像素。我们开始用相当于总像素数 1%的神经元数量( *n* )来训练我们的模型，也就是只有 7 个神经元(784×0.01)。然后，我们逐渐增加了 78 (10%)、392 (50%)和 784 (100%)个神经元。隐藏层的输出在输出层之前被展平。
 
-设置必要的参数和变量:
+设置必要的参数和变量：
 
 ```py
 percentile = 1.0 # 1.0, 0.5, 0.1, 0.01
@@ -155,7 +159,7 @@ checkpointer_name = "weights.Dense.Fashion.nLayers"+str(NUM_LAYERS)+".nNeurons"+
 
 总的来说，我们对隐藏层使用了 50%的落差( *d* )。然而，在两种情况下，我们应用了 80%的压降来减少过度拟合。每个隐藏单元在没有任何激活功能的情况下进行测试，并且有一个 ReLU 激活。在最后一层，我们应用 softmax 激活作为分类器。此外，在所有情况下，我们用零初始化偏差，并使用`glorot_uniform`作为内核初始化器。它有助于网络更快地收敛到最优解。所有的任务都是用 Keras 函数 API 实现的。
 
-选择激活功能列表:
+选择激活功能列表：
 
 ```py
 def dense_activation():
@@ -173,7 +177,7 @@ def dense_activation():
 
 对于隐层中相应的 7、78、392 和 784 个神经元，可训练参数的总数约为 54K、611K、3M 和 6.1M。没有不可训练的参数。我们抽取 10%的训练数据进行验证，并继续训练每个模型，直到有 50 个连续的时期验证损失没有改善。
 
-型号代码:
+型号代码：
 
 ```py
 from keras.layers import *
@@ -196,7 +200,7 @@ model = Model(inputs=inputs, outputs=outputs)
 model.summary() 
 ```
 
-结构应该如下所示:
+结构应该如下所示：
 
 ```py
 Model: "functional_9"
@@ -219,7 +223,7 @@ Non-trainable params: 0
 _________________________________________________________________ 
 ```
 
-定义一些广泛使用的优化器:
+定义一些广泛使用的优化器：
 
 ```py
 optimizer_1 = keras.optimizers.RMSprop(lr = LEARNING_RATE, epsilon=EPSILON)
@@ -227,7 +231,7 @@ optimizer_2 = keras.optimizers.Adam(lr = LEARNING_RATE, epsilon=EPSILON, beta_1=
 optimizer_3 = keras.optimizers.SGD(lr = LEARNING_RATE, momentum=0.85) 
 ```
 
-让我们选择 Adam optimizer 并编译模型:
+让我们选择 Adam optimizer 并编译模型：
 
 ```py
 model.compile(
@@ -237,7 +241,10 @@ model.compile(
 ) 
 ```
 
-设置模型检查指针:
+设置模型检查指针：
+
+
+
 
 ```py
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
@@ -253,7 +260,7 @@ checkpointer_best = ModelCheckpoint(filepath = checkpointer_name,
 early_stopping = EarlyStopping(monitor='val_loss', patience=early_stop_after_epochs) 
 ```
 
-训练模型:
+训练模型：
 
 ```py
 list_callbacks = [checkpointer_best, early_stopping]
@@ -267,28 +274,28 @@ history = model.fit(final_train_imageset, final_train_label,
                     ) 
 ```
 
-### 单层 DenseNet 的性能评价
+## 单层 DenseNet 的性能评价
 
-现在，加载训练好的模型，并使用测试集进行评估:
+现在，加载训练好的模型，并使用测试集进行评估：
 
 ```py
 model_loaded = load_model(checkpointer_name)
 result = model_loaded.evaluate(final_test_imageset, final_test_label) 
 ```
 
-我们在表 1(下面)中总结了我们的实验结果。
+我们在表 1（下面）中总结了我们的实验结果。
 
 ![](img/e5ee2012af181df99c8bc8650dce52f4.png)
 
 Table 1\. Performance evaluation for the applied single-layer models in comparison to AlexNet (accuracy 86.43%).
 
-由于单层模型中最高的测试准确度(86.20%)和最低的测试损失(0.39)是用 392 个神经元(具有 ReLU 激活)实现的，因此我们用 392 个神经元训练模型，其中 80%的神经元在激活和未激活的情况下都丢失。需要注意的一点是，就测试准确性而言，第二好的模型也是 392 个神经元；但是，没有激活(84.69%)。
+由于单层模型中最高的测试准确度（86.20%）和最低的测试损失（0.39）是用 392 个神经元（具有 ReLU 激活）实现的，因此我们用 392 个神经元训练模型，其中 80% 的神经元在激活和未激活的情况下都丢失。需要注意的一点是，就测试准确性而言，第二好的模型也是 392 个神经元；但是，没有激活（84.69%）。
 
-最后，对于丢失率为 80%的 392 个隐藏神经元，在没有激活的 377 个时期内，相应的测试准确度、测试丢失率、精确度和召回率分别为 86.36%、0.38%、88.77%和 84.55%。然而，在 ReLU 激活的情况下，仅 68 个时期的相应结果分别为 84.45%、0.44%、87.55%和 81.52%。
+最后，对于丢失率为 80% 的 392 个隐藏神经元，在没有激活的 377 个时期内，相应的测试准确度、测试丢失率、精确度和召回率分别为 86.36%、0.38%、88.77% 和 84.55%。然而，在 ReLU 激活的情况下，仅 68 个时期的相应结果分别为 84.45%、0.44%、87.55% 和 81.52%。
 
-总的来说，由 392 个隐藏单元组成的模型实现了最佳性能，其中 80%的丢失没有任何激活功能。性能( **86.36%** 测试准确率)与 AlexNet 的准确率水平(86.43%)相差无几。
+总的来说，由 392 个隐藏单元组成的模型实现了最佳性能，其中 80% 的丢失没有任何激活功能。性能（**86.36%** 测试准确率）与 AlexNet 的准确率水平（86.43%）相差无几。
 
-让我们绘制学习曲线:
+让我们绘制学习曲线：
 
 ```py
 import matplotlib.pyplot as plt
@@ -305,7 +312,7 @@ plt.legend(['train_loss','val_loss'], loc = 'best')
 
 Fig 2\. Training loss vs. validation loss for the single-layer model with 392 neurons and 80% dropout.
 
-此外，在培训时可视化培训和验证准确性趋势:
+此外，在培训时可视化培训和验证准确性趋势：
 
 ```py
 plt.plot(history.history['accuracy'])
@@ -320,19 +327,19 @@ plt.legend(['train_accuracy','val_accuracy'], loc = 'best')
 
 Fig 3\. Training accuracy vs. validation accuracy for the single-layer model with 392 neurons with 80% dropout.
 
-### 多层 DenseNet
+## 多层 DenseNet
 
 现在，我们已经用单个隐藏层对网络中的神经元数量进行了调整，让我们添加另一个隐藏层。这里，我们研究了两个不同的双隐藏层网络。第一个包含 78 个神经元，第二个在每个隐藏层包含 392 个神经元。
 
 ### 多层 DenseNet 的性能评估
 
-对于第一种架构，测试损失、测试准确度、精确度和召回率分别为 0.3691、**、86.71%** 、89%和 84.72%。图 4 显示了该网络的训练与验证曲线。
+对于第一种架构，测试损失、测试准确度、精确度和召回率分别为 0.3691、**86.71%**、89% 和 84.72%。图 4 显示了该网络的训练与验证曲线。
 
 ![](img/428c2a7ae7ac05c9de02d8b39e3f7dea.png)
 
 Fig 4\. Training loss versus validation loss for the model with 2 layers (78 neurons and 50% dropout in each layer).
 
-相反，第二种网络架构的性能分别为 0.3721、**、86.66%** 、88.87%和 84.91%。图 5 展示了学习曲线(验证损失)与训练损失曲线的对比。
+相反，第二种网络架构的性能分别为 0.3721、**86.66%**、88.87% 和 84.91%。图 5 展示了学习曲线（验证损失）与训练损失曲线的对比。
 
 ![](img/d91b561b37ea0c52dbc2ece4078f425c.png)
 
@@ -346,7 +353,10 @@ Fig 5\. Training loss versus validation loss for model with 2 layers (392 neuron
 
 ## 参考
 
-1.  Krizhevsky，a .，Sutskever，I .，& Hinton，G. E. (2012 年)。基于深度卷积神经网络的图像网分类。神经信息处理系统进展(第 1097-1105 页)。
-2.  Simonyan 和 a . zisser man(2014 年)。用于大规模图像识别的非常深的卷积网络。arXiv 预印本 arXiv:1409.1556。
-3.  肖，h .，拉苏尔，k .，，沃尔格拉夫，R. (2017)。Fashion-mnist:一种用于机器学习算法基准测试的新型图像数据集。arXiv 预印本 arXiv:1708.07747。
-4.  马，李，夏，杨，张(2020)。自主深度学习:用于图像分类的遗传 DCNN 设计器。神经计算，379，152-161。
+1. Krizhevsky，a .，Sutskever，I .，& Hinton，G. E. (2012 年)。基于深度卷积神经网络的图像网分类。神经信息处理系统进展（第 1097-1105 页）。
+
+2. Simonyan 和 a . zisser man（2014 年）。用于大规模图像识别的非常深的卷积网络。arXiv 预印本 arXiv:1409.1556。
+
+3. 肖，h .，拉苏尔，k .，，沃尔格拉夫，R. (2017)。Fashion-mnist:一种用于机器学习算法基准测试的新型图像数据集。arXiv 预印本 arXiv:1708.07747。
+
+4. 马，李，夏，杨，张（2020）。自主深度学习:用于图像分类的遗传 DCNN 设计器。神经计算，379，152-161。

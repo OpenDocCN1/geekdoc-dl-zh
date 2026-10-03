@@ -1,8 +1,9 @@
+
 # 数据科学职业道路排名
 
 > 原文：<https://pub.towardsai.net/data-science-career-path-rankings-b15ba395cb51?source=collection_archive---------1----------------------->
 
-## [职业](https://towardsai.net/p/category/careers)，[数据科学](https://towardsai.net/p/category/data-science)
+## 职业，数据科学
 
 ## 引领您的数据科学职业生涯
 
@@ -12,7 +13,7 @@
 
 你不知疲倦地反复查看你的简历，你为你的作品集做了多个项目，你参加了无数次面试，有一天你接到一个陌生号码的电话。你拿起—
 
-“你好”。"你好，请问我是 ________(填写你的姓名)吗？"。“嗯，是的……请问你是哪位？”你困惑地喃喃自语。“你好，我是来自*youreaabouttogethired . ai*的 Lisa，我们联系你是为了通知你，你已经获得了这个角色，我们将通过电子邮件发送确认和合同。什么时候可以开始？”。“是的……我是说昨天……我是说我可以尽快开始”。丽莎嘲笑你的兴奋，并提醒你在插队前留意你的电子邮件。你立刻松了一口气——“终于！!"。但是在突发奇想中，你发现自己在沉思。
+“你好”。“你好，请问我是 ________(填写你的姓名)吗？”。“嗯，是的……请问你是哪位？”你困惑地喃喃自语。“你好，我是来自*youreaabouttogethired . ai*的 Lisa，我们联系你是为了通知你，你已经获得了这个角色，我们将通过电子邮件发送确认和合同。什么时候可以开始？”。“是的……我是说昨天……我是说我可以尽快开始”。丽莎嘲笑你的兴奋，并提醒你在插队前留意你的电子邮件。你立刻松了一口气——“终于！!”。但是在突发奇想中，你发现自己在沉思。
 
 你意识到你花了太多时间考虑如何找到一份工作，以至于你从来没有考虑过接下来会发生什么。现在你找到了一份工作，当你第一天上班时，你感到兴奋和缺乏方向的混合，后者开始在你身上生长。
 
@@ -24,13 +25,9 @@
 
 数据科学进展时间表(图片由作者提供)
 
-> **注意**:这个时间线是我在这个行业中看到的，尽管根据公司的规模，中间可能会有其他角色。此外，我提到初级数据分析师是进入数据科学的开始阶段的一部分，但不会进一步提到这个主题，因此请在提供的链接中阅读更多信息。
+> **注意**：这个时间线是我在这个行业中看到的，尽管根据公司的规模，中间可能会有其他角色。此外，我提到初级数据分析师是进入数据科学的开始阶段的一部分，但不会进一步提到这个主题，因此请在提供的链接中阅读更多信息。
 
-[](https://towardsdatascience.com/overview-of-data-related-roles-70ca48f8deed) [## 数据相关角色概述
-
-### 不同视角的数据
-
-towardsdatascience.com](https://towardsdatascience.com/overview-of-data-related-roles-70ca48f8deed) 
+[数据相关角色概述](https://towardsdatascience.com/overview-of-data-related-roles-70ca48f8deed)
 
 鉴于这一时间表，我与几位资深数据科学人员(就工作时间表而言)进行了交谈，以获得一些回顾，或者在某些情况下提供一些见解，了解时间表中每个阶段的工作情况。
 
@@ -82,18 +79,10 @@ towardsdatascience.com](https://towardsdatascience.com/overview-of-data-related-
 
 通过 [LinkedIn](https://www.linkedin.com/in/kurtispykes/) 和/或 [Twitter](https://twitter.com/KurtisPykes) 与我联系
 
-## 如果你喜欢这个，你可能也会喜欢:
+## 如果你喜欢这个，你可能也会喜欢：
 
-[](https://towardsdatascience.com/data-scientists-get-comfortable-being-stressed-192dd974a848) [## 数据科学家:适应压力
+[数据科学家：适应压力](https://towardsdatascience.com/data-scientists-get-comfortable-being-stressed-192dd974a848)
 
-### 探索成为数据科学家的压力因素
+[数据科学：不知道 2021 年还性感吗](https://towardsdatascience.com/data-science-i-wonder-if-its-still-sexy-in-2021-b68006c78f71)
 
-towardsdatascience.com](https://towardsdatascience.com/data-scientists-get-comfortable-being-stressed-192dd974a848) [](https://towardsdatascience.com/data-science-i-wonder-if-its-still-sexy-in-2021-b68006c78f71) [## 数据科学:不知道 2021 年还性感吗
-
-### 了解数据科学是否仍然有吸引力，它是否适合你
-
-towardsdatascience.com](https://towardsdatascience.com/data-science-i-wonder-if-its-still-sexy-in-2021-b68006c78f71) [](https://towardsdatascience.com/debunking-data-science-myths-83d693fb5ba4) [## 揭穿数据科学的神话
-
-### 他们不告诉你数据科学的真相
-
-towardsdatascience.com](https://towardsdatascience.com/debunking-data-science-myths-83d693fb5ba4)
+[揭穿数据科学的神话](https://towardsdatascience.com/debunking-data-science-myths-83d693fb5ba4)

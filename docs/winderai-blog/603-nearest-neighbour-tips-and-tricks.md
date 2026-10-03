@@ -1,8 +1,9 @@
+
 # 603:最近邻提示和技巧
 
 > 原文：<https://winder.ai/603-nearest-neighbour-tips-and-tricks/>
 
-### 维度和领域知识
+## 维度和领域知识
 
 *   对所有要素使用相同的距离度量是正确的吗？
 
@@ -24,20 +25,21 @@
 
 * * *
 
-### 计算效率
+## 计算效率
 
-*   k-NN 没有训练期。只有预测。
+*   `k-NN`没有训练期。只有预测。
+
 *   性能与特征和观察的数量成正比。
 
 这意味着在生产中寻找邻居的成本会很高。
 
-*你可以找到 k-NN 的优化来克服这个问题。如`KDTree`*
+*你可以找到`k-NN`的优化来克服这个问题。如`KDTree`*
 
 ？？？
 
-k-NN 特别有趣，因为大多数算法的训练时间比预测时间长。
+`k-NN`特别有趣，因为大多数算法的训练时间比预测时间长。
 
-k-NN 是不同的，因为它不需要训练，只需要测量距离的预测步骤。
+`k-NN`是不同的，因为它不需要训练，只需要测量距离的预测步骤。
 
 缺点是当特征数量或观察数量很大时，预测时间变得越来越长。
 
@@ -120,12 +122,16 @@ $$ d_{Jaccard}(\mathbf{x}, \mathbf{y}) = 1 - \frac{ \mathbf{x} \cap \mathbf{y} }
 ## 组合函数
 
 *   多数票
+
 *   基于距离对类别进行加权
+
 *   将权重除以所有观察值以生成概率估计值
+
 *   使用中间值，而不是平均值
+
 *   以上都是为了回归。
 
-有关实现示例，请参见 sklearn k-NN 文档中的“weights”参数:[http://sci kit-learn . org/stable/modules/generated/sk learn . neighbors . kneighborsclassifier . html](http://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)
+有关实现示例，请参见 `sklearn` `k-NN`文档中的“weights”参数:[http://sci kit-learn . org/stable/modules/generated/sk learn . neighbors . kneighborsclassifier . html](http://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)
 
 ？？？
 
@@ -133,11 +139,14 @@ $$ d_{Jaccard}(\mathbf{x}, \mathbf{y}) = 1 - \frac{ \mathbf{x} \cap \mathbf{y} }
 
 我们需要做的是把其他的观察结合成一个结果。
 
-正常的 k-NN 算法使用简单多数表决。但是其他的包括:
+正常的 `k-NN`算法使用简单多数表决。但是其他的包括:
 
 *   基于距离对类别进行加权
+
 *   将权重除以所有观察值以生成概率估计值
+
 *   使用中间值，而不是平均值
+
 *   以上都是为了回归。
 
-有关实现示例，请参见 sklearn k-NN 文档中的“weights”参数:[http://sci kit-learn . org/stable/modules/generated/sk learn . neighbors . kneighborsclassifier . html](http://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)
+有关实现示例，请参见 `sklearn` `k-NN`文档中的“weights”参数:[http://sci kit-learn . org/stable/modules/generated/sk learn . neighbors . kneighborsclassifier . html](http://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)

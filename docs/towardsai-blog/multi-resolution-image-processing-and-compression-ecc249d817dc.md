@@ -1,3 +1,4 @@
+
 # 多分辨率图像处理和压缩
 
 > 原文：<https://pub.towardsai.net/multi-resolution-image-processing-and-compression-ecc249d817dc?source=collection_archive---------0----------------------->
@@ -6,15 +7,15 @@
 
 ![](img/c49ca06782ac6a2106762eb581eb6670.png)
 
-参考:[谷歌图片](https://www.google.com/search?q=Image+compression&rlz=1C1CHBF_enIN847IN847&sxsrf=ALeKk00Xhl07iewuv6GODdQCwkLA2tuFDQ:1582465441269&source=lnms&tbm=isch&sa=X&ved=2ahUKEwi25PuT5-fnAhV_ILcAHTIsAN0Q_AUoAnoECA8QBA&biw=1536&bih=754#imgrc=phG11RZKAfgFdM)
+参考：[谷歌图片](https://www.google.com/search?q=Image+compression&rlz=1C1CHBF_enIN847IN847&sxsrf=ALeKk00Xhl07iewuv6GODdQCwkLA2tuFDQ:1582465441269&source=lnms&tbm=isch&sa=X&ved=2ahUKEwi25PuT5-fnAhV_ILcAHTIsAN0Q_AUoAnoECA8QBA&biw=1536&bih=754#imgrc=phG11RZKAfgFdM)
 
 # 目录
 
-1.  **多尺度图像处理**
-2.  **形象金字塔**
-3.  **使用 OpenCV 的图像金字塔**
-4.  **使用金字塔进行图像混合**
-5.  **图像压缩**
+1. **多尺度图像处理**
+2. **形象金字塔**
+3. **使用 OpenCV 的图像金字塔**
+4. **使用金字塔进行图像混合**
+5. **图像压缩**
 
 # 多尺度图像处理
 
@@ -22,13 +23,13 @@
 
 > 优势
 
-*   缩小规模以减少存储需求。
-*   放大图像以进行缩放操作。
-*   缩放图像并组合它们用于增加图像清晰度。
+- 缩小规模以减少存储需求。
+- 放大图像以进行缩放操作。
+- 缩放图像并组合它们用于增加图像清晰度。
 
 # **图像金字塔**
 
-*   这种放大和缩小可以被想象成金字塔。由此得名金字塔图像处理。
+- 这种放大和缩小可以被想象成金字塔。由此得名金字塔图像处理。
 
 ![](img/51b555b511cd5b1ec9d5779c6dbc9ed7.png)
 
@@ -58,7 +59,7 @@ First Lower Pyramid Image shape - (212, 320)
 
 ![](img/65b0ac85d4ea8040034c375eab960124.png)![](img/63a92c0bd3b69cc4458b442f72c3cf9f.png)
 
-注意:看图像旁边的比例，而不是可见的形状
+注意：看图像旁边的比例，而不是可见的形状
 
 > 使用 OpenCV 的更高金字塔
 
@@ -95,22 +96,25 @@ Restored Image shape           - (424, 640)
 
 ```
 %matplotlib inline
-**import** **numpy** **as** **np**
-**import** **cv2**
-**from** **matplotlib** **import** pyplot **as** plt
+import numpy as np
+import cv2
+from matplotlib import pyplot as plt
 A = cv2.imread("imgs/chapter8/sea.jpg", 1);
 height, width, channel = A.shape;
 
 gaussian_pyramid = [];
 
-*# First image in pyramid is the orginal one*gaussian_pyramid.append(A);
+# First image in pyramid is the orginal one
+gaussian_pyramid.append(A);
 
-*# Then for six times we apply pyramid down functions*
-**for** i **in** range(5):
+# Then for six times we apply pyramid down functions
+for i in range(5):
     A = cv2.pyrDown(A)
     B = np.zeros((height, width, 3), dtype=np.uint8)
     B[:A.shape[0], :A.shape[1], :] = A[:, :, :]
-    gaussian_pyramid.append(B)img1 = np.hstack((gaussian_pyramid[0], gaussian_pyramid[1]))
+    gaussian_pyramid.append(B)
+
+img1 = np.hstack((gaussian_pyramid[0], gaussian_pyramid[1]))
 img2 = np.hstack((gaussian_pyramid[2], gaussian_pyramid[3]))
 img3 = np.hstack((gaussian_pyramid[4], gaussian_pyramid[5]))
 
@@ -127,9 +131,9 @@ plt.show()
 
 ```
 %matplotlib inline
-**import** **numpy** **as** **np**
-**import** **cv2**
-**from** **matplotlib** **import** pyplot **as** plt
+import numpy as np
+import cv2
+from matplotlib import pyplot as plt
 A = cv2.imread("imgs/chapter8/outdoor.jpg", 1)
 
 down = cv2.pyrDown(A)
@@ -156,60 +160,61 @@ plt.show()
 > 图像的持续集成
 
 ```
-*'''
-Image credits: https://github.com/opencv/opencv/tree/master/samples/data*
-'''%matplotlib inline
-**import** **numpy** **as** **np**
-**import** **cv2**
-**from** **matplotlib** **import** pyplot **as** plt
+'''
+Image credits: https://github.com/opencv/opencv/tree/master/samples/data
+'''
+%matplotlib inline
+import numpy as np
+import cv2
+from matplotlib import pyplot as plt
 A = cv2.imread("imgs/chapter8/orange.jpg", 1);
 B = cv2.imread("imgs/chapter8/apple.jpg", 1);
 
-*# generate Gaussian pyramid for A*
+# generate Gaussian pyramid for A
 G = A.copy()
 gpA = [G]
-**for** i **in** range(6):
+for i in range(6):
     G = cv2.pyrDown(G)
     gpA.append(G)
 
-*# generate Gaussian pyramid for B*
+# generate Gaussian pyramid for B
 G = B.copy()
 gpB = [G]
-**for** i **in** range(6):
+for i in range(6):
     G = cv2.pyrDown(G)
     gpB.append(G)
 
-*# generate Laplacian Pyramid for A*
+# generate Laplacian Pyramid for A
 lpA = [gpA[5]]
-**for** i **in** range(5,0,-1):
+for i in range(5,0,-1):
     GE = cv2.pyrUp(gpA[i])
     L = cv2.subtract(gpA[i-1],GE)
     lpA.append(L)
 
-*# generate Laplacian Pyramid for B*
+# generate Laplacian Pyramid for B
 lpB = [gpB[5]]
-**for** i **in** range(5,0,-1):
+for i in range(5,0,-1):
     GE = cv2.pyrUp(gpB[i])
     L = cv2.subtract(gpB[i-1],GE)
     lpB.append(L)
 
-*#Now add left and right halves of images in each level*
+# Now add left and right halves of images in each level
 LS = []
-**for** la,lb **in** list(zip(lpA,lpB)):
+for la,lb in list(zip(lpA,lpB)):
     rows,cols,dpt = la.shape
     ls = np.hstack((la[:,0:cols//2], lb[:,cols//2:]))
     LS.append(ls)
 
-*# now reconstruct*
+# now reconstruct
 ls_ = LS[0]
-**for** i **in** range(1,6):
+for i in range(1,6):
     ls_ = cv2.pyrUp(ls_)
     ls_ = cv2.add(ls_, LS[i])
 
-*# image with direct connecting each half*
+# image with direct connecting each half
 real = np.hstack((A[:,:cols//2],B[:,cols//2:]))
-*#cv2.imwrite('Pyramid_blending2.jpg',ls_)*
-*#cv2.imwrite('Direct_blending.jpg',real)* 
+# cv2.imwrite('Pyramid_blending2.jpg',ls_)
+# cv2.imwrite('Direct_blending.jpg',real)
 
 f = plt.figure(figsize=(15,15))
 f.add_subplot(2, 1, 1).set_title('Pyramidal Blending');
@@ -223,24 +228,24 @@ plt.show()
 
 # 图像和视频压缩
 
-*   到 2020 年底，数字世界预计将产生 45z 字节的数据。其中大部分是图像和视频。平均而言，个人日常互联网数据使用的 80 %来自视频和图像。
+- 到 2020 年底，数字世界预计将产生 45z 字节的数据。其中大部分是图像和视频。平均而言，个人日常互联网数据使用的 80%来自视频和图像。
 
 > 迫切需要无损数据压缩技术
 
-*   更少的数据传输
-*   较少的数据存储
+- 更少的数据传输
+- 较少的数据存储
 
 > 流行的图像压缩技术
 
 > 无损压缩
 
-*   用于 BMP 文件的游程编码。
-*   压缩用于 PNG 文件的数据。
-*   用于 gif 的 LZW 压缩
+- 用于 BMP 文件的游程编码。
+- 压缩用于 PNG 文件的数据。
+- 用于 gif 的 LZW 压缩
 
 > 有损压缩
 
-*   联合图像专家组
+- 联合图像专家组
 
 你可以在 Github 上找到完整的 jupyter 笔记本。
 
@@ -248,7 +253,7 @@ plt.show()
 
 我对计算机视觉和深度学习充满热情。我是 [Monk](https://github.com/Tessellate-Imaging/Monk_Object_Detection) Libraries 的开源贡献者。
 
-你也可以在以下网址看到我的其他作品:
+你也可以在以下网址看到我的其他作品：
 
 [](https://medium.com/@akulahemanth) [## 阿库拉·赫曼思·库马尔培养基
 

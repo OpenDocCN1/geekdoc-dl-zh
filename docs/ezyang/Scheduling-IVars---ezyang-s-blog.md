@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:44
-
--->
 
 # IVars 调度：ezyang 的博客
 
@@ -12,7 +6,7 @@ date: 2024-07-01 18:17:44
 
 ## IVars 调度
 
-我在先前的[IVar monad post](http://blog.ezyang.com/2011/06/the-iva-monad/)中提到的愚蠢调度程序的一个缺点是，由于它将所有待处理操作存储在堆栈上，因此很容易堆栈溢出。我们可以通过实现执行计划来明确地将所有这些待处理的回调移动到堆上。这涉及在我们的单子中添加`Schedule`状态（我已经用`IORef Schedule`这样做了）。这里是一个稍微聪明一些的调度程序（我还简化了一些代码片段，并添加了一个新的`addCallback`函数）：
+我在先前的 [IVar monad post](http://blog.ezyang.com/2011/06/the-iva-monad/) 中提到的愚蠢调度程序的一个缺点是，由于它将所有待处理操作存储在堆栈上，因此很容易堆栈溢出。我们可以通过实现执行计划来明确地将所有这些待处理的回调移动到堆上。这涉及在我们的单子中添加 `Schedule` 状态（我已经用 `IORef Schedule` 这样做了）。这里是一个稍微聪明一些的调度程序（我还简化了一些代码片段，并添加了一个新的 `addCallback` 函数）：
 
 ```
 import Data.IORef
@@ -72,7 +66,6 @@ run initial_job = do
             [] -> return ()
             (job:rest) -> writeIORef sched rest >> job >> go
     go
-
 ```
 
 这里是演示基本思想的一些示例代码：
@@ -87,7 +80,7 @@ tick = T $ \sched ->
 
 main = run loop
 loop = tick >> loop
-
 ```
 
 实际上，这个简单的无限循环会泄漏空间。（读者可以自行尝试。）这正是 LWT 的作者们遇到的问题。我不喜欢把博客文章分成小块，但是这段代码的正确编写花了比我预期的时间长一些，而我也没有时间了——所以请等下次再详细处理吧！
+

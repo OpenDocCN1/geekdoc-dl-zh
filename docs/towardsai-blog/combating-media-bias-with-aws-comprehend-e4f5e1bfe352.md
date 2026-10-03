@@ -1,3 +1,5 @@
+
+
 # 用 AWS Amazon understand 对抗媒体偏见
 
 > 原文：<https://pub.towardsai.net/combating-media-bias-with-aws-comprehend-e4f5e1bfe352?source=collection_archive---------2----------------------->
@@ -49,3 +51,4 @@ Buzzfeed 段落中负面情绪的中值略高，但不是很高。似乎文本�
 # 编后记
 
 这种分析不一定证明任何一方对该主题的宽容，因为 AWS 的情感分析可能会对更复杂的句子关闭，不能理解讽刺，此外，比较同一主题的两篇随机文章并不能推断整个通讯社的偏见。然而，可以对各种主题和更多类似的文章进行进一步的分析，以潜在地推断某些网站在更广泛的意识形态上的立场。
+

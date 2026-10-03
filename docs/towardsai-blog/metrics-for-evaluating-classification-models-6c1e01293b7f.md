@@ -1,3 +1,5 @@
+
+
 # 评估分类模型的度量标准
 
 > 原文：<https://pub.towardsai.net/metrics-for-evaluating-classification-models-6c1e01293b7f?source=collection_archive---------2----------------------->
@@ -31,9 +33,15 @@
 我们今天只讨论一个模型:经典的逻辑回归。如果你不熟悉这个模型，我的建议是看看 Josh Starmer 在这个 StatQuest [视频](https://www.youtube.com/watch?v=yIYKR4sgzI8)中对这个主题的处理，记住，如果你能拟合一条线，你就能拟合一条曲线！
 
 ```
-from sklearn.linear_model import LogisticRegression# Build a logistic regression object
-log_reg = LogisticRegression()# Fit the training data to the model
-log_reg.fit(X_train, y_train)# Make predictions for our test data
+from sklearn.linear_model import LogisticRegression
+
+# Build a logistic regression object
+log_reg = LogisticRegression()
+
+# Fit the training data to the model
+log_reg.fit(X_train, y_train)
+
+# Make predictions for our test data
 y_pred = log_reg.predict(X_test)
 ```
 
@@ -56,7 +64,9 @@ y_pred = log_reg.predict(X_test)
 *   假阴性是指我们的模型错误地预测到一个人会死亡
 
 ```
-from sklearn.metrics import confusion_matrix# This creates our matrix for plotting
+from sklearn.metrics import confusion_matrix
+
+# This creates our matrix for plotting
 con_mat = confusion_matrix(y_test, y_pred)
 ```
 
@@ -71,13 +81,22 @@ con_mat = confusion_matrix(y_test, y_pred)
 ```
 import seaborn as sns
 import matplotlib.pyplot as plt
-%matplotlib inline# Changing our dpi enables us to easily resize our image
-plt.figure(dpi=100)# Build a heatmap using the con_mat array
+%matplotlib inline
+
+# Changing our dpi enables us to easily resize our image
+plt.figure(dpi=100)
+
+# Build a heatmap using the con_mat array
 sns.heatmap(con_mat, cmap="YlGnBu", annot=True,
        xticklabels=['Lost at Sea', 'Survived'],
-       yticklabels=['Lost at Sea', 'Survived'])# Remember that our x-axis is always predictions in Scikit-Learn
-plt.xlabel('Predicted')# Our y-axis is always the actual results
-plt.ylabel('Actual')plt.title('Logistic Regression Confusion Matrix');
+       yticklabels=['Lost at Sea', 'Survived'])
+
+# Remember that our x-axis is always predictions in Scikit-Learn
+plt.xlabel('Predicted')
+
+# Our y-axis is always the actual results
+plt.ylabel('Actual')
+plt.title('Logistic Regression Confusion Matrix');
 ```
 
 由此产生的图将被颜色编码和注释，以准确显示我们的每个模型的预测落在哪里。
@@ -114,7 +133,9 @@ Seaborn 还支持许多不同的调色板，根据品味、可读性或客户的
 准确性得分指标内置于 Scikit-Learn 中，只需将其导入，并将我们模型的预测与真实结果一起插入即可。
 
 ```
-from sklearn.metrics import accuracy_score# Remember to place the true results first 
+from sklearn.metrics import accuracy_score
+
+# Remember to place the true results first 
 accuracy = accuracy_score(y_test, y_pred)
 ```
 
@@ -131,7 +152,9 @@ accuracy = accuracy_score(y_test, y_pred)
 当正面预测的后果远远超过负面预测的后果时，这是最好的选择。和准确性一样，精确度也可以从 Scikit-Learn 导入。
 
 ```
-from sklearn.metrics import precision_scoreprecision = precision_score(y_test, y_pred)
+from sklearn.metrics import precision_score
+
+precision = precision_score(y_test, y_pred)
 ```
 
 ![](img/f907a7754c36c404da2d40e76a2d896d.png)
@@ -147,7 +170,9 @@ from sklearn.metrics import precision_scoreprecision = precision_score(y_test, y
 像准确度和精确度一样，召回可以从 Scikit-Learn 导入。
 
 ```
-from sklearn.metrics import recall_scorerecall = recall_score(y_test, y_pred)
+from sklearn.metrics import recall_score
+
+recall = recall_score(y_test, y_pred)
 ```
 
 ![](img/f9b6f84a1e442718d6bdfef8ea067369.png)
@@ -167,7 +192,9 @@ def specificty_score(confusion_matrix):
     true_negatives = confusion_matrix[0][0]
     false_positives = confusion_matrix[0][1]
 
-    return true_negatives / (true_negatives + false_positives)specificty = specificty_score(con_mat)
+    return true_negatives / (true_negatives + false_positives)
+
+specificty = specificty_score(con_mat)
 ```
 
 ![](img/4fc0b5e6725dd9278479929c12563335.png)
@@ -190,7 +217,9 @@ def specificty_score(confusion_matrix):
 F1 可以直接从 Scikit-Learn 导入。
 
 ```
-from sklearn.metrics import f1_scoref1 = f1_score(y_test, y_pred)
+from sklearn.metrics import f1_score
+
+f1 = f1_score(y_test, y_pred)
 ```
 
 ![](img/976b361cc1c4eeb3ed9e8e86b18b113b.png)
@@ -206,8 +235,12 @@ from sklearn.metrics import f1_scoref1 = f1_score(y_test, y_pred)
 幸运的是，Sciki-Learn 有一个内置的 Fβ分数函数，我们可以导入它。
 
 ```
-from sklearn.metrics import fbeta_score# Our score where we favor recall
-fbeta_2 = fbeta_score(y_test, y_pred, 2)# Our score where we favor precision
+from sklearn.metrics import fbeta_score
+
+# Our score where we favor recall
+fbeta_2 = fbeta_score(y_test, y_pred, 2)
+
+# Our score where we favor precision
 fbeta_half = fbeta_score(y_test, y_pred, .5)
 ```
 
@@ -232,8 +265,12 @@ Scikit-Learn 实际上有它自己的[虚拟分类器](https://scikit-learn.org/
 
 ```
 # A simple trick since Sex_female is already a binary array
-dummy_y = X_test["Sex_female"]# Generate a dummy confustion matrix
-dummy_con_mat = confusion_matrix(y_test, dummy_y)# Generate the dummy variant of each score
+dummy_y = X_test["Sex_female"]
+
+# Generate a dummy confustion matrix
+dummy_con_mat = confusion_matrix(y_test, dummy_y)
+
+# Generate the dummy variant of each score
 dummy_acc = accuracy_score(y_test, dummy_y)
 dummy_prec = precision_score(y_test, dummy_y)
 dummy_recall = recall_score(y_test, dummy_y)
@@ -263,3 +300,4 @@ dummy_fbeta_half = fbeta_score(y_test, dummy_y, .5)
 *   每个指标的用例可以帮助您决定哪一个最适合您的需求
 
 本文并没有穷尽分类指标，如果没有一个适合您的情况，那么我的建议是先通读 Scikit-Learn 的[指标和评分](https://scikit-learn.org/stable/modules/model_evaluation.html)文档，然后从那里开始实验。狩猎愉快！
+

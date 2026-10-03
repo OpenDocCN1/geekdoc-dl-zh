@@ -1,14 +1,11 @@
+
 # 机器学习的许多商业应用
 
 > 原文：<https://web.archive.org/web/20230101103328/https://www.datacamp.com/blog/the-many-business-applications-of-machine-learning>
 
-[![](img/419c3c9db922313181344d4b30ecbf19.png)](https://web.archive.org/web/20220810061137/https://www.datacamp.com/discover/enterprise)
-
-[![](img/50710a5a6c9a2290212c4926213bb6b7.png)](https://web.archive.org/web/20220810061137/https://www.datacamp.com/discover/enterprise)
-
 ## 什么是机器学习？
 
-机器学习(ML)是一套工具，有助于根据数据进行预测和决策。监督学习声称 ML 的最大份额，并允许我们从以前的数据中归纳出新数据的模式。换句话说，当我们不知道我们想要预测的值时，它应用已知值的先验数据来进行预测。在其跨业务问题的应用中，机器学习也被称为预测分析，用例包括客户流失、信用卡欺诈和电子邮件垃圾邮件。
+机器学习（ML）是一套工具，有助于根据数据进行预测和决策。监督学习声称 ML 的最大份额，并允许我们从以前的数据中归纳出新数据的模式。换句话说，当我们不知道我们想要预测的值时，它应用已知值的先验数据来进行预测。在其跨业务问题的应用中，机器学习也被称为预测分析，用例包括客户流失、信用卡欺诈和电子邮件垃圾邮件。
 
 通过经验或指导观察到的可用数据来学习 ML 任务，这反过来导致更好的学习。最终目标是以这样一种方式改善学习，即它变得自动而不需要人为干预。
 
@@ -22,7 +19,7 @@ O'Reilly 在 2018 年进行的一项研究发现，51%的组织已经在使用 M
 
 ### 日益增长的从数据中提取洞察力的需求
 
-几乎每个企业都有大量数据，从支付交易到客户信息再到员工数据，这些数据可以(也应该)得到战略性利用。当今的领先企业正在将 ML 纳入其日常流程，从推动增长和优化效率到确定资本节约领域和降低投资成本。
+几乎每个企业都有大量数据，从支付交易到客户信息再到员工数据，这些数据可以（也应该）得到战略性利用。当今的领先企业正在将 ML 纳入其日常流程，从推动增长和优化效率到确定资本节约领域和降低投资成本。
 
 ### 机器学习提供了更快决策的途径
 
@@ -54,7 +51,7 @@ O'Reilly 在 2018 年进行的一项研究发现，51%的组织已经在使用 M
 
 [金融行业将深度学习](https://web.archive.org/web/20220810061137/https://www.datacamp.com/resources/webinars/deep-learning-in-finance)用于从欺诈活动分类到[算法交易](https://web.archive.org/web/20220810061137/https://www.datacamp.com/resources/webinars/artificial-intelligence-in-finance-an-introduction-in-python)和[投资组合管理](https://web.archive.org/web/20220810061137/https://www.datacamp.com/resources/webinars/bayesian-covariance-for-portfolio-optimization)，到[贷款承销](https://web.archive.org/web/20220810061137/https://www.datacamp.com/community/blog/data-science-insurance-transcript)等等的方方面面。
 
-机器学习正在被金融行业广泛采用。对冲基金“双适马”用它来指导交易策略。我们的一个保险客户正在 DataCamp [上支持机器学习课程，以推动他们的数据现代化计划](https://web.archive.org/web/20220810061137/https://www.datacamp.com/community/blog/how-to-transform-your-company-culture-with-data-modernization-initiatives)。
+机器学习正在被金融行业广泛采用。对冲基金“双适马”用它来指导交易策略。我们的一个保险客户正在 DataCamp 上支持机器学习课程，以推动他们的数据现代化计划。
 
 ### 打造更好的技术产品和服务
 
@@ -72,10 +69,4 @@ O'Reilly 在 2018 年进行的一项研究发现，51%的组织已经在使用 M
 
 ## 利用我们的机器学习课程提升您团队的技能
 
-[![](img/3de0fb233355711a9c771a83d1669d36.png)](https://web.archive.org/web/20220810061137/https://www.datacamp.com/tracks/machine-learning-scientist-with-python)
-
-[![](img/35d1cee9ce6b2bd1ffb17995673ce13a.png)](https://web.archive.org/web/20220810061137/https://www.datacamp.com/tracks/machine-learning-scientist-with-r)
-
-如需更多阅读，请查看我们的机器学习教程 [Python](https://web.archive.org/web/20220810061137/https://www.datacamp.com/community/tutorials/machine-learning-python) 和 [R](https://web.archive.org/web/20220810061137/https://www.datacamp.com/community/tutorials/machine-learning-in-r) 。
-
-[![](img/c988f07dced2eb69119caafeeb81f113.png)](https://web.archive.org/web/20220810061137/https://www.datacamp.com/business/demo)
+如需更多阅读，请查看我们的机器学习教程 [Python](https://web.archive.org/web/20220810061137/https://www.datacamp.com/community/tutorials/machine-learning-python) 和 [R](https://web.archive.org/web/20220810061137/https://www.datacamp.com/community/tutorials/machine-learning-in-r)。

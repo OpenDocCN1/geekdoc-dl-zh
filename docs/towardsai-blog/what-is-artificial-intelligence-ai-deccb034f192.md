@@ -1,8 +1,7 @@
+
 # 什么是人工智能(AI)？
 
 > 原文：<https://pub.towardsai.net/what-is-artificial-intelligence-ai-deccb034f192?source=collection_archive---------4----------------------->
-
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
 
 ## 人工智能(AI)的经典和现代定义
 
@@ -46,13 +45,13 @@
 
 暗指代理范例，下面的定义描述了一个智能代理场景。
 
-> 人工智能是一个实体(或合作实体的集合)，能够从环境中接收输入，解释和学习这些输入，并展示相关和灵活的行为和动作，帮助实体在一段时间内实现特定的目标或目的。"
+> 人工智能是一个实体(或合作实体的集合)，能够从环境中接收输入，解释和学习这些输入，并展示相关和灵活的行为和动作，帮助实体在一段时间内实现特定的目标或目的。
 
 [链接](https://emerj.com/ai-glossary-terms/what-is-artificial-intelligence-an-informed-definition/) — emerj
 
 这个定义增加了主观性，我们有些人倾向于称之为智能。
 
-> 人工智能是对人造计算设备和系统的研究，这些设备和系统可以以我们倾向于称之为智能的方式运行。"
+> 人工智能是对人造计算设备和系统的研究，这些设备和系统可以以我们倾向于称之为智能的方式运行。
 
 [链接](https://userweb.ucs.louisiana.edu/~isb9112/dept/phil341/wisai/WhatisAI.html) —路易斯安那州
 
@@ -137,7 +136,7 @@ Yoshua Bengio 定义人工智能的方式是区分计算机通常做的事情和
 杰弗里·辛顿(Geoffrey Hinton)根据现代智能感知及其与人脑的关系来定义人工智能:
 
 > 现代人工智能是以大脑如何工作的想法为模型的。大脑的工作方式是，你有一个巨大的脑细胞网络，一个输入进来，东西继续，然后你得到一个输出，你得到的输出取决于脑细胞之间的连接强度。如果你改变这些连接强度，你就改变了每个输入的输出。
-> 
+
 > 人工智能现在的工作方式不是给计算机编程，而是你给它看很多例子，它改变连接强度，它学习产生正确的答案，而不需要你编程
 
 [链接](https://blog.rossintelligence.com/post/ai-pioneers-bengio-hinton-ovbiagele-pm-trudeau) —杰弗里·辛顿

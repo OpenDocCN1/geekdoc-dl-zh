@@ -1,3 +1,4 @@
+
 # 人工智能(AI)时事通讯《走向 AI #15》
 
 > 原文：<https://pub.towardsai.net/artificial-intelligence-ai-newsletter-by-towards-ai-15-4b2d008d372c?source=collection_archive---------3----------------------->
@@ -18,7 +19,7 @@
 
 [![](img/af2ffa54a4141d0f5f512bd39fb42f6b.png)](http://ws.towardsai.net/erx)
 
-学习如何将自然语言应用于最具挑战性和现实世界的问题之一。查看 expert.ai 的免费白皮书 ，了解自然语言理解对于需要大量数据的过程是多么重要。限时免费访问， [**现在就下载**](http://ws.towardsai.net/erx) ，随时了解当前自然语言理解趋势。
+学习如何将自然语言应用于最具挑战性和现实世界的问题之一。查看 expert.ai 的免费白皮书，了解自然语言理解对于需要大量数据的过程是多么重要。限时免费访问， [**现在就下载**](http://ws.towardsai.net/erx) ，随时了解当前自然语言理解趋势。
 
 你可能已经注意到我们已经稍微改变了时事通讯的格式。我们希望获得您对是否喜欢这种新形式的反馈，以及您的任何反馈。所以无论如何，请随时给我们留言。我们希望收到您的来信。
 
@@ -56,7 +57,7 @@ ws.towardsai.net](https://ws.towardsai.net/shop) [](https://members.towardsai.ne
 
 ### 向着 AI 加入。通过成为会员，你不仅将支持人工智能，但你将有机会…
 
-members.towardsai.net](https://members.towardsai.net/) 
+members.towardsai.net](https://members.towardsai.net/)
 
 *关注我们:*
 

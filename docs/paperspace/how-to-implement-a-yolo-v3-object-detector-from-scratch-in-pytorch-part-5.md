@@ -1,32 +1,29 @@
-# 如何在 PyTorch 中从头开始实现 YOLO (v3)对象检测器:第 5 部分
+
+# 如何在 PyTorch 中从头开始实现 YOLO (v3)对象检测器：第 5 部分
 
 > 原文：<https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-5/>
 
-图片来源:凯罗尔·马杰克。查看他的 YOLO v3 实时检测视频[这里](https://www.youtube.com/watch?v=8jfscFuP9k)
+图片来源：凯罗尔·马杰克。查看他的 YOLO v3 实时检测视频[这里](https://www.youtube.com/watch?v=8jfscFuP9k)
 
 这是从头开始实现 YOLO v3 检测器教程的第 5 部分。在最后一部分中，我们实现了一个函数来将网络的输出转换成检测预测。有了可用的检测器，剩下的工作就是创建输入和输出管道。
 
 本教程的代码旨在运行在 Python 3.5 和 PyTorch **0.4** 上。在这个 [Github repo](https://github.com/ayooshkathuria/YOLO_v3_tutorial_from_scratch) 可以找到它的全部内容。
 
-本教程分为 5 个部分:
+本教程分为 5 个部分：
 
-1.  第一部分:了解 YOLO 是如何运作的
-
-2.  [第 2 部分:创建网络架构的各层](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-2/)
-
-3.  [第三部分:实现网络的前向传递](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-3/)
-
-4.  [第 4 部分:置信阈值和非最大值抑制](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-4/)
-
-5.  第 5 部分(这一部分):设计输入和输出管道
+1.  第一部分：了解 YOLO 是如何运作的
+2.  [第 2 部分：创建网络架构的各层](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-2/)
+3.  [第三部分：实现网络的前向传递](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-3/)
+4.  [第 4 部分：置信阈值和非最大值抑制](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-4/)
+5.  第 5 部分（这一部分）：设计输入和输出管道
 
 #### 先决条件
 
 1.  教程的第 1-4 部分。
-2.  PyTorch 的基本工作知识，包括如何使用 nn 创建定制架构。模块，nn。Sequential 和 torch.nn.parameter 类。
+2.  PyTorch 的基本工作知识，包括如何使用 `nn` 创建定制架构。`nn.Module`、`nn.Sequential` 和 `torch.nn.parameter` 类。
 3.  OpenCV 的基础知识
 
-***编辑**:如果你在 2018 年 3 月 30 日之前访问过这篇文章，我们将任意大小的图像调整到 Darknet 的输入大小的方法就是简单地重新调整尺寸。然而，在最初的实现中，图像被调整大小，保持纵横比不变，并填充被省略的部分。例如，如果我们要将一个 1900 x 1280 的图像调整为 416 x 415，调整后的图像将如下所示。*
+***编辑**：如果你在 2018 年 3 月 30 日之前访问过这篇文章，我们将任意大小的图像调整到 Darknet 的输入大小的方法就是简单地重新调整尺寸。然而，在最初的实现中，图像被调整大小，保持纵横比不变，并填充被省略的部分。例如，如果我们要将一个 1900 x 1280 的图像调整为 416 x 415，调整后的图像将如下所示。*
 
 ![DarknetResizedImage](img/c3e76f49b331ba0cddd3e958b039c3af.png)
 
@@ -34,7 +31,7 @@
 
 在这一部分中，我们将构建检测器的输入和输出管道。这包括从磁盘上读取图像，进行预测，使用预测在图像上绘制边界框，然后将它们保存到磁盘上。我们还将介绍如何让检测机在摄像头或视频上实时工作。我们将引入一些命令行标志，以允许对网络的各种超参数进行一些实验。让我们开始吧。
 
-> 注意:你需要为这部分安装 OpenCV 3。
+> 注意：你需要为这部分安装 OpenCV 3。
 
 在巡回检测器文件中创建一个文件`detector.py`。在它的顶部添加必要的进口商品。
 
@@ -99,7 +96,7 @@ start = 0
 CUDA = torch.cuda.is_available() 
 ```
 
-其中重要的标志有`images`(用于指定输入图像或图像目录)`det`(保存检测的目录)`reso`(输入图像的分辨率，可用于速度-精度的权衡)`cfg`(备选配置文件)`weightfile`。
+其中重要的标志有`images`（用于指定输入图像或图像目录）、`det`（保存检测的目录）、`reso`（输入图像的分辨率，可用于速度-精度的权衡）、`cfg`（备选配置文件）、`weightfile`。
 
 #### 加载网络
 
@@ -166,7 +163,7 @@ except FileNotFoundError:
     exit() 
 ```
 
-`read_dir`是用来测量时间的检查点。(我们会遇到几个这样的例子)
+`read_dir`是用来测量时间的检查点。（我们会遇到几个这样的例子）
 
 如果由`det`标志定义的保存检测的目录不存在，则创建它。
 
@@ -184,9 +181,9 @@ loaded_ims = [cv2.imread(x) for x in imlist]
 
 又是一个检查站。
 
-OpenCV 将图像作为 numpy 数组加载，BGR 作为颜色通道的顺序。PyTorch 的图像输入格式为(批次 x 通道 x 高度 x 宽度)，通道顺序为 RGB。因此，我们在`util.py`中编写函数`prep_image`，将 numpy 数组转换成 PyTorch 的输入格式。
+OpenCV 将图像作为 numpy 数组加载，BGR 作为颜色通道的顺序。PyTorch 的图像输入格式为（批次 x 通道 x 高度 x 宽度），通道顺序为 RGB。因此，我们在`util.py`中编写函数`prep_image`，将 numpy 数组转换成 PyTorch 的输入格式。
 
-在我们写这个函数之前，我们必须写一个函数`letterbox_image`来调整我们的图像，保持长宽比一致，并用颜色(128，128，128)填充剩下的区域
+在我们写这个函数之前，我们必须写一个函数`letterbox_image`来调整我们的图像，保持长宽比一致，并用颜色（128，128，128）填充剩下的区域
 
 ```py
 def letterbox_image(img, inp_dim):
@@ -249,13 +246,15 @@ if batch_size != 1:
 
 #### 检测回路
 
-我们迭代批次，生成预测，并连接我们必须对其执行检测的所有图像的预测张量(形状为 D×8，是`write_results`函数的输出)。
+我们迭代批次，生成预测，并连接我们必须对其执行检测的所有图像的预测张量（形状为 D×8，是`write_results`函数的输出）。
 
 对于每一批，我们测量检测所需的时间，即从获取输入到产生`write_results`函数的输出所花费的时间。在`write_prediction`返回的输出中，其中一个属性是批量图像的索引。我们以这样一种方式转换这个特定的属性，它现在表示图像在`imlist`中的索引，这个列表包含所有图像的地址。
 
 之后，我们打印每次检测所用的时间以及每幅图像中检测到的对象。
 
-如果批处理的`write_results`函数的输出是一个`int` (0)，意味着没有检测，我们使用`continue`来跳过剩余的循环。
+如果批处理的`write_results`函数的输出是一个`int`（0），意味着没有检测，我们使用`continue`来跳过剩余的循环。
+
+
 
 ```py
 write = 0
@@ -304,7 +303,7 @@ for i, batch in enumerate(im_batches):
 
 现在，我们有了张量输出中所有图像的检测。让我们在图像上画出边界框。
 
-#### 在图像上绘制边界框
+## 在图像上绘制边界框
 
 我们使用一个 try-catch 块来检查是否进行了单次检测。如果不是这样，退出程序。
 
@@ -379,7 +378,7 @@ def write(x, results, color):
 list(map(lambda x: write(x, loaded_ims), output)) 
 ```
 
-上面的代码片段在中修改了`loaded_ims` **中的图像。**
+上面的代码片段在中修改了`loaded_ims`中的图像。
 
 通过在图像名称前加上前缀“det_”来保存每个图像。我们创建一个地址列表，用于保存我们的检测图像。
 
@@ -394,7 +393,7 @@ list(map(cv2.imwrite, det_names, loaded_ims))
 end = time.time() 
 ```
 
-#### 打印时间摘要
+## 打印时间摘要
 
 在检测器的最后，我们将打印一份摘要，其中包含代码的哪一部分执行了多长时间。当我们必须比较不同的超参数如何影响检测机的速度时，这是很有用的。当在命令行上执行脚本`detection.py`时，可以设置超参数，如批量大小、对象置信度和 NMS 阈值(分别用`bs`、`confidence`、`nms_thresh`标志传递)。
 
@@ -414,7 +413,7 @@ print("----------------------------------------------------------")
 torch.cuda.empty_cache() 
 ```
 
-#### 测试对象检测器
+## 测试对象检测器
 
 例如，在终端上运行，
 
@@ -449,7 +448,7 @@ Average time_per_img     : 2.657
 
 ![det_dog-cycle-car](img/cbabf48b1bbdabeff2f3c2c809576492.png)
 
-#### 在视频/网络摄像头上运行检测机
+## 在视频/网络摄像头上运行检测机
 
 为了在视频或网络摄像头上运行检测器，代码几乎保持不变，只是我们不需要迭代批次，而是视频的帧。
 
@@ -476,6 +475,8 @@ frames = 0
 每次迭代，我们都在一个名为`frames`的变量中记录捕获的帧数。然后，我们将这个数字除以从第一帧开始打印视频的 FPS 所经过的时间。
 
 代替使用`cv2.imwrite`将检测图像写入磁盘，我们使用`cv2.imshow`显示其上绘制有边界框的帧。如果用户按下`Q`按钮，就会导致代码中断循环，视频结束。
+
+
 
 ```py
 frames = 0  
@@ -526,16 +527,16 @@ while cap.isOpened():
         break 
 ```
 
-#### 结论
+## 结论
 
 在这一系列教程中，我们已经从头实现了一个对象检测器，并为达到这一步而欢呼。我仍然认为，能够生成高效代码是深度学习实践者可能拥有的最被低估的技能之一。无论你的想法多么具有革命性，除非你能检验它，否则毫无用处。为此，你需要有很强的编码技能。
 
 我还了解到，了解深度学习中任何主题的最佳方式是实现代码。它迫使你浏览一个你在阅读论文时可能会错过的主题的细微但基本的微妙之处。我希望这一系列教程能够锻炼你作为深度学习实践者的技能。
 
-#### 进一步阅读
+## 进一步阅读
 
-1.  [PyTorch 教程](http://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html)
-2.  [OpenCV 基础知识](https://pythonprogramming.net/loading-images-python-opencv-tutorial/)
-3.  [Python ArgParse](www.pythonforbeginners.com/argparse/argparse-tutorial)
+1. [PyTorch 教程](http://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html)
+2. [OpenCV 基础知识](https://pythonprogramming.net/loading-images-python-opencv-tutorial/)
+3. [Python ArgParse](www.pythonforbeginners.com/argparse/argparse-tutorial)
 
-Ayoosh Kathuria 目前是印度国防研究与发展组织的实习生，他致力于改进粒状视频中的物体检测。当他不工作的时候，他不是在睡觉就是在用吉他弹奏平克·弗洛伊德。你可以在 [LinkedIn](https://www.linkedin.com/in/ayoosh-kathuria-44a319132/) 上和他联系，或者在[GitHub](https://github.com/ayooshkathuria)T5 上看看他做了些什么
+Ayoosh Kathuria 目前是印度国防研究与发展组织的实习生，他致力于改进粒状视频中的物体检测。当他不工作的时候，他不是在睡觉就是在用吉他弹奏平克·弗洛伊德。你可以在 [LinkedIn](https://www.linkedin.com/in/ayoosh-kathuria-44a319132/) 上和他联系，或者在 [GitHub](https://github.com/ayooshkathuria) 上看看他做了些什么。

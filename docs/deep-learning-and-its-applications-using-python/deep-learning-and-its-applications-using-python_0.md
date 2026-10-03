@@ -1,7 +1,7 @@
+
 # Python 深度学习及其应用
 
 ![](img/9781394167777.jpg)
-
 
 # 前言
 
@@ -40,9 +40,6 @@ Arwa Mashat
 ## 1.1 深度学习的历史
 
 目前，世界正在经历一场由深度学习驱动的全球*人工智能*革命，遍及所有行业。谷歌和 Facebook 现在都在使用深度学习，它并非一夜之间出现，而是经过数十年缓慢而稳步地发展而来。许多机器学习研究人员以极大的决心致力于这一演进。您可能会惊讶地发现，我们研究人员在 1940 年代取得的关键发现已在表 1.1 中说明。
-
-
-
 
 对于深度学习的发展，许多研究者的贡献直接或间接地影响了其成长。在此，我们尝试借助一些关键时刻来呈现深度学习的历史。我们已尽力准确呈现深度学习历史上的编年事件。关于上述编年事件的更多信息，请参阅参考文献中给出的链接。所有这些发明都包含了通过概率量化不确定性的数学原理。将概率概念引入深度学习，有助于使基于深度学习的系统能够像具有常识的人类一样行动。这意味着在处理现实世界时，这些系统能够在信息不完整的情况下做出决策。在深度学习中使用概率有助于对不确定性的组成部分进行建模。
 
@@ -107,9 +104,6 @@ Arwa Mashat
 概率分布——随机变量必须在不同样本空间的值中选取。
 
 这里，概率分布用于初始化权重，输出`y`（向量）依赖于`X`的概率，使用 0 到 9 的不同数字。这里`y`的分布是离散的（离散分布）。它使用 PMF（概率质量函数）提供概率，并表示为`P(X = x)`，称为离散分布。
-
-
-
 
 注意：输出向量（`y`）中所有值相加为 1.0 且介于 0 和 1 之间的部分被称为归一化。不可能发生的事件记为 0，可能发生的事件记为 1。这同样适用于连续变量。
 
@@ -260,26 +254,9 @@ np.std(i)
 
 混淆矩阵——这是一个包含真阳性、假阳性、真阴性和假阴性值的矩阵，如图 1.5 所示。
 
-如果一个二分类器的输出为 0 或 1，在这种情况下，如果它是无偏模型的正常情况，那么将获得模型的准确率。混淆矩阵的工作原理如下所示。
-
-```
-from sklearn.metrics import confusion_matrix
-m_true = [2,0,2,2,1]
-m_pred = [0,0,2,2,2]
-confusion_matrix(m_true, m_pred)
-```
-
-![一个表格列出了计算准确率的以下指标：真阳性、假阳性、真阴性和假阴性。](img/fig1-4.jpg)
-
-**图 1.4** 计算准确率的指标。
-
-![一个混淆矩阵。列表示预测类别，行表示实际类别。第 1 行：真阳性和假阴性。第 2 行：假阳性和真阴性。](img/fig1-5.jpg)
 
 
-
-
-
-## 1.3 反向传播与正则化
+# 1.3 反向传播与正则化
 
 反向传播和正则化 [[12]](#c01.xhtml_ref12) 都被用于改进神经网络的工作。反向传播是训练神经网络的重要部分。此步骤用于根据上一次迭代中发生的误差来微调神经网络的权重。这样做将降低错误率。同时，通过增加模型的正则化可以提高模型的可靠性。反向传播的工作原理如 图 1.9 所示。
 
@@ -299,18 +276,15 @@ confusion_matrix(m_true, m_pred)
 
 与反向传播类似，正则化被用于改进神经网络。正则化被用于克服过拟合。如果模型从数据中学习得很好，那么在训练数据上表现良好的模型在未知数据上的性能通常会很差。另一方面，随着错误率的降低，模型的复杂性会增加，但测试误差保持不变。
 
-在深度学习中，正则化意味着对节点的权重矩阵进行惩罚。如果正则化系数很高，那么权重矩阵几乎等于零。其结果是一个正常的线性网络，在训练数据上欠拟合较少。如果使用较高的正则化系数没有用，则使用优化的正则化系数值以获得拟合良好的模型。有 L2 和 L1 正则化、丢弃正则化、数据增强正则化和早停正则化。
+在深度学习中，正则化意味着对节点的权重矩阵进行惩罚。如果正则化系数很高，那么权重矩阵几乎等于零。其结果是一个正常的线性网络，在训练数据上欠拟合较少。如果使用较高的正则化系数没有用，则使用优化的正则化系数值以获得拟合良好的模型。有 `L2` 和 `L1` 正则化、丢弃正则化、数据增强正则化和早停正则化。
 
-L2 和 L1 正则化——这是一种广泛使用的方法，它更新代价函数。由于添加了这个正则化项，权重矩阵的值会减小，因为更简单的模型将具有更小的权重矩阵。正则化项在 L1 和 L2 中有所不同。
+`L2` 和 `L1` 正则化——这是一种广泛使用的方法，它更新代价函数。由于添加了这个正则化项，权重矩阵的值会减小，因为更简单的模型将具有更小的权重矩阵。正则化项在 `L1` 和 `L2` 中有所不同。
 
 (1.22)![equation](img/eq1-22.png)(1.23)![equation](img/eq1-23.png)
 
-这里，在 公式 1.23 和 公式 1.24 中，`lambda` (`λ`) 是正则化参数。这些值经过优化以获得更好的结果，也称为权重衰减。当模型需要压缩时使用 L1，否则使用 L2。
+这里，在 公式 1.23 和 公式 1.24 中，`lambda` (`λ`) 是正则化参数。这些值经过优化以获得更好的结果，也称为权重衰减。当模型需要压缩时使用 `L1`，否则使用 `L2`。
 
 丢弃——这是一种重要的正则化技术，经常被用来获得良好的结果。在每次迭代中，它随机选择一个节点并移除所有传入和传出的连接。
-
-
-
 
 数据增强——通过使用此技术，利用数据增强增加数据量来减少过拟合。例如，在手写数字数据示例中，增加训练数据的规模，应用以下变换。这些变换包括旋转图像、翻转图像、缩放图像、平移图像等，如图 1.10 所示。这提高了模型的准确性。
 
@@ -320,54 +294,51 @@ L2 和 L1 正则化——这是一种广泛使用的方法，它更新代价函�
 
 早停法——这是一种交叉验证策略，将训练集作为验证集。当验证集的性能变差时，立即停止模型训练。
 
-## 1.4 批量归一化与 VC 维
+# 1.4 批量归一化与 VC 维
 
 这是一种用于网络中数据标准化的技术[[13]](#c01.xhtml_ref13)，即将数据转换为均值为零、标准差为一。它可以应用于前一层或直接应用于输入。它能加速训练，在某些情况下可以将训练轮数减半甚至更多，并提供一定的正则化，减少泛化误差。通过使用此技术，模型的性能和准确性得以提升。其数学表示如下公式 1.24 和公式 1.25。
 
 (1.24)![equation](img/eq1-24.png)(1.25)![equation](img/eq1-25.png)
 
-其中，µ 和 σ —— 均值与标准差
+其中，`µ` 和 `σ` —— 均值与标准差
 
 `m` 是 `h` 层的神经元数量。
 
-一旦计算出这些值，就可以使用它们来归一化隐藏层激活值。为此，从输入中减去均值，然后除以标准差与平滑值 (є) 之和。使用平滑值是为了通过避免除以零来确保操作的稳定性。平滑项的数学表示如公式 1.26 所示。
+一旦计算出这些值，就可以使用它们来归一化隐藏层激活值。为此，从输入中减去均值，然后除以标准差与平滑值 (`є`) 之和。使用平滑值是为了通过避免除以零来确保操作的稳定性。平滑项的数学表示如公式 1.26 所示。
 
 (1.26)![equation](img/eq1-26.png)
 
-最后，需要对输入进行重新缩放和偏移。这里，γ (gamma) 和 β (beta) 是用作重新缩放和偏移的符号分量，用于对前序操作的值进行批量归一化。这些分量是训练神经网络过程中可学习的参数，用于确保最优值，并且对于每个批次，它都能实现精确的归一化。其数学表示如公式 1.27 所示。
+最后，需要对输入进行重新缩放和偏移。这里，`γ` (`gamma`) 和 `β` (`beta`) 是用作重新缩放和偏移的符号分量，用于对前序操作的值进行批量归一化。这些分量是训练神经网络过程中可学习的参数，用于确保最优值，并且对于每个批次，它都能实现精确的归一化。其数学表示如公式 1.27 所示。
 
 (1.27)![equation](img/eq1-27.png)
 
-Vapnik–Chervonenkis (VC) 维与训练网络 (`N`) 所需的训练输入数量有关，用于计算目标函数 `h : D → {0, 1}`。它通过衡量函数类的容量来寻找无限类的误差边界。基于此 VC 维值，将衡量分类器的复杂度。如果 VC 维较大，则分类器更复杂，反之亦然。VC 维的数学表示如公式 1.28 所示。
+`Vapnik–Chervonenkis` (`VC`) 维与训练网络 (`N`) 所需的训练输入数量有关，用于计算目标函数 `h : D → {0, 1}`。它通过衡量函数类的容量来寻找无限类的误差边界。基于此 `VC` 维值，将衡量分类器的复杂度。如果 `VC` 维较大，则分类器更复杂，反之亦然。`VC` 维的数学表示如公式 1.28 所示。
 
 (1.28)![equation](img/eq1-28.png)
 
-其中，`v` 是 VC 复杂度，`n` 是样本大小。
+其中，`v` 是 `VC` 复杂度，`n` 是样本大小。
 
-由此可以解释标准偏差-方差之间存在权衡。如果模型更复杂，那是因为 VC 复杂度更高，其值的方差也会更大。测试误差和训练误差类似于模型风险及其偏差。这里的方差与 VC 维相关。所有这些方法和技术都用于改进模型的性能。
+由此可以解释标准偏差-方差之间存在权衡。如果模型更复杂，那是因为 `VC` 复杂度更高，其值的方差也会更大。测试误差和训练误差类似于模型风险及其偏差。这里的方差与 `VC` 维相关。所有这些方法和技术都用于改进模型的性能。
 
-## 1.5 神经网络——深度与浅层网络
+# 1.5 神经网络——深度与浅层网络
 
 神经网络 [[14]](#c01.xhtml_ref14) 是深度学习的支柱。它是一系列模仿人脑工作方式的算法，用于识别输入数据之间的关系。神经网络分为感知机、前馈神经网络、卷积神经网络 (`CNN`) 和循环神经网络 (`RNN`)。
 
-感知机是最古老的单神经元神经网络。前馈神经网络也称为多层感知机 (`MLPs`)，包括输入层、隐藏层和输出层。需要注意的是，它实际上由 Sigmoid 神经元组成，而非感知机，因为大多数问题都是非线性的。这种神经网络是计算机视觉、自然语言处理的基础，将输入馈送到网络中进行训练以获得期望的输出。与前馈网络类似，`CNN` [[15]](#c01.xhtml_ref15) 广泛用于计算机视觉、模式检测和图像处理。这些网络遵循线性代数，特别是矩阵乘法，基于图像输入的模式检测来获得期望的输出。`RNN` 是一种具有反馈回路的网络，主要用于时间序列数据，以预测未来结果，例如销售预测、股票市场预测。这些网络大致分为浅层网络和深层网络。
+感知机是最古老的单神经元神经网络。前馈神经网络也称为多层感知机 (`MLPs`)，包括输入层、隐藏层和输出层。需要注意的是，它实际上由 `Sigmoid` 神经元组成，而非感知机，因为大多数问题都是非线性的。这种神经网络是计算机视觉、自然语言处理的基础，将输入馈送到网络中进行训练以获得期望的输出。与前馈网络类似，`CNN` [[15]](#c01.xhtml_ref15) 广泛用于计算机视觉、模式检测和图像处理。这些网络遵循线性代数，特别是矩阵乘法，基于图像输入的模式检测来获得期望的输出。`RNN` 是一种具有反馈回路的网络，主要用于时间序列数据，以预测未来结果，例如销售预测、股票市场预测。这些网络大致分为浅层网络和深层网络。
 
 浅层网络是一种普通的神经网络，其结构包含人工神经元，由机器学习算法组成，像人脑一样对数据集进行计算以做出决策。在机器学习下，深度学习是一个分支，包含一组非线性处理单元，这些单元由多个层组成，用于特征转换和提取。最初，输入被馈送到第一层，经过处理后，将信息传递到第二层，在那里通过添加额外信息进一步处理获得的信息，并将其传递到下一层。此过程持续进行，直到获得期望的输出。
 
-在浅层网络 [[16]](#c01.xhtml_ref16) 中，根据其结构，它包含神经元、连接和权重、传播函数、线性速率等组件。当数据量增加时，我们转向深度学习结构来处理输入。在深度学习模型中，它包含主板、处理器、RAM、PSU 等组件来处理输入。这些网络的可用性选择完全取决于用户，也基于用于训练模型和测试模型的输入。
+在浅层网络 [[16]](#c01.xhtml_ref16) 中，根据其结构，它包含神经元、连接和权重、传播函数、线性速率等组件。当数据量增加时，我们转向深度学习结构来处理输入。在深度学习模型中，它包含主板、处理器、`RAM`、`PSU` 等组件来处理输入。这些网络的可用性选择完全取决于用户，也基于用于训练模型和测试模型的输入。
 
 根据架构，神经网络包括前馈网络、循环神经网络、对称连接神经网络，深度学习模型包括无监督预训练网络、卷积神经网络、循环神经网络、递归神经网络。浅层和深层学习模型的详细描述和用法将在后续章节中讨论。
 
-## 1.6 监督学习与半监督学习
+# 1.6 监督学习与半监督学习
 
 监督学习和半监督学习 [[17]](#c01.xhtml_ref17) 通常对输入数据进行学习/训练以获得期望的输出。在这两种学习中，监督学习使用手头的输入 (`x`) 和输出 (`y`) 数据（标记数据）来创建它们之间的映射函数。这里，为了很好地近似映射函数，为学习算法引入了一个新的输入 (`x`)，该算法可以预测数据上的输出 (`y`)。此监督学习中涉及的过程类似于一个例子，即老师监督学生的学习过程，即在监督下训练算法以确定重要特征。基于监督学习的问题进一步分为回归和分类问题。
 
 回归——这是一个处理输出变量之间关系的问题，即变量是实数值。例如，美元或重量。
 
 分类——这是一个处理将输出变量分类为类别的过程的问题，例如，有病或无病。
-
-
-
 
 最广泛使用的监督学习算法包括线性回归、随机森林和支持向量机。
 
@@ -377,7 +348,7 @@ Vapnik–Chervonenkis (VC) 维与训练网络 (`N`) 所需的训练输入数量�
 
 关联——这是一个通过学习数据创建规则，以描述其相互关系的问题。
 
-最广泛使用的无监督学习算法是 k-means 和先验算法。这些监督和无监督学习的应用是有限的。为了克服这个问题，使用了半监督学习。这两种学习的结合包含少量有标签数据和大量无标签数据。最初，为监督学习标记数据的过程会消耗大量时间。当使用无标签数据进行训练时，模型的准确性提高，同时时间和成本减少。通过这种方式，模型被训练以获取数据中的结构。然后，通过将数据反馈给模型进行训练，并使用它们在无标签数据上获得最佳预测以找到期望输出，从而应用监督学习。半监督学习的一些应用包括语音分析、互联网连接和蛋白质序列分类。这就是监督和半监督学习如何被用来改进模型性能的。
+最广泛使用的无监督学习算法是 `k-means` 和先验算法。这些监督和无监督学习的应用是有限的。为了克服这个问题，使用了半监督学习。这两种学习的结合包含少量有标签数据和大量无标签数据。最初，为监督学习标记数据的过程会消耗大量时间。当使用无标签数据进行训练时，模型的准确性提高，同时时间和成本减少。通过这种方式，模型被训练以获取数据中的结构。然后，通过将数据反馈给模型进行训练，并使用它们在无标签数据上获得最佳预测以找到期望输出，从而应用监督学习。半监督学习的一些应用包括语音分析、互联网连接和蛋白质序列分类。这就是监督和半监督学习如何被用来改进模型性能的。
 
 除了这些学习方法，对于预测，使用了自监督学习算法，也称为预测学习。它是一种机器学习方法，作用于无标签样本数据，自行提取特征/模式。这些学习算法被一起使用，使机器学习以获得最佳输出。机器学习是将数学和统计方法应用于数据，使机器学习的过程。它是一种智能，有助于在没有程序员帮助的情况下预测更准确的结果。所有这些学习方法，连同深度学习和强化学习，都在图 1.11 中进行了说明。
 
@@ -385,13 +356,13 @@ Vapnik–Chervonenkis (VC) 维与训练网络 (`N`) 所需的训练输入数量�
 
 **图 1.11** 计算机科学中智能学习算法的呈现。
 
-## 1.7 深度学习与强化学习
+# 1.7 深度学习与强化学习
 
 深度学习[[19]](#c01.xhtml_ref19)和强化学习是能够从输入数据中自动学习的系统/模型。深度学习从输入中学习，并将其学习应用于新的输入，而强化学习则通过持续反馈改变行动以改进奖励。例如，机器人学习行走是基于强化学习的。最初机器人尝试大步走并摔倒，它通过反馈从其行动产生的结果中学习。现在它调整动作为小步。现在，由于这个动作，机器人能够向前移动。深度学习和强化学习[[20]](#c01.xhtml_ref20)通过在强化学习中使用深度学习而被一起使用，并称之为深度强化学习。它将神经网络与强化学习框架相结合，帮助智能体学习到达其目的地。为了最大化奖励，它结合了近似函数、目标优化、状态和动作映射。这就是通过使用不同的学习模型来改进模型性能的方式。
 
-在本章中，以图示链的形式讨论了从 1943 年到 2019 年深度学习历史的总结。详细讨论了用于深度学习过程的不同概率概念和统计计算的使用，这有助于选择正确的模型以获得期望的输出。此外，本章还阐述了如何通过使用反向传播、正则化、批归一化和 VC 维技术来改进模型性能。然后简要描述了神经网络，并讨论了深度网络和浅层网络之间的区别。最后，展示了不同的学习方法，如监督学习、无监督学习、半监督学习、深度学习和强化学习，并附有示例。下一章将解释 TensorFlow 的基础知识以及基于 Python 的实现。
+在本章中，以图示链的形式讨论了从 1943 年到 2019 年深度学习历史的总结。详细讨论了用于深度学习过程的不同概率概念和统计计算的使用，这有助于选择正确的模型以获得期望的输出。此外，本章还阐述了如何通过使用反向传播、正则化、批归一化和 `VC` 维技术来改进模型性能。然后简要描述了神经网络，并讨论了深度网络和浅层网络之间的区别。最后，展示了不同的学习方法，如监督学习、无监督学习、半监督学习、深度学习和强化学习，并附有示例。下一章将解释 `TensorFlow` 的基础知识以及基于 `Python` 的实现。
 
-## 参考文献
+# 参考文献
 
 1.  1\. Fellow, I.G., Bengio, Y., Courville, A., *Deep learning*, MIT Press, Cambridge, United States, 2017.
 
@@ -427,32 +398,26 @@ Vapnik–Chervonenkis (VC) 维与训练网络 (`N`) 所需的训练输入数量�
 
 17.  17\. Theobald, O., *Machine learning for absolute beginners: A plain english introduction*, 2nd edition, Scatterplot Press, United States, 2017.
 
-18.  18\. Pradhan, M. and Kumar, U.D., *Machine learning using python*, Wiley, 2020.
 
-19.  19\. Shalizi, C.R., *Advanced data analysis from an elementary point of view*, Now Publishers, Hanover, Maryland, United States, 2013.
 
-20.  20\. Deng, L. and Yu, D., *Deep learning: Methods and applications*, Now Publishers, Hanover, Maryland, United States, 2013.
+18. `18.` Pradhan, M. and Kumar, U.D., *Machine learning using python*, Wiley, 2020.
+
+19. `19.` Shalizi, C.R., *Advanced data analysis from an elementary point of view*, Now Publishers, Hanover, Maryland, United States, 2013.
+
+20. `20.` Deng, L. and Yu, D., *Deep learning: Methods and applications*, Now Publishers, Hanover, Maryland, United States, 2013.
 
 # 2 TensorFlow 基础
-
-
-
 
 本章基于深度学习框架讲解 TensorFlow 的基础知识。它在模式识别中扮演着重要角色，特别是涉及语言、图像、声音和时间序列数据方面。借助深度学习，已经实现了分类、预测、聚类和特征提取。值得庆幸的是，TensorFlow 于 2015 年 11 月由 Google 发布，其发展历程已整理在表 2.1 中。
 
 本章旨在阐述 TensorFlow 的基本组件。TensorFlow [[10]](#c02.xhtml_ref10) 具备执行部分子图计算的能力，通过划分神经网络来支持分布式训练。此外，TensorFlow 同时支持模型并行和数据并行。TensorFlow 还提供了众多 API。最底层的 API 被称为 TensorFlow Core，它提供了广泛的编程控制能力。TensorFlow 的重要特性列举如下：
 
-*   其图结构用于表示计算过程。
-
-*   其图中的节点用于执行操作。
-
-*   它在规定的时间内执行计算。
-
-*   计算图必须在会话中启动。
-
-*   CPU 和 GPU 等设备在会话中放置图操作。
-
-*   为了执行图操作，使用了具有特定方法的会话。
+- 其图结构用于表示计算过程。
+- 其图中的节点用于执行操作。
+- 它在规定的时间内执行计算。
+- 计算图必须在会话中启动。
+- CPU 和 GPU 等设备在会话中放置图操作。
+- 为了执行图操作，使用了具有特定方法的会话。
 
 ## 2.1 张量
 
@@ -478,31 +443,24 @@ Vapnik–Chervonenkis (VC) 维与训练网络 (`N`) 所需的训练输入数量�
 
 **表 2.1** TensorFlow 显著发展历程。
 
-*   `7`：可视为秩为 0 的张量，因为它是标量形状。
-
-*   `[4., 7., 3.]`：可视为秩为 1 的张量，具有一维形状。
-
-*   `[[1., 2., 7.], [3., 5., 4.]]`：可视为秩为 2 的张量，具有二维形状。
-
-*   `[[[1., 2., 3.]], [[7., 8., 9.]]]`：可视为秩为 3 的张量，具有三维形状。
+- `7`：可视为秩为 0 的张量，因为它是标量形状。
+- `[4., 7., 3.]`：可视为秩为 1 的张量，具有一维形状。
+- `[[1., 2., 7.], [3., 5., 4.]]`：可视为秩为 2 的张量，具有二维形状。
+- `[[[1., 2., 3.]], [[7., 8., 9.]]]`：可视为秩为 3 的张量，具有三维形状。
 
 ## 2.2 计算图与会话
 
-TensorFlow Core 程序的两个主要动作是，
+TensorFlow Core 程序的两个主要动作是：
 
-*   在生产阶段构建计算图。
+- 在生产阶段构建计算图。
+- 在完成阶段运行图计算。
 
-*   在完成阶段运行图计算。
+TensorFlow [[12]](#c02.xhtml_ref12) 的工作原理如下：
 
-TensorFlow [[12]](#c02.xhtml_ref12) 的工作原理如下，
-
-*   TensorFlow 程序被组织为构建阶段和执行阶段。
-
-*   在构建阶段，使用节点（操作）和边（张量）构建一个图。
-
-*   在执行阶段，使用会话来执行操作。
-
-*   TensorFlow 库的默认图使用操作作为构造器来获取节点。
+- TensorFlow 程序被组织为构建阶段和执行阶段。
+- 在构建阶段，使用节点（操作）和边（张量）构建一个图。
+- 在执行阶段，使用会话来执行操作。
+- TensorFlow 库的默认图使用操作作为构造器来获取节点。
 
 TensorFlow 程序的两阶段结构如图 2.1 所示。
 
@@ -527,15 +485,11 @@ print(ses.run(L))
 
 代码的简单步骤解释如下：
 
-1.  导入 TensorFlow 模块并将其赋值为`tf`。
-
-2.  还分配了一个常量值（`L`）。
-
-3.  分配了一个数值 10。
-
-4.  创建了一个用于计算的会话。
-
-5.  运行变量`L`并打印其当前值。
+1. 导入 TensorFlow 模块并将其赋值为`tf`。
+2. 还分配了一个常量值（`L`）。
+3. 分配了一个数值 10。
+4. 创建了一个用于计算的会话。
+5. 运行变量`L`并打印其当前值。
 
 构建阶段用于前三个步骤，执行阶段用于最后两个步骤。之前的代码已重写如下。
 
@@ -560,21 +514,19 @@ with tf.Ses() as ses:
 
 代码在以下步骤中解释：
 
-1.  首先可以导入 TensorFlow 模块。
-
-
+1. 首先可以导入 TensorFlow 模块。
 
 ## 2.3 变量与占位符
 
 ### 变量
 
-1.  首先像`tf`一样调用它。
-2.  `L`被创建为常量变量并赋值为 10。
-3.  定义一个等式`10+10`并赋值给新变量`M`。
-4.  使用`tf.global_variables_initializer()`初始化变量。
-5.  创建会话以计算值。
-6.  运行在步骤 5 中创建的模型。
-7.  运行并打印`M`的值。
+1. 首先像`tf`一样调用它。
+2. `L`被创建为常量变量并赋值为 10。
+3. 定义一个等式`10+10`并赋值给新变量`M`。
+4. 使用`tf.global_variables_initializer()`初始化变量。
+5. 创建会话以计算值。
+6. 运行在步骤 5 中创建的模型。
+7. 运行并打印`M`的值。
 
 以下代码展示了如何使用数组来使用变量。
 
@@ -607,12 +559,12 @@ with tf.Sess() as ses:
 
 代码解释如下：
 
-1.  首先导入`TensorFlow`模块。
-2.  然后像`tf`一样调用它。
-3.  创建一个张量`y`，通过乘法后加法（`L * 10 + 500`）操作得到。
-4.  检查`x`的初始值是否未定义。
-5.  为了计算值，创建一个会话。
-6.  运行并打印`M`的值。
+1. 首先导入`TensorFlow`模块。
+2. 然后像`tf`一样调用它。
+3. 创建一个张量`y`，通过乘法后加法（`L * 10 + 500`）操作得到。
+4. 检查`x`的初始值是否未定义。
+5. 为了计算值，创建一个会话。
+6. 运行并打印`M`的值。
 
 以下代码描述了创建二维数组来存储一些数字的方法。第一维度声明为`None`，这意味着它可以接受任意数量的行。这里，`placeholder`中的每个元素都乘以 10 并增加 1。
 
@@ -781,31 +733,9 @@ print(ses.run(T))
 
 `tf.random_uniform`用于在特定范围内以均匀分布格式生成随机值，如下所示。
 
-```python
-U1=tf.random_uniform([2,3],minval=0,maxval=4)
-print(ses.run(U1))
 
-[[0.7450636 1.957832 3.112966]
-[2.35518 2.10438 2.6589 ]]
-```
 
-`tf.random_normal`用于以正态分布生成随机值，该分布具有特定的均值和标准差值。示例如下。
-
-```python
-U2=tf.random_normal([2,3],mean=5,stddev=4)
-print(ses.run(U2))
-
-[ [-1.896243 3.251744 5.962127]
-[ 8.30709 4.84437 6.846846]]
-
-print(ses.run(tf.diag([3,-2,4])))
-
-[[3 0 0]
-[0 -2 0]
-[0 0 4]]
-```
-
-## 2.5 矩阵运算
+# 2.5 矩阵运算
 
 以下代码解释了创建三个矩阵`A`、`B`和`C`的步骤，如下所示。矩阵`A`使用`tf.random_uniform()`创建，维度为 3×2，矩阵`B`使用`tf.fill()`创建，维度为 2×4。矩阵`C`作为输出矩阵使用`tf.random_normal()`创建，维度为 3×4。
 
@@ -844,11 +774,9 @@ print(ses.run(tf.matmul(P,Q)+R)
 [3.1176403 4.626109 4.1446424 3.7285264]]
 ```
 
-## 2.6 激活函数
+# 2.6 激活函数
 
-
-
-激活函数[[16]](#c02.xhtml_ref16)描述了人脑的工作方式。神经元超过阈值的活跃状态被称为激活电位。在许多情况下，输出被限制在一个较小的范围内。激活函数如图 2.3 所示。
+激活函数描述了人脑的工作方式。神经元超过阈值的活跃状态被称为激活电位。在许多情况下，输出被限制在一个较小的范围内。激活函数如图 2.3 所示。
 
 最常见的激活函数是 Sigmoid、双曲正切（tanh）和 ReLU。
 
@@ -856,13 +784,13 @@ print(ses.run(tf.matmul(P,Q)+R)
 
 **图 2.3** 激活函数。
 
-### 双曲正切与 Sigmoid
+## 双曲正切与 Sigmoid
 
 双曲正切和 Sigmoid 激活函数分别如图 2.4 和图 2.5 所示。
 
-`tf.nn.tanh`和`tf.nn.sigmoid`[[17]](#c02.xhtml_ref17)分别用于生成双曲正切值和 Sigmoid 值，如下所示。
+`tf.nn.tanh`和`tf.nn.sigmoid`分别用于生成双曲正切值和 Sigmoid 值，如下所示。
 
-```
+```python
 T=tf.nn.tanh([10,2,0.5,-0.5,-1.,-2.,-10.])
 print(ses.run(T))
 
@@ -878,7 +806,7 @@ print(ses.run(T))
 
 **图 2.5** Sigmoid 激活函数。
 
-```
+```python
 W=tf.nn.sigmoid([10,2,1,0.5,0,-0.5, -1., -2., -10.])
 print(ses.run(W))
 
@@ -886,22 +814,22 @@ print(ses.run(W))
 3.775468e-01 2.689443e-01 1.192392e-01 4.537872e-05]
 ```
 
-### ReLU
+## ReLU
 
 生成 ReLU 的代码如下所示。
 
-```
+```python
 Z=tf.nn.relu([-2,1,-3,13])
 print(ses.run(Z))
 
 [0 1 0 13]
 ```
 
-### ReLU6
+## ReLU6
 
 ReLU6 与 ReLU 相同，只是输出的最大值永远不能超过六，如下所示。
 
-```
+```python
 Z1=tf.nn.relu69[-2,1,-3,13])
 print(ses.run(Z1))
 
@@ -916,7 +844,7 @@ print(ses.run(Z2)
 
 SoftPlus 和 ReLU 的代码如下所示。
 
-```
+```python
 Z3=tf.nn.relu([10,2,0.5,-0,-0.5,-1.,-2.,-10.])
 print(ses.run(Z3))
 
@@ -929,15 +857,15 @@ print(ses.run(Z4))
 4.747699e-01 3.132663e-01 1.269285e-01 4.541776e-05]
 ```
 
-## 2.7 损失函数
+# 2.7 损失函数
 
-损失函数[[18]](#c02.xhtml_ref18)的值需要被最小化，以获得模型中每个参数的良好值。例如，为了在权重和偏置（权重代表斜率，偏置代表 y 轴截距）上获得良好的输出，需要描述目标（y）相对于预测变量（X）的关系。通过这种方法，斜率的最佳输出是通过最小化损失函数的成本来实现的。任何模型都可以使用众多参数，例如用于预测或分类的模型结构参数。需要定义成本函数来评估模型。损失函数最小化用于寻找每个参数的最优值。L1 或 L2 是用于回归/数值预测的有用损失函数，而 Softmax 或 sigmoid 交叉熵是用于分类的流行损失函数。
+损失函数的值需要被最小化，以获得模型中每个参数的良好值。例如，为了在权重和偏置（权重代表斜率，偏置代表 y 轴截距）上获得良好的输出，需要描述目标（y）相对于预测变量（X）的关系。通过这种方法，斜率的最佳输出是通过最小化损失函数的成本来实现的。任何模型都可以使用众多参数，例如用于预测或分类的模型结构参数。需要定义成本函数来评估模型。损失函数最小化用于寻找每个参数的最优值。L1 或 L2 是用于回归/数值预测的有用损失函数，而 Softmax 或 sigmoid 交叉熵是用于分类的流行损失函数。
 
-## 2.8 常见损失函数
+# 2.8 常见损失函数
 
 常见损失函数列表如下所示。
 
-```
+```python
 tf.cotrib.loses.absolute_difference
 tf.cotrib.loses.add_loss
 tf.cotrib.loses.hinge_loss
@@ -955,13 +883,13 @@ tf.cotrib.loses.sparse_softmax_cross_entropy
 tf.cotrib.loses.log(predictions,labels,weight=2.0)
 ```
 
-## 2.9 优化器
+# 2.9 优化器
 
 最初，值是基于模型的偏置和权重（线性回归等）计算的，然后使用优化器来改进参数以获得最佳结果。最初，一组权重值为十六，偏置为四。目标是最小化，因此每个偏置和权重都被分配为零（或一或任何数字）。优化器将建议在下一次迭代中是增加权重还是减少权重。经过多次迭代后，权重将稳定下来以获得良好的参数。
 
-优化器[[19]](#c02.xhtml_ref19)在每次迭代以及下一次迭代中对偏置和权重进行操作（即，TensorFlow 和深度学习框架提供优化器，这些优化器会缓慢地改变每个参数以最小化损失函数）。为每个模型选择最佳优化器是一项棘手的任务，这完全取决于如何收敛、学习权重和偏置。对于收敛更快的模型，adadelta、adagrad 等已被用作自适应技术，这些将是良好的优化器。在大多数情况下，Adam 是最佳优化器。尽管它计算成本高，但它也优于其他自适应技术。图 2.33 显示了使用`tf.train.GradientOptimizer()`使用优化器的代码。
+优化器在每次迭代以及下一次迭代中对偏置和权重进行操作（即，TensorFlow 和深度学习框架提供优化器，这些优化器会缓慢地改变每个参数以最小化损失函数）。为每个模型选择最佳优化器是一项棘手的任务，这完全取决于如何收敛、学习权重和偏置。对于收敛更快的模型，adadelta、adagrad 等已被用作自适应技术，这些将是良好的优化器。在大多数情况下，Adam 是最佳优化器。尽管它计算成本高，但它也优于其他自适应技术。图 2.33 显示了使用`tf.train.GradientOptimizer()`使用优化器的代码。
 
-```
+```python
 import tensorflow as tf
 l=tf.variable(3,name='l',dtype=tf.float32)
 log_l=tf.log(l)
@@ -970,11 +898,11 @@ optim=tf.train.GradientDescentOptimizer(0.7)
 trn=optim.minimize(log_l_squared)
 ```
 
-### 常见优化器
+## 常见优化器
 
 常见优化器列表，如基于梯度和基于 delta 的，如下所示。
 
-```
+```python
 tf.train.Optimizer
 tf.train.GradientDescentOptimizer
 tf.train.AdadeltaOptimizer
@@ -988,19 +916,19 @@ tf.train.ProximalAdagradOptimizer
 tf.train.RMSPropOptimizer
 ```
 
-## 2.10 度量指标
+# 2.10 度量指标
 
-度量指标[[20]](#c02.xhtml_ref20)用于为设计模型提供思路，并指定模型的评估时间。模型必须被评估以执行分类/回归。有各种评估指标，例如准确率、对数损失和 ROC 曲线。分类准确率定义为正确预测数与所有预测数之比。准确率被认为是一个良好的指标，因为每个类别的观测值没有被适当地扭曲，代码如下所示。
+度量指标用于为设计模型提供思路，并指定模型的评估时间。模型必须被评估以执行分类/回归。有各种评估指标，例如准确率、对数损失和 ROC 曲线。分类准确率定义为正确预测数与所有预测数之比。准确率被认为是一个良好的指标，因为每个类别的观测值没有被适当地扭曲，代码如下所示。
 
-```
+```python
 tf.contrib.metrics.accuracy(actual_labels, predictions)
 ```
 
-### 度量指标示例
+## 度量指标示例
 
 检查了为创建的实际值（x）以及预测值（y）的准确率。准确率一词定义为实际值等于预测值的次数与总发生次数之比。编码部分如下所示。
 
-```
+```python
 import numpy as np
 import tensorflow as tf
 l=tf.plcholdr(tf.int32,[5])
@@ -1016,66 +944,85 @@ print(val_ac)
 0.4
 ```
 
-
-
 在本章中，我们讲解了张量流基础知识，包括图的创建、会话计算、占位符创建、常量创建和变量创建，以及用于计算的整体张量组件的创建。随后，通过实例说明了矩阵计算。为了提升每个张量的性能，我们使用了激活函数、损失函数和优化器。最后，展示了用于评估模型的度量实现。
 
-## 参考文献
+# 参考文献
 
-1.  Dean, J. and Monga, R., *TensorFlow: Large-scale machine learning on heterogeneous systems*, TensorFlow.org, US, 2015.
-2.  Metz, C., *Google just open sourced TensorFlow, its artificial intelligence engine*, Wired, San Francisco, California, 2015.
-3.  Jouppi, N., *Google supercharges machine learning tasks with TPU custom chip*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2016.
-4.  Dean, J. and Holzel, U., *Build and train machine learning models on our new Google Cloud TPUs*, Google Blog, Mountain View, California, United States, 2017.
-5.  Vincent, J., *Google’s new machine learning framework is going to put more AI on your phone*, Thevergi Blog, Washington, District of Columbia, 2017.
-6.  TensorFlow, *TensorFlow lite now faster with mobile GPUs (Developer Preview)*, Medium, San Francisco, 2019.
-7.  Kundu, K., *Google announces edge TPU, Cloud IoT Edge at cloud next*, Beebom Blog, Delhi, India, 2018.
-8.  Barras, J. and Stone, Z., *Cloud TPU machine learning accelerators are now available in beta*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2018.
-9.  He, H., The state of machine learning frameworks, The Gradient, Boston, Massachusetts, United States, 2019.
+1. Dean, J. and Monga, R., *TensorFlow: Large-scale machine learning on heterogeneous systems*, TensorFlow.org, US, 2015.
+
+2. Metz, C., *Google just open sourced TensorFlow, its artificial intelligence engine*, Wired, San Francisco, California, 2015.
+
+3. Jouppi, N., *Google supercharges machine learning tasks with TPU custom chip*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2016.
+
+4. Dean, J. and Holzel, U., *Build and train machine learning models on our new Google Cloud TPUs*, Google Blog, Mountain View, California, United States, 2017.
+
+5. Vincent, J., *Google’s new machine learning framework is going to put more AI on your phone*, Thevergi Blog, Washington, District of Columbia, 2017.
+
+6. TensorFlow, *TensorFlow lite now faster with mobile GPUs (Developer Preview)*, Medium, San Francisco, 2019.
+
+7. Kundu, K., *Google announces edge TPU, Cloud IoT Edge at cloud next*, Beebom Blog, Delhi, India, 2018.
+
+8. Barras, J. and Stone, Z., *Cloud TPU machine learning accelerators are now available in beta*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2018.
+
+9. He, H., The state of machine learning frameworks, The Gradient, Boston, Massachusetts, United States, 2019.
+
 10. Singh, P. and Manure, A., *Learn TensorFlow 2.0: Implement machine learning and deep learning models with python*, Apress Publisher, New York, United States, 2019.
+
 11. Rungta, K., *TensorFlow in 1 Day: Make your own neural network*, Amazon Digital Services LLC - KDP Print US, 2018.
+
 12. Pattanayak, S., *Pro deep learning with TensorFlow: A mathematical approach to advanced artificial intelligence in python*, Apress Publisher, New York, United States, 2018.
+
 13. Atienza, R., *Advanced deep learning with TensorFlow 2 and Keras: Apply DL, GANs, VAEs, deep RL, unsupervised learning, object detection and segmentation, and more*, Pack Publishing Limited, Mumbai, India, 2020.
+
 14. Jain, A., Fandango, A., Kapoor, A., *TensorFlow machine learning projects: Build 13 real-world projects with advanced numerical computations using the Python ecosystem*, Packt Publishing, Mumbai, India, 2018.
+
 15. McClure, N., *TensorFlow machine learning cookbook: Explore machine learning concepts using the latest numerical computing library - TensorFlow - with the help of this comprehensive cookbook*, Packt Publishing, Mumbai, India, 2017.
+
+
+
 16. Hope, T., Resheff, S., Lieder, I., *Learning TensorFlow: A guide to building deep learning systems*, 1st Edition, O’Reilly, USA, 2020.
+
 17. McClure, N., *TensorFlow machine learning cookbook: Over 60 recipes to build intelligent machine learning systems with the power of Python*, 2nd Edition, Packt Publishing, Mumbai, India, 2018.
+
 18. Géron, A., *Hands-on machine learning with Scikit-Learn and TensorFlow: Concepts, tools, and techniques to build intelligent systems*, 1st Edition, O’Reilly Media, California, United States, 2018.
+
 19. Abrahams, S., Hafner, D., Erwitt, E., Scarpinelli, A., *TensorFlow for machine intelligence: A hands-on introduction to learning algorithms paperback*, Bleeding Edge Press, Santa Rosa, California, USA, 2016.
+
 20. Shukla, N., *Machine learning with TensorFlow*, 1st Edition, Manning, United Kingdom, 2018.
 
 # 3 理解与使用 Keras
 
-一个名为 `Keras` 的 Python 库被用于深度学习，它运行在 `TensorFlow` 之上。`Keras` 的目标和重点在于深度学习，其理念是创建神经网络层及其数学模型。`Keras` 的后端是 `TensorFlow`。这样做的优势在于 `Keras` 可以独立运行应用程序。`Keras` 简单、灵活且功能强大。`Keras` 有两种框架：顺序式 API 和函数式 API。其中，顺序式 API 在初始阶段被使用，它作用于层的线性堆栈。使用顺序模型的额外优势是易于插入层。其主要特征 [[1]](#c03.xhtml_ref1) 如 图 3.1 所示。
+一个名为`Keras`的 Python 库被用于深度学习，它运行在`TensorFlow`之上。`Keras`的目标和重点在于深度学习，其理念是创建神经网络层及其数学模型。`Keras`的后端是`TensorFlow`。这样做的优势在于`Keras`可以独立运行应用程序。`Keras`简单、灵活且功能强大。`Keras`有两种框架：顺序式 API 和函数式 API。其中，顺序式 API 在初始阶段被使用，它作用于层的线性堆栈。使用顺序模型的额外优势是易于插入层。其主要特征 [[1]](#c03.xhtml_ref1) 如 图 3.1 所示。
 
-`Keras` 的历史如 表 3.1 所示。
+`Keras`的历史如 表 3.1 所示。
 
 ## 3.1 深度学习模型的主要步骤
 
-与深度学习模型相关的 `Keras` 涉及四个步骤 [[3]](#c03.xhtml_ref3)，如 图 3.2 所示。
+与深度学习模型相关的`Keras`涉及四个步骤 [[3]](#c03.xhtml_ref3)，如 图 3.2 所示。
 
 定义模型——用于创建模型并添加执行不同功能的层（卷积层、池化层和全连接层）。这些层包括卷积层、池化层、批归一化层和激活函数层。
 
-编译模型——在应用损失函数和优化器之后，使用 `compile()` 函数进行编译。
+编译模型——在应用损失函数和优化器之后，使用`compile()`函数进行编译。
 
-拟合模型——用于使用测试数据集训练模型。训练任务通过调用 `fit()` 函数执行。
+拟合模型——用于使用测试数据集训练模型。训练任务通过调用`fit()`函数执行。
 
-进行预测——用于预测的函数是 `evaluate()` 和 `predict()`。这些函数用于对新数据集进行预测。
+进行预测——用于预测的函数是`evaluate()`和`predict()`。这些函数用于对新数据集进行预测。
 
-在 `Keras` 中，使用八个步骤通过深度学习处理数据 [[4]](#c03.xhtml_ref4)，如 图 3.3 所示，包括加载数据、预处理数据、定义模型、编译模型、拟合模型、评估模型、进行预测和保存模型。
+在`Keras`中，使用八个步骤通过深度学习处理数据 [[4]](#c03.xhtml_ref4)，如 图 3.3 所示，包括加载数据、预处理数据、定义模型、编译模型、拟合模型、评估模型、进行预测和保存模型。
 
 ![一张图表列出了 Keras 的主要特性。1. 在 CPU、GPU 或 TPU 上高效执行低级张量操作。2. 计算任意可微表达式的梯度。3. 将计算扩展到多个设备。4. 导出程序。](img/fig3-1.jpg)
 
-**图 3.1** `Keras` 的主要特性。
+**图 3.1** `Keras`的主要特性。
 
 | **序号** | **年份** | **发明** |
 | --- | --- | --- |
 | 1 | 2015 | `Keras`——初始版本 |
 | 2 | 2017 | `Keras` 2.0.1 |
 | 3 | 2019 | `Keras` 2.2.5 API |
-| 4 | 2019 | `Keras` 2.3.0 API——支持 `tensorflow` 和 `theano` [[2]](#c03.xhtml_ref2)。 |
-| 5 | 2020 | `Keras` 2.4——仅支持 `tensorflow` |
+| 4 | 2019 | `Keras` 2.3.0 API——支持`tensorflow`和`theano` [[2]](#c03.xhtml_ref2)。 |
+| 5 | 2020 | `Keras` 2.4——仅支持`tensorflow` |
 
-**表 3.1** `Keras` 的重要演进。
+**表 3.1** `Keras`的重要演进。
 
 ![一个四步流程图。1. 定义模型 2. 编译模型。3. 拟合模型。4. 预测模型。](img/fig3-2.jpg)
 
@@ -1083,11 +1030,11 @@ print(val_ac)
 
 ![一个 8 步流程图包括以下步骤。加载数据，预处理数据，定义模型，编译模型，拟合模型，评估模型，进行预测，以及保存模型。](img/fig3-3.jpg)
 
-**图 3.3** 使用 `Keras` 处理数据的深度学习步骤。
+**图 3.3** 使用`Keras`处理数据的深度学习步骤。
 
 ## 3.2 加载数据
 
-导入 `Keras` 模块的步骤 [[5]](#c03.xhtml_ref5) 如下所示。为 `Keras` 导入的主要模块是 `cifar10`、`Sequential`、`Dense`、`Droupout`、`Activation`、`adam` 和 `np_utils`。`load_data()` 用于从数据集加载数据。下面的代码展示了从 `cifar10` 加载图像的步骤。`Cifar10` 包含飞机、汽车、鸟、猫、鹿等图像，并带有唯一标签。
+导入`Keras`模块的步骤 [[5]](#c03.xhtml_ref5) 如下所示。为`Keras`导入的主要模块是`cifar10`、`Sequential`、`Dense`、`Droupout`、`Activation`、`adam`和`np_utils`。`load_data()`用于从数据集加载数据。下面的代码展示了从`cifar10`加载图像的步骤。`Cifar10`包含飞机、汽车、鸟、猫、鹿等图像，并带有唯一标签。
 
 ```python
 import numpy as np
@@ -1102,8 +1049,6 @@ np.random.seed(100)
 ```
 
 ## 3.3 预处理数据
-
-
 
 对数据进行预处理[[6]](#c03.xhtml_ref6)的必要性在于将数据从一种形式转换为另一种形式，如下所示。在此示例中，对训练数据和测试数据均应用了高斯归一化。同时，使用了`np_utils.to_categorical()`函数将向量形式转换为矩阵形式。
 
@@ -1216,57 +1161,54 @@ modelWt = model.load_weights(‘modelWeight.h5’)
 
 ![一张显示模型摘要的截图。它列出了几个层的输出形状和参数编号。总参数、可训练参数和不可训练参数列在底部。](img/fig3-8.jpg)
 
-
-
-
 **图 3.8** 模型总结。
 
 ## 3.9 改进 Keras 模型的额外步骤
 
 改进所设计模型的步骤如下：
 
-1.  由于梯度值消失或爆炸，模型的创建可能无法完成。为了完美地完成模型创建，需要向模型添加如下所示的代码。
+1. 由于梯度值消失或爆炸，模型的创建可能无法完成。为了完美地完成模型创建，需要向模型添加如下所示的代码。
 
-2.  `from keras.callbacks import EarlyStopping`
+2. `from keras.callbacks import EarlyStopping`
 
-    ```
-    early_stopping_monitor = EarlyStopping(patience=2)
-    model.fit(l_train, m_train, batch_size=1000, epochs=10,
-              validation_data=(l_test, m_test),
-              callbacks=[early_stopping_monitor])
-    ```
+```
+early_stopping_monitor = EarlyStopping(patience=2)
+model.fit(l_train, m_train, batch_size=1000, epochs=10,
+          validation_data=(l_test, m_test),
+          callbacks=[early_stopping_monitor])
+```
 
-3.  建模输出形状。
+3. 建模输出形状。
 
-    `output_shape` 用于确定如下所示的 n 维数组的形状。
+`output_shape`用于确定如下所示的 n 维数组的形状。
 
-    ```
-    model.output_shape
-    ```
+```
+model.output_shape
+```
 
-4.  建模摘要表示。
+4. 建模摘要表示。
 
-    可以使用 `summary()` 显示所设计模型的摘要，如下所示。
+可以使用`summary()`显示所设计模型的摘要，如下所示。
 
-    ```
-    model.summary()
-    ```
+```
+model.summary()
+```
 
-5.  建模配置。
+5. 建模配置。
 
-    `get_config()` 用于获取所设计模型的配置，如下所示。
+`get_config()`用于获取所设计模型的配置，如下所示。
 
-    ```
-    model.get_config()
-    ```
+```
+model.get_config()
+```
 
-6.  在模型中，需要列出张量的权重。
+6. 在模型中，需要列出张量的权重。
 
-    `get_weights()` 用于指定所设计模型中张量的权重，如下所示。
+`get_weights()`用于指定所设计模型中张量的权重，如下所示。
 
-    ```
-    model.get_weights()
-    ```
+```
+model.get_weights()
+```
 
 以下代码展示了使用 Keras 构建的完整深度学习模型。这里使用的主要步骤是加载数据、创建模型、编译模型、拟合模型、评估模型，最后进行预测。
 
@@ -1294,26 +1236,28 @@ prediction = model.predict(data)
 
 ## 3.10 Keras 与 TensorFlow
 
+
+
 Keras 通过 TensorFlow/Theano 提供了高级神经网络，这是一个优秀且简单的深度学习库。Keras 与 TensorFlow 有相当大的集成，并且与其他 TensorFlow 库配合良好。
 
 使用 Keras 进行 TensorFlow 开发的步骤如下：
 
-1.  创建 TensorFlow 会话并将其注册到 Keras。这将导致使用注册的会话来初始化内部创建的变量。代码如下所示。
+1. 创建 TensorFlow 会话并将其注册到 Keras。这将导致使用注册的会话来初始化内部创建的变量。代码如下所示。
 
-    ```python
-    import tensorflow as tf
-    sess = tf.Session()
-    from keras import backend as K
-    K.set_session(sess)
-    ```
+```python
+import tensorflow as tf
+sess = tf.Session()
+from keras import backend as K
+K.set_session(sess)
+```
 
-2.  使用 Keras 的模块构建模型。这些模块需要由 Keras 引擎转换为等效的 TensorFlow 脚本。
+2. 使用 Keras 的模块构建模型。这些模块需要由 Keras 引擎转换为等效的 TensorFlow 脚本。
 
-3.  Keras 的后端是 Theano 和 CNTK。
+3. Keras 的后端是 Theano 和 CNTK。
 
-4.  在 TensorFlow 后端创建深度输入形状，其中深度表示通道数、高度和宽度的顺序。
+4. 在 TensorFlow 后端创建深度输入形状，其中深度表示通道数、高度和宽度的顺序。
 
-5.  TensorFlow 的后端通过 `keras.json` 文件进行配置。
+5. TensorFlow 的后端通过 `keras.json` 文件进行配置。
 
 文件结构如下所示。
 
@@ -1330,23 +1274,23 @@ Keras 通过 TensorFlow/Theano 提供了高级神经网络，这是一个优秀�
 
 ## 参考文献
 
-1.  Chollet, F., Xception: Deep Learning with depthwise separable convolutions. *Comput. Vision Pattern Recognit.,* 16, 23–57, 2016. *arXiv*:1610.02357.
+1. Chollet, F., Xception: Deep Learning with depthwise separable convolutions. *Comput. Vision Pattern Recognit.,* 16, 23–57, 2016. *arXiv*:1610.02357.
 
-2.  Jakhar, K. and Hooda, N., Big data deep learning framework using Keras: A case study of pneumonia prediction. *International Conference on Computing Communication and Automation (ICCCA)*, pp. 1–5, 2018.
+2. Jakhar, K. and Hooda, N., Big data deep learning framework using Keras: A case study of pneumonia prediction. *International Conference on Computing Communication and Automation (ICCCA)*, pp. 1–5, 2018.
 
-3.  Atienza, R., *Advanced deep learning with TensorFlow 2 and Keras: Apply DL, GANs, VAEs, deep RL, unsupervised learning, object detection and segmentation, and more*, Pack Publishing Limited, Mumbai, India, 2020.
+3. Atienza, R., *Advanced deep learning with TensorFlow 2 and Keras: Apply DL, GANs, VAEs, deep RL, unsupervised learning, object detection and segmentation, and more*, Pack Publishing Limited, Mumbai, India, 2020.
 
-4.  Jouppi, N., *Google supercharges machine learning tasks with TPU custom chip*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2016.
+4. Jouppi, N., *Google supercharges machine learning tasks with TPU custom chip*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2016.
 
-5.  Dean, J. and Holzel, U., *Build and train machine learning models on our new Google Cloud TPUs*, Google Blog, Mountain View, California, United States, 2017.
+5. Dean, J. and Holzel, U., *Build and train machine learning models on our new Google Cloud TPUs*, Google Blog, Mountain View, California, United States, 2017.
 
-6.  Vincent, J., *Google’s new machine learning framework is going to put more AI on your phone*, Thevergi Blog, Washington, District of Columbia, 2017.
+6. Vincent, J., *Google’s new machine learning framework is going to put more AI on your phone*, Thevergi Blog, Washington, District of Columbia, 2017.
 
-7.  Kundu, K., *Google announces edge TPU, Cloud IoT Edge at Cloud Next*, Beebom Blog, Delhi, India, 2018.
+7. Kundu, K., *Google announces edge TPU, Cloud IoT Edge at Cloud Next*, Beebom Blog, Delhi, India, 2018.
 
-8.  Barras, J. and Stone, Z., *Cloud TPU machine learning accelerators are now available in beta*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2018.
+8. Barras, J. and Stone, Z., *Cloud TPU machine learning accelerators are now available in beta*, Google Cloud Platform Blog, Moncks Corner, South Carolina, USA, 2018.
 
-9.  Horace, H., *The state of machine learning frameworks*, The Gradient, Boston, Massachusetts, United States, 2019.
+9. Horace, H., *The state of machine learning frameworks*, The Gradient, Boston, Massachusetts, United States, 2019.
 
 10. Shukla, N., *Machine learning with TensorFlow*, 1st Edition, Manning, United Kingdom, 2018.
 
@@ -1359,10 +1303,6 @@ Keras 通过 TensorFlow/Theano 提供了高级神经网络，这是一个优秀�
 它是一个由不同层中的节点 [[2]](#c04.xhtml_ref2) 组成的系统，这些节点相互连接以处理信息。在人工神经网络 (ANN) 中，网络的结构是分层的，包括输入层、隐藏层和输出层。其中，第一层输入层接收文本、图像、数字、音频文件等形式的输入。中间的隐藏层对输入数据执行各种数学计算。最后，输出层 [[3]](#c04.xhtml_ref3) 提供对来自隐藏层的输入进行严格操作后获得的结果。ANN 中不同层的表示如 图 4.2 所示。性能主要依赖于多个参数。它们是批大小、学习率、偏置和权重等。
 
 ![人脑神经元结构示意图。图中指示了细胞核、树突、胞体（细胞体）、髓鞘、轴突和末梢。](img/fig4-1.jpg)
-
-
-
-
 
 **图 4.1** 人类神经元结构。
 
@@ -1386,9 +1326,9 @@ Keras 通过 TensorFlow/Theano 提供了高级神经网络，这是一个优秀�
 
 训练网络时需要遵循两个步骤：
 
-1.  前向传播 – 通过计算带权重的输入，将输入传递给每一层，并传递给激活函数以获得输出。在此示例中，使用 sigmoid 函数将结果归一化到 0 和 1 之间。
+1. 前向传播 – 通过计算带权重的输入，将输入传递给每一层，并传递给激活函数以获得输出。在此示例中，使用 sigmoid 函数将结果归一化到 0 和 1 之间。
 
-2.  反向传播 – 通过计算实际输出与期望输出之间的差异来计算误差。根据此误差，对权重进行微调以获得最优结果。
+2. 反向传播 – 通过计算实际输出与期望输出之间的差异来计算误差。根据此误差，对权重进行微调以获得最优结果。
 
 训练完成后，使用 表 4.2 中的以下输入对网络进行测试以预测输出。
 
@@ -1419,7 +1359,7 @@ class NeuNet(obj):
                sel.synap_weig += fact
      def lrn(sel, inp):
           return sel._sigmd(dot(inp, sel.synap_weig))
-if_name_== “_main_”:
+if_name_== "_main_":
      neu_netwk = NeuNet()
      inp = array([[0,1,1], [1,0,0], [1,0,1]])
      oup = array([1,0,1]).T
@@ -1469,26 +1409,23 @@ print(netwk_netwk.lrn(ary([1,0,1])))
 
 使用 TensorFlow 构建模型 [[9]](#c04.xhtml_ref9) 需要执行以下步骤：
 
-1.  首先，必须加载数据。
+1. 首先，必须加载数据。
 
-2.  加载的数据必须分离为训练集和测试集。
+2. 加载的数据必须分离为训练集和测试集。
 
-3.  数据必须进行归一化以进行进一步处理。
+3. 数据必须进行归一化以进行进一步处理。
 
-4.  必须使用目标值和预测值初始化占位符。
+4. 必须使用目标值和预测值初始化占位符。
 
-5.  必须通过创建变量来调整偏置和权重。
+5. 必须通过创建变量来调整偏置和权重。
 
-6.  必须声明操作以及损失函数和优化器。
+6. 必须声明操作以及损失函数和优化器。
 
+7. 变量和会话必须被初始化。
 
+8. 模型必须经过训练以获得最佳拟合。
 
-
-7.  变量和会话必须被初始化。
-
-8.  模型必须经过训练以获得最佳拟合。
-
-9.  模型已使用测试数据进行验证并获得了结果。
+9. 模型已使用测试数据进行验证并获得了结果。
 
 在下一个主题中，将使用 TensorFlow 构建线性回归模型，并使用鸢尾花数据解释其工作原理。
 
@@ -1498,7 +1435,7 @@ print(netwk_netwk.lrn(ary([1,0,1])))
 
 首先导入所需的包，如下所示。
 
-```
+```python
 import matpltlib.pyplt as plt
 import tensorflow as tf
 from sklearn import datasets
@@ -1509,7 +1446,7 @@ from matpltlib import pyplt
 
 之后需要加载数据，如下所示的代码行。
 
-```
+```python
 ir=dataset.load_iris()
 predict_vals = np.aray([predct[0] for predct in iris.dat])
 target_vals=np.aray([predct[2] for predct in iris.dat])
@@ -1517,21 +1454,21 @@ target_vals=np.aray([predct[2] for predct in iris.dat])
 
 数据需要进行归一化[[11]](#c04.xhtml_ref11)以进行进一步处理，并且需要用目标值和预测值初始化占位符，如下图所示。
 
-```
+```python
 predict = tf.plchold(shp=[None, 1],dtype=tf.float32)
 targt= tf.plchold(shp=[None, 1],dtype=tf.float
 ```
 
 需要通过创建变量来调整偏置和权重，如下所示。
 
-```
+```python
 A=tf.Varb(tf.zero(shp=[1,1]))
 b=tf.Varb(tf.one(shp=[1,1]))
 ```
 
 需要声明操作以及损失函数和优化器，如下所示，用于声明模型操作以及声明损失和优化器函数需要使用给定的代码。
 
-```
+```python
 mod_out = tf.add(tf.matmul(predict, A), b)
 los = tf.red_men(tf.abs(trgt = mod_out))
 my_opt= tf.GradntDecntOptmz(0.01)
@@ -1540,74 +1477,7 @@ trn_stp = my_opt.mini(los)
 
 变量和会话必须被初始化并训练以获得最佳拟合，如下所示。
 
-```
-ses = tf.Ses()
-init = tf.glb_var_ini()
-ses.run(init)
-losAray = []
-btc_siz = 40
-for k in range(200):
-  rand_rw = np.rand.randint(0, len(l_trn)-1, siz=btc_siz)
-  btcL=np.trans([l_trn[rand_rw]])
-  batchM=np.trans([y_trn[rand_rw]])
-  ses.run(trn_stp,fed_dict={predict: btcL,trgt: btcM})
-  losAray.apnd(btcLos)
-  if(k+1)%50==0:
-    print('Step Number' +str(k+1) +'S=' + str(sess.run(S)) +'c='
-     +str(ses.run(c)))
-    print('L1 Los=' +str(btcLos))
-  [slp]=ses.run(S)
-  [y_intcpt]=ses.run(c)
-```
 
-模型已使用测试数据进行验证并获得了结果，如下所示的代码行所示。
-
-```
-losAray = []
-btc_siz = 30
-for k in range(100):
-  rand_rw = np.rand.randint(0, len(strn)-1, siz=btc_siz)
-  btcL=np.tranpos([s_trn[rand_rw]])
-  btcM=np.tranpos([m_trn[rand_rw]])
-  ses.run(trn_stp,fed_dict={predic: btcL,trg: btcM})
-  losAray.apnd(btcLos)
-  if(k+1)%50==0:
-    print('Step Number' +str(k+1) +'S=' + str(ses.run(S)) +'c='
-     +str(ses.run(c)))
-    print('L1 Loss=' +str(btcLos))
-  [slope]=ses.run(S)
-  [m_intecep]=ses.run(c)
-```
-
-为了绘制所有发现以及原始数据与预测值和随时间变化的损失，需要使用以下代码，如下所示的代码行所示。
-
-```
-plt.plt(_tst,m_tst,'o',label='actual data')
-tst_fit=[]
-for k in l_tst:
-  tst_fit.apnd(slp*k+m_intercept)
-plt.plot(l_tst,tst_fit,'r-',labl='predcted line',linewidth=3)
-plt.leg(loc='lower right')
-plt.tit('petal Length vs sepal length')
-plt.mlabl('petal length')
-plt.llabl('sepal length')
-plt.shw()
-plt.plt(lossArray,'r-')
-plt.tit('L1 Loss per loop')
-plt.llabl('Loop')
-plt.mlabl('L1 Loss')
-plt.shw()
-```
-
-预测输出和图表绘制在图 4.8 和图 4.9 中。
-
-![一个散点图比较了花瓣长度与花萼长度。实际点呈现增长趋势。代表预测的线是递增的，它延伸在(4.5, 3.5)和(7.5, 5.5)之间。](img/fig4-8.jpg)
-
-**图 4.8** 演示线性回归模型输出（权重、偏置、每一步的损失）的代码。
-
-![一个趋势图比较了交叉熵损失与周期。曲线从(0, 10)开始，下降到(50, 0)，并保持恒定直到(1000, 0)。](img/fig4-fig-9.jpg)
-
-**图 4.9** 线性模型的实际值和预测值。
 
 ## 4.8 TensorFlow 中的逻辑回归模型
 
@@ -1677,8 +1547,6 @@ for k in range(1000):
   if(k+1)%50==0:
     print('Loss=' + str(btcLos) +'and Acc=' +str(btcAccTrn))
 ```
-
-
 
 模型性能已通过代码中所示的性能损失指标进行分析，熵损失的绘图如图 4.10 所示。
 
@@ -1817,12 +1685,11 @@ tst_m)))
 
 除了线性回归模型，下一个主题将讨论使用 Keras 的逻辑回归的工作原理及其代码。
 
+
+
 ## 4.13 Keras 神经网络用于逻辑回归
 
 首先，需要导入包并加载鸢尾花数据集。这些步骤的代码如下所示，在导入所需包和准备数据时使用了给定的代码。
-
-
-
 
 ## 4.14 在鸢尾花数据集上使用多层感知机
 
@@ -1954,9 +1821,6 @@ model.comp(loss=’categorical_crossentropy’, opt=sgd, met=[‘acc’])
 score=model.eval(l_tst, m_tst, btc_siz=128)
 ```
 
-
-
-
 本章讨论了人工神经网络的工作原理，包括单层感知机和多层感知机，并结合示例数据集进行说明。同时，通过 Python 程序解释了传统的线性回归和逻辑回归。除了这些模型（线性回归和逻辑回归）的描述外，还介绍了使用 TensorFlow 和 Keras 的替代方法，以更好地理解线性回归和逻辑回归模型。此外，为了通过不同维度更好地理解，还使用了不同的数据集，如 Iris、MNIST 和随机生成的数据。
 
 ## 参考文献
@@ -2027,7 +1891,7 @@ CNN 表示的主要属性依赖于三层（卷积层、池化层和全连接层�
 
 ## 5.3 卷积层、池化层 – 步幅 - 填充和全连接层
 
-最初，输入被传递到输入层，在那里应用步幅和填充操作。该层对数据执行操作[[4]](#c05.xhtml_ref4]，通过从不同层中使用特征提取步骤来获得特征向量。期望的特征图/值是通过使用滤波器或核获得的。权重共享被应用于使用卷积核在整体特征向量中选择特定特征以进行特征检测。这个过程与局部连接简化了训练和参数复杂性。卷积的工作原理如图 5.2 所示。
+最初，输入被传递到输入层，在那里应用步幅和填充操作。该层对数据执行操作[[4]](#c05.xhtml_ref4)，通过从不同层中使用特征提取步骤来获得特征向量。期望的特征图/值是通过使用滤波器或核获得的。权重共享被应用于使用卷积核在整体特征向量中选择特定特征以进行特征检测。这个过程与局部连接简化了训练和参数复杂性。卷积的工作原理如图 5.2 所示。
 
 在此图中，5*5 的输入通过应用 2*2 的滤波器进行子采样以获得输出。卷积后会有一些数据损失，这通过应用填充来解决。此层之后是池化层，其中特征[[5]](#c05.xhtml_ref5)从上一层被整合，并从中选择最大值。这样减少了数据的过拟合并使特征泛化。这在图 5.3 中展示。
 
@@ -2037,8 +1901,6 @@ CNN 表示的主要属性依赖于三层（卷积层、池化层和全连接层�
 
 最后是一个全连接层，其中非线性激活函数预测概率。激活函数在找到所有特征并使用池化层整合后，在最后使用。这个全连接层是通过构建隐藏层和输出层而得名的。所有这些层的工作原理如图 5.4 所示。
 
-
-
 ![一张展示卷积神经网络最大池化的示意图。输入为 4×4 网格，输出为 2×2 网格。](img/fig5-3.jpg)
 
 **图 5.3** 卷积神经网络的最大池化。
@@ -2046,6 +1908,8 @@ CNN 表示的主要属性依赖于三层（卷积层、池化层和全连接层�
 ![一张展示使用卷积神经网络进行分类的示意图。它包含输入层、卷积层 1、最大池化层 1、卷积层 2 和输出层。](img/fig5-4.jpg)
 
 **图 5.4** 使用卷积神经网络进行分类。
+
+
 
 上图通过考虑一个具有 16384 个神经元的 128×128 输入，展示了卷积神经网络的工作原理。输入的第一个 10×10 子样本在卷积层中使用 5×5 的卷积核进行处理。然后，卷积输出[[6]](#c05.xhtml_ref6)在最大池化层中使用 6×6 的卷积核进行处理。接着，数据经过两个卷积层的处理，最后通过全连接层进行输出类别预测，以获得所需的输出。下面将讨论如何使用 TensorFlow 实现卷积神经网络的工作。
 
@@ -2057,7 +1921,7 @@ TensorFlow [[7]](#c05.xhtml_ref7) 能够实现三维数组，具有灵活的迭�
 
 该分类器[[8]](#c05.xhtml_ref8)的目标是预测图像中给出的数字。首先，导入所需的包并启动会话以进行后续处理。下面展示了导入 TensorFlow 和 NumPy 的代码，以及启动图会话需要使用的代码。
 
-```
+```python
 from tensorflow.contr.learn.python.learn.datasets.mnist import
         read_data_sets
      from tensorflow.python.framwrk import ops import tensoflow
@@ -2068,7 +1932,7 @@ from tensorflow.contr.learn.python.learn.datasets.mnist import
 
 加载数据并进行归一化，以计算训练集和测试集的 z 分数。然后将标签转换为独热编码向量。下面展示了用于加载数据、归一化输入以及进行独热编码转换的步骤和代码。
 
-```
+```python
 from keras.dataset import mnist
      (L_train, m_train), (L_test, m_test) = mnist.load_dat()
      L_trn = L_trn - np.mean(L_trn) / L_trn.std()
@@ -2079,7 +1943,7 @@ from keras.dataset import mnist
 
 将输入转换为向量后，创建模型参数，批处理大小为 784，并分配所有参数值，声明模型的占位符。下面展示了用于分配模型的代码，以及用于建模占位符需要使用的代码。
 
-```
+```python
 samp =500
 learn_rat = 0.03
 img_wdt = L_trn[0].shap[0]
@@ -2101,7 +1965,7 @@ eval_targt = tf.placholdr(tf.int32, shp=(samp))
 
 同时，声明模型的变量并为全连接层赋值。下面展示了用于声明模型的代码，以及用于分配模型需要使用的代码。
 
-```
+```python
 V1=tf.Var(tf.rand_norm([filt1_featur,filt1_featur,no_chanel,conv1_feat]))
 c1 = tf.Var(tf.ones([conv1_feat]))
 V2 = tf.Var(tf.rand_norm([filt2_feat, filt2_feat, conv1_feat,conv2_feat]))
@@ -2116,7 +1980,7 @@ c_ot = tf.Var(tf.truncat_norm([tag_siz], std=0.1, dtyp=tf.flot32))
 
 在声明并分配所有参数和变量之后，必须定义卷积和最大池化层的函数，并初始化所有模型操作。下面展示了用于定义函数的代码，以及用于初始化模型需要使用的代码。
 
-```
+```python
 conv = tf.nn.conv2d(x, W, strid=[1, 1, 1, 1], padng=’SAME’)
 conv_with_b = tf.nn.bias_add(conv, c)
 conv_ot = tf.nn.relu(conv_with_c)
@@ -2139,7 +2003,7 @@ test_model_ot = my_conv_net(eval_inpt)
 
 初始化所有模型操作后，必须声明用于计算模型损失、预测和准确率的函数。下面展示了用于声明损失函数的代码，以及用于预测和准确率计算需要使用的代码。
 
-```
+```python
 los = tf.red_mean(tf.nn.spar_softmx_cros_entpy_with_
         logits(logits=model_ot, labl=m_trg))
 tst_predict = tf.nn.softmax(tst_model_ot)
@@ -2150,7 +2014,7 @@ num_corct = np.sum(np.equ(btc_predict, trg)) return(100\. *
 
 创建优化器并将其指定为 Adam 优化器以最小化损失，并初始化变量。下面展示了用于创建优化器的代码，以及用于初始化变量需要使用的代码。
 
-```
+```python
 my_optimiz = tf.trn.AdamOptimiz(learn_rate, 0.9) trn_stp = my_optimiz.
 min(los)
 varInit = tf.globl_var_init()
@@ -2159,7 +2023,7 @@ sess.run(varInit)
 
 之后，必须使用下面的代码启动训练循环并进行评估，同时使用给定的代码记录训练过程并显示结果。
 
-```
+```python
 for k in range(epoc):
      rand_indx = np.rand.choic(len(L_trn), siz=btc_siz)
      rand_l = L_trn[rand_indx]
@@ -2190,8 +2054,6 @@ print(‘Epoch # {}. trn Los: {:.2f}. Train Acc : {:.2f} . tmp_tst_acc :
 ## 5.7 Keras 中的卷积神经网络
 
 Keras 能够实现三维数组[[9]](#c05.xhtml_ref9)，具有灵活的迭代能力，可以更快地训练模型并运行更多实验，也能够构建卷积神经网络模型。当这些实现扩展到生产环境时，它们会在大规模 GPU 上运行。在下一个主题中，将使用 MNIST 和 CIFAR-10 数据集演示图像分类的工作原理。
-
-
 
 ## 5.8 在 Keras 中为 MNIST 数据构建图像分类器
 
@@ -2283,6 +2145,10 @@ print("CNN error: % .2f%%" % (100-scor[1]*100")
 
 在使用 MNIST 数据集和 CIFAR-10 数据集的两个分类示例中，使用了相同的代码集，它们之间的唯一区别是参数及其值。如下所示。
 
+
+
+## 5.10 使用 CNN 进行图像分类
+
 ```python
 model=Seque()
 model.add(Conv2D(32, (5,5), inpt_shap=(3,32,32), activ='relu'))
@@ -2343,10 +2209,8 @@ bas_modl = VGG16(inpt_shap = (224,224,3), includ_top =False,
 ## 参考文献
 
 1.  Habibi Aghdam, H., *Guide to convolutional neural networks: A practical application to traffic-sign detection and classification*, Springer, Switzerland, 2017.
+
 2.  Balas, V.E., Kumar, R., Srivastava, R., *Recent trends and advances in artificial intelligence and internet of things*, Springer Nature, Berlin, Germany, 2019.
-
-
-
 
 3.  3\. McClure, N., *TensorFlow 机器学习食谱：借助这本全面的食谱，使用最新的数值计算库 TensorFlow 探索机器学习概念*，Packt Publishing，英国伯明翰，2017 年。
 
@@ -2408,10 +2272,6 @@ bas_modl = VGG16(inpt_shap = (224,224,3), includ_top =False,
 
 ![图示说明了 LSTM 的各种模式。一对一、一对多、多对一、多对多和多对多。](img/fig6-4.jpg)
 
-
-
-
-
 **图 6.4** LSTM 的不同模式。
 
 ## 6.4 序列预测
@@ -2430,7 +2290,7 @@ bas_modl = VGG16(inpt_shap = (224,224,3), includ_top =False,
 
 在此示例中，传感器数据以 CSV 文件格式获取，用于结合代码进行长短期记忆网络的时间序列预测。首先，导入所需的包。然后，在加载 CSV 文件数据后，将其转换为时间序列数据的值数组。这些步骤的代码如下所示。
 
-```
+```python
 import matplotlib.pyplot as plt
 from pandas import read_csv
 import math
@@ -2459,7 +2319,7 @@ plt.show()
 
 转换后，输入值被归一化并分为训练集和测试集。这些准备好的数据用于获得 LSTM 模型的最佳拟合。据此，预测结果并计算错误率。基于此，预测值被重新缩放以获得最佳输出。这些步骤的代码如下所示。
 
-```
+```python
 ser = datfrm.values.astype('float32')
 ser = scaler.fit_transform(ser)
 trn, tst = ser[0:trn_siz,:], ser[trn_siz:len(ser),:]
@@ -2487,6 +2347,8 @@ pylab.show()
 
 ## 6.6 语音转文本
 
+
+
 在此，语音转文本转换 [[7]](#c06.xhtml_ref7) 无非是将录制的语音（声音）数据转换为书面格式的文本。这种转换通过帮助身体有障碍的人或盲人控制其他设备、录制会议以便记录或为录音添加字幕、以及通过语音转文本转换实现一种语言到另一种语言的翻译等方式来帮助社会。
 
 首先，语音数据经过预处理以获取信息性特征，这无非是识别语音数据的语言部分并丢弃语音数据的其他部分或噪声。语音数据的这一重要语言部分与声道、牙齿和舌头形状的特征相结合。语音数据的特征借助 MFCCs 提取，这是一种通过将语音数据转换为频谱图来计算包络的技术。该技术广泛应用于语音识别和自动说话人识别。
@@ -2513,9 +2375,9 @@ fbnkfeatur = logfbank(sig, samrat)
 print(fbnkfeatur)
 ```
 
-首先，导入了一个包含语音数据的音频文件，该文件为 .wav 文件格式。上面显示的代码展示了 MFCC 特征提取。此代码将数据从 .wav 文件转换为矩阵格式，并进行处理以计算特征值。转换后，矩阵中的每一行代表一个特征向量。此过程将重复进行，直到累积所有特征向量。这些数据被用作训练集，以获得用于语音分类的深度学习模型的最佳拟合。
+首先，导入了一个包含语音数据的音频文件，该文件为 `.wav` 文件格式。上面显示的代码展示了 MFCC 特征提取。此代码将数据从 `.wav` 文件转换为矩阵格式，并进行处理以计算特征值。转换后，矩阵中的每一行代表一个特征向量。此过程将重复进行，直到累积所有特征向量。这些数据被用作训练集，以获得用于语音分类的深度学习模型的最佳拟合。
 
-另一种语音识别方法是使用频谱图将音频文件转换为图像。此图像数据将进一步用作深度学习模型的训练集，以识别语音。首先，导入了 .wav 文件格式。通过使用频谱图方法，计算了每个样本的频谱图，这些图像用于训练深度学习模型以获得最佳拟合。此方法的代码如下所示。
+另一种语音识别方法是使用频谱图将音频文件转换为图像。此图像数据将进一步用作深度学习模型的训练集，以识别语音。首先，导入了 `.wav` 文件格式。通过使用频谱图方法，计算了每个样本的频谱图，这些图像用于训练深度学习模型以获得最佳拟合。此方法的代码如下所示。
 
 ```
 import matplotlib.pyplot as plt
@@ -2535,13 +2397,9 @@ plt.show()
 
 API 无非是 Python 中的一个开源包 [[8]](#c06.xhtml_ref8)，它允许文本到语音和语音到文本的转换。这里，pocket sphinx 是一个轻量级语音引擎，用于语音到文本转换，经常在移动设备中使用。演示 pocket sphinx 工作的代码如下所示。
 
-
-
-
-
 ## 语音识别与转换
 
-##### 语音识别
+### 语音识别
 
 Google 语音识别拥有自己的 API 用于语音转文本，其 Python 代码如下所示。
 
@@ -2702,25 +2560,34 @@ IBM 服务提供商为多种语言提供语音转文本和文本转语音转换�
 
 语音分析 [[11]](#c06.xhtml_ref11) 的未来看起来更加光明，它是一个价值数十亿美元的增长型产业。基于语音的服务将成为客户体验的关键功能，并且是必备的解决方案。语音分析的供应商不断创新，客户可以探索所有数据以做出不同的决策。此外，韵律数据将具有声学特征，供大多数供应商进行分析。基于 AI 的公司预测其服务中的差距或问题，并使用机器学习算法来解决，以提高准确性。许多组织将其作为衡量客户体验的指标。从这个角度来看，语音分析的未来看起来更加光明。
 
-
-
-
-除了语音信号分析，机器学习和深度学习算法也被用于医学信号分析，特别是脑电图（EEG）信号。本章在第 9 章中讨论了机器学习和深度学习算法的应用，简要介绍了脑电图信号、现有的机器学习和深度学习算法及其研究视角，使用`CGRU_SVM`模型进行失神发作检测，并描述了癫痫发作及其检测、分析过程。
+除了语音信号分析，机器学习和深度学习算法也被用于医学信号分析，特别是脑电图（EEG）信号。本章在第 9 章中讨论了机器学习和深度学习算法的应用，简要介绍了脑电图信号、现有的机器学习和深度学习算法及其研究视角，使用 `CGRU_SVM` 模型进行失神发作检测，并描述了癫痫发作及其检测、分析过程。
 
 本章通过清晰的图示展示了循环神经网络、长短期记忆网络和门控循环单元的工作原理。同时，使用 Python 代码解释了它们在语音转文本和文本转语音转换中的应用，展示了它们的 API 和一些 Python 包。此外，还介绍了认知服务提供商和语音分析的未来。
 
 ## 参考文献
 
 1.  Fellow, I.G., Bengio, Y., Courville, A., *Deep learning*, MIT Press, Cambridge, Massachusetts, United States, 2017.
+
 2.  McCulloch, W.S. and Pitts, W., A logical calculus of the ideas immanent in nervous activity. *Bull. Math. Biophys.*, 14, 5, 115–133, 1943.
+
 3.  Rosenblatt, F., The perceptron - a perceiving and recognizing automaton, in: *Technical Report, Cornell Aeronautical Laboratory*, Cornell Aeronautical Laboratory, Buffalo, New York, 1957, 85-460-1.
+
 4.  Kelley, H.J., Gradient theory of optimal flight paths. *ARS J.*, *30*, 947–954, 1960.
+
 5.  Dreyfus, S., The numerical solution of variational problems. *J. Math. Anal. Appl.*, 5, 1, 30–45, 62, 9000, 1962.
+
 6.  Rumelhart, D., Hinton, G., Williams, R., Learning representations by back-propagating errors. *Nature*, 32, 3, 533–536, 1986.
+
 7.  Cybenko, G., Approximation by superpositions of a sigmoidal function. *Math. Control Signal Syst.*, 25, 2, 303–314, 1989.
-8.  Hochreiter, S. and Schmidhuber, J., Long short-term memory. *Neural Comput.*, 9, 8, 1735–1780, 1997.
-9.  Hinton, G.E. and Osindero, S., A fast learning algorithm for deep belief nets. *Neural Comput.*, 18, 7, 1527–54, 2006.
+
+
+
+8. Hochreiter, S. and Schmidhuber, J., Long short-term memory. *Neural Comput.*, 9, 8, 1735–1780, 1997.
+
+9. Hinton, G.E. and Osindero, S., A fast learning algorithm for deep belief nets. *Neural Comput.*, 18, 7, 1527–54, 2006.
+
 10. Singh, P. and Manure, A., *Learn TensorFlow 2.0: Implement machine learning and deep learning models with Python*, Apress Publisher, New York, United States, 2019.
+
 11. Rungta, K., *TensorFlow in 1 day: Make your own neural network*, Amazon Digital Services LLC - KDP Print US, 2018.
 
 # 7 开发聊天机器人的面部检测与识别
@@ -2735,14 +2602,14 @@ IBM 服务提供商为多种语言提供语音转文本和文本转语音转换�
 
 设计聊天机器人[[3]](#c07.xhtml_ref3)每次遵循相同的步骤，但每个输出的处理方法不同。创建一个好的聊天机器人需要考虑以下几点。
 
-*   必须确定聊天机器人的目的。
-*   决定使用基于规则的平台还是自然语言处理（NLP）平台。
-*   应规划平台的局限性。
-*   设计聊天机器人的个性和语气非常重要。
-*   应检查聊天机器人是否像人类一样发短信。
-*   必须设计处理用户通信流程和通过集成视觉元素来处理延迟的方法。
-*   应教育用户如何与聊天机器人打交道，并决定处理用户的方法。
-*   应设计从机器人到人工转换的通信策略。
+- 必须确定聊天机器人的目的。
+- 决定使用基于规则的平台还是自然语言处理（NLP）平台。
+- 应规划平台的局限性。
+- 设计聊天机器人的个性和语气非常重要。
+- 应检查聊天机器人是否像人类一样发短信。
+- 必须设计处理用户通信流程和通过集成视觉元素来处理延迟的方法。
+- 应教育用户如何与聊天机器人打交道，并决定处理用户的方法。
+- 应设计从机器人到人工转换的通信策略。
 
 设计聊天机器人时必须记住这些要点。
 
@@ -2750,96 +2617,91 @@ IBM 服务提供商为多种语言提供语音转文本和文本转语音转换�
 
 聊天机器人被广泛用于与用户沟通[[4]](#c07.xhtml_ref4)。最初，来自用户的输入消息使用以下步骤进行处理。
 
-1.  **分词** – 这无非是将句子分割成单个单词（标记）。下面展示了使用 Python 进行分词的步骤，其中标记存储在列表中。
+1. **分词** – 这无非是将句子分割成单个单词（标记）。下面展示了使用 Python 进行分词的步骤，其中标记存储在列表中。
 
-    ```python
-    from nltk.tokenize import TreebankWordTokenizer
-    from nltk.corpus import stpword
-    l = "AI is about applying math"
-    tok = TreebankWordTokenizer().tokenize(l)
-    op = []
-    op = [m for m in tok if m.isalpha()]
-    print(op)
-    ```
-
-2.  **文本处理** – 在此步骤中，必须移除不必要的标点符号和停用词（那些不会提供太多意义且不会影响语句含义的词）。下面展示了文本处理的代码行。
-
-    ```python
-    from nltk.tokenize import TreebankWordTokenizer
-    from nltk.corpus import stpword
-    l = "AI is about applying math"
-    tok = TreebankWordTokenizer().tokenize(l)
-    st_wd = set(stpword.word('spain'))
-    op = []
-    for m in token:
-        if m not in st_wd:
-            op.append(m)
-    print(op)
-    ```
-
-3.  **实体分类器** – 这无非是识别句子中的实体，并将这些实体（例如地名、人名等）分类到相应的预定义类别中。
-
-    在 Python 中，NER 包用于句子中的命名实体识别，下面展示了 Stanford NER、预训练 MITIE NER 和自训练 NER 的 NER 代码。
-
-    ```python
-    from nltk.tag import StanfordNERTagger
-    from nltk.tokenize import word_tokenz
-    StanfordNERTagger("stanford-ner/classifiers/english.all.3class.
-      distsim.crf.ser.gz", "stanford-ner/stanford-ner.jar")
-    txt = "Ram was the founder of Raman Institute at India"
-    txt = word_tokenz(txt)
-    nr_tgs = nr_tggr.tg(txt)
-    print(nr_tgs)
-    ```
-
-    这些是使用 Stanford NER 进行实体识别的代码行。运行上述代码行后，运行下面的代码，该代码包含用于命名实体识别的 MITIE 预训练数据集。
-
-    ```python
-    from mitie.mitie import *
-    from nltk.tokenize import word_tokenize
-    print("loading NER model...")
-    nr = name_enti_extrac("mitie/MITIE-models/english/nr_model.dat".encode("utf8"))
-    txt = "Ram was the founder of Raman Institute at India".
-      encode("utf-8")
-    txt = word_tokenize(text)
-    nr_tgs = nr.extrac_enti(txt)
-    print("\nEntities found:", nr_tgs)
-        for s in nr_tgs:
-            range = s[0] tag = s[1]
-            enti_txt = " ".join(txt[a].decode() for a in range)
-            print(str(tag) + " : " + enti_txt)
-    ```
-
-    下面的代码行有一个小变化，展示了使用自训练数据进行命名实体识别。
-
-
-
-
+```python
+from nltk.tokenize import TreebankWordTokenizer
+from nltk.corpus import stpword
+l = "AI is about applying math"
+tok = TreebankWordTokenizer().tokenize(l)
+op = []
+op = [m for m in tok if m.isalpha()]
+print(op)
 ```
+
+2. **文本处理** – 在此步骤中，必须移除不必要的标点符号和停用词（那些不会提供太多意义且不会影响语句含义的词）。下面展示了文本处理的代码行。
+
+```python
+from nltk.tokenize import TreebankWordTokenizer
+from nltk.corpus import stpword
+l = "AI is about applying math"
+tok = TreebankWordTokenizer().tokenize(l)
+st_wd = set(stpword.word('spain'))
+op = []
+for m in token:
+    if m not in st_wd:
+        op.append(m)
+print(op)
+```
+
+3. **实体分类器** – 这无非是识别句子中的实体，并将这些实体（例如地名、人名等）分类到相应的预定义类别中。
+
+在 Python 中，NER 包用于句子中的命名实体识别，下面展示了 Stanford NER、预训练 MITIE NER 和自训练 NER 的 NER 代码。
+
+```python
+from nltk.tag import StanfordNERTagger
+from nltk.tokenize import word_tokenz
+StanfordNERTagger("stanford-ner/classifiers/english.all.3class.distsim.crf.ser.gz", "stanford-ner/stanford-ner.jar")
+txt = "Ram was the founder of Raman Institute at India"
+txt = word_tokenz(txt)
+nr_tgs = nr_tggr.tg(txt)
+print(nr_tgs)
+```
+
+这些是使用 Stanford NER 进行实体识别的代码行。运行上述代码行后，运行下面的代码，该代码包含用于命名实体识别的 MITIE 预训练数据集。
+
+```python
 from mitie.mitie import *
-smp = nr_train_inst([d"Tom", d"is", d"the", d"Head", d"of ",
-  d"Tom", d"Institute", d"at", d"New", d"Delhi", d"."])
+from nltk.tokenize import word_tokenize
+print("loading NER model...")
+nr = name_enti_extrac("mitie/MITIE-models/english/nr_model.dat".encode("utf8"))
+txt = "Ram was the founder of Raman Institute at India".encode("utf-8")
+txt = word_tokenize(text)
+nr_tgs = nr.extrac_enti(txt)
+print("\nEntities found:", nr_tgs)
+for s in nr_tgs:
+    range = s[0]
+    tag = s[1]
+    enti_txt = " ".join(txt[a].decode() for a in range)
+    print(str(tag) + " : " + enti_txt)
+```
+
+下面的代码行有一个小变化，展示了使用自训练数据进行命名实体识别。
+
+```python
+from mitie.mitie import *
+smp = nr_train_inst([d"Tom", d"is", d"the", d"Head", d"of ", d"Tom", d"Institute", d"at", d"New", d"Delhi", d"."])
 smp.add_enti(range(0, 1), "person".encode("utf-8"))
 smp.add_enti(range(5, 7), "organization".encode("utf-8"))
 smp.add_enti(range(8, 10), "Location".encode("utf-8"))
-trn = nr_trn("mitie/MITIE-models/english/total_word_
-  feature_extractor.dat".encode("utf-8"))
+trn = nr_trn("mitie/MITIE-models/english/total_word_feature_extractor.dat".encode("utf-8"))
 trn.add(smp)
 nr = trn.train()
 tok = [d"Ram", d"is", d"the", d"Head", d"of ", d"Ram", d"University", d"."]
 entis = nr.ext_entis(tok)
 print ("\nEntities found:", entis)
-     for d in entis:
-          range = d[0] tag = d[1]
-          enty_txt = " ".join(str(tok[a]) for a in range)
-          print (" " + str(tag) + ": " + enty_txt)
+for d in entis:
+    range = d[0]
+    tag = d[1]
+    enty_txt = " ".join(str(tok[a]) for a in range)
+    print (" " + str(tag) + ": " + enty_txt)
 ```
 
 ### 4. 意图分类器
 
 这是识别用户需求，并使用算法将请求分类到特定意图类别的步骤。在该步骤中，句子被转换为向量，以便使用分类器模型处理意图。下面给出了基于支持向量机（SVM）的意图分类器模型的工作原理和代码行。
 
-```
+```python
 from random import sample
 from sklearn.preprocessing import LabelEncoder
 from sklearn.feature_ext.text import TfdfVectorizer
@@ -2852,9 +2714,8 @@ print(dat.smp(6))
 
 导入所需的包和模块后，需要将数据划分为训练集和测试集。下面给出了为训练模型准备数据的代码行，包括划分数据、向量化输入和标记标签。
 
-```
-L_trn, M_tst, M_trn, M_tst = trn_tst_split(data ["Description"],
-  dat["intent_label"], tst_size=3)
+```python
+L_trn, M_tst, M_trn, M_tst = trn_tst_split(data ["Description"], dat["intent_label"], tst_size=3)
 print(L_trn.shape, L_tst.shape, M_trn.shape, M_tst.shape)
 tfdf = tfdf.fit(L_trn)
 L_trn = tfdf.trnfm(L_trn)
@@ -2863,9 +2724,9 @@ M_trn = le.trnfm(M_trn)
 M_tst = le.trnfm(Y_tst)
 ```
 
-最后，使用 `model.fit` 和 `model.predict` 方法进行分类，并计算模型的 F1 分数和准确率。
+最后，使用`model.fit`和`model.predict`方法进行分类，并计算模型的 F1 分数和准确率。
 
-```
+```python
 model = model.fit(L_trn, M_trn)
 p = model.predict(L_tst)
 print("f1_score:", f1_score( M_tst, p, average="micro"))
@@ -2874,15 +2735,15 @@ print("accuracy_score:",accuracy_score(M_tst, p))
 
 为了获取词向量，有多种方法可用于文本输入。支持此转换的技术为相似的词提供相似的向量。为此转换，使用了 Word2Vec 技术，并在词向量上应用了一维卷积神经网络（1D-CNN）。下面通过代码行展示了该模型的工作原理。首先导入所有必要的包和模块。
 
-```
-from gensim.models import Word2Vec import pandas as pd
+```python
+from gensim.models import Word2Vec
+import pandas as pd
 import numpy as np
 from keras.preprocessing.txt import tokenizer.
 from keras.preprocessing.sequence import pad_sequences
 from keras.utils.np_utils import to_categorical
 from keras.layers import Dense, Input, Flatten
-from keras.layers import Conv1D, MaxPooling1D, Embedding,
-  Dropout
+from keras.layers import Conv1D, MaxPooling1D, Embedding, Dropout
 from keras.models import Model
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
@@ -2892,9 +2753,8 @@ data = pd.read_csv("intent1.csv")
 
 这里，数据被划分为训练数据和测试数据，然后训练模型以获得结果。
 
-```
-L_trn, L_tst, M_trn, M_tst =trn_tst_split(data ["Description"],
-  data["intent_label"], tst_size=6)
+```python
+L_trn, L_tst, M_trn, M_tst =trn_tst_split(data ["Description"], data["intent_label"], tst_size=6)
 M_trn = le.trnsfrm(M_trn)
 M_tst = le.trnsfrm(M_tst)
 L_tst = [sent for sent in L_tst]
@@ -2903,7 +2763,7 @@ print("done with training word vector")
 
 下面的 CNN 模型代码行将处理每个句子包含 20 个词的数据，这些数据经过分词和序列化处理。之后，数据被转换为矩阵形式进行处理，以获得词语的分类意图。
 
-```
+```python
 Tokn()
 tokn.fit_on_txt(L_trn)
 seq = tokn.txt_to_seq(L_trn)
@@ -2911,18 +2771,17 @@ seq_tst = tokn.txt_to_seq(L_tst)
 wrd_indx = tokn.wrd_indx
 vocab_size = len(wrd_indx)
 L_tst = pad_seq(seq_tst, maxlen=max_sent_len)
-     for wrd, a in wrd_indx.items():
-          try:
-               embd_vct = wrd_vecs[wrd]
-          except:
-               embd_vct = None
-               if embd_vct is not None: embd_
-               matrix[a] = embd_vct
+for wrd, a in wrd_indx.items():
+    try:
+        embd_vct = wrd_vecs[wrd]
+    except:
+        embd_vct = None
+    if embd_vct is not None:
+        embd_matrix[a] = embd_vct
 print("done with embedding ")
 vocab_size = len(embd_matx)
 m = to_categorical(np.asarray(M_trn))
-embd_layr = Embd(vocab_size, 100, weg=[emb_matx],
-  inpt_leng=max_sent_len, trn=True)
+embd_layr = Embd(vocab_size, 100, weg=[emb_matx], inpt_leng=max_sent_len, trn=True)
 seq_ipt = Ipt(shape=(max_sent_len,), dtype='int32')
 embd_seq = embd_lay(seq_ipt)
 l_cov1 = Conv1D(128, 4, activation='relu')(embd_seq)
@@ -2943,13 +2802,11 @@ print("f1_value:", score_cnn)
 
 该模型 [[5]](#c07.xhtml_ref5) 包含 105,731 个总参数，以及可训练参数，非可训练参数为 0。此外，gensim 包用于意图分类，这是一个来自 Google 的预训练模型，用于英语，具有三百个维度。相似度指数计算的工作原理如下代码行所示。
 
-```
+```python
 import genism
-load_word2vec_format('GoogleNews-vectorsnegative300.
-  bin', binary=True)
+load_word2vec_format('GoogleNews-vectorsnegative300.bin', binary=True)
 print(model.similarity('King', 'Queen'))
-print(model.most_similar(positive=[Prince, Girl], negative=
-  [Boy]))
+print(model.most_similar(positive=[Prince, Girl], negative=[Boy]))
 Vect ("Prince") – Vect("boy") + Vect("girl") ≈ Vect("Princess")
 ```
 
@@ -2957,7 +2814,9 @@ Vect ("Prince") – Vect("boy") + Vect("girl") ≈ Vect("Princess")
 
 完成前四个步骤后，聊天机器人将根据分类的意图生成随机回复。聊天机器人处理来自用户的输入，根据用户的问题及其意图生成回复。随机响应生成的代码如下所示。
 
-```
+
+
+```python
 import random
 intent = ipt()
 opt = ["How are you", "Hi ", " How are you doing", "Heeey! ",
@@ -2967,22 +2826,18 @@ if(intent == "Hii"):
   print(random.choice(opt))
 ```
 
-这些模型遵循以下两种方法之一来构建聊天机器人：基于规则的方法和机器学习方法。除了这些方法，还有一些用于构建机器人的 API。它们是 `Wit.ai`、`Api.ai`、IBM 的 `Watson`。这些 API 与 `Chat fuel`、`Texit. in`、`Octane AI`、`Motion.ai` 平台协同工作。下面将讨论开发聊天机器人的最佳实践。
+这些模型遵循以下两种方法之一来构建聊天机器人：基于规则的方法和机器学习方法。除了这些方法，还有一些用于构建机器人的 API。它们是`Wit.ai`、`Api.ai`、IBM 的`Watson`。这些 API 与`Chat fuel`、`Texit. in`、`Octane AI`、`Motion.ai`平台协同工作。下面将讨论开发聊天机器人的最佳实践。
 
 ## 7.4 聊天机器人开发的最佳实践
 
 要开发聊天机器人 [[6]](#c07.xhtml_ref6)，需要考虑两个最佳实践。它们如下所示。
 
-1.  应识别潜在用户——通过这样做，机器人可以被开发成通过新闻和客户服务渠道为用户提供便利并娱乐他们。
-
-2.  机器人应被训练成能够处理用户的情感化句子，成为一个情感化聊天机器人——通过这样做，机器人将充当产品的使者，或者使用户通过情感或友好的对话成为使者，这使用户感到舒适并理解对话的上下文。
+1. 应识别潜在用户——通过这样做，机器人可以被开发成通过新闻和客户服务渠道为用户提供便利并娱乐他们。
+2. 机器人应被训练成能够处理用户的情感化句子，成为一个情感化聊天机器人——通过这样做，机器人将充当产品的使者，或者使用户通过情感或友好的对话成为使者，这使用户感到舒适并理解对话的上下文。
 
 聊天机器人通信的下一级是人脸检测、人脸识别和人脸分析。下面将通过使用 Python 编程的示例进行讨论。
 
 ## 7.5 人脸检测
-
-
-
 
 这是一个使用算法在图像或视频中识别人脸的过程。在此过程中，首先需要提取人脸特征。然后，利用提取的特征训练模型以进行人脸检测。
 
@@ -3133,10 +2988,7 @@ arg=vars(pars.pars_arg())
 
 使用 argparse 库创建人脸识别模型后，下面的代码行用于训练模型。
 
-
-
-
-```
+```python
 if arg.get("imag_dir", None) is None and
        cs.path.exists(arg.get("images_dir",None)):
         print("The path to image folder have to be verified")
@@ -3155,7 +3007,7 @@ if arg.get("imag_dir", None) is None and
 
 在初始化参数[[11]](#c07.xhtml_ref11)之后，必须指定训练图像输入、视频文件目录及其文件，并且必须将每个时间帧的结果记录在 CSV 文件中以供进一步参考。辅助函数将用于从单个文件夹读取整个图像。然后，使用该函数对图像进行训练和测试，以利用单个文件夹检查人脸的相似性。下面的代码行将用于使用输入图像训练模型。
 
-```
+```python
 def test_image(img_to_chk, knw_name, knw_face:encod,
        no_of_tme_to_upsamp=1)
      unknw_img=img_to_chk
@@ -3185,7 +3037,7 @@ def test_image(img_to_chk, knw_name, knw_face:encod,
 
 获得相似度后，必须使用已显示的函数为每张人脸提取标签/标记。
 
-```
+```python
 cap=cv2.VideoCapture(args["video"])
      tr_encode=[]
      tr_labl=[]
@@ -3213,7 +3065,7 @@ cap=cv2.VideoCapture(args["video"])
 
 在匹配人脸的标签提取[[12]](#c07.xhtml_ref12)之后，读取视频帧以在每一帧上提取相似人脸，并为每一帧中的每张人脸定义标签。然后，通过将提取的人脸与输入视频帧进行比较来获得所需的输出。这些步骤的代码如下所示。
 
-```
+```python
 label_pattern={
        "shah":"Shahrukh Khan",
        "amir":"Amir Khan"
@@ -3237,7 +3089,9 @@ label_pattern={
      cv2.destroyAllWindow()
 ```
 
-相同的人脸识别[[13]](#c07.xhtml_ref13)已使用深度学习模型在 TensorFlow 的帮助下实现，其中函数用于人脸识别。
+
+
+相同的人脸识别[[13]](#c07.xhtml_ref13)已使用深度学习模型在`TensorFlow`的帮助下实现，其中函数用于人脸识别。
 
 ## 7.9 基于深度学习的人脸识别
 
@@ -3245,87 +3099,83 @@ label_pattern={
 
 ```
 import cv2
-     import numpy as np
-     import os
-     from random import shuffle
-     from tqdm import tqdm
-     from scipy import misc
-     import tflearn
-     from tflearn.layers.conv import conv_2d, max_pool_2d
-     fromtflearn.layers.core import input_data, dropout, fully_connected
-     from tflearn.layers.estimator import regression
-     import tensorflow as tf
-     import glob
-     import matplotlib.pyplot as plt
-     import dlib
-     Initialize the variables.
-     from skimg import io
-     tf.reset_default_graph()
-     trn_dir='resize_a/trn'
-     tst_dir='resize_a/tst'
-     img_size=200
-     boxScale=1
-     lr=le-3
-     model_nam='quck.model'.format(LR, '2conv-basic')
+import numpy as np
+import os
+from random import shuffle
+from tqdm import tqdm
+from scipy import misc
+import tflearn
+from tflearn.layers.conv import conv_2d, max_pool_2d
+from tflearn.layers.core import input_data, dropout, fully_connected
+from tflearn.layers.estimator import regression
+import tensorflow as tf
+import glob
+import matplotlib.pyplot as plt
+import dlib
+Initialize the variables.
+from skimg import io
+tf.reset_default_graph()
+trn_dir='resize_a/trn'
+tst_dir='resize_a/tst'
+img_size=200
+boxScale=1
+lr=le-3
+model_nam='quck.model'.format(LR, '2conv-basic')
 ```
 
 名为`label_img()`的函数已创建用于生成数组形式的标签，名为`detect_faces()`的函数已用于识别图像中的人脸。这两个函数的代码如下所示。
 
 ```
 def labl_img(img):
-       wrd=img.split('(')[-2]
-       wrd_labl=wrd[0]
-       if wrd_labl=='R': return [1,0]
-       elif wrd_labl=='A': return [0,1]
-     def det_faces(img):
-       face:det=dlib.get_forntal_face:det()
-       det_face=face:det(image, 1)
-       face:frm=[(l.left(), l.top(), l.right(), l.bottom()) for l in
-       det_faces]
-     return face:fam
-     def create_trn_data():
-       trn_data=[]
-       for img in tqdm(os.listdir(trn_dir)):
-         labl=labl_img(img)
-         path=os.path.join(trn_dir,img)
-         img=misc.imread(path)
-         img=cv2.imred(path, cv2.imread_grayscale)
-         img=cv2.resiz(img, (img_siz, img_siz))
-         det_face=det_face(img)
-         for n, face:rect in enum(det_face):
-           img=Img.formarray(img).crop(face:rect)
-           img=np.array(img)
-           img=cv2.resize(img, (img_size, img_size))
-       shuffle(trn_data)
-     np.save('trn_data.npy',trn_data)
-     return trn_data
+    wrd=img.split('(')[-2]
+    wrd_labl=wrd[0]
+    if wrd_labl=='R': return [1,0]
+    elif wrd_labl=='A': return [0,1]
+def det_faces(img):
+    face:det=dlib.get_forntal_face:det()
+    det_face=face:det(image, 1)
+    face:frm=[(l.left(), l.top(), l.right(), l.bottom()) for l in
+    det_faces]
+    return face:fam
+def create_trn_data():
+    trn_data=[]
+    for img in tqdm(os.listdir(trn_dir)):
+        labl=labl_img(img)
+        path=os.path.join(trn_dir,img)
+        img=misc.imread(path)
+        img=cv2.imred(path, cv2.imread_grayscale)
+        img=cv2.resiz(img, (img_siz, img_siz))
+        det_face=det_face(img)
+        for n, face:rect in enum(det_face):
+            img=Img.formarray(img).crop(face:rect)
+            img=np.array(img)
+            img=cv2.resize(img, (img_size, img_size))
+    shuffle(trn_data)
+    np.save('trn_data.npy',trn_data)
+    return trn_data
 ```
 
 名为`create_trn_data()`的函数已用于预处理，`process_tst_data`函数已用于测试数据预处理。训练模型后，为了获得最佳拟合以达到预期结果，训练数据将被拟合到模型中，最后使用准备好的测试数据来获得预测结果。拟合模型和测试数据以获得预测结果的代码如下所示。
 
 ```
 def process_tst_data():
-       tst_data=[]
-       for img in tqdm(os.listdir(tst_dir)):
-         path=os.path.join(tst_dir,img)
-         imgnum=img.split('.')[-2]
-         img_num=get_num(imgnum)
-         img=misc.imread(path)
-         img=cv2.imread(path,cv2,imread_grayscale)
-         img=cv2.resize(img,(img_size,img_size))
-         detect_faces=detect_faces(img)
-         for n, face:rect in enumerate(detected_faces):
-           img=Image.formarray(img).crop(face:rect)
-           img=np.array(img)
-         img=cv2.resize(img, (img_size, img_size)) tst_data.apnd
-         ([np.array(img), img_num])
+    tst_data=[]
+    for img in tqdm(os.listdir(tst_dir)):
+        path=os.path.join(tst_dir,img)
+        imgnum=img.split('.')[-2]
+        img_num=get_num(imgnum)
+        img=misc.imread(path)
+        img=cv2.imread(path,cv2,imread_grayscale)
+        img=cv2.resize(img,(img_size,img_size))
+        detect_faces=detect_faces(img)
+        for n, face:rect in enumerate(detected_faces):
+            img=Image.formarray(img).crop(face:rect)
+            img=np.array(img)
+        img=cv2.resize(img, (img_size, img_size)) tst_data.apnd
+        ([np.array(img), img_num])
 ```
 
 训练模型后，下面的代码行有助于获得最佳拟合模型以获得预期结果。
-
-
-
-
 
 ```
 trn_data=create_trn_data()
@@ -3335,16 +3185,16 @@ m=np.array([k[0] for k in trn]).reshape(-1,200,200,1)
 m=[k[1] for k in trn]
 tst_l=np.array([k] for k in tst]).reshape(-1,200,200,1)
 tst_m=[k[1] for k in tst]
-con=input_data(shape=[None, 200, 200, 1], name=’Input’)
-con=conv_2d(con,4,5,activation=’relu’)
+con=input_data(shape=[None, 200, 200, 1], name='Input')
+con=conv_2d(con,4,5,activation='relu')
 con=max_pool_2d(con, 5)
-con=fully_connected(con,8,activation=’relu’)
+con=fully_connected(con,8,activation='relu')
 con=dropout(con,0,2)
-con=fully_connected(connect,2,activation=’softmax’)
-con=regression(con, optimiz=’adam’, learn_rate=LR,
-  loss=’categororical_crossentropy’, name=’targets’)
-model.fit({‘input’:L}, {‘targets:M}, n_epoch=1, valid_set=({‘input’:tst_l},
-  {‘targets’:tst_m}), snapshot_step=500, show_metric=True, run_id=
+con=fully_connected(connect,2,activation='softmax')
+con=regression(con, optimiz='adam', learn_rate=LR,
+  loss='categororical_crossentropy', name='targets')
+model.fit({'input':L}, {'targets:M}, n_epoch=1, valid_set=({'input':tst_l},
+  {'targets':tst_m}), snapshot_step=500, show_metric=True, run_id=
   model_name
 ```
 
@@ -3354,28 +3204,28 @@ model.fit({‘input’:L}, {‘targets:M}, n_epoch=1, valid_set=({‘input’:ts
 tst_data=process_tst_data()
 fig=plt.figure()
 for num,data in enumerate(tst_data[:12]):
-     img_num=data[1]
-     img_data=data[0]
-     y=fig.add_subplot(3,4,num+1)
-     orig=img_data
-     data=img_data.reshap(img_size,img_size,1)
-     model_out=model.predict([data])[0]
-     if np.argmax(model_out)==0:
-       str_label=’Ronalo’
-     elif np.argmax(model_out)==1:
-       str_label=’amite’
-       m.imshow(orig,cmap=’gray’)
-       plt.title(str_labl)
-     m.axes.get_laxis().set_visi(False)
-     m.axes.get_maxis().set_visi(False)
-     plt.show()
+    img_num=data[1]
+    img_data=data[0]
+    y=fig.add_subplot(3,4,num+1)
+    orig=img_data
+    data=img_data.reshap(img_size,img_size,1)
+    model_out=model.predict([data])[0]
+    if np.argmax(model_out)==0:
+        str_label='Ronalo'
+    elif np.argmax(model_out)==1:
+        str_label='amite'
+    m.imshow(orig,cmap='gray')
+    plt.title(str_labl)
+    m.axes.get_laxis().set_visi(False)
+    m.axes.get_maxis().set_visi(False)
+    plt.show()
 ```
 
 接下来，将通过代码解释人脸识别中的迁移学习。
 
 ## 7.10 迁移学习
 
-迁移学习无非是通过解决一个特定问题来积累知识[[14]](#c07.xhtml_ref14)，并利用获得的知识来解决其他相关类型的问题。这里，通过使用 Inception 模型（一种高效的特征提取模型），将对深度神经网络进行图像分类的预训练。这里考虑使用卷积神经网络，该网络在 ImageNet 上进行了预训练，将被用于迁移学习。将通过移除最后一个全连接层来使用这个网络进行后续训练，然后应用于新的数据集。训练完成后，使用反向传播对权重进行微调。为了实现这一点，需要导入 inception v3 模型来直接对图像进行分类。导入所需的库并定义存储路径以及模型的其他参数和函数后，即可对图像输入进行预训练分类。最后，定义模型并用输入进行测试。迁移学习这些步骤的代码如下所示。为了计算迁移值，使用了一个名为`transfer_value_cache`的函数，如图所示。创建网络后，使用了 Adam 优化器，并通过 TensorFlow 计算准确率。相关代码行如下。
+迁移学习无非是通过解决一个特定问题来积累知识[[14]](#c07.xhtml_ref14)，并利用获得的知识来解决其他相关类型的问题。这里，通过使用`Inception`模型（一种高效的特征提取模型），将对深度神经网络进行图像分类的预训练。这里考虑使用卷积神经网络，该网络在`ImageNet`上进行了预训练，将被用于迁移学习。将通过移除最后一个全连接层来使用这个网络进行后续训练，然后应用于新的数据集。训练完成后，使用反向传播对权重进行微调。为了实现这一点，需要导入`inception v3`模型来直接对图像进行分类。导入所需的库并定义存储路径以及模型的其他参数和函数后，即可对图像输入进行预训练分类。最后，定义模型并用输入进行测试。迁移学习这些步骤的代码如下所示。为了计算迁移值，使用了一个名为`transfer_value_cache`的函数，如图所示。创建网络后，使用了`Adam`优化器，并通过`TensorFlow`计算准确率。相关代码行如下。
 
 ```
 %matplotlib inline
@@ -3384,12 +3234,12 @@ import tensorflow as tf
 import numpy as np
 import os
 import inception
-incep.dat_dir=’D:/’
+incep.dat_dir='D:/'
 incept.maybe_download()
 model=incep.Incep()
 def classify(img_path):
-   q=Img.open(img_path)
-   q.show()
+    q=Img.open(img_path)
+    q.show()
 pred=model.classify(img_path=img_path)
 model.print_score(pred=pred, k=10, only_first_name=True)
 ```
@@ -3398,25 +3248,25 @@ model.print_score(pred=pred, k=10, only_first_name=True)
 
 ```
 from incep import trans_valu_cache
-file_path_cache_trn=os.path.join(cifar10.data_path,’incep_
-   cifair10_trn.pk1’)
-file_path_cache_tst=os.path.join(cifar10.data_path,’incep_
-   cifair10_tst.pk1’)
-print(“Computing Inception for training image …”)
+file_path_cache_trn=os.path.join(cifar10.data_path,'incep_
+    cifair10_trn.pk1')
+file_path_cache_tst=os.path.join(cifar10.data_path,'incep_
+    cifair10_tst.pk1')
+print("Computing Inception for training image ...")
 img_scaled=img_trn*255.0
 trans_valu_trn=trans_valu_cache(cache_path=file_path_
-   cache_trn, img=img_scaled, model=model)
-print(“Computing Inception for test image …”)
+    cache_trn, img=img_scaled, model=model)
+print("Computing Inception for test image ...")
 img_scaled=img_test*255.0
 trn_valu_tst=trans_valu_cache(cache_path=file_pathcache_tst,
-   img=img_scaled, model=model)
+    img=img_scaled, model=model)
 l_pty=pt.wrap(l)
 with pt.defaults_scope(activat_fn=tf.nn.relu):
-   m_pred, loss=l_pty.\ fully_connect(size=1024,name=’layer_
-     fel’).\ softmax_clasfy(num_class=num_class, labl=m_true)
-glob_stp=tf.vab(initial_value=0, name=’global_step’, trn=False)
+    m_pred, loss=l_pty.\ fully_connect(size=1024,name='layer_
+        fel').\ softmax_clasfy(num_class=num_class, labl=m_true)
+glob_stp=tf.vab(initial_value=0, name='global_step', trn=False)
 optmz=tf.trn.AdamOpt(learn_rate=le-4).minimize(loss,
-   global_step)
+    global_step)
 m_pred_cls=tf.argmax(m_pred,dim=1)
 corect_predict=tf.equal(m_pred_cls, m_true_cls)
 accu=tf.reduce:mean(tf.cast(corect_predt, tf.float32)
@@ -3428,29 +3278,29 @@ session.run(tf.glob_variab_initializ())
 
 ```
 def random_btc():
-num_img=len(trans_valu_trn)
-idx=np.random.choice(num_img, size=trn_batch_size, replace=
-    False)
-l_btc=trn_valu_trn[idx]
-m_btc=labl_trn[idx]
-return l_btc,m_btc
- def optimiz(num_iterat):
-start_tim=tim.tim()
-for 1 in range(num_iterat):
-l_btc, m_true_btc=random_btc()
-fed_dict_trn={l:l_batch, m_true:m_true_btc}
-i_global=session.run([global_step,optimiz],fed_dict=fed_dict_trn)
-if(i_global %100==0) or (i==num_iterat-1):
-    btc_acc=session.run(accuracy, fed_dict=fed_dict_trn)
-    msg=”Global Step: {0:>6}, Accuracy of Training Batch:
-    {1:>6.14}”
-    print(msg.format(i_global, btc_acc)
-end_tim=tim.tim()
-tim_dif=end_tim-start_tim
-print(“Usage Time:”+str(timedelta(sec=int(round(tim_dif)))))
-l_btc=trans_valu_trn[idx]
-m_btc=labl_trn[idx]
-return l_btc,m_btc
+    num_img=len(trans_valu_trn)
+    idx=np.random.choice(num_img, size=trn_batch_size, replace=
+        False)
+    l_btc=trn_valu_trn[idx]
+    m_btc=labl_trn[idx]
+    return l_btc,m_btc
+def optimiz(num_iterat):
+    start_tim=tim.tim()
+    for 1 in range(num_iterat):
+        l_btc, m_true_btc=random_btc()
+        fed_dict_trn={l:l_batch, m_true:m_true_btc}
+        i_global=session.run([global_step,optimiz],fed_dict=fed_dict_trn)
+        if(i_global %100==0) or (i==num_iterat-1):
+            btc_acc=session.run(accuracy, fed_dict=fed_dict_trn)
+            msg="Global Step: {0:>6}, Accuracy of Training Batch:
+            {1:>6.14}"
+            print(msg.format(i_global, btc_acc)
+    end_tim=tim.tim()
+    tim_dif=end_tim-start_tim
+    print("Usage Time:"+str(timedelta(sec=int(round(tim_dif)))))
+    l_btc=trans_valu_trn[idx]
+    m_btc=labl_trn[idx]
+    return l_btc,m_btc
 ```
 
 接下来，使用以下代码行计算混淆矩阵并预测分类。
@@ -3460,53 +3310,52 @@ from sklearn.metrics import confusion_matrix
 def plot_confu_matx(cls_pred):
     cm=confu_matx(m_true=cls_tst, m_pred=cls_pred)
     for k in range(num_classes):
-    class_name=”({}) ()”.format(k, class_names[k])
-    print(cm[k,:], classname)
-    class_numbers=[“({0})”.format(k) for k in range(num_classes)]
-    print(“”.join(class_numbers))
+        class_name="({}) ()".format(k, class_names[k])
+        print(cm[k,:], classname)
+    class_numbers=["({0})".format(k) for k in range(num_classes)]
+    print("".join(class_numbers))
     batch_size=256
     def predict_cls(transfer_values, labels, cls_true):
-    num_images=len(transfer_values)
-    cls_pred=np.zeros(shape=num_images, dtype=np.int)
-      k=0
-      while k<num_images:
-      n=min(k+batch_size, num_images)
-    feed_diet=(l:transfer_values[k:n], mtrue:labels[k,n]}
-    cls_pred[k:n]=session.run(m_pred_cls, fed_dict=fed_dict)
-    k=n
-    correct=(cls_true==cls_pred)
-    return correct, cls_pred
+        num_images=len(transfer_values)
+        cls_pred=np.zeros(shape=num_images, dtype=np.int)
+        k=0
+        while k<num_images:
+            n=min(k+batch_size, num_images)
+            feed_diet=(l:transfer_values[k:n], mtrue:labels[k,n]}
+            cls_pred[k:n]=session.run(m_pred_cls, fed_dict=fed_dict)
+            k=n
+        correct=(cls_true==cls_pred)
+        return correct, cls_pred
 ```
 
 最后，通过调用辅助函数来预测分类，并返回预测的类别及其迁移值。迁移学习模型的性能通过测试准确率这一指标来计算，并打印结果。这些步骤的代码如图所示。
 
-```
+
+
+```python
 def predt_cls_tst():
-    return prdt_cls(trnfr_val=trnfr_val_tst, labl=labl_tst, cls_true=
-    cls_tst)
- def clasfy_accu(correct):
+    return prdt_cls(trnfr_val=trnfr_val_tst, labl=labl_tst, cls_true=cls_tst)
+
+def clasfy_accu(correct):
     return correct.mean(), correct.sum()
- def print_tst_accu(show_exmp_error=False, show_confu_matx=
-    False):
-    correct, cls_predt=predt_cls_test()
-    acc, num_correct=classify_accuracy(correct)
- num_img=len(correct)
- msg=” Test-Set Accuracy: {0:.1%} ({1} / {2})”
- print(msg.fomt(acc, num_correct, num_images))
- if show_exmp_error:
-    print(“Sample Error:”)
-    plot_exmp_error(cls_pred=cls_pred, correct=cprrect)
 
- if show_confu_matx:
-    print(“Confusion Matx:”)
-    plot_confu_matx(cls_pred=cls_pred)
- from datetime import timedelta
- optimize(num_iterat=1000)
- print_tst_accu(show_exmp_error=True, show_confu_matx=True)
+def print_tst_accu(show_exmp_error=False, show_confu_matx=False):
+    correct, cls_predt = predt_cls_test()
+    acc, num_correct = classify_accuracy(correct)
+    num_img = len(correct)
+    msg = " Test-Set Accuracy: {0:.1%} ({1} / {2})"
+    print(msg.fomt(acc, num_correct, num_images))
+    if show_exmp_error:
+        print("Sample Error:")
+        plot_exmp_error(cls_pred=cls_pred, correct=cprrect)
+    if show_confu_matx:
+        print("Confusion Matx:")
+        plot_confu_matx(cls_pred=cls_pred)
+
+from datetime import timedelta
+optimize(num_iterat=1000)
+print_tst_accu(show_exmp_error=True, show_confu_matx=True)
 ```
-
-
-
 
 这就是迁移学习的执行方式。除了这些步骤外，还有一些内置的 API 可用于人脸检测和人脸识别，这将在下一个主题中讨论。
 
@@ -3522,35 +3371,21 @@ Watson 的视觉识别 API – 它确定一个人的年龄和性别，在图像�
 
 ## 参考文献
 
-1.  1\. Jose, J., *机器学习导论*，Khanna Book Publishing Co，印度新德里，2020 年。
-
-2.  2\. Theobald, O., *绝对初学者的机器学习：通俗易懂的介绍*，第 2 版，Scatterplot Press，美国，2017 年。
-
-3.  3\. Pradhan, M. 和 Kumar, U.D., *使用 Python 的机器学习*，Wiley，美国新泽西州霍博肯，2020 年。
-
-4.  4\. Shalizi, C., *从初级视角看高级数据分析*，剑桥大学出版社，英国，2013 年。
-
-5.  5\. Deng, L. 和 Yu, D., *深度学习：方法与应用*，Now Publishers，美国马里兰州，2013 年。
-
-6.  6\. Dean, J. 和 Holzel, U., *在我们新的 Google Cloud TPU 上构建和训练机器学习模型*，Google Blog，美国加利福尼亚州山景城，2017 年。
-
-7.  7\. Vincent, J., *谷歌的新机器学习框架将把更多 AI 放到你的手机上*，Verge，美国哥伦比亚特区华盛顿，2017 年，[`www.theverge.com/2017/5/17/15645908/google-ai-tensorflowlite-machine-learning-announcement-io-2017`](https://www.theverge.com/2017/5/17/15645908/google-ai-tensorflowlite-machine-learning-announcement-io-2017)。
-
-8.  8\. TensorFlow, *TensorFlow lite 现在通过移动 GPU 更快（开发者预览版）*，Medium，旧金山，2019 年，[`medium.com/tensorflow/tagged/mobile`](https://medium.com/tensorflow/tagged/mobile)。
-
-9.  9\. Kundu, K., *谷歌在 Cloud Next 上宣布 Edge TPU 和 Cloud IoT Edge*，Beebom Blog，印度德里，2018 年，[`beebom.com/google-announces-edge-tpu-cloud-iot-edge-at-cloud-next-2018/`](https://beebom.com/google-announces-edge-tpu-cloud-iot-edge-at-cloud-next-2018/)。
-
-10.  10\. Barras, J. 和 Stone, Z., *Cloud TPU 机器学习加速器现已进入 Beta 版*，Google Cloud Platform Blog，美国南卡罗来纳州蒙克斯科纳，2018 年，[`cloud.google.com/blog/products/gcp/cloud-tpu-machine-learning-accelerators-now-available-in-beta`](https://cloud.google.com/blog/products/gcp/cloud-tpu-machine-learning-accelerators-now-available-in-beta)。
-
-11.  11\. Horace, H., *机器学习框架的现状*，The Gradient，美国马萨诸塞州波士顿，2019 年，[`thegradient.pub/author/horace/`](https://thegradient.pub/author/horace/)。
-
-12.  12\. Singh, P. 和 Manure, A., *学习 TensorFlow 2.0：使用 Python 实现机器学习和深度学习模型*，Apress Publisher，美国纽约，2019 年。
-
-13.  13\. Rungta, K., *1 天掌握 TensorFlow：构建你自己的神经网络*，独立出版，印度孟买，2018 年。
-
-14.  14\. Pattanayak, S., *TensorFlow 专业深度学习：Python 中高级人工智能的数学方法*，Apress Publisher，美国纽约，2018 年。
-
-15.  15\. Atienza, R., *使用 TensorFlow 2 和 Keras 的高级深度学习：应用 DL、GANs、VAEs、深度 RL、无监督学习、目标检测和分割等*，Pack Publishing Limited，英国伯明翰，2020 年。
+1. Jose, J., *机器学习导论*，Khanna Book Publishing Co，印度新德里，2020 年。
+2. Theobald, O., *绝对初学者的机器学习：通俗易懂的介绍*，第 2 版，Scatterplot Press，美国，2017 年。
+3. Pradhan, M. 和 Kumar, U.D., *使用 Python 的机器学习*，Wiley，美国新泽西州霍博肯，2020 年。
+4. Shalizi, C., *从初级视角看高级数据分析*，剑桥大学出版社，英国，2013 年。
+5. Deng, L. 和 Yu, D., *深度学习：方法与应用*，Now Publishers，美国马里兰州，2013 年。
+6. Dean, J. 和 Holzel, U., *在我们新的 Google Cloud TPU 上构建和训练机器学习模型*，Google Blog，美国加利福尼亚州山景城，2017 年。
+7. Vincent, J., *谷歌的新机器学习框架将把更多 AI 放到你的手机上*，Verge，美国哥伦比亚特区华盛顿，2017 年，[`www.theverge.com/2017/5/17/15645908/google-ai-tensorflowlite-machine-learning-announcement-io-2017`](https://www.theverge.com/2017/5/17/15645908/google-ai-tensorflowlite-machine-learning-announcement-io-2017)。
+8. TensorFlow, *TensorFlow lite 现在通过移动 GPU 更快（开发者预览版）*，Medium，旧金山，2019 年，[`medium.com/tensorflow/tagged/mobile`](https://medium.com/tensorflow/tagged/mobile)。
+9. Kundu, K., *谷歌在 Cloud Next 上宣布 Edge TPU 和 Cloud IoT Edge*，Beebom Blog，印度德里，2018 年，[`beebom.com/google-announces-edge-tpu-cloud-iot-edge-at-cloud-next-2018/`](https://beebom.com/google-announces-edge-tpu-cloud-iot-edge-at-cloud-next-2018/)。
+10. Barras, J. 和 Stone, Z., *Cloud TPU 机器学习加速器现已进入 Beta 版*，Google Cloud Platform Blog，美国南卡罗来纳州蒙克斯科纳，2018 年，[`cloud.google.com/blog/products/gcp/cloud-tpu-machine-learning-accelerators-now-available-in-beta`](https://cloud.google.com/blog/products/gcp/cloud-tpu-machine-learning-accelerators-now-available-in-beta)。
+11. Horace, H., *机器学习框架的现状*，The Gradient，美国马萨诸塞州波士顿，2019 年，[`thegradient.pub/author/horace/`](https://thegradient.pub/author/horace/)。
+12. Singh, P. 和 Manure, A., *学习 TensorFlow 2.0：使用 Python 实现机器学习和深度学习模型*，Apress Publisher，美国纽约，2019 年。
+13. Rungta, K., *1 天掌握 TensorFlow：构建你自己的神经网络*，独立出版，印度孟买，2018 年。
+14. Pattanayak, S., *TensorFlow 专业深度学习：Python 中高级人工智能的数学方法*，Apress Publisher，美国纽约，2018 年。
+15. Atienza, R., *使用 TensorFlow 2 和 Keras 的高级深度学习：应用 DL、GANs、VAEs、深度 RL、无监督学习、目标检测和分割等*，Pack Publishing Limited，英国伯明翰，2020 年。
 
 # 8 高级深度学习
 
@@ -3585,41 +3420,39 @@ Watson 的视觉识别 API – 它确定一个人的年龄和性别，在图像�
 
 **表 8.1** AlexNet 各层的表示。
 
-
-
 创建模型后，为其添加每一层及其参数。在 AlexNet 中，已添加了五个卷积层及其批归一化和最大池化层，相关代码行如下所示。从这些代码行可以看出，第一个卷积层有 96 个滤波器，卷积核尺寸（高度和宽度）为 11，步幅为 4，并指定了输入形状。此处，所有层均使用`relu`作为激活函数。
 
-```
+```python
 model = keras.Seq()
-model.add(layers.Conv2D(filt=96, krn_size=(11, 11), strid=(4, 4), activ=”relu”,
+model.add(layers.Conv2D(filt=96, krn_size=(11, 11), strid=(4, 4), activ="relu",
   ip_shape=(227, 227, 3)))
 model.add(layers.BtcNorm())
 model.add(layers.MaxPool2D(pool_size=(3, 3), strid= (2, 2)))
-model.add(layers.Conv2D(filt=256, kern_size=(5, 5), strid=(1, 1), activ=”relu”,
-  padd=”same”))
+model.add(layers.Conv2D(filt=256, kern_size=(5, 5), strid=(1, 1), activ="relu",
+  padd="same"))
 model.add(layers.BtcNormaliz())
 model.add(layers.MaxPool2D(pool_size=(3, 3), strides=(2, 2)))
-model.add(layers.Conv2D(filt=384, kern_size=(3, 3), strid=(1, 1), activ=”relu”,
-  padd=”same”))
+model.add(layers.Conv2D(filt=384, kern_size=(3, 3), strid=(1, 1), activ="relu",
+  padd="same"))
 model.add(layers.BtcNormaliz())
-model.add(layers.Conv2D(filt=384, kern_size=(3, 3), strid=(1, 1), activ=”relu”,
-  padding=”same”))
+model.add(layers.Conv2D(filt=384, kern_size=(3, 3), strid=(1, 1), activ="relu",
+  padding="same"))
 model.add(layers.BtcNorm())
-model.add(layers.Conv2D(filt=256, kernel_size=(3, 3), strid=(1, 1), activ=”relu”,
-  padding=”same”))
+model.add(layers.Conv2D(filt=256, kernel_size=(3, 3), strid=(1, 1), activ="relu",
+  padding="same"))
 model.add(layers.BtcNorm())
 model.add(layers.MaxPool2D(pool_size=(3, 3), strid=(2, 2)))
 ```
 
 最后，将数据特征展平，并使用全连接层和丢弃层进一步处理，通过编译模型来获得期望的输出。使用评估指标计算性能，并优化结果以获得输出摘要。相关代码行如下所示。
 
-```
+```python
 model.add(layers.Flat())
-model.add(layers.Dns(4096, activ=”relu”))
+model.add(layers.Dns(4096, activ="relu"))
 model.add(layers.Dpout(0.5))
-model.add(layers.Dns(10, activ=”softmax”))
-model.compile(loss=’sparse_catego_crossentro’, optim=tf.optimizers.
-  SGD(lr=0.001), metrics=[‘accuracy’])
+model.add(layers.Dns(10, activ="softmax"))
+model.compile(loss='sparse_catego_crossentro', optim=tf.optimizers.
+  SGD(lr=0.001), metrics=['accuracy'])
 model.summary()
 ```
 
@@ -3637,7 +3470,7 @@ VGG 代表视觉几何组。它是用于大规模图像识别的非常深的卷�
 
 首先，从`tensorflow.keras.layers`导入必要的层，并从`tensorflow.keras`导入`Input`、`Conv2D`、`MaxPool2D`、`Flatten`、`Dense`。然后创建一个输入变量并指定其形状，这将是 VGG 模型的第一个块。相关代码行如下所示。
 
-```
+```python
 input = Ip(shape =(224,224,3))
 ```
 
@@ -3675,37 +3508,39 @@ input = Ip(shape =(224,224,3))
 
 **表 8.2** VGG 层的表示。
 
+
+
 ```
-x = Con2D(filt=64,kern_size=3,padd =’same’, activ=’relu’)(input)
-x = Con2D(filt =64, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = MaxPool2D(pool_size =2, strid =2, padd =’same’)(x)
-x = Con2D (filt =128, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = Con2D (filt =128, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = MaxPool2D(pool_size =2, strid =2, padd =’same’)(x)
+x = Con2D(filt=64,kern_size=3,padd ='same', activ='relu')(input)
+x = Con2D(filt =64, kern_size =3, padd ='same', activ='relu')(x)
+x = MaxPool2D(pool_size =2, strid =2, padd ='same')(x)
+x = Con2D (filt =128, kern_size =3, padd ='same', activ='relu')(x)
+x = Con2D (filt =128, kern_size =3, padd ='same', activ='relu')(x)
+x = MaxPool2D(pool_size =2, strid =2, padd ='same')(x)
 
-x = Con2D (filt =256, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = Con2D (filt =256, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = Con2D (filt =256, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = MaxPool2D(pool_size =2, strid =2, padd =’same’)(x)
+x = Con2D (filt =256, kern_size =3, padd ='same', activ='relu')(x)
+x = Con2D (filt =256, kern_size =3, padd ='same', activ='relu')(x)
+x = Con2D (filt =256, kern_size =3, padd ='same', activ='relu')(x)
+x = MaxPool2D(pool_size =2, strid =2, padd ='same')(x)
 
-x = Con2D (filt =512, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = Con2D (filt =512, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = Con2D (filt =512, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = MaxPool2D(pool_size =2, strid =2, padd =’same’)(x)
+x = Con2D (filt =512, kern_size =3, padd ='same', activ='relu')(x)
+x = Con2D (filt =512, kern_size =3, padd ='same', activ='relu')(x)
+x = Con2D (filt =512, kern_size =3, padd ='same', activ='relu')(x)
+x = MaxPool2D(pool_size =2, strid =2, padd ='same')(x)
 
-x = Con2D (filt =512, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = Con2D (filt =512, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = Con2D (filt =512, kern_size =3, padd =’same’, activ=’relu’)(x)
-x = MaxPool2D(pool_size =2, strid =2, padd =’same’)(x)
+x = Con2D (filt =512, kern_size =3, padd ='same', activ='relu')(x)
+x = Con2D (filt =512, kern_size =3, padd ='same', activ='relu')(x)
+x = Con2D (filt =512, kern_size =3, padd ='same', activ='relu')(x)
+x = MaxPool2D(pool_size =2, strid =2, padd ='same')(x)
 ```
 
 使用所有这五个块的层处理输入后，多维数据通过`Flatten()`函数展平为一维数据，并传入全连接层。最后，以摘要形式生成输出。
 
 ```
 x = Flat()(x)
-x = Dns(units = 4096, activ =’relu’)(x)
-x = Dns(units = 4096, activ =’relu’)(x)
-output = Dns(units = 1000, activ =’softmax’)(x)
+x = Dns(units = 4096, activ ='relu')(x)
+x = Dns(units = 4096, activ ='relu')(x)
+output = Dns(units = 1000, activ ='softmax')(x)
 model = Mod(ip=ip, op =op)
 model.summary()
 ```
@@ -3728,8 +3563,6 @@ VGG 模型的输出摘要如下图图 8.4 所示。
 
 表 8.3 中的 NiN 结构包含四个块，每个块有三个卷积层，其滤波器形状分别为 1×1、5×5 和 3×3。此外，块中的每个卷积层后都接一个最大池化层。最后，使用全局平均池化层来处理过拟合现象，该层常用于处理输入的空间平移。
 
-
-
 要实现此模型，首先导入 TensorFlow 及其层，然后使用`Sequential()`函数初始化模型。初始化模型后，为每个模块创建了具有相应参数（如`filters`、`kernels`、`strides`和激活函数）的层。每个模块由三个卷积层组成，总共创建了四个模块。每个模块的代码行如下所示。
 
 ```
@@ -3741,9 +3574,9 @@ def NiN():
 
 ```
 model.add(Con2D(filt = 96, kern_size = (11,11), strid = 4, acti
-       v = ‘relu’, ip_shape = (224, 224,3)))
-     model.add(Con2D(filt = 96, kern_size = (1,1), activ = ‘relu’)))
-     model.add(Conv2D(filt = 96, kern_size = (1,1), activ = ‘relu’))
+       v = 'relu', ip_shape = (224, 224,3)))
+     model.add(Con2D(filt = 96, kern_size = (1,1), activ = 'relu')))
+     model.add(Conv2D(filt = 96, kern_size = (1,1), activ = 'relu'))
      model.add(MaxPooling2D(pool_size = (3,3), strid = 2))
 ```
 
@@ -3776,9 +3609,9 @@ model.add(Con2D(filt = 96, kern_size = (11,11), strid = 4, acti
 paras = [(256, (5,5)), (384, (3,3))]
      for n_filt, kern_size in paras:
      model.add(Con2D(filt = n_filt, kern_size = kerns_size, padd =
-       ‘valid’,activ = ‘relu’))
-     model.add(Con2D(filt = n_filt, kern_size = (1,1), activ = ‘relu’))
-     model.add(Con2D(filt = n_filt, kern_size = (1,1), activ = ‘relu’))
+       'valid',activ = 'relu'))
+     model.add(Con2D(filt = n_filt, kern_size = (1,1), activ = 'relu'))
+     model.add(Con2D(filt = n_filt, kern_size = (1,1), activ = 'relu'))
      model.add(MaxPool2D(pool_size = (3,3), strid = 2))
      model.add(Dpt(0.5))
 ```
@@ -3786,20 +3619,20 @@ paras = [(256, (5,5)), (384, (3,3))]
 模块 4 的代码行
 
 ```
-model.add(Con2D(filt = 10, kern_size = (3,3), padd = ‘valid’,
-       activ = ‘relu’))
-     model.add(Con2D(filt = 10, kern_size = (1,1), activ = ‘relu’))
-     model.add(Con2D(filt = 10, kern_size = (1,1), activ = ‘relu’))
+model.add(Con2D(filt = 10, kern_size = (3,3), padd = 'valid',
+       activ = 'relu'))
+     model.add(Con2D(filt = 10, kern_size = (1,1), activ = 'relu'))
+     model.add(Con2D(filt = 10, kern_size = (1,1), activ = 'relu'))
 ```
 
 创建四个模块后，创建了全局平均池化层、全连接层和 softmax 激活函数。最后，编译并计算 NiN 模型的输出摘要。代码行如下所示。
 
 ```
 model.add(GlbAvgPool2D())
-     model.add(Dns(1000, activ = ‘softmax’))
+     model.add(Dns(1000, activ = 'softmax'))
      opt = SGD(lr = 0.01)
      model.compile(loss=categ_crossentropy,opt=opt,metrics =
-       [‘accuracy’])
+       ['accuracy'])
      return model
 ```
 
@@ -3881,8 +3714,8 @@ num_classes = 10
 ```
 Y_trn = np_utils.to_categ(Y_trn, num_classes)
      Y_vld = np_utils.to_categ(Y_valid, num_classes)
-     X_trn = X_trn.astype(‘float32’)
-     X_vld = X_vld.astype(‘float32’)
+     X_trn = X_trn.astype('float32')
+     X_vld = X_vld.astype('float32')
 ```
 
 转换后预处理数据的代码行如下所示。
@@ -3906,25 +3739,25 @@ def incep_module(x,
           filt_pool_proj,
           name=None):
 
-  con_1x1 = Con2D(filt_1x1, (1, 1), padd=’same’, activ=’relu’,
+  con_1x1 = Con2D(filt_1x1, (1, 1), padd='same', activ='relu',
     kern_init=kern_init, bias_init=bias_init)(x)
 
-  con_3x3 = Con2D(filt_3x3_reduc, (1, 1), padd=’same’, activ=’relu’,
+  con_3x3 = Con2D(filt_3x3_reduc, (1, 1), padd='same', activ='relu',
     kern_init=kern_init, bias_init=bias_init)(x)
-  con_3x3 = Con2D(filt_3x3, (3, 3), padd=’same’, activ=’relu’,
+  con_3x3 = Con2D(filt_3x3, (3, 3), padd='same', activ='relu',
     kern_init=kern_init, bias_init=bias_init)(con_3x3)
 
-  con_5x5 = Con2D(filt_5x5_reduc, (1, 1), padd=’same’, activ=’relu’,
+  con_5x5 = Con2D(filt_5x5_reduc, (1, 1), padd='same', activ='relu',
     kern_init=kern_init, bias_init=bias_init)(x)
-  con_5x5 = Con2D(filt_5x5, (5, 5), padd=’same’, activ=’relu’,
+  con_5x5 = Con2D(filt_5x5, (5, 5), padd='same', activ='relu',
     kern_init=kern_init, bias_init=bias_init)(con_5x5)
 ```
 
 除了卷积层，还添加了最大池化层用于降维。
 
 ```
-pool_proj = Max_Pool2D((3, 3), strid=(1, 1), padd=’same’)(x)
-     pool_proj = Con2D(filt_pool_proj, (1, 1), padd=’same’, activ=’relu’,
+pool_proj = Max_Pool2D((3, 3), strid=(1, 1), padd='same')(x)
+     pool_proj = Con2D(filt_pool_proj, (1, 1), padd='same', activ='relu',
        kern_init=kern_init, bias_init=bias_init)(pool_proj)
 ```
 
@@ -3940,8 +3773,6 @@ op = concat([con_1x1, con_3x3, conv_5x5, pool_proj], axis=3,
 **图 8.8** GoogLeNet 的输出。
 
 利用上述 inception 函数，通过调用`def incep_module`函数处理数据。模型摘要的代码行如下所示。
-
-
 
 ```
 model.summary()
@@ -3967,7 +3798,13 @@ ResNet 的结构如图 8.9 所示，其各层的详细结构及尺寸见表 8.5�
 | 最大池化 | 3×3 |
 | 6_ 卷积 | 3×3 |
 | 8_ 卷积 | 3×3 |
+
+
+
+# 8.5 残差网络（ResNet）
+
 | 12_ 卷积 | 3×3 |
+| --- | --- |
 | 6_ 卷积 | 3×3 |
 | 平均池化 | 1000 |
 | 全连接 | 1000 |
@@ -3976,7 +3813,7 @@ ResNet 的结构如图 8.9 所示，其各层的详细结构及尺寸见表 8.5�
 
 首先，要实现上述模型，需要从 Keras 导入所有必要的层，例如`model`、`Input`、`Activation`、`Conv2D`、`MaxPooling`，并添加`plot_model`以获取输出。残差模块是在卷积神经网络模型之上构建的。导入后，残差模块被创建为`residual_module`函数。创建 ResNet 模块的代码行如下所示。
 
-```
+```python
 def res_mod(layer_in, n_filt):
     mrg_ip = layer_in
     if layer_in.shp[-1] != n_filt:
@@ -3993,7 +3830,7 @@ def res_mod(layer_in, n_filt):
 
 在创建残差模块后，定义并创建了模型输入。最后，对模型进行了摘要。
 
-```
+```python
 visible = Ip(shape=(256, 256, 3))
 layer = residual_mod(visible, 64)
 model = Mod(ip=visible, op=layer)
@@ -4001,8 +3838,6 @@ model.summary()
 ```
 
 ResNet 模型的输出如图 8.10 所示。
-
-继 ResNet 之后，DenseNet 在 2018 年崭露头角。它通过克服梯度消失问题，提高了深度神经网络的准确性。该模型的描述如下所示。
 
 ![一个输出窗口的截图。它记录了层、输出形状、参数数量和连接关系，共 4 列。底部列出了总参数、可训练参数和不可训练参数。](img/fig8-10.jpg)
 
@@ -4039,7 +3874,7 @@ DenseNet 的结构如图 8.11 所示，其表示及尺寸见表 8.6。
 
 **表 8.6** 密集层表示。
 
-```
+```python
 import tensorflow as tf
 from tensorflow.keras.layers import Ip, Con2D, BtcNom, dns
 from tensorflow.keras.layers import AvgPool2D, GlobAvePool2D,
@@ -4047,6 +3882,7 @@ from tensorflow.keras.layers import AvgPool2D, GlobAvePool2D,
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import ReLU, concat
 import tensorflow.keras.backend as K
+
 def bn_rl_con(x,filt,kern=1,stri=1):
     x = BtcNom()(x)
     x = ReLU()(x)
@@ -4068,7 +3904,7 @@ def trans_layer(x):
 
 创建输入及其形状以及超参数。定义模型的输入和输出，并调用`DenseNet`函数来处理数据。最后，总结此模型的输出。
 
-```
+```python
 ip = Ip (ip_shp)
 x = Con2D(64, 7, stri = 2, padd = 'same')(ip)
 x = MaxPool2D(3, stri = 2, padd = 'same')(x)
@@ -4078,8 +3914,11 @@ for repet in [6,12,24,16]:
     x = GlobAvgPool2D()(d)
     op = Dns(n_class, activ = 'softmax')(x)
     model = Model(ip, op)
-    return model_ip_shp = 224, 224, 3
-n_class = 3model = dnsnet(ip_shpe,n_class)
+    return model
+
+ip_shp = 224, 224, 3
+n_class = 3
+model = dnsnet(ip_shpe,n_class)
 model.summary()
 ```
 
@@ -4094,8 +3933,6 @@ DenseNet 模型的最后几层输出如下图图 8.12 所示。
 ## 8.7 门控循环单元（GRU）
 
 GRU 由控制数据流的门[[8]](#c08.xhtml_ref8)组成，是 RNN 的另一个版本。为了传输信息，使用了隐藏状态，其中包括两个门：重置门和更新门。更新门是遗忘门和输入门的组合。这些门处理哪些数据要添加到内存中，哪些要忽略。重置门处理数据以避免梯度爆炸，并估计数据的损失。
-
-
 
 GRU 的结构已在图 8.13 中展示，其详细结构及尺寸见表 8.7。GRU 层数的使用完全取决于用户以及模型将要处理的输入类型。
 
@@ -4246,13 +4083,15 @@ model.summary()
 
 **图 8.18** 双向 RNN 输出。
 
-
-
 双向循环神经网络的输出如下图图 8.18 所示。
 
 这类模型主要用于自然语言处理。它们被应用于不同的场景。接下来将介绍机器翻译，其中会详细说明端到端学习。
 
 ## 8.11 机器翻译与数据集
+
+
+
+# 机器翻译
 
 机器翻译（MT）[[13]](#c08.xhtml_ref13)本质上是将数据序列从一种形式处理为另一种形式（从一种语言到另一种语言）。在神经网络方法出现之前，这通常通过统计方法完成。如今，它被称为神经机器翻译，以区别于传统的统计机器翻译。它翻译海量文本数据所需时间非常短。机器翻译已应用于一些领域，例如企业内网公告、演示文稿、图像数据集池等。在处理[[14]](#c08.xhtml_ref14)数据进行分词时，它们通过缓解词级和字符级分词的问题，将不常见的词元视为未知词元。一些数据集包括 JW300、DiaBLa、WMT 2014、MLQA 等。要下载此类数据集，可使用[`metatext.io/datasets-list/translation-task`](https://metatext.io/datasets-list/translation-task)。下面的代码使用 Multi-30k 数据集来展示机器翻译的工作原理。这是一个大型数据集，包含匹配的图片以及德语和英语句子。它还具有多语言-多模态属性。首先导入必要的包，例如 TensorFlow。创建一个`Multi30k`类及其功能。然后通过训练翻译模型来处理数据。代码如下所示。
 
@@ -4291,7 +4130,7 @@ tar.gz’)
 
 在机器翻译之后，序列到序列学习将被引入，以解决机器翻译所处理的一些挑战性任务，例如问答、创建聊天机器人和文本摘要等。详细描述将在下文给出。
 
-## 8.12 序列到序列学习
+## 序列到序列学习
 
 序列到序列学习[[15]](#c08.xhtml_ref15)最初由谷歌为机器学习提出。它利用深度学习的优势来翻译输入。在此过程中，它不仅考虑当前词，还考虑相邻词。序列到序列学习适用的一些任务包括文本摘要、对话模型、图像描述等。这里，输入被视为一个词序列，以生成一个输出序列。在每个时间步，它考虑两个输入：一个来自用户，另一个来自前一时刻的输出。此时，两个组件很重要：一个是编码器，另一个是解码器，这也被称为编码器-解码器网络。编码器将输入转换为一个隐藏向量，解码器则利用这个隐藏向量、其自身的隐藏状态和当前输入来生成下一个隐藏向量。最后，它预测序列中的下一个词。LSTM 是研究人员在序列到序列学习中广泛使用的深度学习模型。要实现此模型，首先导入 Keras 的所有必要层和包。然后通过设置编码器和解码器来定义输入序列及其处理步骤，并训练模型。代码如下所示。
 
@@ -4375,13 +4214,16 @@ Decoded: Bon Matin!
 ## 参考文献
 
 1.  Tallec, C. and Ollivier, Y., Unbiasing truncated backpropagation through time. *Neural Evol. Comput.,* arXiv, 5, 82–90, 2017.
+
 2.  Tang, J. and Wang, K., Personalized top-n sequential recommendation via convolutional sequence embedding. *Proceedings of the Eleventh ACM International Conference on Web Search and Data Mining*, pp. 565–573, 2018.
+
 3.  Tay, Y., Dehghani, M., Bahri, D., Metzler, D., Efficient transformers: A survey. *Machine Learning,* arXiv, 9, 67–74, 2009.
+
 4.  Teye, M., Azizpour, H., Smith, K., Bayesian uncertainty estimation for batch normalized deep networks. *Machine Learning,* arXiv, 18, 55–64, 2018.
+
 5.  Tieleman, T. and Hinton, G., Lecture 6.5-rmsprop: Divide the gradient by a running average of its recent magnitude. *Neural Netw. Mach. Learn.*, 4, 2, 26–31, 2012.
+
 6.  Turing, A., Computing machinery and intelligence. *Mind*, 59, 433, 1950.
-
-
 
 7.  Töscher, A., Jahrer, M., Bell, R.M., The bigchaos solution to the netflix grand prize, in: *Netflix Prize Documentation*, pp. 1–52, 2009.
 
@@ -4401,11 +4243,11 @@ Decoded: Bon Matin!
 
 15. Zhu, Y., Kiros, R., Zemel, R., Salakhutdinov, R., Urtasun, R., Torralba, A., Fidler, S., Aligning books and movies: Towards story-like visual explanations by watching movies and reading books. *Proceedings of the IEEE International Conference on Computer Vision*, pp. 19–27, 2015.
 
-# 9 增强型卷积神经网络
+# 增强型卷积神经网络
 
-## 9.1 引言
+## 引言
 
-本章详细讨论了增强型卷积神经网络的结构及其在生物信号处理中的应用。具体而言，本章详细讨论了使用 `C-GRU-SVM` 模型进行失神癫痫模式检测，并展示了以信号作为输入的相关证明。信号处理涉及信号的分析、合成与修改，其定义为“关于某些现象属性或行为的信息”[[1]](#c09.xhtml_ref1)。例如，在测量信号中检测模式或信息数据。生物信号处理是信号处理的一个应用领域。其中包括脑电图（EEG）——用于确定大脑活动，心电图（ECG）——用于测量心脏活动，肌电图（EMG）——用于确定特定肌肉活动，以及眼电图（EOG）——用于测量眼球运动。每种信号的带宽和幅度[[2]](#c09.xhtml_ref2)各不相同，其测量值如表 9.1 所示。
+本章详细讨论了增强型卷积神经网络的结构及其在生物信号处理中的应用。具体而言，本章详细讨论了使用`C-GRU-SVM`模型进行失神癫痫模式检测，并展示了以信号作为输入的相关证明。信号处理涉及信号的分析、合成与修改，其定义为“关于某些现象属性或行为的信息”[[1]](#c09.xhtml_ref1)。例如，在测量信号中检测模式或信息数据。生物信号处理是信号处理的一个应用领域。其中包括脑电图（EEG）——用于确定大脑活动，心电图（ECG）——用于测量心脏活动，肌电图（EMG）——用于确定特定肌肉活动，以及眼电图（EOG）——用于测量眼球运动。每种信号的带宽和幅度[[2]](#c09.xhtml_ref2)各不相同，其测量值如表 9.1 所示。
 
 所有这些信号的幅度都非常低。因此，需要使用仪表放大器来获取噪声较小的稳定信号。这些信号混杂着不需要的信号分量。处理这些信号以提取信息数据是繁琐的。将原始数据转换为临床有用信息的生物信号处理通用方法如图 9.1 所示。
 
@@ -4428,6 +4270,8 @@ Decoded: Bon Matin!
 
 大脑电活动的记录称为 EEG。大脑包含大量神经元，它们通过相互碰撞来传递信息。这种碰撞会产生少量的电，且是瞬时的[[3]](#c09.xhtml_ref3)。这些电信号在大脑中的正常流动表明个体健康，并决定其行为。因此，记录和分析这些信号可用于诊断不同的神经系统疾病。这些信号是非平稳的，其频率没有特定的时间限制。
 
+
+
 1929 年，Hans Berger 成为第一个使用 EMG 机器测量 EEG 信号的人。这些信号以微伏计算，其幅度非常低。这些信号的频率因人而异。与其他方法相比，EEG 信号的响应时间快且成本低廉。因此，该方法目前主要用于脑活动分析研究。人脑中神经元的结构如图 9.2 所示。神经元的细胞体是胞体。树突从胞体延伸出来，接收化学信息。轴突充当传输器，将电信号从一个神经元传递到另一个神经元，而髓鞘则充当绝缘体。轴突末梢（突触小体）充当转换器，通过将电信号转换为化学信号来传递信息。
 
 ![人类神经元结构示意图。图中指示了树突、细胞核、胞体、髓鞘、轴突和末梢。](img/fig9-2.jpg)
@@ -4443,9 +4287,6 @@ Decoded: Bon Matin!
 **图 9.3** 带标签的人脑结构。
 
 在头皮上放置电极 20-40 分钟，通过记录电活动来测量电压波动[[4]](#c09.xhtml_ref4)。带电荷的神经元交换离子，这些离子因同种电荷相斥而形成容积导电。这些电极迫使离子产生电压差，当相对于时间记录时，就得到了 EEG 信号。图 9.4 显示了原始 EEG 信号，x 轴为时间，y 轴为频率。
-
-
-
 
 在记录过程中，除了脑电图信号外，还会随时间产生一些不需要的信号，这些信号被称为伪迹。伪迹主要有两种类型：一种是由于人体运动产生的，另一种是由于脑电图机器的缺陷造成的。这些伪迹通过不同的现有特征降维技术被去除。通过去除伪迹，可以从脑电图信号中提取出不同的波形，其特征如表 9.2 所示。
 
@@ -4495,9 +4336,6 @@ Decoded: Bon Matin!
 
 在此，这项工作仅限于预处理、通道选择、数据增强、特征提取、分类和分析用于失神发作检测的非侵入性脑电图信号。在癫痫中，失神发作是其中一种发作类型，可能发生在四到十四岁的儿童中。大脑中强烈的异常电活动导致失神发作，如图 9.8 所示。
 
-
-
-
 频率为三赫兹的棘波和慢波模式持续数秒至数分钟。这种模式可在前额叶和额叶区域发现，起始频率约为每秒四赫兹，逐渐减慢至每秒三点五赫兹和三赫兹，最终降至每秒两点五赫兹和两赫兹。在传统医学中，对癫痫发作的分析和诊断曾采用计数发作频率的方法。但在现代医学中，这一过程变得相当困难，并导致许多观察误差。只有具备先验知识的临床医生才能处理这些信号以进行诊断。此外，使用现代便携设备在缺乏临床边界的情况下监测患者已在实践中应用。但这种方法未能记录到与临床设备同等满意的信号水平，且失神发作数据的可用性也较低，同时学习技术尚未用于失神发作特征的自动提取和分类。因此，本研究工作采用基于深度学习的自动检测系统，用于失神发作特征的提取和分类。
 
 ![一张图表描绘了失神发作的脑电图信号。它比较了频率与时间的关系。曲线在垂直方向上介于负 900 和 1000 赫兹之间。](img/fig9-8.jpg)
@@ -4528,19 +4366,14 @@ Decoded: Bon Matin!
 
 **图 9.9** 正常、异常和失神脑电信号的时域图。
 
-
-
 患有反复发作或未经治疗的失神发作的儿童，很可能出现注意力不集中、对话中断以及参与日常活动滞后等严重问题。失神发作的诊断需结合患者的病史、全面的体格检查以及常规血液检测，以排除常见疾病。若上述检查均正常，则会进行脑电图检查，将脑电活动转换为打印格式。医生根据报告中特定的 3 Hz（尖波和棘慢波）模式[[10]](#c09.xhtml_ref10)来诊断失神发作。
 
 在某些情况下，医生会选择进行其他检查，如 MRI（磁共振成像）和 CT（计算机断层扫描）。进行其他诊断检查的原因包括：
 
-1.  发作持续时间长
-
-2.  出现异常模式
-
-3.  体格或神经系统检查发现异常
-
-4.  儿童存在较高的发作风险，例如出生创伤、头部损伤、脑炎、脑膜炎等。
+1. 发作持续时间长
+2. 出现异常模式
+3. 体格或神经系统检查发现异常
+4. 儿童存在较高的发作风险，例如出生创伤、头部损伤、脑炎、脑膜炎等。
 
 一旦找到发作原因，医生会通过药物[[11]](#c09.xhtml_ref11)对患者进行治疗。失神发作无法预防，但可以通过药物控制，且大多数儿童在青少年时期发病。许多研究人员正从不同目标出发，致力于失神发作领域的研究。本研究工作利用从医院收集的数据，检测了失神发作模式。这一贡献可作为诊断的辅助手段。本研究还使用评估指标分析了一种基于深度学习的失神发作检测模型。下一主题将详细介绍所提出的失神发作检测工作。
 
@@ -4560,19 +4393,13 @@ Decoded: Bon Matin!
 
 用于特征提取和分类的深度学习模型——第三个模块包含深度学习模型，其中特征提取和分类同步进行。提取的特征使用基于三类（正常、异常和失神发作）的 GRU 分类器进行分类。在模型末端，SVM 作为决策函数，决定哪个片段属于哪个类别。基于深度学习的失神发作检测工作流程如图 9.11 所示。所有这些输入脑电信号处理都是在有效的脑电图记录方法之后进行的。Matlab 平台以及不同的 Python 和深度学习包被用于进一步处理记录的信号，以识别受试者的类别。保存的信号模式被导出到 Excel，这显然将作为数据库。然后，这些数据被导入 Matlab 平台，用于后续处理，如通道选择、数据增强输入构建、特征提取以及分类。所提出的信号处理模型的系统规格和必要软件如下：
 
-1.  CPU 核心数 – 4
-
-2.  CPU 速度 – 1.9 至 2.5 GHz
-
-3.  内存 – 4 GB
-
-4.  可用硬盘空间 – 至少 25 GB。
-
-5.  使用的操作系统 – Windows 10。
-
-6.  桌面环境 – `Matlab (R2014a)`
-
-7.  库文件 – `Python`, `matplotlib`, `Numpy`, `Scipy`, `Pandas`, `Keras`。
+1. CPU 核心数 – 4
+2. CPU 速度 – 1.9 至 2.5 GHz
+3. 内存 – 4 GB
+4. 可用硬盘空间 – 至少 25 GB。
+5. 使用的操作系统 – Windows 10。
+6. 桌面环境 – `Matlab (R2014a)`
+7. 库文件 – `Python`, `matplotlib`, `Numpy`, `Scipy`, `Pandas`, `Keras`。
 
 ![流程图包括以下内容。受试者，记录脑电信号，保存的脑电信号，预处理，基于信号值构建输入，归一化增强数据和分割数据，C-GRU-SVM 网络训练，性能评估，以及实验结果。](img/fig9-11.jpg)
 
@@ -4584,21 +4411,25 @@ Decoded: Bon Matin!
 
 通常，记录的脑电信号会经过预处理以去除伪影，基于此，相关工作被分为三类。它们是手动伪影去除策略、无伪影去除策略和自动伪影去除策略。选择此策略后，输入会进一步处理以进行通道选择。本主题详细解释了预处理和通道选择所涉及的步骤。
 
-
-
 **预处理与通道选择** - 在本研究工作中，采用了**无移除策略**，即深度学习能够处理此类无需先验知识的输入信号。同时，采用此策略也避免了信号的信息损失。此外，由于 RMS 机器在将记录的模拟信号转换为数字信号时具有滤除信号中无用部分的优势，因此该输入信号中也不会存在过多伪影。这也是选择无移除策略的一个原因。
 
-除了上述预处理，通道选择也扮演着重要角色，该步骤通过选择人类大脑前额叶区域的特定通道来减少处理时间，从而用于失神癫痫检测。此类研究大多基于大鼠模型。同时，一些研究人员也采用了该技术进行人类通道选择。Eline *等人*发现，基于电极检测失神癫痫模式时，前额叶区域的通道通常比其他区域表现出更好的性能。Duun *等人*则发现，基于 10-20 EEG 记录标准，FP1-F7 通道的整体性能最佳。
 
-根据文献，本研究通过选择 FP1-F7 通道的输入信号，对一名失神癫痫受试者的输入信号进行了评估。在本工作中，通过将导联设置为 BP 纵向 1(R)，选择了该电极组合。使用小波变换对来自失神癫痫和正常受试者的每个单通道进行特征提取处理。处理包括对输入信号进行滤波和分段。关于单通道输入足以进行失神癫痫检测的详细论证，将在下文结合实验结果给出。图 9.12 展示了模块一在预处理和通道选择方面的工作流程。
+
+# 9.3 失神癫痫检测的预处理与通道选择
+
+除了上述预处理，通道选择也扮演着重要角色，该步骤通过选择人类大脑前额叶区域的特定通道来减少处理时间，从而用于失神癫痫检测。此类研究大多基于大鼠模型。同时，一些研究人员也采用了该技术进行人类通道选择。Eline *等人*发现，基于电极检测失神癫痫模式时，前额叶区域的通道通常比其他区域表现出更好的性能。Duun *等人*则发现，基于 10-20 EEG 记录标准，`FP1-F7`通道的整体性能最佳。
+
+根据文献，本研究通过选择`FP1-F7`通道的输入信号，对一名失神癫痫受试者的输入信号进行了评估。在本工作中，通过将导联设置为 BP 纵向 1(R)，选择了该电极组合。使用小波变换对来自失神癫痫和正常受试者的每个单通道进行特征提取处理。处理包括对输入信号进行滤波和分段。关于单通道输入足以进行失神癫痫检测的详细论证，将在下文结合实验结果给出。图 9.12 展示了模块一在预处理和通道选择方面的工作流程。
 
 ![图示展示了用于预处理和通道选择的第一个模块的工作流程。列出了正常受试者、异常受试者和失神受试者的数量。该流程包括受试者、预处理、通道选择和模块 2。](img/fig9-12.jpg)
 
 **图 9.12** 用于预处理和通道选择的第一个模块的工作流程。
 
+## 9.3.1 单通道选择与数据描述
+
 **用于失神癫痫检测的单通道选择** - 从收集的 51 名受试者数据中，选取了 5 名失神癫痫受试者和 5 名正常受试者的头皮 EEG 输入。这些数据包括 4 名女性和 6 名男性受试者的记录，年龄在 6 至 13 岁之间。受试者的必要信息显示在表 9.3 中。
 
-每位受试者进行了 30 分钟的记录，总时长为 5 小时（300 分钟），包含 180 次失神发作。通常，失神发作持续时间小于或等于 30 秒，频率为 3 Hz（即每秒 3 次棘慢波）。对于此记录，电极根据 10-20 国际系统放置在头皮上，共记录了 16 个通道，采样频率为 256 Hz，带通滤波器为 1.0 Hz 至 15 Hz，陷波滤波器为 50 Hz。在这 16 个通道中，来自前额叶区域的 FP1-F3、FP1-F7、FP2-F8 和 FP2-F4 通道被考虑用于失神癫痫检测过程中的通道选择。FP1-F7 通道的输入如图 9.13 所示。
+每位受试者进行了 30 分钟的记录，总时长为 5 小时（300 分钟），包含 180 次失神发作。通常，失神发作持续时间小于或等于 30 秒，频率为 3 Hz（即每秒 3 次棘慢波）。对于此记录，电极根据 10-20 国际系统放置在头皮上，共记录了 16 个通道，采样频率为 256 Hz，带通滤波器为 1.0 Hz 至 15 Hz，陷波滤波器为 50 Hz。在这 16 个通道中，来自前额叶区域的 `FP1-F3`、`FP1-F7`、`FP2-F8` 和 `FP2-F4` 通道被考虑用于失神癫痫检测过程中的通道选择。`FP1-F7` 通道的输入如图 9.13 所示。
 
 在本研究模块中，与正常输入相比，失神癫痫输入受到了最大程度的重视，其图形和测量值将在下文讨论。输入信号进一步被分段，考虑了癫痫发作和非发作部分，每段 1 秒（256 个样本）。随后，通过计算特征和分类来处理这些输入，然后计算性能。在特征计算中，使用小波变换计算每个片段的功率值。它使用母小波，通过缩放和平移将信号分解为具有不同频率的子带。
 
@@ -4619,37 +4450,34 @@ Decoded: Bon Matin!
 
 ![EEG 信号趋势图。比较了 FP1-F7 通道的微伏值与采样点。波形在垂直方向上介于-1500 至 1000 微伏之间。](img/fig9-13.jpg)
 
-**图 9.13** FP1-F7 通道的失神癫痫 EEG 输入。
+**图 9.13** `FP1-F7` 通道的失神癫痫 EEG 输入。
+
+## 9.3.2 特征提取与分类
 
 小波变换利用所选母小波的高通和低通滤波器。它将信号分解为低频带和高频带。在每个层级，小波变换的低频带进一步分解为高频带和低频带，如图 9.14 所示，其母小波公式见公式 9.1。
 
 (9.1)![equation](img/eq9-1.png)
 
-其中，Ψ - 母小波
+其中，`Ψ` - 母小波
+`a` - 尺度参数
+`b` - 平移参数
 
-a - 尺度参数
-
-b - 平移参数
-
-在本工作中，根据分解层级和频带，选择了 db8 进行分解。分解后，使用公式 9.2 中的公式计算每个片段的功率度量。
+在本工作中，根据分解层级和频带，选择了 `db8` 进行分解。分解后，使用公式 9.2 中的公式计算每个片段的功率度量。
 
 (9.2)![equation](img/eq9-2.png)
 
 其中 `x[n]` 是 EEG 信号的输入序列。
-
 `P` 是功率度量
 
 ![树状图展示了 EEG 信号的分解过程。从 0-60 赫兹开始，分为五个子带。](img/fig9-14.jpg)
 
 **图 9.14** EEG 信号分解为五个子带。
 
-每个片段被分解为五个子带，并计算了特征值。然后，提取的特征值被用于使用支持向量机进行失神癫痫分类。在本工作中，所有这些过程均遵循 Chen *等人* [[12]](#c09.xhtml_ref12)的方法。这里，考虑了样本大小为 256 的分段输入，通过应用 db8 小波分解为五个子带。分段输入信号如图 9.15 所示。
+每个片段被分解为五个子带，并计算了特征值。然后，提取的特征值被用于使用支持向量机进行失神癫痫分类。在本工作中，所有这些过程均遵循 Chen *等人* [[12]](#c09.xhtml_ref12)的方法。这里，考虑了样本大小为 256 的分段输入，通过应用 `db8` 小波分解为五个子带。分段输入信号如图 9.15 所示。
 
 基于时域和频域分解为五个子带的输入片段分别如图 9.16 和图 9.17 所示。
 
 在使用小波分解后，计算了失神癫痫受试者的功率度量。通常，在失神发作期间观察到振幅增加，并推断正常受试者的功率低于失神受试者。此外，根据电极位置，振幅从 15 µV 增加到 200 µV。前额叶区域一个片段的功率度量列于表 9.4 中。同时，正常和失神癫痫受试者的功率度量如表 9.5 所示。
-
-
 
 与上述功率测量方法类似，对整体分段进行处理以提取功率特征。前额叶区域四个通道的功率测量值，其中最可能的值来自`FP1-F7`通道子带，如图 9.18 所示。随后，这些特征被用于基于 SVM 分类器进行两类分类，即正常和失神输入。借助`SVM_Seizure`类，SVM 算法得到了训练。此处，决策边界被移动以计算数据上的错误率，而这个线性可分的 SVM 总是能达到零训练误差。决策边界到原点的垂直距离为`-theta/|w|`，其中`theta`是阈值，`w`是权重向量。
 
@@ -4709,9 +4537,11 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 
 这项工作取得了与 J. Dun *等人*的工作相对相似的结果，并且可以合理地认为，失神发作的整体表现最佳是在`FP1-F7`通道中发现的。在本主题中，选择了单通道，并采用了不移除的预处理策略。因此，基于此结果，将使用不移除策略的单通道（`FP1-F7`）输入，进一步用于数据增强、特征提取以及使用深度学习算法进行分类，后续主题将提供必要的解释。
 
-## 9.4 深度学习模型的脑电信号输入构建与增强
+# 9.4 深度学习模型的脑电信号输入构建与增强
 
 输入构建是选择最适合的输入来训练深度学习模型的过程。此外，与机器学习和人工神经网络相比，深度学习模型需要大量的输入才能进行高效训练并获得准确结果。因此，在本研究工作中，对脑电信号进行了增强以扩充输入数据。本节详细解释了输入构建、增强及其特性的步骤。
+
+## 9.4.1 输入构建
 
 输入构建 - 就深度学习而言，脑电信号的输入构建被分为三组：1] 提取的特征，2] 图像，3] 作为深度学习模型输入的信号。信号值方法与提取的特征方法相同，处理时域特征，如功率谱密度和复数值变换（`CVT`），以及 Houtan *等人* [[13]](#c09.xhtml_ref13)使用的频域特征。此外，Mengni *等人* [[14]](#c09.xhtml_ref14)使用了神经网络，承诺通过大量数据的端到端学习实现自动特征提取，用于癫痫发作检测。
 
@@ -4719,18 +4549,19 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 
 由于实例数量较少（90 个实例），不需要深度学习算法。但从所选预处理策略和输入构建的角度来看，需要深度学习。因此，为了获得高效的训练，进行了数据增强以扩充数据。
 
+## 9.4.2 数据增强
+
 脑电信号增强 - 一种称为增强的策略，帮助研究人员扩充数据量，而不是花费时间收集新数据以进行训练。在处理信号方面，输入的增强通常基于一种称为滑动窗口的技术进行。在此过程中，还引入了步长（窗口向前移动）的概念，以及窗口大小，这被称为深度学习，并与 Ihsan *等人*的方法相同。在增强输入之前，有 90 个实例，这不足以用深度学习模型进行训练。因此，在增强过程之前，数据必须被划分为训练集和测试集，分别占总信号的 90%和 10%。训练集用于增强，然后再次用于训练深度学习模型。从数学上讲，如 Aya *等人*的工作[[15]](#c09.xhtml_ref15)，窗口通过将数据分成大小相等的段来处理数据，每个段由`n`个样本组成。本研究使用此方法来扩充输入数据。
 
 增强前的情况已在图 9.20 和图 9.21 中展示。实例的清晰度非常好，足以训练深度学习模型，并在图 9.22 中展示。
 
-
+## 9.4.3 输入数据的特征
 
 输入数据的特征 - 三类输入通过三个统计属性进行分析 [[16]](#c09.xhtml_ref16)。它们是 `max`、`standard deviation` 和 `skewness`。为了计算这些值并训练深度学习模型，使用 min-max 归一化对数值进行归一化，其公式见 Eq. 9.5。
 
 (9.5)![equation](img/eq9-5.png)
 
 其中 `Feature norm` 是特征的归一化值
-
 `Feature value`、`Max value` 和 `Min value` 代表实际值
 
 | **受试者** | **类别** | **持续时间为 30 秒的实例** |
@@ -4812,10 +4643,8 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 (9.6)![equation](img/eq9-6.png)
 
 其中 `µ` 是均值
-
 `σ` 是标准差
-
-`*x[i]*` 是输入
+`x[i]` 是输入
 
 ![三张折线图比较了缺失患者、正常患者和异常患者的标准差。](img/fig9-24.jpg)
 
@@ -4826,16 +4655,14 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 (9.7)![equation](img/eq9-7.png)
 
 其中 `n` 是值的数量
-
-`*x[i]*` 是数据集的值
+`x[i]` 是数据集的值
 
 偏度值定义了概率函数的不对称性，它是标准化矩，这意味着健康受试者的不平衡程度低于异常受试者，如 Figure 9.26 所示，其中与异常脑电相关的值与缺失状态和正常脑电信号状态重叠，其公式见 Eq. 9.8。
 
 (9.8)![equation](img/eq9-8.png)
 
 其中 `δ` 是标准差
-
-`*μ*[3]` 是三阶矩
+`μ[3]` 是三阶矩
 
 ![均值与类别 1、2 和 3 的箱线图。数值如下。类别 1：最小值，0.1。最大值，0.9。中位数，0.5。类别 2：最小值，0.2。最大值，0.8。中位数，0.5。类别 3：最小值，0.05。最大值，0.8。中位数，0.5。](img/fig9-25.jpg)
 
@@ -4844,6 +4671,8 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 ![标准差与类别 1、2 和 3 的箱线图。数值如下。类别 1：最小值，0。最大值，1。中位数，0.35。类别 2：最小值，0。最大值，0.2。中位数，0.1。类别 3：最小值，0。最大值，0.5。中位数，0.3。](img/fig9-26.jpg)
 
 **图 9.26** 三个不同类别的标准差函数箱线图（1—缺失，2—异常，3—正常）。
+
+
 
 最后，标准差如 Figure 9.27 所示，其中异常状态与正常和缺失状态相比更大。
 
@@ -4856,8 +4685,6 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 ## 9.5 基于深度学习的特征提取与分类
 
 特征提取是一种从原始信号或数据中选择合适模式或最相关特征的策略。这些提取的特征被称为特征向量。这些特征对于分类器的性能非常重要，它们已被用于对不同类别的提取特征进行分类。在现有的研究工作中，特征提取和分类是不同的过程，但基于深度学习的研究 [[17]](#c09.xhtml_ref17) 同时执行了这两个过程。基于此，`CNN` 和 `GRU` 被用于相同的输入以进行缺失癫痫发作检测。它遵循文献中解释的传统步骤来处理数据。本节详细解释了所提出的特征提取和分类。
-
-
 
 特征提取 - 在生物信号处理方面，已使用手工特征提取方法，这些方法基于时域、频域和时频域。从这些域中提取的特征[[18]](#c09.xhtml_ref18)被分为统计特征、分形维数特征、熵特征和频谱特征。在现有工作中，这些特征已被用于通过分类器检测癫痫发作模式。
 
@@ -4930,8 +4757,6 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 
 在本主题中，借助统计分析（p 值）[[24]](#c09.xhtml_ref24)，观察到所提出的 `C-GRU-SVM` 模型与其他两个分类模型不同，并且发现所提出的模型以 95% 的准确率优于其他两个传统模型。因此，在本研究中，使用性能指标分析了分类器的性能，并通过统计分析进行了测试。
 
-
-
 本研究提出了一种用于更好检测失神发作的新颖想法。数十年前，研究生物电信号十分困难，但如今这些问题已通过技术进步和众多硬件设备得以解决。即便如此，处理生物电信号仍需大量研究。该研究领域已付出巨大努力。多种技术的结合被用于特征提取和分类。生物信号的处理对于疾病诊断、监测或患者护理至关重要。
 
 ## 9.7 总结
@@ -4945,35 +4770,56 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 ## 参考文献
 
 1.  Rabbi, A.F. and Rezai, R.F., 用于颅内脑电图癫痫发作检测的模糊逻辑系统。*Comput. Intell. Neurosci.*, 10, 1–13, 2012.
+
 2.  Gotman, J., 脑电图中癫痫发作的自动识别。*Electroencephalogr. Clin. Neurophysiol.*, 54, 5, 530, 1982.
+
 3.  Walter, C., Cierniak, G., Gerjets, P., Rosenstiel, W., Bogdan, M., 使用机器学习算法通过α活动下降对心理状态进行分类。*European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning*, pp. 405–410, 2011.
+
 4.  Siuly, Li, Y., Wen, P., 基于聚类技术的最小二乘支持向量机用于脑电信号分类。*Comput. Methods Programs Biomed. Elsevier Sci.*, 104, 3, 358–372, 2008.
+
 5.  Velu, P.D. and de Sa, V.R., 从人类脑电图中对步态和点运动准备进行单次试验分类。*Front. Neurosci.*, 7, 84, 2013.
+
 6.  Johal, P.K. and Jain, N., 脑电图伪迹去除：技术比较，见：*国际电气、电子与优化技术会议论文集*, 印度金奈, 2016.
+
 7.  Urigüen, J.A. and Garciazapirain, B., 脑电图伪迹去除——现状与指南。*J. Neural Eng.*, 3, 3–12, 2015.
+
 8.  Teplan, M., 脑电图测量基础。*Meas. Sci. Rev.*, 2, 2, 1–11, 2002.
+
 9.  Delorme, A., Sejnowski, T., Makeig, S., 使用高阶统计和独立成分分析增强脑电图数据中的伪迹检测。*J. Neural Eng.*, 9, 16–26, 2019.
+
 10. Kline, J.E., Huang, H.J., Snyder, K.L., Ferris, D.P., 在人类行走期间隔离脑电图中的步态相关运动伪迹。*J. Neural Eng.*, 12, 741–1751, 2015.
+
 11. Nathan, K. and Contreras-Vidal, J.L., 在跑步机行走期间头皮脑电图（EEG）中可忽略的运动伪迹。*Front. Hum. Neurosci.*, 9, 1–12, 2016.
+
 12. Kilicarslan, A., Grossman R, G., Contreras-Vidal, J.L., 用于实时去除头皮脑电图测量中伪迹的鲁棒自适应去噪框架。*J. Neural Eng.*, 3, 13, 13–23, 2016.
+
 13. Flumeri, G.D., Aricó, P., Borghini, G., Colosimo, A., Babiloni, F., 一种新的基于回归的方法，用于校正脑电图信号中的眨眼伪迹，无需使用任何眼电图通道，见：*2016 年第 38 届 IEEE 工程医学与生物学学会（EMBC）国际年会论文集*, 美国佛罗里达州奥兰多, pp. 16–20, 2016.
+
 14. Mahajan, R. and Morshed, B.I., 使用改进的多尺度样本熵、峰度和小波-ICA 对脑电图数据进行无监督眨眼伪迹去噪。*IEEE*, 19, 158–165, 2015.
+
 15. Albuja, A.C. and Murphy, P.B., *失神发作*, StatPearls Publishing, Treasure Island (FL), 2020.
+
 16. Chavez, M., Grosselin, F., Bussalb, A., Fallani, F.D.V., Navarro-Sune, X., 基于替代数据的单通道脑电图伪迹去除。*IEEE Trans. Neural Syst. Rehabil. Eng.*, 26, 540–550, 2018.
+
 17. Somers, B., Francart, T., Bertrand, A., 一种基于多通道维纳滤波器的通用脑电图伪迹去除算法。*J. Neural Eng.*, 15, 36–47, 2018.
+
 18. Basha, N.K. and Wahab, A.B., 使用卷积神经网络对单通道脑电信号进行失神发作自动检测。*Recent Adv. Comput. Sci. Commun. (Formerly: Recent Pat. Comput. Sci.)*, 13, 21–30, 2020.
+
 19. Basha, N.K. and Wahab, A.B., 使用`CRNN-SVM`进行失神发作自动检测和早期检测系统。*Int. J. Reasoning based Intell. Syst.*, 11, 4–12, 2019. Inderscience.
+
 20. Basha, N.K. and Wahab, A.B., 用于失神发作自动检测的小波卷积循环神经网络，见：*计算视觉与生物力学讲义*, vol. 30, Springer, Berlin, Germany, 2018.
+
 21. Basha, N.K. and Wahab, A.B., 用于癫痫检测的单通道脑电图特征分析。*Int. J. Pure Appl. Math.*, 20, 118–128, 2018.
+
 22. Basha, N.K. and Wahab, A.B., 脑信号处理：技术、分析与应用。*IEEE Conference*, 2016.
+
 23. Basha, N.K. and Wahab, A.B., *使用脑电图（EEG）信号进行尖波模式检测的深度学习算法*, 智能健康分析手册, Wiley-Scrivener, Hoboken, New Jersey, U.S, 2021.
+
 24. Basha, N.K. and A.B. Wahab, 用于失神发作检测的系统和方法。印度专利 202041047632, 2021.
 
 # 10 结论
 
 ## 10.1 引言
-
-
 
 本章详细探讨了深度学习的新趋势、其发展方向面临的挑战以及未来前景，并辅以实际案例研究和可行性证明。本章重点介绍的若干代表性工作涵盖多个领域，包括语义智能、量子人工智能、网络安全领域的深度学习、LAMSTAR 系统的工作原理、癫痫发作预测、癌症检测的图像处理、从二维图像到三维图像的转换、场景分类的图像分析、指纹识别、人脸识别、蝴蝶物种分类、树叶分类、交通标志识别、转录语音对话的数据分类、语音识别、音乐流派分类、信用卡欺诈检测、石油钻探位置预测测试演练、森林火灾预测、市场微观结构中的价格走势预测，以及通过声发射进行故障诊断。
 
@@ -4982,6 +4828,8 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 ### 语义智能
 
 计算机科学的一个关键主题是语义学，它为解读各类数据并使机器理解数据间的关系与含义提供了一套指导方针。现实中的语义人工智能能够处理当今世界产生的海量数据，包括在线数据、数据库、电子邮件、图像、视频、卫星数据、传感器数据和智能手机数据。
+
+
 
 编程中的数据类型分为两大类：经典基本类型和非基本复合类型。经典基本类型包括字符型、整型、浮点型、定点型、布尔型和引用型。非基本类型则包括字符串、数组、对象和类，或称数据结构[[1]](#c10.xhtml_ref1)。数据类型的语义定义了其含义、可应用于它的语法操作，以及该类型值或指令的存储方式。数据类型告知编译器或解释器如何使用数据，并提供一组值，表达式可从中派生其值。
 
@@ -4997,19 +4845,19 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 
 在网络搜索中，语义学涉及搜索查询、相关词语和短语以及网页内容之间的关系。
 
-### 知识图谱
+## 知识图谱
 
 知识图谱旨在“表示事物，而非字符串”，是一个理解现实世界实体及其相互关系的“图”。它被实现为一个关于世界事物及其之间关系的事实数据库。
 
-### 蜂鸟和排名大脑搜索算法
+## 蜂鸟和排名大脑搜索算法
 
 现在，搜索算法在对内容进行排名时可能会融入语义搜索原则。谷歌使用一个名为“排名大脑”的机器学习系统来帮助整理其搜索结果。
 
-### 语义网搜索引擎：语义查询（摘自维基百科文章）
+## 语义网搜索引擎：语义查询（摘自维基百科文章）
 
-万维网联盟的语义网技术栈提供了 SPARQL，用于以类似 SQL 的语法制定语义查询。语义查询用于三元组存储、图数据库、语义维基、自然语言和人工智能系统。语义人工智能模型有望融合机器学习和知识图谱，结合一些源自符号人工智能和统计人工智能的方法、技术和算法。最后，同样重要的是，数据会经历各种各样的处理，如下图所示，但其首要操作和基本处理是对数据语义的深入理解。
+万维网联盟的语义网技术栈提供了`SPARQL`，用于以类似`SQL`的语法制定语义查询。语义查询用于三元组存储、图数据库、语义维基、自然语言和人工智能系统。语义人工智能模型有望融合机器学习和知识图谱，结合一些源自符号人工智能和统计人工智能的方法、技术和算法。最后，同样重要的是，数据会经历各种各样的处理，如下图所示，但其首要操作和基本处理是对数据语义的深入理解。
 
-### 概念抽象与类比学习
+## 概念抽象与类比学习
 
 人类学习、推理并将知识适应全新领域的能力被定义为概念抽象和类比构建方面。尽管在开发具备这些能力的人工智能系统方面已有大量信息和研究，但目前仍没有任何人工智能系统能在制定决策或类比抽象方面真正与人类相媲美，无论是在机器到类人构造、机器人还是任何其他实体方面[[4]](#c10.xhtml_ref4)。
 
@@ -5017,22 +4865,19 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 
 一个日益受到关注的有趣主题是抽象与推理语料库，这是一个相当困难的学习方面，围绕人类与生俱来的“核心知识”构建了少样本学习任务[[5]](#c10.xhtml_ref5)。
 
-### 量子人工智能
+## 量子人工智能
 
 量子人工智能领域结合了量子计算和人工智能，旨在为人工智能任务创建量子算法。量子计算利用亚原子粒子执行计算，并利用叠加和纠缠原理，比传统方法更快地执行某些操作。量子人工智能旨在利用量子计算的计算能力，改进人工智能算法并解决当前超出经典计算范围的复杂问题。
 
-
-
-
-无人机应用是量子人工智能（QAI）的一个应用领域。无人机正越来越多地被用于执行各种任务，包括配送、监控和人道主义援助。通过利用诸如量子有限自动机（`QFA`）——一种基于有限内存量子系统的数学模型——之类的方法和技术，QAI 可以帮助提升无人机性能。在某些情况下，`QFA` 已被证明比其传统对应物表现更佳，能以更复杂度较低的方法提供可靠的解决方案。
+无人机应用是量子人工智能（`QAI`）的一个应用领域。无人机正越来越多地被用于执行各种任务，包括配送、监控和人道主义援助。通过利用诸如量子有限自动机（`QFA`）——一种基于有限内存量子系统的数学模型——之类的方法和技术，`QAI` 可以帮助提升无人机性能。在某些情况下，`QFA` 已被证明比其传统对应物表现更佳，能以更复杂度较低的方法提供可靠的解决方案。
 
 `QFA` 的一个优势在于，即使此类自动机的量子态始终是有限维的，它也能高效地处理诸如承诺履行和语言识别等任务。这使得描述 `QCFA`（量子上下文无关自动机）能够识别的语言集合变得更加简单。`QFA` 理论对于医院应用中的模拟、资本投资决策评估、网络模拟器以及使管理层能够理解诊断中性能驱动因素的系统工作模型非常有用，因为它甚至可以应用于小型设备 [[6]](#c10.xhtml_ref6)。
 
-此外，代数与 `QFA` 模型（例如单向 `QFA` 和拉脱维亚 `QFA`）之间的关系，可用于在多个参数（包括计算能力、闭包性质、比较以及与 `QFA` 中所用模型的包含关系）方面促进无人机应用的需求。这种方法主要集中在量子增强的 AI 算法上，这些算法目前正应用于概念研究领域。尽管在实验室中实现这些想法很困难，但包括 IBM 和 Google 在内的一些主要公司正在大量投资量子研究，并已报告在该技术上取得了重大进展 [[7]](#c10.xhtml_ref7)。
+此外，代数与 `QFA` 模型（例如单向 `QFA` 和拉脱维亚 `QFA`）之间的关系，可用于在多个参数（包括计算能力、闭包性质、比较以及与 `QFA` 中所用模型的包含关系）方面促进无人机应用的需求。这种方法主要集中在量子增强的 `AI` 算法上，这些算法目前正应用于概念研究领域。尽管在实验室中实现这些想法很困难，但包括 `IBM` 和 `Google` 在内的一些主要公司正在大量投资量子研究，并已报告在该技术上取得了重大进展 [[7]](#c10.xhtml_ref7)。
 
-总之，QAI 有潜力通过利用量子计算的计算能力来改进 AI 算法并解决目前超出经典计算范围的复杂问题，从而从根本上改变我们在无人机应用及其他领域使用人工智能的方式。尽管该领域仍在发展中，但迄今取得的进展令人鼓舞，我们很可能在未来几年见证重大发展。
+总之，`QAI` 有潜力通过利用量子计算的计算能力来改进 `AI` 算法并解决目前超出经典计算范围的复杂问题，从而从根本上改变我们在无人机应用及其他领域使用人工智能的方式。尽管该领域仍在发展中，但迄今取得的进展令人鼓舞，我们很可能在未来几年见证重大发展。
 
-### 网络安全中的深度学习
+## 网络安全中的深度学习
 
 在当今网络攻击日益普遍和复杂的世界中，企业必须采用尖端解决方案来保护其数据和网络。深度学习等技术在网络安全领域具有巨大潜力。它使用机器学习算法来分析数据并发现人类难以察觉的模式。这使其能够在网络攻击造成损害之前识别并阻止它们 [[8]](#c10.xhtml_ref8)。
 
@@ -5046,7 +4891,7 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 
 尽管网络安全背景下的深度学习仍是一项相对较新的技术，但它已经展现出巨大的潜力。许多大型公司正在大力投资这项技术，以加强其安全框架并保护其网络和数据。凭借其学习和适应不断演变的威胁的能力，深度学习有望在未来几年成为企业网络安全的终极解决方案。
 
-### 使用深度学习的微型人工智能
+## 使用深度学习的微型人工智能
 
 一种新的人工智能模型利用压缩算法，通过不同的深度学习技术来最小化海量数据和计算能力的使用。微型人工智能的主要目标是减小人工智能算法的大小，特别是那些用于语音或语音识别的算法。智能地使用数据是迈向高效人工智能系统的第一步。人工智能辅助的数据处理、压缩策略（如网络剪枝）、无监督学习方法（如 `GAN` 和 `LSTM`）以及数据缩减技术（如代理建模）、纳米技术的进步以及更新的架构和材料、新的边缘学习方法（分布式和联合学习）是正在研究的一些问题，旨在开启微型人工智能时代 [[10]](#c10.xhtml_ref10)。
 
@@ -5055,13 +4900,9 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 除了机器学习的传统主题外，以下新兴领域看起来非常有前景，因为它们是由实际的实践挑战所驱动的。
 
 1.  模型可解释性/可解释性。这对于任何必须付诸实践的机器学习算法都至关重要。
-
 2.  差分隐私。使用来自个人的信息数据，同时不泄露其身份。
-
 3.  小样本学习。从少量数据点学习可能是一项具有挑战性的任务。因为在许多应用中，获取一些真实数据是困难的。
-
 4.  学习推理，可能使用不同的知识来源。人类从各种信息来源学习，例如物体在现实世界中的交互方式、语音、文本等。开发能够学习关联上述信息并推理事物运作方式的系统，可能是一个需要考虑的挑战。
-
 5.  因果推断：注意力和记忆增强的深度架构、生成模型，特别是生成对抗网络的变体。
 
 ## 10.4 实践性深度学习案例研究
@@ -5079,9 +4920,6 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 分析过去使用提供的数据来推导新变量并开发新特征。数据分析完成后，会选择一个分析模型。
 
 这种策略可以产生一个可靠的预测系统，尽管它不是非常通用。它在参数或未知数内部使用以形成模型。
-
-
-
 
 这表明该模型可能不够精确或全面，无法考虑诸如近期知识等因素。因此，你需要重新开始这个过程。深度学习改进了这种方法。模型的定义和公式化被层或分层特征所取代。这些层具有学习能力，使它们能够区分输入数据集中区别于既定规律的特定特征。人类可能需要数小时甚至数年时间来处理这类非结构化材料并找到相关信息。
 
@@ -5107,53 +4945,51 @@ SVM 已使用灵敏度和误检率（`FDR`）等性能指标进行了评估。�
 
 #### 简介
 
-一种名为 LAMSTAR（大规模记忆存储与检索）的深度学习神经网络模型被创建出来，旨在高效地存储和恢复大量数据。在模式[[13]](#c10.xhtml_ref13)存储和检索，以及遗忘和回忆感觉观察的步骤方面，它的设计与人类中枢神经系统（CNS）非常相似。因此，它是处理涉及海量数据和复杂模式问题的绝佳工具。
+一种名为 `LAMSTAR`（大规模记忆存储与检索）的深度学习神经网络模型被创建出来，旨在高效地存储和恢复大量数据。在模式[[13]](#c10.xhtml_ref13)存储和检索，以及遗忘和回忆感觉观察的步骤方面，它的设计与人类中枢神经系统（`CNS`）非常相似。因此，它是处理涉及海量数据和复杂模式问题的绝佳工具。
 
-LAMSTAR 网络结合了“赢者通吃”和基于自组织映射的层来存储和检索数据。这些层旨在快速有效地定位数据中的模式，然后将其存储以备将来使用。该网络以独特的方式使用权重。它区分存储权重（本质上是联想记忆权重，AM）和皮层间连接权重，后者作为其学习引擎，通过集成特定任务所需的尽可能多的协处理器来实现深度学习[[14]](#c10.xhtml_ref14)。
+`LAMSTAR` 网络结合了“赢者通吃”和基于自组织映射的层来存储和检索数据。这些层旨在快速有效地定位数据中的模式，然后将其存储以备将来使用。该网络以独特的方式使用权重。它区分存储权重（本质上是联想记忆权重，`AM`）和皮层间连接权重，后者作为其学习引擎，通过集成特定任务所需的尽可能多的协处理器来实现深度学习[[14]](#c10.xhtml_ref14)。
 
-LAMSTAR 网络中的连接权重（LW）基于康德在其著名的《纯粹理性批判》中提出的“Verbindungen”或“互联”概念。记忆元素（通常称为“对象”或“记忆原子”）之间的这些连接以及记忆组件本身，是理解过程所依据的两个基本概念。由于连接权重以完全的赫布式甚至巴甫洛夫式的方式呈现[[15]](#c10.xhtml_ref15)，LAMSTAR 神经网络比其他人工神经网络更具透明度。
+`LAMSTAR` 网络中的连接权重（`LW`）基于康德在其著名的《纯粹理性批判》中提出的“`Verbindungen`”或“互联”概念。记忆元素（通常称为“对象”或“记忆原子”）之间的这些连接以及记忆组件本身，是理解过程所依据的两个基本概念。由于连接权重以完全的赫布式甚至巴甫洛夫式的方式呈现[[15]](#c10.xhtml_ref15)，`LAMSTAR` 神经网络比其他人工神经网络更具透明度。
 
-LAMSTAR 网络的连接权重遵循基本的赫布定律。功能性磁共振成像研究和 1901 年巴甫洛夫狗实验的原理已经证明，连接权重确实符合这些标准。此外，机器学习被推荐为一种可行的应用，连接权重与之匹配。由于缺乏透明度是对人工神经网络的主要批评之一，LAMSTAR 网络使用连接权重使其比其他人工神经网络更具透明度[[16]](#c10.xhtml_ref16)。
+`LAMSTAR` 网络的连接权重遵循基本的赫布定律。功能性磁共振成像研究和 1901 年巴甫洛夫狗实验的原理已经证明，连接权重确实符合这些标准。此外，机器学习被推荐为一种可行的应用，连接权重与之匹配。由于缺乏透明度是对人工神经网络的主要批评之一，`LAMSTAR` 网络使用连接权重使其比其他人工神经网络更具透明度[[16]](#c10.xhtml_ref16)。
 
-LAMSTAR 网络还包含了抑制特性和遗忘特性，这是在非平稳环境中学习的生物学先决条件。它也不会对初始问题产生负面反应，也许最重要的是，它从不停止学习新信息和复制中枢神经系统。上述特性，特别是遗忘和永不停止的学习，有助于网络避免过拟合。
+`LAMSTAR` 网络还包含了抑制特性和遗忘特性，这是在非平稳环境中学习的生物学先决条件。它也不会对初始问题产生负面反应，也许最重要的是，它从不停止学习新信息和复制中枢神经系统。上述特性，特别是遗忘和永不停止的学习，有助于网络避免过拟合。
 
-LAMSTAR 网络能够高效存储和检索海量数据是其主要特点之一。因此，它是处理涉及海量数据和复杂模式问题的完美工具。它的设计也与人类中枢神经系统非常相似，使其成为建模和理解大脑如何运作的绝佳工具。
+`LAMSTAR` 网络能够高效存储和检索海量数据是其主要特点之一。因此，它是处理涉及海量数据和复杂模式问题的完美工具。它的设计也与人类中枢神经系统非常相似，使其成为建模和理解大脑如何运作的绝佳工具。
 
-LAMSTAR 网络能够随时间学习和调整是另一个优点。这是因为它包含了在非平稳条件下学习至关重要的阻塞和遗忘特性。它也从不停止学习新概念和复制中枢神经系统，这使其能够不断适应不断变化的条件。
+`LAMSTAR` 网络能够随时间学习和调整是另一个优点。这是因为它包含了在非平稳条件下学习至关重要的阻塞和遗忘特性。它也从不停止学习新概念和复制中枢神经系统，这使其能够不断适应不断变化的条件。
 
-LAMSTAR 网络可以以多种方式使用。例如，它可以应用于在海量数据集中发现模式、建模复杂的生物过程，或创建更复杂的人工智能系统。它也可以应用于改进现有的技术，如语音识别、图像识别和自然语言处理。
+`LAMSTAR` 网络可以以多种方式使用。例如，它可以应用于在海量数据集中发现模式、建模复杂的生物过程，或创建更复杂的人工智能系统。它也可以应用于改进现有的技术，如语音识别、图像识别和自然语言处理。
 
-作为一种深度学习神经网络模型，LAMSTAR 网络旨在有效地存储和检索海量数据。
+作为一种深度学习神经网络模型，`LAMSTAR` 网络旨在有效地存储和检索海量数据。
 
 #### LAMSTAR 的版本
 
-LAMSTAR 神经网络模型有两个变体——LAMSTAR-1 和 LAMSTAR-2（也称为改进型 LAMSTAR）。虽然两个版本的基本思想相同，但改进型 LAMSTAR 有一些细微差别，在 2008 年后的文献中通常被称为 LAMSTAR-2。然而，本文将分别探讨这两个版本。LNN-1 和 LNN-2 是 LAMSTAR 两个版本的替代名称。值得注意的是，改进型 LAMSTAR 的性能几乎总是与原始 LAMSTAR 相同或更好，但后者在早期文献中仍经常被称为 LAMSTAR-1 [[17]](#c10.xhtml_ref17)。
+`LAMSTAR` 神经网络模型有两个变体——`LAMSTAR-1` 和 `LAMSTAR-2`（也称为改进型 `LAMSTAR`）。虽然两个版本的基本思想相同，但改进型 `LAMSTAR` 有一些细微差别，在 2008 年后的文献中通常被称为 `LAMSTAR-2`。然而，本文将分别探讨这两个版本。`LNN-1` 和 `LNN-2` 是 `LAMSTAR` 两个版本的替代名称。值得注意的是，改进型 `LAMSTAR` 的性能几乎总是与原始 `LAMSTAR` 相同或更好，但后者在早期文献中仍经常被称为 `LAMSTAR-1` [[17]](#c10.xhtml_ref17)。
 
 #### LAMSTAR 神经网络的基本原理
 
-对于具有多类别、多向量数据[[18]](#c10.xhtml_ref18)的分析和非分析问题（其中某些类别可能完全或部分缺失，数据既精确又模糊，并且数据量巨大需要非常快速的算法），LAMSTAR 网络[[19]](#c10.xhtml_ref19)是一个理想的解决方案。数据丢失不需要重新编程或停止服务。这些特性在整个神经网络中并不常见，尤其是同时具备时更为罕见。
+对于具有多类别、多向量数据[[18]](#c10.xhtml_ref18)的分析和非分析问题（其中某些类别可能完全或部分缺失，数据既精确又模糊，并且数据量巨大需要非常快速的算法），`LAMSTAR` 网络[[19]](#c10.xhtml_ref19)是一个理想的解决方案。数据丢失不需要重新编程或停止服务。这些特性在整个神经网络中并不常见，尤其是同时具备时更为罕见。
 
 因此，在数据丢失的情况下，无需对代码进行任何更改或暂停操作。这些特性，特别是当它们结合在一起时，在其他类型的神经网络中是罕见的。
 
+任何外部协同输入处理器（例如分析型、数学型或其他类型的处理器）能够轻松集成并排序到 `LAMSTAR` 的输入层阵列中，正如之前所述，这极大地增强了系统的深度学习计算能力。因此，该网络已能够解决众多不同领域中广泛的决策、诊断和识别问题。
 
+为了便于分析，`LAMSTAR` 网络被分为两个子集：2008 年发布的 `LAMSTAR-2`。`LAMSTAR` 神经网络的这两种变体是专门为解决涵盖非常广泛类别的预测和决策问题而创建的。通过将 `Kohonen` 的基于 `SOM`（自组织映射）的网络模块与统计决策工具相结合。
 
-任何外部协同输入处理器（例如分析型、数学型或其他类型的处理器）能够轻松集成并排序到 LAMSTAR 的输入层阵列中，正如之前所述，这极大地增强了系统的深度学习计算能力。因此，该网络已能够解决众多不同领域中广泛的决策、诊断和识别问题。
+`LAMSTAR` 网络[[20]](#c10.xhtml_ref20)非常适合处理具有多种不同类别和向量维度数据的分析和非分析问题，其中某些类别可能偶尔完全或部分缺失，数据既精确又模糊，并且数据量巨大需要非常快速的算法。当存在缺失数据时，无需进行编程修改或服务中断。这些特性结合在一起，在其他神经网络中是罕见的。
 
-为了便于分析，LAMSTAR 网络被分为两个子集：2008 年发布的 LAMSTAR-2。LAMSTAR 神经网络的这两种变体是专门为解决涵盖非常广泛类别的预测和决策问题而创建的。通过将 Kohonen 的基于 SOM（自组织映射）的网络模块与统计决策工具相结合。
+`LAMSTAR` 网络非常适合处理具有多种不同类别和向量维度数据的分析和非分析问题，其中某些类别可能偶尔完全或部分缺失，数据既精确又模糊，并且数据量巨大需要非常快速的算法。当存在缺失数据时，无需进行编程修改或服务中断。这些特性在其他神经网络中是不寻常的，尤其是当它们结合在一起时。
 
-LAMSTAR 网络[[20]](#c10.xhtml_ref20)非常适合处理具有多种不同类别和向量维度数据的分析和非分析问题，其中某些类别可能偶尔完全或部分缺失，数据既精确又模糊，并且数据量巨大需要非常快速的算法。当存在缺失数据时，无需进行编程修改或服务中断。这些特性结合在一起，在其他神经网络中是罕见的。
+如前所述，`LAMSTAR` 的深度学习计算能力在很大程度上归功于将任何外部协同输入处理器（无论是分析型、数学型还是其他类型）集成并排序到其输入层阵列中的简便性。因此，该网络已成功解决了各种领域中的多种决策、诊断和识别挑战。
 
-LAMSTAR 网络非常适合处理具有多种不同类别和向量维度数据的分析和非分析问题，其中某些类别可能偶尔完全或部分缺失，数据既精确又模糊，并且数据量巨大需要非常快速的算法。当存在缺失数据时，无需进行编程修改或服务中断。这些特性在其他神经网络中是不寻常的，尤其是当它们结合在一起时。
-
-如前所述，LAMSTAR 的深度学习计算能力在很大程度上归功于将任何外部协同输入处理器（无论是分析型、数学型还是其他类型）集成并排序到其输入层阵列中的简便性。因此，该网络已成功解决了各种领域中的多种决策、诊断和识别挑战。
-
-LAMSTAR 网络在此被分为两类进行研究，即截至 2008 年[[21]](#c10.xhtml_ref21)，LAMSTAR-2 已取代了 LAMSTAR 的第一个迭代版本 LNN-1，以及 1996 年的版本 LNN-2。
+`LAMSTAR` 网络在此被分为两类进行研究，即截至 2008 年[[21]](#c10.xhtml_ref21)，`LAMSTAR-2` 已取代了 `LAMSTAR` 的第一个迭代版本 `LNN-1`，以及 1996 年的版本 `LNN-2`。
 
 ### 案例研究
 
 在接下来的案例研究中，我们非常重视应用于各种商业世界特征的实时应用。在单一案例研究中，所有考虑的神经网络所使用的训练和测试数据集数量是相同的。
 
-通过将 Kohonen 的基于 SOM（自组织映射）的网络模块[[22]](#c10.xhtml_ref22)与统计决策工具相结合，由此产生的 LAMSTAR 神经网络[[23]](#c10.xhtml_ref23)旨在以计算高效的方式存储和检索模式。
+通过将 `Kohonen` 的基于 `SOM`（自组织映射）的网络模块[[22]](#c10.xhtml_ref22)与统计决策工具相结合，由此产生的 `LAMSTAR` 神经网络[[23]](#c10.xhtml_ref23)旨在以计算高效的方式存储和检索模式。
 
 #### 案例研究的使用
 
@@ -5161,7 +4997,9 @@ LAMSTAR 网络在此被分为两类进行研究，即截至 2008 年[[21]](#c10.
 
 #### 人类活动识别
 
-本案例研究使用 CNN、LNN-1 和 LNN-2 来应用于识别人类行为的目标，评估了这三种深度学习神经网络[[22]](#c10.xhtml_ref22)的效率及其各自的计算时间。本研究中考虑的所有三个网络使用的输入数据和预处理是相同的。此外，结果与另外 18 项最近发表的、使用相同数据库的同一主题研究进行了对比（见本研究下方的结果表格）。
+本案例研究使用 `CNN`、`LNN-1` 和 `LNN-2` 来应用于识别人类行为的目标，评估了这三种深度学习神经网络[[22]](#c10.xhtml_ref22)的效率及其各自的计算时间。本研究中考虑的所有三个网络使用的输入数据和预处理是相同的。此外，结果与另外 18 项最近发表的、使用相同数据库的同一主题研究进行了对比（见本研究下方的结果表格）。
+
+
 
 在这 6 项活动中，使用了 600 个不同的姿势进行评估，7590 个用于训练。在本研究中，从 CAD-60 参与者参与的 18 项活动中选择了 5 项——刷牙、使用电话、喝水、切食物和使用电脑（刷牙、使用电话、喝水、切食物和使用电脑）。
 
@@ -5231,97 +5069,146 @@ LAMSTAR 网络在此被分为两类进行研究，即截至 2008 年[[21]](#c10.
 
 人类活动 — 代码 (A Bose)
 
-
-
 ```
 第一部分：卷积神经网络
 1. `Code_CNN.m`
 ```matlab
+
 clearall; close all; clc;
+
 load (activity_dataset.mat’);
+
 [tsR, tsC] = size(testdata);
+
 [trR, trC] = size(traindata);
+
 fori=1:tsR
+
 testdata(i,3:62) = normalizeData(testdata(i,3:62));
+
 end
+
 fori=1:trR
+
 traindata(i,3:62) = normalizeData(traindata(i,3:62));
+
 end
+
 testdata = double(reshape(testdata’,8,8,tsR));
+
 traindata = double(reshape(traindata’,8,8,trR));
+
 testlabel = double(testlabel’);
+
 trainlabel = double(trainlabel’);
+
 rand(‘state’,o)
+
 ttr =[];
+
 fori=1:50
+
 cnn=[];
+
 cnnlayers = {
+
 cnn.layers = {
+
 struct(‘type’, i’) %输入层
+
 struct(‘type’, ‘c’, ‘outputmaps’, 24, ‘kernelsize’, 5) 9%卷积层
+
 struct(‘type’, ‘s’, ‘scale’, 2) %子采样层
+
 };
+
 opts.numepochs = i;
+
 opts.alpha = 0.85;
+
 opts.batchsize = 30;
+
 cnn = cnnsetup(cnn, traindata, trainlabel);
+
 [enn, ttr(i)] = cnntrain(cnn, traindata, trainlabel, opts);
+
 disp([Total training time:’ nume2str(ttr()));
+
 tic;
+
 [er(i), correct(i), decision{i}] = cnntest(cnn, testdata, testlabel);
+
 tts = toc;
+
 disp(‘---------------’);
+
 savettrttr;
+
 saveerer;
+
 save correct correct;
+
 save decision decision;
+
 generateConfusionMatrix(decision{50}’);
+
 figure; plot(er(1:50), ‘LineWidth’, 2);
+
 xlabel(Number of epoch’);
+
 ylabel(‘误码率 (%)’);
+
 figure; plot(ttr(1:50), ‘LineWidth’, 2);
+
 xlabel(‘Number of epoch’);
+
 ylabel(‘训练时间 (秒)’);
+
 figure; plot(correct(1:50)/600*10, ‘LineWidth’, 2);
+
 (‘Number of epoch’);
+
 ylabel(‘识别率 (%)’);
 ```
 
+
+
+
 #### 10.4.1 医学：癫痫发作预测
 
-在这个案例研究中，我们比较了三种不同深度学习神经网络的效率和准确性——一种使用反向传播训练，一种使用长短期记忆网络 [[25]](#c10.xhtml_ref25)，还有一种使用 LNN-2。
+在这个案例研究中，我们比较了三种不同深度学习神经网络的效率和准确性——一种使用反向传播训练，一种使用长短期记忆网络 [[25]](#c10.xhtml_ref25)，还有一种使用 `LNN-2`。
 
 发作期仅持续几分钟，但其前 20-30 分钟的发作前期（pre-seizure）阶段被用于预测癫痫发作，方法是将其与发作间期（无发作期）进行比较，后者可持续数天或数周。并且，不考虑抽搐的可能性，快速计算与准确预测（避免漏掉即将发生的发作）同样重要。本研究使用的数据集可在 [`www.kaggle.com/c/seizure-prediction/data`](https://www.kaggle.com/c/seizure-prediction/data) [[26]](#c10.xhtml_ref26) 获取。数据段包括发作前和发作后阶段，总共持续 10 分钟（10 分钟）。在癫痫发作发生前收集的数据是在发作前 15 到 5 分钟之间。每个数据窗口有 30 秒的间隔。从所有可用的发作间期数据中随机抽取了样本，这些数据在癫痫发作前后至少间隔一周。
 
 | **方法** | **准确率** | **训练时间** | **测试时间** |
 | --- | --- | --- | --- |
-| CNN | 70% | 170 秒 | 3 秒 |
-| LNN-1 | 81.25% | < 1 秒 | < 1 秒 |
-| LNN-2 | 81.25% | < 1 秒 | < 1 秒 |
+| `CNN` | 70% | 170 秒 | 3 秒 |
+| `LNN-1` | 81.25% | < 1 秒 | < 1 秒 |
+| `LNN-2` | 81.25% | < 1 秒 | < 1 秒 |
 
 **表 10.2** 结果比较——癫痫发作预测。
 
-LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，该频率用于预处理。
+`LNN-1` 和 `LNN-2` 的输入数据包括每个一秒时间窗口中的主频率，该频率用于预处理。
 
-请查看 表 10.2 了解最终统计结果。根据 [[26]](#c10.xhtml_ref26)，尽管使用了不同的数据来源（德国弗莱堡大学）和不同的预处理策略，CNN 仍能达到 71%的灵敏度。
+请查看 表 10.2 了解最终统计结果。根据 [[26]](#c10.xhtml_ref26)，尽管使用了不同的数据来源（德国弗莱堡大学）和不同的预处理策略，`CNN` 仍能达到 71%的灵敏度。
 
 ##### 医学：图像处理：癌症检测
 
-本案例研究的目标是利用质谱数据开发一个分类器，以区分癌症患者和对照个体。本研究使用的数据来源于 FDA-NCI 临床蛋白质组学计划数据库的“高分辨率 SELDI-TOF 研究集”部分。该数据集包含 95 个描述普通人的.txt 文件和 121 个描述癌症患者的.txt 文件。
+本案例研究的目标是利用质谱数据开发一个分类器，以区分癌症患者和对照个体。本研究使用的数据来源于 FDA-NCI 临床蛋白质组学计划数据库的“高分辨率 SELDI-TOF 研究集”部分。该数据集包含 95 个描述普通人的 `.txt` 文件和 121 个描述癌症患者的 `.txt` 文件。
 
-本研究采用的策略是选择少量的测量值或“特征”，这些特征可以帮助分类器区分癌症患者和对照患者。`OvarianCancerQAQCdataset.mat`文件是使用软件#3 `MSSEQPROCESSING` [[27]](#c10.xhtml_ref27) 制作的，该软件提取原始质谱数据。此文件包含三个参数：“grp”，一个包含“cancer”或“normal”标签的矩阵；“MZ”，一个包含 15000 行 1 列的质荷比矩阵；以及“Y”，一个包含 15000 行 216 列的离子强度水平矩阵，对应于 MZ 的每个连接的 15000 个质荷比值。
+本研究采用的策略是选择少量的测量值或“特征”，这些特征可以帮助分类器区分癌症患者和对照患者。`OvarianCancerQAQCdataset.mat` 文件是使用软件#3 `MSSEQPROCESSING` [[27]](#c10.xhtml_ref27) 制作的，该软件提取原始质谱数据。此文件包含三个参数：“grp”，一个包含“cancer”或“normal”标签的矩阵；“MZ”，一个包含 15000 行 1 列的质荷比矩阵；以及“Y”，一个包含 15000 行 216 列的离子强度水平矩阵，对应于 `MZ` 的每个连接的 15000 个质荷比值。
 
-使用`MSSEQPROCESSING`程序的“关键特征排序”功能，从总共 15000 个点中选择了 100 个点作为特征向量，创建了一个 100 行 216 列的矩阵。LAMSTAR 和 CNN 将这个最终的 100x216 矩阵，即每位 216 名患者的 100 个特征点作为输入。然而，CNN 将 216 名患者的 100 个特征点转换成了一个 10x10 的矩阵。
+使用 `MSSEQPROCESSING` 程序的“关键特征排序”功能，从总共 15000 个点中选择了 100 个点作为特征向量，创建了一个 100 行 216 列的矩阵。`LAMSTAR` 和 `CNN` 将这个最终的 100x216 矩阵，即每位 216 名患者的 100 个特征点作为输入。然而，`CNN` 将 216 名患者的 100 个特征点转换成了一个 10x10 的矩阵。
 
-使用 MATLAB/Octave 的 ConvNet for CNN 工具创建了卷积神经网络（CNN）。其输入对应于上一句中预处理部分的 100x216。在 LAMSTAR 中，从先前预处理中获得的特征总共使用 100 层来表示。计算使用 MATLAB 工具箱完成。
+使用 MATLAB/Octave 的 `ConvNet` 工具创建了卷积神经网络（`CNN`）。其输入对应于上一句中预处理部分的 100x216。在 `LAMSTAR` 中，从先前预处理中获得的特征总共使用 100 层来表示。计算使用 MATLAB 工具箱完成。
 
-在预处理方法中，选择了少量的测量值或“特征”，这些特征有助于区分癌症患者和对照患者。216 名患者中每位的 100 个特征点被用于构建 LAMSTAR 和 CNN 分类器 [[28]](#c10.xhtml_ref28)。使用 MATLAB/Octave 的 ConvNet for CNN 工具构建了 CNN，并使用总共 100 层的 LAMSTAR 来表示从早期预处理中获得的特征。
+在预处理方法中，选择了少量的测量值或“特征”，这些特征有助于区分癌症患者和对照患者。216 名患者中每位的 100 个特征点被用于构建 `LAMSTAR` 和 `CNN` 分类器 [[28]](#c10.xhtml_ref28)。使用 MATLAB/Octave 的 `ConvNet` 工具构建了 `CNN`，并使用总共 100 层的 `LAMSTAR` 来表示从早期预处理中获得的特征。
 
 要点：请查看下面的 表 10.3。
 
 ##### 图像处理：从 2D 图像到 3D
 
-在这个案例研究中，深度学习神经网络被用于从 2D 照片中提取深度信息。该研究考察了三种不同网络（包括 CNN 和 LNN-1）各自的处理速度，并评估了每个网络的性能。伯克利 3D 对象 [[29]](#c10.xhtml_ref29) 数据集是所有三个网络的相同输入数据来源，该数据集包含使用 Microsoft Kinect 深度相机拍摄的 RGB 图像和真实深度图。在预处理之前，图像被分割成超像素，深度数据被量化和对数缩放，并在超质心像素周围绘制一个补丁。整个训练集由 319,200 个独特的补丁组成，这些补丁在 1 到 18 的粒度范围内被标记。用于脚本编写的 CNN 程序`CONVNET`包含五个卷积层和四个全连接层。LNN-1 网络的决策层有 18 个输出神经元，并且有 22 个 SOM 层。研究结果与另外两篇关于同一主题的研究进行了对比。总之，该研究为利用深度学习神经网络从 2D 图像中提取深度信息提供了有用的信息。
+在这个案例研究中，深度学习神经网络被用于从 2D 照片中提取深度信息。该研究考察了三种不同网络（包括 `CNN` 和 `LNN-1`）各自的处理速度，并评估了每个网络的性能。伯克利 3D 对象 [[29]](#c10.xhtml_ref29) 数据集是所有三个网络的相同输入数据来源，该数据集包含使用 Microsoft Kinect 深度相机拍摄的 RGB 图像和真实深度图。在预处理之前，图像被分割成超像素，深度数据被量化和对数缩放，并在超质心像素周围绘制一个补丁。整个训练集由 319,200 个独特的补丁组成，这些补丁在 1 到 18 的粒度范围内被标记。用于脚本编写的 `CNN` 程序 `CONVNET` 包含五个卷积层和四个全连接层。`LNN-1` 网络的决策层有 18 个输出神经元，并且有 22 个 SOM 层。研究结果与另外两篇关于同一主题的研究进行了对比。总之，该研究为利用深度学习神经网络从 2D 图像中提取深度信息提供了有用的信息。
 
 | **参数** | **BP** | **CNN** | **LAMSTAR-I** | **LAMSTAR-II** |
 | --- | --- | --- | --- | --- |
@@ -5332,22 +5219,20 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 **表 10.3** 效率与有效性计算时间比较——癌症检测。
 
-将[[30]](#c10.xhtml_ref30)使用 CNN 获得的结果与 Make3D 方法使用 RMF（随机场）获得的结果进行了比较，结果见 表 10.4 [[31]](#c10.xhtml_ref31)。
+将 [[30]](#c10.xhtml_ref30) 使用 `CNN` 获得的结果与 `Make3D` 方法使用 RMF（随机场）获得的结果进行了比较，结果见 表 10.4 [[31]](#c10.xhtml_ref31)。
 
 |  | **RMSE 训练** | **RMSE 测试** |
 | --- | --- | --- |
-| CNN | 19.14% | 21.82% |
-| LNN-1 | 15.83% | 22.46% |
-| Eigen *等人* – 基于 CNN | 17.51% | 24.92% |
-| Make3D – 基于 RMF | 20.06% | 26.73% |
+| `CNN` | 19.14% | 21.82% |
+| `LNN-1` | 15.83% | 22.46% |
+| Eigen *等人* – 基于 `CNN` | 17.51% | 24.92% |
+| `Make3D` – 基于 RMF | 20.06% | 26.73% |
 
 **表 10.4** 性能比较（均方根误差）——从 2D 图像到 3D。
 
-
-
 #### 图像分析：场景分类
 
-为了解决场景分类问题，本案例研究使用 Places2 ILSVRC2015 mini-place-focused 数据集，比较了三种深度学习神经网络`CNN`、`LNN-1`和`LNN-2`的性能。Mini-Places 数据集包含 400 种不同的场景类型，尽管本研究仅关注其中的 100 种。每张图像为 128x128 RGB 像素。预处理阶段包括将图像分辨率重采样为 64x64。使用 Keras 框架对`CNN`网络进行编码，其输入为 128x128x3，输出为 100x100。该网络由三个全连接层、五个最大池化层和十个使用 3x3 滤波器的卷积层组成。研究还考察了每个网络的计算速度。总体而言，本研究为深度学习神经网络在场景分类问题上的效率和有效性提供了深入见解。`CNN`、`LNN-1`和`LNN-2`的训练和测试时间及其准确率分别见表 10.5a 和表 10.5b。
+为了解决场景分类问题，本案例研究使用 Places2 ILSVRC2015 mini-place-focused 数据集，比较了三种深度学习神经网络 `CNN`、`LNN-1` 和 `LNN-2` 的性能。Mini-Places 数据集包含 400 种不同的场景类型，尽管本研究仅关注其中的 100 种。每张图像为 128x128 RGB 像素。预处理阶段包括将图像分辨率重采样为 64x64。使用 Keras 框架对 `CNN` 网络进行编码，其输入为 128x128x3，输出为 100x100。该网络由三个全连接层、五个最大池化层和十个使用 3x3 滤波器的卷积层组成。研究还考察了每个网络的计算速度。总体而言，本研究为深度学习神经网络在场景分类问题上的效率和有效性提供了深入见解。`CNN`、`LNN-1` 和 `LNN-2` 的训练和测试时间及其准确率分别见表 10.5a 和表 10.5b。
 
 | **网络** | **训练时间 (128 x 128) 分钟** | **测试时间 (10,000 张图像) 分钟** |
 | --- | --- | --- |
@@ -5365,17 +5250,17 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 **表 10.5b** 性能比较——场景分类。
 
-请注意，即使对于 10,000 张图像，训练时间也远长于测试时间。`LNN-1`和`LNN-2`由于收敛速度快，其周期数少于`CNN`。另请注意，对于`LNN`网络，使用 30 个并行处理器（每个类别一个）以及决策层中仅 2 个神经元的`LLN`并行计算将加速每个`LNN`网络的测试。
+请注意，即使对于 10,000 张图像，训练时间也远长于测试时间。`LNN-1` 和 `LNN-2` 由于收敛速度快，其周期数少于 `CNN`。另请注意，对于 `LNN` 网络，使用 30 个并行处理器（每个类别一个）以及决策层中仅 2 个神经元的 `LLN` 并行计算将加速每个 `LNN` 网络的测试。
 
 #### 图像识别：指纹识别
 
-本案例研究比较了三种深度学习神经网络`CNN`、`LNN-1`和`LNN-2`在指纹识别方面的性能和计算时间。该研究使用了一个基于指纹数据集的数据集，该数据集包含来自不同个体的八枚黑白指纹，每人收集六枚指纹，其中两枚用于测试。
+本案例研究比较了三种深度学习神经网络 `CNN`、`LNN-1` 和 `LNN-2` 在指纹识别方面的性能和计算时间。该研究使用了一个基于指纹数据集的数据集，该数据集包含来自不同个体的八枚黑白指纹，每人收集六枚指纹，其中两枚用于测试。
 
 方法：在当前的指纹识别研究中，选择了三种脊线模式——弓形、箕形和斗形——作为基本模式（图 10.2a）。
 
-预处理：细节点是模式非常独特的特征。脊线端点和分叉是指纹脊线的主要细节点（图 10.2.b）。使用来自[Matlab, Fingerprint Minutiae]的 Matlab 算法，在预处理过程中提取这些细节点。
+预处理：细节点是模式非常独特的特征。脊线端点和分叉是指纹脊线的主要细节点（图 10.2.b）。使用来自 [Matlab, Fingerprint Minutiae] 的 Matlab 算法，在预处理过程中提取这些细节点。
 
-在指纹深度学习案例研究中，应用了包括细化、脊线端点细化和分叉检测特征在内的预处理软件。计算中使用了预处理、神经网络（NN）、两层线性神经网络（`LNN-1`和`LNN-2`）以及`CNN`方法。`CNN`算法使用 Python 的`Theano.tensor`模块实现。结果摘要见表 10.6。
+在指纹深度学习案例研究中，应用了包括细化、脊线端点细化和分叉检测特征在内的预处理软件。计算中使用了预处理、神经网络（NN）、两层线性神经网络（`LNN-1` 和 `LNN-2`）以及 `CNN` 方法。`CNN` 算法使用 Python 的 `Theano.tensor` 模块实现。结果摘要见表 10.6。
 
 ![两幅图。A. 三枚指纹。B. 脊线端点和分叉。](img/fig10-2.jpg)
 
@@ -5391,7 +5276,7 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 #### 图像识别：指纹识别
 
-在本案例研究中，测试了三种用于指纹识别的深度学习神经网络的效率和性能。研究使用了 CASIA 指纹图像数据库 5.0 版，该数据库包含来自 500 个人的 20,000 张指纹图像。每枚指纹有五张来自八根手指的照片，总计 40 张照片。预处理方法包括细化、特征提取、图像增强和二值化。通过删除错误信息，采用反向传播方法来增强 BP 软件。使用 Lasagna 实现`CNN`代码，并提供了使用说明。与之前的工作相比，本案例研究使用了`LNN-2`和`BP`来处理细节点。（[`lasagne.readthedocs.org/en/latest/user/installation.html`](http://lasagne.readthedocs.org/en/latest/user/installation.html)）。结果摘要见表 10.7a 和表 10.7b。
+在本案例研究中，测试了三种用于指纹识别的深度学习神经网络的效率和性能。研究使用了 CASIA 指纹图像数据库 5.0 版，该数据库包含来自 500 个人的 20,000 张指纹图像。每枚指纹有五张来自八根手指的照片，总计 40 张照片。预处理方法包括细化、特征提取、图像增强和二值化。通过删除错误信息，采用反向传播方法来增强 `BP` 软件。使用 Lasagna 实现 `CNN` 代码，并提供了使用说明。与之前的工作相比，本案例研究使用了 `LNN-2` 和 `BP` 来处理细节点。（[`lasagne.readthedocs.org/en/latest/user/installation.html`](http://lasagne.readthedocs.org/en/latest/user/installation.html)）。结果摘要见表 10.7a 和表 10.7b。
 
 结果：
 
@@ -5415,7 +5300,7 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 #### 人脸识别
 
-本案例研究的目标是将三种深度学习神经网络`CNN`、`LNN-1`和`LNN-2`应用于人脸识别问题，并评估其性能和计算速度。使用耶鲁大学人脸数据库从 15 个人中提取了 45 张 RGB 人脸照片。数据的预处理涉及使用 PCA 进行特征提取、裁剪、二值化以及将 RGB 转换为灰度。PCA 为每张脸生成的 20 个特征向量（对应于人脸的独特特征）被输入到`LNN-1`和`LNN-2`中。`CNN`使用 Python 的`PIL`图像包将 PCA 预处理整合到网络的输入中。计算涉及使用`CNN`的`CaffeeNetConv`代码，组件包括卷积层 1、最大池化层 1、卷积层 2、最大池化层 2、ReLu 层和输出层（使用具有 15 个输出神经元的 Python Softmax 回归）。本研究中所有三个网络的预处理和输入数据相同。
+本案例研究的目标是将三种深度学习神经网络 `CNN`、`LNN-1` 和 `LNN-2` 应用于人脸识别问题，并评估其性能和计算速度。使用耶鲁大学人脸数据库从 15 个人中提取了 45 张 RGB 人脸照片。数据的预处理涉及使用 PCA 进行特征提取、裁剪、二值化以及将 RGB 转换为灰度。PCA 为每张脸生成的 20 个特征向量（对应于人脸的独特特征）被输入到 `LNN-1` 和 `LNN-2` 中。`CNN` 使用 Python 的 `PIL` 图像包将 PCA 预处理整合到网络的输入中。计算涉及使用 `CNN` 的 `CaffeeNetConv` 代码，组件包括卷积层 1、最大池化层 1、卷积层 2、最大池化层 2、ReLu 层和输出层（使用具有 15 个输出神经元的 Python Softmax 回归）。本研究中所有三个网络的预处理和输入数据相同。
 
 结果：见下表表 10.8：
 
@@ -5429,9 +5314,7 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 #### 图像识别——蝴蝶物种分类
 
-
-
-本案例研究的目标是使用深度学习神经网络，包括`CNN`、`LNN-1`和`LNN-2`，将不同蝴蝶物种分类到子组中，并评估它们的处理速度。研究使用了 Leeds 蝴蝶数据集，该数据集包含 832 张按 10 种蝴蝶物种学名分类的 RGB 照片。数据集被划分为 80%用于训练，20%用于评估。进行了预处理操作，包括背景去除、灰度转换、噪声降低、带轮廓的分割掩膜以及特征提取（涉及建立颜色、形状和纹理向量）。`CNN`网络使用`Theano`代码，处理 150x150 像素的原始图像。`LNN-1`和`LNN-2`具有 16 层架构，并将预处理算法作为输入。结果汇总在表 10.9 中，值得注意的是，`CNN`不执行任何预处理，这可能会影响其与`LNN-1`和`LNN-2`相比的准确性和计算时间。本研究为不同深度学习神经网络在蝴蝶分类方面的有效性和处理速度提供了见解。
+本案例研究的目标是使用深度学习神经网络，包括 `CNN`、`LNN-1` 和 `LNN-2`，将不同蝴蝶物种分类到子组中，并评估它们的处理速度。研究使用了 Leeds 蝴蝶数据集，该数据集包含 832 张按 10 种蝴蝶物种学名分类的 RGB 照片。数据集被划分为 80%用于训练，20%用于评估。进行了预处理操作，包括背景去除、灰度转换、噪声降低、带轮廓的分割掩膜以及特征提取（涉及建立颜色、形状和纹理向量）。`CNN` 网络使用 `Theano` 代码，处理 150x150 像素的原始图像。`LNN-1` 和 `LNN-2` 具有 16 层架构，并将预处理算法作为输入。结果汇总在表 10.9 中，值得注意的是，`CNN` 不执行任何预处理，这可能会影响其与 `LNN-1` 和 `LNN-2` 相比的准确性和计算时间。本研究为不同深度学习神经网络在蝴蝶分类方面的有效性和处理速度提供了见解。
 
 | **网络** | **准确率** | **训练时间（秒）** |
 | --- | --- | --- |
@@ -5445,13 +5328,13 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 #### 图像识别：叶片分类
 
-在本案例研究中，使用相同的输入数据，将`CNN`、`LNN-1`和`LNN-2`神经网络应用于图像分类问题。数据集包含 50 张灰度照片，代表 32 种不同的植物物种，并使用特征提取为每张图像创建 11 个特征向量。虽然`LNN-1`和`LNN-2`需要预处理方法作为输入，但`CNN`使用`Theano`代码并处理 200 x 200 像素的图片。
+在本案例研究中，使用相同的输入数据，将 `CNN`、`LNN-1` 和 `LNN-2` 神经网络应用于图像分类问题。数据集包含 50 张灰度照片，代表 32 种不同的植物物种，并使用特征提取为每张图像创建 11 个特征向量。虽然 `LNN-1` 和 `LNN-2` 需要预处理方法作为输入，但 `CNN` 使用 `Theano` 代码并处理 200 x 200 像素的图片。
 
-表 10.10 显示了结果。尽管`CNN`执行了上述预处理，但请记住`CNN`使用的是原始数据。这可能会影响性能。
+表 10.10 显示了结果。尽管 `CNN` 执行了上述预处理，但请记住 `CNN` 使用的是原始数据。这可能会影响性能。
 
 #### 图像识别：交通标志识别
 
-本案例研究探讨了将`CNN`、`LNN-1`、`LNN-2`和`SVM`应用于数据可视化的文本分类问题，重点是识别交通标志。目标是比较这三个网络及其各自计算时间的性能。所有三个网络和`SVM`使用相同的输入数据和预处理技术，以确保公平比较。
+本案例研究探讨了将 `CNN`、`LNN-1`、`LNN-2` 和 `SVM` 应用于数据可视化的文本分类问题，重点是识别交通标志。目标是比较这三个网络及其各自计算时间的性能。所有三个网络和 `SVM` 使用相同的输入数据和预处理技术，以确保公平比较。
 
 | **网络** | **准确率** | **训练时间（秒）** |
 | --- | --- | --- |
@@ -5460,13 +5343,13 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 | `LAMSTAR-2` | 94.2% | 3.48 |
 | 使用（MPL）BP 的最先进方法 | 90% |  |
 
-**表 10.10** 性能比较：叶片分类（`CNN`不预处理数据）。
+**表 10.10** 性能比较：叶片分类（`CNN` 不预处理数据）。
 
-本研究使用的数据集来自`benchmark.ini.rub.de`网站，该网站提供了德国交通标志识别基准（`GTSRB`）数据集的信息。该数据集包括`PPM`格式的交通标志图像，尺寸范围从 45x45 到 250x250 像素。
+本研究使用的数据集来自 `benchmark.ini.rub.de` 网站，该网站提供了德国交通标志识别基准（`GTSRB`）数据集的信息。该数据集包括 `PPM` 格式的交通标志图像，尺寸范围从 45x45 到 250x250 像素。
 
 由于交通标志具有多种颜色、形状和尺寸，预处理至关重要。本研究中使用的预处理技术包括灰度转换、噪声过滤、阈值处理、区域孔洞填充、边界识别以及标志裁剪和缩放。
 
-本研究中的`LNN`代码由 20 个输入层和每层 10 个神经元组成，核心代码之后是`LNN`代码。`CNN`代码使用`MatConvLibrary`并采用`Softmax`回归进行分类，包含两个卷积层。实际代码未包含在此内容中。
+本研究中的 `LNN` 代码由 20 个输入层和每层 10 个神经元组成，核心代码之后是 `LNN` 代码。`CNN` 代码使用 `MatConvLibrary` 并采用 `Softmax` 回归进行分类，包含两个卷积层。实际代码未包含在此内容中。
 
 结果：结果见下表表 10.11。
 
@@ -5480,9 +5363,9 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 #### 信息检索：编程语言分类（E Wolfson）
 
-本案例研究重点是使用具有反向传播（`BP`）的深度学习神经网络、`LNN-1`和`LNN-2`对编程语言进行分类。该集合由生成器在多种计算机语言（包括`C`、`Python`和`Ruby`）中产生的代码片段组成。每段代码都包含面向对象函数、局部变量、参数和返回变量。每段代码大小为 600 字节，以`ASCII`格式呈现。在预处理期间，每个值乘以 0.015873，以创建适合`LNN`和`LNNa`的向量长度。本研究比较了这三个网络的编程语言分类性能和处理速度。
+本案例研究重点是使用具有反向传播（`BP`）的深度学习神经网络、`LNN-1` 和 `LNN-2` 对编程语言进行分类。该集合由生成器在多种计算机语言（包括 `C`、`Python` 和 `Ruby`）中产生的代码片段组成。每段代码都包含面向对象函数、局部变量、参数和返回变量。每段代码大小为 600 字节，以 `ASCII` 格式呈现。在预处理期间，每个值乘以 0.015873，以创建适合 `LNN` 和 `LNNa` 的向量长度。本研究比较了这三个网络的编程语言分类性能和处理速度。
 
-计算：反向传播网络使用`Matlab BP Library`代码，而`LAMSTAR`编码遵循第 6 章的核心代码。
+计算：反向传播网络使用 `Matlab BP Library` 代码，而 `LAMSTAR` 编码遵循第 6 章的核心代码。
 
 结果：表 10.12 提供了性能和计算时间的比较。
 
@@ -5496,11 +5379,11 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 
 #### 信息检索：转录口语对话的数据分类
 
-在本案例研究中，使用`CNN`、`LNN-1`、`LNN-2`和`SVM`对转录的自然语言对话进行分类，用于数据可视化。目标是创建前沿的数据可视化、更新现有可视化，或根据用户请求重新定位可视化。研究分别使用了 40 个和 60 个用户请求进行训练和测试。本研究中所有三个网络和`SVM`使用相同的输入数据和预处理过程，以确保准确性和一致性。犯罪数据类型和预处理步骤如表 10.13a 和表 10.13b 所示。
+在本案例研究中，使用 `CNN`、`LNN-1`、`LNN-2` 和 `SVM` 对转录的自然语言对话进行分类，用于数据可视化。目标是创建前沿的数据可视化、更新现有可视化，或根据用户请求重新定位可视化。研究分别使用了 40 个和 60 个用户请求进行训练和测试。本研究中所有三个网络和 `SVM` 使用相同的输入数据和预处理过程，以确保准确性和一致性。犯罪数据类型和预处理步骤如表 10.13a 和表 10.13b 所示。
 
-需要预处理以从每个用户请求中去除多余的术语。使用的预处理技术包括词形还原、词性识别和停用词消除。词形还原和词性识别分别使用`Stanford Parser`和`OpenNLP`库进行。另一方面，由于停用词移除仅涉及从停用词列表中删除术语，因此不需要特定的 API。
+需要预处理以从每个用户请求中去除多余的术语。使用的预处理技术包括词形还原、词性识别和停用词消除。词形还原和词性识别分别使用 `Stanford Parser` 和 `OpenNLP` 库进行。另一方面，由于停用词移除仅涉及从停用词列表中删除术语，因此不需要特定的 API。
 
-为了确定哪个网络在准确性和速度方面产生最佳结果，评估了三个网络和`SVM`的性能和各自的处理时间。本研究的目标是阐明用于数据可视化自然语言对话分类的最有效网络。
+为了确定哪个网络在准确性和速度方面产生最佳结果，评估了三个网络和 `SVM` 的性能和各自的处理时间。本研究的目标是阐明用于数据可视化自然语言对话分类的最有效网络。
 
 | **犯罪类型** |
 | --- |
@@ -5530,11 +5413,8 @@ LNN-1 和 LNN-2 的输入数据包括每个一秒时间窗口中的主频率，�
 | --- | --- | --- |
 | `BP` | 60% | 1268 毫秒 |
 | `SVM` | 67% | 345 毫秒 |
-
-
-
-| LNN-1 | 78% | 322 毫秒 |
-| LNN-2 | 78% | 680 毫秒 |
+| `LNN-1` | 78% | 322 毫秒 |
+| `LNN-2` | 78% | 680 毫秒 |
 
 **表 10.13c** 性能比较 — 自然语言文本分类。
 
@@ -5590,7 +5470,7 @@ C Deshpande 进行了一项类似的案例研究 [[33]](#c10.xhtml_ref33)，仅�
 
 德国信用数据集有 30 个特征。总属性数为 20，包括 7 个数值型和 13 个分类型。数值型标准的例子有年龄、信用额度、每月还款额等。构成分类别的要素包括信用历史、用途、储蓄账户/债券状态以及现有支票账户的状态。定性特征有多个类别和名称。例如，信用历史分为五类：未使用信用或所有信用已全额偿还；在本银行的所有信用已全额偿还；迄今为止现有信用已全额偿还；过去付款延迟；以及关键账户/其他当前信用（在其他银行）。对 20 个数据集变量进行了预处理，生成了 28 个特征和子词，这些将用于所有网络。
 
-计算：`BP` 代码是一个传统的 Matlab 程序，有 24 个输入和 1 个包含 20 个神经元的隐藏单元。LAMSTAR 网络通常由 24 个 SOM 输入层组合而成，对应于上述 24 个属性。`SVM`（支持向量机）算法包含在工具箱统计包函数 `fitesvm` 中，该函数本身在本研究中被使用。
+计算：`BP` 代码是一个传统的 Matlab 程序，有 24 个输入和 1 个包含 20 个神经元的隐藏单元。`LAMSTAR` 网络通常由 24 个 SOM 输入层组合而成，对应于上述 24 个属性。`SVM`（支持向量机）算法包含在工具箱统计包函数 `fitesvm` 中，该函数本身在本研究中被使用。
 
 结果：参见 表 10.16。
 
@@ -5637,15 +5517,13 @@ C Deshpande 进行了一项类似的案例研究 [[33]](#c10.xhtml_ref33)，仅�
 
 **表 10.18** 性能比较 — 市场微观结构。
 
-
-
 #### 故障检测：基于声发射的轴承故障诊断（M He）
 
-根据所提供的信息，该案例研究旨在通过比较三种深度学习神经网络——反向传播（BP）、LNN-1 和 LNN-2——的性能和处理时间，利用声发射（AE）数据来识别机器轴承问题。研究中使用的 AE 测量数据由伊利诺伊大学芝加哥分校 MIE 系的[[41]](#c10.xhtml_ref41)提供，AE [[42]](#c10.xhtml_ref42)测试中使用了 Boca Bearings 公司的 6025 型全陶瓷轴承。
+根据所提供的信息，该案例研究旨在通过比较三种深度学习神经网络——反向传播（`BP`）、`LNN-1` 和 `LNN-2`——的性能和处理时间，利用声发射（AE）数据来识别机器轴承问题。研究中使用的 AE 测量数据由伊利诺伊大学芝加哥分校 MIE 系的 [[41]](#c10.xhtml_ref41) 提供，AE [[42]](#c10.xhtml_ref42) 测试中使用了 Boca Bearings 公司的 6025 型全陶瓷轴承。
 
-AE 信号通过希尔伯特-黄（HHT）[[43]](#c10.xhtml_ref43)变换进行预处理，产生了若干本征模态函数（IMFs）。在本案例研究中，三个 IMF 函数——均方根（RMS）、峰度和峰峰值——被用作 LAMSTAR [44, 45]网络的特征，以及 BP 网络的输入。
+AE 信号通过希尔伯特-黄（HHT）[[43]](#c10.xhtml_ref43) 变换进行预处理，产生了若干本征模态函数（IMFs）。在本案例研究中，三个 IMF 函数——均方根（RMS）、峰度和峰峰值——被用作 `LAMSTAR` [44, 45] 网络的特征，以及 `BP` 网络的输入。
 
-研究结果呈现在表 10.19 中，其中条目以准确率表示，而训练时间以秒为单位。表中所示的时间对应于性能达到表中所示最大准确率的时刻。根据所提供的信息，LNN-2 的检测几乎是完美的，准确率为 99.566。
+研究结果呈现在表 10.19 中，其中条目以准确率表示，而训练时间以秒为单位。表中所示的时间对应于性能达到表中所示最大准确率的时刻。根据所提供的信息，`LNN-2` 的检测几乎是完美的，准确率为 99.566。
 
 |  | **BP** | **LNN-1** | **LNN-2** |
 | --- | --- | --- | --- |
@@ -5669,207 +5547,118 @@ AE 信号通过希尔伯特-黄（HHT）[[43]](#c10.xhtml_ref43)变换进行预�
 
 ## 参考文献
 
-1.  1. Mitchell, M., Artificial intelligence 中的抽象与类比构建*. Artificial Intelligence,* arXiv, 10, 21–29, 2021. [`www.quantamagazine.org/melanie-mitchell-trains-ai-to-think-with-analogies-20210714`](https://www.quantamagazine.org/melanie-mitchell-trains-ai-to-think-with-analogies-20210714).
-2.  2. Sgarbas, K.N., The Road to Quantum Artificial Intelligence, in: *Current Trends in Informatics*, vol. A, Papatheodorou, T.S., Christodoulakis, D.N., Karanikolas, N.N. (Eds.), pp. 469–477, 2007.
-3.  3. *Cornell Activity Datasets: CAD-60 & CAD-120*, Copyright (c) Cornell University, Robot Learning Lab, Ithaca, NY, 2009.
-4.  4. Gaglio, S., Lo Re, G., Morana, M., 使用 3D 姿态数据的人类活动识别过程。*IEEE Trans. Human-Machine Syst.*, 41, 1471, 2014.
-5.  5. Gupta, R., Chia, A.Y.S., Rajan, D., 使用深度图像的人类活动识别, in: *Proc. of the 21st ACM International Conference on Multimedia*, 2013.
-6.  6. Koppula, H.S., Gupta, R., Saxena, A., 从 RGB-D 视频中学习人类活动和物体可供性。*arXiv*, 12, 1207, 2013.
-7.  7. Ni, B., Pei, Y., Moulin, P., Yan, S., 用于人类活动检测的多级深度和图像融合。*IEEE Trans. Cybern.*, 14, 1371, 2013.
-8.  8. Oreifej, O. and Liu, Z., Hon4d: 用于从深度序列进行活动识别的定向 4D 法线直方图, in: *CVPR*, 2013.
-9.  9. Parisi, G., II, Weber, C., Wermter, S., 用于人类动作识别的姿态-运动特征的自组织神经集成。*Front. Neurobot.*, 10, 33–43, 2015.
-10.  10. Shan, J. and Akella, S., 使用姿态动能的 3D 人类动作分割和识别, in: *IEEE Workshop on Advanced Robotics and its Social Impacts (ARSO)*, 2014.
-11.  11. Sung, J., Ponce, C., Selman, B., Saxena, A., 从 RGBD 图像中检测人类活动, in: *Proc. AAAI Workshop on Pattern, Activity and Intent Recognition (PAIR)*, 2011.
-12.  12. Sung, J., Ponce, C., Selman, B., Saxena, A., 从 RGBD 图像中检测非结构化人类活动, in: *Proc. ICRA*, 2012.
-13.  13. Wang, J., Liu, Z., Wu, Y., Yuan, J., 使用深度摄像头进行动作识别的动作 let 集成挖掘, in: *Proc. CVPR, Providence*, Rhode Island, June 16–21, 2012.
-14.  14. Wang, P., Li, W., Gao, Z., Zhang, J., Tang, C., Ogunbona, P., 使用深度图序列进行动作识别的深度卷积神经网络。*arXiv*, 15, 4686, 2015.
-15.  15. Yang, X., Zhang, C., Tian, Y., 使用基于深度运动图的定向梯度直方图识别动作, in: *ACMMM*, 2014.
-16.  16. Yang, X. and Tian, Y., 使用 EigenJoints 的有效 3D 动作识别。*J. Visual Commun. Image Representation*, 25, 2–11, 2013.
-17.  17. Yang, X. and Tian, Y., 用于使用深度序列进行活动识别的超法向量, in: *CVPR*, 2014.
-18.  18. Zanfir, M., Leordeanu, M., Sminchisescu, C., 运动姿态：一种用于低延迟动作识别和检测的高效 3D 运动学描述符。*Proceedings of the IEEE International Conference on Computer Vision (ICCV)*, pp. 2752–2759, 2013.
-19.  19. Zhang, C. and Tian, Y., 基于 RGB-D 相机的日常生活活动识别。*J. Comput. Vision Image Process.*, 4, 4–15, 2012.
-20.  20. Zhu, Y., Chen, W., Guo, G., 评估基于深度的动作识别的时空兴趣点特征, in: *Image and Vision Computing. American Epilepsy Society Seizure Prediction Challenge*, 2014.
-21.  21. Mirowski, P., Madhavan, D., LeCun, Y., Kuzniecky, R., 用于癫痫预测的 EEG 同步模式分类。*Clin. Neurophysiol.*, 120, 11, 1927–1940, 2009.
-22.  22. Saxena, A., Sun, M., Ng, A.Y., Make3d: 从单张静态图像学习 3D 场景结构。*IEEE Trans. Pattern Anal. Mach. Intell. (PAMI)*, 30, 5, 824–840, 2009.
-23.  23. Eigen, D., Puhrsch, C., Fergus, R., 使用多尺度深度网络从单张图像预测深度图。*CoRR*, 14, 2283, 2014.
-24.  24. Russakovsky, O., ImageNet 大规模视觉识别挑战。*Int. J. Comput. Vis*., 115, 211–252, 2015.
-
-
-
-
+1.  Mitchell, M., Artificial intelligence 中的抽象与类比构建*. Artificial Intelligence,* arXiv, 10, 21–29, 2021. [`www.quantamagazine.org/melanie-mitchell-trains-ai-to-think-with-analogies-20210714`](https://www.quantamagazine.org/melanie-mitchell-trains-ai-to-think-with-analogies-20210714).
+2.  Sgarbas, K.N., The Road to Quantum Artificial Intelligence, in: *Current Trends in Informatics*, vol. A, Papatheodorou, T.S., Christodoulakis, D.N., Karanikolas, N.N. (Eds.), pp. 469–477, 2007.
+3.  *Cornell Activity Datasets: CAD-60 & CAD-120*, Copyright (c) Cornell University, Robot Learning Lab, Ithaca, NY, 2009.
+4.  Gaglio, S., Lo Re, G., Morana, M., 使用 3D 姿态数据的人类活动识别过程。*IEEE Trans. Human-Machine Syst.*, 41, 1471, 2014.
+5.  Gupta, R., Chia, A.Y.S., Rajan, D., 使用深度图像的人类活动识别, in: *Proc. of the 21st ACM International Conference on Multimedia*, 2013.
+6.  Koppula, H.S., Gupta, R., Saxena, A., 从 RGB-D 视频中学习人类活动和物体可供性。*arXiv*, 12, 1207, 2013.
+7.  Ni, B., Pei, Y., Moulin, P., Yan, S., 用于人类活动检测的多级深度和图像融合。*IEEE Trans. Cybern.*, 14, 1371, 2013.
+8.  Oreifej, O. and Liu, Z., Hon4d: 用于从深度序列进行活动识别的定向 4D 法线直方图, in: *CVPR*, 2013.
+9.  Parisi, G., II, Weber, C., Wermter, S., 用于人类动作识别的姿态-运动特征的自组织神经集成。*Front. Neurobot.*, 10, 33–43, 2015.
+10. Shan, J. and Akella, S., 使用姿态动能的 3D 人类动作分割和识别, in: *IEEE Workshop on Advanced Robotics and its Social Impacts (ARSO)*, 2014.
+11. Sung, J., Ponce, C., Selman, B., Saxena, A., 从 RGBD 图像中检测人类活动, in: *Proc. AAAI Workshop on Pattern, Activity and Intent Recognition (PAIR)*, 2011.
+12. Sung, J., Ponce, C., Selman, B., Saxena, A., 从 RGBD 图像中检测非结构化人类活动, in: *Proc. ICRA*, 2012.
+13. Wang, J., Liu, Z., Wu, Y., Yuan, J., 使用深度摄像头进行动作识别的动作 let 集成挖掘, in: *Proc. CVPR, Providence*, Rhode Island, June 16–21, 2012.
+14. Wang, P., Li, W., Gao, Z., Zhang, J., Tang, C., Ogunbona, P., 使用深度图序列进行动作识别的深度卷积神经网络。*arXiv*, 15, 4686, 2015.
+15. Yang, X., Zhang, C., Tian, Y., 使用基于深度运动图的定向梯度直方图识别动作, in: *ACMMM*, 2014.
+16. Yang, X. and Tian, Y., 使用 EigenJoints 的有效 3D 动作识别。*J. Visual Commun. Image Representation*, 25, 2–11, 2013.
+17. Yang, X. and Tian, Y., 用于使用深度序列进行活动识别的超法向量, in: *CVPR*, 2014.
+18. Zanfir, M., Leordeanu, M., Sminchisescu, C., 运动姿态：一种用于低延迟动作识别和检测的高效 3D 运动学描述符。*Proceedings of the IEEE International Conference on Computer Vision (ICCV)*, pp. 2752–2759, 2013.
+19. Zhang, C. and Tian, Y., 基于 RGB-D 相机的日常生活活动识别。*J. Comput. Vision Image Process.*, 4, 4–15, 2012.
+20. Zhu, Y., Chen, W., Guo, G., 评估基于深度的动作识别的时空兴趣点特征, in: *Image and Vision Computing. American Epilepsy Society Seizure Prediction Challenge*, 2014.
+21. Mirowski, P., Madhavan, D., LeCun, Y., Kuzniecky, R., 用于癫痫预测的 EEG 同步模式分类。*Clin. Neurophysiol.*, 120, 11, 1927–1940, 2009.
+22. Saxena, A., Sun, M., Ng, A.Y., Make3d: 从单张静态图像学习 3D 场景结构。*IEEE Trans. Pattern Anal. Mach. Intell. (PAMI)*, 30, 5, 824–840, 2009.
+23. Eigen, D., Puhrsch, C., Fergus, R., 使用多尺度深度网络从单张图像预测深度图。*CoRR*, 14, 2283, 2014.
+24. Russakovsky, O., ImageNet 大规模视觉识别挑战。*Int. J. Comput. Vis*., 115, 211–252, 2015.
 25. Murphy, J., 第二届指纹验证竞赛（FVC），第 16 届国际模式识别大会（ICPR），博洛尼亚大学，博洛尼亚，2002 年。`bias.csr.unibo.it/fvc2002/databases.asp`。[`www.microway.com/hpc-tech-tips/keras-theano-deep-learning-frameworks`](https://www.microway.com/hpc-tech-tips/keras-theano-deep-learning-frameworks)。
-
 26. Kaur, M., Singh, M., Girdhar, A., Sandhu, P.S., 使用细节点提取技术的指纹验证系统。*国际计算机、电气、自动化、控制信息工程杂志*，2，10–19，2008 年。
-
 27. Belhumeur, P., Hespanha, J., Kriegman, D., 特征脸与费舍尔脸：使用类别特定线性投影的识别。*IEEE 模式分析与机器智能汇刊*，七月，第 711–720 页，1997 年。
-
 28. Siddique, S., *一种基于小波的纹理图像分析与分类技术*，第 70 卷，第 593 页，卡尔顿大学，渥太华，加拿大，项目报告，2022 年 4 月。
-
 29. Keras 0.1.0，Python 软件基金会，。[`testpypi.python.org/pypi/Keras/0.1.0`](https://testpypi.python.org/pypi/Keras/0.1.0)。
-
 30. Wang, O., Markert, K., 和 Everingham, M., 从自然语言描述中学习物体识别模型。收录于*第 20 届英国机器视觉会议（BMVC2009）论文集*，2009 年 9 月。
-
 31. 从自然语言描述中学习物体识别模型。*第 20 届英国机器视觉会议论文集*，[`www.comp.leeds.ac.uk/scs6jwks/dataset/leedsbutterfl`](http://www.comp.leeds.ac.uk/scs6jwks/dataset/leedsbutterfl)。
-
 32. Flavia 数据库，[`flavia-plant-leaf-recognition-systemsoftss2.com/`](http://flavia-plant-leaf-recognition-systemsoftss2.com/)。
-
 33. Chaki, Parekh, Chakt, J., Parekh, R., 使用基于形状的特征和神经网络分类器的植物叶片识别。*国际高级计算机科学与应用杂志*，44，1256，2011 年。
-
 34. Lasagne，Python - [`pypi.python.org/pypi/Lasagne`](https://pypi.python.org/pypi/Lasagne)，用于词形还原预处理的 Stanford Parser Java API - [`nlp.stanford.edu/software/lex-parser.shtml`](http://nlp.stanford.edu/software/lex-parser.shtml)。用于词性标注预处理的 Apache OpenNLP Java API - [`opennlp.apache.org/`](https://opennlp.apache.org/)。深度学习，lenet - [`deeplearning.net/tutorial/lenet.html`](http://deeplearning.net/tutorial/lenet.html)。
-
 35. Blake, C., Keogh, E., 和 Merz, C.J., UCI 机器学习数据库库。加州大学欧文分校，1998 年。
-
 36. Garcia, V., Sanchez, J.S., Mollineda, R.A., Alejo, R., Sotoca, J.M., 模式分类与学习中的类别不平衡问题，收录于：*西班牙信息学大会*，F.J. Ferrer-Troyano (编)，第 283–291 页，2007 年。
-
 37. Niedermeyer, E. 和 Lopes da Silva, F., *脑电图学：基本原理、临床应用及相关领域*，牛津大学出版社，大克拉伦登街，英国，2017 年，ISBN 9780190228484。
-
 38. Webster, J.G. 和 Eren, H., *测量、仪器与传感器手册：电磁、光学、辐射、化学和生物医学测量*，第二版，CRC 出版社，佛罗里达州博卡拉顿，美国，2017 年，ISBN 9781138072183。
-
 39. Sanei, S. 和 Chambers, J.A., *EEG 信号处理*，Wiley 出版社，新泽西州霍博肯，2017 年，ISBN: 978-0-470-02581-9。
-
 40. Teplan, M., 脑电图测量基础。*测量科学评论*，2，2，1–11，2002 年。
-
 41. Fisch, B., *Fisch 与 Spehlmann 的脑电图入门*，第三版，Elsevier，阿姆斯特丹，荷兰，1999 年，ISBN: 9780444821485。
-
 42. Rabbi, A.F. 和 Rezai, R.F., 一种用于颅内脑电图癫痫发作检测的模糊逻辑系统。*计算智能与神经科学*，12，1–13，2012 年。
-
 43. Gotman., J., 脑电图中癫痫发作的自动识别。*脑电图与临床神经生理学*，54，5，530–540，1982 年。
-
 44. Walter, C., Cierniak, G., Gerjets, P., Rosenstiel, W., Bogdan, M., 使用机器学习算法通过α活动衰减对心理状态进行分类，欧洲人工神经网络研讨会，收录于：*计算智能与机器学习*，第 405–410 页，2011 年。
-
 45. Siuly, Li, Y., Wen, P., 基于聚类技术的最小二乘支持向量机用于脑电信号分类。*计算机方法与程序生物医学 Elsevier 科学*，104，3，358–372，2008 年。
 
 # 索引
 
 *   深度学习的概率理论，4
-
     *   曲线下面积（AUC），14
-
     *   贝叶斯概率，7
-
     *   二项分布，7
-
     *   条件概率，7
-
     *   混淆矩阵，11
-
     *   连续分布，8
-
     *   协方差，10
-
     *   F1 分数，13
-
     *   联合概率，7
-
     *   边际概率，7
-
     *   平均绝对误差和均方误差，13
-
     *   中位数和众数，10
-
     *   MNIST 数据集，6
-
     *   正态分布，8
-
     *   精确率和召回率，12
-
     *   概率分布，6
-
     *   随机变量，6
-
     *   受试者工作特征（ROC）曲线，13
-
     *   样本空间，6
-
     *   softmax 分布，9
-
     *   标准差，11
-
     *   神经网络结构，6
-
     *   均匀分布，8
-
     *   方差，10
-
 *   激活函数，36
-
     *   ReLU，38
-
     *   ReLU6，38
-
     *   双曲正切和 Sigmoid，37
-
 *   改进 Keras 模型的额外步骤，53
-
     *   代码表示，54
-
 *   高级深度学习，133
-
 *   API，131
-
 *   人工神经网络，57
-
     *   人工神经网络，57
-
     *   反向传播，59
-
     *   代码解释，60
-
     *   前向传播，59
-
     *   训练示例，59
-
 *   反向传播与正则化，14
-
     *   数据增强，16
-
     *   Dropout，16
-
     *   L2 和 L1 正则化，16
-
     *   循环反向传播，15
-
     *   静态反向传播，15
-
     *   反向传播的工作原理，15
-
 *   TensorFlow 基础，25
-
 *   批量归一化与 VC 维，17
-
     *   Vapnik–Chervonenkis，18
-
 *   聊天机器人开发的最佳实践，116
-
     *   人脸分析，117
-
     *   人脸检测，116
-
     *   人脸识别，117
-
 *   双向循环神经网络（Bi-RNN），159
-
     *   双向 RNN 的输出，160
-
 *   在 Keras 中为 MNIST 数据构建图像分类器，88
-
     *   代码表示，88，89
-
 *   使用 CIFAR-10 数据构建图像分类器，89
-
     *   代码表示，89，90
-
 *   CNN 架构，81
-
     *   卷积层，81
-
-
-
-
-
-*   全连接层，82
-*   池化层，82
-*   Keras 中的 CNN，88
+    *   全连接层，82
+    *   池化层，82
+    *   Keras 中的 CNN，88
 *   认知服务提供商，106，107
 *   常见损失函数，39
 *   编译模型，49
@@ -5995,120 +5784,63 @@ AE 信号通过希尔伯特-黄（HHT）[[43]](#c10.xhtml_ref43)变换进行预�
     *   代码表示，118，120
 *   优化器，40
     *   常见优化器，40
-
-
-
-
 *   预测，52
-
 *   预处理数据，48
-
 *   预训练模型，91
-
     *   代码表示，91，92
-
 *   CNN 表示的特性，82
-
 *   在 Keras 中回归到 MLP，72
-
 *   在 TensorFlow 中回归到 MLP，63
-
 *   残差网络（ResNet），148
-
     *   ResNet 的输出，150
-
     *   代码表示，149，150
-
     *   ResNet 层的表示，149
-
     *   ResNet 的结构，149
-
 *   RNN 和 LSTM，95
-
 *   保存和重新加载模型，52
-
 *   序列预测，98
-
     *   序列分类，99
-
     *   序列生成，99
-
     *   序列数值预测，98
-
     *   序列到序列预测，99
-
 *   序列到序列学习，161
-
     *   代码表示，162，163
-
 *   单层感知机，60
-
 *   语音转文本，100
-
     *   转换函数，101
-
     *   代码表示，101，102
-
 *   构建聊天机器人的步骤，110
-
     *   实体分类器，111
-
     *   意图分类器，111–115
-
     *   聊天机器人的回复，115
-
     *   文本处理，110
-
     *   分词，110
-
 *   监督和半监督学习，19
-
     *   关联，20
-
     *   分类，20
-
     *   聚类，20
-
     *   回归，20
-
 *   用于构建 MNIST 数据图像分类器的 TensorFlow 代码，84
-
     *   代码表示，85–88
-
 *   构建模型的 TensorFlow 步骤，63
-
 *   张量，25
-
     *   TensorFlow 显著的演进，26
-
 *   文本转语音转换，105
-
     *   代码表示，105，106
-
 *   语音分析的未来，107
-
     *   机器学习和深度学习算法，107
-
 *   使用 LSTM 模型进行时间序列预测，99
-
     *   代码表示，99，100
-
 *   迁移学习，127
-
     *   代码表示，128–131
-
 *   理解和使用 Keras，45
-
 *   使用高级 API 构建 CNN 模型，88
-
 *   为什么需要聊天机器人？，109
-
 *   为什么选择 TensorFlow 构建 CNN 模型，84
-
 *   矩阵运算，35
-
     *   代码表示，35，36
 
 # WILEY 最终用户许可协议
 
 请访问 [www.wiley.com/go/eula](http://www.wiley.com/go/eula) 获取 Wiley 电子书的最终用户许可协议。
+

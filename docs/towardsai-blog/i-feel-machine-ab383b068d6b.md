@@ -1,3 +1,5 @@
+
+
 # pepper vs . Norman——机器能有同理心吗？
 
 > 原文：<https://pub.towardsai.net/i-feel-machine-ab383b068d6b?source=collection_archive---------3----------------------->
@@ -129,3 +131,4 @@ Affectiva Auto AI 是一个可以识别车辆中乘客情绪并相应适应环�
 但我们应该害怕的不是人工智能，而是我们自己。如果我们对此不采取任何措施，当我们到达“百万年”时，可能就没有人类可以拯救了。
 
 *原载于 2022 年 2 月 20 日*[*https://iron woman . ai*](https://ironwoman.ai/technology/i-feel-machine/)*。*
+

@@ -1,3 +1,5 @@
+
+
 # Airbnb 价格的季节性建模
 
 > 原文：<https://pub.towardsai.net/modeling-seasonality-of-airbnb-prices-80bd60ea307?source=collection_archive---------1----------------------->
@@ -14,7 +16,7 @@
 
 # 数据
 
-数据来源于 Airbnb 网站的公开信息。文件`calendar_train.csv`和`calendar_test.csv` 包含 Airbnb 单元的可用性和价格数据。
+数据来源于 Airbnb 网站的公开信息。文件`calendar_train.csv`和`calendar_test.csv`包含 Airbnb 单元的可用性和价格数据。
 
 每一行都描述了在`date`的`listing_id`上进行的预订。如果预订是提前很久进行的，那么`available`的值为`f`，而`price`为空(未知)。否则`available`为`t`并给出`price`。
 
@@ -52,7 +54,7 @@ Python 中多项式回归的两个流行选项是 [scikit-learn](http://scikit-l
 
 来自 R 世界的新手仍然可以在 Python 笔记本中使用众所周知的 R 函数。
 
-下面我们使用 R 语言的 Python 接口 [rpy2](https://pypi.org/project/rpy2/) 对 Airbnb 数据拟合多项式函数。 [rpy2.robjects](https://rpy.sourceforge.io/rpy2/doc-dev/html/robjects.html#module-rpy2.robjects) 中的对象 *r* 代表正在运行的嵌入式 R 进程。
+下面我们使用 R 语言的 Python 接口 [rpy2](https://pypi.org/project/rpy2/) 对 Airbnb 数据拟合多项式函数。 [rpy2.robjects](https://rpy.sourceforge.io/rpy2/doc-dev/html/robjects.html#module-rpy2.robjects) 中的对象`r`代表正在运行的嵌入式 R 进程。
 
 ![](img/beb8c396a01030e23e85c0eda30ef8d6.png)![](img/388717481a718dee3dac49cfbcf64395.png)![](img/e4582e462463db77c644db98052223dd.png)
 
@@ -73,3 +75,4 @@ Python 中多项式回归的两个流行选项是 [scikit-learn](http://scikit-l
 多项式回归很少在实践中使用，除非科学理论要求使用多项式。更灵活的方法是使用分段多项式。特别是，我们可以使用连接的分段多项式，也称为样条。
 
 [新冠肺炎破坏了扰乱者](https://www.nytimes.com/2020/05/14/travel/hotels-versus-airbnb-pandemic.html)吗？本文提供的代码可进一步用于分析 Airbnb 在新冠肺炎疫情期间的价格和上市情况。
+

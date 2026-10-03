@@ -1,3 +1,4 @@
+
 # 为什么新的麻省理工深度学习课程是初学者的理想选择
 
 > 原文：<https://pub.towardsai.net/learn-deep-learning-from-mit-in-2021-for-free-e85cc6adf2f4?source=collection_archive---------0----------------------->

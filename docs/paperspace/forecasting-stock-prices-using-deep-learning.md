@@ -1,3 +1,4 @@
+
 # 利用深度学习进行股票价格预测(上)
 
 > 原文：<https://blog.paperspace.com/forecasting-stock-prices-using-deep-learning/>
@@ -8,17 +9,17 @@
 
 ### 目录
 
-*   介绍
-*   为什么我们需要时间序列分析？
-*   时间序列分析的基本要素
-    1。趋势
-    2。季节性
-    3。不规则性
-    4。循环的
-*   了解平稳和非平稳序列
-*   详细了解 LSTMs
-*   何时不使用时间序列分析
-*   结论
+* 介绍
+* 为什么我们需要时间序列分析？
+* 时间序列分析的基本要素
+  1. 趋势
+  2. 季节性
+  3. 不规则性
+  4. 循环的
+* 了解平稳和非平稳序列
+* 详细了解 LSTMs
+* 何时不使用时间序列分析
+* 结论
 
 ## 介绍
 
@@ -28,7 +29,7 @@
 
 解决时间序列分析相关问题的方法有其独特之处。大多数机器学习问题利用具有某些要预测的结果的数据集，例如类别标签。这种说法意味着大多数机器学习任务通常利用自变量和因变量来计算特定问题。
 
-这个过程包括机器学习算法分析数据集(比如$X$)并使用预测($Y$)来形成评估和解决问题陈述的方法。大多数受监督的机器学习算法都以这种方式执行。但是，时间序列分析是独特的，因为它只有一个变量: ***时间*** 。我们将在本文的下一部分更深入地探讨如何用深度学习解决股票市场价格预测任务。目前，我们的主要目标是理解完成这项任务所需的术语和重要概念。让我们开始吧！
+这个过程包括机器学习算法分析数据集(比如`X`)并使用预测(`Y`)来形成评估和解决问题陈述的方法。大多数受监督的机器学习算法都以这种方式执行。但是，时间序列分析是独特的，因为它只有一个变量: ***时间*** 。我们将在本文的下一部分更深入地探讨如何用深度学习解决股票市场价格预测任务。目前，我们的主要目标是理解完成这项任务所需的术语和重要概念。让我们开始吧！
 
 ## 为什么我们需要时间序列分析？
 
@@ -108,71 +109,89 @@ Image By Author
 
 Image from [Wiki](https://commons.wikimedia.org/wiki/File:The_LSTM_Cell.svg)
 
-递归神经网络，也称为 RNNs，是一类允许以前的输出用作输入，同时具有隐藏状态的神经网络。关于 RNNs 的更深入的细节将在以后的文章中讨论。这里的主要焦点和目标仍然是研究和获得对 LSTM 建筑更好的直觉。由于梯度爆炸和消失的可能性，rnn 在传输长期数据元素方面存在问题。这些问题的解决方案是由**(****【LSTM】****)**模型提供的，这也是一种递归神经网络(RNN)架构，用于解决许多复杂的深度学习问题。LSTMs 对于我们使用深度学习进行股票价格预测的任务特别有用。**
+递归神经网络，也称为 RNNs，是一类允许以前的输出用作输入，同时具有隐藏状态的神经网络。关于 RNNs 的更深入的细节将在以后的文章中讨论。这里的主要焦点和目标仍然是研究和获得对 LSTM 建筑更好的直觉。由于梯度爆炸和消失的可能性，rnn 在传输长期数据元素方面存在问题。这些问题的解决方案是由**(**【LSTM】**)**模型提供的，这也是一种递归神经网络(RNN)架构，用于解决许多复杂的深度学习问题。LSTMs 对于我们使用深度学习进行股票价格预测的任务特别有用。
 
-**具有有效的存储单元机制的 LSTM 体系结构对于解决复杂问题和以更高的准确度做出全面有效的预测是非常有用的。LSTMs 学习什么时候忘记，什么时候记住提供给他们的信息。LSTM 结构的基本解剖可以分为三个主要步骤。第一阶段是包含要重新收集的基本和初始数据的单元状态。第二阶段是隐藏状态，主要由三个门组成:遗忘门、输入门和输出门。我们将很快讨论这些门。最后，我们有一个循环阶段，在每个时间步结束时重新连接数据元素进行计算。**
+具有有效的存储单元机制的 LSTM 体系结构对于解决复杂问题和以更高的准确度做出全面有效的预测是非常有用的。LSTMs 学习什么时候忘记，什么时候记住提供给他们的信息。LSTM 结构的基本解剖可以分为三个主要步骤。第一阶段是包含要重新收集的基本和初始数据的单元状态。第二阶段是隐藏状态，主要由三个门组成:遗忘门、输入门和输出门。我们将很快讨论这些门。最后，我们有一个循环阶段，在每个时间步结束时重新连接数据元素进行计算。
 
-**一旦所有的状态都被更新，一个时间步就完成了。让我们来探讨一下门的概念，并解读它们各自的用途。**
+一旦所有的状态都被更新，一个时间步就完成了。让我们来探讨一下门的概念，并解读它们各自的用途。
 
-1.  ****遗忘门:**lstm 中最重要的门之一，利用 sigmoid 函数来选择保留或丢弃哪些值。接近 1 的值通常被保留，而接近 0 的值被忽略。**
-2.  ****输入门:**输入门用于决定向 LSTM 单元添加什么。它利用了 sigmoid 和 tanh 函数。双曲正切函数将值压缩在-1 和 1 之间，以防止任一频谱上的值变得过大。**
-3.  ****输出门:**输出门决定下一个隐藏状态的组件。它也是整个 LSTM 结构的整体汇编。**
+1. **遗忘门:**lstm 中最重要的门之一，利用 sigmoid 函数来选择保留或丢弃哪些值。接近 1 的值通常被保留，而接近 0 的值被忽略。
+2. **输入门:**输入门用于决定向 LSTM 单元添加什么。它利用了 sigmoid 和 tanh 函数。双曲正切函数将值压缩在-1 和 1 之间，以防止任一频谱上的值变得过大。
+3. **输出门:**输出门决定下一个隐藏状态的组件。它也是整个 LSTM 结构的整体汇编。
 
-**下面是一个堆栈 LSTM 结构的简单代码表示，将在本系列的下一部分中用于计算目的。代码块是在顺序模型架构的帮助下，用 TensorFlow 深度学习框架编写的。**
+下面是一个堆栈 LSTM 结构的简单代码表示，将在本系列的下一部分中用于计算目的。代码块是在顺序模型架构的帮助下，用 TensorFlow 深度学习框架编写的。
 
 ```py
-**`model.add(LSTM(100,return_sequences=True,input_shape=(100,1)))
+model.add(LSTM(100,return_sequences=True,input_shape=(100,1)))
 model.add(LSTM(100,return_sequences=True))
-model.add(LSTM(100))`**
+model.add(LSTM(100))
 ```
 
-**LSTMs 的数学计算可以有多种解释。下图是 LSTMs 数学计算的两种方法。有时偏置函数会被忽略，如第二幅图所示。然而，我们不会涵盖第一张图片的复杂细节。您可以从 image source 中提供链接查看更多关于该表示的信息。考虑到第一幅 LSTM 图像的数学方程对于计算来说相当精确。**
+LSTMs 的数学计算可以有多种解释。下图是 LSTMs 数学计算的两种方法。有时偏置函数会被忽略，如第二幅图所示。然而，我们不会涵盖第一张图片的复杂细节。您可以从 image source 中提供链接查看更多关于该表示的信息。考虑到第一幅 LSTM 图像的数学方程对于计算来说相当精确。
 
-**![](img/ae0da25294a5161b0754964fac1170d6.png)
+![](img/ae0da25294a5161b0754964fac1170d6.png)
 
-[Image Source](https://www.researchgate.net/figure/Structure-of-the-LSTM-cell-and-equations-that-describe-the-gates-of-an-LSTM-cell_fig5_329362532)** **![](img/d1cc92811fa0045502240966b8e5b8c5.png)
+[Image Source](https://www.researchgate.net/figure/Structure-of-the-LSTM-cell-and-equations-that-describe-the-gates-of-an-LSTM-cell_fig5_329362532)
 
-[Image Source](https://en.wikipedia.org/wiki/Long_short-term_memory)** 
+![](img/d1cc92811fa0045502240966b8e5b8c5.png)
 
-**其中:**
+[Image Source](https://en.wikipedia.org/wiki/Long_short-term_memory)
 
-**$ x(t)$:LSTM 单元的输入向量
-$ f(t)$忘记门的激活向量
-$ I(t)$输入/更新门的激活向量
-$ o(t)$输出门的激活向量
-$ h(t)$隐藏状态向量，也称为 lstm 单元的输出向量
-$c̃(t)$:单元输入激活向量
-$ c(t)$单元状态向量
-$ w $，$U**
+其中:
 
-**关于长期短期记忆的进一步信息和探索(***【LSTM】****)，*我强烈推荐阅读几篇广泛涉及这一概念的文章。我的两个主要建议是查看维基百科的官方文档，其中包含了学习 LSTMs 的大部分理论信息。为了更直观地理解，您应该查看的第二个链接是这里的。现在让我们来了解一些情况，在这些情况下，使用时间序列分析可能是不必要的，甚至是有害的。**
+`x(t)`:LSTM 单元的输入向量
+`f(t)`忘记门的激活向量
+`I(t)`输入/更新门的激活向量
+`o(t)`输出门的激活向量
+`h(t)`隐藏状态向量，也称为 lstm 单元的输出向量
+`c̃(t)`:单元输入激活向量
+`c(t)`单元状态向量
+`w`，`U`
 
-## **何时不使用时间序列分析**
+关于长期短期记忆的进一步信息和探索(**【LSTM】**)，我强烈推荐阅读几篇广泛涉及这一概念的文章。我的两个主要建议是查看维基百科的官方文档，其中包含了学习 LSTMs 的大部分理论信息。为了更直观地理解，您应该查看的第二个链接是这里的。现在让我们来了解一些情况，在这些情况下，使用时间序列分析可能是不必要的，甚至是有害的。
 
-**从本文的前几节可以明显看出，时间序列预测是当今世界的宝贵财富。时间序列分析的应用非常广泛，在我们的日常生活中有各种各样的用例。尽管有这些事实，但在某些情况下，如果不利用预测，你会过得更好。下面是两个这样的场景。**
+## 何时不使用时间序列分析
 
-### **这些值在分析模式中是恒定的**
+从本文的前几节可以明显看出，时间序列预测是当今世界的宝贵财富。时间序列分析的应用非常广泛，在我们的日常生活中有各种各样的用例。尽管有这些事实，但在某些情况下，如果不利用预测，你会过得更好。下面是两个这样的场景。
 
-**![](img/0e1933b2cd94bc19f1cc5714505d0358.png)
+### 这些值在分析模式中是恒定的
 
-Image from [Wiki](https://upload.wikimedia.org/wikipedia/commons/d/d3/Wiki_constant_function_175_200.png)** 
+![](img/0e1933b2cd94bc19f1cc5714505d0358.png)
 
-**当这些值不变时，应用时间序列预测的全部意义就变得无用了。无论外部变量如何变化，你总是有一个固定不变的值。因此，这种情况不需要时间序列分析的参与。上面的图形表示是一个常数图的例子，其中无论其他约束是什么，值都保持固定在 4。考虑一个现实生活中的例子，你可以假设任何特定巧克力的成本在很长一段时间内保持不变。**
+Image from [Wiki](https://upload.wikimedia.org/wikipedia/commons/d/d3/Wiki_constant_function_175_200.png)
 
-### **分析模式中可用的值是函数的形式**
+当这些值不变时，应用时间序列预测的全部意义就变得无用了。无论外部变量如何变化，你总是有一个固定不变的值。因此，这种情况不需要时间序列分析的参与。上面的图形表示是一个常数图的例子，其中无论其他约束是什么，值都保持固定在 4。考虑一个现实生活中的例子，你可以假设任何特定巧克力的成本在很长一段时间内保持不变。
 
-**![](img/3d3ea026e9602d9450bdda57e1886355.png)
+### 分析模式中可用的值是函数的形式
 
-Image from [Wiki](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sine_and_Cosine.svg/1920px-Sine_and_Cosine.svg.png)** 
+![](img/3d3ea026e9602d9450bdda57e1886355.png)
 
-**类似于前面讨论的点，当有一个固定函数具有每个期望时间点的所需值时，那么整个时间序列预测点就无效了。当时间序列分析以函数的形式出现时，这种模式的数学计算可以用计算器来完成。考虑一些这样的例子，上图显示了正弦和余弦波的表示。任何形式为$Y(x) = X$的函数计算起来都很简单，我们不需要深度学习就能做到。**
+Image from [Wiki](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sine_and_Cosine.svg/1920px-Sine_and_Cosine.svg.png)
 
-## **结论**
+类似于前面讨论的点，当有一个固定函数具有每个期望时间点的所需值时，那么整个时间序列预测点就无效了。当时间序列分析以函数的形式出现时，这种模式的数学计算可以用计算器来完成。考虑一些这样的例子，上图显示了正弦和余弦波的表示。任何形式为`Y(x) = X`的函数计算起来都很简单，我们不需要深度学习就能做到。
 
-**在本文中，我们已经涵盖了处理时间序列预测相关问题的大部分基本要求。涵盖的最重要的主题是长短期记忆(LSTM)。LSTM 将用于我们在下一个教程中构建的股票价格预测项目。**
+## 结论
 
-**在我们的下一篇文章中，我们将致力于使用深度学习进行股票市场价格预测的项目，即 stacked LSTMs。我们将准备数据集，可视化数据点，并构建我们的模型结构。请随意查看我以前的几篇文章，并从下面提供的链接中直观地了解深度学习框架，如 TensorFlow 和 Keras。我们将需要这些库来完成我们的项目。**
+在本文中，我们已经涵盖了处理时间序列预测相关问题的大部分基本要求。涵盖的最重要的主题是长短期记忆(LSTM)。LSTM 将用于我们在下一个教程中构建的股票价格预测项目。
 
-**[The Absolute Guide to TensorFlow | Paperspace BlogTensorFlow is one of the most popular deep learning libraries of the modern era.Developed by Google and released in 2015, TensorFlow is considered to be one ofthe best platforms for researching, developing, and deploying machine learningmodels. The core structure of TensorFlow is developed with …![](img/d5df2fcca67c8eca9bb6754a14373b0e.png)Paperspace BlogBharath K![](img/ba24aef062e9446c852fe1fd3f67f5f6.png)](https://blog.paperspace.com/absolute-guide-to-tensorflow/)****[The Absolute Guide to Keras | Paperspace BlogIn this article, we will dive deeper into the world of TensorFlow and Keras. Ifyou haven’t already, I would highly recommend first checking out my previousarticle, The Absolute Guide to TensorFlow [/absolute-guide-to-tensorflow]. Itwill help you to better understand the various concepts that we w…![](img/d5df2fcca67c8eca9bb6754a14373b0e.png)Paperspace BlogBharath K![](img/96926339dc15e471cd351ac9b7d88813.png)](https://blog.paperspace.com/the-absolute-guide-to-keras/)**
+在我们的下一篇文章中，我们将致力于使用深度学习进行股票市场价格预测的项目，即 stacked LSTMs。我们将准备数据集，可视化数据点，并构建我们的模型结构。请随意查看我以前的几篇文章，并从下面提供的链接中直观地了解深度学习框架，如 TensorFlow 和 Keras。我们将需要这些库来完成我们的项目。
 
-**强烈建议您查看这些库的指南，因为它们将在我们的文章系列的第二部分中被广泛使用。下一部分将包含完整的演练。在此之前，加强你的基础知识，为下一篇文章做好准备！**
+
+
+# The Absolute Guide to TensorFlow
+
+TensorFlow is one of the most popular deep learning libraries of the modern era. Developed by Google and released in 2015, TensorFlow is considered to be one of the best platforms for researching, developing, and deploying machine learning models. The core structure of TensorFlow is developed with ...
+
+[查看原文](https://blog.paperspace.com/absolute-guide-to-tensorflow/)
+
+---
+
+# The Absolute Guide to Keras
+
+In this article, we will dive deeper into the world of TensorFlow and Keras. If you haven't already, I would highly recommend first checking out my previous article, [The Absolute Guide to TensorFlow](/absolute-guide-to-tensorflow). It will help you to better understand the various concepts that we w...
+
+[查看原文](https://blog.paperspace.com/the-absolute-guide-to-keras/)
+
+---
+
+强烈建议您查看这些库的指南，因为它们将在我们的文章系列的第二部分中被广泛使用。下一部分将包含完整的演练。在此之前，加强你的基础知识，为下一篇文章做好准备！

@@ -1,3 +1,4 @@
+
 # 我尝试了 Oculus Quest 2 VR 耳机及其支持 VR 的网络浏览器
 
 > 原文：<https://pub.towardsai.net/i-tried-the-oculus-quest-2-vr-headset-and-its-vr-capable-web-browser-9f8a2285f22b?source=collection_archive---------3----------------------->
@@ -6,7 +7,7 @@
 
 用一种抑制剂(一种磺酰胺)结合其活性位点来操纵一种蛋白质(人碳酸酐酶)。这款 WebXR 应用的开发者[法比奥·科尔特斯](https://medium.com/u/15e939a09b4a?source=post_page-----9f8a2285f22b--------------------------------)的视频截图。右边显示的人是这篇文章的作者 Luciano Aubrieta。
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## 我一直觉得 VR 设备的准入门槛非常高。你知道，戴着头盔，理解控制器，呆在外部摄像头的限制内，连接到计算机，需要安装应用程序才能运行…所有这些都令人沮丧。我想我不是唯一一个抱怨这一切的人…出于某种原因，虚拟现实和相关设备从未真正起飞。现在，400 欧元，这款名为 Oculus Quest 2 的设备解决了所有这些问题，让我拥抱了 VR 技术。来看看我的体验，非常积极，尤其是在使用它的 VR 兼容网络浏览器时，并找到我认为我们接下来需要的功能和修复。
 
@@ -54,7 +55,7 @@ Oculus 的内置网络浏览器。作者 Luciano Abriata 截图。
 
 在 VR YouTube 上看一个视频。我真的感觉就像是在这个房间里，有这个乐队为我演奏！作者 Luciano Abriata 截图。
 
-要了解更多，请参见[https://vr.youtube.com/watch/](https://vr.youtube.com/watch/)你会发现，你甚至不需要像 Oculus 这样的虚拟现实设备来体验这些视频，这些视频也可以在智能手机上运行——你可以插入纸板护目镜，获得更身临其境的感觉。由于我喜欢这些低成本的替代品，我必须承认，整体体验远远不是实际的虚拟现实护目镜…
+要了解更多，请参见 <https://vr.youtube.com/watch/> 你会发现，你甚至不需要像 Oculus 这样的虚拟现实设备来体验这些视频，这些视频也可以在智能手机上运行——你可以插入纸板护目镜，获得更身临其境的感觉。由于我喜欢这些低成本的替代品，我必须承认，整体体验远远不是实际的虚拟现实护目镜…
 
 Oculus 预装了一些更基本的应用，如运动跟踪器、网飞应用和应用提供商的链接。最棒的是，我认为，一个可以运行虚拟现实内容的网络浏览器，我将在下一节专门介绍它。
 
@@ -72,13 +73,13 @@ Oculus 预装了一些更基本的应用，如运动跟踪器、网飞应用和�
 
 游戏进行过程中的示例视图，取自 GitHub 自己的帐户。
 
-你可以在[https://moonrider.xyz/](https://moonrider.xyz/)玩游戏。开发这个游戏的主要网站在 https://github.com/supermedium/moonrider[的](https://github.com/supermedium/moonrider)
+你可以在 <https://moonrider.xyz/> 玩游戏。开发这个游戏的主要网站在 <https://github.com/supermedium/moonrider>
 
 ## 只需在浏览器中即可在线查看您自己的 360 度照片，方便与他人分享
 
 通过使用像 Panoles.js 这样的 JavaScript 库，你可以很容易地在网页上嵌入球形和全景照片。虽然你可以在普通的智能手机、平板电脑和电脑上看到它们，如果设备有方位传感器，甚至可以通过移动设备来导航它们，但如果你用 Oculus 访问网页，体验会更加身临其境。
 
-看这里这个例子，你只需点击一下就可以试用:[https://lucianoabriata . alter vista . org/tests/pano lens/360 view 3 . html](https://lucianoabriata.altervista.org/tests/panolens/360view3.html)
+看这里这个例子，你只需点击一下就可以试用: <https://lucianoabriata.altervista.org/tests/panolens/360view3.html>
 
 ![](img/ba3ac56b56ea96be045211b45510c250.png)![](img/35de675f89f1d0021fe11599a8b3feb8.png)
 
@@ -117,8 +118,11 @@ towardsdatascience.com](https://towardsdatascience.com/live-display-of-cryptocur
 我在介绍中对旧设备的所有主要批评都在 Oculus Quest 2 中得到了解决。但是我们仍然可以强调一些明显的限制，以及用户和开发人员都希望看到的特性:
 
 *   首先，仍然没有太多的内容，而且现有的内容还没有充分发挥这项技术的潜力。虽然视频内容已经相当丰富，但交互式应用仅限于简单的游戏、带有轶事应用的小应用，并没有太多内容。随着元宇宙的发展，这种情况应该会很快改变。
+
 *   让我印象深刻的一点是，Oculus 没有任何内置的语音识别功能。这种技术在今天得到了广泛的发展，并且对于在这种用户的手有点忙的环境中工作是必不可少的！我没有看到任何关于此事的评论，但我希望它会得到解决…
+
 *   另一个问题是对虚拟现实的限制和对增强现实的不支持。实际上，有一个新的直通 API，程序员可以用它把来自红外摄像机的信息投射到虚拟现实屏幕上；然而，这只是在灰度和相当多的失真，无论如何是无法访问的网络浏览器，所以它不能用于基于网络的内容，这是什么，正如我所展示的，最吸引我。
+
 *   工作记忆有点有限，正如我们在试图显示具有许多细节的较大分子时看到的那样。
 
 你试过这个设备吗？你觉得怎么样？你希望看到哪些程序和网络应用程序出现在虚拟现实中？

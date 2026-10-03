@@ -1,3 +1,4 @@
+
 # 拥抱人脸的自然语言处理
 
 > 原文：<https://blog.paperspace.com/natural-language-processing-with-huggingface/>
@@ -6,14 +7,14 @@
 
 感谢拥抱脸的变形金刚库，你可以马上开始解决 NLP 问题。该软件包提供了预先训练的模型，可用于许多自然语言处理任务。变形金刚还支持 100 多种语言。它还提供了用您的数据微调模型的能力。该库提供了与 PyTorch 和 TensorFlow 的无缝集成，使您能够在它们之间轻松切换。
 
-在这篇文章中，我们将看看你如何使用拥抱脸包:
+在这篇文章中，我们将看看你如何使用拥抱脸包：
 
-*   情感分析
-*   问答
-*   命名实体识别
-*   摘要
-*   翻译
-*   标记化
+- 情感分析
+- 问答
+- 命名实体识别
+- 摘要
+- 翻译
+- 标记化
 
 ## 情感分析
 
@@ -96,11 +97,11 @@ ner(text)
 summarizer = pipeline("summarization") 
 ```
 
-该模型需要:
+该模型需要：
 
-*   要汇总的文本
-*   摘要的最大长度
-*   摘要的最小长度
+- 要汇总的文本
+- 摘要的最大长度
+- 摘要的最小长度
 
 ```py
 article = "The process of handling text data is a little different compared to other problems. This is because the data is usually in text form. You ,therefore, have to figure out how to represent the data in a numeric form that can be understood by a machine learning model. In this article, let's take a look at how you can do that. Finally, you will build a deep learning model using TensorFlow to classify the text."

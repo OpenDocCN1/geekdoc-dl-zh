@@ -1,8 +1,9 @@
+
 # 这个人工智能从水下图像中移除水！
 
 > 原文：<https://pub.towardsai.net/this-ai-removes-the-water-from-underwater-images-d277281bcd0f?source=collection_archive---------3----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## 你有没有想过没有水的海洋会是什么样子？研究人员最近通过使用计算机视觉算法实现了这一点！
 
@@ -11,7 +12,9 @@
 图片来自作者
 
 你有没有想过没有水的海洋会是什么样子？去掉水下照片的蓝绿色，仍然保持珊瑚礁的真实颜色？
+
 嗯，使用计算机视觉和机器学习算法，海法大学的研究人员能够做到这一点！
+
 让我们看看这是如何工作的。
 
 ## 技术说明
@@ -22,7 +25,7 @@
 
 图片来自[报社](https://openaccess.thecvf.com/content_CVPR_2019/papers/Akkaynak_Sea-Thru_A_Method_for_Removing_Water_From_Underwater_Images_CVPR_2019_paper.pdf)
 
-他们称他们的新算法为:海上穿越。它采用相同的蓝绿色色调从水下拍摄图像，使其看起来像是通过空气而不是水拍摄的！它不仅仅是从水中去除了这个滤色器。它还可以消除光线在水下传播时造成的视觉失真，从而准确校正图像的颜色和物理外观。
+他们称他们的新算法为：海上穿越。它采用相同的蓝绿色色调从水下拍摄图像，使其看起来像是通过空气而不是水拍摄的！它不仅仅是从水中去除了这个滤色器。它还可以消除光线在水下传播时造成的视觉失真，从而准确校正图像的颜色和物理外观。
 
 让我们为所有想知道这种算法如何工作的机器学习爱好者深入一点。如我所说，它接受水下图像作为输入。但你甚至不再需要一套昂贵的灯了，因为它可以在自然光下拍摄原始图像，甚至是视频。通常情况下，这是一个大问题，完全由这个算法解决。远离光源的物体不会被相机清晰地捕捉到。如果指定了距离，它们现在看起来就像靠近镜头的物体一样清晰。
 
@@ -67,6 +70,7 @@
 当然，这只是最近这篇论文的一个简单概述。我强烈推荐阅读下面链接的文章以获取更多信息。
 
 > **论文，**[https://open access . The CVF . com/content _ CVPR _ 2019/papers/Akkaynak _ Sea-Thru _ A _ Method _ for _ Removing _ Water _ From _ Underwater _ Images _ CVPR _ 2019 _ paper . pdf](https://openaccess.thecvf.com/content_CVPR_2019/papers/Akkaynak_Sea-Thru_A_Method_for_Removing_Water_From_Underwater_Images_CVPR_2019_paper.pdf)
+
 > **Matlab 项目，**[https://blogs . mathworks . com/headlines/2020/01/20/computer-vision-algorithm-removes-The-Water-From-unders _ Eid = PSM _ bl&source = 15308](https://blogs.mathworks.com/headlines/2020/01/20/computer-vision-algorithm-removes-the-water-from-underwater-images/?s_eid=psm_bl&source=15308)
 
 如果你喜欢我的工作并想支持我，如果你在 [**中**](https://medium.com/@whats_ai) 关注我，我将不胜感激。

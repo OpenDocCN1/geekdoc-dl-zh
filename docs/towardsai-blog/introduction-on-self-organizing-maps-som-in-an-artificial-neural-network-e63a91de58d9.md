@@ -1,3 +1,5 @@
+
+
 # 人工神经网络中的自组织映射
 
 > 原文：<https://pub.towardsai.net/introduction-on-self-organizing-maps-som-in-an-artificial-neural-network-e63a91de58d9?source=collection_archive---------1----------------------->
@@ -10,9 +12,9 @@
 
 由[马库斯·温克勒](https://unsplash.com/@markuswinkler?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
 
-在本文中，我们将讨论自组织映射是如何工作的，这将使我们像使用人工神经网络一样，了解 som 的预期目标，以便它们如何学习，然后我们知道我们的目标或我们正在努力的目标。
+在本文中，我们将讨论自组织映射是如何工作的，这将使我们像使用人工神经网络一样，了解`SOM`的预期目标，以便它们如何学习，然后我们知道我们的目标或我们正在努力的目标。
 
-然后，我们需要 K-means 聚类的基础知识，这将有助于我们理解自组织映射。
+然后，我们需要 `K-means` 聚类的基础知识，这将有助于我们理解自组织映射。
 
 来看一点有用的有监督和无监督方法深度学习的信息。
 
@@ -27,7 +29,7 @@
 *   用于特征检测的自组织映射。
 *   用于推荐系统的深度波尔兹曼机器和自动编码器。
 
-本文将介绍自组织映射的基本工作方法。自组织地图是由芬兰教授 Teuvo Kohonen 在 20 世纪 80 年代发明的。
+本文将介绍自组织映射的基本工作方法。自组织地图是由芬兰教授 `Teuvo Kohonen` 在 20 世纪 80 年代发明的。
 
 自组织映射用于减少维度或列数。它们采用一个多维数据集，其中可能有许多列是数据集的维度。
 
@@ -37,7 +39,7 @@
 
 图像[来源](https://www.superdatascience.com/blogs/the-ultimate-guide-to-self-organizing-maps-soms)
 
-上图是 SOM 输出的一个例子，描绘了不同国家的不同繁荣和贫困状态，这里我们有世界各国，这个自组织地图根据许多不同的指标(列)将它们分成不同的组。
+上图是 `SOM` 输出的一个例子，描绘了不同国家的不同繁荣和贫困状态，这里我们有世界各国，这个自组织地图根据许多不同的指标(列)将它们分成不同的组。
 
 [](/optimization-tips-and-tricks-to-improve-python-codes-80785240c99) [## 改进 Python 代码的优化技巧和诀窍
 
@@ -47,18 +49,18 @@ pub.towardsai.net](/optimization-tips-and-tricks-to-improve-python-codes-8078524
 
 ### 机器学习生命周期中的工具和技术
 
-medium.com](https://medium.com/pythoneers/mlops-tool-stack-requirement-in-machine-learning-pipeline-474b39f09dfc) 
+medium.com](https://medium.com/pythoneers/mlops-tool-stack-requirement-in-machine-learning-pipeline-474b39f09dfc)
 
 > ***自组织映射如何学习***
 
-它们与我们在监督学习的神经网络中所学的非常不同。学习 SOM 的概念是非常简单直接的，但是请注意它们是不同的，可能相同名称的概念有不同的含义，因此我们对 ANN、CNN、RNN 的概念可能会使我们混淆含义。
+它们与我们在监督学习的神经网络中所学的非常不同。学习 `SOM` 的概念是非常简单直接的，但是请注意它们是不同的，可能相同名称的概念有不同的含义，因此我们对 `ANN`、`CNN`、`RNN` 的概念可能会使我们混淆含义。
 
 *   自组织地图中没有激活功能。
 *   权重是下一层的节点或神经元的特征。
 
 ![](img/23c4d2be5f3c01fc7719ed9cff0a21ce.png)
 
-*   C1 是列值，W 是权重。所有下一层节点的计算基于以下公式。
+*   `C1` 是列值，`W` 是权重。所有下一层节点的计算基于以下公式。
 
 ![](img/58701b750e4ee0d77558d8879cb08746.png)
 
@@ -76,12 +78,14 @@ medium.com](https://medium.com/pythoneers/mlops-tool-stack-requirement-in-machin
 
 # 推荐文章
 
-1.[8 Python 的主动学习见解收集模块](/8-active-learning-insights-of-python-collection-module-6c9e0cc16f6b?source=friends_link&sk=4a5c9f9ad552005636ae720a658281b1)
-2。 [NumPy:图像上的线性代数](/numpy-linear-algebra-on-images-ed3180978cdb?source=friends_link&sk=d9afa4a1206971f9b1f64862f6291ac0)3。[Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
-4。[熊猫:处理分类数据](/pandas-dealing-with-categorical-data-7547305582ff?source=friends_link&sk=11c6809f6623dd4f6dd74d43727297cf)
-5。[超参数:机器学习中的 RandomSeachCV 和 GridSearchCV](/hyper-parameters-randomseachcv-and-gridsearchcv-in-machine-learning-b7d091cf56f4?source=friends_link&sk=cab337083fb09601114a6e466ec59689)
-6。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
-7 全面讲解了线性回归。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
-充分解释了 Logistic 回归 8。[数据分发使用 Numpy 与 Python](/data-distribution-using-numpy-with-python-3b64aae6f9d6?source=friends_link&sk=809e75802cbd25ddceb5f0f6496c9803)
-9。[机器学习中的决策树 vs 随机森林](/decision-trees-vs-random-forests-in-machine-learning-be56c093b0f?source=friends_link&sk=91377248a43b62fe7aeb89a69e590860)
-10。[用 Python 实现数据预处理的标准化](/standardization-in-data-preprocessing-with-python-96ae89d2f658?source=friends_link&sk=f348435582e8fbb47407e9b359787e41)
+1. [8 Python 的主动学习见解收集模块](/8-active-learning-insights-of-python-collection-module-6c9e0cc16f6b?source=friends_link&sk=4a5c9f9ad552005636ae720a658281b1)
+2. [NumPy:图像上的线性代数](/numpy-linear-algebra-on-images-ed3180978cdb?source=friends_link&sk=d9afa4a1206971f9b1f64862f6291ac0)
+3. [Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
+4. [熊猫:处理分类数据](/pandas-dealing-with-categorical-data-7547305582ff?source=friends_link&sk=11c6809f6623dd4f6dd74d43727297cf)
+5. [超参数:机器学习中的 RandomSeachCV 和 GridSearchCV](/hyper-parameters-randomseachcv-and-gridsearchcv-in-machine-learning-b7d091cf56f4?source=friends_link&sk=cab337083fb09601114a6e466ec59689)
+6. [用 Python 全面讲解了线性回归](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+7. [用 Python 充分解释了 Logistic 回归](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+8. [数据分发使用 Numpy 与 Python](/data-distribution-using-numpy-with-python-3b64aae6f9d6?source=friends_link&sk=809e75802cbd25ddceb5f0f6496c9803)
+9. [机器学习中的决策树 vs 随机森林](/decision-trees-vs-random-forests-in-machine-learning-be56c093b0f?source=friends_link&sk=91377248a43b62fe7aeb89a69e590860)
+10. [用 Python 实现数据预处理的标准化](/standardization-in-data-preprocessing-with-python-96ae89d2f658?source=friends_link&sk=f348435582e8fbb47407e9b359787e41)
+

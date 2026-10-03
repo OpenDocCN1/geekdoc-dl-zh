@@ -1,3 +1,4 @@
+
 # 使用 Keras 进行房价预测
 
 > 原文：<https://pub.towardsai.net/house-price-predictions-using-keras-3c6accee8a09?source=collection_archive---------1----------------------->
@@ -16,18 +17,18 @@
 
 # 涉及的步骤
 
-1.  缺失值的分析和插补
-2.  分类特征的一键编码
-3.  探索性数据分析(EDA)和异常值检测。
-4.  keras-回归建模以及超参数调整。
-5.  训练模型以及提前停止回调。
-6.  预测和评估
+1. 缺失值的分析和插补
+2. 分类特征的一键编码
+3. 探索性数据分析（EDA）和异常值检测
+4. Keras 回归建模以及超参数调整
+5. 训练模型以及提前停止回调
+6. 预测和评估
 
 ## [**Kaggle 笔记本链接**](https://www.kaggle.com/pratiyushmishra/house-predictions-keras/)
 
 # 导入库
 
-我们将使用 numpy 和 pandas 处理我们的数据集，使用 matplotlib 和 seaborn 进行数据可视化，使用 Keras 实现我们的神经网络。此外，我们将使用 Sklearn 进行异常值检测和扩展我们的数据集。
+我们将使用 `numpy` 和 `pandas` 处理我们的数据集，使用 `matplotlib` 和 `seaborn` 进行数据可视化，使用 `Keras` 实现我们的神经网络。此外，我们将使用 `Sklearn` 进行异常值检测和扩展我们的数据集。
 
 ```
 import numpy as np
@@ -82,14 +83,14 @@ missing_values_data
 
 缺失功能的前 20 列
 
-总共有 33 个特征具有缺失值。虽然在一些以缺失值百分比表示的顶级功能中，如 PoolQC，缺失值表示房屋根本没有该功能(在这种情况下，房屋没有游泳池)，这一点从 Pool Area 功能中可以明显看出，PoolQC 功能的所有缺失值对应的值为 0。我们用以下方式填充缺失值:
+总共有 33 个特征具有缺失值。虽然在一些以缺失值百分比表示的顶级功能中，如 `PoolQC`，缺失值表示房屋根本没有该功能（在这种情况下，房屋没有游泳池），这一点从 `Pool Area` 功能中可以明显看出，`PoolQC` 功能的所有缺失值对应的值为 0。我们用以下方式填充缺失值：
 
-*   **基底:**这包括 BsmtFinSF1、BsmtFinSF2、TotalBsmtSF 和 BsmtUnfSF **。**我们将用 0 填充所有缺失的值，因为此处的 NAN 值只是表示房子没有地下室，因此地下室的面积将为 0。
-*   **电气:**只有一行缺少该特性的值。因此，在人工检查后，我们会将其值设为“FuseA”
-*   **KitchenQual** :同样，由于只有一行缺少该值，因此我们将该值设为“TA”，这是数据集中该特性最常见的值。
-*   **LotFrontage** :这里我们将首先通过取具有相同值 1stFlrSF 的所有组的 LotFrontage 值的平均值来填充所有缺失值。这是因为 LotFrontage 与 1stFlrSF 的相关性很高。但是，可能会有这样的情况，即对应于特定 1stFlrSF 值的所有 LotFrontage 值都可能会丢失。为了解决这种情况，我们将使用 pandas 的插值函数来线性填充缺失值。
-*   **MasVnrArea** :我们将再次应用与前面相同的类比。
-*   **其他**:对于其他特征，我们将遵循最通用的方法，也就是说，我们将通过该特征的所有值的平均值来填充数字，对于分类，我们将通过 NA 来填充。
+* **基底：**这包括 `BsmtFinSF1`、`BsmtFinSF2`、`TotalBsmtSF` 和 `BsmtUnfSF`。我们将用 0 填充所有缺失的值，因为此处的 `NAN` 值只是表示房子没有地下室，因此地下室的面积将为 0。
+* **电气：**只有一行缺少该特性的值。因此，在人工检查后，我们会将其值设为 `FuseA`。
+* **KitchenQual**：同样，由于只有一行缺少该值，因此我们将该值设为 `TA`，这是数据集中该特性最常见的值。
+* **LotFrontage**：这里我们将首先通过取具有相同值 `1stFlrSF` 的所有组的 `LotFrontage` 值的平均值来填充所有缺失值。这是因为 `LotFrontage` 与 `1stFlrSF` 的相关性很高。但是，可能会有这样的情况，即对应于特定 `1stFlrSF` 值的所有 `LotFrontage` 值都可能会丢失。为了解决这种情况，我们将使用 `pandas` 的插值函数来线性填充缺失值。
+* **MasVnrArea**：我们将再次应用与前面相同的类比。
+* **其他**：对于其他特征，我们将遵循最通用的方法，也就是说，我们将通过该特征的所有值的平均值来填充数字，对于分类，我们将通过 `NA` 来填充。
 
 ```
 data['BsmtFinSF1'].fillna(0, inplace=True)
@@ -150,7 +151,7 @@ plt.show()
 data = pd.get_dummies(data)
 ```
 
-经过这次操作，我们原来的 80 个功能扩展到了 314 个功能。基本上，分类要素的每个标签都会变成一个具有二进制值的新要素(1 表示存在，0 表示不存在)。现在，我们将把合并的数据分成训练和测试数据，对训练数据进行一些探索性分析。
+经过这次操作，我们原来的 80 个功能扩展到了 314 个功能。基本上，分类要素的每个标签都会变成一个具有二进制值的新要素（1 表示存在，0 表示不存在）。现在，我们将把合并的数据分成训练和测试数据，对训练数据进行一些探索性分析。
 
 ```
 train = data[:1460].copy()
@@ -172,7 +173,7 @@ sns.heatmap(top_features,cmap='rainbow',annot=True,annot_kws={"size": 16},vmin=-
 
 与数据集正相关的前 30 个特征
 
-因此，我们按照降序提取了与销售价格具有最高正相关性的前 30 个特征。现在，我们将根据 SalePrice 绘制其中一些特征，以找出数据集中的异常值。
+因此，我们按照降序提取了与销售价格具有最高正相关性的前 30 个特征。现在，我们将根据 `SalePrice` 绘制其中一些特征，以找出数据集中的异常值。
 
 ```
 def plot_data(col, discrete=False):
@@ -234,7 +235,7 @@ plot_data('Total_Bath')
 
 ![](img/2c1ff2785e5f017ebfc0429f6ee3730d.png)
 
-## 这里我们看到两个离群值，它们的 Total_Bath 大于 4，但销售价格小于 200000。
+## 这里我们看到两个离群值，它们的 `Total_Bath` 大于 4，但销售价格小于 200000。
 
 ```
 train = train.drop(train[(train['Total_Bath'] > 4) & (train['SalePrice'] < 200000)].index)
@@ -250,7 +251,7 @@ plot_data('TotalBsmtSF')
 
 ![](img/2c1ff2785e5f017ebfc0429f6ee3730d.png)
 
-## 在这里，我们也看到 1 个明显的异常值，其总 BsmtSF 超过 3000，但销售价格低于 300000。
+## 在这里，我们也看到 1 个明显的异常值，其 `TotalBsmtSF` 超过 3000，但销售价格低于 300000。
 
 ```
 train = train.drop(train[(train['TotalBsmtSF'] > 3000) & (train['SalePrice'] < 400000)].index)train.reset_index() # To reset the index
@@ -273,7 +274,7 @@ print("Number of rows without outliers:", train.shape[0])
 
 ![](img/fe309f54e20d6f25446dd3e68d061030.png)
 
-我们将最终使用来自 sklearn 的标准标量来缩放我们的数据。
+我们将最终使用来自 `sklearn` 的标准标量来缩放我们的数据。
 
 ```
 X = train.copy()
@@ -285,12 +286,14 @@ y = train['SalePrice'].values
 
 # 系统模型化
 
+
+
 ## 我们将使用来自 Keras 的随机搜索算法进行模型的超参数调整。
 
-```
+```python
 def build_model(hp):
     model = Sequential()
-    for i **in** range(hp.Int('layers', 2, 10)):
+    for i in range(hp.Int('layers', 2, 10)):
         model.add(Dense(units=hp.Int('units_' + str(i),
                                             min_value=32,
                                             max_value=512,
@@ -302,21 +305,24 @@ def build_model(hp):
             hp.Choice('learning_rate', [1e-2, 1e-3, 1e-4])),
         loss='mse',
         metrics=['mse'])
-    return modeltuner = RandomSearch(
+    return model
+
+tuner = RandomSearch(
     build_model,
     objective='val_mse',
     max_trials=10,
     executions_per_trial=3,
     directory='model_dir',
     project_name='House_Price_Prediction')
- *tuner.search(X[1100:],y[1100:],batch_size=128,epochs=200,validation_data=validation_data=(X[:1100],y[:1100]))**model = tuner.get_best_models(1)[0]*
+tuner.search(X[1100:], y[1100:], batch_size=128, epochs=200, validation_data=(X[:1100], y[:1100]))
+model = tuner.get_best_models(1)[0]
 ```
 
 上面的代码用于调整参数，以便我们可以为数据集生成一个有效的模型。运行上述代码后，我得到了能够为我的数据集提供最有效结果的超参数。我写了一个单独的函数来展示这个模型，因为运行上面的代码会花费很多时间。
 
-```
+```python
 def create_model():
-    *# create model*
+    # create model
     model = Sequential()
     model.add(Dense(320, input_dim=X.shape[1], activation='relu'))
     model.add(Dense(384, activation='relu'))
@@ -326,9 +332,10 @@ def create_model():
     model.add(Dense(160, activation='relu'))
     model.add(Dense(32, activation='relu'))
     model.add(Dense(1))
-    *# Compile model*
-    model.compile(optimizer=Adam(learning_rate=0.0001), loss = 'mse')
+    # Compile model
+    model.compile(optimizer=Adam(learning_rate=0.0001), loss='mse')
     return model
+
 model = create_model()
 model.summary()
 ```
@@ -337,11 +344,11 @@ model.summary()
 
 ## 我们将使用提前停止回调，并将使用 1/10 的训练数据作为验证，以估计防止过度拟合的最佳时期数
 
-```
+```python
 early_stop = EarlyStopping(monitor='val_loss', mode='min', verbose=1, patience=10)
-history = model.fit(x=X,y=y,
+history = model.fit(x=X, y=y,
           validation_split=0.1,
-          batch_size=128,epochs=1000, callbacks=[early_stop])
+          batch_size=128, epochs=1000, callbacks=[early_stop])
 losses = pd.DataFrame(model.history.history)
 losses.plot()
 ```
@@ -350,11 +357,12 @@ losses.plot()
 
 历元数 v/s 损失函数
 
-这段代码显示了在大约 160 处的早期停止，由于我们只使用了 90%的训练数据，因此我们将向它添加 10 作为粗略估计，并将时期数作为 170。因此，我们将再次重置我们的模型，并在完整的训练数据集上训练我们的模型。
+这段代码显示了在大约 160 处的早期停止，由于我们只使用了 90% 的训练数据，因此我们将向它添加 10 作为粗略估计，并将时期数作为 170。因此，我们将再次重置我们的模型，并在完整的训练数据集上训练我们的模型。
 
-```
-model = create_model() *# Resetting the model.* history = model.fit(x=X,y=y,
-          batch_size=128,epochs=170)
+```python
+model = create_model()  # Resetting the model.
+history = model.fit(x=X, y=y,
+          batch_size=128, epochs=170)
 losses = pd.DataFrame(model.history.history)
 losses.plot()
 ```
@@ -365,14 +373,14 @@ losses.plot()
 
 # 预测和评估
 
-我们现在将根据测试数据集运行我们的模型。但在此之前，我们需要以处理训练数据的相同方式缩放测试数据，为此，我们将再次使用 Sklearn 的 StandardScaler 函数。
+我们现在将根据测试数据集运行我们的模型。但在此之前，我们需要以处理训练数据的相同方式缩放测试数据，为此，我们将再次使用 `Sklearn` 的 `StandardScaler` 函数。
 
-```
-X_test = scale.transform(test) # Scaling the testing data.
-result = model.predict(X_test) # Prediction using model
-result = pd.DataFrame(result,columns=['SalePrice']) # Dataframe
-result['Id'] = test['Id'] # Adding ID to our result dataframe.
-result = result[['Id','SalePrice']]
+```python
+X_test = scale.transform(test)  # Scaling the testing data.
+result = model.predict(X_test)  # Prediction using model
+result = pd.DataFrame(result, columns=['SalePrice'])  # Dataframe
+result['Id'] = test['Id']  # Adding ID to our result dataframe.
+result = result[['Id', 'SalePrice']]
 result.head()
 ```
 
@@ -380,12 +388,12 @@ result.head()
 
 我们模型的预测
 
-因此，我们得到了我们的结果，我们可以提交给 kaggle，看看我们的表现如何。
+因此，我们得到了我们的结果，我们可以提交给 `kaggle`，看看我们的表现如何。
 
 ![](img/6ecdca1c303dc8228e79846c84e3365f.png)
 
-我在 Kaggle 上的提交
+我在 `Kaggle` 上的提交
 
-## 注意:最后，我只想说 Keras 不是这个问题最合适的模型，因为这里给出的数据集是不充分的。
+## 注意：最后，我只想说 `Keras` 不是这个问题最合适的模型，因为这里给出的数据集是不充分的。
 
 感谢您的阅读。这是我的第一篇关于媒体的文章，我希望听到你的反馈！！

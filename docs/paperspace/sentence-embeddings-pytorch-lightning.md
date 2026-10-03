@@ -1,15 +1,16 @@
+
 # PyTorch 闪电的句子嵌入
 
 > 原文：<https://blog.paperspace.com/sentence-embeddings-pytorch-lightning/>
 
-在本文中，您将了解 NLP 世界中句子嵌入的相关性，并学习如何使用 PyTorch 的 lightning-flash；一个快速有效的工具，帮助您轻松构建和缩放人工智能模型。
+在本文中，您将了解 NLP 世界中句子嵌入的相关性，并学习如何使用 PyTorch 的 `lightning-flash`——一个快速有效的工具，帮助您轻松构建和缩放人工智能模型。
 
-在本文中，我们将简要介绍以下内容:
+在本文中，我们将简要介绍以下内容：
 
-*   两个向量之间的余弦相似性
-*   单词嵌入与句子嵌入
-*   变形金刚 API
-*   PyTorch 闪电框架
+- 两个向量之间的余弦相似性
+- 单词嵌入与句子嵌入
+- 变形金刚 API
+- PyTorch 闪电框架
 
 ## 两个向量之间的余弦相似性
 
@@ -45,9 +46,9 @@ def cos_sim(x, y):
 
 自然语言处理领域从单词嵌入的出现中获益良多。在解决自然语言处理问题时，单词嵌入的使用有助于更好地理解自然语言的语境，并有助于其在各种监督和非监督任务中的使用。
 
-单词嵌入被定义为一个单词的固定大小的向量，使得一种语言中的每个单词都可以根据自然语言空间中的语义上下文来更好地表示。这种表示允许单词嵌入用于数学计算、训练神经网络等任务。Word2Vec 和 Glove 是两种最流行的早期单词嵌入模型。
+单词嵌入被定义为一个单词的固定大小的向量，使得一种语言中的每个单词都可以根据自然语言空间中的语义上下文来更好地表示。这种表示允许单词嵌入用于数学计算、训练神经网络等任务。`Word2Vec`和`Glove`是两种最流行的早期单词嵌入模型。
 
-后来，当基于 BERT 的模型随着 Huggingface API 流行起来时，对上下文理解的标准甚至上升到了更高的水平。但是这也导致了缩放形式的另一个问题。由于基于 BERT 的模型提供了更复杂的向量，计算速度发生了巨大的变化。此外，在需要理解句子意图的任务中，以向量表示形式对整个句子进行更广泛的理解被证明更有用。一个这样的任务的例子是句子相似性(STS)，其目标是预测两个句子是否在语义上彼此相似。当这两个句子被输入到 BERT 提供的复杂神经网络模型中时，就会产生巨大的计算过载。据发现，一个具有 10，000 个句子对的数据集的任务将需要近 65 个小时的时间，因为它需要大约 5000 万次推理计算([源](https://aclanthology.org/D19-1410.pdf))。这将是扩展深度学习模型用于 STS 和其他无监督任务(如聚类)时的一个主要缺点。让我们看一个示例代码，看看 Huggingface 的基于 BERT 的单词嵌入模型如何解决 STS 任务:
+后来，当基于 BERT 的模型随着 Huggingface API 流行起来时，对上下文理解的标准甚至上升到了更高的水平。但是这也导致了缩放形式的另一个问题。由于基于 BERT 的模型提供了更复杂的向量，计算速度发生了巨大的变化。此外，在需要理解句子意图的任务中，以向量表示形式对整个句子进行更广泛的理解被证明更有用。一个这样的任务的例子是句子相似性(STS)，其目标是预测两个句子是否在语义上彼此相似。当这两个句子被输入到 BERT 提供的复杂神经网络模型中时，就会产生巨大的计算过载。据发现，一个具有 10，000 个句子对的数据集的任务将需要近 65 个小时的时间，因为它需要大约 5000 万次推理计算([源](https://aclanthology.org/D19-1410.pdf))。这将是扩展深度学习模型用于 STS 和其他无监督任务(如聚类)时的一个主要缺点。让我们看一个示例代码，看看 Huggingface 的基于 BERT 的单词嵌入模型如何解决 STS 任务：
 
 ```py
 from transformers import BertTokenizer, TFBertModel
@@ -86,11 +87,11 @@ print("Cosine similarity Score {}".format(cosine_similarity))
 
 让我们看看如何在句子转换器 API 中编码句子，并使用其内置的 API 计算句子对之间的余弦相似度。
 
-在我们开始之前，我们需要从 pip 安装这个包:
+在我们开始之前，我们需要从 pip 安装这个包：
 
 `pip install sentence_transformers`
 
-现在让我们编码:
+现在让我们编码：
 
 ```py
 from sentence_transformers import SentenceTransformer, util
@@ -117,7 +118,7 @@ for i,(sent1,sent2) in enumerate(zip(col1,col2)):
     print("sentence 1:{} | sentence 2:{}| prediction: {}".format(sent1,sent2,label)) 
 ```
 
-输出:
+输出：
 
 `sentence 1:I like to watch tv | sentence 2:Watching Television is my favorite time pass| prediction: Similar`
 
@@ -127,7 +128,7 @@ for i,(sent1,sent2) in enumerate(zip(col1,col2)):
 
 ## Pytorch-lightning 框架
 
-到目前为止，我们已经了解了如何编写代码来计算句子相似度。但是当涉及到扩展模型或在生产中使用它时，编写笔记本风格的代码通常是不够的。如果您使用 PyTorch，您将处理一个训练循环、一个验证循环、一个测试循环、优化器和其他配置。Pytorch-lightning 通过简单地提供一个框架，可以轻松地以一种可伸缩、易于使用的方式包装所有这些模块，为您省去所有这些麻烦。
+到目前为止，我们已经了解了如何编写代码来计算句子相似度。但是当涉及到扩展模型或在生产中使用它时，编写笔记本风格的代码通常是不够的。如果您使用 PyTorch，您将处理一个训练循环、一个验证循环、一个测试循环、优化器和其他配置。`Pytorch-lightning`通过简单地提供一个框架，可以轻松地以一种可伸缩、易于使用的方式包装所有这些模块，为您省去所有这些麻烦。
 
 让我们熟悉一些在 lightning 模块上使用的概念和工具包，以进一步理解如何处理我们的文本数据。
 
@@ -145,7 +146,7 @@ for i,(sent1,sent2) in enumerate(zip(col1,col2)):
 
 Flash 是 PyTorch Lightning 团队提供给你的一个子项目，作为你大部分机器学习问题的一站式工具包。Flash 将其任务包装在一个 lightning 模块中，适当使用`Trainer`和`Datamodule`来利用 PyTorch 必须提供的每一个功能。可以用这种方式分析的一些流行的领域和任务包括音频、文本、图像、图形、结构化数据等。
 
-让我们试用一个来自 lightning-flash 的文本分类示例来回顾一下上面的概念，`Trainer`和`Dataloader`，以及它们的实现。训练数据来自 Kaggle 的[垃圾短信分类](https://www.kaggle.com/team-ai/spam-text-message-classification)任务。
+让我们试用一个来自 `lightning-flash` 的文本分类示例来回顾一下上面的概念，`Trainer`和`Dataloader`，以及它们的实现。训练数据来自 Kaggle 的[垃圾短信分类](https://www.kaggle.com/team-ai/spam-text-message-classification)任务。
 
 如果您在创建笔记本时输入这个 [Github 链接](https://github.com/gradient-ai/lightning-flash-sentence-embeddings-tutorial)作为您的工作区 URL，它将与运行该演示所需的笔记本和 Python 脚本一起预上传到您的渐变实例中。您还可以通过该链接访问和分叉该笔记本的公共版本。
 
@@ -188,10 +189,12 @@ trainer.save_checkpoint("spam_classification.pt")
 
 上面的示例显示了一个下游任务，其中模型根据给定的垃圾邮件与垃圾邮件数据进行了微调。当涉及到使用句子嵌入时，当涉及到与句子相似性相关的任务时，我们不需要微调，即，生成的句子嵌入可以直接与来自句子转换器 API 的度量一起使用，以容易地计算相似性。
 
-让我们看一个例子，看看 lightning-flash 如何帮助我们计算句子嵌入，并尝试解决句子相似性任务，而实际上不需要对下游任务进行微调，并使用无监督的方法。
+让我们看一个例子，看看 `lightning-flash` 如何帮助我们计算句子嵌入，并尝试解决句子相似性任务，而实际上不需要对下游任务进行微调，并使用无监督的方法。
+
+
 
 ```py
- import torch
+import torch
 
 import flash
 from flash.text import TextClassificationData, TextEmbedder
@@ -222,8 +225,8 @@ for i in range(0,len(predict_data),2):
   print("sentence 1:{} | sentence 2:{}| prediction: {}".format(predict_data[i],predict_data[i+1],label)) 
 ```
 
-如您所见，我们不需要像之前的文本分类任务那样进行微调。Lightning-flash 的功能将有助于通过`Datamodule`输入数据，并借助来自`Trainer`对象的`predict`方法生成嵌入。
+如您所见，我们不需要像之前的文本分类任务那样进行微调。`Lightning-flash`的功能将有助于通过`Datamodule`输入数据，并借助来自`Trainer`对象的`predict`方法生成嵌入。
 
 # 结论
 
-在本文中，我们已经介绍了句子转换器的基础知识以及使用句子转换器解决句子相似性问题。对于这样的任务，我们还评估了句子嵌入相对于单词嵌入的优势。通过查看 pytorch-lightning 实现句子转换器的示例，我们学会了为生产就绪的应用程序扩展代码，现在我们可以通过避免样板代码来简化编写 pytorch 训练循环所需的管道。
+在本文中，我们已经介绍了句子转换器的基础知识以及使用句子转换器解决句子相似性问题。对于这样的任务，我们还评估了句子嵌入相对于单词嵌入的优势。通过查看`pytorch-lightning`实现句子转换器的示例，我们学会了为生产就绪的应用程序扩展代码，现在我们可以通过避免样板代码来简化编写`pytorch`训练循环所需的管道。

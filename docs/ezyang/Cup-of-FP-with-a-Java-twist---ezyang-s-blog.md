@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:23
-
--->
 
 # Cup of FP with a Java twist : ezyang’s blog
 
@@ -27,7 +21,6 @@ last(Cons(a, as)) = last(as)
 foldl: (B, A -> B), B, List<A> -> B
 foldl(_, z, Nil) = z
 foldl(f, z, Cons(x, xs)) = foldl(f, f(z, x), xs)
-
 ```
 
 天啊，爱德华，你那里有什么？简直像是 Haskell、Java 和 ML 的变种混合体。
@@ -39,3 +32,4 @@ foldl(f, z, Cons(x, xs)) = foldl(f, f(z, x), xs)
 我就是[这样做的](http://github.com/ezyang/haskell-mit6005)。
 
 这个计划实际上是不可能的，没有一个现有的 [Haskell 漂亮打印程序](http://hackage.haskell.org/packages/archive/haskell-src/1.0.1.3/doc/html/Language-Haskell-Pretty.html) 来为我做大部分的脚手架工作。从那里开始，在适当的函数中混合使用 `<>`、`lparen` 和 `comma` 等朋友来渲染数据类型。[漂亮打印组合器太棒了！](http://hackage.haskell.org/packages/archive/pretty/1.0.1.1/doc/html/Text-PrettyPrint-HughesPJ.html)
+

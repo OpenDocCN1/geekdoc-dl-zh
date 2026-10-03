@@ -1,3 +1,4 @@
+
 # 用 OpenCV 测量图像中物体间的距离
 
 > 原文：<https://pyimagesearch.com/2016/04/04/measuring-distance-between-objects-in-an-image-with-opencv/>
@@ -10,8 +11,8 @@ We have now reached the final installment in our three part series on *measuring
 
 这个参考对象应该有两个重要的属性，包括:
 
-1.  我们知道*尺寸*(以英寸、毫米等为单位。)的对象。
-2.  它可以在我们的图像中*容易识别*(基于*位置*或*外观*)。
+1. 我们知道*尺寸*(以英寸、毫米等为单位。)的对象。
+2. 它可以在我们的图像中*容易识别*(基于*位置*或*外观*)。
 
 给定这样一个参考物体，我们可以用它来计算我们图像中物体的大小。
 
@@ -25,8 +26,8 @@ We have now reached the final installment in our three part series on *measuring
 
 正如我们在[之前的博客文章](https://pyimagesearch.com/2016/03/28/measuring-size-of-objects-in-an-image-with-opencv/)中所详述的，我们的引用对象应该有两个重要的属性:
 
-*   **性质#1:** 我们知道物体的尺寸以某种可测量的单位(如英寸、毫米等)表示。).
-*   **属性#2:** 我们可以很容易地找到并识别我们图像中的参照物。
+* **性质#1:** 我们知道物体的尺寸以某种可测量的单位(如英寸、毫米等)表示。).
+* **属性#2:** 我们可以很容易地找到并识别我们图像中的参照物。
 
 正如我们上周所做的，我们将使用一个美国硬币作为我们的参考对象，其宽度为 0.955 英寸(满足属性#1)。
 
@@ -62,21 +63,18 @@ ap.add_argument("-i", "--image", required=True,
 ap.add_argument("-w", "--width", type=float, required=True,
 	help="width of the left-most object in the image (in inches)")
 args = vars(ap.parse_args())
-
 ```
 
 我们这里的代码与上周几乎相同。我们从在第 2-8 行导入我们需要的 Python 包开始。如果你还没有安装 [imutils 包](https://github.com/jrosebr1/imutils)，现在停止安装它:
 
 ```py
 $ pip install imutils
-
 ```
 
 否则，您应该升级到最新版本(`0.3.6`在撰写本文时)，这样您就有了更新的[订单积分函数](https://pyimagesearch.com/2016/03/21/ordering-coordinates-clockwise-with-python-and-opencv/):
 
 ```py
 $ pip install --upgrade imutils
-
 ```
 
 **第 14-19 行**解析我们的命令行参数。这里我们需要两个开关:`--image`，它是包含我们想要测量的对象的输入图像的路径，以及`--width`，我们的参考对象的宽度(以英寸为单位)。
@@ -106,7 +104,6 @@ cnts = imutils.grab_contours(cnts)
 colors = ((0, 0, 255), (240, 0, 159), (0, 165, 255), (255, 255, 0),
 	(255, 0, 255))
 refObj = None
-
 ```
 
 **第 22-24 行**从磁盘加载我们的图像，将其转换为灰度，然后使用具有 *7 x 7* 内核的高斯滤镜将其模糊。
@@ -138,7 +135,6 @@ for c in cnts:
 	# compute the center of the bounding box
 	cX = np.average(box[:, 0])
 	cY = np.average(box[:, 1])
-
 ```
 
 在第 45 行的**处，我们开始遍历`cnts`列表中的每个轮廓。如果轮廓不够大(**第 47 和 48 行**，我们忽略它。**
@@ -169,7 +165,6 @@ for c in cnts:
 		D = dist.euclidean((tlblX, tlblY), (trbrX, trbrY))
 		refObj = (box, (cX, cY), D / args["width"])
 		continue
-
 ```
 
 如果我们的`refObj`是`None` ( **第 68 行**)，那么我们需要初始化它。
@@ -182,9 +177,9 @@ for c in cnts:
 
 最后，我们将`refObj`实例化为一个三元组，包括:
 
-1.  对应于旋转的边界框参考对象的排序坐标。
-2.  参考对象的质心。
-3.  我们将用来确定物体之间距离的每米像素比率。
+1. 对应于旋转的边界框参考对象的排序坐标。
+2. 参考对象的质心。
+3. 我们将用来确定物体之间距离的每米像素比率。
 
 我们的下一个代码块处理围绕我们的*参考对象*和我们当前正在检查的*对象*绘制轮廓，然后构造`refCoords`和`objCoords`，使得(1)边界框坐标和(2)质心的 *(x，y)* 坐标包含在相同的数组中:
 
@@ -198,7 +193,6 @@ for c in cnts:
 	# to include the object center
 	refCoords = np.vstack([refObj[0], refObj[1]])
 	objCoords = np.vstack([box, (cX, cY)])
-
 ```
 
 我们现在准备计算图像中各个角和物体质心之间的距离:
@@ -224,7 +218,6 @@ for c in cnts:
 		# show the output image
 		cv2.imshow("Image", orig)
 		cv2.waitKey(0)
-
 ```
 
 在第 94 行的**上，我们开始循环成对的 *(x，y)*-坐标，这些坐标对应于我们的*参考对象*和*感兴趣对象*。**
@@ -243,12 +236,13 @@ for c in cnts:
 
 ```py
 $ python distance_between.py --image images/example_01.png --width 0.955
-
 ```
 
 下面是演示我们脚本输出的 GIF 动画:
 
 ![Figure 2: Computing the distance between objects in an image with OpenCV.](img/52d249e272e0a22eb2de8a16b5cff5c9.png)
+
+
 
 **Figure 2:** Computing the distance between objects in an image with OpenCV.
 
@@ -260,7 +254,6 @@ $ python distance_between.py --image images/example_01.png --width 0.955
 
 ```py
 $ python distance_between.py --image images/example_02.png --width 0.955
-
 ```
 
 ![Figure 3: Computing the distance between pills using OpenCV.](img/59a1ca3e0f46a29ae01cc8dcf90fdbf7.png)
@@ -273,7 +266,6 @@ $ python distance_between.py --image images/example_02.png --width 0.955
 
 ```py
 $ python distance_between.py --image images/example_03.png --width 3.5
-
 ```
 
 ![Figure 4: A final example of computing the distance between objects using OpenCV and computer vision.](img/d47e2dffa31e608df77d38e462684825.png)

@@ -1,8 +1,9 @@
+
 # 给居住在北美的数据科学家的一封信
 
 > 原文：<https://pub.towardsai.net/a-letter-to-those-data-scientists-living-in-north-america-9039b1925f4e?source=collection_archive---------1----------------------->
 
-## [社区笔记](https://pedram-ataee.medium.com/list/notes-on-community-cc93416f5a13)
+## 社区笔记
 
 ## 最新的疫情可能会永远影响你的职业道路
 
@@ -16,11 +17,7 @@
 
 在过去的几年里，我的许多朋友向我询问如何成为一名数据科学家。我通过分享他们需要学习的技能，他们必须如何写简历，以及他们必须采取的步骤来帮助他们。我在一年前的一篇文章中简单分享了这些答案。
 
-[](https://towardsdatascience.com/a-letter-to-those-seeking-to-become-a-data-scientist-f217253cd2dd) [## 给那些想成为数据科学家的人的一封信
-
-### 我试图通过自己的故事来阐明这个行业。
-
-towardsdatascience.com](https://towardsdatascience.com/a-letter-to-those-seeking-to-become-a-data-scientist-f217253cd2dd) 
+[给那些想成为数据科学家的人的一封信](https://towardsdatascience.com/a-letter-to-those-seeking-to-become-a-data-scientist-f217253cd2dd)
 
 疫情事件后，工作环境发生了巨大的变化。现在很多工作都外包了。公司开始准备外包更复杂的工作，即那些难以定义需求的工作，如数据科学家工作。为什么？首先，因为他们学会了如何管理 it，其次，因为他们发现了如何以更具成本效益的方式完成工作。不用说，由于最近的进步，世界各地的数据科学家候选人越来越多，远远超过 5 年或 10 年前。根据职业杂志，数据科学工作是北美最受欢迎的工作之一，现在仍然如此。然而，这是公司寻求外包的另一个原因。简而言之，数据科学工作现在被北美的许多公司外包出去了。如果你打算成为一名数据科学家，住在这里，你还有很多机会。但是，您必须考虑其他因素。你应该瞄准那些不能外包的角色。
 
@@ -32,14 +29,10 @@ towardsdatascience.com](https://towardsdatascience.com/a-letter-to-those-seeking
 
 如果你喜欢这个帖子，想支持我…
 
-*   *跟我上* [*中*](https://medium.com/@pedram-ataee) *！*
-*   *在* [*亚马逊*](https://www.amazon.com/Pedram-Ataee/e/B08D6J3WNW) *上查看我的书！*
-*   *成为会员上* [*中*](https://pedram-ataee.medium.com/membership) *！*
-*   *连接上*[*Linkedin*](https://www.linkedin.com/in/pedrama/)*！*
-*   *关注我* [*推特*](https://twitter.com/pedram_ataee) *！*
+*   跟我上 [中](https://medium.com/@pedram-ataee)！
+*   在 [亚马逊](https://www.amazon.com/Pedram-Ataee/e/B08D6J3WNW) 上查看我的书！
+*   成为会员上 [中](https://pedram-ataee.medium.com/membership)！
+*   连接上 [Linkedin](https://www.linkedin.com/in/pedrama/)！
+*   关注我 [推特](https://twitter.com/pedram_ataee)！
 
-[](https://pedram-ataee.medium.com/membership) [## 通过我的推荐链接加入 Medium—Pedram Ataee 博士
-
-### 作为一个媒体会员，你的会员费的一部分会给你阅读的作家，你可以完全接触到每一个故事…
-
-pedram-ataee.medium.com](https://pedram-ataee.medium.com/membership)
+[通过我的推荐链接加入 Medium—Pedram Ataee 博士](https://pedram-ataee.medium.com/membership)

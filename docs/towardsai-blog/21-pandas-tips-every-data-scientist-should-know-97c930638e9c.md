@@ -1,8 +1,9 @@
-# 掌握熊猫:每个数据科学家都应该知道的 21 个熊猫小贴士
+
+# 掌握熊猫：每个数据科学家都应该知道的 21 个熊猫小贴士
 
 > 原文：<https://pub.towardsai.net/21-pandas-tips-every-data-scientist-should-know-97c930638e9c?source=collection_archive---------0----------------------->
 
-## 最大限度地发挥你的熊猫技能:掌握数据操作的基本技巧和诀窍
+## 最大限度地发挥你的熊猫技能：掌握数据操作的基本技巧和诀窍
 
 ![](img/142566a8fa7595dc28fd310ab01570cc.png)
 
@@ -12,7 +13,7 @@
 
 大多数提示来自 [Khuyen Tran 的](https://medium.com/u/84a02493194a?source=post_page-----97c930638e9c--------------------------------) LinkedIn 帖子。
 
-# 1:以易于降价的格式打印数据帧
+# 1：以易于降价的格式打印数据帧
 
 Markdown 是一种轻量级标记语言，用于使用纯文本编辑器创建格式化文本。有时，您可能希望在 markdown 中包含一个表格，例如 GitHub README 或 Latex。
 
@@ -41,7 +42,7 @@ Markdown 是一种轻量级标记语言，用于使用纯文本编辑器创建�
 +----+-----+-----+
 ```
 
-# 2:将行分组到列表中
+# 2：将行分组到列表中
 
 常见的是使用`groupby`来获取同一组中各行的统计数据，如计数、均值、中位数等。如果您想将行分组到一个列表中，请使用“`lambda x: list(x)`”。
 
@@ -53,7 +54,7 @@ b      3.5  [f, g]
 c      3.0     [h]
 ```
 
-# 3: DataFrame.explode()
+# 3：`DataFrame.explode()`
 
 当使用`DataFrame`时，如果你想将一个字符串转换成一个列表，然后将列表中的元素拆分成多行，使用`str.split()`和`explode()`的组合。
 
@@ -71,7 +72,7 @@ c      3.0     [h]
 1  5  13
 ```
 
-# 4: DataFrame.copy()
+# 4：`DataFrame.copy()`
 
 你有没有试过复制一个`DataFrame`用户`=`？你将不会得到一份拷贝，而是一份对原文的引用。因此，改变新的`DataFrame`也会改变原来的`DataFrame`。
 
@@ -91,9 +92,10 @@ c      3.0     [h]
 2     3     6
 ```
 
-# 5: Groupby()。count vs Groupby()。大小
+# 5：`Groupby().count` vs `Groupby().size`
 
 *   如果您想获得熊猫`DataFrame`的一列中的元素计数，请使用`groupby`和`count`。
+
 *   如果您想获得由 2 列或更多列组成的组的大小，请使用`groupby`和`size`来代替。
 
 ```
@@ -115,7 +117,7 @@ d     L       1
 dtype: int64
 ```
 
-# 6:相关性
+# 6：相关性
 
 如果你想计算两个数据帧的行或列之间的相关性，使用`.corrwith()`。
 
@@ -125,7 +127,7 @@ b    0.68313
 dtype: float64
 ```
 
-# 7:交叉制表
+# 7：交叉制表
 
 交叉制表允许您分析多个变量之间的关系。要将一只熊猫`DataFrame`变成交叉列表，使用`pandas.crosstab()`。
 
@@ -139,7 +141,7 @@ Smith      1     0        1      0       1
 Warren     0     1        0      1       0
 ```
 
-# 8: DataFrame.query()
+# 8：`DataFrame.query()`
 
 使用括号过滤熊猫`DataFrame`的列可能会很长。要缩短过滤语句，请使用`df.query()`代替。
 
@@ -155,10 +157,11 @@ Warren     0     1        0      1       0
 3  grape      7
 ```
 
-# 9:取消透视数据帧
+# 9：取消透视数据帧
 
 *   如果您想将`DataFrame`从宽格式转换为长格式，请使用`pandas.melt()`。
-*   例如，您可以使用`pandas.melt()`将多个列(“Aldi”、“Walmart”、“Costco”)转换为一个列(“store”)的值。
+
+*   例如，您可以使用`pandas.melt()`将多个列（“Aldi”、“Walmart”、“Costco”）转换为一个列（“store”）的值。
 
 ```
  fruit  Aldi  Walmart  Costco
@@ -176,7 +179,7 @@ Warren     0     1        0      1       0
 5  orange   Costco      2
 ```
 
-# 10:重命名聚合列
+# 10：重命名聚合列
 
 默认情况下，聚合一个列将返回该列的名称。
 
@@ -198,9 +201,10 @@ M         10.000
 S         36.995
 ```
 
-# 11:标准化值计数
+# 11：标准化值计数
 
 *   如果您想获得一列中某个值的计数，请使用`value_counts`。
+
 *   但是，如果您想要获得某个列中某个值的百分比，请将`normalize=True`添加到`value_counts`。
 
 ```
@@ -219,9 +223,10 @@ XL    0.125
 dtype: float64
 ```
 
-# 12: df.transform()而不是 df.count()
+# 12：`df.transform()`而不是`df.count()`
 
 *   为了根据类别的出现来过滤熊猫`DataFrame`，您可以尝试使用`df.groupby`和`df.count`。但是，由于 count 方法返回的序列比原来的`DataFrame`短，所以过滤时会出错。
+
 *   不使用`count`，而使用`transform`。该方法将返回与原始`DataFrame`长度相同的序列。现在您可以进行过滤，而不会遇到任何错误。
 
 ```
@@ -233,9 +238,10 @@ dtype: float64
 5    A      3
 ```
 
-# 13:填写空值
+# 13：填写空值
 
 *   如果您想用另一个`DataFrame`中相同位置的非空值填充一个`DataFrame`中的空值，使用`pandas.DataFrame.combine_first`。
+
 *   在下面的代码中，`store1`第一行的值被更新为`store2`第一行的值。
 
 ```
@@ -245,13 +251,13 @@ dtype: float64
 2     9.0   12.0
 ```
 
-# 14:值计数缺失值
+# 14：值计数缺失值
 
 默认情况下，`pandas.value_counts()`忽略缺失值。传递`dropna=False`使其计算缺失值。
 
-# 15:过滤数据框中的列
+# 15：过滤数据框中的列
 
-如果您想要根据名称中的字符过滤 pandas 数据框架的列，请使用 DataFrame.filter。如果您创建了虚拟变量，并且想要根据前缀选择列，这将非常方便。
+如果您想要根据名称中的字符过滤 pandas 数据框架的列，请使用`DataFrame.filter`。如果您创建了虚拟变量，并且想要根据前缀选择列，这将非常方便。
 
 ```
  Temp  Degree
@@ -277,13 +283,13 @@ dtype: float64
 3          1         0          0
 ```
 
-# 16:自动转换数据类型
+# 16：自动转换数据类型
 
 如果您不知道数据帧中列的数据类型，您可以使用`convert_dtypes()`快速将列转换为最佳类型。
 
-# 17:向数据帧分配新列
+# 17：向数据帧分配新列
 
-使用`Dataframe.assign()`方法给你的`DataFrame`分配新列，`Dataframe.assign()`返回一个新对象(副本)，新列添加到原来的列中。重新分配的现有列将被覆盖。
+使用`Dataframe.assign()`方法给你的`DataFrame`分配新列，`Dataframe.assign()`返回一个新对象（副本），新列添加到原来的列中。重新分配的现有列将被覆盖。
 
 ```
  text  text_len  word_count  weekend
@@ -296,7 +302,7 @@ dtype: float64
 6        friday: take the train at 08:10 am.        35           7    False
 ```
 
-# 18:读取 HTML 表格
+# 18：读取 HTML 表格
 
 `.read_html()`可用于快速合并来自不同网站的表格，而无需弄清楚如何抓取网站的 HTML。
 
@@ -318,13 +324,13 @@ dtype: float64
 4    St. Cloud     81/58     27/14        18/−1       −7/−18
 ```
 
-# 19:“n 最大”和“n 最小”
+# 19：“n 最大”和“n 最小”
 
-使用`.nlargest()`和`.nsmallest()`根据特定列对`DataFrame`中的列进行排序，而不是使用`.sort_values()`
+使用`.nlargest()`和`.nsmallest()`根据特定列对`DataFrame`中的列进行排序，而不是使用`.sort_values()`。
 
-数据链接: [IMDB 评级](https://raw.githubusercontent.com/fares-ds/data_analysis_in_python_with_pandas/master/pandas_basics/data/imdbratings.csv)
+数据链接：[IMDB 评级](https://raw.githubusercontent.com/fares-ds/data_analysis_in_python_with_pandas/master/pandas_basics/data/imdbratings.csv)
 
-# 20:创建等级列
+# 20：创建等级列
 
 Pandas `DataFrame.rank()`方法返回一个序列中每个索引的等级。排序后根据位置返回排名。
 
@@ -348,12 +354,12 @@ Pandas `DataFrame.rank()`方法返回一个序列中每个索引的等级。排�
 4     Jose     45   5.0
 ```
 
-# 21:数据帧中的颜色值
+# 21：数据帧中的颜色值
 
 颜色样式增加了最终用户的可读性。熊猫有 style 属性，跟随我们对数据帧应用不同的样式。
 
 ![](img/6f4bb02a3e489fa38205323e015c34fb.png)![](img/7605eceb4d45efca9b32c60963c193aa.png)
 
-# 结论:
+# 结论：
 
 Pandas 是一个强大、灵活且易于使用的开源库，用于数据分析和操作，构建在 Python 编程的基础上。成为熊猫大师可以显著增强你的数据分析技能，了解最佳实践可以节省你相当多的时间和精力。凭借其快速的性能和直观的语法，Pandas 是全球数据科学家和分析师的首选。通过掌握 Pandas，您将能够轻松操纵、分析和可视化数据，在当今数据驱动的世界中给您带来显著优势。

@@ -1,3 +1,4 @@
+
 # 用 Python 进行人脸聚类
 
 > 原文：<https://pyimagesearch.com/2018/07/09/face-clustering-with-python/>
@@ -20,7 +21,7 @@
 
 但是安装在附近加油站、餐馆和红灯/主要十字路口的安全摄像头捕捉到了附近所有的行人活动。
 
-**在警察到达后，他们的侦探可以利用人脸聚类来查找该地区*所有*视频源中的所有独特人脸** —给定这些独特的人脸，侦探可以:(1)手动调查它们并将其与银行出纳员的描述进行比较，(2)运行自动搜索来将人脸与已知的罪犯数据库进行比较，或者(3)应用良好的 ole’侦探工作来查找可疑的个人。
+**在警察到达后，他们的侦探可以利用人脸聚类来查找该地区*所有*视频源中的所有独特人脸** —给定这些独特的人脸，侦探可以：(1)手动调查它们并将其与银行出纳员的描述进行比较，(2)运行自动搜索来将人脸与已知的罪犯数据库进行比较，或者(3)应用良好的 ole’侦探工作来查找可疑的个人。
 
 这当然是一个虚构的例子，但我希望你能看到人脸聚类在现实世界中的应用价值。
 
@@ -37,6 +38,7 @@
 接下来，我将帮助您编写两个 Python 脚本:
 
 1.  一个是提取和量化数据集中的人脸
+
 2.  另一个是*聚类面部，*其中每个结果聚类(理想地)代表一个*独特的个体*
 
 从那里，我们将在一个样本数据集上运行我们的面部聚类管道，并检查结果。
@@ -48,9 +50,13 @@
 作为快速分解，这里是您在 Python 环境中需要的一切:
 
 *   [OpenCV](https://pyimagesearch.com/opencv-tutorials-resources-guides/)
+
 *   [dlib](http://dlib.net/)
+
 *   [人脸识别](https://github.com/ageitgey/face_recognition)
+
 *   [imutils](https://github.com/jrosebr1/imutils)
+
 *   [scikit-learn](http://scikit-learn.org/)
 
 如果你有一个 GPU，你会想要安装带有 CUDA 绑定的 dlib，这也在之前的文章中描述过。
@@ -62,9 +68,13 @@
 正如你从上面的**图 1** 中看到的，我收集了五名足球运动员的数据集，包括:
 
 *   [穆罕默德·萨拉赫](https://en.wikipedia.org/wiki/Mohamed_Salah)
+
 *   小内马尔
+
 *   克里斯蒂亚诺·罗纳尔多
+
 *   莱昂内尔·梅西
+
 *   路易斯·苏亚雷斯
 
 数据集中总共有 129 幅图像。
@@ -81,27 +91,29 @@
 $ tree --dirsfirst
 .
 ├── dataset [129 entries]
-│   ├── 00000000.jpg
-│   ├── 00000001.jpg
-│   ├── 00000002.jpg
-│   ├── ...
-│   ├── 00000126.jpg
-│   ├── 00000127.jpg
-│   └── 00000128.jpg
+│   ├── 00000000.jpg
+│   ├── 00000001.jpg
+│   ├── 00000002.jpg
+│   ├── ...
+│   ├── 00000126.jpg
+│   ├── 00000127.jpg
+│   └── 00000128.jpg
 ├── encode_faces.py
 ├── encodings.pickle
 └── cluster_faces.py
 
 1 directory, 132 files
-
 ```
 
 我们的项目有一个目录和三个文件:
 
-*   包含了我们五个足球运动员的 129 张照片。请注意，在上面的输出中，文件名或另一个文件中没有标识每个图像中的人的标识信息。仅仅根据文件名，不可能知道哪个足球运动员在哪个图像中。我们将设计一个人脸聚类算法来识别数据集中相似和唯一的人脸。
-*   这是我们的第一个脚本——它为数据集中的所有人脸计算人脸嵌入，并输出一个序列化的编码文件。
+*   `dataset` 包含了我们五个足球运动员的 129 张照片。请注意，在上面的输出中，文件名或另一个文件中没有标识每个图像中的人的标识信息。仅仅根据文件名，不可能知道哪个足球运动员在哪个图像中。我们将设计一个人脸聚类算法来识别数据集中相似和唯一的人脸。
+
+*   `encode_faces.py` 这是我们的第一个脚本——它为数据集中的所有人脸计算人脸嵌入，并输出一个序列化的编码文件。
+
 *   `encodings.pickle`:我们的脸嵌入序列化泡菜文件。
-*   神奇的事情发生在这个脚本中，我们将相似的脸聚集在一起，并理想地找出离群值。
+
+*   `cluster_faces.py` 神奇的事情发生在这个脚本中，我们将相似的脸聚集在一起，并理想地找出离群值。
 
 ### 通过深度学习对人脸进行编码
 
@@ -112,6 +124,7 @@ $ tree --dirsfirst
 在对一组人脸进行聚类之前，我们首先需要对它们进行量化。这个量化面部的过程将使用深度神经网络来完成，该深度神经网络负责:
 
 *   接受输入图像
+
 *   以及输出量化面部的 128 维特征向量
 
 我讨论了这个深度神经网络是如何工作的，以及它是如何在我的[之前的人脸识别帖子](https://pyimagesearch.com/2018/06/18/face-recognition-with-opencv-python-and-deep-learning/)中被训练的，所以如果你对网络本身有任何问题，请务必参考它。我们的`encode_faces.py`脚本将包含用于提取每张人脸的 128 维特征向量表示的所有代码。
@@ -130,31 +143,33 @@ import os
 # construct the argument parser and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--dataset", required=True,
-	help="path to input directory of faces + images")
+    help="path to input directory of faces + images")
 ap.add_argument("-e", "--encodings", required=True,
-	help="path to serialized db of facial encodings")
+    help="path to serialized db of facial encodings")
 ap.add_argument("-d", "--detection-method", type=str, default="cnn",
-	help="face detection model to use: either `hog` or `cnn`")
+    help="face detection model to use: either `hog` or `cnn`")
 args = vars(ap.parse_args())
-
 ```
 
 我们需要的包在**线 2-7** 导入。注意到:
 
-*   从我的 [imutils](https://github.com/jrosebr1/imutils/blob/master/imutils/paths.py) 包里
-*   `face_recognition`由[亚当·盖特基](https://github.com/ageitgey/face_recognition)，一位 **[PyImageConf2018](https://www.pyimageconf.com/)** 主讲
+*   `paths` 从我的 [imutils](https://github.com/jrosebr1/imutils/blob/master/imutils/paths.py) 包里
 
-从那里，我们将解析第 10-17 行****:**上的[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)**
+*   `face_recognition` 由[亚当·盖特基](https://github.com/ageitgey/face_recognition)，一位 **[PyImageConf2018](https://www.pyimageconf.com/)** 主讲
 
- ***   `--dataset`:人脸和图像输入目录的路径。
+从那里，我们将解析第 10-17 行**上的[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)**
+
+*   `--dataset`:人脸和图像输入目录的路径。
+
 *   `--encodings`:包含面部编码的输出序列化 pickle 文件的路径。
+
 *   `--detection-method`:在量化人脸之前，您可以使用卷积神经网络(CNN)或梯度方向直方图(HOG)方法来检测输入图像中的人脸。CNN 方法更准确(但较慢)，而 HOG 方法更快(但不太准确)。
 
 如果你不熟悉命令行参数以及如何使用它们，请参考我的[上一篇文章](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)。
 
 我还会提到，如果你认为这个脚本运行缓慢，或者你想在没有 GPU 的情况下实时运行面部聚类帖子，你绝对应该*将`--detection-method`设置为`hog`而不是`cnn`。虽然 CNN 人脸检测器更准确，但如果没有 GPU，它的速度太慢，无法实时运行。*
 
- *让我们获取输入数据集中所有图像的路径:
+让我们获取输入数据集中所有图像的路径:
 
 ```py
 # grab the paths to the input images in our dataset, then initialize
@@ -162,7 +177,6 @@ args = vars(ap.parse_args())
 print("[INFO] quantifying faces...")
 imagePaths = list(paths.list_images(args["dataset"]))
 data = []
-
 ```
 
 在第 22 行的**上，我们使用命令行参数中提供的数据集路径创建了数据集中所有`imagePaths`的列表。**
@@ -174,14 +188,13 @@ data = []
 ```py
 # loop over the image paths
 for (i, imagePath) in enumerate(imagePaths):
-	# load the input image and convert it from RGB (OpenCV ordering)
-	# to dlib ordering (RGB)
-	print("[INFO] processing image {}/{}".format(i + 1,
-		len(imagePaths)))
-	print(imagePath)
-	image = cv2.imread(imagePath)
-	rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
+    # load the input image and convert it from RGB (OpenCV ordering)
+    # to dlib ordering (RGB)
+    print("[INFO] processing image {}/{}".format(i + 1,
+        len(imagePaths)))
+    print(imagePath)
+    image = cv2.imread(imagePath)
+    rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 ```
 
 在**线 26** 上，我们开始在`imagePaths`上循环，并继续装载`image` ( **线 32** )。然后我们在`image`中交换颜色通道，因为 dlib 采用`rgb`排序，而不是 OpenCV 的默认 BGR。(**第 33 行**)。
@@ -189,11 +202,10 @@ for (i, imagePath) in enumerate(imagePaths):
 现在图像已经被处理了，让我们检测所有的脸并且抓取它们的边界框坐标:
 
 ```py
-	# detect the (x, y)-coordinates of the bounding boxes
-	# corresponding to each face in the input image
-	boxes = face_recognition.face_locations(rgb,
-		model=args["detection_method"])
-
+    # detect the (x, y)-coordinates of the bounding boxes
+    # corresponding to each face in the input image
+    boxes = face_recognition.face_locations(rgb,
+        model=args["detection_method"])
 ```
 
 我们必须*检测*一张脸在图像中的实际位置*，然后*才能量化它。该检测发生在**线 37 和 38** 上。你会注意到`face_recognition` API 非常容易使用。
@@ -203,15 +215,14 @@ for (i, imagePath) in enumerate(imagePaths):
 让我们来看看这个剧本的“精髓”。在下一个模块中，我们将计算面部编码:
 
 ```py
-	# compute the facial embedding for the face
-	encodings = face_recognition.face_encodings(rgb, boxes)
+    # compute the facial embedding for the face
+    encodings = face_recognition.face_encodings(rgb, boxes)
 
-	# build a dictionary of the image path, bounding box location,
-	# and facial encodings for the current image
-	d = [{"imagePath": imagePath, "loc": box, "encoding": enc}
-		for (box, enc) in zip(boxes, encodings)]
-	data.extend(d)
-
+    # build a dictionary of the image path, bounding box location,
+    # and facial encodings for the current image
+    d = [{"imagePath": imagePath, "loc": box, "encoding": enc}
+        for (box, enc) in zip(boxes, encodings)]
+    data.extend(d)
 ```
 
 这里，我们为在`rgb`图像中检测到的每个人脸计算 128 维人脸`encodings`(**线 41** )。
@@ -219,7 +230,9 @@ for (i, imagePath) in enumerate(imagePaths):
 对于每个检测到的人脸+编码，我们构建一个字典(**第 45 行和第 46 行**)，包括:
 
 1.  输入图像的路径
+
 2.  图像中人脸的位置(即边界框)
+
 3.  128-d 编码本身
 
 然后我们将词典添加到我们的`data`列表中(**第 47 行**)。**稍后当我们想要可视化哪些人脸属于哪个聚类时，我们将使用这些信息。**
@@ -232,7 +245,6 @@ print("[INFO] serializing encodings...")
 f = open(args["encodings"], "wb")
 f.write(pickle.dumps(data))
 f.close()
-
 ```
 
 使用我们的命令行参数`args["encodings"]`作为路径+文件名，我们将数据列表作为序列化的 pickle 文件写入磁盘(**第 51-53 行**)。
@@ -262,7 +274,6 @@ dataset/00000021.jpg
 [INFO] processing image 129/129
 dataset/00000035.jpg
 [INFO] serializing encodings...
-
 ```
 
 这个过程可能需要一段时间，您可以使用终端输出来跟踪进度。
@@ -277,16 +288,20 @@ dataset/00000035.jpg
 
 我们希望每个独特的个体都有自己独立的集群。
 
-问题是，很多聚类算法如 [k-means](https://en.wikipedia.org/wiki/K-means_clustering) 和[层次凝聚聚类](https://en.wikipedia.org/wiki/Hierarchical_clustering)，都要求我们提前指定要寻找的聚类数*。*
 
-对于这个例子，我们知道只有五名足球运动员——但是在现实世界的应用程序中，您可能*不*知道一个数据集中有多少不同的个体。
 
-因此，我们需要使用一个基于密度或基于图的聚类算法，它不仅可以*聚类*数据点，还可以*根据数据的密度确定聚类的数量*。
+# 人脸聚类：使用 Python 和深度学习
 
-对于人脸聚类，我推荐两种算法:
+问题是，很多聚类算法如 [k-means](https://en.wikipedia.org/wiki/K-means_clustering) 和[层次凝聚聚类](https://en.wikipedia.org/wiki/Hierarchical_clustering)，都要求我们提前指定要寻找的聚类数。
 
-1.  具有噪声的应用的基于密度的空间聚类( [DBSCAN](https://en.wikipedia.org/wiki/DBSCAN) )
-2.  [窃窃私语群集](https://en.wikipedia.org/wiki/Chinese_Whispers_(clustering_method))
+对于这个例子，我们知道只有五名足球运动员——但是在现实世界的应用程序中，您可能不知道一个数据集中有多少不同的个体。
+
+因此，我们需要使用一个基于密度或基于图的聚类算法，它不仅可以聚类数据点，还可以根据数据的密度确定聚类的数量。
+
+对于人脸聚类，我推荐两种算法：
+
+1. 具有噪声的应用的基于密度的空间聚类（[DBSCAN](https://en.wikipedia.org/wiki/DBSCAN)）
+2. [窃窃私语群集](https://en.wikipedia.org/wiki/Chinese_Whispers_(clustering_method))
 
 我们将在本教程中使用 DBSCAN，因为我们的数据集相对较小。对于真正的大规模数据集，你应该考虑使用中文耳语算法，因为它在时间上是线性的。
 
@@ -294,9 +309,11 @@ DBSCAN 算法的工作原理是将紧密封装在一个 *N* 维空间中的点�
 
 DBSCAN 还自然地处理异常值，如果它们落在“最近的邻居”距离很远的低密度区域，就标记它们。
 
+## 使用 DBSCAN 实现面部聚类
+
 让我们继续使用 DBSCAN 实现面部聚类。
 
-打开一个新文件，将其命名为`cluster_faces.py`，并插入以下代码:
+打开一个新文件，将其命名为`cluster_faces.py`，并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -314,21 +331,20 @@ ap.add_argument("-e", "--encodings", required=True,
 ap.add_argument("-j", "--jobs", type=int, default=-1,
 	help="# of parallel jobs to run (-1 will use all CPUs)")
 args = vars(ap.parse_args())
-
 ```
 
-DBSCAN 内置于 scikit-learn 中。我们在第 2 行的**上导入 DBSCAN 实现。**
+DBSCAN 内置于 scikit-learn 中。我们在第 2 行导入 DBSCAN 实现。
 
-我们也从**线 3** 上的`imutils`导入`build_montages`模块。我们将使用这个函数为每个集群建立一个“人脸蒙太奇”。如果你对图像剪辑感兴趣，一定要看看我之前关于 OpenCV 的 *[图像剪辑的帖子。](https://pyimagesearch.com/2017/05/29/montages-with-opencv/)*
+我们也从第 3 行上的`imutils`导入`build_montages`模块。我们将使用这个函数为每个集群建立一个“人脸蒙太奇”。如果你对图像剪辑感兴趣，一定要看看我之前关于 OpenCV 的[图像剪辑的帖子](https://pyimagesearch.com/2017/05/29/montages-with-opencv/)。
 
 我们的其他进口产品应该对第 4-7 行相当熟悉。
 
-让我们解析两个命令行参数:
+让我们解析两个命令行参数：
 
-*   `--encodings`:我们在前面的脚本中生成的编码 pickle 文件的路径。
-*   `--jobs` : DBSCAN 是多线程的，可以将一个参数传递给包含要运行的并行作业数量的构造函数。值`-1`将使用所有可用的 CPU(也是这个命令行参数的默认值)。
+- `--encodings`：我们在前面的脚本中生成的编码 pickle 文件的路径。
+- `--jobs`：DBSCAN 是多线程的，可以将一个参数传递给包含要运行的并行作业数量的构造函数。值`-1`将使用所有可用的 CPU（也是这个命令行参数的默认值）。
 
-让我们加载面部嵌入数据:
+让我们加载面部嵌入数据：
 
 ```py
 # load the serialized face encodings + bounding box locations from
@@ -338,16 +354,15 @@ print("[INFO] loading encodings...")
 data = pickle.loads(open(args["encodings"], "rb").read())
 data = np.array(data)
 encodings = [d["encoding"] for d in data]
-
 ```
 
-在这个街区，我们已经:
+在这个街区，我们已经：
 
-*   从磁盘加载面部编码`data`(**第 21 行**)。
-*   将`data`组织成一个 NumPy 数组(**第 22 行**)。
-*   从`data`中提取 128-d `encodings`，将它们放入一个列表中(**第 23 行**)。
+- 从磁盘加载面部编码`data`（第 21 行）。
+- 将`data`组织成一个 NumPy 数组（第 22 行）。
+- 从`data`中提取 128-d `encodings`，将它们放入一个列表中（第 23 行）。
 
-现在我们可以在下一个代码块中聚集`encodings`:
+现在我们可以在下一个代码块中聚集`encodings`：
 
 ```py
 # cluster the embeddings
@@ -359,24 +374,23 @@ clt.fit(encodings)
 labelIDs = np.unique(clt.labels_)
 numUniqueFaces = len(np.where(labelIDs > -1)[0])
 print("[INFO] # unique faces: {}".format(numUniqueFaces))
-
 ```
 
-为了让 ***对编码*** 进行聚类，我们只需创建一个`DBSCAN`对象，然后在`encodings`本身上`fit`模型(**第 27 行和第 28 行**)。
+为了让对编码进行聚类，我们只需创建一个`DBSCAN`对象，然后在`encodings`本身上`fit`模型（第 27 行和第 28 行）。
 
 没有比这更简单的了！
 
 现在让我们来确定在数据集中找到的独特面孔！
 
-参考**第 31 行**，`clt.labels_`包含我们数据集中所有人脸的标签 ID(即每个人脸属于哪个聚类)。要找到唯一的面孔/唯一的标签 id，我们只需使用 NumPy 的`unique`函数。结果是一个独特的`labelIDs`列表。
+参考第 31 行，`clt.labels_`包含我们数据集中所有人脸的标签 ID（即每个人脸属于哪个聚类）。要找到唯一的面孔/唯一的标签 id，我们只需使用 NumPy 的`unique`函数。结果是一个独特的`labelIDs`列表。
 
-在第 32 行的**上，我们数着`numUniqueFaces`。在`labelIDs`中可能存在值`-1`——该值对应于“离群值”类，其中 128-d 嵌入离任何其他聚类太远而不能添加到它。这种点被称为“异常值”，并且可能值得检查或者基于面部聚类的应用而简单地丢弃。**
+在第 32 行，我们数着`numUniqueFaces`。在`labelIDs`中可能存在值`-1`——该值对应于“离群值”类，其中 128-d 嵌入离任何其他聚类太远而不能添加到它。这种点被称为“异常值”，并且可能值得检查或者基于面部聚类的应用而简单地丢弃。
 
-在我们的例子中，我们在这个计数中排除了负数`labelIDs`,因为我们知道我们的数据集只包含 5 个人的图像。你是否做出这样的假设在很大程度上取决于你的项目。
+在我们的例子中，我们在这个计数中排除了负数`labelIDs`，因为我们知道我们的数据集只包含 5 个人的图像。你是否做出这样的假设在很大程度上取决于你的项目。
 
-我们的*接下来的三个代码块*的目标是在我们的数据集中生成独特的足球/五人制足球运动员的面部蒙太奇。
+我们的接下来的三个代码块的目标是在我们的数据集中生成独特的足球/五人制足球运动员的面部蒙太奇。
 
-我们通过循环所有独特的`labelIDs`来开始这个过程:
+我们通过循环所有独特的`labelIDs`来开始这个过程：
 
 ```py
 # loop over the unique face integers
@@ -391,12 +405,11 @@ for labelID in labelIDs:
 
 	# initialize the list of faces to include in the montage
 	faces = []
-
 ```
 
-在**第 41-43 行**中，我们找到当前`labelID`的所有索引，然后随机抽取最多 25 张图像包含在蒙太奇中。
+在第 41-43 行中，我们找到当前`labelID`的所有索引，然后随机抽取最多 25 张图像包含在蒙太奇中。
 
-`faces`列表将包括面部图像本身(**第 46 行**)。我们需要另一个循环来填充这个列表:
+`faces`列表将包括面部图像本身（第 46 行）。我们需要另一个循环来填充这个列表：
 
 ```py
 	# loop over the sampled indexes
@@ -410,17 +423,16 @@ for labelID in labelIDs:
 		# faces montage list
 		face = cv2.resize(face, (96, 96))
 		faces.append(face)
-
 ```
 
-我们在第 49 行的**开始循环我们随机样本中的所有`idxs`。**
+我们在第 49 行开始循环我们随机样本中的所有`idxs`。
 
-在循环的第一部分，我们:
+在循环的第一部分，我们：
 
-*   从磁盘中加载`image`并使用在我们的面部嵌入步骤中找到的边界框坐标提取`face` ROI ( **第 51-53 行**)。
-*   将脸部大小调整为固定的 *96×96* ( **第 57 行**)，这样我们就可以将它添加到用于可视化每个集群的`faces`蒙太奇(**第 58 行**)中。
+- 从磁盘中加载`image`并使用在我们的面部嵌入步骤中找到的边界框坐标提取`face` ROI（第 51-53 行）。
+- 将脸部大小调整为固定的 *96×96*（第 57 行），这样我们就可以将它添加到用于可视化每个集群的`faces`蒙太奇（第 58 行）中。
 
-为了完成我们的顶级循环，让我们构建蒙太奇并将其显示到屏幕上:
+为了完成我们的顶级循环，让我们构建蒙太奇并将其显示到屏幕上：
 
 ```py
 	# create a montage using 96x96 "tiles" with 5 rows and 5 columns
@@ -431,20 +443,19 @@ for labelID in labelIDs:
 	title = "Unknown Faces" if labelID == -1 else title
 	cv2.imshow(title, montage)
 	cv2.waitKey(0)
-
 ```
 
-我们使用 [imutils](https://github.com/jrosebr1/imutils/blob/ad3a7ac220d09a5d1875cd5b0f0720bae60dd572/imutils/convenience.py#L173) 的`build_montages`函数生成包含`faces` ( **行 61** )的 *5×5* 网格的单幅图像`montage`。
+我们使用 [imutils](https://github.com/jrosebr1/imutils/blob/ad3a7ac220d09a5d1875cd5b0f0720bae60dd572/imutils/convenience.py#L173) 的`build_montages`函数生成包含`faces`（行 61）的 *5×5* 网格的单幅图像`montage`。
 
-从那里，我们`title`窗口(**第 64 行和第 65 行**)，然后在我们的屏幕上显示窗口中的`montage`。
+从那里，我们`title`窗口（第 64 行和第 65 行），然后在我们的屏幕上显示窗口中的`montage`。
 
 只要 OpenCV 打开的窗口是打开的，你就可以按一个键来显示下一个人脸聚类蒙太奇。
 
-### 人脸聚类结果
+## 人脸聚类结果
 
-请务必使用这篇博文的 ***【下载】*** 部分来下载运行这个脚本所需的代码和数据。
+请务必使用这篇博文的下载部分来下载运行这个脚本所需的代码和数据。
 
-这个脚本只需要一个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)——编码文件的路径。要为足球运动员执行面部聚类，只需在终端中输入以下命令:
+这个脚本只需要一个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)——编码文件的路径。要为足球运动员执行面部聚类，只需在终端中输入以下命令：
 
 ```py
 $ python cluster_faces.py --encodings encodings.pickle
@@ -457,40 +468,39 @@ $ python cluster_faces.py --encodings encodings.pickle
 [INFO] faces for face ID: 2
 [INFO] faces for face ID: 3
 [INFO] faces for face ID: 4
-
 ```
 
-识别五个面部聚类类别。-1 的面 ID 包含找到的任何离群值。你会在屏幕上看到集群蒙太奇。要生成下一个面部聚类蒙太奇，只需按一个键(窗口处于焦点状态，以便 OpenCV 的 highgui 模块可以捕获您的按键)。
+识别五个面部聚类类别。-1 的面 ID 包含找到的任何离群值。你会在屏幕上看到集群蒙太奇。要生成下一个面部聚类蒙太奇，只需按一个键（窗口处于焦点状态，以便 OpenCV 的 highgui 模块可以捕获您的按键）。
 
-以下是从我们的 128 维面部嵌入和数据库扫描聚类算法中生成的面部聚类:
+以下是从我们的 128 维面部嵌入和数据库扫描聚类算法中生成的面部聚类：
 
 [![](img/c08beec5adac1fec0aa8186714e637ca.png)](https://pyimagesearch.com/wp-content/uploads/2018/07/face_clustering_id_0.jpg)
 
-**图 3:** 用 Python 进行人脸聚类对世界杯球员小内马尔的相似人脸进行分组
+**图 3：** 用 Python 进行人脸聚类对世界杯球员小内马尔的相似人脸进行分组
 
 [![](img/13503dc9fef2d682b10b8de07a1d28eb.png)](https://pyimagesearch.com/wp-content/uploads/2018/07/face_clustering_id_1.jpg)
 
-**图 4:** 在用 Python 脚本运行我们的人脸聚类后，梅西的人脸图像由于相似而被分组在一起。
+**图 4：** 在用 Python 脚本运行我们的人脸聚类后，梅西的人脸图像由于相似而被分组在一起。
 
 [![](img/46a5ff09d2145f8793acf33137ceae80.png)](https://pyimagesearch.com/wp-content/uploads/2018/07/face_clustering_id_2.jpg)
 
-**图 5:** 人脸聚类通过 Python 和 face_recognition 库识别出 2018 世界杯球员穆罕默德·萨拉赫的聚类。
+**图 5：** 人脸聚类通过 Python 和 face_recognition 库识别出 2018 世界杯球员穆罕默德·萨拉赫的聚类。
 
 [![](img/d19576a1281bd2167e409f2dd34af898.png)](https://pyimagesearch.com/wp-content/uploads/2018/07/face_clustering_id_3.jpg)
 
-**图 6:** 我们的 Python 人脸聚类脚本可以让我们找到相似的人脸图片，识别离群点。在这种情况下，我们发现了 2018 世界杯球员路易斯·苏亚雷斯的类似图片。
+**图 6：** 我们的 Python 人脸聚类脚本可以让我们找到相似的人脸图片，识别离群点。在这种情况下，我们发现了 2018 世界杯球员路易斯·苏亚雷斯的类似图片。
 
 [![](img/b803bbe096e8508a846c4e352eda4e2d.png)](https://pyimagesearch.com/wp-content/uploads/2018/07/face_clustering_id_4.jpg)
 
-**图 7:**c 罗是 2018 世界杯足球运动员。克里斯蒂亚诺的所有 25 张照片被我们的 Python 人脸聚类脚本分组在一起。
+**图 7：** c 罗是 2018 世界杯足球运动员。克里斯蒂亚诺的所有 25 张照片被我们的 Python 人脸聚类脚本分组在一起。
 
-最后，未知的面孔出现了(它实际上是首先显示的，但我最后在这里提供评论):
+最后，未知的面孔出现了（它实际上是首先显示的，但我最后在这里提供评论）：
 
 [![](img/4748c896980cf3c03e941f93cd157cf4.png)](https://pyimagesearch.com/wp-content/uploads/2018/07/face_clustering_id_neg_1.jpg)
 
-**Figure 8:** This picture of Lionel Messi didn’t get clustered together and is presented as an “Unknown face” as it does not belong to any other cluster. Our Python face clustering algorithm did a reasonably good job clustering images and only mis-clustered this face picture.
+**图 8：** 这张莱昂内尔·梅西的照片没有被聚类在一起，并作为“未知面孔”呈现，因为它不属于任何其他聚类。我们的 Python 人脸聚类算法在聚类图像方面做得相当好，只有这张人脸照片被错误聚类。
 
-在我们的数据集中的 5 个人的 129 个图像中，只有一个*单个*人脸没有被分组到现有的聚类中(**图 8**；莱昂内尔·梅西)。
+在我们的数据集中的 5 个人的 129 个图像中，只有一个单一人脸没有被分组到现有的聚类中（图 8；莱昂内尔·梅西）。
 
 我们的无监督学习 DBSCAN 方法生成了五组数据。不幸的是，莱昂内尔·梅西的一张照片没有与他的其他照片聚集在一起，但总的来说，这种方法非常有效。
 
@@ -500,22 +510,22 @@ $ python cluster_faces.py --encodings encodings.pickle
 
 在今天的博文中，你学习了如何使用 Python 和深度学习来执行人脸聚类。
 
-与人脸识别不同，人脸识别是一个**监督学习**任务，人脸聚类是一个**非监督学习**任务。
+与人脸识别不同，人脸识别是一个监督学习任务，人脸聚类是一个非监督学习任务。
 
-有了人脸识别，我们同时拥有了:
+有了人脸识别，我们同时拥有了：
 
-1.  人们的*面孔*
-2.  以及它们的*名*(即类别标签)
+1. 人们的面孔
+2. 以及它们的名（即类别标签）
 
 但是在人脸聚类中，我们只有人脸，也没有相应的名字。缺乏名称/类别标签，我们只能利用无监督的学习算法，在这种情况下，聚类技术。
 
-为了将真实的人脸分组，我们选择使用 [DBSCAN 算法](https://en.wikipedia.org/wiki/DBSCAN)。也可以使用其他聚类算法——Davis King(dlib 的创建者)建议使用[中文耳语算法](https://en.wikipedia.org/wiki/Chinese_Whispers_(clustering_method))。
+为了将真实的人脸分组，我们选择使用 [DBSCAN 算法](https://en.wikipedia.org/wiki/DBSCAN)。也可以使用其他聚类算法——Davis King（dlib 的创建者）建议使用[中文耳语算法](https://en.wikipedia.org/wiki/Chinese_Whispers_(clustering_method))。
 
-要了解更多关于人脸识别和计算机视觉+人脸应用的信息，请务必参考本系列的前两篇博文:
+要了解更多关于人脸识别和计算机视觉+人脸应用的信息，请务必参考本系列的前两篇博文：
 
-*   [*人脸识别用 OpenCV、Python 和深度学习*](https://pyimagesearch.com/2018/06/18/face-recognition-with-opencv-python-and-deep-learning/)
-*   [*如何构建自定义人脸识别数据集*](https://pyimagesearch.com/2018/06/11/how-to-build-a-custom-face-recognition-dataset/)
+- [人脸识别用 OpenCV、Python 和深度学习](https://pyimagesearch.com/2018/06/18/face-recognition-with-opencv-python-and-deep-learning/)
+- [如何构建自定义人脸识别数据集](https://pyimagesearch.com/2018/06/11/how-to-build-a-custom-face-recognition-dataset/)
 
 我希望你喜欢今天的帖子！
 
-**在 PyImageSearch 博客上发布新的博文时，我们会通知您，*请在下面的表格中输入您的电子邮件地址！******
+在 PyImageSearch 博客上发布新的博文时，我们会通知您，请在下面的表格中输入您的电子邮件地址！

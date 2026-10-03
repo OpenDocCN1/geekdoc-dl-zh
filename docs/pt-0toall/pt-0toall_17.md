@@ -1,9 +1,8 @@
-# 13.1 循环神经网络分类基础
 
 # 13.1 循环神经网络分类基础
 
 ```
- # Original code is from https://github.com/spro/practical-pytorch
+# Original code is from https://github.com/spro/practical-pytorch
 import time
 import math
 import torch
@@ -91,5 +90,5 @@ if __name__ == '__main__':
 
     inputs = make_variables(names)
     out = classifier(inputs)
-    print("batch in", inputs.size(), "batch out", out.size()) 
+    print("batch in", inputs.size(), "batch out", out.size())
 ```

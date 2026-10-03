@@ -1,3 +1,4 @@
+
 # 2020 年十大计算机视觉论文
 
 > 原文：<https://pub.towardsai.net/top-10-computer-vision-papers-2020-aa606985f688?source=collection_archive---------0----------------------->
@@ -10,7 +11,7 @@
 
 即使今年世界上发生了这么多事情，我们仍然有机会看到许多惊人的研究成果问世。尤其是在人工智能领域，更准确地说是计算机视觉领域。此外，今年还强调了许多重要的方面，如伦理方面、重要的偏见等等。人工智能和我们对人脑及其与人工智能的联系的理解正在不断发展，在不久的将来显示出有前途的应用，这一点我肯定会谈到。
 
-这里是我今年在计算机视觉领域最有趣的 10 篇研究论文，以防你错过其中的任何一篇。简而言之，它基本上是一个由**在人工智能和 CV** 方面的最新突破组成的列表，带有**清晰的视频解释**、**链接到更深入的文章**，以及**代码**(如果适用)。享受阅读，如果我错过了任何重要的论文，请在评论中告诉我，或者直接在 [LinkedIn](https://www.linkedin.com/in/whats-ai/) 上联系我！
+这里是我今年在计算机视觉领域最有趣的 10 篇研究论文，以防你错过其中的任何一篇。简而言之，它基本上是一个由**在人工智能和 CV** 方面的最新突破组成的列表，带有**清晰的视频解释**、**链接到更深入的文章**，以及**代码**（如果适用）。享受阅读，如果我错过了任何重要的论文，请在评论中告诉我，或者直接在 [LinkedIn](https://www.linkedin.com/in/whats-ai/) 上联系我！
 
 本文末尾列出了每篇论文的完整参考资料。
 
@@ -34,7 +35,7 @@ medium.com](https://medium.com/towards-artificial-intelligence/this-ai-removes-t
 
 # [支持可审计自治的神经回路策略](https://www.nature.com/articles/s42256-020-00237-3.epdf?sharing_token=xHsXBg2SoR9l8XdbXeGSqtRgN0jAjWel9jnR3ZoTv0PbS_e49wmlSXvnXIRQ7wyir5MOFK7XBfQ8sxCtVjc7zD1lWeQB5kHoRr4BAmDEU0_1-UN5qHD5nXYVQyq5BrRV_tFa3_FZjs4LBHt-yebsG4eQcOnNsG4BenK3CmBRFLk%3D) [2]
 
-来自澳大利亚 IST 大学和麻省理工学院的研究人员使用一种新的人工智能系统成功训练了一辆自动驾驶汽车，该系统基于微小动物的大脑，如蛲虫。与流行的深度神经网络(如 Inceptions、Resnets 或 VGG)所需的数百万个神经元相比，他们只需要几个神经元就能控制自动驾驶汽车。他们的网络能够只用 75 000 个参数完全控制一辆汽车，由 19 个控制神经元组成，而不是数百万个！
+来自澳大利亚 IST 大学和麻省理工学院的研究人员使用一种新的人工智能系统成功训练了一辆自动驾驶汽车，该系统基于微小动物的大脑，如蛲虫。与流行的深度神经网络（如 Inceptions、Resnets 或 VGG）所需的数百万个神经元相比，他们只需要几个神经元就能控制自动驾驶汽车。他们的网络能够只用 75 000 个参数完全控制一辆汽车，由 19 个控制神经元组成，而不是数百万个！
 
 [](https://medium.com/towards-artificial-intelligence/a-new-brain-inspired-intelligent-system-drives-a-car-using-only-19-control-neurons-1ed127107db9) [## 一个新的大脑启发的智能系统只用 19 个控制神经元来驾驶汽车！
 
@@ -45,6 +46,7 @@ medium.com](https://medium.com/towards-artificial-intelligence/a-new-brain-inspi
 [点击此处获取 NCP 代码](https://github.com/mlech26l/keras-ncp)
 
 # [神经:神经反射和可见度场
+
 用于重新照明和视图合成](https://people.eecs.berkeley.edu/~pratul/nerv/)【3】
 
 这种新方法能够生成完整的三维场景，并具有决定场景照明的能力。与以前的方法相比，所有这些只需要非常有限的计算成本和惊人的结果。
@@ -72,6 +74,7 @@ medium.com](https://medium.com/what-is-artificial-intelligence/the-yolov4-algori
 # [脉冲:通过生成模型的潜在空间探索进行自我监督的照片上采样](https://arxiv.org/abs/2003.03808) [5]
 
 这种新算法将模糊图像转换成高分辨率图像！
+
 它可以拍摄超低分辨率的 16x16 图像，并将其变成 1080p 高清人脸！你不相信我？然后你可以像我一样做，在一分钟之内在自己身上试试！但首先，让我们看看他们是如何做到的。
 
 [](https://medium.com/what-is-artificial-intelligence/this-ai-makes-blurry-faces-look-60-times-sharper-7fcd3b820910) [## 这种人工智能使模糊的脸看起来清晰 60 倍
@@ -156,55 +159,43 @@ medium.com](https://medium.com/towards-artificial-intelligence/old-photo-restora
 
 # [实时人像抠图真的需要绿色屏幕吗？](https://arxiv.org/pdf/2011.11961.pdf)【加成 2】
 
-人体抠图是一项非常有趣的任务，目标是找到照片中的任何人，并从照片中移除背景。由于任务的复杂性，这真的很难实现，必须找到具有完美轮廓的人。在这篇文章中，我回顾了多年来使用的最佳技术和 2020 年 11 月 29 日发表的一种新颖的方法。许多技术正在使用基本的计算机视觉算法来完成这项任务，例如 GrabCut 算法，它速度极快，但不是很精确。
 
-[](https://medium.com/datadriveninvestor/high-quality-background-removal-without-green-screens-8e61c69de63) [## 没有绿屏的高质量背景消除
 
-### 这种新的背景去除技术可以从单个输入图像中提取一个人，而不需要绿色的…
+# 人体抠图与黑白照片彩色化：2020 年计算机视觉技术回顾
 
-medium.com](https://medium.com/datadriveninvestor/high-quality-background-removal-without-green-screens-8e61c69de63) 
+人体抠图是一项非常有趣的任务，目标是找到照片中的任何人，并从照片中移除背景。由于任务的复杂性，这真的很难实现，必须找到具有完美轮廓的人。在这篇文章中，我回顾了多年来使用的最佳技术和 2020 年 11 月 29 日发表的一种新颖的方法。许多技术正在使用基本的计算机视觉算法来完成这项任务，例如 `GrabCut` 算法，它速度极快，但不是很精确。
 
 [点击这里获取 MODNet 代码](https://github.com/ZHKKKe/MODNet)
 
-# 解除锁定【奖励 3】
+## 解除锁定【奖励 3】
 
-DeOldify 是一种彩色化和恢复旧黑白图像甚至电影胶片的技术。它是由一个人 Jason Antic 开发并更新的。这是现在最先进的黑白图像彩色化方法，一切都是开源的，但是我们一会儿会回到这个话题。
-
-[](https://medium.com/towards-artificial-intelligence/this-ai-can-colorize-your-black-white-photos-with-full-photorealistic-renders-deoldify-bf1eed5cb02a) [## 这个人工智能可以为你的黑白照片着色，呈现出真实的照片效果！(解密)
-
-### 这种方法被称为 DeOldify，几乎适用于任何图片。如果你不相信我，你甚至可以尝试一下…
-
-medium.com](https://medium.com/towards-artificial-intelligence/this-ai-can-colorize-your-black-white-photos-with-full-photorealistic-renders-deoldify-bf1eed5cb02a) 
+`DeOldify` 是一种彩色化和恢复旧黑白图像甚至电影胶片的技术。它是由一个人 Jason Antic 开发并更新的。这是现在最先进的黑白图像彩色化方法，一切都是开源的，但是我们一会儿会回到这个话题。
 
 [点击此处获取解除代码](https://github.com/jantic/DeOldify)
 
-# 结论
+## 结论
 
 如你所见，对于计算机视觉来说，这是极具洞察力的一年。我一定会报道 2021 年最令人兴奋和有趣的论文，如果你能参加这次冒险，我会很高兴的！如果你喜欢我的工作，并想了解最新的人工智能技术，你绝对应该在我的社交媒体频道上关注我。
 
-*   支持我的最好方式就是在 [**中**](https://medium.com/@whats-ai) 关注我。
-*   订阅我的 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。
-*   在[**LinkedIn**](https://www.linkedin.com/in/whats-ai/)**上关注我的项目。**
-*   一起学习 AI，加入我们的 [**Discord 社区**](https://discord.gg/learnaitogether) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！*
-*   订阅我的 [**简讯**](http://eepurl.com/huGLT5) ！
+- 支持我的最好方式就是在 [**中**](https://medium.com/@whats-ai) 关注我。
+- 订阅我的 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。
+- 在 [**LinkedIn**](https://www.linkedin.com/in/whats-ai/) 上关注我的项目。
+- 一起学习 AI，加入我们的 [**Discord 社区**](https://discord.gg/learnaitogether) ，分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！
+- 订阅我的 [**简讯**](http://eepurl.com/huGLT5) ！
 
-[***访问 GitHub 存储库中的完整列表***](https://github.com/louisfb01/Top-10-Computer-Vision-Papers-2020)
+[访问 GitHub 存储库中的完整列表](https://github.com/louisfb01/Top-10-Computer-Vision-Papers-2020)
 
-***在***[***Twitter(@ Whats _ AI)***](https://twitter.com/Whats_AI)***或***[***LinkedIn(Louis(What ' s AI)***](https://www.linkedin.com/in/whats-ai/)***如果分享文章！***
+在 [Twitter(@ Whats _ AI)](https://twitter.com/Whats_AI) 或 [LinkedIn(Louis(What ' s AI)](https://www.linkedin.com/in/whats-ai/) 上分享文章！
 
-# 如果你对人工智能研究感兴趣，这里有另一篇很棒的文章给你:
+### 如果你对人工智能研究感兴趣，这里有另一篇很棒的文章给你:
 
-[](https://medium.com/towards-artificial-intelligence/2020-a-year-full-of-amazing-ai-papers-a-review-c42fa07aff4b) [## 2020:充满惊人人工智能论文的一年——综述
+[2020:充满惊人人工智能论文的一年——综述](https://medium.com/towards-artificial-intelligence/2020-a-year-full-of-amazing-ai-papers-a-review-c42fa07aff4b)
 
-### 按发布日期排列的人工智能最新突破的精选列表，带有清晰的视频解释，链接到更多…
-
-medium.com](https://medium.com/towards-artificial-intelligence/2020-a-year-full-of-amazing-ai-papers-a-review-c42fa07aff4b) 
-
-# 论文参考
+## 论文参考
 
 [1] Akkaynak，Derya & Treibitz，程昕婷。(2019).一种从水下图像中去除水分的方法。1682–1691.10.1109/CVPR
 
-[2] Lechner，m .，Hasani，r .，Amini，A. *等*启用可审计自主性的神经回路策略。*国家机器智能* **2，**642–652(2020)。[https://doi.org/10.1038/s42256-020-00237-3](https://doi.org/10.1038/s42256-020-00237-3)
+[2] Lechner，m .，Hasani，r .，Amini，A. *等* 启用可审计自主性的神经回路策略。*国家机器智能* **2，** 642–652(2020)。[https://doi.org/10.1038/s42256-020-00237-3](https://doi.org/10.1038/s42256-020-00237-3)
 
 [3] P. P. Srinivasan、B. Deng、X. Zhang、M. Tancik、B. Mildenhall 和 J. T. Barron，“Nerv:用于重新照明和视图合成的神经反射和可见度场”，arXiv，2020 年。
 
@@ -214,16 +205,16 @@ medium.com](https://medium.com/towards-artificial-intelligence/2020-a-year-full-
 
 [6] M. Chen，a .，R. Child，J. Wu，H. Jun，D. Luan 和 I. Sutskever，“从像素进行生成性预训练”，载于第 37 届机器学习国际会议论文集，H. D. III 和 A. Singh 编辑。，爵士。机器学习研究会议录，第 119 卷，虚拟:PMLR，2020 年 7 月 13-18 日，第 1691-1703 页。【在线】。
 
-[7]陈世友、苏文伟、高、夏、傅，“深度人脸绘制:从草图深度生成人脸图像”，《美国计算机图形学学报》(2020 年美国计算机图形学学报)，第 39 卷，第 4 期，72:1–72:16，2020。可查:http://proceedings . MLR . press/v 119/Chen 20s . html
+[7] 陈世友、苏文伟、高、夏、傅，“深度人脸绘制:从草图深度生成人脸图像”，《美国计算机图形学学报》(2020 年美国计算机图形学学报)，第 39 卷，第 4 期，72:1–72:16，2020。可查:http://proceedings . MLR . press/v 119/Chen 20s . html
 
 [8] S. Saito，T. Simon，J. Saragih，和 H. Joo，Pifuhd:用于高分辨率 3d 人体数字化的多级像素对齐隐函数，2020 年。arXiv:2004.00452 [cs。简历】。
 
 [9] Z. Teed 和 J. Deng，Raft:用于光流的循环所有对场变换，2020 年。arXiv:2003.12039 [cs。简历】。
 
-[10]曾玉燕，傅俊杰，赵海峰，学习视频嵌入的联合时空变换，2020 .arXiv:2007.10247 [cs。简历】。
+[10] 曾玉燕，傅俊杰，赵海峰，学习视频嵌入的联合时空变换，2020 .arXiv:2007.10247 [cs。简历】。
 
-[附加 1]万，张，陈，张，陈，廖，文，2020。arXiv:2009.07047 [cs。简历】。
+[附加 1] 万，张，陈，张，陈，廖，文，2020。arXiv:2009.07047 [cs。简历】。
 
-[附加信息 2]柯志群、李克强、周永源、吴清源、毛晓东、严清源和刘瑞伟，“实时人像抠图真的需要绿色屏幕吗？”ArXiv，第 abs/2011.11961 卷，2020 年。
+[附加信息 2] 柯志群、李克强、周永源、吴清源、毛晓东、严清源和刘瑞伟，“实时人像抠图真的需要绿色屏幕吗？”ArXiv，第 abs/2011.11961 卷，2020 年。
 
-[奖金 3]贾森·安蒂奇，DeOldify，[https://github.com/jantic/DeOldify](https://github.com/jantic/DeOldify)的创造者
+[奖金 3] 贾森·安蒂奇，DeOldify，[https://github.com/jantic/DeOldify](https://github.com/jantic/DeOldify) 的创造者

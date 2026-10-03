@@ -1,3 +1,4 @@
+
 # 使用 Python 对 SAP HANA 表数据进行数据分析和预测的端到端模型
 
 > 原文：<https://pub.towardsai.net/end-to-end-model-of-data-analysis-prediction-using-python-on-sap-hana-table-data-800614d956ca?source=collection_archive---------1----------------------->
@@ -22,25 +23,16 @@ Python 在分析和数据科学中越来越受欢迎。它也是便携、免费�
 
 这一过程涉及的基本步骤是:
 
-1.检查 HANA 表数据，并在 HANA Studio/WEB IDE 中使用 SQL 进行分析。
+1. 检查 HANA 表数据，并在 HANA Studio/WEB IDE 中使用 SQL 进行分析。(确保您拥有对 SAP HANA 数据库中的表执行 DML 操作所需的权限。)
+2. 用 python 导入 `Pyodbc`，`Pandas`，`Sklearn`，`Matplotlib`，`seaborn` 库。
+3. 创建到 HANA 数据库的连接，并执行所需的 SQL。
+4. 将所有历史数据提取到数据框对象中，并使用 pandas 开始在 Python 中对其进行分析。
+5. 进行特征工程、数据清洗，然后将最终的一组独立变量输入到机器学习算法(随机森林)中，以预测因变量(利润)。
+6. 分析机器学习算法指标，并通过重复步骤 5 进行微调以获得更高的准确性。将机器学习算法指标存储在日志表中，并将历史数据的预测值更新到 HANA 表中。
+7. 对于新数据集，创建 python 程序，该程序使用 `Pyodbc` 连接读取新数据，预测因变量(利润),并更新用于报告的实际事务表。
+8. 安排此计划，并持续监控模型指标和预测值。
 
-(确保您拥有对 SAP HANA 数据库中的表执行 DML 操作所需的权限。)
-
-2.用 python 导入 Pyodbc，Pandas，Sklearn，Matplotlib，seaborn 库。
-
-3.创建到 HANA 数据库的连接，并执行所需的 SQL。
-
-4.将所有历史数据提取到数据框对象中，并使用 pandas 开始在 Python 中对其进行分析。
-
-5.进行特征工程、数据清洗，然后将最终的一组独立变量输入到机器学习算法(随机森林)中，以预测因变量(利润)。
-
-6.分析机器学习算法指标，并通过重复步骤 5 进行微调以获得更高的准确性。将机器学习算法指标存储在日志表中，并将历史数据的预测值更新到 HANA 表中。
-
-7.对于新数据集，创建 python 程序，该程序使用 Pyodbc 连接读取新数据，预测因变量(利润),并更新用于报告的实际事务表。
-
-8.安排此计划，并持续监控模型指标和预测值。
-
-## **1。** **检查 HANA 表数据并使用 SQL 进行分析**
+## 1. 检查 HANA 表数据并使用 SQL 进行分析
 
 我创建了两个表，一个包含实际的公司数据，用于存储交易数据。第二个存储机器学习算法的度量(例如:平均误差、R 平方、MAPE、RMSE、精确度等。)
 
@@ -62,21 +54,23 @@ Python 在分析和数据科学中越来越受欢迎。它也是便携、免费�
 
 让我们使用 HANA Studio 中的 SQL 和可用函数来分析数据，我们可以使用下面的 SQL 找到平均值、标准差、中值、最大值、最小值和空值计数。(您可以尝试所有措施)
 
+```
 **选择**状态，**总和**(利润)，**平均值**(利润)，**计数**(利润)，**最大值**(利润)，**计数** ( **截然不同的**利润)**为**“独特”， **stddev** (利润)，**最小值**(利润)，中位数(利润)，
 
 **sum**(**case****当** Profit **为** **NULL** **则**1**ELSE**0**END**)**为**【NULL 数】**来自**“模式”。【启动 _ 数据 2】**组** **由**状态**命令**由状态；
+```
 
 ![](img/557566f0ca3b5c4b91ae10f2c85c803f.png)
 
-## **2。** **在 python 中导入 Pyodbc、pandas、Sklearn 库**
+## 2. 在 python 中导入 Pyodbc、pandas、Sklearn 库
 
 现在我来说说 Python 脚本接口(Jupyter 或者 spyder)。
 
 导入所需的库。
 
-PYODBC 是一个开源 Python 模块，它使得访问 ODBC 数据库变得简单。它实现了 DB API 2.0 规范，但是打包了更方便的 Pythonic。使用 Pyodbc，您可以通过 odbc 驱动程序轻松地将 Python 应用程序连接到数据源。
+`PYODBC` 是一个开源 Python 模块，它使得访问 ODBC 数据库变得简单。它实现了 DB API 2.0 规范，但是打包了更方便的 Pythonic。使用 `Pyodbc`，您可以通过 odbc 驱动程序轻松地将 Python 应用程序连接到数据源。
 
-通常，Pyodbc 像任何其他 Python 包一样通过运行以下命令来安装:
+通常，`Pyodbc` 像任何其他 Python 包一样通过运行以下命令来安装:
 
 ```
 pip install Pyodbc
@@ -90,17 +84,17 @@ pip install Pyodbc
 conda install -c anaconda pyodbc
 ```
 
-有关 Pyodbc 的更多信息，请参见 Github Pyodbc Wiki 。
+有关 `Pyodbc` 的更多信息，请参见 Github Pyodbc Wiki 。
 
-Seaborn: Seaborn 是一个构建在 Matplotlib 之上的图形库。它可以让您的图表更漂亮，并有助于一些常见的数据可视化需求
+`Seaborn`: `Seaborn` 是一个构建在 `Matplotlib` 之上的图形库。它可以让您的图表更漂亮，并有助于一些常见的数据可视化需求
 
-Pandas 是一个开源的、BSD 许可的库，为 [Python](https://www.python.org/) 编程语言提供高性能、易于使用的数据结构和数据分析工具。
+`Pandas` 是一个开源的、BSD 许可的库，为 [Python](https://www.python.org/) 编程语言提供高性能、易于使用的数据结构和数据分析工具。
 
-Numpy: NumPy 是使用 Python 进行科学计算的基础包。除了其明显的科学用途，NumPy 还可以用作通用数据的高效多维容器
+`Numpy`: `NumPy` 是使用 Python 进行科学计算的基础包。除了其明显的科学用途，`NumPy` 还可以用作通用数据的高效多维容器
 
-Sklearn: Scikit-learn 通过 Python 中的一致接口提供了一系列监督和非监督学习算法。它具有各种[分类](https://en.wikipedia.org/wiki/Statistical_classification)、[回归](https://en.wikipedia.org/wiki/Regression_analysis)和[聚类](https://en.wikipedia.org/wiki/Cluster_analysis)算法，包括[支持向量机](https://en.wikipedia.org/wiki/Support_vector_machine)、[随机森林](https://en.wikipedia.org/wiki/Random_forests)、[梯度推进](https://en.wikipedia.org/wiki/Gradient_boosting)、 [k-means](https://en.wikipedia.org/wiki/K-means_clustering) 和 [DBSCAN](https://en.wikipedia.org/wiki/DBSCAN) ，并且设计用于与 Python 数值和科学库 [NumPy](https://en.wikipedia.org/wiki/NumPy) 和 [SciPy](https://en.wikipedia.org/wiki/SciPy) 互操作
+`Sklearn`: `Scikit-learn` 通过 Python 中的一致接口提供了一系列监督和非监督学习算法。它具有各种[分类](https://en.wikipedia.org/wiki/Statistical_classification)、[回归](https://en.wikipedia.org/wiki/Regression_analysis)和[聚类](https://en.wikipedia.org/wiki/Cluster_analysis)算法，包括[支持向量机](https://en.wikipedia.org/wiki/Support_vector_machine)、[随机森林](https://en.wikipedia.org/wiki/Random_forests)、[梯度推进](https://en.wikipedia.org/wiki/Gradient_boosting)、 [k-means](https://en.wikipedia.org/wiki/K-means_clustering) 和 [DBSCAN](https://en.wikipedia.org/wiki/DBSCAN) ，并且设计用于与 Python 数值和科学库 [NumPy](https://en.wikipedia.org/wiki/NumPy) 和 [SciPy](https://en.wikipedia.org/wiki/SciPy) 互操作
 
-## **3。** **创建一个到 HANA 数据库的连接，并执行所需的 SQL。**
+## 3. 创建一个到 HANA 数据库的连接，并执行所需的 SQL。
 
 建立连接，一旦建立了连接，您的应用程序就可以执行选择、插入或其他驱动程序和数据库支持的 ODBC 操作。
 
@@ -108,17 +102,22 @@ Sklearn: Scikit-learn 通过 Python 中的一致接口提供了一系列监督�
 conn = pyodbc.connect(‘DRIVER={HDBODBC};SERVERNODE=10.xx.xxx.xx:30115;SERVERDB=ED1;UID=USERID;PWD=PASSWORD’)#Open connection to SAP HANA and check for count of records.# check if table has entriescursor = conn.cursor()sql_query1 = ‘SELECT count(*) FROM SCHEMA.STARTUP_DATA2’dcount = pd.read_sql(sql_query1, conn)dcountprint (‘Table exists and contains’, dcount.head(1), ‘records’ )
 ```
 
-## **4。** **将数据提取到一个数据框对象中，并使用熊猫开始用 Python 对其进行分析**
+## 4. 将数据提取到一个数据框对象中，并使用熊猫开始用 Python 对其进行分析
 
 执行 Select SQL，读取数据并将其保存到数据框中。将数据放入数据框后，您可以应用所有统计函数来分析数据，如下所示。
 
 ```
-#querying the sap hana db data and store in dataframesql_query2 = ‘SELECT * FROM SCHEMA.STARTUP_DATA2’df = pd.read_sql(sql_query2, conn)df.head()#USING GROUP BY CLAUSE TO ANALYZE THE DATAdf1.groupby(‘STATE’).agg({‘PROFIT’:[‘sum’,’mean’,’count’,’max’,’std’,’min’,’median’]}).round(0)
+#querying the sap hana db data and store in dataframe
+sql_query2 = ‘SELECT * FROM SCHEMA.STARTUP_DATA2’
+df = pd.read_sql(sql_query2, conn)
+df.head()
+#USING GROUP BY CLAUSE TO ANALYZE THE DATA
+df1.groupby(‘STATE’).agg({‘PROFIT’:[‘sum’,’mean’,’count’,’max’,’std’,’min’,’median’]}).round(0)
 ```
 
 ![](img/06927b4113af6dd889ec5aadc466c4b7.png)
 
-## 5.**进行特征工程、数据清理，将最终的一组独立变量输入机器学习算法(随机森林)以预测一个因变量**
+## 5. 进行特征工程、数据清理，将最终的一组独立变量输入机器学习算法(随机森林)以预测一个因变量
 
 使用函数检查缺失值或空值，并相应地用平均值/模式替换这些值。
 
@@ -138,7 +137,7 @@ Map ({‘New York’:0,’California’:1,’Florida’:2})
 
 ![](img/2f97103133725b33220d99d021557544.png)![](img/fe7d84bdf6c75981725daf613c87d0bc.png)
 
-## **6。将机器学习算法指标存储在日志表中，并将预测值更新到 HANA 表中**
+## 6. 将机器学习算法指标存储在日志表中，并将预测值更新到 HANA 表中
 
 使用 insert 和 update 语句，您可以将数据发送回数据库表(例如:ML 度量和预测值)。在进行插入时，注意主键。
 
@@ -146,7 +145,7 @@ Map ({‘New York’:0,’California’:1,’Florida’:2})
 
 检查 SAP HANA 表中的数据，以查看预测利润列中的更新值。
 
-## 7 .**。** **对于新数据集，创建 python 程序，该程序使用 Pyodbc 连接读取新数据，预测因变量(利润)并更新实际交易表用于报告**
+## 7. 对于新数据集，创建 python 程序，该程序使用 Pyodbc 连接读取新数据，预测因变量(利润)并更新实际交易表用于报告
 
 在业务中，新的事务数据将流入表/数据仓库。(在我的例子中是 SAP HANA SQL 数据仓库)。对于新的数据集，假设您想知道如果我下个月花费“X”支出，会有多少利润。
 
@@ -160,12 +159,24 @@ Map ({‘New York’:0,’California’:1,’Florida’:2})
 
 使用 Windows 调度程序/ python 调度程序调度此 python 脚本
 
-## **8。** **安排此计划，并使用 HANA 模型/报告持续监控模型指标和预测值**
+## 8. 安排此计划，并使用 HANA 模型/报告持续监控模型指标和预测值
 
 您可以使用 Windows 调度程序/使用如下所示的调度程序来调度 Python 脚本。
 
 ```
-# sample piece of code$ pip install scheduleimport scheduleimport timedef predict_job(x,y,z):Y_pred = rf.predict([[x,y,z]])print(“Predicted Value is”, Y_pred)#@daily scheduleschedule.every().day.at(“10:30”).do(predict_job)schedule.every().monday.do(predict_job)while True:schedule.run_pending()time.sleep(1)
+# sample piece of code
+$ pip install schedule
+import schedule
+import time
+def predict_job(x,y,z):
+Y_pred = rf.predict([[x,y,z]])
+print(“Predicted Value is”, Y_pred)
+#@daily schedule
+schedule.every().day.at(“10:30”).do(predict_job)
+schedule.every().monday.do(predict_job)
+while True:
+schedule.run_pending()
+time.sleep(1)
 ```
 
 现在，在 SAP HANA 客户端工具 WEB IDE/ HANA Studio 中，创建 HANA 模型，将主要交易数据与维度表(如时间、位置)连接起来，以用于报告目的。
@@ -174,7 +185,7 @@ Map ({‘New York’:0,’California’:1,’Florida’:2})
 
 当使用 Python IDE(如 Jupyter)时，数据通过上述方法保存到客户端，这意味着当您拥有大型数据集时需要更多的处理时间，从而导致数据科学家的工作效率下降。
 
-这就是 SAP HANA 数据框架能够为数据科学家的工作增加真正价值的地方。SAP HANA 2.0 SPS03 版本中包含更多特性和功能，可通过 Python 驱动程序(hdbcli)和用于机器学习算法的 Python 客户端 API 来分析/处理数据科学用例。
+这就是 SAP HANA 数据框架能够为数据科学家的工作增加真正价值的地方。SAP HANA 2.0 SPS03 版本中包含更多特性和功能，可通过 Python 驱动程序(`hdbcli`)和用于机器学习算法的 Python 客户端 API 来分析/处理数据科学用例。
 
 请在 GitHub 中找到 python 代码，以供参考
 
@@ -194,6 +205,8 @@ Map ({‘New York’:0,’California’:1,’Florida’:2})
 
 [https://blogs . sap . com/2018/04/20/对 sap-hana-2.0-sps-03/中外部机器学习的增强](https://blogs.sap.com/2018/04/20/enhancements-to-external-machine-learning-in-sap-hana-2.0-sps-03/)
 
-[https://help . sap . com/viewer/42668 af 650 f 84 f 9384 a 3337 BCD 373692/2 . 0 . 02/en-US/B2 a 37 c 7 ecec 2416 bbf 1889 B2 f 2883 ade . html](https://help.sap.com/viewer/42668af650f84f9384a3337bcd373692/2.0.02/en-US/b2a37c7ecec2416bbf1889b2f2883ade.html)
 
-[https://towards data science . com/why-random-forest-is-my-favorite-machine-learning-model-b 97651 fa 3706](https://towardsdatascience.com/why-random-forest-is-my-favorite-machine-learning-model-b97651fa3706)
+
+[https://help.sap.com/viewer/42668af650f84f9384a3337bcd373692/2.0.02/en-US/b2a37c7ecec2416bbf1889b2f2883ade.html](https://help.sap.com/viewer/42668af650f84f9384a3337bcd373692/2.0.02/en-US/b2a37c7ecec2416bbf1889b2f2883ade.html)
+
+[https://towardsdatascience.com/why-random-forest-is-my-favorite-machine-learning-model-b97651fa3706](https://towardsdatascience.com/why-random-forest-is-my-favorite-machine-learning-model-b97651fa3706)

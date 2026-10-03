@@ -1,10 +1,12 @@
+
+
 # PyTorch 教程 101
 
 > 原文：<https://pub.towardsai.net/pytorch-basics-be7e7ac11603?source=collection_archive---------5----------------------->
 
 ## [编程](https://towardsai.net/p/category/programming)
 
-Pytorch 是一个用于张量操作的 Python 框架，也可以用于机器学习。其主要特点包括
+Pytorch 是一个用于张量操作的 Python 框架，也可以用于机器学习。其主要特点包括：
 
 *   GPU 加速计算
 *   自动微分
@@ -14,7 +16,7 @@ Pytorch 是一个用于张量操作的 Python 框架，也可以用于机器学�
 
 有关其他教程，请参见[http://pytorch.org/tutorials/](http://pytorch.org/tutorials/)
 
-我们还将使用用于科学计算的关键 python 模块 [numpy](http://www.numpy.org/) 。它为科学算法的分析和开发提供了数据结构和复杂的方法
+我们还将使用用于科学计算的关键 python 模块 [numpy](http://www.numpy.org/) 。它为科学算法的分析和开发提供了数据结构和复杂的方法。
 
 ```
 import torch
@@ -31,21 +33,51 @@ x = torch.FloatTensor(2,3)
 print(x)
 # Initialize to zeros
 x.zero_()
-print(x)tensor([[1.7561e+22, 2.1230e-10, 2.2232e-10],
+print(x)
+```
+
+输出：
+
+```
+tensor([[1.7561e+22, 2.1230e-10, 2.2232e-10],
         [4.1585e+21, 2.6336e+20, 1.7732e+28]])
 tensor([[0., 0., 0.],
-        [0., 0., 0.]])# Create from numpy array (seed for repeatability)
+        [0., 0., 0.]])
+```
+
+```
+# Create from numpy array (seed for repeatability)
 np.random.seed(123)
 np_array = np.random.random((2,3))
 print(torch.FloatTensor(np_array))
-print(torch.from_numpy(np_array))tensor([[0.6965, 0.2861, 0.2269],
+print(torch.from_numpy(np_array))
+```
+
+输出：
+
+```
+tensor([[0.6965, 0.2861, 0.2269],
         [0.5513, 0.7195, 0.4231]])
 tensor([[0.6965, 0.2861, 0.2269],
-        [0.5513, 0.7195, 0.4231]], dtype=torch.float64)# Create random tensor (seed for repeatability)
+        [0.5513, 0.7195, 0.4231]], dtype=torch.float64)
+```
+
+```
+# Create random tensor (seed for repeatability)
 torch.manual_seed(123)
 x=torch.randn(2,3)
-print(x)tensor([[-0.1115,  0.1204, -0.3696],
-        [-0.2404, -1.1969,  0.2093]])# special tensors (see documentation)
+print(x)
+```
+
+输出：
+
+```
+tensor([[-0.1115,  0.1204, -0.3696],
+        [-0.2404, -1.1969,  0.2093]])
+```
+
+```
+# special tensors (see documentation)
 #Returns a 2-D tensor with ones on the diagonal and zeros elsewhere.
 print(torch.eye(3)) 
 #Returns a tensor filled with the scalar value 1, with the shape defined by the variable argument size.
@@ -53,7 +85,13 @@ print(torch.ones(2,3))
 #Returns a tensor filled with the scalar value 0, with the shape defined by the variable argument size.
 print(torch.zeros(2,3))
 #Returns a 1-D tensor of size (end-start/step) with values in interval 0,1 with common difference of step.
-print(torch.arange(0,3))tensor([[1., 0., 0.],
+print(torch.arange(0,3))
+```
+
+输出：
+
+```
+tensor([[1., 0., 0.],
         [0., 1., 0.],
         [0., 0., 1.]])
 tensor([[1., 1., 1.],
@@ -63,19 +101,31 @@ tensor([[0., 0., 0.],
 tensor([0, 1, 2])
 ```
 
-所有张量都有一个`size`和`type`
+所有张量都有一个`size`和`type`。
 
 ```
 x=torch.FloatTensor(3,4)
 print(x.size())
-print(x.type())torch.Size([3, 4])
+print(x.type())
+```
+
+输出：
+
+```
+torch.Size([3, 4])
 torch.FloatTensor
 ```
 
-**例 1:** 我们将创建一个 10x10 的张量，其对角线范围从 0 到 9，所有其他元素都是 0
+**例 1:** 我们将创建一个 10x10 的张量，其对角线范围从 0 到 9，所有其他元素都是 0。
 
 ```
-torch.diag(torch.arange(10))tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+torch.diag(torch.arange(10))
+```
+
+输出：
+
+```
+tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         [0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 0, 3, 0, 0, 0, 0, 0, 0],
@@ -89,32 +139,50 @@ torch.diag(torch.arange(10))tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 
 ## 随机张量
 
-我们可以从均匀分布中取样
+我们可以从均匀分布中取样。
 
 ![](img/653c94de91db93b0efc64fa32641e798.png)
 
 ```
 nSamples = 10
 z = torch.rand((nSamples))
-print(z)tensor([0.0756, 0.1966, 0.3164, 0.4017, 0.1186, 0.8274, 0.3821, 0.6605, 0.8536,
+print(z)
+```
+
+输出：
+
+```
+tensor([0.0756, 0.1966, 0.3164, 0.4017, 0.1186, 0.8274, 0.3821, 0.6605, 0.8536,
         0.5932])
 ```
 
-正态分布也是如此:
+正态分布也是如此：
 
 ![](img/53f5a2859092a8ada8a0ab1711b4f0bd.png)
 
 ```
 z = torch.randn((nSamples))
-print(z)tensor([ 0.5490,  0.3671,  0.1219,  0.6466, -1.4168,  0.8429, -0.6307,  1.2340,
+print(z)
+```
+
+输出：
+
+```
+tensor([ 0.5490,  0.3671,  0.1219,  0.6466, -1.4168,  0.8429, -0.6307,  1.2340,
          0.3127,  0.6972])
 ```
 
-**例 2:** 我们将创建一个 10×10 的随机张量，遵循平均值为 3 的正态分布
+**例 2:** 我们将创建一个 10×10 的随机张量，遵循平均值为 3 的正态分布。
 
 ```
 t = 3 + torch.randn((10,10))
-ttensor([[2.5155, 0.9071, 2.1801, 2.5790, 2.0380, 4.2825, 3.8768, 4.6221, 2.0113,
+t
+```
+
+输出：
+
+```
+tensor([[2.5155, 0.9071, 2.1801, 2.5790, 2.0380, 4.2825, 3.8768, 4.6221, 2.0113,
          1.2982],
         [2.2502, 1.8715, 3.4135, 3.2892, 5.2473, 2.1964, 2.0867, 2.5796, 4.3111,
          2.7801],
@@ -138,29 +206,47 @@ ttensor([[2.5155, 0.9071, 2.1801, 2.5790, 2.0380, 4.2825, 3.8768, 4.6221, 2.0113
 
 ## 重塑张量
 
-我们可以用`reshape`方法重塑张量:
+我们可以用`reshape`方法重塑张量：
 
 ```
 z = torch.randn((12))
-print(z)tensor([-1.7799,  0.6474,  0.5460,  0.8050, -1.3467, -0.6418, -0.1514, -2.4449,
+print(z)
+```
+
+输出：
+
+```
+tensor([-1.7799,  0.6474,  0.5460,  0.8050, -1.3467, -0.6418, -0.1514, -2.4449,
         -0.0952,  0.5930, -1.6707,  0.1656])
 ```
 
-如果我们想把 z 塑造成一个(3，4)张量，我们可以这样做:
+如果我们想把`z`塑造成一个(3，4)张量，我们可以这样做：
 
 ```
 y = z.reshape((3,4))
-print(y)tensor([[-1.7799,  0.6474,  0.5460,  0.8050],
+print(y)
+```
+
+输出：
+
+```
+tensor([[-1.7799,  0.6474,  0.5460,  0.8050],
         [-1.3467, -0.6418, -0.1514, -2.4449],
         [-0.0952,  0.5930, -1.6707,  0.1656]])
 ```
 
-我们还可以将-1 指定为应该自动填充的维度:
+我们还可以将 -1 指定为应该自动填充的维度：
 
 ```
 y = z.reshape((2,2,-1))
 print(y)
-print(y.shape)tensor([[[-1.7799,  0.6474,  0.5460],
+print(y.shape)
+```
+
+输出：
+
+```
+tensor([[[-1.7799,  0.6474,  0.5460],
          [ 0.8050, -1.3467, -0.6418]],
 
         [[-0.1514, -2.4449, -0.0952],
@@ -168,11 +254,17 @@ print(y.shape)tensor([[[-1.7799,  0.6474,  0.5460],
 torch.Size([2, 2, 3])
 ```
 
-`reshape`可以用指定的形状创建新的数据结构。然而，如果我们不想创建一个新的数据结构，而只是以不同的形式呈现数据(保持相同的底层数据表示)，我们可以使用`view`:
+`reshape`可以用指定的形状创建新的数据结构。然而，如果我们不想创建一个新的数据结构，而只是以不同的形式呈现数据(保持相同的底层数据表示)，我们可以使用`view`：
 
 ```
 y = z.view((4,3))
-print(y)tensor([[-1.7799,  0.6474,  0.5460],
+print(y)
+```
+
+输出：
+
+```
+tensor([[-1.7799,  0.6474,  0.5460],
         [ 0.8050, -1.3467, -0.6418],
         [-0.1514, -2.4449, -0.0952],
         [ 0.5930, -1.6707,  0.1656]])
@@ -183,7 +275,13 @@ print(y)tensor([[-1.7799,  0.6474,  0.5460],
 ```
 dataset = torch.rand((50,3))
 batched = dataset.view((10,5,3))
-batchedtensor([[[0.8118, 0.0585, 0.1142],
+batched
+```
+
+输出：
+
+```
+tensor([[[0.8118, 0.0585, 0.1142],
          [0.3338, 0.2122, 0.7579],
          [0.8533, 0.0149, 0.0757],
          [0.0131, 0.6886, 0.9024],
@@ -260,7 +358,13 @@ Pytorch 数学和线性代数类似于 NumPy。运算符被覆盖，因此您可
 x = torch.arange(0,5, dtype=torch.float)
 print(torch.sum(x))
 print(torch.sum(torch.exp(x)))
-print(torch.mean(x))tensor(10.)
+print(torch.mean(x))
+```
+
+输出：
+
+```
+tensor(10.)
 tensor(85.7910)
 tensor(2.)
 ```
@@ -270,7 +374,13 @@ Pytorch 索引类似于 NumPy 索引。
 ```
 x = torch.rand(3,2)
 print(x)
-print(x[1,:])tensor([[0.2890, 0.9078],
+print(x[1,:])
+```
+
+输出：
+
+```
+tensor([[0.2890, 0.9078],
         [0.4596, 0.4947],
         [0.1836, 0.2010]])
 tensor([0.4596, 0.4947])
@@ -279,7 +389,13 @@ tensor([0.4596, 0.4947])
 **例 4:** 我们将使用例 2 中创建的随机张量来获取每一列的平均值。结果应该是大小为(1，10)的张量，每个列值对应于原始张量中相应列的平均值。
 
 ```
-torch.mean(t,dim=0)tensor([2.7647, 2.9347, 3.0751, 3.3695, 3.1603, 2.3444, 2.6182, 2.9080, 3.0585,
+torch.mean(t,dim=0)
+```
+
+输出：
+
+```
+tensor([2.7647, 2.9347, 3.0751, 3.3695, 3.1603, 2.3444, 2.6182, 2.9080, 3.0585,
         2.7003])
 ```
 
@@ -289,76 +405,92 @@ torch.mean(t,dim=0)tensor([2.7647, 2.9347, 3.0751, 3.3695, 3.1603, 2.3444, 2.618
 
 幸运的是，PyTorch 提供了一个简单的解决方案，叫做 autogradated(自动渐变)。
 
-*   你正在区分的张量是必备的`requires_grad=True`
-*   在变量上调用`.backward()`，你在求微分
 
-对于 PyTorch 的早期版本，我们需要使用`torch.autograd.Variable`类来区分张量。在 PyTorch 1.0 之后，我们可以在创建需要微分的张量时简单地使用`requires_grad=True`参数。或者，我们可以使用就地操作`requires_grad_()`
 
-例如，让我们计算一个简单多项式的导数:
+
+# 张量微分与自动求导
+
+在 PyTorch 中，区分张量是否参与梯度计算至关重要。若张量设置了`requires_grad=True`，则在其上调用`.backward()`时，PyTorch 会自动计算该张量的梯度。
+
+对于 PyTorch 的早期版本，我们需要使用`torch.autograd.Variable`类来区分张量。在 PyTorch 1.0 之后，我们可以在创建需要微分的张量时简单地使用`requires_grad=True`参数。或者，我们可以使用就地操作`requires_grad_()`。
+
+## 简单多项式求导
+
+例如，让我们计算一个简单多项式的导数：
 
 ![](img/07e2f46025deb458e8cb14b56fdcc613.png)
 
-从微积分中，我们知道
+从微积分中，我们知道：
 
 ![](img/1ff9e04eaa632296a2cc3131d549937b.png)
 
-使用 PyTorch 可以获得相同的结果:
+使用 PyTorch 可以获得相同的结果：
 
-```
-#Creates tensor explicitely saying that gradients are required
+```python
+# Creates tensor explicitely saying that gradients are required
 x = torch.tensor([2.], requires_grad=True)
 
-#Calculate a scalar function of the variable
+# Calculate a scalar function of the variable
 p = x**3
 
-#Backward pass on p to calculate gradient w.r.t. all variables
+# Backward pass on p to calculate gradient w.r.t. all variables
 p.backward()
 
-#Acessing the derivative on x variable
-x.gradtensor([12.])
+# Acessing the derivative on x variable
+x.grad
 ```
 
-对于更复杂的函数，我们也可以这样做:
+输出为`tensor([12.])`。
+
+## 更复杂的函数
+
+对于更复杂的函数，我们也可以这样做：
 
 ![](img/dd5197c2a8e20ad100a0b008db49bf3b.png)
 
-```
+```python
 x = torch.tensor([3.], requires_grad=True)
 p = torch.exp(torch.cos(x))
 p.backward()
-x.gradtensor([-0.0524])
+x.grad
 ```
 
-我们得到了
+输出为`tensor([-0.0524])`。
+
+我们得到了：
 
 ![](img/3c023fa2e70c9dca073fabcaa5fc59af.png)
 
 而不必显式地计算导数。
 
-**例 5:** 我们将计算的导数
+**例 5：** 我们将计算的导数：
 
 ![](img/cf55ab9db80c9e766d519444d31180f3.png)![](img/16b1ddab4cd040dc1ffc01f6f093e620.png)
 
-使用 PyTorch 自动签名功能
+使用 PyTorch 自动求导功能：
 
-```
+```python
 x = torch.tensor([0.8], requires_grad=True)
 p = torch.sin(torch.log(x))
 p.backward()
-x.gradtensor([1.2190])
+x.grad
 ```
 
-前面的例子使用了单个变量的函数，但是我们可以很容易地处理多个变量的函数:
+输出为`tensor([1.2190])`。
 
-例如，函数
+## 多变量函数
+
+前面的例子使用了单个变量的函数，但是我们可以很容易地处理多个变量的函数。
+
+例如，函数：
 
 ![](img/743e3e5b4ca9377d396d84b450c5757a.png)![](img/5d794ecde6059564deb63ca5fba617aa.png)
 
-注意，x 被初始化为向量
+注意，`x`被初始化为向量：
 
 ![](img/5d794ecde6059564deb63ca5fba617aa.png)
 
-```
+```python
 # Create variable
 x = torch.arange(10,14, dtype=torch.float)
 
@@ -370,18 +502,22 @@ y = torch.sum(x**2)
 # Calculate gradient (dy/dx=2x)
 y.backward()
 # Print values
-print(x,y,x.grad)
-print(y)
-print(x.grad)tensor([10., 11., 12., 13.], requires_grad=True) tensor(534., grad_fn=<SumBackward0>) tensor([20., 22., 24., 26.])
-tensor(534., grad_fn=<SumBackward0>)
-tensor([20., 22., 24., 26.])
+print(x, y, x.grad)
 ```
+
+输出为：
+
+```
+tensor([10., 11., 12., 13.], requires_grad=True) tensor(534., grad_fn=<SumBackward0>) tensor([20., 22., 24., 26.])
+```
+
+## 梯度累积
 
 微分累积梯度。这有时是你想要的，有时不是。**如果执行 SGD，请确保批次之间的梯度为零，否则会得到奇怪的结果！**
 
-```
+```python
 # Create a variable
-x=torch.arange(10,14, dtype=torch.float, requires_grad=True)
+x = torch.arange(10,14, dtype=torch.float, requires_grad=True)
 # Differentiate
 torch.sum(x**2).backward()
 print('First gradient')
@@ -396,7 +532,13 @@ print(x.grad)
 x.grad.data.zero_()
 torch.sum(x**2).backward()
 print('Gradient after zeroing')
-print(x.grad)First gradient
+print(x.grad)
+```
+
+输出为：
+
+```
+First gradient
 tensor([20., 22., 24., 26.])
 Second gradient without zeroing gradients
 tensor([40., 44., 48., 52.])
@@ -406,6 +548,6 @@ tensor([20., 22., 24., 26.])
 
 ![](img/f19e9ffb4637b0efaf0a1d7150d9ac7f.png)
 
-来源:[谷歌图片](https://images.app.goo.gl/nR2ev3H7vZCJ9d729)我的清晨散步；)
+来源：[谷歌图片](https://images.app.goo.gl/nR2ev3H7vZCJ9d729)（我的清晨散步；）
 
-最初，我是一名机械工程师，但一直对数学和人工智能充满热情，后来我在这两个领域都找到了理想的职业，成为一名数据科学家。我热衷于将这些学科的严谨性应用于复杂的分析问题。我热爱教学，我兼职辅导 A-Level 数学、物理和化学。我也是一个受自然启发的优化爱好者(查看我的 [*发表的 pape*](https://www.researchgate.net/publication/317803017_An_Experimental_Study_on_Competitive_Coevolution_of_MLP_Classifiers) *r)和一个板球和网球的超级粉丝。在*[*LinkedIn*](https://www.linkedin.com/in/rahullalchandani-)*上找我！*
+最初，我是一名机械工程师，但一直对数学和人工智能充满热情，后来我在这两个领域都找到了理想的职业，成为一名数据科学家。我热衷于将这些学科的严谨性应用于复杂的分析问题。我热爱教学，我兼职辅导 A-Level 数学、物理和化学。我也是一个受自然启发的优化爱好者（查看我的[已发表的论文](https://www.researchgate.net/publication/317803017_An_Experimental_Study_on_Competitive_Coevolution_of_MLP_Classifiers)）和一个板球和网球的超级粉丝。在[LinkedIn](https://www.linkedin.com/in/rahullalchandani-/)上找我！

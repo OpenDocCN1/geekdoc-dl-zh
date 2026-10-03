@@ -1,3 +1,4 @@
+
 # 用于 Numpy 聚类的质心神经网络
 
 > 原文：<https://pub.towardsai.net/centroid-neural-network-for-clustering-with-numpy-fb5812149fed?source=collection_archive---------2----------------------->
@@ -28,7 +29,7 @@
 
 ## 第一步:
 
-找到所有数据的质心 ***c*** ，然后将 ***c*** 拆分成 2 个权重 ***w1*** 、 ***w2*** 和一个小的***ɛ.***
+找到所有数据的质心 `c` ，然后将 `c` 拆分成 2 个权重 `w1` 、 `w2` 和一个小的 `ɛ` 。
 
 这是两个砝码:
 
@@ -39,34 +40,34 @@
 
 ## 第二步:
 
-在*中为每个 ***x*** 找到获胜的神经元*
+在 `x` 中为每个 `x` 找到获胜的神经元
 
-*时段 0 之后的结果:*
+时段 0 之后的结果:
 
-*![](img/b0785f87f12f3a4dfcc372467f05d0fa.png)*
+![](img/b0785f87f12f3a4dfcc372467f05d0fa.png)
 
-*作者图片*
+作者图片
 
-## *第三步:*
+## 第三步:
 
-*从时段 1 到结束，保持为每个单个数据寻找赢家神经元，并更新赢家神经元和输家神经元，直到达到期望的聚类数目。*
+从时段 1 到结束，保持为每个单个数据寻找赢家神经元，并更新赢家神经元和输家神经元，直到达到期望的聚类数目。
 
-*对于示例数据集，该算法在 81 个时期后停止:*
+对于示例数据集，该算法在 81 个时期后停止:
 
-*![](img/87af28588cb4aef5cc027a4df5817437.png)*
+![](img/87af28588cb4aef5cc027a4df5817437.png)
 
-*作者 GIF*
+作者 GIF
 
-*最终聚类结果:*
+最终聚类结果:
 
-*![](img/e659091cb77ad0baf65c12ee4d644514.png)*
+![](img/e659091cb77ad0baf65c12ee4d644514.png)
 
-*作者图片*
+作者图片
 
-*最终质心:*
+最终质心:
 
 ```
-*[-9.66726188  6.62956078]
+[-9.66726188  6.62956078]
 [-8.57296482 -8.31582399]
 [ 9.30888233 -2.32652503]
 [5.82090263 0.57715316]
@@ -75,17 +76,17 @@
 [-1.63557118  2.87845278]
 [2.08983389 0.85729017]
 [1.47692106 8.56662456]
-[0.90838486 4.30719839]*
+[0.90838486 4.30719839]
 ```
 
-*在这篇文章中，我向大家介绍了一个使用 Numpy 实现质心神经网络(CentNN)算法的教程。你们可以在这里找到我对 CentNN [的实现。如果你觉得它有帮助，请毫不犹豫地给它一颗星。欢迎您访问我的脸书页面，这是关于机器学习的分享:](https://github.com/tranleanh/centroid-neural-networks)[投入机器学习](https://www.facebook.com/diveintomachinelearning)。*
+在这篇文章中，我向大家介绍了一个使用 Numpy 实现质心神经网络(CentNN)算法的教程。你们可以在这里找到我对 CentNN [的实现。如果你觉得它有帮助，请毫不犹豫地给它一颗星。欢迎您访问我的脸书页面，这是关于机器学习的分享:](https://github.com/tranleanh/centroid-neural-networks)[投入机器学习](https://www.facebook.com/diveintomachinelearning)。
 
-*我的 CentNN 系列的下一篇文章将是矢量量化(块量化)和 CentNN 在图像压缩应用中的结合。*
+我的 CentNN 系列的下一篇文章将是矢量量化(块量化)和 CentNN 在图像压缩应用中的结合。
 
-*今天到此为止。感谢您抽出时间！*
+今天到此为止。感谢您抽出时间！
 
-## *参考*
+## 参考
 
-**【1】*[*质心神经网络:一种高效稳定的聚类算法*](/centroid-neural-network-an-efficient-and-stable-clustering-algorithm-b2fa8cbb2a27)*
+**【1】[质心神经网络:一种高效稳定的聚类算法](/centroid-neural-network-an-efficient-and-stable-clustering-algorithm-b2fa8cbb2a27)**
 
-**【2】*[*我用 Numpy 实现的 CentNN*](https://github.com/tranleanh/centroid-neural-networks)*
+**【2】[我用 Numpy 实现的 CentNN](https://github.com/tranleanh/centroid-neural-networks)**

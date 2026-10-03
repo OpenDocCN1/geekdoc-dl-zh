@@ -1,3 +1,4 @@
+
 # 数据总是不完美的
 
 > 原文：<https://pub.towardsai.net/data-is-always-imperfect-8611d667dd10?source=collection_archive---------1----------------------->
@@ -12,7 +13,7 @@
 
 # 一.导言
 
-数据是任何数据科学和机器学习任务的关键。数据有不同的形式，如数字数据、分类数据、文本数据、图像数据、语音数据和视频数据。 ***模型的预测能力取决于构建模型时所用数据的质量*** 。因此，在执行任何数据科学任务(如探索性数据分析或构建模型)之前，检查数据的来源和可靠性非常重要，因为即使看起来完美的数据集也可能包含错误。
+数据是任何数据科学和机器学习任务的关键。数据有不同的形式，如数字数据、分类数据、文本数据、图像数据、语音数据和视频数据。**模型的预测能力取决于构建模型时所用数据的质量**。因此，在执行任何数据科学任务(如探索性数据分析或构建模型)之前，检查数据的来源和可靠性非常重要，因为即使看起来完美的数据集也可能包含错误。
 
 在本文中，我们将讨论影响数据质量的几个因素。我们还将讨论可以采取的措施，以保持您的数据没有缺陷。
 
@@ -44,10 +45,15 @@
 
 ## 5.不平衡数据
 
-当数据集中不同类别的数据比例不相等时，就会出现不平衡数据。使用 [***高度***](https://github.com/bot13956/Bayes_theorem) 数据集可以演示不平衡数据集的示例。
+当数据集中不同类别的数据比例不相等时，就会出现不平衡数据。使用 [**高度**](https://github.com/bot13956/Bayes_theorem) 数据集可以演示不平衡数据集的示例。
 
 ```
-import numpy as npimport pandas as pddf = pd.read_csv("heights.csv")plt.figure()sns.countplot(x="sex", data = df)plt.show
+import numpy as np
+import pandas as pd
+df = pd.read_csv("heights.csv")
+plt.figure()
+sns.countplot(x="sex", data = df)
+plt.show
 ```
 
 ![](img/2b23de4f245c1c6b3cf8beb6d5fd70be.png)
@@ -106,4 +112,4 @@ import numpy as npimport pandas as pddf = pd.read_csv("heights.csv")plt.figure()
 
 [数据科学 101 —包含 R 和 Python 代码的中型平台短期课程](https://medium.com/towards-artificial-intelligence/data-science-101-a-short-course-on-medium-platform-with-r-and-python-code-included-3cdc9d489c6d)
 
-***如有疑问，请发邮件给我***:benjaminobi@gmail.com
+**如有疑问，请发邮件给我**:benjaminobi@gmail.com

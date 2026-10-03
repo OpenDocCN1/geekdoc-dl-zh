@@ -1,12 +1,13 @@
-# 稳定扩散教程第 1 部分:在渐变笔记本中运行 Dreambooth
+
+# 稳定扩散教程第 1 部分：在渐变笔记本中运行 Dreambooth
 
 > 原文：<https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-1/>
 
-2022 年 11 月 3 日更新:[关于文本倒置的第 2 部分现已上线，并更新了演示笔记本！](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-part-2-textual-inversion/)
+2022 年 11 月 3 日更新：[关于文本倒置的第 2 部分现已上线，并更新了演示笔记本！](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-part-2-textual-inversion/)
 
-Dreambooth 是对潜在扩散模型(T1)背后的技术的一个令人难以置信的新转折，通过扩展，是来自 Runway ML 和 CompVis 的非常受欢迎的预训练模型(T2)稳定扩散模型(T3)。
+Dreambooth 是对潜在扩散模型（T1）背后的技术的一个令人难以置信的新转折，通过扩展，是来自 Runway ML 和 CompVis 的非常受欢迎的预训练模型（T2）稳定扩散模型（T3）。
 
-这种新方法允许用户输入一个主题(如特定的狗、人或建筑)的一些图像(最少 3-5 个)和相应的类名(如“狗”、“人”、“建筑”)，以便微调和个性化任何对涉及该主题的唯一标识符进行编码的文本到图像模型。当与稳定扩散令人难以置信的多功能性相结合时，我们可以创建令人难以置信的模型，其特征是对我们选择的任何物体或风格的稳健描绘。
+这种新方法允许用户输入一个主题（如特定的狗、人或建筑）的一些图像（最少 3-5 个）和相应的类名（如“狗”、“人”、“建筑”），以便微调和个性化任何对涉及该主题的唯一标识符进行编码的文本到图像模型。当与稳定扩散令人难以置信的多功能性相结合时，我们可以创建令人难以置信的模型，其特征是对我们选择的任何物体或风格的稳健描绘。
 
 在本教程中，我们将逐步完成梯度笔记本中 Dreambooth 稳定扩散模型的设置、训练和推断。我们提供了针对笔记本电脑环境优化的演示代码，以便用户可以利用平台上各种强大的 GPU。
 
@@ -14,7 +15,7 @@ Dreambooth 是对潜在扩散模型(T1)背后的技术的一个令人难以置�
 
 进入网页后，选择您喜欢的项目。此链接当前设置为与 P5000 一起运行，但可以更改为更快的培训。在 P5000 上进行 500 个周期的训练大约需要 25 分钟。
 
-> 注意:您将需要至少 16 GB 的 GPU RAM 来运行此模型培训。P5000、P6000、V100、V100-32G、RTX5000、A4000、A5000、A100 和 A100-80G 动力机器都能够运行此培训。
+> 注意：您将需要至少 16 GB 的 GPU RAM 来运行此模型培训。P5000、P6000、V100、V100-32G、RTX5000、A4000、A5000、A100 和 A100-80G 动力机器都能够运行此培训。
 
 #### 笔记本的 URL
 
@@ -24,9 +25,9 @@ Dreambooth 是对潜在扩散模型(T1)背后的技术的一个令人难以置�
 
 现在我们已经打开了笔记本，启动它开始演示。
 
-> 注意:这个演示是基于 HuggingFace 笔记本找到的[这里](https://github.com/huggingface/notebooks/tree/main/diffusers)
+> 注意：这个演示是基于 HuggingFace 笔记本找到的[这里](https://github.com/huggingface/notebooks/tree/main/diffusers)
 
-## 第一步:设置
+## 第一步：设置
 
 ![](img/7507097638d9694be069451aa7177cdc.png)
 
@@ -104,11 +105,9 @@ def image_grid(imgs, rows, cols):
 
 <https://blog.paperspace.com/content/media/2022/10/Screen-Recording-2022-10-28-at-7.30.40-PM.mp4>
 
-
-
 How to upload sample images to inputs from local machine
 
-现在我们有两条路可走:严格按照演示来，或者使用我们自己的图像。如果我们想使用我们自己的图像，创建`inputs`目录并将这些图像上传到其中。否则，运行下面的单元格。它将创建`inputs`目录，并设置要下载到该目录的图像 URL 列表。
+现在我们有两条路可走：严格按照演示来，或者使用我们自己的图像。如果我们想使用我们自己的图像，创建`inputs`目录并将这些图像上传到其中。否则，运行下面的单元格。它将创建`inputs`目录，并设置要下载到该目录的图像 URL 列表。
 
 ```py
 !mkdir inputs
@@ -187,17 +186,21 @@ prior_loss_weight = 0.5
 
 `instance_prompt`是一个提示，应该包含对你的对象或风格的良好描述。它与初始化词`sks`成对出现。
 
-如果我们希望概念的类别(例如:玩具、狗、画)被保证保留，我们可以将`prior_preservation`设置为 True。这提高了质量，有助于以训练时间为代价的概括。
+如果我们希望概念的类别（例如：玩具、狗、画）被保证保留，我们可以将`prior_preservation`设置为 True。这提高了质量，有助于以训练时间为代价的概括。
 
 然后我们设置`prior_preservation_class_folder`和`class_data_root`来设置输入文件夹路径。
 
-最后，我们使用该文件夹大小来确定所有类图像的数量，将批处理大小设置为 4，并将`prior_loss_weight`设置为 0 . 5，该值决定了先前保存的类应该有多强。
+最后，我们使用该文件夹大小来确定所有类图像的数量，将批处理大小设置为 4，并将`prior_loss_weight`设置为 0.5，该值决定了先前保存的类应该有多强。
 
-# 向模型传授新概念(使用 Dreambooth 进行微调)
+# 向模型传授新概念（使用 Dreambooth 进行微调）
 
 ## 创建数据集类以促进培训
 
-为了开始教授期望的概念，我们需要实例化`DreamBoothDataset`和`PromptDataset`类来处理训练数据输入的组织。构建这些数据集对象是为了确保输入数据经过优化，以便对模型进行微调。这方面的代码如下所示:
+为了开始教授期望的概念，我们需要实例化`DreamBoothDataset`和`PromptDataset`类来处理训练数据输入的组织。构建这些数据集对象是为了确保输入数据经过优化，以便对模型进行微调。这方面的代码如下所示：
+
+
+
+# 设置类
 
 ```py
 #@title Setup the Classes
@@ -292,7 +295,7 @@ class PromptDataset(Dataset):
         return example
 ```
 
-## 加载模型检查点
+# 加载模型检查点
 
 ```py
 #@title Load the Stable Diffusion model
@@ -318,7 +321,7 @@ tokenizer = CLIPTokenizer.from_pretrained(
 
 > 记住，我们需要访问 [v1-5 检查点页面](https://huggingface.co/runwayml/stable-diffusion-v1-5)，接受用户协议下载这些文件。
 
-## 为培训设置参数
+# 为培训设置参数
 
 既然已经建立了模型，我们需要实例化训练参数。通过运行下面的单元格，我们使用`Namespace`实例化了 Dreambooth 培训过程的调整参数。
 
@@ -353,17 +356,21 @@ args = Namespace(
 )
 ```
 
-特别是，我们可能希望编辑:
+特别是，我们可能希望编辑：
 
 *   可以说是最重要的论点——改变这一点，提高或降低训练周期，这会极大地影响结果
-*   `seed`:为计算训练过程中的损失而生成的样本图像的种子——对样本图像的最终结果有重大影响，以及训练后哪些特征被认为对模型是显著的
-*   `output_dir`:经过培训的 Dreambooth 概念的最终输出目录
-*   `resolution`:输入的训练图像的大小
-*   `mixed_precision`:告诉模型使用全精度和半精度来进一步加速训练
+*   `seed`：为计算训练过程中的损失而生成的样本图像的种子——对样本图像的最终结果有重大影响，以及训练后哪些特征被认为对模型是显著的
+*   `output_dir`：经过培训的 Dreambooth 概念的最终输出目录
+*   `resolution`：输入的训练图像的大小
+*   `mixed_precision`：告诉模型使用全精度和半精度来进一步加速训练
 
-## 用 accelerate 定义训练功能
+# 用 accelerate 定义训练功能
 
 这里我们为下面的训练运行实例化训练函数。这使用加速器包来增加在多 GPU 配置上训练该功能的能力。在运行下面单元格中的代码之前，请按照中的注释查看训练函数的每个步骤。
+
+
+
+# 训练函数
 
 ```py
 #@title Training function
@@ -533,7 +540,7 @@ def training_function(text_encoder, vae, unet):
         pipeline.save_pretrained(args.output_dir)
 ```
 
-## 跑步训练
+# 跑步训练
 
 ```py
 #@title Run training
@@ -543,9 +550,9 @@ with torch.no_grad():
     torch.cuda.empty_cache()
 ```
 
-最后，我们准备开始微调我们的 Dreambooth 概念。如果我们使用不止一个 GPU，我们现在可以利用 accelerate 并相应地更改`num_processes`参数。
+最后，我们准备开始微调我们的 Dreambooth 概念。如果我们使用不止一个 GPU，我们现在可以利用 `accelerate` 并相应地更改`num_processes`参数。
 
-## 设置推理管道
+# 设置推理管道
 
 一旦训练完成，我们就可以使用推理部分中的代码通过任何提示对模型进行采样。
 
@@ -560,7 +567,11 @@ except NameError:
     ).to("cuda")
 ```
 
-为了降低采样成本，我们首先以半精度格式实例化管道。`StableDiffusionPipeline.from_pretrained()`函数接受我们到概念目录的路径，使用里面的二进制文件加载到微调模型中。然后，我们可以将 prompt 变量加载到这个管道中，以生成与我们想要的输出相对应的图像。
+为了降低采样成本，我们首先以半精度格式实例化管道。`StableDiffusionPipeline.from_pretrained()`函数接受我们到概念目录的路径，使用里面的二进制文件加载到微调模型中。然后，我们可以将 `prompt` 变量加载到这个管道中，以生成与我们想要的输出相对应的图像。
+
+
+
+# 运行 Stable Diffusion 管道
 
 ```py
 #@title Run the Stable Diffusion pipeline

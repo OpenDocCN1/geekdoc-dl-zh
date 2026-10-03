@@ -1,4 +1,6 @@
-# 具有梯度的端到端推荐系统——第 4 部分:调整模型以获得最佳性能
+
+
+# 具有梯度的端到端推荐系统——第 4 部分：调整模型以获得最佳性能
 
 > 原文：<https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/>
 
@@ -8,24 +10,29 @@
 
 ### 系列零件
 
-[第 1 部分:提出业务问题](https://blog.paperspace.com/end-to-end-recommender-system-part-1-business-problem/)
-[第 2 部分:准备数据](https://blog.paperspace.com/end-to-end-recommender-system-part-2-data-preparation/)
-[第 3 部分:构建 TensorFlow 模型](https://blog.paperspace.com/end-to-end-recommender-system-part-3-building-tensorflow-model/)
-[**第 4 部分:调整模型以获得最佳性能**](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)
-[第 5 部分:将模型部署到生产中](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)
-[第 6 部分:总结、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)
+[第 1 部分：提出业务问题](https://blog.paperspace.com/end-to-end-recommender-system-part-1-business-problem/)
+
+[第 2 部分：准备数据](https://blog.paperspace.com/end-to-end-recommender-system-part-2-data-preparation/)
+
+[第 3 部分：构建 TensorFlow 模型](https://blog.paperspace.com/end-to-end-recommender-system-part-3-building-tensorflow-model/)
+
+[**第 4 部分：调整模型以获得最佳性能**](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)
+
+[第 5 部分：将模型部署到生产中](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)
+
+[第 6 部分：总结、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)
 
 ### 伴随材料
 
-*   本博客系列附带资料的主要位置是位于[https://github.com/gradient-ai/Deep-Learning-Recommender-TF](https://github.com/gradient-ai/Deep-Learning-Recommender-TF)的 GitHub 资源库。
-*   其中包含项目的笔记本`deep_learning_recommender_tf.ipynb`，可以在渐变笔记本或 JupyterLab 界面中运行，以及渐变工作流的 3 个文件:`workflow_train_model.py`、`workflow-train-model.yaml`和`workflow-deploy-model.yaml`。
-*   回购的目的是能够被使用和遵循，而不必参考博客系列，反之亦然，但它们相互补充。
+* 本博客系列附带资料的主要位置是位于[https://github.com/gradient-ai/Deep-Learning-Recommender-TF](https://github.com/gradient-ai/Deep-Learning-Recommender-TF)的 GitHub 资源库。
+* 其中包含项目的笔记本`deep_learning_recommender_tf.ipynb`，可以在渐变笔记本或 JupyterLab 界面中运行，以及渐变工作流的 3 个文件：`workflow_train_model.py`、`workflow-train-model.yaml`和`workflow-deploy-model.yaml`。
+* 回购的目的是能够被使用和遵循，而不必参考博客系列，反之亦然，但它们相互补充。
 
 ### 注意
 
 公共集群上的 Gradient 产品和工作流中的模型部署支持目前正处于待定状态，预计将于 2021 年第四季度推出。因此，笔记本`deep_learning_recommender_tf.ipynb`中关于模型部署的第 5 部分已显示，但尚未运行。
 
-* * *
+---
 
 ## 渐变调谐
 
@@ -35,7 +42,7 @@
 
 梯度工作流的优势在于，我们可以通过 YAML 集成 Git、Docker 容器和运行参数的完整定义，以实现版本化和可重复的实验。
 
-一旦我们有了这种性质的实验，我们就可以使用 Gradient 的现代 MLOps 堆栈(包括 CI/CD、微服务、Kubernetes 等等)将模型部署到生产中。
+一旦我们有了这种性质的实验，我们就可以使用 Gradient 的现代 MLOps 堆栈（包括 CI/CD、微服务、Kubernetes 等等）将模型部署到生产中。
 
 ## 当我们谈论 MLOps 时，我们指的是什么
 
@@ -53,7 +60,7 @@ Kubernetes 已经成为机器学习团队用来分配计算资源的事实上的
 
 当对完整的模型类使用 TensorFlow 子类化 API 时，需要指定的部分内容是如何以及将哪些超参数传递给模型。因为我们的调优相对简单，所以我们将正则项添加到模型代码中，并将时期数和学习速率传递给。编译和。安装台阶。
 
-模型调整循环如下所示:
+模型调整循环如下所示：
 
 ```py
 learning_rates_logarithmic = [0.001, 0.01, 0.1, 1]
@@ -70,7 +77,7 @@ for val in learning_rates_logarithmic:
 
 为了进行更广泛的调优，可以编写更复杂的循环。也可以使用额外的库，比如 HParams，或者使用 smart-search/AutoML 来搜索比网格搜索更大的空间。
 
-出于本系列的目的，我们的调优很简单。我们可以使用 Matplotlib 绘制其值的单个内联图:
+出于本系列的目的，我们的调优很简单。我们可以使用 Matplotlib 绘制其值的单个内联图：
 
 ![](img/0936a47451f402d15e6a3199678f33e2.png)
 
@@ -80,7 +87,7 @@ Model tuning for learning rates 0.001 to 1 for the training set (solid lines) an
 
 我们发现 0.1 的学习率是最好的，放大来看，当使用线性网格时，它仍然是最好的。除了学习率，我们还运行了更多时期的模型，结果是预测的均方误差从 1.11 提高到 1.06。
 
-这不是一个巨大的进步，但意义重大。它实现了我们的目的，即展示模型调整，从而改善结果。还有许多其他可以优化的超参数(作者尝试了一些)，但是像改变优化器或层大小和数量这样的简单变化不会产生很大的影响。
+这不是一个巨大的进步，但意义重大。它实现了我们的目的，即展示模型调整，从而改善结果。还有许多其他可以优化的超参数（作者尝试了一些），但是像改变优化器或层大小和数量这样的简单变化不会产生很大的影响。
 
 从这里的结果改进的最好方法是在一个完整的推荐系统中加入更复杂的架构组件，如 TFRS 系列教程中所示。
 
@@ -100,11 +107,11 @@ Model tuning for learning rates 0.001 to 1 for the training set (solid lines) an
 
 这里的工作流是从笔记本中调用的，使用的是 Gradient SDK，但也可以从命令行调用，而不需要使用笔记本。
 
-许多用户对 YAML 不太熟悉，但 YAML 语法(或类似的东西)是必要的，它将工作流指定到所需的精度水平，使其成为产品级的。
+许多用户对 YAML 不太熟悉，但 YAML 语法（或类似的东西）是必要的，它将工作流指定到所需的精度水平，使其成为产品级的。
 
-我们在渐变文档中提供了如何使用它(和工作流)的各种示例。特别是，有一个页面[使用了 YAML 的数据科学](https://docs.paperspace.com/gradient/explore-train-deploy/workflows/using-yaml-for-data-science)，它解决了几个可能会出现在从事数据科学的非 YAML 专家面前的问题。
+我们在渐变文档中提供了如何使用它（和工作流）的各种示例。特别是，有一个页面[使用了 YAML 的数据科学](https://docs.paperspace.com/gradient/explore-train-deploy/workflows/using-yaml-for-data-science)，它解决了几个可能会出现在从事数据科学的非 YAML 专家面前的问题。
 
-为了训练我们的最终模型，`.py`脚本重复笔记本的数据准备、模型类定义和模型训练部分。用于训练模型的 YAML 文件如下所示:
+为了训练我们的最终模型，`.py`脚本重复笔记本的数据准备、模型类定义和模型训练部分。用于训练模型的 YAML 文件如下所示：
 
 ```py
 ...
@@ -155,7 +162,7 @@ jobs:
 
 `CloneRecRepo`获取该项目的 GitHub 资源库的指定版本，这里是当前主分支的默认版本，并将其作为挂载卷输出。
 
-在这种情况下，回购是公共的，因此不需要提供凭证(作为机密存储在 Gradient 中)来克隆它。`uses:`行指定了一个渐变动作，这是一个特殊的过程，比如克隆一个 repo 或者在容器中运行一个命令。渐变动作可以并行运行。
+在这种情况下，回购是公共的，因此不需要提供凭证（作为机密存储在 Gradient 中）来克隆它。`uses:`行指定了一个渐变动作，这是一个特殊的过程，比如克隆一个 repo 或者在容器中运行一个命令。渐变动作可以并行运行。
 
 `RecommenderTrain`然后使用挂载卷中的 repo 来训练模型，并将其输出到`trainedRecommender`下的一组版本化文件中。
 
@@ -163,17 +170,17 @@ jobs:
 
 渐变动作`script@v1`允许运行一组命令，其中主要的是我们的训练脚本`workflow_train_model.py`。该脚本在 Gradient 的 Kubernetes 管理的基础设施上的指定 Docker 容器`tensorflow/tensorflow:2.4.1-jupyter`上运行。
 
-模型超参数(或通常的任何参数)通过`env:`字段作为环境变量传递给脚本。
+模型超参数（或通常的任何参数）通过`env:`字段作为环境变量传递给脚本。
 
-(对于`RecommenderTrain`作业，输出的语法有点混乱，因为包含模型的文件集在 Gradient 中被称为“数据集”这个名字将来可能会改变。还需要将回购从`/inputs`目录复制到工作目录，因为`/inputs`是只读的。这也是可以改进的，请注意，可能包含大得多的文件的数据集不必复制。)
+（对于`RecommenderTrain`作业，输出的语法有点混乱，因为包含模型的文件集在 Gradient 中被称为“数据集”这个名字将来可能会改变。还需要将回购从`/inputs`目录复制到工作目录，因为`/inputs`是只读的。这也是可以改进的，请注意，可能包含大得多的文件的数据集不必复制。）
 
-运行培训时，我们可以在 Gradient 的 GUI 中看到工作流的详细信息:
+运行培训时，我们可以在 Gradient 的 GUI 中看到工作流的详细信息：
 
 ![](img/60c5976ed42d4d0c5d6c08801696261c.png)
 
 Recommender model training Workflow in Gradient
 
-工作流作业显示为有向无环图(DAG ),可以查看 YAML、输出和版本。我们的输出是来自`RecommenderTrain`工作的训练模型。
+工作流作业显示为有向无环图（DAG），可以查看 YAML、输出和版本。我们的输出是来自`RecommenderTrain`工作的训练模型。
 
 输出模型与我们上面使用笔记本训练的模型相同。
 
@@ -189,4 +196,5 @@ Recommender model training Workflow in Gradient
 
 ## 然后
 
-在[系列的第 5](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/) 部分- *[将模型部署到生产](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)* 中，我们将展示如何使用梯度工作流部署模型，以及它与 TensorFlow 服务的集成。
+在[系列的第 5](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/) 部分 - *[将模型部署到生产](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)* 中，我们将展示如何使用梯度工作流部署模型，以及它与 TensorFlow 服务的集成。
+

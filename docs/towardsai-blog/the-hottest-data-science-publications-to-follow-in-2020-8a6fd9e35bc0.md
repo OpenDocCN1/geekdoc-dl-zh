@@ -1,3 +1,4 @@
+
 # 2020 年最佳数据科学出版物
 
 > 原文：<https://pub.towardsai.net/the-hottest-data-science-publications-to-follow-in-2020-8a6fd9e35bc0?source=collection_archive---------0----------------------->

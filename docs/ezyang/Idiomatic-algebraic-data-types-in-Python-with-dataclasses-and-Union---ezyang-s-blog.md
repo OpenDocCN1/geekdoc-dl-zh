@@ -1,10 +1,4 @@
-<!--yml
 
-类别：未分类
-
-日期：2024-07-01 18:16:57
-
--->
 
 # Python 中用数据类和 Union 定义惯用的代数数据类型：ezyang 博客
 
@@ -30,7 +24,6 @@ data Result
 showResult :: Result -> String
 showResult (OK result) = show result
 showResult (Failure msg) = "Failure: " ++ msg
-
 ```
 
 首先，我们将每个构造函数定义为一个数据类：
@@ -45,14 +38,12 @@ class OK:
 @dataclass(frozen=True)
 class Failure:
     msg: str
-
 ```
 
 使用数据类自动生成的构造函数，我们可以使用`OK(2)`或`Failure("something wrong")`构造这些数据类的值。接下来，我们为这两个类的联合定义一个类型同义词：
 
 ```
 Result = Union[OK, Failure]
-
 ```
 
 最后，我们可以通过执行`isinstance`测试对结果进行模式匹配：
@@ -68,9 +59,9 @@ def showResult(r: Result) -> str:
         return "Failure: " + r.msg
     else:
         assert_never(r)
-
 ```
 
 `assert_never` 是在 [mypy 中做穷尽性检查](https://github.com/python/typing/issues/735) 的一个 [众所周知的技巧](https://github.com/python/typing/issues/735)。如果我们用足够的 `isinstance` 检查未覆盖所有情况，mypy 将会抱怨 `assert_never` 被赋予了 `UnhandledCtor` 类型，而它期望的是 Python 中的不可居住类型 `NoReturn`。
 
 就是这么简单。作为额外的奖励，这种联合类型的写法与 [结构化模式匹配 PEP](https://www.python.org/dev/peps/pep-0634/) 兼容，如果它被实际接受的话。我在最近重写 PyTorch 代码生成器时，已经成功地使用了这种模式。如果你有机会在静态类型的 Python 代码库中工作，不妨试试这种代码风格！
+

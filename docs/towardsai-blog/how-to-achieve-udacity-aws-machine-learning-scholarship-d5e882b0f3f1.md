@@ -1,3 +1,4 @@
+
 # 如何取得 Udacity AWS 机器学习奖学金？
 
 > 原文：<https://pub.towardsai.net/how-to-achieve-udacity-aws-machine-learning-scholarship-d5e882b0f3f1?source=collection_archive---------1----------------------->
@@ -35,7 +36,9 @@ Udacity 是一个非营利性的学习平台，有许多在线课程。Udacity �
 Udacity 它与最大的科技公司合作，如亚马逊、谷歌、脸书和类似的公司。它为数百万人提供了终身学习的机会，让他们获得他们想要的工作所需的新技能。Udacity 奖学金让全世界的学生都能更负担得起这个机会。AWS ML 奖学金奖学金由 [AWS](https://aws.amazon.com/free/?nc1=h_ls&all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc&awsf.Free%20Tier%20Types=*all&awsf.Free%20Tier%20Categories=*all) 赞助。在你获得的奖学金范围内；
 
 *   您将学习什么是机器学习，并了解模型创建和评估中涉及的步骤。
+
 *   你将发展在为人工智能的未来做准备的企业中非常需要的技能。
+
 *   您将在 AWS 生产环境中应用机器学习技术和算法，包括部署。
 
 ## 5️⃣逐步成为奖学金范围内的“机器学习工程师”
@@ -67,8 +70,11 @@ AWS 机器学习伙伴计划面向所有有兴趣扩展其 AWS 机器学习技�
 ## AWS 2021 发布中的 8️⃣What's 新？
 
 *   “机器学习导论”新课
+
 *   AWS DeepRacer 强化学习(RL)新介绍
+
 *   AWS DeepLens 计算机视觉新介绍
+
 *   DeepComposer 部门下的两个新的生产性 AI 模型(AR-CNN 和 Transformers)
 
 ## 9️⃣:报名日期是什么时候？
@@ -98,5 +104,7 @@ AWS 机器学习伙伴计划面向所有有兴趣扩展其 AWS 机器学习技�
 # 资源
 
 1.  维基百科，Udacity，[https://en.wikipedia.org/wiki/Udacity](https://en.wikipedia.org/wiki/Udacity)。
+
 2.  Udacity，AWS 机器学习奖学金，[https://www . uda city . com/scholarships/AWS-Machine-Learning-Scholarship-program](https://www.udacity.com/scholarships/aws-machine-learning-scholarship-program)。
+
 3.  中，[https://medium . com/@ sauravism/my-journey-to-uda city-AWS-machine-learning-scholarship-feddddbaf 8225](https://medium.com/@sauravism/my-journey-to-udacity-aws-machine-learning-scholarship-fedddbaf8225)。

@@ -1,3 +1,5 @@
+
+
 # 用于机器学习项目的 GitOps
 
 > 原文：<https://winder.ai/gitops-for-machine-learning-projects/>
@@ -131,7 +133,9 @@ GitOps 的另一个常见副作用是它促进了模式和共享。如果开发�
 声明数据超出了本文的范围。但是常见的方法包括:
 
 *   在版本控制系统中声明数据，如 Pachyderm 和 Databricks Delta Lake
+
 *   在数据湖中存储唯一可识别的、压缩的、不可变的数据集，如 S3
+
 *   数据仓库中的不可变查询，如 BigQuery。
 
 #### 声明性超参数
@@ -195,8 +199,11 @@ a)参考去年的声明状态，并将其与当前模型进行比较，b)找出�
 之后，请遵循以下步骤:
 
 1.  绘制并遵循应用程序的依赖关系图。让它具有宣示性，一路向下。
+
 2.  自动化执行阶段。
+
 3.  开发程序和工具来加速开发和实验。
+
 4.  开发可观察性工具来帮助治理和可观察性。
 
 ## GitOps 的未来如何？
@@ -238,3 +245,4 @@ Popular tools for Kubernetes deployments include ArgoCD and Flux.
 [gitop 有什么好处？](#what-are-the-benefits-of-gitops)
 
 GitOps improves productivity, resiliency, the developer experience, unification, experimentation, testing, and governance maturity.
+

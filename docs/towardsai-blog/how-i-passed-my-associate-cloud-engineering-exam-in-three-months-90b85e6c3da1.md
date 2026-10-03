@@ -1,3 +1,4 @@
+
 # 我如何在三个月内通过云工程助理考试
 
 > 原文：<https://pub.towardsai.net/how-i-passed-my-associate-cloud-engineering-exam-in-three-months-90b85e6c3da1?source=collection_archive---------1----------------------->
@@ -20,17 +21,13 @@
 
 ## 准备
 
-我准备了三个月，就像我前面提到的。我参加了 Coursera 的一个名为“[云工程”的专业，并获得了 GCP 专业证书](https://www.coursera.org/professional-certificates/cloud-engineering-gcp?)这个专业有五门课程。他们不断升级这种专业化。我参加的课程有:
+我准备了三个月，就像我前面提到的。我参加了 Coursera 的一个名为“[云工程”的专业，并获得了 GCP 专业证书](https://www.coursera.org/professional-certificates/cloud-engineering-gcp?)这个专业有五门课程。他们不断升级这种专业化。我参加的课程有：
 
-1.[谷歌云平台基础:核心基础设施](https://www.coursera.org/learn/gcp-fundamentals?specialization=cloud-engineering-gcp)
-
-2.[基本云基础设施:基础](https://www.coursera.org/learn/gcp-infrastructure-foundation?specialization=cloud-engineering-gcp)
-
-3.[基本云基础设施:核心服务](https://www.coursera.org/learn/gcp-infrastructure-core-services?specialization=cloud-engineering-gcp)
-
-4.[弹性云基础设施:扩展和自动化](https://www.coursera.org/learn/gcp-infrastructure-scaling-automation?specialization=cloud-engineering-gcp)
-
-5.[准备谷歌云助理云工程师考试](https://www.coursera.org/learn/preparing-cloud-associate-cloud-engineer-exam)
+1. [谷歌云平台基础：核心基础设施](https://www.coursera.org/learn/gcp-fundamentals?specialization=cloud-engineering-gcp)
+2. [基本云基础设施：基础](https://www.coursera.org/learn/gcp-infrastructure-foundation?specialization=cloud-engineering-gcp)
+3. [基本云基础设施：核心服务](https://www.coursera.org/learn/gcp-infrastructure-core-services?specialization=cloud-engineering-gcp)
+4. [弹性云基础设施：扩展和自动化](https://www.coursera.org/learn/gcp-infrastructure-scaling-automation?specialization=cloud-engineering-gcp)
+5. [准备谷歌云助理云工程师考试](https://www.coursera.org/learn/preparing-cloud-associate-cloud-engineer-exam)
 
 你可以免费旁听这些课程。您可以对它们进行多次审计。我没有为那些课程付一分钱。我阅读了其他人的经验，看起来他们准备了其他几门课程。但是这五门课足够我通过了。
 

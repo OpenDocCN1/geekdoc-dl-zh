@@ -1,24 +1,23 @@
+
 # 如何为 Keras 分类器生成 ROC 图的简单指南
 
 > 原文：<https://www.dlology.com/blog/simple-guide-on-how-to-generate-roc-plot-for-keras-classifier/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/) 4 年 8 个月前
-
-([评论](/blog/simple-guide-on-how-to-generate-roc-plot-for-keras-classifier/#disqus_thread))
+发帖人：[程维](/blog/author/Chengwei/) 4 年 8 个月前（[评论](/blog/simple-guide-on-how-to-generate-roc-plot-for-keras-classifier/#disqus_thread)）
 
 ![categories](img/288bf43efaa1d6a7966fb19b83b57c11.png)
 
-阅读本指南后，您将知道如何通过 ROC 和 AUC 评估 Keras 分类器:
+阅读本指南后，您将知道如何通过 ROC 和 AUC 评估 Keras 分类器：
 
-*   为二元分类器生成 ROC 图；在此过程中应用交叉验证。
-*   计算 AUC 并使用它来比较分类器性能。
-*   将 ROC 分析应用于多类分类。创建 ROC 来评估单个类和整体分类性能。
+- 为二元分类器生成 ROC 图；在此过程中应用交叉验证。
+- 计算 AUC 并使用它来比较分类器性能。
+- 将 ROC 分析应用于多类分类。创建 ROC 来评估单个类和整体分类性能。
 
 ## ROC 和 AUC 是什么，能做什么？
 
 它们是什么？
 
-来自维基百科:**接收机工作特性**曲线又名 ROC 是一个图形图说明了一个 [二元分类器](https://en.wikipedia.org/wiki/Binary_classifier "Binary classifier") 系统在其区分阈值变化时的诊断能力。这里的临界点是“二元分类器”和“可变阈值”。我还将向您展示如何通过一对一方法绘制多标签分类器的 ROC。
+来自维基百科：**接收机工作特性**曲线又名 ROC 是一个图形图说明了一个[二元分类器](https://en.wikipedia.org/wiki/Binary_classifier "Binary classifier")系统在其区分阈值变化时的诊断能力。这里的临界点是“二元分类器”和“可变阈值”。我还将向您展示如何通过一对一方法绘制多标签分类器的 ROC。
 
 **曲线下面积**，又名 AUC 是该面积在该 ROC 曲线下的百分比，范围在 0~1 之间。
 
@@ -30,16 +29,16 @@ ROC 是可视化二元分类器性能的一种很好的方式，AUC 是一个单
 
 ## 二元分类器的 ROC，AUC
 
-首先，我们用 Sklearn 的 **make_classification()** 函数生成一些训练/测试数据。
+首先，我们用 Sklearn 的 `make_classification()` 函数生成一些训练/测试数据。
 
 接下来，让我们像往常一样构建和训练一个 Keras 分类器模型。
 
-然后我们对保留的测试数据调用 **model.predict** 来生成概率值。之后，使用概率和地面真实标签生成绘制 ROC 曲线所需的两个数据数组对:
+然后我们对保留的测试数据调用 `model.predict` 来生成概率值。之后，使用概率和地面真实标签生成绘制 ROC 曲线所需的两个数据数组对：
 
-*   fpr: **每个可能阈值的假阳性率**
-*   tpr: **每个可能阈值的真阳性率** s
+- `fpr`：**每个可能阈值的假阳性率**
+- `tpr`：**每个可能阈值的真阳性率** s
 
-我们可以调用 sklearn 的 **roc_curve()** 函数来生成这两个。下面是实现它们的代码。
+我们可以调用 sklearn 的 `roc_curve()` 函数来生成这两个。下面是实现它们的代码。
 
 AUC 值也可以这样计算。
 
@@ -47,7 +46,7 @@ AUC 值也可以这样计算。
 
 现在，让我们为这两个分类器绘制 ROC 图。
 
-结果如下:
+结果如下：
 
 ![roc-binary](img/d6997071300fb235250a238e91c98c75.png)
 
@@ -61,9 +60,9 @@ ROC 曲线延伸到三类或更多类的问题，这就是所谓的一对多方�
 
 对于每一个类，我们将其作为正类，其余类共同分组为负类。
 
-*   一班对二班&三班
-*   二级对一级&三级
-*   三班对一班&二班
+- 一班对二班&三班
+- 二级对一级&三级
+- 三班对一班&二班
 
 让我们从创建一些具有 3 类输出的训练/测试数据开始。
 
@@ -73,11 +72,11 @@ ROC 曲线延伸到三类或更多类的问题，这就是所谓的一对多方�
 
 在此之前，让我们定义度量标准来评估所有类的整体性能。有两个略有不同的指标，微观和宏观平均。
 
-在“微平均”中，我们将从 k 类模型的各个真阳性、真阴性、假阳性和假阴性计算性能，例如精度:
+在“微平均”中，我们将从 k 类模型的各个真阳性、真阴性、假阳性和假阴性计算性能，例如精度：
 
 ![micro-averaging](img/e7091c7833955daee5b5494728aacecb.png)
 
-在宏观平均法中，我们对每个班级的表现进行平均:
+在宏观平均法中，我们对每个班级的表现进行平均：
 
 ![marco-averaging](img/ae29b2ca986184aa50ec188d5e436b16.png)
 
@@ -101,12 +100,12 @@ ROC 曲线将测试集上的排名器或概率模型的质量可视化，而不�
 
 你可以在我的 GitHub repo 中找到本教程的[源代码](https://github.com/Tony607/ROC-Keras)。
 
-*   标签:
-*   [深度学习](/blog/tag/deep-learning/)，
-*   [keras](/blog/tag/keras/) ,
-*   [教程](/blog/tag/tutorial/)
+- 标签：
+- [深度学习](/blog/tag/deep-learning/)，
+- [keras](/blog/tag/keras/)，
+- [教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/simple-guide-on-how-to-generate-roc-plot-for-keras-classifier/&text=Simple%20guide%20on%20how%20to%20generate%20ROC%20plot%20for%20Keras%20classifier) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/simple-guide-on-how-to-generate-roc-plot-for-keras-classifier/)
 
-*   [←YOLO 对象定位如何与 Keras 协同工作的简明指南(第二部分)](/blog/gentle-guide-on-how-yolo-object-localization-works-with-keras-part-2/)
-*   [在 Google Colab 中运行 TensorBoard 的快速指南→](/blog/quick-guide-to-run-tensorboard-in-google-colab/)
+- [←YOLO 对象定位如何与 Keras 协同工作的简明指南（第二部分）](/blog/gentle-guide-on-how-yolo-object-localization-works-with-keras-part-2/)
+- [在 Google Colab 中运行 TensorBoard 的快速指南→](/blog/quick-guide-to-run-tensorboard-in-google-colab/)

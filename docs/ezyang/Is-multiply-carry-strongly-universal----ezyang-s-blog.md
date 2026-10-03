@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:04
-
--->
 
 # *multiply-carry*强通用吗？ : ezyang’s blog
 
@@ -104,7 +98,7 @@ Tools::UniversalHash::value_type Tools::UniversalHash::hash(
 
 ```
 
-现在我们把注意力转向 multiply-carry，维基百科声称它是 *目前已知整数最快的通用哈希族*。它设计成在计算机上易于实现：`(unsigned) (a*x) >> (w-M)`（其中 `a` 是奇数）就是你所需要的全部。嗯，准确地说，它是目前已知的最快 *2-一般化* 哈希族：相关论文仅就弱一般化给出了证明，详见 [相关论文](http://www.diku.dk/~jyrki/Paper/CP-11.4.1997.pdf)。
+现在我们把注意力转向 multiply-carry，维基百科声称它是 *目前已知整数最快的通用哈希族*。它设计成在计算机上易于实现：`(unsigned) (a*x) >> (w-M)`（其中`a`是奇数）就是你所需要的全部。嗯，准确地说，它是目前已知的最快 *2-一般化* 哈希族：相关论文仅就弱一般化给出了证明，详见 [相关论文](http://www.diku.dk/~jyrki/Paper/CP-11.4.1997.pdf)。
 
 所以，我的问题是：*multiply-carry 是否强一般化*？Motwani 和 Raghavan 暗示它可能是，但我找不到证明。
 

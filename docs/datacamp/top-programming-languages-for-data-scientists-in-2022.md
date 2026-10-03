@@ -1,3 +1,4 @@
+
 # 2022 年数据科学家的顶级编程语言
 
 > 原文：<https://web.archive.org/web/20230101103026/https://www.datacamp.com/blog/top-programming-languages-for-data-scientists-in-2022>
@@ -85,7 +86,7 @@ Source: [KDnuggets](https://web.archive.org/web/20221007043919/https://www.kdnug
 
 ![](img/171e6744595fb0a0f97944926a7eb25a.png)
 
-在 PYPL 指数中排名第二，在 TIOBE 指数中排名第三，Java 是世界上最流行的编程语言之一。它是一种开源的、面向对象的语言，以其一流的性能和效率而闻名。无尽的技术、软件应用和网站都依赖于 Java 生态系统。
+在 PYPL 指数中排名第二，在 TIOBE 指数中排名第三，Java 是世界上最流行的编程语言之一。它是一种开源的、面向对象的语言，以其一流的性能和高效率而闻名。无尽的技术、软件应用和网站都依赖于 Java 生态系统。
 
 ![](img/8a23d344a5cc98d007e6e877d3b674ec.png)
 
@@ -115,9 +116,9 @@ Scala 最近成为机器学习和大数据的最佳语言之一。Scala 于 2004
 
 Scala 也运行在 Java 虚拟机上，从而允许与 Java 的互操作性，并使其成为分布式大数据项目的完美语言。比如 Apache Spark 集群计算框架就是用 Scala 写的。
 
-## #C/C++
+## C/C++
 
-![](img/5e6d58300e06290a1599d6413e242b92.png)          ![](img/bb86e43e68b3666c4d43d496ec36da50.png)
+![](img/5e6d58300e06290a1599d6413e242b92.png) ![](img/bb86e43e68b3666c4d43d496ec36da50.png)
 
 作为两种优化程度最高的语言，熟悉 C 及其近亲 C++，在处理计算密集型数据科学工作时会非常有用。
 

@@ -1,10 +1,11 @@
+
 # 数据中带有列分隔符的 Pyspark 句柄数据集
 
 > 原文：<https://pub.towardsai.net/pyspark-handle-dataset-with-columns-separator-in-data-c98069d131aa?source=collection_archive---------4----------------------->
 
 ## [编程](https://towardsai.net/p/category/programming)
 
-这篇博客的目的是处理数据集中出现列分隔符或定界符的特殊情况。对于 Pyspark 开发人员来说，处理这种类型的数据集有时是一件令人头疼的事情，但无论如何，这是必须要处理的。在我的博客中，我将分享我应对挑战的方法，我乐于学习，所以也请分享你的方法。
+这篇博客的目的是处理数据集中出现列分隔符或定界符的特殊情况。对于 `Pyspark` 开发人员来说，处理这种类型的数据集有时是一件令人头疼的事情，但无论如何，这是必须要处理的。在我的博客中，我将分享我应对挑战的方法，我乐于学习，所以也请分享你的方法。
 
 ![](img/998934bb933cfa1ec302f8c8e84fb36c.png)
 
@@ -19,11 +20,11 @@ John|Morgan|30|BE
 Ashwin|Rao|30|BE
 ```
 
-数据集包含由分隔符“|”分隔的三列**、【姓名】、【年龄】、**。如果我们关注数据集，它还包含“|”作为列名**。**
+数据集包含由分隔符“|”分隔的三列**姓名**、**年龄**、**部门**。如果我们关注数据集，它还包含“|”作为列名**姓名**。
 
 让我们进一步看看如何进行相同的操作:
 
-**步骤 1。使用 spark 的 read.csv()方法读取数据集:**
+**步骤 1。使用 spark 的 `read.csv()` 方法读取数据集:**
 
 ```
 #create spark session import pyspark
@@ -31,7 +32,7 @@ from pyspark.sql import SparkSession
 spark=SparkSession.builder.appName(‘delimit’).getOrCreate()
 ```
 
-上面的命令帮助我们连接到 spark 环境，并让我们使用 spark.read.csv()读取数据集
+上面的命令帮助我们连接到 `spark` 环境，并让我们使用 `spark.read.csv()` 读取数据集
 
 ```
 #create dataframedf=spark.read.option(‘delimiter’,’|’).csv(r’<path>\delimit_data.txt’,inferSchema=True,header=True)df.show()
@@ -43,7 +44,7 @@ spark=SparkSession.builder.appName(‘delimit’).getOrCreate()
 
 现在，让我们学习如何解决这个问题。
 
-**步骤 2。再次读取数据，但这次使用 read.text()方法:**
+**步骤 2。再次读取数据，但这次使用 `read.text()` 方法:**
 
 ```
 df=spark.read.text(r’C:\Users\lenovo\Python_Pyspark_Corp_Training\delimit_data.txt’)
@@ -82,7 +83,7 @@ df1.show()
 
 ![](img/62d4653883262b46980d34a768611650.png)
 
-为了验证数据转换，我们将把转换后的数据集写入一个 CSV 文件，然后使用 **read.csv()** 方法读取它。
+为了验证数据转换，我们将把转换后的数据集写入一个 `CSV` 文件，然后使用 **`read.csv()`** 方法读取它。
 
 ```
 df1.write.option(‘sep’,’|’).mode(‘overwrite’).option(‘header’,’true’).csv(r’<*file_path*>\cust_sep.csv’)

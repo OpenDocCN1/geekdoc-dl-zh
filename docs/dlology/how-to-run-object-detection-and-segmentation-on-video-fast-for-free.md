@@ -1,10 +1,9 @@
+
 # 如何免费快速运行视频中的对象检测和分割
 
 > 原文：<https://www.dlology.com/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/)四年零九个月前
-
-([评论](/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/#disqus_thread))
+发帖人：[程维](/blog/author/Chengwei/) 四年零九个月前（[评论](/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/#disqus_thread)）
 
 ![Mask R-CNN](img/f859a1333186ff4cd6306a58178b98fd.png)
 
@@ -32,7 +31,7 @@ Colab 的建立是为了促进机器学习专业人员更无缝地相互协作�
 
 运行此代码以确认 TensorFlow 可以看到 GPU。
 
-它输出:
+它输出：
 
 ```py
 Found GPU at: /device:GPU:0
@@ -54,11 +53,11 @@ Found GPU at: /device:GPU:0
 
 ### 安装依赖项并运行演示
 
-在我们运行演示之前，需要安装一些依赖项。Colab 允许你通过 **pip** 安装 Python 包，通过 **apt-get** 安装一般的 Linux 包/库。
+在我们运行演示之前，需要安装一些依赖项。Colab 允许你通过 `pip` 安装 Python 包，通过 `apt-get` 安装一般的 Linux 包/库。
 
 以防你还不知道。您当前的 Google Colab 实例运行在 Ubuntu 虚拟机上。您可以在 Linux 机器上运行几乎所有的 Linux 命令。
 
-屏蔽 R-CNN 依赖于 **pycocotools** ，我们正在用下面的单元格安装。
+屏蔽 R-CNN 依赖于 `pycocotools`，我们正在用下面的单元格安装。
 
 它从 GitHub 克隆了 coco 存储库。安装生成依赖项。最后，构建并安装 coco API 库。
 
@@ -66,21 +65,20 @@ Found GPU at: /device:GPU:0
 
 我们现在准备将 Mask_RCNN repo 从 GitHub 和 cd 克隆到目录中。
 
-请注意我们是如何使用 Python 脚本而不是运行 shell“CD”命令来更改目录的，因为我们是在当前笔记本中运行 Python 的。
+请注意我们是如何使用 Python 脚本而不是运行 shell `CD` 命令来更改目录的，因为我们是在当前笔记本中运行 Python 的。
 
 现在，您应该能够像在本地机器上一样在 colab 上运行 Mask R-CNN 演示了。因此，请继续在您的 Colab 笔记本上运行它。
 
 到目前为止，这些样本图像来自 GitHub repo。但是如何用自定义图像进行预测呢？
 
-### [](#predict-with-custom-images)用自定义图像预测
+### 用自定义图像预测
 
 要上传一张图片到 Colab notebook，我想到的有三个选项。
 
-1.使用像 [imgbb](https://imgbb.com/) 这样的免费图像托管提供商。
+1. 使用像 [imgbb](https://imgbb.com/) 这样的免费图像托管提供商。
+2. 创建一个 GitHub repo，然后从 colab 下载图片链接。
 
-2 。创建一个 GitHub repo，然后从 colab 下载图片链接。
-
-通过这两个选项中的任何一个上传图像后，您将获得一个到图像的链接，可以使用 Linux **wget** 命令将其下载到您的 colab VM。它将一个图像下载到。/images 文件夹。
+通过这两个选项中的任何一个上传图像后，您将获得一个到图像的链接，可以使用 Linux `wget` 命令将其下载到您的 colab VM。它将一个图像下载到 `./images` 文件夹。
 
 ```py
 !wget https://preview.ibb.co/cubifS/sh_expo.jpg -P ./images
@@ -88,7 +86,7 @@ Found GPU at: /device:GPU:0
 
 如果你只是想上传 1 或 2 张图片，而不在乎互联网上的其他人也能看到它的链接，前两个选项将是理想的。
 
-3.使用 Google Drive
+3. 使用 Google Drive
 
 如果您有私人图像/视频/其他文件要上传到 colab，该选项是理想的。
 
@@ -96,9 +94,9 @@ Found GPU at: /device:GPU:0
 
 在运行期间，它将要求两个验证代码。
 
-然后执行此单元将驱动器挂载到目录' **drive** '
+然后执行此单元将驱动器挂载到目录 `drive`。
 
-您现在可以访问目录中的 Google drive 内容。/驱动
+您现在可以访问目录中的 Google drive 内容：`./驱动`。
 
 ```py
 !ls drive/
@@ -110,29 +108,26 @@ Found GPU at: /device:GPU:0
 
 处理一个视频文件需要三个步骤。
 
-1.视频到图像帧。
+1. 视频到图像帧。
+2. 处理图像。
+3. 将处理后的图像转换为输出视频。
 
-2.处理图像
-
-3.将处理后的图像转换为输出视频。
-
-在我们之前的演示中，我们要求模型一次只处理一幅图像，就像在`IMAGES_PER_GPU`中配置的那样。
+在我们之前的演示中，我们要求模型一次只处理一幅图像，就像在 `IMAGES_PER_GPU` 中配置的那样。
 
 如果我们要一帧一帧地处理整个视频，那将需要很长时间。因此，我们将利用 GPU 来并行处理多个帧。
 
 Mask R-CNN 的流水线计算量相当大，占用大量 GPU 内存。我发现 24G 内存的 Colab 上的 Tesla K80 GPU 可以安全地一次处理 3 张图像。如果超出这个范围，笔记本电脑可能会在处理视频的过程中崩溃。
 
-所以在下面的代码中，我们将`batch_size`设置为 3，并使用**【cv2】**库在用模型处理它们之前一次暂存 3 个图像。
+所以在下面的代码中，我们将 `batch_size` 设置为 3，并使用 `cv2` 库在用模型处理它们之前一次暂存 3 个图像。
 
 运行这段代码后，您现在应该将所有处理过的图像文件放在一个文件夹 `./videos/save` 中。
 
-下一步很简单，我们需要从这些图像中生成新的视频。我们将使用 **cv2** 的**视频作者**来完成这个任务。
+下一步很简单，我们需要从这些图像中生成新的视频。我们将使用 `cv2` 的 `VideoWriter` 来完成这个任务。
 
-但是你要确定两件事:
+但是你要确定两件事：
 
-1.这些帧需要按照从原始视频中提取的相同方式进行排序。(如果您喜欢这样看视频，也可以倒着看)
-
-2 。帧速率匹配原始视频。您可以使用下面的代码来检查视频的帧速率，或者直接打开 file 属性。
+1. 这些帧需要按照从原始视频中提取的相同方式进行排序。（如果您喜欢这样看视频，也可以倒着看）
+2. 帧速率匹配原始视频。您可以使用下面的代码来检查视频的帧速率，或者直接打开 file 属性。
 
 最后，这里是从处理过的图像帧生成视频的代码。
 
@@ -154,7 +149,7 @@ Mask R-CNN 的流水线计算量相当大，占用大量 GPU 内存。我发现 
 
 或者，如果您刚刚开始使用异议检测，请查看我的[对象检测/定位指南系列](https://www.dlology.com/blog/gentle-guide-on-how-yolo-object-localization-works-with-keras/)了解许多模型之间共享的基本知识。
 
-这里再来  [本帖的 Python 笔记本](https://drive.google.com/file/d/11yXcMidH2rmnvy5GxFAr0M_0mABr1M_-/view?usp=sharing)和 [GitHub repo](https://github.com/Tony607/colab-mask-rcnn) 为您提供方便。
+这里再来 [本帖的 Python 笔记本](https://drive.google.com/file/d/11yXcMidH2rmnvy5GxFAr0M_0mABr1M_-/view?usp=sharing)和 [GitHub repo](https://github.com/Tony607/colab-mask-rcnn) 为您提供方便。
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/&text=How%20to%20run%20Object%20Detection%20and%20Segmentation%20on%20a%20Video%20Fast%20for%20Free) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/)
 

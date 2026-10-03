@@ -1,8 +1,9 @@
+
 # 利用数据科学赚外快！
 
 > 原文：<https://pub.towardsai.net/make-extra-money-on-the-side-with-data-science-984a623c53f5?source=collection_archive---------0----------------------->
 
-## 在 5 个简单的步骤中使用 FastAPI、Docker、GCP 云运行和 Rapid API 将您的机器学习模型货币化！
+## 在 5 个简单的步骤中使用 `FastAPI`、`Docker`、`GCP` 云运行和 `Rapid API` 将您的机器学习模型货币化！
 
 ![](img/96f6bf2a3e7fb32b9c767de765ba3173.png)
 
@@ -20,7 +21,7 @@
 
 我将从重用我以前在开发的[的名字到性别的预测模型开始。该模型将姓名串作为输入和输出，如果这些姓名更多地与男孩或女孩相关联的话。有关数据、预处理和训练程序的更多信息，请参考此](https://towardsdatascience.com/boy-or-girl-a-machine-learning-web-app-to-detect-gender-from-name-16dc0331716c)[帖子](https://towardsdatascience.com/boy-or-girl-a-machine-learning-web-app-to-detect-gender-from-name-16dc0331716c)。训练出来的模型准确率超过 80%！
 
-一旦我们有了训练好的模型，我们可以使用 [FastAPI](https://fastapi.tiangolo.com/) 或 [Flask](https://flask.palletsprojects.com/en/2.0.x/) 将模型包装成 API。API 代码相对简单，如下所示。首先，我们导入必要的库，它也可以包含本地模块，比如`preprocess`。然后我们从`models`目录中加载保存的模型文件。接下来，我们实例化一个 FastAPI 应用程序，然后创建由以下操作组成的`predict`端点。
+一旦我们有了训练好的模型，我们可以使用 [FastAPI](https://fastapi.tiangolo.com/) 或 [Flask](https://flask.palletsprojects.com/en/2.0.x/) 将模型包装成 API。API 代码相对简单，如下所示。首先，我们导入必要的库，它也可以包含本地模块，比如`preprocess`。然后我们从`models`目录中加载保存的模型文件。接下来，我们实例化一个 `FastAPI` 应用程序，然后创建由以下操作组成的`predict`端点。
 
 1.  接受一个名字列表作为输入。
 2.  拆分非字母字符上的所有名称。例如，如果输入名称是“乔·拜登”，它将被分成两个单词:“乔”和“拜登”我们这样做是因为我们只根据名字训练模型，名字中没有空格。因此，我们确保在预测过程中名称也是分开的。
@@ -42,7 +43,7 @@
 
 [伊恩·泰勒](https://unsplash.com/@carrier_lost?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上的照片
 
-一旦你把你的 API 开发成 Flask 或 FastAPI 应用程序，你可以通过添加一个非常简单的`Dockerfile`到你的存储库中，把它包装成 Docker 容器，如下所示。Dockerfile 将所有必需的文件添加到映像中，从`requirements.txt`文件安装所需的依赖项，并启动`gunicorn`服务器来运行 API。
+一旦你把你的 API 开发成 `Flask` 或 `FastAPI` 应用程序，你可以通过添加一个非常简单的`Dockerfile`到你的存储库中，把它包装成 Docker 容器，如下所示。`Dockerfile` 将所有必需的文件添加到映像中，从`requirements.txt`文件安装所需的依赖项，并启动`gunicorn`服务器来运行 API。
 
 作者代码
 

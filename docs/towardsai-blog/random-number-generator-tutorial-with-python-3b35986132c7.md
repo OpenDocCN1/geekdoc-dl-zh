@@ -1,3 +1,5 @@
+
+
 # Python 随机数生成器教程
 
 > 原文：<https://pub.towardsai.net/random-number-generator-tutorial-with-python-3b35986132c7?source=collection_archive---------1----------------------->
@@ -75,7 +77,7 @@ Python 有一个名为 *random* 的内置模块，可以生成各种伪随机数
 import random # initialize the seed to 25random.seed(25)
 ```
 
-2.**一个范围内的随机数** : *randrange()* 和 *randint()* 是两个可以互换使用的函数，产生一个指定范围内的随机数。
+2. **一个范围内的随机数** : *randrange()* 和 *randint()* 是两个可以互换使用的函数，产生一个指定范围内的随机数。
 
 ```
 random.seed(25) # generate a random number between 10 and 20(both excluded)
@@ -89,7 +91,7 @@ random.randint(10, 20)
 
 图 2:使用 Python 中称为 Mersenne Twister 的伪随机数发生器(PRNG)的代码片段的输出。
 
-3.**来自序列的随机元素**:也可以使用函数 *choice()* 从序列中获取随机元素，通常是任何数据类型的列表。
+3. **来自序列的随机元素**:也可以使用函数 *choice()* 从序列中获取随机元素，通常是任何数据类型的列表。
 
 ```
 # initialize the seed to 2
@@ -104,7 +106,7 @@ random.choice(myseq)
 
 图 3:使用序列的随机输出。
 
-4.**具有不同可能性的多个随机选择**:假设我们想要从随机选择的序列中选择多个元素，我们使用函数 *choices()。*它还允许我们指定序列中每个元素的权重、含义和出现的可能性。随机选择随着替换而减少。
+4. **具有不同可能性的多个随机选择**:假设我们想要从随机选择的序列中选择多个元素，我们使用函数 *choices()。*它还允许我们指定序列中每个元素的权重、含义和出现的可能性。随机选择随着替换而减少。
 
 ```
 # initialize the seed to 25
@@ -123,7 +125,7 @@ random.choices(myseq, weights=[10, 5, 2, 2], k=15)
 
 图 4:序列中多种可能性的随机输出。
 
-5.**没有替换的序列中的随机元素**:我们已经看到了 *choice()，*随机选择元素，但是有替换，这意味着同一个元素可以被选择多次。函数 *sample()* 用于从序列中随机选择元素而不替换，这意味着一旦选择了一个元素，它就不会再出现。因此，我们选择的元素数量应该总是小于或等于原始序列的长度。
+5. **没有替换的序列中的随机元素**:我们已经看到了 *choice()，*随机选择元素，但是有替换，这意味着同一个元素可以被选择多次。函数 *sample()* 用于从序列中随机选择元素而不替换，这意味着一旦选择了一个元素，它就不会再出现。因此，我们选择的元素数量应该总是小于或等于原始序列的长度。
 
 ```
 # initialize the seed to 25
@@ -138,7 +140,7 @@ random.sample(myseq, 2)
 
 图 5:没有替换的序列的随机输出。
 
-6.**重新排列顺序** : *shuffle()* 是用来重新排列顺序元素顺序的功能。
+6. **重新排列顺序** : *shuffle()* 是用来重新排列顺序元素顺序的功能。
 
 ```
 # initialize the seed to 25
@@ -154,7 +156,7 @@ print(myseq)
 
 图 6:通过重新排列序列的随机输出。
 
-7.**浮点随机数**:函数 *random()* 用于得到一个 0 到 1 之间的随机浮点数。
+7. **浮点随机数**:函数 *random()* 用于得到一个 0 到 1 之间的随机浮点数。
 
 ```
 #initialize the seed to 25
@@ -168,7 +170,7 @@ random.random()
 
 图 7:使用浮点的随机输出。
 
-8.**实值分布**:许多函数返回实值分布。我们将讨论*均匀()*和*高斯()。uniform()* 返回指定范围内的随机浮点数，包括上限和下限*。gauss()* 返回具有指定平均值和标准分布的正态分布浮点数。
+8. **实值分布**:许多函数返回实值分布。我们将讨论*均匀()*和*高斯()。uniform()* 返回指定范围内的随机浮点数，包括上限和下限*。gauss()* 返回具有指定平均值和标准分布的正态分布浮点数。
 
 ```
 # initialize the seed to 25
@@ -212,7 +214,7 @@ np.random.rand(2, 3)
 
 图 9:使用 NumPy 的随机数生成输出。
 
-2.**正态分布浮点值**:在这些情况下，我们需要正态分布浮点值。我们使用名为 *randn()的函数。*它接受的参数与函数 *rand()相同。*唯一的区别是分布的类型。
+2. **正态分布浮点值**:在这些情况下，我们需要正态分布浮点值。我们使用名为 *randn()的函数。*它接受的参数与函数 *rand()相同。*唯一的区别是分布的类型。
 
 ```
 # initialize the seed to 25
@@ -233,7 +235,7 @@ np.random.randn(2, 3)
 
 图 10:使用带有正态分布浮点值的 NumPy。
 
-3.**给定范围内均匀分布的整数**:函数 *randint()* 返回指定范围内均匀分布的整数。这里，我们使用一个名为“size”的参数，它接受一个指定所需数组维数的元组值。
+3. **给定范围内均匀分布的整数**:函数 *randint()* 返回指定范围内均匀分布的整数。这里，我们使用一个名为“size”的参数，它接受一个指定所需数组维数的元组值。
 
 ```
 # initialize the seed to 25
@@ -249,13 +251,18 @@ np.random.randint(100, size=(2, 3))
 
 输出:
 
+
+
+
 ![](img/ae2178641ccbf992771bd91cc1f2d42e.png)
 
-图 11:对给定范围内的均匀分布整数使用 NumPy。
+图 11：对给定范围内的均匀分布整数使用 `NumPy`。
 
-4.**已定义列表中的随机元素** : NumPy 还允许我们从任何数据类型的已定义元素列表中随机选择一个或多个元素。它将定义的列表和大小作为参数。如果没有定义大小，默认情况下，它从列表中返回一个随机元素。
+## 4. 已定义列表中的随机元素
 
-```
+`NumPy` 还允许我们从任何数据类型的已定义元素列表中随机选择一个或多个元素。它将定义的列表和大小作为参数。如果没有定义大小，默认情况下，它从列表中返回一个随机元素。
+
+```python
 # initialize the seed to 25
 random.seed(25)  # setting up the sequence
 myseq = ["Towards", "AI", "is", 1]  # randomly choosing an element from the sequence
@@ -264,15 +271,15 @@ random.seed(25)
 np.random.choice(myseq, size=(2, 3))
 ```
 
-输出:
+输出：
 
 ![](img/de023607a9d90944cbefaf66bbc08121.png)
 
-图 12:使用 NumPy 从一个定义的列表中用一个随机元素生成随机数。
+图 12：使用 `NumPy` 从一个定义的列表中用一个随机元素生成随机数。
 
 我们也可以在随机选择的同时，设置列表中每个元素出现的概率。记住，给定的概率总和必须是 1。例如，我们将“朝向”的概率设为 0.1，“AI”设为 0.6，“是”设为 0.05，1 设为 0.25。现在 0.1+0.6+0.05+0.25 = 1。由于“AI”的出现概率最高，我们可以看到它在结果数组中出现的次数最多，其次是 1。
 
-```
+```python
 # initialize the seed to 25
 random.seed(25)  # setting up the sequence
 myseq = [
@@ -284,80 +291,86 @@ myseq = [
 # The probability for the value to be 'Towards' is set to be 0.1
 # The probability for the value to be 'AI' is set to be 0.6
 # The probability for the value to be 'is' is set to be 0.05
-# The probability for the value to be 1 is set to be 0.25np.random.choice(myseq, p=[0.1, 0.6, 0.05, 0.25], size=(2, 3))
+# The probability for the value to be 1 is set to be 0.25
+np.random.choice(myseq, p=[0.1, 0.6, 0.05, 0.25], size=(2, 3))
 ```
 
-输出:
+输出：
 
 ![](img/8a16595ad31440c444a0911f9d98ea3a.png)
 
-图 13:使用定义的概率从 NumPy 序列中生成随机数。
+图 13：使用定义的概率从 `NumPy` 序列中生成随机数。
 
-5.**二项式分布值**:函数*二项式()取三个参数 n-试验次数，p-每次试验发生的概率，返回数组的大小-形状。返回的数组值是二项式分布的。*
+## 5. 二项式分布值
 
-```
+函数`binomial()`取三个参数：`n`（试验次数）、`p`（每次试验发生的概率），以及返回数组的大小（形状）。返回的数组值是二项式分布的。
+
+```python
 # initialize the seed to 25
 np.random.seed(25)  # 10 number of trials with probability of 0.5 each
 random.binomial(n=10, p=0.5, size=10)
 ```
 
-输出:
+输出：
 
 ![](img/4ef32992b970d7fd838a91115acfdd4e.png)
 
-图 14:用二项式分布值生成随机数。
+图 14：用二项式分布值生成随机数。
 
-6. [**泊松分布**](https://news.towardsai.net/pd) **值**:函数*泊松()取两个参数 lam-rate，size-shape 返回的数组。返回的数组值是泊松分布的。这估计了一个事件以指定的速率发生的次数。*
+## 6. 泊松分布值
 
-输出:
+函数`poisson()`取两个参数：`lam`（速率）和`size`（返回数组的形状）。返回的数组值是泊松分布的。这估计了一个事件以指定的速率发生的次数。
+
+输出：
 
 ![](img/0b3c5e53ddcbe2cd63bd948c1af0f69e.png)
 
-图 15:泊松分布值的随机数生成。
+图 15：泊松分布值的随机数生成。
 
-7.**卡方分布值**:函数 *chisquare()* 用于从卡方分布中生成样本。它需要两个参数 df-自由度和返回数组的大小- *形状。*
+## 7. 卡方分布值
 
-```
+函数`chisquare()`用于从卡方分布中生成样本。它需要两个参数：`df`（自由度）和返回数组的大小（形状）。
+
+```python
 # initialize the seed to 25
 np.random.seed(25)  # degree of freedom 2 and size (2, 3)
 random.chisquare(df=2, size=(2, 3))
 ```
 
-输出:
+输出：
 
 ![](img/299f0ce75b3f0aefdf0fa3a808a3bb23.png)
 
-图 16:使用卡方分布值生成随机数。
+图 16：使用卡方分布值生成随机数。
 
 # 摘要
 
-感谢您阅读我们的**随机数生成器**教程的这一部分。在本教程中，我们学习了。
+感谢您阅读我们的**随机数生成器**教程的这一部分。在本教程中，我们学习了：
 
-*   什么是随机性
-*   什么是伪随机性
-*   为什么不可能产生真正的随机数
-*   随机性在机器学习和数据科学中的重要性
-*   什么是伪随机数发生器(PRNG)
-*   如何使用 Python 标准库生成伪随机数: *random* 和 *NumPy*
+- 什么是随机性
+- 什么是伪随机性
+- 为什么不可能产生真正的随机数
+- 随机性在机器学习和数据科学中的重要性
+- 什么是伪随机数发生器（PRNG）
+- 如何使用 Python 标准库生成伪随机数：`random` 和 `NumPy`
 
-**免责声明:**本文表达的观点仅代表作者个人观点，不代表卡内基梅隆大学或其他(直接或间接)与作者相关的公司的观点。这些文章并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
+**免责声明：** 本文表达的观点仅代表作者个人观点，不代表卡内基梅隆大学或其他（直接或间接）与作者相关的公司的观点。这些文章并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
 
 **除非另有说明，所有图片均来自作者。**
 
-通过[向 AI](https://towardsai.net/) 发布
+通过[向 AI](https://towardsai.net/) 发布。
 
 # 资源
 
-[Github 库](https://github.com/towardsai/tutorials/tree/master/random-number-generator)。
-
-[Google colab 实现](https://colab.research.google.com/drive/1xNXH-Vr9FKRA1GOAj69FDKkPN963SQDX?usp=sharing)。
+- [Github 库](https://github.com/towardsai/tutorials/tree/master/random-number-generator)
+- [Google colab 实现](https://colab.research.google.com/drive/1xNXH-Vr9FKRA1GOAj69FDKkPN963SQDX?usp=sharing)
 
 # 参考
 
-[1]伪随机数发生器，维基百科，【https://en.wikipedia.org/wiki/Pseudorandom_number_generator 
+[1] 伪随机数发生器，维基百科，[https://en.wikipedia.org/wiki/Pseudorandom_number_generator](https://en.wikipedia.org/wiki/Pseudorandom_number_generator)
 
-[2]Python 中机器学习的随机数生成器介绍，Machine Learning Mastery，[https://Machine Learning Mastery . com/how-to-generate-Random-numbers-in-Python/](https://machinelearningmastery.com/how-to-generate-random-numbers-in-python/)
+[2] Python 中机器学习的随机数生成器介绍，Machine Learning Mastery，[https://machinelearningmastery.com/how-to-generate-random-numbers-in-python/](https://machinelearningmastery.com/how-to-generate-random-numbers-in-python/)
 
-[3]随机抽样，NumPy 开发者文档，[https://numpy.org/devdocs/reference/random/index.html](https://numpy.org/devdocs/reference/random/index.html)
+[3] 随机抽样，NumPy 开发者文档，[https://numpy.org/devdocs/reference/random/index.html](https://numpy.org/devdocs/reference/random/index.html)
 
-【4】如何在 Python 中生成随机数，编码忍者，[https://www . Coding Ninjas . com/blog/2020/11/06/How-to-generate-random-number-in-Python/](https://www.codingninjas.com/blog/2020/11/06/how-to-generate-random-number-in-python/)
+[4] 如何在 Python 中生成随机数，编码忍者，[https://www.codingninjas.com/blog/2020/11/06/how-to-generate-random-number-in-python/](https://www.codingninjas.com/blog/2020/11/06/how-to-generate-random-number-in-python/)

@@ -1,21 +1,23 @@
+
+
 # 用 Keras 和深度学习时尚 MNIST
 
 > 原文：<https://pyimagesearch.com/2019/02/11/fashion-mnist-with-keras-and-deep-learning/>
 
-在本教程中，您将学习如何在时尚 MNIST 数据集上使用 Keras 训练一个简单的卷积神经网络(CNN ),使您能够对时尚图像和类别进行分类。
+在本教程中，您将学习如何在时尚 MNIST 数据集上使用 Keras 训练一个简单的卷积神经网络（CNN），使您能够对时尚图像和类别进行分类。
 
 [![](img/23b0cc5d10310255fb3d784bb492f32f.png)](https://pyimagesearch.com/wp-content/uploads/2019/02/fashion_mnist_header.png)
 
-时尚 MNIST 数据集旨在替代(挑战性较小的)MNIST 数据集(挑战性稍大)。
+时尚 MNIST 数据集旨在替代（挑战性较小的）MNIST 数据集（挑战性稍大）。
 
-**类似于 MNIST 数字数据集，时尚 MNIST 数据集包括:**
+**类似于 MNIST 数字数据集，时尚 MNIST 数据集包括：**
 
 *   60，000 个培训示例
 *   10，000 个测试示例
 *   10 节课
 *   28×28 灰度/单通道图像
 
-**十大时尚类标签包括:**
+**十大时尚类标签包括：**
 
 1.  t 恤/上衣
 2.  裤子
@@ -28,13 +30,13 @@
 9.  包
 10.  踝靴
 
-在整个教程中，您将学习如何在时尚 MNIST 数据集上使用 Keras 训练一个简单的卷积神经网络(CNN ),这不仅会让您获得使用 Keras 库的实践经验，还会让您初次体验服装/时尚分类。
+在整个教程中，您将学习如何在时尚 MNIST 数据集上使用 Keras 训练一个简单的卷积神经网络（CNN），这不仅会让您获得使用 Keras 库的实践经验，还会让您初次体验服装/时尚分类。
 
 **要了解如何在时尚 MNIST 数据集上训练一个 Keras CNN，*继续阅读！***
 
 ## 用 Keras 和深度学习时尚 MNIST
 
-***2020-06-11 更新:**此博文现已兼容 TensorFlow 2+!*
+***2020-06-11 更新：** 此博文现已兼容 TensorFlow 2+！*
 
 在本教程的第一部分，我们将回顾时尚 MNIST 数据集，包括如何将其下载到您的系统。
 
@@ -52,16 +54,16 @@
 
 时尚 MNIST 数据集是由电子商务公司 Zalando 创建的。
 
-正如他们在时尚 MNIST 数据集、**的官方 [GitHub repo 上指出的，标准的 MNIST 数字识别数据集存在一些问题:](https://github.com/zalandoresearch/fashion-mnist)**
+正如他们在时尚 MNIST 数据集的官方 [GitHub repo](https://github.com/zalandoresearch/fashion-mnist) 上指出的，**标准的 MNIST 数字识别数据集存在一些问题：**
 
-1.  对于标准的机器学习算法来说，获得 97%以上的准确率太容易了。
-2.  深度学习模型要达到 99%+的准确率*甚至更容易*。
+1.  对于标准的机器学习算法来说，获得 97% 以上的准确率太容易了。
+2.  深度学习模型要达到 99%+ 的准确率*甚至更容易*。
 3.  数据集*被过度使用*。
 4.  MNIST *不能代表*现代计算机视觉任务。
 
 因此，Zalando 创建了时尚 MNIST 数据集，作为 MNIST 的替代物。
 
-时尚 MNIST 数据集在训练集大小、测试集大小、类别标签数量和图像尺寸方面与 MNIST 数据集相同:
+时尚 MNIST 数据集在训练集大小、测试集大小、类别标签数量和图像尺寸方面与 MNIST 数据集相同：
 
 *   60，000 个培训示例
 *   10，000 个测试示例
@@ -70,12 +72,12 @@
 
 如果你曾经在 MNIST 数字数据集上训练过一个网络，那么你基本上可以改变一两行代码，然后在时尚 MNIST 数据集上训练同样的网络！
 
-### How to install TensorFlow/Keras
+### 如何安装 TensorFlow/Keras
 
-要针对本教程配置您的系统，我首先建议您遵循以下任一教程:
+要针对本教程配置您的系统，我首先建议您遵循以下任一教程：
 
-*   [*如何在 Ubuntu 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-ubuntu/)
-*   [*如何在 macOS 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-macos/)
+*   [*如何在 Ubuntu 上安装 TensorFlow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-ubuntu/)
+*   [*如何在 macOS 上安装 TensorFlow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-macos/)
 
 这两个教程都将帮助您在一个方便的 Python 虚拟环境中，用这篇博文所需的所有软件来配置您的系统。
 
@@ -85,60 +87,58 @@
 
 [![](img/6b07cc41eeb7b97f9be53b07affd524c.png)](https://pyimagesearch.com/wp-content/uploads/2019/02/fashion_mnist_obtaining.jpg)
 
-**Figure 2:** The Fashion MNIST dataset is [built right into Keras](https://keras.io/datasets/#fashion-mnist-database-of-fashion-articles). Alternatively, you can download it from [GitHub](https://github.com/zalandoresearch/fashion-mnist). ([image source](https://medium.com/tensorflow/hello-deep-learning-fashion- mnist-with-keras-50fcff8cd74a))
+**Figure 2:** The Fashion MNIST dataset is [built right into Keras](https://keras.io/datasets/#fashion-mnist-database-of-fashion-articles). Alternatively, you can download it from [GitHub](https://github.com/zalandoresearch/fashion-mnist). ([image source](https://medium.com/tensorflow/hello-deep-learning-fashion-mnist-with-keras-50fcff8cd74a))
 
 有两种方法可以获得时尚 MNIST 数据集。
 
-如果你使用 TensorFlow/Keras 深度学习库，时尚 MNIST 数据集实际上是直接内置在`datasets`模块中的[:](https://keras.io/datasets/#fashion-mnist-database-of-fashion-articles)
+如果你使用 TensorFlow/Keras 深度学习库，时尚 MNIST 数据集实际上是直接内置在 `datasets` 模块中的：
 
 ```py
 from tensorflow.keras.datasets import fashion_mnist
 ((trainX, trainY), (testX, testY)) = fashion_mnist.load_data()
-
 ```
 
 否则，如果你正在使用另一个深度学习库，你可以[从 MNIST 官方时尚 GitHub repo](https://github.com/zalandoresearch/fashion-mnist) 下载它的目录。
 
-非常感谢 [Margaret Maynard-Reid](https://medium.com/@margaretmz) 将*的精彩插图*放在**图 2** 中。
+非常感谢 [Margaret Maynard-Reid](https://medium.com/@margaretmz) 将*的精彩插图*放在 **图 2** 中。
 
 ### 项目结构
 
 要跟进，一定要抓住今天博文的 ***【下载】*** 。
 
-解压缩文件后，目录结构将如下所示:
+解压缩文件后，目录结构将如下所示：
 
 ```py
 $ tree --dirsfirst
 .
 ├── pyimagesearch
-│   ├── __init__.py
-│   └── minivggnet.py
+│   ├── __init__.py
+│   └── minivggnet.py
 ├── fashion_mnist.py
 └── plot.png
 
 1 directory, 4 files
-
 ```
 
-我们今天的项目相当简单——我们正在查看两个 Python 文件:
+我们今天的项目相当简单——我们正在查看两个 Python 文件：
 
-*   `pyimagesearch/minivggnet.py`:包含一个简单的基于 VGGNet 的 CNN。
-*   `fashion_mnist.py`:我们用 Keras 和深度学习进行时尚 MNIST 分类的训练脚本。这个脚本将加载数据(记住，它内置在 Keras 中)，并训练我们的 MiniVGGNet 模型。培训完成后，将生成分类报告和剪辑。
+*   `pyimagesearch/minivggnet.py`：包含一个简单的基于 VGGNet 的 CNN。
+*   `fashion_mnist.py`：我们用 Keras 和深度学习进行时尚 MNIST 分类的训练脚本。这个脚本将加载数据（记住，它内置在 Keras 中），并训练我们的 MiniVGGNet 模型。培训完成后，将生成分类报告和剪辑。
 
-### 定义简单的卷积神经网络(CNN)
+### 定义简单的卷积神经网络（CNN）
 
 今天，我们将定义一个非常简单的卷积神经网络，在时尚 MNIST 数据集上进行训练。
 
-我们称这个 CNN 为“MiniVGGNet ”,因为:
+我们称这个 CNN 为“MiniVGGNet”，因为：
 
 *   这个模型的灵感来自于它的哥哥 VGGNet
-*   该模型具有 VGGNet 特性，包括:
+*   该模型具有 VGGNet 特性，包括：
     *   仅使用 *3×3* CONV 滤波器
     *   在应用最大池操作之前堆叠多个 CONV 图层
 
 我们之前在 PyImageSearch 博客上使用过几次 MiniVGGNet 模型，但是为了完整起见，我们今天在这里简单回顾一下。
 
-打开一个新文件，将其命名为`minivggnet.py`，并插入以下代码:
+打开一个新文件，将其命名为 `minivggnet.py`，并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -153,76 +153,74 @@ from tensorflow.keras.layers import Dense
 from tensorflow.keras import backend as K
 
 class MiniVGGNet:
-	@staticmethod
-	def build(width, height, depth, classes):
-		# initialize the model along with the input shape to be
-		# "channels last" and the channels dimension itself
-		model = Sequential()
-		inputShape = (height, width, depth)
-		chanDim = -1
+    @staticmethod
+    def build(width, height, depth, classes):
+        # initialize the model along with the input shape to be
+        # "channels last" and the channels dimension itself
+        model = Sequential()
+        inputShape = (height, width, depth)
+        chanDim = -1
 
-		# if we are using "channels first", update the input shape
-		# and channels dimension
-		if K.image_data_format() == "channels_first":
-			inputShape = (depth, height, width)
-			chanDim = 1
-
+        # if we are using "channels first", update the input shape
+        # and channels dimension
+        if K.image_data_format() == "channels_first":
+            inputShape = (depth, height, width)
+            chanDim = 1
 ```
 
-我们的 Keras 进口产品列在第 2-10 行**中。我们的卷积神经网络模型相对简单，但我们将利用批量归一化和丢弃，这是我几乎总是推荐的两种方法。如需进一步阅读，请查看使用 Python 进行计算机视觉深度学习的*。***
+我们的 Keras 进口产品列在第 2-10 行中。我们的卷积神经网络模型相对简单，但我们将利用批量归一化和丢弃，这是我几乎总是推荐的两种方法。如需进一步阅读，请查看使用 Python 进行计算机视觉深度学习的*。*
 
-我们的`MiniVGGNet`类及其`build`方法在**行的第 12-14 行**中定义。`build`函数接受四个参数:
+我们的 `MiniVGGNet` 类及其 `build` 方法在第 12-14 行中定义。`build` 函数接受四个参数：
 
-*   `width`:以像素为单位的图像宽度。
-*   `height`:图像高度，单位为像素。
-*   `depth`:通道数。通常，对于彩色，该值为`3`，对于灰度，该值为`1`(时尚 MNIST 数据集为灰度)。
-*   `classes`:我们能识别的时尚物品的种类数量。类的数量会影响最终完全连接的输出图层。对于时尚 MNIST 数据集，总共有`10`个类。
+*   `width`：以像素为单位的图像宽度。
+*   `height`：图像高度，单位为像素。
+*   `depth`：通道数。通常，对于彩色，该值为 `3`，对于灰度，该值为 `1`（时尚 MNIST 数据集为灰度）。
+*   `classes`：我们能识别的时尚物品的种类数量。类的数量会影响最终完全连接的输出图层。对于时尚 MNIST 数据集，总共有 `10` 个类。
 
-我们的`model`在**第 17 行**使用`Sequential` API 初始化。
+我们的 `model` 在第 17 行使用 `Sequential` API 初始化。
 
-从那里，我们的`inputShape`被定义(**线 18** )。我们将使用`"channels_last"`排序，因为我们的后端是 TensorFlow，但是如果您使用不同的后端，**第 23-25 行**将会提供。
+从那里，我们的 `inputShape` 被定义（第 18 行）。我们将使用 `"channels_last"` 排序，因为我们的后端是 TensorFlow，但是如果您使用不同的后端，第 23-25 行将会提供。
 
-现在让我们将我们的图层添加到 CNN:
+现在让我们将我们的图层添加到 CNN：
 
 ```py
-		# first CONV => RELU => CONV => RELU => POOL layer set
-		model.add(Conv2D(32, (3, 3), padding="same",
-			input_shape=inputShape))
-		model.add(Activation("relu"))
-		model.add(BatchNormalization(axis=chanDim))
-		model.add(Conv2D(32, (3, 3), padding="same"))
-		model.add(Activation("relu"))
-		model.add(BatchNormalization(axis=chanDim))
-		model.add(MaxPooling2D(pool_size=(2, 2)))
-		model.add(Dropout(0.25))
+        # first CONV => RELU => CONV => RELU => POOL layer set
+        model.add(Conv2D(32, (3, 3), padding="same",
+            input_shape=inputShape))
+        model.add(Activation("relu"))
+        model.add(BatchNormalization(axis=chanDim))
+        model.add(Conv2D(32, (3, 3), padding="same"))
+        model.add(Activation("relu"))
+        model.add(BatchNormalization(axis=chanDim))
+        model.add(MaxPooling2D(pool_size=(2, 2)))
+        model.add(Dropout(0.25))
 
-		# second CONV => RELU => CONV => RELU => POOL layer set
-		model.add(Conv2D(64, (3, 3), padding="same"))
-		model.add(Activation("relu"))
-		model.add(BatchNormalization(axis=chanDim))
-		model.add(Conv2D(64, (3, 3), padding="same"))
-		model.add(Activation("relu"))
-		model.add(BatchNormalization(axis=chanDim))
-		model.add(MaxPooling2D(pool_size=(2, 2)))
-		model.add(Dropout(0.25))
+        # second CONV => RELU => CONV => RELU => POOL layer set
+        model.add(Conv2D(64, (3, 3), padding="same"))
+        model.add(Activation("relu"))
+        model.add(BatchNormalization(axis=chanDim))
+        model.add(Conv2D(64, (3, 3), padding="same"))
+        model.add(Activation("relu"))
+        model.add(BatchNormalization(axis=chanDim))
+        model.add(MaxPooling2D(pool_size=(2, 2)))
+        model.add(Dropout(0.25))
 
-		# first (and only) set of FC => RELU layers
-		model.add(Flatten())
-		model.add(Dense(512))
-		model.add(Activation("relu"))
-		model.add(BatchNormalization())
-		model.add(Dropout(0.5))
+        # first (and only) set of FC => RELU layers
+        model.add(Flatten())
+        model.add(Dense(512))
+        model.add(Activation("relu"))
+        model.add(BatchNormalization())
+        model.add(Dropout(0.5))
 
-		# softmax classifier
-		model.add(Dense(classes))
-		model.add(Activation("softmax"))
+        # softmax classifier
+        model.add(Dense(classes))
+        model.add(Activation("softmax"))
 
-		# return the constructed network architecture
-		return model
-
+        # return the constructed network architecture
+        return model
 ```
 
-我们的`model`有两套`(CONV => RELU => BN) * 2 => POOL`层(**线 28-46** )。这些图层集还包括批量归一化和丢弃。
+我们的 `model` 有两套 `(CONV => RELU => BN) * 2 => POOL` 层（第 28-46 行）。这些图层集还包括批量归一化和丢弃。
 
 卷积层，包括它们的参数，在之前的文章中有详细描述。
 
@@ -232,22 +230,25 @@ class MiniVGGNet:
 
 辍学是一种旨在防止过度适应的正规化形式。随机连接被丢弃，以确保网络中没有单个节点在面对给定模式时负责激活。
 
-接下来是全连接层和 softmax 分类器(**第 49-57 行**)。softmax 分类器用于获取输出分类概率。
+接下来是全连接层和 softmax 分类器（第 49-57 行）。softmax 分类器用于获取输出分类概率。
 
-然后在**线 60 上返回`model`。**
+然后在第 60 行上返回 `model`。
 
-关于用 Keras 构建模型的进一步阅读，请参考我的 [Keras 教程](https://pyimagesearch.com/2018/09/10/keras-tutorial-how-to-get-started-with-keras-deep-learning-and-python/)和 *[用 Python 进行计算机视觉的深度学习](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)。*
+关于用 Keras 构建模型的进一步阅读，请参考我的 [Keras 教程](https://pyimagesearch.com/2018/09/10/keras-tutorial-how-to-get-started-with-keras-deep-learning-and-python/) 和 *[用 Python 进行计算机视觉的深度学习](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)。*
 
 ### 用 Keras 实现时尚 MNIST 培训脚本
 
-现在 MiniVGGNet 已经实现，我们可以继续看驱动程序脚本，它:
+现在 MiniVGGNet 已经实现，我们可以继续看驱动程序脚本，它：
 
 1.  加载时尚 MNIST 数据集。
 2.  在时尚 MNIST 上训练 MiniVGGNet 生成训练历史情节。
 3.  评估结果模型并输出分类报告。
 4.  创建一个蒙太奇可视化，让我们可以直观地看到我们的结果。
 
-创建一个名为`fashion_mnist.py`的新文件，打开它，并插入以下代码:
+创建一个名为 `fashion_mnist.py` 的新文件，打开它，并插入以下代码：
+
+
+
 
 ```py
 # set the matplotlib backend so figures can be saved in the background
@@ -271,25 +272,24 @@ import cv2
 NUM_EPOCHS = 25
 INIT_LR = 1e-2
 BS = 32
-
 ```
 
-我们从在第 2-15 行导入必要的包、模块和函数开始
+我们从在第 2-15 行导入必要的包、模块和函数开始：
 
-*   后端用于 Matplotlib，这样我们可以将我们的训练图保存到磁盘上(**第 3 行**)。
-*   我们的`MiniVGGNet` CNN(在上一节的`minivggnet.py`中定义)在**6 号线**导入。
-*   我们将使用 scikit-learn 的`classification_report`来打印最终的分类统计数据/精确度(**第 7 行**)。
-*   我们的 TensorFlow/Keras 导入，包括我们的`fashion_mnist`数据集，是在**第 8-11 行**上获取的。
-*   来自 [imutils](https://pyimagesearch.com/2017/05/29/montages-with-opencv/) 的`build_montages`功能将用于可视化(**第 12 行**)。
-*   最后还导入了`matplotlib`、`numpy`和 OpenCV(`cv2`)(**第 13-15 行**)。
+- 后端用于 Matplotlib，这样我们可以将我们的训练图保存到磁盘上（**第 3 行**）。
+- 我们的`MiniVGGNet` CNN（在上一节的`minivggnet.py`中定义）在**第 6 行**导入。
+- 我们将使用 scikit-learn 的`classification_report`来打印最终的分类统计数据/精确度（**第 7 行**）。
+- 我们的 TensorFlow/Keras 导入，包括我们的`fashion_mnist`数据集，是在**第 8-11 行**上获取的。
+- 来自 [imutils](https://pyimagesearch.com/2017/05/29/montages-with-opencv/) 的`build_montages`功能将用于可视化（**第 12 行**）。
+- 最后还导入了`matplotlib`、`numpy`和 OpenCV（`cv2`）（**第 13-15 行**）。
 
-在第 19-21 行上设置了三个超参数，包括:
+在第 19-21 行上设置了三个超参数，包括：
 
-1.  学习率
-2.  批量
-3.  我们要训练的时代数
+1. 学习率
+2. 批量
+3. 我们要训练的时代数
 
-让我们继续加载时尚 MNIST 数据集，并在必要时对其进行整形:
+让我们继续加载时尚 MNIST 数据集，并在必要时对其进行整形：
 
 ```py
 # grab the Fashion MNIST dataset (if this is your first time running
@@ -309,16 +309,15 @@ if K.image_data_format() == "channels_first":
 else:
 	trainX = trainX.reshape((trainX.shape[0], 28, 28, 1))
 	testX = testX.reshape((testX.shape[0], 28, 28, 1))
-
 ```
 
-我们正在使用的时尚 MNIST 数据集是从磁盘的第 26 行上加载的。如果这是您第一次使用时尚 MNIST 数据集，那么 Keras 会自动为您下载并缓存时尚 MNIST。
+我们正在使用的时尚 MNIST 数据集是从磁盘的**第 26 行**上加载的。如果这是您第一次使用时尚 MNIST 数据集，那么 Keras 会自动为您下载并缓存时尚 MNIST。
 
 此外，时尚 MNIST 已经组织成培训/测试部门，所以今天*我们不使用* scikit-learn 的`train_test_split`功能，你通常会在这里看到。
 
-从那里我们继续前进，并根据`"channels_first"`或`"channels_last"`图像数据格式(**第 31-39 行**)对我们的数据进行重新排序。订单很大程度上取决于你的后端。我用的是 TensorFlow/Keras，我想你也在用 *( **2020-06-11 更新:**以前 Keras 和 TensorFlow 是分开的，我用 TensorFlow 作为我的 Keras 后端)。*
+从那里我们继续前进，并根据`"channels_first"`或`"channels_last"`图像数据格式（**第 31-39 行**）对我们的数据进行重新排序。订单很大程度上取决于你的后端。我用的是 TensorFlow/Keras，我想你也在用 *（**2020-06-11 更新：**以前 Keras 和 TensorFlow 是分开的，我用 TensorFlow 作为我的 Keras 后端）。*
 
-让我们继续预处理+准备我们的数据:
+让我们继续预处理+准备我们的数据：
 
 ```py
 # scale data to the range of [0, 1]
@@ -332,17 +331,16 @@ testY = to_categorical(testY, 10)
 # initialize the label names
 labelNames = ["top", "trouser", "pullover", "dress", "coat",
 	"sandal", "shirt", "sneaker", "bag", "ankle boot"]
-
 ```
 
-这里，我们的像素强度被缩放到范围*【0，1】*(**线 42 和 43** )。然后我们对标签进行一次性编码(**第 46 行和第 47 行**)。
+这里，我们的像素强度被缩放到范围*[0，1]*（**第 42 行和第 43 行**）。然后我们对标签进行一次性编码（**第 46 行和第 47 行**）。
 
-下面是一个基于第 50 和 51 行**上的`labelNames`的一键编码的例子:**
+下面是一个基于**第 50 和 51 行**上的`labelNames`的一键编码的例子：
 
-*   "t 恤/上衣":`[1, 0, 0, 0, 0, 0, 0, 0, 0, 0]`
-*   “袋”`[0, 0, 0, 0, 0, 0, 0, 0, 1, 0]`
+- "t 恤/上衣"：`[1, 0, 0, 0, 0, 0, 0, 0, 0, 0]`
+- "袋"：`[0, 0, 0, 0, 0, 0, 0, 0, 1, 0]`
 
-让我们继续安装我们的`model`:
+让我们继续安装我们的`model`：
 
 ```py
 # initialize the optimizer and model
@@ -357,14 +355,13 @@ print("[INFO] training model...")
 H = model.fit(x=trainX, y=trainY,
 	validation_data=(testX, testY),
 	batch_size=BS, epochs=NUM_EPOCHS)
-
 ```
 
-在**的第 55-58 行**上，我们的`model`被初始化，并用随机梯度下降(`SGD`)优化器和学习率衰减进行编译。
+在**第 55-58 行**上，我们的`model`被初始化，并用随机梯度下降（`SGD`）优化器和学习率衰减进行编译。
 
-从那里，`model`通过在**线路 62-64 上对`model.fit`的调用而被训练。**
+从那里，`model`通过在**第 62-64 行**上对`model.fit`的调用而被训练。
 
-完成`NUM_EPOCHS`的培训后，我们将继续评估我们的网络+生成一个培训图:
+完成`NUM_EPOCHS`的培训后，我们将继续评估我们的网络+生成一个培训图：
 
 ```py
 # make predictions on the test set
@@ -388,14 +385,13 @@ plt.xlabel("Epoch #")
 plt.ylabel("Loss/Accuracy")
 plt.legend(loc="lower left")
 plt.savefig("plot.png")
-
 ```
 
-***2020-06-11 更新:*** *为了使这个绘图片段与 TensorFlow 2+兼容，更新了`H.history`字典键，以完全拼出“acc”而没有“ACC”(即`H.history["val_accuracy"]`和`H.history["accuracy"]`)。“val”没有拼成“validation”，这有点令人困惑；我们必须学会热爱 API 并与之共存，并永远记住这是一项正在进行的工作，世界各地的许多开发人员都为此做出了贡献。*
+***2020-06-11 更新：*** *为了使这个绘图片段与 TensorFlow 2+ 兼容，更新了`H.history`字典键，以完全拼出"acc"而没有"ACC"（即`H.history["val_accuracy"]`和`H.history["accuracy"]`）。"val"没有拼成"validation"，这有点令人困惑；我们必须学会热爱 API 并与之共存，并永远记住这是一项正在进行的工作，世界各地的许多开发人员都为此做出了贡献。*
 
-为了评估我们的网络，我们在测试集上做了预测(**行 67** )，然后在我们的终端上打印了一个`classification_report`(**行 71 和 72** )。
+为了评估我们的网络，我们在测试集上做了预测（**第 67 行**），然后在我们的终端上打印了一个`classification_report`（**第 71 行和第 72 行**）。
 
-绘制训练历史并输出到磁盘(**第 75-86 行**)。
+绘制训练历史并输出到磁盘（**第 75-86 行**）。
 
 好像我们到目前为止所做的还不够有趣，我们现在要可视化我们的结果！
 
@@ -418,16 +414,15 @@ for i in np.random.choice(np.arange(0, len(testY)), size=(16,)):
 	# otherwise we are using "channels_last" ordering
 	else:
 		image = (testX[i] * 255).astype("uint8")
-
 ```
 
-为此，我们:
+为此，我们：
 
-*   通过`random`采样对一组测试图像进行采样，逐个循环(**行 92** )。
-*   对每张`random`测试图像进行预测，确定`label`名称(**第 94-96 行**)。
-*   基于频道排序，抓取`image`本身(**行 100-105** )。
+- 通过`random`采样对一组测试图像进行采样，逐个循环（**第 92 行**）。
+- 对每张`random`测试图像进行预测，确定`label`名称（**第 94-96 行**）。
+- 基于频道排序，抓取`image`本身（**第 100-105 行**）。
 
-现在，让我们为每张图片添加一个彩色标签，并将它们排列成一个蒙太奇:
+现在，让我们为每张图片添加一个彩色标签，并将它们排列成一个蒙太奇：
 
 ```py
 	# initialize the text label color as green (correct)
@@ -454,19 +449,18 @@ montage = build_montages(images, (96, 96), (4, 4))[0]
 # show the output montage
 cv2.imshow("Fashion MNIST", montage)
 cv2.waitKey(0)
-
 ```
 
-在这里我们:
+在这里我们：
 
-*   将我们的标签`color`初始化为代表“正确”的`green`和代表“不正确”分类的红色(**第 108-112 行**)。
-*   通过将灰度图像合并三次(**线 117** ，创建一个三通道图像。
-*   放大`image` ( **线 118** )并在上面画一个`label`(**线 119-120** )。
-*   将每个`image`添加到`images`列表中(**行 123**
+- 将我们的标签`color`初始化为代表"正确"的`green`和代表"不正确"分类的红色（**第 108-112 行**）。
+- 通过将灰度图像合并三次（**第 117 行**），创建一个三通道图像。
+- 放大`image`（**第 118 行**）并在上面画一个`label`（**第 119-120 行**）。
+- 将每个`image`添加到`images`列表中（**第 123 行**）。
 
 一旦`images`都通过`for`循环中的步骤被注释，我们的 [OpenCV 蒙太奇](https://pyimagesearch.com/2017/05/29/montages-with-opencv/)就通过**第 126 行**被构建。
 
-最后，显示可视化直到检测到按键(**行 129 和 130** )。
+最后，显示可视化直到检测到按键（**第 129 行和第 130 行**）。
 
 ### 时尚 MNIST 结果
 
@@ -474,7 +468,9 @@ cv2.waitKey(0)
 
 确保你已经使用了这篇博文的 ***【下载】*** 部分来下载源代码和项目结构。
 
-从那里，打开一个终端，导航到您下载代码的位置，并执行以下命令:
+从那里，打开一个终端，导航到您下载代码的位置，并执行以下命令：
+
+
 
 ```py
 $ python fashion_mnist.py
@@ -512,7 +508,6 @@ Epoch 25/25
     accuracy                           0.93     10000
    macro avg       0.93      0.93      0.93     10000
 weighted avg       0.93      0.93      0.93     10000
-
 ```
 
 [![](img/47af3a46bdf10bf795a54eb7fefde8c7.png)](https://pyimagesearch.com/wp-content/uploads/2019/02/plot.png)
@@ -552,7 +547,9 @@ weighted avg       0.93      0.93      0.93     10000
 每张图片都被:
 
 *   转换成*灰度*。
+
 *   *分段*，使所有背景像素为黑色，所有前景像素为某种灰色，非黑色像素强度。
+
 *   *调整尺寸*为 28×28 像素。
 
 对于真实世界的时装和服装图像，您必须以与时装 MNIST 数据集相同的方式对数据进行预处理。
@@ -566,6 +563,7 @@ weighted avg       0.93      0.93      0.93     10000
 有关这两种技术的更多详细信息，请务必参考以下教程:
 
 1.  *[带 Keras 的多标签分类](https://pyimagesearch.com/2018/05/07/multi-label-classification-with-keras/)*
+
 2.  *[Keras:多输出多损耗](https://pyimagesearch.com/2018/06/04/keras-multiple-outputs-and-multiple-losses/)*
 
 ## 摘要
@@ -575,8 +573,11 @@ weighted avg       0.93      0.93      0.93     10000
 时尚 MNIST 数据集旨在替代标准 MNIST 数字识别数据集，包括:
 
 *   60，000 个培训示例
+
 *   10，000 个测试示例
+
 *   10 节课
+
 *   28×28 灰度图像
 
 虽然时尚 MNIST 数据集比 MNIST 数字识别数据集稍具挑战性，但不幸的是，它不能直接用于现实世界的时尚分类任务，除非您以与时尚 MNIST 完全相同的方式预处理您的图像(分割、阈值、灰度转换、调整大小等)。).
@@ -586,6 +587,7 @@ weighted avg       0.93      0.93      0.93     10000
 您可以而且应该使用时尚 MNIST 作为 MNIST 数字数据集的直接替代品；然而，**如果你对实际识别现实世界图像中的时尚物品感兴趣，你应该参考以下两个教程:**
 
 1.  *[带 Keras 的多标签分类](https://pyimagesearch.com/2018/05/07/multi-label-classification-with-keras/)*
+
 2.  *[Keras:多输出多损耗](https://pyimagesearch.com/2018/06/04/keras-multiple-outputs-and-multiple-losses/)*
 
 上面链接的两个教程将指导你建立一个更强大的时尚分类系统。

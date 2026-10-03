@@ -1,6 +1,7 @@
-# 实验 13.3 mnist 保存恢复
 
-# 实验 13.3 mnist 保存恢复
+# 实验 13.3 MNIST 保存恢复
+
+## 实验代码
 
 ```
 # Lab 13 Saver and Restore
@@ -171,9 +172,11 @@ print("Prediction: ", sess.run(
 # plt.imshow(mnist.test.images[r:r + 1].
 #           reshape(28, 28), cmap='Greys', interpolation='nearest')
 # plt.show()
+```
 
-'''
+## 运行结果示例
 
+```
 ...
 
 Successfully loaded: ./tb/mnist/model-549
@@ -184,6 +187,4 @@ Epoch: 2
 tensorboard --logdir tb/
 Starting TensorBoard b'41' on port 6006
 (You can navigate to http://10.0.1.4:6006)
-
-''' 
 ```

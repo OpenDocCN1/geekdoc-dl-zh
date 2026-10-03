@@ -1,3 +1,4 @@
+
 # 如何让 PowerBI 报表看起来像一个网站？
 
 > 原文：<https://pub.towardsai.net/how-to-make-a-powerbi-report-look-like-a-website-c267727ab15f?source=collection_archive---------0----------------------->
@@ -6,23 +7,23 @@ Power BI 是一个业务分析工具，允许用户可视化和分析来自各�
 
 然而，我们有时会觉得 PowerBI 有一些局限性。尤其是 PowerBI 的 UI 元素有限，限制了我们在仪表盘中的想象力表达。本文介绍了各种技术，让 PowerBI 仪表板看起来像一个网站。阅读完本文后，您将能够在仪表板中放置更直观的 UI 元素。
 
-# 1.背景常速滚动的电脑游戏
+## 1. 背景常速滚动的电脑游戏
 
 如果您需要向 PowerBI 报告添加公告，那么最好的选择是添加滚动消息，因为**滚动器**允许向用户呈现重要的消息、通知或 KPI，并且可以快速突出显示关键点。PowerBI 提供了一个添加滚动条的选项，我们可以很容易地在其中添加列信息。下面的屏幕截图提供了将滚动条添加到 PowerBI 工作区的步骤。
 
 ![](img/323d4b4420dc161b59e989c118423252.png)
 
-**内置滚动条的弊端**
+### 内置滚动条的弊端
 
 但是，内置的 scroller 只允许显示列信息，而不允许显示其他细节，比如度量。此外，格式化选项是有限的。为了减轻这个限制，我遇到了 HTML 内容可视化。
 
-**丹尼尔·马什-帕特里克的 HTML 内容**
+### 丹尼尔·马什-帕特里克的 HTML 内容
 
 Daniel Marsh-Patrick 的 HTML 内容允许我们快速添加带有自定义格式和任何我们想要的信息的滑块。本文档描述了添加 HTML 内容所需的过程和一些用例。
 
 HTML 内容 powerBI 使得利用任何 HTML 脚本变得简单。HTML 内容 powerBI 为 HTML 脚本执行提供了一个平台。或更多关于 HTML 内容的信息，请访问 [HTML 内容](https://www.html-content.com/installation)
 
-**使用 HTML 内容的步骤**
+### 使用 HTML 内容的步骤
 
 *   从“更多视觉效果”中获取 HTML 内容视觉效果
 *   创建一个新的度量，然后在 HTML Content powerBI visual 中使用它来利用这个功能
@@ -37,9 +38,9 @@ for message scroll!!!!!!</marquee>"
 
 ![](img/82c7e68fdc9b369c639c30e259bd89b9.png)
 
-# **2。将 HTML 与 DAX 公式结果合并**
+## 2. 将 HTML 与 DAX 公式结果合并
 
-## 目标
+### 目标
 
 我们经常想用文本消息显示统计数据。
 
@@ -59,7 +60,7 @@ for message scroll!!!!!!</marquee>"
 
 但是，如果要求在文本消息旁边显示一些汇总的统计数据，即 DAX 公式的结果，那么您可以遵循以下步骤:
 
-## 步伐
+### 步伐
 
 为了实现这一点，
 
@@ -74,13 +75,13 @@ message = "<marquee behavior= 'scroll' direction='left'>This is a test for aggre
 
 ![](img/fbf5dd5ea51fc9e52a137f36341eb232.png)
 
-# 3.记分卡
+## 3. 记分卡
 
 除了滚动消息之外，HTML 内容视觉效果还可以处理复杂的脚本，比如在悬停时展开的记分卡。
 
 ![](img/1c5c172e5514d185c86ed26ce20bd4cd.png)
 
-# 4.添加基于 CSS、javascript (D3.js 库)的图形
+## 4. 添加基于 CSS、javascript (D3.js 库)的图形
 
 HTML 小部件可以将定制的 HTML、JavaScript 和 CSS 添加到您的 Power BI 报告中。它可以帮助集成第三方库，添加自定义可视化，并在您的 Power BI 报告中创建交互式体验。
 
@@ -96,7 +97,7 @@ HTML 小部件可以将定制的 HTML、JavaScript 和 CSS 添加到您的 Power
 
 这只是如何在 Power BI 中使用 HTML 小部件的一个例子。您可以使用 HTML 小部件将任何定制的 HTML、JavaScript 或 CSS 添加到您的 Power BI 报告中，并创建各种各样的交互式体验。
 
-# 5.可供选择的事物
+## 5. 可供选择的事物
 
 Power BI 没有显示 HTML 内容的内置特性。但是，有几种方法可以解决这个限制。
 
@@ -106,7 +107,7 @@ Power BI 没有显示 HTML 内容的内置特性。但是，有几种方法可�
 
 虽然 Power BI 没有显示 HTML 内容的内置特性，但上述解决方法可以帮助您实现这一目标。
 
-# 摘要
+## 摘要
 
 尽管 powerBI 没有提供显示 HTML 内容的内置特性，但我们可以在 PowerBI 中使用 HTML 内容或 R script visual 之类的建议选项来改善 PowerBI 报告的外观，它看起来像一个网站。
 

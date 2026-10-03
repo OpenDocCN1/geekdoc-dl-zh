@@ -1,43 +1,41 @@
 
-
 # Python 人工智能编程：从零到精通
 
-
-# 关于作者
+## 关于作者
 
 **Perry Xiao博士**是英国伦敦南岸大学工程学院的教授兼课程主任。他获得了光电子学工程学士学位、固体物理学硕士学位和光物理学博士学位。他是特许工程师（CEng）、工程技术学会（IET）会士（FIET）和高等教育学院（HEA）高级会士（SFHEA）。近二十年来，他一直在本科和研究生层面教授电子学、软件、计算机网络和电信课程。他每年还指导工程学士最终项目学生和硕士项目学生。他的主要研究兴趣是开发用于皮肤生物工程应用和工业无损检测（NDT）的新型红外和电子传感技术。迄今为止，他已完成超过12名博士生的指导，获得了两项英国专利申请，发表了100多篇科学论文，担任九家期刊的编辑审稿人，并获得了近100万英镑的研究资助。
 
 他还是英国Biox Systems Ltd.的董事兼联合创始人，这是一家大学衍生公司，设计和制造最先进的皮肤测量仪器AquaFlux和Epsilon，这些仪器已被全球200多家机构使用，包括领先的化妆品公司、大学、研究机构和医院。
 
-# 关于技术编辑
+## 关于技术编辑
 
 **何红梅（Mary）博士**（FHEA，SIEEE）是德蒙福特大学计算机科学与信息学院网络安全副教授。此前，她是克兰菲尔德大学人工智能与网络安全讲师。她于2006年获得英国拉夫堡大学计算机科学博士学位，并在多所大学积累了丰富的博士后研究经验。她在计算机科学与工程领域从事学术工作多年，并在中国摩托罗拉设计院担任高级嵌入式系统工程师，拥有短暂的工业经验。她的研究可简要分为四个主题：人工智能与数据科学、认知网络安全、认知机器人与可信自主系统，以及计算理论与优化。何博士是IEEE计算智能、网络安全、机器人与自动化系统以及女性工程学会的高级会员。
 
 **廖伟恒博士**，DPhil（牛津），是计算机科学家和人工智能技术企业家。他在顶级期刊和会议上撰写和合著了多篇有影响力的论文，并是多所研究大学的访问学者。他的兴趣包括机器学习、AutoML、深度学习、可解释人工智能、自然语言处理及其在金融和投资中的应用。他是YouShore的联合创始人，该团队是世界上最早采用深度自然语言处理分析社交媒体数据、提取另类数据并构建Alpha信号的团队之一。
 
-如果您想了解更多关于他近期的工作，请访问 www.madebydata.com。
+如果您想了解更多关于他近期的工作，请访问`www.madebydata.com`。
 
-# 致谢
+## 致谢
 
 我要向Wiley出版社表达我诚挚的感谢，感谢他们给我这个机会。我还要感谢Devon Lewis、Liz Britten、Pete Gaughan、廖伟恒博士和何红梅的支持。没有他们，这本书是不可能完成的。
 
-# 目录概览
+## 目录概览
 
 前言 xxiii
 
-第一部分 引言
+**第一部分 引言**
 
 第1章 人工智能简介 3
 
 第2章 人工智能开发工具 23
 
-第二部分 机器学习与深度学习
+**第二部分 机器学习与深度学习**
 
 第3章 机器学习 53
 
 第4章 深度学习 117
 
-第三部分 人工智能应用
+**第三部分 人工智能应用**
 
 第5章 图像分类 201
 
@@ -57,7 +55,7 @@
 
 索引 659
 
-本书附赠额外内容！以下附加资料可从 www.wiley.com/go/aiwithpython 下载：
+本书附赠额外内容！以下附加资料可从`www.wiley.com/go/aiwithpython`下载：
 
 - 人工智能MATLAB速查表
 - 人工智能Python速查表
@@ -65,8 +63,7 @@
 - Python虚拟环境
 - Jupyter Notebook、Google Colab和Kaggle
 
-
-# 前言
+## 前言
 
 2020年是动荡、冲突和分裂的一年。最重要的事件无疑是COVID-19大流行，它当时正在，且至今仍在200多个国家肆虐，影响着数亿人的生活。我一年中有相当一部分时间在家工作。远程工作有许多缺点；然而，它至少有一个优点：它每天至少为我节省了两个小时的通勤时间。这让我有更多时间去思考、规划并提出这本书的构想。
 
@@ -83,9 +80,10 @@
 许多成功人士都是终身学习者。美国企业家和商业大亨埃隆·马斯克就是一个典型的例子。作为世界首富，他自学了许多东西，从计算机编程、互联网、金融，到制造汽车和火箭。英国喜剧演员李·埃文斯曾说过，如果一天结束时你学到了新东西，那么这一天就是美好的一天。我希望你每天都过得愉快，并享受阅读本书！
 
 Perry Xiao 教授
+
 2021年7月，伦敦
 
-# 为何购买本书
+## 为何购买本书
 
 人工智能（AI）无疑是当下最热门的流行词之一。AI已经渗透到我们生活的许多方面。了解AI并能够使用AI将为我们的工作和生活带来巨大的好处。然而，对许多人来说，学习AI是一项艰巨的任务，这主要是由于其背后复杂的数学和复杂的编码。本书旨在揭开AI的神秘面纱，通过使用平实的语言和简单、具有说明性的代码示例，从零开始教授读者AI知识。全书分为三个部分。
 
@@ -95,35 +93,45 @@ Perry Xiao 教授
 
 在第三部分，本书介绍了AI案例研究；主题包括图像分类、迁移学习、循环神经网络以及最新的生成对抗网络。还包括GPU、TPU、云计算和边缘计算的最新进展。本书充满了有趣且令人兴奋的例子，例如模式识别、图像分类、人脸识别（最具争议性）、年龄和性别检测、语音/语音识别、聊天机器人、自然语言处理、翻译、情感分析、预测性维护、金融和股票价格分析、销售预测、客户细分、生物医学数据分析等等。
 
-# 本书结构
+## 本书结构
 
 本书分为三个部分。第一部分介绍AI。第二部分涵盖机器学习和深度学习。第三部分涵盖案例研究，即AI应用项目。研发人员和学生会对第三部分感兴趣。
 
 **第一部分**
+
 第1章：AI简介
+
 第2章：AI开发工具
 
-# 第二部分
+**第二部分**
 
 第3章：机器学习
+
 第4章：深度学习
 
-# 第三部分
+**第三部分**
 
 第5章：图像分类
+
 第6章：人脸检测与识别
+
 第7章：目标检测与图像分割
+
 第8章：姿态检测
+
 第9章：生成对抗网络与神经风格迁移
+
 第10章：自然语言处理
+
 第11章：数据分析
+
 第12章：高级人工智能计算
 
-## 示例代码
+### 示例代码
 
 所有示例源代码均可在本书配套网站上获取。
 
-## 本书适用读者
+### 本书适用读者
 
 本书面向大学/学院学生，以及软件和电子爱好者、研究人员、开发者和研发工程师。本书假定读者理解计算机及其主要组件（如CPU、内存、硬盘、网络接口等）的基本概念。读者应能熟练使用计算机，例如，能够开关机、登录注销、运行程序、复制/移动/删除文件，以及使用终端软件（如Microsoft Windows命令提示符）。
 
@@ -133,93 +141,126 @@ Perry Xiao 教授
 
 本书既可用作核心教材，也可作为背景阅读材料。
 
-## 本书不适用范围
+### 本书不适用范围
 
 本书并非供读者纯粹学习Python编程语言；市场上已有大量优秀的Python编程书籍。然而，为了吸引更广泛的读者群体，第2章提供了Python的基础介绍以及如何开始Python编程，因此即使你以前从未编程过Python，你仍然可以使用本书。
 
 如果你想学习Python的所有技术细节，请参考以下建议的先决条件阅读清单和资源。
 
-## 建议的先决条件阅读
+### 建议的先决条件阅读
 
 **计算机基础**
 
-**《计算机基础绝对初学者指南（绝对初学者指南（Que））》，第5版，Michael Miller，QUE，2009年9月1日。**
+《计算机基础绝对初学者指南（绝对初学者指南（Que））》，第5版，Michael Miller，QUE，2009年9月1日。
+
 ISBN-10: 0789742535
+
 ISBN-13: 978-0789742537
 
-**《初学者计算机指南（维基教科书）》**
-https://en.wikibooks.org/wiki/Computers_for_Beginners
+《初学者计算机指南（维基教科书）》
+
+`https://en.wikibooks.org/wiki/Computers_for_Beginners`
 
 **Python编程**
 
-**《Python编程快速上手（第2版）：基于项目的编程入门实践，Eric Matthes，No Starch Press，2019年5月9日。**
+《Python编程快速上手（第2版）：基于项目的编程入门实践，Eric Matthes，No Starch Press，2019年5月9日。
+
 ISBN-10: 1593279280
+
 ISBN-13: 978-1593279288
 
-**《笨办法学Python 3：计算机与代码世界的恐怖与美丽入门，第3版，Zed A. Shaw，Addison-Wesley Professional；2013年10月10日。**
+《笨办法学Python 3：计算机与代码世界的恐怖与美丽入门，第3版，Zed A. Shaw，Addison-Wesley Professional；2013年10月10日。
+
 ISBN-10: 0321884914
+
 ISBN-13: 978-0321884916
 
-**《Head First Python 2e：大脑友好指南，第2版，Paul Barry，O’Reilly；2016年12月16日。**
+《Head First Python 2e：大脑友好指南，第2版，Paul Barry，O’Reilly；2016年12月16日。
+
 ISBN-10: 1491919531
+
 ISBN-13: 978-1491919538
 
-**《像计算机科学家一样思考Python（第2版），Allen B. Downey，O’Reilly，2015年12月25日。**
+《像计算机科学家一样思考Python（第2版），Allen B. Downey，O’Reilly，2015年12月25日。
+
 ISBN-10: 1491939362
+
 ISBN-13: 978-1491939369
 
-**《Python袖珍参考（第5版），Mark Lutz，O’Reilly Media，2014年2月9日。**
+《Python袖珍参考（第5版），Mark Lutz，O’Reilly Media，2014年2月9日。
+
 ISBN-10: 1449357016
+
 ISBN-13: 978-1449357016
 
-**《Python初学者教程（维基教科书）》**
-https://en.wikibooks.org/wiki/A_Beginner%27s_Python_Tutorial
+《Python初学者教程（维基教科书）》
 
-**《Python编程（维基教科书）》**
-https://en.wikibooks.org/wiki/Python_Programming
+`https://en.wikibooks.org/wiki/A_Beginner%27s_Python_Tutorial`
 
-## 本书配套阅读建议
+《Python编程（维基教科书）》
 
-**《Python机器学习导论：数据科学家指南，Sarah Guido，O’Reilly Media；2016年5月25日。**
+`https://en.wikibooks.org/wiki/Python_Programming`
+
+### 本书配套阅读建议
+
+《Python机器学习导论：数据科学家指南，Sarah Guido，O’Reilly Media；2016年5月25日。
+
 ISBN-10: 1449369413
+
 ISBN-13: 978-1449369415
 
-**《使用Scikit-Learn、Keras和TensorFlow进行机器学习实战：构建智能系统的概念、工具与技术，第2版，Aurelien Geron，O’Reilly，2019年10月14日。**
+《使用Scikit-Learn、Keras和TensorFlow进行机器学习实战：构建智能系统的概念、工具与技术，第2版，Aurelien Geron，O’Reilly，2019年10月14日。
+
 ISBN-10: 1492032646
+
 ISBN-13: 978-1492032649
 
-**《Python深度学习，Francois Chollet，Manning Publications，2017年11月30日。**
+《Python深度学习，Francois Chollet，Manning Publications，2017年11月30日。
+
 ISBN-10: 9781617294433
+
 ISBN-13: 978-1617294433
 
-**《深度学习（自适应计算与机器学习系列），插图版，Ian Goodfellow，MIT Press，2017年1月3日**
+《深度学习（自适应计算与机器学习系列），插图版，Ian Goodfellow，MIT Press，2017年1月3日
+
 ISBN-10: 0262035618
+
 ISBN-13: 978-0262035613
 
-**《Python机器学习：使用Python、scikit-learn和TensorFlow 2进行机器学习与深度学习，第3版，Sebastian Raschka，Vahid Mirjalili，Packt Publishing，2019年12月12日。**
+《Python机器学习：使用Python、scikit-learn和TensorFlow 2进行机器学习与深度学习，第3版，Sebastian Raschka，Vahid Mirjalili，Packt Publishing，2019年12月12日。
+
 ISBN-10: 1789955750
+
 ISBN-13: 978-1789955750
 
-**《机器学习实战（吴恩达免费电子书）》**
-https://www.deeplearning.ai/machine-learning-yearning/
+《机器学习实战（吴恩达免费电子书）》
 
-**《动手学深度学习（免费电子书）》**
-https://d2l.ai/
+`https://www.deeplearning.ai/machine-learning-yearning/`
 
-## 你需要什么
+《动手学深度学习（免费电子书）》
+
+`https://d2l.ai/`
+
+### 你需要什么
 
 在本书中，你需要以下内容：
 
 - 一台标准个人电脑，至少250 GB硬盘，8 GB内存，Intel或AMD 2 GHz处理器，运行Windows操作系统（Vista/7/8/10，Internet Explorer 9及以上，或最新版Edge浏览器，或Google Chrome）或Linux操作系统（如Ubuntu Linux 16.04（或更新版本）等）。你也可以使用Mac（需Mac OS X 10.13或更高版本，安装需要管理员权限，64位浏览器）。
 - Python软件
-  https://www.python.org/downloads/
+
+  `https://www.python.org/downloads/`
+
 - 文本编辑器和Python IDE（参见第2章）
 - 树莓派（可选）
-  https://www.raspberrypi.org/
-- Arduino NANO 33 BLE Sense（可选）
-  https://www.arduino.cc/en/Guide/NANO33BLESense
 
-> 本书附有额外内容！以下额外资料可从 www.wiley.com/go/aiwithpython 下载：
+  `https://www.raspberrypi.org/`
+
+- Arduino NANO 33 BLE Sense（可选）
+
+  `https://www.arduino.cc/en/Guide/NANO33BLESense`
+
+> 本书附有额外内容！以下额外资料可从`www.wiley.com/go/aiwithpython`下载：
+
 - 人工智能MATLAB速查表
 - 人工智能Python速查表
 - Python深度学习速查表
@@ -244,6 +285,7 @@ https://d2l.ai/
 ## 人工智能简介
 
 > “到2035年，人类心智没有理由也没有办法跟上人工智能机器。”
+
 —格雷·斯科特（美国未来学家）
 
 - 1.1 什么是人工智能？
@@ -272,7 +314,8 @@ https://homes.di.unimi.it/borghese/Teaching/AdvancedIntelligentSystems/Old/Intel
 ![](img/0af3630b4fb74ae50fd5239700832216_37_0.png)
 
 **图1.1：** 人工智能的普遍认知
-（来源：https://commons.wikimedia.org/wiki/File:Artificial_Intelligence_%26_AI_%26_Machine_Learning_-_30212411048.jpg）
+
+（来源：`https://commons.wikimedia.org/wiki/File:Artificial_Intelligence_%26_AI_%26_Machine_Learning_-_30212411048.jpg`）
 
 你可能没有意识到，人工智能已经广泛应用于我们生活的许多方面。个人助手，如亚马逊的Alexa、iPhone的Siri、微软的Cortana和Google Assistant，都依赖人工智能来理解你所说的话，并按照指令执行任务。
 
@@ -280,29 +323,34 @@ Spotify和Netflix等在线娱乐服务也依赖人工智能来推测你可能喜
 
 你是否在手机上使用过SwiftKey程序，或在电脑上使用过Grammarly？它们也是人工智能。
 
-人工智能也已应用于医疗保健、制造业、无人驾驶汽车、金融、农业等领域。在最近的一项研究中，谷歌健康和伦敦帝国理工学院的研究人员开发了一种算法，其表现优于六名人类
+
+
+人工智能也已应用于医疗保健、制造业、无人驾驶汽车、金融、农业等领域。在最近的一项研究中，谷歌健康和伦敦帝国理工学院的研究人员开发了一种算法，其表现优于六名人类放射科医生。
 
 ## 1.2 人工智能的历史
 
-人工智能可以追溯到20世纪40年代，即第二次世界大战期间。当时，英国数学家和计算机科学家艾伦·图灵在英国布莱切利公园开发了一种名为*炸弹机*的密码破译机器，用于破译德国恩尼格玛密码机加密的信息（见图1.2）。好莱坞电影《模仿游戏》（2014年）生动地再现了这段历史。图灵的工作帮助盟军击败了纳粹，据估计，这使战争缩短了两年多，挽救了超过1400万人的生命。
+人工智能可以追溯到20世纪40年代，即第二次世界大战期间。当时，英国数学家和计算机科学家艾伦·图灵在英国布莱切利公园开发了一种名为`炸弹机`的密码破译机器，用于破译德国恩尼格玛密码机加密的信息（见图1.2）。好莱坞电影《模仿游戏》（2014年）生动地再现了这段历史。图灵的工作帮助盟军击败了纳粹，据估计，这使战争缩短了两年多，挽救了超过1400万人的生命。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_38_0.png)
 
-1950年10月，图灵在曼彻斯特大学工作期间，在《*Mind*》（牛津大学出版社）期刊上发表了一篇题为“计算机器与智能”的论文。在这篇论文中，他提出了一个后来被称为著名的图灵测试的实验。图灵测试通常被描述为一个名为*模仿游戏*的三人游戏，如图1.3所示，其中玩家C（审问者）试图确定玩家A和B中哪个是计算机，哪个是人类。审问者仅限于使用对书面问题的回答来进行判断。此后，图灵测试一直被用来测试机器的智能是否等同于人类。迄今为止，还没有计算机通过图灵测试。
+1950年10月，图灵在曼彻斯特大学工作期间，在《`Mind`》（牛津大学出版社）期刊上发表了一篇题为“计算机器与智能”的论文。在这篇论文中，他提出了一个后来被称为著名的图灵测试的实验。图灵测试通常被描述为一个名为`模仿游戏`的三人游戏，如图1.3所示，其中玩家C（审问者）试图确定玩家A和B中哪个是计算机，哪个是人类。审问者仅限于使用对书面问题的回答来进行判断。此后，图灵测试一直被用来测试机器的智能是否等同于人类。迄今为止，还没有计算机通过图灵测试。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_39_0.png)
 
-人工智能作为一门研究学科，于1956年在达特茅斯学院的一次研讨会上确立，该研讨会由该学院年轻的数学助理教授约翰·麦卡锡组织（http://raysolomonoff.com/dartmouth/）。研讨会持续了大约六到八周，本质上是一次延长的头脑风暴会议。大约有11位数学家参加，如马文·明斯基、艾伦·纽厄尔、亚瑟·塞缪尔和赫伯特·西蒙。他们被广泛认为是人工智能的奠基人。约翰·麦卡锡为这个新的研究领域选择了*人工智能*这个术语。
+人工智能作为一门研究学科，于1956年在达特茅斯学院的一次研讨会上确立，该研讨会由该学院年轻的数学助理教授约翰·麦卡锡组织（http://raysolomonoff.com/dartmouth/）。研讨会持续了大约六到八周，本质上是一次延长的头脑风暴会议。大约有11位数学家参加，如马文·明斯基、艾伦·纽厄尔、亚瑟·塞缪尔和赫伯特·西蒙。他们被广泛认为是人工智能的奠基人。约翰·麦卡锡为这个新的研究领域选择了`人工智能`这个术语。
 
 人工智能的历史可以分为三个阶段，如图1.4所示。
 
-- **20世纪50年代至70年代，神经网络（NNs）：** 在此期间，神经网络，也称为*人工神经网络*（ANNs），是基于人脑开发的，模拟人类的生物神经网络。一个神经网络通常有三层：输入层、隐藏层和输出层。要使用神经网络，你需要用大量给定数据对其进行训练。训练完成后，神经网络就可以用于预测未见过数据的结果。神经网络在此期间吸引了大量关注。20世纪70年代后，当神经网络未能兑现其承诺时，被称为*人工智能炒作*，资金和研究活动大幅削减。这被称为*人工智能寒冬*。
+- **20世纪50年代至70年代，神经网络（NNs）：** 在此期间，神经网络，也称为`人工神经网络`（ANNs），是基于人脑开发的，模拟人类的生物神经网络。一个神经网络通常有三层：输入层、隐藏层和输出层。要使用神经网络，你需要用大量给定数据对其进行训练。训练完成后，神经网络就可以用于预测未见过数据的结果。神经网络在此期间吸引了大量关注。20世纪70年代后，当神经网络未能兑现其承诺时，被称为`人工智能炒作`，资金和研究活动大幅削减。这被称为`人工智能寒冬`。
+
 - **20世纪80年代至2010年代，机器学习（ML）：** 这是机器学习蓬勃发展的时期。机器学习是人工智能的一个子集，由一组可以自动分析数据的数学算法组成。经典机器学习可以分为监督学习和无监督学习。监督学习的例子包括语音识别和图像识别。无监督学习的例子包括客户细分、缺陷检测和欺诈检测。经典的机器学习算法有支持向量机（SVM）、K均值聚类、决策树、朴素贝叶斯等。
+
 - **2010年代至今，深度学习（DL）：** 这是深度学习（DL）发展的时期。深度学习是一种特殊类型的神经网络，具有多于一层的隐藏层。这只有在计算能力（特别是图形处理单元（GPU））增加和算法改进的情况下才成为可能。深度学习是机器学习的一个子集。迄今为止，深度学习在大型数据集上的表现优于许多其他算法。但是深度学习是炒作还是现实？这还有待观察。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_40_0.png)
 
 **图1.4：** 英伟达网站上的人工智能历史
+
 （来源：https://developer.nvidia.com/deep-learning）
 
 人工智能经常与数据科学、大数据和数据挖掘混淆。图1.5展示了人工智能、机器学习、深度学习、数据科学和数学之间的关系。数学和数据科学都与人工智能相关，但不同于人工智能。数据科学主要关注数据，包括大数据和数据挖掘。数据科学在处理数据时可以使用机器学习和深度学习。
@@ -318,12 +366,15 @@ Spotify和Netflix等在线娱乐服务也依赖人工智能来推测你可能喜
 ![](img/0af3630b4fb74ae50fd5239700832216_41_1.png)
 
 **图1.6：** 数据科学的生命周期
+
 （来源：http://sudeep.co/data-science/Understanding-the-Data-Science-Lifecycle/）
 
 总结如下：
 
 - 人工智能意味着使机器能够做智能的事情来模仿人类。人工智能的两个重要方面是机器学习和深度学习。
+
 - 机器学习是人工智能的一个子集，由可以自动化数据分析的算法组成。
+
 - 深度学习是机器学习的一个子集。它是一个具有多于一个隐藏层的神经网络。
 
 ## 1.3 人工智能炒作与人工智能寒冬
@@ -333,17 +384,18 @@ Spotify和Netflix等在线娱乐服务也依赖人工智能来推测你可能喜
 ![](img/0af3630b4fb74ae50fd5239700832216_42_0.png)
 
 **图1.7：** 技术炒作周期
+
 （来源：https://en.wikipedia.org/wiki/Hype_cycle）
 
 ## 第一部分 ■ 引言
 
-*人工智能寒冬*指的是公众对人工智能的兴趣和研究活动显著减少的一段时期。历史上曾出现过两次人工智能寒冬，一次在20世纪70年代末，一次在20世纪80年代末。
+`人工智能寒冬`指的是公众对人工智能的兴趣和研究活动显著减少的一段时期。历史上曾出现过两次人工智能寒冬，一次在20世纪70年代末，一次在20世纪80年代末。
 
 从20世纪50年代到70年代，人工神经网络吸引了大量关注。但自20世纪60年代末以来，经历了许多失望和批评后，资金和研究活动显著减少；这是第一次人工智能寒冬。一个著名的案例是1966年机器翻译的失败。在花费2000万美元资助一个研究项目后，国家研究委员会（NRC）得出结论，机器翻译比人工翻译更昂贵、更不准确、更慢，因此NRC终止了所有支持。许多人的职业生涯被毁，研究也随之终止。
 
 1973年，英国议会委托詹姆斯·莱特希尔教授评估英国人工智能研究的状况。他的报告，即著名的莱特希尔报告，批评了人工智能的彻底失败，并得出结论：人工智能所做的任何事情在其他科学领域也能做到。报告还指出，人工智能许多最成功的算法无法应用于现实世界的问题。该报告在1973年BBC系列节目《争议》中播出的一场辩论中受到质疑，辩论双方是莱特希尔与唐纳德·米基、约翰·麦卡锡和理查德·格雷戈里的团队。莱特希尔报告实际上导致了20世纪70年代英国人工智能研究的解散。
 
-20世纪80年代，一种名为*专家系统*的人工智能程序形式在全球流行起来。第一个商业专家系统是在卡内基梅隆大学为数字设备公司开发的。它取得了巨大成功，为公司节省了数百万美元。世界各地的公司开始开发和部署自己的专家系统。然而，到20世纪90年代初，大多数商业专家系统公司都失败了。
+20世纪80年代，一种名为`专家系统`的人工智能程序形式在全球流行起来。第一个商业专家系统是在卡内基梅隆大学为数字设备公司开发的。它取得了巨大成功，为公司节省了数百万美元。世界各地的公司开始开发和部署自己的专家系统。然而，到20世纪90年代初，大多数商业专家系统公司都失败了。
 
 另一个例子是第五代计算机项目。1981年，日本通商产业省投资8.5亿美元用于第五代计算机项目，旨在制造能够进行对话、翻译语言、解释图像和像人类一样推理的机器。到1991年，该项目被终止，因为1981年设定的目标未能实现。这是一个期望远高于人工智能项目实际能力的经典例子。
 
@@ -353,36 +405,46 @@ Spotify和Netflix等在线娱乐服务也依赖人工智能来推测你可能喜
 
 根据许多资料，人工智能可以分为三类。
 
-- **狭义人工智能**，也称为*弱人工智能*或*人工狭义智能*（ANI），指的是用于解决特定问题的人工智能。我们今天几乎所有的AI应用都属于狭义人工智能。例如，图像分类、目标检测、语音识别（如亚马逊的Alexa、苹果的Siri、微软的Cortana和谷歌助手）、翻译、自然语言处理、天气预报、定向广告、销售预测、电子邮件垃圾邮件检测、欺诈检测、人脸识别和计算机视觉都属于狭义人工智能。
-- **通用人工智能**，也称为*强人工智能*或*人工通用智能*（AGI），指的是用于解决通用问题的人工智能。它更像人类，能够学习、思考、发明并解决更复杂的问题。奇点，也称为*技术奇点*，是指人工智能超越人类智能的时刻，如图1.8所示。根据美国作家、发明家和未来学家雷·库兹韦尔的说法，人工智能将在2029年通过图灵测试，并在2045年达到奇点。狭义人工智能是我们目前所实现的，而通用人工智能是我们对未来的期望。
-- **超级人工智能**，也称为*超级智能*，指的是奇点之后的人工智能。没有人知道超级人工智能会发生什么。一种愿景是通过脑芯片接口实现人机融合。2020年8月，美国最著名的创新企业家埃隆·马斯克已经展示了一只大脑中植入芯片的猪。虽然有些人对人工智能的未来更加悲观，但另一些人则更加乐观。我们无法预测未来，但我们可以为之做好准备。
+- **狭义人工智能**，也称为`弱人工智能`或`人工狭义智能`（ANI），指的是用于解决特定问题的人工智能。我们今天几乎所有的AI应用都属于狭义人工智能。例如，图像分类、目标检测、语音识别（如亚马逊的Alexa、苹果的Siri、微软的Cortana和谷歌助手）、翻译、自然语言处理、天气预报、定向广告、销售预测、电子邮件垃圾邮件检测、欺诈检测、人脸识别和计算机视觉都属于狭义人工智能。
+
+- **通用人工智能**，也称为`强人工智能`或`人工通用智能`（AGI），指的是用于解决通用问题的人工智能。它更像人类，能够学习、思考、发明并解决更复杂的问题。奇点，也称为`技术奇点`，是指人工智能超越人类智能的时刻，如图1.8所示。根据美国作家、发明家和未来学家雷·库兹韦尔的说法，人工智能将在2029年通过图灵测试，并在2045年达到奇点。狭义人工智能是我们目前所实现的，而通用人工智能是我们对未来的期望。
+
+- **超级人工智能**，也称为`超级智能`，指的是奇点之后的人工智能。没有人知道超级人工智能会发生什么。一种愿景是通过脑芯片接口实现人机融合。2020年8月，美国最著名的创新企业家埃隆·马斯克已经展示了一只大脑中植入芯片的猪。虽然有些人对人工智能的未来更加悲观，但另一些人则更加乐观。我们无法预测未来，但我们可以为之做好准备。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_44_0.png)
 
 有关人工智能类型的更多详情，请参阅以下资源：
+
 https://azure.microsoft.com/en-gb/overview/what-is-artificial-intelligence/
+
 https://www.ubs.com/microsites/artificial-intelligence/en/new-dawn.html
+
 https://doi.org/10.1016/B978-0-12-817024-3.00008-8
 
 本书将主要涵盖人工智能的机器学习和深度学习方面，这些属于狭义人工智能或弱人工智能。
 
 ## 1.5 边缘人工智能与云端人工智能
 
-人工智能应用可以在大型远程服务器上运行，称为*云端人工智能*，也可以在本地机器上运行，称为*边缘人工智能*。云端人工智能的优点是您无需购买昂贵的硬件；您可以上传大型训练数据集，并充分利用云提供的强大计算能力。缺点是可能需要更多带宽，并且延迟更高，存在安全问题。三大云端人工智能服务提供商如下：
+人工智能应用可以在大型远程服务器上运行，称为`云端人工智能`，也可以在本地机器上运行，称为`边缘人工智能`。云端人工智能的优点是您无需购买昂贵的硬件；您可以上传大型训练数据集，并充分利用云提供的强大计算能力。缺点是可能需要更多带宽，并且延迟更高，存在安全问题。三大云端人工智能服务提供商如下：
 
 **亚马逊AWS机器学习** AWS拥有最大的市场份额和最长的历史，并提供比其他任何人都多的云服务。但它也是最贵的。
+
 https://aws.amazon.com/machine-learning/
 
 **微软Azure** Azure拥有第二大的市场份额，也提供许多服务。Azure可以轻松与Windows和许多其他软件应用程序（如.NET）集成。
+
 https://azure.microsoft.com/
 
 **谷歌云平台** 谷歌相对较新，服务和功能比AWS和Azure少。但谷歌云平台具有吸引人的、“对客户友好”的定价，并且正在迅速扩张。
+
 https://cloud.google.com/
 
 其他云端人工智能服务提供商包括：
 
 - **IBM云：** https://www.ibm.com/cloud
+
 - **阿里云：** https://www.alibabacloud.com/
+
 - **百度云：** https://cloud.baidu.com/
 
 图1.9是一个有趣的网站，比较了AWS、Azure和谷歌云，并展示了云平台的魔力象限。
@@ -392,12 +454,19 @@ https://cloud.google.com/
 边缘人工智能的优点是低延迟、无需互联网连接即可工作、实时且安全。边缘人工智能的缺点是您需要购买自己的硬件，并且计算能力有限。边缘设备可能受到功耗限制，因为它们通常由电池供电。以下是最受欢迎的边缘人工智能设备：
 
 - **基于微控制器的人工智能**：https://www.arduino.cc/en/Guide/NANO33BLESense
+
 - **基于树莓派的人工智能**：https://magpi.raspberrypi.org/articles/learn-artificial-intelligence-with-raspberry-pi
+
 - **谷歌Edge TPU张量处理单元**：https://cloud.google.com/edge-tpu
+
 - **英伟达Jetson基于GPU的人工智能**：https://developer.nvidia.com/embedded-computing
+
 - **英特尔和赛灵思基于...的人工智能**：https://www.intel.co.uk/content/www/uk/en/products/docs/storage/programmable/applications/machine-learning.html 和 https://www.xilinx.com/applications/industrial/analytics-machine-learning.html
+
 - **BeagleBone AI**：https://beagleboard.org/ai
+
 - **96Boards AI**：https://www.96boards.ai/
+
 - **百度Edgeboard**：https://ai.baidu.com/tech/hardware/deepkit
 
 您将在第12章了解更多关于边缘人工智能和云端人工智能的细节。
@@ -407,14 +476,23 @@ https://cloud.google.com/
 自从艾伦·图灵提出著名的图灵测试或模仿游戏以来，人工智能发展经历了几个关键时刻。以下是它们的列表：
 
 - 艾伦·图灵提出模仿游戏（1950年）。
+
 - 达特茅斯举办人工智能研讨会（1956年）。
+
 - 弗兰克·罗森布拉特制造了感知机（1957年）。
+
 - 第一次人工智能寒冬（1970年代）。
+
 - 第二次人工智能寒冬（1987年）。
+
 - IBM的深蓝击败卡斯帕罗夫（1997年）。
+
 - 杰弗里·辛顿释放了深度学习网络（2012年）。
+
 - AlphaGo击败了人类围棋冠军（2016年）。
+
 - OpenAI发布了GPT-3（2020年）。
+
 - AlphaFold预测了蛋白质折叠（2020年）。
 
 如上所列，1997年，IBM深蓝计算机在六局惊心动魄的比赛中击败了世界国际象棋冠军加里·卡斯帕罗夫。比赛持续了几天，IBM赢了两局，加里·卡斯帕罗夫赢了一局，三局平局。这场比赛在全球范围内获得了大量媒体报道。尽管被贴上“人工智能”的标签，IBM深蓝实际上是通过“暴力计算”来下棋的，即计算所有可能的走法。深蓝每秒能评估2亿个位置，是第一个也是最快的面对世界国际象棋冠军的计算机（https://www.ibm.com/ibm/history/ibm100/us/en/icons/deepblue/）。
@@ -430,6 +508,7 @@ https://cloud.google.com/
 ![](img/0af3630b4fb74ae50fd5239700832216_48_0.png)
 
 **图1.10：** 传统围棋棋盘游戏
+
 （来源：https://en.wikipedia.org/wiki/Go_(game)）
 
 ## 第一部分 ■ 引言
@@ -438,6 +517,8 @@ https://cloud.google.com/
 
 谷歌DeepMind的AlphaGo通过结合统计分析和深度学习来下围棋。计算在1,920个中央处理器（CPU）、280个图形处理器（GPU）以及可能的谷歌张量处理单元（TPU）上进行。这需要大量的计算能力（https://www.deepmind.com/research/case-studies/alphago-the-story-so-far）！
 
+
+
 2020年6月，OpenAI的GPT-3引起了全世界的关注。OpenAI是一家由埃隆·马斯克联合创立的研究机构，他同时也是著名电动汽车公司特斯拉的创始人。GPT-3代表生成式预训练Transformer 3，是一种语言预测模型，属于深度学习神经网络的一种形式。GPT-3通过爬取互联网收集的海量文本信息进行训练，包括维基百科的文本。GPT-3拥有96层和多达1750亿个参数；它是迄今为止最大的语言模型。据谷歌称，训练1000个参数大约需要1美元。这意味着训练GPT-3可能需要数千万美元。一旦训练完成，GPT-3可以完成许多令人惊叹的事情，例如生成新文本、撰写文章、创作诗歌、回答问题、翻译语言，甚至创建计算机代码。这被誉为人工智能研究中最伟大的突破之一，并展示了一些令人震惊的潜在应用。OpenAI在线向选定的开发者提供了GPT-3应用程序编程接口（API）（https://gpt3examples.com/），此后涌现了许多诗歌、散文、新闻、报告和小说的例子。2020年9月，OpenAI将GPT-3语言模型独家授权给微软（https://openai.com/blog/openai-api/）。2021年1月，OpenAI发布了DALL-E和CLIP，这是两个基于GPT-3的令人印象深刻的神经网络模型。DALL-E能够根据文本生成令人惊叹的高质量图像（https://openai.com/blog/dall-e/），而CLIP可以将文本与图像联系起来（https://openai.com/blog/clip/）。
 
 2020年11月，谷歌的DeepMind凭借其AlphaFold人工智能系统在蛋白质折叠问题上取得了突破。众所周知，蛋白质是由氨基酸链组成的大型复杂分子，对我们的生命至关重要。蛋白质的功能在很大程度上取决于其独特的3D结构以及蛋白质将折叠成何种形状。这些复杂的氨基酸链具有海量的可能性，然而在现实中，蛋白质只会折叠成非常特定的形状。这半个世纪以来一直是生物学领域的一个重大挑战。目前已知约有1.8亿种蛋白质，但只有约17万种蛋白质结构被绘制出来。AlphaFold成功预测了SARS-CoV病毒的两种蛋白质结构，这些结构在几个月后分别被研究人员鉴定出来。这一突破可能极大地加速理解蛋白质工作原理和开发疾病治疗方法的进程（https://deepmind.com/research/case-studies/alphafold）。
@@ -445,6 +526,7 @@ https://cloud.google.com/
 2021年1月，谷歌宣布开发了一种名为Switch Transformer的新语言模型，它包含1.6万亿个参数。在相同的计算资源下，它提供了高达7倍的预训练速度提升。这些改进扩展到多语言环境，涵盖101种语言。更多详情，请参阅以下内容：
 
 https://arxiv.org/pdf/2101.03961v1.pdf
+
 https://github.com/labmlai/annotated_deep_learning_paper_implementations
 
 2021年6月，北京人工智能研究院（BAAI）发布了一个新的自然语言处理（NLP）模型——悟道2.0，它使用1.75万亿个参数进行训练，是迄今为止最大的模型。该模型是在来自多个组织的100多位科学家的帮助下开发的。更多详情，请参阅以下内容：
@@ -491,6 +573,7 @@ https://deepmind.com/research?filters=%7B%22collection%22:%5B%22Publications%22%
 **Facebook AI**
 
 https://ai.facebook.com/results/?q&content_types[0]=publication&sort_by=most_recent&view=list&page=1
+
 https://ai.facebook.com/blog/
 
 **微软**
@@ -500,6 +583,7 @@ https://www.microsoft.com/en-us/research/research-area/artificial-intelligence/?
 **麻省理工学院**
 
 https://news.mit.edu/topic/artificial-intelligence2
+
 https://www.technologyreview.com/topic/artificial-intelligence/
 
 **斯坦福大学**
@@ -536,6 +620,7 @@ https://medium.com/
 ![](img/0af3630b4fb74ae50fd5239700832216_54_0.png)
 
 **图1.11：** Paper with Code的“前沿技术”页面
+
 （来源：https://paperswithcode.com/sota）
 
 ## 1.9 总结
@@ -564,9 +649,11 @@ https://medium.com/
 - Q1.10. 您对人工智能的未来是乐观还是悲观？为什么？
 
 # 第2章
+
 ## 人工智能开发工具
 
 > "成功创造人工智能将是人类历史上最重大的事件。不幸的是，除非我们学会如何规避风险，否则它也可能是最后一次。"
+
 > ——斯蒂芬·霍金（英国理论物理学家）
 
 - 2.1 人工智能硬件工具
@@ -589,6 +676,7 @@ https://medium.com/
 **配备FPGA的计算机** 现场可编程门阵列（FPGA）也越来越多地应用于人工智能领域。Altera和Xilinx是两家最知名的FPGA制造商。英特尔于2015年收购了Altera，此后开发了许多基于FPGA的人工智能应用。例如，2018年，英特尔使用其Arria 10 GX 1150 FPGA实现了每秒3,700帧的处理速度。一台配备英特尔Arria 10 GX FPGA的计算机很容易花费超过5,000美元。更多关于英特尔Arria FPGA的详情，请查看以下资源：
 
 https://arxiv.org/ftp/arxiv/papers/1806/1806.11547.pdf
+
 https://www.intel.co.uk/content/www/uk/en/products/programmable/fpga/arria-10.html
 
 我们还将在第12章中进一步讨论FPGA。
@@ -602,30 +690,50 @@ https://www.graphcore.ai/
 ## 2.2 人工智能软件工具
 
 软件工具主要取决于您选择的编程语言，例如C/C++、Java、C#、Python、Matlab、Ruby、R、Julia、Go等。
+
 C和C++是最流行的软件编程语言。用C/C++编写的软件运行速度通常比用许多其他语言编写的软件快得多。
 
 编程语言。许多人工智能库，例如用于计算机视觉的OpenCV (https://opencv.org/) 和用于目标检测的YOLO (https://pjreddie.com/darknet/yolo/)，都是用C/C++编写的。要在人工智能开发中使用C/C++，你可以使用以下库：
 
 - Google TensorFlow (https://github.com/tensorflow/tensorflow)
 - Caffe (https://github.com/intel/caffe)
+
+
+
+# 人工智能开发语言与工具概览
+
+## 引言
+
+在人工智能（AI）开发领域，选择合适的编程语言和相应的库至关重要。本章将介绍几种主流编程语言及其在AI开发中的常用库，并重点阐述本书将采用的Python语言及其开发环境。
+
+## 2.1 C/C++ 库
+
+C/C++ 以其高性能著称，常用于对计算效率要求极高的AI应用。以下是一些基于C/C++的著名库：
+
 - Microsoft Cognitive Toolkit (CNTK) (https://docs.microsoft.com/en-us/cognitive-toolkit/)
 - MLPACK Library (https://www.mlpack.org/)
 - SHARK Library (https://github.com/Shark-ML/Shark)
 - OpenNN (https://www.opennn.net/)
+
+## 2.2 Java 库
 
 Java是另一种流行的语言。安卓手机上的所有应用程序都是用Java编写的。要在人工智能开发中使用Java，你可以使用以下库：
 
 - Weka (https://www.cs.waikato.ac.nz/ml/weka/)
 - Deeplearning4j (https://deeplearning4j.org/)
 
+## 2.3 C# 库
+
 C#在开发Windows桌面图形用户界面（GUI）程序方面很受欢迎。使用C#，你可以使用以下库：
 
 - Emgu CV (http://www.emgu.com/wiki/index.php/Main_Page)
 - ML.NET (https://dotnet.microsoft.com/apps/machinelearning-ai/ml-dotnet)
 
+## 2.4 Python 库与框架
+
 Python可能是当今使用最广泛的编程语言。与C/C++和Java等编译型语言不同，Python是一种解释型编程语言。这意味着你不需要编译Python代码就可以运行它。Python代码是逐行执行的。因此，即使Python代码中存在错误，它也会执行错误之前的行，并仅在错误发生的位置停止。
 
-要在人工智能开发中使用Python，你可以使用许多库，例如Numpy、Pandas、Matplotlib和NLTK。你也可以使用许多开源框架，例如以下：
+要在人工智能开发中使用Python，你可以使用许多库，例如`Numpy`、`Pandas`、`Matplotlib`和`NLTK`。你也可以使用许多开源框架，例如以下：
 
 - Scikit-Learn (https://scikit-learn.org/stable/)
 - Keras (https://keras.io/)
@@ -635,6 +743,8 @@ Python可能是当今使用最广泛的编程语言。与C/C++和Java等编译�
 - Baidu's Paddle (https://github.com/PaddlePaddle/Paddle)
 
 ## 第一部分 ■ 简介
+
+### MATLAB
 
 MATLAB在学生中很受欢迎，因为许多大学/学院都选择了站点许可证。这意味着学生和教职员工可以免费使用。它最好的功能之一是其工作区，允许用户查看内容并跟踪使用的变量。MATLAB是一个非常棒的学习工具，并为人工智能开发提供了许多工具箱。
 
@@ -652,23 +762,32 @@ MATLAB还为在人工智能开发中使用GPU和FPGA提供支持。查看这篇�
 
 https://blogs.mathworks.com/pick/2017/03/03/deep-learning-in-11-lines-of-matlab-code/
 
+### R
+
 R编程语言相对较新，广泛用于统计分析和图形。R是免费软件，由R统计计算基金会支持。它包括用于机器学习、线性回归、时间序列和统计推断的算法。更多详情，请访问此网站：
 
 https://www.r-project.org/
+
+### Julia
 
 Julia编程语言也相对较新，专为高级、高性能、动态编程而设计。Julia非常适合数值分析和计算科学。更多详情，请访问此网站：
 
 https://julialang.org/
 
+### Go
+
 Go编程语言由Robert Griesemer、Rob Pike和Ken Thompson于2007年在Google开发。它类似于C编程语言，旨在构建简单、可靠和高效的软件。Go编程语言的主要吸引力之一是你可以轻松地用它创建可执行文件。更多详情，请访问此网站：
 
 https://golang.org/
+
+### 编程语言趋势
 
 图2.1展示了近年来各种编程语言的有趣趋势。传统上最常见的三种编程语言C/C++、C#和Java的使用率在下降，但仍然突出，而JavaScript和R保持停滞，Python则快速上升，开始超越C/C++、C#和Java。Julia和Go的使用率仍然相对较低。这个网络应用程序是使用Python和Streamlit (https://www.streamlit.io/) 开发的；我们将在本书后面向你展示如何开发此类应用程序。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_60_0.png)
 
 **图2.1：** 不同编程语言的流行趋势
+
 （来源：https://share.streamlit.io/jcharis/streamlit-trend-app/main/app.py）
 
 在本书中，我们将只关注Python，仅仅因为它是最流行的人工智能开发编程语言。
@@ -679,7 +798,7 @@ Python由荷兰程序员Guido van Rossum于1980年代末在荷兰Centrum Wiskund
 
 要使用Python，你必须首先在计算机上下载并安装Python。有两个主要版本，版本2和版本3。我们建议安装版本3。最新版本是3.9.7，但由于许多在线示例基于较旧版本，我们将在本书中使用Python 3.6.8。我们将依赖Windows操作系统。对于其他操作系统，如Mac和Unix/Linux，请相应调整。
 
-对于Windows，默认安装程序`python-3.6.8.exe`是32位安装程序。除非你使用的是非常旧的计算机，否则你应该选择64位安装程序`python-3.6.8-amd64.exe`。值得注意的是，一些流行的人工智能框架，如tensorflow，只支持64位Python。
+对于Windows，默认安装程序`python-3.6.8.exe`是32位安装程序。除非你使用的是非常旧的计算机，否则你应该选择64位安装程序`python-3.6.8-amd64.exe`。值得注意的是，一些流行的人工智能框架，如`tensorflow`，只支持64位Python。
 
 ```
 https://www.python.org/downloads/
@@ -714,60 +833,98 @@ https://www.scipy.org/install.html
 虽然 Python 自带 IDLE 编辑器，但许多开发者更倾向于使用第三方 Python 文本编辑器和集成开发环境（IDE），以引入更多功能。以下是一份简短的列表：
 
 - **Notepad++** 是一款流行的文本编辑器，支持多种编程语言，包括 Python。我经常使用 Notepad++。
+
   https://notepad-plus-plus.org/downloads/
+
 - **TextPad** 是另一款类似的文本编辑器。TextPad 和 Notepad++ 在 Windows 用户中很受欢迎。
+
   https://www.textpad.com/home
+
 - **Sublime Text** 是一款通用文本编辑器，于 2007 年首次发布。它支持 44 种主要编程语言，包括 Python。它在 Mac 和 Linux 用户中是一款流行的文本编辑器。
+
   http://www.sublimetext.com/
+
 - **Atom/Atom-IDE** 是一款相对较新的跨平台通用 IDE。Atom 具有语法高亮、自动补全和完全可定制界面等吸引人的特性。
+
   https://atom.io/
+
 - **PyCharm** 是一款面向专业开发者的 Python IDE。它具有语法高亮、自动补全和实时代码验证等功能。
+
   https://www.jetbrains.com/pycharm/
-- **Spyder** 是一款免费的跨平台 Python IDE，具有语法高亮和自动补全等功能。它还集成了许多库，如 Matplotlib、Numpy、IPython 和 Scipy。它有一个变量资源管理器，类似于 MATLAB 的工作区，允许你查看变量的详细信息。
+
+- **Spyder** 是一款免费的跨平台 Python IDE，具有语法高亮和自动补全等功能。它还集成了许多库，如 `Matplotlib`、`Numpy`、`IPython` 和 `Scipy`。它有一个变量资源管理器，类似于 MATLAB 的工作区，允许你查看变量的详细信息。
+
   https://github.com/spyder-ide/spyder
+
 - **Visual Studio Code**，也称为 VS Code，是微软开发的一款跨平台软件 IDE。不要与 Visual Studio 混淆，VS Code 体积小巧但功能齐全，并且该软件在 MIT 许可证下开源。
+
   https://code.visualstudio.com/
+
 - **Jupyter** 是一款基于 Web 的 Python IDE，允许你从 Web 浏览器中编辑和运行 Python 代码。我发现 Jupyter 非常易于使用。许多人认为 Jupyter 是数据科学家的计算笔记本。要安装 Jupyter，只需在终端窗口中输入以下 `pip install` 命令：
+
   ```
   pip install jupyter
   ```
+
   要在 Web 浏览器中启动 Jupyter notebook，只需输入以下命令。这将启动一个网页（http://localhost:8888/），你可以从中创建、打开和运行 Jupyter notebook。
+
   ```
   Jupyter notebook
   ```
+
   Python 程序文件的扩展名是 `.py`，而 Jupyter notebook 的扩展名是 `.ipynb`。你可以通过安装以下两个库，使 `.ipynb` 文件在 Windows 中可双击打开（即可以通过双击打开）：
+
   ```
   pip install nbopen
   python -m nbopen.install_win
   ```
+
   有关 Jupyter 的更多详情，请访问此网站：
+
   https://jupyter.org/
+
 - **Google Colaboratory**，也称为 Google Colab，是一款基于 Web 的 Python IDE，基于 Jupyter，允许你从 Web 浏览器中编辑和运行 Python 代码。这是我最喜欢的 Python 开发环境之一。你需要一个 Google 帐号才能登录使用它。一旦登录，你就拥有了所需的一切，可以开始用 Python 编程。你不必担心要安装哪个 Python 版本、要安装哪些 Python 库等等。我最喜欢的 Google Colab 特性之一是它支持 CPU、GPU 和 TPU 计算。因此，你可以免费在 GPU 和 TPU 上运行你的代码。
+
   https://colab.research.google.com/
+
 - **Kaggle Notebook** 是另一款基于 Web 的 Python IDE，类似于 Google Colab。但 Kaggle 还提供了大量的数据集并举办了许多 AI 挑战赛，使得开发新算法和训练新模型变得更加容易。还有大量其他人的项目可供你复制和编辑，这是一个很好的学习场所。Kaggle 也提供 CPU 和 GPU 计算支持，因此它也是我的最爱之一。
+
   https://www.kaggle.com/
+
 - **百度 AI Studio** 是一个基于 PaddlePaddle（百度自有的深度学习框架）的一站式在线开发平台。在 AI Studio，有数据集、竞赛、课程和许多可分享的项目。你也可以使用 Jupyter notebook 创建自己的在线项目，类似于 Colab 和 Kaggle。
+
   https://aistudio.baidu.com/aistudio/index?lang=en
+
   https://www.paddlepaddle.org.cn/
 
 以下是一些更多的在线 Python/Jupyter 编辑器：
 
 - **Deepnote** 是 Google Colab 的一个替代品，但具有一些有趣的功能，例如实时协作、长时间运行的任务不会中断，并且免费。
+
   https://beta.deepnote.com/
+
 - **Binder** 和 **Gesis Notebooks** 也是流行的 Jupyter 在线笔记本。例如，在 Scikit-Learn 网站上，你可以使用 Binder Notebook 在线运行许多示例代码。
+
   https://notebooks.gesis.org/
+
   https://mybinder.org/
+
 - **Paperspace Gradient** 是另一款 Jupyter 在线笔记本。与 Google Colab 替代品相比，它具有更快的内存、持久化的笔记本、更长的训练时间和更大的数据集。
+
   https://www.paperspace.com/console/gradient
-- 当我们谈论 Python 开发环境时，我们不得不提到 **Anaconda**。许多初学者对此感到困惑，但 Anaconda 只是一个用于 Python 和 R 编程语言的科学计算平台。它还旨在简化包管理和部署。它是跨平台的，并附带了一组库，如 Matplotlib、Numpy、IPython 和 Scipy，以及一组编辑器/IDE，如 Spyder、Jupyter、VS Code 等。Anaconda 基本上是一个一站式商店；它拥有 Python 开发所需的一切。因此，在许多 Python 教程中，你首先会被要求安装 Anaconda。从 Anaconda 的图形用户界面（如图 2.3 所示），你可以启动所有需要的工具。然而，Anaconda 体积相当大，需要大量的磁盘空间。因此，对于本书来说，它是可选的。
+
+- 当我们谈论 Python 开发环境时，我们不得不提到 **Anaconda**。许多初学者对此感到困惑，但 Anaconda 只是一个用于 Python 和 R 编程语言的科学计算平台。它还旨在简化包管理和部署。它是跨平台的，并附带了一组库，如 `Matplotlib`、`Numpy`、`IPython` 和 `Scipy`，以及一组编辑器/IDE，如 Spyder、Jupyter、VS Code 等。Anaconda 基本上是一个一站式商店；它拥有 Python 开发所需的一切。因此，在许多 Python 教程中，你首先会被要求安装 Anaconda。从 Anaconda 的图形用户界面（如图 2.3 所示），你可以启动所有需要的工具。然而，Anaconda 体积相当大，需要大量的磁盘空间。因此，对于本书来说，它是可选的。
 
 **图 2.3：** Anaconda 用户界面
+
 （来源：https://upload.wikimedia.org/wikipedia/commons/f/f4/Anaconda.Starting_page.png）
 
 > Anaconda 声称是世界上最受欢迎的 Python 发行平台，全球拥有超过 2000 万用户。
+
 https://www.anaconda.com/
 
 我们还需要谈谈 Python 虚拟环境。如果你编写的是简单的 Python 程序，你不需要这个。但如果你编写更复杂的 Python 程序并需要使用第三方软件，你会发现不同的软件使用不同版本的 Python 库和包。例如，一些软件代码适用于 Google TensorFlow 版本 1，而其他代码适用于 Google TensorFlow 版本 2。很快你就会发现自己面临许多版本冲突。解决这个问题的方法是使用 Python 虚拟环境，你可以为每个项目创建一个隔离的 Python 环境，这样你的计算机就可以运行需要不同版本 Python 库的多个项目。你可以使用 Anaconda 和 Virtualenv 创建 Python 虚拟环境。与 Anaconda 相比，Virtualenv 体积小得多且更易于使用。有关如何安装和使用 Python 虚拟环境，请参见附录 D。有关 Virtualenv 的更多详情，请访问此网站：
+
 https://virtualenv.pypa.io/en/latest/
 
 在本书中，我们将主要使用 Python 的 IDLE，以及 Jupyter、Kaggle 和 Google Colab 的混合。
@@ -776,16 +933,18 @@ https://virtualenv.pypa.io/en/latest/
 
 本书并非关于Python编程的，这方面已有大量优秀著作。我们无意重复造轮子。但为了内容的完整性，我们将在此提供一个简短的Python入门介绍。
 
-与学习任何其他编程语言一样，你总是从一个“Hello World”程序开始。“Hello World”程序只是向屏幕输出Hello World!。在计算机中，屏幕被称为标准输出。键盘被称为标准输入。学习一门新的编程语言总是从标准输入和标准输出开始，然后是变量、循环、if else语句、函数等等。
 
-示例2.1展示了一个简单的Python“Hello World”程序，它向屏幕打印Hello World!。它只包含一行代码。要运行此代码，请启动Python IDLE（如图2.2（上）所示），从文件菜单中选择新建文件，将出现一个新的编辑器窗口（如图2.2（下）所示）。然后输入示例2.1所示的代码，并从编辑器的运行菜单中选择运行模块，或按F5键来运行代码。结果将显示在Python IDLE shell中。
+
+与学习任何其他编程语言一样，你总是从一个“Hello World”程序开始。“Hello World”程序只是向屏幕输出`Hello World!`。在计算机中，屏幕被称为标准输出。键盘被称为标准输入。学习一门新的编程语言总是从标准输入和标准输出开始，然后是变量、循环、`if else`语句、函数等等。
+
+示例2.1展示了一个简单的Python“Hello World”程序，它向屏幕打印`Hello World!`。它只包含一行代码。要运行此代码，请启动Python IDLE（如图2.2（上）所示），从文件菜单中选择新建文件，将出现一个新的编辑器窗口（如图2.2（下）所示）。然后输入示例2.1所示的代码，并从编辑器的运行菜单中选择运行模块，或按`F5`键来运行代码。结果将显示在Python IDLE shell中。
 
 ```
 #Example 2.1
 print("Hello World!")
 ```
 
-Python使用#进行单行注释，使用一对'''进行多行注释。示例2.2展示了一个例子。
+Python使用`#`进行单行注释，使用一对`'''`进行多行注释。示例2.2展示了一个例子。
 
 ```
 #Example 2.2
@@ -796,13 +955,13 @@ comments.
 print("Hello World")
 ```
 
-print的一个很酷的特性是你可以将数学函数嵌入其中，修改下面的print语句，看看你会得到什么：
+`print`的一个很酷的特性是你可以将数学函数嵌入其中，修改下面的`print`语句，看看你会得到什么：
 
 ```
 print("Hello World"*5)
 ```
 
-Python支持多种类型的变量，类似于MATLAB。你不需要声明变量，不需要指定类型，可以直接使用它们。Python不要求在每条语句末尾使用;。示例2.3展示了一个例子。
+Python支持多种类型的变量，类似于MATLAB。你不需要声明变量，不需要指定类型，可以直接使用它们。Python不要求在每条语句末尾使用`;`。示例2.3展示了一个例子。
 
 ### 示例 2.3：HELLO3.PY 程序
 
@@ -823,7 +982,7 @@ l = f + " " + g
 print(l)
 ```
 
-对于更复杂的结构，如循环、选择或函数，Python不像其他编程语言那样使用{和}或Begin和End来组合结构，而是使用:和缩进来区分不同的结构。这迫使用户编写具有正确缩进的代码。默认情况下，每个缩进级别有四个空格。示例2.4展示了一个简单的for循环；你可以看到:字符，并且可能推断出两个print语句处于不同的结构级别。第一个print语句在for循环内部，而第二个print语句在循环外部。
+对于更复杂的结构，如循环、选择或函数，Python不像其他编程语言那样使用`{`和`}`或`Begin`和`End`来组合结构，而是使用`:`和缩进来区分不同的结构。这迫使用户编写具有正确缩进的代码。默认情况下，每个缩进级别有四个空格。示例2.4展示了一个简单的`for`循环；你可以看到`:`字符，并且可能推断出两个`print`语句处于不同的结构级别。第一个`print`语句在`for`循环内部，而第二个`print`语句在循环外部。
 
 ### 示例 2.4：LOOP.PY 程序
 
@@ -834,7 +993,7 @@ for i in range(5):
 print("Finished")
 ```
 
-示例2.5展示了一个嵌套for循环的例子；同样，三个print语句处于不同的结构级别。
+示例2.5展示了一个嵌套`for`循环的例子；同样，三个`print`语句处于不同的结构级别。
 
 ### 示例 2.5：LOOP2.PY 程序
 
@@ -848,7 +1007,7 @@ for i in range(5):
 print("Outer Loop Finished")
 ```
 
-示例2.6展示了一个while循环的例子，只要测试条件x < 5满足，它就会继续执行。
+示例2.6展示了一个`while`循环的例子，只要测试条件`x < 5`满足，它就会继续执行。
 
 ```
 示例 2.6：LOOP3.PY 程序
@@ -860,7 +1019,7 @@ while x < 5:
 print("Finished")
 ```
 
-示例2.7展示了一个if else的例子，它将根据x的值执行不同的代码行。
+示例2.7展示了一个`if else`的例子，它将根据`x`的值执行不同的代码行。
 
 ```
 示例 2.7：IFELSE.PY 程序
@@ -874,7 +1033,7 @@ else:
     print("OK")
 ```
 
-示例2.8展示了一个Python函数的例子，其中定义了一个函数add(x, y)，然后调用了该函数。函数以关键字def开头，有两个输入参数x和y。函数将x和y相加，将值传递给z，然后返回值z。
+示例2.8展示了一个Python函数的例子，其中定义了一个函数`add(x, y)`，然后调用了该函数。函数以关键字`def`开头，有两个输入参数`x`和`y`。函数将`x`和`y`相加，将值传递给`z`，然后返回值`z`。
 
 ```
 示例 2.8：FUNCS.PY 程序
@@ -886,7 +1045,7 @@ t = add(30, 20)
 print(t)
 ```
 
-示例2.9展示了一个Python示例，用于查找数组（也称为列表）中的最大值。它首先定义了一个名为maxarray(xs)的函数，该函数有一个名为xs的数组类型输入参数。该函数使用for循环和if语句来找出最大值。然后它创建一个数组并调用该函数。Python使用[和]来引用数组，并使用,来分隔数组的每个元素。
+示例2.9展示了一个Python示例，用于查找数组（也称为列表）中的最大值。它首先定义了一个名为`maxarray(xs)`的函数，该函数有一个名为`xs`的数组类型输入参数。该函数使用`for`循环和`if`语句来找出最大值。然后它创建一个数组并调用该函数。Python使用`[`和`]`来引用数组，并使用`,`来分隔数组的每个元素。
 
 ```
 示例 2.9：ARRAY.PY 程序
@@ -908,16 +1067,16 @@ print(t)
 ```
 练习 2.1
 
-修改示例2.9中的Python程序，创建一个名为minarray(xs)的函数来找出数组的最小值。
+修改示例2.9中的Python程序，创建一个名为`minarray(xs)`的函数来找出数组的最小值。
 ```
 
 ```
 练习 2.2
 
-修改示例2.9中的Python程序，创建一个名为sortarray(xs)的函数来对数组进行升序排序。
+修改示例2.9中的Python程序，创建一个名为`sortarray(xs)`的函数来对数组进行升序排序。
 ```
 
-示例2.10展示了如何从键盘读取文本。在print语句中，单引号(')和双引号(")是相同的。
+示例2.10展示了如何从键盘读取文本。在`print`语句中，单引号(`'`)和双引号(`"`)是相同的。
 
 ```
 示例 2.10：INPUT.PY 程序
@@ -936,7 +1095,7 @@ Perry
 Hello Perry!
 ```
 
-示例2.11展示了如何从键盘读取文本，然后使用`int()`函数将其转换为整数，执行一些计算，并显示结果。你也可以使用`float()`将文本转换为浮点数（即带小数点的数字），并使用`str()`函数将数字转换为文本。在Python中，+、-、*和/分别表示加法、减法、乘法和除法。**表示平方。
+示例2.11展示了如何从键盘读取文本，然后使用`int()`函数将其转换为整数，执行一些计算，并显示结果。你也可以使用`float()`将文本转换为浮点数（即带小数点的数字），并使用`str()`函数将数字转换为文本。在Python中，`+`、`-`、`*`和`/`分别表示加法、减法、乘法和除法。`**`表示平方。
 
 ```
 #Example 2.11
@@ -1020,7 +1179,7 @@ https://realpython.com/python-math-module/
 
 基于示例2.10和2.13中的Python程序，编写一个Python程序，从键盘读取一列浮点数，然后使用`math.sin()`函数计算这些数字的正弦值，最后将结果显示在屏幕上。
 
-绘图对于数据可视化非常重要。Python有一个强大的Matplotlib库，类似于MATLAB的plot函数。示例2.14展示了使用该库进行绘图的例子。它首先使用`import matplotlib.pyplot as plt`导入该库的`pyplot`函数。它还导入了另一个有用的库Numpy，该库对于处理数值数组很有帮助。然后它使用`range`函数创建一个包含100个数字的数组`x`，即`x = 0, 1, 2, 3 . . . 99`，使用`np.array()`将`x`转换为Numpy数组，将`x`缩放到0到2π之间，步长为0.01。Numpy也有一个π函数`np.pi`，类似于`math.pi`。然后，它使用`np.sin()`函数计算数组`x`的正弦值。注意这里没有使用`math.sin()`，因为它只适用于标量。最后，它使用`plt.plot()`函数绘制正弦曲线，并使用`plt.show()`函数显示绘图。
+绘图对于数据可视化非常重要。Python有一个强大的Matplotlib库，类似于MATLAB的`plot`函数。示例2.14展示了使用该库进行绘图的例子。它首先使用`import matplotlib.pyplot as plt`导入该库的`pyplot`函数。它还导入了另一个有用的库Numpy，该库对于处理数值数组很有帮助。然后它使用`range`函数创建一个包含100个数字的数组`x`，即`x = 0, 1, 2, 3 . . . 99`，使用`np.array()`将`x`转换为Numpy数组，将`x`缩放到0到2π之间，步长为0.01。Numpy也有一个π函数`np.pi`，类似于`math.pi`。然后，它使用`np.sin()`函数计算数组`x`的正弦值。注意这里没有使用`math.sin()`，因为它只适用于标量。最后，它使用`plt.plot()`函数绘制正弦曲线，并使用`plt.show()`函数显示绘图。
 
 ### 示例 2.14：PLOT.PY 程序
 
@@ -1040,7 +1199,7 @@ plt.ylabel('Sin')
 plt.show()
 ```
 
-图2.4展示了示例2.14的输出，它绘制了范围[0, 2π]内的`sin()`函数。
+图2.4展示了示例2.14的输出，它绘制了范围`[0, 2π]`内的`sin()`函数。
 
 示例2.15展示了另一个绘图示例。在这个例子中，使用了Numpy的`linspace`函数来创建一个值数组`x`，范围从-π到π，中间有50个数据点。然后计算值`x`的正弦和余弦值，并用不同的颜色和不同的标记绘制数据，还显示了图例。
 
@@ -1060,7 +1219,7 @@ plt.legend()
 plt.show()
 ```
 
-图 2.5 展示了示例 2.15 的输出，该程序绘制了在 -π 到 π 范围内的 sin() 和 cos() 函数。
+图 2.5 展示了示例 2.15 的输出，该程序绘制了在 -π 到 π 范围内的`sin()`和`cos()`函数。
 
 ![图 2.5：示例 2.15 的输出](img/0af3630b4fb74ae50fd5239700832216_75_0.png)
 
@@ -1072,7 +1231,7 @@ plt.show()
 
 最后但同样重要的是数据文件的读写。在机器学习和深度学习中，最常用的数据文件格式是逗号分隔值（CSV）。CSV 文件只是纯文本，包含许多行数据，每行有固定数量的列，列之间用逗号分隔。CSV 文件可以轻松导入 Microsoft Excel 作为电子表格。
 
-创建和读取 CSV 文件最简单的方法是使用 Pandas 库。示例 2.16 展示了如何创建一个 CSV 文件。它首先创建一个名为 `data` 的数组，包含两列值：`Name` 和 `Age`。然后，它从数组 `data` 创建一个名为 `df` 的数据框。最后，它显示数据框，并使用 `to_csv()` 函数将数据保存到名为 `test.csv` 的 CSV 文件中。数据框有一个额外的索引列（参见示例 2.16）；你可以使用 `index=False` 来避免在 CSV 文件中保存索引列。
+创建和读取 CSV 文件最简单的方法是使用 Pandas 库。示例 2.16 展示了如何创建一个 CSV 文件。它首先创建一个名为`data`的数组，包含两列值：`Name`和`Age`。然后，它从数组`data`创建一个名为`df`的数据框。最后，它显示数据框，并使用`to_csv()`函数将数据保存到名为`test.csv`的 CSV 文件中。数据框有一个额外的索引列（参见示例 2.16）；你可以使用`index=False`来避免在 CSV 文件中保存索引列。
 
 ## 示例 2.16：DATA.PY 程序
 
@@ -1090,7 +1249,7 @@ print (df)
 df.to_csv('test.csv', index=False)
 ```
 
-以下是程序的输出，显示了名为 `df` 的数据框的内容。请注意，有一个额外的索引列。
+以下是程序的输出，显示了名为`df`的数据框的内容。请注意，有一个额外的索引列。
 
 ```
    Name  Age
@@ -1100,7 +1259,7 @@ df.to_csv('test.csv', index=False)
 3   Alice   21
 ```
 
-这是 `test.csv` 文件的内容：
+这是`test.csv`文件的内容：
 
 ```
 Name,Age
@@ -1110,7 +1269,7 @@ John,19
 Alice,21
 ```
 
-示例 2.17 展示了如何读取 CSV 文件。它使用 `read_csv()` 函数将名为 `test.csv` 的 CSV 文件读取到名为 `df` 的数据框中。
+示例 2.17 展示了如何读取 CSV 文件。它使用`read_csv()`函数将名为`test.csv`的 CSV 文件读取到名为`df`的数据框中。
 
 ## 示例 2.17：DATA2.PY 程序
 
@@ -1125,7 +1284,7 @@ print (df)
 
 https://realpython.com/python-csv/
 
-Excel 数据文件在 Windows 用户中很受欢迎。与 CSV 文件类似，Python Pandas 库也可以轻松读写 Excel 文件。但你需要通过在终端程序的命令行中输入 `pip install xlsxwriter` 来安装 xlsxwriter 库。示例 2.18 展示了如何创建一个数据框并将其保存到 Excel 文件。它使用 `ExcelWriter()` 和 `to_excel()` 函数将数据框变量 `df` 保存到名为 `test.xlsx` 的 Excel 文件中。
+Excel 数据文件在 Windows 用户中很受欢迎。与 CSV 文件类似，Python Pandas 库也可以轻松读写 Excel 文件。但你需要通过在终端程序的命令行中输入`pip install xlsxwriter`来安装 xlsxwriter 库。示例 2.18 展示了如何创建一个数据框并将其保存到 Excel 文件。它使用`ExcelWriter()`和`to_excel()`函数将数据框变量`df`保存到名为`test.xlsx`的 Excel 文件中。
 
 ```python
 #Example 2.18
@@ -1147,7 +1306,7 @@ df.to_excel(writer,sheet_name = 'Sheet1', index=False)
 writer.save()
 ```
 
-示例 2.19 展示了如何读取 Excel 文件。它使用 `read_excel()` 函数将名为 `test.xlsx` 的 Excel 文件读取到名为 `df` 的数据框中。
+示例 2.19 展示了如何读取 Excel 文件。它使用`read_excel()`函数将名为`test.xlsx`的 Excel 文件读取到名为`df`的数据框中。
 
 ```python
 #Example 2.19
@@ -1161,105 +1320,137 @@ print(df)
 
 就是这样！这就是你跟随本书练习所需的一切。如果你想通过 Python 编程学习更多，除了书籍和付费课程，互联网上有大量免费的 Python 编程教程。以下是最受欢迎的免费教程：
 
-- https://docs.python.org/3/tutorial/index.html
-- https://realpython.com/
-- https://www.learnpython.org/
-- https://www.geeksforgeeks.org/python-programming-language/
-- https://www.python.org/about/gettingstarted/
-- https://docs.python-guide.org/intro/learning/
-- https://www.w3schools.com/python/
+
+
+# Python 学习资源
+
+- <https://docs.python.org/3/tutorial/index.html>
+- <https://realpython.com/>
+- <https://www.learnpython.org/>
+- <https://www.geeksforgeeks.org/python-programming-language/>
+- <https://www.python.org/about/gettingstarted/>
+- <https://docs.python-guide.org/intro/learning/>
+- <https://www.w3schools.com/python/>
 
 以下是包含大量 Python 机器学习、深度学习和计算机视觉示例的网站：
 
-- https://machinelearningmastery.com/
-- https://www.pyimagesearch.com/start-here/
-- https://pythonprogramming.net/
-- https://www.learnopencv.com/
-- https://d2l.ai/
+- <https://machinelearningmastery.com/>
+- <https://www.pyimagesearch.com/start-here/>
+- <https://pythonprogramming.net/>
+- <https://www.learnopencv.com/>
+- <https://d2l.ai/>
 
 ## 2.5 AI 数据集
 
 许多 AI 应用需要大量数据。许多公共数据集可用于此类应用。以下是 AI 应用常用的数据集列表：
 
 - **UCI 机器学习库**可能是机器学习中使用最广泛的数据集。它包含 559 个数据集，分为不同类别，如分类、回归、聚类等。
-  https://archive.ics.uci.edu/ml/datasets.php
+
+  <https://archive.ics.uci.edu/ml/datasets.php>
 
 - **CIFAR-10** 是一个用于图像识别的流行图像数据集。CIFAR 代表加拿大高级研究所。CIFAR-10 数据集包含 60,000 张 32 × 32 的彩色图像，分为 10 个类别（或类别），每个类别有 6,000 张图像。有 50,000 张训练图像和 10,000 张测试图像。
-  https://www.cs.toronto.edu/~kriz/cifar.html
+
+  <https://www.cs.toronto.edu/~kriz/cifar.html>
 
 - **ImageNet** 是用于对象识别研究的最大视觉数据库，拥有超过 1400 万张图像。至少有一百万张图像有对象边界框。图像分为超过 20,000 个类别。然而，在 ImageNet 大规模视觉识别挑战赛（ILSVRC）中只使用了 1,000 个不重叠的类别。
-  http://www.image-net.org/
+
+  <http://www.image-net.org/>
 
 - **COCO**（Common Objects in Context）是一个用于对象检测、图像分割和图像描述的大型图像数据集。COCO 有 330,000 张图像（超过 200,000 张已标注），150 万个对象实例，80 个对象类别和 91 个材料类别。
-  http://www.image-net.org/
+
+  <http://www.image-net.org/>
 
 - **Kaggle** 是一个公共数据平台，也是数据科学和人工智能教育的基于云的工作台。Kaggle 有一个公共数据平台，为研究人员提供开源数据集，并举办一系列机器学习竞赛。Kaggle Kernel 允许用户分享 Python 和 R 的代码和分析。已分享超过 150,000 个内核（代码片段）。Kaggle 还有 Kaggle Learn 用于短期 AI 教育，以及供雇主发布机器学习和 AI 职位的招聘板。它拥有超过 100 万注册用户，称为 Kagglers。Kaggle 于 2017 年被 Google 收购。
-  https://www.kaggle.com/
+
+  <https://www.kaggle.com/>
 
 - **Google 的 Open Images** 收集了 900 万张带有超过 6,000 个类别标签的图像。
-  https://ai.googleblog.com/2016/09/introducing-open-images-dataset.html
+
+  <https://ai.googleblog.com/2016/09/introducing-open-images-dataset.html>
 
 - **Labeled Faces in the Wild (LFW)** 是一个用于研究无约束人脸识别问题的人脸照片数据集。原始 LFW 数据集包含来自 5,749 人的 13,000 张标注人脸图像。
-  http://vis-www.cs.umass.edu/lfw/
+
+  <http://vis-www.cs.umass.edu/lfw/>
 
 - **Quandl** 是经济和金融数据的首要来源。它声称被超过 400,000 人使用，来自世界顶级对冲基金、资产管理公司和投资银行。
-  https://www.quandl.com/
+
+  <https://www.quandl.com/>
 
 - **Financial Times Market Data** 提供来自世界各地的股票价格指数、商品和外汇的最新信息。
-  https://markets.ft.com/data/
+
+  <https://markets.ft.com/data/>
 
 - **US Data.Gov** 是美国政府开放数据的主页。数据范围可以从政府预算到学校表现。
-  https://www.data.gov/
+
+  <https://www.data.gov/>
 
 - **US Healthcare Data** 包括有关人口健康、疾病、药物和健康计划的数据。
-  https://healthdata.gov/
+
+  <https://healthdata.gov/>
 
 - **EU Open Data Portal** 提供对欧盟机构在经济、就业、科学、环境和教育等领域发布的开放数据的访问。
-  https://data.europa.eu/euodp/en/home
+
+  <https://data.europa.eu/euodp/en/home>
 
 ## 2.6 Python AI 框架
 
 要开发 Python AI 应用程序，您不仅需要数据集，还需要开源库和框架。使用 Python 进行 AI 开发的主要吸引力之一在于有大量可用资源，其中许多是开源且免费使用的。以下是常用的 Python AI 框架：
 
 - **Scikit-Learn** 是使用最广泛的 Python 机器学习框架。它分为两大类：监督学习和无监督学习。对于监督学习，它有一套用于分类和回归的算法。对于无监督学习，它有用于聚类的算法。您可以在以下网站上找到更多详细信息，最好从“入门”和“教程”部分开始：
-  https://scikit-learn.org/stable/
-  https://scikit-learn.org/stable/getting_started.html
-  https://scikit-learn.org/stable/tutorial/index.html
+
+  <https://scikit-learn.org/stable/>
+
+  <https://scikit-learn.org/stable/getting_started.html>
+
+  <https://scikit-learn.org/stable/tutorial/index.html>
 
 - **Google 的 TensorFlow** 无疑是使用最广泛的 Python AI 框架。它之所以被称为 TensorFlow，是因为其基本数据结构是张量，即一个简单的数字或函数的多维数组。TensorFlow 广泛用于图像分类、目标检测、图像分割、姿态检测、文本情感、语言翻译、语音识别等。它还提供了 TensorFlow.js，一个用于基于 Web 的 AI 开发的 JavaScript 平台。
-  https://github.com/tensorflow/tensorflow
-  https://www.tensorflow.org/tutorials
+
+  <https://github.com/tensorflow/tensorflow>
+
+  <https://www.tensorflow.org/tutorials>
 
 - **Keras** 是一个开源软件库，为其他 AI 库和框架提供 Python 接口。Keras 最著名的是作为 TensorFlow 的标准接口。然而，Keras 作为后端，也支持许多其他框架，例如 Microsoft Cognitive Toolkit、R、Theano 和 PlaidML。
-  https://keras.io/
+
+  <https://keras.io/>
 
 - **Facebook 的 PyTorch** 是一个基于 Torch 库的开源机器学习库。它由 Facebook 的 AI 研究实验室开发。近年来，PyTorch 越来越受欢迎，并已赶上 TensorFlow。
-  https://pytorch.org/
+
+  <https://pytorch.org/>
 
 - **Caffe2**（用于快速特征嵌入的卷积架构）是一个著名的开源深度学习框架，最初由杨庆嘉在加州大学伯克利分校攻读博士学位期间开发。Caffe2 是 Caffe 的第二版，进行了许多改进，例如大规模分布式训练、移动部署和新硬件支持，以及循环神经网络等新功能。
-  https://caffe2.ai/
+
+  <https://caffe2.ai/>
 
 - **百度的 Paddle Paddle** 是一个由百度创建和支持的开源深度学习框架。Paddle 代表 PArallel Distributed Deep LEarning（并行分布式深度学习），它提供 146 种算法和 200 多个预训练模型。它支持在数百个节点上分布式数据源的超大型深度神经网络训练。它拥有超过 150 万开发者。它还提供免费的在线 AI 计算，类似于 Google 的 Colab。
-  https://github.com/PaddlePaddle/Paddle
+
+  <https://github.com/PaddlePaddle/Paddle>
 
 - **H2O** 是一个完全开源、分布式、快速且可扩展的机器学习平台，是任何机器学习团队在处理大量数据时的最佳工具之一。它声称是企业机器学习排名第一的开源平台。
-  https://www.h2o.ai/
+
+  <https://www.h2o.ai/>
 
 - **DeepMind** 由 Demis Hassabis 于 2010 年 9 月联合创立。2016 年，其 AlphaGo 程序击败了韩国围棋世界冠军李世石，成为头条新闻。随后，它推出了 AlphaZero，一个用于下围棋、国际象棋和将棋（日本象棋）的程序。2020 年，它再次成为头条新闻，其 AlphaFold 解决了蛋白质折叠问题。DeepMind 通过其 GitHub 网站提供一系列示例、工具和库。
-  https://deepmind.com/
-  https://github.com/deepmind
+
+  <https://deepmind.com/>
+
+  <https://github.com/deepmind>
 
 - **OpenAI** 由埃隆·马斯克于 2015 年 10 月联合创立，投资超过 10 亿美元。它被广泛视为 DeepMind 的竞争对手。2016 年，它发布了用于强化学习的 OpenAI Gym 平台。2020 年，当它宣布用于自然语言处理的生成式预训练 Transformer 3 (GPT-3) 时，激起了全球的兴趣。GPT-3 拥有惊人的 1750 亿个参数。
-  https://openai.com/
+
+  <https://openai.com/>
 
 - **Apache MXNet** 是一个为效率和灵活性而设计的机器学习框架。它拥有 R、Python 和 Julia 等 API 语言，并已被 Amazon Web Services 采用。
-  https://github.com/dmlc/mxnet
+
+  <https://github.com/dmlc/mxnet>
 
 - **OpenCV**（开源计算机视觉库）可能是最受欢迎的跨平台免费库。它最初由 Intel 开发，旨在实现实时计算机视觉。
-  https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_tutorials.html
+
+  <https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_tutorials.html>
 
 - **Scikit-image**，以前称为 Scikits.image，是一组用于图像处理的算法集合。它是一个用于 Python 编程语言的开源图像处理库。它建立在 NumPy 和 SciPy 库之上，包含用于图像分割、几何变换、颜色空间操作、分析、滤波、形态学、特征检测等的算法。
-  https://scikit-image.org/
+
+  <https://scikit-image.org/>
 
 还有许多其他库、平台和框架。我们将在本书中使用时介绍它们。
 
@@ -1300,9 +1491,11 @@ print(df)
 第二部分详细介绍了机器学习和深度学习，这是 AI 的两个最重要方面。
 
 # 第 3 章
+
 ## 机器学习
 
 > “在我们致力于人工智能之前，为什么不先解决一下自然愚蠢的问题呢？”
+
 —史蒂夫·波利亚克（美国神经学家）
 
 ## 章节大纲
@@ -1325,15 +1518,18 @@ print(df)
 正如您在第 1 章所看到的，AI 涵盖了广泛的领域，而 AI 最重要的方面之一是机器学习。机器学习（ML）基本上是一组在 1980 年代开发的数学算法。机器学习是 AI 的一个重要子集，它是科学其目标是教会计算机或机器从数据中学习，并在无需人工干预的情况下自动分析数据。它包含一系列数学算法，能够做出决策，或者更准确地说，能够针对给定的数据集预测结果。*机器学习*这一术语由美国计算机科学与人工智能先驱亚瑟·塞缪尔于1959年在IBM工作时提出。1997年，汤姆·米切尔给出了一个更现代的机器学习定义：“如果一个计算机程序针对某类任务T和性能度量P，利用经验E来改善其在任务T上的性能（由P度量），则称该程序从经验E中学习。”机器学习可分为以下四个不同类别：
 
 - **监督学习：** 在监督学习中，模型使用带标签的数据进行训练。在训练过程中，算法不断调整模型参数，直到给定输入的输出与期望输出之间的计算误差最小化。监督学习通常用于分类和回归。分类是指对于给定的输入样本，识别其所属的类别（或类型），例如狗或猫、男性或女性、癌症或非癌症、真品或赝品等。最流行的监督学习算法包括：支持向量机、朴素贝叶斯、线性判别分析、决策树、k近邻算法、神经网络（多层感知机）和相似性学习。回归是指对于给定的数据，用一个模型拟合数据以获得最佳拟合参数。最流行的回归算法是线性回归、逻辑回归和多项式回归。
+
 - **无监督学习：** 在无监督学习中，模型接收未标记的数据。算法将研究数据并根据特征将其分组。无监督学习通常用于聚类和关联。*聚类*是指将数据分成组。最流行的聚类算法是K均值聚类。*关联*是指发现描述大部分数据的规则。一个流行的关联算法是Apriori算法。
+
 - **半监督学习：** 在半监督学习中，同时使用带标签的数据和未标记的数据。当并非所有数据都能被标记时，这尤其有用。基本流程是使用无监督学习算法将数据分组到不同的簇中，然后利用现有的带标签数据为其余未标记数据打标签。最流行的半监督学习算法包括自训练、生成方法、混合模型和基于图的方法。半监督学习通常可用于语音分析、互联网内容分类和蛋白质序列分类。
+
 - **强化学习：** 在强化学习中，算法通过试错学习，找出哪些动作能带来最大的累积奖励。强化学习广泛应用于机器人、视频游戏和导航领域。
 
 如今，机器学习已被应用于各种领域。例如，在医疗保健领域，机器学习已用于早期疾病检测、癌症诊断和药物发现。在社交媒体领域，机器学习已用于情感分析，例如判断一条评论是正面还是负面。在银行业，机器学习已用于欺诈检测。在电子商务领域，机器学习已用于根据客户之前的购物记录推荐歌曲、电影或产品。
 
 ## 3.2 监督学习：分类
 
-监督学习是机器学习最重要的部分。监督学习可用于分类和回归。本节将基于流行的Scikit-Learn库（https://scikit-learn.org/）介绍分类，下一节将介绍回归。
+监督学习是机器学习最重要的部分。监督学习可用于分类和回归。本节将基于流行的Scikit-Learn库（<https://scikit-learn.org/>）介绍分类，下一节将介绍回归。
 
 分类是指对于给定的样本，你需要预测它属于哪个类别。机器学习领域最著名的分类例子是鸢尾花分类，即根据测量的萼片和花瓣的长度和宽度，将鸢尾花分为三个物种（山鸢尾、变色鸢尾或维吉尼亚鸢尾）。另一个流行的分类是乳腺癌分类。在这个例子中，给定一组组织样本的测量结果（如半径、面积、周长、纹理、平滑度、紧凑度、凹度、对称性等），以决定该组织是恶性还是良性。
 
@@ -1384,9 +1580,13 @@ https://scikit-learn.org/stable/datasets.html
 
 ## 支持向量机
 
+
+
+# 支持向量机（SVM）
+
 支持向量机（SVM）是最著名的监督学习算法。你总是从SVM开始学习机器学习。SVM算法可用于分类和回归问题。它由弗拉基米尔·纳乌莫维奇·瓦普尼克及其同事于20世纪90年代在AT&T贝尔实验室开发。它是基于统计学习框架的最稳健的预测方法之一。
 
-图3.1展示了使用SVM解决两类分类问题的一个简单示例。你可以想象这两组数据是两种类型的花，水平轴和垂直轴是花瓣的长度和宽度值。SVM将在此数据上进行训练，并创建一个超平面来分隔这两组数据。在这种情况下，超平面是一条直线。SVM调整超平面的位置，以最大化到两组数据的间隔。间隔上的数据点称为*支持向量*。这是一个简单的二维线性分类问题。SVM也可以处理三维非线性分类问题，在这种情况下，超平面可能是一个平面或更复杂的曲面。
+图3.1展示了使用SVM解决两类分类问题的一个简单示例。你可以想象这两组数据是两种类型的花，水平轴和垂直轴是花瓣的长度和宽度值。SVM将在此数据上进行训练，并创建一个超平面来分隔这两组数据。在这种情况下，超平面是一条直线。SVM调整超平面的位置，以最大化到两组数据的间隔。间隔上的数据点称为`支持向量`。这是一个简单的二维线性分类问题。SVM也可以处理三维非线性分类问题，在这种情况下，超平面可能是一个平面或更复杂的曲面。
 
 ![图3.1：支持向量机，包含两组数据点、超平面（实线）、间隔（两条虚线之间）和支持向量（虚线上的圈出点）](img/0af3630b4fb74ae50fd5239700832216_90_0.png)
 
@@ -1400,7 +1600,9 @@ https://www.datacamp.com/community/tutorials/svm-classification-scikit-learn-pyt
 
 现在让我们看一些Python SVM分类示例。在本章中，我们将使用Scikit-Learn库进行分类。你可以通过在命令行输入`pip install scikit-learn`来安装该库，如第2章所示。
 
-示例 3.1 展示了一个基于身高、体重和鞋码的简单 SVM 性别分类示例。它首先使用 `from sklearn import svm` 导入 SVM 库。它使用一个名为 `x` 的数组来存储四组以厘米为单位的身高、以公斤为单位的体重和以英国尺码为单位的鞋码的值，并使用一个名为 `y` 的数组来存储四组已知的性别，0 代表男性，1 代表女性。然后，它训练 SVM 分类器，并对给定的身高、体重和鞋码 [[160, 60, 7]] 进行预测。
+## 示例 3.1：基于身高、体重和鞋码的SVM性别分类
+
+示例 3.1 展示了一个基于身高、体重和鞋码的简单 SVM 性别分类示例。它首先使用 `from sklearn import svm` 导入 SVM 库。它使用一个名为 `x` 的数组来存储四组以厘米为单位的身高、以公斤为单位的体重和以英国尺码为单位的鞋码的值，并使用一个名为 `y` 的数组来存储四组已知的性别，0 代表男性，1 代表女性。然后，它训练 SVM 分类器，并对给定的身高、体重和鞋码 `[[160, 60, 7]]` 进行预测。
 
 ```python
 #Example 3.1 Python SVM Classifications
@@ -1415,43 +1617,53 @@ p = clf.predict([[160, 60, 7]])
 print(p)
 ```
 
-运行代码后，你将得到以下输出；这里的 [1] 表示是女性：
+运行代码后，你将得到以下输出；这里的 `[1]` 表示是女性：
 
 ```
 [1]
 ```
 
-修改示例 3.1 中的 Python 程序，使用六个 X 和 y 的样本。
+**练习 3.1：** 修改示例 3.1 中的 Python 程序，使用六个 `X` 和 `y` 的样本。
+
+## 鸢尾花数据集
 
 鸢尾花数据集可能是分类问题中最广泛使用的示例。图 3.2 展示了三种不同类型的鸢尾花——变色鸢尾、山鸢尾和维吉尼亚鸢尾的照片，以及花萼和花瓣的位置。
 
 **变色鸢尾及其花萼和花瓣的位置**
 
 **山鸢尾**
+
 (来源: https://upload.wikimedia.org/wikipedia/commons/7/70/Iris_setosa_var._setosa_%282594194341%29.jpg)
 
 **维吉尼亚鸢尾**
+
 (来源: https://en.wikipedia.org/wiki/Iris_virginica#/media/File:Iris_virginica_2.jpg)
 
 ![](img/0af3630b4fb74ae50fd5239700832216_92_0.png)
 
 变色鸢尾及其花萼和花瓣的位置
+
 (修改自来源: https://commons.wikimedia.org/wiki/File:Iris_versicolor_3.jpg)
 
 ![](img/0af3630b4fb74ae50fd5239700832216_92_1.png)
 
 山鸢尾
+
 (来源: https://upload.wikimedia.org/wikipedia/commons/7/7f/iris_setosa_var_setosa_%282594194341%29.jpg)
 
 ![](img/0af3630b4fb74ae50fd5239700832216_92_2.png)
 
 维吉尼亚鸢尾
+
 (来源: https://en.wikipedia.org/wiki/Iris_virginica#/media/File:Iris_virginica_2.jpg)
 
 **图 3.2：** 三种不同类型的鸢尾花示例，变色鸢尾（上）、山鸢尾（中）和维吉尼亚鸢尾（下），以及花萼和花瓣的位置（修改自来源: https://commons.wikimedia.org/wiki/File:Iris_versicolor_3.jpg）
 
 更多详情，请参阅以下关于鸢尾花和机器学习的有趣文章：
+
 https://medium.com/analytics-vidhya/exploration-of-iris-dataset-using-scikit-learn-part-1-8ac5604937f8
+
+## 示例 3.2：使用Scikit-Learn鸢尾花数据集的SVM分类
 
 示例 3.2 展示了一个使用 Scikit-Learn 自带的鸢尾花数据集的 SVM 分类示例。它使用 `datasets.load_iris()` 加载鸢尾花数据集。
 
@@ -1470,7 +1682,9 @@ p = clf.predict([[5.4, 3.2]])
 print(p)
 ```
 
-修改示例 3.2 中的 Python 程序，使其使用第三和第四个特征（花瓣长度和宽度）作为 X。将结果与示例 3.2 进行比较。
+**练习 3.2：** 修改示例 3.2 中的 Python 程序，使其使用第三和第四个特征（花瓣长度和宽度）作为 `X`。将结果与示例 3.2 进行比较。
+
+## 示例 3.3：从CSV文件读取数据的SVM分类
 
 在机器学习中，数据通常以 CSV 格式保存。示例 3.3 展示了一个使用 `pd.read_csv()` 函数从名为 `iris.csv` 的 CSV 文件读取鸢尾花数据集的 SVM 分类示例。
 
@@ -1492,29 +1706,22 @@ print(p)
 
 许多人在网上分享了他们的 CSV 数据集，例如 GitHub.com。你可以使用 `pd.read_csv()` 函数从 URL 读取数据，就像从本地文件读取一样。
 
+## 示例 3.4：从URL读取数据的SVM分类
+
 示例 3.4 展示了一个 SVM 分类示例，从 URL 读取鸢尾花数据集中的 CSV 文件。`pd.read_csv()` 函数读取的数据存储在一个名为 `df` 的变量中，该变量是 Pandas 的 dataframe 格式。dataframe 格式中有几个有用的函数。
 
-`df.shape` 包含有关数据大小、行数和列数的信息。
+- `df.shape` 包含有关数据大小、行数和列数的信息。
+- `df.head(10)` 显示数据的前五行。默认情况下，`df.head()` 显示数据的前五行。
+- `df.tail(10)` 显示数据的后五行。默认情况下，`df.tail()` 显示数据的后五行。
+- `df.describe` 显示数据的摘要。
+- `df.isna()` 或 `df.isnull()` 是一个显示非数字 (NAN) 或缺失数字的函数。`df.isna().sum()` 显示每列中 NAN 或缺失数字的数量。`df.isna().sum().sum()` 显示数据中 NAN 或缺失数字的总数。
+- `df.dropna()` 移除 NAN。
+- `df.groupby('species').size()` 显示每个物种的数量。
+- `df.hist()` 绘制数据的直方图。
+- `scatter_matrix()` 绘制数据的散点矩阵图。
+- `pyplot.show()` 显示绘图。
 
-`df.head(10)` 显示数据的前五行。默认情况下，`df.head()` 显示数据的前五行。
-
-`df.tail(10)` 显示数据的后五行。默认情况下，`df.tail()` 显示数据的后五行。
-
-`df.describe` 显示数据的摘要。
-
-`df.isna()` 或 `df.isnull()` 是一个显示非数字 (NAN) 或缺失数字的函数。`df.isna().sum()` 显示每列中 NAN 或缺失数字的数量。`df.isna().sum().sum()` 显示数据中 NAN 或缺失数字的总数。
-
-`df.dropna()` 移除 NAN。
-
-`df.groupby('species').size()` 显示每个物种的数量。
-
-`df.hist()` 绘制数据的直方图。
-
-`scatter_matrix()` 绘制数据的散点矩阵图。
-
-`pyplot.show()` 显示绘图。
-
-## 示例 3.4 SVM4.PY 程序
+### 示例 3.4 SVM4.PY 程序
 
 ```python
 #Example 3.4 Python SVM Iris URL Classifications
@@ -1618,7 +1825,7 @@ versicolor    50
 virginica     50
 ```
 
-这显示了给定输入 ([[5.4, 3.2]]) 的预测结果（setosa）：
+这显示了给定输入 (`[[5.4, 3.2]]`) 的预测结果（setosa）：
 
 ```
 dtype: int64
@@ -1626,6 +1833,7 @@ dtype: int64
 ```
 
 图 3.3 展示了上述程序的直方图（上）和矩阵散点图（下）。在直方图中，y 轴显示样本数量，x 轴显示花萼长度、花萼宽度、花瓣长度和花瓣宽度的值。矩阵散点图显示了数据点在四个特征（花萼长度、花萼宽度、花瓣长度和花瓣宽度）两两对比下的二维散点图矩阵。这很有用，因为它提供了所有数据点在所有特征方面的概览，使你可以轻松地看到哪两个特征能更好地分离数据。例如，花瓣长度与花萼宽度的散点图将点分成两组的分离度最大，而在花瓣宽度与花萼长度的散点图中，一组数据在角落处聚集在一起。
+
 在矩阵的对角线上，由于是同一特征与同一特征对比，因此显示的是该特征的直方图。
 
 ## 第二部分 ■ 机器学习与深度学习
@@ -1634,15 +1842,17 @@ dtype: int64
 
 ![](img/0af3630b4fb74ae50fd5239700832216_97_1.png)
 
-图 3.3：示例 3.4 的直方图（上）和矩阵图（下）
+**图 3.3：** 示例 3.4 的直方图（上）和矩阵图（下）
 
 ## 练习 3.3
 
 修改示例 3.4 中的 Python 程序，使其将所有数据点的前两个特征（花萼长度和花萼宽度）绘制为散点图。
 
+## 乳腺癌数据集
+
 乳腺癌数据集是另一个用于分类问题的流行数据集。示例 3.5 展示了如何使用 `load_breast_cancer()` 函数从 Scikit-Learn 库加载乳腺癌数据，然后在屏幕上打印特征名称、数据和目标名称。
 
-## 示例 3.5 CANCER.PY 程序
+### 示例 3.5 CANCER.PY 程序
 
 ```
 #Example 3.5 Breast Cancer Data
@@ -1656,6 +1866,14 @@ print(cancer.target_names)
 
 以下是乳腺癌数据集特征名称的输出。这里的每个特征都是一种测量类型，例如半径、大小、纹理、平滑度等。
 
+
+
+# 乳腺癌数据集特征与分类示例
+
+## 特征名称
+
+以下是乳腺癌数据集的特征名称：
+
 ```
 ['mean radius' 'mean texture' 'mean perimeter' 'mean area'
  'mean smoothness' 'mean compactness' 'mean concavity'
@@ -1667,6 +1885,8 @@ print(cancer.target_names)
  'worst smoothness' 'worst compactness' 'worst concavity'
  'worst concave points' 'worst symmetry' 'worst fractal dimension']
 ```
+
+## 特征数据
 
 以下是数据的输出，即乳腺癌数据集每个特征的值：
 
@@ -1680,13 +1900,17 @@ print(cancer.target_names)
  [7.760e+00 2.454e+01 4.792e+01 ... 0.000e+00 2.871e-01 7.039e-02]]
 ```
 
+## 目标名称
+
 以下是乳腺癌数据集目标名称的输出。有两个类别：0 表示恶性，1 表示良性。
 
 ```
 ['malignant' 'benign']
 ```
 
-示例 3.6 展示了一个乳腺癌 SVM 分类的例子。它首先加载乳腺癌数据的 `load_breast_cancer()` 函数，然后将数据放入数据框格式，使用 `features` 数据作为 X，`target` 作为 y，并使用 `train_test_split()` 将 x 和 y 分割为训练集和测试集。具体来说，80% 的数据用于训练，20% 用于测试。它使用训练数据 `X_train` 和 `y_train` 来训练一个 SVM，并使用测试数据 `X_test` 进行预测。最后，它打印混淆矩阵和分类报告。
+## 示例 3.6：乳腺癌 SVM 分类
+
+示例 3.6 展示了一个乳腺癌 SVM 分类的例子。它首先加载乳腺癌数据的`load_breast_cancer()`函数，然后将数据放入数据框格式，使用`features`数据作为 X，`target`作为 y，并使用`train_test_split()`将 x 和 y 分割为训练集和测试集。具体来说，80% 的数据用于训练，20% 用于测试。它使用训练数据`X_train`和`y_train`来训练一个 SVM，并使用测试数据`X_test`进行预测。最后，它打印混淆矩阵和分类报告。
 
 ```
 EXAMPLE 3.6  THE CANCER2.PY PROGRAM
@@ -1718,12 +1942,16 @@ print(confusion)
 print(classification_report(y_test, y_predict))
 ```
 
+### 混淆矩阵输出
+
 以下是混淆矩阵的输出。混淆矩阵是展示分类性能的一种简单方式。结果显示，有 66 个癌变组织被正确预测为癌变（恶性），40 个健康组织被正确预测为健康（良性）。有 8 个健康组织被错误预测为癌变，0 个癌变组织被错误预测为健康。
 
 | | predicted_cancer | predicted_healthy |
 |---|---|---|
 | is_cancer | 66 | 0 |
 | is_healthy | 8 | 40 |
+
+### 分类报告输出
 
 以下是分类报告的输出，从中可以看出 SVM 分类的准确率为 93%：
 
@@ -1768,6 +1996,8 @@ https://scikit-learn.org/stable/modules/naive_bayes.html
 https://en.wikipedia.org/wiki/Naive_Bayes_classifier
 ```
 
+### 示例 3.7：鸢尾花朴素贝叶斯分类
+
 示例 3.7 展示了一个用于鸢尾花的朴素贝叶斯分类的例子。在这种情况下，它使用 $X, y = load\_iris(return\_X\_y=True)$ 来加载鸢尾花数据，并将数据作为 $X$ 和 $y$ 返回，其中 $X$ 包含该数据的所有四个特征。然后它训练朴素贝叶斯分类器模型，并对给定的具有花萼长度和宽度以及花瓣长度和宽度的样本进行预测。
 
 ```
@@ -1783,7 +2013,7 @@ p = clf.predict([[5.0, 3.4, 1.5, 0.4]])
 print(p)
 ```
 
-对于大量数据，你可以将训练好的模型保存到文件中，然后稍后从文件中加载模型。将模型保存到文件称为*序列化*。你可以使用 Sklearn 的 `joblib` 来完成此操作。
+对于大量数据，你可以将训练好的模型保存到文件中，然后稍后从文件中加载模型。将模型保存到文件称为*序列化*。你可以使用 Sklearn 的`joblib`来完成此操作。
 
 ```
 from sklearn.externals import joblib
@@ -1824,6 +2054,8 @@ https://scikit-learn.org/stable/modules/lda_qda.html
 
 https://www.youtube.com/watch?v=azXCzI57Yfc
 
+### 示例 3.8：LDA 分类
+
 示例3.8展示了一个简单的LDA分类示例。在这个例子中，它使用`make_classification()`生成一个模拟数据集作为X和y，包含1,000个样本和4个特征。然后，它训练LDA分类器模型，并对一个给定的、具有四个值的样本进行预测。
 
 ```
@@ -1842,7 +2074,7 @@ clf.fit(X, y)
 print(clf.predict([[0, 0, 0, 0]]))
 ```
 
-**练习 3.6**
+## 练习 3.6
 
 修改示例3.8中的Python程序，使其使用6个特征和2,000个样本。将结果与示例3.8进行比较。
 
@@ -1859,6 +2091,7 @@ print(clf.predict([[0, 0, 0, 0]]))
 ![](img/0af3630b4fb74ae50fd5239700832216_104_1.png)
 
 图3.6：一篇关于线性判别分析的文章，其中比较了PCA和LDA
+
 （来源：https://sebastianraschka.com/Articles/2014_python_lda.html）
 
 这是另一篇展示PCA分步Python实现的文章：
@@ -1870,6 +2103,8 @@ https://sebastianraschka.com/Articles/2014_pca_step_by_step.html
 这里还有另一个来自StatQuest的Josh Starmer的有趣YouTube视频，清晰地解释了PCA：
 
 https://www.youtube.com/watch?app=desktop&v=FgakZw6K1QQ
+
+### 示例 3.9：PCA 示例
 
 示例3.9展示了一些简单的PCA示例代码。在这个例子中，它使用`make_classification()`生成一个模拟数据集作为X和y，包含1,000个样本和4个特征。然后，它训练PCA模型并显示PCA结果。虽然PCA不能直接用于分类，但它通常被用作分类前的降维技术。
 
@@ -1890,22 +2125,27 @@ print(clf.explained_variance_ratio_)
 print(clf.singular_values_)
 ```
 
+### 示例 3.10：鸢尾花 PCA 示例
+
 示例3.10展示了一个针对鸢尾花数据集的简单PCA示例。在这个例子中，它将鸢尾花数据集加载为X和y数组，绘制原始X数据，训练PCA模型，并将X转换到PCA域。最后，它使用前两个PCA成分（PCA1和PCA2）显示转换到PCA域的X。图3.7展示了示例3.10的输出，你可以清楚地看到原始数据和PCA转换后数据之间的差异。
 
-```
-#Example 3.10 Principal Component Analysis Iris
+
+
+# 示例 3.10 鸢尾花数据的主成分分析
+
+```python
 import numpy as np
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 from sklearn import decomposition
 from sklearn import datasets
 
-#Load Iris data
+# 加载鸢尾花数据
 iris = datasets.load_iris()
 X = iris.data
 y = iris.target
 
-#Plot Iris data
+# 绘制鸢尾花数据
 f = plt.figure(1)
 plt.scatter(X[:,0], X[:,1], c=y)
 plt.xlabel('sepals length')
@@ -1913,14 +2153,14 @@ plt.ylabel('sepals width')
 plt.title('Original Data')
 f.show()
 
-#Perform PCA
+# 执行PCA
 pca = decomposition.PCA(n_components=3)
 pca.fit(X)
 X1 = pca.transform(X)
 
-#Plot PCA data
+# 绘制PCA数据
 g = plt.figure(2)
-#y = np.choose(y, [1, 2, 0]).astype(float)
+# y = np.choose(y, [1, 2, 0]).astype(float)
 plt.scatter(X1[:, 0], X1[:, 1], c=y)
 plt.xlabel('PCA1')
 plt.ylabel('PCA2')
@@ -1930,33 +2170,36 @@ g.show()
 
 ## 练习 3.7
 
-修改示例3.10中的Python程序，使其对乳腺癌数据执行PCA。
+修改示例 3.10 中的 Python 程序，使其对乳腺癌数据执行 PCA。
 
 ## 决策树
 
-决策树是最广泛使用的非参数、监督学习方法之一，可用于分类和回归问题。可以从决策树（一棵倒置的树）中推导出一组规则。可以根据推导出的规则进行决策。在决策树中，节点是查询变量，边是查询变量的值。决策过程从树根开始，向下延伸到分支和叶子。因此，每个分支代表一个if-then规则。例如，图3.8中决策树的第一个分支代表的规则是：如果天气预报是晴天且湿度高，那么就不打高尔夫球。树越深，规则和模型就越复杂。决策树训练算法的目标是基于数据集创建一棵决策树，最终为给定样本的预测产生一组规则。
+决策树是最广泛使用的非参数、监督学习方法之一，可用于分类和回归问题。可以从决策树（一棵倒置的树）中推导出一组规则。可以根据推导出的规则进行决策。在决策树中，节点是查询变量，边是查询变量的值。决策过程从树根开始，向下延伸到分支和叶子。因此，每个分支代表一个 if-then 规则。例如，图 3.8 中决策树的第一个分支代表的规则是：如果天气预报是晴天且湿度高，那么就不打高尔夫球。树越深，规则和模型就越复杂。决策树训练算法的目标是基于数据集创建一棵决策树，最终为给定样本的预测产生一组规则。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_107_0.png)
 
 ![](img/0af3630b4fb74ae50fd5239700832216_107_1.png)
 
-图3.7：原始鸢尾花数据集的散点图（上）和相应PCA结果前两个成分的散点图（下）
+图 3.7：原始鸢尾花数据集的散点图（上）和相应 PCA 结果前两个成分的散点图（下）
 
-图3.8展示了一个用于决定是否打高尔夫球的简单决策树。
+图 3.8 展示了一个用于决定是否打高尔夫球的简单决策树。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_108_0.png)
 
-**图3.8：** 一个用于决定是否打高尔夫球的简单决策树
+**图 3.8：** 一个用于决定是否打高尔夫球的简单决策树
 
 这是一个类似的决策树示例：
+
 https://www.geeksforgeeks.org/decision-tree/
-有关Scikit-Learn库中决策树的更多细节，请参阅以下页面：
+
+有关 Scikit-Learn 库中决策树的更多细节，请参阅以下页面：
+
 https://scikit-learn.org/stable/modules/tree.html
 
-示例3.11展示了鸢尾花分类的决策树示例。在这种情况下，它使用`X, y = load_iris(return_X_y=True)`加载鸢尾花数据，并将数据作为X和y返回，使用数据的所有四个特征。然后，它将数据分为训练集和测试集。接着，它训练决策树分类器模型，并在测试集上进行预测。它还计算并显示了总点数以及正确预测的点数。
+示例 3.11 展示了鸢尾花分类的决策树示例。在这种情况下，它使用 `X, y = load_iris(return_X_y=True)` 加载鸢尾花数据，并将数据作为 `X` 和 `y` 返回，使用数据的所有四个特征。然后，它将数据分为训练集和测试集。接着，它训练决策树分类器模型，并在测试集上进行预测。它还计算并显示了总点数以及正确预测的点数。
 
-```
-#Example 3.11 Decision Tree Classification
+```python
+# 示例 3.11 决策树分类
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
@@ -1968,7 +2211,7 @@ clf.fit(X_train, y_train)
 y_pred = clf.predict(X_test)
 N = y_test.shape[0]
 C = (y_test == y_pred).sum()
-print("Total points: %d Correctly labeled points : %d" % (N,C))
+print("Total points: %d Correctly labeled points : %d" % (N, C))
 ```
 
 ## 练习 3.8
@@ -1995,12 +2238,12 @@ https://www.youtube.com/watch?v=D_2LkhMJcfY
 https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html
 ```
 
-示例 3.12 展示了一个对鸢尾花进行随机森林分类的例子。在这个例子中，它使用 `x, y = load_iris(return_X_y=True)` 加载鸢尾花数据，并将数据作为 X 和 y 返回，使用了数据的所有四个特征。然后，它训练随机森林分类器模型，对测试样本进行预测，并计算正确预测的点数。
+示例 3.12 展示了一个对鸢尾花进行随机森林分类的例子。在这个例子中，它使用 `x, y = load_iris(return_X_y=True)` 加载鸢尾花数据，并将数据作为 `X` 和 `y` 返回，使用了数据的所有四个特征。然后，它训练随机森林分类器模型，对测试样本进行预测，并计算正确预测的点数。
 
 ### 示例 3.12 RF.PY 程序
 
 ```python
-#Example 3.12 Random Forest
+# 示例 3.12 随机森林
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
@@ -2010,7 +2253,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.5, random_
 clf = RandomForestClassifier()
 clf.fit(X_train, y_train)
 y_pred = clf.predict(X_test)
-print("Total points: %d Correctly labeled points : %d" %(y_test.shape[0], (y_test == y_pred).sum()))
+print("Total points: %d Correctly labeled points : %d" % (y_test.shape[0], (y_test == y_pred).sum()))
 ```
 
 ## 练习 3.9
@@ -2036,12 +2279,13 @@ https://scikit-learn.org/stable/modules/neighbors.html
 ![](img/0af3630b4fb74ae50fd5239700832216_111_0.png)
 
 **图 3.10：** K-近邻示例
+
 (来源：https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm#/media/File:KnnClassification.svg)
 
-示例 3.13 展示了一个对鸢尾花进行 K-NN 分类的例子。在这个例子中，它使用 `X, y = load_iris(return_X_y=True)` 加载鸢尾花数据，并将数据作为 X 和 y 数组返回，使用了该数据的所有四个特征。然后，它训练 K-NN 分类器模型，对测试样本进行预测，并计算正确预测的点数。
+示例 3.13 展示了一个对鸢尾花进行 K-NN 分类的例子。在这个例子中，它使用 `X, y = load_iris(return_X_y=True)` 加载鸢尾花数据，并将数据作为 `X` 和 `y` 数组返回，使用了该数据的所有四个特征。然后，它训练 K-NN 分类器模型，对测试样本进行预测，并计算正确预测的点数。
 
 ```python
-#Example 3.13 K-Nearest Neighbors Classification
+# 示例 3.13 K-近邻分类
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
@@ -2069,7 +2313,7 @@ https://scikit-learn.org/stable/modules/neural_networks_supervised.html
 ### 示例 3.14 CLASSIFY.PY 程序
 
 ```python
-#Example 3.14 Comparison of Different Classification
+# 示例 3.14 不同分类方法的比较
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
@@ -2081,9 +2325,9 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis
 
-names = [ "SVM", "Naive Bayes", "LDA",
-          "QDA", "Decision Tree", "Random Forest",
-          "Nearest Neighbors", "Neural Networks"]
+names = ["SVM", "Naive Bayes", "LDA",
+         "QDA", "Decision Tree", "Random Forest",
+         "Nearest Neighbors", "Neural Networks"]
 
 classifiers = [
     SVC(),
@@ -2101,7 +2345,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.5, random_
 for name, clf in zip(names, classifiers):
     clf.fit(X_train, y_train)
     score = clf.score(X_test, y_test)
-    print(name +": " + str(score))
+    print(name + ": " + str(score))
 ```
 
 以下是程序的输出。它显示神经网络给出了最佳的分类结果，准确率为 98.7%，优于其他模型。
@@ -2123,7 +2367,7 @@ Neural Networks: 0.9866666666666667
 
 ## 3.3 监督学习：回归
 
-回归是监督学习的另一个重要方面。回归意味着使用一种称为*最小二乘拟合*的技术，用数学模型来拟合数据。回归可以分为线性回归和非线性回归。在线性回归中，我们用一条直线 ($f(x) = ax + b$) 来拟合数据，其中 $a$ 是斜率，$b$ 是截距，如图 3.11 所示。对于给定的数据集，我们计算误差 ($e_i$) 的平方和，计算数据点与直线之间的距离，并调整直线的斜率 (a) 和截距 (b)，直到达到最小的平方和 ($\chi^2$)，这就是为什么它被称为*最小二乘*。线性回归也可以扩展到多元线性回归；在这种情况下，我们用多条直线来拟合数据。
+回归是监督学习的另一个重要方面。回归意味着使用一种称为*最小二乘拟合*的技术，用数学模型来拟合数据。回归可以分为线性回归和非线性回归。在线性回归中，我们用一条直线 ($f(x) = ax + b$) 来拟合数据，其中 $a$ 是斜率，$b$ 是截距，如图 3.11 所示。对于给定的数据集，我们计算误差 ($e_i$) 的平方和，计算数据点与直线之间的距离，并调整直线的斜率 ($a$) 和截距 ($b$)，直到达到最小的平方和 ($\chi^2$)，这就是为什么它被称为*最小二乘*。线性回归也可以扩展到多元线性回归；在这种情况下，我们用多条直线来拟合数据。
 
 ## 3.11 线性回归与数据点到直线的距离
 
@@ -2148,7 +2392,10 @@ https://mathworld.wolfram.com/LeastSquaresFitting.html
 ![](img/0af3630b4fb74ae50fd5239700832216_115_0.png)
 
 接下来，让我们看一些 Python 回归示例。
-示例 3.15 展示了一个简单的二维（X 和 Y）Python 线性回归示例。它首先为 x 和 y 值创建两个数组，然后通过调用 `linregress()` 执行线性回归，并显示线性回归结果：斜率和截距。斜率代表直线的斜率，0.9 接近 1，这意味着一条 45° 斜率的直线。截距代表直线与 y 轴的交点。它还定义了一个名为 `myfunc()` 的线性函数，并定义了函数 `list()` 和 `map()` 来根据 `myfunc()` 函数的 x 值计算 y 值。最后，它使用函数 `plt.scatter()` 和 `plt.show()` 来显示和绘制原始的 x 和 y 值以及最佳拟合线。
+
+
+
+示例 3.15 展示了一个简单的二维（X 和 Y）Python 线性回归示例。它首先为 `x` 和 `y` 值创建两个数组，然后通过调用 `linregress()` 执行线性回归，并显示线性回归结果：斜率和截距。斜率代表直线的斜率，`0.9` 接近 `1`，这意味着一条 45° 斜率的直线。截距代表直线与 `y` 轴的交点。它还定义了一个名为 `myfunc()` 的线性函数，并定义了函数 `list()` 和 `map()` 来根据 `myfunc()` 函数的 `x` 值计算 `y` 值。最后，它使用函数 `plt.scatter()` 和 `plt.show()` 来显示和绘制原始的 `x` 和 `y` 值以及最佳拟合线。
 
 ```python
 # 示例 3.15 线性回归
@@ -2172,7 +2419,7 @@ plt.plot(x, mymodel)
 plt.show()
 ```
 
-以下是程序输出，斜率和截距值。图 3.14 显示了程序的绘图。圆点是 x 和 y 值，直线是最佳拟合线。
+以下是程序输出，斜率和截距值。图 3.14 显示了程序的绘图。圆点是 `x` 和 `y` 值，直线是最佳拟合线。
 
 ```
 slope:  0.9
@@ -2185,7 +2432,7 @@ intercept:  3.4000000000000004
 
 ### 练习 3.11
 
-修改示例 3.15 中的 Python 程序，使其在 x 和 y 中有更多数据点。此外，为绘图添加 x 标签、y 标签、标题、图例和网格。
+修改示例 3.15 中的 Python 程序，使其在 `x` 和 `y` 中有更多数据点。此外，为绘图添加 `x` 标签、`y` 标签、标题、图例和网格。
 
 Statsmodels 库是一个强大的统计模型库，包含许多数学函数，例如回归。要使用该库，你需要先安装它，如下所示：
 
@@ -2194,6 +2441,7 @@ pip install statsmodels
 ```
 
 更多详情，请参见此网站：
+
 https://www.statsmodels.org/stable/regression.html
 
 示例 3.15a 是一个类似的线性回归示例，使用 Statsmodels 库。
@@ -2260,7 +2508,7 @@ correctly specified.
 
 **图 3.15：** 示例 3.15a 的绘图
 
-示例 3.16 展示了一个简单的二维（X 和 Y）Python 多项式回归示例。它通过调用 `np.poly1d(np.polyfit(x, y, 3))` 执行多项式回归函数，其中数字 3 表示多项式函数的三项，即 y = a x³ + b x² + c x + d。
+示例 3.16 展示了一个简单的二维（X 和 Y）Python 多项式回归示例。它通过调用 `np.poly1d(np.polyfit(x, y, 3))` 执行多项式回归函数，其中数字 `3` 表示多项式函数的三项，即 `y = a x³ + b x² + c x + d`。
 
 ```python
 # 示例 3.16 多项式回归
@@ -2280,7 +2528,7 @@ plt.plot(myline, mymodel(myline))
 plt.show()
 ```
 
-以下是程序输出，斜率和截距值。图 3.16 显示了程序的绘图；圆点是 x 和 y 值，曲线是最佳多项式曲线。
+以下是程序输出，斜率和截距值。图 3.16 显示了程序的绘图；圆点是 `x` 和 `y` 值，曲线是最佳多项式曲线。
 
 ```
         3         2
@@ -2291,7 +2539,7 @@ plt.show()
 
 **图 3.16：** 示例 3.16 的绘图
 
-示例 3.17 展示了一个简单的 Python 最小二乘拟合示例。它首先为 x 值和 y 值创建 Numpy 数组。然后定义一个名为 `func()` 的函数，可用于拟合 x 和 y 值。你可以定义自己的函数。这里是一个简单的指数衰减函数：$y = a * \exp(-b x) + c$。它使用 `optimization.curve_fit()` 函数执行最小二乘拟合，并显示最佳拟合结果。
+示例 3.17 展示了一个简单的 Python 最小二乘拟合示例。它首先为 `x` 值和 `y` 值创建 Numpy 数组。然后定义一个名为 `func()` 的函数，可用于拟合 `x` 和 `y` 值。你可以定义自己的函数。这里是一个简单的指数衰减函数：$y = a * \exp(-b x) + c$。它使用 `optimization.curve_fit()` 函数执行最小二乘拟合，并显示最佳拟合结果。
 
 ### 示例 3.17 LSF.PY 程序
 
@@ -2320,7 +2568,7 @@ Best fit covariance:  [[ 4.92882349e+05 -8.73845292e+01 -4.95819953e+05]
  [-4.95819953e+05  8.79409202e+01  4.98815648e+05]]
 ```
 
-示例 3.18 展示了一个简单的多维线性回归示例。它首先为 $x$ 和 $y$ 值创建 Numpy 数组。请注意 $x$ 数组和 $y$ 数组的格式差异。这里，$x$ 数组是二维的，而 $y$ 数组是一维的。然后，它使用 `LinearRegression()` 函数创建一个线性回归模型，并用 $x$ 数组和 $y$ 数组之间的线性关系拟合该模型。最后，它显示线性回归结果：系数和截距。系数代表直线的斜率。0.9 接近 1，这意味着一条斜率为 45° 的直线。截距代表直线与 y 轴的交点。
+示例 3.18 展示了一个简单的多维线性回归示例。它首先为 $x$ 和 $y$ 值创建 Numpy 数组。请注意 $x$ 数组和 $y$ 数组的格式差异。这里，$x$ 数组是二维的，而 $y$ 数组是一维的。然后，它使用 `LinearRegression()` 函数创建一个线性回归模型，并用 $x$ 数组和 $y$ 数组之间的线性关系拟合该模型。最后，它显示线性回归结果：系数和截距。系数代表直线的斜率。`0.9` 接近 `1`，这意味着一条斜率为 45° 的直线。截距代表直线与 `y` 轴的交点。
 
 ### 示例 3.18 MLR.PY 程序
 
@@ -2354,10 +2602,12 @@ Prediction:
 ## 练习 3.12
 
 修改示例 3.18 中的 Python 程序，使其在 Scikit-Learn 的 Linnurd 数据集上执行多元线性回归；请参阅以下内容：
+
 https://scikit-learn.org/stable/datasets/toy_dataset.html#linnurud-dataset
+
 https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html
 
-示例 3.19 展示了一个简单的 Python 逻辑回归示例。它首先创建名为 x 和 y 的 Numpy 数组，其中包含一系列 X 和 Y 数据点。然后，它使用 `LogisticRegression()` 函数和 `fit()` 函数执行逻辑回归。最后，它预测给定的样本并显示结果。
+示例 3.19 展示了一个简单的 Python 逻辑回归示例。它首先创建名为 `x` 和 `y` 的 Numpy 数组，其中包含一系列 X 和 Y 数据点。然后，它使用 `LogisticRegression()` 函数和 `fit()` 函数执行逻辑回归。最后，它预测给定的样本并显示结果。
 
 ## 示例 3.19 LOGR.PY 程序
 
@@ -2398,10 +2648,15 @@ https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticR
 无监督学习包括多种聚类算法，例如以下几种：
 
 - 层次聚类
+
 - K-均值聚类
+
 - K-近邻
+
 - 主成分分析
+
 - 奇异值分解
+
 - 独立成分分析
 
 ## K-均值聚类
@@ -2411,17 +2666,22 @@ K-均值聚类是最常用的聚类算法之一。它是一种迭代算法，可
 以下是该算法的步骤，如图 3.17 所示：
 
 1.  随机选择 K 个点作为 K 个簇的中心，称为 *质心*。
+
 2.  计算所有质心与数据点之间的距离。根据距离将数据点划分为不同的簇。
+
 3.  计算每个簇所有数据的均值，并将质心移动到簇的新中心。
+
 4.  重复步骤 2 和 3，直到所有簇都清晰分离。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_123_0.png)
 
 有关 K-均值聚类的更多详细信息，请参阅以下内容：
+
 https://www.educba.com/k-means-clustering-algorithm/
+
 https://www.edureka.co/blog/k-means-clustering/
 
-示例 3.20 展示了一个简单的 Python K-均值聚类示例。它首先创建一个名为 x 的 Numpy 数组，其中包含两组值。然后，它使用 `KMeans()` 和 `fit()` 函数执行二维 K-均值聚类。最后，它显示聚类结果：两个簇的标签和两个簇的中心，并为给定的样本预测一个结果。
+示例 3.20 展示了一个简单的 Python K-均值聚类示例。它首先创建一个名为 `x` 的 Numpy 数组，其中包含两组值。然后，它使用 `KMeans()` 和 `fit()` 函数执行二维 K-均值聚类。最后，它显示聚类结果：两个簇的标签和两个簇的中心，并为给定的样本预测一个结果。
 
 ```
 Example 3.20 K-means Clustering
@@ -2447,14 +2707,20 @@ print(kmeans.predict([[12, 3, 1]]))
 
 ## 练习 3.13
 
-修改示例 3.20 中的 Python 程序，使其使用 Scikit-Learn 的函数 `sklearn.datasets.make_blobs()` 为 K-均值聚类生成样本数据点。有关 `sklearn.datasets.make_blobs()` 的更多信息，请参阅以下链接：
+
+
+修改示例 3.20 中的 Python 程序，使其使用 Scikit-Learn 的函数`sklearn.datasets.make_blobs()`为 K-均值聚类生成样本数据点。有关`sklearn.datasets.make_blobs()`的更多信息，请参阅以下链接：
+
 https://scikit-learn.org/stable/modules/generated/sklearn.datasets.make_blobs.html
+
 https://scikit-learn.org/stable/datasets/sample_generators.html#sample-generators
 
 有关 K-均值聚类的更多详细信息，请参阅 Scikit-Learn 库：
+
 https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html
 
 有关无监督学习的更多详细信息，请参阅 Scikit-Learn 库：
+
 https://scikit-learn.org/stable/unsupervised_learning.html
 
 ## 3.5 半监督学习
@@ -2465,7 +2731,7 @@ https://scikit-learn.org/stable/unsupervised_learning.html
 
 - **连续性假设：** 彼此更接近的数据点更可能具有相同的标签。
 - **簇假设：** 数据可以划分为不同的簇，并且每个簇共享相同的标签。
-- **流形假设：** 数据位于比输入空间低得多的维度空间（称为 *流形*）上。这允许学习使用在流形上定义的距离和密度。
+- **流形假设：** 数据位于比输入空间低得多的维度空间（称为*流形*）上。这允许学习使用在流形上定义的距离和密度。
 
 以下是半监督学习中使用的四种基本方法：
 
@@ -2481,10 +2747,12 @@ https://scikit-learn.org/stable/unsupervised_learning.html
 - **蛋白质序列分类：** 例如根据氨基酸序列对蛋白质家族进行分类
 
 有关半监督学习的更多详细信息，请访问以下内容：
+
 https://www.geeksforgeeks.org/ml-semi-supervised-learning/
+
 https://scikit-learn.org/stable/modules/semi_supervised.html
 
-示例 3.21 展示了一个简单的 Python 半监督学习示例。它首先创建一个名为 x 的 Numpy 数组，其中包含两组值。然后，它创建一个名为 `labels` 的标签变量。所有数据点都未标记，值为 -1，除了第一个点标记为 0，最后一个点标记为 1。然后，它通过调用 `LabelSpreading()` 函数创建半监督学习模型，通过调用 `label_spread.fit()` 函数训练模型，通过调用 `label_spread.transduction_function` 扩展标签，最后显示标签结果。
+示例 3.21 展示了一个简单的 Python 半监督学习示例。它首先创建一个名为`x`的 Numpy 数组，其中包含两组值。然后，它创建一个名为`labels`的标签变量。所有数据点都未标记，值为 -1，除了第一个点标记为 0，最后一个点标记为 1。然后，它通过调用`LabelSpreading()`函数创建半监督学习模型，通过调用`label_spread.fit()`函数训练模型，通过调用`label_spread.transduction_function`扩展标签，最后显示标签结果。
 
 ```
 #Example 3.21 Semi-supervised Learning
@@ -2502,12 +2770,17 @@ labels[-1] = 1
 print(labels)
 ```
 
+```
 label_spread = LabelSpreading(kernel='knn', alpha=0.8)
-label_spread.fit(X, labels)
-output_labels = label_spread.transduction_
-print(output_labels)
 
-以下是程序输出，展示了执行 `LabelSpreading()` 函数前后的标签。如你所见，所有数据点都已被正确标记。
+label_spread.fit(X, labels)
+
+output_labels = label_spread.transduction_
+
+print(output_labels)
+```
+
+以下是程序输出，展示了执行`LabelSpreading()`函数前后的标签。如你所见，所有数据点都已被正确标记。
 
 ```
 [ 0. -1. -1. -1. -1. -1. -1.  1.]
@@ -2531,6 +2804,7 @@ print(output_labels)
 ![](img/0af3630b4fb74ae50fd5239700832216_127_0.png)
 
 图 3.18：强化学习示意图，包括代理、行动、环境、奖励和状态
+
 （来源：https://en.wikipedia.org/wiki/Reinforcement_learning）
 
 强化学习中经常使用一些关键术语，列举如下：
@@ -2542,7 +2816,9 @@ print(output_labels)
 - **价值：** 代理将获得的未来奖励
 
 Q-Learning 和 SARSA（状态-行动-奖励-状态-行动）是两种常用的无模型强化学习算法。Q-Learning 是一种离策略方法，代理基于从另一个策略得出的行动来学习价值。SARSA 是一种在策略方法，它基于从其当前策略得出的当前行动来学习价值。这两种方法实现简单，但缺乏估计未见状态价值的能力。
+
 这可以通过更先进的算法来解决，例如深度 Q 网络（DQN）和深度确定性策略梯度（DDPG）。然而，DQN 只能处理离散的、低维的行动空间。DDPG 通过在高维、连续的行动空间中学习策略来解决这个问题。
+
 以下是强化学习的一些实际应用：
 
 - **游戏：** 强化学习广泛应用于计算机游戏。最好的例子是谷歌的 AlphaGo，它在古老的中国围棋游戏中击败了世界冠军。AlphaGo 并不理解围棋规则；它只是通过多次试错来学习下围棋。
@@ -2552,12 +2828,15 @@ Q-Learning 和 SARSA（状态-行动-奖励-状态-行动）是两种常用的�
 以下是几个流行的强化学习在线平台：
 
 - **DeepMind Lab：** 这是一个开源的 3D 游戏式平台，为强化学习模拟环境而创建。
+
 https://deepmind.com/blog/article/open-sourcing-deepmind-lab
 
 - **Project Malmo：** 这是另一个用于强化学习的实验平台。
+
 https://www.microsoft.com/en-us/research/project/project-malmo/
 
 - **OpenAI Gym：** 这是一个用于构建和比较强化学习算法的工具包。
+
 https://gym.openai.com/
 
 ## Q-Learning
@@ -2641,7 +2920,7 @@ print(Q/np.max(Q)*100)
 
 ## 测试
 
-```python
+```
 current_state = 0
 steps = [current_state]
 
@@ -2667,12 +2946,17 @@ plt.show()
 
 以下是 `Q_Utils.py` 程序，其中包含 Q 学习所需的函数：
 
+
+
+# 示例 3.22 - `Q_Utils.py`
+
+修改自：
+
+- https://amunategui.github.io/reinforcement-learning/index.html
+- http://firsttimeprogrammer.blogspot.com/2016/09/getting-ai-smarter-with-q-learning.html
+- http://mnemstudio.org/path-finding-q-learning-tutorial.htm
+
 ```python
-# 示例 3.22 - Q_Utils.py
-# 修改自：
-# https://amunategui.github.io/reinforcement-learning/index.html
-# http://firsttimeprogrammer.blogspot.com/2016/09/getting-ai-smarter-with-q-learning.html
-# http://mnemstudio.org/path-finding-q-learning-tutorial.htm
 import numpy as np
 import pylab as plt
 import networkx as nx
@@ -2748,7 +3032,7 @@ def update(R, Q, current_state, action, gamma):
 
 **图 3.22：** 示例 3.22 的学习过程
 
-以下是示例的文本输出，展示了从节点 0 到节点 6 的可能路径、带有奖励值的 R 矩阵、训练过程（大部分已省略）以及最终训练好的 Q 矩阵。
+以下是示例的文本输出，展示了从节点 0 到节点 6 的可能路径、带有奖励值的 `R` 矩阵、训练过程（大部分已省略）以及最终训练好的 `Q` 矩阵。
 
 ```
 (0, 1)
@@ -2829,6 +3113,7 @@ env.close()
 集成学习通常使用两种方法：
 
 - **平均法：** 在此方法中，独立创建多个估计器，然后对其预测进行平均。平均而言，组合估计器通常优于任何单个基础估计器，因为其方差降低了。平均法的例子包括 bagging、随机森林等。
+
 - **提升法：** 此方法按顺序构建基础估计器，并试图减少组合估计器的偏差。通过组合多个弱模型，可以产生一个强大的集成。提升法的例子包括 AdaBoost、梯度提升树等。
 
 有关 Scikit-Learn 库中集成学习的更多详细信息，请访问此页面：
@@ -2878,9 +3163,9 @@ Accuracy: 0.95 (+/- 0.04) [Ensemble]
 
 修改示例 3.24 的 Python 程序，向集成学习中添加另一个分类器，例如 K 近邻 (https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html)。
 
-示例 3.25 展示了一个用于糖尿病数据回归的 Python 集成学习简单程序。它首先加载糖尿病数据集作为 X 和 y，其中 X 包含 442 名糖尿病患者的年龄、性别、体重指数、平均血压和六项血清测量值，y 是响应变量，范围为 25–346；它是基线后一年疾病进展的度量。它使用四种不同的回归器：梯度提升、随机森林、线性回归和 MLP（神经网络）。然后使用 VotingRegressor 来选择最佳回归器。图 3.24 展示了其输出。
+示例 3.25 展示了一个用于糖尿病数据回归的 Python 集成学习简单程序。它首先加载糖尿病数据集作为 `X` 和 `y`，其中 `X` 包含 442 名糖尿病患者的年龄、性别、体重指数、平均血压和六项血清测量值，`y` 是响应变量，范围为 25–346；它是基线后一年疾病进展的度量。它使用四种不同的回归器：梯度提升、随机森林、线性回归和 MLP（神经网络）。然后使用 `VotingRegressor` 来选择最佳回归器。图 3.24 展示了其输出。
 
-## 示例 3.25 Ensemble2.py 程序
+## 示例 3.25 `Ensemble2.py` 程序
 
 ```python
 # 示例 3.25 Ensemble2.py
@@ -2900,22 +3185,35 @@ from sklearn.neural_network import MLPRegressor
 自动化机器学习（AutoML）是将机器学习过程自动化的过程，从原始数据集到可部署的模型，以便轻松解决现实世界的问题。借助AutoML，你无需成为该领域专家即可使用机器学习。
 
 有关AutoML的更多详情，请访问此网站：
+
 https://www.automl.org/automl/
 
 目前有多种AutoML框架可供选择，如下所列：
 
 - **AutoWEKA** 是针对WEKA包的自动化机器学习。
+
   http://www.cs.ubc.ca/labs/beta/Projects/autoweka/
+
   https://github.com/automl/pyautoweka
+
 - **Auto-sklearn** 是针对Python Scikit-Learn库的自动化机器学习。
+
   https://automl.github.io/auto-sklearn/master/
+
 - **TPOT** 代表基于树的流水线优化工具。它建立在Scikit-Learn库之上，使用遗传编程优化机器学习流水线。
+
   http://epistasislab.github.io/tpot/
+
 - **H2O AutoML** 为H2O平台提供自动化模型选择和集成学习。H2O是一个面向大数据和企业应用的开源机器学习平台。
+
   http://docs.h2o.ai/h2o/latest-stable/h2o-docs/automl.html
+
 - **TransmogrifAI** 是一个用Scala编写的AutoML库，运行在Apache Spark之上。
+
   https://github.com/salesforce/TransmogrifAI
+
 - **MLBoX** 是一个包含三个组件的AutoML库：预处理、优化和预测。
+
   https://github.com/AxeldeRomblay/MLBox
 
 让我们看一些AutoML示例代码，以演示如何使用名为AutoML的AutoML库。你可以使用`pip`命令安装该库，如下所示：
@@ -2925,6 +3223,7 @@ pip install automl
 ```
 
 有关该库的更多详情，请查看以下内容：
+
 https://pypi.org/project/automl/
 
 示例3.26展示了一个使用AutoML库进行波士顿房价回归的简单Python AutoML测试程序。
@@ -2948,6 +3247,8 @@ ml_predictor.score(df_test, df_test.MEDV)
 ```
 
 以下是输出结果：
+
+
 
 ```
 [360] random_holdout_set_from_training_data's score is: -3.019
@@ -3044,19 +3345,22 @@ classification.setup(data= iris, target='Target')
 classification.compare_models()
 ```
 
-在Google Colab中运行上述代码更为便捷。只需登录Google Colab并加载文件PyCaret_Demo.ipynb。图3.25展示了加载鸢尾花数据集、将其格式化为所需数据框的代码，以及数据的前五行。图3.26展示了设置分类环境和比较模型的代码。结果显示，线性判别分析给出了最佳结果，准确率超过99%。
+在Google Colab中运行上述代码更为便捷。只需登录Google Colab并加载文件`PyCaret_Demo.ipynb`。图3.25展示了加载鸢尾花数据集、将其格式化为所需数据框的代码，以及数据的前五行。图3.26展示了设置分类环境和比较模型的代码。结果显示，线性判别分析给出了最佳结果，准确率超过99%。
 
 # 练习 3.19
 
 修改示例3.27的Python PyCaret演示程序，使用乳腺癌数据集进行分类（https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html#sklearn.datasets.load_breast_cancer）。
 
 你可以将PyCaret用于分类问题和回归问题。有关PyCaret的更多详情，请参阅以下内容：
+
 https://pycaret.org/
+
 https://pycaret.org/create-model/
 
 ## 3.10 LazyPredict
 
 LazyPredict是另一个很酷的库，可以使用一系列算法执行分类和回归。更多详情，请参阅以下内容：
+
 https://github.com/shankarpandala/lazypredict
 
 要安装LazyPredict库，请使用以下命令：
@@ -3065,7 +3369,7 @@ https://github.com/shankarpandala/lazypredict
 pip install lazypredict
 ```
 
-示例3.28（a, b, c, d 和 e）是一个简单的Python LazyPredict演示示例程序。同样，它可以轻松地在Google Colab上运行。只需前往Google Colab并上传名为lazypredict.ipynb的文件。
+示例3.28（a, b, c, d 和 e）是一个简单的Python LazyPredict演示示例程序。同样，它可以轻松地在Google Colab上运行。只需前往Google Colab并上传名为`lazypredict.ipynb`的文件。
 
 示例3.28a展示了代码的第一部分，该部分只是在Google Colab上安装LazyPredict库。
 
@@ -3180,38 +3484,63 @@ AutoML、PyCaret 和 LazyPredict 是一些流行的库，它们可以自动使�
 ## 3.12 章节复习题
 
 - Q3.1. 什么是机器学习？
+
 - Q3.2. 什么是监督学习？
+
 - Q3.3. 监督学习中的分类和回归有什么区别？
+
 - Q3.4. 什么是 SVM？它可以用来做什么？
+
 - Q3.5. 什么是朴素贝叶斯，它是如何工作的？
+
 - Q3.6. 什么是线性判别分析，什么是主成分分析？
+
 - Q3.7. 决策树和随机森林有什么区别？
+
 - Q3.8. K 近邻是如何工作的？
+
 - Q3.9. 什么是无监督学习？
+
 - Q3.10. 什么是 K 均值聚类？
+
 - Q3.11. 什么是半监督学习？
+
 - Q3.12. 什么是强化学习，它可以用来做什么？
+
 - Q3.13. 什么是 Q 学习？
+
 - Q3.14. 什么是集成学习？
+
 - Q3.15. AutoML、PyCaret 和 LazyPredict 库是什么？
 
 # 第 4 章
+
 ## 深度学习
 
 > “我们的智能使我们成为人类，而人工智能是这种品质的延伸。”
+
 > ——杨立昆（法国计算机科学家）
 
 ## 章节大纲
 
 1. 4.1. 引言
+
 2. 4.2. 人工神经网络
+
 3. 4.3. 卷积神经网络
+
 4. 4.4. 循环神经网络
+
 5. 4.5. Transformer 模型
+
 6. 4.6. 图神经网络
+
 7. 4.7. 贝叶斯神经网络
+
 8. 4.8. 元学习
+
 9. 4.9. 总结
+
 10. 4.10. 章节复习题
 
 ## 4.1 引言
@@ -3225,6 +3554,7 @@ AutoML、PyCaret 和 LazyPredict 是一些流行的库，它们可以自动使�
 深度学习神经网络通常可分为两种类型：
 
 - 卷积神经网络
+
 - 循环神经网络
 
 卷积神经网络主要用于图像，而循环神经网络主要用于序列数据，如文本和时间序列。
@@ -3239,19 +3569,24 @@ AutoML、PyCaret 和 LazyPredict 是一些流行的库，它们可以自动使�
 
 原始AlexNet论文的关键发现是，模型的深度对其高性能至关重要。这在计算上代价高昂，但通过在训练期间使用图形处理单元（GPU）使其变得可行。
 
+
+
+# 深度学习先驱与神经网络基础
+
 杰弗里·辛顿、杨立昆和约书亚·本吉奥，一位加拿大计算机科学家，有时被称为人工智能之父或深度学习之父，以表彰他们在深度学习方面的工作。
 
-2014年，克里斯蒂安·塞格迪和谷歌的同事们凭借其GoogLeNet模型在目标检测方面取得了顶尖成果，该模型使用了inception模块和架构。这种方法在其2014年题为“用卷积更深入”的论文中进行了描述。GoogLeNet（后来被称为Inception）成为最接近的神经网络对应物，前五错误率为6.66%。牛津视觉几何组（VGG）的卡伦·西蒙尼安和安德鲁·齐瑟曼凭借其VGG模型在图像分类和定位方面取得了顶尖成果。VGG以7.3%的前五错误率位居第二。人类在ImageNet数据分类上的最佳错误率为5.1%。
+2014年，克里斯蒂安·塞格迪和谷歌的同事们凭借其`GoogLeNet`模型在目标检测方面取得了顶尖成果，该模型使用了`inception`模块和架构。这种方法在其2014年题为“用卷积更深入”的论文中进行了描述。`GoogLeNet`（后来被称为`Inception`）成为最接近的神经网络对应物，前五错误率为6.66%。牛津视觉几何组（`VGG`）的卡伦·西蒙尼安和安德鲁·齐瑟曼凭借其`VGG`模型在图像分类和定位方面取得了顶尖成果。`VGG`以7.3%的前五错误率位居第二。人类在`ImageNet`数据分类上的最佳错误率为5.1%。
 
-2015年，何恺明和微软研究院的同事们使用其残差网络（ResNet）在目标检测和带定位的目标检测任务中取得了顶尖成果。ResNet超越了人类识别能力，以3.7%的前五错误率对图像进行了分类。
+2015年，何恺明和微软研究院的同事们使用其残差网络（`ResNet`）在目标检测和带定位的目标检测任务中取得了顶尖成果。`ResNet`超越了人类识别能力，以3.7%的前五错误率对图像进行了分类。
 
-EfficientNet声称在2019年实现了97.1%的前五分类准确率。图4.2展示了由Papers with Code发布的ImageNet图像分类的最新技术水平。
+`EfficientNet`声称在2019年实现了97.1%的前五分类准确率。图4.2展示了由`Papers with Code`发布的`ImageNet`图像分类的最新技术水平。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_152_0.png)
 
-**图4.2：** ImageNet图像分类的最新技术水平（来源：https://paperswithcode.com/sota/image-classification-on-imagenet）
+**图4.2：** `ImageNet`图像分类的最新技术水平（来源：https://paperswithcode.com/sota/image-classification-on-imagenet）
 
 图4.3展示了传统机器学习算法、传统神经网络（也称为浅层神经网络）以及深度学习神经网络的典型性能。
+
 最初，当数据较少时，传统机器学习算法非常高效且有效。但当数据量达到数百万时，它们的性能达到平台期，即使数据规模增加，性能也保持稳定水平。传统神经网络在数据集更大时表现更好，但最终也会在某个点达到平台期。只有深度学习神经网络随着数据规模的增加而持续提升性能。这就是为什么深度学习神经网络吸引了大量研究关注的原因。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_153_0.png)
@@ -3260,7 +3595,7 @@ EfficientNet声称在2019年实现了97.1%的前五分类准确率。图4.2展�
 
 ## 4.2 人工神经网络
 
-当我们谈论深度学习神经网络时，我们必须从传统神经网络（NNs）开始，它们也被称为*人工神经网络*（ANNs）。传统神经网络是人类大脑中生物神经网络的计算机模拟。神经网络的概念最初由美国神经生理学家沃伦·麦卡洛克和美国逻辑学家沃尔特·皮茨于1943年提出。生物神经网络是一个由相互连接的神经元组成的网络。生物神经元通常由细胞体、树突和轴突组成。细胞体也称为*胞体*，而树突和轴突是从其延伸出的丝状物。树突通常从胞体延伸几百微米，而轴突可长达一米。轴突末端是轴突末梢，每个末梢通过突触与另一个神经元连接。对于每个神经元，树突是来自其他神经元的输入，轴突是向其他神经元的输出。人类大脑通常有1000亿个神经元。
+当我们谈论深度学习神经网络时，我们必须从传统神经网络（`NNs`）开始，它们也被称为*人工神经网络*（`ANNs`）。传统神经网络是人类大脑中生物神经网络的计算机模拟。神经网络的概念最初由美国神经生理学家沃伦·麦卡洛克和美国逻辑学家沃尔特·皮茨于1943年提出。生物神经网络是一个由相互连接的神经元组成的网络。生物神经元通常由细胞体、树突和轴突组成。细胞体也称为*胞体*，而树突和轴突是从其延伸出的丝状物。树突通常从胞体延伸几百微米，而轴突可长达一米。轴突末端是轴突末梢，每个末梢通过突触与另一个神经元连接。对于每个神经元，树突是来自其他神经元的输入，轴突是向其他神经元的输出。人类大脑通常有1000亿个神经元。
 
 神经元有三种类型：感觉神经元对触觉、声音或光等刺激做出反应，并将信号发送到大脑。运动神经元接收来自大脑的信号以控制肌肉。中间神经元将神经元与其他神经元连接起来。
 
@@ -3282,7 +3617,7 @@ EfficientNet声称在2019年实现了97.1%的前五分类准确率。图4.2展�
 
 美国心理学家弗兰克·罗森布拉特于1958年在纽约州布法罗市康奈尔大学康奈尔航空实验室工作时，开发了第一个称为感知器的人工神经网络。感知器是一种基于生物神经网络的电子设备，具有学习能力。感知器的主要目标是识别不同的模式。
 
-示例4.1展示了一个使用单个神经元的简单Python示例。它有两个输入和一个输出，并执行输入的逻辑与运算。
+示例4.1展示了一个使用单个神经元的简单`Python`示例。它有两个输入和一个输出，并执行输入的逻辑与运算。
 
 ## 示例 4.1 NEURON.PY 程序
 
@@ -3314,9 +3649,9 @@ print(neuron(x, weights))
 
 ## 练习 4.1
 
-修改示例 4.1 中的 Python 程序，使其对输入执行逻辑或运算。
+修改示例 4.1 中的 `Python` 程序，使其对输入执行逻辑或运算。
 
-示例 4.2 展示了一个使用 Scikit-Learn 库的 Python 多层感知器。它有两个输入和一个输出，并执行输入的逻辑与运算。
+示例 4.2 展示了一个使用 `Scikit-Learn` 库的 `Python` 多层感知器。它有两个输入和一个输出，并执行输入的逻辑与运算。
 
 ## 示例 4.2 MLP.PY 程序
 
@@ -3335,9 +3670,9 @@ print([coef.shape for coef in clf.coefs_])
 
 ## 练习 4.2
 
-修改示例 4.2 中的 Python 程序，使其具有三个输入，而不是两个输入。
+修改示例 4.2 中的 `Python` 程序，使其具有三个输入，而不是两个输入。
 
-示例 4.3 展示了一个用于乳腺癌分类的简单 Keras 多层感知器。它有一个输入层、一个包含 10 个神经元的隐藏层（密集层）和一个输出层。密集层是一种神经网络层，其中密集层中的每个神经元都从其前一层的所有神经元接收输入。
+示例 4.3 展示了一个用于乳腺癌分类的简单 `Keras` 多层感知器。它有一个输入层、一个包含 10 个神经元的隐藏层（密集层）和一个输出层。密集层是一种神经网络层，其中密集层中的每个神经元都从其前一层的所有神经元接收输入。
 
 ## 示例 4.3 MPL2.PY 程序
 
@@ -3379,44 +3714,49 @@ print('accuracy: ', results[1])
 
 ## 练习 4.3
 
-修改示例 4.3 中的 Python 程序，使其密集层使用五个神经元，而不是十个神经元。比较性能，例如训练时间和准确率。
+修改示例 4.3 中的 `Python` 程序，使其密集层使用五个神经元，而不是十个神经元。比较性能，例如训练时间和准确率。
 
 有关传统神经网络（也称为多层感知器）的更多信息，请查看以下链接：
 
 - https://scikit-learn.org/stable/modules/neural_networks_supervised.html
+
 - https://scikit-neuralnetwork.readthedocs.io/en/latest/module_mlp.html
+
 - https://docs.oracle.com/javase/8/docs/technotes/guides/swing/index.html
+
 - https://keras.io/guides/sequential_model/
 
 ## 4.3 卷积神经网络
 
-卷积神经网络（CNN，或 ConvNet）可能是应用最广泛的深度学习神经网络。CNN 主要用于图像分析，例如图像分类、目标检测和图像分割。它也可用于推荐系统、自然语言处理、脑机接口和金融时间序列。迄今为止，已经开发了许多 CNN，例如 LeNet、AlexNet、GoogLeNet（现为 Inception）、VGG、ResNet、DenseNet、MobileNet、EfficientNet、YOLO 等。
+卷积神经网络（`CNN`，或 `ConvNet`）可能是应用最广泛的深度学习神经网络。`CNN` 主要用于图像分析，例如图像分类、目标检测和图像分割。它也可用于推荐系统、自然语言处理、脑机接口和金融时间序列。迄今为止，已经开发了许多 `CNN`，例如 `LeNet`、`AlexNet`、`GoogLeNet`（现为 `Inception`）、`VGG`、`ResNet`、`DenseNet`、`MobileNet`、`EfficientNet`、`YOLO` 等。
 
 图 4.6 展示了一个典型的卷积神经网络架构，包含输入层、卷积层、池化层（子采样或下采样）、激活层、全连接层和输出层。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_159_0.png)
 
 **图 4.6：** 典型的卷积神经网络架构
+
 （来源：https://en.wikipedia.org/wiki/Convolutional_neural_network）
 
 **输入层** 这是接收图像作为输入的层。对于灰度手写数字图像，其尺寸通常为 32 × 32 × 1，对于彩色照片图像，则为 224 × 224 × 3。
 
 **卷积层** 这是卷积神经网络的核心结构。它使用特征滤波器（也称为 *核*）从输入中提取特征信息。图 4.7a 展示了一些常用的图像滤波器或图像核，它们可以对输入图像执行锐化、模糊和边缘检测。图 4.7b 展示了图像和核的卷积过程。卷积过程本质上是将图像矩阵值与核值进行逐元素乘积，然后将所有值相加得到卷积结果。
 
-**池化层** 池化层是 CNN 的另一个核心结构。池化层用于下采样。最大池化是最常用的池化方式。如图 4.8 所示，最大池化将输入图像划分为一系列不重叠的矩形区域，并输出每个子区域的最大值。在此示例中，一个 4 × 48 × 8 的图像通过一个 2 × 2 的窗口（步幅为 2）进行了映射。在 2 × 2 的窗口内，每个区域（2 × 2）通过选择最大值被合并为单个像素。这样，整个 4 × 4 的图像被下采样为 2 × 2 的图像。另一种常用的池化是平均池化。
+**池化层** 池化层是 `CNN` 的另一个核心结构。池化层用于下采样。最大池化是最常用的池化方式。如图 4.8 所示，最大池化将输入图像划分为一系列不重叠的矩形区域，并输出每个子区域的最大值。在此示例中，一个 4 × 48 × 8 的图像通过一个 2 × 2 的窗口（步幅为 2）进行了映射。在 2 × 2 的窗口内，每个区域（2 × 2）通过选择最大值被合并为单个像素。这样，整个 4 × 4 的图像被下采样为 2 × 2 的图像。另一种常用的池化是平均池化。
 
-**激活层** 节点的激活函数将该节点的输出定义为输入或一组输入的函数。有三种常用的激活函数：修正线性单元（ReLU）、双曲正切和 Sigmoid 函数，如图 4.9 所示。在深度学习中，ReLU 通常是首选，因为它使神经网络训练速度更快。
+**激活层** 节点的激活函数将该节点的输出定义为输入或一组输入的函数。有三种常用的激活函数：修正线性单元（`ReLU`）、双曲正切和 `Sigmoid` 函数，如图 4.9 所示。在深度学习中，`ReLU` 通常是首选，因为它使神经网络训练速度更快。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_160_0.png)
 
 **图 4.7a：** 常用的图像卷积滤波器（核）
+
 （来源：https://en.wikipedia.org/wiki/Kernel_(image_processing)）
 
 **全连接层** 经过几个卷积层和最大池化层后，神经网络中的高级推理通过全连接层完成。全连接层中的神经元与前一层的所有激活值都有连接，如常规（非卷积）人工神经网络所示。全连接层也称为 *密集层*。
 
-**Dropout 层** Dropout 层会丢弃神经网络中的一些节点以防止过拟合。Dropout 层可以与大多数类型的层一起使用，通常在全连接层之后。
+**Dropout 层** `Dropout` 层会丢弃神经网络中的一些节点以防止过拟合。`Dropout` 层可以与大多数类型的层一起使用，通常在全连接层之后。
 
-**输出层** 该层给出 CNN 的最终输出。对于分类神经网络，输出数量取决于类别数量。对于回归神经网络，只有一个输出，是一个浮点数（带小数点的数字）。
+**输出层** 该层给出 `CNN` 的最终输出。对于分类神经网络，输出数量取决于类别数量。对于回归神经网络，只有一个输出，是一个浮点数（带小数点的数字）。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_161_0.png)
 
@@ -3431,28 +3771,33 @@ print('accuracy: ', results[1])
 ![](img/0af3630b4fb74ae50fd5239700832216_162_0.png)
 
 图 4.9：常用的激活函数
+
 （来源：https://stanford.edu/~shervine/teaching/cs-230/cheatsheet-recurrent-neural-networks#architecture）
 
-以下链接展示了一个使用 Keras 实现的简单 CNN 示例。
+以下链接展示了一个使用 `Keras` 实现的简单 `CNN` 示例。
+
 https://github.com/buomsoo-kim/Easy-deep-learning-with-Keras/blob/master/2.%20CNN/1-Basic-CNN/1-basic-cnn.py
 
 ### 4.3.1 LeNet、AlexNet、GoogLeNet
 
-LeNet，通常称为 LeNet-5，可能是最著名的第一代卷积神经网络。由 Yann LeCun 及其同事于 1989 年开发，LeNet 是一个七层的卷积神经网络。LeNet 以对手写数字进行分类而闻名，输入图像的尺寸必须为 28（高）× 28（宽）× 1（通道）。详情请参阅以下 LeNet 官方网站。
+`LeNet`，通常称为 `LeNet-5`，可能是最著名的第一代卷积神经网络。由 `Yann LeCun` 及其同事于 1989 年开发，`LeNet` 是一个七层的卷积神经网络。`LeNet` 以对手写数字进行分类而闻名，输入图像的尺寸必须为 28（高）× 28（宽）× 1（通道）。详情请参阅以下 `LeNet` 官方网站。
 
 http://yann.lecun.com/exdb/lenet/
 
-AlexNet 是一个卷积神经网络，由 Alex Krizhevsky 与 Ilya Sutskever 和 Geoffrey Hinton 合作开发。Krizhevsky 当时是 Geoffrey Hinton 的博士研究生。
+`AlexNet` 是一个卷积神经网络，由 `Alex Krizhevsky` 与 `Ilya Sutskever` 和 `Geoffrey Hinton` 合作开发。`Krizhevsky` 当时是 `Geoffrey Hinton` 的博士研究生。
 
-AlexNet 在 2012 年 9 月 30 日赢得 ImageNet 大规模视觉识别挑战赛后声名鹊起。它取得了 15.3% 的 top-5 错误率，比第二名低了 10 个百分点以上。
+`AlexNet` 在 2012 年 9 月 30 日赢得 `ImageNet` 大规模视觉识别挑战赛后声名鹊起。它取得了 15.3% 的 top-5 错误率，比第二名低了 10 个百分点以上。
 
-AlexNet 有八层；前五层是卷积层，后接最大池化层，最后三层是全连接层。它被分为两个分支，为两个 GPU 设计。它还使用了非饱和 ReLU 激活函数，其训练性能优于双曲正切（Tanh）和 Sigmoid 激活函数。AlexNet 总共有大约 6100 万个参数和超过 6 亿个连接。
+`AlexNet` 有八层；前五层是卷积层，后接最大池化层，最后三层是全连接层。它被分为两个分支，为两个 `GPU` 设计。它还使用了非饱和 `ReLU` 激活函数，其训练性能优于双曲正切（`Tanh`）和 `Sigmoid` 激活函数。`AlexNet` 总共有大约 6100 万个参数和超过 6 亿个连接。
+
+
 
 图4.10展示了来自missinglink.ai网站的AlexNet架构。AlexNet接收尺寸为224（高度）× 224（宽度）× 3（通道）的输入图像。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_163_0.png)
 
 **图4.10：** 来自missinglink.ai网站的AlexNet架构
+
 （来源：https://missinglink.ai/guides/convolutional-neural-networks/convolutional-neural-network-architecture-forging-pathways-future/）
 
 请参阅以下链接获取AlexNet原始论文，该论文被认为是计算机视觉领域最具影响力的论文之一。根据谷歌学术统计，AlexNet原始论文已被引用超过70,000次。
@@ -3468,7 +3813,9 @@ GoogLeNet，现称为Inception，是另一个令人印象深刻的深度学习�
 图4.11：Inception v3架构示意图
 
 更多详情，请查阅GoogLeNet原始论文：
+
 https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/43022.pdf
+
 https://cloud.google.com/tpu/docs/inception-v3-advanced
 
 示例4.4展示了LeNet-5深度学习神经网络的Keras实现及其模型摘要输出。
@@ -3656,16 +4003,29 @@ print(model.summary())
 Model: "inception_v3"
 
 | 层 (类型) | 输出形状 | 参数数量 | 连接到 |
+
 | :--- | :--- | :--- | :--- |
+
 | input_1 (InputLayer) | [(None, 299, 299, 3)] | 0 | |
+
 | conv2d (Conv2D) | (None, 149, 149, 32) | 864 | input_1[0][0] |
+
 | ... ... | | | |
-| mixed10 (Concatenate) | (None, 8, 8, 2048) | 0 | activation_85[0][0]<br>mixed9_1[0][0]<br>concatenate_1[0][0]<br>activation_93[0][0] |
-| avg_pool (GlobalAveragePooling2D) | (None, 2048) | 0 | mixed10[0][0] |
-| predictions (Dense) | (None, 1000) | 2049000 | avg_pool[0][0] |
+
+
+
+| `mixed10` (Concatenate) | (None, 8, 8, 2048) | 0 | `activation_85[0][0]`<br>`mixed9_1[0][0]`<br>`concatenate_1[0][0]`<br>`activation_93[0][0]` |
+
+| `avg_pool` (GlobalAveragePooling2D) | (None, 2048) | 0 | `mixed10[0][0]` |
+
+| `predictions` (Dense) | (None, 1000) | 2049000 | `avg_pool[0][0]` |
+
 | 总参数: 23,851,784 | | | |
+
 | 可训练参数: 23,817,352 | | | |
+
 | 不可训练参数: 34,432 | | | |
+
 | None | | | |
 
 示例 4.7 展示了一段 Python 代码，你可以用它来创建一个简单的自定义深度学习神经网络，并输出模型摘要。它包含一个输入层 (28, 28, 1)、一个卷积层、一个最大池化层、一个丢弃层、一个展平层、一个全连接层和一个输出层。全连接层是一种神经网络层，其中该层的每个神经元都从其前一层的所有神经元接收输入。展平层将数据展平为一维数组，这通常在卷积神经网络中用于全连接层之前。
@@ -3720,7 +4080,7 @@ None
 
 ## 练习 4.6
 
-修改示例 4.7 中的 Python 程序，在展平层之前添加另一个 Conv2D、MaxPooling 和 Dropout 层。比较参数数量。
+修改示例 4.7 中的 Python 程序，在展平层之前添加另一个 `Conv2D`、`MaxPooling` 和 `Dropout` 层。比较参数数量。
 
 示例 4.8 展示了加载 MNIST 手写图像并显示它们的 Python 代码。
 
@@ -3836,11 +4196,11 @@ None
 
 ## 练习 4.7
 
-修改示例 4.9 中的 Python 程序，将 Conv2D 层中的卷积核数量从 32 改为 64，并比较它们的性能。将滤波器大小 (5,5) 改为 (3,3) 并比较性能。
+修改示例 4.9 中的 Python 程序，将 `Conv2D` 层中的卷积核数量从 32 改为 64，并比较它们的性能。将滤波器大小 (5,5) 改为 (3,3) 并比较性能。
 
 ## 练习 4.8
 
-修改示例 4.9 中的 Python 程序，在展平层之前添加另一个 Conv2D、MaxPooling 和 Dropout 层。比较性能。
+修改示例 4.9 中的 Python 程序，在展平层之前添加另一个 `Conv2D`、`MaxPooling` 和 `Dropout` 层。比较性能。
 
 ## 4.3.2 VGG、ResNet、DenseNet、MobileNet、EfficientNet 和 YOLO
 
@@ -3857,46 +4217,67 @@ https://www.robots.ox.ac.uk/~vgg/practicals/cnn/index.html
 ResNet 建立在大脑皮层锥体细胞中已知的结构之上。这是通过利用跳跃连接或捷径来跳过一些层来实现的。典型的 ResNet 模型使用双层或三层跳跃实现，其中包含非线性（ReLU）和批归一化；参见图 4.14。ResNet 接受大小为 224 (高度) × 224 (宽度) × 3 (通道) 的输入图像。
 
 ## 4.13 VGG16神经网络架构
+
 （来源：https://towardsdatascience.com/step-by-step-vgg16-implementation-in-keras-for-beginners-a833c686ae6c）
 
 ## 4.14 双层跳跃连接的ResNet结构示意图
 
 更多关于ResNet的细节，请参阅以下链接：
+
 https://arxiv.org/abs/1512.03385v1
+
 https://paperswithcode.com/method/resnet
 
 **DenseNet** 是一种卷积神经网络，它使用层与层之间的密集连接，其中所有层都直接相连；参见图4.15。DenseNet相比其他神经网络有几个显著优势。它可以缓解梯度消失问题，增强特征传播，促进特征重用，并显著减少参数数量。DenseNet接受输入图像尺寸为224（高度）× 224（宽度）× 3（通道）。
+
 更多关于DenseNet的细节，请参阅以下链接：
+
 https://arxiv.org/abs/1608.06993
+
 https://paperswithcode.com/method/densenet
 
 MobileNet是一系列为移动设备设计的通用卷积神经网络。MobileNet有两个版本，可用于图像分类、目标检测等任务。MobileNets基于一种精简的架构，用于构建轻量级深度神经网络。引入了两个简单的全局超参数，以在延迟和准确性之间找到高效的平衡。这些超参数允许建模者为其应用选择合适的模型。
+
 图4.16展示了MobileNetV1的概览和深度可分离卷积（轻量级模型）的结构。MobileNet接受输入图像尺寸为224（高度）× 224（宽度）× 3（通道）。
 
 更多关于MobileNet的细节，请参阅以下链接：
+
 https://arxiv.org/abs/1704.04861
+
 https://ai.googleblog.com/2019/11/introducing-next-generation-on-device.html
+
 https://github.com/tensorflow/models/tree/master/research/slim/nets/mobilenet
 
-**EfficientNet** 是由Google AI的Mingxing Tan于2019年5月开发的一种相对较新的深度学习神经网络。它基于AutoML和复合缩放开发。首先，使用AutoML MNAS Mobile框架开发了一个名为EfficientNet-B0的移动尺寸基线网络。然后，使用复合缩放方法将该基线网络扩展，得到EfficientNet-B1到B7。EfficientNet在准确性和效率方面都优于以前的卷积神经网络。EfficientNet-B7在ImageNet上实现了84.3%的顶级准确率；参见图4.17。EfficientNet接受输入图像尺寸为224（高度）× 224（宽度）× 3（通道）。
+
+
+# EfficientNet
+
+`EfficientNet`是由Google AI的Mingxing Tan于2019年5月开发的一种相对较新的深度学习神经网络。它基于AutoML和复合缩放开发。首先，使用AutoML MNAS Mobile框架开发了一个名为`EfficientNet-B0`的移动尺寸基线网络。然后，使用复合缩放方法将该基线网络扩展，得到`EfficientNet-B1`到`B7`。`EfficientNet`在准确性和效率方面都优于以前的卷积神经网络。`EfficientNet-B7`在ImageNet上实现了84.3%的顶级准确率；参见图4.17。`EfficientNet`接受输入图像尺寸为224（高度）× 224（宽度）× 3（通道）。
 
 ## 4.17 不同深度学习神经网络在ImageNet上的准确率
+
 （来源：https://ai.googleblog.com/2019/05/efficientnet-improving-accuracy-and.html）
 
-EfficientNet在ImageNet分类排行榜上也名列前茅，如图4.18所示。
+`EfficientNet`在ImageNet分类排行榜上也名列前茅，如图4.18所示。
 
 ## 4.18 ImageNet图像分类的SOTA榜单
+
 （来源：https://sotabench.com/benchmarks/image-classification-on-imagenet）
 
-更多关于EfficientNet的细节，请参阅以下链接：
-https://arxiv.org/abs/1905.11946
-https://github.com/tensorflow/tpu/tree/master/models/official/efficientnet
+更多关于`EfficientNet`的细节，请参阅以下链接：
+
+- https://arxiv.org/abs/1905.11946
+- https://github.com/tensorflow/tpu/tree/master/models/official/efficientnet
+
+# YOLO
 
 YOLO（you only look once）是一个用于实时目标检测的先进系统。与其他卷积神经网络不同，YOLO将单个神经网络应用于整个图像，然后将图像划分为区域，并为每个区域预测边界框和概率。这些边界框由预测的概率加权。更多详情，请访问YOLO网站：
+
 https://pjreddie.com/darknet/yolo/
 
 现在让我们看一些示例代码。
-示例4.10展示了加载深度学习神经网络（如VGG16）并打印模型摘要的Python代码。
+
+示例4.10展示了加载深度学习神经网络（如`VGG16`）并打印模型摘要的Python代码。
 
 ```python
 #Example 4.10
@@ -3910,7 +4291,7 @@ model = VGG16(weights='imagenet')
 print(model.summary())
 ```
 
-这是示例的输出，显示了VGG16网络的摘要：
+这是示例的输出，显示了`VGG16`网络的摘要：
 
 ```
 Using TensorFlow backend.
@@ -3973,7 +4354,7 @@ None
 
 # 练习4.9
 
-修改示例4.10中的Python程序，使其加载VGG19模型，而不是VGG16模型。
+修改示例4.10中的Python程序，使其加载`VGG19`模型，而不是`VGG16`模型。
 
 示例4.11展示了前一个示例代码的改进版本。在这种情况下，它还使用模型对图像进行分类。
 
@@ -4013,9 +4394,9 @@ print(results)
 
 ## 练习 4.10
 
-修改示例 4.11 中的 Python 程序，使用 VGG19 进行分类，并将其性能与 VGG16 进行比较。
+修改示例 4.11 中的 Python 程序，使用 `VGG19` 进行分类，并将其性能与 `VGG16` 进行比较。
 
-示例 4.12 展示了一段 Python 代码，该代码可以加载一组深度学习神经网络模型，例如 VGG16、ResNet50、MobileNet 和 Inception V3，显示模型摘要，并使用该模型对图像进行分类。
+示例 4.12 展示了一段 Python 代码，该代码可以加载一组深度学习神经网络模型，例如 `VGG16`、`ResNet50`、`MobileNet` 和 `Inception V3`，显示模型摘要，并使用该模型对图像进行分类。
 
 ## 示例 4.12 MULTICLASSIFY.PY 程序
 
@@ -4054,7 +4435,7 @@ results = decode_predictions(predictions)
 print(results)
 ```
 
-网络摄像头（webcam）是捕获图像的有用工具，可为使用深度学习进行图像分类提供数据资源。示例 4.13 展示了一段 Python 代码，该代码基于网络摄像头（webcam）的图像数组，使用 VGG16 深度学习神经网络进行图像分类。
+网络摄像头（webcam）是捕获图像的有用工具，可为使用深度学习进行图像分类提供数据资源。示例 4.13 展示了一段 Python 代码，该代码基于网络摄像头（webcam）的图像数组，使用 `VGG16` 深度学习神经网络进行图像分类。
 
 ## 示例 4.13 WEBCAMCLASSIFY.PY 程序
 
@@ -4100,17 +4481,19 @@ camera.release()
 cv2.destroyAllWindows()
 ```
 
-图 4.19 展示了前述基于网络摄像头图像的 VGG16 分类器的输出，该分类器以 90% 的置信度正确识别了一个计算机鼠标。
+
+
+图 4.19 展示了前述基于网络摄像头图像的 `VGG16` 分类器的输出，该分类器以 90% 的置信度正确识别了一个计算机鼠标。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_182_0.png)
 
-图 4.19：VGG16 网络摄像头分类程序的输出
+图 4.19：`VGG16` 网络摄像头分类程序的输出
 
 ## 练习 4.11
 
-修改 Python VGG16 网络摄像头程序，使用 VGG19 对网络摄像头图像进行分类。比较两者的性能。
+修改 Python `VGG16` 网络摄像头程序，使用 `VGG19` 对网络摄像头图像进行分类。比较两者的性能。
 
-示例 4.14 展示了一段 Python 代码，该代码基于网络摄像头，使用不同的深度学习神经网络（如 VGG16、ResNet50、MobileNet 和 Google 的 Inception V3）进行图像分类。
+示例 4.14 展示了一段 Python 代码，该代码基于网络摄像头，使用不同的深度学习神经网络（如 `VGG16`、`ResNet50`、`MobileNet` 和 Google 的 `Inception V3`）进行图像分类。
 
 ## 示例 4.14 WEBCAMCLASSIFY2.PY 程序
 
@@ -4168,15 +4551,15 @@ while camera.isOpened():
 
 ## 练习 4.12
 
-修改示例 4.14 中的 Python 程序，并添加 DenseNet 模型来对网络摄像头图像进行分类。比较各模型的性能。
+修改示例 4.14 中的 Python 程序，并添加 `DenseNet` 模型来对网络摄像头图像进行分类。比较各模型的性能。
 
-Image-Classifier 库是一个分类模型库，支持 13 种不同类型的深度学习神经网络。它基于 Keras 和 TensorFlow (https://pypi.org/project/image-classifiers/)。要使用该库，必须先安装它。
+`Image-Classifier` 库是一个分类模型库，支持 13 种不同类型的深度学习神经网络。它基于 `Keras` 和 `TensorFlow` (https://pypi.org/project/image-classifiers/)。要使用该库，必须先安装它。
 
 ```
 pip install image-classifiers
 ```
 
-示例 4.15 展示了一段 Python 代码，该代码基于网络摄像头，使用 Image-Classifier 库进行图像分类，该库支持多种不同的深度学习神经网络，例如 VGG、ResNet、MobileNet 和 Google 的 Inception 等。
+示例 4.15 展示了一段 Python 代码，该代码基于网络摄像头，使用 `Image-Classifier` 库进行图像分类，该库支持多种不同的深度学习神经网络，例如 `VGG`、`ResNet`、`MobileNet` 和 Google 的 `Inception` 等。
 
 ## 示例 4.15 WEBCLASSIFY3.PY 程序
 
@@ -4236,26 +4619,27 @@ cv2.destroyAllWindows()
 
 ### 4.3.3 U-Net
 
-U-Net 是一种卷积神经网络，由德国弗莱堡大学计算机科学系计算机视觉小组开发，用于生物医学图像分割。图 4.20 展示了 U-Net 网站及其架构。
+`U-Net` 是一种卷积神经网络，由德国弗莱堡大学计算机科学系计算机视觉小组开发，用于生物医学图像分割。图 4.20 展示了 `U-Net` 网站及其架构。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_185_0.png)
 
-U-Net 基于全卷积网络，输入尺寸为 572 × 572。它使用三个卷积层和池化层将输入图像缩减为一个 1,024 特征向量。然后，它使用三个池化层和卷积层将特征向量恢复为 382 × 382 的分割图像。其架构看起来像一个 *U*，这也是其名称的由来。
+`U-Net` 基于全卷积网络，输入尺寸为 572 × 572。它使用三个卷积层和池化层将输入图像缩减为一个 1,024 特征向量。然后，它使用三个池化层和卷积层将特征向量恢复为 382 × 382 的分割图像。其架构看起来像一个 *U*，这也是其名称的由来。
 
-迄今为止，U-Net 已在许多生物医学图像分割应用中得到使用，例如脑图像分割、肝脏图像分割和医学图像重建。
+迄今为止，`U-Net` 已在许多生物医学图像分割应用中得到使用，例如脑图像分割、肝脏图像分割和医学图像重建。
 
-实现 U-Net 最简单的方法是使用 Keras-Unet 库。更多详情请参见以下链接：
+实现 `U-Net` 最简单的方法是使用 `Keras-Unet` 库。更多详情请参见以下链接：
 
 - https://pypi.org/project/keras-unet/
+
 - https://github.com/karolzak/keras-unet
 
-要安装 Keras-Unet 库，请执行以下操作：
+要安装 `Keras-Unet` 库，请执行以下操作：
 
 ```
 pip install keras-unet
 ```
 
-要创建一个简单的原生 U-Net 模型并显示模型摘要，请使用以下代码：
+要创建一个简单的原生 `U-Net` 模型并显示模型摘要，请使用以下代码：
 
 ```python
 from keras_unet.models import vanilla_unet
@@ -4263,67 +4647,112 @@ model = vanilla_unet(input_shape=(512, 512, 3))
 model.summary()
 ```
 
-以下是原生 U-Net 的模型摘要。如您所见，U-Net 从输入尺寸 (512 × 512 × 3) 逐渐缩减至 (44 × 44 × 512)，然后再恢复至 (324 × 324 × 1)。
+以下是原生 `U-Net` 的模型摘要。如您所见，`U-Net` 从输入尺寸 (512 × 512 × 3) 逐渐缩减至 (44 × 44 × 512)，然后再恢复至 (324 × 324 × 1)。
 
 模型: "model"
 
 | 层 (类型) | 输出形状 | 参数数量 | 连接到 |
+
 | :--- | :--- | :--- | :--- |
+
 | input_1 (InputLayer) | [(None, 512, 512, 3)] | 0 | |
+
 | conv2d (Conv2D) | (None, 510, 510, 64) | 1792 | input_1[0][0] |
+
 | conv2d_1 (Conv2D) | (None, 508, 508, 64) | 36928 | conv2d[0][0] |
+
 | max_pooling2d (MaxPooling2D) | (None, 254, 254, 64) | 0 | conv2d_1[0][0] |
+
 | conv2d_2 (Conv2D) | (None, 252, 252, 128) | 73856 | max_pooling2d[0][0] |
+
 | conv2d_3 (Conv2D) | (None, 250, 250, 128) | 147584 | conv2d_2[0][0] |
+
 | max_pooling2d_1 (MaxPooling2D) | (None, 125, 125, 128) | 0 | conv2d_3[0][0] |
+
 | conv2d_4 (Conv2D) | (None, 123, 123, 256) | 295168 | max_pooling2d_1[0][0] |
+
 | conv2d_5 (Conv2D) | (None, 121, 121, 256) | 590080 | conv2d_4[0][0] |
+
 | max_pooling2d_2 (MaxPooling2D) | (None, 60, 60, 256) | 0 | conv2d_5[0][0] |
 
 ## 154 第二部分 ■ 机器学习与深度学习
 
 | 层（类型） | 输出形状 | 参数数量 | 连接至 |
+
 | :--- | :--- | :--- | :--- |
+
 | conv2d_6 (Conv2D) | (None, 58, 58, 512) | 1180160 | max_pooling2d_2[0][0] |
+
 | conv2d_7 (Conv2D) | (None, 56, 56, 512) | 2359808 | conv2d_6[0][0] |
+
 | max_pooling2d_3 (MaxPooling2D) | (None, 28, 28, 512) | 0 | conv2d_7[0][0] |
+
 | dropout (Dropout) | (None, 28, 28, 512) | 0 | max_pooling2d_3[0][0] |
+
 | conv2d_8 (Conv2D) | (None, 26, 26, 1024) | 4719616 | dropout[0][0] |
+
 | conv2d_9 (Conv2D) | (None, 24, 24, 1024) | 9438208 | conv2d_8[0][0] |
+
 | conv2d_transpose (Conv2DTranspose) | (None, 48, 48, 512) | 2097664 | conv2d_9[0][0] |
+
 | cropping2d (Cropping2D) | (None, 48, 48, 512) | 0 | conv2d_7[0][0] |
+
 | concatenate (Concatenate) | (None, 48, 48, 1024) | 0 | conv2d_transpose[0][0]<br>cropping2d[0][0] |
+
 | conv2d_10 (Conv2D) | (None, 46, 46, 512) | 4719104 | concatenate[0][0] |
+
 | conv2d_11 (Conv2D) | (None, 44, 44, 512) | 2359808 | conv2d_10[0][0] |
+
 | conv2d_transpose_1 (Conv2DTranspose) | (None, 88, 88, 256) | 524544 | conv2d_11[0][0] |
+
 | cropping2d_1 (Cropping2D) | (None, 88, 88, 256) | 0 | conv2d_5[0][0] |
+
 | concatenate_1 (Concatenate) | (None, 88, 88, 512) | 0 | conv2d_transpose_1[0][0]<br>cropping2d_1[0][0] |
+
 | conv2d_12 (Conv2D) | (None, 86, 86, 256) | 1179904 | concatenate_1[0][0] |
+
 | conv2d_13 (Conv2D) | (None, 84, 84, 256) | 590080 | conv2d_12[0][0] |
+
 | conv2d_transpose_2 (Conv2DTranspose) | (None, 168, 168, 128) | 131200 | conv2d_13[0][0] |
+
 | cropping2d_2 (Cropping2D) | (None, 168, 168, 128) | 0 | conv2d_3[0][0] |
+
 | concatenate_2 (Concatenate) | (None, 168, 168, 256) | 0 | conv2d_transpose_2[0][0]<br>cropping2d_2[0][0] |
+
 | conv2d_14 (Conv2D) | (None, 166, 166, 128) | 295040 | concatenate_2[0][0] |
+
 | conv2d_15 (Conv2D) | (None, 164, 164, 128) | 147584 | conv2d_14[0][0] |
+
 | conv2d_transpose_3 (Conv2DTranspose) | (None, 328, 328, 64) | 32832 | conv2d_15[0][0] |
+
 | cropping2d_3 (Cropping2D) | (None, 328, 328, 64) | 0 | conv2d_1[0][0] |
+
 | concatenate_3 (Concatenate) | (None, 328, 328, 128) | 0 | conv2d_transpose_3[0][0]<br>cropping2d_3[0][0] |
+
 | conv2d_16 (Conv2D) | (None, 326, 326, 64) | 73792 | concatenate_3[0][0] |
+
 | conv2d_17 (Conv2D) | (None, 324, 324, 64) | 36928 | conv2d_16[0][0] |
+
 | conv2d_18 (Conv2D) | (None, 324, 324, 1) | 65 | conv2d_17[0][0] |
+
 | ================================================================= | | | |
+
 | 总参数: 31,031,745 | | | |
+
 | 可训练参数: 31,031,745 | | | |
+
 | 不可训练参数: 0 | | | |
 
-以下代码展示了如何绘制U-Net模型并将模型保存为可移植网络图形（PNG）文件。图4.21展示了U-Net的绘图。
+以下代码展示了如何绘制 `U-Net` 模型并将模型保存为可移植网络图形（PNG）文件。图 4.21 展示了 `U-Net` 的绘图。
 
 ```
 from keras.utils import plot_model
 plot_model(model, to_file='model.png')
 ```
 
-你也可以创建一个自定义的U-Net模型，并使用以下代码显示模型摘要：
+你也可以创建一个自定义的 `U-Net` 模型，并使用以下代码显示模型摘要：
+
+
 
 ```
 from keras_unet.models import custom_unet
@@ -4338,27 +4767,28 @@ model = custom_unet(
 model.summary()
 ```
 
-使用Keras-Unet库尝试图像分割最快的方法是通过其GitHub仓库。它使用Keras U-Net对果蝇一龄幼虫腹神经索（VNC）的连续切片透射电子显微镜（ssTEM）数据集中的图像进行分割，如图4.22所示。只需按照这个IPython Notebook中的代码操作即可：
+使用`Keras-Unet`库尝试图像分割最快的方法是通过其`GitHub`仓库。它使用`Keras U-Net`对果蝇一龄幼虫腹神经索（`VNC`）的连续切片透射电子显微镜（`ssTEM`）数据集中的图像进行分割，如图4.22所示。只需按照这个`IPython Notebook`中的代码操作即可：
 
-https://github.com/karolzak/keras-unet/blob/master/notebooks/kz-isbi-challenge.ipynb
+`https://github.com/karolzak/keras-unet/blob/master/notebooks/kz-isbi-challenge.ipynb`
 
 ![](img/0af3630b4fb74ae50fd5239700832216_189_0.png)
 
-图4.21：原生U-Net模型的绘图
+图4.21：原生`U-Net`模型的绘图
 
 ![](img/0af3630b4fb74ae50fd5239700832216_190_0.png)
 
-图4.22：Keras-Unet库的GitHub网站，展示了连续切片透射电子显微镜图像
-（来源：https://github.com/karolzak/keras-unet）
+图4.22：`Keras-Unet`库的`GitHub`网站，展示了连续切片透射电子显微镜图像
 
-以下是更多U-Net项目的示例：
+（来源：`https://github.com/karolzak/keras-unet`）
 
-- https://github.com/zhixuhao/unet
-- https://github.com/Hsankesara/DeepResearch
-- https://github.com/devswaha/keras-Unet
-- http://deeplearning.net/tutorial/unet.html
-- https://www.kaggle.com/phoenigs/u-net-dropout-augmentation-stratification
-- https://www.kaggle.com/kmader/baseline-u-net-model-part-1
+以下是更多`U-Net`项目的示例：
+
+- `https://github.com/zhixuhao/unet`
+- `https://github.com/Hsankesara/DeepResearch`
+- `https://github.com/devswaha/keras-Unet`
+- `http://deeplearning.net/tutorial/unet.html`
+- `https://www.kaggle.com/phoenigs/u-net-dropout-augmentation-stratification`
+- `https://www.kaggle.com/kmader/baseline-u-net-model-part-1`
 
 ## 4.3.4 自编码器
 
@@ -4368,7 +4798,7 @@ https://github.com/karolzak/keras-unet/blob/master/notebooks/kz-isbi-challenge.i
 
 **图4.23：** 自编码器架构，包含两个相连的网络：编码器和解码器
 
-示例4.16展示了一个Python自编码器示例代码。它基于示例代码（https://stackabuse.com/autoencoders-for-image-reconstruction-in-python-and-keras/）修改而来。它首先加载MNIST手写数字图像，并将像素值归一化到1。然后，它构建了一个简单的自编码器，包含一个简单的编码器和一个简单的解码器。接着，它训练自编码器，并使用训练好的自编码器来重建数字。
+示例4.16展示了一个`Python`自编码器示例代码。它基于示例代码（`https://stackabuse.com/autoencoders-for-image-reconstruction-in-python-and-keras/`）修改而来。它首先加载`MNIST`手写数字图像，并将像素值归一化到1。然后，它构建了一个简单的自编码器，包含一个简单的编码器和一个简单的解码器。接着，它训练自编码器，并使用训练好的自编码器来重建数字。
 
 ```
 示例4.16  AUTOENCODERKERAS.PY程序
@@ -4487,14 +4917,11 @@ None
 
 有关自编码器的更多信息，请参阅以下内容：
 
-https://blog.keras.io/building-autoencoders-in-keras.html
-https://stackabuse.com/autoencoders-for-image-reconstruction-in-python-and-keras/
-
-https://www.analyticsvidhya.com/blog/2020/02/what-is-autoencoder-enhance-image-resolution/
-
-https://www.kaggle.com/shivamb/how-autoencoders-work-intro-and-usecases
-
-https://theaisummer.com/Autoencoder/
+- `https://blog.keras.io/building-autoencoders-in-keras.html`
+- `https://stackabuse.com/autoencoders-for-image-reconstruction-in-python-and-keras/`
+- `https://www.analyticsvidhya.com/blog/2020/02/what-is-autoencoder-enhance-image-resolution/`
+- `https://www.kaggle.com/shivamb/how-autoencoders-work-intro-and-usecases`
+- `https://theaisummer.com/Autoencoder/`
 
 ![](img/0af3630b4fb74ae50fd5239700832216_194_0.png)
 
@@ -4504,16 +4931,17 @@ https://theaisummer.com/Autoencoder/
 
 深度学习神经网络能以同样的方式学习吗？答案是肯定的，这被称为*单样本学习*。在单样本学习中，我们只需要每个类别一个训练样本，而不是训练大量的图像集。最常用的单样本学习神经网络是孪生网络。
 
-图4.25展示了Keras中关于单样本学习和孪生网络的一个有趣介绍。它以一个卷积孪生网络的典型架构为例，用于分类omniglot图像对（https://github.com/brendenlake/omniglot）。omniglot数据集包含来自50个不同字母表的1,623个不同的手写字符。
+图4.25展示了`Keras`中关于单样本学习和孪生网络的一个有趣介绍。它以一个卷积孪生网络的典型架构为例，用于分类`omniglot`图像对（`https://github.com/brendenlake/omniglot`）。`omniglot`数据集包含来自50个不同字母表的1,623个不同的手写字符。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_195_0.png)
 
-**图4.25：** Keras中的单样本学习和孪生网络
-（来源：https://sorenbouma.github.io/blog/oneshot/）
+**图4.25：** `Keras`中的单样本学习和孪生网络
+
+（来源：`https://sorenbouma.github.io/blog/oneshot/`）
 
 孪生网络包含两个卷积神经网络，称为*孪生神经网络*。这两个神经网络将输入降维到低维张量；最后，有一个包含4,096个单元的全连接层。两个向量之间的绝对差值被用作线性分类器的输入。线性分类器根据特征线性组合的值进行分类决策。该网络有38,951,745个参数，其中96%属于全连接层。使用比较损失函数以这种方式训练孪生网络可以获得更好的性能。孪生网络也已被用于人脸识别。
 
-要尝试使用孪生网络对omniglot图像进行分类，只需按照这个有趣的IPython笔记本操作：
+要尝试使用孪生网络对`omniglot`图像进行分类，只需按照这个有趣的`IPython`笔记本操作：
 
 ```
 https://github.com/sorenbouma/keras-oneshot/blob/master/SiameseNet.ipynb
@@ -4521,68 +4949,75 @@ https://github.com/sorenbouma/keras-oneshot/blob/master/SiameseNet.ipynb
 
 有关孪生网络的更多信息，请访问以下网站：
 
-- https://github.com/tensorfreitas/Siamese-Networks-for-One-Shot-Learning
-- https://towardsdatascience.com/one-shot-learning-with-siamese-networks-using-keras-17f34e75bb3d
-- https://github.com/hlamba28/One-Shot-Learning-with-Siamese-Networks
-- https://github.com/akshaysharma096/Siamese-Networks
-- https://github.com/sorenbouma/keras-oneshot
-- https://github.com/aspamers/siamese
-- https://www.cs.cmu.edu/~rsalakhu/papers/oneshot1.pdf
-- https://machinelearningmastery.com/one-shot-learning-with-siamese-networks-contrastive-and-triplet-loss-for-face-recognition/
+- `https://github.com/tensorfreitas/Siamese-Networks-for-One-Shot-Learning`
+- `https://towardsdatascience.com/one-shot-learning-with-siamese-networks-using-keras-17f34e75bb3d`
+- `https://github.com/hlamba28/One-Shot-Learning-with-Siamese-Networks`
+- `https://github.com/akshaysharma096/Siamese-Networks`
+- `https://github.com/sorenbouma/keras-oneshot`
+- `https://github.com/aspamers/siamese`
+- `https://www.cs.cmu.edu/~rsalakhu/papers/oneshot1.pdf`
+- `https://machinelearningmastery.com/one-shot-learning-with-siamese-networks-contrastive-and-triplet-loss-for-face-recognition/`
 
-除了单样本学习，还有少样本学习和零样本学习。少样本学习意味着神经网络使用少量（一到五张）图像进行训练。零样本学习意味着神经网络使用零张图像进行训练。这很奇妙！少样本学习和零样本学习有时被归类为N样本学习，这意味着神经网络使用N张图像进行训练。
+除了单样本学习，还有少样本学习和零样本学习。少样本学习意味着神经网络使用少量（一到五张）图像进行训练。零样本学习意味着神经网络使用零张图像进行训练。这很奇妙！少样本学习和零样本学习有时被归类为`N`样本学习，这意味着神经网络使用`N`张图像进行训练。
 
-N样本学习的关键概念是原型网络。与典型的深度学习神经网络不同，原型网络不直接对图像进行分类；相反，它们学习图像在度量空间中的映射，并将图像分组到不同的簇中，称为*原型*。在度量空间中，没有特殊的“原点”；相反，你只需计算一个点到另一个点的距离。原型网络然后使用原型与编码查询图像之间的距离来对它们进行分类。
+`N`样本学习的关键概念是原型网络。与典型的深度学习神经网络不同，原型网络不直接对图像进行分类；相反，它们学习图像在度量空间中的映射，并将图像分组到不同的簇中，称为*原型*。在度量空间中，没有特殊的“原点”；相反，你只需计算一个点到另一个点的距离。原型网络然后使用原型与编码查询图像之间的距离来对它们进行分类。
 
-N样本学习是一种允许网络用更少数据学习更多内容的学习算法。它通常用于难以找到训练数据的情况，例如罕见疾病，或者标注数据成本过高的情况。
+`N`样本学习是一种允许网络用更少数据学习更多内容的学习算法。它通常用于难以找到训练数据的情况，例如罕见疾病，或者标注数据成本过高的情况。
 
-更多详情，请查看以下有趣的博客及其GitHub代码：
+更多详情，请查看以下有趣的博客及其`GitHub`代码：
 
-- https://blog.floydhub.com/n-shot-learning/
-- https://github.com/Hsankesara/Prototypical-Networks
+- `https://blog.floydhub.com/n-shot-learning/`
+- `https://github.com/Hsankesara/Prototypical-Networks`
 
 ## 4.3.6 胶囊网络
 
 当待分类的图像与训练图像数据集相似时，卷积神经网络表现最佳。如果待分类的图像不同（例如，旋转、倾斜或平移），则性能会下降。以人脸检测为例；如果检测到眼睛、鼻子和嘴巴，即使它们位置不对，图像也会被分类为人脸。因此，图像分类中存在许多令人震惊的错误。
 
-如何解决这个问题？答案是胶囊网络。胶囊网络是一种新的深度学习网络架构，由Sara Sabour、Nicholas Frost和Geoffrey Hinton在他们2017年题为“胶囊之间的动态路由”的论文中提出。参见图4.26了解原始论文和一个简单的三层胶囊网络架构，称为CapsNet。在这个模型中，有称为*胶囊*的模块，它们特别擅长处理不同类型的视觉刺激，如位置、大小、方向、变形、纹理等。因此，性能得到了显著提高。
+如何解决这个问题？答案是胶囊网络。胶囊网络是一种新的深度学习网络架构，由`Sara Sabour`、`Nicholas Frost`和`Geoffrey Hinton`在他们2017年题为“胶囊之间的动态路由”的论文中提出。参见图4.26了解原始论文和一个简单的三层胶囊网络架构，称为`CapsNet`。在这个模型中，有称为*胶囊*的模块，它们特别擅长处理不同类型的视觉刺激，如位置、大小、方向、变形、纹理等。因此，性能得到了显著提高。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_197_0.png)
 
 **图4.26：** 原始胶囊网络论文和一个三层简单胶囊网络架构
-（来源：https://arxiv.org/pdf/1710.09829.pdf）
 
-以下网站展示了胶囊网络的一个有趣简单介绍，并提供了在TensorFlow中实现的完整胶囊网络源代码。
+（来源：`https://arxiv.org/pdf/1710.09829.pdf`）
+
+以下网站展示了胶囊网络的一个有趣简单介绍，并提供了在`TensorFlow`中实现的完整胶囊网络源代码。
 
 ```
 https://hackernoon.com/what-is-a-capsnet-or-capsule-network-2bfbe48769cc
 ```
 
-这是源代码对应的Github站点。
+这是源代码对应的`Github`站点。
 
 ```
 https://github.com/debarko/CapsNet-Tensorflow
 ```
 
-以下网站展示了在TensorFlow中的胶囊网络实现。
+以下网站展示了在`TensorFlow`中的胶囊网络实现。
 
 ```
 https://github.com/debarko/CapsNet-Tensorflow
 ```
 
-图4.27展示了胶囊图神经网络的PyTorch实现。
+图4.27展示了胶囊图神经网络的`PyTorch`实现。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_198_0.png)
 
-**图4.27：** 胶囊图神经网络的PyTorch实现
-（来源：https://github.com/benedekrozemberczki/CapsGNN）
+**图4.27：** 胶囊图神经网络的`PyTorch`实现
+
+（来源：`https://github.com/benedekrozemberczki/CapsGNN`）
 
 ## 4.3.7 CNN层可视化
 
+
+
 在开发过程中，你可能想查看卷积神经网络（CNN）每一层的输出，无论是出于调试目的还是仅仅出于好奇。
-最简单的方法是单独可视化每一层。以下示例展示了如何可视化VGG19模型中不同卷积层的输出；它基于一篇关于可视化卷积神经网络中滤波器和特征图的优秀文章（https://machinelearningmastery.com/how-to-visualize-filters-and-feature-maps-in-convolutional-neural-networks/）修改而来。
-我们将分节展示代码。你可以在名为`CNN_Visualize_Filters.ipynb`的文件中找到完整代码。我们将通过将其上传到Google Colab来运行它。
-示例4.17是代码的第一部分，展示了如何加载VGG19模型并显示模型摘要。
+
+最简单的方法是单独可视化每一层。以下示例展示了如何可视化`VGG19`模型中不同卷积层的输出；它基于一篇关于可视化卷积神经网络中滤波器和特征图的优秀文章（https://machinelearningmastery.com/how-to-visualize-filters-and-feature-maps-in-convolutional-neural-networks/）修改而来。
+
+我们将分节展示代码。你可以在名为`CNN_Visualize_Filters.ipynb`的文件中找到完整代码。我们将通过将其上传到`Google Colab`来运行它。
+
+示例4.17是代码的第一部分，展示了如何加载`VGG19`模型并显示模型摘要。
 
 ```
 # 示例 4.17 CNN Visualize Filters.ipynb
@@ -4623,7 +5058,6 @@ model.summary()
 | block4_conv4 (Conv2D) | (None, 28, 28, 512) | 2359808 |
 | block4_pool (MaxPooling2D) | (None, 14, 14, 512) | 0 |
 | block5_conv1 (Conv2D) | (None, 14, 14, 512) | 2359808 |
-
 | 层（类型） | 输出形状 | 参数数量 |
 |---|---|---|
 | block5_conv2 (Conv2D) | (None, 14, 14, 512) | 2359808 |
@@ -4638,7 +5072,7 @@ model.summary()
 | 可训练参数：143,667,240 |
 | 不可训练参数：0 |
 
-示例 4.17 展示了如何显示 VGG19 模型中的所有层，并显示层编号。
+示例 4.17 展示了如何显示`VGG19`模型中的所有层，并显示层编号。
 
 ## 示例 4.17 CNN 可视化滤波器.IPYNB 程序（第 2 部分）
 
@@ -4680,7 +5114,7 @@ for layer in model.layers:
 25 predictions
 ```
 
-以下代码段展示了 VGG16 模型中卷积层的滤波器形状和偏置形状。它使用函数 `layer.get_weights()` 来获取滤波器和偏置参数。
+以下代码段展示了`VGG16`模型中卷积层的滤波器形状和偏置形状。它使用函数`layer.get_weights()`来获取滤波器和偏置参数。
 
 ```
 示例 4.17 CNN 可视化滤波器.IPYNB 程序（第 3 部分）
@@ -4714,7 +5148,7 @@ for layer in model.layers:
 20 block5_conv4 (3, 3, 512, 512) (512,)
 ```
 
-以下代码段展示了 VGG19 模型中第一个卷积层（n = 1）的滤波器。同样，使用函数 `layer.get_weights()` 来获取滤波器和偏置参数。此外，为了可视化目的，滤波器被归一化到 0–1 范围。然后，显示了第一层总共 64 个滤波器中的前四个滤波器（n_filters, ix = 4, 1）。
+以下代码段展示了`VGG19`模型中第一个卷积层（`n = 1`）的滤波器。同样，使用函数`layer.get_weights()`来获取滤波器和偏置参数。此外，为了可视化目的，滤波器被归一化到 0–1 范围。然后，显示了第一层总共 64 个滤波器中的前四个滤波器（`n_filters, ix = 4, 1`）。
 
 ```
 示例 4.17 CNN 可视化滤波器.IPYNB 程序（第 4 部分）
@@ -4755,7 +5189,7 @@ pyplot.show()
 
 ## 练习 4.15
 
-修改上一个示例中的 Python 代码，通过将 n = 1 改为 n = 2 来选择第二个卷积层进行可视化，并对结果进行评论。
+修改上一个示例中的 Python 代码，通过将 `n = 1` 改为 `n = 2` 来选择第二个卷积层进行可视化，并对结果进行评论。
 
 # 170 第二部分 ■ 机器学习与深度学习
 
@@ -4765,9 +5199,9 @@ pyplot.show()
 
 ## 练习 4.16
 
-修改上一个示例中的 Python 代码，通过将 n_filters, ix = 4, 1 改为 n_filters, ix = s[3], 1 来显示所有滤波器，并对结果进行评论。
+修改上一个示例中的 Python 代码，通过将 `n_filters, ix = 4, 1` 改为 `n_filters, ix = s[3], 1` 来显示所有滤波器，并对结果进行评论。
 
-以下是一个简单的函数，用于在具有多行多列的子图中绘制特征图。列数设置为八，col = 8。
+以下是一个简单的函数，用于在具有多行多列的子图中绘制特征图。列数设置为八，`col = 8`。
 
 ## 示例 4.17 CNN 可视化滤波器.IPYNB 程序（第 5 部分）
 
@@ -4791,7 +5225,7 @@ def plot_feature_maps(feature_maps):
     plt.show()
 ```
 
-你可以通过将第 1 层（n = 1）的输出设置为模型输出来可视化 VGG19 模型第一层的输出；参见以下代码段中的 `Model(inputs=model.inputs, outputs=model.layers[n].output)`。然后使用 `feature_maps = model.predict(img)` 来获取第 1 层的输出。我们将这个第 1 层的输出称为特征图。接着，调用 `plot_feature_maps(feature_maps)` 来显示特征图。特征图基本上显示了应用所有第 1 层滤波器后图像的样子。你可以通过更改 n = 1 来切换到其他层。
+你可以通过将第 1 层（`n = 1`）的输出设置为模型输出来可视化`VGG19`模型第一层的输出；参见以下代码段中的`Model(inputs=model.inputs, outputs=model.layers[n].output)`。然后使用`feature_maps = model.predict(img)`来获取第 1 层的输出。我们将这个第 1 层的输出称为特征图。接着，调用`plot_feature_maps(feature_maps)`来显示特征图。特征图基本上显示了应用所有第 1 层滤波器后图像的样子。你可以通过更改`n = 1`来切换到其他层。
 
 ```
 示例 4.17 CNN 可视化滤波器.IPYNB 程序（第 6 部分）
@@ -4826,17 +5260,17 @@ print("特征图：", feature_maps.shape)
 plot_feature_maps(feature_maps)
 ```
 
-图 4.29 显示了上述代码的输出，展示了以第一层为输出的 VGG19 模型结构。它还显示了第 1 层的特征图（输出）。
+图 4.29 显示了上述代码的输出，展示了以第一层为输出的`VGG19`模型结构。它还显示了第 1 层的特征图（输出）。
 
 # 172 第二部分 ■ 机器学习与深度学习
 
 ![](img/0af3630b4fb74ae50fd5239700832216_205_0.png)
 
-**图 4.29：** 上述代码的输出，展示了以第一层为输出的 VGG19 模型结构。它还显示了第 1 层的特征图（输出）。
+**图 4.29：** 上述代码的输出，展示了以第一层为输出的`VGG19`模型结构。它还显示了第 1 层的特征图（输出）。
 
 > **练习 4.17**
 
-修改上一个示例的 Python 代码，通过将 n = 1 改为 n = 2 等来选择第二个、第三个或第四个卷积层进行可视化，并对结果进行评论。
+修改上一个示例的 Python 代码，通过将 `n = 1` 改为 `n = 2` 等来选择第二个、第三个或第四个卷积层进行可视化，并对结果进行评论。
 
 另一种可视化每一层的方法是使用 Keras 可视化工具包，详情请参见以下链接。
 
@@ -4857,16 +5291,20 @@ https://www.kaggle.com/amarjeet007/visualize-cnn-with-keras
 
 ## 4.4 循环神经网络
 
-循环神经网络（RNN）是与卷积神经网络并列的另一种流行的深度学习神经网络。卷积神经网络专精于处理图像，而RNN则专精于处理序列。RNN源自前馈神经网络，能够利用其内部状态（记忆）来处理可变长度的输入序列。RNN已被应用于序列预测、文本分析和语音识别。
+循环神经网络（RNN）是与卷积神经网络并列的另一种流行的深度学习神经网络。卷积神经网络专精于处理图像，而`RNN`则专精于处理序列。`RNN`源自前馈神经网络，能够利用其内部状态（记忆）来处理可变长度的输入序列。`RNN`已被应用于序列预测、文本分析和语音识别。
 
-图4.31展示了循环神经网络及其展开结构的示意图。$X$是序列输入数据，$O$是序列输出数据，$h$是循环单元（也称为单元），$v$是反馈回路。如图4.31所示，循环结构在网络中重复出现。$h$循环单元可以实现为长短期记忆（LSTM）网络单元和门控循环单元（GRU）。
+
+
+图4.31展示了循环神经网络及其展开结构的示意图。`$X$`是序列输入数据，`$O$`是序列输出数据，`$h$`是循环单元（也称为单元），`$v$`是反馈回路。如图4.31所示，循环结构在网络中重复出现。`$h$`循环单元可以实现为长短期记忆（LSTM）网络单元和门控循环单元（GRU）。
 
 **图4.31：** 循环神经网络及其展开结构的示意图
+
 （来源：https://en.wikipedia.org/wiki/Recurrent_neural_network）
 
 图4.32展示了一篇有趣的文章，解释了RNN、LSTM和GRU之间的区别。
 
 **图4.32：** RNN、LSTM和GRU的示意图
+
 （来源：http://dprogrammer.org/rnn-lstm-gru）
 
 图4.33展示了四种类型的循环神经网络。
@@ -4877,27 +5315,31 @@ https://www.kaggle.com/amarjeet007/visualize-cnn-with-keras
 - **多对多：** 多个输入和多个输出
 
 **图4.33：** 不同类型的普通RNN
+
 （来源：https://calvinfeng.gitbook.io/machine-learning-notebook/supervised-learning/recurrent-neural-network/recurrent_neural_networks）
 
 有关递归神经网络的更多详情，请参阅以下内容：
+
 https://stanford.edu/~shervine/teaching/cs-230/cheatsheet-recurrent-neural-networks
+
 https://www.simplilearn.com/tutorials/deep-learning-tutorial/rnn
 
 ### 4.4.1 普通RNN
 
-普通RNN是最简单的循环神经网络，它具有一个输入向量、一个输出向量和一个循环单元或单元，如图4.34所示。在循环单元内部，有一个激活函数，称为*tanh*。你也可以使用不同的激活函数。
+普通RNN是最简单的循环神经网络，它具有一个输入向量、一个输出向量和一个循环单元或单元，如图4.34所示。在循环单元内部，有一个激活函数，称为`tanh`。你也可以使用不同的激活函数。
 
 **图4.34：** 普通RNN结构
+
 （来源：https://subscription.packtpub.com/book/data/9781789340990/5/ch05lvl1sec21/vanilla-rnns）
 
-实现普通RNN最简单的方法是使用名为SimpleRNN的Keras函数；有关更多详情，请参阅以下链接：
+实现普通RNN最简单的方法是使用名为`SimpleRNN`的Keras函数；有关更多详情，请参阅以下链接：
 
 ```
 https://www.tensorflow.org/api_docs/python/tf/keras/layers/SimpleRNN
 https://keras.io/api/layers/recurrent_layers/simple_rnn/
 ```
 
-以下是另一个使用Keras SimpleRNN的普通RNN示例。它来自一个名为Easy-deep-learning-with-Keras的令人印象深刻的网站，该网站包含许多关于深度学习神经网络的示例代码；参见图4.35。
+以下是另一个使用Keras `SimpleRNN`的普通RNN示例。它来自一个名为Easy-deep-learning-with-Keras的令人印象深刻的网站，该网站包含许多关于深度学习神经网络的示例代码；参见图4.35。
 
 ```
 https://github.com/buomsoo-kim/Easy-deep-learning-with-Keras/blob/master/3.%20RNN/1-Basic-RNN/1-1-vanilla-rnn.py
@@ -4912,6 +5354,7 @@ https://github.com/buomsoo-kim/Easy-deep-learning-with-Keras/blob/master/3.%20RN
 图4.36展示了一个普通的LSTM单元，由一个单元、一个输入门、一个输出门和一个遗忘门组成。单元在任意时间间隔内记住值，三个门调节进出单元的信息流。
 
 **图4.36：** 长短期记忆单元结构
+
 （来源：https://en.wikipedia.org/wiki/Long_short-term_memory）
 
 LSTM通常用于以下方面：
@@ -4935,9 +5378,10 @@ LSTM网络有五种类型：
 - 带注意力的LSTM
 
 有关五种LSTM网络类型的更多信息，请参阅以下网站：
+
 https://blog.exxactcorp.com/5-types-lstm-recurrent-neural-network/
 
-现在，让我们看一些RNN Python示例代码。示例4.18展示了一个简单的Keras SimpleRNN示例。
+现在，让我们看一些RNN Python示例代码。示例4.18展示了一个简单的Keras `SimpleRNN`示例。
 
 ```
 示例 4.18  SIMPLERNN.PY 程序
@@ -4958,7 +5402,7 @@ output = simple_rnn(inputs)  # 输出形状为 `[32, 4]`。
 print(output)
 ```
 
-这是该示例的输出，显示了SimpleRNN的输入和输出：
+这是该示例的输出，显示了`SimpleRNN`的输入和输出：
 
 ```
 [[[0.62100476]
@@ -4995,7 +5439,7 @@ tf.Tensor(
 dtype=float32)
 ```
 
-示例4.19是另一个Keras SimpleRNN示例，展示了如何创建RNN模型并显示模型摘要。
+示例4.19是另一个Keras `SimpleRNN`示例，展示了如何创建RNN模型并显示模型摘要。
 
 ### 示例 4.19 SIMPLERNN2.PY 程序
 
@@ -5015,7 +5459,7 @@ model.compile(loss = 'categorical_crossentropy', optimizer = adam, metrics = ['a
 print(model.summary())
 ```
 
-这是前一个示例的输出，显示了SimpleRNN的输入和输出：
+这是前一个示例的输出，显示了`SimpleRNN`的输入和输出：
 
 ```
 Model: "sequential_1"
@@ -5035,7 +5479,7 @@ ________________________________________________________________________________
 None
 ```
 
-以下是另一个Keras SimpleRNN示例，用于预测航空公司乘客数量，该示例基于 https://www.datatechnotes.com/2018/12/rnn-example-with-keras-simplernn-in.html 的示例代码修改而成。首先，从网站获取航空公司乘客数据：
+以下是另一个Keras `SimpleRNN`示例，用于预测航空公司乘客数量，该示例基于 https://www.datatechnotes.com/2018/12/rnn-example-with-keras-simplernn-in.html 的示例代码修改而成。首先，从网站获取航空公司乘客数据：
 
 ```
 df = pd.read_csv('https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv', usecols=[1], engine='python')
@@ -5118,7 +5562,7 @@ plt.legend()
 plt.show()
 ```
 
-这是示例的输出，展示了SimpleRNN的输入和输出：
+这是示例的输出，展示了`SimpleRNN`的输入和输出：
 
 ```
 Model: "sequential_1"
@@ -5136,6 +5580,8 @@ Trainable params: 1,457
 Non-trainable params: 0
 _________________________________________________________________
 ```
+
+
 
 ```
 Total params: 1,457
@@ -5165,9 +5611,9 @@ Epoch 10/10
 1606.9956946331522
 ```
 
-图4.37展示了示例4.20的输出，显示了原始数据、预测值以及代表80%预测点的垂直红线。x轴由不同时间点的数据点组成，y轴由航空乘客数量组成。在80%预测点之后的预测结果与原始数据吻合良好，尽管模型之前从未见过这些数据。
+图4.37展示了示例4.20的输出，显示了原始数据、预测值以及代表80%预测点的垂直红线。`x`轴由不同时间点的数据点组成，`y`轴由航空乘客数量组成。在80%预测点之后的预测结果与原始数据吻合良好，尽管模型之前从未见过这些数据。
 
-示例4.21展示了如何创建一个简单的Keras LSTM网络。它基于TensorFlow RNN网站 (https://www.tensorflow.org/guide/keras/rnn) 修改而成。
+示例4.21展示了如何创建一个简单的Keras LSTM网络。它基于TensorFlow RNN网站（https://www.tensorflow.org/guide/keras/rnn）修改而成。
 
 ## 示例 4.21 SimpleLSTM.py 程序
 
@@ -5303,6 +5749,7 @@ https://github.com/huggingface/transformers
 ![](img/0af3630b4fb74ae50fd5239700832216_221_0.png)
 
 **图 4.38：** 机器在 RACE 挑战中的表现
+
 （来源：https://ai.googleblog.com/2019/12/albert-lite-bert-for-self-supervised.html?m=1）
 
 示例 4.23 展示了使用 Transformers 进行文本情感分析的 Python 示例代码。
@@ -5343,6 +5790,8 @@ question_answerer({
 ```
 
 这是示例的输出，显示了问题的答案：
+
+
 
 ```
 {'answer': 'Biox Systems Ltd',
@@ -5403,7 +5852,7 @@ https://www.copy.ai/
 
 ### 4.5.3 Switch Transformers
 
-2021 年初，Google Brain 的研究人员开发了一种新的开源 AI 模型用于 NLP，称为 Switch Transformer，它拥有惊人的 1.6T 参数，几乎是 GPT-3 的十倍。Switch Transformer 的训练速度也比之前的架构提高了七倍。Switch Transformer 使用一个开关前馈神经网络（FFN）层来替代 Transformer 架构中的标准 FFN 层。每个开关层包含多个 FFN，称为 *专家*，而不是单个 FFN。Switch Transformer 架构基于混合专家（MoE）的概念。这种方法简化了计算并降低了通信成本。
+2021 年初，Google Brain 的研究人员开发了一种新的开源 AI 模型用于 NLP，称为 Switch Transformer，它拥有惊人的 1.6T 参数，几乎是 GPT-3 的十倍。Switch Transformer 的训练速度也比之前的架构提高了七倍。Switch Transformer 使用一个开关前馈神经网络（FFN）层来替代 Transformer 架构中的标准 FFN 层。每个开关层包含多个 FFN，称为*专家*，而不是单个 FFN。Switch Transformer 架构基于混合专家（MoE）的概念。这种方法简化了计算并降低了通信成本。
 
 在撰写本书时，Google 尚未发布 Switch Transformer 的预训练模型权重；有关 Switch Transformer 的更多详细信息，请访问以下内容：
 
@@ -5474,7 +5923,7 @@ https://psarlin.com/superglue/
 https://keras.io/examples/keras_recipes/bayesian_neural_networks/
 ```
 
-图 4.40 展示了 Google Colab 代码的修改版本。你可以通过以下链接访问修改后的代码，或者将名为 `Copy_of_bayesian_neural_networks_wine.ipynb` 的文件上传到你的 Google Colab。
+图 4.40 展示了 Google Colab 代码的修改版本。你可以通过以下链接访问修改后的代码，或者将名为`Copy_of_bayesian_neural_networks_wine.ipynb`的文件上传到你的 Google Colab。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_226_0.png)
 
@@ -5549,6 +5998,7 @@ Prediction mean: 5.77, stddev: 0.75, 95% CI: [7.24 - 4.29] - Actual: 7.0
 ![](img/0af3630b4fb74ae5fd5239700832216_228_1.png)
 
 **图 4.41：** 绘制预测均值、最大值和最小值的代码（上图），以及对应的图表（下图）
+
 （来源：https://colab.research.google.com/drive/1hs_3acGOq5NHoJ7l7tObri-uMTJE20q0#scrollTo=13ypK49LNsHo）
 
 ## 4.8 元学习
@@ -5599,9 +6049,11 @@ https://github.com/facebookresearch/LearningToLearn/tree/main/ml3
 
 除了传统的卷积神经网络，还有一些新型网络，如U-Net、自编码器、孪生神经网络和胶囊网络。
 
+
+
 循环神经网络是另一种流行的深度学习神经网络。卷积神经网络专门处理图像，而循环神经网络专门处理序列。
 
-Transformer是新型的深度学习神经网络，主要用于自然语言处理领域。Transformer正逐渐使循环神经网络过时。
+`Transformer`是新型的深度学习神经网络，主要用于自然语言处理领域。`Transformer`正逐渐使循环神经网络过时。
 
 图神经网络是一种特殊的循环神经网络，可以将图作为输入数据。
 
@@ -5613,18 +6065,18 @@ Transformer是新型的深度学习神经网络，主要用于自然语言处理
 - Q4.2. 什么是人工神经网络？
 - Q4.3. 什么是卷积神经网络？
 - Q4.4. 在卷积神经网络的背景下，解释卷积层、池化层、激活层、丢弃层和全连接层这些术语。
-- Q4.5. 比较三种常用激活函数的特征：修正线性单元（ReLU）、双曲正切和Sigmoid函数。
-- Q4.6. 使用表格比较AlexNet、Inception、VGG、ResNet、DenseNet、MobileNet和EfficientNet的特征。
-- Q4.7. 什么是U-Net，它最适合用于什么？
+- Q4.5. 比较三种常用激活函数的特征：修正线性单元（`ReLU`）、双曲正切和`Sigmoid`函数。
+- Q4.6. 使用表格比较`AlexNet`、`Inception`、`VGG`、`ResNet`、`DenseNet`、`MobileNet`和`EfficientNet`的特征。
+- Q4.7. 什么是`U-Net`，它最适合用于什么？
 - Q4.8. 什么是自编码器？
 - Q4.9. 什么是孪生神经网络？绘制一个孪生神经网络的示意图。
 - Q4.10. 零样本学习、单样本学习、少样本学习和n样本学习之间有什么区别？
 - Q4.11. 什么是胶囊网络，它与卷积神经网络有何不同？
 - Q4.12. 什么是循环神经网络？
-- Q4.13. 什么是长短期记忆（LSTM）网络？
-- Q4.14. 什么是Transformer？
-- Q4.15. 什么是BERT和ALBERT？
-- Q4.16. 什么是GPT-3？
+- Q4.13. 什么是长短期记忆（`LSTM`）网络？
+- Q4.14. 什么是`Transformer`？
+- Q4.15. 什么是`BERT`和`ALBERT`？
+- Q4.16. 什么是`GPT-3`？
 - Q4.17. 什么是图神经网络？
 - Q4.18. 什么是贝叶斯神经网络？
 
@@ -5666,15 +6118,15 @@ Transformer是新型的深度学习神经网络，主要用于自然语言处理
 
 ## 5.1 引言
 
-图像分析或图像处理是深度学习中研究最多的课题。*图像处理*简单来说就是从图像中提取信息并从图像中学习。这是计算机视觉的一个重要方面。在深度学习中，图像处理主要使用卷积神经网络（CNN）完成，通常可分为图像分类、目标检测、图像分割等。
+图像分析或图像处理是深度学习中研究最多的课题。*图像处理*简单来说就是从图像中提取信息并从图像中学习。这是计算机视觉的一个重要方面。在深度学习中，图像处理主要使用卷积神经网络（`CNN`）完成，通常可分为图像分类、目标检测、图像分割等。
 
-图5.1说明了图像分类、目标检测和图像分割之间的区别。*图像分类*是关于识别图像或对图像进行分类。图像分类通常可以使用深度学习神经网络（如AlexNet、GoogLeNet、VGG、ResNet、MobileNet等）来完成。*目标检测*是关于识别图像中的特定对象。目标检测通常可以使用深度学习神经网络（如基于区域的卷积神经网络（R-CNN）、你只需看一次（YOLO）等）来完成。*图像分割*意味着根据内容将图像分成不同的部分。图像分割通常可以使用Detectron、Gluon、PixelLib库等来完成。第7章包含更多关于目标检测和图像分割的细节。
+图5.1说明了图像分类、目标检测和图像分割之间的区别。*图像分类*是关于识别图像或对图像进行分类。图像分类通常可以使用深度学习神经网络（如`AlexNet`、`GoogLeNet`、`VGG`、`ResNet`、`MobileNet`等）来完成。*目标检测*是关于识别图像中的特定对象。目标检测通常可以使用深度学习神经网络（如基于区域的卷积神经网络（`R-CNN`）、你只需看一次（`YOLO`）等）来完成。*图像分割*意味着根据内容将图像分成不同的部分。图像分割通常可以使用`Detectron`、`Gluon`、`PixelLib`库等来完成。第7章包含更多关于目标检测和图像分割的细节。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_235_0.png)
 
 图像分类是最简单和最常用的图像处理技术。图像分类允许你识别图像的内容，例如，图像是狗还是猫，是哪种花，是癌症还是非癌症，等等。图像分类通过两个步骤完成，称为*训练*和*推理*，如图5.2所示。在训练期间，你向深度学习神经网络提供训练图像和目标（也称为*标签*），并调整神经网络的权重，直到其识别率（称为*准确率*）最大化。训练图像越多，神经网络越复杂，训练准确率就越高。训练完成后，你可以向网络提供查询图像，它将预测结果。使用训练好的深度学习模型对以前未见过的数据进行预测的过程称为*推理*。
 
-对于图像分类，你可以使用预训练模型或自定义训练模型。预训练模型是在数据源（如ImageNet数据集（http://www.image-net.org/）或CIFAR-10数据集（https://www.cs.toronto.edu/~kriz/cifar.html））上训练的。ImageNet有1,000个类别，CIFAR-10由10个类别组成；因此，预训练模型将只识别这1,000个类别或10个类别。你也可以使用自己的数据集重新训练预训练模型，这称为*迁移学习*。你可以在第5.3节中找到更多关于迁移学习的细节。
+对于图像分类，你可以使用预训练模型或自定义训练模型。预训练模型是在数据源（如`ImageNet`数据集（http://www.image-net.org/）或`CIFAR-10`数据集（https://www.cs.toronto.edu/~kriz/cifar.html））上训练的。`ImageNet`有1,000个类别，`CIFAR-10`由10个类别组成；因此，预训练模型将只识别这1,000个类别或10个类别。你也可以使用自己的数据集重新训练预训练模型，这称为*迁移学习*。你可以在第5.3节中找到更多关于迁移学习的细节。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_236_0.png)
 
@@ -5684,9 +6136,9 @@ Transformer是新型的深度学习神经网络，主要用于自然语言处理
 
 ## 5.2 使用预训练模型进行分类
 
-如第4章所示，有许多深度学习神经网络可用。使用它们进行图像分类的最简单方法是通过TensorFlow和Keras库。
+如第4章所示，有许多深度学习神经网络可用。使用它们进行图像分类的最简单方法是通过`TensorFlow`和`Keras`库。
 
-示例5.1显示了一些Python代码，可以加载深度学习神经网络模型，如VGG16、ResNet50、MobileNet、Inception V3和EfficientNet，并显示模型的摘要。这些模型是在ImageNet数据集（包含1,000个类别）上预训练的。
+示例5.1显示了一些`Python`代码，可以加载深度学习神经网络模型，如`VGG16`、`ResNet50`、`MobileNet`、`Inception V3`和`EfficientNet`，并显示模型的摘要。这些模型是在`ImageNet`数据集（包含1,000个类别）上预训练的。
 
 ## 示例 5.1：kerasmodel.py 程序
 
@@ -5715,25 +6167,25 @@ model = efficientnet.EfficientNetB0(weights='imagenet')
 print(model.summary())
 ```
 
-你需要最新的 TensorFlow 2.4 版本才能查看 EfficientNet。因此，最好在 Google Colab 中运行前面的代码，如图 5.3 所示。只需访问 Google Colab 网站 (https://colab.research.google.com/)，使用你的 Google 账户登录，创建一个新笔记本，复制并粘贴前面的代码，然后运行它。你可以单独注释掉每个模型，以查看每个模型结构的摘要。
+你需要最新的 `TensorFlow 2.4` 版本才能查看 `EfficientNet`。因此，最好在 `Google Colab` 中运行前面的代码，如图 5.3 所示。只需访问 `Google Colab` 网站 (https://colab.research.google.com/)，使用你的 `Google` 账户登录，创建一个新笔记本，复制并粘贴前面的代码，然后运行它。你可以单独注释掉每个模型，以查看每个模型结构的摘要。
 
 ## 练习 5.1
 
-修改示例 5.1 中的 Python 程序，使用 `if-else` 结构来选择要显示哪个模型。
+修改示例 5.1 中的 `Python` 程序，使用 `if-else` 结构来选择要显示哪个模型。
 
-你可以在 Keras 应用网站上找到更多预定义模型，如下方链接所示。如果你感兴趣，可以在这里找到关于每个模型的更多详细信息。
+你可以在 `Keras` 应用网站上找到更多预定义模型，如下方链接所示。如果你感兴趣，可以在这里找到关于每个模型的更多详细信息。
 
 https://keras.io/api/applications/
 
 ## 练习 5.2
 
-继续上一个练习，根据 Keras 应用网站上显示的模型，在 Python 程序中添加更多模型，例如 VGG19、DenseNet201 和 EfficientNetB7。
+继续上一个练习，根据 `Keras` 应用网站上显示的模型，在 `Python` 程序中添加更多模型，例如 `VGG19`、`DenseNet201` 和 `EfficientNetB7`。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_238_0.png)
 
-图 5.3：在 Google Colab 上运行的前面的程序
+图 5.3：在 `Google Colab` 上运行的前面的程序
 
-示例 5.2 展示了前面 Python 代码的修订版本。它选择一个深度学习神经网络模型，显示模型的摘要，并使用该模型对名为 elephant.jpg 的图像文件进行分类。同样，你可以单独注释掉每个模型，以查看每个模型的表现。
+示例 5.2 展示了前面 `Python` 代码的修订版本。它选择一个深度学习神经网络模型，显示模型的摘要，并使用该模型对名为 `elephant.jpg` 的图像文件进行分类。同样，你可以单独注释掉每个模型，以查看每个模型的表现。
 
 ## 示例 5.2：kerasmodel2.py 程序
 
@@ -5776,14 +6228,14 @@ print(results)
 
 上网查找更多动物图片并下载它们。尝试使用示例 5.2 来识别它们，并评论不同模型的表现。
 
-在 Google Colab 中，你不必先将图像下载到计算机，然后再上传到 Colab；你可以使用 `wget` 命令通过统一资源定位符 (URL) 直接从互联网将图像加载到 Colab 中。由于 `wget` 是一个外部命令，你必须在其前面加上感叹号，即 `!wget`。以下是一个从互联网获取猫图像并将其保存为 Colab 中的 `cat.jpg` 的示例：
+在 `Google Colab` 中，你不必先将图像下载到计算机，然后再上传到 `Colab`；你可以使用 `wget` 命令通过统一资源定位符 (`URL`) 直接从互联网将图像加载到 `Colab` 中。由于 `wget` 是一个外部命令，你必须在其前面加上感叹号，即 `!wget`。以下是一个从互联网获取猫图像并将其保存为 `Colab` 中的 `cat.jpg` 的示例：
 
 ```bash
 !wget -O cat.jpg 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/KittyPly_edit1.jpg/1024px-KittyPly_edit1.jpg'
 img_path = 'cat.jpg'
 ```
 
-以下命令展示了如何在 Colab 中加载和查看 `cat.jpg` 文件：
+以下命令展示了如何在 `Colab` 中加载和查看 `cat.jpg` 文件：
 
 ```python
 import cv2
@@ -5808,7 +6260,7 @@ for i in range(5):
         print("Camera not found!")
 ```
 
-一旦你知道计算机上哪个网络摄像头可用，你就可以使用示例 5.4 中的代码打开网络摄像头并显示实时图像。首先，使用 cv2.VideoCapture() 函数创建一个网络摄像头对象。id = 0 表示计算机上的第一个网络摄像头。然后，它使用一个 while 循环从网络摄像头持续读取图像，只要网络摄像头是打开的。在 while 循环内部，它首先使用 camera.read() 函数从网络摄像头读取图像。如果读取成功，则继续；否则，停止。然后，它使用 cv2.imshow() 函数显示图像帧。显示图像后，它使用 cv2.waitKey() 函数等待 30 毫秒，查看是否有按键被按下；如果按下了 Esc 键，则停止 while 循环。while 循环停止后，释放网络摄像头对象，并关闭所有窗口。
+一旦你知道计算机上哪个网络摄像头可用，你就可以使用示例 5.4 中的代码打开网络摄像头并显示实时图像。首先，使用 `cv2.VideoCapture()` 函数创建一个网络摄像头对象。`id = 0` 表示计算机上的第一个网络摄像头。然后，它使用一个 `while` 循环从网络摄像头持续读取图像，只要网络摄像头是打开的。在 `while` 循环内部，它首先使用 `camera.read()` 函数从网络摄像头读取图像。如果读取成功，则继续；否则，停止。然后，它使用 `cv2.imshow()` 函数显示图像帧。显示图像后，它使用 `cv2.waitKey()` 函数等待 30 毫秒，查看是否有按键被按下；如果按下了 `Esc` 键，则停止 `while` 循环。`while` 循环停止后，释放网络摄像头对象，并关闭所有窗口。
 
 ## 示例 5.4：webcam.py 程序
 
@@ -5836,6 +6288,10 @@ cv2.destroyAllWindows()
 示例 5.5 是图像分类代码的网络摄像头版本。它首先使用网络摄像头获取图像，然后使用深度学习神经网络对网络摄像头图像进行分类。你可以单独注释掉每个模型，以查看每个模型的表现。
 
 ## 示例 5.5：kerasmodel3.py 程序
+
+
+
+# 示例 5.5
 
 ```python
 # 示例 5.5
@@ -5885,19 +6341,19 @@ while camera.isOpened():
 
 ## 练习 5.4
 
-修改示例 5.5 中的 Python 程序，每次选择一个不同的模型，运行程序并比较结果。除了从网络摄像头读取图像，你还可以修改代码以从视频文件中读取图像。提示：修改 `cv2.VideoCapture(0)` 函数，并将 0 替换为视频文件的名称。
+修改示例 5.5 中的 Python 程序，每次选择一个不同的模型，运行程序并比较结果。除了从网络摄像头读取图像，你还可以修改代码以从视频文件中读取图像。提示：修改`cv2.VideoCapture(0)`函数，并将 0 替换为视频文件的名称。
 
 ## 5.3 使用自定义训练模型进行分类：迁移学习
 
 虽然使用预训练模型对图像进行分类很有用，但它只能对之前指定的图像进行分类。例如，如果一个模型是在 ImageNet 上训练的，那么该模型只能对 ImageNet 定义的 1,000 种图像进行分类。如果一个模型是在 CIFAR-10 上训练的，那么它只能对 CIFAR-10 定义的 10 类图像进行分类。
 
-因此，如果你想对新型图像进行分类，你可以使用预训练的深度学习神经网络模型作为第二个感兴趣任务（例如，在你自己的图像数据上）模型的起点。这被称为 *迁移学习*。迁移学习之所以流行，是因为它可以用相对较少的数据训练深度学习神经网络。迁移学习的潜力巨大，确实可以使图像分类变得生动起来。
+因此，如果你想对新型图像进行分类，你可以使用预训练的深度学习神经网络模型作为第二个感兴趣任务（例如，在你自己的图像数据上）模型的起点。这被称为*迁移学习*。迁移学习之所以流行，是因为它可以用相对较少的数据训练深度学习神经网络。迁移学习的潜力巨大，确实可以使图像分类变得生动起来。
 
 示例 5.6 展示了如何创建一个定制的深度学习神经网络来训练你自己的图像数据集。在这个示例中，所有训练图像都存储在一个文件夹中，不同的类别存储在不同的子文件夹中，这些子文件夹以类别名称命名。这是一个很长的程序，因此我们将逐节介绍它。
 
-示例 5.6a 包含第一部分，展示了如何加载所有需要的库。请注意，`h5py` 库的首选版本是 2.10.0。你可以通过输入 `pip install h5py==2.10.0` 来安装它。
+示例 5.6a 包含第一部分，展示了如何加载所有需要的库。请注意，`h5py`库的首选版本是 2.10.0。你可以通过输入`pip install h5py==2.10.0`来安装它。
 
-## 示例 5.6A：transferlearningkeras.ipynb 程序（第 1 部分）
+## 示例 5.6A：`transferlearningkeras.ipynb`程序（第 1 部分）
 
 ```python
 # 示例 5.6a
@@ -5912,15 +6368,29 @@ from imutils import paths
 import matplotlib.pyplot as plt
 ```
 
+```python
 import numpy as np
+```
+
+```python
 import argparse
+```
+
+```python
 import random
+```
+
+```python
 import cv2
+```
+
+```python
 import os
+```
 
-示例 5.6b 展示了如何指定训练图像的文件夹，并创建相应的类别标签和类别名称。在此示例中，所有训练图像都存储在一个名为 SkinArea 的文件夹中。在该文件夹内，来自六个不同皮肤区域（即面部、前臂、前额、小腿、颈部和手掌）的皮肤图像存储在六个子文件夹中。这些文件夹以类别名称命名。
+示例 5.6b 展示了如何指定训练图像的文件夹，并创建相应的类别标签和类别名称。在此示例中，所有训练图像都存储在一个名为`SkinArea`的文件夹中。在该文件夹内，来自六个不同皮肤区域（即面部、前臂、前额、小腿、颈部和手掌）的皮肤图像存储在六个子文件夹中。这些文件夹以类别名称命名。
 
-## 示例 5.6B：TRANSFERLEARNINGKERAS.IPYNB 程序（第 2 部分）
+## 示例 5.6B：`TRANSFERLEARNINGKERAS.IPYNB`程序（第 2 部分）
 
 ```python
 # 选择图像文件夹
@@ -5972,7 +6442,7 @@ print(num_classes)
 
 示例 5.6c 展示了如何遍历训练图像文件夹（包括子文件夹）中的所有图像，读取图像，获取类别名称，并将类别名称映射为数值。这对于深度学习模型至关重要，因为模型在训练期间只能使用数值作为目标。
 
-## 示例 5.6C：TRANSFERLEARNINGKERAS.IPYNB 程序（第 3 部分）
+## 示例 5.6C：`TRANSFERLEARNINGKERAS.IPYNB`程序（第 3 部分）
 
 ```python
 # 创建训练数据和标签
@@ -6008,7 +6478,7 @@ print(labels[0:20])
 
 示例 5.6d 展示了如何将图像数据拆分为 X 训练数据、Y 训练数据、X 测试数据和 Y 测试数据。X 是模型的输入，Y 是模型的输出。这里，所有图像被随机分为训练数据（75%）和测试数据（25%）。
 
-## 示例 5.6D：TRANSFERLEARNINGKERAS.IPYNB 程序（第 4 部分）
+## 示例 5.6D：`TRANSFERLEARNINGKERAS.IPYNB`程序（第 4 部分）
 
 ```python
 data = np.array(data, dtype="float") / 255.0
@@ -6026,7 +6496,7 @@ testY = to_categorical(testY, num_classes=len(classNum))
 
 示例 5.6e 展示了如何使用 X 和 Y 数据创建和训练模型。它使用预训练的 VGG16 模型作为基础模型，然后添加展平层、全连接层和最终输出层。通过使用预训练的基础模型，重新训练可以更高效、更快捷。有许多预训练的深度学习神经网络，例如 VGG16、ResNet50、DenseNet、MobileNet V2、Inception V3 (GoogLeNet) 和 EfficientNet。对于 EfficientNet，你需要 TensorFlow 2.4。
 
-## 示例 5.6E：TRANSFERLEARNINGKERAS.IPYNB 程序（第 5 部分）
+## 示例 5.6E：`TRANSFERLEARNINGKERAS.IPYNB`程序（第 5 部分）
 
 ```python
 # 创建并训练模型
@@ -6088,6 +6558,8 @@ model.save('model.h5')
 
 以下是上述示例程序的输出。它首先显示了 VGG16 基础模型的摘要以及添加到基础模型的层，然后在 X 和 Y 训练数据上训练模型。根据你的计算机和训练图像的数量，此训练可能需要很长时间。
 
+
+
 ```
 Model: "sequential_6"
 
@@ -6129,7 +6601,7 @@ Epoch 50/50
  - 35s - loss: 1.6058e-04 - accuracy: 1.0000 - val_loss: 0.1147 - val_accuracy: 0.9048
 ```
 
-训练完成后，你将能够使用训练好的神经网络模型对您自己的图像进行分类。示例 5.6f 展示了如何加载新训练的模型，并使用 X 和 Y 测试图像评估其性能：
+训练完成后，你将能够使用训练好的神经网络模型对您自己的图像进行分类。示例 5.6f 展示了如何加载新训练的模型，并使用 `X` 和 `Y` 测试图像评估其性能：
 
 ## 示例 5.6F：TRANSFERLEARNINGKERAS. IPYNB 程序（第 6 部分）
 
@@ -6147,7 +6619,7 @@ Test loss: 2.6502907276153564
 Test accuracy: 0.39130434
 ```
 
-示例 5.6g 是用于对 X 测试图像数据进行预测的代码。
+示例 5.6g 是用于对 `X` 测试图像数据进行预测的代码。
 
 ## 示例 5.6G：TRANSFERLEARNINGKERAS. IPYNB 程序（第 7 部分）
 
@@ -6229,7 +6701,7 @@ plt.show()
 Neck
 ```
 
-该示例的完整代码可在本书配套示例代码的第 6 章文件夹中的 Jupyter Notebook 文件 *TransferLearningKeras.ipynb* 中找到。你可以从网页浏览器中编辑和运行该文件，如图 5.5 所示。
+该示例的完整代码可在本书配套示例代码的第 6 章文件夹中的 Jupyter Notebook 文件 `TransferLearningKeras.ipynb` 中找到。你可以从网页浏览器中编辑和运行该文件，如图 5.5 所示。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_250_0.png)
 
@@ -6237,7 +6709,7 @@ Neck
 
 ![](img/0af3630b4fb74ae50fd5239700832216_250_1.png)
 
-**图 5.5：** 在网页浏览器中的 TransferLearningKeras.ipynb 文件
+**图 5.5：** 在网页浏览器中的 `TransferLearningKeras.ipynb` 文件
 
 **练习 5.5**
 
@@ -6268,7 +6740,7 @@ import matplotlib.pyplot as plt
 import os
 ```
 
-第二部分，如示例 5.7b 所示，展示了如何指定训练图像和测试图像的文件夹，在此例中为 SkinArea。然后使用 ImageDataGenerator() 函数来生成训练图像数据。
+第二部分，如示例 5.7b 所示，展示了如何指定训练图像和测试图像的文件夹，在此例中为 `SkinArea`。然后使用 `ImageDataGenerator()` 函数来生成训练图像数据。
 
 ## 示例 5.7B：TRANSFERLEARNINGKERAS2.IPYNB 程序（第 2 部分）
 
@@ -6318,9 +6790,11 @@ plt.show()
 
 **图 5.7：** 示例训练图像
 
-第三部分，在示例 5.7c 中，展示了如何基于 VGG16、ResNet50 等创建定制的深度学习模型；训练模型；并将其保存。
+第三部分，在示例 5.7c 中，展示了如何基于 `VGG16`、`ResNet50` 等创建定制的深度学习模型；训练模型；并将其保存。
 
 ## 示例 5.7C：TRANSFERLEARNINGKERAS2.IPYNB 程序（第 3 部分）
+
+
 
 ```python
 from tensorflow.keras.models import Model, load_model,Sequential
@@ -6382,12 +6856,19 @@ model.save('fine_tune.h5')
 import matplotlib.pyplot as plt
 ```
 
+```python
 plt.plot(history.history['loss'])
+
 plt.title('损失')
+
 plt.ylabel('损失')
+
 plt.xlabel('轮次')
+
 plt.legend(['损失'], loc='upper right')
+
 plt.show()
+```
 
 图5.8展示了模型结构和模型训练输出。
 
@@ -6521,13 +7002,16 @@ plt.show()
 
 ![](img/0af3630b4fb74ae50fd5239700832216_259_0.png)
 
-**图5.11：** 在网页浏览器中的TransferLearningKeras3.ipynb文件
+**图5.11：** 在网页浏览器中的`TransferLearningKeras3.ipynb`文件
 
 如果你不喜欢编程，许多网络服务也提供无需编写任何代码的图像分类迁移学习。
+
 以下链接展示了一个令人印象深刻的网站Vize.ai，它允许用户通过三个简单步骤执行图像分类：
 
 1.  **定义：** 在这里你定义你的问题并上传你自己的图像数据。
+
 2.  **训练：** 这允许你使用你的数据训练模型。
+
 3.  **识别：** 这允许你使用你训练好的模型执行图像分类。
 
 ```
@@ -6549,10 +7033,15 @@ https://towardsdatascience.com/how-to-train-custom-image-classifier-in-5-minutes
 皮肤癌影响着全球数百万人。治疗效果在很大程度上取决于早期检测。图像分类是提高早期检测的一种非常有效的方法，因为有许多皮肤癌的数字图像。已经有一些皮肤诊断应用程序用于此目的。
 
 - UMSkinCheck
+
   https://www.uofmhealth.org/patient%20and%20visitor%20guide/my-skin-check-app
+
 - SkinVision
+
   www.skinvision.com/
+
 - MoleCare
+
   https://www.nhs.uk/apps-library/molecare/
 
 那么，你如何开发自己的皮肤疾病/癌症分类软件呢？首先你需要皮肤疾病/癌症图像，而且需要大量。最常被引用的皮肤疾病/癌症图像来源是国际皮肤影像协作组织（ISIC）；参见以下链接。有海量的皮肤疾病/癌症图像，并且每年举办ISIC挑战赛，用于皮肤病变分析以检测黑色素瘤。
@@ -6594,12 +7083,15 @@ https://www.kaggle.com/mikeleske/2-stage-densenet201-fine-tuning-98-4-accuracy
 
 视网膜成像常用于检查眼部健康状况，尤其是在糖尿病患者中。视网膜成像拍摄眼球后部的数字图像，显示视网膜、视盘和血管。视网膜是对光敏感的组织，视盘是视网膜上的一个暗点，包含视神经，负责将信息传递到大脑。
 
-图5.12展示了Kaggle上的一个糖尿病视网膜病变图像数据库。它包含3,663张视网膜图像，分为五个类别：轻度、中度、无糖尿病视网膜病变（No_DR）、增殖性糖尿病视网膜病变（Proliferate_DR）和重度。
+
+
+图5.12展示了Kaggle上的一个糖尿病视网膜病变图像数据库。它包含3,663张视网膜图像，分为五个类别：轻度、中度、无糖尿病视网膜病变（`No_DR`）、增殖性糖尿病视网膜病变（`Proliferate_DR`）和重度。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_262_0.png)
 
-> 练习5.8
-通过网页浏览器登录你的Kaggle账户，找到前面的Kaggle数据集，选择一个合适的项目，复制该项目，并修改代码以使用VGG16作为基础模型。对结果进行评论。
+> **练习5.8**
+
+通过网页浏览器登录你的Kaggle账户，找到前面的Kaggle数据集，选择一个合适的项目，复制该项目，并修改代码以使用`VGG16`作为基础模型。对结果进行评论。
 
 以下是基于前面糖尿病视网膜病变图像数据集的三个有趣的示例项目：
 
@@ -6630,7 +7122,7 @@ https://www.kaggle.com/amyjang/tensorflow-pneumonia-classification-on-x-rays
 https://www.kaggle.com/alifrahman/covid19-chest-xray-image-dataset
 ```
 
-以下展示了一个在Kaggle上使用前面两个数据集进行X光片图像分类的简单迁移学习项目。它使用了一个基于VGG16的定制模型，类似于我们在5.3节中所做的，并使用X光片作为定制模型的输入。
+以下展示了一个在Kaggle上使用前面两个数据集进行X光片图像分类的简单迁移学习项目。它使用了一个基于`VGG16`的定制模型，类似于我们在5.3节中所做的，并使用X光片作为定制模型的输入。
 
 ```
 https://www.kaggle.com/alifrahman/covid-19-detection-using-transfer-learning
@@ -6638,13 +7130,13 @@ https://www.kaggle.com/alifrahman/covid-19-detection-using-transfer-learning
 
 > **练习5.9**
 
-通过网页浏览器登录你的Kaggle账户，找到前面的Kaggle项目，复制该项目，最后修改代码，使其使用MobileNet作为基础模型，而不是VGG16。比较两者的性能。
+通过网页浏览器登录你的Kaggle账户，找到前面的Kaggle项目，复制该项目，最后修改代码，使其使用`MobileNet`作为基础模型，而不是`VGG16`。比较两者的性能。
 
 ## 5.4.5 脑肿瘤MRI图像分类
 
 磁共振成像（MRI）是一种医学成像技术，利用强磁场和无线电波产生身体内部的详细图像。我们知道，人体主要由水组成，而水分子由氢原子和氧原子构成。氢原子的核心是一个带正电的粒子，称为*质子*。质子就像一个小磁铁，对磁场敏感。当人体处于强磁场中，例如MRI扫描仪内时，所有的质子都会与磁场对齐。在MRI扫描过程中，一系列短无线电波脉冲被发送到身体的特定区域，导致质子偏离对齐状态。当无线电波脉冲消失时，质子会重新对齐到它们原来的位置。这会发出无线电信号，被MRI接收线圈接收。这些信号不仅提供了质子在身体中确切位置的信息，还提供了身体中不同类型组织（如脂肪和水）的信息，因为质子在不同类型的组织中以不同的速率对齐，可以被分别识别。与主要用于骨骼成像的X射线不同，MRI主要用于软组织成像，例如大脑。
 
-以下展示了Kaggle上用于脑肿瘤检测的脑部MRI图像数据集。它包含98张标记为*no*（即无肿瘤）的脑部MRI图像，以及155张标记为*yes*（即有肿瘤）的图像。
+以下展示了Kaggle上用于脑肿瘤检测的脑部MRI图像数据集。它包含98张标记为`no`（即无肿瘤）的脑部MRI图像，以及155张标记为`yes`（即有肿瘤）的图像。
 
 ```
 https://www.kaggle.com/navoneel/brain-mri-images-for-brain-tumor-detection
@@ -6677,7 +7169,7 @@ https://www.kaggle.com/akensert/rsna-inceptionv3-keras-tf1-14-0
 
 > **练习5.10**
 
-通过网页浏览器登录你的Kaggle账户，找到前面的Kaggle项目之一，复制该项目，然后修改代码以使用VGG16作为基础模型。比较两者的性能。
+通过网页浏览器登录你的Kaggle账户，找到前面的Kaggle项目之一，复制该项目，然后修改代码以使用`VGG16`作为基础模型。比较两者的性能。
 
 ## 5.5 用于图像分类的联邦学习
 
@@ -6691,7 +7183,7 @@ https://www.kaggle.com/akensert/rsna-inceptionv3-keras-tf1-14-0
 
 近年来，基于Web的应用程序（或称Web应用）日益流行。与需要下载并安装到手机上的移动应用不同，Web应用通过互联网浏览器访问，因此无需下载和安装。移动应用运行在手机上，而Web应用则运行在远程服务器上。不同类型的手机（如Android和iPhone）需要不同的移动应用，而Web应用则能自适应你查看它们的任何设备。
 
-有多种方法可以使用Python开发基于Web的应用程序；更多详情请参见第12章。最快捷的方式是使用Streamlit库（https://docs.streamlit.io/en/stable/）。要使用Streamlit库，你需要先安装它。只需在终端窗口中输入以下命令：
+有多种方法可以使用Python开发基于Web的应用程序；更多详情请参见第12章。最快捷的方式是使用`Streamlit`库（https://docs.streamlit.io/en/stable/）。要使用`Streamlit`库，你需要先安装它。只需在终端窗口中输入以下命令：
 
 ```
 pip install --upgrade protobuf
@@ -6700,13 +7192,13 @@ pip install streamlit
 
 ### 5.6.1 Streamlit图像文件分类
 
-示例5.9展示了如何使用Streamlit库创建一个用于图像分类的Web应用。以下是关键步骤。加载Streamlit库。
+示例5.9展示了如何使用`Streamlit`库创建一个用于图像分类的Web应用。以下是关键步骤。加载`Streamlit`库。
 
 ```
 import streamlit as st
 ```
 
-定义一个使用VGG16进行图像分类的函数，并在Streamlit缓存中运行该函数。
+定义一个使用`VGG16`进行图像分类的函数，并在`Streamlit`缓存中运行该函数。
 
 ```
 @st.cache(allow_output_mutation=True)
@@ -6714,14 +7206,14 @@ def vgg16_predict(cam_frame, image_size):
     ... ...
 ```
 
-创建一个VGG16模型并指定图像大小。
+创建一个`VGG16`模型并指定图像大小。
 
 ```
 model = vgg16.VGG16(weights='imagenet')
 image_size = 224
 ```
 
-创建一个空的Streamlit Web应用，默认包含一个主页面和一个左侧边栏，并指定标题和边栏。
+创建一个空的`Streamlit`Web应用，默认包含一个主页面和一个左侧边栏，并指定标题和边栏。
 
 ```
 frameST = st.empty()
@@ -6745,7 +7237,7 @@ else:
     ... ...
 ```
 
-创建一个下载按钮，点击后将图像保存为名为output.jpg的文件。
+创建一个下载按钮，点击后将图像保存为名为`output.jpg`的文件。
 
 ```
 if st.button("Download"):
@@ -6817,11 +7309,11 @@ else:
 streamlit run StreamlitImageClassification0.py
 ```
 
-图5.14展示了输出结果。如你所见，苹果不仅被正确识别，还被识别为青苹果。图像文件apple.jpeg以及本章中使用的其他图像文件均来自Pexels.com网站（https://www.pexels.com/search/apple/）的免版税图片。首次运行程序时，可能需要一些时间，因为它需要先下载VGG16模型。
+图5.14展示了输出结果。如你所见，苹果不仅被正确识别，还被识别为青苹果。图像文件`apple.jpeg`以及本章中使用的其他图像文件均来自Pexels.com网站（https://www.pexels.com/search/apple/）的免版税图片。首次运行程序时，可能需要一些时间，因为它需要先下载`VGG16`模型。
 
 示例5.9a展示了前述图像分类Web应用的改进版本，允许你选择不同的模型来对图像进行分类。以下是主要区别。
 
-它加载了四个不同的深度学习模型：VGG16、ResNet50、MobileNet和Inception V3。
+它加载了四个不同的深度学习模型：`VGG16`、`ResNet50`、`MobileNet`和`Inception V3`。
 
 ```
 from tensorflow.keras.applications import (
@@ -6832,7 +7324,7 @@ from tensorflow.keras.applications import (
 )
 ```
 
-创建四个函数，使用这四个模型进行图像分类，并在Streamlit缓存中运行这些函数。
+创建四个函数，使用这四个模型进行图像分类，并在`Streamlit`缓存中运行这些函数。
 
 ```
 @st.cache(allow_output_mutation=True)
@@ -6861,7 +7353,13 @@ st.sidebar.markdown("# Image Classification")
 
 创建一个下拉列表，允许用户选择并创建不同的模型，并指定图像大小。它使用`K.clear_session()`为每个模型清除会话，以便每个模型都从干净的状态开始运行。它还使用`mode`变量来区分不同的模型。
 
-```
+
+
+# Streamlit 图像分类应用
+
+以下代码使用 `st.sidebar.selectbox` 创建一个侧边栏下拉菜单，用于选择深度学习模型：
+
+```python
 option = st.sidebar.selectbox(
     'Select a Deep Learning Model:',
     ["VGG16","RESNET50","MOBILENET","INCEPTION_V3"], index=0)
@@ -6884,7 +7382,7 @@ elif option == "INCEPTION_V3":
 
 一旦上传了图像文件，就会根据`mode`变量的值调用不同的函数来对图像进行分类。
 
-```
+```python
 if mode == 1:
     img = vgg16_predict(img, image_size)
 elif mode == 2:
@@ -6897,7 +7395,7 @@ elif mode == 4:
 
 示例5.9a展示了程序的完整代码。
 
-```
+```python
 #Example 5.9a
 #https://github.com/streamlit/streamlit/issues/511
 #pip install --upgrade protobuf
@@ -6915,11 +7413,17 @@ import time
 import matplotlib.pyplot as plt
 ```
 
+```python
 import random
 import os
+```
+
+```python
 # 为确保可重复性而导入的库
 from keras import backend as K
+```
 
+```python
 # 导入用于后续分类实验的模型
 from tensorflow.keras.applications import (
     vgg16,
@@ -6927,7 +7431,9 @@ from tensorflow.keras.applications import (
     mobilenet,
     inception_v3
 )
+```
 
+```python
 @st.cache(allow_output_mutation=True)
 def vgg16_predict(cam_frame, image_size):
     frame= cv2.resize(cam_frame, (image_size, image_size))
@@ -6939,7 +7445,9 @@ def vgg16_predict(cam_frame, image_size):
     label_vgg = decode_predictions(predictions)
     cv2.putText(cam_frame, "VGG16: {}, {:.2f}".format(label_vgg[0][0][1], label_vgg[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
+```
 
+```python
 @st.cache(allow_output_mutation=True)
 def resnet50_predict(cam_frame, image_size):
     frame= cv2.resize(cam_frame, (image_size, image_size))
@@ -6951,7 +7459,9 @@ def resnet50_predict(cam_frame, image_size):
     label_resnet = decode_predictions(predictions, top=3)
     cv2.putText(cam_frame, "ResNet50: {}, {:.2f}".format(label_resnet[0][0][1], label_resnet[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
+```
 
+```python
 @st.cache(allow_output_mutation=True)
 def mobilenet_predict(cam_frame, image_size):
     frame= cv2.resize(cam_frame, (image_size, image_size))
@@ -6963,7 +7473,9 @@ def mobilenet_predict(cam_frame, image_size):
     label_mobilenet = decode_predictions(predictions)
     cv2.putText(cam_frame, "MobileNet: {}, {:.2f}".format(label_mobilenet[0][0][1], label_mobilenet[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
+```
 
+```python
 @st.cache(allow_output_mutation=True)
 def inception_v3_predict(cam_frame, image_size):
     frame= cv2.resize(cam_frame, (image_size, image_size))
@@ -6975,11 +7487,12 @@ def inception_v3_predict(cam_frame, image_size):
     label_inception = decode_predictions(predictions)
     cv2.putText(cam_frame, "Inception: {}, {:.2f}".format(label_inception[0][0][1], label_inception[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
+```
 
+```python
 mode = 1
 #model = vgg16.VGG16(weights='imagenet')
 #image_size = 224
-
 frameST = st.empty()
 st.title("图像分类")
 st.sidebar.markdown("# 图像分类")
@@ -7007,19 +7520,15 @@ elif option == "INCEPTION_V3":
     model = inception_v3.InceptionV3(weights='imagenet')
     image_size = 299
     mode = 4
-
 file_image = st.sidebar.file_uploader("上传你的图片",
     type=['jpeg','jpg','png','gif'])
-
 if file_image is None:
     st.write("没有图片文件！")
-
 else:
     img = Image.open(file_image)
     img = np.asarray(img)[:,:,::-1].copy()
     #imcv = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
     st.write("图片")
-
     if mode == 1:
         img = vgg16_predict(img, image_size)
     elif mode == 2:
@@ -7028,17 +7537,17 @@ else:
         img = mobilenet_predict(img, image_size)
     elif mode == 4:
         img = inception_v3_predict(img, image_size)
-
     img = img[:,:,::-1]
     st.image(img, use_column_width=True)
     if st.button("下载"):
         im_pil = Image.fromarray(img)
         im_pil.save('output.jpg')
         st.write('下载完成')
+```
 
 同样，只需在终端窗口中输入以下命令即可运行它：
 
-```
+```bash
 streamlit run StreamlitImageClassification.py
 ```
 
@@ -7138,6 +7647,8 @@ while True:
 
 ## 示例 5.10A：STREAMLITWEBCAMIMAGECLASSIFICATION.PY 程序
 
+
+
 ```python
 #示例 5.10a
 #pip install --upgrade protobuf
@@ -7155,79 +7666,90 @@ import time
 ```
 
 # 导入模型以进行后续的分类实验
+
+```python
 from tensorflow.keras.application import (
     vgg16,
     resnet50,
     mobilenet,
     inception_v3
 )
+```
 
+```python
 import matplotlib.pyplot as plt
+```
 
 # 导入以确保可复现性
+
+```python
 import tensorflow as tf
 import random
 import os
 from keras import backend as K
+```
 
+```python
 @st.cache(allow_output_mutation=True)
 def get_cap():
     return cv2.VideoCapture(0)
 
 @st.cache(allow_output_mutation=True)
 def vgg16_predict(cam_frame, image_size):
-    frame= cv2.resize(cam_frame, (image_size, image_size))
+    frame = cv2.resize(cam_frame, (image_size, image_size))
     numpy_image = img_to_array(frame)
     image_batch = np.expand_dims(numpy_image, axis=0)
     processed_image = vgg16.preprocess_input(image_batch.copy())
     predictions = model.predict(processed_image)
     label_vgg = decode_predictions(predictions)
-    cv2.putText(cam_frame, "VGG16: {}, {:.2f}".format(label_vgg[0][0][1], label_vgg[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
+    cv2.putText(cam_frame, "VGG16: {}, {:.2f}".format(label_vgg[0][0][1], label_vgg[0][0][2]), (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
 
 @st.cache(allow_output_mutation=True)
 def resnet50_predict(cam_frame, image_size):
-    frame= cv2.resize(cam_frame, (image_size, image_size))
+    frame = cv2.resize(cam_frame, (image_size, image_size))
     numpy_image = img_to_array(frame)
     image_batch = np.expand_dims(numpy_image, axis=0)
     processed_image = resnet50.preprocess_input(image_batch.copy())
     predictions = model.predict(processed_image)
     label_resnet = decode_predictions(predictions, top=3)
-    cv2.putText(cam_frame, "ResNet50: {}, {:.2f}".format(label_resnet[0][0][1], label_resnet[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
+    cv2.putText(cam_frame, "ResNet50: {}, {:.2f}".format(label_resnet[0][0][1], label_resnet[0][0][2]), (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
 
 @st.cache(allow_output_mutation=True)
 def mobilenet_predict(cam_frame, image_size):
-    frame= cv2.resize(cam_frame, (image_size, image_size))
+    frame = cv2.resize(cam_frame, (image_size, image_size))
     numpy_image = img_to_array(frame)
     image_batch = np.expand_dims(numpy_image, axis=0)
     processed_image = mobilenet.preprocess_input(image_batch.copy())
     predictions = model.predict(processed_image)
     label_mobilenet = decode_predictions(predictions)
-    cv2.putText(cam_frame, "MobileNet: {}, {:.2f}".format(label_mobilenet[0][0][1], label_mobilenet[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
+    cv2.putText(cam_frame, "MobileNet: {}, {:.2f}".format(label_mobilenet[0][0][1], label_mobilenet[0][0][2]), (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
 
 @st.cache(allow_output_mutation=True)
 def inception_v3_predict(cam_frame, image_size):
-    frame= cv2.resize(cam_frame, (image_size, image_size))
+    frame = cv2.resize(cam_frame, (image_size, image_size))
     numpy_image = img_to_array(frame)
     image_batch = np.expand_dims(numpy_image, axis=0)
     processed_image = inception_v3.preprocess_input(image_batch.copy())
     predictions = model.predict(processed_image)
     label_inception = decode_predictions(predictions)
-    cv2.putText(cam_frame, "Inception: {}, {:.2f}".format(label_inception[0][0][1], label_inception[0][0][2]) , (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
+    cv2.putText(cam_frame, "Inception: {}, {:.2f}".format(label_inception[0][0][1], label_inception[0][0][2]), (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 1)
     return cam_frame
 
 cap = get_cap()
-
 mode = 1
 frameST = st.empty()
+
 st.title("图像分类")
 st.sidebar.markdown("# 图像分类")
 option = st.sidebar.selectbox(
-'选择一个深度学习模型:',
-["VGG16","RESNET50","MOBILENET","INCEPTION_V3"], index=0)
+    '选择一个深度学习模型:',
+    ["VGG16", "RESNET50", "MOBILENET", "INCEPTION_V3"], index=0
+)
 st.sidebar.write('你选择了:', option)
+
 if option == "VGG16":
     K.clear_session()
     model = vgg16.VGG16(weights='imagenet')
@@ -7268,6 +7790,7 @@ while True:
         break
 
     frameST.image(frame, channels="BGR")
+```
 
 要运行它，只需在终端窗口中输入以下命令：
 
@@ -7289,11 +7812,11 @@ streamlit run StreamlitWebcamImageClassification.py
 
 GitHub (https://github.com/) 是一个在软件开发者中很受欢迎的在线平台。通过GitHub，你可以轻松地创建、共享和协作项目。你也可以直接从你的GitHub网站运行你的Streamlit程序。
 
-要在GitHub上创建你自己的项目，只需登录GitHub，并按照说明创建你的项目。GitHub上的项目也称为仓库。图5.18展示了我用于streamlit-file-image-classification仓库的GitHub网站。
+要在GitHub上创建你自己的项目，只需登录GitHub，并按照说明创建你的项目。GitHub上的项目也称为仓库。图5.18展示了我用于`streamlit-file-image-classification`仓库的GitHub网站。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_281_0.png)
 
-图5.18：我用于streamlit-file-image-classification仓库的GitHub网站（来源：https://github.com/PerryXiao2015/streamlit-file-image-classification）
+图5.18：我用于`streamlit-file-image-classification`仓库的GitHub网站（来源：https://github.com/PerryXiao2015/streamlit-file-image-classification）
 
 创建你的GitHub仓库后，你可以直接从你的GitHub网站运行Streamlit。以下是如何在你的GitHub网站上运行代码的示例：
 
@@ -7319,13 +7842,14 @@ streamlit run https://raw.githubusercontent.com/PerryXiao2015/streamlit-file-ima
 
 ## 练习5.16
 
-根据前面的步骤，通过(`https://share.streamlit.io`)部署你的GitHub仓库，并评论结果。
+根据前面的步骤，通过`https://share.streamlit.io`部署你的GitHub仓库，并评论结果。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_283_0.png)
 
 **图5.20：** 我在Streamlit网站上的项目
 
 更多详情、示例和文档，请访问以下网址：
+
 https://docs.streamlit.io/en/stable/
 
 ## 5.7 图像处理
@@ -7345,11 +7869,11 @@ import cv2 as cv
 import sys
 
 modes = (cv.Stitcher_PANORAMA, cv.Stitcher_SCANS)
-names=['London_left.jpg','London_right.jpg']
+names = ['London_left.jpg', 'London_right.jpg']
 imgs = []
 for img_name in names:
     img = cv.imread(cv.samples.findFile(img_name))
-    cv.imshow(img_name,img)
+    cv.imshow(img_name, img)
     if img is None:
         print("can't read image " + img_name)
         sys.exit(-1)
@@ -7376,8 +7900,11 @@ cv.imshow('result', pano)
 
 图像修复是修复和恢复图像中损坏、退化或缺失部分的过程。示例5.12展示了Python代码，允许你在图像中选择一个感兴趣区域（ROI），并使用图像修复技术将其移除。文件`church.jpeg`同样来自网站www.pexels.com/。
 
-```
-#示例5.12 照片修复示例
+
+
+# 示例5.12 照片修复示例
+
+```python
 import numpy as np
 import cv2
 
@@ -7419,7 +7946,7 @@ cv2.destroyAllWindows()
 
 ## 5.7.3 图像着色
 
-为旧的黑白照片添加颜色最近变得流行起来。图5.27展示了一个令人印象深刻的GitHub项目，用于使用Python为旧照片着色。它使用PySimpleGUI创建图形用户界面，选择旧的黑白照片并将其转换为彩色照片。
+为旧的黑白照片添加颜色最近变得流行起来。图5.27展示了一个令人印象深刻的GitHub项目，用于使用Python为旧照片着色。它使用`PySimpleGUI`创建图形用户界面，选择旧的黑白照片并将其转换为彩色照片。
 
 ## 练习5.19
 
@@ -7429,9 +7956,9 @@ cv2.destroyAllWindows()
 
 使用深度学习神经网络，你还可以提高图像分辨率。这个过程被称为*图像超分辨率*。如果你想在执行图像分类之前提高图像质量，这很重要。
 
-示例5.13展示了图像超分辨率的Python代码。它修改自https://www.pyimagesearch.com/2020/11/09/opencv-super-resolution-with-deep-learning/。它从网络摄像头读取图像，并使用模型`LapSRN_x8.pb`将图像放大八倍。
+示例5.13展示了图像超分辨率的Python代码。它修改自`https://www.pyimagesearch.com/2020/11/09/opencv-super-resolution-with-deep-learning/`。它从网络摄像头读取图像，并使用模型`LapSRN_x8.pb`将图像放大八倍。
 
-```
+```python
 #示例5.13 图像超分辨率
 #修改自：
 #https://www.pyimagesearch.com/2020/11/09/opencv-super-resolution-
@@ -7499,11 +8026,12 @@ https://en.wikipedia.org/wiki/Wavelet
 示例5.14展示了一个Python代码，显示了具有四种不同波长（或频率）和四种不同方向的Gabor滤波器。
 
 波长：4, 8, 12, 16
+
 方向：0, π/4, π/2, 3π/4
 
 ## 示例5.14：GABORFILTER.PY程序
 
-```
+```python
 #示例5.14
 import math
 import cv2
@@ -7541,11 +8069,11 @@ plt.show()
 
 修改前面的Python程序，使用六种不同的波长（4, 8, 12, 16, 20, 24）和六种不同的方向（0, π/6, 2π/6, 3π/6, 4π/6, 5π/6），运行程序，并对结果进行评论。
 
-示例5.15展示了一个将Gabor滤波器应用于图像的Python代码。Gabor滤波器有四种不同的波长和四种不同的方向。文件pineapple.jpeg同样来自网站www.pexels.com/。
+示例5.15展示了一个将Gabor滤波器应用于图像的Python代码。Gabor滤波器有四种不同的波长和四种不同的方向。文件`pineapple.jpeg`同样来自网站`www.pexels.com/`。
 
 ## 示例5.15：GABORFILTER2.PY程序
 
-```
+```python
 # 示例5.15
 import math
 import cv2
@@ -7562,13 +8090,13 @@ No = 4
 
 本章涵盖了人工智能中研究最为深入的主题之一——图像分类。你可以使用预训练的深度学习神经网络模型，或使用自定义训练的模型来执行图像分类，这也被称为*迁移学习*。
 
-使用预训练模型，如AlexNet、GoogLeNet、VGG、ResNet、MobileNet、EfficientNet等，你可以对具有预定义类别的图像进行分类。例如，当你在ImageNet上训练深度神经网络时，它可以识别1000种日常物品。
+使用预训练模型，如`AlexNet`、`GoogLeNet`、`VGG`、`ResNet`、`MobileNet`、`EfficientNet`等，你可以对具有预定义类别的图像进行分类。例如，当你在`ImageNet`上训练深度神经网络时，它可以识别1000种日常物品。
 
 通过迁移学习，你可以使用自己的图像数据训练模型，以识别新的图像类别。迁移学习可用于许多领域，例如皮肤癌分类、视网膜病变分类、胸部X光分类、MRI分类等。
 
 联邦学习是一种新的模型训练技术。它使移动设备能够共同训练，并从共享模型中协同学习。
 
-使用Streamlit库，你可以轻松构建基于网络的图像分类应用程序。
+使用`Streamlit`库，你可以轻松构建基于网络的图像分类应用程序。
 
 在图像处理中，图像拼接允许你将多张图像合并为一张图像。通过图像模板匹配，你可以在不同的图像中搜索相同的感兴趣区域。图像修复允许你修复图像中损坏、退化或缺失的部分。图像着色允许你为旧的黑白照片添加颜色。图像超分辨率允许你提高图像分辨率。Gabor滤波器使用频率和方向来分析图像纹理。
 
@@ -7580,18 +8108,20 @@ No = 4
 - Q5.4. 什么是医学成像技术？
 - Q5.5. 使用合适的表格比较X光、MRI和CT成像的特征。
 - Q5.6. 什么是联邦学习？
-- Q5.7. 什么是Streamlit库？
+- Q5.7. 什么是`Streamlit`库？
 - Q5.8. 在图像处理的背景下，图像拼接、模板匹配、感兴趣区域和照片修复分别是什么意思？
-- Q5.9. 什么是PySimpleGUI库？
+- Q5.9. 什么是`PySimpleGUI`库？
 - Q5.10. 什么是图像超分辨率？
 - Q5.11. 什么是Gabor滤波器？不同的波长（或频率）和不同的方向对Gabor小波有什么影响？
 - Q5.12. 什么是分形效果？
 
 # 第6章
+
 人脸检测与人脸识别
 
 > “为什么AI领域有如此多令人震惊的成果？因为AI是新的电力。”
-—吴恩达（美国计算机科学家）
+> 
+> —吴恩达（美国计算机科学家）
 
 ## 章节大纲
 
@@ -7607,7 +8137,7 @@ No = 4
 
 ## 6.1 引言
 
-人脸检测和人脸识别可能是最具争议性的AI技术，但它们仍在许多领域被广泛采用。通过人脸检测，智能手机和许多数码相机可以在拍摄照片和视频时识别人脸。通过人脸识别，人们可以解锁手机、寻找和追踪失踪人员或罪犯，并在机场和车站提供门禁控制。许多大公司，如Facebook、Google、Amazon、Microsoft、IBM等，都在开发自己的人脸识别技术。在许多情况下，人脸识别的准确率已接近100%，超越了人类。围绕人脸识别的主要争议是伦理和隐私问题，这将是未来几年的研究重点。
+人脸检测和人脸识别可能是最具争议性的AI技术，但它们仍在许多领域被广泛采用。通过人脸检测，智能手机和许多数码相机可以在拍摄照片和视频时识别人脸。通过人脸识别，人们可以解锁手机、寻找和追踪失踪人员或罪犯，并在机场和车站提供门禁控制。许多大公司，如`Facebook`、`Google`、`Amazon`、`Microsoft`、`IBM`等，都在开发自己的人脸识别技术。在许多情况下，人脸识别的准确率已接近100%，超越了人类。围绕人脸识别的主要争议是伦理和隐私问题，这将是未来几年的研究重点。
 
 人脸识别可以追溯到20世纪60年代，当时Woody Bledsoe、Helen Chan Wolf和Charles Bisson致力于使用计算机识别照片中的人脸。在他们的项目中，首先需要确定照片中面部特征的坐标，然后计算20个关键特征点之间的距离。2001年，岑凯奇发表了一篇题为《Viola-Jones实时人脸检测器研究》的论文，这是第一篇关于使用算法进行人脸检测的科学研究（https://web.stanford.edu/class/cs231a/prev_projects_2016/cs231a_final_report.pdf）。
 
@@ -7624,7 +8154,7 @@ No = 4
 
 实时检测人脸最流行的方法是使用Haar级联分类器，这是Paul Viola和Michael Jones在2001年提出的一种有效目标检测方法。在这种方法中，从大量正负样本图像中训练一个级联函数，然后用于检测其他图像中的人脸。
 
-示例6.1展示了一个使用OpenCV的简单人脸检测程序。它从一个名为`face0.jpeg`的文件（https://www.pexels.com/search/face/）加载人脸图像。请注意，OpenCV将图像文件读取为BGR（蓝、绿、红）格式，而不是常用的RGB（红、绿、蓝）格式，这在使用不同的图像处理库时可能会导致问题。
+示例6.1展示了一个使用`OpenCV`的简单人脸检测程序。它从一个名为`face0.jpeg`的文件（https://www.pexels.com/search/face/）加载人脸图像。请注意，`OpenCV`将图像文件读取为BGR（蓝、绿、红）格式，而不是常用的RGB（红、绿、蓝）格式，这在使用不同的图像处理库时可能会导致问题。
 
 你还需要从 https://github.com/Itseez/opencv/tree/master/data/haarcascades 下载 Haar 级联 XML 文件。
 
@@ -7644,13 +8174,13 @@ cv2.imshow('face', img)
 cv2.waitKey(0)
 ```
 
-图 6.1 展示了程序的输出，其中包括 face0.jpeg 文件的图像以及在图像中检测到的人脸。
+图 6.1 展示了程序的输出，其中包括 `face0.jpeg` 文件的图像以及在图像中检测到的人脸。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_300_0.png)
 
-**图 6.1：** face0.jpeg 文件的图像以及在图像中检测到的人脸
+**图 6.1：** `face0.jpeg` 文件的图像以及在图像中检测到的人脸
 
-当你尝试不同的照片时，你会发现有时人脸检测会误识别面孔。不幸的是，对于人工智能来说，这并非罕见问题。为了解决这个问题，OpenCV 的人脸检测函数（`faceCascade.detectMultiScale()`）允许你调整其参数，例如 `scaleFactor`、`minNeighbors` 和 `minSize`，如下所示：
+当你尝试不同的照片时，你会发现有时人脸检测会误识别面孔。不幸的是，对于人工智能来说，这并非罕见问题。为了解决这个问题，`OpenCV` 的人脸检测函数（`faceCascade.detectMultiScale()`）允许你调整其参数，例如 `scaleFactor`、`minNeighbors` 和 `minSize`，如下所示：
 
 ```python
 faces = faceCascade.detectMultiScale(
@@ -7665,8 +8195,12 @@ faces = faceCascade.detectMultiScale(
 
 修改示例 6.1 的 Python 程序。尝试不同的人脸图像，并评论人脸检测的准确性。调整 `scaleFactor`、`minNeighbors` 和 `minSize` 参数，观察它们如何影响结果。
 
-有关 OpenCV 人脸检测的更多信息，请参阅以下内容：
+有关 `OpenCV` 人脸检测的更多信息，请参阅以下内容：
+
 https://realpython.com/face-recognition-with-python/
+
+
+
 https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_objdetect/py_face_detection/py_face_detection.html
 
 示例 6.2 展示了之前使用 OpenCV 的人脸检测程序的另一个版本。它使用网络摄像头获取图像，并对网络摄像头图像执行人脸检测。
@@ -7703,9 +8237,9 @@ cv2.destroyAllWindows()
 
 ## 练习 6.2
 
-修改示例 6.2 的 Python 程序，使其从视频文件读取图像。提示：修改 `cv2.VideoCapture(0)` 并将 0 替换为视频文件名。
+修改示例 6.2 的 Python 程序，使其从视频文件读取图像。提示：修改`cv2.VideoCapture(0)`并将 0 替换为视频文件名。
 
-示例 6.3 展示了一个使用 OpenCV 的简单人脸和眼睛检测程序。它从名为 `face1.jpeg` 的文件（https://www.pexels.com/search/face/）加载人脸图像。微笑检测基于 `haarcascade_eye.xml` 文件。
+示例 6.3 展示了一个使用 OpenCV 的简单人脸和眼睛检测程序。它从名为`face1.jpeg`的文件（https://www.pexels.com/search/face/）加载人脸图像。微笑检测基于`haarcascade_eye.xml`文件。
 
 ## 示例 6.3 FACEEYE.PY 程序
 
@@ -7744,17 +8278,17 @@ cv2.imshow('face', img)
 cv2.waitKey(0)
 ```
 
-图 6.2 展示了程序的输出，其中包括 face1.jpeg 文件的图像以及在图像中检测到的人脸和眼睛。
+图 6.2 展示了程序的输出，其中包括`face1.jpeg`文件的图像以及在图像中检测到的人脸和眼睛。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_303_0.png)
 
-**图 6.2：** face1.jpeg 文件的图像以及在图像中检测到的人脸和眼睛
+**图 6.2：** `face1.jpeg`文件的图像以及在图像中检测到的人脸和眼睛
 
 ## 练习 6.3
 
 修改示例 6.3 的 Python 程序，尝试不同的图像并评论检测的准确性。
 
-示例 6.4 展示了一个使用 OpenCV 的简单人脸、眼睛和微笑检测程序。它从名为 face2.jpeg 的文件（https://www.pexels.com/search/face/）加载人脸图像。微笑检测基于 haarcascade_smile.xml 文件。
+示例 6.4 展示了一个使用 OpenCV 的简单人脸、眼睛和微笑检测程序。它从名为`face2.jpeg`的文件（https://www.pexels.com/search/face/）加载人脸图像。微笑检测基于`haarcascade_smile.xml`文件。
 
 ## 示例 6.4 FACEEYESMILE.PY 程序
 
@@ -7804,11 +8338,11 @@ cv2.imshow('face', img)
 cv2.waitKey(0)
 ```
 
-图 6.3 展示了上一个程序的输出，显示了 face2.jpeg 文件的图像以及在图像中检测到的人脸、眼睛和微笑。
+图 6.3 展示了上一个程序的输出，显示了`face2.jpeg`文件的图像以及在图像中检测到的人脸、眼睛和微笑。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_305_0.png)
 
-**图 6.3：** face2.jpeg 文件的图像以及在图像中检测到的人脸、眼睛和微笑
+**图 6.3：** `face2.jpeg`文件的图像以及在图像中检测到的人脸、眼睛和微笑
 
 ## 练习 6.4
 
@@ -7862,16 +8396,14 @@ while camera.isOpened():
             minNeighbors=5,
             minSize=(10, 10),
         )
-```
 
-for (xx, yy, ww, hh) in smile:
-    cv2.rectangle(face_color, (xx, yy), (xx + ww, yy + hh),
-                  (0, 0, 255), 2)
+        for (xx, yy, ww, hh) in smile:
+            cv2.rectangle(face_color, (xx, yy), (xx + ww, yy + hh), (0, 0, 255), 2)
 
-cv2.imshow('face', frame)
-key = cv2.waitKey(30)
-if key == 27: # 按 'ESC' 键退出
-    break
+    cv2.imshow('face', frame)
+    key = cv2.waitKey(30)
+    if key == 27: # 按 'ESC' 键退出
+        break
 
 camera.release()
 cv2.destroyAllWindows()
@@ -7879,10 +8411,10 @@ cv2.destroyAllWindows()
 
 ## 练习 6.5
 
-修改前面的 Python 程序，使其从视频文件中读取图像。提示：修改 `cv2.VideoCapture(0)`，将 0 替换为视频文件名。
+修改前面的 Python 程序，使其从视频文件中读取图像。提示：修改`cv2.VideoCapture(0)`，将 0 替换为视频文件名。
 
-除了 OpenCV，你还可以使用许多其他库进行人脸检测和人脸识别。其中，Face_Recognition 库 (https://github.com/ageitgey/face_recognition) 可能是最简单、最准确的人脸检测和人脸识别方式。它建立在著名的 DLib 库 (http://dlib.net/) 之上。它不仅可以检测人脸，还可以识别面部的九个区域和 72 个关键点。
-要使用 Face_Recognition 库，你需要先安装它。
+除了 OpenCV，你还可以使用许多其他库进行人脸检测和人脸识别。其中，`Face_Recognition`库 (https://github.com/ageitgey/face_recognition) 可能是最简单、最准确的人脸检测和人脸识别方式。它建立在著名的 DLib 库 (http://dlib.net/) 之上。它不仅可以检测人脸，还可以识别面部的九个区域和 72 个关键点。
+要使用`Face_Recognition`库，你需要先安装它。
 
 ```
 pip install face-recognition
@@ -7890,49 +8422,46 @@ pip install face-recognition
 
 更多详情请参阅以下 PyPi 网站：
 https://pypi.org/project/face-recognition/
-示例 6.6 是一个使用 Face_Recognition 库的人脸检测程序的简单示例。它使用 PIL 库的 Image 函数来读取图像，因为 Face_Recognition 库需要 RGB 格式的图像。同样，图像文件 faces.jpeg 来自 https://www.pexels.com/search/face/。
+
+示例 6.6 是一个使用`Face_Recognition`库的人脸检测程序的简单示例。它使用 PIL 库的`Image`函数来读取图像，因为`Face_Recognition`库需要 RGB 格式的图像。同样，图像文件`faces.jpeg`来自 https://www.pexels.com/search/face/。
 
 ## 示例 6.6 FACEMARKS.PY 程序
 
-```
-#示例 6.6 使用 face_recognition 库进行人脸检测
+```python
+# 示例 6.6 使用 face_recognition 库进行人脸检测
 from PIL import Image
 import face_recognition
 
 image = face_recognition.load_image_file("faces.jpg")
 face_locations = face_recognition.face_locations(image)
+
 count = 0
 for face_location in face_locations:
     count = count + 1
     top, right, bottom, left = face_location
-    print("Face {} Top: {}, Left: {}, Bottom: {}, Right: {}".
-format(count, top, left, bottom, right))
-
+    print("Face {} Top: {}, Left: {}, Bottom: {}, Right: {}".format(count, top, left, bottom, right))
     face_image = image[top:bottom, left:right]
     pil_image = Image.fromarray(face_image)
     pil_image.show()
 ```
 
-示例 6.6a 是使用 Face_Recognition 库的前面人脸检测程序的 OpenCV 版本。由于 OpenCV 以 BGR（蓝、绿、红）格式读取图像文件，因此在调用 Face_Recognition 库函数之前，你需要先将其转换为 RGB 格式。
+示例 6.6a 是使用`Face_Recognition`库的前面人脸检测程序的 OpenCV 版本。由于 OpenCV 以 BGR（蓝、绿、红）格式读取图像文件，因此在调用`Face_Recognition`库函数之前，你需要先将其转换为 RGB 格式。
 
-```
-#示例 6.6a 使用 face_recognition 库进行人脸检测
+```python
+# 示例 6.6a 使用 face_recognition 库进行人脸检测
 import cv2
 import face_recognition
 
 image = cv2.imread("faces.jpg")
 cv2.imshow('photo', image)
-
-rgb_frame = image[:, :, ::-1]  #转换为 RGB 格式
+rgb_frame = image[:, :, ::-1]  # 转换为 RGB 格式
 face_locations = face_recognition.face_locations(rgb_frame)
 
 count = 0
 for face_location in face_locations:
     count = count + 1
     top, right, bottom, left = face_location
-    print("Face {} Top: {}, Left: {}, Bottom: {}, Right: {}"
-.format(count, top, left, bottom, right))
-
+    print("Face {} Top: {}, Left: {}, Bottom: {}, Right: {}".format(count, top, left, bottom, right))
     face_image = image[top:bottom, left:right]
     title = 'face' + str(count)
     cv2.imshow(title, face_image)
@@ -7941,21 +8470,21 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-图 6.4 显示了 faces.jpg 文件的原始图像，图 6.5 显示了在图像中检测到的相应人脸。
+图 6.4 显示了`faces.jpg`文件的原始图像，图 6.5 显示了在图像中检测到的相应人脸。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_309_0.png)
 
-**图 6.4：** faces.jpg 文件的原始图像
+**图 6.4：** `faces.jpg`文件的原始图像
 
 ![](img/0af3630b4fb74ae50fd5239700832216_309_1.png)
 
-**图 6.5：** 在 faces.jpg 文件图像中检测到的相应人脸
+**图 6.5：** 在`faces.jpg`文件图像中检测到的相应人脸
 
 ## 练习 6.6
 
 修改前面的 Python 程序，尝试使用包含多张人脸的不同图像。然后运行程序并评论其准确性。
 
-示例 6.7 是一个使用 Face_Recognition 库检测人脸特征点的示例。它使用 OpenCV 库从文件中读取和显示图像。它可以检测九个面部区域和 72 个关键点：
+示例 6.7 是一个使用`Face_Recognition`库检测人脸特征点的示例。它使用 OpenCV 库从文件中读取和显示图像。它可以检测九个面部区域和 72 个关键点：
 
 - 下巴
 - 左眉毛
@@ -7969,8 +8498,24 @@ cv2.destroyAllWindows()
 
 ## 示例 6.7 FACEMARKS.PY 程序
 
+```python
+# 示例 6.7 使用 face_recognition 库检测人脸特征点
+import cv2
+import face_recognition
+
+image = face_recognition.load_image_file("faces.jpg")
+face_landmarks_list = face_recognition.face_landmarks(image)
+
+for face_landmarks in face_landmarks_list:
+    for facial_feature in face_landmarks.keys():
+        print("The {} has {} points.".format(facial_feature, len(face_landmarks[facial_feature])))
 ```
-#示例 6.7 使用 face_recognition 库检测人脸特征点
+
+
+
+# 示例 6.7 使用 `face_recognition` 库检测人脸特征点
+
+```python
 import cv2
 import face_recognition
 
@@ -7979,18 +8524,19 @@ cv2.imshow('photo', image)
 
 rgb_frame = image[:, :, ::-1]
 face_landmarks_list = face_recognition.face_landmarks(rgb_frame)
+
 count = 0
 for face_landmarks in face_landmarks_list:
     for facial_feature in face_landmarks.keys():
-        print( facial_feature)
+        print(facial_feature)
         a = face_landmarks[facial_feature]
         for index, item in enumerate(a):
-            if index == len(a) -1:
+            if index == len(a) - 1:
                 break
             cv2.line(image, item, a[index + 1], [0, 255, 0], 2)
         for pt in face_landmarks[facial_feature]:
             image = cv2.circle(image, pt, 2, (0, 0, 255), 2)
-            count = count +1
+            count = count + 1
             print(pt)
 
 print(count)
@@ -7999,21 +8545,21 @@ cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
 
-图 6.6 显示了前面程序的输出，该输出显示了在 face1.jpeg 文件图像上检测到的人脸特征点关键点。
+图 6.6 显示了前面程序的输出，该输出显示了在 `face1.jpeg` 文件图像上检测到的人脸特征点关键点。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_310_0.png)
 
-**图 6.6：** 在 face1.jpeg 文件图像上检测到的人脸特征点关键点
+**图 6.6：** 在 `face1.jpeg` 文件图像上检测到的人脸特征点关键点
 
 ## 练习 6.7
 
 修改前面的 Python 程序，使其使用 `print()` 函数打印出人脸特征点名称和相应的坐标值。
 
-示例 6.8 是使用 Face_Recognition 库的前面人脸特征点检测程序的网络摄像头版本。
+示例 6.8 是使用 `Face_Recognition` 库的前面人脸特征点检测程序的网络摄像头版本。
 
-## 示例 6.8 FACEMARKSWEBCAM.PY 程序
+## 示例 6.8 `FACEMARKSWEBCAM.PY` 程序
 
-```
+```python
 #示例 6.8 使用 face_recognition 库通过网络摄像头检测人脸特征点
 import cv2
 import face_recognition
@@ -8029,11 +8575,12 @@ while True:
     ret, frame = video_capture.read()
     rgb_frame = frame[:, :, ::-1]
     face_landmarks_list = face_recognition.face_landmarks(rgb_frame)
+
     for face_landmarks in face_landmarks_list:
         for facial_feature in face_landmarks.keys():
             a = face_landmarks[facial_feature]
             for index, item in enumerate(a):
-                if index == len(a) -1:
+                if index == len(a) - 1:
                     break
                 cv2.line(frame, item, a[index + 1], [0, 255, 0], 2)
             for pt in face_landmarks[facial_feature]:
@@ -8056,15 +8603,15 @@ cv2.destroyAllWindows()
 
 ## 6.3 人脸识别
 
-人脸识别是一个热门话题，并且应用日益广泛，从解锁手机（如 iPhone X 的 Face ID）到授予员工进入办公室的权限（如百度）。有几个人脸识别的开源库。我们将主要关注 Face_Recognition 库和 OpenCV 库。
+人脸识别是一个热门话题，并且应用日益广泛，从解锁手机（如 iPhone X 的 Face ID）到授予员工进入办公室的权限（如百度）。有几个人脸识别的开源库。我们将主要关注 `Face_Recognition` 库和 OpenCV 库。
 
-### 6.3.1 使用 Face_Recognition 进行人脸识别
+### 6.3.1 使用 `Face_Recognition` 进行人脸识别
 
-示例 6.9 是一个使用 Face_Recognition 库的人脸识别程序。它使用网络摄像头加载图像。它可以识别三张不同的面孔。三张已知的面孔存储在三个文件中：`face0.jpeg`、`face1.jpeg` 和 `face2.jpeg`。文件名用作标签；它们是 `face0`、`face1` 和 `face2`。
+示例 6.9 是一个使用 `Face_Recognition` 库的人脸识别程序。它使用网络摄像头加载图像。它可以识别三张不同的面孔。三张已知的面孔存储在三个文件中：`face0.jpeg`、`face1.jpeg` 和 `face2.jpeg`。文件名用作标签；它们是 `face0`、`face1` 和 `face2`。
 
-## 示例 6.9 FACERECWEBCAM.PY 程序
+## 示例 6.9 `FACERECWEBCAM.PY` 程序
 
-```
+```python
 #示例 6.9 使用 face_recognition 库通过网络摄像头进行人脸识别
 import face_recognition
 import cv2
@@ -8075,6 +8622,7 @@ video_capture = cv2.VideoCapture(0)
 face0_image = face_recognition.load_image_file("face0.jpeg")
 face1_image = face_recognition.load_image_file("face1.jpeg")
 face2_image = face_recognition.load_image_file("face2.jpeg")
+
 face0_encoding = face_recognition.face_encodings(face0_image)[0]
 face1_encoding = face_recognition.face_encodings(face1_image)[0]
 face2_encoding = face_recognition.face_encodings(face2_image)[0]
@@ -8085,9 +8633,7 @@ known_face_encodings = [
     face1_encoding,
     face2_encoding
 ]
-```
 
-```python
 known_face_names = [
     "Face 0",
     "Face 1",
@@ -8104,12 +8650,13 @@ while True:
     for (top, right, bottom, left), face_encoding in zip(face_locations, face_encodings):
         matches = face_recognition.compare_faces(known_face_encodings, face_encoding)
         name = "Unknown"
+
         face_distances = face_recognition.face_distance(known_face_encodings, face_encoding)
         best_match_index = np.argmin(face_distances)
         if matches[best_match_index]:
             name = known_face_names[best_match_index]
-        cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
 
+        cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
         cv2.rectangle(frame, (left, bottom - 35), (right, bottom), (0, 0, 255), cv2.FILLED)
         font = cv2.FONT_HERSHEY_DUPLEX
         cv2.putText(frame, name, (left + 6, bottom - 6), font, 1.0, (255, 255, 255), 1)
@@ -8125,6 +8672,7 @@ while True:
 video_capture.release()
 cv2.destroyAllWindows()
 ```
+
 图 6.7 展示了上一个程序的输出。它显示了在摄像头图像中识别出的人脸。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_314_0.png)
@@ -8135,9 +8683,9 @@ cv2.destroyAllWindows()
 
 修改前面的 Python 程序，使其包含 10 个已知的人脸文件。运行该程序，并评论在摄像头实时图像上进行人脸识别的准确性和速度。
 
-示例 6.9a 是前面人脸识别程序的另一个版本，它使用了 Face_Recognition 库。所有已知图像都保存在由 `path` 变量指定的目录中。它使用 `def getFaces(path)` 函数遍历文件夹中的所有文件，收集所有人脸和标签，并将它们保存在 `faces` 和 `IDs` 列表变量中。
+示例 6.9a 是前面人脸识别程序的另一个版本，它使用了 `Face_Recognition` 库。所有已知图像都保存在由 `path` 变量指定的目录中。它使用 `def getFaces(path)` 函数遍历文件夹中的所有文件，收集所有人脸和标签，并将它们保存在 `faces` 和 `IDs` 列表变量中。
 
-## 示例 6.9A FACEREC2.PY 程序
+## 示例 6.9A `FACEREC2.PY` 程序
 
 ```python
 #示例 6.9a 使用 face_recognition 库通过摄像头进行人脸识别
@@ -8167,37 +8715,34 @@ def getFaces(path):
 
 known_face_names, known_face_encodings = getFaces(path)
 print(known_face_names)
-testpath = "face2.jpeg";
 
+testpath = "face2.jpeg";
 frame = cv2.imread(testpath)
 rgb_frame = frame[:, :, ::-1]
 
 face_locations = face_recognition.face_locations(rgb_frame)
 face_encodings = face_recognition.face_encodings(rgb_frame, face_locations)
 
-for (top, right, bottom, left), face_encoding in zip(face_locations,
-face_encodings):
-    matches = face_recognition.compare_faces(known_face_encodings,
-face_encoding)
+for (top, right, bottom, left), face_encoding in zip(face_locations, face_encodings):
+    matches = face_recognition.compare_faces(known_face_encodings, face_encoding)
     name = "Unknown"
-    face_distances = face_recognition.face_distance(known_face_
-encodings, face_encoding)
+
+    face_distances = face_recognition.face_distance(known_face_encodings, face_encoding)
     best_match_index = np.argmin(face_distances)
     if matches[best_match_index]:
         name = known_face_names[best_match_index]
-    cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
 
-    cv2.rectangle(frame, (left, bottom - 35), (right, bottom), (0, 0,
-255), cv2.FILLED)
+    cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
+    cv2.rectangle(frame, (left, bottom - 35), (right, bottom), (0, 0, 255), cv2.FILLED)
     font = cv2.FONT_HERSHEY_DUPLEX
-    cv2.putText(frame, name, (left + 6, bottom - 6), font, 1.0, (255,
-255, 255), 1)
+    cv2.putText(frame, name, (left + 6, bottom - 6), font, 1.0, (255, 255, 255), 1)
 
 # 显示结果图像
 cv2.imshow('Video', frame)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
+
 以下是文本输出，它显示了使用的三个已知人脸图像文件及其从图像名称中提取的标签。
 
 ```
@@ -8206,6 +8751,7 @@ cv2.destroyAllWindows()
 .\face2.jpeg
 ['face0', 'face1', 'face2']
 ```
+
 图 6.8 展示了上一个程序的摄像头输出。它显示了在摄像头图像中识别出的人脸。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_316_0.png)
@@ -8244,66 +8790,87 @@ known_face_names, known_face_encodings = getFaces(path)
 print(known_face_names)
 
 video_capture = cv2.VideoCapture(0)
+
 while True:
     ret, frame = video_capture.read()
     rgb_frame = frame[:, :, ::-1]
-
     face_locations = face_recognition.face_locations(rgb_frame)
-    face_encodings = face_recognition.face_encodings(rgb_frame, face_locations)
+```
 
-    for (top, right, bottom, left), face_encoding in zip(face_locations, face_encodings):
-        matches = face_recognition.compare_faces(known_face_encodings, face_encoding)
-        name = "Unknown"
-        face_distances = face_recognition.face_distance(known_face_encodings, face_encoding)
-        best_match_index = np.argmin(face_distances)
-        if matches[best_match_index]:
-            name = known_face_names[best_match_index]
-        cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
 
-        cv2.rectangle(frame, (left, bottom - 35), (right, bottom), (0, 0, 255), cv2.FILLED)
-        font = cv2.FONT_HERSHEY_DUPLEX
-        cv2.putText(frame, name, (left + 6, bottom - 6), font, 1.0,
-        (255, 255, 255), 1)
 
-    # 显示结果图像
-    cv2.imshow('Video', frame)
+`face_encodings = face_recognition.face_encodings(rgb_frame, face_locations)`
 
-    # 按键盘上的 'q' 键退出！
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
+```
+for (top, right, bottom, left), face_encoding in zip(face_locations, face_encodings):
+
+    matches = face_recognition.compare_faces(known_face_encodings, face_encoding)
+
+    name = "Unknown"
+
+    face_distances = face_recognition.face_distance(known_face_encodings, face_encoding)
+
+    best_match_index = np.argmin(face_distances)
+
+    if matches[best_match_index]:
+
+        name = known_face_names[best_match_index]
+
+    cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
+
+    cv2.rectangle(frame, (left, bottom - 35), (right, bottom), (0, 0, 255), cv2.FILLED)
+
+    font = cv2.FONT_HERSHEY_DUPLEX
+
+    cv2.putText(frame, name, (left + 6, bottom - 6), font, 1.0,
+
+    (255, 255, 255), 1)
+
+# 显示结果图像
+
+cv2.imshow('Video', frame)
+
+# 按键盘上的 'q' 键退出！
+
+if cv2.waitKey(1) & 0xFF == ord('q'):
+
+    break
 
 # 释放网络摄像头句柄
+
 video_capture.release()
+
 cv2.destroyAllWindows()
 ```
 
 ## 6.3.2 使用 OpenCV 进行人脸识别
 
-OpenCV 也提供了几种人脸识别方法。你需要先安装 opencv-contrib-python 库。
+OpenCV 也提供了几种人脸识别方法。你需要先安装 `opencv-contrib-python` 库。
 
 ```
 pip install opencv-contrib-python
 ```
+
 要使用 OpenCV 进行人脸识别，你需要做两个步骤：训练识别器，然后使用训练好的识别器来识别人脸。示例 6.10 是一个使用 OpenCV 库的人脸识别训练程序。示例 6.11 是一个人脸识别程序。
 
-示例 6.10 使用局部二值模式直方图识别器（LBPHFaceRecognizer）训练三个不同的人脸，并将训练结果保存到名为 cvtraining.yml 的文件中。三个已知的人脸存储在三个文件中：face0.jpeg、face1.jpeg 和 face2.jpeg。文件名用作标签；它们是 face0、face1 和 face2。
+**示例 6.10** 使用局部二值模式直方图识别器（`LBPHFaceRecognizer`）训练三个不同的人脸，并将训练结果保存到名为 `cvtraining.yml` 的文件中。三个已知的人脸存储在三个文件中：`face0.jpeg`、`face1.jpeg` 和 `face2.jpeg`。文件名用作标签；它们是 `face0`、`face1` 和 `face2`。
 
 ```python
 #示例 6.10 使用 OpenCV 训练人脸识别模型
-
 #pip install opencv-contrib-python
+
 import os
 import cv2
 import numpy as np
 import os
 
 recognizer=cv2.face.LBPHFaceRecognizer_create()
-
 imagePaths = ["face0.jpeg", "face1.jpeg", "face2.jpeg"]
 faceCascade = cv2.CascadeClassifier('haarcascade_frontalface_default.xml')
 X = []
 ids = []
 count = 0
+
 for imagePath in imagePaths:
     image = cv2.imread(imagePath)
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -8314,7 +8881,6 @@ for imagePath in imagePaths:
         minNeighbors=10,
         minSize=(100, 100)
     )
-
     for (x,y,w,h) in faces:
         X.append(img_numpy[y:y+h,x:x+w])
         ids.append(count)
@@ -8325,14 +8891,15 @@ for imagePath in imagePaths:
 recognizer.train(X,np.array(ids))
 recognizer.save('cvtraining.yml')
 ```
-示例 6.11 是一个使用 OpenCV 库的人脸识别程序。它从名为 cvtraining.yml 的文件加载训练数据，并使用 LBPHFaceRecognizer 识别不同的人脸。
+
+**示例 6.11** 是一个使用 OpenCV 库的人脸识别程序。它从名为 `cvtraining.yml` 的文件加载训练数据，并使用 `LBPHFaceRecognizer` 识别不同的人脸。
 
 ## 示例 6.11 FACERECCV2.PY 程序
 
 ```python
 #示例 6.11 使用在 OpenCV 中训练的模型进行图像人脸识别
-
 #pip install opencv-contrib-python
+
 import os
 import cv2
 import numpy as np
@@ -8340,14 +8907,13 @@ import os
 
 recognizer=cv2.face.LBPHFaceRecognizer_create()
 recognizer.read('cvtraining.yml')
-
 testpath = "face2.jpeg";
-
 faceCascade = cv2.CascadeClassifier('haarcascade_frontalface_default.xml')
 image = cv2.imread(testpath)
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 ```
 
+```
 img_numpy = np.array(gray, 'uint8')
 faces = faceCascade.detectMultiScale(
     img_numpy,
@@ -8359,6 +8925,7 @@ for (x,y,w,h) in faces:
     id, confidence = recognizer.predict(gray[y:y+h,x:x+w])
     print(id)
     print(confidence)
+```
 
 以下是输出结果，显示人脸ID为2，置信度为0。这里的置信度更像是一种误差；值越低越好。0到50之间的置信度通常意味着完美匹配。
 
@@ -8368,17 +8935,17 @@ for (x,y,w,h) in faces:
 ```
 
 有关使用OpenCV进行人脸识别的更多信息，请参阅以下内容：
-https://docs.opencv.org/2.4/modules/contrib/doc/facerec/facerec_tutorial.html
+`https://docs.opencv.org/2.4/modules/contrib/doc/facerec/facerec_tutorial.html`
 
 ## 练习 6.10
 
-修改前面的Python程序，尝试使用不同的OpenCV人脸识别器，例如EigenFaceRecognizer、FisherFaceRecognizer和LBPHFaceRecognizer，并评论其准确性。
+修改前面的Python程序，尝试使用不同的OpenCV人脸识别器，例如`EigenFaceRecognizer`、`FisherFaceRecognizer`和`LBPHFaceRecognizer`，并评论其准确性。
 
-示例6.12是前面人脸识别程序的网络摄像头版本，使用了OpenCV库。它加载训练数据，并使用LBPHFaceRecognizer函数识别不同的人脸。
+示例6.12是前面人脸识别程序的网络摄像头版本，使用了OpenCV库。它加载训练数据，并使用`LBPHFaceRecognizer`函数识别不同的人脸。
 
 ## 示例 6.12 FACERECCVWEBCAM.PY 程序
 
-```
+```python
 #示例 6.12 使用OpenCV训练模型的网络摄像头人脸识别
 
 import os
@@ -8389,15 +8956,12 @@ import os
 recognizer=cv2.face.LBPHFaceRecognizer_create()
 recognizer.read('cvtraining.yml')
 faceCascade = cv2.CascadeClassifier('haarcascade_frontalface_default.xml')
-
 cam = cv2.VideoCapture(0)
 font = cv2.FONT_HERSHEY_SIMPLEX
 
 while True:
-
     ret, img =cam.read()
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-
     img_numpy = np.array(gray,'uint8')
     faces = faceCascade.detectMultiScale(
         img_numpy ,
@@ -8412,9 +8976,7 @@ while True:
         cv2.putText(img, str(id), (x+5,y-5), font, 1, (255,255,255), 2)
         cv2.putText(img, str(int(confidence)), (x+5,y+h-5), font, 1,
         (255,255,0), 1)
-
     cv2.imshow('camera',img)
-
     k = cv2.waitKey(10) & 0xff # 按 'ESC' 退出视频
     if k == 27:
         break
@@ -8427,15 +8989,15 @@ cv2.destroyAllWindows()
 
 ### 6.3.3 基于GUI的人脸识别系统
 
-通过使用PySimpleGUI等库，你也可以开发一个带有图形用户界面（GUI）的人脸识别系统。有关PySimpleGUI库的更多详情，请访问此网站：
+通过使用`PySimpleGUI`等库，你也可以开发一个带有图形用户界面（GUI）的人脸识别系统。有关`PySimpleGUI`库的更多详情，请访问此网站：
 
-https://pysimplegui.readthedocs.io/en/latest/
+`https://pysimplegui.readthedocs.io/en/latest/`
 
 ![img/0af3630b4fb74ae50fd5239700832216_322_0.png](img/0af3630b4fb74ae50fd5239700832216_322_0.png)
 
 **图6.9：** 在网络摄像头图像中识别出的人脸
 
-示例6.13展示了一个完整的、功能齐全的基于GUI的学生记录人脸识别系统示例。人脸识别通过OpenCV实现，GUI则通过PySimpleGUI库实现。你可以在本书配套代码的第6章目录下的`FaceRecSystem1`子目录中找到该程序。它具有以下文件结构。`data`目录用于存储人脸图像文件。`database.txt`文件用于存储每个学生的信息，如ID、姓名和课程。`FaceRecSystem1.py`文件是主Python程序。`haarcascade_frontalface_default.xml`文件是用于检测正面人脸的Haar级联分类器。`Trainner.yml`文件保存了训练好的OpenCV人脸识别模型。
+示例6.13展示了一个完整的、功能齐全的基于GUI的学生记录人脸识别系统示例。人脸识别通过OpenCV实现，GUI则通过`PySimpleGUI`库实现。你可以在本书配套代码的第6章目录下的`FaceRecSystem1`子目录中找到该程序。它具有以下文件结构。`data`目录用于存储人脸图像文件。`database.txt`文件用于存储每个学生的信息，如ID、姓名和课程。`FaceRecSystem1.py`文件是主Python程序。`haarcascade_frontalface_default.xml`文件是用于检测正面人脸的Haar级联分类器。`Trainner.yml`文件保存了训练好的OpenCV人脸识别模型。
 
 ```
 FaceRecSystem1
@@ -8454,42 +9016,42 @@ FaceRecSystem1
 
 在`FaceRecSystem1.py`文件中，`createImages`函数从网络摄像头获取图像帧作为输入，然后使用OpenCV Haar级联代码查找并定位人脸，并将人脸保存到`data`目录中。人脸文件名遵循以下格式：`name.ID.count.jpg`。
 
-```
+```python
 def createImages(frame, count):
     ... ...
 ```
 
 这个`writeDatabase()`函数将学生信息（如ID、姓名和课程）保存到`database.txt`文件中。
 
-```
+```python
 def writeDatabase(databaseFile, row):
     ... ...
 ```
 
 这个`getImagesAndLabels()`函数遍历`data`目录，获取所有人脸文件图像及其ID，将它们放入`faces`和`Id`列表变量中，并返回。
 
-```
+```python
 def getImagesAndLabels(path):
     ... ...
 ```
 
 这个`Train()`函数使用`faces`和`Id`数据训练OpenCV人脸识别器，并将训练好的模型保存到名为`Trainner.yml`的文件中。
 
-```
+```python
 def Train(path):
     ... ...
 ```
 
 这个`TrackImages()`函数从`Trainner.yml`文件加载训练好的模型，检测图像中的人脸，并使用训练好的识别器识别人脸。
 
-```
+```python
 def TrackImages(frame):
     ... ...
 ```
 
-`main()`是程序的主函数。它首先使用PySimpleGUI库创建一个GUI窗口，然后使用`while`循环捕获窗口事件、从网络摄像头读取图像并执行相应的任务。
+`main()`是程序的主函数。它首先使用`PySimpleGUI`库创建一个GUI窗口，然后使用`while`循环捕获窗口事件、从网络摄像头读取图像并执行相应的任务。
 
-```
+```python
 def main():
     ... ...
 ```
@@ -8502,8 +9064,9 @@ def main():
 
 示例6.13展示了`FaceRecSystem1.py`文件的完整代码。
 
-```
+```python
 #示例 6.13 OpenCV人脸识别系统
+
 import cv2
 import numpy as np
 import PySimpleGUI as sg
@@ -8515,16 +9078,15 @@ import csv
 
 dataPath = "data"
 databaseFile = "database.txt"
-
 register = False
 recognizeFrame = False
 sampleNum = 20
 name = ""
 Id = ""
 course = ""
-
 faces=[]
 Id =[]
+
 # 局部二值模式直方图是一种人脸识别器
 recognizer = cv2.face.LBPHFaceRecognizer_create()
 #recognizer = cv2.face.EigenFaceRecognizer_create()
@@ -8542,6 +9104,7 @@ def createImages(frame,count):
         cv2.imwrite(dataPath+""+name +"."+Id +'.'+ str(count) +
 ".jpg", gray[y:y + h, x:x + w])
     return frame
+
 def writeDatabase(databaseFile,row):
     # 如果学生记录文件不存在，则创建它
     if not os.path.exists(databaseFile):
@@ -8551,45 +9114,81 @@ def writeDatabase(databaseFile,row):
         csvFile.close()
     with open(databaseFile, 'a+') as csvFile:
         writer = csv.writer(csvFile)
-        writer.writerow(row)
-    csvFile.close()
-    return "已保存到数据库"
-def getImagesAndLabels(path):
-    imagePaths =[os.path.join(path, f) for f in os.listdir(path)]
-    faces =[]
-    Ids =[]
-    for imagePath in imagePaths:
-        extension = os.path.splitext(imagePath)[1]
-        if extension != '.jpg':
-            print(extension)
-            continue
-        pilImage = Image.open(imagePath).convert('L')
-        imageNp = np.array(pilImage, 'uint8')
-        Id = int(os.path.split(imagePath)[-1].split(".")[1])
-        faces.append(imageNp)
-        Ids.append(Id)
-    return faces, Ids
-
-def Train(path):
-    global recognizer,detector
-    faces, Id = getImagesAndLabels(path)
-    recognizer.train(faces, np.array(Id))
-    recognizer.save("Trainer.yml")
-    return "训练完成..."
-
-# 用于测试阶段
-def TrackImages(frame):
-    global recognizer,detector
-    recognizer.read("Trainner.yml")
-    df = pd.read_csv(databaseFile,delimiter=',')
-    font = cv2.FONT_HERSHEY_SIMPLEX
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    faces = detector.detectMultiScale(gray, 1.2, 5)
-    person = ""
-    person_to_show = ""
-    for(x, y, w, h) in faces:
 ```
 
+
+
+`writer.writerow(row)`
+
+`csvFile.close()`
+
+返回"已保存到数据库"
+
+`def getImagesAndLabels(path):`
+
+`imagePaths = [os.path.join(path, f) for f in os.listdir(path)]`
+
+`faces = []`
+
+`Ids = []`
+
+`for imagePath in imagePaths:`
+
+`extension = os.path.splitext(imagePath)[1]`
+
+`if extension != '.jpg':`
+
+`print(extension)`
+
+`continue`
+
+`pilImage = Image.open(imagePath).convert('L')`
+
+`imageNp = np.array(pilImage, 'uint8')`
+
+`Id = int(os.path.split(imagePath)[-1].split(".")[1])`
+
+`faces.append(imageNp)`
+
+`Ids.append(Id)`
+
+`return faces, Ids`
+
+`def Train(path):`
+
+`global recognizer, detector`
+
+`faces, Id = getImagesAndLabels(path)`
+
+`recognizer.train(faces, np.array(Id))`
+
+`recognizer.save("Trainer.yml")`
+
+返回"训练完成..."
+
+# 用于测试阶段
+
+`def TrackImages(frame):`
+
+`global recognizer, detector`
+
+`recognizer.read("Trainner.yml")`
+
+`df = pd.read_csv(databaseFile, delimiter=',')`
+
+`font = cv2.FONT_HERSHEY_SIMPLEX`
+
+`gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)`
+
+`faces = detector.detectMultiScale(gray, 1.2, 5)`
+
+`person = ""`
+
+`person_to_show = ""`
+
+`for (x, y, w, h) in faces:`
+
+```
 cv2.rectangle(frame, (x, y), (x + w, y + h), (225, 0, 0), 2)
 Id, conf = recognizer.predict(gray[y:y + h, x:x + w])
 #print("ID:" + str(Id) + " conf:" + str(conf))
@@ -8612,82 +9211,139 @@ if(conf < 50):
     # 当检测到多张人脸时很有用
 
 return frame, person_to_show
+```
 
-count = 0
-def main():
-    global register,sampleNum,dataPath,name,Id,course,recognizeFrame
-    sg.ChangeLookAndFeel('LightGreen')
+`count = 0`
 
-    # 定义窗口布局
-    leftpanel = [
-        [sg.Text('人脸识别', size=(20, 1),
-        justification='center', font='Helvetica 20',key='title')],
-        [sg.Image(filename='', key='image')],
-        ]
-    rightpanel =[[sg.Text('Id:', size =(10, 1))],
-                 [sg.InputText("", key="Id")],
-                 [sg.Text('姓名:', size =(10, 1))],
-                 [sg.InputText("", key="name")],
-                 [sg.Text('课程:', size =(10, 1))],
-                 [sg.InputText("", key="course")],
-                 [sg.Button('1.注册', size=(15, 1),
-                 font='Helvetica 14')],
-                 [sg.Button('2.训练', size=(15, 1), font='Any 14')],
-                 [sg.Button('3.识别', size=(15, 1),
-                 font='Helvetica 14')],
-                 ]
-    layout = [
-        [   sg.Column(leftpanel),
-            sg.VSeparator(),
-            sg.Column(rightpanel),
-        ]
-    ]
+`def main():`
 
-    window = sg.Window('人脸识别系统',location=(100, 100))
-    window.Layout(layout).Finalize()
+`global register, sampleNum, dataPath, name, Id, course, recognizeFrame`
 
-    info = ""
-    cap = cv2.VideoCapture(0)
-    while True:
-        event, values = window.read(timeout=20, timeout_key='timeout')
-        if event == sg.WIN_CLOSED:
-            break
-        elif event == '1.注册':
-            register = True
-            count = 0
-        elif event == '2.训练':
-            info = Train(dataPath)
-        elif event == '3.识别':
-            recognizeFrame = True
+`sg.ChangeLookAndFeel('LightGreen')`
 
-        name = values["name"]
-        Id = values["Id"]
-        course = values["course"]
+# 定义窗口布局
 
-        ret, frame = cap.read()
+`leftpanel = [`
 
-        if register:
-            createImages(frame,count)
-            info = "正在保存 "+str(count)
-            count = count + 1
-            if count > sampleNum:  # 对于每个学生，我们采集多个样本
-                row = [Id, name,course]
-                info = writeDatabase(databaseFile,row)
-                register = False
-        if recognizeFrame:
-            frame,info =  TrackImages(frame)
+`[sg.Text('人脸识别', size=(20, 1),`
 
-        imgbytes = cv2.imencode('.png', frame)[1].tobytes()
-        window['image'].update(data=imgbytes)
-        window['title'].update(info)
+`justification='center', font='Helvetica 20', key='title')],`
 
-    # 释放摄像头并关闭窗口
-    cap.release()
-    cv2.destroyAllWindows()
-    window.close()
+`[sg.Image(filename='', key='image')],`
+
+`]`
+
+`rightpanel = [[sg.Text('Id:', size =(10, 1))],`
+
+`[sg.InputText("", key="Id")],`
+
+`[sg.Text('姓名:', size =(10, 1))],`
+
+`[sg.InputText("", key="name")],`
+
+`[sg.Text('课程:', size =(10, 1))],`
+
+`[sg.InputText("", key="course")],`
+
+`[sg.Button('1.注册', size=(15, 1),`
+
+`font='Helvetica 14')],`
+
+`[sg.Button('2.训练', size=(15, 1), font='Any 14')],`
+
+`[sg.Button('3.识别', size=(15, 1),`
+
+`font='Helvetica 14')],`
+
+`]`
+
+`layout = [`
+
+`[   sg.Column(leftpanel),`
+
+`sg.VSeparator(),`
+
+`sg.Column(rightpanel),`
+
+`]`
+
+`]`
+
+`window = sg.Window('人脸识别系统', location=(100, 100))`
+
+`window.Layout(layout).Finalize()`
+
+`info = ""`
+
+`cap = cv2.VideoCapture(0)`
+
+`while True:`
+
+`event, values = window.read(timeout=20, timeout_key='timeout')`
+
+`if event == sg.WIN_CLOSED:`
+
+`break`
+
+`elif event == '1.注册':`
+
+`register = True`
+
+`count = 0`
+
+`elif event == '2.训练':`
+
+`info = Train(dataPath)`
+
+`elif event == '3.识别':`
+
+`recognizeFrame = True`
+
+`name = values["name"]`
+
+`Id = values["Id"]`
+
+`course = values["course"]`
+
+`ret, frame = cap.read()`
+
+`if register:`
+
+`createImages(frame, count)`
+
+`info = "正在保存 "+str(count)`
+
+`count = count + 1`
+
+`if count > sampleNum:  # 对于每个学生，我们采集多个样本`
+
+`row = [Id, name, course]`
+
+`info = writeDatabase(databaseFile, row)`
+
+`register = False`
+
+`if recognizeFrame:`
+
+`frame, info = TrackImages(frame)`
+
+`imgbytes = cv2.imencode('.png', frame)[1].tobytes()`
+
+`window['image'].update(data=imgbytes)`
+
+`window['title'].update(info)`
+
+# 释放摄像头并关闭窗口
+
+`cap.release()`
+
+`cv2.destroyAllWindows()`
+
+`window.close()`
 
 # 启动主程序 ==============
-main()
+
+`main()`
 
 图6.10和图6.11展示了前面基于GUI的人脸识别系统程序的输出。图6.10显示了注册步骤，图6.11显示了识别步骤。
 
@@ -8709,12 +9365,13 @@ https://github.com/PySimpleGUI/PySimpleGUI
 
 示例6.14展示了前面基于GUI的人脸识别系统的另一个版本。你可以在第6章目录的`FaceRecSystem2`子目录中找到该程序。
 
-这次人脸识别是通过使用Face_Recognition库实现的。GUI仍然是通过使用PySimpleGUI库实现的。它具有相同的文件结构和相同的功能，并执行相同的三个步骤：注册、更新和识别。
+这次人脸识别是通过使用`Face_Recognition`库实现的。GUI仍然是通过使用`PySimpleGUI`库实现的。它具有相同的文件结构和相同的功能，并执行相同的三个步骤：注册、更新和识别。
 
 区别在于第2步，更新，你不再需要训练模型；相反，它使用以下函数来获取所有面部的编码及其ID：
 
 ```
 def getFaces(path):
+
     ... ...
 ```
 
@@ -8724,184 +9381,319 @@ def getFaces(path):
 
 ```
 #示例 6.14 人脸识别系统 face_recognition
+
 #pip install face-recognition
+
 import cv2
+
 import numpy as np
+
 import PySimpleGUI as sg
+
 import sys
+
 import os
 
 import pandas as pd
+
 import csv
+
 import face_recognition
+
 dataPath = "data"
+
 databaseFile = "database.txt"
 
 register = False
+
 recognizeFrame = False
+
 sampleNum = 1
+
 name = ""
+
 Id = ""
+
 course = ""
+
 faces=[]
+
 Id=[]
+
 def getFaces(path):
+
     imagepaths=[os.path.join(path,f) for f in os.listdir(path)]
+
     faces=[]
+
     IDs=[]
+
     count = 0
+
     for imagepath in imagepaths:
+
         ext = os.path.split(imagepath)[-1].split('.')[-1]
+
         if (ext!='jpg'):
+
             continue
 
         face_image = face_recognition.load_image_file(imagepath)
+
         face_encoding = face_recognition.face_encodings(face_image)
+
         if len(face_encoding)<1:
+
             continue
+
         faces.append(face_encoding[0])
+
         ID=os.path.split(imagepath)[-1].split('.')[0]
 
         #Id = int(os.path.split(imagePath)[-1].split(".")[1])
+
         IDs.append(ID)
+
         count = count + 1
+
     print(IDs)
+
     return IDs,faces
 
 def createImages(frame,count):
+
     global dataPath,name,Id
+
     rgb_frame = frame[:, :, ::-1]
 
     face_locations = face_recognition.face_locations(rgb_frame)
+
     face_encodings = face_recognition.face_encodings(rgb_frame,
+
     face_locations)
 
     for (top, right, bottom, left), face_encoding in zip(face_
+
     locations, face_encodings):
+
         cv2.imwrite(dataPath+""+name +"."+Id +'.'+ str(count) +
+
         ".jpg", frame)
+
         cv2.rectangle(frame, (left, top), (right, bottom), (0, 0,
+
         255), 2)
+
     return frame
 
 def writeDatabase(databaseFile,row):
+
     #如果不存在，则创建学生记录文件
+
     if not os.path.exists(databaseFile):
+
         with open(databaseFile, 'a+') as csvFile:
+
             writer = csv.writer(csvFile)
+
             writer.writerow(["Id","Name","Course"])
+
         csvFile.close()
+
     with open(databaseFile, 'a+') as csvFile:
+
         writer = csv.writer(csvFile)
+
         writer.writerow(row)
+
     csvFile.close()
+
     return "已保存到数据库"
 
 # 用于测试阶段
+
 def recogImages(frame,known_face_names, known_face_encodings):
+
     global recognizer,detector
+
     rgb_frame = frame[:, :, ::-1]
+
     df = pd.read_csv(databaseFile,delimiter=',')
+
     face_locations = face_recognition.face_locations(rgb_frame)
+
     face_encodings = face_recognition.face_encodings(rgb_frame, face_locations)
+
     name = "Unknown"
+
     for (top, right, bottom, left), face_encoding in zip(face_locations, face_encodings):
+
         matches = face_recognition.compare_faces(known_face_encodings, face_encoding)
+
         if (len(matches)<1):
+
             continue
 
         face_distances = face_recognition.face_distance(known_face_encodings, face_encoding)
+
         best_match_index = np.argmin(face_distances)
+
         if matches[best_match_index]:
+
             name = known_face_names[best_match_index]
+
             cr = df.loc[df['Name'] == name]['Course'].values
+
             name = name + "-" + cr[0]
+
             print(name)
 
         cv2.rectangle(frame, (left, top), (right, bottom), (0, 0, 255), 2)
+
         cv2.rectangle(frame, (left, bottom - 35), (right, bottom), (0, 0, 255), cv2.FILLED)
-        font = cv2.FONT_HERSHEY_DUPLEX
-        cv2.putText(frame, name, (left + 6, bottom - 6), font, 1.0, (255, 255, 255), 1)
-    return frame,name
+```
 
-count = 0
-def main():
-    global register,sampleNum,dataPath,name,Id,course,recognizeFrame
-    sg.ChangeLookAndFeel('LightGreen')
 
-    # 定义窗口布局
-    leftpanel = [
-        [sg.Text('人脸识别', size=(20, 1), justification='center', font='Helvetica 20',key='title')],
-        [sg.Image(filename='', key='image')],
-    ]
 
-rightpanel = [[sg.Text('Id:', size=(10, 1))],
-              [sg.InputText("", key="Id")],
-              [sg.Text('Name:', size=(10, 1))],
-              [sg.InputText("", key="name")],
-              [sg.Text('Course:', size=(10, 1))],
-              [sg.InputText("", key="course")],
-              [sg.Button('1.注册', size=(15, 1), font='Helvetica 14')],
-              [sg.Button('2.更新', size=(15, 1), font='Any 14')],
-              [sg.Button('3.识别', size=(15, 1), font='Helvetica 14')],
-              ]
+`font = cv2.FONT_HERSHEY_DUPLEX`
 
-layout = [
-    [sg.Column(leftpanel),
-     sg.VSeparator(),
-     sg.Column(rightpanel),
-     ]
-]
-window = sg.Window('人脸识别系统', location=(100, 100))
-window.Layout(layout).Finalize()
+`cv2.putText(frame, name, (left + 6, bottom - 6), font, 1.0, (255, 255, 255), 1)`
 
-known_face_names, known_face_encodings = getFaces(dataPath)
+`return frame, name`
 
-info = ""
-cap = cv2.VideoCapture(0)
-# frame = cv2.imread('./data/face 0.0.0.jpg')
-while True:
-    event, values = window.read(timeout=20, timeout_key='timeout')
-    if event == sg.WIN_CLOSED:
-        break
-    elif event == '1.注册':
-        register = True
-        count = 0
-    elif event == '2.更新':
-        known_face_names, known_face_encodings = getFaces(dataPath)
-        info = "更新完成！"
-    elif event == '3.识别':
-        recognizeFrame = True
+`count = 0`
 
-    name = values["name"]
-    Id = values["Id"]
-    course = values["course"]
+`def main():`
 
-    ret, frame = cap.read()
+`global register, sampleNum, dataPath, name, Id, course, recognizeFrame`
 
-    if register:
-        createImages(frame, count)
-        info = "正在保存 " + str(count)
-        count = count + 1
-        if count >= sampleNum:
-            row = [Id, name, course]
-            info = writeDatabase(databaseFile, row)
-            register = False
-    if recognizeFrame:
-        frame, info = recogImages(frame, known_face_names,
-                                  known_face_encodings)
+`sg.ChangeLookAndFeel('LightGreen')`
 
-    imgbytes = cv2.imencode('.png', frame)[1].tobytes()
-    window['image'].update(data=imgbytes)
-    window['title'].update(info)
+# 定义窗口布局
+
+`leftpanel = [`
+
+`[sg.Text('人脸识别', size=(20, 1), justification='center', font='Helvetica 20', key='title')],`
+
+`[sg.Image(filename='', key='image')],`
+
+`]`
+
+`rightpanel = [[sg.Text('Id:', size=(10, 1))],`
+
+`[sg.InputText("", key="Id")],`
+
+`[sg.Text('Name:', size=(10, 1))],`
+
+`[sg.InputText("", key="name")],`
+
+`[sg.Text('Course:', size=(10, 1))],`
+
+`[sg.InputText("", key="course")],`
+
+`[sg.Button('1.注册', size=(15, 1), font='Helvetica 14')],`
+
+`[sg.Button('2.更新', size=(15, 1), font='Any 14')],`
+
+`[sg.Button('3.识别', size=(15, 1), font='Helvetica 14')],`
+
+`]`
+
+`layout = [`
+
+`[sg.Column(leftpanel),`
+
+`sg.VSeparator(),`
+
+`sg.Column(rightpanel),`
+
+`]`
+
+`]`
+
+`window = sg.Window('人脸识别系统', location=(100, 100))`
+
+`window.Layout(layout).Finalize()`
+
+`known_face_names, known_face_encodings = getFaces(dataPath)`
+
+`info = ""`
+
+`cap = cv2.VideoCapture(0)`
+
+# `frame = cv2.imread('./data/face 0.0.0.jpg')`
+
+`while True:`
+
+`event, values = window.read(timeout=20, timeout_key='timeout')`
+
+`if event == sg.WIN_CLOSED:`
+
+`break`
+
+`elif event == '1.注册':`
+
+`register = True`
+
+`count = 0`
+
+`elif event == '2.更新':`
+
+`known_face_names, known_face_encodings = getFaces(dataPath)`
+
+`info = "更新完成！"`
+
+`elif event == '3.识别':`
+
+`recognizeFrame = True`
+
+`name = values["name"]`
+
+`Id = values["Id"]`
+
+`course = values["course"]`
+
+`ret, frame = cap.read()`
+
+`if register:`
+
+`createImages(frame, count)`
+
+`info = "正在保存 " + str(count)`
+
+`count = count + 1`
+
+`if count >= sampleNum:`
+
+`row = [Id, name, course]`
+
+`info = writeDatabase(databaseFile, row)`
+
+`register = False`
+
+`if recognizeFrame:`
+
+`frame, info = recogImages(frame, known_face_names,`
+
+`known_face_encodings)`
+
+`imgbytes = cv2.imencode('.png', frame)[1].tobytes()`
+
+`window['image'].update(data=imgbytes)`
+
+`window['title'].update(info)`
 
 # 释放摄像头并关闭窗口
-cap.release()
-cv2.destroyAllWindows()
-window.close()
+
+`cap.release()`
+
+`cv2.destroyAllWindows()`
+
+`window.close()`
 
 # 启动主程序 ================
-main()
+
+`main()`
 
 ## 练习 6.12
 
@@ -8912,34 +9704,59 @@ main()
 除了 PySimpleGUI 库之外，还有其他几个用于 Python 的 GUI 库。
 
 - **WxPython** 是一个开源的 Python 接口，它将其 wxWidgets 跨平台 GUI 库从原生 C++ 带到了 Python。
+
   https://www.wxpython.org/
+
   https://www.tutorialspoint.com/wxpython/index.htm
+
 - **Tkinter** 是 Python 附带的 Tk GUI 工具包的 Python 接口。
+
   https://wiki.python.org/moin/TkInter
+
   https://docs.python.org/3/library/tkinter.html
+
 - **JPython** 是 Python 的 Java 实现，它使 Python 脚本能够无缝访问本地机器上的 Java 类库。
+
   http://www.jython.org
+
 - **PyQt** 是开源小部件工具包 Qt 的 Python 绑定，Qt 是一个流行的 C++ 跨平台应用程序开发框架。
+
   https://wiki.python.org/moin/PyQt
+
   https://www.guru99.com/pyqt-tutorial.html
+
   https://realpython.com/qt-designer-python/
+
   https://www.tutorialspoint.com/python/python_gui_programming.htm
+
 - **Python GTK+ 3** 提供了 GTK 对象（窗口、小部件等）的 Python 绑定。
+
   https://python-gtk-3-tutorial.readthedocs.io/en/latest/
+
 - **Pyramid** 是一个简单的 Python Web 框架。
+
   https://trypyramid.com/
+
 - **Pywebview** 是一个轻量级的跨平台包装器，用于在其原生 GUI 窗口中显示 Web HTML 内容。
+
   https://github.com/r0x0r/pywebview
+
 - **Pyforms** 是一个 Python 3 框架，用于开发桌面 GUI、终端和 Web 环境的应用程序。
+
   https://pyforms.readthedocs.io/en/latest/
 
 ### 6.3.4 Google FaceNet
 
 Google 的 FaceNet (https://github.com/davidsandberg/facenet) 通过使用 *孪生* 网络在人脸识别方面取得了最先进的性能。孪生网络具有一种架构，包含两个并行的神经网络，每个网络接收不同的输入，其输出被组合以进行预测。
+
 有关 Google FaceNet 的更多详细信息，请参阅以下资源：
+
 https://thedatamage.com/face-recognition-tensorflow-tutorial/
+
 https://missinglink.ai/guides/tensorflow/tensorflow-face-recognition-three-quick-tutorials/
+
 https://machinelearningmastery.com/one-shot-learning-with-siamese-networks-contrastive-and-triplet-loss-for-face-recognition/
+
 https://github.com/davidsandberg/facenet
 
 ### 6.4 年龄、性别和情绪检测
@@ -8985,23 +9802,23 @@ print("种族: ", demography["dominant_race"])
 
 ![](img/0af3630b4fb74ae50fd5239700832216_336_0.png)
 
-**图 6.12：** 来自 oldwoman.jpeg 文件的原始图像（左）和检测到的人脸（右）
+**图 6.12：** 来自 `oldwoman.jpeg` 文件的原始图像（左）和检测到的人脸（右）
 
-图 6.13 显示了用于验证是否为同一个人的两张图像 face11a.jpeg 和 face11b.jpeg。
+图 6.13 显示了用于验证是否为同一个人的两张图像 `face11a.jpeg` 和 `face11b.jpeg`。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_336_1.png)
 
-**图 6.13：** 用于同一个人验证的两张图像 face11a.jpeg 和 face11b.jpeg
+**图 6.13：** 用于同一个人验证的两张图像 `face11a.jpeg` 和 `face11b.jpeg`
 
-以下是相应的文本输出，确认 face11a.jpeg 和 face11b.jpeg 图像是同一个人。
+以下是相应的文本输出，确认 `face11a.jpeg` 和 `face11b.jpeg` 图像是同一个人。
 
 ```
 是否验证通过:  True
 ```
 
-图 6.14 显示了 face10.jpeg，这是用于年龄、性别、种族和情绪检测的输入文件。
+图 6.14 显示了 `face10.jpeg`，这是用于年龄、性别、种族和情绪检测的输入文件。
 
-以下是相应的文本输出，显示了来自 face10.jpeg 文件的年龄、性别、种族和情绪信息：
+以下是相应的文本输出，显示了来自 `face10.jpeg` 文件的年龄、性别、种族和情绪信息：
 
 ```
 要执行的操作:  ['emotion', 'age', 'gender', 'race']
@@ -9046,6 +9863,7 @@ DeepFace.stream(".")
 ![](img/0af3630b4fb74ae50fd5239700832216_338_0.png)
 
 关于 DeepFace 库的更多详情，请参阅以下内容：
+
 https://github.com/serengil/deepface
 
 ## 6.4.2 TCS-HumAIn-2019
@@ -9061,6 +9879,7 @@ python data_preprocessing_and_model_training.py
 ![](img/0af3630b4fb74ae50fd5239700832216_339_0.png)
 
 **图 6.16：** TCS-HumAIn-2019-Age-Emotions-Ethnicity-Gender-Predictions-Using-Computer-Vision GitHub 网站
+
 （来源：https://github.com/akash18tripathi/TCS-HumAIn-2019-Age-Emotions-Ethnicity-Gender-Predictions-Using-Computer-Vision）
 
 该程序将首先根据 `Face_Recognition.json` 文件下载一系列不同年龄、性别、情绪和种族的训练人脸图像，然后使用四个不同的深度学习模型对数据进行训练。人脸图像被调整为 70×70 像素大小。最后，保存训练好的模型。还有一个相同代码的 Jupyter notebook 版本，名为 `data_preprocessing_and_model_training.ipynb`。
@@ -9073,226 +9892,21 @@ python get_predictions.py
 
 然而，代码中有两个拼写错误，它们将人脸大小设置为 25×25，在第 78 行：
 
-```python
-image = img.load_img('face.jpg',target_size=(25,25))
+
+
+进入`/path/to/xxx`目录，找到`xxx.json`。
+
+在表达式`cvar = avar + bvar`中，加法运算符（`+`）将`avar`与`bvar`相加，得到它们的和`cvar`。
+
+在`List.of(arg0, arg1, arg2)`中，`List`接口的工厂方法`of()`接受一系列的元素，返回包含它们的只读列表。
+
+之后我们这样调用`cmd`命令：`cmd arg0 arg1 arg2`。
+
+```
+if (condVar > someVal) {console.log("xxx")}
 ```
 
-以及在第 82 行：
 
-```python
-image = image.reshape(1,25,25,3)
-```
-
-你需要在这两处将 25 改为 70。该程序将通过 Flask 库在网页上运行预测，你可以在其中上传图像，它会给你结果。因此，你需要先安装 Flask 库，如下所示，并且它在 TensorFlow 版本 1 上运行：
-
-```bash
-pip install flask
-```
-
-示例 6.15b 是 `get_predictions.py` 程序的修订版本，它作为普通 Python 程序运行，并且可以同时适用于 TensorFlow 版本 1 和版本 2。
-
-## 示例 6.15B GET_PREDICTIONS0.PY 程序
-
-```python
-#示例 6.15b
-#修改自：
-#https://github.com/akash18tripathi/TCS-HumAIn-2019-Age-Emotions-
-#Ethnicity-Gender-Predictions-Using-Computer-Vision/blob/master/get_
-#predictions.py
-
-from tensorflow.keras.models import load_model
-from PIL import Image
-import numpy as np
-import cv2
-import tensorflow as tf
-from tensorflow.keras.models import load_model
-from tensorflow.keras.preprocessing import image as img
-import cv2
-import matplotlib.pyplot as plt
-
-age_dict={
-    0:'below_20',
-    1:'20-30',
-    2:'30-40',
-    3:'40-50',
-    4:'above_50'
-}
-
-gender_dict = {
-    0:'Male',
-    1:'Female'
-}
-ethnicity_dict={
-    0:'arab',
-    1:'asian',
-    2:'black',
-    3:'hispanic',
-    4:'indian',
-    5:'white'
-}
-emotion_dict={
-    0:'angry',
-    1:'happy',
-    2:'neutral',
-    3:'sad'
-}
-
-def predict(file):
-    #image = img.load_img(file)
-    #image = np.array(image,dtype='uint8')
-    image = cv2.imread(file)
-
-    gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
-    faces = face_cascade.detectMultiScale(gray,1.3,10)
-    for (x,y,w,h) in faces:
-        cv2.rectangle(image,(x,y),(x+w,y+h),(0,255,0),2)
-        roi_color = image[y:y+h,x:x+w]
-        roi_color = cv2.resize(roi_color, (70,70), interpolation = cv2.INTER_AREA)
-        face = np.array(roi_color,dtype='uint8')
-        face = face/255
-        face = face.reshape(1,70,70,3)
-        #预测
-        g_pred = gender_pred(face)
-        e_pred = ethnicity_pred(face)
-        a_pred = age_pred(face)
-        emo_pred = emotions_pred(face)
-        cv2.putText(image,"Age:"+str(a_pred),(x,y+h+20),cv2.FONT_HERSHEY_SIMPLEX,0.8,(0,255,0),1,cv2.LINE_AA)
-        cv2.putText(image,"Gender: "+str(g_pred),(x,y+h+40),cv2.FONT_HERSHEY_SIMPLEX,0.8,(0,255,0),1,cv2.LINE_AA)
-        cv2.putText(image,"Emotion: "+str(emo_pred),(x,y+h+60),cv2.FONT_HERSHEY_SIMPLEX,0.8,(0,255,0),1,cv2.LINE_AA)
-        cv2.putText(image,"Ethnicity: "+str(e_pred),(x,y+h+80),cv2.FONT_HERSHEY_SIMPLEX,0.8,(0,255,0),1,cv2.LINE_AA)
-    cv2.imwrite('output.jpg',image)
-    cv2.imshow('output',image)
-
-def gender_pred(image):
-    gen = gender_model.predict(image).argmax()
-    return gender_dict[gen]
-
-def emotions_pred(image):
-    emotion = emotions_model.predict(image).argmax()
-    return emotion_dict[emotion]
-
-def ethnicity_pred(image):
-    eth = ethnicity_model.predict(image).argmax()
-    return ethnicity_dict[eth]
-
-def age_pred(image):
-    age = age_model.predict(image).argmax()
-    return age_dict[age]
-
-ethnicity_model = load_model('ethnicity_model.h5')
-gender_model = load_model('gender_model.h5')
-age_model = load_model('age_model.h5')
-emotions_model = load_model('emotions_model.h5')
-face_cascade = cv2.CascadeClassifier('haarcascade_frontalface_default.xml')
-
-file = 'image2.jpeg'
-predict(file)
-```
-
-**图 6.17** 展示了上述程序的输出，它预测了年龄、性别、种族和情绪。如你所见，它相当准确。
-
-![](img/0af3630b4fb74ae50fd5239700832216_342_0.png)
-
-**图 6.17：** `get_predictions0.py` 程序的输出
-
-**练习 6.14**
-
-修改前面的 Python 程序，并尝试使用不同的照片进行年龄、性别、种族和情绪检测。评论结果。
-
-## 6.5 人脸交换
-
-人脸交换是一个有争议但流行的 AI 应用程序，它允许你在照片和视频中交换人脸。已经有许多应用程序实现了人脸交换，例如 Snapchat、B612、Cupace、Microsoft 的 Face Swap、Face App、Face Swap、MSQRD、Face Swap Booth、MixBooth 等。Face Swap Live 应用程序甚至可以让你在实时视频中实时交换人脸。实现这一点最简单的方法是使用 Face_Recognition 和 OpenCV 库。
-
-### 6.5.1 Face_Recognition 和 OpenCV
-
-示例 6.16 展示了一个人脸交换示例，它修改自 https://github.com/spmallick/learnopencv/blob/master/FaceSwap/faceSwap.py。它基本上从两个图像文件 `face0.jpeg` 和 `face1.jpeg` 加载图像，并使用 Face_Recognition 库检测和定位人脸；这包括查找人脸特征点。然后，它遮罩 `face0.jpeg` 文件中的人脸，并将其混合到 `face1.jpeg` 文件的人脸位置中。
-
-**示例 6.16 FACESWAP.PY 程序**
-
-```python
-#示例 6.16 使用 OpenCV 和 Face_Recognition 进行人脸交换
-#修改自：
-#https://github.com/spmallick/learnopencv/blob/master/FaceSwap/
-#faceSwap.py
-import sys
-import numpy as np
-import cv2
-import face_recognition
-
-# 从文本文件读取点
-def readPoints(path) :
-    # 创建一个点数组。
-    points = [];
-
-    image = cv2.imread(path)
-
-    rgb_frame = image[:, :, ::-1]
-    face_landmarks_list = face_recognition.face_landmarks(rgb_frame)
-    for face_landmarks in face_landmarks_list:
-        for facial_feature in face_landmarks.keys():
-            #print( facial_feature)
-            a = face_landmarks[facial_feature]
-            for index, item in enumerate(a):
-                if index == len(a) -1:
-                    break
-                cv2.line(image, item, a[index + 1], [0, 255, 0], 2)
-            for pt in face_landmarks[facial_feature]:
-                image = cv2.circle(image, pt, 2, (0, 0, 255), 2)
-                points.append(pt)
-    cv2.imshow(path, image)
-    print(points)
-    return points
-
-# 应用使用 srcTri 和 dstTri 计算的仿射变换到 src，
-# 并输出指定大小的图像。
-def applyAffineTransform(src, srcTri, dstTri, size) :
-
-    # 给定一对三角形，找到仿射变换。
-    warpMat = cv2.getAffineTransform( np.float32(srcTri),
-    np.float32(dstTri) )
-
-    # 将刚找到的仿射变换应用于源图像
-    dst = cv2.warpAffine( src, warpMat, (size[0], size[1]), None,
-    flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101 )
-
-    return dst
-
-
-# 检查一个点是否在矩形内
-def rectContains(rect, point) :
-    if point[0] < rect[0] :
-        return False
-    elif point[1] < rect[1] :
-        return False
-    elif point[0] > rect[0] + rect[2] :
-        return False
-    elif point[1] > rect[1] + rect[3] :
-        return False
-    return True
-
-
-#计算德劳内三角形
-def calculateDelaunayTriangles(rect, points):
-    #创建细分
-    subdiv = cv2.Subdiv2D(rect);
-
-    # 将点插入细分
-    for p in points:
-        subdiv.insert(p)
-
-    triangleList = subdiv.getTriangleList();
-
-    delaunayTri = []
-
-    pt = []
-
-    for t in triangleList:
-        pt.append((t[0], t[1]))
-        pt.append((t[2], t[3]))
-        pt.append((t[4], t[5]))
-```
-
-## 312 第三部分 ■ 人工智能应用
 
 ```python
 pt1 = (t[0], t[1])
@@ -9468,30 +10082,31 @@ if __name__ == '__main__' :
 
 ![](img/0af3630b4fb74ae50fd5239700832216_349_0.png)
 
-**图6.18：** 来自face0.jpeg文件的第一张人脸图像
+**图6.18：** 来自`face0.jpeg`文件的第一张人脸图像
 
 ![](img/0af3630b4fb74ae50fd5239700832216_349_1.png)
 
-**图6.19：** 来自face1.jpeg文件的第二张人脸图像
+**图6.19：** 来自`face1.jpeg`文件的第二张人脸图像
 
 ![](img/0af3630b4fb74ae50fd5239700832216_350_0.png)
 
-**图6.20：** face1.jpeg文件图像，其人脸已与face0.jpeg的人脸交换
+**图6.20：** `face1.jpeg`文件图像，其人脸已与`face0.jpeg`的人脸交换
 
-示例6.17是主程序FaceSwap2.py。它使用一个名为face1.jpeg的文件作为人脸模板，检测网络摄像头图像中的人脸，并将网络摄像头人脸与模板人脸进行交换。
+示例6.17是主程序`FaceSwap2.py`。它使用一个名为`face1.jpeg`的文件作为人脸模板，检测网络摄像头图像中的人脸，并将网络摄像头人脸与模板人脸进行交换。
 
 ### 示例 6.17  FACESWAP2.PY 程序
 
+
+
+# 示例 6.17：使用`dlib`和`OpenCV`进行人脸交换
+
+修改自：`https://raw.githubusercontent.com/Jacen789/simple_faceswap/master/faceswap.py`
+
+安装依赖：`pip install opencv-python, dlib`
+
+下载`dlib`人脸关键点检测模型：`shape_predictor_68_face_landmarks.dat.bz2`并解压，下载地址：`http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2`
+
 ```python
-#示例 6.17 使用dlib和OpenCV进行人脸交换
-#修改自：
-#https://raw.githubusercontent.com/Jacen789/simple_faceswap/master/faceswap.py
-
-#pip install opencv-python, dlib
-#下载dlib人脸关键点检测模型：shape_predictor_68_face_landmarks.dat.bz2
-#并解压
-#http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
-
 import os
 import cv2
 import dlib
@@ -9539,23 +10154,21 @@ def main():
         else:
             cv2.imshow('seamless_im', im2)
         if cv2.waitKey(1) == 27:
-```
+            break
 
-break
 cv2.destroyAllWindows()
 
 if __name__ == '__main__':
     main()
+```
 
-示例 6.17 使用了 FaceSwap_Utils 包，如示例 6.17a 所示。
+示例 6.17 使用了`FaceSwap_Utils`包，如示例 6.17a 所示。
 
-## 示例 6.17A：FACESWAP_UTILS.PY 程序
+## 示例 6.17A：`FACESWAP_UTILS.PY`程序
+
+修改自：`https://raw.githubusercontent.com/Jacen789/simple_faceswap/master/faceswap.py`
 
 ```python
-#示例 6.17a 用于示例 6.17 的 FaceSwap_Utils
-#修改自：
-#https://raw.githubusercontent.com/Jacen789/simple_faceswap/master/faceswap.py
-
 import os
 import cv2
 import dlib
@@ -9677,15 +10290,15 @@ def skin_color_adjustment(im1, im2, mask=None):
 
 ### 6.5.3 DeepFaceLab
 
-在计算机科学中，*深度伪造* 指的是使用深度学习神经网络生成虚假图像。这通常通过使用大量两个人的面部图像来训练深度学习神经网络模型，以学习特征并交换面部来实现。深度伪造极具争议性，因其在色情内容、名人照片/视频、虚假新闻、恶作剧等方面的使用而引起了广泛关注。
+在计算机科学中，*深度伪造*指的是使用深度学习神经网络生成虚假图像。这通常通过使用大量两个人的面部图像来训练深度学习神经网络模型，以学习特征并交换面部来实现。深度伪造极具争议性，因其在色情内容、名人照片/视频、虚假新闻、恶作剧等方面的使用而引起了广泛关注。
 
-DeepFaceLab 声称是创建深度伪造的领先软件。使用 DeepFaceLab，你可以替换面部或头部、使面部年轻化，甚至可以操纵某人的嘴唇。它甚至在 2020 年制作了一个逼真的伪造女王演讲，并在英国第四频道播出。详情请参见以下链接。
+`DeepFaceLab`声称是创建深度伪造的领先软件。使用`DeepFaceLab`，你可以替换面部或头部、使面部年轻化，甚至可以操纵某人的嘴唇。它甚至在 2020 年制作了一个逼真的伪造女王演讲，并在英国第四频道播出。详情请参见以下链接：
 
 ```
 https://github.com/iperov/DeepFaceLab
 ```
 
-有关 DeepFaceLab 的更多详细信息，请参见以下内容：
+有关`DeepFaceLab`的更多详细信息，请参见以下内容：
 
 ```
 https://arxiv.org/abs/2005.05535
@@ -9701,14 +10314,17 @@ https://github.com/topics/faceswap
 
 ### 6.6 人脸检测 Web 应用
 
-使用 Streamlit 库 (https://docs.streamlit.io/en/stable/)，你可以开发一个基于 Web 的人脸检测应用。
+使用`Streamlit`库（`https://docs.streamlit.io/en/stable/`），你可以开发一个基于 Web 的人脸检测应用。
 
 示例 6.18 展示了如何创建一个执行人脸检测的 Web 应用。它首先允许用户上传图像文件，然后通过点击“检测人脸”按钮执行人脸检测。
 
-## 示例 6.18：STREAMLITFACE.PY 程序
+## 示例 6.18：`STREAMLITFACE.PY`程序
+
+
+
+# 示例 6.18 使用 Streamlit 的人脸检测 Web 应用
 
 ```python
-#示例 6.18 使用 Streamlit 的人脸检测 Web 应用
 #pip install --upgrade protobuf
 #pip install streamlit
 
@@ -9768,7 +10384,7 @@ streamlit run StreamlitFace.py
 
 修改前面的 Python 程序，添加另一个“保存人脸”按钮，点击后将检测到人脸的图像保存到文件中。
 
-示例 6.19 是示例 6.18 的基于网络摄像头的版本。它还有三个滑块，允许用户调整 `scaleFactor`、`minNeighbours` 和 `minSize` 参数。这些参数会影响人脸检测的结果和准确性。此示例允许你使用网络摄像头文件或视频文件。你可以注释和取消注释相应的行，`return cv2.VideoCapture(0)` 和 `return cv2.VideoCapture('Roller Coaster.mp4')`。这里的 `Roller Coaster.mp4` 是一个你可以从此处下载的视频片段：
+示例 6.19 是示例 6.18 的基于网络摄像头的版本。它还有三个滑块，允许用户调整`scaleFactor`、`minNeighbours`和`minSize`参数。这些参数会影响人脸检测的结果和准确性。此示例允许你使用网络摄像头文件或视频文件。你可以注释和取消注释相应的行，`return cv2.VideoCapture(0)`和`return cv2.VideoCapture('Roller Coaster.mp4')`。这里的`Roller Coaster.mp4`是一个你可以从此处下载的视频片段：
 
 https://www.pexels.com/video/roller-coaster-852415/
 
@@ -9958,11 +10574,11 @@ streamlit run pencilsketch_webapp.py
 
 ![](img/0af3630b4fb74ae50fd5239700832216_363_0.png)
 
-**图 6.25：** `pencilsketch_webapp.py` 程序的输出
+**图 6.25：** `pencilsketch_webapp.py`程序的输出
 
 ## 练习 6.19
 
-修改前面的 Python 程序，添加滑块以调整 `cv2.GaussianBlur(img_invert, (21, 21),sigmaX=0, sigmaY=0)` 函数中的参数。评论结果。
+修改前面的 Python 程序，添加滑块以调整`cv2.GaussianBlur(img_invert, (21, 21),sigmaX=0, sigmaY=0)`函数中的参数。评论结果。
 
 **TensorFlow.js Facemesh** TensorFlow.js 是 Google 通过使用 JavaScript 将 Python 代码部署到网页应用的解决方案。以下是 TensorFlow.js Facemesh 仓库的 GitHub 网站，其中包含一个令人印象深刻的 Facemesh 示例。
 
@@ -9991,6 +10607,10 @@ pip install mediapipe
 使用 Mediapipe，你也可以检测人脸并生成人脸网格。示例 6.22 展示了一个简单的 Mediapipe 示例，用于检测文件中的人脸。
 
 ## 示例 6.22 Mediapipe Facemesh.py 程序
+
+
+
+# 示例 6.22 Mediapipe FaceMesh
 
 ```python
 #Example 6.22 mediapipe facemesh
@@ -10032,11 +10652,11 @@ for idx, file in enumerate(file_list):
 
 ## 练习 6.20
 
-修改之前的 Python 程序，在 `file_list = ['emotion10.jpeg']` 处，使其包含多个文件。运行程序并评论结果。
+修改之前的 Python 程序，在`file_list = ['emotion10.jpeg']`处，使其包含多个文件。运行程序并评论结果。
 
 示例 6.23 展示了一个简单的 Mediapipe 示例，用于在摄像头实时画面中检测人脸。
 
-## 示例 6.23 MEDIAPIPE FACEMESH WEBCAM.PY 程序
+## 示例 6.23 Mediapipe FaceMesh Webcam.py 程序
 
 ```python
 #Example 6.23 mediapipe facemesh from webcam feed
@@ -10091,9 +10711,9 @@ face_mesh.close()
 cap.release()
 ```
 
-**练习 6.21**
+## 练习 6.21
 
-修改之前的 Python 程序，并使用 `print()` 函数打印所有的人脸关键点及其对应位置。运行程序并评论结果。
+修改之前的 Python 程序，并使用`print()`函数打印所有的人脸关键点及其对应位置。运行程序并评论结果。
 
 ## 6.7 如何对抗人脸识别
 
@@ -10135,12 +10755,11 @@ https://www.survivopedia.com/6-ways-to-defeat-facial-recognition/
 - Q6.11. 什么是 Mediapipe 库？你可以用它实现什么？
 - Q6.12. 进行一次互联网搜索，了解更多关于如何对抗人脸识别的信息。
 
-# 第 7 章
-
-# 目标检测与图像分割
+# 第 7 章 目标检测与图像分割
 
 > “AI 不必是邪恶的才会毁灭人类——如果 AI 有一个目标，而人类恰好挡了路，它会理所当然地毁灭人类，甚至都不会去想，没有恶意。”
-—埃隆·马斯克（美国企业家、工业设计师和工程师）
+> 
+> —埃隆·马斯克（美国企业家、工业设计师和工程师）
 
 ## 章节大纲
 
@@ -10175,58 +10794,62 @@ R-CNN 是一种两步法，首先识别区域，然后使用卷积神经网络�
 
 R-CNN 是一系列用于解决目标定位和识别任务的技术，包括 R-CNN、Fast R-CNN、Faster R-CNN 以及最新的 Mask R-CNN。Facebook 的 Mesh R-CNN 也是一个很酷的实现，甚至可以预测每个检测到的对象的完整 3D 形状。
 
-R-CNN 由加州大学伯克利分校的 Ross Girshick 及其同事于 2013 年在一篇题为“用于精确目标检测和语义分割的丰富特征层次结构”的论文中提出。传统上，目标检测是通过滑动窗口完成的，即使用不同大小的滑动窗口扫描图像，试图找到窗口内是否有对象。如你所见，这个过程极其耗时。一种更高效的方法是选择性搜索，这是一种先进的算法，旨在合并相似的像素并找到图像中可能包含对象的区域。R-CNN 首先使用选择性搜索从图像中生成 2000 个区域，称为感兴趣区域（ROIs）。然后，它使用 CNN 从这些区域中提取特征，并通过使用支持向量机（SVM）分类器将特征分类为已知类别之一，来检查这些区域中是否包含任何对象。换句话说，R-CNN 将图像划分为 2000 个提议区域，并对每个区域进行图像分类。对于每个包含已知对象的区域，它会给该区域打上标签并放置一个框。在该区域周围。R-CNN在VOC-2012数据集和200类ILSVRC-2013目标检测数据集上取得了当时的最先进结果。
+R-CNN 由加州大学伯克利分校的 Ross Girshick 及其同事于 2013 年在一篇题为“用于精确目标检测和语义分割的丰富特征层次结构”的论文中提出。传统上，目标检测是通过滑动窗口完成的，即使用不同大小的滑动窗口扫描图像，试图找到窗口内是否有对象。如你所见，这个过程极其耗时。一种更高效的方法是选择性搜索，这是一种先进的算法，旨在合并相似的像素并找到图像中可能包含对象的区域。R-CNN 首先使用选择性搜索从图像中生成 2000 个区域，称为感兴趣区域（ROIs）。然后，它使用 CNN 从这些区域中提取特征，并通过使用支持向量机（SVM）分类器将特征分类为已知类别之一，来检查这些区域中是否包含任何对象。换句话说，R-CNN 将图像划分为 2000 个提议区域，并对每个区域进行图像分类。对于每个包含已知对象的区域，它会给该区域打上标签并放置一个框。在该区域周围。R-CNN 在 VOC-2012 数据集和 200 类 ILSVRC-2013 目标检测数据集上取得了当时的最先进结果。
 
-然而，R-CNN也非常慢。处理每张图像大约需要40到50秒，这使得它无法用于实时目标检测。
+然而，R-CNN 也非常慢。处理每张图像大约需要 40 到 50 秒，这使得它无法用于实时目标检测。
 
-Fast R-CNN同样由Ross Girshick提出，旨在减轻R-CNN的计算负担。它不再将图像分割成2000个区域并对每个区域运行CNN，而是首先对整张图像运行CNN，生成卷积特征图，然后使用ROI池化层将所有提议区域（区域提议）重塑为固定大小，以便输入全连接网络。因此，Fast R-CNN将每张图像的检测时间从40到50秒大幅减少到约2秒。然而，每张图像2秒对于实时检测来说仍然不够快。这时，Faster R-CNN登场了。
+Fast R-CNN 同样由 Ross Girshick 提出，旨在减轻 R-CNN 的计算负担。它不再将图像分割成 2000 个区域并对每个区域运行 CNN，而是首先对整张图像运行 CNN，生成卷积特征图，然后使用 ROI 池化层将所有提议区域（区域提议）重塑为固定大小，以便输入全连接网络。因此，Fast R-CNN 将每张图像的检测时间从 40 到 50 秒大幅减少到约 2 秒。然而，每张图像 2 秒对于实时检测来说仍然不够快。这时，Faster R-CNN 登场了。
 
-Faster R-CNN是Fast R-CNN的改进版本。它不再使用选择性搜索来生成感兴趣区域，而是使用区域提议网络（RPN），该网络以图像特征图作为输入，生成一组目标提议，每个提议输出一个目标得分。
+Faster R-CNN 是 Fast R-CNN 的改进版本。它不再使用选择性搜索来生成感兴趣区域，而是使用区域提议网络（RPN），该网络以图像特征图作为输入，生成一组目标提议，每个提议输出一个目标得分。
 
-Mask R-CNN基本上是Faster R-CNN的扩展。它构建在Faster R-CNN之上。除了每个目标的类别标签和边界框坐标外，Mask R-CNN还会返回目标掩码。
+Mask R-CNN 基本上是 Faster R-CNN 的扩展。它构建在 Faster R-CNN 之上。除了每个目标的类别标签和边界框坐标外，Mask R-CNN 还会返回目标掩码。
 
-Mesh R-CNN来自Facebook AI Research (FAIR)。Mesh R-CNN接收输入图像，预测图像中的目标实例，并推断其3D形状。Mesh R-CNN的实现基于Detectron2和PyTorch3D (https://github.com/facebookresearch/meshrcnn)。
+Mesh R-CNN 来自 Facebook AI Research (FAIR)。Mesh R-CNN 接收输入图像，预测图像中的目标实例，并推断其 3D 形状。Mesh R-CNN 的实现基于 Detectron2 和 PyTorch3D (https://github.com/facebookresearch/meshrcnn)。
 
 ## YOLO
 
-YOLO最初由Joseph Redmon和Ross Girshick于2015年开发，论文标题为“You Only Look Once: Unified, Real-Time Object Detection.”。YOLO使用一个从头到尾训练的单一神经网络来预测图像中的目标及其边界框和类别标签。它首先将图像分割成不重叠的NxN网格。然后，对于每个网格单元，如果边界框的中心落在该单元内，它就预测一个边界框。它还预测类别和置信度。YOLO使用一种称为*非极大值抑制*的技术，通过返回概率最大的框并抑制附近概率非最大的框来移除重叠的框。YOLO精度较低，不擅长检测小目标，但YOLO比其他目标检测算法快几个数量级。YOLO能够以每秒45帧的速度显著处理图像，对于速度优化版本的模型，最高可达每秒155帧。YOLO有四个官方版本：v1、v2、v3和v4。
+YOLO 最初由 Joseph Redmon 和 Ross Girshick 于 2015 年开发，论文标题为“You Only Look Once: Unified, Real-Time Object Detection.”。YOLO 使用一个从头到尾训练的单一神经网络来预测图像中的目标及其边界框和类别标签。它首先将图像分割成不重叠的 NxN 网格。然后，对于每个网格单元，如果边界框的中心落在该单元内，它就预测一个边界框。它还预测类别和置信度。YOLO 使用一种称为*非极大值抑制*的技术，通过返回概率最大的框并抑制附近概率非最大的框来移除重叠的框。YOLO 精度较低，不擅长检测小目标，但 YOLO 比其他目标检测算法快几个数量级。YOLO 能够以每秒 45 帧的速度显著处理图像，对于速度优化版本的模型，最高可达每秒 155 帧。YOLO 有四个官方版本：v1、v2、v3 和 v4。
 
 ## SSD
 
-SSD由Wei Liu及其同事于2016年开发，论文标题为“SSD: Single Shot MultiBox Detector”。与YOLO不同，SSD不将图像分割成任意大小的网格，而是利用卷积神经网络的金字塔特征层次结构来高效检测各种尺寸的目标。SSD有两个组成部分：特征提取网络和检测网络。特征提取网络通常是一个预训练的图像分类网络，用作特征提取器，例如在ImageNet上训练的ResNet。检测网络只是添加到此特征提取网络的一个或多个卷积层。检测网络的输出是目标的边界框和类别。
+SSD 由 Wei Liu 及其同事于 2016 年开发，论文标题为“SSD: Single Shot MultiBox Detector”。与 YOLO 不同，SSD 不将图像分割成任意大小的网格，而是利用卷积神经网络的金字塔特征层次结构来高效检测各种尺寸的目标。SSD 有两个组成部分：特征提取网络和检测网络。特征提取网络通常是一个预训练的图像分类网络，用作特征提取器，例如在 ImageNet 上训练的 ResNet。检测网络只是添加到此特征提取网络的一个或多个卷积层。检测网络的输出是目标的边界框和类别。
 
-表7.1比较了不同的目标检测算法。
+表 7.1 比较了不同的目标检测算法。
 
-**表7.1：不同目标检测算法的比较**
+**表 7.1：不同目标检测算法的比较**
 
 | 算法 | 特点 | 每张图像预测时间 | 优缺点 |
 | :--- | :--- | :--- | :--- |
-| R-CNN | 使用选择性搜索从每张图像生成2000个区域，并使用CNN从每个区域提取特征。 | 40到50秒 | 精确但慢。计算时间长，并且使用三个不同的模型进行预测。不适合实时检测。 |
-| Fast R-CNN | 仅对图像使用一次CNN提取特征图，并在特征图上使用选择性搜索来检测目标。 | 2.3秒 | 对于实时检测来说计算时间仍然较长。选择性搜索较慢。 |
-| Faster R-CNN | 使用RPN提取特征。RPN快得多。 | 0.2秒 | 非常精确且速度合理。 |
-| Mask R-CNN | 构建在Faster R-CNN之上；不仅返回目标类别、标签、边界框，还返回其掩码。 | 0.2秒 | 非常精确且带有目标掩码。 |
-| YOLO | 将图像分割成网格，并使用单一神经网络预测图像中的目标 | 0.02秒 | 精度较低但非常快。 |
-| SSD | 使用预训练的特征提取网络和检测网络来检测目标。 | 0.02秒 | 精度较低但非常快。 |
+| R-CNN | 使用选择性搜索从每张图像生成 2000 个区域，并使用 CNN 从每个区域提取特征。 | 40 到 50 秒 | 精确但慢。计算时间长，并且使用三个不同的模型进行预测。不适合实时检测。 |
+| Fast R-CNN | 仅对图像使用一次 CNN 提取特征图，并在特征图上使用选择性搜索来检测目标。 | 2.3 秒 | 对于实时检测来说计算时间仍然较长。选择性搜索较慢。 |
+| Faster R-CNN | 使用 RPN 提取特征。RPN 快得多。 | 0.2 秒 | 非常精确且速度合理。 |
+| Mask R-CNN | 构建在 Faster R-CNN 之上；不仅返回目标类别、标签、边界框，还返回其掩码。 | 0.2 秒 | 非常精确且带有目标掩码。 |
+| YOLO | 将图像分割成网格，并使用单一神经网络预测图像中的目标。 | 0.02 秒 | 精度较低但非常快。 |
+| SSD | 使用预训练的特征提取网络和检测网络来检测目标。 | 0.02 秒 | 精度较低但非常快。 |
 
-总之，如果你追求精确的目标检测，选择Faster R-CNN或Mask R-CNN；如果你追求快速的目标检测，选择YOLO或SSD。事实上，YOLO和SSD的变体可以达到与Faster R-CNN相当的精度；有关详细的精度比较，请参阅以下文章：
+总之，如果你追求精确的目标检测，选择 Faster R-CNN 或 Mask R-CNN；如果你追求快速的目标检测，选择 YOLO 或 SSD。事实上，YOLO 和 SSD 的变体可以达到与 Faster R-CNN 相当的精度；有关详细的精度比较，请参阅以下文章：
+
 https://jonathan-hui.medium.com/object-detection-speed-and-accuracy-comparison-faster-r-cnn-r-fcn-ssd-and-yolo-5425656ae359
 
 ## 7.2 使用预训练模型进行目标检测
 
-目标检测可以使用预训练模型或定制训练模型来完成。预训练模型是在大型目标图像数据集上训练的，例如COCO图像数据集 (https://cocodataset.org/)。
+目标检测可以使用预训练模型或定制训练模型来完成。预训练模型是在大型目标图像数据集上训练的，例如 COCO 图像数据集 (https://cocodataset.org/)。
 
-### 7.2.1 使用OpenCV进行目标检测
+### 7.2.1 使用 OpenCV 进行目标检测
 
-OpenCV是使用最广泛的目标检测工具。要使用OpenCV，首先需要安装该库。
+OpenCV 是使用最广泛的目标检测工具。要使用 OpenCV，首先需要安装该库。
 
 ```
 pip install opencv-python
 ```
 
-OpenCV可以通过使用形状、轮廓、颜色或Haar级联代码来检测目标。
-示例7.1是一个简单的Python圆形检测代码。它首先从名为ball.jpeg的文件读取图像，转换为灰度图，然后使用cv2.HoughCircles()函数检测圆形。图像文件ball.jpeg再次来自http://www.pexels.com。
 
-```
+
+OpenCV可以通过使用形状、轮廓、颜色或Haar级联代码来检测目标。
+
+示例7.1是一个简单的Python圆形检测代码。它首先从名为`ball.jpeg`的文件读取图像，转换为灰度图，然后使用`cv2.HoughCircles()`函数检测圆形。图像文件`ball.jpeg`再次来自http://www.pexels.com。
+
+```python
 #示例7.1 圆形检测
 import cv2
 
@@ -10260,7 +10883,7 @@ cv2.imshow('Circle Detection',img)
 
 ### 示例7.2 OPENCV2.PY程序
 
-```
+```python
 #示例7.2 形状检测
 import cv2
 import numpy as np
@@ -10276,7 +10899,7 @@ cnts, _ = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SI
 cnts = np.array(cnts)[[cv2.contourArea(c)>10 for c in cnts]]
 ```
 
-```
+```python
 for c in cnts:
     area = cv2.contourArea(c)
     if area > 10:
@@ -10305,7 +10928,7 @@ cv2.waitKey(0)
 
 ### 示例7.2A OPENCV2A.PY程序
 
-```
+```python
 #示例7.2a 使用OpenCV识别和绘制轮廓
 import cv2
 import numpy as np
@@ -10314,7 +10937,9 @@ image = cv2.imread('shapes.jpeg')
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 ```
 
+```python
 edged = cv2.Canny(gray, 30, 200)
+
 contours, hierarchy = cv2.findContours(edged,
     cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
 
@@ -10323,8 +10948,10 @@ print("Number of Contours found = " + str(len(contours)))
 # contourIdx=-1 signifies drawing all contours  3: thickness
 cv2.drawContours(image=image, contours=contours, contourIdx=-1,
     color=(0, 255, 0), thickness=2, lineType=cv2.LINE_AA)
+
 cv2.imshow('Contours', image)
 cv2.waitKey(0)
+```
 
 ## 练习 7.3
 
@@ -10429,14 +11056,17 @@ YOLO 是最受欢迎的物体检测库之一。你可以使用 YOLO 检测 20 �
 
 https://github.com/pjreddie/darknet
 
-示例 7.5 是一个简单的 Python YOLO 程序，适用于 YOLOv3 和 YOLOv4。它修改自这个 GitHub 仓库：https://github.com/iArunava/YOLOv3-Object-Detection-with-OpenCV。它有两个文件：yolov3.py 和 yolo_util.py。要运行此程序，你还需要从以下链接下载 YOLOv3 权重、CFG 和 COCO 标签文件，并将它们保存到名为 yolov3-coco 的子文件夹中：
+示例 7.5 是一个简单的 Python YOLO 程序，适用于 YOLOv3 和 YOLOv4。它修改自这个 GitHub 仓库：https://github.com/iArunava/YOLOv3-Object-Detection-with-OpenCV。它有两个文件：`yolov3.py` 和 `yolo_util.py`。要运行此程序，你还需要从以下链接下载 YOLOv3 权重、CFG 和 COCO 标签文件，并将它们保存到名为 `yolov3-coco` 的子文件夹中：
 
 https://pjreddie.com/media/files/yolov3.weights
+
 https://github.com/pjreddie/darknet/blob/master/cfg/yolov3.cfg
+
 https://github.com/pjreddie/darknet/blob/master/data/coco.names
+
 https://github.com/iArunava/YOLOv3-Object-Detection-with-OpenCV/blob/master/yolov3-coco/coco-labels
 
-这是 yolov3.py 程序。
+这是 `yolov3.py` 程序。
 
 ```python
 #Example 7.5 YOLOv3 Detection
@@ -10485,8 +11115,11 @@ cv.destroyAllWindows()
 
 这是 `yolo_utils.py` 程序：
 
+
+
+# 示例 7.5：`yolo_utils.py`
+
 ```python
-#Example 7.5 yolo_utils.py
 import numpy as np
 import argparse
 import cv2 as cv
@@ -10565,60 +11198,80 @@ def infer_image(net, layer_names, height, width, img, colors, labels, FLAGS,
 ```
 
 ## 从输出层获取输出
+
+```python
 start = time.time()
+
 outs = net.forward(layer_names)
+
 end = time.time()
 
 if FLAGS.show_time:
+
     print("[INFO] YOLOv3 took {:6f} seconds".format(end - start))
+```
 
-# 生成边界框、置信度和类别ID
+生成边界框、置信度和类别ID：
+
+```python
 boxes, confidences, classids = generate_boxes_confidences_classids(outs, height, width, FLAGS.confidence)
+```
 
-# 应用非极大值抑制以抑制重叠的边界框
+应用非极大值抑制以抑制重叠的边界框：
+
+```python
 idxs = cv.dnn.NMSBoxes(boxes, confidences, FLAGS.confidence, FLAGS.threshold)
 
 if boxes is None or confidences is None or idxs is None or classids is None:
-    raise '[ERROR] Required variables are set to None before drawing boxes on images.'
 
-# 在图像上绘制标签和边界框
+    raise '[ERROR] Required variables are set to None before drawing boxes on images.'
+```
+
+在图像上绘制标签和边界框：
+
+```python
 img = draw_labels_and_boxes(img, boxes, confidences, classids, idxs, colors, labels)
 
 return img, boxes, confidences, classids, idxs
+```
 
-### 练习 7.6
+## 练习 7.6
 
 修改示例 7.5 的 Python 程序，使其使用 YOLOv3-Tiny 模型进行目标检测。评论其准确性和速度。你可以从这里获取 YOLOv3-Tiny 模型的权重和 CFG 文件：
 
-https://pjreddie.com/media/files/yolov3-tiny.weights
-https://github.com/pjreddie/darknet/blob/master/cfg/yolov3-tiny.cfg
+- https://pjreddie.com/media/files/yolov3-tiny.weights
+- https://github.com/pjreddie/darknet/blob/master/cfg/yolov3-tiny.cfg
 
-### 练习 7.7
+## 练习 7.7
 
 修改示例 7.5 的 Python 程序，使其使用 YOLOv4 模型进行目标检测。评论其准确性和速度。你可以从这里获取 YOLOv4 模型的权重和 CFG 文件：
 
-https://github.com/AlexeyAB/darknet/releases/download/darknet_yolo_v3_optimal/yolov4.weights
-https://raw.githubusercontent.com/AlexeyAB/darknet/master/cfg/yolov4.cfg
+- https://github.com/AlexeyAB/darknet/releases/download/darknet_yolo_v3_optimal/yolov4.weights
+- https://raw.githubusercontent.com/AlexeyAB/darknet/master/cfg/yolov4.cfg
 
 有关 YOLOv4 的更多详情，请参阅以下内容：
-https://github.com/AlexeyAB/darknet
+
+- https://github.com/AlexeyAB/darknet
 
 **PySimpleGUI-YOLO** 你也可以使用 PySimpleGUI 库来创建 YOLO 目标检测程序；参见图 7.4 中的现成示例。
 
-![](img/0af3630b4fb74ae50fd5239700832216_384_0.png)
+![图 7.4：PySimpleGUI-YOLO 项目的 GitHub 网站](img/0af3630b4fb74ae50fd5239700832216_384_0.png)
 
 **图 7.4：** PySimpleGUI-YOLO 项目的 GitHub 网站
+
 （来源：https://github.com/PySimpleGUI/PySimpleGUI-YOLO）
 
 有关使用 PySimpleGUI 库的更多示例，请参阅以下内容：
-https://pysimplegui.readthedocs.io/en/latest/
+
+- https://pysimplegui.readthedocs.io/en/latest/
 
 ## 7.2.3 使用 OpenCV 和深度学习进行目标检测
 
 示例 7.6 是一个使用 OpenCV 和深度学习神经网络的目标检测 Python 程序。它使用 OpenCV 加载 MobileNet SSD 深度学习模型，从网络摄像头图像中检测 20 种不同的物体。
 
 你需要从这里下载 MobileNet SSD 模型文件 `MobileNetSSD_deploy.prototxt` 和 `MobileNetSSD_deploy.caffemodel`：
-https://github.com/TheNsBhasin/DNN_Object_Detection/
+
+- https://github.com/TheNsBhasin/DNN_Object_Detection/
 
 在程序中，这是指定深度学习模型文件和检测置信度：
 
@@ -10736,7 +11389,8 @@ vs.stop()
 
 以下是示例输出：
 
-### 练习 7.8
+## 练习 7.8
+
 修改前面的 Python 程序，添加一个用于调整不同置信度水平的滑块。评论其准确性。
 
 ## 7.2.4 使用 TensorFlow、ImageAI、Mask RNN、PixelLib、Gluon 进行目标检测
@@ -10745,31 +11399,45 @@ vs.stop()
 
 ### TensorFlow 目标检测
 
-你也可以使用 TensorFlow 进行目标检测。以下链接展示了使用 TensorFlow 2 进行目标检测的 GitHub 网站。
-https://github.com/TannerGilbert/Tensorflow-Object-Detection-with-Tensorflow-2.0
-更多详情也可从这里获取：
-https://gilberttanner.com/blog/object-detection-with-tensorflow-2
-还有一个关于使用 TensorFlow 2 进行目标检测的 Google Colab 教程供你尝试；请参阅以下链接。
-https://colab.research.google.com/github/tensorflow/models/blob/master/research/object_detection/colab_tutorials/object_detection_tutorial.ipynb
+你也可以使用 TensorFlow 进行目标检测。以下链接展示了使用 TensorFlow 2 进行目标检测的 GitHub 网站：
 
-### 练习 7.9
+- https://github.com/TannerGilbert/Tensorflow-Object-Detection-with-Tensorflow-2.0
+
+更多详情也可从这里获取：
+
+- https://gilberttanner.com/blog/object-detection-with-tensorflow-2
+
+还有一个关于使用 TensorFlow 2 进行目标检测的 Google Colab 教程供你尝试；请参阅以下链接：
+
+- https://colab.research.google.com/github/tensorflow/models/blob/master/research/object_detection/colab_tutorials/object_detection_tutorial.ipynb
+
+## 练习 7.9
+
+
+
 从网络浏览器中，使用前面显示的 URL 找到 Google Colab 教程，在你自己的 Google Colab 账户中创建一个副本，在不同的图像上运行该程序，并评论其准确性。
 
 以下链接展示了一个有趣的示例代码，用于通过网络摄像头使用 TensorFlow 目标检测。
-https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/auto_examples/object_detection_camera.html
+
+`https://tensorflow-object-detection-api-tutorial.readthedocs.io/en/latest/auto_examples/object_detection_camera.html`
 
 ### 练习 7.10
+
 将前面的示例代码保存到一个 Python 文件中，在不同的物体上运行该程序，并评论其准确性和速度。
 
 ### ImageAI 目标检测
 
 ImageAI 是一个基于 TensorFlow 1.x 版本构建的目标检测库。更多详情请参阅以下链接：
-https://imageai.readthedocs.io/en/latest/
-https://github.com/OlafenwaMoses/ImageAI
+
+`https://imageai.readthedocs.io/en/latest/`
+
+`https://github.com/OlafenwaMoses/ImageAI`
 
 示例 7.7 展示了一些使用 ImageAI 库进行目标检测的简单代码。如你所见，它只有八行代码。它基于 ResNet50 深度学习神经网络。你需要从这里下载 ResNet50 库：
-https://github.com/OlafenwaMoses/ImageAI/releases/download/essentials-v5/resnet50_imagenet_tf.2.0.h5
-https://github.com/OlafenwaMoses/ImageAI/releases/download/1.0/resnet50_coco_best_v2.0.1.h5
+
+`https://github.com/OlafenwaMoses/ImageAI/releases/download/essentials-v5/resnet50_imagenet_tf.2.0.h5`
+
+`https://github.com/OlafenwaMoses/ImageAI/releases/download/1.0/resnet50_coco_best_v2.0.1.h5`
 
 ```python
 # 示例 7.7 使用 ImageAI 进行目标检测
@@ -10793,8 +11461,10 @@ print(t1)
 ```
 
 ### 练习 7.11
+
 修改前面的 Python 程序以使用 YOLOv3 模型；参见此处可下载的模型文件。运行该程序并评论其准确性和速度。
-https://github.com/OlafenwaMoses/ImageAI/releases/download/1.0/yolo.h5/
+
+`https://github.com/OlafenwaMoses/ImageAI/releases/download/1.0/yolo.h5/`
 
 ## 示例 7.8 IMAGEAI2.PY 程序
 
@@ -10854,7 +11524,8 @@ cv2.imshow(window_name, image)
 ## 练习 7.12
 
 修改前面的 Python 程序，使用 YOLOv3-Tiny 模型；请参阅此处的模型文件进行下载。运行程序并评论其准确性和速度。
-https://github.com/OlafenwaMoses/ImageAI/releases/download/1.0/yolo-tiny.h5/
+
+`https://github.com/OlafenwaMoses/ImageAI/releases/download/1.0/yolo-tiny.h5/`
 
 示例 7.9 是早期程序的网络摄像头版本。
 
@@ -10886,7 +11557,8 @@ video_path = detector.detectObjectsFromVideo(camera_input=camera,
 ## MaskRCNN 目标检测
 
 MaskRCNN 也是一个流行的用于目标检测的 Python 库。它基于 Mask R-CNN 算法；有关更多详细信息，请参阅以下 GitHub 站点：
-https://github.com/matterport/Mask_RCNN/
+
+`https://github.com/matterport/Mask_RCNN/`
 
 要使用它，您需要先安装它，以及它所依赖的 scikit-image，方法是输入以下命令：
 
@@ -10896,7 +11568,7 @@ pip install mrcnn scikit-image
 
 示例 7.10 是使用 MaskRCNN 库进行目标检测的代码。它基于以下内容修改而来：
 
-https://machinelearningmastery.com/how-to-perform-object-detection-in-photographs-with-mask-r-cnn-in-keras/
+`https://machinelearningmastery.com/how-to-perform-object-detection-in-photographs-with-mask-r-cnn-in-keras/`
 
 请注意，此示例需要 TensorFlow 版本 1。
 
@@ -11008,12 +11680,16 @@ cv2.imshow('image', image)
 
 ## 示例 7.11 MASK R-CNN WEBCAM.PY 程序
 
-```python
-# 示例 7.11 使用 MaskRCNN 从实时网络摄像头源进行目标检测
-# 基于以下内容修改：
-# https://machinelearningmastery.com/how-to-perform-object-detection-in-photographs-with-mask-r-cnn-in-keras/
-# 使用预训练 coco 模型进行推理的示例
 
+
+# 示例 7.11 使用 MaskRCNN 从实时网络摄像头源进行目标检测
+
+基于以下内容修改：  
+https://machinelearningmastery.com/how-to-perform-object-detection-in-photographs-with-mask-r-cnn-in-keras/
+
+使用预训练 coco 模型进行推理的示例。
+
+```python
 from keras.preprocessing.image import load_img
 from keras.preprocessing.image import img_to_array
 from mrcnn.config import Config
@@ -11029,10 +11705,12 @@ import imutils
 import colorsys
 import random
 import os
+```
 
-# 从磁盘加载类别标签名称，每行一个标签
-#内容似乎不正确
-#CLASS_NAMES = open('coco_labels.txt').read().strip().split("\n")
+从磁盘加载类别标签名称，每行一个标签（内容似乎不正确）：
+
+```python
+# CLASS_NAMES = open('coco_labels.txt').read().strip().split("\n")
 ```
 
 ## 7.2.5 使用 Colab OpenCV 进行目标检测
@@ -11123,7 +11801,7 @@ img = gcv.utils.viz.cv_plot_bbox(frame, bounding_boxes[0], scores[0], class_IDs[
 gcv.utils.viz.cv_plot_image(img)
 ```
 
-# 练习 7.16
+## 练习 7.16
 
 修改前面的 Python 程序，并使用不同的模型，例如 YOLOv3，如下所示：
 
@@ -11149,28 +11827,37 @@ CLASS_NAMES = ['BG', 'person', 'bicycle', 'car', 'motorcycle', 'airplane',
                'keyboard', 'cell phone', 'microwave', 'oven', 'toaster',
                'sink', 'refrigerator', 'book', 'clock', 'vase', 'scissors',
                'teddy bear', 'hair drier', 'toothbrush']
-#
-# 为每个类别标签生成随机（但视觉上可区分）的颜色
-# （感谢 Matterport Mask R-CNN 提供的方法！）
+```
+
+为每个类别标签生成随机（但视觉上可区分）的颜色（感谢 Matterport Mask R-CNN 提供的方法！）：
+
+```python
 hsv = [(i / len(CLASS_NAMES), 1, 1.0) for i in range(len(CLASS_NAMES))]
 COLORS = list(map(lambda c: colorsys.hsv_to_rgb(*c), hsv))
 random.seed(42)
 random.shuffle(COLORS)
+```
 
+定义测试配置：
 
-# 定义测试配置
+```python
 class TestConfig(Config):
     NAME = "test"
     GPU_COUNT = 1
     IMAGES_PER_GPU = 1
     NUM_CLASSES = 1 + 80
+```
 
-# 定义模型
+定义模型并加载 coco 模型权重：
+
+```python
 rcnn = MaskRCNN(mode='inference', model_dir='./', config=TestConfig())
-# 加载 coco 模型权重
 rcnn.load_weights('mask_rcnn_coco.h5', by_name=True)
+```
 
-# 读取视频
+读取视频：
+
+```python
 cap = cv2.VideoCapture(0)
 vf='./Vehicle Detection/vehicle-detection-master/examples/PedalPostIncident20200821.mp4'
 #cap = cv2.VideoCapture(vf)
@@ -11178,7 +11865,11 @@ vf='./Vehicle Detection/vehicle-detection-master/examples/PedalPostIncident20200
 #    ok, image = cap.read()
 #    if not ok:
 #        break
+```
 
+执行目标检测：
+
+```python
 while True:
     # image = cv2.imread("images/3ft.jpg")
     image = cv2.imread("./apple.jpeg")
@@ -11198,13 +11889,11 @@ while True:
         # 可视化对象的像素级掩码
         image = visualize.apply_mask(image, mask, color, alpha=0.5)
 
-    # 将图像转换回 BGR，以便我们可以使用 OpenCV 的绘图
-    # 函数
+    # 将图像转换回 BGR，以便我们可以使用 OpenCV 的绘图函数
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
     # 遍历预测的分数和类别标签
     for i in range(0, len(r["scores"])):
-        # 提取边界框信息、类别 ID、标签、
-        # 预测概率和可视化颜色
+        # 提取边界框信息、类别 ID、标签、预测概率和可视化颜色
         (startY, startX, endY, endX) = r["rois"][i]
         classID = r["class_ids"][i]
         label = CLASS_NAMES[classID]
@@ -11234,11 +11923,11 @@ cv2.destroyAllWindows()
 
 ![](img/0af3630b4fb74ae50fd5239700832216_401_1.png)
 
-图 7.9：第 5 节代码，使用 ImageAI 库对名为 photo.jpg 的图像文件执行目标检测
+图 7.9：第 5 节代码，使用 ImageAI 库对名为 `photo.jpg` 的图像文件执行目标检测
 
 ## 练习 7.17
 
-登录你的 Google Colab 账户，并上传 Camera_Capture.ipynb 文件。运行该程序并评论结果。
+登录你的 Google Colab 账户，并上传 `Camera_Capture.ipynb` 文件。运行该程序并评论结果。
 
 ## 7.3 使用自定义训练模型进行目标检测
 
@@ -11276,6 +11965,8 @@ pip install icrawler
 
 ### 步骤 3
 
+
+
 要创建数据集 XML 文件，你需要将你拥有的图像分类为正样本图像和负样本图像。正样本图像是包含你想要预测的目标的图像，负样本图像是不包含你想要预测的目标的图像。示例 7.13 展示了如何从 Bing 图片网站搜索和下载正样本图像（水獭）以及负样本图像（非水獭）。
 
 ```
@@ -11299,7 +11990,7 @@ for c in classes:
     number = number + number
 ```
 
-运行程序后，你将看到创建了两个文件夹：一个用于正样本图像的 p 文件夹和一个用于负样本图像的 n 文件夹。假设你当前的文件夹是 E:/Chapter 7/，以下是文件结构：
+运行程序后，你将看到创建了两个文件夹：一个用于正样本图像的 `p` 文件夹和一个用于负样本图像的 `n` 文件夹。假设你当前的文件夹是 `E:/Chapter 7/`，以下是文件结构：
 
 ```
 E:/Chapter 7/
@@ -11315,7 +12006,7 @@ E:/Chapter 7/
 
 ### 步骤 4
 
-打开 Cascade-Trainer-GUI 程序，并将当前文件夹路径 E:/Chapter 7/ 粘贴到样本文件夹位置。同时，请计算负样本图像的数量并将其填入负样本图像计数中，如图 7.10 所示。然后单击“开始”按钮进行训练并生成水獭 Haar 级联代码。
+打开 Cascade-Trainer-GUI 程序，并将当前文件夹路径 `E:/Chapter 7/` 粘贴到样本文件夹位置。同时，请计算负样本图像的数量并将其填入负样本图像计数中，如图 7.10 所示。然后单击“开始”按钮进行训练并生成水獭 Haar 级联代码。
 
 ## 第 7 章 ■ 目标检测与图像分割 371
 
@@ -11403,11 +12094,11 @@ https://github.com/Microsoft/VoTT/releases
 
 ![](img/0af3630b4fb74ae50fd5239700832216_406_0.png)
 
-然后你将被带到新的项目设置页面，如图 7.12 所示。在显示名称中输入 **Annotations**。然后单击“添加连接”按钮进行源连接。
+然后你将被带到新的项目设置页面，如图 7.12 所示。在显示名称中输入 `Annotations`。然后单击“添加连接”按钮进行源连接。
 
-然后你将被带到连接设置页面，如图 7.13 所示。选择 Skin Cancer 作为显示名称，选择 Local File System 作为提供程序，并选择 `TrainYourOwnYOLO/Data/Source_Images/Training_Images` 文件夹作为文件夹路径。单击绿色的“保存连接”按钮以保存设置。
+然后你将被带到连接设置页面，如图 7.13 所示。选择 `Skin Cancer` 作为显示名称，选择 `Local File System` 作为提供程序，并选择 `TrainYourOwnYOLO/Data/Source_Images/Training_Images` 文件夹作为文件夹路径。单击绿色的“保存连接”按钮以保存设置。
 
-这将使你返回到项目设置页面，如图 7.12 所示。为源连接和目标连接都选择 Skin Cancer。单击页面底部的绿色“保存项目”按钮以保存项目设置。
+这将使你返回到项目设置页面，如图 7.12 所示。为源连接和目标连接都选择 `Skin Cancer`。单击页面底部的绿色“保存项目”按钮以保存项目设置。
 
 ## 第三部分 ■ AI 应用 374
 
@@ -11500,13 +12191,13 @@ https://github.com/OlafenwaMoses/ImageAI/blob/master/imageai/Detection/Custom/CU
 
 ### 7.4.1 目标尺寸和距离检测
 
-让我们首先从目标尺寸和距离检测开始。使用网络摄像头，你可以轻松检测目标尺寸、距离和速度。这在现实生活中可能有许多应用。图7.15展示了简单的相机成像系统以及物体高度（H）、物体距离（D）、图像高度（h）和焦距（f）之间的关系。
+让我们首先从目标尺寸和距离检测开始。使用网络摄像头，你可以轻松检测目标尺寸、距离和速度。这在现实生活中可能有许多应用。图7.15展示了简单的相机成像系统以及物体高度（`H`）、物体距离（`D`）、图像高度（`h`）和焦距（`f`）之间的关系。
 
-如果我们知道物体高度（H）、物体距离（D）和图像高度（h），我们就可以计算焦距（f）。一旦我们知道焦距（f），如果我们知道物体距离（D），我们就可以计算物体高度（H），或者如果我们知道物体高度（H），我们就可以计算物体距离（D）。
+如果我们知道物体高度（`H`）、物体距离（`D`）和图像高度（`h`），我们就可以计算焦距（`f`）。一旦我们知道焦距（`f`），如果我们知道物体距离（`D`），我们就可以计算物体高度（`H`），或者如果我们知道物体高度（`H`），我们就可以计算物体距离（`D`）。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_410_0.png)
 
-图7.15：简单的相机成像系统以及物体高度（H）、物体距离（D）、图像高度（h）和焦距（f）之间的关系。
+图7.15：简单的相机成像系统以及物体高度（`H`）、物体距离（`D`）、图像高度（`h`）和焦距（`f`）之间的关系。
 
 示例7.15展示了一个简单的Python程序，用于计算网络摄像头的焦距。它使用一张标准A4纸（210×297毫米）在1040毫米的距离处来计算相机焦距。
 
@@ -11587,15 +12278,18 @@ cv2.destroyAllWindows()
 **图7.16：** 检测到的A4纸掩码（左），以像素为单位的A4纸宽度和高度，以及以毫米为单位计算的焦距（右）
 
 一旦你知道了网络摄像头的焦距，你就能计算出A4纸到网络摄像头的距离。
+
 示例7.16展示了一个简单的Python程序，用于计算A4纸到网络摄像头的距离。
 
 ## 示例7.16 GETWEBCAMDISTANCE.PY程序
 
-```python
-# 示例7.16
-# 使用一张标准A4纸（210 x 297毫米），在1040毫米距离处，
-# 计算相机焦距
 
+
+# 示例 7.16
+
+使用一张标准 A4 纸（210 x 297 毫米），在 1040 毫米距离处，计算相机焦距。
+
+```python
 import cv2
 import imutils
 
@@ -11640,6 +12334,23 @@ while True:
         text = "宽度: {:0.1f} 高度: {:0.1f} 像素".format(w,h)
         cv2.putText(frame, text, (x, y-20), cv2.FONT_HERSHEY_SIMPLEX,
         0.5, (0,0,255), 2)
+
+        text = "距离：{:0.1f}mm".format(D)
+        cv2.putText(frame, text, (x, y-5), cv2.FONT_HERSHEY_SIMPLEX,
+        0.5, (0,0,255), 2)
+
+    # 在窗口中显示帧
+    cv2.imshow('Webcam', frame)
+
+    # 等待 Esc 键停止
+    if cv2.waitKey(33) == 27:
+        break
+
+# 关闭已打开的摄像头
+cap.release()
+
+# 释放任何关联的内存使用
+cv2.destroyAllWindows()
 ```
 
 ## 7.4.2 使用 OpenCV 进行目标跟踪
@@ -11648,7 +12359,7 @@ while True:
 
 ### 使用 OpenCV 进行单目标跟踪
 
-示例 7.17 展示了一个使用鼠标选择感兴趣区域（ROI）进行单目标跟踪的例子。该示例修改自 https://www.learnopencv.com/object-tracking-using-opencv-cpp-python/。它首先打开网络摄像头，读取一帧图像，等待你选择一个 ROI，然后使用 OpenCV 的跟踪器执行目标跟踪。此程序仅适用于单目标跟踪。
+示例 7.17 展示了一个使用鼠标选择感兴趣区域（ROI）进行单目标跟踪的例子。该示例修改自 `https://www.learnopencv.com/object-tracking-using-opencv-cpp-python/`。它首先打开网络摄像头，读取一帧图像，等待你选择一个 ROI，然后使用 OpenCV 的跟踪器执行目标跟踪。此程序仅适用于单目标跟踪。
 
 #### 示例 7.17 WEBCAM OBJECTTRACKING ROI.PY 程序
 
@@ -11721,13 +12432,13 @@ cv2.destroyAllWindows()
 
 以下是更多关于目标跟踪的示例：
 
-- https://www.pyimagesearch.com/2018/07/23/simple-object-tracking-with-opencv/
-- https://www.pyimagesearch.com/2018/07/30/opencv-object-tracking/
-- https://learnopencv.com/object-tracking-using-opencv-cpp-python/
+- `https://www.pyimagesearch.com/2018/07/23/simple-object-tracking-with-opencv/`
+- `https://www.pyimagesearch.com/2018/07/30/opencv-object-tracking/`
+- `https://learnopencv.com/object-tracking-using-opencv-cpp-python/`
 
 ### 使用 OpenCV 进行多目标跟踪
 
-示例 7.18 展示了一个使用鼠标选择感兴趣区域进行多目标跟踪的例子。该示例修改自 https://stackoverflow.com/questions/54730427/multi-object-tracking-initialization-in-opencv-using-multitracker-object。在此程序中，你按下 S 键在网络摄像头图像上选择一个 ROI，按下 R 键清除所有选择。
+示例 7.18 展示了一个使用鼠标选择感兴趣区域进行多目标跟踪的例子。该示例修改自 `https://stackoverflow.com/questions/54730427/multi-object-tracking-initialization-in-opencv-using-multitracker-object`。在此程序中，你按下 S 键在网络摄像头图像上选择一个 ROI，按下 R 键清除所有选择。
 
 #### 示例 7.18 OBJECTOPENCV.PY 程序
 
@@ -11810,35 +12521,21 @@ cap.release()
 cv2.destroyAllWindows()
 ```
 
-图 7.19 展示了上述程序的输出。运行程序时，按下 s 键冻结视频，选择一个高尔夫球的区域（顶部），按下 Enter 键，选择另一个高尔夫球的区域（中部），按下 Enter 键，然后按下 Esc 键开始跟踪（底部）。你也可以按下 s 键重置选择。
+图 7.19 展示了上述程序的输出。运行程序时，按下 `s` 键冻结视频，选择一个高尔夫球的区域（顶部），按下 Enter 键，选择另一个高尔夫球的区域（中部），按下 Enter 键，然后按下 Esc 键开始跟踪（底部）。你也可以按下 `s` 键重置选择。
 
 ### 7.4.2 使用 YOLOv4 和 DeepSORT 进行目标跟踪
 
 你也可以使用 YOLO 实现目标跟踪。以下链接展示了一个使用 YOLOv4 实现的有趣目标跟踪项目，称为 DeepSORT：
 
-https://github.com/theAIGuysCode/yolov4-deepsort
+`https://github.com/theAIGuysCode/yolov4-deepsort`
 
 YOLOv4 是一种最先进的目标检测算法。DeepSORT 基于 YOLOv4 的输出构建，能够创建一个高精度的目标跟踪器。
+
 一个名为 `YOLOv4_DeepSORT.ipynb` 的 IPython notebook 已经创建，你可以将其上传到 Google Colab 进行尝试。
-示例 7.19 突出显示了部分代码。它首先将 DeepSORT 项目克隆到你的 Google Colab 并安装所有必需的库。下载 YOLOv4 权重文件，将其放入 `/yolov4-deepsort/data/` 目录，将其转换为 TensorFlow 模型，然后在一个名为 `car.mp4` 的视频上运行 DeepSORT 目标跟踪器。结果保存在一个名为 `car.avi` 的文件中。该代码也支持 YOLOv4 tiny 权重；只需下载 tiny 权重并遵循相同的过程。结果保存在一个名为 `car.avi` 的文件中。视频文件 `car.mp4` 也来自 www.pexels.com。
 
-距离：{:0.1f}mm".format(D)
-cv2.putText(frame, text, (x, y-5), cv2.FONT_HERSHEY_SIMPLEX,
-0.5, (0,0,255), 2)
+示例 7.19 突出显示了部分代码。它首先将 DeepSORT 项目克隆到你的 Google Colab 并安装所有必需的库。下载 YOLOv4 权重文件，将其放入 `/yolov4-deepsort/data/` 目录，将其转换为 TensorFlow 模型，然后在一个名为 `car.mp4` 的视频上运行 DeepSORT 目标跟踪器。结果保存在一个名为 `car.avi` 的文件中。该代码也支持 YOLOv4 tiny 权重；只需下载 tiny 权重并遵循相同的过程。结果保存在一个名为 `car.avi` 的文件中。视频文件 `car.mp4` 也来自 `www.pexels.com`。
 
-# 在窗口中显示帧
-cv2.imshow('Webcam', frame)
 
-# 等待 Esc 键停止
-if cv2.waitKey(33) == 27:
-    break
-
-# 关闭已打开的摄像头
-cap.release()
-
-# 释放任何关联的内存使用
-cv2.destroyAllWindows()
-```
 
 图 7.17 展示了上述程序的两个示例输出，包括检测到的 A4 纸掩码、以像素为单位的 A4 纸宽度和高度，以及计算出的 A4 纸到网络摄像头的距离（以毫米为单位）。
 
@@ -11866,11 +12563,15 @@ cv2.destroyAllWindows()
 
 ```
 # Example 7.19 YOLOv4_DeepSORT on Google Colab
+
 #https://github.com/theAIGuysCode/yolov4-deepsort
+
 #!git clone https://github.com/theAIGuysCode/yolov4-deepsort
+
 !git clone https://github.com/PerryXiao2015/yolov4-deepsort
 
 # TensorFlow GPU
+
 !pip install -r requirements-gpu.txt
 
 !curl -L "https://drive.google.com/u/0/uc?export=download&confirm=T6-x&id=1cewMfusmpjYWbrnuJRuKhPMwRe_b9PaT" > yolov4.weights
@@ -11878,26 +12579,35 @@ cv2.destroyAllWindows()
 !mv yolov4.weights /content/yolov4-deepsort/data/
 
 # Convert darknet weights to tensorflow model
+
 !python save_model.py --model yolov4
 
 # Run yolov4 deep sort object tracker on video
+
 !python object_tracker.py --video ./data/video/car.mp4 --output ./outputs/car.avi --model yolov4
 
 # Run yolov4 deep sort object tracker on webcam (set video flag to 0)
+
 #!python object_tracker.py --video 0 --output ./outputs/webcam.avi --model yolov4
 
 !wget https://github.com/AlexeyAB/darknet/releases/download/darknet_yolo_v4_pre/yolov4-tiny.weights
+
 !mv yolov4-tiny.weights /content/yolov4-deepsort/data/
 
 import os
+
 os.environ["CUDA_VISIBLE_DEVICES"] = "1"
+
 from google.colab.patches import cv2_imshow
+
 #cv2_imshow(img)
 
 # save yolov4-tiny model
+
 !python save_model.py --weights ./data/yolov4-tiny.weights --output ./checkpoints/yolov4-tiny-416 --model yolov4 --tiny
 
 # Run yolov4-tiny object tracker
+
 !python object_tracker.py --weights ./checkpoints/yolov4-tiny-416 --model yolov4 --video ./data/video/cars.mp4 --output ./outputs/cartiny.avi --tiny
 ```
 
@@ -11922,8 +12632,7 @@ https://cv.gluon.ai/build/examples_tracking/index.html
 
 ### 7.5 图像分割
 
-图像分割对许多应用都很重要。图像分割可分为图像语义分割和图像实例分割。*图像语义分割*是找出每个像素属于哪个物体类别。
-*图像实例分割*与图像语义分割类似，但更进一步；它不仅识别每个像素属于哪个物体类别，还识别每个像素属于哪个物体实例。
+图像分割对许多应用都很重要。图像分割可分为图像语义分割和图像实例分割。*图像语义分割*是找出每个像素属于哪个物体类别。*图像实例分割*与图像语义分割类似，但更进一步；它不仅识别每个像素属于哪个物体类别，还识别每个像素属于哪个物体实例。
 
 图7.21展示了图像语义分割和图像实例分割之间的区别。
 
@@ -11943,20 +12652,31 @@ PexelLib是一个Python库，可以执行目标检测、图像语义分割和图
 
 ```python
 #Example 7.20 Pixellib Semantic Segmentation
+
 #pip install pixellib
+
 import pixellib
+
 from pixellib.semantic import semantic_segmentation
+
 import cv2
 
 segment_image = semantic_segmentation()
+
 segment_image.load_pascalvoc_model("deeplabv3_xception_tf_dim_ordering_tf_kernels.h5")
 
 f = "city0.jpeg"
+
 segment_image.segmentAsPascalvoc(f, output_image_name = "output.jpg",
+
 overlay = True)
+
 image = cv2.imread(f)
+
 cv2.imshow("Original", image)
+
 output = cv2.imread("output.jpg")
+
 cv2.imshow("Semantic Segment", output)
 ```
 
@@ -11970,22 +12690,35 @@ cv2.imshow("Semantic Segment", output)
 
 ```python
 #Example 7.21 Pixellib Semantic Segmentation - Webcam Feed
+
 #Model download
+
 #https://github.com/ayoolaolafenwa/PixelLib/releases/download/1.1/deeplabv3_xception_tf_dim_ordering_tf_kernels.h5
 
 import pixellib
+
 from pixellib.semantic import semantic_segmentation
+
 import cv2
 
 capture = cv2.VideoCapture(0)
+
 segment_video = semantic_segmentation()
+
 segment_video.load_pascalvoc_model("deeplabv3_xception_tf_dim_ordering_tf_kernels.h5")
+
 #Webcam
+
 segment_video.process_camera_pascalvoc(capture, overlay = True,
+
 frames_per_second= 15, output_video_name="output_video.mp4", show_
+
 frames= True,frame_name= "frame", check_fps = True)
+
 #Video
+
 #segment_video.process_video("cityscene.mp4", show_bboxes = True,
+
 frames_per_second= 15, output_video_name="output_video.mp4")
 ```
 
@@ -11999,25 +12732,41 @@ frames_per_second= 15, output_video_name="output_video.mp4")
 
 ```python
 import pixellib
+
 from pixellib.semantic import semantic_segmentation
+
 import cv2
 
 segment_frame = semantic_segmentation()
+
 segment_frame.load_pascalvoc_model("deeplabv3_xception_tf_dim_ordering_tf_kernels.h5")
 
 cap = cv2.VideoCapture(0)
+
 count = 0
+
 while True:
+
     ret, frame = cap.read()
+
     outfile = str(count) + ".jpg"
+
     segment_frame.segmentFrameAsPascalvoc(frame, output_frame_name=outfile, overlay = True)
+
     image = cv2.imread(outfile)
+
     cv2.imshow("Semantic Segmentation",image)
+
     count = count + 1
+
     k = cv2.waitKey(1) & 0xff
+
     if k == 27 :
+
         break
+
 cap.release()
+
 cv2.destroyAllWindows()
 ```
 
@@ -12027,18 +12776,25 @@ cv2.destroyAllWindows()
 
 ```python
 #Example 7.23 Pixellib Instance Segment
+
 #pip install pixellib
+
 import pixellib
+
 from pixellib.instance import instance_segmentation
+
 import cv2
 
 segment_frame = instance_segmentation()
+
 segment_frame.load_model("mask_rcnn_coco.h5")
 
 image = cv2.imread("strawberrys2.jpeg")
+
 cv2.imshow("Original", image)
 
 segmask, output =segment_frame.segmentFrame(image)
+
 cv2.imshow("Instance Segment", output)
 ```
 
@@ -12048,27 +12804,43 @@ cv2.imshow("Instance Segment", output)
 
 ```python
 #Example 7.24 Pixellib Instance Webcam Feed
+
 import time
+
 import pixellib
+
 from pixellib.instance import instance_segmentation
+
 import cv2
 
 segment_frame = instance_segmentation()
+
 segment_frame.load_model("mask_rcnn_coco.h5")
 
 capture = cv2.VideoCapture(0)
+
 while True:
+
     start = time.time()
+
     ret, frame = capture.read()
+
     segmask, output =segment_frame.segmentFrame(frame)
+
     # Display result
+
     cv2.imshow("Webcam", output)
 
     # Exit if ESC pressed
+
     k = cv2.waitKey(1) & 0xff
+
     if k == 27 :
+
         break
+
     end = time.time()
+
     print(f"Inference Time: {end-start:.2f}seconds")
 ```
 
@@ -12088,6 +12860,7 @@ Facebook 的 Detectron2 是另一个流行的图像分割库。Detectron2 基于
 
 ```
 https://github.com/facebookresearch/detectron2
+
 https://colab.research.google.com/drive/16jcaJoc6bCFAQ96jDe2HwtXj7BMD_-m5
 ```
 
@@ -12133,34 +12906,51 @@ K-means 聚类是另一种流行的图像分割技术。它通过最小化所有
 
 ```
 #示例 7.25 用于图像分割的 K-means 聚类
+
 import numpy as np
+
 import matplotlib.pyplot as plt
+
 import cv2
 
 # 加载图像并更改 RGB 颜色
+
 image = cv2.imread('strawberry.jpeg')
+
 cv2.imshow('Original',image)
+
 image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+```
+
+
 
 # 重塑图像并转换为浮点类型
-pixel_vals = np.float32(image.reshape((-1,3)))
+
+`pixel_vals = np.float32(image.reshape((-1,3)))`
 
 # 算法停止的标准：100 次迭代或 85% 准确率
-criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 0.85)
+
+`criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 0.85)`
 
 # 使用 3 个簇和随机初始中心进行 K-means 聚类
-k = 3
-retval, labels, centers = cv2.kmeans(pixel_vals, k, None, criteria, 10, cv2.KMEANS_RANDOM_CENTERS)
+
+`k = 3`
+
+`retval, labels, centers = cv2.kmeans(pixel_vals, k, None, criteria, 10, cv2.KMEANS_RANDOM_CENTERS)`
 
 # 将数据转换为 8 位值
-centers = np.uint8(centers)
-segmented_data = centers[labels.flatten()]
+
+`centers = np.uint8(centers)`
+
+`segmented_data = centers[labels.flatten()]`
 
 # 将数据重塑为原始图像尺寸
-segmented_image = segmented_data.reshape((image.shape))
-segmented_image = cv2.cvtColor(segmented_image, cv2.COLOR_RGB2BGR)
-cv2.imshow('Segmented', segmented_image)
-```
+
+`segmented_image = segmented_data.reshape((image.shape))`
+
+`segmented_image = cv2.cvtColor(segmented_image, cv2.COLOR_RGB2BGR)`
+
+`cv2.imshow('Segmented', segmented_image)`
 
 图 7.22 展示了上述程序的输出，包括原始图像（上）和使用 K-means 聚类分割后的图像（下）。
 
@@ -12185,78 +12975,115 @@ cv2.imshow('Segmented', segmented_image)
 
 ## 示例 7.26 THE WATERSHED DEMO.PY 程序
 
-```
+```python
 #示例 7.26 使用 OpenCV 的分水岭图像分割
+
 # 基于以下内容修改：
+
 # https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_watershed/py_watershed.html
 
 import numpy as np
+
 import cv2
+
 from matplotlib import pyplot as plt
+
 import urllib.request as urllibib
+
 #from urllib.request import Request, urlopen
 
 #通过 url 获取图像
+
 #req = urllibib.Request('https://opencv-python-tutroals.readthedocs.io/en/latest/_images/water_coins.jpg', headers={'User-Agent': 'Mozilla/5.0'})
+
 #req = urllibib.Request('https://images.wisegeek.com/skin-mole.jpg', headers={'User-Agent': 'Mozilla/5.0'})
+
 #req = urllibib.Request('http://www.anti-aging-skin-care-illusions.com/images/Dry-Skin.jpg', headers={'User-Agent': 'Mozilla/5.0'})
 
 #req = urllibib.Request('https://jooinn.com/images/human-skin-4.jpg', headers={'User-Agent': 'Mozilla/5.0'})
+
 #req = urllibib.Request('https://images.pexels.com/photos/4046561/pexels-photo-4046561.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', headers={'User-Agent': 'Mozilla/5.0'})
+
 req = urllibib.Request('https://images.pexels.com/photos/4046567/pexels-photo-4046567.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', headers={'User-Agent': 'Mozilla/5.0'})
+
 #req = urllibib.Request('https://images.pexels.com/photos/2709386/pexels-photo-2709386.jpeg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260', headers={'User-Agent': 'Mozilla/5.0'})
+
 #req = urllibib.Request('https://images.pexels.com/photos/2683373/pexels-photo-2683373.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500', headers={'User-Agent': 'Mozilla/5.0'})
+
 #req = urllibib.Request('https://images.pexels.com/photos/952360/pexels-photo-952360.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940', headers={'User-Agent': 'Mozilla/5.0'})
 
 resp = urllibib.urlopen(req)
 
 image = np.asarray(bytearray(resp.read()), dtype="uint8")
+
 img = cv2.imdecode(image, cv2.IMREAD_COLOR)
+
 img = cv2.resize(img, (520,480), interpolation = cv2.INTER_AREA)
 
 cv2.imshow('Original',img)
+
 gray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+
 ret, thresh = cv2.threshold(gray,127,255,cv2.THRESH_BINARY_INV+cv2.THRESH_OTSU)
 ```
 
-```
+```python
 #thresh = cv2.adaptiveThreshold(gray,255,cv2.ADAPTIVE_THRESH_MEAN_C,
+
     cv2.THRESH_BINARY,11,2)
+
 #thresh = cv2.adaptiveThreshold(gray,255,cv2.ADAPTIVE_THRESH_
+
     GAUSSIAN_C, cv2.THRESH_BINARY,11,2)
 
 cv2.imshow('Thresh',thresh)
 
 # 去噪
+
 kernel = np.ones((3,3),np.uint8)
+
 opening = cv2.morphologyEx(thresh,cv2.MORPH_OPEN,kernel,
+
     iterations = 2)
 
 # 确定背景区域
+
 sure_bg = cv2.dilate(opening,kernel,iterations=3)
+
 cv2.imshow('Sure BG',sure_bg)
 
 # 寻找确定的前景区域
+
 dist_transform = cv2.distanceTransform(opening,cv2.DIST_L2,5)
+
 ret, sure_fg = cv2.threshold(dist_transform,0.7*dist_transform
+
     .max(),255,0)
+
 cv2.imshow('Sure FG',sure_fg)
+
 # 寻找未知区域
+
 sure_fg = np.uint8(sure_fg)
+
 unknown = cv2.subtract(sure_bg,sure_fg)
 
 # 标记连通区域
+
 ret, markers = cv2.connectedComponents(sure_fg)
 
 # 为所有标签加一，使确定的背景不是 0，而是 1
+
 markers = markers+1
 
 # 现在，将未知区域标记为零
+
 markers[unknown==255] = 0
 
-
 markers = cv2.watershed(img,markers)
+
 img[markers == -1] = [255,0,0]
+
 cv2.imshow('Watershed',img)
 ```
 
@@ -12294,23 +13121,31 @@ cv2.imshow('Watershed',img)
 
 ```python
 #Example 7.27 Watershed Image Segmentation with using Scikit-image
+
 import numpy as np
+
 from skimage import data, util, filters, color
+
 from skimage.segmentation import watershed
+
 import matplotlib.pyplot as plt
+
 import cv2
 
 image = cv2.imread('skin.jpeg',0)
+
 edges = filters.sobel(image)
 
 grid = util.regular_grid(image.shape, n_points=200)
 
 seeds = np.zeros(image.shape, dtype=int)
+
 seeds[grid] = np.arange(seeds[grid].size).reshape(seeds[grid].shape) + 1
 
 w0 = watershed(edges, seeds)
 
 image0 = color.label2rgb(w0, image, bg_label=-1)
+
 cv2.imshow('Classical watershed', image0)
 ```
 
@@ -12328,15 +13163,23 @@ cv2.imshow('Classical watershed', image0)
 
 ```python
 # Example 7.28 Scikit Watershed Webcam
+
 import numpy as np
+
 from skimage import data, util, filters, color
+
 from skimage.segmentation import watershed
+
 import matplotlib.pyplot as plt
+
 import cv2
 
 cap = cv2.VideoCapture(0)
+
 while True:
+
     ret, frame = cap.read()
+
     image = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
     edges = filters.sobel(image)
@@ -12344,16 +13187,21 @@ while True:
     grid = util.regular_grid(image.shape, n_points=468)
 
     seeds = np.zeros(image.shape, dtype=int)
+
     seeds[grid] = np.arange(seeds[grid].size).reshape(seeds[grid].shape) + 1
 
     w0 = watershed(edges, seeds)
 
     image0 = color.label2rgb(w0, image, bg_label=-1)
+
     cv2.imshow('Classical watershed', image0)
 
     if cv2.waitKey(25) & 0xFF == ord('q'):
+
         cap.release()
+
         cv2.destroyAllWindows()
+
         break
 ```
 
@@ -12361,58 +13209,91 @@ while True:
 
 ```python
 #Example 7.29 plot_watershed with Scikit-image
+
 #import necessary packages
+
 import numpy as np
+
 import urllib.request as urllib
+
 import cv2
+
 import matplotlib.pyplot as plt
+
 from scipy import ndimage as ndi
+
 from skimage.segmentation import watershed
+
 from skimage.feature import peak_local_max
 
 #get image by url
+
 #resp = urllib.urlopen("https://jooinn.com/images/human-skin-4.jpg")
 
 image = np.asarray(bytearray(resp.read()), dtype="uint8")
+
 image = cv2.imdecode(image, cv2.IMREAD_COLOR)
 
 #show image
+
 #cv2.imshow("Image", image)
 
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
 thresh = cv2.adaptiveThreshold(gray,255,cv2.ADAPTIVE_THRESH_MEAN_C,
+
     cv2.THRESH_BINARY,11,2)
 
 # Now we want to separate the two objects in image
+
 # Generate the markers as local maxima of the distance to the background
+
 distance = ndi.distance_transform_edt(thresh)
+
 coords = peak_local_max(distance, footprint=np.ones((3, 3)),
+
     labels=gray)
+
 mask = np.zeros(distance.shape, dtype=bool)
+
 mask[tuple(coords.T)] = True
+
 markers, _ = ndi.label(mask)
+
 labels = watershed(-distance, markers, mask=thresh)
-
-fig, axes = plt.subplots(ncols=3, figsize=(9, 3), sharex=True,
-    sharey=True)
-ax = axes.ravel()
-
-ax[0].imshow(image_rgb, cmap=plt.cm.gray)
-ax[0].set_title('Overlapping objects')
-ax[1].imshow(-distance, cmap=plt.cm.gray)
-ax[1].set_title('Distances')
-ax[2].imshow(labels, cmap=plt.cm.nipy_spectral)
-ax[2].set_title('Separated objects')
-
-for a in ax:
-    a.set_axis_off()
-
-fig.tight_layout()
-plt.show()
 ```
 
+
+
+`fig, axes = plt.subplots(ncols=3, figsize=(9, 3), sharex=True, sharey=True)`
+
+`ax = axes.ravel()`
+
+`ax[0].imshow(image_rgb, cmap=plt.cm.gray)`
+
+`ax[0].set_title('Overlapping objects')`
+
+`ax[1].imshow(-distance, cmap=plt.cm.gray)`
+
+`ax[1].set_title('Distances')`
+
+`ax[2].imshow(labels, cmap=plt.cm.nipy_spectral)`
+
+`ax[2].set_title('Separated objects')`
+
+`for a in ax:`
+
+`    a.set_axis_off()`
+
+`fig.tight_layout()`
+
+`plt.show()`
+
+```
 ![](img/0af3630b4fb74ae50fd5239700832216_437_0.png)
+```
 
 图 7.28：`plot_watershed.ipynb` 文件的 Google Colab 输出
 
@@ -12426,6 +13307,7 @@ plt.show()
 #Example 7.30 Image segmentation by using SNOW filter from Porespy
 #https://www.researchgate.net/post/Watershed-segmentation-implementation-using-scikit-image
 #pip install porespy
+
 import porespy as ps
 import os
 import matplotlib.pyplot as plt
@@ -12437,13 +13319,14 @@ file="blueberrys.jpeg"
 gray= cv2.imread(file,0)
 plt.imshow(gray)
 plt.show()
+
 #ret,thresh = cv2.threshold(gray,164,255,cv2.THRESH_BINARY)
 thresh = cv2.adaptiveThreshold(gray,255,cv2.ADAPTIVE_THRESH_MEAN_C,
     cv2.THRESH_BINARY,11,2)
-
 #cv2.imshow('Thresh',thresh)
 plt.imshow(thresh)
 plt.show()
+
 # Perform SNOW on Binarized image
 watershed = ps.filters.snow_partitioning(thresh > 0, randomize=True,
                                         return_all=True)
@@ -12465,11 +13348,11 @@ plt.show()
 
 ## 406 第三部分 ■ AI 应用
 
+```
 ![](img/0af3630b4fb74ae50fd5239700832216_439_0.png)
-
 ![](img/0af3630b4fb74ae50fd5239700832216_439_1.png)
-
 ![](img/0af3630b4fb74ae50fd5239700832216_439_2.png)
+```
 
 图 7.29：使用 SNOW 滤波器进行分水岭分割的输出。顶部是原始灰度图像，中间是对应的阈值图像，底部是分割后的图像。
 
@@ -12477,7 +13360,6 @@ plt.show()
 
 ```python
 #Example 7.31 OpenCV Background Subtractor
-
 # importing libraries
 import numpy as np
 import cv2
@@ -12486,7 +13368,6 @@ import cv2
 fgbg = cv2.bgsegm.createBackgroundSubtractorMOG();
 #fgbg = cv2.createBackgroundSubtractorMOG2();
 #fgbg = cv2.bgsegm.createBackgroundSubtractorGMG();
-
 #cap = cv2.VideoCapture(0);
 cap = cv2.VideoCapture('vtest.avi')
 
@@ -12495,13 +13376,10 @@ while(1):
     ret, img = cap.read();
     fgmask = fgbg.apply(img);
     output = cv2.bitwise_and(img, img, mask=fgmask)
-
     cv2.imshow("Video", output)
-
     k = cv2.waitKey(30) & 0xff;
     if k == 27:
         break;
-
 cap.release();
 cv2.destroyAllWindows();
 ```
@@ -12514,9 +13392,10 @@ cv2.destroyAllWindows();
 
 ## 408 第三部分 ■ AI 应用
 
+```
 ![](img/0af3630b4fb74ae50fd5239700832216_441_0.png)
-
 ![](img/0af3630b4fb74ae50fd5239700832216_441_1.png)
+```
 
 **图 7.30：** 背景减除程序的输出。顶部是原始视频，底部是移除背景后的视频。
 
@@ -12524,7 +13403,6 @@ cv2.destroyAllWindows();
 
 ```python
 #Example 7.32 OpenCV Background Subtractor
-
 # importing libraries
 import numpy as np
 import cv2
@@ -12535,10 +13413,10 @@ fgbg = cv2.bgsegm.createBackgroundSubtractorMOG();
 #fgbg = cv2.bgsegm.createBackgroundSubtractorGMG();
 # Kernel for denoise
 kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3));
-
 #cap = cv2.VideoCapture(0);
 cap = cv2.VideoCapture('vtest.avi')
 bg=cv2.imread("londoneye.jpg")
+
 while(1):
     # read frames
     ret, img = cap.read();
@@ -12553,11 +13431,9 @@ while(1):
     bg2 = cv2.bitwise_and(bg, bg, mask=fgmask1a)
     output = cv2.add(output,bg2)
     cv2.imshow("Video", output)
-
     k = cv2.waitKey(30) & 0xff;
     if k == 27:
         break;
-
 cap.release();
 cv2.destroyAllWindows();
 ```
@@ -12566,7 +13442,9 @@ cv2.destroyAllWindows();
 
 410 第三部分 ■ AI 应用
 
+```
 ![](img/0af3630b4fb74ae50fd5239700832216_443_0.png)
+```
 
 图 7.31：重置背景后的背景减除程序输出
 
@@ -12576,7 +13454,6 @@ cv2.destroyAllWindows();
 # https://www.geeksforgeeks.org/background-subtraction-opencv/?ref=rp
 # OpenCV Background Subtraction
 # Worked on TensorFlow 2.0 23/10/2020
-
 # importing libraries
 import numpy as np
 import cv2
@@ -12587,11 +13464,11 @@ fgbg2 = cv2.createBackgroundSubtractorMOG2();
 fgbg3 = cv2.bgsegm.createBackgroundSubtractorGMG();
 # Kernel for denoise
 kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3));
-
 #Create a tracker bars========================================
 def nothing(x):
     # any operation
     pass
+
 cv2.namedWindow("Trackbars")
 cv2.createTrackbar("Alpha", "Trackbars", 4, 10, nothing)
 
@@ -12601,18 +13478,16 @@ cap = cv2.VideoCapture('vtest.avi')
 #load background image
 bg = cv2.imread("bg.jpg")
 #cv2.imshow("background", bg)
+
 while(1):
     # read frames
     ret, img = cap.read();
-
     # apply mask for background subtraction ==========================
     fgmask1 = fgbg1.apply(img);
     fgmask2 = fgbg2.apply(img);
     fgmask3 = fgbg3.apply(img);
-
     # apply transformation to remove noise ===========================
     fgmask4 = cv2.morphologyEx(fgmask3, cv2.MORPH_OPEN, kernel);
-
     #Bitwise AND the image and mask
     output = cv2.bitwise_and(img, img, mask=fgmask1)
     #Change the background============================================
@@ -12622,44 +13497,41 @@ while(1):
     bg = cv2.resize(bg, dim, interpolation = cv2.INTER_AREA)
     fgmask1a = cv2.bitwise_not(fgmask1)
     bg2 = cv2.bitwise_and(bg, bg, mask=fgmask1a)
-
     alpha=cv2.getTrackbarPos("Alpha", "Trackbars")/10
     output2 = cv2.addWeighted(output,alpha,bg2,1-alpha,0)
     output3 = cv2.add(output,bg2)
-
     #Display the images ===============================================
     res1 = np.hstack((fgmask1, fgmask2,fgmask3, fgmask4))
     res2 = np.hstack((img, output,output2,output3))
-
     cv2.namedWindow("Mask", 0)
     cv2.resizeWindow("Mask", 640, 480)
     cv2.imshow("Mask", res1)
-
     cv2.namedWindow("Video", 0)
     cv2.resizeWindow("Video", 640, 480)
     cv2.imshow("Video", res2)
-
     k = cv2.waitKey(30) & 0xff;
     if k == 27:
         break;
-
 cap.release();
 cv2.destroyAllWindows();
 ```
 
 412 第三部分 ■ AI 应用
 
+```
 ![](img/0af3630b4fb74ae50fd5239700832216_445_0.png)
+```
 
 图 7.32：用于调整的滑块
 
+```
 ![](img/0af3630b4fb74ae50fd5239700832216_445_1.png)
-
 ![](img/0af3630b4fb74ae50fd5239700832216_445_2.png)
+```
 
 图 7.33：重置背景后的背景减除程序输出
 
-示例 7.34 是另一种使用 OpenCV 进行背景移除的方法。在这种情况下，它首先使用阈值将彩色图像转换为黑白图像，然后使用 `cv.findContours()` 方法查找图像的轮廓，接着使用 `cv.copyMakeBorder()` 方法在轮廓周围创建边框。最后，它基于这些边框移除背景。参见图 7.34。
+示例 7.34 是另一种使用 OpenCV 进行背景移除的方法。在这种情况下，它首先使用阈值将彩色图像转换为黑白图像，然后使用`cv.findContours()`方法查找图像的轮廓，接着使用`cv.copyMakeBorder()`方法在轮廓周围创建边框。最后，它基于这些边框移除背景。参见图 7.34。
 
 ## 示例 7.34 BGREMOVAL.PY 程序
 
@@ -12669,30 +13541,33 @@ import cv2 as cv
 
 def remove_background(image, thresh, scale_factor=.25, kernel_range=range(1, 15), border=None):
     gray = cv.cvtColor(image, cv.COLOR_BGR2GRAY)
-
     im_bw = cv.threshold(gray, thresh, 255, cv.THRESH_BINARY)[1]
     im_bw_inv = cv.bitwise_not(im_bw)
-
     contour, _ = cv.findContours(im_bw_inv, cv.RETR_CCOMP, cv.CHAIN_APPROX_SIMPLE)
     for cnt in contour:
         cv.drawContours(im_bw_inv, [cnt], 0, 255, -1)
-
     nt = cv.bitwise_not(im_bw)
     im_bw_inv = cv.bitwise_or(im_bw_inv, nt)
-
     border = border or kernel_range[-1]
-
     small = cv.resize(im_bw_inv, None, fx=scale_factor, fy=scale_factor)
     bordered = cv.copyMakeBorder(small, border, border, border, border, cv.BORDER_CONSTANT)
+```
 
-    for i in kernel_range:
-        kernel = cv.getStructuringElement(cv.MORPH_ELLIPSE, (2*i+1, 2*i+1))
-        bordered = cv.morphologyEx(bordered, cv.MORPH_CLOSE, kernel)
 
-    unbordered = bordered[border: -border, border: -border]
-    mask = cv.resize(unbordered, (image.shape[1], image.shape[0]))
-    fg = cv.bitwise_and(image, image, mask=mask)
-    return fg
+
+# 背景移除示例
+
+以下代码展示了使用 OpenCV 从图像中移除背景的基本方法：
+
+```
+for i in kernel_range:
+    kernel = cv.getStructuringElement(cv.MORPH_ELLIPSE, (2*i+1, 2*i+1))
+    bordered = cv.morphologyEx(bordered, cv.MORPH_CLOSE, kernel)
+
+unbordered = bordered[border: -border, border: -border]
+mask = cv.resize(unbordered, (image.shape[1], image.shape[0]))
+fg = cv.bitwise_and(image, image, mask=mask)
+return fg
 
 img = cv.imread('person_football.jpeg')
 cv.imshow('image', img)
@@ -12704,14 +13579,14 @@ cv.imshow('bg rm', nb_img)
 
 **图 7.34：** 原始图像与移除背景后的图像
 
-示例 7.35 是另一个使用 OpenCV 从网络摄像头图像中移除背景的示例代码。在此示例中，它首先将网络摄像头图像转换为灰度图，使用 `cv2.Canny()` 方法通过 Canny 边缘检测器查找边缘，并使用 `cv2.dilate()` 和 `cv2.erode()` 方法模糊图像。然后，它使用 `cv.findContours()` 方法找出所有轮廓，并根据面积对轮廓进行排序。最后，它使用最大的轮廓来移除背景。
+示例 7.35 是另一个使用 OpenCV 从网络摄像头图像中移除背景的示例代码。在此示例中，它首先将网络摄像头图像转换为灰度图，使用`cv2.Canny()`方法通过 Canny 边缘检测器查找边缘，并使用`cv2.dilate()`和`cv2.erode()`方法模糊图像。然后，它使用`cv.findContours()`方法找出所有轮廓，并根据面积对轮廓进行排序。最后，它使用最大的轮廓来移除背景。
 
 ## 示例 7.35 BACKBROUNDREMOVALWEBCAM.PY 程序
 
 ```python
 #Example 7.35 Webcam Feed BGRemoval with OpenCV
-import keyboard  # using module keyboard
 
+import keyboard  # using module keyboard
 import cv2
 import numpy as np
 import imutils
@@ -12722,16 +13597,13 @@ MASK_COLOR = (0.0,0.0,1.0) # In BGR format
 #-- Get the background mask
 def getBackgroundMask(img):
     gray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
-
     #-- Edge detection
     edges = cv2.Canny(gray, 10, 100)
     edges = cv2.dilate(edges, None)
     edges = cv2.erode(edges, None)
-
     #-- Find contours in edges, sort by area
     contour_info = []
     contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
-
     for c in contours:
         contour_info.append((
             c,
@@ -12740,13 +13612,11 @@ def getBackgroundMask(img):
         ))
     contour_info = sorted(contour_info, key=lambda c: c[2], reverse=True)
     max_contour = contour_info[0]
-
     #-- Create empty mask, draw filled polygon on it corresponding to
     # largest contour ----
     # Mask is black, polygon is white
     mask = np.zeros(edges.shape)
     cv2.fillConvexPoly(mask, max_contour[0], (255))
-
     #-- Smooth mask, then blur it
     mask = cv2.dilate(mask, None, iterations=10)
     mask = cv2.erode(mask, None, iterations=10)
@@ -12756,11 +13626,11 @@ def getBackgroundMask(img):
 
 camera = cv2.VideoCapture(0)
 bolMask = False
+
 while camera.isOpened():
     ok, img = camera.read()
     if not ok:
         break
-
     if keyboard.is_pressed('t'):  # if key 't' is pressed, bolMask = not bolMask
         bolMask = not bolMask
     if (bolMask==True):
@@ -12770,7 +13640,6 @@ while camera.isOpened():
         img         = img.astype('float32') / 255.0
         masked = (mask_stack * img) + ((1-mask_stack) * MASK_COLOR)
         img = (masked * 255).astype('uint8')
-
     cv2.imshow('video image', img)
     key = cv2.waitKey(30)
     if key == 27: # press 'ESC' to quit
@@ -12809,32 +13678,32 @@ C:\python
 >>> paddle.utils.run_check()
 ```
 
-示例 7.39 展示了使用 PaddlePaddle 框架进行照片背景移除的一些简单代码。它只有四行代码。它对文件 ./img/01.jpg 执行背景移除，并将结果保存在 humanseg_output 文件夹中。
+示例 7.39 展示了使用 PaddlePaddle 框架进行照片背景移除的一些简单代码。它只有四行代码。它对文件`./img/01.jpg`执行背景移除，并将结果保存在`humanseg_output`文件夹中。
 
-```
+```python
 # 示例 7.39 paddlepaddle 背景移除
 import os, paddlehub as hub
 huseg = hub.Module(name='deeplabv3p_xception65_humanseg')
 files = ['./imgs/01.jpg']
 results = huseg.segmentation(data={'image': files} ,
-visualization=True, output_dir='humanseg_output/')
+                             visualization=True, output_dir='humanseg_output/')
 ```
 
 示例 7.40 展示了上述代码的改进版本。它可以获取文件夹中的所有文件并移除它们的背景。它只有五行代码。
 
-```
+```python
 # 示例 7.40 paddlepaddle 批量背景移除
 import os, paddlehub as hub
 huseg = hub.Module(name='deeplabv3p_xception65_humanseg')
 path = './imgs/'
 files = [path + i for i in os.listdir(path)]
 results = huseg.segmentation(data={'image': files} ,
-visualization=True, output_dir='humanseg_output/')
+                             visualization=True, output_dir='humanseg_output/')
 ```
 
 ## 示例 7.36 WEBCAMBGVIDEO.PY 程序
 
-```
+```python
 # 示例 7.36 摄像头背景与视频混合
 import cv2
 import numpy as np
@@ -12844,8 +13713,8 @@ import time
 cap = cv2.VideoCapture(0)
 background_capture = cv2.VideoCapture(r'./londoneye.mp4')
 #background = cv2.imread('green.jpg')
-
 counter = -1
+
 while cap.isOpened():
     counter += 1
     start_time_extract_figure = time.time()
@@ -12866,21 +13735,17 @@ while cap.isOpened():
     frame = frame * mask2[:, :, np.newaxis]
     elapsed_time_extract_figure = time.time() - start_time_extract_figure
     print('{}-th extract_figure_time: {}'.format(counter, elapsed_time_extract_figure))
-
     # 提取背景
     start_time_combination = time.time()
     ret, background = background_capture.read()
     background = cv2.resize(background, (640, 480), interpolation=cv2.INTER_AREA)
-
     # 使用掩码而非迭代来组合人物和背景
     mask_1 = frame > 0
     mask_2 = frame <= 0
     combination = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB) * mask_1 + background * mask_2
     elapsed_time_combination = time.time() - start_time_combination
     print('{}-th combination_time: {}'.format(counter, elapsed_time_combination))
-
     cv2.imshow('combination', combination)
-
     k = cv2.waitKey(30) & 0xff
     if k == 27:
         break
@@ -12897,11 +13762,11 @@ cv2.destroyAllWindows()
 
 **图 7.36：** 原始的摄像头图像（上）和移除背景并与另一个视频混合后的图像（下）
 
-示例 7.37 展示了另一个版本的代码，用于从摄像头图像中移除背景，并使用 OpenCV 将背景与 green.jpg 背景文件混合。参见图 7.37。
+示例 7.37 展示了另一个版本的代码，用于从摄像头图像中移除背景，并使用 OpenCV 将背景与`green.jpg`背景文件混合。参见图 7.37。
 
 ## 示例 7.37 WEBCAMBGFILE.PY 程序
 
-```
+```python
 # 示例 7.37 摄像头背景与图片混合
 import cv2
 import numpy as np
@@ -12910,8 +13775,8 @@ import time
 # 获取视频捕获
 cap = cv2.VideoCapture(0)
 background = cv2.imread('green.jpg')
-
 counter = -1
+
 while cap.isOpened():
     counter += 1
     start_time_extract_figure = time.time()
@@ -12930,28 +13795,30 @@ while cap.isOpened():
     frame = frame * mask2[:, :, np.newaxis]
     elapsed_time_extract_figure = time.time() - start_time_extract_figure
     print('{}-th extract_figure_time: {}'.format(counter, elapsed_time_extract_figure))
-
     # 提取背景
     start_time_combination = time.time()
     background = cv2.resize(background, (320, 240), interpolation=cv2.INTER_AREA)
     # 嵌入式摄像头的默认尺寸可能是 640x480
-
     # 使用掩码而非迭代来组合人物和背景
     mask_1 = frame > 0
     mask_2 = frame <= 0
     combination = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB) * mask_1 + background * mask_2
     elapsed_time_combination = time.time() - start_time_combination
     print('{}-th combination_time: {}'.format(counter, elapsed_time_combination))
-
     cv2.imshow('combination', combination)
-
-    k = cv2.waitKey(30) & 0xff
-    if k == 27:
-        break
-
-cap.release()
-cv2.destroyAllWindows()
 ```
+
+
+
+`k = cv2.waitKey(30) & 0xff`
+
+`if k == 27:`
+
+`    break`
+
+`cap.release()`
+
+`cv2.destroyAllWindows()`
 
 ![](img/0af3630b4fb74ae50fd5239700832216_453_0.png)
 
@@ -12961,14 +13828,13 @@ cv2.destroyAllWindows()
 
 ## 示例 7.38 CLOAK.PY 程序
 
-```
+```python
 # 示例 7.38 哈利的斗篷
-
 import cv2
 import numpy as np
 import time
-print(cv2.__version__)
 
+print(cv2.__version__)
 
 # 选择摄像头或视频
 #capture_video = cv2.VideoCapture("video1.mp4")
@@ -12991,7 +13857,6 @@ while (capture_video.isOpened()):
     return_val, img = capture_video.read()
     if not return_val :
         break
-
     count = count + 1
     img = np.flip(img, axis = 1)
 
@@ -13011,8 +13876,7 @@ while (capture_video.isOpened()):
     # 将掩码应用于图像
     mask1 = mask1 + mask2
     mask1 = cv2.morphologyEx(mask1, cv2.MORPH_OPEN, np.ones((3, 3),np.uint8), iterations = 2)
-    mask1 = cv2.dilate(mask1, np.ones((3, 3), np.uint8),
-    iterations = 1)
+    mask1 = cv2.dilate(mask1, np.ones((3, 3), np.uint8), iterations = 1)
     mask2 = cv2.bitwise_not(mask1)
 
     # 最终输出
@@ -13035,7 +13899,7 @@ cv2.destroyAllWindows()
 
 **图 7.38：** 带有红色笔记本的摄像头图像（上）和相应的红色笔记本变得隐形的图像（下）
 
-这个进一步改进的版本可以从文件夹中选择所有扩展名为jpg、jpeg、bmp、png和gif的图像文件，并移除它们的背景。参见示例7.41。
+这个进一步改进的版本可以从文件夹中选择所有扩展名为`jpg`、`jpeg`、`bmp`、`png`和`gif`的图像文件，并移除它们的背景。参见示例7.41。
 
 ```python
 # 示例 7.41 paddlepaddle 批量背景移除
@@ -13067,19 +13931,23 @@ import os
 # 1. 定义输入和输出图像文件夹
 test_path = 'imgs/'
 output_path = 'humanseg_output/'
+
 # 获取所有输入图像
 test_img_path = ['01.jpg', '02.jpg']
 test_img_path = [test_path + img for img in test_img_path]
+
 # 显示第一张图像
 img = mpimg.imread(test_img_path[0])
 plt.figure(figsize=(10,10))
 plt.imshow(img)
 plt.axis('off')
 plt.show()
+
 #2. 获取深度学习模型
 # PaddleHub DeepLabv3+(deeplabv3p_xception65_humanseg)
 module = hub.Module(name="deeplabv3p_xception65_humanseg")
 input_dict = {"image": test_img_path}
+
 # 执行预测并打印结果
 results = module.segmentation(data=input_dict, visualization=True,
     output_dir=output_path)
@@ -13101,11 +13969,11 @@ for result in results:
 
 在此处了解如何在图像和视频中使用PixelLib进行背景编辑：
 
-https://github.com/ayoolaolafenwa/PixelLib
+`https://github.com/ayoolaolafenwa/PixelLib`
 
 你可以在此处下载模型：
 
-https://github.com/ayoolaolafenwa/PixelLib/releases/download/1.1/xception_pascalvoc.pb
+`https://github.com/ayoolaolafenwa/PixelLib/releases/download/1.1/xception_pascalvoc.pb`
 
 示例7.43展示了一个使用PixelLib模糊背景的程序。
 
@@ -13113,7 +13981,6 @@ https://github.com/ayoolaolafenwa/PixelLib/releases/download/1.1/xception_pascal
 # 示例 7.43 Pixellib 背景编辑
 import pixellib
 from pixellib.tune_bg import alter_bg
-
 change_bg = alter_bg(model_type = "pb")
 change_bg.load_pascalvoc_model("xception_pascalvoc.pb")
 change_bg.blur_bg("person1.jpeg", extreme = True, detect = "person",
@@ -13126,10 +13993,8 @@ PixelLib还可以用五行代码设置视频的背景。参见示例7.44。
 
 ```python
 # 示例 7.44 Pixellib 背景编辑
-
 import pixellib
 from pixellib.tune_bg import alter_bg
-
 change_bg = alter_bg(model_type="pb")
 change_bg.load_pascalvoc_model("xception_pascalvoc.pb")
 change_bg.change_video_bg("person.mp4", "londoneye.jpg", frames_per_second = 10, output_video_name="output_video.mp4", detect = "person")
@@ -13145,17 +14010,17 @@ change_bg.change_video_bg("person.mp4", "londoneye.jpg", frames_per_second = 10,
 
 深度估计是一种从图像中估计深度信息的技术。深度估计可以通过使用单张图像或两张图像（也称为*立体图像*）来实现。当从单张图像估计深度时，也称为*单目深度估计*。深度估计有许多实际应用，例如自动驾驶技术。有关更多详细信息，请参阅以下网站：
 
-https://paperswithcode.com/task/monocular-depth-estimation
+`https://paperswithcode.com/task/monocular-depth-estimation`
 
 ### 7.7.1 从单张图像进行深度估计
 
 以下链接展示了一个有趣的GitHub项目，名为“通过迁移学习实现高质量单目深度估计”（arXiv 2018），它可以估计视频中单张图像的深度信息。只需按照说明运行代码即可。
 
-https://github.com/priya-dwivedi/Deep-Learning/tree/master/depth_estimation
+`https://github.com/priya-dwivedi/Deep-Learning/tree/master/depth_estimation`
 
 以下链接展示了另一个名为MonoDepth2的GitHub项目，它是用于训练和测试深度估计模型的PyTorch实现。它还有一个IPython笔记本，方便你轻松运行代码。
 
-https://github.com/nianticlabs/monodepth2
+`https://github.com/nianticlabs/monodepth2`
 
 # 第7章 ■ 目标检测与图像分割 427
 
@@ -13167,13 +14032,13 @@ https://github.com/nianticlabs/monodepth2
 
 你也可以使用Gluon库进行深度估计。以下网站展示了用于深度预测的Gluon示例。
 
-https://cv.gluon.ai/build/examples_depth/index.html
+`https://cv.gluon.ai/build/examples_depth/index.html`
 
 ### 7.7.2 从立体图像进行深度估计
 
 类似地，你可以使用两张图像或立体图像来估计深度信息。有关如何使用OpenCV创建深度图的详细信息，请参阅以下链接：
 
-https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_calib3d/py_depthmap/py_depthmap.html
+`https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_calib3d/py_depthmap/py_depthmap.html`
 
 示例7.45展示了如何从立体图像获取深度图的示例。
 
@@ -13188,6 +14053,7 @@ imgR = cv2.imread('tsukuba_r.png',0)
 
 stereo = cv2.StereoBM_create(numDisparities=16, blockSize=15)
 disparity = stereo.compute(imgL,imgR)
+
 plt.imshow(disparity,'nipy_spectral')
 plt.show()
 ```
@@ -13230,8 +14096,8 @@ while capL.isOpened() and capR.isOpened():
 
     stereo = cv2.StereoBM_create(numDisparities=16, blockSize=15)
     disparity = stereo.compute(imgL,imgR)
-
     disparity = (disparity - np.amin(disparity))/(np.amax(disparity)-np.amin(disparity))*255
+
     w,h, = imgR.shape
     img = np.zeros([w,h,3])
     img[:,:,0] = np.ones([w,h])*0/255.0
@@ -13248,28 +14114,30 @@ capR.release()
 cv2.destroyAllWindows()
 ```
 
+
+
 ## 7.8 增强现实
 
 增强现实（AR）和虚拟现实（VR）是当前最热门的两项技术。增强现实意味着将虚拟对象融入真实世界的视频图像中，而虚拟现实意味着用虚拟世界取代真实世界。这通常通过佩戴VR眼镜来实现。
 
-增强现实可用于许多实际应用。其中一个例子是微软的HoloLens 2，这是一个令人惊叹的设备，可用于工程、医疗保健等领域。有关更多详细信息，请参阅以下链接：
+增强现实可用于许多实际应用。其中一个例子是微软的`HoloLens 2`，这是一个令人惊叹的设备，可用于工程、医疗保健等领域。有关更多详细信息，请参阅以下链接：
 
 https://www.microsoft.com/en-us/hololens/
 
-以下链接展示了一个关于增强现实项目的有趣GitHub网站。这是一个关于如何使用OpenCV创建增强现实的两部分教程。本教程向你展示如何检测和识别图像中的目标平面，估计单应性，从单应性推导出从目标表面坐标系到目标图像坐标系的变换，最后将3D模型投影到图像中的目标表面并绘制出来。
+以下链接展示了一个关于增强现实项目的有趣GitHub网站。这是一个关于如何使用`OpenCV`创建增强现实的两部分教程。本教程向你展示如何检测和识别图像中的目标平面，估计单应性，从单应性推导出从目标表面坐标系到目标图像坐标系的变换，最后将3D模型投影到图像中的目标表面并绘制出来。
 
 - https://github.com/juangallostra/augmented-reality
 - https://bitesofcode.wordpress.com/2017/09/12/augmented-reality-with-python-and-opencv-part-1/
 
-以下链接展示了另一个使用OpenCV实现增强现实的例子。这是来自LearnOpenCV GitHub网站的一个名为“在OpenCV中使用AruCo标记实现增强现实”的项目。本项目向你展示如何使用AruCo标记替换图片中的图像，以在画面中显示新的图像或视频。
+以下链接展示了另一个使用`OpenCV`实现增强现实的例子。这是来自`LearnOpenCV` GitHub网站的一个名为“在`OpenCV`中使用`AruCo`标记实现增强现实”的项目。本项目向你展示如何使用`AruCo`标记替换图片中的图像，以在画面中显示新的图像或视频。
 
 https://github.com/spmallick/learnopencv/tree/master/Augmented-RealityWithArucoMarkers
 
-ArUco标记是由宽黑边框和内部二进制矩阵组成的合成方形标记，该矩阵决定了其标识符（id）。有关更多详细信息，请参阅以下链接。
+`ArUco`标记是由宽黑边框和内部二进制矩阵组成的合成方形标记，该矩阵决定了其标识符（`id`）。有关更多详细信息，请参阅以下链接。
 
 https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html
 
-以下链接展示了来自PyImageSearch网站的另一个OpenCV增强现实示例。本教程向你展示如何在视频流中执行实时增强现实。
+以下链接展示了来自`PyImageSearch`网站的另一个`OpenCV`增强现实示例。本教程向你展示如何在视频流中执行实时增强现实。
 
 https://www.pyimagesearch.com/2021/01/11/opencv-video-augmented-reality/
 
@@ -13277,13 +14145,13 @@ https://www.pyimagesearch.com/2021/01/11/opencv-video-augmented-reality/
 
 本章涵盖了目标检测和图像分割，这两个都是人工智能领域中研究深入的方向。图像分类是指将整幅图像归入不同类别，目标检测是指检测并定位图像中的不同物体，而图像分割则是指将图像划分为不同的区域。
 
-目标检测可以通过检测颜色、形状和轮廓来实现，你可以使用流行的OpenCV库来实现这一点。目标检测也可以通过使用预训练的深度学习模型来实现，例如在COCO图像数据集上训练的模型。你可以检测多个预定义类别的物体。你也可以在自己的图像数据上重新训练或更新现有的深度学习模型，以检测新的物体，这是一种迁移学习。你可以使用OpenCV、YOLO、ImageAI等工具进行这种迁移学习。
+目标检测可以通过检测颜色、形状和轮廓来实现，你可以使用流行的`OpenCV`库来实现这一点。目标检测也可以通过使用预训练的深度学习模型来实现，例如在`COCO`图像数据集上训练的模型。你可以检测多个预定义类别的物体。你也可以在自己的图像数据上重新训练或更新现有的深度学习模型，以检测新的物体，这是一种迁移学习。你可以使用`OpenCV`、`YOLO`、`ImageAI`等工具进行这种迁移学习。
 
 目标跟踪也是一个有趣的领域，你可以从一系列图像（如视频）中检测和跟踪物体。
 
 图像分割包括图像语义分割和图像实例分割。图像语义分割根据内容将图像划分为不同的区域，并将单个类别中的多个物体视为一个整体。而图像实例分割则识别单个物体，并据此将图像划分为不同的区域。
 
-K-means聚类是另一种流行的图像分割算法。它用于根据像素数据与不同中心的相似程度将图像划分为不同的区域。同一聚类中的像素数据点比其他聚类中的数据点更为相似。
+`K-means`聚类是另一种流行的图像分割算法。它用于根据像素数据与不同中心的相似程度将图像划分为不同的区域。同一聚类中的像素数据点比其他聚类中的数据点更为相似。
 
 分水岭算法将图像视为地形图，其中每个点的亮度代表其高度，并找到沿着山脊顶部延伸的线条。然后，分水岭算法利用山脊和山谷来分割图像。
 
@@ -13294,19 +14162,19 @@ K-means聚类是另一种流行的图像分割算法。它用于根据像素数�
 ## 7.10 章节复习题
 
 - Q7.1. 什么是目标检测？
-- Q7.2. R-CNN、YOLO和SSD在目标检测中有什么区别？
-- Q7.3. 什么是R-CNN？
-- Q7.4. 什么是Fast R-CNN？
-- Q7.5. 什么是Faster R-CNN？
-- Q7.6. 什么是Mask R-CNN？
-- Q7.7. 什么是YOLO？
-- Q7.8. 什么是SSD？
-- Q7.9. 什么是Haar级联代码？
-- Q7.10. 什么是COCO数据集？
+- Q7.2. `R-CNN`、`YOLO`和`SSD`在目标检测中有什么区别？
+- Q7.3. 什么是`R-CNN`？
+- Q7.4. 什么是`Fast R-CNN`？
+- Q7.5. 什么是`Faster R-CNN`？
+- Q7.6. 什么是`Mask R-CNN`？
+- Q7.7. 什么是`YOLO`？
+- Q7.8. 什么是`SSD`？
+- Q7.9. 什么是`Haar`级联代码？
+- Q7.10. 什么是`COCO`数据集？
 - Q7.11. 什么是基于迁移学习的目标检测？
 - Q7.12. 什么是目标跟踪？
 - Q7.13. 什么是图像语义分割，什么是图像实例分割？
-- Q7.14. 什么是K-means聚类图像分割？
+- Q7.14. 什么是`K-means`聚类图像分割？
 - Q7.15. 什么是分水岭图像分割？
 - Q7.16. 什么是图像背景去除？
 - Q7.17. 什么是图像深度估计？
@@ -13331,7 +14199,7 @@ K-means聚类是另一种流行的图像分割算法。它用于根据像素数�
 
 ## 8.1 引言
 
-姿态检测，也称为*人体姿态检测*或*人体姿态估计*，是过去几十年来计算机视觉领域关注的热门研究课题。姿态检测的关键在于检测和定位图像或视频中的人体关节，也称为*关键点*，例如头部、颈部、肩部、臀部、肘部、手腕、膝盖、脚踝等。姿态估计问题通常被称为*透视n点问题*，其目标是使用校准的相机找到物体的姿态，并找到物体上*n*个三维点的位置及其在图像中对应的二维投影。
+姿态检测，也称为*人体姿态检测*或*人体姿态估计*，是过去几十年来计算机视觉领域关注的热门研究课题。姿态检测的关键在于检测和定位图像或视频中的人体关节，也称为*关键点*，例如头部、颈部、肩部、臀部、肘部、手腕、膝盖、脚踝等。姿态估计问题通常被称为*透视n点问题*，其目标是使用校准的相机找到物体的姿态，并找到物体上`n`个三维点的位置及其在图像中对应的二维投影。
 
 通过姿态检测，你可以做很多很酷的事情，例如识别人的活动、在线教学（运动、锻炼、瑜伽）和游戏。在2020年COVID-19大流行期间，使用姿态检测帮助人们在线学习瑜伽的瑜伽应用程序兴起。
 
@@ -13339,13 +14207,13 @@ K-means聚类是另一种流行的图像分割算法。它用于根据像素数�
 
 以下是一些姿态检测数据集和挑战：
 
-- COCO关键点挑战
+- `COCO`关键点挑战
   https://cocodataset.org/#keypoints-2020
-- MPII人体姿态数据集
+- `MPII`人体姿态数据集
   http://human-pose.mpi-inf.mpg.de/
-- VGG姿态数据集
+- `VGG`姿态数据集
   https://www.robots.ox.ac.uk/~vgg/data/pose_evaluation/
-- 剑桥-帝国理工APE（动作-姿态-估计）数据集
+- 剑桥-帝国理工`APE`（动作-姿态-估计）数据集
   https://labicvl.github.io/APE.html
 
 有关人体姿态检测的更多信息，请参阅以下链接：
@@ -13357,190 +14225,286 @@ https://docs.openvinotoolkit.org/latest/omz_demos_python_demos_human_pose_estima
 
 ## 8.2 手势检测
 
-手势检测是人机交互中最流行的解决方案之一。它在视频游戏、医疗、无障碍支持等领域得到了广泛应用。它也在智能手机、平板电脑和笔记本电脑等设备上流行起来。在本节中，我们将介绍如何使用OpenCV库和TensorFlow.js库进行手势检测。
+手势检测是人机交互中最流行的解决方案之一。它在视频游戏、医疗、无障碍支持等领域得到了广泛应用。它也在智能手机、平板电脑和笔记本电脑等设备上流行起来。在本节中，我们将介绍如何使用`OpenCV`库和`TensorFlow.js`库进行手势检测。
 
 ### 8.2.1 OpenCV
 
-以下展示了使用OpenCV进行手势检测的示例。这是一个分为两部分的教程。在第1部分中，它基本上通过减去背景来识别手，因此需要一个简单、纯色的背景。它还要求手位于摄像头的特定区域。
+以下展示了使用`OpenCV`进行手势检测的示例。这是一个分为两部分的教程。在第1部分中，它基本上通过减去背景来识别手，因此需要一个简单、纯色的背景。它还要求手位于摄像头的特定区域。
 
 https://github.com/Gogul09/gesture-recognition
 
-示例8.1展示了第1部分中可以将手从背景中分离出来的segment.py代码（https://github.com/Gogul09/gesture-recognition/blob/master/segment.py），并进行了少量修改。
+示例8.1展示了第1部分中可以将手从背景中分离出来的`segment.py`代码（https://github.com/Gogul09/gesture-recognition/blob/master/segment.py），并进行了少量修改。
 
-```
+```python
 # Example 8.1 segment.py
+
 # https://github.com/Gogul09/gesture-recognition/blob/master/segment.py
+
 # With minor modifications.
+
 #----------------------------------------------------
+
 # SEGMENT HAND REGION FROM A VIDEO SEQUENCE
+
 #----------------------------------------------------
 
 # organize imports
+
 import cv2
+
 import imutils
+
 import numpy as np
 
 # global variables
+
 bg = None
 
 #----------------------------------------------------
+
 # To find the running average over the background
+
 #----------------------------------------------------
+
 def run_avg(image, aWeight):
+
     global bg
+
     # initialize the background
+
     if bg is None:
+
         bg = image.copy().astype("float")
+
         return
 
     # compute weighted average, accumulate it and update the background
+
     cv2.accumulateWeighted(image, bg, aWeight)
 
 #----------------------------------------------------
+
 # To segment the region of hand in the image
+
 #----------------------------------------------------
+
 def segment(image, threshold=25):
+
     global bg
+
     # find the absolute difference between background and current frame
+
     diff = cv2.absdiff(bg.astype("uint8"), image)
 
     # threshold the diff image so that we get the foreground
+
     thresholded = cv2.threshold(diff, threshold, 255, cv2.THRESH_BINARY)[1]
 
     # get the contours in the thresholded image
+
     #(_, cnts, _) = cv2.findContours(thresholded.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
     (cnts, _) = cv2.findContours(thresholded.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
     # return None, if no contours detected
+
     if len(cnts) == 0:
+
         return
+
     else:
+
         # based on contour area, get the maximum contour which is the hand
+
         segmented = max(cnts, key=cv2.contourArea)
+
         return (thresholded, segmented)
 
 #------------------
+
 # MAIN FUNCTION
+
 #------------------
+
 if __name__ == "__main__":
+
     # initialize weight for running average
+
     aWeight = 0.5
 
     # get the reference to the webcam
+
     camera = cv2.VideoCapture(0)
 
     # region of interest (ROI) coordinates
+
     #top, right, bottom, left = 10, 350, 225, 590
+
     top, right, bottom, left = 10, 10, 250, 300
 
     # initialize num of frames
+
     num_frames = 0
 
     # keep looping, until interrupted
+
     while(True):
+
         # get the current frame
+
         (grabbed, frame) = camera.read()
 
         # resize the frame
+
         frame = imutils.resize(frame, width=700)
 
         # flip the frame so that it is not the mirror view
+
         frame = cv2.flip(frame, 1)
 
         # clone the frame
+
         clone = frame.copy()
+
+        # get the height and width of the frame
+
+        (height, width) = frame.shape[:2]
+
+        # get the ROI
+
+        roi = frame[top:bottom, right:left]
+
+        # convert the roi to grayscale and blur it
+
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+
+        gray = cv2.GaussianBlur(gray, (9, 9), 0)
+
+        # to get the background, keep looking till a threshold is reached
+
+        # so that our running average model gets calibrated
+
+        if num_frames < 30:
+
+            run_avg(gray, aWeight)
+
+        else:
+
+            # segment the hand region
+
+            hand = segment(gray)
+
+            # check whether hand region is segmented
+
+            if hand is not None:
+
+                # if yes, unpack the thresholded image and
+
+                # segmented region
+
+                (thresholded, segmented) = hand
+
+                # draw the segmented region and display the frame
+
+                cv2.drawContours(clone, [segmented + (right, top)], -1, (0, 0, 255))
+
+                cv2.imshow("Thresholded", thresholded)
+
+            # draw the segmented hand
+
+            cv2.rectangle(clone, (left, top), (right, bottom), (0,255,0), 2)
+
+            # increment the number of frames
+
+            num_frames += 1
+
+            # display the frame with segmented hand
+
+            cv2.imshow("Video Feed", clone)
+
+            # observe the keypress by the user
+
+            keypress = cv2.waitKey(1) & 0xFF
+
+            # if the user pressed "q", then stop looping
+
+            if keypress == ord("q"):
+
+                break
+
+# free up memory
+
+camera.release()
+
+cv2.destroyAllWindows()
 ```
 
-# 获取帧的高度和宽度
-(height, width) = frame.shape[:2]
-
-# 获取感兴趣区域
-roi = frame[top:bottom, right:left]
-
-# 将感兴趣区域转换为灰度图并进行模糊处理
-gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
-gray = cv2.GaussianBlur(gray, (9, 9), 0)
-
-# 为了获取背景，持续观察直到达到一个阈值
-# 这样我们的运行平均模型就能完成校准
-if num_frames < 30:
-    run_avg(gray, aWeight)
-else:
-    # 分割手部区域
-    hand = segment(gray)
-
-    # 检查手部区域是否被分割出来
-    if hand is not None:
-        # 如果是，则解包阈值化图像和分割区域
-        (thresholded, segmented) = hand
-
-        # 绘制分割区域并显示帧
-        cv2.drawContours(clone, [segmented + (right, top)], -1, (0, 0, 255))
-        cv2.imshow("Thresholded", thresholded)
-
-    # 绘制分割出的手部
-    cv2.rectangle(clone, (left, top), (right, bottom), (0,255,0), 2)
-
-    # 增加帧数
-    num_frames += 1
-
-    # 显示带有分割手部的帧
-    cv2.imshow("Video Feed", clone)
-
-    # 观察用户的按键
-    keypress = cv2.waitKey(1) & 0xFF
-
-    # 如果用户按下 "q"，则停止循环
-    if keypress == ord("q"):
-        break
-
-# 释放内存
-camera.release()
-cv2.destroyAllWindows()
-
-图 8.1 展示了教程第一部分中 `segment.py` 代码的输出，该代码演示了如何从图像中提取手部。
+图 8.1 展示了教程第一部分中`segment.py`代码的输出，该代码演示了如何从图像中提取手部。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_471_0.png)
 
-**图 8.1：** 手势识别项目教程第一部分中 `segment.py` 代码的输出
+**图 8.1：** 手势识别项目教程第一部分中`segment.py`代码的输出
 
-在第二部分教程中，我们识别并计算手指的数量。示例 8.2 展示了第二部分中可以识别并计算手指数量的 `recognize.py` 代码（https://github.com/Gogul09/gesture-recognition/blob/master/recognize.py），并进行了少量修改。
+在第二部分教程中，我们识别并计算手指的数量。示例 8.2 展示了第二部分中可以识别并计算手指数量的`recognize.py`代码（https://github.com/Gogul09/gesture-recognition/blob/master/recognize.py），并进行了少量修改。
 
 ```python
 # 示例 8.2
+
 # https://github.com/Gogul09/gesture-recognition/blob/master/recognize.py
+
 # 进行了少量修改。
+
 #--------------------------------------------------------------
+
 # 从视频序列中分割、识别并计数手指
+
 #--------------------------------------------------------------
 
 # 组织导入
+
 import cv2
+
 import imutils
+
 import numpy as np
+
 from sklearn.metrics import pairwise
 
 # 全局变量
+
 bg = None
 
 #-----------------------------------------------------------------------
+
 # 查找背景的运行平均值
+
 #-----------------------------------------------------------------------
+
 def run_avg(image, accumWeight):
+
     global bg
+
     # 初始化背景
+
     if bg is None:
-        bg = image.copy().astype("float")
-        return
 
-    # 计算加权平均值，累积并更新背景
-    cv2.accumulateWeighted(image, bg, accumWeight)
 
-#-----------------------------------------------------------------------
+
+`bg = image.copy().astype("float")`
+
+`return`
+
+```python
+# 计算加权平均值，累积并更新背景
+cv2.accumulateWeighted(image, bg, accumWeight)
+```
+
 # 分割图像中的手部区域
-#-----------------------------------------------------------------------
+
+```python
 def segment(image, threshold=25):
     global bg
+
     # 查找背景与当前帧之间的绝对差异
     diff = cv2.absdiff(bg.astype("uint8"), image)
 
@@ -13559,10 +14523,11 @@ def segment(image, threshold=25):
         # 根据轮廓面积，获取最大的轮廓，即手部
         segmented = max(cnts, key=cv2.contourArea)
         return (thresholded, segmented)
+```
 
-#-----------------------------------------------------------------------
 # 计算分割手部区域中的手指数量
-#-----------------------------------------------------------------------
+
+```python
 def count(thresholded, segmented):
     # 查找分割手部区域的凸包
     chull = cv2.convexHull(segmented)
@@ -13620,10 +14585,11 @@ def count(thresholded, segmented):
             count += 1
 
     return count
+```
 
-#------------------
 # 主函数
-#------------------
+
+```python
 if __name__ == "__main__":
     # 初始化累积权重
     accumWeight = 0.5
@@ -13687,7 +14653,6 @@ if __name__ == "__main__":
 
                 # 计算手指数量
                 fingers = count(thresholded, segmented)
-
                 cv2.putText(clone, str(fingers), (70, 45), cv2.FONT_HERSHEY_SIMPLEX, 1, (0,0,255), 2)
 
                 # 显示阈值化图像
@@ -13725,11 +14690,11 @@ https://github.com/ishfulthinking/Python-Hand-Gesture-Recognition
 # https://github.com/ishfulthinking/Python-Hand-Gesture-Recognition/
 # blob/master/checkpoint5.ipynb
 # 进行了少量修改。
+
 #!/usr/bin/env python
 # coding: utf-8
 
 # # Python 手势识别（检查点 5）
-
 # 此检查点位于目标 5 的末尾。
 #
 # 此时，你的代码应该完全可用——它将识别
@@ -13737,7 +14702,6 @@ https://github.com/ishfulthinking/Python-Hand-Gesture-Recognition
 # 你走到这一步！
 
 # ### 头部：导入库并创建全局变量
-
 # In[21]:
 
 import numpy as np
@@ -13745,12 +14709,15 @@ import cv2
 
 # 保存背景帧用于背景减除。
 background = None
+
 # 保存手的数据，使其所有细节集中在一起。
 hand = None
+
 # 用于计算已过去帧数和设置窗口大小的变量。
 frames_elapsed = 0
 FRAME_HEIGHT = 480
 FRAME_WIDTH = 640
+
 # 人类有各种美丽的肤色和色调。
 # 如果你的程序在识别你的肤色时遇到问题，可以尝试编辑这些值。
 CALIBRATION_TIME = 30
@@ -13758,7 +14725,6 @@ BG_WEIGHT = 0.5
 OBJ_THRESHOLD = 18
 
 # ### HandData：一个保存手的所有细节和标志的类
-
 # In[22]:
 
 class HandData:
@@ -13792,16 +14758,13 @@ class HandData:
     def check_for_waving(self, centerX):
         self.prevCenterX = self.centerX
         self.centerX = centerX
-
         if abs(self.centerX - self.prevCenterX > 3):
             self.isWaving = True
         else:
             self.isWaving = False
 
 # ### write_on_image()：写入手势相关信息并勾勒出感兴趣区域
-
 # In[23]:
-
 
 # 这里我们获取当前帧、已过去的帧数以及我们检测到的手指数量，
 # 以便在屏幕上打印当前发生的手势（或摄像头是否正在校准）。
@@ -13828,64 +14791,72 @@ def write_on_image(frame):
     cv2.rectangle(frame, (region_left, region_top), (region_right, region_bottom), (255,255,255), 2)
 
 # ### get_region()：分离感兴趣区域并为边缘检测做准备
-
 # In[24]:
 
 def get_region(frame):
     # 将感兴趣区域从帧的其余部分分离出来。
     region = frame[region_top:region_bottom, region_left:region_right]
+
     # 将其转换为灰度图，以便更容易检测边缘。
-    region = cv2.cvtColor(region, cv2.COLOR_BGR2GRAY)
-    # 使用高斯模糊防止帧噪声被标记为边缘。
-    region = cv2.GaussianBlur(region, (5,5), 0)
+```
 
-    return region
 
-# ### get_average()：为图像差分创建背景的加权平均值
 
-# In[25]:
+`region = cv2.cvtColor(region, cv2.COLOR_BGR2GRAY)`
 
+# 使用高斯模糊防止帧噪声被标记为边缘。
+
+`region = cv2.GaussianBlur(region, (5,5), 0)`
+
+`return region`
+
+### `get_average()`：为图像差分创建背景的加权平均值
+
+```python
 def get_average(region):
+
     # 我们必须使用 global 关键字，因为我们想要编辑
     # 全局变量。
     global background
+
     # 如果我们还没有捕获背景，则将当前区域
     # 设为背景。
     if background is None:
         background = region.copy().astype("float")
         return
+
     # 否则，将此捕获的帧添加到背景的
     # 平均值中。
     cv2.accumulateWeighted(region, background, BG_WEIGHT)
+```
 
-# ### segment()：使用图像差分将手与背景分离
+### `segment()`：使用图像差分将手与背景分离
 
-# In[26]:
-
+```python
 # 这里我们使用差分将背景与感兴趣对象
 # 分离。
 def segment(region):
+
     global hand
+
     # 找出背景与当前帧之间的绝对差异。
     diff = cv2.absdiff(background.astype(np.uint8), region)
 
     # 使用严格的 0 或 1 规则对该区域进行阈值处理，只保留
     # 前景。
-    thresholded_region = cv2.threshold(diff, OBJ_THRESHOLD, 255, cv2
-    .THRESH_BINARY)[1]
+    thresholded_region = cv2.threshold(diff, OBJ_THRESHOLD, 255, cv2.THRESH_BINARY)[1]
 
     # 获取区域的轮廓，这将返回手的
     # 轮廓。
-    #(_, contours, _) = cv2.findContours(thresholded_region.copy(), cv2
-    #.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    (contours, _) = cv2.findContours(thresholded_region.copy(), cv2
-    .RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    #(_, contours, _) = cv2.findContours(thresholded_region.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    (contours, _) = cv2.findContours(thresholded_region.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
     # 如果我们没有得到任何东西，说明没有手。
     if len(contours) == 0:
         if hand is not None:
             hand.isInFrame = False
         return
+
     # 否则返回一个包含填充手（thresholded_region）的元组，
     # 以及轮廓（segmented_region）。
     else:
@@ -13893,12 +14864,13 @@ def segment(region):
             hand.isInFrame = True
         segmented_region = max(contours, key = cv2.contourArea)
         return (thresholded_region, segmented_region)
+```
 
-# ### get_hand_data()：找到手的极端点并将它们放入全局 hand 对象中
+### `get_hand_data()`：找到手的极端点并将它们放入全局 `hand` 对象中
 
-# In[27]:
-
+```python
 def get_hand_data(thresholded_image, segmented_image):
+
     global hand
 
     # 用凸包包围极端点周围的区域，以连接所有突出部分。
@@ -13929,12 +14901,11 @@ def get_hand_data(thresholded_image, segmented_image):
     if frames_elapsed % 12 == 0:
         hand.fingers = most_frequent(hand.gestureList)
         hand.gestureList.clear()
-
-# ### count_fingers()：使用一条与指尖相交的线来计算手指数量
-
-# In[28]:
 ```
 
+### `count_fingers()`：使用一条与指尖相交的线来计算手指数量
+
+```python
 def count_fingers(thresholded_image):
 
     # 找到用于计数手指的线条高度。
@@ -13965,9 +14936,11 @@ def count_fingers(thresholded_image):
             fingers += 1
 
     return fingers
+```
 
-### most_frequent(): 返回列表中出现最频繁的值
+### `most_frequent()`: 返回列表中出现最频繁的值
 
+```python
 def most_frequent(input_list):
     dict = {}
     count = 0
@@ -13979,9 +14952,11 @@ def most_frequent(input_list):
             count, most_freq = dict[item], item
 
     return most_freq
+```
 
 ### 主函数：从摄像头获取输入并调用函数进行理解
 
+```python
 # 我们的感兴趣区域将是画面的右上部分。
 region_top = 0
 region_bottom = int(2 * FRAME_HEIGHT / 3)
@@ -14025,6 +15000,7 @@ while (True):
 # 当我们退出循环时，也必须停止捕获。
 capture.release()
 cv2.destroyAllWindows()
+```
 
 图 8.3 显示了输出。
 
@@ -14032,7 +15008,7 @@ cv2.destroyAllWindows()
 
 **图 8.3：** Python-Hand-Gesture-Recognition 项目中 `checkpoint5.py` 代码的输出
 
-# 练习 8.2
+## 练习 8.2
 
 下载之前的 Python GitHub 项目。运行程序并评论结果。然后添加一个三指敬礼手势，如大片电影《饥饿游戏》中所示。
 
@@ -14066,22 +15042,22 @@ https://github.com/tensorflow/tfjs-models/tree/master/handpose
 
 TensorFlow.js 提供了适用于一系列应用的模型；例如图像分类、物体检测、身体分割、姿势检测、手部姿势检测等。详情请参见以下链接。
 
-https://www.tensorflow.org/js/models
+`https://www.tensorflow.org/js/models`
 
 Kaggle 上也有一个手势识别数据库和相应的项目。更多信息，请参见以下内容：
 
-https://www.kaggle.com/gti-upm/leapgestrecog
-https://www.kaggle.com/benenharrington/hand-gesture-recognition-database-with-cnn
+`https://www.kaggle.com/gti-upm/leapgestrecog`
+`https://www.kaggle.com/benenharrington/hand-gesture-recognition-database-with-cnn`
 
 ## 8.3 手语检测
 
 与手势检测相关的是手语检测。一个很好的起点是 Kaggle，它有一个 Sign Language MNIST 数据集和一系列手语项目；详情请参见以下链接。
 
-https://www.kaggle.com/datamunge/sign-language-mnist/kernels
+`https://www.kaggle.com/datamunge/sign-language-mnist/kernels`
 
 以下展示了一个有趣的 Kaggle 项目，名为“CNN using Keras (100% Accuracy)”。这个仓库使用 CNN Keras，并在 Sign Language MNIST 数据集上达到了 100% 的准确率。
 
-https://www.kaggle.com/madz2000/cnn-using-keras-100-accuracy
+`https://www.kaggle.com/madz2000/cnn-using-keras-100-accuracy`
 
 **练习 8.4**
 
@@ -14090,12 +15066,12 @@ https://www.kaggle.com/madz2000/cnn-using-keras-100-accuracy
 图 8.5 展示了另一个名为 Sign Language Recognition Using OpenCV 的手语项目示例。
 以下是该项目的相应 GitHub 网站，你可以在那里获取所有源代码：
 
-https://github.com/Arshad221b/Sign-Language-Recognition
+`https://github.com/Arshad221b/Sign-Language-Recognition`
 
 ![](img/0af3630b4fb74ae50fd5239700832216_487_0.png)
 
 图 8.5：一个名为 Sign Language Recognition Using OpenCV 的项目，用于 Sign Language MNIST 数据集
-（来源：https://www.arshad-kazi.com/sign-language-recognition-using-cnn-and-opencv/）
+（来源：`https://www.arshad-kazi.com/sign-language-recognition-using-cnn-and-opencv/`）
 
 ## 8.4 人体姿势检测
 
@@ -14112,76 +15088,94 @@ OpenPose 使用基于卷积神经网络的方法，并使用多阶段分类器�
 
 以下展示了OpenPose项目的GitHub网站，你可以按照说明运行代码。
 
+
+
+# 8.4 姿态估计
+
+## 8.4.1 OpenPose
+
+OpenPose 是一个用于人体姿态估计的开源库。其 GitHub 项目地址为：
+
 ```
 https://github.com/CMU-Perceptual-Computing-Lab/openpose
 ```
 
-## 练习 8.5
+### 练习 8.5
 
-下载之前的Python GitHub项目。运行程序并评论结果。
+下载之前的 Python GitHub 项目。运行程序并评论结果。
 
 ## 8.4.2 OpenCV
 
-以下网站展示了一个有趣的教程，介绍如何使用OpenCV和深度学习网络进行人体姿态估计。在本教程中，它使用了一个预训练的Caffe模型，该模型在2016年赢得了COCO关键点挑战赛，用于检测关键点位置。
+以下网站展示了一个有趣的教程，介绍如何使用 OpenCV 和深度学习网络进行人体姿态估计。在本教程中，它使用了一个预训练的 Caffe 模型，该模型在 2016 年赢得了 COCO 关键点挑战赛，用于检测关键点位置。
 
 ```
 https://learnopencv.com/deep-learning-based-human-pose-estimation-using-opencv-cpp-python/
 ```
 
-以下展示了其GitHub网站上对应的IPython Notebook，你可以在其中尝试示例代码。
+以下展示了其 GitHub 网站上对应的 IPython Notebook，你可以在其中尝试示例代码。
 
 ```
 https://github.com/spmallick/learnopencv/blob/master/OpenPose/OpenPose_Notebook.ipynb
 ```
 
-## 练习 8.6
+### 练习 8.6
 
-从网页浏览器登录你的Google Colab账户，并上传之前的IPython Notebook。运行代码并评论结果。
+从网页浏览器登录你的 Google Colab 账户，并上传之前的 IPython Notebook。运行代码并评论结果。
 
 ## 8.4.3 Gluon
 
-Gluon是另一个可用于姿态估计的开源库。以下链接展示了Gluon的姿态估计示例网站。
+Gluon 是另一个可用于姿态估计的开源库。以下链接展示了 Gluon 的姿态估计示例网站。
 
 ```
 https://cv.gluon.ai/build/examples_pose/index.html
 ```
 
-以下展示了Gluon的简单姿态演示示例。
+以下展示了 Gluon 的简单姿态演示示例。
+
+```
 https://cv.gluon.ai/build/examples_pose/demo_simple_pose.html
-以下展示了Gluon用于姿态估计的网络摄像头演示示例。
+```
+
+以下展示了 Gluon 用于姿态估计的网络摄像头演示示例。
+
+```
 https://cv.gluon.ai/build/examples_pose/cam_demo.html
+```
 
 > **练习 8.7**
-> 下载之前的Gluon网络摄像头演示代码。运行代码并评论结果。
+> 下载之前的 Gluon 网络摄像头演示代码。运行代码并评论结果。
 
 ## 8.4.4 PoseNet
 
-谷歌的PoseNet是一个库，用于在浏览器中使用TensorFlow.js库运行实时姿态估计。最近发布的2.0版本具有新的ResNet模型和API。
-以下链接展示了PoseNet的TensorFlow.js网站。
+谷歌的 PoseNet 是一个库，用于在浏览器中使用 TensorFlow.js 库运行实时姿态估计。最近发布的 2.0 版本具有新的 ResNet 模型和 API。以下链接展示了 PoseNet 的 TensorFlow.js 网站。
+
+```
 https://github.com/tensorflow/tfjs-models/tree/master/posenet
-PoseNet还有一个令人印象深刻的网络演示网站，你可以在自己的网络摄像头上运行姿态检测；参见图8.6。该演示支持MobileNet和ResNet50。
+```
+
+PoseNet 还有一个令人印象深刻的网络演示网站，你可以在自己的网络摄像头上运行姿态检测；参见图 8.6。该演示支持 MobileNet 和 ResNet50。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_489_0.png)
 
-## 练习 8.8
+### 练习 8.8
 
-从网页浏览器访问之前的PoseNet演示网站，并在你自己的网络摄像头上尝试。同时尝试不同的模型，例如MobileNet和ResNet 50，并尝试单姿态和多姿态检测。评论结果。
+从网页浏览器访问之前的 PoseNet 演示网站，并在你自己的网络摄像头上尝试。同时尝试不同的模型，例如 MobileNet 和 ResNet 50，并尝试单姿态和多姿态检测。评论结果。
 
 ## 8.4.5 ML5JS
 
-ML5JS是一个用户友好的机器学习库，允许你通过网络浏览器运行一系列机器学习算法。以下是ML5JS网站，你可以在其中获取所有说明。
+ML5JS 是一个用户友好的机器学习库，允许你通过网络浏览器运行一系列机器学习算法。以下是 ML5JS 网站，你可以在其中获取所有说明。
 
 ```
 https://ml5js.org/
 ```
 
-以下展示了ML5JS - PoseNet网站，你可以通过简单、友好的网络浏览器运行谷歌的PoseNet。
+以下展示了 ML5JS - PoseNet 网站，你可以通过简单、友好的网络浏览器运行谷歌的 PoseNet。
 
 ```
 https://learn.ml5js.org/#/reference/posenet
 ```
 
-以下展示了通过网络摄像头运行ML5JS - PoseNet的示例。
+以下展示了通过网络摄像头运行 ML5JS - PoseNet 的示例。
 
 ```
 https://github.com/ml5js/ml5-library/tree/main/examples/p5js/PoseNet/PoseNet_webcam
@@ -14194,57 +15188,59 @@ index.html
 sketch.js
 ```
 
-`index.html`文件用于创建网页（图8.7），`sketch.js`文件用于运行PoseNet的机器学习代码（图8.8）。要运行代码，只需使用网络浏览器打开`index.html`文件，如图8.9所示。很简单！如你所见，你不需要安装任何库；一切都由`sketch.js`文件自动处理。
+`index.html` 文件用于创建网页（图 8.7），`sketch.js` 文件用于运行 PoseNet 的机器学习代码（图 8.8）。要运行代码，只需使用网络浏览器打开 `index.html` 文件，如图 8.9 所示。很简单！如你所见，你不需要安装任何库；一切都由 `sketch.js` 文件自动处理。
 
-## 练习 8.9
+### 练习 8.9
 
-将`index.html`文件和`sketch.js`文件下载到本地计算机，然后从网络浏览器打开`index.html`文件。评论结果。然后修改`sketch.js`文件，使其在网页上显示关键姿态点，如图8.9所示。
+将 `index.html` 文件和 `sketch.js` 文件下载到本地计算机，然后从网络浏览器打开 `index.html` 文件。评论结果。然后修改 `sketch.js` 文件，使其在网页上显示关键姿态点，如图 8.9 所示。
 
 # 第三部分 ■ AI应用 458
 
 ![](img/0af3630b4fb74ae50fd5239700832216_491_0.png)
 
-图8.7：ML5JS - PoseNet网络摄像头示例的index.html文件（来源：https://github.com/ml5js/ml5-library/blob/main/examples/p5js/PoseNet/PoseNet_webcam/index.html）
+图 8.7：ML5JS - PoseNet 网络摄像头示例的 `index.html` 文件（来源：https://github.com/ml5js/ml5-library/blob/main/examples/p5js/PoseNet/PoseNet_webcam/index.html）
 
 ![](img/0af3630b4fb74ae50fd5239700832216_491_1.png)
 
-图8.8：ML5JS - PoseNet网络摄像头示例的sketch.js文件（来源：https://github.com/ml5js/ml5-library/blob/main/examples/p5js/PoseNet/PoseNet_webcam/sketch.js）
+图 8.8：ML5JS - PoseNet 网络摄像头示例的 `sketch.js` 文件（来源：https://github.com/ml5js/ml5-library/blob/main/examples/p5js/PoseNet/PoseNet_webcam/sketch.js）
 
 ![](img/0af3630b4fb74ae50fd5239700832216_492_0.png)
 
-图8.9：通过网络浏览器运行的ML5JS - PoseNet网络摄像头示例
+图 8.9：通过网络浏览器运行的 ML5JS - PoseNet 网络摄像头示例
 
-ML5JS还允许你通过https://editor.p5js.org网站在线运行示例。图8.10展示了https://editor.p5js.org网站上所有可用的ML5JS示例。
+ML5JS 还允许你通过 https://editor.p5js.org 网站在线运行示例。图 8.10 展示了 https://editor.p5js.org 网站上所有可用的 ML5JS 示例。
 
-图8.11展示了https://editor.p5js.org网站上的ML5JS PoseNet网络摄像头示例。
+图 8.11 展示了 https://editor.p5js.org 网站上的 ML5JS PoseNet 网络摄像头示例。
 
 ## 8.4.6 MediaPipe
 
-谷歌的MediaPipe是一个库，为实时和流媒体提供跨平台、可定制的ML解决方案。示例解决方案包括人脸检测、人脸网格、眼睛虹膜、手部、姿态、整体、头发分割、物体检测、框跟踪、即时运动跟踪等。以下链接展示了MediaPipe姿态项目的GitHub网站。
+谷歌的 MediaPipe 是一个库，为实时和流媒体提供跨平台、可定制的 ML 解决方案。示例解决方案包括人脸检测、人脸网格、眼睛虹膜、手部、姿态、整体、头发分割、物体检测、框跟踪、即时运动跟踪等。以下链接展示了 MediaPipe 姿态项目的 GitHub 网站。
 
+```
 https://google.github.io/mediapipe/solutions/pose.html
+```
 
 # 第三部分 ■ AI应用 460
 
 ![](img/0af3630b4fb74ae50fd5239700832216_493_0.png)
 
-图8.10：https://editor.p5js.org网站上的ML5JS示例（来源：https://editor.p5js.org/ml5/sketches/）
+图 8.10：https://editor.p5js.org 网站上的 ML5JS 示例（来源：https://editor.p5js.org/ml5/sketches/）
 
 ![](img/0af3630b4fb74ae50fd5239700832216_493_1.png)
 
-图8.11：https://editor.p5js.org网站上的ML5JS PoseNet网络摄像头示例（来源：https://editor.p5js.org/ml5/sketches/rP8x1mML0O）
+图 8.11：https://editor.p5js.org 网站上的 ML5JS PoseNet 网络摄像头示例（来源：https://editor.p5js.org/ml5/sketches/rP8x1mML0O）
 
-## 练习 8.10
+### 练习 8.10
 
-下载之前的Python GitHub项目。运行程序并评论结果。
+下载之前的 Python GitHub 项目。运行程序并评论结果。
 
-## 8.5 人体活动识别
+# 8.5 人体活动识别
 
 本节涵盖人体活动识别。
 
-### ActionAI
+## ActionAI
 
-ActionAI是一个用于人体活动识别的开源库。请参阅以下链接获取ActionAI的GitHub网站。
+ActionAI 是一个用于人体活动识别的开源库。请参阅以下链接获取 ActionAI 的 GitHub 网站。
 
 ```
 https://github.com/smellslikeml/ActionAI
@@ -14252,11 +15248,11 @@ https://github.com/smellslikeml/ActionAI
 
 ### 练习 8.11
 
-下载之前的Python GitHub项目。运行程序并评论结果。
+下载之前的 Python GitHub 项目。运行程序并评论结果。
 
-### Gluon动作检测
+## Gluon动作检测
 
-以下链接展示了Gluon的动作识别示例。
+以下链接展示了 Gluon 的动作识别示例。
 
 ```
 https://cv.gluon.ai/build/examples_action_recognition/index.html
@@ -14264,9 +15260,9 @@ https://cv.gluon.ai/build/examples_action_recognition/index.html
 
 ### 练习 8.12
 
-从之前的Gluon动作识别示例中选择一个示例，并下载项目代码。运行程序并评论结果。
+从之前的 Gluon 动作识别示例中选择一个示例，并下载项目代码。运行程序并评论结果。
 
-### 加速计数据HAR
+## 加速计数据HAR
 
 以下网站展示了一个有趣的教程，介绍如何使用长短期记忆（LSTM）循环神经网络，基于加州大学欧文分校（UCI）智能手机加速计数据集进行人体活动识别。
 
@@ -14274,9 +15270,9 @@ https://cv.gluon.ai/build/examples_action_recognition/index.html
 https://machinelearningmastery.com/how-to-develop-rnn-models-for-human-activity-recognition-time-series-classification/
 ```
 
-加速计是一种测量动态加速度或固有加速度的设备。加速度是速度的变化率。动态加速度是物体在其自身坐标系中的加速度，这与固定坐标系加速度不同。例如，静止在地球表面的加速计将测量到约9.81 m/s²（地球重力）的加速度，而自由落体中的加速计将测量到零。加速计以米每二次方秒（m/s²）或重力加速度（G力，g）为单位进行测量。陀螺仪是一种用于测量方向和角速度的设备。传统的陀螺仪通常包含一个旋转轮，其旋转轴可以自由地自行假设任何方向。微机电系统（MEMS）陀螺仪通常使用振动机械元件作为传感元件来检测角速度。它们没有旋转部件，这使得易于小型化和制造。微机电系统加速计和陀螺仪体积小、价格低廉，并且在现代智能手机中普遍可用。
+加速计是一种测量动态加速度或固有加速度的设备。加速度是速度的变化率。动态加速度是物体在其自身坐标系中的加速度，这与固定坐标系加速度不同。例如，静止在地球表面的加速计将测量到约 9.81 m/s²（地球重力）的加速度，而自由落体中的加速计将测量到零。加速计以米每二次方秒（m/s²）或重力加速度（G 力，g）为单位进行测量。陀螺仪是一种用于测量方向和角速度的设备。传统的陀螺仪通常包含一个旋转轮，其旋转轴可以自由地自行假设任何方向。微机电系统（MEMS）陀螺仪通常使用振动机械元件作为传感元件来检测角速度。它们没有旋转部件，这使得易于小型化和制造。微机电系统加速计和陀螺仪体积小、价格低廉，并且在现代智能手机中普遍可用。
 
-在这个HAR识别教程中，一组30名志愿者（19-48岁）在腰部佩戴智能手机执行了六项活动。他们的运动被记录为智能手机的x、y和z轴加速计数据（线性加速度）和陀螺仪数据（角速度），采样频率为50 Hz（即每秒50个数据点）。预处理后的去噪数据被分割成固定为2.56秒（128个数据点）的窗口，重叠率为50%。数据还被随机划分为两个集合，70%用于训练，30%用于测试。
+在这个 HAR 识别教程中，一组 30 名志愿者（19-48 岁）在腰部佩戴智能手机执行了六项活动。他们的运动被记录为智能手机的 x、y 和 z 轴加速计数据（线性加速度）和陀螺仪数据（角速度），采样频率为 50 Hz（即每秒 50 个数据点）。预处理后的去噪数据被分割成固定为 2.56 秒（128 个数据点）的窗口，重叠率为 50%。数据还被随机划分为两个集合，70% 用于训练，30% 用于测试。
 
 执行的六项活动如下：
 
@@ -14291,63 +15287,68 @@ https://machinelearningmastery.com/how-to-develop-rnn-models-for-human-activity-
 
 从网页浏览器访问之前的网站，按照说明操作，运行示例代码，并评论结果。
 
-以下网站展示了另一个基于相同UCI智能手机加速计数据集的有趣HAR项目，同样使用LSTM循环神经网络。
+以下网站展示了另一个基于相同 UCI 智能手机加速计数据集的有趣 HAR 项目，同样使用 LSTM 循环神经网络。
 
 ```
 https://github.com/guillaume-chevalier/LSTM-Human-Activity-Recognition
 ```
 
-与经典的机器学习方法相比，这个使用循环神经网络的示例无需进行特征工程。数据可以像黑盒一样直接输入神经网络。本项目基于TensorFlow 1.x构建。
+与经典的机器学习方法相比，这个使用循环神经网络的示例无需进行特征工程。数据可以像黑盒一样直接输入神经网络。本项目基于 TensorFlow 1.x 构建。
 
-基于原始版本（https://github.com/guillaume-chevalier/LSTM-Human-Activity-Recognition/blob/master/LSTM.ipynb），已创建了一个修改后的`LSTM.ipynb`文件。要运行代码，只需登录你的Google Colab，上传该文件，然后运行代码即可。
+基于原始版本（https://github.com/guillaume-chevalier/LSTM-Human-Activity-Recognition/blob/master/LSTM.ipynb），已创建了一个修改后的 `LSTM.ipynb` 文件。要运行代码，只需登录你的 Google Colab，上传该文件，然后运行代码即可。
 
 > **练习 8.14**
 
-从网页浏览器登录你的Google Colab，并上传文件`LSTM.ipynb`。运行程序并评论结果。
+从网页浏览器登录你的 Google Colab，并上传文件 `LSTM.ipynb`。运行程序并评论结果。
 
-以下链接展示了另一个用于人体活动识别的GitHub项目；它使用TensorFlow中的CNN实现。
+以下链接展示了另一个用于人体活动识别的 GitHub 项目；它使用 TensorFlow 中的 CNN 实现。
+
+```
 https://aqibsaed.github.io/2016-11-04-human-activity-recognition-cnn/
+```
 
 > **练习 8.15**
 
-下载前面的Python GitHub项目。运行程序并评论结果。
+下载前面的 Python GitHub 项目。运行程序并评论结果。
 
-以下链接展示了一个用于HAR项目的GitHub项目。在此项目中，它比较了不同深度学习网络的准确性，例如CNN、LSTM、CNN+LSTM、CNN+Inception和Xgboost。Xgboost给出了最高的96%准确率。
+以下链接展示了一个用于 HAR 项目的 GitHub 项目。在此项目中，它比较了不同深度学习网络的准确性，例如 CNN、LSTM、CNN+LSTM、CNN+Inception 和 Xgboost。Xgboost 给出了最高的 96% 准确率。
+
+```
 https://github.com/JohnnyHaan/HumanActivityRecognition_HAR
+```
 
 > **练习 8.16**
 
-下载前面的Python GitHub项目。运行程序并评论结果。
+下载前面的 Python GitHub 项目。运行程序并评论结果。
 
-以下展示了用于健康数据科学HAR的GitHub项目。该项目使用深度学习算法讨论HAR问题，并将结果与使用工程特征的标准机器学习算法进行比较。
+以下展示了用于健康数据科学 HAR 的 GitHub 项目。该项目使用深度学习算法讨论 HAR 问题，并将结果与使用工程特征的标准机器学习算法进行比较。
+
+```
 https://github.com/healthDataScience/deep-learning-HAR
+```
 
-## 练习 8.17
+### 练习 8.17
 
-下载前面的Python GitHub项目。运行程序并评论结果。
+下载前面的 Python GitHub 项目。运行程序并评论结果。
 
-## 8.6 总结
+# 8.6 总结
 
-本章涵盖了姿态检测或姿态估计，其定义为在图像或视频中定位人体关节（也称为关键点）的问题，例如肘部、手腕、肩部、腰部和腿部。
-手势检测用于检测和识别不同的手势。
-手语检测用于检测手语。
-身体姿态检测、人体姿态检测或人体姿态估计，用于检测和识别人体姿势。
-人体活动识别用于通过摄像头或加速度计数据检测和识别人类活动。
+本章涵盖了姿态检测或姿态估计，其定义为在图像或视频中定位人体关节（也称为关键点）的问题，例如肘部、手腕、肩部、腰部和腿部。手势检测用于检测和识别不同的手势。手语检测用于检测手语。身体姿态检测、人体姿态检测或人体姿态估计，用于检测和识别人体姿势。人体活动识别用于通过摄像头或加速度计数据检测和识别人类活动。
 
-## 8.7 章节复习题
+# 8.7 章节复习题
 
 - Q8.1. 什么是姿态检测？
 - Q8.2. 什么是手势检测？
 - Q8.3. 什么是手语检测？
 - Q8.4. 什么是身体姿态检测？
-- Q8.5. 什么是OpenPose？
-- Q8.6. 什么是PoseNet？
-- Q8.7. 什么是ML5JS？
-- Q8.8. 什么是MediaPipe？
+- Q8.5. 什么是 OpenPose？
+- Q8.6. 什么是 PoseNet？
+- Q8.7. 什么是 ML5JS？
+- Q8.8. 什么是 MediaPipe？
 - Q8.9. 什么是人体活动识别？
-- Q8.10. 什么是ActionAI？
+- Q8.10. 什么是 ActionAI？
 
-# GAN与神经风格迁移
+# 9 GAN与神经风格迁移
 
 > "在人工智能领域度过一年，足以让人相信上帝的存在。"
 > ——艾伦·佩利斯（美国计算机科学家）
@@ -14364,23 +15365,23 @@ https://github.com/healthDataScience/deep-learning-HAR
 
 ## 9.1 引言
 
-多年来，深度学习领域有许多令人兴奋的发展，例如生成对抗网络（GANs）和神经风格迁移。在本章中，我们将首先介绍GAN和神经风格迁移，然后介绍对抗性机器学习和音乐生成。
+多年来，深度学习领域有许多令人兴奋的发展，例如生成对抗网络（GANs）和神经风格迁移。在本章中，我们将首先介绍 GAN 和神经风格迁移，然后介绍对抗性机器学习和音乐生成。
 
 ## 9.2 生成对抗网络
 
-生成对抗网络（GAN）可能是深度学习中最令人兴奋的发展之一。GAN是一类新的深度学习神经网络，由Ian Goodfellow及其同事于2014年在蒙特利尔大学设计。Ian Goodfellow当时在Yoshua Bengio和Aaron Courville的指导下攻读机器学习博士学位。
+生成对抗网络（GAN）可能是深度学习中最令人兴奋的发展之一。GAN 是一类新的深度学习神经网络，由 Ian Goodfellow 及其同事于 2014 年在蒙特利尔大学设计。Ian Goodfellow 当时在 Yoshua Bengio 和 Aaron Courville 的指导下攻读机器学习博士学位。
 
-在GAN架构中，两个神经网络（*代理*）以零和博弈的形式相互竞争，其中一个代理的收益是另一个代理的损失。GAN是一种使用深度学习方法（如卷积神经网络）生成新图像的方法。
+在 GAN 架构中，两个神经网络（*代理*）以零和博弈的形式相互竞争，其中一个代理的收益是另一个代理的损失。GAN 是一种使用深度学习方法（如卷积神经网络）生成新图像的方法。
 
-图9.1展示了GAN的示意图，包括两个关键组件：生成器和判别器。在此示例中，生成器和判别器都基于卷积神经网络构建。GAN使用生成器从随机噪声输入生成假图像，并使用判别器将假图像与真实图像进行比较。然后，它将比较结果反馈回来并微调生成器。经过多次迭代后，生成器将能够生成逼真的图像。
+图 9.1 展示了 GAN 的示意图，包括两个关键组件：生成器和判别器。在此示例中，生成器和判别器都基于卷积神经网络构建。GAN 使用生成器从随机噪声输入生成假图像，并使用判别器将假图像与真实图像进行比较。然后，它将比较结果反馈回来并微调生成器。经过多次迭代后，生成器将能够生成逼真的图像。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_499_0.png)
 
-**图9.1：** GAN的示意图，包括两个关键组件：生成器和判别器
+**图 9.1：** GAN 的示意图，包括两个关键组件：生成器和判别器
 
-图9.2展示了GAN的维基百科页面和由GAN生成的逼真图像。你可以访问“This Person Does Not Exist”网站（https://thispersondoesnotexist.com/）查看更多此类图像。
+图 9.2 展示了 GAN 的维基百科页面和由 GAN 生成的逼真图像。你可以访问 "This Person Does Not Exist" 网站（https://thispersondoesnotexist.com/）查看更多此类图像。
 
-以下网站展示了如何使用Keras从头开始为一维函数开发GAN的简单教程。
+以下网站展示了如何使用 Keras 从头开始为一维函数开发 GAN 的简单教程。
 
 ```
 https://machinelearningmastery.com/how-to-develop-a-generative-adversarial-network-for-a-1-dimensional-function-from-scratch-in-keras/
@@ -14388,7 +15389,7 @@ https://machinelearningmastery.com/how-to-develop-a-generative-adversarial-netwo
 
 ![](img/0af3630b4fb74ae50fd5239700832216_500_0.png)
 
-图9.2：GAN的维基百科页面和由GAN生成的非常逼真的图像
+图 9.2：GAN 的维基百科页面和由 GAN 生成的非常逼真的图像
 （来源：https://en.wikipedia.org/wiki/Generative_adversarial_network）
 
 ### 练习 9.1
@@ -14397,58 +15398,77 @@ https://machinelearningmastery.com/how-to-develop-a-generative-adversarial-netwo
 
 ### 9.2.1 CycleGAN
 
-循环生成对抗网络（CycleGAN）是一种训练深度卷积神经网络以进行图像到图像转换任务的方法。CycleGAN使用循环一致性损失，使得训练无需配对数据。以下是CycleGAN项目Torch实现的GitHub站点。
+循环生成对抗网络（CycleGAN）是一种训练深度卷积神经网络以进行图像到图像转换任务的方法。CycleGAN 使用循环一致性损失，使得训练无需配对数据。以下是 CycleGAN 项目 Torch 实现的 GitHub 站点。
 
 ```
 https://github.com/junyanz/CycleGAN
 ```
 
-以下是他们的PyTorch实现：
+以下是他们的 PyTorch 实现：
 
 ```
 https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix
 ```
 
-使用CycleGAN，你可以将马变成斑马或将斑马变成马，你可以将画作变成照片或将照片变成画作，你还可以将照片中的夏季场景变成冬季场景或将冬季场景变成夏季场景。这真的很酷！
+使用 CycleGAN，你可以将马变成斑马或将斑马变成马，你可以将画作变成照片或将照片变成画作，你还可以将照片中的夏季场景变成冬季场景或将冬季场景变成夏季场景。这真的很酷！
 
 ### 练习 9.2
 
-下载前面的Python GitHub项目。运行程序并评论结果。
+下载前面的 Python GitHub 项目。运行程序并评论结果。
 
-以下是CycleGAN的TensorFlow教程站点。它也有示例代码，你可以下载或在Google Colab中运行。
+以下是 CycleGAN 的 TensorFlow 教程站点。它也有示例代码，你可以下载或在 Google Colab 中运行。
 
+```
 https://www.tensorflow.org/tutorials/generative/cyclegan
+```
 
 ### 练习 9.3
 
-下载前面的Python GitHub项目。运行程序并评论结果。
+下载前面的 Python GitHub 项目。运行程序并评论结果。
 
-以下链接展示了如何使用Keras开发用于图像到图像转换的CycleGAN的简单教程。
+以下链接展示了如何使用 Keras 开发用于图像到图像转换的 CycleGAN 的简单教程。
 
+```
 https://machinelearningmastery.com/cyclegan-tutorial-with-keras/
+```
 
-基于前面的教程代码，已创建了一个名为`CycleGAN.ipynb`的IPython Notebook。要使用代码，只需登录你的Google Colab，然后上传该文件。
+基于前面的教程代码，已创建了一个名为 `CycleGAN.ipynb` 的 IPython Notebook。要使用代码，只需登录你的 Google Colab，然后上传该文件。
 
 ### 练习 9.4
 
-从网页浏览器访问Google Colab，上传`CycleGAN.ipynb`文件，运行代码，并评论结果。
+从网页浏览器访问 Google Colab，上传 `CycleGAN.ipynb` 文件，运行代码，并评论结果。
 
-以下链接展示了另一个使用PyTorch实现的CycleGAN项目，它非常简单，只有几行代码可供使用：
-
-https://cyxu.tv/portfolio/simplified-cyclegan-implementation-in-pytorch/
+以下链接展示了另一个使用 PyTorch 实现的 CycleGAN 项目，它非常简单，只有几行代码可供使用：
 
 ```
-#克隆项目
+https://cyxu.tv/portfolio/simplified-cyclegan-implementation-in-pytorch/
+```
+
+```
+# 克隆项目
 git clone https://github.com/cy-xu/simple_CycleGAN
 cd simple_CycleGAN
+```
 
-pip install -r requirements.txt
 
-#从作者处下载CycleGAN数据集（例如horse2zebra）：
+
+`pip install -r requirements.txt`
+
+从作者处下载CycleGAN数据集（例如`horse2zebra`）：
+
+```bash
 bash ./util/download_cyclegan_dataset.sh horse2zebra
-#训练模型（与原始实现不同）：
+```
+
+训练模型（与原始实现不同）：
+
+```bash
 python simple_cygan.py train
-#测试模型：
+```
+
+测试模型：
+
+```bash
 python simple_cygan.py test
 ```
 
@@ -14458,29 +15478,29 @@ python simple_cygan.py test
 
 以下是使用TensorFlow实现的StyleGAN2项目的GitHub站点。使用StyleGAN和StyleGAN2，你可以将照片中的人从年轻变到年老，从女性变成男性。它通过将照片图像投影到潜在空间来实现这一点，潜在空间包含图像的压缩表示。从潜在空间中，你可以改变年龄和性别等变量。
 
-https://github.com/NVlabs/stylegan2
+`https://github.com/NVlabs/stylegan2`
 
 以下是两个有趣的StyleGAN2 IPython Notebooks；你可以直接将它们上传到Google Colab中运行：
 
-https://github.com/Puzer/stylegan-encoder/blob/master/Play_with_latent_directions.ipynb
+`https://github.com/Puzer/stylegan-encoder/blob/master/Play_with_latent_directions.ipynb`
 
-https://github.com/pbaylies/stylegan-encoder/blob/master/StyleGAN_Encoder_Tutorial.ipynb
+`https://github.com/pbaylies/stylegan-encoder/blob/master/StyleGAN_Encoder_Tutorial.ipynb`
 
 ### 练习 9.5
 
 从网页浏览器登录你的Google Colab账户，上传前面的IPython Notebooks，运行代码，并评论结果。
 
-1. StyleGAN_Encoder_Notebook.ipynb 图9.3展示了一个有趣的Google Colab Notebook，名为1. StyleGAN_Encoder_Notebook.ipynb，用于在TensorFlow中实现的StyleGAN。有关此示例代码的更多详细信息，请参见以下链接：
+1. `StyleGAN_Encoder_Notebook.ipynb` 图9.3展示了一个有趣的Google Colab Notebook，名为`StyleGAN_Encoder_Notebook.ipynb`，用于在TensorFlow中实现的StyleGAN。有关此示例代码的更多详细信息，请参见以下链接：
 
-https://colab.research.google.com/drive/1jrSki9OXahtnS20kcf7_ubvLkPnboJey
+`https://colab.research.google.com/drive/1jrSki9OXahtnS20kcf7_ubvLkPnboJey`
 
-https://www.youtube.com/watch?v=dCKbRCUyop8
+`https://www.youtube.com/watch?v=dCKbRCUyop8`
 
 要运行代码，只需登录你的Google Colab并上传前面的IPython Notebook。
 
-将一张高质量的照片上传到名为raw_images的子文件夹中。在IPython Notebook中运行以下命令，将原始照片图像转换为对齐的照片图像：
+将一张高质量的照片上传到名为`raw_images`的子文件夹中。在IPython Notebook中运行以下命令，将原始照片图像转换为对齐的照片图像：
 
-```
+```bash
 !python align_images.py raw_images/ aligned_images/ --output_size=1024
 ```
 
@@ -14492,7 +15512,7 @@ Pix2Pix使用了一系列特性，包括一个用于解释信息的算法、一�
 
 以下是Pix2Pix项目的GitHub网站，使用Torch实现，展示了如何将标签转换为街景、卫星航拍图像转换为街道地图以及草图转换为照片的示例。
 
-```
+```bash
 https://github.com/phillipi/pix2pix
 ```
 
@@ -14501,7 +15521,7 @@ https://github.com/phillipi/pix2pix
 下载前面的GitHub项目，按照说明操作，运行代码，并对结果进行评论。
 
 以下网站是一个关于如何开发用于图像到图像翻译的Pix2Pix GAN的有趣教程。
-https://machinelearningmastery.com/how-to-develop-a-pix2pix-gan-for-image-to-image-translation/
+`https://machinelearningmastery.com/how-to-develop-a-pix2pix-gan-for-image-to-image-translation/`
 
 > **练习 9.7**
 
@@ -14511,7 +15531,7 @@ https://machinelearningmastery.com/how-to-develop-a-pix2pix-gan-for-image-to-ima
 
 通过生成模型的潜在空间探索进行自监督照片上采样（PULSE）是一个令人印象深刻的库，可以将低分辨率图像转换为高分辨率图像。它使用低分辨率图像作为输入，并使用StyleGAN生成模型在高分辨率自然图像流形中搜索感知上逼真且正确降采样的图像。
 以下是PULSE项目的GitHub网站。
-https://github.com/adamian98/pulse
+`https://github.com/adamian98/pulse`
 
 > **练习 9.8**
 
@@ -14520,17 +15540,17 @@ https://github.com/adamian98/pulse
 ## 9.2.5 图像超分辨率
 
 图像超分辨率（ISR）是一个旨在通过使用新颖的残差密集网络来提升低分辨率图像的质量和分辨率的项目。以下是ISR项目的GitHub网站。
-https://github.com/idealo/image-super-resolution
+`https://github.com/idealo/image-super-resolution`
 该项目包含用于单图像超分辨率的不同残差密集网络的Keras实现，以及使用内容损失和对抗损失组件训练这些网络的脚本。
 要使用ISR库，您需要先安装它。
 
-```
+```bash
 pip install ISR
 ```
 
-示例9.1展示了使用ISR通过深度学习模型放大图像的Python代码。它打开一个名为`pexels-thierry-fillieul-1046492.jpg`（来自www.pexels.com）的小苍蝇图像，并使用超分辨率放大图像。首次运行时，下载模型需要一些时间。第二次运行会快得多。
+示例9.1展示了使用ISR通过深度学习模型放大图像的Python代码。它打开一个名为`pexels-thierry-fillieul-1046492.jpg`（来自`www.pexels.com`）的小苍蝇图像，并使用超分辨率放大图像。首次运行时，下载模型需要一些时间。第二次运行会快得多。
 
-```
+```python
 #示例 9.1 使用ISR放大图像
 #https://github.com/idealo/image-super-resolution
 #pip install ISR
@@ -14545,12 +15565,15 @@ from PIL import Image
 
 img = Image.open('pexels-thierry-fillieul-1046492.jpg')
 img.show()
+
 lr_img = np.array(img)
+
 from ISR.models import RDN
 
 rdn = RDN(weights='psnr-small')
 #rdn = RDN(weights='psnr-large')
 #rdn = RDN(weights='noise-cancel')
+
 sr_img = rdn.predict(lr_img)
 sr_img = Image.fromarray(sr_img)
 sr_img.show()
@@ -14558,27 +15581,27 @@ sr_img.show()
 
 图9.11展示了示例9.1的输出，包括原始图像和放大后的图像（顶部）以及超分辨率图像（底部）。
 
-如果您使用的是h5py 3.0.0或更高版本，您可能需要将其降级到版本2，例如2.10.0。您可以通过以下pip命令降级h5py库：
+如果您使用的是`h5py` 3.0.0或更高版本，您可能需要将其降级到版本2，例如2.10.0。您可以通过以下`pip`命令降级`h5py`库：
 
-```
+```bash
 pip install 'h5py<3.0.0'
 ```
 
 或
 
-```
+```bash
 pip install h5py==2.10.0
 ```
 
 ### 练习 9.9
 
-在您自己的图像上运行前面的程序，并对结果进行评论。尝试不同的RDN权重，例如psnr-small、psnr-large、noise-cancel，并评论其效果。
+在您自己的图像上运行前面的程序，并对结果进行评论。尝试不同的RDN权重，例如`psnr-small`、`psnr-large`、`noise-cancel`，并评论其效果。
 
 示例9.2是前面ISR程序的网络摄像头版本。
 
 ### 示例 9.2 ISR2.PY 程序
 
-```
+```python
 #示例 9.2 ISR网络摄像头
 #https://github.com/idealo/image-super-resolution
 #pip install ISR
@@ -14600,8 +15623,8 @@ from ISR.models import RDN
 #rdn = RDN(weights='psnr-large')
 rdn = RDN(weights='noise-cancel')
 
-
 vs = VideoStream(src=0).start()
+
 while True:
     frame = vs.read()
     #frame = imutils.resize(frame, width=50)
@@ -14614,13 +15637,13 @@ while True:
 
 “PIFuHD - 用于高分辨率三维人体数字化的多层级像素对齐隐式函数”（CVPR 2020）是由Facebook开发的一个库，可以将二维图像转换为三维图像。它能够利用深度神经网络，仅凭一张照片就生成令人印象深刻的三维人体形状构建。以下是PIFuHD项目的GitHub网站。
 
-```
+```bash
 https://github.com/facebookresearch/pifuhd
 ```
 
 它还提供了一个Google Colab Notebook示例供你尝试，参见下方链接。
 
-```
+```bash
 https://colab.research.google.com/drive/11z58bl3meSzo6kFqkahMa35G5jmh2Wgt?usp=sharing
 ```
 
@@ -14630,13 +15653,13 @@ https://colab.research.google.com/drive/11z58bl3meSzo6kFqkahMa35G5jmh2Wgt?usp=sh
 
 以下是Keras关于神经风格迁移的网站。
 
-```
+```bash
 https://keras.io/examples/generative/neural_style_transfer/
 ```
 
 它也提供了一个Google Colab Notebook示例；参见下方链接。
 
-```
+```bash
 https://colab.research.google.com/github/keras-team/keras-io/blob/master/examples/generative/ipynb/neural_style_transfer.ipynb
 ```
 
@@ -14644,18 +15667,18 @@ https://colab.research.google.com/github/keras-team/keras-io/blob/master/example
 
 以下链接展示了一篇关于如何使用百度的PaddlePaddle库进行神经风格迁移的文章：
 
-https://www.pythonf.cn/read/103549
+`https://www.pythonf.cn/read/103549`
 
 图9.14展示了一个关于如何使用百度的PaddlePaddle库进行神经风格迁移的IPython Notebook示例。它基于百度的AIStudio，你可以注册或使用你的GitHub账户登录。
 
 图9.14：一个关于如何使用百度的PaddlePaddle库进行神经风格迁移的IPython Notebook示例
-（来源：https://aistudio.baidu.com/aistudio/projectdetail/439779）
+（来源：`https://aistudio.baidu.com/aistudio/projectdetail/439779`）
 
 如果你有兴趣尝试不同的绘画风格，可以试试Pinterest（图9.15），在那里你可以找到不同艺术家的不同风格的绘画，比如毕加索和梵高。
 
 示例9.3展示了一段Python代码，它使用PaddleHub框架，仅用几行代码就能执行神经风格迁移。
 
-```
+```python
 示例 9.3  PADDLE1.PY 程序
 
 #示例 9.3 使用PaddleHub进行神经风格迁移
@@ -14664,6 +15687,7 @@ import cv2
 import paddlehub as hub
 
 stylepro_artistic = hub.Module(name="stylepro_artistic")
+
 result = stylepro_artistic.style_transfer(
     images=[{
         'content': cv2.imread('people1.jpeg'),
@@ -14674,13 +15698,14 @@ result = stylepro_artistic.style_transfer(
     use_gpu = False,
     visualization=True,
     output_dir='result')
+
 import matplotlib.pyplot as plt
 plt.imshow(result[0]['data'])
 plt.show()
 ```
 
 **图9.15：** Pinterest网站，拥有不同艺术家的不同风格绘画，如毕加索和梵高
-（来源：https://www.pinterest.co.uk/pin/29203097574051641/）
+（来源：`https://www.pinterest.co.uk/pin/29203097574051641/`）
 
 输出结果见图9.16。
 
@@ -14694,20 +15719,25 @@ PaddleHub也可以处理视频。只需读出视频中的所有帧，对所有�
 
 示例9.4a展示了如何读出视频文件`work/person.mp4`中的所有帧，并将帧保存为JPEG图像到文件夹`work/target`中。
 
-```
+```python
 示例 9.4A  PADDLE2.PY 程序
 
 #示例 9.4a
 # 读出视频中的所有帧
+
 import cv2
 from tqdm import tqdm
+
 video = cv2.VideoCapture("work/person.mp4")
 fps = video.get(cv2.CAP_PROP_FPS)
 frameCount = video.get(cv2.CAP_PROP_FRAME_COUNT)
 size = (int(video.get(cv2.CAP_PROP_FRAME_WIDTH)), int(video.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+
 print("Total Frames:",frameCount)
+
 success, frame = video.read()
 index = 0
+
 for i in tqdm(range(int(frameCount)),desc='Progress'):
     if success:
         cv2.imwrite('work/target/'+str(index)+'.jpg', frame)
@@ -14717,23 +15747,29 @@ for i in tqdm(range(int(frameCount)),desc='Progress'):
 
 示例9.4b展示了如何对所有帧执行神经风格迁移，并将所有迁移后的帧保存为JPG文件到子文件夹`work/result`中；这可能需要很长时间。
 
-```
+```python
 示例 9.4B  PADDLE2B.PY 程序
 
 #示例 9.4b
 # 对所有帧执行神经风格迁移
+
 import cv2
 import paddlehub as hub
 from tqdm import tqdm
+
 stylepro_artistic = hub.Module(name="stylepro_artistic")
+
 video = cv2.VideoCapture("work/person.mp4")
 fps = video.get(cv2.CAP_PROP_FPS)
 frameCount = video.get(cv2.CAP_PROP_FRAME_COUNT)
 size = (int(video.get(cv2.CAP_PROP_FRAME_WIDTH)), int(video.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+
 print("Total Frames:", frameCount)
+
 success, frame = video.read()
 file_paths = []
 index = 0
+
 for i in tqdm(range(int(frameCount))):
     if success and index > 33:
         result = stylepro_artistic.style_transfer(
@@ -14754,29 +15790,35 @@ for i in tqdm(range(int(frameCount))):
 
 示例9.4c展示了如何将前面代码中保存的所有迁移后的帧重新组合成一个视频。
 
-```
-示例 9.4C  PADDLE2C.PY 程序
 
-# 示例 9.4c
-# 接下来将所有帧重新组合成一个视频
+
+## 示例 9.4C PADDLE2C.PY 程序
+
+### 示例 9.4c
+
+接下来将所有帧重新组合成一个视频：
+
+```
 import os
 import cv2
 import datetime
+
 file_dict = {}
 video = cv2.VideoCapture("work/person.mp4")
 fps = video.get(cv2.CAP_PROP_FPS)
 frameCount = video.get(cv2.CAP_PROP_FRAME_COUNT)
 size = (int(video.get(cv2.CAP_PROP_FRAME_WIDTH)),
-int(video.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+        int(video.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+
 for i in os.listdir('work/result/'):
     filename, file_extension = os.path.splitext(i)
     if file_extension != '.jpg':
         continue
-    file_dict['work/result/'+i] = float(i.replace('ndarray_','')
-.replace('.jpg',''))
-file_dict = sorted(file_dict.items(),key = lambda x:x[1])
-videoWriter = cv2.VideoWriter('trans.avi', cv2.VideoWriter_
-fourcc(*"MJPG"), fps, size)
+    file_dict['work/result/'+i] = float(i.replace('ndarray_','').replace('.jpg',''))
+
+file_dict = sorted(file_dict.items(), key = lambda x:x[1])
+
+videoWriter = cv2.VideoWriter('trans.avi', cv2.VideoWriter_fourcc(*"MJPG"), fps, size)
 flag = True
 for i in file_dict:
     if flag:
@@ -14784,6 +15826,7 @@ for i in file_dict:
             videoWriter.write(cv2.imread('work/target/0.jpg'))
         flag = False
     videoWriter.write(cv2.imread(i[0]))
+
 videoWriter.release()
 cv2.destroyAllWindows()
 ```
@@ -14801,8 +15844,8 @@ cv2.destroyAllWindows()
 对抗性机器学习是一个研究领域，它试图通过提供欺骗性输入来愚弄机器学习模型。它安排输入数据以利用特定的漏洞并破坏结果。例如，它可以通过微小、有意的特征扰动来修改输入图像，从而导致机器学习模型做出错误的预测。
 
 更多详情，请参阅以下内容：
-https://en.wikipedia.org/wiki/Adversarial_machine_learning
-https://openai.com/blog/adversarial-example-research/
+- https://en.wikipedia.org/wiki/Adversarial_machine_learning
+- https://openai.com/blog/adversarial-example-research/
 
 图9.18展示了一篇关于通过对抗性攻击破解神经网络的文章，其中在熊猫图像上添加了微小的噪声（0.007x），导致机器学习模型以99.3%的置信度将其错误分类为长臂猿。
 
@@ -14810,14 +15853,14 @@ https://openai.com/blog/adversarial-example-research/
 
 音乐生成也是一个令人兴奋的研究领域。它通常在一组乐器数字接口（MIDI）文件（如莫扎特的音乐）上训练一个深度学习神经网络模型。训练重点在于和声、节奏和风格的模式。训练完成后，它就能预测新的音乐音符。
 
-以下是一篇关于如何使用LSTM网络训练和创作音乐的有趣文章。它基于Music21库（https://web.mit.edu/music21/）。
+以下是一篇关于如何使用LSTM网络训练和创作音乐的有趣文章。它基于`Music21`库（https://web.mit.edu/music21/）。
 https://www.toutiao.com/i6797601979804680717/?channel=news_tech
 
 相应的代码保存在一个名为`Music21_Midi.ipynb`的文件中。最简单的方法是将其上传到你的Google Colab账户并在GPU上运行，因为训练需要一些时间；参见图9.21。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_520_0.png)
 
-## 练习 9.13
+### 练习 9.13
 
 从网络浏览器访问以下网站，选择一个不同的古典音乐钢琴数据集，相应地修改前面的程序，运行代码，并对结果进行评论。
 http://www.piano-midi.de/
@@ -14828,22 +15871,22 @@ https://deepmind.com/blog/article/wavenet-generative-model-raw-audio
 有几种实现WaveNet的尝试。以下GitHub仓库，WaveNet Keras实现，包含了WaveNet的基本实现，如DeepMind发表的论文 https://arxiv.org/pdf/1609.03499.pdf 所述。
 https://github.com/peustr/wavenet
 
-图9.22展示了WaveNet Keras实现的Google Colab Notebook示例。你可以在名为WaveNet_Keras.ipynb的文件中找到完整代码。
+图9.22展示了WaveNet Keras实现的Google Colab Notebook示例。你可以在名为`WaveNet_Keras.ipynb`的文件中找到完整代码。
 
-以下是另一个名为“DeepMind's WaveNet的TensorFlow实现”的GitHub项目。该项目是用于音频生成的WaveNet生成神经网络架构的TensorFlow实现。
+以下是另一个名为"DeepMind's WaveNet的TensorFlow实现"的GitHub项目。该项目是用于音频生成的WaveNet生成神经网络架构的TensorFlow实现。
 https://github.com/ibab/tensorflow-wavenet
 
 ![](img/0af3630b4fb74ae50fd5239700832216_521_0.png)
 
 除了生成音乐，WaveNet还可以用于生成文本和图像。请参见以下GitHub仓库：
-https://github.com/Zeta36/tensorflow-text-wavenet
-https://github.com/Zeta36/tensorflow-image-wavenet
+- https://github.com/Zeta36/tensorflow-text-wavenet
+- https://github.com/Zeta36/tensorflow-image-wavenet
 
-图9.23展示了使用WaveNet进行文本生成的Google Colab Notebook示例。你可以在名为WaveNet_Text.ipynb的文件中找到完整代码。
+图9.23展示了使用WaveNet进行文本生成的Google Colab Notebook示例。你可以在名为`WaveNet_Text.ipynb`的文件中找到完整代码。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_521_1.png)
 
-## 练习 9.14
+### 练习 9.14
 
 从网络浏览器登录你的Google Colab账户，上传`WaveNet_Text.ipynb`文件，运行代码，并对结果进行评论。
 
@@ -14874,12 +15917,10 @@ Pix2Pix是一种用于图像到图像转换的条件GAN。
 - Q9.9. 如何避免在人脸或人物检测中被发现？
 - Q9.10. 什么是音乐生成？
 
-# 第10章
+# 第10章 自然语言处理
 
-# 自然语言处理
-
-> “有些人称之为人工智能，但现实是这项技术将增强我们。所以，我认为我们不是要发展人工智能，而是要增强我们的智能。”
-—吉尼·罗梅蒂（美国商业高管，IBM前董事长、总裁兼首席执行官）
+> "有些人称之为人工智能，但现实是这项技术将增强我们。所以，我认为我们不是要发展人工智能，而是要增强我们的智能。"
+> —吉尼·罗梅蒂（美国商业高管，IBM前董事长、总裁兼首席执行官）
 
 ## 章节大纲
 
@@ -14911,7 +15952,7 @@ NLP有以下常见任务：
 - **词汇分析：** 它通过识别和分析单词的结构，将一大段文本分解为段落、句子和单词。
 - **句法分析：** 这涉及分析句子中的单词语法，并以显示单词之间关系的方式排列单词。
 - **语义分析：** 这从文本中提取与语言无关的含义。
-- **指代分析：** 指代分析考虑文本的上下文。它考虑句子结束前的含义。例如：“他在谷歌工作。”在这个句子中，“他”必须在前一句中有所指代。
+- **指代分析：** 指代分析考虑文本的上下文。它考虑句子结束前的含义。例如："他在谷歌工作。"在这个句子中，"他"必须在前一句中有所指代。
 - **语用分析：** 语用分析处理语言的整体沟通和解释。它涉及在各种情况下推导语言的有意义用法。
 
 以下是流行且易于使用的NLP库。
@@ -14925,7 +15966,7 @@ NLTK支持以下功能：
 - 分词
 - 词性标注（POS）
 
-## 10.1.2 spaCy
+### 10.1.2 spaCy
 
 spaCy 是一个免费的开源自然语言处理库，使用 Python 和 Cython 编程语言编写。它旨在实现快速且适用于生产环境。spaCy 专注于为生产用途提供软件。
 
@@ -14945,7 +15986,7 @@ spaCy 可用于以下示例：
 - 评论分析
 - 文本摘要
 
-## 10.1.3 Gensim
+### 10.1.3 Gensim
 
 Gensim 是一个 Python 自然语言处理框架，通常用于无监督主题建模和相似度检测。它并非通用型自然语言处理库，但目前支持多种其他自然语言处理任务，例如将词语转换为向量（word2vec）、文档转换为向量（doc2vec）、查找文本相似度以及文本摘要。
 
@@ -14961,7 +16002,7 @@ Gensim 可用于以下示例：
 - 查找文本相似度
 - 文本摘要
 
-## 10.1.4 TextBlob
+### 10.1.4 TextBlob
 
 TextBlob 是一个为处理文本数据而设计的简单 Python 库。TextBlob 支持对文本数据进行复杂分析和操作，例如词性标注、名词短语提取、情感分析、分类、翻译等。
 
@@ -15012,6 +16053,7 @@ https://aka.ms/vs/16/release/vc_redist.x64.exe
 # https://aka.ms/vs/16/release/vc_redist.x64.exe
 
 import spacy
+
 nlp = spacy.load('en_core_web_sm')
 
 introduction_text = ('London is the capital of the UK,'
@@ -15037,6 +16079,7 @@ for sentence in sentences:
 print("#Tokens ============================================================")
 for token in introduction_doc:
     print (token, token.idx)
+
 print("#Tokens not in the stop list =====================================")
 for token in introduction_doc:
     if not token.is_stop:
@@ -15048,10 +16091,12 @@ for token in introduction_doc:
 
 print("#Word Frequency ===================================================")
 from collections import Counter
+
 # Remove stop words and punctuation symbols
 words = [token.text for token in introduction_doc
          if not token.is_stop and not token.is_punct]
 word_freq = Counter(words)
+
 # 5 commonly occurring words with their frequencies
 common_words = word_freq.most_common(5)
 print (common_words)
@@ -15063,60 +16108,82 @@ print (unique_words)
 
 以下是部分输出结果，展示了句子、词元、词元还原和词频。
 
-```
-#Sentences ==========================================================
-6
-London is the capital of the UK, with a population of nearly 9 millions people.
-London is one of the most diverse cities in the world.
-London has over 100 museums, galleries and exhibitions.
-London has 40 universities and higher education institutions.
-London has over 15,500 restaurants, serving Italian, Indian, Thai and Chinese cuisines.
-London is also one of the worlds capitals of finance, fashion, arts and entertainment.
-#Tokens =============================================================
-London 0
-is 7
-the 10
-capital 14
-of 22
-the 25
-UK 29
-, 31
-with 33
-a 38
-population 40
-of 51
-nearly 54
-9 61
-millions 63
+
+
+# 文本分析示例
+
+## 句子
+
+1. London is the capital of the UK, with a population of nearly 9 millions people.
+2. London is one of the most diverse cities in the world.
+3. London has over 100 museums, galleries and exhibitions.
+4. London has 40 universities and higher education institutions.
+5. London has over 15,500 restaurants, serving Italian, Indian, Thai and Chinese cuisines.
+6. London is also one of the worlds capitals of finance, fashion, arts and entertainment.
+
+## 词元（Tokens）
+
+`London 0`
+
+`is 7`
+
+`the 10`
+
+`capital 14`
+
+`of 22`
+
+`the 25`
+
+`UK 29`
+
+`, 31`
+
+`with 33`
+
+`a 38`
+
+`population 40`
+
+`of 51`
+
+`nearly 54`
+
+`9 61`
+
+`millions 63`
+
 ... ...
-.
-#Lemmatization ========================================
-London London
-is be
-the the
-capital capital
+
+## 词形还原（Lemmatization）
+
+`London London`
+
+`is be`
+
+`the the`
+
+`capital capital`
+
 ... ...
-.
-#Word Frequency ========================================
-[('London', 6), ('capital', 1), ('UK', 1), ('population', 1), ('nearly', 1)]
-#Unique words ========================================
-['capital', 'UK', 'population', 'nearly', '9', 'millions', 'people',
-'diverse', 'cities', 'world', '100', 'museums', 'galleries', 'exhibitions',
-'40', 'universities', 'higher', 'education', 'institutions', '15,500',
-'restaurants', 'serving', 'Italian', 'Indian', 'Thai', 'Chinese',
-'cuisines', 'worlds', 'capitals', 'finance', 'fashion', 'arts',
-'entertainment']
-```
+
+## 词频（Word Frequency）
+
+`[('London', 6), ('capital', 1), ('UK', 1), ('population', 1), ('nearly', 1)]`
+
+## 唯一词（Unique Words）
+
+`['capital', 'UK', 'population', 'nearly', '9', 'millions', 'people', 'diverse', 'cities', 'world', '100', 'museums', 'galleries', 'exhibitions', '40', 'universities', 'higher', 'education', 'institutions', '15,500', 'restaurants', 'serving', 'Italian', 'Indian', 'Thai', 'Chinese', 'cuisines', 'worlds', 'capitals', 'finance', 'fashion', 'arts', 'entertainment']`
 
 ### 练习 10.1
 
 修改前面的代码，尝试不同的文本，运行代码，并对结果进行评述。
 
-示例 10.2 展示了更多使用 SpaCy 库进行文本摘要的 Python 示例代码。它分几个步骤工作。第一步是获取所有关键词。第二步是根据最常见的词计算句子强度。第三步是根据句子强度，使用排名前三的句子对文本进行摘要。
+示例 10.2 展示了更多使用 `SpaCy` 库进行文本摘要的 `Python` 示例代码。它分几个步骤工作。第一步是获取所有关键词。第二步是根据最常见的词计算句子强度。第三步是根据句子强度，使用排名前三的句子对文本进行摘要。
 
-### 示例 10.2：SPACY2.PY 程序
+### 示例 10.2：`SPACY2.PY` 程序
 
-```
+```python
 #示例 10.2 基于句子强度的摘要
 # pip install spacy
 # python -m spacy download en_core_web_sm
@@ -15145,11 +16212,13 @@ print("1. Keywords =============================================")
 keyword = []
 stopwords = list(STOP_WORDS)
 pos_tag = ['PROPN','ADJ','NOUN','VERB']
+
 for token in doc:
     if(token.text in stopwords or token.text in punctuation):
         continue
     if(token.pos_ in pos_tag):
         keyword.append(token.text)
+
 print(keyword)
 
 freq_word = Counter(keyword)
@@ -15164,31 +16233,36 @@ for sent in doc.sents:
                 sent_strength[sent]+=freq_word[word.text]
             else:
                 sent_strength[sent]=freq_word[word.text]
+
 print(sent_strength)
 ```
 
+```python
 print("6. 总结 =============================================")
 summerized_sentences = nlargest(3,sent_strength,key=sent_strength.get)
 print(summerized_sentences)
+```
 
 ## 练习 10.2
 
 修改前面的代码，尝试不同的文本，运行代码，并对结果进行评论。
 
-示例 10.3 展示了一个使用 Gensim 库进行文本摘要和关键词提取的 Python 示例代码。它将文本摘要化为原来的 50%（`summarize(text, ratio = 0.5)`）。同样，你需要先安装 Gensim 库。
+示例 10.3 展示了一个使用 `Gensim` 库进行文本摘要和关键词提取的 `Python` 示例代码。它将文本摘要化为原来的 50%（`summarize(text, ratio = 0.5)`）。同样，你需要先安装 `Gensim` 库。
 
-```
+```bash
 pip install gensim
 ```
 
-## 示例 10.3：GENSIM.PY 程序
+## 示例 10.3：`GENSIM.PY` 程序
 
-```
+```python
 # 示例 10.3：Gensim.py 程序
 # https://radimrehurek.com/gensim/
 # pip install gensim==3.8
 # 注意：摘要功能在 gensim>4.0 版本中已被移除
+
 from gensim.summarization import summarize
+
 # 如何从句子列表创建字典？
 text = '''
     Artificial intelligence (AI), is intelligence demonstrated by machines,
@@ -15209,7 +16283,7 @@ print(keywords(text))
 
 这是示例的输出，展示了摘要和关键词：
 
-```
+```text
 Artificial intelligence (AI), is intelligence demonstrated by machines,
 unlike the natural intelligence displayed by humans and animals.
 Leading AI textbooks define the field as the study of "intelligent agents":
@@ -15227,11 +16301,11 @@ machines
 
 修改前面的代码，尝试不同的摘要比例和不同的文本，运行代码，并对结果进行评论。
 
-示例 10.4 展示了一些 Python 示例代码，说明如何读取维基百科页面的内容并使用 Gensim 库进行文本摘要。
+示例 10.4 展示了一些 `Python` 示例代码，说明如何读取维基百科页面的内容并使用 `Gensim` 库进行文本摘要。
 
-## 示例 10.4：GENSIMWIKI.PY 程序
+## 示例 10.4：`GENSIMWIKI.PY` 程序
 
-```
+```python
 # 示例 10.4：使用 gensim 摘要维基页面
 #!pip install wikipedia
 
@@ -15255,11 +16329,11 @@ print(summ)
 
 Dick considers the idea that our understanding of human subjectivity is altered by technology created with artificial intelligence.
 
-示例 10.5 展示了前面 Python 示例代码的另一个版本，它读取维基百科页面的内容，将内容保存到文本文件中，读取文本文件的内容，并使用 Gensim 库进行文本摘要。
+示例 10.5 展示了前面 `Python` 示例代码的另一个版本，它读取维基百科页面的内容，将内容保存到文本文件中，读取文本文件的内容，并使用 `Gensim` 库进行文本摘要。
 
-## 示例 10.5：GENSIMWIKI2.PY 程序
+## 示例 10.5：`GENSIMWIKI2.PY` 程序
 
-```
+```python
 # 示例 10.5：使用 gensim 摘要维基页面
 #!pip install wikipedia
 
@@ -15287,11 +16361,11 @@ print(summ)
 
 修改前面的代码，尝试不同的摘要比例和不同的维基百科主题，运行代码，并对结果进行评论。
 
-示例 10.6 展示了一些 Python 示例代码，说明如何使用 TextBlob 库分析文本；显示标签、名词、单词和句子；以及进行情感分析。
+示例 10.6 展示了一些 `Python` 示例代码，说明如何使用 `TextBlob` 库分析文本；显示标签、名词、单词和句子；以及进行情感分析。
 
-## 示例 10.6：TEXTBLOB.PY 程序
+## 示例 10.6：`TEXTBLOB.PY` 程序
 
-```
+```python
 # 示例 10.6 TextBlob
 # https://textblob.readthedocs.io/en/dev/
 #!pip install textblob
@@ -15316,6 +16390,7 @@ Artificial intelligence (AI), is intelligence demonstrated by machines,
 '''
 
 blob = TextBlob(text)
+
 print(blob.tags)
 print(blob.noun_phrases)
 
@@ -15326,48 +16401,80 @@ print(blob.sentences)
 #情感分析
 blob = TextBlob("This is a cool gadget!")
 print(blob.sentiment)
+
 blob = TextBlob("I am not really interested!")
 print(blob.sentiment)
 ```
+
+
 
 这是示例的输出，展示了摘要和关键词：
 
 ```
 [('Artificial', 'JJ'), ('intelligence', 'NN'), ('AI', 'NNP'), ('is', 'VBZ'),
+
 ('intelligence', 'NN'), ('demonstrated', 'VBN'), ('by', 'IN'), ('machines',
+
 'NNS'), ('unlike', 'IN'), ('the', 'DT'), ('natural', 'JJ'), ('intelligence',
+
 'NN'), ('displayed', 'VBN'), ('by', 'IN'), ('humans', 'NNS'), ('and', 'CC'),
+
 ('animals', 'NNS'), ('Leading', 'VBG'), ('AI', 'NNP'), ('textbooks', 'NNS'),
+
 ('define', 'VBP'), ('the', 'DT'), ('field', 'NN'), ('as', 'IN'), ('the', 'DT'),
+
 ('study', 'NN'), ('of', 'IN'), ('intelligent', 'JJ'), ('agents', 'NNS'),
+
 ('any', 'DT'), ('device', 'NN'), ('that', 'WDT'), ('perceives', 'VBZ'), ('its', 'PRP$'), ('environment', 'NN'), ('and', 'CC'), ('takes', 'VBZ'), ('actions', 'NNS'), ('that', 'IN'), ('maximize', 'VB'), ('its', 'PRP$'), ('chance', 'NN'), ('of', 'IN'), ('successfully', 'RB'), ('achieving', 'VBG'), ('its', 'PRP$'), ('goals', 'NNS'), ('[', 'RB'), ('3', 'CD'), (']', 'NNP'), ('Colloquially', 'NNP'), ('the', 'DT'), ('term', 'NN'), ('artificial', 'JJ'), ('intelligence', 'NN'), ('is', 'VBZ'), ('often', 'RB'), ('used', 'VBN'), ('to', 'TO'), ('describe', 'VB'), ('machines', 'NNS'), ('or', 'CC'), ('computers', 'NNS'), ('that', 'IN'), ('mimic', 'JJ'), ('cognitive', 'JJ'), ('functions', 'NNS'), ('that', 'WDT'), ('humans', 'NNS'), ('associate', 'VBP'), ('with', 'IN'), ('the', 'DT'), ('human', 'JJ'), ('mind', 'NN'), ('such', 'JJ'), ('as', 'IN'), ('learning', 'VBG'), ('and', 'CC'), ('problem', 'NN'), ('solving', 'NN'), ('[', 'RB'), ('4', 'CD'), (']', 'NNS')]
+
 ['artificial', 'ai', 'natural intelligence', 'ai', 'intelligent agents',
+
 'colloquially', 'artificial intelligence', 'describe machines', 'human mind']
 
 ['Artificial', 'intelligence', 'AI', 'is', 'intelligence', 'demonstrated',
+
 'by', 'machines', 'unlike', 'the', 'natural', 'intelligence', 'displayed',
+
 'by', 'humans', 'and', 'animals', 'Leading', 'AI', 'textbooks', 'define',
+
 'the', 'field', 'as', 'the', 'study', 'of', 'intelligent', 'agents', 'any',
+
 'device', 'that', 'perceives', 'its', 'environment', 'and', 'takes', 'actions',
+
 'that', 'maximize', 'its', 'chance', 'of', 'successfully', 'achieving', 'its',
+
 'goals', '3', 'Colloquially', 'the', 'term', 'artificial', 'intelligence',
+
 'is', 'often', 'used', 'to', 'describe', 'machines', 'or', 'computers', 'that',
+
 'mimic', 'cognitive', 'functions', 'that', 'humans', 'associate', 'with',
+
 'the', 'human', 'mind', 'such', 'as', 'learning', 'and', 'problem', 'solving',
+
 '4']
 
 [Sentence("Artificial intelligence (AI), is intelligence demonstrated by machines,
+
     unlike the natural intelligence displayed by humans and animals."),
+
 Sentence("Leading AI textbooks define the field as the study of "intelligent
+
 agents":
+
     any device that perceives its environment and takes actions that maximize its
+
     chance of successfully achieving its goals."), Sentence("[3] Colloquially,
+
 the term
+
     "artificial intelligence" is often used to describe machines (or computers)
+
     that mimic "cognitive" functions that humans associate with the human mind,
+
     such as "learning" and "problem solving"."), Sentence("[4]")]
 
 Sentiment(polarity=0.4375, subjectivity=0.65)
+
 Sentiment(polarity=-0.15625, subjectivity=0.5)
 ```
 
@@ -15392,13 +16499,16 @@ from urllib.request import urlopen
 
 url="https://news.google.com/news/rss"
 url="http://feeds.bbci.co.uk/news/rss.xml"
+
 Client=urlopen(url)
 page=Client.read()
 Client.close()
 
 soup_page=soup(page,"xml")
 news_list=soup_page.findAll("item")
+
 word = "UK"
+
 # 打印包含关键词的新闻
 for news in news_list:
     if word in news.title.text:
@@ -15418,26 +16528,31 @@ for news in news_list:
 https://www.bbc.co.uk/news/58160547?at_medium=RSS&at_campaign=KARANGA
 Fri, 22 Oct 2021 13:19:46 GMT
 ================================================================================
+
 英国的绿色计划足以阻止气候变化吗？
 对道路、航空和化石燃料钻探的支持可能会削弱英国在 COP26 上的绿色信誉。
 https://www.bbc.co.uk/news/science-environment-58973826?at_medium=RSS&at_campaign=KARANGA
 Wed, 20 Oct 2021 09:10:54 GMT
 ================================================================================
+
 什么是净零排放，英国和其他国家做得如何？
 专家建议发达国家设定目标，到 2050 年将排放量减少至净零。
 https://www.bbc.co.uk/news/science-environment-58874518?at_medium=RSS&at_campaign=KARANGA
 Tue, 19 Oct 2021 15:31:27 GMT
 =================================================================
+
 什么是 Covid B 计划，今年冬天英国各地的规定是什么？
 卫生服务机构呼吁在英格兰实施更严格的 Covid 限制措施，以保护 NHS。
 https://www.bbc.co.uk/news/explainers-52530518?at_medium=RSS&at_campaign=KARANGA
 Mon, 25 Oct 2021 08:19:01 GMT
 =================================================================
+
 英国的 Covid-19：我所在地区有多少冠状病毒病例？
 探索英国冠状病毒的数据，了解你所在地区有多少病例。
 https://www.bbc.co.uk/news/uk-51768274?at_medium=RSS&at_campaign=KARANGA
 Mon, 25 Oct 2021 16:42:40 GMT
 =================================================================
+
 Covid：为什么英国的病例如此之高？
 英国的感染率高于大多数邻国，科学家们担心一个艰难的冬天。
 https://www.bbc.co.uk/news/health-58954793?at_medium=RSS&at_campaign=KARANGA
@@ -15454,10 +16569,12 @@ Fri, 22 Oct 2021 13:37:29 GMT
 ## 示例 10.8：GOOGLENEWS1.PY 程序
 
 ```python
-#示例 10.8 在新闻源中搜索关键词 import re
+#示例 10.8 在新闻源中搜索关键词
+import re
 
 search_list = ['bbc', 'google', 'yahoo']
 long_string = 'Read RSS news from bbc and '
+
 if re.compile('|'.join(search_list),re.IGNORECASE).
 search(long_string):
     print("Key words present")
@@ -15480,6 +16597,7 @@ pip install feedparser
 # 示例 10.9 使用 feedparser 读取新闻源
 # https://codeloop.org/how-to-read-google-rss-feeds-in-python/
 # pip install feedparser
+
 import feedparser
 
 def getHeadlines(rss_url):
@@ -15492,6 +16610,7 @@ def getHeadlines(rss_url):
     return headlines
 
 allheadlines = []
+
 newsurls = {
     'googlenews': 'https://news.google.com/news/rss/',
     'bbcnews':"http://feeds.bbci.co.uk/news/rss.xml"
@@ -15526,6 +16645,7 @@ for hl in allheadlines:
 
 # 示例 10.11 NLTK Sentiment
 from nltk.sentiment import SentimentIntensityAnalyzer
+
 sia = SentimentIntensityAnalyzer()
 print(sia.polarity_scores("London is really beautiful!"))
 ```
@@ -15536,34 +16656,29 @@ print(sia.polarity_scores("London is really beautiful!"))
 {'neg': 0.0, 'neu': 0.401, 'pos': 0.599, 'compound': 0.6689}
 ```
 
-```
-练习 10.7
+## 练习 10.7
 
-修改前面的代码，使用 while 循环从键盘输入一个句子并执行情感分析，运行代码，并对结果进行评论。提示：使用 line = input("Enter your sentence: ") 从键盘获取文本。
-```
+修改前面的代码，使用 `while` 循环从键盘输入一个句子并执行情感分析，运行代码，并对结果进行评论。提示：使用 `line = input("Enter your sentence: ")` 从键盘获取文本。
+
+
 
 以下链接展示了一个关于使用 Python 进行情感分析（观点挖掘）的有趣 NLP 教程。它还展示了一个对女性服装评论进行情感分析的例子。情感分析已广泛应用于市场监控、跟踪客户反馈、推荐系统等领域。
 
-```
-https://pub.towardsai.net/sentiment-analysis-opinion-mining-with-python-nlp-tutorial-d1f173ca4e3c
-```
+`https://pub.towardsai.net/sentiment-analysis-opinion-mining-with-python-nlp-tutorial-d1f173ca4e3c`
 
 它还提供了一个 IPython Notebook 和相应的 Google Colab Notebook。
 
-```
-https://colab.research.google.com/drive/1eosolvfJqXi9xQHMLtmE91_pfq_RM8zF?usp=sharing
-https://github.com/towardsai/tutorials/tree/master/sentiment_analysis_tutorial
-```
+`https://colab.research.google.com/drive/1eosolvfJqXi9xQHMLtmE91_pfq_RM8zF?usp=sharing`
+
+`https://github.com/towardsai/tutorials/tree/master/sentiment_analysis_tutorial`
 
 ## 10.4 文本/诗歌生成
 
-文本生成和诗歌生成是有趣的 NLP 应用。以下是使用 LSTM 模型在 *《爱丽丝梦游仙境》* 文本上进行训练，并基于训练模型生成新文本的示例。它包含两个 Python 程序，基于示例代码 (https://machinelearningmastery.com/text-generation-lstm-recurrent-neural-networks-python-keras/) 修改而来。
+文本生成和诗歌生成是有趣的 NLP 应用。以下是使用 LSTM 模型在 *《爱丽丝梦游仙境》* 文本上进行训练，并基于训练模型生成新文本的示例。它包含两个 Python 程序，基于示例代码 (`https://machinelearningmastery.com/text-generation-lstm-recurrent-neural-networks-python-keras/`) 修改而来。
 
 第一个 Python 程序是在 *《爱丽丝梦游仙境》* 文本上训练一个逐字符的 LSTM 模型，该文本可以从古腾堡计划下载。参见示例 10.12。
 
-```
-https://www.gutenberg.org/ebooks/11
-```
+`https://www.gutenberg.org/ebooks/11`
 
 ```
 # 示例 10.12 训练一个逐字符的 LSTM 预测模型
@@ -15571,6 +16686,7 @@ https://www.gutenberg.org/ebooks/11
 # https://machinelearningmastery.com/text-generation-lstm-recurrent-neural-networks-python-keras/
 # Text Generation With LSTM Recurrent Neural Networks in Python with Keras
 # Larger LSTM Network to Generate Text for Alice in Wonderland
+
 import numpy
 from keras.models import Sequential
 from keras.layers import Dense
@@ -15592,7 +16708,6 @@ def get_textdata(filename):
     n_vocab = len(chars)
     print ("Total Characters: ", n_chars)
     print ("Total Vocab: ", n_vocab)
-
     seq_length = 100
     dataX = []
     dataY = []
@@ -15641,11 +16756,10 @@ model.fit(X, y, epochs=50, batch_size=64, callbacks=callbacks_list)
 ```
 # 示例 10.13 基于示例 10.12 训练的模型生成文本
 # 基于以下内容修改：
-# https://machinelearningmastery.com/text-generation-lstm-recurrent-
-neural-networks-python-keras/
-# Text Generation With LSTM Recurrent Neural Networks in Python with
-Keras
+# https://machinelearningmastery.com/text-generation-lstm-recurrent-neural-networks-python-keras/
+# Text Generation With LSTM Recurrent Neural Networks in Python with Keras
 # Larger LSTM Network to Generate Text for Alice in Wonderland
+
 import numpy
 import sys
 from keras.models import Sequential
@@ -15654,7 +16768,6 @@ from keras.layers import Dropout
 from keras.layers import LSTM
 from keras.callbacks import ModelCheckpoint
 from keras.utils import np_utils
-
 
 # 加载 ASCII 文本并转换为小写
 # 准备编码为整数的输入输出对数据集
@@ -15670,7 +16783,6 @@ def get_textdata(filename):
     n_vocab = len(chars)
     print ("Total Characters: ", n_chars)
     print ("Total Vocab: ", n_vocab)
-
     seq_length = 100
     dataX = []
     dataY = []
@@ -15729,11 +16841,11 @@ def get_prediction(filename, dataX, int_to_char, n_vocab):
         pattern.append(index)
         pattern = pattern[1:len(pattern)]
 print ("\nDone.")
+
 # Main function
 filename = "wonderland.txt"
 X, y, dataX, int_to_char, n_vocab = get_textdata(filename)
 model, callbacks_list = get_model(X, y)
-
 # load the network weights and get prediction
 filename = "weights-improvement-49-1.3079-bigger.hdf5"
 get_prediction(filename, dataX, int_to_char, n_vocab)
@@ -15765,7 +16877,9 @@ get_prediction(filename, dataX, int_to_char, n_vocab)
 
 文本转语音是指将文本转换为语音，语音转文本是指检测语音并将其转换为文本。通过结合文本转语音和语音转文本，你可以创建非常酷且有用的应用程序。
 
-## 10.5.1 文本转语音
+## 10.5 文本转语音和语音转文本
+
+### 10.5.1 文本转语音
 
 示例 10.14 展示了一个可以将文本转换为语音的 Python 示例代码。你需要安装 `pyttsx3` 库。
 
@@ -15778,44 +16892,46 @@ pip install pyttsx3
 ![](img/0af3630b4fb74ae50fd5239700832216_549_0.png)
 
 图 10.3：Poems_generator_Keras.project 的 GitHub 站点
-
-（来源：https://github.com/youyuge34/Poems_generator_Keras）
-
-## 10.5 文本转语音和语音转文本
+（来源：`https://github.com/youyuge34/Poems_generator_Keras`）
 
 ### 示例 10.14：TEXTTOSPEECH1.PY 程序
 
 ```python
 #Example 10.14 Text to Speech
 #pip install pyttsx3
-
 import pyttsx3
 
 text = "Welcome to London!"
-
 engine = pyttsx3.init()
 engine.say(text)
 engine.runAndWait()
 ```
 
+
+
 ### 练习 10.10
 
-修改前面的代码，使用 while 循环从键盘输入句子并执行文本转语音，运行代码，并对结果进行评论。提示：使用 line = input("Enter your sentence: ") 从键盘获取文本。
+修改前面的代码，使用 `while` 循环从键盘输入句子并执行文本转语音，运行代码，并对结果进行评论。提示：使用 `line = input("Enter your sentence: ")` 从键盘获取文本。
 
 示例 10.15 展示了前面程序的修订版本，它从文本文件中读取文本，然后将其转换为语音。
 
 ```python
 #Example 10.15 Text to Speech 2
+
 #pip install pyttsx3
+
 #pip install googletrans==3.1.0a0
 
 import pyttsx3
 
 file_name = 'Bolna.txt'
+
 text = open(file_name).read()
 
 engine = pyttsx3.init()
+
 engine.say(text)
+
 engine.runAndWait()
 ```
 
@@ -15823,32 +16939,45 @@ engine.runAndWait()
 
 ## 10.5.2 语音转文本
 
-示例 10.16 展示了一些可以从麦克风识别语音的 Python 示例代码。你需要安装 PyAudio 库。
+示例 10.16 展示了一些可以从麦克风识别语音的 Python 示例代码。你需要安装 `PyAudio` 库。
 
 ```python
 #Example 10.16 Speech Recognition through Microphone
+
 #pip3 install pyaudio
+
 #pip install googletrans==3.1.0a0
 
 import speech_recognition as sr
+
 print(sr.__version__)
 
 r = sr.Recognizer()
+
 with sr.Microphone() as source:
+
     print(source)
+
     audio_data = r.record(source, duration=5)
+
     #audio_data = r.listen(source,timeout=1,phrase_time_limit=10)
+
     print("Recognizing...")
+
     # convert speech to text
+
     text = r.recognize_google(audio_data)
+
     #text = r.recognize_google(audio_data, language="es-ES")
+
     print(text)
 ```
 
-示例 10.17 展示了一个可以从音频文件识别语音的 Python 示例代码。你需要安装 SpeechRecognition 和 PyAudio 库。
+示例 10.17 展示了一个可以从音频文件识别语音的 Python 示例代码。你需要安装 `SpeechRecognition` 和 `PyAudio` 库。
 
 ```bash
 pip install SpeechRecognition
+
 pip install pyaudio
 ```
 
@@ -15856,37 +16985,61 @@ pip install pyaudio
 
 ```python
 # Example 10.17 Speech Recognition from an audio file
+
 # pip install SpeechRecognition
 
 # pip install pyaudio
+
 # https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio
+
 # PyAudio-0.2.11-cp37-cp37m-win_amd64.whl
+
 # pip install PyAudio-0.2.11-cp37-cp37m-win_amd64.whl
 
 import speech_recognition as sr
+
 print(sr.__version__)
 
 r = sr.Recognizer()
+
 '''
+
 recognize_bing(): Microsoft Bing Speech
+
 recognize_google(): Google Web Speech API
+
 recognize_google_cloud(): Google Cloud Speech - requires installation
+
 of the google-cloud-speech package
+
 recognize_houndify(): Houndify by SoundHound
+
 recognize_ibm(): IBM Speech to Text
+
 recognize_sphinx(): CMU Sphinx - requires installing PocketSphinx
+
 recognize_wit(): Wit.ai
+
 '''
+
 #mic = sr.Microphone()
+
 #print(sr.Microphone.list_microphone_names())
+
 #=================================================================
+
 harvard = sr.AudioFile('harvard.wav')
+
 with harvard as source:
+
     audio = r.record(source)
+
     #audio = r.record(source, duration=4)
+
     #audio = r.record(source, offset=4, duration=3)
 
 print(type(audio))
+
 print(r.recognize_google(audio))
 ```
 
@@ -15894,14 +17047,15 @@ print(r.recognize_google(audio))
 
 修改前面的代码，尝试不同的语音识别 API，运行代码，并对结果进行评论。
 
-如果你有 MP4 格式的视频文件，你需要先将其转换为 MP3 格式的音频文件，然后再将 MP3 格式的音频文件转换为 WAV 格式的音频文件，然后才能进行语音识别。你可以使用 FFmeg 库来完成此操作。更多详情，请参阅以下内容：
+如果你有 MP4 格式的视频文件，你需要先将其转换为 MP3 格式的音频文件，然后再将 MP3 格式的音频文件转换为 WAV 格式的音频文件，然后才能进行语音识别。你可以使用 `FFmeg` 库来完成此操作。更多详情，请参阅以下内容：
 
 https://ffmpeg.org/
 
-只需下载 FFmeg 最新版本并将其解压到一个文件夹中。然后你可以运行以下命令将 MP4 转换为 MP3 再转换为 WAV：
+只需下载 `FFmeg` 最新版本并将其解压到一个文件夹中。然后你可以运行以下命令将 MP4 转换为 MP3 再转换为 WAV：
 
 ```bash
 E:\ffmpeg\bin\ffmpeg -i Goal-GAN.mp4 Bolna.mp3
+
 E:\ffmpeg\bin\ffmpeg -i Bolna.mp3 Bolna.wav
 ```
 
@@ -15909,7 +17063,7 @@ E:\ffmpeg\bin\ffmpeg -i Bolna.mp3 Bolna.wav
 
 修改前面的代码，尝试转换不同的 MP4 视频文件，运行代码，并对结果进行评论。
 
-示例 10.17a 展示了如何使用一些 Python 代码与 os 库。
+示例 10.17a 展示了如何使用一些 Python 代码与 `os` 库。
 
 ### 示例 10.17A：COVERT WAV 1.PY 程序
 
@@ -15919,22 +17073,29 @@ E:\ffmpeg\bin\ffmpeg -i Bolna.mp3 Bolna.wav
 import os
 
 cmd1 = "E:\ffmpeg\bin\ffmpeg -i Goal-GAN.mp4 Bolna.mp3"
+
 failure = os.system(cmd1)
+
 if failure:
+
     print ('Execution of "%s" failed!\n' % cmd1)
 
 cmd2 = "E:\ffmpeg\bin\ffmpeg -i Bolna.mp3 Bolna.wav"
+
 failure = os.system(cmd2)
+
 if failure:
+
     print ('Execution of "%s" failed!\n' % cmd2)
 ```
 
-示例 10.17b 展示了如何使用一些 Python 代码与 subprocess 库。
+示例 10.17b 展示了如何使用一些 Python 代码与 `subprocess` 库。
 
 ### 示例 10.17B：COVERT WAV 2.PY 程序
 
 ```python
 # Example 10.17b Convert an mp4 file to a wav file
+
 import subprocess
 
 cmd1 = "E:\ffmpeg\bin\ffmpeg -i Goal-GAN.mp4 Bolna.mp3"
@@ -15950,15 +17111,21 @@ pip install googletrans==3.1.0a0
 
 ```
 #示例10.20 Google翻译
+
 #pip install googletrans==3.1.0a0
 
 text = "Welcome to London!"
 
 #翻译成指定的语言
+
 from googletrans import Translator
+
 p = Translator()
+
 # 将文本翻译成德语
+
 k = p.translate(text,dest='ja')
+
 print(k)
 ```
 
@@ -15970,18 +17137,25 @@ print(k)
 
 ```
 #示例10.21 语言检测与翻译
+
 #pip install googletrans==3.1.0a0
+
 from googletrans import Translator
 
 translator = Translator()
+
 translator = Translator(service_urls=[
+
     'translate.google.com',
+
     'translate.google.co.kr',
+
 ])
 
 translator.detect('이 문장은 한글로 쓰여졌습니다.')
 
 translator.translate('안녕하세요.')
+
 # <Translated src=ko dest=en text=Good evening. pronunciation=Good evening.>
 ```
 
@@ -16000,41 +17174,65 @@ https://tesseract-ocr.github.io/tessdoc/Downloads
 
 ```
 # 示例10.22 OCR与Google翻译
+
 # 导入以下库
+
 # 将图像转换为文本字符串
+
 import pytesseract
 
 # 添加图像处理功能
+
 from PIL import Image
 
 # 将文本转换为语音
+
 import pyttsx3
 
 #翻译成指定的语言
+
 from googletrans import Translator
 
 # 从源路径打开图像
+
 img = Image.open('text1.png')
+
 # 在输出中描述图像格式
+
 print(img)
+
 # tesseract模块安装路径
+
 pytesseract.pytesseract.tesseract_cmd ='C:/Program Files (x86)/Tesseract-OCR/tesseract.exe'
+
 # 将图像转换为结果并保存到result变量
+
 result = pytesseract.image_to_string(img)
+
 print(result)
+
 # 将文本写入文本文件并保存到源路径
+
 with open('abc.txt',mode ='w') as file:
+
     file.write(result)
+
     print(result)
 
 p = Translator()
+
 # 将文本翻译成德语
+
 k = p.translate(result,dest='german')
+
 print(k)
+
 engine = pyttsx3.init()
 
 # 如果pyttsx3能识别，将播放一段朗读文本的音频
+
 engine.say(k.text)
+
 engine.runAndWait()
 ```
 
@@ -16055,20 +17253,31 @@ pip install qrcode
 
 ```
 # 示例10.23 QR码生成
+
 # https://pypi.org/project/qrcode/
+
 # https://en.wikipedia.org/wiki/QR_code
+
 # pip install qrcode
 
 import qrcode
 
 #创建一个QR码
+
 qr = qrcode.QRCode(
+
     version=1,
+
     box_size=10,
+
     border=5)
+
 qr.add_data("https://www.bioxsystems.com/")
+
 qr.make(fit=True)
+
 img = qr.make_image(fill='black', back_color='white')
+
 img.save('qrcode001.png')
 ```
 
@@ -16088,25 +17297,41 @@ img.save('qrcode001.png')
 
 ```
 # 使用cv2 QRCode检测器检测QR码
+
 import cv2
 
 img = cv2.imread('qrcode001.png')
+
 detector = cv2.QRCodeDetector()
 
 # 检测并解码
+
 data, bbox, straight_qrcode = detector.detectAndDecode(img)
+
 # 如果存在QR码
+
 if bbox is not None:
+
     print(f"QRCode data:\n{data}")
+
     # 显示带有线条的图像
+
     # 边界框的长度
+
     n_lines = len(bbox)
+
     for i in range(n_lines):
+
         point1 = tuple(bbox[i][0].astype(int))
+
         point2 = tuple(bbox[i][2].astype(int))
+
         cv2.rectangle(img, point1, point2, (255, 0, 0), 2)# 显示结果
+
 cv2.imshow("img", img)
+
 cv2.waitKey(0)
+
 cv2.destroyAllWindows()
 ```
 
@@ -16114,6 +17339,7 @@ cv2.destroyAllWindows()
 
 ```
 QRCode data:
+
 https://www.bioxsystems.com/
 ```
 
@@ -16123,10 +17349,17 @@ https://www.bioxsystems.com/
 
 ```
 # cmd.py - 命令行示例
+
 import sys
+
 print 'Number of arguments:', len(sys.argv), 'arguments.'
+
 print 'Argument List:', str(sys.argv)
+```
+
 测试代码的方法如下：
+
+```
 python cmd.py arg1 arg2 arg3
 ```
 
@@ -16136,30 +17369,45 @@ python cmd.py arg1 arg2 arg3
 
 ```python
 # 示例 10.25 图像转PDF
+
 # --- 将单张图像保存为PDF -------------------------------------------------
+
 # https://datatofish.com/images-to-pdf-python/
+
 from PIL import Image
 
 image1 = Image.open(r'images\000_000.jpg')
+
 im1 = image1.convert('RGB')
+
 im1.save(r'myFirstImage1.pdf')
 
 # --- 将多张图像保存为PDF ---------------------------------------------
+
 image1 = Image.open(r'images\000_000.jpg')
+
 image2 = Image.open(r'images\000_010.jpg')
+
 image3 = Image.open(r'images\000_020.jpg')
+
 im1 = image1.convert('RGB')
+
 im2 = image2.convert('RGB')
+
 im3 = image3.convert('RGB')
+
 imagelist = [im2, im3]
+
 im1.save(r'mySecondImage1.pdf', save_all=True, append_images=imagelist)
 ```
+
+
 
 ### 练习 10.21
 
 修改前面的代码，尝试不同的图像文件，运行代码，并对结果进行评论。
 
-示例10.26展示了一个Python示例代码，该代码可以使用PDF2DOCX库将目录中的PDF文件转换并保存为DOCX文件。
+示例 10.26 展示了一个 Python 示例代码，该代码可以使用 `PDF2DOCX` 库将目录中的 PDF 文件转换并保存为 DOCX 文件。
 
 ```python
 # 示例 10.26 PDF转Word
@@ -16167,110 +17415,149 @@ im1.save(r'mySecondImage1.pdf', save_all=True, append_images=imagelist)
 from pdf2docx import Converter
 
 pdf_file = 'source.pdf'
+
 docx_file = 'source1.docx'
 
 # 将PDF转换为DOCX
+
 cv = Converter(pdf_file)
+
 cv.convert(docx_file)    # 默认转换所有页面
+
 cv.close()
 ```
 
-示例10.26a展示了前面Python示例代码的一个变体，该代码可以使用PDF2DOCX和GLOB库将目录中的所有PDF文件转换为DOCX文件。
+示例 10.26a 展示了前面 Python 示例代码的一个变体，该代码可以使用 `PDF2DOCX` 和 `GLOB` 库将目录中的所有 PDF 文件转换为 DOCX 文件。
 
-### 示例 10.26A：PDF2A.PY程序
+### 示例 10.26A：PDF2A.PY 程序
 
 ```python
 # 示例 10.26a PDF转Word
 
 from pdf2docx import Converter
+
 import glob
+
 import os
 
 pdfs_path = "" # 存储.pdf文件的文件夹
+
 for i, pdf_file in enumerate(glob.iglob(pdfs_path + "*.pdf")):
+
     print(pdf_file)
+
     filename = pdf_file.split('\\')[-1]
+
     in_file = os.path.abspath(pdf_file)
+
     docx_file = os.path.abspath(filename[0:-4] + ".docx")
+
     print(in_file)
+
     cv = Converter(in_file)
+
     cv.convert(docx_file)
+
     cv.close()
 ```
 
-示例10.27展示了另一个Python示例代码，该代码可以使用PyPDF2和Tkinter库选择并转换PDF文件为DOC文件。
+示例 10.27 展示了另一个 Python 示例代码，该代码可以使用 `PyPDF2` 和 `Tkinter` 库选择并转换 PDF 文件为 DOC 文件。
 
-### 示例 10.27：PDF3.PY程序
+### 示例 10.27：PDF3.PY 程序
 
 ```python
 # 示例 10.27 PDF转Word
 
 from tkinter import *
+
 from tkinter import filedialog
+
 from tkinter.filedialog import askopenfilename, asksaveasfile
+
 from PyPDF2 import PdfFileReader
 
 # 选择一个输入PDF文件
+
 input_file = askopenfilename(defaultextension=".pdf",
+
                             filetypes=[("Pdf files", "*.pdf")])
+
 text = ""
 
 pdfFile = open(input_file, 'rb')
 
 # 创建一个PDF读取器对象
+
 read_pdf = PdfFileReader(pdfFile)
 
 c = read_pdf.numPages
+
 for i in range(c):
+
     page = read_pdf.getPage(i)
+
     text += (page.extractText())
 
 # 关闭PDF文件对象
+
 pdfFile.close()
 
 # 选择一个输出DOC文件
+
 wordfile = asksaveasfile(mode='w', defaultextension=".doc",
+
                         filetypes=[("word file", "*.doc"),
+
                                    ("text file", "*.txt")])
 
 # 将PDF文件转换为DOC文件
+
 wordfile.write(text)
+
 wordfile.close()
+
 print("saved: ", wordfile)
 ```
 
-示例10.28展示了一个Python示例代码，该代码可以将多个PDF文件合并为一个文件。
+示例 10.28 展示了一个 Python 示例代码，该代码可以将多个 PDF 文件合并为一个文件。
 
-### 示例 10.28：PDF4.PY程序
+### 示例 10.28：PDF4.PY 程序
 
 ```python
 # 示例 10.28 合并PDF文件
+
 # https://stackoverflow.com/questions/3444645/merge-pdf-files
+
 #
+
 from PyPDF2 import PdfFileMerger
 
 #pdfs = ['file1.pdf', 'file2.pdf', 'file3.pdf', 'file4.pdf']
+
 pdfs = ['file1.pdf', 'file2.pdf']
+
 merger = PdfFileMerger()
 
 for pdf in pdfs:
+
     merger.append(pdf)
 
 merger.write("result.pdf")
+
 merger.close()
 ```
 
 ### 练习 10.22
 
-修改前面的代码，尝试合并不同的PDF文件，运行代码，并对结果进行评论。
+修改前面的代码，尝试合并不同的 PDF 文件，运行代码，并对结果进行评论。
 
 ## 10.10 聊天机器人与问答
 
-聊天机器人和问答系统有许多实际应用，并已在许多网上银行、网上购物、航班和酒店预订网站等中实现。在本节中，我们将探讨如何在Python中创建聊天机器人和问答应用。
+聊天机器人和问答系统有许多实际应用，并已在许多网上银行、网上购物、航班和酒店预订网站等中实现。在本节中，我们将探讨如何在 Python 中创建聊天机器人和问答应用。
 
 ### 10.10.1 ChatterBot
 
-ChatterBot是一个简单、用户友好的库，允许你开发自己的聊天机器人和问答应用。它支持SQL（结构化查询语言）数据库，如MongoDB，并可用于处理和评估数学和基于时间的问题。要使用它，你需要安装以下库和包：
+`ChatterBot` 是一个简单、用户友好的库，允许你开发自己的聊天机器人和问答应用。它支持 SQL（结构化查询语言）数据库，如 MongoDB，并可用于处理和评估数学和基于时间的问题。要使用它，你需要安装以下库和包：
 
 ```
 pip install spacy
@@ -16282,85 +17569,127 @@ pip install chatterbot, chatterbot_corpus
 更多详情请参阅以下链接。
 https://chatterbot.readthedocs.io/en/stable/examples.html
 
-示例10.29展示了一个基本ChatterBot演示的Python示例代码。
+示例 10.29 展示了一个基本 `ChatterBot` 演示的 Python 示例代码。
 
-### 示例 10.29：CHATTERBOT1.PY程序
+### 示例 10.29：CHATTERBOT1.PY 程序
 
 ```python
 # 示例 10.29 Chatterbot基础演示
+
 # https://chatterbot.readthedocs.io/en/stable/setup.html
+
 # https://chatterbot.readthedocs.io/en/stable/examples.html
 
 # pip install spacy
+
 # pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-2.2.0/en_core_web_sm-2.2.0.tar.gz
+
 # python -m spacy download en
+
 # pip install chatterbot_corpus
 
 from chatterbot import ChatBot
+
 from chatterbot.trainers import ChatterBotCorpusTrainer
 
 chatbot = ChatBot('Ron Obvious')
 
 # 为聊天机器人创建一个新的训练器
+
 trainer = ChatterBotCorpusTrainer(chatbot)
 
 # 基于英语语料库训练聊天机器人
+
 trainer.train("chatterbot.corpus.english")
 
 # 获取对输入语句的响应
+
 #chatbot.get_response("Hello, how are you today?")
 
 while True:
+
     message = input('You:')
+
     if message.strip() != 'Bye':
+
         reply = chatbot.get_response(message)
+
         print('ChatBot:', reply)
+
     if message.strip() == 'Bye':
+
         print('ChatBot:Bye')
+
         break
 ```
 
-示例10.30展示了一个ChatterBot最佳匹配演示的Python示例代码。
+示例 10.30 展示了一个 `ChatterBot` 最佳匹配演示的 Python 示例代码。
 
-### 示例 10.30：CHATTERBOT2.PY程序
+### 示例 10.30：CHATTERBOT2.PY 程序
 
 ```python
 # https://chatterbot.readthedocs.io/en/stable/setup.html
+
 # https://chatterbot.readthedocs.io/en/stable/examples.html
 
 from chatterbot import ChatBot
+
 from chatterbot.trainers import ListTrainer
 
 # 创建一个新的ChatBot实例
+
 bot = ChatBot(
+
     'Example Bot',
+
     storage_adapter='chatterbot.storage.SQLStorageAdapter',
+
     logic_adapters=[
+
         {
+
             'import_path': 'chatterbot.logic.BestMatch',
+
             'default_response': 'I am sorry, but I do not understand.',
+
             'maximum_similarity_threshold': 0.90
+
         }
+
     ]
+
 )
 
 trainer = ListTrainer(bot)
 
 # 使用一些响应来训练聊天机器人
+
 trainer.train([
+
     'How can I help you?',
+
     'I want to create a chat bot',
+
     'Have you read the documentation?',
+
     'No, I have not',
+
     'This should help get you started: http://chatterbot.rtfd.org/en/latest/quickstart.html'
+
 ])
 
 # 获取对一些意外输入的响应
+
 response = bot.get_response('can I help you')
+
 print(response)
+
 response = bot.get_response('read the documentation')
+
 print(response)
+
 response = bot.get_response('How do I make an omelette?')
+
 print(response)
 ```
 
@@ -16370,45 +17699,55 @@ print(response)
 
 ### 10.10.2 Transformers
 
-Transformers是一种新型的循环神经网络，特别适合自然语言处理。自2017年以来，Transformers已成为自然语言处理领域的最先进方法。使用Transformers，你可以轻松构建聊天机器人和问答应用。
+`Transformers` 是一种新型的循环神经网络，特别适合自然语言处理。自 2017 年以来，`Transformers` 已成为自然语言处理领域的最先进方法。使用 `Transformers`，你可以轻松构建聊天机器人和问答应用。
 
-示例10.31展示了使用Transformers库进行文本情感分析的示例。
+示例 10.31 展示了使用 `Transformers` 库进行文本情感分析的示例。
 
 ```
 pip install transformers
 ```
 
-正如你在示例中所看到的，Transformers库使得分析文本情感变得简单；它只需要三行代码。
+正如你在示例中所看到的，`Transformers` 库使得分析文本情感变得简单；它只需要三行代码。
 
-### 示例 10.31：TRANSFORMERS1.PY程序
+### 示例 10.31：TRANSFORMERS1.PY 程序
 
 ```python
 # 示例 10.31 使用transformers进行情感分析
+
 # https://github.com/huggingface/transformers
+
 from transformers import pipeline
 
 # 分配一个用于情感分析的管道
+
 classifier = pipeline('sentiment-analysis')
+
 classifier('We are very happy to visit London.')
 ```
 
-这是代码的输出，显示文本是积极的，置信度超过99.9%。
+这是代码的输出，显示文本是积极的，置信度超过 99.9%。
 
 ```
 [{'label': 'POSITIVE', 'score': 0.9998719096183777}]
 ```
 
-示例10.32展示了一些使用transformers进行问答的Python示例代码。
+示例 10.32 展示了一些使用 `transformers` 进行问答的 Python 示例代码。
 
 ## 示例 10.32：TRANSFORMERS2.PY 程序
 
 ```python
 # 示例 10.32 使用 transformers 进行问答
+
 from transformers import pipeline
+
 question_answerer = pipeline('question-answering')
+
 question_answerer({
+
     'question': 'What is the name of the company?',
+
     'context': 'We created Biox Systems Ltd company back in the year of 2000.'
+
 })
 ```
 
@@ -16416,8 +17755,11 @@ question_answerer({
 
 ```python
 {'answer': 'Biox Systems Ltd',
+
  'end': 27,
+
  'score': 0.7553602457046509,
+
  'start': 11}
 ```
 
@@ -16431,15 +17773,23 @@ question_answerer({
 
 ```python
 # 示例 10.33 使用 transformers 进行开放式问答
+
 from transformers import pipeline
 
 context = '''
+
 We created Biox Systems Ltd company back in the year of 2000.
+
 '''
+
 Question = input('Ask a question:')
+
 question_answerer = pipeline('question-answering')
+
 result = question_answerer(question=Question, context=context)
+
 print("Answer:", result['answer'])
+
 print("Score:", result['score'])
 ```
 
@@ -16447,15 +17797,21 @@ print("Score:", result['score'])
 
 修改前面的代码，从文本文件中读取文本，使用 `while` 循环要求用户输入问题，运行代码，并对结果进行评论。
 
-示例 10.34 展示了另一个使用生成式预训练 Transformer 2 (GPT-2) 模型 Transformers 进行文本生成的 Python 示例。GPT-2 是由 OpenAI 开发的大型基于 Transformer 的语言模型。最新版本是 GPT-3。GPT-2 拥有 15 亿参数，并在包含 800 万网页的数据集上进行训练。GPT-2 被训练用于根据文本中的前文预测下一个词。GPT-3 的访问权限有限，而 GPT-2 可以免费访问。
+示例 10.34 展示了另一个使用生成式预训练 Transformer 2 (GPT-2) 模型 `Transformers` 进行文本生成的 Python 示例。GPT-2 是由 OpenAI 开发的大型基于 Transformer 的语言模型。最新版本是 GPT-3。GPT-2 拥有 15 亿参数，并在包含 800 万网页的数据集上进行训练。GPT-2 被训练用于根据文本中的前文预测下一个词。GPT-3 的访问权限有限，而 GPT-2 可以免费访问。
 
 ```python
 # 示例 10.34 使用 transformers 进行文本生成（GPT-2 模型）
+
 # pip install transformers
+
 from transformers import pipeline, set_seed
+
 generator = pipeline('text-generation', model='gpt2')
+
 set_seed(20)
+
 generator("I feel amazing about", max_length=20,
+
 num_return_sequences=5)
 ```
 
@@ -16463,29 +17819,36 @@ num_return_sequences=5)
 
 ```python
 [{'generated_text': 'I feel amazing about how this whole project is making sense and I am incredibly proud of how it got'},
+
  {'generated_text': 'I feel amazing about this. I am a proud believer. You can do great things, but I\' },
+
  {'generated_text': 'I feel amazing about my relationship with women," said her former assistant, who declined to be identified,'},
+
  {'generated_text': 'I feel amazing about this, and I think there\'s good reason for it. We love these guys'},
+
  {'generated_text': 'I feel amazing about that," she said. "I\'d rather sleep with somebody who\'s more comfortable'}]
 ```
 
+
+
 修改前面的代码，使用不同的短语或句子进行文本生成，运行代码，并对结果进行评论。
 
-有关 GPT-2 模型的详细信息，请参见以下链接。
-https://huggingface.co/transformers/model_doc/gpt2.html
+有关 GPT-2 模型的详细信息，请参见以下链接：
+`https://huggingface.co/transformers/model_doc/gpt2.html`
 
 ### 10.10.3 J.A.R.V.I.S.
 
 J.A.R.V.I.S.（Just A Rather Very Intelligent System，一个相当非常智能的系统）是好莱坞大片电影《钢铁侠》中的人工智能系统，能够进行对话和回答问题。
 
-示例 10.35 展示了一些基于 PySimpleGUI 的 Python J.A.R.V.I.S. 示例代码，允许用户提问，搜索 WolframAlpha 和 Wikipedia，然后返回答案。运行代码时，请将“XXX-XXXX”替换为您自己的 WolframAlpha ID。有关如何获取 ID 的更多详细信息，请查看以下内容：
+示例 10.35 展示了一些基于 `PySimpleGUI` 的 Python J.A.R.V.I.S. 示例代码，允许用户提问，搜索 `WolframAlpha` 和 `Wikipedia`，然后返回答案。运行代码时，请将“XXX-XXXX”替换为您自己的 `WolframAlpha` ID。有关如何获取 ID 的更多详细信息，请查看以下内容：
 
-https://products.wolframalpha.com/simple-api/documentation/
+`https://products.wolframalpha.com/simple-api/documentation/`
 
 ## 示例 10.35：JAVIS 1.PY 程序
 
 ```python
 # 示例 10.35 Jarvis 1.py
+
 # pip install wolframalpha
 # pip install pyttsx3
 
@@ -16493,26 +17856,24 @@ import wolframalpha
 client = wolframalpha.Client("XXX-XXXX")
 
 import wikipedia
-
 import PySimpleGUI as sg
+
 sg.theme('LightGreen')
 
-searchpanel = [[sg.InputText()], [sg.Button('Search'),
-sg.Button('Cancel')]]
-resultspanel =[[sg.Text('Wolfram Result:', size =(20, 1))],
-               [sg.Multiline("", key='Wolfram')],
-               [sg.Text('Wikipedia Result:', size =(20, 1))],
-               [sg.Multiline("", key='Wikipedia')],
-               [sg.Frame('Search the Web:', searchpanel, font='Any
-12', title_color='blue')],
+searchpanel = [[sg.InputText()], [sg.Button('Search'), sg.Button('Cancel')]]
+resultspanel = [[sg.Text('Wolfram Result:', size =(20, 1))],
+                [sg.Multiline("", key='Wolfram')],
+                [sg.Text('Wikipedia Result:', size =(20, 1))],
+                [sg.Multiline("", key='Wikipedia')],
+                [sg.Frame('Search the Web:', searchpanel, font='Any 12', title_color='blue')],
                ]
+
 layout = [[sg.Column(resultspanel)]]
-window = sg.Window('Javis 1 ',location=(100, 100))
+window = sg.Window('Javis 1 ', location=(100, 100))
 window.Layout(layout).Finalize()
 
-#layout =[[sg.Text('Enter a command'), sg.InputText()], [sg
-.Button('Ok'), sg.Button('Cancel')]]
-#window = sg.Window('PyDa', layout)
+# layout = [[sg.Text('Enter a command'), sg.InputText()], [sg.Button('Ok'), sg.Button('Cancel')]]
+# window = sg.Window('PyDa', layout)
 
 import pyttsx3
 engine = pyttsx3.init()
@@ -16531,22 +17892,21 @@ while True:
         wolfram_res = next(client.query(values[0]).results).text
         engine.say(wiki_res)
         engine.say(wolfram_res)
-        #sg.PopupNonBlocking("Wikipedia Result: "+wiki_res)
+        # sg.PopupNonBlocking("Wikipedia Result: "+wiki_res)
         window['Wolfram'].update(wolfram_res)
         window['Wikipedia'].update(wiki_res)
-
         engine.runAndWait()
         searching = False
-        print (values[0])
+        print(values[0])
 
 window.close()
 ```
 
-图 10.5 显示了前面基于 PySimpleGUI 的示例程序的输出，其中显示了问题以及来自 WolframAlpha 和 Wikipedia 的答案。
+图 10.5 显示了前面基于 `PySimpleGUI` 的示例程序的输出，其中显示了问题以及来自 `WolframAlpha` 和 `Wikipedia` 的答案。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_569_0.png)
 
-**图 10.5：** 基于 PySimpleGUI 的示例程序
+**图 10.5：** 基于 `PySimpleGUI` 的示例程序
 
 ## 练习 10.27
 
@@ -16568,49 +17928,41 @@ window.close()
 
 # 从 google api 导入语音识别包
 import speech_recognition as sr
-import playsound # 播放保存的 mp3 文件
-from gtts import gTTS # google 文本转语音
+import playsound  # 播放保存的 mp3 文件
+from gtts import gTTS  # google 文本转语音
+import os  # 保存/打开文件
+import wolframalpha  # 将字符串计算为公式
+from selenium import webdriver  # 控制浏览器操作
 
-import os # 保存/打开文件
-import wolframalpha # 将字符串计算为公式
-from selenium import webdriver # 控制浏览器操作
-#driver = webdriver.Firefox(executable_path=r'E:\geckodriver.exe')
-
+# driver = webdriver.Firefox(executable_path=r'E:\geckodriver.exe')
 num = 1
+
 def assistant_speaks(output):
     global num
-
     # num 用于重命名每个音频文件
     # 使用不同的名称以消除歧义
     num += 1
     print("PerSon : ", output)
-
     toSpeak = gTTS(text = output, lang ='en', slow = False)
     # 保存 google 文本转语音提供的音频文件
     file = str(num)+".mp3 "
     toSpeak.save(file)
-
     # playsound 包用于播放相同的文件。
     playsound.playsound(file, True)
     os.remove(file)
 
 def get_audio():
-
     rObject = sr.Recognizer()
     audio = ''
-
     with sr.Microphone() as source:
         print("Speak...")
-
         # 使用语音识别录制音频
         audio = rObject.listen(source, phrase_time_limit = 5)
-        print("Stop.") # 限制 5 秒
-
+        print("Stop.")  # 限制 5 秒
     try:
         text = rObject.recognize_google(audio, language = 'en-US')
         print("You : ", text)
         return text
-
     except:
         assistant_speaks("Could not understand your audio, Please try again !")
         return 0
@@ -16622,39 +17974,30 @@ def process_text(input):
             driver = webdriver.Chrome()
             driver.implicitly_wait(1)
             driver.maximize_window()
-
             indx = input.lower().split().index('google')
             query = input.split()[indx + 1:]
             driver.get("https://www.google.com/search?q=" + '+'.join(query))
             return
-
         elif "calculate" in input.lower():
             # 在此处写入您的 wolframalpha app_id
             app_id = "XXX-XXXX"
             client = wolframalpha.Client(app_id)
-
             indx = input.lower().split().index('calculate')
             query = input.split()[indx + 1:]
             res = client.query(' '.join(query))
             answer = next(res.results).text
             assistant_speaks("The answer is " + answer)
             return
-
         elif 'open microsoft word' in input:
             # 另一个用于打开
             # 可用不同应用程序的函数
             assistant_speaks("Opening Microsoft Word")
-```
-
-```python
-os.startfile('C:\ProgramData\Microsoft\nWindows\Start Menu\Programs\Microsoft Office\Microsoft Word 2010.lnk')
-    return
-
-else:
-    assistant_speaks("....")
-
-except :
-    assistant_speaks("I don't understand, please try again.")
+            os.startfile('C:\ProgramData\Microsoft\nWindows\Start Menu\Programs\Microsoft Office\Microsoft Word 2010.lnk')
+            return
+        else:
+            assistant_speaks("....")
+    except:
+        assistant_speaks("I don't understand, please try again.")
 
 # Driver Code
 if __name__ == "__main__":
@@ -16662,18 +18005,14 @@ if __name__ == "__main__":
     name ='Human'
     name = get_audio()
     assistant_speaks("Hello, " + name + '.')
-
     while(1):
         assistant_speaks("What can i do for you?")
         text = get_audio().lower()
-
         if text == 0:
             continue
-
         if "exit" in str(text) or "bye" in str(text) or "sleep" in str(text):
             assistant_speaks("Ok bye, "+ name+'.')
             break
-
         # calling process text to process the query
         process_text(text)
 ```
@@ -16716,49 +18055,48 @@ You : bye
 PerSon : Ok bye, Perry.
 ```
 
+
+
 ## 练习 10.28
 
-修改前面的代码，使用 PySimpleGUI 等库为程序添加图形用户界面，运行代码，并对结果进行评论。
+修改前面的代码，使用 `PySimpleGUI` 等库为程序添加图形用户界面，运行代码，并对结果进行评论。
 
 ## 10.10.4 聊天机器人资源与示例
 
 以下是有趣的聊天机器人资源和示例项目列表：
 
 - 构建你自己的 AI（人工智能）助手入门
-  https://www.instructables.com/id/Build-Your-Own-AI-Artificial-Intelligence-Assistan/
+  `https://www.instructables.com/id/Build-Your-Own-AI-Artificial-Intelligence-Assistan/`
 - Leon
-  https://github.com/leon-ai/leon
+  `https://github.com/leon-ai/leon`
 - Wit.Ai
-  https://wit.ai/
+  `https://wit.ai/`
 - Mycroft – 开源语音助手（包括树莓派版本）
-  https://mycroft.ai/
-  https://mycroft-ai.gitbook.io/docs/using-mycroft-ai/get-mycroft/picroft
+  `https://mycroft.ai/`
+  `https://mycroft-ai.gitbook.io/docs/using-mycroft-ai/get-mycroft/picroft`
 - Open Assistant
-  https://openassistant.org/
+  `https://openassistant.org/`
 - 10+ 顶级开源语音助手项目
-  https://www.google.com/amp/s/medevel.com/10-open-source-voice-assistants/amp/
+  `https://www.google.com/amp/s/medevel.com/10-open-source-voice-assistants/amp/`
 - 18 个顶级个人助手开源项目
-  https://awesomeopensource.com/projects/personal-assistant
+  `https://awesomeopensource.com/projects/personal-assistant`
 - Healthcare.ai
-  https://healthcareai-py.readthedocs.io/en/master/
+  `https://healthcareai-py.readthedocs.io/en/master/`
 - GEEKSFORGEEKS Python 中的个人语音助手
-  https://www.google.com/amp/s/www.geeksforgeeks.org/personal-voice-assistant-in-python/amp/
+  `https://www.google.com/amp/s/www.geeksforgeeks.org/personal-voice-assistant-in-python/amp/`
 - 简单 AI 聊天机器人
-  https://techwithtim.net/tutorials/ai-chatbot/part-1/
+  `https://techwithtim.net/tutorials/ai-chatbot/part-1/`
 - 如何将你的电脑变成 JARVIS
-  https://www.youtube.com/watch?v=fm8MGPKgUPk
-  https://mega-voice-command.com/
-  https://jarvis.ai-dot.net/betaRelease/publish.html
+  `https://www.youtube.com/watch?v=fm8MGPKgUPk`
+  `https://mega-voice-command.com/`
+  `https://jarvis.ai-dot.net/betaRelease/publish.html`
 - MELISSA，一个可爱的虚拟助手！
-  https://www.youtube.com/watch?v=r1yoaq3BcUA
-  https://github.com/Melissa-AI
+  `https://www.youtube.com/watch?v=r1yoaq3BcUA`
+  `https://github.com/Melissa-AI`
 
 ## 10.11 总结
 
-本章涵盖了自然语言处理的主题，这是一个关于开发能够理解人类语言的应用程序和服务的热门研究领域。
-NLP 通常包括词法分析、句法分析、语义分析、语篇分析和语用分析。最常用的 NLP 库是自然语言工具包（NLTK）、SpaCy、Gensim 和 TextBlob。
-文本摘要将给定的长文本总结为较短的文本。文本情感分析分析文本，例如客户反馈和社交媒体评论，以确定用户情感是积极的、消极的还是中性的。
-文本生成基于现有文本生成新文本。诗歌生成基于现有诗歌生成新诗歌。文本转语音是将文本数据转换为语音数据的过程。语音转文本将语音数据转换为文本数据；这包括语音检测、语音分析和语音识别。翻译将一种人类语言翻译成另一种语言。
+本章涵盖了自然语言处理的主题，这是一个关于开发能够理解人类语言的应用程序和服务的热门研究领域。NLP 通常包括词法分析、句法分析、语义分析、语篇分析和语用分析。最常用的 NLP 库是自然语言工具包（`NLTK`）、`SpaCy`、`Gensim` 和 `TextBlob`。文本摘要将给定的长文本总结为较短的文本。文本情感分析分析文本，例如客户反馈和社交媒体评论，以确定用户情感是积极的、消极的还是中性的。文本生成基于现有文本生成新文本。诗歌生成基于现有诗歌生成新诗歌。文本转语音是将文本数据转换为语音数据的过程。语音转文本将语音数据转换为文本数据；这包括语音检测、语音分析和语音识别。翻译将一种人类语言翻译成另一种语言。
 
 光学字符识别检测并识别图像中的字符和单词。二维码是条形码的二维版本，用于快速、方便地存储信息。
 
@@ -16780,11 +18118,10 @@ PDF 和 DOCX 文件可以使用 Python 库轻松地相互转换，也可以合�
 - Q10.10. 什么是二维码？
 - Q10.11. 什么是聊天机器人，什么是问答？
 
-# 第 11 章
-数据分析
+# 第 11 章 数据分析
 
 > “数据是新的石油。”
-—克莱夫·罗伯特·汉比（英国数学家和数据科学企业家）
+> —克莱夫·罗伯特·汉比（英国数学家和数据科学企业家）
 
 ## 章节大纲
 
@@ -16808,18 +18145,17 @@ PDF 和 DOCX 文件可以使用 Python 库轻松地相互转换，也可以合�
 
 那么，如何开始呢？数据分析可以分为三个步骤：收集数据、分析数据和撰写报告。
 
-1.  **收集数据：** 首先是收集数据，这些数据可以是科学测量数据或业务数据。收集到的数据可以保存在纯文本文件中，例如逗号分隔值（CSV）格式，或 Microsoft Excel 格式。大型数据也可以保存在数据库中。根据数据结构，数据库可以分为 SQL 或 NoSQL 数据库。传统数据库是典型的结构化查询语言（SQL）数据库，例如 Oracle 和 MySQL，其中数据以表的形式保存，表之间存在关系。NoSQL 是一种相对较新的数据库类型，例如 MongoDB，它具有更灵活的数据结构，可以水平扩展，处理速度极快，并且易于开发人员使用。更多详情，请参见第 11.8 节。数据清理也是数据收集的重要组成部分，涉及纠正错误数据以及移除或处理不完整数据、异常数据或空值数据。许多机器学习算法还需要数据归一化，这意味着将值重新缩放到 0 到 1 之间。
-2.  **分析数据：** 数据准备好后，接下来就是分析数据。可以采用一系列技术，例如回归、时间序列预测、异常检测和分类。这是本章的主要重点。
-3.  **撰写报告：** 分析数据后，最后一步是撰写报告。一份好的报告可以总结结果，与他人分享你的发现，并提升你的研究声誉。
+1. **收集数据：** 首先是收集数据，这些数据可以是科学测量数据或业务数据。收集到的数据可以保存在纯文本文件中，例如逗号分隔值（CSV）格式，或 Microsoft Excel 格式。大型数据也可以保存在数据库中。根据数据结构，数据库可以分为 SQL 或 NoSQL 数据库。传统数据库是典型的结构化查询语言（SQL）数据库，例如 Oracle 和 MySQL，其中数据以表的形式保存，表之间存在关系。NoSQL 是一种相对较新的数据库类型，例如 MongoDB，它具有更灵活的数据结构，可以水平扩展，处理速度极快，并且易于开发人员使用。更多详情，请参见第 11.8 节。数据清理也是数据收集的重要组成部分，涉及纠正错误数据以及移除或处理不完整数据、异常数据或空值数据。许多机器学习算法还需要数据归一化，这意味着将值重新缩放到 0 到 1 之间。
+2. **分析数据：** 数据准备好后，接下来就是分析数据。可以采用一系列技术，例如回归、时间序列预测、异常检测和分类。这是本章的主要重点。
+3. **撰写报告：** 分析数据后，最后一步是撰写报告。一份好的报告可以总结结果，与他人分享你的发现，并提升你的研究声誉。
 
 在本章中，我们将引导你了解一些常用的数据分析技术。
 
 ## 11.2 回归
 
-回归是最广泛使用的数据分析技术之一。我们在第 3 章看到了一些简单的回归示例。这里我们有更多示例。传统的回归技术包括线性回归、逻辑回归、多项式回归等。一种更现代的方法是使用机器学习进行回归，例如支持向量回归、最近
-```
+回归是最广泛使用的数据分析技术之一。我们在第 3 章看到了一些简单的回归示例。这里我们有更多示例。传统的回归技术包括线性回归、逻辑回归、多项式回归等。一种更现代的方法是使用机器学习进行回归，例如支持向量回归、最近邻回归等。
 
-## 11.2.1 线性回归
+### 11.2.1 线性回归
 
 示例 11.1 展示了如何从名为 `data.csv` 的 CSV 文件中读取数据，然后使用 Scipy 库的 `stats.linregress(x, y)` 函数执行线性回归。
 
@@ -16890,7 +18226,7 @@ file_path = filedialog.askopenfilename()
 print(file_path)
 ```
 
-## 11.2.2 支持向量回归
+### 11.2.2 支持向量回归
 
 正如我们在第 2 章中所示，你也可以使用机器学习算法进行回归，例如支持向量回归。示例 11.2 展示了如何从 CSV 文件中读取数据，然后执行 SVR 回归。SVR 支持不同类型的核函数，例如线性核、多项式核和径向基函数核。
 
@@ -16928,7 +18264,7 @@ plt.show()
 
 ![](img/0af3630b4fb74ae50fd5239700832216_581_0.png)
 
-图 11.2：SVR 回归中线性核、多项式核和径向基函数核的差异。
+**图 11.2：** SVR 回归中线性核、多项式核和径向基函数核的差异。
 
 ### 练习 11.2
 
@@ -16936,7 +18272,7 @@ plt.show()
 
 更多详情，请参阅以下内容：
 
-https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html
+`https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html`
 
 除了本地 CSV 文件，你也可以读取互联网上的 CSV 文件，只要你知道完整的统一资源定位符。示例 11.3 展示了如何从 URL 读取 CSV 数据，然后执行线性回归。
 
@@ -17012,15 +18348,17 @@ std_err:  5.199230158034171e-05
 
 ### 练习 11.3
 
-修改前面的代码，从 UCI 网站 (https://archive.ics.uci.edu/ml/index.php) 选择一个不同的数据集，运行代码，并对结果进行评论。
 
-Pandas 库还允许你从网页读取表格数据。示例 11.4 展示了如何从网站读取表格数据。你需要通过输入以下命令安装 `html5lib` 库：
+
+修改前面的代码，从 UCI 网站（`https://archive.ics.uci.edu/ml/index.php`）选择一个不同的数据集，运行代码，并对结果进行评论。
+
+`Pandas`库还允许你从网页读取表格数据。示例 11.4 展示了如何从网站读取表格数据。你需要通过输入以下命令安装`html5lib`库：
 
 ```
 pip install html5lib
 ```
 
-### 示例 11.4：html5lib1.py 程序
+### 示例 11.4：`html5lib1.py`程序
 
 ```python
 #Example 11.4 - html5lib library
@@ -17047,15 +18385,15 @@ plt.show()
 
 ![](img/0af3630b4fb74ae50fd5239700832216_584_0.png)
 
-BeautifulSoup 是另一个允许你从网页读取表格数据的库。示例 11.5 展示了如何从维基百科读取表格数据。
+`BeautifulSoup`是另一个允许你从网页读取表格数据的库。示例 11.5 展示了如何从维基百科读取表格数据。
 
-网站。你需要通过输入以下命令来安装 `beautifulsoup4` 库和 `requests` 库：
+网站。你需要通过输入以下命令来安装`beautifulsoup4`库和`requests`库：
 
 ```
 pip install requests beautifulsoup4
 ```
 
-## 示例 11.5：BeautifulSoup1.py 程序
+## 示例 11.5：`BeautifulSoup1.py`程序
 
 ```
 #示例 11.5 使用 BeautifulSoup 抓取维基表格
@@ -17089,7 +18427,7 @@ print(population)
 
 示例 11.6 展示了如何从雅虎财经网站获取一系列公司的财务数据。
 
-## 示例 11.6：BeautifulSoup2.py 程序
+## 示例 11.6：`BeautifulSoup2.py`程序
 
 ```
 #示例 11.6 使用 BeautifulSoup 抓取财经数据
@@ -17113,7 +18451,7 @@ print(df.T)
 
 示例 11.7 展示了一个如何从文件夹中读取所有 CSV 数据文件，然后对所有数据文件执行线性回归并绘制所有结果的示例。
 
-## 示例 11.7：fit1.py 程序
+## 示例 11.7：`fit1.py`程序
 
 ```
 # 示例 11.7 从文件夹进行线性回归
@@ -17155,7 +18493,7 @@ for file in files:
 plt.show()
 ```
 
-另一种从文件夹获取所有文件的方法是使用 Glob 库。
+另一种从文件夹获取所有文件的方法是使用`Glob`库。
 
 ```
 import glob
@@ -17186,7 +18524,7 @@ std_err:  0.1087536875450082
 
 **练习 11.4**
 
-修改前面的代码，使用 Glob 库获取文件夹中的所有数据文件，运行代码，并对结果进行评注。
+修改前面的代码，使用`Glob`库获取文件夹中的所有数据文件，运行代码，并对结果进行评注。
 
 ### 11.2.3 偏最小二乘回归
 
@@ -17198,13 +18536,13 @@ std_err:  0.1087536875450082
 
 以下是 NIRPY Research 网站，该网站有许多关于使用各种技术（如 PLS 回归）进行近红外（NIR）光谱分析的有趣文章。
 
-https://nirpyresearch.com/
+`https://nirpyresearch.com/`
 
 以下是 NIRPY Research 对应的 GitHub 站点。
 
-https://github.com/nevernervous78/nirpyresearch
+`https://github.com/nevernervous78/nirpyresearch`
 
-示例 11.8 展示了如何使用 Scikit-Learn 库对不同的 NIR 光谱数据执行 PLS 回归。它是基于 NIRPY 研究网站提供的 Python 代码修改而来的。我们将逐节展示示例代码；完整代码可在名为 `Python_PLS.ipynb` 的 IPython Notebook 文件中找到。
+示例 11.8 展示了如何使用 Scikit-Learn 库对不同的 NIR 光谱数据执行 PLS 回归。它是基于 NIRPY 研究网站提供的 Python 代码修改而来的。我们将逐节展示示例代码；完整代码可在名为`Python_PLS.ipynb`的 IPython Notebook 文件中找到。
 
 示例 11.8a 展示了如何导入所有库。
 
@@ -17302,11 +18640,11 @@ def optimise_pls_cv(X, y, n_comp, plot_components=True):
 
 ### 11.3.1 股票价格数据
 
-你可以从雅虎网站获取金融股票价格数据，在“历史数据”选项卡中，你可以选择数据的时间段。点击“应用”按钮以应用更改，然后点击“下载”按钮将数据下载为CSV文件。
+你可以从雅虎网站获取金融股票价格数据，在“历史数据”选项卡中，你可以选择数据的时间段。点击“应用”按钮以应用更改，然后点击“下载”按钮将数据下载为 CSV 文件。
 
-https://finance.yahoo.com/quote/GOOG/history?p=GOOG
+`https://finance.yahoo.com/quote/GOOG/history?p=GOOG`
 
-示例11.9展示了如何从雅虎或谷歌网站获取特定公司的股票价格数据，计算20天滚动平均值和100天滚动平均值，并绘制数据图。它使用`pandas_datareader`库从网站读取数据。
+示例 11.9 展示了如何从雅虎或谷歌网站获取特定公司的股票价格数据，计算 20 天滚动平均值和 100 天滚动平均值，并绘制数据图。它使用`pandas_datareader`库从网站读取数据。
 
 ```
 示例 11.9：STOCK1.PY 程序
@@ -17328,8 +18666,11 @@ close = df['Close']
 #print(close.describe())
 ```
 
-```
+
+
 # 计算20天和100天移动平均线
+
+```python
 short_rolling = close.rolling(window=20).mean()
 long_rolling = close.rolling(window=100).mean()
 
@@ -17376,8 +18717,8 @@ plt.show()
 
 有关Python算法交易的更多信息，请查看以下内容：
 
-https://www.datacamp.com/community/tutorials/finance-python-trading
-https://www.freecodecamp.org/news/algorithmic-trading-in-python/
+- https://www.datacamp.com/community/tutorials/finance-python-trading
+- https://www.freecodecamp.org/news/algorithmic-trading-in-python/
 
 ### 11.3.2 股票价格预测
 
@@ -17388,52 +18729,85 @@ https://machinelearningmastery.com/time-series-prediction-lstm-recurrent-neural-
 该程序首先从CSV文件读取股票价格数据，然后将数据分割为X和Y值，在一个简单的LSTM模型上进行训练，并进行预测。它使用前90%的数据作为训练数据，使用另外10%的数据作为测试数据。参见示例11.10。
 
 # 计算并打印MSE最小值的位置
+
+```python
 msemin = np.argmin(mse)
+
 print("建议的成分数目: ", msemin+1)
+
 stdout.write("\n")
+
 if plot_components is True:
+
     with plt.style.context(('ggplot')):
+
         plt.plot(component, np.array(mse), '-v', color = 'blue', mfc='blue')
+
         plt.plot(component[msemin], np.array(mse)[msemin], 'P', ms=10, mfc='red')
+
         plt.xlabel('PLS成分数目')
+
         plt.ylabel('MSE')
+
         plt.title('PLS')
+
         plt.xlim(left=-1)
+
         plt.show()
+
 # 使用最优成分数定义PLS对象
 pls_opt = PLSRegression(n_components=msemin+1)
+
 # 拟合整个数据集
 pls_opt.fit(X, y)
+
 y_c = pls_opt.predict(X)
+
 # 交叉验证
 y_cv = cross_val_predict(pls_opt, X, y, cv=10)
+
 # 计算校准和交叉验证的得分
 score_c = r2_score(y, y_c)
 score_cv = r2_score(y, y_cv)
+
 # 计算校准和交叉验证的均方误差
 mse_c = mean_squared_error(y, y_c)
 mse_cv = mean_squared_error(y, y_cv)
+
 print('R2 校准: %5.3f'  % score_c)
 print('R2 交叉验证: %5.3f'  % score_cv)
 print('MSE 校准: %5.3f' % mse_c)
 print('MSE 交叉验证: %5.3f' % mse_cv)
+
 # 绘制回归图和性能指标图
 rangey = max(y) - min(y)
 rangex = max(y_c) - min(y_c)
+
 # 拟合一条交叉验证值与响应值的直线
 z = np.polyfit(y, y_c, 1)
+
 with plt.style.context(('ggplot')):
+
     fig, ax = plt.subplots(figsize=(9, 5))
+
     ax.scatter(y_c, y, c='red', edgecolors='k')
+
     #绘制最佳拟合线
     ax.plot(np.polyval(z,y), y, c='blue', linewidth=1)
+
     #绘制理想的1:1线
     ax.plot(y, y, color='green', linewidth=1)
+
     plt.title('$R^{2}$ (交叉验证): '+str(score_cv))
+
     plt.xlabel('预测的 $^{\circ}$Brix')
+
     plt.ylabel('测量的 $^{\circ}$Brix')
+
     plt.show()
+
 return
+
 optimise_pls_cv(X2,y, 40, plot_components=True)
 ```
 
@@ -17453,33 +18827,38 @@ optimise_pls_cv(X2,y, 40, plot_components=True)
 
 ## 示例 11.8E：PYTHON PLS.IPYNB 程序（第5部分）
 
-```
+```python
 # 交叉验证 ============================================================
+
 from sklearn.cross_decomposition import PLSRegression
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import cross_val_predict
+
 # 定义PLS对象
 pls = PLSRegression(n_components=5)
+
 # 拟合
 pls.fit(X, y)
+
 # 交叉验证
 y_cv = cross_val_predict(pls, X, y, cv=10)
+
 # 计算得分
 score = r2_score(y, y_cv)
 mse = mean_squared_error(y, y_cv)
+
 print(score)
 print(mse)
 ```
 
 以下是输出结果，显示准确率约为98%，MSE为0.2。
 
-```
+```python
 0.9799675085710466
 0.2003249142895337
 ```
 
-与PLS回归相关的还有主成分分析（PCA），更进一步是主成分回归（PCR）。两者也广泛用于近红外数据的定性分析。
-图11.10展示了NIRPY Research网站上另一篇关于使用PCA对奶粉光谱数据进行分类的文章。如你所见，数据点也根据不同的奶粉浓度水平进行了分组。
+与PLS回归相关的还有主成分分析（PCA），更进一步是主成分回归（PCR）。两者也广泛用于近红外数据的定性分析。图11.10展示了NIRPY Research网站上另一篇关于使用PCA对奶粉光谱数据进行分类的文章。如你所见，数据点也根据不同的奶粉浓度水平进行了分组。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_595_0.png)
 
@@ -17487,6 +18866,7 @@ print(mse)
 (来源：https://nirpyresearch.com/classification-nir-spectra-principal-component-analysis-python/)
 
 ## 练习 11.5
+
 从网页浏览器登录你的Google Colab账户，上传前面的IPython文件，运行代码，并对结果进行评论。
 
 ## 示例 11.10：STOCK2.PY 程序
@@ -17495,6 +18875,7 @@ print(mse)
 # 示例 11.10 使用 LSTM 进行股票预测
 # 改编自
 # https://machinelearningmastery.com/time-series-prediction-lstm-recurrent-neural-networks-python-keras/
+
 import numpy
 import matplotlib.pyplot as plt
 from pandas import read_csv
@@ -17524,7 +18905,6 @@ def getData(file, col):
     train_size = int(len(dataset) * ratio)
     test_size = len(dataset) - train_size
     train, test = dataset[0:train_size,:], dataset[train_size:len(dataset),:]
-
     trainX, trainY = create_dataset(train, xback)
     testX, testY = create_dataset(test, xback)
     # 将输入重塑为 [样本数, 时间步长, 特征数]
@@ -17579,35 +18959,46 @@ scaler = MinMaxScaler(feature_range=(0, 1))
 ratio = 0.9
 file = 'AAPL.csv'
 col = 4
-
 trainX, trainY,testX, testY, dataset = getData(file,col)
 model = train(trainX, trainY,testX, testY)
 predict(model, trainX, trainY,testX, testY, dataset)
 ```
+
+
 
 以下是程序的输出：
 
 ```
 Epoch 1/10
 1127/1127 - 1s - loss: 0.0050
+
 Epoch 2/10
 1127/1127 - 1s - loss: 1.4707e-04
+
 Epoch 3/10
 1127/1127 - 1s - loss: 1.4058e-04
+
 Epoch 4/10
 1127/1127 - 1s - loss: 1.2915e-04
+
 Epoch 5/10
 1127/1127 - 1s - loss: 1.2593e-04
+
 Epoch 6/10
 1127/1127 - 1s - loss: 1.1901e-04
+
 Epoch 7/10
 1127/1127 - 1s - loss: 1.2254e-04
+
 Epoch 8/10
 1127/1127 - 1s - loss: 1.2025e-04
+
 Epoch 9/10
 1127/1127 - 3s - loss: 1.1931e-04
+
 Epoch 10/10
 1127/1127 - 1s - loss: 1.0878e-04
+
 训练集得分: 1.06 RMSE
 测试集得分: 4.79 RMSE
 ```
@@ -17641,7 +19032,6 @@ import altair as alt
 
 st.write("""
 # 简易股票价格应用
-
 展示的是某公司的股票**收盘价**和***成交量***！
 """)
 
@@ -17668,25 +19058,22 @@ w2 = st.sidebar.date_input("结束", date.today(), min_value=date(1970, 1, 1))
 
 tickerSymbol = 'GOOGL'
 name = 'Google'
-
 option = st.sidebar.selectbox(
     '选择股票市场：',
     ["S&P 500","FTSE 100"], index=0)
 st.sidebar.write('您选择了：', option)
+
 if option == "S&P 500":
     df = load_data()
     #print(df)
     #coms = df.groupby('EPIC')
-
     #coms = df['Symbol'].unique()
     #names = df['Security'].unique()
     coms = df['Symbol']
     names = df['Security']
     #print(coms)
-
     # 侧边栏 - 行业选择
     #selected_scoms = st.sidebar.multiselect('公司', coms , coms)
-
     option1 = st.sidebar.selectbox(
         '选择一家公司：',
         coms, index=0)
@@ -17698,19 +19085,15 @@ if option == "S&P 500":
     #print(name)
     tickerSymbol = option1
     st.sidebar.write(option1)
-
 elif option == "FTSE 100":
     df = load_ftse100data()
     #print(df)
     #coms = df.groupby('EPIC')
-
     coms = df['EPIC']
     names = df['Company']
     #print(coms)
-
     # 侧边栏 - 行业选择
     #selected_scoms = st.sidebar.multiselect('公司', coms , coms)
-
     option2 = st.sidebar.selectbox(
         '选择一家公司：',
         coms, index=0)
@@ -17730,7 +19113,6 @@ tickerData = yf.Ticker(tickerSymbol)
 tickerDf = tickerData.history(period='1d', start=w1, end=w2)
 # 开盘价        最高价        最低价        收盘价        成交量        股息
 # 股票拆分
-
 st.write(name)
 st.write("""
 ## 收盘价
@@ -17740,6 +19122,7 @@ if (len(tickerDf)>1):
     st.write("百分比变化 : " +str(int((tickerDf.Close[-1] - tickerDf.Close[0])/tickerDf.Close[0]*1000)/10.0) + "%")
 else:
     st.write("数据不可用...")
+
 st.write("""
 ## 成交量
 """)
@@ -17752,20 +19135,18 @@ toplist = []
 if ( st.button("表现最佳")):
     #for i in coms:
     for i in range(len(coms)):
-```
-
-tickerData = yf.Ticker(coms[i])
-#获取该股票的历史价格
-tickerDf = tickerData.history(period='1d', start=w1, end=w2)
-print(len(tickerDf))
-if (len(tickerDf)<1):
-    continue
-percentChange = int((tickerDf.Close[-1] - tickerDf.Close[0])/tickerDf.Close[0]*1000)/10.0
-name = names[i]
-toplist.append([coms[i],name,percentChange])
-print(coms[i])
-print(name)
-print(percentChange )
+        tickerData = yf.Ticker(coms[i])
+        #获取该股票的历史价格
+        tickerDf = tickerData.history(period='1d', start=w1, end=w2)
+        print(len(tickerDf))
+        if (len(tickerDf)<1):
+            continue
+        percentChange = int((tickerDf.Close[-1] - tickerDf.Close[0])/tickerDf.Close[0]*1000)/10.0
+        name = names[i]
+        toplist.append([coms[i],name,percentChange])
+        print(coms[i])
+        print(name)
+        print(percentChange )
 
 results = sorted(toplist,key=lambda l:l[2], reverse=True)
 st.write(results[0:19])
@@ -17797,6 +19178,7 @@ st.write(alt.Chart(data).mark_bar().encode(
     x=alt.X('Company Symbol', sort=None),
     y='Percentage Change',
 ))
+```
 
 要运行该程序，只需输入以下命令：
 
@@ -17804,40 +19186,41 @@ st.write(alt.Chart(data).mark_bar().encode(
 streamlit run google-app.py
 ```
 
-图11.13是上述程序的网页输出，你可以从中选择股价的起始和结束日期、标普500或富时100的股票市场指数，以及该指数的成分股。
+图 11.13 是上述程序的网页输出，你可以从中选择股价的起始和结束日期、标普 500 或富时 100 的股票市场指数，以及该指数的成分股。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_606_0.png)
 
-**图11.13：** Streamlit股价网页应用示例的网页输出。
+**图 11.13：** Streamlit 股价网页应用示例的网页输出。
 
-**练习11.8**
+**练习 11.8**
 
 修改前面的代码，使其能够显示所选公司的最高和最低股价，运行代码，并对结果进行评论。
 
 ## 11.3.4 季节性趋势分析
 
-使用LOESS的季节性趋势分解，或称STL，是一种通用且稳健的数学算法，用于分解时间序列。STL由Cleveland、McRae和Terpenning于1990年开发。STL可以将时间序列分解为三个组成部分：趋势、季节性和残差。STL使用局部估计散点图平滑（LOESS）来提取这三个组成部分的平滑估计。STL有三个关键输入参数。
+使用 LOESS 的季节性趋势分解，或称 STL，是一种通用且稳健的数学算法，用于分解时间序列。STL 由 Cleveland、McRae 和 Terpenning 于 1990 年开发。STL 可以将时间序列分解为三个组成部分：趋势、季节性和残差。STL 使用局部估计散点图平滑（LOESS）来提取这三个组成部分的平滑估计。STL 有三个关键输入参数。
 
 - **季节性（Season）：** 季节性平滑器的长度。必须是奇数。
-- **趋势（Trend）：** 趋势平滑器的长度，通常是季节性长度的150%左右。必须是奇数且大于季节性长度。
+- **趋势（Trend）：** 趋势平滑器的长度，通常是季节性长度的 150% 左右。必须是奇数且大于季节性长度。
 - **低通滤波（Low_pass）：** 低通估计窗口的长度，通常是最小的、大于数据周期性的奇数。
 
-使用STL最简单的方法是通过Statsmodels库，正如我们在第3章中看到的。你需要先安装它。
+使用 STL 最简单的方法是通过 Statsmodels 库，正如我们在第 3 章中看到的。你需要先安装它。
 
 ```
 pip install statsmodels
 ```
 
-示例11.12展示了一个简单的例子，说明如何使用STL将全球CO2年度数据分解为趋势和季节性。在此代码中，它首先从美国国家海洋和大气管理局地球系统研究实验室（NOAA ESRL）网站检索全球CO2数据，格式为CSV文件。然后使用STL将其分解为趋势、季节性和残差分量。最后，它还展示了如何使用ARIMA模型预测未来24个月的数据。
+示例 11.12 展示了一个简单的例子，说明如何使用 STL 将全球 CO2 年度数据分解为趋势和季节性。在此代码中，它首先从美国国家海洋和大气管理局地球系统研究实验室（NOAA ESRL）网站检索全球 CO2 数据，格式为 CSV 文件。然后使用 STL 将其分解为趋势、季节性和残差分量。最后，它还展示了如何使用 ARIMA 模型预测未来 24 个月的数据。
 
-### 示例11.12：STL1.PY程序
+### 示例 11.12：STL1.PY 程序
 
-```
+```python
 import pandas as pd
+
 #全球CO2数据
 df = pd.read_csv('https://www.esrl.noaa.gov/gmd/webdata/ccgg/trends/co2/co2_mm_gl.csv', comment='#')
-
 print(df.head())
+
 dl = df['average'].values.tolist()
 df = pd.Series(dl, index=pd.date_range('1-1-1980', periods=len(df), freq='M'), name = 'CO2')
 print(df.head())
@@ -17857,15 +19240,15 @@ import matplotlib.pyplot as plt
 data = df
 stlf = STLForecast(data , ARIMA, model_kwargs={"order": (2, 1, 0)})
 res = stlf.fit()
-
 forecast = res.forecast(24)
+
 plt.figure()
 plt.plot(data)
 plt.plot(forecast)
 plt.show()
 ```
 
-以下是程序的文本输出。它首先显示了自1980年1月以来全球CO₂数据的前五行。然后显示了用于STL分析的数据序列的前五行。
+以下是程序的文本输出。它首先显示了自 1980 年 1 月以来全球 CO₂ 数据的前五行。然后显示了用于 STL 分析的数据序列的前五行。
 
 ```
    year  month  decimal  average  trend
@@ -17874,12 +19257,15 @@ plt.show()
 2  1980      3  1980.208  339.60  338.25
 3  1980      4  1980.292  340.00  338.38
 4  1980      5  1980.375  340.43  338.91
+
 1980-01-31  338.56
 1980-02-29  339.27
 1980-03-31  339.60
 1980-04-30  340.00
 1980-05-31  340.43
 ```
+
+
 
 图11.14显示了程序的输出，展示了原始CO₂数据以及趋势、季节性和残差分量。趋势数据表明CO₂稳步增加，季节性数据显示了全年的上下波动。冬季CO₂往往较高，夏季较低。
 
@@ -17897,9 +19283,9 @@ plt.show()
 
 修改前面的代码，尝试使用NOAA网站上的不同数据集；参见以下链接了解CH₄、N₂O和SF₆的趋势，运行代码，并对结果进行评论：
 
-https://gml.noaa.gov/ccgg/trends_ch4/
-https://gml.noaa.gov/ccgg/trends_n2o/
-https://gml.noaa.gov/ccgg/trends_sf6/
+- https://gml.noaa.gov/ccgg/trends_ch4/
+- https://gml.noaa.gov/ccgg/trends_n2o/
+- https://gml.noaa.gov/ccgg/trends_sf6/
 
 ## 11.3.5 声音分析
 
@@ -17907,7 +19293,7 @@ https://gml.noaa.gov/ccgg/trends_sf6/
 
 人工智能中的声音分析通常是一个分类问题。有两种常见方法。一种是直接处理声音数值数据，并使用循环神经网络来训练和分类声音。另一种方法是将声音数据转换为二维图像，通过频谱图、梅尔频率倒谱系数（MFCCs）和交叉递归图（CRP）。然后使用卷积神经网络来训练和分类图像。
 
-示例11.13展示了一段Python代码，它可以录制计算机麦克风五秒钟的语音数据，播放它，将其保存到名为`test.wav`的文件中，并绘制声音的两个声道。它使用SoundDevice库进行录音和播放，使用SoundFile库将声音保存为WAV文件。因此，你需要安装这两个库，如下所示：
+示例11.13展示了一段Python代码，它可以录制计算机麦克风五秒钟的语音数据，播放它，将其保存到名为`test.wav`的文件中，并绘制声音的两个声道。它使用`SoundDevice`库进行录音和播放，使用`SoundFile`库将声音保存为WAV文件。因此，你需要安装这两个库，如下所示：
 
 ```
 pip install sounddevice soundfile
@@ -17951,11 +19337,9 @@ plt.show()
 
 图11.16显示了绘图结果，展示了五秒钟声音的左声道和右声道；在本例中，录音期间说了三次“Hello”。
 
-578 第三部分 ■ 人工智能应用
-
 ![](img/0af3630b4fb74ae50fd5239700832216_611_0.png)
 
-图11.16：包含三次“Hello”的五秒钟声音的左声道和右声道。
+**图11.16：** 包含三次“Hello”的五秒钟声音的左声道和右声道。
 
 ### 练习11.10
 
@@ -17969,18 +19353,16 @@ plt.show()
 
 ```
 # 示例11.14
-
 import soundfile as sf
 import matplotlib.pyplot as plt
 
 path = 'test.wav'
 data, rate = sf.read(path)
+
 # 绘制从wav文件读取的信号
 plt.subplot(211)
 plt.title('WAV文件的频谱图')
 plt.plot(data[:,0])
-```
-
 plt.xlabel('样本')
 plt.ylabel('振幅')
 
@@ -18003,11 +19385,9 @@ plt.show()
 
 有关STFT和频谱图的更多信息，请参阅以下链接。如你所见，除了`matplotlib.pyplot`库，你还可以使用`scipy.signal`库和`librosa`库来绘制频谱图。
 
-```
-https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.specgram.html
-https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html
-https://librosa.org/doc/main/generated/librosa.feature.melspectrogram.html
-```
+- https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.specgram.html
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.spectrogram.html
+- https://librosa.org/doc/main/generated/librosa.feature.melspectrogram.html
 
 以下是Kaggle上一些有趣的声音数据集及其对应的Python示例代码列表：
 
@@ -18029,18 +19409,18 @@ https://www.kaggle.com/c/predictive-maintenance/code
 
 图11.18展示了用于预测性维护数据集的新Kaggle笔记本，其中包含自动生成的代码，显示了默认数据文件夹`/kaggle/input/`中所有可用的数据文件。你也可以在右侧面板中看到所有文件，该面板显示了四个训练数据文件、四个测试数据文件和四个RUL文件。每个数据文件包含以下32列或特征：
 
-- 'engine_no',
-- 'time_in_cycles',
-- 'op_setting_1',
-- 'op_setting_2',
-- 'op_setting_3',
-- 'sensor_1',
-- 'sensor_2',
-- 'sensor_3',
+- `engine_no`
+- `time_in_cycles`
+- `op_setting_1`
+- `op_setting_2`
+- `op_setting_3`
+- `sensor_1`
+- `sensor_2`
+- `sensor_3`
 - ...
-- 'sensor_25',
-- 'sensor_26',
-- 'sensor_27'
+- `sensor_25`
+- `sensor_26`
+- `sensor_27`
 
 ![](img/0af3630b4fb74ae50fd5239700832216_614_0.png)
 
@@ -18052,15 +19432,13 @@ https://www.kaggle.com/c/predictive-maintenance/code
 
 图11.21展示了使用随机森林回归器从发动机数据预测RUL的代码以及绘制结果的代码。
 
-# 第582页 第三部分 ■ AI应用
-
 ![](img/0af3630b4fb74ae50fd5239700832216_615_0.png)
 
-图11.19：数据集的最后几列，其中在末尾添加了RUL列。
+**图11.19：** 数据集的最后几列，其中在末尾添加了RUL列。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_615_1.png)
 
-图11.20：绘制传感器数据的代码和前三个传感器图。
+**图11.20：** 绘制传感器数据的代码和前三个传感器图。
 
 图11.22展示了理想的RUL结果图（上图）和预测的RUL结果图（下图）。水平轴是真实的RUL数据，垂直轴是预测的RUL；理想情况下，它应该是一条直线，如上图所示。结果表明，预测的RUL虽然噪声较大，但接近一条直线。
 
@@ -18096,7 +19474,7 @@ g = g.set(xlim=(df_plot['RUL'].min(),df_plot['RUL'].max()))
 g = g.add_legend()
 ```
 
-图11.21：使用随机森林回归器从发动机数据预测RUL的代码以及绘制结果的代码。
+**图11.21：** 使用随机森林回归器从发动机数据预测RUL的代码以及绘制结果的代码。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_616_0.png)
 
@@ -18116,7 +19494,8 @@ g = g.add_legend()
 https://www.kaggle.com/boltzmannbrain/nab
 ```
 
-> 练习11.13
+> **练习11.13**
+
 从网页浏览器登录你的Kaggle账户，找到NAB数据集，选择一个IPython笔记本，运行代码，并对结果进行评论。
 
 ### 11.5.2 纺织品缺陷检测
@@ -18144,15 +19523,21 @@ https://www.kaggle.com/c/santander-customer-transaction-prediction
 ```
 
 该挑战赛的目标是为二元分类问题开发新的机器学习算法，例如：客户是否满意？客户会购买这个产品吗？客户能偿还这笔贷款吗？
+
 在此挑战赛中，目标是识别哪些客户将在未来进行特定交易。为此竞赛提供的数据具有与真实数据相同的结构。
+
 以下网站展示了KDnuggets网站上一篇名为“欺诈检测系统简介”的有趣文章。
+
 https://www.kdnuggets.com/2018/08/introduction-fraud-detection-systems.html
+
 以下是相应的IPython笔记本示例：
+
 https://github.com/miguelfierro/sciblog_support/blob/master/Intro_to_Fraud_Detection/fraud_detection.ipynb
 
 ## 11.6 COVID-19数据可视化与分析
 
 始于2020年的COVID-19大流行引发了人们对开发Python代码来可视化和分析COVID-19数据的极大兴趣。
+
 示例11.15展示了一些简单的Python代码，这些代码从约翰·霍普金斯大学GitHub站点读取COVID-19数据，计算每个国家的总和，并选择一个国家（英国）来显示总确诊病例数和每日病例数。你还可以设置最小病例数，用作绘图的起始阈值。通过取消注释相应的语句，该示例还可以读取死亡人数、康复人数和最新数据。
 
 ```
@@ -18169,11 +19554,10 @@ from matplotlib.ticker import MaxNLocator
 #path = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_deaths_global.csv'
 # 新冠康复人数
 #path = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/time_series_covid19_recovered_global.csv'
+# 最新的 Covid 数据
 ```
 
-## 第三部分 ■ AI 应用
 
-# 最新的 Covid 数据
 
 ```python
 #path = 'https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_daily_reports/08-19-2021.csv'
@@ -18269,13 +19653,15 @@ https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge
 
 ## 11.7 KerasClassifier 和 KerasRegressor
 
-KerasClassifier 和 KerasRegressor 是 Keras 的包装类，旨在简化分类和回归任务的执行。
+`KerasClassifier` 和 `KerasRegressor` 是 Keras 的包装类，旨在简化分类和回归任务的执行。
 
 ### 11.7.1 KerasClassifier
 
-让我们用一个例子来说明如何使用 KerasClassifier 进行分类。以下是皮马印第安人糖尿病数据库的 Kaggle 网站。点击“New Notebook”按钮创建你自己的 IPython notebook。
+让我们用一个例子来说明如何使用 `KerasClassifier` 进行分类。以下是皮马印第安人糖尿病数据库的 Kaggle 网站。点击“New Notebook”按钮创建你自己的 IPython notebook。
 
+```
 https://www.kaggle.com/uciml/pima-indians-diabetes-database
+```
 
 然后将下面的示例 11.16a 代码复制或上传到你的 Kaggle notebook 中。这里我们分段展示代码，完整代码位于名为 `KerasClassifier1.ipynb` 的文件中。
 
@@ -18322,7 +19708,7 @@ from sklearn.model_selection import train_test_split
 from pandas.plotting import scatter_matrix
 ```
 
-示例 11.16c 定义了一个名为 `get_data()` 的函数和另一个名为 `create_model()` 的函数。`get_data()` 函数将加载糖尿病 CSV 数据，绘制直方图，并绘制散点图。`create_model()` 函数将使用 KerasClassifier 创建一个用于分类的深度学习模型。
+示例 11.16c 定义了一个名为 `get_data()` 的函数和另一个名为 `create_model()` 的函数。`get_data()` 函数将加载糖尿病 CSV 数据，绘制直方图，并绘制散点图。`create_model()` 函数将使用 `KerasClassifier` 创建一个用于分类的深度学习模型。
 
 ```python
 # EXAMPLE 11.16C: THE KerasClassifier1.IPYNB PROGRAM (PART 3)
@@ -18366,7 +19752,7 @@ def create_model():
     return model
 ```
 
-示例 11.16d 调用了 `get_data()` 函数，该函数加载糖尿病 CSV 数据，绘制直方图，并绘制散点图。它还使用 KerasClassifier 基于 `create_model()` 函数创建了一个模型。
+示例 11.16d 调用了 `get_data()` 函数，该函数加载糖尿病 CSV 数据，绘制直方图，并绘制散点图。它还使用 `KerasClassifier` 基于 `create_model()` 函数创建了一个模型。
 
 ```python
 # get data
@@ -18377,7 +19763,9 @@ model = KerasClassifier(build_fn=create_model, epochs=150, batch_size=10, verbos
 
 以下显示了糖尿病数据集信息的文本输出，显示它有 768 个样本和九列特征。“Outcome”列表示是否患有糖尿病。它还显示了数据的前五行。
 
+```
 (768, 9)
+```
 
 | | Pregnancies | Glucose | BloodPressure | SkinThickness | Insulin | BMI | DiabetesPedigreeFunction | Age | Outcome |
 |---|---|---|---|---|---|---|---|---|---|
@@ -18387,13 +19775,13 @@ model = KerasClassifier(build_fn=create_model, epochs=150, batch_size=10, verbos
 | 3 | 1 | 89 | 66 | 23 | 94 | 28.1 | 0.167 | 21 | 0 |
 | 4 | 0 | 137 | 40 | 35 | 168 | 43.1 | 2.288 | 33 | 1 |
 
-图11.24展示了皮马印第安人糖尿病数据集九个特征的散点图，从中可以看出不同特征之间的相关性。
+图 11.24 展示了皮马印第安人糖尿病数据集九个特征的散点图，从中可以看出不同特征之间的相关性。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_625_0.png)
 
-示例11.16e对KerasClassifier模型进行了交叉验证。
+示例 11.16e 对 `KerasClassifier` 模型进行了交叉验证。
 
-```
+```python
 seed = 7
 numpy.random.seed(seed)
 # evaluate using 10-fold cross validation
@@ -18403,37 +19791,40 @@ print("Mean: ", results.mean())
 print("Variance: ", results.var())
 ```
 
-以下是输出结果，显示准确率为75%，方差为0.002：
+以下是输出结果，显示准确率为 75%，方差为 0.002：
 
 ```
 Mean:  0.7578965842723846
 Variance:  0.0024074942801846433
 ```
 
-示例11.16f展示了使用训练数据构建KerasClassifier模型的代码，并对测试数据进行预测。
+示例 11.16f 展示了使用训练数据构建 `KerasClassifier` 模型的代码，并对测试数据进行预测。
+
+
+
+# 示例 11.16F：`KerasClassifier1.ipynb` 程序（第 6 部分）
 
 ```
-EXAMPLE 11.16F:  THE KerasClassifier1.IPYNB PROGRAM (PART 6)
-
 model.fit(X_train, y_train)
 prediction = model.predict(X_test)
 print(accuracy_score(y_test, prediction))
 ```
 
-输出显示其准确率约为76%。
+输出显示其准确率约为 76%。
 
 ```
 0.7575757575757576
 ```
 
-练习 11.16
+## 练习 11.16
 
-从网页浏览器登录你的Kaggle账户，按照前面的步骤构建你自己的IPython notebook代码，运行代码，并对结果进行评论。
+从网页浏览器登录你的 Kaggle 账户，按照前面的步骤构建你自己的 IPython notebook 代码，运行代码，并对结果进行评论。
 
 ## 11.7.2 KerasRegressor
 
-示例11.17展示了一个简单的例子，说明如何使用KerasRegressor对物理锻炼Linnerud数据集数据进行回归分析。Linnerud数据集包含20个物理锻炼数据样本，有三个特征（引体向上、仰卧起坐、跳跃）和三个目标变量（体重、腰围、脉搏）。Linnerud数据集通常适用于多输出回归。
-在这个例子中，首先构建一个简单的基线深度学习模型，然后使用KerasRegressor基于该基线模型创建一个估计器。
+示例 11.17 展示了一个简单的例子，说明如何使用 `KerasRegressor` 对物理锻炼 `Linnerud` 数据集数据进行回归分析。`Linnerud` 数据集包含 20 个物理锻炼数据样本，有三个特征（引体向上、仰卧起坐、跳跃）和三个目标变量（体重、腰围、脉搏）。`Linnerud` 数据集通常适用于多输出回归。
+
+在这个例子中，首先构建一个简单的基线深度学习模型，然后使用 `KerasRegressor` 基于该基线模型创建一个估计器。
 
 ```
 EXAMPLE 11.17:  THE KerasRegressor1.PY PROGRAM
@@ -18495,7 +19886,7 @@ train_error =  np.abs(y - prediction)
 print("Mean Prediction Error: ", np.mean(train_error))
 ```
 
-以下是控制台输出，显示了Linnerud数据集的详细信息、回归器的均值和标准差以及平均预测误差。由于这里只使用了一个简单的模型，误差相当大。
+以下是控制台输出，显示了 `Linnerud` 数据集的详细信息、回归器的均值和标准差以及平均预测误差。由于这里只使用了一个简单的模型，误差相当大。
 
 ```
 Using TensorFlow backend.
@@ -18557,9 +19948,9 @@ Results: -19721.18 (8690.13) MSE
 Mean Prediction Error:  128.35342439015707
 ```
 
-示例11.18展示了前一个示例的改进版本，它使用了更大的深度学习模型；它还使用了Scikit-Learn的`Pipeline`来执行回归。`Pipeline`通常用于将多个估计器组合成一个，并自动化机器学习流程。
+示例 11.18 展示了前一个示例的改进版本，它使用了更大的深度学习模型；它还使用了 Scikit-Learn 的 `Pipeline` 来执行回归。`Pipeline` 通常用于将多个估计器组合成一个，并自动化机器学习流程。
 
-## 示例 11.18：KerasRegressor2.PY 程序
+## 示例 11.18：`KerasRegressor2.py` 程序
 
 ```
 # Example 11.18
@@ -18659,15 +20050,15 @@ Larger: -10523.43 (2416.25) MSE
 Mean Prediction Error: 80.99469582041105
 ```
 
-图11.25展示了输出图。上方显示预测结果；横轴是真实数据，纵轴是预测数据。通过使用随机森林回归，如你所见，不同的目标输出有不同的表现。下方是回归误差。结果显示“腰围”数据给出了最好的回归结果，预测数据与真实数据接近一条直线，且误差较小。但由于数据集较小，整体误差仍然较大。
+图 11.25 展示了输出图。上方显示预测结果；横轴是真实数据，纵轴是预测数据。通过使用随机森林回归，如你所见，不同的目标输出有不同的表现。下方是回归误差。结果显示“腰围”数据给出了最好的回归结果，预测数据与真实数据接近一条直线，且误差较小。但由于数据集较小，整体误差仍然较大。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_631_0.png)
 
-**图11.25：** 随机森林回归的预测（上）和误差（下）。
+**图 11.25：** 随机森林回归的预测（上）和误差（下）。
 
 ## 练习 11.17
 
-修改前面的代码，尝试不同的Scikit-Learn数据集，参见以下链接，运行代码，并对结果进行评论：
+修改前面的代码，尝试不同的 Scikit-Learn 数据集，参见以下链接，运行代码，并对结果进行评论：
 
 ```
 https://scikit-learn.org/stable/datasets/toy_dataset.html
@@ -18677,20 +20068,31 @@ https://scikit-learn.org/stable/datasets/real_world.html
 ## 11.8 SQL 与 NoSQL 数据库
 
 SQL 还是 NoSQL，这是一个问题！
+
 当你拥有大量数据时，通常最好将其保存到数据库中。传统上，这是通过使用关系型数据库来完成的，数据以表格形式保存，且表之间存在关联。你可以使用结构化英语查询语言（SEQUEL）来操作传统的关系型数据库，该语言现在通常被称为结构化查询语言（SQL）。关系型数据库也称为 SQL 数据库。
+
 以下是流行的 SQL 数据库：
 
 - MySQL
+
   https://www.mysql.com/
+
 - PostgreSQL
+
   https://www.postgresql.org/
+
 - Oracle
+
   https://www.oracle.com/uk/database/
+
 - Microsoft SQL Server
+
   https://www.microsoft.com/en-us/sql-server
 
 NoSQL 是一种相对较新的数据库类型。与 SQL 不同，NoSQL 是非关系型的，可以处理更复杂的结构。使用 NoSQL，你可以创建文档而无需预先定义其结构，允许每个文档拥有其独特的结构，语法可以因数据库而异，并且可以随时添加字段。
+
 SQL 是垂直扩展的，这意味着你可以通过增加服务器的 CPU、RAM 和硬盘空间来增加负载。NoSQL 是水平扩展的，这意味着你可以通过扩展数据库集群（例如添加更多服务器）来处理更多流量。这被称为*分片*。这可能更强大，使得 NoSQL 数据库成为大型或不断变化的数据集的首选。
+
 表 11.1 展示了 SQL 和 NoSQL 的快速比较。
 
 ### 表 11.1：SQL 与 NoSQL 对比
@@ -18710,18 +20112,30 @@ SQL 是垂直扩展的，这意味着你可以通过增加服务器的 CPU、RAM
 以下是流行的 NoSQL 数据库：
 
 - MongoDB
+
   https://www.mongodb.com/
+
 - Apache Cassandra
+
   https://cassandra.apache.org/
+
 - Google Cloud BigTable
-  https://cloud.google.com/bigtable/
+
+
+
+`https://cloud.google.com/bigtable/`
+
 - XPlenty
-  https://www.xplenty.com/
+
+`https://www.xplenty.com/`
 
 接下来，让我们看一些 Python 数据库示例。
-SQLite3 是一个 Python 集成模块，用于创建和管理小型、轻量级的 SQL 数据库，这些数据库可以轻松地在你的本地计算机上运行。有关更多详细信息，请参阅以下 SQLite3 链接：
-https://docs.python.org/3/library/sqlite3.html
-示例 11.19 展示了一个简单的 SQLite3 示例，演示了如何创建并连接到一个数据库文件（本例中称为 test.db），如何创建一个名为 COURSE 的表，如何向表中插入一条记录，以及如何搜索表并显示结果。
+
+`SQLite3` 是一个 Python 集成模块，用于创建和管理小型、轻量级的 SQL 数据库，这些数据库可以轻松地在你的本地计算机上运行。有关更多详细信息，请参阅以下 `SQLite3` 链接：
+
+`https://docs.python.org/3/library/sqlite3.html`
+
+示例 11.19 展示了一个简单的 `SQLite3` 示例，演示了如何创建并连接到一个数据库文件（本例中称为 `test.db`），如何创建一个名为 `COURSE` 的表，如何向表中插入一条记录，以及如何搜索表并显示结果。
 
 ```
 示例 11.19：SQLite3 DEMO.PY 程序
@@ -18778,12 +20192,13 @@ Operation done successfully
 
 修改前面的代码，向数据库中添加电子邮件和性别信息，运行代码，并对结果进行评论。
 
-MongoDB Atlas 是一个基于 Amazon AWS、Microsoft Azure 和 Google Cloud Platform (GCP) 的云原生 NoSQL 数据库平台。从其网站（如图 11.27 所示），你可以创建一个账户或使用你的 Google 账户登录。
+`MongoDB Atlas` 是一个基于 Amazon AWS、Microsoft Azure 和 Google Cloud Platform (GCP) 的云原生 NoSQL 数据库平台。从其网站（如图 11.27 所示），你可以创建一个账户或使用你的 Google 账户登录。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_635_0.png)
 
-**图 11.27：** MongoDB Atlas 数据库网站。
-（来源：https://cloud.mongodb.com/）
+**图 11.27：** `MongoDB Atlas` 数据库网站。
+
+（来源：`https://cloud.mongodb.com/`）
 
 创建账户或登录后，你可以在 MongoDB 云网站上命名你的组织、创建你的项目并选择首选语言。
 
@@ -18800,6 +20215,7 @@ MongoDB Atlas 是一个基于 Amazon AWS、Microsoft Azure 和 Google Cloud Plat
 **图 11.29：** 在 MongoDB 云网站上创建集群。
 
 对于连接，你需要向集群添加一个连接 IP 地址并创建一个数据库用户。
+
 然后你需要选择一种连接方法；为此，你选择“连接你的应用程序”方法，如图 11.30（上）所示。然后你需要选择编程语言及其版本，并生成相应的代码，如图 11.30（下）所示。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_637_0.png)
@@ -18807,7 +20223,9 @@ MongoDB Atlas 是一个基于 Amazon AWS、Microsoft Azure 和 Google Cloud Plat
 **图 11.30：** 在 MongoDB 云网站上选择连接方法（上），选择编程语言及其版本，并生成相应的代码（下）。
 
 现在你已准备好使用 Python 连接到你的 MongoDB 云数据库。
+
 示例 11.20 展示了一个简单的 MongoDB 示例代码，演示了如何连接到云中的 MongoDB 数据库集群，如何创建一个名为 `test` 的数据库，如何向 `test` 数据库中插入记录（称为 `posts`），以及如何搜索数据库。在本例中，帖子采用 JavaScript 对象表示法（JSON）格式，这在 Web 应用程序中很流行。
+
 你需要为该示例安装两个库。
 
 ```
@@ -18851,19 +20269,19 @@ for result in results:
 {'_id': 1, 'name': 'John', 'mark': 78}
 ```
 
-从你的MongoDB云网站，点击Collections标签页。你可以看到相应的变化：一个`test`数据库将被创建，并且两条帖子将被插入，如图11.31所示。
+从你的 MongoDB 云网站，点击 `Collections` 标签页。你可以看到相应的变化：一个 `test` 数据库将被创建，并且两条帖子将被插入，如图 11.31 所示。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_639_0.png)
 
-**图11.31：** MongoDB云网站上的相应变化。
+**图 11.31：** MongoDB 云网站上的相应变化。
 
-## 练习11.19
+## 练习 11.19
 
-修改前面的代码，向MongoDB添加更多记录，运行代码，并对结果进行评论。
+修改前面的代码，向 MongoDB 添加更多记录，运行代码，并对结果进行评论。
 
-示例11.21展示了如何使用GridFS库将图像文件保存到MongoDB。同时，请记住将`MongoClient("...")`中的内容替换为你自己生成的代码，并将`<username>`和`<password>`替换为你自己的MongoDB数据库用户名和密码。
+示例 11.21 展示了如何使用 `GridFS` 库将图像文件保存到 MongoDB。同时，请记住将 `MongoClient("...")` 中的内容替换为你自己生成的代码，并将 `<username>` 和 `<password>` 替换为你自己的 MongoDB 数据库用户名和密码。
 
-## 示例11.21：MongoDB TEST2.PY程序
+## 示例 11.21：MongoDB TEST2.PY 程序
 
 ```python
 # Example 11.21
@@ -18895,15 +20313,15 @@ with open(file, 'rb') as f:
 fs.put(contents, filename="file")
 ```
 
-图11.32显示了在MongoDB云网站上已创建的相应图像文件。
+图 11.32 显示了在 MongoDB 云网站上已创建的相应图像文件。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_640_0.png)
 
-**图11.32：** 在MongoDB云网站上已创建的相应图像文件。
+**图 11.32：** 在 MongoDB 云网站上已创建的相应图像文件。
 
-## 练习11.20
+## 练习 11.20
 
-修改前面的代码，向MongoDB添加更多图像文件，运行代码，并对结果进行评论。
+修改前面的代码，向 MongoDB 添加更多图像文件，运行代码，并对结果进行评论。
 
 以下是一些相关的教程：
 
@@ -18924,11 +20342,11 @@ https://realpython.com/introduction-to-mongodb-and-python/
 
 ### 11.9.1 Immudb
 
-Immudb是一个轻量级、高速的不可变数据库，适用于系统和应用程序。它是一个在Apache v2.0许可下的开源数据库，并声称是最快的不可变数据库。
+`Immudb` 是一个轻量级、高速的不可变数据库，适用于系统和应用程序。它是一个在 Apache v2.0 许可下的开源数据库，并声称是最快的不可变数据库。
 
-Immudb是不可变的，这意味着你只能添加记录，但永远不能更改或删除记录。存储在Immudb中的数据是加密和可验证的，就像区块链一样，但没有其复杂性。Immudb简单易用，支持node.js、Java、Python、Golang、.NET等多种编程语言。你可以在Linux、Windows和macOS上运行Immudb，也可以在Kubernetes和Docker上运行。
+`Immudb` 是不可变的，这意味着你只能添加记录，但永远不能更改或删除记录。存储在 `Immudb` 中的数据是加密和可验证的，就像区块链一样，但没有其复杂性。`Immudb` 简单易用，支持 `node.js`、`Java`、`Python`、`Golang`、`.NET` 等多种编程语言。你可以在 Linux、Windows 和 macOS 上运行 `Immudb`，也可以在 Kubernetes 和 Docker 上运行。
 
-更多详情，请查看以下Immudb GitHub和官方网站：
+更多详情，请查看以下 `Immudb` GitHub 和官方网站：
 
 ```
 https://github.com/codenotary/immudb
@@ -18936,13 +20354,13 @@ https://www.codenotary.com/technologies/immudb/
 https://docs.immudb.io/master/
 ```
 
-Immudb还有一个令人印象深刻的在线游乐场，你可以无需安装和配置的麻烦即可使用，详情请参见以下链接。
+`Immudb` 还有一个令人印象深刻的在线游乐场，你可以无需安装和配置的麻烦即可使用，详情请参见以下链接。
 
 ```
 https://play.codenotary.com/
 ```
 
-以下是登录和开始使用Immudb数据库的Linux命令：
+以下是登录和开始使用 `Immudb` 数据库的 Linux 命令：
 
 ```
 Bash-5.1#immuclient login immudb
@@ -18954,7 +20372,7 @@ immuclient>history balance
 immuclient>safeset balance
 ```
 
-以下是在Immudb数据库中保存键值对并检索它的简单Python代码：
+以下是在 `Immudb` 数据库中保存键值对并检索它的简单 Python 代码：
 
 ```python
 from immudb.client import ImmudbClient
@@ -18972,9 +20390,9 @@ print("The transaction number was ", readback.tx)
 
 ### 11.9.2 Amazon Quantum Ledger Database
 
-亚马逊也提供了自己的不可变数据库，称为Amazon Quantum Ledger Database (QLDB)，这是一个完全托管的账本数据库，提供由中央可信机构拥有的透明、不可变且可加密验证的事务日志。使用Amazon QLDB，你可以跟踪每个应用程序数据的变化，并维护随时间变化的完整且可验证的更改历史。
+亚马逊也提供了自己的不可变数据库，称为 Amazon Quantum Ledger Database (QLDB)，这是一个完全托管的账本数据库，提供由中央可信机构拥有的透明、不可变且可加密验证的事务日志。使用 Amazon QLDB，你可以跟踪每个应用程序数据的变化，并维护随时间变化的完整且可验证的更改历史。
 
-有关QLDB的更多详情，请访问以下内容：
+有关 QLDB 的更多详情，请访问以下内容：
 
 ```
 https://aws.amazon.com/qldb/
@@ -18984,41 +20402,55 @@ https://aws.amazon.com/qldb/
 
 本章涵盖了数据分析的主题。最常用的数据分析技术是回归，它研究因变量集和自变量集之间的关系。传统的回归技术包括线性回归、逻辑回归、多项式回归等。现代方法使用机器学习进行回归，例如支持向量回归、最近邻回归、高斯过程回归（GPR）和随机森林回归。你也可以使用偏最小二乘回归和主成分回归来分析光谱数据。
 
-对于时间序列数据，你可以使用深度学习循环神经网络模型来预测未来数据。你也可以使用基于LOESS的季节性趋势分解（STL）将时间序列数据分解为趋势、季节性和残差。
+对于时间序列数据，你可以使用深度学习循环神经网络模型来预测未来数据。你也可以使用基于 LOESS 的季节性趋势分解（STL）将时间序列数据分解为趋势、季节性和残差。
 
 预测性维护分析是分析数据并预测设备的剩余使用寿命（RUL）。
 
 异常检测是检测数据集中的异常数据。它在银行、医疗保健和许多其他业务中被广泛用作欺诈检测。
 
-KerasClassifier和KerasRegressor是Keras中用于深度学习模型的便捷包装类，用于在Scikit-Learn库中训练分类或回归估计器。
+`KerasClassifier` 和 `KerasRegressor` 是 `Keras` 中用于深度学习模型的便捷包装类，用于在 `Scikit-Learn` 库中训练分类或回归估计器。
 
-NoSQL是一种相对较新的数据库类型，不同于传统的SQL数据库。NoSQL是非关系型的，在处理复杂、非结构化数据方面更强大。
+NoSQL 是一种相对较新的数据库类型，不同于传统的 SQL 数据库。NoSQL 是非关系型的，在处理复杂、非结构化数据方面更强大。
 
 使用不可变数据库，你可以跟踪数据库中的变化，并保留所有操作的不可磨灭的历史记录。
 
 ## 11.11 章节复习题
 
 - Q11.1. 什么是数据分析？在你的生活和工作中举几个例子。
+
 - Q11.2. 什么是回归？什么是多元线性回归？
-- Q11.3. 什么是支持向量回归（SVR）？解释线性SVR、多项式SVR和RBF SVR之间的区别。
+
+- Q11.3. 什么是支持向量回归（SVR）？解释线性 SVR、多项式 SVR 和 RBF SVR 之间的区别。
+
 - Q11.4. 回归和分类有什么区别？
+
 - Q11.5. 什么是时间序列数据？举几个例子。
+
 - Q11.6. 什么是预测性维护分析？
+
 - Q11.7. 什么是剩余使用寿命？
+
 - Q11.8. 什么是异常检测？
-- Q11.9. 什么是欺诈检测？
-- Q11.10. 什么是KerasClassifier？
-- Q11.11. 什么是KerasRegressor？
-- Q11.12. 什么是SQL数据库？
-- Q11.13. 什么是NoSQL数据库？
-- Q11.14. 什么是不可变数据库？
 
-## 第12章
 
-## 高级人工智能计算
+
+## Q11.9. 什么是欺诈检测？
+
+## Q11.10. 什么是KerasClassifier？
+
+## Q11.11. 什么是KerasRegressor？
+
+## Q11.12. 什么是SQL数据库？
+
+## Q11.13. 什么是NoSQL数据库？
+
+## Q11.14. 什么是不可变数据库？
+
+# 第12章 高级人工智能计算
 
 > “人工智能既非善也非恶。它是一种工具。它是我们可以使用的一种技术。”
-—奥伦·埃齐奥尼（美国计算机科学家）
+> 
+> —奥伦·埃齐奥尼（美国计算机科学家）
 
 ## 章节大纲
 
@@ -19062,6 +20494,7 @@ https://www.nvidia.com/en-gb/geforce/graphics-cards/30-series/rtx-3080/
 ![](img/0af3630b4fb74ae50fd5239700832216_648_0.png)
 
 **图12.2：** 用于服务器和GPU选择的D2L网站
+
 （来源：https://d2l.ai/chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.html）
 
 根据以下文章，每美元GPU性能最佳的是最新的Nvidia GeForce RTX 3080（10GB）：
@@ -19073,13 +20506,20 @@ https://timdettmers.com/2020/09/07/which-gpu-for-deep-learning/
 要在本地计算机上使用GPU，您需要遵循以下步骤：
 
 1. 下载并安装Nvidia GPU驱动程序。
-   https://www.nvidia.com/Download/index.aspx
+
+   `https://www.nvidia.com/Download/index.aspx`
+
 2. 下载并安装Nvidia CUDA工具包。
-   https://developer.nvidia.com/cuda-toolkit
+
+   `https://developer.nvidia.com/cuda-toolkit`
+
 3. 下载并安装GPU并安装cuDNN库。
-   https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html
+
+   `https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html`
+
 4. 安装TensorFlow-GPU库。
-   https://www.tensorflow.org/install/gpu
+
+   `https://www.tensorflow.org/install/gpu`
 
 安装后，您可以运行示例12.1中显示的代码来测试GPU是否适用于TensorFlow、Keras或PyTorch。示例12.1展示了一个简单的GPU测试示例。
 
@@ -19102,13 +20542,15 @@ print(torch.cuda.get_device_name())
 从Web浏览器登录您的Google Colab账户或Kaggle账户，运行上述代码，并评论结果。
 
 有关GPU用于AI计算的更多详情，请参阅以下内容：
-https://developer.nvidia.com/deep-learning
-https://www.quora.com/What-is-currently-the-best-GPU-for-deep-learning
-https://lambdalabs.com/blog/choosing-a-gpu-for-deep-learning/
-https://www.tomshardware.com/uk/reviews/gpu-buying-guide,5844.html
+
+- `https://developer.nvidia.com/deep-learning`
+- `https://www.quora.com/What-is-currently-the-best-GPU-for-deep-learning`
+- `https://lambdalabs.com/blog/choosing-a-gpu-for-deep-learning/`
+- `https://www.tomshardware.com/uk/reviews/gpu-buying-guide,5844.html`
 
 以下展示了使用TensorFlow与GPU的Google Colab Notebook示例。
-https://colab.research.google.com/notebooks/gpu.ipynb
+
+`https://colab.research.google.com/notebooks/gpu.ipynb`
 
 示例12.2展示了一个简单的GPU测试示例，它不仅显示了您计算机上的GPU是什么，还显示了在GPU和CPU上运行简单的MNIST数据分类代码所需的时间。
 
@@ -19168,7 +20610,8 @@ from tensorflow.python.client import device_lib
 device_lib.list_local_devices()
 ```
 
-练习 12.2
+### 练习 12.2
+
 从Web浏览器登录您的Google Colab账户或Kaggle账户，运行上述代码，并评论结果。
 
 ## 12.3 基于张量处理单元的人工智能
@@ -19183,7 +20626,7 @@ TPU是谷歌开发的一种新型硬件，专为AI计算而设计。它专门为
 
 以下展示了在Colab中使用TPU的Google Colab Notebook示例。它使用一个花卉分类示例来展示如何在Google Colab中使用TPU进行模型训练以及执行分类。
 
-https://colab.research.google.com/notebooks/tpu.ipynb
+`https://colab.research.google.com/notebooks/tpu.ipynb`
 
 示例12.3展示了一个简单的TPU测试示例，它首先初始化TPU，显示TPU信息，然后在TPU和CPU上执行简单的矩阵计算。您需要将此代码上传到您的Google Colab以运行它。
 
@@ -19225,34 +20668,35 @@ print("c device: ", c.device)
 print(c)
 ```
 
-## 练习 12.3
+### 练习 12.3
 
 从网页浏览器登录你的 Google Colab 账户，运行之前的代码，并对结果进行评论。
 
 有关 TPU 的更多信息，请查看以下内容：
-https://www.kdnuggets.com/2019/03/train-keras-model-20x-faster-tpu-free.html
+
+`https://www.kdnuggets.com/2019/03/train-keras-model-20x-faster-tpu-free.html`
 
 以下是 CPU、GPU 和 TPU 的快速比较：
 
-性能
+**性能**
 
 - CPU 每个周期可以处理数十个操作。
 - GPU 每个周期可以处理数万个操作。
 - TPU 每个周期最多可以处理 128,000 个操作。
 
-用途
+**用途**
 
 - CPU 是为解决通用计算问题而设计的处理器。其缓存和内存也针对通用编程问题进行了优化。
 - GPU 是为加速图形渲染而设计的处理器。它也已被用于机器学习模型的训练和推理。
 - TPU 是为加速使用 TensorFlow 开发的深度学习任务而设计的处理器。它不适用于通用编程。
 
-AI 计算
+**AI 计算**
 
 - CPU 在 RNN 上实现了最高的每秒浮点运算次数（FLOPS）利用率，并且由于其大内存容量，支持最大的模型。
 - GPU 针对需要大量并行数据的深度学习模型训练进行了优化，这得益于其并行计算能力。
 - TPU 针对大批量处理和 CNN 进行了高度优化，具有最高的训练吞吐量。
 
-制造商
+**制造商**
 
 - CPU：Intel、AMD、Qualcomm、NVIDIA、IBM、Samsung、Hewlett-Packard、VIA、Atmel 等众多厂商
 - GPU：NVIDIA、AMD、Broadcom Limited、Imagination Technologies (PowerVR)
@@ -19264,24 +20708,29 @@ AI 计算
 
 Graphcore 的入门级产品是 IPU-Machine: IPU-M2000。它采用强大的 Colossus MK2 IPU 构建，在纤薄的 1U 刀片中集成了 1 petaFLOP 的 AI 计算能力和高达 526GB 的交换内存。
 
-**IPU-Machine: IPU-M2000** https://www.graphcore.ai/products/mk2/ipu-m2000-ipu-pod4
+**IPU-Machine: IPU-M2000** `https://www.graphcore.ai/products/mk2/ipu-m2000-ipu-pod4`
 
 还有更先进的产品，例如 IPU-POD16，它基本上是预配置的四 petaFLOPS AI 系统，以及 IPU-POD64，这是一个 16 petaFLOPS AI 系统。详情请参见以下链接：
 
-https://www.graphcore.ai/products/mk2/ipu-pod16
-https://www.graphcore.ai/products/mk2/ipu-pod64
+- `https://www.graphcore.ai/products/mk2/ipu-pod16`
+- `https://www.graphcore.ai/products/mk2/ipu-pod64`
 
 Graphcore 提供名为 Graphcloud 的基于云的 AI 计算服务，这是一个安全的、基于云的商业机器学习（ML）平台，运行在由 Cirrascale 与 Graphcore 合作托管的 Graphcore MK2 IPU-POD 系统上，可供全球客户使用。
 
-**Graphcloud** https://www.graphcore.ai/graphcloud
+**Graphcloud** `https://www.graphcore.ai/graphcloud`
 
 Graphcore 还运营一个学术计划，旨在支持教授、研究人员、首席研究员和研究生使用 IPU 进行研究和发表成果，或将其用于课程或教学中。
 
 - Graphcore 学术计划：
-  https://www.graphcore.ai/academic
+
+
+
 - Graphcore 资源：
+
   https://www.graphcore.ai/resources
+
 - Graphcore 软件文档：
+
   https://docs.graphcore.ai/en/latest/
 
 ## 12.5 使用云计算的 AI
@@ -19303,48 +20752,73 @@ Graphcore 还运营一个学术计划，旨在支持教授、研究人员、首�
 Amazon Web Services（Amazon AWS）是最大的云计算提供商。始于 2006 年，Amazon AWS 在全球 190 个国家提供超过 175 项服务。
 
 以下展示了 Amazon AWS 的机器学习网站。
+
 https://aws.amazon.com/machine-learning/
 
 要使用 Amazon AWS，首先你需要创建一个免费的 AWS 账户；它可能会要求你提供银行信息，但第一年是免费的：
+
 https://aws.amazon.com/free/
 
 以下是我推荐的一系列任务，用于熟悉 Amazon AWS。
+
 请记住在同一天内完成每项任务，并在完成后删除你创建的服务；否则，你可能会被收费。
 
 1. **任务 1 使用 AWS Lambda 运行无服务器 Hello, World!。**
+
    https://aws.amazon.com/getting-started/hands-on/run-serverless-code/
+
 2. **任务 2 存储和检索文件。**
+
    https://aws.amazon.com/getting-started/hands-on/backup-files-to-amazon-s3/
+
 3. **任务 3 使用 AWS Systems Manager 在 EC2 实例上远程运行命令。**
+
    https://aws.amazon.com/getting-started/hands-on/remotely-run-commands-ec2-instance-systems-manager/
+
 4. **任务 4 使用 Amazon DynamoDB 创建和查询 NoSQL 表。**
+
    https://aws.amazon.com/getting-started/hands-on/create-nosql-table/
+
 5. **任务 5 使用 Amazon Rekognition 检测、分析和比较人脸。**
+
    https://aws.amazon.com/getting-started/hands-on/detect-analyze-compare-faces-rekognition/
+
 6. **任务 6 使用 Amazon Transcribe 创建音频转录。**
+
    https://aws.amazon.com/getting-started/hands-on/create-audio-transcript-transcribe/
+
 7. **任务 7 使用 Amazon Comprehend 分析文本情感。**
+
    https://aws.amazon.com/getting-started/hands-on/analyze-sentiment-comprehend/
+
 8. **任务 8 使用 AWS Amplify 创建一个简单的 Web 应用程序。**
+
    https://aws.amazon.com/getting-started/hands-on/deploy-react-app-cicd-amplify/
 
 请注意以下使用 Amazon Lightsail 的任务，该服务仅免费一个月：
 
 **任务 9 使用 Amazon Lightsail 启动和配置 WordPress 实例。**
+
 https://aws.amazon.com/getting-started/hands-on/launch-a-wordpress-website/?trk=gs_card
 
 **任务 10 使用 Amazon Lightsail 启动 Linux 虚拟机。**
+
 https://aws.amazon.com/getting-started/hands-on/launch-a-virtual-machine/
 
 **任务 11 在 Amazon Lightsail 中启动 Windows 虚拟机。**
+
 https://aws.amazon.com/getting-started/hands-on/launch-windows-vm/
 
 此外，这里是 AWS 入门指南的 PDF 版本：
+
 https://awsdocs.s3.amazonaws.com/gettingstarted/latest/awsgsg-intro.pdf
 
 以下是来自 Simplilearn 和 Edureka! 的几个 YouTube 入门链接：
+
 https://www.youtube.com/watch?v=r4YIdn2eTm4&list=PLeiEAq2VkUULlNtIFhEQHo8gacvme35rz
+
 https://www.youtube.com/watch?time_continue=15&v=RY5FdAk7jp4&feature=emb_logo
+
 https://www.youtube.com/watch?v=k1RI5locZE4
 
 ### 12.5.2 Microsoft Azure
@@ -19352,23 +20826,33 @@ https://www.youtube.com/watch?v=k1RI5locZE4
 Microsoft Azure 是一个云计算平台，于 2010 年 2 月推出。它是一个开放且灵活的云平台，有助于开发、数据存储、服务托管和服务管理。Microsoft Azure 拥有超过 50 个全球数据中心，目前 90% 的财富 500 强公司都依赖 Microsoft Azure。
 
 以下展示了 Microsoft Azure 网站。
+
 https://azure.microsoft.com/en-us/
 
 要开始使用 Microsoft Azure，你也可以申请一个为期 12 个月的免费账户。以下是 Microsoft Azure 的机器学习网站，以及一个关于如何使用 Azure 机器学习创建无代码预测模型的分步教程。
+
 https://azure.microsoft.com/en-gb/services/machine-learning/
+
 https://docs.microsoft.com/en-us/learn/paths/create-no-code-predictive-models-azure-machine-learning/
 
 以下是一些关于 Microsoft Azure 的更多教程：
+
 https://www.tutorialspoint.com/microsoft_azure/index.htm
+
 https://mindmajix.com/microsoft-azure-tutorial
 
 ## 12.5.3 Google Cloud Platform
 
 与 Amazon AWS 和 Microsoft Azure 相比，Google Cloud Platform (GCP) 相对较新且规模较小。Google GCP 于 2011 年启动，提供一套云计算服务，包括计算、数据存储、数据分析和机器学习。Google Cloud Platform 在全球 24 个区域和 73 个可用区提供服务。以下展示了 Google GCP 网站。
+
 https://cloud.google.com/gcp/getting-started
+
 以下是一些有趣的教程：
+
 https://www.freecodecamp.org/news/google-cloud-platform-from-zero-to-hero/
+
 https://www.javatpoint.com/google-cloud-platform
+
 https://www.edureka.co/blog/google-cloud-platform-tutorial/
 
 ## 12.5.4 AWS、Azure 和 GCP 的比较
@@ -19445,12 +20929,15 @@ https://www.edureka.co/blog/google-cloud-platform-tutorial/
 
 ## 12.6 基于 Web 的 AI
 
-正如我们之前所见，基于 Web 的应用程序或 Web 应用程序已变得越来越流行。与传统的静态网页或使用 PHP、JSP 或 ASP 开发的动态网页不同，Web 应用程序像移动应用程序一样运行，并且可以自动调整布局以适应移动设备。使用 Python，你可以使用多个库（如 Django、Flask、Streamlit 等）来开发 Web 应用程序。使用 Web 应用程序，你无需担心编程语言版本以及库或框架的版本，也无需在计算机上安装任何软件的麻烦。所有这些使得 Web 应用程序特别适合 AI 应用程序。
+
+
+正如我们之前所见，基于 Web 的应用程序或 Web 应用程序已变得越来越流行。与传统的静态网页或使用 `PHP`、`JSP` 或 `ASP` 开发的动态网页不同，Web 应用程序像移动应用程序一样运行，并且可以自动调整布局以适应移动设备。使用 `Python`，你可以使用多个库（如 `Django`、`Flask`、`Streamlit` 等）来开发 Web 应用程序。使用 Web 应用程序，你无需担心编程语言版本以及库或框架的版本，也无需在计算机上安装任何软件的麻烦。所有这些使得 Web 应用程序特别适合 AI 应用程序。
 
 ### 12.6.1 Django
 
-Django 是一个基于 Python 的强大综合 Web 框架，由经验丰富的开发者构建。Django 声称它使构建更好的 Web 应用程序变得更快、更简单，且代码更少。Django 是免费且开源的。它还极其快速、安全可靠，并且具有极强的可扩展性。
-以下是 Django 网站和一些教程：
+`Django` 是一个基于 `Python` 的强大综合 Web 框架，由经验丰富的开发者构建。`Django` 声称它使构建更好的 Web 应用程序变得更快、更简单，且代码更少。`Django` 是免费且开源的。它还极其快速、安全可靠，并且具有极强的可扩展性。
+
+以下是 `Django` 网站和一些教程：
 
 ```
 https://www.djangoproject.com/
@@ -19461,21 +20948,22 @@ https://developer.mozilla.org/en-US/docs/Learn/Server-side/Django
 
 ### 12.6.2 Flask
 
-Flask 是一个用 Python 编写的轻量级 Web 框架。它旨在使 Web 应用程序的开发快速而简单，并能够扩展到复杂的应用程序。它已成为最受欢迎的 Python Web 应用程序框架之一。如果你把 Django 想象成一个工具箱，那么 Flask 就只是一把锤子。Django 提供了一整套完整的功能，而 Flask 只提供一些简单的功能。
+`Flask` 是一个用 `Python` 编写的轻量级 Web 框架。它旨在使 Web 应用程序的开发快速而简单，并能够扩展到复杂的应用程序。它已成为最受欢迎的 `Python` Web 应用程序框架之一。如果你把 `Django` 想象成一个工具箱，那么 `Flask` 就只是一把锤子。`Django` 提供了一整套完整的功能，而 `Flask` 只提供一些简单的功能。
+
 以下展示了 Full Stack Python Flask 网站。
 
 ```
 https://www.fullstackpython.com/flask.html
 ```
 
-以下是 Flask 文档网站和快速入门教程：
+以下是 `Flask` 文档网站和快速入门教程：
 
 ```
 https://flask.palletsprojects.com/en/1.1.x/
 https://flask.palletsprojects.com/en/1.1.x/quickstart/#quickstart
 ```
 
-示例 12.4 展示了一个简单的 Flask Web 应用程序程序，它只是在网页上打印“Hello World”。
+示例 12.4 展示了一个简单的 `Flask` Web 应用程序程序，它只是在网页上打印“Hello World”。
 
 ## 示例 12.4：FlaskApp.py 程序
 
@@ -19498,7 +20986,7 @@ if __name__ == '__main__':
 C:\>python FlaskApp.py
 ```
 
-以下是相应的输出，表明 Flask Web 服务器正在以下统一资源定位符 (URL) 上运行：http://127.0.0.1:5000/。
+以下是相应的输出，表明 `Flask` Web 服务器正在以下统一资源定位符 (URL) 上运行：`http://127.0.0.1:5000/`。
 
 ```
 * Serving Flask app "FlaskApp" (lazy loading)
@@ -19509,13 +20997,13 @@ C:\>python FlaskApp.py
 * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
 ```
 
-从 Web 浏览器中，复制并粘贴 URL http://127.0.0.1:5000/；你将看到网页上显示了“Hello World”，如图 12.6 所示。
+从 Web 浏览器中，复制并粘贴 URL `http://127.0.0.1:5000/`；你将看到网页上显示了“Hello World”，如图 12.6 所示。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_663_0.png)
 
 图 12.6：FlaskApp.py 程序的网页输出
 
-示例 12.5 是前面 Flask Web 应用程序的改进版本，它将在 http://127.0.0.1:5000/hello/<name> 上运行 Web 服务。然后它将在网页上打印“Hello <name>”，其中 <name> 是你通过 URL 更改的名称。
+示例 12.5 是前面 `Flask` Web 应用程序的改进版本，它将在 `http://127.0.0.1:5000/hello/<name>` 上运行 Web 服务。然后它将在网页上打印“Hello <name>”，其中 `<name>` 是你通过 URL 更改的名称。
 
 ```python
 # 示例 12.5
@@ -19531,11 +21019,11 @@ if __name__ == '__main__':
     app.run(debug = True)
 ```
 
-图 12.7 显示了 FlaskApp2.py 程序的网页输出。
+图 12.7 显示了 `FlaskApp2.py` 程序的网页输出。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_664_0.png)
 
-示例 12.6 展示了 Flask Web 应用程序的另一个版本，它将在 http://127.0.0.1:5000/ 上运行 Web 服务。但它显示的是位于名为 `template` 的文件夹中、名为 `index.html` 的文件中的网页。
+示例 12.6 展示了 `Flask` Web 应用程序的另一个版本，它将在 `http://127.0.0.1:5000/` 上运行 Web 服务。但它显示的是位于名为 `template` 的文件夹中、名为 `index.html` 的文件中的网页。
 
 ```python
 # 示例 12.6
@@ -19563,7 +21051,7 @@ flask/
 
 修改前面的代码，添加另一个名为 `help.html` 的网页，当 URL 为 `http://127.0.0.1:5000/help/` 时加载该网页，运行前面的代码，并对结果进行评论。
 
-示例 12.7 展示了 Flask Web 应用程序的网络摄像头版本，它将通过 `http://127.0.0.1:5000/` 上的 Web 服务显示网络摄像头的实时流图像。它有三个文件：`FlaskWebcam.py`、`camera.py` 和 `indexwc.html`，位于名为 `template` 的文件夹中。
+示例 12.7 展示了 `Flask` Web 应用程序的网络摄像头版本，它将通过 `http://127.0.0.1:5000/` 上的 Web 服务显示网络摄像头的实时流图像。它有三个文件：`FlaskWebcam.py`、`camera.py` 和 `indexwc.html`，位于名为 `template` 的文件夹中。
 
 ## 示例 12.7：FlaskWebcam.py 程序
 
@@ -19649,30 +21137,32 @@ flask/
 
 修改前面的代码，使其先将网络摄像头图像转换为灰度图，然后在网页上显示，运行前面的代码，并对结果进行评论。
 
-以下链接提供了一些关于使用 Flask 部署深度学习 Web 应用的更多教程：
+以下链接提供了一些关于使用 `Flask` 部署深度学习 Web 应用的更多教程：
 
 - https://www.kdnuggets.com/2020/05/build-deploy-machine-learning-web-app.html
+
 - https://realpython.com/flask-by-example-part-3-text-processing-with-requests-beautifulsoup-nltk/
 
 ### 12.6.3 Streamlit
 
-Streamlit 是我最喜欢的用于创建 Python Web 应用的库。它简单快捷，最重要的是，它专为创建机器学习应用而设计。它还允许你在线分享你的项目。我们在各章中已经看到了许多 Streamlit 示例，因此这里不再赘述。更多详情，请参阅以下内容：
+`Streamlit` 是我最喜欢的用于创建 Python Web 应用的库。它简单快捷，最重要的是，它专为创建机器学习应用而设计。它还允许你在线分享你的项目。我们在各章中已经看到了许多 `Streamlit` 示例，因此这里不再赘述。更多详情，请参阅以下内容：
 
 - https://streamlit.io/
+
 - https://share.streamlit.io/
 
 ### 12.6.4 其他库
 
-有一些用于开发基于 Web 的 AI 应用的库，例如 ML5.js 和 TensorFlow.js，它们都基于 JavaScript。
+有一些用于开发基于 Web 的 AI 应用的库，例如 `ML5.js` 和 `TensorFlow.js`，它们都基于 `JavaScript`。
 
-如第 8 章所示，ML5.js 是一个令人印象深刻、用户友好的机器学习 Web 框架，它提供了许多有趣的 AI 模型；它还允许你在线编辑和运行代码。
+如第 8 章所示，`ML5.js` 是一个令人印象深刻、用户友好的机器学习 Web 框架，它提供了许多有趣的 AI 模型；它还允许你在线编辑和运行代码。
 
 ```
 https://learn.ml5js.org/#/
 https://editor.p5js.org/ml5/sketches/
 ```
 
-TensorFlow.js 是一个用于 JavaScript 中机器学习的库，它允许你直接在 Web 浏览器或 Node.js 中运行 AI 模型。
+`TensorFlow.js` 是一个用于 `JavaScript` 中机器学习的库，它允许你直接在 Web 浏览器或 `Node.js` 中运行 AI 模型。
 
 ```
 https://www.tensorflow.org/js
@@ -19684,7 +21174,7 @@ https://www.tensorflow.org/js
 
 ### Pyinstaller
 
-Pyinstaller 可能是将你的 Python 程序转换为 EXE 文件最强大的工具。除了 Windows，它还支持 Unix/Linux 和 macOS。Pyinstaller 允许你将你的 Python 应用程序及其所有依赖项捆绑到一个包中。然后你可以运行打包后的应用程序，而无需安装 Python 解释器或任何模块。使用它也非常简单；只需先安装它，然后在你的 Python 文件上运行 Pyinstaller。
+`Pyinstaller` 可能是将你的 `Python` 程序转换为 `EXE` 文件最强大的工具。除了 Windows，它还支持 Unix/Linux 和 macOS。`Pyinstaller` 允许你将你的 `Python` 应用程序及其所有依赖项捆绑到一个包中。然后你可以运行打包后的应用程序，而无需安装 `Python` 解释器或任何模块。使用它也非常简单；只需先安装它，然后在你的 `Python` 文件上运行 `Pyinstaller`。
 
 ```
 pip install pyinstaller
@@ -19700,20 +21190,20 @@ https://pypi.org/project/pyinstaller/
 
 ### Nbconvert
 
-Nbconvert 是一个简单的库，可以将 IPython Jupyter 文件 (.ipynb) 转换为 Python 文件 (.py)，然后再从 Python 文件 (.py) 转换为可执行文件 (.exe)。你需要安装两个库：
+`Nbconvert` 是一个简单的库，可以将 IPython Jupyter 文件 (`.ipynb`) 转换为 `Python` 文件 (`.py`)，然后再从 `Python` 文件 (`.py`) 转换为可执行文件 (`.exe`)。你需要安装两个库：
 
 ```
 pip install ipython
 pip install nbconvert
 ```
 
-例如，如果你有一个名为 `test.ipynb` 的文件，你可以运行以下命令将其转换为 Python 文件 `test.py`：
+例如，如果你有一个名为 `test.ipynb` 的文件，你可以运行以下命令将其转换为 `Python` 文件 `test.py`：
 
 ```
 ipython nbconvert --to script test.ipynb
 ```
 
-然后你可以使用 Pyinstaller 库将 `test.py` 转换为 `test.exe`。
+然后你可以使用 `Pyinstaller` 库将 `test.py` 转换为 `test.exe`。
 
 ```
 pyinstaller test.py
@@ -19739,19 +21229,19 @@ https://nbconvert.readthedocs.io/en/latest/
 
 ### Py2Exe
 
-Py2exe 是一个将 Python 脚本转换为可执行 Windows 程序的库，兼容 Python 2.4+，包括 Python 3.0 和 3.1。
+`Py2exe` 是一个将 `Python` 脚本转换为可执行 Windows 程序的库，兼容 `Python` 2.4+，包括 `Python` 3.0 和 3.1。
 
 https://sourceforge.net/p/py2exe/svn/HEAD/tree/trunk/py2exe-3/py2exe/
 
 ### Py2app
 
-Py2app 是一个 Python setup 工具命令，用于使用 Python 创建独立的 macOS 应用程序。它的目的和设计与用于 Windows 的 Py2exe 类似。
+`Py2app` 是一个 `Python` setup 工具命令，用于使用 `Python` 创建独立的 macOS 应用程序。它的目的和设计与用于 Windows 的 `Py2exe` 类似。
 
 https://py2app.readthedocs.io/en/latest/
 
 ### Auto-Py-To-Exe
 
-Auto-Py-To-Exe 库是一个使用简单图形界面和 Python 中的 Pyinstaller 将 Python (`.py`) 转换为可执行文件 (`.exe`) 的转换器（见图 12.9）。要安装该应用程序，请在 Windows 命令提示符下运行以下命令：
+`Auto-Py-To-Exe` 库是一个使用简单图形界面和 `Python` 中的 `Pyinstaller` 将 `Python` (`.py`) 转换为可执行文件 (`.exe`) 的转换器（见图 12.9）。要安装该应用程序，请在 Windows 命令提示符下运行以下命令：
 
 ```
 pip install auto-py-to-exe
@@ -19766,47 +21256,53 @@ auto-py-to-exe
 ![](img/0af3630b4fb74ae50fd5239700832216_670_0.png)
 
 更多详情，请参阅以下内容：
+
 https://pypi.org/project/auto-py-to-exe/
 
 ## cx_Freeze
 
-cx_Freeze 是一个跨平台库，用于将 Python 脚本冻结为具有相同性能的可执行文件，其方式与 Py2exe 和 Py2app 非常相似。但与这两个工具不同的是，cx_Freeze 应该可以在 Python 本身能运行的任何平台上工作。它支持 Python 3.6 到 3.9。
+`cx_Freeze` 是一个跨平台库，用于将 `Python` 脚本冻结为具有相同性能的可执行文件，其方式与 `Py2exe` 和 `Py2app` 非常相似。但与这两个工具不同的是，`cx_Freeze` 应该可以在 `Python` 本身能运行的任何平台上工作。它支持 `Python` 3.6 到 3.9。
 
-以下命令将 Python 文件 `hello.py` 转换为存储在 `dist/` 子文件夹中的可执行文件：
+以下命令将 `Python` 文件 `hello.py` 转换为存储在 `dist/` 子文件夹中的可执行文件：
 
 ```
 cxfreeze -c hello.py --target-dir dist
 ```
 
 更多详情，请参阅以下内容：
+
 https://pypi.python.org/pypi/cx_Freeze
+
 http://cx-freeze.readthedocs.io/en/latest/overview.html
 
 ## Cython
 
-Cython 是一种编程语言，可以将类似 Python 的代码编译成 C 编程语言代码。Cython 是 Python 语言的超集，允许你添加类型信息和类属性，然后这些信息可以被翻译成 C 代码以及 Python 的 C 扩展。
+`Cython` 是一种编程语言，可以将类似 `Python` 的代码编译成 C 编程语言代码。`Cython` 是 `Python` 语言的超集，允许你添加类型信息和类属性，然后这些信息可以被翻译成 C 代码以及 `Python` 的 C 扩展。
 
-Cython 代码必须被编译。这分两个阶段完成：
+`Cython` 代码必须被编译。这分两个阶段完成：
 
-- 一个 Python `.pyx` 文件由 Cython 编译成一个 `.c` 文件。
-- 该 `.c` 文件由 C 编译器在 Windows 上编译成 `.pyd` 文件，或在 Linux/Unix 上编译成 `.so` 文件，这些文件可以直接导入到 Python 会话中。`Distutils` 或 `setuptools` 负责这部分工作。
+- 一个 `Python` `.pyx` 文件由 `Cython` 编译成一个 `.c` 文件。
 
-让我们用一个例子来说明这个过程。创建一个名为 `hello.pyx` 的 Python 文件，内容如示例 12.10a 所示。
+- 该 `.c` 文件由 C 编译器在 Windows 上编译成 `.pyd` 文件，或在 Linux/Unix 上编译成 `.so` 文件，这些文件可以直接导入到 `Python` 会话中。`Distutils` 或 `setuptools` 负责这部分工作。
+
+让我们用一个例子来说明这个过程。创建一个名为 `hello.pyx` 的 `Python` 文件，内容如示例 12.10a 所示。
+
+
+
+# 示例 12.10A：`HELLO.PYX` 程序
 
 ```
-EXAMPLE 12.10A: THE HELLO.PYX PROGRAM
-
 def say_hello(name):
     print("Hello %s!" % name)
 def say_bye(name):
     print("Goodbye %s!" % name)
 ```
 
-然后创建一个名为 `setup.py` 的 Python 文件，内容如示例 12.10b 所示。
+然后创建一个名为`setup.py`的 Python 文件，内容如示例 12.10b 所示。
+
+# 示例 12.10B：`SETUP.PY` 程序
 
 ```
-EXAMPLE 12.10B: THE SETUP.PY PROGRAM
-
 from setuptools import setup
 from Cython.Build import cythonize
 
@@ -19823,12 +21319,13 @@ setup(
 python setup.py build_ext --inplace
 ```
 
-如果成功，将生成一个名为 `hello.c` 的文件和一个名为 `hello.cp36-win_amd64.pyd`（在 Windows 上）或 `hello.so`（在 Unix/Linux 上）的文件。`hello.c` 文件是 `hello.pyx` 文件的 C 文件。`.pyd` 文件或 `.so` 文件是 `hello.c` 编译成的二进制文件。你现在可以将 `.pyd` 文件或 `.so` 文件分发给其他人，而无需透露你在 `hello.pyx` 文件中定义的原始 Python 代码。
+如果成功，将生成一个名为`hello.c`的文件和一个名为`hello.cp36-win_amd64.pyd`（在 Windows 上）或`hello.so`（在 Unix/Linux 上）的文件。`hello.c`文件是`hello.pyx`文件的 C 文件。`.pyd`文件或`.so`文件是`hello.c`编译成的二进制文件。你现在可以将`.pyd`文件或`.so`文件分发给其他人，而无需透露你在`hello.pyx`文件中定义的原始 Python 代码。
 
-要测试 .pyd 文件或 .so 文件，请创建另一个名为 hellotest.py 的 Python 测试文件，内容如示例 12.10c 所示。
+要测试`.pyd`文件或`.so`文件，请创建另一个名为`hellotest.py`的 Python 测试文件，内容如示例 12.10c 所示。
+
+# 示例 12.10C：`HELLOTEST.PY` 程序
 
 ```
-EXAMPLE 12.10C: THE HELLOTEST.PY PROGRAM
 import pyximport; pyximport.install()
 import hello
 
@@ -19849,13 +21346,15 @@ Hello Perry!
 Goodbye Tony!
 ```
 
-### 练习 12.6
+## 练习 12.6
 
 重复前面的步骤，创建你自己的 Cython 程序，运行该服务，并对结果进行评论。
 
 更多详情，请参阅以下内容：
-https://cython.org/
-https://cython.readthedocs.io/en/latest/
+
+`https://cython.org/`
+
+`https://cython.readthedocs.io/en/latest/`
 
 ## Kubernetes
 
@@ -19868,15 +21367,16 @@ Kubernetes，也缩写为 K8S，是一个用于管理容器化服务的开源平
 ![](img/0af3630b4fb74ae50fd5239700832216_673_0.png)
 
 图 12.10：Kubernetes 网站上关于软件部署历史的内容
-（来源：https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/）
+
+（来源：`https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/`）
 
 然后出现了虚拟机，其中软件代码需要在每个虚拟机的操作系统内编译和运行，而虚拟机则在操作系统的虚拟机管理程序内运行。这种方法提高了可扩展性，但每个虚拟机都是一个完整的操作系统，体积仍然庞大、复杂且资源消耗大。
 
-最新的是容器技术，其中软件代码被编译并打包成一个隔离的、轻量级的单元，称为 *容器*。容器包含软件运行所需的所有必要的库和依赖项，并且容器在容器运行时中运行。与虚拟机相比，容器体积小得多、更易于移植、更具可扩展性，且资源消耗更少。
+最新的是容器技术，其中软件代码被编译并打包成一个隔离的、轻量级的单元，称为*容器*。容器包含软件运行所需的所有必要的库和依赖项，并且容器在容器运行时中运行。与虚拟机相比，容器体积小得多、更易于移植、更具可扩展性，且资源消耗更少。
 
-图 12.11 展示了 Kubernetes 架构的示意图。一个 Kubernetes 集群包含一个主节点和若干个工作节点。在主节点上，有 API 服务器 (kube-apiserver)、控制器管理器 (kube-controller-manager)、云控制器管理器 (cloud-controller-manager)、调度器 (kube-scheduler) 和 etcd，后者用作所有集群数据的后端存储。API 服务器是 Kubernetes 集群的大脑，负责协调整个操作。用户可以通过用户界面 (UI)、应用程序编程接口 (API) 和命令行界面 (CLI) 与 API 服务器进行交互。
+图 12.11 展示了 Kubernetes 架构的示意图。一个 Kubernetes 集群包含一个主节点和若干个工作节点。在主节点上，有 API 服务器（`kube-apiserver`）、控制器管理器（`kube-controller-manager`）、云控制器管理器（`cloud-controller-manager`）、调度器（`kube-scheduler`）和`etcd`，后者用作所有集群数据的后端存储。API 服务器是 Kubernetes 集群的大脑，负责协调整个操作。用户可以通过用户界面（UI）、应用程序编程接口（API）和命令行界面（CLI）与 API 服务器进行交互。
 
-在工作节点上，有代理 (kubelet)、代理 (kube-proxy) 和容器运行时以及 Pod。Pod 是你在 Kubernetes 中可以创建和管理的最小可部署计算单元。在每个 Pod 内部，都有容器。
+在工作节点上，有代理（`kubelet`）、代理（`kube-proxy`）和容器运行时以及 Pod。Pod 是你在 Kubernetes 中可以创建和管理的最小可部署计算单元。在每个 Pod 内部，都有容器。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_674_0.png)
 
@@ -19887,13 +21387,12 @@ Kubernetes，也缩写为 K8S，是一个用于管理容器化服务的开源平
 ![](img/0af3630b4fb74ae50fd5239700832216_674_1.png)
 
 **图 12.12：** Kubernetes 基础教程
-（来源：https://kubernetes.io/docs/tutorials/kubernetes-basics/）
+
+（来源：`https://kubernetes.io/docs/tutorials/kubernetes-basics/`）
 
 你也可以在线尝试 Kubernetes，而无需在自己的计算机上安装和配置它。以下展示了 Play with Kubernetes 的网站，它允许你在线创建 Kubernetes 集群并部署和运行应用程序。全部免费！
 
-```
-https://labs.play-with-k8s.com/
-```
+`https://labs.play-with-k8s.com/`
 
 ## Docker
 
@@ -19917,9 +21416,7 @@ Docker 也有自己的编排软件，称为 Docker Swarm。表 12.6 展示了 Ku
 
 要开始使用 Docker，首先你需要在计算机上安装 Docker 程序；只需按照此处的说明操作：
 
-```
-https://docs.docker.com/get-docker/
-```
+`https://docs.docker.com/get-docker/`
 
 安装和上手 Docker 最简单的方式是使用 Ubuntu，例如 20.04 (LTS)、18.04 (LTS) 和 16.04 (LTS) 版本。以下命令用于安装 Docker 并使其运行：
 
@@ -19939,7 +21436,7 @@ docker info
 docker images
 ```
 
-然后，创建一个文件夹，例如 `docker`，并在该文件夹内创建一个名为 `main.py` 的文件、一个名为 `requirements.txt` 的文件和一个名为 `dockerfile` 的文件。`main.py` 文件是 Python 程序。例如，示例 12.11 中展示的示例代码绘制了正弦函数。
+然后，创建一个文件夹，例如`docker`，并在该文件夹内创建一个名为`main.py`的文件、一个名为`requirements.txt`的文件和一个名为`dockerfile`的文件。`main.py`文件是 Python 程序。例如，示例 12.11 中展示的示例代码绘制了正弦函数。
 
 ```
 # Example 12.11
@@ -19953,16 +21450,16 @@ plt.legend()
 plt.show()
 ```
 
-示例 12.12 中展示的 `requirements.txt` 文件包含了 Python 程序所需的所有库。
+示例 12.12 中展示的`requirements.txt`文件包含了 Python 程序所需的所有库。
 
 ```
 numpy
 matplotlib
 ```
 
-示例 12.13 中展示的 `dockerfile` 文件包含了如何使用 Docker 设置和运行 Python 程序的所有指令。
+示例 12.13 中展示的`dockerfile`文件包含了如何使用 Docker 设置和运行 Python 程序的所有指令。
 
-## 示例 12.13：DOCKERFILE 程序
+## 示例 12.13：`DOCKERFILE` 程序
 
 ```
 # set base image (host OS)
@@ -20017,9 +21514,9 @@ docker run myimage
 docker ps
 ```
 
-示例 12.14 是前一个示例的 Streamlit 版本。同样，它包含三个文件。main2.py 文件是 Streamlit Python 程序，它根据左侧面板中的选择，在 Web 应用上绘制正弦或余弦函数。
+示例 12.14 是前一个示例的 Streamlit 版本。同样，它包含三个文件。`main2.py`文件是 Streamlit Python 程序，它根据左侧面板中的选择，在 Web 应用上绘制正弦或余弦函数。
 
-## 示例 12.14：MAIN2.PY 程序
+## 示例 12.14：`MAIN2.PY` 程序
 
 ```
 # Example 12.14
@@ -20043,9 +21540,9 @@ plt.show()
 st.pyplot()
 ```
 
-示例 12.15 中展示的 `requirements.txt` 文件包含了 Python 程序所需的所有库。
+示例 12.15 中展示的`requirements.txt`文件包含了 Python 程序所需的所有库。
 
-## 示例 12.15：REQUIREMENTS.TXT 程序
+## 示例 12.15：`REQUIREMENTS.TXT` 程序
 
 ```
 numpy
@@ -20054,9 +21551,9 @@ cython
 streamlit
 ```
 
-示例 12.16 中展示的 `dockerfile` 文件包含了如何使用 Docker 设置和运行 Python 程序的所有指令。
+示例 12.16 中展示的`dockerfile`文件包含了如何使用 Docker 设置和运行 Python 程序的所有指令。
 
-## 示例 12.16：DOCKERFILE 程序
+## 示例 12.16：`DOCKERFILE` 程序
 
 ```
 # set base image (host OS)
@@ -20080,7 +21577,7 @@ EXPOSE 8501
 CMD [ "streamlit", "run", "main2.py" ]
 ```
 
-Docker 的构建和运行过程是相同的。你可以在通常的 https://localhost:8501/ 处查看 Web 应用，如图 12.13 所示。通过从选择框中选择 Sin 或 Cos，你可以相应地绘制函数。
+Docker 的构建和运行过程是相同的。你可以在通常的`https://localhost:8501/`处查看 Web 应用，如图 12.13 所示。通过从选择框中选择 Sin 或 Cos，你可以相应地绘制函数。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_679_0.png)
 
@@ -20089,23 +21586,22 @@ Docker 的构建和运行过程是相同的。你可以在通常的 https://loca
 重复前面的步骤，创建你自己的 Streamlit Web 应用 Docker 服务，运行该服务，并对结果进行评论。
 
 有关 Docker 入门的更多详细信息，请查看以下内容：
-https://www.docker.com/blog/containerized-python-development-part-1/
-https://kubernetes.io/blog/2019/07/23/get-started-with-kubernetes-using-python/
+
+`https://www.docker.com/blog/containerized-python-development-part-1/`
+
+`https://kubernetes.io/blog/2019/07/23/get-started-with-kubernetes-using-python/`
 
 ## PIP
 
 PIP 是最酷的 Python 工具，它使得安装和卸载 Python 包变得非常简单。你也可以通过 PyPI.org 网站将你的代码作为可安装的 PIP 包发布。
 
-```
-https://python-packaging-user-guide.readthedocs.io/
-https://docs.python-guide.org/shipping/packaging/
-```
+`https://python-packaging-user-guide.readthedocs.io/`
+
+`https://docs.python-guide.org/shipping/packaging/`
 
 以下展示了 RealPython 上名为“如何将开源 Python 包发布到 PyPI”的教程。
 
-```
-https://realpython.com/pypi-publish-python-package/
-```
+`https://realpython.com/pypi-publish-python-package/`
 
 ## 12.8 边缘计算中的 AI
 
@@ -20117,29 +21613,23 @@ Google Coral 提供了一系列基于 Google Edge TPU 技术构建的工具，�
 
 以下展示了 Google Coral 网站，它提供 Coral USB 棒和 Edge TPU 单板计算机。
 
-```
-https://coral.ai/
-```
+`https://coral.ai/`
 
 你可以找到许多有趣的项目教程和示例代码（参见以下链接）。
 
-```
-https://coral.ai/examples/#project-tutorials
-```
+`https://coral.ai/examples/#project-tutorials`
 
 以下展示了 Teachable Machine 教程。在这个示例中，它教你如何构建一个可教学的机器，并使用 TensorFlow.js、Coral USB 加速器和 Raspberry Pi 来识别不同的棋子。
 
-```
-https://coral.ai/projects/teachable-machine/
-```
+`https://coral.ai/projects/teachable-machine/`
 
 ### 12.8.2 TinyML
 
 TinyML 是另一项有趣的技术，它允许你在 Arduino 开发板（如 Arduino Nano 33 BLE Sense 和 Arduino Portenta H7）上运行 TensorFlow。TinyML 使用 Edge Impulse，它使开发人员能够利用嵌入式机器学习创建下一代智能设备解决方案。详情请参见以下链接。
 
-```
-https://store.arduino.cc/arduino-nano-33-ble-sense
-```
+`https://store.arduino.cc/arduino-nano-33-ble-sense`
+
+
 
 以下是 Edge Impulse 网站及其对应的 Arduino Nano 33 BLE Sense 的 GitHub 网站：
 
@@ -20156,7 +21646,8 @@ https://blog.arduino.cc/2019/10/15/get-started-with-machine-learning-on-arduino/
 
 以下是使用 TinyML 训练手势识别模型的步骤：
 
-**步骤 1. 下载并设置 Arduino IDE**
+### 步骤 1. 下载并设置 Arduino IDE
+
 下载并安装 Arduino IDE：
 
 ```
@@ -20164,9 +21655,11 @@ https://arduino.cc/downloads
 ```
 
 从 Arduino IDE 中，从 Boards Manager 搜索并安装 Nano BLE 开发板。
+
 从 Library Manager 搜索并安装 `Arduino_TensorFlowLite` 库和 `Arduino_LSM9DS1` 库。
 
-**步骤 2. 从 Arduino 开发板流式传输传感器数据**
+### 步骤 2. 从 Arduino 开发板流式传输传感器数据
+
 从以下链接下载 `IMU_Capture.ino`，并在 Arduino IDE 中打开它。编译并将其上传到开发板。
 
 ```
@@ -20174,32 +21667,36 @@ https://github.com/arduino/ArduinoTensorFlowLiteTutorials/blob/master/GestureToE
 ```
 
 在 Arduino IDE 中，打开串口监视器。
+
 手持开发板做出 10 个出拳手势，然后将串口监视器中的数据复制并粘贴到一个名为 `punch.csv` 的新文本文件中。
+
 清除控制台窗口输出，做出 10 个弯曲手势，并将数据保存在名为 `flex.csv` 的文件中。
 
-重复上一步，制作10个钩形手势，并将数据保存到名为`hook.csv`的文件中。
+重复上一步，制作10个钩形手势，并将数据保存到名为 `hook.csv` 的文件中。
 
-## 第3步：在TensorFlow中训练
+### 步骤 3：在 TensorFlow 中训练
 
-打开以下Google Colab笔记本；将其复制到你自己的Google Colab账户；上传三个文件`punch.csv`、`flex.csv`和`hook.csv`；并运行代码。
+打开以下 Google Colab 笔记本；将其复制到你自己的 Google Colab 账户；上传三个文件 `punch.csv`、`flex.csv` 和 `hook.csv`；并运行代码。
 
 ```
 https://colab.research.google.com/github/arduino/ArduinoTensorFlowLiteTutorials/blob/master/GestureToEmoji/arduino_tinyml_workshop.ipynb
 ```
 
-代码应生成两个文件：`model.h`和`gesture_model.tflite`。将这两个文件下载到本地文件夹。
+代码应生成两个文件：`model.h` 和 `gesture_model.tflite`。将这两个文件下载到本地文件夹。
 
-## 第4步：手势识别
+### 步骤 4：手势识别
 
-从以下链接下载`IMU_Classifier.ino`。将其保存到一个目录中。复制`model.h`文件和`gesture_model.tflite`文件。使用Arduino IDE编译并运行代码。
+从以下链接下载 `IMU_Classifier.ino`。将其保存到一个目录中。复制 `model.h` 文件和 `gesture_model.tflite` 文件。使用 Arduino IDE 编译并运行代码。
 
 ```
 https://github.com/arduino/ArduinoTensorFlowLiteTutorials/blob/master/GestureToEmoji/ArduinoSketches/IMU_Classifier/IMU_Classifier.ino
 ```
 
-现在，你应该能从Arduino IDE串行监视器中看到手势识别结果。
+现在，你应该能从 Arduino IDE 串行监视器中看到手势识别结果。
 
-**Arduino Portenta H7** 另一款令人印象深刻的、能够运行TensorFlow Lite模型的Arduino开发板是Arduino Portenta H7。它的主处理器具有两个并行核心：一个运行在480 MHz的Cortex M7和一个运行在240 MHz的Cortex M4。这两个核心通过远程过程调用（RPC）无缝通信。主处理器还集成了片上GPU以及专用的JPEG编码器和解码器。Portenta H7配备了3个16位分辨率的ADC（最多36个通道，最高3.6 MSPS）、2个12位DAC（1 MHz）、USB-C，以及内置的WiFi 802.11b/g/n和蓝牙5.1 BR/EDR/LE。它支持MicroPython和JavaScript语言。
+### Arduino Portenta H7
+
+另一款令人印象深刻的、能够运行 TensorFlow Lite 模型的 Arduino 开发板是 Arduino Portenta H7。它的主处理器具有两个并行核心：一个运行在 480 MHz 的 Cortex M7 和一个运行在 240 MHz 的 Cortex M4。这两个核心通过远程过程调用（RPC）无缝通信。主处理器还集成了片上 GPU 以及专用的 JPEG 编码器和解码器。Portenta H7 配备了 3 个 16 位分辨率的 ADC（最多 36 个通道，最高 3.6 MSPS）、2 个 12 位 DAC（1 MHz）、USB-C，以及内置的 WiFi 802.11b/g/n 和蓝牙 5.1 BR/EDR/LE。它支持 MicroPython 和 JavaScript 语言。
 
 ```
 https://store.arduino.cc/portenta-h7
@@ -20210,11 +21707,13 @@ https://github.com/ARM-software/developer/tree/master/projects/portenta_person_d
 
 树莓派是我最喜欢的单板计算设备之一。借助树莓派及其摄像头，你可以构建一个可教学的机器来识别你的身体手势，例如以下链接中的教程。
 
+```
 https://developer.arm.com/solutions/machine-learning-on-arm/developer-material/how-to-guides/teach-your-raspberry-pi-yeah-world/run-your-new-network
+```
 
 以下是步骤：
 
-- 1. 安装所有库。
+1. 安装所有库。
 
 ```
 sudo apt update
@@ -20225,53 +21724,53 @@ sudo pip3 install -U virtualenv        # 系统级安装
 sudo pip3 install --no-cache-dir tensorflow
 ```
 
-- 2. 验证TensorFlow。
+2. 验证 TensorFlow。
 
 ```
 python3 -c "import tensorflow as tf; tf.enable_eager_execution();
 print(tf.reduce_sum(tf.random_normal([1000, 1000])))"
 ```
 
-- 3. 安装ARM训练脚本。
+3. 安装 ARM 训练脚本。
 
 ```
 git clone https://github.com/ARM-software/ML-examples.git
 cd ML-examples/yeah-world
 ```
 
-- 4. 预览树莓派摄像头。
+4. 预览树莓派摄像头。
 
 ```
 python3 preview.py
 ```
 
-- 5. 录制15秒双手举起的视频。
+5. 录制 15 秒双手举起的视频。
 
 ```
 mkdir example
 python record.py example/yeah 15
 ```
 
-- 6. 录制15秒双手放下的视频。
+6. 录制 15 秒双手放下的视频。
 
 ```
 python3 record.py example/sitting 15
 ```
 
-- 7. 录制15秒随机姿势的视频。
+7. 录制 15 秒随机姿势的视频。
 
 ```
 python3 record.py example/random 15
 ```
 
-- 8. 在数据上训练网络。
+8. 在数据上训练网络。
 
 ```
 python3 train.py example/model.h5 example/yeah example/sitting
 example/random
 ```
 
-- 9. 运行你的新网络。
+9. 运行你的新网络。
 
 ```
 python3 run.py example/model.h5
@@ -20291,39 +21790,39 @@ https://www.instructables.com/Image-Recognition-With-TensorFlow-on-Raspberry-Pi/
 
 以下是步骤：
 
-- 1. 更新系统。
+1. 更新系统。
 
 ```
 sudo apt-get update
 sudo apt-get upgrade
 ```
 
-- 2. 显示Python 3版本。
+2. 显示 Python 3 版本。
 
 ```
 python3 --version
 ```
 
-- 3. 安装libatlas库（ATLAS - 自动调优线性代数软件）。
+3. 安装 libatlas 库（ATLAS - 自动调优线性代数软件）。
 
 ```
 sudo apt install libatlas-base-dev
 ```
 
-- 4. 安装TensorFlow。
+4. 安装 TensorFlow。
 
 ```
 pip3 install tensorflow
 ```
 
-- 5. 克隆TensorFlow仓库。
+5. 克隆 TensorFlow 仓库。
 
 ```
 git clone https://github.com/tensorflow/models.git
 cd models/tutorials/image/imagenet
 ```
 
-- 6. 在默认图像上运行图像分类代码。
+6. 在默认图像上运行图像分类代码。
 
 ```
 python3 classify_image.py
@@ -20335,11 +21834,11 @@ python3 classify_image.py
 python3 classify_image.py --image_file=/home/pi/Downloads/TensorImageTest1.jpg
 ```
 
-## 12.9 创建移动AI应用
+## 12.9 创建移动 AI 应用
 
-MIT App Inventor 2是由Google和MIT开发的在线平台。借助MIT App Inventor 2，你可以通过使用积木式编程轻松开发手机应用。目前它仅支持Android手机应用，但计划扩展到Apple iOS手机。
+MIT App Inventor 2 是由 Google 和 MIT 开发的在线平台。借助 MIT App Inventor 2，你可以通过使用积木式编程轻松开发手机应用。目前它仅支持 Android 手机应用，但计划扩展到 Apple iOS 手机。
 
-以下展示了MIT App Inventor网站上的人工智能，其中展示了几个AI示例。
+以下展示了 MIT App Inventor 网站上的人工智能，其中展示了几个 AI 示例。
 
 ```
 https://appinventor.mit.edu/explore/ai-with-mit-app-inventor
@@ -20351,45 +21850,45 @@ https://appinventor.mit.edu/explore/ai-with-mit-app-inventor
 https://appinventor.mit.edu/explore/resources/ai/personal-image-classifier-part1
 ```
 
-## 第1步：训练模型。
+### 步骤 1：训练模型
 
-打开浏览器，访问 https://classifier.appinventor.mit.edu/oldpic/。
+打开浏览器，访问 `https://classifier.appinventor.mit.edu/oldpic/`。
 
-按照说明创建几个个人图像类别，例如微笑、惊讶和皱眉。训练模型并下载model.mdl模型文件。
+按照说明创建几个个人图像类别，例如微笑、惊讶和皱眉。训练模型并下载 `model.mdl` 模型文件。
 
-## 第2步：执行个人图像分类。
+### 步骤 2：执行个人图像分类
 
-从以下链接下载名为PIC.aia的个人图像分类（PIC）项目模板文件：
+从以下链接下载名为 `PIC.aia` 的个人图像分类（PIC）项目模板文件：
 
 ```
 http://bit.ly/2BYiNoG
 ```
 
-访问 http://appinventor.mit.edu/ 并将PIC.aia文件导入你的项目。
+访问 `http://appinventor.mit.edu/` 并将 `PIC.aia` 文件导入你的项目。
 
-将模型文件model.mdl上传到项目中。
+将模型文件 `model.mdl` 上传到项目中。
 
 构建项目并创建二维码。扫描二维码以在手机上下载并安装应用。
 
-以下是关于MIT App Inventor 2扩展的更多信息：
+以下是关于 MIT App Inventor 2 扩展的更多信息：
 
 ```
 http://ai2.appinventor.mit.edu/reference/other/extensions.html
 ```
 
-以下是关于Google可教学机器的更多信息：
+以下是关于 Google 可教学机器的更多信息：
 
 ```
 https://teachablemachine.withgoogle.com/
 ```
 
-以下是关于儿童AI资源的更多信息：
+以下是关于儿童 AI 资源的更多信息：
 
 ```
 https://machinelearningforkids.co.uk/#!/links
 ```
 
-Thunkable.com是另一个基于网络的移动应用开发平台，支持Google Android、Apple iOS和Windows手机（参见以下链接）。与MIT App Inventor 2类似，无需编码。
+Thunkable.com 是另一个基于网络的移动应用开发平台，支持 Google Android、Apple iOS 和 Windows 手机（参见以下链接）。与 MIT App Inventor 2 类似，无需编码。
 
 ```
 https://thunkable.com/#/
@@ -20398,53 +21897,65 @@ https://thunkable.com/#/
 你也可以使用以下软件来开发移动应用：
 
 - OpenCV for Android
+
+  ```
   https://opencv.org/android/
+  ```
+
 - TensorFlow for Android
+
+  ```
   https://www.tensorflow.org/lite/guide/android
+  ```
+
 - Mediapipe for Android and iOS
+
+  ```
   https://google.github.io/mediapipe/getting_started/android.html
   https://google.github.io/mediapipe/getting_started/ios.html
+  ```
 
-## 12.10 量子AI
+## 12.10 量子 AI
 
 量子计算多年来一直是一个热门研究课题。量子计算基于量子现象，如叠加和纠缠来执行计算。基于量子物理的计算机被称为*量子计算机*。
 
 传统计算机基于二进制系统，称为*比特*。你可以想象一个比特就像一个开关，可以打开和关闭，以表示零和一。所有的软件程序、所有的照片和所有的文件最终在计算机中都以比特的形式表示，即一和零的组合。
 
-量子计算机不使用比特，而是使用量子比特。有关比特和量子比特，请参见图12.14。量子比特不仅可以是零或一，还可以处于叠加态，即它们可以同时是零和一，或者介于两者之间的某个状态。量子计算机使用具有量子特性的粒子来表示量子比特，这些粒子通常需要冷却到接近绝对零度。你可以将量子比特想象成一枚旋转的硬币；它可能是正面或反面，或者介于两者之间，直到你停止硬币。然后它就会变成正面或反面。量子比特可以不仅仅是零和一，这正是量子计算机如此强大的原因。
+量子计算机不使用比特，而是使用量子比特。有关比特和量子比特，请参见图 12.14。量子比特不仅可以是零或一，还可以处于叠加态，即它们可以同时是零和一，或者介于两者之间的某个状态。量子计算机使用具有量子特性的粒子来表示量子比特，这些粒子通常需要冷却到接近绝对零度。你可以将量子比特想象成一枚旋转的硬币；它可能是正面或反面，或者介于两者之间，直到你停止硬币。然后它就会变成正面或反面。量子比特可以不仅仅是零和一，这正是量子计算机如此强大的原因。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_686_0.png)
 
 量子计算可能改变我们的生活。它有望变革医疗、破解加密、并彻底改变通信与人工智能领域。全球范围内，IBM、微软、谷歌和百度等公司都在竞相构建自己的量子计算机。
 
-IBM是首家大规模构建量子计算机的公司。其最新的量子计算机拥有53个量子比特。这些量子比特是通过在真空环境中捕获原子实现的，环境温度接近绝对零度（-273°C），并与地球磁场隔绝。
+IBM 是首家大规模构建量子计算机的公司。其最新的量子计算机拥有 53 个量子比特。这些量子比特是通过在真空环境中捕获原子实现的，环境温度接近绝对零度（-273°C），并与地球磁场隔绝。
 
-以下展示了IBM量子计算工具网站。
+以下展示了 IBM 量子计算工具网站。
 
 ```
 https://www.ibm.com/quantum-computing/tools
 ```
 
-IBM开发了一个名为Qiskit的量子计算工具包，如下方链接所示。借助Qiskit，你可以离线编写量子计算模拟代码，或在真实的IBM量子计算机上在线运行代码。
+IBM 开发了一个名为 Qiskit 的量子计算工具包，如下方链接所示。借助 Qiskit，你可以离线编写量子计算模拟代码，或在真实的 IBM 量子计算机上在线运行代码。
 
 ```
 https://qiskit.org/
 ```
 
-基于Qiskit，IBM提供了IBM Quantum Composer和IBM Quantum Lab这两个在线平台，允许公众和高级用户访问基于云的量子计算服务。
+基于 Qiskit，IBM 提供了 IBM Quantum Composer 和 IBM Quantum Lab 这两个在线平台，允许公众和高级用户访问基于云的量子计算服务。
 
-IBM Quantum Composer允许用户使用符号来组合量子计算程序，就像谱曲一样；参见图12.15。
+IBM Quantum Composer 允许用户使用符号来组合量子计算程序，就像谱曲一样；参见图 12.15。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_687_0.png)
 
-(来源：https://quantum-computing.ibm.com/composer/files/new)
+（来源：https://quantum-computing.ibm.com/composer/files/new）
 
-IBM Quantum Lab允许用户使用Python编写量子计算程序；它还提供了Qiskit-Textbook、Qiskit-Tutorial以及许多有用的示例，例如量子增强支持向量机（QSVM）。它还允许用户在真实的IBM量子计算机上运行代码，如图12.16所示。
+IBM Quantum Lab 允许用户使用 Python 编写量子计算程序；它还提供了 Qiskit-Textbook、Qiskit-Tutorial 以及许多有用的示例，例如量子增强支持向量机（QSVM）。它还允许用户在真实的 IBM 量子计算机上运行代码，如图 12.16 所示。
 
 ![](img/0af3630b4fb74ae50fd5239700832216_688_0.png)
 
-图12.16：IBM量子计算实验室网站
-(来源：https://quantum-computing.ibm.com/lab)
+图 12.16：IBM 量子计算实验室网站
+
+（来源：https://quantum-computing.ibm.com/lab）
 
 谷歌是另一家大力投资量子计算的公司；参见以下链接。
 
@@ -20452,31 +21963,33 @@ IBM Quantum Lab允许用户使用Python编写量子计算程序；它还提供�
 https://quantumai.google/
 ```
 
-谷歌在2019年10月宣称实现了量子霸权，当时谷歌开发了一个名为“悬铃木”的54量子比特处理器，在实验中仅用200秒就完成了目标计算，而世界上最快的超级计算机完成类似输出则需要1万年；详细报告参见图12.17。
+谷歌在 2019 年 10 月宣称实现了量子霸权，当时谷歌开发了一个名为“悬铃木”的 54 量子比特处理器，在实验中仅用 200 秒就完成了目标计算，而世界上最快的超级计算机完成类似输出则需要 1 万年；详细报告参见图 12.17。
 
-以下展示了谷歌TensorFlow量子计算网站。
+以下展示了谷歌 TensorFlow 量子计算网站。
 
 ```
 https://www.tensorflow.org/quantum
 ```
 
-2020年12月，中国科学技术大学的一个团队也宣称实现了量子霸权，他们使用了一个名为“九章”的76量子比特系统，其计算速度比经典超级计算机快100万亿倍。与需要冷却到接近绝对零度的IBM和谷歌量子计算机不同，“九章”基于光子，可以在环境温度下工作；详细报告参见图12.18。
+2020 年 12 月，中国科学技术大学的一个团队也宣称实现了量子霸权，他们使用了一个名为“九章”的 76 量子比特系统，其计算速度比经典超级计算机快 100 万亿倍。与需要冷却到接近绝对零度的 IBM 和谷歌量子计算机不同，“九章”基于光子，可以在环境温度下工作；详细报告参见图 12.18。
 
-## 656 第三部分 ■ AI应用
+## 656 第三部分 ■ AI 应用
 
 ![](img/0af3630b4fb74ae50fd5239700832216_689_0.png)
 
-左图：安装在低温恒温器中的“悬铃木”处理器的艺术渲染图。（高分辨率版本；Forest Stearns，谷歌AI量子驻场艺术家）右图：“悬铃木”处理器的照片。（高分辨率版本；Erik Lucero，研究科学家兼量子硬件生产负责人）
+左图：安装在低温恒温器中的“悬铃木”处理器的艺术渲染图。（高分辨率版本；Forest Stearns，谷歌 AI 量子驻场艺术家）右图：“悬铃木”处理器的照片。（高分辨率版本；Erik Lucero，研究科学家兼量子硬件生产负责人）
 
-图12.17：谷歌在2019年宣称实现了量子计算霸权。
-(来源：https://ai.googleblog.com/2019/10/quantum-supremacy-using-programmable.html)
+图 12.17：谷歌在 2019 年宣称实现了量子计算霸权。
+
+（来源：https://ai.googleblog.com/2019/10/quantum-supremacy-using-programmable.html）
 
 ![](img/0af3630b4fb74ae50fd5239700832216_689_1.png)
 
-图12.18：关于中国科学技术大学宣称实现量子霸权的新闻报道
-(来源：https://www.futuretimeline.net/blog/2020/12/5-quantum-supremacy-china-2020.htm)
+图 12.18：关于中国科学技术大学宣称实现量子霸权的新闻报道
 
-百度也通过其PaddlePaddle框架提供量子计算服务；参见以下链接。它提供了一个构建和训练量子神经网络（QNNs）的平台，支持组合优化、量子化学和其他前沿量子应用。它声称是中国首个支持量子机器学习的深度学习框架。
+（来源：https://www.futuretimeline.net/blog/2020/12/5-quantum-supremacy-china-2020.htm）
+
+百度也通过其 PaddlePaddle 框架提供量子计算服务；参见以下链接。它提供了一个构建和训练量子神经网络（QNNs）的平台，支持组合优化、量子化学和其他前沿量子应用。它声称是中国首个支持量子机器学习的深度学习框架。
 
 ```
 https://github.com/PaddlePaddle/Quantum
@@ -20484,46 +21997,48 @@ https://github.com/PaddlePaddle/Quantum
 
 ## 12.11 总结
 
-本章介绍了一些AI的高级主题。对于简单的AI应用，你可以基于CPU在标准计算机上训练和运行模型。要训练更大的模型，最好在GPU和TPU上运行。IPU是一种新型的AI计算硬件基础设施，具有改进的性能和更高的成本效益。
+本章介绍了一些 AI 的高级主题。对于简单的 AI 应用，你可以基于 CPU 在标准计算机上训练和运行模型。要训练更大的模型，最好在 GPU 和 TPU 上运行。IPU 是一种新型的 AI 计算硬件基础设施，具有改进的性能和更高的成本效益。
 
-云计算是许多业务的未来趋势，三大云计算服务提供商是亚马逊AWS、微软Azure和谷歌GCP，其次是甲骨文、IBM和百度。
+云计算是许多业务的未来趋势，三大云计算服务提供商是亚马逊 AWS、微软 Azure 和谷歌 GCP，其次是甲骨文、IBM 和百度。
 
-Web应用也日益流行。你可以使用Django、Flask、Streamlit以及许多其他库和框架来开发基于Web的AI应用。
+Web 应用也日益流行。你可以使用 Django、Flask、Streamlit 以及许多其他库和框架来开发基于 Web 的 AI 应用。
 
-有几种方法可以打包和部署你的Python程序，例如Nbconvert、Pyinstaller、Py2Exe、Py2app、Auto-Py-To-Exe、Cx_Freeze、Cython和PIP。
 
-Kubernetes（K8s）和Docker是基于容器的软件打包和部署技术。
+
+有几种方法可以打包和部署你的Python程序，例如`Nbconvert`、`Pyinstaller`、`Py2Exe`、`Py2app`、`Auto-Py-To-Exe`、`Cx_Freeze`、`Cython`和`PIP`。
+
+`Kubernetes`（`K8s`）和`Docker`是基于容器的软件打包和部署技术。
 
 边缘AI意味着在边缘设备（如嵌入式系统、单板计算机和移动电话）上运行AI应用。
 
-开发移动AI应用也有几种方法，例如MIT App Inventor 2、Thunkable、OpenCV、TensorFlow和Mediapipe。
+开发移动AI应用也有几种方法，例如`MIT App Inventor 2`、`Thunkable`、`OpenCV`、`TensorFlow`和`Mediapipe`。
 
-量子计算近年来备受关注，IBM、谷歌和百度都提供了量子AI服务。
+量子计算近年来备受关注，`IBM`、谷歌和百度都提供了量子AI服务。
 
 ## 12.12 章节复习题
 
-- Q12.1. 什么是GPU？GPU相对于CPU的优势是什么？
-- Q12.2. 什么是TPU？使用表格比较CPU、GPU和TPU。
-- Q12.3. 什么是IPU？
+- Q12.1. 什么是`GPU`？`GPU`相对于`CPU`的优势是什么？
+- Q12.2. 什么是`TPU`？使用表格比较`CPU`、`GPU`和`TPU`。
+- Q12.3. 什么是`IPU`？
 - Q12.4. 什么是云计算？
-- Q12.5. AWS提供哪些AI服务？
-- Q12.6. Azure提供哪些AI服务？
-- Q12.7. GCP提供哪些AI服务？
-- Q12.8. Django、Flask和Streamlit是什么？
-- Q12.9. 比较不同的Python打包技术，例如Nbconvert、Pyinstaller、Py2Exe、Py2app、Auto-Py-To-Exe、Cx_Freeze、Cython和PIP。
-- Q12.10. 什么是Kubernetes？什么是容器？
+- Q12.5. `AWS`提供哪些AI服务？
+- Q12.6. `Azure`提供哪些AI服务？
+- Q12.7. `GCP`提供哪些AI服务？
+- Q12.8. `Django`、`Flask`和`Streamlit`是什么？
+- Q12.9. 比较不同的Python打包技术，例如`Nbconvert`、`Pyinstaller`、`Py2Exe`、`Py2app`、`Auto-Py-To-Exe`、`Cx_Freeze`、`Cython`和`PIP`。
+- Q12.10. 什么是`Kubernetes`？什么是容器？
 - Q12.11. 比较传统计算机、虚拟机和基于容器的技术。
-- Q12.12. 什么是Docker？什么是Docker Swarm？
+- Q12.12. 什么是`Docker`？什么是`Docker Swarm`？
 - Q12.13. 什么是边缘计算？
-- Q12.14. 什么是TinyML？
+- Q12.14. 什么是`TinyML`？
 - Q12.15. 如何开发移动AI应用？
 - Q12.16. 什么是量子计算？什么是量子AI？
 
 ## 索引
 
-- }（花括号），35
-- {（花括号），35
-- 96Boards AI，14
+- `}`（花括号），35
+- `{`（花括号），35
+- `96Boards AI`，14
 - 数据科学与，8
 - 深度学习与，8
 - 定义，3–4
@@ -20535,37 +22050,38 @@ Kubernetes（K8s）和Docker是基于容器的软件打包和部署技术。
 - 机器学习与，8
 - 数学与，8
 - 狭义AI，11
-- NVidia网站，7
+- `NVidia`网站，7
 - 超级AI（超级智能），11
 - 技术奇点，11
 - 术语，6
 
 **A**
-- 加速度计数据HAR，人类活动检测，461–463
+
+- 加速度计数据`HAR`，人类活动检测，461–463
 - 对抗性机器学习，484–486
 - 年龄检测
-  - DeepFace仓库，302–305
-  - TCS（塔塔咨询服务公司），305–309
-  - TCS-HumAIn-2019，305–309
-- AGI（通用人工智能），11
-- AI（人工智能）
-  - AGI（通用人工智能），11
-  - ANI（狭义人工智能），11
+  - `DeepFace`仓库，302–305
+  - `TCS`（塔塔咨询服务公司），305–309
+  - `TCS-HumAIn-2019`，305–309
+- `AGI`（通用人工智能），11
+- `AI`（人工智能）
+  - `AGI`（通用人工智能），11
+  - `ANI`（狭义人工智能），11
   - 当前用途，4–5
 - AI会议，19
 - AI框架
-  - Apache MXNet，49
-  - Caffe2（用于快速特征嵌入的卷积架构），48
-  - DeepMind，48
-  - H2O，48
-  - Keras，48
-  - OpenAI，49
-  - OpenCV，49
-  - Paddle（百度），48
-  - PyTorch（Facebook），48
-  - Scikit-image，49
-  - Scikit-Learn，47
-  - TensorFlow（谷歌），47
+  - `Apache MXNet`，49
+  - `Caffe2`（用于快速特征嵌入的卷积架构），48
+  - `DeepMind`，48
+  - `H2O`，48
+  - `Keras`，48
+  - `OpenAI`，49
+  - `OpenCV`，49
+  - `Paddle`（百度），48
+  - `PyTorch`（`Facebook`），48
+  - `Scikit-image`，49
+  - `Scikit-Learn`，47
+  - `TensorFlow`（谷歌），47
 - AI炒作周期，9
   - 期望膨胀的峰值，9
   - 生产力的高原期，9
@@ -20573,194 +22089,203 @@ Kubernetes（K8s）和Docker是基于容器的软件打包和部署技术。
   - 技术触发，9
   - 幻灭的低谷，9
 - AI指数报告（斯坦福），17
-- AI Studio（百度），32
+- `AI Studio`（百度），32
 - AI寒冬，10，14
-- Alexa，4
-- AlexNet，15，118–119，125
+- `Alexa`，4
+- `AlexNet`，15，118–119，125
 - 阿里云，12
-- AlphaFold，14，16–17
-- AlphaGo，14，15–16
-- Altera，24
-- ALU（算术逻辑单元），614
-- 亚马逊Alexa，4
-- 亚马逊AWS机器学习，12
-- 亚马逊QLDB（量子账本数据库），609–610
-- Anaconda，32–33
-- ANI（狭义人工智能），11
-- ANN（人工神经网络），6，78–80，120–121
+- `AlphaFold`，14，16–17
+- `AlphaGo`，14，15–16
+- `Altera`，24
+- `ALU`（算术逻辑单元），614
+- 亚马逊`Alexa`，4
+- 亚马逊`AWS`机器学习，12
+- 亚马逊`QLDB`（量子账本数据库），609–610
+- `Anaconda`，32–33
+- `ANI`（狭义人工智能），11
+- `ANN`（人工神经网络），6，78–80，120–121
 - 异常检测
   - 医疗欺诈检测，584
-  - NAB（Numenta异常基准），584
+  - `NAB`（`Numenta`异常基准），584
   - 桑坦德客户交易预测挑战赛，584–585
   - 纺织品缺陷检测数据集，584
-- Apache Cassandra，600
-- Apache MXNet，49
-- API（应用程序编程接口），640
-- Apriori算法，55
+- `Apache Cassandra`，600
+- `Apache MXNet`，49
+- `API`（应用程序编程接口），640
+- `Apriori`算法，55
 - 数组，37
 - 分类器，79
 - 列表，36
 - 人工神经元，121
 - 关联，55
-- Atom/Atom-IDE，30
+- `Atom`/`Atom-IDE`，30
 - 增强现实，430
 - 自编码器，157–161
-- AutoML（自动化机器学习），框架
-  - Auto-sklearn，106
-  - AutoWEKA，106
-  - H2O AutoML，107
-  - MLBoX，107
-  - TPOT（基于树的管道优化工具），106
-  - TransmogrifAI，107
-- Auto-Py-To-Exe，636–637
-- Auto-sklearn，106
-- AutoWEKA，106
-- AWS（亚马逊网络服务），623–624
+- `AutoML`（自动化机器学习），框架
+  - `Auto-sklearn`，106
+  - `AutoWEKA`，106
+  - `H2O AutoML`，107
+  - `MLBoX`，107
+  - `TPOT`（基于树的管道优化工具），106
+  - `TransmogrifAI`，107
+- `Auto-Py-To-Exe`，636–637
+- `Auto-sklearn`，106
+- `AutoWEKA`，106
+- `AWS`（亚马逊网络服务），623–624
   - 比较，625–628
-  - AWS机器学习，12
-  - Azure，12
+  - `AWS`机器学习，12
+  - `Azure`，12
 
 ## B
 
-BAAI（北京人工智能研究院），17
+`BAAI`（北京人工智能研究院），17
 
 背景减除
-- OpenCV 与，405–422
-- PaddlePaddle 与，423–425
-- PixelLib 与，425–426
+
+- `OpenCV` 与，405–422
+- `PaddlePaddle` 与，423–425
+- `PixelLib` 与，425–426
 
 反向传播，122
 
 百度云，12
 
-百度 Edgeboard AI，14
+百度 `Edgeboard AI`，14
 
-百度 Paddle，25
+百度 `Paddle`，25
 
-百度 Paddle（并行分布式深度学习），48
+百度 `Paddle`（并行分布式深度学习），48
 
-BeagleBone AI，14
+`BeagleBone AI`，14
 
-BeautifulSoup 库，551
+`BeautifulSoup` 库，551
 
-Bengio, Yoshua，119
+`Bengio, Yoshua`，119
 
 伯克利，AI 资源，19
 
-Binder，32
+`Binder`，32
 
 生物神经元，120
 
-Bisson, Charles，266
+`Bisson, Charles`，266
 
-Bledsoe, Woody，266
+`Bledsoe, Woody`，266
 
-BNN（贝叶斯神经网络），192
-- Google Colab 代码，192–193
+`BNN`（贝叶斯神经网络），192
+
+- `Google Colab` 代码，192–193
 
 人体姿态检测
-- Gluon，455–456
-- MediaPipe，459–460
-- ML5JS，457–459
-- OpenCV，455
-- OpenPose，454–455
-- PoseNet，456–457
 
-bombe 密码破译机，5
+- `Gluon`，455–456
+- `MediaPipe`，459–460
+- `ML5JS`，457–459
+- `OpenCV`，455
+- `OpenPose`，454–455
+- `PoseNet`，456–457
 
-脑肿瘤 MRI 图像，231
+`bombe` 密码破译机，5
+
+脑肿瘤 `MRI` 图像，231
 
 构建你自己的 AI 助手 101，540
 
 ## C
 
-Caffe，25
+`Caffe`，25
 
-Caffe2，25
+`Caffe2`，25
 
-Caffe2（用于快速特征嵌入的卷积架构），48
+`Caffe2`（用于快速特征嵌入的卷积架构），48
 
 癌症检测，图像分类
-- 脑肿瘤 MRI 图像，231
-- ISIC（国际皮肤影像协作组织），227–228
-- MoleCare，227
+
+- 脑肿瘤 `MRI` 图像，231
+- `ISIC`（国际皮肤影像协作组织），227–228
+- `MoleCare`，227
 - 皮肤癌图像，227–228
-- SkinVision，227
-- UMSkinCheck，227
+- `SkinVision`，227
+- `UMSkinCheck`，227
 
 胶囊网络，163–165
 
-C/C++，24–25
+`C/C++`，24–25
 
-Cen, Kaiqi，266
+`Cen, Kaiqi`，266
 
 质心，89
 
 聊天机器人
-- ChatterBot，530–532
-- Transformers，532–535
+
+- `ChatterBot`，530–532
+- `Transformers`，532–535
 
 化学计量学，555
 
 胸部 X 光片，230
 
-CIFAR-10，45
+`CIFAR-10`，45
 
 分类器数组，79
 
 云端 AI，614，622
-- AWS（亚马逊网络服务），623–624
-- GCP（谷歌云平台），625
-- IaaS（基础设施即服务），622
-- 微软 Azure，624–625
-- PaaS（平台即服务），622
-- SaaS（软件即服务），622
+
+- `AWS`（亚马逊网络服务），623–624
+- `GCP`（谷歌云平台），625
+- `IaaS`（基础设施即服务），622
+- 微软 `Azure`，624–625
+- `PaaS`（平台即服务），622
+- `SaaS`（软件即服务），622
 
 云端 AI 服务提供商
+
 - 阿里云，12
-- 亚马逊 AWS 机器学习，12
+- 亚马逊 `AWS` 机器学习，12
 - 百度云，12
 - 谷歌云平台，12
-- IBM 云，12
+- `IBM` 云，12
 - 魔力象限，13
-- 微软 Azure，12
+- 微软 `Azure`，12
 
 云计算，614
 
 聚类，55
-- K-means 聚类，55
+
+- `K-means` 聚类，55
 - 图像分割，394–396
 
 簇，89
 
-CNN（卷积神经网络），15，125。*另见* R-CNN（基于区域的卷积神经网络）
+`CNN`（卷积神经网络），15，125。*另见* `R-CNN`（基于区域的卷积神经网络）
+
 - 激活层，126
-- AlexNet，129–140
+- `AlexNet`，129–140
 - 架构，126
 - 自编码器，157–161
 - 胶囊网络，163–165
 - 卷积层，126
-- DenseNet，141–142
-- Dropout 层，127
-- EfficientNet，143–144
+- `DenseNet`，141–142
+- `Dropout` 层，127
+- `EfficientNet`，143–144
 - 全连接层，127
-- GoogLeNet，129–140
+- `GoogLeNet`，129–140
 - 输入层，126
 - 层可视化，165–173
-- LeNet，129–140
-- MobileNet，142–143
+- `LeNet`，129–140
+- `MobileNet`，142–143
 - 输出层，127
 - 池化层，126
-- ResNet，140–141
+- `ResNet`，140–141
 - 孪生神经网络，161–163
-- U-Net，152–157
-- VGG，140
-- VGG16，144–150
-- YOLO，144
+- `U-Net`，152–157
+- `VGG`，140
+- `VGG16`，144–150
+- `YOLO`，144
 
-CNTK（认知工具包），25
+`CNTK`（认知工具包），25
 
-COCO（通用物体上下文数据集），45
+`COCO`（通用物体上下文数据集），45
 
 计算机要求，23
 
@@ -20768,34 +22293,35 @@ COCO（通用物体上下文数据集），45
 
 容器，640
 
-ConvNet。*见* CNN（卷积神经网络）
+`ConvNet`。*见* `CNN`（卷积神经网络）
 
 卷积神经网络，118
 
-CopyAI，190
+`CopyAI`，190
 
-CORD（COVID-19 开放研究数据集挑战），588
+`CORD`（`COVID-19` 开放研究数据集挑战），588
 
-Cortana，4
+`Cortana`，4
 
-COVID-19 数据可视化与分析，585–588
+`COVID-19` 数据可视化与分析，585–588
 
-CPU（中央处理单元）与 GPU 和 TPU 的比较，620
+`CPU`（中央处理单元）与 `GPU` 和 `TPU` 的比较，620
+
 - 制造商，621
 
-CRP（交叉递归图），577
+`CRP`（交叉递归图），577
 
-CSV（逗号分隔值），42，60–61
+`CSV`（逗号分隔值），42，60–61
 
-CT（计算机断层扫描），227
+`CT`（计算机断层扫描），227
 
-CWI（数学与计算机科学中心），27
+`CWI`（数学与计算机科学中心），27
 
-cx_Freeze，637
+`cx_Freeze`，637
 
-CycleGAN，467–468
+`CycleGAN`，467–468
 
-Cython，638–639
+`Cython`，638–639
 
 声音分析，576–580
 
@@ -20807,102 +22333,110 @@ Cython，638–639
 
 ## D
 
-D2L（动手学深度学习），615
+`D2L`（动手学深度学习），615
 
 数据分析，544
+
 - 分析，544
 - 异常检测
-    - 医疗欺诈检测，584
-    - NAB（Numenta 异常基准），584
-    - 桑坦德客户交易预测挑战，584–585
-    - 纺织品缺陷检测数据集，584
+  - 医疗欺诈检测，584
+  - `NAB`（`Numenta` 异常基准），584
+  - 桑坦德客户交易预测挑战，584–585
+  - 纺织品缺陷检测数据集，584
 - 化学计量学，555
 - 收集，544
-- COVID-19，585–588
-- MSE（均方误差），558
-- NIR（近红外）光谱分析，555
-- NoSQL 数据库，599
+- `COVID-19`，585–588
+- `MSE`（均方误差），558
+- `NIR`（近红外）光谱分析，555
+- `NoSQL` 数据库，599
 - 预测性维护分析，580–583
 - 回归，544–545
-    - KerasClassifier，589–593
-    - KerasRegressor，593–598
-    - 线性回归，545–547
-    - PLS（偏最小二乘）回归，554–563
-    - SVR（支持向量回归），547–554
-- SQL 数据库，599
+  - `KerasClassifier`，589–593
+  - `KerasRegressor`，593–598
+  - 线性回归，545–547
+  - `PLS`（偏最小二乘）回归，554–563
+  - `SVR`（支持向量回归），547–554
+- `SQL` 数据库，599
 - 时间序列分析
-    - 季节性趋势分析，573–576
+  - 季节性趋势分析，573–576
 
 数据科学
-- AI（人工智能）与，8
+
+- `AI`（人工智能）与，8
 - 生命周期，8
 
 数据科学家，544
 
-数据可视化，COVID-19，585–588
+数据可视化，`COVID-19`，585–588
 
 数据库
+
 - 不可变
-    - Amazon QLDB（量子账本数据库），609–610
-    - Immudb，608–609
-- NoSQL 数据库，599
-- SQL 数据库，599
+  - `Amazon QLDB`（量子账本数据库），609–610
+  - `Immudb`，608–609
+- `NoSQL` 数据库，599
+- `SQL` 数据库，599
 
 数据集
-- CIFAR-10，45
-- COCO（通用物体上下文数据集），45
+
+- `CIFAR-10`，45
+- `COCO`（通用物体上下文数据集），45
 - 欧盟开放数据门户，46
 - 金融时报市场数据，46
 - 谷歌开放图像，46
-- ImageNet，45
-- Kaggle，46
-- LFW（野外标记人脸），46
-- Quandl，46
-- UCI 机器学习库，45
+- `ImageNet`，45
+- `Kaggle`，46
+- `LFW`（野外标记人脸），46
+- `Quandl`，46
+- `UCI` 机器学习库，45
 - 英国数据服务，47
-- 美国 Data.Gov，46
+- 美国 `Data.Gov`，46
 - 美国医疗保健数据，46
 - 世界银行开放数据，47
 
-DDPG（深度确定性策略梯度），94
+`DDPG`（深度确定性策略梯度），94
 
 决策树，7，73–76
+
 - 随机森林，76–77
 
 深度学习
-- AI（人工智能）与，8
-- GAN（生成对抗网络），466–467
-    - 2D 到 3D，478–479
-    - CycleGAN，467–468
-    - ISR（图像超分辨率），475–478
-    - Pix2Pix，474–475
-    - PULSE，475
-    - StyleGAN，469–474
+
+- `AI`（人工智能）与，8
+- `GAN`（生成对抗网络），466–467
+  - 2D 到 3D，478–479
+  - `CycleGAN`，467–468
+  - `ISR`（图像超分辨率），475–478
+  - `Pix2Pix`，474–475
+  - `PULSE`，475
+  - `StyleGAN`，469–474
 - 神经风格迁移，479–484
 - 目标检测与，351–354
 
-深度学习工具箱（MATLAB），26
+深度学习工具箱（`MATLAB`），26
 
-DeepFace 仓库，302–305
+`DeepFace` 仓库，302–305
 
-DeepFaceLap，322
+`DeepFaceLap`，322
 
-Deeplearning4j，25
+`Deeplearning4j`，25
 
-DeepMind，48
+`DeepMind`，48
+
 - AI 资源，19
 - 代码披露，18
-- WaveNet，487
+- `WaveNet`，487
 
-DeepMind Lab，95
+`DeepMind Lab`，95
 
-Deepnote，32
+`Deepnote`，32
 
-DeepSORT，目标跟踪与，386–389
+`DeepSORT`，目标跟踪与，386–389
 
-DenseNet，125
+`DenseNet`，125
 
 深度估计
+
 - 单目图像，426–428
 - 立体图像，428–429
 
@@ -20910,256 +22444,296 @@ DenseNet，125
 
 台式计算机，23
 
-Detectron2，图像分割与，394
+`Detectron2`，图像分割与，394
 
-Devlin, Jacob，187
+`Devlin, Jacob`，187
 
-披露分析，NLP，492
+披露分析，`NLP`，492
 
 判别式，70
 
 疾病检测，图像分类
+
 - 胸部 X 光片，230
 - 视网膜病变，229
-- RSNA 颅内出血，231–232
+- `RSNA` 颅内出血，231–232
 
-DL（深度学习），117
-- AlexNet，118–119
-- EfficientNet，119
-- GoogLeNet（Inception），119
-- NN（神经网络），118
-- ResNet，119
-- VGG（视觉几何组），119
+`DL`（深度学习），117
 
-Docker，642–645
+- `AlexNet`，118–119
+- `EfficientNet`，119
+- `GoogLeNet`（`Inception`），119
+- `NN`（神经网络），118
+- `ResNet`，119
+- `VGG`（视觉几何组），119
 
-DQN（深度 Q 网络），94
+`Docker`，642–645
+
+`DQN`（深度 Q 网络），94
 
 无人驾驶汽车，5
 
 ## E
 
-eBay，4
+`eBay`，4
 
 边缘 AI，12，614
-- 96Boards AI，14
-- 百度 Edgeboard AI，14
-- BeagleBone AI，14
-- 谷歌 Edge TPU TensorFlow 处理单元，13
+
+- `96Boards AI`，14
+- 百度 `Edgeboard AI`，14
+- `BeagleBone AI`，14
+- 谷歌 `Edge TPU TensorFlow` 处理单元，13
 - 基于英特尔和赛灵思的 AI，13
 - 基于微控制器的 AI，13
-- 基于 NVidia Jetson GPU 的 AI，13
+- 基于 `NVidia Jetson GPU` 的 AI，13
 - 基于树莓派的 AI，13
 
 边缘计算，614
-- 谷歌 Coral，647
+
+- 谷歌 `Coral`，647
 - 树莓派，649–651
-- TinyML，648–649
+- `TinyML`，648–649
 
 编辑器
-- Anaconda，32–33
-- Binder，32
-- Deepnote，32
-- Gesis Notebooks，32
-- Paperspace Gradient，32
 
-EfficientNet，119，125
+- `Anaconda`，32–33
+- `Binder`，32
+- `Deepnote`，32
+- `Gesis Notebooks`，32
+- `Paperspace Gradient`，32
 
-Emgu CV，25
+`EfficientNet`，119，125
+
+`Emgu CV`，25
 
 情绪检测
-- DeepFace 仓库，302–305
-- TCS（塔塔咨询服务公司），305–309
-- TCS-HumanAI-2019，305–309
+
+- `DeepFace` 仓库，302–305
+- `TCS`（塔塔咨询服务公司），305–309
+- `TCS-HumanAI-2019`，305–309
 
 恩尼格玛密码机，5
 
 集成学习，102–106
+
 - 平均法，103
 - 提升法，103
 
-ESRL（地球系统研究实验室），574
+`ESRL`（地球系统研究实验室），574
 
 欧盟开放数据门户，46
 
-Haar 级联，267
+`Haar` 级联，267
 
-TCS（塔塔咨询服务公司），305–309
+`TCS`（塔塔咨询服务公司），305–309
 
-TCS-HumanAI-2019，305–309
+`TCS-HumanAI-2019`，305–309
 
 Web 应用，322–334
 
 人脸识别，265
+
 - 破解，334–335
 - 人脸对齐，266
 - 人脸检测
-    - 人脸关键点，266–279
-    - OpenCV，266–279
+  - 人脸关键点，266–279
+  - `OpenCV`，266–279
 - 人脸特征提取，266
-    - 节点，266
+  - 节点，266
 - 人脸匹配，266
-- FaceNet（谷歌），301
-- Face_Recognition 库，279–285
-    - OpenCV 与，285–288
-    - 基于 GUI 的系统，288–301
+- `FaceNet`（谷歌），301
+- `Face_Recognition` 库，279–285
+  - `OpenCV` 与，285–288
+  - 基于 `GUI` 的系统，288–301
 - 范式，266
 - 人脸交换，309–310
-    - DeepFaceLap，322
-    - Face_Recognition 库，310–315
-    - FaceSwap_Utils，319–320
-    - Mediapipe，331
-    - OpenCV，310–315
-    - Simple_Faceswap，315–322
-    - TensorFlow.js Facemesh，331
+  - `DeepFaceLap`，322
+  - `Face_Recognition` 库，310–315
+  - `FaceSwap_Utils`，319–320
+  - `Mediapipe`，331
+  - `OpenCV`，310–315
+  - `Simple_Faceswap`，315–322
+  - `TensorFlow.js Facemesh`，331
 
-Facebook，4
-- PyTorch，25
+`Facebook`，4
 
-Facebook AI，19
+- `PyTorch`，25
 
-Facemesh，331
+`Facebook AI`，19
 
-FaceNet（谷歌），301
+`Facemesh`，331
 
-Face_Recognition 库，274–285
+`FaceNet`（谷歌），301
+
+`Face_Recognition` 库，274–285
 
 ## F
 
 人脸检测，265
+
 - 年龄检测，302–305
-    - DeepFace 仓库，302–305
+  - `DeepFace` 仓库，302–305
 - 情绪检测，302–305
 - 人脸关键点，266–279
 - 人脸交换，309–310
-    - DeepFaceLap，322
-    - Face_Recognition 库，310–315
-    - OpenCV，310–315
-    - Simple_Faceswap，315–322
+  - `DeepFaceLap`，322
+  - `Face_Recognition` 库，310–315
+  - `OpenCV`，310–315
+  - `Simple_Faceswap`，315–322
 - 性别检测，302–305
 - 人脸交换，310–315
-    - OpenCV 与，285–288
-- FaceSwap_Utils，319–320
+  - `OpenCV` 与，285–288
+- `FaceSwap_Utils`，319–320
 
-Fast R-CNN，339
+`Fast R-CNN`，339
 
-Faster R-CNN，339
+`Faster R-CNN`，339
 
-FDA（柔性判别分析），69
+`FDA`（柔性判别分析），69
 
 联邦学习，图像分类，232–233
 
-FFN（前馈神经网络），190–191
+`FFN`（前馈神经网络），190–191
 
 第五代项目，10
 
 金融时报市场数据，46
 
-Fitness AI，190
+`Fitness AI`，190
 
-for 循环，35，36
+`for` 循环，35，36
 
-FPGA（现场可编程门阵列），24
-- MATLAB，26
+`FPGA`（现场可编程门阵列），24
 
-Frost, Nicholas，164
+- `MATLAB`，26
+
+`Frost, Nicholas`，164
 
 ## G
 
-Gabor, Dennis，257
+`Gabor, Dennis`，257
 
-Gabor 滤波器，257–262
+`Gabor` 滤波器，257–262
 
-GAN（生成对抗网络），465，466–467
+`GAN`（生成对抗网络），465，466–467
+
 - 2D 到 3D，478–479
-- CycleGAN，467–468
-- ISR（图像超分辨率），475–478
-- Pix2Pix，474–475
-- PULSE，475
-- StyleGAN，469–474
+- `CycleGAN`，467–468
+- `ISR`（图像超分辨率），475–478
+- `Pix2Pix`，474–475
+- `PULSE`，475
+- `StyleGAN`，469–474
 
-GCP（谷歌云平台），625
+`GCP`（谷歌云平台），625
+
 - 比较，625–628
 
-GEEKSFORGEEKS 用 Python 构建个人语音助手，541
+`GEEKSFORGEEKS` 用 Python 构建个人语音助手，541
 
-性别检测
+
+
+# 性别检测
+
 - DeepFace 仓库，302–305
 - TCS（塔塔咨询服务公司），305–309
 - TCS-HumanAI-2019，305–309
 
-通用 AI，11
+# 通用 AI，11
 
-Gensim，493–494
+# Gensim，493–494
+
 - 库安装，499–500
 
-Gesis Notebooks，32
+# Gesis Notebooks，32
 
-Girshick, Ross，338，339
+# Girshick, Ross，338，339
 
-GitHub
+# GitHub
+
 - 通过迁移学习实现高质量单目深度估计，426
 - 图像分类与，248–249
 - Immudb，609
 - PySimpleGUI-COVID19 项目，588
 - 仓库，248
 
-Gluon
+# Gluon
+
 - 人体姿态检测，455–456
 - 目标检测，363–364，376
 - 目标跟踪，389
 
-Gluon CV，图像分割与，394
+# Gluon CV，图像分割与，394
 
-GNN（图神经网络），18，191
+# GNN（图神经网络），18，191
+
 - SuperGlue，192
 
-围棋，15–16
+# 围棋，15–16
 
-Go 编程语言，26
+# Go 编程语言，26
 
-AI/深度学习之父，119
+# AI/深度学习之父，119
 
-谷歌，4
+# 谷歌，4
 
 ## H
 
-H2O, 48
-H2O AutoML, 107
-Haar级联，人脸检测, 267
-手势检测
+# H2O, 48
+
+# H2O AutoML, 107
+
+# Haar级联，人脸检测, 267
+
+# 手势检测
+
 - OpenCV与, 434–452
 - TensorFlow.js, 452–453
-HAR（人类活动识别）, 434
+
+# HAR（人类活动识别）, 434
+
 - 声音分析, 576
-硬件
+
+# 硬件
+
 - GPU（图形处理单元）, 613
 - TPU（张量处理单元）, 613
-硬件工具, 23–24
-何恺明, 119
-医疗保健欺诈检测, 584
-Healthcare.ai, 541
-Hello World, 34–35
-辛顿，杰弗里, 14, 15, 118, 119, 164
-直方图, 63–64
-如何将你的电脑变成贾维斯, 541
-人体姿态检测, 433
-人体姿态估计, 433
-休比，克莱夫·罗伯特, 543
 
-I
+# 硬件工具, 23–24
 
-IaaS（基础设施即服务）, 622
+# 何恺明, 119
 
-IBM Cloud, 12
+# 医疗保健欺诈检测, 584
 
-IBM深蓝击败加里·卡斯帕罗夫, 14
+# Healthcare.ai, 541
 
-IBM Quantum Composer, 654
+# Hello World, 34–35
 
-IBM Watson在《危险边缘》节目中, 14
+# 辛顿，杰弗里, 14, 15, 118, 119, 164
 
-IDE（集成开发环境）
+# 直方图, 63–64
+
+# 如何将你的电脑变成贾维斯, 541
+
+# 人体姿态检测, 433
+
+# 人体姿态估计, 433
+
+# 休比，克莱夫·罗伯特, 543
+
+## I
+
+# IaaS（基础设施即服务）, 622
+
+# IBM Cloud, 12
+
+# IBM深蓝击败加里·卡斯帕罗夫, 14
+
+# IBM Quantum Composer, 654
+
+# IBM Watson在《危险边缘》节目中, 14
+
+# IDE（集成开发环境）
+
 - AI Studio（百度）, 32
 - Atom / Atom-IDE, 30
 - VS Code（Visual Studio Code）, 31
@@ -21172,15 +22746,19 @@ IDE（集成开发环境）
 - Sublime Text, 30
 - TextPad, 30
 
-IDLE（集成开发与学习环境）, 28
+# IDLE（集成开发与学习环境）, 28
+
 - 编辑器, 29
 - 命令行, 29
 
-if else语句, 36
-if语句, 36
-ILSVRC（ImageNet大规模视觉识别挑战赛）, 118
+# if else语句, 36
 
-图像分类, 202
+# if语句, 36
+
+# ILSVRC（ImageNet大规模视觉识别挑战赛）, 118
+
+# 图像分类, 202
+
 - 准确率, 202
 - 癌症检测
   - 脑肿瘤MRI图像, 231
@@ -21216,7 +22794,8 @@ ILSVRC（ImageNet大规模视觉识别挑战赛）, 118
   - Streamlit网络摄像头与, 242–248
   - 网络摄像头, 206–207
 
-图像处理, 201
+# 图像处理, 201
+
 - CNN与, 201
 - Gabor滤波器, 257–262
 - 图像着色, 255
@@ -21224,7 +22803,8 @@ ILSVRC（ImageNet大规模视觉识别挑战赛）, 118
 - 图像拼接, 250–252
 - 图像超分辨率, 256–257
 
-图像分割, 202
+# 图像分割, 202
+
 - Detectron2, 394
 - Gluon CV, 394
 - 图像实例分割, 389
@@ -21233,138 +22813,150 @@ ILSVRC（ImageNet大规模视觉识别挑战赛）, 118
 - PixelLib, 389–394
 - 分水岭算法, 396–405
 
-ImageNet, 45, 118
+# ImageNet, 45, 118
+
 - ILSVRC（ImageNet大规模视觉识别挑战赛）, 118
 - 图像分类, 119
 - ImageNet大规模视觉识别挑战赛, 15
 
-模仿游戏（图灵测试）, 5–6
+# 模仿游戏（图灵测试）, 5–6
+
 - *模仿游戏*, 5
 
-Immudb, 608–609
+# Immudb, 608–609
 
-不可变数据库
+# 不可变数据库
+
 - Amazon QLDB（量子账本数据库）, 609–610
 - Immudb, 608–609
 
-伦敦帝国理工学院, 4–5
+# 伦敦帝国理工学院, 4–5
 
-Inception（GoogLeNet）, 119
+# Inception（GoogLeNet）, 119
 
-英特尔和基于Xilinx的AI, 13
+# 英特尔和基于Xilinx的AI, 13
 
-中间神经元, 121
+# 中间神经元, 121
 
-IoT（物联网）, 614
+# IoT（物联网）, 614
 
-iPhone, Siri, 4
+# iPhone, Siri, 4
 
-IPU（智能处理单元）, 24, 621
+# IPU（智能处理单元）, 24, 621
+
 - Graphcloud, 621
 - IPU-M2000, 621
 
-iPython, 28
+# iPython, 28
 
-ISIC（国际皮肤影像协作组织）, 227–228
+# ISIC（国际皮肤影像协作组织）, 227–228
 
-ISR（图像超分辨率）, 475–478
+# ISR（图像超分辨率）, 475–478
 
 ## J
 
-J.A.R.V.I.S.（一个相当非常智能的系统）, 534–540
+# J.A.R.V.I.S.（一个相当非常智能的系统）, 534–540
+
 - 如何将你的电脑变成贾维斯, 541
 
-Java
+# Java
+
 - Deeplearning4j, 25
 - Weka, 25
 
-詹宁斯，肯, 14
+# 詹宁斯，肯, 14
 
-琼斯，迈克尔, 266
+# 琼斯，迈克尔, 266
 
-JPython, 300
+# JPython, 300
 
-Julia编程语言, 26
+# Julia编程语言, 26
 
-Jupyter, 28, 31
+# Jupyter, 28, 31
 
 ## K
 
-K8s（Kubernetes）, 614
+# K8s（Kubernetes）, 614
 
-Kaggle, 46, 228
+# Kaggle, 46, 228
+
 - COVID-19开放研究数据集挑战赛（CORD）, 588
 - 预测性维护分析, 580–581
 - 手语检测, 452–453
 
-Kaggle Notebook, 31–32
+# Kaggle Notebook, 31–32
 
-卡斯帕罗夫，加里, 14
+# 卡斯帕罗夫，加里, 14
 
-Keras, 25, 48
+# Keras, 25, 48
+
 - 神经风格迁移, 479
 - SimpleRNN, 176
 - 包装类, 588–598
 
-Keras U-Net, 155–156
+# Keras U-Net, 155–156
 
-KerasClassifier, 589–593
+# KerasClassifier, 589–593
 
-KerasRegressor, 593–598
+# KerasRegressor, 593–598
 
-K-means聚类, 7, 55, 89–91
+# K-means聚类, 7, 55, 89–91
+
 - 图像分割与, 394–396
 
-K-NN（K近邻）, 77–78
+# K-NN（K近邻）, 77–78
 
-诺尔斯，西蒙, 24
+# 诺尔斯，西蒙, 24
 
-克里热夫斯基，亚历克斯, 15, 118
+# 克里热夫斯基，亚历克斯, 15, 118
 
-Kubernetes（K8S）, 639–642
+# Kubernetes（K8S）, 639–642
 
 ## L
 
-笔记本电脑, 23
+# 笔记本电脑, 23
 
-LazyPredict, 111–115
+# LazyPredict, 111–115
 
-LDA（线性判别分析）, 69–70
+# LDA（线性判别分析）, 69–70
 
-最小二乘拟合, 80
+# 最小二乘拟合, 80
 
-勒丘恩，杨, 118, 119
+# 勒丘恩，杨, 118, 119
 
-词形还原, 495–497
+# 词形还原, 495–497
 
-LeNet, 118, 125
+# LeNet, 118, 125
 
-Leon, 540
+# Leon, 540
 
-词法分析, NLP, 492
+# 词法分析, NLP, 492
 
-LFW（野外标记人脸）, 46
+# LFW（野外标记人脸）, 46
 
-李飞飞, 118
+# 李飞飞, 118
 
-莱特希尔，詹姆斯, 10
+# 莱特希尔，詹姆斯, 10
 
-莱特希尔报告, 10
+# 莱特希尔报告, 10
 
-线性回归, 545–547
+# 线性回归, 545–547
 
-列表, 36
+# 列表, 36
+
 - 数组, 36
 
-LOESS（局部估计散点图平滑）, 573–574
+# LOESS（局部估计散点图平滑）, 573–574
 
-逻辑回归, 81–82
+# 逻辑回归, 81–82
 
-循环, 35
+# 循环, 35
+
 - for, 35
 - while, 36
 
-LSTM（长短期记忆）, 174, 176
+# LSTM（长短期记忆）, 174, 176
+
 - 门控循环单元, 177
 - LSTM经典网络, 177
 - 带注意力的LSTM, 177
@@ -21374,63 +22966,67 @@ LSTM（长短期记忆）, 174, 176
 
 ## M
 
-机器学习, 54. *另见* ML（机器学习）
+# 机器学习, 54. *另见* ML（机器学习）
+
 - 对抗性机器学习, 484–486
 - 机器翻译, NLP, 522–523
 
-Mask R-CNN, 339
+# Mask R-CNN, 339
 
-数学库, 39
+# 数学库, 39
 
-数学，AI（人工智能）与, 8
+# 数学，AI（人工智能）与, 8
 
-MATLAB
+# MATLAB
+
 - 深度学习工具箱, 26
 - 预测性维护工具箱, 26
 - 强化学习工具箱, 26
 - 统计与机器学习工具箱, 26
 - 文本分析工具箱, 26
 
-Matplotlib, 28
+# Matplotlib, 28
 
-矩阵图, 63–64
+# 矩阵图, 63–64
 
-莫兹利，唐纳德, 196
+# 莫兹利，唐纳德, 196
 
-麦卡锡，约翰, 4, 6
+# 麦卡锡，约翰, 4, 6
 
-麦卡洛克，沃伦, 120
+# 麦卡洛克，沃伦, 120
 
-Mediapipe, 331
+# Mediapipe, 331
 
-MediaPipe, 人体姿态检测, 459–460
+# MediaPipe, 人体姿态检测, 459–460
 
-MELISSA，一个可爱的虚拟助手, 541
+# MELISSA，一个可爱的虚拟助手, 541
 
-Mesh R-CNN, 339
+# Mesh R-CNN, 339
 
-元学习, 195–196
+# 元学习, 195–196
 
-MFCCs（梅尔频率倒谱系数）, 577
+# MFCCs（梅尔频率倒谱系数）, 577
 
-基于微控制器的AI, 13
+# 基于微控制器的AI, 13
 
-微软
+# 微软
+
 - AI资源, 19
 - Cortana, 4
 - Microsoft Azure, 12, 624–625
   - 比较, 625–628
 - Microsoft SQL Server数据库, 599
 
-MIDI（乐器数字接口）, 486
+# MIDI（乐器数字接口）, 486
 
-明斯基，马文, 6
+# 明斯基，马文, 6
 
-MIT, AI资源, 19
+# MIT, AI资源, 19
 
-米切尔，汤姆, 54
+# 米切尔，汤姆, 54
 
-ML（机器学习）, 6–7, 53–54
+# ML（机器学习）, 6–7, 53–54
+
 - AI（人工智能）与, 8
 - 类别, 54–55
   - LDA（线性判别分析）, 69–70
@@ -21439,62 +23035,64 @@ ML（机器学习）, 6–7, 53–54
   - 监督学习, 54
   - 无监督学习, 54
 
-ML5JS, 人体姿态检测, 457–459
+# ML5JS, 人体姿态检测, 457–459
 
-MLBOX, 107
+# MLBOX, 107
 
-ML.NET, 25
+# ML.NET, 25
 
-MLPACK库, 25
+# MLPACK库, 25
 
-移动AI应用, 651–653
+# 移动AI应用, 651–653
 
-MobileNet, 125
+# MobileNet, 125
 
-MobileNet SSD, 351–352
+# MobileNet SSD, 351–352
 
-MoleCare, 227
+# MoleCare, 227
 
-MongoDB, 600
+# MongoDB, 600
 
-MongoDB Atlas, 602–608
+# MongoDB Atlas, 602–608
 
-运动神经元, 121
+# 运动神经元, 121
 
-MRI（磁共振成像）, 227
+# MRI（磁共振成像）, 227
+
 - 脑肿瘤图像分类, 231
 
-MSE（均方误差）, 558
+# MSE（均方误差）, 558
 
-MSFT股价, 564–565
+# MSFT股价, 564–565
 
-多层感知机, 79
+# 多层感知机, 79
 
-音乐生成, 486–489
+# 音乐生成, 486–489
 
-Mycroft, 540
+# Mycroft, 540
 
-MySQL数据库, 599
+# MySQL数据库, 599
 
 ## N
 
-NAB（Numenta异常基准）, 584
+# NAB（Numenta异常基准）, 584
 
-朴素贝叶斯, 7
+# 朴素贝叶斯, 7
 
-朴素贝叶斯分类, 67–69
+# 朴素贝叶斯分类, 67–69
 
-NAN（非数字）, 61
+# NAN（非数字）, 61
 
-弱人工智能, 11
+# 弱人工智能, 11
 
-Nbconvert, 635–636
+# Nbconvert, 635–636
 
-Netflix, 4
+# Netflix, 4
 
-神经NLP, 492
+# 神经NLP, 492
 
-神经风格迁移, 479–484
+# 神经风格迁移, 479–484
+
 - 对抗性机器学习, 484–486
 - QR（快速响应）码, 524–526
 - 音乐生成, 486–489
@@ -21529,28 +23127,31 @@ Netflix, 4
 - PDF文件, 527–529
 - 语用分析, 492
 
-神经元, 120
+# 神经元, 120
+
 - 人工神经元, 121
 - 中间神经元, 121
 - 运动神经元, 121
 - 感觉神经元, 121
 
-纽厄尔，艾伦, 6
+# 纽厄尔，艾伦, 6
 
-吴恩达, 544
+# 吴恩达, 544
 
-NIR（近红外）光谱分析, 555
+# NIR（近红外）光谱分析, 555
 
-NIRPY Research, 555–556
+# NIRPY Research, 555–556
 
-NLKT（自然语言工具包）, 183–187
+# NLKT（自然语言工具包）, 183–187
 
-NLP（自然语言处理）, 17, 183–187, 491–492
+# NLP（自然语言处理）, 17, 183–187, 491–492
+
 - 聊天机器人
   - ChatterBot, 530–532
 - 资源, 540–541
 
-NN（神经网络）, 6, 78–80
+# NN（神经网络）, 6, 78–80
+
 - ANN（人工神经网络）, 6, 78–80, 120–125
 - BNN（贝叶斯神经网络）, 192
 - CNN（卷积神经网络）, 125
@@ -21565,92 +23166,135 @@ NN（神经网络）, 6, 78–80
   - EfficientNet, 143–144
   - 全连接层, 127
 
-AI资源, 19
-FaceNet, 301
-Google Assistant, 4
-Google Cloud, 5
-Google Cloud BigTable, 600
-Google Cloud Platform, 12
-Google Colab, 206
-神经风格迁移, 479
-TPU（张量处理单元）, 619
-Google Colaboratory, 31
-Google Coral, 647
-Google DeepMind, 15
-Google Edge TPU TensorFlow处理单元, 13
-Google Health, 4
-Google Open Images, 46
-GoogLeNet（Inception）, 119, 125
-GPT-2（生成式预训练Transformer 2）, 534
-GPU（图形处理单元）, 24, 119, 613, 614
+# AI资源, 19
+
+# FaceNet, 301
+
+# Google Assistant, 4
+
+# Google Cloud, 5
+
+# Google Cloud BigTable, 600
+
+# Google Cloud Platform, 12
+
+# Google Colab, 206
+
+# 神经风格迁移, 479
+
+# TPU（张量处理单元）, 619
+
+# Google Colaboratory, 31
+
+# Google Coral, 647
+
+# Google DeepMind, 15
+
+# Google Edge TPU TensorFlow处理单元, 13
+
+# Google Health, 4
+
+# Google Open Images, 46
+
+# GoogLeNet（Inception）, 119, 125
+
+# GPT-2（生成式预训练Transformer 2）, 534
+
+# GPU（图形处理单元）, 24, 119, 613, 614
+
 - 与CPU和TPU的比较, 620
 - 硬件, 613
 - 制造商, 621
-MATLAB, 26
-NVidia GeForce RTX 3080 GPU, 614–616
-梯度下降, 122
-Graphcloud, 621
-格里塞默，罗伯特, 26
-雷诺集团, 5
-GRU（门控循环单元）, 174
-基于GUI的人脸识别系统, 288–289
-JPython, 300
 
-Pyforms, 301
-PyQt, 301
-Pyramid, 301
-PySimpleGUI, 288–300
-Python GTK+ 3, 301
-Pywevbiew, 301
-Tkinter, 300
-WxPython, 300
+# MATLAB, 26
+
+# NVidia GeForce RTX 3080 GPU, 614–616
+
+# 梯度下降, 122
+
+# Graphcloud, 621
+
+# 格里塞默，罗伯特, 26
+
+# 雷诺集团, 5
+
+# GRU（门控循环单元）, 174
+
+# 基于GUI的人脸识别系统, 288–289
+
+# JPython, 300
+
+# Pyforms, 301
+
+# PyQt, 301
+
+# Pyramid, 301
+
+# PySimpleGUI, 288–300
+
+# Python GTK+ 3, 301
+
+# Pywevbiew, 301
+
+# Tkinter, 300
+
+# WxPython, 300
 
 ## O
 
-目标检测，202，337–338
+# 目标检测，202，337–338
+
 - 算法，340
 - 自定义训练模型
-    - Gluon，376
-    - ImageAI，376
-    - OpenCV，369–372
-    - TensorFlow，376
-    - YOLO，372–376
+  - Gluon，376
+  - ImageAI，376
+  - OpenCV，369–372
+  - TensorFlow，376
+  - YOLO，372–376
 - 神经网络（NNs）
-    - R-CNN（基于区域的卷积神经网络），338–339
-    - SSD（单次检测器），338，340–341
-    - YOLO（你只需看一次），338，339
+  - R-CNN（基于区域的卷积神经网络），338–339
+  - SSD（单次检测器），338，340–341
+  - YOLO（你只需看一次），338，339
 - 预训练模型
-    - Colab（Google），OpenCV，364–368
-    - 深度学习与，351–354
-    - Gluon库与，363–364
-    - ImageAI与，355–357
-    - MaskRCNN与，357–363
-    - OpenCV，341–346，351–354
-    - ResNet，367
-    - TensorFlow与，354
-    - YOLO，346–351
+  - Colab（Google），OpenCV，364–368
+  - 深度学习与，351–354
+  - Gluon库与，363–364
+  - ImageAI与，355–357
+  - MaskRCNN与，357–363
+  - OpenCV，341–346，351–354
+  - ResNet，367
+  - TensorFlow与，354
+  - YOLO，346–351
 
-目标跟踪
+# 目标跟踪
+
 - DeepSORT与，386–389
 - 距离检测与，377–382
 - Gluon，389
 - 目标尺寸与，377–382
 - OpenCV与
-    - 多目标跟踪，384–386
-    - 单目标跟踪，382–384
-    - 网络摄像头焦距，379
+  - 多目标跟踪，384–386
+  - 单目标跟踪，382–384
+  - 网络摄像头焦距，379
 - YOLOv4与，386–389
 
-单样本学习，162
-Open Assistant，541
-开源语音助手
+# 单样本学习，162
+
+# Open Assistant，541
+
+# 开源语音助手
+
 - 项目，541
-OpenAI，49
+
+# OpenAI，49
+
 - 代码披露，18
 - GPT-3发布，14，16
-OpenAI Gym，95
 
-OpenCV，25，49
+# OpenAI Gym，95
+
+# OpenCV，25，49
+
 - 背景减除与，405–422
 - 人体姿态检测，455
 - 人脸检测，266–279
@@ -21660,19 +23304,24 @@ OpenCV，25，49
 - MobileNet SSD，351–352
 - 目标检测与，351–354
 - 目标跟踪
-    - 多目标跟踪，384–386
-    - 单目标跟踪，382–384
+  - 多目标跟踪，384–386
+  - 单目标跟踪，382–384
 - 分水岭图像分割，396–405
 
-OpenNN，25
-OpenPose，人体姿态检测，454–455
-Oracle数据库，599
-Otherside AI，190
+# OpenNN，25
+
+# OpenPose，人体姿态检测，454–455
+
+# Oracle数据库，599
+
+# Otherside AI，190
 
 ## P
 
-PaaS（平台即服务），622
-代码打包
+# PaaS（平台即服务），622
+
+# 代码打包
+
 - Auto-Py-To-Exe，636–637
 - cx_Freeze，637
 - Cython，638–639
@@ -21684,396 +23333,752 @@ PaaS（平台即服务），622
 - Py2Exe，636
 - Pyinstaller，635
 
-PaddleHub，神经风格迁移，482–483
-PaddlePaddle
+# PaddleHub，神经风格迁移，482–483
+
+# PaddlePaddle
+
 - 背景减除与，423–425
 - 神经风格迁移，480
-Pandas，28
-Paperspace Gradient，32
-PCA（主成分分析），70–73
-期望膨胀的峰值（技术成熟度曲线），9
-个人助手开源项目，541
+
+# Pandas，28
+
+# Paperspace Gradient，32
+
+# PCA（主成分分析），70–73
+
+
+
+# 期望膨胀的峰值（技术成熟度曲线），9
+
+# 个人助手开源项目，541
+
 - Gluon动作检测，461
-Philosopher AI，190
+
+# Philosopher AI，190
+
 - 人体姿态检测，433
-PIFuHD项目，478–479
+
+# PIFuHD项目，478–479
+
 - 人体姿态估计，433
-Pike, Rob，26
+
+# Pike, Rob，26
+
 - 关键点，433
-PIL库，274
+
+# PIL库，274
+
 - MPII人体姿态数据集，434
-PIP，647
+
+# PIP，647
+
 - 透视n点问题，433
-Pitts, Walter，120
+
+# Pitts, Walter，120
+
 - 手语检测，452–453
-Pix2Pix，474–475
+
+# Pix2Pix，474–475
+
 - VGG姿态数据集，434
-PixelLib
+
+# PixelLib
+
 - PoseNet，人体姿态检测，456–457
+
 - 背景减除与，425–426
+
 - PostgreSQL数据库，599
+
 - 图像分割与，389–394
+
 - 语用分析，NLP，492
-生产力的平台期（技术成熟度曲线），9
-预测性维护分析，580–583
-绘图，40
-预测性维护工具箱（MATLAB），26
-PLS（偏最小二乘法）
+
+# 生产力的平台期（技术成熟度曲线），9
+
+# 预测性维护分析，580–583
+
+# 绘图，40
+
+# 预测性维护工具箱（MATLAB），26
+
+# PLS（偏最小二乘法）
+
 - 打印语句，35
+
 - 回归，554–563
+
 - 编程语言流行度，27
+
 - 化学计量学，555
-Project Malmo，95
-姿态检测，433
+
+# Project Malmo，95
+
+# 姿态检测，433
+
 - PULSE（通过生成模型的潜在空间探索进行照片上采样），475
+
 - 人体姿态检测
+
     - Gluon，455–456
+
     - Py2app，636
+
     - MediaPipe，459–460
+
     - Py2Exe，636
+
     - ML5JS，457–459
+
     - PyAudio库，517–518
+
     - OpenCV，455
+
     - PyCaret，109
+
     - OpenPose，454–455
+
     - 演示，110
+
     - PoseNet，456–457
+
     - PyCharm，30
+
     - 剑桥-帝国理工APE（动作-姿态-估计）数据集，434
+
     - Pyforms，301
+
     - COCO关键点挑战，434
+
     - Pyinstaller，635
+
     - 手势
+
         - PyQt，301
+
         - OpenCV与，434–452
+
         - Pyramid，301
+
         - TensorFlow.js，452–453
+
         - PySimpleGUI，288–300
+
         - 人体活动检测
+
             - 跑步，290–291
+
             - Action AI，461
-PySimpleGUI-COVID19项目，588
-Python
+
+# PySimpleGUI-COVID19项目，588
+
+# Python
+
 - 下载，28
+
 - IDLE（集成开发与学习环境），28
+
 - 编辑器，29
+
 - shell，29
+
 - 安装，28–29
+
 - 开源框架，25
+
 - SciPy库
+
     - iPython，28
+
     - Jupyter，28
+
     - Matplotlib，28
+
     - Nose，28
+
     - Numpy，28
+
     - Pandas，28
+
     - SciPy，28
+
     - SymPy，28
+
 - van Rossum, Guido，27
-Python数据库，SQLite3，601
-Python GTK+ 3，301
-PyTorch（Facebook），25，48
-Pywevbiiew，301
+
+# Python数据库，SQLite3，601
+
+# Python GTK+ 3，301
+
+# PyTorch（Facebook），25，48
+
+# Pywevbiiew，301
 
 ## Q
 
-QDA（二次判别分析），69
-QGNNs（量子图神经网络），192
-Qiskit，654
-QLDB（量子账本数据库），609–610
-Q学习
+# QDA（二次判别分析），69
+
+# QGNNs（量子图神经网络），192
+
+# Qiskit，654
+
+# QLDB（量子账本数据库），609–610
+
+# Q学习
+
 - 矩阵，96–97
+
 - Q_Utils.py，98–99
+
 - 状态，95
-Quandl，46
-量子AI，653–657
+
+# Quandl，46
+
+# 量子AI，653–657
+
 - IBM Quantum Composer，654
+
 - 量子计算机，653
-问答
+
+# 问答
+
 - J.A.R.V.I.S.，534–540
+
 - Transformers，532–535
 
 ## R
 
-R编程语言，26
-随机森林，76–77
-树莓派，649–651
-基于树莓派的AI，13
-RBF（径向基函数），547
-R-CNNs（基于区域的卷积神经网络），338–339
+# R编程语言，26
+
+# 随机森林，76–77
+
+# 树莓派，649–651
+
+# 基于树莓派的AI，13
+
+# RBF（径向基函数），547
+
+# R-CNNs（基于区域的卷积神经网络），338–339
+
 - Fast R-CNN，339
+
 - Faster R-CNN，339
+
 - Mask R-CNN，339
+
 - Mesh R-CNN，339
-RDA（正则化判别分析），69
-回归，544–545
+
+# RDA（正则化判别分析），69
+
+# 回归，544–545
+
 - KerasClassifier，589–593
+
 - KerasRegressor，593–598
+
 - 线性回归，545–547
+
 - PLS（偏最小二乘法）回归，554–563
+
 - SVR（支持向量回归），547–554
-回归
+
+# 回归
+
 - 最小二乘拟合，80
+
 - 逻辑回归，81–82
+
 - 非线性回归，81
-强化学习工具箱（MATLAB），26
-ResNet，119，125
-资源，19–21
-视网膜病变，229
-RL（强化学习），55，93–95
+
+# 强化学习工具箱（MATLAB），26
+
+# ResNet，119，125
+
+# 资源，19–21
+
+# 视网膜病变，229
+
+# RL（强化学习），55，93–95
+
 - DDPG（深度确定性策略梯度），94
+
 - DeepMind Lab与，95
+
 - DQN（深度Q网络），94
+
 - 环境，94
+
 - 游戏，94
+
 - 自然语言处理，95
+
 - OpenAI Gym，95
+
 - 策略，94
+
 - Project Malmo，95
+
 - Q学习，95–102
+
 - 奖励，94
+
 - 机器人学，94
+
 - SARSA（状态-动作-奖励-状态-动作），94
+
 - 状态，94
+
 - 价值，94
-RNNs（循环神经网络），173
+
+# RNNs（循环神经网络），173
+
 - GRU（门控循环单元），174
+
 - LSTM（长短期记忆网络），174，176–183
+
 - 多对多，174
+
 - 多对一，174
+
 - NLKT（自然语言工具包），183–187
+
 - NLP（自然语言处理），183–187
+
 - 一对多，174
+
 - 一对一，174
+
 - 普通RNN，175–176
-ROIs（感兴趣区域），338
-Rosenblatt, Frank，14，122
-RSNA颅内出血，231–232
-RUL（剩余使用寿命），580–583
-Rutter, Brad，14
+
+# ROIs（感兴趣区域），338
+
+# Rosenblatt, Frank，14，122
+
+# RSNA颅内出血，231–232
+
+# RUL（剩余使用寿命），580–583
+
+# Rutter, Brad，14
 
 ## S
 
-SaaS（软件即服务），622
-Sabour, Sara，164
-Samuel, Arthur，6，54
-Santander客户交易预测挑战，584–585
-SARSA（状态-动作-奖励-状态-动作），94
-Scikit-image，49
-Scikit-image库，分水岭图像分割，396–405
-Scikit-Learn，25
-SciPy，28
-SciPy库
-- iPython，28
-- Jupyter，28
-- Matplotlib，28
-- Nose，28
-- Numpy，28
-- Pandas，28
-- SciPy，28
-- SymPy，28
-季节性趋势分析，573–576
-Sedol, Lee，15
-选择，35
-语义分析，NLP，492
-半监督机器学习，54–55
-- 聚类，91
-- 连续性，91
-- 生成模型，92
-- 基于图的方法，92
-- 启发式方法，92
-- 互联网内容分类，92
-- 低密度分离，92
-- 流形，91
-- 蛋白质序列分类，92
-- 语音分析，92
-感觉神经元，121
-SEQUEL（结构化英语查询语言），599
-序列化，68
-SHARK库，25
-孪生网络，301
-孪生神经网络，161–163
-手语检测，452–453
-Simon, Herbert，6
-Simonyan, Karen，119
-Simple AI Chatbot，541
-Simple_Faceswap，315–322
-Siri，4
-皮肤癌图像，227–228
-SkinVision，227
-启蒙的斜坡（技术成熟度曲线），9
-软件工具，24–27
-胞体，120
-声音分析，576
-- CRP（交叉递归图），577
-- HAR（人体活动识别），声音分析，576
-- MFCCs（梅尔频率倒谱系数），577
-- SoundDevice库，577
-- STFT（短时傅里叶变换），578
-SoundDevice库，577
-SpaCy，493
-- 库安装，494–495
-语音转文本，NLP文本生成，517–521
-Spotify，4
-Spyder，30
-SQL（结构化查询语言），599
-SQL数据库，599
-- Microsoft SQL Server数据库，599
-- MySQL数据库，599
-- NoSQL比较，599
-- Oracle数据库，599
-- PostgreSQL数据库，599
-- SQLite3，601
-SSD（单次检测器），340–341
-标准输出，34
-斯坦福大学，AI资源，19
-AI现状报告（剑桥），17
-统计NLP，492
-统计与机器学习工具箱（MATLAB），26
-Statsmodel库，82–83
-STL，574
+# SaaS（软件即服务），622
 
-STFT（短时傅里叶变换），578
-STL（季节性、趋势、低通），573–574
-股票价格数据，563–565
-股票价格预测，565–573
-StyleGAN，469–474
-Sublime Text，30
-超级AI（超级智能），11
-SuperGlue，192
-监督式机器学习，54
-分类
+# Sabour, Sara，164
+
+# Samuel, Arthur，6，54
+
+# Santander客户交易预测挑战，584–585
+
+# SARSA（状态-动作-奖励-状态-动作），94
+
+# Scikit-image，49
+
+# Scikit-image库，分水岭图像分割，396–405
+
+# Scikit-Learn，25
+
+# SciPy，28
+
+# SciPy库
+
+- iPython，28
+
+- Jupyter，28
+
+- Matplotlib，28
+
+- Nose，28
+
+- Numpy，28
+
+- Pandas，28
+
+- SciPy，28
+
+- SymPy，28
+
+# 季节性趋势分析，573–576
+
+# Sedol, Lee，15
+
+# 选择，35
+
+# 语义分析，NLP，492
+
+# 半监督机器学习，54–55
+
+- 聚类，91
+
+- 连续性，91
+
+- 生成模型，92
+
+- 基于图的方法，92
+
+- 启发式方法，92
+
+- 互联网内容分类，92
+
+- 低密度分离，92
+
+- 流形，91
+
+- 蛋白质序列分类，92
+
+- 语音分析，92
+
+# 感觉神经元，121
+
+# SEQUEL（结构化英语查询语言），599
+
+# 序列化，68
+
+# SHARK库，25
+
+# 孪生网络，301
+
+# 孪生神经网络，161–163
+
+# 手语检测，452–453
+
+# Simon, Herbert，6
+
+# Simonyan, Karen，119
+
+# Simple AI Chatbot，541
+
+# Simple_Faceswap，315–322
+
+# Siri，4
+
+# 皮肤癌图像，227–228
+
+# SkinVision，227
+
+# 启蒙的斜坡（技术成熟度曲线），9
+
+# 软件工具，24–27
+
+# 胞体，120
+
+# 声音分析，576
+
+- CRP（交叉递归图），577
+
+- HAR（人体活动识别），声音分析，576
+
+- MFCCs（梅尔频率倒谱系数），577
+
+- SoundDevice库，577
+
+- STFT（短时傅里叶变换），578
+
+# SoundDevice库，577
+
+# SpaCy，493
+
+- 库安装，494–495
+
+# 语音转文本，NLP文本生成，517–521
+
+# Spotify，4
+
+# Spyder，30
+
+# SQL（结构化查询语言），599
+
+# SQL数据库，599
+
+- Microsoft SQL Server数据库，599
+
+- MySQL数据库，599
+
+- NoSQL比较，599
+
+- Oracle数据库，599
+
+- PostgreSQL数据库，599
+
+- SQLite3，601
+
+# SSD（单次检测器），340–341
+
+# 标准输出，34
+
+# 斯坦福大学，AI资源，19
+
+# AI现状报告（剑桥），17
+
+# 统计NLP，492
+
+# 统计与机器学习工具箱（MATLAB），26
+
+# Statsmodel库，82–83
+
+# STL，574
+
+# STFT（短时傅里叶变换），578
+
+# STL（季节性、趋势、低通），573–574
+
+# 股票价格数据，563–565
+
+# 股票价格预测，565–573
+
+# StyleGAN，469–474
+
+# Sublime Text，30
+
+# 超级AI（超级智能），11
+
+# SuperGlue，192
+
+# 监督式机器学习，54
+
+# 分类
+
     类别，55
+
     特征，55
+
     参数，55
-朴素贝叶斯分类，67–69
-回归
+
+# 朴素贝叶斯分类，67–69
+
+# 回归
+
     最小二乘拟合，80
+
     逻辑回归，81–82
+
     非线性回归，81
-Scikit-Learn数据集，56
-支持向量机，56
+
+# Scikit-Learn数据集，56
+
+# 支持向量机，56
+
     混淆矩阵，66–67
-支持向量机（SVM），56
-Sutskever, Ilya，15，118
-SVM（支持向量机），7，338
+
+# 支持向量机（SVM），56
+
+# Sutskever, Ilya，15，118
+
+# SVM（支持向量机），7，338
+
     分类，57–58
+
     数据点，57
+
     鸢尾花数据集，58–59
+
     教程，57
-Svm2.py，60
-Svm3.py程序，60
-Svm4.py，61–62
-SVR（支持向量回归），547–554
-SwiftKey，4
-Switch Transformer，17
-符号NLP，492
-SymPy，28
-句法分析，NLP，492
-Szegedy, Christian，119
+
+# Svm2.py，60
+
+# Svm3.py程序，60
+
+# Svm4.py，61–62
+
+# SVR（支持向量回归），547–554
+
+# SwiftKey，4
+
+# Switch Transformer，17
+
+# 符号NLP，492
+
+# SymPy，28
+
+# 句法分析，NLP，492
+
+# Szegedy, Christian，119
 
 ## T
 
-tanh，175–176
-技术奇点，11
-技术成熟度曲线（炒作周期），9
-TensorFlow（谷歌），25，47
-TensorFlow.js，手势检测，452–453
-TensorFlow.js Facemesh，331
-文本分析工具箱（MATLAB），26
-文本生成，NLP，510–515
+# tanh，175–176
+
+# 技术奇点，11
+
+# 技术成熟度曲线（炒作周期），9
+
+# TensorFlow（谷歌），25，47
+
+# TensorFlow.js，手势检测，452–453
+
+# TensorFlow.js Facemesh，331
+
+# 文本分析工具箱（MATLAB），26
+
+# 文本生成，NLP，510–515
+
     语音转文本，517–521
+
     文本转语音，515–517
-文本转语音，NLP文本生成，515–517
-TextBlob，494
-纺织品缺陷检测数据集，584
-TextPad，30
-Thompson, Ken，26
-时间序列分析
+
+# 文本转语音，NLP文本生成，515–517
+
+# TextBlob，494
+
+# 纺织品缺陷检测数据集，584
+
+# TextPad，30
+
+# Thompson, Ken，26
+
+# 时间序列分析
+
     季节性趋势分析，573–576
+
     声音分析，576–580
+
     股票价格数据，563–565
+
     股票价格预测，565–573
+
     Streamlit库，569–573
-TinyML，648–649
-Tkinter，300
-Toon, Nigel，24
-TPOT（基于树的管道优化工具），106
-TPU（张量处理单元），613，618
+
+# TinyML，648–649
+
+# Tkinter，300
+
+# Toon, Nigel，24
+
+# TPOT（基于树的管道优化工具），106
+
+# TPU（张量处理单元），613，618
+
     与CPU和GPU的比较，620
+
     Google Colab，619
+
     硬件，613
+
     制造商，621
-迁移学习，262
-Transformer模型
+
+# 迁移学习，262
+
+# Transformer模型
+
     ALBERT，187–189
+
     BERT（来自Transformer的双向编码器表示），187–189
+
     GPT-3（生成式预训练Transformer），189–190
+
     Switch Transformer，190–191
-Transformer模型，GPT-2（生成式预训练Transformer 2），534
-TransmogrifAI，107
-幻灭低谷（炒作周期），9
-Turing, Alan，5，14
-图灵测试（模仿游戏），5–6
-孪生神经网络，162
+
+# Transformer模型，GPT-2（生成式预训练Transformer 2），534
+
+# TransmogrifAI，107
+
+# 幻灭低谷（炒作周期），9
+
+# Turing, Alan，5，14
+
+# 图灵测试（模仿游戏），5–6
+
+# 孪生神经网络，162
 
 ## U
 
-UCI机器学习库，45
-UI（用户界面），640
-UK Data Service，47
-UMSkinCheck，227
-U-Net，152–157
+# UCI机器学习库，45
+
+# UI（用户界面），640
+
+# UK Data Service，47
+
+# UMSkinCheck，227
+
+# U-Net，152–157
+
     Keras U-Net，155–156
-无监督式机器学习，54
+
+# 无监督式机器学习，54
+
     K-means聚类，89–91
-US Data.Gov，46
-US Healthcare Data，46
+
+# US Data.Gov，46
+
+# US Healthcare Data，46
 
 ## V
 
-van Rossum, Guido，27
-标准RNN，175–176
-Vapnik, Vladimir Naumovich，57
-变量，34–35
-VGG（视觉几何组），119，125
-Viola, Paul，266
-VM（虚拟机），622
-VS Code（Visual Studio Code），31
+# van Rossum, Guido，27
+
+# 标准RNN，175–176
+
+# Vapnik, Vladimir Naumovich，57
+
+# 变量，34–35
+
+# VGG（视觉几何组），119，125
+
+# Viola, Paul，266
+
+# VM（虚拟机），622
+
+# VS Code（Visual Studio Code），31
 
 ## W
 
-分水岭图像分割，396–405
-WaveNet，487
-基于Web的AI
+# 分水岭图像分割，396–405
+
+# WaveNet，487
+
+# 基于Web的AI
+
     Django，629
+
     Flask，629–634
+
     ML5.js库，634
+
     Streamlit，634
+
     TensorFlow.js库，634
-基于Web的人脸检测，换脸，322–334
-基于Web的图像分类，233–234
+
+# 基于Web的人脸检测，换脸，322–334
+
+# 基于Web的图像分类，233–234
+
     Streamlit库，234–242
+
     部署，249–250
+
     GitHub与，248–249
+
     网络摄像头与，242–248
-网络摄像头，206–207
+
+# 网络摄像头，206–207
+
     焦距，379
-Weka，25
-while循环，36
-Wit.Ai，540
-Wolf, Helen Chan，266
-Wolfram MathWorld，81
-世界银行开放数据，47
-WxPython，300
+
+# Weka，25
+
+# while循环，36
+
+# Wit.Ai，540
+
+# Wolf, Helen Chan，266
+
+# Wolfram MathWorld，81
+
+# 世界银行开放数据，47
+
+# WxPython，300
 
 ## X–Y–Z
 
-Xilinx，24
-XPlenty，600
-YOLO（你只看一次），125，339
-YOLOv4，目标跟踪与，386–389
-Zisserman, Andrew，119
+# Xilinx，24
+
+# XPlenty，600
+
+# YOLO（你只看一次），125，339
+
+# YOLOv4，目标跟踪与，386–389
+
+# Zisserman, Andrew，119
 
 # WILEY 最终用户许可协议
 

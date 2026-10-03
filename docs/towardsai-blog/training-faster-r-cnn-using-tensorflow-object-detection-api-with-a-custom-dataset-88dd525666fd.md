@@ -1,3 +1,4 @@
+
 # 使用 TensorFlow 的对象检测 API 和自定义数据集训练更快的 R-CNN
 
 > 原文：<https://pub.towardsai.net/training-faster-r-cnn-using-tensorflow-object-detection-api-with-a-custom-dataset-88dd525666fd?source=collection_archive---------0----------------------->
@@ -25,7 +26,9 @@ R 最近，对象检测从其当前状态继续发展，并且由于其技术，
 由于计算机视觉和其初级结构中的 [**深度学习**](https://news.towardsai.net/dl) 基础，CNN 通过将我们指定的过滤器移动到图像上来逐步获得不同的输出层。
 
 > “我们可以建立一个更加光明的未来，在这个未来，人类可以利用人工智能的能力摆脱卑微的工作。”
+
 > 
+
 > ~吴恩达
 
 # 什么是更快的 R-CNN？
@@ -67,15 +70,25 @@ TensorFlow 的对象检测应用程序接口(API)用作创建深度学习神经�
 ## **我们安装所需的库📣**
 
 *   Protobuf 3.0.0
+
 *   Python-tk
+
 *   枕头 1.0
+
 *   Lxml
+
 *   tf Slim(包含在`tensorflow/models/research/`结账中)
+
 *   Jupyter 笔记本
+
 *   Matplotlib
+
 *   张量流(> = 1.12.0)
+
 *   Cython
+
 *   上下文库 2
+
 *   可可 API
 
 📌TensorFlow 提供的模型链接和用于物体检测的物体检测 API 文件可以在 [**Github**](https://github.com/tensorflow/models) 上找到。
@@ -105,6 +118,7 @@ conda install tensorflow-gpu==1.15.0
 Protobuf 文件是数据传输所需的协议文件。
 
 > 协议缓冲区是一种语言中立、平台中立的可扩展机制，用于序列化结构化数据。
+
 > —谷歌开发者[7]
 
 ```
@@ -192,6 +206,7 @@ python setup.py buildpython setup.py install
 图 11:来自 PASCAL VOC 公共数据集的对象检测|来源:Dong 等人在代码为[ [8](https://paperswithcode.com/dataset/pascal-voc) 的论文中的公共数据集。
 
 > PASCAL 视觉对象类(VOC) 2012 数据集包含 20 个对象类别，包括车辆、家庭、动物和其他:飞机、自行车、船、公共汽车、汽车、摩托车、火车、瓶子、椅子、餐桌、盆栽植物、沙发、电视/显示器、鸟、猫、牛、狗、马、羊和人。该数据集中的每个图像都有像素级分割注释、边界框注释和对象类注释。
+
 > —帕斯卡 VOC [8]
 
 在此步骤中，用于测试和训练文件夹的数据必须移动到`models/research/object_detection/` 图像目录。
@@ -252,35 +267,37 @@ python generate_tfrecord.py --csv_input=images/train_labels.csv --image_dir=imag
 
 *   **第 106 行:**写微调检查点
 
+
+
 ![](img/7b870c072fae03267b32095c98fd8f97.png)
 
-图 18:编写我们的检查点。
+图 18：编写我们的检查点。
 
-*   **第 123 行:**写入 train.record 路径的输入路径
+* **第 123 行：** 写入 `train.record` 路径的输入路径
 
 ![](img/0be4e2941595be8792afd863dbdf8bae.png)
 
-*   **第 130 行:**将测试图像的数量写入`models/research/images/test`文件夹
+* **第 130 行：** 将测试图像的数量写入 `models/research/images/test` 文件夹
 
 ![](img/fa4dfa5933c2a5377832ff41c8284ec8.png)
 
-图 19:统计我们的图像。
+图 19：统计我们的图像。
 
-*   **第 135 行:**写 test.record 路径的输入路径
+* **第 135 行：** 写 `test.record` 路径的输入路径
 
 ![](img/16c28b89ef9b2390c546218fac7bc384.png)
 
-图 20:编写测试记录的输入路径。
+图 20：编写测试记录的输入路径。
 
-*   **第 137 行:**编写我们的标签映射路径
+* **第 137 行：** 编写我们的标签映射路径
 
 ![](img/227c64a99703af3920571677ea50e4e9.png)
 
-图 21:编写我们的标签映射路径。
+图 21：编写我们的标签映射路径。
 
-## 第十一步。使用 train.py 文件训练模型
+## 第十一步：使用 `train.py` 文件训练模型
 
-训练前的`models/research/object_detection/inference_graph`文件夹必须是空的。从开始训练开始，在`models/research/object_detection`目录下运行下面的命令。
+训练前的 `models/research/object_detection/inference_graph` 文件夹必须是空的。从开始训练开始，在 `models/research/object_detection` 目录下运行下面的命令。
 
 ```
 python train.py --logtostderr --train_dir=training/ --pipeline_config_path=training/faster_rcnn_inception_v2_pets.config
@@ -290,36 +307,36 @@ python train.py --logtostderr --train_dir=training/ --pipeline_config_path=train
 
 ![](img/663ff51a21ce976a5d0c629d4f9b09d4.png)
 
-图 22:我们模型训练的开始。
+图 22：我们模型训练的开始。
 
-## 步骤 12:使用 export_inference_graph.py 测试结果的推理图阶段
+## 步骤 12：使用 `export_inference_graph.py` 测试结果的推理图阶段
 
-在命令的 XXXX 部分写下在推理图目录中创建的最后一个`model.ckpt`模型的编号。例如，由于训练而创建的模型的编号可以被分配为“0”，如下所示。
+在命令的 `XXXX` 部分写下在推理图目录中创建的最后一个 `model.ckpt` 模型的编号。例如，由于训练而创建的模型的编号可以被分配为“0”，如下所示。
 
 ![](img/9b09720420e4e5258209bb6abeeca168.png)
 
-图 23:推理图阶段。
+图 23：推理图阶段。
 
 ```
 python export_inference_graph.py --input_type image_tensor --pipeline_config_path training/faster_rcnn_inception_v2_pets.config --trained_checkpoint_prefix training/model.ckpt-XXXX --output_directory inference_graph
 ```
 
-在编写 Python 代码时，当在终端中键入 idle 时，会出现 idle 屏幕。
+在编写 Python 代码时，当在终端中键入 `idle` 时，会出现 `idle` 屏幕。
 
 ![](img/b105aa071b0c9fcf9cf3daac6ed73e30.png)
 
-图 24:空闲屏幕。
+图 24：空闲屏幕。
 
-选择文件/打开…从左上角的闲置。从打开的屏幕中选择目录`models/research/object_detection`中的 Object_detection_image.py 文件。
+选择文件/打开…从左上角的闲置。从打开的屏幕中选择目录 `models/research/object_detection` 中的 `Object_detection_image.py` 文件。
 
-这里有两个选择。我们可以在 object_detection_image.py 文件中设置测试文件夹的路径，也可以把我们要测试的图像移到`models/research/object_detection`目录下。
+这里有两个选择。我们可以在 `object_detection_image.py` 文件中设置测试文件夹的路径，也可以把我们要测试的图像移到 `models/research/object_detection` 目录下。
 
-## **提示🗝️**
+## 提示🗝️
 
-这里，通过将所需图像移动到测试`models/research/object_detection`目录来执行操作。
+这里，通过将所需图像移动到测试 `models/research/object_detection` 目录来执行操作。
 
 ```
-IMAGE_NAME = ‘yourtestimagename.JPG’
+IMAGE_NAME = 'yourtestimagename.JPG'
 ```
 
 写下物体探测器可以识别的类别数量。
@@ -328,13 +345,13 @@ IMAGE_NAME = ‘yourtestimagename.JPG’
 NUM_CLASSES = 1
 ```
 
-**按 F5 运行模块:**
+**按 F5 运行模块：**
 
 ![](img/2e4333bebfae187d48c3ee0058f30ca4.png)
 
-图 25:运行模块后。来源:PASCAL 视觉对象类挑战，公共数据集[ [9](http://host.robots.ox.ac.uk/pascal/VOC/voc2010/) ]
+图 25：运行模块后。来源：PASCAL 视觉对象类挑战，公共数据集 [ [9](http://host.robots.ox.ac.uk/pascal/VOC/voc2010/) ]
 
-**免责声明:**本文所表达的观点均为作者个人观点，不代表与作者(直接或间接)相关的任何公司的观点。这项工作并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
+**免责声明：** 本文所表达的观点均为作者个人观点，不代表与作者（直接或间接）相关的任何公司的观点。这项工作并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
 
 **除非另有说明，所有图片均来自作者。**
 
@@ -342,27 +359,27 @@ NUM_CLASSES = 1
 
 # 进一步阅读
 
-[](/support-vector-machine-svm-introduction-machine-learning-8c56b7da63f1) [## 支持向量机(SVM)简介—机器学习
+[](/support-vector-machine-svm-introduction-machine-learning-8c56b7da63f1) [## 支持向量机（SVM）简介—机器学习
 
-### 介绍机器学习中的支持向量机(SVM ),以及它们在有监督的最大似然学习中的作用，并举例说明
+### 介绍机器学习中的支持向量机（SVM），以及它们在有监督的最大似然学习中的作用，并举例说明
 
 pub.towardsai.net](/support-vector-machine-svm-introduction-machine-learning-8c56b7da63f1) [](/diving-into-data-pipelines-b2eb1b8a4923) [## 深入数据管道——数据工程的基础
 
 ### 数据管道介绍。如何，什么，什么时候，为什么？
 
-pub.towardsai.net](/diving-into-data-pipelines-b2eb1b8a4923) [](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-basics-ml-ec6756d3e0ac) [## k 近邻(KNN)算法教程—机器学习基础
+pub.towardsai.net](/diving-into-data-pipelines-b2eb1b8a4923) [](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-basics-ml-ec6756d3e0ac) [## k 近邻（KNN）算法教程—机器学习基础
 
-### 潜入 K-最近邻，一个基本的经典机器学习(ML)算法
+### 潜入 K-最近邻，一个基本的经典机器学习（ML）算法
 
-pub.towardsai.net](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-basics-ml-ec6756d3e0ac) 
+pub.towardsai.net](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-basics-ml-ec6756d3e0ac)
 
 # 参考
 
-[1]“更快的 R-CNN:下现代物体探测的兔子洞| Tryolabs 博客”。2021.Tryolabs.Com。[https://tryo labs . com/blog/2018/01/18/faster-r-CNN-down-the-rabbit-hole-of-modern-object-detection/。](https://tryolabs.com/blog/2018/01/18/faster-r-cnn-down-the-rabbit-hole-of-modern-object-detection/.)
+[1]“更快的 R-CNN：下现代物体探测的兔子洞| Tryolabs 博客”。2021.Tryolabs.Com。[https://tryo labs . com/blog/2018/01/18/faster-r-CNN-down-the-rabbit-hole-of-modern-object-detection/。](https://tryolabs.com/blog/2018/01/18/faster-r-cnn-down-the-rabbit-hole-of-modern-object-detection/.)
 
-[2]任、、、何、罗斯·吉希克和。2015.“更快的 R-CNN:用区域提议网络实现实时目标检测”。Arxiv.Org。https://arxiv.org/abs/1506.01497.
+[2]任、、、何、罗斯·吉希克和。2015.“更快的 R-CNN：用区域提议网络实现实时目标检测”。Arxiv.Org。https://arxiv.org/abs/1506.01497.
 
-[3]《少清人/更快 _Rcnn》。2021.Github。【https://github.com/ShaoqingRen/faster_rcnn. 
+[3]《少清人/更快 _Rcnn》。2021.Github。【https://github.com/ShaoqingRen/faster_rcnn.
 
 [4]“在自己的数据集上训练一个 Tensorflow 更快的 R-CNN 物体检测模型”。2020.Roboflow 博客。[https://blog . robo flow . com/training-a-tensor flow-faster-r-CNN-object-detection-model-on-your-own-dataset/。](https://blog.roboflow.com/training-a-tensorflow-faster-r-cnn-object-detection-model-on-your-own-dataset/.)
 
@@ -374,7 +391,7 @@ pub.towardsai.net](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-
 
 [8]《带代码的论文——PASCAL VOC 数据集》。2021.Paperswithcode.Com。[https://paperswithcode.com/dataset/pascal-voc.](https://paperswithcode.com/dataset/pascal-voc.)
 
-[9]“2010 年帕斯卡视觉对象类挑战赛(VOC2010)”。2021.host . robots . ox . AC . uk[http://host.robots.ox.ac.uk/pascal/VOC/voc2010/.](http://host.robots.ox.ac.uk/pascal/VOC/voc2010/.)
+[9]“2010 年帕斯卡视觉对象类挑战赛（VOC2010）”。2021.host . robots . ox . AC . uk[http://host.robots.ox.ac.uk/pascal/VOC/voc2010/.](http://host.robots.ox.ac.uk/pascal/VOC/voc2010/.)
 
 [](https://ws.towardsai.net/shop) [## 店铺↓ |走向 AI
 

@@ -1,3 +1,4 @@
+
 # 模型评估的 ROC 和 AUC
 
 > 原文：<https://pub.towardsai.net/roc-and-auc-for-model-evaluation-2b4997ca6469?source=collection_archive---------0----------------------->
@@ -8,7 +9,7 @@
 
 作者图片
 
-ROC 或受试者操作特征曲线是评估二元或多类分类模型最常用的工具。与其他指标不同，它是基于类似 [**精确召回曲线**](/precision-recall-curve-26f9e7984add) 的预测分数而不是预测类别来计算的。在我之前的 [**帖子**](/precision-recall-curve-26f9e7984add) 中，精确召回曲线的重要性被强调为如何为多类分类绘图。
+ROC 或受试者操作特征曲线是评估二元或多类分类模型最常用的工具。与其他指标不同，它是基于类似 [精确召回曲线](/precision-recall-curve-26f9e7984add) 的预测分数而不是预测类别来计算的。在我之前的 [帖子](/precision-recall-curve-26f9e7984add) 中，精确召回曲线的重要性被强调为如何为多类分类绘图。
 
 为了理解 ROC 曲线，让我们通过参考混淆矩阵来快速刷新我们对二元分类问题中可能结果的记忆。
 
@@ -81,7 +82,7 @@ auc = roc_auc_score(y_test, y_pred_prob)
 print(auc)**Output:** 0.9727017262143718
 ```
 
-让我们看看如何使用 sklearn 库在随机分类数据集上绘制 ROC 曲线和计算 AUC 分数。
+让我们看看如何使用 `sklearn` 库在随机分类数据集上绘制 ROC 曲线和计算 AUC 分数。
 
 ```
 plt = RocCurveDisplay(fpr=fpr, tpr=tpr, roc_auc=auc)

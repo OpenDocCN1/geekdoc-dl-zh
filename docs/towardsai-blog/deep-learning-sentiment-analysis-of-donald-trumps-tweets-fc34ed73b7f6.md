@@ -1,3 +1,5 @@
+
+
 # 唐纳德·特朗普推文的深度学习情感分析
 
 > 原文：<https://pub.towardsai.net/deep-learning-sentiment-analysis-of-donald-trumps-tweets-fc34ed73b7f6?source=collection_archive---------1----------------------->
@@ -8,7 +10,7 @@
 
 作者图片
 
-众所周知，美利坚合众国第 46 任总统唐纳德·J·特朗普经常使用推特，从谴责他的政治对手到宣布他的政府实施的新措施。他对 Twitter 的争议性使用最终导致他的账户在 2021 年 1 月被暂停。在本文中，我们将尝试使用深度学习的情感分析来理解特朗普总统在 2012 年至 2021 年 1 月之间的推文[1]。本文中的代码写在两个独立的 Kaggle 笔记本中，链接在文章的末尾。
+众所周知，美利坚合众国第 46 任总统唐纳德·J·特朗普经常使用推特，从谴责他的政治对手到宣布他的政府实施的新措施。他对 `Twitter` 的争议性使用最终导致他的账户在 2021 年 1 月被暂停。在本文中，我们将尝试使用深度学习的情感分析来理解特朗普总统在 2012 年至 2021 年 1 月之间的推文[1]。本文中的代码写在两个独立的 `Kaggle` 笔记本中，链接在文章的末尾。
 
 # 设置
 
@@ -20,7 +22,7 @@
 pip install transformers
 ```
 
-首先，我们导入必要的库
+首先，我们导入必要的库。
 
 ```
 from transformers import pipeline
@@ -45,7 +47,7 @@ df = pd.read_csv('/kaggle/input/donald-trump-tweets-dataset/tweets.csv')
 
 作者图片
 
-我们使用 Pandas 的`.pipe()`函数将不同的函数依次应用于数据帧。
+我们使用 `Pandas` 的 `.pipe()` 函数将不同的函数依次应用于数据帧。
 
 本节的剩余部分将描述这些功能中的每一个。
 
@@ -63,7 +65,7 @@ df = (df
 
 **标准化列名**
 
-所有列名都改为小写
+所有列名都改为小写。
 
 ```
 def clean_column_names(df):
@@ -75,10 +77,10 @@ def clean_column_names(df):
 
 **清理推文内容**
 
-1.  删除推文中提到的网址
-2.  移除表情符号
-3.  删除多个空格
-4.  转义 HTML
+1. 删除推文中提到的网址
+2. 移除表情符号
+3. 删除多个空格
+4. 转义 `HTML`
 
 ```
 def _clean_tweet(text):
@@ -95,7 +97,7 @@ def _clean_tweet(text):
 
 **创建日期属性**
 
-每条 tweet 都有一个时间戳，我们可以从中提取日期属性，如年、月、星期几和一天中的小时。
+每条推文都有一个时间戳，我们可以从中提取日期属性，如年、月、星期几和一天中的小时。
 
 ```
 def get_date_attr(df):
@@ -111,7 +113,7 @@ def get_date_attr(df):
 
 **识别哈希标签**
 
-通过查找推文中的`#`符号来识别推文中出现的标签。该函数创建了一个名为`hashtags`的新列，其中标识的 hashtags 以列表格式存储。
+通过查找推文中的 `#` 符号来识别推文中出现的标签。该函数创建了一个名为 `hashtags` 的新列，其中标识的 `hashtags` 以列表格式存储。
 
 ```
 def _get_hashtag(text):
@@ -127,7 +129,7 @@ def _get_hashtag(text):
 
 **识别 Twitter 句柄**
 
-通过在推文中找到`@`符号来识别推文中提到的 twitter 句柄。该函数创建一个名为`handles_mentioned`的新列，其中标识的 Twitter 句柄以列表格式存储。
+通过在推文中找到 `@` 符号来识别推文中提到的 `Twitter` 句柄。该函数创建一个名为 `handles_mentioned` 的新列，其中标识的 `Twitter` 句柄以列表格式存储。
 
 ```
 def _get_mention_handle(text):
@@ -143,7 +145,7 @@ def _get_mention_handle(text):
 
 **格式标志**
 
-将 3 个指示器栏中的值分别从`t`和`f`重命名为`True`和`False`。
+将 3 个指示器栏中的值分别从 `t` 和 `f` 重命名为 `True` 和 `False`。
 
 ```
 def format_flags(df):
@@ -157,7 +159,7 @@ def format_flags(df):
 
 **识别转发**
 
-虽然数据带有`isretweet`标志列来识别该推文是否是转发，但仍有一些转发没有被正确标记。“RT @handle”格式通常放在推文的开头，表示推文被转发。我们使用这些信息来识别没有被正确标记的转发。
+虽然数据带有 `isretweet` 标志列来识别该推文是否是转发，但仍有一些转发没有被正确标记。“`RT @handle`”格式通常放在推文的开头，表示推文被转发。我们使用这些信息来识别没有被正确标记的转发。
 
 ```
 def get_retweets(df):
@@ -169,7 +171,7 @@ def get_retweets(df):
 
 **降记录**
 
-最后，我们删除了 2012 年之前的推文，转发推文，以及清理后不包含文本的推文。通常，这些推文只包含一个 URL、表情符号、提及或标签，没有任何其他内容。我们还会删除包含“@realDonaldTrump”的推文。这些推文提到了特朗普总统的把柄，但不是特朗普总统本人发的。
+最后，我们删除了 2012 年之前的推文、转发推文，以及清理后不包含文本的推文。通常，这些推文只包含一个 `URL`、表情符号、提及或标签，没有任何其他内容。我们还会删除包含“`@realDonaldTrump`”的推文。这些推文提到了特朗普总统的账号，但不是特朗普总统本人发的。
 
 ```
 def drop_tweets(df): df = (df
@@ -193,7 +195,7 @@ df.head()
 
 作者图片
 
-我们将列转换为列表，列表中的每个元素都是一条 tweet。
+我们将列转换为列表，列表中的每个元素都是一条推文。
 
 ```
 tweets = df['text'].to_list()
@@ -201,7 +203,7 @@ tweets = df['text'].to_list()
 
 # 情感分析模型管道
 
-让我们建立我们的情感分析管道。我们将使用`RoBERTa-Large`模型[2]，该模型经过微调，使用 15 个不同的数据集进行情感分析，其中包括短文本类推文。我们必须在“设备”参数中指定 GPU 设备 id，以便在 GPU 上运行推理。请注意，这里不涉及培训，我们只是使用一个微调的模型来执行推理。
+让我们建立我们的情感分析管道。我们将使用 `RoBERTa-Large` 模型[2]，该模型经过微调，使用 15 个不同的数据集进行情感分析，其中包括短文本类推文。我们必须在“设备”参数中指定 GPU 设备 id，以便在 GPU 上运行推理。请注意，这里不涉及训练，我们只是使用一个微调的模型来执行推理。
 
 ```
 sentiment = pipeline(task = 'sentiment-analysis',
@@ -210,7 +212,7 @@ sentiment = pipeline(task = 'sentiment-analysis',
                      device = 0)
 ```
 
-为了避免 CUDA 内存不足的问题，我们在 200 条 tweets 的较小批次中执行推理，并在最后连接结果
+为了避免 CUDA 内存不足的问题，我们在 200 条推文的较小批次中执行推理，并在最后连接结果。
 
 ```
 BATCH_SIZE = 200
@@ -222,7 +224,7 @@ df_results = pd.DataFrame(results)
 df = pd.concat([df,df_results], axis = 1)
 ```
 
-这是最终的数据帧现在的样子。`label`和`score`列是由情感模型提供的结果。
+这是最终的数据帧现在的样子。`label` 和 `score` 列是由情感模型提供的结果。
 
 ```
 df.head()
@@ -240,7 +242,7 @@ df.to_csv('/kaggle/working/donald-trump-tweets-sentiment.csv', index = False)
 
 # 词云
 
-让我们使用 WordCloud 库来可视化特朗普推文中的常用词(unigrams)。
+让我们使用 `WordCloud` 库来可视化特朗普推文中的常用词（unigrams）。
 
 ```
 import pandas as pd
@@ -265,12 +267,12 @@ df_tweets['hashtags'] = df_tweets['hashtags'].apply(lambda x: ast.literal_eval(x
 df_tweets['handles_mentioned'] = df_tweets['handles_mentioned'].apply(lambda x: ast.literal_eval(x))
 ```
 
-我们将基于 2 种不同的情绪极性(积极和消极)和 4 个不同的时间段创建 8 个不同的单词云。选择的时间段是
+我们将基于 2 种不同的情绪极性（积极和消极）和 4 个不同的时间段创建 8 个不同的词云。选择的时间段是：
 
-1.  2012 年至 2015 年:特朗普上台前
-2.  2016 年:特朗普正在竞选，并最终当选他的第一个任期
-3.  2017-2019:特朗普在任期间
-4.  2020-2021 年 1 月:特朗普正在竞选他的第二个任期
+1. 2012 年至 2015 年：特朗普上台前
+2. 2016 年：特朗普正在竞选，并最终当选他的第一个任期
+3. 2017-2019：特朗普在任期间
+4. 2020-2021 年 1 月：特朗普正在竞选他的第二个任期
 
 ```
 STOPWORDS.update({'will', 's'})
@@ -292,15 +294,15 @@ for start, end in year_range:
     plt.show()
 ```
 
-结果汇总如下。这些被频繁提及的话让我们看到了特朗普当时的想法。
+结果汇总如下。这些被频繁提及的词让我们看到了特朗普当时的想法。
 
 ![](img/8b27adff9a3981ecfc22738405a78aac.png)
 
 作者图片
 
-在这四个阶段中，积极情绪的最常见单字似乎相对稳定，主要是“谢谢”和“太好了”。然而，负面情绪的常见单词会随着时间而变化。
+在这四个阶段中，积极情绪的最常见单字似乎相对稳定，主要是“谢谢”和“太好了”。然而，负面情绪的常见词会随着时间而变化。
 
-在 2021-2015 年间，包含奥巴马总统名字和奥巴马医改的负面推文出现得相当频繁，可能是批评奥巴马总统的政府。以下是这类推文的一些例子。
+在 2012-2015 年间，包含奥巴马总统名字和奥巴马医改的负面推文出现得相当频繁，可能是批评奥巴马总统的政府。以下是这类推文的一些例子。
 
 ![](img/90dd691107e7ca5857984d376cea03dc.png)
 
@@ -328,11 +330,14 @@ summary_data['pct_isflagged'] = summary_data['isflagged'].apply(lambda x: round(
 summary_data['pct_isdeleted'] = summary_data['isdeleted'].apply(lambda x: round(x*100, 2))
 ```
 
-在 2012 年至 2021 年间，大约 60%的推文是正面的。
+在 2012 年至 2021 年间，大约 60% 的推文是正面的。
 
 ![](img/031a68f07cf98945e853eedf38a86bca.png)
 
 作者图片
+
+
+
 
 ```
 fig, ax = plt.subplots()
@@ -453,17 +458,23 @@ data.sort_values('tweet_pct_pos', ascending = True).loc[:, ['hashtags', 'id_nega
 在本文中，我们研究了以下内容:
 
 1.  使用来自拥抱脸的预训练模型来获得情绪极性，并在特朗普总统的推文中评分
+
 2.  创建单词云来可视化不同时间的高频单词
+
 3.  转发和收藏如何基于情感极性而有所不同
+
 4.  如何在推特上发布一天或一周的情绪变化
+
 5.  与不同标签和句柄相关联的 Tweet 情感
 
 包含代码的 Kaggle 笔记本可以在这里找到:
 
 *   [第一部分:使用预训练模型的情感分析推断](https://www.kaggle.com/edwintyh/donald-trump-s-tweets-sentiment-analysis-model)
+
 *   [第二部分:川普推文的数据分析](https://www.kaggle.com/edwintyh/donald-trump-s-tweets-sentiment-analysis)
 
 *   [加入灵媒](https://medium.com/@edwin.tan/membership)阅读更多这样的故事
+
 *   关注我获取更多类似的帖子
 
 # 参考

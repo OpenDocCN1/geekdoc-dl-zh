@@ -1,3 +1,4 @@
+
 # 用 Node.js 转录本地音频文件
 
 > 原文：<https://www.assemblyai.com/blog/uploading-files-to-assemblyai-using-node-js-and-javascript/>
@@ -10,7 +11,7 @@
 
 在这篇文章中，我们将通过引入文件上传功能来扩展我们在之前的[博客](https://www.assemblyai.com/blog/getting-started-with-speech-to-text-transcriptions-with-assemblyai-javascript-and-node-js?undefined)中创建的应用。
 
-### 先决条件
+## 先决条件
 
 *   一个免费的 [AssemblyAI 账户](https://app.assemblyai.com/)
 *   一个代码编辑器，比如 [VS 代码](https://code.visualstudio.com/?undefined)
@@ -19,7 +20,7 @@
 
 如果你想看完整的代码项目，可以从这个 [GitHub 库](https://github.com/AssemblyAI/nodejs-getting-started-stt/tree/upload-file?undefined)获得。
 
-### 设置克隆的存储库
+## 设置克隆的存储库
 
 如果您还没有完成上一篇博客中的教程，那么遵循那篇文章中的步骤可能是个好主意，即使您只是打算使用 GitHub 资源库中已完成的代码。
 
@@ -29,7 +30,7 @@
 cd transcribe
 ```
 
-‍Create 的一个新文件在`transcribe` 目录里面:
+在`transcribe`目录里面创建一个新文件：
 
 *如果使用 Windows:*
 
@@ -43,7 +44,7 @@ New-Item uploadFile.js
 touch uploadFile.js
 ```
 
-如果您还没有将 AssemblyAI API 密钥添加到。env "文件，那么现在就这样做。您可以在 [AssemblyAI 仪表板](https://app.assemblyai.com/)中找到您的 API 键，并将其作为值添加到变量中，如下所示:
+如果您还没有将 AssemblyAI API 密钥添加到`.env`文件中，那么现在就这样做。您可以在 [AssemblyAI 仪表板](https://app.assemblyai.com/)中找到您的 API 键，并将其作为值添加到变量中，如下所示:
 
 ```py
 ASSEMBLYAI_API_KEY = "YOUR_API_KEY"
@@ -149,7 +150,7 @@ fetch(url, params)
 }
 ```
 
-‍We 还处理 HTTP 请求期间发生的任何错误。
+我们还处理 HTTP 请求期间发生的任何错误。
 
 整个代码应该如下所示:
 
@@ -207,13 +208,13 @@ node uploadFile.js C:\Path\To\Audio\File.mp3
 node upload.js RETURNED_UPLOAD_URL
 ```
 
-‍This 命令应该将转录 ID 打印到屏幕上。复制 ID 并输入应用程序的最终命令。
+这个命令应该将转录 ID 打印到屏幕上。复制 ID 并输入应用程序的最终命令。
 
 ```py
 node download.js TRANSCRIPTION_ID
 ```
 
-‍If 你的转录准备好了，你的文本将被打印到命令行！
+如果你的转录准备好了，你的文本将被打印到命令行！
 
 ![Gif of the command line process described above](img/9818b62549f72dc31fdedad94af16964.png)
 

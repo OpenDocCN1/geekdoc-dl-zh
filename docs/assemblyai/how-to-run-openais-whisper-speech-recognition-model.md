@@ -1,20 +1,21 @@
+
 # 如何运行 OpenAI 的耳语语音识别模型
 
 > 原文：<https://www.assemblyai.com/blog/how-to-run-openais-whisper-speech-recognition-model/>
 
-昨天，OpenAI 发布了其 **[耳语](https://openai.com/blog/whisper/)** 语音识别模型。Whisper 加入了当今可用的其他开源语音到文本模型——如 [Kaldi](https://www.assemblyai.com/blog/kaldi-speech-recognition-for-beginners-a-simple-tutorial/) 、Vosk、wav2vec 2.0 等——并匹配语音识别的最先进结果。
+昨天，OpenAI 发布了其 **[耳语](https://openai.com/blog/whisper/)** 语音识别模型。`Whisper`加入了当今可用的其他开源语音到文本模型——如 [Kaldi](https://www.assemblyai.com/blog/kaldi-speech-recognition-for-beginners-a-simple-tutorial/) 、`Vosk`、`wav2vec 2.0`等——并匹配语音识别的最先进结果。
 
-在本文中，我们将学习如何**安装和运行 Whisper** ，我们还将对 Whisper 的**准确性**、**推理时间**和**运行成本**进行深入分析。
+在本文中，我们将学习如何**安装和运行 Whisper**，我们还将对 `Whisper`的**准确性**、**推理时间**和**运行成本**进行深入分析。
 
 ## 如何运行 OpenAI 的耳语
 
-在本节中，我们将学习如何安装和使用 Whisper。如果你已经开始使用 Whisper，你可以跳到 [Whisper 分析](#openai-whisper-analysis)或者更复杂的 [Whisper 高级用法](#whisper-advanced-usage)。
+在本节中，我们将学习如何安装和使用 `Whisper`。如果你已经开始使用 `Whisper`，你可以跳到 [Whisper 分析](#openai-whisper-analysis)或者更复杂的 [Whisper 高级用法](#whisper-advanced-usage)。
 
 ### 步骤 1:安装依赖项
 
-Whisper 需要 Python3.7+和 PyTorch 的最新版本(我们使用 PyTorch 1.12.1 没有问题)。如果你还没有的话，现在安装 [Python](https://www.python.org/downloads/) 和 [PyTorch](https://pytorch.org/get-started/locally/) 。
+`Whisper`需要 `Python3.7+`和 `PyTorch`的最新版本(我们使用 `PyTorch 1.12.1`没有问题)。如果你还没有的话，现在安装 [Python](https://www.python.org/downloads/) 和 [PyTorch](https://pytorch.org/get-started/locally/) 。
 
-Whisper 还需要一个音频处理库 [FFmpeg](https://ffmpeg.org/) 。如果您的机器上尚未安装 FFmpeg，请使用以下命令之一安装它。
+`Whisper`还需要一个音频处理库 [FFmpeg](https://ffmpeg.org/) 。如果您的机器上尚未安装 `FFmpeg`，请使用以下命令之一安装它。
 
 ```py
 # Linux
@@ -29,15 +30,15 @@ chco install ffmpeg
 
 其他详细信息
 
-MacOS 安装命令需要 [Homebrew](https://brew.sh/) ，Windows 安装命令需要 [Chocolatey](https://chocolatey.org/install) ，所以一定要根据需要安装其中一个工具。
+`MacOS`安装命令需要 [Homebrew](https://brew.sh/) ，`Windows`安装命令需要 [Chocolatey](https://chocolatey.org/install) ，所以一定要根据需要安装其中一个工具。
 
-最后，如果使用 Windows，请确保启用了开发人员模式。在您的系统设置中，导航到**隐私&安全>开发者**并打开顶部的拨动开关打开开发者模式(如果还没有打开的话)。
+最后，如果使用 `Windows`，请确保启用了开发人员模式。在您的系统设置中，导航到**隐私&安全>开发者**并打开顶部的拨动开关打开开发者模式(如果还没有打开的话)。
 
 ![](img/82100ad5cce13bec9a8354895e8252c1.png)
 
 ### 步骤 2:安装 Whisper
 
-现在我们准备安装 Whisper。打开命令行并执行以下命令来安装 Whisper:
+现在我们准备安装 `Whisper`。打开命令行并执行以下命令来安装 `Whisper`:
 
 ```py
 pip install git+https://github.com/openai/whisper.git 
@@ -47,7 +48,7 @@ pip install git+https://github.com/openai/whisper.git
 
 #### 命令行
 
-首先，我们将从命令行使用 Whisper。只需打开一个终端，导航到你的音频文件所在的目录。我们将使用一个名为`[audio.wav](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/master/gettysburg10.wav)`的文件，这是葛底斯堡演说的第一行。要转录这个文件，我们只需在终端中运行以下命令:
+首先，我们将从命令行使用 `Whisper`。只需打开一个终端，导航到你的音频文件所在的目录。我们将使用一个名为`[audio.wav](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/master/gettysburg10.wav)`的文件，这是葛底斯堡演说的第一行。要转录这个文件，我们只需在终端中运行以下命令:
 
 ```py
 whisper audio.wav
@@ -66,7 +67,7 @@ Detected language: english
 
 #### 计算机编程语言
 
-在 Python 中使用 Whisper 进行转录[非常容易。只需导入 whisper，指定一个型号，并转录音频。](https://github.com/openai/whisper/tree/5f8d4bcc254d4f3e833d353b4cd4454004f5b51a#python-usage)
+在 `Python`中使用 `Whisper`进行转录[非常容易。只需导入 whisper，指定一个型号，并转录音频。](https://github.com/openai/whisper/tree/5f8d4bcc254d4f3e833d353b4cd4454004f5b51a#python-usage)
 
 ```py
 import whisper
@@ -108,15 +109,15 @@ result = model.transcribe("audio.wav")
 
 ## OpenAI 耳语分析
 
-来自 [Whisper 论文](https://cdn.openai.com/papers/whisper.pdf) 的下图使用[单词错误率](https://www.assemblyai.com/blog/word-error-rate/) (WER)比较了 Whisper 与当前最先进的语音识别模型的准确性。如您所见，Whisper 报告实现了最先进的结果，这对于语音识别领域来说是一个令人兴奋的发展，尤其是考虑到 Whisper 是一个开源模型。
+来自 [Whisper 论文](https://cdn.openai.com/papers/whisper.pdf) 的下图使用[单词错误率](https://www.assemblyai.com/blog/word-error-rate/) (WER)比较了 `Whisper`与当前最先进的语音识别模型的准确性。如您所见，`Whisper`报告实现了最先进的结果，这对于语音识别领域来说是一个令人兴奋的发展，尤其是考虑到 `Whisper`是一个开源模型。
 
 ![](img/2f96e5b3f29545e123fa042065b089c4.png)
 
-虽然这些结果令人兴奋，但语音识别仍然是一个未解决的问题，尤其是非英语语言。下图报告了每种支持语言的 Whisper 单词错误率。虽然 Whisper 在几种罗曼语、德语、日语等语言上取得了最先进的效果，但在其他语言上的性能相对较差。
+虽然这些结果令人兴奋，但语音识别仍然是一个未解决的问题，尤其是非英语语言。下图报告了每种支持语言的 `Whisper`单词错误率。虽然 `Whisper`在几种罗曼语、德语、日语等语言上取得了最先进的效果，但在其他语言上的性能相对较差。
 
 ![](img/ede6d1480a578b1dcb208d86d8984d8d.png)
 
-Whisper word error rate as a function of language ([source](https://cdn.openai.com/papers/whisper.pdf))
+`Whisper` word error rate as a function of language ([source](https://cdn.openai.com/papers/whisper.pdf))
 
 下面我们看到语言的分布是单词错误率的函数。在上图中的 82 种语言中，50 种语言的单词错误率超过 20%，
 
@@ -124,9 +125,9 @@ Whisper word error rate as a function of language ([source](https://cdn.openai.c
 
 ### 轶事比较
 
-在组装时，我们的 API 由最先进的 Conformer-CTC 模型提供支持，该模型根据大约 100，000 小时的标记数据进行训练。为了探索 Whisper 的准确性，我们决定将 Whisper 与我们的模型进行几次并排比较。
+在组装时，我们的 API 由最先进的 `Conformer-CTC`模型提供支持，该模型根据大约 100，000 小时的标记数据进行训练。为了探索 `Whisper`的准确性，我们决定将 `Whisper`与我们的模型进行几次并排比较。
 
-首先，我们展示了来自 Whisper 公告帖子的微型机器示例的比较:
+首先，我们展示了来自 `Whisper`公告帖子的微型机器示例的比较:
 
 Micro Machines0:00/0:291×
 
@@ -174,31 +175,33 @@ Board of Directors Meeting0:00/2:391×
 
 我想宣布纽卡斯尔特许学校东区特许学校董事会召开特别联席会议。是 535。我想给东区特许学校的角色和出席者打电话。我们有斯图尔特先生、索耶先生、戈登医生、海尔先生、泰晤士女士、小牛肉先生、帕尔托女士、迪恩诺女士和汉弗莱先生。参加纽卡斯尔特许学校，我们有贝利医生，约翰逊女士，泰勒先生，麦克道尔先生，普雷斯顿先生和汉弗莱先生。我不相信有人在会议线上。由于我们的议程上没有公开的项目，我希望纽卡斯尔特许学校董事会会议的动议进入管理层讨论，讨论人事问题。我会提出动议。谢谢普雷斯顿先生。所有纽卡斯尔特许学校董事会成员赞成，请说赞成。赞成。赞成。有人反对吗？动议一致通过。我会问东区特许学校同样的问题。谢谢你，泰晤士先生。还有第二种吗？谢谢你，小牛肉先生。所有赞成的人，请说赞成。赞成。有人反对吗？好吧。因此，我们在 535 从公开会议转到执行会议。好了，我们回来了。好吧。现在是 715。我们又回到了公开会议。你只需要拿着我的手机。好吧。所以我们现在回到 715 的公开会议。他们正在进一步发展。然后我将支付纽卡斯尔特许学校的延期动议。谢谢你。还有第二种吗？谢谢你。所有赞成的，请说赞成。赞成。有人反对吗？特许学校停课了。我会像往常一样向东区特许学校提出同样的动议。谢谢你。泰晤士先生，米切尔先生，所有赞成的人，请说赞成。有人反对吗？动议通过。会议休会。非常感谢大家。
 
-正如我们所看到的，Whisper 表现非常好，是当今语音识别可用的最先进选项的一个极好的补充。
+正如我们所看到的，`Whisper`表现非常好，是当今语音识别可用的最先进选项的一个极好的补充。
 
 ### 耳语推理时间
 
-Whisper 有五种尺寸——微型、基本(默认)、小型、中型和大型——尺寸越来越精确。因此，大模型具有最好的准确性，并且是本文和上图中报告的基准中使用的模型。Whisper 在 CPU 和 GPU 上都可以使用；然而，当使用较大的模型时，推理时间在 CPU 上非常慢，所以建议只在 GPU 上运行它们。
+`Whisper`有五种尺寸——微型、基本(默认)、小型、中型和大型——尺寸越来越精确。因此，大模型具有最好的准确性，并且是本文和上图中报告的基准中使用的模型。`Whisper`在 CPU 和 GPU 上都可以使用；然而，当使用较大的模型时，推理时间在 CPU 上非常慢，所以建议只在 GPU 上运行它们。
 
-在每个模型大小下，使用 Whisper 在 CPU 和 GPU 上转录了 [Micro Machines 示例](https://cdn.openai.com/whisper/draft-20220913a/micro-machines.wav)，推断时间报告如下。首先，我们看到 CPU (i5-11300H)的结果
+在每个模型大小下，使用 `Whisper`在 CPU 和 GPU 上转录了 [Micro Machines 示例](https://cdn.openai.com/whisper/draft-20220913a/micro-machines.wav)，推断时间报告如下。首先，我们看到 CPU (i5-11300H)的结果
+
+
 
 ![](img/27c1f352b5c76f0638413ecad205a3b0.png)
 
-接下来，我们得到了在 GPU(高内存 GPU Colab 环境)上的结果
+接下来，我们得到了在 GPU（高内存 GPU Colab 环境）上的结果：
 
 ![](img/480ee52f285e45089d99ada54fd5feab.png)
 
-这是并列的相同结果
+这是并列的相同结果：
 
 ![](img/56aafdc276ef5b8e6274df47085679d8.png)
 
-实施细节
+## 实施细节
 
-如果在 CPU 上使用 Whisper 时碰到 RuntimeError `"slow_conv2d_cpu" not implemented for 'Half'`，那就要用 Python 中的 Whisper 的[底层 API](https://github.com/openai/whisper/tree/5f8d4bcc254d4f3e833d353b4cd4454004f5b51a#python-usage) ，用`options = whisper.DecodingOptions(fp16=False)`代替`options = whisper.DecodingOptions()`。
+如果在 CPU 上使用 Whisper 时碰到 `RuntimeError` `"slow_conv2d_cpu" not implemented for 'Half'`，那就要用 Python 中的 Whisper 的[底层 API](https://github.com/openai/whisper/tree/5f8d4bcc254d4f3e833d353b4cd4454004f5b51a#python-usage)，用`options = whisper.DecodingOptions(fp16=False)`代替`options = whisper.DecodingOptions()`。
 
 ### 运行 Whisper 的成本
 
-我们提供在 GCP 使用 Whisper(1x A100 40 GB)录制 1，000 小时音频的成本，每个型号使用不同的批量，其值可在图例中找到。
+我们提供在 GCP 使用 Whisper（1x A100 40 GB）录制 1，000 小时音频的成本，每个型号使用不同的批量，其值可在图例中找到。
 
 ![](img/ee92212e389c67eb14292028e808d662.png)
 
@@ -206,9 +209,9 @@ Whisper 有五种尺寸——微型、基本(默认)、小型、中型和大型�
 
 我们的上述分析表明，Whisper 在多种语言的语音识别方面取得了最先进的结果。与其他开源选项相比，Whisper 将成为研究人员和黑客的一个宝贵工具，因为它的准确性和易用性。Whisper 的性能部分源于其计算强度，因此需要更大、更强大版本的 Whisper 的应用程序应该确保在 GPU 上运行 Whisper，无论是在本地还是在云中。
 
-## 耳语高级用法
+## Whisper 高级用法
 
-我们在上面的[如何运行 OpenAI 的 Whisper](#how-to-run-openais-whisper) 一节中熟悉了 Whisper。对于一个更复杂的例子，我们将回顾一下[多语言 ASR 笔记本](https://github.com/openai/whisper/blob/main/notebooks/Multilingual_ASR.ipynb)的修改版本。执行以下命令下载示例代码并安装必要的要求:
+我们在上面的[如何运行 OpenAI 的 Whisper](#how-to-run-openais-whisper)一节中熟悉了 Whisper。对于一个更复杂的例子，我们将回顾一下[多语言 ASR 笔记本](https://github.com/openai/whisper/blob/main/notebooks/Multilingual_ASR.ipynb)的修改版本。执行以下命令下载示例代码并安装必要的要求：
 
 ```py
 git clone https://github.com/AssemblyAI-Examples/whisper-multilingual.git
@@ -272,10 +275,10 @@ transcribe_options = dict(task="transcribe", **options)
 translate_options = dict(task="translate", **options)
 ```
 
-最后，我们遍历数据集，将每个音频文件翻译成韩语，并将每个音频文件翻译成英语。注意，翻译直接在音频数据上发生*，并且不将生成的*转录*翻译成英语。除了用于比较的基本事实参考之外，我们将转录和翻译保存到列表中。*
+最后，我们遍历数据集，将每个音频文件翻译成韩语，并将每个音频文件翻译成英语。注意，翻译直接在音频数据上发生*，并且不将生成的*转录*翻译成英语。除了用于比较的基本事实参考之外，我们将转录和翻译保存到列表中。
 
 ```py
-*`# Run inference
+# Run inference
 references = []
 transcriptions = []
 translations = []
@@ -286,18 +289,18 @@ for audio, text in tqdm(dataset):
 
     transcriptions.append(transcription)
     translations.append(translation)
-    references.append(text)`*
+    references.append(text)
 ```
 
-*最后，我们创建存储结果的 pandas 数据帧，然后打印结果并保存到 CSV。*
+最后，我们创建存储结果的 pandas 数据帧，然后打印结果并保存到 CSV。
 
 ```py
-*`# Create dataframe from results and save the data
+# Create dataframe from results and save the data
 data = pd.DataFrame(dict(reference=references, transcription=transcriptions, translation=translations))
 print(data)
-data.to_csv("results.csv")`*
+data.to_csv("results.csv")
 ```
 
-*结果如下所示*
+结果如下所示：
 
-*[https://airtable.com/embed/shrsWzrOGuzdC2nNQ?backgroundColor=blue](https://airtable.com/embed/shrsWzrOGuzdC2nNQ?backgroundColor=blue)*
+[https://airtable.com/embed/shrsWzrOGuzdC2nNQ?backgroundColor=blue](https://airtable.com/embed/shrsWzrOGuzdC2nNQ?backgroundColor=blue)

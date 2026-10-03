@@ -1,3 +1,4 @@
+
 # 用 Python 代码和数学详细构建神经网络— II
 
 > 原文：<https://pub.towardsai.net/building-neural-networks-with-python-code-and-math-in-detail-ii-bbe8accbf3d1?source=collection_archive---------0----------------------->
@@ -97,7 +98,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 *   隐藏节点的数量应该是输入节点大小的 2/3 加上输出节点的大小。
 
-例如:如果我们有 2 个输入节点和 1 个输出节点，那么隐藏节点应该= floor(2*2/3 + 1) = 2
+例如:如果我们有 2 个输入节点和 1 个输出节点，那么隐藏节点应该= `floor(2*2/3 + 1)` = 2
 
 **a.** 2 个输入，2 个隐藏节点:
 
@@ -145,7 +146,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 ## 多层神经网络的执行；
 
-在阅读了第一篇文章之后，我们看到那里只有 1 个执行阶段。在该阶段，我们找到更新的权重值，并重新运行代码以实现最小误差。不过，这里事情有点辣。多层神经网络的执行分两个阶段进行。在阶段 1 中，我们更新 weight_output 的值(输出层的权重值)，在阶段 2 中，我们更新 weight_hidden 的值(隐藏层的权重值)。阶段 1 类似于没有任何隐藏层的神经网络。
+在阅读了第一篇文章之后，我们看到那里只有 1 个执行阶段。在该阶段，我们找到更新的权重值，并重新运行代码以实现最小误差。不过，这里事情有点辣。多层神经网络的执行分两个阶段进行。在阶段 1 中，我们更新 `weight_output` 的值(输出层的权重值)，在阶段 2 中，我们更新 `weight_hidden` 的值(隐藏层的权重值)。阶段 1 类似于没有任何隐藏层的神经网络。
 
 ## 第一阶段的执行:
 
@@ -259,7 +260,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 ![](img/446b2dacf49d9e89a057170c3147e9cd.png)
 
-图 23:导入 NumPy。
+图 23:导入 `NumPy`。
 
 **b .定义输入特征:**
 
@@ -289,19 +290,19 @@ members.towardsai.net](https://members.towardsai.net/)
 
 **乙状结肠功能:**
 
-一旦我们有了权重值和输入特征，我们将把它发送给预测输出的主函数。请注意，我们的输入要素和权重值可以是任何值，但是这里我们希望对数据进行分类，因此我们需要 0 到 1 之间的输出。对于这样的输出，我们将使用 sigmoid 函数。
+一旦我们有了权重值和输入特征，我们将把它发送给预测输出的主函数。请注意，我们的输入要素和权重值可以是任何值，但是这里我们希望对数据进行分类，因此我们需要 0 到 1 之间的输出。对于这样的输出，我们将使用 `sigmoid` 函数。
 
 ![](img/aa6b3240f8ff7d2d309b93c6b3aa9901.png)
 
-图 27:应用我们的 sigmoid 函数。
+图 27:应用我们的 `sigmoid` 函数。
 
 **f. Sigmoid 函数导数:**
 
-在梯度下降算法中，我们需要 sigmoid 函数的导数。
+在梯度下降算法中，我们需要 `sigmoid` 函数的导数。
 
 ![](img/acf70746abd995c2771079fefcb7e5de.png)
 
-图 28:对我们的 sigmoid 函数进行求导。
+图 28:对我们的 `sigmoid` 函数进行求导。
 
 **g .预测输出和更新权重值的主要逻辑:**
 
@@ -339,7 +340,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 图 32:矩阵值表示。
 
-**c.** 之后，我们有了隐藏层的输入，它将通过应用 sigmoid 函数来计算输出。下面是隐藏层的输出:
+**c.** 之后，我们有了隐藏层的输入，它将通过应用 `sigmoid` 函数来计算输出。下面是隐藏层的输出:
 
 ![](img/b8c61d166eb55c20437bffa33b444cfe.png)
 
@@ -357,11 +358,11 @@ members.towardsai.net](https://members.towardsai.net/)
 
 图 35:隐藏层的表示，以及我们的输出层。
 
-之后，我们通过应用 sigmoid 函数来计算输出层的输出。也可以用如下矩阵形式表示。
+之后，我们通过应用 `sigmoid` 函数来计算输出层的输出。也可以用如下矩阵形式表示。
 
 ![](img/636ab1a7243753c19e876d272253c830.png)
 
-图 36:sigmoid 函数后我们层的输出。
+图 36:`sigmoid` 函数后我们层的输出。
 
 **f.** 现在我们有了预测输出，我们找到了目标输出和预测输出之间的均方差。
 
@@ -377,47 +378,49 @@ members.towardsai.net](https://members.towardsai.net/)
 
 **g.a.** 一阶导数的矩阵表示。矩阵大小(4*1)。
 
-`derror_douto = output_op -target_output`
+
+
+`derror_douto = output_op - target_output`
 
 ![](img/359b7ac743fcb550754f858258c060b8.png)
 
-图 39:一阶导数矩阵表示。
+图 39：一阶导数矩阵表示。
 
-**g.b.** 二阶导数的矩阵表示。矩阵大小(4*1)。
+**g.b.** 二阶导数的矩阵表示。矩阵大小（4*1）。
 
 `dout_dino = sigmoid_der(input_op)`
 
 ![](img/1e62914efde1a47ba92d2f521581b742.png)
 
-图 40:二阶导数矩阵表示。
+图 40：二阶导数矩阵表示。
 
-**g.c.** 三阶导数的矩阵表示。矩阵大小(4*3)。
+**g.c.** 三阶导数的矩阵表示。矩阵大小（4*3）。
 
 `dino_dwo = output_hidden`
 
 ![](img/63fb41e3404b6943519a3db5d184cfb7.png)
 
-图 41:三阶导数矩阵表示。
+图 41：三阶导数矩阵表示。
 
-**g.d.** 矩阵表示`dino_dwo`的转置。矩阵大小(3*4)。
+**g.d.** 矩阵表示`dino_dwo`的转置。矩阵大小（3*4）。
 
 ![](img/7e978c2220aec5812be5546fc639d3d0.png)
 
-图 42:我们的变量 dino_dwo 的矩阵表示，细节见实现。
+图 42：我们的变量`dino_dwo`的矩阵表示，细节见实现。
 
-**g.e.** 现在，我们要找到输出权重的最终矩阵。关于这一步的详细解释，请查阅 [**我们之前的教程**](https://medium.com/towards-artificial-intelligence/building-neural-networks-from-scratch-with-python-code-and-math-in-detail-i-536fae5d7bbf#24ec) 。矩阵大小为(3*1)，与`output_weight`矩阵相同。
+**g.e.** 现在，我们要找到输出权重的最终矩阵。关于这一步的详细解释，请查阅[我们之前的教程](https://medium.com/towards-artificial-intelligence/building-neural-networks-from-scratch-with-python-code-and-math-in-detail-i-536fae5d7bbf#24ec)。矩阵大小为（3*1），与`output_weight`矩阵相同。
 
 ![](img/1af86167360be9d9a029eec05a0bfa27.png)
 
-图 43:输出权重的最终矩阵。
+图 43：输出权重的最终矩阵。
 
 因此，我们成功地找到了导数值。接下来，我们借助梯度下降算法相应地更新权重值。
 
 尽管如此，我们还必须找到阶段 2 的导数。让我们首先找到它，然后我们将在最后更新两层的权重。
 
-第二阶段。更新隐藏层中的权重。
+## 第二阶段：更新隐藏层中的权重
 
-因为我们已经讨论了我们是如何导出导数值的，我们将会看到每个导数值的矩阵表示，以便更好地理解它。我们的目标是找到隐藏层的权重矩阵，大小为(2*3)。
+因为我们已经讨论了我们是如何导出导数值的，我们将会看到每个导数值的矩阵表示，以便更好地理解它。我们的目标是找到隐藏层的权重矩阵，大小为（2*3）。
 
 **h.a.** 一阶导数的矩阵表示。
 
@@ -425,7 +428,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 ![](img/8df23f933c7558bc3961b456e08666c5.png)
 
-图 44:一阶导数的矩阵表示。
+图 44：一阶导数的矩阵表示。
 
 **h.b.** 二阶导数的矩阵表示。
 
@@ -433,15 +436,15 @@ members.towardsai.net](https://members.towardsai.net/)
 
 ![](img/d8967dcc6bfb496c017bd1819c938009.png)
 
-图 45:二阶导数的矩阵表示。
+图 45：二阶导数的矩阵表示。
 
 **h.c.** 三阶导数的矩阵表示。
 
-`derror_douth = np.dot(derror_dino , dino_douth.T)`
+`derror_douth = np.dot(derror_dino, dino_douth.T)`
 
 ![](img/ab16a26c993e5b26418b7a586352252e.png)
 
-图 46:三阶导数的矩阵表示。
+图 46：三阶导数的矩阵表示。
 
 **h.d.** 四阶导数的矩阵表示。
 
@@ -449,7 +452,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 ![](img/725f78535c3ec46838c42a9ff4388e89.png)
 
-图 47:四阶导数的矩阵表示。
+图 47：四阶导数的矩阵表示。
 
 **h.e.** 五阶导数的矩阵表示。
 
@@ -457,7 +460,7 @@ members.towardsai.net](https://members.towardsai.net/)
 
 ![](img/9fa3b41ffab7ea48147c14bed33c6181.png)
 
-图 48:五阶导数的矩阵表示。
+图 48：五阶导数的矩阵表示。
 
 **h.f.** 六阶导数的矩阵表示。
 
@@ -465,96 +468,113 @@ members.towardsai.net](https://members.towardsai.net/)
 
 ![](img/b3b6bded7bab33983c829990bfad8181.png)
 
-图 49:六阶导数的矩阵表示。
+图 49：六阶导数的矩阵表示。
 
-请注意，我们的目标是找到一个大小为(2*3)的隐藏权重矩阵。此外，我们成功地找到了它。
+请注意，我们的目标是找到一个大小为（2*3）的隐藏权重矩阵。此外，我们成功地找到了它。
 
-**h.g.** 更新重量值:
+**h.g.** 更新重量值：
 
 我们将使用梯度下降算法来更新这些值。它需要三个参数。
 
-1.  原重量:我们已经有了。
-2.  学习率(LR):我们将其赋值为 0.05。
-3.  导数:在上一步中找到。
+1. 原重量：我们已经有了。
+2. 学习率（LR）：我们将其赋值为 0.05。
+3. 导数：在上一步中找到。
 
-**梯度下降算法:**
+### 梯度下降算法
 
 ![](img/5e654ce682541e6529ec8fefa23e25dd.png)
 
-图 50:梯度下降算法的公式
+图 50：梯度下降算法的公式
 
 因为我们已经有了所有的参数值，所以这将是一个简单的操作。首先，我们更新输出层的权重值，然后更新隐藏层的权重值。
 
-**一、最终重量值:**
+**一、最终重量值：**
 
-下面，我们显示了两个图层的更新权重值-我们的预测基于这些值。
+下面，我们显示了两个图层的更新权重值——我们的预测基于这些值。
 
 ![](img/e63bcacdd130fd9e82d4c9f0e9a0b6ec.png)
 
-图 51:显示最终的隐藏层权重值。
+图 51：显示最终的隐藏层权重值。
 
 ![](img/dc9209e2e570f8f67b6e9672fd69d94e.png)
 
-图 52:显示最终的输出层权重值。
+图 52：显示最终的输出层权重值。
 
-**j .做预测:**
+**j. 做预测：**
 
-**j.a.** 预测为(1，1)。
+**j.a.** 预测为（1，1）。
 
-目标产量= 1
+目标产量 = 1
 
-解释:
+解释：
 
 首先，我们将获取想要预测输出的输入值。“结果 1”变量存储输入变量和隐藏层权重的点积值。我们通过应用 sigmoid 函数获得输出，结果存储在`result2`变量中。这就是输出图层的输入要素。我们通过将输入要素乘以输出图层权重来计算输出图层的输入。为了找到最终的输出值，我们取它的 sigmoid 值。
 
 ![](img/9a63fb14cfdd0ae4a0b220f02f4a8f6f.png)
 
-图 53:打印目标输出= 1 的结果。
+图 53：打印目标输出 = 1 的结果。
 
 请注意，预测的输出非常接近 1。所以我们成功地做出了准确的预测。
 
-**j.b.** 预测为(0，0)。
+**j.b.** 预测为（0，0）。
 
-目标输出= 0
+目标输出 = 0
 
 ![](img/64bc94edbd992e242ebda88b97af1b73.png)
 
-图 54:打印目标输出= 0 的结果。
+图 54：打印目标输出 = 0 的结果。
 
 请注意，预测的输出非常接近 0，这表明我们的模型的成功率。
 
-**k .最终误差值:**
+**k. 最终误差值：**
 
-经过 200，000 次迭代后，我们得到了最终的误差值——误差越低，模型的精度越高。
+经过 200,000 次迭代后，我们得到了最终的误差值——误差越低，模型的精度越高。
 
 ![](img/197d5bfb9a78c225e248195d6384459f.png)
 
-图 55:显示 200，000 次迭代后的最终误差值。
+图 55：显示 200,000 次迭代后的最终误差值。
 
-如上图，我们可以看到误差值是 0.0000000189。该值是经过 200，000 次迭代后预测的最终误差值。
+如上图，我们可以看到误差值是 0.0000000189。该值是经过 200,000 次迭代后预测的最终误差值。
 
-## 将所有这些放在一起:
+## 将所有这些放在一起
 
 ```
 # Import required libraries :
-import numpy as np# Define input features :
+import numpy as np
+
+# Define input features :
 input_features = np.array([[0,0],[0,1],[1,0],[1,1]])
 print (input_features.shape)
-print (input_features)# Define target output :
-target_output = np.array([[0,1,1,1]])# Reshaping our target output into vector :
+print (input_features)
+
+# Define target output :
+target_output = np.array([[0,1,1,1]])
+
+# Reshaping our target output into vector :
 target_output = target_output.reshape(4,1)
 print(target_output.shape)
-print (target_output)# Define weights :
+print (target_output)
+
+# Define weights :
 # 6 for hidden layer
 # 3 for output layer
-# 9 totalweight_hidden = np.array([[0.1,0.2,0.3],
+# 9 total
+weight_hidden = np.array([[0.1,0.2,0.3],
  [0.4,0.5,0.6]])
-weight_output = np.array([[0.7],[0.8],[0.9]])# Learning Rate :
-lr = 0.05# Sigmoid function :
+weight_output = np.array([[0.7],[0.8],[0.9]])
+
+# Learning Rate :
+lr = 0.05
+
+# Sigmoid function :
 def sigmoid(x):
- return 1/(1+np.exp(-x))# Derivative of sigmoid function :
+ return 1/(1+np.exp(-x))
+
+# Derivative of sigmoid function :
 def sigmoid_der(x):
- return sigmoid(x)*(1-sigmoid(x))for epoch in range(200000):
+ return sigmoid(x)*(1-sigmoid(x))
+
+for epoch in range(200000):
  # Input for hidden layer :
  input_hidden = np.dot(input_features, weight_hidden)
 
@@ -565,7 +585,9 @@ def sigmoid_der(x):
  input_op = np.dot(output_hidden, weight_output)
 
  # Output from output layer :
- output_op = sigmoid(input_op)#==========================================================
+ output_op = sigmoid(input_op)
+
+ #==========================================================
  # Phase1
 
  # Calculating Mean Squared Error :
@@ -575,7 +597,10 @@ def sigmoid_der(x):
  # Derivatives for phase 1 :
  derror_douto = output_op — target_output
  douto_dino = sigmoid_der(input_op) 
- dino_dwo = output_hiddenderror_dwo = np.dot(dino_dwo.T, derror_douto * douto_dino)#===========================================================
+ dino_dwo = output_hidden
+ derror_dwo = np.dot(dino_dwo.T, derror_douto * douto_dino)
+
+ #===========================================================
  # Phase 2 
  # derror_w1 = derror_douth * douth_dinh * dinh_dw1
  # derror_douth = derror_dino * dino_outh
@@ -586,13 +611,21 @@ def sigmoid_der(x):
  derror_douth = np.dot(derror_dino , dino_douth.T)
  douth_dinh = sigmoid_der(input_hidden) 
  dinh_dwh = input_features
- derror_wh = np.dot(dinh_dwh.T, douth_dinh * derror_douth)# Update Weights
+ derror_wh = np.dot(dinh_dwh.T, douth_dinh * derror_douth)
+
+ # Update Weights
  weight_hidden -= lr * derror_wh
  weight_output -= lr * derror_dwo
 
 # Final hidden layer weight values :
-print (weight_hidden)# Final output layer weight values :
-print (weight_output)# Predictions :#Taking inputs :
+print (weight_hidden)
+
+# Final output layer weight values :
+print (weight_output)
+
+# Predictions :
+
+#Taking inputs :
 single_point = np.array([1,1])
 #1st step :
 result1 = np.dot(single_point, weight_hidden) 
@@ -602,7 +635,9 @@ result2 = sigmoid(result1)
 result3 = np.dot(result2,weight_output)
 #4th step :
 result4 = sigmoid(result3)
-print(result4)#=================================================
+print(result4)
+
+#=================================================
 #Taking inputs :
 single_point = np.array([0,0])
 #1st step :
@@ -613,7 +648,9 @@ result2 = sigmoid(result1)
 result3 = np.dot(result2,weight_output)
 #4th step :
 result4 = sigmoid(result3)
-print(result4)#=====================================================
+print(result4)
+
+#=====================================================
 #Taking inputs :
 single_point = np.array([1,0])
 #1st step :
@@ -631,227 +668,155 @@ print(result4)
 
 ![](img/9e82099bd80f9ccc58687f65f47d2123.png)
 
-图 56:图表显示数据是线性可分的，允许用 1 值或 0 值对输出进行分类。
+图 56：图表显示数据是线性可分的，允许用 1 值或 0 值对输出进行分类。
 
-**在 Google Colab 上推出:**
+## 在 Google Colab 上推出
 
-[](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B?usp=sharing) [## 谷歌联合实验室
+[谷歌联合实验室——用 Python II 构建神经网络](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B?usp=sharing)
 
-### 用 Python II 构建神经网络—https://towardsai.net/building-neural-nets-with-python
+# 5. 与单层神经网络的比较
 
-colab.research.google.com](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B?usp=sharing) 
+注意，我们在这里没有使用偏差值。现在让我们快速地看一下对于相同的输入特征和目标值没有隐藏层的神经网络。我们要做的是找出最终的错误率，并进行比较。由于我们在[之前的教程](https://medium.com/towards-artificial-intelligence/building-neural-networks-from-scratch-with-python-code-and-math-in-detail-i-536fae5d7bbf#0ea5)中已经实现了代码，为此，我们打算快速分析一下。[ [2](https://towardsai.net/neural-networks-with-python) ]
 
-# 5.与单层神经网络的比较
-
-注意，我们在这里没有使用偏差值。现在让我们快速地看一下对于相同的输入特征和目标值没有隐藏层的神经网络。我们要做的是找出最终的错误率，并进行比较。由于我们在 [**之前的教程**](https://medium.com/towards-artificial-intelligence/building-neural-networks-from-scratch-with-python-code-and-math-in-detail-i-536fae5d7bbf#0ea5) 中已经实现了代码，为此，我们打算快速分析一下。[ [2](https://towardsai.net/neural-networks-with-python)
-
-以下代码的最终错误值是:
+以下代码的最终错误值是：
 
 ![](img/839359b48adc9fe90712f55c03177c7c.png)
 
-图 57:显示最终误差值。
+图 57：显示最终误差值。
 
 正如我们可以看到的，与我们在使用隐藏层的神经网络实现中发现的错误相比，错误值太高了，这是在神经网络中使用隐藏层的主要原因之一。
 
-```
-# Import required libraries :
-import numpy as np# Define input features :
-input_features = np.array([[0,0],[0,1],[1,0],[1,1]])
-print (input_features.shape)
-print (input_features)# Define target output :
-target_output = np.array([[0,1,1,1]])# Reshaping our target output into vector :
-target_output = target_output.reshape(4,1)
-print(target_output.shape)
-print (target_output)# Define weights :
-weights = np.array([[0.1],[0.2]])
-print(weights.shape)
-print (weights)# Define learning rate :
-lr = 0.05# Sigmoid function :
-def sigmoid(x):
-    return 1/(1+np.exp(-x))# Derivative of sigmoid function :
-def sigmoid_der(x):
-    return sigmoid(x)*(1-sigmoid(x))# Main logic for neural network :
-# Running our code 10000 times :for epoch in range(10000):
-    inputs = input_features#Feedforward input :
-    pred_in = np.dot(inputs, weights)#Feedforward output :
-    pred_out = sigmoid(pred_in)#Backpropogation 
-    #Calculating error
-    error = pred_out - target_output
-    x = error.sum()
 
-    #Going with the formula :
-    print(x)
 
-    #Calculating derivative :
-    dcost_dpred = error
-    dpred_dz = sigmoid_der(pred_out)
-
-    #Multiplying individual derivatives :
-    z_delta = dcost_dpred * dpred_dz#Multiplying with the 3rd individual derivative :
-    inputs = input_features.T
-    weights -= lr * np.dot(inputs, z_delta)#Predictions :#Taking inputs :
-single_point = np.array([1,0])
-#1st step :
-result1 = np.dot(single_point, weights) 
-#2nd step :
-result2 = sigmoid(result1)
-#Print final result
-print(result2)#====================================
-#Taking inputs :
-single_point = np.array([0,0])
-#1st step :
-result1 = np.dot(single_point, weights) 
-#2nd step :
-result2 = sigmoid(result1)
-#Print final result
-print(result2)#===================================
-#Taking inputs :
-single_point = np.array([1,1])
-#1st step :
-result1 = np.dot(single_point, weights) 
-#2nd step :
-result2 = sigmoid(result1)
-#Print final result
-print(result2)
-```
-
-**在 Google Colab 上发布:**
-
-[](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B#scrollTo=dLelqmJaXNIw&line=59&uniqifier=1) [## 谷歌联合实验室
-
-### 用 Python II 构建神经网络—https://towardsai.net/building-neural-nets-with-python
-
-colab.research.google.com](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B#scrollTo=dLelqmJaXNIw&line=59&uniqifier=1) 
-
-# 6.具有神经网络的非线性可分离数据
+# 6. 具有神经网络的非线性可分离数据
 
 在这个例子中，我们要取一个不能被一条直线分开的数据集。如果我们试图用一行来分隔它，那么一个或多个输出可能会被错误分类，我们将会有非常高的误差。因此，我们使用隐藏层来解决这个问题。
 
-# 输入表:
+## 输入表
 
-![](img/a88c1082df87b476fc7ab8c7b706bccf.png)
+![输入特性](img/a88c1082df87b476fc7ab8c7b706bccf.png)
 
-图 58:输入特性。
+图 58：输入特性。
 
-# 数据点的图形表示:
+## 数据点的图形表示
 
-如下所示，我们在坐标平面上表示数据。请注意，我们有两个彩色点(黑色和红色)。如果我们试图画一条线，那么输出将会被错误分类。
+如下所示，我们在坐标平面上表示数据。请注意，我们有两个彩色点（黑色和红色）。如果我们试图画一条线，那么输出将会被错误分类。
 
-![](img/02e64376929ab0422febb01897be795a.png)
+![带有输入点的坐标平面](img/02e64376929ab0422febb01897be795a.png)
 
-图 59:带有输入点的坐标平面。
+图 59：带有输入点的坐标平面。
 
 如图 59 所示，我们有 2 个输入和 1 个输出。在这个例子中，我们将使用 4 个隐藏感知器。红点的输出值为 0，黑点的输出值为 1。因此，我们不能简单地用一条直线对它们进行分类。
 
-# 神经网络:
+## 神经网络
 
-![](img/19bd6f21489d477083647c76b4152a20.png)
+![一个人工神经网络](img/19bd6f21489d477083647c76b4152a20.png)
 
-图 60:一个人工神经网络。
+图 60：一个人工神经网络。
 
-# Python 中的实现:
+## Python 中的实现
 
-**答:导入所需的库:**
+### a. 导入所需的库
 
-![](img/28d423d45c04ea148a7ae830ee1836c3.png)
+![用 Python 导入 NumPy](img/28d423d45c04ea148a7ae830ee1836c3.png)
 
-图 61:用 Python 导入 NumPy。
+图 61：用 Python 导入 `NumPy`。
 
-**b .定义输入特征:**
+### b. 定义输入特征
 
-![](img/e90eaf550df6d5e1b5c5e82c74086668.png)
+![定义我们的输入特征](img/e90eaf550df6d5e1b5c5e82c74086668.png)
 
-图 62:定义我们的输入特征。
+图 62：定义我们的输入特征。
 
-**c .定义目标输出:**
+### c. 定义目标输出
 
-![](img/46898da8bc541ac3f87143d914d77de1.png)
+![定义我们的目标输出](img/46898da8bc541ac3f87143d914d77de1.png)
 
-图 63:定义我们的目标输出。
+图 63：定义我们的目标输出。
 
-**d .分配随机权重值:**
+### d. 分配随机权重值
 
-在图 64 中，注意我们正在使用 NumPy 的随机库函数来生成随机值。
+在图 64 中，注意我们正在使用 `NumPy` 的随机库函数来生成随机值。
 
-`numpy.random.rand(x,y)`:这里 x 是行数，y 是列数。它生成[0，1]范围内的输出值。这意味着包含 0，但 1 不包含在值生成中。
+`numpy.random.rand(x,y)`：这里 `x` 是行数，`y` 是列数。它生成 `[0，1]` 范围内的输出值。这意味着包含 0，但 1 不包含在值生成中。
 
-![](img/f01558c8b8bffce46d3c227b4db2041d.png)
+![用 NumPy 的库 np.random.rand 生成随机值](img/f01558c8b8bffce46d3c227b4db2041d.png)
 
-图 64:用 NumPy 的库 np.random.rand 生成随机值
+图 64：用 `NumPy` 的库 `np.random.rand` 生成随机值。
 
-**乙状结肠功能:**
+### e. Sigmoid 函数
 
-![](img/a981f3166e44f153d52a223fa810242a.png)
+![定义我们的 sigmoid 函数](img/a981f3166e44f153d52a223fa810242a.png)
 
-图 65:定义我们的 sigmoid 函数
+图 65：定义我们的 `sigmoid` 函数。
 
-**f .用 sigmoid 函数求导数:**
+### f. 用 sigmoid 函数求导数
 
-![](img/eef4d7158343619d9dd9d950eda06c33.png)
+![寻找 sigmoid 函数的导数](img/eef4d7158343619d9dd9d950eda06c33.png)
 
-图 66:寻找 sigmoid 函数的导数
+图 66：寻找 `sigmoid` 函数的导数。
 
-**g .训练我们的神经网络:**
+### g. 训练我们的神经网络
 
-![](img/7f48000e9299f5c25c0dff1726ea71b8.png)
+![我们神经网络训练的第一阶段](img/7f48000e9299f5c25c0dff1726ea71b8.png)
 
-图 67:我们神经网络训练的第一阶段
+图 67：我们神经网络训练的第一阶段。
 
-![](img/98c37a92f0a224e5e1e7abf5a09fd680.png)
+![我们神经网络训练的第二阶段](img/98c37a92f0a224e5e1e7abf5a09fd680.png)
 
-图 68:我们神经网络训练的第二阶段
+图 68：我们神经网络训练的第二阶段。
 
-**h .隐藏层的权值:**
+### h. 隐藏层的权值
 
-![](img/c303a3763a25c48c7949d48ecb4b458c.png)
+![显示隐藏层中权重的最终值](img/c303a3763a25c48c7949d48ecb4b458c.png)
 
-图 69:显示隐藏层中权重的最终值。
+图 69：显示隐藏层中权重的最终值。
 
-**一、输出层的权重值:**
+### i. 输出层的权重值
 
-![](img/b15cc5a859118c07b50edafe0bfe0e97.png)
+![显示我们输出层的最终权重值](img/b15cc5a859118c07b50edafe0bfe0e97.png)
 
-图 70:显示我们输出层的最终权重值。
+图 70：显示我们输出层的最终权重值。
 
-**j .最终误差值:**
+### j. 最终误差值
 
 在对我们的模型进行 200，000 次迭代训练后，我们最终获得了一个低误差值。
 
-![](img/77745432a426037a24f740fe4ee4e280.png)
+![在 200，000 次迭代中训练的模型的低误差值](img/77745432a426037a24f740fe4ee4e280.png)
 
-图 71:在 200，000 次迭代中训练的模型的低误差值
+图 71：在 200，000 次迭代中训练的模型的低误差值。
 
-**k .根据训练好的模型进行预测:**
+### k. 根据训练好的模型进行预测
 
-**又名**预测(0.5，2)的输出。
+**k.a.** 预测 `(0.5, 2)` 的输出。
 
-![](img/4e5d72ad4ee99dcfcc604b9bb54b8066.png)
+![预测 (0.5, 2) 的结果](img/4e5d72ad4ee99dcfcc604b9bb54b8066.png)
 
-图 72:预测(0.5，2)的结果。
+图 72：预测 `(0.5, 2)` 的结果。
 
 预测输出更接近于 1。
 
-**k.b.** 预测(0，-1)的输出
+**k.b.** 预测 `(0, -1)` 的输出。
 
-![](img/8b3d003bb8e4a230d5f17ee5333d200c.png)
+![预测 (0, -1) 的结果](img/8b3d003bb8e4a230d5f17ee5333d200c.png)
 
-图 73:预测(0，-1)的结果
+图 73：预测 `(0, -1)` 的结果。
 
 预测的输出非常接近于 0。
 
-**k.c.** 预测输出为(0，5)
+**k.c.** 预测输出为 `(0, 5)`。
 
-![](img/003d85ed7d10ec9a28240ba076ee99a0.png)
+![预测 (0, 5) 的结果](img/003d85ed7d10ec9a28240ba076ee99a0.png)
 
-图 74:预测(0，5)的结果。
+图 74：预测 `(0, 5)` 的结果。
 
 预测产量接近 1。
 
-**k.d.** 预测输出为(1，1.2)
+**k.d.** 预测输出为 `(1, 1.2)`。
 
-![](img/c00d6b7f3230d695c9faeed0e86d5d0b.png)
+![预测 (1, 1.2) 的结果](img/c00d6b7f3230d695c9faeed0e86d5d0b.png)
 
-图 75:预测(1，1.2)的结果。
+图 75：预测 `(1, 1.2)` 的结果。
 
 预测产量接近 0。
 
@@ -859,72 +824,100 @@ colab.research.google.com](https://colab.research.google.com/drive/1Q4hIQRkabKxZ
 
 我们可以按照图 76 所示的方式分离数据。请注意，这不是分离这些值的唯一可能的方法。
 
-![](img/d46f1004c05d721503f9eceec38c315f.png)
+![分离我们价值观的可能方式](img/d46f1004c05d721503f9eceec38c315f.png)
 
-图 76:分离我们价值观的可能方式。
+图 76：分离我们价值观的可能方式。
 
 因此，总而言之，在我们的神经网络上使用隐藏层有助于我们在拥有非线性可分离数据时降低错误率。即使训练时间延长了，我们必须记住我们的目标是做出高精度的预测，这样就可以满足了。
 
-## 将所有这些放在一起:
+## 将所有这些放在一起
 
-```
+```python
 # Import required libraries :
-import numpy as np# Define input features :
+import numpy as np
+
+# Define input features :
 input_features = np.array([[0,0],[0,1],[1,0],[1,1]])
 print (input_features.shape)
-print (input_features)# Define target output :
-target_output = np.array([[0,1,1,0]])# Reshaping our target output into vector :
+print (input_features)
+
+# Define target output :
+target_output = np.array([[0,1,1,0]])
+
+# Reshaping our target output into vector :
 target_output = target_output.reshape(4,1)
 print(target_output.shape)
-print (target_output)# Define weights :
+print (target_output)
+
+# Define weights :
 # 8 for hidden layer
 # 4 for output layer
 # 12 total 
 weight_hidden = np.random.rand(2,4)
-weight_output = np.random.rand(4,1)# Learning Rate :
-lr = 0.05# Sigmoid function :
+weight_output = np.random.rand(4,1)
+
+# Learning Rate :
+lr = 0.05
+
+# Sigmoid function :
 def sigmoid(x):
- return 1/(1+np.exp(-x))# Derivative of sigmoid function :
+    return 1/(1+np.exp(-x))
+
+# Derivative of sigmoid function :
 def sigmoid_der(x):
- return sigmoid(x)*(1-sigmoid(x))# Main logic :
+    return sigmoid(x)*(1-sigmoid(x))
+
+# Main logic :
 for epoch in range(200000):
- # Input for hidden layer :
- input_hidden = np.dot(input_features, weight_hidden)
+    # Input for hidden layer :
+    input_hidden = np.dot(input_features, weight_hidden)
 
- # Output from hidden layer :
- output_hidden = sigmoid(input_hidden)
+    # Output from hidden layer :
+    output_hidden = sigmoid(input_hidden)
 
- # Input for output layer :
- input_op = np.dot(output_hidden, weight_output)
+    # Input for output layer :
+    input_op = np.dot(output_hidden, weight_output)
 
- # Output from output layer :
- output_op = sigmoid(input_op)#========================================================================
- # Phase1
+    # Output from output layer :
+    output_op = sigmoid(input_op)
 
- # Calculating Mean Squared Error :
- error_out = ((1 / 2) * (np.power((output_op — target_output), 2)))
- print(error_out.sum())
+    #========================================================================
+    # Phase1
 
- # Derivatives for phase 1 :
- derror_douto = output_op — target_output
- douto_dino = sigmoid_der(input_op) 
- dino_dwo = output_hiddenderror_dwo = np.dot(dino_dwo.T, derror_douto * douto_dino)# ========================================================================
- # Phase 2# derror_w1 = derror_douth * douth_dinh * dinh_dw1
- # derror_douth = derror_dino * dino_outh
+    # Calculating Mean Squared Error :
+    error_out = ((1 / 2) * (np.power((output_op - target_output), 2)))
+    print(error_out.sum())
 
- # Derivatives for phase 2 :
- derror_dino = derror_douto * douto_dino
- dino_douth = weight_output
- derror_douth = np.dot(derror_dino , dino_douth.T)
- douth_dinh = sigmoid_der(input_hidden) 
- dinh_dwh = input_features
- derror_dwh = np.dot(dinh_dwh.T, douth_dinh * derror_douth)# Update Weights
- weight_hidden -= lr * derror_dwh
- weight_output -= lr * derror_dwo
+    # Derivatives for phase 1 :
+    derror_douto = output_op - target_output
+    douto_dino = sigmoid_der(input_op) 
+    dino_dwo = output_hidden
+    derror_dwo = np.dot(dino_dwo.T, derror_douto * douto_dino)
+
+    # ========================================================================
+    # Phase 2
+    # derror_w1 = derror_douth * douth_dinh * dinh_dw1
+    # derror_douth = derror_dino * dino_outh
+
+    # Derivatives for phase 2 :
+    derror_dino = derror_douto * douto_dino
+    dino_douth = weight_output
+    derror_douth = np.dot(derror_dino , dino_douth.T)
+    douth_dinh = sigmoid_der(input_hidden) 
+    dinh_dwh = input_features
+    derror_dwh = np.dot(dinh_dwh.T, douth_dinh * derror_douth)
+
+    # Update Weights
+    weight_hidden -= lr * derror_dwh
+    weight_output -= lr * derror_dwo
 
 # Final values of weight in hidden layer :
-print (weight_hidden)# Final values of weight in output layer :
-print (weight_output)#Taking inputs :
+print (weight_hidden)
+
+# Final values of weight in output layer :
+print (weight_output)
+
+#Taking inputs :
 single_point = np.array([0,-1])
 #1st step :
 result1 = np.dot(single_point, weight_hidden) 
@@ -934,7 +927,9 @@ result2 = sigmoid(result1)
 result3 = np.dot(result2,weight_output)
 #4th step :
 result4 = sigmoid(result3)
-print(result4)#Taking inputs :
+print(result4)
+
+#Taking inputs :
 single_point = np.array([0,5])
 #1st step :
 result1 = np.dot(single_point, weight_hidden) 
@@ -944,7 +939,9 @@ result2 = sigmoid(result1)
 result3 = np.dot(result2,weight_output)
 #4th step :
 result4 = sigmoid(result3)
-print(result4)#Taking inputs :
+print(result4)
+
+#Taking inputs :
 single_point = np.array([1,1.2])
 #1st step :
 result1 = np.dot(single_point, weight_hidden) 
@@ -957,15 +954,15 @@ result4 = sigmoid(result3)
 print(result4)
 ```
 
-**在 Google Colab 上发布:**
+**在 Google Colab 上发布：**
 
-[](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B#scrollTo=nmFrl4yudnrB&line=49&uniqifier=1) [## 谷歌联合实验室
+[## 谷歌联合实验室
 
 ### 用 Python II 构建神经网络—https://towardsai.net/building-neural-nets-with-python
 
-colab.research.google.com](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B#scrollTo=nmFrl4yudnrB&line=49&uniqifier=1) 
+colab.research.google.com](https://colab.research.google.com/drive/1Q4hIQRkabKxZXQPgNaQzYYJocSPlSE-B#scrollTo=nmFrl4yudnrB&line=49&uniqifier=1)
 
-# 7.结论
+# 7. 结论
 
 *   神经网络可以从错误中学习，它们可以产生不限于提供给它们的输入的输出。
 *   输入存储在其网络中，而不是数据库中。
@@ -973,32 +970,49 @@ colab.research.google.com](https://colab.research.google.com/drive/1Q4hIQRkabKxZ
 *   在一个神经元失效的情况下，网络可以检测到故障并且仍然产生输出。
 *   神经网络可以并行执行多项任务。
 
+
+
 [![](img/7ba4f2d6d12c187d5442ad1a88605fe8.png)](https://www.buymeacoffee.com/pratu)
 
 给普拉蒂克买杯咖啡！
 
-**免责声明:**本文表达的观点仅代表作者个人观点，不代表卡内基梅隆大学的观点，也不代表与作者有直接或间接关联的其他公司的观点。这些文章并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
+**免责声明:** 本文表达的观点仅代表作者个人观点，不代表卡内基梅隆大学的观点，也不代表与作者有直接或间接关联的其他公司的观点。这些文章并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
 
 通过[向 AI](https://towardsai.net/) 发布
 
 # 推荐文章
 
 一、[机器学习和数据科学最佳数据集](https://towardsai.net/p/machine-learning/best-datasets-for-machine-learning-and-data-science-d80e9f030279)
-二。[艾薪资冲天](http://towardsai.net/ai-salaries)三世
-。[什么是机器学习？](https://towardsai.net/p/machine-learning/what-is-machine-learning-ml-b58162f97ec7)
-四世。[2020 年最佳机器学习硕士项目](https://towardsai.net/ml-masters)
+
+二、[艾薪资冲天](http://towardsai.net/ai-salaries)
+
+三、[什么是机器学习？](https://towardsai.net/p/machine-learning/what-is-machine-learning-ml-b58162f97ec7)
+
+四、[2020 年最佳机器学习硕士项目](https://towardsai.net/ml-masters)
+
 五、[2020 年最佳机器学习博士项目](https://towardsai.net/ml-phd)
+
 六、[最佳机器学习博客](https://towardsai.net/p/machine-learning/best-machine-learning-blogs-6730ea2df3bd)
-七。[关键机器学习定义](https://towardsai.net/p/machine-learning/key-machine-learning-ml-definitions-43e837ec6add)
-八。[用机器学习在 0.05 秒内破解验证码](https://towardsai.net/ml-captcha)
-九。[机器学习 vs. AI 及其重要区别](https://towardsai.net/p/machine-learning/machine-learning-vs-ai-important-differences-between-them/robiriondo/3432/)
-十.[确保成功开创机器学习事业(ML)](https://towardsai.net/p/machine-learning/moocs-vs-academia-ensuring-success-starting-in-a-machine-learning-ml-career-304b2e42315e)
-XI。[机器学习算法初学者](https://towardsai.net/p/machine-learning/machine-learning-algorithms-for-beginners-with-python-code-examples-ml-19c6afd60daa)
-十二。[神经网络从零开始详细用 Python 代码和数学](https://towardsai.net/neural-networks-with-python)
-XIII。[用 Python 构建神经网络](https://towardsai.net/p/machine-learning/building-neural-networks-with-python-code-and-math-in-detail-ii-bbe8accbf3d1)
-XIV。[神经网络的主要类型](https://towardsai.net/p/machine-learning/main-types-of-neural-networks-and-its-applications-tutorial-734480d7ec8e)
-十五。[用 Python 编写的蒙特卡洛模拟教程](https://towardsai.net/p/machine-learning/monte-carlo-simulation-an-in-depth-tutorial-with-python-bcf6eb7856c8)
-XVI。[Python 自然语言处理教程](https://towardsai.net/p/nlp/natural-language-processing-nlp-with-python-tutorial-for-beginners-1f54e610a1a0)
+
+七、[关键机器学习定义](https://towardsai.net/p/machine-learning/key-machine-learning-ml-definitions-43e837ec6add)
+
+八、[用机器学习在 0.05 秒内破解验证码](https://towardsai.net/ml-captcha)
+
+九、[机器学习 vs. AI 及其重要区别](https://towardsai.net/p/machine-learning/machine-learning-vs-ai-important-differences-between-them/robiriondo/3432/)
+
+十、[确保成功开创机器学习事业(ML)](https://towardsai.net/p/machine-learning/moocs-vs-academia-ensuring-success-starting-in-a-machine-learning-ml-career-304b2e42315e)
+
+十一、[机器学习算法初学者](https://towardsai.net/p/machine-learning/machine-learning-algorithms-for-beginners-with-python-code-examples-ml-19c6afd60daa)
+
+十二、[神经网络从零开始详细用 Python 代码和数学](https://towardsai.net/neural-networks-with-python)
+
+十三、[用 Python 构建神经网络](https://towardsai.net/p/machine-learning/building-neural-networks-with-python-code-and-math-in-detail-ii-bbe8accbf3d1)
+
+十四、[神经网络的主要类型](https://towardsai.net/p/machine-learning/main-types-of-neural-networks-and-its-applications-tutorial-734480d7ec8e)
+
+十五、[用 Python 编写的蒙特卡洛模拟教程](https://towardsai.net/p/machine-learning/monte-carlo-simulation-an-in-depth-tutorial-with-python-bcf6eb7856c8)
+
+十六、[Python 自然语言处理教程](https://towardsai.net/p/nlp/natural-language-processing-nlp-with-python-tutorial-for-beginners-1f54e610a1a0)
 
 # 引用
 
@@ -1026,6 +1040,6 @@ Shukla, et al., “Building Neural Networks with Python Code and Math in Detail 
 
 ## 参考资料:
 
-[1]统计堆栈交换，【https://stats.stackexchange.com 
+[1]统计堆栈交换，[https://stats.stackexchange.com](https://stats.stackexchange.com)
 
-[2]神经网络从无到有详细的 Python 代码和数学——我，普拉蒂克·舒克拉，罗伯特·伊里翁多，【https://towardsai.net/neural-networks-with-python 
+[2]神经网络从无到有详细的 Python 代码和数学——我，普拉蒂克·舒克拉，罗伯特·伊里翁多，[https://towardsai.net/neural-networks-with-python](https://towardsai.net/neural-networks-with-python)

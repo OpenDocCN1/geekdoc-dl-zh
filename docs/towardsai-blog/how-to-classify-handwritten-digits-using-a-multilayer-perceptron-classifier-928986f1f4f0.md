@@ -1,3 +1,4 @@
+
 # 如何使用多层感知器分类器对手写数字进行分类
 
 > 原文：<https://pub.towardsai.net/how-to-classify-handwritten-digits-using-a-multilayer-perceptron-classifier-928986f1f4f0?source=collection_archive---------3----------------------->
@@ -10,32 +11,35 @@
 
 图 1:多层感知器网络([来源](https://alexlenail.me/NN-SVG/index.html))。
 
-# 1.简短介绍
+# 1. 简短介绍
 
 ## 1.1 什么是多层感知器(MLP)？
 
-一个 **MLP** 是一个**监督**机器学习(ML)算法，属于前馈人工神经网络类[1]。该算法本质上是对数据进行训练，以便学习一个函数。给定一组特征和目标变量(例如标签)，它学习用于分类或回归的非线性函数。在本文中，我们将只关注分类的情况。
+一个`MLP`是一个**监督**机器学习(ML)算法，属于前馈人工神经网络类[1]。该算法本质上是对数据进行训练，以便学习一个函数。给定一组特征和目标变量(例如标签)，它学习用于分类或回归的非线性函数。在本文中，我们将只关注分类的情况。
 
 ## 1.2 MLP 和逻辑回归之间有什么相似之处吗？
 
-有！逻辑回归只有两层，即**输入**和**输出**，然而，在 MLP 模型的情况下，唯一的区别是我们可以有额外的中间**非线性**层。这些被称为**隐藏层**。除了输入节点(属于输入层的节点)，每个节点都是一个使用**非线性** **激活** **函数**的神经元【1】。由于这种非线性性质，MLP 可以学习复杂的非线性函数，从而区分不可线性分离的数据！请参见下面的图 2 了解带有一个隐藏层的 MLP 分类器的可视化表示。
+有！逻辑回归只有两层，即**输入**和**输出**，然而，在 MLP 模型的情况下，唯一的区别是我们可以有额外的中间**非线性**层。这些被称为**隐藏层**。除了输入节点(属于输入层的节点)，每个节点都是一个使用**非线性** **激活** **函数**的神经元[1]。由于这种非线性性质，MLP 可以学习复杂的非线性函数，从而区分不可线性分离的数据！请参见下面的图 2 了解带有一个隐藏层的 MLP 分类器的可视化表示。
 
 ## 1.3 如何训练 MLP？
 
-MLP 使用**反向传播**进行训练【1】。你可以看看这个网站[这里](https://en.wikipedia.org/wiki/Backpropagation)的正式数学公式。
+MLP 使用**反向传播**进行训练[1]。你可以看看这个网站[这里](https://en.wikipedia.org/wiki/Backpropagation)的正式数学公式。
 
 ## 1.4 Main 的主要优势和劣势
 
-***优点***
+**优点**
 
-*   可以学习**非线性**函数**从而**分离不可线性分离的数据【2】。
+*   可以学习**非线性**函数**从而**分离不可线性分离的数据[2]。
 
-***缺点***
+**缺点**
 
 *   隐藏层的损失函数导致一个**非** - **凸**优化问题，因此存在局部最小值。
+
 *   由于上述问题，不同的权重**初始化**可能会导致不同的输出/权重/结果。
+
 *   MLP 有一些**超参数**，例如隐藏神经元的数量，需要调整的层数(时间&功耗)[2]。
-*   MLP 可以是**敏感**的特征**缩放**【2】。
+
+*   MLP 可以是**敏感**的特征**缩放**[2]。
 
 ![](img/f9baf82c62c6c62544494f443a616593.png)
 
@@ -43,13 +47,13 @@ MLP 使用**反向传播**进行训练【1】。你可以看看这个网站[这�
 
 如果你想在交互式路线图和活跃的学习社区的支持下自学数据科学，看看这个资源:[https://aigents.co/learn](https://aigents.co/learn)
 
-# 2.使用 scikit-learn 的 Python 实践示例
+# 2. 使用 scikit-learn 的 Python 实践示例
 
 ## 2.1 数据集
 
 对于这个动手操作的例子，我们将使用 MNIST 数据集。MNIST 数据库是一个著名的手写数字数据库，用于训练几个 ML 模型[5]。有 10 个不同数字的手写图像，因此**类别数**为`10`(参见**图 3** )。
 
-**注**:由于我们处理的是**图像**，这些用**2D**数组表示，数据的初始维数是每幅图像的`**28** by **28**`(`28x28 pixels`)。然后，2D 图像被 [**展平**](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flatten.html) ，并因此在最后由矢量表示。**每个** **2D** **图像**被转换成一个尺寸为`[1, 28x28] = **[1, 784]**`的 1D **向量**。最后，我们的数据集有`***784***` ***特征/变量/列。***
+**注**:由于我们处理的是**图像**，这些用**2D**数组表示，数据的初始维数是每幅图像的`28 by 28`(`28x28 pixels`)。然后，2D 图像被 [**展平**](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.flatten.html) ，并因此在最后由矢量表示。**每个** **2D** **图像**被转换成一个尺寸为`[1, 28x28] = [1, 784]`的 1D **向量**。最后，我们的数据集有`784` ***特征/变量/列。***
 
 ![](img/e7620493a3de60425cfd89c7d99be1f0.png)
 
@@ -60,18 +64,22 @@ MLP 使用**反向传播**进行训练【1】。你可以看看这个网站[这�
 ```
 import matplotlib.pyplot as plt
 from sklearn.datasets import fetch_openml
-from sklearn.neural_network import MLPClassifier# Load data
-X, y = fetch_openml("mnist_784", version=1, return_X_y=True)# Normalize intensity of images to make it in the range [0,1] since 255 is the max (white).
+from sklearn.neural_network import MLPClassifier
+
+# Load data
+X, y = fetch_openml("mnist_784", version=1, return_X_y=True)
+
+# Normalize intensity of images to make it in the range [0,1] since 255 is the max (white).
 X = X / 255.0
 ```
 
-记住**每个** **2D** **图像**现在被转换成一个 **1D** **向量**和维度`[1, 28x28] = **[1, 784]**` **。现在我们来验证一下。**
+记住**每个** **2D** **图像**现在被转换成一个 **1D** **向量**和维度`[1, 28x28] = [1, 784]` **。现在我们来验证一下。**
 
 ```
 print(X.shape)
 ```
 
-这返回:`**(70000, 784)**` **。**我们有 **70k 的展平图像**(样本)，每个包含 784 个像素(28*28=784)(变量/特征)。因此，**输入** **层** **权重** **矩阵**将具有形状`784 x #neurons_in_1st_hidden_layer.`**输出层权重矩阵将具有形状** `#neurons_in_3rd_hidden_layer x #number_of_classes.`
+这返回:`(70000, 784)` **。**我们有 **70k 的展平图像**(样本)，每个包含 784 个像素(28*28=784)(变量/特征)。因此，**输入** **层** **权重** **矩阵**将具有形状`784 x #neurons_in_1st_hidden_layer.`**输出层权重矩阵将具有形状** `#neurons_in_3rd_hidden_layer x #number_of_classes.`
 
 ## 2.3 模型培训
 
@@ -80,7 +88,9 @@ print(X.shape)
 ```
 # Split the data into train/test sets
 X_train, X_test = X[:60000], X[60000:]
-y_train, y_test = y[:60000], y[60000:]classifier = [MLPClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html#sklearn.neural_network.MLPClassifier)(
+y_train, y_test = y[:60000], y[60000:]
+
+classifier = MLPClassifier(
     hidden_layer_sizes=(50,20,10),
     max_iter=100,
     alpha=1e-4,
@@ -88,7 +98,9 @@ y_train, y_test = y[:60000], y[60000:]classifier = [MLPClassifier](https://sciki
     verbose=10,
     random_state=1,
     learning_rate_init=0.1,
-)# fit the model on the training data
+)
+
+# fit the model on the training data
 classifier.fit(X_train, y_train)
 ```
 
@@ -101,8 +113,9 @@ print("Training set score: %f" % classifier.score(X_train, y_train))
 print("Test set score: %f" % classifier.score(X_test, y_test))
 ```
 
-> 训练集得分:`*0.998633*`
-> 测试集得分:`*0.970300*`
+> 训练集得分:`0.998633`
+
+> 测试集得分:`0.970300`
 
 伟大的成果！
 
@@ -111,7 +124,9 @@ print("Test set score: %f" % classifier.score(X_test, y_test))
 训练中损失减少的速度有多快？我们来编一个好看的剧情吧！
 
 ```
-fig, axes = plt.subplots(1, 1)axes.plot(classifier.loss_curve_, 'o-')
+fig, axes = plt.subplots(1, 1)
+
+axes.plot(classifier.loss_curve_, 'o-')
 axes.set_xlabel("number of iteration")
 axes.set_ylabel("loss")
 plt.show()
@@ -148,8 +163,12 @@ len(classifier.intercepts_) == len(classifier.coefs_) == 4
 ## 可视化输入图层的学习权重
 
 ```
-target_layer = 0 #0 is input, 1 is 1st hidden etcfig, axes = plt.subplots(1, 1, figsize=(15,6))
-axes.imshow(np.transpose(classifier.coefs_[target_layer]), cmap=plt.get_cmap("gray"), aspect="auto")axes.set_xlabel(f"number of neurons in {target_layer}")
+target_layer = 0 #0 is input, 1 is 1st hidden etc
+
+fig, axes = plt.subplots(1, 1, figsize=(15,6))
+axes.imshow(np.transpose(classifier.coefs_[target_layer]), cmap=plt.get_cmap("gray"), aspect="auto")
+
+axes.set_xlabel(f"number of neurons in {target_layer}")
 axes.set_ylabel("neurons in output layer")
 plt.show()
 ```
@@ -162,15 +181,20 @@ plt.show()
 
 ```
 # choose layer to plot
-target_layer = 0 #0 is input, 1 is 1st hidden etcfig, axes = [plt.subplots](https://matplotlib.org/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(4, 4)
-vmin, vmax = classifier.coefs_[0].min(), classifier.coefs_[target_layer].max()for coef, ax in zip(classifier.coefs_[0].T, axes.ravel()):
+target_layer = 0 #0 is input, 1 is 1st hidden etc
+
+fig, axes = plt.subplots(4, 4)
+vmin, vmax = classifier.coefs_[0].min(), classifier.coefs_[target_layer].max()
+
+for coef, ax in zip(classifier.coefs_[0].T, axes.ravel()):
     ax.matshow(coef.reshape(28, 28), cmap=plt.cm.gray, vmin=0.5 * vmin, vmax=0.5 * vmax)
     ax.set_xticks(())
     ax.set_yticks(())
-[plt.show](https://matplotlib.org/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show)()
+
+plt.show()
 ```
 
-# 3.摘要
+# 3. 摘要
 
 MLP 分类器是一个非常强大的神经网络模型，能够学习复杂数据的非线性函数。该方法使用前向传播来构建权重，然后计算损失。接下来，使用反向传播来更新权重，从而减少损失。这是以迭代的方式完成的，并且 **迭代**的**号** **是一个输入**超参数**，如我在介绍中所解释的。其他重要的**超参数**是每个隐层的** **神经元**的**数量** **和总共的**隐层数量**。这些都需要微调。**
 
@@ -210,15 +234,17 @@ towardsdatascience.com](https://towardsdatascience.com/everything-you-need-to-kn
 
 ### 在这篇文章中，我将解释为什么以及如何使用 scikit-learn 应用标准化
 
-towardsdatascience.com](https://towardsdatascience.com/how-and-why-to-standardize-your-data-996926c2c832) 
+
+
+[towardsdatascience.com](https://towardsdatascience.com/how-and-why-to-standardize-your-data-996926c2c832)
 
 # 参考
 
-[1]https://en.wikipedia.org/wiki/Multilayer_perceptron
+[1] [https://en.wikipedia.org/wiki/Multilayer_perceptron](https://en.wikipedia.org/wiki/Multilayer_perceptron)
 
-[2][https://sci kit-learn . org/stable/modules/neural _ networks _ supervised . html # MLP-tips](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#mlp-tips)
+[2] [https://scikit-learn.org/stable/modules/neural_networks_supervised.html#mlp-tips](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#mlp-tips)
 
-[3][https://sci kit-learn . org/stable/modules/neural _ networks _ supervised . html # mathematical-formulation](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#mathematical-formulation)
+[3] [https://scikit-learn.org/stable/modules/neural_networks_supervised.html#mathematical-formulation](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#mathematical-formulation)
 
 [https://en.wikipedia.org/wiki/Backpropagation](https://en.wikipedia.org/wiki/Backpropagation)
 
@@ -226,6 +252,6 @@ towardsdatascience.com](https://towardsdatascience.com/how-and-why-to-standardiz
 
 # 和我联系
 
-*   **邮件列表:**[https://seralouk.medium.com/subscribe](https://seralouk.medium.com/subscribe)
-*   **领英**:[https://www.linkedin.com/in/serafeim-loukas/](https://www.linkedin.com/in/serafeim-loukas/)
-*   **研究门**:【https://www.researchgate.net/profile/Serafeim_Loukas 
+* **邮件列表:** [https://seralouk.medium.com/subscribe](https://seralouk.medium.com/subscribe)
+* **领英**: [https://www.linkedin.com/in/serafeim-loukas/](https://www.linkedin.com/in/serafeim-loukas/)
+* **研究门**: [https://www.researchgate.net/profile/Serafeim_Loukas](https://www.researchgate.net/profile/Serafeim_Loukas)

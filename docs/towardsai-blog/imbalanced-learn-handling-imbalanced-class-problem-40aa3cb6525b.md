@@ -1,4 +1,5 @@
-# 不平衡学习:处理不平衡的课堂问题
+
+# 不平衡学习：处理不平衡的类问题
 
 > 原文：<https://pub.towardsai.net/imbalanced-learn-handling-imbalanced-class-problem-40aa3cb6525b?source=collection_archive---------2----------------------->
 
@@ -8,13 +9,13 @@
 
 ![](img/d1a672a93dfdc8c8ed84792b0df2649d.png)
 
-来源: [KDNuggets](https://www.kdnuggets.com/2020/01/top-tweets-jan22-28.html)
+来源：[KDNuggets](https://www.kdnuggets.com/2020/01/top-tweets-jan22-28.html)
 
 在之前的文章[这里](https://medium.com/towards-artificial-intelligence/how-to-handle-imbalanced-data-in-machine-learning-9fe1334e9dff)中，我们已经介绍了处理不平衡数据的不同方法。
 
 在本文中，让我们试着了解如何使用`imbalanced-learn`库来处理不平衡的类问题。我们将利用`Pycaret`库和 UCI 默认的信用卡客户数据集，它也内置在 PyCaret 中。让我们开始吧。
 
-# 不平衡学习
+## 不平衡学习
 
 `Imbalanced-learn`是一个 python 包，提供了多种重采样技术来处理分类任务中经常遇到的类不平衡问题。请注意，不平衡学习与 [scikit-learn](http://scikit-learn.org/stable/) 兼容，也是 [scikit-learn-contrib](https://github.com/scikit-learn-contrib) 项目的一部分。
 
@@ -22,14 +23,14 @@
 
 `imbalanced-learn`实现的重采样技术可以大致分为以下 4 大类。还列出了在每种方法下实现的所有方法的列表。
 
-*   对大多数类进行欠采样
-*   对少数民族阶层进行过度采样
-*   结合过采样和欠采样
-*   系综平衡集
+* 对大多数类进行欠采样
+* 对少数民族阶层进行过度采样
+* 结合过采样和欠采样
+* 系综平衡集
 
 ![](img/a02b833efe4b44cd7a1be9858e529009.png)
 
-# 装置
+## 装置
 
 ```
 !pip install -U imbalanced-learn
@@ -43,7 +44,7 @@
 !pip install .
 ```
 
-# 无重采样的基线模型
+## 无重采样的基线模型
 
 我们先导入 Pycaret 和信用卡客户数据的默认值。
 
@@ -71,11 +72,11 @@ clf = setup(data=dataset, target = ‘default’, session_id=123)
 
 没有重新取样的基线分数
 
-# 1.过采样
+## 1. 过采样
 
 这有助于增加数据集中少数类示例的数量。过采样的主要优点之一是在处理过程中，多数类和少数类都不会丢失信息。容易过拟合。
 
-## a)随机过采样
+### a) 随机过采样
 
 它在代表性不足的班级(少数班级)中生成新的样本。
 
@@ -102,7 +103,7 @@ ros_dataset[‘default’] = y_resampledfrom pycaret.classification import *clf 
 
 > 上面讨论的随机过采样的大部分代码适用于其余的方法。因此，接下来，我将只提供如何使用各自技术的细节以及重新采样后的结果。然而，所有方法的完整代码都在文章末尾给出。
 
-## b) SMOTE & ADASYN
+### b) SMOTE & ADASYN
 
 这两种方法通过插值生成新的样本。SMOTE 代表合成少数过采样技术，ADASYN 代表自适应合成(ADASYN)算法。
 
@@ -120,9 +121,9 @@ from imblearn.over_sampling import SMOTE, ADASYNX_resampled, y_resampled = SMOTE
 
 应用 ADASYN 过采样后的评估分数
 
-# 2.欠采样
+## 2. 欠采样
 
-## a)随机欠采样
+### a) 随机欠采样
 
 这是通过为目标类随机选择数据子集来实现的。
 
@@ -136,11 +137,11 @@ from imblearn.under_sampling import RandomUnderSamplerX_resampled, y_resampled =
 
 随机欠采样的评估结果
 
-# 3.过采样之后是欠采样
+## 3. 过采样之后是欠采样
 
 过采样方法 SMOTE 可以通过在边缘离群点和内嵌点之间插入新点来产生噪声样本。这个问题可以通过清理过采样产生的空间来解决。这是通过过采样和欠采样来实现的。
 
-## a) SMOTEENN
+### a) SMOTEENN
 
 SMOTEENN 是 SMOTE(过采样)，后面是 ENN(欠采样)
 
@@ -154,9 +155,9 @@ from imblearn.combine import SMOTEENNX_resampled, y_resampled = SMOTEENN(random_
 
 应用 SMOTEENN 技术后的评估分数
 
-# 4.系综平衡集
+## 4. 系综平衡集
 
-## a)平衡随机森林分类器
+### a) 平衡随机森林分类器
 
 在这种集成方法中，森林中的每棵树都将被提供一个平衡的引导样本。这个类提供了 Sklearn 的`RandomForestClassifier`的所有功能。
 
@@ -168,7 +169,7 @@ y = dataset[‘default’]X_train, X_test, y_train, y_test = train_test_split(X,
 print(balanced_accuracy_score(y_test, y_pred))
 ```
 
-# 结论
+## 结论
 
 对于这个默认的信用卡客户数据集，随机过采样技术在准确性、AUC 等方面给出了最好的分数。因此，我们可以考虑额外的决策树分类器或随机森林分类器进行进一步的微调和集成。
 
@@ -176,12 +177,8 @@ print(balanced_accuracy_score(y_test, y_pred))
 
 *阅读更多关于 Python 和数据科学的此类有趣文章，* [***订阅***](https://pythonsimplified.com/) *到我的博客*[***www.pythonsimplified.com***](http://www.pythonsimplified.com/)***。*** 你也可以通过 [**LinkedIn**](https://www.linkedin.com/in/chetanambi/) 联系我。
 
-# **完整代码**
+## 完整代码
 
-# 参考
+## 参考
 
- [## 欢迎来到不平衡学习文档！-不平衡-学习 0.5.0 文档
-
-### 安装、测试和贡献包的信息。主要文档。这包含了深入的…
-
-不平衡-learn.readthedocs.io](https://imbalanced-learn.readthedocs.io/en/stable/)
+[欢迎来到不平衡学习文档！-不平衡-学习 0.5.0 文档](https://imbalanced-learn.readthedocs.io/en/stable/)

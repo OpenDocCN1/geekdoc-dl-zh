@@ -1,3 +1,4 @@
+
 # 如何在 Python Pandas 中迭代数据帧
 
 > 原文：<https://pub.towardsai.net/iterating-a-dataframe-in-python-pandas-16812526d943?source=collection_archive---------0----------------------->
@@ -15,9 +16,13 @@ Pandas 是处理数据的最流行的 Python 包之一。如果你是一名数�
 假设 Github stars 和 forks 在一定程度上准确地模拟了一个包的受欢迎程度，那么让我们来看看 pandas 与它的一些替代品相比表现如何
 
 *   [熊猫](https://github.com/pandas-dev/pandas) — 30.7k 星，12.9k 叉
+
 *   [火花](https://github.com/apache/spark) — 30.6k 星，24.3k 叉
+
 *   [Dask](https://github.com/dask/dask) — 8.7k 星，1.3k 叉
+
 *   [Polars](https://github.com/pola-rs/polars) — 2.2k 星，120 叉
+
 *   [Vaex](https://github.com/vaexio/vaex) — 6.5k 星，505 叉
 
 所以是的，熊猫很受欢迎，我们现在可以继续了。
@@ -25,7 +30,8 @@ Pandas 是处理数据的最流行的 Python 包之一。如果你是一名数�
 创建一个 DataFrame 相当容易，下面一行就足够了
 
 ```
-import pandas as pddf = pd.DataFrame({'col1': [1, 2, 3], 'col2': [4, 5, 6]})
+import pandas as pd
+df = pd.DataFrame({'col1': [1, 2, 3], 'col2': [4, 5, 6]})
 ```
 
 ![](img/0c77b2e1602a8c608531dd8949fa5d10.png)
@@ -35,7 +41,9 @@ import pandas as pddf = pd.DataFrame({'col1': [1, 2, 3], 'col2': [4, 5, 6]})
 “未受过训练的数据帧”想到的最天真的解决方案是——让我们迭代每一行，并在列值之间相乘。
 
 对于这个解决方案，我们先用`[iterrows](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.iterrows.html)()`来介绍一下自己。
+
 从文档中，*以(索引，序列)对的形式迭代数据帧行。*"，
+
 所以在每次迭代中，我们得到行的索引和行本身。
 
 ```
@@ -43,7 +51,7 @@ def df_iterrows(df):
   result = []
   for index, row in df.iterrows():
     result.append(row['col1'] * row['col2'])
-return result
+  return result
 ```
 
 这当然不是唯一的方法，实际上，这是最糟糕的方法。
@@ -106,6 +114,7 @@ def vectorize_numpy(df):
 # 结论
 
 正如 Pandas 文档中所建议的，您应该尝试并避免迭代数据帧。
+
 总是试图寻找一个矢量化的解决方案，如果你有一个函数不能在完整的数据框架上工作，使用`apply()`而不是迭代。
 
 我想向你介绍我的博客，在那里我每周上传计算机科学中相似和不同的主题。

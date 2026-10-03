@@ -1,3 +1,4 @@
+
 # 机器如何在所有方面打败人类
 
 > 原文：<https://pub.towardsai.net/how-machines-beat-humans-at-everything-9d25eafdf256?source=collection_archive---------0----------------------->
@@ -65,5 +66,7 @@
 ## 支持我:
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。**
+
 *   **在经济上支持我在 T21 的工作**
+
 *   **跟我来这里上 [**中**](https://whats-ai.medium.com/)**

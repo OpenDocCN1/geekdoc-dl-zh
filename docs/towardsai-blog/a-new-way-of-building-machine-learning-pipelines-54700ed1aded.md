@@ -1,3 +1,4 @@
+
 # 一种构建机器学习管道的新方法
 
 > 原文：<https://pub.towardsai.net/a-new-way-of-building-machine-learning-pipelines-54700ed1aded?source=collection_archive---------1----------------------->
@@ -48,7 +49,7 @@ Orchest 还提供其他服务，例如在 **TensorBoard** 上可视化您的性�
 
 确保你已经安装了下面提到的所有东西
 
-*   Docker [引擎最新](https://docs.docker.com/engine/install/)版本:运行`docker version`检查。
+*   Docker [引擎最新](https://docs.docker.com/engine/install/)版本：运行`docker version`检查。
 *   Docker 必须配置为使用 [WSL 2](https://docs.microsoft.com/en-us/windows/wsl/install-win10) 。
 *   [Windows 版 Ubuntu 20.04 LTS](https://www.microsoft.com/en-us/p/ubuntu-2004-lts/9n6svws3rx71?activetab=pivot:overviewtab) 。
 *   在 Ubuntu 环境中运行下面的脚本。
@@ -75,7 +76,8 @@ git clone https://github.com/orchest/orchest.git && cd orchest
 成功运行脚本后，您将收到一个本地网址，您可以将其复制并粘贴到您的浏览器中。
 
 ```
-cd orchest./orchest start
+cd orchest
+./orchest start
 ```
 
 ![](img/7433d2b44938b08d2f920455a435861e.png)
@@ -108,7 +110,7 @@ deepnote.com](https://deepnote.com/@abid/Epitope-prediction-used-in-vaccine-deve
 
 ![](img/de87cb432f3331eab746d34cbca41331.png)
 
-图片来源:[微软](https://docs.microsoft.com/en-us/azure/machine-learning/service/concept-ml-pipelines)
+图片来源：[微软](https://docs.microsoft.com/en-us/azure/machine-learning/service/concept-ml-pipelines)
 
 ## 创建步骤
 
@@ -120,7 +122,7 @@ deepnote.com](https://deepnote.com/@abid/Epitope-prediction-used-in-vaccine-deve
 
 第一步|作者图片
 
-**瞧,**我们已经成功创建了第一步，现在我们需要再创建几个并尝试连接节点。
+**瞧，**我们已经成功创建了第一步，现在我们需要再创建几个并尝试连接节点。
 
 ![](img/1920ba5aa521a942d67c314802d2ff23.png)
 
@@ -160,9 +162,27 @@ deepnote.com](https://deepnote.com/@abid/Epitope-prediction-used-in-vaccine-deve
 Orchest 输出接受单个或多个变量，并创建**数据流**，我们可以在下面的步骤中使用。在我们的例子中`bcell, covid, sars, bcell_sars`被存储在**数据流**中，变量称为***‘数据’***。
 
 ```
-import orchestimport pandas as pd# Convert the data into a DataFrame.INPUT_DIR = “Data”bcell = pd.read_csv(f”{INPUT_DIR}/input_bcell.csv”)covid = pd.read_csv(f”{INPUT_DIR}/input_covid.csv”)sars = pd.read_csv(f”{INPUT_DIR}/input_sars.csv”)bcell_sars = pd.concat([bcell, sars], axis=0, ignore_index=True)# Output the Vaccine data.print(“Outputting converted Vaccine data…”)orchest.output((bcell, covid, sars, bcell_sars), name=”data”)print(bcell_sars.shape)print(“Success!”) **Outputting converted Vaccine data…
+import orchest
+import pandas as pd
+
+# Convert the data into a DataFrame.
+INPUT_DIR = "Data"
+bcell = pd.read_csv(f"{INPUT_DIR}/input_bcell.csv")
+covid = pd.read_csv(f"{INPUT_DIR}/input_covid.csv")
+sars = pd.read_csv(f"{INPUT_DIR}/input_sars.csv")
+bcell_sars = pd.concat([bcell, sars], axis=0, ignore_index=True)
+
+# Output the Vaccine data.
+print("Outputting converted Vaccine data…")
+orchest.output((bcell, covid, sars, bcell_sars), name="data")
+print(bcell_sars.shape)
+print("Success!")
+```
+
+**Outputting converted Vaccine data…**
+```
 (14907, 14)
-Success!**
+Success!
 ```
 
 ## 投入
@@ -181,7 +201,7 @@ Success!**
 
 让我们使用输入和输出函数来提取训练数据，然后用它来训练我们的 [**随机森林分类器**](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) 。训练后，我们将导出我们的数据进行评估。
 
-使用' *training_data'* 作为数据流的名称，从预处理的步骤中分离出输入训练测试。
+使用' *training_data*' 作为数据流的名称，从预处理的步骤中分离出输入训练测试。
 
 使用 **400 估算器**并拟合我们的训练数据集。正如我们可以看到的，我们的 [**AUC**](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc) 分数对于没有超参数调整的模型来说相当不错。
 

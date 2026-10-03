@@ -1,4 +1,6 @@
-# 操作方法:使用 Keras、Python 和深度学习进行多 GPU 培训
+
+
+# 操作方法：使用 Keras、Python 和深度学习进行多 GPU 培训
 
 > 原文：<https://pyimagesearch.com/2017/10/30/how-to-multi-gpu-training-with-keras-python-and-deep-learning/>
 
@@ -6,9 +8,9 @@
 
 Using Keras to train deep neural networks with multiple GPUs (Photo credit: Nor-Tech.com).
 
-Keras 无疑是*我最喜欢的深度学习+ Python 框架，*尤其是用于图像分类的*。*
+Keras 无疑是*我最喜欢的深度学习 + Python 框架，*尤其是用于图像分类的*。*
 
- *我在生产应用程序、个人深度学习项目和 PyImageSearch 博客中使用 Keras。
+*我在生产应用程序、个人深度学习项目和 PyImageSearch 博客中使用 Keras。*
 
 我甚至在 Keras 上用 Python 编写了超过三分之二的新书 [*《计算机视觉深度学习》。*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)
 
@@ -22,9 +24,9 @@ Keras 无疑是*我最喜欢的深度学习+ Python 框架，*尤其是用于图
 
 **要了解更多关于使用 Keras、Python 和多个 GPU 训练深度神经网络的信息，*继续阅读*。**
 
-## 操作方法:使用 Keras、Python 和深度学习进行多 GPU 培训
+## 操作方法：使用 Keras、Python 和深度学习进行多 GPU 培训
 
-***2020-06-16 更新:**此博文现已兼容 TensorFlow 2+!Keras 现在内置在 TensorFlow 2 中，作为 TensorFlow 的高级 API。鉴于 TensorFlow/Keras 的更新，本简介部分中的句子可能会产生误导；出于历史目的，它们“按原样”保留。*
+***2020-06-16 更新：** 此博文现已兼容 TensorFlow 2+!Keras 现在内置在 TensorFlow 2 中，作为 TensorFlow 的高级 API。鉴于 TensorFlow/Keras 的更新，本简介部分中的句子可能会产生误导；出于历史目的，它们“按原样”保留。*
 
 当我第一次开始使用 Keras 时，我爱上了这个 API。简单优雅，类似 scikit-learn。然而，它非常强大，能够实现和训练最先进的深度神经网络。
 
@@ -76,7 +78,7 @@ MiniGoogLenet 中的 Inception 模块是由 [Szegedy 等人](https://arxiv.org/a
 
 让我们开始使用 Keras 和多个 GPU 来训练深度学习网络。
 
-打开一个新文件，将其命名为`train.py`，并插入以下代码:
+打开一个新文件，将其命名为`train.py`，并插入以下代码：
 
 ```py
 # set the matplotlib backend so figures can be saved in the background
@@ -106,7 +108,7 @@ import argparse
 
 另一个值得注意的导入是在第**行的第 13** 处，我们导入了 [CIFAR10 数据集](https://www.cs.toronto.edu/~kriz/cifar.html)。这个帮助器函数将使我们只需一行代码就能从磁盘加载 CIFAR-10 数据集。
 
-现在让我们解析我们的命令行参数:
+现在让我们解析我们的命令行参数：
 
 ```py
 # construct the argument parse and parse the arguments
@@ -121,14 +123,15 @@ args = vars(ap.parse_args())
 G = args["gpus"]
 ```
 
-我们使用`argparse`解析第 20-25 行上的一个*必需*和一个*可选*参数:
+我们使用`argparse`解析第 20-25 行上的一个*必需*和一个*可选*参数：
 
-*   `--output`:训练完成后输出图的路径。
-*   `--gpus`:用于训练的 GPU 数量。
+*   `--output`：训练完成后输出图的路径。
+
+*   `--gpus`：用于训练的 GPU 数量。
 
 在加载了[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)之后，为了方便起见，我们将 GPU 的数量存储为`G`(**第 28 行**)。
 
-从那里，我们初始化两个用于配置我们的训练过程的重要变量，然后定义一个基于多项式的学习率时间表函数:
+从那里，我们初始化两个用于配置我们的训练过程的重要变量，然后定义一个基于多项式的学习率时间表函数：
 
 ```py
 # definine the total number of epochs to train for along with the
@@ -156,7 +159,7 @@ def poly_decay(epoch):
 
 从那里，我们定义了`poly_decay`函数，它相当于 Caffe 的多项式学习率衰减(**第 35-46 行**)。本质上，这个函数在训练期间更新学习率，在每个时期之后有效地降低它。设置`power = 1.0`将衰减从 ***多项式*** 变为 ***线性*** 。
 
-接下来，我们将加载我们的训练+测试数据，并将图像数据从整数转换为浮点:
+接下来，我们将加载我们的训练+测试数据，并将图像数据从整数转换为浮点：
 
 ```py
 # load the training and testing data, converting the images from
@@ -167,19 +170,18 @@ trainX = trainX.astype("float")
 testX = testX.astype("float")
 ```
 
-从那里，我们将[均值减法](http://ufldl.stanford.edu/wiki/index.php/Data_Preprocessing#Per-example_mean_subtraction)应用于数据:
+从那里，我们将[均值减法](http://ufldl.stanford.edu/wiki/index.php/Data_Preprocessing#Per-example_mean_subtraction)应用于数据：
 
 ```py
 # apply mean subtraction to the data
 mean = np.mean(trainX, axis=0)
 trainX -= mean
 testX -= mean
-
 ```
 
 在第**行第 56** 处，我们计算所有训练图像的平均值，然后是第**行第 57 和 58** 处，我们从训练和测试集中的每幅图像中减去平均值。
 
-然后，我们执行“一键编码”，这是一种我在书中详细讨论的编码方案:
+然后，我们执行“一键编码”，这是一种我在书中详细讨论的编码方案：
 
 ```py
 # convert the labels from integers to vectors
@@ -190,7 +192,7 @@ testY = lb.transform(testY)
 
 一键编码将分类标签从单个整数转换为向量，因此我们可以应用分类交叉熵损失函数。我们已经在第 61-63 行中解决了这个问题。
 
-接下来，我们创建一个数据增强器和一组回调函数:
+接下来，我们创建一个数据增强器和一组回调函数：
 
 ```py
 # construct the image generator for data augmentation and construct
@@ -199,7 +201,6 @@ aug = ImageDataGenerator(width_shift_range=0.1,
 	height_shift_range=0.1, horizontal_flip=True,
 	fill_mode="nearest")
 callbacks = [LearningRateScheduler(poly_decay)]
-
 ```
 
 在第**行第 67-69** 行，我们构建了用于数据扩充的图像生成器。
@@ -210,7 +211,7 @@ callbacks = [LearningRateScheduler(poly_decay)]
 
 我们在第 70 行的**上创建了一个回调函数，它将允许我们的学习率在每个时期后衰减——注意我们的函数名，`poly_decay`。**
 
-接下来让我们检查 GPU 变量:
+接下来让我们检查 GPU 变量：
 
 ```py
 # check to see if we are compiling using just a single GPU
@@ -218,10 +219,12 @@ if G <= 1:
 	print("[INFO] training with 1 GPU...")
 	model = MiniGoogLeNet.build(width=32, height=32, depth=3,
 		classes=10)
-
 ```
 
-如果 GPU 计数小于或等于 1，我们通过`.build`函数(**第 73-76 行**)初始化`model`，否则我们将在训练期间并行化模型:
+如果 GPU 计数小于或等于 1，我们通过`.build`函数(**第 73-76 行**)初始化`model`，否则我们将在训练期间并行化模型：
+
+
+
 
 ```py
 # otherwise, we are compiling using multiple GPUs
@@ -239,12 +242,11 @@ else:
 
 	# make the model parallel
 	model = multi_gpu_model(model, gpus=G)
-
 ```
 
 在 Keras 中创建一个多 GPU 模型需要一些额外的代码，但并不多！
 
-首先，你会注意到在第 86 行的**处，我们已经指定使用 *CPU* (而不是 *GPU* )作为网络上下文。**
+首先，你会注意到在第 86 行处，我们已经指定使用 *CPU* (而不是 *GPU* )作为网络上下文。
 
 为什么我们需要中央处理器？
 
@@ -252,11 +254,11 @@ else:
 
 在这种情况下，CPU 实例化基础模型。
 
-然后我们可以调用 92 号线上的**的`multi_gpu_model`。这个函数将模型从 CPU 复制到我们所有的 GPU，从而获得单机、多 GPU 的数据并行性。**
+然后我们可以调用 92 号线上的`multi_gpu_model`。这个函数将模型从 CPU 复制到我们所有的 GPU，从而获得单机、多 GPU 的数据并行性。
 
 训练时，我们的网络图像将被批量分配给每个 GPU。CPU 将从每个 GPU 获取梯度，然后执行梯度更新步骤。
 
-然后，我们可以编译我们的模型，并开始培训过程:
+然后，我们可以编译我们的模型，并开始培训过程：
 
 ```py
 # initialize the optimizer and model
@@ -275,9 +277,9 @@ H = model.fit(
 	callbacks=callbacks, verbose=2)
 ```
 
-***2020-06-16 更新:*** *以前，TensorFlow/Keras 需要使用一种叫做`.fit_generator`的方法来完成数据扩充。现在，`.fit`方法也可以处理数据扩充，使代码更加一致。这也适用于从`.predict_generator`到`.predict`的迁移。请务必查看我关于 [fit 和 fit_generator](https://pyimagesearch.com/2018/12/24/how-to-use-keras-fit-and-fit_generator-a-hands-on-tutorial/) 以及[数据扩充](https://pyimagesearch.com/2019/07/08/keras-imagedatagenerator-and-data-augmentation/)的文章。*
+**2020-06-16 更新：** 以前，TensorFlow/Keras 需要使用一种叫做`.fit_generator`的方法来完成数据扩充。现在，`.fit`方法也可以处理数据扩充，使代码更加一致。这也适用于从`.predict_generator`到`.predict`的迁移。请务必查看我关于 [fit 和 fit_generator](https://pyimagesearch.com/2018/12/24/how-to-use-keras-fit-and-fit_generator-a-hands-on-tutorial/) 以及[数据扩充](https://pyimagesearch.com/2019/07/08/keras-imagedatagenerator-and-data-augmentation/)的文章。
 
-在第 96 行**上，我们用我们的初始学习率构建了一个随机梯度下降(SGD)优化器。**
+在第 96 行上，我们用我们的初始学习率构建了一个随机梯度下降(SGD)优化器。
 
 随后，我们用 SGD 优化器和分类交叉熵损失函数编译该模型。
 
@@ -285,13 +287,13 @@ H = model.fit(
 
 为了启动训练过程，我们调用`model.fit`并提供必要的参数。
 
-我们希望每个 GPU 的批量大小为*64，以便由`batch_size=64 * G`指定。*
+我们希望每个 GPU 的批量大小为 *64*，以便由`batch_size=64 * G`指定。
 
 我们的训练将持续 70 个纪元(这是我们之前指定的)。
 
 梯度更新的结果将在 CPU 上合并，然后在整个训练过程中应用到每个 GPU。
 
-现在，培训和测试已经完成，让我们绘制损失/准确性，以便我们可以可视化培训过程:
+现在，培训和测试已经完成，让我们绘制损失/准确性，以便我们可以可视化培训过程：
 
 ```py
 # grab the history object dictionary
@@ -315,9 +317,9 @@ plt.savefig(args["output"])
 plt.close()
 ```
 
-***2020-06-16 更新:*** *为了使这个绘图片段与 TensorFlow 2+兼容，更新了`H.history`字典键，以完全拼出“acc”而没有“ACC”(即`H["val_accuracy"]`和`H["accuracy"]`)。“val”没有拼成“validation”，这有点令人困惑；我们必须学会热爱 API 并与之共存，并永远记住这是一项正在进行的工作，世界各地的许多开发人员都为此做出了贡献。*
+**2020-06-16 更新：** 为了使这个绘图片段与 TensorFlow 2+ 兼容，更新了`H.history`字典键，以完全拼出“acc”而没有“ACC”(即`H["val_accuracy"]`和`H["accuracy"]`)。“val”没有拼成“validation”，这有点令人困惑；我们必须学会热爱 API 并与之共存，并永远记住这是一项正在进行的工作，世界各地的许多开发人员都为此做出了贡献。
 
-这最后一个块简单地使用 matplotlib 来绘制训练/测试损失和准确性(**行 110-123** )，然后将数字保存到磁盘(**行 126** )。
+这最后一个块简单地使用 matplotlib 来绘制训练/测试损失和准确性(行 110-123)，然后将数字保存到磁盘(行 126)。
 
 如果你想更多地了解训练过程(及其内部工作方式)，请参考 *[用 Python 进行计算机视觉的深度学习](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)。*
 
@@ -325,9 +327,9 @@ plt.close()
 
 让我们检查一下我们努力工作的结果。
 
-首先，使用本文底部的 ***“下载”*** 部分获取本课的代码。然后你就可以跟踪结果了
+首先，使用本文底部的 ***“下载”*** 部分获取本课的代码。然后你就可以跟踪结果了。
 
-让我们在一个*单 GPU* 上训练以获得基线:
+让我们在一个 *单 GPU* 上训练以获得基线：
 
 ```py
 $ python train.py --output single_gpu.png
@@ -353,16 +355,15 @@ Using TensorFlow backend.
 real    74m10.603s
 user    131m24.035s
 sys     11m52.143s
-
 ```
 
 [![](img/9a30388b8d2e0c493388681254795ddd.png)](https://pyimagesearch.com/wp-content/uploads/2017/10/keras_single_gpu.png)
 
 **Figure 2:** Experimental results from training and testing MiniGoogLeNet network architecture on CIFAR-10 using Keras on a single GPU.
 
-对于这个实验，我在我的 NVIDIA DevBox 上的一个 Titan X GPU 上进行训练。每个历元花费 **~63 秒**，总训练时间 **74m10s** 。
+对于这个实验，我在我的 NVIDIA DevBox 上的一个 Titan X GPU 上进行训练。每个历元花费 **~63 秒**，总训练时间 **74m10s**。
 
-然后，我执行以下命令，用我的四个 Titan X GPU***:***
+然后，我执行以下命令，用我的四个 Titan X GPU：
 
 ```py
 $ python train.py --output multi_gpu.png --gpus 4
@@ -388,18 +389,17 @@ Using TensorFlow backend.
 real    19m3.318s
 user    104m3.270s
 sys     7m48.890s
-
 ```
 
 [![](img/c67add3ec0b43ae3b9b62e839092aaf6.png)](https://pyimagesearch.com/wp-content/uploads/2017/10/keras_multi_gpu.png)
 
 **Figure 3:** Multi-GPU training results (4 Titan X GPUs) using Keras and MiniGoogLeNet on the CIFAR10 dataset. Training results are similar to the single GPU experiment while training time was cut by ~75%.
 
-在这里你可以看到训练中的准线性加速:使用四个 GPU，我能够将每个纪元减少到只有 **16 秒**。全网在 **19m3s 完成训练。**
+在这里你可以看到训练中的准线性加速：使用四个 GPU，我能够将每个纪元减少到只有 **16 秒**。全网在 **19m3s** 完成训练。
 
-正如你所看到的，用 Keras 和多个 GPU 训练深度神经网络不仅简单，而且*效率也很高*！
+正如你所看到的，用 Keras 和多个 GPU 训练深度神经网络不仅简单，而且 *效率也很高*！
 
-***注:**在这种情况下，单 GPU 实验获得的精度略高于多 GPU 实验。在训练任何一个随机机器学习模型的时候，都会有一些方差。如果你在数百次运行中平均这些结果，它们将是(大致)相同的。*
+**注：** 在这种情况下，单 GPU 实验获得的精度略高于多 GPU 实验。在训练任何一个随机机器学习模型的时候，都会有一些方差。如果你在数百次运行中平均这些结果，它们将是(大致)相同的。
 
 ## 摘要
 
@@ -409,16 +409,16 @@ sys     7m48.890s
 
 为了验证这一点，我们在 CIFAR-10 数据集上训练了 MiniGoogLeNet。
 
-使用单个 GPU，我们能够获得 **63 秒的时间**，总训练时间 **74m10s** 。
+使用单个 GPU，我们能够获得 **63 秒的时间**，总训练时间 **74m10s**。
 
-然而，通过使用 Keras 和 Python 进行多 GPU 训练，我们将训练时间减少到了 **16 秒**，总训练时间为 **19m3s** 。
+然而，通过使用 Keras 和 Python 进行多 GPU 训练，我们将训练时间减少到了 **16 秒**，总训练时间为 **19m3s**。
 
-使用 Keras 启用多 GPU 训练就像一个函数调用一样简单——我建议您尽可能利用多 GPU 训练。在未来，我认为`multi_gpu_model`将会发展，并允许我们进一步定制*，特别是*应该使用哪些 GPU 进行训练，最终也可以实现*多系统*训练。
+使用 Keras 启用多 GPU 训练就像一个函数调用一样简单——我建议您尽可能利用多 GPU 训练。在未来，我认为`multi_gpu_model`将会发展，并允许我们进一步定制 *特别是* 应该使用哪些 GPU 进行训练，最终也可以实现 *多系统* 训练。
 
 ### 准备好深入学习了吗？跟着我。
 
-如果你有兴趣了解更多关于深度学习的知识(以及在多个 GPU 上训练最先进的神经网络)，一定要看看我的新书， [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) 。
+如果你有兴趣了解更多关于深度学习的知识(以及在多个 GPU 上训练最先进的神经网络)，一定要看看我的新书， [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)。
 
 无论你是刚刚开始深度学习，还是已经是经验丰富的深度学习实践者，我的新书都保证能帮助你达到专家的地位。
 
-**要了解更多关于使用 Python 进行计算机视觉深度学习的*(并获取您的副本) [*请点击此处*。](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)****
+**要了解更多关于使用 Python 进行计算机视觉深度学习的 *(并获取您的副本) [*请点击此处*。](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)**

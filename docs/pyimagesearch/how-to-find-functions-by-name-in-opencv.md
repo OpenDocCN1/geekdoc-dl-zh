@@ -1,3 +1,4 @@
+
 # 如何在 OpenCV 中通过名字查找函数
 
 > 原文：<https://pyimagesearch.com/2015/08/31/how-to-find-functions-by-name-in-opencv/>
@@ -10,11 +11,11 @@ OpenCV 3 的[版本只是使事情变得更加复杂，移动了一些重要的�
 
 虽然一个好的 IDE 可以帮助你只通过几次击键就能搜索和找到一个特定的功能，但有时你无法访问你的 IDE。如果你试图开发与**OpenCV 2.4 和 OpenCV 3 兼容的代码，那么你需要*以编程方式*确定给定的函数是否可用(无论是通过[版本检测](https://pyimagesearch.com/2015/08/10/checking-your-opencv-version-using-python/)还是函数列表)。**
 
- **进入`find_function`方法，现在是 [imutils](https://github.com/jrosebr1/imutils) 库的一部分，它可以帮助你简单地通过提供一个查询字符串来搜索和查找 OpenCV 方法*。*
+**进入`find_function`方法，现在是 [imutils](https://github.com/jrosebr1/imutils) 库的一部分，它可以帮助你简单地通过提供一个查询字符串来搜索和查找 OpenCV 方法*。**
 
-在这篇博文的剩余部分，我将向你展示如何在 OpenCV 库中使用简单的 Python 方法快速地*和**搜索和查找函数。*
+在这篇博文的剩余部分，我将向你展示如何在 OpenCV 库中使用简单的 Python 方法快速地*和**搜索和查找函数。**
 
- *## 转储所有 OpenCV 函数名和属性
+## 转储所有 OpenCV 函数名和属性
 
 查看暴露给 Python 绑定的所有 OpenCV 函数和属性的一种快速方法是使用内置的 Python `dir`函数，该函数用于返回当前本地范围内的名称列表。
 
@@ -52,7 +53,6 @@ watershed
 xfeatures2d
 ximgproc
 xphoto
-
 ```
 
 虽然这个方法确实给了我们 OpenCV 中的属性和函数列表，但是它需要对列表进行*手动扫描*或 *grep* 来找到特定的函数。
@@ -90,7 +90,6 @@ def find_function(name, pretty_print=True, module=None):
 
 if __name__ == "__main__":
 	find_function("blur")
-
 ```
 
 **2-4 线**从进口我们需要的包装开始。我们将需要`cv2`用于 OpenCV 绑定，需要`re`用于 Python 内置的正则表达式功能。
@@ -112,7 +111,6 @@ $ python find_function.py
 1\. GaussianBlur
 2\. blur
 3\. medianBlur
-
 ```
 
 正如我们的输出所示，OpenCV 中似乎有三个函数包含文本`blur`，包括`cv2.GaussianBlur`、`cv2.blur`和`cv2.medianBlur`。
@@ -123,14 +121,12 @@ $ python find_function.py
 
 ```py
 $ pip install imutils
-
 ```
 
 如果您的系统上已经安装了`imutils`，请务必将其升级到最新版本:
 
 ```py
 $ pip install --upgrade imutils
-
 ```
 
 我们在这个项目中的目标是编写一个 Python 脚本来检测实用 Python 和 OpenCV +案例研究 的 ***[硬拷贝版本(该版本将于美国东部时间](https://pyimagesearch.com/practical-python-opencv/)**8 月 16 日**周三 12:00 发布，所以请务必标记您的日历！)并绘制一个*它的边界轮廓*围绕它:***
@@ -158,7 +154,6 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 thresh = cv2.threshold(gray, 40, 255, cv2.THRESH_BINARY)[1]
 thresh = cv2.erode(thresh, None, iterations=2)
 thresh = cv2.dilate(thresh, None, iterations=2)
-
 ```
 
 我们从在第 7 行从磁盘加载我们的映像开始。然后我们在**的第 13-16 行**做一些基本的图像处理，包括转换成灰度，阈值处理，以及一系列的腐蚀和膨胀，从阈值图像中去除任何小斑点。我们的输出阈值图像如下所示:
@@ -181,7 +176,6 @@ $ python
 2\. drawContours
 3\. findContours
 4\. isContourConvex
-
 ```
 
 现在我知道我正在使用`cv2.findContours`方法，我需要弄清楚这个函数应该使用什么轮廓提取标志。我只想返回*外部*轮廓(即最外面的轮廓),所以我也需要查找那个属性:
@@ -189,7 +183,6 @@ $ python
 ```py
 >>> imutils.find_function("external")
 1\. RETR_EXTERNAL
-
 ```
 
 明白了。我需要使用`cv2.RETR_EXTERNAL`标志。现在我已经解决了这个问题，我可以完成我的 Python 脚本了:
@@ -207,7 +200,6 @@ cv2.drawContours(image, [c], -1, (0, 255, 255), 3)
 thresh = np.dstack([thresh] * 3)
 cv2.imshow("Output", np.hstack([orig, thresh, image]))
 cv2.waitKey(0)
-
 ```
 
 **第 20-22 行**调用`cv2.findContours`找到阈值图像中物体的*外部轮廓*(感谢`cv2.RETR_EXTERNAL`属性)。
@@ -220,12 +212,11 @@ cv2.waitKey(0)
 
 ```py
 $ python find_book.py
-
 ```
 
-[![Figure 2: Our original input image (left), the thresholded, binary representation of the image (center), and the contour drawn surrounding the book (right).](img/a6faaf6f2a7dd6157fce4abdf3b871db.png)](https://pyimagesearch.com/wp-content/uploads/2015/08/opencv_func_names_output.jpg)
+[![Figure 2: Our original input image (left), the thresholded, binary representation of the image (center), and the contour drawn surrounding the book (right).](img/a6faaf6f2a7dd6157fce4abdf3b871db.png)](https://pyimagesearch.com/wp-content/uploads/2015/08/opencv_func_names_output.jpg)
 
-**Figure 3:** Our original input image (left), the thresholded, binary representation of the image (center), and the contour drawn surrounding the book (right).
+**Figure 3:** Our original input image (left), the thresholded, binary representation of the image (center), and the contour drawn surrounding the book (right).
 
 果然，我们已经能够毫无问题地探测并画出这本书的轮廓了！
 
@@ -235,4 +226,4 @@ $ python find_book.py
 
 然后，我们构建了一个 Python 函数，通过文本查询以编程方式搜索这些函数/属性名。该功能已包含在 [imutils](https://github.com/jrosebr1/imutils) 包中。
 
-最后，我们探讨了如何在日常工作流程中使用 OpenCV 函数过滤来提高生产率和促进快速函数查找。我们通过构建一个小的 Python 脚本来检测图片中是否有书，从而演示了这一点。***
+最后，我们探讨了如何在日常工作流程中使用 OpenCV 函数过滤来提高生产率和促进快速函数查找。我们通过构建一个小的 Python 脚本来检测图片中是否有书，从而演示了这一点。

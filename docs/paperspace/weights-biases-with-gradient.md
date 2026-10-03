@@ -1,10 +1,12 @@
+
+
 # 带梯度的权重和偏差
 
 > 原文：<https://blog.paperspace.com/weights-biases-with-gradient/>
 
-# 前言
+## 前言
 
-Weights and Biases 是一个 ML Ops 平台，具有模型跟踪、超参数调整和模型训练步骤中的伪影保存等有用功能。与重量和偏差相结合，为 Gradient 用户提供世界一流的模型实验功能，同时利用 Gradient 易于使用的开发平台和加速硬件。
+`Weights and Biases`是一个 ML Ops 平台，具有模型跟踪、超参数调整和模型训练步骤中的伪影保存等有用功能。与重量和偏差相结合，为 Gradient 用户提供世界一流的模型实验功能，同时利用 Gradient 易于使用的开发平台和加速硬件。
 
 本教程的目标是突出权重和偏差功能，并展示如何在渐变中使用它们来扩大模型训练。在本教程中，您将学习启动 W&B 模型运行、记录指标、保存工件、调优超参数以及确定性能最佳的模型。然后，您将看到如何保存该模型，以用于使用 Gradient SDK 的工作流和部署。
 
@@ -12,9 +14,9 @@ Weights and Biases 是一个 ML Ops 平台，具有模型跟踪、超参数调�
 
 本教程中使用的代码可以在 GitHub repo [这里](https://github.com/gradient-ai/Gradient-WandB-Tutorial)找到，或者跟随下面链接中的公开示例。
 
-# 基本命令
+## 基本命令
 
-## 设置
+### 设置
 
 首先，在这里登录或注册您的 Paperspace 帐户[。登录后，创建一个名为 Gradient - W & B 的项目。在您的项目中，单击“笔记本”选项卡，然后单击“创建”按钮，弹出如下所示的*创建笔记本*页面。](https://console.paperspace.com/login)
 
@@ -22,13 +24,13 @@ Weights and Biases 是一个 ML Ops 平台，具有模型跟踪、超参数调�
 
 对于这个项目，选择 PyTorch 1.10 运行时，然后在*下选择任意一个 GPU 实例，选择一台机器*。
 
-切换*高级选项*菜单，将工作区 URL 更改为 https://github.com/gradient-ai/Gradient-WandB-Tutorial。这是 GitHub repo，它将包含运行本教程的文件。您的高级选项应该如下图所示。
+切换*高级选项*菜单，将工作区 URL 更改为 `https://github.com/gradient-ai/Gradient-WandB-Tutorial`。这是 GitHub repo，它将包含运行本教程的文件。您的高级选项应该如下图所示。
 
 ![](img/b1ad400eace98b4546ee9c778a5aa536.png)
 
 最后，单击启动笔记本按钮，您的笔记本将被创建。等到笔记本运行后再进行下一步。
 
-## 水电安装
+### 水电安装
 
 下面的代码可以在 Python 笔记本 *train_model_wandb.ipynb* 中找到。
 
@@ -44,7 +46,7 @@ pip install wandb
 import wandb 
 ```
 
-如果通过 Python 笔记本运行 wandb，则必须将 WANDB_NOTEBOOK_NAME 环境变量设置为笔记本的相对路径。下面是如何做到这一点的一个例子。
+如果通过 Python 笔记本运行 wandb，则必须将 `WANDB_NOTEBOOK_NAME` 环境变量设置为笔记本的相对路径。下面是如何做到这一点的一个例子。
 
 ```py
 import os
@@ -52,9 +54,9 @@ import os
 os.environ["WANDB_NOTEBOOK_NAME"] = "./train_model_wandb.ipynb" 
 ```
 
-## 注册
+### 注册
 
-安装和设置后，您需要创建一个 Weights & Biases 帐户。你可以在他们位于 https://wandb.ai/site 的网站上这样做。
+安装和设置后，您需要创建一个 Weights & Biases 帐户。你可以在他们位于 `https://wandb.ai/site` 的网站上这样做。
 
 一旦你创建了一个 W&B 帐户，你将需要获取你的帐户的 API 密钥，以便将你的梯度笔记本与你的重量和偏差帐户相结合。API 密匙可以在 W&B [主页](https://wandb.ai/home)的 Profile → Settings → API 密匙下找到。它应该是一个 40 个字符的字符串。
 
@@ -64,7 +66,7 @@ os.environ["WANDB_NOTEBOOK_NAME"] = "./train_model_wandb.ipynb"
 wandb.login(key='your-wandb-api-key') 
 ```
 
-## 初始化模型运行
+### 初始化模型运行
 
 登录 W&B 帐户后，您需要在记录任何培训指标前初始化一次跑步。要初始化运行，请使用以下命令。
 
@@ -73,7 +75,7 @@ with wandb.init(project="test-project", config=config, name='ResNet18'):
 	# Python code below 
 ```
 
-关于 wandb.init 函数的更多细节可以在[这里](https://docs.wandb.ai/ref/python/init)找到。
+关于 `wandb.init` 函数的更多细节可以在[这里](https://docs.wandb.ai/ref/python/init)找到。
 
 上面的命令将在 Weights and Biases 中创建一个名为“test-project”的项目(如果尚未创建)，并初始化一个运行，该运行将存储您通过 config 对象传递的模型配置。Python 配置对象的示例可能如下所示:
 
@@ -89,9 +91,9 @@ config={
 
 ![](img/6b9c3b56139414f12c830fca827eb547.png)
 
-## 原木
+### 原木
 
-在带有 wand.init() 缩进的*中，您将添加 Python 代码，以便在训练期间将特定的模型细节记录到 W & B 中。在流程的不同步骤记录数据将会在您的 W & B 项目工作区中创建图表。根据您在模型运行期间记录的数据类型和频率，W & B 将创建一个特定的图表类型来最好地可视化这些数据。*
+在带有 `wand.init()` 缩进的*中，您将添加 Python 代码，以便在训练期间将特定的模型细节记录到 W & B 中。在流程的不同步骤记录数据将会在您的 W & B 项目工作区中创建图表。根据您在模型运行期间记录的数据类型和频率，W & B 将创建一个特定的图表类型来最好地可视化这些数据。*
 
 在下面的脚本中，目标是在 10 个时期内训练 ResNet18 模型，记录每 50 个批次的训练损失以及每个时期结束时的验证损失和验证准确度。该脚本还记录每个时期的持续时间和平均时期运行时间。
 
@@ -131,7 +133,7 @@ def validate_model(model, valid_dl, loss_func, device):
     return val_loss / len(valid_dl.dataset), correct / len(valid_dl.dataset) 
 ```
 
-Next, we instantiate the validate_model function
+Next, we instantiate the `validate_model` function
 
 ```py
 model_name = 'ResNet18'
@@ -221,7 +223,7 @@ Finally, we create our training loop, and direct it to log the results of the tr
 
 从上面的图表中，我们可以看出每个模型的训练损失非常相似，但是 ResNet18 模型的验证精度更高，平均历元运行时间更低。epoch 运行时是有意义的，因为 ResNet34 模型有更多的层，因此具有更长的训练时间。看起来可能有一些过度拟合，以及列车损失持续下降，但验证损失在第 4 个时期后开始攀升。
 
-## 保存渐变模型
+### 保存渐变模型
 
 为了充分利用我们的模型培训，我们希望能够做两件额外的事情。首先是将训练好的模型保存为渐变模型工件。其次，我们希望能够将 W&B 模型运行与渐变模型工件联系起来。这是很重要的，这样你就可以把我们上面看到的运行结果链接到一个渐变模型工件，然后你可以在渐变工作流和部署中使用它。有关渐变模型以及如何在工作流和部署中使用它们的信息，请参见渐变[文档](https://docs.paperspace.com/gradient/data/models)。
 
@@ -233,11 +235,11 @@ Finally, we create our training loop, and direct it to log the results of the tr
 pip install gradient 
 ```
 
-一旦安装了 Gradient SDK，您将需要创建一个模型客户端来与项目中的模型进行交互。为此，您需要使用渐变 API 键。要生成渐变 API 密钥，请在渐变页面的右上角，选择您的配置文件并单击团队设置。在“团队设置”下，选择“API 密钥”选项卡。要生成 API 密钥，请输入 API 密钥名称(例如 my-api-key ),然后单击添加。这将显示生成一个字母数字字符串，这是您的 API 键。请确保将此密钥保存在安全的地方，因为一旦您离开该页面，您将无法引用它。一旦您生成并复制了您的密钥，您应该能够看到它如下所示。
+一旦安装了 Gradient SDK，您将需要创建一个模型客户端来与项目中的模型进行交互。为此，您需要使用渐变 API 键。要生成渐变 API 密钥，请在渐变页面的右上角，选择您的配置文件并单击团队设置。在“团队设置”下，选择“API 密钥”选项卡。要生成 API 密钥，请输入 API 密钥名称(例如 `my-api-key` ),然后单击添加。这将显示生成一个字母数字字符串，这是您的 API 键。请确保将此密钥保存在安全的地方，因为一旦您离开该页面，您将无法引用它。一旦您生成并复制了您的密钥，您应该能够看到它如下所示。
 
 ![](img/14f5bd559f1d75e480f6a392dd313091.png)
 
-从上面获取 API 密钥，并使用它来创建 ModelsClient，如下所示。
+从上面获取 API 密钥，并使用它来创建 `ModelsClient`，如下所示。
 
 ```py
 from gradient import ModelsClient
@@ -250,6 +252,15 @@ models_client = ModelsClient(api_key='your-gradient-api-key')
 ![](img/2f439787222ce8ac9c5d5513cb5b392f.png)
 
 下面是上传函数，它接收模型配置和模型客户端，并将模型保存为渐变工件，并返回模型名称。
+
+
+
+
+# 使用 Weights & Biases 与 Gradient 进行模型实验跟踪与超参数调优
+
+## 上传模型到 Gradient
+
+在培训过程结束时，您可以调用该函数来保存您的模型，并将模型名称记录到您的 W&B 运行中。下面是该功能的一个示例。
 
 ```py
 def upload_model(config, model_client, model_dir='models'):
@@ -269,8 +280,6 @@ def upload_model(config, model_client, model_dir='models'):
 
     return full_model_name 
 ```
-
-在培训过程结束时，您可以调用该函数来保存您的模型，并将模型名称记录到您的 W&B 运行中。下面是该功能的一个示例。
 
 ```py
 # At the end of your training process
@@ -462,7 +471,7 @@ def train(config = None):
     print('Training Finished') 
 ```
 
-在定义了扫描配置和训练功能之后，您可以通过调用 wandb.agent()来初始化 sweep_id 并开始扫描。
+在定义了扫描配置和训练功能之后，您可以通过调用 `wandb.agent()` 来初始化 `sweep_id` 并开始扫描。
 
 ```py
 sweep_id = wandb.sweep(sweep_config, project="test-project")
@@ -470,19 +479,19 @@ sweep_id = wandb.sweep(sweep_config, project="test-project")
 wandb.agent(sweep_id, function=train, count=10) 
 ```
 
-该扫描将使用扫描配置中指定的超参数值启动 10 次不同的模型运行(使用 count 参数设置),并使用贝叶斯搜索找到超参数的最佳值。这些运行将被保存到扫描下的*测试项目*仪表板中。
+该扫描将使用扫描配置中指定的超参数值启动 10 次不同的模型运行(使用 `count` 参数设置),并使用贝叶斯搜索找到超参数的最佳值。这些运行将被保存到扫描下的*测试项目*仪表板中。
 
 一旦扫描完成，您就可以像下面这样比较运行的图表。
 
 ![](img/a5e10737b207b5e1ae6b9a52feaeafd1.png)
 
-如果放大上图，可以看到 winter-sweep-7 的验证准确性最高。
+如果放大上图，可以看到 `winter-sweep-7` 的验证准确性最高。
 
 让我们放大模型运行的细节，看看为这个模型运行设置了什么参数。您可以通过转到“表格”选项卡来完成此操作。
 
 ![](img/e77af25ffb1ea07449aebb5fac675835.png)
 
-在这个例子中，winter-sweep-7 是用 ResNet18 模型运行的，批量大小为 32，学习率在指定范围的中间。
+在这个例子中，`winter-sweep-7` 是用 `ResNet18` 模型运行的，批量大小为 32，学习率在指定范围的中间。
 
 回到 Sweep 工作区，有一些更有用的图表。下图显示了超参数在验证准确性方面的重要性。学习率是最重要的负相关超参数，意味着学习率越低，验证准确率越高。
 

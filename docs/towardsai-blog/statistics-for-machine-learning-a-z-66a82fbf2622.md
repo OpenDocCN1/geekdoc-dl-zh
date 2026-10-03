@@ -1,3 +1,4 @@
+
 # 机器学习统计学 A-Z
 
 > 原文：<https://pub.towardsai.net/statistics-for-machine-learning-a-z-66a82fbf2622?source=collection_archive---------0----------------------->
@@ -66,7 +67,7 @@ Contents· [Introduction](#1eb4)
 · [Conclusion](#4708)
 ```
 
-# 介绍
+## 介绍
 
 编程，统计，微积分。
 
@@ -80,57 +81,57 @@ Contents· [Introduction](#1eb4)
 
 这有助于我刷新记忆和重复。
 
-> 重复是学习之母，行动之父，这使它成为成就的建筑师。“金克拉
+> 重复是学习之母，行动之父，这使它成为成就的建筑师。——金克拉
 
 无论你是处于数据科学或机器学习职业生涯的开始，还是经验丰富，那篇文章都将帮助你在头脑中创建一条关于统计的神经路径。
 
-条款
+## 条款
 
-## 数字变量
+### 数字变量
 
 *包含整数的值。*
 
-## 分类变量
+### 分类变量
 
 *包含类别而不是数字，如人体形状等；瘦的，胖的，还是肌肉发达的。*
 
-## 连续变量
+### 连续变量
 
 *1，2，3，4，5，6，7……取给定范围内的若干个值。*
 
-## 离散变量
+### 离散变量
 
 *1，5，8，11，35。特定的一组值。*
 
-## 因变量
+### 因变量
 
 *这两个变量，当一个发生变化时，如果另一个也会发生变化，就会成为因变量。*
 
-## 自变量
+### 自变量
 
 *如果别人不会改变，独立。*
 
-## 观察研究
+### 观察研究
 
 研究人员不会指定这些方法。例如，当他们问你减肥的方法时，他们不会给你提供诸如节食或运动之类的方法，你可以说任何你想说的。
 
-## 实验研究
+### 实验研究
 
 *现在选择有限，饮食和运动选一个。*
 
-## 简单随机样本
+### 简单随机样本
 
 你可以选择任何东西。
 
-## 分层取样
+### 分层取样
 
 *将群体分成几个群，然后从每个群中随机取样。*
 
-## 安慰剂效应
+### 安慰剂效应
 
 *你会用假关心。*
 
-## 普遍性
+### 普遍性
 
 我们能从人口数据中得出结论吗？
 
@@ -138,7 +139,7 @@ Contents· [Introduction](#1eb4)
 
 作者图片
 
-## 柱状图
+### 柱状图
 
 *它提供了一个有用的数据密度视图。*
 
@@ -146,7 +147,7 @@ Contents· [Introduction](#1eb4)
 
 [参考](https://statisticsbyjim.com/basics/histograms/)
 
-## 点图
+### 点图
 
 *如果您的样本量较小，并且您想要查看单个数据点。*
 
@@ -154,7 +155,7 @@ Contents· [Introduction](#1eb4)
 
 [参考](https://r-coder.com/dot-plot-r/)
 
-## 箱线图
+### 箱线图
 
 *很高兴看到统计值，如 IQR 和中位数。*
 
@@ -162,15 +163,15 @@ Contents· [Introduction](#1eb4)
 
 [参考](https://byjus.com/maths/box-plot/)
 
-## IQR
+### IQR
 
-四分位间距，中间 50 %的间距，Q3-Q1。
+四分位间距，中间 50 %的间距，`Q3-Q1`。
 
-## Q3
+### Q3
 
 *第 75 百分位。*
 
-## 雌三醇环戊醚
+### Q1
 
 *第 25 百分位。*
 
@@ -178,43 +179,43 @@ Contents· [Introduction](#1eb4)
 
 [参考](https://www.sigmamagic.com/blogs/how-to-interpret-skewness-and-kurtosis/)
 
-## 向左倾斜
+### 向左倾斜
 
-*尾部将在右侧，密度，意味着<中位数。*
+*尾部将在右侧，密度，意味着`<中位数`。*
 
-## 向右倾斜
+### 向右倾斜
 
-*尾巴会在右边，意思是>中间值。*
+*尾巴会在右边，意思是`>中间值`。*
 
-## 对称的
+### 对称的
 
 *平均值和中位数很接近。*
 
-## **的意思是**
+### 平均值
 
 *算术平均。*
 
-## **中值**
+### 中位数
 
 *是存在于中间的数。*
 
-*1，5，7，中位数:5*
+*1，5，7，中位数：5*
 
-## **平均值**
+### 平均值
 
-S *um 并除以整数个数，*
+*求和并除以整数个数，*
 
-*a+b/2，a+b+c/3*
+*`a+b/2`，`a+b+c/3`*
 
-## **差异**
+### 方差
 
-*平均平方偏差* ***与*** *的平均值。*
+*平均平方偏差与平均值的平均值。*
 
 ```
 n: number of sampleVariance = (Number1-mean)**2 + (number2 -mean) ** 2 …. + (number n-mean) **2 / (n-1)
 ```
 
-## **标准偏差**
+### 标准偏差
 
 *方差的平方根。*
 
@@ -222,33 +223,33 @@ n: number of sampleVariance = (Number1-mean)**2 + (number2 -mean) ** 2 …. + (n
 Standard deviation : (Variance) ** 1/2
 ```
 
-## **模式**
+### 众数
 
 *最常出现的数字。*
 
-*1，4，4，7，模式:4*
+*1，4，4，7，众数：4*
 
-## **零假设**
+### 零假设
 
 *什么都没发生，一切都应该是一样的。*
 
-## **替代假设**
+### 替代假设
 
 *有些事情正在发生，有些事情应该改变。*
 
-## **P 值**
+### P 值
 
 你的零假设可能是真的。
 
-*如果 p 值< 0.05，你会拒绝零假设，而接受备选项:*
+*如果`p`值`< 0.05`，你会拒绝零假设，而接受备选项：*
 
-*如果 p 值>为 0.05，你会拒绝替代假设。*
+*如果`p`值`> 0.05`，你会拒绝替代假设。*
 
-## **大数定律**
+### 大数定律
 
 *随着样本量的增加，均值会更接近总体均值。*
 
-## **互斥(不相交)**
+### 互斥（不相交）
 
 *不可能同时发生的情况。*
 
@@ -256,7 +257,7 @@ Standard deviation : (Variance) ** 1/2
 
 作者图片
 
-## **非不相交**
+### 非不相交
 
 可能在同一时间发生的案件。
 
@@ -264,15 +265,15 @@ Standard deviation : (Variance) ** 1/2
 
 作者图片
 
-## **概率树**
+### 概率树
 
 持续可能性之树。
 
 ![](img/601d3ca4bbe13a045e2adb6a3993dd81.png)
 
-[https://www . maths isfun . com/data/probability-tree-diagrams . html](https://www.mathsisfun.com/data/probability-tree-diagrams.html)
+[https://www.mathsisfun.com/data/probability-tree-diagrams.html](https://www.mathsisfun.com/data/probability-tree-diagrams.html)
 
-## **正态分布**
+### 正态分布
 
 这是一种概率分布，其形状围绕平均值对称。
 
@@ -280,11 +281,11 @@ Standard deviation : (Variance) ** 1/2
 
 [https://www.statology.org/the-normal-distribution/](https://www.statology.org/the-normal-distribution/)
 
-## **二项分布**
+### 二项分布
 
-成功或失败的概率(两种可能的结果，如正面或反面。)
+成功或失败的概率（两种可能的结果，如正面或反面。）
 
-## **伯努利分布**
+### 伯努利分布
 
 这是一个离散分布，我们仍然有两个可能的结果，0 或 1。
 
@@ -292,17 +293,17 @@ Standard deviation : (Variance) ** 1/2
 
 [https://www.statology.org/bernoulli-vs-binomial/](https://www.statology.org/bernoulli-vs-binomial/)
 
-## **PDF(概率密度函数)**
+### PDF（概率密度函数）
 
 *该函数提供了一个随机变量的值将在预定义范围内的可能性。*
 
-## **Z 得分**
+### Z 得分
 
-*(观察值-平均值)/标清*
+*`(观察值-平均值)/标准差`*
 
-*Z 得分的平均值为零。*
+*`Z`得分的平均值为零。*
 
-## **百分位数**
+### 百分位数
 
 有时图像比文字更能描述事物。
 
@@ -310,19 +311,19 @@ Standard deviation : (Variance) ** 1/2
 
 [https://online.stat.psu.edu/stat800/book/export/html/741](https://online.stat.psu.edu/stat800/book/export/html/741)
 
-## **采样可变性**
+### 采样可变性
 
 *不可能从整个群体中收集数据，我们将从不同的样本中收集信息，并通过这种方式对它们进行采样。*
 
-## **中心极限定理**
+### 中心极限定理
 
-*描述满足一定条件时采样分布的形状、中心和分布。(接近正常人口)(中间值)(扩散值)*
+*描述满足一定条件时采样分布的形状、中心和分布。（接近正常人口）（中间值）（扩散值）*
 
 ![](img/60bc0186384966dc997bf4595f22f330.png)
 
-[https://www . investopedia . com/terms/c/central _ limit _ theorem . ASP](https://www.investopedia.com/terms/c/central_limit_theorem.asp)
+[https://www.investopedia.com/terms/c/central_limit_theorem.asp](https://www.investopedia.com/terms/c/central_limit_theorem.asp)
 
-## **置信区间**
+### 置信区间
 
 总体参数的合理取值范围称为置信区间。
 
@@ -330,51 +331,51 @@ Standard deviation : (Variance) ** 1/2
 
 [https://nulib.github.io/moderndive_book/10-CIs.html](https://nulib.github.io/moderndive_book/10-CIs.html)
 
-*%90 对“*估计值的信心 1.65∫SE(估计值)”
+*%90 对“估计值的信心 1.65∫SE(估计值)”*
 
-*%95 确信"*估计 1.96∫SE(估计)=*(x-1.96σ/√n，x+1.96σ/√n)*
+*%95 确信"估计 1.96∫SE(估计)=`(x-1.96σ/√n，x+1.96σ/√n)`*
 
-*% 99 自信的“*估计 2.58∫SE(估计值)”
+*% 99 自信的“估计 2.58∫SE(估计值)”*
 
-## **显著性水平**
+### 显著性水平
 
-*在不该做的时候拒绝 Ho 的概率。*
+*在不该做的时候拒绝`Ho`的概率。*
 
-## **力量**
+### 力量
 
 *在应该拒绝的时候拒绝零假设的可能性。*
 
-## **精度**
+### 精度
 
 你的估计值与真实值有多接近？
 
-## **精度**
+### 精度
 
 这是一个质量测量，你的两个测量值有多接近。
 
-## **统计推断**
+### 统计推断
 
 利用统计学从你的数据中找出结论。
 
-## **类型 1 错误**
+### 类型 1 错误
 
 它发生在拒绝一个无效假设的时候，但它不应该被拒绝。
 
-## **类型 2 错误**
+### 类型 2 错误
 
 当无效假设应该被拒绝，但你没有拒绝时，就会发生这种情况。
 
-## **T 分配**
+### T 分布
 
 *标准差未知时的比较手段。*
 
-## **自由度**
+### 自由度
 
 *决定尾巴的厚度。*
 
-*随着自由度的增加，t 分布的形状接近正态分布。*
+*随着自由度的增加，`t`分布的形状接近正态分布。*
 
-## 分配
+### 分布
 
 假设你掷骰子，根据结果画出一个分布。
 
@@ -384,9 +385,9 @@ Standard deviation : (Variance) ** 1/2
 
 ![](img/020a7238d939526801d2931897b58acc.png)
 
-[https://studious guy . com/real-life-examples-normal-distribution/](https://studiousguy.com/real-life-examples-normal-distribution/)
+[https://studiousguy.com/real-life-examples-normal-distribution/](https://studiousguy.com/real-life-examples-normal-distribution/)
 
-# 结论
+## 结论
 
 有太多的条款存在，我可能会在不久的将来写另一篇文章。
 
@@ -398,7 +399,7 @@ Standard deviation : (Variance) ** 1/2
 
 ### 简要说明
 
-medium.com](https://medium.com/@geencay/statistics-for-machine-learning-a-z-part-2-fef63089b09d) 
+medium.com](https://medium.com/@geencay/statistics-for-machine-learning-a-z-part-2-fef63089b09d)
 
 如果你想在那篇文章之后再写一篇文章，不要忘记“竖起大拇指”并跟我来。
 
@@ -410,9 +411,9 @@ medium.com](https://medium.com/@geencay/statistics-for-machine-learning-a-z-part
 
 [](https://medium.com/@geencay/membership) [## 通过我的推荐链接加入 Medium-gen cay I。
 
-### 阅读 Gencay I 的每一个故事(以及媒体上成千上万的其他作家)。您的会员费直接支持…
+### 阅读 Gencay I 的每一个故事（以及媒体上成千上万的其他作家）。您的会员费直接支持…
 
-medium.com](https://medium.com/@geencay/membership) 
+medium.com](https://medium.com/@geencay/membership)
 
 为我订阅类似的文章、免费的 Numpy 备忘单以及更多内容。
 
@@ -426,6 +427,6 @@ pub.towardsai.net](/regression-a-z-briefly-explained-618e5d5c89f8) [](/machine-l
 
 ### 在这篇文章中，我试着向你简单解释一下机器学习 A-Z。
 
-pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a) 
+pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a)
 
 > “机器学习是人类需要做出的最后一项发明。”尼克·博斯特罗姆

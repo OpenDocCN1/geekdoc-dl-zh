@@ -1,8 +1,10 @@
+
+
 # 对 7 大热门数据科学职业的分析
 
 > 原文：<https://web.archive.org/web/20221129044127/https://www.datacamp.com/blog/an-analysis-of-the-top-7-trending-data-science-careers-to-pursue>
 
-数据处理、分析和可视化是使用 R 及其相应的软件包完成的。使用的笔记本和相关文件可以在这里找到[。](https://web.archive.org/web/20220525042116/https://app.datacamp.com/workspace/w/03312344-a7b0-47cf-b97d-06125fabcbd8/edit)
+数据处理、分析和可视化是使用 `R` 及其相应的软件包完成的。使用的笔记本和相关文件可以在这里找到[。](https://web.archive.org/web/20220525042116/https://app.datacamp.com/workspace/w/03312344-a7b0-47cf-b97d-06125fabcbd8/edit)
 
 根据韦氏词典词典，数据是用作推理、讨论或计算基础的事实信息。根据这一定义，数据基本上是任何收集到的信息，这些信息可以被使用并进一步处理和分析以获得洞察力。它通常与计算机联系在一起，因为数据通常是在计算机中产生和存储的，然而数据存在的时间比我们想象的要长得多。
 
@@ -12,9 +14,9 @@
 
 纵观历史，数据收集、处理和分析的不断发展通过大量的石碑、泥土、纸莎草纸、木头和纸卷上的文字体现出来。最终，随着更多形式的数据被发现，对处理、收集、存储和分析数据的需求也随之发展。
 
-随着人类社会变得越来越先进，对处理数据的要求也越来越高。19 世纪，美国开始进行人口普查。人口普查中的数据点数量呈指数增长，美国人口普查局估计需要几年甚至几十年才能收集和分析人口普查中的所有数据。这在很大程度上是有问题的，因为只有在下一次人口普查即将开始或已经开始时，才能完成对当前人口普查数据的汇编和分析。幸运的是，一位名叫赫尔曼·何乐礼的年轻工程师兼发明家发明了霍尔瑞斯制表机——一种机电制表机，它将收集和分析人口普查数据所需的时间从几年缩短到仅仅几个月。正因为如此，霍尔瑞斯被认为是现代自动计算之父，后来因创立 IBM 而闻名。
+随着人类社会变得越来越先进，对处理数据的要求也越来越高。19 世纪，美国开始进行人口普查。人口普查中的数据点数量呈指数增长，美国人口普查局估计需要几年甚至几十年才能收集和分析人口普查中的所有数据。这在很大程度上是有问题的，因为只有在下一次人口普查即将开始或已经开始时，才能完成对当前人口普查数据的汇编和分析。幸运的是，一位名叫赫尔曼·何乐礼的年轻工程师兼发明家发明了霍尔瑞斯制表机——一种机电制表机，它将收集和分析人口普查数据所需的时间从几年缩短到仅仅几个月。正因为如此，霍尔瑞斯被认为是现代自动计算之父，后来因创立 `IBM` 而闻名。
 
-快进到 20 世纪，电脑的发明。随着更强大的计算机器的出现，对数据存储提出了更复杂的要求。德国-奥地利工程师 Fritz Pfleumer 发明了一种在磁带上磁性存储信息的方法。他的发明的一些原理今天仍然被用于数字数据存储。在这个时代,“商业智能”一词变得流行起来，因为对新兴软件以及用于分析商业和运营绩效的系统的需求迅速增长。
+快进到 20 世纪，电脑的发明。随着更强大的计算机器的出现，对数据存储提出了更复杂的要求。德国-奥地利工程师 `Fritz Pfleumer` 发明了一种在磁带上磁性存储信息的方法。他的发明的一些原理今天仍然被用于数字数据存储。在这个时代，“商业智能”一词变得流行起来，因为对新兴软件以及用于分析商业和运营绩效的系统的需求迅速增长。
 
 当蒂姆·伯纳斯·李在 1989 年创建了万维网，也被称为互联网时，数据革命真正改变了。这导致了全世界人们之间的自动化信息共享。这意味着如今更多的数据被共享、创建和存储，从而产生了收集、使用和分析数据的新方法。
 
@@ -22,7 +24,7 @@
 
 由于 20 世纪 90 年代互联网的惊人增长以及个人电脑和计算设备的稳步发展，在线设备的数量(以及随之产生的数据量)快速增长。
 
-虽然大数据的概念甚至在 20 世纪 90 年代之前就已经存在，但直到 2005 年 Roger Mougalas 才正式给它贴上标签。他将其描述为“使用传统商业智能工具几乎不可能管理和处理的大量数据。”
+虽然大数据的概念甚至在 20 世纪 90 年代之前就已经存在，但直到 2005 年 `Roger Mougalas` 才正式给它贴上标签。他将其描述为“使用传统商业智能工具几乎不可能管理和处理的大量数据。”
 
 大数据是一个用于描述大量数据的术语，包括结构化和非结构化数据，这些数据每天都让组织不堪重负。它包括信息量、创建和收集信息的速度以及所涵盖的数据点的种类或范围。
 
@@ -30,37 +32,37 @@
 
 ## 什么是数据科学？
 
-根据 IBM 的说法，数据科学是一种多学科方法，用于从当今组织收集和创建的大量且不断增长的数据中提取可操作的见解。该领域通常需要计算机科学和纯科学技能，因为数据科学家在他们的方法中应用科学方法，并使用预测分析和人工智能从数据中提取见解。
+根据 `IBM` 的说法，数据科学是一种多学科方法，用于从当今组织收集和创建的大量且不断增长的数据中提取可操作的见解。该领域通常需要计算机科学和纯科学技能，因为数据科学家在他们的方法中应用科学方法，并使用预测分析和人工智能从数据中提取见解。
 
-如今，“数据科学”经常被企业和组织用作处理大量数据的过程的总称，无论是准备、清理、分析还是可视化数据以揭示模式。这些只是人们可以从事的数据科学职业的一部分:
+如今，“数据科学”经常被企业和组织用作处理大量数据的过程的总称，无论是准备、清理、分析还是可视化数据以揭示模式。这些只是人们可以从事的数据科学职业的一部分：
 
-1.  **Data Scientist:**
+1. **Data Scientist：**
 
-    数据科学家需要能够应用数学、统计学和科学方法；使用多种工具和技术清理和准备数据；执行预测分析和人工智能；并解释如何使用这些结果为业务问题提供数据驱动的解决方案。他们比数据分析师需要更多的技术技能。首先，你可以在 DataCamp 上学习面向数据科学的课程，比如:[面向数据科学的 Python 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/intro-to-python-for-data-science)和[R 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/free-introduction-to-r)。
+   数据科学家需要能够应用数学、统计学和科学方法；使用多种工具和技术清理和准备数据；执行预测分析和人工智能；并解释如何使用这些结果为业务问题提供数据驱动的解决方案。他们比数据分析师需要更多的技术技能。首先，你可以在 `DataCamp` 上学习面向数据科学的课程，比如：[面向数据科学的 Python 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/intro-to-python-for-data-science)和 [R 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/free-introduction-to-r)。
 
-2.  **Data Analyst:**
+2. **Data Analyst：**
 
-    数据分析师收集、处理和执行统计数据分析，以得出对组织有意义的结论。它们将大型数据集转换和操作成可用的形式，如报告或演示。他们还通过研究重要的模式来帮助决策过程，并从数据中收集见解，然后他们可以有效地与组织领导沟通，以帮助业务决策。DataCamp 上的这些课程可能会帮助你开始你的数据分析师生涯:[SQL 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-sql)和[SQL 中的探索性数据分析](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/exploratory-data-analysis-in-sql)。
+   数据分析师收集、处理和执行统计数据分析，以得出对组织有意义的结论。它们将大型数据集转换和操作成可用的形式，如报告或演示。他们还通过研究重要的模式来帮助决策过程，并从数据中收集见解，然后他们可以有效地与组织领导沟通，以帮助业务决策。`DataCamp` 上的这些课程可能会帮助你开始你的数据分析师生涯：[SQL 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-sql)和 [SQL 中的探索性数据分析](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/exploratory-data-analysis-in-sql)。
 
-3.  **Data Engineer:**
+3. **Data Engineer：**
 
-    数据工程师负责准备、处理和管理收集和存储的数据，以供分析或操作使用。像传统的工程师一样，数据工程师构建和维护数据“管道”,将数据从一个系统连接到另一个系统，使数据科学家可以访问信息。因此，数据工程师需要了解数据科学中使用的几种编程语言，如 Python、R 和 SQL。像这样与数据工程相关的话题在 DataCamp 上都有:[数据工程简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-data-engineering)和[面向所有人的数据工程](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/data-engineering-for-everyone)。
+   数据工程师负责准备、处理和管理收集和存储的数据，以供分析或操作使用。像传统的工程师一样，数据工程师构建和维护数据“管道”，将数据从一个系统连接到另一个系统，使数据科学家可以访问信息。因此，数据工程师需要了解数据科学中使用的几种编程语言，如 `Python`、`R` 和 `SQL`。像这样与数据工程相关的话题在 `DataCamp` 上都有：[数据工程简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-data-engineering)和 [面向所有人的数据工程](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/data-engineering-for-everyone)。
 
-4.  **Data Architect:**
+4. **Data Architect：**
 
-    数据架构师主要为数据工程师构建的数据管理系统设计和创建蓝图。与传统架构师类似，数据架构师是“远见者”，因为他们负责可视化和设计组织的数据管理框架。此外，数据架构师提高了现有系统的性能，确保数据库管理员和分析师可以访问它们。你可以参加与数据架构相关的课程，比如 DataCamp 上的课程: [AWS 云概念](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/aws-cloud-concepts)和[数据库设计](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/database-design)
+   数据架构师主要为数据工程师构建的数据管理系统设计和创建蓝图。与传统架构师类似，数据架构师是“远见者”，因为他们负责可视化和设计组织的数据管理框架。此外，数据架构师提高了现有系统的性能，确保数据库管理员和分析师可以访问它们。你可以参加与数据架构相关的课程，比如 `DataCamp` 上的课程：[AWS 云概念](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/aws-cloud-concepts)和 [数据库设计](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/database-design)。
 
-5.  **Business Intelligence (BI) Developer:**
+5. **Business Intelligence (BI) Developer：**
 
-    BI 开发人员是专门的工程师，他们使用软件工具将数据转化为有用的见解，以帮助业务决策。他们负责简化技术信息，以便公司中的其他人容易理解。简而言之，他们创建并运行包含使用商业智能工具找到的数据的报告，并将信息转换成更通俗的术语。DataCamp 上提供了关于使用商业智能相关工具的课程，如微软 Power BI 和 Tableau，如:[Power BI 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-power-bi)和[分析 Tableau 中的数据](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/analyzing-data-in-tableau)
+   `BI` 开发人员是专门的工程师，他们使用软件工具将数据转化为有用的见解，以帮助业务决策。他们负责简化技术信息，以便公司中的其他人容易理解。简而言之，他们创建并运行包含使用商业智能工具找到的数据的报告，并将信息转换成更通俗的术语。`DataCamp` 上提供了关于使用商业智能相关工具的课程，如微软 `Power BI` 和 `Tableau`，如：[Power BI 简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-power-bi)和 [分析 Tableau 中的数据](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/analyzing-data-in-tableau)。
 
-6.  **Statistician:**
+6. **Statistician：**
 
-    鉴于统计学是数据科学的主要基础之一，许多统计学家可以很容易地过渡到数据科学领域。统计人员主要负责数据的收集和处理。他们决定需要什么数据以及如何收集数据。此外，他们设计实验，分析和解释数据，并报告结论。您可以在 DataCamp 上查看这些统计学入门课程:[R 中的统计建模简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-statistical-modeling-in-r)和[电子表格中的统计简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-statistics-in-spreadsheets)。
+   鉴于统计学是数据科学的主要基础之一，许多统计学家可以很容易地过渡到数据科学领域。统计人员主要负责数据的收集和处理。他们决定需要什么数据以及如何收集数据。此外，他们设计实验，分析和解释数据，并报告结论。您可以在 `DataCamp` 上查看这些统计学入门课程：[R 中的统计建模简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-statistical-modeling-in-r)和 [电子表格中的统计简介](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/introduction-to-statistics-in-spreadsheets)。
 
-7.  **Machine Learning Engineer:**
+7. **Machine Learning Engineer：**
 
-    机器学习工程师是另一群专门的工程师，他们专注于研究、构建和设计人工智能(AI)和机器学习(ML)系统，以自动化预测模型。基本上，他们开发算法，使用输入数据并利用统计模型来预测输出，同时随着新数据的出现不断更新输出。DataCamp 有许多与机器学习相关的课程，你可能会发现这些课程很有用，例如:[面向所有人的机器学习](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/machine-learning-for-everyone)和[带插入符号的机器学习](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/machine-learning-with-caret-in-r)
+   机器学习工程师是另一群专门的工程师，他们专注于研究、构建和设计人工智能（`AI`）和机器学习（`ML`）系统，以自动化预测模型。基本上，他们开发算法，使用输入数据并利用统计模型来预测输出，同时随着新数据的出现不断更新输出。`DataCamp` 有许多与机器学习相关的课程，你可能会发现这些课程很有用，例如：[面向所有人的机器学习](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/machine-learning-for-everyone)和 [带插入符号的机器学习](https://web.archive.org/web/20220525042116/https://www.datacamp.com/courses/machine-learning-with-caret-in-r)。
 
 快速的网上求职可以让你知道上面列出的哪种数据科学职业道路最受欢迎。下图显示了截至 2021 年 12 月 8 日[实际上是美国](https://web.archive.org/web/20220525042116/https://www.indeed.com/jobs?q=data%20scientist&vjk=ecfd94ad120e8423)的每条职业道路的职位空缺。
 
@@ -82,11 +84,11 @@
 
 ## 一个非常昂贵的领域
 
-数据科学受欢迎的一个主要原因是因为它是世界上薪酬最高的工作之一。下图显示了纽约市 10 种不同职业的薪资范围，包括数据科学家和数据分析师。这些数据来自于一个名为 [Teleport](https://web.archive.org/web/20220525042116/https://teleport.org/cities/new-york/salaries/) 的网站，该网站收集了不同城市的生活条件(如工资)数据。
+数据科学受欢迎的一个主要原因是因为它是世界上薪酬最高的工作之一。下图显示了纽约市 10 种不同职业的薪资范围，包括数据科学家和数据分析师。这些数据来自于一个名为 [Teleport](https://web.archive.org/web/20220525042116/https://teleport.org/cities/new-york/salaries/) 的网站，该网站收集了不同城市的生活条件（如工资）数据。
 
 ![](img/c13f31da05c781143e2fb80c3fd1f57d.png)
 
-根据 Teleport 的数据，数据科学家的年薪中位数在纽约市排名第四，为 114105 美元，仅次于高管和医疗保健工作者。事实上，在马尼拉等其他一些城市，数据科学家的排名高达第二，仅次于 C 级高管。这足以说明这份工作有多赚钱。数据分析师的工作虽然不像数据科学职位那样赚钱，但仍然不容忽视。数据分析师的年薪中值为 61，818 美元，仍接近纽约市的平均家庭收入。
+根据 `Teleport` 的数据，数据科学家的年薪中位数在纽约市排名第四，为 114105 美元，仅次于高管和医疗保健工作者。事实上，在马尼拉等其他一些城市，数据科学家的排名高达第二，仅次于 `C` 级高管。这足以说明这份工作有多赚钱。数据分析师的工作虽然不像数据科学职位那样赚钱，但仍然不容忽视。数据分析师的年薪中值为 61，818 美元，仍接近纽约市的平均家庭收入。
 
 ## 在就业市场不断增长
 
@@ -96,10 +98,11 @@
 
 毫不奇怪，软件公司——包括谷歌、苹果和优步等科技公司——拔得头筹。毕竟，大数据的异常增长是由互联网的诞生引起的，而互联网与软件和技术密切相关。数据科学实际上是使用各种工具和技术处理大量信息。
 
-名单上的下一个是金融服务公司，这是由金融科技公司的崛起带来的。作为“金融”和“技术”的结合体，金融科技公司将技术和创新融入其服务和产品中，以改善其对客户的交付，并颠覆传统的金融服务。由于它涉及处理大量数据(如客户信息)，金融服务公司看到了数据科学工具在帮助简化和优化流程以及改善服务方面的潜力。
+名单上的下一个是金融服务公司，这是由金融科技公司的崛起带来的。作为“金融”和“技术”的结合体，金融科技公司将技术和创新融入其服务和产品中，以改善其对客户的交付，并颠覆传统的金融服务。由于它涉及处理大量数据（如客户信息），金融服务公司看到了数据科学工具在帮助简化和优化流程以及改善服务方面的潜力。
 
 ## 总之，从事数据科学职业值得吗？
 
 有了以上所有的解释，答案是肯定的！至于你应该走哪条具体的数据科学职业道路，这主要取决于你的个人优势和一般兴趣。重要的是，上面提到的任何一个职业，肯定都是值得的。
 
 数据科学是一条非常有利可图的职业道路，而且在受欢迎程度方面似乎没有放缓的迹象，在未来许多年里，数据科学将继续塑造和影响企业和组织的运营方式。
+

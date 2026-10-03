@@ -1,3 +1,4 @@
+
 # OpenCV 和 Python K-Means 颜色聚类
 
 > 原文：<https://pyimagesearch.com/2014/05/26/opencv-python-k-means-color-clustering/>
@@ -8,11 +9,11 @@
 
 *主色*有哪些？(即图像中表现最多的颜色)
 
-嗯，我们看到背景大部分是黑色的。霸王龙周围有一些红色的**。实际标志周围还有一些黄色的**。****
+嗯，我们看到背景大部分是黑色的。霸王龙周围有一些红色的。实际标志周围还有一些黄色的。
 
- ****对于人类来说，分辨这些颜色非常简单。
+对于人类来说，分辨这些颜色非常简单。
 
-但是，如果我们想创建一个算法来自动提取这些颜色呢？
+但是，如果我们想要创建一个算法来自动提取这些颜色呢？
 
 你可能认为颜色直方图是你最好的选择…
 
@@ -21,9 +22,10 @@
 在这篇博文中，我将向你展示如何使用 OpenCV、Python 和 [k-means 聚类算法](http://en.wikipedia.org/wiki/K-means_clustering)来寻找图像中最主要的颜色。
 
 **OpenCV 和 Python 版本:**
+
 这个例子将运行在 **Python 2.7/Python 3.4+** 和 **OpenCV 2.4.X/OpenCV 3.0+** 上。
 
-# k 均值聚类
+## k 均值聚类
 
 那么 k-means 到底是什么？
 
@@ -39,9 +41,9 @@ K-means 是一种[聚类算法](http://en.wikipedia.org/wiki/Cluster_analysis)�
 
 属于给定聚类的像素在颜色上比属于单独聚类的像素更相似。
 
-k-means 的一个注意事项是，我们需要提前 指定我们想要生成的 ***类的数量。有算法可以自动选择 *k* 的最优值，但是这些算法不在本帖讨论范围之内。***
+k-means 的一个注意事项是，我们需要提前指定我们想要生成的 ***类的数量。有算法可以自动选择 *k* 的最优值，但是这些算法不在本帖讨论范围之内。***
 
-# OpenCV 和 Python K-Means 颜色聚类
+## OpenCV 和 Python K-Means 颜色聚类
 
 好了，让我们动手使用 OpenCV、Python 和 k-means 对像素强度进行聚类:
 
@@ -69,10 +71,9 @@ image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 plt.figure()
 plt.axis("off")
 plt.imshow(image)
-
 ```
 
-**第 2-6 行**处理导入我们需要的包。我们将使用 k-means 的 [scikit-learn 实现来使我们的生活变得更容易——可以说，不需要重新实现轮子。我们还将使用`matplotlib`来显示我们的图像和大多数主色。为了解析命令行参数，我们将使用`argparse`。`utils`包包含两个助手函数，我将在后面讨论。最后，`cv2`包包含了我们对 OpenCV 库的 Python 绑定。](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)
+**第 2-6 行**处理导入我们需要的包。我们将使用 k-means 的 [scikit-learn 实现](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)来使我们的生活变得更容易——可以说，不需要重新实现轮子。我们还将使用`matplotlib`来显示我们的图像和大多数主色。为了解析命令行参数，我们将使用`argparse`。`utils`包包含两个助手函数，我将在后面讨论。最后，`cv2`包包含了我们对 OpenCV 库的 Python 绑定。
 
 **第 9-13 行**解析我们的命令行参数。我们只需要两个参数:`--image`，它是我们的映像驻留在磁盘上的路径，以及`--clusters`，我们希望生成的集群的数量。
 
@@ -87,12 +88,11 @@ plt.imshow(image)
 ```py
 # reshape the image to be a list of pixels
 image = image.reshape((image.shape[0] * image.shape[1], 3))
-
 ```
 
 这段代码应该是不言自明的。我们只是简单地将 NumPy 数组改造成一个 RGB 像素列表。
 
-## 这 2 行代码:
+### 这 2 行代码:
 
 既然已经准备好了数据点，我们可以使用 k-means 来编写这些 **2 行代码**以找到图像中最主要的颜色:
 
@@ -100,10 +100,9 @@ image = image.reshape((image.shape[0] * image.shape[1], 3))
 # cluster the pixel intensities
 clt = KMeans(n_clusters = args["clusters"])
 clt.fit(image)
-
 ```
 
-我们使用 k-means 的 [scikit-learn 实现来避免重新实现算法。OpenCV 中还内置了一个 k-means，但是如果您以前在 Python 中做过任何类型的机器学习(或者如果您曾经打算这样做)，我建议使用 scikit-learn 包。](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)
+我们使用 k-means 的 [scikit-learn 实现](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)来避免重新实现算法。OpenCV 中还内置了一个 k-means，但是如果您以前在 Python 中做过任何类型的机器学习(或者如果您曾经打算这样做)，我建议使用 scikit-learn 包。
 
 我们在第 29 行的**上实例化`KMeans`，提供我们希望生成的集群数量。对第 30 行**的`fit()`方法的调用**聚集了我们的像素列表。**
 
@@ -134,7 +133,6 @@ def centroid_histogram(clt):
 
 	# return the histogram
 	return hist
-
 ```
 
 如您所见，这个方法只有一个参数`clt`。这是我们在`color_kmeans.py`中创建的 k-means 聚类对象。
@@ -165,10 +163,9 @@ def plot_colors(hist, centroids):
 
 	# return the bar chart
 	return bar
-
 ```
 
-`plot_colors`函数需要两个参数:`hist`，它是从`centroid_histogram function`生成的直方图，以及`centroids`，它是由 k-means 算法生成的质心(聚类中心)列表。
+`plot_colors`函数需要两个参数:`hist`，它是从`centroid_histogram`函数生成的直方图，以及`centroids`，它是由 k-means 算法生成的质心(聚类中心)列表。
 
 在第 21 行的**上，我们定义了一个 *300×50* 像素矩形来保存图像中最主要的颜色。**
 
@@ -189,7 +186,6 @@ plt.figure()
 plt.axis("off")
 plt.imshow(bar)
 plt.show()
-
 ```
 
 在**第 34 行**上，我们计算分配给每个簇的像素数量。然后在**第 35 行**上，我们生成一个图形，这个图形可视化了分配给每个簇的像素数。
@@ -200,7 +196,6 @@ plt.show()
 
 ```py
 $ python color_kmeans.py --image images/jp.png --clusters 3
-
 ```
 
 如果一切顺利，您应该会看到类似下面的内容:
@@ -229,7 +224,7 @@ $ python color_kmeans.py --image images/jp.png --clusters 3
 
 使用 OpenCV、Python 和 k-means 对 RGB 像素强度进行聚类，以找到图像中最主要的颜色，这实际上非常简单。Scikit-learn 为我们处理所有繁重的工作。这篇文章中的大部分代码是用来把所有的部分粘在一起的。
 
-# 摘要
+## 摘要
 
 在这篇博文中，我向您展示了如何使用 OpenCV、Python 和 k-means 来查找图像中最主要的颜色。
 
@@ -237,6 +232,6 @@ K-means 是一种聚类算法，根据 *n* 个数据点生成 *k* 个聚类。�
 
 为了找到图像中最主要的颜色，我们将像素作为数据点，然后应用 k-means 对它们进行聚类。
 
-我们使用 k-means 的 [scikit-learn 实现来避免必须重新实现它。](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)
+我们使用 k-means 的 [scikit-learn 实现](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html)来避免必须重新实现它。
 
-我鼓励你将 k-means 聚类应用于我们自己的图像。一般来说，您会发现集群数量越少( *k < = 5* )会得到最好的结果。****
+我鼓励你将 k-means 聚类应用于我们自己的图像。一般来说，您会发现集群数量越少( *k < = 5* )会得到最好的结果。

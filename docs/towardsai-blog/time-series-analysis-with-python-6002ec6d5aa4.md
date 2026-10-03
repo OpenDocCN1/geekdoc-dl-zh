@@ -1,3 +1,4 @@
+
 # 用 Python 进行时间序列分析
 
 > 原文：<https://pub.towardsai.net/time-series-analysis-with-python-6002ec6d5aa4?source=collection_archive---------0----------------------->
@@ -16,7 +17,7 @@
 
 从[这里](https://www.nasdaq.com/market-activity/stocks/reli/historical)下载信实全球集团(RELI)的历史数据。通过这个链接，你可以下载所有其他的历史数据。我下载了六个月的 RELI CSV 数据表，用于教育分析。在本文中，我们将使用 python 学习时间序列的一些基本概念。
 
-为了进行分析，我们将使用 anaconda 发行版的 jupyter 笔记本。我们将工作表的名称更改为 reli_data。
+为了进行分析，我们将使用 anaconda 发行版的 jupyter 笔记本。我们将工作表的名称更改为 `reli_data`。
 
 [](https://medium.com/towards-artificial-intelligence/z-statistics-t-statistics-p-statistics-are-still-confusing-you-87557047e20a) [## Z-统计量，T-统计量，P-统计量还在迷惑你？
 
@@ -32,7 +33,7 @@ medium.com](https://medium.com/towards-artificial-intelligence/z-statistics-t-st
 
 这些列的名称是日期、收盘、开盘、盘高、盘低和成交量。
 
-打开 jupyter 笔记本，需要导入库才能读取 CSV 文件。当读取 CSV 文件时，有时分隔符后有空格，为了消除它们，我们在读取 CSV 文件时使用“skipinitialspace=True”。
+打开 jupyter 笔记本，需要导入库才能读取 CSV 文件。当读取 CSV 文件时，有时分隔符后有空格，为了消除它们，我们在读取 CSV 文件时使用 `skipinitialspace=True`。
 
 ```
 #importing the library
@@ -66,7 +67,7 @@ data.head()
 
 日期列的类型已更改。作者的照片
 
-有时当我们处理时间序列时，我们需要日期作为索引。要将默认索引改为 Date 作为索引，我们使用 set_index 函数。
+有时当我们处理时间序列时，我们需要日期作为索引。要将默认索引改为 Date 作为索引，我们使用 `set_index` 函数。
 
 ```
 data.set_index("Date", inplace = True)
@@ -77,7 +78,7 @@ data.head()
 
 日期被设置为索引值
 
-另一件事是在访问有美元符号的列时遇到的。删除美元符号后，仍然有 str 值。因此，我们还需要将这些列更改为浮点值，因为它们包含小数点。
+另一件事是在访问有美元符号的列时遇到的。删除美元符号后，仍然有 `str` 值。因此，我们还需要将这些列更改为浮点值，因为它们包含小数点。
 
 ```
 #value before converting
@@ -89,7 +90,7 @@ data["Low"] = pd.to_numeric(data["Low"], downcast="float")#to check after conver
 type(data.Low[0])#output: numpy.float32
 ```
 
-有时我们会看到图表随着日期的变化而变化，比如日、周、月甚至年。为了得到这样的图表，我们把柱的平均值作为月平均值，让我们来看看。我们使用 matlotlip 进行可视化。
+有时我们会看到图表随着日期的变化而变化，比如日、周、月甚至年。为了得到这样的图表，我们把柱的平均值作为月平均值，让我们来看看。我们使用 `matlotlip` 进行可视化。
 
 ```
 #Month wise

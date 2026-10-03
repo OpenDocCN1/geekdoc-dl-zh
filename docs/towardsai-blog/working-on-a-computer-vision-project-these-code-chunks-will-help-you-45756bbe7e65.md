@@ -1,3 +1,4 @@
+
 # 从事计算机视觉项目？这些代码块将帮助您！！！
 
 > 原文：<https://pub.towardsai.net/working-on-a-computer-vision-project-these-code-chunks-will-help-you-45756bbe7e65?source=collection_archive---------1----------------------->
@@ -12,11 +13,11 @@
 
 在计算机视觉和机器学习领域工作的惊人之处在于，每隔几年，就会有人发明一些疯狂的东西，让你彻底重新考虑什么是可能的！！！
 
-自计算机视觉算法出现以来，世界获得了一种新的视角&一种新的思维和跟踪物体的方式。从基于区域的卷积神经网络[RCNN]到 YOLO V7、detectron-2、segformer 和分类架构，计算机视觉发生了巨大的变化，以实现更高的检测效率和更高的延迟，同时对时间和计算费用的要求更低。
+自计算机视觉算法出现以来，世界获得了一种新的视角&一种新的思维和跟踪物体的方式。从基于区域的卷积神经网络[RCNN]到`YOLO V7`、`detectron-2`、`segformer`和分类架构，计算机视觉发生了巨大的变化，以实现更高的检测效率和更高的延迟，同时对时间和计算费用的要求更低。
 
 计算机视觉项目是许多事情的组合，从数据收集到成功部署。了解数据以及正确的处理和培训是成功的关键。下面是一些代码块，以及对它们工作的描述，将会让你在项目中的工作更轻松。
 
-# 1.了解数据集的实例
+## 1.了解数据集的实例
 
 对于对象检测或分割项目，我们借助外部标注工具对数据集进行标注，如 [makesense.ai](https://www.makesense.ai/) 、 [VGG 标注器](https://www.robots.ox.ac.uk/~vgg/software/via/via_demo.html)、 [LableIMG](https://github.com/heartexlabs/labelImg) 等。
 
@@ -54,7 +55,7 @@ Counter(x)
 
 最后，您可以看到计数器给出了每个类的实例值，然后根据您的模型标准，您可以决定数据集是否需要进一步平衡。
 
-# 2.图像预处理
+## 2.图像预处理
 
 在我们的图像数据集中，除了类实例，我们还有许多其他对象/事物。如果我们把它作为模型的学习目的，那么这些其他的项目都可以归为噪音。有许多用例声称，消除这些噪声，然后将其发送到模型进行训练，可以提高模型的性能。那么如何对图像进行预处理呢？参见下面的代码。
 
@@ -116,7 +117,7 @@ cv.destroyAllWindows()
 
 噪声对象的掩蔽[图片由作者提供]
 
-对于图像预处理，你可以做很多事情，比如裁剪，模糊/对比等等。你可以阅读我的博客了解更多的图像预处理技术。
+对于图像预处理，你可以做很多事情，比如裁剪、模糊/对比等等。你可以阅读我的博客了解更多的图像预处理技术。
 
 [](https://medium.com/nerd-for-tech/do-you-know-these-basic-image-processing-operations-2bac0e3363e8) [## 你知道这些基本的图像处理操作吗？
 
@@ -124,7 +125,7 @@ cv.destroyAllWindows()
 
 medium.com](https://medium.com/nerd-for-tech/do-you-know-these-basic-image-processing-operations-2bac0e3363e8) 
 
-# 3.数据扩充
+## 3.数据扩充
 
 在每个计算机视觉项目中，您都希望扩大数据集，使其更大，从而使模型的工作更容易。有很多开源软件可以为你做增强，比如 [Roboflow](https://app.roboflow.com/) 。但是很多时候，数据的安全性和保密性会有问题。因此，您可以在 python 编辑器上进行自己的数据集扩充。TensorFlow 有一个名为“[***imagedata generator***](https://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/image/ImageDataGenerator)的库，可以帮助你做到这一点。参见下面的代码。
 
@@ -203,7 +204,7 @@ for batch in datagen.flow(x, batch_size=1,
 
 通过代码增强图像[图片由作者提供]
 
-# 4.数据集创建
+## 4.数据集创建
 
 很多时候，您需要来自网络摄像头的图像。但是很难点开保存在带标签的文件夹里进行分类或者物体检测。它还涉及大量的手动任务。下面的代码是点击特定标签的图像，它会直接将它们存储在适当的位置。
 
@@ -236,6 +237,8 @@ for label in labels:
         !mkdir {path}
 ```
 
+
+
 ```
 # This will open your Webcam and start clicking images and save it in .jpg format
 for label in labels:
@@ -265,41 +268,42 @@ cv2.destroyAllWindows()
 
 这是最有用的事情，不仅是检测或分割对象，而且提取它们的区域。我们使用许多技术，如像素测量等。但问题是，你必须在提取区域之前进行校准，以匹配原始尺寸及其在图像中的表示和它们的比例。因此，对于校准，人们使用内置比率和参考对象方案，但我尝试了一种新的方法来计算校准系数。你只需要画一条线来进行校准。我在下面的博客中提到了如何做到这一点。
 
-[](https://medium.com/@BH_Chinmay/calibration-in-image-processing-c4c164870f21) [## 图像处理中的校准
+[图像处理中的校准](https://medium.com/@BH_Chinmay/calibration-in-image-processing-c4c164870f21)
 
-### 很多时候在图像处理和物体检测问题中，我们都要从图像中测量物体的大小。在…
-
-medium.com](https://medium.com/@BH_Chinmay/calibration-in-image-processing-c4c164870f21) 
+很多时候在图像处理和物体检测问题中，我们都要从图像中测量物体的大小。在…  
+medium.com
 
 这是一些能帮助你构建和贡献你的项目的小块。有很多事情我想涵盖，但仍然，这是足够的这个博客部分。
 
 # 如果你觉得这篇文章很有见地
 
-如果你觉得这篇文章很有见地，请关注我的 [**Linkedin**](https://www.linkedin.com/in/chinmay-bhalerao-6b5284137/) 和 [**medium**](https://medium.com/@BH_Chinmay) 。你也可以 [**订阅**](https://medium.com/@BH_Chinmay) 在我发表文章的时候得到通知。让我们创建一个社区！感谢您的支持！
+如果你觉得这篇文章很有见地，请关注我的 [Linkedin](https://www.linkedin.com/in/chinmay-bhalerao-6b5284137/) 和 [medium](https://medium.com/@BH_Chinmay) 。你也可以 [订阅](https://medium.com/@BH_Chinmay) 在我发表文章的时候得到通知。让我们创建一个社区！感谢您的支持！
 
 # 如果你想支持我:
 
-作为你的关注和鼓掌是最重要的事情，但你也可以通过买咖啡来支持我。 [**咖啡**](https://www.buymeacoffee.com/chinmaybhalerao) **。**
+作为你的关注和鼓掌是最重要的事情，但你也可以通过买咖啡来支持我。 [咖啡](https://www.buymeacoffee.com/chinmaybhalerao) 。
 
 ## 你可以阅读我的其他博客，涉及:
 
-[](https://medium.com/mlearning-ai/feature-selection-techniques-for-data-57f0eacd8fa8) [## 数据的特征选择技术
+[数据的特征选择技术](https://medium.com/mlearning-ai/feature-selection-techniques-for-data-57f0eacd8fa8)
 
-### 启发式和进化特征选择技术
+启发式和进化特征选择技术  
+medium.com
 
-medium.com](https://medium.com/mlearning-ai/feature-selection-techniques-for-data-57f0eacd8fa8) [](https://medium.com/geekculture/simultaneous-localization-and-mapping-slam-systems-44d4369fcb46) [## 同步定位和绘图系统
+[同步定位和绘图系统](https://medium.com/geekculture/simultaneous-localization-and-mapping-slam-systems-44d4369fcb46)
 
-### 超越 DROID-SLAM 系统简介
+超越 DROID-SLAM 系统简介  
+medium.com
 
-medium.com](https://medium.com/geekculture/simultaneous-localization-and-mapping-slam-systems-44d4369fcb46) [](/genetic-algorithm-optimization-8299856949d3) [## 遗传算法优化
+[遗传算法优化](/genetic-algorithm-optimization-8299856949d3)
 
-### 进化和自然启发优化算法的详细解释
+进化和自然启发优化算法的详细解释  
+pub.towardsai.net
 
-pub.towardsai.net](/genetic-algorithm-optimization-8299856949d3) [](/ant-colony-optimization-an-overview-4bf7cb909b80) [## 蚁群优化:综述
+[蚁群优化:综述](/ant-colony-optimization-an-overview-4bf7cb909b80)
 
-### 基于种群的元启发式自然优化算法
-
-pub.towardsai.net](/ant-colony-optimization-an-overview-4bf7cb909b80) 
+基于种群的元启发式自然优化算法  
+pub.towardsai.net
 
 结束，
 

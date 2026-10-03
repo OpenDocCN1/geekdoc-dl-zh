@@ -1,3 +1,4 @@
+
 # 使用 Tensorflow 2 进行深度学习的学习率调度
 
 > 原文：<https://pub.towardsai.net/learning-rate-scheduling-for-deep-learning-using-tensorflow-2-fb2f14cc955?source=collection_archive---------2----------------------->
@@ -14,15 +15,15 @@
 
 一些研究人员强调了在训练过程中改变学习速度的必要性。这就是为什么我们发现关于自适应学习率(或学习率调度)的不同方法的出版物，如[1]和[2]。
 
-这些学习率调度技术中的许多已经在 Tensorflow 2 中实现。例如，我们可以找到指数衰减、InverseTimeDecay 和 PiecewiseConstantDecay。
+这些学习率调度技术中的许多已经在 Tensorflow 2 中实现。例如，我们可以找到指数衰减、`InverseTimeDecay`和`PiecewiseConstantDecay`。
 
 在训练过程中，这些学习率计划都遵循一定的行为。Tensorflow 2 中已经实现了这些类型的计划。要使用它们，您所要做的就是作为优化器的一部分调用它们。下面是 TF2 文档中的一个例子:
 
-您可以对 InverseTimeDecay 和 PeicewiseConstantDecay 做同样的事情。
+您可以对`InverseTimeDecay`和`PeicewiseConstantDecay`做同样的事情。
 
 但是如果你想定义你自己的学习进度呢？你如何在 Tensorflow 2 中实现它？
 
-事实上，有两种方法可以做到这一点(据我所知)。第一种方法是通过创建一个函数来定义你的学习率计划，然后将它作为回调的一部分传递给 ***fit*** 方法。
+事实上，有两种方法可以做到这一点(据我所知)。第一种方法是通过创建一个函数来定义你的学习率计划，然后将它作为回调的一部分传递给`fit`方法。
 
 第二种方法是创建一个从`tf.keras.optimizers.schedules.LearningRateSchedule`继承的类，然后覆盖这个类的一些方法。然后，您可以使用您的类，就像我上面提到的预先实现的调度程序一样。
 
@@ -38,9 +39,9 @@
 
 下面是我在论文[1]中描述的实现循环学习率调度器的尝试。虽然看起来这里有很多细节，但事实上很简单。
 
-类`tf.keras.optimizers.schedules.LearningRateSchedule`有一些你需要覆盖的方法。**总**。这些方法分别是 ***__call__*** 和 ***get_config*** 。 ***__call__*** 方法在每一步都被调用，这就是为什么它把步骤作为参数。所以在每一步之后，你可以更新你的学习速度，不像之前的方法使用回调。
+类`tf.keras.optimizers.schedules.LearningRateSchedule`有一些你需要覆盖的方法。这些方法分别是`__call__`和`get_config`。`__call__`方法在每一步都被调用，这就是为什么它把步骤作为参数。所以在每一步之后，你可以更新你的学习速度，不像之前的方法使用回调。
 
-对于 ***get_config*** 方法，它只是返回您选择的值的字典。但是这里值得一提的是，你的字典中的值需要是字符串。如果按原样返回值(***float***)，那么 Tensorflow 将引发异常，因为 ***float*** 值是非 JSON 可序列化的。将浮点值转换成字符串是我的变通方法，如果失败了，不要责怪 Tensorflow，而是责怪我:D
+对于`get_config`方法，它只是返回您选择的值的字典。但是这里值得一提的是，你的字典中的值需要是字符串。如果按原样返回值(`float`)，那么 Tensorflow 将引发异常，因为`float`值是非 JSON 可序列化的。将浮点值转换成字符串是我的变通方法，如果失败了，不要责怪 Tensorflow，而是责怪我:D
 
 什么时候你用一种方法而不用另一种方法？
 
@@ -70,11 +71,14 @@
 
 我是一名机器学习工程师，致力于解决具有挑战性的计算机视觉问题。我想帮助你学习应用于计算机视觉问题的机器学习。以下是方法。
 
-1.  通过帮助您了解该领域的最新动态。我几乎每天都在[**【LinkedIn】**](https://www.linkedin.com/in/nour-islam-mokhtari-07b521a5/)和[**Twitter**](https://twitter.com/NourIslamMo)**上分享小型博客帖子。所以跟我去吧！**
-2.  **每周给你一份我的 [**时事通讯**](https://nourislam.ck.page/dc3e8b7e12) 上那些小帖子的摘要。所以订阅吧！**
-3.  **通过在 Medium 上写关于机器学习不同主题的文章。所以跟我来吧！**
-4.  **给你一份免费的机器学习工作清单，帮助你检查你需要学习的所有要点，如果你计划在 ML，特别是在计算机视觉方面的职业生涯。你可以在这里 获得核对表 [**。**](https://www.aifee.co/free-resources)**
+1. 通过帮助您了解该领域的最新动态。我几乎每天都在[**LinkedIn**](https://www.linkedin.com/in/nour-islam-mokhtari-07b521a5/)和[**Twitter**](https://twitter.com/NourIslamMo)上分享小型博客帖子。所以跟我去吧！
 
-**5.最后但同样重要的是，通过与你分享我的 [**免费入门张量流课程**](https://aifee.teachable.com/p/introduction-to-tensorflow-2-for-computer-vision) ，它有超过 ***4 小时*的视频内容**，你可以在那里问我任何问题。**
+2. 每周给你一份我的[**时事通讯**](https://nourislam.ck.page/dc3e8b7e12)上那些小帖子的摘要。所以订阅吧！
 
-**此外，如果您有任何问题或者您只是想聊聊 ML，请随时在 LinkedIn 或 Twitter 上联系我！**
+3. 通过在 Medium 上写关于机器学习不同主题的文章。所以跟我来吧！
+
+4. 给你一份免费的机器学习工作清单，帮助你检查你需要学习的所有要点，如果你计划在 ML，特别是在计算机视觉方面的职业生涯。你可以在这里[**获取核对表**](https://www.aifee.co/free-resources)。
+
+5. 最后但同样重要的是，通过与你分享我的[**免费入门张量流课程**](https://aifee.teachable.com/p/introduction-to-tensorflow-2-for-computer-vision)，它有超过***4 小时*的视频内容**，你可以在那里问我任何问题。
+
+此外，如果您有任何问题或者您只是想聊聊 ML，请随时在 LinkedIn 或 Twitter 上联系我！

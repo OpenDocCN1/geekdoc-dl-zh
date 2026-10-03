@@ -1,12 +1,13 @@
+
 # atoti——用 Python 构建 BI 平台
 
 > 原文：<https://pub.towardsai.net/atoti-build-a-bi-platform-in-python-beea47b92c7b?source=collection_archive---------0----------------------->
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 通过交互式用户界面从您的数据中获得洞察力
 
-# 动机
+## 动机
 
 你有没有花 15 分钟左右的时间在 Python 中操作数据和创建一个图？如果像下面这样简单的拖拽就能快速从数据中提取洞察，岂不是很好？
 
@@ -16,7 +17,7 @@
 
 这正是阿托蒂派上用场的时候。在本文中，您将学习如何用 Python 快速创建仪表板，并使用 atoti 与他人共享。
 
-# 什么是阿托蒂？
+## 什么是阿托蒂？
 
 [atoti](https://www.atoti.io/) 是一个免费的 Python BI 分析平台，面向数据科学家、数据分析师和商业用户。
 
@@ -47,7 +48,7 @@ jupyter lab
 
 作者图片
 
-# 创建一个立方体
+## 创建一个立方体
 
 为了了解 atoti 是如何工作的，让我们用它来分析 Kaggle 上的[数据科学家薪水](https://www.kaggle.com/nikhilbhathi/data-scientist-salary-us-glassdoor)数据集。
 
@@ -88,7 +89,7 @@ atoti 自动将分类列检测为维度:
 
 现在，让我们尝试在 atoti 仪表板上与这个立方体进行交互。
 
-# 创建仪表板
+## 创建仪表板
 
 要使用 atoti 创建仪表板，只需输入:
 
@@ -106,7 +107,7 @@ atoti 自动将分类列检测为维度:
 
 让我们使用 atoti 从我们的数据中获得一些有趣的见解。
 
-## 各州工资
+### 各州工资
 
 首先，国家给的平均工资是多少？通过在`Hierarchies`会话中点击`Job Location`并在`Measures`会话中点击`Avg.Salary(K).MEAN`，可以很容易地找到这一点。
 
@@ -120,7 +121,7 @@ atoti 自动将分类列检测为维度:
 
 作者图片
 
-## 特定州内城市的薪金
+### 特定州内城市的薪金
 
 到目前为止，我们只知道各州的工资。然而，你可能更关心城市的工资，因为一个州内不同城市的工资差别很大。
 
@@ -140,7 +141,7 @@ atoti 自动将分类列检测为维度:
 
 啊哈！伊利诺伊州森林湖只有一个数据点，而伊利诺伊州芝加哥有 32 个数据点。森林湖的一个数据点不足以概括森林湖人口的工资。
 
-## 找出影响工资差异的因素
+### 找出影响工资差异的因素
 
 有没有一种方法可以解释同一个地点工资的差异？可能是大公司给员工的工资更高。让我们通过在表中添加`Size`来检查我们的假设。
 
@@ -156,7 +157,7 @@ atoti 自动将分类列检测为维度:
 
 酷！
 
-## 使用堆积条形图分析每个职位的学位
+### 使用堆积条形图分析每个职位的学位
 
 到目前为止，我们只聚合了一个数字列和一个分类列。让我们用两个分类列聚合一个数字列，并使用一个堆积条形图来可视化这个二维数据集。
 
@@ -186,7 +187,7 @@ atoti 自动将分类列检测为维度:
 
 从 100%堆积条形图来看，似乎博士学位在机器学习工程师、数据科学家、董事和其他科学家中很常见。
 
-## 树形图和过滤器
+### 树形图和过滤器
 
 大多数数据专业人士从事什么行业？为了回答这个问题，我们创建一个二维数据集，其维度是`job_title_sim`和`industry`，度量是`countributor.Count`。
 
@@ -215,7 +216,7 @@ atoti 自动将分类列检测为维度:
 
 作者图片
 
-## 一个仪表板中的多个图表
+### 一个仪表板中的多个图表
 
 要在一个仪表板中添加多个图表，您可以添加一个新页面:
 
@@ -229,11 +230,11 @@ atoti 自动将分类列检测为维度:
 
 作者 GIF
 
-# 展示和共享您的仪表板
+## 展示和共享您的仪表板
 
 好的，能够在您的本地机器上创建一个仪表板是很酷的。但是如果你想和别人分享你的发现呢？幸运的是，atoti 还可以轻松展示和分享您的仪表板。
 
-## 展示您的仪表板
+### 展示您的仪表板
 
 要展示您的仪表板，只需点击屏幕左上角的“展示”按钮。atoti 将隐藏所有编辑面板，仅在您的仪表板中显示图表。
 
@@ -241,7 +242,7 @@ atoti 自动将分类列检测为维度:
 
 作者 GIF
 
-## 共享您的仪表板
+### 共享您的仪表板
 
 您的仪表板看起来很棒，您希望您的同事有机会与您的仪表板互动。您如何与他们共享您的仪表板？
 
@@ -273,7 +274,7 @@ $ ngrok http 9000
 
 查看[这篇教程](https://docs.atoti.io/latest/how_tos/security/security.html)如何让你的会话更加安全，以及[这篇教程](https://docs.atoti.io/latest/deployment/deployment_setup.html)如何部署你的仪表板。
 
-# 结论
+## 结论
 
 恭喜你！您刚刚学习了如何使用 atoti 在 Python 中创建仪表板。我希望这个工具能让你更快地从数据中获得洞察力，并与他人分享。
 
@@ -311,7 +312,8 @@ towardsdatascience.com](https://towardsdatascience.com/orchestrate-a-data-scienc
 
 towardsdatascience.com](https://towardsdatascience.com/introduction-to-weight-biases-track-and-visualize-your-machine-learning-experiments-in-3-lines-9c9553b0f99d) 
 
-# 参考
+## 参考
 
 [Nikhil Bhathi](https://www.kaggle.com/nikhilbhathi) 。2021–12–29.数据科学家工资。
+
 CC0:公共领域。检索自[https://www . ka ggle . com/nikhilbhathi/data-scientist-salary-us-glass door](https://www.kaggle.com/nikhilbhathi/data-scientist-salary-us-glassdoor)。

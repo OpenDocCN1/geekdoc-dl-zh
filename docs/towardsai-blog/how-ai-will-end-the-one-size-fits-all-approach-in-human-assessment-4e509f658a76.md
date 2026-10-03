@@ -1,3 +1,4 @@
+
 # 人工智能将如何终结人类评估中的一刀切
 
 > 原文：<https://pub.towardsai.net/how-ai-will-end-the-one-size-fits-all-approach-in-human-assessment-4e509f658a76?source=collection_archive---------1----------------------->

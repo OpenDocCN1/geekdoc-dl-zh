@@ -1,3 +1,5 @@
+
+
 # 方数据科学家访谈问答
 
 > 原文：<https://pub.towardsai.net/fang-data-scientist-interview-questions-and-answers-8275d5c92378?source=collection_archive---------0----------------------->
@@ -82,3 +84,4 @@ AND spend >= 50 **Note** Assuming that earliest purchase means the first purchas
 ```
 
 就是这样！又短又甜。我希望这些是有帮助的，并且你在阅读/解决它们的时候有乐趣。
+

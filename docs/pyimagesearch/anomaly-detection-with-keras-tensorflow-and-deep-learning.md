@@ -1,16 +1,18 @@
+
+
 # 使用 Keras、TensorFlow 和深度学习进行异常检测
 
 > 原文：<https://pyimagesearch.com/2020/03/02/anomaly-detection-with-keras-tensorflow-and-deep-learning/>
 
-在本教程中，您将学习如何使用自动编码器、Keras 和 TensorFlow 执行异常和异常值检测。
+在本教程中，您将学习如何使用自动编码器、`Keras`和`TensorFlow`执行异常和异常值检测。
 
 早在一月份，我就向您展示了如何使用标准的机器学习模型来执行图像数据集中的异常检测和异常值检测。
 
-我们的方法非常有效，但它回避了一个问题:
+我们的方法非常有效，但它回避了一个问题：
 
 > 深度学习可以用来提高我们异常检测器的准确性吗？
 
-要回答这样一个问题，我们需要深入兔子洞，回答如下问题:
+要回答这样一个问题，我们需要深入兔子洞，回答如下问题：
 
 *   我们应该使用什么模型架构？
 *   对于异常/异常值检测，某些深度神经网络架构是否优于其他架构？
@@ -23,23 +25,23 @@
 
 ## 使用 Keras、TensorFlow 和深度学习进行异常检测
 
-在本教程的第一部分，我们将讨论异常检测，包括:
+在本教程的第一部分，我们将讨论异常检测，包括：
 
 *   是什么让异常检测如此具有挑战性
 *   为什么传统的深度学习方法不足以检测异常/异常值
 *   自动编码器如何用于异常检测
 
-在此基础上，我们将实现一个自动编码器架构，该架构可用于使用 Keras 和 TensorFlow 进行异常检测。然后，我们将以一种无人监管的方式训练我们的自动编码器模型。
+在此基础上，我们将实现一个自动编码器架构，该架构可用于使用 `Keras`和`TensorFlow`进行异常检测。然后，我们将以一种无人监管的方式训练我们的自动编码器模型。
 
 一旦训练了自动编码器，我将向您展示如何使用自动编码器来识别您的训练/测试集*和不属于数据集分割的*新图像*中的异常值/异常。*
 
 ### 什么是异常检测？
 
-引用我的[介绍异常检测教程](https://pyimagesearch.com/2020/01/20/intro-to-anomaly-detection-with-opencv-computer-vision-and-scikit-learn/):
+引用我的[介绍异常检测教程](https://pyimagesearch.com/2020/01/20/intro-to-anomaly-detection-with-opencv-computer-vision-and-scikit-learn/)：
 
 > 异常被定义为偏离标准、很少发生、不遵循“模式”其余部分的事件
 
-异常情况的例子包括:
+异常情况的例子包括：
 
 *   由世界事件引起的股票市场的大幅下跌和上涨
 *   工厂里/传送带上的次品
@@ -61,32 +63,32 @@
 
 ### 深度学习和自动编码器如何用于异常检测？
 
-正如我在我的[自动编码器简介教程](https://pyimagesearch.com/2020/01/20/intro-to-anomaly-detection-with-opencv-computer-vision-and-scikit-learn/)中所讨论的，自动编码器是一种无监督的神经网络，它可以:
+正如我在我的[自动编码器简介教程](https://pyimagesearch.com/2020/01/20/intro-to-anomaly-detection-with-opencv-computer-vision-and-scikit-learn/)中所讨论的，自动编码器是一种无监督的神经网络，它可以：
 
 1.  接受一组输入数据
 2.  在内部将数据压缩成潜在空间表示
 3.  从潜在表示中重建输入数据
 
-为了完成这项任务，自动编码器使用两个组件:一个**编码器**和一个**解码器。**
+为了完成这项任务，自动编码器使用两个组件：一个**编码器**和一个**解码器。**
 
 **编码器**接受输入数据并将其压缩成潜在空间表示。**解码器**然后试图从潜在空间重建输入数据。
 
 当以端到端的方式训练时，网络的隐藏层学习鲁棒的滤波器，甚至能够对输入数据进行去噪。
 
-然而，从异常检测的角度来看，使自动编码器如此特殊的是重建损失。当我们训练自动编码器时，我们通常测量以下各项之间的**均方误差** (MSE):
+然而，从异常检测的角度来看，使自动编码器如此特殊的是重建损失。当我们训练自动编码器时，我们通常测量以下各项之间的**均方误差**（MSE）：
 
 1.  输入图像
 2.  来自自动编码器的重建图像
 
 损失越低，自动编码器在重建图像方面做得越好。
 
-现在让我们假设我们在整个 MNIST 数据集上训练了一个自动编码器:
+现在让我们假设我们在整个 MNIST 数据集上训练了一个自动编码器：
 
-然后，我们向自动编码器提供一个数字，并告诉它重建它:
+然后，我们向自动编码器提供一个数字，并告诉它重建它：
 
 我们希望自动编码器在重建数字方面做得非常好，因为这正是自动编码器被训练做的事情，如果我们观察输入图像和重建图像之间的 MSE，我们会发现它非常低。
 
-现在让我们假设我们向自动编码器展示了一张大象的照片，并要求它重建它:
+现在让我们假设我们向自动编码器展示了一张大象的照片，并要求它重建它：
 
 由于自动编码器在之前*从未见过大象，更重要的是，*从未被训练来重建大象，* **我们的 MSE 将*非常高。****
 
@@ -98,26 +100,26 @@ Alon Agmon 在这篇文章中更详细地解释了这个概念。
 
 为了跟随今天的异常检测教程，我推荐您使用 TensorFlow 2.0。
 
-要配置您的系统并安装 TensorFlow 2.0，您可以遵循 my Ubuntu 或 macOS 指南:
+要配置您的系统并安装 TensorFlow 2.0，您可以遵循 my Ubuntu 或 macOS 指南：
 
 *   *[如何在 Ubuntu](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-ubuntu/)T3 上安装 tensor flow 2.0【Ubuntu 18.04 OS；CPU 和可选的 NVIDIA GPU)*
 *   *[如何在 macOS 上安装 tensor flow 2.0](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-macos/)*(Catalina 和 Mojave OSes)
 
-**请注意:** PyImageSearch 不支持 Windows — [参考我们的 FAQ](https://pyimagesearch.com/faqs/single-faq/can-you-help-me-do-___-on-windows) 。
+**请注意：** PyImageSearch 不支持 Windows — [参考我们的 FAQ](https://pyimagesearch.com/faqs/single-faq/can-you-help-me-do-___-on-windows) 。
 
 ### 项目结构
 
-继续从这篇文章的 ***“下载”*** 部分抓取代码。一旦你解压了这个项目，你会看到下面的结构:
+继续从这篇文章的 ***“下载”*** 部分抓取代码。一旦你解压了这个项目，你会看到下面的结构：
 
 ```py
 $ tree --dirsfirst
 .
 ├── output
-│   ├── autoencoder.model
-│   └── images.pickle
+│   ├── autoencoder.model
+│   └── images.pickle
 ├── pyimagesearch
-│   ├── __init__.py
-│   └── convautoencoder.py
+│   ├── __init__.py
+│   └── convautoencoder.py
 ├── find_anomalies.py
 ├── plot.png
 ├── recon_vis.png
@@ -128,12 +130,12 @@ $ tree --dirsfirst
 
 我们的`convautoencoder.py`文件包含负责构建 Keras/TensorFlow 自动编码器实现的`ConvAutoencoder`类。
 
-我们将使用`train_unsupervised_autoencoder.py`中未标记的数据训练一个自动编码器，产生以下输出:
+我们将使用`train_unsupervised_autoencoder.py`中未标记的数据训练一个自动编码器，产生以下输出：
 
-*   `autoencoder.model`:序列化、训练好的 autoencoder 模型。
+*   `autoencoder.model`：序列化、训练好的 autoencoder 模型。
 *   一系列未标记的图像，我们可以从中发现异常。
 *   由我们的训练损失曲线组成的图。
-*   `recon_vis.png`:将地面实况数字图像的样本与每个重建图像进行比较的可视化图形。
+*   `recon_vis.png`：将地面实况数字图像的样本与每个重建图像进行比较的可视化图形。
 
 从那里，我们将在`find_anomalies.py`内部开发一个异常检测器，并应用我们的自动编码器来重建数据并发现异常。
 
@@ -143,7 +145,7 @@ $ tree --dirsfirst
 
 我们的卷积自动编码器实现与我们的[自动编码器介绍文章](https://pyimagesearch.com/2020/02/17/autoencoders-with-keras-tensorflow-and-deep-learning)以及我们的[去噪自动编码器教程](https://pyimagesearch.com/2020/02/24/denoising-autoencoders-with-keras-tensorflow-and-deep-learning)中的实现完全相同；然而，为了完整起见，我们将在这里回顾一下——如果你想了解关于自动编码器的更多细节，请务必参考那些帖子。
 
-打开`convautoencoder.py`并检查:
+打开`convautoencoder.py`并检查：
 
 ```py
 # import the necessary packages
@@ -161,83 +163,83 @@ from tensorflow.keras import backend as K
 import numpy as np
 
 class ConvAutoencoder:
-	@staticmethod
-	def build(width, height, depth, filters=(32, 64), latentDim=16):
-		# initialize the input shape to be "channels last" along with
-		# the channels dimension itself
-		# channels dimension itself
-		inputShape = (height, width, depth)
-		chanDim = -1
+    @staticmethod
+    def build(width, height, depth, filters=(32, 64), latentDim=16):
+        # initialize the input shape to be "channels last" along with
+        # the channels dimension itself
+        # channels dimension itself
+        inputShape = (height, width, depth)
+        chanDim = -1
 
-		# define the input to the encoder
-		inputs = Input(shape=inputShape)
-		x = inputs
+        # define the input to the encoder
+        inputs = Input(shape=inputShape)
+        x = inputs
 
-		# loop over the number of filters
-		for f in filters:
-			# apply a CONV => RELU => BN operation
-			x = Conv2D(f, (3, 3), strides=2, padding="same")(x)
-			x = LeakyReLU(alpha=0.2)(x)
-			x = BatchNormalization(axis=chanDim)(x)
+        # loop over the number of filters
+        for f in filters:
+            # apply a CONV => RELU => BN operation
+            x = Conv2D(f, (3, 3), strides=2, padding="same")(x)
+            x = LeakyReLU(alpha=0.2)(x)
+            x = BatchNormalization(axis=chanDim)(x)
 
-		# flatten the network and then construct our latent vector
-		volumeSize = K.int_shape(x)
-		x = Flatten()(x)
-		latent = Dense(latentDim)(x)
+        # flatten the network and then construct our latent vector
+        volumeSize = K.int_shape(x)
+        x = Flatten()(x)
+        latent = Dense(latentDim)(x)
 
-		# build the encoder model
-		encoder = Model(inputs, latent, name="encoder")
+        # build the encoder model
+        encoder = Model(inputs, latent, name="encoder")
 ```
 
 进口包括`tf.keras`和 NumPy。
 
-我们的`ConvAutoencoder`类包含一个静态方法`build`，它接受五个参数:
+我们的`ConvAutoencoder`类包含一个静态方法`build`，它接受五个参数：
 
-1.  `width`:输入图像的宽度。
-2.  `height`:输入图像的高度。
-3.  `depth`:图像中的通道数。
-4.  `filters`:编码器和解码器将分别学习的滤波器数量
-5.  `latentDim`:潜在空间表示的维度。
+1.  `width`：输入图像的宽度。
+2.  `height`：输入图像的高度。
+3.  `depth`：图像中的通道数。
+4.  `filters`：编码器和解码器将分别学习的滤波器数量
+5.  `latentDim`：潜在空间表示的维度。
 
-然后为编码器定义了`Input`,此时我们使用 Keras 的函数 API 循环遍历我们的`filters`,并添加我们的`CONV => LeakyReLU => BN`层集合。
+然后为编码器定义了`Input`，此时我们使用 Keras 的函数 API 循环遍历我们的`filters`，并添加我们的`CONV => LeakyReLU => BN`层集合。
 
 然后我们拉平网络，构建我们的*潜在向量*。潜在空间表示是我们数据的压缩形式。
 
-在上面的代码块中，我们使用自动编码器的`encoder`部分来构建我们的潜在空间表示——这个相同的表示现在将用于重建原始输入图像:
+在上面的代码块中，我们使用自动编码器的`encoder`部分来构建我们的潜在空间表示——这个相同的表示现在将用于重建原始输入图像：
 
 ```py
-		# start building the decoder model which will accept the
-		# output of the encoder as its inputs
-		latentInputs = Input(shape=(latentDim,))
-		x = Dense(np.prod(volumeSize[1:]))(latentInputs)
-		x = Reshape((volumeSize[1], volumeSize[2], volumeSize[3]))(x)
+        # start building the decoder model which will accept the
+        # output of the encoder as its inputs
+        latentInputs = Input(shape=(latentDim,))
+        x = Dense(np.prod(volumeSize[1:]))(latentInputs)
+        x = Reshape((volumeSize[1], volumeSize[2], volumeSize[3]))(x)
 
-		# loop over our number of filters again, but this time in
-		# reverse order
-		for f in filters[::-1]:
-			# apply a CONV_TRANSPOSE => RELU => BN operation
-			x = Conv2DTranspose(f, (3, 3), strides=2,
-				padding="same")(x)
-			x = LeakyReLU(alpha=0.2)(x)
-			x = BatchNormalization(axis=chanDim)(x)
+        # loop over our number of filters again, but this time in
+        # reverse order
+        for f in filters[::-1]:
+            # apply a CONV_TRANSPOSE => RELU => BN operation
+            x = Conv2DTranspose(f, (3, 3), strides=2,
+                padding="same")(x)
+            x = LeakyReLU(alpha=0.2)(x)
+            x = BatchNormalization(axis=chanDim)(x)
 
-		# apply a single CONV_TRANSPOSE layer used to recover the
-		# original depth of the image
-		x = Conv2DTranspose(depth, (3, 3), padding="same")(x)
-		outputs = Activation("sigmoid")(x)
+        # apply a single CONV_TRANSPOSE layer used to recover the
+        # original depth of the image
+        x = Conv2DTranspose(depth, (3, 3), padding="same")(x)
+        outputs = Activation("sigmoid")(x)
 
-		# build the decoder model
-		decoder = Model(latentInputs, outputs, name="decoder")
+        # build the decoder model
+        decoder = Model(latentInputs, outputs, name="decoder")
 
-		# our autoencoder is the encoder + decoder
-		autoencoder = Model(inputs, decoder(encoder(inputs)),
-			name="autoencoder")
+        # our autoencoder is the encoder + decoder
+        autoencoder = Model(inputs, decoder(encoder(inputs)),
+            name="autoencoder")
 
-		# return a 3-tuple of the encoder, decoder, and autoencoder
-		return (encoder, decoder, autoencoder)
+        # return a 3-tuple of the encoder, decoder, and autoencoder
+        return (encoder, decoder, autoencoder)
 ```
 
-这里，我们采用潜在的输入，并使用完全连接的层将其重塑为 3D 体积(即，图像数据)。
+这里，我们采用潜在的输入，并使用完全连接的层将其重塑为 3D 体积（即，图像数据）。
 
 我们再次循环我们的过滤器，但是以相反的顺序，应用一系列的`CONV_TRANSPOSE => RELU => BN`层。`CONV_TRANSPOSE`层的目的是将体积大小增加回原始图像的空间尺寸。
 
@@ -249,7 +251,7 @@ class ConvAutoencoder:
 
 随着我们的 autoencoder 的实现，我们现在准备继续我们的训练脚本。
 
-打开项目目录中的`train_unsupervised_autoencoder.py`文件，并插入以下代码:
+打开项目目录中的`train_unsupervised_autoencoder.py`文件，并插入以下代码：
 
 ```py
 # set the matplotlib backend so figures can be saved in the background
@@ -271,7 +273,10 @@ import cv2
 
 导入包括我们的`ConvAutoencoder`、数据集`mnist`的实现，以及一些来自 TensorFlow、scikit-learn 和 OpenCV 的导入。
 
-假设我们正在执行*无监督学习，*接下来我们将定义一个函数来构建一个无监督数据集:
+假设我们正在执行*无监督学习，*接下来我们将定义一个函数来构建一个无监督数据集：
+
+
+
 
 ```py
 def build_unsupervised_dataset(data, labels, validLabel=1,
@@ -313,13 +318,13 @@ def build_unsupervised_dataset(data, labels, validLabel=1,
 
 `contam`百分比用于帮助我们采样和选择异常数据点。
 
-从我们的一组`labels`(并使用有效标签)，我们生成一个列表`validIdxs` ( **第 22 行**)。完全相同的过程适用于抓取`anomalyIdxs` ( **线 23** )。然后，我们继续随机`shuffle`索引(**第 26 行和第 27 行**)。
+从我们的一组`labels`(并使用有效标签)，我们生成一个列表`validIdxs` (**第 22 行**)。完全相同的过程适用于抓取`anomalyIdxs` (**线 23**)。然后，我们继续随机`shuffle`索引(**第 26 行和第 27 行**)。
 
-考虑到我们的异常污染百分比，我们减少了我们的`anomalyIdxs` ( **行 30 和 31** )。
+考虑到我们的异常污染百分比，我们减少了我们的`anomalyIdxs` (**行 30 和 31**)。
 
 **第 35 行和第 36 行**然后构建两组图像:(1)有效图像和(2)异常图像。
 
-这些列表中的每一个被堆叠以形成单个数据矩阵，然后被混洗并返回(**行 40-45** )。**注意到*标签被有意丢弃，*有效地使我们的数据集为*无监督学习做好准备。***
+这些列表中的每一个被堆叠以形成单个数据矩阵，然后被混洗并返回(**行 40-45**)。**注意到*标签被有意丢弃，*有效地使我们的数据集为*无监督学习做好准备。***
 
 我们的下一个功能将帮助我们可视化无监督自动编码器做出的预测:
 
@@ -371,8 +376,11 @@ args = vars(ap.parse_args())
 我们的函数接受[四个命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)，它们都是输出文件路径:
 
 *   `--dataset`:定义输出数据集文件的路径
+
 *   `--model`:指定输出训练自动编码器的路径
+
 *   `--vis`:指定输出可视化文件路径的*可选*参数。默认情况下，我将这个文件命名为`recon_vis.png`；但是，欢迎您用不同的路径和文件名覆盖它
+
 *   `--plot` : *可选的*表示输出训练历史图的路径。默认情况下，该图将在当前工作目录中被命名为`plot.png`
 
 现在，我们准备好了用于训练的数据:
@@ -441,7 +449,7 @@ vis = visualize_predictions(decoded, testX)
 cv2.imwrite(args["vis"], vis)
 ```
 
-我们用`Adam`优化器构建我们的`autoencoder`，用均方差`loss` ( **第 111-113 行**)构建`compile`。
+我们用`Adam`优化器构建我们的`autoencoder`，用均方差`loss` (**第 111-113 行**)构建`compile`。
 
 **第 116-120 行**使用 TensorFlow/Keras 启动培训程序。我们的自动编码器将尝试学习如何重建原始输入图像。不容易重建的图像将具有*大的损失值。*
 
@@ -476,8 +484,10 @@ autoencoder.save(args["model"], save_format="h5")
 最后，我们:
 
 *   绘制我们的训练历史损失曲线，并将结果图导出到磁盘(**行 131-140** )
-*   将我们无监督的采样 MNIST 数据集序列化为 Python pickle 文件存储到磁盘，这样我们就可以用它来发现`find_anomalies.py`脚本中的异常(**第 144-146 行**
-*   救救我们训练有素的`autoencoder` ( **第 150 行**)
+
+*   将我们无监督的采样 MNIST 数据集序列化为 Python pickle 文件存储到磁盘，这样我们就可以用它来发现`find_anomalies.py`脚本中的异常(**第 144-146 行**)
+
+*   救救我们训练有素的`autoencoder` (**第 150 行**)
 
 开发无监督的自动编码器训练脚本的精彩工作。
 
@@ -486,6 +496,8 @@ autoencoder.save(args["model"], save_format="h5")
 为了训练我们的异常检测器，请确保使用本教程的 ***“下载”*** 部分下载源代码。
 
 从那里，启动一个终端并执行以下命令:
+
+
 
 ```py
 $ python train_unsupervised_autoencoder.py \
@@ -542,12 +554,12 @@ autoencoder.model	images.pickle
 
 在下一节中，您将需要这些文件。
 
-### 使用 autoencoder 实现我们的脚本来发现异常/异常值
+## 使用 autoencoder 实现我们的脚本来发现异常/异常值
 
 我们现在的目标是:
 
 1.  以我们预先训练的自动编码器为例
-2.  使用它进行预测(即，重建数据集中的数字)
+2.  使用它进行预测（即，重建数据集中的数字）
 3.  测量原始输入图像和重建图像之间的 MSE
 4.  计算 MSE 的分位数，并使用这些分位数来识别异常值和异常值
 
@@ -578,7 +590,7 @@ args = vars(ap.parse_args())
 *   `--model`:我们训练有素的自动编码器路径
 *   `--quantile`:识别异常值的第 *q* 个分位数
 
-从这里，我们将(1)加载我们的自动编码器和数据，以及(2)进行预测:
+从这里，我们将（1）加载我们的自动编码器和数据，以及（2）进行预测:
 
 ```py
 # load the model and image data from disk
@@ -602,7 +614,7 @@ for (image, recon) in zip(images, decoded):
 
 **第 20 行和第 21 行**从磁盘加载`autoencoder`和`images`数据。
 
-然后，我们通过我们的`autoencoder`传递`images`的集合，以进行预测并尝试重建输入(**第 25 行**)。
+然后，我们通过我们的`autoencoder`传递`images`的集合，以进行预测并尝试重建输入（**第 25 行**）。
 
 在原始和重建图像上循环，**行 30-34** 计算地面实况和重建图像之间的均方误差，建立`errors`的列表。
 
@@ -653,7 +665,7 @@ cv2.waitKey(0)
 
 在循环内部，我们并排排列每个`original`和`recon`图像，将所有结果垂直堆叠为一个`outputs`图像。**第 66 和 67 行**显示结果图像。
 
-### 具有深度学习结果的异常检测
+## 具有深度学习结果的异常检测
 
 我们现在准备使用深度学习和我们训练的 Keras/TensorFlow 模型来检测我们数据集中的异常。
 
@@ -673,7 +685,7 @@ MSE 阈值约为 0.0286，对应于 99.9%的分位数，我们的自动编码器
 
 **Figure 7:** Shown are anomalies that have been detected from reconstructing data with a Keras-based autoencoder.
 
-尽管自动编码器仅在 MNIST 数据集(总共 67 个样本)的所有`3`数字中的 1%上被训练，但在给定有限数据的情况下，自动编码器在重建它们方面做得非常好— **,但我们可以看到这些重建的 MSE 高于其他重建。**
+尽管自动编码器仅在 MNIST 数据集（总共 67 个样本）的所有`3`数字中的 1%上被训练，但在给定有限数据的情况下，自动编码器在重建它们方面做得非常好— **,但我们可以看到这些重建的 MSE 高于其他重建。**
 
 此外，被错误标记为异常值的`1`数字也可能被认为是可疑的。
 
@@ -681,7 +693,7 @@ MSE 阈值约为 0.0286，对应于 99.9%的分位数，我们的自动编码器
 
 正确标记但表明深度神经网络架构存在问题的图像应该表示值得进一步探索的图像子类——自动编码器可以帮助您发现这些异常子类。
 
-### 我的自动编码器异常检测精度不够好。我该怎么办？
+## 我的自动编码器异常检测精度不够好。我该怎么办？
 
 [![](img/1c37ecee466c4ea598396e8cc3ed3b7b.png)](https://pyimagesearch.com/wp-content/uploads/2020/03/autoencoder_anomaly_detection_example.jpg)
 
@@ -715,4 +727,4 @@ MSE 阈值约为 0.0286，对应于 99.9%的分位数，我们的自动编码器
 
 如果你喜欢这个基于深度学习的异常检测教程，请在评论中告诉我！你的反馈有助于指导我将来写什么教程。
 
-**要下载这篇博文的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***
+**要下载这篇博文的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），*只需在下面的表格中输入您的电子邮件地址！***

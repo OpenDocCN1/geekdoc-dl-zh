@@ -1,3 +1,5 @@
+
+
 # 人工智能能帮助重型卡车制造业开发新的设计吗？
 
 > 原文：<https://pub.towardsai.net/can-artificial-intelligence-help-to-unlock-new-designs-for-the-heavy-trucks-manufacturing-industry-635058476e43?source=collection_archive---------3----------------------->
@@ -28,7 +30,7 @@
 
 这张图片是由人工智能创作的——来源:[我的稳定扩散作品](https://www.instagram.com/mystablediffusioncreations/)
 
-# 人工智能和新的设计机会
+## 人工智能和新的设计机会
 
 人工智能可以帮助设计师了解消费者对他们设计的反应。它还能洞察消费者对汽车的需求。
 
@@ -46,7 +48,7 @@
 
 这张图片是由人工智能创作的——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 人工智能和设计师之间的新关系
+## 人工智能和设计师之间的新关系
 
 设计师总是寻求产生新想法和探索新领域的方法。然而，他们不能探索所有可能的途径。
 
@@ -66,7 +68,7 @@
 
 这张图片是由人工智能创作的——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 有哪些挑战？
+## 有哪些挑战？
 
 重型卡车制造业面临的一些主要挑战是，卡车的设计通常基于特定应用的需要，并且没有通用的设计。
 
@@ -87,7 +89,7 @@
 
 这张图片是由人工智能创作的——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 最后几句话…
+## 最后几句话…
 
 正如我们所见，在汽车制造业中使用人工智能已经成为过去几年的热门话题。
 
@@ -97,7 +99,7 @@
 
 > “人工智能设计将让创意人员专注于他们的实际工作。”—苹果首席执行官蒂姆·库克
 
-# 你可能想读的其他文章。
+## 你可能想读的其他文章。
 
 *   [**快速浏览稳定扩散开源架构的引擎盖下。**](https://medium.com/codex/a-quick-look-under-the-hood-of-stable-diffusion-open-source-architecture-2f07fc1e729)
 *   [**我们正在见证人工智能的下一次进化吗？**](/are-we-witnessing-the-next-evolution-of-artificial-intelligence-264f251ea06d)
@@ -105,7 +107,7 @@
 *   [**这 9 篇研究论文正在改变我今年对人工智能的看法。**](https://medium.com/illumination/these-9-research-papers-are-changing-how-i-see-artificial-intelligence-this-year-cd8ba548f785)
 *   [**5 个非常实用的方法人工智能可以帮助提高你公司的生产力**](/5-very-practical-ways-ai-can-help-to-improve-your-companys-productivity-f4d5dcd0b30c)
 
-# 链接和参考资料，以了解更多信息…
+## 链接和参考资料，以了解更多信息…
 
 *   模块 2 Art.pdf 的类别——艺术欣赏..
 *   人工智能研究如何重塑视频会议。
@@ -115,7 +117,7 @@
 *   [以下是休斯顿雇主需要知道的关于使用人工的事情…](https://houston.innovationmap.com/amdrews-kurth-ai-hiring-guest-column-2653687693.html)
 *   [来自黑人艺术家 2022 |战略家](https://nymag.com/strategist/article/wall-art-from-black-artists.html)的 31 件墙壁艺术作品。
 
-# 你愿意支持我吗？
+## 你愿意支持我吗？
 
 *为了获得无限的故事，你也可以考虑* [*注册*](https://medium.com/@jairribeiro/membership) *成为中等会员，只需 5 美元。另外，如果你* [*使用我的链接注册*](https://medium.com/@jairribeiro/membership) *，我会收到一小笔佣金(不需要你额外付费)。*
 
@@ -124,3 +126,4 @@
 ### 阅读我分享的每一个故事(以及媒体上成千上万的其他作者)。你的会员费直接支持其他…
 
 medium.com](https://medium.com/@jairribeiro/membership)
+

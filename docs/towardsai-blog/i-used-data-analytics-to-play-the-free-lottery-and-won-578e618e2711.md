@@ -1,3 +1,4 @@
+
 # 使用数据分析赢得彩票
 
 > 原文：<https://pub.towardsai.net/i-used-data-analytics-to-play-the-free-lottery-and-won-578e618e2711?source=collection_archive---------2----------------------->
@@ -44,11 +45,11 @@ Yotta 应用程序中每周中奖号码的手机截图示例
 
 使用 Tesseract OCR 引擎和 Python，我采取了以下步骤将数字提取到数据框中:
 
-1.  已将图像转换为灰度。
-2.  对图像应用开放的形态学[变换](https://docs.opencv.org/master/d9/d61/tutorial_py_morphological_ops.html)。这使得提取具有噪声背景的字符变得更加容易。
-3.  将每个数字裁剪成自己的图像。
-4.  应用 OCR 从每个裁剪的图像中提取文本。
-5.  将每个文本转换为数字并存储在数据框中。
+1. 已将图像转换为灰度。
+2. 对图像应用开放的形态学[变换](https://docs.opencv.org/master/d9/d61/tutorial_py_morphological_ops.html)。这使得提取具有噪声背景的字符变得更加容易。
+3. 将每个数字裁剪成自己的图像。
+4. 应用 OCR 从每个裁剪的图像中提取文本。
+5. 将每个文本转换为数字并存储在数据框中。
 
 这是最终的数据框。
 
@@ -74,11 +75,9 @@ Yotta 应用程序中每周中奖号码的手机截图示例
 
 接下来，我根据观察到的一些趋势编写代码，有策略地为每张票选择号码。具体来说，对于每张彩票，程序会随机抽取相应的号码:
 
-> 1.正好 3 个高动量和 3 个低动量数字
-> 
-> 2.只有从未被选中的 Yotta Balls 号码
-> 
-> 3.与日常数字相比，约塔球必须是独一无二的
+> 1. 正好 3 个高动量和 3 个低动量数字
+> 2. 只有从未被选中的 Yotta Balls 号码
+> 3. 与日常数字相比，约塔球必须是独一无二的
 
 我称这种选择方式为:**动量策略**。剩下要做的唯一一件事就是运行代码，生成总共 500 张 2021 年 1 月 25 日至 1 月 31 日*这一周的门票。*
 
@@ -132,4 +131,5 @@ Yotta 仪表板演示—由作者制作
 [5] — [对 Yotta 储蓄的平均有效 APY 范围进行研究](https://www.asksebby.com/banking/yotta-savings-review)
 
 > 有关 Yotta Savings 的更多信息，请点击此处查看他们的网站[。](https://www.withyotta.com/)
+
 > 和[使用邀请代码**数据**注册](https://members.withyotta.com/register?code=DATA)，您将获得第一周的 100 张免费门票！

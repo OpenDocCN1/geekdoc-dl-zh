@@ -1,12 +1,12 @@
+
+
 # 2021 年十大人工智能公司
 
 > 原文：<https://pub.towardsai.net/10-biggest-ai-companies-2021-e89ab2ec8cea?source=collection_archive---------1----------------------->
 
-## [技术](https://towardsai.net/p/category/technology)
+## 技术
 
 ## 2020 年人工智能专利冠军
-
-![](img/cf932e6748f8e8d8719f173291cafaf1.png)
 
 由作者创建的图像，使用图像许可证持有通过 [Envato 元素](https://elements.envato.com/photos)
 
@@ -25,8 +25,6 @@
 # 9.FANUC
 
 FANUC 于 1958 年在日本成立，现在是世界上最大的工业机器人制造商。正如你可能已经猜到的，机器学习可以帮助他们的客户做一些事情。
-
-![](img/e6e401d713e1fc005d08a820cf183521.png)
 
 FANUC 正在制作的机器人图像
 
@@ -70,8 +68,6 @@ Capital One 是第一家上榜的美国公司，成立仅 26 年。它一开始�
 
 虽然不是他们所有的人工智能实验都进行得很顺利，但我们可能会记得有一次他们意外地制造了一个纳粹推特机器人，他们做得对比做得差多了
 
-![](img/cb2bfa9e8fc6a706f7f2e064e78bb223.png)
-
 来自推特的截图
 
 在他们的 Azure 云中，他们提供你可能想要的所有服务，从图像分类到自然语言处理。他们与 OpenAI 的合作也显示了他们对该领域的承诺。
@@ -104,8 +100,6 @@ Alphabet 或者你可能知道的 Google 致力于让 AI 成为他们所有服�
 
 好吧，有一次他们称某人为大猩猩，但除此之外，他们对负责任的人工智能的承诺已经奏效，他们是这个领域的领导者之一。
 
-![](img/b273ccbe0a0d88680a6cd1590a8c45cd.png)
-
 截图自 Cnet
 
 没有几天没有伟大的新发明形成谷歌实验室，他们给我们带来了谷歌助手和张量流。他们的云充满了人工智能服务，他们开始用数万亿的参数训练模型。
@@ -129,3 +123,4 @@ Alphabet 或者你可能知道的 Google 致力于让 AI 成为他们所有服�
 如果你喜欢这篇文章，我会很高兴在 Twitter 或 LinkedIn 上联系你。
 
 一定要看看我的 [YouTube](https://www.youtube.com/channel/UCHD5o0P16usdF00-ZQVcFog?view_as=subscriber) 频道，我每周都会在那里发布新视频。
+

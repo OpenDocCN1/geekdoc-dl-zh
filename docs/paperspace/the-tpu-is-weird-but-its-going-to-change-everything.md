@@ -1,3 +1,4 @@
+
 # 动手操作 Google TPUv2
 
 > 原文：<https://blog.paperspace.com/the-tpu-is-weird-but-its-going-to-change-everything/>
@@ -21,7 +22,9 @@ TPUv2 在几个方面不同于传统的 GPU。每个芯片实际上结合了 4 �
 也就是说，有几个关键限制值得注意:
 
 *   TPU 目前只支持 TensorFlow，尽管还有[工作正在进行以支持 PyTorch](https://twitter.com/soumithchintala/status/963072442510974977?lang=en) 。
+
 *   TPU 很贵。节点本身为 6.50 美元/小时，您还需要一个计算节点来连接它，因此实际上您正在考虑使用 TPU 时为 7.00 美元/小时。也就是说，凭借出色的性能，在正常的性价比范围内，它实际上可能比其他 GPU 选项更具成本效益。
+
 *   它还没有完全公开。这可能会很快改变，但就目前情况来看，你仍然需要申请成为测试计划的一部分，才能获得 TPU。
 
 ## TPU 存储模型
@@ -36,7 +39,7 @@ TPU 存储访问与 GPU 完全不同。TPU 目前利用分布式 Tensorflow 框�
 
 在 TPU 上，在“计算节点”上运行任何代码都被认为是次优的——理想情况下，您可以使用 [XLA(加速线性代数)架构](https://www.tensorflow.org/performance/xla/)将尽可能多的 TensorFlow 代码编译成可执行单元。这需要对大多数现有代码进行轻微的修改，以使用一些核心张量流算法的 TPU 特定版本。反过来，这些 TPU 特有的例程需要使用谷歌云存储中的数据源和接收器来运行。
 
-对于 TPU 的梯度访问，我们会自动为您的机器学习作业自动提供一块谷歌云存储。在 TPU 张量流作业中，输入数据流位置通常称为 dataflow_dir，输出位置为 model_dir。在训练作业完成时，TPU 输出被自动加载到可通过网络访问的工件目录中，以供下载和浏览。
+对于 TPU 的梯度访问，我们会自动为您的机器学习作业自动提供一块谷歌云存储。在 TPU 张量流作业中，输入数据流位置通常称为`dataflow_dir`，输出位置为`model_dir`。在训练作业完成时，TPU 输出被自动加载到可通过网络访问的工件目录中，以供下载和浏览。
 
 ## 作为网络设备的 TPU
 
@@ -82,6 +85,7 @@ my_tpu_estimator = tf.contrib.tpu.TPUEstimator(
 `paperspace jobs create --machineType TPU --container gcr.io/tensorflow/tensorflow:1.6.0 --command “python main.py”`
 
 如果您转到控制台，您将看到生成的作业和日志:
+
 ![](img/b0c33faab844a08ee42cf1caa1ea7f8a.png)
 
 就是这样！你在 TPU 执行任务。想试试更先进的型号吗？检查[我们在 TPU 上培训 Resnet-50 的回购](https://github.com/Paperspace/tpu-resnet)

@@ -1,9 +1,8 @@
-# 14.2 序列到序列注意力
 
 # 14.2 序列到序列注意力
 
 ```
- # Original code from
+# Original code from
 # https://github.com/spro/practical-pytorch/blob/master/seq2seq-translation/seq2seq-translation.ipynb
 
 #import matplotlib.pyplot as plt

@@ -1,3 +1,4 @@
+
 # 用于数据科学的五个很酷的 Python 库
 
 > 原文：<https://pub.towardsai.net/five-cool-python-libraries-for-data-science-7f1fce402b90?source=collection_archive---------0----------------------->
@@ -41,7 +42,7 @@ print(numerize(‘Three hundred billion’))
 
 # 2.米辛戈
 
-在现实世界的数据集中寻找缺失值是很普遍的。我们需要在输入前了解缺失值。Missingo 提供了一种快速而有用的方法来可视化缺失的值。
+在现实世界的数据集中寻找缺失值是很普遍的。我们需要在输入前了解缺失值。`Missingo` 提供了一种快速而有用的方法来可视化缺失的值。
 
 ## 装置
 
@@ -61,7 +62,7 @@ data.isnull().sum()
 
 ![](img/0b2671d3574daa1304319719604c8730.png)
 
-虚拟数据集有 11 行和 4 列。Min、Temp 和 city 变量中缺少值。我们可以用条形图和矩阵来形象化。它还支持热图，树状图。更多细节请查看这个 [Github 库](https://github.com/ResidentMario/missingno)。
+虚拟数据集有 11 行和 4 列。`Min`、`Temp` 和 `city` 变量中缺少值。我们可以用条形图和矩阵来形象化。它还支持热图，树状图。更多细节请查看这个 [Github 库](https://github.com/ResidentMario/missingno)。
 
 ```
 #Visualizing using missingoprint(“Visualizing missing value using bar graph”)
@@ -73,11 +74,11 @@ mi.matrix(data, figsize = (10,5) )
 
 ![](img/f98bda6b5db0beb57ab84606bfb42db4.png)![](img/2719167d37641468e0ac9faf66a6adf8.png)
 
-我们可以从上面的条形图和矩阵中看到 temp、min 和 city 中缺少的值。
+我们可以从上面的条形图和矩阵中看到 `temp`、`min` 和 `city` 中缺少的值。
 
 # 3.骗子
 
-我们可能会遇到这样的情况，我们需要生成一些测试数据或者在我们的分析中使用一些虚拟数据。获得虚拟数据的一种方法是使用 Faker 库。这将在你需要的时候很快为你生成假数据。
+我们可能会遇到这样的情况，我们需要生成一些测试数据或者在我们的分析中使用一些虚拟数据。获得虚拟数据的一种方法是使用 `Faker` 库。这将在你需要的时候很快为你生成假数据。
 
 ## 装置
 
@@ -166,7 +167,7 @@ convert_emoticons(text)
 
 # 5.图表化
 
-Chartify 是一个可视化库，旨在让数据科学家尽可能容易地创建图表。与其他工具相比，它具有用户友好的语法和一致的数据格式。创建漂亮快速的图表花费的时间更少。这是由 Spotify 实验室开发的。
+`Chartify` 是一个可视化库，旨在让数据科学家尽可能容易地创建图表。与其他工具相比，它具有用户友好的语法和一致的数据格式。创建漂亮快速的图表花费的时间更少。这是由 Spotify 实验室开发的。
 
 这里，我只展示条形图。**更多详情和图表，请查看本** [**文档**](https://chartify.readthedocs.io/en/latest/) **和** [**笔记本**](https://github.com/spotify/chartify/blob/master/examples/Examples.ipynb)
 

@@ -1,3 +1,5 @@
+
+
 # 我们应该如何检测和处理异常值？
 
 > 原文：<https://pub.towardsai.net/outlier-detection-and-treatment-9a9f41df0fb2?source=collection_archive---------2----------------------->
@@ -28,7 +30,7 @@
 
 medium.com](https://medium.com/@gowthamsr37/pattern-programming-in-python-23d5af04211e) 
 
-如果我们正在构建一个线性回归模型，该模型具有独立特征、**、**和非独立特征、**、【得分】、**，如果数据的分布如下所示，那么该模型将表现良好。
+如果我们正在构建一个线性回归模型，该模型具有独立特征、**、**和非独立特征、**【得分】**，如果数据的分布如下所示，那么该模型将表现良好。
 
 ![](img/de570123cf3e083d639196cf9a78081d.png)![](img/eaf80661c7f3353a686c7feb1c9302bc.png)
 
@@ -294,9 +296,10 @@ upper limit:  74.7857900583366**
 
 ### 基于协同过滤和流行度过滤的机器学习推荐方案
 
-pub.towardsai.net](/step-by-step-approach-to-building-a-recommendation-system-a65be5a54045) 
 
-## 整理
+
+
+# 整理
 
 在这种方法中，我们可以删除最小和最大限制之外的所有数据点。
 
@@ -317,7 +320,7 @@ sns.boxplot(df_new['Height'])
 
 ![](img/bba7037bd4acd0c06155233806746db3.png)
 
-## 封顶(也称为 Winsorization)
+## 封顶（也称为 Winsorization）
 
 在这种方法中，异常数据点以最高或最低值为上限，如下所示。
 

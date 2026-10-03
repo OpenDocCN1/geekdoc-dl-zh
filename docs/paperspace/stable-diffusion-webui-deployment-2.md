@@ -1,24 +1,26 @@
-# 从渐变部署运行稳定扩散 Web UI 第 2 部分:更新容器以访问新功能
+
+
+# 从渐变部署运行稳定扩散 Web UI 第 2 部分：更新容器以访问新功能
 
 > 原文：<https://blog.paperspace.com/stable-diffusion-webui-deployment-2/>
 
-[上个月](https://blog.paperspace.com/stable-diffusion-webui-deployment/)，我们讨论了 AUTOMATIC1111 的[稳定扩散 Web UI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) 和稳定扩散开源社区的其他贡献者的一些主要功能。Web UI 是一个流行的 [Gradio](https://gradio.app/) web 应用程序，它允许用户从任何主要的稳定扩散管道生成图像，包括图像到图像、文本到图像等等，并且还提供工具，其中许多工具是自上一篇文章以来添加的，包括训练文本反转嵌入和超网络、用 GFPGAN 和 CodeFormer 升级照片，以及添加扩展。
+[上个月](https://blog.paperspace.com/stable-diffusion-webui-deployment/)，我们讨论了 `AUTOMATIC1111` 的[稳定扩散 Web UI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) 和稳定扩散开源社区的其他贡献者的一些主要功能。Web UI 是一个流行的 [Gradio](https://gradio.app/) web 应用程序，它允许用户从任何主要的稳定扩散管道生成图像，包括图像到图像、文本到图像等等，并且还提供工具，其中许多工具是自上一篇文章以来添加的，包括训练文本反转嵌入和超网络、用 `GFPGAN` 和 `CodeFormer` 升级照片，以及添加扩展。
 
 在本文中，我们将从另一个角度看一下 11 月底的 Web UI。首先，我们将逐步完成从 Paperspace 渐变部署中快速、轻松地启动 Web UI 的步骤。然后，我们将分解一些最好的扩展和新功能，并通过工作示例展示它们可以为您的工作流添加什么。
 
-# 从渐变部署启动 Web UI
+## 从渐变部署启动 Web UI
 
-有两种方法可以从渐变中运行 Web UI:在渐变笔记本中或从渐变部署中。可以通过创建一个选择了稳定扩散运行时的笔记本来访问笔记本版本的部署。然后，我们可以将稳定的扩散 v1-5 模型公共文件挂载到我们的笔记本上，并启动 Web UI。
+有两种方法可以从渐变中运行 Web UI：在渐变笔记本中或从渐变部署中。可以通过创建一个选择了稳定扩散运行时的笔记本来访问笔记本版本的部署。然后，我们可以将稳定的扩散 v1-5 模型公共文件挂载到我们的笔记本上，并启动 Web UI。
 
-如果我们想要运行一个部署，我们需要一个合适的 Docker 容器，其中包含运行应用程序所需的所有先决组件和包。在下一节中，我们将浏览用于创建该容器的 Dockerfile 文件。如果我们想在将来更新容器，我们可以使用这个 Dockerfile 文件，使用 Web UI 的最新更新来创建容器的新版本。
+如果我们想要运行一个部署，我们需要一个合适的 Docker 容器，其中包含运行应用程序所需的所有先决组件和包。在下一节中，我们将浏览用于创建该容器的 `Dockerfile` 文件。如果我们想在将来更新容器，我们可以使用这个 `Dockerfile` 文件，使用 Web UI 的最新更新来创建容器的新版本。
 
 第一部分将回顾前一篇文章中描述的设置过程，但是该过程的重大更新使得我们有必要在深入研究如何使用扩展之前重新回顾一下。
 
-## 文档文件
+### 文档文件
 
-让我们从我们将要托管 Web UI 的容器开始。它包含了我们运行稳定扩散所需要的许多包，尽管为了简单起见，其他包实际上是在发布时安装的。Web UI 中包含的`launch.py`脚本自动化了很多过程，但是我们仍然需要将环境设置到最小。
+让我们从我们将要托管 Web UI 的容器开始。它包含了我们运行稳定扩散所需要的许多包，尽管为了简单起见，其他包实际上是在发布时安装的。Web UI 中包含的 `launch.py` 脚本自动化了很多过程，但是我们仍然需要将环境设置到最小。
 
-以下是 docker 文件中的示例代码:
+以下是 docker 文件中的示例代码：
 
 ```py
 # Paperspace base container as our baseline
@@ -54,11 +56,11 @@ RUN git clone https://github.com/TencentARC/GFPGAN.git /repositories/GFPGAN
 EXPOSE 7860
 ```
 
-> 请注意，此容器的另一个版本具有相同的 Dockerfile，但没有安装和下载模型检查点的 aria2。这个容器小得多。我们将在后面的部分更详细地讨论如何使用它。
+> 请注意，此容器的另一个版本具有相同的 `Dockerfile`，但没有安装和下载模型检查点的 `aria2`。这个容器小得多。我们将在后面的部分更详细地讨论如何使用它。
 
-## 更新 Web UI 部署容器
+### 更新 Web UI 部署容器
 
-如果我们想要创建这个容器的更新版本，我们可以简单地用这个 Docker 文件重新运行 Docker build 命令。然后，它会在新的容器中为我们提供最新版本的 Web UI。然后可以上传到 Dockerhub，在那里 Gradient 可以将它用于笔记本、工作流和部署。
+如果我们想要创建这个容器的更新版本，我们可以简单地用这个 Docker 文件重新运行 `docker build` 命令。然后，它会在新的容器中为我们提供最新版本的 Web UI。然后可以上传到 `Dockerhub`，在那里 Gradient 可以将它用于笔记本、工作流和部署。
 
 要运行这个过程，我们可以在自己的终端中使用下面的代码片段。
 
@@ -73,7 +75,7 @@ docker push <your account>/stable-diffusion-webui-deployment:<tag>
 
 Paperspace 将努力自己定期更新容器，所以请回到我们的项目页面查看更新。
 
-## 加快 Web 用户界面的渐变部署
+### 加快 Web 用户界面的渐变部署
 
 既然我们已经看到了容器中的内容，我们可以看看稳定扩散 Web UI 的渐变部署的步骤。到本节结束时，用户应该能够根据需要使用自己的定制模型和嵌入来运行自己的 Web UI 容器。
 
@@ -87,13 +89,13 @@ The Deployments tab
 
 Sample set up for the Deployment in the Console
 
-接下来，点击“创建”按钮打开创建页面。这是我们可以为部署填写信息规范的地方。适当地命名部署。我们选择了‘稳定扩散 Web UI 部署’。
+接下来，点击“创建”按钮打开创建页面。这是我们可以为部署填写信息规范的地方。适当地命名部署。我们选择了“稳定扩散 Web UI 部署”。
 
-然后，我们可以为我们的机器选择一个 GPU 选项。我们的建议是 A4000 或 A5000，因为它们的性价比非常高。[有关选择 GPU 的更多信息，请参见我们对 Paperspace GPU 定价的评论。](https://blog.paperspace.com/best-gpu-paperspace-2022/)
+然后，我们可以为我们的机器选择一个 GPU 选项。我们的建议是 `A4000` 或 `A5000`，因为它们的性价比非常高。[有关选择 GPU 的更多信息，请参见我们对 Paperspace GPU 定价的评论。](https://blog.paperspace.com/best-gpu-paperspace-2022/)
 
-在这一部分，我们可以开始为我们的部署做更多的定制选择。这个容器现在有两个版本:一个预先下载了预先训练好的 v1-5 模型，另一个假设模型作为模型工件上传到 Paperspace。在下一节中，我们将看看如何使用模型工件来运行带有我们自己上传的模型文件的 Web UI，使我们能够访问类似于 [Dreambooth](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-1/) 模型或者[文本反转嵌入](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-part-2-textual-inversion/)的东西。现在，我们将使用`paperspace/stable-diffusion-webui-deployment:v1.1-model-included`。这个容器带有已经下载的[v1-5-pruned-email only . ckpt](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.ckpt)。
+在这一部分，我们可以开始为我们的部署做更多的定制选择。这个容器现在有两个版本：一个预先下载了预先训练好的 v1-5 模型，另一个假设模型作为模型工件上传到 Paperspace。在下一节中，我们将看看如何使用模型工件来运行带有我们自己上传的模型文件的 Web UI，使我们能够访问类似于 [Dreambooth](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-1/) 模型或者[文本反转嵌入](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-part-2-textual-inversion/)的东西。现在，我们将使用 `paperspace/stable-diffusion-webui-deployment:v1.1-model-included`。这个容器带有已经下载的 [v1-5-pruned-emaonly.ckpt](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.ckpt)。
 
-最后，我们将我们的端口设置为暴露的“7860”，并在启动时输入命令来启动 Web UI:
+最后，我们将我们的端口设置为暴露的 `7860`，并在启动时输入命令来启动 Web UI：
 
 `python launch.py --listen --autolaunch --enable-insecure-extension-access --port 7860`
 
@@ -101,7 +103,7 @@ Sample set up for the Deployment in the Console
 
 Click the Endpoint URI to open the Web UI in your browser
 
-这是完整的规范:
+这是完整的规范：
 
 ```py
 image: paperspace/stable-diffusion-webui-deployment:v1.1-model-included
@@ -119,22 +121,22 @@ resources:
   instanceType: A4000
 ```
 
-然后我们可以点击 Deploy 来启动容器和应用程序。这大约需要 2 分钟的启动时间，可以通过单击“部署详细信息”页面中的 API 端点链接来访问。
+然后我们可以点击 `Deploy` 来启动容器和应用程序。这大约需要 2 分钟的启动时间，可以通过单击“部署详细信息”页面中的 API 端点链接来访问。
 
 ![](img/67738d76322ef9cd6f3142e178302b29.png)
 
-如果一切启动成功，当你进入链接时，会看到稳定扩散 Web UI 的 txt2img“主页”,现在可以开始合成图像了！
+如果一切启动成功，当你进入链接时，会看到稳定扩散 Web UI 的 `txt2img` “主页”，现在可以开始合成图像了！
 
-### 备选方案:使用渐变 CLI 启动 Web UI 部署
+#### 备选方案：使用渐变 CLI 启动 Web UI 部署
 
-或者，我们可以使用渐变包从本地终端启动 Web UI。您可以安装软件包并使用下面的代码片段登录。您只需要在 API keys 选项卡的 team settings 页面中创建一个 API key，并在代码片段中提示的地方填充它。
+或者，我们可以使用渐变包从本地终端启动 Web UI。您可以安装软件包并使用下面的代码片段登录。您只需要在 `API keys` 选项卡的 `team settings` 页面中创建一个 API key，并在代码片段中提示的地方填充它。
 
 ```py
 pip install gradient
 gradient apiKey <your API key here>
 ```
 
-接下来，打开您的终端并导航到您可以工作的目录。然后，用`touch yaml.spec`创建一个新的 YAML 规格文件。然后在规范中填入以下内容:
+接下来，打开您的终端并导航到您可以工作的目录。然后，用 `touch yaml.spec` 创建一个新的 YAML 规格文件。然后在规范中填入以下内容：
 
 ```py
 image: paperspace/stable-diffusion-webui-deployment:v1.1-model-included
@@ -152,37 +154,37 @@ resources:
   instanceType: A4000
 ```
 
-最后，我们可以使用以下命令创建部署:
+最后，我们可以使用以下命令创建部署：
 
 `gradient deployments create --name [Deployment name] --projectId [your Project ID] --spec [path to your deployment spec file i.e. spec.yaml]`
 
-然后，当您使用完部署时，您可以通过返回到您的规范文件并将其更改为 0 个副本(规范的倒数第二行)来删除它。这将停止部署运行，但不会删除它。然后使用以下终端命令更新您的部署:
+然后，当您使用完部署时，您可以通过返回到您的规范文件并将其更改为 `0` 个副本（规范的倒数第二行）来删除它。这将停止部署运行，但不会删除它。然后使用以下终端命令更新您的部署：
 
 `gradient deployments update --id <your deployment id> --spec <path to updated spec>`
 
-## 使用上传的模型工件启动 Web UI
+### 使用上传的模型工件启动 Web UI
 
-容器`paperspace/stable-diffusion-webui-deployment:v1.1-model-included`有 11.24 GB 大。这在很大程度上是由于模型检查点，它仅占用大约 5 GB 的内存。
+容器 `paperspace/stable-diffusion-webui-deployment:v1.1-model-included` 有 11.24 GB 大。这在很大程度上是由于模型检查点，它仅占用大约 5 GB 的内存。
 
-为了改善容器大小的问题，我们还创建了一个没有下载模型的版本:`paperspace/stable-diffusion-webui-deployment:v1.1`。这个打火机容器被设计成连接到上传到 Gradient 的模型工件。
+为了改善容器大小的问题，我们还创建了一个没有下载模型的版本：`paperspace/stable-diffusion-webui-deployment:v1.1`。这个打火机容器被设计成连接到上传到 Gradient 的模型工件。
 
 ![](img/6408ae2e60a0aa58ecdb0862ec5c3e9e.png)
 
 Sample model upload page
 
-为此，我们需要首先上传一个模型检查点到我们正在工作的项目中。在渐变控制台中，导航到“模型”选项卡，然后单击“上传模型”。然后从您的本地机器上选择您的模型检查点(尽管 v2 目前不支持 Web UI ),并上传它。
+为此，我们需要首先上传一个模型检查点到我们正在工作的项目中。在渐变控制台中，导航到“模型”选项卡，然后单击“上传模型”。然后从您的本地机器上选择您的模型检查点（尽管 v2 目前不支持 Web UI），并上传它。
 
 ![](img/1763745aa51ccab8974e68c500ec1e91.png)
 
 Sample model details page
 
-现在，可以通过梯度部署或工作流使用顶部列出的 ID 值来访问上传的模型。我们只需要适当地修改我们的 YAML 规范来连接它们。从上图中我们可以看到，示例文件`v1-5-pruned-emaonly.ckpt`与 id `mo4a5gkc13ccrl`相关联，可以通过模型工件的名称在顶部找到。
+现在，可以通过梯度部署或工作流使用顶部列出的 ID 值来访问上传的模型。我们只需要适当地修改我们的 YAML 规范来连接它们。从上图中我们可以看到，示例文件 `v1-5-pruned-emaonly.ckpt` 与 id `mo4a5gkc13ccrl` 相关联，可以通过模型工件的名称在顶部找到。
 
-当我们将部署连接到这个工件时，它将自动使用这个 ID 作为子目录名，因此新文件被装载到`opt/<your model id>/`目录中。因此，当部署处于活动状态时，我们需要启动带有`--ckpt`标志的 Web UI 来获取这些名称。
+当我们将部署连接到这个工件时，它将自动使用这个 ID 作为子目录名，因此新文件被装载到 `opt/<your model id>/` 目录中。因此，当部署处于活动状态时，我们需要启动带有 `--ckpt` 标志的 Web UI 来获取这些名称。
 
-`opt/`可以在任何梯度部署的根目录中找到，所以我们可以使用这个新信息来推断检查点文件的位置:`../opt/mo4a5gkc13ccrl/v1-5-pruned-emaonly.ckpt`。
+`opt/` 可以在任何梯度部署的根目录中找到，所以我们可以使用这个新信息来推断检查点文件的位置：`../opt/mo4a5gkc13ccrl/v1-5-pruned-emaonly.ckpt`。
 
-除了 CMD 之外，我们还需要设置环境变量，并声明要连接的容器的文件 id 和路径。我们可以使用下面的示例 YAML 规范，通过填充缺少的值来启动带有任何上传的扩散模型的 Web UI。
+除了 `CMD` 之外，我们还需要设置环境变量，并声明要连接的容器的文件 id 和路径。我们可以使用下面的示例 YAML 规范，通过填充缺少的值来启动带有任何上传的扩散模型的 Web UI。
 
 ```py
 image: paperspace/stable-diffusion-webui-deployment:v1.1
@@ -213,19 +215,22 @@ resources:
   instanceType: A4000 # <-- we recommend the A4000 or A5000
 ```
 
-当输入到渐变部署创建页面时，我们将得到如下所示的内容:
+当输入到渐变部署创建页面时，我们将得到如下所示的内容：
 
 ![](img/586d401224cda4be0bd7ab2e055b08b7.png)
 
 我们必须正确地填充环境变量，这样才能工作，但是如果我们成功了，我们将会使用我们自己的模型文件部署一个 5 GB 的模型简化版本！
 
-# Web Ui 部署中的新特性
+## Web UI 部署中的新特性
 
 自从我们上次更新 Web UI 部署以来，在升级应用程序的各种功能方面已经取得了重大进展。由于强大的 Gradio 框架，它被证明是开源社区为稳定传播而开发的累积努力的一个非常有能力的吸收器。在本节中，我们将详细了解这些新特性。
 
-## 扩展ˌ扩张
+### 扩展
 
-如果在启动时应用了正确的命令行标志，Web UI 很早就具备了接收用户脚本的能力。这些用户脚本允许用户以重要的方式修改应用程序和扩展功能。为了简化这些脚本的使用并适应低代码用户,“扩展”标签被添加到 Web UI 中。这些扩展打包了来自社区的用户脚本，然后可以添加到 Web UI 上。这些工具从强大的插件和工具到对用户界面的有用编辑，再到风格灵感工具。这些扩展的一些示例包括但不限于:
+如果在启动时应用了正确的命令行标志，Web UI 很早就具备了接收用户脚本的能力。这些用户脚本允许用户以重要的方式修改应用程序和扩展功能。为了简化这些脚本的使用并适应低代码用户，“扩展”标签被添加到 Web UI 中。这些扩展打包了来自社区的用户脚本，然后可以添加到 Web UI 上。这些工具从强大的插件和工具到对用户界面的有用编辑，再到风格灵感工具。这些扩展的一些示例包括但不限于：
+
+
+
 
 #### [梦想小屋](https://github.com/d8ahazard/sd_dreambooth_extension)
 
@@ -262,8 +267,6 @@ Image Browser 插件可能是最有用的实用程序扩展，它允许用户在
 #### [研究艺术家](https://github.com/camenduru/stable-diffusion-webui-artists-to-study)
 
 <https://blog.paperspace.com/content/media/2022/12/Screen-Recording-2022-11-30-at-6.07.07-PM.mp4>
-
-
 
 除了上面提到的更多功能扩展，还有许多工具可以帮助用户从自己的工作中获得灵感。这方面的一个例子是 Artists to Study extension，它从大量不同的风格和美学中快速生成样本图像，以帮助用户决定使用哪种风格。
 

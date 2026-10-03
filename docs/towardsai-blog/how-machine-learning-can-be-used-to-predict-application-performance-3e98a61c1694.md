@@ -1,3 +1,4 @@
+
 # 机器学习如何用于预测应用程序性能
 
 > 原文：<https://pub.towardsai.net/how-machine-learning-can-be-used-to-predict-application-performance-3e98a61c1694?source=collection_archive---------3----------------------->
@@ -55,8 +56,11 @@
 在训练模型之前，我进行了基本的数据处理，以:
 
 1.  单独的目标列(即 csv _ tolerable)。
+
 2.  移除`duration_ms`,因为它决定 csv_tolerable。
+
 3.  填写缺失值(NaN => False)。
+
 4.  用一键编码转换分类变量。
 
 这是最终输入数据帧的样子。

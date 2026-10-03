@@ -1,25 +1,18 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:13
-
--->
 
 # 延迟隐式参数绑定：ezyang 的博客
 
 > 来源：[`blog.ezyang.com/2010/07/delaying-implicit-parameter-binding/`](http://blog.ezyang.com/2010/07/delaying-implicit-parameter-binding/)
 
-今天，我们将更详细地讨论丹·多尔在[周一的文章](http://blog.ezyang.com/2010/07/implicit-parameters-in-haskell/)评论中提到的动态绑定的一些要点。我们的第一步是巩固我们对延迟绑定的定义，如在惰性语言（使用 Reader 单子的 Haskell）和严格语言（使用有错误的元循环评估器的 Scheme）中所见。然后我们回到隐式参数，并问一个问题：隐式参数执行动态绑定吗？（忽略单型限制，[奥列格说不](http://okmij.org/ftp/Computation/dynamic-binding.html#implicit-parameter-neq-dynvar)，但在 GHC 可能存在 bug 的情况下，答案是肯定的。）最后，我们展示如何将隐式参数的方便性与 Reader 单子的显式性结合起来，使用奥列格在他的单子区域中使用的标准技巧。
+今天，我们将更详细地讨论丹·多尔在[周一的文章](http://blog.ezyang.com/2010/07/implicit-parameters-in-haskell/)评论中提到的动态绑定的一些要点。我们的第一步是巩固我们对延迟绑定的定义，如在惰性语言（使用 `Reader` 单子的 Haskell）和严格语言（使用有错误的元循环评估器的 Scheme）中所见。然后我们回到隐式参数，并问一个问题：隐式参数执行动态绑定吗？（忽略单型限制，[奥列格说不](http://okmij.org/ftp/Computation/dynamic-binding.html#implicit-parameter-neq-dynvar)，但在 GHC 可能存在 bug 的情况下，答案是肯定的。）最后，我们展示如何将隐式参数的方便性与 `Reader` 单子的显式性结合起来，使用奥列格在他的单子区域中使用的标准技巧。
 
 > *旁注.* 对于那些注意力不集中的人，要点是：使用隐式参数的表达式的类型确定了隐式参数绑定的时间。对于大多数项目，隐式参数往往会尽快解析，这并不是很动态；关闭单型限制将导致更加动态的行为。如果您只设置一次隐式参数并且不再更改它们，您将看不到太多差异。
 
-冒着听起来像是一个破碎的记录的风险，我想复习有关 Reader 单子的一个重要区别。在 Reader 单子中，以下两行之间存在很大的区别：
+冒着听起来像是一个破碎的记录的风险，我想复习有关 `Reader` 单子的一个重要区别。在 `Reader` 单子中，以下两行之间存在很大的区别：
 
 ```
 do { x <- ask; ... }
 let x = ask
-
 ```
 
 如果我们在`Reader r`单子中，第一个`x`将具有类型`r`，而第二个`x`将具有类型`Reader r r`；可以称第二个`x`为“延迟”，因为我们尚未使用`>>=`来查看谚语单子包装器并在其结果上采取行动。我们可以通过以下代码看到这意味着什么：
@@ -37,7 +30,6 @@ main = (`runReaderT` (2 :: Int)) $ do
     return m2
   z <- m3
   liftIO $ print z
-
 ```
 
 which outputs:
@@ -47,7 +39,6 @@ which outputs:
 2
 3
 2
-
 ```
 
 虽然我们通过调用`local`改变了底层环境，但原始的`x`保持不变，而当我们将`m`的值强制到`y`时，我们发现了新的环境。`m2`表现类似，但方向相反（在内部`ReaderT`声明，但采用外部`ReaderT`的值）。语义不同，因此语法也不同。
@@ -75,7 +66,6 @@ which outputs:
       (procedure-parameters procedure)
       arguments
       env)))
-
 ```
 
 这里是另一个版本的评估器：
@@ -99,7 +89,6 @@ which outputs:
       (procedure-parameters procedure)
       arguments
       (procedure-environment procedure))))
-
 ```
 
 如果你对 SICP 的知识有点生疏，在[查阅源代码](http://mitpress.mit.edu/sicp/full-text/book/book-Z-H-26.html#%_sec_4.1)之前，试着弄清楚哪个版本实现了词法作用域，哪个版本实现了动态作用域。
@@ -120,7 +109,6 @@ main = do
   let x = ?x
       m = ?x
   ...
-
 ```
 
 隐式参数的语法似乎没有任何区分`x`和`m`的内置语法。因此，人们必须要问，什么是默认行为，另外一种方法可以实现吗？
@@ -136,7 +124,6 @@ main =
          m = ?x
      in let ?x = 3 :: Int
         in print (x, m)
-
 ```
 
 `x`的类型是`Int`。回顾一下，`(?x :: t)`约束指示表达式使用该隐式变量。这怎么可能：当我们约定不使用隐式变量时，我们是否在非法地使用隐式变量？在这个困境中有一种解决办法：我们强制`?x`的值，并将其赋给`x`，这样我们就已经解析了`?x`，不需要在使用`x`的任何地方要求它。因此，*从表达式的类型约束中移除隐式变量会强制该表达式中的隐式变量。*
@@ -161,7 +148,6 @@ main =
                         m2 = ?x
                     in print (x, m) >> return m2
         print m3
-
 ```
 
 但是`m3`打印的是`3`而不是`2`！我们已经指定了完整的签名，正如我们应该做的那样：出了什么问题？
@@ -177,7 +163,6 @@ g = let ?x = 2 in h
 
 h :: (?x :: Int) => Int
 h = ?x
-
 ```
 
 `g` 是单态的：再怎么劝说，`?x` 也不会再次未绑定。
@@ -193,7 +178,6 @@ main =
                      f1 = \() -> ?x
                  in f1
      in print (f2 ())
-
 ```
 
 但我们发现当我们运行 `f2 ()` 时，签名再次变成了单态，时间点太早了。虽然在 Scheme 中，创建一个 thunk 起作用是因为动态绑定与 *执行模型* 密切相关，但在 Haskell 中，隐式参数由类型控制，而类型却不对。
@@ -209,14 +193,20 @@ main =
                      f1 = \() -> ?x
                  in f1
      in print (f2 ())
-
 ```
 
 以高阶等级的风格来说，这非常脆弱（最微小的触碰，比如一个 `id` 函数，可能使高阶特性消失）。Simon Peyton Jones 对此行为感到惊讶，所以不要对它太过依赖。
 
 这里有另一种获得“真正”动态绑定的方法，以及一个在我看来使绑定时机更加清晰的单子接口。它的模式是基于 Oleg 的 [单子区域](http://okmij.org/ftp/Haskell/regions.html)。
 
-```
+
+
+
+# Haskell 中隐式参数与单态性限制的交互
+
+## 代码示例
+
+```haskell
 {-# LANGUAGE ImplicitParams, NoMonomorphismRestriction,
    MultiParamTypeClasses, FlexibleInstances #-}
 
@@ -274,12 +264,13 @@ instance (Monad m) => LiftReader r m (ReaderT r1 (ReaderT r m)) where
 
 instance (Monad m) => LiftReader r m (ReaderT r2 (ReaderT r1 (ReaderT r m))) where
     askl = lift . askl
-
 ```
+
+## 机制说明
 
 这是一种混合方法：每次我们以 `ReaderT` 单子的形式添加新参数时，我们生成一个“标签”，这个标签允许我们回到那个单子（通过使用标签的类型来提升我们回到原始单子的方式）。然而，不是通过词法传递标签，而是将它们塞进隐式参数中。然后有一个定制的 `askl` 函数，它以标签作为参数，并返回对应于那个单子的环境。即使你用 `local` 改变环境，这个处理也能正常工作：
 
-```
+```haskell
 *Main> f
 2
 2
@@ -288,13 +279,14 @@ instance (Monad m) => LiftReader r m (ReaderT r2 (ReaderT r1 (ReaderT r m))) whe
 3
 4
 8
-
 ```
 
 更详细地解释这个机制可能是另一篇文章的主题；它非常方便且非常轻量级。
 
-*结论.* 如果你计划将隐式变量仅仅用作更接近程序顶部的可变静态变量，单态性限制是你的朋友。然而，为了安全起见，强制所有隐式参数。你不需要担心让隐式变量通过函数输出逃逸的困难。
+## 结论
+
+如果你计划将隐式变量仅仅用作更接近程序顶部的可变静态变量，单态性限制是你的朋友。然而，为了安全起见，强制所有隐式参数。你不需要担心让隐式变量通过函数输出逃逸的困难。
 
 如果你计划为更复杂的事情使用动态作用域，使用 [Oleg 风格的动态绑定](http://okmij.org/ftp/Computation/dynamic-binding.html#DDBinding) 并使用隐式参数作为传递标签的便捷方式可能更好。
 
-> *后记.* 或许解释单态性和隐式参数交互如此久，可能表明对两者的高级使用可能并非普通程序员的菜。
+> **后记.** 或许解释单态性和隐式参数交互如此久，可能表明对两者的高级使用可能并非普通程序员的菜。

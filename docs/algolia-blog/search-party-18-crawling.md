@@ -1,3 +1,4 @@
+
 # Algolia 搜索党-爬网
 
 > 原文：<https://www.algolia.com/blog/algolia/search-party-18-crawling/>
@@ -6,7 +7,7 @@
 
 人们倾向于认为抓取就是窃取他人的数据。虽然有些爬虫会这样做，但爬行本身只是从网站中提取内容的行为。动机通常是合法的，而不是非法的。在这次活动中，我们进行了三次精彩的演讲，介绍了抓取网页内容的不同方法，并讨论了开发爬虫时容易被忽略的一些挑战。
 
-## [](#the-challenges-of-crawling-the-web-%e2%80%94-and-how-to-overcome-them)抓取网页的挑战——以及如何克服它们
+## 抓取网页的挑战——以及如何克服它们
 
 [https://www.youtube.com/embed/VZ9F3xs5f64?feature=oembed](https://www.youtube.com/embed/VZ9F3xs5f64?feature=oembed)
 
@@ -20,7 +21,7 @@
 
 最后但同样重要的是，他做了一个关于 Algolia 如何管理安全问题的快速演示。尤其是在 Algolia 的服务器上执行客户编写的 javascript 而不暴露任何敏感数据时。
 
-## [](#writing-a-distributed-crawler-architecture)编写分布式爬虫架构
+## 编写分布式爬虫架构
 
 [https://www.youtube.com/embed/nYfSWMq6hqM?feature=oembed](https://www.youtube.com/embed/nYfSWMq6hqM?feature=oembed)
 
@@ -50,7 +51,7 @@
 
 第二部分关注的是长期维护这些代码的挑战，主要关注测试和监控。
 
-## [](#the-next-event)下一个事件
+## 下一个事件
 
 我们在巴黎办事处举办了我们的搜索聚会。它面向所有人，而且…是免费的！请下次加入我们。
 

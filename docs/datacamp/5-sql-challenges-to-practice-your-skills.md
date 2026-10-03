@@ -1,16 +1,17 @@
+
 # 练习技能的 5 个 SQL 挑战
 
 > 原文：<https://web.archive.org/web/20230101102912/https://www.datacamp.com/blog/5-sql-challenges-to-practice-your-skills>
 
 ![5 SQL Challenges](img/a2bbf7eab141c79c36c74e7fabe47f5e.png)
 
-随着越来越多的公司变得更加数据驱动，SQL 作为最流行的商业编程语言之一同时繁荣起来也就不足为奇了。SQL 的流行源于它的易用性和与关系数据库及其许多不同管理系统的良好兼容性。
+随着越来越多的公司变得更加数据驱动，`SQL`作为最流行的商业编程语言之一同时繁荣起来也就不足为奇了。`SQL`的流行源于它的易用性和与关系数据库及其许多不同管理系统的良好兼容性。
 
-从小型创业公司到大型私营公司，甚至政府机构，只要有数据的地方都会用到 SQL。SQL 是处理大型关系数据库的理想工具。你还在等什么？这些 SQL 挑战可以帮助您掌握这种重要的编程语言。你也可以看看我们的 [Python 挑战](https://web.archive.org/web/20220810135652/https://www.datacamp.com/blog/5-python-challenges)和 [R 挑战](https://web.archive.org/web/20220810135652/https://www.datacamp.com/blog/5-r-challenges)。
+从小型创业公司到大型私营公司，甚至政府机构，只要有数据的地方都会用到`SQL`。`SQL`是处理大型关系数据库的理想工具。你还在等什么？这些`SQL`挑战可以帮助您掌握这种重要的编程语言。你也可以看看我们的 [Python 挑战](https://web.archive.org/web/20220810135652/https://www.datacamp.com/blog/5-python-challenges)和 [R 挑战](https://web.archive.org/web/20220810135652/https://www.datacamp.com/blog/5-r-challenges)。
 
 ## 为什么要接受 SQL 挑战？
 
-就像其他编程语言一样，您必须练习您的 SQL 技能，以建立和保持您的流畅性。通过我们的五个 SQL 挑战，从初学者到高级人员，任何人都可以使用真实的数据集来提高他们的 SQL 流畅性。这些数据集包括:
+就像其他编程语言一样，您必须练习您的`SQL`技能，以建立和保持您的流畅性。通过我们的五个`SQL`挑战，从初学者到高级人员，任何人都可以使用真实的数据集来提高他们的`SQL`流畅性。这些数据集包括：
 
 *   电子游戏的历史
 *   美国婴儿名字趋势
@@ -18,11 +19,11 @@
 *   纽约市公立学校考试成绩
 *   在线体育零售收入
 
-通过各种数据集，您可以创建一个全面的 SQL 组合来展示您的技能。这些项目可以存储在 DataCamp Workspace 中，在这里您可以展示不同的数据集并与您的队友协作。
+通过各种数据集，您可以创建一个全面的`SQL`组合来展示您的技能。这些项目可以存储在 DataCamp Workspace 中，在这里您可以展示不同的数据集并与您的队友协作。
 
 ## 免费周期间要完成 5 项 SQL 挑战
 
-你们中的许多人都将迈出这一步，开始学习我们的各种 SQL 课程、课程、项目等等。在本节中，您将找到 5 个可以在 1 周或更短时间内完成的 SQL 项目。选择一个项目，今天就开始！
+你们中的许多人都将迈出这一步，开始学习我们的各种`SQL`课程、课程、项目等等。在本节中，您将找到 5 个可以在 1 周或更短时间内完成的`SQL`项目。选择一个项目，今天就开始！
 
 ### 1.探索电子游戏的历史
 
@@ -65,9 +66,9 @@
 
 ![NYC test result scores project](img/8c4d44d05ec580dfab0657e8fad7674b.png)
 
-每年，数百万美国青少年参加学术评估测试(SAT)作为大学入学过程的一部分。
+每年，数百万美国青少年参加学术评估测试（`SAT`）作为大学入学过程的一部分。
 
-在[分析纽约市公立学校考试成绩](https://web.archive.org/web/20220810135652/https://app.datacamp.com/learn/projects/1416)项目中，您将分析纽约市公立学校的 SAT 成绩，并查看哪个区表现最好。
+在[分析纽约市公立学校考试成绩](https://web.archive.org/web/20220810135652/https://app.datacamp.com/learn/projects/1416)项目中，您将分析纽约市公立学校的`SAT`成绩，并查看哪个区表现最好。
 
 #### 预备课程
 

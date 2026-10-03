@@ -1,3 +1,4 @@
+
 # 充分解释了使用 Python 进行 K-means 聚类
 
 > 原文：<https://pub.towardsai.net/fully-explained-k-means-clustering-with-python-e7caa573176a?source=collection_archive---------0----------------------->
@@ -23,7 +24,7 @@ K-means 聚类是一种非常简单而有见地的方法，可以从分组的聚
 *   惯性思维非常快速且不可靠，即假设群体相似性是各向同性且凸的。各向同性意味着均匀的形状，而凸形意味着数据点更多地位于聚类的中间，而更少地位于聚类的边界。但是，现实世界的数据并不在这些假设上起作用，它们的形状和均匀性发生变化，它可以是不规则的形状，在一边被拉长。
 *   数据集值的规范化。这意味着低惯性值是好的。但是在现实世界中，我们为聚类测量的数据点距离(无论是通过欧几里德距离测量还是曼哈顿距离测量)都可能被夸大。对此有一个术语叫做“维数灾难”。如果数据点有很大的变化，我们应该进行 PCA 和数据点的标准化。
 
-K-means 算法的工作流程
+## K-means 算法的工作流程
 
 *   如有必要，选择特征。
 *   用一个数字初始化集群。
@@ -92,7 +93,7 @@ kmeans=KMeans(n_clusters=5,init='k-means++',random_state=0)
 y_kmeans=kmeans.fit_predict(X)
 ```
 
-在上面的代码中，我们在 *init* 参数中选择了*“k-means++”*。k-means++是一个默认设置，它用于将种子(质心)放置到一个合适的位置，这样所有的点都可以正确地收敛到质心。
+在上面的代码中，我们在`init`参数中选择了`"k-means++"`。`k-means++`是一个默认设置，它用于将种子(质心)放置到一个合适的位置，这样所有的点都可以正确地收敛到质心。
 
 ## 步骤 5:可视化集群
 
@@ -135,13 +136,8 @@ medium.com](https://medium.com/towards-artificial-intelligence/become-a-data-sci
 # 推荐文章
 
 1.  [NLP —用 Python 从零到英雄](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
-
 2. [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
-
 3. [MySQL:零到英雄](https://medium.com/towards-artificial-intelligence/mysql-zero-to-hero-with-syntax-of-all-topics-92e700762c7b?source=friends_link&sk=35a3f8dc1cf1ebd1c4d5008a5d12d6a3)
-
-4.[Python 时间序列基础](https://medium.com/towards-artificial-intelligence/basic-of-time-series-with-python-a2f7cb451a76?source=friends_link&sk=09d77be2d6b8779973e41ab54ebcf6c5)
-
+4. [Python 时间序列基础](https://medium.com/towards-artificial-intelligence/basic-of-time-series-with-python-a2f7cb451a76?source=friends_link&sk=09d77be2d6b8779973e41ab54ebcf6c5)
 5. [NumPy:用 Python 零到英雄](https://medium.com/towards-artificial-intelligence/numpy-zero-to-hero-with-python-d135f57d6082?source=friends_link&sk=45c0921423cdcca2f5772f5a5c1568f1)
-
-6.[用 python 实现熊猫系列和数据帧的基础](https://medium.com/towards-artificial-intelligence/fundamentals-of-series-and-data-frame-in-pandas-with-python-6e0b8a168a0d?source=friends_link&sk=955350bf43c7d1680be6e37b15b6628b)
+6. [用 python 实现熊猫系列和数据帧的基础](https://medium.com/towards-artificial-intelligence/fundamentals-of-series-and-data-frame-in-pandas-with-python-6e0b8a168a0d?source=friends_link&sk=955350bf43c7d1680be6e37b15b6628b)

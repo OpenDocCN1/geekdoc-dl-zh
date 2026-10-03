@@ -1,8 +1,10 @@
+
+
 # PyTorch 和 TensorFlow 中的 GhostNet (CVPR 2020)
 
 > 原文：<https://blog.paperspace.com/ghostnet-cvpr-2020/>
 
-2020 年 CVPR 奥运会带来了计算机视觉领域的新颖想法，以及 3D 视觉领域的许多有趣想法。在所有这些被探索的新想法中，一篇由[华为](http://www.noahlab.com.hk/#/home)、[悉尼大学](https://www.sydney.edu.au/)和[北京大学](http://english.pku.edu.cn/)的研究人员撰写的著名论文《GhostNet:廉价运营的更多特点 成功吸引了一些人的眼球。这个想法，尽管相当简单，却能够实现有竞争力和有趣的结果。
+2020 年 CVPR 奥运会带来了计算机视觉领域的新颖想法，以及 3D 视觉领域的许多有趣想法。在所有这些被探索的新想法中，一篇由[华为](http://www.noahlab.com.hk/#/home)、[悉尼大学](https://www.sydney.edu.au/)和[北京大学](http://english.pku.edu.cn/)的研究人员撰写的著名论文《GhostNet:廉价运营的更多特点》成功吸引了一些人的眼球。这个想法，尽管相当简单，却能够实现有竞争力和有趣的结果。
 
 本文将从覆盖卷积神经网络中特征映射背后的基础开始，我们将观察这些映射中对 CNN 性能至关重要的一般模式。然后，我们将对 GhostNet 做一个回顾，并深入分析它的功能和缺点。
 
@@ -23,23 +25,23 @@
 
 Standard 2-D Convolution
 
-在我们深入管理 GhostNet 的概念之前，有必要简要回顾一下卷积算法。对标准卷积神经网络架构中使用的卷积算法有深刻理解的读者可以跳过这一部分。要更正式地介绍和深入剖析卷积，标题为[](https://arxiv.org/abs/1603.07285)*的文章是一个很好的起点。在这里，我们将只回顾足够了解 GhostNet 所需的知识。*
+在我们深入管理 GhostNet 的概念之前，有必要简要回顾一下卷积算法。对标准卷积神经网络架构中使用的卷积算法有深刻理解的读者可以跳过这一部分。要更正式地介绍和深入剖析卷积，标题为[文章](https://arxiv.org/abs/1603.07285)是一个很好的起点。在这里，我们将只回顾足够了解 GhostNet 所需的知识。
 
-*总之，卷积是任何卷积神经网络(CNN)中涉及的最基本的过程。卷积源于基本的信号和图像处理，是一种简单的图像滤波过程，它使用内核来传播原始图像的某些基于纹理的信息。*
+总之，卷积是任何卷积神经网络(CNN)中涉及的最基本的过程。卷积源于基本的信号和图像处理，是一种简单的图像滤波过程，它使用内核来传播原始图像的某些基于纹理的信息。
 
-*![](img/544892add30f5c3166b50b8292ca5f31.png)
+![](img/544892add30f5c3166b50b8292ca5f31.png)
 
-Convolution using a predefined kernel on an input image* 
+Convolution using a predefined kernel on an input image
 
-*在图像处理中，要理解图像的语义，关键是增强或保留某些基于纹理的信息，这些信息更容易使用算法进行处理。传统技术包括检测图像中对象的边缘、勾勒轮廓、寻找角点等。计算机视觉(以及一般的深度学习)的发展为算法提供了使用可训练的卷积核来学习输入图像中的这些特征的能力，这形成了卷积神经网络架构的基础。*
+在图像处理中，要理解图像的语义，关键是增强或保留某些基于纹理的信息，这些信息更容易使用算法进行处理。传统技术包括检测图像中对象的边缘、勾勒轮廓、寻找角点等。计算机视觉(以及一般的深度学习)的发展为算法提供了使用可训练的卷积核来学习输入图像中的这些特征的能力，这形成了卷积神经网络架构的基础。
 
-*这些滤波器/内核也称为“权重矩阵”，包含应用于输入图像的数值，并通过反向传播进行调整，以捕捉给定输入图像的内在特征表示。一般来说，卷积层取一个 *C* 通道的输入张量，输出一个*C**'**通道的张量。这些 *C **'*** 通道由该层中存在的过滤器/内核的数量决定。**
+这些滤波器/内核也称为“权重矩阵”，包含应用于输入图像的数值，并通过反向传播进行调整，以捕捉给定输入图像的内在特征表示。一般来说，卷积层取一个 `C` 通道的输入张量，输出一个 `C'` 通道的张量。这些 `C'` 通道由该层中存在的过滤器/内核的数量决定。
 
-*既然已经过了深度 CNN 中关于卷积的背景检查，那就来了解一下 GhostNet 论文的基础: ***特征图*** 。*
+既然已经过了深度 CNN 中关于卷积的背景检查，那就来了解一下 GhostNet 论文的基础: ***特征图*** 。
 
-## *特征映射模式冗余*
+## 特征映射模式冗余
 
- *要素地图是通过应用标准卷积图层根据输入生成的空间地图。这些特征映射负责基于该层的学习卷积滤波器权重来保存/传播输入图像的某些特征丰富的表示。
+要素地图是通过应用标准卷积图层根据输入生成的空间地图。这些特征映射负责基于该层的学习卷积滤波器权重来保存/传播输入图像的某些特征丰富的表示。
 
 ![](img/4cfe7b880d4fe93ee06fd7739649910c.png)
 
@@ -57,17 +59,17 @@ GhostNet 的作者分析了标准卷积层中的特征图，以了解它们是�
 
 ### 那么是什么想法呢？
 
-正如我们之前看到的，卷积层接收由输入通道数量定义的输入张量 *C* ，并输出*C**'**通道的张量。这些通道本质上是上面讨论的特征映射，正如我们看到的，在那个集合中存在这些特征映射的冗余副本。GhostNet 不是通过标准卷积来创建所有的特征图，而是生成总输出特征图的 *x* %,而其余的是通过廉价的线性运算来创建的。这种廉价的线性运算导致参数和触发器的大量减少，同时保持与原始基线模型几乎相同的性能。廉价的线性运算被设计成类似于固有卷积的特性，并且通常应该是可学习的和依赖于输入的，使得它可以在使用反向传播的反向传递中被优化。*
+正如我们之前看到的，卷积层接收由输入通道数量定义的输入张量 `C` ，并输出 `C'` 通道的张量。这些通道本质上是上面讨论的特征映射，正如我们看到的，在那个集合中存在这些特征映射的冗余副本。GhostNet 不是通过标准卷积来创建所有的特征图，而是生成总输出特征图的 `x` %，而其余的是通过廉价的线性运算来创建的。这种廉价的线性运算导致参数和触发器的大量减少，同时保持与原始基线模型几乎相同的性能。廉价的线性运算被设计成类似于固有卷积的特性，并且通常应该是可学习的和依赖于输入的，使得它可以在使用反向传播的反向传递中被优化。
 
 在我们讨论 GhostNet 中使用的精确线性运算/变换之前，让我们花点时间来注意一下在神经网络中引入稀疏性或使其更有效的其他类似想法。最近提出了几种修剪神经网络的方法，它们显著降低了深度神经网络的复杂性。然而，这些方法中的大多数只能在训练后，即，在原始深度模型已经被训练之后被结合。因此，它们主要用于将训练模型压缩到最小尺寸，同时保持其性能。
 
-该领域的一个突出想法，也称为*过滤器修剪*，是通过一个简单的过程完成的。一旦训练了模型，就获得了模型的任何层中的经训练的过滤器，并且计算了这些过滤器中的权重的相应绝对和。只有具有较高绝对权重和的 *top-x* 滤波器被保留，而剩余的滤波器被丢弃。
+该领域的一个突出想法，也称为*过滤器修剪*，是通过一个简单的过程完成的。一旦训练了模型，就获得了模型的任何层中的经训练的过滤器，并且计算了这些过滤器中的权重的相应绝对和。只有具有较高绝对权重和的 `top-x` 滤波器被保留，而剩余的滤波器被丢弃。
 
 现在，回到 GhostNet 中的“廉价线性变换”。该论文使用*深度方向卷积*(通常表示为 DWConv)作为其廉价的线性变换。我们在前面几节讨论了什么是卷积。那么，什么是*深度方向卷积(DWConv)* ？
 
 ## 深度方向卷积
 
-卷积是标准深度神经网络架构的圣杯，主要用于基于计算机视觉的问题。然而，卷积确实有某些缺点，这些缺点已经在多年来的许多著作中得到解决。有些包括在卷积层中使用的滤波器/内核之前添加一个结构，以便它们是上下文自适应的。其他包括改变控制卷积运算的架构过程。通常在深度神经网络中，卷积层从先前输出的激活中接收输入，该输出是表示为( *B，C，H，W* )的四维张量，也称为信道优先格式(否则为( *B，H，W，C* )格式)。这里， *B* 代表训练时使用的批量； *H* 和 *W* 表示输入的空间维度，即输入特征图的高度和宽度，最后 *C* 表示输入张量中的通道数。*(注:TensorFlow 通常遵循后一种格式指定张量的维数:(N，H，W，C)，其中 N 与 B 相同，即批量。PyTorch 使用通道优先格式作为标准实践)*。因此，在计算多声道内在卷积时，将滤波器(与输入深度相同)应用于输入张量，以产生所需数量的输出声道。这增加了与输入声道数量和输出声道数量相对应的复杂性。
+卷积是标准深度神经网络架构的圣杯，主要用于基于计算机视觉的问题。然而，卷积确实有某些缺点，这些缺点已经在多年来的许多著作中得到解决。有些包括在卷积层中使用的滤波器/内核之前添加一个结构，以便它们是上下文自适应的。其他包括改变控制卷积运算的架构过程。通常在深度神经网络中，卷积层从先前输出的激活中接收输入，该输出是表示为( `B，C，H，W` )的四维张量，也称为信道优先格式(否则为( `B，H，W，C` )格式)。这里， `B` 代表训练时使用的批量； `H` 和 `W` 表示输入的空间维度，即输入特征图的高度和宽度，最后 `C` 表示输入张量中的通道数。(注:TensorFlow 通常遵循后一种格式指定张量的维数:(`N，H，W，C`)，其中 `N` 与 `B` 相同，即批量。PyTorch 使用通道优先格式作为标准实践)。因此，在计算多声道内在卷积时，将滤波器(与输入深度相同)应用于输入张量，以产生所需数量的输出声道。这增加了与输入声道数量和输出声道数量相对应的复杂性。
 
 ![](img/e5b9aa283f672bfc5ad798a33dd49047.png)
 
@@ -77,17 +79,19 @@ Depthwise Convolution for a 3-Channel Tensor
 
 因此，深度方向卷积导致大量的参数减少和减少的运算，使得计算更便宜，同时保持与固有卷积的密切关系。这就是 GhostNet 表演背后的“魔力”。虽然作者在他们的论文中没有明确提到深度方向卷积作为廉价的线性变换，但这纯粹是一种设计选择。这个问题甚至在该论文的官方知识库的这一期 GitHub 中被提出。
 
-GhostNet 因此提出了深度神经网络架构中标准卷积层的基本独立的替换层，其中任何卷积层的输出张量现在都是通过两个操作的串行化来创建的。首先，通过三层的顺序堆栈为输出张量生成总通道的 *x* %:标准卷积，然后是批量归一化和非线性激活函数，该函数默认定义为校正线性单元(ReLU)。然后将其输出传递给第二个模块，第二个模块也是三层的顺序堆栈:深度方向卷积，然后是批量归一化和 ReLU。最后，来自第一顺序块的张量与来自第二顺序块的输出堆叠，以完成输出张量。
+GhostNet 因此提出了深度神经网络架构中标准卷积层的基本独立的替换层，其中任何卷积层的输出张量现在都是通过两个操作的串行化来创建的。首先，通过三层的顺序堆栈为输出张量生成总通道的 `x` %:标准卷积，然后是批量归一化和非线性激活函数，该函数默认定义为校正线性单元(ReLU)。然后将其输出传递给第二个模块，第二个模块也是三层的顺序堆栈:深度方向卷积，然后是批量归一化和 ReLU。最后，来自第一顺序块的张量与来自第二顺序块的输出堆叠，以完成输出张量。
 
 让我们通过一组简单的数学步骤来理解这一点:
 
-假设 *x* 是深度神经网络架构中特定卷积层的维数( *B，C，H，W* 的输入张量。该层的输出预计为维度的*x[1]T7(*B，C[1] ，H[1] ，W[1]* )。以下操作定义了一个代替标准卷积使用的幻像卷积:*
+假设 `x` 是深度神经网络架构中特定卷积层的维数( `B，C，H，W` )的输入张量。该层的输出预计为维度的 `x[1]` ( `B，C[1] ，H[1] ，W[1]` )。以下操作定义了一个代替标准卷积使用的幻像卷积:
 
-**步骤 1(初级卷积)**:对输入张量 *x* 计算 *f(x)* 生成维数为( *B，C[1/2] ，H[1] ，W[1]* )的张量，其中 *f(x)* 代表标准卷积加批量归一化加 ReLU。这个新张量可以表示为*y[1]。
-**第二步(二次卷积)**:在张量 *y[1]* 上计算 *g(x)* 生成维数为( *B，C[1/2] ，H[1] ，W[1]* )的张量其中 *g(x)* 代表深度方向卷积加批量归一化加 ReLU。这个新张量可以表示为*y[2]。
-**第三步【堆栈】**:将 *y[1]* 和 *y[2]* 进行堆栈/串接，形成合成输出张量 *x[1]* 。**
+**步骤 1(初级卷积)**:对输入张量 `x` 计算 `f(x)` 生成维数为( `B，C[1/2] ，H[1] ，W[1]` )的张量，其中 `f(x)` 代表标准卷积加批量归一化加 ReLU。这个新张量可以表示为 `y[1]`。
 
-在上面的步骤中，我们将初级和次级块生成的特征图的数量固定为张量应该具有的总输出特征图的 50%。但是，图层可以灵活地以不同的比率进行计算。50%反映了该层的一个参数，用 *s* 表示，默认值为 2。通常，论文以这一比率(称为“比率 2”)记录观察结果，然而，随着比率的增加，可以在速度和精度之间进行权衡，进一步减少参数。更高的 *s* 值实质上意味着更多的特征图由深度方向内核计算，而不是由主块中的标准卷积计算。这意味着更大的模型压缩和更高的速度，但精度较低。
+**第二步(二次卷积)**:在张量 `y[1]` 上计算 `g(x)` 生成维数为( `B，C[1/2] ，H[1] ，W[1]` )的张量其中 `g(x)` 代表深度方向卷积加批量归一化加 ReLU。这个新张量可以表示为 `y[2]`。
+
+**第三步【堆栈】**:将 `y[1]` 和 `y[2]` 进行堆栈/串接，形成合成输出张量 `x[1]`。
+
+在上面的步骤中，我们将初级和次级块生成的特征图的数量固定为张量应该具有的总输出特征图的 50%。但是，图层可以灵活地以不同的比率进行计算。50%反映了该层的一个参数，用 `s` 表示，默认值为 2。通常，论文以这一比率(称为“比率 2”)记录观察结果，然而，随着比率的增加，可以在速度和精度之间进行权衡，进一步减少参数。更高的 `s` 值实质上意味着更多的特征图由深度方向内核计算，而不是由主块中的标准卷积计算。这意味着更大的模型压缩和更高的速度，但精度较低。
 
 作者对深度方向卷积滤波器的不同核大小进行了烧蚀实验。结果将在下一节 *GhostNet 结果*中讨论。
 
@@ -143,19 +147,29 @@ class GhostModule(nn.Module):
 
 ### GhostNet 卷积(张量流)
 
+
+
+
+### 导入必要的依赖和库
+
 ```py
-### Import necessary dependencies and libraries
 import tensorflow as tf
 from tensorpack.models.common import layer_register
 from tensorpack.utils.argtools import shape2d, shape4d, get_data_format
 from tensorpack.models import BatchNorm, BNReLU, Conv2D
 import math
 import utils
+```
 
-### Depthwise convolution kernel weight initializer
+### 深度卷积核权重初始化器
+
+```py
 kernel_initializer = tf.contrib.layers.variance_scaling_initializer(2.0)
+```
 
-### Secondary Depthwise Convolution layer
+### 次级深度卷积层
+
+```py
 @layer_register(log_shape=True)
 def MyDepthConv(x, kernel_shape, channel_mult=1, padding='SAME', stride=1, rate=1, data_format='NHWC',
               W_init=None, activation=tf.identity):
@@ -179,13 +193,15 @@ def MyDepthConv(x, kernel_shape, channel_mult=1, padding='SAME', stride=1, rate=
         return conv
     else:
         return activation(conv, name='output')
+```
 
+```py
 def GhostModule(name, x, filters, kernel_size, dw_size, ratio, padding='SAME', strides=1, data_format='NHWC', use_bias=False,
                 activation=tf.identity):
     with tf.variable_scope(name):
         init_channels = math.ceil(filters / ratio)
 
-        ### Primary standard convolution
+        ### 主标准卷积
         x = Conv2D('conv1', x, init_channels, kernel_size, strides=strides, activation=activation, data_format=data_format,
                    kernel_initializer=kernel_initializer, use_bias=use_bias)
         if ratio == 1:
@@ -193,7 +209,7 @@ def GhostModule(name, x, filters, kernel_size, dw_size, ratio, padding='SAME', s
         dw1 = MyDepthConv('dw1', x, [dw_size,dw_size], channel_mult=ratio-1, stride=1, data_format=data_format, activation=activation)
         dw1 = dw1[:,:,:,:filters-init_channels] if data_format=='NHWC' else dw1[:,:filters-init_channels,:,:]
 
-        ### Stack
+        ### 堆叠
         x = tf.concat([x, dw1], 3 if data_format=='NHWC' else 1)
         return x
 ```
@@ -203,7 +219,7 @@ def GhostModule(name, x, filters, kernel_size, dw_size, ratio, padding='SAME', s
 ### 幽灵瓶颈(PyTorch)
 
 ```py
-### Squeeze Excitation Block
+### 压缩-激发块
 class SELayer(nn.Module):
     def __init__(self, channel, reduction=4):
         super(SELayer, self).__init__()
@@ -219,7 +235,9 @@ class SELayer(nn.Module):
         y = self.fc(y).view(b, c, 1, 1)
         y = torch.clamp(y, 0, 1)
         return x * y
+```
 
+```py
 ### DWConv + BN + ReLU
 def depthwise_conv(inp, oup, kernel_size=3, stride=1, relu=False):
     return nn.Sequential(
@@ -227,9 +245,11 @@ def depthwise_conv(inp, oup, kernel_size=3, stride=1, relu=False):
         nn.BatchNorm2d(oup),
         nn.ReLU(inplace=True) if relu else nn.Sequential(),
     )
+```
 
-### Ghost Bottleneck
+### Ghost 瓶颈
 
+```py
 class GhostBottleneck(nn.Module):
     def __init__(self, inp, hidden_dim, oup, kernel_size, stride, use_se):
         super(GhostBottleneck, self).__init__()
@@ -266,13 +286,13 @@ __all__ = ['ghost_net']
 
 def _make_divisible(v, divisor, min_value=None):
     """
-    It ensures that all layers have a channel number that is divisible by 8
-    It can be seen here:
+    确保所有层的通道数都能被 8 整除
+    可以在这里看到：
     """
     if min_value is None:
         min_value = divisor
     new_v = max(min_value, int(v + divisor / 2) // divisor * divisor)
-    # Make sure that round down does not go down by more than 10%.
+    # 确保向下取整不会超过 10%
     if new_v < 0.9 * v:
         new_v += divisor
     return new_v
@@ -280,10 +300,10 @@ def _make_divisible(v, divisor, min_value=None):
 class GhostNet(nn.Module):
     def __init__(self, cfgs, num_classes=1000, width_mult=1.):
         super(GhostNet, self).__init__()
-        # setting of inverted residual blocks
+        # 设置倒残差块
         self.cfgs = cfgs
 
-        # building first layer
+        # 构建第一层
         output_channel = _make_divisible(16 * width_mult, 4)
         layers = [nn.Sequential(
             nn.Conv2d(3, output_channel, 3, 2, 1, bias=False),
@@ -292,7 +312,7 @@ class GhostNet(nn.Module):
         )]
         input_channel = output_channel
 
-        # building inverted residual blocks
+        # 构建倒残差块
         block = GhostBottleneck
         for k, exp_size, c, use_se, s in self.cfgs:
             output_channel = _make_divisible(c * width_mult, 4)
@@ -301,7 +321,7 @@ class GhostNet(nn.Module):
             input_channel = output_channel
         self.features = nn.Sequential(*layers)
 
-        # building last several layers
+        # 构建最后几层
         output_channel = _make_divisible(exp_size * width_mult, 4)
         self.squeeze = nn.Sequential(
             nn.Conv2d(input_channel, output_channel, 1, 1, 0, bias=False),
@@ -339,7 +359,7 @@ class GhostNet(nn.Module):
 
 def ghost_net(**kwargs):
     """
-    Constructs a GhostNet model
+    构建一个 GhostNet 模型
     """
     cfgs = [
         # k, t, c, SE, s 
@@ -361,8 +381,11 @@ def ghost_net(**kwargs):
         [5, 960, 160, 1, 1]
     ]
     return GhostNet(cfgs, **kwargs)
+```
 
-### Construct/ Initialize a GhostNet
+### 构建/初始化一个 GhostNet
+
+```py
 model = ghost_net()
 ```
 
@@ -370,75 +393,77 @@ model = ghost_net()
 
 ## GhostNet 结果
 
-我们将把论文中的结果分成三个部分:
+我们将把论文中的结果分成三个部分：
 
-1.  结果展示了用幻影卷积层取代标准架构中的卷积层。(**鬼卷积**)
-2.  结果展示了 GhostNet 在 ImageNet-1k 数据集上执行图像分类任务的性能，以及使用 GhostNet 作为检测器主干在 MS-COCO 上进行对象检测的性能。(**幽灵网**)
-3.  进一步的消融研究展示了可变比率和内核大小对重影卷积模块次级模块中深度方向卷积的影响。我们还将观察由重影卷积生成的特征图与模型中标准卷积层的特征图之间的差异。(**消融研究**
+1. 结果展示了用幻影卷积层取代标准架构中的卷积层。（**鬼卷积**）
 
-### 1.重影卷积
+2. 结果展示了 GhostNet 在 ImageNet-1k 数据集上执行图像分类任务的性能，以及使用 GhostNet 作为检测器主干在 MS-COCO 上进行对象检测的性能。（**幽灵网**）
+
+
+
+## 3. 进一步的消融研究
+
+进一步的消融研究展示了可变比率和内核大小对重影卷积模块次级模块中深度方向卷积的影响。我们还将观察由重影卷积生成的特征图与模型中标准卷积层的特征图之间的差异。
+
+### 3.1 重影卷积
 
 #### CIFAR-10
 
 | 模型 | 重量(百万) | 失败次数(百万) | 准确度(百分比) |
 | --- | --- | --- | --- |
-| VGG-16 | 15 米 | 313 米 | Ninety-three point six |
-| ℓ1-VGG-16 | 5.4 米 | 206 米 | Ninety-three point four |
-| SBP-VGG-16 战斗机 | - | 136 米 | Ninety-two point five |
-| 幽灵-VGG-16 (s=2) | 7.7 米 | 158 米 | Ninety-three point seven |
-|  |  |  |  |
-| ResNet-56 | 0.85 米 | 125 米 | Ninety-three |
-| CP-ResNet-56 | - | 63 米 | Ninety-two |
-| ℓ1-ResNet-56 | 0.73 米 | 91 米 | Ninety-two point five |
-| AMC-ResNet-56 | - | 63 米 | Ninety-one point nine |
-| Ghost-ResNet-56 (s=2) | 0.43 米 | 63 米 | Ninety-two point seven |
+| VGG-16 | 15 米 | 313 米 | 93.6 |
+| ℓ1-VGG-16 | 5.4 米 | 206 米 | 93.4 |
+| SBP-VGG-16 战斗机 | - | 136 米 | 92.5 |
+| 幽灵-VGG-16 (s=2) | 7.7 米 | 158 米 | 93.7 |
+| ResNet-56 | 0.85 米 | 125 米 | 93 |
+| CP-ResNet-56 | - | 63 米 | 92 |
+| ℓ1-ResNet-56 | 0.73 米 | 91 米 | 92.5 |
+| AMC-ResNet-56 | - | 63 米 | 91.9 |
+| Ghost-ResNet-56 (s=2) | 0.43 米 | 63 米 | 92.7 |
 
 #### ImageNet-1k
 
 | 模型 | 重量(百万) | FLOPs(十亿) | 最高精度(百分比) | 前 5 名的准确性(百分比) |
 | --- | --- | --- | --- | --- |
-| ResNet-50 | Twenty-five point six | Four point one | Seventy-five point three | Ninety-two point two |
-| Thinet-ResNet-50 | Sixteen point nine | Two point six | Seventy-two point one | Ninety point three |
-| NISP-ResNet-50-B | Fourteen point four | Two point three | - | Ninety point eight |
-| 多功能-ResNet-50 | Eleven | Three | Seventy-four point five | Ninety-one point eight |
-| SSS-ResNet-50 | - | Two point eight | Seventy-four point two | Ninety-one point nine |
-| Ghost-ResNet-50 (s=2) | Thirteen | Two point two | Seventy-five | Ninety-two point three |
-|  |  |  |  |  |
-| Shift-ResNet-50 | Six | - | Seventy point six | Ninety point one |
-| 泰勒-佛-BN-ResNet-50 | Seven point nine | One point three | Seventy-one point seven | - |
-| 超薄型 ResNet-50 0.5 倍 | Six point nine | One point one | Seventy-two point one | - |
-| MetaPruning-ResNet-50 | - | One | Seventy-three point four | - |
-| Ghost-ResNet-50 (s=4) | Six point five | One point two | Seventy-four point one | Ninety-one point nine |
+| ResNet-50 | 25.6 | 4.1 | 75.3 | 92.2 |
+| Thinet-ResNet-50 | 16.9 | 2.6 | 72.1 | 90.3 |
+| NISP-ResNet-50-B | 14.4 | 2.3 | - | 90.8 |
+| 多功能-ResNet-50 | 11 | 3 | 74.5 | 91.8 |
+| SSS-ResNet-50 | - | 2.8 | 74.2 | 91.9 |
+| Ghost-ResNet-50 (s=2) | 13 | 2.2 | 75 | 92.3 |
+| Shift-ResNet-50 | 6 | - | 70.6 | 90.1 |
+| 泰勒-佛-BN-ResNet-50 | 7.9 | 1.3 | 71.7 | - |
+| 超薄型 ResNet-50 0.5 倍 | 6.9 | 1.1 | 72.1 | - |
+| MetaPruning-ResNet-50 | - | 1 | 73.4 | - |
+| Ghost-ResNet-50 (s=4) | 6.5 | 1.2 | 74.1 | 91.9 |
 
 正如所观察到的，基于重影卷积的模型保持了接近基线网络的性能，但是参数和触发器的数量显著减少。
 
-### 2.幽灵网
+### 3.2 幽灵网
 
 #### ImageNet-1k 上的图像分类
 
 | 模型 | 重量(百万) | 失败次数(百万) | 最高精度(百分比) | 前 5 名的准确性(百分比) |
 | --- | --- | --- | --- | --- |
-| ShuffleNetV1 0.5× (g=8) | One | Forty | Fifty-eight point eight | Eighty-one |
-| MobileNetV2 0.35× | One point seven | Fifty-nine | Sixty point three | Eighty-two point nine |
-| ShuffleNetV2 0.5 倍 | One point four | Forty-one | Sixty-one point one | Eighty-two point six |
-| MobileNetV3 小号 0.75× | Two point four | forty-four | Sixty-five point four | - |
-| GhostNet 0.5× | Two point six | forty-two | Sixty-six point two | Eighty-six point six |
-|  |  |  |  |  |
-| MobileNetV1 0.5× | One point three | One hundred and fifty | Sixty-three point three | Eighty-four point nine |
-| MobileNetV2 0.6× | Two point two | One hundred and forty-one | Sixty-six point seven | - |
-| ShuffleNetV1 1.0× (g=3) | One point nine | One hundred and thirty-eight | Sixty-seven point eight | Eighty-seven point seven |
-| ShuffleNetV2 1.0× | Two point three | One hundred and forty-six | Sixty-nine point four | Eighty-eight point nine |
-| MobileNetV3 大号 0.75× | Four | One hundred and fifty-five | Seventy-three point three | - |
-| GhostNet 1.0× | Five point two | One hundred and forty-one | Seventy-three point nine | Ninety-one point four |
-|  |  |  |  |  |
-| MobileNetV2 1.0× | Three point five | Three hundred | Seventy-one point eight | Ninety-one |
-| ShuffleNetV2 1.5× | Three point five | Two hundred and ninety-nine | Seventy-two point six | Ninety point six |
-| 铁网 1.0 倍 | Three point seven | Three hundred and one | Seventy-two point nine | - |
-| FBNet-B | Four point five | Two hundred and ninety-five | Seventy-four point one | - |
-| ProxylessNAS | Four point one | Three hundred and twenty | Seventy-four point six | Ninety-two point two |
-| MnasNet-A1 | Three point nine | Three hundred and twelve | Seventy-five point two | Ninety-two point five |
-| MobileNetV3 大型 1.0× | Five point four | Two hundred and nineteen | Seventy-five point two | - |
-| GhostNet 1.3 倍 | Seven point three | Two hundred and twenty-six | Seventy-five point seven | Ninety-two point seven |
+| ShuffleNetV1 0.5× (g=8) | 1 | 40 | 58.8 | 81 |
+| MobileNetV2 0.35× | 1.7 | 59 | 60.3 | 82.9 |
+| ShuffleNetV2 0.5 倍 | 1.4 | 41 | 61.1 | 82.6 |
+| MobileNetV3 小号 0.75× | 2.4 | 44 | 65.4 | - |
+| GhostNet 0.5× | 2.6 | 42 | 66.2 | 86.6 |
+| MobileNetV1 0.5× | 1.3 | 150 | 63.3 | 84.9 |
+| MobileNetV2 0.6× | 2.2 | 141 | 66.7 | - |
+| ShuffleNetV1 1.0× (g=3) | 1.9 | 138 | 67.8 | 87.7 |
+| ShuffleNetV2 1.0× | 2.3 | 146 | 69.4 | 88.9 |
+| MobileNetV3 大号 0.75× | 4 | 155 | 73.3 | - |
+| GhostNet 1.0× | 5.2 | 141 | 73.9 | 91.4 |
+| MobileNetV2 1.0× | 3.5 | 300 | 71.8 | 91 |
+| ShuffleNetV2 1.5× | 3.5 | 299 | 72.6 | 90.6 |
+| 铁网 1.0 倍 | 3.7 | 301 | 72.9 | - |
+| FBNet-B | 4.5 | 295 | 74.1 | - |
+| ProxylessNAS | 4.1 | 320 | 74.6 | 92.2 |
+| MnasNet-A1 | 3.9 | 312 | 75.2 | 92.5 |
+| MobileNetV3 大型 1.0× | 5.4 | 219 | 75.2 | - |
+| GhostNet 1.3 倍 | 7.3 | 226 | 75.7 | 92.7 |
 
 #### MS-COCO 上的目标检测
 
@@ -447,34 +472,33 @@ model = ghost_net()
 | MobileNetV2 1.0× | RetinaNet | 300 米 | 26.7% |
 | MobileNetV3 1.0× | RetinaNet | 219 米 | 26.4% |
 | GhostNet 1.1× | RetinaNet | 164 米 | 26.6% |
-|  |  |  |  |
 | MobileNetV2 1.0× | 更快的 R-CNN | 300 米 | 27.5% |
 | MobileNetV3 1.0× | 219 米 | 更快的 R-CNN | 26.9% |
 | GhostNet 1.1× | 更快的 R-CNN | 164 米 | 26.9% |
 
 同样，GhostNet 能够保持令人印象深刻的分数，考虑到该架构的轻量级，同时在不同的任务(如对象检测)中保持一致，这是其简单而有效的结构的证明。
 
-### 3.消融研究
+### 3.3 消融研究
 
 #### VGG-16 网络图像分类中可变比率对 CIFAR-10 数据集的影响
 
 | *s* | 重量(百万) | 失败次数(百万) | 准确度(百分比) |
 | --- | --- | --- | --- |
-| 香草 | Fifteen | Three hundred and thirteen | Ninety-three point six |
-| Two | Seven point seven | One hundred and fifty-eight | Ninety-three point seven |
-| three | Five point two | One hundred and seven | Ninety-three point four |
-| four | Four | Eighty | Ninety-three |
-| five | Three point three | Sixty-five | Ninety-two point nine |
+| 香草 | 15 | 313 | 93.6 |
+| 2 | 7.7 | 158 | 93.7 |
+| 3 | 5.2 | 107 | 93.4 |
+| 4 | 4 | 80 | 93 |
+| 5 | 3.3 | 65 | 92.9 |
 
 #### 在使用 VGG-16 网络的 CIFAR-10 数据集的图像分类中，可变核大小 *d* 对 Ghost 模块中深度方向卷积的影响
 
 | *d* | 重量(百万) | 失败次数(百万) | 准确度(百分比) |
 | --- | --- | --- | --- |
-| 香草 | Fifteen | Three hundred and thirteen | Ninety-three point six |
-| one | Seven point six | One hundred and fifty-seven | Ninety-three point five |
-| three | Seven point seven | One hundred and fifty-eight | Ninety-three point seven |
-| five | Seven point seven | One hundred and sixty | Ninety-three point four |
-| seven | Seven point seven | One hundred and sixty-three | Ninety-three point one |
+| 香草 | 15 | 313 | 93.6 |
+| 1 | 7.6 | 157 | 93.5 |
+| 3 | 7.7 | 158 | 93.7 |
+| 5 | 7.7 | 160 | 93.4 |
+| 7 | 7.7 | 163 | 93.1 |
 
 在原始论文中提供了对实验结果的进一步推导和分析，但是总体上我们可以推断，鬼卷积能够同时提供很好的推广和模型压缩。
 
@@ -486,14 +510,15 @@ model = ghost_net()
 
 虽然这篇论文提供了非常有力的结果，但是这种方法有一些严重的缺点:
 
-1.  GhostNet 的结果与其他标准架构进行了比较，但是它们没有遵循完全相同的训练设置，也没有调整它们的初始学习率和批量大小，因此导致了不公平的比较。
-2.  虽然使用深度方向卷积看起来合理有效，但并不那么简单。深度方向卷积因其非优化和硬件性能差而臭名昭著。进一步的细节在[本文](https://tlkh.dev/depsep-convs-perf-investigations/)中指出。因此，它并没有带来人们对这种压缩技术所期望的真正的速度提高。一些用户在官方知识库的[问题](https://github.com/huawei-noah/ghostnet/issues/26)中指出了这一点，作者回复道:
+1. GhostNet 的结果与其他标准架构进行了比较，但是它们没有遵循完全相同的训练设置，也没有调整它们的初始学习率和批量大小，因此导致了不公平的比较。
+
+2. 虽然使用深度方向卷积看起来合理有效，但并不那么简单。深度方向卷积因其非优化和硬件性能差而臭名昭著。进一步的细节在[本文](https://tlkh.dev/depsep-convs-perf-investigations/)中指出。因此，它并没有带来人们对这种压缩技术所期望的真正的速度提高。一些用户在官方知识库的[问题](https://github.com/huawei-noah/ghostnet/issues/26)中指出了这一点，作者回复道:
 
 > Ghost 模块更适合 ARM/CPU，由于深度方向的 Conv，对 GPU 不友好。
 
-3.由于 Ghost 模块是固有卷积和深度卷积的组合，这种方法不能用于压缩基于自然深度卷积的模型(如 MobileNet v2 ),因为使用 Ghost 模块代替深度卷积会导致巨大的参数和 FLOPs 增量，从而使其变得无用。
+3. 由于 Ghost 模块是固有卷积和深度卷积的组合，这种方法不能用于压缩基于自然深度卷积的模型(如 MobileNet v2)，因为使用 Ghost 模块代替深度卷积会导致巨大的参数和 FLOPs 增量，从而使其变得无用。
 
-4.由于将单个函数分解成一系列函数，产生的中间张量导致记忆增加。这个[问题](https://github.com/huawei-noah/ghostnet/issues/18)也是用户在他们的知识库中提出的，作者回答说:
+4. 由于将单个函数分解成一系列函数，产生的中间张量导致记忆增加。这个[问题](https://github.com/huawei-noah/ghostnet/issues/18)也是用户在他们的知识库中提出的，作者回答说:
 
 > 运行时 GPU 内存可能会增加，因为 ghost 模块需要缓存主功能图和 Ghost 功能图，然后将它们连接起来。
 
@@ -503,8 +528,8 @@ model = ghost_net()
 
 ## 参考资料和进一步阅读
 
-*   [深度方向可分离卷积:性能研究](https://tlkh.dev/depsep-convs-perf-investigations/)
-*   [GhostNet:更多来自廉价操作的特性](https://arxiv.org/pdf/1911.11907.pdf)、 [CVPR 版本](https://openaccess.thecvf.com/content_CVPR_2020/papers/Han_GhostNet_More_Features_From_Cheap_Operations_CVPR_2020_paper.pdf)、[储存库](https://github.com/huawei-noah/ghostnet)
-*   [深度学习卷积算法指南](https://arxiv.org/abs/1603.07285)
-*   [用于机器学习的深度方向可分离卷积](https://eli.thegreenplace.net/2018/depthwise-separable-convolutions-for-machine-learning/#:~:text=Depthwise%20convolution&text=Split%20the%20input%20into%20channels,the%20output%20tensors%20back%20together.)
-*   [挤压和激励网络](https://arxiv.org/abs/1709.01507)*
+* [深度方向可分离卷积:性能研究](https://tlkh.dev/depsep-convs-perf-investigations/)
+* [GhostNet:更多来自廉价操作的特性](https://arxiv.org/pdf/1911.11907.pdf)、 [CVPR 版本](https://openaccess.thecvf.com/content_CVPR_2020/papers/Han_GhostNet_More_Features_From_Cheap_Operations_CVPR_2020_paper.pdf)、[储存库](https://github.com/huawei-noah/ghostnet)
+* [深度学习卷积算法指南](https://arxiv.org/abs/1603.07285)
+* [用于机器学习的深度方向可分离卷积](https://eli.thegreenplace.net/2018/depthwise-separable-convolutions-for-machine-learning/#:~:text=Depthwise%20convolution&text=Split%20the%20input%20into%20channels,the%20output%20tensors%20back%20together.)
+* [挤压和激励网络](https://arxiv.org/abs/1709.01507)

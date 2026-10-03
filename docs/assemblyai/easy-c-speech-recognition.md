@@ -1,12 +1,14 @@
-# 简易 C#语音识别
+
+
+# 简易 C# 语音识别
 
 > 原文：<https://www.assemblyai.com/blog/easy-c-speech-recognition/>
 
-在这篇文章中，我们将学习如何进行简单的 C#语音识别，或语音到文本的转换。
+在这篇文章中，我们将学习如何进行简单的 C# 语音识别，或语音到文本的转换。
 
-我们将带您完成从您的本地机器上传一个音频文件到 [AssemblyAI 语音到文本 API](https://www.assemblyai.com/?undefined) 的过程，并使用 C#提交该音频文件进行转录。
+我们将带您完成从您的本地机器上传一个音频文件到 [AssemblyAI 语音到文本 API](https://www.assemblyai.com/?undefined) 的过程，并使用 C# 提交该音频文件进行转录。
 
-## C#语音识别-一览
+## C# 语音识别 - 一览
 
 为了完成手头的任务，我们将与 3 个独立的 AssemblyAI API 端点进行交互。
 
@@ -42,14 +44,14 @@ GET /v2/transcription/{transcript-id}
 
 下面是您在此演练中需要使用的工具列表。
 
-*   。NET 5 SDK(早期版本的。网芯和。NET framework 4.5+应该也可以)
+*   .NET 5 SDK（早期版本的 .NET Core 和 .NET framework 4.5+ 应该也可以）
 *   Visual Studio 2019 社区版或以上。
-*   或者，您可以使用 Visual Studio 代码，但是我不会讨论这样做的步骤。
+*   或者，您可以使用 Visual Studio Code，但是我不会讨论这样做的步骤。
 *   AssemblyAI API 键允许使用 API。关于如何获取 API 密钥，请参见下文。
 
 ## 如何从 AssemblyAI 获取 API 密钥
 
-在开始之前，你需要注册一个免费帐户。有了免费账户，你可以在一个月内录制长达 ****5 小时**** 的音频。如果你超过了 5 个小时的转录，你可以很容易地升级到专业计划。
+在开始之前，你需要注册一个免费帐户。有了免费账户，你可以在一个月内录制长达 **5 小时** 的音频。如果你超过了 5 个小时的转录，你可以很容易地升级到专业计划。
 
 要注册您的帐户并获取 API 密钥，请导航到[注册页面](https://app.assemblyai.com/login/?undefined)，添加您的信息，然后单击提交。您需要验证您的电子邮件地址，因此请检查您的收件箱中的验证电子邮件。
 
@@ -57,13 +59,13 @@ GET /v2/transcription/{transcript-id}
 
 ## 创建项目
 
-1.  打开 Visual Studio 2019，然后定位并选择 ****控制台应用**** 模板。
-2.  为项目命名，并选择项目文件在磁盘上的存储位置。我们将这个项目命名为****assemblyaitranscriptor****。
-3.  最后，确保选择 ****。NET 5**** 作为你的目标框架版本。
+1.  打开 Visual Studio 2019，然后定位并选择 **控制台应用** 模板。
+2.  为项目命名，并选择项目文件在磁盘上的存储位置。我们将这个项目命名为 **assemblyaitranscriptor**。
+3.  最后，确保选择 **.NET 5** 作为你的目标框架版本。
 
 ## 创建 API 模型类
 
-现在我们需要创建我们的强类型 API 模型，当与 API 交互时，这些模型将用于请求和响应的序列化/反序列化。在项目的根目录下，创建一个名为 Models 的新文件夹，并将这些类添加到该文件夹中。
+现在我们需要创建我们的强类型 API 模型，当与 API 交互时，这些模型将用于请求和响应的序列化/反序列化。在项目的根目录下，创建一个名为 `Models` 的新文件夹，并将这些类添加到该文件夹中。
 
 ```py
 // ./Models/UploadAudioResponse.cs
@@ -156,7 +158,7 @@ public class TranscriptionResponse
 
 我们需要创建 API 客户端类，用于与 API 进行交互。这个类将处理对 API 的 HTTP 请求，并对强类型对象执行 API 响应的反序列化。
 
-将一个新的类文件添加到项目的根目录，命名为 ****`AssemblyAIApiClient.cs`**** 。
+将一个新的类文件添加到项目的根目录，命名为 `AssemblyAIApiClient.cs`。
 
 首先，我们将向该类添加一些属性来保存我们的 API 设置，并添加一个构造函数来设置这些属性。
 
@@ -260,7 +262,7 @@ public Task<TranscriptionResponse> GetTranscriptionAsync(string id)
 
 既然我们的 API 客户端支持与我们需要的 3 个 API 端点进行交互，那么接下来就只需要对操作进行排序了。
 
-剩余的代码将更新 ****`Program.cs`**** 项目的根目录。让我们从在 ****`Program.cs`**** 内添加几个常量开始。
+剩余的代码将更新 `Program.cs` 项目的根目录。让我们从在 `Program.cs` 内添加几个常量开始。
 
 ```py
 private const string API_KEY = "<YOUR_API_KEY>";
@@ -270,16 +272,19 @@ private const string API_URL = "https://api.assemblyai.com/";
 private const string AUDIO_FILE_PATH = @"./audio/rogan.mp4";
 ```
 
-您需要确保添加 API 令牌来代替 ****`<YOUR_API_KEY>`**** ，并指定要转录的音频文件的路径。 ****‍****
+您需要确保添加 API 令牌来代替 `<YOUR_API_KEY>`，并指定要转录的音频文件的路径。
 
-> ****注意:音频文件路径可以是相对的，也可以是绝对的。使用相对路径时，将音频文件添加到 VS 项目并将其构建动作设置为“内容- >【总是复制】**** 可能会更容易
+> **注意：** 音频文件路径可以是相对的，也可以是绝对的。使用相对路径时，将音频文件添加到 VS 项目并将其构建动作设置为“内容 -> 总是复制”可能会更容易。
 
-最后一步是将编排逻辑添加到 ****`Main`**** 方法的主体中。编排代码将:
+最后一步是将编排逻辑添加到 `Main` 方法的主体中。编排代码将：
 
 1.  上传音频文件
 2.  提交文件进行转录
 3.  轮询转录的状态，直到转录完成。
-4.  执行后处理(输出一些关于转录的元数据)。
+4.  执行后处理（输出一些关于转录的元数据）。
+
+
+
 
 ```py
 static void Main(string[] args)
@@ -317,7 +322,7 @@ static void Main(string[] args)
 
 ## 运行应用程序
 
-如果您愿意，您可以[下载](https://assemblyai-pub-cdn.s3-us-west-2.amazonaws.com/Audio+to+Text+3.mp4?undefined)本演练中使用的示例文件。您只需在您的浏览器中下载该文件，或者使用诸如 ****cURL**** 或 ****wget**** 等工具从以下地址下载音频文件:
+如果您愿意，您可以[下载](https://assemblyai-pub-cdn.s3-us-west-2.amazonaws.com/Audio+to+Text+3.mp4?undefined)本演练中使用的示例文件。您只需在您的浏览器中下载该文件，或者使用诸如 `cURL` 或 `wget` 等工具从以下地址下载音频文件:
 
 ```py
 https://assemblyai-pub-cdn.s3-us-west-2.amazonaws.com/Audio+to+Text+3.mp4

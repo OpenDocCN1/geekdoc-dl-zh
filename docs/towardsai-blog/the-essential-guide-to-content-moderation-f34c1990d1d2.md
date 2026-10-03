@@ -1,8 +1,10 @@
+
+
 # 内容适度的基本指南
 
 > 原文：<https://pub.towardsai.net/the-essential-guide-to-content-moderation-f34c1990d1d2?source=collection_archive---------3----------------------->
 
-## [技术](https://towardsai.net/p/category/technology)
+## 技术
 
 ## 审查内容是一项复杂的任务，通常涉及许多额外的流程，远远超出了审查暴力或极端内容这一有争议的工作。
 
@@ -113,3 +115,4 @@ Lionbridge 的内容审核服务在全球 150 个主要市场以 300 多种语�
 [由伊娃·k ./`伊娃·k .[http://www.gnu.org/licenses/old-licenses/fdl-1.2.html GFDL 1.2 版或法尔]'在维基共享资源下制作的特色图片。](https://commons.wikimedia.org/wiki/File:Gleitmittel_Personal_Lubricants.jpg)
 
 *由丹尼尔·史密斯原创，发表于*[*https://lionbridge . ai*](https://lionbridge.ai/articles/the-essential-guide-to-content-moderation/)*。经原作者许可，本文已被转载。*
+

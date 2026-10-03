@@ -1,8 +1,9 @@
+
 # 生成艺术和流动集体意识的科学
 
 > 原文：<https://blog.paperspace.com/interview-with-daniel-canogar-loom/>
 
-在与 [Bitforms Gallery](https://bitforms.art/) 和 [Small Data Industries](https://smalldata.industries/) 的合作中，Paperspace 采访了艺术家 [Daniel Canogar](http://www.danielcanogar.com/) ，他的作品 [*Loom*](https://bitforms.art/stream/) 正在作为基于云的、24/7 的生成性软件艺术流的一部分呈现
+在与 [Bitforms Gallery](https://bitforms.art/) 和 [Small Data Industries](https://smalldata.industries/) 的合作中，Paperspace 采访了艺术家 [Daniel Canogar](http://www.danielcanogar.com/) ，他的作品 [*Loom*](https://bitforms.art/stream/) 正在作为基于云的、24/7 的生成性软件艺术流的一部分呈现。
 
 丹尼尔出生在马德里，经常往返于美国和西班牙。他毕业于 NYU 大学，获得了摄影学位，并对作为媒介的投影图像产生了兴趣。在他的职业生涯中，他为[美国自然历史博物馆](http://www.danielcanogar.com/work/synaptic-passage)和[欧盟](http://www.danielcanogar.com/work/travesias-madrid)创作了装置作品，他的个人作品也在[时代广场](http://www.danielcanogar.com/work/storming-times-square)和[帕克城的圣丹斯电影节](http://www.danielcanogar.com/work/hipocampo)展出。
 

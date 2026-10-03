@@ -1,3 +1,4 @@
+
 # 图示了 4 种类型的 EC2 实例
 
 > 原文：<https://pub.towardsai.net/4-types-of-ec2-instances-illustrated-425e0882a3db?source=collection_archive---------2----------------------->

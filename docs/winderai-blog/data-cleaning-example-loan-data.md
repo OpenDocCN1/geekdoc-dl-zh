@@ -1,10 +1,9 @@
+
 # 数据清理示例-贷款数据
 
 > 原文：<https://winder.ai/data-cleaning-example-loan-data/>
 
-# 数据清理示例-贷款数据
-
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
 大量时间花费在清理、删除和缩放数据上。所有这些都是为了从模型中挤出更多的性能。
 
@@ -241,10 +240,17 @@ X.head()
 
 |  | 贷款金额 | 资助 _amnt | 资助 _amnt_inv | 学期 | 利息率 | 部分 | 等级 | 路基 | 员工 _ 职位 | 员工长度 | ... | total_rec_int | total_rec_late_fee | 追回款 | 收款 _ 回收 _ 费用 | last_pymnt_amnt | 最后一笔贷款 | 收藏 _ 12 _ 月 _ 月 _ 日 _ 医学 | 策略代码 | 应用程序类型 | acc _ now _ delinq |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+
+
 | Zero | Thirty-two | Thirty-two | Thirty-two | Zero | six | One hundred and nineteen | one | six | Zero | Ten | ... | Two hundred and nine | Zero | Zero | Zero | One hundred and twenty-eight | Nineteen | Zero | Zero | Zero | Zero |
+
 | one | Twelve | Twelve | Twelve | one | Thirteen | nine | Two | Thirteen | Five hundred and eighty-two | one | ... | Seventy-one | Zero | Twenty-seven | four | Seventy-nine | forty-four | Zero | Zero | Zero | Zero |
+
 | Two | Ten | Ten | Ten | Zero | Fourteen | Twenty-eight | Two | Fourteen | Zero | Ten | ... | One hundred and thirty-two | Zero | Zero | Zero | Five hundred and twenty-five | Nineteen | Zero | Zero | Zero | Zero |
+
 | three | Ninety-two | Ninety-nine | One hundred and eleven | Zero | Ten | Three hundred and sixty-one | Two | Ten | Twelve | Ten | ... | Five hundred and eighty-eight | Thirteen | Zero | Zero | Three hundred and twenty-three | Eighteen | Zero | Zero | Zero | Zero |
+
 | four | Fourteen | Fourteen | Fourteen | one | nine | Thirteen | one | nine | Seven hundred and forty-four | one | ... | Two hundred and seventy-one | Zero | Zero | Zero | forty-four | Nineteen | Zero | Zero | Zero | Zero |
 
 5 行× 48 列
@@ -358,8 +364,9 @@ Feature ranking:
 
 啊啊啊。看看最上面的两个特性:
 
-1.  收款 _ 回收 _ 费用(0.254455)
-2.  回收率(0.219021)
+1.  `collection_recovery_fee` (0.254455)
+
+2.  `recoveries` (0.219021)
 
 收到的回收费用和回收次数。这些与贷款违约直接相关；你只会得到一个恢复，如果有贷款违约。
 
@@ -383,9 +390,9 @@ plt.show()
 
 因此，我们获得了 95%的准确率！
 
-然而，这就引出了一个问题，如果这很容易，为什么我们得到了 95%而不是 100%?！？！
+然而，这就引出了一个问题，如果这很容易，为什么我们得到了 95%而不是 100%?!
 
-让我们移除这些功能，然后再试一次&mldr;
+让我们移除这些特征，然后再试一次：
 
 ```py
 X.drop(["collection_recovery_fee", "recoveries"], axis=1, inplace=True) 
@@ -483,10 +490,13 @@ Feature ranking:
 
 现在最好的功能是:
 
-1.  total_rec_prncp (0.232828)
-2.  last_pymnt_amnt (0.145886)
-3.  total_pymnt_inv (0.140592)
-4.  total_pymnt (0.129989)
+1.  `total_rec_prncp` (0.232828)
+
+2.  `last_pymnt_amnt` (0.145886)
+
+3.  `total_pymnt_inv` (0.140592)
+
+4.  `total_pymnt` (0.129989)
 
 因此，这似乎与还清了多少钱和债务有某种关联。
 

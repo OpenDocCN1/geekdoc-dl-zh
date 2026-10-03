@@ -1,3 +1,4 @@
+
 # 图形嵌入的简明介绍
 
 > 原文：<https://pub.towardsai.net/a-gentle-introduction-to-graph-embeddings-c7b3d1db0fa8?source=collection_archive---------0----------------------->
@@ -67,7 +68,9 @@ DistMult 的一个问题是它只能模拟对称关系，而不适用于一般�
 一旦我们有了正样本和负样本，我们可以使用排序损失、逻辑损失或 softmax 损失作为损失函数来对这些样本进行评分。
 
 *   排名损失:如果正样本分数大于负样本分数且误差较小，则会引入损失。
+
 *   逻辑损失:它可以预测边缘存在的概率，而不是对样本进行排序。
+
 *   Softmax 损失:了解实体连接的概率分布。
 
 # 大规模训练
@@ -79,7 +82,9 @@ DistMult 的一个问题是它只能模拟对称关系，而不适用于一般�
 执行分布式执行的第一步是对数据进行分区。步骤是:
 
 1.  对每个实体进行分区(如有必要)。
+
 2.  桶的边缘分开。如果边与源分区 p1 和目的分区 p2 连接，则将边放入桶(p1，p2)中。
+
 3.  打乱分区内的存储桶顺序。重要的是，至少一个分区(即桶(p1，p2)中的 p1 或 p2)被训练为预期第一个分区。从经验上来说，它比随机订单要好。
 
 ![](img/4b5212163b0399891e04dd5408df7982.png)
@@ -105,13 +110,17 @@ PBG 有 3 种阴性取样方法。`All negatives`方法是为所有数据生成�
 # 拿走
 
 *   PyTorch BigGraph (PBG)到目前为止(2019 年 11 月)只支持 CPU，而作者正在努力支持 GPU。敬请关注。
+
 *   PyTorch BigGraph (PBG) [实现了](https://torchbiggraph.readthedocs.io/en/latest/scoring.html#operators)trans，RESCAL，DistMult 和 ComplEx 模型(有小的修改)。换句话说，你只需要提供正确的格式数据，PBG 会为你完成剩下的工作。
+
 *   [Trouillon 等人](https://arxiv.org/pdf/1606.06357.pdf)，(2016)评估了每个阳性训练样本产生的阴性数量的影响。他们发现，每个正面训练样本有 50 个负面例子，这是准确性和训练时间之间的一个很好的权衡。
+
 *   前面提到的模型和损失函数在 [PBG](https://github.com/facebookresearch/PyTorch-BigGraph) 中被重新实现，你可以简单地调用这个库来训练图形嵌入。
 
 # 额外阅读
 
 *   [PyTorch BigGraph](https://github.com/facebookresearch/PyTorch-BigGraph) 源库
+
 *   图学在[妖孽吃](https://eng.uber.com/uber-eats-graph-learning/)
 
 # 关于我
@@ -121,9 +130,15 @@ PBG 有 3 种阴性取样方法。`All negatives`方法是为所有数据生成�
 # 参考
 
 *   D.诺埃尔和克莱恩伯格。[社交网络的链接预测问题](https://www.cs.cornell.edu/home/kleinber/link-pred.pdf)。2004
+
 *   米（meter 的缩写））nicke v . Tresp 和 H. Kriegel。[多关系数据集体学习的三方模型](https://pdfs.semanticscholar.org/68a3/3a3afac65eb6e0fb3726c1f9c8b727f32a42.pdf?_ga=2.21151099.1397092755.1575835510-317581445.1533093975)。2011
+
 *   南巴加、g .科尔莫德和 s .穆图克里希南。[社交网络中的节点分类](https://arxiv.org/pdf/1101.3291.pdf)。2011
+
 *   A.博德斯，n .乌苏尼尔和 A .G .杜兰。[翻译用于多关系数据建模的嵌入](https://papers.nips.cc/paper/5071-translating-embeddings-for-modeling-multi-relational-data.pdf)。2013.
+
 *   B.杨、易文涛、何晓霞、高军、邓力平。[在知识库中嵌入用于学习和推理的实体和关系](https://arxiv.org/pdf/1412.6575v4.pdf)。2015
+
 *   T.Trouillon、J. Welbl、S. Riedel、E. Gaussier 和 G. Bouchard。[用于简单链路预测的复杂嵌入](https://arxiv.org/pdf/1606.06357.pdf)。2016
+
 *   A.莱雷尔、吴、沈、拉克鲁瓦、魏尔斯泰特、博斯和佩萨霍维奇。 [PyTorch-BigGraph:大规模图嵌入框架](https://arxiv.org/pdf/1903.12287.pdf)。2019

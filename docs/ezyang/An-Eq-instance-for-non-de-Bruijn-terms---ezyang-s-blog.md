@@ -1,16 +1,9 @@
-<!--yml
-
-类别：未分类
-
-日期：2024-07-01 18:17:11
-
--->
 
 # 非德布鲁因术语的 Eq 实例：ezyang 的博客
 
 > 来源：[`blog.ezyang.com/2015/01/an-eq-instance-for-non-de-bruijn-terms/`](http://blog.ezyang.com/2015/01/an-eq-instance-for-non-de-bruijn-terms/)
 
-**简短总结** *一个非无名术语配备一个指定德布鲁因编号的映射可以支持有效的相等性，而无需辅助函数。更抽象地说，商集不仅适用于证明：它们还可以提高程序的效率。*
+**简短总结** 一个非无名术语配备一个指定德布鲁因编号的映射可以支持有效的相等性，而无需辅助函数。更抽象地说，商集不仅适用于证明：它们还可以提高程序的效率。
 
 **关键点。** 你正在编写一个小编译器，定义表达式如下：
 
@@ -19,7 +12,6 @@ type Var = Int
 data Expr = Var Var
           | App Expr Expr
           | Lam Var Expr
-
 ```
 
 其中`Var`来自某个全局唯一的提供。但是当你在共同子表达式消除器上工作时，你发现自己需要定义表达式的*相等性*。
@@ -31,14 +23,12 @@ instance Eq Expr where
   Var v == Var v'          = n == n'
   App e1 e2 == App e1' e2' = e1 == e1' && e2 == e2'
   Lam v e == Lam v' e'     = _what_goes_here
-
 ```
 
 如果`v == v'`，事情就简单了：只需检查`e == e'`。但如果它们不是... 需要做些什么。一种可能性是在继续之前*重命名*`e'`，但这会导致一个需要二次时间的相等性。你打开了一个著名编译器的源代码，你发现事实上：（1）术语没有 Eq 实例，（2）已定义了一个具有此类型签名的相等函数：
 
 ```
 eqTypeX :: RnEnv2 -> Type -> Type -> Bool
-
 ```
 
 其中`RnEnv2`是一个包含重命名信息的数据结构：编译器通过延迟任何重命名来避免二次增长。
@@ -67,7 +57,6 @@ lookupN v (N _ m) = Map.lookup v m
 
 extendN :: Var -> NEnv -> NEnv
 extendN v (N i m) = N (i+1) (Map.insert v i m)
-
 ```
 
 当你这样做时，事情可能会按你所希望的方式进行：
@@ -83,20 +72,18 @@ instance Eq DeBruijnExpr where
     D e1 n == D e1' n' && D e2 n == D e2' n'
   D (Lam v e) n == D (Lam v' e') n' =
     D e (extendN v n) == D e' (extendN v' n')
-
 ```
 
 (尽管也许 Coq 在无外援的情况下可能无法判断这个函数是结构递归的。)
 
 > **练习。** 定义一个类型为 `DeBruijnExpr -> DeBruijnExpr'` 的函数及其逆函数，其中：
-> 
-> ```
-> data DeBruijnExpr' = Var' Var
->                    | Bound' Level
->                    | Lam' DeBruijnExpr'
->                    | App' DeBruijnExpr' DeBruijnExpr'
-> 
-> ```
+
+```
+data DeBruijnExpr' = Var' Var
+                   | Bound' Level
+                   | Lam' DeBruijnExpr'
+                   | App' DeBruijnExpr' DeBruijnExpr'
+```
 
 **总结。** 我们在这里做了什么？我们通过*添加*更多信息对一个类型进行了商集化，使其变得更小。通过这样做，我们恢复了一种简单的方式来定义类型上的相等性，而无需定义一个辅助函数、进行额外的转换或者承受二次复杂性能的损失。
 

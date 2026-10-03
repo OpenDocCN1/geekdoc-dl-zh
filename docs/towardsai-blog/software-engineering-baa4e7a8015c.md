@@ -1,8 +1,10 @@
+
+
 # 深入探究事件驱动的架构
 
 > 原文：<https://pub.towardsai.net/software-engineering-baa4e7a8015c?source=collection_archive---------0----------------------->
 
-## [软件工程](https://towardsai.net/p/category/software-engineering)
+## 软件工程
 
 # 介绍
 
@@ -54,11 +56,11 @@
 
 图 3:调解人
 
-有几种工具可以处理中介拓扑。例子——jBPM、Mule ESB、Apache Camel、Spring Integration 等。
+有几种工具可以处理中介拓扑。例子——`jBPM`、`Mule ESB`、`Apache Camel`、`Spring Integration` 等。
 
 ## 长队
 
-事件队列用于将事件传送到事件中介器。这是一种企业消息队列系统。有几个消息传递系统，如 RabbitMQ、Kafka 等。
+事件队列用于将事件传送到事件中介器。这是一种企业消息队列系统。有几个消息传递系统，如 `RabbitMQ`、`Kafka` 等。
 
 ![](img/b643b8d67b5f572b22242d7ac58ed385.png)
 
@@ -78,7 +80,7 @@
 
 # 代理拓扑
 
-在代理拓扑中，消息流在收到事件时分布在事件处理器中。它不同于中介，因为它不是中心。它在链式加工中很有用。小口喝；怎么了
+在代理拓扑中，消息流在收到事件时分布在事件处理器中。它不同于中介，因为它不是中心。它在链式加工中很有用。
 
 **举例:设计网上订餐系统**
 
@@ -100,3 +102,4 @@
 # 结论
 
 目前，事件驱动架构因其高可扩展性和分布式异步行为而非常流行。它非常适合微服务架构，并提供了一个高度解耦的系统。
+

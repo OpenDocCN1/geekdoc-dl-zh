@@ -1,3 +1,4 @@
+
 # 自监督表示学习
 
 > 原文：[`lilianweng.github.io/posts/2019-11-10-self-supervised/`](https://lilianweng.github.io/posts/2019-11-10-self-supervised/)
@@ -130,7 +131,9 @@ $$ \phi(\mathbf{x}) = \phi(D \circ \mathbf{x}) = \sum_{i=1}⁴ \phi(T_i \circ \m
 
 因此，均方误差损失为：$\mathcal{L}_\text{feat} = |\phi(D \circ \mathbf{x}) - \sum_{i=1}⁴ \phi(T_i \circ \mathbf{x})|²_2$。为了避免平凡解 $\phi(\mathbf{x}) = \mathbf{0}, \forall{\mathbf{x}}$，另一个损失项被添加以鼓励两个不同图像特征之间的差异：$\mathcal{L}_\text{diff} = \max(0, c -|\phi(D \circ \mathbf{y}) - \sum_{i=1}⁴ \phi(T_i \circ \mathbf{x})|²_2)$，其中 $\mathbf{y}$ 是与 $\mathbf{x}$ 不同的另一个输入图像，$c$ 是一个标量常数。最终损失为：
 
-$$ \mathcal{L} = \mathcal{L}_\text{feat} + \mathcal{L}_\text{diff} = \|\phi(D \circ \mathbf{x}) - \sum_{i=1}⁴ \phi(T_i \circ \mathbf{x})\|²_2 + \max(0, M -\|\phi(D \circ \mathbf{y}) - \sum_{i=1}⁴ \phi(T_i \circ \mathbf{x})\|²_2) $$![](img/c4ca05d54f791f8effc2c2ae667205fc.png)
+$$ \mathcal{L} = \mathcal{L}_\text{feat} + \mathcal{L}_\text{diff} = \|\phi(D \circ \mathbf{x}) - \sum_{i=1}⁴ \phi(T_i \circ \mathbf{x})\|²_2 + \max(0, M -\|\phi(D \circ \mathbf{y}) - \sum_{i=1}⁴ \phi(T_i \circ \mathbf{x})\|²_2) $$
+
+![](img/c4ca05d54f791f8effc2c2ae667205fc.png)
 
 图 7\. 通过计数特征进行自监督表示学习。（图片来源：[Noroozi 等人，2017](https://arxiv.org/abs/1708.06734)）
 
@@ -166,7 +169,9 @@ $$ \begin{aligned} \mathcal{L}(\mathbf{x}) &= \mathcal{L}_\text{recon}(\mathbf{x
 
 图 8\. 上下文编码器的示意图。（图片来源：[Pathak 等人，2016](https://arxiv.org/abs/1604.07379)）
 
-在图像上应用遮罩时，上下文编码器会删除部分区域中所有颜色通道的信息。 那么只隐藏一部分通道呢？ **分裂脑自动编码器**（[Zhang 等人，2017](https://arxiv.org/abs/1611.09842)）通过从其余通道预测一部分颜色通道来实现这一点。 让数据张量 $\mathbf{x} \in \mathbb{R}^{h \times w \times \vert C \vert }$，其中 $C$ 为颜色通道，成为网络的第 $l$ 层的输入。 它被分成两个不相交的部分，$\mathbf{x}_1 \in \mathbb{R}^{h \times w \times \vert C_1 \vert}$ 和 $\mathbf{x}_2 \in \mathbb{R}^{h \times w \times \vert C_2 \vert}$，其中 $C_1 , C_2 \subseteq C$。 然后训练两个子网络进行两个互补的预测：一个网络 $f_1$ 从 $\mathbf{x}_1$ 预测 $\mathbf{x}_2$，另一个网络 $f_1$ 从 $\mathbf{x}_2$ 预测 $\mathbf{x}_1$。 如果颜色值被量化，则损失可以是 L1 损失或交叉熵损失。
+
+
+在图像上应用遮罩时，上下文编码器会删除部分区域中所有颜色通道的信息。那么只隐藏一部分通道呢？**分裂脑自动编码器**（[Zhang 等人，2017](https://arxiv.org/abs/1611.09842)）通过从其余通道预测一部分颜色通道来实现这一点。让数据张量 $\mathbf{x} \in \mathbb{R}^{h \times w \times \vert C \vert }$，其中 $C$ 为颜色通道，成为网络的第 $l$ 层的输入。它被分成两个不相交的部分，$\mathbf{x}_1 \in \mathbb{R}^{h \times w \times \vert C_1 \vert}$ 和 $\mathbf{x}_2 \in \mathbb{R}^{h \times w \times \vert C_2 \vert}$，其中 $C_1 , C_2 \subseteq C$。然后训练两个子网络进行两个互补的预测：一个网络 $f_1$ 从 $\mathbf{x}_1$ 预测 $\mathbf{x}_2$，另一个网络 $f_1$ 从 $\mathbf{x}_2$ 预测 $\mathbf{x}_1$。如果颜色值被量化，则损失可以是 L1 损失或交叉熵损失。
 
 分割可以在 RGB-D 或 L*a*b*颜色空间中进行一次，也可以在 CNN 网络的每一层中进行，其中通道数可以是任意的。
 
@@ -174,9 +179,9 @@ $$ \begin{aligned} \mathcal{L}(\mathbf{x}) &= \mathcal{L}_\text{recon}(\mathbf{x
 
 图 9\. 分裂脑自动编码器的示意图。 (图片来源：[Zhang 等人，2017](https://arxiv.org/abs/1611.09842))
 
-生成对抗网络（GANs）能够学习将简单的潜变量映射到任意复杂的数据分布。 研究表明，这种生成模型的潜空间捕捉了数据中的语义变化；例如，在训练 GAN 模型时，一些潜变量与面部表情、眼镜、性别等相关联（[Radford 等人，2016](https://arxiv.org/abs/1511.06434)）。
+生成对抗网络（GANs）能够学习将简单的潜变量映射到任意复杂的数据分布。研究表明，这种生成模型的潜空间捕捉了数据中的语义变化；例如，在训练 GAN 模型时，一些潜变量与面部表情、眼镜、性别等相关联（[Radford 等人，2016](https://arxiv.org/abs/1511.06434)）。
 
-**双向 GANs**（[Donahue 等人，2017](https://arxiv.org/abs/1605.09782)）引入了额外的编码器 $E(.)$ 来学习从输入到潜变量 $\mathbf{z}$ 的映射。 判别器 $D(.)$ 在输入数据和潜在表示 $(\mathbf{x}, \mathbf{z})$ 的联合空间中进行预测，以区分生成的对 $(\mathbf{x}, E(\mathbf{x}))$ 和真实对 $(G(\mathbf{z}), \mathbf{z})$。 该模型被训练以优化目标：$\min_{G, E} \max_D V(D, E, G)$，其中生成器 $G$ 和编码器 $E$ 学习生成足够逼真的数据和潜变量，以混淆判别器，同时判别器 $D$ 试图区分真实数据和生成数据。
+**双向 GANs**（[Donahue 等人，2017](https://arxiv.org/abs/1605.09782)）引入了额外的编码器 $E(.)$ 来学习从输入到潜变量 $\mathbf{z}$ 的映射。判别器 $D(.)$ 在输入数据和潜在表示 $(\mathbf{x}, \mathbf{z})$ 的联合空间中进行预测，以区分生成的对 $(\mathbf{x}, E(\mathbf{x}))$ 和真实对 $(G(\mathbf{z}), \mathbf{z})$。该模型被训练以优化目标：$\min_{G, E} \max_D V(D, E, G)$，其中生成器 $G$ 和编码器 $E$ 学习生成足够逼真的数据和潜变量，以混淆判别器，同时判别器 $D$ 试图区分真实数据和生成数据。
 
 $$ V(D, E, G) = \mathbb{E}_{\mathbf{x} \sim p_\mathbf{x}} [ \underbrace{\mathbb{E}_{\mathbf{z} \sim p_E(.\vert\mathbf{x})}[\log D(\mathbf{x}, \mathbf{z})]}_{\log D(\text{real})} ] + \mathbb{E}_{\mathbf{z} \sim p_\mathbf{z}} [ \underbrace{\mathbb{E}_{\mathbf{x} \sim p_G(.\vert\mathbf{z})}[\log 1 - D(\mathbf{x}, \mathbf{z})]}_{\log(1- D(\text{fake}))}) ] $$![](img/d69f79a686651de000f1445d690f1ff8.png)
 
@@ -210,11 +215,9 @@ $$ \mathcal{L}_N = - \mathbb{E}_X \Big[\log \frac{f_k(x_{t+k}, c_t)}{\sum_{i=1}^
 
 当在图像上使用 CPC 时 ([Henaff, et al. 2019](https://arxiv.org/abs/1905.09272))，预测网络应该只访问一个屏蔽的特征集，以避免平凡的预测。具体来说：
 
-1.  每个输入图像被划分为一组重叠的补丁，每个补丁由一个 resnet 编码器编码，得到压缩特征向量$z_{i,j}$。
-
-1.  掩蔽卷积网络通过一个掩码进行预测，以使给定输出神经元的感受野只能看到图像中它上方的内容。否则，预测问题将变得平凡。预测可以在两个方向（自上而下和自下而上）进行。
-
-1.  预测是从上下文$c_{i,j}$中对$z_{i+k, j}$进行的：$\hat{z}_{i+k, j} = W_k c_{i,j}$。
+1. 每个输入图像被划分为一组重叠的补丁，每个补丁由一个 resnet 编码器编码，得到压缩特征向量$z_{i,j}$。
+2. 掩蔽卷积网络通过一个掩码进行预测，以使给定输出神经元的感受野只能看到图像中它上方的内容。否则，预测问题将变得平凡。预测可以在两个方向（自上而下和自下而上）进行。
+3. 预测是从上下文$c_{i,j}$中对$z_{i+k, j}$进行的：$\hat{z}_{i+k, j} = W_k c_{i,j}$。
 
 对比损失通过一个目标来量化这种预测，即正确识别目标在同一图像中其他补丁和同一批次中其他图像中采样的一组负表示$\{z_l\}$：
 
@@ -254,9 +257,8 @@ $$ \mathcal{L}_\text{triplet}(\mathbf{x}^a, \mathbf{x}^p, \mathbf{x}^n) = \max(0
 
 通过两步无监督的[光流](https://en.wikipedia.org/wiki/Optical_flow)方法跟踪和提取相关补丁：
 
-1.  获取[SURF](https://www.vision.ee.ethz.ch/~surf/eccv06.pdf)兴趣点并使用[IDT](https://hal.inria.fr/hal-00873267v2/document)获取每个 SURF 点的运动。
-
-1.  给定 SURF 兴趣点的轨迹，如果流量大小超过 0.5 像素，则将这些点分类为移动点。
+1. 获取[SURF](https://www.vision.ee.ethz.ch/~surf/eccv06.pdf)兴趣点并使用[IDT](https://hal.inria.fr/hal-00873267v2/document)获取每个 SURF 点的运动。
+2. 给定 SURF 兴趣点的轨迹，如果流量大小超过 0.5 像素，则将这些点分类为移动点。
 
 在训练期间，给定一对相关的补丁$\mathbf{x}$和$\mathbf{x}^+$，在同一批次中随机采样$K$个补丁$\{\mathbf{x}^-\}$以形成$K$个训练三元组。经过几个时期后，应用*硬负样本挖掘*使训练更加困难和高效，即搜索最大化损失的随机补丁，并使用它们进行梯度更新。
 
@@ -288,13 +290,14 @@ $$ \mathcal{L}_\text{triplet}(\mathbf{x}^a, \mathbf{x}^p, \mathbf{x}^n) = \max(0
 
 有趣的是，数据集中存在一些人工线索。如果处理不当，可能会导致一个不依赖于实际视频内容的琐碎分类器：
 
-+   由于视频压缩，黑色边框可能不完全是黑色，而是可能包含某些关于时间顺序的信息。因此，在实验中应该去除黑色边框。
-
-+   大的摄像机运动，如垂直平移或缩放，也提供了时间箭头的强烈信号，但与内容无关。处理阶段应稳定摄像机运动。
++ 由于视频压缩，黑色边框可能不完全是黑色，而是可能包含某些关于时间顺序的信息。因此，在实验中应该去除黑色边框。
++ 大的摄像机运动，如垂直平移或缩放，也提供了时间箭头的强烈信号，但与内容无关。处理阶段应稳定摄像机运动。
 
 当作为预训练步骤使用时，AoT 预文本任务被证明可以提高下游任务中的动作分类性能。请注意，仍然需要微调。
 
 ## 视频着色
+
+
 
 [Vondrick et al. (2018)](https://arxiv.org/abs/1806.09594)提出了**视频着色**作为一个自监督学习问题，产生了一个丰富的表示，可用于视频分割和未标记的视觉区域跟踪，*无需额外微调*。
 
@@ -302,7 +305,7 @@ $$ \mathcal{L}_\text{triplet}(\mathbf{x}^a, \mathbf{x}^p, \mathbf{x}^n) = \max(0
 
 ![](img/62629f50c402e2c8dfcdd6478c14ab1a.png)
 
-图 16\. 通过从参考帧复制颜色到灰度目标帧进行视频着色。（图片来源：[Vondrick et al. 2018](https://arxiv.org/abs/1806.09594)）
+图 16. 通过从参考帧复制颜色到灰度目标帧进行视频着色。（图片来源：[Vondrick et al. 2018](https://arxiv.org/abs/1806.09594)）
 
 这个想法非常简单而聪明。让$c_i$表示参考帧中第$i$个像素的真实颜色，$c_j$表示目标帧中第$j$个像素的颜色。目标帧中第$j$个像素的预测颜色$\hat{c}_j$是参考帧中所有像素颜色的加权和，其中加权项衡量了相似性：
 
@@ -314,14 +317,12 @@ $$ \hat{c}_j = \sum_i A_{ij} c_i \text{ where } A_{ij} = \frac{\exp(f_i f_j)}{\s
 
 ![](img/fca0cac524d9392692a9f4aac202a234.png)
 
-图 17。使用视频着色来跟踪对象分割和人体姿势随时间变化。（图片来源：[Vondrick et al. (2018)](https://arxiv.org/abs/1806.09594)）
+图 17. 使用视频着色来跟踪对象分割和人体姿势随时间变化。（图片来源：[Vondrick et al. (2018)](https://arxiv.org/abs/1806.09594)）
 
 > 几个常见观察：
-> 
+>
 > +   结合多个预训练任务可以提高性能；
-> +   
 > +   更深的网络提高了表示的质量；
-> +   
 > +   监督学习基线仍然远远超过所有其他方法。
 
 # 基于控制
@@ -343,9 +344,7 @@ $$ \hat{c}_j = \sum_i A_{ij} c_i \text{ where } A_{ij} = \frac{\exp(f_i f_j)}{\s
 抓取系统可以告诉它是否移动了一个物体，但无法告诉是哪个物体。摄像头设置为拍摄整个场景和被抓取的物体的图像。在早期训练期间，抓取机器人被执行以随机抓取任何物体$o$，产生一组图像，$(s_\text{pre}, s_\text{post}, o)$：
 
 +   $o$是被抓取的物体的图像，被举到摄像头前；
-
 +   $s_\text{pre}$是抓取前的场景图像，托盘中有物体$o`。
-
 +   $s_\text{post}$是同一场景的一幅图像，在抓取后，托盘中没有物体$o$。
 
 学习以物体为中心的表示，我们期望$s_\text{pre}$和$s_\text{post}$的嵌入之间的差异能够捕捉到被移除的物体$o$。这个想法非常有趣，类似于在[word embedding](https://lilianweng.github.io/posts/2017-10-15-word-embedding/)中观察到的关系，例如距离(“king”, “queen”) ≈ 距离(“man”, “woman”)。
@@ -362,12 +361,11 @@ $$ \begin{aligned} \mathcal{L}_\text{grasp2vec} &= \text{NPair}(\phi_s(s_\text{p
 
 ![](img/44f15aa0a61f3a9059d4f50bd3375d9e.png)
 
-图 19\. grasp2vec 嵌入的定位结果。在抓取前场景中定位目标物体的热图定义为 $\phi\_o(o)^\top \phi\_{s, \text{spatial}} (s\_\text{pre})$，其中 $\phi\_{s, \text{spatial}}$ 是经过 ReLU 后的最后一个 resnet 块的输出。第四列是一个失败案例，最后三列使用真实图像作为目标。（图片来源：[Jang & Devin 等人，2018](https://arxiv.org/abs/1811.06964)）
+图 19. grasp2vec 嵌入的定位结果。在抓取前场景中定位目标物体的热图定义为 $\phi\_o(o)^\top \phi\_{s, \text{spatial}} (s\_\text{pre})$，其中 $\phi\_{s, \text{spatial}}$ 是经过 ReLU 后的最后一个 resnet 块的输出。第四列是一个失败案例，最后三列使用真实图像作为目标。（图片来源：[Jang & Devin 等人，2018](https://arxiv.org/abs/1811.06964)）
 
 除了基于嵌入相似性的奖励函数外，在 grasp2vec 框架中训练 RL 策略还有一些其他技巧：
 
 +   *事后标记*：通过将随机抓取的物体标记为正确目标来增强数据集，类似于 HER（回顾经验重放；[Andrychowicz, et al., 2017](https://papers.nips.cc/paper/7090-hindsight-experience-replay.pdf)）。
-
 +   *辅助目标增强*：通过使用未实现目标重新标记转换来进一步增强重放缓冲区；准确地说，在每次迭代中，会随机抽取两个目标 $(g, g’)$ 并将两者用于向重放缓冲区添加新的转换。
 
 **TCN**（**时间对比网络**；[Sermanet, et al. 2018](https://arxiv.org/abs/1704.06888)）从多摄像头视角视频中学习，其直觉是同一场景在同一时间步的不同视角应该共享相同的嵌入（类似于 [FaceNet](https://arxiv.org/abs/1503.03832)），而嵌入在时间上应该变化，即使是相同摄像头视角。因此，嵌入捕捉了潜在状态的语义含义，而不是视觉相似性。TCN 嵌入使用 三元组损失 进行训练。
@@ -376,7 +374,7 @@ $$ \begin{aligned} \mathcal{L}_\text{grasp2vec} &= \text{NPair}(\phi_s(s_\text{p
 
 ![](img/b7b511f34d4538626b06603a1f8ccc8f.png)
 
-图 20\. 时间对比学习状态嵌入方法的示意图。在同一时间步从两个摄像头视角选择的蓝色帧是锚点和正样本，而在不同时间步的红色帧是负样本。
+图 20. 时间对比学习状态嵌入方法的示意图。在同一时间步从两个摄像头视角选择的蓝色帧是锚点和正样本，而在不同时间步的红色帧是负样本。
 
 TCN 嵌入提取对摄像头配置不变的视觉特征。它可以用于构建基于欧氏距离的模仿学习奖励函数，该距离是演示视频与潜在空间中的观察之间的距离。
 
@@ -384,15 +382,13 @@ TCN 嵌入提取对摄像头配置不变的视觉特征。它可以用于构建�
 
 ![](img/7c33aad9321cb07e3f167db2f9e3e746.png)
 
-图 21。训练 mfTCN 的采样过程。（图片来源：[Dwibedi 等人，2019](https://arxiv.org/abs/1808.00928)）
+图 21. 训练 mfTCN 的采样过程。（图片来源：[Dwibedi 等人，2019](https://arxiv.org/abs/1808.00928)）
 
 训练数据的采样方式如下：
 
 1.  首先构建两对视频剪辑。每对包含来自不同摄像机视图但具有同步时间步的两个剪辑。这两组视频应该在时间上相隔很远。
-
-1.  同时从同一对视频剪辑中抽取固定数量的帧，步幅相同。
-
-1.  具有相同时间步的帧在 n-pair loss 中被训练为正样本，而跨对的帧则为负样本。
+2.  同时从同一对视频剪辑中抽取固定数量的帧，步幅相同。
+3.  具有相同时间步的帧在 n-pair loss 中被训练为正样本，而跨对的帧则为负样本。
 
 mfTCN 嵌入可以捕捉场景中物体的位置和速度（例如在倒立摆中），也可以用作策略的输入。
 
@@ -402,7 +398,7 @@ mfTCN 嵌入可以捕捉场景中物体的位置和速度（例如在倒立摆�
 
 ![](img/4b34b3ae77cd181a90ddba6b172fc052.png)
 
-图 22。RIG 的工作流程。（图片来源：[Nair 等人，2018](https://arxiv.org/abs/1807.04742)）
+图 22. RIG 的工作流程。（图片来源：[Nair 等人，2018](https://arxiv.org/abs/1807.04742)）
 
 任务是控制机器臂将桌子上的小冰球推到所需位置。所需位置或目标在图像中呈现。在训练过程中，通过$\beta$-VAE 编码器学习状态$s$和目标$g$的潜在嵌入，控制策略完全在潜在空间中运行。
 
@@ -430,9 +426,11 @@ $$ \mathcal{L}_\text{CVAE} = - \mathbb{E}_{z \sim q_\phi(z \vert s,c)} [\log p_\
 
 除了状态编码器$e(s) \triangleq \mu_\phi(s)$之外，CC-VAE 还训练第二个卷积编码器$e_0(.)$将起始状态$s_0$转换为紧凑的上下文表示$c = e_0(s_0)$。两个编码器$e(.)$和$e_0(.)$有意不共享权重，因为它们预期编码图像变化的不同因素。除了 CVAE 的损失函数外，CC-VAE 还添加了一个额外项来学习将$c$重构回$s_0$，$\hat{s}_0 = d_0(c)$。
 
-$$ \mathcal{L}_\text{CC-VAE} = \mathcal{L}_\text{CVAE} + \log p(s_0\vert c) $$![](img/44e70163ea82a251cc0de439a2dd8925.png)
+$$ \mathcal{L}_\text{CC-VAE} = \mathcal{L}_\text{CVAE} + \log p(s_0\vert c) $$
 
-图 25\. CVAE 生成的想象目标示例，条件是上下文图像（第一行），而 VAE 无法捕捉对象的一致性。（图片来源：[Nair 等人，2019](https://arxiv.org/abs/1910.11670)）。
+![](img/44e70163ea82a251cc0de439a2dd8925.png)
+
+图 25. CVAE 生成的想象目标示例，条件是上下文图像（第一行），而 VAE 无法捕捉对象的一致性。（图片来源：[Nair 等人，2019](https://arxiv.org/abs/1910.11670)）。
 
 ## 双模拟
 
@@ -444,7 +442,14 @@ $$ \mathcal{L}_\text{CC-VAE} = \mathcal{L}_\text{CVAE} + \log p(s_0\vert c) $$![
 
 给定一个[MDP](https://lilianweng.github.io/posts/2018-02-19-rl-overview/#markov-decision-processes) $\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma \rangle$和一个双模拟关系$B$，在关系$B$下相等的两个状态（即$s_i B s_j$）应该对所有动作具有相同的即时奖励和相同的转移概率到下一个双模拟状态：
 
-$$ \begin{aligned} \mathcal{R}(s_i, a) &= \mathcal{R}(s_j, a) \; \forall a \in \mathcal{A} \\ \mathcal{P}(G \vert s_i, a) &= \mathcal{P}(G \vert s_j, a) \; \forall a \in \mathcal{A} \; \forall G \in \mathcal{S}_B \end{aligned} $$
+
+
+$$
+\begin{aligned}
+\mathcal{R}(s_i, a) &= \mathcal{R}(s_j, a) \; \forall a \in \mathcal{A} \\
+\mathcal{P}(G \vert s_i, a) &= \mathcal{P}(G \vert s_j, a) \; \forall a \in \mathcal{A} \; \forall G \in \mathcal{S}_B
+\end{aligned}
+$$
 
 其中$\mathcal{S}_B$是在关系$B$下状态空间的一个分区。
 
@@ -452,29 +457,37 @@ $$ \begin{aligned} \mathcal{R}(s_i, a) &= \mathcal{R}(s_j, a) \; \forall a \in \
 
 ![](img/a29a234b2d55e09460ca0c803d59d2ea.png)
 
-图 26\. DeepMDP 通过在奖励模型和动态模型上最小化两个损失来学习潜在空间模型。（图片来源：[Gelada 等人，2019](https://arxiv.org/abs/1906.02736)）
+图 26. DeepMDP 通过在奖励模型和动态模型上最小化两个损失来学习潜在空间模型。（图片来源：[Gelada 等人，2019](https://arxiv.org/abs/1906.02736)）
 
 与双模拟度量类似，**DeepMDP**（[Gelada 等人，2019](https://arxiv.org/abs/1906.02736)）简化了 RL 任务中的高维观察，并通过最小化两个损失来学习潜在空间模型：
 
-1.  奖励的预测和
+1. 奖励的预测和
+2. 预测下一个潜在状态的分布。
 
-1.  预测下一个潜在状态的分布。
+$$
+\begin{aligned}
+\mathcal{L}_{\bar{\mathcal{R}}}(s, a) = \vert \mathcal{R}(s, a) - \bar{\mathcal{R}}(\phi(s), a) \vert \\
+\mathcal{L}_{\bar{\mathcal{P}}}(s, a) = D(\phi \mathcal{P}(s, a), \bar{\mathcal{P}}(. \vert \phi(s), a))
+\end{aligned}
+$$
 
-$$ \begin{aligned} \mathcal{L}_{\bar{\mathcal{R}}}(s, a) = \vert \mathcal{R}(s, a) - \bar{\mathcal{R}}(\phi(s), a) \vert \\ \mathcal{L}_{\bar{\mathcal{P}}}(s, a) = D(\phi \mathcal{P}(s, a), \bar{\mathcal{P}}(. \vert \phi(s), a)) \end{aligned} $$
+其中$\phi(s)$是状态$s$的嵌入；带有横线的符号是在潜在的低维观察空间中运行的函数（奖励函数$R$和转移函数$P$）在同一个 MDP 中。这里的嵌入表示$\phi$可以与双模拟度量联系起来，因为双模拟距离被证明上界由潜在空间中的 L2 距离给出。
 
-其中 $\phi(s)$ 是状态 $s$ 的嵌入；带有横线的符号是在潜在的低维观察空间中运行的函数（奖励函数 $R$ 和转移函数 $P$）在同一个 MDP 中。这里的嵌入表示 $\phi$ 可以与双模拟度量联系起来，因为双模拟距离被证明上界由潜在空间中的 L2 距离给出。
+函数$D$量化了两个概率分布之间的距离，应该谨慎选择。DeepMDP 专注于*Wasserstein-1*度量（也称为[“地球移动者距离”](https://lilianweng.github.io/posts/2017-08-20-gan/#what-is-wasserstein-distance)）。度量空间$(M, d)$上分布$P$和$Q$之间的 Wasserstein-1 距离（即$d: M \times M \to \mathbb{R}$）是：
 
-函数 $D$ 量化了两个概率分布之间的距离，应该谨慎选择。DeepMDP 专注于*Wasserstein-1*度量（也称为[“地球移动者距离”](https://lilianweng.github.io/posts/2017-08-20-gan/#what-is-wasserstein-distance)）。度量空间 $(M, d)$ 上分布 $P$ 和 $Q$ 之间的 Wasserstein-1 距离（即 $d: M \times M \to \mathbb{R}$）是：
+$$
+W_d (P, Q) = \inf_{\lambda \in \Pi(P, Q)} \int_{M \times M} d(x, y) \lambda(x, y) \; \mathrm{d}x \mathrm{d}y
+$$
 
-$$ W_d (P, Q) = \inf_{\lambda \in \Pi(P, Q)} \int_{M \times M} d(x, y) \lambda(x, y) \; \mathrm{d}x \mathrm{d}y $$
-
-其中 $\Pi(P, Q)$ 是 $P$ 和 $Q$ 的所有[耦合](https://en.wikipedia.org/wiki/Coupling_(probability))的集合。$d(x, y)$ 定义了将粒子从点 $x$ 移动到点 $y$ 的成本。
+其中$\Pi(P, Q)$是$P$和$Q$的所有[耦合](https://en.wikipedia.org/wiki/Coupling_(probability))的集合。$d(x, y)$定义了将粒子从点$x$移动到点$y$的成本。
 
 Wasserstein 度量具有根据蒙日-坎托罗维奇对偶的双重形式：
 
-$$ W_d (P, Q) = \sup_{f \in \mathcal{F}_d} \vert \mathbb{E}_{x \sim P} f(x) - \mathbb{E}_{y \sim Q} f(y) \vert $$
+$$
+W_d (P, Q) = \sup_{f \in \mathcal{F}_d} \vert \mathbb{E}_{x \sim P} f(x) - \mathbb{E}_{y \sim Q} f(y) \vert
+$$
 
-其中 $\mathcal{F}_d$ 是在度量 $d$ 下的 1-利普希茨函数集 - $\mathcal{F}_d = \{ f: \vert f(x) - f(y) \vert \leq d(x, y) \}$。
+其中$\mathcal{F}_d$是在度量$d$下的 1-利普希茨函数集 - $\mathcal{F}_d = \{ f: \vert f(x) - f(y) \vert \leq d(x, y) \}$。
 
 DeepMDP 将模型推广到规范最大均值差异（Norm-[MMD](https://en.wikipedia.org/wiki/Kernel_embedding_of_distributions#Measuring_distance_between_distributions)）度量，以改善其深度值函数的界限紧密度，并同时节省计算（Wasserstein 在计算上很昂贵）。在他们的实验中，他们发现转移预测模型的模型架构对性能有很大影响。在训练无模型 RL 代理时添加这些 DeepMDP 损失作为辅助损失会在大多数 Atari 游戏中带来很好的改进。
 
@@ -484,29 +497,33 @@ DeepMDP 将模型推广到规范最大均值差异（Norm-[MMD](https://en.wikip
 
 图 27. 控制的深度双模拟算法通过学习奖励模型和动力学模型学习双模拟度量表示。模型架构是孪生网络。（图片来源：[Zhang et al. 2020](https://arxiv.org/abs/2006.10742)）
 
-与 DeepMDP 类似，DBC 通过学习奖励模型和转移模型来建模动态。这两个模型在潜在空间 $\phi(s)$ 中运行。嵌入 $\phi$ 的优化取决于 [Ferns 等人 2004](https://arxiv.org/abs/1207.4114)（定理 4.5）和 [Ferns 等人 2011](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.295.2114&rep=rep1&type=pdf)（定理 2.6）中的一个重要结论：
+与 DeepMDP 类似，DBC 通过学习奖励模型和转移模型来建模动态。这两个模型在潜在空间$\phi(s)$中运行。嵌入$\phi$的优化取决于 [Ferns 等人 2004](https://arxiv.org/abs/1207.4114)（定理 4.5）和 [Ferns 等人 2011](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.295.2114&rep=rep1&type=pdf)（定理 2.6）中的一个重要结论：
 
-> 给定 $c \in (0, 1)$ 为折扣因子，$\pi$ 为持续改进的策略，$M$ 为状态空间 $\mathcal{S}$ 上有界[伪度量](https://mathworld.wolfram.com/Pseudometric.html)的空间，我们可以定义 $\mathcal{F}: M \mapsto M$：
-> 
-> $$ \mathcal{F}(d; \pi)(s_i, s_j) = (1-c) \vert \mathcal{R}_{s_i}^\pi - \mathcal{R}_{s_j}^\pi \vert + c W_d (\mathcal{P}_{s_i}^\pi, \mathcal{P}_{s_j}^\pi) $$
-> 
-> 然后，$\mathcal{F}$ 有一个唯一的不动点 $\tilde{d}$，它是一个 $\pi^*$-双模拟度量，且 $\tilde{d}(s_i, s_j) = 0 \iff s_i \sim s_j$.
+> 给定$c \in (0, 1)$为折扣因子，$\pi$为持续改进的策略，$M$为状态空间$\mathcal{S}$上有界[伪度量](https://mathworld.wolfram.com/Pseudometric.html)的空间，我们可以定义$\mathcal{F}: M \mapsto M$：
+>
+> $$
+> \mathcal{F}(d; \pi)(s_i, s_j) = (1-c) \vert \mathcal{R}_{s_i}^\pi - \mathcal{R}_{s_j}^\pi \vert + c W_d (\mathcal{P}_{s_i}^\pi, \mathcal{P}_{s_j}^\pi)
+> $$
+>
+> 然后，$\mathcal{F}$有一个唯一的不动点$\tilde{d}$，它是一个$\pi^*$-双模拟度量，且$\tilde{d}(s_i, s_j) = 0 \iff s_i \sim s_j$.
 
 [证明并不是微不足道的。我可能会在将来添加或不添加 _(:3」∠)_ …]
 
-给定观察对的批次，$\phi$ 的训练损失 $J(\phi)$ 最小化策略内的双模拟度量和潜在空间中的欧氏距离之间的均方误差：
+给定观察对的批次，$\phi$的训练损失$J(\phi)$最小化策略内的双模拟度量和潜在空间中的欧氏距离之间的均方误差：
 
-$$ J(\phi) = \Big( \|\phi(s_i) - \phi(s_j)\|_1 - \vert \hat{\mathcal{R}}(\bar{\phi}(s_i)) - \hat{\mathcal{R}}(\bar{\phi}(s_j)) \vert - \gamma W_2(\hat{\mathcal{P}}(\cdot \vert \bar{\phi}(s_i), \bar{\pi}(\bar{\phi}(s_i))), \hat{\mathcal{P}}(\cdot \vert \bar{\phi}(s_j), \bar{\pi}(\bar{\phi}(s_j)))) \Big)² $$
+$$
+J(\phi) = \Big( \|\phi(s_i) - \phi(s_j)\|_1 - \vert \hat{\mathcal{R}}(\bar{\phi}(s_i)) - \hat{\mathcal{R}}(\bar{\phi}(s_j)) \vert - \gamma W_2(\hat{\mathcal{P}}(\cdot \vert \bar{\phi}(s_i), \bar{\pi}(\bar{\phi}(s_i))), \hat{\mathcal{P}}(\cdot \vert \bar{\phi}(s_j), \bar{\pi}(\bar{\phi}(s_j)))) \Big)²
+$$
 
-其中 $\bar{\phi}(s)$ 表示带有停止梯度的 $\phi(s)$，$\bar{\pi}$ 是平均策略输出。学习的奖励模型 $\hat{\mathcal{R}}$ 是确定性的，学习的前向动力学模型 $\hat{\mathcal{P}}$ 输出一个高斯分布。
+其中$\bar{\phi}(s)$表示带有停止梯度的$\phi(s)$，$\bar{\pi}$是平均策略输出。学习的奖励模型$\hat{\mathcal{R}}$是确定性的，学习的前向动力学模型$\hat{\mathcal{P}}$输出一个高斯分布。
 
 DBC 基于 SAC，但在潜在空间中运行：
 
 ![](img/579df37ba2e91b0e0cc947c2d8a222b4.png)
 
-图 28\. Deep Bisimulation for Control 的算法。（图片来源：[Zhang 等人 2020](https://arxiv.org/abs/2006.10742)）
+图 28. Deep Bisimulation for Control 的算法。（图片来源：[Zhang 等人 2020](https://arxiv.org/abs/2006.10742)）
 
-* * *
+---
 
 引用为：
 
@@ -586,20 +603,16 @@ DBC 基于 SAC，但在潜在空间中运行：
 
 [32] Abe Fetterman & Josh Albrecht. [“通过 Bootstrap Your Own Latent (BYOL) 了解自监督和对比学习”](https://untitled-ai.github.io/understanding-self-supervised-contrastive-learning.html) 无标题博客。2020 年 8 月 24 日。
 
-+   [表示学习](https://lilianweng.github.io/tags/representation-learning/)
++ [表示学习](https://lilianweng.github.io/tags/representation-learning/)
++ [长文](https://lilianweng.github.io/tags/long-read/)
++ [生成模型](https://lilianweng.github.io/tags/generative-model/)
++ [目标识别](https://lilianweng.github.io/tags/object-recognition/)
 
-+   [长文](https://lilianweng.github.io/tags/long-read/)
 
-+   [生成模型](https://lilianweng.github.io/tags/generative-model/)
 
-+   [目标识别](https://lilianweng.github.io/tags/object-recognition/)
++ [强化学习](https://lilianweng.github.io/tags/reinforcement-learning/)
++ [无监督学习](https://lilianweng.github.io/tags/unsupervised-learning/)
 
-+   [强化学习](https://lilianweng.github.io/tags/reinforcement-learning/)
+[« 强化学习课程](https://lilianweng.github.io/posts/2020-01-29-curriculum-rl/) [» 进化策略](https://lilianweng.github.io/posts/2019-09-05-evolution-strategies/)
 
-+   [无监督学习](https://lilianweng.github.io/tags/unsupervised-learning/)
-
-[«
-
-强化学习课程](https://lilianweng.github.io/posts/2020-01-29-curriculum-rl/) [»
-
-[进化策略](https://lilianweng.github.io/posts/2019-09-05-evolution-strategies/)© 2024 [Lil'Log](https://lilianweng.github.io/) 由[Hugo](https://gohugo.io/) & [PaperMod](https://git.io/hugopapermod)提供[](#top "返回顶部（Alt + G)")
+© 2024 [Lil'Log](https://lilianweng.github.io/) 由 [Hugo](https://gohugo.io/) & [PaperMod](https://git.io/hugopapermod) 提供 [返回顶部（Alt + G）](#top)

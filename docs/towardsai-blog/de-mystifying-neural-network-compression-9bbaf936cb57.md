@@ -1,3 +1,4 @@
+
 # 去神秘化的神经网络压缩
 
 > 原文：<https://pub.towardsai.net/de-mystifying-neural-network-compression-9bbaf936cb57?source=collection_archive---------2----------------------->
@@ -113,7 +114,9 @@
 **修剪步骤**
 
 1.  得到剪枝率 *(p)*
+
 2.  阈值 *(t) = p*stdev(所有权重)*
+
 3.  将所有低于 *t* 的重量设置为 0
 
 下面的代码片段是针对步骤 1 和 2 的。

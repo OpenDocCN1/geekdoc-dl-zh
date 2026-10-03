@@ -1,8 +1,9 @@
+
 # 新冠肺炎封锁影响分析
 
 > 原文：<https://pub.towardsai.net/covid-19-lockdown-impact-analysis-using-python-and-plotly-cff5c2c38964?source=collection_archive---------0----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)，[观点](https://towardsai.net/p/category/opinion)
+## 数据科学，观点
 
 ## 使用谷歌的社区移动数据分析新冠肺炎封锁如何影响日常活动。
 
@@ -32,12 +33,18 @@ df = pd.read_csv('data.csv')
 如您所见，共有 7L 个条目，包括所有国家和州。在上述数据集中，从 2 月 15 日到 7 月 21 日跟踪移动性(该数据定期更新)。
 
 跟踪流动性的六个类别是-
-1。娱乐——包括酒吧、剧院、咖啡馆等。
-2。杂货和药房
-3。公园——包括国家森林、公共花园等。
-4。公交车站——包括地铁站、海港、出租车站等。
-5。工作空间
-6。住宅区。
+
+1. 娱乐——包括酒吧、剧院、咖啡馆等。
+
+2. 杂货和药房
+
+3. 公园——包括国家森林、公共花园等。
+
+4. 公交车站——包括地铁站、海港、出租车站等。
+
+5. 工作空间
+
+6. 住宅区。
 
 在移除不必要的列并仅提取印度的统计数据后，我们的新数据集`df_india`看起来像是—
 
@@ -75,7 +82,7 @@ df = pd.read_csv('data.csv')
 
 ![](img/5eac252d16cf7d70ce0ad5f81fb6d1ed.png)
 
-我们将分析印度特伦甘纳邦和安得拉邦这两个邦的流动性。首先让我们从`df_india.`中过滤出这两种状态的数据
+我们将分析印度特伦甘纳邦和安得拉邦这两个邦的流动性。首先让我们从`df_india`中过滤出这两种状态的数据
 
 ```
 df_india_Telangana_and_AP = df_india[(df_india["State"] == "Telangana") | (df_india["State"] == "Andhra Pradesh")]
@@ -100,8 +107,6 @@ df_india_Telangana_and_AP = df_india[(df_india["State"] == "Telangana") | (df_in
 ## 逐相分析
 
 正如我之前提到的，印度的锁定分 4 个阶段实施，解锁分 2 个阶段实施，让我们比较一下各阶段的移动趋势。我们将绘制一个线状图，将百分比的周平均值作为视觉上吸引人的图表。我们将为每个州创建单独的地块。
-
-/
 
 ![](img/c12b5452a539493d6b31ef293ab5aba2.png)
 

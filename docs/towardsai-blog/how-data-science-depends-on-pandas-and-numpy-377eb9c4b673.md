@@ -1,3 +1,5 @@
+
+
 # 数据科学如何依赖熊猫和 Numpy？
 
 > 原文：<https://pub.towardsai.net/how-data-science-depends-on-pandas-and-numpy-377eb9c4b673?source=collection_archive---------1----------------------->
@@ -71,7 +73,7 @@ Column10 NaN
 
 **解释:**
 
-在第一个程序中，你可以看到我们正在使用' DataFrame()'函数。在函数内部，我们将值作为“np.nan”进行传递，用 nan 值初始化您的数据框。接下来，我们初始化索引值，并为包含 NaN 值的列提供一个名称。当程序运行时，您将得到一个由 nan 组成的数据框，输入列名和索引。
+在第一个程序中，你可以看到我们正在使用' DataFrame()'函数。在函数内部，我们将值作为'np.nan'进行传递，用 nan 值初始化您的数据框。接下来，我们初始化索引值，并为包含 NaN 值的列提供一个名称。当程序运行时，您将得到一个由 nan 组成的数据框，输入列名和索引。
 
 **注意:'** np.nan '默认为' float '数据类型。
 
@@ -79,7 +81,7 @@ Column10 NaN
 
 > ***导入数据时熊猫数据框中的日期***
 
-熊猫在导入数据时发现很难识别日期。但是有一种方法可以让它识别，那就是传递“parse_dates”参数。
+熊猫在导入数据时发现很难识别日期。但是有一种方法可以让它识别，那就是传递'parse_dates'参数。
 
 **例如:从 CSV 文件中读取数据**
 
@@ -117,14 +119,16 @@ pd.read_csv(infile, parse_dates={‘datetime’: [‘date’, ‘time’]}, date
 
 *   **旋转数据框**
 
-使用 pivot()函数旋转数据框。此函数以一种由于大量值而导致多个索引列的方式重塑数据框。
+使用`pivot()`函数旋转数据框。此函数以一种由于大量值而导致多个索引列的方式重塑数据框。
 
-**注意:** pivot()函数不支持数据聚合
+**注意:** `pivot()`函数不支持数据聚合
 
-pivot()函数基本上有 3 个参数:
+`pivot()`函数基本上有 3 个参数:
 
 1.  **值:**您可以指定希望在数据透视表中看到的原始数据框中的值。
+
 2.  **列:**这将是结果表中的列。
+
 3.  **索引:**这将是最终表格中的索引。
 
 **程序:**
@@ -145,9 +149,9 @@ categoryBlue          19.99    NaN       15.95Red           11.42    23.50      
 
 **解释:**
 
-这里，我们首先传递所有三个参数来形成数据框。然后我们使用 pivot()函数，它最终将整形后的数据显示为输出。
+这里，我们首先传递所有三个参数来形成数据框。然后我们使用`pivot()`函数，它最终将整形后的数据显示为输出。
 
-注意:需要注意的是，你的数据不能包含重复的列值，否则你会得到一个错误信息。如果您的数据不是唯一的，那么尝试 pivot_table()方法。
+注意:需要注意的是，你的数据不能包含重复的列值，否则你会得到一个错误信息。如果您的数据不是唯一的，那么尝试`pivot_table()`方法。
 
 *   **使用 Melt()重塑数据帧**
 
@@ -173,7 +177,7 @@ print(pd.melt(people, id_vars=[‘First Name’, ‘Last Name’], var_name=’C
 
 **解释:**
 
-首先，创建数据框。接下来，我们将使用“melt”函数，其中我们将第一个参数作为“people”(创建的数据框)传递。然后是标识符变量(名、姓)，最后是所有测量值(主题、标记将在“类别”列名下)。
+首先，创建数据框。接下来，我们将使用'melt'函数，其中我们将第一个参数作为'people'(创建的数据框)传递。然后是标识符变量(名、姓)，最后是所有测量值(主题、标记将在'类别'列名下)。
 
 > ***迭代数据帧***
 
@@ -194,7 +198,7 @@ import numpy as npdf = pd.DataFrame(data=np.array([[10, 11, 12], [13, 14, 15], [
 
 **解释:**
 
-上面的程序使用一个 for 循环和一个 itterrows()函数的组合来迭代一系列数据。首先，我们创建了一个数据框。接下来，当调用 print 函数时，它首先显示“col1”中的所有值。当循环结束时，它移动到下一行，并继续打印下一列的值，直到循环结束。
+上面的程序使用一个 for 循环和一个`itterrows()`函数的组合来迭代一系列数据。首先，我们创建了一个数据框。接下来，当调用 print 函数时，它首先显示'col1'中的所有值。当循环结束时，它移动到下一行，并继续打印下一列的值，直到循环结束。
 
 > ***将数据帧写入文件***
 
@@ -210,7 +214,7 @@ writer.save()
 
 **说明:**
 
-第一个程序向我们展示了将 pandas 数据帧写入 CSV 文件的语法。但是现在，你的数据是用 CSV 格式写的，没有任何分隔符。所以，如果你想添加一个分隔符，使用' sep '参数，如第二个程序所示。第三个程序是将数据框写入并保存到 excel 文件中。
+第一个程序向我们展示了将 pandas 数据帧写入 CSV 文件的语法。但是现在，你的数据是用 CSV 格式写的，没有任何分隔符。所以，如果你想添加一个分隔符，使用'sep'参数，如第二个程序所示。第三个程序是将数据框写入并保存到 excel 文件中。
 
 > ***结论***
 
@@ -221,11 +225,20 @@ writer.save()
 # 推荐文章
 
 1.[8 Python 的主动学习见解收集模块](/8-active-learning-insights-of-python-collection-module-6c9e0cc16f6b)
+
 2。 [NumPy:图像上的线性代数](/numpy-linear-algebra-on-images-ed3180978cdb?source=friends_link&sk=d9afa4a1206971f9b1f64862f6291ac0)3。[Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
+
 4。[熊猫:处理分类数据](/pandas-dealing-with-categorical-data-7547305582ff?source=friends_link&sk=11c6809f6623dd4f6dd74d43727297cf)
+
 5。[超参数:机器学习中的 RandomSeachCV 和 GridSearchCV](/hyper-parameters-randomseachcv-and-gridsearchcv-in-machine-learning-b7d091cf56f4?source=friends_link&sk=cab337083fb09601114a6e466ec59689)
+
 6。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+
 7 全面讲解了线性回归。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+
 充分解释了 Logistic 回归 8。[数据分发使用 Numpy 与 Python](/data-distribution-using-numpy-with-python-3b64aae6f9d6?source=friends_link&sk=809e75802cbd25ddceb5f0f6496c9803)
+
 9。[机器学习中的决策树 vs 随机森林](/decision-trees-vs-random-forests-in-machine-learning-be56c093b0f?source=friends_link&sk=91377248a43b62fe7aeb89a69e590860)
+
 10。[用 Python 实现数据预处理的标准化](/standardization-in-data-preprocessing-with-python-96ae89d2f658?source=friends_link&sk=f348435582e8fbb47407e9b359787e41)
+

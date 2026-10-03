@@ -1,3 +1,4 @@
+
 # OpenCV 和 Python 的图像差异
 
 > 原文：<https://pyimagesearch.com/2017/06/19/image-difference-with-opencv-and-python/>
@@ -12,7 +13,7 @@
 
 **要了解更多关于用 Python 和 OpenCV 计算和可视化图像差异的信息，*继续阅读*。**
 
-*   【2021 年 7 月更新:增加了一节，介绍比较图像差异的方法以及如何使用 siamese 网络的补充阅读资源。
+*【2021 年 7 月更新:增加了一节，介绍比较图像差异的方法以及如何使用 siamese 网络的补充阅读资源。*
 
 ## OpenCV 和 Python 的图像差异
 
@@ -28,14 +29,12 @@
 
 ```py
 $ pip install --upgrade scikit-image
-
 ```
 
 同时，继续安装/升级`imutils`:
 
 ```py
 $ pip install --upgrade imutils
-
 ```
 
 现在我们的系统已经具备了先决条件，让我们继续。
@@ -74,7 +73,6 @@ ap.add_argument("-f", "--first", required=True,
 ap.add_argument("-s", "--second", required=True,
 	help="second")
 args = vars(ap.parse_args())
-
 ```
 
 **第 2-5 行**显示我们的进口。我们将使用`compare_ssim`(来自 scikit-image)、`argparse`、`imutils`和`cv2` (OpenCV)。
@@ -91,7 +89,6 @@ imageB = cv2.imread(args["second"])
 # convert the images to grayscale
 grayA = cv2.cvtColor(imageA, cv2.COLOR_BGR2GRAY)
 grayB = cv2.cvtColor(imageB, cv2.COLOR_BGR2GRAY)
-
 ```
 
 我们将第一个和第二个图像`--first`和`--second`加载到**的第 16 行和第 17 行**，分别存储为`imageA`和`imageB`。
@@ -114,7 +111,6 @@ grayB = cv2.cvtColor(imageB, cv2.COLOR_BGR2GRAY)
 (score, diff) = compare_ssim(grayA, grayB, full=True)
 diff = (diff * 255).astype("uint8")
 print("SSIM: {}".format(score))
-
 ```
 
 使用 scikit-image 中的`compare_ssim`函数，我们计算出一个`score`和差值图像`diff` ( **第 25 行**)。
@@ -133,7 +129,6 @@ thresh = cv2.threshold(diff, 0, 255,
 cnts = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL,
 	cv2.CHAIN_APPROX_SIMPLE)
 cnts = imutils.grab_contours(cnts)
-
 ```
 
 在**的第 31 行和第 32 行**，我们使用`cv2.THRESH_BINARY_INV`和`cv2.THRESH_OTSU`为我们的`diff`图像设定阈值——使用竖线‘或’符号`|`同时应用这两个设置。有关 Otsu 双峰阈值设置的详细信息，请参见 OpenCV 文档。
@@ -164,7 +159,6 @@ cv2.imshow("Modified", imageB)
 cv2.imshow("Diff", diff)
 cv2.imshow("Thresh", thresh)
 cv2.waitKey(0)
-
 ```
 
 从第 38 行**开始，我们循环遍历我们的轮廓`cnts`。首先，我们使用`cv2.boundingRect`函数计算轮廓周围的边界框。我们将相关的 *(x，y**)*-坐标存储为`x`和`y`，矩形的宽度/高度存储为`w`和`h`。**
@@ -188,7 +182,6 @@ cv2.waitKey(0)
 ```py
 $ python image_diff.py --first images/original_02.png 
 	--second images/modified_02.png
-
 ```
 
 如图 6 中的**所示，安全芯片和账户持有人的姓名都被移除了:**
@@ -204,7 +197,6 @@ $ python image_diff.py --first images/original_02.png
 ```py
 $ python image_diff.py --first images/original_03.png 
 	--second images/modified_03.png
-
 ```
 
 注意图 7 中**的以下变化:**
@@ -216,7 +208,7 @@ $ python image_diff.py --first images/original_03.png
 
 在像支票这样的复杂图像上，通常很难用肉眼发现所有的差异。幸运的是，我们现在可以轻松地计算差异，并使用 Python、OpenCV 和 scikit-image 制作的这个方便的脚本可视化结果。
 
-### **比较图像差异的其他方法**
+### 比较图像差异的其他方法
 
 本教程讲述了如何使用结构相似性指数(SSIM)来比较两幅图像并找出两者之间的差异。
 

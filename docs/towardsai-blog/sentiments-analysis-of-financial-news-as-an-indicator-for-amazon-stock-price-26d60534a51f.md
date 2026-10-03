@@ -1,3 +1,4 @@
+
 # 作为亚马逊股价指标的财经新闻情感分析
 
 > 原文：<https://pub.towardsai.net/sentiments-analysis-of-financial-news-as-an-indicator-for-amazon-stock-price-26d60534a51f?source=collection_archive---------0----------------------->
@@ -12,13 +13,13 @@
 
 这只适用于交易量高、主要媒体都有活跃新闻报道的股票。一般来说，纳斯达克、道琼斯或标准普尔 500 等主要市场指数的成份股都将满足这些标准。
 
-在本文中，我们将讨论为 Amazon.com 股票建立这样一个情绪分析管道的必要步骤。
+在本文中，我们将讨论为 `Amazon.com` 股票建立这样一个情绪分析管道的必要步骤。
 
 您必须选择要提取的页面部分。通常，人们希望提取新闻文章的作者姓名、日期、标题和全文。
 
 # 绘制亚马逊股票价格
 
-在我们开始实际获取情绪数据之前，让我们先获取亚马逊股票价格(AMZN)的股票市场数据。我喜欢用 Alphavantage 的 API 获取股市数据；它可以免费使用，但是你必须生成一个 API 密匙。
+在我们开始实际获取情绪数据之前，让我们先获取亚马逊股票价格(`AMZN`)的股票市场数据。我喜欢用 `Alphavantage` 的 API 获取股市数据；它可以免费使用，但是你必须生成一个 API 密匙。
 
 ```
 import requests 
@@ -55,9 +56,9 @@ plt.subplots_adjust(hspace=0.75)
 
 如果你打算收集多个新闻源，以结构化格式批量获取新闻文章将需要大量的数据争论。一个很好的起点是查看我们在[上的博客文章，抓取 CNN 新闻文章](http://www.specrom.com/blog/cnn-news-web-scraping/)，并以此为模板抓取标题、内容、日期、作者等。来自其他新闻网站。
 
-一旦你有了原始文章，你就必须将它们加载到一个全文搜索数据库中，比如 Elasticsearch、Amazon Cloudsearch、Apache Solr 等。然后搜索您选择的股票名称或股票代码来查找相关文章。
+一旦你有了原始文章，你就必须将它们加载到一个全文搜索数据库中，比如 `Elasticsearch`、`Amazon Cloudsearch`、`Apache Solr` 等。然后搜索您选择的股票名称或股票代码来查找相关文章。
 
-相反，我们将使用免费的公共 API，让我们查询过去 7 天内所有主要新闻来源的新闻文章。我们的[最新和历史新闻 API](http://www.specrom.com/news-api) 每个 API 调用最多返回 100 篇新闻文章，如果需要，您可以对结果进行分页。你需要注册 rapidapi 来获得一个密钥，但它是免费的(不需要信用卡),你可以在基础层免费使用 api。
+相反，我们将使用免费的公共 API，让我们查询过去 7 天内所有主要新闻来源的新闻文章。我们的[最新和历史新闻 API](http://www.specrom.com/news-api) 每个 API 调用最多返回 100 篇新闻文章，如果需要，您可以对结果进行分页。你需要注册 `rapidapi` 来获得一个密钥，但它是免费的(不需要信用卡),你可以在基础层免费使用 api。
 
 ```
 import requests
@@ -76,7 +77,7 @@ fetching page  1
 Total results found:  1263
 ```
 
-让我们把它加载到 pandas dataframe 中，稍后用于情感分析。
+让我们把它加载到 `pandas` dataframe 中，稍后用于情感分析。
 
 ```
 import numpy as np
@@ -93,7 +94,7 @@ author  content     description     publishedAt     source_name     source_url  
 
 # 使用 NLTK 的 Vader 进行情感分析
 
-有许多算法可以计算文本的情感；最好的通常是在神经网络上训练的，例如在大数据集上的 BERT。您可以使用它进行精确的分析，然而，对于像这样的经验法则研究，我们可以简单地使用 NLTK 库打包的 vader 情绪算法。情绪得分从-1 到 1 不等，一个复合列给出了情绪得分。
+有许多算法可以计算文本的情感；最好的通常是在神经网络上训练的，例如在大数据集上的 `BERT`。您可以使用它进行精确的分析，然而，对于像这样的经验法则研究，我们可以简单地使用 `NLTK` 库打包的 `vader` 情绪算法。情绪得分从 -1 到 1 不等，一个复合列给出了情绪得分。
 
 ```
 import nltk
@@ -131,12 +132,21 @@ date
 
 我们现在需要做的就是将这一情绪得分绘制成条形图，并与股价进行比较。
 
+
+
 ```
-import matplotlib.pyplot as pltplt.rcParams['figure.figsize'] = [10, 6]mean_scores = mean_scores.unstack()# Get the cross-section of compound in the 'columns' axis
-mean_scores = mean_scores.xs('compound').transpose()# Plot a bar chart with pandas
+import matplotlib.pyplot as plt
+plt.rcParams['figure.figsize'] = [10, 6]
+mean_scores = mean_scores.unstack()
+# Get the cross-section of compound in the 'columns' axis
+mean_scores = mean_scores.xs('compound').transpose()
+# Plot a bar chart with pandas
 mean_scores.plot(kind = 'bar')
-plt.grid()# Plotting a subset of amazon stock price for 7 days
-# code block 1.2 (Cont.)# Plotting stock and volumetop = plt.subplot2grid((4,4), (0, 0), rowspan=3, colspan=4)
+plt.grid()
+# Plotting a subset of amazon stock price for 7 days
+# code block 1.2 (Cont.)
+# Plotting stock and volume
+top = plt.subplot2grid((4,4), (0, 0), rowspan=3, colspan=4)
 top.plot(df2['timestamp'], df2['close'], label = 'Closing price')
 plt.title('Amazon Close Price')
 plt.legend(loc=2)
@@ -147,13 +157,14 @@ plt.gcf().set_size_inches(12,8)
 plt.subplots_adjust(hspace=0.75)
 ```
 
-![](img/b4de7d88bd232b7840a2ee34bbb56542.png)![](img/ee1e5c2e671ceea91f4e229da60764cd.png)
+![](img/b4de7d88bd232b7840a2ee34bbb56542.png)
+![](img/ee1e5c2e671ceea91f4e229da60764cd.png)
 
 我们可以立即看到，9 月 23 日之后积极的消息情绪导致整体价格上涨。这种简单化的分析仍然有很多局限性，但它确实表明新闻的情感分析非常有效。
 
-主要限制包括:
+主要限制包括：
 
-*   当组合不同的新闻来源时，我们必须通过考虑总体[领域权威和每个来源的受众总数](http://www.specrom.com/domain-ranking-and-authority-api/)来对情感得分进行加权平均。例如,《华尔街日报》上的负面文章应该比 seeking alpha 博客上的负面文章获得更高的情感价值。
-*   我们应始终考虑特定行业中一篮子证券的股价变动，以解释任何行业或宏观经济变化，尤其是在疫情引发的市场波动的不确定时期。
+- 当组合不同的新闻来源时，我们必须通过考虑总体[领域权威和每个来源的受众总数](http://www.specrom.com/domain-ranking-and-authority-api/)来对情感得分进行加权平均。例如，《华尔街日报》上的负面文章应该比 seeking alpha 博客上的负面文章获得更高的情感价值。
+- 我们应始终考虑特定行业中一篮子证券的股价变动，以解释任何行业或宏观经济变化，尤其是在疫情引发的市场波动的不确定时期。
 
 *最初发表于*[T5【http://www.specrom.com】](http://www.specrom.com/blog/sentiments-analysis-financial-news-of-amazon/)*。*

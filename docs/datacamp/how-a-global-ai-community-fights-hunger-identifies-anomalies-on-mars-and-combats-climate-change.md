@@ -1,10 +1,11 @@
+
 # 全球人工智能社区如何战胜饥饿，识别火星上的异常现象并应对气候变化
 
 > 原文：<https://web.archive.org/web/20230101103339/https://www.datacamp.com/blog/how-a-global-ai-community-fights-hunger-identifies-anomalies-on-mars-and-combats-climate-change>
 
 DataCamp 合作伙伴 Omdena 是一个快速发展的全球平台，通过参与解决饥饿和气候变化等重大问题的现实世界挑战，加速有抱负的数据科学家、人工智能工程师和爱好者的学习。
 
-我们的口号是“为了好，为了人民，为了人民，建设人工智能”，这代表了我们的使命:使人工智能民主化，并为个人和[使命驱动的组织](https://web.archive.org/web/20220705003436/https://omdena.com/ai-challenge/)提供机会，以开发高影响力的人工智能解决方案。
+我们的口号是“为了好，为了人民，为了人民，建设人工智能”，这代表了我们的使命：使人工智能民主化，并为个人和[使命驱动的组织](https://web.archive.org/web/20220705003436/https://omdena.com/ai-challenge/)提供机会，以开发高影响力的人工智能解决方案。
 
 我们的平台是独一无二的，因为我们专注于我们的支持性和多元化社区之间的协作。在我们为期两个月的挑战中，由 30 至 50 名爱好者和导师组成的小组通过利用不同的观点和确定最适合的模型，从不同的角度解决一个问题。
 
@@ -24,7 +25,7 @@ Omdena 其实是偶然开始的。印度一家名为 [cleantech](https://web.arc
 
 开始的过程很简单。首先，你将在我们的网页上选择一个挑战。接下来，您将通过回答几个问题来申请挑战。最后，如果您被我们的全球挑战赛选中，您将会收到通知。
 
-我们的社区已经为一些非常了不起的项目做出了贡献。我们之前面临的一些挑战包括:
+我们的社区已经为一些非常了不起的项目做出了贡献。我们之前面临的一些挑战包括：
 
 *   在尼泊尔与联合国 WFP 一起鉴定作物和对抗饥饿。
 *   建立一个端到端的管道，能够直接从火星轨道数据探测器下载图像，并使用深度学习模型分析火星表面的异常情况。
@@ -32,17 +33,17 @@ Omdena 其实是偶然开始的。印度一家名为 [cleantech](https://web.arc
 *   了解气候变化、社区被迫流离失所和索马里暴力冲突之间的关系。
 *   打造[对话式 AI 助手](https://web.archive.org/web/20220705003436/https://medium.com/omdena/neural-transfer-learning-in-nlp-for-post-traumatic-stress-disorder-assessment-c173412a2394)帮助创伤后应激障碍患者克服创伤。
 
-我们的合作者来自不同的领域和专业水平，我们将让他们的反馈为我们说话:
+我们的合作者来自不同的领域和专业水平，我们将让他们的反馈为我们说话：
 
 > “这是我与 Omdena 合作的第二个项目，这是一条非凡的成长之路！这里的经历真的很有价值。”—Leo，巴西，数据科学家和管理顾问
-> 
+
 > “感谢你们帮助世界各地像我这样的人实现他们的梦想和目标，同时拥有令人惊叹的导师，并在世界上产生积极影响。”—Gerardo Duran，墨西哥，初级数据科学家
 
 ## 我们如何利用 DataCamp 使我们的社区数据流畅
 
 DataCamp 被我们社区中的许多合作者使用。我们苛刻的现实世界挑战需要强大的人工智能理论基础，DataCamp 允许我们社区中具有不同经验水平的成员在方便的时候以自己的速度学习。DataCamp 提供超过 275 门数据科学和分析课程，相当于 1000 多个小时的学习内容！
 
-DataCamp 的使命与我们的紧密一致:使数据技能大众化，并[提高数据流畅性](https://web.archive.org/web/20220705003436/https://www.datacamp.com/resources/whitepapers/what-data-fluency-looks-like)。我们与他们合作，为应对我们的挑战的优秀合作者提供一些关键的好处。
+DataCamp 的使命与我们的紧密一致：使数据技能大众化，并[提高数据流畅性](https://web.archive.org/web/20220705003436/https://www.datacamp.com/resources/whitepapers/what-data-fluency-looks-like)。我们与他们合作，为应对我们的挑战的优秀合作者提供一些关键的好处。
 
 > “DataCamp 旨在提供学习数据科学和分析技能的最佳平台。我们希望让每个人都有机会使用这些工具，让数据变得流畅。我们支持 Omdena 的 AI 使命，用数据解决世界上最大的问题。”—Martijn Theuwissen，DataCamp 的联合创始人
 

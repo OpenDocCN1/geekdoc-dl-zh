@@ -1,34 +1,31 @@
-# Python 词典理解
+
+# Python 字典理解
 
 > 原文：<https://pub.towardsai.net/python-dictionary-comprehension-e3c7ede7393f?source=collection_archive---------0----------------------->
 
 ## [编程](https://towardsai.net/p/category/programming)
 
-字典是 python 中的数据结构，以键值对的形式存储数据。这个博客的目标是理解和实现字典理解的一些用例。理解使我们能够成为函数式编程的一部分，函数式编程的目标是使代码更加优雅、易读和单行。
-
-![](img/9a87f78af4f0500e7c463bd97d8f4785.png)
+字典是 Python 中的数据结构，以键值对的形式存储数据。这个博客的目标是理解和实现字典理解的一些用例。理解使我们能够成为函数式编程的一部分，函数式编程的目标是使代码更加优雅、易读和单行。
 
 **什么是字典理解？**
 
 字典理解让我们用一行代码在字典上运行循环，类似于列表理解。
 
-字典的语法:
+字典的语法：
 
-> {key:在<iterable>中(key，value)的值</iterable>
+> `{key: value for (key, value) in <iterable>}`
 
-Iterable 可以是列表、元组或字典，或者任何其他 python 数据结构。
+`Iterable`可以是列表、元组或字典，或者任何其他 Python 数据结构。
 
-1.  **用 python 数据结构创建字典。**
+### 1. 用 Python 数据结构创建字典
 
 ```
 #keys are tuples and values are list
 key=(1,2,3,4) →tuple
-val=[‘strawberry’,’blackberry’,’cloudberry’,’blueberry’] →list#zip() function ties them up together like real life zip does
+val=['strawberry','blackberry','cloudberry','blueberry'] →list#zip() function ties them up together like real life zip does
 berries={key:val for (key,val) in zip(key,val)}
 print(berries)
 ```
-
-![](img/5502aa1bdd3c4304990920480cb5e50c.png)
 
 ```
 #cal squars of numbers and create a dictionary
@@ -36,9 +33,7 @@ sqr={ x:x**2 for x in [2,3,7,6,9]}
 print(sqr)
 ```
 
-![](img/b2055a6bfbe0b1aa0f2cd3c0a67046e4.png)
-
-**2。从现有字典创建新字典。**
+### 2. 从现有字典创建新字典
 
 ```
 #create a dictionary from lists as belowk=[i for i in range(1,10)]
@@ -49,9 +44,7 @@ add_nums={k:v+5 for k,v in nums.items()}
 print(add_nums)
 ```
 
-![](img/787e936973d6591807ad7f9b73eedeb3.png)
-
-**3。带理解的条件句**
+### 3. 带理解的条件句
 
 ```
 #extract even numbers and square them up to create new dict
@@ -59,28 +52,22 @@ even={x:x**2 for x in range(1,10) if x%2==0}
 even
 ```
 
-![](img/a879c1572bac08707c03e3fa4592b44f.png)
-
 ```
 #add multiple conditions to if clause
 odd={x:x**2 for x in range(1,20) if x>2 and x%2!=0}
 odd
 ```
 
-![](img/48bd0cd0945938c539220ca9e14f2662.png)
-
-**4。带有理解的嵌套 if-else**
+### 4. 带有理解的嵌套 if-else
 
 ```
 #lets say we have dictionary of persons and categorize them as young, adult and senior citizens as per their age
-#logic age<18 young, age>18 and age<=60 adult, age>60 senior citizenper_age={‘kobe’:2,’vivek’:30,’richie’:19,’vishakha’:28,’krish’:62,’jeff’:65,’billy’:12}
-age_cat={ k:(‘young’ if v<=18 else ‘adult’ if (v>=18 and v<=60) else ‘senior citizen’) for k,v in per_age.items()}
+#logic age<18 young, age>18 and age<=60 adult, age>60 senior citizenper_age={'kobe':2,'vivek':30,'richie':19,'vishakha':28,'krish':62,'jeff':65,'billy':12}
+age_cat={ k:('young' if v<=18 else 'adult' if (v>=18 and v<=60) else 'senior citizen') for k,v in per_age.items()}
 print(age_cat)
 ```
 
-![](img/3d66bff185590b81eb31b435cf30de80.png)
-
-**5。嵌套字典理解**
+### 5. 嵌套字典理解
 
 ```
 #nested dictionary comprehension
@@ -88,8 +75,6 @@ print(age_cat)
 nestd={ v1:{v2*v1 for v2 in range(1,11)} for v1 in range(1,4)}
 print(nestd)
 ```
-
-![](img/b5358b1901705ed434c0e20ce8e8ac48.png)
 
 字典上的理解就是这样。总之，我们已经介绍了一些实现和理解字典理解的用例。
 

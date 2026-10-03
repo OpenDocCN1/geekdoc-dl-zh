@@ -1,3 +1,4 @@
+
 # OpenAI 最近的对话式 AI: ChatGPT
 
 > 原文：<https://pub.towardsai.net/openais-most-recent-conversational-ai-chatgpt-4bd351d08718?source=collection_archive---------1----------------------->
@@ -69,9 +70,15 @@ ChatGPT 无疑是对话式人工智能的一个进步，非常有前途，特别
 ## 参考
 
 试试看:[https://chat.openai.com/](https://chat.openai.com/)
+
 open ai 的博文:[https://openai.com/blog/chatgpt/](https://openai.com/blog/chatgpt/)
+
 什么是 GPT-3:[https://youtu.be/gDDnTZchKec](https://youtu.be/gDDnTZchKec)
+
 什么是强化学习:[https://youtu.be/C5_NfQy_kZU](https://youtu.be/C5_NfQy_kZU)
+
 加入我们的 Discord 社区:[https://www.louisbouchard.ai/learn-ai-together/](https://www.louisbouchard.ai/learn-ai-together/)
+
 推特:[https://twitter.com/Whats_AI](https://twitter.com/Whats_AI)
+
 在 Patreon 上支持我:[https://www.patreon.com/whatsai](https://www.patreon.com/whatsai)

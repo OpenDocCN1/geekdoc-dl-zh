@@ -1,3 +1,4 @@
+
 # 基于 Keras 的有向掩模 R-CNN 的目标检测
 
 > 原文：<https://blog.paperspace.com/object-detection-directed-mask-r-cnn-keras/>
@@ -10,13 +11,13 @@
 
 本教程的大纲如下:
 
-1.  R-CNN 模型概述
-2.  区域提议
-3.  操纵由区域提议网络(RPN)产生的区域
-4.  定向屏蔽 R-CNN
-5.  参考
+1. R-CNN 模型概述
+2. 区域提议
+3. 操纵由区域提议网络(RPN)产生的区域
+4. 定向屏蔽 R-CNN
+5. 参考
 
-## **R-CNN 模型概述**
+## R-CNN 模型概述
 
 根据我以前的一个名为[更快的 R-CNN 的 Paperspace 博客教程，针对对象检测任务](https://blog.paperspace.com/faster-r-cnn-explained-object-detection)进行了解释，下图给出了对象检测模型涵盖的三个主要步骤。
 
@@ -34,9 +35,9 @@
 
 R-CNN 模型的一个缺点是该模型不能被端到端地训练，并且之前讨论的 3 个步骤是独立的。为了解决这个问题，R-CNN 架构被修改为一个新的扩展。这种更新的架构被称为更快的 R-CNN(在本文的[中介绍)，其中:](https://papers.nips.cc/paper/5638-faster-r-cnn-towards-real-time-object-detection-with-region-proposal-networks.pdf)
 
-*   区域提议网络(RPN)取代了选择性搜索算法。
-*   RPN 连接到预训练的 CNN，在那里它们两者可以被端到端地训练。
-*   SVM 分类器由预测每个类别概率的 Softmax 层代替。
+* 区域提议网络(RPN)取代了选择性搜索算法。
+* RPN 连接到预训练的 CNN，在那里它们两者可以被端到端地训练。
+* SVM 分类器由预测每个类别概率的 Softmax 层代替。
 
 更快的 R-CNN 只是一个由 3 部分组成的大网络，其中训练从 RPN 开始端到端地进行，直到 Softmax 层。
 
@@ -48,7 +49,7 @@ R-CNN 模型的一个缺点是该模型不能被端到端地训练，并且之�
 
 下一节集中在区域提案，解释本教程的主要贡献之一；即使用静态而不是动态的区域提议。
 
-## **地区提案**
+## 地区提案
 
 区域建议生成器(如选择性搜索或 RPN)生成大量可能有对象的区域。目标检测模型消耗的大部分时间只是检查每个区域是否包含目标。它以许多被拒绝的区域和少数包含对象的被接受的区域结束。
 
@@ -105,7 +106,7 @@ cv2.imwrite("SS_out.jpg", imOut)
 
 ![](img/8567c75f7c96e008f1af96ca0852079b.png)
 
-## **屏蔽 R-CNN Keras 示例**
+## 屏蔽 R-CNN Keras 示例
 
 名为 [matterport/Mask_RCNN](https://github.com/matterport/Mask_RCNN) 的现有 GitHub 项目提供了使用 TensorFlow 1 的 Mask R-CNN 模型的 Keras 实现。为了使用 TensorFlow 2，该项目在 [ahmedgad/Mask-RCNN-TF2](https://github.com/ahmedfgad/Mask-RCNN-TF2) 项目中进行了扩展，该项目将在本教程中用于构建 Mask R-CNN 和 [**定向 Mask R-CNN**](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed) 。
 
@@ -115,10 +116,10 @@ cv2.imwrite("SS_out.jpg", imOut)
 
 加载模型后，它就可以进行预测了。图像被读取并输入到`detect()`方法。此方法返回 4 个输出，分别代表以下内容:
 
-1.  检测对象的感兴趣区域(ROI)。
-2.  预测的类别标签。
-3.  班级成绩。
-4.  分段遮罩。
+1. 检测对象的感兴趣区域(ROI)。
+2. 预测的类别标签。
+3. 班级成绩。
+4. 分段遮罩。
 
 最后，调用`visualize`模块中的`display_instances()`函数来突出显示检测到的对象。
 
@@ -171,12 +172,12 @@ mrcnn.visualize.display_instances(image=image,
 
 要了解更多有关使用 TensorFlow 1 和 2 在 Keras 中使用 Mask R-CNN 的信息，请查看以下资源:
 
-*   [使用带 TensorFlow 1.14 和 Keras 的 Mask R-CNN 进行目标检测](https://blog.paperspace.com/mask-r-cnn-in-tensorflow-2-0)
-*   [使用带 TensorFlow 2.0 和 Keras 的 Mask R-CNN 进行目标检测](https://blog.paperspace.com/mask-r-cnn-tensorflow-2-0-keras)
+* [使用带 TensorFlow 1.14 和 Keras 的 Mask R-CNN 进行目标检测](https://blog.paperspace.com/mask-r-cnn-in-tensorflow-2-0)
+* [使用带 TensorFlow 2.0 和 Keras 的 Mask R-CNN 进行目标检测](https://blog.paperspace.com/mask-r-cnn-tensorflow-2-0-keras)
 
 为了达到本教程的目的，即构建一个只调查一组预定义区域的定向掩码 R-CNN，下一节将讨论如何操作区域建议网络(RPN)来检索和编辑区域建议。
 
-## **操纵由区域提议网络(RPN)产生的区域**
+## 操纵由区域提议网络(RPN)产生的区域
 
 Mask R-CNN 架构中负责产生区域提议的部分是(正如您可能已经猜到的)区域提议网络(RPN)。它使用锚的概念，这有助于产生不同比例和长宽比的区域建议。
 
@@ -185,6 +186,12 @@ Mask R-CNN 架构中负责产生区域提议的部分是(正如您可能已经�
 默认情况下，调用`detect()`方法后返回的模型输出是 ROI、类标签、预测分数和分段掩码。该部分编辑模型以返回由`ProposalLayer`返回的区域建议，然后调查这些区域。
 
 本质上，`MaskRCNN`类被编辑，因此它的最后一层变成了`ProposalLayer`。下面是返回地区建议的`MaskRCNN`类的简化代码。
+
+
+
+# MaskRCNN 类实现
+
+以下代码展示了 `MaskRCNN` 类的完整实现，包括初始化方法和模型构建方法。
 
 ```py
 class MaskRCNN():
@@ -273,6 +280,8 @@ class MaskRCNN():
         return model
 ```
 
+# 修改 detect() 方法
+
 因为`detect()`方法期望模型返回关于检测对象的信息，如 ROI，所以必须编辑该方法，因为模型现在返回区域建议。下面给出了这个方法的新代码。
 
 ```py
@@ -303,6 +312,8 @@ def detect(self, images, verbose=0):
 ```
 
 要获得新的 [`model.py`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/master/mrcnn_directed/model.py) 文件的完整代码，该文件应用了`ProposalLayer`层和`detect()`方法中的更改，请点击[这里](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed)。
+
+# 使用示例
 
 下一个代码块给出了一个示例，它使用新的`MaskRCNN`类来返回区域建议，并将它们绘制在图像上。你可以在这里找到剧本[。](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/master/maskrcnn_predict_directed.py)
 
@@ -355,6 +366,8 @@ mrcnn_directed.visualize.display_instances(image=image,
 
 ![](img/0e1b0ae8e07e3a090ae693a31a047cc2.png)
 
+# 区域建议示例
+
 以下是模型返回的前 4 个区域建议:
 
 ```py
@@ -387,9 +400,11 @@ r2[3]
 Out[7]: array([139.9926, 36.09271, 149.90503, 76.03483], dtype=float32)
 ```
 
+
+
 请注意，有大量的区域需要处理。如果这个数字减少了，那么模型就会快很多。下一节将讨论如何指导 Mask R-CNN 模型，其中用户告诉模型要在哪些区域中搜索对象。
 
-## **定向屏蔽 R-CNN**
+## 定向屏蔽 R-CNN
 
 与使用 RPN 搜索区域提议的掩码 R-CNN 模型相比，**定向掩码 R-CNN** 仅在一些用户定义的区域内搜索。因此，定向掩模 R-CNN 适用于对象可以位于一些预定义的区域集合中的应用。定向屏蔽 R-CNN 的代码可在[这里](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed)获得。
 
@@ -527,18 +542,21 @@ class SimpleConfig(mrcnn_directed.config.Config):
 
 下一节将讨论与[屏蔽 R-CNN](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn) 相比，[定向屏蔽 R-CNN](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed) 的 Python 实现中的变化。
 
-## **定向屏蔽 R-CNN 的变化**
+## 定向屏蔽 R-CNN 的变化
 
 [在这里](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed)你可以找到所有实现定向屏蔽 R-CNN 的文件。最重要的文件是 [`model.py`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/master/mrcnn_directed/model.py) 。
 
 与 [mrcnn](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn) 目录相比，有 4 个变化:
 
 1.  `config.Config`级。
+
 2.  `ProposalLayer`级。
+
 3.  `MaskRCNN`级。
+
 4.  `visualize.display_instances()`法。
 
-### **第一次更改**
+### 第一次更改
 
 第一个变化是 [`mrcnn_directed.config.Config`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/master/mrcnn_directed/config.py) 类有了一个新的属性叫做 [`REGION_PROPOSALS`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/config.py#L24) 。该属性的默认值是`None`，这意味着区域提议将由 RPN 生成。 [`REGION_PROPOSALS`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/config.py#L24) 属性在 [`mrcnn.config.Config`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/master/mrcnn/config.py) 类中不存在。
 
@@ -564,27 +582,15 @@ REGION_PROPOSALS[0, 4, :] = [0.45803332, 0.15717855, 0.4798005 , 0.20352092]
 
 注意，如果 [`REGION_PROPOSALS`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/config.py#L24) 设置为`None`，那么区域建议将由 RPN 生成。这是第一个变化的结束。
 
-```py
-class SimpleConfig(mrcnn_directed.config.Config):
-    NAME = "coco_inference"
-    GPU_COUNT = 1
-    IMAGES_PER_GPU = 1
-    NUM_CLASSES = len(CLASS_NAMES)
 
-    POST_NMS_ROIS_INFERENCE = POST_NMS_ROIS_INFERENCE
-    # If REGION_PROPOSALS is None, then the region proposals are produced by the RPN.
-    # Otherwise, the user-defined region proposals are used.
-    REGION_PROPOSALS = REGION_PROPOSALS
-    # REGION_PROPOSALS = None
-```
 
-### **第二次变化**
+### 第二次变化
 
-第二个变化是除了 [mrcnn/model.py](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn/model.py) 脚本中的 [mrcnn/ProposalLayer](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn/model.py#L255) 类之外， [mrcnn_directed/model.py](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed/model.py) 脚本有了一个新的类，命名为 [`ProposalLayerDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L347) 。
+第二个变化是除了`mrcnn/model.py`脚本中的`mrcnn/ProposalLayer`类之外，`mrcnn_directed/model.py`脚本有了一个新的类，命名为`ProposalLayerDirected`。
 
-[`ProposalLayerDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L347) 类处理在 [`REGION_PROPOSALS`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/config.py#L24) 属性中传递的用户定义的区域建议。 [`ProposalLayer`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L254) 类照常处理由 RPN 生成的区域提议。
+`ProposalLayerDirected`类处理在`REGION_PROPOSALS`属性中传递的用户定义的区域建议。`ProposalLayer`类照常处理由 RPN 生成的区域提议。
 
-根据 [`REGION_PROPOSALS`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/config.py#L24) 属性是否设置为`None`，根据下一个代码决定使用哪一层。如果属性是`None`，则使用 [`ProposalLayer`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L254) 类。否则，使用 [`ProposalLayerDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L347) 类。
+根据`REGION_PROPOSALS`属性是否设置为`None`，根据下一个代码决定使用哪一层。如果属性是`None`，则使用`ProposalLayer`类。否则，使用`ProposalLayerDirected`类。
 
 ```py
 if type(config.REGION_PROPOSALS) != type(None):
@@ -603,14 +609,15 @@ if type(config.REGION_PROPOSALS) != type(None):
                                      config=config)([rpn_class, rpn_bbox, anchors])
 ```
 
-### **第三次变化**
+### 第三次变化
 
-第三个变化是 [mrcnn/model.py](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn/model.py) 脚本中的 [mrcnn/MaskRCNN](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn/model.py#L1820) 类被替换为 [mrcnn_directed/model.py](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed/model.py) 脚本中的 2 个类:
+第三个变化是`mrcnn/model.py`脚本中的`mrcnn/MaskRCNN`类被替换为`mrcnn_directed/model.py`脚本中的 2 个类:
 
-1.  [`MaskRCNNDirectedRPN`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L2867) :这个类用于只返回区域提议层的输出。根据 [`REGION_PROPOSALS`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/config.py#L24) 属性是否为`None`,[`MaskRCNNDirectedRPN`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L2867)类既可以返回由 RPN 生成的区域建议，也可以返回用户定义的区域建议(为了确保一切正常)。
-2.  [`MaskRCNNDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L1942) :该类用于检测返回的区域建议中的对象。根据 [`REGION_PROPOSALS`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/config.py#L24) 属性是否为`None`,[`MaskRCNNDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L1942)类可以检测 RPN 生成的区域建议或用户定义的区域建议中的对象。
+1. `MaskRCNNDirectedRPN`:这个类用于只返回区域提议层的输出。根据`REGION_PROPOSALS`属性是否为`None`,`MaskRCNNDirectedRPN`类既可以返回由 RPN 生成的区域建议，也可以返回用户定义的区域建议(为了确保一切正常)。
 
-根据以下代码，两个类 [`MaskRCNNDirectedRPN`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L2867) 和 [`MaskRCNNDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L1942) 都以相同的方式实例化:
+2. `MaskRCNNDirected`:该类用于检测返回的区域建议中的对象。根据`REGION_PROPOSALS`属性是否为`None`,`MaskRCNNDirected`类可以检测 RPN 生成的区域建议或用户定义的区域建议中的对象。
+
+根据以下代码，两个类`MaskRCNNDirectedRPN`和`MaskRCNNDirected`都以相同的方式实例化:
 
 ```py
 model = mrcnn_directed.model.MaskRCNNDirectedRPN(mode="inference", 
@@ -622,22 +629,25 @@ model = mrcnn_directed.model.MaskRCNNDirected(mode="inference",
                                               model_dir=os.getcwd())
 ```
 
-关于这两个类，真正重要的是`detect()`方法的输出。对于 [`MaskRCNNDirectedRPN`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L2867) 类，`detect()`方法返回一个形状数组`(1, POST_NMS_ROIS_INFERENCE, 4)`。
+关于这两个类，真正重要的是`detect()`方法的输出。对于`MaskRCNNDirectedRPN`类，`detect()`方法返回一个形状数组`(1, POST_NMS_ROIS_INFERENCE, 4)`。
 
-对于 [`MaskRCNNDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L1942) 类，`detect()`方法返回以下形状的 4 个数组:
+对于`MaskRCNNDirected`类，`detect()`方法返回以下形状的 4 个数组:
 
-1.  `(POST_NMS_ROIS_INFERENCE, 4)`
-2.  `(ImgHeight, ImgWidth, POST_NMS_ROIS_INFERENCE)`
-3.  `(POST_NMS_ROIS_INFERENCE)`
-4.  `(POST_NMS_ROIS_INFERENCE)`
+1. `(POST_NMS_ROIS_INFERENCE, 4)`
+
+2. `(ImgHeight, ImgWidth, POST_NMS_ROIS_INFERENCE)`
+
+3. `(POST_NMS_ROIS_INFERENCE)`
+
+4. `(POST_NMS_ROIS_INFERENCE)`
 
 其中`ImgHeight`和`ImgWidth`分别是输入图像的高度和宽度。
 
-### **第四次变化**
+### 第四次变化
 
-第四个变化是，除了`visualize.py`脚本中的`visualize.display_instances()`方法，还有一个额外的方法叫做 [`display_instances_RPN()`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/visualize.py#L177) 。
+第四个变化是，除了`visualize.py`脚本中的`visualize.display_instances()`方法，还有一个额外的方法叫做`display_instances_RPN()`。
 
-[`display_instances()`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/visualize.py#L83) 方法通过在每个对象上显示边界框、类别标签、预测分数和分段掩码，对检测到的对象进行注释，就像我们之前所做的一样。这里有一个例子:
+`display_instances()`方法通过在每个对象上显示边界框、类别标签、预测分数和分段掩码，对检测到的对象进行注释，就像我们之前所做的一样。这里有一个例子:
 
 ```py
 r = model.detect([image])
@@ -651,7 +661,7 @@ mrcnn_directed.visualize.display_instances(image=image,
                                            scores=r['scores'])
 ```
 
-[`display_instances_RPN()`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/visualize.py#L177) 方法只是显示每个区域提议上的边界框。与 [`display_instances()`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/visualize.py#L83) 方法相比，它的争论更少。这里有一个例子:
+`display_instances_RPN()`方法只是显示每个区域提议上的边界框。与`display_instances()`方法相比，它的争论更少。这里有一个例子:
 
 ```py
 r = model.detect([image])
@@ -663,14 +673,33 @@ mrcnn_directed.visualize.display_instances_RPN(image=image,
                                                boxes=r2)
 ```
 
-## **使用定向屏蔽 R-CNN 的示例**
+## 使用定向屏蔽 R-CNN 的示例
 
 定向屏蔽 R-CNN 模型有两个主要用途:
 
-1.  仅使用`MaskRCNNDirectedRPN`类处理区域提议。
-2.  使用区域建议来注释使用`MaskRCNNDirected`类检测到的对象。
+1. 仅使用`MaskRCNNDirectedRPN`类处理区域提议。
+
+2. 使用区域建议来注释使用`MaskRCNNDirected`类检测到的对象。
 
 下一个代码块给出了一个使用了`MaskRCNNDirectedRPN`类的用户定义区域建议的例子。也可以将`SimpleConfig`类中的`REGION_PROPOSALS`属性设置为`None`，以强制模型使用 RPN 生成区域提议。
+
+```py
+class SimpleConfig(mrcnn_directed.config.Config):
+    NAME = "coco_inference"
+    GPU_COUNT = 1
+    IMAGES_PER_GPU = 1
+    NUM_CLASSES = len(CLASS_NAMES)
+
+    POST_NMS_ROIS_INFERENCE = POST_NMS_ROIS_INFERENCE
+    # If REGION_PROPOSALS is None, then the region proposals are produced by the RPN.
+    # Otherwise, the user-defined region proposals are used.
+    REGION_PROPOSALS = REGION_PROPOSALS
+    # REGION_PROPOSALS = None
+```
+
+
+
+第一个代码块演示了如何使用 `MaskRCNNDirectedRPN` 类，该类仅处理区域提议（即用户定义的对象搜索区域），而不检测区域内的对象。
 
 ```py
 import mrcnn_directed
@@ -730,7 +759,7 @@ mrcnn_directed.visualize.display_instances_RPN(image=image,
                                                boxes=r2)
 ```
 
-下一个代码块给出了一个示例，除了处理区域建议之外，还注释了检测到的对象。注意使用了 [`MaskRCNNDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L1942) 类。此代码可在的[处获得。](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/master/maskrcnn_predict_directed.py)
+下一个代码块给出了一个示例，除了处理区域建议之外，还注释了检测到的对象。注意使用了 [`MaskRCNNDirected`](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/dcbe06229bebc6a67c8da4548d93159192594d6f/mrcnn_directed/model.py#L1942) 类。此代码可在[此处](https://github.com/ahmedfgad/Mask-RCNN-TF2/blob/master/maskrcnn_predict_directed.py)获得。
 
 也可以将`SimpleConfig`类中的`REGION_PROPOSALS`属性设置为`None`，以强制模型使用 RPN 生成区域建议。
 
@@ -793,17 +822,24 @@ print(r['class_ids'].shape)
 print(r['scores'].shape)
 ```
 
-## **结论**
+## 结论
 
 在本教程中，我们看到了如何编辑掩模 R-CNN 来建立一个有向网络，其中用户指定模型应该寻找对象的一些区域。减少模型处理的区域提议的数量减少了模型的计算时间。只有当对象在一些预定义的位置总是可见时，才能应用这一工作，例如车辆停靠站。
 
-## **参考文献**
+## 参考文献
 
 *   [更快的 R-CNN 对物体探测任务的解释，Paperspsce 博客](https://blog.paperspace.com/faster-r-cnn-explained-object-detection)
+
 *   [使用带 TensorFlow 1.14 和 Keras 的 Mask R-CNN 进行目标检测](https://blog.paperspace.com/mask-r-cnn-in-tensorflow-2-0)
+
 *   [使用带 TensorFlow 2.0 和 Keras 的 Mask R-CNN 进行目标检测](https://blog.paperspace.com/mask-r-cnn-tensorflow-2-0-keras)
+
 *   [https://github . com/ahmedgad/mask-rcnn-TF 2](https://github.com/ahmedfgad/Mask-RCNN-TF2)
+
 *   [https://github . com/ahmedfgad/Mask-RCNN-TF2/tree/master/Mr CNN _ directed](https://github.com/ahmedfgad/Mask-RCNN-TF2/tree/master/mrcnn_directed)
+
 *   Girshick，Ross 等人，“用于精确对象检测和语义分割的丰富特征层次”*IEEE 计算机视觉和模式识别会议论文集*。2014 年
+
 *   任，，等.〈快速 r-cnn:面向区域提议网络的实时目标检测.〉 *IEEE 模式分析与机器智能汇刊* 39.6 (2016): 1137-1149
+
 *   何，，等《美国有线电视新闻网》*IEEE 计算机视觉国际会议论文集*。2017 年

@@ -1,3 +1,4 @@
+
 # 用 Python 中的随机时间序列算法进行航班乘客预测
 
 > 原文：<https://pub.towardsai.net/airline-passengers-prediction-using-my-stochastic-time-series-algorithm-from-scratch-in-python-378d22ae0cf?source=collection_archive---------0----------------------->
@@ -21,11 +22,11 @@ Github 链接到我的代码:
 ## 二。算法
 
 > a.数据帧的输入
-> 
+
 > b.幅度编程
-> 
+
 > c.编程方向概率
-> 
+
 > d.随机预测编程
 
 ## 不及物动词制图(https://www . geeks forgeeks . org/how-to-plot-time series-based-charts-using-pandas/)
@@ -283,7 +284,9 @@ mape = "The mape is"print("The mape is " + str(new_df['abspercent diff'].mean())
 引用:
 
 1.  [https://colab . research . Google . com/drive/1 dofkedqyaxmdbzuresxwwvxhlgdevyl](https://colab.research.google.com/drive/1DofKEdQYaXmDWBzuResXWWvxhLgDeVyl)
+
 2.  [https://www . geeks forgeeks . org/how-to-plot-time series-based-charts-using-pandas/](https://www.geeksforgeeks.org/how-to-plot-timeseries-based-charts-using-pandas/)
+
 3.  [https://www . ka ggle . com/datasets/ternary realm/airlines-passenger-data](https://www.kaggle.com/datasets/ternaryrealm/airlines-passenger-data)
 
 再次链接到我的 GitHub:

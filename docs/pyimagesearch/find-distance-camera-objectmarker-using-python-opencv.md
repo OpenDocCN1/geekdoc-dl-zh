@@ -1,3 +1,4 @@
+
 # 使用 Python 和 OpenCV 查找相机到对象/标记的距离
 
 > 原文：<https://pyimagesearch.com/2015/01/19/find-distance-camera-objectmarker-using-python-opencv/>
@@ -18,7 +19,7 @@
 
 一定要读一读这篇文章——你不会想错过的！
 
-*   **更新 2021 年 7 月:**新增三个章节。第一部分介绍如何通过相机校准改进距离测量。第二部分讨论立体视觉和深度相机来测量距离。最后一节简要介绍了激光雷达如何与相机数据配合使用，以提供高度精确的距离测量。
+* **更新 2021 年 7 月:**新增三个章节。第一部分介绍如何通过相机校准改进距离测量。第二部分讨论立体视觉和深度相机来测量距离。最后一节简要介绍了激光雷达如何与相机数据配合使用，以提供高度精确的距离测量。
 
 # 物体/标记到摄像机距离的三角形相似性
 
@@ -75,7 +76,6 @@ def find_marker(image):
 
 	# compute the bounding box of the of the paper region and return it
 	return cv2.minAreaRect(c)
-
 ```
 
 我们要做的第一件事是导入我们必需的包(**第 2-5 行**)。我们将使用`imutils`中的`paths`将可用图像加载到一个目录中。我们将使用 NumPy 进行数值处理，使用`cv2`进行 OpenCV 绑定。
@@ -114,7 +114,6 @@ def find_marker(image):
 def distance_to_camera(knownWidth, focalLength, perWidth):
 	# compute and return the distance from the maker to the camera
 	return (knownWidth * focalLength) / perWidth
-
 ```
 
 该函数采用标记的`knownWidth`、计算的`focalLength`和图像中对象的感知宽度(以像素为单位测量)，并应用上面详述的三角形相似度来计算到对象的实际距离。
@@ -136,13 +135,13 @@ KNOWN_WIDTH = 11.0
 image = cv2.imread("images/2ft.png")
 marker = find_marker(image)
 focalLength = (marker[1][0] * KNOWN_DISTANCE) / KNOWN_WIDTH
-
 ```
 
 找到图像中物体或标记的距离的第一步是*校准*和*计算焦距*。为此，我们需要知道:
 
-*   相机与物体的距离。
-*   宽度(单位为英寸、米等。)的这个对象。*注意:*也可以使用高度，但是这个例子只使用宽度。
+* 相机与物体的距离。
+
+* 宽度(单位为英寸、米等。)的这个对象。*注意:*也可以使用高度，但是这个例子只使用宽度。
 
 让我们也花点时间，提一下我们正在做的*并不是真正的摄像机校准*。真正的相机校准涉及相机的内在参数，你可以在这里阅读更多。
 
@@ -176,7 +175,6 @@ for imagePath in sorted(paths.list_images("images")):
 		2.0, (0, 255, 0), 3)
 	cv2.imshow("image", image)
 	cv2.waitKey(0)
-
 ```
 
 我们开始在第 42 行的**图像路径上循环。**
@@ -191,7 +189,6 @@ for imagePath in sorted(paths.list_images("images")):
 
 ```py
 $ python distance_to_camera.py
-
 ```
 
 如果一切顺利，您应该首先看到`2ft.png`的结果，这是我们用来“校准”系统和计算初始`focalLength`的图像:
@@ -208,42 +205,47 @@ $ python distance_to_camera.py
 
 尽管如此，本文中详细介绍的三角形相似性方法仍然有效，并允许您找到从图像中的对象或标记到您的相机的距离。
 
-# **通过摄像机校准改进距离测量**
+# 通过摄像机校准改进距离测量
 
 为了进行距离测量，我们首先需要校准我们的系统。在这篇文章中，我们使用了一个简单的“像素/度量”技术。
 
 然而，通过计算外部和内部参数来执行适当的摄像机校准，可以获得更好的精度:
 
-*   **外部参数**是用于将物体从世界坐标系转换到摄像机坐标系的旋转和平移矩阵
-*   **内在参数**是内部相机参数，如焦距，将信息转换成像素
+* **外部参数**是用于将物体从世界坐标系转换到摄像机坐标系的旋转和平移矩阵
+
+* **内在参数**是内部相机参数，如焦距，将信息转换成像素
 
 最常见的方法是使用 OpenCV 执行棋盘式摄像机校准。这样做将会消除影响输出图像的径向失真和切向失真，从而影响图像中对象的输出测量。
 
 这里有一些资源可以帮助您开始进行相机校准:
 
-*   [了解镜头畸变](https://learnopencv.com/understanding-lens-distortion/)
-*   [使用 OpenCV 进行摄像机校准](https://learnopencv.com/camera-calibration-using-opencv/)
-*   [相机校准(官方 OpenCV 文档)](https://docs.opencv.org/master/dc/dbb/tutorial_py_calibration.html)
+* [了解镜头畸变](https://learnopencv.com/understanding-lens-distortion/)
 
-# **用于距离测量的立体视觉和深度相机**
+* [使用 OpenCV 进行摄像机校准](https://learnopencv.com/camera-calibration-using-opencv/)
+
+* [相机校准(官方 OpenCV 文档)](https://docs.opencv.org/master/dc/dbb/tutorial_py_calibration.html)
+
+# 用于距离测量的立体视觉和深度相机
 
 作为人类，我们认为拥有两只眼睛是理所当然的。即使我们在事故中失去了一只眼睛，我们仍然可以看到和感知我们周围的世界。
 
 然而，只用一只眼睛我们就失去了重要的信息——****。****
 
- *深度知觉给我们从我们站的地方到我们面前的物体的感知距离。为了感知深度，我们需要两只眼睛。
+*深度知觉给我们从我们站的地方到我们面前的物体的感知距离。为了感知深度，我们需要两只眼睛。
 
 另一方面，大多数相机只有*一只眼睛*，这就是为什么使用标准 2D 相机获得深度信息如此具有挑战性([尽管你可以使用深度学习模型来尝试从 2D 图像中“学习深度”](https://heartbeat.fritz.ai/research-guide-for-depth-estimation-with-deep-learning-1a02a439b834))。
 
 您可以使用两个摄像头(如 USB 网络摄像头)创建能够计算深度信息的立体视觉系统:
 
-*   [极线几何和立体视觉介绍](https://learnopencv.com/introduction-to-epipolar-geometry-and-stereo-vision/)
-*   [使用 OpenCV 制作低成本立体摄像机](https://learnopencv.com/making-a-low-cost-stereo-camera-using-opencv/)
-*   [使用立体相机的深度感知(Python/C++)](https://learnopencv.com/depth-perception-using-stereo-camera-python-c/)
+* [极线几何和立体视觉介绍](https://learnopencv.com/introduction-to-epipolar-geometry-and-stereo-vision/)
+
+* [使用 OpenCV 制作低成本立体摄像机](https://learnopencv.com/making-a-low-cost-stereo-camera-using-opencv/)
+
+* [使用立体相机的深度感知(Python/C++)](https://learnopencv.com/depth-perception-using-stereo-camera-python-c/)
 
 或者，你可以使用内置深度相机的特定硬件，如 [OpenCV 的 AI Kit (OAK-D)](https://store.opencv.ai/products/oak-d) 。
 
-# **深度信息激光雷达**
+# 深度信息激光雷达
 
 为了获得更精确的深度信息，你应该考虑使用激光雷达。**激光雷达使用光传感器来测量传感器与其前方任何物体之间的距离。**
 
@@ -255,11 +257,14 @@ $ python distance_to_camera.py
 
 在这篇博文中，我们学习了如何确定图像中的一个已知物体到我们相机的距离。
 
-为了完成这项任务，我们利用了*三角形相似度*，这要求我们在应用我们的算法之前知道两个重要参数:
 
-1.  我们用作标记的对象的*宽度(或高度)*，以某种距离度量，如英寸或米。
-2.  步骤 1 中摄像机到标记的*距离*(英寸或米)。
+
+为了完成这项任务，我们利用了*三角形相似度*，这要求我们在应用我们的算法之前知道两个重要参数：
+
+1. 我们用作标记的对象的*宽度（或高度）*，以某种距离度量，如英寸或米。
+
+2. 步骤 1 中摄像机到标记的*距离*（英寸或米）。
 
 然后，可以使用计算机视觉和图像处理算法来自动确定以像素为单位的物体的感知宽度/高度，并完成三角形相似性，给出我们的焦距。
 
-然后，在随后的图像中，我们只需要找到我们的标记/对象，并利用计算的焦距来确定从相机到对象的距离。*
+然后，在随后的图像中，我们只需要找到我们的标记/对象，并利用计算的焦距来确定从相机到对象的距离。

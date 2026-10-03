@@ -1,3 +1,5 @@
+
+
 # 让您的仪表盘脱颖而出—阳光图表
 
 > 原文：<https://pub.towardsai.net/make-your-dashboard-stand-out-sunshine-chart-7e6049d6b5a7?source=collection_archive---------4----------------------->
@@ -6,35 +8,19 @@
 
 图片由 Tableau.com 拍摄
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 打动你的观众和老板！
 
-对我来说，Tableau 是唯一一种能让我像艺术家一样做数据科学的工具。然而，如果每个人都用 Tableau 做同样的可视化，那就没什么意思了。这篇文章是我的系列文章“让你的仪表板脱颖而出”中的一集，该系列文章为你提供了一些精彩但非默认的可视化想法。如果你对我来说是新的，一定要看看下面的文章:
+对我来说，`Tableau`是唯一一种能让我像艺术家一样做数据科学的工具。然而，如果每个人都用`Tableau`做同样的可视化，那就没什么意思了。这篇文章是我的系列文章“让你的仪表板脱颖而出”中的一集，该系列文章为你提供了一些精彩但非默认的可视化想法。如果你对我来说是新的，一定要看看下面的文章:
 
-[](/make-your-dashboard-stand-out-waterfall-chart-7aa090653e7d) [## 让您的仪表板脱颖而出—瀑布图
+- [让您的仪表板脱颖而出—瀑布图](https://pub.towardsai.net/make-your-dashboard-stand-out-waterfall-chart-7aa090653e7d)
+- [让您的仪表板脱颖而出-虚线进度图](https://pub.towardsai.net/make-your-dashboard-stand-out-dotted-progress-chart-69b6a064a7d4)
+- [让你的仪表板脱颖而出-华夫格图](https://pub.towardsai.net/make-your-dashboard-stand-out-waffle-chart-70232488ebba)
+- [让您的仪表板脱颖而出—棒棒糖图表](https://pub.towardsai.net/make-your-dashboard-stand-out-radial-pie-guage-chart-482ecc7c80f8)
+- [让你的仪表盘脱颖而出——哑铃图表](https://pub.towardsai.net/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85)
 
-### 打动你的观众和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-waterfall-chart-7aa090653e7d) [](/make-your-dashboard-stand-out-dotted-progress-chart-69b6a064a7d4) [## 让您的仪表板脱颖而出-虚线进度图
-
-### 用一种创造性的选择打动你的观众！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-dotted-progress-chart-69b6a064a7d4) [](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) [## 让你的仪表板脱颖而出-华夫格图
-
-### 打动你的客户和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) [](/make-your-dashboard-stand-out-radial-pie-guage-chart-482ecc7c80f8) [## 让您的仪表板脱颖而出—棒棒糖图表
-
-### 打动你的客户和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-radial-pie-guage-chart-482ecc7c80f8) [](/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85) [## 让你的仪表盘脱颖而出——哑铃图表
-
-### 让你的仪表盘脱颖而出——哑铃图表
-
-让你的仪表盘脱颖而出——哑铃 Chartpub.towardsai.net](/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85) 
-
-(*未完待续*
+(*未完待续*)
 
 在这篇文章中，我将为你的画面带来阳光！
 
@@ -44,23 +30,23 @@ pub.towardsai.net](/make-your-dashboard-stand-out-radial-pie-guage-chart-482ecc7
 
 # 主意
 
-坦率地说，我真的不知道是否有人将这种图表命名为“阳光”。也许有些人更喜欢称之为径向条形图，因为它们的性质。然而，这可能是不明确的，因为[径向管规图](/make-your-dashboard-stand-out-radial-pie-guage-chart-db052e5909b3)也可能是相关的。所以我个人更倾向于称之为我的方式，这样大家更容易记住。
+坦率地说，我真的不知道是否有人将这种图表命名为“阳光”。也许有些人更喜欢称之为径向条形图，因为它们的性质。然而，这可能是不明确的，因为径向管规图也可能是相关的。所以我个人更倾向于称之为我的方式，这样大家更容易记住。
 
 ![](img/de30cd1f84dc374ef37091fec3b5623e.png)
 
-日照图的一个非凡例子(图片由[艾莉森·哈里斯](https://public.tableau.com/app/profile/allison6190)拍摄)
+日照图的一个非凡例子(图片由艾莉森·哈里斯拍摄)
 
 正如我提到的，它们是一堆围绕一个圆圈的柱状图。现在，在下一节中，我将介绍将水平条形图绑定到圆形条形图的方法。该指令将通过解释如何分别实现一个*基本条形图*和*堆叠一个*来显示。
 
 ![](img/c5fbe85c51b4b9b65cc8b6ddec100bdb.png)
 
-这就是为什么我把它命名为“阳光”的灵感(图片由 [ipicgr](https://pixabay.com/users/ipicgr-2249158/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=1492818) 来自 [Pixabay](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=1492818) )
+这就是为什么我把它命名为“阳光”的灵感(图片由 ipicgr 来自 Pixabay)
 
 # 履行
 
-像往常一样，我使用 Tableau 提供的示例数据源“股票”,您可以在示例工作簿“世界指标”中找到它。
+像往常一样，我使用`Tableau`提供的示例数据源“股票”,您可以在示例工作簿“世界指标”中找到它。
 
-有了数据源，我们首先要做的就是联盟本身。老实说，我真的不知道如何在 Tableau 中简单地做到这一点，我字面上导出到一个 CSV 文件，并复制现有的行。
+有了数据源，我们首先要做的就是联盟本身。老实说，我真的不知道如何在`Tableau`中简单地做到这一点，我字面上导出到一个`CSV`文件，并复制现有的行。
 
 然后创建一个新列来区分该行是原始的还是复制的。这一步将帮助我们定位酒吧的每个部分。
 
@@ -105,18 +91,20 @@ Radial Angle:
 
 ```
 Radial X:
-[Radial Normalized Length] * COS([Radial Angle])Radial Y:
+[Radial Normalized Length] * COS([Radial Angle])
+
+Radial Y:
 [Radial Normalized Length] * SIN([Radial Angle])
 ```
 
 所以现在，当你完成以下步骤时:
 
-*   拖拽**径向 X** 到*列，*
-*   拖放**径向 Y** 到*行，*
-*   拖拽**公司**到*颜色，*
-*   将**日期**拖放到*明细*，并将其转换为精确的**日，**
-*   在标记类型中选择**线图**，拖动&下拉**命令**到*路径*
-*   使用**日期** *设置**径向 X** 、**径向 Y** 进行计算；*
+- 拖拽**径向 X** 到*列，*
+- 拖放**径向 Y** 到*行，*
+- 拖拽**公司**到*颜色，*
+- 将**日期**拖放到*明细*，并将其转换为精确的**日，**
+- 在标记类型中选择**线图**，拖动&下拉**命令**到*路径*
+- 使用**日期** *设置**径向 X** 、**径向 Y** 进行计算；*
 
 你应该看到这样的视觉效果:
 
@@ -126,7 +114,7 @@ Radial X:
 
 ## 堆积条形图
 
-与基础的主要区别是角度的定义。这是因为现在我们将根据日期时间顺序显示数据。所以两个新变量是必要的。首先，我需要一个新的索引列，它是使用 Date(它的最深单元)计算的:
+与基础的主要区别是角度的定义。这是因为现在我们将根据日期时间顺序显示数据。所以两个新变量是必要的。首先，我需要一个新的索引列，它是使用`Date`(它的最深单元)计算的:
 
 ![](img/eec78e1afbe37f1ccbf08a69859642cd.png)
 
@@ -146,9 +134,15 @@ TOTAL(SUM(
 
 ```
 Amazon Volume / Day :
-{FIXED DATETRUNC('day', [Date]): SUM(IF [Company] = 'Amazon' THEN [Volume] END)}Apple Volume / Day : 
-{FIXED DATETRUNC('day', [Date]): SUM(IF [Company] = 'Apple' THEN [Volume] END)}Biogen Volume / Day :
-{FIXED DATETRUNC('day', [Date]): SUM(IF [Company] = 'Biogen Idec' THEN [Volume] END)}Volume / Day : 
+{FIXED DATETRUNC('day', [Date]): SUM(IF [Company] = 'Amazon' THEN [Volume] END)}
+
+Apple Volume / Day : 
+{FIXED DATETRUNC('day', [Date]): SUM(IF [Company] = 'Apple' THEN [Volume] END)}
+
+Biogen Volume / Day :
+{FIXED DATETRUNC('day', [Date]): SUM(IF [Company] = 'Biogen Idec' THEN [Volume] END)}
+
+Volume / Day : 
 {FIXED DATETRUNC('day', [Date]): SUM([Volume])}
 ```
 
@@ -176,7 +170,9 @@ END
 
 ```
 Stacked X:
-ATTR([Absolute Location]) * COS([Stack Angle])Stacked Y:
+ATTR([Absolute Location]) * COS([Stack Angle])
+
+Stacked Y:
 ATTR([Absolute Location]) * SIN([Stack Angle])
 ```
 
@@ -230,7 +226,9 @@ Radial Normalized Length:
 
 ```
 Radial Normalized X:
-[Radial Normalized Length] * COS([Radial Angle])Radial Normalized Y:
+[Radial Normalized Length] * COS([Radial Angle])
+
+Radial Normalized Y:
 [Radial Normalized Length] * SIN([Radial Angle])
 ```
 
@@ -266,7 +264,9 @@ END
 
 ```
 Stack X:
-ATTR([Location]) * COS([Stack Angle])Stack Y:
+ATTR([Location]) * COS([Stack Angle])
+
+Stack Y:
 ATTR([Location]) * SIN([Stack Angle])
 ```
 
@@ -276,8 +276,9 @@ ATTR([Location]) * SIN([Stack Angle])
 
 # 结论
 
-搞定了。你离数据禅宗之路又近了一步！如果你对我的工作有什么意见，即如何在 Tableau 上将数据源与它本身完全结合，请在评论中告诉我！
+搞定了。你离数据禅宗之路又近了一步！如果你对我的工作有什么意见，即如何在`Tableau`上将数据源与它本身完全结合，请在评论中告诉我！
 
 如果你对我的实际工作感兴趣，可以看看下面的链接:
 
 [https://public . tableau . com/app/profile/Memphis 4346/viz/sunshine chart/RadialRelativeBarChart](https://public.tableau.com/views/SunshineChart/HorizontalRelativeBarChart?:language=en-US&publish=yes&:display_count=n&:origin=viz_share_link)
+

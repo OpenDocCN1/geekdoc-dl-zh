@@ -1,3 +1,5 @@
+
+
 # 引入图纸空间渐变
 
 > 原文：<https://blog.paperspace.com/gradient/>
@@ -14,7 +16,6 @@
 
 今天，我们很高兴地宣布我们迄今为止最大、最具雄心的产品——[纸空间渐变](https://www.paperspace.com/gradient)。
 
-
 Gradient 是一套工具，旨在加速云人工智能和机器学习。它包括一个强大的作业运行程序(甚至可以在新的 Google TPUs 上运行！)，对容器和 Jupyter 笔记本的一流支持，以及一组新的语言集成。
 
 凭借我们对语言集成的重视，您可以在最先进的 GPU 基础设施上无缝运行现有的 python 项目，而无需离开您的代码。
@@ -22,6 +23,7 @@ Gradient 是一套工具，旨在加速云人工智能和机器学习。它包�
 我们很期待看到你的作品！今天就在[www.paperspace.com/gradient](https://www.paperspace.com/gradient)报名吧
 
 呼唤
+
 首席产品官
 
 -
@@ -43,3 +45,4 @@ Gradient 是一套工具，旨在加速云人工智能和机器学习。它包�
 [App Developer Magazine:paper space 推出的企业 AI 工具](https://appdevelopermagazine.com/5926/2018/3/22/enterprise-ai-tools-launched-by-paperspace/)
 
 [SDTimes:梯度发射推动下一代云人工智能](https://sdtimes.com/ai/gradient-launches-fuel-next-generation-cloud-ai/)
+

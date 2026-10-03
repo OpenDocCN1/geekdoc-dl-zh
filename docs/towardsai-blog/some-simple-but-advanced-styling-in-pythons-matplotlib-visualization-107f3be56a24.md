@@ -1,3 +1,4 @@
+
 # Python 的 Matplotlib 可视化中的一些简单但高级的样式
 
 > 原文：<https://pub.towardsai.net/some-simple-but-advanced-styling-in-pythons-matplotlib-visualization-107f3be56a24?source=collection_archive---------0----------------------->
@@ -12,7 +13,7 @@ Matplotlib 可以说是 Python 中最流行的可视化库。图书馆很大，�
 
 ## 深色背景
 
-第一个只是简单的深色背景。你可以通过简单的黑色背景来制作一个简单的线条图。这是:
+第一个只是简单的深色背景。你可以通过简单的黑色背景来制作一个简单的线条图。这是：
 
 ```
 import matplotlib.pyplot as plt
@@ -29,16 +30,18 @@ plt.show()
 
 ## 网络朋客
 
-还有另一个深色背景选项，可以安装更多样式，使用此选项:
+还有另一个深色背景选项，可以安装更多样式，使用此选项：
 
 ```
 !pip install mplcyberpunk
 ```
 
-让我们在同一个地块上使用这种风格:
+让我们在同一个地块上使用这种风格：
 
 ```
-import mplcyberpunkplt.style.use("cyberpunk")plt.figure(figsize=(8, 5))
+import mplcyberpunk
+plt.style.use("cyberpunk")
+plt.figure(figsize=(8, 5))
 plt.plot([1, 12, 4, 10, 3, 11, 2], marker = 'v')
 plt.plot([3, 9, 2, 7, 6, 14, 4], marker = 'd')
 plt.plot([2, 5, 9, 15, 7, 10, 6], marker = 's')
@@ -58,9 +61,11 @@ plt.show()
 plt.figure(figsize = (8, 5))
 xranges = [(3, 4), (100, 10), (200, 20)]
 yrange = (50, 7)
-plt.broken_barh(xranges, yrange, facecolors='green')xranges = [(8,3), (170, 19),(240, 21)] 
+plt.broken_barh(xranges, yrange, facecolors='green')
+xranges = [(8,3), (170, 19),(240, 21)] 
 yrange = (45, -6) 
-plt.broken_barh(xranges, yrange, facecolors='blue')xranges = [(13, 6), (210, 50),(400, 100)] 
+plt.broken_barh(xranges, yrange, facecolors='blue')
+xranges = [(13, 6), (210, 50),(400, 100)] 
 yrange = (30, 2) 
 plt.broken_barh(xranges, yrange, facecolors='red') 
 plt.xlabel('Sales') 
@@ -74,7 +79,7 @@ plt.show()
 
 ## 图表到绘图
 
-在接下来的图中，我们将使用 Kaggle 的心脏数据集。请随意从以下链接下载数据集:
+在接下来的图中，我们将使用 Kaggle 的心脏数据集。请随意从以下链接下载数据集：
 
 [](https://www.kaggle.com/datasets/zhaoyingzhu/heartcsv) [## Heart.csv
 
@@ -82,7 +87,7 @@ plt.show()
 
 www.kaggle.com](https://www.kaggle.com/datasets/zhaoyingzhu/heartcsv) 
 
-以下是前五行数据:
+以下是前五行数据：
 
 ```
 import pandas as pd
@@ -92,7 +97,7 @@ df.head()
 
 ![](img/4d18740bca454f611ae52f3d8e9e1f03.png)
 
-看胸痛栏。胸痛有四种类型。让我们制作一个数据框架，其中胸痛类别为列，相应的 RestBPs 为行值:
+看胸痛栏。胸痛有四种类型。让我们制作一个数据框架，其中胸痛类别为列，相应的 RestBPs 为行值：
 
 ```
 cp = df.set_index([df.groupby('ChestPain').cumcount(), 'ChestPain'])['RestBP'].unstack()
@@ -106,7 +111,8 @@ cp
 
 ```
 plt.plot(cp_array.mean(axis = 0), '-o', label = "Mean chestpain", c='red')
-plt.xticks([])plt.table(cellText=[['%1.2f' % xxx for xxx in xx] for xx in cp_array], cellColours = plt.cm.GnBu(cp_array), loc = "bottom")
+plt.xticks([])
+plt.table(cellText=[['%1.2f' % xxx for xxx in xx] for xx in cp_array], cellColours = plt.cm.GnBu(cp_array), loc = "bottom")
 plt.show()
 ```
 
@@ -116,18 +122,19 @@ plt.show()
 
 ## 数字图像
 
-有时候加个图能让一个简单的情节更像样。在上面的图中，我们正在处理胸痛数据。当我们将胸部 x 射线图像添加到图中时，请查看图的外观:
+有时候加个图能让一个简单的情节更像样。在上面的图中，我们正在处理胸痛数据。当我们将胸部 x 射线图像添加到图中时，请查看图的外观：
 
 ```
 import matplotlib.image as image 
-im = image.imread("xray.jpg")plt.figure(figsize=(6, 6))
+im = image.imread("xray.jpg")
+plt.figure(figsize=(6, 6))
 plt.plot(cp_array.mean(axis = 0), '-o', label = "Mean chestpain", c = 'red')
 plt.figimage(im, 60, 29, cmap = "ocean", alpha=0.2)
 ```
 
 ![](img/57b790a51407cafaa815efa60039f589.png)
 
-请随意从这个链接下载我使用的 x 光图像:
+请随意从这个链接下载我使用的 x 光图像：
 
 [](https://github.com/rashida048/Data-visualization-in-python/blob/main/xray.jpg) [## main rashida 048/Data-visualization-in-python/Xray . jpg
 
@@ -150,7 +157,7 @@ sns.boxplot(x = "ChestPain", y = "RestBP",data = df)
 
 ![](img/90ae154e2093a7e0b8eede70913b05ef.png)
 
-请随意更改 plt.xkcd()函数中的参数值并使用它们。
+请随意更改 `plt.xkcd()` 函数中的参数值并使用它们。
 
 ## 结论
 
@@ -172,7 +179,7 @@ towardsdatascience.com](https://towardsdatascience.com/zooming-in-and-zooming-ou
 
 ### 从混淆矩阵手动计算和 sklearn 库的语法
 
-towardsdatascience.com](https://towardsdatascience.com/precision-recall-and-f1-score-of-multiclass-classification-learn-in-depth-6c194b217629) [](https://towardsdatascience.com/convolutional-neural-network-good-understanding-of-the-layers-and-an-image-classification-example-a280bc02c13e) [## 卷积神经网络:对层的良好理解和图像分类示例
+towardsdatascience.com](https://towardsdatascience.com/precision-recall-and-f1-score-of-multiclass-classification-learn-in-depth-6c194b217629) [](https://towardsdatascience.com/convolutional-neural-network-good-understanding-of-the-layers-and-an-image-classification-example-a280bc02c13e) [## 卷积神经网络：对层的良好理解和图像分类示例
 
 ### 包含了大量的信息
 

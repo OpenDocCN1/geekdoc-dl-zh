@@ -1,3 +1,4 @@
+
 # 每个人都能理解机器学习——回归树模型
 
 > 原文：<https://pub.towardsai.net/everyone-can-understand-machine-learning-regression-tree-model-28e3541b3e79?source=collection_archive---------1----------------------->
@@ -6,7 +7,7 @@
 
 照片由 [GregMontani](https://pixabay.com/users/GregMontani-1014946/) 在 [Pixabay](https://pixabay.com/photos/castle-avenue-trees-nature-sky-5511046/) 上拍摄
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 没有公式、方程式和科学陈述的回归树模型介绍
 
@@ -40,19 +41,20 @@
 
 ## 分支是什么意思？
 
-假设我们想通过拆分条件为“学习时间< 3.1”. This number “3.1” is the number between the 7th and the 8th data point, which is shown below (it shows 6th and 7th because we started from 0)
+假设我们想通过拆分条件为“学习时间< 3.1”。这个数字“3.1”是第 7 个和第 8 个数据点之间的数字，如下所示（它显示第 6 个和第 7 个，因为我们从 0 开始）。
 
 ![](img/4aeffb7f0517525e23e87494747ddca2.png)
 
-As shown in the figure below, the red vertical line (Study Hour = 3.1) splits the data into the left region and the right region.
+如下图所示，红色垂直线（学习时间 = 3.1）将数据分为左侧区域和右侧区域。
 
-For each of the left and the right, we can calculate the average of all the data points with their “Marks”. The average for the left 7 points is **15.96** 的数据得到树的第一个分支，而右边 16 个点的平均值是 **87.65** 。
+对于左侧和右侧的每一个，我们可以用它们的“分数”计算所有数据点的平均值。左侧 7 个点的平均值是 **15.96** ，而右侧 16 个点的平均值是 **87.65** 。
 
 ![](img/d0f7c1fd941f6825e9acdf46d02a8fad.png)
 
 假设我们要做一个这样的分支，那么
 
 *   每个学习时间少于 3.1 小时的学生将被预测为 15.96 分
+
 *   每个学习时间大于或等于 3.1 小时的学生将被预测为 87.65 分
 
 ![](img/4d170d7b9fadc472a94cc19ceacf0cb8.png)
@@ -112,6 +114,7 @@ For each of the left and the right, we can calculate the average of all the data
 我们来看看上图。我们可以继续分割第二个分支，它有两个样本，平均分数为 43.8。所以，我们有另外两个分支。
 
 *   当学习时间在 2.3 和 2.7 之间时，学生的分数预计为 61.7
+
 *   当学习时间在 2.7 小时和 3.1 小时之间时，学生的分数预计为 25.9 分
 
 如果我们使用我们的数据集(如下)验证该树，我们将发现这两个样本的误差为零！
@@ -168,6 +171,6 @@ For each of the left and the right, we can calculate the average of all the data
 
 ### 作为一个媒体会员，你的会员费的一部分会给你阅读的作家，你可以完全接触到每一个故事…
 
-medium.com](https://medium.com/@qiuyujx/membership) 
+medium.com](https://medium.com/@qiuyujx/membership)
 
 如果你觉得我的文章有帮助，请考虑加入 Medium 会员来支持我和成千上万的其他作者！(点击上面的链接)

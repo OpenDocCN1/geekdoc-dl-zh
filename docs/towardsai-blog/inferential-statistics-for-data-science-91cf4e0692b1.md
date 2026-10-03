@@ -1,3 +1,4 @@
+
 # 数据科学的推断统计学
 
 > 原文：<https://pub.towardsai.net/inferential-statistics-for-data-science-91cf4e0692b1?source=collection_archive---------1----------------------->
@@ -27,21 +28,22 @@
 ![](img/58985bbf6c9fc3bc37ba2019564135f6.png)
 
 **举例:**
-1。掷骰子得到 1 的概率是 1/6
-2。掷骰子时得到偶数的概率是 1/2
+
+1. 掷骰子得到 1 的概率是 1/6
+2. 掷骰子时得到偶数的概率是 1/2
 
 # 概率术语
 
-*   **实验** 实验是任何定义明确的动作，可以无限重复，并有一组定义明确的结果。
-    **举例:**抛硬币，掷骰子。
-*   结果被定义为任何可能的实验结果。
-    **示例:**掷骰子时，可能的结果是 1、2、3、4、5 或 6。
-*   **样本空间** 实验中所有可能结果的集合。
-    **举例:**滚个骰子。S={1，2，3，4，5，6}
-*   **事件**
-    事件是实验的一组有利结果。它是样本空间的子集。
-    1。掷骰子时得到 1 的事件。E={1}
-    2。掷骰子时得到偶数的事件。E={2，4，6}
+* **实验** 实验是任何定义明确的动作，可以无限重复，并有一组定义明确的结果。
+  **举例:**抛硬币，掷骰子。
+* **结果** 结果被定义为任何可能的实验结果。
+  **示例:**掷骰子时，可能的结果是 1、2、3、4、5 或 6。
+* **样本空间** 实验中所有可能结果的集合。
+  **举例:**滚个骰子。S={1，2，3，4，5，6}
+* **事件**
+  事件是实验的一组有利结果。它是样本空间的子集。
+  1. 掷骰子时得到 1 的事件。E={1}
+  2. 掷骰子时得到偶数的事件。E={2，4，6}
 
 # 互斥事件——概率加法法则
 
@@ -58,9 +60,11 @@
 ***举例:*** 从一副 52 张牌中，得到国王或王后的概率。
 
 得到国王的概率→ P(A) = 4/52
+
 得到王后的概率→ P(B) = 4/52
 
 得到国王或王后的概率→ P(A 或 B)= 4/52+4/52 = 8/52
+
 P(A 或 B) = 2/13
 
 ## 加法法则 2:
@@ -72,7 +76,9 @@ P(A 或 B) = 2/13
 ***举例:*** 从一副 52 张牌中，得到一张王或一张红牌的概率。
 
 拿到王的概率 P(A)=4/52
+
 拿到红卡的概率 P(B)=26/52
+
 拿到红王的概率 **P(A ∩B)** =2/52
 
 拿到国王或红牌的概率= 4/52+26/52–2/52 = 28/52
@@ -123,7 +129,7 @@ P((A 和 B) = 1/2 * 1/2 = 1/4
 
 10⁴置换是可能的
 
-**2。不允许重复。**
+**2. 不允许重复。**
 
 ![](img/afd408f6ebcc2ecae5cdceb812872f80.png)
 
@@ -153,13 +159,14 @@ P((A 和 B) = 1/2 * 1/2 = 1/4
 
 有六种不同的组合可供选择。
 
-**2。不允许重复。**
+**2. 不允许重复。**
 
 ![](img/4ecf86b579d6a05616122d1fe287ebe2.png)
 
 没有重复的组合公式[图片由作者提供]
 
 **示例:**从装有 5 种不同水果的篮子中选择 3 种不同的水果【顺序无关紧要，不允许重复】
+
 从苹果、芒果、橙子、香蕉、草莓中选择 3 种
 
 ![](img/729d149c2d45018ca698d5950181a6a5.png)
@@ -175,10 +182,11 @@ P((A 和 B) = 1/2 * 1/2 = 1/4
 # 随机变量
 
 随机变量是实验结果的数字描述。
-1。离散随机变量
-2。连续随机变量
 
-# 1.离散随机变量
+1. 离散随机变量
+2. 连续随机变量
+
+# 1. 离散随机变量
 
 如果一个随机变量取有限个不同的值或一个无限序列的值，那么它就是一个离散随机变量。
 
@@ -195,7 +203,9 @@ P((A 和 B) = 1/2 * 1/2 = 1/4
 S={HH，HT，TH，TT}
 
 P(X = 0)→掷 2 个硬币时得不到人头的概率= 1/4
+
 P(X=1) →掷 2 个硬币时得到 1 个人头的概率=2/4
+
 P(X=2) →掷 2 个硬币时得到 2 个人头的概率= 1/4
 
 # 离散概率分布
@@ -207,6 +217,7 @@ P(X=2) →掷 2 个硬币时得到 2 个人头的概率= 1/4
 **方程式**
 
 概率分布由 f(x)表示的概率函数定义。它提供了随机变量的每个值的概率。
+
 离散概率函数需要的条件是
 
 ![](img/19d7479ae55ad49443a9d39c8c96ff15.png)
@@ -222,9 +233,11 @@ P(X=2) →掷 2 个硬币时得到 2 个人头的概率= 1/4
 ## 预期值
 
 随机变量的期望值或均值由
+
 E(x)=**σ**xf(x)=**μ**计算
 
 **上例计算期望值。**
+
 我们掷 2 枚硬币时得到正面的概率？
 
 ![](img/4246b04ffad4f930c96407ca8322670c.png)
@@ -252,7 +265,9 @@ E(x)=**σ**xf(x)=**μ**计算
 在离散均匀概率分布中，随机变量的值是同样可能的。
 
 离散均匀概率函数为
+
 f(x) = 1/n
+
 n →随机变量个数。
 
 ***举例:*** 掷骰子。所有 6 个数字的可能性相等。
@@ -265,19 +280,19 @@ n →随机变量个数。
 
 ## 二项分布的性质
 
-1.  该实验应包含一系列 n 次相同的试验。
-2.  每次试验应该只有两种结果。(比如成功或失败)
-3.  成功的概率用 p 表示，它在所有试验中保持不变。
-4.  每次审判都是独立的。
+1. 该实验应包含一系列 n 次相同的试验。
+2. 每次试验应该只有两种结果。(比如成功或失败)
+3. 成功的概率用 p 表示，它在所有试验中保持不变。
+4. 每次审判都是独立的。
 
 例子:投掷 10 次硬币，得到 5 个正面的概率。
 
 让我们检查一下我们的例子是否符合二项式分布的性质。
 
-1.  它有 10 个相同的试验
-2.  它有两种结果。头/尾
-3.  得到正面的概率是 p，所有的试验都是一样的。
-4.  每次审判都是独立的。
+1. 它有 10 个相同的试验
+2. 它有两种结果。头/尾
+3. 得到正面的概率是 p，所有的试验都是一样的。
+4. 每次审判都是独立的。
 
 ## 二项式概率函数
 
@@ -287,7 +302,7 @@ n →随机变量个数。
 
 ![](img/22419399f783cb80a3b3aa1bd2faf61a.png)
 
-2.然后，我们来计算一下 n 次试验得到 r 个头的概率。
+2. 然后，我们来计算一下 n 次试验得到 r 个头的概率。
 
 ![](img/2e3d159739db61e415002e66c8f9dc81.png)
 
@@ -317,9 +332,9 @@ P(X<4)= 0.001+0.01+0.04+0.12 =0.17
 
 Probability of getting less than 4 heads while tossing a coin 10 times =0.17
 
-# 2\. Continuous Random Variable
+# 2. 连续随机变量
 
-Continuous Random variable takes all value in a certain interval. Continuous Random Variable is usually measurements
+连续随机变量取某一区间内的所有值。连续随机变量通常是测量值。
 
 **举例**:一个班里随机一个学生的重量。
 
@@ -336,10 +351,11 @@ Continuous Random variable takes all value in a certain interval. Continuous Ran
 这里，我们有一个连续随机变量在区间内的概率。
 
 如果要求小于 25
+
 **P(X≤25)**的班级学生权重的概率，可以用两种方法求。
 
-1.  概率密度函数
-2.  累积分布函数
+1. 概率密度函数
+2. 累积分布函数
 
 # 概率密度函数
 
@@ -378,6 +394,7 @@ Continuous Random variable takes all value in a certain interval. Continuous Ran
 作者图片
 
 我们可以使用 PDF 和 CDF 来寻找连续随机变量的概率分布。与 CDF 相比，PDF 更好。
+
 在 PDF 中，更容易看到图案。但是在 CDF 中，它继续增加。
 
 # 正态概率分布
@@ -386,17 +403,18 @@ Continuous Random variable takes all value in a certain interval. Continuous Ran
 
 ## 正态分布的特征
 
-1.  分布是对称的。
-2.  它有两个参数均值和标准差。
-3.  正态分布的最高点是平均值，也是中位数和众数。
-4.  标准差决定了曲线的展宽。标准差越多，曲线就越宽。
-5.  随机变量的概率由曲线下的面积来衡量。
-6.  它遵循**经验法则**，也称为**三西格马法则**或
-    **68–95–99.7 法则**。
+1. 分布是对称的。
+2. 它有两个参数均值和标准差。
+3. 正态分布的最高点是平均值，也是中位数和众数。
+4. 标准差决定了曲线的展宽。标准差越多，曲线就越宽。
+5. 随机变量的概率由曲线下的面积来衡量。
+6. 它遵循**经验法则**，也称为**三西格马法则**或
 
-*   **随机变量值的 68%** 落在其平均值的 **1 标准差**内。
-*   **随机变量值的 95%** 落在其平均值的 **2 个标准差**内。
-*   **随机变量的 99.7%** 的值落在其平均值的 **3 个标准差**内。
+   **68–95–99.7 法则**。
+
+* **随机变量值的 68%** 落在其平均值的 **1 标准差**内。
+* **随机变量值的 95%** 落在其平均值的 **2 个标准差**内。
+* **随机变量的 99.7%** 的值落在其平均值的 **3 个标准差**内。
 
 ![](img/cdc24823bf2db2df15b33ed7ea2d3ed4.png)
 
@@ -464,18 +482,24 @@ pub.towardsai.net](/exploring-descriptive-statistics-using-pandas-and-seaborn-1b
 
 ### 抽样分布，标准误差
 
-towardsdatascience.com](https://towardsdatascience.com/central-limit-theorem-clearly-explained-4fe60def52d6) [](https://medium.com/analytics-vidhya/important-terms-in-statistics-machine-learning-4bfa5962e9be) [## 统计学中的重要术语-机器学习
+
+
+[towardsdatascience.com](https://towardsdatascience.com/central-limit-theorem-clearly-explained-4fe60def52d6) [](https://medium.com/analytics-vidhya/important-terms-in-statistics-machine-learning-4bfa5962e9be)
+
+## 统计学中的重要术语 - 机器学习
 
 ### 统计和概率概念
 
-medium.com](https://medium.com/analytics-vidhya/important-terms-in-statistics-machine-learning-4bfa5962e9be) [](/hypothesis-testing-test-of-mean-variance-proportion-77ec2bfdd749) [## 假设检验-均值、方差、比例的检验
+[medium.com](https://medium.com/analytics-vidhya/important-terms-in-statistics-machine-learning-4bfa5962e9be) [](/hypothesis-testing-test-of-mean-variance-proportion-77ec2bfdd749)
+
+## 假设检验 - 均值、方差、比例的检验
 
 ### p 值法、临界值法、置信区间法
 
-pub.towardsai.net](/hypothesis-testing-test-of-mean-variance-proportion-77ec2bfdd749) 
+[pub.towardsai.net](/hypothesis-testing-test-of-mean-variance-proportion-77ec2bfdd749)
 
-请关注此空间，了解更多关于 Python 和数据科学的文章。如果你喜欢看我的更多教程，就关注我的 [***中***](https://medium.com/@IndhumathyChelliah)[***LinkedIn***](https://www.linkedin.com/in/indhumathy-chelliah/)*[***Twitter***](https://twitter.com/IndhuChelliah)***。****
+请关注此空间，了解更多关于 Python 和数据科学的文章。如果你喜欢看我的更多教程，就关注我的 [中](https://medium.com/@IndhumathyChelliah) [LinkedIn](https://www.linkedin.com/in/indhumathy-chelliah/) [Twitter](https://twitter.com/IndhuChelliah)。
 
-**点击这里成为中等会员:*[*https://indhumathychelliah.medium.com/membership*](https://indhumathychelliah.medium.com/membership)*
+点击这里成为中等会员：[https://indhumathychelliah.medium.com/membership](https://indhumathychelliah.medium.com/membership)
 
-**原载于 2021 年 2 月 3 日 http://indhumathychelliah.com*[](https://indhumathychelliah.com/2021/02/03/inferential-statistics-for-data-science/)**。***
+原载于 2021 年 2 月 3 日 [http://indhumathychelliah.com](https://indhumathychelliah.com/2021/02/03/inferential-statistics-for-data-science/)。

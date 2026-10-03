@@ -1,3 +1,4 @@
+
 # 使用 Flair 框架进行堆叠嵌入的 text 2 表情预测器
 
 > 原文：<https://blog.paperspace.com/text2emoji/>
@@ -154,7 +155,9 @@ Text2Emoji Demo
 ## 可能的改进
 
 1.  针对这一特定任务微调预先训练的变形金刚模型，或者使用来自 [BERT](https://en.wikipedia.org/wiki/BERT_(language_model)) 的更高级的深度嵌入。
+
 2.  分析结合[表情百科](https://github.com/bcongdon/python-emojipedia)(表情百科是一个表情参考网站，记录了 Unicode 标准中表情字符的含义和常见用法)和其他统计特征以及现有嵌入向量的效果。
+
 3.  训练一个自动编码器，选取瓶颈层作为单词表示的**元嵌入**。请参考下图以供参考—
 
 ![Autoencoder Meta-Embedding Methods](img/71de43e44c224737a8449a18a2883653.png)

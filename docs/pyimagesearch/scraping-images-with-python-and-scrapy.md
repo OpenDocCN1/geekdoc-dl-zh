@@ -1,8 +1,12 @@
+
+
 # 用 Python 和 Scrapy 抓取图像
 
 > 原文：<https://pyimagesearch.com/2015/10/12/scraping-images-with-python-and-scrapy/>
 
-[![time_scrape_dataset](img/23cae5e27a3b8101a6ab8151ab3f6756.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/time_scrape_dataset.jpg)既然这是一个计算机视觉和 OpenCV 的博客，你可能会奇怪:*“嘿，阿德里安，你到底为什么要谈论刮图像？”*
+[![time_scrape_dataset](img/23cae5e27a3b8101a6ab8151ab3f6756.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/time_scrape_dataset.jpg)
+
+既然这是一个计算机视觉和 OpenCV 的博客，你可能会奇怪:*“嘿，阿德里安，你到底为什么要谈论刮图像？”*
 
 问得好。
 
@@ -12,11 +16,11 @@
 
 这些图像从何而来？
 
-嗯，如果你幸运的话，你可能会利用现有的图像数据集，如加州理工学院-256、 [ImageNet](http://www.image-net.org/) 或 [MNIST](http://yann.lecun.com/exdb/mnist/) 。
+嗯，如果你幸运的话，你可能会利用现有的图像数据集，如加州理工学院-256、[ImageNet](http://www.image-net.org/) 或 [MNIST](http://yann.lecun.com/exdb/mnist/) 。
 
 但是在你找不到适合你需求的数据集的情况下(或者当你想要创建你自己的定制数据集时)，你可能需要完成*收集你的图像*的任务。虽然从网站上抓取图片并不完全是*一种计算机视觉技术，但 ***仍然是一项你可以随身携带的好技能。****
 
- *在这篇博文的剩余部分，我将向你展示如何使用 [Scrapy 框架](http://scrapy.org/)和 Python 编程语言从网页中抓取图像。
+*在这篇博文的剩余部分，我将向你展示如何使用 [Scrapy 框架](http://scrapy.org/)和 Python 编程语言从网页中抓取图像。
 
 具体来说，我们会刮 ***所有****[【Time.com】](http://time.com/)*杂志封面图片。然后，我们将在接下来的几篇博客文章中使用这个杂志封面图像数据集，因为我们应用了一系列图像分析和计算机视觉算法来更好地探索和理解数据集。
 
@@ -32,7 +36,6 @@
 $ sudo apt-get install libffi-dev
 $ sudo apt-get install libssl-dev
 $ sudo apt-get install libxml2-dev libxslt1-dev
-
 ```
 
 **注:**这个下一步是可选的， ***但是我** **强烈建议你去做*** 。
@@ -41,7 +44,6 @@ $ sudo apt-get install libxml2-dev libxslt1-dev
 
 ```py
 $ mkvirtualenv scrapy
-
 ```
 
 无论是哪种情况，现在我们都需要安装 Scrapy 和 [Pillow](https://python-pillow.github.io/) ，如果您计划抓取实际的二进制文件(比如图像)，这是一个必要条件:
@@ -49,7 +51,6 @@ $ mkvirtualenv scrapy
 ```py
 $ pip install pillow
 $ pip install scrapy
-
 ```
 
 Scrapy 应该花几分钟的时间来删除它的依赖项、编译和安装。
@@ -60,7 +61,6 @@ Scrapy 应该花几分钟的时间来删除它的依赖项、编译和安装。
 $ python
 >>> import scrapy
 >>>
-
 ```
 
 如果你得到一个导入错误(或任何其他错误)，很可能 Scrapy 没有正确地链接到一个特定的依赖项。再说一次，我不是争斗专家，所以如果你遇到问题，我会建议你咨询一下[文档](http://scrapy.org/doc/)或者在[争斗社区](http://scrapy.org/community/)上发帖。
@@ -73,7 +73,6 @@ $ python
 
 ```py
 $ scrapy startproject timecoverspider
-
 ```
 
 运行该命令后，您将在当前工作目录中看到一个`timecoverspider`。进入`timecoverspider`目录，你会看到下面这个杂乱的项目结构:
@@ -88,7 +87,6 @@ $ scrapy startproject timecoverspider
 |    |    |--- spiders
 |    |    |    |---- __init__.py
 |    |    |    |---- coverspider.py # (we need to manually create this file)
-
 ```
 
 为了开发我们的*时代*杂志封面爬虫，我们需要编辑以下两个文件:`items.py`和`settings.py`。我们还需要在`spiders`目录中创建我们的客户蜘蛛`coverspider.py`
@@ -101,7 +99,6 @@ $ scrapy startproject timecoverspider
 ITEM_PIPELINES = {
    'scrapy.contrib.pipeline.images.FilesPipeline': 1,
 }
-
 ```
 
 这个设置将激活 Scrapy 的默认文件抓取功能。
@@ -110,7 +107,6 @@ ITEM_PIPELINES = {
 
 ```py
 FILES_STORE = "/home/adrian/projects/time_magazine/timecoverspider/output"
-
 ```
 
 同样，随意将这个设置添加到`settings.py`文件的底部——放在文件的什么地方并不重要。
@@ -126,14 +122,16 @@ class MagazineCover(scrapy.Item):
 	pubDate = scrapy.Field()
 	file_urls = scrapy.Field()
 	files = scrapy.Field()
-
 ```
 
 这里的代码非常简单明了。在**第 2 行**我们导入我们的`scrapy`包，然后在**第 4 行**定义`MagazineCover`类。这个类封装了我们从每个`time.com`杂志封面网页上收集的数据。对于这些页面，我们将返回一个`MagazineCover`对象，其中包括:
 
 *   `title`:当前*时间*杂志期的标题。例如，这可能是*、【红色代码】、*、【有用的文凭】、*、*、【无限机器】、*等。*
+
 *   `pubDate`:该字段以`year-month-day`格式存储问题发布的日期。
+
 *   `file_urls`:`file_urls`字段是一个 ***非常重要的*** 字段，你必须 ***显式*** 定义来抓取二进制文件(无论是图片、pdf、MP3)等。从一个网站上。你*不能*用不同的名字命名这个变量，它必须在你的`Item`子类中。
+
 *   `files`:同样，抓取二进制数据时需要`files`字段。*不要*给它起任何不同的名字。要了解更多关于用于将二进制数据保存到磁盘的`Item`子类结构的信息，请务必阅读 Scrapy Google Groups 上的[这篇帖子。](https://groups.google.com/forum/#!msg/scrapy-users/kzGHFjXywuY/O6PIhoT3thsJ)
 
 现在我们已经更新了我们的设置并创建了我们的数据模型，我们可以继续进行最难的部分——实际实现蜘蛛抓取封面图片的*时间*。在`spiders`目录中创建一个新文件，将其命名为`coverspider.py`，然后我们开始工作:
@@ -147,7 +145,6 @@ import scrapy
 class CoverSpider(scrapy.Spider):
 	name = "pyimagesearch-cover-spider"
 	start_urls = ["http://search.time.com/results.html?N=46&Ns=p_date_range|1"]
-
 ```
 
 **2-4 线**负责进口我们需要的包装。我们将确保导入我们的`MagazineCover`数据对象，`datetime`来解析来自*Time.com*网站的日期，然后是`scrapy`来访问我们实际的爬行和抓取工具。
@@ -155,6 +152,7 @@ class CoverSpider(scrapy.Spider):
 从那里，我们可以定义**行 6** 上的`CoverSpider`类，它是`scrapy.Spider`的子类。这个类需要有两个预定义的值:
 
 *   我们蜘蛛的名字。`name`应该是*描述蜘蛛做什么的*；然而，*不要让它太长*，因为你必须手动输入到你的命令行来触发和执行它。
+
 *   这是蜘蛛将首先抓取的种子 URL 列表。我们在这里提供的 URL 是【Time.com 封面浏览器的[主页。](http://search.time.com/results.html?N=46&Ns=p_date_range|1)
 
 每个 Scrapy spider 都需要(至少)有一个处理解析`start_urls`的`parse`方法。这个方法反过来可以产生其他请求，触发其他页面被抓取和爬行，但至少，我们需要定义我们的`parse`函数:
@@ -173,7 +171,6 @@ class CoverSpider(scrapy.Spider):
 		# let's only gather Time U.S. magazine covers
 		url = response.css("div.refineCol ul li").xpath("a[contains(., 'TIME U.S.')]")
 		yield scrapy.Request(url.xpath("@href").extract_first(), self.parse_page)
-
 ```
 
 Scrapy 令人惊叹的一个方面是能够使用简单的 CSS 和 [XPath](https://en.wikipedia.org/wiki/XPath) 选择器遍历[文档对象模型](https://en.wikipedia.org/wiki/Document_Object_Model) (DOM)。在**第 12** 行，我们遍历 DOM 并获取包含文本`TIME U.S.`的链接的`href`(即 URL)。我在下面的截图中突出显示了*“美国时间”*链接:
@@ -199,9 +196,10 @@ Scrapy 令人惊叹的一个方面是能够使用简单的 CSS 和 [XPath](https
 我们解析这个页面有两个主要目标:
 
 *   **目标#1:** 抓取所有带文字*【大封面】*(上图中以 ***突出显示绿色*** )的链接的 URL。
+
 *   **目标#2:** 一旦我们抓取了所有的*【大封面】*链接，我们需要点击*【下一页】*按钮(在**中高亮显示)，允许我们跟随分页并解析****的所有**** *期并抓取它们各自的封面。***
 
- ***下面是我们对`parse_page`方法的实现，以实现这一点:
+***下面是我们对`parse_page`方法的实现，以实现这一点:
 
 ```py
 	def parse_page(self, response):
@@ -216,40 +214,41 @@ Scrapy 令人惊叹的一个方面是能够使用简单的 CSS 和 [XPath](https
 		# parse it
 		next = response.css("div.pages").xpath("a[contains(., 'Next')]")
 		yield scrapy.Request(next.xpath("@href").extract_first(), self.parse_page)
-
 ```
 
 我们从第 19 行的**开始，遍历所有包含文本`Large Cover`的链接元素。对于这些链接中的每一个，我们“点击”它，并使用`parse_covers`方法(我们将在几分钟内定义)向该页面发出请求。**
 
 然后，一旦我们生成了对所有封面的请求，就可以安全地单击`Next`按钮，并使用相同的`parse_page`方法从下一页提取数据——这个过程一直重复，直到我们完成了杂志期的分页，并且在分页中没有其他页面要处理。
 
-最后一步是提取`title`、`pubDate`，存储*时间*封面图像本身。从*时间* 开始的[封面截图示例如下:](http://content.time.com/time/covers/0,16641,20140310,00.html)
+
+
+
+最后一步是提取`title`、`pubDate`，存储封面图像本身。从*时间*开始的[封面截图示例如下:](http://content.time.com/time/covers/0,16641,20140310,00.html)
 
 [![Figure 4: On the actual cover page, we need to extract the issue title, publish date, and cover image URL.](img/cc4ed64325e1a924d078cf3c40ff569e.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/time_scrape_cover_page.jpg)
 
 **Figure 4:** On the actual cover page, we need to extract the *issue title*, *publish date*, and cover *image URL*.
 
-这里我用 ***绿色*** 突出显示了刊名，用 ***红色*** 突出显示了出版日期，用 ***紫色*** 突出显示了封面图片本身。剩下要做的就是定义`parse_covers`方法来提取这些数据:
+这里我用**绿色**突出显示了刊名，用**红色**突出显示了出版日期，用**紫色**突出显示了封面图片本身。剩下要做的就是定义`parse_covers`方法来提取这些数据:
 
 ```py
-	def parse_covers(self, response):
-		# grab the URL of the cover image
-		img = response.css(".art-cover-photo figure a img").xpath("@src")
-		imageURL = img.extract_first()
+def parse_covers(self, response):
+    # grab the URL of the cover image
+    img = response.css(".art-cover-photo figure a img").xpath("@src")
+    imageURL = img.extract_first()
 
-		# grab the title and publication date of the current issue
-		title = response.css(".content-main-aside h1::text").extract_first()
-		year = response.css(".content-main-aside h1 time a::text").extract_first()
-		month = response.css(".content-main-aside h1 time::text").extract_first()[:-2]
+    # grab the title and publication date of the current issue
+    title = response.css(".content-main-aside h1::text").extract_first()
+    year = response.css(".content-main-aside h1 time a::text").extract_first()
+    month = response.css(".content-main-aside h1 time::text").extract_first()[:-2]
 
-		# parse the date
-		date = "{} {}".format(month, year).replace(".", "")
-		d = datetime.datetime.strptime(date, "%b %d %Y")
-		pub = "{}-{}-{}".format(d.year, str(d.month).zfill(2), str(d.day).zfill(2))
+    # parse the date
+    date = "{} {}".format(month, year).replace(".", "")
+    d = datetime.datetime.strptime(date, "%b %d %Y")
+    pub = "{}-{}-{}".format(d.year, str(d.month).zfill(2), str(d.day).zfill(2))
 
-		# yield the result
-		yield MagazineCover(title=title, pubDate=pub, file_urls=[imageURL])
-
+    # yield the result
+    yield MagazineCover(title=title, pubDate=pub, file_urls=[imageURL])
 ```
 
 正如其他解析方法一样，`parse_covers`方法也很简单。**第 30 行和第 31 行**提取封面图片的 URL。
@@ -266,7 +265,6 @@ Scrapy 令人惊叹的一个方面是能够使用简单的 CSS 和 [XPath](https
 
 ```py
 $ scrapy crawl pyimagesearch-cover-spider -o output.json
-
 ```
 
 这将启动图像抓取过程，将每个`MagazineCover`项序列化为一个输出文件`output.json`。由此产生的图像将被保存在`full`中，这是 Scrapy 在`output`目录中自动创建的子目录，我们通过上面`settings.py`中的`FILES_STORE`选项指定该目录。
@@ -277,7 +275,7 @@ $ scrapy crawl pyimagesearch-cover-spider -o output.json
 
 **Figure 5:** Kicking off our image scraper and letting it run.
 
-在我的系统上，整个刮抢 ***全部*** *时间*杂志封面使用 Python + Scrapy 拍了一张迅疾的***2m 23s***——**不差近 4000 张图片！**
+在我的系统上，整个刮抢**全部** *时间*杂志封面使用 Python + Scrapy 拍了一张迅疾的**2m 23s**——**不差近 4000 张图片！**
 
 ## 我们的全套*时代*杂志封面
 
@@ -296,7 +294,6 @@ $ python
 >>> data = json.loads(data)
 >>> len(data)
 3969
-
 ```
 
 我们可以看到，我们总共刮到了*3969 张*图片。
@@ -308,7 +305,6 @@ $ python
 {u'files': [{u'url': u'http://img.timeinc.net/time/magazine/archive/covers/2014/1101140113_600.jpg', u'path': u'full/78a2264fb6103aaf20ff13982a09cb182294709d.jpg', u'checksum': u'02a6b4d22402fd9d5642535bea950c5f'}], u'file_urls': [u'http://img.timeinc.net/time/magazine/archive/covers/2014/1101140113_600.jpg'], u'pubDate': u'2014-01-13', u'title': u'2014: The Year Ahead '}
 >>> data[0].keys()
 [u'files', u'file_urls', u'pubDate', u'title']
-
 ```
 
 我们可以像这样轻松地获取到*时间*封面图像的路径:
@@ -317,7 +313,6 @@ $ python
 >>> print("Title: {}\nFile Path: {}".format(data[0]["title"], data[0]["files"][0]["path"]))
 Title: 2014: The Year Ahead 
 File Path: full/78a2264fb6103aaf20ff13982a09cb182294709d.jpg
-
 ```
 
 检查`output/full`目录我们可以看到我们有自己的*3969 张*图片:
@@ -326,14 +321,13 @@ File Path: full/78a2264fb6103aaf20ff13982a09cb182294709d.jpg
 $ cd output/full/
 $ ls -l *.jpg | wc -l
     3969
-
 ```
 
 [![Figure 7: Our dataset of Time magazine cover images.](img/23cae5e27a3b8101a6ab8151ab3f6756.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/time_scrape_dataset.jpg)
 
 **Figure 7:** Our dataset of Time magazine cover images.
 
-现在我们有了所有这些图像，最大的问题是: ***“我们要用它们做什么？!"***
+现在我们有了所有这些图像，最大的问题是: **"我们要用它们做什么？!"**
 
 我将在接下来的几篇博文中回答这个问题。我们将花一些时间使用计算机视觉和图像处理技术来分析这个数据集，所以不要担心，*您的带宽没有白白浪费！*
 
@@ -341,10 +335,10 @@ $ ls -l *.jpg | wc -l
 
 ## 摘要
 
-在这篇博文中，我们学习了如何使用 Python 抓取《时代》杂志的所有封面图片。为了完成这个任务，我们利用了 [Scrapy](http://scrapy.org/) ，一个快速而强大的网络抓取框架。总的来说，我们的整个蜘蛛文件由不到 ***44 行代码*** 组成，这真正展示了 Scrapy libray 背后的能力和抽象。
+在这篇博文中，我们学习了如何使用 Python 抓取《时代》杂志的所有封面图片。为了完成这个任务，我们利用了 [Scrapy](http://scrapy.org/) ，一个快速而强大的网络抓取框架。总的来说，我们的整个蜘蛛文件由不到 **44 行代码** 组成，这真正展示了 Scrapy libray 背后的能力和抽象。
 
-那么现在我们有了这个关于*时代*杂志封面、*的数据集，我们该怎么处理它们呢？*
+那么现在我们有了这个关于*时代*杂志封面*的数据集，我们该怎么处理它们呢？
 
 好吧，这毕竟是一个计算机视觉博客——所以下周我们将从一个*视觉分析*项目开始，在那里我们对封面图像进行*时间调查*。这是一个非常酷的项目，我对此非常兴奋！
 
-**请务必使用本文底部的表格注册 PyImageSearch 时事通讯— *当我们分析*时代*杂志封面数据集时，你不会想错过后续的文章！*******
+**请务必使用本文底部的表格注册 PyImageSearch 时事通讯— *当我们分析*时代*杂志封面数据集时，你不会想错过后续的文章！**

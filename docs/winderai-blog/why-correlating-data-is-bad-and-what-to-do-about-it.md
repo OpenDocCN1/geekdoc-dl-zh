@@ -1,8 +1,9 @@
+
 # 为什么关联数据不好，该怎么办
 
 > 原文：<https://winder.ai/why-correlating-data-is-bad-and-what-to-do-about-it/>
 
-# 关联数据
+## 关联数据
 
 欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
 

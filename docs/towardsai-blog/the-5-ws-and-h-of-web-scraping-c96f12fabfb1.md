@@ -1,8 +1,9 @@
+
 # 网络抓取的 5 W 和 H
 
 > 原文：<https://pub.towardsai.net/the-5-ws-and-h-of-web-scraping-c96f12fabfb1?source=collection_archive---------2----------------------->
 
-## [网页抓取](https://towardsai.net/p/category/web-scraping)
+## 网页抓取
 
 ## 减少时间、麻烦和代码错误
 
@@ -10,7 +11,7 @@
 
 照片由[荷西西瓦](https://burst.shopify.com/@josesilva?utm_campaign=photo_credit&utm_content=Browse+Free+HD+Images+of+Plastering+Up+Motivational+Posters&utm_medium=referral&utm_source=credit)从[爆出](https://burst.shopify.com/inspirational?utm_campaign=photo_credit&utm_content=Browse+Free+HD+Images+of+Plastering+Up+Motivational+Posters&utm_medium=referral&utm_source=credit)
 
-***免责声明:*** *本文仅出于教育目的。我们不鼓励任何人抓取网站，尤其是那些可能有条款和条件反对此类行为的网站。*
+***免责声明:*** 本文仅出于教育目的。我们不鼓励任何人抓取网站，尤其是那些可能有条款和条件反对此类行为的网站。
 
 网络抓取本质上是一个简单的概念。大量的文章和教程涵盖了如何在 5 个简单的步骤或 8 分钟的时间内构建自己的 web scraper。然而，虽然抓取行为确实很容易做到和掌握，但现实是大多数定制的 web 抓取项目并不适合千篇一律的模式，因为许多网站结构可能很复杂，很难导航。
 
@@ -20,13 +21,13 @@
 
 这篇文章将集中在应用这些关键问题的思考过程中考虑时，建立一个网页刮刀。我们将使用 Python 和 Selenium 来构建一个英超联赛数据集，但这种思维过程和方法可以而且应该应用于您所进行的任何网络抓取项目，无论您使用的是 Beautiful Soup、Selenium、Scrapy、Rvest 还是任何其他抓取工具。
 
-W hy？
+## W hy？
 
 就像你试图解决的任何好问题一样，最好从“为什么”开始，正如《领导力》一书的作者和灵感演讲者西蒙·西内克所说。问为什么定义了你搜集特定数据的目的。
 
 您是否希望收集人口数据用于犯罪统计的研究目的？您是否正在提取电子商务数据，以便在仪表板中可视化最成功的产品？或者，您是否希望聚集每日股票价格数据，以用于机器学习预测？“为什么”的答案将决定你要采取的其余步骤和程序。
 
-## 应用
+### 应用
 
 在我们的例子中,“为什么”与在新冠肺炎时代对足球比赛进行探索性数据分析的兴趣有关。我们很想知道有球迷和没有球迷的比赛结果有什么不同。
 
@@ -36,11 +37,11 @@ W hy？
 
 towardsdatascience.com](https://towardsdatascience.com/home-field-advantage-does-it-exist-without-fans-a0778c5a6a29) 
 
-W ho？
+## W ho？
 
 一旦你知道你的目标或者你要用这些数据做什么，你就需要定义你将从谁那里收集数据。换句话说，谁的网站？
 
-你可能有几个网站，或者只有一个网站有你需要的数据。有时候，你正在考虑的某个特定网站上的条件条款和抓取规则(robots.txt)可能会帮助你做出决定。如果一个网站不允许刮，那你就不要考虑。
+你可能有几个网站，或者只有一个网站有你需要的数据。有时候，你正在考虑的某个特定网站上的条件条款和抓取规则(`robots.txt`)可能会帮助你做出决定。如果一个网站不允许刮，那你就不要考虑。
 
 [](https://levelup.gitconnected.com/how-to-understand-a-robots-txt-file-667246d7fa18) [## 如何理解 Robots.txt 文件
 
@@ -48,11 +49,11 @@ W ho？
 
 levelup.gitconnected.com](https://levelup.gitconnected.com/how-to-understand-a-robots-txt-file-667246d7fa18) 
 
-## 应用
+### 应用
 
 在我们的例子中，who 是英超(EPL)官方[网站](https://www.premierleague.com/)。虽然各种体育统计网站提供所需的数据，但 EPL 是官方提供者，似乎可以不受限制地轻松访问，因为其条件条款允许个人下载和使用数据用于个人和非商业用途。
 
-W 帽子？
+## W 帽子？
 
 询问你将收集哪些数据通常与询问谁密切相关，因为你可能会将你的决定建立在一个组合的基础上，即哪个网站以最容易获得的形式拥有你需要的数据。
 
@@ -65,7 +66,7 @@ W 帽子？
 *   摘要
 *   文本描述
 
-## 应用
+### 应用
 
 在我们的例子中，英超联赛 2019-2021 赛季的比赛数据包括主客场球队的具体细节:
 
@@ -75,11 +76,11 @@ W 帽子？
 
 有了所有进球的记录，我们就可以回答这样的问题:大多数进球发生在一场比赛的什么时候，球迷的出现会改变这种分布吗？一般的比赛统计数据，如控球率、犯规次数和射门次数，将允许我们进行比较，看看球迷在比赛中对球员和裁判施加的压力是否会对结果和比赛产生影响。
 
-W 这里？
+## W 这里？
 
-存储您想要的数据的特定网页和部分构成了抓取过程的位置。在这里，你可以使用你所拥有的任何网络开发经验和工具，如 [Google Chrome DevTools](https://developer.chrome.com/docs/devtools/) 或[Mozilla Firefox Developer Tools](https://developer.mozilla.org/en-US/docs/Tools)来检查和理解页面上的网络组件。这些 web 组件包括诸如特定的 HTML 元素名称或 XPaths 之类的东西，使得在 web scraper 程序中引用您需要的数据变得更加容易。
+存储您想要的数据的特定网页和部分构成了抓取过程的位置。在这里，你可以使用你所拥有的任何网络开发经验和工具，如 [Google Chrome DevTools](https://developer.chrome.com/docs/devtools/) 或 [Mozilla Firefox Developer Tools](https://developer.mozilla.org/en-US/docs/Tools) 来检查和理解页面上的网络组件。这些 web 组件包括诸如特定的 HTML 元素名称或 XPaths 之类的东西，使得在 web scraper 程序中引用您需要的数据变得更加容易。
 
-## 应用
+### 应用
 
 在我们的例子中，所有的英超比赛都有一个唯一的`ID`，并且存在于网站的 URL 路径:`www.premierleague.com/match/{ID}`。您可以在每页上找到最终比分、半场比分、球队名称以及进球发生的具体时间。
 
@@ -87,9 +88,9 @@ W 这里？
 
 EPL 匹配网页检查使用谷歌浏览器(作者)
 
-通过查看和放大上面的页面，我们可以看到，游戏的事件存储在`matchEvents.MatchEventsContainer` div 容器中，每个团队有各自的 div 类`home`和`away`。此外，在这个容器中，还有额外的内部嵌套 div 元素`event`，它存储了每个行项目事件(goals & penalties ),这些事件与该容器中页面上显示的每个球员姓名相关联。
+通过查看和放大上面的页面，我们可以看到，游戏的事件存储在`matchEvents.MatchEventsContainer` div 容器中，每个团队有各自的 div 类`home`和`away`。此外，在这个容器中，还有额外的内部嵌套 div 元素`event`，它存储了每个行项目事件(goals & penalties)，这些事件与该容器中页面上显示的每个球员姓名相关联。
 
-H ow？
+## H ow？
 
 您构建的实际程序代码和负责引用数据提取所需的 web 元素的所有逻辑构成了抓取过程的方式。
 
@@ -109,9 +110,9 @@ H ow？
 
 > 了解所需的最终数据输出
 
-牢记您的最终目的(为什么),以一种能使您更容易使用数据的关键目标的格式操作和存储数据总是很有帮助的。例如，如果您从一个美国网站上抓取日期，但需要使用`DD-MM-YYYY`格式，您可能希望在前面进行转换，而不是在后面编写额外的代码。
+牢记您的最终目的(为什么)，以一种能使您更容易使用数据的关键目标的格式操作和存储数据总是很有帮助的。例如，如果您从一个美国网站上抓取日期，但需要使用`DD-MM-YYYY`格式，您可能希望在前面进行转换，而不是在后面编写额外的代码。
 
-## 应用
+### 应用
 
 现在，让我们看看我们的例子，以及如何应用这些考虑因素。
 
@@ -133,13 +134,13 @@ H ow？
 
 为此，我们将指向存储各自主队和客场队容器的 XPATHs，这些容器保存事件，并计算每个容器中 div 元素的数量。div 元素的数量表示视觉中事件的数量。然后，我们将遍历两个团队的所有事件，并只提取那些在其元素文本中包含短语`Goal`或`penalty.scored`的事件的分钟数。对于一名球员进了多个球的比赛，我们将为在场的每个号码计算一个球。
 
-W 母鸡？
+## W 母鸡？
 
 一旦您准备好部署最终的 web scraper,“何时”指示您将运行程序来抓取和提取数据的时间间隔。
 
 根据您的铲运机的广泛性，您可能希望先在几个案例中进行测试，而不是全面运行。如果搜集数据需要几个小时，那么最好确定何时启动搜集器，是在夜间还是在一天中的低流量时段，以便有充足的时间来处理可能出现的任何错误。
 
-## 应用
+### 应用
 
 在我们的例子中，收集数据每个赛季需要几个小时，所以我们想先在几场比赛中运行它，以确保它看起来不错。一旦我们对结果满意，我们将在一个赛季运行它，收集任何错误或错过的比赛，如果需要的话，在错误上重新运行它，然后在第二个赛季重复。
 

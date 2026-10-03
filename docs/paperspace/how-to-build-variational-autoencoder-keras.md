@@ -1,48 +1,49 @@
+
 # 如何在 Keras 中建立一个可变的自动编码器
 
 > 原文：<https://blog.paperspace.com/how-to-build-variational-autoencoder-keras/>
 
-本教程介绍了变分自动编码器(VAE)神经网络，它如何不同于典型的自动编码器，以及它的好处。然后，我们将在 Keras 中构建一个可以编码和解码图像的 VAE。
+本教程介绍了变分自动编码器（VAE）神经网络，它如何不同于典型的自动编码器，以及它的好处。然后，我们将在 Keras 中构建一个可以编码和解码图像的 VAE。
 
-本教程的大纲如下:
+本教程的大纲如下：
 
-*   变分自动编码器简介
-*   构建编码器
-*   构建解码器
-*   建造 VAE
-*   训练 VAE
-*   看一看代码
-*   测试模型
+* 变分自动编码器简介
+* 构建编码器
+* 构建解码器
+* 建造 VAE
+* 训练 VAE
+* 看一看代码
+* 测试模型
 
 您可以在 [ML Showcase](https://ml-showcase.paperspace.com/projects/build-an-autoencoder-from-scratch-in-keras) 上跟随完整的代码。
 
 ## 变分自动编码器简介
 
-自动编码器是一种卷积神经网络(CNN ),它将高维输入转换为低维输入(即潜在向量),然后以可能的最高质量重建原始输入。它由两个相连的 CNN 组成。第一个是编码器网络，它接受原始数据作为输入，并返回一个向量。这个向量然后被馈送到第二 CNN，即重建原始数据的解码器。关于这个架构的更多信息，你可以查看 Keras 中使用自动编码器的教程[图像压缩，也在 Paperspace 博客上。](https://blog.paperspace.com/autoencoder-image-compression-keras)
+自动编码器是一种卷积神经网络（CNN），它将高维输入转换为低维输入（即潜在向量），然后以可能的最高质量重建原始输入。它由两个相连的 CNN 组成。第一个是编码器网络，它接受原始数据作为输入，并返回一个向量。这个向量然后被馈送到第二 CNN，即重建原始数据的解码器。关于这个架构的更多信息，你可以查看 Keras 中使用自动编码器的教程[图像压缩，也在 Paperspace 博客上。](https://blog.paperspace.com/autoencoder-image-compression-keras)
 
 自动编码器的一个问题是，它们独立于其他样本对数据的每个样本进行编码，即使它们来自同一类。但是如果两个样本属于同一类，则编码版本之间应该存在某种关系。形式化这个讨论，我们可以说这个问题是由于自动编码器没有遵循预定义的分布来编码数据。
 
 换句话说，假设我们有两个来自同一类的样本，`S1`和`S2`。每个样本将被独立编码，这样`S1`被编码成`E1`，而`S2`被编码成`E2`。当`E1`和`E2`被解码时，不能保证重构的样本是相似的，因为每个样本都被独立处理。
 
-这使得事情变得模棱两可。数据编码后，每个样本被编码成一个向量。假设向量长度为 2，那么向量中每个元素的取值范围是多少？是从-1 到 1 吗？还是 0 到 5？还是 100 到 200？答案是未知的，因为没有任何东西迫使向量在某个范围内。例如，您可能会训练编码器网络，发现范围是-10 到 20。另一次可能会变成-15 到 12。您将不得不探索编码的数据来推断向量的值的范围。
+这使得事情变得模棱两可。数据编码后，每个样本被编码成一个向量。假设向量长度为 2，那么向量中每个元素的取值范围是多少？是从 -1 到 1 吗？还是 0 到 5？还是 100 到 200？答案是未知的，因为没有任何东西迫使向量在某个范围内。例如，您可能会训练编码器网络，发现范围是 -10 到 20。另一次可能会变成 -15 到 12。您将不得不探索编码的数据来推断向量的值的范围。
 
-下图显示了使用自动编码器压缩的 MNIST 样本的潜在向量(更多细节请看本教程)。范围几乎是从-2.5 到 15.0。当然，当网络再次被训练时，它可能会改变，尤其是当参数改变时。
+下图显示了使用自动编码器压缩的 MNIST 样本的潜在向量（更多细节请看本教程）。范围几乎是从 -2.5 到 15.0。当然，当网络再次被训练时，它可能会改变，尤其是当参数改变时。
 
 ![](img/1d47223c7fe4f5a82f32262815eb0627.png)
 
-*variable*auto encoder 通过创建代表数据的定义分布来解决这个问题。VAEs 试图使分布尽可能接近标准的正态分布，正态分布以 0 为中心。因此，当您从分布中选择一个随机样本进行解码时，您至少知道它的值大约为 0。下图显示了使用 VAE 的编码样本是如何分布的。如你所见，样本以 0 为中心。
+变分自动编码器通过创建代表数据的定义分布来解决这个问题。VAEs 试图使分布尽可能接近标准的正态分布，正态分布以 0 为中心。因此，当您从分布中选择一个随机样本进行解码时，您至少知道它的值大约为 0。下图显示了使用 VAE 的编码样本是如何分布的。如你所见，样本以 0 为中心。
 
 ![](img/79f33f2e819afbae5fff9723399d6ceb.png)
 
-因为正态分布的特征是基于平均值和方差，所以变分自动编码器计算每个样本的平均值和方差，并确保它们遵循标准的正态分布(因此样本以 0 为中心)。有两层用于计算每个样本的平均值和方差。因此，在较高的层面上，您可以想象该架构如下图所示。
+因为正态分布的特征是基于平均值和方差，所以变分自动编码器计算每个样本的平均值和方差，并确保它们遵循标准的正态分布（因此样本以 0 为中心）。有两层用于计算每个样本的平均值和方差。因此，在较高的层面上，您可以想象该架构如下图所示。
 
 ![](img/a777ca768d3cd74ef285a676d99a0205.png)
 
-(关于 VAEs 的更多信息，我推荐这本书:[生成性深度学习:教机器画画、写字、作曲、演奏](https://www.amazon.com/Generative-Deep-Learning-Teaching-Machines/dp/1492041947)大卫·福斯特著。)
+（关于 VAEs 的更多信息，我推荐这本书：[生成性深度学习：教机器画画、写字、作曲、演奏](https://www.amazon.com/Generative-Deep-Learning-Teaching-Machines/dp/1492041947) 大卫·福斯特著。）
 
 现在我们已经有了 VAE 的概述，让我们使用 Keras 来构建编码器。
 
-## **构建编码器**
+## 构建编码器
 
 在本教程中，我们将重点关注如何在 Keras 中构建 VAE，因此我们将坚持使用基本的 MNIST 数据集，以避免从代码中分心。当然，您可以很容易地将它换成您自己感兴趣的数据。
 
@@ -59,11 +60,11 @@ num_channels = 1
 x = tensorflow.keras.layers.Input(shape=(img_size, img_size, num_channels), name="encoder_input")
 ```
 
-输入层之后是以下三层的许多组合:
+输入层之后是以下三层的许多组合：
 
-1.  2D 卷积
-2.  批量标准化
-3.  李奇注意到了
+1. 2D 卷积
+2. 批量标准化
+3. LeakyReLU
 
 下面是创建这些层的第一个组合的代码。
 
@@ -73,7 +74,7 @@ encoder_norm_layer1 = tensorflow.keras.layers.BatchNormalization(name="encoder_n
 encoder_activ_layer1 = tensorflow.keras.layers.LeakyReLU(name="encoder_leakyrelu_1")(encoder_norm_layer1)
 ```
 
-下一个代码块创建 code 诺姆-雷卢层的其他组合。
+下一个代码块创建卷积-归一化-ReLU 层的其他组合。
 
 ```py
 encoder_conv_layer2 = tensorflow.keras.layers.Conv2D(filters=32, kernel_size=(3,3), padding="same", strides=1, name="encoder_conv_2")(encoder_activ_layer1)
@@ -93,14 +94,14 @@ encoder_norm_layer5 = tensorflow.keras.layers.BatchNormalization(name="encoder_n
 encoder_activ_layer5 = tensorflow.keras.layers.LeakyReLU(name="encoder_activ_layer_5")(encoder_norm_layer5)
 ```
 
-之前架构中最后一层的输出大小为`(7, 7, 64)`。因此，图像大小从`28x28`减少到只有`7x7`，通道数量现在是`64`。由于 VAE 将多维数据转换为矢量，因此必须使用密集图层将输出转换为 1D 矢量(如下所示)。`shape_before_flatten`变量的目的是在结果被展平之前保持其形状，以便成功解码结果。
+之前架构中最后一层的输出大小为`(7, 7, 64)`。因此，图像大小从`28x28`减少到只有`7x7`，通道数量现在是`64`。由于 VAE 将多维数据转换为矢量，因此必须使用密集图层将输出转换为 1D 矢量（如下所示）。`shape_before_flatten`变量的目的是在结果被展平之前保持其形状，以便成功解码结果。
 
 ```py
 shape_before_flatten = tensorflow.keras.backend.int_shape(encoder_activ_layer5)[1:]
 encoder_flatten = tensorflow.keras.layers.Flatten()(encoder_activ_layer5)
 ```
 
-在常规自动编码器中，将数据转换为矢量标志着编码器的结束。这不是 VAE 的情况。原因是 VAE 创建了一个标准的正态分布来表示数据。为此，必须考虑分布的参数(平均值和方差)。以下代码为这两个参数创建了两个层。
+在常规自动编码器中，将数据转换为矢量标志着编码器的结束。这不是 VAE 的情况。原因是 VAE 创建了一个标准的正态分布来表示数据。为此，必须考虑分布的参数（平均值和方差）。以下代码为这两个参数创建了两个层。
 
 ```py
 latent_space_dim = 2
@@ -111,7 +112,7 @@ encoder_log_variance = tensorflow.keras.layers.Dense(units=latent_space_dim, nam
 
 `Dense`类构造函数中的`units`参数设置为等于`latent_space_dim`，是设置为`2`的变量，代表潜在向量的长度。如果你想创建一个任意长度的潜在向量，只需为`latent_space_dim`变量指定合适的值。
 
-使用这两层，`encoder_mu`和`encoder_log_variance`，正态分布被随机采样以返回编码器的输出。下一行为此创建了一个自定义的`Lambda`层。有关 Keras 中 Lambda 层的更多信息，请查看教程[在 Keras](https://blog.paperspace.com/working-with-the-lambda-layer-in-keras/) 中使用 Lambda 层。
+使用这两层，`encoder_mu`和`encoder_log_variance`，正态分布被随机采样以返回编码器的输出。下一行为此创建了一个自定义的`Lambda`层。有关 Keras 中 Lambda 层的更多信息，请查看教程[在 Keras 中使用 Lambda 层](https://blog.paperspace.com/working-with-the-lambda-layer-in-keras/)。
 
 ```py
 encoder_output = tensorflow.keras.layers.Lambda(sampling, name="encoder_output")([encoder_mu, encoder_log_variance])
@@ -134,6 +135,8 @@ encoder = tensorflow.keras.models.Model(x, encoder_output, name="encoder_model")
 ```
 
 这是构建 VAE 编码器的完整代码。
+
+
 
 ```py
 # Encoder
@@ -235,7 +238,7 @@ ________________________________________________________________________________
 
 现在我们已经建立了编码器网络，让我们建立我们的解码器。
 
-## **构建解码器**
+## 构建解码器
 
 在前面的部分中，编码器接受了一个形状为`(28, 28)`的输入，并返回了一个长度为`2`的向量。在这一部分，解码器应该做相反的事情:接受一个长度为`2`的输入向量，并返回一个形状为`(28, 28)`的结果。
 
@@ -252,6 +255,8 @@ decoder_dense_layer1 = tensorflow.keras.layers.Dense(units=numpy.prod(shape_befo
 ```
 
 下一步是使用`Reshape`层将结果从矢量重塑为矩阵。
+
+
 
 ```py
 decoder_reshape = tensorflow.keras.layers.Reshape(target_shape=shape_before_flatten)(decoder_dense_layer1)
@@ -273,7 +278,7 @@ decoder_norm_layer3 = tensorflow.keras.layers.BatchNormalization(name="decoder_n
 decoder_activ_layer3 = tensorflow.keras.layers.LeakyReLU(name="decoder_leakyrelu_3")(decoder_norm_layer3)
 
 decoder_conv_tran_layer4 = tensorflow.keras.layers.Conv2DTranspose(filters=1, kernel_size=(3, 3), padding="same", strides=1, name="decoder_conv_tran_4")(decoder_activ_layer3)
-decoder_output = tensorflow.keras.layers.LeakyReLU(name="decoder_output")(decoder_conv_tran_layer4 )
+decoder_output = tensorflow.keras.layers.LeakyReLU(name="decoder_output")(decoder_conv_tran_layer4)
 ```
 
 现在，解码器的架构已经完成。剩下的步骤是创建一个连接解码器输入和输出的模型。
@@ -324,13 +329,13 @@ _________________________________________________________________
 
 在构建了编码器和解码器的架构之后，剩下的步骤是创建完整的 VAE。
 
-## **建造 VAE**
+## 建造 VAE
 
 在前两节中，为编码器和解码器创建了两个独立的模型。在本节中，我们将构建第三个模型，将两者结合起来。
 
-要回答的一个问题是:如果我们已经有了编码器和解码器，为什么还要为 VAE 建立一个模型？原因是我们需要同时训练编码器和解码器，当模型彼此分离时，我们无法这样做。
+要回答的一个问题是：如果我们已经有了编码器和解码器，为什么还要为 VAE 建立一个模型？原因是我们需要同时训练编码器和解码器，当模型彼此分离时，我们无法这样做。
 
-完成编码器和解码器的架构后，构建 VAE 的架构就非常简单了。我们需要做的就是创建一个输入层来表示 VAE 的输入(与编码器的输入相同)。
+完成编码器和解码器的架构后，构建 VAE 的架构就非常简单了。我们需要做的就是创建一个输入层来表示 VAE 的输入（与编码器的输入相同）。
 
 ```py
 vae_input = tensorflow.keras.layers.Input(shape=(img_size, img_size, num_channels), name="VAE_input")
@@ -407,16 +412,17 @@ def loss_func(encoder_mu, encoder_log_variance):
 
 现在我们准备训练我们的模型。
 
-## **训练 VAE**
+## 训练 VAE
 
 在训练之前，必须加载数据。幸运的是，可以根据这个命令`tensorflow.keras.datasets.mnist.load_data()`使用 Keras 加载 MNIST 数据集。以下是如何加载训练和测试数据。
 
 ```py
 (x_train, y_train), (x_test, y_test) = tensorflow.keras.datasets.mnist.load_data() 
-x_train = x_train.astype("float32") / 255.0 x_test = x_test.astype("float32") / 255.0
+x_train = x_train.astype("float32") / 255.0 
+x_test = x_test.astype("float32") / 255.0
 ```
 
-数据集中每张图像的形状只是`(28, 28)`，模型期望的形状是`(28, 28, 1)`。为此，训练和测试数据的形状改变如下:
+数据集中每张图像的形状只是`(28, 28)`，模型期望的形状是`(28, 28, 1)`。为此，训练和测试数据的形状改变如下：
 
 ```py
 x_train = numpy.reshape(x_train, newshape=(x_train.shape[0], x_train.shape[1], x_train.shape[2], 1)) 
@@ -429,7 +435,7 @@ x_test = numpy.reshape(x_test, newshape=(x_test.shape[0], x_train.shape[1], x_tr
 vae.fit(x_train, x_train, epochs=20, batch_size=32, shuffle=True, validation_data=(x_test, x_test))
 ```
 
-模型训练完成后，我们可以保存三个模型(编码器、解码器和 VAE)供以后使用。
+模型训练完成后，我们可以保存三个模型（编码器、解码器和 VAE）供以后使用。
 
 ```py
 encoder.save("VAE_encoder.h5") 
@@ -441,13 +447,15 @@ vae.save("VAE.h5")
 
 ![](img/cf23b6ef249d4b06ab5f5e3a2b8bc243.png)
 
-## **完整代码**
+## 完整代码
 
-在 ML Showcase 上免费运行构建和训练 VAE[的完整代码。](https://ml-showcase.paperspace.com/projects/build-an-autoencoder-from-scratch-in-keras)
+在 ML Showcase 上免费运行构建和训练 VAE 的[完整代码](https://ml-showcase.paperspace.com/projects/build-an-autoencoder-from-scratch-in-keras)。
 
-## **测试 VAE**
+## 测试 VAE
 
 为了测试 VAE，我们可以根据下面两行代码加载编码器和解码器模型。
+
+
 
 ```py
 encoder = tensorflow.keras.models.load_model("VAE_encoder.h5") 
@@ -475,10 +483,10 @@ decoded_data = decoder.predict(encoded_data)
 
 ![](img/5c73e82118f2dd3f44502f46e31f80f6.png)
 
-## **总结**
+## 总结
 
-本教程介绍了 variable auto encoder，这是一种卷积神经网络，用于将数据从高维空间转换到低维空间，然后进行重构。
+本教程介绍了 `variable auto encoder`，这是一种卷积神经网络，用于将数据从高维空间转换到低维空间，然后进行重构。
 
 与普通自动编码器相比，VAE 的优势在于它将数据的分布建模为以 0 为中心的标准正态分布。
 
-使用 Keras，我们实现了一个 VAE 来压缩 MNIST 数据集的图像。编码器、解码器和 VAE 的模型被保存以供以后加载用于测试目的。如有任何意见或问题，请在评论中联系我们。
+使用 `Keras`，我们实现了一个 VAE 来压缩 MNIST 数据集的图像。编码器、解码器和 VAE 的模型被保存以供以后加载用于测试目的。如有任何意见或问题，请在评论中联系我们。

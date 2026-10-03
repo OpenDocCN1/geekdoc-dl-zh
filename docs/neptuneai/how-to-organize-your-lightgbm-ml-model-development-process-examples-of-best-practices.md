@@ -1,3 +1,4 @@
+
 # 如何组织你的 LightGBM ML 模型开发过程——最佳实践范例
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/how-to-organize-your-lightgbm-ml-model-development-process-examples-of-best-practices>
@@ -14,7 +15,7 @@ LightGBM 很棒，用 LightGBM 构建模型很容易。但是，当您使用不�
 
 ## 用 LightGBM 进行 ML 模型开发的现状
 
-### **获取数据集**
+### 获取数据集
 
 任何模型开发过程都将从获取数据集开始。让我们使用 Scikit-learn 来生成一个回归数据集。之后，我们将它分成训练集和测试集。
 
@@ -31,7 +32,7 @@ from sklearn.model_selection import train_test_split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, random_state=101)
 ```
 
-### **训练 LightGBM 模型**
+### 训练 LightGBM 模型
 
 此时，我们可以开始训练 [LightGBM](/web/20221206214705/https://neptune.ai/blog/lightgbm-parameters-guide) 模型的过程。然而，我们需要解决几个问题:
 
@@ -54,14 +55,12 @@ gbm = lgb.train(params,
     valid_sets=[lgb_train, lgb_eval],
     valid_names=['train','valid']],
    )
-
 ```
 
 培训之后，我们应该保存模型，以便在部署过程中使用。
 
 ```py
 gbm.save_model('mode.pkl')
-
 ```
 
 我们现在可以运行预测并将它们保存在 CSV 文件中。
@@ -79,39 +78,35 @@ pd.DataFrame(predictions, columns=["Predictions"]).to_csv("light_predictions.csv
 
 ## 在 Neptune 组织 ML 开发
 
-### **安装包并设置 Neptune**
+### 安装包并设置 Neptune
 
 首先，我们需要安装 Neptune 客户端包。
 
 ```py
 pip install neptune-client
-
 ```
 
 使用 Neptune 笔记本，我们可以将笔记本检查点保存到 Neptune。让我们也安装它:
 
 ```py
 pip install neptune-notebooks
-
 ```
 
 为了完成集成，我们需要启用这个扩展:
 
 ```py
 jupyter nbextension enable --py neptune-notebooks
-
 ```
 
-***注**:如果你不用笔记本，可以跳过这一部分。*
+**注**:如果你不用笔记本，可以跳过这一部分。
 
 现在我们正在安装软件包，让我们也把 Neptune Contrib 软件包拿出来。这个包将使我们能够在训练 LightGBM 模型时将我们的度量记录到 Neptune。
 
 ```py
 pip install neptune-contrib[monitoring]
-
 ```
 
-### **将你的脚本连接到 Neptune**
+### 将你的脚本连接到 Neptune
 
 为了让 Neptune 客户端与 [Neptune AI](/web/20221206214705/https://neptune.ai/login) 进行通信，我们需要设置一个帐户并获取 API 密钥。登录后，单击个人资料图片即可获得 API 密钥。
 
@@ -130,7 +125,7 @@ import neptune
 neptune.init(project_qualified_name='mwitiderrick/LightGBM, api_token='YOUR_API_KEY')
 ```
 
-### **创建实验并保存超参数**
+### 创建实验并保存超参数
 
 开始登录 Neptune 的第一件事是创建一个实验。这是一个命名空间，您可以在其中记录度量、预测、可视化和任何其他内容([查看您可以在 Neptune](https://web.archive.org/web/20221206214705/https://docs.neptune.ai/you-should-know/what-can-you-log-and-display) 中记录和显示的所有元数据类型的完整列表)。
 
@@ -138,7 +133,6 @@ neptune.init(project_qualified_name='mwitiderrick/LightGBM, api_token='YOUR_API_
 
 ```py
 neptune.create_experiment('LightGBM',params=params)
-
 ```
 
 运行`neptune.create_experiment`输出海王星实验的链接。
@@ -149,7 +143,7 @@ neptune.create_experiment('LightGBM',params=params)
 
 “参数”选项卡显示用于训练 LightGBM 模型的参数。
 
-### **创建 Neptune 回调并将其传递给“train”**
+### 创建 Neptune 回调并将其传递给 `train`
 
 为了将训练指标记录到 Neptune，我们使用了来自`neptune-contrib`库的现成回调。这很酷，因为这是我们在训练阶段唯一需要添加的东西。
 
@@ -164,10 +158,9 @@ gbm = lgb.train(params,
     valid_names=['train','valid'],
     callbacks=[neptune_monitor()],
    )
-
 ```
 
-***注意:**在笔记本上工作时，一旦完成运行实验，确保您的运行`neptune.stop()`完成当前工作(在脚本中实验自动停止)。*
+**注意:** 在笔记本上工作时，一旦完成运行实验，确保您的运行`neptune.stop()`完成当前工作(在脚本中实验自动停止)。
 
 点击 Neptune 上的项目，将显示与该特定项目相关的所有实验。
 
@@ -181,7 +174,7 @@ gbm = lgb.train(params,
 
 此外，我们可以选择几个实验并比较它们的性能。
 
-### **版本测试指标**
+### 版本测试指标
 
 Neptune 还允许我们记录我们的测试指标。这是使用`neptune.log_metric`功能完成的。
 
@@ -191,7 +184,7 @@ neptune.log_metric('Mean Squarred Error', mean_squared_error(y_test, predictions
 neptune.log_metric('Mean Absolute Error', mean_absolute_error(y_test, predictions))
 ```
 
-### **版本数据集**
+### 版本数据集
 
 在 Neptune 中对数据集哈希进行版本控制也非常有用。这将使您能够在执行实验时跟踪数据集的不同版本。这可以用 Python 的`hashlib`模块和 Neptune 的`set_property`函数来完成。
 
@@ -201,7 +194,6 @@ neptune.set_property('x_train_version', hashlib.md5(X_train.values).hexdigest())
 neptune.set_property('y_train_version', hashlib.md5(y_train.values).hexdigest())
 neptune.set_property('x_test_version', hashlib.md5(X_test.values).hexdigest())
 neptune.set_property('y_test_version', hashlib.md5(y_test.values).hexdigest())
-
 ```
 
 之后，您可以在项目的 details 选项卡下看到版本。
@@ -212,21 +204,19 @@ neptune.set_property('y_test_version', hashlib.md5(y_test.values).hexdigest())
 
 ```py
 $ dvc add data.csv
-
 ```
 
 这将创建。dvc 文件，您可以登录到 Neptune。
 
 ```py
 neptune.log_artifact('data.csv.dvc')
-
 ```
 
-### **版本型号二进制**
+### 版本型号二进制
 
 还可以使用`neptune.log_artifact()`将模型的各种版本保存到 Neptune。
 
-### **修改你认为你还需要的东西**
+### 修改你认为你还需要的东西
 
 Neptune 还提供了使用您最喜欢的绘图库记录其他东西的能力，例如模型解释器和交互式图表。
 
@@ -283,20 +273,22 @@ experiment.download_artifact("light.pkl","model")
 
 当您想要将您的模型转移到生产中时，这很方便。然而，这是另一篇文章的主题。
 
-结论
+## 结论
 
-## 希望这已经向您展示了使用 Neptune 向您的 LightGBM 训练脚本添加[实验跟踪](/web/20221206214705/https://neptune.ai/experiment-tracking)和模型版本化是多么容易。
+希望这已经向您展示了使用 Neptune 向您的 LightGBM 训练脚本添加[实验跟踪](/web/20221206214705/https://neptune.ai/experiment-tracking)和模型版本化是多么容易。
 
 具体来说，我们讲述了如何:
 
-设置海王星
-
+*   设置海王星
 *   使用 Neptune 回调来记录我们的 LightGBM 培训课程
 *   分析和比较海王星的实验
 *   海王星上各种项目版本
 *   与团队成员协作
 *   从海王星下载你的神器
-*   希望有了这些信息，LightGBM 模型现在会更清晰，更易于管理。
+
+
+
+希望有了这些信息，`LightGBM`模型现在会更清晰，更易于管理。
 
 感谢阅读！
 

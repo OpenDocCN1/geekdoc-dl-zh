@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:38
-
--->
 
 # 问题集：[Codensity 变换](http://blog.ezyang.com/2012/01/problem-set-the-codensity-transformation/)：ezyang's 博客
 
@@ -24,7 +18,7 @@ date: 2024-07-01 18:17:38
 
 如果有需求，我可以为练习添加提示部分。
 
-```
+```haskell
 {-# LANGUAGE Rank2Types, MultiParamTypeClasses, FlexibleInstances #-}
 import Prelude hiding (abs)
 
@@ -243,5 +237,5 @@ improve m = abs m
 -- Bonus: Why is the universal quantification over 'r' needed?   What if
 -- we wrote C r m a = ...?  Try copypasting your definitions for that
 -- case.
-
 ```
+

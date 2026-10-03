@@ -1,8 +1,9 @@
+
 # 一些数学资源可以帮助你的 ML 之旅
 
 > 原文：<https://pub.towardsai.net/some-maths-resources-to-help-you-in-your-ml-journey-6306bcc11c43?source=collection_archive---------3----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)，[数学](https://towardsai.net/p/category/mathematics)
+## 机器学习，数学
 
 ![](img/42fd1398d16e615fc4691fdd96e492ab.png)
 
@@ -14,7 +15,7 @@
 
 **其中一些材料如下:**
 
-# 普通数学视频系列
+## 普通数学视频系列
 
 3blue1brown [微积分](https://youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr)和[线性代数](https://youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)系列
 
@@ -38,7 +39,7 @@
 
 注意:你不会在 30 分钟内学会所有的微积分。但是视频会帮助你习惯这个主题的主要思想。
 
-# 深度学习特定数学
+## 深度学习特定数学
 
 [3blue1brown 深度学习系列](https://youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
 
@@ -64,7 +65,7 @@
 
 [伦敦帝国理工学院](https://youtu.be/QpwTEsO51tU?t=8412)
 
-# 其他值得注意的材料
+## 其他值得注意的材料
 
 现在，这些资源我还没有使用或者很少使用，但是从不同的人那里得到了很好的推荐。
 
@@ -77,11 +78,11 @@
 从他们的网站:
 
 > 【课程】完全围绕实际应用展开，使用**前沿算法和工具**，包括 [PyTorch](http://pytorch.org/) 、 [Numba](https://numba.pydata.org/) 和[随机化 SVD](https://research.fb.com/fast-randomized-svd/) 。它还涵盖了基本的数字线性代数概念，如浮点运算，机器ε，奇异值分解，特征分解，和 QR 分解。
-> 
+
 > 本课程讲述了在实际计算中使用的线性代数。不仅仅是手工完成的线性代数。
-> 
+
 > …
-> 
+
 > 典型的第一线性代数课程集中于如何手动解决矩阵问题，例如，花费时间用铅笔和纸使用高斯消去法来手动解决一个小的方程组。然而，事实证明，通过计算机解决大型矩阵问题的方法和关注点往往截然不同
 
 注意:由于课程是不久前制作的。我不知道该代码是否仍然是过时的。但是这些概念看起来还是不错的。

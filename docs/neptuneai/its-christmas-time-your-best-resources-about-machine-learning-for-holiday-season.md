@@ -1,3 +1,5 @@
+
+
 # 圣诞节到了——这是你在假期学习机器的最佳资源！
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/its-christmas-time-your-best-resources-about-machine-learning-for-holiday-season>
@@ -16,23 +18,23 @@
 
 使用神经网络来创建荒谬的情节需要大量的工作，并揭示了生成人类语言的挑战。一定要检查一下，看看热闹的结果！
 
-Reddit 永远不会让你失望！如果你正在寻找关于人工智能的书籍，作为礼物送给你家人、朋友中的数据科学家，或者想为自己买些东西，你可能会在这个 Reddit 帖子中找到一些有趣的东西: **[圣诞礼物:关于人工智能的书籍](https://web.archive.org/web/20221206024450/https://www.reddit.com/r/MachineLearning/comments/edpeav/d_christmas_gifts_books_on_ml/)** 。
+Reddit 永远不会让你失望！如果你正在寻找关于人工智能的书籍，作为礼物送给你家人、朋友中的数据科学家，或者想为自己买些东西，你可能会在这个 Reddit 帖子中找到一些有趣的东西: [圣诞礼物:关于人工智能的书籍](https://web.archive.org/web/20221206024450/https://www.reddit.com/r/MachineLearning/comments/edpeav/d_christmas_gifts_books_on_ml/)。
 
-尽管是从去年开始的，[这个**机器学习圣诞节**](https://web.archive.org/web/20221206024450/https://ml.christmas/) 拥有圣诞节前 24 天的每日内容、文章和播客。关于 ML 的一切！
+尽管是从去年开始的，[这个机器学习圣诞节](https://web.archive.org/web/20221206024450/https://ml.christmas/) 拥有圣诞节前 24 天的每日内容、文章和播客。关于 ML 的一切！
 
 非常适合基督降临节日历的粉丝！
 
 这是一幅关于人工智能和新技术如何改变圣诞节的漫画😉
 
-**[谷歌的圣诞老人追踪器](https://web.archive.org/web/20221206024450/http://santatracker.google.com/)**
+[谷歌的圣诞老人追踪器](https://web.archive.org/web/20221206024450/http://santatracker.google.com/)
 
 自 2004 年以来的每一年，你都可以用谷歌的圣诞老人追踪器追踪圣诞老人在世界各地的行程。它基于人工智能，有一套关于编码基础和世界各地圣诞节传统的游戏和课程计划。
 
 这是和家人，尤其是孩子共度时光、放松和学习新事物的好方法。
 
-**[一个神经网络在 digg 上写了一首会萦绕你的梦的圣诞颂歌](https://web.archive.org/web/20221206024450/https://digg.com/video/ai-christmas-carol)**
+[一个神经网络在 digg 上写了一首会萦绕你的梦的圣诞颂歌](https://web.archive.org/web/20221206024450/https://digg.com/video/ai-christmas-carol)
 
- **机器学习被广泛用于生成歌曲。所以为什么不让它写首圣诞歌唱首呢？
+机器学习被广泛用于生成歌曲。所以为什么不让它写首圣诞歌唱首呢？
 
 多伦多大学的研究人员训练了一个神经网络来写一首新的圣诞歌曲，结果是…不太好。你自己听听吧！
 
@@ -46,19 +48,19 @@ Synthesia 是一个创新的内容创作工具，允许你创建自己的人工�
 
 这是一个很好的指导，可以帮助你用机器学习创作一首圣诞歌。这对所有热衷于人工智能生成文本的人来说都是有帮助的，对圣诞歌曲的例子也是一个很好的解释。
 
-与此同时，这是一个有趣的阅读，它展示了如何设计非常复杂的网络来更好地解决文本生成的问题 。
+与此同时，这是一个有趣的阅读，它展示了如何设计非常复杂的网络来更好地解决文本生成的问题。
 
- **你喜欢圣诞装饰和所有明亮的灯吗？那你会喜欢这个的！作者在这篇写得很好的文章中描述了他如何着手创建自己的圣诞灯光秀。在神经网络的帮助下闪烁的灯光和歌声。
+你喜欢圣诞装饰和所有明亮的灯吗？那你会喜欢这个的！作者在这篇写得很好的文章中描述了他如何着手创建自己的圣诞灯光秀。在神经网络的帮助下闪烁的灯光和歌声。
 
 这是一个很好的实验，你可以在家里做，所以一定要检查出来！
 
 连圣诞老人都需要大数据！
 
-**[终极人工智能圣诞礼物创意清单](https://web.archive.org/web/20221206024450/https://www.timguelke.net/blog/2018/12/12/the-ultimate-artificial-intelligence-christmas-gift-ideas-list-2018)蒂姆·古尔克**
+[终极人工智能圣诞礼物创意清单](https://web.archive.org/web/20221206024450/https://www.timguelke.net/blog/2018/12/12/the-ultimate-artificial-intelligence-christmas-gift-ideas-list-2018)蒂姆·古尔克
 
 如果你还在寻找很酷的圣诞礼物，这个列表可能会对你有所帮助。你会为 ML 的狂热实践者找到一些东西，初学者、项目经理、学生、女朋友、男朋友——为每个人！
 
-**[在 SciBite 上创建标签化训练数据的 12 天机器学习技巧](https://web.archive.org/web/20221206024450/https://www.scibite.com/news/the-12-days-of-machine-learning-tips-for-creating-labelled-training-data/)**
+[在 SciBite 上创建标签化训练数据的 12 天机器学习技巧](https://web.archive.org/web/20221206024450/https://www.scibite.com/news/the-12-days-of-machine-learning-tips-for-creating-labelled-training-data/)
 
 创建带标签的机器学习训练数据的 12 个顶级技巧。简单却有效。这会帮助你为你的实验创造更好的模型。
 
@@ -78,4 +80,5 @@ Synthesia 是一个创新的内容创作工具，允许你创建自己的人工�
 
 祝你有一个非常机器学习的圣诞节！
 
-Have yourself a very machine learning Christmas!****
+Have yourself a very machine learning Christmas!
+

@@ -1,4 +1,5 @@
-# ProGAN:渐进增长的生成性对抗网络
+
+# ProGAN：渐进增长的生成性对抗网络
 
 > 原文：<https://blog.paperspace.com/progan/>
 
@@ -10,15 +11,15 @@ Photo by [Andrew Seaman](https://unsplash.com/@amseaman?utm_source=ghost&utm_med
 
 在以前的博客中，我们已经研究了几种不同类型的生成性敌对网络，它们都有自己独特的方法来获得特定的目标。之前的一些作品包括[循环甘](https://blog.paperspace.com/unpaired-image-to-image-translations-with-cycle-gans/)、 [pix-2-pix 甘](https://blog.paperspace.com/pix2pix-gan/)、【their 甘，以及其他多个生成网络，都有各自独特的特质。然而，在这篇文章中，我们将重点关注一个名为*GANs*Progressive Growing 的生成性对抗网络，它以大多数人都会采用的方式学习模式，从最低级开始，到更高级的理解。本文提供的代码可以有效地运行在 Paperspace Gradient 平台上，利用其大规模、高质量的资源来实现预期的结果。
 
-## 简介:
+## 简介
 
 在 ProGANs 之前建立的大多数生成网络使用独特的技术，主要涉及损失函数的修改以获得期望的结果。这些体系结构的生成器和鉴别器中的层总是同时被训练。此时，大多数生成网络都在改进其他基本特征和参数，以提高结果，但并不真正涉及渐进增长。然而，随着*逐渐增长的生成性对抗网络*的引入，训练程序的重点是逐渐增长网络，一次一层。
 
 对于这种渐进增长的训练过程，直观的想法是经常人为地将训练图像缩小和收缩到最小的像素化尺寸。一旦我们有了最低分辨率的图像，我们就可以开始训练程序，随着时间的推移获得稳定性。在本文中，我们将更详细地探讨 ProGANs。在接下来的部分中，我们将学习对 ProGANs 如何工作有一个概念性理解的大部分要求。然后从头开始构建网络以生成面部结构。事不宜迟，让我们深入了解这些创意网络。
 
-* * *
+---
 
-## 理解程序:
+## 理解程序
 
 ![](img/b2bdd7bc76c5f6714cfbeb8e2aa5871f.png)
 
@@ -36,19 +37,19 @@ ProGAN 网络的主要思想是从最低层到最高层构建。在接下来的[
 
 [Image Source](https://arxiv.org/pdf/1710.10196.pdf)
 
-研究论文中讨论的另一个重要概念是在新层中引入淡化。当从一个阶段过渡到另一个阶段时，即从较低分辨率切换到下一个较高分辨率时，新的层被平滑地淡入。这防止了在添加这个新层时先前的层受到突然的“冲击”。参数$\alpha$用于控制衰落。该参数在多次训练迭代中线性插值。如上图所示，最终公式可以写成如下形式:
+研究论文中讨论的另一个重要概念是在新层中引入淡化。当从一个阶段过渡到另一个阶段时，即从较低分辨率切换到下一个较高分辨率时，新的层被平滑地淡入。这防止了在添加这个新层时先前的层受到突然的“冲击”。参数$\alpha$用于控制衰落。该参数在多次训练迭代中线性插值。如上图所示，最终公式可以写成如下形式：
 
 $$(1-\ alpha)\倍上采样\，层+(\ alpha)\倍输出\，层$ $
 
 我们将在本节简要介绍的最后两个概念是均衡学习率和像素归一化。通过均衡的学习速率，我们可以相应地调整每一层的权重。公式类似于明凯初始化或 he 初始化。但是均衡学习率在每次向前传递时都使用它，而不是把它作为一个单独的初始化器。最后，使用像素归一化代替批量归一化，因为注意到内部协变量移位的问题在 GANs 中并不突出。像素归一化将每个像素中的特征向量归一化为单位长度。有了对这些基本概念的理解，我们可以着手构建用于生成面部图像的 ProGAN 网络架构。
 
-* * *
+---
 
-## 从零开始构建 ProGAN 架构网络:
+## 从零开始构建 ProGAN 架构网络
 
-在本节中，我们将涵盖从零开始构建渐进增长的生成性对抗网络所需的大多数必要元素。我们将致力于利用这些网络架构生成面部图像。完成这个编码构建的主要要求是一个像样的用于训练的 GPU(或 Paperspace Gradient Platform)以及 TensorFlow 和 Keras 深度学习框架的一些基础知识。如果你不熟悉这两个库，我推荐你看看 TensorFlow 的这个[链接](https://blog.paperspace.com/absolute-guide-to-tensorflow/)和 Keras 的下面这个[链接](https://blog.paperspace.com/the-absolute-guide-to-keras/)。让我们从导入必要的库开始。
+在本节中，我们将涵盖从零开始构建渐进增长的生成性对抗网络所需的大多数必要元素。我们将致力于利用这些网络架构生成面部图像。完成这个编码构建的主要要求是一个像样的用于训练的 GPU（或 Paperspace Gradient Platform）以及 TensorFlow 和 Keras 深度学习框架的一些基础知识。如果你不熟悉这两个库，我推荐你看看 TensorFlow 的这个[链接](https://blog.paperspace.com/absolute-guide-to-tensorflow/)和 Keras 的下面这个[链接](https://blog.paperspace.com/the-absolute-guide-to-keras/)。让我们从导入必要的库开始。
 
-### 导入基本库:
+### 导入基本库
 
 第一步，我们将导入有效计算 ProGAN 网络所需的所有基本库。我们将导入 TensorFlow 和 Keras 深度学习框架，用于构建最佳鉴别器和生成器网络。NumPy 库将用于大多数需要执行的数学运算。我们也将利用一些计算机视觉库来相应地处理图像。此外，可以使用简单的 pip install 命令安装 mtcnn 库。下面是代表这个项目所需的所有库的代码片段。
 
@@ -74,7 +75,7 @@ from PIL import Image
 import cv2
 ```
 
-### 数据预处理:
+### 数据预处理
 
 本项目数据集可从以下 [网站](https://drive.google.com/file/d/0B7EVK8r0v71pZjFTYXZWM3FlRnM/view?usp=sharing&resourcekey=0-dYn9z10tMJOBAkviAcfdyQ)下载。*名人面孔属性(CelebA)数据集*是用于面部检测和识别相关任务的更受欢迎的数据集之一。在本文中，我们将主要使用这些数据，在 ProGAN 网络的帮助下生成新的独特面孔。我们将在下一个代码块中定义的一些基本函数将帮助我们以更合适的方式处理项目。首先，我们将定义一个函数来加载图像，将其转换为 RGB 图像，并以 numpy 数组的形式存储它。
 
@@ -127,7 +128,7 @@ def load_faces(directory, n_faces):
     return asarray(faces)
 ```
 
-根据您的系统功能，下一步可能需要一些时间来完全计算。数据集中有大量可用的数据。如果读者有更多的时间和计算资源，最好提取整个数据，并在完整的 CelebA 数据集上进行训练。然而，出于本文的目的，我将只利用 10000 张图片进行个人培训。使用下面的代码片段，我们可以提取数据并以. npz 压缩格式保存，以备将来使用。
+根据您的系统功能，下一步可能需要一些时间来完全计算。数据集中有大量可用的数据。如果读者有更多的时间和计算资源，最好提取整个数据，并在完整的 CelebA 数据集上进行训练。然而，出于本文的目的，我将只利用 10000 张图片进行个人培训。使用下面的代码片段，我们可以提取数据并以 `.npz` 压缩格式保存，以备将来使用。
 
 ```py
 # load and extract all faces
@@ -149,7 +150,7 @@ faces = data['arr_0']
 print('Loaded: ', faces.shape)
 ```
 
-### 构建基本功能:
+### 构建基本功能
 
 在这一节中，我们将着重于构建我们之前在理解 ProGANs 如何工作时讨论过的所有函数。我们将首先构造像素归一化函数，该函数允许我们将每个像素中的特征向量归一化为单位长度。下面的代码片段可用于计算相应的像素归一化。
 
@@ -177,107 +178,9 @@ class PixelNormalization(Layer):
 
 在我们之前讨论的下一个重要方法中，我们将确保模型在小批量标准偏差上训练。小批量功能仅用于鉴频器网络的输出层。我们利用 minibatch 标准偏差来确保模型考虑较小的批次，从而使生成的各种图像更加独特。下面是计算迷你批次标准差的代码片段。
 
-```py
-# mini-batch standard deviation layer
-class MinibatchStdev(Layer):
-    # initialize the layer
-    def __init__(self, **kwargs):
-        super(MinibatchStdev, self).__init__(**kwargs)
 
-    # perform the operation
-    def call(self, inputs):
-        mean = backend.mean(inputs, axis=0, keepdims=True)
-        squ_diffs = backend.square(inputs - mean)
-        mean_sq_diff = backend.mean(squ_diffs, axis=0, keepdims=True)
-        mean_sq_diff += 1e-8
-        stdev = backend.sqrt(mean_sq_diff)
 
-        mean_pix = backend.mean(stdev, keepdims=True)
-        shape = backend.shape(inputs)
-        output = backend.tile(mean_pix, (shape[0], shape[1], shape[2], 1))
-
-        combined = backend.concatenate([inputs, output], axis=-1)
-        return combined
-
-    # define the output shape of the layer
-    def compute_output_shape(self, input_shape):
-        input_shape = list(input_shape)
-        input_shape[-1] += 1
-        return tuple(input_shape)
-```
-
-下一步，我们将计算加权和并定义 Wasserstein 损失函数。如前所述，加权和类将用于层中的平滑衰落。我们将使用$\alpha$值计算输出，正如我们在上一节中所述。下面是以下操作的代码块。
-
-```py
-# weighted sum output
-class WeightedSum(Add):
-    # init with default value
-    def __init__(self, alpha=0.0, **kwargs):
-        super(WeightedSum, self).__init__(**kwargs)
-        self.alpha = backend.variable(alpha, name='ws_alpha')
-
-    # output a weighted sum of inputs
-    def _merge_function(self, inputs):
-        # only supports a weighted sum of two inputs
-        assert (len(inputs) == 2)
-        # ((1-a) * input1) + (a * input2)
-        output = ((1.0 - self.alpha) * inputs[0]) + (self.alpha * inputs[1])
-        return output
-
-# calculate wasserstein loss
-def wasserstein_loss(y_true, y_pred):
-    return backend.mean(y_true * y_pred)
-```
-
-最后，我们将定义为图像合成项目创建 ProGAN 网络架构所需的一些基本功能。我们将定义函数来为发生器和鉴别器网络生成真实和虚假样本。然后，我们将更新淡入值，并相应地缩放数据集。所有这些步骤都在它们各自的函数中定义，这些函数可以从下面定义的代码片段中获得。
-
-```py
-# load dataset
-def load_real_samples(filename):
-    data = load(filename)
-    X = data['arr_0']
-    X = X.astype('float32')
-    X = (X - 127.5) / 127.5
-    return X
-
-# select real samples
-def generate_real_samples(dataset, n_samples):
-    ix = randint(0, dataset.shape[0], n_samples)
-    X = dataset[ix]
-    y = ones((n_samples, 1))
-    return X, y
-
-# generate points in latent space as input for the generator
-def generate_latent_points(latent_dim, n_samples):
-    x_input = randn(latent_dim * n_samples)
-    x_input = x_input.reshape(n_samples, latent_dim)
-    return x_input
-
-# use the generator to generate n fake examples, with class labels
-def generate_fake_samples(generator, latent_dim, n_samples):
-    x_input = generate_latent_points(latent_dim, n_samples)
-    X = generator.predict(x_input)
-    y = -ones((n_samples, 1))
-    return X, y
-
-# update the alpha value on each instance of WeightedSum
-def update_fadein(models, step, n_steps):
-    alpha = step / float(n_steps - 1)
-    for model in models:
-        for layer in model.layers:
-            if isinstance(layer, WeightedSum):
-                backend.set_value(layer.alpha, alpha)
-
-# scale images to preferred size
-def scale_dataset(images, new_shape):
-    images_list = list()
-    for image in images:
-        new_image = resize(image, new_shape, 0)
-        images_list.append(new_image)
-    return asarray(images_list)
-```
-
-### 创建发电机网络:
+# 创建生成器网络
 
 ![](img/37b0f4ba9bd8feaab6abe2ec9a77db6d.png)
 
@@ -348,7 +251,7 @@ def define_generator(latent_dim, n_blocks, in_dim=4):
     return model_list
 ```
 
-### 创建鉴别器网络:
+# 创建鉴别器网络
 
 ![](img/763a366c7cc21d29a681b5d5c4244fd5.png)
 
@@ -403,6 +306,12 @@ def add_discriminator_block(old_model, n_input_layers=3):
 
 下面是完成每个连续层的鉴别器架构的代码片段。
 
+
+
+### 开发 ProGAN 模型体系结构
+
+一旦我们完成了对单个发生器和鉴别器网络的定义，我们将创建一个整体的复合模型，将它们结合起来以创建 ProGAN 模型架构。一旦我们组合了生成器模型，我们就可以编译它们并相应地训练它们。让我们定义创建复合程序网络的函数。
+
 ```py
 # define the discriminator models for each image resolution
 def define_discriminator(n_blocks, input_shape=(4,4,3)):
@@ -434,10 +343,6 @@ def define_discriminator(n_blocks, input_shape=(4,4,3)):
 
     return model_list
 ```
-
-### 开发 ProGAN 模型体系结构:
-
-一旦我们完成了对单个发生器和鉴别器网络的定义，我们将创建一个整体的复合模型，将它们结合起来以创建 ProGAN 模型架构。一旦我们组合了生成器模型，我们就可以编译它们并相应地训练它们。让我们定义创建复合程序网络的函数。
 
 ```py
 # define composite models for training generators via discriminators
@@ -572,7 +477,7 @@ n_epochs = [5, 8, 8, 10, 10, 10]
 train(g_models, d_models, gan_models, dataset, latent_dim, n_epochs, n_epochs, n_batch)
 ```
 
-### 结果和进一步讨论:
+### 结果和进一步讨论
 
 ```py
 >12500, d1=1756536064.000, d2=8450036736.000 g=-378913792.000
@@ -593,9 +498,9 @@ Ideal Results from [research paper](https://arxiv.org/pdf/1710.10196.pdf)
 
 大部分代码来自机器学习知识库网站，我强烈推荐通过下面的[链接](https://machinelearningmastery.com/how-to-train-a-progressive-growing-gan-in-keras-for-synthesizing-faces/)查看。可以对下面的项目进行一些改进和补充。我们可以通过使用更高的图像质量、增加训练迭代次数和整体计算能力来改进数据集。另一个想法是将 ProGAN 网络与 SRGAN 架构合并，以创建独特的组合可能性。我建议感兴趣的读者尝试各种可能的结果。
 
-* * *
+---
 
-## 结论:
+## 结论
 
 ![The River Severn at Shrewsbury, Shropshire, 1770 by Paul Sandby](img/1a6dcc79fc2b7c8c81af398947e018d6.png)
 

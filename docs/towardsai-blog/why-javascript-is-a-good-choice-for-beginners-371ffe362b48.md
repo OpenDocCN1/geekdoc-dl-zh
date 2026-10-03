@@ -1,18 +1,19 @@
+
 # 为什么 JavaScript 是初学者的好选择
 
 > 原文：<https://pub.towardsai.net/why-javascript-is-a-good-choice-for-beginners-371ffe362b48?source=collection_archive---------1----------------------->
 
-## [编程](https://towardsai.net/p/category/programming)
+## 编程
 
 ![](img/8900a667a01925d000ea8bb8fd38dca2.png)
 
-JavaScript 是 web 开发中事实上使用的语言，这是有充分理由的。它是一种通用的语言，易于开始，并且很受欢迎。因此，您可以:
+JavaScript 是 web 开发中事实上使用的语言，这是有充分理由的。它是一种通用的语言，易于开始，并且很受欢迎。因此，您可以：
 
-*   构建所有类型的应用程序。例如，手机、智能手表和网络应用。
-*   只使用你的浏览器开始用 JavaScript 编码。
-*   快速方便地找到任何类型的教程。
+- 构建所有类型的应用程序。例如，手机、智能手表和网络应用。
+- 只使用你的浏览器开始用 JavaScript 编码。
+- 快速方便地找到任何类型的教程。
 
-# 多才多艺
+## 多才多艺
 
 JavaScript 最强大的特性之一是它的多功能性。使用 JavaScript，您可以超越 web 应用程序。如果你想建立服务器，你可以这样做。如果你打算开发游戏，你也可以这样做。你明白了。
 
@@ -22,7 +23,7 @@ JavaScript 最强大的特性之一是它的多功能性。使用 JavaScript，�
 
 JavaScript 是最通用的编程语言之一。
 
-# 流行的
+## 流行的
 
 对于一些人来说，JavaScript 已经是最流行的编程语言的第一名。
 
@@ -46,13 +47,13 @@ JavaScript 是最通用的编程语言之一。
 
 因此，通过学习 JavaScript，你可以获得很多工作机会。无论你选择 Node.js、React 还是 Vue，总有一份工作适合你。
 
-# 易于开始
+## 易于开始
 
 从 JavaScript 开始只需要一个浏览器。只要打开开发者工具，就可以写 JavaScript 代码了。不管你将来有多少经验，总会有在控制台中编写代码来测试/调试代码的时候。
 
 当然，从长远来看这是不可行的，你也不可能在开发者工具中构建应用程序。但是，测试和调试代码非常方便。
 
-# 走什么路线
+## 走什么路线
 
 现在你知道了为什么 JavaScript 是一种好的编程语言，让我们看看你可以选择什么样的道路。
 
@@ -74,7 +75,7 @@ JavaScript 是最通用的编程语言之一。
 
 因此，您可以看到 JavaScript 是流行的技术，使用它不会出错。
 
-# 从哪里开始
+## 从哪里开始
 
 开始使用 JavaScript 的最佳资源之一是 FreeCodeCamp。他们拥有关于普通 JavaScript、算法以及 JavaScript、React 和 Node.js 的数据结构的资源。换句话说，他们涵盖了 JavaScript 全栈开发的全部内容。
 
@@ -84,21 +85,21 @@ JavaScript 是最通用的编程语言之一。
 
 如果你还想要更多的资源，另一个有用且优秀的网站是 Odin 项目。同样，它有一个课程，带你学习普通的 JavaScript、Node.js、React、Vue 和 Angular。
 
-因此，如果你想编码，我推荐你:
+因此，如果你想编码，我推荐你：
 
-*   [FreeCodeCamp 的网站](https://www.freecodecamp.org/)
-*   [FreeCodeCamp 的 YouTube 频道](https://www.youtube.com/channel/UC8butISFwT-Wl7EV0hUK0BQ)
-*   [奥丁计划](https://www.theodinproject.com/)
+- [FreeCodeCamp 的网站](https://www.freecodecamp.org/)
+- [FreeCodeCamp 的 YouTube 频道](https://www.youtube.com/channel/UC8butISFwT-Wl7EV0hUK0BQ)
+- [奥丁计划](https://www.theodinproject.com/)
 
-# 结论
+## 结论
 
 希望这篇文章能够说服您，如果您刚刚开始学习编码或来自另一种语言，就从 JavaScript 开始吧。
 
-简单来说，JavaScript 是:
+简单来说，JavaScript 是：
 
-*   一种多功能的语言——用它你几乎可以构建任何东西
-*   易于开始—您只需要一个浏览器就可以开始编码
-*   受欢迎—引领排行榜
+- 一种多功能的语言——用它你几乎可以构建任何东西
+- 易于开始—您只需要一个浏览器就可以开始编码
+- 受欢迎—引领排行榜
 
 *如果你对 JavaScript 教程感兴趣，我推荐* [*前端高手*](https://catalins.tech/frontend-masters-membership-is-it-worth-it) *！*
 

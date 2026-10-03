@@ -1,9 +1,8 @@
-# 02 手动梯度
 
 # 02 手动梯度
 
 ```
- x_data = [1.0, 2.0, 3.0]
+x_data = [1.0, 2.0, 3.0]
 y_data = [2.0, 4.0, 6.0]
 
 w = 1.0  # a random guess: random value
@@ -36,5 +35,5 @@ for epoch in range(10):
     print("progress:", epoch, "w=", round(w, 2), "loss=", round(l, 2))
 
 # After training
-print("predict (after training)",  "4 hours", forward(4)) 
+print("predict (after training)",  "4 hours", forward(4))
 ```

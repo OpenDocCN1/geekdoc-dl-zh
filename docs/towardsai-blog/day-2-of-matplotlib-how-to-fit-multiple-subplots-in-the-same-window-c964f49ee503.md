@@ -1,4 +1,5 @@
-# Matplotlib 在同一窗口中放置多个子情节| Python
+
+# Matplotlib 在同一窗口中放置多个子情节 | Python
 
 > 原文：<https://pub.towardsai.net/day-2-of-matplotlib-how-to-fit-multiple-subplots-in-the-same-window-c964f49ee503?source=collection_archive---------0----------------------->
 
@@ -30,15 +31,20 @@
 简单来说，如果我们有 2 个或更多的情节，而不是主要情节，那么它被称为次要情节。让我们从一个窗口中的两个图开始
 
 ```
-plt.figure(figsize = (12,6))plt.subplot(121)
+plt.figure(figsize = (12,6))
+plt.subplot(121)
 plt.scatter('SepalLengthCm', 'SepalWidthCm', data = df )
 plt.title('SepalLength vs SepalWidth')
 plt.xlabel('SepalLength (cm)')
-plt.ylabel('SepalWidth (cm)')plt.subplot(122)
+plt.ylabel('SepalWidth (cm)')
+
+plt.subplot(122)
 plt.scatter('SepalLengthCm', 'SepalWidthCm', data = df )
 plt.title('SepalLength vs SepalWidth')
 plt.xlabel('SepalLength (cm)')
-plt.ylabel('SepalWidth (cm)')plt.show()
+plt.ylabel('SepalWidth (cm)')
+
+plt.show()
 ```
 
 输出:
@@ -49,9 +55,9 @@ plt.ylabel('SepalWidth (cm)')plt.show()
 
 这里使用的函数是:
 
-**plt.subplot(xyz)** *其中 x =行数，y =列数，z =绘图号*。
+**`plt.subplot(xyz)`** 其中 `x` =行数，`y` =列数，`z` =绘图号。
 
-**plt.subplot(221)** *表示 2*2 矩阵和 1 号图。*
+**`plt.subplot(221)`** 表示 2*2 矩阵和 1 号图。
 
 ![](img/428548b2f693ff866bc255609a12cc8e.png)
 
@@ -76,10 +82,12 @@ for i in range (1, 7):
 
 # 奖金
 
-Matplotlib 允许我们使用 **plt.savefig()** 导出我们的图
+Matplotlib 允许我们使用 **`plt.savefig()`** 导出我们的图
 
 ```
-plt.savefig('plot.png')#For a transperant background
+plt.savefig('plot.png')
+
+#For a transperant background
 plt.savefig('plot.png', transperant = True)
 ```
 

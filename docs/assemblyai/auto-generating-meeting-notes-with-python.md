@@ -1,8 +1,9 @@
+
 # 用 Python 自动化会议笔记
 
 > 原文：<https://www.assemblyai.com/blog/auto-generating-meeting-notes-with-python/>
 
-在本教程中，我们将构建一个接收会议录音并自动生成会议笔记的 web 应用程序。对于此应用程序，我们需要:
+在本教程中，我们将构建一个接收会议录音并自动生成会议笔记的 web 应用程序。对于此应用程序，我们需要：
 
 *   细流
 *   计算机编程语言
@@ -31,7 +32,7 @@ if uploaded_file is not None:
 
 ## 获取主题和章节摘要
 
-下一步是将上传的音频文件发送到 AssemblyAI，以便对其进行转录和分析。我们将在这个应用程序中使用 AssemblyAI 的两种不同的 NLP 功能:
+下一步是将上传的音频文件发送到 AssemblyAI，以便对其进行转录和分析。我们将在这个应用程序中使用 AssemblyAI 的两种不同的 NLP 功能：
 
 *   [话题检测](https://www.assemblyai.com/blog/new-8-better-accuracy-for-topic-detection-and-iab-classification-with-v4-update/)
 *   [汽车章节(摘要)](https://www.assemblyai.com/blog/introducing-assemblyai-auto-chapters-summarize-audio-and-video-files/)
@@ -250,7 +251,7 @@ for index, row in chapters_df.iterrows():
 
 每一章都将在扩展标题中陈述其要点。一旦展开，用户将能够阅读更长的章节摘要，并看到一个按钮，在音频中说明本章的开始时间。
 
-此时，应用程序应该是这样的:
+此时，应用程序应该是这样的：
 
 ![](img/549ae7ca2f4a238691b30feb09cfc1f9.png)
 
@@ -279,6 +280,8 @@ st.audio(uploaded_file, start_time=st.session_state['start_point'])
 ```py
 st.button(row['start_str'], on_click=update_start, args=(row['start'],))
 ```
+
+
 
 一旦完成，按钮将能够改变音频播放器的开始点。
 

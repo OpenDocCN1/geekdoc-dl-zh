@@ -1,3 +1,4 @@
+
 # 教人工智能像人类一样看东西
 
 > 原文：<https://pub.towardsai.net/teaching-ai-to-see-like-human-36304b0fa642?source=collection_archive---------3----------------------->
@@ -16,7 +17,7 @@
 
 ### 该序列解释了主要的机器学习概念，让你与最相关的项目和最新的…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 一幅图像胜过千言万语，这句古老的名言道出了视觉分析在人类学习过程中的重要性。每当我们看到一个视觉场景，我们的大脑就会对其中的物体及其背景性质做出成千上万的推断。例如，如果我们看到一个人坐着，我们会推断他下面有一把椅子。即使我们看不到物体，视觉推理也能起作用。例如，如果我们在卧室里看到一个壁橱，我们会假设里面有衣物，即使我们看不到它们。作为一种认知技能，视觉推理是记忆、计划或想象等其他能力的基础。
 

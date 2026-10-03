@@ -1,3 +1,4 @@
+
 # 用于模型训练的十大最佳机器学习工具
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/top-10-best-machine-learning-tools-for-model-training>
@@ -16,7 +17,7 @@
 
 以下是 ML 市场中十大模型培训工具的列表，您可以使用这些工具来评估您的需求是否与该工具提供的功能相匹配。
 
-### 1\. TensorFlow
+## 1. TensorFlow
 
 我记得在实习时遇到过 TensorFlow，在几乎没有探索 scikit-learn 之后，我明显感到害怕。回过头来看，这似乎迫在眉睫，因为 TensorFlow 是一个低级库，需要与模型代码密切合作。开发者可以通过 TensorFlow 实现完全控制，从零开始训练模型。
 
@@ -26,7 +27,7 @@ TensorFlow 支持广泛的解决方案，包括 NLP、计算机视觉、预测 M
 
 查看如何[跟踪 TensorFlow/Keras 模型培训](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/tensorflow-keras)。
 
-### 2\. PyTorch
+## 2. PyTorch
 
 PyTorch 是另一个流行的开源工具，给 TensorFlow 带来了激烈的竞争。PyTorch 有两个重要的特性——在 GPU 上加速处理的张量计算和建立在基于磁带的自动差分系统上的神经网络。
 
@@ -36,7 +37,7 @@ PyTorch 和 TensorFlow 之间的一个主要区别是 PyTorch 支持动态数据
 
 查看如何[跟踪 PyTorch 模型培训](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/pytorch)。
 
-### 3\. PyTorch Lightning
+## 3. PyTorch Lightning
 
 PyTorch Lightning 是 PyTorch 之上的一个包装器，主要用于将注意力转移到研究上，而不是工程或多余的任务上。它抽象了模型和公共代码结构的底层复杂性，因此开发人员可以在短时间内关注多个模型。
 
@@ -46,7 +47,7 @@ PyTorch Lightning 对代码的需求明显减少，因为它有高级包装器�
 
 查看如何[跟踪 PyTorch Lightning 模型培训](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/pytorch-lightning)。
 
-### 4\. Scikit-learn
+## 4. Scikit-learn
 
 [Scikit-learn](https://web.archive.org/web/20221206031300/https://github.com/scikit-learn/scikit-learn) 是顶级开源框架之一，非常适合开始机器学习。它有高级包装器，使用户能够使用多种算法，探索广泛的分类、聚类和回归模型。
 
@@ -56,7 +57,7 @@ Scikit-learn 非常适合时间和资源有限的 ML 解决方案。它严格以
 
 查看如何[跟踪 Scikit-learn 模型培训](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/sklearn)。
 
-### 5.催化剂
+## 5. Catalyst
 
 [Catalyst](https://web.archive.org/web/20221206031300/https://catalyst-team.github.io/catalyst/) 是另一个专门为深度学习解决方案打造的 PyTorch 框架。Catalyst 是研究友好型的，负责工程任务，如代码的可重用性和可再现性，促进快速实验。
 
@@ -66,7 +67,7 @@ Catalyst [保存源代码和环境变量](https://web.archive.org/web/2022120603
 
 检查如何[跟踪 Catalyst 模型培训](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/catalyst)。
 
-### 6.XGBoost
+## 6. XGBoost
 
 [XGBoost](https://web.archive.org/web/20221206031300/https://github.com/dmlc/xgboost) 是一种基于树的模型训练算法，使用梯度提升来优化性能。这是一种集成学习技术，即使用几种基于树的算法来实现最佳模型序列。
 
@@ -76,17 +77,17 @@ Catalyst [保存源代码和环境变量](https://web.archive.org/web/2022120603
 
 检查如何[跟踪 XGBoost 模型培训](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/xgboost)。
 
-### 7.LightGBM
+## 7. LightGBM
 
 [LightGBM](https://web.archive.org/web/20221206031300/https://github.com/microsoft/LightGBM) 和 XGBoost 一样，也是使用基于树的模型的梯度提升算法。但是说到速度，LightGBM 比 XGBoost 占了上风。LightGBM 最适合大型数据集，否则使用其他模型会耗费大量训练时间。
 
-虽然大多数基于树的算法在树的级别或深度上进行分割，但 LightGBM 采用了独特的叶子或宽度分割技术，这已被证明可以提高性能。尽管这可能会使模型过拟合，但是开发人员可以通过调整 max_depth 参数来避免这种情况。
+虽然大多数基于树的算法在树的级别或深度上进行分割，但 LightGBM 采用了独特的叶子或宽度分割技术，这已被证明可以提高性能。尽管这可能会使模型过拟合，但是开发人员可以通过调整 `max_depth` 参数来避免这种情况。
 
 尽管 LightGBM 处理大量数据集，但它需要的内存空间很少，因为它用离散的条块代替了连续的值。它还支持并行学习，这也是一个重要的时间节省。
 
 检查如何[跟踪 LightGBM 模型培训](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/lightgbm)。
 
-### 8.CatBoost
+## 8. CatBoost
 
 [CatBoost](https://web.archive.org/web/20221206031300/https://github.com/catboost/catboost) 是一种梯度提升算法，与大多数机器学习模型相比，它通过最少的训练提供了同类最佳的结果。它是一个开源工具，并且因为其易用性而广受欢迎。
 
@@ -94,7 +95,7 @@ CatBoost 减少了预处理工作，因为它可以直接和优化地处理分�
 
 尽管 CatBoost 提供了使用一系列多个超参数进行广泛调整的范围，但它不需要太多调整，并且可以在不过度拟合训练数据的情况下产生结果。它非常适合低容量和高容量数据。
 
-### 9.Fast.ai
+## 9. Fast.ai
 
 Fast.ai 的朗朗上口的口号说明了一切——“让神经网络再次变得不酷”。Fast.ai 旨在使深度学习可以跨多种语言、操作系统和小数据集进行。它是基于迁移学习是深度学习的一个关键优势，可以减少大量冗余工程工作的想法而开发的。
 
@@ -104,7 +105,7 @@ Fast.ai 也非常受欢迎，因为它分享了他们的免费在线课程“[�
 
 查看如何[跟踪 fast.ai 模型训练](https://web.archive.org/web/20221206031300/https://docs.neptune.ai/integrations-and-supported-tools/model-training/fastai)。
 
-### 10.皮托奇点火
+## 10. PyTorch Ignite
 
 PyTorch Ignite 是一个构建在 PyTorch 之上的包装器，与 PyTorch Lightning 非常相似。两者都提供了模型复杂性的抽象和易于使用的界面，以扩展研究能力和减少冗余代码。
 
@@ -119,8 +120,11 @@ PyTorch Ignite 是一个构建在 PyTorch 之上的包装器，与 PyTorch Light
 例如:
 
 *   如果有限的 GPU 资源的高速是你的优先事项， [Theano](https://web.archive.org/web/20221206031300/https://github.com/Theano/Theano) 领先。
+
 *   因为。NET 和 C#的能力， [Accord](https://web.archive.org/web/20221206031300/http://accord-framework.net/) 将是理想的。它还有许多音频和图像处理库。
+
 *   ML.NET 是另一个工具。NET 开发人员。
+
 *   NLP 专用和计算机视觉解决方案的其他选项分别包括 [Gensim](https://web.archive.org/web/20221206031300/https://pypi.org/project/gensim/) 和 [Caffe](https://web.archive.org/web/20221206031300/https://caffe.berkeleyvision.org/) 。
 
 总之，在为您的特定解决方案选择合适的解决方案之前，最好先进行彻底的市场调查。它可能不是最流行或最知名的工具，但它绝对是适合你的。

@@ -1,23 +1,21 @@
 
-
 # 开发者生成式 AI 工具实用指南
 
 版权所有 © 2023 SitePoint Pty. Ltd.
 
-
-# 关于作者
+## 关于作者
 
 Timi 是一名前端工程师，专精于使用 Vue.js 构建 Web 应用程序。他也是一名技术撰稿人，乐于为读者简化学习过程。他为 Smashing Magazine 和 Vue Mastery 等平台撰写从 Vue.js 到 Web 可访问性等广泛主题的文章。
 
-# 前言
+## 前言
 
-## 谁应该阅读本书？
+### 谁应该阅读本书？
 
 本书面向有兴趣在专业工作中使用 AI 工具的开发者。本书不假设读者已具备任何 AI 工具的现有知识。
 
-## 使用的约定
+### 使用的约定
 
-### 代码示例
+#### 代码示例
 
 本书中的代码使用等宽字体显示，如下所示：
 
@@ -29,7 +27,7 @@ The birds were singing and the kids were all back at school.</p>
 
 您会注意到，我们在本书中使用了某些布局样式来表示不同类型的信息。请注意以下项目。
 
-## 提示、说明和警告
+#### 提示、说明和警告
 
 > **嘿，你！**
 
@@ -47,12 +45,12 @@ The birds were singing and the kids were all back at school.</p>
 
 警告突出显示了可能在过程中让您绊倒的任何陷阱。
 
-# 补充材料
+### 补充材料
 
 - [https://www.sitepoint.com/community/](https://www.sitepoint.com/community/) 是 SitePoint 的论坛，可就任何棘手问题寻求帮助。
 - **books@sitepoint.com** 是我们的电子邮件地址，如果您需要联系我们报告问题或出于任何其他原因。
 
-# 第一章：AI 聊天机器人简介：ChatGPT vs. Bing Chat vs. Bard
+## 第一章：AI 聊天机器人简介：ChatGPT vs. Bing Chat vs. Bard
 
 人工智能（AI）已成为焦点一段时间，它在全球范围内引发了不同的意见。虽然一些人对 AI 的进步充满热情并表示欢迎，但另一些人则对就业保障、伦理道德以及用户数据隐私等问题提出了担忧——这些都是合理的关切。人工智能绝非一个新话题或新技术领域，但开发者们多年来一直在努力改进这项技术，并推出由 AI 驱动的新工具。
 
@@ -62,7 +60,7 @@ The birds were singing and the kids were all back at school.</p>
 
 在本部分，我们将探讨聊天机器人是什么、它们的历史以及当今聊天机器人的现状。我们还将比较新推出的聊天机器人，如 ChatGPT、Bing Chat 和 Bard。
 
-## 聊天机器人简介
+### 聊天机器人简介
 
 [聊天机器人](https://en.wikipedia.org/wiki/Chatbot)是一种旨在通过文本或语音交互（通常是在线）来模仿人类对话的软件应用程序。聊天机器人最早出现于 1966 年，当时一位名叫 Joseph Weizenbaum 的麻省理工学院教授创建了 [ELIZA](https://en.wikipedia.org/wiki/ELIZA)，这是一个早期的[自然语言处理](https://en.wikipedia.org/wiki/Natural_language_processing)计算机程序，旨在探索人与机器之间的交流。
 
@@ -72,7 +70,7 @@ The birds were singing and the kids were all back at school.</p>
 
 1994 年，计算机科学家 [Michael Mauldin](https://en.wikipedia.org/wiki/Michael_Mauldin) 在发明了 [Verbot](https://en.wikipedia.org/wiki/Verbot)（一个用于 Windows 和 Web 的聊天机器人程序和人工智能软件开发工具包）之后，决定将这类程序称为“聊天机器人”。
 
-## 聊天机器人的演变
+### 聊天机器人的演变
 
 ELIZA 之后，聊天机器人继续发展，用途各异，从娱乐（如 [Jabberwacky](https://en.wikipedia.org/wiki/Jabberwacky)）到医疗保健（如 [PARRY](https://en.wikipedia.org/wiki/PARRY)）。这一时期创建的聊天机器人旨在模仿不同情况下的互动。但在 1992 年，Creative Labs 构建了 [Dr Sbaitso](https://en.wikipedia.org/wiki/Dr._Sbaitso)，一个具有语音合成功能的聊天机器人。这是机器学习首次被集成到聊天机器人中，尽管它只能识别有限的或预编程的响应和命令。
 
@@ -99,15 +97,17 @@ ELIZA 之后，聊天机器人继续发展，用途各异，从娱乐（如 [Jab
 - **命名实体识别和实体链接。** 当 Alan Ritter 在社交媒体文本的 NER [开创性实验](https://example.com)中使用基于常见 Freebase 实体类型的层次结构时，命名实体识别（NER）和实体链接的过程也得到了改进。
 - **上下文理解和对话管理。** 语言模型在理解和维持对话上下文方面变得更加熟练，因此聊天机器人在处理对话时表现更好，能够提供更连贯的响应。强化学习技术也改善了互动的流畅性和质量。
 
-## 语音激活的虚拟助手。
+### 语音激活的虚拟助手
+
 从20世纪90年代到2010年代，自然语言处理、人工智能和语音识别技术等领域取得了巨大发展。这些技术的结合催生了智能的、语音激活的虚拟助手，其音频质量优于Dr Sbaitso——第一个语音操作的聊天机器人。这一时期开发的助手中，一个显著的例子是[苹果的Siri](https://www.apple.com/siri/)，它于2011年发布，在普及与聊天机器人进行语音交互方面发挥了关键作用。
 
-## 消息平台和API的集成。
+### 消息平台和API的集成
+
 由于人工智能领域的进步，Facebook、Slack、WhatsApp等消息平台越来越多地采用聊天机器人。这些平台还通过提供API和开发者工具，使用户能够开发并集成具有不同功能的个性化聊天机器人，所有这些最终促使聊天机器人在各个行业得到采用。
 
 所有这些进步使得构建能够进行更好对话的聊天机器人成为可能。它们对主题的理解更深入，提供的体验也优于其前身那种脚本化的感觉。
 
-# 大型语言模型
+## 大型语言模型
 
 在互联网早期，搜索引擎不如现在这样精确。[Ask.com](https://www.ask.com/)（最初称为Ask Jeeves）是第一个允许用户用日常自然语言获取问题答案的搜索引擎。自然语言搜索使用自然语言处理，这是一个利用大量数据运行统计和机器学习模型，以推断复杂语法句子含义的过程。这使得计算机能够理解并与人类语言交互，并为各种应用铺平了道路。自然语言处理促进了显著的演变，催生了大型语言模型的出现。
 
@@ -126,13 +126,13 @@ ELIZA 之后，聊天机器人继续发展，用途各异，从娱乐（如 [Jab
 
 ![](img/71ed64a297b558986c99c7664b8f74d1_9_0.png)
 
-# 大型语言模型如何工作
+## 大型语言模型如何工作
 
 为了理解大型语言模型如何工作，我们必须首先了解它们是如何训练的。使用来自书籍、文章和互联网各部分的大量文本，它们学习单词之间的模式和联系。这是第一步，称为**预训练**。它利用分布式计算框架和专用硬件，如图形处理单元或张量处理单元，以实现高效的并行处理。完成此步骤后，预训练模型仍需要知道如何有效地执行特定任务，这就需要微调。
 
 **微调**是训练大型语言模型的第二步。它涉及在特定任务或数据集上训练模型，使其更加专业化，并对特定应用更有用。例如，可以在文本补全、翻译、情感分析或问答等任务上对大型语言模型进行微调。
 
-# 聊天机器人的现状
+## 聊天机器人的现状
 
 如今，我们拥有比以往任何时候都更强大的聊天机器人。它们可以执行更复杂的任务，也更擅长处理对话。这是因为人工智能、自然语言处理、机器学习取得了重大进步，同时计算能力和互联网速度也有所提升。
 
@@ -146,13 +146,13 @@ ELIZA 之后，聊天机器人继续发展，用途各异，从娱乐（如 [Jab
 
 由于所有这些发展，我们现在拥有了更智能的聊天机器人，能够处理不同规模的多项任务，从在您喜欢的餐厅预订座位，到对各种主题进行广泛研究并提供参考，再到解决软件开发中的技术问题。我们今天一些最受欢迎的聊天机器人包括谷歌的[Bard](https://bard.google.com)、微软的[Bing Chat](https://www.bing.com/chat)和OpenAI的[ChatGPT](https://chat.openai.com)，它们都由大型语言模型驱动。
 
-# ChatGPT
+## ChatGPT
 
 ChatGPT（聊天生成式预训练转换器）是一个基于转换器架构模型构建的人工智能程序。它在大量文本数据和代码上进行训练，可以生成自然语言响应、编写代码、翻译语言等。它由OpenAI开发，并于2022年11月30日推出。在推出后的几天内，它就拥有了超过一百万用户。到2023年1月，它拥有约[1亿](https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-history-report-says-2023-02-01/)月活跃用户。这种快速的用户增长也导致人工智能重新成为个人和公司关注的热门话题。
 
 ChatGPT建立在GPT-3.5和GPT-4之上，这两者都是OpenAI专有的基础GPT模型系列的产物。
 
-# ChatGPT的功能
+### ChatGPT的功能
 
 ChatGPT有许多令人惊叹的功能，其中一些我们将在下面探讨：
 
@@ -181,7 +181,7 @@ ChatGPT有许多令人惊叹的功能，其中一些我们将在下面探讨：
 - **抢先体验新功能。** 随着ChatGPT获得新功能，付费用户将比其他人更早获得这些改进。
 - **访问GPT-4。** ChatGPT的免费版目前由GPT-3.5驱动，这已被证明是一个非常强大的模型。然而，OpenAI还有GPT-4，这是一个更强大的语言模型，仅对付费版应用的用户开放。
 
-## ChatGPT的局限性
+### ChatGPT的局限性
 
 尽管ChatGPT非常出色，但仍有改进空间：
 
@@ -190,7 +190,11 @@ ChatGPT有许多令人惊叹的功能，其中一些我们将在下面探讨：
 - **冗长性。** 该模型通常过于冗长，并且过度使用某些短语。这些问题可归因于训练数据中的偏差，其中训练者倾向于更长的响应，认为这样更全面。
 - **无法提出澄清性问题。** 该模型存在一个局限性，即当用户的请求模棱两可或不清楚时，它无法向用户寻求澄清。相反，它通常会建议或猜测用户的意图。
 
-## Bing Chat
+### Bing Chat
+
+
+
+# Bing Chat
 
 Bing Chat是一个基于下一代OpenAI大型语言模型[GPT-4](https://openai.com/gpt-4)构建的AI驱动的聊天机器人，它比[GPT-3](https://openai.com/blog/gpt-3-apps)和[GPT-3.5](https://openai.com/blog/chatgpt)更快、更准确、功能更强大。它随2023年2月7日宣布的[Bing](https://www.bing.com/)版本一同推出。目前仅对Microsoft Edge用户可用，因为它与Bing搜索集成在一起。
 
@@ -199,7 +203,9 @@ Bing Chat是一个基于下一代OpenAI大型语言模型[GPT-4](https://openai.
 Bing Chat的一些功能如下：
 
 - **多语言支持。** Bing Chat的用户不受特定语言的限制，因为它支持通过语音输入和文本输入使用多种语言。
+
 - **最新信息。** Bing Chat与微软旗下的搜索引擎Bing集成，因此可以访问互联网。这使其能够实时为用户提供更新的信息。
+
 - **代码生成。** Bing Chat的另一个令人兴奋的功能是能够读取和编写代码。这是因为它由一个在包含各种编程语言代码示例的大型数据集上训练的语言模型驱动。
 
 下图展示了Bing Chat尝试FizzBuzz测试。
@@ -217,9 +223,10 @@ Bing Chat的一些功能如下：
 与ChatGPT一样，Bing Chat仍有改进空间：
 
 - **问题数量有限。** Bing Chat用户目前每天可以提问的数量有上限。该限制是在多位用户报告其提供不准确响应或粗鲁回答后设置的。目前限制为每次会话30次聊天，每天总计200次聊天。一旦超过此限制，用户会收到提示，要求在24小时后重试。
+
 - **仅对Microsoft Edge用户可用。** 目前，Bing Chat仅存在于Microsoft Edge浏览器中，因为它与搜索引擎集成，只能从浏览器访问。这使得非Microsoft Edge用户无法利用其众多功能。
 
-## Bard
+# Bard
 
 Bard是由Google AI开发的AI驱动的聊天机器人。它最初由用于对话应用的语言模型（LaMDA）系列大型语言模型驱动。后来，它更新为由[PaLM 2 LLM](https://en.wikipedia.org/wiki/PaLM)（路径语言模型）驱动。PaLM是一种基于Transformer的最先进语言模型，具有改进的多语言、推理和编码能力，使用类似于UL2（[统一语言学习器](https://en.wikipedia.org/wiki/Unified_Language_Learner)）的混合目标进行训练，这是一种突破性的语言预训练范式，可提高语言模型在所有给定设置和数据集中的有效性。
 
@@ -236,6 +243,7 @@ Bard拥有许多有趣的功能和能力，其中一些如下：
 ![](img/71ed64a297b558986c99c7664b8f74d1_17_0.png)
 
 - **语音输入。** Bard提供语音功能，用户可以使用语音进行交互。当试图口述长句时，此功能非常方便，同时也便于无障碍访问。
+
 - **代码解释。** Bard还可以充当同行编码伙伴，因为它能够理解和解释代码片段。虽然相关代码可能并不总是准确，但它可以作为理解该代码块的良好起点。
 
 下图展示了Bard解释一段代码片段。
@@ -247,7 +255,9 @@ Bard拥有许多有趣的功能和能力，其中一些如下：
 自发布以来，Bard凭借其众多功能，在研究助手和个人助手方面都证明了相当大的用处，但它仍在开发中，存在一些局限性。其中一些局限性如下：
 
 - **偏见。** Bard是在可能存在偏见的文本和代码数据集上训练的，因此其响应可能存在偏见。
+
 - **不一致性。** Bard有可能提供不一致和不准确的响应，这可能导致用户混淆。用户在考虑从Bard获取信息的可靠性时，注意这些不一致性并进行批判性评估非常重要。
+
 - **安全性。** Bard能够生成可能有害或冒犯性的内容，这可能基于用户的原始输入。为确保负责任的使用，谨慎行事并了解与Bard相关的局限性非常重要。
 
 ## 总结
@@ -275,8 +285,11 @@ Bard拥有许多有趣的功能和能力，其中一些如下：
 以下是持续学习在软件开发中重要的一些原因：
 
 - **个人成长。** 随着工程师不断适应日常工作中使用的工具、框架和语言的变化，这有助于增加他们在这些技术领域的知识储备。这也增加了他们的技能组合，特别是当学习导致掌握新工具（如新的编程语言）时。它还在就业市场上提供了优势，因为雇主和面试官通常会关注那些跟上领域变化的工程师。
+
 - **增强问题解决能力。** 在学习过程中，我们经常面临因不熟悉的情况而产生的挫败感。但通过坚持不懈，我们最终会找到新的、创新的问题解决方法。尽管这是成长型思维的结果，但持续这样做有助于我们发展多种解决问题的方法。
+
 - **跟上行业标准。** 随着技术的不断发展，与之相关的一些行业标准也会发生变化。通过持续学习，开发者可以保持符合这些标准，这对于生产高质量、安全和可维护的代码至关重要。
+
 - **拥抱新挑战。** 持续学习也使开发者能够以开放的心态接受新机会，这些机会可能以多种形式出现，从新项目、新角色到新框架。
 
 ## 软件开发中的人工智能
@@ -316,9 +329,13 @@ GitHub是最早创建能够读取、理解和生成代码的AI驱动工具的公
 结对编程有几个好处，例如：
 
 - **提高代码质量。** 俗语“三个臭皮匠，顶个诸葛亮”正是结对编程的好处之一。它允许两位工程师在逻辑和问题处理方法上做出最佳选择。最终，这会带来更可靠、更易于维护的高质量代码。
+
 - **提升效率。** 通过提高代码库中的代码质量，开发者可以更高效地将时间用于实现新目标和为代码库添加新功能，从而总体上提高生产力。
+
 - **减少错误。** 在结对编程过程中，更容易发现并修复错误。这不仅提高了生产环境中的代码质量，还减少了未来需要修复的错误数量。这使得开发者能够专注于添加新功能和改进软件。
+
 - **有利于技能提升。** 结对编程是让初级团队成员接触高级编码技术的好方法。这也是亲眼目睹经验更丰富的队友如何处理复杂问题并实施高效解决方案的机会。
+
 - **增强代码理解。** 驾驶员和观察员都通过结对编程对代码库有了更深入的理解。这种知识转移确保了团队成员熟悉项目的各个部分。
 
 随着人工智能的发展，结对编程的选择显著增加。在下一节中，我们将探讨一些人工智能驱动的工具示例，这些工具正在证明是软件工程和学习编码领域的变革者。
@@ -330,8 +347,11 @@ GitHub是最早创建能够读取、理解和生成代码的AI驱动工具的公
 其中一些工具由 OpenAI Codex、GPT-4 和其他语言模型提供支持。它们包括：
 
 - GitHub Copilot
+
 - Replit 的 Ghostwriter
+
 - Sourcegraph 的 Cody
+
 - Amazon 的 CodeWhisperer
 
 让我们在下面依次看看这些工具。
@@ -349,13 +369,17 @@ Copilot 于 2021 年 6 月 29 日由 GitHub 首次宣布，作为 [Visual Studio
 GitHub 目前为 Copilot 客户提供两种订阅类型：
 
 - 个人版 Copilot：每月 10 美元或每年 100 美元
+
 - 商业版 Copilot：每用户每月 19 美元
 
 除了 Copilot，GitHub 还提供了一个名为 [Copilot Labs](https://github.com/features/copilot#copilot-labs) 的配套 VS Code 扩展。这是一个独立的扩展，依赖于 GitHub Copilot。它为用户提供访问实验性功能的权限，这些功能有助于改进 Copilot。其一些功能包括：
 
 - **解释代码。** 此功能允许开发者高亮显示一段代码，并要求 Copilot 使用自然语言进行解释。这是一个非常有用的功能，尤其是在处理多人协作的代码库时。借助 Copilot 解释代码的能力，可以减少新团队成员入职或理解代码库所花费的时间。它也为那些学习编码的人提供了增强信心和经验的绝佳资源。
+
 - **编写测试。** 编写测试是软件开发的另一个重要部分，有时可能很繁琐且容易被忽视。借助 [TestPilot](https://github.com/features/copilot#testpilot)，Copilot 可以根据现有代码和文档建议测试。
+
 - **代码翻译。** 语言翻译是 Copilot 的另一项强大功能。它涉及将一段代码从一种语言（如 JavaScript）转换为另一种语言（如 Ruby）。在处理不熟悉的语言时，语言翻译会派上用场。将代码翻译成熟悉的语言可以更容易地理解其工作原理，并为学习新语言提供了一条令人兴奋的新途径。
+
 - **任务自动化。** 编写文档、代码重构、添加注释等重复性任务，如果手动完成，通常很繁琐且容易出错。使用 Copilot 可以更可靠、更高效地处理此类任务。
 
 ### Ghostwriter
@@ -369,15 +393,26 @@ Ghostwriter 是使用 [Salesforce 的 CodeGen](https://www.salesforce.com/) 开�
 它能够执行以下操作：
 
 - **代码补全。** Ghostwriter 可以在开发者输入时生成代码并提供[自动补全建议](https://www.salesforce.com/)。
-- **代码解释。** Ghostwriter 使用 [Explain Code](https://www.salesforce.com/) 功能在编辑器中提供代码的逐步解释。
-- **重构代码块。** Ghostwriter 可以使用 [Transform Code](https://replit.com) 功能重构代码块并将其翻译成不同的语言。
-- **生成代码。** 当使用自然语言提示（英语）给出命令时，Ghostwriter 也可以[生成代码](https://replit.com)。生成的代码长度可以从几行代码到多个相关函数不等。
+
+
+
+# 代码解释
+
+Ghostwriter 使用 [Explain Code](https://www.salesforce.com/) 功能在编辑器中提供代码的逐步解释。
+
+# 重构代码块
+
+Ghostwriter 可以使用 [Transform Code](https://replit.com) 功能重构代码块并将其翻译成不同的语言。
+
+# 生成代码
+
+当使用自然语言提示（英语）给出命令时，Ghostwriter 也可以[生成代码](https://replit.com)。生成的代码长度可以从几行代码到多个相关函数不等。
 
 结合其所有功能，允许用户自动化重复性任务，并更快、更轻松地重构其代码库。对于那些学习成为软件工程师的人来说，它也是一个很好的资源，能够通过提示解释和生成代码。
 
 Replit 的 Ghostwriter 可以通过 [Pro 计划](https://replit.com)或 [Cycles](https://replit.com)（每月 1,000 个周期）访问。
 
-### Cody
+## Cody
 
 [Cody](https://sourcegraph.com) 是由 Sourcegraph 创建的 AI 编码助手。它通过阅读整个代码库并检查[代码图](https://sourcegraph.com)来编写代码和回答问题。它能够编写单元测试、生成文档注释、总结代码以及生成代码自动补全建议。它可以通过在代码库中寻找上下文来准确预测开发者试图实现的内容，然后再提供自动补全建议。它结合使用 Sourcegraph 的代码图和 LLM 来消除繁琐工作，让人类开发者保持流畅状态。
 
@@ -385,7 +420,7 @@ Replit 的 Ghostwriter 可以通过 [Pro 计划](https://replit.com)或 [Cycles]
 
 下图展示了 Cody 在 VS Code 中的情况。
 
-### Cody
+### Cody 的可用性
 
 Cody 目前对所有新老 Sourcegraph 用户开放。想要尝试 Cody 的用户可以轻松[创建账户](https://sourcegraph.com)并免费开始使用 Cody。这可以通过 [Sourcegraph 网站](https://sourcegraph.com)或 [VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=sourcegraph.cody-ai)来完成。
 
@@ -518,7 +553,7 @@ AI 为开发者学习编程和发展技能提供了看似无限的机会。但�
 
 以下是Codeium为我们生成的代码：
 
-```
+```javascript
 const express = require('express');
 const app = express();
 const port = 3000;
@@ -534,7 +569,7 @@ app.listen(port, () => {
 
 使用Cody，我们得到的是：
 
-```
+```javascript
 const express = require('express');
 
 const app = express();
@@ -591,6 +626,8 @@ function milliSecondsToDayHourMin = (timeRemaining) => {
 完成此操作后，它能够生成测试用例来覆盖不同的场景，例如有效、无效和边界情况。生成的测试用例可以作为开发人员实施适当测试的良好起点。
 
 以下是Copilot为我们生成的代码：
+
+
 
 ```javascript
 describe('test Untitled_1', function() {
@@ -660,18 +697,27 @@ function cleanupFounders() {
 
 今天我能帮你什么？
 
-为什么这段代码不工作？cleanupFounders() {
+为什么这段代码不工作？`cleanupFounders()` {
+
     const founders = this.orgInfo.founders;
+
     foundeers.map((document) => {
+
         delete document.organisation;
+
         delete document.createdAt;
+
         delete document.updatedAt;
+
         delete document.__v;
+
     });
+
     this.orgInfo.founders = founders;
+
 },
 
-你提供的代码片段似乎有一个拼写错误。在 `cleanupFounders()` 函数中，你正在对 `foundeers` 数组调用 `map()` 方法，这里应该是 `founders`。
+你提供的代码片段似乎有一个拼写错误。在`cleanupFounders()`函数中，你正在对`foundeers`数组调用`map()`方法，这里应该是`founders`。
 
 以下是修正后的代码：
 
@@ -688,7 +734,7 @@ cleanupFounders() {
 }
 ```
 
-经过此修正，`cleanupFounders()` 函数应该能按预期工作，从 `founders` 数组中的每个对象中移除指定的属性（`organisation`、`createdAt`、`updatedAt`、`__v`）。
+经过此修正，`cleanupFounders()`函数应该能按预期工作，从`founders`数组中的每个对象中移除指定的属性（`organisation`、`createdAt`、`updatedAt`、`__v`）。
 
 我们也可以使用 Cody 来调试代码。
 
@@ -698,7 +744,7 @@ cleanupFounders() {
 
 ![](img/71ed64a297b558986c99c7664b8f74d1_45_1.png)
 
-从上图中我们可以看到，Codeium 首先理解了 `founders` 变量的声明，发现了代码中的拼写错误，从而指出了代码中的问题。然后，它生成了一个可运行的代码版本（修正了拼写错误），同时解释了函数的真实意图。
+从上图中我们可以看到，Codeium 首先理解了`founders`变量的声明，发现了代码中的拼写错误，从而指出了代码中的问题。然后，它生成了一个可运行的代码版本（修正了拼写错误），同时解释了函数的真实意图。
 
 以下是 Codeium 修正后的代码：
 
@@ -749,11 +795,17 @@ function cleanupFounders() {
 TypeScript (TS) 是 JavaScript (JS) 的超集，它为 JavaScript 语言添加了静态类型和其他特性。以下是 TypeScript 和 JavaScript 之间的一些关键区别：
 
 1.  静态类型：TypeScript 引入了静态类型，允许你为变量、函数参数和返回值指定类型。这有助于在编译时捕获错误，并提供比 JavaScript 动态类型更好的代码文档和工具支持。
+
 2.  类型推断：TypeScript 拥有强大的类型推断系统，这意味着即使没有显式声明，它也常常能推断出变量和表达式的类型。这减少了显式类型注解的需要，使 TypeScript 代码更简洁。
-3.  可选类型：TypeScript 允许你将变量注解为可选的，这意味着它们可以有值或为 `undefined`。这有助于在开发过程中捕获潜在的 `null` 或 `undefined` 值，从而防止某些类型的运行时错误。
-4.  严格空值检查：TypeScript 具有严格的空值检查功能，有助于避免 `null` 和 `undefined` 错误。它通过明确变量何时可以具有 `null` 或 `undefined` 值来强制执行严格的空值检查。
+
+3.  可选类型：TypeScript 允许你将变量注解为可选的，这意味着它们可以有值或为`undefined`。这有助于在开发过程中捕获潜在的`null`或`undefined`值，从而防止某些类型的运行时错误。
+
+4.  严格空值检查：TypeScript 具有严格的空值检查功能，有助于避免`null`和`undefined`错误。它通过明确变量何时可以具有`null`或`undefined`值来强制执行严格的空值检查。
+
 5.  高级 JavaScript 特性：TypeScript 支持最新的 ECMAScript (ES) 特性和语法，允许你使用较新 JavaScript 版本的特性，即使这些特性尚未被所有浏览器完全支持。
+
 6.  改进的工具支持：TypeScript 提供了增强的工具支持，包括 IDE 中的自动补全、代码导航、重构和智能错误检查。这有助于开发者更高效地捕获错误和编写代码。
+
 7.  兼容性：TypeScript 向后兼容 JavaScript，这意味着你可以在 TypeScript 项目中包含现有的 JavaScript 代码而无需任何修改。TypeScript 文件可以被转译为 JavaScript，使其能够在任何 JavaScript 运行时或浏览器上运行。
 
 值得注意的是，TypeScript 代码在浏览器或 Node.js 环境中执行之前需要被转译为 JavaScript。这个额外的步骤在 TypeScript 项目中引入了构建过程。然而，静态类型和改进工具支持的好处通常超过了额外的构建步骤。
@@ -765,10 +817,15 @@ TypeScript (TS) 是 JavaScript (JS) 的超集，它为 JavaScript 语言添加�
 以下是测试驱动开发 (TDD) 的一些主要好处：
 
 -   提高代码质量和设计——TDD 鼓励编写易于测试的小型、模块化代码。这往往能带来更好的整体代码质量和设计。
+
 -   增加测试覆盖率——通过 TDD，你预先编写测试，这有助于确保全面的测试覆盖。
+
 -   更快的反馈——通过在编码过程中频繁运行测试，你可以快速获得更改是否破坏了现有功能的反馈。这有助于尽早发现错误。
+
 -   重构的信心——现有的测试让你有信心重构代码而不破坏现有行为。
+
 -   文档——编写良好的单元测试有效地记录了代码应如何工作。
+
 -   减少调试时间——有了良好的测试覆盖，你往往花在调试上的时间更少，因为测试有助于快速识别问题。
 
 总之，TDD 通过编写测试、编写代码和重构的快速反馈循环，促进编写干净、经过充分测试的代码。这产生了健壮、可维护的代码，并确信更改不会破坏现有功能。
@@ -802,7 +859,9 @@ TypeScript (TS) 是 JavaScript (JS) 的超集，它为 JavaScript 语言添加�
 AI 驱动的工具对工程师有用的另一个独特方式是语言翻译。在软件开发中，由于各种原因会产生语言翻译的需求，例如：
 
 - 处理用另一种编程语言编写的代码库（例如，JavaScript 开发者处理一个遗留的 Python 项目）
+
 - 集成来自用其他语言编写的库、框架或服务的代码或 API
+
 - 正在学习新编程语言的初学者，发现示例和文档是用其他语言编写的
 
 借助 AI 驱动的工具，我们可以轻松地在不同编程语言之间翻译代码片段、文档甚至整个文件。这有助于我们通过理解用不熟悉的语言编写的代码示例和文档来更快地学习新语言。
@@ -811,34 +870,15 @@ AI 驱动的工具对工程师有用的另一个独特方式是语言翻译。�
 
 ![](img/71ed64a297b558986c99c7664b8f74d1_53_0.png)
 
-在这个例子中，我们有一个名为 `getTimeLeft` 的 JavaScript 函数，我们想将其翻译成 Go：
+在这个例子中，我们有一个名为`getTimeLeft`的 JavaScript 函数，我们想将其翻译成 Go：
 
-```javascript
-getTimeLeft = (countDownDate) => {
-  const now = new Date().getTime();
 
-  // Find the distance between now and the count down date
-  const distance = countDownDate - now;
-  if (distance < 0) return "EXPIRED";
-  // Time calculations for days, hours, minutes and seconds
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor(
-    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-  );
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-  const pad = function (num) {
-    return num < 10 ? "0" + num : num;
-  };
-  return `${days} : ${pad(hours)}  :  ${pad(minutes)}:  ${pad(seconds)}`;
-};
-```
 
-使用 Copilot，我们需要高亮显示要翻译的代码块。之后，我们需要点击 Copilot 扩展中的语言翻译部分。
+使用 `Copilot`，我们需要高亮显示要翻译的代码块。之后，我们需要点击 `Copilot` 扩展中的语言翻译部分。
 
 ![](img/71ed64a297b558986c99c7664b8f74d1_54_0.png)
 
-执行此操作后，我们应该能在窗口中看到选定的代码，以及各种在 JavaScript、Python、Java、C#、PHP 等语言之间进行翻译的选项，具体选项可能因工具而异。选择 **Go** 后，我们得到如下结果：
+执行此操作后，我们应该能在窗口中看到选定的代码，以及各种在 `JavaScript`、`Python`、`Java`、`C#`、`PHP` 等语言之间进行翻译的选项，具体选项可能因工具而异。选择 `Go` 后，我们得到如下结果：
 
 ```go
 func getTimeLeft(countDownDate time.Time) string {
@@ -863,11 +903,11 @@ func getTimeLeft(countDownDate time.Time) string {
 }
 ```
 
-我们也可以利用 Codeium 将相同的代码翻译成 Go、Python 和 Java。
+我们也可以利用 `Codeium` 将相同的代码翻译成 `Go`、`Python` 和 `Java`。
 
 ![](img/71ed64a297b558986c99c7664b8f74d1_55_0.png)
 
-以下是 Go 输出的一个示例：
+以下是 `Go` 输出的一个示例：
 
 ```go
 package main
@@ -909,7 +949,7 @@ func getTimeLeft(countDownDate int64) string {
 
 编程的另一个重要方面是文档。文档完善的代码和项目更容易理解、维护和扩展。良好的文档也使得将作者和贡献者的思考过程传递给接手此类项目的人变得容易。
 
-尽管文档有诸多好处，但并非所有项目和代码库都有完善的文档。这可能是由于各种原因，例如缺乏时间、缺乏文档编写技能，或者只是忘记了。借助 Codeium 和 GitHub Copilot 等 AI 驱动的工具，开发者只需点击几下就能为他们的代码和项目生成文档。这对于处理文档很少或没有文档的代码库的工程师来说非常有用。这样，他们就可以为编写代码库文档获得一个良好的起点。
+尽管文档有诸多好处，但并非所有项目和代码库都有完善的文档。这可能是由于各种原因，例如缺乏时间、缺乏文档编写技能，或者只是忘记了。借助 `Codeium` 和 `GitHub Copilot` 等 AI 驱动的工具，开发者只需点击几下就能为他们的代码和项目生成文档。这对于处理文档很少或没有文档的代码库的工程师来说非常有用。这样，他们就可以为编写代码库文档获得一个良好的起点。
 
 要尝试这一点，让我们看看这段代码片段：
 
@@ -955,48 +995,50 @@ export default {
 };
 ```
 
-下图展示了 Cody 编写文档。
+下图展示了 `Cody` 编写文档。
 
 ![](img/71ed64a297b558986c99c7664b8f74d1_57_0.png)
 
-我们能够要求 Cody 为我们的 [GSAP](https://gsap.com/) 动画代码生成文档。它能够理解代码并提供关于代码如何用于在页面上制作元素动画的基本解释。这为编写全面的文档提供了一个良好的起点。
+我们能够要求 `Cody` 为我们的 [GSAP](https://gsap.com/) 动画代码生成文档。它能够理解代码并提供关于代码如何用于在页面上制作元素动画的基本解释。这为编写全面的文档提供了一个良好的起点。
 
-以下是我们从 Cody 得到的响应，为我们的 gsap.js 文件编写文档：
+以下是我们从 `Cody` 得到的响应，为我们的 `gsap.js` 文件编写文档：
 
-此文件导出一个包含创建 GSAP 动画方法的对象。
+此文件导出一个包含创建 `GSAP` 动画方法的对象。
 
-它从 GSAP 库导入 gsap 以使用其时间线和动画方法。
+它从 `GSAP` 库导入 `gsap` 以使用其时间线和动画方法。
 
 ### 方法
 
 **gsapClass**
 
-- 返回导入的 gsap 实例。
+- 返回导入的 `gsap` 实例。
 
 **randomMovement1**
 
-- 创建一个具有无限重复和 yoyo 效果的 GSAP 时间线。
+- 创建一个具有无限重复和 `yoyo` 效果的 `GSAP` 时间线。
+
 - 通过以随机模式水平和垂直平移提供的元素来制作动画。
 
 **randomMovement2**
 
-- 创建一个具有无限重复和 yoyo 效果的 GSAP 时间线。
-- 通过以与 randomMovement1 不同的随机模式水平和垂直平移提供的元素来制作动画。
+- 创建一个具有无限重复和 `yoyo` 效果的 `GSAP` 时间线。
+
+- 通过以与 `randomMovement1` 不同的随机模式水平和垂直平移提供的元素来制作动画。
 
 方法 `randomMovement1` 和 `randomMovement2` 可以通过将元素作为参数传递来以不同的随机模式制作元素动画。
 
-`gsapClass` 方法返回 gsap 实例，可用于创建其他自定义 GSAP 动画。
+`gsapClass` 方法返回 `gsap` 实例，可用于创建其他自定义 `GSAP` 动画。
 
-使用 Github Copilot，我们也可以为我们的代码生成文档。以下是我们如何做到这一点的一个示例。
+使用 `Github Copilot`，我们也可以为我们的代码生成文档。以下是我们如何做到这一点的一个示例。
 
-Copilot 能够理解代码并提供其功能的基本解释。这为编写全面的文档提供了一个良好的起点。
+`Copilot` 能够理解代码并提供其功能的基本解释。这为编写全面的文档提供了一个良好的起点。
 
 ## 总结
 
 借助提供自动化日常任务、调试代码块、指出问题、建议可能的解决方案、帮助浏览代码库、提供代码片段以及函数名和注释、准备文档以及将代码翻译成不同语言等功能的 AI 工具，开发者可以节省大量时间，从而专注于工作中更重要（也更有趣）的方面，例如学习和构建。AI 工具提供的所有这些好处都带来了效率的提升。
 
-考虑到 AI 工具的发展速度以及它们被纳入开发者工作流程的速度，可以肯定地说它们将长期存在。目前还有其他令人兴奋的新型 AI 产品即将推出，例如 [Copilot for Pull Requests](https://github.com/features/copilot#copilot-for-pull-requests)，它旨在帮助我们更好地编写 PR 描述、进行审查和合并。
+考虑到 AI 工具的发展速度以及它们被纳入开发者工作流程的速度，可以肯定地说它们将长期存在。目前还有其他令人兴奋的新型 AI 产品即将推出，例如 [Copilot for Pull Requests](https://github.com/features/copilot#copilot-for-pull-requests)，它旨在帮助我们更好地编写 `PR` 描述、进行审查和合并。
 
-在这些教程中，我们探讨了通过结对编程将 AI 工具集成到开发工作流程中的一些好处。我们还通过实际例子了解了如何在结对编程环境中使用 GitHub Copilot 和 Cody 等工具。希望你现在对 AI 驱动的结对编程如何运作以及如何开始使用它有了很好的理解。
+在这些教程中，我们探讨了通过结对编程将 AI 工具集成到开发工作流程中的一些好处。我们还通过实际例子了解了如何在结对编程环境中使用 `GitHub Copilot` 和 `Cody` 等工具。希望你现在对 AI 驱动的结对编程如何运作以及如何开始使用它有了很好的理解。
 
 正如我们已经强调的，AI 并不是来取代我们的工作。相反，它是来增强我们的工具包，让我们成为更好的工程师。AI 驱动的结对编程是未来，我们应该拥抱它，成为更好的软件工程师。尝试使用这些工具，并了解更多关于它们如何增强你的结对编程体验。

@@ -1,3 +1,4 @@
+
 # 一个简单的神经注意力元学习者——蜗牛
 
 > 原文：<https://pub.towardsai.net/a-simple-neural-attentive-meta-learner-snail-1e6b1d487623?source=collection_archive---------0----------------------->
@@ -6,7 +7,7 @@
 
 一只攀爬的蜗牛试图看看外面的世界|来源:Pinterest
 
-## 潜入蜗牛| [向着艾](https://towardsai.net)
+## 潜入蜗牛 | [向着艾](https://towardsai.net)
 
 # 介绍
 

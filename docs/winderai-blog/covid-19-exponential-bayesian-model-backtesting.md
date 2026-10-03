@@ -1,20 +1,21 @@
+
 # 新冠肺炎指数贝叶斯模型回测
 
 > 原文：<https://winder.ai/covid-19-exponential-bayesian-model-backtesting/>
 
 这款笔记本建立在[指数贝叶斯模型](https://winder.ai/covid-19-exponential-bayesian-model/)之上，实现简单的回溯测试。这里的想法是保留数据，训练模型，并查看模型能够预测这些结果的程度。
 
-新冠肺炎研究
+## 新冠肺炎研究
 
 以下是本系列中其他新冠肺炎文章的链接列表。
 
-*   [新冠肺炎回应:雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
-*   [新冠肺炎指数贝叶斯模型](https://winder.ai/covid-19-exponential-bayesian-model/)
-*   [新冠肺炎逻辑斯谛贝叶斯模型](https://winder.ai/covid-19-logistic-bayesian-model/)
-*   [新冠肺炎分层贝叶斯逻辑模型与 pymc3](https://winder.ai/covid-19-hierarchical-bayesian-logistic-model-with-pymc3/)
-*   [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
+* [新冠肺炎回应:雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
+* [新冠肺炎指数贝叶斯模型](https://winder.ai/covid-19-exponential-bayesian-model/)
+* [新冠肺炎逻辑斯谛贝叶斯模型](https://winder.ai/covid-19-logistic-bayesian-model/)
+* [新冠肺炎分层贝叶斯逻辑模型与 pymc3](https://winder.ai/covid-19-hierarchical-bayesian-logistic-model-with-pymc3/)
+* [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
 
-好的模型应该是准确的(产生相同的价值)。
+好的模型应该是准确的（产生相同的价值）。
 
 ## 初始化和导入
 
@@ -41,7 +42,7 @@ country_cumsum = country[["cases", "deaths"]].cumsum().set_index(country["date"]
 country_cumsum = country_cumsum[country_cumsum["cases"] >= 100]
 
 country = "United_Kingdom"
-days_since_100 = range(len(country_cumsum)) 
+days_since_100 = range(len(country_cumsum))
 ```
 
 ## 创建模型
@@ -52,7 +53,7 @@ days_since_100 = range(len(country_cumsum))
 
 您可以创建一个模型，根据训练数据对其进行训练，然后用维持数据交换原始数据，并生成后验预测。
 
-或者，您可以构建一个工厂(模型生成函数)并用不同的数据调用它两次。我选择了这个选项。下面我在建工厂。
+或者，您可以构建一个工厂（模型生成函数）并用不同的数据调用它两次。我选择了这个选项。下面我在建工厂。
 
 ```py
 def model_factory(country: str, x: np.ndarray, y: np.ndarray):
@@ -74,7 +75,7 @@ def model_factory(country: str, x: np.ndarray, y: np.ndarray):
 
     # Likelihood - Counts here, so poission or negative binomial. Causes issues. Lognormal tends to work better?
     pm.Lognormal(country, mu=np.log(growth), sigma=eps, observed=confirmed_cases)
-  return model 
+  return model
 ```
 
 现在生成维持数据。一开始很简单。可以使用交叉验证。
@@ -83,7 +84,7 @@ def model_factory(country: str, x: np.ndarray, y: np.ndarray):
 train_x = days_since_100[:-5]
 train_y = country_cumsum["cases"].astype('float64').values[:-5]
 hold_out_x = days_since_100[-5:]
-hold_out_y = country_cumsum["cases"].astype('float64').values[-5:] 
+hold_out_y = country_cumsum["cases"].astype('float64').values[-5:]
 ```
 
 ```py
@@ -97,7 +98,7 @@ with model_factory(country, train_x, train_y) as model:
     ax.plot(train_x, ppc[country].T, ".k", alpha=0.05)
     ax.plot(train_x, train_y, color="r")
     ax.set_yscale("log")
-    ax.set(xlabel="Date", ylabel="Confirmed Cases", title=f"{country} - Posterior predictive on the training set") 
+    ax.set(xlabel="Date", ylabel="Confirmed Cases", title=f"{country} - Posterior predictive on the training set")
 ```
 
 ```py
@@ -109,7 +110,7 @@ Sampling chain 0, 0 divergences: 100%|██████████| 1000/1000 
 Sampling chain 1, 0 divergences: 100%|██████████| 1000/1000 [00:02<00:00, 396.03it/s]
 The acceptance probability does not match the target. It is 0.9004074282186247, but should be close to 0.8\. Try to increase the number of tuning steps.
 The acceptance probability does not match the target. It is 0.9205165224709694, but should be close to 0.8\. Try to increase the number of tuning steps.
-100%|██████████| 1000/1000 [00:10<00:00, 95.17it/s] 
+100%|██████████| 1000/1000 [00:10<00:00, 95.17it/s]
 ```
 
 ![](img/235d610e7d9c3b75825fc2229ae0c0fb.png)![](img/f6b9cfa89e930ac41219759f7a0fec27.png)![](img/aea6db781404741240c0944a367c39ae.png)
@@ -122,34 +123,34 @@ with model_factory(country, hold_out_x, hold_out_y) as test_model:
     ax.plot(hold_out_x, ppc[country].T, ".k", alpha=0.05)
     ax.plot(hold_out_x, hold_out_y, color="r")
     ax.set_yscale("log")
-    ax.set(xlabel="Date", ylabel="Confirmed Cases", title=f"{country} - Posterior predictive on the holdout set") 
+    ax.set(xlabel="Date", ylabel="Confirmed Cases", title=f"{country} - Posterior predictive on the holdout set")
 ```
 
 ```py
-100%|██████████| 1000/1000 [00:10<00:00, 93.44it/s] 
+100%|██████████| 1000/1000 [00:10<00:00, 93.44it/s]
 ```
 
 ![](img/1881aa0d6d0009fb9a974857a92980de.png)
 
 你可以在上面看到预测超过了观察。有道理。这是一个指数模型。它不能永远继续下去。
 
-记住，在贝叶斯模型中，输出是一个概率分布。MCMC 程序已经多次从该分布中采样(每个点)。
+记住，在贝叶斯模型中，输出是一个概率分布。MCMC 程序已经多次从该分布中采样（每个点）。
 
 一个预测，如果你真的想要的话，就是这个分布的最大可能性。现在，让我只使用平均值。我们也可以用同样的方法得到置信界限。
 
 ```py
 # Generate the predicted number of cases (assuming normally distributed on the output)
 predicted_cases = ppc[country].mean(axis=0).round()
-print(predicted_cases) 
+print(predicted_cases)
 ```
 
 ```py
-[ 54159\.  66867\.  82414\. 102269\. 126764.] 
+[ 54159\.  66867\.  82414\. 102269\. 126764.]
 ```
 
 ## 预测误差
 
-从简单开始。误差是预测值(MC 估计值的平均值——注:假设为高斯型)和 1 天和 5 天的实际数据之间的差异。
+从简单开始。误差是预测值（MC 估计值的平均值——注：假设为高斯型）和 1 天和 5 天的实际数据之间的差异。
 
 误差应为 0 例和 0%。正值/百分比意味着我们高估了。
 
@@ -163,30 +164,30 @@ def print_errors(actuals, predictions):
     err = error(act, pred)
     print(f"{n}-day cumulative prediction error: {err} cases ({100 * err / act:.1f} %)")
 
-print_errors(hold_out_y, predicted_cases) 
+print_errors(hold_out_y, predicted_cases)
 ```
 
 ```py
 1-day cumulative prediction error: 20441.0 cases (60.6 %)
-5-day cumulative prediction error: 75156.0 cases (145.6 %) 
+5-day cumulative prediction error: 75156.0 cases (145.6 %)
 ```
 
 ## 讨论
 
 太好了。因此，现在我们有了一种方法，可以基于保留的数据产生一个简单的误差度量。
 
-有很多方法可以让事情变得更复杂:
+有很多方法可以让事情变得更复杂：
 
-*   使用随机维持(在本例中会使结果看起来更好)
-*   不同时间段的回溯测试(即不仅仅是过去 5 天，还有中间的 5 天)
-*   交叉验证(在不同的随机抵制上训练许多模型，并查看这些误差的平均值和标准偏差)
-*   使用更多国家
+* 使用随机维持（在本例中会使结果看起来更好）
+* 不同时间段的回溯测试（即不仅仅是过去 5 天，还有中间的 5 天）
+* 交叉验证（在不同的随机抵制上训练许多模型，并查看这些误差的平均值和标准偏差）
+* 使用更多国家
 
 但是很明显指数模型不太管用。因此，接下来我将使用几个国家，尝试一种新的模式。
 
 ## 预言；预测；预告
 
-顺便说一下，您可以使用相同的方法来生成未来的案例。只需传入一个新的 x 值(形状相同)
+顺便说一下，您可以使用相同的方法来生成未来的案例。只需传入一个新的 `x` 值（形状相同）
 
 ```py
 new_x = [hold_out_x[-1] + 1, hold_out_x[-1] + 5]
@@ -197,12 +198,12 @@ with model_factory(country, new_x, new_y) as test_model:
 predicted_cases = ppc[country].mean(axis=0).round()
 print("\n")
 print(f"Based upon this model, tomorrow's number of cases will be {predicted_cases[0]}. In 5 days time there will be {predicted_cases[1]} cases.")
-print("NOTE: These numbers are based upon a bad model. Don't use them!") 
+print("NOTE: These numbers are based upon a bad model. Don't use them!")
 ```
 
 ```py
 100%|██████████| 1000/1000 [00:10<00:00, 96.04it/s]
 
 Based upon this model, tomorrow's number of cases will be 157520.0\. In 5 days time there will be 375400.0 cases.
-NOTE: These numbers are based upon a bad model. Don't use them! 
+NOTE: These numbers are based upon a bad model. Don't use them!
 ```

@@ -1,3 +1,4 @@
+
 # 我如何使用 Docker 在 GPU 上训练 Rasa 2.1.x 机器人
 
 > 原文：<https://pub.towardsai.net/how-i-use-docker-to-train-rasa-2-1-x-bots-on-a-gpu-442cd9d31d67?source=collection_archive---------0----------------------->
@@ -36,7 +37,9 @@
 
 要验证您是否正确设置了所有内容，您可以运行以下命令:
 
-`docker run --gpus all --rm nvidia/cuda nvidia-smi`
+```
+docker run --gpus all --rm nvidia/cuda nvidia-smi
+```
 
 这将为您提供主机中 GPU 的详细信息的打印输出。例如，在我的机器上，它是:
 

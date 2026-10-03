@@ -1,3 +1,5 @@
+
+
 # 面向所有人的远程数据科学训练营
 
 > 原文：<https://pub.towardsai.net/remote-data-science-boot-camps-for-everyone-4e7bdb08b67e?source=collection_archive---------2----------------------->
@@ -84,3 +86,4 @@ General Assembly 提供了一个数据科学沉浸式在线训练营，价格与
 不缺少优秀的远程数据科学训练营。大多数新兵训练营的价格在 15000 美元左右，尽管你可以轻松地花费 30000 美元以上，或者低至几千美元。
 
 无论你选择哪个训练营，一定要看看结果报告，这样你就物有所值了。
+

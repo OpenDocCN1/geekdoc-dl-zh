@@ -1,10 +1,9 @@
+
 # 如何使用 OpenCV 测量网络摄像头的延迟
 
 > 原文：<https://www.dlology.com/blog/how-to-measure-the-latency-of-a-webcam-with-opencv/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/)四年零一个月前
-
-([评论](/blog/how-to-measure-the-latency-of-a-webcam-with-opencv/#disqus_thread))
+发帖人：[程维](/blog/author/Chengwei/) 四年零一个月前（[评论](/blog/how-to-measure-the-latency-of-a-webcam-with-opencv/#disqus_thread)）
 
 ![watch](img/9c6cdfc48eab393b08e646fb387e51f9.png)
 
@@ -16,7 +15,7 @@
 
 ## 潜伏期从何而来？
 
-通过调用 Python cv2 库中的 `camera.read()` 来读取网络摄像头中的一帧似乎很简单，然而，许多事情发生在幕后，这可能会引入不可预测的延迟，这在实时应用中是不可取的。
+通过调用 Python `cv2` 库中的 `camera.read()` 来读取网络摄像头中的一帧似乎很简单，然而，许多事情发生在幕后，这可能会引入不可预测的延迟，这在实时应用中是不可取的。
 
 ![pipeline](img/bda21c25d705cea230b0fcfd27d52a79.png)
 
@@ -60,10 +59,10 @@
 
 在这种情况下，可以在更具预测性的时间戳捕获图像，该时间戳可以由阻挡光电眼传感器的东西或来自计算机的实时信号触发。
 
-*   标签:
-*   [教程](/blog/tag/tutorial/)
+标签：[教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/how-to-measure-the-latency-of-a-webcam-with-opencv/&text=How%20to%20measure%20the%20latency%20of%20a%20WebCam%20with%20OpenCV) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/how-to-measure-the-latency-of-a-webcam-with-opencv/)
 
-*   [←如何免费在 TPU 上更快的执行 Keras 超参数优化 x3](/blog/how-to-perform-keras-hyperparameter-optimization-on-tpu-for-free/)
-*   [不平衡数据集的聚焦损失多类分类→](/blog/multi-class-classification-with-focal-loss-for-imbalanced-datasets/)
+[← 如何免费在 TPU 上更快的执行 Keras 超参数优化 x3](/blog/how-to-perform-keras-hyperparameter-optimization-on-tpu-for-free/)
+
+[不平衡数据集的聚焦损失多类分类→](/blog/multi-class-classification-with-focal-loss-for-imbalanced-datasets/)

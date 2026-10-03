@@ -1,8 +1,9 @@
+
 # 你能掌握一切吗？
 
 > 原文：<https://pub.towardsai.net/can-you-master-everything-a6e5721c1178?source=collection_archive---------4----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ![](img/e2fd1be2ca648e614dd78875c607ff9c.png)
 
@@ -30,7 +31,7 @@
 
 现在，什么是算法？
 
-在数学和计算机科学中，算法是定义明确的计算机可执行指令的有限序列，通常用于解决一类问题或执行计算。算法总是明确的，并被用作执行、计算、数据处理、自动推理和其他任务的规范，(来源: **Wiki**
+在数学和计算机科学中，算法是定义明确的计算机可执行指令的有限序列，通常用于解决一类问题或执行计算。算法总是明确的，并被用作执行、计算、数据处理、自动推理和其他任务的规范，(来源: **Wiki**)
 
 在机器学习中，我们有三种不同类型的学习算法
 
@@ -48,7 +49,7 @@
 
 在半监督学习中，我们将输入数据作为标记和未标记示例的混合。
 
-**机器学习算法**
+## 机器学习算法
 
 > **回归算法**
 
@@ -137,7 +138,7 @@
 *   弹性网
 *   最小角度回归
 
-**现在我们来谈谈深度学习**
+## 现在我们来谈谈深度学习
 
 ![](img/f4c8054e8c26815e3d6718e2dfc4a875.png)
 
@@ -168,7 +169,7 @@ ANN 或人工神经网络算法通常被称为简单的神经网络，ANN 是被
 *   DBM(深玻尔兹曼机)
 *   DBN(深度信念网络)
 
-> **图像/视频深度学习**
+## 图像/视频深度学习
 
 ![](img/f04ed8d7efa4403ee209c172244ddc7c.png)
 
@@ -190,7 +191,7 @@ ANN 或人工神经网络算法通常被称为简单的神经网络，ANN 是被
 *   医学图像分类
 *   物联网
 
-> **文本深度学习**
+## 文本深度学习
 
 ![](img/3a8df8fa17680fcfc6dbf186eb3522ea.png)
 
@@ -209,7 +210,7 @@ ANN 或人工神经网络算法通常被称为简单的神经网络，ANN 是被
 *   问题回答
 *   聊天机器人
 
-> **时间序列预测**
+## 时间序列预测
 
 ![](img/a0fadbd7a916bad79a6bf9eb61be1fdd.png)
 
@@ -230,9 +231,9 @@ ANN 或人工神经网络算法通常被称为简单的神经网络，ANN 是被
 *   季节性自回归综合移动平均数
 *   指数平滑法
 
-**这还没有结束，**
+## 这还没有结束
 
-像**声音处理**、**遗传算法**、**图形**、**强化学习**、 **AR、深度学习中的 VR、**这么多领域我们还没接触过
+像**声音处理**、**遗传算法**、**图形**、**强化学习**、**AR、深度学习中的 VR**、这么多领域我们还没接触过
 
 还有更多……..
 
@@ -240,26 +241,26 @@ ANN 或人工神经网络算法通常被称为简单的神经网络，ANN 是被
 
 有帮助的事情
 
-机器学习:-[https://www.coursera.org/learn/machine-learning](https://www.coursera.org/learn/machine-learning)
+机器学习:-<https://www.coursera.org/learn/machine-learning>
 
-深度学习:-[https://www.coursera.org/specializations/deep-learning](https://www.coursera.org/specializations/deep-learning)
+深度学习:-<https://www.coursera.org/specializations/deep-learning>
 
-自然语言处理:-[https://www . coursera . org/specializations/自然语言处理](https://www.coursera.org/specializations/natural-language-processing)
+自然语言处理:-<https://www.coursera.org/specializations/natural-language-processing>
 
-艾医疗:-[https://www.coursera.org/learn/ai-for-medical-diagnosis](https://www.coursera.org/learn/ai-for-medical-diagnosis)
+艾医疗:-<https://www.coursera.org/learn/ai-for-medical-diagnosis>
 
-图像/视频处理:-【https://www.pyimagesearch.com/ 
+图像/视频处理:-<https://www.pyimagesearch.com/>
 
-机器学习博客:-【https://machinelearningmastery.com/ 
+机器学习博客:-<https://machinelearningmastery.com/>
 
-我的 Youtube 频道:-[https://youtube.com/himanshutripathi](https://youtube.com/himanshutripathi)
+我的 Youtube 频道:-<https://youtube.com/himanshutripathi>
 
 暂时就这样了👏👏。下一篇文章再见。
 
-如果你觉得这篇文章有趣，有帮助，如果你从这篇文章中学到了什么，请鼓掌👏👏)**并留下反馈。**
+如果你觉得这篇文章有趣，有帮助，如果你从这篇文章中学到了什么，请鼓掌👏👏)并留下反馈。
 
-**还有，让我们在**[**Linkedin**](https://www.linkedin.com/in/iamhimanshu0/)**[**Twitter**](https://twitter.com/iam_himanshu0)**[**insta gram**](https://instagram.com/iamhimanshu0/)**[**Github**](https://github.com/iamhimanshu0)**，以及** [**脸书**](https://www.facebook.com/iamhimanshu0) **上成为朋友吧。********
+还有，让我们在 [Linkedin](https://www.linkedin.com/in/iamhimanshu0/) [Twitter](https://twitter.com/iam_himanshu0) [insta gram](https://instagram.com/iamhimanshu0) [Github](https://github.com/iamhimanshu0) ，以及 [脸书](https://www.facebook.com/iamhimanshu0) 上成为朋友吧。
 
-******在我的 YouTube 上查看更多有趣的机器学习、深度学习、数据科学项目👉:-**[**YouTube**](https://www.youtube.com/c/himanshutripathi)**(👍)******
+在我的 YouTube 上查看更多有趣的机器学习、深度学习、数据科学项目👉:- [YouTube](https://www.youtube.com/c/himanshutripathi) (👍)
 
-********感谢阅读！********
+感谢阅读！

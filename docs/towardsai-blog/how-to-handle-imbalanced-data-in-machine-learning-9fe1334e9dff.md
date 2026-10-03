@@ -1,8 +1,9 @@
+
 # 机器学习中如何处理不平衡数据
 
 > 原文：<https://pub.towardsai.net/how-to-handle-imbalanced-data-in-machine-learning-9fe1334e9dff?source=collection_archive---------0----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)，[机器学习](https://towardsai.net/p/category/machine-learning)
+## 数据科学，机器学习
 
 ## 解决分类任务时处理不平衡数据的不同方法
 
@@ -24,12 +25,12 @@
 
 以下是我们在机器学习中遇到不平衡数据的一些例子:
 
-*   欺诈检测
-*   索赔预测
-*   流失预测
-*   垃圾邮件检测
-*   异常检测
-*   异常值检测等。
+* 欺诈检测
+* 索赔预测
+* 流失预测
+* 垃圾邮件检测
+* 异常检测
+* 异常值检测等。
 
 # 处理不平衡数据
 

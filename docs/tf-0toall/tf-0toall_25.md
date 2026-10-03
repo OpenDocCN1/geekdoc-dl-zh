@@ -1,4 +1,3 @@
-# 实验 09.4 异或门 TensorBoard
 
 # 实验 09.4 异或门 TensorBoard
 
@@ -90,5 +89,5 @@ Correct:  [[ 0.]
  [ 1.]
  [ 0.]]
 Accuracy:  1.0
-''' 
+'''
 ```

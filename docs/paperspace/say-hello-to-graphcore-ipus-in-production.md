@@ -1,3 +1,4 @@
+
 # 向生产就绪的 Graphcore IPUs 问好
 
 > 原文：<https://blog.paperspace.com/say-hello-to-graphcore-ipus-in-production/>
@@ -8,7 +9,7 @@ Gradient 面向处于 ML 开发周期任何阶段的机器学习开发者。该�
 
 从今天开始，我们很高兴能够分享 Graphcore IPUs，它现在不受自由层的限制。您可以访问全系列的 IPU 系统，包括提供 5.6 千万亿次人工智能计算的 Bow Pod16。最受欢迎的功能之一是在团队工作区访问 IPUs，现在已经公开提供，因此任何组织都可以在他们支持 IPU 的模型上进行协作。
 
-要了解关于 IPUs 的更多信息，包括关于样本模型、Poplar SDK 或系统规范的信息，请访问 [Graphcore 网页](https://www.paperspace.com/graphcore)。您可以通过创建或访问您的帐户开始:
+要了解关于 IPUs 的更多信息，包括关于样本模型、Poplar SDK 或系统规范的信息，请访问 [Graphcore 网页](https://www.paperspace.com/graphcore)。您可以通过创建或访问您的帐户开始：
 
 [Get Started](https://console.paperspace.com/)
 

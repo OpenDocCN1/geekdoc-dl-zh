@@ -1,3 +1,4 @@
+
 # 2021 年前 5 大机器学习模型
 
 > 原文：<https://pub.towardsai.net/top-5-machine-learning-models-2021-1e03ce01dfe8?source=collection_archive---------1----------------------->
@@ -14,7 +15,7 @@
 
 另外，请注意，这个列表不是有序的！
 
-1.  [**deep mind nfnet**](https://towardsdatascience.com/deepmind-releases-a-new-state-of-the-art-image-classification-model-nfnets-75c0b3f37312)
+1. [**DeepMind NFNet**](https://towardsdatascience.com/deepmind-releases-a-new-state-of-the-art-image-classification-model-nfnets-75c0b3f37312)
 
 > *我们的小型模型与 ImageNet 上的 EfficientNet-B7 的测试精度相当，同时训练速度提高了 8.7 倍，我们的大型模型达到了 86.5%的最新顶级精度。*
 
@@ -38,9 +39,9 @@ Deepmind 于 2021 年 2 月发布了无规格化器网络，并获得了很多�
 
 ### NFNets 比 EfficientNets 快，而且它们不使用规范化
 
-towardsdatascience.com](https://towardsdatascience.com/deepmind-releases-a-new-state-of-the-art-image-classification-model-nfnets-75c0b3f37312) 
+towardsdatascience.com](https://towardsdatascience.com/deepmind-releases-a-new-state-of-the-art-image-classification-model-nfnets-75c0b3f37312)
 
-**2。** [**OpenAI 夹**](https://towardsdatascience.com/open-ai-clip-learning-visual-concepts-from-natural-language-supervision-d02644969278)
+2. [**OpenAI CLIP**](https://towardsdatascience.com/open-ai-clip-learning-visual-concepts-from-natural-language-supervision-d02644969278)
 
 CLIP 是一个基于转换的神经网络，它使用对比语言-图像预训练来对图像进行分类。CLIP 通过将图像分类转化为文本相似性问题来对非常广泛的图像进行分类。当前图像分类网络的问题是，它们是在固定数量的类别上训练的，CLIP 不是这样工作的，它直接从关于图像的原始文本中学习，因此它不受标签和监督的限制。
 
@@ -50,9 +51,9 @@ CLIP 是一个基于转换的神经网络，它使用对比语言-图像预训�
 
 ### 一种基于变换的神经网络，使用对比语言-图像预训练对图像进行分类
 
-towardsdatascience.com](https://towardsdatascience.com/open-ai-clip-learning-visual-concepts-from-natural-language-supervision-d02644969278) 
+towardsdatascience.com](https://towardsdatascience.com/open-ai-clip-learning-visual-concepts-from-natural-language-supervision-d02644969278)
 
-**3。** [**谷歌开关变形金刚**](https://towardsdatascience.com/google-switch-transformers-scaling-to-trillion-parameter-models-with-constant-computational-costs-806fd145923d)
+3. [**谷歌开关变形金刚**](https://towardsdatascience.com/google-switch-transformers-scaling-to-trillion-parameter-models-with-constant-computational-costs-806fd145923d)
 
 本文介绍了一种新的方法，在保持每秒浮点运算次数(ML 计算成本标准指标)的同时，大幅增加参数数量。
 
@@ -70,9 +71,9 @@ towardsdatascience.com](https://towardsdatascience.com/open-ai-clip-learning-vis
 
 ### 在强烈调整的 T5-XXL 基线(谷歌的顶级变压器)上实现了 4 倍的预训练加速。
 
-towardsdatascience.com](https://towardsdatascience.com/google-switch-transformers-scaling-to-trillion-parameter-models-with-constant-computational-costs-806fd145923d) 
+towardsdatascience.com](https://towardsdatascience.com/google-switch-transformers-scaling-to-trillion-parameter-models-with-constant-computational-costs-806fd145923d)
 
-**4。**[**deep mind alpha fold 2**](https://towardsdatascience.com/deepmind-alphafold2-highly-accurate-protein-structure-prediction-7ef0946f60c0)
+4. [**DeepMind AlphaFold2**](https://towardsdatascience.com/deepmind-alphafold2-highly-accurate-protein-structure-prediction-7ef0946f60c0)
 
 这可能是我今年最喜欢的模型，因为我是药物发现和医疗领域深度学习的忠实粉丝。AlphaFold2 是深度思维为解决蛋白质折叠问题而构建的高级模型。蛋白质折叠问题是生物信息学领域最大的问题之一，如果你想了解更多，请点击这里查看我的文章[。](https://ai.plainenglish.io/what-solving-the-protein-folding-problem-actually-means-a94ee2121a98)
 
@@ -82,27 +83,29 @@ AlphaFold2 是一个非常复杂的模型，有很多细节和技巧，如果你
 
 ### 深入研究 AlphaFold2 的文章，它是如何工作的，为什么，以及一切
 
-towardsdatascience.com](https://towardsdatascience.com/deepmind-alphafold2-highly-accurate-protein-structure-prediction-7ef0946f60c0) 
+towardsdatascience.com](https://towardsdatascience.com/deepmind-alphafold2-highly-accurate-protein-structure-prediction-7ef0946f60c0)
 
-**5。**[**Google efficient net v2**](https://towardsdatascience.com/google-releases-efficientnetv2-a-smaller-faster-and-better-efficientnet-673a77bdd43c)
+5. [**Google EfficientNetV2**](https://towardsdatascience.com/google-releases-efficientnetv2-a-smaller-faster-and-better-efficientnet-673a77bdd43c)
 
 高效网络在图像识别任务中非常流行。今年，谷歌发布了第二个版本，其性能略高于最先进的图像模型，而训练速度是 5-10 倍。这是今年一个值得注意的论文模式，相当多的论文关注于更快地训练模型，而不是获得更高的性能。此外，我认为相当多的论文集中在基于图像的问题上。
 
 EfficientNetV2 中使用的一个有趣的技术是渐进式学习，这意味着尽管训练开始时图像尺寸最初很小，但它们的尺寸会逐渐增加。这种解决方案源于这样一个事实，即 EfficientNets 的训练速度在高图像大小时开始受到影响。
 
-[](https://towardsdatascience.com/google-releases-efficientnetv2-a-smaller-faster-and-better-efficientnet-673a77bdd43c) [## 谷歌发布 efficient net v2——一个更小、更快、更高效的网络
+[](https://towardsdatascience.com/google-releases-efficientnetv2-a-smaller-faster-and-better-efficientnet-673a77bdd43c) [## 谷歌发布 EfficientNetV2——一个更小、更快、更高效的网络
 
 ### 与最先进的技术相比，性能更高，同时训练速度提高 5-10 倍
 
-towardsdatascience.com](https://towardsdatascience.com/google-releases-efficientnetv2-a-smaller-faster-and-better-efficientnet-673a77bdd43c) 
+towardsdatascience.com](https://towardsdatascience.com/google-releases-efficientnetv2-a-smaller-faster-and-better-efficientnet-673a77bdd43c)
 
 ## 荣誉奖:
 
-*   [**谷歌 MLP 混合器**](https://towardsdatascience.com/google-releases-mlp-mixer-an-all-mlp-architecture-for-vision-824fac3e788c) **:** 使用简单多层感知器的高性能图像模型
-*   [**变焦距网络**](https://towardsdatascience.com/varifocalnet-vf-net-new-state-of-the-art-object-detection-network-a1d54e0f7c1e) **:** 一个强大的对象检测模型，实现了与 YoloV5 相似或更高的性能
-*   [**open ai DALL-E**](https://openai.com/blog/dall-e/)**:**一个有趣的从文本创建图像的模型
+* [**谷歌 MLP 混合器**](https://towardsdatascience.com/google-releases-mlp-mixer-an-all-mlp-architecture-for-vision-824fac3e788c) **:** 使用简单多层感知器的高性能图像模型
 
-## **结论**
+* [**变焦距网络**](https://towardsdatascience.com/varifocalnet-vf-net-new-state-of-the-art-object-detection-network-a1d54e0f7c1e) **:** 一个强大的对象检测模型，实现了与 YoloV5 相似或更高的性能
+
+* [**OpenAI DALL-E**](https://openai.com/blog/dall-e/)**:**一个有趣的从文本创建图像的模型
+
+## 结论
 
 我知道这些型号中的大多数都是由大公司发布的，我很确定还有其他在 2021 年发布的伟大型号没有被列入这个列表，只是因为它们没有那么受欢迎，没有达到更多的观众。令人难过的事实是，这些大公司的报纸总会有更大的影响力。只是说，我只是因为这些模型是大公司发布的而没有提到它们，我实际上是看了论文并在中型帖子中解释了它们。如果你有任何其他伟大的论文，请务必在下面的评论中留下它们！(当然，我已经错过了一些好的)
 

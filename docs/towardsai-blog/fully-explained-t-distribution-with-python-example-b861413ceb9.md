@@ -1,3 +1,4 @@
+
 # 用 Python 例子充分解释了 t 分布
 
 > 原文：<https://pub.towardsai.net/fully-explained-t-distribution-with-python-example-b861413ceb9?source=collection_archive---------0----------------------->
@@ -32,12 +33,10 @@ t 分布看起来或多或少像一个标准的正态分布，但它有更重的
 
 例如，如果我们需要查看印度女性的平均工资，我们决定抽取 100 名女性作为样本。有两种方法可以取样。
 
-*   方式一:这 100 名女性中，90 名女性来自德里，10 名女性来自孟买。
-*   方式 2:在这 100 名妇女中，每 4 名妇女属于该国的每个州。
+*   方式一：这 100 名女性中，90 名女性来自德里，10 名女性来自孟买。
+*   方式二：在这 100 名妇女中，每 4 名妇女属于该国的每个州。
 
-你认为哪个样本更能代表这个国家的女性？如果你的答案是“第二”，
-
-你是正确的。
+你认为哪个样本更能代表这个国家的女性？如果你的答案是“第二”，你是正确的。
 
 在第一个案例中，所有的女性都来自德里和孟买，这两个地方都是发达国家，都有职业女性。但是这个样本没有考虑到大多数女性不工作的州！或者女性工资很低的地方！所以，第一个样本不能代表这个国家的妇女。
 
@@ -49,15 +48,15 @@ t 分布看起来或多或少像一个标准的正态分布，但它有更重的
 
 **T** = (X — μ) / [ s/√(n) ]
 
-Z 统计使用总体标准差来计算 Z 得分。但是，并不总是有可能知道总体标准差，这就是 T 统计发挥作用的地方。它使用“s ”,即样本的标准偏差，而不是总体的标准偏差。
+Z 统计使用总体标准差来计算 Z 得分。但是，并不总是有可能知道总体标准差，这就是 T 统计发挥作用的地方。它使用“s”，即样本的标准偏差，而不是总体的标准偏差。
 
 T-statistic 也使用自由度，它通常等于比样本量小 1。
 
-正如标准正态分布有一个与之关联的 Z 表一样，T 分布也有一个与之关联的 T 表。尽管对于大于 30°的自由度，两个表给出了相同的结果。
+正如标准正态分布有一个与之关联的 Z 表一样，T 分布也有一个与之关联的 T 表。尽管对于大于 30 的自由度，两个表给出了相同的结果。
 
 自由度也会影响 t 分布曲线的形状。我们将通过一个例子来了解它。让我们试着画出两个自由度不同的 t 分布，看看有什么不同。
 
-```
+```python
 import numpy as np
 import matplotlib.pylot as plt
 from scipy import stats
@@ -65,14 +64,16 @@ from scipy import stats
 
 现在，我们可以给我们的分布范围
 
-```
+```python
 x = np.arange(-4,4,0.1)
 ```
 
 现在，我们将绘制 t 分布图
 
-```
-firstT = stats.t.pdf(x,1)secondT = stats.t.pdf(x,30)plt.plot(x, firstT, x, secondT)
+```python
+firstT = stats.t.pdf(x,1)
+secondT = stats.t.pdf(x,30)
+plt.plot(x, firstT, x, secondT)
 ```
 
 ![](img/fed95ebd590b3218182712ce7ef1c606.png)
@@ -85,12 +86,22 @@ firstT = stats.t.pdf(x,1)secondT = stats.t.pdf(x,30)plt.plot(x, firstT, x, secon
 
 # 推荐文章
 
-[1。NLP —零到英雄与 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
-2。 [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)3 .[Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
-4。[为什么 LSTM 在深度学习方面比 RNN 更有用？](/deep-learning-88e218b74a14?source=friends_link&sk=540bf9088d31859d50dbddab7524ba35)
-5。[神经网络:递归神经网络的兴起](/neural-networks-the-rise-of-recurrent-neural-networks-df740252da88?source=friends_link&sk=6844935e3de14e478ce00f0b22e419eb)
-6。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
-7 全面讲解了线性回归。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
-充分解释了 Logistic 回归 8。[concat()、merge()和 join()与 Python](/differences-between-concat-merge-and-join-with-python-1a6541abc08d?source=friends_link&sk=3b37b694fb90db16275059ea752fc16a)
-的区别 9。[与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)
-10。[机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)
+1. [NLP —零到英雄与 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
+
+2. [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
+
+3. [Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
+
+4. [为什么 LSTM 在深度学习方面比 RNN 更有用？](/deep-learning-88e218b74a14?source=friends_link&sk=540bf9088d31859d50dbddab7524ba35)
+
+5. [神经网络：递归神经网络的兴起](/neural-networks-the-rise-of-recurrent-neural-networks-df740252da88?source=friends_link&sk=6844935e3de14e478ce00f0b22e419eb)
+
+6. [用 Python 全面讲解了线性回归](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+
+7. [用 Python 充分解释了 Logistic 回归](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+
+8. [concat()、merge()和 join()与 Python 的区别](/differences-between-concat-merge-and-join-with-python-1a6541abc08d?source=friends_link&sk=3b37b694fb90db16275059ea752fc16a)
+
+9. [与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)
+
+10. [机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)

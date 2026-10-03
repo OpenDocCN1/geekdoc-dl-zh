@@ -1,16 +1,18 @@
+
+
 # 检索增强生成系统的实践方法
 
 > 原文：[`mallahyari.github.io/rag-ebook/index.html`](https://mallahyari.github.io/rag-ebook/index.html)
 
-作者
+**作者**
 
 Mehdi Allahyari, Angelina Yang
 
-出版
+**出版**
 
 2023 年 11 月 1 日
 
-# 前言
+## 前言
 
 ![](img/356f7b2dad05044eec49e89d9ee8f6b0.png "《检索增强生成系统实用方法》")
 
@@ -21,3 +23,4 @@ Mehdi Allahyari, Angelina Yang
 在我们的探索核心，我们将利用“*与你的 PDF 文档聊天*”这一流行的真实世界用例来了解 RAG。无论你是经验丰富的 AI 从业者还是好奇的学习者，这些章节中的实用指导和动手示例旨在赋予你充分利用 RAG 系统全部潜力的能力。
 
 一起，我们踏上掌握检索增强生成（Retrieval-Augmented Generation）艺术、发现解决复杂问题的创新方法，并最终改变我们与人工智能系统互动方式的旅程。加入我们的探索之旅，一起探索实用的 RAG 应用，让我们深入探索人工智能未来的变革之旅。
+

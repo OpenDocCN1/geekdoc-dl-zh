@@ -1,3 +1,5 @@
+
+
 # 对比表示学习
 
 > 原文：[`lilianweng.github.io/posts/2021-05-31-contrastive/`](https://lilianweng.github.io/posts/2021-05-31-contrastive/)
@@ -126,7 +128,16 @@ $$ \mathcal{L}_\text{snn} = -\frac{1}{B}\sum_{i=1}^B \log \frac{\sum_{i\neq j, y
 
 为了学习一个编码器 $f(\mathbf{x})$ 来学习一个 *L2-归一化特征向量*，对比学习的目标是：
 
-$$ \begin{aligned} \mathcal{L}_\text{contrastive} &= \mathbb{E}_{(\mathbf{x},\mathbf{x}^+)\sim p_\texttt{pos}, \{\mathbf{x}^-_i\}^M_{i=1} \overset{\text{i.i.d}}{\sim} p_\texttt{data} } \Big[ -\log\frac{\exp(f(\mathbf{x})^\top f(\mathbf{x}^+) / \tau)}{ \exp(f(\mathbf{x})^\top f(\mathbf{x}^+) / \tau) + \sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{x}_i^-) / \tau)} \Big] & \\ &\approx \mathbb{E}_{(\mathbf{x},\mathbf{x}^+)\sim p_\texttt{pos}, \{\mathbf{x}^-_i\}^M_{i=1} \overset{\text{i.i.d}}{\sim} p_\texttt{data} }\Big[ - f(\mathbf{x})^\top f(\mathbf{x}^+) / \tau + \log\big(\sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{x}_i^-) / \tau)\big) \Big] & \scriptstyle{\text{; 假设无限负样本}} \\ &= -\frac{1}{\tau}\mathbb{E}_{(\mathbf{x},\mathbf{x}^+)\sim p_\texttt{pos}}f(\mathbf{x})^\top f(\mathbf{x}^+) + \mathbb{E}_{ \mathbf{x} \sim p_\texttt{data}} \Big[ \log \mathbb{E}_{\mathbf{x}^- \sim p_\texttt{data}} \big[ \sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{x}_i^-) / \tau)\big] \Big] & \end{aligned} $$
+
+
+
+$$
+\begin{aligned} 
+\mathcal{L}_\text{contrastive} &= \mathbb{E}_{(\mathbf{x},\mathbf{x}^+)\sim p_\texttt{pos}, \{\mathbf{x}^-_i\}^M_{i=1} \overset{\text{i.i.d}}{\sim} p_\texttt{data} } \Big[ -\log\frac{\exp(f(\mathbf{x})^\top f(\mathbf{x}^+) / \tau)}{ \exp(f(\mathbf{x})^\top f(\mathbf{x}^+) / \tau) + \sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{x}_i^-) / \tau)} \Big] & \\ 
+&\approx \mathbb{E}_{(\mathbf{x},\mathbf{x}^+)\sim p_\texttt{pos}, \{\mathbf{x}^-_i\}^M_{i=1} \overset{\text{i.i.d}}{\sim} p_\texttt{data} }\Big[ - f(\mathbf{x})^\top f(\mathbf{x}^+) / \tau + \log\big(\sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{x}_i^-) / \tau)\big) \Big] & \scriptstyle{\text{; 假设无限负样本}} \\ 
+&= -\frac{1}{\tau}\mathbb{E}_{(\mathbf{x},\mathbf{x}^+)\sim p_\texttt{pos}}f(\mathbf{x})^\top f(\mathbf{x}^+) + \mathbb{E}_{ \mathbf{x} \sim p_\texttt{data}} \Big[ \log \mathbb{E}_{\mathbf{x}^- \sim p_\texttt{data}} \big[ \sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{x}_i^-) / \tau)\big] \Big] & 
+\end{aligned}
+$$
 
 # 关键要素
 
@@ -140,7 +151,7 @@ $$ \begin{aligned} \mathcal{L}_\text{contrastive} &= \mathbb{E}_{(\mathbf{x},\ma
 
 ## 艰难负样本挖掘
 
-艰难负样本应该与锚定样本具有不同的标签，但嵌入特征与锚定嵌入非常接近。在监督数据集中访问地面真实标签时，很容易识别任务特定的艰难负样本。例如，在学习句子嵌入时，我们可以将在 NLI 数据集中标记为“矛盾”的句子对视为艰难负对（例如 SimCSE，或使用 BM25 返回的最匹配关键字的前几个错误候选作为艰难负样本（[DPR](https://lilianweng.github.io/posts/2020-10-29-odqa/#DPR); [Karpukhin et al., 2020](https://arxiv.org/abs/2004.04906))）。
+艰难负样本应该与锚定样本具有不同的标签，但嵌入特征与锚定嵌入非常接近。在监督数据集中访问地面真实标签时，很容易识别任务特定的艰难负样本。例如，在学习句子嵌入时，我们可以将在 NLI 数据集中标记为“矛盾”的句子对视为艰难负对（例如 SimCSE，或使用 BM25 返回的最匹配关键字的前几个错误候选作为艰难负样本（[DPR](https://lilianweng.github.io/posts/2020-10-29-odqa/#DPR); [Karpukhin et al., 2020](https://arxiv.org/abs/2004.04906)））。
 
 然而，当我们希望保持无监督时，进行艰难负样本挖掘变得棘手。增加训练批量大小或内存库大小隐含地引入更多艰难负样本，但这会导致大内存使用量的沉重负担。
 
@@ -148,41 +159,57 @@ $$ \begin{aligned} \mathcal{L}_\text{contrastive} &= \mathbb{E}_{(\mathbf{x},\ma
 
 ![](img/02f9ea544635b53eeeafc5f42b3e7f73.png)
 
-图 3. 对比学习中指的假负样本的采样偏差可能导致性能大幅下降。（图片来源：[Chuang 等人，2020](https://arxiv.org/abs/2007.00224))
+图 3. 对比学习中指的假负样本的采样偏差可能导致性能大幅下降。（图片来源：[Chuang 等人，2020](https://arxiv.org/abs/2007.00224)）
 
-让我们假设锚定类$c$的概率是均匀的$\rho(c)=\eta^+$，观察到不同类的概率为$\eta^- = 1-\eta^+$。
+让我们假设锚定类`c`的概率是均匀的`ρ(c)=η^+`，观察到不同类的概率为`η^- = 1-η^+`。
 
-+   观察到$\mathbf{x}$的正例的概率为$p^+_x(\mathbf{x}’)=p(\mathbf{x}’\vert \mathbf{h}_{x’}=\mathbf{h}_x)$；
++ 观察到`x`的正例的概率为`p^+_x(x')=p(x'|h_{x'}=h_x)`；
++ 获取`x`的负样本的概率为`p^-_x(x')=p(x'|h_{x'}≠h_x)`。
 
-+   获取$\mathbf{x}$的负样本的概率为$p^-_x(\mathbf{x}’)=p(\mathbf{x}’\vert \mathbf{h}_{x’}\neq\mathbf{h}_x)$。
+当我们对`x^-`进行采样时，我们无法访问真实的`p^-_x(x^-)`，因此`x^-`可能以概率`η^+`从（不希望的）锚定类`c`中采样。实际采样数据分布变为：
 
-当我们对$\mathbf{x}^-$进行采样时，我们无法访问真实的$p^-_x(\mathbf{x}^-)$，因此$\mathbf{x}^-$可能以概率$\eta^+$从（不希望的）锚定类$c$中采样。实际采样数据分布变为：
+$$
+p(\mathbf{x}') = \eta^+ p^+_x(\mathbf{x}') + \eta^- p_x^-(\mathbf{x}')
+$$
 
-$$ p(\mathbf{x}') = \eta^+ p^+_x(\mathbf{x}') + \eta^- p_x^-(\mathbf{x}') $$
+因此，我们可以使用 `p^-_x(x') = (p(x') - η^+ p^+_x(x'))/η^-` 来采样 `x^-` 来去偏差损失。通过从 `p` 中采样 `N` 个样本 `{u_i}^N_{i=1}` 和从 `p^+_x` 中采样 `M` 个样本 `{v_i}_{i=1}^M`，我们可以估计对比学习损失中分母中第二项 `E_{x^-~p^-_x}[exp(f(x)^T f(x^-))]` 的期望：
 
-因此，我们可以使用 $p^-_x(\mathbf{x}’) = (p(\mathbf{x}’) - \eta^+ p^+_x(\mathbf{x}’))/\eta^-$ 来采样 $\mathbf{x}^-$ 来去偏差损失。通过从 $p$ 中采样 $N$ 个样本 $\{\mathbf{u}_i\}^N_{i=1}$ 和从 $p^+_x$ 中采样 $M$ 个样本 $\{ \mathbf{v}_i \}_{i=1}^M$，我们可以估计对比学习损失中分母中第二项 $\mathbb{E}_{\mathbf{x}^-\sim p^-_x}[\exp(f(\mathbf{x})^\top f(\mathbf{x}^-))]$ 的期望：
+$$
+g(\mathbf{x}, \{\mathbf{u}_i\}^N_{i=1}, \{\mathbf{v}_i\}_{i=1}^M) = \max\Big\{ \frac{1}{\eta^-}\Big( \frac{1}{N}\sum_{i=1}^N \exp(f(\mathbf{x})^\top f(\mathbf{u}_i)) - \frac{\eta^+}{M}\sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{v}_i)) \Big), \exp(-1/\tau) \Big\}
+$$
 
-$$ g(\mathbf{x}, \{\mathbf{u}_i\}^N_{i=1}, \{\mathbf{v}_i\}_{i=1}^M) = \max\Big\{ \frac{1}{\eta^-}\Big( \frac{1}{N}\sum_{i=1}^N \exp(f(\mathbf{x})^\top f(\mathbf{u}_i)) - \frac{\eta^+}{M}\sum_{i=1}^M \exp(f(\mathbf{x})^\top f(\mathbf{v}_i)) \Big), \exp(-1/\tau) \Big\} $$
-
-其中 $\tau$ 是温度，$\exp(-1/\tau)$ 是 $\mathbb{E}_{\mathbf{x}^-\sim p^-_x}[\exp(f(\mathbf{x})^\top f(\mathbf{x}^-))]$ 的理论下界。
+其中 `τ` 是温度，`exp(-1/τ)` 是 `E_{x^-~p^-_x}[exp(f(x)^T f(x^-))]` 的理论下界。
 
 最终的去偏差对比损失如下：
 
-$$ \mathcal{L}^{N,M}_\text{debias}(f) = \mathbb{E}_{\mathbf{x},\{\mathbf{u}_i\}^N_{i=1}\sim p;\;\mathbf{x}^+, \{\mathbf{v}_i\}_{i=1}^M\sim p^+} \Big[ -\log\frac{\exp(f(\mathbf{x})^\top f(\mathbf{x}^+)}{\exp(f(\mathbf{x})^\top f(\mathbf{x}^+) + N g(x,\{\mathbf{u}_i\}^N_{i=1}, \{\mathbf{v}_i\}_{i=1}^M)} \Big] $$![](img/7961e04d78b6ddbb5bf9f29106b3aa11.png)
+$$
+\mathcal{L}^{N,M}_\text{debias}(f) = \mathbb{E}_{\mathbf{x},\{\mathbf{u}_i\}^N_{i=1}\sim p;\;\mathbf{x}^+, \{\mathbf{v}_i\}_{i=1}^M\sim p^+} \Big[ -\log\frac{\exp(f(\mathbf{x})^\top f(\mathbf{x}^+)}{\exp(f(\mathbf{x})^\top f(\mathbf{x}^+) + N g(x,\{\mathbf{u}_i\}^N_{i=1}, \{\mathbf{v}_i\}_{i=1}^M)} \Big]
+$$
 
-图 4\. 使用去偏差对比学习学习到的表示的 t-SNE 可视化。（图片来源：[Chuang et al., 2020](https://arxiv.org/abs/2007.00224)）
+![](img/7961e04d78b6ddbb5bf9f29106b3aa11.png)
 
-在上述注释之后，[Robinson et al. (2021)](https://arxiv.org/abs/2010.04592) 修改了采样概率，通过增加概率 $p^-_x(x’)$ 的权重，使其与锚定样本的相似性成正比，新的采样概率 $q_\beta(x^-)$ 为：
+图 4. 使用去偏差对比学习学习到的表示的 t-SNE 可视化。（图片来源：[Chuang et al., 2020](https://arxiv.org/abs/2007.00224)）
 
-$$ q_\beta(\mathbf{x}^-) \propto \exp(\beta f(\mathbf{x})^\top f(\mathbf{x}^-)) \cdot p(\mathbf{x}^-) $$
+在上述注释之后，[Robinson et al. (2021)](https://arxiv.org/abs/2010.04592) 修改了采样概率，通过增加概率 `p^-_x(x')` 的权重，使其与锚定样本的相似性成正比，新的采样概率 `q_β(x^-)` 为：
 
-其中 $\beta$ 是一个需要调整的超参数。
+$$
+q_\beta(\mathbf{x}^-) \propto \exp(\beta f(\mathbf{x})^\top f(\mathbf{x}^-)) \cdot p(\mathbf{x}^-)
+$$
 
-我们可以使用重要性采样来估计分母中的第二项 $\mathbb{E}_{\mathbf{x}^- \sim q_\beta} [\exp(f(\mathbf{x})^\top f(\mathbf{x}^-))]$，其中分区函数 $Z_\beta, Z^+_\beta$ 都可以通过经验估计。
+其中 `β` 是一个需要调整的超参数。
 
-$$ \begin{aligned} \mathbb{E}_{\mathbf{u} \sim q_\beta} [\exp(f(\mathbf{x})^\top f(\mathbf{u}))] &= \mathbb{E}_{\mathbf{u} \sim p} [\frac{q_\beta}{p}\exp(f(\mathbf{x})^\top f(\mathbf{u}))] = \mathbb{E}_{\mathbf{u} \sim p} [\frac{1}{Z_\beta}\exp((\beta + 1)f(\mathbf{x})^\top f(\mathbf{u}))] \\ \mathbb{E}_{\mathbf{v} \sim q^+_\beta} [\exp(f(\mathbf{x})^\top f(\mathbf{v}))] &= \mathbb{E}_{\mathbf{v} \sim p^+} [\frac{q^+_\beta}{p}\exp(f(\mathbf{x})^\top f(\mathbf{v}))] = \mathbb{E}_{\mathbf{v} \sim p} [\frac{1}{Z^+_\beta}\exp((\beta + 1)f(\mathbf{x})^\top f(\mathbf{v}))] \end{aligned} $$![](img/2d8bab336b6d9bdf145e710b8e36ecb5.png)
+我们可以使用重要性采样来估计分母中的第二项 `E_{x^- ~ q_β} [exp(f(x)^T f(x^-))]`，其中分区函数 `Z_β, Z^+_β` 都可以通过经验估计。
 
-图 5\. 计算 NCE 损失、去偏差对比损失和硬负样本目标的伪代码，当设置 $M=1$ 时。（图片来源：[Robinson et al., 2021](https://arxiv.org/abs/2010.04592)）
+$$
+\begin{aligned} 
+\mathbb{E}_{\mathbf{u} \sim q_\beta} [\exp(f(\mathbf{x})^\top f(\mathbf{u}))] &= \mathbb{E}_{\mathbf{u} \sim p} [\frac{q_\beta}{p}\exp(f(\mathbf{x})^\top f(\mathbf{u}))] = \mathbb{E}_{\mathbf{u} \sim p} [\frac{1}{Z_\beta}\exp((\beta + 1)f(\mathbf{x})^\top f(\mathbf{u}))] \\ 
+\mathbb{E}_{\mathbf{v} \sim q^+_\beta} [\exp(f(\mathbf{x})^\top f(\mathbf{v}))] &= \mathbb{E}_{\mathbf{v} \sim p^+} [\frac{q^+_\beta}{p}\exp(f(\mathbf{x})^\top f(\mathbf{v}))] = \mathbb{E}_{\mathbf{v} \sim p} [\frac{1}{Z^+_\beta}\exp((\beta + 1)f(\mathbf{x})^\top f(\mathbf{v}))] 
+\end{aligned}
+$$
+
+![](img/2d8bab336b6d9bdf145e710b8e36ecb5.png)
+
+图 5. 计算 NCE 损失、去偏差对比损失和硬负样本目标的伪代码，当设置 `M=1` 时。（图片来源：[Robinson et al., 2021](https://arxiv.org/abs/2010.04592)）
 
 # 视觉：图像嵌入
 
@@ -194,43 +221,31 @@ $$ \begin{aligned} \mathbb{E}_{\mathbf{u} \sim q_\beta} [\exp(f(\mathbf{x})^\top
 
 有许多方法可以修改图像而保留其语义含义。我们可以使用以下任一种增强或多个操作的组合。
 
-+   随机裁剪然后调整回原始大小。
-
-+   随机颜色失真
-
-+   随机高斯模糊
-
-+   随机颜色抖动
-
-+   随机水平翻转
-
-+   随机灰度转换
-
-+   多裁剪增强：使用两个标准分辨率裁剪和采样一组额外的低分辨率裁剪，仅覆盖图像的小部分。使用低分辨率裁剪可以降低计算成本。(SwAV)
-
-+   还有很多...
++ 随机裁剪然后调整回原始大小。
++ 随机颜色失真
++ 随机高斯模糊
++ 随机颜色抖动
++ 随机水平翻转
++ 随机灰度转换
++ 多裁剪增强：使用两个标准分辨率裁剪和采样一组额外的低分辨率裁剪，仅覆盖图像的小部分。使用低分辨率裁剪可以降低计算成本。(SwAV)
++ 还有很多...
 
 ### 增强策略
 
 许多框架旨在学习良好的数据增强策略（即多个转换的组合）。以下是一些常见的策略。
 
-+   [AutoAugment](https://lilianweng.github.io/posts/2019-05-05-domain-randomization/#AutoAugment)（[Cubuk 等人，2018](https://arxiv.org/abs/1805.09501)）：受[NAS](https://lilianweng.github.io/posts/2020-08-06-nas/)启发，AutoAugment 将学习最佳数据增强操作（即剪切、旋转、反转等）的问题框架为图像分类的 RL 问题，并寻找在评估集上导致最高准确性的组合。
-
-+   RandAugment（[Cubuk 等人，2019](https://arxiv.org/abs/1909.13719)）：RandAugment 通过控制不同转换操作的幅度以单个幅度参数来大大减少 AutoAugment 的搜索空间。
-
-+   PBA（基于种群的增强；[何等人，2019](https://arxiv.org/abs/1905.05393)）：PBA 将 PBT（[Jaderberg 等人，2017](https://arxiv.org/abs/1711.09846)）与 AutoAugment 相结合，使用进化算法并行训练一组子模型，以演化出最佳的增强策略。
-
-+   UDA（无监督数据增强；[谢等人，2019](https://arxiv.org/abs/1904.12848)）：在一组可能的增强策略中，UDA 选择那些最小化未标记示例及其未标记增强版本之间 KL 散度的策略。
++ [AutoAugment](https://lilianweng.github.io/posts/2019-05-05-domain-randomization/#AutoAugment)（[Cubuk 等人，2018](https://arxiv.org/abs/1805.09501)）：受[NAS](https://lilianweng.github.io/posts/2020-08-06-nas/)启发，AutoAugment 将学习最佳数据增强操作（即剪切、旋转、反转等）的问题框架为图像分类的 RL 问题，并寻找在评估集上导致最高准确性的组合。
++ RandAugment（[Cubuk 等人，2019](https://arxiv.org/abs/1909.13719)）：RandAugment 通过控制不同转换操作的幅度以单个幅度参数来大大减少 AutoAugment 的搜索空间。
++ PBA（基于种群的增强；[何等人，2019](https://arxiv.org/abs/1905.05393)）：PBA 将 PBT（[Jaderberg 等人，2017](https://arxiv.org/abs/1711.09846)）与 AutoAugment 相结合，使用进化算法并行训练一组子模型，以演化出最佳的增强策略。
++ UDA（无监督数据增强；[谢等人，2019](https://arxiv.org/abs/1904.12848)）：在一组可能的增强策略中，UDA 选择那些最小化未标记示例及其未标记增强版本之间 KL 散度的策略。
 
 ### 图像混合
 
 图像混合方法可以从现有数据点构建新的训练示例。
 
-+   Mixup（[张等人，2018](https://arxiv.org/abs/1710.09412)）：通过创建两个现有图像$I_1$和$I_2$的加权像素级组合来运行全局级混合：$I_\text{mixup} \gets \alpha I_1 + (1-\alpha) I_2$，其中$\alpha \in [0, 1]$。
-
-+   Cutmix ([Yun et al., 2019](https://arxiv.org/abs/1905.04899))：Cutmix 通过将一个图像的局部区域与另一个图像的其余部分组合生成一个新示例进行区域级混合。$I_\text{cutmix} \gets \mathbf{M}_b \odot I_1 + (1-\mathbf{M}_b) \odot I_2$，其中$\mathbf{M}_b \in \{0, 1\}^I$是一个二进制掩模，$\odot$是逐元素乘法。它等同于用另一幅图像的相同区域填充 cutout ([DeVries & Taylor 2017](https://arxiv.org/abs/1708.04552)) 区域。
-
-+   MoCHi（“混合对比困难负例”；[Kalantidis et al. 2020](https://arxiv.org/abs/2010.01028)）：给定一个查询$\mathbf{q}$，MoCHi 维护一个包含$K$个负特征$\mathbf{n}_1, \dots, \mathbf{n}_K$的队列，并按照与查询的相似性$\mathbf{q}^\top \mathbf{n}$降序排序这些负特征。队列中的前$N$个项目被视为最困难的负例$Q^N$。然后可以通过$\mathbf{h} = \tilde{\mathbf{h}} / |\tilde{\mathbf{h}}|$生成合成的困难示例，其中$\tilde{\mathbf{h}} = \alpha\mathbf{n}_i + (1-\alpha) \mathbf{n}_j$，$\alpha \in (0, 1)$。通过与查询特征混合，可以创建更难的示例，$\mathbf{h}’ = \tilde{\mathbf{h}’} / |\tilde{\mathbf{h}’}|_2$，其中$\tilde{\mathbf{h}’} = \beta\mathbf{q} + (1-\beta) \mathbf{n}_j$，$\beta \in (0, 0.5)$。
++ Mixup（[张等人，2018](https://arxiv.org/abs/1710.09412)）：通过创建两个现有图像`I_1`和`I_2`的加权像素级组合来运行全局级混合：`I_mixup ← α I_1 + (1-α) I_2`，其中`α ∈ [0, 1]`。
++ Cutmix ([Yun et al., 2019](https://arxiv.org/abs/1905.04899))：Cutmix 通过将一个图像的局部区域与另一个图像的其余部分组合生成一个新示例进行区域级混合。`I_cutmix ← M_b ⊙ I_1 + (1-M_b) ⊙ I_2`，其中`M_b ∈ {0, 1}^I`是一个二进制掩模，`⊙`是逐元素乘法。它等同于用另一幅图像的相同区域填充 cutout ([DeVries & Taylor 2017](https://arxiv.org/abs/1708.04552)) 区域。
++ MoCHi（“混合对比困难负例”；[Kalantidis et al. 2020](https://arxiv.org/abs/2010.01028)）：给定一个查询`q`，MoCHi 维护一个包含`K`个负特征`n_1, ..., n_K`的队列，并按照与查询的相似性`q^T n`降序排序这些负特征。队列中的前`N`个项目被视为最困难的负例`Q^N`。然后可以通过`h = h~ / |h~|`生成合成的困难示例，其中`h~ = αn_i + (1-α) n_j`，`α ∈ (0, 1)`。通过与查询特征混合，可以创建更难的示例，`h' = h~' / |h~'|_2`，其中`h~' = βq + (1-β) n_j`，`β ∈ (0, 0.5)`。
 
 ## 并行增强
 
@@ -242,19 +257,25 @@ $$ \begin{aligned} \mathbb{E}_{\mathbf{u} \sim q_\beta} [\exp(f(\mathbf{x})^\top
 
 ![](img/36ac2d9cf689282524c3ed4064629f52.png)
 
-图 6\. 一种用于对视觉表示进行对比学习的简单框架。 (图片来源：[Chen et al, 2020](https://arxiv.org/abs/2002.05709))
+图 6. 一种用于对视觉表示进行对比学习的简单框架。 (图片来源：[Chen et al, 2020](https://arxiv.org/abs/2002.05709))
 
-1.  随机采样一个包含$N$个样本的小批量，每个样本应用两种不同的数据增强操作，总共产生$2N$个增强样本。
+1. 随机采样一个包含`N`个样本的小批量，每个样本应用两种不同的数据增强操作，总共产生`2N`个增强样本。
 
-$$ \tilde{\mathbf{x}}_i = t(\mathbf{x}),\quad\tilde{\mathbf{x}}_j = t'(\mathbf{x}),\quad t, t' \sim \mathcal{T} $$
+$$
+\tilde{\mathbf{x}}_i = t(\mathbf{x}),\quad\tilde{\mathbf{x}}_j = t'(\mathbf{x}),\quad t, t' \sim \mathcal{T}
+$$
 
-其中，从相同的增强家族$\mathcal{T}$中随机采样两个独立的数据增强操作符$t$和$t'$。数据增强包括随机裁剪、随机翻转调整大小、颜色失真和高斯模糊。
+其中，从相同的增强家族`T`中随机采样两个独立的数据增强操作符`t`和`t'`。数据增强包括随机裁剪、随机翻转调整大小、颜色失真和高斯模糊。
 
-1.  给定一个正对，其他$2(N-1)$个数据点被视为负样本。表示由基础编码器$f(.)$生成：
+2. 给定一个正对，其他`2(N-1)`个数据点被视为负样本。表示由基础编码器`f(.)`生成：
 
-$$ \mathbf{h}_i = f(\tilde{\mathbf{x}}_i),\quad \mathbf{h}_j = f(\tilde{\mathbf{x}}_j) $$
+$$
+\mathbf{h}_i = f(\tilde{\mathbf{x}}_i),\quad \mathbf{h}_j = f(\tilde{\mathbf{x}}_j)
+$$
 
-1.  对比学习损失使用余弦相似度$\text{sim}(.,.)$来定义。请注意，损失作用于表示$g(.)$的额外投影层，而不是直接作用于表示空间。但是，仅表示$\mathbf{h}$用于下游任务。
+3. 对比学习损失使用余弦相似度`sim(.,.)`来定义。请注意，损失作用于表示`g(.)`的额外投影层，而不是直接作用于表示空间。但是，仅表示`h`用于下游任务。
+
+
 
 $$ \begin{aligned} \mathbf{z}_i &= g(\mathbf{h}_i),\quad \mathbf{z}_j = g(\mathbf{h}_j) \\ \mathcal{L}_\text{SimCLR}^{(i,j)} &= - \log\frac{\exp(\text{sim}(\mathbf{z}_i, \mathbf{z}_j) / \tau)}{\sum_{k=1}^{2N} \mathbb{1}_{[k \neq i]} \exp(\text{sim}(\mathbf{z}_i, \mathbf{z}_k) / \tau)} \end{aligned} $$
 
@@ -368,7 +389,9 @@ $$ \mathcal{L}_\text{MoCo} = - \log \frac{\exp(\mathbf{q} \cdot \mathbf{k}^+ / \
 
 MoCo 字典作为队列不可微分，因此我们不能依赖反向传播来更新键编码器$f_k$。一种简单的方法可能是使用相同的编码器$f_q$和$f_k$。不同的是，MoCo 提出使用基于动量的更新，动量系数为$m \in 0, 1)$。比如，$f_q$和$f_k$的参数分别标记为$\theta_q$和$\theta_k$。
 
-$$ \theta_k \leftarrow m \theta_k + (1-m) \theta_q $$![
+$$ \theta_k \leftarrow m \theta_k + (1-m) \theta_q $$
+
+![
 
 图 12\. 动量对比（MoCo）学习视觉表示的示意图。（图片来源：[He 等人，2019](https://arxiv.org/abs/1911.05722)）
 
@@ -406,17 +429,25 @@ SimCLR 中的两种设计，即（1）MLP 投影头和（2）更强的数据增�
 
 图 15\. SwAV 和 对比实例学习 的比较。 （图片来源：[Caron et al. 2020](https://arxiv.org/abs/2006.09882)）
 
+
+
 给定具有两种不同增强的图像特征，$\mathbf{z}_t$ 和 $\mathbf{z}_s$，SwAV 计算相应的编码 $\mathbf{q}_t$ 和 $\mathbf{q}_s，并且通过使用 $\ell(.)$ 交换两个编码来量化拟合度，以衡量特征和编码之间的拟合度。
 
-$$ \mathcal{L}_\text{SwAV}(\mathbf{z}_t, \mathbf{z}_s) = \ell(\mathbf{z}_t, \mathbf{q}_s) + \ell(\mathbf{z}_s, \mathbf{q}_t) $$
+$$
+\mathcal{L}_\text{SwAV}(\mathbf{z}_t, \mathbf{z}_s) = \ell(\mathbf{z}_t, \mathbf{q}_s) + \ell(\mathbf{z}_s, \mathbf{q}_t)
+$$
 
-交换的拟合预测取决于预测编码和一组 $K$ 可训练原型向量 $\mathbf{C} = \{\mathbf{c}_1, \dots, \mathbf{c}_K\}$ 之间的交叉熵。 原型向量矩阵在不同批次之间共享，并表示每个实例应该聚类到的 *锚簇*。
+交换的拟合预测取决于预测编码和一组 $K$ 可训练原型向量 $\mathbf{C} = \{\mathbf{c}_1, \dots, \mathbf{c}_K\}$ 之间的交叉熵。原型向量矩阵在不同批次之间共享，并表示每个实例应该聚类到的 *锚簇*。
 
-$$ \ell(\mathbf{z}_t, \mathbf{q}_s) = - \sum_k \mathbf{q}^{(k)}_s\log\mathbf{p}^{(k)}_t \text{ where } \mathbf{p}^{(k)}_t = \frac{\exp(\mathbf{z}_t^\top\mathbf{c}_k / \tau)}{\sum_{k'}\exp(\mathbf{z}_t^\top \mathbf{c}_{k'} / \tau)} $$
+$$
+\ell(\mathbf{z}_t, \mathbf{q}_s) = - \sum_k \mathbf{q}^{(k)}_s\log\mathbf{p}^{(k)}_t \text{ where } \mathbf{p}^{(k)}_t = \frac{\exp(\mathbf{z}_t^\top\mathbf{c}_k / \tau)}{\sum_{k'}\exp(\mathbf{z}_t^\top \mathbf{c}_{k'} / \tau)}
+$$
 
-在包含 $B$ 个特征向量 $\mathbf{Z} = [\mathbf{z}_1, \dots, \mathbf{z}_B]$ 的小批量中，特征与原型向量之间的映射矩阵定义为 $\mathbf{Q} = [\mathbf{q}_1, \dots, \mathbf{q}_B] \in \mathbb{R}_+^{K\times B}$。 我们希望最大化特征和原型之间的相似性：
+在包含 $B$ 个特征向量 $\mathbf{Z} = [\mathbf{z}_1, \dots, \mathbf{z}_B]$ 的小批量中，特征与原型向量之间的映射矩阵定义为 $\mathbf{Q} = [\mathbf{q}_1, \dots, \mathbf{q}_B] \in \mathbb{R}_+^{K\times B}$。我们希望最大化特征和原型之间的相似性：
 
-$$ \begin{aligned} \max_{\mathbf{Q}\in\mathcal{Q}} &\text{Tr}(\mathbf{Q}^\top \mathbf{C}^\top \mathbf{Z}) + \varepsilon \mathcal{H}(\mathbf{Q}) \\ \text{where }\mathcal{Q} &= \big\{ \mathbf{Q} \in \mathbb{R}_{+}^{K \times B} \mid \mathbf{Q}\mathbf{1}_B = \frac{1}{K}\mathbf{1}_K, \mathbf{Q}^\top\mathbf{1}_K = \frac{1}{B}\mathbf{1}_B \big\} \end{aligned} $$
+$$
+\begin{aligned} \max_{\mathbf{Q}\in\mathcal{Q}} &\text{Tr}(\mathbf{Q}^\top \mathbf{C}^\top \mathbf{Z}) + \varepsilon \mathcal{H}(\mathbf{Q}) \\ \text{where }\mathcal{Q} &= \big\{ \mathbf{Q} \in \mathbb{R}_{+}^{K \times B} \mid \mathbf{Q}\mathbf{1}_B = \frac{1}{K}\mathbf{1}_K, \mathbf{Q}^\top\mathbf{1}_K = \frac{1}{B}\mathbf{1}_B \big\} \end{aligned}
+$$
 
 其中 $\mathcal{H}$ 是熵，$\mathcal{H}(\mathbf{Q}) = - \sum_{ij} \mathbf{Q}_{ij} \log \mathbf{Q}_{ij}$，控制编码的平滑度。系数 $\epsilon$ 不应太大；否则，所有样本将均匀分配到所有聚类中。$\mathbf{Q}$ 的候选解集要求每个映射矩阵的每行总和为 $1/K$，每列总和为 $1/B$，强制每个原型平均至少被选择 $B/K$ 次。
 
@@ -430,7 +461,7 @@ SwAV 依赖于迭代 Sinkhorn-Knopp 算法（[Cuturi 2013](https://arxiv.org/abs
 
 ![](img/b7ae9d05fad333aad564906993d60eca.png)
 
-图 16\. CLIP 对文本-图像对进行对比预训练的示意图。（图片来源：[Radford 等人，2021](https://arxiv.org/abs/2103.00020)）
+图 16. CLIP 对文本-图像对进行对比预训练的示意图。（图片来源：[Radford 等人，2021](https://arxiv.org/abs/2103.00020)）
 
 给定一个批次的 $N$ 个（图像，文本）对，CLIP 计算该批次内所有 $N\times N$ 个可能的（图像，文本）候选对之间的密集余弦相似度矩阵。文本和图像编码器共同训练，以最大化 $N$ 个正确的（图像，文本）关联对之间的相似度，同时通过对密集矩阵的对称交叉熵损失，最小化 $N(N-1)$ 个不正确对的相似度。
 
@@ -438,13 +469,13 @@ SwAV 依赖于迭代 Sinkhorn-Knopp 算法（[Cuturi 2013](https://arxiv.org/abs
 
 ![](img/2c80a11c15bdf08bb81e57c0ccc935e9.png)
 
-图 17\. 以 NumPy 风格的伪代码展示的 CLIP 算法。（图片来源：[Radford 等人，2021](https://arxiv.org/abs/2103.00020)）
+图 17. 以 NumPy 风格的伪代码展示的 CLIP 算法。（图片来源：[Radford 等人，2021](https://arxiv.org/abs/2103.00020)）
 
 与上述其他学习良好视觉表示的方法相比，使 CLIP 真正特殊的是*“使用自然语言作为训练信号的欣赏”*。它确实需要访问监督数据集，其中我们知道哪个文本与哪个图像匹配。它在互联网上收集了来自 4 亿个（文本，图像）对的训练数据。查询列表包含英文维基百科中至少出现 100 次的所有单词。有趣的是，他们发现基于 Transformer 的语言模型在零样本 ImageNet 分类上比词袋（BoW）文本编码器慢 3 倍。使用对比目标而不是尝试预测与图像相关联的确切单词（即图像标题预测任务通常采用的方法）可以进一步提高数据效率 4 倍。
 
 ![](img/7bd2bdd5e3278ea5e111790c4130e42b.png)
 
-图 18\. 使用词袋文本编码和对比训练目标可以带来多倍的数据效率改进。（图片来源：[Radford 等人，2021](https://arxiv.org/abs/2103.00020)）
+图 18. 使用词袋文本编码和对比训练目标可以带来多倍的数据效率改进。（图片来源：[Radford 等人，2021](https://arxiv.org/abs/2103.00020)）
 
 CLIP 产生良好的视觉表示，可以非常成功地转移到许多 CV 基准数据集，取得与监督基线竞争的结果。在测试的转移任务中，CLIP 在非常细粒度的分类以及抽象或系统性任务（如计算对象数量）方面表现不佳。CLIP 模型的转移性能与模型计算量呈平滑相关。
 
@@ -454,23 +485,23 @@ CLIP 产生良好的视觉表示，可以非常成功地转移到许多 CV 基�
 
 ![](img/974008ad251a03524c26b07b7761fce0.png)
 
-图 19。监督对自监督对比损失。监督对比学习将来自同一类别的不同样本视为正样本，除了增强版本。（图片来源：[Khosla 等人，2021](https://arxiv.org/abs/2004.11362)）
+图 19. 监督对自监督对比损失。监督对比学习将来自同一类别的不同样本视为正样本，除了增强版本。（图片来源：[Khosla 等人，2021](https://arxiv.org/abs/2004.11362)）
 
 给定一组随机抽样的$n$（图像，标签）对，$\{\mathbf{x}_i, y_i\}_{i=1}^n$，通过对每个样本应用两个随机增强，可以创建$2n$个训练对，$\{\tilde{\mathbf{x}}_i, \tilde{y}_i\}_{i=1}^{2n}$。
 
 监督对比损失$\mathcal{L}_\text{supcon}$利用多个正样本和负样本，与软最近邻损失非常相似：
 
-$$ \mathcal{L}_\text{supcon} = - \sum_{i=1}^{2n} \frac{1}{2 \vert N_i \vert - 1} \sum_{j \in N(y_i), j \neq i} \log \frac{\exp(\mathbf{z}_i \cdot \mathbf{z}_j / \tau)}{\sum_{k \in I, k \neq i}\exp({\mathbf{z}_i \cdot \mathbf{z}_k / \tau})} $$
+$$
+\mathcal{L}_\text{supcon} = - \sum_{i=1}^{2n} \frac{1}{2 \vert N_i \vert - 1} \sum_{j \in N(y_i), j \neq i} \log \frac{\exp(\mathbf{z}_i \cdot \mathbf{z}_j / \tau)}{\sum_{k \in I, k \neq i}\exp({\mathbf{z}_i \cdot \mathbf{z}_k / \tau})}
+$$
 
 其中$\mathbf{z}_k=P(E(\tilde{\mathbf{x}_k}))$，其中$E(.)$是一个编码器网络（将增强图像映射到向量）$P(.)$是一个投影网络（一个向量映射到另一个）。$N_i= \{j \in I: \tilde{y}_j = \tilde{y}_i \}$包含具有标签$y_i$的样本的索引集。将更多正样本包含到集合$N_i$中会导致改善结果。
 
 根据他们的实验，监督对比损失：
 
-+   超越基础交叉熵，但仅略有优势。
-
-+   在鲁棒性基准测试（ImageNet-C，对 ImageNet 数据集应用常见的自然扰动，如噪声、模糊和对比度变化）上胜过交叉熵。
-
-+   对超参数变化不太敏感。
++ 超越基础交叉熵，但仅略有优势。
++ 在鲁棒性基准测试（ImageNet-C，对 ImageNet 数据集应用常见的自然扰动，如噪声、模糊和对比度变化）上胜过交叉熵。
++ 对超参数变化不太敏感。
 
 # 语言：句子嵌入
 
@@ -484,13 +515,10 @@ $$ \mathcal{L}_\text{supcon} = - \sum_{i=1}^{2n} \frac{1}{2 \vert N_i \vert - 1}
 
 **EDA**（*简易数据增强*；[Wei＆Zou 2019](https://arxiv.org/abs/1901.11196)）为文本增强定义了一组简单但强大的操作。给定一个句子，EDA 随机选择并应用四种简单操作中的一种：
 
-1.  同义词替换（SR）：用它们的同义词替换$n$个随机非停用词。
-
-1.  随机插入（RI）：在句子中的随机位置放置一个随机选择的非停用词的随机同义词。
-
-1.  随机交换（RS）：随机交换两个单词并重复$n$次。
-
-1.  随机删除（RD）：以概率$p$随机删除句子中的每个单词。
+1. 同义词替换（SR）：用它们的同义词替换$n$个随机非停用词。
+2. 随机插入（RI）：在句子中的随机位置放置一个随机选择的非停用词的随机同义词。
+3. 随机交换（RS）：随机交换两个单词并重复$n$次。
+4. 随机删除（RD）：以概率$p$随机删除句子中的每个单词。
 
 其中$p=\alpha$且$n=\alpha \times \text{sentence_length}$，直觉是较长的句子可以吸收更多噪声同时保持原始标签。超参数$\alpha$大致表示一个句子中可能被一个增强改变的单词的百分比。
 
@@ -498,27 +526,25 @@ $$ \mathcal{L}_\text{supcon} = - \sum_{i=1}^{2n} \frac{1}{2 \vert N_i \vert - 1}
 
 ![](img/90cff7b20814202aeda74e7b3dde4923.png)
 
-图 20\. EDA 在几个分类基准上导致性能提升。（图片来源：[Wei＆Zou 2019](https://arxiv.org/abs/1901.11196)）
+图 20. EDA 在几个分类基准上导致性能提升。（图片来源：[Wei＆Zou 2019](https://arxiv.org/abs/1901.11196)）
 
 在**上下文增强**（[Sosuke Kobayashi，2018](https://arxiv.org/abs/1805.06201)）中，可以从由 BERT 等双向 LM 预测的给定概率分布$p(.\mid S\setminus\{w_i\})$中平滑地对位置$i$处的单词$w_i$进行新的替代品进行采样。
 
 ### 回译
 
-**CERT**（*对比自监督编码器表示来自变压器*；[Fang 等人（2020）](https://arxiv.org/abs/2005.12766); [code](https://github.com/UCSD-AI4H/CERT)）通过**回译**生成增强句子。可以使用不同语言的各种翻译模型来创建不同版本的增强。一旦我们有了文本样本的噪声版本，就可以使用上面介绍的许多对比学习框架，如 MoCo，来学习句子嵌入。
+**CERT**（*对比自监督编码器表示来自变压器*；[Fang 等人（2020）](https://arxiv.org/abs/2005.12766)；[code](https://github.com/UCSD-AI4H/CERT)）通过**回译**生成增强句子。可以使用不同语言的各种翻译模型来创建不同版本的增强。一旦我们有了文本样本的噪声版本，就可以使用上面介绍的许多对比学习框架，如 MoCo，来学习句子嵌入。
 
 ### 丢弃和截断
 
 [Shen 等人（2020）](https://arxiv.org/abs/2009.13818)提出将**截断**应用于文本增强，灵感来自[跨视图训练](https://lilianweng.github.io/posts/2019-01-31-lm/#cross-view-training)。他们提出了三种截断增强策略：
 
-1.  *标记截断*会删除一些选定标记的信息。为了确保没有数据泄漏，输入、位置和其他相关嵌入矩阵中的相应标记都应该被清零。
-
-1.  *特征截断*会删除一些特征列。
-
-1.  *跨度截断*会删除一段连续的文本。
+1. *标记截断*会删除一些选定标记的信息。为了确保没有数据泄漏，输入、位置和其他相关嵌入矩阵中的相应标记都应该被清零。
+2. *特征截断*会删除一些特征列。
+3. *跨度截断*会删除一段连续的文本。
 
 ![](img/65ab8aff60892cc2fa8762287bf9579c.png)
 
-图 21。标记、特征和跨度截断增强策略的示意图。（图片来源：[Shen 等人，2020](https://arxiv.org/abs/2009.13818)）
+图 21. 标记、特征和跨度截断增强策略的示意图。（图片来源：[Shen 等人，2020](https://arxiv.org/abs/2009.13818)）
 
 可以创建一个样本的多个增强版本。在训练时，[Shen 等人（2020）](https://arxiv.org/abs/2009.13818)应用了一个额外的 KL 散度项来衡量不同增强样本的预测之间的一致性。
 
@@ -526,13 +552,13 @@ $$ \mathcal{L}_\text{supcon} = - \sum_{i=1}^{2n} \frac{1}{2 \vert N_i \vert - 1}
 
 ![](img/482fb887d857ecb6a5dfafbc1d2b4519.png)
 
-图 22。SimCSE 通过应用不同的 dropout 掩码创建增强样本。监督版本利用 NLI 数据集来预测给定一对句子的正面（蕴涵）或负面（矛盾）。（图片来源：[Gao 等人，2021](https://arxiv.org/abs/2104.08821)）
+图 22. SimCSE 通过应用不同的 dropout 掩码创建增强样本。监督版本利用 NLI 数据集来预测给定一对句子的正面（蕴涵）或负面（矛盾）。（图片来源：[Gao 等人，2021](https://arxiv.org/abs/2104.08821)）
 
 他们在 7 个 STS（语义文本相似性）数据集上进行了实验，并计算了句子嵌入之间的余弦相似度。他们还尝试了一个可选的 MLM 辅助目标损失，以帮助避免对标记级知识的灾难性遗忘。发现这种辅助损失有助于提高在传输任务上的性能，但在主要 STS 任务上有一致的下降。
 
 ![](img/8b9f06d19dd94405b2f412f578b57ef2.png)
 
-图 23。SimCES 在一系列 STS 基准上的实验结果。（图片来源：[Gao 等人，2021](https://arxiv.org/abs/2104.08821)）
+图 23. SimCES 在一系列 STS 基准上的实验结果。（图片来源：[Gao 等人，2021](https://arxiv.org/abs/2104.08821)）
 
 ## 从自然语言推理中监督
 
@@ -546,61 +572,69 @@ $$ \mathcal{L}_\text{supcon} = - \sum_{i=1}^{2n} \frac{1}{2 \vert N_i \vert - 1}
 
 他们尝试了几种不同的预测头在 BERT 模型之上：
 
-+   Softmax 分类目标函数：连体网络的分类头是建立在两个嵌入$f(\mathbf{x}), f(\mathbf{x}’)$和$\vert f(\mathbf{x}) - f(\mathbf{x}’) \vert$的串联上。预测输出为$\hat{y}=\text{softmax}(\mathbf{W}_t [f(\mathbf{x}); f(\mathbf{x}’); \vert f(\mathbf{x}) - f(\mathbf{x}’) \vert])$。他们表明，最重要的组成部分是元素间的差异$\vert f(\mathbf{x}) - f(\mathbf{x}’) \vert$。
-
-+   回归目标函数：这是关于$\cos(f(\mathbf{x}), f(\mathbf{x}’))$的回归损失，其中池化策略有很大影响。在实验中，他们观察到`max`比`mean`和`CLS`-token 表现要差得多。
-
-+   三元组目标函数：$\max(0, |f(\mathbf{x}) - f(\mathbf{x}^+)|- |f(\mathbf{x}) - f(\mathbf{x}^-)| + \epsilon)$，其中$\mathbf{x}, \mathbf{x}^+, \mathbf{x}^-$分别是锚点、正面和负面句子的嵌入。
++ Softmax 分类目标函数：连体网络的分类头是建立在两个嵌入$f(\mathbf{x}), f(\mathbf{x}’)$和$\vert f(\mathbf{x}) - f(\mathbf{x}’) \vert$的串联上。预测输出为$\hat{y}=\text{softmax}(\mathbf{W}_t [f(\mathbf{x}); f(\mathbf{x}’); \vert f(\mathbf{x}) - f(\mathbf{x}’) \vert])$。他们表明，最重要的组成部分是元素间的差异$\vert f(\mathbf{x}) - f(\mathbf{x}’) \vert$。
++ 回归目标函数：这是关于$\cos(f(\mathbf{x}), f(\mathbf{x}’))$的回归损失，其中池化策略有很大影响。在实验中，他们观察到`max`比`mean`和`CLS`-token 表现要差得多。
++ 三元组目标函数：$\max(0, |f(\mathbf{x}) - f(\mathbf{x}^+)|- |f(\mathbf{x}) - f(\mathbf{x}^-)| + \epsilon)$，其中$\mathbf{x}, \mathbf{x}^+, \mathbf{x}^-$分别是锚点、正面和负面句子的嵌入。
 
 在实验中，哪种目标函数效果最好取决于数据集，因此没有通用的赢家。
 
 ![](img/09ef8f1737a542749effbae7ffecfbf9.png)
 
-图 24\. 带有 softmax 分类头和回归头的 Sentence-BERT 训练框架的示意图。（图片来源：[Reimers & Gurevych, 2019](https://arxiv.org/abs/1908.10084)）
+图 24. 带有 softmax 分类头和回归头的 Sentence-BERT 训练框架的示意图。（图片来源：[Reimers & Gurevych, 2019](https://arxiv.org/abs/1908.10084)）
 
 [SentEval](https://github.com/facebookresearch/SentEval)库（[Conneau and Kiela, 2018](https://arxiv.org/abs/1803.05449)）通常用于评估学习句子嵌入的质量。在那时（2019 年 8 月），SBERT 在 7 项任务中有 5 项超过了其他基线。
 
 ![](img/94d1466115ebf232fdb2273bbb18a715.png)
 
-图 25\. Sentence-BERT 在 SentEval 基准测试上的表现。（图片来源：[Reimers & Gurevych, 2019](https://arxiv.org/abs/1908.10084)）
+图 25. Sentence-BERT 在 SentEval 基准测试上的表现。（图片来源：[Reimers & Gurevych, 2019](https://arxiv.org/abs/1908.10084)）
 
 ### BERT-flow
 
 如果嵌入在每个维度上均匀分布，则嵌入表示空间被视为*各向同性*；否则，它是*各向异性*的。[Li et al, (2020)](https://arxiv.org/abs/2011.05864)表明，预训练的 BERT 学习了一个非平滑的*各向异性*语义空间的句子嵌入，因此在没有微调的情况下导致文本相似性任务性能不佳。从经验上看，他们观察到 BERT 句子嵌入存在两个问题：词频偏置了嵌入空间。高频词接近原点，而低频词远离原点。低频词分散稀疏。低频词的嵌入往往比它们的$k$-NN 邻居更远，而高频词的嵌入更密集。
 
-**BERT-flow**（[Li et al, 2020](https://arxiv.org/abs/2011.05864); [code](https://github.com/bohanli/BERT-flow)）旨在通过[正规化流](https://lilianweng.github.io/posts/2018-10-13-flow-models/#what-is-normalizing-flows)将嵌入转换为平滑且各向同性的高斯分布。
+
+
+# BERT-flow
+
+**BERT-flow**（[Li et al, 2020](https://arxiv.org/abs/2011.05864)；[code](https://github.com/bohanli/BERT-flow)）旨在通过[正规化流](https://lilianweng.github.io/posts/2018-10-13-flow-models/#what-is-normalizing-flows)将嵌入转换为平滑且各向同性的高斯分布。
 
 ![](img/4dd20f54fce9abc5b45773b124e1cd80.png)
 
 图 26. BERT-flow 中原始句子嵌入空间上的基于流的校准示意图。（图片来源：[Li et al, 2020](https://arxiv.org/abs/2011.05864))
 
-让$\mathcal{U}$为观察到的 BERT 句子嵌入空间，$\mathcal{Z}$为期望的标准高斯潜在空间。因此，$p_\mathcal{Z}$是一个高斯密度函数，$f_\phi: \mathcal{Z}\to\mathcal{U}$是一个可逆变换：
+让`\mathcal{U}`为观察到的 BERT 句子嵌入空间，`\mathcal{Z}`为期望的标准高斯潜在空间。因此，`p_\mathcal{Z}`是一个高斯密度函数，`f_\phi: \mathcal{Z}\to\mathcal{U}`是一个可逆变换：
 
-$$ \mathbf{z}\sim p_\mathcal{Z}(\mathbf{z}) \quad \mathbf{u}=f_\phi(\mathbf{z}) \quad \mathbf{z}=f^{-1}_\phi(\mathbf{u}) $$
+```math
+\mathbf{z}\sim p_\mathcal{Z}(\mathbf{z}) \quad \mathbf{u}=f_\phi(\mathbf{z}) \quad \mathbf{z}=f^{-1}_\phi(\mathbf{u})
+```
 
-基于流的生成模型通过最大化$\mathcal{U}$的边际似然来学习可逆映射函数：
+基于流的生成模型通过最大化`\mathcal{U}`的边际似然来学习可逆映射函数：
 
-$$ \max_\phi\mathbb{E}_{\mathbf{u}=\text{BERT}(s), s\sim\mathcal{D}} \Big[ \log p_\mathcal{Z}(f^{-1}_\phi(\mathbf{u})) + \log\big\vert\det\frac{\partial f^{-1}_\phi(\mathbf{u})}{\partial\mathbf{u}}\big\vert \Big] $$
+```math
+\max_\phi\mathbb{E}_{\mathbf{u}=\text{BERT}(s), s\sim\mathcal{D}} \Big[ \log p_\mathcal{Z}(f^{-1}_\phi(\mathbf{u})) + \log\big\vert\det\frac{\partial f^{-1}_\phi(\mathbf{u})}{\partial\mathbf{u}}\big\vert \Big]
+```
 
-其中$s$是从文本语料库$\mathcal{D}$中抽样的句子。只有流参数$\phi$被优化，而预训练的 BERT 中的参数保持不变。
+其中`\mathbf{s}`是从文本语料库`\mathcal{D}`中抽样的句子。只有流参数`\phi`被优化，而预训练的 BERT 中的参数保持不变。
 
 BERT-flow 被证明在大多数 STS 任务上提高了性能，无论是否有来自 NLI 数据集的监督。因为学习用于校准的正规化流不需要标签，它可以利用整个数据集，包括验证和测试集。
 
-### 白化操作
+## 白化操作
 
 [Su et al. (2021)](https://arxiv.org/abs/2103.15316)应用**白化**操作来改善学习表示的各向同性，同时减少句子嵌入的维度。
 
-他们将句子向量的均值转换为 0，协方差矩阵转换为单位矩阵。给定一组样本$\{\mathbf{x}_i\}_{i=1}^N$，让$\tilde{\mathbf{x}}_i$和$\tilde{\Sigma}$是转换后的样本和对应的协方差矩阵：
+他们将句子向量的均值转换为 0，协方差矩阵转换为单位矩阵。给定一组样本`\{\mathbf{x}_i\}_{i=1}^N`，让`\tilde{\mathbf{x}}_i`和`\tilde{\Sigma}`是转换后的样本和对应的协方差矩阵：
 
-$$ \begin{aligned} \mu &= \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i \quad \Sigma = \frac{1}{N}\sum_{i=1}^N (\mathbf{x}_i - \mu)^\top (\mathbf{x}_i - \mu) \\ \tilde{\mathbf{x}}_i &= (\mathbf{x}_i - \mu)W \quad \tilde{\Sigma} = W^\top\Sigma W = I \text{ thus } \Sigma = (W^{-1})^\top W^{-1} \end{aligned} $$
+```math
+\begin{aligned} \mu &= \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i \quad \Sigma = \frac{1}{N}\sum_{i=1}^N (\mathbf{x}_i - \mu)^\top (\mathbf{x}_i - \mu) \\ \tilde{\mathbf{x}}_i &= (\mathbf{x}_i - \mu)W \quad \tilde{\Sigma} = W^\top\Sigma W = I \text{ thus } \Sigma = (W^{-1})^\top W^{-1} \end{aligned}
+```
 
-如果我们对$\Sigma = U\Lambda U^\top$进行[SVD 分解](https://en.wikipedia.org/wiki/Singular_value_decomposition)，我们将得到$W^{-1}=\sqrt{\Lambda} U^\top$和$W=U\sqrt{\Lambda^{-1}}$。请注意，在 SVD 中，$U$是一个正交矩阵，其列向量是特征向量，$\Lambda$是一个对角矩阵，其所有正元素是排序后的特征值。
+如果我们对`\Sigma = U\Lambda U^\top`进行[SVD 分解](https://en.wikipedia.org/wiki/Singular_value_decomposition)，我们将得到`W^{-1}=\sqrt{\Lambda} U^\top`和`W=U\sqrt{\Lambda^{-1}}`。请注意，在 SVD 中，`U`是一个正交矩阵，其列向量是特征向量，`\Lambda`是一个对角矩阵，其所有正元素是排序后的特征值。
 
-可以通过仅取$W$的前$k$列来应用降维策略，称为`白化`-$k$。
+可以通过仅取`W`的前`k`列来应用降维策略，称为`白化`-`k`。
 
 ![](img/542365602d3b94afa94fb430783567a5.png)
 
-图 27. 白化-$k$操作的伪代码。（图片来源：[Su 等人，2021](https://arxiv.org/abs/2103.15316)）
+图 27. 白化-`k`操作的伪代码。（图片来源：[Su 等人，2021](https://arxiv.org/abs/2103.15316)）
 
 白化操作已被证明优于 BERT-flow，在许多 STS 基准测试中实现了 256 句子维度的 SOTA，无论是否有 NLI 监督。
 
@@ -614,13 +648,15 @@ $$ \begin{aligned} \mu &= \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i \quad \Sigma = \f
 
 图 28. 展示了如何学习快速思考句子嵌入向量。（图片来源：[Logeswaran & Lee, 2018](https://arxiv.org/abs/1803.02893)）
 
-设$f(.)$和$g(.)$是两个将句子$s$编码为固定长度向量的函数。设$C(s)$是句子$s$上下文中的句子集合，$S(s)$是包含一个句子$s_c \in C(s)$和许多其他非上下文负面句子的候选句子集合。快速思考模型学习优化预测唯一真实上下文句子$s_c \in S(s)$的概率。当考虑句子$(s, s_c)$作为正对时，其他对$(s, s’)$，其中$s’ \in S(s), s’\neq s_c$作为负对时，这本质上是 NCE 损失。
+设`f(.)`和`g(.)`是两个将句子`s`编码为固定长度向量的函数。设`C(s)`是句子`s`上下文中的句子集合，`S(s)`是包含一个句子`s_c \in C(s)`和许多其他非上下文负面句子的候选句子集合。快速思考模型学习优化预测唯一真实上下文句子`s_c \in S(s)`的概率。当考虑句子`(s, s_c)`作为正对时，其他对`(s, s’)`，其中`s’ \in S(s), s’\neq s_c`作为负对时，这本质上是 NCE 损失。
 
-$$ \mathcal{L}_\text{QT} = - \sum_{s \in \mathcal{D}} \sum_{s_c \in C(s)} \log p(s_c \vert s, S(s)) = - \sum_{s \in \mathcal{D}} \sum_{s_c \in C(s)}\frac{\exp(f(s)^\top g(s_c))}{\sum_{s'\in S(s)} \exp(f(s)^\top g(s'))} $$
+```math
+\mathcal{L}_\text{QT} = - \sum_{s \in \mathcal{D}} \sum_{s_c \in C(s)} \log p(s_c \vert s, S(s)) = - \sum_{s \in \mathcal{D}} \sum_{s_c \in C(s)}\frac{\exp(f(s)^\top g(s_c))}{\sum_{s'\in S(s)} \exp(f(s)^\top g(s'))}
+```
 
 ### 最大化互信息
 
-**IS-BERT（信息句 BERT）**（[Zhang 等人，2020](https://arxiv.org/abs/2009.12061); [代码](https://github.com/yanzhangnlp/IS-BERT)）采用基于*互信息最大化*的自监督学习目标，以*无监督*方式学习良好的句子嵌入。
+**IS-BERT（信息句 BERT）**（[Zhang 等人，2020](https://arxiv.org/abs/2009.12061)；[代码](https://github.com/yanzhangnlp/IS-BERT)）采用基于*互信息最大化*的自监督学习目标，以*无监督*方式学习良好的句子嵌入。
 
 ![](img/a07466e96113656f874075eacaa47249.png)
 
@@ -628,19 +664,18 @@ $$ \mathcal{L}_\text{QT} = - \sum_{s \in \mathcal{D}} \sum_{s_c \in C(s)} \log p
 
 IS-BERT 的工作方式如下：
 
-1.  使用 BERT 将输入句子$s$编码为长度为$l$的标记嵌入$\mathbf{h}_{1:l}$。
+1. 使用 BERT 将输入句子`s`编码为长度为`l`的标记嵌入`\mathbf{h}_{1:l}`。
+2. 然后应用具有不同核大小（例如 1、3、5）的 1-D 卷积网络来处理标记嵌入序列，以捕获 n-gram 局部上下文依赖关系：`\mathbf{c}_i = \text{ReLU}(\mathbf{w} \cdot \mathbf{h}_{i:i+k-1} + \mathbf{b})`。输出序列被填充以保持与输入相同的大小。
+3. 第`i`个标记的最终本地表示`\mathcal{F}_\theta^{(i)} (\mathbf{x})`是不同核大小表示的串联。
+4. 全局句子表示`\mathcal{E}_\theta(\mathbf{x})`通过在标记表示`\mathcal{F}_\theta(\mathbf{x}) = \{\mathcal{F}_\theta^{(i)} (\mathbf{x}) \in \mathbb{R}^d\}_{i=1}^l`上应用时间平均池化层来计算。
 
-1.  然后应用具有不同核大小（例如 1、3、5）的 1-D 卷积网络来处理标记嵌入序列，以捕获 n-gram 局部上下文依赖关系：$\mathbf{c}_i = \text{ReLU}(\mathbf{w} \cdot \mathbf{h}_{i:i+k-1} + \mathbf{b})$。输出序列被填充以保持与输入相同的大小。
+由于连续和高维随机变量的互信息估计通常是棘手的，IS-BERT 依赖于 Jensen-Shannon 估计器（[Nowozin 等人，2016](https://arxiv.org/abs/1606.00709)，[Hjelm 等人，2019](https://arxiv.org/abs/1808.06670)）来最大化`\mathcal{E}_\theta(\mathbf{x})`和`\mathcal{F}_\theta^{(i)} (\mathbf{x})`之间的互信息。
 
-1.  第$i$个标记的最终本地表示$\mathcal{F}_\theta^{(i)} (\mathbf{x})$是不同核大小表示的串联。
+```math
+I^\text{JSD}_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}); \mathcal{E}_\theta(\mathbf{x})) = \mathbb{E}_{\mathbf{x}\sim P} [-\text{sp}(-T_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}); \mathcal{E}_\theta(\mathbf{x})))] \\ - \mathbb{E}_{\mathbf{x}\sim P, \mathbf{x}' \sim\tilde{P}} [\text{sp}(T_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}'); \mathcal{E}_\theta(\mathbf{x})))]
+```
 
-1.  全局句子表示$\mathcal{E}_\theta(\mathbf{x})$通过在标记表示$\mathcal{F}_\theta(\mathbf{x}) = \{\mathcal{F}_\theta^{(i)} (\mathbf{x}) \in \mathbb{R}^d\}_{i=1}^l$上应用时间平均池化层来计算。
-
-由于连续和高维随机变量的互信息估计通常是棘手的，IS-BERT 依赖于 Jensen-Shannon 估计器（[Nowozin 等人，2016](https://arxiv.org/abs/1606.00709)，[Hjelm 等人，2019](https://arxiv.org/abs/1808.06670)）来最大化$\mathcal{E}_\theta(\mathbf{x})$和$\mathcal{F}_\theta^{(i)} (\mathbf{x})$之间的互信息。
-
-$$ I^\text{JSD}_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}); \mathcal{E}_\theta(\mathbf{x})) = \mathbb{E}_{\mathbf{x}\sim P} [-\text{sp}(-T_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}); \mathcal{E}_\theta(\mathbf{x})))] \\ - \mathbb{E}_{\mathbf{x}\sim P, \mathbf{x}' \sim\tilde{P}} [\text{sp}(T_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}'); \mathcal{E}_\theta(\mathbf{x})))] $$
-
-其中$T_\omega: \mathcal{F}\times\mathcal{E} \to \mathbb{R}$是具有参数$\omega$的可学习网络，生成鉴别器分数。负样本$\mathbf{x}’$从分布$\tilde{P}=P$中采样。而$\text{sp}(x)=\log(1+e^x)$是 softplus 激活函数。
+其中`T_\omega: \mathcal{F}\times\mathcal{E} \to \mathbb{R}`是具有参数`\omega`的可学习网络，生成鉴别器分数。负样本`\mathbf{x}’`从分布`\tilde{P}=P`中采样。而`\text{sp}(x)=\log(1+e^x)`是 softplus 激活函数。
 
 使用 IS-BERT 在 SentEval 上的无监督数字表现优于大多数无监督基线（2020 年 9 月），但可预见地弱于监督运行。当使用带标签的 NLI 数据集时，IS-BERT 产生的结果与 SBERT 相当（见图 25 和 30）。
 
@@ -664,7 +699,7 @@ $$ I^\text{JSD}_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}); \mathcal{E}_\theta
   year    = "2021",
   month   = "May",
   url     = "https://lilianweng.github.io/posts/2021-05-31-contrastive/"
-} 
+}
 ```
 
 # 参考文献
@@ -716,6 +751,8 @@ $$ I^\text{JSD}_\omega(\mathcal{F}_\theta^{(i)} (\mathbf{x}); \mathcal{E}_\theta
 [23] Jason Wei 和 Kai Zou。[“EDA：用于提升文本分类任务性能的简单数据增强技术。”](https://arxiv.org/abs/1901.11196) EMNLP-IJCNLP 2019。
 
 [24] Sosuke Kobayashi。[“上下文增强：通过具有范例关系的单词进行数据增强。”](https://arxiv.org/abs/1805.06201) NAACL 2018。
+
+
 
 [25] Hongchao Fang 等人。[“CERT: 用于语言理解的对比自监督学习。”](https://arxiv.org/abs/2005.12766) arXiv 预印本 arXiv:2005.12766 (2020)。
 

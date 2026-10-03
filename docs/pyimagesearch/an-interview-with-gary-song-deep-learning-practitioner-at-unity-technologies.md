@@ -1,3 +1,4 @@
+
 # Unity Technologies 深度学习实践者 Gary Song 访谈
 
 > 原文：<https://pyimagesearch.com/2021/04/14/an-interview-with-gary-song-deep-learning-practitioner-at-unity-technologies/>
@@ -16,7 +17,7 @@
 
 我喜欢分享像加里一样的故事。我坚信地球上的每个人都是自己命运的主人…但是为了实现你的全部潜力，你需要努力工作。
 
-一点点运气也没用，但正如我最喜欢的一句谚语所说:
+一点点运气也没用，但正如我最喜欢的一句谚语所说：
 
 > 命运偏爱努力工作的人。
 
@@ -24,7 +25,7 @@
 
 **和我一起了解 Gary Song 如何在全球最著名的视频游戏公司之一** ***获得深度学习工作，尽管*** **正在进行全球疫情。**
 
-## **采访 Unity Technologies 深度学习实践者 Gary Song**
+## 采访 Unity Technologies 深度学习实践者 Gary Song
 
 阿德里安:嗨，加里！感谢您抽出时间接受采访。我知道你忙于新工作。很高兴您能来到 PyImageSearch 博客。
 
@@ -134,7 +135,7 @@ Gary: 实际上，我拥有所有的，除了 OCR，这是我的一个兼职项�
 
 **Gary:** 我总是可以在 [LinkedIn](https://www.linkedin.com/in/garysdh/) 上或者通过 PyImageSearch direct messaging 找到我。期待和大家的联系！
 
-## **总结**
+## 总结
 
 在这篇博文中，我们采访了著名视频游戏开发公司 Unity Technologies 的深度学习实践者 Gary Song。
 

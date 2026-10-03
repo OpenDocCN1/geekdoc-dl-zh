@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 category: COT 专栏
@@ -14,15 +16,7 @@ date: 2024-05-08 11:03:59
 
 * * *
 
-我一直在写基于
-
-[Dan Shipper’s](https://twitter.com/danshipper)
-
-播客
-
-[*你如何使用 ChatGPT？*](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G)
-
-已经有将近一个月了，我已经养成了一种每周的固定例行工作。
+我一直在写基于 [Dan Shipper’s](https://twitter.com/danshipper) 播客 [*你如何使用 ChatGPT？*](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G) 已经有将近一个月了，我已经养成了一种每周的固定例行工作。
 
 +   在周一或周二，我观看未经编辑的采访版本。
 
@@ -34,7 +28,7 @@ date: 2024-05-08 11:03:59
 
 但当周一到来时，我发现自己深陷于全新的工作之中，陷入下周义务的循环中，而课程的想法完全消失在虚空之中。
 
-有时候，被遗忘的想法的幽灵会回来困扰我，当它们出现时，我会给自己一些喘息的时间，告诉自己我不可能同时兼顾所有这些事情。我只能做那么多。这种策略和应对机制对我来说一直效果很好，直到 Dan 和 [Anne-Laure Le Cunff](https://twitter.com/neuranne)录制了一期[节目](https://every.to/chain-of-thought/she-s-running-a-business-writing-a-book-and-getting-a-ph-d-with-chatgpt)。
+有时候，被遗忘的想法的幽灵会回来困扰我，当它们出现时，我会给自己一些喘息的时间，告诉自己我不可能同时兼顾所有这些事情。我只能做那么多。这种策略和应对机制对我来说一直效果很好，直到 Dan 和 [Anne-Laure Le Cunff](https://twitter.com/neuranne) 录制了一期[节目](https://every.to/chain-of-thought/she-s-running-a-business-writing-a-book-and-getting-a-ph-d-with-chatgpt)。
 
 Le Cunff 是 [Ness Labs](https://nesslabs.com/) 的创始人，这是一个拥有超过 80,000 名渴望实现宏伟目标并滋养心理健康的好奇人群的新闻简报和学习社区。她是伦敦国王学院心理学和神经科学的博士候选人。她还在写一本书，[*边缘心智*](https://www.thebookseller.com/rights/profile-books-triumphs-in-seven-way-auction-for-le-cunffs-liminal-minds)*，* 探讨好奇心和抱负之间的交集。她能够做这么多的原因是 ChatGPT。
 
@@ -54,7 +48,7 @@ Le Cunff 是 [Ness Labs](https://nesslabs.com/) 的创始人，这是一个拥�
 
 我们在这里加入了 Le Cunff 的聊天记录的截图，以便让您更近距离地了解她的技巧。我们的评论使用斜体字加以标注。
 
-在这篇文章的最后一部分，我们记录了她和 Dan 一起在节目中实验 ChatGPT 来帮助她提高她的冥想练习的情况。 
+在这篇文章的最后一部分，我们记录了她和 Dan 一起在节目中实验 ChatGPT 来帮助她提高她的冥想练习的情况。
 
 ## 作为一名作家
 
@@ -79,3 +73,4 @@ Le Cunff 是 [Ness Labs](https://nesslabs.com/) 的创始人，这是一个拥�
 订阅 →
 
 或者，请登录。
+

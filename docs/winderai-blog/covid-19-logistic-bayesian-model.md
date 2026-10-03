@@ -1,30 +1,31 @@
+
 # 新冠肺炎逻辑斯谛贝叶斯模型
 
 > 原文：<https://winder.ai/covid-19-logistic-bayesian-model/>
 
 这篇文章建立在前一篇文章中创建的指数模型的基础上。主要的问题是指数模型不包括一个限制。逻辑模型引入了这一限制。我还执行一些非常基本的回溯测试和未来预测。
 
-新冠肺炎研究
+## 新冠肺炎研究
 
 以下是本系列中其他新冠肺炎文章的链接列表。
 
-*   [新冠肺炎回应:雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
-*   [新冠肺炎指数贝叶斯模型](https://winder.ai/covid-19-exponential-bayesian-model/)
-*   [新冠肺炎指数贝叶斯模型回测](https://winder.ai/covid-19-exponential-bayesian-model-backtesting/)
-*   [新冠肺炎分层贝叶斯逻辑模型与 pymc3](https://winder.ai/covid-19-hierarchical-bayesian-logistic-model-with-pymc3/)
-*   [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
+* [新冠肺炎回应:雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
+* [新冠肺炎指数贝叶斯模型](https://winder.ai/covid-19-exponential-bayesian-model/)
+* [新冠肺炎指数贝叶斯模型回测](https://winder.ai/covid-19-exponential-bayesian-model-backtesting/)
+* [新冠肺炎分层贝叶斯逻辑模型与 pymc3](https://winder.ai/covid-19-hierarchical-bayesian-logistic-model-with-pymc3/)
+* [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
 
 ## 什么是逻辑模型？
 
-逻辑模型有一个等式:
+逻辑模型有一个等式：
 
-$ $ \ frac { dC } { dt } = rC \ bigg(1-\ frac { C } { K } \ bigg)$ $
+$$ \frac { dC } { dt } = rC \bigg(1-\frac { C } { K } \bigg)$$
 
-其中$C$是累计病例数，$r > 0$是感染率，$K > 0$是最终流行规模。这个方程的解是:
+其中`C`是累计病例数，`r > 0`是感染率，`K > 0`是最终流行规模。这个方程的解是：
 
 $$ C = \frac{K}{1 + Ae^{-rt}} $$
 
-其中:$A = \frac{K - C_0}{C_0}$和$C_0$是零时刻的初始事例数。
+其中：`A = \frac{K - C_0}{C_0}`和`C_0`是零时刻的初始事例数。
 
 当我试图理解一个模型时，我发现用不同的参数绘制模型的几个版本来了解它的行为是很有用的。
 
@@ -185,7 +186,7 @@ The estimated number of effective samples is smaller than 200 for some parameter
 
 ## 中国数据
 
-好了，上面的好像还行。K 参数在这里非常重要。相对于人口而言，明显缺乏确诊病例。
+好了，上面的好像还行。`K`参数在这里非常重要。相对于人口而言，明显缺乏确诊病例。
 
 让我们用真实数据试一试。
 
@@ -224,6 +225,14 @@ Sampling chain 1, 0 divergences: 100%|██████████| 1000/1000 
 
 是的，看起来不错。我们来测试一下。我不能想象它会错得太多，因为它现在实际上是一条直线。
 
+
+
+# 使用 PyMC 进行疫情病例预测
+
+## 模型训练与评估
+
+### 使用保留数据测试模型
+
 ```py
 # New model with holdout data
 with model_factory(country, hold_out_x, hold_out_y) as test_model:
@@ -240,6 +249,8 @@ with model_factory(country, hold_out_x, hold_out_y) as test_model:
 ```
 
 ![](img/56385f9c83a18ea3432d80cf18520196.png)
+
+### 生成预测病例数
 
 ```py
 # Generate the predicted number of cases (assuming normally distributed on the output)
@@ -263,6 +274,8 @@ print_errors(hold_out_y, predicted_cases)
 5-day cumulative prediction error: -5329.0 cases (-6.4 %) 
 ```
 
+### 预测未来病例数
+
 ```py
 new_x = [hold_out_x[-1] + 1, hold_out_x[-1] + 5]
 new_y = [0, 0]
@@ -285,6 +298,8 @@ NOTE: These numbers are based upon a bad model. Don't use them!
 
 让我们用英国的数据再试一次。
 
+### 数据准备
+
 ```py
 country = "United_Kingdom"
 # Filter for country (probably want separate models per country, even maybe per region)
@@ -305,6 +320,8 @@ train_y = country_cumsum["cases"].astype('float64').values[:-5]
 hold_out_x = days_since_100[-5:]
 hold_out_y = country_cumsum["cases"].astype('float64').values[-5:] 
 ```
+
+### 模型训练
 
 ```py
 # Training
@@ -335,6 +352,8 @@ The acceptance probability does not match the target. It is 0.901537203821684, b
 
 是的，看起来不错。我们来测试一下。我不能想象它会错得太多，因为它现在实际上是一条直线。
 
+### 使用保留数据测试模型
+
 ```py
 # New model with holdout data
 with model_factory(country, hold_out_x, hold_out_y) as test_model:
@@ -351,6 +370,8 @@ with model_factory(country, hold_out_x, hold_out_y) as test_model:
 ```
 
 ![](img/75128836f5c9bc45d39e324cae226e9e.png)
+
+### 生成预测病例数
 
 ```py
 # Generate the predicted number of cases (assuming normally distributed on the output)
@@ -373,6 +394,8 @@ print_errors(hold_out_y, predicted_cases)
 1-day cumulative prediction error: -3332.0 cases (-9.9 %)
 5-day cumulative prediction error: -13123.0 cases (-25.4 %) 
 ```
+
+### 预测未来病例数
 
 ```py
 new_x = [hold_out_x[-1] + 1, hold_out_x[-1] + 5]

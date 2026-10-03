@@ -1,3 +1,4 @@
+
 # Python 之前的机器学习第 1 部分&数据可视化
 
 > 原文：<https://pub.towardsai.net/machine-learning-prior-part-1-data-visualization-ba6155bf118?source=collection_archive---------4----------------------->
@@ -48,7 +49,9 @@ pub.towardsai.net](/machine-learning-a-z-briefly-explained-part-2-61191a01c235)
 主要是；
 
 *   统计数字
+
 *   编程；编排
+
 *   结石
 
 ![](img/469b82f66df27f433a20908d5733d556.png)
@@ -72,14 +75,19 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-part-2-fef63089b09d)
 在 Python 中，我把这个过程分为四个部分。
 
 *   数据可视化-***Matplotlib&Seaborn***
+
 *   数据分析- ***熊猫***
+
 *   熟悉数据类型- ***Numpy***
+
 *   建筑模型-***Scikit-学习***
 
 还有，我把模型类型分为三种，分别是；
 
 *   回归
+
 *   分类
+
 *   使聚集
 
 [](/regression-a-z-briefly-explained-618e5d5c89f8) [## 回归 A-Z 简要说明
@@ -117,8 +125,11 @@ medium.com](https://medium.com/mlearning-ai/classification-a-z-briefly-explained
 就像后一段代码一样，
 
 *   通过 loading 和 seaborn 下载数据
+
 *   Load_dataset 方法，删除分类列并
+
 *   通过选择 x 和 y 绘制相应的线图。
+
 *   [求更](https://seaborn.pydata.org/generated/seaborn.lineplot.html)
 
 ![](img/523e41738bb5aa28bed4bf7782104825.png)
@@ -130,9 +141,13 @@ medium.com](https://medium.com/mlearning-ai/classification-a-z-briefly-explained
 如果你想看一个动画图表；
 
 *   加载库
+
 *   对值进行排序
+
 *   设置 png 的数量大小，这将创建你的动画线图的 gif。
+
 *   写一个循环。
+
 *   保存你的 gif。
 
 ![](img/7176eb46004e078572f0844234f5f838.png)
@@ -148,10 +163,15 @@ medium.com](https://medium.com/mlearning-ai/classification-a-z-briefly-explained
 现在让我们一步一步来解释
 
 *   下载并加载数据
+
 *   定义 fig 和 ax。
+
 *   定义直方图和柱形图。
+
 *   设置标题、x 和 y 标签
+
 *   定义阈值，并相应地画线。
+
 *   更多[论据](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.axhline.html)。
 
 ![](img/fe2344270699e5a84b4b9b400c4464d7.png)
@@ -163,9 +183,13 @@ medium.com](https://medium.com/mlearning-ai/classification-a-z-briefly-explained
 这里是[的源头 *distplot。*](https://seaborn.pydata.org/generated/seaborn.distplot.html)
 
 *   导入库。
+
 *   加载数据集
+
 *   定义列名
+
 *   ***kde-*** 绘制高斯核密度与否。
+
 *   ***面元-*** 直方图面元宽度
 
 ![](img/3b5c1bbe44d6adc8db792a1dec083eaa.png)
@@ -179,13 +203,17 @@ medium.com](https://medium.com/mlearning-ai/classification-a-z-briefly-explained
 ## Matplotlib
 
 *   下载必要的库和数据集。
+
 *   设置标题和网格选项
+
 *   有关散点图的更多信息，请参见 [matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.scatter.html) 。
 
 ## 海生的
 
 *   下载必要的库和数据集。
+
 *   设置背景[样式。](https://seaborn.pydata.org/generated/seaborn.set_style.html)
+
 *   设定图例等，求[更求](https://seaborn.pydata.org/generated/seaborn.FacetGrid.html)
 
 ![](img/cef53d0ac805b3496221e604be39c561.png)
@@ -203,7 +231,9 @@ medium.com](https://medium.com/mlearning-ai/classification-a-z-briefly-explained
 ## Matplotlib
 
 *   加载库和下载数据
+
 *   选择虹膜萼片长度列并观察。
+
 *   求[更求](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.violinplot.html)。
 
 ![](img/84016cdbb37272419fe98067cb1ee000.png)
@@ -213,8 +243,11 @@ medium.com](https://medium.com/mlearning-ai/classification-a-z-briefly-explained
 ## 海生的
 
 *   导入 Seaborn 和数据集。
+
 *   选择前 100 列来比较 setosa 和 versicolor。
+
 *   选择萼片和花瓣长度。
+
 *   求[更。](https://seaborn.pydata.org/generated/seaborn.violinplot.html)
 
 ![](img/3b9fa936ccc9462fc946623155a3331e.png)

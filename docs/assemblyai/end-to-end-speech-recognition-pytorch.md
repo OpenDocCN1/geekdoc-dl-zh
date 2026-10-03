@@ -1,3 +1,4 @@
+
 # 在 PyTorch 中构建端到端语音识别模型
 
 > 原文：<https://www.assemblyai.com/blog/end-to-end-speech-recognition-pytorch/>
@@ -158,6 +159,93 @@ def data_processing(data, data_type="train"):
 
 该模型输出字符的概率矩阵，我们将使用该矩阵输入到我们的解码器中，以提取模型认为最有可能说出的字符。
 
+
+
+# 选择正确的优化器和调度器——AdamW 具有超强的收敛性
+
+优化器和学习率计划在让我们的模型收敛到最佳点方面起着非常重要的作用。选择正确的优化器和调度器还可以节省您的计算时间，并帮助您的模型更好地推广到现实世界的用例。对于我们的模型，我们将使用 **AdamW** 和 **单周期学习率调度器**。**Adam** 是一个广泛使用的优化器，它可以帮助你的模型更快地收敛，从而节省计算时间，但它因不能像 **随机梯度下降** 又名 **SGD** 一样泛化而臭名昭著。
+
+**AdamW** 最早是在[解耦权重衰减正则化](https://arxiv.org/abs/1711.05101?undefined)中引入的，被认为是对 **Adam** 的“修正”。文章指出，原 **Adam** 算法有一个错误的权重衰减实现，对此 **AdamW** 试图修复。这个修正有助于解决亚当的泛化问题。
+
+**单周期学习率调度器** 在[超收敛:使用大学习率的神经网络非常快速的训练](https://arxiv.org/abs/1708.07120?undefined)一文中首次介绍。这篇论文表明，使用一个简单的技巧，你可以训练神经网络的速度提高一个数量级，同时保持它们的泛化能力。你从一个低的学习速率开始，升温到一个大的最大学习速率，然后线性衰减到你最初开始的同一点。
+
+![](img/ea6757af130405dec08e00a6ebe96d3f.png)
+
+因为最大学习率比最小学习率高很多，所以您也获得了一些正则化的好处，这有助于您的模型在数据集较少的情况下更好地进行概化。
+
+对于 PyTorch，这两个方法已经是包的一部分了。
+
+```py
+optimizer = optim.AdamW(model.parameters(), hparams['learning_rate'])
+scheduler = optim.lr_scheduler.OneCycleLR(optimizer,
+	max_lr=hparams['learning_rate'],
+	steps_per_epoch=int(len(train_loader)),
+	epochs=hparams['epochs'],
+	anneal_strategy='linear')
+```
+
+# CTC 丢失功能-将音频与抄本对齐
+
+我们的模型将被训练来预测我们馈入模型的声谱图中每一帧(即时间步长)字母表中所有字符的概率分布。
+
+![](img/6c39c5a5694798bd9530310a3185cb75.png)
+
+传统的语音识别模型会要求你在训练之前将抄本文本与音频对齐，并且该模型会被训练来预测特定帧处的特定标签。
+
+CTC 丢失功能的创新之处在于它允许我们跳过这一步。我们的模型将在训练过程中学习对齐脚本本身。这其中的关键是由 CTC 引入的“空白”标签，它使模型能够说某个音频帧没有产生一个字符。你可以从[这篇出色的帖子](https://distill.pub/2017/ctc/?undefined)中看到关于 CTC 及其工作原理的更详细的解释。
+
+PyTorch 还内置了 CTC 丢失功能。
+
+```py
+criterion = nn.CTCLoss(blank=28).to(device)
+```
+
+# 评估你的语音模型
+
+在评估您的语音识别模型时，行业标准使用单词错误率(WER)作为度量标准。单词错误率确实如其所言——它获取模型输出的转录和真实转录，并测量它们之间的错误。你可以在这里看到这是如何实现的[。另一个有用的指标叫做字符错误率(CER)。CER 测量模型输出和真实标签之间的字符误差。这些指标有助于衡量模型的性能。](https://colab.research.google.com/drive/1IPpwx4rX32rqHKpLz7dc8sOKspUa-YKO?undefined)
+
+对于本教程，我们将使用“贪婪”解码方法将模型的输出处理成字符，这些字符可以组合起来创建副本。“贪婪”解码器接收模型输出，该模型输出是字符的 softmax 概率矩阵，并且对于每个时间步长(谱图帧)，它选择具有最高概率的标签。如果标签是空白标签，我们会将其从最终抄本中删除。
+
+```py
+def GreedyDecoder(output, labels, label_lengths, blank_label=28, collapse_repeated=True):
+    arg_maxes = torch.argmax(output, dim=2)
+    decodes = []
+    targets = []
+    for i, args in enumerate(arg_maxes):
+        decode = []
+        targets.append(text_transform.int_to_text(labels[i][:label_lengths[i]].tolist()))
+        for j, index in enumerate(args):
+            if index != blank_label:
+                if collapse_repeated and j != 0 and index == args[j -1]:
+                    continue
+                decode.append(index.item())
+        decodes.append(text_transform.int_to_text(decode))
+    return decodes, targets
+```
+
+# 使用 Comet.ml 训练和监控您的实验
+
+[Comet.ml](https://www.comet.ml/site/?undefined) 提供了一个平台，允许深度学习研究人员跟踪、比较、解释和优化他们的实验和模型。Comet.ml 提高了我们在 AssemblyAI 的工作效率，我们强烈推荐团队使用这个平台进行任何类型的数据科学实验。Comet.ml 设置起来超级简单。只需几行代码就能完成。
+
+```py
+# initialize experiment object
+experiment = Experiment(api_key=comet_api_key, project_name=project_name)
+experiment.set_name(exp_name)
+
+# track metrics
+experiment.log_metric('loss', loss.item())
+```
+
+Comet.ml 为您提供了一个非常高效的仪表板，您可以在其中查看和跟踪模型的进度。
+
+![comet-img-1.png](img/2e6a4781f7d5a51369b66be3f6eef5c6.png)
+
+您可以使用 Comet 来跟踪度量、代码、超级参数、您的模型的图表，以及其他许多东西！Comet 提供的一个非常方便的特性是能够将您的实验与许多其他实验进行比较。
+
+![](img/e5ef17fd8824597bc60c2a0bd787b4f1.png)
+
+Comet 有丰富的特性集，我们不会在这里一一介绍，但是我们强烈建议使用它来提高生产率和健全性。最后，这是我们培训脚本的其余部分。
+
 ```py
 class CNNLayerNorm(nn.Module):
     """Layer normalization built for cnns input"""
@@ -254,90 +342,9 @@ class SpeechRecognitionModel(nn.Module):
         return x
 ```
 
-## 选择正确的优化器和调度器——AdamW 具有超强的收敛性
 
-优化器和学习率计划在让我们的模型收敛到最佳点方面起着非常重要的作用。选择正确的优化器和调度器还可以节省您的计算时间，并帮助您的模型更好地推广到现实世界的用例。对于我们的模型，我们将使用 ****AdamW**** 和 ****单周期学习率调度器**** 。 ****Adam**** 是一个广泛使用的优化器，它可以帮助你的模型更快地收敛，从而节省计算时间，但它因不能像 ****随机梯度下降**** 又名 ****SGD**** 一样泛化而臭名昭著。
 
-****AdamW**** 最早是在[解耦权重衰减正则化](https://arxiv.org/abs/1711.05101?undefined)中引入的，被认为是对 ****Adam**** 的“修正”。文章指出，原 ****Adam**** 算法有一个错误的权重衰减实现，对此 ****AdamW**** 试图修复。这个修正有助于解决亚当 的泛化问题。
-
-****单周期学习率调度器**** 在[超收敛:使用大学习率的神经网络非常快速的训练](https://arxiv.org/abs/1708.07120?undefined)一文中首次介绍。这篇论文表明，使用一个简单的技巧，你可以训练神经网络的速度提高一个数量级，同时保持它们的泛化能力。你从一个低的学习速率开始，升温到一个大的最大学习速率，然后线性衰减到你最初开始的同一点。
-
-![](img/ea6757af130405dec08e00a6ebe96d3f.png)
-
-因为最大学习率比最小学习率高很多，所以您也获得了一些正则化的好处，这有助于您的模型在数据集较少的情况下更好地进行概化。
-
-对于 PyTorch，这两个方法已经是包的一部分了。
-
-```py
-optimizer = optim.AdamW(model.parameters(), hparams['learning_rate'])
-scheduler = optim.lr_scheduler.OneCycleLR(optimizer,
-	max_lr=hparams['learning_rate'],
-	steps_per_epoch=int(len(train_loader)),
-	epochs=hparams['epochs'],
-	anneal_strategy='linear')
-```
-
-## CTC 丢失功能-将音频与抄本对齐
-
-我们的模型将被训练来预测我们馈入模型的声谱图中每一帧(即时间步长)字母表中所有字符的概率分布。
-
-![](img/6c39c5a5694798bd9530310a3185cb75.png)
-
-传统的语音识别模型会要求你在训练之前将抄本文本与音频对齐，并且该模型会被训练来预测特定帧处的特定标签。
-
-CTC 丢失功能的创新之处在于它允许我们跳过这一步。我们的模型将在训练过程中学习对齐脚本本身。这其中的关键是由 CTC 引入的“空白”标签，它使模型能够说某个音频帧没有产生一个字符。你可以从[这篇出色的帖子](https://distill.pub/2017/ctc/?undefined)中看到关于 CTC 及其工作原理的更详细的解释。
-
-PyTorch 还内置了 CTC 丢失功能。
-
-```py
-criterion = nn.CTCLoss(blank=28).to(device)
-```
-
-## 评估你的语音模型
-
-在评估您的语音识别模型时，行业标准使用单词错误率(WER)作为度量标准。单词错误率确实如其所言——它获取模型输出的转录和真实转录，并测量它们之间的错误。你可以在这里看到这是如何实现的[。另一个有用的指标叫做字符错误率(CER)。CER 测量模型输出和真实标签之间的字符误差。这些指标有助于衡量模型的性能。](https://colab.research.google.com/drive/1IPpwx4rX32rqHKpLz7dc8sOKspUa-YKO?undefined)
-
-对于本教程，我们将使用“贪婪”解码方法将模型的输出处理成字符，这些字符可以组合起来创建副本。“贪婪”解码器接收模型输出，该模型输出是字符的 softmax 概率矩阵，并且对于每个时间步长(谱图帧)，它选择具有最高概率的标签。如果标签是空白标签，我们会将其从最终抄本中删除。
-
-```py
-def GreedyDecoder(output, labels, label_lengths, blank_label=28, collapse_repeated=True):
-    arg_maxes = torch.argmax(output, dim=2)
-    decodes = []
-    targets = []
-    for i, args in enumerate(arg_maxes):
-        decode = []
-        targets.append(text_transform.int_to_text(labels[i][:label_lengths[i]].tolist()))
-        for j, index in enumerate(args):
-            if index != blank_label:
-                if collapse_repeated and j != 0 and index == args[j -1]:
-                    continue
-                decode.append(index.item())
-        decodes.append(text_transform.int_to_text(decode))
-    return decodes, targets
-```
-
-## 使用 Comet.ml 训练和监控您的实验
-
-[Comet.ml](https://www.comet.ml/site/?undefined) 提供了一个平台，允许深度学习研究人员跟踪、比较、解释和优化他们的实验和模型。Comet.ml 提高了我们在 AssemblyAI 的工作效率，我们强烈推荐团队使用这个平台进行任何类型的数据科学实验。Comet.ml 设置起来超级简单。只需几行代码就能完成。
-
-```py
-# initialize experiment object
-experiment = Experiment(api_key=comet_api_key, project_name=project_name)
-experiment.set_name(exp_name)
-
-# track metrics
-experiment.log_metric('loss', loss.item())
-```
-
-Comet.ml 为您提供了一个非常高效的仪表板，您可以在其中查看和跟踪模型的进度。
-
-![comet-img-1.png](img/2e6a4781f7d5a51369b66be3f6eef5c6.png)
-
-您可以使用 Comet 来跟踪度量、代码、超级参数、您的模型的图表，以及其他许多东西！Comet 提供的一个非常方便的特性是能够将您的实验与许多其他实验进行比较。
-
-![](img/e5ef17fd8824597bc60c2a0bd787b4f1.png)
-
-Comet 有丰富的特性集，我们不会在这里一一介绍，但是我们强烈建议使用它来提高生产率和健全性。最后，这是我们培训脚本的其余部分。
+# 语音识别模型训练与评估
 
 ```py
 class IterMeter(object):
@@ -472,7 +479,7 @@ def main(learning_rate=5e-4, batch_size=20, epochs=10,
         test(model, device, test_loader, criterion, epoch, iter_meter, experiment)
 ```
 
-训练函数根据完整的数据时段训练模型。测试函数在每个时期之后对测试数据评估模型。它得到模型的检验损失以及 cer 和 wer。您现在可以在 [Google 联合实验室](https://colab.research.google.com/drive/1IPpwx4rX32rqHKpLz7dc8sOKspUa-YKO?undefined)的 GPU 支持下开始运行训练脚本。
+训练函数根据完整的数据时段训练模型。测试函数在每个时期之后对测试数据评估模型。它得到模型的检验损失以及`cer`和`wer`。您现在可以在 [Google 联合实验室](https://colab.research.google.com/drive/1IPpwx4rX32rqHKpLz7dc8sOKspUa-YKO?undefined)的 GPU 支持下开始运行训练脚本。
 
 ## 如何提高准确率
 
@@ -482,7 +489,7 @@ def main(learning_rate=5e-4, batch_size=20, epochs=10,
 
 本教程更容易理解，因此与 BERT(3.4 亿个参数)相比，它是一个相对较小的模型(2300 万个参数)。看起来你的网络越大，它的表现就越好，尽管回报是递减的。然而，正如 OpenAI 的研究 [Deep Double Descent](https://openai.com/blog/deep-double-descent/) 所证明的那样，更大的模型等同于更好的性能并不总是如此。
 
-这个模型有 3 个剩余的 CNN 层和 5 个双向 GRU 层，这应该允许您在一个至少有 11GB 内存的 GPU 上训练一个合理的批量大小。您可以调整 main 函数中的一些 hyper 参数，以根据您的用例和计算可用性来减少或增加模型大小。
+这个模型有 3 个剩余的 CNN 层和 5 个双向 GRU 层，这应该允许您在一个至少有 11GB 内存的 GPU 上训练一个合理的批量大小。您可以调整`main`函数中的一些 hyper 参数，以根据您的用例和计算可用性来减少或增加模型大小。
 
 ## 深度学习语音识别的最新进展
 

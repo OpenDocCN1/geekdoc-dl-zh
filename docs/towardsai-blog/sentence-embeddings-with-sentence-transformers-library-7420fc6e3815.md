@@ -1,3 +1,5 @@
+
+
 # 用句子变形库嵌入句子
 
 > 原文：<https://pub.towardsai.net/sentence-embeddings-with-sentence-transformers-library-7420fc6e3815?source=collection_archive---------0----------------------->
@@ -29,9 +31,9 @@ from sentence_transformers import SentenceTransformer
 model = SentenceTransformer('model_name_or_path')
 ```
 
-在下面的例子中，我们将一个预先训练好的模型`distilbert-base-nli-stsb-mean-tokens`传递给`SentenceTransformer` 来计算句子嵌入。预训练模型的完整列表见[此处](https://www.sbert.net/docs/pretrained_models.html)。请注意，没有一个嵌入可以适用于所有的任务，因此我们应该尝试这些模型中的一些，并选择最有效的一个。
+在下面的例子中，我们将一个预先训练好的模型`distilbert-base-nli-stsb-mean-tokens`传递给`SentenceTransformer`来计算句子嵌入。预训练模型的完整列表见[此处](https://www.sbert.net/docs/pretrained_models.html)。请注意，没有一个嵌入可以适用于所有的任务，因此我们应该尝试这些模型中的一些，并选择最有效的一个。
 
-> **注意** : `sentence-transformers`模型也托管在 Huggingface 存储库中。所以我们可以直接使用 Hugginface 的`Transformers`库来生成句子嵌入，而不需要安装`sentence-transformers`库。这里给出了[的示例代码](https://www.sbert.net/docs/usage/computing_sentence_embeddings.html#sentence-embeddings-with-transformers)。
+> **注意**：`sentence-transformers`模型也托管在 Huggingface 存储库中。所以我们可以直接使用 Hugginface 的`Transformers`库来生成句子嵌入，而不需要安装`sentence-transformers`库。这里给出了[的示例代码](https://www.sbert.net/docs/usage/computing_sentence_embeddings.html#sentence-embeddings-with-transformers)。
 
 ## 2.语义文本相似度
 
@@ -39,12 +41,15 @@ model = SentenceTransformer('model_name_or_path')
 
 下面列出了句子相似度的推荐模型。这些模型在&[STS](https://www.sbert.net/docs/pretrained-models/sts-models.html)数据上训练，在 STSbenchmark 数据集上评估。作者推荐型号`distilbert-base-nli-stsb-mean-tokens`，因为它在速度和性能之间达到了完美的平衡。
 
-**Roberta-large-nli-STSb-mean-tokens**—STSb 性能:86.39
-**Roberta-base-nli-STSb-mean-tokens**—STSb 性能:85.44
-—Bert-large-nli-STSb-mean-tokens—STSb 性能:85.29
+**Roberta-large-nli-STSb-mean-tokens**—STSb 性能：86.39
+
+**Roberta-base-nli-STSb-mean-tokens**—STSb 性能：85.44
+
+**Bert-large-nli-STSb-mean-tokens**—STSb 性能：85.29
+
 **distilbert-base-nli-STSb-mean-tokens**
 
-让我们看一个我们在前面的例子中使用的句子之间的余弦相似性的例子:
+让我们看一个我们在前面的例子中使用的句子之间的余弦相似性的例子：
 
 该方法使用强力方法来寻找得分最高的对，其具有二次复杂度。对于较长的句子，这种方法不可行。下面讨论的释义挖掘是最佳方法。
 
@@ -52,7 +57,7 @@ model = SentenceTransformer('model_name_or_path')
 
 当我们需要处理大量的句子集合(10，000 个或更多)时，会使用复述挖掘。在这里可以找到[对释义挖掘的更详细的解释。](https://www.sbert.net/docs/usage/paraphrase_mining.html#paraphrase-mining)
 
-让我们看一个使用释义挖掘的例子:
+让我们看一个使用释义挖掘的例子：
 
 ## 4.语义搜索
 
@@ -72,8 +77,9 @@ model = SentenceTransformer('model_name_or_path')
 
 ### 这个框架提供了一个简单的方法来计算句子和段落的密集向量表示(也称为…
 
-github.com](https://github.com/UKPLab/sentence-transformers)  [## 句子变压器文件-句子-变压器文件
+github.com](https://github.com/UKPLab/sentence-transformers) [## 句子变压器文件-句子-变压器文件
 
 ### 编辑描述
 
 www.sbert.net](https://www.sbert.net/index.html)
+

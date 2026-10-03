@@ -1,3 +1,5 @@
+
+
 # 变压器神奇应用之旅——第二部分
 
 > 原文：<https://pub.towardsai.net/a-journey-into-the-fabulous-applications-of-transformers-part-2-81a349a70cf3?source=collection_archive---------2----------------------->
@@ -193,11 +195,18 @@ Output:
 
 为了清楚地看到输出，我们将导入`pandas`库，并在一个数据帧中看到结果。如下面的数据框所示，标签`food`和`sad`的得分高于其他标签。我们可以看到，给出的句子与标签`food` 的关联超过了所有其他标签。所以我们得到了最高分。
 
-```
+
+
+
+```python
 import pandas as pd
 df_result = pd.DataFrame(results)
 print(df_result.loc[:, ['labels','scores']])
-Output:
+```
+
+输出：
+
+```
           labels    scores
 0           food  0.872041
 1            sad  0.075757
@@ -207,19 +216,22 @@ Output:
 5          happy  0.008245
 ```
 
-## 10.填充蒙版
+## 10. 填充蒙版
 
-[屏蔽语言建模(MLM)](https://analyticsindiamag.com/a-complete-tutorial-on-masked-language-modelling-using-bert/) 的概念处理预测单词以替换数据中有意屏蔽的单词。这有助于提高对模型训练语言的统计理解，并带来更好的文本表示。MLM 的优点是自我监督的预训练，不需要标记数据进行训练。
+[屏蔽语言建模（MLM）](https://analyticsindiamag.com/a-complete-tutorial-on-masked-language-modelling-using-bert/) 的概念处理预测单词以替换数据中有意屏蔽的单词。这有助于提高对模型训练语言的统计理解，并带来更好的文本表示。MLM 的优点是自我监督的预训练，不需要标记数据进行训练。
 
-任务`[Fill Mask](https://huggingface.co/tasks/fill-mask),`因此处理屏蔽给定句子中的随机单词，并探索模型给出的替换屏蔽的各种建议。
+任务`fill-mask`因此处理屏蔽给定句子中的随机单词，并探索模型给出的替换屏蔽的各种建议。
 
-让我们从用任务`fill-mask`实例化`pipeline`开始，如下所示。由于我们没有给出具体的模型，所以下载默认模型(`[distilroberta-base](https://huggingface.co/distilroberta-base)`)。
+让我们从用任务`fill-mask`实例化`pipeline`开始，如下所示。由于我们没有给出具体的模型，所以下载默认模型（`distilroberta-base`）。
 
-```
+```python
 from transformers import pipeline
 fill_mask_clf = pipeline("fill-mask")
+```
 
-Output:
+输出：
+
+```
 No model was supplied, defaulted to distilroberta-base and revision ec58a5b (https://huggingface.co/distilroberta-base).
 Using a pipeline without specifying a model name and revision in production is not recommended.
 Downloading: 100%
@@ -236,10 +248,13 @@ Downloading: 100%
 
 现在，我们通过用`<mask>`标记屏蔽一个单词来给模型一个句子。在打印输出时，我们会看到屏蔽单词的五个不同的可能单词、相应的分数、标记表示和带有预测单词的完整句子。
 
-```
+```python
 print(fill_mask_clf("artificial intelligence is going to be <mask> in the future"))
+```
 
-Output:
+输出：
+
+```
 [{'score': 0.061495572328567505,
   'token': 30208,
   'token_str': ' commonplace',
@@ -269,5 +284,5 @@ Output:
 这个想法是理解一个模型的可能性，然后[根据自己的目的对其进行微调](https://towardsdatascience.com/advanced-techniques-for-fine-tuning-transformers-82e4e61e16e)。我们尝试得越多，学到的就越多。前进，成功！！！
 
 > 请在此[页面](https://medium.com/@dharini_r)中找到更多与 NLP 相关的文章。
-> 
+
 > 谢谢大家！！

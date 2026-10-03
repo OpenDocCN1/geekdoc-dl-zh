@@ -1,8 +1,9 @@
+
 # 使用 StreamLit 分析 Whatsapp 群聊—第二部分
 
 > 原文：<https://pub.towardsai.net/whatsapp-group-chat-analysis-part-ii-efd7d4d0b051?source=collection_archive---------1----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)，[编程](https://towardsai.net/p/category/programming)
+## 数据科学，编程
 
 ## 我的应用程序从笔记本到使用 Streamlit 和 Heroku 的 web 应用程序的旅程。
 
@@ -21,7 +22,7 @@ web 应用程序的屏幕截图。
 Streamlit 是一个开源的应用程序框架，通过它我们可以为机器学习和数据科学创建高性能和漂亮的 web 应用程序。一切都是纯 python 写的。让我们开始吧！
 
 1.  确保您安装了 [Python 3.6](https://www.python.org/downloads/) 或更高版本。
-2.  使用 [PIP](https://pip.pypa.io/en/stable/installing/) 安装 Streamlit:
+2.  使用 [PIP](https://pip.pypa.io/en/stable/installing/) 安装 Streamlit：
 
 ```
 pip install streamlit
@@ -38,6 +39,7 @@ streamlit hello
 ![](img/e6220069113b98bfce0c091e6059820e.png)
 
 可以看到一个看起来简单整洁的默认布局。为了创建我们的应用程序，让我们创建一个新的 python 脚本`Whatsapp_Analysis.py`并开始编写代码！
+
 首先，我们将导入所需的依赖关系。Streamlit 为我们提供了一些实用功能，如`st.text()`、`st.sidebar.text()`、`st.markdown()`等。我们可以在`st.markdown()`中嵌入 HTML 代码，确保我们可以修改用户界面。
 
 ## 输出—
@@ -58,7 +60,7 @@ Streamlit 的架构允许我们像编写 python 脚本一样编写应用程序�
 
 # 小工具
 
-当您将数据放入您想要探索的状态时，您可以添加像`[st.slider()](https://docs.streamlit.io/en/stable/api.html#streamlit.slider)`、`[st.button()](https://docs.streamlit.io/en/stable/api.html#streamlit.button)`或`[st.selectbox()](https://docs.streamlit.io/en/stable/api.html#streamlit.selectbox)`这样的小部件。这非常简单——只需将小部件视为变量:
+当您将数据放入您想要探索的状态时，您可以添加像`st.slider()`、`st.button()`或`st.selectbox()`这样的小部件。这非常简单——只需将小部件视为变量：
 
 在我们的聊天分析应用中，我们将使用两个小部件。一个上传聊天文件，另一个根据用户输入过滤统计数据。
 
@@ -107,10 +109,10 @@ option = st.selectbox("", authorlist)
 
 正如我已经提到的，每当我们给出一个新的输入流时，它就从上到下运行 python 脚本。在我们的例子中，当我们从下拉列表中选择一个用户时，Streamlit 运行整个脚本，包括打开文件、解析文件、创建数据框和应用过滤。
 
-这不是一个最优的方式，因为过滤只需要数据框并每次解析数据，当我们点击每个用户时再次创建数据框是不合适的。因此，我们将使用 st.cache()命令和`load_data()`函数。这将确保第二次运行`load_data()`函数时，其结果将直接从缓存中取出，而不是重新运行该函数。这提高了应用程序的速度并增强了性能。
+这不是一个最优的方式，因为过滤只需要数据框并每次解析数据，当我们点击每个用户时再次创建数据框是不合适的。因此，我们将使用`st.cache()`命令和`load_data()`函数。这将确保第二次运行`load_data()`函数时，其结果将直接从缓存中取出，而不是重新运行该函数。这提高了应用程序的速度并增强了性能。
 
 ```
-[@st](http://twitter.com/st).cache(allow_output_mutation=True)
+@st.cache(allow_output_mutation=True)
 # This function parses the text file and creates the data frame.
 def load_data(uploaded_file):
          .....function body
@@ -121,6 +123,7 @@ def load_data(uploaded_file):
 Heroku 是一个平台即服务(PaaS ),支持开发者完全在云中构建、运行和操作应用。我们将把我们的 web 应用程序部署到 Heroku。这是一个简短的过程，在这篇文章[中有很好的解释。](https://towardsdatascience.com/deploy-streamlit-on-heroku-9c87798d2088)
 
 您可以通过点击下面的链接访问完全运行的 web 应用程序。
+
 [Whatsapp-群聊-分析器](https://group-whatsapp-analyzer.herokuapp.com/)。
 
 # 结论

@@ -1,3 +1,4 @@
+
 # 使用 RNN 预测股价：第 1 部分
 
 > 原文：[`lilianweng.github.io/posts/2017-07-08-stock-rnn-part-1/`](https://lilianweng.github.io/posts/2017-07-08-stock-rnn-part-1/)
@@ -10,29 +11,20 @@
 
 互联网上有许多教程，比如：
 
-+   [一个新手实现 RNN-LSTM 使用 Tensorflow 的指南](http://monik.in/a-noobs-guide-to-implementing-rnn-lstm-using-tensorflow/)
-
-+   [TensorFlow RNN 教程](https://svds.com/tensorflow-rnn-tutorial/)
-
-+   [使用 Tensorflow 示例的 LSTM](https://medium.com/towards-data-science/lstm-by-example-using-tensorflow-feb0c1968537)
-
-+   [如何在 TensorFlow 中构建递归神经网络](https://medium.com/@erikhallstrm/hello-world-rnn-83cd7105b767)
-
-+   [Tensorflow 中的 RNN，实用指南和未记录的功能](http://www.wildml.com/2016/08/rnns-in-tensorflow-a-practical-guide-and-undocumented-features/)
-
-+   [使用 TensorFlow 进行序列预测的递归神经网络(LSTM)](http://mourafiq.com/2016/05/15/predicting-sequences-using-rnn-in-tensorflow.html)
-
-+   [任何人都可以学会用 Python 编写 LSTM-RNN](https://iamtrask.github.io/2015/11/15/anyone-can-code-lstm/)
-
-+   [如何使用 RNNs、TensorFlow 和 Cloud ML Engine 进行时间序列预测](https://medium.com/google-cloud/how-to-do-time-series-prediction-using-rnns-and-tensorflow-and-cloud-ml-engine-2ad2eeb189e8)
++ [一个新手实现 RNN-LSTM 使用 Tensorflow 的指南](http://monik.in/a-noobs-guide-to-implementing-rnn-lstm-using-tensorflow/)
++ [TensorFlow RNN 教程](https://svds.com/tensorflow-rnn-tutorial/)
++ [使用 Tensorflow 示例的 LSTM](https://medium.com/towards-data-science/lstm-by-example-using-tensorflow-feb0c1968537)
++ [如何在 TensorFlow 中构建递归神经网络](https://medium.com/@erikhallstrm/hello-world-rnn-83cd7105b767)
++ [Tensorflow 中的 RNN，实用指南和未记录的功能](http://www.wildml.com/2016/08/rnns-in-tensorflow-a-practical-guide-and-undocumented-features/)
++ [使用 TensorFlow 进行序列预测的递归神经网络(LSTM)](http://mourafiq.com/2016/05/15/predicting-sequences-using-rnn-in-tensorflow.html)
++ [任何人都可以学会用 Python 编写 LSTM-RNN](https://iamtrask.github.io/2015/11/15/anyone-can-code-lstm/)
++ [如何使用 RNNs、TensorFlow 和 Cloud ML Engine 进行时间序列预测](https://medium.com/google-cloud/how-to-do-time-series-prediction-using-rnns-and-tensorflow-and-cloud-ml-engine-2ad2eeb189e8)
 
 尽管存在这些现有教程，我仍然想写一个新的主要有三个原因：
 
-1.  早期的教程已经无法适应新版本了，因为 Tensorflow 仍在开发中，API 接口的变化很快。
-
-1.  许多教程在示例中使用合成数据。嗯，我想要使用真实世界的数据来尝试。
-
-1.  一些教程假设你事先了解 Tensorflow API 的一些内容，这使得阅读有点困难。
+1. 早期的教程已经无法适应新版本了，因为 Tensorflow 仍在开发中，API 接口的变化很快。
+2. 许多教程在示例中使用合成数据。嗯，我想要使用真实世界的数据来尝试。
+3. 一些教程假设你事先了解 Tensorflow API 的一些内容，这使得阅读有点困难。
 
 阅读了一堆例子后，我建议从 Penn Tree Bank（PTB）数据集中的[官方示例](https://github.com/tensorflow/models/tree/master/tutorials/rnn/ptb)开始。PTB 示例展示了一个漂亮且模块化设计模式的 RNN 模型，但这可能会阻碍你轻松理解模型结构。因此，在这里我将以非常直接的方式构建图形。
 
@@ -56,7 +48,7 @@
 
 $$ \begin{aligned} W_0 &= (p_0, p_1, \dots, p_{w-1}) \\ W_1 &= (p_w, p_{w+1}, \dots, p_{2w-1}) \\ \dots \\ W_t &= (p_{tw}, p_{tw+1}, \dots, p_{(t+1)w-1}) \end{aligned} $$
 
-来预测接下来窗口$w_{t+1}$中的价格：
+来预测接下来窗口$W_{t+1}$中的价格：
 
 $$ W_{t+1} = (p_{(t+1)w}, p_{(t+1)w+1}, \dots, p_{(t+2)w-1}) $$
 
@@ -108,23 +100,15 @@ $$ W’_t = (\frac{p_{tw}}{p_{tw-1}}, \frac{p_{tw+1}}{p_{tw-1}}, \dots, \frac{p_
 
 ## 定义
 
-+   `lstm_size`: 一个 LSTM 层中的单元数。
-
-+   `num_layers`: 堆叠的 LSTM 层数。
-
-+   `keep_prob`: 在[dropout](https://www.cs.toronto.edu/~hinton/absps/JMLRdropout.pdf)操作中保留的细胞单位的百分比。
-
-+   `init_learning_rate`: 起始学习率。
-
-+   `learning_rate_decay`: 后续训练 epoch 中的衰减比率。
-
-+   `init_epoch`: 使用恒定`init_learning_rate`的迭代次数。
-
-+   `max_epoch`: 训练中的总迭代次数
-
-+   `input_size`: 滑动窗口/一个训练数据点的大小
-
-+   `batch_size`: 一个小批次中要使用的数据点数量。
++ `lstm_size`: 一个 LSTM 层中的单元数。
++ `num_layers`: 堆叠的 LSTM 层数。
++ `keep_prob`: 在[dropout](https://www.cs.toronto.edu/~hinton/absps/JMLRdropout.pdf)操作中保留的细胞单位的百分比。
++ `init_learning_rate`: 起始学习率。
++ `learning_rate_decay`: 后续训练 epoch 中的衰减比率。
++ `init_epoch`: 使用恒定`init_learning_rate`的迭代次数。
++ `max_epoch`: 训练中的总迭代次数
++ `input_size`: 滑动窗口/一个训练数据点的大小
++ `batch_size`: 一个小批次中要使用的数据点数量。
 
 LSTM 模型有`num_layers`个堆叠的 LSTM 层，每个层包含`lstm_size`个 LSTM 单元。然后，对每个 LSTM 单元的输出应用保留概率为`keep_prob`的[dropout](https://www.cs.toronto.edu/~hinton/absps/JMLRdropout.pdf)掩码。dropout 的目标是消除对某一维度的潜在强依赖，以防止过拟合。
 
@@ -154,11 +138,9 @@ with lstm_graph.as_default():
 
 (3) 定义计算所需的数据。在这里，我们需要三个输入变量，全部定义为[`tf.placeholder`](https://www.tensorflow.org/versions/master/api_docs/python/tf/placeholder)，因为在图构建阶段我们不知道它们是什么。
 
-+   `inputs`: 训练数据*X*，一个形状为(# 数据示例，`num_steps`，`input_size`)的张量；数据示例的数量未知，因此为`None`。在我们的情况下，它将在训练会话中成为`batch_size`。如果感到困惑，请查看 input format example。
-
-+   `targets`: 训练标签*y*，一个形状为(# 数据示例，`input_size`)的张量。
-
-+   `learning_rate`: 一个简单的浮点数。
++ `inputs`: 训练数据*X*，一个形状为(# 数据示例，`num_steps`，`input_size`)的张量；数据示例的数量未知，因此为`None`。在我们的情况下，它将在训练会话中成为`batch_size`。如果感到困惑，请查看 input format example。
++ `targets`: 训练标签*y*，一个形状为(# 数据示例，`input_size`)的张量。
++ `learning_rate`: 一个简单的浮点数。
 
 ```py
  # Dimension = ( #     number of data examples, #     number of input in one computation step, #     number of numbers in one input # ) # We don't know the number of examples beforehand, so it is None. inputs = tf.placeholder(tf.float32, [None, config.num_steps, config.input_size]) targets = tf.placeholder(tf.float32, [None, config.input_size]) learning_rate = tf.placeholder(tf.float32, None) 
@@ -172,108 +154,168 @@ with lstm_graph.as_default():
 
 (5) 如果需要，让我们将单元格堆叠成多个层。`MultiRNNCell`有助于将多个简单单元格按顺序连接起来组成一个单元格。
 
+
+
+# 构建 LSTM 图
+
+## 定义 LSTM 单元格
+
+(1) 首先，我们定义一个辅助函数来创建单个 LSTM 单元格：
+
 ```py
- cell = tf.contrib.rnn.MultiRNNCell( [_create_one_cell() for _ in range(config.num_layers)], state_is_tuple=True ) if config.num_layers > 1 else _create_one_cell() 
+def _create_one_cell():
+    return tf.contrib.rnn.LSTMCell(config.lstm_size, state_is_tuple=True)
 ```
 
-(6) [`tf.nn.dynamic_rnn`](https://www.tensorflow.org/api_docs/python/tf/nn/dynamic_rnn)构建由`cell`（RNNCell）指定的递归神经网络。默认情况下，它返回一对（模型输出，状态），其中输出`val`的大小为（`batch_size`，`num_steps`，`lstm_size`）。状态指的是 LSTM 单元格的当前状态，在此处未使用。
+(2) 如果配置了多层 LSTM，则使用 `tf.contrib.rnn.MultiRNNCell` 将多个单元格堆叠起来：
 
 ```py
- val, _ = tf.nn.dynamic_rnn(cell, inputs, dtype=tf.float32) 
+cell = tf.contrib.rnn.MultiRNNCell(
+    [_create_one_cell() for _ in range(config.num_layers)],
+    state_is_tuple=True
+) if config.num_layers > 1 else _create_one_cell()
 ```
 
-(7) [`tf.transpose`](https://www.tensorflow.org/api_docs/python/tf/transpose)将输出从维度（`batch_size`，`num_steps`，`lstm_size`）转换为（`num_steps`，`batch_size`，`lstm_size`）。然后选择最后一个输出。
+## 构建动态 RNN
+
+(3) 使用 [`tf.nn.dynamic_rnn`](https://www.tensorflow.org/api_docs/python/tf/nn/dynamic_rnn) 构建由 `cell`（RNNCell）指定的递归神经网络。默认情况下，它返回一对（模型输出，状态），其中输出 `val` 的大小为（`batch_size`，`num_steps`，`lstm_size`）。状态指的是 LSTM 单元格的当前状态，在此处未使用。
 
 ```py
- # Before transpose, val.get_shape() = (batch_size, num_steps, lstm_size) # After transpose, val.get_shape() = (num_steps, batch_size, lstm_size) val = tf.transpose(val, [1, 0, 2]) # last.get_shape() = (batch_size, lstm_size) last = tf.gather(val, int(val.get_shape()[0]) - 1, name="last_lstm_output") 
+val, _ = tf.nn.dynamic_rnn(cell, inputs, dtype=tf.float32)
 ```
 
-(8) 定义隐藏层和输出层之间的权重和偏置。
+(4) 使用 [`tf.transpose`](https://www.tensorflow.org/api_docs/python/tf/transpose) 将输出从维度（`batch_size`，`num_steps`，`lstm_size`）转换为（`num_steps`，`batch_size`，`lstm_size`）。然后选择最后一个输出。
 
 ```py
- weight = tf.Variable(tf.truncated_normal([config.lstm_size, config.input_size])) bias = tf.Variable(tf.constant(0.1, shape=[config.input_size])) prediction = tf.matmul(last, weight) + bias 
+# Before transpose, val.get_shape() = (batch_size, num_steps, lstm_size)
+# After transpose, val.get_shape() = (num_steps, batch_size, lstm_size)
+val = tf.transpose(val, [1, 0, 2])
+# last.get_shape() = (batch_size, lstm_size)
+last = tf.gather(val, int(val.get_shape()[0]) - 1, name="last_lstm_output")
 ```
 
-(9) 我们使用均方误差作为损失度量，并使用[the RMSPropOptimizer 算法](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)进行梯度下降优化。
+## 定义输出层
+
+(5) 定义隐藏层和输出层之间的权重和偏置。
 
 ```py
- loss = tf.reduce_mean(tf.square(prediction - targets)) optimizer = tf.train.RMSPropOptimizer(learning_rate) minimize = optimizer.minimize(loss) 
+weight = tf.Variable(tf.truncated_normal([config.lstm_size, config.input_size]))
+bias = tf.Variable(tf.constant(0.1, shape=[config.input_size]))
+prediction = tf.matmul(last, weight) + bias
 ```
 
-## 开始训练会话
+## 定义损失和优化器
 
-(1) 要开始使用真实数据训练图形，我们首先需要启动一个[`tf.session`](https://www.tensorflow.org/api_docs/python/tf/Session)。
+(6) 我们使用均方误差作为损失度量，并使用 [the RMSPropOptimizer 算法](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf) 进行梯度下降优化。
 
 ```py
-with tf.Session(graph=lstm_graph) as sess: 
+loss = tf.reduce_mean(tf.square(prediction - targets))
+optimizer = tf.train.RMSPropOptimizer(learning_rate)
+minimize = optimizer.minimize(loss)
+```
+
+# 开始训练会话
+
+(1) 要开始使用真实数据训练图形，我们首先需要启动一个 [`tf.session`](https://www.tensorflow.org/api_docs/python/tf/Session)。
+
+```py
+with tf.Session(graph=lstm_graph) as sess:
 ```
 
 (2) 根据定义初始化变量。
 
 ```py
- tf.global_variables_initializer().run() 
+tf.global_variables_initializer().run()
 ```
 
-(0) 训练时期的学习率应该事先计算好。索引指的是时期索引。
+(3) 训练时期的学习率应该事先计算好。索引指的是时期索引。
 
 ```py
-learning_rates_to_use = [  config.init_learning_rate * ( config.learning_rate_decay ** max(float(i + 1 - config.init_epoch), 0.0) ) for i in range(config.max_epoch)] 
+learning_rates_to_use = [
+    config.init_learning_rate * (
+        config.learning_rate_decay ** max(float(i + 1 - config.init_epoch), 0.0)
+    ) for i in range(config.max_epoch)
+]
 ```
 
-(3) 下面的每个循环完成一个时期的训练。
+(4) 下面的每个循环完成一个时期的训练。
 
 ```py
- for epoch_step in range(config.max_epoch): current_lr = learning_rates_to_use[epoch_step]  # Check https://github.com/lilianweng/stock-rnn/blob/master/data_wrapper.py # if you are curious to know what is StockDataSet and how generate_one_epoch() # is implemented. for batch_X, batch_y in stock_dataset.generate_one_epoch(config.batch_size): train_data_feed = { inputs: batch_X, targets: batch_y, learning_rate: current_lr } train_loss, _ = sess.run([loss, minimize], train_data_feed) 
+for epoch_step in range(config.max_epoch):
+    current_lr = learning_rates_to_use[epoch_step]
+
+    # Check https://github.com/lilianweng/stock-rnn/blob/master/data_wrapper.py
+    # if you are curious to know what is StockDataSet and how generate_one_epoch()
+    # is implemented.
+    for batch_X, batch_y in stock_dataset.generate_one_epoch(config.batch_size):
+        train_data_feed = {
+            inputs: batch_X,
+            targets: batch_y,
+            learning_rate: current_lr
+        }
+        train_loss, _ = sess.run([loss, minimize], train_data_feed)
 ```
 
-(4) 不要忘记在最后保存您训练好的模型。
+(5) 不要忘记在最后保存您训练好的模型。
 
 ```py
- saver = tf.train.Saver() saver.save(sess, "your_awesome_model_path_and_name", global_step=max_epoch_step) 
+saver = tf.train.Saver()
+saver.save(sess, "your_awesome_model_path_and_name", global_step=max_epoch_step)
 ```
 
 完整的代码在[这里](https://github.com/lilianweng/stock-rnn/blob/master/build_graph.py)可用。
 
-## 使用 TensorBoard
+# 使用 TensorBoard
 
-在没有可视化的情况下构建图形就像在黑暗中绘画，非常模糊且容易出错。[Tensorboard](https://github.com/tensorflow/tensorboard)提供了图形结构和学习过程的简单可视化。查看这个[实践教程](https://youtu.be/eBbEDRsCmv4)，只需 20 分钟，但非常实用，并展示了几个实时演示。
+在没有可视化的情况下构建图形就像在黑暗中绘画，非常模糊且容易出错。[Tensorboard](https://github.com/tensorflow/tensorboard) 提供了图形结构和学习过程的简单可视化。查看这个[实践教程](https://youtu.be/eBbEDRsCmv4)，只需 20 分钟，但非常实用，并展示了几个实时演示。
 
 **简要总结**
 
-+   使用`with [tf.name_scope](https://www.tensorflow.org/api_docs/python/tf/name_scope)("your_awesome_module_name"):`将致力于相似目标的元素包装在一起。
++ 使用 `with [tf.name_scope](https://www.tensorflow.org/api_docs/python/tf/name_scope)("your_awesome_module_name"):` 将致力于相似目标的元素包装在一起。
 
-+   许多`tf.*`方法接受`name=`参数。分配一个自定义名称可以在阅读图时使您的生活更轻松。
++ 许多 `tf.*` 方法接受 `name=` 参数。分配一个自定义名称可以在阅读图时使您的生活更轻松。
 
-+   像[`tf.summary.scalar`](https://www.tensorflow.org/api_docs/python/tf/summary/scalar)和[`tf.summary.histogram`](https://www.tensorflow.org/api_docs/python/tf/summary/histogram)这样的方法有助于在迭代过程中跟踪图中变量的值。
++ 像 [`tf.summary.scalar`](https://www.tensorflow.org/api_docs/python/tf/summary/scalar) 和 [`tf.summary.histogram`](https://www.tensorflow.org/api_docs/python/tf/summary/histogram) 这样的方法有助于在迭代过程中跟踪图中变量的值。
 
-+   在培训会话中，使用[`tf.summary.FileWriter`](https://www.tensorflow.org/api_docs/python/tf/summary/FileWriter)定义一个日志文件。
++ 在培训会话中，使用 [`tf.summary.FileWriter`](https://www.tensorflow.org/api_docs/python/tf/summary/FileWriter) 定义一个日志文件。
 
 ```py
-with tf.Session(graph=lstm_graph) as sess:  merged_summary = tf.summary.merge_all() writer = tf.summary.FileWriter("location_for_keeping_your_log_files", sess.graph) writer.add_graph(sess.graph) 
+with tf.Session(graph=lstm_graph) as sess:
+    merged_summary = tf.summary.merge_all()
+    writer = tf.summary.FileWriter("location_for_keeping_your_log_files", sess.graph)
+    writer.add_graph(sess.graph)
 ```
 
 稍后，将训练进度和摘要结果写入文件。
 
 ```py
-_summary = sess.run([merged_summary], test_data_feed) writer.add_summary(_summary, global_step=epoch_step)  # epoch_step in range(config.max_epoch) 
+_summary = sess.run([merged_summary], test_data_feed)
+writer.add_summary(_summary, global_step=epoch_step)  # epoch_step in range(config.max_epoch)
 ```
 
 ![](img/411595a9adf0df339315eaa6562ec414.png)
 
-图 4a 由示例代码构建的 RNN 图。"train"模块已从主图中"移除"，因为在预测时不是模型的真正部分。
+图 4a 由示例代码构建的 RNN 图。"train" 模块已从主图中"移除"，因为在预测时不是模型的真正部分。
 
 ![](img/97b488cce9096211de3ac82005dcf119.png)
 
 图 4b 点击"output_layer"模块以展开并详细检查结构。
 
-完整的工作代码可在[github.com/lilianweng/stock-rnn](https://github.com/lilianweng/stock-rnn)中找到。
+完整的工作代码可在 [github.com/lilianweng/stock-rnn](https://github.com/lilianweng/stock-rnn) 中找到。
 
 # 结果
 
 我在实验中使用了以下配置。
 
 ```py
-num_layers=1 keep_prob=0.8 batch_size = 64 init_learning_rate = 0.001 learning_rate_decay = 0.99 init_epoch = 5 max_epoch = 100 num_steps=30 
+num_layers=1
+keep_prob=0.8
+batch_size = 64
+init_learning_rate = 0.001
+learning_rate_decay = 0.99
+init_epoch = 5
+max_epoch = 100
+num_steps=30
 ```
 
 （感谢 Yury 发现了我在价格归一化中的一个错误。我最终使用了同一时间窗口中的最后价格，而不是使用前一个时间窗口的最后价格。以下图表已经更正。）
@@ -282,20 +324,20 @@ num_layers=1 keep_prob=0.8 batch_size = 64 init_learning_rate = 0.001 learning_r
 
 ![](img/146df55d32c5be9691487675748b7822.png)
 
-图 5a 针对测试数据中最后 200 天的预测结果。模型使用 input_size=1 和 lstm_size=32 进行训练。
+图 5a 针对测试数据中最后 200 天的预测结果。模型使用 `input_size=1` 和 `lstm_size=32` 进行训练。
 
 ![](img/612756510988f4965ec39745e32ad9f4.png)
 
-图 5b 针对测试数据中最后 200 天的预测结果。模型使用 input_size=1 和 lstm_size=128 进行训练。
+图 5b 针对测试数据中最后 200 天的预测结果。模型使用 `input_size=1` 和 `lstm_size=128` 进行训练。
 
 ![](img/fc015f52515ba338298c6ce1bf8c7521.png)
 
-图 5c 针对测试数据中最后 200 天的预测结果。模型使用 input_size=5，lstm_size=128 和 max_epoch=75 进行训练（而不是 50）。
+图 5c 针对测试数据中最后 200 天的预测结果。模型使用 `input_size=5`，`lstm_size=128` 和 `max_epoch=75` 进行训练（而不是 50）。
 
-本教程中的示例代码可在[github.com/lilianweng/stock-rnn:scripts](https://github.com/lilianweng/stock-rnn/tree/master/scripts)中找到。
+本教程中的示例代码可在 [github.com/lilianweng/stock-rnn:scripts](https://github.com/lilianweng/stock-rnn/tree/master/scripts) 中找到。
 
-(更新于 2017 年 9 月 14 日) 模型代码已更新为封装在一个类中：[LstmRNN](https://github.com/lilianweng/stock-rnn/blob/master/model_rnn.py)。模型训练可以通过[main.py](https://github.com/lilianweng/stock-rnn/blob/master/main.py)触发，例如：
+(更新于 2017 年 9 月 14 日) 模型代码已更新为封装在一个类中：[LstmRNN](https://github.com/lilianweng/stock-rnn/blob/master/model_rnn.py)。模型训练可以通过 [main.py](https://github.com/lilianweng/stock-rnn/blob/master/main.py) 触发，例如：
 
 ```py
-python main.py --stock_symbol=SP500 --train --input_size=1 --lstm_size=128 
+python main.py --stock_symbol=SP500 --train --input_size=1 --lstm_size=128
 ```

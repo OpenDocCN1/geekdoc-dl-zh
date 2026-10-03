@@ -1,7 +1,6 @@
 
 # Transformer 自然语言处理
 
-
 自2017年问世以来，Transformer架构迅速成为在各种自然语言处理任务中取得最先进成果的主流架构。如果你是数据科学家或程序员，这本现已全面修订为彩色版的实用书籍将向你展示如何使用基于Python的深度学习库Hugging Face Transformers来训练和扩展这些大型模型。
 
 Transformer已被用于撰写逼真的新闻报道、改进Google搜索查询，甚至创建会讲冷笑话的聊天机器人。在这本指南中，作者刘易斯·滕斯特尔、莱安德罗·冯·韦拉和托马斯·沃尔夫（他们也是Hugging Face Transformers的创建者之一）采用实践方法，教你Transformer的工作原理以及如何将其集成到你的应用中。你将快速了解它们能帮助你解决的各种任务。
@@ -13,12 +12,16 @@ Transformer已被用于撰写逼真的新闻报道、改进Google搜索查询，
 - 从头开始训练Transformer，并学习如何扩展到多GPU和分布式环境
 
 > “这本关于卓越Transformer库的杰出著作——清晰度的典范！”
-—杰瑞米·霍华德
-fast.ai联合创始人，昆士兰大学教授
+> 
+> —杰瑞米·霍华德
+> 
+> fast.ai联合创始人，昆士兰大学教授
 
 > “对现代NLP最核心库的一份精彩、清晰而深刻的指南。强烈推荐！”
-—克里斯托弗·曼宁
-斯坦福大学Thomas M. Siebel机器学习教授
+> 
+> —克里斯托弗·曼宁
+> 
+> 斯坦福大学Thomas M. Siebel机器学习教授
 
 刘易斯·滕斯特尔是Hugging Face的机器学习工程师。他目前的工作重点是为NLP社区开发工具并教授人们如何有效使用它们。
 
@@ -39,8 +42,8 @@ Transformer改变了我们进行NLP的方式，而Hugging Face则开创了我们
 > 化繁为简。这是一本关于NLP、Transformer及其不断发展的生态系统（Hugging Face）的罕见而珍贵的书。无论这些对你来说仍然是流行语，还是你已经对其有了扎实的掌握，作者都将引导你，以幽默、科学的严谨性和大量的代码示例，深入探索这项最酷技术的最深层秘密。从“现成的预训练”到“从头定制”的模型，从性能到缺失标签问题，作者几乎涵盖了机器学习工程师在现实生活中遇到的每一个难题，并提供了最先进的解决方案，使这本书注定在未来几年内成为该领域的标准。
 
 —卢卡·佩罗齐博士，数据科学与机器学习
-埃森哲副经理
 
+埃森哲副经理
 
 ## 前言
 
@@ -55,7 +58,9 @@ Transformer改变了我们进行NLP的方式，而Hugging Face则开创了我们
 像大多数科学进步一样，NLP领域的这场近期革命建立在数百位无名英雄的辛勤工作之上。但其成功的三个关键要素确实脱颖而出：
 
 - *Transformer*是一种神经网络架构，于2017年在一篇名为“Attention Is All You Need”的开创性论文中提出，由谷歌研究人员团队发表。短短几年内，它席卷了整个领域，击败了通常基于循环神经网络（RNN）的先前架构。Transformer架构非常擅长捕捉长序列数据中的模式并处理海量数据集——以至于它的应用现在已远远超出NLP领域，例如扩展到图像处理任务。
+
 - 在大多数项目中，你无法获得一个巨大的数据集来从头训练模型。幸运的是，通常可以下载一个在通用数据集上*预训练*过的模型：然后你只需要在自己的（小得多的）数据集上对其进行微调。预训练自2010年代初以来一直是图像处理的主流，但在NLP中，它仅限于无上下文的词嵌入（即单个词的密集向量表示）。例如，“bear”这个词在“teddy bear”和“to bear”中具有相同的预训练嵌入。然后，在2018年，几篇论文提出了完整的语言模型，可以进行预训练并针对各种NLP任务进行微调；这彻底改变了游戏规则。
+
 - 像Hugging Face这样的*模型中心*也改变了游戏规则。在早期，预训练模型只是随意发布，因此不容易找到你需要的东西。墨菲定律保证了PyTorch用户只会找到TensorFlow模型，反之亦然。而当你确实找到一个模型时，弄清楚如何微调它也并非总是容易。这就是Hugging Face的Transformers库的用武之地：它是开源的，同时支持TensorFlow和PyTorch，并且可以轻松地从Hugging Face Hub下载最先进的预训练模型，为你的任务进行配置，在你的数据集上进行微调，并进行评估。该库的使用正在快速增长：2021年第四季度，有超过五千个组织使用它，并且每月通过pip安装超过四百万次。此外，该库及其生态系统正在超越NLP领域：图像处理模型也可用。你还可以从Hub下载大量数据集来训练或评估你的模型。
 
 那么，你还能要求什么呢？嗯，就是这本书！它由Hugging Face的开源开发者撰写——包括Transformers库的创建者！——并且它本书内容之广博与深入，令人叹为观止。它涵盖了从Transformer架构本身，到Transformers库及其整个生态系统的所有内容。我尤其欣赏其注重实践的方法：你可以跟随Jupyter笔记本进行操作，所有代码示例都直截了当、易于理解。作者们在训练超大型Transformer模型方面拥有丰富经验，并提供了大量确保一切高效运行的技巧与窍门。最后但同样重要的是，他们的写作风格直接而生动：读起来就像小说一样引人入胜。
@@ -63,6 +68,7 @@ Transformer改变了我们进行NLP的方式，而Hugging Face则开创了我们
 总之，我非常享受阅读这本书，我相信你也会如此。任何对构建具备最先进语言处理功能产品感兴趣的人，都需要阅读它。书中充满了所有正确的思想萌芽！
 
 — Aurélien Géron
+
 2021年11月，新西兰奥克兰
 
 ## 前言
@@ -152,15 +158,19 @@ class ConvNet(nn.Module):
 本书使用以下排版约定：
 
 *斜体*
+
 表示新术语、URL、电子邮件地址、文件名和文件扩展名。
 
 等宽字体
+
 用于程序清单，以及在段落中引用程序元素，如变量或函数名、数据库、数据类型、环境变量、语句和关键字。
 
 **等宽粗体**
+
 显示用户应按原样输入的命令或其他文本。
 
 *等宽斜体*
+
 显示应替换为用户提供的值或由上下文确定的值的文本。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_20_0.png)
@@ -177,15 +187,17 @@ class ConvNet(nn.Module):
 
 ## 使用代码示例
 
-补充材料（代码示例、练习等）可从 https://github.com/nlp-with-transformers/notebooks 下载。
 
-如果您对代码示例有技术问题或遇到问题，请发送电子邮件至 bookquestions@oreilly.com。
+
+补充材料（代码示例、练习等）可从 `https://github.com/nlp-with-transformers/notebooks` 下载。
+
+如果您对代码示例有技术问题或遇到问题，请发送电子邮件至 `bookquestions@oreilly.com`。
 
 本书旨在帮助您完成工作。通常，如果本书提供了示例代码，您可以在程序和文档中使用它。除非您要复制代码的大部分，否则无需联系我们获取许可。例如，编写一个使用本书中多个代码块的程序不需要许可。销售或分发 O'Reilly 书籍中的示例则需要许可。通过引用本书和引用示例代码来回答问题不需要许可。将本书中大量的示例代码纳入您的产品文档则需要许可。
 
 我们感谢但通常不要求署名。署名通常包括书名、作者、出版商和 ISBN。例如：“*Natural Language Processing with Transformers* by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (O’Reilly). Copyright 2022 Lewis Tunstall, Leandro von Werra, and Thomas Wolf, 978-1-098-13679-6.”
 
-如果您觉得您对代码示例的使用超出了合理使用或上述许可的范围，请随时通过 [permissions@oreilly.com](mailto:permissions@oreilly.com) 联系我们。
+如果您觉得您对代码示例的使用超出了合理使用或上述许可的范围，请随时通过 `permissions@oreilly.com` 联系我们。
 
 ## O'Reilly 在线学习
 
@@ -193,30 +205,35 @@ class ConvNet(nn.Module):
 
 40 多年来，*O'Reilly Media* 一直提供技术和商业培训、知识和见解，以帮助公司取得成功。
 
-我们独特的专家和创新者网络通过书籍、文章和我们的在线学习平台分享他们的知识和专业知识。O'Reilly 的在线学习平台为您提供按需访问的实时培训课程、深入的学习路径、交互式编码环境，以及来自 O'Reilly 和 200 多家其他出版商的大量文本和视频。更多信息，请访问 [http://oreilly.com](http://oreilly.com)。
+我们独特的专家和创新者网络通过书籍、文章和我们的在线学习平台分享他们的知识和专业知识。O'Reilly 的在线学习平台为您提供按需访问的实时培训课程、深入的学习路径、交互式编码环境，以及来自 O'Reilly 和 200 多家其他出版商的大量文本和视频。更多信息，请访问 `http://oreilly.com`。
 
 ## 如何联系我们
 
 请将有关本书的评论和问题寄给出版商：
 
 O’Reilly Media, Inc.
+
 1005 Gravenstein Highway North
+
 Sebastopol, CA 95472
+
 800-998-9938 (in the United States or Canada)
+
 707-829-0515 (international or local)
+
 707-829-0104 (fax)
 
-我们为本书设有一个网页，其中列出了勘误、示例和任何其他信息。您可以通过 [https://oreil.ly/nlp-with-transformers](https://oreil.ly/nlp-with-transformers) 访问此页面。
+我们为本书设有一个网页，其中列出了勘误、示例和任何其他信息。您可以通过 `https://oreil.ly/nlp-with-transformers` 访问此页面。
 
-发送电子邮件至 *bookquestions@oreilly.com* 评论或提出有关本书的技术问题。
+发送电子邮件至 `bookquestions@oreilly.com` 评论或提出有关本书的技术问题。
 
-有关我们书籍和课程的新闻和信息，请访问 *http://oreilly.com*。
+有关我们书籍和课程的新闻和信息，请访问 `http://oreilly.com`。
 
-在 Facebook 上找到我们：*http://facebook.com/oreilly*
+在 Facebook 上找到我们：`http://facebook.com/oreilly`
 
-在 Twitter 上关注我们：*http://twitter.com/oreillymedia*
+在 Twitter 上关注我们：`http://twitter.com/oreillymedia`
 
-在 YouTube 上观看我们：*http://youtube.com/oreillymedia*
+在 YouTube 上观看我们：`http://youtube.com/oreillymedia`
 
 ## 致谢
 
@@ -237,6 +254,7 @@ Sebastopol, CA 95472
 比我们所构建的更重要的是我们所走的旅程，我们很荣幸能与成千上万的社区成员和像您这样的读者一起走这条路。我们衷心感谢大家。
 
 # 第 1 章
+
 你好，Transformer
 
 2017 年，谷歌的研究人员发表了一篇论文，提出了一种用于序列建模的新型神经网络架构。¹ 这种被称为 *Transformer* 的架构在机器翻译任务上超越了循环神经网络（RNN），无论是在翻译质量还是训练成本方面。
@@ -246,8 +264,11 @@ Sebastopol, CA 95472
 这些进步是当今两个最著名的 Transformer 的催化剂：生成式预训练 Transformer（GPT）³ 和来自 Transformer 的双向编码器表示（BERT）。⁴ 通过将 Transformer 架构与无监督学习相结合，这些模型消除了从头开始训练特定任务架构的需要，并在几乎所有 NLP 基准测试中以显著优势打破了记录。自 GPT 和 BERT 发布以来，涌现出了大量的 Transformer 模型；图 1-1 显示了最突出条目的时间线。
 
 1 A. Vaswani et al., "Attention Is All You Need", (2017). 这个标题如此吸引人，以至于不少于 50 篇后续论文的标题中都包含了“all you need”！
+
 2 J. Howard and S. Ruder, "Universal Language Model Fine-Tuning for Text Classification", (2018).
+
 3 A. Radford et al., "Improving Language Understanding by Generative Pre-Training", (2018).
+
 4 J. Devlin et al., "BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding", (2018).
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_25_0.png)
@@ -257,7 +278,9 @@ Sebastopol, CA 95472
 但我们有点超前了。要理解 Transformer 的新颖之处，我们首先需要解释：
 
 - 编码器-解码器框架
+
 - 注意力机制
+
 - 迁移学习
 
 在本章中，我们将介绍 Transformer 普及背后的核心概念，浏览一些它们擅长的任务，并以 Hugging Face 工具和库生态系统作为结束。
@@ -297,18 +320,23 @@ Transformer引入了一种新的建模范式：完全摒弃循环结构，转而
 如图1-8所示，ULMFiT涉及三个主要步骤：
 
 - *预训练*
+
 初始训练目标相当简单：根据前面的词预测下一个词。这项任务被称为*语言建模*。这种方法的精妙之处在于不需要标注数据，并且可以利用来自维基百科等来源的丰富文本。¹⁰
 
 - *领域适配*
+
 一旦语言模型在大规模语料库上完成预训练，下一步就是将其适配到目标领域语料库（例如，从维基百科到图1-8中的IMDb电影评论语料库）。这个阶段仍然使用语言建模，但现在模型需要预测目标语料库中的下一个词。
 
 - *微调*
+
 在这一步，语言模型通过为目标任务添加一个分类层进行微调（例如，图1-8中对电影评论情感进行分类）。
 
 通过为自然语言处理中的预训练和迁移学习引入一个可行的框架，ULMFiT提供了让Transformer起飞所缺失的关键部分。2018年，两个结合了自注意力与迁移学习的Transformer模型被发布：
 
 8 A. Radford, R. Jozefowicz, and I. Sutskever, "Learning to Generate Reviews and Discovering Sentiment", (2017).
+
 9 此时的一项相关工作是ELMo（来自语言模型的嵌入），它展示了如何通过预训练LSTM为下游任务生成高质量的词嵌入。
+
 10 这对于英语比世界上大多数语言更为真实，因为获取大型数字化文本语料库可能很困难。寻找弥合这一差距的方法是自然语言处理研究和行动主义的一个活跃领域。
 
 ## GPT
@@ -328,8 +356,11 @@ GPT和BERT在各种NLP基准测试中设立了新的技术标杆，并开启了T
 将一种新颖的机器学习架构应用于新任务可能是一项复杂的工程，通常涉及以下步骤：
 
 1.  用代码实现模型架构，通常基于PyTorch或TensorFlow。
+
 2.  从服务器加载预训练权重（如果可用）。
+
 3.  预处理输入，将其传入模型，并应用一些特定于任务的后处理。
+
 4.  实现数据加载器，并定义损失函数和优化器来训练模型。
 
 > 11 Y. Zhu et al., “Aligning Books and Movies: Towards Story-Like Visual Explanations by Watching Movies and Reading Books”, (2015).
@@ -344,6 +375,8 @@ GPT和BERT在各种NLP基准测试中设立了新的技术标杆，并开启了T
 
 每个NLP任务都始于一段文本，比如下面这段关于某个在线订单的虚构客户反馈：
 
+
+
 ```
 text = """Dear Amazon, last week I ordered an Optimus Prime action figure from your online store in Germany. Unfortunately, when I opened the package, I discovered to my horror that I had been sent an action figure of Megatron instead! As a lifelong enemy of the Decepticons, I hope you can understand my dilemma. To resolve the issue, I demand an exchange of Megatron for the Optimus Prime figure I ordered. Enclosed are copies of my records concerning this purchase. I expect to hear from you soon. Sincerely, Bumblebee."""
 ```
@@ -352,7 +385,7 @@ text = """Dear Amazon, last week I ordered an Optimus Prime action figure from y
 
 ## 文本分类
 
-正如我们将在后续章节中看到的，🤗 Transformers具有分层API，允许您在不同的抽象级别与库进行交互。在本章中，我们将从*pipeline*开始，它抽象了将原始文本转换为来自微调模型的预测集所需的所有步骤。
+正如我们将在后续章节中看到的，🤗 Transformers具有分层API，允许您在不同的抽象级别与库进行交互。在本章中，我们将从`pipeline`开始，它抽象了将原始文本转换为来自微调模型的预测集所需的所有步骤。
 
 在🤗 Transformers中，我们通过调用`pipeline()`函数并提供我们感兴趣的任务名称来实例化一个pipeline：
 
@@ -377,7 +410,7 @@ pd.DataFrame(outputs)
 |---|---|---|
 | 0 | NEGATIVE | 0.901546 |
 
-在这种情况下，模型非常确信文本具有负面情绪，考虑到我们处理的是一位愤怒客户的投诉，这是合理的！请注意，对于情感分析任务，pipeline只返回POSITIVE或NEGATIVE标签之一，因为另一个可以通过计算1-score来推断。
+在这种情况下，模型非常确信文本具有负面情绪，考虑到我们处理的是一位愤怒客户的投诉，这是合理的！请注意，对于情感分析任务，pipeline只返回`POSITIVE`或`NEGATIVE`标签之一，因为另一个可以通过计算`1-score`来推断。
 
 现在让我们看看另一个常见任务：识别文本中的命名实体。
 
@@ -404,11 +437,11 @@ pd.DataFrame(outputs)
 | 8 | MISC | 0.987854 | Optimus Prime | 367 | 380 |
 | 9 | PER | 0.812096 | Bumblebee | 502 | 511 |
 
-您可以看到，pipeline检测到了所有实体，并为每个实体分配了一个类别，如ORG（组织）、LOC（地点）或PER（人）。这里我们使用了aggregation_strategy参数，根据模型的预测对词语进行分组。例如，实体“Optimus Prime”由两个词组成，但被分配了一个单一的类别：MISC（杂项）。分数告诉我们模型对其识别的实体有多自信。我们可以看到，它对“Decepticons”和第一次出现的“Megatron”最不自信，它未能将这两者都归为一个单一的实体。
+您可以看到，pipeline检测到了所有实体，并为每个实体分配了一个类别，如`ORG`（组织）、`LOC`（地点）或`PER`（人）。这里我们使用了`aggregation_strategy`参数，根据模型的预测对词语进行分组。例如，实体“Optimus Prime”由两个词组成，但被分配了一个单一的类别：`MISC`（杂项）。分数告诉我们模型对其识别的实体有多自信。我们可以看到，它对“Decepticons”和第一次出现的“Megatron”最不自信，它未能将这两者都归为一个单一的实体。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_35_0.png)
 
-看到上表中word列里那些奇怪的井号（#）了吗？这些是由模型的分词器产生的，它将词语分割成称为标记的原子单元。您将在第2章中全面了解分词。
+看到上表中`word`列里那些奇怪的井号（`#`）了吗？这些是由模型的分词器产生的，它将词语分割成称为标记的原子单元。您将在第2章中全面了解分词。
 
 提取文本中所有的命名实体很好，但有时我们希望提出更有针对性的问题。这就是我们可以使用问答的地方。
 
@@ -477,6 +510,7 @@ print(outputs[0]['generated_text'])
 亲爱的亚马逊，上周我从你们德国的在线商店订购了一个擎天柱动作人偶。不幸的是，当我打开包裹时，我惊恐地发现收到的竟然是一个威震天的动作人偶！作为霸天虎的终身敌人，我希望你们能理解我的困境。为了解决这个问题，我要求将威震天换成我订购的擎天柱人偶。随信附上我此次购买的记录副本。期待尽快收到你们的回复。此致敬礼，大黄蜂。
 
 客户服务回复：
+
 亲爱的大黄蜂，很抱歉听到你的订单被搞混了。订单标签完全贴错了，这在我们在线商店很常见，但我能理解，因为根据我们网站和前一天的客服信息，我们意识到你的订单在我们这边没有处理正确，我们正在解决这个问题。我们可以向你保证，你的订单
 
 好吧，也许我们不会想用这个回复来安抚大黄蜂，但你大概明白了意思。
@@ -548,9 +582,15 @@ PyTorch和TensorFlow也提供自己的Hub，如果特定模型或数据集在Hug
 在本章中，我们已经了解了 Transformer 模型可以解决的广泛 NLP 任务。阅读媒体头条新闻，有时听起来它们的能力是无限的。然而，尽管它们很有用，但 Transformer 远非万能药。以下是与它们相关的一些挑战，我们将在本书中进行探讨：
 
 - **语言**：NLP 研究以英语为主。有其他语言的模型，但很难找到针对稀有或低资源语言的预训练模型。在第 4 章，我们将探讨多语言 Transformer 及其执行零样本跨语言迁移的能力。
+
 - **数据可用性**：虽然我们可以使用迁移学习来大幅减少模型所需的标记训练数据量，但与人类执行任务所需的数据量相比，这仍然很多。处理标记数据很少或没有标记数据的场景是第 9 章的主题。
+
+
+
 - **处理长文档**：自注意力机制在段落长度的文本上效果非常好，但当我们处理更长的文本（如整个文档）时，它变得非常昂贵。第 11 章讨论了缓解此问题的方法。
+
 - **不透明性**：与其他深度学习模型一样，Transformer 在很大程度上是不透明的。很难或不可能解开模型做出某个预测的“原因”。当这些模型被部署用于做出关键决策时，这是一个特别困难的挑战。我们将在第 2 章和第 4 章探讨一些探测 Transformer 模型错误的方法。
+
 - **偏见**：Transformer 模型主要在来自互联网的文本数据上进行预训练。这将数据中存在的所有偏见都印在了模型上。确保这些模型既不是种族主义、性别歧视，也不是更糟的情况，是一项具有挑战性的任务。我们将在第 10 章更详细地讨论其中一些问题。
 
 尽管令人生畏，但许多这些挑战是可以克服的。除了在提到的特定章节中，我们几乎在接下来的每一章中都会涉及这些主题。
@@ -564,6 +604,7 @@ PyTorch和TensorFlow也提供自己的Hub，如果特定模型或数据集在Hug
 现在我们已经掌握了 Transformer 背后的基本概念，是时候动手实践我们的第一个应用了：文本分类。这是下一章的主题！
 
 # 第 2 章
+
 ## 文本分类
 
 文本分类是 NLP 中最常见的任务之一；它可用于广泛的应用，例如将客户反馈标记为类别或根据其语言路由支持工单。你的电子邮件程序的垃圾邮件过滤器很可能正在使用文本分类来保护你的收件箱免受大量不需要的垃圾邮件的侵扰！
@@ -587,7 +628,9 @@ PyTorch和TensorFlow也提供自己的Hub，如果特定模型或数据集在Hug
 为了构建我们的情绪检测器，我们将使用一篇探讨情绪如何在英语 Twitter 消息中表示的文章中的一个很棒的数据集。³ 与大多数仅涉及“正面”和“负面”极性的情感分析数据集不同，该数据集包含六种基本情绪：愤怒、厌恶、恐惧、喜悦、悲伤和惊讶。给定一条推文，我们的任务将是训练一个模型，将其分类为这些情绪之一。
 
 ¹ V. Sanh 等人，“DistilBERT, a Distilled Version of BERT: Smaller, Faster, Cheaper and Lighter”，(2019)。
+
 ² 擎天柱是儿童（以及那些心态年轻的人！）流行的变形金刚系列中一个机器人种族的领袖。
+
 ³ E. Saravia 等人，“CARER: Contextualized Affect Representations for Emotion Recognition”，*Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing* (Oct–Nov 2018): 3687–3697, http://dx.doi.org/10.18653/v1/D18-1404。
 
 ### 初识 Hugging Face 数据集
@@ -603,6 +646,7 @@ print(f"The first 10 are: {all_datasets[:10]}")
 ```
 
 There are 1753 datasets currently available on the Hub
+
 The first 10 are: ['acronym_identification', 'ade_corpus_v2', 'adversarial_qa', 'aeslc', 'afrikaans_ner_corpus', 'ag_news', 'ai2_arc', 'air_dialogue', 'ajgt_twitter_ar', 'allegro_reviews']
 
 我们看到每个数据集都有一个名称，所以让我们用 `load_dataset()` 函数加载 emotion 数据集：
@@ -613,7 +657,7 @@ from datasets import load_dataset
 emotions = load_dataset("emotion")
 ```
 
-如果我们查看 emotions 对象的内部结构：
+如果我们查看 `emotions` 对象的内部结构：
 
 ```python
 emotions
@@ -644,7 +688,7 @@ Dataset({
 })
 ```
 
-这将返回一个 Dataset 类的实例。Dataset 对象是 🤗 Datasets 中的核心数据结构之一，我们将在本书中探索它的许多特性。首先，它的行为类似于普通的 Python 数组或列表，因此我们可以查询其长度：
+这将返回一个 `Dataset` 类的实例。`Dataset` 对象是 🤗 Datasets 中的核心数据结构之一，我们将在本书中探索它的许多特性。首先，它的行为类似于普通的 Python 数组或列表，因此我们可以查询其长度：
 
 ```python
 len(train_ds)
@@ -665,7 +709,7 @@ train_ds.column_names
 ['text', 'label']
 ```
 
-而值则是推文和情感标签。这反映了 🤗 Datasets 基于 *Apache Arrow* 的事实，它定义了一种类型化的列式格式，比原生 Python 更节省内存。我们可以通过访问 Dataset 对象的 features 属性来查看底层使用了哪些数据类型：
+而值则是推文和情感标签。这反映了 🤗 Datasets 基于 *Apache Arrow* 的事实，它定义了一种类型化的列式格式，比原生 Python 更节省内存。我们可以通过访问 `Dataset` 对象的 `features` 属性来查看底层使用了哪些数据类型：
 
 ```python
 print(train_ds.features)
@@ -674,7 +718,7 @@ names=['sadness', 'joy', 'love', 'anger', 'fear', 'surprise'], names_file=None,
 id=None)}
 ```
 
-在这个例子中，text 列的数据类型是字符串，而 label 列是一个特殊的 ClassLabel 对象，它包含了关于类别名称及其与整数映射的信息。我们也可以通过切片访问多行数据：
+在这个例子中，`text` 列的数据类型是字符串，而 `label` 列是一个特殊的 `ClassLabel` 对象，它包含了关于类别名称及其与整数映射的信息。我们也可以通过切片访问多行数据：
 
 ```python
 print(train_ds[:5])
@@ -704,12 +748,16 @@ fireplace i will know that it is still on the property', 'i am feeling grouchy']
 表 2-1. 如何加载各种格式的数据集
 
 | 数据格式 | 加载脚本 | 示例 |
-|---|---|---|
-| CSV | csv | load_dataset("csv", data_files="my_file.csv") |
-| Text | text | load_dataset("text", data_files="my_file.txt") |
-| JSON | json | load_dataset("json", data_files="my_file.jsonl") |
 
-如你所见，对于每种数据格式，我们只需要将相关的加载脚本传递给 `load_dataset()` 函数，以及一个指定一个或多个文件路径或 URL 的 `data_files` 参数。例如，emotion 数据集的源文件实际上托管在 Dropbox 上，因此加载数据集的另一种方法是首先下载其中一个划分：
+|---|---|---|
+
+| CSV | csv | `load_dataset("csv", data_files="my_file.csv")` |
+
+| Text | text | `load_dataset("text", data_files="my_file.txt")` |
+
+| JSON | json | `load_dataset("json", data_files="my_file.jsonl")` |
+
+如你所见，对于每种数据格式，我们只需要将相关的加载脚本传递给 `load_dataset()` 函数，以及一个指定一个或多个文件路径或 URL 的 `data_files` 参数。例如，`emotion` 数据集的源文件实际上托管在 Dropbox 上，因此加载数据集的另一种方法是首先下载其中一个划分：
 
 ```python
 dataset_url = "https://www.dropbox.com/s/1pzkadvfffbqw6o/train.txt"
@@ -723,7 +771,7 @@ dataset_url = "https://www.dropbox.com/s/1pzkadvfffbqw6o/train.txt"
 i didnt feel humiliated;sadness
 ```
 
-我们可以看到这里没有列标题，每条推文和情感标签用分号分隔。尽管如此，这与 CSV 文件非常相似，因此我们可以使用 csv 脚本并指向 *train.txt* 文件来本地加载数据集：
+我们可以看到这里没有列标题，每条推文和情感标签用分号分隔。尽管如此，这与 CSV 文件非常相似，因此我们可以使用 `csv` 脚本并指向 *train.txt* 文件来本地加载数据集：
 
 ```python
 emotions_local = load_dataset("csv", data_files="train.txt", sep=";",
@@ -738,11 +786,11 @@ emotions_remote = load_dataset("csv", data_files=dataset_url, sep=";",
                                 names=["text", "label"])
 ```
 
-这将自动为你下载并缓存数据集。如你所见，load_dataset() 函数非常通用。我们建议查阅 🤗 Datasets 文档以获得完整的概述。
+这将自动为你下载并缓存数据集。如你所见，`load_dataset()` 函数非常通用。我们建议查阅 🤗 Datasets 文档以获得完整的概述。
 
 ### 从数据集到数据框
 
-尽管 🤗 Datasets 提供了许多底层功能来切片和处理我们的数据，但将 Dataset 对象转换为 Pandas DataFrame 通常更方便，这样我们就可以使用高级 API 进行数据可视化。为了实现这种转换，🤗 Datasets 提供了一个 set_format() 方法，允许我们更改 Dataset 的输出格式。请注意，这不会改变底层数据格式（它是一个 Arrow 表），并且你可以在需要时切换到另一种格式：
+尽管 🤗 Datasets 提供了许多底层功能来切片和处理我们的数据，但将 `Dataset` 对象转换为 Pandas DataFrame 通常更方便，这样我们就可以使用高级 API 进行数据可视化。为了实现这种转换，🤗 Datasets 提供了一个 `set_format()` 方法，允许我们更改 `Dataset` 的输出格式。请注意，这不会改变底层数据格式（它是一个 Arrow 表），并且你可以在需要时切换到另一种格式：
 
 ```python
 import pandas as pd
@@ -753,14 +801,20 @@ df.head()
 ```
 
 | | text | label |
+
 |---|---|---|
+
 | 0 | i didnt feel humiliated | 0 |
+
 | 1 | i can go from feeling so hopeless to so damned... | 0 |
+
 | 2 | im grabbing a minute to post i feel greedy wrong | 3 |
+
 | 3 | i am ever feeling nostalgic about the fireplac... | 2 |
+
 | 4 | i am feeling grouchy | 3 |
 
-如你所见，列标题已被保留，并且前几行与我们之前查看的数据一致。然而，标签表示为整数，因此让我们使用标签特征的 int2str() 方法在我们的 DataFrame 中创建一个包含相应标签名称的新列：
+如你所见，列标题已被保留，并且前几行与我们之前查看的数据一致。然而，标签表示为整数，因此让我们使用标签特征的 `int2str()` 方法在我们的 DataFrame 中创建一个包含相应标签名称的新列：
 
 ```python
 def label_int2str(row):
@@ -771,11 +825,17 @@ df.head()
 ```
 
 | | text | label | label_name |
+
 |---|---|---|---|
+
 | 0 | i didnt feel humiliated | 0 | sadness |
+
 | 1 | i can go from feeling so hopeless to so damned... | 0 | sadness |
+
 | 2 | im grabbing a minute to post i feel greedy wrong | 3 | anger |
+
 | 3 | i am ever feeling nostalgic about the fireplac... | 2 | love |
+
 | 4 | i am feeling grouchy | 3 | anger |
 
 在深入构建分类器之前，让我们更仔细地看看数据集。正如 Andrej Karpathy 在他著名的博客文章 "A Recipe for Training Neural Networks" 中指出的那样，变得“与数据融为一体”是训练优秀模型的关键步骤！
@@ -785,6 +845,8 @@ df.head()
 在处理文本分类问题时，检查样本在各类别中的分布是一个好习惯。类别分布不平衡的数据集可能需要在训练损失和评估指标方面进行与平衡数据集不同的处理。
 
 使用 Pandas 和 Matplotlib，我们可以快速可视化类别分布，如下所示：
+
+
 
 ```python
 import matplotlib.pyplot as plt
@@ -796,13 +858,13 @@ plt.show()
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_50_0.png)
 
-在这个例子中，我们可以看到数据集严重不平衡；joy 和 sadness 类别出现频繁，而 love 和 surprise 则稀少约 5-10 倍。处理不平衡数据有多种方法，包括：
+在这个例子中，我们可以看到数据集严重不平衡；`joy` 和 `sadness` 类别出现频繁，而 `love` 和 `surprise` 则稀少约 5-10 倍。处理不平衡数据有多种方法，包括：
 
-### 我们的推文有多长？
+## 我们的推文有多长？
 
 Transformer 模型有一个最大输入序列长度，称为*最大上下文大小*。对于使用 DistilBERT 的应用，最大上下文大小为 512 个 token，这相当于几段文本。正如我们将在下一节看到的，token 是文本的原子单位；目前，我们将 token 视为单个单词。我们可以通过查看每条推文的单词分布来粗略估计每种情绪的推文长度：
 
-```
+```python
 df["Words Per Tweet"] = df["text"].str.split().apply(len)
 df.boxplot("Words Per Tweet", by="label_name", grid=False,
            showfliers=False, color="black")
@@ -817,11 +879,11 @@ plt.show()
 
 现在让我们弄清楚如何将这些原始文本转换为适合 🤗 Transformers 的格式！同时，让我们也重置数据集的输出格式，因为我们不再需要 DataFrame 格式了：
 
-```
+```python
 emotions.reset_format()
 ```
 
-### 从文本到 Token
+## 从文本到 Token
 
 像 DistilBERT 这样的 Transformer 模型不能接收原始字符串作为输入；相反，它们假设文本已经过*分词*和*编码*为数值向量。分词是将字符串分解为模型中使用的原子单位的步骤。可以采用多种分词策略，而将单词最优地拆分为子单元通常是从语料库中学习得到的。在查看用于 DistilBERT 的分词器之前，让我们考虑两种极端情况：*字符*分词和*单词*分词。
 
@@ -829,7 +891,7 @@ emotions.reset_format()
 
 最简单的分词方案是将每个字符单独输入模型。在 Python 中，`str` 对象实际上是数组，这使我们只需一行代码就能快速实现字符级分词：
 
-```
+```python
 text = "Tokenizing text is a core task of NLP."
 tokenized_text = list(text)
 print(tokenized_text)
@@ -841,7 +903,7 @@ print(tokenized_text)
 
 这是一个好的开始，但我们还没有完成。我们的模型期望将每个字符转换为整数，这个过程有时称为*数值化*。一个简单的方法是为每个唯一的 token（在这种情况下是字符）分配一个唯一的整数：
 
-```
+```python
 token2idx = {ch: idx for idx, ch in enumerate(sorted(set(tokenized_text)))}
 print(token2idx)
 
@@ -850,46 +912,48 @@ print(token2idx)
  'z': 19}
 ```
 
-这为我们提供了从词汇表中每个字符到唯一整数的映射。我们现在可以使用 `token2idx` 将分词后的文本转换为整数列表：
+这为我们提供了从词汇表中每个字符到唯一整数的映射。我们现在可以使用`token2idx`将分词后的文本转换为整数列表：
 
-```
+```python
 input_ids = [token2idx[token] for token in tokenized_text]
 print(input_ids)
 ```
 
+```python
 [5, 14, 12, 8, 13, 11, 19, 11, 13, 10, 0, 17, 8, 18, 17, 0, 11, 16, 0, 6, 0, 7, 14, 15, 8, 0, 17, 6, 16, 12, 0, 14, 9, 0, 3, 2, 4, 1]
-
-每个 token 现在都映射到一个唯一的数字标识符（因此得名 input_ids）。最后一步是将 input_ids 转换为 one-hot 向量的二维张量。One-hot 向量在机器学习中经常用于编码分类数据，这些数据可以是有序的或名义的。例如，假设我们想编码《变形金刚》电视剧中角色的名字。一种方法是将每个名字映射到一个唯一的 ID，如下所示：
-
 ```
+
+每个 token 现在都映射到一个唯一的数字标识符（因此得名 `input_ids`）。最后一步是将 `input_ids` 转换为 one-hot 向量的二维张量。One-hot 向量在机器学习中经常用于编码分类数据，这些数据可以是有序的或名义的。例如，假设我们想编码《变形金刚》电视剧中角色的名字。一种方法是将每个名字映射到一个唯一的 ID，如下所示：
+
+```python
 categorical_df = pd.DataFrame(
     {"Name": ["Bumblebee", "Optimus Prime", "Megatron"], "Label ID": [0,1,2]})
 categorical_df
 ```
 
-| | Name | Label ID |
-|---|---|---|
-| 0 | Bumblebee | 0 |
-| 1 | Optimus Prime | 1 |
-| 2 | Megatron | 2 |
+|    | Name          | Label ID |
+|----|---------------|----------|
+| 0  | Bumblebee     | 0        |
+| 1  | Optimus Prime | 1        |
+| 2  | Megatron      | 2        |
 
-这种方法的问题在于它在名字之间创建了虚构的顺序，而神经网络非常擅长学习这类关系。因此，我们可以为每个类别创建一个新列，并在该类别为真时分配 1，否则分配 0。在 Pandas 中，可以使用 get_dummies() 函数实现如下：
+这种方法的问题在于它在名字之间创建了虚构的顺序，而神经网络非常擅长学习这类关系。因此，我们可以为每个类别创建一个新列，并在该类别为真时分配 1，否则分配 0。在 Pandas 中，可以使用 `get_dummies()` 函数实现如下：
 
-```
+```python
 pd.get_dummies(categorical_df["Name"])
 ```
 
-| | Bumblebee | Megatron | Optimus Prime |
-|---|---|---|---|
-| 0 | 1 | 0 | 0 |
-| 1 | 0 | 0 | 1 |
-| 2 | 0 | 1 | 0 |
+|    | Bumblebee | Megatron | Optimus Prime |
+|----|-----------|----------|---------------|
+| 0  | 1         | 0        | 0             |
+| 1  | 0         | 0        | 1             |
+| 2  | 0         | 1        | 0             |
 
-这个 DataFrame 的行就是 one-hot 向量，其中有一个“热”条目为 1，其他位置为 0。现在，看看我们的 input_ids，我们有一个类似的问题：元素创建了一个有序尺度。这意味着对两个 ID 进行加法或减法是没有意义的操作，因为结果是一个代表另一个随机 token 的新 ID。
+这个 DataFrame 的行就是 one-hot 向量，其中有一个“热”条目为 1，其他位置为 0。现在，看看我们的 `input_ids`，我们有一个类似的问题：元素创建了一个有序尺度。这意味着对两个 ID 进行加法或减法是没有意义的操作，因为结果是一个代表另一个随机 token 的新 ID。
 
-另一方面，两个 one-hot 编码相加的结果很容易解释：两个“热”条目表示相应的 token 共同出现。我们可以通过将 input_ids 转换为张量并应用 one_hot() 函数在 PyTorch 中创建 one-hot 编码，如下所示：
+另一方面，两个 one-hot 编码相加的结果很容易解释：两个“热”条目表示相应的 token 共同出现。我们可以通过将 `input_ids` 转换为张量并应用 `one_hot()` 函数在 PyTorch 中创建 one-hot 编码，如下所示：
 
-```
+```python
 import torch
 import torch.nn.functional as F
 
@@ -902,11 +966,11 @@ torch.Size([38, 20])
 
 对于 38 个输入 token 中的每一个，我们现在都有一个 20 维的 one-hot 向量，因为我们的词汇表由 20 个唯一字符组成。
 
-> 始终在 one_hot() 函数中设置 num_classes 很重要，否则 one-hot 向量可能最终比词汇表长度短（并且需要手动用零填充）。在 TensorFlow 中，等效函数是 tf.one_hot()，其中 depth 参数扮演 num_classes 的角色。
+> 始终在 `one_hot()` 函数中设置 `num_classes` 很重要，否则 one-hot 向量可能最终比词汇表长度短（并且需要手动用零填充）。在 TensorFlow 中，等效函数是 `tf.one_hot()`，其中 `depth` 参数扮演 `num_classes` 的角色。
 
-通过检查第一个向量，我们可以验证 1 出现在 input_ids[0] 指示的位置：
+通过检查第一个向量，我们可以验证 1 出现在 `input_ids[0]` 指示的位置：
 
-```
+```python
 print(f"Token: {tokenized_text[0]}")
 print(f"Tensor index: {input_ids[0]}")
 print(f"One-hot: {one_hot_encodings[0]}")
@@ -922,15 +986,15 @@ One-hot: tensor([0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 我们可以将文本拆分为单词，而不是拆分为字符，并将每个单词映射到一个整数。从一开始就使用单词使模型能够跳过从字符学习单词的步骤，从而降低训练过程的复杂性。
 
-一类简单的单词分词器使用空格来分词文本。我们可以通过直接对原始文本应用 Python 的 split() 函数来实现这一点（就像我们测量推文长度时所做的那样）：
+一类简单的单词分词器使用空格来分词文本。我们可以通过直接对原始文本应用 Python 的 `split()` 函数来实现这一点（就像我们测量推文长度时所做的那样）：
 
-```
+```python
 tokenized_text = text.split()
 print(tokenized_text)
 ['Tokenizing', 'text', 'is', 'a', 'core', 'task', 'of', 'NLP.']
 ```
 
-从这里我们可以采取与字符分词器相同的步骤，将每个单词映射到一个 ID。然而，我们已经可以看到这种分词方案的一个潜在问题：标点符号没有被考虑在内，因此 NLP. 被视为一个 token。考虑到单词可能包含词形变化、动词变位或拼写错误，词汇表的大小很容易增长到数百万！
+从这里我们可以采取与字符分词器相同的步骤，将每个单词映射到一个 ID。然而，我们已经可以看到这种分词方案的一个潜在问题：标点符号没有被考虑在内，因此 `NLP.` 被视为一个 token。考虑到单词可能包含词形变化、动词变位或拼写错误，词汇表的大小很容易增长到数百万！
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_55_0.png)
 
@@ -938,7 +1002,7 @@ print(tokenized_text)
 
 拥有庞大的词汇表是一个问题，因为它要求神经网络具有大量的参数。为了说明这一点，假设我们有 100 万个唯一单词，并希望在神经网络的第一层将 100 万维的输入向量压缩到 1000 维向量。这是大多数 NLP 架构中的标准步骤，这个第一层的权重矩阵将包含 100 万 × 1000 = 10 亿个权重。这已经与最大的 GPT-2 模型⁴ 相当，该模型总共有大约 15 亿个参数！
 
-自然，我们希望避免如此浪费模型参数，因为模型训练成本高昂，而且更大的模型更难维护。一种常见的方法是限制词汇表并丢弃罕见词，例如，考虑语料库中最常见的 100,000 个单词。不属于词汇表的单词被分类为“未知”并映射到一个共享的 UNK token。这意味着我们在单词分词过程中丢失了一些潜在的重要信息，因为模型没有与 UNK 相关的单词信息。
+自然，我们希望避免如此浪费模型参数，因为模型训练成本高昂，而且更大的模型更难维护。一种常见的方法是限制词汇表并丢弃罕见词，例如，考虑语料库中最常见的 100,000 个单词。不属于词汇表的单词被分类为“未知”并映射到一个共享的 `UNK` token。这意味着我们在单词分词过程中丢失了一些潜在的重要信息，因为模型没有与 `UNK` 相关的单词信息。
 
 如果有一种在字符分词和单词分词之间的折中方案，既能保留所有输入信息*又能*保留一些输入结构，那不是很好吗？有：*子词分词*。
 
@@ -1023,9 +1087,11 @@ tokenizer.model_input_names
 
 使用预训练模型时，确保使用与模型训练时相同的分词器*真的*很重要。从模型的角度来看，切换分词器就像打乱词汇表。如果你周围的人都开始随机交换像“house”这样的词为“cat”，你也会很难理解发生了什么！
 
-### 对整个数据集进行分词
+## 对整个数据集进行分词
 
-要对整个语料库进行分词，我们将使用 `DatasetDict` 对象的 `map()` 方法。我们将在本书中多次遇到这个方法，因为它提供了一种方便的方式将处理函数应用于数据集中的每个元素。正如我们很快将看到的，`map()` 方法也可用于创建新的行和列。
+
+
+要对整个语料库进行分词，我们将使用`DatasetDict`对象的`map()`方法。我们将在本书中多次遇到这个方法，因为它提供了一种方便的方式将处理函数应用于数据集中的每个元素。正如我们很快将看到的，`map()`方法也可用于创建新的行和列。
 
 首先，我们需要一个处理函数来对我们的示例进行分词：
 
@@ -1034,7 +1100,7 @@ def tokenize(batch):
     return tokenizer(batch["text"], padding=True, truncation=True)
 ```
 
-此函数将分词器应用于一批示例；`padding=True` 将用零填充示例，使其大小与批次中最长的示例相同，`truncation=True` 将截断示例以适应模型的最大上下文大小。为了查看 `tokenize()` 的实际应用，让我们传递训练集中的两个示例批次：
+此函数将分词器应用于一批示例；`padding=True`将用零填充示例，使其大小与批次中最长的示例相同，`truncation=True`将截断示例以适应模型的最大上下文大小。为了查看`tokenize()`的实际应用，让我们传递训练集中的两个示例批次：
 
 ```python
 print(tokenize(emotions["train"][:2]))
@@ -1048,7 +1114,7 @@ print(tokenize(emotions["train"][:2]))
 emotions_encoded = emotions.map(tokenize, batched=True, batch_size=None)
 ```
 
-默认情况下，`map()` 方法会单独处理语料库中的每个示例，因此设置 `batched=True` 将对推文进行批量编码。由于我们设置了 `batch_size=None`，我们的 `tokenize()` 函数将作为单个批次应用于整个数据集。这确保了输入张量和注意力掩码在全局上具有相同的形状，我们可以看到此操作已向数据集添加了新的 `input_ids` 和 `attention_mask` 列：
+默认情况下，`map()`方法会单独处理语料库中的每个示例，因此设置`batched=True`将对推文进行批量编码。由于我们设置了`batch_size=None`，我们的`tokenize()`函数将作为单个批次应用于整个数据集。这确保了输入张量和注意力掩码在全局上具有相同的形状，我们可以看到此操作已向数据集添加了新的`input_ids`和`attention_mask`列：
 
 ```python
 print(emotions_encoded["train"].column_names)
@@ -1057,7 +1123,7 @@ print(emotions_encoded["train"].column_names)
 
 在后面的章节中，我们将看到*数据整理器*如何用于动态填充每个批次中的张量。全局填充将在下一节中派上用场，我们将从整个语料库中提取特征矩阵。
 
-### 训练文本分类器
+## 训练文本分类器
 
 如第 1 章所述，像 DistilBERT 这样的模型被预训练以预测文本序列中的掩码词。然而，我们不能直接将这些语言模型用于文本分类；我们需要对它们进行轻微的修改。为了理解需要进行哪些修改，让我们看看像 DistilBERT 这样的基于编码器的模型的架构，如图 2-4 所示。
 
@@ -1067,7 +1133,7 @@ print(emotions_encoded["train"].column_names)
 
 首先，文本被分词并表示为称为*标记编码*的 one-hot 向量。分词器词汇表的大小决定了标记编码的维度，它通常由 20k-200k 个唯一标记组成。接下来，这些标记编码被转换为*标记嵌入*，这是存在于低维空间中的向量。然后，标记嵌入通过编码器块层，为每个输入标记生成一个*隐藏状态*。对于语言建模的预训练目标⁶，每个隐藏状态被馈送到一个预测掩码输入标记的层。对于分类任务，我们用分类层替换语言建模层。
 
-> 在实践中，PyTorch 跳过了为标记编码创建 one-hot 向量的步骤，因为将矩阵与 one-hot 向量相乘等同于从矩阵中选择一列。这可以通过直接从矩阵中获取标记 ID 对应的列来完成。我们将在第 3 章使用 `nn.Embedding` 类时看到这一点。
+> 在实践中，PyTorch 跳过了为标记编码创建 one-hot 向量的步骤，因为将矩阵与 one-hot 向量相乘等同于从矩阵中选择一列。这可以通过直接从矩阵中获取标记 ID 对应的列来完成。我们将在第 3 章使用`nn.Embedding`类时看到这一点。
 
 我们有两个选择在 Twitter 数据集上训练这样的模型：
 
@@ -1075,22 +1141,21 @@ print(emotions_encoded["train"].column_names)
 
 ⁶ 在 DistilBERT 的情况下，它是在猜测掩码标记。
 
-微调
-我们端到端地训练整个模型，这也更新了预训练模型的参数。
+- *微调*：我们端到端地训练整个模型，这也更新了预训练模型的参数。
 
 在接下来的章节中，我们将探讨 DistilBERT 的两种选择，并分析它们的权衡。
 
-### Transformers 作为特征提取器
+## Transformers 作为特征提取器
 
 使用 Transformer 作为特征提取器相当简单。如图 2-5 所示，我们在训练期间冻结模型主体的权重，并使用隐藏状态作为分类器的特征。这种方法的优势在于我们可以快速训练一个小型或浅层模型。这样的模型可以是一个神经分类层，或者一种不依赖梯度的方法，例如随机森林。如果 GPU 不可用，这种方法尤其方便，因为隐藏状态只需要预先计算一次。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_61_0.png)
 
-### 使用预训练模型
+## 使用预训练模型
 
-我们将使用 🤗 Transformers 中另一个方便的自动类，称为 AutoModel。与 AutoTokenizer 类似，AutoModel 有一个 `from_pretrained()` 方法来加载预训练模型的权重。让我们使用这个方法来加载 DistilBERT 检查点：
+我们将使用 🤗 Transformers 中另一个方便的自动类，称为`AutoModel`。与`AutoTokenizer`类似，`AutoModel`有一个`from_pretrained()`方法来加载预训练模型的权重。让我们使用这个方法来加载 DistilBERT 检查点：
 
-```
+```python
 from transformers import AutoModel
 
 model_ckpt = "distilbert-base-uncased"
@@ -1098,15 +1163,15 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = AutoModel.from_pretrained(model_ckpt).to(device)
 ```
 
-这里我们使用 PyTorch 来检查是否有 GPU 可用，然后将 PyTorch 的 `nn.Module.to()` 方法链接到模型加载器。这确保了如果我们有 GPU，模型将在 GPU 上运行。如果没有，模型将在 CPU 上运行，这可能会慢得多。
+这里我们使用 PyTorch 来检查是否有 GPU 可用，然后将 PyTorch 的`nn.Module.to()`方法链接到模型加载器。这确保了如果我们有 GPU，模型将在 GPU 上运行。如果没有，模型将在 CPU 上运行，这可能会慢得多。
 
-AutoModel 类将标记编码转换为嵌入，然后将它们通过编码器堆栈以返回隐藏状态。让我们看看如何从我们的语料库中提取这些状态。
+`AutoModel`类将标记编码转换为嵌入，然后将它们通过编码器堆栈以返回隐藏状态。让我们看看如何从我们的语料库中提取这些状态。
 
-### 框架间的互操作性
+## 框架间的互操作性
 
-尽管本书中的代码主要用 PyTorch 编写，但 🤗 Transformers 与 TensorFlow 和 JAX 提供了紧密的互操作性。这意味着你只需要更改几行代码，就可以在你喜欢的深度学习框架中加载预训练模型！例如，我们可以使用 TFAutoModel 类在 TensorFlow 中加载 DistilBERT，如下所示：
+尽管本书中的代码主要用 PyTorch 编写，但 🤗 Transformers 与 TensorFlow 和 JAX 提供了紧密的互操作性。这意味着你只需要更改几行代码，就可以在你喜欢的深度学习框架中加载预训练模型！例如，我们可以使用`TFAutoModel`类在 TensorFlow 中加载 DistilBERT，如下所示：
 
-```
+```python
 from transformers import TFAutoModel
 
 tf_model = TFAutoModel.from_pretrained(model_ckpt)
@@ -1114,23 +1179,23 @@ tf_model = TFAutoModel.from_pretrained(model_ckpt)
 
 当模型仅在一个框架中发布，但你想在另一个框架中使用时，这种互操作性尤其有用。例如，我们将在第 4 章遇到的 XLM-RoBERTa 模型只有 PyTorch 权重，所以如果你尝试像之前那样在 TensorFlow 中加载它：
 
-```
+```python
 tf_xlmr = TFAutoModel.from_pretrained("xlm-roberta-base")
 ```
 
-你会得到一个错误。在这些情况下，你可以向 TFAutoModel.from_pretrained() 函数指定一个 from_pt=True 参数，库将自动为你下载并转换 PyTorch 权重：
+你会得到一个错误。在这些情况下，你可以向`TFAutoModel.from_pretrained()`函数指定一个`from_pt=True`参数，库将自动为你下载并转换 PyTorch 权重：
 
-```
+```python
 tf_xlmr = TFAutoModel.from_pretrained("xlm-roberta-base", from_pt=True)
 ```
 
 如你所见，在 🤗 Transformers 中切换框架非常简单！在大多数情况下，你只需在类名前添加“TF”前缀，就可以获得等效的 TensorFlow 2.0 类。当我们使用“pt”字符串（例如，在下一节中），它是 PyTorch 的缩写，只需将其替换为“tf”，即 TensorFlow 的缩写。
 
-### 提取最后的隐藏状态
+## 提取最后的隐藏状态
 
-作为热身，让我们检索单个字符串的最后隐藏状态。我们需要做的第一件事是编码字符串并将标记转换为 PyTorch 张量。这可以通过向分词器提供 return_tensors="pt" 参数来完成，如下所示：
+作为热身，让我们检索单个字符串的最后隐藏状态。我们需要做的第一件事是编码字符串并将标记转换为 PyTorch 张量。这可以通过向分词器提供`return_tensors="pt"`参数来完成，如下所示：
 
-```
+```python
 text = "this is a test"
 inputs = tokenizer(text, return_tensors="pt")
 print(f"Input tensor shape: {inputs['input_ids'].size()}")
@@ -1138,16 +1203,16 @@ print(f"Input tensor shape: {inputs['input_ids'].size()}")
 Input tensor shape: torch.Size([1, 6])
 ```
 
-如我们所见，生成的张量形状为 [batch_size, n_tokens]。现在我们有了编码的张量，最后一步是将它们放置在与模型相同的设备上，并传递输入，如下所示：
+如我们所见，生成的张量形状为`[batch_size, n_tokens]`。现在我们有了编码的张量，最后一步是将它们放置在与模型相同的设备上，并传递输入，如下所示：
 
-```
+```python
 inputs = {k:v.to(device) for k,v in inputs.items()}
 with torch.no_grad():
     outputs = model(**inputs)
 print(outputs)
 ```
 
-```
+```python
 BaseModelOutput(last_hidden_state=tensor([[[-0.1565, -0.1862, 0.0528, ...,
 -0.1188, 0.0662, 0.5470],
 [-0.3575, -0.6484, -0.0618, ..., -0.3040, 0.3508, 0.5221],
@@ -1158,23 +1223,23 @@ BaseModelOutput(last_hidden_state=tensor([[[-0.1565, -0.1862, 0.0528, ...,
 device='cuda:0'), hidden_states=None, attentions=None)
 ```
 
-这里我们使用了 torch.no_grad() 上下文管理器来禁用梯度的自动计算。这对于推理很有用，因为它减少了计算的内存占用。根据模型配置，输出可以包含多个对象，例如隐藏状态、损失或注意力，排列在类似于 Python 中 namedtuple 的类中。在我们的示例中，模型输出是 BaseModelOutput 的一个实例，我们可以通过名称简单地访问其属性。当前模型只返回一个属性，即最后的隐藏状态，所以让我们检查它的形状：
+这里我们使用了`torch.no_grad()`上下文管理器来禁用梯度的自动计算。这对于推理很有用，因为它减少了计算的内存占用。根据模型配置，输出可以包含多个对象，例如隐藏状态、损失或注意力，排列在类似于 Python 中 namedtuple 的类中。在我们的示例中，模型输出是`BaseModelOutput`的一个实例，我们可以通过名称简单地访问其属性。当前模型只返回一个属性，即最后的隐藏状态，所以让我们检查它的形状：
 
-```
+```python
 outputs.last_hidden_state.size()
 torch.Size([1, 6, 768])
 ```
 
-查看隐藏状态张量，我们看到它的形状是 [batch_size, n_tokens, hidden_dim]。换句话说，为每个 6 个输入标记返回一个 768 维的向量。对于分类任务，通常的做法是只使用与 [CLS] 标记相关的隐藏状态作为输入特征。由于此标记出现在每个序列的开头，我们可以通过简单地索引 outputs.last_hidden_state 来提取它，如下所示：
+查看隐藏状态张量，我们看到它的形状是`[batch_size, n_tokens, hidden_dim]`。换句话说，为每个 6 个输入标记返回一个 768 维的向量。对于分类任务，通常的做法是只使用与`[CLS]`标记相关的隐藏状态作为输入特征。由于此标记出现在每个序列的开头，我们可以通过简单地索引`outputs.last_hidden_state`来提取它，如下所示：
 
-```
+```python
 outputs.last_hidden_state[:,0].size()
 torch.Size([1, 768])
 ```
 
-现在我们知道如何获取单个字符串的最后隐藏状态；让我们为整个数据集做同样的事情，创建一个新的 hidden_state 列来存储所有这些向量。就像我们使用分词器一样，我们将使用 DatasetDict 的 map() 方法一次性提取所有隐藏状态。我们需要做的第一件事是将前面的步骤包装在一个处理函数中：
+现在我们知道如何获取单个字符串的最后隐藏状态；让我们为整个数据集做同样的事情，创建一个新的`hidden_state`列来存储所有这些向量。就像我们使用分词器一样，我们将使用`DatasetDict`的`map()`方法一次性提取所有隐藏状态。我们需要做的第一件事是将前面的步骤包装在一个处理函数中：
 
-```
+```python
 def extract_hidden_states(batch):
     # 将模型输入放置在 GPU 上
     inputs = {k:v.to(device) for k,v in batch.items()
@@ -1186,35 +1251,35 @@ def extract_hidden_states(batch):
     return {"hidden_state": last_hidden_state[:,0].cpu().numpy()}
 ```
 
-此函数与我们之前逻辑的唯一区别是最后一步，我们将最终的隐藏状态作为 NumPy 数组放回 CPU。当我们使用批量输入时，map() 方法要求处理函数返回 Python 或 NumPy 对象。
+此函数与我们之前逻辑的唯一区别是最后一步，我们将最终的隐藏状态作为 NumPy 数组放回 CPU。当我们使用批量输入时，`map()`方法要求处理函数返回 Python 或 NumPy 对象。
 
-由于我们的模型期望张量作为输入，接下来要做的是将 input_ids 和 attention_mask 列转换为“torch”格式，如下所示：
+由于我们的模型期望张量作为输入，接下来要做的是将`input_ids`和`attention_mask`列转换为“torch”格式，如下所示：
 
-```
+```python
 emotions_encoded.set_format("torch",
                         columns=["input_ids", "attention_mask", "label"])
 ```
 
 然后我们可以一次性提取所有分割的隐藏状态：
 
-```
+```python
 emotions_hidden = emotions_encoded.map(extract_hidden_states, batched=True)
 ```
 
-注意，在这种情况下我们没有设置 batch_size=None，这意味着使用默认的 batch_size=1000。正如预期的那样，应用 extract_hidden_states() 函数已向我们的数据集添加了一个新的 hidden_state 列：
+注意，在这种情况下我们没有设置`batch_size=None`，这意味着使用默认的`batch_size=1000`。正如预期的那样，应用`extract_hidden_states()`函数已向我们的数据集添加了一个新的`hidden_state`列：
 
-```
+```python
 emotions_hidden["train"].column_names
 ['attention_mask', 'hidden_state', 'input_ids', 'label', 'text']
 ```
 
 现在我们有了与每条推文相关的隐藏状态，下一步是在其上训练一个分类器。为此，我们需要一个特征矩阵——让我们来看看。
 
-### 创建特征矩阵
+## 创建特征矩阵
 
 预处理后的数据集现在包含了我们训练分类器所需的所有信息。我们将使用隐藏状态作为输入特征，标签作为目标。我们可以轻松地在著名的 Scikit-learn 格式中创建相应的数组，如下所示：
 
-```
+```python
 import numpy as np
 
 X_train = np.array(emotions_hidden["train"]["hidden_state"])
@@ -1227,9 +1292,9 @@ X_train.shape, X_valid.shape
 
 在我们对隐藏状态训练模型之前，最好进行快速检查，以确保它们提供了我们想要的情感的有用表示。
 
-### 可视化训练集
+## 可视化训练集
 
-由于将768维的隐藏状态可视化至少可以说是相当棘手的，我们将使用强大的UMAP算法将向量投影到二维空间。⁷ 由于UMAP在特征被缩放到[0,1]区间时效果最佳，我们将首先应用MinMaxScaler，然后使用umap-learn库中的UMAP实现来降维隐藏状态：
+由于将768维的隐藏状态可视化至少可以说是相当棘手的，我们将使用强大的UMAP算法将向量投影到二维空间。⁷ 由于UMAP在特征被缩放到[0,1]区间时效果最佳，我们将首先应用`MinMaxScaler`，然后使用`umap-learn`库中的UMAP实现来降维隐藏状态：
 
 ```python
 from umap import UMAP
@@ -1274,6 +1339,8 @@ plt.show()
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_66_0.png)
 
+
+
 > 7 L. McInnes, J. Healy, and J. Melville, "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction", (2018).
 
 > 这些只是投影到低维空间的结果。仅仅因为某些类别重叠，并不意味着它们在原始空间中不可分。相反，如果它们在投影空间中可分，那么在原始空间中也将是可分的。
@@ -1282,7 +1349,7 @@ plt.show()
 
 既然我们已经对数据集的特征有了一些了解，让我们最终在上面训练一个模型吧！
 
-### 训练一个简单的分类器
+## 训练一个简单的分类器
 
 我们已经看到，不同情绪之间的隐藏状态有些不同，尽管对于其中几种情绪来说，没有明显的边界。让我们使用这些隐藏状态，用Scikit-learn训练一个逻辑回归模型。训练这样一个简单的模型很快，而且不需要GPU：
 
@@ -1297,7 +1364,7 @@ lr_clf.score(X_valid, y_valid)
 0.633
 ```
 
-看准确率，我们的模型可能看起来只比随机猜测好一点——但由于我们处理的是一个不平衡的多类数据集，它实际上已经显著更好了。我们可以通过与一个简单的基线进行比较来检验我们的模型是否足够好。在Scikit-learn中，有一个DummyClassifier，可以用来构建一个使用简单启发式方法的分类器，例如总是选择多数类或总是随机选择一个类。在这种情况下，表现最好的启发式方法是总是选择最频繁的类别，其准确率约为35%：
+看准确率，我们的模型可能看起来只比随机猜测好一点——但由于我们处理的是一个不平衡的多类数据集，它实际上已经显著更好了。我们可以通过与一个简单的基线进行比较来检验我们的模型是否足够好。在Scikit-learn中，有一个`DummyClassifier`，可以用来构建一个使用简单启发式方法的分类器，例如总是选择多数类或总是随机选择一个类。在这种情况下，表现最好的启发式方法是总是选择最频繁的类别，其准确率约为35%：
 
 ```python
 from sklearn.dummy import DummyClassifier
@@ -1332,7 +1399,7 @@ plot_confusion_matrix(y_preds, y_valid, labels)
 
 在下一节中，我们将探索微调方法，这种方法能带来更优的分类性能。然而，重要的是要注意，这样做需要更多的计算资源，例如GPU，而这些资源在你的组织中可能并不总是可用。在这种情况下，基于特征的方法可以成为传统机器学习和深度学习之间的一个良好折中方案。
 
-### 微调Transformer
+## 微调Transformer
 
 现在让我们探索端到端微调一个Transformer需要什么。在微调方法中，我们不使用隐藏状态作为固定特征，而是如图2-6所示对它们进行训练。这要求分类头是可微的，这就是为什么这种方法通常使用神经网络进行分类。
 
@@ -1342,11 +1409,11 @@ plot_confusion_matrix(y_preds, y_valid, labels)
 
 训练作为分类模型输入的隐藏状态，将帮助我们避免处理可能不太适合分类任务的数据的问题。相反，初始隐藏状态在训练过程中会进行调整，以减少模型损失，从而提高其性能。
 
-我们将使用🤗 Transformers中的Trainer API来简化训练循环。让我们看看设置它所需的要素！
+我们将使用🤗 Transformers中的`Trainer` API来简化训练循环。让我们看看设置它所需的要素！
 
 ### 加载预训练模型
 
-我们需要的第一样东西是一个预训练的DistilBERT模型，就像我们在基于特征的方法中使用的那个一样。唯一的轻微修改是，我们使用AutoModelForSequenceClassification模型而不是AutoModel。区别在于，AutoModelForSequenceClassification模型在预训练模型输出之上有一个分类头，可以很容易地与基础模型一起训练。我们只需要指定模型需要预测多少个标签（在我们的例子中是六个），因为这决定了分类头的输出数量：
+我们需要的第一样东西是一个预训练的DistilBERT模型，就像我们在基于特征的方法中使用的那个一样。唯一的轻微修改是，我们使用`AutoModelForSequenceClassification`模型而不是`AutoModel`。区别在于，`AutoModelForSequenceClassification`模型在预训练模型输出之上有一个分类头，可以很容易地与基础模型一起训练。我们只需要指定模型需要预测多少个标签（在我们的例子中是六个），因为这决定了分类头的输出数量：
 
 ```python
 from transformers import AutoModelForSequenceClassification
@@ -1377,6 +1444,7 @@ def compute_metrics(pred):
 数据集和指标都准备好了，在定义`Trainer`类之前，我们只需要处理最后两件事：
 
 1. 登录我们在Hugging Face Hub上的账户。这将允许我们将微调后的模型推送到我们在Hub上的账户，并与社区分享。
+
 2. 定义训练运行的所有超参数。
 
 我们将在下一节中处理这些步骤。
@@ -1399,24 +1467,39 @@ $ huggingface-cli login
 
 要定义训练参数，我们使用`TrainingArguments`类。这个类存储了大量信息，并让你对训练和评估进行细粒度控制。需要指定的最重要的参数是`output_dir`，这是存储所有训练产物的地方。以下是`TrainingArguments`的一个完整示例：
 
+```python
 from transformers import Trainer, TrainingArguments
 
 batch_size = 64
-logging_steps = len(emotions_encoded["train"]) // batch_size
-model_name = f"{model_ckpt}-finetuned-emotion"
-training_args = TrainingArguments(output_dir=model_name,
-                                  num_train_epochs=2,
-                                  learning_rate=2e-5,
-                                  per_device_train_batch_size=batch_size,
-                                  per_device_eval_batch_size=batch_size,
-                                  weight_decay=0.01,
-                                  evaluation_strategy="epoch",
-                                  disable_tqdm=False,
-                                  logging_steps=logging_steps,
-                                  push_to_hub=True,
-                                  log_level="error")
 
-这里我们还设置了批处理大小、学习率和训练轮数，并指定在训练结束时加载最佳模型。有了这最后的要素，我们就可以用Trainer来实例化和微调我们的模型了：
+logging_steps = len(emotions_encoded["train"]) // batch_size
+
+model_name = f"{model_ckpt}-finetuned-emotion"
+
+training_args = TrainingArguments(output_dir=model_name,
+
+                                  num_train_epochs=2,
+
+                                  learning_rate=2e-5,
+
+                                  per_device_train_batch_size=batch_size,
+
+                                  per_device_eval_batch_size=batch_size,
+
+                                  weight_decay=0.01,
+
+                                  evaluation_strategy="epoch",
+
+                                  disable_tqdm=False,
+
+                                  logging_steps=logging_steps,
+
+                                  push_to_hub=True,
+
+                                  log_level="error")
+```
+
+这里我们还设置了批处理大小、学习率和训练轮数，并指定在训练结束时加载最佳模型。有了这最后的要素，我们就可以用`Trainer`来实例化和微调我们的模型了：
 
 ```python
 from transformers import Trainer
@@ -1436,13 +1519,13 @@ trainer.train();
 
 查看日志，我们可以看到我们的模型在验证集上的$F_1$分数约为92%——这比基于特征的方法有了显著的提升！
 
-我们可以通过计算混淆矩阵来更详细地查看训练指标。为了可视化混淆矩阵，我们首先需要获得验证集上的预测结果。Trainer类的predict()方法返回几个有用的对象，我们可以用它们来进行评估：
+我们可以通过计算混淆矩阵来更详细地查看训练指标。为了可视化混淆矩阵，我们首先需要获得验证集上的预测结果。`Trainer`类的`predict()`方法返回几个有用的对象，我们可以用它们来进行评估：
 
 ```python
 preds_output = trainer.predict(emotions_encoded["validation"])
 ```
 
-predict()方法的输出是一个PredictionOutput对象，它包含预测数组和label_ids数组，以及我们传递给trainer的指标。例如，可以按如下方式访问验证集上的指标：
+`predict()`方法的输出是一个`PredictionOutput`对象，它包含预测数组和`label_ids`数组，以及我们传递给`trainer`的指标。例如，可以按如下方式访问验证集上的指标：
 
 ```python
 preds_output.metrics
@@ -1457,7 +1540,7 @@ preds_output.metrics
  'test_steps_per_second': 19.564}
 ```
 
-它还包含每个类别的原始预测。我们可以使用np.argmax()来贪心地解码预测结果。这会得到预测标签，其格式与基于特征的方法中Scikit-learn模型返回的标签相同：
+它还包含每个类别的原始预测。我们可以使用`np.argmax()`来贪心地解码预测结果。这会得到预测标签，其格式与基于特征的方法中Scikit-learn模型返回的标签相同：
 
 ```python
 y_preds = np.argmax(preds_output.predictions, axis=1)
@@ -1475,7 +1558,7 @@ plot_confusion_matrix(y_preds, y_valid, labels)
 
 ### 使用Keras进行微调
 
-如果你使用的是TensorFlow，也可以使用Keras API来微调你的模型。与PyTorch API的主要区别在于没有Trainer类，因为Keras模型已经提供了内置的fit()方法。为了了解这是如何工作的，让我们首先将DistilBERT加载为TensorFlow模型：
+如果你使用的是TensorFlow，也可以使用Keras API来微调你的模型。与PyTorch API的主要区别在于没有`Trainer`类，因为Keras模型已经提供了内置的`fit()`方法。为了了解这是如何工作的，让我们首先将DistilBERT加载为TensorFlow模型：
 
 ```python
 from transformers import TFAutoModelForSequenceClassification
@@ -1484,7 +1567,7 @@ tf_model = (TFAutoModelForSequenceClassification
             .from_pretrained(model_ckpt, num_labels=num_labels))
 ```
 
-接下来，我们将把我们的数据集转换为tf.data.Dataset格式。因为我们已经对分词后的输入进行了填充，所以可以通过对emotions_encoded应用to_tf_dataset()方法轻松完成此转换：
+接下来，我们将把我们的数据集转换为`tf.data.Dataset`格式。因为我们已经对分词后的输入进行了填充，所以可以通过对`emotions_encoded`应用`to_tf_dataset()`方法轻松完成此转换：
 
 ```python
 # 要转换为TensorFlow张量的列名
@@ -1514,6 +1597,8 @@ tf_model.fit(tf_train_dataset, validation_data=tf_eval_dataset, epochs=2)
 ### 错误分析
 
 在继续之前，我们应该更深入地研究一下模型的预测。一种简单而强大的技术是按模型损失对验证样本进行排序。当我们在前向传播过程中传递标签时，损失会自动计算并返回。这是一个返回损失和预测标签的函数：
+
+
 
 ```python
 from torch.nn.functional import cross_entropy
@@ -1558,10 +1643,12 @@ df_test["predicted_label"] = (df_test["predicted_label"]
 
 我们现在可以轻松地按损失升序或降序对`emotions_encoded`进行排序。此练习的目标是检测以下情况之一：
 
-错误的标签
+**错误的标签**
+
 任何为数据添加标签的过程都可能存在缺陷。标注者可能会犯错或意见不一，而从其他特征推断出的标签也可能是错误的。如果自动标注数据很容易，那么我们就不需要模型来做了。因此，存在一些错误标注的样本是正常的。通过这种方法，我们可以快速找到并纠正它们。
 
-数据集的怪癖
+**数据集的怪癖**
+
 现实世界中的数据集总是有点混乱。在处理文本时，输入中的特殊字符或字符串可能对模型的预测产生很大影响。检查模型最弱的预测可以帮助识别此类特征，清理数据或注入类似的样本可以使模型更加健壮。
 
 让我们首先看看损失最高的数据样本：
@@ -1612,13 +1699,13 @@ df_test.sort_values("loss", ascending=True).head(10)
 
 NLP 社区从共享预训练和微调模型中受益匪浅，每个人都可以通过 Hugging Face Hub 与他人分享他们的模型。任何社区生成的模型都可以从 Hub 下载，就像我们下载 DistilBERT 模型一样。使用 `Trainer` API，保存和分享模型非常简单：
 
-```
+```python
 trainer.push_to_hub(commit_message="Training completed!")
 ```
 
 我们也可以使用微调后的模型对新的推文进行预测。由于我们已经将模型推送到 Hub，我们现在可以像第 1 章那样使用 `pipeline()` 函数来使用它。首先，让我们加载 pipeline：
 
-```
+```python
 from transformers import pipeline
 
 # Change `transformersbook` to your Hub username
@@ -1628,14 +1715,14 @@ classifier = pipeline("text-classification", model=model_id)
 
 然后让我们用一个示例推文测试 pipeline：
 
-```
+```python
 custom_tweet = "I saw a movie today and it was really good."
 preds = classifier(custom_tweet, return_all_scores=True)
 ```
 
 最后，我们可以在条形图中绘制每个类别的概率。显然，模型估计最可能的类别是快乐，考虑到这条推文，这似乎是合理的：
 
-```
+```python
 preds_df = pd.DataFrame(preds[0])
 plt.bar(labels, 100 * preds_df["score"], color='C0')
 plt.title(f'"{custom_tweet}"')
@@ -1652,24 +1739,30 @@ plt.show()
 然而，这只是使用 Transformer 模型构建实际应用程序的第一步，我们还有很长的路要走。以下是您在 NLP 之旅中可能遇到的一些挑战：
 
 > 我的老板昨天就要我的模型投入生产！
+
 在大多数应用中，您的模型不会只是放在某个地方积灰——您希望确保它正在提供预测！当模型被推送到 Hub 时，会自动创建一个推理端点，可以通过 HTTP 请求调用。如果您想了解更多，我们建议查看 [Inference API 文档](https://huggingface.co/docs/api-inference/)。
 
 *我的用户想要更快的预测！*
+
 我们已经看到了解决这个问题的一种方法：使用 DistilBERT。在[第 8 章](#)中，我们将深入探讨知识蒸馏（DistilBERT 的创建过程），以及加速 Transformer 模型的其他技巧。
 
 *你的模型也能做 X 吗？*
+
 正如我们在本章中所暗示的，Transformer 极其通用。在本书的其余部分，我们将探索一系列任务，如问答和命名实体识别，所有这些都使用相同的基本架构。
 
 *我的文本都不是英文的！*
+
 事实证明，Transformer 也有多种语言版本，我们将在[第 4 章](#)中使用它们来同时处理多种语言。
 
 *我没有任何标签！*
+
 如果可用的标记数据非常少，微调可能不是一个选择。在[第 9 章](#)中，我们将探讨一些处理这种情况的技术。
 
 既然我们已经了解了训练和分享 Transformer 所涉及的内容，在下一章中，我们将探索从头开始实现我们自己的 Transformer 模型。
 
 # 第 3 章
-Transformer 解剖
+
+## Transformer 解剖
 
 在第 2 章中，我们了解了微调和评估 Transformer 所需的内容。现在让我们看看它们是如何在底层工作的。在本章中，我们将探索 Transformer 模型的主要构建块以及如何使用 PyTorch 实现它们。我们还将提供如何在 TensorFlow 中执行相同操作的指导。我们将首先专注于构建注意力机制，然后添加使 Transformer 编码器工作所需的各个部分。我们还将简要了解编码器和解码器模块之间的架构差异。在本章结束时，您将能够自己实现一个简单的 Transformer 模型！
 
@@ -1677,15 +1770,12 @@ Transformer 解剖
 
 本章还介绍了 Transformer 的分类法，以帮助您理解近年来出现的模型动物园。在深入代码之前，让我们先概述一下引发 Transformer 革命的原始架构。
 
-## Transformer 架构
+### Transformer 架构
 
 正如我们在第 1 章中看到的，原始 Transformer 基于*编码器-解码器*架构，该架构广泛用于机器翻译等任务，其中一串单词从一种语言翻译成另一种语言。该架构由两个组件组成：
 
-- *编码器*
-将输入的标记序列转换为嵌入向量序列，通常称为*隐藏状态*或*上下文*
-
-- *解码器*
-使用编码器的隐藏状态迭代生成输出标记序列，一次生成一个标记
+- *编码器*：将输入的标记序列转换为嵌入向量序列，通常称为*隐藏状态*或*上下文*
+- *解码器*：使用编码器的隐藏状态迭代生成输出标记序列，一次生成一个标记
 
 如图 3-1 所示，编码器和解码器本身由几个构建块组成。
 
@@ -1695,23 +1785,25 @@ Transformer 解剖
 
 - 输入文本被分词，并使用我们在第 2 章中遇到的技术转换为*标记嵌入*。由于注意力机制不知道标记的相对位置，我们需要一种方法将有关标记位置的一些信息注入到输入中，以建模文本的序列性质。因此，标记嵌入与包含每个标记位置信息的*位置嵌入*相结合。
 - 编码器由一堆*编码器层*或“块”组成，类似于计算机视觉中堆叠卷积层。解码器也是如此，它有自己的*解码器层*堆栈。
-- 编码器的输出被馈送到每个解码器层，然后解码器为序列中最可能的下一个标记生成预测。此步骤的输出随后被反馈回解码器以生成下一个标记，依此类推，直到达到特殊的序列结束（EOS）标记。在图 3-1 的示例中，假设解码器已经预测了“Die”和“Zeit”。现在它它同样接收这两个输入以及所有编码器的输出，以预测下一个词元“fliegt”。在下一步中，解码器将“fliegt”作为额外输入。我们重复此过程，直到解码器预测出EOS词元或达到最大长度。
+- 编码器的输出被馈送到每个解码器层，然后解码器为序列中最可能的下一个标记生成预测。此步骤的输出随后被反馈回解码器以生成下一个标记，依此类推，直到达到特殊的序列结束（EOS）标记。在图 3-1 的示例中，假设解码器已经预测了“Die”和“Zeit”。现在它同样接收这两个输入以及所有编码器的输出，以预测下一个词元“fliegt”。在下一步中，解码器将“fliegt”作为额外输入。我们重复此过程，直到解码器预测出EOS词元或达到最大长度。
 
 Transformer架构最初是为序列到序列任务（如机器翻译）设计的，但编码器和解码器模块很快就被改编为独立模型。尽管存在数百种不同的Transformer模型，但大多数都属于以下三种类型之一：
 
-### 仅编码器
+#### 仅编码器
 
 这些模型将输入的文本序列转换为丰富的数值表示，非常适合文本分类或命名实体识别等任务。BERT及其变体（如RoBERTa和DistilBERT）属于这类架构。在此架构中，为给定词元计算的表示同时依赖于左侧（词元之前）和右侧（词元之后）的上下文。这通常被称为*双向注意力*。
 
-### 仅解码器
+#### 仅解码器
 
 给定一个文本提示，如“Thanks for lunch, I had a...”，这些模型将通过迭代预测最可能的下一个词来自动补全序列。GPT模型家族属于此类。在此架构中，为给定词元计算的表示仅依赖于左侧上下文。这通常被称为*因果*或*自回归注意力*。
 
-### 编码器-解码器
+#### 编码器-解码器
 
 这些模型用于建模从一个文本序列到另一个文本序列的复杂映射；它们适用于机器翻译和摘要任务。除了我们已经看到的结合了编码器和解码器的Transformer架构外，BART和T5模型也属于此类。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_82_0.png)
+
+
 
 实际上，仅解码器与仅编码器架构的应用之间的区别有点模糊。例如，像GPT家族中的模型这样的仅解码器模型，可以被用于传统上被认为是序列到序列任务的翻译任务。同样，像BERT这样的仅编码器模型也可以应用于通常与编码器-解码器或仅解码器模型相关的摘要任务。¹
 
@@ -1762,7 +1854,7 @@ $$x'_i = \sum_{j=1}^{n} w_{ji} x_j$$
 3. 计算注意力权重。点积通常可能产生任意大的数字，这可能会使训练过程不稳定。为了解决这个问题，注意力分数首先乘以一个缩放因子以归一化其方差，然后通过softmax进行归一化，以确保所有列值之和为1。得到的 $n \times n$ 矩阵现在包含了所有的注意力权重 $w_{ji}$。
 4. 更新词元嵌入。一旦计算出注意力权重，我们将它们与值向量 $v_1, ..., v_n$ 相乘，以获得更新后的表示 $x'_i = \sum_j w_{ji} v_j$。
 
-我们可以使用一个名为*BertViz for Jupyter*的巧妙库来可视化注意力权重的计算方式。该库提供了多个函数，可用于可视化Transformer模型中注意力的不同方面。为了可视化注意力权重，我们可以使用neuron_view模块，它会追踪权重的计算过程，以显示查询和键向量如何组合以产生最终权重。由于BertViz需要访问模型的注意力层，我们将使用BertViz中的模型类实例化我们的BERT检查点，然后使用show()函数为特定的编码器层和注意力头生成交互式可视化。请注意，你需要点击左侧的“+”来激活注意力可视化：
+我们可以使用一个名为*BertViz for Jupyter*的巧妙库来可视化注意力权重的计算方式。该库提供了多个函数，可用于可视化Transformer模型中注意力的不同方面。为了可视化注意力权重，我们可以使用`neuron_view`模块，它会追踪权重的计算过程，以显示查询和键向量如何组合以产生最终权重。由于BertViz需要访问模型的注意力层，我们将使用BertViz中的模型类实例化我们的BERT检查点，然后使用`show()`函数为特定的编码器层和注意力头生成交互式可视化。请注意，你需要点击左侧的“+”来激活注意力可视化：
 
 ```python
 from transformers import AutoTokenizer
@@ -1796,14 +1888,14 @@ show(model, "bert", tokenizer, text, display_mode="light", layer=0, head=8)
 
 | PyTorch | TensorFlow (Keras) | 创建/实现 |
 | :--- | :--- | :--- |
-| nn.Linear | keras.layers.Dense | 一个密集神经网络层 |
-| nn.Module | keras.layers.Layer | 模型的构建块 |
-| nn.Dropout | keras.layers.Dropout | 一个dropout层 |
-| nn.LayerNorm | keras.layers.LayerNormalization | 层归一化 |
-| nn.Embedding | keras.layers.Embedding | 一个嵌入层 |
-| nn.GELU | keras.activations.gelu | 高斯误差线性单元激活函数 |
-| nn.bmm | tf.matmul | 批量矩阵乘法 |
-| model.forward | model.call | 模型的前向传播 |
+| `nn.Linear` | `keras.layers.Dense` | 一个密集神经网络层 |
+| `nn.Module` | `keras.layers.Layer` | 模型的构建块 |
+| `nn.Dropout` | `keras.layers.Dropout` | 一个dropout层 |
+| `nn.LayerNorm` | `keras.layers.LayerNormalization` | 层归一化 |
+| `nn.Embedding` | `keras.layers.Embedding` | 一个嵌入层 |
+| `nn.GELU` | `keras.activations.gelu` | 高斯误差线性单元激活函数 |
+| `nn.bmm` | `tf.matmul` | 批量矩阵乘法 |
+| `model.forward` | `model.call` | 模型的前向传播 |
 
 我们需要做的第一件事是对文本进行分词，所以让我们使用分词器来提取输入ID：
 
@@ -1814,7 +1906,7 @@ inputs.input_ids
 tensor([[ 2051, 10029,  2066,  2019,  8612]])
 ```
 
-正如我们在第2章所看到的，句子中的每个标记都已映射到分词器词汇表中的唯一ID。为了简化，我们还通过设置`add_special_tokens=False`排除了[CLS]和[SEP]标记。接下来，我们需要创建一些密集嵌入。这里的*密集*意味着嵌入中的每个条目都包含一个非零值。相比之下，我们在第2章看到的独热编码是*稀疏*的，因为除一个条目外所有条目都为零。在PyTorch中，我们可以通过使用`torch.nn.Embedding`层来实现，该层充当每个输入ID的查找表：
+正如我们在第2章所看到的，句子中的每个标记都已映射到分词器词汇表中的唯一ID。为了简化，我们还通过设置`add_special_tokens=False`排除了`[CLS]`和`[SEP]`标记。接下来，我们需要创建一些密集嵌入。这里的*密集*意味着嵌入中的每个条目都包含一个非零值。相比之下，我们在第2章看到的独热编码是*稀疏*的，因为除一个条目外所有条目都为零。在PyTorch中，我们可以通过使用`torch.nn.Embedding`层来实现，该层充当每个输入ID的查找表：
 
 ```
 from torch import nn
@@ -1827,7 +1919,7 @@ token_emb
 Embedding(30522, 768)
 ```
 
-这里我们使用了`AutoConfig`类来加载与bert-base-uncased检查点关联的`config.json`文件。在🤗 Transformers中，每个检查点都分配有一个配置文件，该文件指定了各种超参数，如`vocab_size`和`hidden_size`，在我们的示例中，这表明每个输入ID将映射到存储在`nn.Embedding`中的30,522个嵌入向量之一，每个向量的大小为768。`AutoConfig`类还存储额外的元数据，例如标签名称，这些用于格式化模型的预测。
+这里我们使用了`AutoConfig`类来加载与`bert-base-uncased`检查点关联的`config.json`文件。在🤗 Transformers中，每个检查点都分配有一个配置文件，该文件指定了各种超参数，如`vocab_size`和`hidden_size`，在我们的示例中，这表明每个输入ID将映射到存储在`nn.Embedding`中的30,522个嵌入向量之一，每个向量的大小为768。`AutoConfig`类还存储额外的元数据，例如标签名称，这些用于格式化模型的预测。
 
 请注意，此时的标记嵌入与其上下文无关。这意味着同音词（拼写相同但意义不同的词），如前一个示例中的“flies”，具有相同的表示。后续注意力层的作用将是混合这些标记嵌入，以消除歧义并利用其上下文内容来丰富每个标记的表示。
 
@@ -1858,7 +1950,7 @@ torch.Size([1, 5, 5])
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_89_0.png)
 
-`torch.bmm()`函数执行*批量矩阵乘法*，简化了查询和键向量形状为[batch_size, seq_len, hidden_dim]时的注意力分数计算。如果我们忽略批次维度，我们可以通过简单地将键张量转置为形状[hidden_dim, seq_len]，然后使用矩阵乘法将所有点积收集到一个[seq_len, seq_len]矩阵中，来计算每个查询和键向量之间的点积。由于我们希望独立地对批次中的所有序列执行此操作，因此我们使用`torch.bmm()`，它接受两个批次的矩阵，并将第一个批次中的每个矩阵与第二个批次中的对应矩阵相乘。
+`torch.bmm()`函数执行*批量矩阵乘法*，简化了查询和键向量形状为`[batch_size, seq_len, hidden_dim]`时的注意力分数计算。如果我们忽略批次维度，我们可以通过简单地将键张量转置为形状`[hidden_dim, seq_len]`，然后使用矩阵乘法将所有点积收集到一个`[seq_len, seq_len]`矩阵中，来计算每个查询和键向量之间的点积。由于我们希望独立地对批次中的所有序列执行此操作，因此我们使用`torch.bmm()`，它接受两个批次的矩阵，并将第一个批次中的每个矩阵与第二个批次中的对应矩阵相乘。
 
 现在让我们应用softmax：
 
@@ -1920,9 +2012,11 @@ class AttentionHead(nn.Module):
         return attn_outputs
 ```
 
-这里我们初始化了三个独立的线性层，它们对嵌入向量应用矩阵乘法，生成形状为 [batch_size, seq_len, head_dim] 的张量，其中 `head_dim` 是我们投影到的维度数。虽然 `head_dim` 不必小于词元的嵌入维度数（`embed_dim`），但在实践中，它通常被选为 `embed_dim` 的倍数，以便每个头的计算量保持恒定。例如，BERT 有 12 个注意力头，因此每个头的维度是 768/12 = 64。
+这里我们初始化了三个独立的线性层，它们对嵌入向量应用矩阵乘法，生成形状为 `[batch_size, seq_len, head_dim]` 的张量，其中 `head_dim` 是我们投影到的维度数。虽然 `head_dim` 不必小于词元的嵌入维度数（`embed_dim`），但在实践中，它通常被选为 `embed_dim` 的倍数，以便每个头的计算量保持恒定。例如，BERT 有 12 个注意力头，因此每个头的维度是 768/12 = 64。
 
 现在我们有了一个单头注意力，我们可以将每个头的输出拼接起来，以实现完整的多头注意力层：
+
+
 
 ```python
 class MultiHeadAttention(nn.Module):
@@ -1942,7 +2036,7 @@ class MultiHeadAttention(nn.Module):
         return x
 ```
 
-请注意，来自注意力头的拼接输出还会通过一个最终的线性层，以产生一个形状为 [batch_size, seq_len, hidden_dim] 的输出张量，该张量适用于下游的前馈网络。为了确认，让我们看看多头注意力层是否产生了我们输入的预期形状。我们在初始化 `MultiHeadAttention` 模块时，传递了我们之前从预训练 BERT 模型加载的配置。这确保了我们使用与 BERT 相同的设置：
+请注意，来自注意力头的拼接输出还会通过一个最终的线性层，以产生一个形状为 `[batch_size, seq_len, hidden_dim]` 的输出张量，该张量适用于下游的前馈网络。为了确认，让我们看看多头注意力层是否产生了我们输入的预期形状。我们在初始化 `MultiHeadAttention` 模块时，传递了我们之前从预训练 BERT 模型加载的配置。这确保了我们使用与 BERT 相同的设置：
 
 ```python
 multihead_attn = MultiHeadAttention(config)
@@ -1973,11 +2067,11 @@ head_view(attention, tokens, sentence_b_start, heads=[8])
 
 此可视化将注意力权重显示为连接正在更新其嵌入的词元（左侧）与每个被关注的词（右侧）的线条。线条的强度表示注意力权重的强度，深色线条代表接近 1 的值，浅色线条代表接近 0 的值。
 
-在这个例子中，输入包含两个句子，而 [CLS] 和 [SEP] 是我们在第 2 章遇到的 BERT 分词器中的特殊词元。从可视化中我们可以看到的一点是，属于同一句子的词之间的注意力权重最强，这表明 BERT 能够识别出它应该关注同一句子中的词。然而，对于单词 "flies"，我们可以看到 BERT 在第一个句子中识别出 "arrow" 是重要的，在第二个句子中识别出 "fruit" 和 "banana" 是重要的。这些注意力权重使模型能够根据 "flies" 出现的上下文，区分它是用作动词还是名词！
+在这个例子中，输入包含两个句子，而 `[CLS]` 和 `[SEP]` 是我们在第 2 章遇到的 BERT 分词器中的特殊词元。从可视化中我们可以看到的一点是，属于同一句子的词之间的注意力权重最强，这表明 BERT 能够识别出它应该关注同一句子中的词。然而，对于单词 "flies"，我们可以看到 BERT 在第一个句子中识别出 "arrow" 是重要的，在第二个句子中识别出 "fruit" 和 "banana" 是重要的。这些注意力权重使模型能够根据 "flies" 出现的上下文，区分它是用作动词还是名词！
 
 现在我们已经介绍了注意力，让我们来看看实现编码器层中缺失的部分：逐位置前馈网络。
 
-#### 前馈层
+## 前馈层
 
 编码器和解码器中的前馈子层只是一个简单的两层全连接神经网络，但有一个特点：它不是将整个嵌入序列作为一个向量来处理，而是*独立地*处理每个嵌入。因此，这一层通常被称为*逐位置前馈层*。你可能也会看到它被称为核大小为一的一维卷积，这通常是有计算机视觉背景的人的说法（例如，OpenAI GPT 代码库就使用了这种命名法）。文献中的一个经验法则是，第一层的隐藏大小是嵌入大小的四倍，并且最常使用 GELU 激活函数。据推测，这是大部分容量和记忆发生的地方，并且在扩展模型时，这部分通常是最常被缩放的。我们可以将其作为一个简单的 `nn.Module` 实现如下：
 
@@ -1998,7 +2092,7 @@ class FeedForward(nn.Module):
         return x
 ```
 
-请注意，像 `nn.Linear` 这样的前馈层通常应用于形状为 (batch_size, input_dim) 的张量，它独立地作用于批处理维度的每个元素。实际上，除了最后一个维度之外的任何维度都是如此，因此当我们传递一个形状为 (batch_size, seq_len, hidden_dim) 的张量时，该层会独立地应用于批处理和序列中的所有词元嵌入，这正是我们想要的。让我们通过传递注意力输出来测试一下：
+请注意，像 `nn.Linear` 这样的前馈层通常应用于形状为 `(batch_size, input_dim)` 的张量，它独立地作用于批处理维度的每个元素。实际上，除了最后一个维度之外的任何维度都是如此，因此当我们传递一个形状为 `(batch_size, seq_len, hidden_dim)` 的张量时，该层会独立地应用于批处理和序列中的所有词元嵌入，这正是我们想要的。让我们通过传递注意力输出来测试一下：
 
 ```python
 feed_forward = FeedForward(config)
@@ -2010,7 +2104,7 @@ torch.Size([1, 5, 768])
 
 我们现在拥有了创建一个功能齐全的 Transformer 编码器层的所有要素！唯一需要决定的是在哪里放置跳跃连接和层归一化。让我们看看这如何影响模型架构。
 
-#### 添加层归一化
+## 添加层归一化
 
 如前所述，Transformer 架构使用了*层归一化*和*跳跃连接*。前者将批处理中的每个输入归一化为零均值和单位方差。跳跃连接将张量传递到模型的下一层而不进行处理，并将其添加到已处理的张量中。在将层归一化放置在 Transformer 的编码器或解码器层中时，文献中主要有两种选择：
 
@@ -2020,7 +2114,7 @@ torch.Size([1, 5, 768])
 
 这两种安排的区别如图 3-6 所示。
 
-#### Transformer编码器层
+## Transformer编码器层
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_95_0.png)
 
@@ -2060,13 +2154,13 @@ inputs_embeds.shape, encoder_layer(inputs_embeds).size()
 
 幸运的是，有一个简单的技巧可以使用位置嵌入来融入位置信息。让我们来看看。
 
-#### 位置嵌入
+## 位置嵌入
 
 位置嵌入基于一个简单但非常有效的想法：用一个依赖于位置的值模式（排列成一个向量）来增强令牌嵌入。如果这个模式对每个位置都是特征性的，那么每个堆栈中的注意力头和前馈层就可以学习将位置信息融入到它们的变换中。
 
 有几种方法可以实现这一点，最受欢迎的方法之一是使用可学习的模式，尤其是在预训练数据集足够大的时候。这与令牌嵌入的工作方式完全相同，只是使用位置索引而不是令牌ID作为输入。通过这种方法，在预训练期间可以学习到一种高效编码令牌位置的方式。
 
-让我们创建一个自定义的`Embeddings`模块，它将一个将`input_ids`投影到密集隐藏状态的令牌嵌入层，与一个对`position_ids`执行相同操作的位置嵌入层结合起来。得到的嵌入就是这两个嵌入的简单相加：
+让我们创建一个自定义的 `Embeddings` 模块，它将一个将 `input_ids` 投影到密集隐藏状态的令牌嵌入层，与一个对 `position_ids` 执行相同操作的位置嵌入层结合起来。得到的嵌入就是这两个嵌入的简单相加：
 
 ```python
 class Embeddings(nn.Module):
@@ -2106,10 +2200,12 @@ torch.Size([1, 5, 768])
 
 虽然可学习的位置嵌入易于实现且被广泛使用，但也有一些替代方案：
 
-*绝对位置表示*
+**绝对位置表示**
+
 Transformer模型可以使用由调制的正弦和余弦信号组成的静态模式来编码令牌的位置。当没有大量可用数据时，这种方法尤其有效。
 
-*相对位置表示*
+**相对位置表示**
+
 虽然绝对位置很重要，但有人可能会认为，在计算嵌入时，周围的令牌是最重要的。相对位置表示遵循这一直觉，并编码令牌之间的相对位置。这不能仅仅通过在开始时引入一个新的相对嵌入层来实现，因为相对嵌入会根据我们从序列的哪个位置关注该令牌而对每个令牌发生变化。相反，注意力机制本身被修改，加入了考虑令牌之间相对位置的额外项。像DeBERTa这样的模型就使用了这种表示。⁵
 
 现在让我们将所有这些结合起来，构建一个完整的Transformer编码器，将嵌入与编码器层组合在一起：
@@ -2142,9 +2238,11 @@ torch.Size([1, 5, 768])
 
 我们可以看到，我们为批次中的每个令牌都得到了一个隐藏状态。这种输出格式使得该架构非常灵活，我们可以轻松地将其应用于各种任务，例如在掩码语言建模中预测缺失的令牌，或在问答中预测答案的起始和结束位置。在下一节中，我们将看到如何构建一个像第2章中使用的分类器。
 
-#### 添加分类头
+## 添加分类头
 
 Transformer模型通常分为与任务无关的主体和与任务特定的头部。我们将在第4章中再次遇到这种模式，届时我们将探讨🤗 Transformers的设计模式。我们到目前为止构建的是主体，因此如果我们希望构建一个文本分类器，就需要在该主体上附加一个分类头。我们有每个令牌的隐藏状态，但只需要进行一次预测。有几种方法可以解决这个问题。传统上，此类模型中的第一个令牌用于预测，我们可以附加一个dropout层和一个线性层来进行分类预测。以下类扩展了现有的编码器用于序列分类：
+
+
 
 ```python
 class TransformerForSequenceClassification(nn.Module):
@@ -2175,19 +2273,21 @@ torch.Size([1, 3])
 
 至此，我们完成了对编码器的分析，以及如何将其与特定任务的头部相结合。现在，让我们将注意力（双关语！）转向解码器。
 
-### 解码器
+## 解码器
 
 如图3-7所示，解码器与编码器的主要区别在于解码器有*两个*注意力子层：
 
 - *带掩码的多头自注意力层*
+
     确保我们在每个时间步生成的令牌仅基于过去的输出和当前正在预测的令牌。如果没有这个，解码器在训练时可能会通过简单地复制目标翻译来作弊；对输入进行掩码确保了任务不会变得微不足道。
 
 - *编码器-解码器注意力层*
+
     对编码器堆栈的输出键和值向量执行多头注意力，其中解码器的中间表示充当查询。⁶ 这样，编码器-解码器注意力层学会了如何关联来自两个不同序列的令牌，例如两种不同的语言。解码器在每个块中都可以访问编码器的键和值。
 
 让我们看看需要对自注意力层进行哪些修改以包含掩码，并将编码器-解码器注意力层的实现留作作业问题。带掩码自注意力的技巧是引入一个*掩码矩阵*，其下对角线为1，上方为0：
 
-```
+```python
 seq_len = inputs.input_ids.size(-1)
 mask = torch.tril(torch.ones(seq_len, seq_len)).unsqueeze(0)
 mask[0]
@@ -2201,13 +2301,13 @@ tensor([[1., 0., 0., 0., 0.],
 
 这里我们使用了PyTorch的`tril()`函数来创建下三角矩阵。一旦我们有了这个掩码矩阵，我们就可以通过使用`Tensor.masked_fill()`将所有零替换为负无穷大，来防止每个注意力头窥视未来的令牌：
 
-```
+```python
 scores.masked_fill(mask == 0, -float("inf"))
 ```
 
 > 6 注意，与自注意力层不同，编码器-解码器注意力中的键和查询向量可以具有不同的长度。这是因为编码器和解码器输入通常涉及不同长度的序列。因此，该层中的注意力分数矩阵是矩形的，而不是方形的。
 
-```
+```python
 tensor([[[26.8082, -inf, -inf, -inf, -inf],
          [-0.6981, 26.9043, -inf, -inf, -inf],
          [-2.3190, 1.2928, 27.8710, -inf, -inf],
@@ -2220,7 +2320,7 @@ grad_fn=<MaskedFillBackward0>)
 
 通过将上三角值设置为负无穷大，我们保证了在对分数进行softmax后，所有注意力权重都为零，因为 $e^{-\infty} = 0$（回想一下softmax计算的是归一化指数）。我们可以通过对本章前面实现的缩放点积注意力函数进行微小修改，轻松地包含这种掩码行为：
 
-```
+```python
 def scaled_dot_product_attention(query, key, value, mask=None):
     dim_k = query.size(-1)
     scores = torch.bmm(query, key.transpose(1, 2)) / sqrt(dim_k)
@@ -2238,13 +2338,13 @@ def scaled_dot_product_attention(query, key, value, mask=None):
 
 让我们看看是否能揭开编码器-解码器注意力的神秘面纱。想象一下，你（解码器）正在教室里参加考试。你的任务是根据之前的单词（解码器输入）预测下一个单词，这听起来很简单，但实际上极其困难（你自己试试，预测本书中一段话的下一个单词）。幸运的是，你的邻居（编码器）有完整的文本。不幸的是，他们是一名外国交换生，文本是他们的母语。作为狡猾的学生，你想出了一个作弊的方法。你画了一个小卡通图，说明你已有的文本（查询），并把它交给你的邻居。他们试图找出哪段文字与该描述匹配（键），画一个卡通图描述该段文字之后的单词（值），然后传回给你。有了这个系统，你就能在考试中取得优异成绩。
 
-### 认识Transformer
+## 认识Transformer
 
 正如你在本章所看到的，Transformer模型有三种主要架构：编码器、解码器和编码器-解码器。早期Transformer模型的初步成功引发了模型开发的寒武纪大爆发，研究人员在各种不同规模和性质的数据集上构建模型，使用新的预训练目标，并调整架构以进一步提高性能。尽管模型动物园仍在快速增长，但它们仍然可以分为这三类。
 
 在本节中，我们将简要概述每个类别中最重要的Transformer模型。让我们首先看看Transformer的家族树。
 
-### Transformer生命之树
+## Transformer生命之树
 
 随着时间的推移，三种主要架构中的每一种都经历了自身的演变。如图3-8所示，该图展示了一些最突出的模型及其后代。
 
@@ -2254,92 +2354,99 @@ def scaled_dot_product_attention(query, key, value, mask=None):
 
 🤗 Transformers中包含了超过50种不同的架构，这棵家族树绝没有提供所有现有架构的完整概述：它只是突出了一些架构里程碑。我们在本章中已经深入介绍了原始的Transformer架构，所以让我们仔细看看一些关键的后代，从编码器分支开始。
 
-### 编码器分支
+## 编码器分支
 
 第一个基于Transformer架构的纯编码器模型是BERT。在它发布时，它在流行的GLUE基准测试⁷上超越了所有最先进的模型，该基准测试衡量了跨多个不同难度任务的自然语言理解（NLU）。随后，BERT的预训练目标和架构被调整以进一步提高性能。纯编码器模型在NLU任务（如文本分类、命名实体识别和问答）的研究和工业中仍然占据主导地位。让我们简要看看BERT模型及其变体：
 
 > 7 A. Wang et al., “GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding”, (2018).
 
-#### BERT
+### BERT
 
 BERT通过两个目标进行预训练：预测文本中的掩码令牌，以及确定一个文本段落是否可能跟随另一个。⁸ 前者任务称为*掩码语言建模*（MLM），后者称为*下一句预测*（NSP）。
 
-#### DistilBERT
+### DistilBERT
 
 尽管BERT取得了很好的结果，但其规模可能使其在需要低延迟的环境中部署变得棘手。通过在预训练期间使用一种称为知识蒸馏的技术，DistilBERT在使用更少40%内存和快60%的情况下，达到了BERT性能的97%。⁹ 你可以在第8章中找到更多关于知识蒸馏的细节。
 
-#### RoBERTa
+### RoBERTa
 
 BERT发布后的一项研究表明，通过修改预训练方案可以进一步提高其性能。RoBERTa训练时间更长，使用更大的批次和更多的训练数据，并且它放弃了NSP任务。¹⁰ 总的来说，这些变化与原始BERT模型相比显著提高了其性能。
 
-#### XLM
+### XLM
 
 在跨语言语言模型（XLM）¹¹的工作中，探索了几种构建多语言模型的预训练目标，包括来自GPT类模型的自回归语言建模和来自BERT的MLM。此外，XLM预训练论文的作者引入了*翻译语言建模*（TLM），这是MLM扩展到多语言输入。通过实验这些预训练任务，他们在几个多语言NLU基准测试以及翻译任务上取得了最先进的结果。
 
-#### XLM-RoBERTa
+### XLM-RoBERTa
 
 在XLM和RoBERTa的工作之后，XLM-RoBERTa或XLM-R模型通过大规模扩展训练数据，将多语言预训练更进一步。¹² 使用Common Crawl语料库，其开发者创建了一个包含2.5太字节文本的数据集；然后他们在这个数据集上使用MLM训练了一个编码器。
 
 8 J. Devlin et al., “BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding”, (2018).
+
 9 V. Sanh et al., “DistilBERT, a Distilled Version of BERT: Smaller, Faster, Cheaper and Lighter”, (2019).
+
 10 Y. Liu et al., “RoBERTa: A Robustly Optimized BERT Pretraining Approach”, (2019).
+
 11 G. Lample, and A. Conneau, “Cross-Lingual Language Model Pretraining”, (2019).
+
 12 A. Conneau et al., “Unsupervised Cross-Lingual Representation Learning at Scale”, (2019).
 
-#### ALBERT
+### ALBERT
 
 ALBERT模型引入了三项改进，使编码器架构更加高效。13 首先，它将词嵌入维度与隐藏维度解耦，从而允许嵌入维度较小，节省参数量，尤其是在词汇表规模较大时。其次，所有层共享相同参数，进一步减少了有效参数数量。最后，NSP（下一句预测）目标被替换为句子顺序预测：模型需要预测两个连续句子的顺序是否被调换，而不是预测它们是否属于同一对。这些改进使得训练更大规模但参数更少的模型成为可能，并在自然语言理解任务上达到更优性能。
 
-#### ELECTRA
+### ELECTRA
 
 标准MLM（掩码语言模型）预训练目标的一个局限性是，在每个训练步骤中，只有被掩码的词元的表示会被更新，而其他输入词元则不会。为解决此问题，ELECTRA采用双模型方法：14 第一个模型（通常较小）作为标准掩码语言模型工作，预测被掩码的词元。第二个模型，称为*判别器*，则负责预测第一个模型输出中哪些词元最初被掩码。因此，判别器需要对每个词元进行二元分类，这使得训练效率提高了30倍。对于下游任务，判别器像标准BERT模型一样进行微调。
 
-#### DeBERTa
+### DeBERTa
 
 DeBERTa模型引入了两项架构改进。15 首先，每个词元被表示为两个向量：一个用于内容，另一个用于相对位置。通过将词元的内容与其相对位置解耦，自注意力层可以更好地建模附近词元对之间的依赖关系。另一方面，词的绝对位置也很重要，尤其是在解码时。因此，在词元解码头的softmax层之前添加了绝对位置嵌入。DeBERTa是首个（作为集成模型）在SuperGLUE基准测试16上超越人类基线的模型，该基准测试是GLUE的更难版本，包含多个用于衡量自然语言理解性能的子任务。
 
 既然我们已经重点介绍了一些主要的仅编码器架构，让我们来看看仅解码器模型。
 
-### 解码器分支
+## 解码器分支
 
 Transformer解码器模型的进展在很大程度上由OpenAI引领。这些模型在预测序列中的下一个词方面表现卓越，因此主要用于文本生成任务（更多详情见第5章）。它们的进展得益于使用更大的数据集以及将语言模型扩展到越来越大的规模。让我们来看看这些迷人的生成模型的演变：
 
 *GPT*
+
 GPT的引入结合了自然语言处理中的两个关键思想：17 新颖高效的Transformer解码器架构，以及迁移学习。在这种设置下，模型通过基于前面的词预测下一个词来进行预训练。该模型在BookCorpus上训练，并在分类等下游任务上取得了优异成果。
 
 *GPT-2*
+
 受这种简单且可扩展的预训练方法成功的启发，原始模型和训练集被扩展以产生GPT-2。18 该模型能够生成长序列的连贯文本。由于担心可能被滥用，该模型以分阶段方式发布，先发布较小模型，后发布完整模型。
 
 *CTRL*
+
 像GPT-2这样的模型可以延续输入序列（也称为*提示*）。然而，用户对生成序列的风格控制有限。条件Transformer语言（CTRL）模型通过在序列开头添加“控制词元”来解决此问题。19 这些控制词元允许控制生成文本的风格，从而实现多样化的生成。
 
-#### GPT-3
+### GPT-3
 
 继将GPT扩展到GPT-2的成功之后，对不同规模语言模型行为的深入分析揭示，存在简单的幂律来支配计算量、数据集大小、模型大小与语言模型性能之间的关系。20 受这些见解的启发，GPT-2被扩展了100倍，产生了GPT-3，21 拥有1750亿参数。除了能够生成令人印象深刻的逼真文本段落外，该模型还展现出小样本学习能力：通过提供少量新任务的示例（如将文本翻译为代码），模型能够在新样本上完成该任务。OpenAI尚未开源此模型，但通过OpenAI API提供接口。
 
-#### GPT-Neo/GPT-J-6B
+### GPT-Neo/GPT-J-6B
 
 GPT-Neo和GPT-J-6B是类似GPT的模型，由EleutherAI训练，这是一个旨在重新创建和发布GPT-3规模模型的研究者集体。22 当前模型是完整1750亿参数模型的较小变体，参数量分别为13亿、27亿和60亿，与OpenAI提供的较小GPT-3模型具有竞争力。
 
 Transformer生命之树的最后一个分支是编码器-解码器模型。让我们来看看。
 
-### 编码器-解码器分支
+## 编码器-解码器分支
 
 尽管使用单个编码器或解码器堆栈构建模型已成为常态，但Transformer架构有几种编码器-解码器变体，在自然语言理解和自然语言生成领域都有新颖的应用：
 
-#### T5
+### T5
 
 T5模型通过将所有自然语言理解和自然语言生成任务转换为文本到文本任务来统一它们。23 所有任务都被构建为序列到序列任务，采用编码器-解码器架构是自然的。例如，对于文本分类问题，这意味着文本用作编码器输入，解码器必须生成标签作为普通文本，而不是类别。我们将在第6章更详细地探讨这一点。T5架构使用原始的Transformer架构。使用大型爬取的C4数据集，模型通过掩码语言建模以及SuperGLUE任务进行预训练，将所有任务都转换为文本到文本任务。拥有110亿参数的最大模型在多个基准测试上取得了最先进的结果。
 
-#### BART
+### BART
 
 BART在编码器-解码器架构中结合了BERT和GPT的预训练过程。24 输入序列经历多种可能的转换之一，从简单的掩码到句子排列、词元删除和文档旋转。这些修改后的输入通过编码器传递，解码器必须重建原始文本。这使得模型更加灵活，因为它可以用于自然语言理解和自然语言生成任务，并且在两者上都达到了最先进的性能。
 
-#### M2M-100
+### M2M-100
 
 传统上，翻译模型是为一对语言和一个翻译方向构建的。自然，这无法扩展到多种语言，此外，语言对之间可能存在共享知识，可用于稀有语言之间的翻译。M2M-100是首个可以在100种语言之间进行翻译的模型。25 这允许在稀有和代表性不足的语言之间进行高质量翻译。该模型使用前缀词元（类似于特殊的[CLS]词元）来指示源语言和目标语言。
 
-#### BigBird
+### BigBird
 
 Transformer模型的一个主要限制是最大上下文大小，这是由于注意力机制的二次内存需求。BigBird通过使用线性扩展的稀疏注意力形式来解决此问题。26 这允许将上下文从大多数BERT模型中的512个词元大幅扩展到BigBird中的4096个。这在需要保留长距离依赖关系的情况下特别有用，例如文本摘要。
 
@@ -2354,22 +2461,38 @@ Transformer模型的一个主要限制是最大上下文大小，这是由于注
 **参考文献**
 
 13 Z. Lan 等人，《ALBERT: A Lite BERT for Self-Supervised Learning of Language Representations》，(2019)。
-14 K. Clark 等人，《ELECTRA: Pre-Training Text Encoders as Discriminators Rather Than Generators》，(2020)。
-15 P. He 等人，《DeBERTa: Decoding-Enhanced BERT with Disentangled Attention》，(2020)。
-16 A. Wang 等人，《SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems》，(2019)。
-17 A. Radford 等人，《Improving Language Understanding by Generative Pre-Training》，OpenAI (2018)。
-18 A. Radford 等人，《Language Models Are Unsupervised Multitask Learners》，OpenAI (2019)。
-19 N.S. Keskar 等人，《CTRL: A Conditional Transformer Language Model for Controllable Generation》，(2019)。
-20 J. Kaplan 等人，《Scaling Laws for Neural Language Models》，(2020)。
-21 T. Brown 等人，《Language Models Are Few-Shot Learners》，(2020)。
-22 S. Black 等人，《GPT-Neo: Large Scale Autoregressive Language Modeling with Mesh-TensorFlow》，(2021)；B. Wang 和 A. Komatsuzaki，《GPT-J-6B: A 6 Billion Parameter Autoregressive Language Model》，(2021)。
-23 C. Raffel 等人，《Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer》，(2019)。
-24 M. Lewis 等人，《BART: Denoising Sequence-to-Sequence Pre-Training for Natural Language Generation, Translation, and Comprehension》，(2019)。
-25 A. Fan 等人，《Beyond English-Centric Multilingual Machine Translation》，(2020)。
-26 M. Zaheer 等人，《Big Bird: Transformers for Longer Sequences》，(2020)。
 
-## 第四章
-多语言命名实体识别
+14 K. Clark 等人，《ELECTRA: Pre-Training Text Encoders as Discriminators Rather Than Generators》，(2020)。
+
+
+
+# 参考文献
+
+15. P. He 等人，《DeBERTa: Decoding-Enhanced BERT with Disentangled Attention》，(2020)。
+
+16. A. Wang 等人，《SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems》，(2019)。
+
+17. A. Radford 等人，《Improving Language Understanding by Generative Pre-Training》，OpenAI (2018)。
+
+18. A. Radford 等人，《Language Models Are Unsupervised Multitask Learners》，OpenAI (2019)。
+
+19. N.S. Keskar 等人，《CTRL: A Conditional Transformer Language Model for Controllable Generation》，(2019)。
+
+20. J. Kaplan 等人，《Scaling Laws for Neural Language Models》，(2020)。
+
+21. T. Brown 等人，《Language Models Are Few-Shot Learners》，(2020)。
+
+22. S. Black 等人，《GPT-Neo: Large Scale Autoregressive Language Modeling with Mesh-TensorFlow》，(2021)；B. Wang 和 A. Komatsuzaki，《GPT-J-6B: A 6 Billion Parameter Autoregressive Language Model》，(2021)。
+
+23. C. Raffel 等人，《Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer》，(2019)。
+
+24. M. Lewis 等人，《BART: Denoising Sequence-to-Sequence Pre-Training for Natural Language Generation, Translation, and Comprehension》，(2019)。
+
+25. A. Fan 等人，《Beyond English-Centric Multilingual Machine Translation》，(2020)。
+
+26. M. Zaheer 等人，《Big Bird: Transformers for Longer Sequences》，(2020)。
+
+# 第四章 多语言命名实体识别
 
 到目前为止，本书中我们一直应用Transformer来处理英语语料库上的NLP任务——但当你的文档是用希腊语、斯瓦希里语或克林贡语写成时，该怎么办呢？一种方法是在Hugging Face Hub上搜索合适的预训练语言模型，并在当前任务上对其进行微调。然而，这些预训练模型往往只存在于“高资源”语言中，如德语、俄语或普通话，因为这些语言有大量网络文本可用于预训练。另一个常见的挑战出现在你的语料库是多语言的时候：在生产环境中维护多个单语模型，对你或你的工程团队来说都不会是一件轻松的事。
 
@@ -2383,15 +2506,15 @@ Transformer模型的一个主要限制是最大上下文大小，这是由于注
 
 > 零样本迁移或零样本学习通常指的是在一个标签集上训练模型，然后在另一个不同的标签集上评估它的任务。在Transformer的语境下，零样本学习也可能指像GPT-3这样的语言模型在未经过微调的下游任务上进行评估的情况。
 
-#### 数据集
+## 数据集
 
 在本章中，我们将使用跨语言多编码器迁移评估基准（XTREME）的一个子集，称为WikiANN或PAN-X。²该数据集包含多种语言的维基百科文章，包括瑞士最常用的四种语言：德语（62.9%）、法语（22.9%）、意大利语（8.4%）和英语（5.9%）。每篇文章都使用“内部-外部-开始”（IOB2）格式标注了LOC（地点）、PER（人物）和ORG（组织）标签。在这种格式中，B-前缀表示实体的开始，属于同一实体的连续词元被赋予I-前缀。O标签表示该词元不属于任何实体。例如，以下句子：
 
-Jeff Dean is a computer scientist at Google in California
+`Jeff Dean is a computer scientist at Google in California`
 
 在IOB2格式下的标注如表4-1所示。
 
-表4-1. 一个带命名实体标注的序列示例
+**表4-1. 一个带命名实体标注的序列示例**
 
 | 词元 | Jeff | Dean | is | a | computer | scientist | at | Google | in | California |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2425,7 +2548,7 @@ from datasets import load_dataset
 load_dataset("xtreme", name="PAN-X.de")
 ```
 
-为了创建一个真实的瑞士语料库，我们将根据各语言的使用比例，从PAN-X中抽取德语（de）、法语（fr）、意大利语（it）和英语（en）语料库。这将造成一种在现实世界数据集中非常常见的语言不平衡现象，即获取少数语言的标注样本可能成本高昂，因为缺乏精通该语言的领域专家。这个不平衡的数据集将模拟在开发多语言应用时常见的场景，我们将看到如何构建一个适用于所有语言的模型。
+为了创建一个真实的瑞士语料库，我们将根据各语言的使用比例，从PAN-X中抽取德语（`de`）、法语（`fr`）、意大利语（`it`）和英语（`en`）语料库。这将造成一种在现实世界数据集中非常常见的语言不平衡现象，即获取少数语言的标注样本可能成本高昂，因为缺乏精通该语言的领域专家。这个不平衡的数据集将模拟在开发多语言应用时常见的场景，我们将看到如何构建一个适用于所有语言的模型。
 
 为了跟踪每种语言，让我们创建一个Python的`defaultdict`，将语言代码作为键，类型为`DatasetDict`的PAN-X语料库作为值：
 
@@ -2487,18 +2610,15 @@ langs: Sequence(feature=Value(dtype='string', id=None), length=-1, id=None)
 
 `Sequence`类指定该字段包含一个特征列表，在`ner_tags`的情况下，对应于一个`ClassLabel`特征列表。让我们从训练集中提取这个特征，如下所示：
 
-### 多语言Transformer模型
+## 多语言Transformer模型
 
 多语言Transformer模型涉及与单语言模型相似的架构和训练流程，不同之处在于用于预训练的语料库包含多种语言的文档。这种方法的一个显著特点是，尽管模型没有接收到明确的语言区分信息，但其生成的语言表征能够在多种下游任务中很好地泛化到*跨*语言场景。在某些情况下，这种跨语言迁移能力产生的结果可以与单语言模型相媲美，从而避免了为每种语言单独训练模型的需要！
 
 为了衡量命名实体识别任务中跨语言迁移的进展，CoNLL-2002和CoNLL-2003数据集常被用作英语、荷兰语、西班牙语和德语的基准。该基准由新闻文章组成，标注了与PAN-X相同的LOC（地点）、PER（人物）和ORG（组织）类别，但额外包含一个MISC（杂项）标签，用于不属于前三类的实体。多语言Transformer模型通常通过三种不同方式进行评估：
 
-- **en**
-  在英语训练数据上微调，然后在每种语言的测试集上评估。
-- **each**
-  在单语言测试数据上微调和评估，以衡量每种语言的性能。
-- **all**
-  在所有训练数据上微调，然后在每种语言的测试集上评估。
+- **en**：在英语训练数据上微调，然后在每种语言的测试集上评估。
+- **each**：在单语言测试数据上微调和评估，以衡量每种语言的性能。
+- **all**：在所有训练数据上微调，然后在每种语言的测试集上评估。
 
 我们将为我们的命名实体识别任务采用类似的评估策略，但首先我们需要选择一个模型进行评估。最早的多语言Transformer模型之一是mBERT，它使用与BERT相同的架构和预训练目标，但在预训练语料库中加入了来自多种语言的维基百科文章。此后，mBERT已被XLM-RoBERTa（简称XLM-R）所取代，因此本章我们将重点讨论这个模型。
 
@@ -2508,7 +2628,7 @@ langs: Sequence(feature=Value(dtype='string', id=None), length=-1, id=None)
 
 XLM-R是多语言自然语言理解任务的绝佳选择。在下一节中，我们将探讨它如何高效地对多种语言进行分词。
 
-### 深入了解分词
+## 深入了解分词
 
 XLM-R没有使用WordPiece分词器，而是使用了一种名为SentencePiece的分词器，该分词器在所有一百种语言的原始文本上进行训练。为了了解SentencePiece与WordPiece的比较，让我们使用🤗 Transformers库以通常方式加载BERT和XLM-R分词器：
 
@@ -2533,11 +2653,14 @@ xlmr_tokens = xlmr_tokenizer(text).tokens()
 |---|---|---|---|---|---|---|---|---|---|---|
 
 > 3 Y. Liu et al., "RoBERTa: A Robustly Optimized BERT Pretraining Approach", (2019).
+
+
+
 > 4 T. Kudo and J. Richardson, "SentencePiece: A Simple and Language Independent Subword Tokenizer and Detokenizer for Neural Text Processing", (2018).
 
-这里我们看到，BERT用于句子分类任务的[CLS]和[SEP]标记，在XLM-R中被<s>和</s>取代，用于表示序列的开始和结束。这些标记是在分词的最后阶段添加的，我们接下来会看到。
+这里我们看到，BERT用于句子分类任务的`[CLS]`和`[SEP]`标记，在XLM-R中被`<s>`和`</s>`取代，用于表示序列的开始和结束。这些标记是在分词的最后阶段添加的，我们接下来会看到。
 
-#### 分词器流程
+## 分词器流程
 
 到目前为止，我们将分词视为一个将字符串转换为可以输入模型的整数的单一操作。这并不完全准确，如果我们仔细观察，会发现它实际上是一个完整的处理流程，通常由四个步骤组成，如图4-1所示。
 
@@ -2545,23 +2668,25 @@ xlmr_tokens = xlmr_tokenizer(text).tokens()
 
 让我们更仔细地观察每个处理步骤，并以例句“Jack Sparrow loves New York!”来说明它们的效果：
 
-*规范化*
+### 规范化
+
 这一步对应于应用于原始字符串以使其“更干净”的一系列操作。常见操作包括去除空白字符和重音字符。Unicode规范化是许多分词器应用的另一个常见规范化操作，用于处理同一个字符通常存在多种书写方式的情况。这可能导致两个版本的“相同”字符串（即具有相同的抽象字符序列）看起来不同；Unicode规范化方案（如NFC、NFD、NFKC和NFKD）将同一个字符的各种书写方式替换为标准形式。规范化的另一个例子是小写化。如果模型预期只接受和使用小写字符，可以使用此技术来减少其所需的词汇表大小。规范化后，我们的示例字符串将变为“jack sparrow loves new york!”。
 
-*预分词*
-这一步将文本分割成更小的对象，这些对象为最终训练结束时的标记设定了上限。可以这样理解：预分词器会将你的文本分割成“单词”，而你最终的标记将是这些单词的一部分。对于允许这样做的语言（英语、德语和许多印欧语言），字符串通常可以根据空白字符和标点符号分割成单词。例如，这一步可能会将我们的字符串转换为["jack", "sparrow", "loves", "new", "york", "!"]。然后这些单词更容易被进一步分割成在流水线的下一步中，使用字节对编码（BPE）或Unigram算法将文本分割为子词。然而，将文本分割成“词”并非总是简单且确定的操作，甚至可能不是有意义的操作。例如，在中文、日文或韩文等语言中，将符号组合成类似印欧语系词汇的语义单元，可能是一个非确定性操作，存在多种同样有效的分组方式。在这种情况下，最好不对文本进行预分词，而是使用特定语言的库进行预分词。
+### 预分词
 
-#### 分词器模型
+这一步将文本分割成更小的对象，这些对象为最终训练结束时的标记设定了上限。可以这样理解：预分词器会将你的文本分割成“单词”，而你最终的标记将是这些单词的一部分。对于允许这样做的语言（英语、德语和许多印欧语言），字符串通常可以根据空白字符和标点符号分割成单词。例如，这一步可能会将我们的字符串转换为`["jack", "sparrow", "loves", "new", "york", "!"]`。然后这些单词更容易被进一步分割成在流水线的下一步中，使用字节对编码（BPE）或Unigram算法将文本分割为子词。然而，将文本分割成“词”并非总是简单且确定的操作，甚至可能不是有意义的操作。例如，在中文、日文或韩文等语言中，将符号组合成类似印欧语系词汇的语义单元，可能是一个非确定性操作，存在多种同样有效的分组方式。在这种情况下，最好不对文本进行预分词，而是使用特定语言的库进行预分词。
 
-一旦输入文本被规范化和预分词，分词器就会对词应用子词分割模型。这是流水线中需要在你的语料库上进行训练的部分（如果你使用预训练分词器，则该部分已经训练完成）。模型的作用是将词分割成子词，以减少词汇表大小，并尽量减少词表外标记的数量。存在多种子词分词算法，包括BPE、Unigram和WordPiece。例如，我们的示例在应用分词器模型后可能看起来像 [jack, spa, rrow, loves, new, york, !]。请注意，此时我们不再拥有字符串列表，而是整数列表（输入ID）；为了保持示例的说明性，我们保留了单词但去掉了引号以表示这种转换。
+## 分词器模型
 
-#### 后处理
+一旦输入文本被规范化和预分词，分词器就会对词应用子词分割模型。这是流水线中需要在你的语料库上进行训练的部分（如果你使用预训练分词器，则该部分已经训练完成）。模型的作用是将词分割成子词，以减少词汇表大小，并尽量减少词表外标记的数量。存在多种子词分词算法，包括BPE、Unigram和WordPiece。例如，我们的示例在应用分词器模型后可能看起来像 `[jack, spa, rrow, loves, new, york, !]`。请注意，此时我们不再拥有字符串列表，而是整数列表（输入ID）；为了保持示例的说明性，我们保留了单词但去掉了引号以表示这种转换。
 
-这是分词流水线的最后一步，可以对标记列表应用一些额外的转换——例如，在标记索引的输入序列的开头或末尾添加特殊标记。例如，BERT风格的分词器会添加分类和分隔符标记：[CLS, jack, spa, rrow, loves, new, york, !, SEP]。这个序列（请记住，这将是一个整数序列，而不是你在这里看到的标记）随后可以被输入到模型中。
+## 后处理
 
-回到我们对XLM-R和BERT的比较，我们现在理解了SentencePiece在后处理步骤中添加<s>和</s>，而不是[CLS]和[SEP]（按照惯例，我们将在图示中继续使用[CLS]和[SEP]）。让我们回到SentencePiece分词器，看看它的特别之处。
+这是分词流水线的最后一步，可以对标记列表应用一些额外的转换——例如，在标记索引的输入序列的开头或末尾添加特殊标记。例如，BERT风格的分词器会添加分类和分隔符标记：`[CLS, jack, spa, rrow, loves, new, york, !, SEP]`。这个序列（请记住，这将是一个整数序列，而不是你在这里看到的标记）随后可以被输入到模型中。
 
-#### SentencePiece分词器
+回到我们对XLM-R和BERT的比较，我们现在理解了SentencePiece在后处理步骤中添加`<s>`和`</s>`，而不是`[CLS]`和`[SEP]`（按照惯例，我们将在图示中继续使用`[CLS]`和`[SEP]`）。让我们回到SentencePiece分词器，看看它的特别之处。
+
+## SentencePiece分词器
 
 SentencePiece分词器基于一种称为Unigram的子词分割类型，并将每个输入文本编码为Unicode字符序列。这最后一个特性对于多语言语料库特别有用，因为它允许SentencePiece对重音、标点符号以及许多语言（如日文）没有空格字符的事实保持无关。SentencePiece的另一个特殊之处是，空格被分配了Unicode符号U+2581，或称为▁字符，也称为下四分之一块字符。这使得SentencePiece能够在没有歧义且不依赖特定语言预分词器的情况下对序列进行反分词。例如，在我们上一节的示例中，我们可以看到WordPiece丢失了“York”和“!”之间没有空格的信息。相比之下，SentencePiece在分词文本中保留了空格，因此我们可以毫无歧义地转换回原始文本：
 
@@ -2572,9 +2697,9 @@ SentencePiece分词器基于一种称为Unigram的子词分割类型，并将每
 
 现在我们了解了SentencePiece的工作原理，让我们看看如何将我们的简单示例编码成适合命名实体识别（NER）的形式。首先要做的是加载带有标记分类头的预训练模型。但我们将不直接从🤗 Transformers加载这个头，而是自己构建它！通过更深入地了解🤗 Transformers API，我们只需几个步骤就能做到这一点。
 
-### 用于命名实体识别的Transformers
+## 用于命名实体识别的Transformers
 
-在第2章中，我们看到对于文本分类，BERT使用特殊的[CLS]标记来表示整个文本序列。然后，这个表示通过一个全连接或密集层，输出所有离散标签值的分布，如图4-2所示。
+在第2章中，我们看到对于文本分类，BERT使用特殊的`[CLS]`标记来表示整个文本序列。然后，这个表示通过一个全连接或密集层，输出所有离散标签值的分布，如图4-2所示。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_119_0.png)
 
@@ -2588,9 +2713,9 @@ BERT和其他仅编码器的Transformer在NER上采用类似的方法，不同�
 
 幸运的是，我们在BERT中看到的所有架构方面都适用于XLM-R，因为它的架构基于RoBERTa，而RoBERTa与BERT完全相同！接下来，我们将看到🤗 Transformers如何通过微小的修改支持许多其他任务。
 
-5 J. Devlin et al., “BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding”, (2018).
+> 5 J. Devlin et al., “BERT: Pre-Training of Deep Bidirectional Transformers for Language Understanding”, (2018).
 
-### Transformers模型类的剖析
+## Transformers模型类的剖析
 
 🤗 Transformers围绕每个架构和任务的专用类进行组织。与不同任务相关的模型类根据`<Model Name>For<Task>`约定命名，或者在使用`AutoModel`类时使用`AutoModelFor<Task>`。
 
@@ -2598,11 +2723,11 @@ BERT和其他仅编码器的Transformer在NER上采用类似的方法，不同�
 
 *不要惊慌！* 🤗 Transformers旨在让你能够轻松地为你的特定用例扩展现有模型。你可以加载预训练模型的权重，并且可以访问特定任务的辅助函数。这让你能够以非常小的开销为特定目标构建自定义模型。在本节中，我们将看到如何实现我们自己的自定义模型。
 
-#### 主体和头部
+### 主体和头部
 
 使🤗 Transformers如此通用的主要概念是将架构分为*主体*和*头部*（正如我们在第1章中看到的）。我们已经看到，当我们从预训练任务切换到下游任务时，我们需要将模型的最后一层替换为适合该任务的层。这最后一层被称为模型头部；它是*特定于任务*的部分。模型的其余部分称为主体；它包括*与任务无关*的标记嵌入和Transformer层。这种结构也反映在🤗 Transformers代码中：模型的主体在诸如`BertModel`或`GPT2Model`之类的类中实现，该类返回最后一层的隐藏状态。特定于任务的模型，如`BertForMaskedLM`或`BertForSequenceClassification`，使用基础模型并在隐藏状态之上添加必要的头部，如图4-4所示。
 
-#### 为标记分类创建自定义模型
+### 为标记分类创建自定义模型
 
 让我们通过构建一个用于XLM-R的自定义标记分类头的练习来学习。由于XLM-R使用与RoBERTa相同的模型架构，我们将使用RoBERTa作为基础模型，但会添加针对XLM-R的特定设置。请注意，这是一个教学练习，旨在向你展示如何为自己的任务构建自定义模型。对于标记分类任务，🤗 Transformers库中已经存在一个`XLMRobertaForTokenClassification`类，你可以直接导入使用。如果你愿意，可以跳到下一节直接使用该类。
 
@@ -2654,7 +2779,7 @@ class XLMRobertaForTokenClassification(RobertaPreTrainedModel):
 
 通过仅仅实现一个简单类的两个函数，我们就可以构建自己的自定义Transformer模型。而且由于我们继承自`PreTrainedModel`，我们立即获得了所有有用的🤗 Transformers实用工具，例如`from_pretrained()`！让我们看看如何将预训练权重加载到我们的自定义模型中。
 
-#### 加载自定义模型
+### 加载自定义模型
 
 现在我们准备好加载我们的标记分类模型了。除了模型名称外，我们还需要提供一些额外信息，包括我们将用于标记每个实体的标签，以及每个标签到ID的映射及其反向映射。所有这些信息都可以从我们的`tags`变量中推导出来，`tags`是一个`ClassLabel`对象，它有一个`names`属性，我们可以用它来推导映射关系：
 
@@ -2674,6 +2799,8 @@ xlmr_config = AutoConfig.from_pretrained(xlmr_model_name,
 ```
 
 `AutoConfig`类包含模型架构的蓝图。当我们使用`AutoModel.from_pretrained(model_ckpt)`加载模型时，与该模型关联的配置文件会自动下载。但是，如果我们想修改诸如类别数量或标签名称之类的内容，那么我们可以先使用我们想要自定义的参数加载配置。
+
+
 
 现在，我们可以像往常一样使用`from_pretrained()`函数加载模型权重，并附带额外的`config`参数。请注意，我们在自定义模型类中没有实现加载预训练权重；我们通过继承`RobertaPreTrainedModel`免费获得了这个功能：
 
@@ -2695,7 +2822,7 @@ pd.DataFrame([xlmr_tokens, input_ids[0].numpy()], index=["Tokens", "Input IDs"])
 
 | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Tokens | <s> | _Jack | _Spar | row | _love | s | _New | _York | ! | </s> |
+| Tokens | `<s>` | `_Jack` | `_Spar` | `row` | `_love` | `s` | `_New` | `_York` | `!` | `</s>` |
 | Input IDs | 0 | 21763 | 37456 | 15555 | 5161 | 7 | 2356 | 5753 | 38 | 2 |
 
 如你所见，起始标记`<s>`和结束标记`</s>`分别被赋予了ID 0和2。
@@ -2707,7 +2834,9 @@ outputs = xlmr_model(input_ids.to(device)).logits
 predictions = torch.argmax(outputs, dim=-1)
 print(f"Number of tokens in sequence: {len(xlmr_tokens)}")
 print(f"Shape of outputs: {outputs.shape}")
+```
 
+```
 Number of tokens in sequence: 10
 Shape of outputs: torch.Size([1, 10, 7])
 ```
@@ -2721,7 +2850,7 @@ pd.DataFrame([xlmr_tokens, preds], index=["Tokens", "Tags"])
 
 | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Tokens | <s> | _Jack | _Spar | row | _love | s | _New | _York | ! | </s> |
+| Tokens | `<s>` | `_Jack` | `_Spar` | `row` | `_love` | `s` | `_New` | `_York` | `!` | `</s>` |
 | Tags | 0 | I-LOC | B-LOC | B-LOC | 0 | I-LOC | 0 | 0 | I-LOC | B-LOC |
 
 毫不奇怪，我们随机初始化的标记分类层效果不尽如人意；让我们在一些标注数据上进行微调以使其更好！在这样做之前，让我们将前面的步骤包装成一个辅助函数以备后用：
@@ -2743,15 +2872,15 @@ def tag_text(text, tags, model, tokenizer):
 
 在我们能够训练模型之前，我们还需要对输入进行分词并准备标签。我们接下来将进行这一步。
 
-#### 为命名实体识别进行文本分词
+## 为命名实体识别进行文本分词
 
-既然我们已经确定分词器和模型能够编码单个样本，下一步就是对整个数据集进行分词，以便将其传递给 XLM-R 模型进行微调。正如我们在第 2 章中看到的，🤗 Datasets 提供了一种使用 `map()` 操作快速对 Dataset 对象进行分词的方法。为此，回想一下我们首先需要定义一个具有最小签名的函数：
+既然我们已经确定分词器和模型能够编码单个样本，下一步就是对整个数据集进行分词，以便将其传递给 XLM-R 模型进行微调。正如我们在第 2 章中看到的，🤗 Datasets 提供了一种使用`map()`操作快速对 Dataset 对象进行分词的方法。为此，回想一下我们首先需要定义一个具有最小签名的函数：
 
 ```
 function(examples: Dict[str, List]) -> Dict[str, List]
 ```
 
-其中 `examples` 相当于 Dataset 的一个切片，例如 `panx_de['train'][:10]`。由于 XLM-R 分词器返回模型输入的输入 ID，我们只需要用注意力掩码和标签 ID 来增强这些信息，标签 ID 编码了哪个 token 与每个 NER 标签相关联的信息。
+其中`examples`相当于 Dataset 的一个切片，例如`panx_de['train'][:10]`。由于 XLM-R 分词器返回模型输入的输入 ID，我们只需要用注意力掩码和标签 ID 来增强这些信息，标签 ID 编码了哪个 token 与每个 NER 标签相关联的信息。
 
 遵循 🤗 Transformers 文档中的方法，让我们看看如何通过首先将单词和标签收集为普通列表来处理我们的单个德语示例：
 
@@ -2759,7 +2888,7 @@ function(examples: Dict[str, List]) -> Dict[str, List]
 words, labels = de_example["tokens"], de_example["ner_tags"]
 ```
 
-接下来，我们对每个单词进行分词，并使用 `is_split_into_words` 参数告诉分词器我们的输入序列已经被分割成单词：
+接下来，我们对每个单词进行分词，并使用`is_split_into_words`参数告诉分词器我们的输入序列已经被分割成单词：
 
 ```
 tokenized_input = xlmr_tokenizer(de_example["tokens"], is_split_into_words=True)
@@ -2769,9 +2898,9 @@ pd.DataFrame([tokens], index=["Tokens"])
 
 | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | ... | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Tokens | <s> | _2.000 | _Einwohner | n | _an | _der | _Dan | ... | schaft | _Po | mmer | n | _ | . | </s> |
+| Tokens | `<s>` | `_2.000` | `_Einwohner` | `n` | `_an` | `_der` | `_Dan` | ... | `schaft` | `_Po` | `mmer` | `n` | `_` | `.` | `</s>` |
 
-在这个例子中，我们可以看到分词器将 “Einwohnern” 分成了两个子词，“_Einwohner” 和 “n”。由于我们遵循只有 “_Einwohner” 应该与 B-LOC 标签相关联的惯例，我们需要一种方法来屏蔽第一个子词之后的子词表示。幸运的是，`tokenized_input` 是一个包含 `word_ids()` 函数的类，可以帮助我们实现这一点：
+在这个例子中，我们可以看到分词器将 “Einwohnern” 分成了两个子词，“_Einwohner” 和 “n”。由于我们遵循只有 “_Einwohner” 应该与 B-LOC 标签相关联的惯例，我们需要一种方法来屏蔽第一个子词之后的子词表示。幸运的是，`tokenized_input` 是一个包含`word_ids()`函数的类，可以帮助我们实现这一点：
 
 ```
 word_ids = tokenized_input.word_ids()
@@ -2780,10 +2909,10 @@ pd.DataFrame([tokens, word_ids], index=["Tokens", "Word IDs"])
 
 | | 0 | 1 | 2 | 3 | 4 | 5 | 6 | ... | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Tokens | <s> | _2.000 | _Einwohner | n | _an | _der | _Dan | ... | schaft | _Po | mmer | n | _ | . | </s> |
+| Tokens | `<s>` | `_2.000` | `_Einwohner` | `n` | `_an` | `_der` | `_Dan` | ... | `schaft` | `_Po` | `mmer` | `n` | `_` | `.` | `</s>` |
 | Word IDs | None | 0 | 1 | 1 | 2 | 3 | 4 | ... | 9 | 10 | 10 | 10 | 11 | 11 | None |
 
-在这里我们可以看到，`word_ids` 将每个子词映射到单词序列中的相应索引，因此第一个子词 “__2.000” 被分配了索引 0，而 “__Einwohner” 和 “n” 被分配了索引 1（因为 “Einwohnern” 是 `words` 中的第二个单词）。我们还可以看到，像 `<s>` 和 `</s>` 这样的特殊 token 被映射到 `None`。让我们为这些特殊 token 和我们希望在训练期间屏蔽的子词设置 -100 作为标签：
+在这里我们可以看到，`word_ids` 将每个子词映射到单词序列中的相应索引，因此第一个子词 “__2.000” 被分配了索引 0，而 “__Einwohner” 和 “n” 被分配了索引 1（因为 “Einwohnern” 是`words`中的第二个单词）。我们还可以看到，像`<s>`和`</s>`这样的特殊 token 被映射到`None`。让我们为这些特殊 token 和我们希望在训练期间屏蔽的子词设置 -100 作为标签：
 
 ```
 previous_word_idx = None
@@ -2804,14 +2933,14 @@ pd.DataFrame([tokens, word_ids, label_ids, labels], index=index)
 
 | | 0 | 1 | 2 | 3 | 4 | 5 | ... | 19 | 20 | 21 | 22 | 23 | 24 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Tokens | <s> | __2.000 | __Einwohner | n | __an | __der | ... | __Po | mmer | n | _ | . | </s> |
+| Tokens | `<s>` | `__2.000` | `__Einwohner` | `n` | `__an` | `__der` | ... | `__Po` | `mmer` | `n` | `_` | `.` | `</s>` |
 | Word IDs | None | 0 | 1 | 1 | 2 | 3 | ... | 10 | 10 | 10 | 11 | 11 | None |
 | Label IDs | -100 | 0 | 0 | -100 | 0 | 0 | ... | 6 | -100 | -100 | 0 | -100 | -100 |
 | Labels | IGN | 0 | 0 | IGN | 0 | 0 | ... | I-LOC | IGN | IGN | 0 | IGN | IGN |
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_127_0.png)
 
-为什么我们选择 -100 作为屏蔽子词表示的 ID？原因是在 PyTorch 中，交叉熵损失类 `torch.nn.CrossEntropyLoss` 有一个名为 `ignore_index` 的属性，其值为 -100。这个索引在训练期间会被忽略，因此我们可以用它来忽略与连续子词相关的 token。
+为什么我们选择 -100 作为屏蔽子词表示的 ID？原因是在 PyTorch 中，交叉熵损失类`torch.nn.CrossEntropyLoss`有一个名为`ignore_index`的属性，其值为 -100。这个索引在训练期间会被忽略，因此我们可以用它来忽略与连续子词相关的 token。
 
 就是这样！我们可以清楚地看到标签 ID 是如何与 token 对齐的，所以让我们通过定义一个包含所有逻辑的函数来将其扩展到整个数据集：
 
@@ -2851,9 +2980,9 @@ panx_de_encoded = encode_panx_dataset(panx_ch["de"])
 
 现在我们有了模型和数据集，我们需要定义一个性能指标。
 
-### 性能度量
+## 性能度量
 
-评估 NER 模型类似于评估文本分类模型，通常报告精确率、召回率和 F1 分数的结果。唯一的微妙之处在于，*所有*实体的单词都需要被正确预测，预测才能被计为正确。幸运的是，有一个名为 *seqeval* 的巧妙库，专为这类任务设计。例如，给定一些占位符 NER 标签和模型预测，我们可以通过 seqeval 的 `classification_report()` 函数计算指标：
+评估 NER 模型类似于评估文本分类模型，通常报告精确率、召回率和 F1 分数的结果。唯一的微妙之处在于，*所有*实体的单词都需要被正确预测，预测才能被计为正确。幸运的是，有一个名为 *seqeval* 的巧妙库，专为这类任务设计。例如，给定一些占位符 NER 标签和模型预测，我们可以通过 seqeval 的`classification_report()`函数计算指标：
 
 ```
 from seqeval.metrics import classification_report
@@ -2875,7 +3004,15 @@ print(classification_report(y_true, y_pred))
 
 正如我们所见，*seqeval* 期望预测和标签是列表的列表，每个列表对应于验证集或测试集中的单个示例。为了在训练期间集成这些指标，我们需要一个函数，该函数可以获取模型的输出并将其转换为 *seqeval* 期望的列表。以下方法通过确保我们忽略与后续子词相关的标签 ID 来实现这一点：
 
-```
+
+
+# 微调 XLM-RoBERTa 进行命名实体识别
+
+## 准备数据与评估函数
+
+首先，我们定义一个函数来对齐预测结果与真实标签，该函数将忽略标签 ID 为 `-100` 的填充位置：
+
+```python
 import numpy as np
 
 def align_predictions(predictions, label_ids):
@@ -2899,11 +3036,11 @@ def align_predictions(predictions, label_ids):
 
 有了性能指标，我们可以继续实际训练模型。
 
-### 微调 XLM-RoBERTa
+## 微调 XLM-RoBERTa
 
-我们现在拥有了微调模型的所有要素！我们的第一个策略是在 PAN-X 的德语子集上微调我们的基础模型，然后评估其在法语、意大利语和英语上的零样本跨语言性能。像往常一样，我们将使用 🤗 Transformers Trainer 来处理训练循环，因此首先我们需要使用 TrainingArguments 类定义训练属性：
+我们现在拥有了微调模型的所有要素！我们的第一个策略是在 PAN-X 的德语子集上微调我们的基础模型，然后评估其在法语、意大利语和英语上的零样本跨语言性能。像往常一样，我们将使用 🤗 Transformers `Trainer` 来处理训练循环，因此首先我们需要使用 `TrainingArguments` 类定义训练属性：
 
-```
+```python
 from transformers import TrainingArguments
 
 num_epochs = 3
@@ -2928,7 +3065,7 @@ from huggingface_hub import notebook_login
 notebook_login()
 ```
 
-我们还需要告诉 Trainer 如何在验证集上计算指标，因此这里可以使用我们之前定义的 `align_predictions()` 函数，以 `seqeval` 计算 F1 分数所需的格式提取预测和标签：
+我们还需要告诉 `Trainer` 如何在验证集上计算指标，因此这里可以使用我们之前定义的 `align_predictions()` 函数，以 `seqeval` 计算 F1 分数所需的格式提取预测和标签：
 
 ```python
 from seqeval.metrics import f1_score
@@ -2947,9 +3084,9 @@ from transformers import DataCollatorForTokenClassification
 data_collator = DataCollatorForTokenClassification(xlmr_tokenizer)
 ```
 
-填充标签是必要的，因为与文本分类任务不同，标签也是序列。这里一个重要的细节是，标签序列是用值 -100 填充的，正如我们所见，PyTorch 的损失函数会忽略这个值。
+填充标签是必要的，因为与文本分类任务不同，标签也是序列。这里一个重要的细节是，标签序列是用值 `-100` 填充的，正如我们所见，PyTorch 的损失函数会忽略这个值。
 
-我们将在本章中训练多个模型，因此我们将通过创建一个 `model_init()` 方法来避免为每个 Trainer 初始化一个新模型。此方法加载一个未训练的模型，并在 `train()` 调用开始时被调用：
+我们将在本章中训练多个模型，因此我们将通过创建一个 `model_init()` 方法来避免为每个 `Trainer` 初始化一个新模型。此方法加载一个未训练的模型，并在 `train()` 调用开始时被调用：
 
 ```python
 def model_init():
@@ -2958,7 +3095,7 @@ def model_init():
             .to(device))
 ```
 
-我们现在可以将所有这些信息连同编码后的数据集一起传递给 Trainer：
+我们现在可以将所有这些信息连同编码后的数据集一起传递给 `Trainer`：
 
 ```python
 from transformers import Trainer
@@ -2992,18 +3129,18 @@ tag_text(text_de, tags, trainer.model, xlmr_tokenizer)
 
 | | 0 | 1 | 2 | 3 | 4 | 5 | ... | 8 | 9 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Tokens | <s> | _Jeff | _De | an | _ist | _ein | ... | _bei | _Google | _in | _Kaliforni | en | </s> |
+| Tokens | `<s>` | `_Jeff` | `_De` | `an` | `_ist` | `_ein` | ... | `_bei` | `_Google` | `_in` | `_Kaliforni` | `en` | `</s>` |
 | Tags | 0 | B-PER | I-PER | I-PER | 0 | 0 | ... | 0 | B-ORG | 0 | B-LOC | I-LOC | 0 |
 
 它工作了！但我们绝不应该仅凭一个例子就对性能过于自信。相反，我们应该对模型的错误进行适当而彻底的调查。在下一节中，我们将探讨如何为 NER 任务执行此操作。
 
-### 错误分析
+## 错误分析
 
 在我们深入探讨 XLM-R 的多语言方面之前，让我们花一点时间来研究我们模型的错误。正如我们在第 2 章中看到的，对模型进行彻底的错误分析是训练和调试 Transformer（以及一般的机器学习模型）时最重要的方面之一。有几种失败模式可能看起来模型表现良好，但实际上存在一些严重的缺陷。训练可能失败的例子包括：
 
 - 我们可能意外地掩盖了太多令牌，同时也掩盖了我们的一些标签，从而得到一个看起来非常有希望的损失下降。
-- compute_metrics() 函数可能存在一个错误，高估了真实性能。
-- 我们可能在 NER 中将零类或 0 实体作为一个正常类别包含进来，这将严重扭曲准确率和 $F_1$ 分数，因为它是占绝对多数的类别。
+- `compute_metrics()` 函数可能存在一个错误，高估了真实性能。
+- 我们可能在 NER 中将零类或 `0` 实体作为一个正常类别包含进来，这将严重扭曲准确率和 $F_1$ 分数，因为它是占绝对多数的类别。
 
 当模型表现比预期差得多时，查看错误可以提供有用的见解，并揭示仅通过查看代码很难发现的错误。即使模型表现良好且代码中没有错误，错误分析仍然是理解模型优势和劣势的有用工具。这些方面在我们将模型部署到生产环境中时始终需要牢记。
 
@@ -3037,7 +3174,7 @@ def forward_pass_with_label(batch):
     return {"loss":loss, "predicted_label": predicted_label}
 ```
 
-我们现在可以使用 map() 将此函数应用于整个验证集，并将所有数据加载到 DataFrame 中以进行进一步分析：
+我们现在可以使用 `map()` 将此函数应用于整个验证集，并将所有数据加载到 DataFrame 中以进行进一步分析：
 
 ```python
 valid_set = panx_de_encoded["validation"]
@@ -3045,7 +3182,7 @@ valid_set = valid_set.map(forward_pass_with_label, batched=True, batch_size=32)
 df = valid_set.to_pandas()
 ```
 
-令牌和标签仍然用它们的 ID 编码，因此让我们将令牌和标签映射回字符串，以便更容易阅读结果。对于标签为 -100 的填充令牌，我们分配一个特殊标签 IGN，以便我们稍后可以过滤它们。我们还通过将损失和 predicted_label 字段截断到输入的长度来去除其中的所有填充：
+令牌和标签仍然用它们的 ID 编码，因此让我们将令牌和标签映射回字符串，以便更容易阅读结果。对于标签为 `-100` 的填充令牌，我们分配一个特殊标签 `IGN`，以便我们稍后可以过滤它们。我们还通过将损失和 `predicted_label` 字段截断到输入的长度来去除其中的所有填充：
 
 ```python
 index2tag[-100] = "IGN"
@@ -3064,9 +3201,9 @@ df.head(1)
 
 | | attention_mask | input_ids | labels | loss | predicted_label | input_tokens |
 |---|---|---|---|---|---|---|
-| 0 | [1, 1, 1, 1, 1, 1, 1] | [0, 10699, 11, 15, 16104, 1388, 2] | [IGN, B-ORG, IGN, I-ORG, I-ORG, I-ORG, IGN] | [0.0, 0.014679872, 0.0, 0.009469474, 0.010393422, 0.01293836, 0.0] | [I-ORG, B-ORG, I-ORG, I-ORG, I-ORG, I-ORG, I-ORG] | [<s>, _Ham, a, _, (_Unternehmen, _), </s>] |
+| 0 | [1, 1, 1, 1, 1, 1, 1] | [0, 10699, 11, 15, 16104, 1388, 2] | [IGN, B-ORG, IGN, I-ORG, I-ORG, I-ORG, IGN] | [0.0, 0.014679872, 0.0, 0.009469474, 0.010393422, 0.01293836, 0.0] | [I-ORG, B-ORG, I-ORG, I-ORG, I-ORG, I-ORG, I-ORG] | [`<s>`, `_Ham`, `a`, `_`, `(_Unternehmen`, `_)`, `</s>`] |
 
-每一列都包含每个样本的令牌列表、标签列表、预测标签列表等。让我们通过解包这些列表来单独查看令牌。pandas.Series.explode() 函数允许我们通过为原始行列表中的每个元素创建一行来做到这一点。由于一行中的所有列表长度相同，我们可以对所有列并行执行此操作。我们还删除了我们命名为 IGN 的填充令牌，因为它们的损失无论如何都是零。最后，我们将仍然是 numpy.Array 对象的损失转换为标准浮点数：
+每一列都包含每个样本的令牌列表、标签列表、预测标签列表等。让我们通过解包这些列表来单独查看令牌。`pandas.Series.explode()` 函数允许我们通过为原始行列表中的每个元素创建一行来做到这一点。由于一行中的所有列表长度相同，我们可以对所有列并行执行此操作。我们还删除了我们命名为 `IGN` 的填充令牌，因为它们的损失无论如何都是零。最后，我们将仍然是 `numpy.Array` 对象的损失转换为标准浮点数：
 
 ```python
 df_tokens = df.apply(pd.Series.explode)
@@ -3077,13 +3214,13 @@ df_tokens.head(7)
 
 | attention_mask | input_ids | labels | loss | predicted_label | input_tokens |
 |---|---|---|---|---|---|
-| 1 | 10699 | B-ORG | 0.01 | B-ORG | _Ham |
-| 1 | 15 | I-ORG | 0.01 | I-ORG | _(_ |
-| 1 | 16104 | I-ORG | 0.01 | I-ORG | _Unternehmen |
-| 1 | 1388 | I-ORG | 0.01 | I-ORG | _) |
-| 1 | 56530 | 0 | 0.00 | 0 | _WE |
-| 1 | 83982 | B-ORG | 0.34 | B-ORG | _Luz |
-| 1 | 10 | I-ORG | 0.45 | I-ORG | _a |
+| 1 | 10699 | B-ORG | 0.01 | B-ORG | `_Ham` |
+| 1 | 15 | I-ORG | 0.01 | I-ORG | `_(_` |
+| 1 | 16104 | I-ORG | 0.01 | I-ORG | `_Unternehmen` |
+| 1 | 1388 | I-ORG | 0.01 | I-ORG | `_)` |
+| 1 | 56530 | 0 | 0.00 | 0 | `_WE` |
+| 1 | 83982 | B-ORG | 0.34 | B-ORG | `_Luz` |
+| 1 | 10 | I-ORG | 0.45 | I-ORG | `_a` |
 
 数据整理成这种形状后，我们现在可以按输入令牌对其进行分组，并使用计数、平均值和总和来聚合每个令牌的损失。最后，我们按损失总和对聚合数据进行排序，看看哪些令牌在验证集中累积了最多的损失：
 
@@ -3095,13 +3232,17 @@ df_tokens.head(7)
 )
 ```
 
-#### 分析模型错误
+### 分析模型错误
 
 我们可以观察到这个列表中的几个模式：
 
-- 空白符的总损失最高，这并不奇怪，因为它也是列表中最常见的标记。然而，它的平均损失远低于列表中的其他标记。这意味着模型在分类它时并不困难。
-- 像“in”、“von”、“der”和“und”这样的词出现频率相对较高。它们经常与命名实体一起出现，有时是命名实体的一部分，这解释了为什么模型可能会混淆它们。
-- 括号、斜杠和单词开头的首字母大写虽然较少见，但平均损失相对较高。我们将进一步研究它们。
+
+
+空白符的总损失最高，这并不奇怪，因为它也是列表中最常见的标记。然而，它的平均损失远低于列表中的其他标记。这意味着模型在分类它时并不困难。
+
+像`in`、`von`、`der`和`und`这样的词出现频率相对较高。它们经常与命名实体一起出现，有时是命名实体的一部分，这解释了为什么模型可能会混淆它们。
+
+括号、斜杠和单词开头的首字母大写虽然较少见，但平均损失相对较高。我们将进一步研究它们。
 
 我们还可以按标签ID分组，查看每个类别的损失：
 
@@ -3124,9 +3265,9 @@ df_tokens.head(7)
 | mean | 0.66 | 0.64 | 0.48 | 0.35 | 0.26 | 0.18 | 0.03 |
 | sum | 1769.47 | 930.94 | 1850.39 | 1111.03 | 760.56 | 750.91 | 1354.46 |
 
-我们看到B-ORG的平均损失最高，这意味着确定一个组织的开头对我们的模型来说是一个挑战。
+我们看到`B-ORG`的平均损失最高，这意味着确定一个组织的开头对我们的模型来说是一个挑战。
 
-我们可以进一步通过绘制标记分类的混淆矩阵来分解这一点，从中我们看到组织的开头经常与后续的I-ORG标记混淆：
+我们可以进一步通过绘制标记分类的混淆矩阵来分解这一点，从中我们看到组织的开头经常与后续的`I-ORG`标记混淆：
 
 ```python
 from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
@@ -3145,7 +3286,7 @@ plot_confusion_matrix(df_tokens["labels"], df_tokens["predicted_label"],
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_135_0.png)
 
-从图中我们可以看到，我们的模型最容易混淆B-ORG和I-ORG实体。除此之外，它在分类其余实体方面表现相当不错，这从混淆矩阵接近对角线的性质可以清楚地看出。
+从图中我们可以看到，我们的模型最容易混淆`B-ORG`和`I-ORG`实体。除此之外，它在分类其余实体方面表现相当不错，这从混淆矩阵接近对角线的性质可以清楚地看出。
 
 现在我们已经检查了标记级别的错误，让我们继续查看具有高损失的序列。对于这个计算，我们将重新审视我们的“未展开”数据框，并通过对每个标记的损失求和来计算总损失。为此，让我们首先编写一个函数来帮助我们显示带有标签和损失的标记序列：
 
@@ -3191,7 +3332,7 @@ for sample in get_samples(df_tmp):
 | preds | B-ORG | I-ORG | I-ORG | I-ORG | I-ORG | ... | I-ORG | I-ORG | I-ORG | I-ORG | I-ORG |
 | losses | 6.46 | 5.59 | 5.51 | 0.00 | 5.11 | ... | 4.77 | 5.32 | 5.10 | 4.87 | 0.00 |
 
-很明显，这些样本的标签有问题；例如，联合国和中非共和国都被标记为一个人！与此同时，第一个例子中的“8. Juli”被标记为一个组织。事实证明，PAN-X数据集的注释是通过自动化过程生成的。这样的注释通常被称为“银标准”（与人类生成的“金标准”相对），毫不奇怪，存在自动化方法未能产生合理标签的情况。事实上，这种失败模式并非自动方法独有；即使人类仔细标注数据，当标注者的注意力减弱或他们只是误解句子时，也可能发生错误。
+很明显，这些样本的标签有问题；例如，联合国和中非共和国都被标记为一个人！与此同时，第一个例子中的`8. Juli`被标记为一个组织。事实证明，`PAN-X`数据集的注释是通过自动化过程生成的。这样的注释通常被称为“银标准”（与人类生成的“金标准”相对），毫不奇怪，存在自动化方法未能产生合理标签的情况。事实上，这种失败模式并非自动方法独有；即使人类仔细标注数据，当标注者的注意力减弱或他们只是误解句子时，也可能发生错误。
 
 我们之前注意到的另一件事是括号和斜杠的损失相对较高。让我们看几个包含左括号的序列示例：
 
@@ -3215,15 +3356,15 @@ for sample in get_samples(df_tmp):
 | preds | B-LOC | I-LOC | I-LOC | I-LOC | I-LOC | I-LOC | I-LOC | I-LOC |
 | losses | 0.02 | 0.00 | 0.00 | 0.01 | 0.01 | 0.00 | 0.01 | 0.00 |
 
-通常我们不会将括号及其内容作为命名实体的一部分，但这似乎是自动提取注释文档的方式。在其他例子中，括号包含地理说明。虽然这确实也是一个位置，但我们可能希望在注释中将其与原始位置断开连接。这个数据集由不同语言的维基百科文章组成，文章标题通常包含括号中的某种解释。例如，在第一个例子中，括号中的文本表明Hama是一家“Unternehmen”，即英文中的公司。当我们部署模型时，这些是重要的细节，因为它们可能对模型所属的整个管道的下游性能产生影响。
+通常我们不会将括号及其内容作为命名实体的一部分，但这似乎是自动提取注释文档的方式。在其他例子中，括号包含地理说明。虽然这确实也是一个位置，但我们可能希望在注释中将其与原始位置断开连接。这个数据集由不同语言的维基百科文章组成，文章标题通常包含括号中的某种解释。例如，在第一个例子中，括号中的文本表明`Hama`是一家“`Unternehmen`”，即英文中的公司。当我们部署模型时，这些是重要的细节，因为它们可能对模型所属的整个管道的下游性能产生影响。
 
 通过相对简单的分析，我们已经识别出模型和数据集的一些弱点。在实际用例中，我们会迭代这一步，清理数据……数据集、重新训练模型并分析新的错误，直到我们对性能感到满意为止。
 
-这里我们分析了单一语言上的错误，但我们也对跨语言的性能感兴趣。在下一节中，我们将进行一些实验，看看XLM-R中的跨语言迁移效果如何。
+这里我们分析了单一语言上的错误，但我们也对跨语言的性能感兴趣。在下一节中，我们将进行一些实验，看看`XLM-R`中的跨语言迁移效果如何。
 
 ### 跨语言迁移
 
-既然我们已经在德语上微调了XLM-R，我们可以通过`Trainer`的`predict()`方法来评估其迁移到其他语言的能力。由于我们计划评估多种语言，让我们创建一个简单的函数来完成这项工作：
+既然我们已经在德语上微调了`XLM-R`，我们可以通过`Trainer`的`predict()`方法来评估其迁移到其他语言的能力。由于我们计划评估多种语言，让我们创建一个简单的函数来完成这项工作：
 
 ```python
 def get_f1_score(trainer, dataset):
@@ -3240,7 +3381,7 @@ print(f"F1-score of [de] model on [de] dataset: {f1_scores['de']['de']:.3f}")
 F1-score of [de] model on [de] dataset: 0.868
 ```
 
-对于NER任务来说，这些结果相当不错。我们的指标在85%左右，我们可以看到模型似乎在ORG实体上表现最差，可能是因为这些实体在训练数据中最不常见，而且许多组织名称在XLM-R的词汇表中很少见。其他语言呢？作为热身，让我们看看在德语上微调的模型在法语上的表现：
+对于`NER`任务来说，这些结果相当不错。我们的指标在85%左右，我们可以看到模型似乎在`ORG`实体上表现最差，可能是因为这些实体在训练数据中最不常见，而且许多组织名称在`XLM-R`的词汇表中很少见。其他语言呢？作为热身，让我们看看在德语上微调的模型在法语上的表现：
 
 ```python
 text_fr = "Jeff Dean est informaticien chez Google en Californie"
@@ -3252,7 +3393,7 @@ tag_text(text_fr, tags, trainer.model, xlmr_tokenizer)
 | Tokens | <s> | _Jeff | _De | an | _est | _informati | c | _chez | _Google | _en | _Cali | for | nie | </s> |
 | Tags | 0 | B-PER | I-PER | I-PER | 0 | 0 | 0 | 0 | B-ORG | 0 | B-LOC | I-LOC | I-LOC | 0 |
 
-还不错！虽然名称和组织在两种语言中是相同的，但模型确实正确地标注了“Kalifornien”的法语翻译。接下来，让我们通过编写一个简单的函数来量化我们的德语模型在整个法语测试集上的表现，该函数对数据集进行编码并生成分类报告：
+还不错！虽然名称和组织在两种语言中是相同的，但模型确实正确地标注了“`Kalifornien`”的法语翻译。接下来，让我们通过编写一个简单的函数来量化我们的德语模型在整个法语测试集上的表现，该函数对数据集进行编码并生成分类报告：
 
 ```python
 def evaluate_lang_performance(lang, trainer):
@@ -3291,11 +3432,17 @@ F1-score of [de] model on [en] dataset: 0.589
 
 #### 零样本迁移何时有意义？
 
-到目前为止，我们已经看到在德语语料库上微调XLM-R可以得到大约85%的$F_1$分数，并且在*没有任何额外训练*的情况下，模型能够在我们语料库中的其他语言上取得适度的性能。问题是，这些结果有多好，它们与在单语语料库上微调的XLM-R模型相比如何？
+到目前为止，我们已经看到在德语语料库上微调`XLM-R`可以得到大约85%的$F_1$分数，并且在*没有任何额外训练*的情况下，模型能够在我们语料库中的其他语言上取得适度的性能。问题是，这些结果有多好，它们与在单语语料库上微调的`XLM-R`模型相比如何？
 
-在本节中，我们将通过在不断增大的训练集上微调XLM-R来探索法语语料库的这个问题。通过这种方式跟踪性能，我们可以确定零样本跨语言迁移在何时具有优势，这在实践中可以用于指导是否收集更多标注数据的决策。
+在本节中，我们将通过在不断增大的训练集上微调`XLM-R`来探索法语语料库的这个问题。通过这种方式跟踪性能，我们可以确定零样本跨语言迁移在何时具有优势，这在实践中可以用于指导是否收集更多标注数据的决策。
 
-为简单起见，我们将保持与在德语语料库上微调运行相同的超参数，但我们会调整`TrainingArguments`的`logging_steps`参数以适应不断变化的训练集大小。我们可以将所有这些包装在一个简单的函数中，该函数接受一个对应于单语语料库的`DatasetDict`对象，通过`num_samples`对其进行下采样，并在该样本上微调XLM-R，返回最佳epoch的指标：
+为简单起见，我们将保持与在德语语料库上微调运行相同的超参数，但我们会调整`TrainingArguments`的`logging_steps`参数以适应不断变化的训练集大小。我们可以将所有这些包装在一个简单的函数中，该函数接受一个对应于单语语料库的`DatasetDict`对象，通过`num_samples`对其进行下采样，并在该样本上微调`XLM-R`，返回最佳epoch的指标：
+
+
+
+# 微调多语言模型
+
+## 在子集上训练
 
 ```python
 def train_on_subset(dataset, num_samples):
@@ -3364,7 +3511,7 @@ plt.show()
 
 最后，我们可以尝试一种技术来评估多语言学习：同时在多种语言上微调！让我们看看如何做到这一点。
 
-#### 同时在多种语言上微调
+### 同时在多种语言上微调
 
 到目前为止，我们已经看到从德语到法语或意大利语的零样本跨语言迁移会导致性能下降约15个百分点。缓解这种情况的一种方法是同时在多种语言上微调。为了看看我们能获得什么样的收益，让我们首先使用🤗 Datasets中的`concatenate_datasets()`函数将德语和法语语料库连接在一起：
 
@@ -3377,9 +3524,9 @@ def concatenate_splits(corpora):
         multi_corpus[split] = concatenate_datasets(
 ```
 
-### 与模型组件交互
+## 与模型组件交互
 
-在本章中，我们已经将相当多的微调模型推送到了 Hub。虽然我们可以使用 `pipeline()` 函数在本地机器上与它们交互，但 Hub 提供的 *组件* 非常适合这类工作流程。图 4-5 展示了我们的 `transformersbook/xlm-roberta-base-finetuned-panx-all` 检查点的一个示例，如你所见，它在识别德语文本中的所有实体方面表现出色。
+在本章中，我们已经将相当多的微调模型推送到了 Hub。虽然我们可以使用`pipeline()`函数在本地机器上与它们交互，但 Hub 提供的*组件*非常适合这类工作流程。图 4-5 展示了我们的`transformersbook/xlm-roberta-base-finetuned-panx-all`检查点的一个示例，如你所见，它在识别德语文本中的所有实体方面表现出色。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_144_0.png)
 
@@ -3393,8 +3540,7 @@ def concatenate_splits(corpora):
 
 6 J. Pfeiffer 等人，《MAD-X：一个基于适配器的多任务跨语言迁移框架》，(2020)。
 
-# 第五章
-文本生成
+# 第五章 文本生成
 
 基于 Transformer 的语言模型最令人惊叹的特征之一，是其生成几乎与人类所写文本无法区分的文本的能力。一个著名的例子是 OpenAI 的 GPT-2，当给定以下提示时：¹
 
@@ -3425,6 +3571,7 @@ Transformer生成逼真文本的能力催生了多种多样的应用，例如Inf
 到目前为止，本书主要关注通过预训练和监督微调相结合的方式来解决NLP任务。正如我们所看到的，对于序列分类或标记分类等特定任务的头部，生成预测相当直接；模型产生一些logits，我们要么取最大值得到预测类别，要么应用softmax函数获得每个类别的预测概率。相比之下，将模型的概率输出转换为文本需要一种*解码方法*，这引入了文本生成所特有的一些挑战：
 
 - 解码是*迭代*进行的，因此涉及的计算量远大于简单地将输入通过模型的前向传播一次。
+
 - 生成文本的*质量*和*多样性*取决于解码方法的选择及相关超参数。
 
 为了理解这个解码过程是如何工作的，让我们首先研究GPT-2是如何预训练的，以及随后如何应用于生成文本。
@@ -3507,17 +3654,27 @@ pd.DataFrame(iterations)
 | | Input | Choice 1 | Choice 2 | Choice 3 | Choice 4 | Choice 5 |
 |---|---|---|---|---|---|---|
 | 0 | Transformers are the | most (8.53%) | only (4.96%) | best (4.65%) | Transformers (4.37%) | ultimate (2.16%) |
+
+
+
 | 1 | Transformers are the most | popular (16.78%) | powerful (5.37%) | common (4.96%) | famous (3.72%) | successful (3.20%) |
+
 | 2 | Transformers are the most popular | toy (10.63%) | toys (7.23%) | Transformers (6.60%) | of (5.46%) | and (3.76%) |
+
 | 3 | Transformers are the most popular toy | line (34.38%) | in (18.20%) | of (11.71%) | brand (6.10%) | line (2.69%) |
 
 ³ 如果你的机器内存不足，可以通过将 `model_name = "gpt-xl"` 替换为 `model_name = "gpt"` 来加载更小的GPT-2版本。
 
 | | 输入 | 选项 1 | 选项 2 | 选项 3 | 选项 4 | 选项 5 |
+
 |---|---|---|---|---|---|---|
+
 | 4 | Transformers are the most popular toy line | in (46.28%) | of (15.09%) | , (4.94%) | on (4.40%) | ever (2.72%) |
+
 | 5 | Transformers are the most popular toy line in | the (65.99%) | history (12.42%) | America (6.91%) | Japan (2.44%) | North (1.40%) |
+
 | 6 | Transformers are the most popular toy line in the | world (69.26%) | United (4.55%) | history (4.29%) | US (4.23%) | U (2.30%) |
+
 | 7 | Transformers are the most popular toy line in the world | , (39.73%) | . (30.64%) | and (9.87%) | with (2.32%) | today (1.74%) |
 
 通过这个简单的方法，我们能够生成句子“Transformers are the most popular toy line in the world”。有趣的是，这表明 GPT-2 已经内化了关于《变形金刚》媒体特许经营权的一些知识，该特许经营权由两家玩具公司（孩之宝和多美）创立。我们还可以看到每一步的其他可能延续，这展示了文本生成的迭代性质。与序列分类等只需单次前向传播即可生成预测的任务不同，文本生成需要逐个解码输出 token。
@@ -3686,6 +3843,8 @@ $P(y_t = w_i | y_{<t}, \mathbf{x}) = \frac{\exp(z_{t,i}/T)}{\sum_{j=1}^{|V|} \ex
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_158_0.png)
 
+
+
 为了了解我们如何使用温度来影响生成的文本，让我们通过在`generate()`函数中设置温度参数来使用$T = 2$进行采样（我们将在下一节解释`top_k`参数的含义）：
 
 ```
@@ -3701,9 +3860,13 @@ print(tokenizer.decode(output_temp[0]))
 ⁵ 如果你了解一些物理学，你可能会认出它与玻尔兹曼分布有惊人的相似之处。
 
 Jenny loclonju AgreementCON irrational ◆rite Continent seaf A jer Turner
+
 Dorbecue WILL Pumpkin mere Thatvernuildagain YoAniamond disse *
+
 Runewitingkusstemprop});b zo coachinginventorymodules deflation press
+
 Vaticanpres Wrestling chargesThingsctureddong Ty physician PET KimBi66 graz Oz
+
 at aff da temporou MD6 radi iter
 
 我们可以清楚地看到，高温度产生了大部分是胡言乱语的文本；通过强调稀有词元，我们导致模型创造了奇怪的语法和相当多的生造词！让我们看看如果降低温度会发生什么：
@@ -3726,11 +3889,11 @@ print(tokenizer.decode(output_temp[0]))
 
 这明显更加连贯，甚至还包含了另一所大学被归功于这一发现的引言！我们可以从温度中得出的主要教训是，它允许我们控制样本的质量，但在连贯性（低温度）和多样性（高温度）之间总是存在权衡，需要根据具体用例进行调整。
 
-另一种调整连贯性和多样性之间权衡的方法是截断词汇表的分布。这允许我们使用温度自由地调整多样性，但在一个更有限的范围内，排除那些在上下文中过于奇怪的词（即低概率词）。主要有两种方法可以做到这一点：top-k和核（或top-p）采样。让我们来看看。
+另一种调整连贯性和多样性之间权衡的方法是截断词汇表的分布。这允许我们使用温度自由地调整多样性，但在一个更有限的范围内，排除那些在上下文中过于奇怪的词（即低概率词）。主要有两种方法可以做到这一点：`top-k`和核（或`top-p`）采样。让我们来看看。
 
-### Top-k和核采样
+## Top-k和核采样
 
-Top-k和核（top-p）采样是使用温度的两种流行替代或扩展方法。在这两种情况下，基本思想都是限制我们在每个时间步可以采样的可能词元的数量。为了了解这是如何工作的，让我们首先可视化模型在 $T = 1$ 时输出的累积概率分布，如图 5-6 所示。
+`Top-k`和核（`top-p`）采样是使用温度的两种流行替代或扩展方法。在这两种情况下，基本思想都是限制我们在每个时间步可以采样的可能词元的数量。为了了解这是如何工作的，让我们首先可视化模型在 $T = 1$ 时输出的累积概率分布，如图 5-6 所示。
 
 让我们来仔细分析这些图表，因为它们包含大量信息。在上方的图中，我们可以看到 token 概率的直方图。它在 $10^{-8}$ 附近有一个峰值，在 $10^{-4}$ 附近有第二个较小的峰值，随后急剧下降，只有极少数 token 的概率介于 $10^{-2}$ 和 $10^{-1}$ 之间。观察此图，我们可以看到选择概率最高的 token（位于 $10^{-1}$ 处的孤立条形）的概率是十分之一。
 
@@ -3740,9 +3903,9 @@ Top-k和核（top-p）采样是使用温度的两种流行替代或扩展方法�
 
 在下方的图中，我们按概率降序排列了 token，并计算了前 10,000 个 token 的累积和（GPT-2 的词汇表中总共有 50,257 个 token）。曲线表示选择前面任意一个 token 的概率。例如，选择概率最高的前 1,000 个 token 中任意一个的概率大约是 96%。我们看到概率迅速上升到 90% 以上，但只有在几千个 token 之后才饱和到接近 100%。该图显示，选择不在前 2,000 名之内的 token 的概率是百分之一。
 
-尽管这些数字乍看之下可能很小，但它们变得重要是因为我们在生成文本时每个 token 都要采样一次。因此，即使只有百分之一或千分之一的概率，如果我们采样数百次，那么在某个时刻选中一个不太可能的 token 的概率就相当大——而在采样时选中这样的 token 会严重影响生成文本的质量。因此，我们通常希望避免这些非常不可能的 token。这就是 top-k 和 top-p 采样发挥作用的地方。
+尽管这些数字乍看之下可能很小，但它们变得重要是因为我们在生成文本时每个 token 都要采样一次。因此，即使只有百分之一或千分之一的概率，如果我们采样数百次，那么在某个时刻选中一个不太可能的 token 的概率就相当大——而在采样时选中这样的 token 会严重影响生成文本的质量。因此，我们通常希望避免这些非常不可能的 token。这就是 `top-k` 和 `top-p` 采样发挥作用的地方。
 
-top-k 采样背后的思想是通过只从概率最高的 k 个 token 中进行采样来避免低概率的选择。这在分布的长尾上设置了一个固定的截断，并确保我们只从可能的选择中进行采样。回到图 5-6，top-k 采样相当于定义一条垂直线，并从左侧的 token 中进行采样。同样，`generate()` 函数提供了一种简单的方法来实现这一点，使用 `top_k` 参数：
+`top-k` 采样背后的思想是通过只从概率最高的 `k` 个 token 中进行采样来避免低概率的选择。这在分布的长尾上设置了一个固定的截断，并确保我们只从可能的选择中进行采样。回到图 5-6，`top-k` 采样相当于定义一条垂直线，并从左侧的 token 中进行采样。同样，`generate()` 函数提供了一种简单的方法来实现这一点，使用 `top_k` 参数：
 
 ```
 output_topk = model.generate(input_ids, max_length=max_length, do_sample=True,
@@ -3756,9 +3919,9 @@ print(tokenizer.decode(output_topk[0]))
 
 研究人员在山谷中遇到了大约 50 只这样的动物。它们在那个位置如此偏远和孤立的地方生活了近一千年，以至于
 
-这可以说是我们迄今为止生成的最像人类的文本。但我们如何选择 k 呢？k 的值是手动选择的，并且对于序列中的每个选择都是相同的，与实际的输出分布无关。我们可以通过查看一些文本质量指标来找到一个好的 k 值，我们将在下一章中探讨——但这种固定的截断可能并不令人满意。
+这可以说是我们迄今为止生成的最像人类的文本。但我们如何选择 `k` 呢？`k` 的值是手动选择的，并且对于序列中的每个选择都是相同的，与实际的输出分布无关。我们可以通过查看一些文本质量指标来找到一个好的 `k` 值，我们将在下一章中探讨——但这种固定的截断可能并不令人满意。
 
-另一种方法是使用动态截断。在 nucleus 或 top-p 采样中，我们不是选择一个固定的截断值，而是设置一个何时截断的条件。这个条件是当选择中达到某个概率质量时。假设我们将该值设置为 95%。然后我们按概率降序排列所有 token，并从列表顶部开始逐个添加 token，直到所选 token 的概率之和达到 95%。回到图 5-6，p 的值在累积概率和图上定义了一条水平线，我们只从该线以下的 token 中进行采样。根据输出分布，这可能只是一个（非常可能的）token 或一百个（更均等可能的）token。此时，您可能不会惊讶于 `generate()` 函数也提供了一个参数来激活 top-p 采样。让我们试试：
+另一种方法是使用动态截断。在 nucleus 或 `top-p` 采样中，我们不是选择一个固定的截断值，而是设置一个何时截断的条件。这个条件是当选择中达到某个概率质量时。假设我们将该值设置为 95%。然后我们按概率降序排列所有 token，并从列表顶部开始逐个添加 token，直到所选 token 的概率之和达到 95%。回到图 5-6，`p` 的值在累积概率和图上定义了一条水平线，我们只从该线以下的 token 中进行采样。根据输出分布，这可能只是一个（非常可能的）token 或一百个（更均等可能的）token。此时，您可能不会惊讶于 `generate()` 函数也提供了一个参数来激活 `top-p` 采样。让我们试试：
 
 ```
 output_topp = model.generate(input_ids, max_length=max_length, do_sample=True,
@@ -3774,15 +3937,15 @@ print(tokenizer.decode(output_topp[0]))
 
 自从它们迁徙以来，这些动物一直在适应
 
-Top-p 采样也产生了一个连贯的故事，这次是关于从澳大利亚到南美洲的迁徙的新情节。您甚至可以结合两种采样方法，取两者之长。设置 `top_k=50` 和 `top_p=0.9` 对应于从最多 50 个 token 的池中选择概率质量为 90% 的 token 的规则。
+`Top-p` 采样也产生了一个连贯的故事，这次是关于从澳大利亚到南美洲的迁徙的新情节。您甚至可以结合两种采样方法，取两者之长。设置 `top_k=50` 和 `top_p=0.9` 对应于从最多 50 个 token 的池中选择概率质量为 90% 的 token 的规则。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_162_0.png)
 
 我们也可以在使用采样时应用束搜索。我们不是贪婪地选择下一批候选 token，而是可以对它们进行采样，并以同样的方式构建束。
 
-### 哪种解码方法最好？
+## 哪种解码方法最好？
 
-不幸的是，没有普遍“最好”的解码方法。哪种方法最好将取决于您生成文本的任务性质。如果希望模型执行精确任务，如算术或回答特定问题，那么您应该降低温度或使用确定性方法，如贪婪搜索结合束搜索，以保证获得最可能的答案。如果希望模型生成更长的文本甚至有点创意，那么您应该切换到采样方法，提高温度或使用 top-k 和 nucleus 采样的混合。
+不幸的是，没有普遍“最好”的解码方法。哪种方法最好将取决于您生成文本的任务性质。如果希望模型执行精确任务，如算术或回答特定问题，那么您应该降低温度或使用确定性方法，如贪婪搜索结合束搜索，以保证获得最可能的答案。如果希望模型生成更长的文本甚至有点创意，那么您应该切换到采样方法，提高温度或使用 `top-k` 和 nucleus 采样的混合。
 
 ## 结论
 
@@ -3791,6 +3954,7 @@ Top-p 采样也产生了一个连贯的故事，这次是关于从澳大利亚�
 然而，在实践中，我们不想仅凭直觉做出这些决定！与其他 NLP 任务一样，我们应该选择一个反映我们想要解决的问题的模型性能指标。毫不奇怪，有多种选择，我们将在下一章中遇到最常见的几种，届时我们将了解如何训练和评估一个用于文本摘要的模型。或者，如果您等不及想学习如何从头开始训练一个 GPT 类型的模型，您可以直接跳到第 10 章，我们在那里收集一个大型代码数据集，然后在其上训练一个自回归语言模型。
 
 # 第 6 章
+
 ## 摘要
 
 在某个时候，您可能需要总结一份文档，无论是研究文章、财务收益报告还是一系列电子邮件。仔细想想，这需要一系列能力，例如理解长段落、推理内容以及生成包含原始文档主要主题的流畅文本。此外，准确总结一篇新闻文章与总结一份法律合同非常不同，因此能够做到这一点需要高度的领域泛化能力。由于这些原因，文本摘要对于神经语言模型（包括 Transformer）来说是一项艰巨的任务。尽管存在这些挑战，文本摘要为领域专家提供了显著加快其工作流程的前景，并被企业用于精炼内部知识、总结合同、自动生成社交媒体发布内容等。
@@ -3833,11 +3997,11 @@ Eighth gold at the championships for Bolt .
 Jamaica double up in women's 4x100m relay .
 ```
 
-我们看到，与目标摘要相比，文章可能非常长；在这个特定案例中，长度差异达17倍。长文章对大多数Transformer模型构成了挑战，因为上下文大小通常限制在1000个token左右，相当于几段文本。处理摘要任务的标准但粗糙的方法是简单地截断超出模型上下文大小的文本。显然，文本末尾可能包含对摘要重要的信息，但目前我们需要接受模型架构的这一限制。
+我们看到，与目标摘要相比，文章可能非常长；在这个特定案例中，长度差异达17倍。长文章对大多数 Transformer 模型构成了挑战，因为上下文大小通常限制在1000个 token 左右，相当于几段文本。处理摘要任务的标准但粗糙的方法是简单地截断超出模型上下文大小的文本。显然，文本末尾可能包含对摘要重要的信息，但目前我们需要接受模型架构的这一限制。
 
 ### 文本摘要流水线
 
-让我们首先定性地查看前面示例的输出，看看一些最受欢迎的Transformer摘要模型的表现如何。尽管我们将探索的模型架构具有不同的最大输入大小，但我们将输入文本限制在2000个字符，以便所有模型具有相同的输入，从而使输出更具可比性：
+让我们首先定性地查看前面示例的输出，看看一些最受欢迎的 Transformer 摘要模型的表现如何。尽管我们将探索的模型架构具有不同的最大输入大小，但我们将输入文本限制在2000个字符，以便所有模型具有相同的输入，从而使输出更具可比性：
 
 ```python
 sample_text = dataset["train"][1]["article"][:2000]
@@ -3863,7 +4027,7 @@ sent_tokenize(string)
 
 ### 摘要基线
 
-摘要新闻文章的一个常见基线是简单地取文章的前三句话。使用NLTK的句子分词器，我们可以轻松实现这样的基线：
+摘要新闻文章的一个常见基线是简单地取文章的前三句话。使用 NLTK 的句子分词器，我们可以轻松实现这样的基线：
 
 ```python
 def three_sentence_summary(text):
@@ -3874,7 +4038,9 @@ summaries["baseline"] = three_sentence_summary(sample_text)
 
 #### GPT-2
 
-我们在第5章中已经看到GPT-2如何在给定提示的情况下生成文本。该模型的一个令人惊讶的特性是，我们也可以通过简单地在输入文本末尾附加“TL;DR”来使用它生成摘要。表达式“TL;DR”（太长；没读）经常在Reddit等平台上使用，表示长帖子的简短版本。我们将通过使用🤗 Transformers的`pipeline()`函数重新创建原始论文的程序来开始我们的摘要实验。我们创建一个文本生成流水线并加载大型GPT-2模型：
+我们在第5章中已经看到 GPT-2 如何在给定提示的情况下生成文本。该模型的一个令人惊讶的特性是，我们也可以通过简单地在输入文本末尾附加“TL;DR”来使用它生成摘要。表达式“TL;DR”（太长；没读）经常在 Reddit 等平台上使用，表示长帖子的简短版本。我们将通过使用🤗 Transformers 的`pipeline()`函数重新创建原始论文的程序来开始我们的摘要实验。我们创建一个文本生成流水线并加载大型 GPT-2 模型：
+
+
 
 ```python
 from transformers import pipeline, set_seed
@@ -3891,9 +4057,9 @@ summaries["gpt2"] = "\n".join(
 
 #### T5
 
-接下来让我们尝试T5 Transformer。正如我们在第3章中看到的，该模型的开发者对NLP中的迁移学习进行了全面研究，发现他们可以通过将所有任务表述为文本到文本任务来创建通用的Transformer架构。T5检查点是在无监督数据（用于重构掩码词）和多个任务（包括摘要）的监督数据的混合上训练的。因此，这些检查点可以直接用于执行摘要，而无需微调，只需使用预训练期间使用的相同提示。在这个框架中，模型用于摘要文档的输入格式是“summarize: <ARTICLE>”，对于翻译则是“translate English to German: <TEXT>”。如图6-1所示，这使得T5极其通用，允许你使用单个模型解决许多任务。
+接下来让我们尝试T5 Transformer。正如我们在第3章中看到的，该模型的开发者对NLP中的迁移学习进行了全面研究，发现他们可以通过将所有任务表述为文本到文本任务来创建通用的Transformer架构。T5检查点是在无监督数据（用于重构掩码词）和多个任务（包括摘要）的监督数据的混合上训练的。因此，这些检查点可以直接用于执行摘要，而无需微调，只需使用预训练期间使用的相同提示。在这个框架中，模型用于摘要文档的输入格式是`"summarize: <ARTICLE>"`，对于翻译则是`"translate English to German: <TEXT>"`。如图6-1所示，这使得T5极其通用，允许你使用单个模型解决许多任务。
 
-我们可以直接使用`pipeline()`函数加载T5进行摘要，该函数还负责将输入格式化为文本到文本格式，因此我们不需要在它们前面加上“summarize”：
+我们可以直接使用`pipeline()`函数加载T5进行摘要，该函数还负责将输入格式化为文本到文本格式，因此我们不需要在它们前面加上`"summarize"`：
 
 ```python
 pipe = pipeline("summarization", model="t5-large")
@@ -3920,6 +4086,7 @@ summaries["bart"] = "\n".join(sent_tokenize(pipe_out[0]["summary_text"]))
 与BART类似，PEGASUS是一个编码器-解码器Transformer。如图6-2所示，其预训练目标是预测多句子文本中的掩码句子。作者认为，预训练目标越接近下游任务，效果就越好。为了找到比通用语言建模更接近摘要的预训练目标，他们在一个非常大的语料库中自动识别出包含其周围段落大部分内容的句子（使用摘要评估指标作为内容重叠的启发式方法），并预训练PEGASUS模型来重构这些句子，从而获得了用于文本摘要的最先进模型。
 
 > 2 M. Lewis et al., "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension", (2019).
+
 > 3 J. Zhang et al., "PEGASUS: Pre-Training with Extracted Gap-Sentences for Abstractive Summarization", (2019).
 
 ### 比较不同的摘要
@@ -3987,7 +4154,7 @@ Jamaica also win women's 4x100m relay .
 
 良好的评估指标很重要，因为我们在训练模型时以及之后在生产环境中都使用它们来衡量模型的性能。如果我们使用了糟糕的指标，我们可能无法察觉模型性能的下降；如果这些指标与业务目标不一致，我们可能无法创造任何价值。
 
-衡量文本生成任务的性能不像情感分析或命名实体识别等标准分类任务那样简单。以翻译为例；给定一个像“I love dogs!”这样的英文句子并将其翻译成西班牙语，可能存在多种有效的可能性，比如“¡Me encantan los perros!”或“¡Me gustan los perros!”。简单地检查与参考翻译的完全匹配并不是最优的；即使是人类在这样的指标上表现也会很差，因为我们每个人写文本的方式都略有不同（甚至同一个人在一天中的不同时间或一年中的不同时间写出来的也会不同！）。幸运的是，有替代方案。
+衡量文本生成任务的性能不像情感分析或命名实体识别等标准分类任务那样简单。以翻译为例；给定一个像`"I love dogs!"`这样的英文句子并将其翻译成西班牙语，可能存在多种有效的可能性，比如`"¡Me encantan los perros!"`或`"¡Me gustan los perros!"`。简单地检查与参考翻译的完全匹配并不是最优的；即使是人类在这样的指标上表现也会很差，因为我们每个人写文本的方式都略有不同（甚至同一个人在一天中的不同时间或一年中的不同时间写出来的也会不同！）。幸运的是，有替代方案。
 
 用于评估生成文本的两个最常用的指标是 BLEU 和 ROUGE。让我们看看它们是如何定义的。
 
@@ -3995,7 +4162,7 @@ Jamaica also win women's 4x100m relay .
 
 BLEU 的思想很简单：⁴ 我们不是看生成文本中有多少个词元与参考文本词元完美对齐，而是看单词或 *n*-gram。BLEU 是一个基于精确率的指标，这意味着当我们比较两个文本时，我们计算生成文本中出现在参考文本中的单词数量，并将其除以生成文本的长度。
 
-然而，这种原始的精确率存在问题。假设生成文本只是不断重复同一个词，而这个词也出现在参考文本中。如果它重复的次数与参考文本的长度相同，那么我们将获得完美的精确率！因此，BLEU 论文的作者引入了一个小的修改：一个词只被计算它在参考文本中出现的次数。为了说明这一点，假设我们有参考文本“the cat is on the mat”和生成文本“the the the the the the”。
+然而，这种原始的精确率存在问题。假设生成文本只是不断重复同一个词，而这个词也出现在参考文本中。如果它重复的次数与参考文本的长度相同，那么我们将获得完美的精确率！因此，BLEU 论文的作者引入了一个小的修改：一个词只被计算它在参考文本中出现的次数。为了说明这一点，假设我们有参考文本`"the cat is on the mat"`和生成文本`"the the the the the the"`。
 
 从这个简单的例子中，我们可以计算出精确率值如下：
 
@@ -4018,6 +4185,7 @@ $p_n = \frac{\sum_{snt \in C} \sum_{n\text{-}gram \in snt'} Count_{clip}(n\text{
 $BR = \min\left(1, e^{1 - \ell_{ref}/\ell_{gen}}\right)$
 
 ---
+
 ⁴ K. Papineni et al., “BLEU: A Method for Automatic Evaluation of Machine Translation,” *Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics* (July 2002): 311–318, http://dx.doi.org/10.3115/1073083.1073135.
 
 通过取最小值，我们确保这个惩罚项永远不会超过1，并且当生成文本的长度 $l_{gen}$ 小于参考文本的长度 $l_{ref}$ 时，指数项会呈指数级减小。此时你可能会问，为什么我们不直接使用类似 $F_1$-分数 的指标来同时考虑召回率呢？答案是，在翻译数据集中，通常有多个参考句子，而不仅仅是一个。因此，如果我们同时衡量召回率，就会鼓励使用所有参考句子中所有词汇的翻译。所以，更可取的做法是追求翻译的高精确率，并确保翻译和参考文本的长度相似。
@@ -4052,18 +4220,28 @@ pd.DataFrame.from_dict(results, orient="index", columns=["Value"])
 ```
 
 | | Value |
+
 |---|---|
+
 | score | 0.0 |
+
 | counts | [2, 0, 0, 0] |
+
 | totals | [6, 5, 4, 3] |
+
 | precisions | [33.33, 0.0, 0.0, 0.0] |
+
 | bp | 1.0 |
+
 | sys_len | 6 |
+
 | ref_len | 6 |
 
-BLEU 分数也适用于有多个参考翻译的情况。这就是为什么 `reference` 以列表形式传递。为了使指标在 n-gram 计数为零时更平滑，BLEU 集成了修改精确率计算的方法。一种方法是在分子上添加一个常数。这样，缺失的 n-gram 不会导致分数自动变为零。为了说明各个值的含义，我们通过设置 `smooth_value=0` 将其关闭。
 
-我们可以看到 1-gram 的精确率确实是 2/6，而 2/3/4-gram 的精确率都是 0。（有关各个指标（如 counts 和 bp）的更多信息，请参阅 SacreBLEU 仓库。）这意味着几何平均值为零，因此 BLEU 分数也为零。让我们看另一个预测几乎正确的例子：
+
+BLEU 分数也适用于有多个参考翻译的情况。这就是为什么`reference`以列表形式传递。为了使指标在 n-gram 计数为零时更平滑，BLEU 集成了修改精确率计算的方法。一种方法是在分子上添加一个常数。这样，缺失的 n-gram 不会导致分数自动变为零。为了说明各个值的含义，我们通过设置`smooth_value=0`将其关闭。
+
+我们可以看到 1-gram 的精确率确实是 2/6，而 2/3/4-gram 的精确率都是 0。（有关各个指标（如`counts`和`bp`）的更多信息，请参阅 SacreBLEU 仓库。）这意味着几何平均值为零，因此 BLEU 分数也为零。让我们看另一个预测几乎正确的例子：
 
 ```python
 bleu_metric.add(
@@ -4083,13 +4261,13 @@ pd.DataFrame.from_dict(results, orient="index", columns=["Value"])
 | sys_len | 5 |
 | ref_len | 6 |
 
-我们观察到精确率分数要好得多。预测中的 1-gram 全部匹配，只有在精确率分数中我们才看出有些不对劲。对于 4-gram，只有两个候选，["the", "cat", "is", "on"] 和 ["cat", "is", "on", "mat"]，其中最后一个不匹配，因此精确率为 0.5。
+我们观察到精确率分数要好得多。预测中的 1-gram 全部匹配，只有在精确率分数中我们才看出有些不对劲。对于 4-gram，只有两个候选，`["the", "cat", "is", "on"]`和`["cat", "is", "on", "mat"]`，其中最后一个不匹配，因此精确率为 0.5。
 
 BLEU 分数广泛用于评估文本，尤其是在机器翻译中，因为精确的翻译通常比包含所有可能且适当词汇的翻译更受青睐。
 
 还有其他应用，例如摘要生成，情况有所不同。在那里，我们希望生成的文本包含所有重要信息，因此我们偏好高召回率。这就是 ROUGE 分数通常被使用的地方。
 
-#### ROUGE
+## ROUGE
 
 ROUGE 分数是专门为摘要生成等应用开发的，在这些应用中，高召回率比单纯的精确率更重要。⁵ 其方法与 BLEU 分数非常相似，我们查看不同的 $n$-gram 并比较它们在生成文本和参考文本中的出现情况。不同之处在于，对于 ROUGE，我们检查参考文本中有多少 $n$-gram 也出现在生成文本中。对于 BLEU，我们查看生成文本中有多少 $n$-gram 出现在参考文本中，因此我们可以重用精确率公式，只需稍作修改，即在分母中计算参考 $n$-gram 在生成文本中的（未裁剪的）出现次数：
 
@@ -4099,7 +4277,7 @@ $$\text{ROUGE-N} = \frac{\sum_{\text{snt}' \in C} \sum_{n\text{-gram} \in \text{
 
 > 5 C-Y. Lin, "ROUGE: A Package for Automatic Evaluation of Summaries," *Text Summarization Branches Out* (July 2004), https://aclanthology.org/W04-1013.pdf.
 
-ROUGE 中有一个单独的分数来衡量最长公共子串（LCS），称为 ROUGE-L。LCS 可以计算任何一对字符串。例如，“abab”和“abc”的 LCS 是“ab”，其长度为 2。如果我们想比较两个样本之间的这个值，我们需要以某种方式对其进行归一化，否则较长的文本会占优势。为此，ROUGE 的发明者提出了一个类似 F-score 的方案，其中 LCS 用参考文本和生成文本的长度进行归一化，然后将两个归一化分数混合在一起：
+ROUGE 中有一个单独的分数来衡量最长公共子串（LCS），称为 ROUGE-L。LCS 可以计算任何一对字符串。例如，"abab"和"abc"的 LCS 是"ab"，其长度为 2。如果我们想比较两个样本之间的这个值，我们需要以某种方式对其进行归一化，否则较长的文本会占优势。为此，ROUGE 的发明者提出了一个类似 F-score 的方案，其中 LCS 用参考文本和生成文本的长度进行归一化，然后将两个归一化分数混合在一起：
 
 $$R_{LCS} = \frac{LCS(X, Y)}{m}$$
 
@@ -4143,7 +4321,7 @@ pd.DataFrame.from_records(records, index=summaries.keys())
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_177_0.png)
 
-🤗 Datasets 库中的 ROUGE 指标也会计算置信区间（默认是第5和第95百分位数）。平均值存储在 `mid` 属性中，区间可以通过 `low` 和 `high` 获取。
+🤗 Datasets 库中的 ROUGE 指标也会计算置信区间（默认是第5和第95百分位数）。平均值存储在`mid`属性中，区间可以通过`low`和`high`获取。
 
 这些结果显然不太可靠，因为我们只查看了一个样本，但我们可以比较那一个示例的摘要质量。表格证实了我们的观察：在我们考虑的模型中，GPT-2 表现最差。这并不奇怪，因为它是该组中唯一没有经过明确摘要训练的模型。然而，令人惊讶的是，简单的前三句基线与拥有约十亿参数的 Transformer 模型相比，表现并不差！PEGASUS 和 BART 总体上是最好的模型（ROUGE 分数越高越好），但 T5 在 ROUGE-1 和 LCS 分数上略胜一筹。这些结果将 T5 和 PEGASUS 列为最佳模型，但同样，这些结果应谨慎对待，因为我们只在一个示例上评估了模型。查看 PEGASUS 论文中的结果，我们预计 PEGASUS 在 CNN/DailyMail 数据集上会优于 T5。
 
@@ -4218,7 +4396,7 @@ def evaluate_summaries_pegasus(dataset, metric, model, tokenizer,
     return score
 ```
 
-让我们稍微解析一下这段评估代码。首先，我们将数据集分成更小的批次，以便同时处理。然后，对于每个批次，我们对输入文章进行分词，并将它们馈送到 `generate()` 函数中，使用束搜索生成摘要。我们使用论文中提出的相同生成参数。新的 `length_penalty` 参数确保模型不会生成过长的序列。最后，我们解码生成的文本，替换 `<n>` token，并将解码后的文本与参考文本一起添加到指标中。最后，我们计算并返回 ROUGE 分数。现在让我们再次使用用于序列到序列生成任务的 `AutoModelForSeq2SeqLM` 类加载模型，并进行评估：
+让我们稍微解析一下这段评估代码。首先，我们将数据集分成更小的批次，以便同时处理。然后，对于每个批次，我们对输入文章进行分词，并将它们馈送到`generate()`函数中，使用束搜索生成摘要。我们使用论文中提出的相同生成参数。新的`length_penalty`参数确保模型不会生成过长的序列。最后，我们解码生成的文本，替换`<n>` token，并将解码后的文本与参考文本一起添加到指标中。最后，我们计算并返回 ROUGE 分数。现在让我们再次使用用于序列到序列生成任务的`AutoModelForSeq2SeqLM`类加载模型，并进行评估：
 
 ```python
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
@@ -4242,7 +4420,9 @@ pd.DataFrame(rouge_dict, index=["pegasus"])
 
 既然我们已经掌握了评估函数，是时候训练我们自己的摘要模型了。
 
-### 训练摘要模型
+## 训练摘要模型
+
+
 
 我们已经详细讨论了文本摘要和评估的许多细节，那么让我们利用这些知识来训练一个自定义的文本摘要模型！对于我们的应用，我们将使用三星开发的 SAMSum 数据集，该数据集包含一系列对话及其简要摘要。在企业环境中，这些对话可能代表客户与支持中心之间的互动，因此生成准确的摘要有助于改善客户服务并检测客户请求中的常见模式。让我们加载它并查看一个示例：
 
@@ -4283,9 +4463,9 @@ Hannah needs Betty's number but Amanda doesn't have it. She needs to contact Lar
 
 这些对话看起来就像你通过短信或 WhatsApp 进行的聊天，包括表情符号和 GIF 占位符。对话字段包含完整文本，摘要字段是对话的摘要。一个在 CNN/DailyMail 数据集上微调过的模型能处理这个吗？让我们看看！
 
-### 在SAMSum数据集上评估PEGASUS
+### 在 SAMSum 数据集上评估 PEGASUS
 
-首先，我们将使用PEGASUS运行相同的摘要生成流程，以查看输出效果。我们可以复用之前用于CNN/DailyMail摘要生成的代码：
+首先，我们将使用 PEGASUS 运行相同的摘要生成流程，以查看输出效果。我们可以复用之前用于 CNN/DailyMail 摘要生成的代码：
 
 ```python
 pipe_out = pipe(dataset_samsum["test"][0]["dialogue"])
@@ -4294,11 +4474,14 @@ print(pipe_out[0]["summary_text"].replace(" .<>", ".\n"))
 ```
 
 摘要：
-Amanda: 问一下Larry。Amanda: 我们上次在公园时他给她打过电话。
+
+Amanda: 问一下 Larry。Amanda: 我们上次在公园时他给她打过电话。
+
 Hannah: 我宁愿你给他发短信。
+
 Amanda: 就给他发短信吧。
 
-我们可以看到，模型主要尝试通过从对话中提取关键句子来进行摘要。这在CNN/DailyMail数据集上可能效果相对较好，但SAMSum中的摘要更为抽象。让我们通过对测试集运行完整的ROUGE评估来确认这一点：
+我们可以看到，模型主要尝试通过从对话中提取关键句子来进行摘要。这在 CNN/DailyMail 数据集上可能效果相对较好，但 SAMSum 中的摘要更为抽象。让我们通过对测试集运行完整的 ROUGE 评估来确认这一点：
 
 ```python
 score = evaluate_summaries_pegasus(dataset_samsum["test"], rouge_metric, model,
@@ -4313,9 +4496,9 @@ pd.DataFrame(rouge_dict, index=["pegasus"])
 |---|---|---|---|---|
 | pegasus | 0.296168 | 0.087803 | 0.229604 | 0.229514 |
 
-嗯，结果并不理想，但这并不意外，因为我们已经相当偏离了CNN/DailyMail的数据分布。尽管如此，在训练前建立评估流程有两个优势：我们可以直接用指标衡量训练的成功与否，并且我们有了一个良好的基线。在我们的数据集上微调模型应该会立即提升ROUGE指标，如果情况并非如此，我们就知道训练循环出了问题。
+嗯，结果并不理想，但这并不意外，因为我们已经相当偏离了 CNN/DailyMail 的数据分布。尽管如此，在训练前建立评估流程有两个优势：我们可以直接用指标衡量训练的成功与否，并且我们有了一个良好的基线。在我们的数据集上微调模型应该会立即提升 ROUGE 指标，如果情况并非如此，我们就知道训练循环出了问题。
 
-### 微调PEGASUS
+### 微调 PEGASUS
 
 在处理训练数据之前，让我们快速查看一下输入和输出的长度分布：
 
@@ -4339,9 +4522,9 @@ plt.show()
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_182_1.png)
 
-我们看到，大多数对话比CNN/DailyMail文章短得多，每个对话大约100-200个token。同样，摘要也短得多，大约20-40个token（一条推文的平均长度）。
+我们看到，大多数对话比 CNN/DailyMail 文章短得多，每个对话大约 100-200 个 token。同样，摘要也短得多，大约 20-40 个 token（一条推文的平均长度）。
 
-让我们在为Trainer构建数据整理器时记住这些观察结果。首先，我们需要对数据集进行分词。目前，我们将对话和摘要的最大长度分别设置为1024和128：
+让我们在为 `Trainer` 构建数据整理器时记住这些观察结果。首先，我们需要对数据集进行分词。目前，我们将对话和摘要的最大长度分别设置为 1024 和 128：
 
 ```python
 def convert_examples_to_features(example_batch):
@@ -4361,9 +4544,9 @@ columns = ["input_ids", "labels", "attention_mask"]
 dataset_samsum_pt.set_format(type="torch", columns=columns)
 ```
 
-在使用分词步骤时，一个新东西是`tokenizer.as_target_tokenizer()`上下文。一些模型在解码器输入中需要特殊token，因此区分编码器和解码器输入的分词很重要。在`with`语句（称为上下文管理器）中，分词器知道它正在为解码器分词，并可以相应地处理序列。
+在使用分词步骤时，一个新东西是 `tokenizer.as_target_tokenizer()` 上下文。一些模型在解码器输入中需要特殊 token，因此区分编码器和解码器输入的分词很重要。在 `with` 语句（称为上下文管理器）中，分词器知道它正在为解码器分词，并可以相应地处理序列。
 
-现在，我们需要创建数据整理器。这个函数在Trainer中被调用，就在批次数据被送入模型之前。在大多数情况下，我们可以使用默认的整理器，它收集批次中的所有张量并简单地堆叠它们。对于摘要任务，我们不仅需要堆叠输入，还需要在解码器端准备目标。PEGASUS是一个编码器-解码器Transformer，因此具有经典的seq2seq架构。在seq2seq设置中，一个常见的方法是在解码器中应用“教师强制”。采用这种策略，解码器接收输入token（类似于仅解码器模型如GPT-2），这些token由标签向右移动一位加上编码器输出组成；因此，在预测下一个token时，解码器获得向右移动一位的真实标签作为输入，如下表所示：
+现在，我们需要创建数据整理器。这个函数在 `Trainer` 中被调用，就在批次数据被送入模型之前。在大多数情况下，我们可以使用默认的整理器，它收集批次中的所有张量并简单地堆叠它们。对于摘要任务，我们不仅需要堆叠输入，还需要在解码器端准备目标。PEGASUS 是一个编码器-解码器 Transformer，因此具有经典的 seq2seq 架构。在 seq2seq 设置中，一个常见的方法是在解码器中应用“教师强制”。采用这种策略，解码器接收输入 token（类似于仅解码器模型如 GPT-2），这些 token 由标签向右移动一位加上编码器输出组成；因此，在预测下一个 token 时，解码器获得向右移动一位的真实标签作为输入，如下表所示：
 
 | 步骤 | 解码器输入 | 标签 |
 |---|---|---|
@@ -4376,7 +4559,7 @@ dataset_samsum_pt.set_format(type="torch", columns=columns)
 
 我们将其向右移动一位，这样解码器只看到之前的真实标签，而不是当前或未来的标签。仅移动就足够了，因为解码器具有掩码自注意力，它会掩蔽所有当前和未来的输入。
 
-因此，当我们准备批次数据时，我们通过将标签向右移动一位来设置解码器输入。之后，我们通过将填充token设置为-100来确保损失函数忽略它们。实际上，我们不必手动执行此操作，因为`DataCollatorForSeq2Seq`会来拯救我们，并为我们处理所有这些步骤：
+因此，当我们准备批次数据时，我们通过将标签向右移动一位来设置解码器输入。之后，我们通过将填充 token 设置为 -100 来确保损失函数忽略它们。实际上，我们不必手动执行此操作，因为 `DataCollatorForSeq2Seq` 会来拯救我们，并为我们处理所有这些步骤：
 
 ```python
 from transformers import DataCollatorForSeq2Seq
@@ -4384,7 +4567,7 @@ from transformers import DataCollatorForSeq2Seq
 seq2seq_data_collator = DataCollatorForSeq2Seq(tokenizer, model=model)
 ```
 
-然后，像往常一样，我们为训练设置`TrainingArguments`：
+然后，像往常一样，我们为训练设置 `TrainingArguments`：
 
 ```python
 from transformers import TrainingArguments, Trainer
@@ -4397,9 +4580,9 @@ training_args = TrainingArguments(
     gradient_accumulation_steps=16)
 ```
 
-与之前设置不同的一点是新参数`gradient_accumulation_steps`。由于模型相当大，我们不得不将批次大小设置为1。然而，批次大小太小可能会影响收敛。为了解决这个问题，我们可以使用一种叫做*梯度累积*的巧妙技术。顾名思义，我们不是一次性计算整个批次的梯度，而是创建更小的批次并累积梯度。当我们累积了足够的梯度后，我们运行优化步骤。自然，这比一次性完成要慢一些，但它为我们节省了大量的GPU内存。
+与之前设置不同的一点是新参数 `gradient_accumulation_steps`。由于模型相当大，我们不得不将批次大小设置为 1。然而，批次大小太小可能会影响收敛。为了解决这个问题，我们可以使用一种叫做*梯度累积*的巧妙技术。顾名思义，我们不是一次性计算整个批次的梯度，而是创建更小的批次并累积梯度。当我们累积了足够的梯度后，我们运行优化步骤。自然，这比一次性完成要慢一些，但它为我们节省了大量的 GPU 内存。
 
-现在，让我们确保我们已登录到Hugging Face，以便在训练后可以将模型推送到Hub：
+现在，让我们确保我们已登录到 Hugging Face，以便在训练后可以将模型推送到 Hub：
 
 ```python
 from huggingface_hub import notebook_login
@@ -4407,7 +4590,7 @@ from huggingface_hub import notebook_login
 notebook_login()
 ```
 
-我们现在拥有了初始化Trainer所需的一切，包括模型、分词器、训练参数和数据整理器，以及训练集和评估集：
+我们现在拥有了初始化 `Trainer` 所需的一切，包括模型、分词器、训练参数和数据整理器，以及训练集和评估集：
 
 ```python
 trainer = Trainer(model=model, args=training_args,
@@ -4425,8 +4608,11 @@ score = evaluate_summaries_pegasus(
     batch_size=2, column_text="dialogue", column_summary="summary")
 ```
 
+```python
 rouge_dict = dict((rn, score[rn].mid.fmeasure) for rn in rouge_names)
+
 pd.DataFrame(rouge_dict, index=[f"pegasus"])
+```
 
 | | rouge1 | rouge2 | rougeL | rougeLsum |
 |---|---|---|---|---|
@@ -4434,7 +4620,7 @@ pd.DataFrame(rouge_dict, index=[f"pegasus"])
 
 我们看到，与未经微调的模型相比，ROUGE 分数有了显著提升。因此，尽管之前的模型也是为摘要任务训练的，但它并未很好地适应新领域。现在，让我们将模型推送到 Hub：
 
-```
+```python
 trainer.push_to_hub("Training complete!")
 ```
 
@@ -4448,19 +4634,23 @@ trainer.push_to_hub("Training complete!")
 
 观察损失值和 ROUGE 分数，该模型似乎比仅在 CNN/DailyMail 上训练的原始模型有了显著改进。让我们看看在测试集样本上生成的摘要是什么样子：
 
-```
-gen_kwargs = {"length_penalty": 0.8, "num_beams":8, "max_length": 128}
-sample_text = dataset_samsum["test"][0]["dialogue"]
-reference = dataset_samsum["test"][0]["summary"]
-pipe = pipeline("summarization", model="transformersbook/pegasus-samsum")
 
+
+`gen_kwargs = {"length_penalty": 0.8, "num_beams":8, "max_length": 128}`
+`sample_text = dataset_samsum["test"][0]["dialogue"]`
+`reference = dataset_samsum["test"][0]["summary"]`
+`pipe = pipeline("summarization", model="transformersbook/pegasus-samsum")`
+
+```
 print("Dialogue:")
 print(sample_text)
 print("\nReference Summary:")
 print(reference)
 print("\nModel Summary:")
 print(pipe(sample_text, **gen_kwargs)[0]["summary_text"])
+```
 
+```
 Dialogue:
 Hannah: Hey, do you have Betty's number?
 Amanda: Lemme check
@@ -4512,26 +4702,27 @@ Thom、Lewis 和 Leandro 将合著一本关于 transformers 的书。Thom 曾帮
 
 在下一章中，我们将探讨问答，即根据文本段落为问题提供答案的任务。与摘要相比，对于处理长文档或大量文档，问答任务存在良好的策略，我们将向你展示如何将问答扩展到数千个文档。
 
-6 J. Wu et al., “Recursively Summarizing Books with Human Feedback”, (2021).
+6 J. Wu et al., "Recursively Summarizing Books with Human Feedback", (2021).
 
 # 第 7 章
+
 ## 问答
 
-无论你是研究人员、分析师还是数据科学家，很可能在某个时刻，你需要在浩如烟海的文档中跋涉，以找到所需的信息。更糟糕的是，Google 和 Bing 不断提醒你，存在更好的搜索方式！例如，如果我们在 Google 上搜索“Marie Curie 何时获得她的第一个诺贝尔奖？”，我们会立即得到正确答案“1903”，如图 7-1 所示。
+无论你是研究人员、分析师还是数据科学家，很可能在某个时刻，你需要在浩如烟海的文档中跋涉，以找到所需的信息。更糟糕的是，Google 和 Bing 不断提醒你，存在更好的搜索方式！例如，如果我们在 Google 上搜索"Marie Curie 何时获得她的第一个诺贝尔奖？"，我们会立即得到正确答案"1903"，如图 7-1 所示。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_188_0.png)
 
-在这个例子中，Google 首先检索了大约 319,000 个与查询相关的文档，然后执行了额外的处理步骤，以提取包含相应段落和网页的答案片段。不难看出这些答案片段为何有用。例如，如果我们搜索一个更棘手的问题，比如“哪种吉他调弦最好？”，Google 不会提供答案，我们不得不点击搜索引擎返回的某个网页自行查找。¹
+在这个例子中，Google 首先检索了大约 319,000 个与查询相关的文档，然后执行了额外的处理步骤，以提取包含相应段落和网页的答案片段。不难看出这些答案片段为何有用。例如，如果我们搜索一个更棘手的问题，比如"哪种吉他调弦最好？"，Google 不会提供答案，我们不得不点击搜索引擎返回的某个网页自行查找。¹
 
 这项技术背后的一般方法称为*问答*（QA）。QA 有许多类型，但最常见的是*抽取式* QA，它涉及的问题其答案可以在文档中被识别为一段文本，而文档可以是网页、法律合同或新闻文章。首先检索相关文档，然后从中提取答案的两阶段过程，也是许多现代 QA 系统的基础，包括语义搜索引擎、智能助手和自动化信息提取器。在本章中，我们将应用这一过程来解决电子商务网站面临的一个常见问题：帮助消费者回答特定查询以评估产品。我们将看到，客户评论可以作为 QA 丰富且具有挑战性的信息来源，在此过程中，我们将学习 transformers 如何作为强大的*阅读理解*模型从文本中提取意义。让我们首先详细阐述这个用例。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_189_0.png)
 
-本章重点介绍抽取式 QA，但其他形式的 QA 可能更适合你的用例。例如，*社区 QA* 涉及收集用户在 [Stack Overflow](https://stackoverflow.com/) 等论坛上生成的问答对，然后使用语义相似性搜索来找到与新问题最匹配的答案。还有*长文本 QA*，旨在为开放式问题（如“天空为什么是蓝色的？”）生成复杂的段落长度答案。值得注意的是，也可以对表格进行 QA，像 [TAPAS](https://github.com/google-research/tapas) 这样的 transformer 模型甚至可以执行聚合操作来产生最终答案！
+本章重点介绍抽取式 QA，但其他形式的 QA 可能更适合你的用例。例如，*社区 QA* 涉及收集用户在 [Stack Overflow](https://stackoverflow.com/) 等论坛上生成的问答对，然后使用语义相似性搜索来找到与新问题最匹配的答案。还有*长文本 QA*，旨在为开放式问题（如"天空为什么是蓝色的？"）生成复杂的段落长度答案。值得注意的是，也可以对表格进行 QA，像 [TAPAS](https://github.com/google-research/tapas) 这样的 transformer 模型甚至可以执行聚合操作来产生最终答案！
 
 ### 构建基于评论的 QA 系统
 
-如果你曾经在网上购买过产品，你很可能依赖客户评论来帮助你做出决定。这些评论通常可以帮助回答一些具体问题，比如“这把吉他附带背带吗？”或“我可以在晚上使用这个相机吗？”，这些问题可能仅从产品描述中很难回答。然而，热门产品可能有数百到数千条评论，因此找到一条相关的评论可能非常耗时。一个替代方案是在社区 QA 上发布你的问题
+如果你曾经在网上购买过产品，你很可能依赖客户评论来帮助你做出决定。这些评论通常可以帮助回答一些具体问题，比如"这把吉他附带背带吗？"或"我可以在晚上使用这个相机吗？"，这些问题可能仅从产品描述中很难回答。然而，热门产品可能有数百到数千条评论，因此找到一条相关的评论可能非常耗时。一个替代方案是在社区 QA 上发布你的问题
 
 ¹ 尽管在这个特定情况下，大家都认为 Drop C 是最好的吉他调弦。
 
@@ -4541,13 +4732,13 @@ Thom、Lewis 和 Leandro 将合著一本关于 transformers 的书。Thom 曾帮
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_190_0.png)
 
-该数据集有趣之处在于，大多数问题和答案都是*主观的*；也就是说，它们取决于用户的个人经验。图 7-2 中的示例说明了为什么这一特性使得该任务可能比寻找事实性问题（如“英国的货币是什么？”）的答案更困难。首先，查询是关于“质量差”的，这是主观的，取决于用户对质量的定义。其次，查询的重要部分根本没有出现在评论中，这意味着无法通过关键词搜索或改写输入问题等捷径来回答。这些特性使得 SubjQA 成为一个现实的数据集，可用于评估我们基于评论的问答模型，因为如图 7-2 所示的用户生成内容类似于我们在实际场景中可能遇到的情况。
+该数据集有趣之处在于，大多数问题和答案都是*主观的*；也就是说，它们取决于用户的个人经验。图 7-2 中的示例说明了为什么这一特性使得该任务可能比寻找事实性问题（如"英国的货币是什么？"）的答案更困难。首先，查询是关于"质量差"的，这是主观的，取决于用户对质量的定义。其次，查询的重要部分根本没有出现在评论中，这意味着无法通过关键词搜索或改写输入问题等捷径来回答。这些特性使得 SubjQA 成为一个现实的数据集，可用于评估我们基于评论的问答模型，因为如图 7-2 所示的用户生成内容类似于我们在实际场景中可能遇到的情况。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_191_0.png)
 
 问答系统通常根据其响应查询时可访问数据的*领域*进行分类。*封闭领域*问答处理关于狭窄主题（例如，单个产品类别）的问题，而*开放领域*问答处理关于几乎所有内容（例如，亚马逊的整个产品目录）的问题。通常，封闭领域问答涉及搜索的文档比开放领域情况要少。
 
-首先，让我们从 [Hugging Face Hub](https://huggingface.co/) 下载数据集。就像我们在第 4 章所做的那样，我们可以使用 `get_dataset_config_names()` 函数来找出哪些子集可用：
+首先，让我们从 [Hugging Face Hub](https://huggingface.co/) 下载数据集。就像我们在第 4 章所做的那样，我们可以使用`get_dataset_config_names()`函数来找出哪些子集可用：
 
 ```python
 from datasets import get_dataset_config_names
@@ -4560,7 +4751,7 @@ domains
 ['books', 'electronics', 'grocery', 'movies', 'restaurants', 'tripadvisor']
 ```
 
-对于我们的用例，我们将专注于为电子产品领域构建问答系统。要下载电子产品子集，我们只需将此值传递给 `load_dataset()` 函数的 `name` 参数：
+对于我们的用例，我们将专注于为电子产品领域构建问答系统。要下载电子产品子集，我们只需将此值传递给`load_dataset()`函数的`name`参数：
 
 ```python
 from datasets import load_dataset
@@ -4568,7 +4759,7 @@ from datasets import load_dataset
 subjqa = load_dataset("subjqa", name="electronics")
 ```
 
-与 Hub 上的其他问答数据集一样，SubjQA 将每个问题的答案存储为嵌套字典。例如，如果我们检查 `answers` 列中的一行：
+与 Hub 上的其他问答数据集一样，SubjQA 将每个问题的答案存储为嵌套字典。例如，如果我们检查`answers`列中的一行：
 
 ```python
 print(subjqa["train"]["answers"][1])
@@ -4578,7 +4769,7 @@ print(subjqa["train"]["answers"][1])
 {'text': ['Bass is weak as expected', 'Bass is weak as expected, even with EQ adjusted up'], 'answer_start': [1302, 1302], 'answer_subj_level': [1, 1], 'ans_subj_score': [0.5083333253860474, 0.5083333253860474], 'is_ans_subjective': [True, True]}
 ```
 
-我们可以看到答案存储在 `text` 字段中，而起始字符索引则在 `answer_start` 中提供。为了更轻松地探索数据集，我们将使用 `flatten()` 方法展平这些嵌套列，并将每个分割转换为 Pandas DataFrame，如下所示：
+我们可以看到答案存储在`text`字段中，而起始字符索引则在`answer_start`中提供。为了更轻松地探索数据集，我们将使用`flatten()`方法展平这些嵌套列，并将每个分割转换为 Pandas DataFrame，如下所示：
 
 ```python
 import pandas as pd
@@ -4609,7 +4800,7 @@ SubjQA 数据集中有相当多的列，但构建我们的问答系统最有趣�
 | answers.answer_start | 答案片段的起始字符索引 |
 | context | 客户评论 |
 
-让我们专注于这些列，并查看一些训练样本。我们可以使用 `sample()` 方法选择一个随机样本：
+让我们专注于这些列，并查看一些训练样本。我们可以使用`sample()`方法选择一个随机样本：
 
 ```python
 qa_cols = ["title", "question", "answers.text",
@@ -4623,7 +4814,7 @@ sample_df
 | B005DKZTMG | Does the keyboard lightweight? | [this keyboard is compact] | [215] | I really like this keyboard. I give it 4 stars because it doesn't have a CAPS LOCK key so I never know if my caps are on. But for the price, it really suffices as a wireless keyboard. I have very large hands and this keyboard is compact, but I have no complaints. |
 | B00AAIPT76 | How is the battery? | [] | [] | I bought this after the first spare gopro battery I bought wouldn't hold a charge. I have very realistic expectations of this sort of product, I am skeptical of amazing stories of charge time and battery life but I do expect the batteries to hold a charge for a couple of weeks at least and for the charger to work like a charger. In this I was not disappointed. I am a river rafter and found that the gopro burns through power in a hurry so this purchase solved that issue. the batteries held a charge, on shorter trips the extra two batteries were enough and on longer trips I could use my friends JOOS Orange to recharge them. I just bought a newrent xtreme powerpak and expect to be able to charge these with that so I will not run out of power again. |
 
-从这些例子中我们可以得出几点观察。首先，问题在语法上并不正确，这在电子商务网站的常见问题解答部分相当常见。其次，空的 `answers.text` 条目表示“无法回答”的问题，其答案无法在评论中找到。最后，我们可以使用答案片段的起始索引和长度来切出评论中对应答案的文本片段：
+从这些例子中我们可以得出几点观察。首先，问题在语法上并不正确，这在电子商务网站的常见问题解答部分相当常见。其次，空的`answers.text`条目表示"无法回答"的问题，其答案无法在评论中找到。最后，我们可以使用答案片段的起始索引和长度来切出评论中对应答案的文本片段：
 
 ```python
 start_idx = sample_df["answers.answer_start"].iloc[0][0]
@@ -4636,6 +4827,8 @@ sample_df["context"].iloc[0][start_idx:end_idx]
 ```
 
 接下来，让我们通过统计以几个常见起始词开头的问题，来了解训练集中有哪些类型的问题：
+
+
 
 ```python
 counts = {}
@@ -4674,10 +4867,13 @@ Is it a wireless keyboard?
 ```
 
 > 斯坦福问答数据集
+
 > SubjQA 的（问题，评论，[答案句子]）格式在抽取式问答数据集中很常用，最早由斯坦福问答数据集（SQuAD）开创。这是一个著名的数据集，经常用于测试机器阅读一段文本并回答相关问题的能力。该数据集是通过从维基百科中抽取数百篇英文文章，将每篇文章划分为段落，然后让众包工作者生成一组问题而创建的。
 
 ² J. Bjerva 等人，“SubjQA: A Dataset for Subjectivity and Review Comprehension”，(2020)。
+
 ³ 正如我们很快将看到的，还有一些*无法回答*的问题，旨在产生更健壮的模型。
+
 ⁴ D. Hendrycks 等人，“CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review”，(2021)。
 
 以及每个段落的答案。在SQuAD的第一版中，每个问题的答案都保证存在于对应的段落中。但不久之后，序列模型在提取包含答案的正确文本片段方面开始超越人类。为了增加任务难度，SQuAD 2.0通过在SQuAD 1.1的基础上增加一组与给定段落相关但无法仅从文本中回答的对抗性问题而创建。⁶ 截至本书撰写时的最新技术如图7-3所示，自2019年以来的大多数模型都超越了人类表现。
@@ -4699,7 +4895,9 @@ Is it a wireless keyboard?
 我们的问答系统首先需要找到一种方法，将潜在答案识别为客户评论中的文本片段。例如，如果我们有一个问题“它防水吗？”，而评论段落是“这款手表在30米深度下防水”，那么模型应该输出“在30米深度下防水”。为此，我们需要理解如何：
 
 - 构建监督学习问题。
+
 - 为问答任务对文本进行分词和编码。
+
 - 处理超过模型最大上下文长度的长段落。
 
 让我们首先看看如何构建这个问题。
@@ -4723,10 +4921,15 @@ Is it a wireless keyboard?
 表7-2. 在SQuAD 2.0上微调的基线transformer模型
 
 | Transformer | 描述 | 参数数量 | SQuAD 2.0上的F1分数 |
+
 | :--- | :--- | :--- | :--- |
+
 | MiniLM | BERT-base的蒸馏版本，保留99%的性能，同时速度快一倍 | 66M | 79.5 |
+
 | RoBERTa-base | RoBERTa模型比其BERT对应模型性能更好，可以使用单个GPU在大多数问答数据集上进行微调 | 125M | 83.0 |
+
 | ALBERT-XXL | 在SQuAD 2.0上达到最先进的性能，但计算密集且难以部署 | 235M | 88.1 |
+
 | XLM-RoBERTa-large | 支持100种语言的多语言模型，具有强大的零样本性能 | 570M | 83.8 |
 
 出于本章的目的，我们将使用一个微调过的MiniLM模型，因为它训练速度快，可以让我们快速迭代我们将要探索的技术。⁸ 与往常一样，我们需要的第一件事是一个分词器来编码我们的文本，所以让我们看看这在问答任务中是如何工作的。
@@ -4753,8 +4956,11 @@ inputs = tokenizer(question, context, return_tensors="pt")
 这里我们返回了PyTorch Tensor对象，因为我们需要它们来运行模型的前向传播。如果我们查看分词后的输入作为表格：
 
 | input_ids | 101 | 2129 | 2172 | 2189 | 2064 | 2023 | ... | 5834 | 2006 | 5371 | 2946 | 1012 | 102 |
+
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
 | token_type_ids | 0 | 0 | 0 | 0 | 0 | 0 | ... | 1 | 1 | 1 | 1 | 1 | 1 |
+
 | attention_mask | 1 | 1 | 1 | 1 | 1 | 1 | ... | 1 | 1 | 1 | 1 | 1 | 1 |
 
 我们可以看到熟悉的`input_ids`和`attention_mask`张量，而`token_type_ids`张量指示输入的哪部分对应于问题和上下文（0表示问题标记，1表示上下文标记）。⁹
@@ -4775,7 +4981,7 @@ print(tokenizer.decode(inputs["input_ids"][0]))
 
 [CLS] 问题标记 [SEP] 上下文标记 [SEP]
 
-其中第一个[SEP]标记的位置由token_type_ids确定。现在我们的文本已经分词，我们只需要实例化一个带有问答头部的模型，并将输入通过前向传播：
+其中第一个[SEP]标记的位置由`token_type_ids`确定。现在我们的文本已经分词，我们只需要实例化一个带有问答头部的模型，并将输入通过前向传播：
 
 ```python
 import torch
@@ -4801,7 +5007,7 @@ QuestionAnsweringModelOutput(loss=None, start_logits=tensor([[-0.9862, -4.7750,
 attentions=None)
 ```
 
-这里我们可以看到，我们得到了一个QuestionAnsweringModelOutput对象作为问答头部的输出。如图7-4所示，问答头部对应于一个线性层，它接收编码器的隐藏状态并计算起始和结束片段的logits。¹⁰ 这意味着我们将问答视为一种标记分类形式，类似于我们在第4章中遇到的命名实体识别。要将输出转换为答案片段，我们首先需要获取起始和结束标记的logits：
+这里我们可以看到，我们得到了一个`QuestionAnsweringModelOutput`对象作为问答头部的输出。如图7-4所示，问答头部对应于一个线性层，它接收编码器的隐藏状态并计算起始和结束片段的logits。¹⁰ 这意味着我们将问答视为一种标记分类形式，类似于我们在第4章中遇到的命名实体识别。要将输出转换为答案片段，我们首先需要获取起始和结束标记的logits：
 
 ```python
 start_logits = outputs.start_logits
@@ -4818,9 +5024,11 @@ print(f"End logits shape: {end_logits.size()}")
 
 10 有关如何提取这些隐藏状态的详细信息，请参见第2章。
 
-输入ID形状：torch.Size([1, 28])
-起始logits形状：torch.Size([1, 28])
-结束logits形状：torch.Size([1, 28])
+输入ID形状：`torch.Size([1, 28])`
+
+起始logits形状：`torch.Size([1, 28])`
+
+结束logits形状：`torch.Size([1, 28])`
 
 我们看到每个输入token都关联着两个logits（一个起始，一个结束）。如图7-6所示，更大、更正的logits对应着更可能的起始和结束token候选。在这个例子中，我们可以看到模型将最高的起始token logits分配给了数字“1”和“6000”，这很合理，因为我们的问题是关于一个数量的。同样，我们看到具有最高logits的结束token是“minute”和“hours”。
 
@@ -4842,6 +5050,7 @@ print(f"Answer: {answer}")
 ```
 
 Question: How much music can this hold?
+
 Answer: 6000 hours
 
 太好了，成功了！在🤗 Transformers中，所有这些预处理和后处理步骤都方便地封装在一个专用的pipeline中。我们可以通过传递我们的tokenizer和微调后的模型来实例化该pipeline，如下所示：
@@ -4868,7 +5077,9 @@ pipe(question=question, context=context, topk=3)
   'answer': '1 MB/minute'}]
 ```
 
-除了答案，pipeline还在score字段中返回模型的概率估计（通过对logits进行softmax计算得出）。当我们想在单个上下文中比较多个答案时，这非常方便。我们还展示了可以通过指定topk参数让模型预测多个答案。有时，可能存在无法回答的问题，例如SubjQA中的空answers.answer_start示例。在这些情况下，模型会为[CLS] token分配较高的起始和结束分数，而pipeline会将此输出映射为空字符串：
+
+
+除了答案，`pipeline`还在`score`字段中返回模型的概率估计（通过对`logits`进行`softmax`计算得出）。当我们想在单个上下文中比较多个答案时，这非常方便。我们还展示了可以通过指定`topk`参数让模型预测多个答案。有时，可能存在无法回答的问题，例如`SubjQA`中的空`answers.answer_start`示例。在这些情况下，模型会为`[CLS]` token分配较高的起始和结束分数，而`pipeline`会将此输出映射为空字符串：
 
 ```python
 pipe(question="Why is there no data?", context=context,
@@ -4881,23 +5092,23 @@ pipe(question="Why is there no data?", context=context,
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_201_0.png)
 
-在我们的简单示例中，我们通过取相应logits的argmax来获得起始和结束索引。然而，这种启发式方法可能会选择属于问题而非上下文的token，从而产生超出范围的答案。在实践中，pipeline会计算起始和结束索引的最佳组合，同时考虑各种约束条件，例如必须在范围内、起始索引必须在结束索引之前等等。
+在我们的简单示例中，我们通过取相应`logits`的`argmax`来获得起始和结束索引。然而，这种启发式方法可能会选择属于问题而非上下文的token，从而产生超出范围的答案。在实践中，`pipeline`会计算起始和结束索引的最佳组合，同时考虑各种约束条件，例如必须在范围内、起始索引必须在结束索引之前等等。
 
-#### 处理长段落
+### 处理长段落
 
-阅读理解模型面临的一个微妙之处在于，上下文通常包含的token数量超过了模型的最大序列长度（通常最多几百个token）。如图7-7所示，SubjQA训练集中有相当一部分问题-上下文对无法放入MiniLM的512个token上下文窗口中。
+阅读理解模型面临的一个微妙之处在于，上下文通常包含的token数量超过了模型的最大序列长度（通常最多几百个token）。如图7-7所示，`SubjQA`训练集中有相当一部分问题-上下文对无法放入`MiniLM`的512个token上下文窗口中。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_202_0.png)
 
-图7-7. SubjQA训练集中每个问题-上下文对的token分布
+图7-7. `SubjQA`训练集中每个问题-上下文对的token分布
 
-对于其他任务，如文本分类，我们只需截断长文本，假设[CLS] token的嵌入中包含了足够的信息来生成准确的预测。然而，对于问答任务，这种策略是有问题的，因为问题的答案可能位于上下文的末尾，因此会被截断移除。如图7-8所示，处理此问题的标准方法是在输入上应用滑动窗口，其中每个窗口包含一段适合模型上下文的token序列。
+对于其他任务，如文本分类，我们只需截断长文本，假设`[CLS]` token的嵌入中包含了足够的信息来生成准确的预测。然而，对于问答任务，这种策略是有问题的，因为问题的答案可能位于上下文的末尾，因此会被截断移除。如图7-8所示，处理此问题的标准方法是在输入上应用滑动窗口，其中每个窗口包含一段适合模型上下文的token序列。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_203_0.png)
 
 图7-8. 滑动窗口如何为长文档创建多个问题-上下文对——第一个条对应问题，第二个条是每个窗口捕获的上下文
 
-在🤗 Transformers中，我们可以在tokenizer中设置`return_overflowing_tokens=True`来启用滑动窗口。滑动窗口的大小由`max_seq_length`参数控制，步幅的大小由`doc_stride`控制。让我们从训练集中获取第一个示例，并定义一个小窗口来说明其工作原理：
+在🤗 Transformers中，我们可以在`tokenizer`中设置`return_overflowing_tokens=True`来启用滑动窗口。滑动窗口的大小由`max_seq_length`参数控制，步幅的大小由`doc_stride`控制。让我们从训练集中获取第一个示例，并定义一个小窗口来说明其工作原理：
 
 ```python
 example = dfs["train"].iloc[0][["question", "context"]]
@@ -4925,22 +5136,26 @@ for window in tokenized_example["input_ids"]:
     print(f"{tokenizer.decode(window)} \n")
 ```
 
+```
 [CLS] how is the bass? [SEP] i have had koss headphones in the past, pro 4aa and qz - 99. the koss portapro is portable and has great bass response. the work great with my android phone and can be " rolled up " to be carried in my motorcycle jacket or computer bag without getting crunched. they are very light and don't feel heavy or bear down on your ears even after listening to music with them on all day. the sound is [SEP]
 
 [CLS] how is the bass? [SEP] and don't feel heavy or bear down on your ears even after listening to music with them on all day. the sound is night and day better than any ear - bud could be and are almost as good as the pro 4aa. they are " open air " headphones so you cannot match the bass to the sealed types, but it comes close. for $ 32, you cannot go wrong. [SEP]
+```
 
 现在我们对问答模型如何从文本中提取答案有了一些直观的理解，让我们来看看构建端到端问答管道所需的其他组件。
 
-### 使用Haystack构建问答管道
+## 使用Haystack构建问答管道
 
 在我们简单的答案提取示例中，我们同时向模型提供了问题和上下文。然而，在现实中，我们系统的用户只会提供关于产品的问题，因此我们需要某种方法从语料库的所有评论中选择相关的段落。一种方法是将给定产品的所有评论连接起来，作为一个长上下文输入给模型。虽然简单，但这种方法的缺点是上下文可能变得非常长，从而为用户的查询引入不可接受的延迟。例如，假设平均每个产品有30条评论，每条评论处理需要100毫秒。如果我们需要处理所有评论才能得到答案，这将导致每个用户查询平均延迟3秒——对于电子商务网站来说太长了！
 
 为了解决这个问题，现代问答系统通常基于*检索器-阅读器*架构，它有两个主要组件：
 
-*检索器*
-负责为给定查询检索相关文档。检索器通常分为*稀疏*或*密集*两类。稀疏检索器使用词频将每个文档和查询表示为稀疏向量。¹¹ 然后通过计算向量的内积来确定查询和文档的相关性。另一方面，密集检索器使用像transformers这样的编码器将查询和文档表示为上下文化嵌入（即密集向量）。这些嵌入编码了语义意义，允许密集检索器通过理解查询内容来提高搜索准确性。
+**检索器**
 
-*阅读器*
+负责为给定查询检索相关文档。检索器通常分为*稀疏*或*密集*两类。稀疏检索器使用词频将每个文档和查询表示为稀疏向量。¹¹ 然后通过计算向量的内积来确定查询和文档的相关性。另一方面，密集检索器使用像`transformers`这样的编码器将查询和文档表示为上下文化嵌入（即密集向量）。这些嵌入编码了语义意义，允许密集检索器通过理解查询内容来提高搜索准确性。
+
+**阅读器**
+
 负责从检索器提供的文档中提取答案。阅读器通常是一个阅读理解模型，尽管在本章末尾我们将看到能够生成自由形式答案的模型示例。
 
 ¹¹ 如果一个向量的大部分元素为零，则该向量是稀疏的。
@@ -4949,26 +5164,29 @@ for window in tokenized_example["input_ids"]:
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_205_0.png)
 
-为了构建我们的问答系统，我们将使用由专注于自然语言处理的德国公司deepset开发的Haystack库。Haystack基于检索器-阅读器架构，抽象了构建这些系统所涉及的大部分复杂性，并与🤗 Transformers紧密集成。
+为了构建我们的问答系统，我们将使用由专注于自然语言处理的德国公司`deepset`开发的`Haystack`库。`Haystack`基于检索器-阅读器架构，抽象了构建这些系统所涉及的大部分复杂性，并与🤗 Transformers紧密集成。
 
-除了检索器和阅读器之外，使用Haystack构建问答管道时还涉及另外两个组件：
+除了检索器和阅读器之外，使用`Haystack`构建问答管道时还涉及另外两个组件：
 
 - **文档存储**
+
   一个面向文档的数据库，用于存储文档和元数据，这些文档和元数据在查询时提供给检索器
+
 - **管道**
+
   将问答系统的所有组件组合在一起，以实现自定义查询流程、合并来自多个检索器的文档等
 
 在本节中，我们将探讨如何使用这些组件快速构建一个原型问答管道。稍后，我们将研究如何改进其性能。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_206_0.png)
 
-本章是使用Haystack库的0.9.0版本编写的。在0.10.0版本中，管道和评估API经过重新设计，以便更容易检查检索器或阅读器是否影响了性能。要查看本章代码在新API下的样子，请查看GitHub仓库。
+本章是使用`Haystack`库的0.9.0版本编写的。在0.10.0版本中，管道和评估API经过重新设计，以便更容易检查检索器或阅读器是否影响了性能。要查看本章代码在新API下的样子，请查看GitHub仓库。
 
-#### 初始化文档存储
+### 初始化文档存储
 
-在Haystack中，有多种文档存储可供选择，每种存储都可以与一组专用的检索器配对。表7-3展示了这一点，其中显示了每种可用文档存储与稀疏（TF-IDF、BM25）和密集（Embedding、DPR）检索器的兼容性。我们将在本章后面解释所有这些缩写词的含义。
+在`Haystack`中，有多种文档存储可供选择，每种存储都可以与一组专用的检索器配对。表7-3展示了这一点，其中显示了每种可用文档存储与稀疏（TF-IDF、BM25）和密集（Embedding、DPR）检索器的兼容性。我们将在本章后面解释所有这些缩写词的含义。
 
-表7-3. Haystack检索器与文档存储的兼容性
+表7-3. `Haystack`检索器与文档存储的兼容性
 
 | | 内存中 | Elasticsearch | FAISS | Milvus |
 |---|---|---|---|---|
@@ -4977,9 +5195,9 @@ for window in tokenized_example["input_ids"]:
 | Embedding | 是 | 是 | 是 | 是 |
 | DPR | 是 | 是 | 是 | 是 |
 
-由于我们将在本章中同时探索稀疏和密集检索器，我们将使用与两种检索器类型都兼容的ElasticsearchDocumentStore。Elasticsearch是一个搜索引擎，能够处理多种数据类型，包括文本、数值、地理空间、结构化和非结构化数据。它存储海量数据并通过全文搜索功能快速过滤数据的能力，使其特别适合开发问答系统。它还有一个优势，即作为基础设施分析的行业标准，因此您的公司很可能已经有一个可以使用的集群。
+由于我们将在本章中同时探索稀疏和密集检索器，我们将使用与两种检索器类型都兼容的`ElasticsearchDocumentStore`。`Elasticsearch`是一个搜索引擎，能够处理多种数据类型，包括文本、数值、地理空间、结构化和非结构化数据。它存储海量数据并通过全文搜索功能快速过滤数据的能力，使其特别适合开发问答系统。它还有一个优势，即作为基础设施分析的行业标准，因此您的公司很可能已经有一个可以使用的集群。
 
-要初始化文档存储，我们首先需要下载并安装Elasticsearch。按照Elasticsearch的指南¹²，我们可以使用wget获取适用于Linux的最新版本，并使用tar shell命令解压：
+要初始化文档存储，我们首先需要下载并安装`Elasticsearch`。按照`Elasticsearch`的指南¹²，我们可以使用`wget`获取适用于Linux的最新版本，并使用`tar` shell命令解压：
 
 ```
 url = """https://artifacts.elastic.co/downloads/elasticsearch/\nelasticsearch-7.9.2-linux-x86_64.tar.gz"""
@@ -4987,7 +5205,7 @@ url = """https://artifacts.elastic.co/downloads/elasticsearch/\nelasticsearch-7.
 !tar -xzf elasticsearch-7.9.2-linux-x86_64.tar.gz
 ```
 
-接下来，我们需要启动Elasticsearch服务器。由于我们将在本书的所有代码都在Jupyter notebooks中运行，因此我们需要使用Python的Popen()函数来生成一个新进程。同时，让我们也使用chown shell命令在后台运行子进程：
+接下来，我们需要启动`Elasticsearch`服务器。由于我们将在本书的所有代码都在Jupyter notebooks中运行，因此我们需要使用Python的`Popen()`函数来生成一个新进程。同时，让我们也使用`chown` shell命令在后台运行子进程：
 
 ```
 import os
@@ -5001,7 +5219,7 @@ es_server = Popen(args=['elasticsearch-7.9.2/bin/elasticsearch'],
 !sleep 30
 ```
 
-在Popen()函数中，args指定了我们希望执行的程序，而stdout=PIPE为标准输出创建了一个新管道，stderr=STDOUT将错误收集到同一个管道中。preexec_fn参数指定了我们希望使用的子进程的ID。默认情况下，Elasticsearch在本地端口9200上运行，因此我们可以通过向localhost发送HTTP请求来测试连接：
+在`Popen()`函数中，`args`指定了我们希望执行的程序，而`stdout=PIPE`为标准输出创建了一个新管道，`stderr=STDOUT`将错误收集到同一个管道中。`preexec_fn`参数指定了我们希望使用的子进程的ID。默认情况下，`Elasticsearch`在本地端口9200上运行，因此我们可以通过向`localhost`发送HTTP请求来测试连接：
 
 ```
 !curl -X GET "localhost:9200/?pretty"
@@ -5024,7 +5242,7 @@ es_server = Popen(args=['elasticsearch-7.9.2/bin/elasticsearch'],
 }
 ```
 
-现在我们的Elasticsearch服务器已经启动并运行，接下来要做的是实例化文档存储：
+现在我们的`Elasticsearch`服务器已经启动并运行，接下来要做的是实例化文档存储：
 
 ```
 from haystack.document_store.elasticsearch import ElasticsearchDocumentStore
@@ -5033,7 +5251,7 @@ from haystack.document_store.elasticsearch import ElasticsearchDocumentStore
 document_store = ElasticsearchDocumentStore(return_embedding=True)
 ```
 
-默认情况下，ElasticsearchDocumentStore在Elasticsearch上创建两个索引：一个名为document，用于（您猜对了）存储文档；另一个名为label，用于存储标注的答案片段。目前，我们将只用SubjQA评论填充document索引，Haystack的文档存储期望一个包含text和meta键的字典列表，如下所示：
+默认情况下，`ElasticsearchDocumentStore`在`Elasticsearch`上创建两个索引：一个名为`document`，用于（您猜对了）存储文档；另一个名为`label`，用于存储标注的答案片段。目前，我们将只用`SubjQA`评论填充`document`索引，`Haystack`的文档存储期望一个包含`text`和`meta`键的字典列表，如下所示：
 
 ```
 {
@@ -5046,7 +5264,7 @@ document_store = ElasticsearchDocumentStore(return_embedding=True)
 }
 ```
 
-meta中的字段可用于在检索期间应用过滤器。就我们的目的而言，我们将包含SubjQA的item_id和q_review_id列，以便我们可以按产品和问题ID进行过滤，以及相应的训练集划分。然后，我们可以遍历每个DataFrame中的示例，并使用write_documents()方法将它们添加到索引中，如下所示：
+`meta`中的字段可用于在检索期间应用过滤器。就我们的目的而言，我们将包含`SubjQA`的`item_id`和`q_review_id`列，以便我们可以按产品和问题ID进行过滤，以及相应的训练集划分。然后，我们可以遍历每个`DataFrame`中的示例，并使用`write_documents()`方法将它们添加到索引中，如下所示：
 
 ```
 for split, df in dfs.items():
@@ -5061,15 +5279,15 @@ print(f"Loaded {document_store.get_document_count()} documents")
 Loaded 1615 documents
 ```
 
-太好了，我们已经将所有评论加载到索引中了！要搜索索引，我们需要一个检索器，所以让我们看看如何为Elasticsearch初始化一个检索器。
+太好了，我们已经将所有评论加载到索引中了！要搜索索引，我们需要一个检索器，所以让我们看看如何为`Elasticsearch`初始化一个检索器。
 
-#### 初始化检索器
+### 初始化检索器
 
-Elasticsearch文档存储可以与任何Haystack检索器配对，因此让我们从使用基于BM25（"Best Match 25"的缩写）的稀疏检索器开始。BM25是经典词频-逆文档频率（TF-IDF）算法的改进版本，它将问题和上下文表示为稀疏向量，可以在Elasticsearch上高效搜索。BM25分数衡量匹配文本与搜索查询的相关程度，并通过快速饱和TF值并归一化文档长度来改进TF-IDF，从而更倾向于短文档而非长文档。¹³
+`Elasticsearch`文档存储可以与任何`Haystack`检索器配对，因此让我们从使用基于BM25（"Best Match 25"的缩写）的稀疏检索器开始。BM25是经典词频-逆文档频率（TF-IDF）算法的改进版本，它将问题和上下文表示为稀疏向量，可以在`Elasticsearch`上高效搜索。BM25分数衡量匹配文本与搜索查询的相关程度，并通过快速饱和TF值并归一化文档长度来改进TF-IDF，从而更倾向于短文档而非长文档。¹³
 
 ¹³ 有关使用TF-IDF和BM25进行文档评分的深入解释，请参阅D. Jurafsky和J.H. Martin的《语音与语言处理》第3版（Prentice Hall）第23章。
 
-在Haystack中，BM25检索器默认在ElasticsearchRetriever中使用，因此让我们通过指定我们希望搜索的文档存储来初始化这个类：
+在`Haystack`中，BM25检索器默认在`ElasticsearchRetriever`中使用，因此让我们通过指定我们希望搜索的文档存储来初始化这个类：
 
 ```
 from haystack.retriever.sparse import ElasticsearchRetriever
@@ -5077,7 +5295,9 @@ from haystack.retriever.sparse import ElasticsearchRetriever
 es_retriever = ElasticsearchRetriever(document_store=document_store)
 ```
 
-接下来，让我们看看训练集中一个简单电子产品的查询。对于像我们这样的基于评论的问答系统，将查询限制在单个产品上很重要，否则检索器会检索与用户查询无关的产品评论。例如，询问“相机质量好吗？”而没有产品过滤器可能会返回关于手机的评论，而用户可能是在询问特定的笔记本电脑摄像头。我们数据集中的ASIN值本身有点晦涩，但我们可以使用在线工具如*amazon ASIN*或简单地将`item_id`的值附加到`www.amazon.com/dp/` URL来破译它们。以下项目ID对应于亚马逊的Fire平板电脑之一，因此让我们使用检索器的`retrieve()`方法来询问它是否适合阅读：
+
+
+接下来，让我们看看训练集中一个简单电子产品的查询。对于像我们这样的基于评论的问答系统，将查询限制在单个产品上很重要，否则检索器会检索与用户查询无关的产品评论。例如，询问“相机质量好吗？”而没有产品过滤器可能会返回关于手机的评论，而用户可能是在询问特定的笔记本电脑摄像头。我们数据集中的`ASIN`值本身有点晦涩，但我们可以使用在线工具如*amazon ASIN*或简单地将`item_id`的值附加到`www.amazon.com/dp/` URL来破译它们。以下项目ID对应于亚马逊的Fire平板电脑之一，因此让我们使用检索器的`retrieve()`方法来询问它是否适合阅读：
 
 ```
 item_id = "B0074BW614"
@@ -5086,7 +5306,7 @@ retrieved_docs = es_retriever.retrieve(
     query=query, top_k=3, filters={"item_id":[item_id], "split":["train"]})
 ```
 
-这里我们通过`top_k`参数指定了要返回的文档数量，并对我们文档meta字段中包含的`item_id`和`split`键应用了过滤器。`retrieved_docs`的每个元素都是一个Haystack Document对象，用于表示文档，并包含检索器的查询分数以及其他元数据。让我们看看其中一个检索到的文档：
+这里我们通过`top_k`参数指定了要返回的文档数量，并对我们文档meta字段中包含的`item_id`和`split`键应用了过滤器。`retrieved_docs`的每个元素都是一个`Haystack Document`对象，用于表示文档，并包含检索器的查询分数以及其他元数据。让我们看看其中一个检索到的文档：
 
 ```
 print(retrieved_docs[0])
@@ -5097,19 +5317,21 @@ print(retrieved_docs[0])
 
 既然我们有了检索相关文档的方法，接下来需要的是从这些文档中提取答案的方法。这就是阅读器的作用，所以让我们看看如何在 Haystack 中加载我们的 MiniLM 模型。
 
-#### 初始化阅读器
+### 初始化阅读器
 
 在 Haystack 中，有两种类型的阅读器可用于从给定上下文中提取答案：
 
 - **FARMReader**：基于 deepset 的 *FARM 框架*，用于微调和部署 Transformer 模型。兼容使用 🤗 Transformers 训练的模型，并且可以直接从 Hugging Face Hub 加载模型。
+
 - **TransformersReader**：基于 🤗 Transformers 的 QA 管道。仅适用于运行推理。
 
 尽管两种阅读器处理模型权重的方式相同，但在将预测转换为答案的方式上存在一些差异：
 
 - 在 🤗 Transformers 中，QA 管道在每个段落内使用 softmax 对起始和结束逻辑值进行归一化。这意味着只有比较从同一段落中提取的答案分数才有意义，因为概率总和为 1。例如，一个段落中 0.9 的答案分数不一定比另一个段落中 0.8 的分数更好。在 FARM 中，逻辑值未归一化，因此更容易比较跨段落的答案。
-- TransformersReader 有时会预测相同的答案两次，但分数不同。如果答案跨越两个重叠的窗口，这在长上下文中可能发生。在 FARM 中，这些重复项会被移除。
 
-由于我们将在本章后面微调阅读器，我们将使用 FARMReader。与 🤗 Transformers 一样，要加载模型，我们只需在 Hugging Face Hub 上指定 MiniLM 检查点以及一些 QA 特定的参数：
+- `TransformersReader`有时会预测相同的答案两次，但分数不同。如果答案跨越两个重叠的窗口，这在长上下文中可能发生。在 FARM 中，这些重复项会被移除。
+
+由于我们将在本章后面微调阅读器，我们将使用`FARMReader`。与 🤗 Transformers 一样，要加载模型，我们只需在 Hugging Face Hub 上指定 MiniLM 检查点以及一些 QA 特定的参数：
 
 ```python
 from haystack.reader.farm import FARMReader
@@ -5123,7 +5345,7 @@ reader = FARMReader(model_name_or_path=model_ckpt, progress_bar=False,
 
 也可以直接在 🤗 Transformers 中微调阅读理解模型，然后将其加载到 Transformers Reader 中运行推理。有关如何执行微调步骤的详细信息，请参阅 [库的文档](https://huggingface.co/transformers/) 中的问答教程。
 
-在 FARMReader 中，滑动窗口的行为由与分词器相同的 `max_seq_length` 和 `doc_stride` 参数控制。这里我们使用了 MiniLM 论文中的值。为了确认，让我们现在用之前的简单示例测试阅读器：
+在`FARMReader`中，滑动窗口的行为由与分词器相同的`max_seq_length`和`doc_stride`参数控制。这里我们使用了 MiniLM 论文中的值。为了确认，让我们现在用之前的简单示例测试阅读器：
 
 ```python
 print(reader.predict_on_texts(question=question, texts=[context], top_k=1))
@@ -5132,9 +5354,9 @@ print(reader.predict_on_texts(question=question, texts=[context], top_k=1))
 
 很好，阅读器似乎按预期工作——所以接下来，让我们使用 Haystack 的管道之一将所有组件整合在一起。
 
-#### 整合所有组件
+### 整合所有组件
 
-Haystack 提供了一个管道抽象，允许我们将检索器、阅读器和其他组件组合成一个图，可以轻松地为每个用例进行定制。还有类似于 🤗 Transformers 中的预定义管道，但专门用于 QA 系统。在我们的案例中，我们感兴趣的是提取答案，因此我们将使用 ExtractiveQAPipeline，它接受单个检索器-阅读器对作为其参数：
+Haystack 提供了一个管道抽象，允许我们将检索器、阅读器和其他组件组合成一个图，可以轻松地为每个用例进行定制。还有类似于 🤗 Transformers 中的预定义管道，但专门用于 QA 系统。在我们的案例中，我们感兴趣的是提取答案，因此我们将使用`ExtractiveQAPipeline`，它接受单个检索器-阅读器对作为其参数：
 
 ```python
 from haystack.pipeline import ExtractiveQAPipeline
@@ -5142,7 +5364,7 @@ from haystack.pipeline import ExtractiveQAPipeline
 pipe = ExtractiveQAPipeline(reader, es_retriever)
 ```
 
-每个管道都有一个 `run()` 方法，用于指定查询流应如何执行。对于 ExtractiveQAPipeline，我们只需要传递查询、使用 `top_k_retriever` 检索的文档数量，以及使用 `top_k_reader` 从这些文档中提取的答案数量。在我们的案例中，我们还需要指定一个对项目 ID 的过滤器，这可以使用 `filters` 参数来完成，就像我们之前对检索器所做的那样。让我们再次使用关于 Amazon Fire 平板电脑的问题运行一个简单的示例，但这次返回提取的答案：
+每个管道都有一个`run()`方法，用于指定查询流应如何执行。对于`ExtractiveQAPipeline`，我们只需要传递查询、使用`top_k_retriever`检索的文档数量，以及使用`top_k_reader`从这些文档中提取的答案数量。在我们的案例中，我们还需要指定一个对项目 ID 的过滤器，这可以使用`filters`参数来完成，就像我们之前对检索器所做的那样。让我们再次使用关于 Amazon Fire 平板电脑的问题运行一个简单的示例，但这次返回提取的答案：
 
 ```python
 n_answers = 3
@@ -5159,32 +5381,36 @@ for idx in range(n_answers):
 问题：它适合阅读吗？
 
 答案 1：我主要用它来阅读书籍
+
 评论片段：... 这是我的第三个。我从未想过我会想要一个 Fire，因为我主要用它来阅读书籍。我决定尝试 Fire，因为当我旅行时，我会带上我的 la...
 
 答案 2：与 Kindle 相比，更大的屏幕使阅读更容易
+
 评论片段：... 足够轻，我可以拿着它阅读，但与 Kindle 相比，更大的屏幕使阅读更容易。我喜欢它的颜色，这是我从未想过的...
 
 答案 3：在没有光线时，它非常适合阅读书籍
+
 评论片段：... 对她的上瘾了！我们的儿子非常喜欢它，在没有光线时，它非常适合阅读书籍。音效惊人，但我建议使用好的耳机...
 
 很好，我们现在有了一个针对 Amazon 产品评论的端到端 QA 系统！这是一个好的开始，但请注意，第二个和第三个答案更接近问题实际所问的内容。为了做得更好，我们需要一些指标来量化检索器和阅读器的性能。接下来我们将看看这一点。
 
-### 改进我们的 QA 管道
+## 改进我们的 QA 管道
 
 尽管最近关于 QA 的大部分研究都集中在改进阅读理解模型上，但在实践中，如果检索器一开始找不到相关文档，那么你的阅读器有多好都无关紧要！特别是，检索器为整个 QA 系统的性能设定了上限，因此确保它做得很好很重要。考虑到这一点，让我们首先介绍一些常见的指标来评估检索器，以便我们可以比较稀疏和密集表示的性能。
 
-#### 评估检索器
+### 评估检索器
 
 评估检索器的一个常见指标是 *召回率*，它衡量检索到的所有相关文档的比例。在此上下文中，“相关”仅指答案是否存在于文本段落中，因此给定一组问题，我们可以通过计算答案出现在检索器返回的前 *k* 个文档中的次数来计算召回率。
 
 在 Haystack 中，有两种评估检索器的方法：
 
-- 使用检索器内置的 eval() 方法。这可以用于开放域和封闭域 QA，但不适用于像 SubjQA 这样的数据集，其中每个文档与单个产品配对，并且我们需要为每个查询按产品 ID 进行过滤。
-- 构建一个自定义管道，将检索器与 EvalRetriever 类组合在一起。这可以实现自定义指标和查询流。
+- 使用检索器内置的`eval()`方法。这可以用于开放域和封闭域 QA，但不适用于像 SubjQA 这样的数据集，其中每个文档与单个产品配对，并且我们需要为每个查询按产品 ID 进行过滤。
+
+- 构建一个自定义管道，将检索器与`EvalRetriever`类组合在一起。这可以实现自定义指标和查询流。
 
 与召回率互补的一个指标是 *平均精度均值* (mAP)，它奖励能够将正确答案在文档排名中放置得更高的检索器。
 
-由于我们需要评估每个产品的召回率，然后跨所有产品进行聚合，我们将选择第二种方法。管道图中的每个节点代表一个类，该类通过 run() 方法接受一些输入并产生一些输出：
+由于我们需要评估每个产品的召回率，然后跨所有产品进行聚合，我们将选择第二种方法。管道图中的每个节点代表一个类，该类通过`run()`方法接受一些输入并产生一些输出：
 
 ```python
 class PipelineNode:
@@ -5196,9 +5422,9 @@ class PipelineNode:
         return (outputs, "outgoing_edge_name")
 ```
 
-这里 kwargs 对应于图中前一个节点的输出，在 run() 方法内进行操作，返回一个包含下一个节点输出的元组，以及传出边的名称。唯一其他的要求是包含一个 outgoing_edges 属性，该属性指示节点的输出数量（在大多数情况下 outgoing_edges=1，除非你的管道中有根据某些标准路由输入的分支）。
+这里`kwargs`对应于图中前一个节点的输出，在`run()`方法内进行操作，返回一个包含下一个节点输出的元组，以及传出边的名称。唯一其他的要求是包含一个`outgoing_edges`属性，该属性指示节点的输出数量（在大多数情况下`outgoing_edges=1`，除非你的管道中有根据某些标准路由输入的分支）。
 
-在我们的案例中，我们需要一个节点来评估检索器，因此我们将使用 EvalRetriever 类，其 run() 方法跟踪哪些文档包含与真实答案匹配的答案。使用这个类，我们可以通过在代表检索器本身的节点之后添加评估节点来构建管道图：
+在我们的案例中，我们需要一个节点来评估检索器，因此我们将使用`EvalRetriever`类，其`run()`方法跟踪哪些文档包含与真实答案匹配的答案。使用这个类，我们可以通过在代表检索器本身的节点之后添加评估节点来构建管道图：
 
 ```python
 from haystack.pipeline import Pipeline
@@ -5210,9 +5436,19 @@ class EvalRetrieverPipeline:
         self.eval_retriever = EvalDocuments()
         pipe = Pipeline()
         pipe.add_node(component=self.retriever, name="ESRetriever",
+                      inputs=["Query"])
+        pipe.add_node(component=self.eval_retriever, name="EvalRetriever",
+                      inputs=["ESRetriever"])
+        self.pipeline = pipe
+
+pipe = EvalRetrieverPipeline(es_retriever)
 ```
 
-#### 密集段落检索
+请注意，每个节点都被赋予一个名称和一个输入列表。在大多数情况下，每个节点只有一个出边，所以我们只需要在`inputs`中包含前一个节点的名称。
+
+现在我们有了评估管道，我们需要传递一些查询及其相应的答案。为此，我们将答案添加到文档存储上的一个专用标签索引中。Haystack 提供了一个`Label`对象，它以标准化的方式表示答案跨度及其元数据。为了填充标签索引，我们将首先通过遍历测试集中的每个问题并提取匹配的答案和额外的元数据来创建一个`Label`对象列表：
+
+### 密集段落检索
 
 我们已经看到，当稀疏检索器返回 $k = 10$ 个文档时，我们几乎能获得完美的召回率，但我们能否在更小的 $k$ 值下做得更好？这样做的好处在于，我们可以向阅读器传递更少的文档，从而降低问答管道的整体延迟。像 BM25 这样的稀疏检索器的一个众所周知的局限性是，如果用户查询包含与评论不完全匹配的术语，它们可能无法捕获相关文档。一个有前景的替代方案是使用密集嵌入来表示问题和文档，而当前最先进的架构被称为 *密集段落检索* (DPR)。<sup>14</sup> DPR 背后的主要思想是使用两个 BERT 模型作为问题和段落的编码器。如图 7-10 所示，这些编码器将输入文本映射到 [CLS] 标记的 $d$ 维向量表示。
 
@@ -5233,23 +5469,17 @@ dpr_retriever = DensePassageRetriever(document_store=document_store,
     embed_title=False)
 ```
 
-这里我们还设置了 embed_title=False，因为连接文档的标题（即 item_id）不会提供任何额外信息，因为我们是按产品进行过滤的。一旦我们初始化了密集检索器，下一步就是遍历 Elasticsearch 索引中的所有已索引文档，并应用编码器来更新嵌入表示。这可以按如下方式完成：
+这里我们还设置了`embed_title=False`，因为连接文档的标题（即`item_id`）不会提供任何额外信息，因为我们是按产品进行过滤的。一旦我们初始化了密集检索器，下一步就是遍历 Elasticsearch 索引中的所有已索引文档，并应用编码器来更新嵌入表示。这可以按如下方式完成：
 
 ```python
 document_store.update_embeddings(retriever=dpr_retriever)
-
-
-inputs=["Query"])
-pipe.add_node(component=self.eval_retriever, name="EvalRetriever",
-              inputs=["ESRetriever"])
-self.pipeline = pipe
-
-pipe = EvalRetrieverPipeline(es_retriever)
 ```
 
-请注意，每个节点都被赋予一个名称和一个输入列表。在大多数情况下，每个节点只有一个出边，所以我们只需要在 inputs 中包含前一个节点的名称。
 
-现在我们有了评估管道，我们需要传递一些查询及其相应的答案。为此，我们将答案添加到文档存储上的一个专用标签索引中。Haystack 提供了一个 Label 对象，它以标准化的方式表示答案跨度及其元数据。为了填充标签索引，我们将首先通过遍历测试集中的每个问题并提取匹配的答案和额外的元数据来创建一个 Label 对象列表：
+
+# 构建评估数据集
+
+首先，我们从`haystack`导入`Label`类，并遍历测试集中的每一行，为每个问题创建相应的标签。对于有答案的问题，我们为每个答案创建一个标签；对于没有答案的问题，我们创建一个`no_answer=True`的标签。
 
 ```python
 from haystack import Label
@@ -5281,11 +5511,11 @@ for i, row in dfs["test"].iterrows():
 print(labels[0])
 ```
 
-```
+```python
 {'id': 'e28f5e62-85e8-41b2-8a34-fbff63b7a466', 'created_at': None, 'updated_at': None, 'question': 'What is the tonal balance of these headphones?', 'answer': 'I have been a headphone fanatic for thirty years', 'is_correct_answer': True, 'is_correct_document': True, 'origin': 'd0781d13200014aa25860e44da9d5ea7', 'document_id': None, 'offset_start_in_doc': None, 'no_answer': False, 'model_id': None, 'meta': {'item_id': 'B00001WRSJ', 'question_id': 'd0781d13200014aa25860e44da9d5ea7'}}
 ```
 
-我们可以看到问题-答案对，以及一个包含唯一问题 ID 的 origin 字段，这样我们就可以按问题过滤文档存储。我们还将产品 ID 添加到了 meta 字段中，以便我们可以按产品过滤标签。现在我们有了标签，我们可以按如下方式将它们写入 Elasticsearch 上的标签索引：
+我们可以看到问题-答案对，以及一个包含唯一问题 ID 的`origin`字段，这样我们就可以按问题过滤文档存储。我们还将产品 ID 添加到了`meta`字段中，以便我们可以按产品过滤标签。现在我们有了标签，我们可以按如下方式将它们写入 Elasticsearch 上的标签索引：
 
 ```python
 document_store.write_labels(labels, index="label")
@@ -5294,7 +5524,7 @@ print(f"""Loaded {document_store.get_label_count(index="label")} \nquestion-answ
 Loaded 358 question-answer pairs
 ```
 
-接下来，我们需要建立问题 ID 和相应答案之间的映射，以便传递给管道。要获取所有标签，我们可以使用文档存储的 get_all_labels_aggregated() 方法，该方法将聚合与唯一 ID 关联的所有问题-答案对。此方法返回一个 MultiLabel 对象列表，但在我们的例子中，由于我们按问题 ID 过滤，我们只得到一个元素。我们可以按如下方式构建聚合标签列表：
+接下来，我们需要建立问题 ID 和相应答案之间的映射，以便传递给管道。要获取所有标签，我们可以使用文档存储的`get_all_labels_aggregated()`方法，该方法将聚合与唯一 ID 关联的所有问题-答案对。此方法返回一个`MultiLabel`对象列表，但在我们的例子中，由于我们按问题 ID 过滤，我们只得到一个元素。我们可以按如下方式构建聚合标签列表：
 
 ```python
 labels_agg = document_store.get_all_labels_aggregated(
@@ -5307,7 +5537,7 @@ print(len(labels_agg))
 330
 ```
 
-通过查看其中一个标签，我们可以看到与给定问题相关的所有答案都聚合在一个 multiple_answers 字段中：
+通过查看其中一个标签，我们可以看到与给定问题相关的所有答案都聚合在一个`multiple_answers`字段中：
 
 ```python
 print(labels_agg[109])
@@ -5315,7 +5545,7 @@ print(labels_agg[109])
 {'question': 'How does the fan work?', 'multiple_answers': ['the fan is really really good', "the fan itself isn't super loud. There is an adjustable dial to change fan speed"], 'is_correct_answer': True, 'is_correct_document': True, 'origin': '5a9b7616541f700f103d21f8ad41bc4b', 'multiple_document_ids': [None, None], 'multiple_offset_start_in_docs': [None, None], 'no_answer': False, 'model_id': None, 'meta': {'item_id': 'B002MU1ZRS'}}
 ```
 
-我们现在拥有了评估检索器的所有要素，因此让我们定义一个函数，将每个产品关联的每个问题-答案对馈送到评估管道中，并在我们的 pipe 对象中跟踪正确的检索：
+我们现在拥有了评估检索器的所有要素，因此让我们定义一个函数，将每个产品关联的每个问题-答案对馈送到评估管道中，并在我们的`pipe`对象中跟踪正确的检索：
 
 ```python
 def run_pipeline(pipeline, top_k_retriever=10, top_k_reader=4):
@@ -5335,7 +5565,7 @@ print(f"Recall@3: {pipe.eval_retriever.recall:.2f}")
 Recall@3: 0.95
 ```
 
-太好了，它有效！请注意，我们为 top_k_retriever 选择了一个特定的值来指定要检索的文档数量。通常，增加此参数将提高召回率，但代价是向阅读器提供更多文档并减慢端到端管道的速度。为了指导我们选择哪个值，我们将创建一个函数，循环遍历多个 k 值，并计算整个测试集上每个 k 的召回率：
+太好了，它有效！请注意，我们为`top_k_retriever`选择了一个特定的值来指定要检索的文档数量。通常，增加此参数将提高召回率，但代价是向阅读器提供更多文档并减慢端到端管道的速度。为了指导我们选择哪个值，我们将创建一个函数，循环遍历多个 k 值，并计算整个测试集上每个 k 的召回率：
 
 ```python
 def evaluate_retriever(retriever, topk_values = [1,3,5,10,20]):
@@ -5394,14 +5624,16 @@ plot_retriever_eval([es_topk_df, dpr_topk_df], ["BM25", "DPR"])
 
 既然我们已经探讨了检索器的评估，接下来让我们转向评估阅读器。
 
-#### 评估阅读器
+# 评估阅读器
 
 在抽取式问答中，评估阅读器主要使用两个指标：
 
-*精确匹配（EM）*
+**精确匹配（EM）**
+
 一个二元指标，如果预测答案和真实答案的字符完全匹配，则EM = 1，否则EM = 0。如果期望没有答案，而模型预测了任何文本，则模型得分为EM = 0。
 
-*$F_1$分数*
+**$F_1$分数**
+
 衡量精确率和召回率的调和平均值。
 
 让我们通过从FARM导入一些辅助函数并将其应用于一个简单示例，来看看这些指标是如何工作的：
@@ -5433,7 +5665,7 @@ print(f"F1: {compute_f1(label, pred)}")
 
 通常，每个问题有多个有效答案，因此这些指标是针对评估集中的每个问题-答案对计算的，并从所有可能的答案中选择最佳分数。模型的整体EM和$F_1$分数是通过对每个问题-答案对的单独分数取平均值获得的。
 
-为了评估阅读器，我们将创建一个包含两个节点的新管道：一个阅读器节点和一个用于评估阅读器的节点。我们将使用EvalReader类，它接收阅读器的预测并计算相应的EM和$F_1$分数。为了与SQuAD评估进行比较，我们将使用存储在EvalAnswers中的top_1_em和top_1_f1指标来获取每个查询的最佳答案：
+为了评估阅读器，我们将创建一个包含两个节点的新管道：一个阅读器节点和一个用于评估阅读器的节点。我们将使用`EvalReader`类，它接收阅读器的预测并计算相应的EM和$F_1$分数。为了与SQuAD评估进行比较，我们将使用存储在`EvalAnswers`中的`top_1_em`和`top_1_f1`指标来获取每个查询的最佳答案：
 
 ```python
 from haystack.eval import EvalAnswers
@@ -5456,7 +5688,7 @@ reader_eval = {}
 reader_eval["Fine-tune on SQuAD"] = evaluate_reader(reader)
 ```
 
-注意我们指定了skip_incorrect_retrieval=False。这是为了确保检索器始终将上下文传递给阅读器（如SQuAD评估中那样）。现在我们已经让每个问题都通过了阅读器，让我们打印分数：
+注意我们指定了`skip_incorrect_retrieval=False`。这是为了确保检索器始终将上下文传递给阅读器（如SQuAD评估中那样）。现在我们已经让每个问题都通过了阅读器，让我们打印分数：
 
 ```python
 def plot_reader_eval(reader_eval):
@@ -5474,9 +5706,9 @@ plot_reader_eval(reader_eval)
 
 好的，看起来微调后的模型在SubjQA上的表现明显比在SQuAD 2.0上差，在SQuAD 2.0上MiniLM的EM和$F_1$分数分别为76.1和79.5。性能下降的一个原因是客户评论与生成SQuAD 2.0数据集的维基百科文章有很大不同，而且他们使用的语言通常是非正式的。另一个因素可能是我们数据集固有的主观性，其中问题和答案都与维基百科中包含的事实信息不同。让我们看看如何通过领域适应在数据集上微调模型以获得更好的结果。
 
-### 领域适应
+# 领域适应
 
-尽管在SQuAD上微调的模型通常能很好地泛化到其他领域，但我们已经看到，对于SubjQA，我们模型的EM和$F_1$分数比SQuAD差很多。这种泛化失败也在其他抽取式QA数据集中被观察到，并被理解为transformer模型特别容易过拟合到SQuAD的证据。$^{15}$ 改进阅读器最直接的方法是在SubjQA训练集上进一步微调我们的MiniLM模型。FARMReader有一个为此目的设计的`train()`方法，并期望数据采用SQuAD JSON格式，其中所有问题-答案对按项目分组，如图7-11所示。
+尽管在SQuAD上微调的模型通常能很好地泛化到其他领域，但我们已经看到，对于SubjQA，我们模型的EM和$F_1$分数比SQuAD差很多。这种泛化失败也在其他抽取式QA数据集中被观察到，并被理解为transformer模型特别容易过拟合到SQuAD的证据。$^{15}$ 改进阅读器最直接的方法是在SubjQA训练集上进一步微调我们的MiniLM模型。`FARMReader`有一个为此目的设计的`train()`方法，并期望数据采用SQuAD JSON格式，其中所有问题-答案对按项目分组，如图7-11所示。
 
 > 15 D. Yogatama et al., "Learning and Evaluating General Linguistic Intelligence", (2019).
 
@@ -5484,7 +5716,15 @@ plot_reader_eval(reader_eval)
 
 图7-11. SQuAD JSON格式的可视化
 
-这是一个相当复杂的数据格式，因此我们需要一些函数和一些Pandas技巧来帮助我们进行转换。我们需要做的第一件事是实现一个函数，该函数可以为每个产品ID创建相关的段落数组。该数组中的每个元素包含一个上下文（即评论）和一个包含问题-答案对的qas数组。以下是构建段落数组的函数：
+这是一个相当复杂的数据格式，因此我们需要一些函数和一些Pandas技巧来帮助我们进行转换。我们需要做的第一件事是实现一个函数，该函数可以为每个产品ID创建相关的段落数组。该数组中的每个元素包含一个上下文（即评论）和一个包含问题-答案对的`qas`数组。以下是构建段落数组的函数：
+
+
+
+# 构建问答系统
+
+## 将数据转换为 SQuAD 格式
+
+首先，我们定义一个函数 `create_paragraphs()`，它将 DataFrame 中的每个产品评论转换为 SQuAD 格式所需的段落结构。
 
 ```python
 def create_paragraphs(df):
@@ -5519,7 +5759,7 @@ def create_paragraphs(df):
     return paragraphs
 ```
 
-现在，当我们将其应用于与单个产品ID关联的DataFrame的行时，我们得到SQuAD格式：
+现在，当我们将其应用于与单个产品ID关联的 DataFrame 的行时，我们得到 SQuAD 格式：
 
 ```python
 product = dfs["train"].query("title == 'B00001P4ZH'")
@@ -5543,172 +5783,196 @@ create_paragraphs(product)
 #   'context': "I have had many sub-$100 headphones ..."}]
 ```
 
-最后一步是将此函数应用于每个分割的DataFrame中的每个产品ID。以下`convert_to_squad()`函数完成了这个技巧，并将结果存储在*electronics-{split}.json*文件中：
+最后一步是将此函数应用于每个分割的 DataFrame 中的每个产品 ID。以下 `convert_to_squad()` 函数完成了这个技巧，并将结果存储在 `electronics-{split}.json` 文件中：
 
 ```python
 import json
 
 def convert_to_squad(dfs):
     for split, df in dfs.items():
-```
-
-subjqa_data = {}
-# 为每个产品ID创建`paragraphs`
-groups = (df.groupby("title").apply(create_paragraphs)
-    .to_frame(name="paragraphs").reset_index())
-subjqa_data["data"] = groups.to_dict(orient="records")
-# 将结果保存到磁盘
-with open(f"electronics-{split}.json", "w+", encoding="utf-8") as f:
-    json.dump(subjqa_data, f)
+        subjqa_data = {}
+        # 为每个产品ID创建`paragraphs`
+        groups = (df.groupby("title").apply(create_paragraphs)
+            .to_frame(name="paragraphs").reset_index())
+        subjqa_data["data"] = groups.to_dict(orient="records")
+        # 将结果保存到磁盘
+        with open(f"electronics-{split}.json", "w+", encoding="utf-8") as f:
+            json.dump(subjqa_data, f)
 
 convert_to_squad(dfs)
+```
 
 现在我们已经将数据集划分成了正确的格式，接下来通过指定训练集和验证集的位置，以及微调模型的保存位置，来微调我们的阅读器：
 
+```python
 train_filename = "electronics-train.json"
 dev_filename = "electronics-validation.json"
 
 reader.train(data_dir=".", use_gpu=True, n_epochs=1, batch_size=16,
               train_filename=train_filename, dev_filename=dev_filename)
+```
 
 阅读器微调完成后，让我们将其在测试集上的性能与基线模型进行比较：
 
+```python
 reader_eval["Fine-tune on SQuAD + SubjQA"] = evaluate_reader(reader)
 plot_reader_eval(reader_eval)
+```
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_225_0.png)
 
-哇，领域自适应使我们的EM分数提高了六倍，F1分数更是翻了一倍多！此时，你可能会想，为什么我们不直接在SubjQA训练集上微调一个预训练语言模型呢？一个原因是SubjQA只有1,295个训练样本，而SQuAD有超过100,000个，因此我们可能会遇到过拟合的问题。尽管如此，让我们看看朴素微调会产生什么结果。为了公平比较，我们将使用与在SQuAD上微调基线模型相同的语言模型。和之前一样，我们将使用FARMReader加载模型：
+哇，领域自适应使我们的 EM 分数提高了六倍，F1 分数更是翻了一倍多！此时，你可能会想，为什么我们不直接在 SubjQA 训练集上微调一个预训练语言模型呢？一个原因是 SubjQA 只有 1,295 个训练样本，而 SQuAD 有超过 100,000 个，因此我们可能会遇到过拟合的问题。尽管如此，让我们看看朴素微调会产生什么结果。为了公平比较，我们将使用与在 SQuAD 上微调基线模型相同的语言模型。和之前一样，我们将使用 `FARMReader` 加载模型：
 
+```python
 minilm_ckpt = "microsoft/MiniLM-L12-H384-uncased"
 minilm_reader = FARMReader(model_name_or_path=minilm_ckpt, progress_bar=False,
                            max_seq_len=max_seq_length, doc_stride=doc_stride,
                            return_no_answer=True)
+```
 
-接下来，我们进行一个epoch的微调：
+接下来，我们进行一个 epoch 的微调：
 
+```python
 minilm_reader.train(data_dir=".", use_gpu=True, n_epochs=1, batch_size=16,
                     train_filename=train_filename, dev_filename=dev_filename)
+```
 
 并在测试集上进行评估：
 
+```python
 reader_eval["Fine-tune on SubjQA"] = evaluate_reader(minilm_reader)
 plot_reader_eval(reader_eval)
+```
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_226_0.png)
 
-我们可以看到，直接在SubjQA上微调语言模型的性能，远不如在SQuAD和SubjQA上微调的效果。
+我们可以看到，直接在 SubjQA 上微调语言模型的性能，远不如在 SQuAD 和 SubjQA 上微调的效果。
 
-> ![Scorpion icon](icon.png) 在处理小数据集时，评估Transformer模型的最佳实践是使用交叉验证，因为它们容易过拟合。你可以在FARM仓库中找到如何对SQuAD格式的数据集进行交叉验证的示例。
+> **注意**：在处理小数据集时，评估 Transformer 模型的最佳实践是使用交叉验证，因为它们容易过拟合。你可以在 FARM 仓库中找到如何对 SQuAD 格式的数据集进行交叉验证的示例。
 
-### 评估整个问答管道
+## 评估整个问答管道
 
-既然我们已经了解了如何单独评估阅读器和检索器组件，现在让我们将它们结合起来，衡量整个管道的整体性能。为此，我们需要为阅读器及其评估添加节点来增强我们的检索器管道。我们看到在 $k = 10$ 时几乎达到了完美的召回率，因此我们可以固定这个值，并评估这对阅读器性能的影响（因为与SQuAD风格的评估相比，它现在每个查询会接收多个上下文）：
+既然我们已经了解了如何单独评估阅读器和检索器组件，现在让我们将它们结合起来，衡量整个管道的整体性能。为此，我们需要为阅读器及其评估添加节点来增强我们的检索器管道。我们看到在 `k = 10` 时几乎达到了完美的召回率，因此我们可以固定这个值，并评估这对阅读器性能的影响（因为与 SQuAD 风格的评估相比，它现在每个查询会接收多个上下文）：
 
+```python
 # 初始化检索器管道
 pipe = EvalRetrieverPipeline(es_retriever)
+
 # 为阅读器添加节点
 eval_reader = EvalAnswers()
 pipe.pipeline.add_node(component=reader, name="QAReader",
                       inputs=["EvalRetriever"])
 pipe.pipeline.add_node(component=eval_reader, name="EvalReader",
                       inputs=["QAReader"])
+
 # 评估！
 run_pipeline(pipe)
+
 # 从阅读器中提取指标
 reader_eval["QA Pipeline (top-1)"] = {
     k:v for k,v in eval_reader.__dict__.items()
     if k in ["top_1_em", "top_1_f1"]}
+```
 
-然后，我们可以比较模型在检索器返回的文档中预测答案的top-1 EM和 $F_1$ 分数，如图7-12所示。
+然后，我们可以比较模型在检索器返回的文档中预测答案的 top-1 EM 和 `F1` 分数，如图 7-12 所示。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_227_0.png)
 
-图7-12. 阅读器与整个问答管道的EM和 $F_1$ 分数比较
+**图 7-12. 阅读器与整个问答管道的 EM 和 `F1` 分数比较**
 
-从这个图中，我们可以看到检索器对整体性能的影响。特别是，与SQuAD风格评估中匹配问题-上下文对相比，整体性能有所下降。这可以通过增加阅读器允许预测的可能答案数量来规避。
+从这个图中，我们可以看到检索器对整体性能的影响。特别是，与 SQuAD 风格评估中匹配问题-上下文对相比，整体性能有所下降。这可以通过增加阅读器允许预测的可能答案数量来规避。
 
 到目前为止，我们只从上下文中提取答案片段，但通常情况下，答案的零散部分可能分散在整个文档中，我们希望我们的模型能将这些片段综合成一个连贯的答案。让我们看看如何使用生成式问答来完成这项任务。
 
-### 超越抽取式问答
+## 超越抽取式问答
 
 除了从文档中提取文本片段作为答案外，一个有趣的替代方案是使用预训练语言模型生成答案。这种方法通常被称为*抽象式*或*生成式*问答，它有可能产生措辞更好的答案，综合多个段落的证据。尽管不如抽取式问答成熟，但这是一个快速发展的研究领域，因此当你读到这篇文章时，这些方法很可能已经在工业界被广泛采用！在本节中，我们将简要介绍当前最先进的技术：*检索增强生成（RAG）*。¹⁶
 
-RAG扩展了我们在本章中看到的经典检索器-阅读器架构，将阅读器替换为*生成器*，并使用DPR作为检索器。生成器是一个预训练的序列到序列Transformer模型，如T5或BART，它接收来自DPR的文档潜在向量，然后根据查询和这些文档迭代地生成答案。由于DPR和生成器都是可微分的，整个过程可以端到端地进行微调，如图7-13所示。
+RAG 扩展了我们在本章中看到的经典检索器-阅读器架构，将阅读器替换为*生成器*，并使用 DPR 作为检索器。生成器是一个预训练的序列到序列 Transformer 模型，如 T5 或 BART，它接收来自 DPR 的文档潜在向量，然后根据查询和这些文档迭代地生成答案。由于 DPR 和生成器都是可微分的，整个过程可以端到端地进行微调，如图 7-13 所示。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_228_0.png)
 
-为了展示RAG的实际应用，我们将使用之前的DPRetriever，因此我们只需要实例化一个生成器。有两种类型的RAG模型可供选择：
+为了展示 RAG 的实际应用，我们将使用之前的 `DPRetriever`，因此我们只需要实例化一个生成器。有两种类型的 RAG 模型可供选择：
 
-#### RAG-Sequence
+### RAG-Sequence
 
-使用相同的检索文档来生成完整的答案。具体来说，检索器返回的top *k*个文档被输入生成器，生成器为每个文档生成一个输出序列，然后对结果进行边缘化以获得最佳答案。
+使用相同的检索文档来生成完整的答案。具体来说，检索器返回的 top *k* 个文档被输入生成器，生成器为每个文档生成一个输出序列，然后对结果进行边缘化以获得最佳答案。
 
-¹⁶ P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", (2020).
+### RAG-Token
 
-#### RAG-Token
+可以使用不同的文档来生成答案中的每个 token。这允许生成器综合多个文档的证据。
 
-可以使用不同的文档来生成答案中的每个token。这允许生成器综合多个文档的证据。
+由于 RAG-Token 模型往往比 RAG-Sequence 模型表现更好，我们将使用在 NQ 上微调过的 token 模型作为我们的生成器。在 Haystack 中实例化生成器与实例化阅读器类似，但不是指定用于上下文滑动窗口的 `max_seq_length` 和 `doc_stride` 参数，而是指定控制文本生成的超参数：
 
-由于RAG-Token模型往往比RAG-Sequence模型表现更好，我们将使用在NQ上微调过的token模型作为我们的生成器。在Haystack中实例化生成器与实例化阅读器类似，但不是指定用于上下文滑动窗口的`max_seq_length`和`doc_stride`参数，而是指定控制文本生成的超参数：
-
+```python
 from haystack.generator.transformers import RAGenerator
 
 generator = RAGenerator(model_name_or_path="facebook/rag-token-nq",
                       embed_title=False, num_beams=5)
+```
 
-这里`num_beams`指定了束搜索中使用的束数量（文本生成在第5章中有详细介绍）。与DPR检索器一样，我们不嵌入文档标题，因为我们的语料库总是按产品ID进行过滤。
+这里 `num_beams` 指定了束搜索中使用的束数量（文本生成在第 5 章中有详细介绍）。与 DPR 检索器一样，我们不嵌入文档标题，因为我们的语料库总是按产品 ID 进行过滤。
 
-接下来要做的是使用Haystack的`GenerativeQAPipeline`将检索器和生成器连接起来：
+接下来要做的是使用 Haystack 的 `GenerativeQAPipeline` 将检索器和生成器连接起来：
 
+```python
 from haystack.pipeline import GenerativeQAPipeline
 
 pipe = GenerativeQAPipeline(generator=generator, retriever=dpr_retriever)
+```
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_229_0.png)
 
-在RAG中，查询编码器和生成器是端到端训练的，而上下文编码器是冻结的。在Haystack中，`GenerativeQAPipeline`使用来自`RAGenerator`的查询编码器和来自`DensePassageRetriever`的上下文编码器。
+在 RAG 中，查询编码器和生成器是端到端训练的，而上下文编码器是冻结的。在 Haystack 中，`GenerativeQAPipeline` 使用来自 `RAGenerator` 的查询编码器和来自 `DensePassageRetriever` 的上下文编码器。
 
-现在，让我们通过输入一些关于之前提到的亚马逊Fire平板电脑的查询来试用RAG。为了简化查询，我们将编写一个简单的函数，接受查询并打印出top答案：
+现在，让我们通过输入一些关于之前提到的亚马逊 Fire 平板电脑的查询来试用 RAG。为了简化查询，我们将编写一个简单的函数，接受查询并打印出 top 答案：
 
+```python
 def generate_answers(query, top_k_generator=3):
     preds = pipe.run(query=query, top_k_generator=top_k_generator,
                      top_k_retriever=5, filters={"item_id":["B0074BW614"]})
     print(f"Question: {preds['query']} \n")
     for idx in range(top_k_generator):
         print(f"Answer {idx+1}: {preds['answers'][idx]['answer']}")
+```
 
 好的，现在我们准备好进行测试了：
 
+```python
 generate_answers(query)
-
-Question: Is it good for reading?
-
-Answer 1: the screen is absolutely beautiful
+# Question: Is it good for reading?
+# Answer 1: the screen is absolutely beautiful
+```
 
 ## 结论
 
-好了，以上就是对问答系统的快速概览，你可能还有更多问题想要解答（双关语，意指“问答”）！在本章中，我们讨论了两种问答方法（抽取式和生成式），并研究了两种不同的检索算法（BM25和DPR）。在此过程中，我们看到领域适应可以作为一种简单技术，显著提升问答系统的性能，并且我们还了解了一些最常用于评估此类系统的指标。尽管我们专注于封闭域问答（即电子产品单一领域），但本章的技术可以轻松推广到开放域场景；我们推荐阅读Cloudera出色的Fast Forward QA系列，以了解其中涉及的内容。
+好了，以上就是对问答系统的快速概览，你可能还有更多问题想要解答（双关语，意指“问答”）！在本章中，我们讨论了两种问答方法（抽取式和生成式），并研究了两种不同的检索算法（BM25 和 DPR）。在此过程中，我们看到领域适应可以作为一种简单技术，显著提升问答系统的性能，并且我们还了解了一些最常用于评估此类系统的指标。尽管我们专注于封闭域问答（即电子产品单一领域），但本章的技术可以轻松推广到开放域场景；我们推荐阅读 Cloudera 出色的 Fast Forward QA 系列，以了解其中涉及的内容。
 
-在实际环境中部署问答系统可能是一项棘手的任务，我们的经验是，其价值的很大一部分首先来自于为终端用户提供有用的搜索功能，其次是抽取式组件。在这方面，阅读器可以以新颖的方式使用，而不仅仅用于回答用户的按需查询。例如，Grid Dynamics的研究人员能够使用他们的阅读器自动提取客户目录中每个产品的优缺点。他们还展示了阅读器可以以零样本方式提取命名实体，方法是创建诸如“什么类型的相机？”之类的查询。鉴于其尚处于起步阶段且存在微妙的故障模式，我们建议在穷尽其他两种方法之后再探索生成式问答。图7-14展示了处理问答问题的这种“需求层次结构”。
+在实际环境中部署问答系统可能是一项棘手的任务，我们的经验是，其价值的很大一部分首先来自于为终端用户提供有用的搜索功能，其次是抽取式组件。在这方面，阅读器可以以新颖的方式使用，而不仅仅用于回答用户的按需查询。例如，Grid Dynamics 的研究人员能够使用他们的阅读器自动提取客户目录中每个产品的优缺点。他们还展示了阅读器可以以零样本方式提取命名实体，方法是创建诸如“什么类型的相机？”之类的查询。鉴于其尚处于起步阶段且存在微妙的故障模式，我们建议在穷尽其他两种方法之后再探索生成式问答。图 7-14 展示了处理问答问题的这种“需求层次结构”。
+
+¹⁶ P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", (2020).
+
+
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_231_0.png)
 
 图7-14. 问答需求层次结构
 
-展望未来，一个令人兴奋的研究领域是*多模态问答*，它涉及对文本、表格和图像等多种模态的问答。正如MultiModalQA基准测试¹⁷所描述的，此类系统可以使用户能够回答整合了不同模态信息的复杂问题，例如“那幅著名的手指相触的画作是何时完成的？”。另一个具有实际商业应用价值的领域是*知识图谱*问答，其中图的节点对应于现实世界中的实体，它们的关系由边定义。通过将事实编码为（*主语*，*谓语*，*宾语*）三元组，可以使用图来回答关于缺失元素的问题。关于结合Transformer和知识图谱的示例，请参阅[Haystack教程](https://haystack.deepset.ai/)。另一个有前景的方向是*自动问题生成*，作为一种利用未标记数据或数据增强进行某种形式的无监督/弱监督训练的方法。最近的两个例子包括关于可能已回答问题（PAQ）基准测试的论文，以及跨语言设置中的合成数据增强。¹⁸
+展望未来，一个令人兴奋的研究领域是*多模态问答*，它涉及对文本、表格和图像等多种模态的问答。正如`MultiModalQA`基准测试¹⁷所描述的，此类系统可以使用户能够回答整合了不同模态信息的复杂问题，例如“那幅著名的手指相触的画作是何时完成的？”。另一个具有实际商业应用价值的领域是*知识图谱*问答，其中图的节点对应于现实世界中的实体，它们的关系由边定义。通过将事实编码为（*主语*，*谓语*，*宾语*）三元组，可以使用图来回答关于缺失元素的问题。关于结合`Transformer`和知识图谱的示例，请参阅[Haystack教程](https://haystack.deepset.ai/)。另一个有前景的方向是*自动问题生成*，作为一种利用未标记数据或数据增强进行某种形式的无监督/弱监督训练的方法。最近的两个例子包括关于可能已回答问题（`PAQ`）基准测试的论文，以及跨语言设置中的合成数据增强。¹⁸
 
-在本章中，我们已经看到，为了成功地将问答模型应用于现实世界的用例，我们需要应用一些技巧，例如实现快速检索管道以进行近实时预测。尽管如此，在生产硬件上将问答模型应用于少量预选文档可能需要几秒钟。虽然这听起来可能不算什么，但想象一下，如果你必须等待几秒钟才能获得Google搜索的结果，你的体验会有多么不同——几秒钟的等待时间可能决定你基于Transformer的应用程序的命运。在下一章中，我们将探讨一些进一步加速模型预测的方法。
+在本章中，我们已经看到，为了成功地将问答模型应用于现实世界的用例，我们需要应用一些技巧，例如实现快速检索管道以进行近实时预测。尽管如此，在生产硬件上将问答模型应用于少量预选文档可能需要几秒钟。虽然这听起来可能不算什么，但想象一下，如果你必须等待几秒钟才能获得`Google`搜索的结果，你的体验会有多么不同——几秒钟的等待时间可能决定你基于`Transformer`的应用程序的命运。在下一章中，我们将探讨一些进一步加速模型预测的方法。
 
 ¹⁷ A. Talmor et al., “MultiModalQA: Complex Question Answering over Text, Tables and Images”, (2021).
+
 ¹⁸ P. Lewis et al., “PAQ: 65 Million Probably-Asked Questions and What You Can Do with Them”, (2021); A. Riabi et al., “Synthetic Data Augmentation for Zero-Shot Cross-Lingual Question Answering”, (2020).
 
 # 第8章
+
 ## 在生产环境中高效使用Transformer
 
-在前面的章节中，你已经了解了如何微调Transformer，以在广泛的任务上取得出色的结果。然而，在许多情况下，准确性（或你正在优化的任何指标）是不够的；如果你的最先进模型太慢或太大，无法满足应用程序的业务需求，那么它就不是很有用。一个显而易见的替代方案是训练一个更快、更紧凑的模型，但模型容量的减少通常伴随着性能的下降。那么，当你需要一个快速、紧凑且高度准确的模型时，你能做什么呢？
+在前面的章节中，你已经了解了如何微调`Transformer`，以在广泛的任务上取得出色的结果。然而，在许多情况下，准确性（或你正在优化的任何指标）是不够的；如果你的最先进模型太慢或太大，无法满足应用程序的业务需求，那么它就不是很有用。一个显而易见的替代方案是训练一个更快、更紧凑的模型，但模型容量的减少通常伴随着性能的下降。那么，当你需要一个快速、紧凑且高度准确的模型时，你能做什么呢？
 
-在本章中，我们将探讨四种互补的技术，可用于加速预测并减少Transformer模型的内存占用：*知识蒸馏*、*量化*、*剪枝*以及使用开放神经网络交换（ONNX）格式和ONNX Runtime（ORT）进行*图优化*。我们还将看到如何将其中一些技术结合起来，以产生显著的性能提升。例如，Roblox工程团队在其文章“[How We Scaled Bert to Serve 1+ Billion Daily Requests on CPUs](https://www.roblox.com)”中就采用了这种方法，如图8-1所示，他们发现结合知识蒸馏和量化使他们的BERT分类器的延迟和吞吐量提高了30倍以上！
+在本章中，我们将探讨四种互补的技术，可用于加速预测并减少`Transformer`模型的内存占用：*知识蒸馏*、*量化*、*剪枝*以及使用开放神经网络交换（`ONNX`）格式和`ONNX Runtime`（`ORT`）进行*图优化*。我们还将看到如何将其中一些技术结合起来，以产生显著的性能提升。例如，`Roblox`工程团队在其文章“[How We Scaled Bert to Serve 1+ Billion Daily Requests on CPUs](https://www.roblox.com)”中就采用了这种方法，如图8-1所示，他们发现结合知识蒸馏和量化使他们的`BERT`分类器的延迟和吞吐量提高了30倍以上！
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_233_0.png)
 
@@ -5726,9 +5990,9 @@ Answer 1: the screen is absolutely beautiful
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_234_0.png)
 
-作为基线，我们微调了一个BERT-base模型，在CLINC150数据集¹上达到了约94%的准确率。该数据集包括150个意图和10个领域（如银行和旅行）中的22,500个范围内查询，还包括1,200个属于oos意图类别的超出范围查询。在实践中，我们也会收集自己的内部数据集，但使用公共数据是快速迭代和生成初步结果的好方法。
+作为基线，我们微调了一个`BERT-base`模型，在`CLINC150`数据集¹上达到了约94%的准确率。该数据集包括150个意图和10个领域（如银行和旅行）中的22,500个范围内查询，还包括1,200个属于`oos`意图类别的超出范围查询。在实践中，我们也会收集自己的内部数据集，但使用公共数据是快速迭代和生成初步结果的好方法。
 
-首先，让我们从Hugging Face Hub下载我们微调好的模型，并将其包装在用于文本分类的管道中：
+首先，让我们从`Hugging Face Hub`下载我们微调好的模型，并将其包装在用于文本分类的管道中：
 
 ```python
 from transformers import pipeline
@@ -5743,16 +6007,19 @@ pipe = pipeline("text-classification", model=bert_ckpt)
 
 ### 创建性能基准
 
-与其他机器学习模型一样，在生产环境中部署Transformer模型需要在多个约束条件之间进行权衡，其中最常见的有：²
+与其他机器学习模型一样，在生产环境中部署`Transformer`模型需要在多个约束条件之间进行权衡，其中最常见的有：²
 
 **模型性能**
+
 我们的模型在反映生产数据的精心构建的测试集上表现如何？当错误成本很高（最好通过人工介入来缓解），或者我们需要对数百万个样本进行推理且模型指标的微小改进能带来整体收益的大幅提升时，这一点尤为重要。
 
 **延迟**
-我们的模型能多快地给出预测结果？我们通常在处理大量流量的实时环境中关注延迟，例如Stack Overflow需要一个分类器来快速[检测网站上的不当评论](https://stackoverflow.com/questions/57656181/how-to-detect-unwelcome-comments-on-website)。
+
+我们的模型能多快地给出预测结果？我们通常在处理大量流量的实时环境中关注延迟，例如`Stack Overflow`需要一个分类器来快速[检测网站上的不当评论](https://stackoverflow.com/questions/57656181/how-to-detect-unwelcome-comments-on-website)。
 
 **内存**
-我们如何部署像GPT-2或T5这样需要数GB磁盘存储和RAM的数十亿参数模型？内存在移动设备或边缘设备中扮演着特别重要的角色，因为模型必须在没有强大云服务器支持的情况下生成预测。
+
+我们如何部署像`GPT-2`或`T5`这样需要数GB磁盘存储和`RAM`的数十亿参数模型？内存在移动设备或边缘设备中扮演着特别重要的角色，因为模型必须在没有强大云服务器支持的情况下生成预测。
 
 未能解决这些约束可能会对应用程序的用户体验产生负面影响。更常见的是，它可能导致运行昂贵的云服务器的成本激增，而这些服务器可能只需要处理少量请求。为了探索如何通过各种压缩技术优化每个约束，让我们首先创建一个简单的基准测试，用于测量给定管道和测试集的每个指标。我们需要的框架由以下类给出：
 
@@ -5783,11 +6050,11 @@ class PerformanceBenchmark:
         return metrics
 ```
 
-> ² 正如Emmanuel Ameisen在《构建机器学习驱动的应用》（O'Reilly）中所述，业务或产品指标是*最*需要考虑的指标。毕竟，如果模型不能解决业务关心的问题，那么它有多准确都无关紧要。在本章中，我们将假设您已经定义了对应用程序重要的指标，并专注于优化模型指标。
+> ² 正如`Emmanuel Ameisen`在《构建机器学习驱动的应用》（`O'Reilly`）中所述，业务或产品指标是*最*需要考虑的指标。毕竟，如果模型不能解决业务关心的问题，那么它有多准确都无关紧要。在本章中，我们将假设您已经定义了对应用程序重要的指标，并专注于优化模型指标。
 
 我们定义了一个`optim_type`参数来跟踪本章将涵盖的不同优化技术。我们将使用`run_benchmark()`方法将所有指标收集到一个字典中，键由`optim_type`给出。
 
-现在，让我们通过计算模型在测试集上的准确率来充实这个类。首先，我们需要一些测试数据，因此让我们下载用于微调基线模型的CLINC150数据集。我们可以使用🤗 Datasets从Hub获取数据集，如下所示：
+现在，让我们通过计算模型在测试集上的准确率来充实这个类。首先，我们需要一些测试数据，因此让我们下载用于微调基线模型的`CLINC150`数据集。我们可以使用🤗 Datasets从Hub获取数据集，如下所示：
 
 ```python
 from datasets import load_dataset
@@ -5795,7 +6062,7 @@ from datasets import load_dataset
 clinc = load_dataset("clinc_oos", "plus")
 ```
 
-这里，`plus`配置指的是包含超出范围训练示例的子集。CLINC150数据集中的每个示例由`text`列中的查询及其对应的意图组成。我们将使用测试集来基准测试我们的模型，因此让我们查看数据集的一个示例：
+这里，`plus`配置指的是包含超出范围训练示例的子集。`CLINC150`数据集中的每个示例由`text`列中的查询及其对应的意图组成。我们将使用测试集来基准测试我们的模型，因此让我们查看数据集的一个示例：
 
 ```python
 sample = clinc["test"][42]
@@ -5804,7 +6071,7 @@ sample
 {'intent': 133, 'text': 'transfer $100 from my checking to saving account'}
 ```
 
-意图以ID形式提供，但我们可以通过访问数据集的`features`属性轻松获取到字符串的映射（反之亦然）：
+意图以`ID`形式提供，但我们可以通过访问数据集的`features`属性轻松获取到字符串的映射（反之亦然）：
 
 ```python
 intents = clinc["test"].features["intent"]
@@ -5813,7 +6080,7 @@ intents.int2str(sample["intent"])
 'transfer'
 ```
 
-现在我们对CLINC150数据集的内容有了基本了解，让我们实现`PerformanceBenchmark`的`compute_accuracy()`方法。由于数据集在各个意图类别上是平衡的，我们将使用准确率作为指标。我们可以使用🤗 Datasets加载此指标，如下所示：
+现在我们对`CLINC150`数据集的内容有了基本了解，让我们实现`PerformanceBenchmark`的`compute_accuracy()`方法。由于数据集在各个意图类别上是平衡的，我们将使用准确率作为指标。我们可以使用🤗 Datasets加载此指标，如下所示：
 
 ```python
 from datasets import load_metric
@@ -5821,7 +6088,7 @@ from datasets import load_metric
 accuracy_score = load_metric("accuracy")
 ```
 
-准确率指标期望预测值和参考值（即真实标签）为整数。我们可以使用管道从`text`字段中提取预测值，然后使用`intents`对象的`str2int()`方法将每个预测映射到其对应的ID。以下代码将所有预测和标签收集到列表中，然后返回数据集上的准确率。让我们也将其添加到我们的`PerformanceBenchmark`类中：
+准确率指标期望预测值和参考值（即真实标签）为整数。我们可以使用管道从`text`字段中提取预测值，然后使用`intents`对象的`str2int()`方法将每个预测映射到其对应的`ID`。以下代码将所有预测和标签收集到列表中，然后返回数据集上的准确率。让我们也将其添加到我们的`PerformanceBenchmark`类中：
 
 ```python
 def compute_accuracy(self):
@@ -5839,7 +6106,7 @@ def compute_accuracy(self):
 PerformanceBenchmark.compute_accuracy = compute_accuracy
 ```
 
-接下来，让我们使用PyTorch的`torch.save()`函数将模型序列化到磁盘，从而计算模型的大小。在底层，`torch.save()`使用Python的pickle模块，可用于保存从模型到张量再到普通Python对象的任何内容。在PyTorch中，保存模型的推荐方法是使用其`state_dict`，这是一个Python字典，将模型中的每一层映射到其可学习参数（即权重和偏置）。让我们看看基线模型的`state_dict`中存储了什么：
+接下来，让我们使用`PyTorch`的`torch.save()`函数将模型序列化到磁盘，从而计算模型的大小。在底层，`torch.save()`使用`Python`的`pickle`模块，可用于保存从模型到张量再到普通`Python`对象的任何内容。在`PyTorch`中，保存模型的推荐方法是使用其`state_dict`，这是一个`Python`字典，将模型中的每一层映射到其可学习参数（即权重和偏置）。让我们看看基线模型的`state_dict`中存储了什么：
 
 ```python
 list(pipe.model.state_dict().items())[42]
@@ -5860,13 +6127,13 @@ list(pipe.model.state_dict().items())[42]
            2.3981e-02, -4.2880e-02]]))
 ```
 
-我们可以清楚地看到，每个键/值对对应于BERT中的特定层和张量。因此，如果我们使用以下命令保存模型：
+我们可以清楚地看到，每个键/值对对应于`BERT`中的特定层和张量。因此，如果我们使用以下命令保存模型：
 
 ```python
 torch.save(pipe.model.state_dict(), "model.pt")
 ```
 
-然后我们可以使用Python `pathlib`模块中的`Path.stat()`函数获取有关底层文件的信息。特别是，`Path("model.pt").stat().st_size`将给我们模型的大小（以字节为单位）。让我们将所有这些整合到`compute_size()`函数中，并将其添加到`PerformanceBenchmark`：
+然后我们可以使用`Python` `pathlib`模块中的`Path.stat()`函数获取有关底层文件的信息。特别是，`Path("model.pt").stat().st_size`将给我们模型的大小（以字节为单位）。让我们将所有这些整合到`compute_size()`函数中，并将其添加到`PerformanceBenchmark`：
 
 ```python
 import torch
@@ -5887,9 +6154,17 @@ def compute_size(self):
 PerformanceBenchmark.compute_size = compute_size
 ```
 
-最后，让我们实现`time_pipeline()`函数，以便我们可以测量每个查询的平均延迟。对于此应用程序，延迟指的是将文本查询输入管道并从模型返回预测意图所需的时间。在底层，管道还会对文本进行分词，但这比生成预测快约一千倍，因此对整体延迟的贡献可以忽略不计。测量代码片段执行时间的一种简单方法是使用Python `time`模块中的`perf_counter()`函数。此函数比`time.time()`函数具有更好的时间分辨率，非常适合获得精确结果。
+最后，让我们实现`time_pipeline()`函数，以便我们可以测量每个查询的平均延迟。对于此应用程序，延迟指的是将文本查询输入管道并从模型返回预测意图所需的时间。在底层，管道还会对文本进行分词，但这比生成预测快约一千倍，因此对整体延迟的贡献可以忽略不计。测量代码片段执行时间的一种简单方法是使用`Python` `time`模块中的`perf_counter()`函数。此函数比`time.time()`函数具有更好的时间分辨率，非常适合获得精确结果。
 
 我们可以通过传递测试查询并计算开始和结束之间的时间差（以毫秒为单位）来使用`perf_counter()`对管道进行计时：
+
+
+
+# 性能基准测试与知识蒸馏
+
+## 测量延迟
+
+首先，我们使用以下代码测量单次流水线执行的延迟：
 
 ```python
 from time import perf_counter
@@ -5899,13 +6174,20 @@ for _ in range(3):
     _ = pipe(query)
 ```
 
+然后计算延迟：
+
+```python
 latency = perf_counter() - start_time
 print(f"Latency (ms) - {1000 * latency:.3f}")
 ```
 
+输出结果如下：
+
+```
 Latency (ms) - 85.367
 Latency (ms) - 85.241
 Latency (ms) - 87.275
+```
 
 这些结果显示延迟存在相当大的波动，表明每次运行代码时，对单次流水线执行进行计时可能会得到差异很大的结果。因此，我们将收集多次运行的延迟数据，然后利用得到的分布来计算均值和标准差，从而了解数值的离散程度。以下代码实现了我们的需求，并包含一个在执行实际计时运行前预热CPU的阶段：
 
@@ -5915,15 +6197,18 @@ import numpy as np
 def time_pipeline(self, query="What is the pin number for my account?"):
     """This overrides the PerformanceBenchmark.time_pipeline() method"""
     latencies = []
+    
     # Warmup
     for _ in range(10):
         _ = self.pipeline(query)
+    
     # Timed run
     for _ in range(100):
         start_time = perf_counter()
         _ = self.pipeline(query)
         latency = perf_counter() - start_time
         latencies.append(latency)
+    
     # Compute run statistics
     time_avg_ms = 1000 * np.mean(latencies)
     time_std_ms = 1000 * np.std(latencies)
@@ -5942,9 +6227,13 @@ pb = PerformanceBenchmark(pipe, clinc["test"])
 perf_metrics = pb.run_benchmark()
 ```
 
+输出结果：
+
+```
 Model size (MB) - 418.16
 Average latency (ms) - 54.20 +/- 1.91
 Accuracy on test set - 0.867
+```
 
 既然我们有了一个参考点，让我们来看看我们的第一种压缩技术：知识蒸馏。
 
@@ -5952,26 +6241,26 @@ Accuracy on test set - 0.867
 
 平均延迟值会因您运行的硬件类型而异。例如，通常在GPU上运行推理可以获得更好的性能，因为它支持批处理。就本章而言，重要的是模型之间延迟的相对差异。一旦我们确定了性能最佳的模型，我们就可以探索不同的后端来降低绝对延迟（如果需要的话）。
 
-### 通过知识蒸馏使模型变小
+## 通过知识蒸馏使模型变小
 
 知识蒸馏是一种通用方法，用于训练一个更小的*学生*模型来模仿一个更慢、更大但性能更好的*教师*模型的行为。该方法最初于2006年在集成模型的背景下提出，^3 后来在2015年一篇著名的论文中得到推广，该论文将该方法推广到深度神经网络，并应用于图像分类和自动语音识别。^4
 
 鉴于使用参数数量不断增加的语言模型进行预训练的趋势（截至撰写本文时，最大的模型拥有超过一万亿个参数），^5 知识蒸馏也已成为压缩这些巨大模型并使其更适合构建实际应用的流行策略。
 
-#### 用于微调的知识蒸馏
+### 用于微调的知识蒸馏
 
-那么，在训练过程中，知识实际上是如何从教师“蒸馏”或转移给学生的呢？对于像微调这样的监督任务，主要思想是用教师提供的“软概率”分布来增强真实标签，这些软概率为学生提供了互补的学习信息。例如，如果我们的BERT-base分类器为多个意图分配了高概率，那么这可能表明这些意图在特征空间中彼此接近。通过训练学生模仿这些概率，目标是蒸馏出教师学到的一些“暗知识”^6——即仅从标签中无法获得的知识。
+那么，在训练过程中，知识实际上是如何从教师"蒸馏"或转移给学生的呢？对于像微调这样的监督任务，主要思想是用教师提供的"软概率"分布来增强真实标签，这些软概率为学生提供了互补的学习信息。例如，如果我们的BERT-base分类器为多个意图分配了高概率，那么这可能表明这些意图在特征空间中彼此接近。通过训练学生模仿这些概率，目标是蒸馏出教师学到的一些"暗知识"^6——即仅从标签中无法获得的知识。
 
-^3 C. Buciluă et al., “Model Compression,” *Proceedings of the 12th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (August 2006): 535–541, [https://doi.org/10.1145/1150402.1150464](https://doi.org/10.1145/1150402.1150464).
-^4 G. Hinton, O. Vinyals, and J. Dean, “Distilling the Knowledge in a Neural Network”, (2015).
-^5 W. Fedus, B. Zoph, and N. Shazeer, “Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity”, (2021).
+^3 C. Buciluă et al., "Model Compression," *Proceedings of the 12th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (August 2006): 535–541, [https://doi.org/10.1145/1150402.1150464](https://doi.org/10.1145/1150402.1150464).
+^4 G. Hinton, O. Vinyals, and J. Dean, "Distilling the Knowledge in a Neural Network", (2015).
+^5 W. Fedus, B. Zoph, and N. Shazeer, "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity", (2021).
 ^6 Geoff Hinton在一次演讲中创造了这个术语，指的是软化概率揭示了教师的隐藏知识这一观察结果。
 
 从数学上讲，其工作原理如下。假设我们将输入序列$x$输入给教师，生成一个logits向量$\mathbf{z}(x) = [z_1(x), ..., z_N(x)]$。我们可以通过应用softmax函数将这些logits转换为概率：
 
 $$\frac{\exp(z_i(x))}{\sum_j \exp(z_j(x))}$$
 
-但这并不完全是我们想要的，因为在许多情况下，教师会为一个类别分配高概率，而所有其他类别的概率都接近于零。当这种情况发生时，教师除了真实标签外没有提供太多额外信息，因此我们通过在应用softmax之前使用温度超参数$T$缩放logits来“软化”概率：7
+但这并不完全是我们想要的，因为在许多情况下，教师会为一个类别分配高概率，而所有其他类别的概率都接近于零。当这种情况发生时，教师除了真实标签外没有提供太多额外信息，因此我们通过在应用softmax之前使用温度超参数$T$缩放logits来"软化"概率：7
 
 $$p_i(x) = \frac{\exp(z_i(x)/T)}{\sum_j \exp(z_j(x)/T)}$$
 
@@ -5997,7 +6286,7 @@ $$L_{student} = \alpha L_{CE} + (1 - \alpha) L_{KD}$$
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_242_0.png)
 
-#### 用于预训练的知识蒸馏
+### 用于预训练的知识蒸馏
 
 知识蒸馏也可以在预训练期间使用，以创建一个通用的学生模型，该模型随后可以在下游任务上进行微调。在这种情况下，教师是一个像BERT这样的预训练语言模型，它将其关于掩码语言建模的知识转移给学生。例如，在DistilBERT论文中，^8 掩码语言建模损失$L_{mlm}$被知识蒸馏项和一个余弦嵌入损失$L_{cos} = 1 - \cos(h_s, h_t)$所增强，以对齐教师和学生隐藏状态向量的方向：
 
@@ -6005,7 +6294,7 @@ $$L_{\text{DistilBERT}} = \alpha L_{mlm} + \beta L_{KD} + \gamma L_{cos}$$
 
 既然我们已经有了一个微调过的BERT-base模型，让我们看看如何使用知识蒸馏来微调一个更小、更快的模型。为此，我们需要一种方法来用$L_{KD}$项增强交叉熵损失。幸运的是，我们可以通过创建自己的训练器来实现这一点！
 
-#### 创建知识蒸馏训练器
+### 创建知识蒸馏训练器
 
 要实现知识蒸馏，我们需要向`Trainer`基类添加一些内容：
 
@@ -6025,7 +6314,7 @@ class DistillationTrainingArguments(TrainingArguments):
         self.temperature = temperature
 ```
 
-对于训练器本身，我们需要一个新的损失函数。实现这一点的方法是通过继承Trainer类并重写`compute_loss()`方法，以包含知识蒸馏损失项$L_{KD}$。
+对于训练器本身，我们需要一个新的损失函数。实现这一点的方法是通过继承`Trainer`类并重写`compute_loss()`方法，以包含知识蒸馏损失项$L_{KD}$。
 
 ```python
 import torch.nn as nn
@@ -6036,21 +6325,24 @@ class DistillationTrainer(Trainer):
     def __init__(self, *args, teacher_model=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.teacher_model = teacher_model
-
+    
     def compute_loss(self, model, inputs, return_outputs=False):
         outputs_stu = model(**inputs)
         # Extract cross-entropy loss and logits from student
         loss_ce = outputs_stu.loss
         logits_stu = outputs_stu.logits
+        
         # Extract logits from teacher
         with torch.no_grad():
             outputs_tea = self.teacher_model(**inputs)
             logits_tea = outputs_tea.logits
+        
         # Soften probabilities and compute distillation loss
         loss_fct = nn.KLDivLoss(reduction="batchmean")
         loss_kd = self.args.temperature ** 2 * loss_fct(
             F.log_softmax(logits_stu / self.args.temperature, dim=-1),
             F.softmax(logits_tea / self.args.temperature, dim=-1))
+        
         # Return weighted student loss
         loss = self.args.alpha * loss_ce + (1. - self.args.alpha) * loss_kd
         return (loss, outputs_stu) if return_outputs else loss
@@ -6060,7 +6352,7 @@ class DistillationTrainer(Trainer):
 
 你也可以使用🤗 Transformers库的Keras API来执行知识蒸馏。为此，你需要实现一个自定义的`Distiller`类，该类重写`tf.keras.Model()`的`train_step()`、`test_step()`和`compile()`方法。具体实现示例请参阅Keras文档。
 
-#### 选择一个好的学生模型初始化
+### 选择一个好的学生模型初始化
 
 现在我们有了自定义的训练器，你可能遇到的第一个问题是：我们应该为学生选择哪个预训练语言模型？通常，我们应该为学生选择一个更小的模型，以减少延迟和内存占用。文献中一个很好的经验法则是，当教师和学生属于相同的*模型类型*时，知识蒸馏效果最佳。$^9$ 一个可能的原因是，不同的模型类型（例如BERT和RoBERTa）可能具有不同的输出嵌入空间，这阻碍了学生模仿教师的能力。在我们的案例研究中，教师是BERT，因此DistilBERT是初始化学生的自然候选者，因为它减少了40%的参数，并且已被证明在下游任务上能取得强劲的结果。
 
@@ -6079,28 +6371,31 @@ clinc_enc = clinc.map(tokenize_text, batched=True, remove_columns=["text"])
 clinc_enc = clinc_enc.rename_column("intent", "labels")
 ```
 
-这里我们移除了text列，因为不再需要它，并且还将intent列重命名为labels，以便训练器可以自动检测。$^{10}$
+这里我们移除了`text`列，因为不再需要它，并且还将`intent`列重命名为`labels`，以便训练器可以自动检测。$^{10}$
 
 现在我们已经处理了文本，接下来需要为我们的`DistillationTrainer`定义超参数和`compute_metrics()`函数。我们还将把所有模型推送到Hugging Face Hub，因此让我们先登录账户：
 
 ```python
 from huggingface_hub import notebook_login
-
 notebook_login()
 ```
 
 > 9 Y. Kim and H. Awadalla, "FastFormers: Highly Efficient Transformer Models for Natural Language Understanding", (2020).
 
-> 10 默认情况下，Trainer在分类任务上微调时会查找名为labels的列。你也可以通过指定TrainingArguments的label_names参数来覆盖此行为。
+> 10 默认情况下，`Trainer`在分类任务上微调时会查找名为`labels`的列。你也可以通过指定`TrainingArguments`的`label_names`参数来覆盖此行为。
 
 接下来，我们将定义训练期间要跟踪的指标。正如我们在性能基准测试中所做的那样，我们将使用准确率作为主要指标。这意味着我们可以在`DistillationTrainer`的`compute_metrics()`函数中重用我们的`accuracy_score()`函数：
 
 ```python
 def compute_metrics(pred):
     predictions, labels = pred
-    predictions = np.argmax(predictions, axis=1)
-    return accuracy_score.compute(predictions=predictions, references=labels)
 ```
+
+
+
+`predictions = np.argmax(predictions, axis=1)`
+
+`return accuracy_score.compute(predictions=predictions, references=labels)`
 
 在这个函数中，来自序列建模头的预测以logits形式给出，因此我们使用`np.argmax()`函数找到最置信的类别预测，并将其与真实标签进行比较。
 
@@ -6110,6 +6405,7 @@ def compute_metrics(pred):
 batch_size = 48
 
 finetuned_ckpt = "distilbert-base-uncased-finetuned-clinc"
+
 student_training_args = DistillationTrainingArguments(
     output_dir=finetuned_ckpt, evaluation_strategy = "epoch",
     num_train_epochs=5, learning_rate=2e-5,
@@ -6124,6 +6420,7 @@ student_training_args = DistillationTrainingArguments(
 
 ```python
 id2label = pipe.model.config.id2label
+
 label2id = pipe.model.config.label2id
 ```
 
@@ -6135,6 +6432,7 @@ label2id = pipe.model.config.label2id
 from transformers import AutoConfig
 
 num_labels = intents.num_classes
+
 student_config = (AutoConfig
                   .from_pretrained(student_ckpt, num_labels=num_labels,
                                    id2label=id2label, label2id=label2id))
@@ -6144,6 +6442,7 @@ student_config = (AutoConfig
 
 ```python
 import torch
+
 from transformers import AutoModelForSequenceClassification
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -6157,6 +6456,7 @@ def student_init():
 
 ```python
 teacher_ckpt = "transformersbook/bert-base-uncased-finetuned-clinc"
+
 teacher_model = (AutoModelForSequenceClassification
                  .from_pretrained(teacher_ckpt, num_labels=num_labels)
                  .to(device))
@@ -6179,7 +6479,7 @@ distilbert_trainer.train()
 
 验证集上92%的准确率与BERT-base教师达到的94%相比看起来相当不错。现在我们已经微调了DistilBERT，让我们将模型推送到Hub，以便以后可以重用：
 
-#### 使用 Optuna 寻找优质超参数
+### 使用 Optuna 寻找优质超参数
 
 为了找到 $\alpha$ 和 $T$ 的良好取值，我们可以在二维参数空间上进行网格搜索。但一个好得多的替代方案是使用 *Optuna*，<sup>12</sup> 它是一个专为这类任务设计的优化框架。Optuna 将搜索问题表述为一个目标函数，该函数通过多次 *试验* 进行优化。例如，假设我们希望最小化 Rosenbrock 的“香蕉函数”：
 
@@ -6193,7 +6493,7 @@ $$f(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 
 图 8-5. 二元 Rosenbrock 函数图
 
-在 Optuna 中，我们可以通过定义一个返回 $f(x, y)$ 值的 objective() 函数来找到 $f(x, y)$ 的最小值：
+在 Optuna 中，我们可以通过定义一个返回 $f(x, y)$ 值的`objective()`函数来找到 $f(x, y)$ 的最小值：
 
 ```python
 def objective(trial):
@@ -6202,16 +6502,17 @@ def objective(trial):
     return (1 - x) ** 2 + 100 * (y - x ** 2) ** 2
 ```
 
-trial.suggest_float 对象指定了要从中均匀采样的参数范围；Optuna 还提供了 suggest_int 和 suggest_categorical，分别用于整数和分类参数。Optuna 将多次试验收集为一个 study，因此要创建一个 study，我们只需将 objective() 函数传递给 study.optimize()，如下所示：
+`trial.suggest_float`对象指定了要从中均匀采样的参数范围；Optuna 还提供了`suggest_int`和`suggest_categorical`，分别用于整数和分类参数。Optuna 将多次试验收集为一个`study`，因此要创建一个`study`，我们只需将`objective()`函数传递给`study.optimize()`，如下所示：
 
 ```python
 import optuna
 
 study = optuna.create_study()
+
 study.optimize(objective, n_trials=1000)
 ```
 
-study 完成后，我们可以如下找到最佳参数：
+`study`完成后，我们可以如下找到最佳参数：
 
 ```python
 study.best_params
@@ -6228,17 +6529,18 @@ def hp_space(trial):
             "temperature": trial.suggest_int("temperature", 2, 20)}
 ```
 
-使用 Trainer 运行超参数搜索非常简单；我们只需要指定要运行的试验次数和优化方向。因为我们希望获得最佳准确率，所以在 trainer 的 hyperparameter_search() 方法中指定 direction="maximize"，并传递超参数搜索空间，如下所示：
+使用 Trainer 运行超参数搜索非常简单；我们只需要指定要运行的试验次数和优化方向。因为我们希望获得最佳准确率，所以在 trainer 的`hyperparameter_search()`方法中指定`direction="maximize"`，并传递超参数搜索空间，如下所示：
 
 ```python
 best_run = distilbert_trainer.hyperparameter_search(
     n_trials=20, direction="maximize", hp_space=hp_space)
 ```
 
-hyperparameter_search() 方法返回一个 BestRun 对象，其中包含被最大化的目标值（默认情况下是所有指标的总和）以及该次运行使用的超参数：
+`hyperparameter_search()`方法返回一个`BestRun`对象，其中包含被最大化的目标值（默认情况下是所有指标的总和）以及该次运行使用的超参数：
 
 ```python
 print(best_run)
+
 BestRun(run_id='1', objective=0.927741935483871,
 hyperparameters={'num_train_epochs': 10, 'alpha': 0.12468168730193585,
 'temperature': 7})
@@ -6282,15 +6584,19 @@ distil_trainer.train();
 distil_trainer.push_to_hub("Training complete")
 ```
 
-#### 对我们的蒸馏模型进行基准测试
+### 对我们的蒸馏模型进行基准测试
 
 现在我们有了一个准确的学生模型，让我们创建一个 pipeline 并重新进行基准测试，看看我们在测试集上的表现如何：
 
 ```python
 distilled_ckpt = "transformersbook/distilbert-base-uncased-distilled-clinc"
+
 pipe = pipeline("text-classification", model=distilled_ckpt)
+
 optim_type = "Distillation"
+
 pb = PerformanceBenchmark(pipe, clinc["test"], optim_type=optim_type)
+
 perf_metrics.update(pb.run_benchmark())
 ```
 
@@ -6298,63 +6604,68 @@ perf_metrics.update(pb.run_benchmark())
 平均延迟 (ms) - 25.96 +/- 1.63
 测试集准确率 - 0.868
 
-为了将这些结果置于背景中，让我们也用 plot_metrics() 函数将它们可视化：
+为了将这些结果置于背景中，让我们也用`plot_metrics()`函数将它们可视化：
 
 ```python
 plot_metrics(perf_metrics, optim_type)
 ```
 
-![](img/5a3afccbac19a77dd92544d26c81e0e9_253_0.png)
 
-正如预期的那样，与 DistilBERT 基准相比，模型大小和延迟基本保持不变，但准确率有所提高，甚至超过了教师模型的性能！解释这个惊人结果的一种方式是，教师模型可能没有像学生模型那样系统地进行微调。这很好，但我们实际上可以使用一种称为量化的技术进一步压缩我们的蒸馏模型。这就是下一节的主题。
+
+
+正如预期的那样，与`DistilBERT`基准相比，模型大小和延迟基本保持不变，但准确率有所提高，甚至超过了教师模型的性能！解释这个惊人结果的一种方式是，教师模型可能没有像学生模型那样系统地进行微调。这很好，但我们实际上可以使用一种称为量化的技术进一步压缩我们的蒸馏模型。这就是下一节的主题。
 
 ### 使用量化使模型更快
 
-我们现在看到，通过知识蒸馏，我们可以通过将信息从教师模型转移到更小的学生模型来降低运行推理的计算和内存成本。量化采用了一种不同的方法；它不是减少计算次数，而是通过使用低精度数据类型（如 8 位整数 (INT8) 而不是通常的 32 位浮点数 (FP32)）来表示权重和激活，从而使计算效率大大提高。减少位数意味着生成的模型需要更少的内存存储，并且像矩阵乘法这样的操作可以使用整数运算更快地执行。值得注意的是，这些性能提升可以在几乎没有准确率损失的情况下实现！
+我们现在看到，通过知识蒸馏，我们可以通过将信息从教师模型转移到更小的学生模型来降低运行推理的计算和内存成本。量化采用了一种不同的方法；它不是减少计算次数，而是通过使用低精度数据类型（如8位整数（`INT8`）而不是通常的32位浮点数（`FP32`））来表示权重和激活，从而使计算效率大大提高。减少位数意味着生成的模型需要更少的内存存储，并且像矩阵乘法这样的操作可以使用整数运算更快地执行。值得注意的是，这些性能提升可以在几乎没有准确率损失的情况下实现！
 
 #### 浮点数与定点数入门
 
-如今大多数Transformer模型都使用浮点数（通常是FP32或FP16与FP32的混合）进行预训练和微调，因为它们提供了所需的精度，以适应权重、激活值和梯度之间差异巨大的数值范围。像FP32这样的浮点数表示一个32位的序列，这些位按*符号*、*指数*和*尾数*进行分组。符号决定数字是正还是负，而尾数对应于有效数字的数量，这些数字使用某个固定基数（二进制通常为2，十进制通常为10）的指数进行缩放。
+如今大多数`Transformer`模型都使用浮点数（通常是`FP32`或`FP16`与`FP32`的混合）进行预训练和微调，因为它们提供了所需的精度，以适应权重、激活值和梯度之间差异巨大的数值范围。像`FP32`这样的浮点数表示一个32位的序列，这些位按*符号*、*指数*和*尾数*进行分组。符号决定数字是正还是负，而尾数对应于有效数字的数量，这些数字使用某个固定基数（二进制通常为2，十进制通常为10）的指数进行缩放。
 
-例如，数字137.035可以通过以下算术表示为十进制浮点数：
+例如，数字`137.035`可以通过以下算术表示为十进制浮点数：
 
 $$137.035 = (-1)^0 \times 1.37035 \times 10^2$$
 
-其中1.37035是尾数，2是基数为10的指数。通过指数，我们可以表示非常广泛的实数范围，并且小数点可以相对于有效数字放置在任何位置（因此得名“浮点数”）。
+其中`1.37035`是尾数，`2`是基数为10的指数。通过指数，我们可以表示非常广泛的实数范围，并且小数点可以相对于有效数字放置在任何位置（因此得名“浮点数”）。
 
-然而，一旦模型训练完成，我们只需要前向传播来运行推理，因此我们可以在不影响太多精度的情况下降低数据类型的精度。对于神经网络，通常使用*定点格式*作为低精度数据类型，其中实数表示为*B*位整数，这些整数通过一个对所有相同类型变量都通用的因子进行缩放。例如，137.035可以表示为整数137,035，缩放因子为1/1,000。我们可以通过调整缩放因子来控制定点数的范围和精度。
+然而，一旦模型训练完成，我们只需要前向传播来运行推理，因此我们可以在不影响太多精度的情况下降低数据类型的精度。对于神经网络，通常使用*定点格式*作为低精度数据类型，其中实数表示为*B*位整数，这些整数通过一个对所有相同类型变量都通用的因子进行缩放。例如，`137.035`可以表示为整数`137,035`，缩放因子为`1/1,000`。我们可以通过调整缩放因子来控制定点数的范围和精度。
 
-量化背后的基本思想是，我们可以通过将每个张量中的浮点值$f$的范围$[f_{\max}, f_{\min}]$映射到一个更小的定点数$q$的范围$[q_{\max}, q_{\min}]$，并线性分布其间的所有值，从而“离散化”这些浮点值。从数学上讲，这种映射由以下方程描述：
+量化背后的基本思想是，我们可以通过将每个张量中的浮点值`f`的范围`[f_max, f_min]`映射到一个更小的定点数`q`的范围`[q_max, q_min]`，并线性分布其间的所有值，从而“离散化”这些浮点值。从数学上讲，这种映射由以下方程描述：
 
 $$f = \left( \frac{f_{\max} - f_{\min}}{q_{\max} - q_{\min}} \right) (q - Z) = S(q - Z)$$
 
-其中缩放因子$S$是一个正浮点数，常数$Z$与$q$具有相同的类型，被称为*零点*，因为它对应于浮点值$f = 0$的量化值。请注意，该映射需要是*仿射*的，这样当我们反量化定点数时，才能得到浮点数。¹³ 转换的示意图如图8-6所示。
+其中缩放因子`S`是一个正浮点数，常数`Z`与`q`具有相同的类型，被称为*零点*，因为它对应于浮点值`f = 0`的量化值。请注意，该映射需要是*仿射*的，这样当我们反量化定点数时，才能得到浮点数。¹³ 转换的示意图如图8-6所示。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_255_0.png)
 
-现在，Transformer（以及更广泛的深度神经网络）是量化主要候选对象的主要原因之一是，权重和激活值往往取值在相对较小的范围内。这意味着我们不必将整个可能的FP32数字范围压缩到，例如，由INT8表示的2⁸ = 256个数字中。为了理解这一点，让我们从我们的蒸馏模型中挑选一个注意力权重矩阵，并绘制其值的频率分布：
+现在，`Transformer`（以及更广泛的深度神经网络）是量化主要候选对象的主要原因之一是，权重和激活值往往取值在相对较小的范围内。这意味着我们不必将整个可能的`FP32`数字范围压缩到，例如，由`INT8`表示的`2⁸ = 256`个数字中。为了理解这一点，让我们从我们的蒸馏模型中挑选一个注意力权重矩阵，并绘制其值的频率分布：
 
 ```python
 import matplotlib.pyplot as plt
 
 state_dict = pipe.model.state_dict()
+
 weights = state_dict["distilbert.transformer.layer.0.attention.out_lin.weight"]
+
 plt.hist(weights.flatten().numpy(), bins=250, range=(-0.3,0.3), edgecolor="C0")
+
 plt.show()
 ```
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_255_1.png)
 
-> ¹³ 仿射映射只是你熟悉的神经网络线性层中 y = Ax + b 映射的一个花哨名称。
+> ¹³ 仿射映射只是你熟悉的神经网络线性层中`y = Ax + b`映射的一个花哨名称。
 
-如我们所见，权重的值分布在零附近的小范围$[-0.1, 0.1]$内。现在，假设我们想将这个张量量化为有符号的8位整数。在这种情况下，我们整数的可能值范围是$[q_{\max}, q_{\min}] = [-128, 127]$。零点与FP32的零点重合，缩放因子根据前面的方程计算：
+如我们所见，权重的值分布在零附近的小范围`[-0.1, 0.1]`内。现在，假设我们想将这个张量量化为有符号的8位整数。在这种情况下，我们整数的可能值范围是`[q_max, q_min] = [-128, 127]`。零点与`FP32`的零点重合，缩放因子根据前面的方程计算：
 
 ```python
 zero_point = 0
+
 scale = (weights.max() - weights.min()) / (127 - (-128))
 ```
 
-要获得量化后的张量，我们只需要反转映射$q = f/S + Z$，将值限制在范围内，四舍五入到最接近的整数，并使用`Tensor.char()`函数将结果表示为`torch.int8`数据类型：
+要获得量化后的张量，我们只需要反转映射`q = f/S + Z`，将值限制在范围内，四舍五入到最接近的整数，并使用`Tensor.char()`函数将结果表示为`torch.int8`数据类型：
 
 ```python
 (weights / scale + zero_point).clamp(-128, 127).round().char()
@@ -6370,13 +6681,15 @@ tensor([[ -5,  -8,   0,  ...,  -6,  -4,   8],
         [-13,  -1, -10,  ...,   8,   2,  -2]], dtype=torch.int8)
 ```
 
-太好了，我们刚刚量化了第一个张量！在PyTorch中，我们可以使用`quantize_per_tensor()`函数以及针对整数算术运算优化的量化数据类型`torch.qint`来简化转换：
+太好了，我们刚刚量化了第一个张量！在`PyTorch`中，我们可以使用`quantize_per_tensor()`函数以及针对整数算术运算优化的量化数据类型`torch.qint`来简化转换：
 
 ```python
 from torch import quantize_per_tensor
 
 dtype = torch.qint8
+
 quantized_weights = quantize_per_tensor(weights, scale, zero_point, dtype)
+
 quantized_weights.int_repr()
 ```
 
@@ -6394,12 +6707,13 @@ tensor([[ -5,  -8,   0,  ...,  -6,  -4,   8],
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_257_0.png)
 
-图8-7. 量化对Transformer权重的影响
+图8-7. 量化对`Transformer`权重的影响
 
-为了完善我们的小分析，让我们比较一下使用FP32和INT8值计算两个权重张量乘法所需的时间。对于FP32张量，我们可以使用PyTorch方便的@运算符进行乘法：
+为了完善我们的小分析，让我们比较一下使用`FP32`和`INT8`值计算两个权重张量乘法所需的时间。对于`FP32`张量，我们可以使用`PyTorch`方便的`@`运算符进行乘法：
 
 ```python
 %%timeit
+
 weights @ weights
 ```
 
@@ -6407,7 +6721,7 @@ weights @ weights
 393 µs ± 3.84 µs per loop (mean ± std. dev. of 7 runs, 1000 loops each)
 ```
 
-对于量化后的张量，我们需要QFunctional包装器类，以便我们可以使用特殊的torch.qint8数据类型执行操作：
+对于量化后的张量，我们需要`QFunctional`包装器类，以便我们可以使用特殊的`torch.qint8`数据类型执行操作：
 
 ```python
 from torch.nn.quantized import QFunctional
@@ -6419,6 +6733,7 @@ q_fn = QFunctional()
 
 ```python
 %%timeit
+
 q_fn.mul(quantized_weights, quantized_weights)
 ```
 
@@ -6426,12 +6741,12 @@ q_fn.mul(quantized_weights, quantized_weights)
 23.3 µs ± 298 ns per loop (mean ± std. dev. of 7 runs, 10000 loops each)
 ```
 
-与我们的FP32计算相比，使用INT8张量几乎快了100倍！通过使用专用后端来高效运行量化操作，可以获得更大的收益。截至本书撰写时，PyTorch支持：
+与我们的`FP32`计算相比，使用`INT8`张量几乎快了100倍！通过使用专用后端来高效运行量化操作，可以获得更大的收益。截至本书撰写时，`PyTorch`支持：
 
-- 支持AVX2或更高版本的x86 CPU
-- ARM CPU（通常在移动/嵌入式设备中发现）
+- 支持`AVX2`或更高版本的`x86` CPU
+- `ARM` CPU（通常在移动/嵌入式设备中发现）
 
-由于INT8数字的位数比FP32数字少四倍，量化还将内存存储需求减少了最多四倍。在我们的简单示例中，我们可以通过使用`Tensor.storage()`函数和Python `sys`模块的`getsizeof()`函数比较权重张量及其量化版本的底层存储大小来验证这一点：
+由于`INT8`数字的位数比`FP32`数字少四倍，量化还将内存存储需求减少了最多四倍。在我们的简单示例中，我们可以通过使用`Tensor.storage()`函数和`Python` `sys`模块的`getsizeof()`函数比较权重张量及其量化版本的底层存储大小来验证这一点：
 
 ```python
 import sys
@@ -6443,36 +6758,39 @@ sys.getsizeof(weights.storage()) / sys.getsizeof(quantized_weights.storage())
 3.999633833760527
 ```
 
-对于全规模的Transformer，实际压缩率取决于哪些层被量化（正如我们将在下一节看到的，通常只有线性层会被量化）。
+对于全规模的`Transformer`，实际压缩率取决于哪些层被量化（正如我们将在下一节看到的，通常只有线性层会被量化）。
 
 那么量化有什么缺点呢？改变模型中所有计算的精度会在模型计算图的每个点引入微小的扰动，这些扰动可能会累积并影响模型的性能。有几种量化模型的方法，每种方法都有其优缺点。对于深度神经网络，通常有三种主要的量化方法：
 
 *动态量化*
-使用动态量化时，训练期间不做任何更改，调整仅在推理时进行。与我们将要讨论的所有量化方法一样，模型的权重在推理前被转换为INT8。除了权重，模型的激活值也会被量化。这种方法是动态的，因为量化是即时发生的。这意味着所有矩阵乘法都可以使用高度优化的INT8函数来计算。在本文讨论的所有量化方法中，动态量化是最简单的。然而，使用动态量化时，激活值以浮点格式写入和读取内存。这种整数和浮点数之间的转换可能成为性能瓶颈。
+使用动态量化时，训练期间不做任何更改，调整仅在推理时进行。与我们将要讨论的所有量化方法一样，模型的权重在推理前被转换为`INT8`。除了权重，模型的激活值也会被量化。这种方法是动态的，因为量化是即时发生的。这意味着所有矩阵乘法都可以使用高度优化的`INT8`函数来计算。在本文讨论的所有量化方法中，动态量化是最简单的。然而，使用动态量化时，激活值以浮点格式写入和读取内存。这种整数和浮点数之间的转换可能成为性能瓶颈。
 
 *静态量化*
-我们可以通过预先计算量化方案来避免转换为浮点数，而不是即时计算激活值的量化。静态量化通过在推理前观察代表性数据样本上的激活模式来实现这一点。计算出理想的量化方案并保存。这使我们能够跳过INT8和FP32值之间的转换，从而加快计算速度。然而，它需要访问良好的数据样本，并在流程中引入了一个额外的步骤，因为现在我们需要在执行推理之前训练并确定量化方案。还有一个方面是静态量化没有解决的：训练和推理期间精度的差异，这导致模型指标（例如准确率）的性能下降。
+我们可以通过预先计算量化方案来避免转换为浮点数，而不是即时计算激活值的量化。静态量化通过在推理前观察代表性数据样本上的激活模式来实现这一点。计算出理想的量化方案并保存。这使我们能够跳过`INT8`和`FP32`值之间的转换，从而加快计算速度。然而，它需要访问良好的数据样本，并在流程中引入了一个额外的步骤，因为现在我们需要在执行推理之前训练并确定量化方案。还有一个方面是静态量化没有解决的：训练和推理期间精度的差异，这导致模型指标（例如准确率）的性能下降。
 
 #### 量化感知训练
 
-通过在训练期间对FP32值进行“伪”量化，可以有效模拟量化的效果。训练时不使用INT8值，而是将FP32值进行舍入以模拟量化效果。这一过程在前向和反向传播中均会执行，并且相比静态和动态量化，能在模型指标方面提升性能。
+通过在训练期间对`FP32`值进行“伪”量化，可以有效模拟量化的效果。训练时不使用`INT8`值，而是将`FP32`值进行舍入以模拟量化效果。这一过程在前向和反向传播中均会执行，并且相比静态和动态量化，能在模型指标方面提升性能。
 
-运行Transformer模型推理的主要瓶颈在于这些模型中海量权重所带来的计算量和内存带宽需求。因此，动态量化目前是NLP领域基于Transformer模型的最佳方案。在较小的计算机视觉模型中，限制因素是激活值的内存带宽，这就是为什么通常使用静态量化（或者在性能下降过于显著时使用量化感知训练）。
+运行`Transformer`模型推理的主要瓶颈在于这些模型中海量权重所带来的计算量和内存带宽需求。因此，动态量化目前是`NLP`领域基于`Transformer`模型的最佳方案。在较小的计算机视觉模型中，限制因素是激活值的内存带宽，这就是为什么通常使用静态量化（或者在性能下降过于显著时使用量化感知训练）。
 
-在PyTorch中实现动态量化非常简单，只需一行代码即可完成：
+在`PyTorch`中实现动态量化非常简单，只需一行代码即可完成：
 
 ```python
 from torch.quantization import quantize_dynamic
 
 model_ckpt = "transformersbook/distilbert-base-uncased-distilled-clinc"
+
 tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
+
 model = (AutoModelForSequenceClassification
+
          .from_pretrained(model_ckpt).to("cpu"))
 
 model_quantized = quantize_dynamic(model, {nn.Linear}, dtype=torch.qint8)
 ```
 
-这里我们将全精度模型传递给`quantize_dynamic()`，并指定模型中需要量化的PyTorch层类集合。`dtype`参数指定目标精度，可以是`fp16`或`qint8`。一个良好的实践是选择在评估指标方面你能容忍的最低精度。在本章中，我们将使用INT8，正如我们很快将看到的，这对模型的准确性影响很小。
+这里我们将全精度模型传递给`quantize_dynamic()`，并指定模型中需要量化的`PyTorch`层类集合。`dtype`参数指定目标精度，可以是`fp16`或`qint8`。一个良好的实践是选择在评估指标方面你能容忍的最低精度。在本章中，我们将使用`INT8`，正如我们很快将看到的，这对模型的准确性影响很小。
 
 #### 基准测试我们的量化模型
 
@@ -6480,13 +6798,19 @@ model_quantized = quantize_dynamic(model, {nn.Linear}, dtype=torch.qint8)
 
 ```python
 pipe = pipeline("text-classification", model=model_quantized,
+
                 tokenizer=tokenizer)
+
 optim_type = "Distillation + quantization"
+
 pb = PerformanceBenchmark(pipe, clinc["test"], optim_type=optim_type)
+
 perf_metrics.update(pb.run_benchmark())
 
 Model size (MB) - 132.40
+
 Average latency (ms) - 12.54 +/- 0.73
+
 Accuracy on test set - 0.876
 ```
 
@@ -6496,50 +6820,59 @@ plot_metrics(perf_metrics, optim_type)
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_260_0.png)
 
-很好，量化模型的大小几乎只有我们蒸馏模型的一半，甚至准确性还略有提升！让我们看看是否能通过一个名为ONNX Runtime的强大框架将优化推向极限。
+很好，量化模型的大小几乎只有我们蒸馏模型的一半，甚至准确性还略有提升！让我们看看是否能通过一个名为`ONNX Runtime`的强大框架将优化推向极限。
 
 ### 使用ONNX和ONNX Runtime优化推理
 
-ONNX是一个开放标准，它定义了一组通用的算子和一种通用的文件格式，用于在包括PyTorch和TensorFlow在内的多种框架中表示深度学习模型。¹⁴ 当模型导出为ONNX格式时，这些算子被用来构建一个计算图（通常称为*中间表示*），该图表示数据在神经网络中的流动。**图8-8**展示了BERT-base模型的这样一个图示例，其中每个节点接收一些输入，执行如Add或Squeeze等操作，然后将输出传递给下一组节点。
+`ONNX`是一个开放标准，它定义了一组通用的算子和一种通用的文件格式，用于在包括`PyTorch`和`TensorFlow`在内的多种框架中表示深度学习模型。¹⁴ 当模型导出为`ONNX`格式时，这些算子被用来构建一个计算图（通常称为*中间表示*），该图表示数据在神经网络中的流动。**图8-8**展示了`BERT-base`模型的这样一个图示例，其中每个节点接收一些输入，执行如`Add`或`Squeeze`等操作，然后将输出传递给下一组节点。
 
-¹⁴ 有一个单独的标准称为ONNX-ML，专为随机森林和Scikit-learn等传统机器学习模型及框架设计。
+¹⁴ 有一个单独的标准称为`ONNX-ML`，专为随机森林和`Scikit-learn`等传统机器学习模型及框架设计。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_261_0.png)
 
-图8-8. 在Netron中可视化的BERT-base模型ONNX图的一部分
+图8-8. 在`Netron`中可视化的`BERT-base`模型`ONNX`图的一部分
 
-通过暴露具有标准化算子和数据类型的图，ONNX使得在不同框架之间切换变得容易。例如，在PyTorch中训练的模型可以导出为ONNX格式，然后导入到TensorFlow中（反之亦然）。
+通过暴露具有标准化算子和数据类型的图，`ONNX`使得在不同框架之间切换变得容易。例如，在`PyTorch`中训练的模型可以导出为`ONNX`格式，然后导入到`TensorFlow`中（反之亦然）。
 
-ONNX真正大放异彩的地方在于它与专用加速器（如ONNX Runtime，简称ORT）结合使用时。¹⁵ ORT提供了通过算子融合和常量折叠等技术优化ONNX图的工具，¹⁶ 并定义了一个*执行提供者*接口，允许你在不同类型的硬件上运行模型。这是一个强大的抽象。图8-9展示了ONNX和ORT生态系统的高层架构。
+`ONNX`真正大放异彩的地方在于它与专用加速器（如`ONNX Runtime`，简称`ORT`）结合使用时。¹⁵ `ORT`提供了通过算子融合和常量折叠等技术优化`ONNX`图的工具，¹⁶ 并定义了一个*执行提供者*接口，允许你在不同类型的硬件上运行模型。这是一个强大的抽象。图8-9展示了`ONNX`和`ORT`生态系统的高层架构。
 
-¹⁵ 其他流行的加速器包括NVIDIA的TensorRT和Apache TVM。
+¹⁵ 其他流行的加速器包括`NVIDIA`的`TensorRT`和`Apache TVM`。
 
-¹⁶ 融合操作涉及将一个算子（通常是激活函数）合并到另一个算子中，以便它们可以一起执行。例如，假设我们想对矩阵乘积*A × B*应用一个激活函数*f*。通常，乘积的结果需要在计算激活函数之前写回GPU内存。算子融合允许我们在单个步骤中计算*f(A × B)*。常量折叠指的是在编译时（而非运行时）计算常量表达式的过程。
+¹⁶ 融合操作涉及将一个算子（通常是激活函数）合并到另一个算子中，以便它们可以一起执行。例如，假设我们想对矩阵乘积*A × B*应用一个激活函数*f*。通常，乘积的结果需要在计算激活函数之前写回`GPU`内存。算子融合允许我们在单个步骤中计算*f(A × B)*。常量折叠指的是在编译时（而非运行时）计算常量表达式的过程。
 
-238 | 第8章：让Transformer在生产环境中高效运行
+238 | 第8章：让`Transformer`在生产环境中高效运行
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_262_0.png)
 
-图8-9. ONNX和ONNX Runtime生态系统架构（由ONNX Runtime团队提供）
+图8-9. `ONNX`和`ONNX Runtime`生态系统架构（由`ONNX Runtime`团队提供）
 
-要查看ORT的实际应用，我们首先需要将蒸馏模型转换为ONNX格式。🤗 Transformers库有一个内置函数`convert_graph_to_onnx.convert()`，它通过以下步骤简化了该过程：
+要查看`ORT`的实际应用，我们首先需要将蒸馏模型转换为`ONNX`格式。🤗 `Transformers`库有一个内置函数`convert_graph_to_onnx.convert()`，它通过以下步骤简化了该过程：
 
-1. 将模型初始化为Pipeline。
-2. 通过pipeline运行占位符输入，以便ONNX可以记录计算图。
+1. 将模型初始化为`Pipeline`。
+2. 通过`pipeline`运行占位符输入，以便`ONNX`可以记录计算图。
 3. 定义动态轴以处理动态序列长度。
 4. 保存带有网络参数的图。
 
-要使用此函数，我们首先需要为ONNX设置一些OpenMP环境变量：
+要使用此函数，我们首先需要为`ONNX`设置一些`OpenMP`环境变量：
 
 ```python
 import os
+
 from psutil import cpu_count
 
 os.environ["OMP_NUM_THREADS"] = f"{cpu_count()}"
+
 os.environ["OMP_WAIT_POLICY"] = "ACTIVE"
 ```
 
+
+
+
+# OpenMP与ONNX Runtime
+
 OpenMP是一个为开发高度并行化应用程序而设计的API。`OMP_NUM_THREADS`环境变量设置ONNX Runtime中并行计算使用的线程数，而`OMP_WAIT_POLICY=ACTIVE`指定等待线程应处于活动状态（即使用CPU处理器周期）。
+
+## 将蒸馏模型转换为ONNX格式
 
 接下来，让我们将蒸馏模型转换为ONNX格式。这里我们需要指定参数`pipeline_name="text-classification"`，因为`convert()`在转换过程中会将模型包装在🤗 Transformers的`pipeline()`函数中。除了`model_ckpt`，我们还需要传递分词器来初始化pipeline：
 
@@ -6548,11 +6881,14 @@ from transformers.convert_graph_to_onnx import convert
 
 model_ckpt = "transformersbook/distilbert-base-uncased-distilled-clinc"
 onnx_model_path = Path("onnx/model.onnx")
+
 convert(framework="pt", model=model_ckpt, tokenizer=tokenizer,
         output=onnx_model_path, opset=12, pipeline_name="text-classification")
 ```
 
 ONNX使用*算子集*将不可变的算子规范分组在一起，因此`opset=12`对应于特定版本的ONNX库。
+
+## 创建InferenceSession实例
 
 现在模型已保存，我们需要创建一个`InferenceSession`实例来向模型输入数据：
 
@@ -6571,6 +6907,8 @@ def create_model_for_provider(model_path, provider="CPUExecutionProvider"):
 onnx_model = create_model_for_provider(onnx_model_path)
 ```
 
+## 测试ONNX模型
+
 现在当我们调用`onnx_model.run()`时，可以从ONNX模型获取类别logits。让我们用测试集中的一个例子来测试一下。由于`convert()`的输出告诉我们ONNX只期望`input_ids`和`attention_mask`作为输入，我们需要从样本中删除标签列：
 
 ```python
@@ -6578,28 +6916,28 @@ inputs = clinc_enc["test"][:1]
 del inputs["labels"]
 logits_onnx = onnx_model.run(None, inputs)[0]
 logits_onnx.shape
-
-(1, 151)
+# (1, 151)
 ```
 
 一旦我们有了logits，就可以通过取argmax轻松获得预测标签：
 
 ```python
 np.argmax(logits_onnx)
-
-61
+# 61
 ```
 
 这确实与真实标签一致：
 
 ```python
 clinc_enc["test"][0]["labels"]
-
-61
+# 61
 ```
+
+## 创建自定义管道
 
 ONNX模型与`text-classification`管道不兼容，因此我们将创建自己的类来模拟其核心行为：
 
+```python
 from scipy.special import softmax
 
 class OnnxPipeline:
@@ -6615,18 +6953,21 @@ class OnnxPipeline:
         probs = softmax(logits)
         pred_idx = np.argmax(probs).item()
         return [{"label": intents.int2str(pred_idx), "score": probs[pred_idx]}]
-
-然后我们可以在一个简单的查询上测试这个管道，看看是否能恢复 `car_rental` 意图：
-
 ```
+
+然后我们可以在一个简单的查询上测试这个管道，看看是否能恢复`car_rental`意图：
+
+```python
 pipe = OnnxPipeline(onnx_model, tokenizer)
 pipe(query)
-[{'label': 'car_rental', 'score': 0.7848334}]
+# [{'label': 'car_rental', 'score': 0.7848334}]
 ```
 
-很好，我们的管道按预期工作。下一步是为 ONNX 模型创建一个性能基准。在这里，我们可以基于之前使用 `PerformanceBenchmark` 类所做的工作，只需重写 `compute_size()` 方法，而保持 `compute_accuracy()` 和 `time_pipeline()` 方法不变。我们需要重写 `compute_size()` 方法的原因是，我们不能依赖 `state_dict` 和 `torch.save()` 来测量模型大小，因为 `onnx_model` 从技术上讲是一个 ONNX InferenceSession 对象，无法访问 PyTorch 的 `nn.Module` 的属性。无论如何，最终的逻辑很简单，可以如下实现：
+## 创建性能基准
 
-```
+很好，我们的管道按预期工作。下一步是为ONNX模型创建一个性能基准。在这里，我们可以基于之前使用`PerformanceBenchmark`类所做的工作，只需重写`compute_size()`方法，而保持`compute_accuracy()`和`time_pipeline()`方法不变。我们需要重写`compute_size()`方法的原因是，我们不能依赖`state_dict`和`torch.save()`来测量模型大小，因为`onnx_model`从技术上讲是一个ONNX InferenceSession对象，无法访问PyTorch的`nn.Module`的属性。无论如何，最终的逻辑很简单，可以如下实现：
+
+```python
 class OnnxPerformanceBenchmark(PerformanceBenchmark):
     def __init__(self, *args, model_path, **kwargs):
         super().__init__(*args, **kwargs)
@@ -6638,30 +6979,31 @@ class OnnxPerformanceBenchmark(PerformanceBenchmark):
         return {"size_mb": size_mb}
 ```
 
-使用我们的新基准，让我们看看蒸馏模型转换为 ONNX 格式后的表现：
+使用我们的新基准，让我们看看蒸馏模型转换为ONNX格式后的表现：
 
-```
+```python
 optim_type = "Distillation + ORT"
 pb = OnnxPerformanceBenchmark(pipe, clinc["test"], optim_type,
                               model_path="onnx/model.onnx")
 perf_metrics.update(pb.run_benchmark())
 ```
 
-```
+```text
 Model size (MB) - 255.88
 Average latency (ms) - 21.02 +/- 0.55
 Accuracy on test set - 0.868
-
 plot_metrics(perf_metrics, optim_type)
 ```
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_265_0.png)
 
-值得注意的是，转换为 ONNX 格式并使用 ONNX Runtime 已经提升了我们蒸馏模型（即图中的“Distillation”圆圈）的延迟性能！让我们看看是否能通过添加量化来进一步提升性能。
+值得注意的是，转换为ONNX格式并使用ONNX Runtime已经提升了我们蒸馏模型（即图中的"Distillation"圆圈）的延迟性能！让我们看看是否能通过添加量化来进一步提升性能。
 
-与 PyTorch 类似，ORT 提供了三种量化模型的方法：动态量化、静态量化和量化感知训练。就像我们对 PyTorch 所做的那样，我们将对蒸馏模型应用动态量化。在 ORT 中，量化通过 `quantize_dynamic()` 函数实现，该函数需要一个待量化的 ONNX 模型路径、一个保存量化模型的目标路径，以及要将权重降低到的数据类型：
+## 动态量化
 
-```
+与PyTorch类似，ORT提供了三种量化模型的方法：动态量化、静态量化和量化感知训练。就像我们对PyTorch所做的那样，我们将对蒸馏模型应用动态量化。在ORT中，量化通过`quantize_dynamic()`函数实现，该函数需要一个待量化的ONNX模型路径、一个保存量化模型的目标路径，以及要将权重降低到的数据类型：
+
+```python
 from onnxruntime.quantization import quantize_dynamic, QuantType
 
 model_input = "onnx/model.onnx"
@@ -6671,7 +7013,7 @@ quantize_dynamic(model_input, model_output, weight_type=QuantType.QInt8)
 
 现在模型已经量化，让我们通过基准测试来运行它：
 
-```
+```python
 onnx_quantized_model = create_model_for_provider(model_output)
 pipe = OnnxPipeline(onnx_quantized_model, tokenizer)
 optim_type = "Distillation + ORT (quantized)"
@@ -6680,17 +7022,18 @@ pb = OnnxPerformanceBenchmark(pipe, clinc["test"], optim_type,
 perf_metrics.update(pb.run_benchmark())
 ```
 
-```
+```text
 Model size (MB) - 64.20
 Average latency (ms) - 9.24 +/- 0.29
 Accuracy on test set - 0.877
-
 plot_metrics(perf_metrics, optim_type)
 ```
 
+
+
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_266_0.png)
 
-与从 PyTorch 量化获得的模型（蒸馏 + 量化点）相比，ORT 量化将模型大小和延迟都降低了约 30%。其中一个原因是 PyTorch 只优化了 `nn.Linear` 模块，而 ONNX 也量化了嵌入层。从图中我们还可以看到，对我们的蒸馏模型应用 ORT 量化，与我们的 BERT 基线相比，获得了近三倍的性能提升！
+与从 PyTorch 量化获得的模型（蒸馏 + 量化点）相比，ORT 量化将模型大小和延迟都降低了约 30%。其中一个原因是 PyTorch 只优化了`nn.Linear`模块，而 ONNX 也量化了嵌入层。从图中我们还可以看到，对我们的蒸馏模型应用 ORT 量化，与我们的 BERT 基线相比，获得了近三倍的性能提升！
 
 这结束了我们对加速 Transformer 推理技术的分析。我们已经看到，诸如量化之类的方法通过降低表示的精度来减小模型大小。另一种减小大小的策略是完全移除一些权重。这种技术被称为*权重剪枝*，它是下一节的重点。
 
@@ -6706,41 +7049,43 @@ plot_metrics(perf_metrics, optim_type)
 
 #### 权重剪枝方法
 
-从数学上讲，大多数权重剪枝方法的工作方式是计算一个*重要性分数*矩阵 **S**，然后根据重要性选择前 *k* 百分比的权重：
+从数学上讲，大多数权重剪枝方法的工作方式是计算一个*重要性分数*矩阵`S`，然后根据重要性选择前*k*百分比的权重：
 
-$$\text{Top}_k(\mathbf{S})_{ij} = \begin{cases} 1 & \text{if } S_{ij} \text{ in top } k\% \\ 0 & \text{otherwise} \end{cases}$$
+```
+Top_k(S)_ij = 1 if S_ij in top k%, else 0
+```
 
-实际上，*k* 作为一个新的超参数来控制模型中的稀疏度——即值为零的权重的比例。较低的 *k* 值对应于更稀疏的矩阵。然后，我们可以根据这些分数定义一个*掩码矩阵* **M**，该矩阵在前向传播过程中用某个输入 $x_i$ 掩盖权重 $W_{ij}$，并有效地创建一个激活 $a_i$ 的稀疏网络：
+实际上，*k*作为一个新的超参数来控制模型中的稀疏度——即值为零的权重的比例。较低的*k*值对应于更稀疏的矩阵。然后，我们可以根据这些分数定义一个*掩码矩阵*`M`，该矩阵在前向传播过程中用某个输入`x_i`掩盖权重`W_ij`，并有效地创建一个激活`a_i`的稀疏网络：
 
-$$a_i = \sum_k W_{ik} M_{ik} x_k$$
+```
+a_i = sum_k W_ik * M_ik * x_k
+```
 
-正如在半开玩笑的“Optimal Brain Surgeon”论文中所讨论的，$^{17}$ 每种剪枝方法的核心是一组需要考虑的问题：
+正如在半开玩笑的“Optimal Brain Surgeon”论文中所讨论的，每种剪枝方法的核心是一组需要考虑的问题：
 
 - 应该消除哪些权重？
 - 应该如何调整剩余的权重以获得最佳性能？
 - 如何以计算高效的方式进行这种网络剪枝？
 
-这些问题的答案决定了分数矩阵 $\mathbf{S}$ 的计算方式，因此让我们首先看看最早也是最受欢迎的剪枝方法之一：幅度剪枝。
+这些问题的答案决定了分数矩阵`S`的计算方式，因此让我们首先看看最早也是最受欢迎的剪枝方法之一：幅度剪枝。
 
 #### 幅度剪枝
 
-顾名思义，幅度剪枝根据权重的幅度计算分数 $\mathbf{S} = \left( \left| W_{ij} \right| \right)_{1 \leq i, j \leq n}$，然后从 $\mathbf{M} = \text{Top}_k(\mathbf{S})$ 推导出掩码。在文献中，通常以迭代方式应用幅度剪枝，首先训练模型以学习哪些连接是重要的，并剪枝最不重要的权重。$^{18}$ 然后重新训练稀疏模型，并重复该过程，直到达到所需的稀疏度。
+顾名思义，幅度剪枝根据权重的幅度计算分数`S = (|W_ij|)_(1 <= i, j <= n)`，然后从`M = Top_k(S)`推导出掩码。在文献中，通常以迭代方式应用幅度剪枝，首先训练模型以学习哪些连接是重要的，并剪枝最不重要的权重。然后重新训练稀疏模型，并重复该过程，直到达到所需的稀疏度。
 
-这种方法的一个缺点是计算量大：在剪枝的每一步，我们都需要将模型训练到收敛。因此，通常最好在若干步 $N$ 之后，将初始稀疏度 $s_i$（通常为零）逐渐增加到最终值 $s_f$：$^{19}$
+这种方法的一个缺点是计算量大：在剪枝的每一步，我们都需要将模型训练到收敛。因此，通常最好在若干步`N`之后，将初始稀疏度`s_i`（通常为零）逐渐增加到最终值`s_f`：
 
-$$s_t = s_f + (s_i - s_f) \left( 1 - \frac{t - t_0}{N \Delta t} \right)^3 \quad \text{for } t \in \{t_0, t_0 + \Delta t, ..., t_0 + N \Delta t\}$$
+```
+s_t = s_f + (s_i - s_f) * (1 - (t - t_0) / (N * delta_t))^3, 对于 t 属于 {t_0, t_0 + delta_t, ..., t_0 + N * delta_t}
+```
 
-这里的想法是每 $\Delta t$ 步更新一次二进制掩码 $\mathbf{M}$，以允许被掩盖的权重在训练期间重新激活，并从剪枝过程可能引起的任何精度损失中恢复。如图 8-11 所示，立方因子意味着权重剪枝的速率在早期阶段（当冗余权重数量较多时）最高，并逐渐减慢。
-
-$^{17}$ B. Hassibi and D. Stork, “Second Order Derivatives for Network Pruning: Optimal Brain Surgeon,” *Proceedings of the 5th International Conference on Neural Information Processing Systems* (November 1992): 164–171, https://papers.nips.cc/paper/1992/hash/303ed4c69846ab36c2904d3ba8573050-Abstract.html.
-$^{18}$ S. Han et al., “Learning Both Weights and Connections for Efficient Neural Networks”, (2015).
-$^{19}$ M. Zhu and S. Gupta, “To Prune, or Not to Prune: Exploring the Efficacy of Pruning for Model Compression”, (2017).
+这里的想法是每`delta_t`步更新一次二进制掩码`M`，以允许被掩盖的权重在训练期间重新激活，并从剪枝过程可能引起的任何精度损失中恢复。如图 8-11 所示，立方因子意味着权重剪枝的速率在早期阶段（当冗余权重数量较多时）最高，并逐渐减慢。
 
 #### 运动剪枝
 
-运动剪枝背后的基本思想是在微调过程中*逐步*移除权重，使模型变得*逐渐稀疏*。其关键创新在于，权重和分数都在微调过程中学习。因此，运动剪枝中的分数并非直接从权重推导而来（如幅度剪枝那样），而是任意的，并像任何其他神经网络参数一样通过梯度下降学习。这意味着在反向传播过程中，我们还需要追踪损失 $L$ 关于分数 $S_{ij}$ 的梯度。
+运动剪枝背后的基本思想是在微调过程中*逐步*移除权重，使模型变得*逐渐稀疏*。其关键创新在于，权重和分数都在微调过程中学习。因此，运动剪枝中的分数并非直接从权重推导出来（如幅度剪枝那样），而是任意的，并像任何其他神经网络参数一样通过梯度下降学习。这意味着在反向传播过程中，我们还需要追踪损失`L`关于分数`S_ij`的梯度。
 
-一旦分数学习完成，使用 $\mathbf{M} = \text{Top}_k(\mathbf{S})$ 生成二进制掩码就变得简单直接了。²¹
+一旦分数学习完成，使用`M = Top_k(S)`生成二进制掩码就变得简单直接了。
 
 运动剪枝背后的直觉是，那些从零开始“移动”幅度最大的权重是最重要的，需要保留。换句话说，正权重在微调过程中增加（负权重则相反），这等同于说分数随着权重远离零而增加。如图 8-12 所示，这种行为与幅度剪枝不同，后者选择*离零最远*的权重作为最重要的权重。
 
@@ -6774,7 +7119,7 @@ $^{19}$ M. Zhu and S. Gupta, “To Prune, or Not to Prune: Exploring the Efficac
 
 幸运的是，有几种方法非常适合处理极少甚至没有标签的数据！你可能已经熟悉其中一些，例如*零样本*或*少样本学习*，正如 GPT-3 仅用几十个示例就能执行各种任务的惊人能力所证明的那样。
 
-通常，性能最佳的方法取决于任务、可用数据量以及其中已标注数据的比例。[图 9-1](Figure 9-1) 中的决策树可以帮助我们选择最合适的方法。
+通常，性能最佳的方法取决于任务、可用数据量以及其中已标注数据的比例。图 9-1 中的决策树可以帮助我们选择最合适的方法。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_273_0.png)
 
@@ -6782,16 +7127,14 @@ $^{19}$ M. Zhu and S. Gupta, “To Prune, or Not to Prune: Exploring the Efficac
 
 让我们逐步浏览这个决策树：
 
-1.  *你有标注数据吗？*
-    即使只有少量标注样本，也会影响哪种方法最有效。如果你完全没有标注数据，可以从零样本学习方法开始，这通常能建立一个强大的基线。
+1. *你有标注数据吗？*
+   即使只有少量标注样本，也会影响哪种方法最有效。如果你完全没有标注数据，可以从零样本学习方法开始，这通常能建立一个强大的基线。
 
-2.  *有多少标签？*
-    如果有标注数据可用，决定因素是数量多少。如果你有大量训练数据可用，可以使用第 2 章讨论的标准微调方法。
+2. *有多少标签？*
+   如果有标注数据可用，决定因素是数量多少。如果你有大量训练数据可用，可以使用第 2 章讨论的标准微调方法。
 
-3.  *你有未标注数据吗？*
-    如果你只有少量标注样本，但能访问大量未标注数据，这将大有帮助。如果你能访问未标注数据，可以在训练分类器之前使用它来微调语言模型，或者使用更复杂的方法，如无监督数据增强 (UDA) 或不确定性感知自训练 (UST)。¹ 如果你没有任何未标注数据可用，你就没有标注更多数据的选择。在这种情况下，你可以使用少样本学习，或者使用预训练语言模型的嵌入进行最近邻搜索查找。
-
-¹ Q. Xie et al., “Unsupervised Data Augmentation for Consistency Training”, (2019); S. Mukherjee and A.H. Awadallah, “Uncertainty-Aware Self-Training for Few-Shot Text Classification”, (2020).
+3. *你有未标注数据吗？*
+   如果你只有少量标注样本，但能访问大量未标注数据，这将大有帮助。如果你能访问未标注数据，可以在训练分类器之前使用它来微调语言模型，或者使用更复杂的方法，如无监督数据增强 (UDA) 或不确定性感知自训练 (UST)。如果你没有任何未标注数据可用，你就没有标注更多数据的选择。在这种情况下，你可以使用少样本学习，或者使用预训练语言模型的嵌入进行最近邻搜索查找。
 
 在本章中，我们将通过解决许多支持团队（使用 Jira 或 GitHub 等问题跟踪器协助用户）面临的常见问题来逐步完成这个决策树：根据问题描述为问题添加元数据标签。这些标签可能定义问题类型、导致问题的产品，或负责处理报告问题的团队。自动化此过程可以对生产力产生重大影响，并使支持团队能够专注于帮助用户。作为贯穿全章的示例，我们将使用与一个流行的开源项目相关的 GitHub 问题：🤗 Transformers！现在让我们看看这些问题包含哪些信息，如何定义任务，以及如何获取数据。
 
@@ -6807,7 +7150,7 @@ $^{19}$ M. Zhu and S. Gupta, “To Prune, or Not to Prune: Exploring the Efficac
 
 为了获取所有仓库的议题，我们将使用 [GitHub REST API](https://docs.github.com/en/rest) 来轮询 [Issues 端点](https://docs.github.com/en/rest/issues/issues)。该端点返回一个 JSON 对象列表，每个对象包含大量关于当前议题的字段，包括其状态（开放或关闭）、谁创建了议题，以及我们在图 9-2 中看到的标题、正文和标签。
 
-由于获取所有议题需要一些时间，我们在这本书的 [GitHub 仓库](https://github.com/huggingface/notebooks) 中提供了一个 `github-issues-transformers.jsonl` 文件，以及一个 `fetch_issues()` 函数，你可以用它来自己下载数据。
+由于获取所有议题需要一些时间，我们在这本书的 [GitHub 仓库](https://github.com/huggingface/notebooks) 中提供了一个`github-issues-transformers.jsonl`文件，以及一个`fetch_issues()`函数，你可以用它来自己下载数据。
 
 GitHub REST API 将拉取请求视为议题，因此我们的数据集包含两者的混合。为了简单起见，我们将为这两种类型的议题开发我们的分类器，尽管在实践中，你可能考虑构建两个独立的分类器，以便对模型性能进行更细粒度的控制。
 
@@ -6821,8 +7164,15 @@ GitHub REST API 将拉取请求视为议题，因此我们的数据集包含两�
 import pandas as pd
 
 dataset_url = "https://git.io/nlp-with-transformers"
+
 df_issues = pd.read_json(dataset_url, lines=True)
+
 print(f"DataFrame shape: {df_issues.shape}")
+```
+
+输出：
+
+```
 DataFrame shape: (9930, 26)
 ```
 
@@ -6830,6 +7180,7 @@ DataFrame shape: (9930, 26)
 
 ```python
 cols = ["url", "id", "title", "user", "labels", "state", "created_at", "body"]
+
 df_issues.loc[2, cols].to_frame()
 ```
 
@@ -6860,11 +7211,12 @@ df_issues.loc[2, cols].to_frame()
 ]
 ```
 
-出于我们的目的，我们只对每个标签对象的 name 字段感兴趣，因此让我们用仅包含标签名称的内容覆盖 labels 列：
+出于我们的目的，我们只对每个标签对象的`name`字段感兴趣，因此让我们用仅包含标签名称的内容覆盖`labels`列：
 
 ```python
 df_issues["labels"] = (df_issues["labels"]
                         .apply(lambda x: [meta["name"] for meta in x]))
+
 df_issues[["labels"]].head()
 ```
 
@@ -6876,7 +7228,7 @@ df_issues[["labels"]].head()
 | 3 | [] |
 | 4 | [] |
 
-现在 labels 列中的每一行都是一个 GitHub 标签列表，因此我们可以计算每一行的长度，以找出每个议题的标签数量：
+现在`labels`列中的每一行都是一个 GitHub 标签列表，因此我们可以计算每一行的长度，以找出每个议题的标签数量：
 
 ```python
 df_issues["labels"].apply(lambda x : len(x)).value_counts().to_frame().T
@@ -6886,14 +7238,18 @@ df_issues["labels"].apply(lambda x : len(x)).value_counts().to_frame().T
 |---|---|---|---|---|---|---|
 | labels | 6440 | 3057 | 305 | 100 | 25 | 3 |
 
-这表明大多数议题有零个或一个标签，拥有多个标签的议题要少得多。接下来，让我们看看数据集中出现频率最高的前 10 个标签。在 Pandas 中，我们可以通过“展开” labels 列来实现这一点，这样列表中的每个标签都成为一行，然后简单地计算每个标签的出现次数：
+这表明大多数议题有零个或一个标签，拥有多个标签的议题要少得多。接下来，让我们看看数据集中出现频率最高的前 10 个标签。在 Pandas 中，我们可以通过“展开”`labels`列来实现这一点，这样列表中的每个标签都成为一行，然后简单地计算每个标签的出现次数：
 
 ```python
 df_counts = df_issues["labels"].explode().value_counts()
+
 print(f"Number of labels: {len(df_counts)}")
+
 # Display the top-8 label categories
 df_counts.to_frame().head(8).T
 ```
+
+
 
 Number of labels: 65
 
@@ -6901,7 +7257,7 @@ Number of labels: 65
 |---|---|---|---|---|---|---|---|---|
 | labels | 2284 | 649 | 106 | 98 | 64 | 52 | 50 | 46 |
 
-我们可以看到数据集中有 65 个唯一的标签，并且类别非常不平衡，wontfix 和 model card 是最常见的标签。为了使分类问题更易于处理，我们将专注于为标签子集构建一个标注器。例如，一些标签，如 Good First Issue 或 Help Wanted，可能很难从议题描述中预测出来，而其他标签，如 model card，可以通过一个简单的规则来分类，该规则检测何时在 Hugging Face Hub 上添加了模型卡片。
+我们可以看到数据集中有 65 个唯一的标签，并且类别非常不平衡，`wontfix` 和 `model card` 是最常见的标签。为了使分类问题更易于处理，我们将专注于为标签子集构建一个标注器。例如，一些标签，如 `Good First Issue` 或 `Help Wanted`，可能很难从议题描述中预测出来，而其他标签，如 `model card`，可以通过一个简单的规则来分类，该规则检测何时在 Hugging Face Hub 上添加了模型卡片。
 
 以下代码过滤了我们将要处理的标签子集，并对名称进行了标准化，使其更易于阅读：
 
@@ -6967,14 +7323,14 @@ Pipelined NLP systems have largely been superseded by end-to-end neural modeling
 
 labels: ['new model']
 
-在这个例子中，提出了一个新的模型架构，因此 new model 标签是合理的。我们还可以看到标题包含对我们的分类器有用的信息，因此让我们将其与正文字段中的议题描述连接起来：
+在这个例子中，提出了一个新的模型架构，因此 `new model` 标签是合理的。我们还可以看到标题包含对我们的分类器有用的信息，因此让我们将其与正文字段中的议题描述连接起来：
 
 ```python
 df_issues["text"] = (df_issues
                     .apply(lambda x: x["title"] + "\n\n" + x["body"], axis=1))
 ```
 
-在查看其余数据之前，让我们检查数据中是否有任何重复项，并使用 drop_duplicates() 方法删除它们：
+在查看其余数据之前，让我们检查数据中是否有任何重复项，并使用 `drop_duplicates()` 方法删除它们：
 
 ```python
 len_before = len(df_issues)
@@ -7002,7 +7358,7 @@ plt.show()
 
 #### 创建训练集
 
-对于多标签问题，创建训练集和验证集稍微棘手一些，因为无法保证所有标签的平衡。然而，可以近似实现，我们可以使用专门为此目的设置的Scikit-multilearn库。我们需要做的第一件事是将我们的标签集（如pytorch和tokenization）转换为模型可以处理的格式。这里我们可以使用Scikit-learn的MultiLabelBinarizer类，它接受一个标签名称列表，并创建一个向量，其中不存在的标签为零，存在的标签为一。我们可以通过在all_labels上拟合MultiLabelBinarizer来学习从标签名称到ID的映射，如下所示：
+对于多标签问题，创建训练集和验证集稍微棘手一些，因为无法保证所有标签的平衡。然而，可以近似实现，我们可以使用专门为此目的设置的Scikit-multilearn库。我们需要做的第一件事是将我们的标签集（如`pytorch`和`tokenization`）转换为模型可以处理的格式。这里我们可以使用Scikit-learn的`MultiLabelBinarizer`类，它接受一个标签名称列表，并创建一个向量，其中不存在的标签为零，存在的标签为一。我们可以通过在`all_labels`上拟合`MultiLabelBinarizer`来学习从标签名称到ID的映射，如下所示：
 
 ```python
 from sklearn.preprocessing import MultiLabelBinarizer
@@ -7017,9 +7373,9 @@ array([[0, 0, 0, 1, 0, 0, 0, 1, 0],
        [0, 0, 0, 0, 0, 1, 0, 0, 0]])
 ```
 
-在这个简单的例子中，我们可以看到第一行有两个1，对应于tokenization和new model标签，而第二行只有一个命中，对应于pytorch。
+在这个简单的例子中，我们可以看到第一行有两个1，对应于`tokenization`和`new model`标签，而第二行只有一个命中，对应于`pytorch`。
 
-为了创建划分，我们可以使用Scikit-multilearn中的`iterative_train_test_split()`函数，它通过迭代方式创建训练/测试划分以实现标签平衡。我们将其包装在一个可以应用于DataFrame的函数中。由于该函数期望一个二维特征矩阵，我们需要在划分之前为可能的索引添加一个维度：
+为了创建划分，我们可以使用Scikit-multilearn中的`iterative_train_test_split()`函数，它通过迭代方式创建训练/测试划分以实现标签平衡。我们将其包装在一个可以应用于`DataFrame`的函数中。由于该函数期望一个二维特征矩阵，我们需要在划分之前为可能的索引添加一个维度：
 
 ```python
 from skmultilearn.model_selection import iterative_train_test_split
@@ -7046,7 +7402,7 @@ df_train, df_tmp = balanced_split(df_sup, test_size=0.5)
 df_valid, df_test = balanced_split(df_tmp, test_size=0.5)
 ```
 
-最后，让我们创建一个包含所有划分的DatasetDict，以便我们可以轻松地对数据集进行分词并与Trainer集成。这里我们将使用巧妙的`from_pandas()`方法直接从相应的Pandas DataFrame加载每个划分：
+最后，让我们创建一个包含所有划分的`DatasetDict`，以便我们可以轻松地对数据集进行分词并与`Trainer`集成。这里我们将使用巧妙的`from_pandas()`方法直接从相应的`Pandas DataFrame`加载每个划分：
 
 ```python
 from datasets import Dataset, DatasetDict
@@ -7071,7 +7427,6 @@ indices_pool = all_indices
 labels = mlb.transform(ds["train"]["labels"])
 train_samples = [8, 16, 32, 64, 128]
 train_slices, last_k = [], 0
-
 for i, k in enumerate(train_samples):
     # Split off samples necessary to fill the gap to the next split size
     indices_pool, labels, new_slice, _ = iterative_train_test_split(
@@ -7079,7 +7434,6 @@ for i, k in enumerate(train_samples):
     last_k = k
     if i==0: train_slices.append(new_slice)
     else: train_slices.append(np.concatenate((train_slices[-1], new_slice)))
-
 # Add full dataset as last slice
 train_slices.append(all_indices), train_samples.append(len(ds["train"]))
 train_slices = [np.squeeze(train_slice) for train_slice in train_slices]
@@ -7108,7 +7462,7 @@ Actual split sizes:
 每当开始一个新的NLP项目时，实现一组强大的基线总是个好主意。这主要有两个原因：
 
 1.  基于正则表达式、手工规则或非常简单模型的基线可能已经能很好地解决这个问题。在这些情况下，没有理由动用像Transformer这样的大杀器，它们通常在生产环境中更复杂，更难部署和维护。
-2.  基线在探索更复杂模型时提供了快速检查。例如，假设你训练了BERT-large，并在验证集上获得了80%的准确率。你可能会认为这是一个困难的数据集，然后就此罢手。但如果你知道像逻辑回归这样的简单分类器能达到95%的准确率呢？这会引起你的怀疑，并促使你调试你的模型。
+2.  基线在探索更复杂模型时提供了快速检查。例如，假设你训练了`BERT-large`，并在验证集上获得了80%的准确率。你可能会认为这是一个困难的数据集，然后就此罢手。但如果你知道像逻辑回归这样的简单分类器能达到95%的准确率呢？这会引起你的怀疑，并促使你调试你的模型。
 
 所以，让我们从训练一个基线模型开始我们的分析。对于文本分类，一个很好的基线是*朴素贝叶斯分类器*，因为它非常简单、训练快速，并且对输入的扰动相当鲁棒。Scikit-learn的朴素贝叶斯实现开箱即不支持多标签分类，但幸运的是，我们可以再次使用Scikit-multilearn库将问题转化为一对多分类任务，其中我们为*L*个标签训练*L*个二元分类器。首先，让我们使用多标签二值化器在我们的训练集中创建一个新的`label_ids`列。我们可以使用`map()`函数一次性处理所有操作：
 
@@ -7121,6 +7475,16 @@ ds = ds.map(prepare_labels, batched=True)
 ```
 
 为了衡量分类器的性能，我们将使用微观和宏观*F*₁分数，前者跟踪频繁标签上的性能，后者跟踪所有标签上的性能，不考虑频率。由于我们将在不同大小的训练划分上评估每个模型，让我们创建一个带有列表的`defaultdict`来存储每个划分的分数：
+
+```python
+
+
+
+# 训练基线模型
+
+## 准备工作
+
+首先，我们需要导入必要的库并初始化用于存储评估指标的字典：
 
 ```python
 from collections import defaultdict
@@ -7137,6 +7501,7 @@ from skmultilearn.problem_transform import BinaryRelevance
 from sklearn.feature_extraction.text import CountVectorizer
 ```
 
+```python
 for train_slice in train_slices:
     # 获取训练切片和测试数据
     ds_train_sample = ds["train"].select(train_slice)
@@ -7157,6 +7522,7 @@ for train_slice in train_slices:
     # 存储指标
     macro_scores["Naive Bayes"].append(clf_report["macro avg"]["f1-score"])
     micro_scores["Naive Bayes"].append(clf_report["micro avg"]["f1-score"])
+```
 
 这段代码块包含了不少内容，让我们来解析一下。首先，我们获取训练切片并编码标签。然后，我们使用计数向量器通过创建一个词汇表大小的向量来编码文本，其中每个条目对应于一个词在文本中出现的频率。这被称为*词袋*方法，因为所有关于词序的信息都丢失了。接着，我们训练分类器，并使用在测试集上的预测结果，通过分类报告获得微观和宏观 $F_1$ 分数。
 
@@ -7167,7 +7533,6 @@ import matplotlib.pyplot as plt
 
 def plot_metrics(micro_scores, macro_scores, sample_sizes, current_model):
     fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
-
     for run in micro_scores.keys():
         if run == current_model:
             ax0.plot(sample_sizes, micro_scores[run], label=run, linewidth=2)
@@ -7177,7 +7542,6 @@ def plot_metrics(micro_scores, macro_scores, sample_sizes, current_model):
                      linestyle="dashed")
             ax1.plot(sample_sizes, macro_scores[run], label=run,
                      linestyle="dashed")
-
     ax0.set_title("Micro F1 scores")
     ax1.set_title("Macro F1 scores")
     ax0.set_ylabel("Test set F1 score")
@@ -7202,7 +7566,7 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Naive Bayes")
 
 请注意，我们以对数刻度绘制样本数量。从图中可以看出，随着训练样本数量的增加，微观和宏观 $F_1$ 分数都有所提高。由于训练样本如此之少，结果也略显嘈杂，因为每个切片可能具有不同的类别分布。尽管如此，这里重要的是趋势，所以现在让我们看看这些结果与基于 Transformer 的方法相比如何！
 
-### 处理无标签数据
+## 处理无标签数据
 
 我们将考虑的第一种技术是*零样本分类*，它适用于完全没有标签数据的场景。这在工业界出奇地常见，可能是因为没有带标签的历史数据，或者因为获取数据的标签很困难。在本节中，我们将稍微“作弊”，因为我们仍然会使用测试数据来衡量性能，但我们不会使用任何数据来训练模型（否则与后续方法的比较将很困难）。
 
@@ -7212,7 +7576,7 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Naive Bayes")
 
 然后模型应该能为文档的主题提供一个合理的建议，因为这是数据集中自然会出现的文本。²
 
-让我们用以下一个简单问题来进一步说明：假设你有两个孩子，其中一个喜欢有汽车的电影，而另一个更喜欢有动物的电影。不幸的是，他们已经看过了你知道的所有电影，所以你想构建一个函数来告诉你新电影是关于什么主题的。自然地，你转向 Transformer 来完成这项任务。首先尝试的是在填充掩码管道中加载 bert-base，该管道使用掩码语言模型来预测掩码标记的内容：
+让我们用以下一个简单问题来进一步说明：假设你有两个孩子，其中一个喜欢有汽车的电影，而另一个更喜欢有动物的电影。不幸的是，他们已经看过了你知道的所有电影，所以你想构建一个函数来告诉你新电影是关于什么主题的。自然地，你转向 Transformer 来完成这项任务。首先尝试的是在填充掩码管道中加载 `bert-base`，该管道使用掩码语言模型来预测掩码标记的内容：
 
 ```python
 from transformers import pipeline
@@ -7227,7 +7591,6 @@ pipe = pipeline("fill-mask", model="bert-base-uncased")
 ```python
 movie_desc = "The main characters of the movie madagascar \nare a lion, a zebra, a giraffe, and a hippo. "
 prompt = "The movie is about [MASK]."
-
 output = pipe(movie_desc + prompt)
 for element in output:
     print(f"Token {element['token_str']}:\t{element['score']:.3f}%")
@@ -7258,7 +7621,6 @@ Token cars:      0.001%
 
 ```python
 movie_desc = "In the movie transformers aliens \ncan morph into a wide range of vehicles."
-
 output = pipe(movie_desc + prompt, targets=["animals", "cars"])
 for element in output:
     print(f"Token {element['token_str']}:\t{element['score']:.3f}%")
@@ -7293,23 +7655,25 @@ Token animals:   0.006%
 
 <sup>3</sup> A. Williams, N. Nangia, and S.R. Bowman, “A Broad-Coverage Challenge Corpus for Sentence Understanding Through Inference”, (2018); A. Conneau et al., “XNLI: Evaluating Cross-Lingual Sentence Representations”, (2018).
 
+```python
 from transformers import pipeline
 
 pipe = pipeline("zero-shot-classification", device=0)
+```
 
 设置 `device=0` 可确保模型在 GPU 上运行，而非默认的 CPU，从而加速推理。要对文本进行分类，我们只需将其与标签名称一起传递给管道。此外，我们可以设置 `multi_label=True` 以确保返回所有分数，而不仅仅是单标签分类的最大值：
 
-```
+```python
 sample = ds["train"][0]
 print(f"Labels: {sample['labels']}")
 output = pipe(sample["text"], all_labels, multi_label=True)
 print(output["sequence"][:400])
 print("\nPredictions:")
-
 for label, score in zip(output["labels"], output["scores"]):
     print(f"{label}, {score:.2f}")
 ```
 
+```
 标签：['new model']
 添加新的 CANINE 模型
 
@@ -7331,6 +7695,7 @@ documentation, 0.25
 model training, 0.24
 tokenization, 0.17
 pipeline, 0.16
+```
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_289_0.png)
 
@@ -7340,7 +7705,7 @@ pipeline, 0.16
 
 让我们编写一个函数，将单个示例输入零样本流水线，然后通过运行 `map()` 将其扩展到整个验证集：
 
-```
+```python
 def zero_shot_pipeline(example):
     output = pipe(example["text"], all_labels, multi_label=True)
     example["predicted_labels"] = output["labels"]
@@ -7357,29 +7722,47 @@ ds_zero_shot = ds["valid"].map(zero_shot_pipeline)
 
 为了帮助我们确定哪种方法最好，让我们编写一个 `get_preds()` 函数，应用其中一种方法来获取预测结果：
 
-```
+```python
 def get_preds(example, threshold=None, topk=None):
     preds = []
     if threshold:
-        for label, score in zip(example["predicted_labels"], example["scores"]):
-            if score >= threshold:
-                preds.append(label)
-    elif topk:
-        for i in range(topk):
-            preds.append(example["predicted_labels"][i])
-    else:
-        raise ValueError("Set either `threshold` or `topk`.")
-    return {"pred_label_ids": list(np.squeeze(mlb.transform([preds])))}
+```
+
+
+
+```
+for label, score in zip(example["predicted_labels"], example["scores"]):
+
+    if score >= threshold:
+
+        preds.append(label)
+
+elif topk:
+
+    for i in range(topk):
+
+        preds.append(example["predicted_labels"][i])
+
+else:
+
+    raise ValueError("Set either `threshold` or `topk`.")
+
+return {"pred_label_ids": list(np.squeeze(mlb.transform([preds])))}
 ```
 
 接下来，让我们编写第二个函数 `get_clf_report()`，它从带有预测标签的数据集中返回 Scikit-learn 分类报告：
 
 ```
 def get_clf_report(ds):
+
     y_true = np.array(ds["label_ids"])
+
     y_pred = np.array(ds["pred_label_ids"])
+
     return classification_report(
+
         y_true, y_pred, target_names=mlb.classes_, zero_division=0,
+
         output_dict=True)
 ```
 
@@ -7387,19 +7770,31 @@ def get_clf_report(ds):
 
 ```
 macros, micros = [], []
+
 topks = [1, 2, 3, 4]
+
 for topk in topks:
+
     ds_zero_shot = ds_zero_shot.map(get_preds, batched=False,
+
                                     fn_kwargs={'topk': topk})
+
     clf_report = get_clf_report(ds_zero_shot)
+
     micros.append(clf_report['micro avg']['f1-score'])
+
     macros.append(clf_report['macro avg']['f1-score'])
 
 plt.plot(topks, micros, label='Micro F1')
+
 plt.plot(topks, macros, label='Macro F1')
+
 plt.xlabel("Top-k")
+
 plt.ylabel("F1-score")
+
 plt.legend(loc='best')
+
 plt.show()
 ```
 
@@ -7409,19 +7804,31 @@ plt.show()
 
 ```
 macros, micros = [], []
+
 thresholds = np.linspace(0.01, 1, 100)
+
 for threshold in thresholds:
+
     ds_zero_shot = ds_zero_shot.map(get_preds,
+
                                     fn_kwargs={"threshold": threshold})
+
     clf_report = get_clf_report(ds_zero_shot)
+
     micros.append(clf_report["micro avg"]["f1-score"])
+
     macros.append(clf_report["macro avg"]["f1-score"])
 
 plt.plot(thresholds, micros, label="Micro F1")
+
 plt.plot(thresholds, macros, label="Macro F1")
+
 plt.xlabel("Threshold")
+
 plt.ylabel("F1-score")
+
 plt.legend(loc="best")
+
 plt.show()
 ```
 
@@ -7429,8 +7836,11 @@ plt.show()
 
 ```
 best_t, best_micro = thresholds[np.argmax(micros)], np.max(micros)
+
 print(f'Best threshold (micro): {best_t} with F1-score {best_micro:.2f}.')
+
 best_t, best_macro = thresholds[np.argmax(macros)], np.max(macros)
+
 print(f'Best threshold (micro): {best_t} with F1-score {best_macro:.2f}.')
 ```
 
@@ -7443,10 +7853,15 @@ print(f'Best threshold (micro): {best_t} with F1-score {best_macro:.2f}.')
 
 ```
 ds_zero_shot = ds['test'].map(zero_shot_pipeline)
+
 ds_zero_shot = ds_zero_shot.map(get_preds, fn_kwargs={'topk': 1})
+
 clf_report = get_clf_report(ds_zero_shot)
+
 for train_slice in train_slices:
+
     macro_scores['Zero Shot'].append(clf_report['macro avg']['f1-score'])
+
     micro_scores['Zero Shot'].append(clf_report['micro avg']['f1-score'])
 
 plot_metrics(micro_scores, macro_scores, train_samples, "Zero Shot")
@@ -7507,14 +7922,19 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Zero Shot")
 
 ```
 from transformers import set_seed
+
 import nlpaug.augmenter.word as naw
 
 set_seed(3)
+
 aug = naw.ContextualWordEmbsAug(model_path="distilbert-base-uncased",
+
                                 device="cpu", action="substitute")
 
 text = "Transformers are the most popular toys"
+
 print(f"Original text: {text}")
+
 print(f"Augmented text: {aug.augment(text)}")
 ```
 
@@ -7525,20 +7945,29 @@ Augmented text: transformers'the most popular toys
 
 ```
 def augment_text(batch, transformations_per_example=1):
+
     text_aug, label_ids = [], []
+
     for text, labels in zip(batch["text"], batch["label_ids"]):
+
         text_aug += [text]
+
         label_ids += [labels]
+
         for _ in range(transformations_per_example):
+
             text_aug += [aug.augment(text)]
+
             label_ids += [labels]
+
     return {"text": text_aug, "label_ids": label_ids}
 ```
 
-现在，当我们把这个函数传递给 map() 方法时，就可以通过 transformations_per_example 参数生成任意数量的新样本。我们可以在代码中使用这个函数来训练朴素贝叶斯分类器，只需在选择数据切片后添加一行代码：
+现在，当我们把这个函数传递给 `map()` 方法时，就可以通过 `transformations_per_example` 参数生成任意数量的新样本。我们可以在代码中使用这个函数来训练朴素贝叶斯分类器，只需在选择数据切片后添加一行代码：
 
 ```
 ds_train_sample = ds_train_sample.map(augment_text, batched=True,
+
     remove_columns=ds_train_sample.column_names).shuffle(seed=42)
 ```
 
@@ -7548,9 +7977,7 @@ ds_train_sample = ds_train_sample.map(augment_text, batched=True,
 plot_metrics(micro_scores, macro_scores, train_samples, "Naive Bayes + Aug")
 ```
 
-![](img/5a3afccbac19a77dd92544d26c81e0e9_297_0.png)
 
-![](img/5a3afccbac19a77dd92544d26c81e0e9_297_1.png)
 
 从图中我们可以看到，少量的数据增强将朴素贝叶斯分类器的 $F_1$ 分数提高了约 5 个点，并且当训练样本达到约 170 个时，其宏平均分数就超过了零样本流水线。现在，让我们来看一种基于使用大型语言模型嵌入的方法。
 
@@ -7560,13 +7987,11 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Naive Bayes + Aug")
 
 在本节中，我们将创建一个模仿 OpenAI API 分类端点的文本分类器。其思路遵循一个三步流程：
 
-1.  使用语言模型对所有带标签的文本进行嵌入。
-2.  对存储的嵌入执行最近邻搜索。
-3.  聚合最近邻的标签以获得预测结果。
+1. 使用语言模型对所有带标签的文本进行嵌入。
+2. 对存储的嵌入执行最近邻搜索。
+3. 聚合最近邻的标签以获得预测结果。
 
 该过程如图 9-3 所示，图中展示了带标签的数据如何通过模型进行嵌入并与标签一起存储。当需要对新文本进行分类时，同样对其进行嵌入，并根据最近邻的标签给出预测。校准要搜索的邻居数量非常重要，因为邻居太少可能带来噪声，太多则可能混入相邻组的数据。
-
-![](img/5a3afccbac19a77dd92544d26c81e0e9_298_0.png)
 
 这种方法的美妙之处在于，无需对模型进行微调即可利用有限的可用带标签数据点。相反，使该方法奏效的主要决策是选择一个合适的模型，理想情况下该模型应在与你的数据集相似的领域上进行过预训练。
 
@@ -7576,7 +8001,7 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Naive Bayes + Aug")
 
 为了了解其工作原理，让我们加载一个 GPT-2 分词器和模型，定义平均池化操作，并将整个过程封装在一个简单的 `embed_text()` 函数中：
 
-```
+```python
 import torch
 from transformers import AutoTokenizer, AutoModel
 
@@ -7607,11 +8032,9 @@ def embed_text(examples):
     return {"embedding": pooled_embeds.cpu().numpy()}
 ```
 
-现在我们可以获取每个数据集划分的嵌入。请注意，GPT 风格的模型没有填充词元，因此在获取嵌入之前，我们需要添加一个。
+现在我们可以获取每个数据集划分的嵌入。请注意，GPT 风格的模型没有填充词元，因此在获取嵌入之前，我们需要添加一个。以批量方式处理，如前面代码所示。为此，我们将复用字符串结束符标记：
 
-以批量方式处理，如前面代码所示。为此，我们将复用字符串结束符标记：
-
-```
+```python
 tokenizer.pad_token = tokenizer.eos_token
 embs_train = ds["train"].map(embed_text, batched=True, batch_size=16)
 embs_valid = ds["valid"].map(embed_text, batched=True, batch_size=16)
@@ -7620,19 +8043,17 @@ embs_test = ds["test"].map(embed_text, batched=True, batch_size=16)
 
 现在我们有了所有嵌入向量，需要建立一个搜索系统。我们可以编写一个函数来计算，例如，新查询文本的嵌入向量与训练集中现有嵌入向量之间的余弦相似度。或者，我们可以使用🤗 Datasets内置的*FAISS索引*结构。[^5] 我们在第7章已经接触过FAISS。你可以将其视为嵌入向量的搜索引擎，稍后我们将更仔细地了解其工作原理。我们可以使用数据集的现有字段，通过`add_faiss_index()`创建FAISS索引，或者通过`add_faiss_index_from_external_arrays()`将新的嵌入向量加载到数据集中。让我们使用前一个函数，将训练嵌入向量添加到数据集中，如下所示：
 
-```
+```python
 embs_train.add_faiss_index("embedding")
 ```
 
-这创建了一个名为embedding的新FAISS索引。现在我们可以通过调用`get_nearest_examples()`函数执行最近邻查找。它返回最近的邻居以及每个邻居的匹配分数。我们需要指定查询嵌入向量以及要检索的最近邻数量。让我们试一试，查看与示例最接近的文档：
+这创建了一个名为`embedding`的新FAISS索引。现在我们可以通过调用`get_nearest_examples()`函数执行最近邻查找。它返回最近的邻居以及每个邻居的匹配分数。我们需要指定查询嵌入向量以及要检索的最近邻数量。让我们试一试，查看与示例最接近的文档：
 
-```
+```python
 i, k = 0, 3 # 选择第一个查询和3个最近邻
 rn, nl = "\r\n\r\n", "\n" # 用于移除文本中的换行符以紧凑显示
-
 query = np.array(embs_valid[i]["embedding"], dtype=np.float32)
 scores, samples = embs_train.get_nearest_examples("embedding", query, k=k)
-
 print(f"QUERY LABELS: {embs_valid[i]['labels']}")
 print(f"QUERY TEXT:\n{embs_valid[i]['text'][:200].replace(rn, nl)} [...]\n")
 print("="*50)
@@ -7644,53 +8065,79 @@ for score, label, text in zip(scores, samples["labels"], samples["text"]):
     print(f"LABELS: {label}")
 ```
 
+```
 QUERY LABELS: ['new model']
 QUERY TEXT:
 Implementing efficient self attention in T5
 
 > 5 J. Johnson, M. Douze, and H. Jégou, "Billion-Scale Similarity Search with GPUs", (2017).
 
-```
 # ⭐ New model addition
+
 My teammates and I (including @ice-americano) would like to use efficient self attention methods such as Linformer, Performer and [...]
 
 ==================================================
+
 Retrieved documents:
+
 ==================================================
+
 TEXT:
+
 Add Linformer model
 
 # ⭐ New model addition
+
 ## Model description
+
 ### Linformer: Self-Attention with Linear Complexity
+
 Paper published June 9th on ArXiv: https://arxiv.org/abs/2006.04768
+
 La [...]
+
 SCORE: 54.92
+
 LABELS: ['new model']
+
 ==================================================
+
 TEXT:
+
 Add FAVOR+ / Performer attention
 
 # ⭐ FAVOR+ / Performer attention addition
+
 Are there any plans to add this new attention approximation block to Transformers library?
+
 ## Model description
+
 The n [...]
+
 SCORE: 57.90
+
 LABELS: ['new model']
+
 ==================================================
+
 TEXT:
+
 Implement DeLighT: Very Deep and Light-weight Transformers
 
 # ⭐ New model addition
+
 ## Model description
+
 DeLighT, that delivers similar or better performance than transformer-based models with sign [...]
+
 SCORE: 60.12
+
 LABELS: ['new model']
 ```
 
 很好！这正是我们所期望的：通过嵌入向量查找获得的三个检索文档都具有相同的标签，而且从标题我们已经可以看出它们都非常相似。查询和检索文档都围绕添加新的高效Transformer模型展开。然而，问题仍然存在：$k$的最佳值是多少？同样，我们应如何聚合检索文档的标签？例如，我们应该检索三个文档并分配所有至少出现两次的标签吗？还是应该选择20个并使用所有至少出现五次的标签？让我们系统地研究这个问题：我们将尝试几个$k$值，然后使用一个辅助函数改变标签分配的阈值$m < k$。我们将记录每种设置的宏平均和微平均性能，以便稍后决定哪次运行表现最好。我们可以利用`get_nearest_examples_batch()`函数，它接受一批查询，而不是循环遍历验证集中的每个样本：
 
-```
+```python
 def get_sample_preds(sample, m):
     return (np.sum(sample["label_ids"], axis=0) >= m).astype(int)
 
@@ -7712,15 +8159,13 @@ def find_best_k_m(ds_train, valid_queries, valid_labels, max_k=17):
 
 让我们检查使用所有训练样本时的最佳值，并可视化所有$k$和$m$配置的分数：
 
-```
+```python
 valid_labels = np.array(embs_valid["label_ids"])
 valid_queries = np.array(embs_valid["embedding"], dtype=np.float32)
 perf_micro, perf_macro = find_best_k_m(embs_train, valid_queries, valid_labels)
-
 fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(10, 3.5), sharey=True)
 ax0.imshow(perf_micro)
 ax1.imshow(perf_macro)
-
 ax0.set_title("micro scores")
 ax0.set_ylabel("k")
 ax1.set_title("macro scores")
@@ -7731,43 +8176,47 @@ for ax in [ax0, ax1]:
 plt.show()
 ```
 
-![](img/5a3afccbac19a77dd92544d26c81e0e9_303_0.png)
-
 从图中我们可以看到一个规律：对于给定的$k$，选择$m$过大或过小都会导致次优结果。当选择$m/k$的比例约为$1/3$时，性能最佳。让我们看看哪个$k$和$m$能给出整体最佳结果：
 
-```
-python
+```python
 k, m = np.unravel_index(perf_micro.argmax(), perf_micro.shape)
 print(f"Best k: {k}, best m: {m}")
+```
 
-
+```
 Best k: 15, best m: 5
 ```
 
 当我们选择$k = 15$和$m = 5$时，性能最佳，换句话说，检索15个最近邻，然后分配至少出现5次的标签。现在我们有了一个寻找嵌入向量查找最佳值的好方法，我们可以像处理朴素贝叶斯分类器那样，遍历训练集的切片并评估性能。在切片数据集之前，我们需要移除索引，因为我们不能像切片数据集那样切片FAISS索引。其余的循环保持完全相同，只是增加了使用验证集来获取最佳$k$和$m$值：
 
-```
-python
+```python
 embs_train.drop_index("embedding")
 test_labels = np.array(embs_test["label_ids"])
 test_queries = np.array(embs_test["embedding"], dtype=np.float32)
-
 for train_slice in train_slices:
     # 从训练切片创建Faiss索引
     embs_train_tmp = embs_train.select(train_slice)
     embs_train_tmp.add_faiss_index("embedding")
     # 使用验证集获取最佳k, m值
     perf_micro, _ = find_best_k_m(embs_train_tmp, valid_queries, valid_labels)
-    k, m = np.unravel_index(perf_micro.argmax(), perf_micro.shape)
-    # 在测试集上获取预测
-    _, samples = embs_train_tmp.get_nearest_examples_batch("embedding",
-                                                          test_queries,
-                                                          k=int(k))
-    y_pred = np.array([get_sample_preds(s, m) for s in samples])
-    # 评估预测
 ```
 
-### 使用FAISS进行高效相似性搜索
+
+
+`k, m = np.unravel_index(perf_micro.argmax(), perf_micro.shape)`
+
+在测试集上获取预测：
+
+```
+_, samples = embs_train_tmp.get_nearest_examples_batch("embedding",
+                                                      test_queries,
+                                                      k=int(k))
+y_pred = np.array([get_sample_preds(s, m) for s in samples])
+```
+
+评估预测。
+
+## 使用FAISS进行高效相似性搜索
 
 我们首次接触FAISS是在第7章，当时我们用它通过DPR嵌入向量来检索文档。这里我们将简要介绍FAISS库的工作原理，以及它为何是机器学习工具箱中的强大工具。
 
@@ -7775,19 +8224,19 @@ for train_slice in train_slices:
 
 为了加速文本搜索，我们通常会创建一个倒排索引，将术语映射到文档。倒排索引的工作原理类似于书末的索引：每个词都映射到它出现的页面（或在我们的情况下，是文档）。当我们稍后运行查询时，可以快速查找搜索词出现在哪些文档中。这种方法对离散对象（如单词）很有效，但对连续对象（如向量）则不适用。每个文档可能都有一个唯一的向量，因此索引永远不会与新向量匹配。我们需要寻找的是接近或相似的匹配，而不是精确匹配。
 
-当我们想要在数据库中找到与查询向量最相似的向量时，理论上需要将查询向量与数据库中的每个$n$个向量进行比较。对于本章中的小型数据库来说这没有问题，但如果扩展到数千甚至数百万条目，每次查询都需要等待一段时间才能处理完成。
+当我们想要在数据库中找到与查询向量最相似的向量时，理论上需要将查询向量与数据库中的每个`n`个向量进行比较。对于本章中的小型数据库来说这没有问题，但如果扩展到数千甚至数百万条目，每次查询都需要等待一段时间才能处理完成。
 
-FAISS通过几种技巧解决了这个问题。主要思想是对数据集进行分区。如果我们只需要将查询向量与数据库的一个子集进行比较，就可以显著加快速度。但如果只是随机分区数据集，我们如何决定搜索哪个分区，以及如何保证找到最相似的条目？显然，必须有一个更好的解决方案：对数据集应用*k*-均值聚类！这将根据相似性将嵌入向量分组。此外，对于每个组，我们得到一个质心向量，即该组所有成员的平均值（图9-4）。
+FAISS通过几种技巧解决了这个问题。主要思想是对数据集进行分区。如果我们只需要将查询向量与数据库的一个子集进行比较，就可以显著加快速度。但如果只是随机分区数据集，我们如何决定搜索哪个分区，以及如何保证找到最相似的条目？显然，必须有一个更好的解决方案：对数据集应用`k`-均值聚类！这将根据相似性将嵌入向量分组。此外，对于每个组，我们得到一个质心向量，即该组所有成员的平均值（图9-4）。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_306_0.png)
 
 *图9-4. FAISS索引的结构：灰色点表示添加到索引的数据点，粗体黑点是通过k-means聚类找到的聚类中心，彩色区域表示属于某个聚类中心的区域*
 
-有了这样的分组，在*n*个向量中搜索就容易多了：我们首先在*k*个质心中搜索与查询最相似的那个（*k*次比较），然后在组内搜索（$\frac{k}{n}$个元素需要比较）。这将比较次数从*n*减少到$k + \frac{n}{k}$。那么问题来了，*k*的最佳值是多少？如果*k*太小，每个组在第二步中仍然包含许多需要比较的样本；如果*k*太大，则需要搜索许多质心。寻找函数$f(k) = k + \frac{n}{k}$关于*k*的最小值，我们发现$k = \sqrt{n}$。实际上，我们可以用下面的图形来可视化这一点，其中$n = 2^{20}$。
+有了这样的分组，在`n`个向量中搜索就容易多了：我们首先在`k`个质心中搜索与查询最相似的那个（`k`次比较），然后在组内搜索（`n/k`个元素需要比较）。这将比较次数从`n`减少到`k + n/k`。那么问题来了，`k`的最佳值是多少？如果`k`太小，每个组在第二步中仍然包含许多需要比较的样本；如果`k`太大，则需要搜索许多质心。寻找函数`f(k) = k + n/k`关于`k`的最小值，我们发现`k = sqrt(n)`。实际上，我们可以用下面的图形来可视化这一点，其中`n = 2^20`。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_307_0.png)
 
-在图中，你可以看到比较次数作为聚类数量的函数。我们正在寻找这个函数的最小值，即需要进行最少比较次数的地方。我们可以看到最小值正好在我们预期的地方，即$\sqrt{2^{20}} = 2^{10} = 1,024$。
+在图中，你可以看到比较次数作为聚类数量的函数。我们正在寻找这个函数的最小值，即需要进行最少比较次数的地方。我们可以看到最小值正好在我们预期的地方，即`sqrt(2^20) = 2^10 = 1,024`。
 
 除了通过分区加速查询外，FAISS还允许你利用GPU进一步加速。如果内存成为问题，还有几种选项可以通过高级量化方案压缩向量。如果你想在项目中使用FAISS，该仓库有一个简单的[指南](https://github.com/facebookresearch/faiss/wiki)，帮助你为用例选择合适的方法。
 
@@ -7813,6 +8262,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_ckpt)
 
 def tokenize(batch):
     return tokenizer(batch["text"], truncation=True, max_length=128)
+
 ds_enc = ds.map(tokenize, batched=True)
 ds_enc = ds_enc.remove_columns(['labels', 'text'])
 ```
@@ -7826,7 +8276,7 @@ ds_enc = ds_enc.map(lambda x: {"label_ids_f": x["label_ids"].to(torch.float)},
 ds_enc = ds_enc.rename_column("label_ids_f", "label_ids")
 ```
 
-由于训练数据有限，我们很可能会很快过拟合，因此我们设置`load_best_model_at_end=True`，并根据微平均$F_1$分数选择最佳模型：
+由于训练数据有限，我们很可能会很快过拟合，因此我们设置`load_best_model_at_end=True`，并根据微平均`F1`分数选择最佳模型：
 
 ```python
 from transformers import Trainer, TrainingArguments
@@ -7840,7 +8290,7 @@ training_args_fine_tune = TrainingArguments(
     save_total_limit=1, log_level='error')
 ```
 
-我们需要 $F_1$ 分数来选择最佳模型，因此需要确保在评估过程中计算该分数。由于模型返回的是 logits，我们首先需要用 sigmoid 函数对预测结果进行归一化，然后通过简单阈值将其二值化。接着从分类报告中提取我们关注的分数：
+我们需要`F1`分数来选择最佳模型，因此需要确保在评估过程中计算该分数。由于模型返回的是logits，我们首先需要用sigmoid函数对预测结果进行归一化，然后通过简单阈值将其二值化。接着从分类报告中提取我们关注的分数：
 
 ```python
 from scipy.special import expit as sigmoid
@@ -7849,7 +8299,6 @@ def compute_metrics(pred):
     y_true = pred.label_ids
     y_pred = sigmoid(pred.predictions)
     y_pred = (y_pred > 0.5).astype(float)
-
     clf_dict = classification_report(y_true, y_pred, target_names=all_labels,
                                     zero_division=0, output_dict=True)
     return {"micro f1": clf_dict["micro avg"]["f1-score"],
@@ -7872,13 +8321,11 @@ for train_slice in train_slices:
         compute_metrics=compute_metrics,
         train_dataset=ds_enc["train"].select(train_slice),
         eval_dataset=ds_enc["valid"],)
-
     trainer.train()
     pred = trainer.predict(ds_enc["test"])
     metrics = compute_metrics(pred)
     macro_scores["Fine-tune (vanilla)"].append(metrics["macro f1"])
     micro_scores["Fine-tune (vanilla)"].append(metrics["micro f1"])
-
 plot_metrics(micro_scores, macro_scores, train_samples, "Fine-tune (vanilla)")
 ```
 
@@ -7886,11 +8333,11 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Fine-tune (vanilla)")
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_310_1.png)
 
-首先我们看到，当有大约 64 个样本时，仅仅在数据集上微调一个标准的 BERT 模型就能取得有竞争力的结果。我们还看到，在此之前行为有些不稳定，这同样是由于在小样本上训练模型，其中某些标签可能分布极不平衡。在利用数据集的无标签部分之前，让我们快速了解另一种在少样本领域使用语言模型的有前景的方法。
+首先我们看到，当有大约64个样本时，仅仅在数据集上微调一个标准的BERT模型就能取得有竞争力的结果。我们还看到，在此之前行为有些不稳定，这同样是由于在小样本上训练模型，其中某些标签可能分布极不平衡。在利用数据集的无标签部分之前，让我们快速了解另一种在少样本领域使用语言模型的有前景的方法。
 
 ### 基于提示的上下文学习与少样本学习
 
-我们在本章前面看到，可以使用像 BERT 或 GPT-2 这样的语言模型，通过使用提示并解析模型的 token 预测来将其适配到监督任务。这与添加特定任务头部并调整模型参数以适应任务的经典方法不同。优点是这种方法不需要任何训练数据，但缺点是如果我们有标签数据，似乎无法利用它。存在一个我们可以有时利用的中间地带，称为*上下文*或*少样本学习*。
+我们在本章前面看到，可以使用像BERT或GPT-2这样的语言模型，通过使用提示并解析模型的token预测来将其适配到监督任务。这与添加特定任务头部并调整模型参数以适应任务的经典方法不同。优点是这种方法不需要任何训练数据，但缺点是如果我们有标签数据，似乎无法利用它。存在一个我们可以有时利用的中间地带，称为*上下文*或*少样本学习*。
 
 为了说明这个概念，考虑一个英法翻译任务。在零样本范式中，我们可能会构建如下提示：
 
@@ -7900,11 +8347,11 @@ thanks =>
 """
 ```
 
-这有望提示模型预测单词“merci”的 token。我们在第 6 章使用 GPT-2 进行摘要时已经看到，在文本中添加“TL;DR”会提示模型生成摘要，而无需显式训练。GPT-3 论文的一个有趣发现是，大型语言模型能够有效地从提示中呈现的示例中学习——因此，前面的翻译示例可以添加几个英德翻译示例，这将使模型在该任务上表现得更好。⁶
+这有望提示模型预测单词“merci”的token。我们在第6章使用GPT-2进行摘要时已经看到，在文本中添加“TL;DR”会提示模型生成摘要，而无需显式训练。GPT-3论文的一个有趣发现是，大型语言模型能够有效地从提示中呈现的示例中学习——因此，前面的翻译示例可以添加几个英德翻译示例，这将使模型在该任务上表现得更好。⁶
 
-此外，作者发现，模型规模越大，它们利用上下文示例的能力就越强，从而带来显著的性能提升。尽管 GPT-3 规模的模型在生产中使用具有挑战性，但这是一个令人兴奋的新兴研究领域，人们已经构建了很酷的应用程序，例如一个自然语言 shell，其中命令以自然语言输入，并由 GPT-3 解析为 shell 命令。
+此外，作者发现，模型规模越大，它们利用上下文示例的能力就越强，从而带来显著的性能提升。尽管GPT-3规模的模型在生产中使用具有挑战性，但这是一个令人兴奋的新兴研究领域，人们已经构建了很酷的应用程序，例如一个自然语言shell，其中命令以自然语言输入，并由GPT-3解析为shell命令。
 
-使用标签数据的另一种方法是创建提示和期望预测的示例，并在这些示例上继续训练语言模型。一种名为 ADAPET 的新方法采用了这种方法，并在各种任务上击败了 GPT-3，⁷ 使用生成的提示调整模型。Hugging Face 研究人员最近的工作表明，这种方法可能比微调自定义头部更节省数据。⁸
+使用标签数据的另一种方法是创建提示和期望预测的示例，并在这些示例上继续训练语言模型。一种名为ADAPET的新方法采用了这种方法，并在各种任务上击败了GPT-3，⁷ 使用生成的提示调整模型。Hugging Face研究人员最近的工作表明，这种方法可能比微调自定义头部更节省数据。⁸
 
 ⁶ T. Brown et al., “Language Models Are Few-Shot Learners”, (2020).
 ⁷ D. Tam et al., “Improving and Simplifying Pattern Exploiting Training”, (2021).
@@ -7916,7 +8363,7 @@ thanks =>
 
 虽然能够访问大量高质量的标记数据是训练分类器的最佳情况，但这并不意味着无标签数据毫无价值。想想我们使用的大多数模型的预训练：尽管它们是在互联网上大多不相关的数据上训练的，但我们可以利用预训练权重在各种文本上执行其他任务。这是自然语言处理中迁移学习的核心思想。自然，如果下游任务与预训练文本具有相似的文本结构，迁移效果会更好，因此如果我们能使预训练任务更接近下游目标，我们可能可以改进迁移。
 
-让我们从我们的具体用例来思考这个问题：BERT 是在 BookCorpus 和英文维基百科上预训练的，包含代码和 GitHub issues 的文本在这些数据集中绝对是一个小众领域。如果我们从头开始预训练 BERT，我们可以在所有 GitHub issues 的爬取数据上进行。然而，这将非常昂贵，而且 BERT 学到的许多语言方面对于 GitHub issues 仍然有效。那么，在从头重新训练和直接使用模型进行分类之间是否存在中间地带？是的，它被称为领域适应（我们在第 7 章的问答中也见过）。我们不必从头重新训练语言模型，而是可以在来自我们领域的数据上继续训练它。在这一步中，我们使用经典的掩码语言建模目标，这意味着我们不需要任何标记数据。之后，我们可以将适应后的模型作为分类器加载并进行微调，从而利用无标签数据。
+让我们从我们的具体用例来思考这个问题：BERT是在BookCorpus和英文维基百科上预训练的，包含代码和GitHub issues的文本在这些数据集中绝对是一个小众领域。如果我们从头开始预训练BERT，我们可以在所有GitHub issues的爬取数据上进行。然而，这将非常昂贵，而且BERT学到的许多语言方面对于GitHub issues仍然有效。那么，在从头重新训练和直接使用模型进行分类之间是否存在中间地带？是的，它被称为领域适应（我们在第7章的问答中也见过）。我们不必从头重新训练语言模型，而是可以在来自我们领域的数据上继续训练它。在这一步中，我们使用经典的掩码语言建模目标，这意味着我们不需要任何标记数据。之后，我们可以将适应后的模型作为分类器加载并进行微调，从而利用无标签数据。
 
 领域适应的美妙之处在于，与标记数据相比，无标签数据通常非常丰富。此外，适应后的模型可以重用于许多用例。想象一下，你想构建一个电子邮件分类器，并对所有历史电子邮件进行领域适应。你以后可以将相同的模型用于命名实体识别或另一个分类任务，如情感分析，因为这种方法与下游任务无关。
 
@@ -7924,9 +8371,9 @@ thanks =>
 
 #### 微调语言模型
 
-在本节中，我们将使用掩码语言建模在数据集的无标签部分上微调预训练的 BERT 模型。为此，我们只需要两个新概念：标记化数据时的额外步骤和一个特殊的数据整理器。让我们从标记化开始。
+在本节中，我们将使用掩码语言建模在数据集的无标签部分上微调预训练的BERT模型。为此，我们只需要两个新概念：标记化数据时的额外步骤和一个特殊的数据整理器。让我们从标记化开始。
 
-除了文本中的普通 token 外，标记器还会向序列添加特殊 token，例如用于分类和下一句预测的 [CLS] 和 [SEP] token。当我们进行掩码语言建模时，我们希望确保不会训练模型也预测这些 token。为此，我们将它们从损失中屏蔽掉，我们可以通过设置 return_special_tokens_mask=True 在标记化时获得掩码。让我们用这个设置重新标记文本：
+除了文本中的普通token外，标记器还会向序列添加特殊token，例如用于分类和下一句预测的`[CLS]`和`[SEP]`token。当我们进行掩码语言建模时，我们希望确保不会训练模型也预测这些token。为此，我们将它们从损失中屏蔽掉，我们可以通过设置`return_special_tokens_mask=True`在标记化时获得掩码。让我们用这个设置重新标记文本：
 
 ```python
 def tokenize(batch):
@@ -7937,9 +8384,11 @@ ds_mlm = ds.map(tokenize, batched=True)
 ds_mlm = ds_mlm.remove_columns(["labels", "text", "label_ids"])
 ```
 
+
+
 开始掩码语言建模所缺少的是在输入序列中掩码 token 并在输出中获得目标 token 的机制。我们可以通过设置一个函数来掩码随机 token 并为这些序列创建标签来实现这一点。但这会使数据集大小加倍，因为我们还会在数据集中存储目标序列，并且这意味着每个 epoch 我们都会使用相同的序列掩码。
 
-一个更优雅的解决方案是使用数据整理器。记住，数据整理器是构建数据集和模型调用之间桥梁的函数。从数据集中采样一个批次，数据整理器准备批次中的元素以馈送给模型。在我们遇到的最简单情况下，它只是将每个元素的张量连接成一个张量。在我们的例子中，我们可以用它来动态进行掩码和标签生成。这样我们就不需要存储标签，并且每次采样时都会获得新的掩码。此任务的数据整理器称为 DataCollatorForLanguageModeling。我们用模型的标记器和我们希望通过 mlm_probability 参数掩码的 token 比例来初始化它。我们将使用这个整理器掩码 15% 的 token，这遵循了 BERT 论文中的过程：
+一个更优雅的解决方案是使用数据整理器。记住，数据整理器是构建数据集和模型调用之间桥梁的函数。从数据集中采样一个批次，数据整理器准备批次中的元素以馈送给模型。在我们遇到的最简单情况下，它只是将每个元素的张量连接成一个张量。在我们的例子中，我们可以用它来动态进行掩码和标签生成。这样我们就不需要存储标签，并且每次采样时都会获得新的掩码。此任务的数据整理器称为`DataCollatorForLanguageModeling`。我们用模型的标记器和我们希望通过`mlm_probability`参数掩码的 token 比例来初始化它。我们将使用这个整理器掩码 15% 的 token，这遵循了 BERT 论文中的过程：
 
 ```python
 from transformers import DataCollatorForLanguageModeling, set_seed
@@ -7954,16 +8403,14 @@ data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer,
 set_seed(3)
 data_collator.return_tensors = "np"
 inputs = tokenizer("Transformers are awesome!", return_tensors="np")
-
-
 outputs = data_collator([{"input_ids": inputs["input_ids"][0]}])
-
 pd.DataFrame({
     "Original tokens": tokenizer.convert_ids_to_tokens(inputs["input_ids"][0]),
     "Masked tokens": tokenizer.convert_ids_to_tokens(outputs["input_ids"][0]),
     "Original input_ids": original_input_ids,
     "Masked input_ids": masked_input_ids,
     "Labels": outputs["labels"][0]}).T
+```
 
 | | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
@@ -7975,13 +8422,13 @@ pd.DataFrame({
 
 我们看到，对应于感叹号的词元已被替换为遮蔽词元。此外，数据整理器返回了一个标签数组，其中原始词元对应的值为−100，而被遮蔽词元对应的值为其词元ID。正如我们之前所见，在计算损失时，包含−100的条目会被忽略。现在，让我们将数据整理器的格式切换回PyTorch：
 
-```
+```python
 data_collator.return_tensors = "pt"
 ```
 
-有了分词器和数据整理器，我们就可以开始微调掩码语言模型了。我们像往常一样设置TrainingArguments和Trainer：
+有了分词器和数据整理器，我们就可以开始微调掩码语言模型了。我们像往常一样设置`TrainingArguments`和`Trainer`：
 
-```
+```python
 from transformers import AutoModelForMaskedLM
 
 training_args = TrainingArguments(
@@ -7995,13 +8442,12 @@ trainer = Trainer(
     train_dataset=ds_mlm["unsup"], eval_dataset=ds_mlm["train"])
 
 trainer.train()
-
 trainer.push_to_hub("Training complete!")
 ```
 
 我们可以访问训练器的日志历史，以查看模型的训练损失和验证损失。所有日志都存储在`trainer.state.log_history`中，是一个字典列表，我们可以轻松地将其加载到Pandas DataFrame中。由于训练损失和验证损失是在不同的步骤记录的，因此数据框中存在缺失值。因此，在绘制指标之前，我们先删除缺失值：
 
-```
+```python
 df_log = pd.DataFrame(trainer.state.log_history)
 
 (df_log.dropna(subset=["eval_loss"]).reset_index()["eval_loss"]
@@ -8018,11 +8464,11 @@ plt.show()
 
 看起来训练损失和验证损失都显著下降了。那么，让我们检查一下，基于这个模型微调一个分类器是否也能看到性能提升。
 
-#### 微调分类器
+## 微调分类器
 
 现在，我们将重复微调过程，但有一个细微的不同：我们加载自己定义的检查点：
 
-```
+```python
 model_ckpt = f'{model_ckpt}-issues-128'
 config = AutoConfig.from_pretrained(model_ckpt)
 config.num_labels = len(all_labels)
@@ -8050,7 +8496,7 @@ for train_slice in train_slices:
 
 将结果与基于原始BERT的微调进行比较，我们看到在低数据领域我们获得了优势。在有更多标注数据可用的情况下，我们也获得了几个百分点的提升：
 
-```
+```python
 plot_metrics(micro_scores, macro_scores, train_samples, "Fine-tune (DA)")
 ```
 
@@ -8060,11 +8506,11 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Fine-tune (DA)")
 
 这突显了领域自适应可以利用未标注数据，以较小的代价为模型性能带来轻微提升。自然地，你拥有的未标注数据越多，标注数据越少，这种方法带来的影响就越大。在结束本章之前，我们将向你展示一些利用未标注数据的更多技巧。
 
-### 高级方法
+## 高级方法
 
 在调整分类头之前微调语言模型是一种简单但可靠的提升性能的方法。然而，还有一些更复杂的方法可以进一步利用未标注数据。我们在此总结其中几种方法，如果你需要更多性能提升，它们应该能提供一个良好的起点。
 
-#### 无监督数据增强
+### 无监督数据增强
 
 无监督数据增强（UDA）背后的关键思想是，模型对一个未标注样本和一个轻微扭曲的样本的预测应该是一致的。这种扭曲是通过标准的数据增强策略引入的，例如词元替换和回译。然后，通过最小化原始样本和扭曲样本预测之间的KL散度来强制一致性。这个过程如图9-5所示，其中通过增加一个来自未标注样本的额外项来增强交叉熵损失，从而纳入了一致性要求。这意味着，你使用标准的监督方法在标注数据上训练模型，但约束模型在未标注数据上做出一致的预测。
 
@@ -8072,7 +8518,7 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Fine-tune (DA)")
 
 这种方法的效果相当令人印象深刻：使用少量标注样本，通过UDA训练的BERT模型可以获得与在数千个样本上训练的模型相似的性能。缺点是，你需要一个数据增强管道，并且训练时间要长得多，因为你需要多次前向传播来生成未标注和增强样本的预测分布。
 
-#### 不确定性感知自训练
+### 不确定性感知自训练
 
 另一种利用未标注数据的有前景的方法是不确定性感知自训练（UST）。这里的思想是在标注数据上训练一个教师模型，然后使用该模型在未标注数据上创建伪标签。然后，在伪标签数据上训练一个学生模型，训练完成后，该学生模型成为下一轮迭代的教师。
 
@@ -8132,45 +8578,48 @@ plot_metrics(micro_scores, macro_scores, train_samples, "Fine-tune (DA)")
 
 预训练后模型的质量在很大程度上反映了预训练语料库的质量。特别是，模型会继承预训练语料库中的任何缺陷。因此，在我们尝试创建自己的语料库之前，最好了解一些与构建用于预训练的大型语料库相关的常见问题和挑战。
 
+
+
 随着数据集越来越大，你完全控制——或至少精确了解——其中内容的可能性越来越小。一个非常大的数据集很可能不是由专门的创建者精心制作的，他们逐个创建样本，同时了解并掌握整个流程以及机器学习模型将要应用的任务。相反，一个非常大的数据集更有可能是通过自动或半自动方式创建的，收集的是作为其他活动副产品而生成的数据。例如，它可能包含公司存储的所有文档（例如，合同、采购订单等）、用户活动日志或从互联网收集的数据。
 
-大规模数据集主要是在高度自动化的情况下创建的，这一事实有几个重要的后果。一个重要的考虑因素是对其内容和创建方式的控制有限，因此在有偏见和质量较低的数据上训练模型的风险增加了。最近对著名的大规模数据集（如 BookCorpus 和 C4，分别用于训练 BERT 和 T5）的调查揭示了（除其他外）：¹
+大规模数据集主要是在高度自动化的情况下创建的，这一事实有几个重要的后果。一个重要的考虑因素是对其内容和创建方式的控制有限，因此在有偏见和质量较低的数据上训练模型的风险增加了。最近对著名的大规模数据集（如 `BookCorpus` 和 `C4`，分别用于训练 `BERT` 和 `T5`）的调查揭示了（除其他外）：¹
 
-- C4 语料库中有很大一部分是机器翻译的，而非人工翻译。
-- C4 中由于停用词过滤导致的非裔美国人英语的差异性删除，导致此类内容代表性不足。
-- 在大型文本语料库中，通常很难在包含（通常是过多的）性或其他露骨内容与完全抹去所有关于性或性别的提及之间找到平衡点。一个令人惊讶的结果是，像“sex”（可以有中性和露骨两种含义）这样相当常见的词，对于在 C4 上训练的分词器来说是完全未知的，因为这个词在语料库中完全缺失。
-- BookCorpus 中存在许多版权侵权行为，其他大型数据集中可能也存在。²
-- BookCorpus 中存在向“言情”小说的类型偏斜。
+- `C4` 语料库中有很大一部分是机器翻译的，而非人工翻译。
+- `C4` 中由于停用词过滤导致的非裔美国人英语的差异性删除，导致此类内容代表性不足。
+- 在大型文本语料库中，通常很难在包含（通常是过多的）性或其他露骨内容与完全抹去所有关于性或性别的提及之间找到平衡点。一个令人惊讶的结果是，像“sex”（可以有中性和露骨两种含义）这样相当常见的词，对于在 `C4` 上训练的分词器来说是完全未知的，因为这个词在语料库中完全缺失。
+- `BookCorpus` 中存在许多版权侵权行为，其他大型数据集中可能也存在。²
+- `BookCorpus` 中存在向“言情”小说的类型偏斜。
 
 这些发现可能与在这些语料库上训练的模型的下游使用并不矛盾。例如，言情小说的强烈过度代表
 
 ¹ Y. Zhu et al., “Aligning Books and Movies: Towards Story-Like Visual Explanations by Watching Movies and Reading Books”, (2015); J. Dodge et al., “Documenting the English Colossal Clean Crawled Corpus”, (2021).
+
 ² J. Bandy and N. Vincent, “Addressing Documentation Debt in Machine Learning Research: A Retrospective Datasheet for BookCorpus”, (2021).
 
 ### 构建自定义代码数据集
 
-为了简化任务，我们将专注于构建一个仅针对Python编程语言的代码生成模型。⁴ 首先，我们需要一个由Python源代码组成的大型预训练语料库。幸运的是，有一个所有软件工程师都熟知的天然资源：GitHub！这个著名的代码共享网站托管着数太字节的代码仓库，这些仓库公开可访问，并可根据各自的许可证下载和使用。在撰写本书时，GitHub托管着超过2000万个代码仓库。其中许多是用户为学习、未来的副项目或测试目的而创建的小型或测试仓库。
+为了简化任务，我们将专注于构建一个仅针对 `Python` 编程语言的代码生成模型。⁴ 首先，我们需要一个由 `Python` 源代码组成的大型预训练语料库。幸运的是，有一个所有软件工程师都熟知的天然资源：`GitHub`！这个著名的代码共享网站托管着数太字节的代码仓库，这些仓库公开可访问，并可根据各自的许可证下载和使用。在撰写本书时，`GitHub` 托管着超过2000万个代码仓库。其中许多是用户为学习、未来的副项目或测试目的而创建的小型或测试仓库。
 
-访问GitHub仓库主要有两种方式：
+访问 `GitHub` 仓库主要有两种方式：
 
-- 通过 [GitHub REST API](https://docs.github.com/en/rest)，正如我们在 [第9章](https://huggingface.co/learn/nlp-course/chapter9/1) 下载🤗 Transformers仓库所有GitHub issues时所见
+- 通过 [GitHub REST API](https://docs.github.com/en/rest)，正如我们在 [第9章](https://huggingface.co/learn/nlp-course/chapter9/1) 下载 `🤗 Transformers` 仓库所有 `GitHub` issues 时所见
 - 通过公共数据集目录，如 [Google BigQuery](https://cloud.google.com/bigquery)
 
-由于REST API有速率限制，而我们需要大量数据用于预训练语料库，我们将使用Google BigQuery来提取所有Python仓库。`bigquery-public-data.github_repos.contents` 表包含所有小于10 MB的ASCII文件的副本。项目还需要是开源的才能被包含在内，这由 [GitHub的许可证API](https://docs.github.com/en/rest/licenses) 决定。
+由于 `REST API` 有速率限制，而我们需要大量数据用于预训练语料库，我们将使用 `Google BigQuery` 来提取所有 `Python` 仓库。`bigquery-public-data.github_repos.contents` 表包含所有小于10 MB的 `ASCII` 文件的副本。项目还需要是开源的才能被包含在内，这由 [GitHub的许可证API](https://docs.github.com/en/rest/licenses) 决定。
 
-Google BigQuery数据集不包含星标或下游使用信息。对于这些属性，我们可以使用GitHub REST API或像 [Libraries.io](https://libraries.io/) 这样监控开源包的服务。事实上，GitHub的一个团队最近发布了一个名为 [CodeSearchNet](https://github.com/github/CodeSearchNet) 的数据集，该数据集使用来自Libraries.io的信息筛选了至少在一个下游任务中使用的仓库。
+`Google BigQuery` 数据集不包含星标或下游使用信息。对于这些属性，我们可以使用 `GitHub REST API` 或像 [Libraries.io](https://libraries.io/) 这样监控开源包的服务。事实上，`GitHub` 的一个团队最近发布了一个名为 [CodeSearchNet](https://github.com/github/CodeSearchNet) 的数据集，该数据集使用来自 `Libraries.io` 的信息筛选了至少在一个下游任务中使用的仓库。
 
-让我们看看使用Google BigQuery创建我们的代码数据集需要什么。
+让我们看看使用 `Google BigQuery` 创建我们的代码数据集需要什么。
 
-### 使用Google BigQuery创建数据集
+### 使用 Google BigQuery 创建数据集
 
-我们将首先从Google BigQuery的快照中提取GitHub公共仓库中的所有Python文件。为了可重复性，并考虑到未来BigQuery免费使用政策可能发生变化，我们也将把这个数据集分享到Hugging Face Hub。导出这些文件的步骤改编自 [TransCoder实现](https://github.com/facebookresearch/TransCoder)，如下所示：⁵
+我们将首先从 `Google BigQuery` 的快照中提取 `GitHub` 公共仓库中的所有 `Python` 文件。为了可重复性，并考虑到未来 `BigQuery` 免费使用政策可能发生变化，我们也将把这个数据集分享到 `Hugging Face Hub`。导出这些文件的步骤改编自 [TransCoder实现](https://github.com/facebookresearch/TransCoder)，如下所示：⁵
 
-1. 创建一个Google Cloud账户（免费试用应该足够）。
-2. 在你的账户下创建一个Google BigQuery项目。
+1. 创建一个 `Google Cloud` 账户（免费试用应该足够）。
+2. 在你的账户下创建一个 `Google BigQuery` 项目。
 3. 在此项目中，创建一个数据集。
-4. 在此数据集中，创建一个表来存储SQL请求的结果。
-5. 准备并在 `github_repos` 上运行以下SQL查询（要保存查询结果，选择 More > Query Options，勾选“Set a destination table for query results”框，并指定表名）：
+4. 在此数据集中，创建一个表来存储 `SQL` 请求的结果。
+5. 准备并在 `github_repos` 上运行以下 `SQL` 查询（要保存查询结果，选择 `More > Query Options`，勾选“Set a destination table for query results”框，并指定表名）：
 
 ```sql
 SELECT
@@ -8192,27 +8641,28 @@ WHERE
             AND 1048575))
 ```
 
-此命令处理约2.6 TB的数据，提取2680万个文件。结果是一个约50 GB的压缩JSON文件数据集，每个文件包含Python文件的源代码。我们过滤掉了空文件和像 `__init__.py` 这样不包含太多有用信息的小文件。我们还过滤掉了大于1 MB的文件，并下载了所有文件的许可证，以便以后可以根据许可证过滤训练数据。
+此命令处理约2.6 TB的数据，提取2680万个文件。结果是一个约50 GB的压缩 `JSON` 文件数据集，每个文件包含 `Python` 文件的源代码。我们过滤掉了空文件和像 `__init__.py` 这样不包含太多有用信息的小文件。我们还过滤掉了大于1 MB的文件，并下载了所有文件的许可证，以便以后可以根据许可证过滤训练数据。
 
 接下来，我们将结果下载到本地机器。如果你在家尝试，请确保有良好的带宽和至少50 GB的可用磁盘空间。将结果表获取到本地机器的最简单方法是遵循以下两步流程：
 
-1. 将结果导出到Google Cloud：
-    a. 在Google Cloud Storage (GCS) 中创建一个存储桶和一个文件夹。
-    b. 通过选择 Export > Export to GCS 将表导出到此存储桶，导出格式为JSON，压缩方式为gzip。
+1. 将结果导出到 `Google Cloud`：
+   a. 在 `Google Cloud Storage (GCS)` 中创建一个存储桶和一个文件夹。
+   b. 通过选择 `Export > Export to GCS` 将表导出到此存储桶，导出格式为 `JSON`，压缩方式为 `gzip`。
+
 2. 要将存储桶下载到你的机器，请使用 `gsutil` 库：
-    a. 使用 `pip install gsutil` 安装gsutil。
-    b. 使用你的Google账户配置gsutil：`gsutil config`。
-    c. 将存储桶复制到你的机器：
+   a. 使用 `pip install gsutil` 安装 `gsutil`。
+   b. 使用你的 `Google` 账户配置 `gsutil`：`gsutil config`。
+   c. 将存储桶复制到你的机器：
 
-    ```
-    $ gsutil -m -o "GSUtil:parallel_process_count=1" cp -r gs://<name_of_bucket>
-    ```
+```
+$ gsutil -m -o "GSUtil:parallel_process_count=1" cp -r gs://<name_of_bucket>
+```
 
-或者，你可以使用以下命令直接从Hugging Face Hub下载数据集：
+或者，你可以使用以下命令直接从 `Hugging Face Hub` 下载数据集：
 
-BookCorpus中的小说可能可以接受，如果模型打算用作浪漫小说写作工具或用于构建游戏。
+`BookCorpus` 中的小说可能可以接受，如果模型打算用作浪漫小说写作工具或用于构建游戏。
 
-让我们通过比较GPT和GPT-2的文本来说明模型被数据偏斜的概念。GPT主要在BookCorpus上训练，而GPT-2在Reddit链接的网页、博客和新闻文章上训练。我们将比较两个模型在相同提示下的相似规模版本，因此主要区别在于预训练数据集，我们将使用文本生成管道来研究模型输出：
+让我们通过比较 `GPT` 和 `GPT-2` 的文本来说明模型被数据偏斜的概念。`GPT` 主要在 `BookCorpus` 上训练，而 `GPT-2` 在 `Reddit` 链接的网页、博客和新闻文章上训练。我们将比较两个模型在相同提示下的相似规模版本，因此主要区别在于预训练数据集，我们将使用文本生成管道来研究模型输出：
 
 ```python
 from transformers import pipeline, set_seed
@@ -8231,10 +8681,11 @@ print(f"GPT size: {model_size(generation_gpt.model)/1000**2:.1f}M parameters")
 print(f"GPT2 size: {model_size(generation_gpt2.model)/1000**2:.1f}M parameters")
 ```
 
-GPT size: 116.5M parameters
-GPT2 size: 124.4M parameters
+`GPT size: 116.5M parameters`
 
-原始GPT模型的大小与最小的GPT-2模型大致相同。现在我们可以从每个模型生成三个不同的补全，每个都使用相同的输入提示：
+`GPT2 size: 124.4M parameters`
+
+原始 `GPT` 模型的大小与最小的 `GPT-2` 模型大致相同。现在我们可以从每个模型生成三个不同的补全，每个都使用相同的输入提示：
 
 ```python
 def enum_pipeline_ouputs(pipe, prompt, num_return_sequences):
@@ -8248,56 +8699,75 @@ print("")
 print("GPT-2 completions:\n" + enum_pipeline_ouputs(generation_gpt2, prompt, 3))
 ```
 
-GPT completions:
+`GPT completions:`
+
 1.
+
 When they came back.
+
 " we need all we can get, " jason said once they had settled into the back of the truck without anyone stopping them. " after getting out here, it 'll be up to us what to find. for now
+
 2.
+
 When they came back.
+
 his gaze swept over her body. he 'd dressed her, too, in the borrowed clothes that she 'd worn for the journey.
+
 " i thought it would be easier to just leave you there. " a woman like
+
 3.
+
 When they came back to the house and she was sitting there with the little boy.
+
 " don't be afraid, " he told her. she nodded slowly, her eyes wide. she was so lost in whatever she discovered that tom knew her mistake
 
-GPT-2 completions:
+`GPT-2 completions:`
+
 1. When they came back we had a big dinner and the other guys went to see what their opinion was on her. I did an hour and they were happy with it.
+
 2. When they came back to this island there had been another massacre, but he could not help but feel pity for the helpless victim who had been left to die, and that they had failed that day. And so was very, very grateful indeed.
+
 3. When they came back to our house after the morning, I asked if she was sure. She said, "Nope." The two kids were gone that morning. I thought they were back to being a good friend.
 
 When Dost
 
-仅仅从两个模型中采样少量输出，我们就可以看到GPT生成中明显的“浪漫”偏向，它通常会想象一个女人和一个男人之间浪漫互动的对话。另一方面，GPT-2在Reddit文章链接的网页文本上训练，其生成大多采用中性的“they”，包含“博客式”或冒险相关的元素。
+仅仅从两个模型中采样少量输出，我们就可以看到 `GPT` 生成中明显的“浪漫”偏向，它通常会想象一个女人和一个男人之间浪漫互动的对话。另一方面，`GPT-2` 在 `Reddit` 文章链接的网页文本上训练，其生成大多采用中性的“they”，包含“博客式”或冒险相关的元素。
 
-通常，任何在数据集上训练的模型都会反映其训练数据中语言的偏见以及人群和事件的过度或代表性不足。在考虑与模型交互的目标受众时，这些模型行为中的偏见非常重要；关于一些有用的指南，我们向您推荐Google的一篇论文，该论文提供了一个数据集开发的框架。³
+通常，任何在数据集上训练的模型都会反映其训练数据中语言的偏见以及人群和事件的过度或代表性不足。在考虑与模型交互的目标受众时，这些模型行为中的偏见非常重要；关于一些有用的指南，我们向您推荐 `Google` 的一篇论文，该论文提供了一个数据集开发的框架。³
 
 这个简要介绍应该让您了解创建大型文本语料库时面临的艰巨挑战。考虑到这些，现在让我们看看如何创建我们自己的数据集！
 
 ---
 
 ³ B. Hutchinson et al., “Towards Accountability for Machine Learning Datasets: Practices from Software Engineering and Infrastructure”, (2020).
-⁴ 相比之下，GitHub Copilot支持十几种编程语言。
+
+⁴ 相比之下，`GitHub Copilot` 支持十几种编程语言。
+
 ⁵ M.-A. Lachaux et al., “Unsupervised Translation of Programming Languages”, (2020).
 
 ### 是否过滤噪声？
 
-任何人都可以创建 GitHub 仓库，因此项目的质量参差不齐。关于如何让系统在真实场景中运行，我们需要做出一些有意识的选择。在训练数据集中保留一些噪声，会使我们的系统在推理时对噪声输入更具鲁棒性，但也会使其预测结果更具随机性。根据预期用途和整个系统的集成方式，你可能会选择或多或少的噪声数据，并添加预过滤和后过滤操作。
+任何人都可以创建 `GitHub` 仓库，因此项目的质量参差不齐。关于如何让系统在真实场景中运行，我们需要做出一些有意识的选择。在训练数据集中保留一些噪声，会使我们的系统在推理时对噪声输入更具鲁棒性，但也会使其预测结果更具随机性。根据预期用途和整个系统的集成方式，你可能会选择或多或少的噪声数据，并添加预过滤和后过滤操作。
 
-出于本章的教学目的，并为了保持数据准备代码的简洁，我们将不根据星标数或使用情况进行过滤，而是直接获取 GitHub BigQuery 数据集中的所有 Python 文件。然而，数据准备是一个至关重要的步骤，你应该确保尽可能地清理数据集。在我们的案例中，需要考虑的事项包括：是否平衡数据集中的编程语言；过滤低质量数据（例如，通过 GitHub 星标数或其他仓库的引用）；移除重复的代码样本；考虑版权信息；调查文档、注释或文档字符串中使用的语言；以及移除个人身份信息，如密码或密钥。
+出于本章的教学目的，并为了保持数据准备代码的简洁，我们将不根据星标数或使用情况进行过滤，而是直接获取 `GitHub BigQuery` 数据集中的所有 `Python` 文件。然而，数据准备是一个至关重要的步骤，你应该确保尽可能地清理数据集。在我们的案例中，需要考虑的事项包括：是否平衡数据集中的编程语言；过滤低质量数据（例如，通过 `GitHub` 星标数或其他仓库的引用）；移除重复的代码样本；考虑版权信息；调查文档、注释或文档字符串中使用的语言；以及移除个人身份信息，如密码或密钥。
 
-处理 50 GB 的数据集可能颇具挑战；它需要足够的磁盘空间，并且必须小心不要耗尽内存。在下一节中，我们将看看 🤗 Datasets 如何帮助解决在小型机器上处理大型数据集的这些限制。
+处理 50 GB 的数据集可能颇具挑战；它需要足够的磁盘空间，并且必须小心不要耗尽内存。在下一节中，我们将看看 `🤗 Datasets` 如何帮助解决在小型机器上处理大型数据集的这些限制。
 
 ### 处理大型数据集
 
 加载非常大的数据集通常是一项具有挑战性的任务，特别是当数据大于机器的内存时。对于大规模预训练数据集，这是一种非常常见的情况。在我们的示例中，我们有 50 GB 的压缩数据和大约 200 GB 的未压缩数据，这对于标准尺寸的笔记本电脑或台式计算机来说，很难解压并加载到内存中。
 
-值得庆幸的是，🤗 Datasets 从设计之初就旨在通过两个特定功能来克服这个问题，让你摆脱内存和硬盘空间的限制：内存映射和流式处理。
+值得庆幸的是，`🤗 Datasets` 从设计之初就旨在通过两个特定功能来克服这个问题，让你摆脱内存和硬盘空间的限制：内存映射和流式处理。
 
 #### 内存映射
 
-为了克服内存限制，🤗 Datasets 使用了一种默认启用的零拷贝和零开销内存映射机制。基本上，每个数据集都缓存在驱动器上的一个文件中，该文件是内存中内容的直接映射。🤗 Datasets 不是将数据集加载到内存中，而是打开一个指向该文件的只读指针，并将其用作内存的替代品，基本上是将硬盘驱动器用作内存的直接扩展。
+为了克服内存限制，`🤗 Datasets` 使用了一种默认启用的零拷贝和零开销内存映射机制。基本上，每个数据集都缓存在驱动器上的一个文件中，该文件是内存中内容的直接映射。`🤗 Datasets` 不是将数据集加载到内存中，而是打开一个指向该文件的只读指针，并将其用作内存的替代品，基本上是将硬盘驱动器用作内存的直接扩展。
 
-到目前为止，我们主要使用 🤗 Datasets 来访问 Hugging Face Hub 上的远程数据集。在这里，我们将直接加载存储在本地 codeparrot 仓库中的 50 GB 压缩 JSON 文件。由于 JSON 文件是压缩的，我们首先需要解压它们，而 🤗 Datasets 会为我们处理。请注意，这需要大约 180 GB 的可用磁盘空间！然而，它几乎不会使用任何内存。通过在数据集的下载配置中设置 `delete_extracted=True`，我们可以确保尽快删除所有不再需要的文件：
+到目前为止，我们主要使用 `🤗 Datasets` 来访问 `Hugging Face Hub` 上的远程数据集。在这里，我们将直接加载存储在本地 `codeparrot` 仓库中的 50 GB 压缩 `JSON` 文件。由于 `JSON` 文件是压缩的，我们首先需要解压它们，而 `🤗 Datasets` 会为我们处理。请注意，这需要大约 180 GB 的可用磁盘空间！然而，它几乎不会使用任何内存。通过在数据集的下载配置中设置 `delete_extracted=True`，我们可以确保尽快删除所有不再需要的文件：
+
+
+
+### 加载数据集
 
 ```python
 from datasets import load_dataset, DownloadConfig
@@ -8338,7 +8808,7 @@ RAM memory used: 4924 MB
 streamed_dataset = load_dataset('./codeparrot', split="train", streaming=True)
 ```
 
-正如你将看到的，加载数据集是即时的！在流式处理模式下，压缩的 JSON 文件将被动态打开和读取。我们的数据集现在是一个 Iterable Dataset 对象。这意味着我们不能像 `streamed_dataset[1264]` 那样访问它的随机元素，而是需要按顺序读取它，例如使用 `next(iter(streamed_dataset))`。仍然可以使用像 `shuffle()` 这样的方法，但这些方法将通过获取一个示例缓冲区并在该缓冲区内进行洗牌来操作（缓冲区的大小是可调的）。当多个文件作为原始文件提供时（如我们这里的 184 个文件），`shuffle()` 还会随机化迭代的文件顺序。
+正如你将看到的，加载数据集是即时的！在流式处理模式下，压缩的 JSON 文件将被动态打开和读取。我们的数据集现在是一个 `Iterable Dataset` 对象。这意味着我们不能像 `streamed_dataset[1264]` 那样访问它的随机元素，而是需要按顺序读取它，例如使用 `next(iter(streamed_dataset))`。仍然可以使用像 `shuffle()` 这样的方法，但这些方法将通过获取一个示例缓冲区并在该缓冲区内进行洗牌来操作（缓冲区的大小是可调的）。当多个文件作为原始文件提供时（如我们这里的 184 个文件），`shuffle()` 还会随机化迭代的文件顺序。
 
 流式数据集的样本与非流式数据集的样本是相同的，正如我们所看到的：
 
@@ -8409,7 +8879,7 @@ $ git commit -m "Adding dataset files"
 $ git push
 ```
 
-现在，对验证集重复此过程：
+现在，对验证集重复此过程。
 
 ### 构建分词器
 
@@ -8471,7 +8941,7 @@ Unigram从另一端开始，通过用语料库中的所有单词和潜在子词�
 
 #### 用于Python的分词器
 
-我们需要一个针对我们用例的自定义分词器：对Python代码进行分词。对于编程语言，预分词的问题值得讨论。如果我们在空格处分割并移除它们，我们将失去所有缩进信息，这在Python中对于程序的语义很重要（想想while循环或if-then-else语句）。另一方面，换行符没有意义，可以添加或移除而不影响语义。类似地，在标点符号（如下划线）处分割，下划线用于将几个子部分组合成一个变量名，可能不如在自然语言中那么有意义。因此，使用自然语言预分词器来分词代码可能不是最优的。
+我们需要一个针对我们用例的自定义分词器：对Python代码进行分词。对于编程语言，预分词的问题值得讨论。如果我们在空格处分割并移除它们，我们将失去所有缩进信息，这在Python中对于程序的语义很重要（想想`while`循环或`if-then-else`语句）。另一方面，换行符没有意义，可以添加或移除而不影响语义。类似地，在标点符号（如下划线）处分割，下划线用于将几个子部分组合成一个变量名，可能不如在自然语言中那么有意义。因此，使用自然语言预分词器来分词代码可能不是最优的。
 
 让我们看看Hub上提供的集合中是否有任何分词器可能对我们有用。我们想要一个保留空格的分词器，因此一个好的候选者可能是像GPT-2那样的字节级分词器。让我们加载这个分词器并探索其分词特性：
 
@@ -8498,7 +8968,9 @@ Python 有一个内置的 `tokenize` 模块，可以将 Python 代码字符串�
 print(tokenizer.backend_tokenizer.normalizer)
 ```
 
+```
 None
+```
 
 正如我们所见，GPT-2 分词器不使用任何归一化。它直接处理原始 Unicode 输入，没有任何归一化步骤。现在让我们看看预分词化：
 
@@ -8506,7 +8978,7 @@ None
 print(tokenizer.backend_tokenizer.pre_tokenizer.pre_tokenize_str(python_code))
 ```
 
-```python
+```
 [('def', (0, 3)), ('Ġsay', (3, 7)), ('_', (7, 8)), ('hello', (8, 13)), ('():', (13, 16)), ('ĠĠĠĠ', (16, 20)), ('Ġprint', (20, 26)), ('("', (26, 28)), ('Hello', (28, 33)), (',', (33, 34)), ('ĠWorld', (34, 40)), ('!")', (40, 43)), ('Ġ#', (43, 45)), ('ĠPrint', (45, 51)), ('Ġit', (51, 54)), ('ĠC', (54, 55)), ('ĠC', (55, 56)), ('say', (56, 59)), ('_', (59, 60)), ('hello', (60, 65)), ('()', (65, 67)), ('C', (67, 68))]
 ```
 
@@ -8514,7 +8986,9 @@ print(tokenizer.backend_tokenizer.pre_tokenizer.pre_tokenize_str(python_code))
 
 让我们从数字开始。🤗 Tokenizers 有一个非常有用的功能，用于在字符串和标记之间切换，称为*偏移跟踪*。输入字符串上的所有操作都会被跟踪，因此可以确切知道分词后每个标记对应输入字符串的哪个部分。这些数字只是指示每个标记来自原始字符串的哪个位置；例如，第一行中的单词 'hello' 对应于原始字符串中的字符 8 到 13。如果在归一化步骤中删除了某些字符，我们仍然可以将每个标记与原始字符串中的相应部分关联起来。
 
-分词文本的另一个奇特特征是奇怪的字符，如 Ċ 和 Ġ。*字节级*意味着这个分词器处理的是字节而不是 Unicode 字符。每个 Unicode 字符由 1 到 4 个字节组成，具体取决于字符。字节的好处在于，虽然 Unicode 字母表中有 143,859 个 Unicode 字符，但字节字母表中只有 256 个元素，你可以将每个 Unicode 字符表示为这些字节的序列。如果我们处理字节，我们就可以将所有由 UTF-8 世界组成的字符串表示为这个 256 个值的字母表中的更长字符串。也就是说，我们可以有一个仅使用 256 个单词字母表的模型，并且能够处理任何 Unicode 字符串。让我们看看一些字符的字节表示是什么样子的：
+
+
+分词文本的另一个奇特特征是奇怪的字符，如 `Ċ` 和 `Ġ`。*字节级*意味着这个分词器处理的是字节而不是 Unicode 字符。每个 Unicode 字符由 1 到 4 个字节组成，具体取决于字符。字节的好处在于，虽然 Unicode 字母表中有 143,859 个 Unicode 字符，但字节字母表中只有 256 个元素，你可以将每个 Unicode 字符表示为这些字节的序列。如果我们处理字节，我们就可以将所有由 UTF-8 世界组成的字符串表示为这个 256 个值的字母表中的更长字符串。也就是说，我们可以有一个仅使用 256 个单词字母表的模型，并且能够处理任何 Unicode 字符串。让我们看看一些字符的字节表示是什么样子的：
 
 ```python
 a, e = u"a", u"€"
@@ -8531,7 +9005,7 @@ print(f'`{e}` is encoded as `{e.encode("utf-8")}` with three bytes: {byte}')
 
 另一方面，如果我们只使用 256 个字节值作为我们的词汇表，输入序列将被分割成许多小片段（每个字节构成 Unicode 字符），因此我们的模型将不得不处理长输入，并花费大量计算能力从单独的字节重建 Unicode 字符，然后从这些字符重建单词。有关此开销的详细研究，请参阅 ByT5 模型发布附带的论文。⁶
 
-一个折中方案是通过扩展 256 个单词的词汇表，添加最常见的字节组合，来构建一个中等大小的词汇表。这是 BPE 算法采用的方法。其思想是通过迭代合并词汇表中最频繁共现的标记对，逐步构建一个预定义大小的词汇表。例如，如果 t 和 h 经常一起出现，就像在英语中一样，我们将添加一个标记 th 到词汇表中来建模这对标记，而不是将它们分开。t 和 h 标记保留在词汇表中，用于标记它们不一起出现的情况。从基本单元的基本词汇表开始，我们就可以有效地建模任何字符串。
+一个折中方案是通过扩展 256 个单词的词汇表，添加最常见的字节组合，来构建一个中等大小的词汇表。这是 BPE 算法采用的方法。其思想是通过迭代合并词汇表中最频繁共现的标记对，逐步构建一个预定义大小的词汇表。例如，如果 `t` 和 `h` 经常一起出现，就像在英语中一样，我们将添加一个标记 `th` 到词汇表中来建模这对标记，而不是将它们分开。`t` 和 `h` 标记保留在词汇表中，用于标记它们不一起出现的情况。从基本单元的基本词汇表开始，我们就可以有效地建模任何字符串。
 
 6 L. Xue et al., "ByT5: Towards a Token-Free Future with Pre-Trained Byte-to-Byte Models", (2021).
 
@@ -8569,18 +9043,18 @@ First element: `!`, last element: `Ñ`
 | 一个不间断空格 | `\xa0` | 160 | `į` |
 | 一个换行符 | `\n` | 10 | `Ċ` |
 
-我们本可以使用更明确的转换，比如将换行符映射到 NEWLINE 字符串，但 BPE 算法通常设计用于处理字符。因此，为每个字节字符保留一个 Unicode 字符更容易与开箱即用的 BPE 算法一起处理。现在我们已经介绍了 Unicode 编码的黑魔法，我们可以更好地理解我们的分词转换了：
+我们本可以使用更明确的转换，比如将换行符映射到 `NEWLINE` 字符串，但 BPE 算法通常设计用于处理字符。因此，为每个字节字符保留一个 Unicode 字符更容易与开箱即用的 BPE 算法一起处理。现在我们已经介绍了 Unicode 编码的黑魔法，我们可以更好地理解我们的分词转换了：
 
 ```python
 print(tokenizer.backend_tokenizer.pre_tokenizer.pre_tokenize_str(python_code))
 [('def', (0, 3)), ('Ġsay', (3, 7)), ('_', (7, 8)), ('hello', (8, 13)), ('():', (13, 16)), ('ĠĊĊĊ', (16, 20)), ('Ġprint', (20, 26)), ('("', (26, 28)), ('Hello', (28, 33)), (',', (33, 34)), ('ĠWorld', (34, 40)), ('!")', (40, 43)), ('Ġ#', (43, 45)), ('ĠPrint', (45, 51)), ('ĠGit', (51, 54)), ('Ċ', (54, 55)), ('Ċ', (55, 56)), ('say', (56, 59)), ('_', (59, 60)), ('hello', (60, 65)), ('()', (65, 67)), ('Ċ', (67, 68))]
 ```
 
-我们可以识别出换行符，正如我们现在知道的，它们被映射到 Ċ，以及空格，映射到 Ġ。我们还看到：
+我们可以识别出换行符，正如我们现在知道的，它们被映射到 `Ċ`，以及空格，映射到 `Ġ`。我们还看到：
 
-- 空格，特别是连续的空格，被保留（例如，'ĠĊĊĊ' 中的三个空格）。
+- 空格，特别是连续的空格，被保留（例如，`'ĠĊĊĊ'` 中的三个空格）。
 - 连续的空格被视为一个单词。
-- 每个单词前的空格都附着在并被视为后续单词的一部分（例如，在 'Ġsay' 中）。
+- 每个单词前的空格都附着在并被视为后续单词的一部分（例如，在 `'Ġsay'` 中）。
 
 现在让我们尝试使用 BPE 模型。正如我们提到的，它负责将单词分割成子单元，直到所有子单元都属于预定义的词汇表。
 
@@ -8590,7 +9064,7 @@ print(tokenizer.backend_tokenizer.pre_tokenizer.pre_tokenize_str(python_code))
 - 通过反复合并最常共现的标记创建的 50,000 个额外标记
 - 添加到词汇表中以表示文档边界的特殊字符
 
-我们可以通过查看分词器的 length 属性轻松检查这一点：
+我们可以通过查看分词器的 `length` 属性轻松检查这一点：
 
 ```python
 print(f"Size of the vocabulary: {len(tokenizer)}")
@@ -8600,32 +9074,32 @@ print(f"Size of the vocabulary: {len(tokenizer)}")
 
 在我们的输入代码上运行完整流程后，得到以下输出：
 
-```
+```python
 print(tokenizer(python_code).tokens())
 ['def', 'Ġsay', '_', 'hello', '():', 'Ġ', 'Ġ', 'Ġ', 'Ġ', 'Ġprint', '("',
 'Hello', ',', 'ĠWorld', '!"', ')', '#', 'Ġprint', 'Ġit', 'Ġ', 'Ġ', 'say', '_',
 'hello', '()', 'Ġ']
 ```
 
-如我们所见，BPE分词器保留了大部分单词，但会将我们缩进中的多个空格拆分为几个连续的空格。发生这种情况是因为该分词器并非专门针对代码进行训练，而是主要针对连续空格很少出现的文本。因此，BPE模型在词汇表中没有包含用于缩进的特定标记。这是分词器模型不适合数据集领域的一个案例。正如我们之前讨论的，解决方案是在目标语料库上重新训练分词器。那么，让我们开始吧！
+如我们所见，BPE 分词器保留了大部分单词，但会将我们缩进中的多个空格拆分为几个连续的空格。发生这种情况是因为该分词器并非专门针对代码进行训练，而是主要针对连续空格很少出现的文本。因此，BPE 模型在词汇表中没有包含用于缩进的特定标记。这是分词器模型不适合数据集领域的一个案例。正如我们之前讨论的，解决方案是在目标语料库上重新训练分词器。那么，让我们开始吧！
 
 #### 训练分词器
 
-让我们在我们的语料库的一个片段上重新训练我们的字节级BPE分词器，以获得一个更适合Python代码的词汇表。重新训练🤗 Transformers提供的分词器很简单。我们只需要：
+让我们在我们的语料库的一个片段上重新训练我们的字节级 BPE 分词器，以获得一个更适合 Python 代码的词汇表。重新训练 🤗 Transformers 提供的分词器很简单。我们只需要：
 
--   指定我们的目标词汇表大小。
--   准备一个迭代器，向其提供要处理的输入字符串列表，以训练分词器的模型。
--   调用 `train_new_from_iterator()` 方法。
+- 指定我们的目标词汇表大小。
+- 准备一个迭代器，向其提供要处理的输入字符串列表，以训练分词器的模型。
+- 调用 `train_new_from_iterator()` 方法。
 
 与通常需要记忆训练语料库中大量特定细节的深度学习模型不同，分词器实际上只是被训练来提取主要的统计数据。简而言之，分词器只是被训练来了解哪些字母组合在我们的语料库中最常见。
 
-因此，你不一定需要在非常大的语料库上训练你的分词器；语料库只需要能代表你的领域，并且足够大，以便分词器能够提取具有统计意义的度量。但根据词汇表大小和语料库中的确切文本，分词器最终可能会存储一些意想不到的单词。例如，当我们查看GPT-2分词器词汇表中最长的单词时，我们可以看到这一点：
+因此，你不一定需要在非常大的语料库上训练你的分词器；语料库只需要能代表你的领域，并且足够大，以便分词器能够提取具有统计意义的度量。但根据词汇表大小和语料库中的确切文本，分词器最终可能会存储一些意想不到的单词。例如，当我们查看 GPT-2 分词器词汇表中最长的单词时，我们可以看到这一点：
 
-```
+```python
 tokens = sorted(tokenizer.vocab.items())
 ```
 
-```
+```python
 '................................................................................',
 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
 '
@@ -8635,23 +9109,23 @@ tokens = sorted(tokenizer.vocab.items())
 '________________________________________________________________________________' ]
 ```
 
-这些标记看起来像是分隔线，可能在论坛上使用。这是有道理的，因为GPT-2是在以Reddit为中心的语料库上训练的。现在让我们看看最后添加到词汇表中的单词，也就是最不常见的单词：
+这些标记看起来像是分隔线，可能在论坛上使用。这是有道理的，因为 GPT-2 是在以 Reddit 为中心的语料库上训练的。现在让我们看看最后添加到词汇表中的单词，也就是最不常见的单词：
 
-```
+```python
 tokens = sorted(tokenizer.vocab.items(), key=lambda x: x[1], reverse=True)
 print([f'{tokenizer.convert_tokens_to_string(t)}' for t, _ in tokens[:12]]);
 ```
 
-```
+```python
 ['<|endoftext|>', ' gazed', ' informants', ' Collider', ' regress', 'ominated',
  ' amplification', ' Compar', '..."', ' (/', 'Commission', ' Hitman']
 ```
 
-第一个标记 `<|endoftext|>` 是用于指定文本序列结束的特殊标记，是在BPE词汇表构建之后添加的。对于这些标记中的每一个，我们的模型都必须学习一个相关的词嵌入，我们可能不希望嵌入矩阵包含太多噪声词。还要注意，一些非常具有时间和空间特定性的世界知识（例如，像Hitman和Commission这样的专有名词）是如何通过这些词在词汇表中被赋予单独的标记和相关向量，从而嵌入到我们建模方法的非常底层的。BPE分词器创建此类特定标记也可能表明目标词汇表太大或语料库包含特殊的标记。
+第一个标记 `<|endoftext|>` 是用于指定文本序列结束的特殊标记，是在 BPE 词汇表构建之后添加的。对于这些标记中的每一个，我们的模型都必须学习一个相关的词嵌入，我们可能不希望嵌入矩阵包含太多噪声词。还要注意，一些非常具有时间和空间特定性的世界知识（例如，像 `Hitman` 和 `Commission` 这样的专有名词）是如何通过这些词在词汇表中被赋予单独的标记和相关向量，从而嵌入到我们建模方法的非常底层的。BPE 分词器创建此类特定标记也可能表明目标词汇表太大或语料库包含特殊的标记。
 
-让我们在我们的语料库上训练一个新的分词器，并检查它学习到的词汇表。由于我们只需要一个能合理代表我们数据集统计信息的语料库，让我们从我们的语料库中选择大约1-2 GB的数据，或者大约100,000个文档：
+让我们在我们的语料库上训练一个新的分词器，并检查它学习到的词汇表。由于我们只需要一个能合理代表我们数据集统计信息的语料库，让我们从我们的语料库中选择大约 1-2 GB 的数据，或者大约 100,000 个文档：
 
-```
+```python
 from tqdm.auto import tqdm
 
 length = 100000
@@ -8668,31 +9142,33 @@ new_tokenizer = tokenizer.train_new_from_iterator(batch_iterator(),
                                                   initial_alphabet=base_vocab)
 ```
 
-让我们研究一下我们的BPE算法创建的第一个和最后一个单词，以了解我们的词汇表有多相关。我们跳过256个字节标记，查看之后添加的第一个标记：
+让我们研究一下我们的 BPE 算法创建的第一个和最后一个单词，以了解我们的词汇表有多相关。我们跳过 256 个字节标记，查看之后添加的第一个标记：
 
-```
+```python
 tokens = sorted(new_tokenizer.vocab.items(), key=lambda x: x[1], reverse=False)
 print([f'{tokenizer.convert_tokens_to_string(t)}' for t, _ in tokens[257:280]]);
 [' ', ' ', ' ', ' ', ' ', 'se', 'in', ' ', 're', 'on', 'te', '\n', '\n', 'or', 'st', 'de', '\n', 'th', 'le', '=', 'lf', 'self', 'me', 'al']
 ```
 
-在这里，我们可以看到各种标准级别的缩进和空白标记，以及像 `self`、`or` 和 `in` 这样的常见Python短关键字。这是一个好迹象，表明我们的BPE算法正在按预期工作。现在让我们检查一下最后的单词：
+在这里，我们可以看到各种标准级别的缩进和空白标记，以及像 `self`、`or` 和 `in` 这样的常见 Python 短关键字。这是一个好迹象，表明我们的 BPE 算法正在按预期工作。现在让我们检查一下最后的单词：
 
-```
+```python
 print([f'{new_tokenizer.convert_tokens_to_string(t)}' for t, _ in tokens[-12:]]);
 [' capt', ' embedded', ' regarding', ' Bundle', ' 355', ' recv', ' dmp', ' vault', ' Mongo', ' possibly', ' implementation', ' Matches']
 ```
 
 这里仍然有一些相对常见的单词，比如 `recv`，以及一些可能来自注释的更嘈杂的单词。
 
-我们也可以对我们简单的Python代码示例进行分词，以查看我们的分词器在简单示例上的表现：
+我们也可以对我们简单的 Python 代码示例进行分词，以查看我们的分词器在简单示例上的表现：
 
-```
+```python
 print(new_tokenizer(python_code).tokens())
 ['def', 'Gs', 'ay', '_', 'hello', '():', 'GGGG', 'Gprint', '(', "'", 'Hello', ',', 'GWor', 'ld', '!")', 'G#', 'GPrint', 'Git', 'C', 'C', 's', 'ay', '_', 'hello', '()', 'C']
 ```
 
-尽管它们不是代码关键字，但看到像 `World` 或 `say` 这样的常见英语单词被我们的分词器拆分，还是有点烦人，因为我们期望它们在语料库中相当频繁地出现。让我们检查一下所有Python保留关键字是否都在词汇表中：
+尽管它们不是代码关键字，但看到像 `World` 或 `say` 这样的常见英语单词被我们的分词器拆分，还是有点烦人，因为我们期望它们在语料库中相当频繁地出现。让我们检查一下所有 Python 保留关键字是否都在词汇表中：
+
+
 
 ```
 import keyword
@@ -8759,7 +9235,7 @@ No, keyword `nonlocal` is not in the vocabulary
 
 通过比较分词后代码示例的序列长度，你可以轻松验证新的分词器比标准的GPT-2分词器效率大约高一倍。我们的分词器编码文本所使用的标记大约是现有分词器的一半，这为我们免费提供了两倍的有效模型上下文。当我们使用新的分词器在大小为1,024的上下文窗口上训练一个新模型时，它相当于使用旧分词器在大小为2,048的上下文窗口上训练相同的模型，其优势在于速度更快且内存效率更高。
 
-#### 在 Hub 上保存自定义分词器
+## 在 Hub 上保存自定义分词器
 
 既然我们的分词器已经训练完成，就该保存它了。保存它并能从任何地方访问它的最简单方法是将其推送到 Hugging Face Hub。这在后续使用独立的训练服务器时将特别有用。
 
@@ -8790,7 +9266,7 @@ new_tokenizer.push_to_hub(model_ckpt + "-small-vocabulary", organization=org)
 
 以上是深入构建特定用例分词器的过程。接下来，我们将最终创建一个新模型并从头开始训练它。
 
-### 从头训练模型
+## 从头训练模型
 
 这可能是你一直在等待的部分：模型训练。在本节中，我们将决定哪种架构最适合该任务，初始化一个没有预训练权重的新模型，设置一个自定义的数据加载类，并创建一个可扩展的训练循环。在最后的高潮部分，我们将分别训练具有 1.11 亿和 15 亿参数的小型和大型 GPT-2 模型！但让我们不要操之过急。首先，我们需要决定哪种架构最适合代码自动补全。
 
@@ -8798,13 +9274,13 @@ new_tokenizer.push_to_hub(model_ckpt + "-small-vocabulary", organization=org)
 
 在本节中，我们将实现一个比通常更长的脚本，以在分布式基础设施上训练模型。因此，你不应该独立运行每个代码片段，而应该下载 🤗 Transformers 仓库中提供的脚本。请按照随附的说明，在你的硬件上使用 🤗 Accelerate 执行该脚本。
 
-#### 预训练目标的故事
+### 预训练目标的故事
 
 既然我们有了大规模的预训练语料库和一个高效的分词器，我们就可以开始思考如何预训练一个 Transformer 模型。面对如此庞大的代码库，其中包含如图 10-1 所示的代码片段，我们可以处理多项任务。我们选择哪一项任务将影响我们对预训练目标的选择。让我们看看三个常见的任务。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_346_1.png)
 
-##### 因果语言建模
+#### 因果语言建模
 
 文本数据的一个自然任务是向模型提供代码样本的开头，并要求它生成可能的补全。这是一个自监督训练目标，我们可以使用没有标注的数据集。这应该听起来很熟悉：它就是我们在第 5 章遇到的*因果语言建模*任务。一个直接相关的下游任务是代码自动补全，因此我们肯定会将此模型列入候选名单。如图 10-2 所示，仅解码器架构（如 GPT 系列模型）通常最适合此任务。
 
@@ -8812,7 +9288,7 @@ new_tokenizer.push_to_hub(model_ckpt + "-small-vocabulary", organization=org)
 
 图 10-2. 在因果语言建模中，未来的 token 被遮蔽，模型需要预测它们；通常为此类任务使用解码器模型，如 GPT
 
-##### 掩码语言建模
+#### 掩码语言建模
 
 一个相关但略有不同的任务是向模型提供一个带噪声的代码样本，例如将一条代码指令替换为随机或遮蔽的词，并要求它重建原始的干净样本，如图 10-3 所示。这也是一个自监督训练目标，通常被称为掩码语言建模或去噪目标。很难想到一个与去噪直接相关的下游任务，但去噪通常是一个很好的预训练任务，可以学习通用表示，以便用于后续的下游任务。我们在前面章节中使用的许多模型（如 BERT 和 XLM-RoBERTa）都是以这种方式预训练的。因此，在大规模语料库上训练掩码语言模型，可以与在具有有限标注样本的下游任务上微调模型相结合。
 
@@ -8820,7 +9296,7 @@ new_tokenizer.push_to_hub(model_ckpt + "-small-vocabulary", organization=org)
 
 图 10-3. 在掩码语言建模中，部分输入 token 被遮蔽或替换，模型的任务是预测原始 token；这是 Transformer 模型编码器分支的基础架构
 
-##### 序列到序列训练
+#### 序列到序列训练
 
 一个替代任务是使用启发式方法（如正则表达式）将注释或文档字符串与代码分离，并构建一个大规模的（代码，注释）对数据集，该数据集可用作标注数据集。然后，训练任务是一个监督训练目标，其中一类（代码或注释）用作模型的输入，另一类（注释或代码）用作标签。这是一个使用（输入，标签）对的监督学习案例，如图 10-4 所示。有了大规模、干净且多样化的数据集以及具有足够容量的模型，我们可以尝试训练一个模型，使其学会将注释转录为代码，反之亦然。与此监督训练任务直接相关的下游任务是根据代码生成文档，或根据文档生成代码，具体取决于我们如何设置输入/输出。在这种设置下，一个序列被翻译成另一个序列，这正是编码器-解码器架构（如 T5、BART 和 PEGASUS）大放异彩的地方。
 
@@ -8830,7 +9306,7 @@ new_tokenizer.push_to_hub(model_ckpt + "-small-vocabulary", organization=org)
 
 由于我们想要构建一个代码自动补全模型，我们将选择第一个目标，并为此任务选择 GPT 架构。那么，让我们初始化一个新的 GPT-2 模型吧！
 
-#### 初始化模型
+### 初始化模型
 
 这是本书中我们第一次不使用 `from_pretrained()` 方法加载模型，而是初始化新模型。然而，我们将加载 `gpt2-xl` 的配置，以便使用相同的超参数，仅为新的分词器调整词汇表大小。然后，我们使用 `from_config()` 方法用此配置初始化一个新模型：
 
@@ -8882,11 +9358,11 @@ model_small.save_pretrained("models/" + model_ckpt + "-small", push_to_hub=True,
 
 现在我们有了两个可以训练的模型，我们需要确保在训练期间能够高效地向它们输入数据。
 
-#### 实现数据加载器
+### 实现数据加载器
 
 为了能够以最大效率进行训练，我们希望向模型提供填满其上下文的序列。例如，如果模型的上下文长度为 1,024 个 token，我们总是希望在训练期间提供 1,024 个 token 的序列。但我们的一些代码示例可能短于或长于 1,024 个 token。为了向模型提供完整 `sequence_length` 的批次，我们应该要么丢弃最后一个不完整的序列，要么对其进行填充。然而，这将使我们的训练效率略有降低，并迫使我们处理填充和遮蔽填充 token 标签的问题。我们更受计算能力而非数据量的限制，因此我们将在这里采取简单高效的方法。我们可以使用一个小技巧来确保我们不会丢失太多尾部片段：我们可以对多个示例进行分词，然后将它们连接起来，用特殊的序列结束 token 分隔，以获得一个非常长的序列。最后，我们将这个序列分成大小相等的块，如图 10-5 所示。通过这种方法，我们最多只会在末尾丢失一小部分数据。
 
-#### 定义训练循环
+### 定义训练循环
 
 我们现在已具备编写训练循环的所有要素。训练我们自己的语言模型有一个明显的限制，即我们所使用的GPU的内存限制。即使在现代显卡上，你也无法在合理时间内训练出GPT-2规模的模型。在本教程中，我们将实现*数据并行*，这将帮助我们利用多个GPU进行训练。幸运的是，我们可以使用🤗 Accelerate来使我们的代码具备可扩展性。🤗 Accelerate库旨在使分布式训练——以及更换底层训练硬件——变得简单。我们也可以使用Trainer进行分布式训练，但🤗 Accelerate让我们能完全控制训练循环，这正是我们这里想要探索的。
 
@@ -8918,6 +9394,14 @@ for epoch in range(10):
 
 更改的核心部分是调用`prepare()`，它确保模型、优化器和数据加载器都已准备好并分布在基础设施上。对PyTorch训练循环的这些微小更改使你能够轻松地在不同基础设施上扩展训练。考虑到这一点，让我们开始构建训练脚本并定义一些辅助函数。首先，我们设置训练的超参数，并将它们包装在一个Namespace中以便于访问：
 
+
+
+# 训练配置与日志设置
+
+## 模型训练配置
+
+首先，我们通过一个字典定义模型的训练配置。其中，注释掉的参数对应于小模型：
+
 ```python
 from argparse import Namespace
 
@@ -8938,6 +9422,8 @@ config = {"train_batch_size": 2, # 12
 
 args = Namespace(**config)
 ```
+
+## 设置训练日志
 
 接下来，我们设置训练日志。由于我们是从头开始训练模型，训练过程将花费一段时间并需要昂贵的基础设施。因此，我们希望确保所有相关信息都被存储且易于访问。`setup_logging()`方法设置了三个级别的日志记录：使用标准Python Logger、TensorBoard和Weights & Biases。根据你的偏好和用例，你可以在此处添加或移除日志框架：
 
@@ -8967,6 +9453,10 @@ def setup_logging(project_name):
         logger.setLevel(logging.ERROR)
 ```
 
+每个工作进程都会获得一个唯一的`accelerator.process_index`，我们将其与文件处理器结合使用，将每个工作进程的日志写入单独的文件。我们还使用了`accelerator.is_main_process`属性，该属性仅对主工作进程为真。我们确保不会多次初始化TensorBoard和Weights & Biases日志记录器，并降低其他工作进程的日志级别。我们返回自动生成的、唯一的`wandb.run.name`，稍后将用它来在Hub上命名我们的实验分支。
+
+## 构建恒定长度输入数据集
+
 例如，我们可以通过定义输入字符串的字符长度来确保我们的分词示例中大约有一百个完整的序列：
 
 ```
@@ -8975,10 +9465,10 @@ input_characters = number_of_sequences * sequence_length * characters_per_token
 
 其中：
 
-- `input_characters` 是输入到我们分词器的字符串中的字符数。
-- `number_of_sequences` 是我们希望从分词器获得的（截断的）序列数量（例如，100）。
-- `sequence_length` 是分词器返回的每个序列的token数量（例如，1,024）。
-- `characters_per_token` 是每个输出token的平均字符数，我们需要首先估算这个值。
+- `input_characters`是输入到我们分词器的字符串中的字符数。
+- `number_of_sequences`是我们希望从分词器获得的（截断的）序列数量（例如，100）。
+- `sequence_length`是分词器返回的每个序列的token数量（例如，1,024）。
+- `characters_per_token`是每个输出token的平均字符数，我们需要首先估算这个值。
 
 如果我们输入一个包含`input_characters`个字符的字符串，那么平均我们将得到`number_of_sequences`个输出序列，并且我们可以轻松计算出通过丢弃最后一个序列我们损失了多少输入数据。如果`number_of_sequences`=100，这意味着我们堆叠了大约100个序列，最多损失最后一个元素，该元素可能太短或太长。这对应于最多损失我们数据集的1%。同时，这种方法确保我们不会因为截断大多数文件结尾而引入偏差。
 
@@ -9071,13 +9561,9 @@ Lengths of the sequences: [1024, 1024, 1024, 1024, 1024]
 
 请注意，我们在创建`ConstantLengthDataset`之前打乱了原始数据集。由于这是一个可迭代数据集，我们不能在开始时就打乱整个数据集。相反，我们设置一个大小为`buffer_size`的缓冲区，并在从数据集获取元素之前打乱该缓冲区中的元素。
 
-datasets.utils.logging.set_verbosity_error()
-transformers.utils.logging.set_verbosity_error()
-return logger, tb_writer, run_name
+## 定义日志记录与数据加载函数
 
-每个工作进程都会获得一个唯一的 `accelerator.process_index`，我们将其与文件处理器结合使用，将每个工作进程的日志写入单独的文件。我们还使用了 `accelerator.is_main_process` 属性，该属性仅对主工作进程为真。我们确保不会多次初始化 TensorBoard 和 Weights & Biases 日志记录器，并降低其他工作进程的日志级别。我们返回自动生成的、唯一的 `wandb.run.name`，稍后将用它来在 Hub 上命名我们的实验分支。
-
-我们还将定义一个函数，用于通过 TensorBoard 和 Weights & Biases 记录指标。我们再次使用 `accelerator.is_main_process` 来确保只记录一次指标，而不是为每个工作进程都记录：
+我们还将定义一个函数，用于通过TensorBoard和Weights & Biases记录指标。我们再次使用`accelerator.is_main_process`来确保只记录一次指标，而不是为每个工作进程都记录：
 
 ```python
 def log_metrics(step, metrics):
@@ -9087,7 +9573,7 @@ def log_metrics(step, metrics):
         [tb_writer.add_scalar(k, v, step) for k, v in metrics.items()]
 ```
 
-接下来，让我们编写一个函数，使用我们全新的 `ConstantLengthDataset` 类为训练集和验证集创建数据加载器：
+接下来，让我们编写一个函数，使用我们全新的`ConstantLengthDataset`类为训练集和验证集创建数据加载器：
 
 ```python
 from torch.utils.data.dataloader import DataLoader
@@ -9110,9 +9596,11 @@ def create_dataloaders(dataset_name):
     return train_dataloader, eval_dataloader
 ```
 
-最后，我们将数据集包装在 `DataLoader` 中，它也负责处理批处理。🤗 Accelerate 将负责将批次分发给每个工作进程。
+最后，我们将数据集包装在`DataLoader`中，它也负责处理批处理。🤗 Accelerate将负责将批次分发给每个工作进程。
 
-我们需要实现的另一个方面是优化。我们将在主循环中设置优化器和学习率调度器，但这里我们定义一个辅助函数来区分应该应用权重衰减的参数。通常，偏置和 LayerNorm 权重不应用权重衰减：
+## 优化器参数分组与评估函数
+
+我们需要实现的另一个方面是优化。我们将在主循环中设置优化器和学习率调度器，但这里我们定义一个辅助函数来区分应该应用权重衰减的参数。通常，偏置和LayerNorm权重不应用权重衰减：
 
 ```python
 def get_grouped_params(model, no_decay=["bias", "LayerNorm.weight"]):
@@ -9126,7 +9614,9 @@ def get_grouped_params(model, no_decay=["bias", "LayerNorm.weight"]):
             {'params': params_without_wd, 'weight_decay': 0.0}]
 ```
 
-最后，我们希望不时地在验证集上评估模型，因此让我们添加一个评估函数，可以调用它来计算评估集上的损失和困惑度：
+最后，我们希望不时地在验证集上评估模型，因此让我们添加一个评估函数，可以调用它来计算评估集上的损失和困惑度。
+
+
 
 ```python
 def evaluate():
@@ -9148,7 +9638,7 @@ def evaluate():
 
 困惑度衡量模型输出概率分布预测目标词元的效果。因此，较低的困惑度对应更好的性能。请注意，我们可以通过对模型输出得到的交叉熵损失进行指数运算来计算困惑度。特别是在训练开始时，当损失仍然很高时，计算困惑度时可能会出现数值溢出。我们捕获此错误，并在这些情况下将困惑度设置为无穷大。
 
-在我们将其全部整合到训练脚本之前，还有一个额外的函数我们将使用。正如你现在所知，Hugging Face Hub 在底层使用 Git 来存储和版本化模型和数据集。通过 *huggingface_hub* 库中的 `Repository` 类，你可以以编程方式访问仓库，并进行拉取、分支、提交或推送。我们将在脚本中使用它，在训练期间持续将模型检查点推送到 Hub。
+在我们将其全部整合到训练脚本之前，还有一个额外的函数我们将使用。正如你现在所知，Hugging Face Hub 在底层使用 Git 来存储和版本化模型和数据集。通过 `huggingface_hub` 库中的 `Repository` 类，你可以以编程方式访问仓库，并进行拉取、分支、提交或推送。我们将在脚本中使用它，在训练期间持续将模型检查点推送到 Hub。
 
 现在我们已经准备好了所有这些辅助函数，我们准备好编写训练脚本的核心部分了：
 
@@ -9224,19 +9714,19 @@ if accelerator.is_main_process:
 
 这是一个相当大的代码块，但请记住，这就是在分布式基础设施上训练一个精巧的大型语言模型所需的全部代码。让我们稍微分解一下这个脚本，并突出最重要的部分：
 
-#### 模型保存
+### 模型保存
 
 我们从模型仓库内部运行脚本，并在开始时检出一个以我们从 Weights & Biases 获得的 `run_name` 命名的新分支。之后，我们在每个检查点提交模型并将其推送到 Hub。通过这种设置，每个实验都在一个新分支上，每次提交代表一个模型检查点。请注意，我们需要调用 `wait_for_everyone()` 和 `unwrap_model()` 来确保在存储模型时模型已正确同步。
 
-#### 优化
+### 优化
 
 对于模型优化，我们使用 AdamW 优化器，并在经过线性预热期后采用余弦学习率调度。对于超参数，我们严格遵循 GPT-3 论文中描述的类似规模模型的参数。⁸
 
-#### 评估
+### 评估
 
 我们每次保存时都会在评估集上评估模型——即每 `save_checkpoint_steps` 次以及训练结束后。除了验证损失，我们还记录验证困惑度。
 
-#### 梯度累积和检查点
+### 梯度累积和检查点
 
 所需的批处理大小即使在最新的 GPU 上运行也无法完全放入 GPU 内存。因此，我们实现了梯度累积，它在多次反向传播中收集梯度，并在积累足够梯度后进行一次优化。在第 6 章中，我们看到了如何使用 Trainer 来实现这一点。对于大型模型，即使单个批次也无法完全放入单个 GPU。使用一种称为梯度检查点的方法，我们可以用一些内存占用来换取
 
@@ -9253,14 +9743,18 @@ if accelerator.is_main_process:
 让我们逐步了解这个流程：
 
 1.  每个工作节点由一个GPU组成。在 🤗 Accelerate 中，主进程上运行一个数据加载器，它准备数据批次并将其发送到所有工作节点。
+
 2.  每个GPU接收一批数据，并使用模型的本地副本，通过前向和反向传播计算损失和相应的累积梯度。
+
 3.  每个节点的梯度通过*归约*模式进行平均，然后将平均梯度发送回每个工作节点。
+
 4.  梯度在每个节点上单独使用优化器进行更新。虽然这看起来像是冗余工作，但它避免了在节点之间传输大型模型的副本。我们至少需要更新一次模型，如果不采用这种方法，其他节点将需要等待接收到更新后的版本。
+
 5.  一旦所有模型都更新完毕，我们重新开始，由主工作节点准备新的批次。
 
 这种简单的模式使我们能够通过扩展到可用GPU的数量来极快地训练大型模型，而无需太多额外的逻辑。然而，有时这还不够。例如，如果模型无法放入单个GPU，你可能需要更复杂的并行策略。现在我们已经具备了训练所需的所有组件，是时候启动任务了！正如你将在下一节中看到的，这非常简单。
 
-#### 训练运行
+### 训练运行
 
 我们将训练脚本保存在一个名为 `codeparrot_training.py` 的文件中，以便在我们的训练服务器上执行它。为了让生活更轻松，我们会将其与包含所有必需Python依赖项的 `requirements.txt` 文件一起添加到Hub上的模型仓库中。请记住，Hub上的模型本质上是Git仓库，因此我们可以克隆仓库，添加任何我们想要的文件，然后将它们推回Hub。在训练服务器上，我们可以通过以下几个简单的命令启动训练：
 
@@ -9275,7 +9769,7 @@ $ accelerate launch codeparrot_training.py
 
 就这样——我们的模型现在开始训练了！请注意，`wandb login` 会提示你使用 Weights & Biases 进行身份验证以进行日志记录。`accelerate config` 命令将指导你完成基础设施的设置；你可以在表10-2中看到本实验使用的设置。我们所有实验都使用 `a2-megagpu-16g` 实例，这是一个配备16个A100 GPU（每个40GB内存）的工作站。
 
-表10-2. 用于训练CodeParrot模型的配置
+**表10-2. 用于训练CodeParrot模型的配置**
 
 | 设置 | 值 |
 |---|---|
@@ -9293,9 +9787,9 @@ $ git merge <RUN_NAME>
 $ git push
 ```
 
-当然，*RUN_NAME* 应该是你想要合并的Hub上的实验分支的名称。现在我们有了一个训练好的模型，让我们看看如何研究其性能。
+当然，`RUN_NAME` 应该是你想要合并的Hub上的实验分支的名称。现在我们有了一个训练好的模型，让我们看看如何研究其性能。
 
-#### 结果与分析
+### 结果与分析
 
 在焦虑地监控了一周的日志后，你可能会看到如图10-7所示的损失和困惑度曲线。训练损失和验证困惑度持续下降，并且在双对数尺度上损失曲线看起来几乎是线性的。我们还看到，就处理的token数量而言，大型模型收敛得更快，尽管整体训练时间更长。
 
@@ -9342,16 +9836,21 @@ prompt = '''def area_of_rectangle(a: float, b: float):
 complete_code(generation, prompt)
 ```
 
+
+
+# 代码自动补全与模型评估
+
+## 从代码生成到模型评估
+
+`return math.sqrt(a * b)` 是一个简单的数学运算示例。在评估模型生成的代码时，我们观察到以下结果：
+
 ```
 return math.sqrt(a * b)
 ========================================================================
-
 return a * b / 2.0
 ========================================================================
-
 return a * b
 ========================================================================
-
 return a * b / a
 ```
 
@@ -9391,7 +9890,7 @@ print(" | ".join(get_urls_from_html(requests.get('https://hf.co/').text)))
 https://github.com/huggingface/transformers | /allenai | /facebook | /asteroid-team | /google | /amazon | /speechbrain | /microsoft | /grammarly | /models | /inference-api | /distilbert-base-uncased | /dbmdz/bert-large-cased-finetuned-conll03-english | https://huggingface.co/transformers | https://arxiv.org/abs/1811.06031 | https://arxiv.org/abs/1803.10631 | https://transformer.huggingface.co/ | /coref | https://medium.com/huggingface/distilbert-8cf3380435b5
 ```
 
-我们可以看到，所有以https开头的URL都是外部页面，而其他URL是主网站的子页面。这正是我们想要的。最后，让我们加载大型模型，看看是否可以用它将一个函数从纯Python翻译成NumPy：
+我们可以看到，所有以`https`开头的URL都是外部页面，而其他URL是主网站的子页面。这正是我们想要的。最后，让我们加载大型模型，看看是否可以用它将一个函数从纯Python翻译成NumPy：
 
 ```python
 model_ckpt = 'transformersbook/codeparrot'
@@ -9411,11 +9910,12 @@ complete_code(generation, prompt, max_length=64)
 
 让我们稍作回顾，思考一下本章所取得的成果。我们着手为Python创建一个代码自动补全功能。首先，我们构建了一个适合用于预训练大型语言模型的自定义大规模数据集。接着，我们创建了一个自定义分词器，能够利用该数据集高效地编码Python代码。最后，在🤗 Accelerate的帮助下，我们将所有部分整合在一起，并编写了一个训练脚本，在多GPU基础设施上，用不到两百行代码从头开始训练了GPT-2模型的小型和大型版本。通过分析模型输出，我们看到它能够生成合理的代码续写，并讨论了如何系统地评估该模型。
 
-你现在不仅知道如何微调Hub上的众多预训练模型，还知道当拥有足够的数据和计算资源时，如何从头开始预训练一个自定义模型。你现在已准备好使用transformers来应对几乎任何NLP用例。那么问题是：下一步该往哪里走？在下一章，也是最后一章，我们将探讨该领域当前的发展方向，以及transformer模型在NLP之外能够应对的哪些令人兴奋的新应用和新领域。
+你现在不仅知道如何微调Hub上的众多预训练模型，还知道当拥有足够的数据和计算资源时，如何从头开始预训练一个自定义模型。你现在已准备好使用`transformers`来应对几乎任何NLP用例。那么问题是：下一步该往哪里走？在下一章，也是最后一章，我们将探讨该领域当前的发展方向，以及transformer模型在NLP之外能够应对的哪些令人兴奋的新应用和新领域。
 
 > ¹⁰ M. Chen et al., "Evaluating Large Language Models Trained on Code", (2021).
 
 # 第11章
+
 ## 未来方向
 
 在本书中，我们探索了transformers在广泛NLP任务中的强大能力。在最后一章，我们将转换视角，审视这些模型当前面临的一些挑战以及试图克服这些挑战的研究趋势。第一部分，我们将探讨扩展transformers的主题，包括模型规模和语料库规模。然后，我们将注意力转向为提高自注意力机制效率而提出的各种技术。最后，我们将探索*多模态transformers*这一新兴且令人兴奋的领域，它可以对跨多个领域（如文本、图像和音频）的输入进行建模。
@@ -9440,7 +9940,7 @@ complete_code(generation, prompt, max_length=64)
 
 #### 缩放定律
 
-缩放定律允许人们通过研究语言模型在不同计算预算$C$、数据集大小$D$和模型大小$N$下的行为，来经验性地量化“越大越好”的范式。² 基本思想是绘制交叉熵损失$L$对这三个因素的依赖关系，并确定是否存在某种关系。对于像GPT系列中的自回归模型，得到的损失曲线如图11-2所示，其中每条蓝色曲线代表单个模型的训练过程。
+缩放定律允许人们通过研究语言模型在不同计算预算`$C$`、数据集大小`$D$`和模型大小`$N$`下的行为，来经验性地量化“越大越好”的范式。² 基本思想是绘制交叉熵损失`$L$`对这三个因素的依赖关系，并确定是否存在某种关系。对于像GPT系列中的自回归模型，得到的损失曲线如图11-2所示，其中每条蓝色曲线代表单个模型的训练过程。
 
 ![](img/5a3afccbac19a77dd92544d26c81e0e9_370_0.png)
 
@@ -9448,11 +9948,11 @@ complete_code(generation, prompt, max_length=64)
 
 *性能与规模的关系*
 
-尽管许多NLP研究人员专注于架构调整或超参数优化（如调整层数或注意力头数）以在固定数据集上提高性能，但缩放定律的含义是，通向更好模型的更有效途径是专注于同步增加$N$、$C$和$D$。
+尽管许多NLP研究人员专注于架构调整或超参数优化（如调整层数或注意力头数）以在固定数据集上提高性能，但缩放定律的含义是，通向更好模型的更有效途径是专注于同步增加`$N$`、`$C$`和`$D$`。
 
 *平滑的幂律关系*
 
-测试损失$L$与$N$、$C$和$D$中的每一个在多个数量级上都存在幂律关系（幂律关系在双对数尺度上是线性的）。对于$X = N, C, D$，我们可以将这些幂律关系表示为$L(X) \sim 1/X^\alpha$，其中$\alpha$是一个缩放指数，由对所示损失曲线的拟合确定。
+测试损失`$L$`与`$N$`、`$C$`和`$D$`中的每一个在多个数量级上都存在幂律关系（幂律关系在双对数尺度上是线性的）。对于`$X = N, C, D$`，我们可以将这些幂律关系表示为`$L(X) \sim 1/X^\alpha$`，其中`$\alpha$`是一个缩放指数，由对所示损失曲线的拟合确定。
 
 1 J. Kaplan et al., "Scaling Laws for Neural Language Models", (2020).
 
@@ -9463,15 +9963,19 @@ complete_code(generation, prompt, max_length=64)
 虽然扩展在理论上听起来很简单（“只需增加更多层！”），但在实践中存在许多困难。以下是扩展语言模型时可能遇到的一些最大挑战：
 
 - **基础设施**
+
   配置和管理可能跨越数百或数千个节点（每个节点配备相应数量GPU）的基础设施，这绝非易事。所需数量的节点是否可用？节点间的通信是否成为瓶颈？解决这些问题所需的技术组合与大多数数据科学团队所掌握的技能大相径庭，通常需要熟悉运行大规模分布式实验的专业工程师。
 
 - **成本**
+
   大多数机器学习从业者都经历过半夜惊醒、冷汗涔涔，想起忘记关闭云端那台昂贵GPU的时刻。运行大规模实验时，这种焦虑感会加剧，而且大多数公司无法负担在最大规模上训练模型所需的团队和资源。训练一个GPT-3规模的模型可能耗资数百万美元，这并非许多公司手头闲置的零钱。⁴
 
 - **数据集整理**
+
   模型的质量取决于其训练数据。训练大型模型需要大规模、高质量的数据集。当使用太字节级的文本数据时，确保数据集包含高质量文本变得更加困难，甚至预处理也充满挑战。此外，需要确保有方法控制这些语言模型在大规模网络文本语料库训练时可能习得的性别歧视和种族主义等偏见。另一类考量涉及训练数据的许可问题以及可能嵌入大型文本数据集中的个人信息。
 
 - **模型评估**
+
   模型训练完成后，挑战并未结束。在下游任务上评估模型同样需要时间和资源。此外，即使确信创建了干净的数据集，也需要探测模型是否存在偏见和有毒内容生成。这些步骤耗时且需要彻底执行，以最小化后续产生不良影响的风险。
 
 ⁴ 然而，最近提出了一种分布式深度学习框架，使较小的团队能够汇集计算资源，以协作方式预训练模型。参见 M. Diskin 等人，《开放协作中的分布式深度学习》(2021)。
@@ -9494,11 +9998,11 @@ complete_code(generation, prompt, max_length=64)
 
 #### 请注意！
 
-我们在本书中已经看到，自注意力机制在Transformer架构中扮演着核心角色；毕竟，最初的Transformer论文题为“注意力就是你所需要的一切”！然而，自注意力存在一个关键挑战：由于权重是通过序列中所有token的成对比较生成的，当处理长文档或将Transformer应用于语音处理或计算机视觉等领域时，这一层会成为计算瓶颈。就时间和内存复杂度而言，Transformer架构的自注意力层朴素地按$\mathcal{O}(n^2)$缩放，其中$n$是序列长度。⁵
+我们在本书中已经看到，自注意力机制在Transformer架构中扮演着核心角色；毕竟，最初的Transformer论文题为“注意力就是你所需要的一切”！然而，自注意力存在一个关键挑战：由于权重是通过序列中所有token的成对比较生成的，当处理长文档或将Transformer应用于语音处理或计算机视觉等领域时，这一层会成为计算瓶颈。就时间和内存复杂度而言，Transformer架构的自注意力层朴素地按`$\mathcal{O}(n^2)$`缩放，其中`$n$`是序列长度。⁵
 
 因此，最近许多关于Transformer的研究都集中在提高自注意力效率上。研究方向大致如图11-4所示。
 
-⁵ 尽管标准自注意力实现具有$O(n^2)$的时间和内存复杂度，但谷歌研究人员最近的一篇论文表明，通过简单的操作重排序，可以将内存复杂度降低到$O(\log n)$。
+⁵ 尽管标准自注意力实现具有`$O(n^2)$`的时间和内存复杂度，但谷歌研究人员最近的一篇论文表明，通过简单的操作重排序，可以将内存复杂度降低到`$O(\log n)$`。
 
 ⁶ Yi Tay 等人，《高效Transformer：综述》(2020)。
 
@@ -9511,15 +10015,19 @@ complete_code(generation, prompt, max_length=64)
 我们可以将这些模式描述如下：⁷
 
 - **全局注意力**
+
   定义序列中几个特殊token，允许它们关注所有其他token
 
 - **带状注意力**
+
   在对角带区域上计算注意力
 
 - **扩张注意力**
+
   使用带间隔的扩张窗口跳过一些查询-键对
 
 - **随机注意力**
+
   为每个查询随机采样几个键来计算注意力分数
 
 ⁷ T. Lin 等人，《Transformer综述》(2021)。
@@ -9538,52 +10046,48 @@ complete_code(generation, prompt, max_length=64)
 
 #### 线性化注意力
 
-使自注意力更高效的另一种方法是改变计算注意力分数所涉及的操作顺序。回想一下，为了计算查询和键的自注意力分数，我们需要一个相似度函数，对于Transformer来说，这只是一个简单的点积。然而，对于一般的相似度函数 sim(q_i, k_j)，我们可以将注意力输出表示为以下等式：
+使自注意力更高效的另一种方法是改变计算注意力分数所涉及的操作顺序。回想一下，为了计算查询和键的自注意力分数，我们需要一个相似度函数，对于Transformer来说，这只是一个简单的点积。然而，对于一般的相似度函数`sim(q_i, k_j)`，我们可以将注意力输出表示为以下等式：
 
-$$y_i = \sum_j \frac{\text{sim}(Q_i, K_j)}{\sum_k \text{sim}(Q_i, K_k)} V_j$$
+`$$y_i = \sum_j \frac{\text{sim}(Q_i, K_j)}{\sum_k \text{sim}(Q_i, K_k)} V_j$$`
 
 线性化注意力机制背后的技巧是将相似度函数表示为一个*核函数*，将操作分解为两部分：
 
-$$\text{sim}(Q_i, K_j) = \varphi(Q_i)^T \varphi(K_j)$$
+`$$\text{sim}(Q_i, K_j) = \varphi(Q_i)^T \varphi(K_j)$$`
 
-其中 $\varphi$ 通常是一个高维特征映射。由于 $\varphi(Q_i)$ 独立于 $j$ 和 $k$，我们可以将其移到求和符号内，从而将注意力输出写为：
+其中`$\varphi$`通常是一个高维特征映射。由于`$\varphi(Q_i)$`独立于`$j$`和`$k$`，我们可以将其移到求和符号内，从而将注意力输出写为：
 
-$$y_i = \frac{\varphi(Q_i)^T \sum_j \varphi(K_j) V_j^T}{\varphi(Q_i)^T \sum_k \varphi(K_k)}$$
+`$$y_i = \frac{\varphi(Q_i)^T \sum_j \varphi(K_j) V_j^T}{\varphi(Q_i)^T \sum_k \varphi(K_k)}$$`
 
-通过首先计算 $\sum_j \varphi(K_j) V_j^T$ 和 $\sum_k \varphi(K_k)$，我们可以有效地线性化自注意力的空间和时间复杂度！两种方法的比较如图11-7所示。实现线性化自注意力的流行模型包括Linear Transformer和Performer。⁸
+通过首先计算`$\sum_j \varphi(K_j) V_j^T$`和`$\sum_k \varphi(K_k)$`，我们可以有效地线性化自注意力的空间和时间复杂度！两种方法的比较如图11-7所示。实现线性化自注意力的流行模型包括Linear Transformer和Performer。⁸
 
-![](img/5a3afccbac19a77dd92544d26c81e0e9_377_0.png)
+
 
 在本节中，我们已经了解了Transformer架构，特别是注意力机制，如何被扩展以在广泛的任务上实现更好的性能。在下一节中，我们将探讨Transformer如何从自然语言处理扩展到其他领域，如音频和计算机视觉。
 
-### 超越文本
+## 超越文本
 
 使用文本训练语言模型，结合迁移学习，一直是Transformer语言模型成功的驱动力。一方面，文本资源丰富，能够实现大型模型的自监督训练。另一方面，分类和问答等文本任务很常见，为这些任务开发有效的策略使我们能够解决广泛的现实世界问题。
 
 然而，这种方法存在局限性，包括：
 
-- *人类报告偏差*：文本中事件的频率可能不代表其真实频率。⁹ 仅在互联网文本上训练的模型可能对世界有非常扭曲的认识。
-- *常识*：常识是人类推理的基本品质，但很少被记录下来。因此，在文本上训练的语言模型可能知道许多关于世界的事实，但缺乏基本的常识推理能力。
-- *事实*：概率语言模型无法以可靠的方式存储事实，并且可能生成事实错误的文本。同样，这类模型可以检测命名实体，但没有直接的方法访问关于它们的信息。
-- *模态*：语言模型无法连接到其他可能解决上述问题的模态，例如音频或视觉信号或表格数据。
+- **人类报告偏差**：文本中事件的频率可能不代表其真实频率。⁹ 仅在互联网文本上训练的模型可能对世界有非常扭曲的认识。
+- **常识**：常识是人类推理的基本品质，但很少被记录下来。因此，在文本上训练的语言模型可能知道许多关于世界的事实，但缺乏基本的常识推理能力。
+- **事实**：概率语言模型无法以可靠的方式存储事实，并且可能生成事实错误的文本。同样，这类模型可以检测命名实体，但没有直接的方法访问关于它们的信息。
+- **模态**：语言模型无法连接到其他可能解决上述问题的模态，例如音频或视觉信号或表格数据。
 
 因此，如果我们能够解决模态限制，我们可能也能解决其他一些问题。最近，在将Transformer推向新模态，甚至构建多模态模型方面取得了很大进展。在本节中，我们将重点介绍其中的一些进展。
 
-#### 视觉
+### 视觉
 
 自卷积神经网络（CNN）开启深度学习革命以来，视觉一直是其优势领域。最近，Transformer开始应用于该领域，并实现了与CNN相当或更好的效率。让我们看几个例子。
 
-##### iGPT
+#### iGPT
 
 受GPT系列模型在文本上成功的启发，iGPT（图像GPT的简称）将相同的方法应用于图像。¹⁰ 通过将图像视为像素序列，iGPT使用GPT架构和自回归预训练目标来预测下一个像素值。在大型图像数据集上进行预训练使iGPT能够“自动补全”部分图像，如图11-8所示。当在模型上添加分类头时，它在分类任务上也取得了优异的结果。
 
-![](img/5a3afccbac19a77dd92544d26c81e0e9_379_0.png)
-
-##### ViT
+#### ViT
 
 我们看到iGPT紧密遵循GPT风格的架构和预训练流程。视觉Transformer（ViT）<sup>11</sup>是Transformer在视觉领域的BERT风格应用，如图11-9所示。首先，图像被分割成更小的块，每个块通过线性投影进行嵌入。结果与BERT中的token嵌入非常相似，后续过程几乎相同。块嵌入与位置嵌入结合，然后通过一个普通的Transformer编码器。在预训练期间，一些块被遮盖或扭曲，目标是预测被遮盖块的平均颜色。
-
-![](img/5a3afccbac19a77dd92544d26c81e0e9_380_0.png)
 
 图11-9. ViT架构（由Alexey Dosovitskiy等人提供）
 
@@ -9600,8 +10104,6 @@ plt.imshow(image)
 plt.axis("off")
 plt.show()
 ```
-
-![](img/5a3afccbac19a77dd92544d26c81e0e9_381_0.png)
 
 要加载ViT模型，我们只需指定图像分类流程，然后输入图像以提取预测的类别：
 
@@ -9628,13 +10130,18 @@ preds_df
 图像模型的一个自然扩展是视频模型。除了空间维度，视频还具有时间维度。这使得任务更具挑战性，因为数据量变得大得多，并且需要处理额外的维度。像TimeSformer这样的模型引入了时空注意力机制来同时考虑两者。¹² 未来，这类模型可以帮助构建用于广泛任务的工具，例如视频序列的分类或标注。
 
 ---
+
 ⁸ A. Katharopoulos et al., "Transformers Are RNNs: Fast Autoregressive Transformers with Linear Attention", (2020); K. Choromanski et al., "Rethinking Attention with Performers", (2020).
+
 ⁹ J. Gordon and B. Van Durme, “Reporting Bias and Knowledge Extraction”, (2013).
+
 ¹⁰ M. Chen et al., “Generative Pretraining from Pixels,” *Proceedings of the 37th International Conference on Machine Learning* 119 (2020):1691–1703, https://proceedings.mlr.press/v119/chen20s.html.
+
 ¹¹ A. Dosovitskiy et al., “An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale”, (2020).
+
 ¹² G. Bertasius, H. Wang, and L. Torresani, "Is Space-Time Attention All You Need for Video Understanding?", (2021).
 
-#### 表格
+### 表格
 
 许多数据，例如公司内部的客户数据，存储在结构化数据库中，而非原始文本。我们在第7章中看到，通过问答模型，我们可以用自然语言文本对文本进行查询。如果能对表格进行同样的操作，岂不是很好？如图11-10所示。
 
@@ -9659,8 +10166,6 @@ preds_df
 图11-10. 表格问答（由Jonathan Herzig提供）
 
 TAPAS（表格解析器的缩写）¹³ 来救场了！该模型将Transformer架构应用于表格，通过将表格信息与查询相结合，如图11-11所示。
-
-![](img/5a3afccbac19a77dd92544d26c81e0e9_382_0.png)
 
 图11-11. TAPAS架构（由Jonathan Herzig提供）
 
@@ -9750,7 +10255,7 @@ Predicted answer: COUNT > 1, 2, 3
 
 我们提出的问题类型也可以用一些简单的Pandas命令来解决；然而，能够用自然语言而不是Python代码提问，使得更广泛的受众能够查询数据以回答特定问题。想象一下，这些工具掌握在业务分析师或经理手中，他们能够验证自己关于数据的假设！
 
-#### 多模态Transformer
+### 多模态Transformer
 
 到目前为止，我们已经探讨了将Transformer扩展到单一新模态。TAPAS可以说是多模态的，因为它结合了文本和表格，但表格也被视为文本。在本节中，我们研究同时结合两种模态的Transformer：音频加文本，以及视觉加文本。
 
@@ -9760,11 +10265,9 @@ Predicted answer: COUNT > 1, 2, 3
 
 wav2vec 2.0系列模型是ASR领域最新的发展之一：它们将Transformer层与CNN相结合，如图11-12所示。¹⁴ 通过在预训练期间利用无标签数据，这些模型仅使用几分钟的有标签数据就能取得有竞争力的结果。
 
-![](img/5a3afccbac19a77dd92544d26c81e0e9_385_0.png)
-
 图11-12. wav2vec 2.0架构（由Alexei Baevski提供）
 
-wav2vec 2.0模型已集成到🤗 Transformers中，你不会惊讶地发现，加载和使用它们遵循我们在本书中见过的熟悉步骤。让我们加载一个在960小时语音音频上训练的预训练模型：
+wav2vec 2.0模型已集成到🤗 Transformers中，你不会惊讶于发现，加载和使用它们遵循我们在本书中见过的熟悉步骤。让我们加载一个在960小时语音音频上训练的预训练模型：
 
 ```python
 asr = pipeline("automatic-speech-recognition")
@@ -9785,7 +10288,9 @@ print(ds[0])
 
 ¹⁴ A. Baevski et al., “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations”, (2020).
 
-这里我们可以看到，文件列中的音频以FLAC编码格式存储，而预期的转录文本则由文本列给出。要将音频转换为浮点数数组，我们可以使用SoundFile库通过map()读取数据集中的每个文件：
+
+
+这里我们可以看到，文件列中的音频以FLAC编码格式存储，而预期的转录文本则由文本列给出。要将音频转换为浮点数数组，我们可以使用`SoundFile`库通过`map()`读取数据集中的每个文件：
 
 ```python
 import soundfile as sf
@@ -9817,53 +10322,53 @@ print(pred)
 
 这个转录看起来是正确的。我们可以看到缺少一些标点符号，但这仅从音频中很难获取，可以在后处理步骤中添加。只需几行代码，我们就能构建一个最先进的语音转文本应用！
 
-为新语言构建模型仍然需要最少数量的标注数据，这对于低资源语言来说可能难以获取。在wav2vec 2.0发布后不久，一篇描述名为wav2vec-U方法的论文发表了。¹⁵ 在这项工作中，通过巧妙的聚类和GAN训练相结合，仅使用独立的无标签语音和无标签文本数据来构建语音转文本模型。该过程在图11-13中有详细可视化。完全不需要对齐的语音和文本数据，这使得为更广泛的语言训练高性能语音转文本模型成为可能。
+为新语言构建模型仍然需要最少数量的标注数据，这对于低资源语言来说可能难以获取。在`wav2vec 2.0`发布后不久，一篇描述名为`wav2vec-U`方法的论文发表了。¹⁵ 在这项工作中，通过巧妙的聚类和GAN训练相结合，仅使用独立的无标签语音和无标签文本数据来构建语音转文本模型。该过程在图11-13中有详细可视化。完全不需要对齐的语音和文本数据，这使得为更广泛的语言训练高性能语音转文本模型成为可能。
 
-> ¹⁵ A. Baevski et al., “Unsupervised Speech Recognition”, (2021).
+> ¹⁵ A. Baevski et al., "Unsupervised Speech Recognition", (2021).
 
 ![图11-13. wav2vec-U的训练方案（由Alexsei Baevski提供）](img/5a3afccbac19a77dd92544d26c81e0e9_387_0.png)
 
 很好，那么Transformer现在可以“阅读”文本和“听”音频——它们也能“看见”吗？答案是肯定的，这是当前该领域的热门研究前沿之一。
 
-#### 视觉与文本
+## 视觉与文本
 
-视觉和文本是另一种自然的模态组合，因为我们经常使用语言来交流和推理图像和视频的内容。除了视觉Transformer之外，在结合视觉和文本信息的方向上也取得了一些进展。在本节中，我们将探讨四个结合视觉和文本的模型示例：VisualQA、LayoutLM、DALL·E和CLIP。
+视觉和文本是另一种自然的模态组合，因为我们经常使用语言来交流和推理图像和视频的内容。除了视觉Transformer之外，在结合视觉和文本信息的方向上也取得了一些进展。在本节中，我们将探讨四个结合视觉和文本的模型示例：`VisualQA`、`LayoutLM`、`DALL·E`和`CLIP`。
 
-##### VQA
+### VQA
 
-在第7章中，我们探讨了如何使用Transformer模型从基于文本的问题中提取答案。这可以临时从文本中提取信息，也可以离线进行，其中问答模型用于从一组文档中提取结构化信息。已经有多项努力将这种方法扩展到视觉领域，例如VQA数据集¹⁶，如图11-14所示。
+在第7章中，我们探讨了如何使用Transformer模型从基于文本的问题中提取答案。这可以临时从文本中提取信息，也可以离线进行，其中问答模型用于从一组文档中提取结构化信息。已经有多项努力将这种方法扩展到视觉领域，例如`VQA`数据集¹⁶，如图11-14所示。
 
-¹⁶ Y. Goyal et al., “Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering”, (2016).
+¹⁶ Y. Goyal et al., "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering", (2016).
 
 ![图11-14. VQA数据集中的视觉问答任务示例（由Yash Goyal提供）](img/5a3afccbac19a77dd92544d26c81e0e9_388_0.png)
 
-像LXMERT和VisualBERT这样的模型使用ResNets等视觉模型从图像中提取特征，然后使用Transformer编码器将它们与自然问题结合并预测答案。¹⁷
+像`LXMERT`和`VisualBERT`这样的模型使用`ResNets`等视觉模型从图像中提取特征，然后使用Transformer编码器将它们与自然问题结合并预测答案。¹⁷
 
-##### LayoutLM
+### LayoutLM
 
-分析扫描的商业文档（如收据、发票或报告）是另一个领域，其中提取视觉和布局信息可以成为识别感兴趣文本字段的有用方法。目前，LayoutLM系列模型是该领域的最先进方法。它们使用增强的Transformer架构，接收三种模态作为输入：文本、图像和布局。因此，如图11-15所示，有与每种模态相关的嵌入层、空间感知的自注意力机制，以及图像和文本/图像预训练目标的混合，以对齐不同的模态。通过在数百万扫描文档上进行预训练，LayoutLM模型能够以类似于BERT在NLP中的方式迁移到各种下游任务。
+分析扫描的商业文档（如收据、发票或报告）是另一个领域，其中提取视觉和布局信息可以成为识别感兴趣文本字段的有用方法。目前，`LayoutLM`系列模型是该领域的最先进方法。它们使用增强的Transformer架构，接收三种模态作为输入：文本、图像和布局。因此，如图11-15所示，有与每种模态相关的嵌入层、空间感知的自注意力机制，以及图像和文本/图像预训练目标的混合，以对齐不同的模态。通过在数百万扫描文档上进行预训练，`LayoutLM`模型能够以类似于`BERT`在NLP中的方式迁移到各种下游任务。
 
-¹⁷ H. Tan and M. Bansal, “LXMERT: Learning Cross-Modality Encoder Representations from Transformers”, (2019); L.H. Li et al., “VisualBERT: A Simple and Performant Baseline for Vision and Language”, (2019).
+¹⁷ H. Tan and M. Bansal, "LXMERT: Learning Cross-Modality Encoder Representations from Transformers", (2019); L.H. Li et al., "VisualBERT: A Simple and Performant Baseline for Vision and Language", (2019).
 
 ![图11-15. LayoutLM架构](img/5a3afccbac19a77dd92544d26c81e0e9_389_0.png)
 
-##### DALL·E
+### DALL·E
 
-一个结合视觉和文本用于*生成*任务的模型是DALL·E。¹⁸ 它使用GPT架构和自回归建模从文本生成图像。受iGPT启发，它将单词和像素视为一个token序列，因此能够从文本提示继续生成图像，如图11-16所示。
+一个结合视觉和文本用于*生成*任务的模型是`DALL·E`。¹⁸ 它使用GPT架构和自回归建模从文本生成图像。受`iGPT`启发，它将单词和像素视为一个token序列，因此能够从文本提示继续生成图像，如图11-16所示。
 
-¹⁸ A. Ramesh et al., “Zero-Shot Text-to-Image Generation”, (2021).
+¹⁸ A. Ramesh et al., "Zero-Shot Text-to-Image Generation", (2021).
 
 ![图11-16. DALL·E的生成示例（由Aditya Ramesh提供）](img/5a3afccbac19a77dd92544d26c81e0e9_390_0.png)
 
-##### CLIP
+### CLIP
 
-最后，让我们看看CLIP，¹⁹ 它也结合了文本和视觉，但设计用于监督任务。其创建者构建了一个包含4亿图像/标题对的数据集，并使用对比学习来预训练模型。CLIP架构由一个文本编码器和一个图像编码器（都是Transformer）组成，它们创建标题和图像的嵌入。采样一批带有标题的图像，对比目标是最大化对应对的嵌入相似性（通过点积衡量），同时最小化其余对的相似性，如图11-17所示。
+最后，让我们看看`CLIP`，¹⁹ 它也结合了文本和视觉，但设计用于监督任务。其创建者构建了一个包含4亿图像/标题对的数据集，并使用对比学习来预训练模型。`CLIP`架构由一个文本编码器和一个图像编码器（都是Transformer）组成，它们创建标题和图像的嵌入。采样一批带有标题的图像，对比目标是最大化对应对的嵌入相似性（通过点积衡量），同时最小化其余对的相似性，如图11-17所示。
 
 为了将预训练模型用于分类，可能的类别使用文本编码器进行嵌入，类似于我们使用零样本管道的方式。然后，将所有类别的嵌入与我们想要分类的图像嵌入进行比较，并选择相似性最高的类别。
 
 ![图11-17. CLIP架构](img/5a3afccbac19a77dd92544d26c81e0e9_391_0.png)
 
-CLIP的零样本图像分类性能非常出色，与完全监督训练的视觉模型具有竞争力，同时在新类别方面更加灵活。CLIP也完全集成在🤗 Transformers中，因此我们可以尝试一下。对于图像到文本任务，我们实例化一个*处理器*，它由一个*特征提取器*和一个*分词器*组成。特征提取器的作用是将图像转换为适合模型的形式，而分词器负责将模型的预测解码为文本：
+`CLIP`的零样本图像分类性能非常出色，与完全监督训练的视觉模型具有竞争力，同时在新类别方面更加灵活。`CLIP`也完全集成在🤗 Transformers中，因此我们可以尝试一下。对于图像到文本任务，我们实例化一个*处理器*，它由一个*特征提取器*和一个*分词器*组成。特征提取器的作用是将图像转换为适合模型的形式，而分词器负责将模型的预测解码为文本：
 
 ```python
 from transformers import CLIPProcessor, CLIPModel
@@ -9900,478 +10405,767 @@ probs
 tensor([[0.9557, 0.0413, 0.0031]])
 ```
 
-嗯，它几乎得到了正确答案（当然是AGI的照片）。玩笑归玩笑，CLIP通过允许我们通过文本定义类别，而不是将类别硬编码在模型架构中，使图像分类变得非常灵活。这结束了我们对多模态Transformer模型的探索，但我们希望这已经激发了你的兴趣。
+嗯，它几乎得到了正确答案（当然是AGI的照片）。玩笑归玩笑，`CLIP`通过允许我们通过文本定义类别，而不是将类别硬编码在模型架构中，使图像分类变得非常灵活。这结束了我们对多模态Transformer模型的探索，但我们希望这已经激发了你的兴趣。
 
-### 接下来该往何处去？
+## 接下来该往何处去？
 
 好了，这段旅程到此结束；感谢你与我们一同探索transformers的广阔天地！在本书中，我们探讨了transformers如何应对各种任务并取得最先进的成果。在本章中，我们看到了当前一代模型如何通过扩展被推向极限，以及它们如何拓展到新的领域和模态。
 
 如果你想巩固在本书中学到的概念和技能，这里有一些关于接下来可以做什么的建议：
 
 - *加入Hugging Face社区活动*
+
   Hugging Face举办专注于改进生态系统中库的短期冲刺活动，这些活动是结识社区并体验开源软件开发的绝佳方式。迄今为止，已经举办了向🤗 Datasets添加600多个数据集、微调300多种不同语言的ASR模型，以及在JAX/Flax中实现数百个项目的冲刺活动。
 
 - *构建你自己的项目*
+
   检验你在机器学习中知识的一个非常有效的方法是构建一个项目来解决你感兴趣的问题。你可以重新实现一篇transformer论文，或者将transformers应用于一个新颖的领域。
 
 - *为🤗 Transformers贡献一个模型*
+
   如果你正在寻找更具挑战性的事情，那么向🤗 Transformers贡献一个新发布的架构是深入了解该库内部运作的绝佳方式。🤗 Transformers文档中有一份详细的指南可以帮助你入门。
 
 - *撰写博客分享你所学*
+
   将你所学的知识教授给他人是对你自身知识的有力检验，从某种意义上说，这也是我们撰写本书的驱动力之一！有很多优秀的工具可以帮助你开始技术博客写作；我们推荐*fastpages*，因为它可以让你轻松地使用Jupyter笔记本完成所有事情。
 
 ## 索引
 
 - 绝对位置表示，74
+
 - 抽取式问答，205
+
 - 抽取式摘要，141
+
 - Accelerate库
+
     - 关于，18
+
     - 作为Hugging Face生态系统的一部分，15
+
     - 对训练循环的更改，330
+
     - 与Trainer的比较，330
+
     - 基础设施配置，337
+
     - 启动训练任务，337
+
 - Accelerator
+
     - is_main_process，332
+
     - prepare()，330
+
     - process_index，332
+
 - 准确率指标，47，163，214
+
 - ADAPET方法，288
+
 - AI Dungeon，124
+
 - ALBERT模型，81，174
+
 - Amazon ASIN，186
+
 - Ameisen, Emmanuel，212
+
 - 分析，预训练运行，338-343
+
 - Apache Arrow，24，307
+
 - argmax，102，127，177，178，240
+
 - ASR（自动语音识别），362
+
 - 注意力
+
     - 块局部，353
+
     - 因果，59
+
     - 膨胀，352
+
     - 编码器-解码器，76
+
     - 全局，352
+
     - 线性化，353
+
     - 掩码多头自注意力，76
+
     - 多头，67
+
     - 缩放点积，62
+
     - 自注意力，6，351
+
     - 稀疏，352
+
 - "Attention Is All You Need"，xii
+
 - 注意力头，67
+
 - 注意力机制，4
+
 - 注意力分数，62
+
 - 注意力权重，61
+
 - 自动类，38
+
 - AutoConfig
+
     - 定义，65
+
     - from_pretrained()，224
+
     - 覆盖默认值，101，224，325
+
 - AutoModel
+
     - 关于，38
+
     - from_pretrained()，38
+
     - output_attentions，69
+
     - TensorFlow类，39
+
 - AutoModelForCausalLM
+
     - from_config()，325
+
     - from_pretrained()，127，325
+
     - gradient_checkpointing，333
+
 - AutoModelForMaskedLM，291
+
 - AutoModelForQuestionAnswering，176
+
 - AutoModelForSeq2SeqLM，156
+
 - AutoModelForSequenceClassification
+
     - 关于，46
+
     - from_pretrained()，46
+
     - TensorFlow类，50
+
 - 自回归注意力，59
+
 - 自回归语言模型，126
+
 - AutoTokenizer
+
     - add_special_tokens，311
+
     - as_target_tokenizer()，159
+
     - backend_tokenizer.normalizer，314
+
     - backend_tokenizer.pre_tokenizer，314
+
     - convert_ids_to_tokens()，290
+
     - convert_tokens_to_string()，34
+
     - decode()，105，127，175
+
     - from_pretrained()，33
+
     - 从缓存加载，33
+
     - padding，35，161
+
     - push_to_hub()，322
+
     - return_special_tokens_mask，290
+
     - return_tensors，154
+
     - truncation，35
+
     - vocab_size，34
+
 - 分类器，微调，47，293
+
 - ClassLabel
+
     - 关于，24
+
     - int2str()，26，91
+
     - names，101
+
     - str2int()，214
+
 - CLINC150数据集，213
+
 - CLIP模型，367
+
 - 封闭域问答，168
+
 - [CLS]标记
+
     - 关于，34
+
     - 从分词器中排除，65
+
     - 在问答中的作用，179
+
     - 在文本分类中的作用，37
+
     - 特殊标记ID，35
+
 - CNN（卷积神经网络），355
+
 - CNN/DailyMail数据集，141，154
+
 - CodeParrot模型，299，337，342
+
 - CodeSearchNet数据集，304
+
 - Colab笔记本，xviii，20
+
 - Common Crawl语料库，80，93
+
 - 常识局限性，文本与，355
+
 - 社区问答，166
+
 - compile()方法，221
+
 - compute()函数，150
+
 - compute_accuracy()方法，214，241
+
 - compute_loss()方法，221
+
 - compute_metrics()函数，47，108，222
+
 - compute_size()函数，215，241
+
 - concatenate_datasets()函数，118
+
 - 条件文本生成，126
+
 - CoNLL数据集，92
+
 - 常量折叠，238
+
 - 上下文，12
+
 - 上下文管理器，160
+
 - 上下文大小，28，34，84，321
+
 - 上下文化嵌入，61
+
 - convert_graph_to_onnx.convert()函数，239
+
 - convert_ids_to_tokens()方法，34
+
 - convert_tokens_to_string()方法，34
+
 - 语料库，9，80，92，284，300-303，310
+
 - 成本，作为扩展的挑战，349
+
 - 覆盖率指标，312
+
 - 交叉熵损失，104，219，295，347
+
 - 跨语言迁移
+
     - 关于，115
+
     - 同时微调多种语言，118-120
+
     - 零样本迁移，116
+
 - CSV数据集，25
+
 - CTRL模型，82
+
 - CUAD数据集，169
+
 - 自定义数据集，25
+
 - 自定义模型，99-102，101
+
 - 截断，138
 
 ## B
 
 - 回译，272
+
 - balanced_split()函数，258
+
 - BALD（基于分歧的贝叶斯主动学习），296
+
 - 带状注意力，352
+
 - BART模型，84，145
+
 - 基线摘要，143
+
 - 束搜索解码，130-134
+
 - 束，130
+
 - BERT模型，1，9，79，211，217，220，224，237，260，263
+
 - BertViz库，63
+
 - 偏差，19，301
+
 - 双向注意力，59
+
 - BigBird模型，84，353
+
 - BigQuery，306
+
 - BigScience，350
+
 - BLEU分数，148-152
+
 - 主体（神经网络），98
+
 - 玻尔兹曼分布，135
+
 - BookCorpus数据集，9，80，301
+
 - BPE（字节对编码），94，312，316
+
     - 字节级，314
 
 ## C
 
 - C4数据集，83，301，310
+
 - CamemBERT分词器，310
+
 - 因果注意力，59
+
 - 因果语言建模，126，323
+
 - CCMatrix语料库，284
+
 - 字符分词，29
+
 - Chaudhary, Amit，272
-- 类别分布，27
-- 分类头，75
+
+
+
+# 类别分布，27
+
+# 分类头，75
 
 ## D
 
 - DALL-E模型，366
+
 - 数据
-    - 增强，271
-    - 可用性，作为transformers的挑战，19
-    - 领域，168
-    - 切换格式，26
+  - 增强，271
+  - 可用性，作为transformers的挑战，19
+  - 领域，168
+  - 切换格式，26
+
 - 数据整理器，36，107，160，289
+
 - 数据并行，330
-- DataFrame，数据集对象来自，26，109，258
-- Dataloader，实现，326-329
+
+- `DataFrame`，数据集对象来自，26，109，258
+
+- `Dataloader`，实现，326-329
+
 - 数据集（对象）
-    - 更改输出格式，26，29，40
-    - 创建FAISS索引，277
-    - DataFrame转换为，26，109，258
-    - 特征，23
-    - flatten()，168
-    - 使用map()函数处理数据，35，51，103-105
-    - select()，90
-    - shuffle()，90
+  - 更改输出格式，26，29，40
+  - 创建FAISS索引，277
+  - `DataFrame`转换为，26，109，258
+  - 特征，23
+  - `flatten()`，168
+  - 使用`map()`函数处理数据，35，51，103-105
+  - `select()`，90
+  - `shuffle()`，90
+
 - 数据集卡片，16，310
+
 - 数据集
-    - 添加到Hugging Face Hub，309
-    - add_faiss_index()函数，277
-    - add_faiss_index_from_external_arrays()函数，277
-    - BookCorpus，9，80，301
-    - 构建自定义代码，303-306
-    - C4，83，301，310
-    - CLINC150，213
-    - CNN/DailyMail，141，154
-    - CodeParrot，299，337，342
-    - CodeSearchNet，304
-    - CommonCrawl，80
-    - CoNLL，92
-    - 使用Google BigQuery创建，304
-    - CSV，25
-    - CUAD，169
-    - 策展，作为扩展的挑战，349
-    - 自定义，25
-    - Emotion，23
-    - 用于构建基于评论的问答系统，167-172
-    - 用于多语言命名实体识别，88-92
-    - GitHub，252-257
-    - GLUE，23
-    - ImageNet，7
-    - JSON，25
-    - 大型，300-310
-    - 以各种格式加载，25
-    - MNLI，265
-    - NQ，172
-    - OSCAR，310
-    - PAN-X，88
-    - 特性，51
-    - SAMSum，157
-    - SQUAD，23，171
-    - SubjQA，167-172
-    - SUPERB，362
-    - SuperGLUE，81，83
-    - 文本，25
-    - 整个数据集的分词，35
-    - VQA，364
-    - WikiANN，88
-    - Wikipedia，80
-    - XTREME，88
+  - 添加到Hugging Face Hub，309
+  - `add_faiss_index()`函数，277
+  - `add_faiss_index_from_external_arrays()`函数，277
+  - BookCorpus，9，80，301
+  - 构建自定义代码，303-306
+  - C4，83，301，310
+  - CLINC150，213
+  - CNN/DailyMail，141，154
+  - CodeParrot，299，337，342
+  - CodeSearchNet，304
+  - CommonCrawl，80
+  - CoNLL，92
+  - 使用Google BigQuery创建，304
+  - CSV，25
+  - CUAD，169
+  - 策展，作为扩展的挑战，349
+  - 自定义，25
+  - Emotion，23
+  - 用于构建基于评论的问答系统，167-172
+  - 用于多语言命名实体识别，88-92
+  - GitHub，252-257
+  - GLUE，23
+  - ImageNet，7
+  - JSON，25
+  - 大型，300-310
+  - 以各种格式加载，25
+  - MNLI，265
+  - NQ，172
+  - OSCAR，310
+  - PAN-X，88
+  - 特性，51
+  - SAMSum，157
+  - SQUAD，23，171
+  - SubjQA，167-172
+  - SUPERB，362
+  - SuperGLUE，81，83
+  - 文本，25
+  - 整个数据集的分词，35
+  - VQA，364
+  - WikiANN，88
+  - Wikipedia，80
+  - XTREME，88
+
 - Datasets库
-    - 关于，18
-    - 作为Hugging Face生态系统的一部分，16
-    - 检查所有数据集配置，88
-    - 检查元数据，23
-    - 列出Hub上的数据集，23
-    - 从Hub加载数据集，23
-    - 加载本地数据集，25
-    - 从Hub加载指标，150，153，214
-    - 加载远程数据集，25
+  - 关于，18
+  - 作为Hugging Face生态系统的一部分，16
+  - 检查所有数据集配置，88
+  - 检查元数据，23
+  - 列出Hub上的数据集，23
+  - 从Hub加载数据集，23
+  - 加载本地数据集，25
+  - 从Hub加载指标，150，153，214
+  - 加载远程数据集，25
+
 - Davison, Joe，263
+
 - DDP（数据分布式并行），336
+
 - DeBERTa模型，81
+
 - 解码器，58，76
+
 - 解码器分支，82
+
 - 解码器层，58
+
 - 仅解码器模型，59
+
 - 解码
-    - 束搜索解码，130-134
-    - 贪心搜索，127-130
+  - 束搜索解码，130-134
+  - 贪心搜索，127-130
+
 - 解码方法，125，140
 
 深度神经网络，244
+
 deepset，xxi，182，187
+
 部署，作为扩展的挑战，350
+
 对话（会话），141，157
+
 对话摘要，生成，162
+
 膨胀注意力，352
+
 判别器，81
+
 DistilBERT模型，22，28，33，36，80
+
 文档长度，作为Transformer的挑战，19
+
 文档存储
-    与Haystack检索器的兼容性，182
-    定义，182
-    使用Elasticsearch初始化，183
-    加载文档，185
-    加载标签，191
+- 与Haystack检索器的兼容性，182
+- 定义，182
+- 使用Elasticsearch初始化，183
+- 加载文档，185
+- 加载标签，191
+
 领域
-    适应，8，199-203，289
-    数据，168
+- 适应，8，199-203，289
+- 数据，168
+
 领域适应，8，199-203，289
+
 点积，62-67，77，353，367
+
 下采样，90，116
+
 DPR（密集段落检索），194
+
 动态量化，235
 
 ## E
 
 效率，209-247
-    关于，209
-    基准测试量化模型，236
-    创建性能基准，212-217
-    意图检测，210
-    知识蒸馏，217-230
-    使用ONNX/ONNX Runtime优化推理，237-243
-    量化，230-236
-    权重剪枝，243-247
+- 关于，209
+- 基准测试量化模型，236
+- 创建性能基准，212-217
+- 意图检测，210
+- 知识蒸馏，217-230
+- 使用ONNX/ONNX Runtime优化推理，237-243
+- 量化，230-236
+- 权重剪枝，243-247
+
 Elasticsearch，183，186
-ElasticsearchRetriever.eval()方法，190
+
+`ElasticsearchRetriever.eval()`方法，190
+
 ELECTRA模型，81
+
 EleutherAI，83，350
+
 ELMO模型，8，61
+
 EM（精确匹配）分数，196
+
 嵌入
-    上下文化的，61
-    密集的，65
-    distilBERT，37
-    位置的，73
-    词元的，57，58
-    用作查找表，275-282
-    词，xii，8
+- 上下文化的，61
+- 密集的，65
+- distilBERT，37
+- 位置的，73
+- 词元的，57，58
+- 用作查找表，275-282
+- 词，xii，8
+
 Emotion数据集，23
+
 编码器
-    关于，60
-    添加分类头，75
-    添加层归一化，71
-    定义，57
-    前馈层，70
-    位置嵌入，73
-    自注意力，61-70
+- 关于，60
+- 添加分类头，75
+- 添加层归一化，71
+- 定义，57
+- 前馈层，70
+- 位置嵌入，73
+- 自注意力，61-70
+
 编码器分支，79-82
+
 编码器层，58
+
 编码器-解码器注意力，76
+
 编码器-解码器分支，83
+
 编码器-解码器模型，2，59
+
 仅编码器模型，59
+
 端到端，37，45，181，189，193，205
+
 英文维基百科数据集，80
+
 EOS（序列结束）词元，58
+
 错误分析，50-53，108-115
+
 指数，231
+
 提取
-    从文本中提取答案，173-181
-    最后隐藏状态，39
+- 从文本中提取答案，173-181
+- 最后隐藏状态，39
+
 抽取式问答，13，166
+
 抽取式摘要，141
 
 ## F
 
-F.log_softmax()函数，221
+`F.log_softmax()`函数，221
+
 F1分数，48，105，120，150，196，260，285
+
 事实局限性，文本与，355
+
 FAISS
-    文档存储，183，196
-    高效相似性搜索，282
-    索引，添加到Dataset对象，277
-    库，196，282
+- 文档存储，183，196
+- 高效相似性搜索，282
+- 索引，添加到Dataset对象，277
+- 库，196，282
+
 族谱，Transformer的，78
+
 FARM库
-    问答阅读器，187
-    使用FARM训练模型，199-203
-FARMReader
-    关于，187
-    与pipeline()函数的比较，187
-    加载模型，187
-    predict_on_texts()，188
-    train()，199，202
+- 问答阅读器，187
+- 使用FARM训练模型，199-203
+
+`FARMReader`
+- 关于，187
+- 与`pipeline()`函数的比较，187
+- 加载模型，187
+- `predict_on_texts()`，188
+- `train()`，199，202
+
 Fast Forward QA系列，207
+
 fastdoc库，xxi
+
 fastpages，370
+
 特征提取器，38-45，368
+
 特征矩阵，创建，41
+
 前馈层，70
+
 少样本学习，288
+
 前馈神经网络（FF NNs），6
+
 过滤噪声，306
+
 微调
-    作为ULMFiT过程的一步，8
-    分类器，47，293
-    用于微调的知识蒸馏，217
-    语言模型，289-292
-    同时微调多种语言，118-120
-    PEGASUS，158-162
-    Transformer，45-54
-    原始Transformer，284
-    使用Keras微调，50
-    XLM-RoBERTa，106-115
-fit()方法，50
+- 作为ULMFiT过程的一步，8
+- 分类器，47，293
+- 用于微调的知识蒸馏，217
+- 语言模型，289-292
+- 同时微调多种语言，118-120
+- PEGASUS，158-162
+- Transformer，45-54
+- 原始Transformer，284
+- 使用Keras微调，50
+- XLM-RoBERTa，106-115
+
+`fit()`方法，50
+
 定点数，231
-flatten()方法，168
+
+`flatten()`方法，168
+
 浮点数，231
-forward()函数，99，100
+
+`forward()`函数，99，100
+
 框架，框架间的互操作性，39
-from_config()方法，325
-from_pandas()方法，258
-from_pretrained()方法，33，38，101，224，325
+
+`from_config()`方法，325
+
+`from_pandas()`方法，258
+
+`from_pretrained()`方法，33，38，101，224，325
+
 融合操作，238
+
 全局注意力，352
+
 GLUE数据集，23，79
+
 Google Colaboratory (Colab)，xviii，20
+
 Google搜索，166
+
 Google的Meena，124
+
 GPT模型，1，9，82，302
+
 GPT-2模型，82，123，129，144，146，276，302，313，321，330
+
 GPT-3模型，83，276，346
+
 GPT-J模型，83，350
+
 GPT-Neo模型，83，350
+
 梯度累积，161，335
+
 梯度检查点，335
+
 贪心搜索编码，127-130
+
 Grid Dynamics，207
+
 真实值，132，147，160，190，196，214，217，223，240
+
 Gugger, Sylvain，xvi
 
 ## G
 
-generate()函数，127，133，135，138，156
+`generate()`函数，127，133，135，138，156
+
 生成式问答，205
+
 生成式任务，366
+
 Geron, Aurelien，xvi
-getsizeof()函数，235
-get_all_labels_aggregated()方法，192
-get_dataset_config_names()函数，88，168
-get_dummies()函数，30
-get_nearest_examples()函数，277
-get_nearest_examples_batch()函数，278
-get_preds()函数，267
+
+`getsizeof()`函数，235
+
+`get_all_labels_aggregated()`方法，192
+
+`get_dataset_config_names()`函数，88，168
+
+`get_dummies()`函数，30
+
+`get_nearest_examples()`函数，277
+
+`get_nearest_examples_batch()`函数，278
+
+`get_preds()`函数，267
+
 GitHub
-    构建Issues标签器，251-259
-    许可证API，304
-    仓库，252，300
-    网站，251
+- 构建Issues标签器，251-259
+- 许可证API，304
+- 仓库，252，300
+- 网站，251
+
 GitHub Copilot，299，303
+
 GitHub REST API，252，304
 
 ## H
 
 硬件要求，xviii
+
 井号（#），12
+
 Haystack库
-    使用Haystack构建问答管道，181-189
-    评估阅读器，196
-    评估检索器，189-196
-    评估整个管道，203
-    初始化文档存储，183
-    初始化管道，188
-    初始化阅读器，187
-    初始化检索器，185
-    检索器-阅读器架构，181
-    教程，196，208
-    网站，182
+- 使用Haystack构建问答管道，181-189
+- 评估阅读器，196
+- 评估检索器，189-196
+- 评估整个管道，203
+- 初始化文档存储，183
+- 初始化管道，188
+- 初始化阅读器，187
+- 初始化检索器，185
+- 检索器-阅读器架构，181
+- 教程，196，208
+- 网站，182
+
 （神经网络的）头，98
-head_view()函数，69
+
+`head_view()`函数，69
+
 隐藏状态，2，37
+
 Hinton, Geoff，217
+
 "How We Scaled Bert to Serve 1+ Billion Daily Requests on CPUs"，209
+
 Howard, Jeremy，xvi
+
 Hub（参见Hugging Face Hub）
+
 Hugging Face
-    Accelerate库，18
-    社区活动，370
-    Datasets库，18
-    生态系统，15
-    Tokenizers库，17
+- Accelerate库，18
+- 社区活动，370
+- Datasets库，18
+- 生态系统，15
+- Tokenizers库，17
+
 Hugging Face Datasets，23
 
 ## Hugging Face Hub
@@ -10386,6 +11180,7 @@ Hugging Face Datasets，23
 - 小部件，121
 
 Hugging Face Transformers，发布，9
+
 （另见transformers）
 
 The Hugging Face Course，xvi
@@ -10394,7 +11189,7 @@ The Hugging Face Course，xvi
 
 超参数，使用Optuna寻找，226
 
-hyperparameter_search()方法，228
+`hyperparameter_search()`方法，228
 
 ## I
 
@@ -10419,15 +11214,14 @@ InferKit，124
 基础设施，作为扩展的挑战，349
 
 初始化
-
 - 文档存储，183
 - 模型，325
 - 阅读器，187
 - 检索器，185
 
-init_weights()方法，100
+`init_weights()`方法，100
 
-int2str()方法，26
+`int2str()`方法，26
 
 意图检测，210
 
@@ -10441,9 +11235,9 @@ Issues标签页，251
 
 Issues标签器，构建，251-259
 
-iter()函数，328
+`iter()`函数，328
 
-iterative_train_test_split()函数，258，259
+`iterative_train_test_split()`函数，258，259
 
 ## J
 
@@ -10474,23 +11268,23 @@ Kite，299
 KL（Kullback-Leibler）散度，218
 
 知识蒸馏
-    关于，217
-    基准测试模型，229
-    选择学生初始化，222-226
-    创建训练器，220
-    使用Optuna寻找超参数，226
-    用于微调，217
-    用于预训练，220
+- 关于，217
+- 基准测试模型，229
+- 选择学生初始化，222-226
+- 创建训练器，220
+- 使用Optuna寻找超参数，226
+- 用于微调，217
+- 用于预训练，220
 
 ## L
 
 标签，249-296
-    关于，249
-    构建GitHub Issues标签器，251-259
-    不正确的，51
-    利用未标记数据，289-296
-    处理少量标签，271-289
-    处理无标签数据，263-271
+- 关于，249
+- 构建GitHub Issues标签器，251-259
+- 不正确的，51
+- 利用未标记数据，289-296
+- 处理少量标签，271-289
+- 处理无标签数据，263-271
 
 语言模型，微调，289-292
 
@@ -10512,19 +11306,19 @@ Libraries.io，304
 
 线性化注意力，353
 
-list_datasets()函数，23
+`list_datasets()`函数，23
 
 加载
-    自定义数据集，25
-    自定义模型，101
-    预训练模型，46
-    分词器，33
+- 自定义数据集，25
+- 自定义模型，101
+- 预训练模型，46
+- 分词器，33
 
-load_dataset()函数
-    下载配置，306
-    加载单个配置，88，168
-    加载特定版本，141
-    流式传输，308
+`load_dataset()`函数
+- 下载配置，306
+- 加载单个配置，88，168
+- 加载特定版本，141
+- 流式传输，308
 
 对数概率，131
 
@@ -10554,7 +11348,7 @@ MAD-X库，121
 
 mAP（平均精度均值），190
 
-map()方法，35，40，51，103，260，267，273
+`map()`方法，35，40，51，103，260，267，273
 
 掩码矩阵，76，244
 
@@ -10573,20 +11367,20 @@ Meena（Google），124
 内存，作为性能基准，212
 
 指标
-    准确率，47，163，214
-    add()函数，150
-    add_batch()函数，150
-    BLEU，148-152
-    compute()，150
-    精确匹配，196
-    F1分数，48，105，120，150，197，260，285
-    对数概率，130
-    平均精度均值，189
-    困惑度，333
-    精确率，105，148
-    召回率，105，150，152，189
-    ROUGE，152
-    SacreBLEU，150
+- 准确率，47，163，214
+- `add()`函数，150
+- `add_batch()`函数，150
+- BLEU，148-152
+- `compute()`，150
+- 精确匹配，196
+- F1分数，48，105，120，150，197，260，285
+- 对数概率，130
+- 平均精度均值，189
+- 困惑度，333
+- 精确率，105，148
+- 召回率，105，150，152，189
+- ROUGE，152
+- SacreBLEU，150
 
 minGPT模型，77
 
@@ -10607,53 +11401,55 @@ Model Hub，xii
 模型小部件，与模型小部件交互，121
 
 模型
-    ALBERT，81，174
-    BART，84，145
-    BERT，1，9，79，211，217，220，224，237，260，263
-    BigBird，84，353
-    CamemBERT，310
-    CLIP，367
-    CodeParrot，299，337，342
-    CTRL，82
-    DALL-E，366
-    DeBERTa，81
-    DistilBERT，22，28，33，36，80
-    DPR，194
-    ELECTRA，81
-    ELMO，8，61
-    模型评估，作为扩展的挑战，349
-    GPT，1，9，82，302
-    GPT-2，82，276，302，313，321，330
-    GPT-3，83，276，346
-    GPT-J，83，350
-    GPT-Neo，83，350
-    iGPT，355
-    初始化，325
-    LayoutLM，365
-    Longformer，353
-    LSTM，1
-    LXMERT，365
-    M2M100，84，272，284
-    Meena，124
-    minGPT，77
-    miniLM，174
-    朴素贝叶斯，260-263
-    PEGASUS，145，154，158，158-162
-    模型性能，作为性能基准，212
-    RAG，205
-    Reformer，353
-    ResNet，6，365
-    RNN，2
-    RoBERTa，80，174
-    保存，53
-    分享，53
-    T5，83，144，310
-    TAPAS，166，359
-    训练，47
-    类型，221
-    ULMFiT，1，8
-    VisualBERT，365
-    ViT，356
+- ALBERT，81，174
+- BART，84，145
+- BERT，1，9，79，211，217，220，224，237，260，263
+- BigBird，84，353
+- CamemBERT，310
+- CLIP，367
+- CodeParrot，299，337，342
+- CTRL，82
+- DALL-E，366
+- DeBERTa，81
+- DistilBERT，22，28，33，36，80
+- DPR，194
+- ELECTRA，81
+- ELMO，8，61
+- 模型评估，作为扩展的挑战，349
+- GPT，1，9，82，302
+- GPT-2，82，276，302，313，321，330
+- GPT-3，83，276，346
+- GPT-J，83，350
+- GPT-Neo，83，350
+- iGPT，355
+- 初始化，325
+- LayoutLM，365
+- Longformer，353
+- LSTM，1
+- LXMERT，365
+- M2M100，84，272，284
+- Meena，124
+- minGPT，77
+- miniLM，174
+- 朴素贝叶斯，260-263
+- PEGASUS，145，154，158，158-162
+- 模型性能，作为性能基准，212
+- RAG，205
+- Reformer，353
+- ResNet，6，365
+- RNN，2
+- RoBERTa，80，174
+- 保存，53
+- 分享，53
+- T5，83，144，310
+- TAPAS，166，359
+- 训练，47
+- 类型，221
+- ULMFiT，1，8
+- VisualBERT，365
+- ViT，356
+
+
 
 ## N
 
@@ -10663,21 +11459,21 @@ Model Hub，xii
 - 朴素贝叶斯分类器，260
 - 命名实体，11
 - NER（命名实体识别）
-    - 对齐预测，105
-    - 作为 Transformer 的应用，11
-        - （另见多语言命名实体识别）
-    - 任务，92，108，115
-    - 为 NER 进行文本分词，103-105
-    - 用于 NER 的 Transformer，96
+  - 对齐预测，105
+  - 作为 Transformer 的应用，11
+    - （另见多语言命名实体识别）
+  - 任务，92，108，115
+  - 为 NER 进行文本分词，103-105
+  - 用于 NER 的 Transformer，96
 - 神经网络架构，xii，1，4
 
 ## O
 
-- objective() 函数，227
+- `objective()` 函数，227
 - 偏移量跟踪，314
 - 独热编码，30，65
 - 独热向量，30，37
-- one_hot() 函数，30
+- `one_hot()` 函数，30
 - ONNX-ML，237
 - ONNX/ONNX Runtime，使用其优化推理，237-243
 - 不透明性，作为 Transformer 的一个挑战，19
@@ -10695,104 +11491,104 @@ Model Hub，xii
 ## P
 
 - PAN-X 数据集，88，114
-- pandas.Series.explode() 函数，110
+- `pandas.Series.explode()` 函数，110
 - Paperspace Gradient Notebooks，xviii
 - 部分假设，130
-- Path.stat() 函数，215
+- `Path.stat()` 函数，215
 - PEGASUS 模型
-    - 关于，145
-    - 在 CNN/DailyMail 数据集上评估，154
-    - 在 SAMSum 上评估，158
-    - 微调，158-162
+  - 关于，145
+  - 在 CNN/DailyMail 数据集上评估，154
+  - 在 SAMSum 上评估，158
+  - 微调，158-162
 - 性能
-    - 创建基准测试，212-217
-    - 定义指标，47
-    - 度量，105
-    - 与规模的关系，347
-- perf_counter() 函数，215
+  - 创建基准测试，212-217
+  - 定义指标，47
+  - 度量，105
+  - 与规模的关系，347
+- `perf_counter()` 函数，215
 - 置换等变性，72
 - pip，xii
 - 流水线
-    - 使用 Haystack 构建，181-189
-    - 分词器，94，312
-    - Transformers 库，10
-- pipeline() 函数
-    - aggregation_strategy，10
-    - 定义，10
-    - 命名实体识别，10
-    - 问答，12
-    - 摘要，13
-    - 文本分类，11
-    - 文本生成，14
-    - 翻译，13
-    - 使用 Hub 上的模型，13
-- plot_metrics() 函数，229
+  - 使用 Haystack 构建，181-189
+  - 分词器，94，312
+  - Transformers 库，10
+- `pipeline()` 函数
+  - `aggregation_strategy`，10
+  - 定义，10
+  - 命名实体识别，10
+  - 问答，12
+  - 摘要，13
+  - 文本分类，11
+  - 文本生成，14
+  - 翻译，13
+  - 使用 Hub 上的模型，13
+- `plot_metrics()` 函数，229
 - 池化，276
-- Popen() 函数，183
+- `Popen()` 函数，183
 - 逐位置前馈层，70
 - 位置嵌入，58，73
 - 后层归一化，71
 - 后处理，95
 - 前层归一化，71
-- predict() 方法，48，115
-- prepare() 函数，330
+- `predict()` 方法，48，115
+- `prepare()` 函数，330
 - 预分词，94
 - 预训练模型，38，46
 - 预训练
-    - 关于，7
-    - 作为 ULMFiT 过程中的一个步骤，8
-    - 用于预训练的知识蒸馏，220
-    - 预训练目标，323
+  - 关于，7
+  - 作为 ULMFiT 过程中的一个步骤，8
+  - 用于预训练的知识蒸馏，220
+  - 预训练目标，323
 - 提示，288
 - 比例，持续词的比例，312
 - 伪标签，296
-- push_to_hub() 方法，53，322
+- `push_to_hub()` 方法，53，322
 - Python，其分词器，313-318
 - PyTorch 库
-    - 关于，10
-    - 类和方法，64
-    - hub，17
-    - 与其互操作，39
-    - tril() 函数，76
-    - 网站，xvi
+  - 关于，10
+  - 类和方法，64
+  - hub，17
+  - 与其互操作，39
+  - `tril()` 函数，76
+  - 网站，xvi
 
 ## Q
 
 - QA（问答），165-207
-    - 关于，165
-    - 抽取式，205
-    - 作为 Transformer 的应用，12
-    - 使用 Haystack 构建流水线，181-189
-    - 构建基于评论的系统，166-189
-    - 封闭域，168
-    - 社区，166
-    - 数据集，167-172
-    - 领域适应，199-203
-    - 评估阅读器，196-199
-    - 评估检索器，189-196
-    - 评估整个流水线，203
-    - 从文本中提取答案，173-181
-    - 抽取式，13，166
-    - 生成式，205
-    - 改进流水线，189-199
-    - 长段落，179
-    - 长文本，166
-    - 开放域，168
-    - RAG（检索增强生成），205
-    - 区间分类任务，173
-    - SQuAD 数据集，171
-    - 表格问答，359
-    - 为 QA 进行文本分词，175-178
+  - 关于，165
+  - 抽取式，205
+  - 作为 Transformer 的应用，12
+  - 使用 Haystack 构建流水线，181-189
+  - 构建基于评论的系统，166-189
+  - 封闭域，168
+  - 社区，166
+  - 数据集，167-172
+  - 领域适应，199-203
+  - 评估阅读器，196-199
+  - 评估检索器，189-196
+  - 评估整个流水线，203
+  - 从文本中提取答案，173-181
+  - 抽取式，13，166
+  - 生成式，205
+  - 改进流水线，189-199
+  - 长段落，179
+  - 长文本，166
+  - 开放域，168
+  - RAG（检索增强生成），205
+  - 区间分类任务，173
+  - SQuAD 数据集，171
+  - 表格问答，359
+  - 为 QA 进行文本分词，175-178
 - 质量，生成文本的质量，148-154
 - 量化
-    - 关于，230-235
-    - 基准测试模型，236
-    - 动态量化，235
-    - 量化感知训练，236
-    - 静态量化，235
-    - 量化策略，235
-- quantize_dynamic() 函数，236，242
-- quantize_per_tensor() 函数，233
+  - 关于，230-235
+  - 基准测试模型，236
+  - 动态量化，235
+  - 量化感知训练，236
+  - 静态量化，235
+  - 量化策略，235
+- `quantize_dynamic()` 函数，236，242
+- `quantize_per_tensor()` 函数，233
 - 查询，62
 - 问答对，166，191，197，199
 - 问题-上下文对，179
@@ -10805,69 +11601,69 @@ Model Hub，xii
 - RAG-Token 模型，206
 - 随机注意力，352
 - 阅读器
-    - 作为检索器-阅读器架构的一个组件，181
-    - 评估，196-199
-    - 初始化，187
+  - 作为检索器-阅读器架构的一个组件，181
+  - 评估，196-199
+  - 初始化，187
 - 阅读理解模型，166
 - README 卡片，310
 - 召回率，189
-- recv 关键字，320
+- `recv` 关键字，320
 - Reformer 模型，353
 - 相对位置表示，74
 - ResNet 模型，6，365
-- retrieve() 方法，186
+- `retrieve()` 方法，186
 - 检索器
-    - 作为检索器-阅读器架构的一个组件，181
-    - 评估，189-196
-    - 初始化，185
+  - 作为检索器-阅读器架构的一个组件，181
+  - 评估，189-196
+  - 初始化，185
 - 检索器-阅读器架构，181
 - 基于评论的问答系统，构建，166-189
 - RNN（循环神经网络），2
 - RoBERTa 模型，80，174
 - ROUGE 分数，152
-- run() 方法，188，190
-- run_benchmark() 方法，213
+- `run()` 方法，188，190
+- `run_benchmark()` 方法，213
 - Rust 编程语言，17，314
 
 ## S
 
 - SacreBLEU，150
 - 样本效率，348
-- sample() 方法，169
+- `sample()` 方法，169
 - 采样方法，134-139
 - SAMSum 数据集，157
 - 三星，157
 - 保存
-    - 在 Hugging Face Hub 上保存自定义分词器，322
-    - 模型，53
+  - 在 Hugging Face Hub 上保存自定义分词器，322
+  - 模型，53
 - 缩放点积注意力，62-67
 - 缩放定律，347
 - 扩展 Transformer
-    - 关于，345
-    - 面临的挑战，349
-    - 线性化注意力，353
-    - 缩放定律，347
-    - 自注意力机制，351
-    - 稀疏注意力，352
+  - 关于，345
+  - 面临的挑战，349
+  - 线性化注意力，353
+  - 缩放定律，347
+  - 自注意力机制，351
+  - 稀疏注意力，352
 - Scikit-learn 格式，41
 - Scikit-multilearn 库，257
-- select() 方法，90
+- `select()` 方法，90
 - 自注意力，6，351
 - 自注意力层
-    - 关于，61
-    - 多头注意力，67-70
-    - 缩放点积注意力，62-67
+  - 关于，61
+  - 多头注意力，67-70
+  - 缩放点积注意力，62-67
 - SentencePiece 分词器，93，95
 - 情感分析，10
-- sent_tokenize() 函数，146
-- [SEP] 标记，34，35，65，70，94，95，176，180，290
+- `sent_tokenize()` 函数，146
+- `[SEP]` 标记，34，35，65，70，94，95，176，180，290
 - seq2seq（序列到序列），3，324
 - seqeval 库，105
-- Sequence 类，90
-- setup_logging() 方法，331
-- set_format() 方法，26
+- `Sequence` 类，90
+- `setup_logging()` 方法，331
+- `set_format()` 方法，26
 - 共享模型，53
-- shuffle() 方法，90，308
+- `shuffle()` 方法，90，308
 - 符号，231
 - 尾数，231
 - 银标准，114
@@ -10881,12 +11677,12 @@ Model Hub，xii
 - 稀疏注意力，扩展与，352
 - 语音转文本，361-364
 - 加速，284
-- split() 函数，31
+- `split()` 函数，31
 - SQuAD（斯坦福问答数据集），23，171，198，202
 - Stack Overflow，166，212
 - 最先进，209
 - 静态量化，235
-- str2int() 方法，214
+- `str2int()` 方法，214
 - 流式数据集，308
 - 主观性，167
 - SubjQA 数据集，167-172
@@ -10894,18 +11690,18 @@ Model Hub，xii
 - 子词繁殖率，312
 - 子词分词，33
 - 摘要，141-163
-    - 关于，141
-    - 抽取式摘要，141
-    - 作为 Transformer 的应用，13
-    - 基线，143
-    - CNN/DailyMail 数据集，141
-    - 比较摘要，146
-    - 在 CNN/DailyMail 数据集上评估 PEGASUS，154
-    - 抽取式摘要，141
-    - 生成对话摘要，162
-    - 衡量生成文本的质量，148-154
-    - 文本摘要流水线，143-146
-    - 训练摘要模型，157-163
+  - 关于，141
+  - 抽取式摘要，141
+  - 作为 Transformer 的应用，13
+  - 基线，143
+  - CNN/DailyMail 数据集，141
+  - 比较摘要，146
+  - 在 CNN/DailyMail 数据集上评估 PEGASUS，154
+  - 抽取式摘要，141
+  - 生成对话摘要，162
+  - 衡量生成文本的质量，148-154
+  - 文本摘要流水线，143-146
+  - 训练摘要模型，157-163
 - SUPERB 数据集，362
 - SuperGLUE 数据集，81，83
 - Sutton, Richard，345
@@ -10917,114 +11713,114 @@ Model Hub，xii
 - TabNine，299
 - TAPAS 模型，166，359
 - 任务无关蒸馏，223
-- Tensor.masked_fill() 函数，76
-- Tensor.storage() 函数，235
+- `Tensor.masked_fill()` 函数，76
+- `Tensor.storage()` 函数，235
 - TensorBoard，331
 - TensorFlow
-    - 关于，10
-    - 类和方法，64
-    - 使用 Keras API 微调模型，50
-    - hub，17
-    - 网站，xvi
+  - 关于，10
+  - 类和方法，64
+  - 使用 Keras API 微调模型，50
+  - hub，17
+  - 网站，xvi
 - 张量
-    - 批量矩阵乘积，66
-    - 转换为 TensorFlow，50
-    - 创建独热编码，30
-    - 用掩码填充元素，76
-    - 整数表示，233
-    - 量化，231
-    - 在分词器中返回，39
-    - 存储大小，235
-- test_step() 方法，221
+  - 批量矩阵乘积，66
+  - 转换为 TensorFlow，50
+  - 创建独热编码，30
+  - 用掩码填充元素，76
+  - 整数表示，233
+  - 量化，231
+  - 在分词器中返回，39
+  - 存储大小，235
+- `test_step()` 方法，221
 - 文本
-    - 从文本中提取答案，173-181
-    - 超越文本，354-370
-    - 为 QA 进行分词，175-178
-    - 视觉与文本，364-370
+  - 从文本中提取答案，173-181
+  - 超越文本，354-370
+  - 为 QA 进行分词，175-178
+  - 视觉与文本，364-370
 - 文本分类，21-55
-    - 关于，21
-    - 作为 Transformer 的应用，10
-    - 字符分词，29
-    - 类别分布，27
-    - DataFrames，26
-    - 数据集，22-25
-    - Datasets 库，22-25
-    - 微调 Transformer，45-54
-    - 推文长度，28
-    - 子词分词，33
-    - 对整个数据集进行分词，35
-    - 训练文本分类器，36-45
-    - Transformer 作为特征提取器，38-45
-    - 词分词，31
+  - 关于，21
+  - 作为 Transformer 的应用，10
+  - 字符分词，29
+  - 类别分布，27
+  - DataFrames，26
+  - 数据集，22-25
+  - Datasets 库，22-25
+  - 微调 Transformer，45-54
+  - 推文长度，28
+  - 子词分词，33
+  - 对整个数据集进行分词，35
+  - 训练文本分类器，36-45
+  - Transformer 作为特征提取器，38-45
+  - 词分词，31
 - 文本数据集，25
 - 文本蕴含，265
 - 文本生成，123-140
-    - 关于，123
-    - 作为 Transformer 的应用，14
-    - 束搜索解码，130-134
-    - 面临的挑战，125
-    - 选择解码方法，140
-    - 贪心搜索编码，127
-    - 采样方法，134-139
+  - 关于，123
+  - 作为 Transformer 的应用，14
+  - 束搜索解码，130-134
+  - 面临的挑战，125
+  - 选择解码方法，140
+  - 贪心搜索编码，127
+  - 采样方法，134-139
 - 文本摘要流水线，143-146
 - TextAttack 库，272
 - TF-IDF（词频-逆文档频率）算法，185
 - TimeSformer 模型，358
 - 时间步，4，61，76，127，130，134
-- time_pipeline() 函数，215
+- `time_pipeline()` 函数，215
 - TLM（翻译语言建模），80
 - 标记分类，为其创建自定义模型，99-102
 - 标记嵌入，58，61
 - 标记扰动，272
 - 分词
-    - 关于，29，93
-    - 字符分词，29
-    - 对整个数据集进行分词，35
-    - 子词分词，33
-    - 为 QA 进行文本分词，175-178
-    - 为 NER 进行文本分词，103-105
-    - 词分词，31
+  - 关于，29，93
+  - 字符分词，29
+  - 对整个数据集进行分词，35
+  - 子词分词，33
+  - 为 QA 进行文本分词，175-178
+  - 为 NER 进行文本分词，103-105
+  - 词分词，31
 - 分词器模型，95，312
 - 分词器流水线，94
 - 分词器
-    - 关于，12
-    - 构建，310-321
-    - 用于 Python 的分词器，313-318
-    - 衡量性能，312
-    - 在 Hugging Face Hub 上保存，322
-    - 训练，318-321
+  - 关于，12
+  - 构建，310-321
+  - 用于 Python 的分词器，313-318
+  - 衡量性能，312
+  - 在 Hugging Face Hub 上保存，322
+  - 训练，318-321
 
 ## U
 
 - Wav2Vec2，362
 - XLM，80
 - XLM-RoBERTa，39，80，93，106-115，174
-    - model_init() 方法，107
+  - `model_init()` 方法，107
 - 运动剪枝，246
 - 多头注意力，67
 - 多标签文本分类问题，251
 - 多语言命名实体识别，87-121
-    - 关于，87
-    - Transformers Model 类的剖析，98
-    - 主体，98
-    - 为标记分类创建自定义模型，99-102
-    - 跨语言迁移，115-120
-    - 数据集，88-92
-    - 错误分析，108-115
-    - 同时在多种语言上微调，118-120
-    - 微调 XLM-RoBERTa，106-115
-    - 头部，98
-    - 与模型小部件交互，121
-    - 加载自定义模型，101-102
-    - 多语言 Transformer，92
-    - 性能度量，105
-    - SentencePiece 分词器，95
-    - 分词，93-96
-    - 分词器流水线，94
-    - 为 NER 进行文本分词，103-105
-    - 用于多语言 NER 的 Transformer，96
-    - XLM-RoBERTa，93
-    - 零样本迁移，116
+  - 关于，87
+  - Transformers Model 类的剖析，98
+  - 主体，98
+  - 为标记分类创建自定义模型，99-102
+  - 跨语言迁移，115-120
+  - 数据集，88-92
+  - 错误分析，108-115
+  - 同时在多种语言上微调，118-120
+  - 微调 XLM-RoBERTa，106-115
+  - 头部，98
+  - 与模型小部件交互，121
+  - 加载自定义模型，101-102
+  - 多语言 Transformer，92
+  - 性能度量，105
+  - SentencePiece 分词器，95
+  - 分词，93-96
+  - 分词器流水线，94
+  - 为 NER 进行文本分词，103-105
+  - 用于多语言 NER 的 Transformer，96
+  - XLM-RoBERTa，93
+  - 零样本迁移，116
 - 多语言 Transformer，92
 - 多模态 Transformer，361-364
 - Neural Networks Block Movement Pruning 库，247
@@ -11034,15 +11830,16 @@ Model Hub，xii
 - NlpAug 库，272
 - NLU（自然语言理解），79
 - 噪声，过滤，306
-- nonlocal 关键字，321
+- `nonlocal` 关键字，321
 - 归一化，71，94
-- notebook_login() 函数，309
+- `notebook_login()` 函数，309
 - NQ 数据集，172
 - NSP（下一句预测），80
 - 核采样，136-139
 - 数值化，29
 
 ## Tokenizers 库
+
 - 关于，17
 - 作为 Hugging Face 生态系统的一部分，15
 - 自动类，38
@@ -11050,39 +11847,51 @@ Model Hub，xii
 - 对文本进行分词，38
 
 top-k 采样，136-139
+
 top-p 采样，136-139
-torch.bmm() 函数，66
-torch.save() 函数，214，241
-torch.tril() 函数，76
-to_tf_dataset() 方法，50
-train() 方法，199，223
+
+`torch.bmm()` 函数，66
+
+`torch.save()` 函数，214，241
+
+`torch.tril()` 函数，76
+
+`to_tf_dataset()` 方法，50
+
+`train()` 方法，199，223
 
 ## Trainer
+
 - 关于，xviii
 - 计算自定义损失，221
 - 创建自定义 Trainer，221
 - 定义指标，47，107，223，286
 - 微调模型，48
 - 生成预测，48
-- hyperparameter_search()，228
+- `hyperparameter_search()`，228
 - 知识蒸馏，220
 - 记录历史，291
-- model_init()，107
-- push_to_hub()，53
+- `model_init()`，107
+- `push_to_hub()`，53
 - 使用数据整理器，107，160，290
 
 ## 训练
+
 - 模型，47
 - 摘要模型，157-163
 - 文本分类器，36
 - 分词器，318-321
 
 训练循环，定义，330-337
+
 训练运行，337
+
 训练集，42，257
+
 训练切片，创建，259
 
 ## 从头训练 Transformer，299-343
+
 - 关于，299
 - 将数据集添加到 Hugging Face Hub，309
 - 构建自定义代码数据集，303-306
@@ -11095,32 +11904,43 @@ train() 方法，199，223
 - 衡量分词器性能，312
 - 预训练目标，323
 - 结果与分析，338-343
-
 - 在 Hugging Face Hub 上保存自定义分词器，322
+
 Python 分词器，313-318
+
 分词器模型，312
+
 训练运行，337
+
 训练分词器，318-321
 
 ## TrainingArguments
+
 - 关于，47
 - 创建自定义 TrainingArguments，220
 - 梯度累积，161
-- label_names，222
-- save_steps，106
+- `label_names`，222
+- `save_steps`，106
 
-train_new_from_iterator() 方法，318
-train_on_subset() 函数，119
-train_step() 方法，221
-TransCoder 模型，304
+`train_new_from_iterator()` 方法，318
+
+`train_on_subset()` 函数，119
+
+`train_step()` 方法，221
+
+
+
+# TransCoder 模型，304
 
 ## 迁移学习
+
 - 与监督学习的比较，6
 - 在计算机视觉中，6
 - 在自然语言处理中，6-10
 - 权重剪枝与，243
 
 ## Transformer 应用
+
 - 关于，10
 - 命名实体识别，11
 - 问答，12
@@ -11130,6 +11950,7 @@ TransCoder 模型，304
 - 翻译，13
 
 ## Transformer 架构，57-84
+
 - 关于，1，57-59
 - 添加分类头，75
 - 添加层归一化，71
@@ -11145,6 +11966,7 @@ TransCoder 模型，304
 - 自注意力，61-70
 
 ## Transformer 模型
+
 - 关于，xii
 - 作为特征提取器，38-45
 - BERT，9
@@ -11159,6 +11981,7 @@ TransCoder 模型，304
 - 训练（参见训练 Transformer）
 
 ## Transformers 库
+
 - 关于，9
 - 作为 Hugging Face 生态系统的一部分，15
 - 自动类，33
@@ -11168,10 +11991,12 @@ TransCoder 模型，304
 - 管道，10-15
 - 在 Hub 上保存模型，53
 
-TransformersReader，187
+`TransformersReader`，187
+
 翻译，作为 Transformer 应用，13
 
 # U
+
 - UDA（无监督数据增强），250，295
 - ULMFiT（通用语言模型微调），1，8
 - UMAP 算法，42
@@ -11182,6 +12007,7 @@ TransformersReader，187
 - UST（不确定性感知自训练），250，295
 
 # V
+
 - 值，62
 - 原始 Transformer，微调，284
 - 视觉，355-358，364-370
@@ -11191,6 +12017,7 @@ TransformersReader，187
 - VQA 数据集，364
 
 # W
+
 - Wav2Vec2 模型，362
 - 网络文本，87，303，349
 - 权重剪枝
@@ -11202,16 +12029,18 @@ TransformersReader，187
 - WikiANN 数据集，88
 - 词分词，31
 - WordPiece，33，93，312
-- word_ids() 函数，103
+- `word_ids()` 函数，103
 - Write With Transformer，124
-- write_documents() 方法，185
+- `write_documents()` 方法，185
 
 # X
+
 - XLM 模型，80
 - XLM-RoBERTa 模型，39，80，93，106-115，174
 - XTREME 基准测试，88
 
 # Z
+
 - 零点，231
 - 零样本分类，263-271
 - 零样本跨语言迁移，87

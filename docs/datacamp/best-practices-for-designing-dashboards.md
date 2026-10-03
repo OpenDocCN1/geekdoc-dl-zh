@@ -1,3 +1,5 @@
+
+
 # 设计仪表板的最佳实践
 
 > 原文：<https://web.archive.org/web/20230101103007/https://www.datacamp.com/blog/best-practices-for-designing-dashboards>
@@ -16,15 +18,17 @@
 
 运营仪表板监控实时数据，跟踪各种业务运营的端到端性能，并通过清晰的数据可视化交流见解。这些仪表板旨在用于日常工作流，并提供对时间敏感的见解和实时发展的警报。运营仪表板持续更新，有助于一目了然的决策。这些仪表板的主要受众是经理和运营团队。例子包括
 
-*   **营销仪表板**—网站绩效指标，如跳出率、用户终身价值、平均会话时间等。
-*   **软件开发** — 系统崩溃分析、正常运行时间监控、云服务计费监控等。
+* **营销仪表板**—网站绩效指标，如跳出率、用户终身价值、平均会话时间等。
+
+* **软件开发** — 系统崩溃分析、正常运行时间监控、云服务计费监控等。
 
 ### 2.战略仪表板
 
 战略仪表板主要由 C 级主管、董事或企业所有者用来监控公司的长期 okr 和 KPI。它们对整个组织或部门的绩效提供高层次的更新。这些控制面板更新数据的频率低于设计为每天查看的操作控制面板。战略仪表板的创建非常复杂，因为它们需要准确地跟踪可以在不同数据源中找到的组织范围的指标。此类仪表板的示例包括
 
-*   **组织范围内的**—跟踪收入和公司 okr，一目了然。
-*   **部门范围**—跟踪从采购到购买的营销漏斗。
+* **组织范围内的**—跟踪收入和公司 okr，一目了然。
+
+* **部门范围**—跟踪从采购到购买的营销漏斗。
 
 ### 3.分析仪表板
 
@@ -32,8 +36,9 @@
 
 分析仪表板的主要受众更具有技术头脑，可以是数据科学家和分析师等从业者，也可以是希望挖掘洞察力的经理。分析仪表板的示例包括:
 
-*   **财务**—财务绩效仪表板，能够按渠道、产品、资产等细分收入
-*   **营销** —Google analytics 仪表盘提供高级指标，并能够深入了解渠道、推荐、流量来源等
+* **财务**—财务绩效仪表板，能够按渠道、产品、资产等细分收入
+
+* **营销** —Google analytics 仪表盘提供高级指标，并能够深入了解渠道、推荐、流量来源等
 
 ## 如何创建优秀的仪表板
 
@@ -75,11 +80,15 @@
 
 仪表板很容易上手，有许多工具可供使用。然而，由于选项过多，很容易陷入分析瘫痪。在这一节中，我们将分解数据从业者目前可以用来创建仪表板的最常用工具。在评估使用哪些数据工具来创建仪表板时，请考虑以下功能:
 
-*   **数据源连接器:**将一个工具连接到不同的数据源有多容易？
-*   **协作功能:**某工具是否提供评论、编辑、分享、托管等协作功能？
-*   **渲染速度:**一个仪表盘渲染加载要多快？
-*   **易用性:**是需要编程知识，还是入门门槛低的拖拽式界面？
-*   **成本:**是开源框架还是需要购买许可证？
+* **数据源连接器:**将一个工具连接到不同的数据源有多容易？
+
+* **协作功能:**某工具是否提供评论、编辑、分享、托管等协作功能？
+
+* **渲染速度:**一个仪表盘渲染加载要多快？
+
+* **易用性:**是需要编程知识，还是入门门槛低的拖拽式界面？
+
+* **成本:**是开源框架还是需要购买许可证？
 
 以下是功能丰富的工具列表，可帮助您开始构建出色的仪表板和数据可视化:
 
@@ -91,15 +100,19 @@
 
 **主要特征**
 
-*   **直观的用户界面:**Power BI 中的界面确实很直观，尤其是对于习惯了微软套件的人来说。
-*   **低成本:**与其他全功能 BI 解决方案相比，价格合理
-*   **Azure 集成:**与 Azure 云服务集成得非常好，如 [Azure Data Factory](https://web.archive.org/web/20221212135819/https://azure.microsoft.com/en-in/services/data-factory) 、 [Azure Synapse](https://web.archive.org/web/20221212135819/https://medium.com/microsoftazure/what-is-azure-synapse-e56f2a8b8d31#:~:text=Azure%20Synapse%20is%20a%20limitless%20analytics%20service%20that%20brings%20together,or%20provisioned%20resources%20at%20scale.) 和其他数据连接器
-*   **AutoML 特点:** Power BI 轻松集成来自 Azure 机器学习的[自动化 ML](https://web.archive.org/web/20221212135819/https://docs.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-machine-learning-integration#:~:text=Automated%20machine%20learning%20(AutoML)%20for,data%20for%20training%20the%20model.) 构建模型。
+* **直观的用户界面:**Power BI 中的界面确实很直观，尤其是对于习惯了微软套件的人来说。
+
+* **低成本:**与其他全功能 BI 解决方案相比，价格合理
+
+* **Azure 集成:**与 Azure 云服务集成得非常好，如 [Azure Data Factory](https://web.archive.org/web/20221212135819/https://azure.microsoft.com/en-in/services/data-factory) 、 [Azure Synapse](https://web.archive.org/web/20221212135819/https://medium.com/microsoftazure/what-is-azure-synapse-e56f2a8b8d31#:~:text=Azure%20Synapse%20is%20a%20limitless%20analytics%20service%20that%20brings%20together,or%20provisioned%20resources%20at%20scale.) 和其他数据连接器
+
+* **AutoML 特点:** Power BI 轻松集成来自 Azure 机器学习的[自动化 ML](https://web.archive.org/web/20221212135819/https://docs.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-machine-learning-integration#:~:text=Automated%20machine%20learning%20(AutoML)%20for,data%20for%20training%20the%20model.) 构建模型。
 
 **Power BI 仪表盘示例**
 
-*   [欧洲贸易](https://web.archive.org/web/20221212135819/https://community.powerbi.com/t5/Data-Stories-Gallery/Trade-in-Europe/td-p/2052846)
-*   [美国的用电量](https://web.archive.org/web/20221212135819/https://community.powerbi.com/t5/Data-Stories-Gallery/Estimate-Electricity-Energy-Usage-and-Cost-Back-to-School/td-p/785961)
+* [欧洲贸易](https://web.archive.org/web/20221212135819/https://community.powerbi.com/t5/Data-Stories-Gallery/Trade-in-Europe/td-p/2052846)
+
+* [美国的用电量](https://web.archive.org/web/20221212135819/https://community.powerbi.com/t5/Data-Stories-Gallery/Estimate-Electricity-Energy-Usage-and-Cost-Back-to-School/td-p/785961)
 
 ### 2.（舞台上由人扮的）静态画面
 
@@ -111,16 +124,21 @@ Tableau 还有一个非常强大和活跃的[社区](https://web.archive.org/web
 
 **主要特征**
 
-*   **快速渲染:**在内存存储和数据提取的支持下，Tableau 在处理大型数据集时非常出色
-*   **社区:**它有一个非常活跃的社区，可以激发灵感和解决问题
-*   Tableau 自 2003 年以来一直在迭代和改进，因此使用它的体验非常流畅，没有任何错误。
-*   **可定制性:**多种可视化、字体、颜色大小、行、列、网格、屏幕大小等特性可帮助您制作高度可定制的仪表板
-*   **数据源连接器:**您可以使用内置的 [tableau 数据连接器](https://web.archive.org/web/20221212135819/https://help.tableau.com/current/pro/desktop/en-us/basicconnectoverview.htm)连接存储在不同地方的各种数据
+* **快速渲染:**在内存存储和数据提取的支持下，Tableau 在处理大型数据集时非常出色
+
+* **社区:**它有一个非常活跃的社区，可以激发灵感和解决问题
+
+* Tableau 自 2003 年以来一直在迭代和改进，因此使用它的体验非常流畅，没有任何错误。
+
+* **可定制性:**多种可视化、字体、颜色大小、行、列、网格、屏幕大小等特性可帮助您制作高度可定制的仪表板
+
+* **数据源连接器:**您可以使用内置的 [tableau 数据连接器](https://web.archive.org/web/20221212135819/https://help.tableau.com/current/pro/desktop/en-us/basicconnectoverview.htm)连接存储在不同地方的各种数据
 
 **Tableau 仪表盘示例**
 
-*   [地震随时间推移](https://web.archive.org/web/20221212135819/https://public.tableau.com/app/profile/zeerak.imtiaz1587/viz/EarthQuake1965to2016/Dashboard13)
-*   [人力资源仪表板](https://web.archive.org/web/20221212135819/https://public.tableau.com/app/profile/ajay.varghese/viz/RWFD1-HRDASHBOARD/Overview)
+* [地震随时间推移](https://web.archive.org/web/20221212135819/https://public.tableau.com/app/profile/zeerak.imtiaz1587/viz/EarthQuake1965to2016/Dashboard13)
+
+* [人力资源仪表板](https://web.archive.org/web/20221212135819/https://public.tableau.com/app/profile/ajay.varghese/viz/RWFD1-HRDASHBOARD/Overview)
 
 ### 3.Python 的 Dash 包
 
@@ -132,15 +150,19 @@ Tableau 还有一个非常强大和活跃的[社区](https://web.archive.org/web
 
 **主要特征**
 
-*   **基于 Python:**虽然基于 Python 意味着 Dash 比拖放工具有更陡峭的学习曲线——它也可以被认为是一大优势——因为它提供了高度的灵活性
-*   **版本控制:**作为一个代码优先的工具，您可以使用 Git 等版本控制工具来存储和保存 Dash 仪表板的不同迭代
-*   **开源:**这是一个开源包，意思是免费使用。
-*   **可定制:**在可定制性方面名列前茅，这从他们的[仪表盘图库](https://web.archive.org/web/20221212135819/https://dash.gallery/Portal)中可以明显看出
+* **基于 Python:**虽然基于 Python 意味着 Dash 比拖放工具有更陡峭的学习曲线——它也可以被认为是一大优势——因为它提供了高度的灵活性
+
+* **版本控制:**作为一个代码优先的工具，您可以使用 Git 等版本控制工具来存储和保存 Dash 仪表板的不同迭代
+
+* **开源:**这是一个开源包，意思是免费使用。
+
+* **可定制:**在可定制性方面名列前茅，这从他们的[仪表盘图库](https://web.archive.org/web/20221212135819/https://dash.gallery/Portal)中可以明显看出
 
 **仪表板示例**
 
-*   [新优步骑行](https://web.archive.org/web/20221212135819/https://dash.gallery/dash-uber-rides-demo)
-*   [支持向量机(SVM)探索者](https://web.archive.org/web/20221212135819/https://dash.gallery/dash-svm)
+* [新优步骑行](https://web.archive.org/web/20221212135819/https://dash.gallery/dash-uber-rides-demo)
+
+* [支持向量机(SVM)探索者](https://web.archive.org/web/20221212135819/https://dash.gallery/dash-svm)
 
 ### 4.Python 的 Streamlit 包
 
@@ -150,33 +172,38 @@ Tableau 还有一个非常强大和活跃的[社区](https://web.archive.org/web
 
 **主要特征**
 
-*   **基于 Python:**类似于 Dash，它提供了高度的灵活性
-*   **低学习曲线:**构建 streamlit 仪表板类似于在 jupyter 上使用[熊猫](https://web.archive.org/web/20221212135819/https://www.datacamp.com/community/blog/how-to-learn-pandas)，因此它为任何 python 用户提供了低学习曲线。
-*   **版本控制:**作为一个代码优先的工具，您可以使用版本控制工具(如 Git)存储和保存 Streamlit 仪表板的不同迭代
-*   **开源:** Streamlit 免费使用
 
-**Streamlit 仪表盘示例**
 
-*   [新冠肺炎数据和报告](https://web.archive.org/web/20221212135819/https://share.streamlit.io/panditpranav/svm_covid_tracking/main/COVID_app.py)
-*   [蒙特卡洛估算圆周率](https://web.archive.org/web/20221212135819/https://share.streamlit.io/mesmith027/streamlit_webapps/main/MC_pi/streamlit_app.py)
 
-### 5.r 的闪亮包装
+# 基于 Python 的仪表板工具
+
+- **基于 Python**：类似于 Dash，它提供了高度的灵活性。
+- **低学习曲线**：构建 Streamlit 仪表板类似于在 Jupyter 上使用熊猫，因此它为任何 Python 用户提供了低学习曲线。
+- **版本控制**：作为一个代码优先的工具，您可以使用版本控制工具（如 Git）存储和保存 Streamlit 仪表板的不同迭代。
+- **开源**：Streamlit 免费使用。
+
+## Streamlit 仪表盘示例
+
+- [新冠肺炎数据和报告](https://web.archive.org/web/20221212135819/https://share.streamlit.io/panditpranav/svm_covid_tracking/main/COVID_app.py)
+- [蒙特卡洛估算圆周率](https://web.archive.org/web/20221212135819/https://share.streamlit.io/mesmith027/streamlit_webapps/main/MC_pi/streamlit_app.py)
+
+## 5. R 的闪亮包装
 
 ![An example of an R Dashboard](img/352ab6b804473ceb2c9e7e5561af8a4a.png)
 
-可以说是 R 的杀手级应用之一， [Shiny](https://web.archive.org/web/20221212135819/https://www.datacamp.com/tracks/shiny-fundamentals-with-r) 是最好的基于编码的仪表板工具之一。Shiny 允许从业者在没有任何 HTML、CSS 或 JavaScript 知识的情况下用 R 开发成熟的 web 应用程序。自 2012 年发布以来，Shiny 已经经历了十年的迭代和改进，这使得它成为一款极其稳定、功能丰富的开源仪表板工具。与本文中其他基于编码的工具类似，它提供了高度的灵活性和可定制性，并且与其他 R 包配合得非常好。
+可以说是 R 的杀手级应用之一，[Shiny](https://web.archive.org/web/20221212135819/https://www.datacamp.com/tracks/shiny-fundamentals-with-r) 是最好的基于编码的仪表板工具之一。Shiny 允许从业者在没有任何 HTML、CSS 或 JavaScript 知识的情况下用 R 开发成熟的 web 应用程序。自 2012 年发布以来，Shiny 已经经历了十年的迭代和改进，这使得它成为一款极其稳定、功能丰富的开源仪表板工具。与本文中其他基于编码的工具类似，它提供了高度的灵活性和可定制性，并且与其他 R 包配合得非常好。
 
-**主要特性:**
+### 主要特性
 
-*   与列表中的其他编码工具相似，它提供了高度的灵活性
-*   **版本控制:**作为一个代码优先的工具，您可以使用版本控制工具(如 Git)存储和保存 Streamlit 仪表板的不同迭代
-*   **开源:**这是一个开源包，意思是免费使用。
-*   **可定制:**在可定制性方面名列前茅，这从他们的[仪表盘图库](https://web.archive.org/web/20221212135819/https://shiny.rstudio.com/gallery)中可以明显看出
+- 与列表中的其他编码工具相似，它提供了高度的灵活性。
+- **版本控制**：作为一个代码优先的工具，您可以使用版本控制工具（如 Git）存储和保存 Streamlit 仪表板的不同迭代。
+- **开源**：这是一个开源包，意思是免费使用。
+- **可定制**：在可定制性方面名列前茅，这从他们的[仪表盘图库](https://web.archive.org/web/20221212135819/https://shiny.rstudio.com/gallery)中可以明显看出。
 
-**闪亮仪表盘的例子:**
+### 闪亮仪表盘的例子
 
-*   [在印度寻找血库](https://web.archive.org/web/20221212135819/https://shiny.rstudio.com/gallery/india-blood-banks.html)
-*   [纽约地铁交通动画](https://web.archive.org/web/20221212135819/https://shiny.rstudio.com/gallery/nyc-metro.html)
+- [在印度寻找血库](https://web.archive.org/web/20221212135819/https://shiny.rstudio.com/gallery/india-blood-banks.html)
+- [纽约地铁交通动画](https://web.archive.org/web/20221212135819/https://shiny.rstudio.com/gallery/nyc-metro.html)
 
 ## 打破规则
 
@@ -184,9 +211,9 @@ Tableau 还有一个非常强大和活跃的[社区](https://web.archive.org/web
 
 此外，仪表板不一定要完全实用。美学和功能性之间的权衡常常是一个错误的二分法。因此，只要你记住你的观众，以及他们如何与你的作品互动，你就可以不遵循严格的指导方针，尽情享受你的仪表盘和可视化效果。
 
-有关数据可视化、仪表板和数据故事讲述的更多资源，请查看以下故事:
+有关数据可视化、仪表板和数据故事讲述的更多资源，请查看以下故事：
 
-*   [[博客]数据可视化十大书籍](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/top-10-data-visualization-books)
-*   [【播客】数据团队需要的数据讲故事技巧](https://web.archive.org/web/20221212135819/https://www.datacamp.com/podcast/the-data-storytelling-skills-data-teams-need)
-*   [[BLOG]更好地讲述数据故事的七招:第一部分](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/seven-tricks-for-better-data-storytelling-part-i)
-*   [[BLOG]更好地讲述数据故事的七招:第二部分](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/seven-tricks-for-better-data-storytelling-part-ii)
+- [[博客]数据可视化十大书籍](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/top-10-data-visualization-books)
+- [【播客】数据团队需要的数据讲故事技巧](https://web.archive.org/web/20221212135819/https://www.datacamp.com/podcast/the-data-storytelling-skills-data-teams-need)
+- [[BLOG]更好地讲述数据故事的七招：第一部分](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/seven-tricks-for-better-data-storytelling-part-i)
+- [[BLOG]更好地讲述数据故事的七招：第二部分](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/seven-tricks-for-better-data-storytelling-part-ii)

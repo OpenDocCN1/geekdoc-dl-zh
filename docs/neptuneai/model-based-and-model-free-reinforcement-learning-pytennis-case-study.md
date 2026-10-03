@@ -1,4 +1,5 @@
-# 基于模型和无模型的强化学习:Pytennis 案例研究
+
+# 基于模型和无模型的强化学习：Pytennis 案例研究
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/model-based-and-model-free-reinforcement-learning-pytennis-case-study>
 
@@ -6,34 +7,34 @@
 
 自动驾驶汽车就是一个很好的例子，或者说 DeepMind 建立了我们今天所知的 AlphaGo、AlphaStar 和 AlphaZero。
 
-AlphaZero 是一个旨在掌握国际象棋、日本兵棋和围棋的程序(AlphaGo 是第一个击败人类围棋大师的程序)。阿尔法星玩电子游戏星际争霸 2。
+AlphaZero 是一个旨在掌握国际象棋、日本兵棋和围棋的程序（AlphaGo 是第一个击败人类围棋大师的程序）。阿尔法星玩电子游戏星际争霸 2。
 
-在本文中，我们将比较无模型和基于模型的强化学习。一路上，我们将探索:
+在本文中，我们将比较无模型和基于模型的强化学习。一路上，我们将探索：
 
-1.  强化学习的基本概念
-    a)马尔可夫决策过程/ Q 值/ Q 学习/深度 Q 网络
-2.  基于模型和无模型强化学习的区别。
-3.  打网球的离散数学方法-无模型强化学习。
-4.  使用深度 Q 网络的网球游戏——基于模型的强化学习。
-5.  比较/评估
-6.  参考资料了解更多信息
+1. 强化学习的基本概念
+   - 马尔可夫决策过程 / Q 值 / Q 学习 / 深度 Q 网络
+2. 基于模型和无模型强化学习的区别。
+3. 打网球的离散数学方法——无模型强化学习。
+4. 使用深度 Q 网络的网球游戏——基于模型的强化学习。
+5. 比较/评估
+6. 参考资料了解更多信息
 
 ## 强化学习的基本概念
 
-任何强化学习问题都包括以下要素:
+任何强化学习问题都包括以下要素：
 
-1.  **代理**–控制相关对象的程序(例如，机器人)。
-2.  **环境**–这以编程方式定义了外部世界。代理与之交互的一切都是环境的一部分。它是为代理人设计的，让它看起来像真实世界的案例。它需要证明一个代理的性能，意思是一旦在现实世界的应用程序中实现，它是否会做得很好。
-3.  **奖励**–这给我们一个关于算法在环境中表现如何的分数。它被表示为 1 或 0。‘1’表示策略网络做出了正确的举动，‘0’表示错误的举动。换句话说，奖励代表了得失。
-4.  **策略**–代理用来决定其动作的算法。这是可以基于模型或无模型的部分。
+1. **代理**——控制相关对象的程序（例如，机器人）。
+2. **环境**——这以编程方式定义了外部世界。代理与之交互的一切都是环境的一部分。它是为代理人设计的，让它看起来像真实世界的案例。它需要证明一个代理的性能，意思是一旦在现实世界的应用程序中实现，它是否会做得很好。
+3. **奖励**——这给我们一个关于算法在环境中表现如何的分数。它被表示为 1 或 0。'1'表示策略网络做出了正确的举动，'0'表示错误的举动。换句话说，奖励代表了得失。
+4. **策略**——代理用来决定其动作的算法。这是可以基于模型或无模型的部分。
 
 每个需要 RL 解决方案的问题都是从模拟代理的环境开始的。接下来，您将构建一个指导代理操作的策略网络。然后，代理可以评估该策略，看其相应的操作是否导致了收益或损失。
 
 这项政策是我们这篇文章的主要讨论点。策略可以是基于模型的，也可以是无模型的。在构建时，我们关心的是如何通过政策梯度来优化政策网络。
 
-PG 算法直接尝试优化策略增加奖励。为了理解这些算法，我们必须看一看马尔可夫决策过程(MDP)。
+PG 算法直接尝试优化策略增加奖励。为了理解这些算法，我们必须看一看马尔可夫决策过程（MDP）。
 
-### 马尔可夫决策过程/ Q 值/ Q 学习/深度 Q 网络
+### 马尔可夫决策过程 / Q 值 / Q 学习 / 深度 Q 网络
 
 MDP 是一个有固定数量状态的过程，它在每一步随机地从一个状态演化到另一个状态。它从状态 A 演化到状态 B 的概率是固定的。
 
@@ -41,9 +42,9 @@ MDP 是一个有固定数量状态的过程，它在每一步随机地从一个�
 
 **Q-Learning 算法**改编自 **Q-Value** 迭代算法，在这种情况下，智能体没有偏好状态和奖励原则的先验知识。q 值可以定义为 MDP 中状态动作值的最优估计。
 
-人们经常说，Q-Learning 不能很好地扩展到具有许多状态和动作的大型(甚至中型)MDP。解决方法是近似任何状态-动作对(s，a)的 Q 值。这被称为近似 Q 学习。
+人们经常说，Q-Learning 不能很好地扩展到具有许多状态和动作的大型（甚至中型）MDP。解决方法是近似任何状态-动作对（s，a）的 Q 值。这被称为近似 Q 学习。
 
-DeepMind 提出使用深度神经网络，这种网络的效果要好得多，特别是对于复杂的问题——不需要使用任何特征工程。用于估计 Q 值的深度神经网络被称为**深度 Q 网络(DQN)。**使用 DQN 进行近似 Q 学习被称为深度 Q 学习。
+DeepMind 提出使用深度神经网络，这种网络的效果要好得多，特别是对于复杂的问题——不需要使用任何特征工程。用于估计 Q 值的深度神经网络被称为**深度 Q 网络（DQN）**。使用 DQN 进行近似 Q 学习被称为深度 Q 学习。
 
 ## 基于模型和无模型强化学习的区别
 
@@ -51,39 +52,39 @@ RL 算法主要可以分为两类——**基于模型和无模型**。
 
 **基于模型**，顾名思义，有一个代理试图理解它的环境，并根据它与这个环境的交互为它创建一个模型。在这样的系统中，偏好优先于行动的结果，即贪婪的代理人总是试图执行一个行动，以获得最大的回报，而不管该行动可能导致什么。
 
-另一方面，**无模型算法**通过诸如策略梯度、Q-Learning 等算法，寻求通过经验学习其行为的结果。换句话说，这种算法将多次执行一个动作，并根据结果调整政策(动作背后的策略)以获得最佳回报。
+另一方面，**无模型算法**通过诸如策略梯度、Q-Learning 等算法，寻求通过经验学习其行为的结果。换句话说，这种算法将多次执行一个动作，并根据结果调整政策（动作背后的策略）以获得最佳回报。
 
 可以这样想，如果代理可以在实际执行某个动作之前预测该动作的回报，从而计划它应该做什么，那么该算法就是基于模型的。而如果它真的需要执行动作来看看发生了什么并从中学习，那么它就是无模型的。
 
-这导致了这两个类别的不同应用，例如，基于模型的方法可能非常适合下棋或产品装配线上的机器人手臂，其中环境是静态的，最有效地完成任务是我们的主要关注点。然而，在自动驾驶汽车等现实世界的应用中，基于模型的方法可能会促使汽车在更短的时间内碾过行人到达目的地(最大回报)，但无模型的方法会让汽车等到道路畅通无阻(最佳出路)。
+这导致了这两个类别的不同应用，例如，基于模型的方法可能非常适合下棋或产品装配线上的机器人手臂，其中环境是静态的，最有效地完成任务是我们的主要关注点。然而，在自动驾驶汽车等现实世界的应用中，基于模型的方法可能会促使汽车在更短的时间内碾过行人到达目的地（最大回报），但无模型的方法会让汽车等到道路畅通无阻（最佳出路）。
 
 为了更好地理解这一点，我们将用一个例子来解释一切。在示例中，**我们将为网球游戏**构建无模型和基于模型的 RL。为了建立这个模型，我们需要一个环境来实施政策。然而，我们不会在本文中构建环境，我们将导入一个环境用于我们的程序。
 
-## py 网球环境
+## Pytennis 环境
 
 我们将使用 Pytennis 环境来构建一个无模型和基于模型的 RL 系统。
 
-网球比赛需要以下条件:
+网球比赛需要以下条件：
 
-1.  两个玩家意味着两个代理。
-2.  网球场——主要环境。
-3.  一个网球。
-4.  代理从左向右(或从右向左)移动。
+1. 两个玩家意味着两个代理。
+2. 网球场——主要环境。
+3. 一个网球。
+4. 代理从左向右（或从右向左）移动。
 
-Pytennis 环境规范包括:
+Pytennis 环境规范包括：
 
-1.  有 2 名代理人(2 名球员)带着一个球。
-2.  有一个维度为(x，y)–( 300，500)的网球场
-3.  球被设计成沿直线移动，使得代理 A 决定 B 侧(代理 B 侧)的 x1 (0)和 x2 (300)之间的目标点，因此它相对于 20 的 FPS 显示球 50 次不同的时间。这使得球从起点到终点直线运动。这也适用于代理 b。
-4.  代理 A 和代理 B 的移动被限制在(x1= 100 到 x2 = 600)之间。
-5.  球的移动被限制在 y 轴上(y1 = 100 到 y2 = 600)。
-6.  球的移动被限制在 x 轴上(x1 = 100，到 x2 = 600)。
+1. 有 2 名代理人（2 名球员）带着一个球。
+2. 有一个维度为（x，y）–（300，500）的网球场
+3. 球被设计成沿直线移动，使得代理 A 决定 B 侧（代理 B 侧）的 x1（0）和 x2（300）之间的目标点，因此它相对于 20 的 FPS 显示球 50 次不同的时间。这使得球从起点到终点直线运动。这也适用于代理 b。
+4. 代理 A 和代理 B 的移动被限制在（x1= 100 到 x2 = 600）之间。
+5. 球的移动被限制在 y 轴上（y1 = 100 到 y2 = 600）。
+6. 球的移动被限制在 x 轴上（x1 = 100，到 x2 = 600）。
 
-Pytennis 是一个模拟真实网球环境的环境。如下图，左图是[无模型](https://web.archive.org/web/20221203082542/https://youtu.be/iUYxZ2tYKHw)py tenness 游戏，右图是[基于模型](https://web.archive.org/web/20221203082542/https://youtu.be/FCwGNRiq9SY)。
+Pytennis 是一个模拟真实网球环境的环境。如下图，左图是[无模型](https://web.archive.org/web/20221203082542/https://youtu.be/iUYxZ2tYKHw)pytennis 游戏，右图是[基于模型](https://web.archive.org/web/20221203082542/https://youtu.be/FCwGNRiq9SY)。
 
 ## 打网球的离散数学方法——无模型强化学习
 
-为什么是“打网球的离散数学方法”？因为这个方法是 Pytennis 环境的逻辑实现。
+为什么是"打网球的离散数学方法"？因为这个方法是 Pytennis 环境的逻辑实现。
 
 下面的代码向我们展示了球在草坪上运动的实现。你可以在这里找到源代码[。](https://web.archive.org/web/20221203082542/https://github.com/elishatofunmi/pytennis-Discrete-Mathematics-Approach-)
 
@@ -164,21 +165,19 @@ class Network:
        ListOfXsourceYSource = [(x, y) for x, y in zip(XNewList, yNewList)]
 
        return XNewList, yNewList
-
 ```
 
-以下是网络初始化后的工作方式(代理 A 的网络 A 和代理 B 的网络 B):
+以下是网络初始化后的工作方式（代理 A 的网络 A 和代理 B 的网络 B）：
 
 ```py
 net = Network(150, 450, 100, 600)
 NetworkA = net.network(300, ysource=100, Ynew=600)  
 NetworkB = net.network(200, ysource=600, Ynew=100)  
-
 ```
 
-每个网络都以球的运动方向为界。网络 A 代表代理 A，它定义了球从代理 A 到代理 B 处沿 x 轴 100 到 300 之间的任何位置的移动。这也适用于网络 B(代理 B)。
+每个网络都以球的运动方向为界。网络 A 代表代理 A，它定义了球从代理 A 到代理 B 处沿 x 轴 100 到 300 之间的任何位置的移动。这也适用于网络 B（代理 B）。
 
-当网络启动时。网络方法离散地为网络 A 生成 50 个 y 点(在 y1 = 100 和 y2 = 600 之间)和相应的 x 点(在 x1 和代理 B 侧随机选择的点 x2 之间)，这也适用于网络 B(代理 B)。
+当网络启动时。网络方法离散地为网络 A 生成 50 个 y 点（在 y1 = 100 和 y2 = 600 之间）和相应的 x 点（在 x1 和代理 B 侧随机选择的点 x2 之间），这也适用于网络 B（代理 B）。
 
 为了使每个代理的移动自动化，对方代理必须相对于球在相应的方向上移动。这只能通过将球的 x 位置设置为对方代理的 x 位置来实现，如下面的代码所示。
 
@@ -209,10 +208,13 @@ def DefaultToPosition(x1, x2=300, divisor=50):
            newXval -= decrement
            XNewList.append(int(np.floor(newXval)))
    return XNewList
-
 ```
 
-现在，为了让代理递归地互相玩，这必须在一个循环中运行。每 50 次计数(球的 50 帧显示)后，对方球员成为下一名球员。下面的代码将所有这些放在一个循环中。
+现在，为了让代理递归地互相玩，这必须在一个循环中运行。每 50 次计数（球的 50 帧显示）后，对方球员成为下一名球员。下面的代码将所有这些放在一个循环中。
+
+
+
+## 无模型强化学习
 
 ```py
 def main():
@@ -351,9 +353,9 @@ class DQN:
 
 ```
 
-在这种情况下，我们需要一个策略网络来控制每个代理沿着 x 轴的移动。由于这些值是连续的，也就是从(x1 = 100 到 x2 = 300)，我们不可能有一个预测或处理 200 个状态的模型。
+在这种情况下，我们需要一个策略网络来控制每个代理沿着 x 轴的移动。由于这些值是连续的，也就是从`x1 = 100`到`x2 = 300`，我们不可能有一个预测或处理 200 个状态的模型。
 
-为了简化这个问题，我们可以把 x1 和 x2 拆分成 10 个状态/ 10 个动作，为每个状态定义一个上下限。
+为了简化这个问题，我们可以把`x1`和`x2`拆分成 10 个状态/ 10 个动作，为每个状态定义一个上下限。
 
 注意，我们有 10 个动作，因为一个状态有 10 种可能性。
 
@@ -495,15 +497,17 @@ def DQNmodel(self):
 
 ```
 
-从上面的代码中，当 AgentA 必须播放时，函数 stepA 被执行。在比赛时，AgentA 使用 DQN 预测的下一个动作来估计目标(从球的当前位置 x1 开始，在 Agent B 处的 x2 位置，在自己一侧)，通过使用 Pytennis 环境开发的球轨迹网络来进行自己的移动。
 
-例如，代理 A 能够通过使用函数 **randomVal** 在代理 B 侧获得一个精确的点 x2，如上所示，随机选择一个由 DQN 给出的动作所限定的坐标 x2。
 
-最后，函数 stepA 通过使用函数 **evaluate_action** 来评估 AgentB 对目标点 x2 的响应。函数 **evaluate_action** 定义了 AgentB 应该受到惩罚还是奖励。正如对 AgentA 到 AgentB 的描述一样，它也适用于 AgentB 到 AgentA(不同变量名的相同代码)。
+从上面的代码中，当 `AgentA` 必须播放时，函数 `stepA` 被执行。在比赛时，`AgentA` 使用 `DQN` 预测的下一个动作来估计目标（从球的当前位置 `x1` 开始，在 `AgentB` 处的 `x2` 位置，在自己一侧），通过使用 `Pytennis` 环境开发的球轨迹网络来进行自己的移动。
+
+例如，代理 `A` 能够通过使用函数 `randomVal` 在代理 `B` 侧获得一个精确的点 `x2`，如上所示，随机选择一个由 `DQN` 给出的动作所限定的坐标 `x2`。
+
+最后，函数 `stepA` 通过使用函数 `evaluate_action` 来评估 `AgentB` 对目标点 `x2` 的响应。函数 `evaluate_action` 定义了 `AgentB` 应该受到惩罚还是奖励。正如对 `AgentA` 到 `AgentB` 的描述一样，它也适用于 `AgentB` 到 `AgentA`（不同变量名的相同代码）。
 
 现在我们已经正确定义了策略、奖励、环境、状态和动作，我们可以继续递归地让两个代理相互玩游戏。
 
-下面的代码显示了在 50 个球显示后每个代理如何轮流。注意，对于每一个球的展示，DQN 都要决定把球扔给下一个代理去哪里玩。
+下面的代码显示了在 50 个球显示后每个代理如何轮流。注意，对于每一个球的展示，`DQN` 都要决定把球扔给下一个代理去哪里玩。
 
 ```py
 while iteration < iterations:
@@ -660,73 +664,32 @@ while iteration < iterations:
                    count = 0
 
            iteration += 1
-
 ```
 
 ## 比较/评估
 
-玩了这个无模型和基于模型的游戏后，我们需要注意以下几点差异:
+玩了这个无模型和基于模型的游戏后，我们需要注意以下几点差异：
 
 | 序列号 | 无模型 | 基于模型的 |
 | --- | --- | --- |
-|  | 
+| 1 | 奖励不入账（因为这是自动化的，奖励 = 1） | 奖励占 |
+| 2 | 无建模（不需要决策策略） | 造型要求（政策网） |
+| 3 | 这不需要利用初始状态来预测下一个状态 | 这就需要使用策略网络使用初始状态来预测下一个状态 |
+| 4 | 失球率相对于时间为零 | 失球率相对于时间趋近于零 |
 
-奖励不入账(因为这是自动化的，奖励= 1)
+如果你感兴趣，下面的视频展示了这两种打网球的技巧：
 
- | 
+1. 无模型：[https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/iUYxZ2tYKHw?feature=oembed](https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/iUYxZ2tYKHw?feature=oembed) 视频
 
-奖励占
-
- |
-|  | 
-
-【无建模(不需要决策策略)
-
- | 
-
-【造型要求】(政策网)
-
- |
-|  | 
-
-这不需要利用初始状态来预测下一个状态
-
- | 
-
-这就需要使用策略网络
-
-使用初始状态来预测下一个状态 |
-|  | 
-
-失球率相对于时间为零
-
- | 
-
-失球率相对于时间趋近于零
-
- |
-
-如果你感兴趣，下面的视频展示了这两种打网球的技巧:
-
-1.无模型
-
-[https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/iUYxZ2tYKHw?feature=oembed](https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/iUYxZ2tYKHw?feature=oembed)
-
-视频
-
-2.基于模型的
-
-[https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/FCwGNRiq9SY?feature=oembed](https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/FCwGNRiq9SY?feature=oembed)
-
-视频
+2. 基于模型的：[https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/FCwGNRiq9SY?feature=oembed](https://web.archive.org/web/20221203082542if_/https://www.youtube.com/embed/FCwGNRiq9SY?feature=oembed) 视频
 
 ## 结论
 
-与自动驾驶汽车相比，网球可能很简单，但希望这个例子向你展示了一些你不知道的关于 RL 的事情。
+与自动驾驶汽车相比，网球可能很简单，但希望这个例子向你展示了一些你不知道的关于 `RL` 的事情。
 
-无模型 RL 和基于模型 RL 的主要区别是策略网络，基于模型 RL 需要策略网络，无模型不需要策略网络。
+无模型 `RL` 和基于模型 `RL` 的主要区别是策略网络，基于模型 `RL` 需要策略网络，无模型不需要策略网络。
 
-值得注意的是，通常情况下，基于模型的 RL 需要大量的时间让 DNN 在不出错的情况下完美地学习状态。
+值得注意的是，通常情况下，基于模型的 `RL` 需要大量的时间让 `DNN` 在不出错的情况下完美地学习状态。
 
 但是每种技术都有它的缺点和优点，选择正确的技术取决于你到底需要你的程序做什么。
 
@@ -734,12 +697,22 @@ while iteration < iterations:
 
 ### 参考
 
-1.  AlphaGo 纪录片:[https://www.youtube.com/watch?v=WXuK6gekU1Y](https://web.archive.org/web/20221203082542/https://www.youtube.com/watch?v=WXuK6gekU1Y)
-2.  强化学习环境列表:[https://medium . com/@ mauriciofadelargerich/reinforcement-learning-environments-CFF 767 BC 241 f](https://web.archive.org/web/20221203082542/https://medium.com/@mauriciofadelargerich/reinforcement-learning-environments-cff767bc241f)
-3.  创建自己的强化学习环境:[https://towards data science . com/create-your-own-reinforcement-learning-environment-beb 12 f 4151 ef](https://web.archive.org/web/20221203082542/https://towardsdatascience.com/create-your-own-reinforcement-learning-environment-beb12f4151ef)
-4.  RL 环境的类型:[https://subscription . packtpub . com/book/big _ data _ and _ business _ intelligence/9781838649777/1/ch 01 LV 1 sec 14/types-of-RL-environment](https://web.archive.org/web/20221203082542/https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781838649777/1/ch01lvl1sec14/types-of-rl-environment)
-5.  基于模型的深度 Q 网:[https://github . com/elishatofunmi/py tennis-Deep-Q-Network-DQN](https://web.archive.org/web/20221203082542/https://github.com/elishatofunmi/pytennis-Deep-Q-Network-DQN-)
-6.  离散数学方法 youtube 视频:[https://youtu.be/iUYxZ2tYKHw](https://web.archive.org/web/20221203082542/https://youtu.be/iUYxZ2tYKHw)
-7.  深 Q 网途径 YouTube 视频:[https://youtu.be/FCwGNRiq9SY](https://web.archive.org/web/20221203082542/https://youtu.be/FCwGNRiq9SY)
-8.  无模型离散数学实现:[https://github . com/elishatofunmi/py tennis-离散-数学-方法-](https://web.archive.org/web/20221203082542/https://github.com/elishatofunmi/pytennis-Discrete-Mathematics-Approach-)
-9.  用 scikit-learn 和 TensorFlow 动手进行机器学习:[https://www . Amazon . com/Hands-Machine-Learning-Scikit-Learn-tensor flow/DP/1491962291](https://web.archive.org/web/20221203082542/https://www.amazon.com/Hands-Machine-Learning-Scikit-Learn-TensorFlow/dp/1491962291)
+1. AlphaGo 纪录片：[https://www.youtube.com/watch?v=WXuK6gekU1Y](https://web.archive.org/web/20221203082542/https://www.youtube.com/watch?v=WXuK6gekU1Y)
+
+2. 强化学习环境列表：[https://medium.com/@mauriciofadelargerich/reinforcement-learning-environments-cff767bc241f](https://web.archive.org/web/20221203082542/https://medium.com/@mauriciofadelargerich/reinforcement-learning-environments-cff767bc241f)
+
+
+
+3. 创建自己的强化学习环境：[https://towardsdatascience.com/create-your-own-reinforcement-learning-environment-beb12f4151ef](https://web.archive.org/web/20221203082542/https://towardsdatascience.com/create-your-own-reinforcement-learning-environment-beb12f4151ef)
+
+4. RL 环境的类型：[https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781838649777/1/ch01lvl1sec14/types-of-rl-environment](https://web.archive.org/web/20221203082542/https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781838649777/1/ch01lvl1sec14/types-of-rl-environment)
+
+5. 基于模型的深度 Q 网：[https://github.com/elishatofunmi/pytennis-Deep-Q-Network-DQN](https://web.archive.org/web/20221203082542/https://github.com/elishatofunmi/pytennis-Deep-Q-Network-DQN-)
+
+6. 离散数学方法 YouTube 视频：[https://youtu.be/iUYxZ2tYKHw](https://web.archive.org/web/20221203082542/https://youtu.be/iUYxZ2tYKHw)
+
+7. 深 Q 网途径 YouTube 视频：[https://youtu.be/FCwGNRiq9SY](https://web.archive.org/web/20221203082542/https://youtu.be/FCwGNRiq9SY)
+
+8. 无模型离散数学实现：[https://github.com/elishatofunmi/pytennis-Discrete-Mathematics-Approach-](https://web.archive.org/web/20221203082542/https://github.com/elishatofunmi/pytennis-Discrete-Mathematics-Approach-)
+
+9. 用 scikit-learn 和 TensorFlow 动手进行机器学习：[https://www.amazon.com/Hands-Machine-Learning-Scikit-Learn-TensorFlow/dp/1491962291](https://web.archive.org/web/20221203082542/https://www.amazon.com/Hands-Machine-Learning-Scikit-Learn-TensorFlow/dp/1491962291)

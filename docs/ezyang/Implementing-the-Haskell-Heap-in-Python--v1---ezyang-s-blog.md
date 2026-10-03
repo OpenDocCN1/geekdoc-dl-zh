@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:53
-
--->
 
 # 在 Python 中实现 Haskell 堆，v1：ezyang 的博客
 
@@ -159,19 +153,17 @@ evaluate('io')
 # Exploding presents may live in the heap, but they're only dangerous
 # if you evaluate them...
 evaluate('bottom')
-
 ```
 
-*技术说明。* 您已经可以看到鬼魂的 Python 实现与实际的 Core GHC 产生的代码之间的某些相似之处。这里是 pseq 的一个示例：
+*技术说明。* 您已经可以看到鬼魂的 Python 实现与实际的 Core GHC 产生的代码之间的某些相似之处。这里是 `pseq` 的一个示例：
 
 ```
 pseq =
   \ (@ a) (@ b) (x :: a) (y :: b) ->
     case x of _ { __DEFAULT -> y }
-
 ```
 
-对 x 的 case 操作对应于打开 x，一旦它打开，我们对 y 进行间接引用（`return heap['y'].open()`）。这里是另一个非多态添加鬼魂的示例：
+对 `x` 的 `case` 操作对应于打开 `x`，一旦它打开，我们对 `y` 进行间接引用（`return heap['y'].open()`）。这里是另一个非多态添加鬼魂的示例：
 
 ```
 add =
@@ -181,7 +173,6 @@ add =
         GHC.Types.I# (GHC.Prim.+# x y)
       }
     }
-
 ```
 
 在这种情况下，`Box` 扮演了 `GHC.Types.I#` 的角色。看看你能否找到其他一些对应关系（在 `bx` 和 `by` 上的模式匹配是什么？ `GHC.Prim.+#` 是什么？）
@@ -193,3 +184,4 @@ add =
 下次：[Functions produce the Haskell Heap](http://blog.ezyang.com/2011/04/functions-produce-the-haskell-heap/)
 
 这项工作根据 [知识共享署名-相同方式共享 3.0 未本地化许可协议](http://creativecommons.org/licenses/by-sa/3.0/) 授权。
+

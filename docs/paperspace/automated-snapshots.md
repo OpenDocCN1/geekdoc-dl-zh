@@ -1,3 +1,4 @@
+
 # 自动化快照简介
 
 > 原文：<https://blog.paperspace.com/automated-snapshots/>

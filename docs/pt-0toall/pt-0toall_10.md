@@ -1,9 +1,8 @@
-# 09.2 softmax mnist
 
 # 09.2 softmax mnist
 
 ```
- # https://github.com/pytorch/examples/blob/master/mnist/main.py
+# https://github.com/pytorch/examples/blob/master/mnist/main.py
 from __future__ import print_function
 import torch
 import torch.nn as nn
@@ -91,5 +90,5 @@ def test():
 
 for epoch in range(1, 10):
     train(epoch)
-    test() 
+    test()
 ```

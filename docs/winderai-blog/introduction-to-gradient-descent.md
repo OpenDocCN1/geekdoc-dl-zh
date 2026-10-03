@@ -1,8 +1,7 @@
+
 # 梯度下降简介
 
 > 原文：<https://winder.ai/introduction-to-gradient-descent/>
-
-# 梯度下降简介
 
 欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
 
@@ -115,9 +114,10 @@ plt.show()
 
 ![png](img/17d53f8fa661d9f01564bf9cc3d7d907.png)
 
-###任务:
+### 任务：
 
 *   当你改变学习速度时会发生什么？
+
 *   当你改变迭代次数时会发生什么？
 
 当然，这已经在`SGDRegressor`下的 sklearn 中实现了。如果您愿意，可以随意检查这是否会产生相同的结果。

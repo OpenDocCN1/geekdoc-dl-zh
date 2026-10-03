@@ -1,13 +1,9 @@
 
-
 # 30 个 ChatGPT 黑魔法
 
 > 原文：[30 ChatGPT Hacks](https://annas-archive.gl/md5/1a2d0d8083c7403c3b173e569b6bfb4e)
-> 
 > 译者：[飞龙](https://github.com/wizardforcel)
-> 
 > 协议：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-
 
 ![图片](img/30-chatgpt-hacks-Image00000.jpg)
 
@@ -21,25 +17,24 @@ ChatGPT 是由 OpenAI 开发的，是一个强大的语言模型，能够生成�
 
 当指导 ChatGPT 时，具体性是关键。例如，与其提出一个模糊的问题，不如提供清晰的环境和期望的结果。
 
+```
 // 较低效的提示
-
 "告诉我关于 Python 的信息。"
 
 // 更有效的提示
-
 "提供 Python 的历史总结及其最显著的特点。"
+```
 
 ### 使用系统消息
 
 利用系统消息来设置 ChatGPT 响应的行为或语气。这在保持交互一致性方面特别有用。
 
+```
 {
-
-"role": "system",
-
-"content": "你是一个提供简洁准确信息的有帮助的助手。"
-
+  "role": "system",
+  "content": "你是一个提供简洁准确信息的有帮助的助手。"
 }
+```
 
 ## 控制响应长度
 
@@ -49,13 +44,13 @@ ChatGPT 是由 OpenAI 开发的，是一个强大的语言模型，能够生成�
 
 直接在提示中指定所需的长度。
 
+```
 // 请求简短响应
-
 "用几句话解释编程中的递归。"
 
 // 请求详细响应
-
 "提供编程中递归的全面解释，包括示例。"
+```
 
 ## 处理模糊性
 
@@ -65,13 +60,13 @@ ChatGPT 是由 OpenAI 开发的，是一个强大的语言模型，能够生成�
 
 当提出可能有多种解释的问题时，请指定上下文或关注领域。
 
+```
 // 模糊提示
-
 "解释 Java。"
 
 // 清晰的提示
-
 "解释 Java 编程语言，包括其主要用途和优势。"
+```
 
 ## 利用温度设置
 
@@ -81,13 +76,13 @@ ChatGPT 是由 OpenAI 开发的，是一个强大的语言模型，能够生成�
 
 选择与项目目标相符的温度设置。
 
+```
 // 确定性响应
-
 "将温度设置为 0.2 以获得事实性和简洁的答案。"
 
 // 创造性响应
-
 "将温度设置为 0.8 以获得更具创造性和探索性的答案。"
+```
 
 # 结论
 
@@ -101,11 +96,9 @@ ChatGPT 是由 OpenAI 开发的，是一个强大的语言模型，能够生成�
 
 ## 简短提示的好处
 
-+   效率：简短提示减少了与系统通信所需的时间，从而实现更快的响应。
-
-+   清晰性：它们关注关键细节，最大限度地减少模糊性和可能的误解。
-
-+   资源管理：通过限制任务的范围，简短提示有助于有效分配资源。
++ 效率：简短提示减少了与系统通信所需的时间，从而实现更快的响应。
++ 清晰性：它们关注关键细节，最大限度地减少模糊性和可能的误解。
++ 资源管理：通过限制任务的范围，简短提示有助于有效分配资源。
 
 ## 设计有效的简短提示
 
@@ -119,7 +112,9 @@ ChatGPT 是由 OpenAI 开发的，是一个强大的语言模型，能够生成�
 
 提供足够的信息以确保系统理解提示的范围和目标。例如：
 
+```
 查找 2021 年 1 月之后创建的文件
+```
 
 ### 3. 使用行动词
 
@@ -131,7 +126,9 @@ ChatGPT 是由 OpenAI 开发的，是一个强大的语言模型，能够生成�
 
 考虑一个场景，你需要列出目录中的所有文件：
 
+```
 ls
+```
 
 这个简单的命令提供了快速列出文件的功能，不包含额外信息。
 
@@ -139,7 +136,9 @@ ls
 
 要从数据库中检索特定数据，一个简短的 SQL 提示可能如下所示：
 
+```
 SELECT name FROM employees WHERE department = 'Sales';
+```
 
 此查询简洁地检索销售部门的员工姓名。
 
@@ -157,11 +156,9 @@ SELECT name FROM employees WHERE department = 'Sales';
 
 保存最佳提示有几种原因：
 
-+   可重用性：好的提示可以在不同的项目中重用，节省时间。
-
-+   一致性：确保与 AI 模型交互的统一性。
-
-+   优化：允许你随着时间的推移迭代和改进提示。
++ 可重用性：好的提示可以在不同的项目中重用，节省时间。
++ 一致性：确保与 AI 模型交互的统一性。
++ 优化：允许你随着时间的推移迭代和改进提示。
 
 ## 保存提示的方法
 
@@ -171,45 +168,33 @@ SELECT name FROM employees WHERE department = 'Sales';
 
 这是开始的最简单方式。你可以创建一个纯文本文件，其中每个提示存储在新的一行上。
 
+```
 # 提示示例
-
 生成以下文本的摘要：...
-
 以下文本的关键见解是什么：...
-
 将以下内容翻译成法语：...
+```
 
 ### 2. 使用 JSON 格式
 
 为了更结构化的存储，JSON 是一个很好的选择。你可以保存带有额外元数据的提示。
 
+```
 {
-
-"prompts": [
-
-{
-
-"id": 1,
-
-"description": "文本摘要",
-
-"prompt": "生成以下文本的摘要：..."
-
-},
-
-{
-
-"id": 2,
-
-"description": "洞察提取",
-
-"prompt": "以下文本的关键见解是什么：..."
-
+  "prompts": [
+    {
+      "id": 1,
+      "description": "文本摘要",
+      "prompt": "生成以下文本的摘要：..."
+    },
+    {
+      "id": 2,
+      "description": "洞察提取",
+      "prompt": "以下文本的关键见解是什么：..."
+    }
+  ]
 }
-
-]
-
-}
+```
 
 ### 3. 使用数据库
 
@@ -217,25 +202,21 @@ SELECT name FROM employees WHERE department = 'Sales';
 
 表结构示例：
 
+```
 CREATE TABLE prompts (
-
-id INT PRIMARY KEY,
-
-description VARCHAR(255),
-
-prompt TEXT
-
+  id INT PRIMARY KEY,
+  description VARCHAR(255),
+  prompt TEXT
 );
+```
 
 ## 最佳实践
 
 当保存提示时，请考虑以下最佳实践：
 
-+   版本控制：跟踪你提示的变化以了解其演变。
-
-+   测试：定期测试提示以确保它们产生预期的结果。
-
-+   文档：为每个提示提供清晰的描述，解释其目的和用法。
++ 版本控制：跟踪你提示的变化以了解其演变。
++ 测试：定期测试提示以确保它们产生预期的结果。
++ 文档：为每个提示提供清晰的描述，解释其目的和用法。
 
 ## 结论
 
@@ -251,11 +232,9 @@ prompt TEXT
 
 ### 自定义提示模板的好处
 
-+   可重用性：编写一次代码，多次重用。
-
-+   一致性：在应用程序的不同部分保持统一的结构。
-
-+   效率：通过自动化重复性任务来节省时间。
++ 可重用性：编写一次代码，多次重用。
++ 一致性：在应用程序的不同部分保持统一的结构。
++ 效率：通过自动化重复性任务来节省时间。
 
 ## 实现自定义提示模板
 
@@ -265,27 +244,23 @@ prompt TEXT
 
 假设你正在开发一个聊天机器人，需要创建一个用于问候用户的提示模板。以下是实现方法：
 
+```python
 def create_greeting_template(user_name):
-
-template = "Hello, {name}! 欢迎来到我们的服务。今天我们能帮您什么？"
-
-return template.format(name=user_name)
+    template = "Hello, {name}! 欢迎来到我们的服务。今天我们能帮您什么？"
+    return template.format(name=user_name)
 
 # 用法
-
 greeting_message = create_greeting_template("Alice")
+print(greeting_message)  # 输出：Hello, Alice! 欢迎来到我们的服务。今天我们能帮您什么？
+```
 
-print(greeting_message)  # 输出：Hello, Alice! 欢迎来到我们的服务。今天我们能帮您什么？
-
-在这个例子中，create_greeting_template 函数接受用户的姓名作为输入，并在模板中插入用户姓名，返回问候信息。
+在这个例子中，`create_greeting_template` 函数接受用户的姓名作为输入，并在模板中插入用户姓名，返回问候信息。
 
 ## 最佳实践
 
-+   简化原则：模板应该易于理解和维护。
-
-+   使用有意义的占位符：为占位符选择描述性的名称，使模板易于理解。
-
-+   确保灵活性：设计模板以适应未来的变化，并尽量减少修改。
++ 简化原则：模板应该易于理解和维护。
++ 使用有意义的占位符：为占位符选择描述性的名称，使模板易于理解。
++ 确保灵活性：设计模板以适应未来的变化，并尽量减少修改。
 
 ## 结论
 
@@ -299,83 +274,61 @@ print(greeting_message)  # 输出：Hello, Alice! 欢迎来到我们的服务�
 
 一个承诺是一个表示异步操作最终完成或失败的对象。它可以处于以下三种状态之一：
 
-+   待定状态：初始状态，既未完成也未拒绝。
-
-+   完成：操作成功完成。
-
-+   拒绝：操作失败。
++ 待定状态：初始状态，既未完成也未拒绝。
++ 完成：操作成功完成。
++ 拒绝：操作失败。
 
 ## 创建承诺
 
-要创建承诺，使用 Promise 构造函数，它接受一个带有两个参数（resolve 和 reject）的函数。以下是一个简单的示例：
+要创建承诺，使用 `Promise` 构造函数，它接受一个带有两个参数（`resolve` 和 `reject`）的函数。以下是一个简单的示例：
 
+```javascript
 const myPromise = new Promise((resolve, reject) => {
-
-const success = true; // 模拟操作
-
-if (success) {
-
-resolve('操作成功！');
-
-} else {
-
-reject('操作失败。');
-
-}
-
+  const success = true; // 模拟操作
+  if (success) {
+    resolve('操作成功！');
+  } else {
+    reject('操作失败。');
+  }
 });
+```
 
 ## 处理承诺
 
-一旦有了承诺，你可以使用 then 和 catch 方法来处理其结果：
+一旦有了承诺，你可以使用 `then` 和 `catch` 方法来处理其结果：
 
-+   then：当承诺被完成时执行。
++ `then`：当承诺被完成时执行。
++ `catch`：当承诺被拒绝时执行。
 
-+   catch：当承诺被拒绝时执行。
-
+```javascript
 myPromise
-
-.then((message) => {
-
-console.log(message); // 输出：操作成功！
-
-})
-
-.catch((error) => {
-
-console.error(error); // 输出：操作失败。
-
-});
+  .then((message) => {
+    console.log(message); // 输出：操作成功！
+  })
+  .catch((error) => {
+    console.error(error); // 输出：操作失败。
+  });
+```
 
 ## 链式调用承诺
 
-承诺可以被链式调用以按顺序处理多个异步操作。每个 then 返回一个新的承诺，允许有整洁且可管理的流程：
+承诺可以被链式调用以按顺序处理多个异步操作。每个 `then` 返回一个新的承诺，允许有整洁且可管理的流程：
 
+```javascript
 doFirstTask()
-
-.then((result1) => {
-
-return doSecondTask(result1);
-
-})
-
-.then((result2) => {
-
-return doThirdTask(result2);
-
-})
-
-.then((finalResult) => {
-
-console.log('所有任务完成：', finalResult);
-
-})
-
-.catch((error) => {
-
-console.error('发生错误：', error);
-
-});
+  .then((result1) => {
+    return doSecondTask(result1);
+  })
+  .then((result2) => {
+    return doThirdTask(result2);
+  })
+  .then((finalResult) => {
+    console.log('所有任务完成：', finalResult);
+  })
+  .catch((error) => {
+    console.error('发生错误：', error);
+  });
+```
 
 ## 结论
 
@@ -389,11 +342,9 @@ console.error('发生错误：', error);
 
 ### 掌握背景的步骤
 
-+   回顾初始问题或主题。
-
-+   确定关键点和任何模糊区域。
-
-+   考虑任何假设或缺失的信息。
++ 回顾初始问题或主题。
++ 确定关键点和任何模糊区域。
++ 考虑任何假设或缺失的信息。
 
 ## 构建后续问题
 
@@ -401,11 +352,9 @@ console.error('发生错误：', error);
 
 ### 优秀后续问题的特点
 
-+   清晰性：通过精确性避免歧义。
-
-+   相关性：确保问题直接与主题相关。
-
-+   开放性：构建问题以邀请全面的答案。
++ 清晰性：通过精确性避免歧义。
++ 相关性：确保问题直接与主题相关。
++ 开放性：构建问题以邀请全面的答案。
 
 ## 后续问题的示例
 
@@ -413,9 +362,9 @@ console.error('发生错误：', error);
 
 ### 示例 1：技术讨论
 
-初始声明：“我们使用 async/await 来处理异步操作。”
+初始声明：“我们使用 `async/await` 来处理异步操作。”
 
-后续问题：“你能解释一下 async/await 如何与传统回调相比提高性能吗？”
+后续问题：“你能解释一下 `async/await` 如何与传统回调相比提高性能吗？”
 
 ### 示例 2：产品功能查询
 
@@ -451,23 +400,17 @@ console.error('发生错误：', error);
 
 清晰精确的语言可以减少误解。例如，考虑以下函数文档：
 
+```javascript
 /**
-
-* 此函数计算两个数字的和。
-
-* @param {number} a - 第一个数字。
-
-* @param {number} b - 第二个数字。
-
-* @returns {number} a 和 b 的和。
-
-*/
-
+ * 此函数计算两个数字的和。
+ * @param {number} a - 第一个数字。
+ * @param {number} b - 第二个数字。
+ * @returns {number} a 和 b 的和。
+ */
 function add(a, b) {
-
-return a + b;
-
+  return a + b;
 }
+```
 
 此文档使用清晰的语言来指定函数的目的、参数和返回值，从而减少未来开发人员可能产生的混淆。
 
@@ -475,21 +418,17 @@ return a + b;
 
 含糊不清的代码或注释可能导致错误的假设和错误。重新措辞以消除歧义是至关重要的。考虑以下示例：
 
+```javascript
 // 不好：如果计数器不为零则增加计数
-
 if (counter != 0) {
-
-counter++;
-
+  counter++;
 }
 
 // 更好：只有当计数器为正数时才增加计数
-
 if (counter > 0) {
-
-counter++;
-
+  counter++;
 }
+```
 
 重新措辞的注释提供了更清晰的计数器何时应该增加的条件。
 
@@ -499,25 +438,28 @@ counter++;
 
 变量、函数和类的描述性命名可以使你的代码更易于理解。例如：
 
+```javascript
 // 不好：let x = calculate(y);
-
 let result = calculateTotalPrice(itemList);
+```
 
-在改进版本中，result 和 calculateTotalPrice 为代码提供了有意义的上下文。
+在改进版本中，`result` 和 `calculateTotalPrice` 为代码提供了有意义的上下文。
 
 ### 为上下文添加注释
 
 注释应提供上下文，而不是重申显而易见的事情。而不是：
 
+```javascript
 // 增加计数
-
 counter++;
+```
 
 提供上下文：
 
+```javascript
 // 增加计数器以跟踪处理的项目数量
-
-计数器++;
+counter++;
+```
 
 ### 保持一致的风格和格式
 
@@ -541,25 +483,28 @@ ChatGPT，由 OpenAI 开发的高级语言模型，可以用于除简单对话�
 
 为了管理任务，您可以指示 ChatGPT 使用简单命令创建、更新和删除任务。例如：
 
+```
 用户：创建一个任务，周五前完成项目报告。
-
 ChatGPT：任务“周五前完成项目报告”已创建，并设定了截止日期。
+```
 
 ### 预约安排
 
 ChatGPT 可以通过理解日期、时间和地点来帮助您安排约会。以下是一个示例：
 
+```
 用户：周一上午 10 点与市场团队安排会议。
-
 ChatGPT：与市场团队会议已安排在周一上午 10 点。
+```
 
 ### 设置提醒
 
 设置提醒是日常计划表中的另一个关键功能。您可以提示 ChatGPT 为特定事件或任务设置提醒：
 
+```
 用户：提醒我明天下午 3 点给约翰打电话。
-
 ChatGPT：已设置提醒，明天下午 3 点给约翰打电话。
+```
 
 ## 实现功能
 
@@ -569,29 +514,23 @@ ChatGPT：已设置提醒，明天下午 3 点给约翰打电话。
 
 首先，您需要访问 OpenAI 的 API 和一个编程环境来发送请求和处理响应。以下是一个使用 Python 的简单示例：
 
-导入 openai 库
+```python
+import openai
 
 openai.api_key = 'your-api-key'
 
 def send_message_to_chatgpt(message):
-
-response = openai.Completion.create(
-
-engine="text-davinci-003",
-
-prompt=message,
-
-max_tokens=150
-
-)
-
-return response.choices[0].text.strip()
+    response = openai.Completion.create(
+        engine="text-davinci-003",
+        prompt=message,
+        max_tokens=150
+    )
+    return response.choices[0].text.strip()
 
 user_message = "创建一个任务，周五前完成项目报告。"
-
 response = send_message_to_chatgpt(user_message)
-
-打印(response)
+print(response)
+```
 
 ## 结论
 
@@ -601,59 +540,51 @@ response = send_message_to_chatgpt(user_message)
 
 高效总结长文本是软件开发中的一个关键技能，尤其是在处理大型数据集或文档时。这涉及到从文本中提取主要观点，同时保持其基本意义。
 
-## 文本摘要的重要性
+
+
+# 文本摘要的重要性
 
 文本摘要可以通过减少理解大量信息所需的时间来显著提高生产力。它在搜索引擎优化、数据分析以及内容管理系统等领域得到广泛应用。
 
-## 文本摘要技术
+# 文本摘要技术
 
-### 1. 提取式摘要
+## 提取式摘要
 
-提取式摘要涉及直接从源文本中选择重要的句子或短语。这种方法依赖于算法来识别关键元素。以下是一个使用 Python 的 nltk 库的基本示例：
+提取式摘要涉及直接从源文本中选择重要的句子或短语。这种方法依赖于算法来识别关键元素。以下是一个使用 Python 的 `nltk` 库的基本示例：
 
+```python
 from nltk.tokenize import sent_tokenize
-
 from nltk.corpus import stopwords
-
 from nltk.probability import FreqDist
 
 def extractive_summary(text, num_sentences=3):
-
-sentences = sent_tokenize(text)
-
-stop_words = set(stopwords.words('english'))
-
-word_frequencies = FreqDist(word.lower() for word in text.split() if word not in stop_words)
-
-sentence_scores = {sent: sum(word_frequencies.get(word.lower(), 0) for word in sent.split()) for sent in sentences}
-
-ranked_sentences = sorted(sentence_scores, key=sentence_scores.get, reverse=True)
-
-return ' '.join(ranked_sentences[:num_sentences])
+    sentences = sent_tokenize(text)
+    stop_words = set(stopwords.words('english'))
+    word_frequencies = FreqDist(word.lower() for word in text.split() if word not in stop_words)
+    sentence_scores = {sent: sum(word_frequencies.get(word.lower(), 0) for word in sent.split()) for sent in sentences}
+    ranked_sentences = sorted(sentence_scores, key=sentence_scores.get, reverse=True)
+    return ' '.join(ranked_sentences[:num_sentences])
 
 # 示例用法
-
 text = "Your long text here."
-
 summary = extractive_summary(text)
-
 print(summary)
+```
 
-### 2. 抽象摘要
+## 抽象摘要
 
 抽象摘要涉及生成新的句子，以传达文本的主要思想，类似于人类总结文本的方式。这种方法通常使用高级自然语言处理（NLP）技术。
 
 抽象摘要工具的一个例子是 Transformer 模型，特别是 BERT 或 GPT 架构，这些可以通过 Hugging Face Transformer 库实现。
 
-## 选择正确的方法
+# 选择正确的方法
 
 在提取式和抽象式摘要之间进行选择取决于项目的具体需求：
 
-+   抽象摘要通常更容易实现且需要的计算能力更少。当需要保留文本的准确措辞时，它很适用。
++ 抽象摘要通常更容易实现且需要的计算能力更少。当需要保留文本的准确措辞时，它很适用。
++ 抽象摘要提供了更多内容改写的灵活性，并能提供更连贯、更类似人类摘要的总结。然而，它需要更多的资源和高级自然语言处理（NLP）模型。
 
-+   抽象摘要提供了更多内容改写的灵活性，并能提供更连贯、更类似人类摘要的总结。然而，它需要更多的资源和高级自然语言处理（NLP）模型。
-
-## 结论
+# 结论
 
 快速有效地总结长文本是现代软件应用中的一项基本能力。通过理解和实施提取和抽象技术，开发者可以定制解决方案以适应各种环境和需求。
 
@@ -667,17 +598,15 @@ print(summary)
 
 ### 使用特定关键词
 
-在搜索技术信息时，精确性至关重要。使用与您的查询相关的精确关键词。例如，与其搜索“Python 错误”，不如搜索“Python IndexError lis t”以获得更相关的结果。
+在搜索技术信息时，精确性至关重要。使用与您的查询相关的精确关键词。例如，与其搜索“Python 错误”，不如搜索“Python IndexError list”以获得更相关的结果。
 
 ### 高级搜索运算符
 
 利用搜索运算符来细化您的结果：
 
-+   引号：使用引号来搜索确切短语，例如，"JavaScript async function"。
-
-+   负号：使用负号排除术语，例如，Python web framework -Djang o。
-
-+   站点搜索：使用 site: 来限制搜索结果到特定站点，例如，site:stackoverflow.com JavaScript event loo p。
++ 引号：使用引号来搜索确切短语，例如，`"JavaScript async function"`。
++ 负号：使用负号排除术语，例如，`Python web framework -Django`。
++ 站点搜索：使用 `site:` 来限制搜索结果到特定站点，例如，`site:stackoverflow.com JavaScript event loop`。
 
 ## 利用浏览器扩展
 
@@ -687,11 +616,9 @@ print(summary)
 
 考虑使用以下浏览器扩展来简化您的研究过程：
 
-+   网页剪辑器：将网页片段直接保存到笔记应用如 Evernote 或 OneNote 中，以便于参考。
-
-+   广告拦截器：通过拦截不必要的广告来减少干扰，提高对内容的专注。
-
-+   搜索增强器：如“上下文搜索”等扩展允许您快速使用多个搜索引擎搜索高亮文本。
++ 网页剪辑器：将网页片段直接保存到笔记应用如 Evernote 或 OneNote 中，以便于参考。
++ 广告拦截器：通过拦截不必要的广告来减少干扰，提高对内容的专注。
++ 搜索增强器：如“上下文搜索”等扩展允许您快速使用多个搜索引擎搜索高亮文本。
 
 ## 组织研究结果
 
@@ -701,11 +628,9 @@ print(summary)
 
 如 Notion、Obsidian 或 Microsoft OneNote 等应用程序可以帮助组织您的研究材料。考虑以下结构来组织笔记：
 
-+   标签和分类：使用标签或分类来分组相关主题，例如，#JavaScrip t，#Pytho n，或 #API s。
-
-+   链接笔记：创建笔记之间的链接，形成一个相关信息的网络，便于快速导航。
-
-+   搜索功能：利用这些工具内的搜索功能，快速在所有笔记中定位信息。
++ 标签和分类：使用标签或分类来分组相关主题，例如，`#JavaScript`，`#Python`，或 `#APIs`。
++ 链接笔记：创建笔记之间的链接，形成一个相关信息的网络，便于快速导航。
++ 搜索功能：利用这些工具内的搜索功能，快速在所有笔记中定位信息。
 
 ## 自动化重复性任务
 
@@ -715,9 +640,8 @@ print(summary)
 
 考虑使用脚本或自动化工具来自动化任务：
 
-+   Python 脚本：使用如 BeautifulSou p 或 Scrap y 等库开发脚本，从网站抓取信息。
-
-+   IFTTT 和 Zapier：使用这些平台在不同服务之间自动化工作流程，例如将 RSS 源中的文章保存到你的笔记应用中。
++ Python 脚本：使用如 `BeautifulSoup` 或 `Scrapy` 等库开发脚本，从网站抓取信息。
++ IFTTT 和 Zapier：使用这些平台在不同服务之间自动化工作流程，例如将 RSS 源中的文章保存到你的笔记应用中。
 
 ## 结论
 
@@ -735,53 +659,48 @@ print(summary)
 
 ### 数据结构
 
-一个简单的数组或列表可以用来存储任务。每个任务都可以表示为一个具有如标题（title）、描述（description）和完成状态（completed）等属性的实体。
+一个简单的数组或列表可以用来存储任务。每个任务都可以表示为一个具有如标题（`title`）、描述（`description`）和完成状态（`completed`）等属性的实体。
 
+```javascript
 let todoList = [
-
-{ title: "购买杂货", description: "牛奶、面包、鸡蛋", completed: false },
-
-{ title: "发送邮件", description: "项目更新", completed: false }
-
+    { title: "购买杂货", description: "牛奶、面包、鸡蛋", completed: false },
+    { title: "发送邮件", description: "项目更新", completed: false }
 ];
+```
 
 ### 添加任务
 
-要将任务添加到列表中，你可以将一个新的对象推入 todoList 数组中。
+要将任务添加到列表中，你可以将一个新的对象推入 `todoList` 数组中。
 
+```javascript
 function addTask(title, description) {
-
-todoList.push({ title: title, description: description, completed: false });
-
+    todoList.push({ title: title, description: description, completed: false });
 }
+```
 
 ### 标记任务为完成
 
-要标记任务为完成，找到列表中的任务并将其 completed 属性设置为 true。
+要标记任务为完成，找到列表中的任务并将其 `completed` 属性设置为 `true`。
 
+```javascript
 function markAsComplete(index) {
-
-if (index >= 0 && index < todoList.length) {
-
-todoList[index].completed = true;
-
+    if (index >= 0 && index < todoList.length) {
+        todoList[index].completed = true;
+    }
 }
-
-}
+```
 
 ### 删除任务
 
-可以使用 splice 方法从列表中删除任务，该方法通过索引从数组中删除项目。
+可以使用 `splice` 方法从列表中删除任务，该方法通过索引从数组中删除项目。
 
+```javascript
 function removeTask(index) {
-
-if (index >= 0 && index < todoList.length) {
-
-todoList.splice(index, 1);
-
+    if (index >= 0 && index < todoList.length) {
+        todoList.splice(index, 1);
+    }
 }
-
-}
+```
 
 ## 优化待办事项列表
 
@@ -789,29 +708,26 @@ todoList.splice(index, 1);
 
 ### 排序和优先处理任务
 
-可以根据优先级或截止日期对任务进行排序，以确保首先处理关键任务。这可以通过为每个任务添加优先级（priority）或截止日期（dueDate）属性，并使用排序算法根据这些属性重新排序列表来实现。
+可以根据优先级或截止日期对任务进行排序，以确保首先处理关键任务。这可以通过为每个任务添加优先级（`priority`）或截止日期（`dueDate`）属性，并使用排序算法根据这些属性重新排序列表来实现。
 
+```javascript
 function sortTasksByPriority() {
-
-todoList.sort((a, b) => a.priority - b.priority);
-
+    todoList.sort((a, b) => a.priority - b.priority);
 }
+```
 
 ### 显示待办事项列表
 
 待办事项列表可以使用 HTML 和 JavaScript 在用户界面中渲染。每个任务可以显示一个复选框以标记其完成状态，一个按钮用于删除它，以及显示其标题和描述的字段。
 
+```html
 <ul id="todoList">
-
-<li>
-
-<input type="checkbox" /> 购买杂货 - 牛奶、面包、鸡蛋
-
-<button>删除</button>
-
-</li>
-
+    <li>
+        <input type="checkbox" /> 购买杂货 - 牛奶、面包、鸡蛋
+        <button>删除</button>
+    </li>
 </ul>
+```
 
 # 结论
 
@@ -831,27 +747,21 @@ ChatGPT 可以通过将其分解为更简单的组件来阐明复杂的编程主
 
 异步编程可能难以掌握。以下是 ChatGPT 如何帮助：
 
+```javascript
 async function fetchData() {
-
-try {
-
-let response = await fetch('https://api.example.com/data');
-
-let data = await response.json();
-
-console.log(data);
-
-} catch (error) {
-
-console.error('Error fetching data:', error);
-
-}
-
+    try {
+        let response = await fetch('https://api.example.com/data');
+        let data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
 }
 
 fetchData();
+```
 
-ChatGPT 可以解释此函数中 asyn c 和 awai t 的用法，说明它们如何允许非阻塞操作。
+ChatGPT 可以解释此函数中 `async` 和 `await` 的用法，说明它们如何允许非阻塞操作。
 
 ## 提供代码示例
 
@@ -861,21 +771,18 @@ ChatGPT 可以解释此函数中 asyn c 和 awai t 的用法，说明它们如�
 
 让我们考虑一个使用 Node.js 和 Express 的简单 REST API：
 
+```javascript
 const express = require('express');
-
 const app = express();
 
 app.get('/api/data', (req, res) => {
-
-res.json({ message: 'Hello, world!' });
-
+    res.json({ message: 'Hello, world!' });
 });
 
 app.listen(3000, () => {
-
-console.log('Server is running on port 3000');
-
+    console.log('Server is running on port 3000');
 });
+```
 
 ChatGPT 可以逐步解释代码，说明每个部分如何有助于创建一个功能性的 REST API。
 
@@ -885,11 +792,9 @@ ChatGPT 可以逐步解释代码，说明每个部分如何有助于创建一个
 
 ### 示例：常见的调试技巧
 
-+   控制台日志：使用 console.log() 来跟踪变量值和程序流程。
-
-+   断点：在你的集成开发环境（IDE）中使用断点来暂停执行并检查状态。
-
-+   错误处理：实现 try-catch 块以优雅地处理异常。
++ 控制台日志：使用 `console.log()` 来跟踪变量值和程序流程。
++ 断点：在你的集成开发环境（IDE）中使用断点来暂停执行并检查状态。
++ 错误处理：实现 `try-catch` 块以优雅地处理异常。
 
 ## 结论
 
@@ -905,15 +810,13 @@ ChatGPT 可以成为你编程旅程中的宝贵盟友，在一系列主题上提
 
 HTML 电子邮件需要基本结构以确保在不同电子邮件客户端之间的兼容性。下面是一个简单电子邮件的典型结构：
 
-# 主题行
-
-您的介绍段落在这里，确立电子邮件的目的。
-
-## 副标题
-
-在副标题下包含更详细的信息，以有效地组织内容。
-
-带有行动号召或结束语的总括性评论。
+```html
+<h1>主题行</h1>
+<p>您的介绍段落在这里，确立电子邮件的目的。</p>
+<h2>副标题</h2>
+<p>在副标题下包含更详细的信息，以有效地组织内容。</p>
+<p>带有行动号召或结束语的总括性评论。</p>
+```
 
 ### 理解结构
 
@@ -923,7 +826,9 @@ HTML 电子邮件需要基本结构以确保在不同电子邮件客户端之间
 
 虽然 CSS 在样式化方面很强大，但由于某些电子邮件客户端的兼容性问题，建议使用内联样式。以下是添加内联样式的步骤：
 
-这段文字展示了使用特定字体和颜色的内联样式。
+```html
+<p style="font-family: Arial, sans-serif; color: #333333;">这段文字展示了使用特定字体和颜色的内联样式。</p>
+```
 
 ### 内联样式的优点
 
@@ -933,19 +838,15 @@ HTML 电子邮件需要基本结构以确保在不同电子邮件客户端之间
 
 下面是一个使用所讨论原则的简单电子邮件草稿的实际示例：
 
-# 项目更新
-
-Hi Team,
-
-我写信来更新您我们项目的当前状态。我们已经完成了初始阶段，并正在朝着下一个里程碑迈进。
-
-## 下一步
-
-下一步涉及集成新的 API。请审阅所附文档，并在本周末前提供反馈。
-
-最美好的祝愿，
-
-您的名字
+```html
+<h1>项目更新</h1>
+<p>Hi Team,</p>
+<p>我写信来更新您我们项目的当前状态。我们已经完成了初始阶段，并正在朝着下一个里程碑迈进。</p>
+<h2>下一步</h2>
+<p>下一步涉及集成新的 API。请审阅所附文档，并在本周末前提供反馈。</p>
+<p>最美好的祝愿，</p>
+<p>您的名字</p>
+```
 
 ## 结论
 
@@ -959,71 +860,57 @@ Hi Team,
 
 重复性写作任务可能耗时且易出错。自动化这些任务可以导致：
 
-+   提高效率：自动化节省时间，使开发者能够专注于更关键的任务。
-
-+   提高一致性：自动化工具确保文档和代码注释的一致性。
-
-+   减少错误：自动化最小化了文档中人为错误的可能性。
++ 提高效率：自动化节省时间，使开发者能够专注于更关键的任务。
++ 提高一致性：自动化工具确保文档和代码注释的一致性。
++ 减少错误：自动化最小化了文档中人为错误的可能性。
 
 ## 自动化写作任务的工具
 
-### 1. 文本扩展工具
+### 文本扩展工具
 
 文本扩展工具允许您为常用文本片段创建快捷方式。当您输入快捷方式时，该工具会将其替换为完整文本。
 
-使用 autoexpande r 的示例：
+使用 `autoexpander` 的示例：
 
+```
 缩写：doc
+expanded:
+/**
+ * 功能：
+ * 描述：
+ * 参数：
+ * 返回值：
+ */
+```
 
-expanded: /**
-
-* 功能：
-
-* 描述：
-
-* 参数：
-
-* 返回值：
-
-*/
-
-### 2. 使用 Python 进行脚本编写
+### 使用 Python 进行脚本编写
 
 Python 脚本可以自动化生成模板或重复性文档任务。以下是一个简单的示例，用于生成函数的注释块：
 
+```python
 def generate_docstring(function_name, description, params, returns):
-
-docstring = f"""
-
+    docstring = f"""
 /**
-
-* 函数：{function_name}
-
-* 描述：{description}
-
-* 参数：{params}
-
-* 返回值：{returns}
-
-*/
-
+ * 函数：{function_name}
+ * 描述：{description}
+ * 参数：{params}
+ * 返回值：{returns}
+ */
 """
-
-return docstring
+    return docstring
 
 print(generate_docstring("add", "Adds two numbers", "num1, num2", "sum"))
+```
 
-### 3. IDE 插件
+### IDE 插件
 
 大多数现代集成开发环境（IDE）都提供插件或内置功能来自动化文档任务。例如，JetBrains IDE 提供实时模板，您可以在其中定义自己的代码片段。
 
 ## 自动化的最佳实践
 
-+   简化操作：从自动化最简单的任务开始，逐步过渡到更复杂的任务。
-
-+   测试自动化脚本：确保您实施的任何脚本或工具都经过彻底测试，以避免引入错误。
-
-+   保持灵活性：使用允许定制的自动化工具以适应不断变化的需求。
++ 简化操作：从自动化最简单的任务开始，逐步过渡到更复杂的任务。
++ 测试自动化脚本：确保您实施的任何脚本或工具都经过彻底测试，以避免引入错误。
++ 保持灵活性：使用允许定制的自动化工具以适应不断变化的需求。
 
 通过利用这些工具和技术，开发者可以显著减少在重复性写作任务上的时间，从而有更多时间专注于编码和解决问题。
 
@@ -1041,11 +928,9 @@ ChatGPT 可以成为寻求快速头脑风暴想法、解决问题或甚至生成
 
 ChatGPT 可以通过以下方式帮助：
 
-+   基于给定主题或问题陈述生成新想法。
-
-+   提供编码问题的替代解决方案或方法。
-
-+   提供代码片段或伪代码来阐述概念。
++ 基于给定主题或问题陈述生成新想法。
++ 提供编码问题的替代解决方案或方法。
++ 提供代码片段或伪代码来阐述概念。
 
 ### 示例：使用 ChatGPT 进行头脑风暴
 
@@ -1067,17 +952,13 @@ ChatGPT 可以通过以下方式帮助：
 
 为了在头脑风暴期间最大化 ChatGPT 的好处，请考虑以下最佳实践：
 
-+   **提供具体输入**：明确定义您的问题或问题，以获得相关的建议。
-
-+   **快速迭代**：使用初始回复来完善你的问题或探索相关想法。
-
-+   **结合人类洞察力**：将 ChatGPT 作为你自身专业知识和直觉的补充。
++ **提供具体输入**：明确定义您的问题或问题，以获得相关的建议。
++ **快速迭代**：使用初始回复来完善你的问题或探索相关想法。
++ **结合人类洞察力**：将 ChatGPT 作为你自身专业知识和直觉的补充。
 
 ## 结论
 
 将 ChatGPT 集成到你的头脑风暴过程中可以节省大量时间，并可能揭示创新解决方案。通过遵循最佳实践并有效地使用工具，开发者可以提高他们的问题解决能力，并更有效地推动项目前进。
-
-通过具体细节改进提示
 
 # 通过具体细节改进提示
 
@@ -1087,13 +968,13 @@ ChatGPT 可以通过以下方式帮助：
 
 在提示中保持具体性至关重要，因为它减少了歧义并引导 AI 模型生成更精确的回复。通过包含详细背景和清晰指令，开发者可以显著提高输出质量。
 
+
+
 ### 详细提示的优点
 
-+   清晰度：一个定义良好的提示最小化了误解，并使 AI 的注意力集中在预期的任务上。
-
-+   相关性：具体细节有助于筛选出无关信息，从而得到更相关的结果。
-
-+   效率：详细的提示减少了达到预期输出所需的迭代次数。
++ **清晰度**：一个定义良好的提示最小化了误解，并使 AI 的注意力集中在预期的任务上。
++ **相关性**：具体细节有助于筛选出无关信息，从而得到更相关的结果。
++ **效率**：详细的提示减少了达到预期输出所需的迭代次数。
 
 ## 构建有效的提示
 
@@ -1103,11 +984,9 @@ ChatGPT 可以通过以下方式帮助：
 
 提供背景有助于 AI 理解任务的背景和范围。这可能包括：
 
-+   领域特定术语
-
-+   相关约束或限制
-
-+   预期结果或目标
++ 领域特定术语
++ 相关约束或限制
++ 预期结果或目标
 
 ### 2. 清晰指令
 
@@ -1121,7 +1000,7 @@ ChatGPT 可以通过以下方式帮助：
 
 提供示例或模板可以指导 AI 模型理解所需的格式和内容结构。这对于复杂任务特别有用。
 
-创建一个具有以下结构的 JSON 对象：{"name": "value", "age": "value", "email": "value"}
+创建一个具有以下结构的 JSON 对象：`{"name": "value", "age": "value", "email": "value"}`
 
 ## 实际应用
 
@@ -1151,27 +1030,19 @@ ChatGPT 可以通过以下方式帮助：
 
 GraphQL 是批处理请求的流行选择。它允许客户端在单个查询中请求他们所需的数据。
 
+```
 query {
-
-user(id: "1") {
-
-名称
-
-posts {
-
-标题
-
-comments {
-
-文本
-
+  user(id: "1") {
+    名称
+    posts {
+      标题
+      comments {
+        文本
+      }
+    }
+  }
 }
-
-}
-
-}
-
-}
+```
 
 ## 使用承诺处理多个请求
 
@@ -1179,33 +1050,24 @@ JavaScript 的 Promise API 是管理异步操作的有力工具。它可以用�
 
 ### 使用 Promise.all()
 
-Promise.all() 方法接受一个 Promise 数组，并返回一个当所有输入 Promise 都已解析时解决的单一 Promise。
+`Promise.all()` 方法接受一个 Promise 数组，并返回一个当所有输入 Promise 都已解析时解决的单一 Promise。
 
+```
 const request1 = fetch('/api/resource1');
-
 const request2 = fetch('/api/resource2');
 
 Promise.all([request1, request2])
-
-.then((responses) => {
-
-return Promise.all(responses.map(response => response.json()));
-
-})
-
-.then((data) => {
-
-console.log('Data from resource 1:', data[0]);
-
-console.log('Data from resource 2:', data[1]);
-
-})
-
-.catch((error) => {
-
-console.error('Error fetching data:', error);
-
-});
+  .then((responses) => {
+    return Promise.all(responses.map(response => response.json()));
+  })
+  .then((data) => {
+    console.log('Data from resource 1:', data[0]);
+    console.log('Data from resource 2:', data[1]);
+  })
+  .catch((error) => {
+    console.error('Error fetching data:', error);
+  });
+```
 
 ## 结合请求的 API 设计
 
@@ -1215,25 +1077,19 @@ console.error('Error fetching data:', error);
 
 一个结合请求的 RESTful API 端点的示例可能如下所示：
 
+```
 POST /api/combined-request
-
 {
-
-"requests": [
-
-{"method": "GET", "endpoint": "/users"},
-
-{"method": "GET", "endpoint": "/posts"}
-
-]
-
+  "requests": [
+    {"method": "GET", "endpoint": "/users"},
+    {"method": "GET", "endpoint": "/posts"}
+  ]
 }
+```
 
 ## 结论
 
 将多个请求结合成一个提示是一种优化 Web 应用程序性能的有效策略。无论是通过批处理、使用承诺还是设计处理结合请求的 API，这些技术都可以大大提高应用程序的效率和速度。
-
-使用 ChatGPT 作为翻译器
 
 # 使用 ChatGPT 作为翻译器
 
@@ -1245,55 +1101,41 @@ ChatGPT 可以作为一个强大的工具，用于在语言之间翻译文本。
 
 ### 使用 ChatGPT 进行翻译的好处
 
-+   上下文理解：ChatGPT 可以理解句子的上下文，从而实现更准确的翻译。
-
-+   流畅性：产生的翻译更加自然和流畅，类似于人类的回答。
-
-+   广泛的语言支持：ChatGPT 支持多种语言，使其在全球通信中更加灵活。
++ **上下文理解**：ChatGPT 可以理解句子的上下文，从而实现更准确的翻译。
++ **流畅性**：产生的翻译更加自然和流畅，类似于人类的回答。
++ **广泛的语言支持**：ChatGPT 支持多种语言，使其在全球通信中更加灵活。
 
 ## 实际应用
 
 要将 ChatGPT 作为翻译器集成到你的应用程序中，你可以使用 API。以下是一个简单的 Python 示例：
 
-导入 openai
+```
+import openai
 
 def translate_text(text, source_language, target_language):
-
-openai.api_key = 'your-api-key'
-
-prompt = f"Translate the following text from {source_language} to {target_language}: {text}"
-
-response = openai.Completion.create(
-
-engine="text-davinci-003",
-
-prompt=prompt,
-
-max_tokens=100
-
-)
-
-translation = response.choices[0].text.strip()
-
-return translation
+    openai.api_key = 'your-api-key'
+    prompt = f"Translate the following text from {source_language} to {target_language}: {text}"
+    response = openai.Completion.create(
+        engine="text-davinci-003",
+        prompt=prompt,
+        max_tokens=100
+    )
+    translation = response.choices[0].text.strip()
+    return translation
 
 # 示例用法
-
 translated_text = translate_text("Hello, how are you?", "English", "Spanish")
-
 print(translated_text)
+```
 
 ### 代码解释
 
 上面的代码片段展示了使用 OpenAI API 的基本翻译函数。以下是关键组件的分解：
 
-+   openai.api_key: 这行代码设置 API 密钥以验证与 OpenAI 的请求。
-
-+   prompt: 提示指令模型将提供的文本从源语言翻译为目标语言。
-
-+   response: API 调用返回一个响应对象，从中提取翻译文本。
-
-+   max_tokens: 此参数限制响应中的标记数，确保输出简洁。
++ `openai.api_key`: 这行代码设置 API 密钥以验证与 OpenAI 的请求。
++ `prompt`: 提示指令模型将提供的文本从源语言翻译为目标语言。
++ `response`: API 调用返回一个响应对象，从中提取翻译文本。
++ `max_tokens`: 此参数限制响应中的标记数，确保输出简洁。
 
 ## 结论
 
@@ -1311,17 +1153,18 @@ print(translated_text)
 
 语法错误发生在代码违反编程语言的语法规则时。这些通常是最容易修复的，因为编译器或解释器通常会提供指向问题的明确错误消息。考虑以下示例：
 
+```
 function greet(name) {
-
-console.log("Hello, " + name);
-
+  console.log("Hello, " + name);
 }
+```
 
 典型的语法错误可能看起来像这样：
 
+```
 function greet(name) {
-
-console.log("Hello, " + name);
+  console.log("Hello, " + name);
+```
 
 缺少的闭合括号将导致语法错误。
 
@@ -1329,11 +1172,11 @@ console.log("Hello, " + name);
 
 当代码编译成功但未产生预期结果时，会发生逻辑错误。这类错误需要仔细的调试和逻辑分析。例如：
 
+```
 function calculateArea(length, width) {
-
-return length + width; // 错误：应该使用乘法
-
+  return length + width; // 错误：应该使用乘法
 }
+```
 
 上述代码中存在逻辑错误，因为它将长度和宽度相加而不是相乘来计算面积。
 
@@ -1341,13 +1184,13 @@ return length + width; // 错误：应该使用乘法
 
 运行时错误发生在程序执行过程中，通常是由于无效操作或不可用资源引起的。例如：
 
+```
 function divide(a, b) {
-
-return a / b;
-
+  return a / b;
 }
 
 console.log(divide(10, 0)); // 运行时错误：除以零
+```
 
 除以零会导致运行时错误，因为在大多数编程语言中这是一个未定义的操作。
 
@@ -1361,7 +1204,7 @@ console.log(divide(10, 0)); // 运行时错误：除以零
 
 ### 单元测试
 
-为你的代码编写单元测试确保各个组件按预期工作。使用像 JUnit（Java）、pytest（Python）或 Mocha（JavaScript）这样的框架来自动化测试。
+为你的代码编写单元测试确保各个组件按预期工作。使用像 `JUnit`（Java）、`pytest`（Python）或 `Mocha`（JavaScript）这样的框架来自动化测试。
 
 ### 调试工具
 
@@ -1385,11 +1228,9 @@ console.log(divide(10, 0)); // 运行时错误：除以零
 
 创建概要可以提供以下好处，包括：
 
-+   清晰：确保所有要点都系统地得到覆盖。
-
-+   效率：在编写过程中通过提供清晰的路线图来节省时间。
-
-+   专注：有助于保持对主要主题的专注，防止不必要的偏离。
++ **清晰**：确保所有要点都系统地得到覆盖。
++ **效率**：在编写过程中通过提供清晰的路线图来节省时间。
++ **专注**：有助于保持对主要主题的专注，防止不必要的偏离。
 
 ## 创建内容概要的步骤
 
@@ -1418,36 +1259,21 @@ console.log(divide(10, 0)); // 运行时错误：除以零
 下面是一个关于编程语言的博客文章的基本内容大纲示例：
 
 1. 简介
-
-- 编程语言的定义
-
-- 在软件开发中的重要性
-
+   - 编程语言的定义
+   - 在软件开发中的重要性
 2. 编程语言的类型
-
-- 编译型与解释型
-
-- 高级与低级
-
+   - 编译型与解释型
+   - 高级与低级
 3. 流行编程语言
-
-- JavaScript
-
-- Python
-
-- Java
-
+   - JavaScript
+   - Python
+   - Java
 4. 选择合适的语言
-
-- 需要考虑的因素（项目需求，社区支持）
-
-- 语言特定用例的例子
-
+   - 需要考虑的因素（项目需求，社区支持）
+   - 语言特定用例的例子
 5. 结论
-
-- 关键点回顾
-
-- 鼓励进一步探索
+   - 关键点回顾
+   - 鼓励进一步探索
 
 ## 结论
 
@@ -1475,27 +1301,25 @@ ChatGPT 提供了对查询的即时响应，允许开发者快速掌握新概念
 
 考虑一个你需要对一个整数数组进行排序的场景。ChatGPT 可以提供一个快速示例：
 
+```
 def sort_array(arr):
-
-return sorted(arr)
+    return sorted(arr)
 
 numbers = [5, 2, 9, 1, 5, 6]
-
 sorted_numbers = sort_array(numbers)
-
-print(sorted_numbers)  # 输出: [1, 2, 5, 5, 6, 9]
+print(sorted_numbers)  # 输出: [1, 2, 5, 5, 6, 9]
+```
 
 ### 示例：使用 JavaScript 获取数据
 
 ChatGPT 还可以帮助理解如何使用 JavaScript 从 API 获取数据：
 
+```
 fetch('https://api.example.com/data')
-
-.then(response => response.json())
-
-.then(data => console.log(data))
-
-.catch(error => console.error('Error fetching data:', error));
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Error fetching data:', error));
+```
 
 ## 有效使用 ChatGPT
 
@@ -1511,7 +1335,7 @@ fetch('https://api.example.com/data')
 
 ### 准确性和可靠性
 
-尽管 ChatGPT 非常复杂，但它并非完美无缺。始终对照可信来源验证提供的信息，尤其是在关键应用中。 
+尽管 ChatGPT 非常复杂，但它并非完美无缺。始终对照可信来源验证提供的信息，尤其是在关键应用中。
 
 ### 上下文理解
 
@@ -1531,57 +1355,39 @@ HTML 表格是组织并以结构化格式显示数据的强大工具。当您需
 
 HTML 表格通过`<table>`标签定义。在表格内，您使用`<tr>`标签创建行，使用`<td>`标签创建数据单元格。以下是一个简单的例子：
 
+```
 <table>
-
-<tr>
-
-<td>行 1，单元格 1</td>
-
-<td>行 1，单元格 2</td>
-
-</tr>
-
-<tr>
-
-<td>行 2，单元格 1</td>
-
-<td>行 2，单元格 2</td>
-
-</tr>
-
+  <tr>
+    <td>行 1，单元格 1</td>
+    <td>行 1，单元格 2</td>
+  </tr>
+  <tr>
+    <td>行 2，单元格 1</td>
+    <td>行 2，单元格 2</td>
+  </tr>
 </table>
+```
 
 ## 表头
 
 要为表格单元格定义标题，请使用`<th>`标签而不是`<td>`。此标签通常用于`<thead>`部分，以表示标题行：
 
+```
 <table>
-
-<thead>
-
-<tr>
-
-<th>标题 1</th>
-
-<th>标题 2</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-
-<td>数据 1</td>
-
-<td>数据 2</td>
-
-</tr>
-
-</tbody>
-
+  <thead>
+    <tr>
+      <th>标题 1</th>
+      <th>标题 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>数据 1</td>
+      <td>数据 2</td>
+    </tr>
+  </tbody>
 </table>
+```
 
 ## 增强的表格功能
 
@@ -1589,87 +1395,59 @@ HTML 表格通过`<table>`标签定义。在表格内，您使用`<tr>`标签创
 
 表格可以包含一个标题，它提供了表格内容的简要描述。用于此目的的`<caption>`标签：
 
+```
 <table>
-
-<caption>销售数据</caption>
-
-<tr>
-
-<th>产品</th>
-
-<th>销售额</th>
-
-</tr>
-
-<tr>
-
-<td>产品 A</td>
-
-<td>100</td>
-
-</tr>
-
+  <caption>销售数据</caption>
+  <tr>
+    <th>产品</th>
+    <th>销售额</th>
+  </tr>
+  <tr>
+    <td>产品 A</td>
+    <td>100</td>
+  </tr>
 </table>
+```
 
 ### 跨行和跨列
 
 要跨行或跨列，分别使用`rowspan`或`colspan`属性。这些属性允许单元格跨越多行或多列：
 
+```
 <table>
-
-<tr>
-
-<th colspan="2">合并标题</th>
-
-</tr>
-
-<tr>
-
-<td rowspan="2">跨行单元格</td>
-
-<td>单元格 1</td>
-
-</tr>
-
-<tr>
-
-<td>单元格 2</td>
-
-</tr>
-
+  <tr>
+    <th colspan="2">合并标题</th>
+  </tr>
+  <tr>
+    <td rowspan="2">跨行单元格</td>
+    <td>单元格 1</td>
+  </tr>
+  <tr>
+    <td>单元格 2</td>
+  </tr>
 </table>
+```
 
 ## 表格样式
 
 可以使用 CSS 对表格进行样式化，以改善其外观。常见的样式包括设置边框、更改背景颜色和调整填充。以下是一个基本示例：
 
+```
 <style>
-
-table {
-
-width: 100%;
-
-border-collapse: collapse;
-
-}
-
-th, td {
-
-border: 1px solid black;
-
-padding: 8px;
-
-text-align: left;
-
-}
-
-tr:nth-child(even) {
-
-background-color: #f2f2f2;
-
-}
-
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+  }
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
 </style>
+```
 
 ## 结论
 
@@ -1695,59 +1473,62 @@ HTML 表格是组织和在网页上呈现数据的一种灵活方式。通过理
 
 考虑以下代码片段：
 
+```
 def add(a, b):
-
-return a + b
+    return a + b
 
 result = add(10, 5)
-
 print("结果是:", result)
+```
 
 分析此代码的功能以及为什么它以这种方式结构化。注意函数的使用来封装逻辑，以及参数的传递和返回。
 
 ### 2. 一致性练习与问题解决
 
+
+
+# 定期练习与编程技能提升
+
 定期练习对于掌握编程语言至关重要。在 LeetCode、HackerRank 或 Codewars 等平台上解决问题，以巩固你的理解。
 
 例如，尝试解决一个简单的问题：编写一个函数来检查一个数字是否为偶数。
 
+```
 def is_even(number):
+    return number % 2 == 0
 
-return number % 2 == 0
+print(is_even(4))  # 输出: True
+print(is_even(7))  # 输出: False
+```
 
-print(is_even(4))  # 输出: True
-
-print(is_even(7))  # 输出: False
-
-### 3. 构建项目
+## 构建项目
 
 在构建项目中应用你的技能是学习的一种最佳方式。选择你感兴趣的项目，并需要使用你想要掌握的语言。
 
 以下是一些示例项目想法：
 
-+   一个简单的 Web 应用
+- 一个简单的 Web 应用
+- 命令行工具
+- 一个自动化脚本
 
-+   命令行工具
-
-+   一个自动化脚本
-
-### 4. 代码审查与重构
+## 代码审查与重构
 
 定期审查和重构你的代码以提高其质量。这有助于理解语言的细微差别，并编写更高效的代码。
 
 考虑以下初始代码：
 
+```
 def calculate_discount(price, discount):
-
-return price - (price * discount / 100)
+    return price - (price * discount / 100)
+```
 
 为了清晰性重构它：
 
+```
 def calculate_discount(price, discount_percentage):
-
-discount_amount = price * discount_percentage / 100
-
-return price - discount_amount
+    discount_amount = price * discount_percentage / 100
+    return price - discount_amount
+```
 
 ## 结论
 
@@ -1765,41 +1546,31 @@ return price - discount_amount
 
 ### 示例：在 Visual Studio Code 中使用代码片段
 
-在 Visual Studio Code 中，您可以通过导航到  文件 > 首选项 > 用户片段 ，然后选择适当的语言来创建一个新的代码片段。以下是一个在 JavaScript 中创建 for 循环代码片段的基本示例：
+在 Visual Studio Code 中，您可以通过导航到 `文件 > 首选项 > 用户片段`，然后选择适当的语言来创建一个新的代码片段。以下是一个在 JavaScript 中创建 for 循环代码片段的基本示例：
 
+```
 {
-
-"For Loop": {
-
-"prefix": "forloop",
-
-"body": [
-
-"for (let ${1:i} = 0; ${1:i} < ${2:array}.length; ${1:i}++) {",
-
-"  ${3:// 要执行的代码}",
-
-"}"
-
-],
-
-"description": "基本的 for 循环"
-
+    "For Loop": {
+        "prefix": "forloop",
+        "body": [
+            "for (let ${1:i} = 0; ${1:i} < ${2:array}.length; ${1:i}++) {",
+            "  ${3:// 要执行的代码}",
+            "}"
+        ],
+        "description": "基本的 for 循环"
+    }
 }
+```
 
-}
-
-保存此代码片段后，键入  forloo p  并按  Tab  键将 for 循环模板插入到 JavaScript 文件中。
+保存此代码片段后，键入 `forloop` 并按 `Tab` 键将 for 循环模板插入到 JavaScript 文件中。
 
 ## 使用代码片段的好处
 
 代码片段提供了一些优势：
 
-+   效率：  快速生成样板代码，节省时间和精力。
-
-+   一致性：  在各个项目中保持统一的编码结构和风格。
-
-+   错误减少：  通过使用预验证的代码来降低打字错误和错误的风险。
+- **效率**：快速生成样板代码，节省时间和精力。
+- **一致性**：在各个项目中保持统一的编码结构和风格。
+- **错误减少**：通过使用预验证的代码来降低打字错误和错误的风险。
 
 ## 创建自定义代码片段
 
@@ -1807,13 +1578,10 @@ return price - discount_amount
 
 ### 创建自定义代码片段的步骤
 
-1.  识别项目中重复的代码模式。
-
-1.  使用您的 IDE 的代码片段配置创建代码片段模板。
-
-1.  在代码片段中定义动态值的占位符。
-
-1.  测试代码片段以确保其按预期工作。
+1. 识别项目中重复的代码模式。
+2. 使用您的 IDE 的代码片段配置创建代码片段模板。
+3. 在代码片段中定义动态值的占位符。
+4. 测试代码片段以确保其按预期工作。
 
 ## 结论
 
@@ -1827,25 +1595,25 @@ return price - discount_amount
 
 ## 简历高光的关键要素
 
-### 1. 技能和专长
+### 技能和专长
 
 展示与工作相关的技术和软技能。突出编程语言、工具、框架和方法论的专业能力。
 
-示例：  精通 JavaScript、React 和 Node.js，拥有超过 5 年的全栈开发经验。
+示例：精通 JavaScript、React 和 Node.js，拥有超过 5 年的全栈开发经验。
 
-### 2. 职业经验
+### 职业经验
 
 通过关注展示你能力的成就和责任，总结你的工作历史。使用具体指标来量化你的影响。
 
-示例：开发了一个 RESTful API，通过提高数据检索速度 30%，贡献了 10%的用户满意度提升。
+示例：开发了一个 RESTful API，通过提高数据检索速度 30%，贡献了 10% 的用户满意度提升。
 
-### 3. 成就
+### 成就
 
 包含奖项、认可和显著项目。突出任何领导角色或对成功项目的贡献。
 
 示例：领导一个由 5 名开发者组成的团队，提前交付了关键功能，使项目效率提高了 20%。
 
-### 4. 资格证书和教育
+### 资格证书和教育
 
 列出相关的资格证书和教育，以增强你在该领域的可信度。
 
@@ -1871,9 +1639,9 @@ return price - discount_amount
 
 简历亮点是一个强大的工具，可以帮助你留下深刻的第一次印象。通过关注具体、相关和可量化的成就，你可以有效地向潜在雇主传达你的价值。
 
-从文章中提取关键思想
+# 从文章中提取关键思想
 
-# 理解关键思想提取
+## 理解关键思想提取
 
 关键思想提取涉及从大量文本中识别和隔离最重要的概念。这个过程对于总结文章、改进信息检索和增强自然语言处理（NLP）任务至关重要。
 
@@ -1881,91 +1649,78 @@ return price - discount_amount
 
 通过提取关键思想，开发者可以：
 
-+   提高搜索算法的效率。
-
-+   通过提供简洁的总结来增强用户体验。
-
-+   使数据分析决策过程更加高效。
+- 提高搜索算法的效率。
+- 通过提供简洁的总结来增强用户体验。
+- 使数据分析决策过程更加高效。
 
 ## 关键思想提取的技术
 
 可以采用几种技术从文章中提取关键思想：
 
-### 1. TextRank 算法
+### TextRank 算法
 
 受到 PageRank 算法的启发，TextRank 能够识别文本中最重要的句子。
 
+```
 from gensim.summarization import summarize
 
 text = "您的文章文本内容..."
-
 summary = summarize(text, ratio=0.2)
-
 print(summary)
+```
 
-此代码片段使用 Gensim 的 summarize 函数从文本中提取前 20%的句子。
+此代码片段使用 Gensim 的 `summarize` 函数从文本中提取前 20% 的句子。
 
-### 2. 潜在语义分析（LSA）
+### 潜在语义分析（LSA）
 
 LSA 是自然语言处理中的一种技术，它揭示了文本中的潜在结构。
 
+```
 from sklearn.feature_extraction.text import TfidfVectorizer
-
 from sklearn.decomposition import TruncatedSVD
 
 documents = ["您的文章文本内容..."]
-
 vectorizer = TfidfVectorizer()
-
 X = vectorizer.fit_transform(documents)
 
 lsa = TruncatedSVD(n_components=1)
-
 lsa.fit(X)
 
 terms = vectorizer.get_feature_names_out()
-
 topic_keywords = [terms[i] for i in lsa.components_[0].argsort()[-5:]]
-
 print(topic_keywords)
+```
 
 此示例演示了如何使用 LSA 来识别代表文本核心思想的顶级关键词。
 
-### 3. 命名实体识别（NER）
+### 命名实体识别（NER）
 
 NER 是一种识别和分类文本中关键信息的技巧，如名称、组织机构和地点。
 
+```
 import spacy
 
 nlp = spacy.load("en_core_web_sm")
-
 doc = nlp("您的文章文本...")
-
 entities = [(ent.text, ent.label_) for ent in doc.ents]
-
 print(entities)
+```
 
-使用 Spacy 库，此代码片段从文档中提取命名实体，并将它们分类到预定义的类型，如 PERSON（人物）、ORG（组织）和 GPE（地缘政治实体）。
+使用 Spacy 库，此代码片段从文档中提取命名实体，并将它们分类到预定义的类型，如 `PERSON`（人物）、`ORG`（组织）和 `GPE`（地缘政治实体）。
 
-# 结论
+## 结论
 
 从文章中提取关键思想是 NLP 中的一个关键任务，可以显著提高数据处理和检索系统的有效性。通过采用 TextRank、LSA 和 NER 等算法，开发者可以有效地从大量文本中提炼出关键信息。
 
-使用 ChatGPT 模拟面试
-
 # 使用 ChatGPT 模拟面试
-
-使用 ChatGPT 模拟面试是开发者练习和准备技术面试的有效方式。这种方法利用大型语言模型生成逼真的面试问题和场景，为磨练技能提供了一个有价值的工具。
 
 ## 模拟面试的好处
 
 使用 ChatGPT 模拟面试提供了一些优势：
 
-+   现实场景：ChatGPT 可以模仿现实世界的面试情况，帮助您熟悉可能遇到的问题类型。
-
-+   立即反馈：您可以在回答后立即收到反馈，以便快速调整和学习。
-
-+   便利性：您可以在任何时间、任何地点练习面试，使其成为忙碌日程的灵活选择。
+- **现实场景**：ChatGPT 可以模仿现实世界的面试情况，帮助您熟悉可能遇到的问题类型。
+- **立即反馈**：您可以在回答后立即收到反馈，以便快速调整和学习。
+- **便利性**：您可以在任何时间、任何地点练习面试，使其成为忙碌日程的灵活选择。
 
 ## 设置模拟面试
 
@@ -1973,39 +1728,37 @@ print(entities)
 
 在开始之前，确定您想要关注的领域。这可能包括：
 
-+   数据结构和算法
-
-+   系统设计
-
-+   语言特定问题
+- 数据结构和算法
+- 系统设计
+- 语言特定问题
 
 ### 第 2 步：创建脚本
 
 开发一个包括针对您关注领域的各种问题的脚本。例如：
 
+```
 const questions = [
-
-"解释链表和数组之间的区别。"
-
-"您会如何优化数据库查询？"
-
-"二分搜索的时间复杂度是多少？"
-
-"设计一个 URL 缩短服务的系统。"
-
+    "解释链表和数组之间的区别。",
+    "您会如何优化数据库查询？",
+    "二分搜索的时间复杂度是多少？",
+    "设计一个 URL 缩短服务的系统。"
 ];
+```
 
 ### 第 3 步：参与 ChatGPT
 
 使用与 ChatGPT 集成的平台来模拟面试。您可以从一个简单的提示开始：
 
+```
 const prompt = "模拟一个专注于数据结构和算法的技术面试。";
+```
 
 然后，开始对话：
 
+```
 // 使用假设库的示例
-
 chatGPT.startInterview(prompt, questions);
+```
 
 ## 分析您的回答
 
@@ -2031,21 +1784,17 @@ chatGPT.startInterview(prompt, questions);
 
 在应用程序中实现语音输入提供了几个优点：
 
-+   效率：语音输入可能比打字更快，尤其是在处理长文本或复杂命令时。
-
-+   可访问性：它为有身体残疾的用户提供了一种替代的输入方法。
-
-+   便利性：允许多任务处理和无手操作。
+- **效率**：语音输入可能比打字更快，尤其是在处理长文本或复杂命令时。
+- **可访问性**：它为有身体残疾的用户提供了一种替代的输入方法。
+- **便利性**：允许多任务处理和无手操作。
 
 ### 用例
 
 语音输入被用于各种应用中，包括：
 
-+   虚拟助手如 Siri、Alexa 和 Google Assistant。
-
-+   语音控制的智能家居设备。
-
-+   车辆中的免提导航系统。
+- 虚拟助手如 Siri、Alexa 和 Google Assistant。
+- 语音控制的智能家居设备。
+- 车辆中的免提导航系统。
 
 ## 在应用程序中实现语音输入
 
@@ -2055,37 +1804,27 @@ chatGPT.startInterview(prompt, questions);
 
 几个 API 可以促进语音识别：
 
-+   Google Web Speech API：适用于浏览器应用程序的基于 Web 的 API。
-
-+   Microsoft Azure 语音服务：提供强大的基于云的语音识别。
-
-+   IBM Watson 语音到文本：提供全面的语音分析功能。
+- Google Web Speech API：适用于浏览器应用程序的基于 Web 的 API。
+- Microsoft Azure 语音服务：提供强大的基于云的语音识别。
+- IBM Watson 语音到文本：提供全面的语音分析功能。
 
 ### 第 2 步：集成 API
 
 将您选择的 API 集成到您的应用程序中。以下是一个使用 Google Web Speech API 的简单示例：
 
+```
 if ('webkitSpeechRecognition' in window) {
-
-const recognition = new webkitSpeechRecognition();
-
-recognition.lang = 'en-US';
-
-recognition.onresult = function(event) {
-
-const transcript = event.results[0][0].transcript;
-
-console.log('语音输入:', transcript);
-
-};
-
-recognition.start();
-
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = 'en-US';
+    recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        console.log('语音输入:', transcript);
+    };
+    recognition.start();
 } else {
-
-console.log('不支持语音识别');
-
+    console.log('不支持语音识别');
 }
+```
 
 ### 第 3 步：处理语音命令
 
@@ -2095,19 +1834,17 @@ console.log('不支持语音识别');
 
 在实现语音输入时，请考虑以下挑战：
 
-+   准确性：语音识别的准确性可能受到口音、背景噪音和发音的影响。
-
-+   隐私：确保用户数据得到安全处理，尤其是在处理语音数据时。
-
-+   上下文：正确执行复杂命令需要理解上下文。
+- **准确性**：语音识别的准确性可能受到口音、背景噪音和发音的影响。
+- **隐私**：确保用户数据得到安全处理，尤其是在处理语音数据时。
+- **上下文**：正确执行复杂命令需要理解上下文。
 
 ## 结论
 
 语音输入技术可以通过提供更快、更直观的方式与应用程序交互来显著增强用户体验。通过仔细选择合适的工具并解决潜在挑战，开发者可以有效地将语音输入集成到他们的应用程序中，提高功能和用户体验。
 
-收藏有用的聊天会话
+# 收藏有用的聊天会话
 
-# 理解聊天应用中的收藏功能
+## 理解聊天应用中的收藏功能
 
 在现代聊天应用中，收藏功能允许用户保存重要的消息以便轻松检索。此功能通过允许快速访问关键信息来增强用户体验。在本章中，我们将探讨如何在聊天应用中实现收藏功能，重点关注高效的数据结构和实用的编码示例。
 
@@ -2115,9 +1852,8 @@ console.log('不支持语音识别');
 
 选择合适的数据结构对于高效的收藏至关重要。通常，列表或集合用于存储收藏引用。选择取决于对顺序和唯一性的需求：
 
-+   列表：当收藏顺序重要时使用。
-
-+   集合：当唯一性至关重要而顺序不重要时使用。
+- **列表**：当收藏顺序重要时使用。
+- **集合**：当唯一性至关重要而顺序不重要时使用。
 
 在大多数情况下，消息 ID 的列表就足够了，允许用户按照添加的顺序保持他们的收藏有序。
 
@@ -2129,7 +1865,9 @@ console.log('不支持语音识别');
 
 后端服务应提供添加和检索收藏的端点。以下是一个使用 Python 和 Flask 的基本示例：
 
+```
 from flask import Flask, request, jsonify
+```
 
 在此示例中，收藏存储在字典中，每个用户都有一个他们收藏的消息 ID 列表。
 
@@ -2139,7 +1877,11 @@ from flask import Flask, request, jsonify
 
 例如，使用 JavaScript fetch API：
 
+```
 function bookmarkMessage(userId, messageId) {
+    // 实现收藏逻辑
+}
+```
 
 ## 结论
 
@@ -2161,37 +1903,37 @@ function bookmarkMessage(userId, messageId) {
 
 在编写提示时，清晰和具体至关重要。含糊的提示可能导致无关或令人困惑的输出。考虑以下示例：
 
+```
 // 含糊的提示
-
 "告诉我关于编程的事情。"
 
 // 特定提示
-
 "解释面向对象编程中多态的概念。"
+```
 
 ### 提供上下文
 
 添加上下文有助于模型理解请求的背景或范围。这可以通过在提示中包含额外信息或约束来实现：
 
+```
 // 无上下文
-
 "列出流行的库。"
 
 // 有上下文
-
 "列出用于构建前端应用的流行 JavaScript 库。"
+```
 
 ### 使用示例
 
 示例可以提供关于输出所需格式或内容的指导。当模型看到示例时，它可以更好地调整其响应以匹配模式：
 
+```
 // 无示例
-
 "生成一个水果列表。"
 
 // 有示例
-
 "生成一个水果列表。例如：苹果，香蕉，樱桃。"
+```
 
 ## 高级技巧
 

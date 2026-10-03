@@ -1,3 +1,4 @@
+
 # 来自文字的 AI 图像编辑！Imagic 解释道
 
 > 原文：<https://pub.towardsai.net/ai-image-editing-from-text-imagic-explained-4f7061058006?source=collection_archive---------1----------------------->
@@ -46,7 +47,7 @@ Imagic 采用这种基于扩散的模型，能够从中提取文本并生成图�
 
 Imagic 微调过程概述。图片来自[纸](https://arxiv.org/pdf/2210.09276.pdf)。
 
-因此，首先(上图，左图)，我们必须对文本和初始图像进行编码，以便我们的 Imagen 模型能够理解它。完成后，我们优化我们的文本编码或文本嵌入，以更好地适应我们的初始图像。基本上，采用我们的文本表示，并为我们的初始图像优化它，称为 e_opt，以确保它理解，在这个例子中，我们希望生成具有相似外观的鸟和背景的同类图像。
+因此，首先(上图，左图)，我们必须对文本和初始图像进行编码，以便我们的 Imagen 模型能够理解它。完成后，我们优化我们的文本编码或文本嵌入，以更好地适应我们的初始图像。基本上，采用我们的文本表示，并为我们的初始图像优化它，称为 `e_opt`，以确保它理解，在这个例子中，我们希望生成具有相似外观的鸟和背景的同类图像。
 
 然后，我们用预先训练好的图像生成器对其进行微调。这意味着我们将重新训练 Imagen 模型，保持我们刚刚生成的优化文本嵌入不变。因此，这两个步骤用于通过冻结两者中的一个并使另一个更接近来使文本嵌入更接近图像嵌入，这将确保我们针对文本和初始图像两者(a 和 b，上图)进行优化，而不仅仅是两者中的一个。
 
@@ -60,7 +61,7 @@ Imagic 微调过程概述。图片来自[纸](https://arxiv.org/pdf/2210.09276.p
 
 ![](img/44e11cc0c71aa05d80e980c1abae656c.png)
 
-向 e_target(我们的文本嵌入)前进 n 步。
+向 `e_target`(我们的文本嵌入)前进 n 步。
 
 瞧！
 
@@ -81,5 +82,7 @@ Imagic 微调过程概述。图片来自[纸](https://arxiv.org/pdf/2210.09276.p
 ## 参考
 
 阅读全文:【https://www.louisbouchard.ai/imagic/】
+
 卡瓦尔，b .，扎达，s .，朗，o .，托夫，o .，常，h .，德克，t .，莫塞里，I .，伊拉尼，m .，2022。基于文本的真实图像编辑与扩散模型。arXiv 预印本 arXiv:2210.09276。
+
 配合稳定扩散使用:[https://github . com/Justin pinkney/Stable-Diffusion/blob/main/notebooks/imagic . ipynb](https://github.com/justinpinkney/stable-diffusion/blob/main/notebooks/imagic.ipynb)我的简讯(每周向您的邮件解释的新 AI 应用！):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)

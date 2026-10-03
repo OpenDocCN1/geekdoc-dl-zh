@@ -1,11 +1,13 @@
+
+
 # JavaScript 和 Node.js 语音转文本
 
 > 原文：<https://www.assemblyai.com/blog/getting-started-with-speech-to-text-transcriptions-with-assemblyai-javascript-and-node-js/>
 
-开始使用一项新技术可能会令人望而生畏，但我们将使用 node.js 分解语音到文本的转录，使之变得更容易！
+开始使用一项新技术可能会令人望而生畏，但我们将使用 `node.js` 分解语音到文本的转录，使之变得更容易！
 
-本帖我们就做一个基本的 node.js [命令行界面 app](https://en.wikipedia.org/wiki/Command-line_interface?undefined) (常缩写为 CLI app)。我们首先将一个音频记录的 URL 作为一个 [*参数*](https://en.wikipedia.org/wiki/Command-line_interface#Arguments) 传递给一个上传函数。第二个函数将发送一个 [HTTP 请求](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_message)到 AssemblyAI 语音到文本转录 API。
-‍
+本帖我们就做一个基本的 `node.js` [命令行界面 app](https://en.wikipedia.org/wiki/Command-line_interface?undefined) (常缩写为 CLI app)。我们首先将一个音频记录的 URL 作为一个 [*参数*](https://en.wikipedia.org/wiki/Command-line_interface#Arguments) 传递给一个上传函数。第二个函数将发送一个 [HTTP 请求](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_message)到 AssemblyAI 语音到文本转录 API。
+
 然后，我们将在命令行上打印 AssemblyAI 的响应以及我们转录的 ID。接下来，我们将把转录 ID 作为参数传递给第二个函数，该函数将获取我们的转录并将其打印到屏幕上！
 
 ![](img/6636e9678e8b3b161e62edb42f7c6570.png)
@@ -14,13 +16,13 @@
 
 *   一个免费的 [AssemblyAI 账户](https://app.assemblyai.com/signup)
 *   一个代码编辑器，比如 [VS 代码](https://code.visualstudio.com/?undefined)
-*   ‍ [Node.js](https://nodejs.org/?undefined) 和 [npm](https://www.npmjs.com/?undefined)
+*   [Node.js](https://nodejs.org/?undefined) 和 [npm](https://www.npmjs.com/?undefined)
 
 如果你想看完整的代码项目，可以从这个 [GitHub 库](https://github.com/AssemblyAI/nodejs-getting-started-stt?undefined)获得。
 
 ## 获得您的开发环境设置
 
-使用您最喜欢的命令行程序，如终端或 Powershell，在您的计算机上创建一个新目录。我已经调用了我的目录`transcribe`。导航到它并初始化一个新的 Node.js 项目:
+使用您最喜欢的命令行程序，如终端或 Powershell，在您的计算机上创建一个新目录。我已经调用了我的目录`transcribe`。导航到它并初始化一个新的 `Node.js` 项目：
 
 ```py
 mkdir transcribe
@@ -28,9 +30,9 @@ cd transcribe
 npm init -y
 ```
 
-在新的`transcribe`目录中创建三个新文件:
+在新的`transcribe`目录中创建三个新文件：
 
-‍ *如果使用 Windows:*
+*如果使用 Windows:*
 
 ```py
 New-Item upload.js, download.js, .env
@@ -42,13 +44,13 @@ New-Item upload.js, download.js, .env
 touch upload.js && touch download.js && touch .env
 ```
 
-如果您还没有安装它，我们将需要节点包`dotenv`来管理我们的 AssemblyAI API 密钥。您可以使用以下命令安装它:
+如果您还没有安装它，我们将需要节点包`dotenv`来管理我们的 AssemblyAI API 密钥。您可以使用以下命令安装它：
 
 ```py
 npm i dotenv --save
 ```
 
-我们还将使用 [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch?undefined) 来进行 REST 调用，所以请确保也安装它:
+我们还将使用 [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch?undefined) 来进行 REST 调用，所以请确保也安装它：
 
 ```py
 npm i node-fetch --save
@@ -70,7 +72,7 @@ ASSEMBLYAI_API_KEY = "YOUR_API_KEY"
 
 开始之前，将`"type": "module"`添加到您的`package.json`文件中。这将允许您使用 ES 模块，这是我们这个项目所需要的。
 
-在您的代码编辑器中打开我们之前创建的`upload.js`。将以下代码复制并粘贴到该文件中:
+在您的代码编辑器中打开我们之前创建的`upload.js`。将以下代码复制并粘贴到该文件中：
 
 ```py
 import 'dotenv/config';
@@ -130,7 +132,7 @@ fetch(url, params)
 
 `fetch`支持[承诺](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise?undefined)，因此我们将发出请求并使用`then`关键字从响应中提取返回的数据，在命令行中显示完整的 JSON 响应和转录 ID。我们将使用`catch`关键字在出错的情况下显示错误。
 
-整个 upload.js 文件应该如下所示:
+整个 `upload.js` 文件应该如下所示：
 
 ```py
 import 'dotenv/config';
@@ -239,7 +241,7 @@ fetch(url, params)
   });
 ```
 
-整个`download.js`文件应该如下:
+整个`download.js`文件应该如下：
 
 ```py
 import 'dotenv/config';
@@ -285,7 +287,7 @@ fetch(url, params)
 
 是时候测试一下了！
 
-在命令行中，使用从命令行中的 upload 函数返回的转录 ID，编写以下代码并按 enter 键
+在命令行中，使用从命令行中的 `upload` 函数返回的转录 ID，编写以下代码并按 enter 键：
 
 ```py
 node download.js TRANSCRIPTION_ID 
@@ -296,3 +298,4 @@ node download.js TRANSCRIPTION_ID
 ## 接下来呢？
 
 您已经成功地编写了一个命令行应用程序，将一个音频文件 URL 上传到 AssemblyAI，然后下载完成的转录并将其打印在屏幕上。
+

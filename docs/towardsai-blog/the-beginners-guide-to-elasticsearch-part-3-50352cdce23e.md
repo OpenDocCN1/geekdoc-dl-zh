@@ -1,3 +1,4 @@
+
 # 弹性搜索初学者指南——第三部分
 
 > 原文：<https://pub.towardsai.net/the-beginners-guide-to-elasticsearch-part-3-50352cdce23e?source=collection_archive---------4----------------------->
@@ -28,7 +29,7 @@
 
 作者图片
 
-*   转到你最喜欢的浏览器，粘贴这个`[http://localhost:9200](http://localhost:9200)`，然后点击回车。如果你看到这条信息，它确认 Elasticsearch 开始运行。
+*   转到你最喜欢的浏览器，粘贴这个`http://localhost:9200`，然后点击回车。如果你看到这条信息，它确认 Elasticsearch 开始运行。
 
 ![](img/d74b9e93ac36e53c79a3886f7e397542.png)
 
@@ -44,26 +45,27 @@
 
 作者图片
 
-*   [可选]在编辑器中打开 config/kibana.yml。设置`elasticsearch.hosts`指向您的 Elasticsearch 实例。如果我们在同一台机器上使用默认实例来尝试，您可以跳过这一步。
-*   现在，打开命令提示符并运行`bin\kibana.bat`。等待，直到您在命令提示符上看到消息`[info][server][Kibana][http] http server running at [http://localhost:5601](http://localhost:5601)`。
+*   [可选]在编辑器中打开`config/kibana.yml`。设置`elasticsearch.hosts`指向您的 Elasticsearch 实例。如果我们在同一台机器上使用默认实例来尝试，您可以跳过这一步。
+
+*   现在，打开命令提示符并运行`bin\kibana.bat`。等待，直到您在命令提示符上看到消息`[info][server][Kibana][http] http server running at [http://localhost:5601]`。
 
 ![](img/c7ceac7a86aa433482b4e070afb0c998.png)
 
 作者图片
 
-*   转到浏览并粘贴这个`[http://localhost:5](http://localhost:9200)601`并点击回车。如果 Kibana 启动并运行，您应该会看到 Kibana 仪表板。
+*   转到浏览并粘贴这个`http://localhost:5601`并点击回车。如果 Kibana 启动并运行，您应该会看到 Kibana 仪表板。
 
 ![](img/4ca3eb0a45b5dab3a636cc6dc0dcd3cd.png)
 
 作者图片
 
-> **注意:**第一次设置 Kibana 时，您可能会遇到错误“”。如果您遇到这个错误，请打开另一个命令提示符并运行这个命令:`curl -X DELETE [http://localhost:9200/.kibana*](http://localhost:9200/.kibana*)`
+> **注意:**第一次设置 Kibana 时，您可能会遇到错误“”。如果您遇到这个错误，请打开另一个命令提示符并运行这个命令:`curl -X DELETE http://localhost:9200/.kibana*`
 
 现在 Elasticsearch 和 Kibana 都已经开始运行了。让我们快速索引一些记录并确认。如果您不理解这些命令
 
 > **注意**:如果你试图通过不同的方法安装/设置 Elasticsearch 和 Kibana，你可以在这里查看步骤[。](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup.html)
 
-**基巴纳控制台:**要访问基巴纳控制台与 Elasticsearch 交互，请从基巴纳仪表板(`[http://localhost:5](http://localhost:9200)601`)转到`Manage and Administer the Elastic Stack`部分，然后点击`console`，这将打开以下屏幕:
+**基巴纳控制台:**要访问基巴纳控制台与 Elasticsearch 交互，请从基巴纳仪表板(`http://localhost:5601`)转到`Manage and Administer the Elastic Stack`部分，然后点击`console`，这将打开以下屏幕:
 
 ![](img/37bf4de3414ffaa656bf4df20272bed4.png)
 

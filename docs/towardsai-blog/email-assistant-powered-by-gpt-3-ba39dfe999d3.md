@@ -1,10 +1,11 @@
+
 # 由 GPT-3 支持的电子邮件助手
 
 > 原文：<https://pub.towardsai.net/email-assistant-powered-by-gpt-3-ba39dfe999d3?source=collection_archive---------0----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
-## *OpenAI 最近发布了他们语言模型的新继任者，GPT-3，这是迄今为止最大的训练模型，有 1750 亿个参数。*
+*OpenAI 最近发布了他们语言模型的新继任者，GPT-3，这是迄今为止最大的训练模型，有 1750 亿个参数。*
 
 ![](img/f88c0621d0d62dec5b8e7bec64cf33ca.png)
 
@@ -65,6 +66,7 @@ API 的设计方式是，一旦你给它提供 apt 文本提示，它将在 Open
 因此，我基于两个主要组件创建了 ***培训提示*** 。快速设计是启动 GPT-3 模型以给出有利响应的最重要的过程。我的即时设计流程的两个主要组成部分如下:
 
 *   主题:告诉助理邮件内容的一行程序。
+
 *   **描述:**用最少的相关信息，用一两句话来描述邮件的主要目的。
 
 ![](img/f74958f8a8e94d57578f8c1e7b7bad6e.png)
@@ -86,7 +88,9 @@ GPT-3 将重新定义我们看待技术的方式，我们与设备通信的方�
 ## 参考
 
 1.  [https://en.wikipedia.org/wiki/GPT-3](https://en.wikipedia.org/wiki/GPT-3)
+
 2.  [https://openai.com/blog/openai-api](https://openai.com/blog/openai-api/)
+
 3.  [https://Twitter . com/Geoffrey hint on/status/1270814602931187715](https://twitter.com/geoffreyhinton/status/1270814602931187715)
 
 如果你想了解更多，或者想让我写更多关于这个主题的东西，请随时联系我们。

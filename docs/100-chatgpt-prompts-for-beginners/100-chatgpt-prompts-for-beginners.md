@@ -21,11 +21,9 @@
 
 有效的提示可以导致：
 
-+   从 AI 模型获得更准确和相关的响应。
-
-+   提高获取所需输出的效率。
-
-+   更好地控制 AI 驱动应用程序的行为。
++ 从 AI 模型获得更准确和相关的响应。
++ 提高获取所需输出的效率。
++ 更好地控制 AI 驱动应用程序的行为。
 
 ## 基本提示技巧
 
@@ -73,9 +71,9 @@
 
 掌握提示的基本技巧对于使用 AI 模型的中间开发者至关重要。通过利用具体、上下文丰富且经过充分测试的提示，你可以提高 AI 驱动应用程序的性能和可靠性。
 
-为 AI 模型编写清晰的提示
+# 为 AI 模型编写清晰的提示
 
-# 理解清晰提示的重要性
+## 理解清晰提示的重要性
 
 写出清晰的提示对于从 AI 模型中获得准确和相关的响应至关重要。这涉及到制作具体、无歧义且上下文适当的提示。
 
@@ -83,11 +81,9 @@
 
 要编写有效的提示，请遵循以下关键原则：
 
-+   清晰性：使用简单直接的语言。
-
-+   明确性：明确说明你需要了解或实现的内容。
-
-+   背景：提供足够的信息。
++ 清晰性：使用简单直接的语言。
++ 明确性：明确说明你需要了解或实现的内容。
++ 背景：提供足够的信息。
 
 ### 清晰与不清晰提示的示例
 
@@ -105,11 +101,9 @@
 
 一个结构良好的提示通常包括：
 
-1.  目标：明确陈述主要目标。
-
-1.  详细信息：指定任何约束或附加信息。
-
-1.  格式：如有必要，指出所需的响应格式。
+1. 目标：明确陈述主要目标。
+2. 详细信息：指定任何约束或附加信息。
+3. 格式：如有必要，指出所需的响应格式。
 
 ### 结构良好的提示示例
 
@@ -131,11 +125,9 @@
 
 在制作提示后，测试它以确保它能引发所需响应。通过以下方式改进提示：
 
-+   检查响应是否符合你的目标。
-
-+   根据响应的特定性和清晰度调整提示。
-
-+   迭代直到提示始终产生有用的答案。
++ 检查响应是否符合你的目标。
++ 根据响应的特定性和清晰度调整提示。
++ 迭代直到提示始终产生有用的答案。
 
 # 结论
 
@@ -153,13 +145,10 @@
 
 在每日规划中使用提示有助于：
 
-+   有效优先化任务
-
-+   保持对每日目标的清晰关注
-
-+   确保工作负载平衡
-
-+   跟踪进度和成就
++ 有效优先化任务
++ 保持对每日目标的清晰关注
++ 确保工作负载平衡
++ 跟踪进度和成就
 
 ## 在每日规划中实施提示
 
@@ -169,41 +158,33 @@
 
 首先为当天定义具体的目标。考虑使用以下提示：
 
-+   今天最重要的任务是什么？
-
-+   哪些任务与我的周目标一致？
-
-+   我今天能做些什么来推进我的当前项目？
++ 今天最重要的任务是什么？
++ 哪些任务与我的周目标一致？
++ 我今天能做些什么来推进我的当前项目？
 
 ### 第 2 步：识别关键任务
 
 识别当天至关重要的任务。使用以下提示：
 
-+   哪些任务具有最高优先级？
-
-+   今天有什么截止日期需要遵守？
-
-+   哪些任务需要与同事协作？
++ 哪些任务具有最高优先级？
++ 今天有什么截止日期需要遵守？
++ 哪些任务需要与同事协作？
 
 ### 第 3 步：为每个任务分配时间
 
 估计每个任务所需的时间并根据时间分配你的时间。考虑以下提示：
 
-+   我应该为每项任务分配多少时间？
-
-+   每项任务的最佳工作时间是什么？
-
-+   我是否有足够的时间缓冲来应对意外挑战？
++ 我应该为每项任务分配多少时间？
++ 每项任务的最佳工作时间是什么？
++ 我是否有足够的时间缓冲来应对意外挑战？
 
 ### 第 4 步：审查和调整
 
 在一天结束时，回顾你的进度并根据需要调整计划。使用以下提示：
 
-+   我今天完成了什么？
-
-+   哪些任务未完成，原因是什么？
-
-+   我如何调整明天的计划以提高生产力？
++ 我今天完成了什么？
++ 哪些任务未完成，原因是什么？
++ 我如何调整明天的计划以提高生产力？
 
 ## 结论
 
@@ -227,27 +208,20 @@
 
 考虑以下示例：
 
+```
 function createCounter() {
-
-let count = 0;
-
-return function() {
-
-count++;
-
-return count;
-
-};
-
+  let count = 0;
+  return function() {
+    count++;
+    return count;
+  };
 }
-
 const counter = createCounter();
-
 console.log(counter()); // 输出: 1
-
 console.log(counter()); // 输出: 2
+```
 
-在此示例中，由 createCounter 返回的内层函数形成一个闭包。它可以访问外部函数的变量 count，并且每次被调用时都可以修改它。
+在此示例中，由`createCounter`返回的内层函数形成一个闭包。它可以访问外部函数的变量`count`，并且每次被调用时都可以修改它。
 
 ## 闭包的常见用例
 
@@ -255,63 +229,47 @@ console.log(counter()); // 输出: 2
 
 闭包允许封装数据，为变量提供隐私。这可以用于创建具有私有状态的模块或对象。
 
+```
 function createPerson(name) {
-
-return {
-
-getName: function() {
-
-return name;
-
+  return {
+    getName: function() {
+      return name;
+    }
+  };
 }
-
-};
-
-}
-
 const person = createPerson('Alice');
-
 console.log(person.getName()); // 输出: Alice
+```
 
 ### 函数工厂
 
 闭包也可以用于创建函数工厂，这些函数返回具有特定行为的其他函数。
 
+```
 function multiplier(factor) {
-
-return function(number) {
-
-return number * factor;
-
-};
-
+  return function(number) {
+    return number * factor;
+  };
 }
-
 const double = multiplier(2);
-
 console.log(double(5)); // 输出: 10
+```
 
 ### 维护异步操作中的状态
 
 闭包在异步编程中特别有用，它们可以在异步调用之间维护状态。
 
+```
 function asyncOperation() {
-
-let state = 'initial';
-
-setTimeout(() => {
-
-state = 'completed';
-
-console.log('State:', state);
-
-}, 1000);
-
+  let state = 'initial';
+  setTimeout(() => {
+    state = 'completed';
+    console.log('State:', state);
+  }, 1000);
 }
-
 asyncOperation();
-
 // 1 秒后的输出：状态：completed
+```
 
 ## 结论
 
@@ -333,19 +291,38 @@ asyncOperation();
 
 思维导图是一种视觉化的头脑风暴技术，它涉及创建一个图表来表示从中心概念分支出来的想法。
 
-function createMindMap(center, branches) { const mindMap = {}; mindMap[center] = branches; return mindMap; } const myMindMap = createMindMap('项目', ['特性 1', '特性 2', '特性 3']); console.log(myMindMap);
+```
+function createMindMap(center, branches) { const mindMap = {}; mindMap[center] = branches; return mindMap; }
+const myMindMap = createMindMap('项目', ['特性 1', '特性 2', '特性 3']);
+console.log(myMindMap);
+```
 
 ### SWOT 分析
 
 SWOT 分析是一种结构化规划方法，评估与项目或商业冒险相关的优势、劣势、机会和威胁。
 
-const swotAnalysis = { strengths: ['强大的团队', '创新的产品'], weaknesses: ['预算有限', '时间紧迫'], opportunities: ['市场增长', '合作伙伴潜力'], threats: ['竞争', '监管变化'] }; console.log(swotAnalysis);
+```
+const swotAnalysis = {
+  strengths: ['强大的团队', '创新的产品'],
+  weaknesses: ['预算有限', '时间紧迫'],
+  opportunities: ['市场增长', '合作伙伴潜力'],
+  threats: ['竞争', '监管变化']
+};
+console.log(swotAnalysis);
+```
 
 ### SCAMPER 技术
 
 SCAMPER 技术通过七个提示鼓励重新思考现有想法：替代、组合、适应、修改、另作他用、消除和反转。
 
-function applySCAMPER(idea) { const scamperPrompts = ['替代', '组合', '适应', '修改', '另作他用', '消除', '反转']; return scamperPrompts.map(prompt => `${prompt}: 我们如何${prompt.toLowerCase()} "${idea}"?`); } const ideas = applySCAMPER('用户注册流程'); console.log(ideas);
+```
+function applySCAMPER(idea) {
+  const scamperPrompts = ['替代', '组合', '适应', '修改', '另作他用', '消除', '反转'];
+  return scamperPrompts.map(prompt => `${prompt}: 我们如何${prompt.toLowerCase()} "${idea}"?`);
+}
+const ideas = applySCAMPER('用户注册流程');
+console.log(ideas);
+```
 
 ## 促进成功的头脑风暴会议
 
@@ -369,8 +346,6 @@ function applySCAMPER(idea) { const scamperPrompts = ['替代', '组合', '适�
 
 头脑风暴是软件开发中创新和解决问题的关键工具。通过采用结构化技术和培养协作环境，团队可以产生有价值的见解和创造性的解决方案，以应对复杂挑战。
 
-开发者电子邮件草稿
-
 # 开发者电子邮件草稿
 
 ## 电子邮件草稿简介
@@ -381,13 +356,10 @@ function applySCAMPER(idea) { const scamperPrompts = ['替代', '组合', '适�
 
 一封电子邮件通常包含几个关键组成部分：
 
-+   主题行：电子邮件内容的简要总结。
-
-+   问候：礼貌的开启语，针对收件人。
-
-+   正文：电子邮件的主要内容，详细说明目的和必要信息。
-
-+   结尾：礼貌的结束语后跟签名。
++ 主题行：电子邮件内容的简要总结。
++ 问候：礼貌的开启语，针对收件人。
++ 正文：电子邮件的主要内容，详细说明目的和必要信息。
++ 结尾：礼貌的结束语后跟签名。
 
 ## 构建主题行
 
@@ -395,9 +367,8 @@ function applySCAMPER(idea) { const scamperPrompts = ['替代', '组合', '适�
 
 例子：
 
-+   会议请求：阿尔法项目讨论
-
-+   特征 XYZ 的代码审查反馈
++ 会议请求：阿尔法项目讨论
++ 特征 XYZ 的代码审查反馈
 
 ## 编写邮件正文
 
@@ -429,19 +400,14 @@ Best regards,
 
 ## 最佳实践
 
-+   简洁：保持您的邮件简短并切中要点。
-
-+   使用正确的语法：确保您的邮件没有语法错误和拼写错误。
-
-+   尊重：在整个邮件中保持礼貌和专业的语气。
-
-+   发送前检查：在发送邮件之前，请仔细检查邮件的清晰度和正确性。
++ 简洁：保持您的邮件简短并切中要点。
++ 使用正确的语法：确保您的邮件没有语法错误和拼写错误。
++ 尊重：在整个邮件中保持礼貌和专业的语气。
++ 发送前检查：在发送邮件之前，请仔细检查邮件的清晰度和正确性。
 
 ## 结论
 
 掌握邮件草拟是开发人员的一项基本技能。一个结构良好的邮件不仅反映了专业性，而且有助于技术团队内部的有效沟通。通过遵循提供的指南和示例，您可以显著提高您的邮件写作能力。
-
-异步 JavaScript：理解 Promise
 
 # 异步 JavaScript：理解 Promise
 
@@ -453,91 +419,64 @@ Best regards,
 
 Promise 是一个表示异步操作最终完成或失败的对象。它有三个状态：
 
-+   Pending : 初始状态，既未完成也未拒绝。
-
-+   Fulfilled : 操作成功完成。
-
-+   Rejected : 操作失败。
++ Pending : 初始状态，既未完成也未拒绝。
++ Fulfilled : 操作成功完成。
++ Rejected : 操作失败。
 
 ## 创建 Promise
 
-您可以使用 `new Promise()` 构造函数创建一个 Promise，它接受一个带有两个参数的函数：`resolve` 和 `reject`。
+您可以使用`new Promise()`构造函数创建一个 Promise，它接受一个带有两个参数的函数：`resolve`和`reject`。
 
+```
 const myPromise = new Promise((resolve, reject) => {
-
-let success = true;
-
-if (success) {
-
-resolve('Operation was successful!');
-
-} else {
-
-reject('Operation failed.');
-
-}
-
+  let success = true;
+  if (success) {
+    resolve('Operation was successful!');
+  } else {
+    reject('Operation failed.');
+  }
 });
+```
 
 ### 处理 Promise
 
-要处理 Promise 的结果，您可以使用 `then()` 和 `catch()` 方法。
+要处理 Promise 的结果，您可以使用`then()`和`catch()`方法。
 
+```
 myPromise.then(response => {
-
-console.log(response); // 'Operation was successful!'
-
+  console.log(response); // 'Operation was successful!'
 }).catch(error => {
-
-console.error(error); // 'Operation failed.'
-
+  console.error(error); // 'Operation failed.'
 });
+```
 
 ## 连接 Promise
 
 Promise 的一个强大功能是能够将它们连接起来，允许进行顺序异步操作：
 
+```
 function firstTask() {
-
-return new Promise((resolve, reject) => {
-
-resolve('First task complete.');
-
-});
-
+  return new Promise((resolve, reject) => {
+    resolve('First task complete.');
+  });
 }
-
 function secondTask() {
-
-return new Promise((resolve, reject) => {
-
-resolve('Second task complete.');
-
-});
-
+  return new Promise((resolve, reject) => {
+    resolve('Second task complete.');
+  });
 }
-
 firstTask()
-
-.then(response => {
-
-console.log(response);
-
-return secondTask();
-
-})
-
-.then(response => {
-
-console.log(response);
-
-})
-
-.catch(error => {
-
-console.error(error);
-
-});
+  .then(response => {
+    console.log(response);
+    return secondTask();
+  })
+  .then(response => {
+    console.log(response);
+  })
+  .catch(error => {
+    console.error(error);
+  });
+```
 
 ## 结论
 
@@ -557,25 +496,18 @@ Promises 提供了一种强大的方式来处理异步操作，与回调相比�
 
 考虑以下示例，其中使用闭包创建了一个简单的计数器：
 
+```
 function createCounter() {
-
-let count = 0;
-
-return function() {
-
-count++;
-
-return count;
-
-});
-
+  let count = 0;
+  return function() {
+    count++;
+    return count;
+  });
 }
-
 const counter = createCounter();
-
 console.log(counter()); // 输出: 1
-
 console.log(counter()); // 输出: 2
+```
 
 ## 闭包的实际应用
 
@@ -583,281 +515,13 @@ console.log(counter()); // 输出: 2
 
 闭包可以用来封装数据，允许你创建外部函数作用域之外无法访问的私有变量：
 
+```
 function createSecretHolder(secret) {
+  return {
+    getSecret: function() {
+```
 
-return {
 
-getSecret: function() {
-
-return secret;
-
-},
-
-setSecret: function(newSecret) {
-
-secret = newSecret;
-
-}
-
-});
-
-}
-
-const mySecret = createSecretHolder('mySecret');
-
-console.log(mySecret.getSecret()); // 输出: 'mySecret'
-
-mySecret.setSecret('newSecret');
-
-console.log(mySecret.getSecret()); // 输出: 'newSecret'
-
-### 函数工厂
-
-闭包可以用来创建函数工厂，根据预定义的配置生成专门的函数：
-
-function multiplier(factor) {
-
-return function(number) {
-
-return number * factor;
-
-};
-
-}
-
-const double = multiplier(2);
-
-console.log(double(5)); // 输出: 10
-
-## 闭包的常见陷阱
-
-尽管闭包功能强大，但如果使用不当，可能会导致意想不到的后果。一个常见的陷阱是不小心保留了对引用的引用，导致内存使用增加或在循环中产生意外的行为。
-
-### 循环中的闭包陷阱示例
-
-考虑以下示例，其中在循环中错误地使用了闭包：
-
-for (var i = 0; i < 3; i++) {
-
-setTimeout(function() {
-
-console.log(i);
-
-}, 1000);
-
-}
-
-// 输出: 3, 3, 3（而不是 0, 1, 2）
-
-为了解决这个问题，请使用`let`而不是`var`，或者创建一个 IIFE（立即调用的函数表达式）来捕获`i`的当前值。
-
-## 结论
-
-闭包是 JavaScript 的一个重要部分，它提供了强大的数据封装和函数创建能力。理解闭包的工作原理以及如何有效地使用它们对于编写高效且可维护的 JavaScript 代码至关重要。
-
-JavaScript 中的有效错误处理
-
-# JavaScript 中的有效错误处理
-
-错误处理是编写健壮和可维护的 JavaScript 代码的一个关键方面。适当的错误管理可以提升用户体验并帮助开发者高效地诊断和修复问题。
-
-## 理解 JavaScript 中的错误
-
-JavaScript 错误主要可以分为语法错误、运行时错误和逻辑错误：
-
-+   语法错误：代码语法错误，阻止脚本执行。
-
-+   运行时错误：由于意外条件在代码执行期间发生的错误。
-
-+   逻辑错误：逻辑错误会导致产生不正确或意外的结果。
-
-## 使用 Try-Catch 进行错误处理
-
-The try-catch 语句是 JavaScript 中处理异常的基本结构。它允许你优雅地处理错误并执行替代逻辑。
-
-### Try-Catch 的基本结构
-
-try {
-
-// 可能抛出错误的代码
-
-let result = someFunction();
-
-console.log(result);
-
-} catch (error) {
-
-// 处理错误的代码
-
-console.error('An error occurred:', error.message);
-
-}
-
-在此示例中，如果 someFunction 抛出错误，catch 块将执行，将错误消息记录到控制台。
-
-## 抛出自定义错误
-
-JavaScript 允许你使用 throw 语句抛出自定义错误。这可以用于验证函数输入或处理特定条件。
-
-### 抛出自定义错误的示例
-
-function divide(a, b) {
-
-if (b === 0) {
-
-throw new Error('Division by zero is not allowed.');
-
-}
-
-return a / b;
-
-}
-
-try {
-
-let result = divide(10, 0);
-
-} catch (error) {
-
-console.error(error.message);
-
-}
-
-在此示例中，如果除数 b 为零，将抛出一个自定义错误，指示不允许除以零。
-
-## 使用 Finally 进行清理
-
-The finally 块在 try-catch 之后执行，无论是否抛出错误。它对于清理操作，如关闭资源，非常有用。
-
-### Finally 语句的使用示例
-
-try {
-
-let data = fetchData();
-
-process(data);
-
-} catch (error) {
-
-console.error('Error fetching data:', error);
-
-} finally {
-
-console.log('Cleanup operations');
-
-}
-
-这里，finally 确保无论数据获取成功或失败，都会执行清理操作。
-
-## 结论
-
-在 JavaScript 中进行有效的错误处理对于构建健壮的应用程序至关重要。通过利用 try-catch-finally 和自定义错误抛出，开发者可以优雅地管理错误并更好地控制他们的应用程序。
-
-# 理解 JavaScript 中的 Promise
-
-## Promise 介绍
-
-JavaScript 中的 Promise 是处理异步操作的现代方式。它们通过允许你链式操作并更优雅地处理成功和错误情况，提供了一个比回调函数更干净的替代方案。
-
-## Promise 的生命周期
-
-一个 Promise 可以处于三种状态之一：
-
-+   待定：初始状态，既未完成也未拒绝。
-
-+   已完成：操作成功完成。
-
-+   拒绝：操作失败。
-
-## 创建 Promise
-
-你通过实例化一个新的 Promise 对象来创建一个 Promise，该对象接受一个函数作为参数。这个函数立即被调用，并接收两个函数作为参数：resolve 和 reject。
-
-const myPromise = new Promise((resolve, reject) => {
-
-const success = true; // 模拟成功条件
-
-if (success) {
-
-resolve("操作成功！");
-
-} else {
-
-reject("操作失败。");
-
-}
-
-});
-
-### 处理 Promise 解析
-
-创建 Promise 时，你通过实例化一个新的 Promise 对象，该对象接受一个函数作为参数。这个函数立即被调用，并接收两个函数作为参数：resolve 和 reject。
-
-myPromise
-
-.then((message) => {
-
-console.log(message); // 输出: "操作成功！"
-
-})
-
-.catch((error) => {
-
-console.error(error); // 如果被拒绝，这将记录: "操作失败。"
-
-});
-
-## 链式 Promise
-
-Promises 被设计成可以链式调用，允许你按顺序处理多个异步操作。每个.then()返回一个新的 Promise，这使你可以进一步链式操作。
-
-myPromise
-
-.then((message) => {
-
-console.log(message);
-
-return "第二个操作成功！";
-
-})
-
-.then((secondMessage) => {
-
-console.log(secondMessage);
-
-})
-
-.catch((error) => {
-
-console.error(error);
-
-});
-
-## 使用 Promise.all
-
-Promise.all 是一个方法，它接受一个 Promise 数组并返回一个单一的 Promise。当数组中的所有 Promise 都解析完成时，这个 Promise 会解析，或者如果有任何 Promise 被拒绝，它会被拒绝。
-
-const promise1 = Promise.resolve(3);
-
-const promise2 = 42;
-
-const promise3 = new Promise((resolve, reject) => {
-
-setTimeout(resolve, 100, 'foo');
-
-});
-
-Promise.all([promise1, promise2, promise3]).then((values) => {
-
-console.log(values); // 预期输出: [3, 42, "foo"]
-
-});
-
-## 结论
-
-Promises 为 JavaScript 中处理异步操作提供了一个强大的机制。通过理解和利用 Promises，开发者可以编写更干净、更易于管理的代码，避免深层嵌套回调的陷阱。
-
-理解 JavaScript 中的闭包
 
 # 理解 JavaScript 中的闭包
 
@@ -871,23 +535,19 @@ Promises 为 JavaScript 中处理异步操作提供了一个强大的机制。�
 
 考虑以下示例：
 
+```
 function outerFunction(outerVariable) {
-
-return function innerFunction(innerVariable) {
-
-console.log('Outer Variable: ' + outerVariable);
-
-console.log('Inner Variable: ' + innerVariable);
-
-}
-
+  return function innerFunction(innerVariable) {
+    console.log('Outer Variable: ' + outerVariable);
+    console.log('Inner Variable: ' + innerVariable);
+  }
 }
 
 const newFunction = outerFunction('outside');
-
 newFunction('inside');
+```
 
-在这个例子中，innerFunction 是一个闭包，它从其父函数 outerFunction 中捕获变量 outerVariable。即使 outerFunction 执行完毕，innerFunction 仍然可以访问 outerVariable。
+在这个例子中，`innerFunction` 是一个闭包，它从其父函数 `outerFunction` 中捕获变量 `outerVariable`。即使 `outerFunction` 执行完毕，`innerFunction` 仍然可以访问 `outerVariable`。
 
 ## 闭包的使用案例
 
@@ -899,73 +559,30 @@ newFunction('inside');
 
 闭包可以在函数调用之间保持状态。这对于创建记住先前值或配置的函数很有用。
 
+```
 function counter() {
-
-let count = 0;
-
-return function() {
-
-count += 1;
-
-return count;
-
-}
-
+  let count = 0;
+  return function() {
+    count += 1;
+    return count;
+  }
 }
 
 const increment = counter();
-
 console.log(increment()); // 输出: 1
-
 console.log(increment()); // 输出: 2
-
 console.log(increment()); // 输出: 3
+```
 
-在这个例子中，count 变量是 counter 函数的私有变量，但返回的函数仍然可以访问和修改它。
+在这个例子中，`count` 变量是 `counter` 函数的私有变量，但返回的函数仍然可以访问和修改它。
 
 ## 需要记住的关键点
 
 +   闭包保留对其创建作用域的访问。
-
 +   它们对于数据封装和保持状态很有用。
-
 +   理解闭包对于掌握 JavaScript 的异步行为至关重要，例如回调和承诺。
 
 通过利用闭包，开发者可以编写更模块化、可维护和强大的 JavaScript 代码。
-
-# 使用编程技术总结文章
-
-通过编程方式总结文章涉及提取关键点或压缩文本，同时保留主要思想。这通常使用自然语言处理（NLP）技术完成。下面，我们将探讨常见的方法并提供代码示例来说明它们的实现。
-
-## 抽取式摘要
-
-抽取式摘要涉及直接从文本中选择重要的句子或短语。这种方法依赖于识别传达最重要信息的句子。
-
-### 使用 TF-IDF 进行抽取式摘要
-
-TF-IDF（词频-逆文档频率）是一种用于评估文档中单词重要性的统计度量。它在文本挖掘和信息检索中的抽取式摘要中常用。
-
-从`sklearn.feature_extraction.text`导入`TfidfVectorizer`，从`nltk.tokenize`导入`sent_tokenize` # 示例文本 text = "自然语言处理使计算机能够理解人类语言。它涉及多种技术来分析和解释文本。摘要是在自然语言处理中的关键任务之一。" # 分词句子 sentences = sent_tokenize(text) # 计算 TF-IDF 分数 tfidf_vectorizer = TfidfVectorizer() tfidf_matrix = tfidf_vectorizer.fit_transform(sentences) # 获取 TF-IDF 分数最高的句子 highest_score_index = tfidf_matrix.sum(axis=1).argmax() summary = sentences[highest_score_index] print("提取式摘要:", summary)
-
-此脚本使用 TF-IDF 对句子根据其重要性进行排序，并选择得分最高的句子作为摘要。
-
-## 抽象摘要
-
-抽象摘要涉及生成新的句子，以捕捉输入文本的精髓。这种方法更复杂，通常利用深度学习模型。
-
-### 使用 Transformers 进行抽象摘要
-
-Transformers 是进行抽象摘要的流行选择。它们使用注意力机制来学习文本中词语之间的上下文关系。
-
-从`transformers`导入`pipeline` # 初始化摘要管道 summarizer = pipeline("summarization") # 示例文本 text = "自然语言处理使计算机能够理解人类语言。它涉及多种技术来分析和解释文本。摘要是在自然语言处理中的关键任务之一。" # 生成抽象摘要 summary = summarizer(text, max_length=50, min_length=25, do_sample=False) print("抽象摘要:", summary[0]['summary_text'])
-
-此示例演示了使用 Hugging Face Transformers 库进行抽象摘要，生成一个简洁的摘要，该摘要能够捕捉输入文本的主要思想。
-
-## 结论
-
-提取式和抽象式摘要技术都有其用例。提取式摘要更简单、更快，而抽象式摘要提供更连贯、更类似人类的摘要。选择正确的方法取决于你应用程序的具体需求和限制。
-
-理解 JavaScript 中的闭包
 
 # 理解 JavaScript 中的闭包
 
@@ -983,39 +600,254 @@ Transformers 是进行抽象摘要的流行选择。它们使用注意力机制�
 
 让我们通过一个实际例子来更好地理解闭包：
 
+```
 function outerFunction() {
+  let outerVariable = 'I am from the outer scope';
 
-let outerVariable = 'I am from the outer scope';
+  function innerFunction() {
+    console.log(outerVariable);
+  }
 
-function innerFunction() {
-
-console.log(outerVariable);
-
-}
-
-return innerFunction;
-
+  return innerFunction;
 }
 
 const closureExample = outerFunction();
-
 closureExample(); // 输出：I am from the outer scope
+```
 
-在这个例子中， outerFunctio n 定义了一个变量 outerVariabl e 和一个函数 innerFunctio n 。innerFunctio n 从 outerFunctio n 返回，创建了一个闭包。即使 outerFunctio n 执行完成后， closureExampl e 仍然可以访问 outerVariabl e 。
+在这个例子中，`outerFunction` 定义了一个变量 `outerVariable` 和一个函数 `innerFunction`。`innerFunction` 从 `outerFunction` 返回，创建了一个闭包。即使 `outerFunction` 执行完成后，`closureExample` 仍然可以访问 `outerVariable`。
 
 ## 闭包的常见用途
 
 闭包通常用于：
 
 +   数据封装：闭包允许变量保持私有，创建一种封装形式。
-
 +   函数工厂：函数可以从其他函数中返回以创建定制函数。
-
 +   事件处理程序和回调函数：闭包保持对其创建环境的访问，这在异步编程中很有用。
 
 ## 结论
 
 理解闭包对于掌握 JavaScript 至关重要。它们使强大的编程模式成为可能，并且是许多 JavaScript 结构的关键。练习创建和使用闭包以加深你的理解并提高你的编码技能。
+
+# 理解 JavaScript 中的 Promise
+
+## Promise 介绍
+
+JavaScript 中的 Promise 是处理异步操作的现代方式。它们通过允许你链式操作并更优雅地处理成功和错误情况，提供了一个比回调函数更干净的替代方案。
+
+## Promise 的生命周期
+
+一个 Promise 可以处于三种状态之一：
+
++   待定：初始状态，既未完成也未拒绝。
++   已完成：操作成功完成。
++   拒绝：操作失败。
+
+## 创建 Promise
+
+你通过实例化一个新的 Promise 对象来创建一个 Promise，该对象接受一个函数作为参数。这个函数立即被调用，并接收两个函数作为参数：`resolve` 和 `reject`。
+
+```
+const myPromise = new Promise((resolve, reject) => {
+  const success = true; // 模拟成功条件
+  if (success) {
+    resolve("操作成功！");
+  } else {
+    reject("操作失败。");
+  }
+});
+```
+
+### 处理 Promise 解析
+
+创建 Promise 时，你通过实例化一个新的 Promise 对象，该对象接受一个函数作为参数。这个函数立即被调用，并接收两个函数作为参数：`resolve` 和 `reject`。
+
+```
+myPromise
+  .then((message) => {
+    console.log(message); // 输出: "操作成功！"
+  })
+  .catch((error) => {
+    console.error(error); // 如果被拒绝，这将记录: "操作失败。"
+  });
+```
+
+## 链式 Promise
+
+Promises 被设计成可以链式调用，允许你按顺序处理多个异步操作。每个 `.then()` 返回一个新的 Promise，这使你可以进一步链式操作。
+
+```
+myPromise
+  .then((message) => {
+    console.log(message);
+    return "第二个操作成功！";
+  })
+  .then((secondMessage) => {
+    console.log(secondMessage);
+  })
+  .catch((error) => {
+    console.error(error);
+  });
+```
+
+## 使用 Promise.all
+
+`Promise.all` 是一个方法，它接受一个 Promise 数组并返回一个单一的 Promise。当数组中的所有 Promise 都解析完成时，这个 Promise 会解析，或者如果有任何 Promise 被拒绝，它会被拒绝。
+
+```
+const promise1 = Promise.resolve(3);
+const promise2 = 42;
+const promise3 = new Promise((resolve, reject) => {
+  setTimeout(resolve, 100, 'foo');
+});
+
+Promise.all([promise1, promise2, promise3]).then((values) => {
+  console.log(values); // 预期输出: [3, 42, "foo"]
+});
+```
+
+## 结论
+
+Promises 为 JavaScript 中处理异步操作提供了一个强大的机制。通过理解和利用 Promises，开发者可以编写更干净、更易于管理的代码，避免深层嵌套回调的陷阱。
+
+# JavaScript 中的有效错误处理
+
+错误处理是编写健壮和可维护的 JavaScript 代码的一个关键方面。适当的错误管理可以提升用户体验并帮助开发者高效地诊断和修复问题。
+
+## 理解 JavaScript 中的错误
+
+JavaScript 错误主要可以分为语法错误、运行时错误和逻辑错误：
+
++   语法错误：代码语法错误，阻止脚本执行。
++   运行时错误：由于意外条件在代码执行期间发生的错误。
++   逻辑错误：逻辑错误会导致产生不正确或意外的结果。
+
+## 使用 Try-Catch 进行错误处理
+
+The `try-catch` 语句是 JavaScript 中处理异常的基本结构。它允许你优雅地处理错误并执行替代逻辑。
+
+### Try-Catch 的基本结构
+
+```
+try {
+  // 可能抛出错误的代码
+  let result = someFunction();
+  console.log(result);
+} catch (error) {
+  // 处理错误的代码
+  console.error('An error occurred:', error.message);
+}
+```
+
+在此示例中，如果 `someFunction` 抛出错误，`catch` 块将执行，将错误消息记录到控制台。
+
+## 抛出自定义错误
+
+JavaScript 允许你使用 `throw` 语句抛出自定义错误。这可以用于验证函数输入或处理特定条件。
+
+### 抛出自定义错误的示例
+
+```
+function divide(a, b) {
+  if (b === 0) {
+    throw new Error('Division by zero is not allowed.');
+  }
+  return a / b;
+}
+
+try {
+  let result = divide(10, 0);
+} catch (error) {
+  console.error(error.message);
+}
+```
+
+在此示例中，如果除数 `b` 为零，将抛出一个自定义错误，指示不允许除以零。
+
+## 使用 Finally 进行清理
+
+The `finally` 块在 `try-catch` 之后执行，无论是否抛出错误。它对于清理操作，如关闭资源，非常有用。
+
+### Finally 语句的使用示例
+
+```
+try {
+  let data = fetchData();
+  process(data);
+} catch (error) {
+  console.error('Error fetching data:', error);
+} finally {
+  console.log('Cleanup operations');
+}
+```
+
+这里，`finally` 确保无论数据获取成功或失败，都会执行清理操作。
+
+## 结论
+
+在 JavaScript 中进行有效的错误处理对于构建健壮的应用程序至关重要。通过利用 `try-catch-finally` 和自定义错误抛出，开发者可以优雅地管理错误并更好地控制他们的应用程序。
+
+# 使用编程技术总结文章
+
+通过编程方式总结文章涉及提取关键点或压缩文本，同时保留主要思想。这通常使用自然语言处理（NLP）技术完成。下面，我们将探讨常见的方法并提供代码示例来说明它们的实现。
+
+## 抽取式摘要
+
+抽取式摘要涉及直接从文本中选择重要的句子或短语。这种方法依赖于识别传达最重要信息的句子。
+
+### 使用 TF-IDF 进行抽取式摘要
+
+TF-IDF（词频-逆文档频率）是一种用于评估文档中单词重要性的统计度量。它在文本挖掘和信息检索中的抽取式摘要中常用。
+
+```
+from sklearn.feature_extraction.text import TfidfVectorizer
+from nltk.tokenize import sent_tokenize
+
+# 示例文本
+text = "自然语言处理使计算机能够理解人类语言。它涉及多种技术来分析和解释文本。摘要是在自然语言处理中的关键任务之一。"
+
+# 分词句子
+sentences = sent_tokenize(text)
+
+# 计算 TF-IDF 分数
+tfidf_vectorizer = TfidfVectorizer()
+tfidf_matrix = tfidf_vectorizer.fit_transform(sentences)
+
+# 获取 TF-IDF 分数最高的句子
+highest_score_index = tfidf_matrix.sum(axis=1).argmax()
+summary = sentences[highest_score_index]
+print("提取式摘要:", summary)
+```
+
+此脚本使用 TF-IDF 对句子根据其重要性进行排序，并选择得分最高的句子作为摘要。
+
+## 抽象摘要
+
+抽象摘要涉及生成新的句子，以捕捉输入文本的精髓。这种方法更复杂，通常利用深度学习模型。
+
+### 使用 Transformers 进行抽象摘要
+
+Transformers 是进行抽象摘要的流行选择。它们使用注意力机制来学习文本中词语之间的上下文关系。
+
+```
+from transformers import pipeline
+
+# 初始化摘要管道
+summarizer = pipeline("summarization")
+
+# 示例文本
+text = "自然语言处理使计算机能够理解人类语言。它涉及多种技术来分析和解释文本。摘要是在自然语言处理中的关键任务之一。"
+
+# 生成抽象摘要
+summary = summarizer(text, max_length=50, min_length=25, do_sample=False)
+print("抽象摘要:", summary[0]['summary_text'])
+```
+
+此示例演示了使用 Hugging Face Transformers 库进行抽象摘要，生成一个简洁的摘要，该摘要能够捕捉输入文本的主要思想。
+
+## 结论
+
+提取式和抽象式摘要技术都有其用例。提取式摘要更简单、更快，而抽象式摘要提供更连贯、更类似人类的摘要。选择正确的方法取决于你应用程序的具体需求和限制。
 
 # 日记记录和反思提示
 
@@ -1028,11 +860,8 @@ closureExample(); // 输出：I am from the outer scope
 每日反思可以增强自我意识和情绪智力。以下是一些可以考虑的提示：
 
 +   我今天的高光时刻是什么？反思那些带来快乐或满足感的积极时刻。
-
 +   我今天面临了哪些挑战？考虑遇到的障碍以及如何解决。
-
 +   我感激什么？感恩日记可以提高情绪和展望。
-
 +   我今天学到了什么？识别获得的新见解或知识。
 
 ## 周反思提示
@@ -1040,11 +869,8 @@ closureExample(); // 输出：I am from the outer scope
 周反思允许对模式和进步进行更深入的分析。使用以下提示来指导你的每周回顾：
 
 +   我本周实现了哪些目标？评估个人和职业目标的进展。
-
 +   我在哪些方面遇到了困难，原因是什么？理解困难有助于制定改进策略。
-
 +   我本周是如何照顾自己的？自我照顾实践对健康至关重要。
-
 +   我今天最有意义的互动是什么？反思人际关系和社会联系。
 
 ## 月度回顾提示
@@ -1052,11 +878,8 @@ closureExample(); // 输出：I am from the outer scope
 每月底花时间进行反思可以洞察长期趋势和目标。考虑以下提示：
 
 +   本月我的主要成就有哪些？认识到成就可以提升动力。
-
 +   我学到了哪些教训？从过去的经验中学习可以指导未来的行动。
-
 +   我下个月想设定哪些目标？目标设定有助于规划和优先处理努力。
-
 +   我最自豪的是什么？庆祝成功可以增强自信心。
 
 ## 结论
@@ -1071,79 +894,65 @@ closureExample(); // 输出：I am from the outer scope
 
 ### Big O 表示法
 
+
+
+# Big O 表示法
+
 Big O 表示法是一种用于描述算法运行时间上界的数学表示。它提供了对算法效率和可扩展性的高级理解。
 
 一些常见的 Big O 表示法包括：
 
-+   O(1) - 常数时间
++ `O(1)` - 常数时间
++ `O(log n)` - 对数时间
++ `O(n)` - 线性时间
++ `O(n log n)` - 线性对数时间
++ `O(n²)` - 二次时间
 
-+   O(log n) - 对数时间
-
-+   O(n) - 线性时间
-
-+   O(n log n) - 线性对数时间
-
-+   O(n²) - 二次时间
-
-### 实际示例
+## 实际示例
 
 请考虑以下示例，了解如何分析时间复杂度：
 
+```
 function findMax(array) {
-
-let max = array[0];
-
-for (let i = 1; i < array.length; i++) {
-
-if (array[i] > max) {
-
-max = array[i];
-
+  let max = array[0];
+  for (let i = 1; i < array.length; i++) {
+    if (array[i] > max) {
+      max = array[i];
+    }
+  }
+  return max;
 }
+```
 
-}
+`findMax` 函数的时间复杂度为 `O(n)`，因为它会遍历数组中的每个元素一次。
 
-return max;
-
-}
-
-findMa x 函数的时间复杂度为 O(n)，因为它会遍历数组中的每个元素一次。
-
-## 任务调度
+# 任务调度
 
 任务调度涉及组织和优先处理编程任务，以最大化生产力和确保项目按时完成。有效的调度可以帮助避免瓶颈和减少压力。
 
-### 优先级技术
+## 优先级技术
 
 这里有一些有效优先处理编程任务的战略：
 
-+   爱因斯坦矩阵：根据紧急性和重要性将任务分为四个象限。
++ 爱因斯坦矩阵：根据紧急性和重要性将任务分为四个象限。
++ MoSCoW 方法：将任务分类为“必须有”、“应该有”、“可能有”和“不可能有”。
 
-+   MoSCoW 方法：将任务分类为“必须有”、“应该有”、“可能有”和“不可能有”。
-
-### 时间块
+## 时间块
 
 时间块是一种技术，开发者为不同的任务分配特定的时间段。这有助于保持专注并最小化上下文切换。
 
+```
 // 一天的示例日程
-
 const schedule = [
-
-{ task: "Code Review", startTime: "09:00", endTime: "10:00" },
-
-{ task: "Feature Development", startTime: "10:30", endTime: "12:00" },
-
-{ task: "Lunch Break", startTime: "12:00", endTime: "13:00" },
-
-{ task: "Bug Fixing", startTime: "13:30", endTime: "15:00" },
-
-{ task: "Team Meeting", startTime: "15:30", endTime: "16:30" }
-
+  { task: "Code Review", startTime: "09:00", endTime: "10:00" },
+  { task: "Feature Development", startTime: "10:30", endTime: "12:00" },
+  { task: "Lunch Break", startTime: "12:00", endTime: "13:00" },
+  { task: "Bug Fixing", startTime: "13:30", endTime: "15:00" },
+  { task: "Team Meeting", startTime: "15:30", endTime: "16:30" }
 ];
+```
 
 通过遵循结构化的日程安排，开发者可以确保他们为每个任务分配足够的时间，而不会重叠或仓促。
-
-实施健康习惯的代码
 
 # 编程健康习惯简介
 
@@ -1157,23 +966,19 @@ const schedule = [
 
 柯特罗莫多技术涉及在专注的间隔后进行短暂的休息。这可以通过简单的计时脚本程序化实现。
 
+```
 import time
 
 def pomodoro_timer(work_duration, break_duration, cycles):
-
-for cycle in range(cycles):
-
-print(f"周期 {cycle + 1}: 工作{work_duration}分钟。")
-
-time.sleep(work_duration * 60)
-
-print(f"休息{break_duration}分钟。")
-
-time.sleep(break_duration * 60)
+    for cycle in range(cycles):
+        print(f"周期 {cycle + 1}: 工作{work_duration}分钟。")
+        time.sleep(work_duration * 60)
+        print(f"休息{break_duration}分钟。")
+        time.sleep(break_duration * 60)
 
 # 示例用法
-
 pomodoro_timer(25, 5, 4)
+```
 
 ## 人体工程学
 
@@ -1183,23 +988,20 @@ pomodoro_timer(25, 5, 4)
 
 使用计划通知提醒自己检查姿势并调整座椅。
 
+```
 import schedule
-
 import time
 
 def posture_reminder():
-
-print("是时候检查您的姿势了：坐直身体并调整您的椅子！")
+    print("是时候检查您的姿势了：坐直身体并调整您的椅子！")
 
 # 每小时安排提醒
-
 schedule.every(1).hour.do(posture_reminder)
 
 while True:
-
-schedule.run_pending()
-
-time.sleep(1)
+    schedule.run_pending()
+    time.sleep(1)
+```
 
 ## 定期休息
 
@@ -1209,25 +1011,21 @@ time.sleep(1)
 
 可以设置一个休息提醒系统，在需要离开屏幕时提醒您。
 
+```
 import time
 
 def break_notification(break_interval):
-
-while True:
-
-time.sleep(break_interval * 60)
-
-print("是时候休息了！离开屏幕几分钟。")
+    while True:
+        time.sleep(break_interval * 60)
+        print("是时候休息了！离开屏幕几分钟。")
 
 # 示例用法
-
 break_notification(60)
+```
 
 # 结论
 
 通过将这些健康习惯整合到您的编程工作中，您可以提高生产力并保持健康。提供的代码示例演示了如何程序化实现这些实践，以支持更健康和可持续的编码生活方式。
-
-使用编程优化旅行规划
 
 # 旅行规划优化简介
 
@@ -1255,117 +1053,80 @@ break_notification(60)
 
 ### 使用 Dijkstra 算法进行路线优化
 
-Dijkstra 算法是寻找图中最短路径的流行选择，使其适合路线优化。
+`Dijkstra` 算法是寻找图中最短路径的流行选择，使其适合路线优化。
 
+```
 function dijkstra(graph, startNode) {
+  let distances = {};
+  let visited = {};
+  let unvisited = new Set(Object.keys(graph));
 
-let distances = {};
+  // 使用无穷大初始化距离
+  for (let node in graph) {
+    distances[node] = Infinity;
+  }
+  distances[startNode] = 0;
 
-let visited = {};
+  while (unvisited.size > 0) {
+    let currentNode = null;
+    for (let node of unvisited) {
+      if (currentNode === null || distances[node] < distances[currentNode]) {
+        currentNode = node;
+      }
+    }
 
-let unvisited = new Set(Object.keys(graph));
+    // 计算到相邻节点的距离
+    for (let neighbor in graph[currentNode]) {
+      let newDist = distances[currentNode] + graph[currentNode][neighbor];
+      if (newDist < distances[neighbor]) {
+        distances[neighbor] = newDist;
+      }
+    }
 
-// 使用无穷大初始化距离
+    visited[currentNode] = true;
+    unvisited.delete(currentNode);
+  }
 
-for (let node in graph) {
-
-distances[node] = Infinity;
-
+  return distances;
 }
-
-distances[startNode] = 0;
-
-while (unvisited.size > 0) {
-
-let currentNode = null;
-
-for (let node of unvisited) {
-
-if (currentNode === null || distances[node] < distances[currentNode]) {
-
-currentNode = node;
-
-}
-
-}
-
-// 计算到相邻节点的距离
-
-for (let neighbor in graph[currentNode]) {
-
-let newDist = distances[currentNode] + graph[currentNode][neighbor];
-
-if (newDist < distances[neighbor]) {
-
-distances[neighbor] = newDist;
-
-}
-
-}
-
-visited[currentNode] = true;
-
-unvisited.delete(currentNode);
-
-}
-
-return distances;
-
-}
+```
 
 ### 使用成本跟踪进行预算管理
 
 实现一个跟踪和管理旅行费用的系统可以帮助您保持在预算内。以下是一个简单的结构：
 
+```
 class BudgetTracker {
+  constructor() {
+    this.expenses = {};
+  }
 
-constructor() {
+  addExpense(category, amount) {
+    if (!this.expenses[category]) {
+      this.expenses[category] = 0;
+    }
+    this.expenses[category] += amount;
+  }
 
-this.expenses = {};
+  getTotalExpense() {
+    return Object.values(this.expenses).reduce((acc, val) => acc + val, 0);
+  }
 
-}
-
-addExpense(category, amount) {
-
-if (!this.expenses[category]) {
-
-this.expenses[category] = 0;
-
-}
-
-this.expenses[category] += amount;
-
-}
-
-getTotalExpense() {
-
-return Object.values(this.expenses).reduce((acc, val) => acc + val, 0);
-
-}
-
-getExpensesByCategory() {
-
-return this.expenses;
-
-}
-
+  getExpensesByCategory() {
+    return this.expenses;
+  }
 }
 
 // 使用方法
-
 let tracker = new BudgetTracker();
-
 tracker.addExpense('Transport', 150);
-
 tracker.addExpense('Accommodation', 200);
-
 console.log(tracker.getTotalExpense()); // 输出: 350
+```
 
 ## 结论
 
-通过利用编程技术和算法，旅行规划可以显著优化。无论是通过使用 Dijkstra 算法进行高效的路线规划，还是通过预算系统管理旅行费用，这些工具都为旅行规划提供了一种结构化的方法。
-
-使用 Python 进行购物和预算
+通过利用编程技术和算法，旅行规划可以显著优化。无论是通过使用 `Dijkstra` 算法进行高效的路线规划，还是通过预算系统管理旅行费用，这些工具都为旅行规划提供了一种结构化的方法。
 
 # 购物和预算简介
 
@@ -1383,33 +1144,32 @@ console.log(tracker.getTotalExpense()); // 输出: 350
 
 首先，让我们定义我们的支出类别：
 
+```
 categories = ["杂货", "公用事业", "租金", "娱乐", "其他"]
+```
 
 ### 输入月度支出
 
 我们将创建一个函数，允许用户为每个类别输入他们的月度支出：
 
+```
 def input_expenses(categories):
-
-expenses = {}
-
-for category in categories:
-
-amount = float(input(f"输入您每月在 {category} 的花费："))
-
-expenses[category] = amount
-
-return expenses
+    expenses = {}
+    for category in categories:
+        amount = float(input(f"输入您每月在 {category} 的花费："))
+        expenses[category] = amount
+    return expenses
+```
 
 ### 计算总支出
 
 接下来，我们需要一个函数来计算月度总支出：
 
+```
 def calculate_total(expenses):
-
-total = sum(expenses.values())
-
-return total
+    total = sum(expenses.values())
+    return total
+```
 
 ## 生成购物清单
 
@@ -1419,35 +1179,29 @@ return total
 
 我们将创建一个函数来向我们的购物清单添加项目：
 
+```
 def add_to_shopping_list(item, quantity, shopping_list):
-
-if item in shopping_list:
-
-shopping_list[item] += quantity
-
-else:
-
-shopping_list[item] = quantity
-
-return shopping_list
+    if item in shopping_list:
+        shopping_list[item] += quantity
+    else:
+        shopping_list[item] = quantity
+    return shopping_list
+```
 
 ### 显示购物清单
 
 最后，我们将创建一个函数来整洁地显示购物清单：
 
+```
 def display_shopping_list(shopping_list):
-
-print("购物清单:")
-
-for item, quantity in shopping_list.items():
-
-print(f"{item}: {quantity}")
+    print("购物清单:")
+    for item, quantity in shopping_list.items():
+        print(f"{item}: {quantity}")
+```
 
 # 结论
 
 通过使用 Python 进行购物和预算，您可以自动化和简化这些日常任务，帮助您节省时间和金钱。提供的示例是一个基础，您可以通过集成数据库或创建图形用户界面来扩展它们，以创建更强大的应用程序。
-
-理解 JavaScript Promise
 
 # 理解 JavaScript Promise
 
@@ -1457,83 +1211,67 @@ JavaScript Promise 是管理异步操作的一个强大功能。与传统的回�
 
 Promise 可以处于以下状态之一：
 
-+   Pending : 初始状态，既未实现也未拒绝。
-
-+   Fulfilled : 操作成功完成。
-
-+   Rejected : 操作失败。
++ Pending : 初始状态，既未实现也未拒绝。
++ Fulfilled : 操作成功完成。
++ Rejected : 操作失败。
 
 ## 创建 Promise
 
-要创建一个 Promise，您使用 Promise 构造函数，它接受一个函数作为参数。这个函数被称为执行器函数，它接受两个参数：resolve 和 reject。以下是一个基本示例：
+要创建一个 Promise，您使用 `Promise` 构造函数，它接受一个函数作为参数。这个函数被称为执行器函数，它接受两个参数：`resolve` 和 `reject`。以下是一个基本示例：
 
+```
 const myPromise = new Promise((resolve, reject) => {
-
-let condition = true;
-
-if (condition) {
-
-resolve('Promise is fulfilled!');
-
-} else {
-
-reject('Promise is rejected!');
-
-}
-
+  let condition = true;
+  if (condition) {
+    resolve('Promise is fulfilled!');
+  } else {
+    reject('Promise is rejected!');
+  }
 });
+```
 
 ## 处理 Promise
 
-一旦创建了一个 Promise，您就可以使用 resolve 和 reject 方法来处理其结果。
+一旦创建了一个 Promise，您就可以使用 `resolve` 和 `reject` 方法来处理其结果。
 
-### 使用 then()
+### 使用 `then()`
 
 `then()` 方法用于处理承诺的履行。它接受两个可选参数：一个用于成功场景的回调函数，另一个用于失败场景。
 
+```
 myPromise.then((message) => {
-
-console.log(message);
-
+  console.log(message);
 }).catch((error) => {
-
-console.error(error);
-
+  console.error(error);
 });
+```
 
 ### 使用 `catch()`
 
 `catch()` 方法用于处理承诺的拒绝。它本质上是对 `then(null, errorHandler)` 的简写。
 
+```
 myPromise.catch((error) => {
-
-console.error('Error:', error);
-
+  console.error('Error:', error);
 });
+```
 
 ## 承诺链式调用
 
 承诺的一个关键特性是它们可以链式调用。这允许你按顺序执行一系列异步操作。
 
+```
 myPromise.then((message) => {
-
-console.log('First message:', message);
-
-return new Promise((resolve, reject) => {
-
-resolve('Second promise fulfilled!');
-
-});
-
+  console.log('First message:', message);
+  return new Promise((resolve, reject) => {
+    resolve('Second promise fulfilled!');
+  });
 }).then((secondMessage) => {
-
-console.log(secondMessage);
-
+  console.log(secondMessage);
 }).catch((error) => {
-
-console.error('Error in chain:', error);
-
+  console.error('Error in chain:', error);
 });
+```
 
 ## 结论
 
@@ -1547,27 +1285,20 @@ console.error('Error in chain:', error);
 
 健身通常分为几个组成部分，每个部分都对整体健康和表现做出贡献：
 
-+   心血管耐力：心脏和肺部在持续的身体活动中提供氧气的能力。
-
-+   肌肉力量：肌肉通过单次最大努力可以产生的力量。
-
-+   肌肉耐力：肌肉在无疲劳的情况下持续进行运动的能力。
-
-+   柔韧性：关节可动范围。
-
-+   体质成分：身体中脂肪与瘦体重的比例。
++ 心血管耐力：心脏和肺部在持续的身体活动中提供氧气的能力。
++ 肌肉力量：肌肉通过单次最大努力可以产生的力量。
++ 肌肉耐力：肌肉在无疲劳的情况下持续进行运动的能力。
++ 柔韧性：关节可动范围。
++ 体质成分：身体中脂肪与瘦体重的比例。
 
 ### 常见锻炼类型
 
 锻炼可以根据针对不同健身成分的类型进行分类：
 
-+   有氧运动：如跑步、游泳和骑自行车等活动，可以提高心血管耐力。
-
-+   力量训练：如举重和阻力带训练等锻炼，可以增强肌肉力量和耐力。
-
-+   柔韧性练习：拉伸练习和瑜伽可以提高柔韧性。
-
-+   平衡练习：如太极和平衡训练等活动，可以增强稳定性和协调性。
++ 有氧运动：如跑步、游泳和骑自行车等活动，可以提高心血管耐力。
++ 力量训练：如举重和阻力带训练等锻炼，可以增强肌肉力量和耐力。
++ 柔韧性练习：拉伸练习和瑜伽可以提高柔韧性。
++ 平衡练习：如太极和平衡训练等活动，可以增强稳定性和协调性。
 
 ## 将技术整合到健身中
 
@@ -1581,7 +1312,20 @@ console.error('Error in chain:', error);
 
 类似于 MyFitnessPal 和 Strava 的应用程序有助于跟踪营养和身体活动。它们可以提供关于你健身进度的宝贵见解。
 
-// 简单的 JavaScript 工作日志示例 class Workout { constructor(type, duration) { this.type = type; this.duration = duration; // 以分钟为单位 } log() { console.log(`Workout: ${this.type}, Duration: ${this.duration} minutes.`); } } const workout1 = new Workout('Running', 30); workout1.log();
+```
+// 简单的 JavaScript 工作日志示例
+class Workout {
+  constructor(type, duration) {
+    this.type = type;
+    this.duration = duration; // 以分钟为单位
+  }
+  log() {
+    console.log(`Workout: ${this.type}, Duration: ${this.duration} minutes.`);
+  }
+}
+const workout1 = new Workout('Running', 30);
+workout1.log();
+```
 
 ### 在线健身社区
 
@@ -1603,51 +1347,78 @@ console.error('Error in chain:', error);
 
 ### 具体性
 
-目标应该是明确和清晰的。而不是设定一个“提高系统性能”的目标，一个具体的目标应该是“将 API 响应时间减少到 200 毫秒以下。”
 
-### 可衡量
+
+# 目标应该是明确和清晰的
+
+目标应该是明确和清晰的，而不是设定一个“提高系统性能”的目标。一个具体的目标应该是“将 API 响应时间减少到 200 毫秒以下。”
+
+## 可衡量
 
 包含跟踪进度的标准。例如，“将单元测试覆盖率从 70% 提高到 90%。”
 
-### 可实现性
+## 可实现性
 
 设定现实的目标。考虑当前资源和限制，以确保目标可以完成。
 
-### 相关性
+## 相关性
 
 目标应与更广泛的企业目标保持一致。例如，如果客户满意度是优先事项，一个相关的目标可能是“本季度减少客户报告的缺陷 30%。”
 
-### 时限性
+## 时限性
 
 为实现目标设定一个明确的截止日期。例如：“在 Q2 结束前完成用户界面重设计。”
 
-## 使用 OKR 进行目标设定
+# 使用 OKR 进行目标设定
 
 目标和关键结果（OKR）是另一个流行的目标设定框架。它涉及定义一个目标以及 3-5 个将衡量该目标实现程度的关键结果。
 
-### 示例 OKR
+## 示例 OKR
 
 目标：改善产品的用户体验。
 
-+   关键结果 1：将净推荐者分数（NPS）从 30 提高到 50。
+- 关键结果 1：将净推荐者分数（NPS）从 30 提高到 50。
+- 关键结果 2：将平均用户入门时间从 10 分钟减少到 5 分钟。
+- 关键结果 3：实现每月活跃用户增长 20%。
 
-+   关键结果 2：将平均用户入门时间从 10 分钟减少到 5 分钟。
-
-+   关键结果 3：实现每月活跃用户增长 20%。
-
-## 代码中的实际示例
+# 代码中的实际示例
 
 考虑一个使用项目管理工具跟踪其目标的软件团队。以下是一个表示 SMART 目标的示例 JSON 结构：
 
-{ "goals": [ { "title": "提高 API 性能", "criteria": [ "具体：将响应时间减少到 200ms 以下", "可衡量：使用性能指标跟踪", "可实现：评估当前基础设施", "相关：与客户满意度一致", "时间限制：第一季度末完成" ] }, { "title": "增强测试覆盖率", "criteria": [ "具体：将覆盖率提高到 90%", "可衡量：使用代码覆盖率工具", "可实现：分配专门的测试资源", "相关：支持代码可靠性", "时间限制：第二季度完成" ] } ] }
+```
+{
+  "goals": [
+    {
+      "title": "提高 API 性能",
+      "criteria": [
+        "具体：将响应时间减少到 200ms 以下",
+        "可衡量：使用性能指标跟踪",
+        "可实现：评估当前基础设施",
+        "相关：与客户满意度一致",
+        "时间限制：第一季度末完成"
+      ]
+    },
+    {
+      "title": "增强测试覆盖率",
+      "criteria": [
+        "具体：将覆盖率提高到 90%",
+        "可衡量：使用代码覆盖率工具",
+        "可实现：分配专门的测试资源",
+        "相关：支持代码可靠性",
+        "时间限制：第二季度完成"
+      ]
+    }
+  ]
+}
+```
 
-## 结论
+# 结论
 
 在软件开发中设定有效目标是指导努力和衡量成功的关键。通过利用 SMART 和 OKR 等框架，团队可以建立明确、可实现的客观目标，推动进步并与组织优先事项保持一致。
 
-使用自动化优化业务流程
+# 使用自动化优化业务流程
 
-# 理解业务中的自动化
+## 理解业务中的自动化
 
 业务自动化是指使用技术以最小的人为干预执行任务。它简化了工作流程，提高了效率，并减少了人为错误的可能性。
 
@@ -1655,11 +1426,9 @@ console.error('Error in chain:', error);
 
 通过自动化重复性任务，企业可以带来以下好处：
 
-+   提高效率：自动化加快任务和流程。
-
-+   节省成本：减少人工劳动可以降低运营成本。
-
-+   提高准确性：自动化最小化了由人为因素引起的错误。
+- 提高效率：自动化加快任务和流程。
+- 节省成本：减少人工劳动可以降低运营成本。
+- 提高准确性：自动化最小化了由人为因素引起的错误。
 
 ## 在工作流程中实施自动化
 
@@ -1669,41 +1438,31 @@ console.error('Error in chain:', error);
 
 ### 使用自动化工具
 
-几种工具可以促进业务流程的自动化。以下是一个使用 Python 自动化邮件回复的示例。
+几种工具可以促进业务流程的自动化。以下是一个使用 Python 自动化邮件回复的示例：
 
+```
 import smtplib
-
 from email.mime.text import MIMEText
 
 def send_automated_email(subject, body, to_email):
+    # 设置服务器
+    server = smtplib.SMTP('smtp.example.com', 587)
+    server.starttls()
+    server.login('your-email@example.com', 'your-password')
 
-# 设置服务器
+    # 创建邮件
+    msg = MIMEText(body)
+    msg['Subject'] = subject
+    msg['From'] = 'your-email@example.com'
+    msg['To'] = to_email
 
-server = smtplib.SMTP('smtp.example.com', 587)
-
-server.starttls()
-
-server.login('your-email@example.com', 'your-password')
-
-# 创建邮件
-
-msg = MIMEText(body)
-
-msg['Subject'] = subject
-
-msg['From'] = 'your-email@example.com'
-
-msg['To'] = to_email
-
-# 发送邮件
-
-server.sendmail('your-email@example.com', to_email, msg.as_string())
-
-server.quit()
+    # 发送邮件
+    server.sendmail('your-email@example.com', to_email, msg.as_string())
+    server.quit()
 
 # 示例用法
-
 send_automated_email('每周更新', '这里是您的每周更新...', 'recipient@example.com')
+```
 
 此脚本设置与 SMTP 服务器的连接，使用提供的凭据登录，创建邮件消息，并将其发送到指定的收件人。
 
@@ -1711,17 +1470,13 @@ send_automated_email('每周更新', '这里是您的每周更新...', 'recipien
 
 尽管自动化有许多优点，但企业可能会面临挑战，例如：
 
-+   初始设置成本：在技术和培训上的前期投资较高。
-
-+   复杂性：自动化复杂任务可能需要复杂的解决方案。
-
-+   对变化的抵抗：员工可能对采用新技术持谨慎态度。
+- 初始设置成本：在技术和培训上的前期投资较高。
+- 复杂性：自动化复杂任务可能需要复杂的解决方案。
+- 对变化的抵抗：员工可能对采用新技术持谨慎态度。
 
 ## 结论
 
 自动化是提高商业运营生产力和效率的有力工具。通过仔细选择自动化任务并利用适当的工具，企业可以转型其工作流程并实现显著的收益。
-
-理解 JavaScript 中的 Promise
 
 # 理解 JavaScript 中的 Promise
 
@@ -1731,101 +1486,78 @@ Promise 是 JavaScript 中用于处理异步操作的一个关键概念。它们
 
 一个 Promise 是一个对象，它表示异步操作的最终完成（或失败）及其结果值。Promise 有三种状态：
 
-+   待定：初始状态，既未完成也未拒绝。
-
-+   完成：操作成功完成。
-
-+   rejecte d : 操作失败。
+- 待定：初始状态，既未完成也未拒绝。
+- 完成：操作成功完成。
+- 拒绝：操作失败。
 
 ## 创建一个 Promise
 
-要创建一个 Promise，你使用 Promise 构造函数，它接受一个称为执行器的函数。这个执行器函数接受两个参数：resolve 和 reject。以下是一个示例：
+要创建一个 Promise，你使用 `Promise` 构造函数，它接受一个称为执行器的函数。这个执行器函数接受两个参数：`resolve` 和 `reject`。以下是一个示例：
 
+```
 const myPromise = new Promise((resolve, reject) => {
-
-const success = true;
-
-if (success) {
-
-resolve('操作成功！');
-
-} else {
-
-reject('操作失败。');
-
-}
-
+  const success = true;
+  if (success) {
+    resolve('操作成功！');
+  } else {
+    reject('操作失败。');
+  }
 });
+```
 
 ## 消费一个 Promise
 
-一旦创建了一个 Promise，你可以使用 then 和 catch 方法来消费它。这些方法允许你分别处理 fulfille d 和 rejecte d 状态。
+一旦创建了一个 Promise，你可以使用 `then` 和 `catch` 方法来消费它。这些方法允许你分别处理 fulfilled 和 rejected 状态。
 
+```
 myPromise
-
-.then((message) => {
-
-console.log(message); // 输出：操作成功！
-
-})
-
-.catch((error) => {
-
-console.error(error); // 在拒绝的情况下
-
-});
+  .then((message) => {
+    console.log(message); // 输出：操作成功！
+  })
+  .catch((error) => {
+    console.error(error); // 在拒绝的情况下
+  });
+```
 
 ### 连接 Promise
 
-Promise 可以通过链式调用执行一系列异步操作。then 方法返回一个新的 Promise，允许进一步的 then 调用。
+Promise 可以通过链式调用执行一系列异步操作。`then` 方法返回一个新的 Promise，允许进一步的 `then` 调用。
 
+```
 myPromise
-
-.then((message) => {
-
-console.log(message);
-
-return '下一个操作';
-
-})
-
-.then((nextMessage) => {
-
-console.log(nextMessage); // 输出：下一个操作
-
-})
-
-.catch((error) => {
-
-console.error(error);
-
-});
+  .then((message) => {
+    console.log(message);
+    return '下一个操作';
+  })
+  .then((nextMessage) => {
+    console.log(nextMessage); // 输出：下一个操作
+  })
+  .catch((error) => {
+    console.error(error);
+  });
+```
 
 ## Promise 中的错误处理
 
-当与 Promise 一起工作时，适当的错误处理至关重要。catch 方法允许你处理链中任何前面的 Promise 的错误。以下是如何处理错误的示例：
+当与 Promise 一起工作时，适当的错误处理至关重要。`catch` 方法允许你处理链中任何前面的 Promise 的错误。以下是如何处理错误的示例：
 
+```
 myPromise
-
-.then((message) => {
-
-throw new Error('出了点问题'); // 强制产生错误
-
-})
-
-.catch((error) => {
-
-console.error('捕获到错误：', error.message);
-
-});
+  .then((message) => {
+    throw new Error('出了点问题'); // 强制产生错误
+  })
+  .catch((error) => {
+    console.error('捕获到错误：', error.message);
+  });
+```
 
 ## 结论
 
 Promise 是 JavaScript 中管理异步操作的一个强大工具。通过理解如何创建、消费和处理 Promise，你可以编写更高效、更易于维护的代码。
 
-中级开发者的职业建议
+# 中级开发者的职业建议
 
-# 简介
+## 简介
 
 作为一名中级开发者，你正处于职业生涯的关键点，你所做的决定可能会对你的职业发展产生重大影响。本章提供了洞察力和策略，帮助你有效地导航这个阶段。
 
@@ -1837,33 +1569,25 @@ Promise 是 JavaScript 中管理异步操作的一个强大工具。通过理解
 
 中级开发者应专注于掌握他们主要编程语言的高级概念。例如，如果你是 JavaScript 开发者，理解异步编程至关重要。
 
+```
 async function fetchData() {
-
-try {
-
-let response = await fetch('https://api.example.com/data');
-
-let data = await response.json();
-
-console.log(data);
-
-} catch (error) {
-
-console.error('Error fetching data:', error);
-
+  try {
+    let response = await fetch('https://api.example.com/data');
+    let data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
 }
-
-}
+```
 
 ### 探索新技术
 
 跟进新兴技术可以给你带来竞争优势。考虑学习补充你现有技能的框架或工具，例如：
 
-+   对于 JavaScript：React、Vue.js 或 Node.js
-
-+   对于 Python：Django 或 Flask
-
-+   对于 Java：Spring Boot
+- 对于 JavaScript：React、Vue.js 或 Node.js
+- 对于 Python：Django 或 Flask
+- 对于 Java：Spring Boot
 
 ## 发展软技能
 
@@ -1911,27 +1635,23 @@ JavaScript 是单线程的，这意味着它在单个调用栈中按顺序执行
 
 当异步操作完成时，它将一个回调放入任务队列。事件循环随后在调用栈为空时将回调移动到调用栈进行执行。这确保了非阻塞操作被高效处理。
 
-## Callback Functions
+## 回调函数
 
 回调函数是处理异步操作的最简单方式。它们作为参数传递给异步函数，并在操作完成后执行。
 
 ### 回调函数示例
 
+```
 function fetchData(callback) {
-
-setTimeout(() => {
-
-callback('Data received');
-
-}, 2000);
-
+  setTimeout(() => {
+    callback('Data received');
+  }, 2000);
 }
 
 fetchData((data) => {
-
-console.log(data); // 输出：接收到的数据
-
+  console.log(data); // 输出：接收到的数据
 });
+```
 
 ## Promises
 
@@ -1939,63 +1659,47 @@ Promise 提供了一种更健壮的方法来处理异步操作。Promise 代表�
 
 ### 创建和消费 Promise
 
-要创建一个 Promise，请使用 Promise 构造函数。Promise 可以处于以下三种状态之一：pending、fulfilled 或 rejected。
+要创建一个 Promise，请使用 `Promise` 构造函数。Promise 可以处于以下三种状态之一：`pending`、`fulfilled` 或 `rejected`。
 
+```
 function fetchData() {
-
-返回一个新的 Promise((resolve, reject) => {
-
-setTimeout(() => {
-
-resolve('Data received');
-
-}, 2000);
-
-});
-
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve('Data received');
+    }, 2000);
+  });
 }
 
 fetchData()
-
-.then(data => console.log(data)) // 输出：接收到的数据
-
-.catch(error => console.error(error));
+  .then(data => console.log(data)) // 输出：接收到的数据
+  .catch(error => console.error(error));
+```
 
 ## Async/Await
 
-async 和 await 提供了一种更简洁的语法来处理 Promise，使异步代码看起来像是同步的。一个 async 函数总是返回一个 Promise。
+`async` 和 `await` 提供了一种更简洁的语法来处理 Promise，使异步代码看起来像是同步的。一个 `async` 函数总是返回一个 Promise。
 
 ### 使用 Async/Await
 
-要使用 await，它必须在一个 async 函数内部。await 关键字使 JavaScript 等待直到 Promise 解决并返回结果。
+要使用 `await`，它必须在一个 `async` 函数内部。`await` 关键字使 JavaScript 等待直到 Promise 解决并返回结果。
 
+```
 async function fetchData() {
-
-let data;
-
-try {
-
-data = await new Promise((resolve, reject) => {
-
-setTimeout(() => {
-
-resolve('Data received');
-
-}
-
-});
-
-} catch (error) {
-
-console.error(error);
-
-}
-
-console.log(data); // 输出：接收到的数据
-
+  let data;
+  try {
+    data = await new Promise((resolve, reject) => {
+      setTimeout(() => {
+        resolve('Data received');
+      }, 2000);
+    });
+  } catch (error) {
+    console.error(error);
+  }
+  console.log(data); // 输出：接收到的数据
 }
 
 fetchData();
+```
 
 ## 结论
 
@@ -2011,33 +1715,25 @@ JavaScript 中的 Promise 用于处理异步操作。它们提供了一种比传
 
 Promise 是一个表示异步操作最终完成或失败的对象。以下是如何创建一个基本的 Promise：
 
+```
 const myPromise = new Promise((resolve, reject) => {
-
-// 执行异步操作
-
-let success = true;
-
-if (success) {
-
-resolve("操作成功");
-
-} else {
-
-reject("操作失败");
-
-}
-
+  // 执行异步操作
+  let success = true;
+  if (success) {
+    resolve("操作成功");
+  } else {
+    reject("操作失败");
+  }
 });
+```
 
 ### Promise 状态
 
 Promise 可以处于三种状态之一：
 
-+   Pending：初始状态，既不是 fulfilled 也不是 rejected。
-
-+   Fulfilled：操作成功完成。
-
-+   Rejected：操作失败。
+- Pending：初始状态，既不是 fulfilled 也不是 rejected。
+- Fulfilled：操作成功完成。
+- Rejected：操作失败。
 
 ## 使用 then 和 catch 消费 Promise
 
@@ -2045,49 +1741,41 @@ Promise 提供了两种主要方法来处理其结果：
 
 ### then 方法
 
-使用 then 方法处理实现的 promise：
+使用 `then` 方法处理实现的 promise：
 
+```
 myPromise.then((message) => {
-
-console.log(message); // 输出：操作成功
-
+  console.log(message); // 输出：操作成功
 });
+```
 
 ### catch 方法
 
-使用 catch 方法处理拒绝的 promise：
+使用 `catch` 方法处理拒绝的 promise：
 
+```
 myPromise.catch((error) => {
-
-console.error(error); // 输出：操作失败
-
+  console.error(error); // 输出：操作失败
 });
+```
 
 ## 链式调用 Promises
 
-Promise 的一个强大功能是链式调用。你可以链式调用多个 then 方法来执行一系列异步操作：
+Promise 的一个强大功能是链式调用。你可以链式调用多个 `then` 方法来执行一系列异步操作：
 
+```
 myPromise
-
-.then((message) => {
-
-console.log(message);
-
-return "下一个操作";
-
-})
-
-.then((nextMessage) => {
-
-console.log(nextMessage);
-
-})
-
-.catch((error) => {
-
-console.error(error);
-
-});
+  .then((message) => {
+    console.log(message);
+    return "下一个操作";
+  })
+  .then((nextMessage) => {
+    console.log(nextMessage);
+  })
+  .catch((error) => {
+    console.error(error);
+  });
+```
 
 ## 结论
 
@@ -2103,63 +1791,57 @@ Promises 是现代 JavaScript 处理异步操作的基础概念。它们提供�
 
 要构建推荐引擎，你需要了解以下概念：
 
-+   协同过滤：该技术依赖于收集和分析用户行为、活动或偏好，根据相似用户的偏好预测用户可能会喜欢的内容。
-
-+   基于内容的过滤：此方法使用项目特征来推荐与用户过去喜欢的类似的其他项目。
-
-+   混合方法：结合协同和基于内容的过滤以提高推荐准确度。
+- 协同过滤：该技术依赖于收集和分析用户行为、活动或偏好，根据相似用户的偏好预测用户可能会喜欢的内容。
+- 基于内容的过滤：此方法使用项目特征来推荐与用户过去喜欢的类似的其他项目。
+- 混合方法：结合协同和基于内容的过滤以提高推荐准确度。
 
 ## 实现简单的推荐系统
 
 ### 协同过滤示例
 
-这里是一个使用 Python 库如 surprise 的简单协同过滤示例：
+这里是一个使用 Python 库如 `surprise` 的简单协同过滤示例：
 
+```
 from surprise import SVD
-
 from surprise import Dataset
-
 from surprise import accuracy
-
 from surprise.model_selection import train_test_split
 
 # 加载数据集
-
 data = Dataset.load_builtin('ml-100k')
 
 # 样本训练/测试分割
-
 trainset, testset = train_test_split(data, test_size=.25)
 
 # 使用 SVD 算法
-
 algo = SVD()
 
 # 在训练集上训练
-
 algo.fit(trainset)
 
 # 预测并计算准确度
-
 predictions = algo.test(testset)
-
 accuracy.rmse(predictions)
+```
 
-此代码使用 surprise 库通过 SVD 算法实现一个简单的协同过滤系统。
+此代码使用 `surprise` 库通过 SVD 算法实现一个简单的协同过滤系统。
 
 ### 基于内容的过滤示例
 
 使用向量技术如 TF-IDF 实现基于内容的过滤系统。以下是一个基本示例：
 
+```
 from sklearn.feature_extraction.text import TfidfVectorizer
-
 from sklearn.metrics.pairwise import linear_kernel
-
 import pandas as pd
 
 # 样本数据
-
 movies = pd.DataFrame({
+```
+
+
+
+# 电影推荐系统示例
 
 'title': ['The Matrix', 'Inception', 'Interstellar'],
 
@@ -2169,45 +1851,37 @@ movies = pd.DataFrame({
 
 '一支探险队通过时空虫洞进行旅行。']
 
-})
+## 计算 TF-IDF 矩阵
 
-# 计算 TF-IDF 矩阵
+`tfidf = TfidfVectorizer(stop_words='english')`
 
-tfidf = TfidfVectorizer(stop_words='english')
+`tfidf_matrix = tfidf.fit_transform(movies['description'])`
 
-tfidf_matrix = tfidf.fit_transform(movies['description'])
+## 计算余弦相似度矩阵
 
-# 计算余弦相似度矩阵
+`cosine_sim = linear_kernel(tfidf_matrix, tfidf_matrix)`
 
-cosine_sim = linear_kernel(tfidf_matrix, tfidf_matrix)
+## 获取推荐的功能
 
-# 获取推荐的功能
-
+```
 def get_recommendations(title, cosine_sim=cosine_sim):
+    idx = movies.index[movies['title'] == title][0]
+    sim_scores = list(enumerate(cosine_sim[idx]))
+    sim_scores = sorted(sim_scores, key=lambda x: x[1], reverse=True)
+    sim_scores = sim_scores[1:4]
+    movie_indices = [i[0] for i in sim_scores]
+    return movies['title'].iloc[movie_indices]
+```
 
-idx = movies.index[movies['title'] == title][0]
+## 获取《黑客帝国》的推荐
 
-sim_scores = list(enumerate(cosine_sim[idx]))
-
-sim_scores = sorted(sim_scores, key=lambda x: x[1], reverse=True)
-
-sim_scores = sim_scores[1:4]
-
-movie_indices = [i[0] for i in sim_scores]
-
-return movies['title'].iloc[movie_indices]
-
-# 获取《黑客帝国》的推荐
-
-print(get_recommendations('The Matrix'))
+`print(get_recommendations('The Matrix'))`
 
 此示例演示了一个简单的基于内容的推荐系统，使用 TF-IDF 向量化余弦相似度根据描述推荐类似的电影。
 
 ## 结论
 
 构建推荐系统涉及理解用户偏好并采用适当的过滤技术以有效地个性化建议。无论是使用协同、基于内容的还是混合方法，这些系统通过提供相关和针对性的推荐来增强用户参与度。
-
-编程中的任务组织
 
 # 编程中的任务组织
 
@@ -2221,29 +1895,28 @@ print(get_recommendations('The Matrix'))
 
 函数是将代码组织成可重用块的基本方式。它们有助于将复杂任务分解成更简单的部分。
 
+```
 def calculate_area(radius):
+    pi = 3.14159
+    return pi * radius * radius
+```
 
-pi = 3.14159
-
-return pi * radius * radius
-
-在上面的例子中，calculate_area 函数封装了计算圆面积的逻辑，使其可重用且易于理解。
+在上面的例子中，`calculate_area`函数封装了计算圆面积的逻辑，使其可重用且易于理解。
 
 ### 模块化
 
 模块化涉及将程序划分为独立的模块，每个模块负责特定的功能部分。这种方法提高了可维护性和可扩展性。
 
+```
 # 模块：math_operations.py
-
 def add(a, b):
-
-return a + b
+    return a + b
 
 def subtract(a, b):
+    return a - b
+```
 
-return a - b
-
-通过将操作分离到如 math_operations.py 这样的模块中，您可以一起组织相关任务，使代码库更干净、更有组织。
+通过将操作分离到如`math_operations.py`这样的模块中，您可以一起组织相关任务，使代码库更干净、更有组织。
 
 ## 任务优先级
 
@@ -2253,21 +1926,18 @@ return a - b
 
 任务队列允许高效地优先排序和调度任务。它们通常用于后端系统以管理后台作业。
 
+```
 from queue import PriorityQueue
 
 tasks = PriorityQueue()
-
 tasks.put((1, '高优先级任务'))
-
 tasks.put((3, '低优先级任务'))
-
 tasks.put((2, '中等优先级任务'))
 
 while not tasks.empty():
-
-priority, task = tasks.get()
-
-print(f'执行：{task}')
+    priority, task = tasks.get()
+    print(f'执行：{task}')
+```
 
 上述示例演示了使用一个基于优先级级别的任务队列来管理任务。
 
@@ -2279,15 +1949,15 @@ print(f'执行：{task}')
 
 版本控制系统（如 Git）在跟踪代码随时间的变化方面发挥着关键作用，使团队能够高效协作。
 
+```
 $ git init
-
 $ git add .
-
 $ git commit -m "Initial commit"
+```
 
 使用 Git 命令，开发者可以跟踪更改、回滚到先前状态，并与他人协作，而不会失去对任务进度的跟踪。
 
-# 结论
+## 结论
 
 有效地组织任务是成功编程的基石。通过分解任务、适当优先排序并跟踪其进度，开发者可以提高生产力并确保高质量软件的交付。
 
@@ -2300,11 +1970,8 @@ $ git commit -m "Initial commit"
 思维导图为程序员提供了几个优势：
 
 +   可视化：提供想法及其连接的视觉表示。
-
 +   组织：有助于结构化思想，使管理复杂项目变得更容易。
-
 +   灵活性：允许随着项目的演变轻松修改和适应。
-
 +   协作：促进团队内部的沟通和协作头脑风暴。
 
 ## 为编程项目创建思维导图
@@ -2325,47 +1992,33 @@ $ git commit -m "Initial commit"
 
 考虑一个简单的 Web 应用程序项目。以下是一个思维导图可能的样子：
 
+```
 Web 应用程序
-
 ├── 用户界面
-
-│   ├── 首页
-
-│   ├── 登录页面
-
-│   └── 仪表板
-
+│   ├── 首页
+│   ├── 登录页面
+│   └── 仪表板
 ├── 后端
-
-│   ├── API 端点
-
-│   ├── 数据库模式
-
-│   └── 认证
-
+│   ├── API 端点
+│   ├── 数据库模式
+│   └── 认证
 └── 部署
-
-├── 服务器配置
-
-├── 持续集成/持续部署
-
-└── 监控
+    ├── 服务器配置
+    ├── 持续集成/持续部署
+    └── 监控
+```
 
 ## 思维导图工具
 
 几种软件工具可以帮助创建数字思维导图：
 
 +   XMind：一个流行的思维导图工具，具有丰富的协作和定制功能。
-
 +   FreeMind：一款提供直观界面且适合快速制作思维导图的开源工具。
-
 +   MindMeister：一款具有实时协作和与其他项目管理工具集成的基于网络的工具。
 
 ## 结论
 
 思维导图是程序员可视化和管理项目组件的有价值技术。通过采用这种方法，开发者可以增强他们的规划、问题解决和协作能力，最终导致更成功的项目结果。
-
-JavaScript 中的错误处理
 
 # JavaScript 中的错误处理
 
@@ -2379,7 +2032,9 @@ JavaScript 错误通常分为以下几类：
 
 这些发生在代码违反语言语法规则时。例如：
 
+```
 console.log("Hello World"
+```
 
 在上面的例子中，缺少的闭合括号将导致语法错误。
 
@@ -2387,89 +2042,77 @@ console.log("Hello World"
 
 这些错误发生在代码执行期间。例如：
 
+```
 let result = 10 / userInput;
+```
 
-如果 userInpu t 是未定义的，此行将抛出运行时错误。
+如果`userInput`是未定义的，此行将抛出运行时错误。
 
 ### 逻辑错误
 
 这些是导致结果不正确但自身不抛出错误的逻辑错误。例如：
 
+```
 if (score = 100) {
-
-console.log("Perfect score!");
-
+    console.log("Perfect score!");
 }
+```
 
-使用 = 而不是 === 会导致逻辑错误。
+使用`=`而不是`===`会导致逻辑错误。
 
 ## 使用 try...catch 处理错误
 
-JavaScript 提供了 try...catch 语句来处理异常。这个构造允许你优雅地捕获和处理错误。
+JavaScript 提供了`try...catch`语句来处理异常。这个构造允许你优雅地捕获和处理错误。
 
 ### 基本结构
 
+```
 try {
-
-// 可能抛出错误的代码
-
+    // 可能抛出错误的代码
 } catch (error) {
-
-// 处理错误的代码
-
+    // 处理错误的代码
 }
+```
 
 这里有一个例子：
 
+```
 try {
-
-let data = JSON.parse('{"name": "John"}');
-
-console.log(data.name);
-
+    let data = JSON.parse('{"name": "John"}');
+    console.log(data.name);
 } catch (error) {
-
-console.error("Error parsing JSON:", error);
-
+    console.error("Error parsing JSON:", error);
 }
+```
 
-在这个例子中，如果 JSON 字符串格式不正确，catch 块将处理错误并记录它。
+在这个例子中，如果 JSON 字符串格式不正确，`catch`块将处理错误并记录它。
 
 ## 使用 finally
 
-可以使用 finall y 块来执行与 try-catch 结果无关的代码。这对于清理操作很有用。
+可以使用`finally`块来执行与 try-catch 结果无关的代码。这对于清理操作很有用。
 
+```
 try {
-
-// 可能抛出错误的代码
-
+    // 可能抛出错误的代码
 } catch (error) {
-
-// 错误处理
-
+    // 错误处理
 } finally {
-
-// 无论是否发生错误都会运行的代码
-
+    // 无论是否发生错误都会运行的代码
 }
+```
 
 示例：
 
+```
 try {
-
-let data = JSON.parse('{"name": "John"}');
-
-console.log(data.name);
-
+    let data = JSON.parse('{"name": "John"}');
+    console.log(data.name);
 } catch (error) {
-
-console.error("Error parsing JSON:", error);
-
+    console.error("Error parsing JSON:", error);
 } finally {
-
-console.log("Parsing attempt completed.");
-
+    console.log("Parsing attempt completed.");
 }
+```
 
 在这个例子中，无论是否发生错误，都会记录消息“解析尝试完成。”。
 
@@ -2477,14 +2120,10 @@ console.log("Parsing attempt completed.");
 
 这里是 JavaScript 错误处理的最佳实践：
 
-+   总是使用 try...catch 包围可能失败的代码。
-
++   总是使用`try...catch`包围可能失败的代码。
 +   为了调试目的记录错误。
-
 +   使用有意义的错误信息来帮助故障排除。
-
 +   避免捕获未处理的通用错误。
-
 +   考虑使用自定义错误类型以进行更具体的错误处理。
 
 通过遵循这些指南，您可以构建能够优雅处理错误并提供更好用户体验的应用程序。

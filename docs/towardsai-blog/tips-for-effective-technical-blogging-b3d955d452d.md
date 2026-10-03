@@ -1,8 +1,10 @@
+
+
 # 有效撰写技术博客的技巧
 
 > 原文：<https://pub.towardsai.net/tips-for-effective-technical-blogging-b3d955d452d?source=collection_archive---------2----------------------->
 
-## [技术](https://towardsai.net/p/category/technology)
+## 技术
 
 ## 我从 8 个月的持续写作中学到了什么
 
@@ -10,7 +12,7 @@
 
 由[阿恩尔·哈萨诺维奇](https://unsplash.com/@arnelhasanovic?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-今年，作为一名数据科学家、博客作者/作家(无论你怎么称呼它)，甚至作为一个人，我所取得的进步远远超出了我的预期，考虑到我们周围发生的混乱，我觉得这似乎很荒谬。当然，我认为今年帮助我进步的因素有很多，但今天我专注于博客，特别是技术博客。
+今年，作为一名数据科学家、博客作者/作家（无论你怎么称呼它），甚至作为一个人，我所取得的进步远远超出了我的预期，考虑到我们周围发生的混乱，我觉得这似乎很荒谬。当然，我认为今年帮助我进步的因素有很多，但今天我专注于博客，特别是技术博客。
 
 我很早就知道写博客是传播思想的有效策略，因为在我决定成为一名键盘战士之前，我已经阅读了很多方法。事实上，开始写博客让我开阔了眼界，看到了写作给我带来的更多好处，比如组织我的想法，改善沟通，让我的名字出现在那里。
 
@@ -18,15 +20,15 @@
 
 ### 我认为写博客对你有利的原因
 
-towardsdatascience.com](https://towardsdatascience.com/3-reasons-why-you-should-have-a-data-science-blog-cdc1d4b0e8f4) 
+towardsdatascience.com](https://towardsdatascience.com/3-reasons-why-you-should-have-a-data-science-blog-cdc1d4b0e8f4)
 
 被人工智能的世界迷住了，不可避免的是，我将不得不写一些技术文章来更好地解释我的想法和我正在学习的东西。
 
-自从发表我的第一篇帖子 [*混淆矩阵【未混淆*](https://towardsdatascience.com/confusion-matrix-un-confused-1ba98dee0d7f) 以来，已经积累了 *4.6k* 的浏览量*2020 年*2 月 16 日，*到目前为止，我已经写了 36 篇帖子(这是第 37 篇)，并被授予了**媒体人工智能类顶级作家**的地位。虽然远不是顶尖的技术作家，但在我写作的短暂时间里，我已经能够找到一些策略，帮助我有效地写下我的想法，并把我放在中等收入者的前 10%。*
+自从发表我的第一篇帖子 [*混淆矩阵【未混淆*](https://towardsdatascience.com/confusion-matrix-un-confused-1ba98dee0d7f) 以来，已经积累了 *4.6k* 的浏览量*2020 年*2 月 16 日，*到目前为止，我已经写了 36 篇帖子（这是第 37 篇），并被授予了**媒体人工智能类顶级作家**的地位。虽然远不是顶尖的技术作家，但在我写作的短暂时间里，我已经能够找到一些策略，帮助我有效地写下我的想法，并把我放在中等收入者的前 10%。*
 
 说到这里，我想分享一下我所学到的东西。为了回报对我如此好并在今年对我的个人成长做出巨大贡献的人们…
 
-*附:非常感谢大家*
+*附：非常感谢大家*
 
 ## 知道你在和谁说话吗
 
@@ -42,7 +44,7 @@ towardsdatascience.com](https://towardsdatascience.com/3-reasons-why-you-should-
 
 ## 在读者的脑海中画一幅画
 
-你看到我上面做的了吗？我举了一个例子，说明我们的行为和声音是如何随着我们的谈话对象而变化的。我举了我妈妈对一个婴儿(我 1 岁的侄女)说话的例子，这很容易理解——事实上，你可能甚至在脑海中描绘了整个事件。这个例子正好说明了我的观点。
+你看到我上面做的了吗？我举了一个例子，说明我们的行为和声音是如何随着我们的谈话对象而变化的。我举了我妈妈对一个婴儿（我 1 岁的侄女）说话的例子，这很容易理解——事实上，你可能甚至在脑海中描绘了整个事件。这个例子正好说明了我的观点。
 
 当学习一个技术概念时，我们通常有一种方法来描绘出我们所理解的我们头脑中正在发生的事情。通常，像我上面做的那样使用插图会有所帮助，但有时当我们使用类比时，图片会更好地击中要害。例如，我记得当我第一次开始学习神经网络时，总会有一张真实神经元的图片。随着我对深度学习了解的越来越多，我意识到我们大脑中的神经元和人工神经网络的功能并不完全相同，但这种类比一直困扰着我。
 
@@ -54,17 +56,17 @@ towardsdatascience.com](https://towardsdatascience.com/3-reasons-why-you-should-
 
 在一个比以往任何时候都更需要我们关注的世界里，简洁是写作的关键。每篇博客文章应该只写你正在写的东西，任何其他信息都应该链接到另一篇文章中——你可能已经注意到我在这篇文章的开头就这样做了。
 
-是的，当你写了更多的帖子时，这更容易，因为你可以链接到你自己的帖子，然而，我偶尔会发现自己链接到其他人的帖子(认可高质量的工作绝对没有错)。
+是的，当你写了更多的帖子时，这更容易，因为你可以链接到你自己的帖子，然而，我偶尔会发现自己链接到其他人的帖子（认可高质量的工作绝对没有错）。
 
 > 保持信息的大小，将大的主题分解成小的帖子。
 
 我相信机器学习领域的王者是杰森·布朗利，也就是机器学习大师。老实说，我不认为有一篇帖子没有链接到他正在讨论的其他主题——如果你找到了一篇，请在回复中留下该帖子的链接。
 
-> **注意**:另一个很好的例子是维基百科。
+> **注意**：另一个很好的例子是维基百科。
 
 ## 易于阅读的格式
 
-让我们面对现实吧。大多数人并不真正阅读博客，他们只是浏览一下！当我查看我的帖子的阅读时间统计时，这一点得到了证实。我的上一篇文章， [*从头开始的算法:K-最近邻*](https://towardsdatascience.com/algorithms-from-scratch-k-nearest-neighbors-fe19b431a57) *，*是一个 6 分钟读按介质。我们来看看用户在这个故事上的平均阅读时间…
+让我们面对现实吧。大多数人并不真正阅读博客，他们只是浏览一下！当我查看我的帖子的阅读时间统计时，这一点得到了证实。我的上一篇文章， [*从头开始的算法：K-最近邻*](https://towardsdatascience.com/algorithms-from-scratch-k-nearest-neighbors-fe19b431a57) *，*是一个 6 分钟读按介质。我们来看看用户在这个故事上的平均阅读时间…
 
 ![](img/b6b58f9b3b67360a7a09d9c54bb50b24.png)![](img/213ea61789bb5633f57d4d577359c4f2.png)
 
@@ -74,26 +76,30 @@ towardsdatascience.com](https://towardsdatascience.com/3-reasons-why-you-should-
 
 我要说的是，你的**标题、子标题和子标题**本身应该讲述一个足够引人注目的故事，但不要让读者觉得他们不需要阅读下面的内容。一个很好的例子就是我的最后一篇帖子…
 
-[](https://towardsdatascience.com/algorithms-from-scratch-k-nearest-neighbors-fe19b431a57) [## 从头开始的算法:K-最近邻
+[](https://towardsdatascience.com/algorithms-from-scratch-k-nearest-neighbors-fe19b431a57) [## 从头开始的算法：K-最近邻
 
 ### 从头开始详述和构建 K-NN 算法
 
-towardsdatascience.com](https://towardsdatascience.com/algorithms-from-scratch-k-nearest-neighbors-fe19b431a57) 
+towardsdatascience.com](https://towardsdatascience.com/algorithms-from-scratch-k-nearest-neighbors-fe19b431a57)
 
 因此，我不是简单地自吹自擂，这里有一个详细的职位，正是我的意思…
 
 [](https://www.horizonpeakconsulting.com/how-to-write-headlines-for-readers-google/) [## 如何为读者和谷歌|地平线峰博客写标题
 
-### 构思一个具有煽动性的标题是写作 101。这是所有职业作家(或任何人谁收到任何…
+### 构思一个具有煽动性的标题是写作 101。这是所有职业作家（或任何人谁收到任何…
 
-www.horizonpeakconsulting.com](https://www.horizonpeakconsulting.com/how-to-write-headlines-for-readers-google/) 
+www.horizonpeakconsulting.com](https://www.horizonpeakconsulting.com/how-to-write-headlines-for-readers-google/)
 
-要实现美观的格式，您还可以做以下事情:
+要实现美观的格式，您还可以做以下事情：
 
 *   使用**项目符号和数字**可有效给出个别要点和实际的逐步说明
+
 *   **缩进章节**突出显示重要章节。
+
 *   **留白**让读者的眼睛得到休息——在一些数学探索或技术作品的任何其他复杂部分之后非常有效
+
 *   **彩色&有趣的图片**将注意力吸引到重要的部分
+
 *   简短的段落让你的作品易于阅读
 
 ## 练习，练习，再练习…
@@ -115,3 +121,4 @@ www.horizonpeakconsulting.com](https://www.horizonpeakconsulting.com/how-to-writ
 ### 在世界上最大的职业社区 LinkedIn 上查看 Kurtis Pykes 的个人资料。Kurtis 有一个工作列在他们的…
 
 www.linkedin.com](https://www.linkedin.com/in/kurtispykes/)
+

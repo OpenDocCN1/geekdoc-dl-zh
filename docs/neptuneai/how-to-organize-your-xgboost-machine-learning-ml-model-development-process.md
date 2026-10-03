@@ -1,3 +1,4 @@
+
 # 如何组织你的 XGBoost 机器学习(ML)模型开发过程:最佳实践
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/how-to-organize-your-xgboost-machine-learning-ml-model-development-process>
@@ -16,7 +17,7 @@ XGBoost 是一个顶级的渐变增强库，可以在 Python、Java、C++、R �
 
 ## 使用 XGBoost 进行 ML 模型开发通常是什么样子
 
-### **准备好数据集**
+### 准备好数据集
 
 在训练任何模型之前，我们需要一个数据集。对于这个示例，我们将使用 Scikit-learn 生成一个分类数据集。在现实生活中，你可能已经准备好了一些特性，你将会加载它们。
 
@@ -30,10 +31,9 @@ X = pd.DataFrame(X,columns=["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10"])
 y = pd.DataFrame(y,columns=["Target"])
 
 X_train, X_test, y_train, y_test = train_test_split( X, y, test_size=0.33, random_state=42)
-
 ```
 
-### **训练 XGBoost 模型**
+### 训练 XGBoost 模型
 
 接下来，我们将导入 XGBoost，设置我们的[参数](https://web.archive.org/web/20221206005417/https://xgboost.readthedocs.io/en/latest/parameter.html)。由于这是一个二元分类，我们使用`logistic`目标。之后，我们用这些参数初始化分类器。您也可以使用 YAML 文件传入参数。
 
@@ -47,7 +47,6 @@ classification = xgb.XGBClassifier(**params)
 
 ```py
 classification.fit(X_train, y_train)
-
 ```
 
 培训之后，我们需要保存模型，以便在部署过程中使用它。
@@ -63,7 +62,6 @@ joblib.dump(classification, 'classifier.pkl')
 from sklearn.metrics import classification_report
 
 print(classification_report(predictions,y_test))
-
 ```
 
 最后，我们将获得的预测转换成数据帧，并保存为 csv 文件以供将来参考，或者进行一些[深层错误分析](/web/20221206005417/https://neptune.ai/blog/deep-dive-into-error-analysis-and-model-debugging-in-machine-learning-and-deep-learning)。
@@ -85,7 +83,6 @@ pd.DataFrame(predictions, columns=["Predictions"]).to_csv("predict.csv")
 
 ```py
 pip install neptune-client
-
 ```
 
 为 Jupyter 笔记本配置 Neptune 是必不可少的，因为它使我们能够将笔记本检查点保存到 Neptune。如果您不使用笔记本电脑，可以跳过这一部分。
@@ -94,14 +91,12 @@ pip install neptune-client
 
 ```py
 pip install neptune-notebooks
-
 ```
 
 安装后，您必须启用扩展，以便与您的 Jupyter 笔记本电脑集成:
 
 ```py
 jupyter nbextension enable --py neptune-notebooks
-
 ```
 
 如果你在 JupyterLab 上工作，你可以毫无问题地安装[扩展。](https://web.archive.org/web/20221206005417/https://docs.neptune.ai/integrations-and-supported-tools/ide-and-notebooks/jupyter-lab-and-jupyter-notebook)
@@ -124,13 +119,12 @@ pip install neptune-contrib[monitoring]
 
 现在将提示您输入 API 令牌。一旦连接成功，你可以通过点击上传按钮上传你的笔记本到 Neptune。
 
-之后，我们使用‘neptune . init’来初始化通信，并将当前脚本/笔记本与您在 Neptune 中的项目连接起来。
+之后，我们使用`neptune.init`来初始化通信，并将当前脚本/笔记本与您在 Neptune 中的项目连接起来。
 
 ```py
 import neptune
 
 neptune.init(project_qualified_name='mwitiderrick/sandbox', api_token='YOUR_API_KEY')
-
 ```
 
 在这种情况下，我使用的是在你注册时自动创建的“沙盒”项目。但是，您可以在“项目”标签中创建新项目。
@@ -155,7 +149,7 @@ experiment = neptune.create_experiment(name='xgb', tags=['train'], params=params
 
 在笔记本上工作时，一旦你完成了运行实验，确保你的运行`neptune.stop()`完成当前的工作(在脚本中实验自动停止)。
 
-### 创建 Neptune 回调并将其传递给“fit”
+### 创建 Neptune 回调并将其传递给`fit`
 
 为了将训练指标记录到 Neptune，我们使用了来自 neptune-contrib 库的现成回调。这很酷，因为这是我们在训练阶段唯一需要添加的东西。
 
@@ -197,7 +191,6 @@ neptune.set_property('x_train_version', hashlib.md5(X_train.values).hexdigest())
 neptune.set_property('y_train_version', hashlib.md5(y_train.values).hexdigest())
 neptune.set_property('x_test_version', hashlib.md5(X_test.values).hexdigest())
 neptune.set_property('y_test_version', hashlib.md5(y_test.values).hexdigest())
-
 ```
 
 之后，您可以在项目的 details 选项卡下看到版本。
@@ -212,7 +205,6 @@ neptune.set_property('y_test_version', hashlib.md5(y_test.values).hexdigest())
 
 ```py
 neptune.log_artifact('classifier.pkl')
-
 ```
 
 ### 你认为你还需要的任何版本
@@ -230,7 +222,6 @@ expl = dx.Explainer(classification, X, y, label="XGBoost")
 log_global_explanations(expl, numerical_features=["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10"])
 
 log_explainer('explainer.pkl', expl)
-
 ```
 
 这样做之后，实验的工件部分将会有经过腌制的解释器和图表。
@@ -264,26 +255,23 @@ project = neptune.init('mwitiderrick/sandbox',api_token='YOUR_TOKEN',
 )
 my_exp = project.get_experiments(id='SAN-21')[0]
 experiment.download_artifact("classifier.pkl","model"))
-
 ```
 
 当你想操作你的模型并从你的实验报告中直接获取它们时，这是很有用的。但是将模型投入生产是另外一个故事🙂
 
-结论
+## 结论
 
-## 希望这已经向您展示了使用 Neptune 向 XGBoost 训练脚本添加[实验跟踪](/web/20221206005417/https://neptune.ai/experiment-tracking)和模型版本控制是多么容易。
+希望这已经向您展示了使用 Neptune 向 XGBoost 训练脚本添加[实验跟踪](/web/20221206005417/https://neptune.ai/experiment-tracking)和模型版本控制是多么容易。
 
 具体来说，我们讲述了如何:
 
-设置海王星
+- 设置海王星
+- 使用 Neptune 回调来记录我们的 XGBoost 培训课程
+- 分析和比较海王星的实验
+- 海王星上各种项目版本
+- 与团队成员协作
+- 从海王星下载你的神器
 
-*   使用 Neptune 回调来记录我们的 XGBoost 培训课程
-*   分析和比较海王星的实验
-*   海王星上各种项目版本
-*   与团队成员协作
-*   从海王星下载你的神器
-*   希望有了这些信息，XGBoost 模型现在会更清晰，更易于管理。
+希望有了这些信息，XGBoost 模型现在会更清晰，更易于管理。
 
 感谢阅读！
-
-Thanks for reading!

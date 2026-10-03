@@ -1,14 +1,15 @@
+
 # Rasa 101:构建天气助手
 
 > 原文：<https://pub.towardsai.net/rasa-101-building-a-weather-assistant-244489316d11?source=collection_archive---------1----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 您将了解什么是 RASA 框架以及如何使用它
 
 ![](img/25a7a2657110a3b492341bc73a1830b9.png)
 
-[来源:[拉莎](https://rasa.com/) ]
+[来源: [拉莎](https://rasa.com/) ]
 
 **首先，什么是 Rasa？**
 
@@ -51,7 +52,12 @@ $ pip3 install -U pip
 
 ```
 $ pip3 install rasa
-**Check the installed rasa version with:** $ rasa --version
+```
+
+**检查已安装的 rasa 版本：**
+
+```
+$ rasa --version
 ```
 
 我的系统中安装了`rasa 2.0.2`版本。已经发布了更新的版本，但是不要担心，我们的简单实现可以毫无问题地适应它们。
@@ -87,17 +93,17 @@ $ rasa init --no-prompt
    └── test_stories.yml
 ```
 
-简单介绍一下。 ***actions.py*** 文件包含了我们希望我们的助手执行的所有定制动作(我们将在后面详细讨论)。 ***config.yml*** 包含 Rasa 用于训练的管道。***credentials . yml***包含您的机器人正在使用的语音和聊天平台的凭证。在 ***nlu.yml*** ， ***stories.yml*** 和 ***rules.yml*** 中定义了我们助手的所有 nlu 训练数据。 ***domain.yml*** 定义了你的助手运作的宇宙。 ***端点. yml*** 包含了你的 bot 可以使用的不同端点。最后，每个训练好的模型都存储在 ***模型*** 文件夹中，所有用于测试的数据都应该存储在 ***测试*** 文件夹中。
+简单介绍一下。`actions.py`文件包含了我们希望我们的助手执行的所有定制动作(我们将在后面详细讨论)。`config.yml`包含 Rasa 用于训练的管道。`credentials.yml`包含您的机器人正在使用的语音和聊天平台的凭证。在`nlu.yml`、`stories.yml`和`rules.yml`中定义了我们助手的所有 nlu 训练数据。`domain.yml`定义了你的助手运作的宇宙。`endpoints.yml`包含了你的 bot 可以使用的不同端点。最后，每个训练好的模型都存储在`models`文件夹中，所有用于测试的数据都应该存储在`tests`文件夹中。
 
 当然，我们不会全部使用。我们将首先写入所有 NLU 数据，我们将在域文件中定义它们，最后，我们将创建一个自定义操作来获取我们想要的天气数据。
 
 ## 创建 NLU 数据
 
-Rasa 使用 3 个文件管理 bot 的训练 NLU 数据， ***nlu.yml*** ， ***stories.yml*** 和 ***rules.yml*** 。你可能会碰到 ***。md*** 文件，因为 Rasa 在以前的 Rasa 开源 1.x 版本中使用了它们。它们仍然受到支持，但不推荐使用，因为它们会降低训练速度。
+Rasa 使用 3 个文件管理 bot 的训练 NLU 数据，`nlu.yml`、`stories.yml`和`rules.yml`。你可能会碰到`.md`文件，因为 Rasa 在以前的 Rasa 开源 1.x 版本中使用了它们。它们仍然受到支持，但不推荐使用，因为它们会降低训练速度。
 
 回到我们的助手。我们将稍微修改前两个文件。
 
-**nlu . yml:**
+**nlu.yml:**
 
 对于助手来说，无论用户如何表达他们的信息，都要识别用户在说什么，我们需要提供助手可以学习的示例信息。
 
@@ -151,7 +157,7 @@ Rasa 使用 3 个文件管理 bot 的训练 NLU 数据， ***nlu.yml*** ， ***s
 
 机器人被训练来识别说出的意图并提取其中的实体。在我们的例子中，唯一的实体是城市名`location`。
 
-**The stories.yml:**
+**stories.yml:**
 
 故事是训练助手根据用户之前在对话中所说的内容做出正确反应的示例对话。故事格式显示了用户消息的意图，随后是助手的动作或响应。你的第一个故事应该展示一个对话流，在这个对话流中，助手以一种直接的方式帮助用户完成他们的目标(愉快的路径)。稍后，您可以为用户不想提供他们的信息或切换到不相关的主题(不愉快的路径)的情况添加故事。
 
@@ -163,7 +169,7 @@ Rasa 使用 3 个文件管理 bot 的训练 NLU 数据， ***nlu.yml*** ， ***s
 
 这里重要的是，如果我们用相同的名称定义一个槽和一个实体，它们会被自动映射。当然，您可以手动对它们进行不同的映射，但这超出了本文的范围。
 
-让我们看看，现在，我们的两个故事。在第一个例子中，用户询问天气。由于我们不知道是哪个城市，机器人通过 *utter_ask_location* 动作来请求它。这称为**响应**，在域文件中定义。然后提取*城市*，并进行槽实体映射。我们执行自定义动作 *action_get_weather* ，它在 actions.py 文件中有详细的定义。最后，为了更好的用户体验，我们将插槽重置为`null`。
+让我们看看，现在，我们的两个故事。在第一个例子中，用户询问天气。由于我们不知道是哪个城市，机器人通过`utter_ask_location`动作来请求它。这称为**响应**，在域文件中定义。然后提取`city`，并进行槽实体映射。我们执行自定义动作`action_get_weather`，它在`actions.py`文件中有详细的定义。最后，为了更好的用户体验，我们将插槽重置为`null`。
 
 ```
 - story: ask weather happy path
@@ -197,7 +203,7 @@ Rasa 使用 3 个文件管理 bot 的训练 NLU 数据， ***nlu.yml*** ， ***s
 
 作为机器人的一个例子，你可以看到实体和插槽被特别设置在一个故事中(这里是马德里和罗马)。这有助于助手了解如何将实体的值映射到适当的槽。
 
-**domain . yml:**
+**domain.yml:**
 
 这个文件是最重要的。它明确地定义了我们模型的所有配置，助手将在其中运行的世界。在这个文件中，我们列出了我们想要助手理解和处理的所有意图、响应、实体、槽和动作。下面我们在适当的部分为我们的天气助手添加数据。
 
@@ -205,25 +211,29 @@ Rasa 使用 3 个文件管理 bot 的训练 NLU 数据， ***nlu.yml*** ， ***s
 intents:
   - weather
   - weather_city
-  - cityentities:
-  - locationslots:
+  - city
+entities:
+  - location
+slots:
   location:
     type: text
-    influence_conversation: trueresponses:
+    influence_conversation: true
+responses:
   utter_ask_location:
-  - text: "For which city?"actions:
+  - text: "For which city?"
+actions:
   - action_get_weather
 ```
 
 ## 编写自定义操作
 
-我们最后要修改的文件是 ***actions.py*** 。自定义操作用于运行您想要的任何代码，例如调用 API 或查询数据库。我们将在这里做第一个。我们使用 [OpenWeatherMap](https://openweathermap.org/) API，因为它简单且免费。你只需要创建一个基本的免费账户，你就可以通过 API 密匙访问他们的数据。
+我们最后要修改的文件是`actions.py`。自定义操作用于运行您想要的任何代码，例如调用 API 或查询数据库。我们将在这里做第一个。我们使用 [OpenWeatherMap](https://openweathermap.org/) API，因为它简单且免费。你只需要创建一个基本的免费账户，你就可以通过 API 密匙访问他们的数据。
 
-为了使 Rasa 能够与这些自定义操作(即*操作服务器*)进行交互，必须启用该端点。接下来的两行在***endpoints . yml***文件中被注释掉，我们必须撤销它。如您所见，Rasa 通过 5055 端口与动作服务器通信。
+为了使 Rasa 能够与这些自定义操作(即*操作服务器*)进行交互，必须启用该端点。接下来的两行在`endpoints.yml`文件中被注释掉，我们必须撤销它。如您所见，Rasa 通过 5055 端口与动作服务器通信。
 
 ```
 action_endpoint:
- url: "[http://localhost:5055/webhook](http://localhost:5055/webhook)"
+ url: "http://localhost:5055/webhook"
 ```
 
 我们创建一个动作类，并将其名称定义为`action_get_weather`。该名称必须在 actions 部分下的域文件中定义。
@@ -231,29 +241,35 @@ action_endpoint:
 ```
 import requests
 from rasa_sdk import Action
-from rasa_sdk.events import SlotSetclass ActionGetWeather(Action):
-    """ Return today's weather forecast"""def name(self):
+from rasa_sdk.events import SlotSet
+
+class ActionGetWeather(Action):
+    """ Return today's weather forecast"""
+
+    def name(self):
       return "action_get_weather"
 ```
 
-接下来，当我们的助手触发这个动作时，将执行`run`方法。该方法使用了*调度器*、*、*、*跟踪器*和*域*组件。*调度器*用于通过`utter_message`方法将消息发送回用户。状态*跟踪器*跟踪整个对话，这里用于使用`tracker.get_slot(location)`访问槽值。*域*包含机器人的域。
+接下来，当我们的助手触发这个动作时，将执行`run`方法。该方法使用了*调度器*、*跟踪器*和*域*组件。*调度器*用于通过`utter_message`方法将消息发送回用户。状态*跟踪器*跟踪整个对话，这里用于使用`tracker.get_slot(location)`访问槽值。*域*包含机器人的域。
 
 在下一个方法中，检索槽的值，向天气 API 发出一个 *get* 请求，并将结果返回给用户。如果出现问题，机器人会说出来。最后，`SlotSet("location", None)`重置插槽。这样，用户可以再次请求不同城市的天气预报。我认为最好有一个更通用的助手。更现实的实现是，如果存储了一个永久的城市，机器人会要求用户确认这是否是他们想要了解的城市。
 
 ```
-def run(self, dispatcher, tracker, domain):city = tracker.get_slot('location')
-  api_token = <YOUR_API_TOKEN>
-  url = "[https://api.openweathermap.org/data/2.5/weather](https://api.openweathermap.org/data/2.5/weather)"
-  payload = {"q": city, "appid": api_token, "units": "metric", "lang": "en"}
-  response = requests.get(url, params=payload)
-  if response.ok:
-    description = response.json()["weather"][0]["description"]
-    temp = round(response.json()["main"]["temp"])
-    city = response.json()["name"]
-    msg = f"The current temperature in {city} is {temp} degree Celsius. Today's forecast is {description}"
-  else:
-    msg = "I'm sorry, an error with the requested city as occured."dispatcher.utter_message(msg)
-  return [SlotSet("location", None)]
+def run(self, dispatcher, tracker, domain):
+    city = tracker.get_slot('location')
+    api_token = <YOUR_API_TOKEN>
+    url = "https://api.openweathermap.org/data/2.5/weather"
+    payload = {"q": city, "appid": api_token, "units": "metric", "lang": "en"}
+    response = requests.get(url, params=payload)
+    if response.ok:
+        description = response.json()["weather"][0]["description"]
+        temp = round(response.json()["main"]["temp"])
+        city = response.json()["name"]
+        msg = f"The current temperature in {city} is {temp} degree Celsius. Today's forecast is {description}"
+    else:
+        msg = "I'm sorry, an error with the requested city as occured."
+    dispatcher.utter_message(msg)
+    return [SlotSet("location", None)]
 ```
 
 ## 训练你的模型
@@ -264,7 +280,7 @@ def run(self, dispatcher, tracker, domain):city = tracker.get_slot('location')
 $ rasa train
 ```
 
-培训完成后，我们可以开始和我们的助理交谈。首先，我们必须初始化动作服务器，代码写在 *actions.py* 文件中。
+培训完成后，我们可以开始和我们的助理交谈。首先，我们必须初始化动作服务器，代码写在`actions.py`文件中。
 
 ```
 $ rasa run actions
@@ -296,7 +312,10 @@ $ rasa visualize
 
 **参考文献**
 
-*   Rasa 官方文件:[https://rasa.com/docs/rasa/](https://rasa.com/docs/rasa/)
-*   Udemy 的 Rasa 工作坊:[https://www.udemy.com/course/rasa-certification-workshop/](https://www.udemy.com/course/rasa-certification-workshop/)
-*   Rasa 官方大师班:[https://www.youtube.com/playlist?list = pl 75 E0 QA 87 dlhqny 7 z 43 nduzhpo 6 qd-cRc](https://www.youtube.com/playlist?list=PL75e0qA87dlHQny7z43NduZHPo6qd-cRc)
-*   项目 GitHub 回购:[https://github.com/malamasn/rasa-weather-assistant](https://github.com/malamasn/rasa-weather-assistant)
+*   Rasa 官方文件: [https://rasa.com/docs/rasa/](https://rasa.com/docs/rasa/)
+
+
+
+*   Udemy 的 Rasa 工作坊：[https://www.udemy.com/course/rasa-certification-workshop/](https://www.udemy.com/course/rasa-certification-workshop/)
+*   Rasa 官方大师班：[https://www.youtube.com/playlist?list=PL75e0qA87dlHQny7z43NduZHPo6qd-cRc](https://www.youtube.com/playlist?list=PL75e0qA87dlHQny7z43NduZHPo6qd-cRc)
+*   项目 GitHub 回购：[https://github.com/malamasn/rasa-weather-assistant](https://github.com/malamasn/rasa-weather-assistant)

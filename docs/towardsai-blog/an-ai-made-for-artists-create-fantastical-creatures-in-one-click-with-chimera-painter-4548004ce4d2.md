@@ -1,10 +1,11 @@
+
 # 一个专为艺术家打造的人工智能——使用 Chimera Painter 一键创建梦幻生物
 
 > 原文：<https://pub.towardsai.net/an-ai-made-for-artists-create-fantastical-creatures-in-one-click-with-chimera-painter-4548004ce4d2?source=collection_archive---------3----------------------->
 
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
+## 深度学习
 
-## 这个工具非常适合艺术家或视频游戏设计师，他们必须制作同一生物的许多资产，并在想法之间快速迭代，以找到可能的最佳生物。
+这个工具非常适合艺术家或视频游戏设计师，他们必须制作同一生物的许多资产，并在想法之间快速迭代，以找到可能的最佳生物。
 
 ![](img/6d9ca5550c9d99dce90685b53cffd425.png)
 
@@ -37,6 +38,7 @@ GAN 培训流程。图片 via[Packt—GANs 原理](https://subscription.packtpub
 ## 更多关于奇美拉画家模型的信息
 
 他们使用这种 GAN 训练方法训练了多个发电机模型，并将表现最好的一个合并到 Chimera Painter 的演示中，您现在可以尝试，这是描述中的第一个链接。在这里，你可以看到一些使用不同模型生成的生物。这个最佳模型是根据艺术家的反馈决定的。他们能够通过改变生成器模型的超参数来生成许多不同的模型，超参数是决定所生成图像的一般风格的参数。这个过程称为“微调”，使用相同的架构和相同的训练数据集，迭代地更改这些参数以改善结果。这意味着随着时间的推移，他们总是可以通过简单地上传更好的模型来改进工具，而且它只会越来越好。
+
 但这不是一项简单的任务。
 
 ![](img/f54e26ac54bbbdbc71aad2502072363f.png)
@@ -68,7 +70,7 @@ GAN 培训流程。图片 via[Packt—GANs 原理](https://subscription.packtpub
 *   **在 [**LinkedIn**](https://www.linkedin.com/company/what-is-artificial-intelligence) 上关注我的项目**
 *   **一起学 AI，加入我们的 [**Discord 社区**](https://discord.gg/SVse4Sr) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！***
 
-## **参考**
+## 参考
 
 **[1] [奇美拉画家演示](https://storage.googleapis.com/chimera-painter/index.html) (2020)，作者 a .辛格·图尔，谷歌，[https://storage.googleapis.com/chimera-painter/index.html](https://storage.googleapis.com/chimera-painter/index.html)**
 

@@ -1,3 +1,5 @@
+
+
 # 机器学习系统。2:扩展 TensorFlow 的数据管道
 
 > 原文：<https://pub.towardsai.net/machine-learning-systems-pt-2-data-pipelines-with-tensorflow-extended-92da85180d0f?source=collection_archive---------2----------------------->
@@ -14,7 +16,7 @@ Oculus Rift。作者图片
 
 ### 对 MLOps 的简单介绍
 
-animadurkar.medium.com](https://animadurkar.medium.com/machine-learning-systems-pt-1-overview-and-challenges-2e3f60381583) 
+animadurkar.medium.com](https://animadurkar.medium.com/machine-learning-systems-pt-1-overview-and-challenges-2e3f60381583)
 
 在这一部分，我将展示如何使用 TensorFlow Extended (TFX)构建数据管道组件。这将遵循 DeepLearning.ai 在生产专业化中的机器学习工程(MLOps)中教授的工作和技能，特别是关于生产中的数据生命周期的第二个课程。我将在这里讨论最后一个作业，但是我将把它应用到一个新的数据集。我将使用的数据集是通过 Kaggle 得到的这个[中风预测数据集。](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset?datasetId=1120859&sortBy=voteCount)
 
@@ -29,7 +31,7 @@ animadurkar.medium.com](https://animadurkar.medium.com/machine-learning-systems-
 
 # 数据摄取
 
-我们将使用的主要软件包是 TFX 的 TensorFlow Extended。这个包有一些我们也需要的主要库，比如 tensorflow_data_validation 和 tensorfow _ transform。还有更多的库值得注意，但是我们现在只关注这些。
+我们将使用的主要软件包是 TFX 的 TensorFlow Extended。这个包有一些我们也需要的主要库，比如 `tensorflow_data_validation` 和 `tensorfow_transform`。还有更多的库值得注意，但是我们现在只关注这些。
 
 ```
 TensorFlow version: 2.8.0
@@ -60,7 +62,7 @@ TensorFlow Transform version: 1.7.0
 
 # 特征选择
 
-我们有几个数字或分类特征，假设我们已经设置了一个基线模型，我们可以使用 sklearn 的 SelectKBest 进行特征选择，以选择具有高预测能力的特征。理想情况下，我们会在构建基线模型后进行特征选择，以确定快速、易于解释的模型可能产生的结果。特征选择也由无数的技术组成，例如过滤方法、包装方法和嵌入方法；但是我们这里只关注单变量特征选择。
+我们有几个数字或分类特征，假设我们已经设置了一个基线模型，我们可以使用 `sklearn` 的 `SelectKBest` 进行特征选择，以选择具有高预测能力的特征。理想情况下，我们会在构建基线模型后进行特征选择，以确定快速、易于解释的模型可能产生的结果。特征选择也由无数的技术组成，例如过滤方法、包装方法和嵌入方法；但是我们这里只关注单变量特征选择。
 
 根据您要评估的输入(数值或分类)和输出(分类)数据类型，您可能需要使用不同的评分函数。
 
@@ -76,11 +78,11 @@ TensorFlow Transform version: 1.7.0
 
 使用 TensorFlow 方法构建数据管道的第一步是设置交互上下文，以便手动执行笔记本中的组件。前两行将 SQLite 数据库保存在预定义的目录中。
 
-然后，我们开始将数据集加载到 ExampleGen 中，这使我们能够将原始数据转换为 TFRecords，以便在管道的后续阶段进行更快的计算。
+然后，我们开始将数据集加载到 `ExampleGen` 中，这使我们能够将原始数据转换为 TFRecords，以便在管道的后续阶段进行更快的计算。
 
 ![](img/f24a13658ef6b31a4a0e47cb6df349e6.png)
 
-我们的文件是 CSV 格式的，所以我们使用 CsvExampleGen，但是我们输入的参数是目录路径，而不是文件位置本身。
+我们的文件是 CSV 格式的，所以我们使用 `CsvExampleGen`，但是我们输入的参数是目录路径，而不是文件位置本身。
 
 数据摄取是 ML 项目中经常被忽略的一个步骤，因为当你埋头于一个项目时，很容易只想开始“真正的建模工作”。数据摄取是所有道德考虑的起点，询问有关安全性、隐私和质量的适当问题至关重要。
 
@@ -90,7 +92,7 @@ TensorFlow Transform version: 1.7.0
 
 ![](img/de34102c158f453590b02fdac8da4bf5.png)![](img/5e067c792e11d72b4b0d5a6c893af82d.png)![](img/4ffd03884b84baa002de0c14f2bbe0de.png)
 
-统计模块展示了要素的类型、每个要素的值计数、缺失百分比、唯一性等等。您可以观察每个要素的分布，以确保协变量平衡，还可以比较 train_split 和 eval_split，这对于确保您的模型可以推广到新数据至关重要。
+统计模块展示了要素的类型、每个要素的值计数、缺失百分比、唯一性等等。您可以观察每个要素的分布，以确保协变量平衡，还可以比较 `train_split` 和 `eval_split`，这对于确保您的模型可以推广到新数据至关重要。
 
 您可以立即看到，像心脏病和高血压(以及我们的目标中风，它没有在图像中显示)这样的特征在零列中以红色突出显示。这表明我们有大量的零，这可能是一个问题，但对这些列来说是有意义的，因为它们已经被编码为 0/1。
 
@@ -98,11 +100,11 @@ TensorFlow Transform version: 1.7.0
 
 ## 推断和管理模式
 
-我们可以使用 SchemaGen 组件在训练和服务期间验证传入的数据集。这对于确保高数据质量至关重要，因为 ML 系统旨在实时预测新数据。
+我们可以使用 `SchemaGen` 组件在训练和服务期间验证传入的数据集。这对于确保高数据质量至关重要，因为 ML 系统旨在实时预测新数据。
 
 ![](img/4b68ed303a3e949749a0ac8df534cdaf.png)![](img/7ec9261e0cb4a0dbaceb55fb1c6aae5d.png)
 
-该模式向我们展示了每个特征的类型、存在、化合价、域和域值。我们也可以编辑 SchemaGen 来编辑这里的值。
+该模式向我们展示了每个特征的类型、存在、化合价、域和域值。我们也可以编辑 `SchemaGen` 来编辑这里的值。
 
 ![](img/650acbb81d5f5b3e0e07912a03f64307.png)
 
@@ -116,7 +118,7 @@ TFX 让我们可以轻松地根据自己的需求来设计模式。这是一个�
 
 我们可以通过简单地删除标签列并将我们的数据集保存到我们的服务数据集的新位置来模拟展示这个问题。
 
-然后，使用 StatsOptions 组件，我们可以推断模式并生成/验证统计数据，以检测我们提供的数据集中的异常。
+然后，使用 `StatsOptions` 组件，我们可以推断模式并生成/验证统计数据，以检测我们提供的数据集中的异常。
 
 ![](img/f2ad11c03540aa6075dfb52380b7560a.png)
 
@@ -136,7 +138,7 @@ TFX 让我们可以轻松地根据自己的需求来设计模式。这是一个�
 
 ![](img/30f93ea67a199963adfb452634b2381e.png)![](img/14927e9c4f0a4c683e7ec54d0299d899.png)![](img/a936507efdb97e46a37ef5f131695b46.png)![](img/c8aabebe458285f60d420b52974aab02.png)
 
-以上步骤类似于我们到目前为止已经看到的，只是不同之处在于导入新的管理模式。现在我们可以在它上面使用 ExampleValidator 来检测我们的每个 train 和 eval 分割中的异常。
+以上步骤类似于我们到目前为止已经看到的，只是不同之处在于导入新的管理模式。现在我们可以在它上面使用 `ExampleValidator` 来检测我们的每个 train 和 eval 分割中的异常。
 
 ![](img/fbb332e44e3dd7a5536f1b786af3b001.png)![](img/4a74f2038d3017921c8b02ce227ae77d.png)
 
@@ -144,7 +146,7 @@ TFX 让我们可以轻松地根据自己的需求来设计模式。这是一个�
 
 有三种类型的偏差很容易在实现中破坏我们的模型。
 
-1.  架构偏差:服务和培训数据不符合相同的架构。比如 int！=浮动。
+1.  架构偏差:服务和培训数据不符合相同的架构。比如 `int`！= `float`。
 2.  特征偏斜:训练特征值不同于服务特征值。例如，转换只应用于一个环境。
 3.  分布偏斜:训练数据集和服务数据集的分布有很大不同。可能是由于训练期间的错误采样方法、训练和服务数据之间的不同数据源，或者数据随时间变化。这可以是数据集偏移(特征和目标分布的显著差异)、协变量偏移(特征分布的显著差异)或概念偏移(特征到目标映射分布的显著差异)。
 
@@ -176,7 +178,7 @@ Writing stroke_transform.py
 
 # ML 元数据
 
-ML 元数据是 TFX 用来记录、跟踪和检索管道中每一步的东西。我不会在这个故事中覆盖代码，但这段 TFX 是非常重要的注意。过程中的每一步都通过交互上下文作为工件记录下来。您可以通过 id 或类型查询每个工件，以回忆哪些输入被提供给管道的特定阶段，重现结果，或者进行一般的故障排除。
+ML 元数据是 TFX 用来记录、跟踪和检索管道中每一步的东西。我不会在这个故事中覆盖代码，但这段 TFX 是非常重要的注意。过程中的每一步都通过交互上下文作为工件记录下来。您可以通过 `id` 或类型查询每个工件，以回忆哪些输入被提供给管道的特定阶段，重现结果，或者进行一般的故障排除。
 
 如今，每个机器学习项目(做得好的)都附有一个治理文档，概述了项目的每个步骤，使用了什么数据及其原因，如何操作、建模等等。利用 ML 元数据不仅提供了一种简单的回滚方法，还可以调用精确的训练数据集或用于审计目的的预处理阶段。
 
@@ -199,10 +201,11 @@ ML 元数据是 TFX 用来记录、跟踪和检索管道中每一步的东西。
 
 # 参考
 
-[1]中风预测数据集，Kaggle
+[1] 中风预测数据集，Kaggle
 
-[2]特雷维尔等人。艾尔。O'Reilly Media 介绍 MLOps
+[2] 特雷维尔等人。艾尔。O'Reilly Media 介绍 MLOps
 
 [3] DeepLearning.ai，Coursera，面向生产的机器学习工程(MLOps)专业化
 
 [4] Chip Huyen，斯坦福，CS 329S:机器学习系统设计
+

@@ -1,3 +1,5 @@
+
+
 # 一种构建新冠肺炎检测应用的方法
 
 > 原文：<https://pub.towardsai.net/an-approach-towards-building-a-covid-19-detection-application-5c6169370f2a?source=collection_archive---------3----------------------->
@@ -87,7 +89,7 @@ for fle in files:
       j+=1
 ```
 
-我对标签进行了硬编码，以避免一次性编码。我将使用大小为(224 x 224 x 3)的调整后的图像。对应于新冠肺炎患者的标签保持为 1。
+我对标签进行了硬编码，以避免一次性编码。我将使用大小为 (224 x 224 x 3) 的调整后的图像。对应于新冠肺炎患者的标签保持为 1。
 
 “图像”列表包含所有 X 射线图像,“标签”列表包含相应的标签，0 代表健康，1 代表受影响的新冠肺炎。
 
@@ -112,7 +114,7 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 data_generator = ImageDataGenerator(shear_range = 0.2,zoom_range = 0.2, horizontal_flip = True, rotation_range=30,vertical_flip = True)
 ```
 
-ImageDataGenerator 将通过应用剪切、放大图像以及裁剪、旋转、水平或垂直翻转，从我们的批处理中生成随机增强的图像。这将有助于我们的模型更好地学习列车组。
+`ImageDataGenerator` 将通过应用剪切、放大图像以及裁剪、旋转、水平或垂直翻转，从我们的批处理中生成随机增强的图像。这将有助于我们的模型更好地学习列车组。
 
 ## 模型
 
@@ -200,7 +202,7 @@ import seaborn as snssns.heatmap(results, annot=True)
 
 我们现在来看看 XGBoost 模型的训练。
 
-[数据集](https://github.com/ieee8023/covid-chestxray-dataset)包含一个名为 metadata.csv 的文件。该文件包含每个患者的详细信息，包括其 x 光片的相应文件名。
+[数据集](https://github.com/ieee8023/covid-chestxray-dataset)包含一个名为 `metadata.csv` 的文件。该文件包含每个患者的详细信息，包括其 x 光片的相应文件名。
 
 ![](img/26d1da11772ed30cf0b45f89efbebd6f.png)![](img/ba23485d4ff2ae6d91dea4c7b7d9b326.png)
 
@@ -259,38 +261,41 @@ acc=accuracy_score(y_pred,y_test)
 
 ![](img/3b6813d16e0a913dee5de5d5bbc4b799.png)
 
+
+
+
 该图显示了所使用的 XGBoost 模型。
 
-该模型给出了 77%的准确度分数。
+该模型给出了 77% 的准确度分数。
 
-得到的混淆矩阵和分类得分为:
+得到的混淆矩阵和分类得分为：
 
-![](img/4e921f797aa90a8587c8bd3a9ca4b484.png)![](img/e888cadc4bde7cd5ccd09b1648669574.png)
+![](img/4e921f797aa90a8587c8bd3a9ca4b484.png) ![](img/e888cadc4bde7cd5ccd09b1648669574.png)
 
-(1)分类报告和(2)混淆矩阵
+(1) 分类报告和 (2) 混淆矩阵
 
 ## 梯度推进模型
 
 对于梯度增强模型，我们的训练数据呈现在[这里](https://www.kaggle.com/edhenrivi/covid19-age-gender-symptoms-exploration?select=COVID19-age-gender-symptoms-outcome.csv)。
 
-数据的结构如下所示:
+数据的结构如下所示：
 
 ![](img/4bda911bdaf9b10abd130f085656c182.png)
 
-实际文件有几列:
+实际文件有几列：
 
 ![](img/40eded414c4c8caa4c799255f7a63412.png)
 
-“结果”列有三个结果:“未知”、“高风险”、“低风险”。我们将只使用“高风险”和“低风险”结果，我们将使用的列有:
+“结果”列有三个结果：“未知”、“高风险”、“低风险”。我们将只使用“高风险”和“低风险”结果，我们将使用的列有：
 
 ```
-[[‘gender_male’,’age’,’has_pneumonia’, ‘has_stiff’, ‘has_effusion’,’has_tired’, ‘has_thirst’, ‘has_appetite’, ‘has_pleural’, ‘has_symptom’,’has_weak’, ‘has_discomfort’,’has_cough’,’has_ache’, ‘has_rigor’, ‘has_cold’, ‘has_sore’,’has_pharyn’,
- ‘has_runny’, ‘has_respiratory’,’has_viral’,’outcome’]]
+[['gender_male','age','has_pneumonia', 'has_stiff', 'has_effusion','has_tired', 'has_thirst', 'has_appetite', 'has_pleural', 'has_symptom','has_weak', 'has_discomfort','has_cough','has_ache', 'has_rigor', 'has_cold', 'has_sore','has_pharyn',
+ 'has_runny', 'has_respiratory','has_viral','outcome']]
 ```
 
 因此，我们使用前 20 列作为我们的训练集，使用结果列作为我们的目标集。
 
-![](img/cb99a7d1ff7d69b88d1825a034494c63.png)![](img/d2c5f174919cc82f68c5f08fcf57e81b.png)
+![](img/cb99a7d1ff7d69b88d1825a034494c63.png) ![](img/d2c5f174919cc82f68c5f08fcf57e81b.png)
 
 上图显示了经过处理的数据集。
 
@@ -341,7 +346,7 @@ acc=accuracy_score(y_pred,y_test)
 
 上面的代码用于训练模型。获得的准确率为 82%
 
-![](img/0101676fa5883beeef06bf15b8e21568.png)![](img/444d6adc36430b5e6beeb14ecaef27bf.png)
+![](img/0101676fa5883beeef06bf15b8e21568.png) ![](img/444d6adc36430b5e6beeb14ecaef27bf.png)
 
 上图分别给出了分类报告和混淆矩阵。
 
@@ -349,17 +354,17 @@ acc=accuracy_score(y_pred,y_test)
 
 我使用 Flask 和 Docker 进行项目的部署。
 
-![](img/17800fa5a0eb8050c277aebb94bcb0dd.png)![](img/f3dd29e38eb8ae50fd9c7b7e44413ed2.png)
+![](img/17800fa5a0eb8050c277aebb94bcb0dd.png) ![](img/f3dd29e38eb8ae50fd9c7b7e44413ed2.png)
 
 > Flask 是一个用 Python 编写的微型 web 框架。它被归类为微框架，因为它不需要特殊的工具或库。
-> 
+
 > Docker 是一组平台即服务产品，使用操作系统级虚拟化来交付称为容器的软件包中的软件。容器是相互隔离的，捆绑了它们自己的软件、库和配置文件；他们可以通过明确定义的渠道相互交流。
 
 上面的代码用于使用 Flask 部署模型。
 
-*第 10- 55 行:*该部分涉及上传患者的 x 光片并预测患者是否受到冠状病毒的影响。
+*第 10- 55 行：*该部分涉及上传患者的 x 光片并预测患者是否受到冠状病毒的影响。
 
-![](img/78897e0af373667eda3bc54194421ba8.png)![](img/3369d3709d676104369c51069b9faba5.png)![](img/ff4e69ef358bc3e7d2e2bd42e96e52cb.png)
+![](img/78897e0af373667eda3bc54194421ba8.png) ![](img/3369d3709d676104369c51069b9faba5.png) ![](img/ff4e69ef358bc3e7d2e2bd42e96e52cb.png)
 
 以上图像显示了该部分的工作情况。
 
@@ -382,11 +387,11 @@ acc=accuracy_score(y_pred,y_test)
 
 现在，如果患者被发现冠状动脉阳性，他/她将进行风险预测。
 
-*第 57–133 行:*该部分处理表单数据的收集和风险预测最终结果的交付。
+*第 57–133 行：*该部分处理表单数据的收集和风险预测最终结果的交付。
 
-![](img/dd9ca9ab027f7e7758363dd4fd583d4c.png)![](img/f28ac2aa22f7291cd5a1191c6f07c7eb.png)
+![](img/dd9ca9ab027f7e7758363dd4fd583d4c.png) ![](img/f28ac2aa22f7291cd5a1191c6f07c7eb.png)
 
-以上图像显示了该部分的工作情况，最终结果如下:
+以上图像显示了该部分的工作情况，最终结果如下：
 
 ![](img/39c04789a8611231efead4ba5dc469bd.png)
 
@@ -493,14 +498,14 @@ WTForms
 xgboost
 ```
 
-docker 文件如下所示:
+docker 文件如下所示：
 
 ```
 FROM ubuntu:latest
 MAINTAINER Abhijit RoyRUN apt-get update -yRUN apt-get install -y python3-pip python3-dev build-essentialCOPY . /appWORKDIR /appRUN pip3 install --default-timeout=200 futureRUN pip3 install -r requirements.txtEXPOSE 5000CMD python3 deployer.py
 ```
 
-现在，我们可以使用以下指令来构建映像:
+现在，我们可以使用以下指令来构建映像：
 
 ```
 sudo docker build -t covid_detector_image .docker images

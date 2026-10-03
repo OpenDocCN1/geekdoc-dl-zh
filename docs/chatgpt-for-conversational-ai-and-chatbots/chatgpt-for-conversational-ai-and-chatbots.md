@@ -12,16 +12,15 @@
 
 学习如何使用最新的大型语言模型技术自动化对话
 
+## 贡献者
 
-# 贡献者
-
-# 关于作者
+## 关于作者
 
 **Adrian Thompson**是**对话式人工智能**（CAI）领域的领先专家，自 2018 年以来一直处于构建聊天机器人和语音助手的最前沿。作为 The Bot Forge 的创始人，他建立了一家以 CAI 的尖端创新而闻名的先驱咨询服务。Adrian 的专长涵盖了最新的**大型语言模型**（LLMs），如 ChatGPT 和 Google Gemini。作为一名多才多艺的程序员和提示工程师，他在 LLM 领域和相关技术方面非常熟练。在 loveholidays，Adrian 通过开发先进的 CAI 系统来提升客户体验。他对 CAI 的最新进展充满热情，以其在对话设计、AI 开发和跨行业战略咨询方面的专业能力而闻名。
 
 我首先要感谢我的爱人和耐心、孩子们、朋友们和家人，感谢他们在撰写这本书的漫长过程中给予的支持、耐心和鼓励。还要感谢 loveholidays 的对话式人工智能团队倾听我的想法，以及在我建立 The Bot Forge 的日子里与我交谈的许多有趣的人，他们提供了灵感和鼓励。
 
-# 关于审稿人
+## 关于审稿人
 
 **Krishnan Raghavan**是一位拥有超过 20 年经验的 IT 专业人士，在软件开发和交付卓越的多个领域和技术方面拥有经验，从 C++到 Java、Python、Angular、Golang 以及数据仓库。
 
@@ -33,7 +32,7 @@
 
 **Manoj Palaniswamy**是 Kyndryl 的高级技术员工，在应用、数据和 AI 实践中扮演着技术领导角色。他已在 IT 行业工作超过 17 年，其专业领域包括企业 AI 战略、数据管理、AIOps、MLOps、AI 平台工程以及混合云 IT 基础设施和分析。他领导了全球多个跨文化技术团队在复杂技术项目中的工作，并与客户紧密合作，将他们的业务需求转化为技术解决方案。Manoj 在机器学习和虚拟机工作负载优化领域拥有两项专利。
 
-# 前言
+## 前言
 
 你好！
 
@@ -59,21 +58,21 @@ ChatGPT 的出现标志着聊天机器人和虚拟助手能力的重大飞跃。
 
 享受阅读！
 
-# 这本书面向的对象
+## 这本书面向的对象
 
 这本书是为那些渴望利用 ChatGPT 和其他高级语言模型在他们的对话式 AI 项目中的人设计的。主要受众包括以下几类：
 
-+   **对话式 AI 专业人士**：从对话设计师到客户体验经理和对话式 AI 负责人，任何参与与聊天机器人、语音助手、智能 IVR 系统和多模型客户支持工作的人，都将发现利用 ChatGPT 创造更吸引人和自然互动的实用见解。
++ **对话式 AI 专业人士**：从对话设计师到客户体验经理和对话式 AI 负责人，任何参与与聊天机器人、语音助手、智能 IVR 系统和多模型客户支持工作的人，都将发现利用 ChatGPT 创造更吸引人和自然互动的实用见解。
 
-+   **开发人员和对话式 AI 工程师**：那些有技术背景，希望从传统的 NLU 系统过渡到由 LLM 驱动的应用程序的人，将从详细的指导中受益，包括集成、部署和克服常见挑战。
++ **开发人员和对话式 AI 工程师**：那些有技术背景，希望从传统的 NLU 系统过渡到由 LLM 驱动的应用程序的人，将从详细的指导中受益，包括集成、部署和克服常见挑战。
 
-+   **产品负责人**：负责监督 AI 驱动产品开发的领导者将全面了解将创新对话解决方案推向市场所需的最新技术、工具和最佳实践。
++ **产品负责人**：负责监督 AI 驱动产品开发的领导者将全面了解将创新对话解决方案推向市场所需的最新技术、工具和最佳实践。
 
-+   **AI 爱好者和研究人员**：对 AI 进步充满热情的个人将欣赏对 ChatGPT、提示工程、LangChain 以及其他塑造对话式 AI 未来的创新技术的深入探讨。
++ **AI 爱好者和研究人员**：对 AI 进步充满热情的个人将欣赏对 ChatGPT、提示工程、LangChain 以及其他塑造对话式 AI 未来的创新技术的深入探讨。
 
 无论你是想改进现有的聊天机器人应用、启动新的 AI 项目，还是保持对行业趋势的领先，这本书都提供了帮助你成功的知识和工具。
 
-# 本书涵盖的内容
+## 本书涵盖的内容
 
 *第一章*，*聊天机器人、对话式 AI 和 ChatGPT 简介*，介绍了聊天机器人和对话式 AI 的基础知识。它探讨了它们的演变、各种类型以及它们在电子商务、客户服务、医疗保健等行业中的影响。本章深入探讨了 OpenAI 的 ChatGPT，详细介绍了其开发、功能和局限性，并考察了它在更广泛的对话式 AI 领域的位置。
 
@@ -93,9 +92,9 @@ ChatGPT 的出现标志着聊天机器人和虚拟助手能力的重大飞跃。
 
 *第九章*，*使用 LLM 的对话 AI 的未来*，深入探讨了将 ChatGPT 应用程序投入生产，检查行业中学到的经验教训，并探索成功策略。它探讨了 ChatGPT 的替代方案，特别是较小的语言模型，并讨论了 LLM 的未来趋势。到结束时，您将能够导航不断发展的对话 AI 领域并为您组织的未来做出规划。
 
-# 要充分利用本书
+## 要充分利用本书
 
-虽然熟悉聊天机器人和对话 AI 的基本概念将有益，但并非必需。建议具备一些编码专业知识，尤其是 Python，以有效地跟随示例和练习。需要一个运行 Python 3.10 的工作 Python 环境。我们建议使用 Anaconda 来设置此环境，并安装 Jupyter Notebook，因为所有章节示例都使用 Jupyter Notebook。 
+虽然熟悉聊天机器人和对话 AI 的基本概念将有益，但并非必需。建议具备一些编码专业知识，尤其是 Python，以有效地跟随示例和练习。需要一个运行 Python 3.10 的工作 Python 环境。我们建议使用 Anaconda 来设置此环境，并安装 Jupyter Notebook，因为所有章节示例都使用 Jupyter Notebook。
 
 | **本书涵盖的软件/硬件** | **操作系统要求** |
 | --- | --- |
@@ -110,34 +109,34 @@ ChatGPT 的出现标志着聊天机器人和虚拟助手能力的重大飞跃。
 
 **如果你使用的是本书的电子版，我们建议你亲自输入代码或从本书的 GitHub 仓库（下一节中有一个链接）获取代码。这样做将帮助你避免与代码的复制和粘贴相关的任何潜在错误**。
 
-# 下载示例代码文件
+### 下载示例代码文件
 
 你可以从 GitHub 下载本书的示例代码文件[`github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots`](https://github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots)。如果代码有更新，它将在 GitHub 仓库中更新。
 
 我们还有其他来自我们丰富图书和视频目录的代码包，可在[`github.com/PacktPublishing/`](https://github.com/PacktPublishing/)找到。查看它们吧！
 
-# 使用的约定
+### 使用的约定
 
 本书使用了多种文本约定。
 
-**文本中的代码**: 表示文本中的代码单词、数据库表名、文件夹名、文件名、文件扩展名、路径名、虚拟 URL、用户输入和 Twitter 昵称。以下是一个示例：“确保你已经通过运行 pip install -U langsmith 安装了 LangSmith。”
+**文本中的代码**: 表示文本中的代码单词、数据库表名、文件夹名、文件名、文件扩展名、路径名、虚拟 URL、用户输入和 Twitter 昵称。以下是一个示例：“确保你已经通过运行 `pip install -U langsmith` 安装了 LangSmith。”
 
 代码块按照以下方式设置：
 
 ```py
 def format_evaluator_inputs(run: Run, example: Example):
-    return {
-        "input": example.inputs["question"],
-        "prediction": next(iter(run.outputs.values())),
-        "reference": example.outputs["answer"],
-    }
+    return {
+        "input": example.inputs["question"],
+        "prediction": next(iter(run.outputs.values())),
+        "reference": example.outputs["answer"],
+    }
 ```
 
 任何命令行输入或输出都按照以下方式编写：
 
 ```py
 splitter = RecursiveCharacterTextSplitter(chunk_size=250, 
-    chunk_overlap=20)
+    chunk_overlap=20)
 ```
 
 **粗体**: 表示新术语、重要单词或你在屏幕上看到的单词。例如，菜单或对话框中的单词以**粗体**显示。以下是一个示例：“点击 SUCCESS 或 FAILURE 按钮将显示数据集中每个输入和输出的测试详情。”
@@ -146,7 +145,7 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=250,
 
 看起来像这样。
 
-# 联系我们
+### 联系我们
 
 我们始终欢迎读者的反馈。
 
@@ -158,13 +157,13 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=250,
 
 **如果你有兴趣成为作者**: 如果你精通某个主题，并且有兴趣撰写或为本书做出贡献，请访问[authors.packtpub.com](http://authors.packtpub.com)。
 
-# 分享你的想法
+### 分享你的想法
 
 一旦您阅读了《ChatGPT for Conversational AI and Chatbots》，我们非常乐意听听您的想法！请[点击此处直接访问此书的亚马逊评论页面](https://packt.link/r/1-805-12953-8)并分享您的反馈。
 
 您的评论对我们和科技社区非常重要，并将帮助我们确保我们提供高质量的内容。
 
-# 下载此书的免费 PDF 副本
+### 下载此书的免费 PDF 副本
 
 感谢您购买此书！
 
@@ -180,29 +179,29 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=250,
 
 按照以下简单步骤获取这些好处：
 
-1.  扫描下面的二维码或访问以下链接
+1. 扫描下面的二维码或访问以下链接
 
 ![](img/chatgpt-for-conversational-ai-and-chatbots-B21100_QR_Free_PDF.jpg)
 
 [`packt.link/free-ebook/978-1-80512-953-0`](https://packt.link/free-ebook/978-1-80512-953-0)
 
-1.  提交您的购买证明
+2. 提交您的购买证明
 
-1.  就这样！我们将直接将您的免费 PDF 和其他好处发送到您的邮箱。
+3. 就这样！我们将直接将您的免费 PDF 和其他好处发送到您的邮箱。
 
-# 第一部分：对话人工智能的基础
+## 第一部分：对话人工智能的基础
 
 在这部分，您将全面了解对话人工智能的基础。我们将从探讨聊天机器人的基础知识、它们的演变以及它们在各个行业中的影响开始。您还将了解 OpenAI 的 ChatGPT 的革命性功能、其应用和局限性。此外，我们还将深入探讨如何将 ChatGPT 用于对话设计，增强用户互动并创造更自然的对话体验。
 
 本部分包含以下章节：
 
-+   *第一章*，*聊天机器人、对话人工智能和 ChatGPT 简介*
++ *第一章*，*聊天机器人、对话人工智能和 ChatGPT 简介*
 
-+   *第二章*，*使用 ChatGPT 进行对话设计*
++ *第二章*，*使用 ChatGPT 进行对话设计*
 
-# 1
+## 1
 
-# 聊天机器人、对话人工智能和 ChatGPT 简介
+## 聊天机器人、对话人工智能和 ChatGPT 简介
 
 欢迎来到聊天机器人、**对话人工智能**（**对话 AI**）和 ChatGPT 的激动人心世界！
 
@@ -214,21 +213,19 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=250,
 
 在阅读本章的过程中，你将全面了解 OpenAI 的 ChatGPT。我们将揭开这个技术奇迹的面纱，来考察其发展、性能和局限性。你将亲眼看到 ChatGPT 如何融入更广泛的对话式人工智能领域，以及它是如何通过其多样化的应用革命性地改变了各个行业。
 
+
+
+
 为什么本章有价值？我们的目标是观察对话式人工智能的更广泛图景，并深入理解 ChatGPT，这实际上为你在本书后面学习实用技能奠定了基础。到本章结束时，你将深入理解聊天机器人和对话式人工智能，特别是 ChatGPT 的现实应用和潜力，以及与早期对话式人工智能技术相比，ChatGPT 提供的机遇。这种洞察力将使你能够看到 ChatGPT 的对话式人工智能应用如何为你的组织带来实际利益，提升用户体验和业务流程，并为你的行业带来新的优势。让我们共同踏上这段启发性的旅程吧！
 
 在本章中，我们将探讨以下主要主题：
 
-+   聊天机器人和对话式人工智能是什么？
-
-+   聊天机器人和对话式人工智能的演变
-
-+   理解对话式人工智能应用
-
-+   OpenAI 的 ChatGPT 是什么？
-
-+   ChatGPT 的能力和应用
-
-+   ChatGPT 的局限性
++ 聊天机器人和对话式人工智能是什么？
++ 聊天机器人和对话式人工智能的演变
++ 理解对话式人工智能应用
++ OpenAI 的 ChatGPT 是什么？
++ ChatGPT 的能力和应用
++ ChatGPT 的局限性
 
 # 聊天机器人和对话式人工智能是什么？
 
@@ -280,25 +277,16 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=250,
 
 对话式人工智能聊天机器人的核心特性包括以下内容：
 
-+   **对上下文的理解**：自然语言理解（NLU）最显著的特征之一是其理解对话上下文的能力。这意味着它不仅处理孤立的语言，还考虑这些词语使用的上下文。这允许人工智能正确地解释用户输入背后的含义，即使它是不明确的或复杂的。
-
-+   **语义理解**：自然语言理解（NLU）系统具有高度的语义理解能力。它们可以通过实体识别来理解用户话语背后的含义，包括同义词、俚语、地方方言和行业特定术语。
-
-+   **处理歧义**：在人类交流中，歧义很常见。我们经常使用模糊或不清晰的表述，这些表述可以有不同的解释。NLU 系统可以通过使用上下文线索来推断意图的含义来处理这种歧义。例如，考虑以下句子，“*我看见她 duck*。” 这个句子可以有多种解释：它可能意味着说话者看见一位女性躲避某物，或者它可能意味着说话者看见了一只属于女性的鸭子。如果之前的对话是关于避免飞行物体，系统就会推断第一种含义。如果对话是关于宠物或动物，它就会推断第二种含义。
-
-+   **意图识别**：NLU 系统可以识别用户话语背后的意图。这意味着它们不仅处理用户所说的话，还理解用户想要实现的目标。这对于提供有帮助和相关的回应至关重要。
-
-+   **实体识别**：实体识别是自然语言处理（NLP）中的关键技术。它是识别和分类提供的输入文本中的命名实体（如人物、组织、地点、产品类型、日期和其他变量）的任务。
-
-+   **槽填充**：槽填充是根据实体类型从输入中提取信息的功能。它高度依赖于实体识别，它涉及识别和从输入中提取特定的信息片段，并将它们放入内存中预定义的**槽位**中，以供以后使用。例如，在酒店预订对话系统中，槽位可能包括房间类型、预订时间和人数。
-
-+   **情感分析**：许多自然语言理解（NLU）系统可以分析用户话语背后的情感。这使得它们能够识别用户是快乐、沮丧、愤怒还是悲伤，并以对用户情绪状态敏感的方式做出回应。
-
-+   **对话管理**：NLU 系统可以管理复杂的对话。它们可以跟踪对话的历史，并使用这些信息来指导它们的回应。它们可以处理中断、后续问题和对话主题的变化，提供更类似人类的交互。
-
-+   **多语言能力**：高级 NLU 系统可以理解和用多种语言进行交流。这使得企业能够为全球客户提供客户服务和支持。
-
-+   **与外部系统集成**：NLU 系统通常可以与其他系统集成，例如客户关系管理（CRM）系统、数据库或其他 API。这使得人工智能在与用户交互时能够检索和利用实时数据，提供更个性化和相关的回应。
++ **对上下文的理解**：自然语言理解（NLU）最显著的特征之一是其理解对话上下文的能力。这意味着它不仅处理孤立的语言，还考虑这些词语使用的上下文。这允许人工智能正确地解释用户输入背后的含义，即使它是不明确的或复杂的。
++ **语义理解**：自然语言理解（NLU）系统具有高度的语义理解能力。它们可以通过实体识别来理解用户话语背后的含义，包括同义词、俚语、地方方言和行业特定术语。
++ **处理歧义**：在人类交流中，歧义很常见。我们经常使用模糊或不清晰的表述，这些表述可以有不同的解释。NLU 系统可以通过使用上下文线索来推断意图的含义来处理这种歧义。例如，考虑以下句子，“*我看见她 duck*。” 这个句子可以有多种解释：它可能意味着说话者看见一位女性躲避某物，或者它可能意味着说话者看见了一只属于女性的鸭子。如果之前的对话是关于避免飞行物体，系统就会推断第一种含义。如果对话是关于宠物或动物，它就会推断第二种含义。
++ **意图识别**：NLU 系统可以识别用户话语背后的意图。这意味着它们不仅处理用户所说的话，还理解用户想要实现的目标。这对于提供有帮助和相关的回应至关重要。
++ **实体识别**：实体识别是自然语言处理（NLP）中的关键技术。它是识别和分类提供的输入文本中的命名实体（如人物、组织、地点、产品类型、日期和其他变量）的任务。
++ **槽填充**：槽填充是根据实体类型从输入中提取信息的功能。它高度依赖于实体识别，它涉及识别和从输入中提取特定的信息片段，并将它们放入内存中预定义的**槽位**中，以供以后使用。例如，在酒店预订对话系统中，槽位可能包括房间类型、预订时间和人数。
++ **情感分析**：许多自然语言理解（NLU）系统可以分析用户话语背后的情感。这使得它们能够识别用户是快乐、沮丧、愤怒还是悲伤，并以对用户情绪状态敏感的方式做出回应。
++ **对话管理**：NLU 系统可以管理复杂的对话。它们可以跟踪对话的历史，并使用这些信息来指导它们的回应。它们可以处理中断、后续问题和对话主题的变化，提供更类似人类的交互。
++ **多语言能力**：高级 NLU 系统可以理解和用多种语言进行交流。这使得企业能够为全球客户提供客户服务和支持。
++ **与外部系统集成**：NLU 系统通常可以与其他系统集成，例如客户关系管理（CRM）系统、数据库或其他 API。这使得人工智能在与用户交互时能够检索和利用实时数据，提供更个性化和相关的回应。
 
 以下图表显示了与现代对话式人工智能聊天机器人交互的步骤：
 
@@ -314,15 +302,11 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=250,
 
 现代对话式人工智能系统采用几个功能来管理对话。这些功能通常包括以下内容：
 
-+   能够通过文本或语音理解用户的自然语言输入
-
-+   生成相关、连贯和吸引人的自然语言输出的能力
-
-+   能够理解对话中的多个意图、实体和上下文
-
-+   能够从用户反馈和数据中学习，以随着时间的推移提高其准确性和理解能力
-
-+   在多个平台和渠道上提供一致和个性化的体验
++ 能够通过文本或语音理解用户的自然语言输入
++ 生成相关、连贯和吸引人的自然语言输出的能力
++ 能够理解对话中的多个意图、实体和上下文
++ 能够从用户反馈和数据中学习，以随着时间的推移提高其准确性和理解能力
++ 在多个平台和渠道上提供一致和个性化的体验
 
 ![图 1.4 – 现代对话式人工智能系统的元素](img/chatgpt-for-conversational-ai-and-chatbots-B21100_01_4.jpg)
 
@@ -410,15 +394,17 @@ loveholidays，一家位于英国的在线旅行社，实施了一个名为 Sand
 
 在教育和培训领域，由对话式人工智能驱动的数字人可以用来创建个性化的沉浸式学习体验，以满足每个学习者的需求。例如，一个数字人可以扮演辅导老师的角色，在各个科目提供一对一辅导，或者在企业环境中作为培训助理，指导员工通过复杂的过程或系统。
 
+
+
+# 数字人与对话式 AI
+
 数字人供应商是早期采用 LLM 和**生成式人工智能**（**GenAI**）的先驱。这些可能性真正令人着迷，并为 AI 领域的进一步探索和发展开辟了广泛的机会。许多公司已经意识到，将高级数字人和由 LLM 驱动的对话式服务相结合，可以创造独特的品牌体验。
 
 创建数字人形式的代理有助于创建更个人化、富有同理心的互动，并使应用范围更广泛。以下是一些值得注意的例子：
 
-+   **心理健康应用**：南加州大学创意技术研究所开发的数字人 Ellie 已被用于对人们进行访谈，以筛查抑郁和创伤后应激障碍的迹象。
-
-+   **医学教育**：可以使用数字病人来训练医学生的病人互动和诊断技能。
-
-+   数字训练师，创建个性化的沉浸式学习体验，以满足每个学习者的需求。想想你自己的个人导师或企业环境中的培训助理，他们指导员工通过复杂的过程或系统。
++ **心理健康应用**：南加州大学创意技术研究所开发的数字人 Ellie 已被用于对人们进行访谈，以筛查抑郁和创伤后应激障碍的迹象。
++ **医学教育**：可以使用数字病人来训练医学生的病人互动和诊断技能。
++ **数字训练师**：创建个性化的沉浸式学习体验，以满足每个学习者的需求。想想你自己的个人导师或企业环境中的培训助理，他们指导员工通过复杂的过程或系统。
 
 在过去，即使是基于意图的最先进对话式 AI 系统也难以提供支持这些类型代理所需的广泛对话体验，尤其是在涉及多个回合和复杂上下文的情况下。LLM 技术能够提供更逼真的对话。
 
@@ -454,11 +440,9 @@ ChatGPT 建立在一种称为 LLM 的 AI 类型之上。在 LLM 的领域内，�
 
 让我们看看这个过程，可以分为三个步骤：
 
-1.  预训练一个**语言模型**（**LM**）
-
-1.  收集数据和训练奖励模型
-
-1.  使用**强化学习**（**RL**）微调 LM
+1. 预训练一个**语言模型**（**LM**）
+2. 收集数据和训练奖励模型
+3. 使用**强化学习**（**RL**）微调 LM
 
 要开始这个过程，一个指令优化的 LLM 最初是在与基本 LLM 相同的大型文本数据集上训练的。OpenAI 为其第一个流行的**从人类反馈中进行强化学习**（**RLHF**）模型 InstructGPT 使用了 GPT-3 的一个较小版本。该模型通过特定的指令遵循数据进行更多微调，从而产生更精确的响应。
 
@@ -514,23 +498,20 @@ GPT-3 于 2020 年 6 月发布，其不同的基础模型：Ada、Babbage、Curi
 
 #### GPT-3.5
 
-GPT-3.5 被推出作为文本补全任务的优化版本，其中一个模型专门设计用于代码补全任务。这一系列中的最新版本**gpt-3.5-turbo**于 2023 年 3 月推出。**gpt-3.5-turbo**是 GPT-3.5 中最先进的模型，专门针对聊天应用进行了优化。最重要的是，它的成本仅为**text-davinci-003**模型的十分之一。该模型可以处理高达 4,096 个标记，其知识更新至 2021 年 9 月。同时，还创建了**gpt-3.5-turbo-16k**模型。这个模型与标准**gpt-3.5-turbo**模型具有相同的性能，但提供了四倍的上下文，允许进行更长和更复杂的对话。
+GPT-3.5 被推出作为文本补全任务的优化版本，其中一个模型专门设计用于代码补全任务。这一系列中的最新版本`gpt-3.5-turbo`于 2023 年 3 月推出。`gpt-3.5-turbo`是 GPT-3.5 中最先进的模型，专门针对聊天应用进行了优化。最重要的是，它的成本仅为`text-davinci-003`模型的十分之一。该模型可以处理高达 4,096 个标记，其知识更新至 2021 年 9 月。同时，还创建了`gpt-3.5-turbo-16k`模型。这个模型与标准`gpt-3.5-turbo`模型具有相同的性能，但提供了四倍的上下文，允许进行更长和更复杂的对话。
 
 #### GPT-4
 
-2023 年 3 月 14 日推出的 GPT-4 被誉为 OpenAI LMs 中最先进的。它拥有更高的事实准确性、多模态（包括图像处理能力）和创意输出。它提供两种模型变体：**gpt-4-8k**和**gpt-4-32k**，它们的不同之处在于上下文窗口的大小。
+2023 年 3 月 14 日推出的 GPT-4 被誉为 OpenAI LMs 中最先进的。它拥有更高的事实准确性、多模态（包括图像处理能力）和创意输出。它提供两种模型变体：`gpt-4-8k`和`gpt-4-32k`，它们的不同之处在于上下文窗口的大小。
 
 #### GPT-3、GPT-3.5 和 GPT-4 之间的关键差异
 
 可用的模型在能力、上下文容量和输入类型方面存在一些关键差异：
 
-+   **能力**：GPT-4 在可靠性、创造力、协作和细微指令处理方面显著优于其前辈。OpenAI 在不同基准上进行的测试比较证明了 GPT-4 在各个领域的优越性。
-
-+   **上下文长度**：GPT 版本之间最突出的区别之一是上下文长度。虽然 GPT-3 模型可以处理最多 2,049 个标记，GPT-3.5 将这一数字提高到了 4,096 个标记。GPT-4 实现了巨大的飞跃，其两个模型分别可以处理 8,192 和 32,768 个标记。
-
-+   **输入类型**：GPT-4 不仅能够处理文本输入，还具有处理图像的能力。这种独特的能力可以彻底改变其在各个领域的应用。
-
-+   **成本影响**：更高的能力伴随着更高的价格。GPT-4 的高级功能使得每 1K 个标记的提示和补全成本更高。由于输入和输出标记的不同成本，使用成本不仅更高，而且更具不可预测性。
++ **能力**：GPT-4 在可靠性、创造力、协作和细微指令处理方面显著优于其前辈。OpenAI 在不同基准上进行的测试比较证明了 GPT-4 在各个领域的优越性。
++ **上下文长度**：GPT 版本之间最突出的区别之一是上下文长度。虽然 GPT-3 模型可以处理最多 2,049 个标记，GPT-3.5 将这一数字提高到了 4,096 个标记。GPT-4 实现了巨大的飞跃，其两个模型分别可以处理 8,192 和 32,768 个标记。
++ **输入类型**：GPT-4 不仅能够处理文本输入，还具有处理图像的能力。这种独特的能力可以彻底改变其在各个领域的应用。
++ **成本影响**：更高的能力伴随着更高的价格。GPT-4 的高级功能使得每 1K 个标记的提示和补全成本更高。由于输入和输出标记的不同成本，使用成本不仅更高，而且更具不可预测性。
 
 虽然 GPT-4 无疑在对话式 AI 领域设定了新的基准，但重要的是要记住，它并没有使 GPT-3 和 GPT-3.5 过时。每个模型都提供了独特的功能和潜在的应用。
 
@@ -588,39 +569,26 @@ ChatGPT 模型擅长将复杂主题压缩成简洁、易于理解的摘要。它
 
 ChatGPT 可以理解和生成多种语言的代码，包括以下语言：
 
-+   Python
++ Python
++ JavaScript
++ C++
++ C#
++ Java
++ Ruby
++ PHP
++ Go
++ Swift
++ TypeScript
++ SQL
++ Shell
 
-+   JavaScript
+ChatGPT 简化了调试和代码重构任务，为复杂的编码问题提供高效的解决方案。它可以快速定位潜在问题，自动化手动任务，并提供高度准确的结果，使其成为软件开发人员的宝贵工具。
 
-+   C++
+ChatGPT 插件通过创建自己的代码解释器插件来扩展这些功能，旨在处理一些特定任务：
 
-+   C#
-
-+   Java
-
-+   Ruby
-
-+   PHP
-
-+   Go
-
-+   Swift
-
-+   TypeScript
-
-+   SQL
-
-+   Shell
-
-    ChatGPT 简化了调试和代码重构任务，为复杂的编码问题提供高效的解决方案。它可以快速定位潜在问题，自动化手动任务，并提供高度准确的结果，使其成为软件开发人员的宝贵工具。
-
-    ChatGPT 插件通过创建自己的代码解释器插件来扩展这些功能，旨在处理一些特定任务：
-
-+   解决数学问题
-
-+   执行数据分析和可视化
-
-+   在格式之间转换文件
++ 解决数学问题
++ 执行数据分析和可视化
++ 在格式之间转换文件
 
 ### 与图像一起工作
 
@@ -654,9 +622,11 @@ OpenAI 对 GPT-3.5 和 GPT-4 进行了多次专业和学术基准测试，以及
 
 结果在此有详细记录：[`openai.com/research/gpt-4`](https://openai.com/research/gpt-4)。
 
+
+
 研究结果表明，这些 GPT 模型在各种领域的专业水平已经证明与平均水平相当，甚至在某些情况下超过了普通人类的表现。例如，ChatGPT 在语言智力测试和雷文测试（衡量抽象推理和解决问题的能力）中取得了高分，使其位于 99.9 百分位。
 
-ChatGPT 的令人印象深刻的成就不止于此。它成功通过了西班牙医学考试和美国医学执照考试（USMLE），在雷文渐进矩阵能力测试中优于大学生，甚至通过了沃顿商学院的 MBA 学位考试。此外，GPT-3.5，GPT-3 的一个后续版本，成功通过了美国律师资格考试和美国注册会计师（CPA）考试。
+ChatGPT 的令人印象深刻的成就不止于此。它成功通过了西班牙医学考试和美国医学执照考试（USMLE），在雷文渐进矩阵能力测试中优于大学生，甚至通过了沃顿商学院的 MBA 学位考试。此外，`GPT-3.5`，`GPT-3` 的一个后续版本，成功通过了美国律师资格考试和美国注册会计师（CPA）考试。
 
 ChatGPT 还被用于实际应用。它协助哥伦比亚的一名法官作出裁决，在美国撰写了几个法案，甚至登上了《时代》杂志的封面。这些 AI 模型的成就为该技术的潜力提供了非凡的证明。
 
@@ -670,17 +640,17 @@ ChatGPT 及其变体的成就展示了这些 AI 模型的强大能力。然而�
 
 在最近几年，商业和金融领域对 AI 的采用显著增加。从自动化财务报告生成到识别潜在的财务风险，ChatGPT 已被证明是简化运营和促进数据驱动决策的有价值工具：
 
-+   **客户服务聊天机器人**：ChatGPT 的一个关键应用，对话 AI 可以用于任何需要智能和大规模处理客户支持的职位。ChatGPT 提供了一个前线交互平台，为处理客户咨询、处理交易甚至提供个性化产品推荐的能力的代理人员提供支持。
++ **客户服务聊天机器人**：ChatGPT 的一个关键应用，对话 AI 可以用于任何需要智能和大规模处理客户支持的职位。ChatGPT 提供了一个前线交互平台，为处理客户咨询、处理交易甚至提供个性化产品推荐的能力的代理人员提供支持。
 
-+   **市场分析和预测**：ChatGPT 的能力扩展到市场分析和预测领域，它可以分析大量财务数据，以识别模式和趋势，并对市场状况提供见解。它可以生成分析摘要，全面了解财务状况。
++ **市场分析和预测**：ChatGPT 的能力扩展到市场分析和预测领域，它可以分析大量财务数据，以识别模式和趋势，并对市场状况提供见解。它可以生成分析摘要，全面了解财务状况。
 
-+   **投资管理**：ChatGPT 的数据分析能力也使其成为投资管理的宝贵工具。它可以通过提供个性化的投资建议，考虑个人风险特征和财务目标，帮助企业和投资者做出明智的决策。
++ **投资管理**：ChatGPT 的数据分析能力也使其成为投资管理的宝贵工具。它可以通过提供个性化的投资建议，考虑个人风险特征和财务目标，帮助企业和投资者做出明智的决策。
 
-+   **欺诈检测**：在金融安全领域，ChatGPT 可以用来检测欺诈活动。通过分析交易数据并识别欺诈活动的指示性模式，ChatGPT 可以提供强大的欺诈检测机制。
++ **欺诈检测**：在金融安全领域，ChatGPT 可以用来检测欺诈活动。通过分析交易数据并识别欺诈活动的指示性模式，ChatGPT 可以提供强大的欺诈检测机制。
 
-+   **风险管理**：ChatGPT 在风险管理中也至关重要。通过分析财务数据并识别潜在风险，它可以帮助企业和金融机构制定减轻这些风险的策略。
++ **风险管理**：ChatGPT 在风险管理中也至关重要。通过分析财务数据并识别潜在风险，它可以帮助企业和金融机构制定减轻这些风险的策略。
 
-+   **财务报告**：通过分析数据和提供对财务表现的洞察，ChatGPT 可以用于自动化生成财务报告。
++ **财务报告**：通过分析数据和提供对财务表现的洞察，ChatGPT 可以用于自动化生成财务报告。
 
 总结来说，ChatGPT 在商业和金融领域的应用广泛且具有变革性。从通过聊天机器人增强客户服务到识别风险和欺诈，这个 AI 模型提供了众多功能，颠覆了传统的商业运营，并为由智能、数据驱动策略主导的未来铺平了道路。
 
@@ -688,19 +658,19 @@ ChatGPT 及其变体的成就展示了这些 AI 模型的强大能力。然而�
 
 可能是充满最多伦理和监管挑战的领域。在医疗保健领域，ChatGPT 强大的对话体验可以应用于医疗和医学应用。从帮助诊断和治疗规划到推动患者参与，这个领域有许多用例：
 
-+   **患者分诊聊天机器人**：ChatGPT 可以成为开发用于患者分诊的聊天机器人的重要工具。这样的系统帮助医疗保健提供者评估患者状况的紧迫性，并找到最合适的行动方案。
++ **患者分诊聊天机器人**：ChatGPT 可以成为开发用于患者分诊的聊天机器人的重要工具。这样的系统帮助医疗保健提供者评估患者状况的紧迫性，并找到最合适的行动方案。
 
-+   **医学诊断和治疗建议**：ChatGPT 的一个引人注目的应用在于协助医学诊断和治疗建议，以帮助提高治疗计划的准确性和有效性。通过分析患者数据、症状和医疗史，ChatGPT 可以为医疗专业人员提供有价值的见解和建议，用于诊断和治疗。
++ **医学诊断和治疗建议**：ChatGPT 的一个引人注目的应用在于协助医学诊断和治疗建议，以帮助提高治疗计划的准确性和有效性。通过分析患者数据、症状和医疗史，ChatGPT 可以为医疗专业人员提供有价值的见解和建议，用于诊断和治疗。
 
-+   **医学教育**：ChatGPT 提供准确和全面信息的能力使其成为医学教育的宝贵工具。它可以作为医疗保健提供者和患者的信息资源，提供关于广泛医疗状况和治疗选择的资料。
++ **医学教育**：ChatGPT 提供准确和全面信息的能力使其成为医学教育的宝贵工具。它可以作为医疗保健提供者和患者的信息资源，提供关于广泛医疗状况和治疗选择的资料。
 
 在扮演培训师或面试官的角色中运用 ChatGPT 也是该技术能够大放异彩的领域：
 
-+   **心理健康咨询**：ChatGPT 可以作为提供心理健康咨询的聊天机器人的基础。通过分析患者数据和提供个性化建议，这些聊天机器人可以帮助患者管理他们的心理健康状况。尽管不能替代专业咨询，但这些 AI 赋能的平台可以提供初步的支持和指导。
++ **心理健康咨询**：ChatGPT 可以作为提供心理健康咨询的聊天机器人的基础。通过分析患者数据和提供个性化建议，这些聊天机器人可以帮助患者管理他们的心理健康状况。尽管不能替代专业咨询，但这些 AI 赋能的平台可以提供初步的支持和指导。
 
-    我们已经看到，会话式 AI 技术在多个聊天机器人产品中成功应用在这个用例中，例如 Woebot ([`woebothealth.com`](https://woebothealth.com)) 和 Wysa ([`www.wysa.com`](https://www.wysa.com))。
+我们已经看到，会话式 AI 技术在多个聊天机器人产品中成功应用在这个用例中，例如 Woebot（[`woebothealth.com`](https://woebothealth.com)）和 Wysa（[`www.wysa.com`](https://www.wysa.com)）。
 
-+   **患者参与和治疗依从性**：ChatGPT 还可以用于增强患者参与度和对治疗计划的依从性。它可以生成个性化的提醒和建议，帮助患者遵守他们的处方方案。这种由 AI 驱动的患者参与形式对于慢性病管理尤其有益，因为药物依从性至关重要。
++ **患者参与和治疗依从性**：ChatGPT 还可以用于增强患者参与度和对治疗计划的依从性。它可以生成个性化的提醒和建议，帮助患者遵守他们的处方方案。这种由 AI 驱动的患者参与形式对于慢性病管理尤其有益，因为药物依从性至关重要。
 
 ChatGPT 在医疗和医药领域的应用是多方面的，并且具有重大影响。通过在诊断、患者参与和研究方面提供可靠和基于数据的解决方案，ChatGPT 正在为 AI 辅助医疗的新时代铺平道路。
 
@@ -708,13 +678,13 @@ ChatGPT 在医疗和医药领域的应用是多方面的，并且具有重大影
 
 AI 正在越来越多地渗透到所有行业，法律领域也不例外。ChatGPT 的应用范围从总结法律文件和协助起草法律简报到为法律研究提供见解，以及促进法律专业人士之间的有效沟通：
 
-+   **合同审查**：ChatGPT 在审查合同时可以发挥关键作用，以确定需要进一步审查或修改的法律问题，如不一致或含糊不清的条款。
++ **合同审查**：ChatGPT 在审查合同时可以发挥关键作用，以确定需要进一步审查或修改的法律问题，如不一致或含糊不清的条款。
 
-+   **法律咨询聊天机器人**：这又是一个特定于会话式 AI 的应用场景。ChatGPT 可以成为提供法律咨询的聊天机器人的基础，帮助客户处理法律咨询。由 ChatGPT 驱动的代理可以分析法律数据并提供个性化建议，帮助客户了解他们的选择。
++ **法律咨询聊天机器人**：这又是一个特定于会话式 AI 的应用场景。ChatGPT 可以成为提供法律咨询的聊天机器人的基础，帮助客户处理法律咨询。由 ChatGPT 驱动的代理可以分析法律数据并提供个性化建议，帮助客户了解他们的选择。
 
-+   **文件起草**：ChatGPT 可以通过分析相关法律数据并提出有见地的内容和建议，用于简化复杂法律文件（如合同和简报）的起草过程。
++ **文件起草**：ChatGPT 可以通过分析相关法律数据并提出有见地的内容和建议，用于简化复杂法律文件（如合同和简报）的起草过程。
 
-+   **尽职调查和电子发现**：ChatGPT 可以成为进行尽职调查和电子发现的有力工具，能够评估法律文件，执行背景调查，识别可能的法律挑战，以及通过审查文本数据和识别主导趋势和模式，帮助在法律纠纷中确定相关的文件和数据。
++ **尽职调查和电子发现**：ChatGPT 可以成为进行尽职调查和电子发现的有力工具，能够评估法律文件，执行背景调查，识别可能的法律挑战，以及通过审查文本数据和识别主导趋势和模式，帮助在法律纠纷中确定相关的文件和数据。
 
 总结来说，ChatGPT 对法律和法律服务的影响是深远的。它提供了变革性的解决方案，增强了法律专业人士的能力，使他们能够更高效、更有效地履行职责。从促进法律研究和合同审查到简化法律文件的起草和加快电子发现，ChatGPT 确实正在改变法律服务领域，塑造一个 AI 和法律实践内在交织的未来。
 
@@ -722,11 +692,11 @@ AI 正在越来越多地渗透到所有行业，法律领域也不例外。ChatG
 
 教育和培训是关于 ChatGPT 以及一般性大型语言模型的热门话题。随着 LLMs 变得越来越智能，它们在教育领域的应用也变得更加广泛，从提供实时反馈、生成吸引人的教育内容、协助教育工作者到创建适应性学习环境：
 
-+   **个性化学习**：ChatGPT 在个性化学习体验中可以发挥关键作用。通过使用关于学习者偏好的数据、优势、劣势或能力水平，ChatGPT 可以生成学习材料和活动的推荐，遵循任何特定领域的个性化课程。
++ **个性化学习**：ChatGPT 在个性化学习体验中可以发挥关键作用。通过使用关于学习者偏好的数据、优势、劣势或能力水平，ChatGPT 可以生成学习材料和活动的推荐，遵循任何特定领域的个性化课程。
 
-+   **教师支持**：同样，ChatGPT 可以通过根据特定的年龄、课程或水平提出针对性的课程计划建议，以及提供不同的课堂管理和教学方法，显著地协助教育工作者。
++ **教师支持**：同样，ChatGPT 可以通过根据特定的年龄、课程或水平提出针对性的课程计划建议，以及提供不同的课堂管理和教学方法，显著地协助教育工作者。
 
-+   **考试准备**：ChatGPT 可以成为考试准备的重要工具。它可以提供学习材料的建议，以及创建练习考试和试卷。
++ **考试准备**：ChatGPT 可以成为考试准备的重要工具。它可以提供学习材料的建议，以及创建练习考试和试卷。
 
 这些能力也可以与新的媒介，如数字人相结合，实现丰富的学习体验。
 
@@ -744,7 +714,7 @@ AI 正在越来越多地渗透到所有行业，法律领域也不例外。ChatG
 
 ### 准确性和深度
 
-可能最著名的限制，也是人们投入最多努力克服的限制是 ChatGPT 的“*信息截止日期*”。早期的 GPT-4 模型是在公开可用的互联网数据上训练的，截止日期远至 2021 年。最新的 GPT 模型已经显示出改进。根据 OpenAI 的说法，最新的 GPT-4 Turbo（**gpt-4-turbo**）的知识截止日期为 2023 年 12 月。然而，在此之后，它并没有更新最新的信息或事件。这种限制意味着使用 ChatGPT 实现的对话式 AI 应用无法原生支持 2023 年 12 月之后发生的数据或事件，至少直到发布新的模型。
+可能最著名的限制，也是人们投入最多努力克服的限制是 ChatGPT 的“*信息截止日期*”。早期的 `GPT-4` 模型是在公开可用的互联网数据上训练的，截止日期远至 2021 年。最新的 GPT 模型已经显示出改进。根据 OpenAI 的说法，最新的 `GPT-4 Turbo`（`gpt-4-turbo`）的知识截止日期为 2023 年 12 月。然而，在此之后，它并没有更新最新的信息或事件。这种限制意味着使用 ChatGPT 实现的对话式 AI 应用无法原生支持 2023 年 12 月之后发生的数据或事件，至少直到发布新的模型。
 
 ChatGPT 回答关于私人数据或更近期信息的问题的能力，当然是许多对话式 AI 应用的核心需求，我们将在稍后更详细地探讨如何实现这一点。
 
@@ -764,7 +734,7 @@ ChatGPT 回答关于私人数据或更近期信息的问题的能力，当然是
 
 ChatGPT 通过使用每次对话的新转折点之前的对话信息来管理对话上下文。这样，它知道之前说过什么，并可以利用这些信息作为其决定接下来说什么的过程的一部分。
 
-尽管上下文理解能力有所提高，但 GPT-3.5 和 GPT-4 都有上下文限制，GPT-4 的限制显著更大。这种限制可能导致 ChatGPT 只考虑其最新的输出，而忽略了互动早期上下文的情况。OpenAI 最近还发布了一个新的聊天特定模型：**gpt-3.5-turbo-16k**，其上下文大小是早期模型的四倍。上下文限制可以通过总结策略和书中稍后讨论的方法进行改进。
+尽管上下文理解能力有所提高，但 `GPT-3.5` 和 `GPT-4` 都有上下文限制，`GPT-4` 的限制显著更大。这种限制可能导致 ChatGPT 只考虑其最新的输出，而忽略了互动早期上下文的情况。OpenAI 最近还发布了一个新的聊天特定模型：`gpt-3.5-turbo-16k`，其上下文大小是早期模型的四倍。上下文限制可以通过总结策略和书中稍后讨论的方法进行改进。
 
 ## 风险和安全
 
@@ -818,13 +788,13 @@ ChatGPT 的许多优势，如逼真的对话能力和文本生成，很可能会
 
 偏见问题范围广泛；以下是一些例子：
 
-+   生成内容未能融入对多样化个人经验和语言细微差别的全面视角
++ 生成内容未能融入对多样化个人经验和语言细微差别的全面视角
 
-+   制定基于性别或种族分配角色或工作的回应，从而加强现有的刻板印象
++ 制定基于性别或种族分配角色或工作的回应，从而加强现有的刻板印象
 
-+   创建描绘对某些社会哲学或政治意识形态有微妙偏见的文本
++ 创建描绘对某些社会哲学或政治意识形态有微妙偏见的文本
 
-+   产生反映训练数据中存在的占主导地位叙事的内容，导致产生耸人听闻或寻求注意的标题和声明
++ 产生反映训练数据中存在的占主导地位叙事的内容，导致产生耸人听闻或寻求注意的标题和声明
 
 即使有安全措施，这些模型有时也会说出性别歧视/种族主义/恐同的话。在使用面向消费者的应用程序中的 LLM 时要小心，使用 ChatGPT 进行研究时也需要谨慎。
 
@@ -844,13 +814,13 @@ ChatGPT 的许多优势，如逼真的对话能力和文本生成，很可能会
 
 要了解更多与本章节相关的话题，您可以访问以下链接：
 
-+   企业对话式人工智能
++ 企业对话式人工智能
 
-    [`www.gartner.com/reviews/market/enterprise-conversational-ai-platforms`](https://www.gartner.com/reviews/market/enterprise-conversational-ai-platforms)
+  [`www.gartner.com/reviews/market/enterprise-conversational-ai-platforms`](https://www.gartner.com/reviews/market/enterprise-conversational-ai-platforms)
 
-+   *弥合差距：关于将（人类）反馈整合到自然语言生成中的调查*
++ *弥合差距：关于将（人类）反馈整合到自然语言生成中的调查*
 
-    [`arxiv.org/abs/2305.00955`](https://arxiv.org/abs/2305.00955)
+  [`arxiv.org/abs/2305.00955`](https://arxiv.org/abs/2305.00955)
 
 # 2
 
@@ -858,19 +828,17 @@ ChatGPT 的许多优势，如逼真的对话能力和文本生成，很可能会
 
 在本章中，我们将深入探讨 ChatGPT 与对话设计的交集。我们将探讨对话设计师的角色，并探讨**大型语言模型**（**LLMs**）如 ChatGPT 如何影响对话设计。我们还将检查 ChatGPT 在对话设计中的实际应用，包括其在模拟对话和创建角色中的应用。最后，我们将讨论测试和迭代设计在创建有效和引人入胜的对话人工智能系统中的重要性。到本章结束时，您将全面了解如何利用 ChatGPT 进行对话设计。
 
+
+
 列出了一些提示结果，而为了节省空间，其他结果已被省略。我们鼓励您亲自尝试这些提示。
 
 在本章中，我们将介绍以下主要内容：
 
-+   理解对话设计
-
-+   在对话设计中应用 ChatGPT 的实用案例
-
-+   模拟对话
-
-+   使用 ChatGPT 创建角色
-
-+   使用 ChatGPT 进行对话设计的测试和迭代
++ 理解对话设计
++ 在对话设计中应用 ChatGPT 的实用案例
++ 模拟对话
++ 使用 ChatGPT 创建角色
++ 使用 ChatGPT 进行对话设计的测试和迭代
 
 # 技术要求
 
@@ -924,13 +892,10 @@ ChatGPT 的许多优势，如逼真的对话能力和文本生成，很可能会
 
 对话设计可以通过多种不同的方法在项目利益相关者之间共享，如下所示：
 
-+   最后一步是编写聊天机器人的实际回复文本。这涉及到使用有说服力和引人入胜的语言引导用户通过对话。文案应反映聊天机器人的个性，并与品牌的语气和风格保持一致。对于拥有数百甚至数千个回复的大型代理，挑战通常在于确保一致性，尤其是如果有几个对话设计师同时或随着时间的推移在一个项目上工作。随着对话式 AI 项目的成熟，这种情况发生的可能性更大。由于每个参与者都会为项目带来自己的风格，语气可能会偏离代理的原始个性和品牌指南。
-
-+   电子表格
-
-+   模拟代码
-
-+   对话管理软件，例如 Voiceflow
++ 最后一步是编写聊天机器人的实际回复文本。这涉及到使用有说服力和引人入胜的语言引导用户通过对话。文案应反映聊天机器人的个性，并与品牌的语气和风格保持一致。对于拥有数百甚至数千个回复的大型代理，挑战通常在于确保一致性，尤其是如果有几个对话设计师同时或随着时间的推移在一个项目上工作。随着对话式 AI 项目的成熟，这种情况发生的可能性更大。由于每个参与者都会为项目带来自己的风格，语气可能会偏离代理的原始个性和品牌指南。
++ 电子表格
++ 模拟代码
++ 对话管理软件，例如 Voiceflow
 
 根据项目规模、团队和预算，以及个人偏好，没有一种适合所有对话设计工具的方法。只要它们易于迭代和协作，这些设计通常会在签署前被多个不同的团队触及。然而，一些更受欢迎的对话管理工具提供了比设计和协作更多的功能，并包括一些利用 LLMs 的非常有用的功能。这将在下一节中介绍。
 
@@ -964,13 +929,10 @@ ChatGPT 的许多优势，如逼真的对话能力和文本生成，很可能会
 
 在过去，通过聚类进行意图浮现的过程涉及使用嵌入的复杂过程，或者使用如 HumanFirst 之类的专有解决方案。这个过程将遵循以下步骤：
 
-1.  **数据收集**：组装你想要分析的文本数据集合。这可能包括科学文章的集合到用户生成内容的数据库。
-
-1.  **嵌入生成**：使用 TensorFlow 等机器学习库、Word2Vec 等服务或**双向编码器表示的 Transformer**(**BERT**)来生成文本数据的相似性嵌入。这些嵌入是高维向量表示，能够捕捉文本的语义内容。因此，如果一个文本与另一个文本具有相似的意义，那么这些嵌入将更接近。
-
-1.  **聚类算法**：将无监督机器学习算法（如 K-means）应用于生成的嵌入。这些算法根据点之间的密度和距离将高维嵌入空间分离成聚类。
-
-1.  **聚类分析**：一旦完成，应该有一组包含语义相似文本的话语聚类。分析这些聚类可以揭示意图或问题，然后可以用来训练基于意图的机器学习模型。
+1. **数据收集**：组装你想要分析的文本数据集合。这可能包括科学文章的集合到用户生成内容的数据库。
+2. **嵌入生成**：使用 TensorFlow 等机器学习库、Word2Vec 等服务或**双向编码器表示的 Transformer**（**BERT**）来生成文本数据的相似性嵌入。这些嵌入是高维向量表示，能够捕捉文本的语义内容。因此，如果一个文本与另一个文本具有相似的意义，那么这些嵌入将更接近。
+3. **聚类算法**：将无监督机器学习算法（如 K-means）应用于生成的嵌入。这些算法根据点之间的密度和距离将高维嵌入空间分离成聚类。
+4. **聚类分析**：一旦完成，应该有一组包含语义相似文本的话语聚类。分析这些聚类可以揭示意图或问题，然后可以用来训练基于意图的机器学习模型。
 
 在本质上，在这个上下文中，聚类是一种无监督技术，它使用语义嵌入将相似文本分组在一起，有助于发现非结构化文本数据大型文本数据集中的潜在意图。
 
@@ -986,7 +948,7 @@ ChatGPT 的许多优势，如逼真的对话能力和文本生成，很可能会
 
 ```py
 Look at the following utterances from livechat transcripts and cluster them into intents
-Utterances:   "can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college","whats is the college address", "whats the Syllabus for IT", "what is the Information Technology syllabus"," "Whats my next lecture"
+Utterances:   "can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college","whats is the college address", "whats the Syllabus for IT", "what is the Information Technology syllabus"," "Whats my next lecture"
 Output: Return as JSON in the following format-{"intent": {name},"utterance":{utterances}}
 ```
 
@@ -994,13 +956,13 @@ Output: Return as JSON in the following format-{"intent": {name},"utterance":{ut
 
 ```py
 [
-  {
-    "intent": "Get_College_Location",
-    "utterances": ["can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college"]
-  },{
-    "intent": "Get_College_Address",
-    "utterances": ["whats is the college address"]
-  }
+  {
+    "intent": "Get_College_Location",
+    "utterances": ["can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college"]
+  },{
+    "intent": "Get_College_Address",
+    "utterances": ["whats is the college address"]
+  }
 ]
 ```
 
@@ -1010,7 +972,7 @@ Output: Return as JSON in the following format-{"intent": {name},"utterance":{ut
 
 考虑到我们的聊天机器人用例，我们可能希望通过创建更多的意图来构建我们的意图集。例如，如果你的实时聊天数据有限，并且你希望扩展到其他意图，你可以使用 ChatGPT 执行一个任务，利用你现有的某些意图和话语来创建更多的意图和话语。
 
-让我们通过使用我们之前示例的输出来创建我们的提示，提示意图聚类，您可以在提示中看到{input_data}占位符：
+让我们通过使用我们之前示例的输出来创建我们的提示，提示意图聚类，您可以在提示中看到`{input_data}`占位符：
 
 ```py
 Look at the following intents and utterances for a chatbot which will answer questions about a college, these JSON objects consist of an array of intent objects, each of which includes a name and a list of corresponding utterances.
@@ -1024,14 +986,14 @@ Output: Return as JSON in the following format-{"intent": {name},"utterance":{ut
 
 ```py
 [
-  {
-    "intent": "Get_College_Events",
-    "utterances": ["Whats happening on Tuesday","What are the upcoming events?", "Can you tell me about any college events?", "What's happening on campus?", "What events are scheduled this month?", "Is there a college event this week?", "Are there any sports events coming up?", "When is the next cultural fest?", "Are there any seminars or workshops?", "What's the college event calendar?", "Are there any academic events happening soon?"]
-  },
-  {
-    "intent": "Inquire_About_College_Facilities",
-    "utterances": ["What facilities are available in the college?", "Does the college have a library?", "Can you tell me about the sports facilities?", "What are the lab facilities in the college?", "Are there any on-campus cafeterias?", "Does the college have a gym?", "Are there any hostel facilities?", "Does the college have a swimming pool?", "Tell me about the medical facilities", "Are there any recreational facilities in the college?"]
-  },
+  {
+    "intent": "Get_College_Events",
+    "utterances": ["Whats happening on Tuesday","What are the upcoming events?", "Can you tell me about any college events?", "What's happening on campus?", "What events are scheduled this month?", "Is there a college event this week?", "Are there any sports events coming up?", "When is the next cultural fest?", "Are there any seminars or workshops?", "What's the college event calendar?", "Are there any academic events happening soon?"]
+  },
+  {
+    "intent": "Inquire_About_College_Facilities",
+    "utterances": ["What facilities are available in the college?", "Does the college have a library?", "Can you tell me about the sports facilities?", "What are the lab facilities in the college?", "Are there any on-campus cafeterias?", "Does the college have a gym?", "Are there any hostel facilities?", "Does the college have a swimming pool?", "Tell me about the medical facilities", "Are there any recreational facilities in the college?"]
+  },
 ...
  ]
 ```
@@ -1056,24 +1018,32 @@ Output: Return as JSON in the following format-{"intent": {name},"utterance":{ut
 
 ```py
 [
-  {
-    "intent": "Get_College_Events",
-    "utterances": ["What's happening in college this week?", "Tell me about the upcoming college events.", "Are there any events in college next month?", "Is there a sports meet this year?", "What are the details of the cultural fest?", "When is the next science fair?", "Is there any guest lecture scheduled soon?", "When is the annual college fest?", "Are there any workshops I can attend?", "Can you give me a list of events for this semester?"]
-  }
+  {
+    "intent": "Get_College_Events",
+    "utterances": ["What's happening in college this week?", "Tell me about the upcoming college events.", "Are there any events in college next month?", "Is there a sports meet this year?", "What are the details of the cultural fest?", "When is the next science fair?", "Is there any guest lecture scheduled soon?", "When is the annual college fest?", "Are there any workshops I can attend?", "Can you give me a list of events for this semester?"]
+  }
 ]
 ```
 
 我们还可以更具体地说明话语的类型。例如，如果我们想要更广泛的话语范围，我们可以提示 ChatGPT 提供更长的尾例。让我们以“获取大学位置”意图用例为例，并将长尾话语添加到现有话语中：
+
+
+
+# 使用 ChatGPT 增强对话式 AI 训练数据
+
+## 创建长尾话语（Long-Tail Utterances）
+
+以下是一个面向大学问答场景的聊天机器人意图示例。这些 JSON 对象由一组意图对象组成，每个对象包含一个名称和对应的表述列表。请为每个意图再创建 5 个长尾表述示例，并将其添加到表述数组中。
 
 ```py
 Look at the following intent for a chatbot that will answer questions about a college, these JSON objects consist of an array of intent objects, each of which includes a name and a list of corresponding utterances.
 Create another 5 examples of long tail utterances for each intent and add to the array of utterances
 Utterances:
 [
-  {
-    "intent": "Get_College_Location",
-    "utterances": ["can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college"]
-  }
+  {
+    "intent": "Get_College_Location",
+    "utterances": ["can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college"]
+  }
 ]
 Output: Return as JSON in the following format-{"intent": {name},"utterance":{utterances}}
 ```
@@ -1082,46 +1052,46 @@ Output: Return as JSON in the following format-{"intent": {name},"utterance":{ut
 
 ```py
 [
-  {
-    "intent": "Get_College_Location",
-    "utterances": ["can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college", "I am new to this city, can you guide me to the college?", "Can you provide the exact location of the college?", "I am not familiar with the area, could you help me find the college?", "I would like to visit the college, can you tell me its location?", "I need directions to the college, can you help?", "Could you give me the location details of the college?"]
-  }
+  {
+    "intent": "Get_College_Location",
+    "utterances": ["can you tell me where is the college located", "where's the college", "where is college located", "how can I reach college", "I am new to this city, can you guide me to the college?", "Can you provide the exact location of the college?", "I am not familiar with the area, could you help me find the college?", "I would like to visit the college, can you tell me its location?", "I need directions to the college, can you help?", "Could you give me the location details of the college?"]
+  }
 ]
 ```
 
 每个创建的话语都符合我们的标准，具有更对话式和复杂的（长尾）格式。
 
-小贴士
+**小贴士**
 
 记住，人工训练数据，即使是 LLM 创建的，也不能替代真实的使用数据。当我们为语音创建话语时，这一点尤其正确，因为 ChatGPT 是在文本数据上训练的。
 
-### 创建实体
+## 创建实体
 
 ChatGPT 非常擅长的一项生成任务是创建实体。
 
 实体是与意图相关的特定信息片段。它们是提供用户请求细节的变量。
 
-例如，考虑我们的**Get_College_Events**意图。为了正确回答问题，我们需要了解一些事情：事件的日期和类型。虽然系统日期通常由对话式 AI 平台支持，但为了训练 NLU，通常需要创建自定义实体。对于这个特定用例，事件类型就是我们需要填充的自定义实体。我们可以请 ChatGPT 帮助我们。记住，提示要尽可能具体。在这种情况下，我们要求输出格式正确，以便导入我们的对话式 AI 平台：
+例如，考虑我们的 `Get_College_Events` 意图。为了正确回答问题，我们需要了解一些事情：事件的日期和类型。虽然系统日期通常由对话式 AI 平台支持，但为了训练 NLU，通常需要创建自定义实体。对于这个特定用例，事件类型就是我们需要填充的自定义实体。我们可以请 ChatGPT 帮助我们。记住，提示要尽可能具体。在这种情况下，我们要求输出格式正确，以便导入我们的对话式 AI 平台：
 
 ```py
 Consider a "Event_Type" entity which needs to be extracted from utterances for the Get_College_Events for a chatbot which will answer questions about college events.
-Create 5 examples of entity_val and 5 synonyms  for each entity type:
+Create 5 examples of entity_val and 5 synonyms  for each entity type:
 Output: Return as JSON in the following format-{"entity_val": 
-{entity_val},"synonyms  ": [synonyms]  }
+{entity_val},"synonyms  ": [synonyms]  }
 ```
 
 结果是一套全面的实体类型及其对应同义词：
 
 ```py
 [
-  {
-    "entity_val": "seminar",
-    "synonyms": ["workshop", "conference", "symposium", "meeting", "forum"]
-  },
-  {
-    "entity_val": "sports meet",
-    "synonyms": ["athletic meet", "sports event", "sports day", "athletic event", "games"]
-  },…
+  {
+    "entity_val": "seminar",
+    "synonyms": ["workshop", "conference", "symposium", "meeting", "forum"]
+  },
+  {
+    "entity_val": "sports meet",
+    "synonyms": ["athletic meet", "sports event", "sports day", "athletic event", "games"]
+  },…
 ]
 ```
 
@@ -1140,19 +1110,12 @@ Output: Return as JSON in the following format-{"entity_val":
 创建示例对话，确保对话流程中各部分对话之间的流畅过渡，并为高度特定的情境制定精确的回复都需要时间和仔细的考虑。这一切都是在应对满足截止日期的压力、保持利益相关者知情并采取反馈行动的同时完成的。以下是一些需要考虑的事项：
 
 +   保持与你的 AI 助手角色相呼应的语气和语调
-
 +   遵守公司内容指南
-
 +   使用与您可能需要提供给用户的内容相一致的语言
-
 +   能够并一致地处理错误情况
-
 +   在说得太多和过于冗长之间找到平衡
-
 +   确保制定的回复在各种模态下都有效，而不仅仅是理论上
-
 +   解决可能影响我们使用语言并影响最终用户的固有偏见
-
 +   仔细遵守法律和合规指南，以确保我们使用的语言是正确的，不会让你陷入法律麻烦
 
 从本质上讲，编辑对话对话是一系列复杂的任务，需要创造力和精确性的微妙平衡。
@@ -1193,7 +1156,7 @@ Training a puppy to sit is one of the most basic commands and is useful in vario
 
 用户画像在以用户为中心的设计中是关键组成部分，因为它们使组织能够了解其目标受众，并构建满足他们需求的具体解决方案。本节将深入探讨如何使用 ChatGPT 生成复杂和智能的用户画像。
 
-真实世界案例
+**真实世界案例**
 
 来认识 LuxeLocks，我们虚构的一家专注于销售高端护发产品的公司。LuxeLocks 热衷于为其客户提供高端、高质量的产品，将他们的头发变成令人瞩目的荣耀。为了将客户服务提升到新的水平，并实现全天候解答疑问，LuxeLocks 决定实施聊天机器人。
 
@@ -1208,11 +1171,8 @@ Training a puppy to sit is one of the most basic commands and is useful in vario
 在本书的范围之外，概述通过调查、访谈和市场研究收集关于目标受众信息的过程。这也无法替代。以下是一些外部资源，您可以了解更多关于此过程的信息：
 
 +   [`www.questionpro.com/blog/research-process-steps/`](https://www.questionpro.com/blog/research-process-steps/)
-
 +   `medium.com/@h_locke/every-ux-book-i-recommend-and-why-673d634ca530`
-
 +   [`www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/`](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
-
 +   [`www.usability.gov/what-and-why/user-experience.html`](https://www.usability.gov/what-and-why/user-experience.html)
 
 然而，使用 ChatGPT 帮助您提出一些进行研究的想法是可行的。您可以使用以下提示：
@@ -1223,44 +1183,56 @@ Create an outline for market research, including surveys, interviews, and additi
 
 至少，输出可以成为开始您研究的基础。这可能看起来像这样：
 
-```py
-A. Customer Interviews:
-Purpose: Gain deeper insights into the customer experience.
-Sample Questions:
-Describe your haircare routine.
-What led you to try our brand?
-Are there any challenges you have faced with our products?
-B. Expert Interviews:
-Purpose: Gather insights from industry experts, such as hairstylists or dermatologists.
-Sample Questions:
-What trends are you currently noticing in the luxury haircare market?
-How do you think our brand is perceived in the market?
-IV. Additional Market Research:
-A. Competitor Analysis:
-Purpose: Understand the competitive landscape.
-Identify key competitors in the luxury haircare market.
-Analyze their product range, pricing strategy, marketing efforts, and customer reviews. Identify their strengths and weaknesses.
-B. Focus Groups:
-Purpose: Gather qualitative data on potential new products or marketing strategies.
-Assemble a diverse group of individuals who are part of the target market. Present them
-with new product concepts, packaging designs, or marketing materials.
-Facilitate a discussion to gather their feedback and impressions.
-C. Market Trend Analysis:
-Purpose: Identify current trends in the luxury haircare market.
-Review industry reports and publications for data on emerging trends.
-Analyze social media and influencer content to identify popular products and ingredients.
-…..
-```
+
+
+# 使用 ChatGPT 进行对话设计
+
+## 一、客户访谈
+
+**目的：** 深入了解客户体验。
+
+**示例问题：**
+- 描述您的护发流程。
+- 是什么促使您尝试我们的品牌？
+- 您在使用我们的产品时遇到过哪些挑战？
+
+## 二、专家访谈
+
+**目的：** 收集行业专家（如发型师或皮肤科医生）的见解。
+
+**示例问题：**
+- 您目前注意到奢华护发市场有哪些趋势？
+- 您认为我们的品牌在市场上是如何被认知的？
+
+## 三、附加市场调研
+
+### A. 竞争对手分析
+
+**目的：** 了解竞争格局。
+- 识别奢华护发市场中的主要竞争对手。
+- 分析他们的产品系列、定价策略、营销工作和客户评价。识别他们的优势和劣势。
+
+### B. 焦点小组
+
+**目的：** 收集关于潜在新产品或营销策略的定性数据。
+- 召集一组属于目标市场的多元化个体。向他们展示新产品概念、包装设计或营销材料。
+- 引导讨论以收集他们的反馈和印象。
+
+### C. 市场趋势分析
+
+**目的：** 识别奢华护发市场的当前趋势。
+- 查阅行业报告和出版物，获取新兴趋势的数据。
+- 分析社交媒体和网红内容，以识别热门产品和成分。
 
 一旦您有了详细信息，您也可以使用 ChatGPT 来分析数据，并揭示一些关于用户群体的细节：
 
-```py
+```
 Based on the following data {data}, please describe the main demographic characteristics and preferences of our target audience.
 Preferences:
 Characteristics:
 ```
 
-LuxeLocks 用户的偏好和特征可以帮助我们构建我们的用户画像，并为我们的聊天机器人画像提供指导。
+`LuxeLocks`用户的偏好和特征可以帮助我们构建我们的用户画像，并为我们的聊天机器人画像提供指导。
 
 ## 创建我们的用户和聊天机器人画像
 
@@ -1270,7 +1242,7 @@ LuxeLocks 用户的偏好和特征可以帮助我们构建我们的用户画像�
 
 让我们提示 ChatGPT 创建一个角色，并使用我们早期提示中的偏好和特征的结果。将提示中以下内容中的**characteristics**和**preferences**替换为这些值：
 
-```py
+```
 Create a user persona description for a luxury haircare brand. Users tend to have these Characteristics: *characteristics*
 Preferences: *preferences*
 The persona is to be the user of our luxury haircare brand over multiple channels. The brand sells high end haircare products which are targeted at specific hair types:
@@ -1307,7 +1279,7 @@ A quote from {first_name}'s: {quote}
 
 您还可以使用 ChatGPT 来创建聊天机器人或虚拟助手的角色。与任何提示一样，您可以调整包含的信息量，但我发现更详细的提示会产生更好的结果。尝试使用以下内容：
 
-```py
+```
 Create our luxury haircare chatbot persona:
 Name and Title:
 What is the chatbot's name?
@@ -1329,7 +1301,7 @@ ChatGPT 可以用来创建具有特定角色的潜在用户的样本对话，这
 
 对于参与对话体验设计和开发的人来说，这些对话片段是必不可少的工具。它们使我们能够探索对话可能遵循的潜在路径，并评估哪些分支需要考虑并整合到最终的对话设计中。
 
-```py
+```
 User: What's the luggage limit for my flight to Paris?
 Chatbot: May I know the airline you are flying with?
 User: It's AirExcellence.
@@ -1344,7 +1316,7 @@ Chatbot: You're welcome! Have a great flight.
 
 在以下提示中，我们提供有关语气、语言、澄清和对话元素的信息。我们希望在这种情况下提供这些信息，以确保我们已解决问题：
 
-```py
+```
 Generate a conversation between a user and a customer support chatbot. The user is trying to troubleshoot a problem with their internet connection. The chatbot should follow these content guidelines:
 1\. Maintain a polite and professional tone throughout the conversation.
 2\. Use simple, clear language that is easy for the user to understand.
@@ -1363,7 +1335,7 @@ User: "Hello, I'm having trouble with my internet connection. It's really slow."
 
 我们可以通过将更多关于用户和代理角色的信息传递到提示中，来构建迄今为止主要集中在特定用例上的样本对话的创建：
 
-```py
+```
 We are going to create some sample dialogues between our luxury haircare chatbot and a user:
 User persona:
 Name: Sophia
@@ -1379,7 +1351,7 @@ Interests: Pilates, Culinary Arts, Wine Tasting, Sustainable Fashion, Volunteeri
 
 这种技术在查看示例用例时也会有效。在下一个提示中，我们将在此基础上构建，并要求另一个对话示例：
 
-```py
+```
 Using the persona descriptions of Sophia and Lila, create a conversation between them in which Sophia is asking about the best shampoo for her hair type.. Lila asks whether Sophie would like to do her quiz so she can learn about her hair.
 ```
 
@@ -1405,19 +1377,17 @@ ChatGPT 的回应在这里很令人印象深刻，因为它更进一步，创建
 
 我们将以我们的豪华护发聊天机器人示例为背景来考虑这一点。与 ChatGPT 用于创建实体和话语的方式相同，我们也可以用它来生成反映现实对话的额外训练数据。
 
-小贴士
-
-如果你继续使用之前的 ChatGPT 会话，我们已经有提示了我们的角色。如果你开始一个新的会话，请记住将它们添加到你的提示中，以设置上下文。
+> **小贴士：** 如果你继续使用之前的 ChatGPT 会话，我们已经有提示了我们的角色。如果你开始一个新的会话，请记住将它们添加到你的提示中，以设置上下文。
 
 因此，我们将简单地要求 ChatGPT 创建以问题形式呈现的训练数据结果，这些问题涵盖了与护发、产品推荐、可持续性和个性化流程相关的多个主题，反映了 Sophia 的个性和兴趣：
 
-```py
+```
 Create 10 questions which Sophia could ask Lila
 ```
 
 我们还可以要求更多的长尾示例，以便我们可以用我们的代理进行测试：
 
-```py
+```
 Create 10 long tail questions which Sophia could ask Lila
 ```
 
@@ -1429,7 +1399,7 @@ Create 10 long tail questions which Sophia could ask Lila
 
 考虑一个用户对他们的订单状态感兴趣的示例查询。这可以用作提示 ChatGPT 创建其他具有不同对话转折的示例：
 
-```py
+```
 Consider the following enquiry from Sophie about her order:
 ####
 Sophia: Hi, placed an order for the Curl Harmony Shampoo yesterday. Can you tell me when it will be shipped?
@@ -1447,13 +1417,13 @@ Create 3 examples of this conversation when Sophie asks follow up questions
 
 一些例子可能涉及用户偏离了快乐路径，或者以下例子，其中存在 Lila 依赖以提供答案的服务问题：
 
-```py
+```
 Give 1 example where Lila has technical issues so she can't access any order details.
 ```
 
 您也可以提示 ChatGPT 在此处提供自己的建议：
 
-```py
+```
 Provide 3 examples of what else could go wrong with the conversation
 ```
 
@@ -1463,7 +1433,7 @@ Provide 3 examples of what else could go wrong with the conversation
 
 一旦您的代理有真实用户进行测试，您就可以使用转录和交互日志来查看如何通过向 ChatGPT 提供示例来改进您的对话设计：
 
-```py
+```
 Look at the following chat transcript:
 {transcript}
 Provide an example of how to improve this conversation
@@ -1476,6 +1446,8 @@ Provide an example of how to improve this conversation
 在本章中，我们专注于如何使用 ChatGPT 进行对话设计。我们探讨了对话设计师的多重角色，并更详细地研究了构成对话设计过程的许多任务。我们了解到，一些任务可以在 ChatGPT 的帮助下完成。
 
 我们深入研究了涉及的实际任务，例如理解用户需求、设计角色、创建对话流程和编写对话。
+
+
 
 我们还了解到，理解 ChatGPT 不是替代良好对话设计实践的，而是一个功能极其强大的工具。
 
@@ -1777,23 +1749,23 @@ OpenAI 的定价基于按使用付费的模式。在初始注册时，用户将�
 
 +   **gpt-3.5-turbo**
 
-+   **gpt-3.5-turbo-0613**
 
-+   **gpt-3.5-turbo-16k**
 
-+   **gpt-3.5-turbo-16k-0613**
+# 模型
 
 游乐场提供了您可以使用的其他 GPT 模型的名称，尽管您可以参考模型页面以获取更多详细信息：[`platform.openai.com/docs/models`](https://platform.openai.com/docs/models)。
 
-### **消息**
+- `gpt-3.5-turbo-0613`
+- `gpt-3.5-turbo-16k`
+- `gpt-3.5-turbo-16k-0613`
+
+## 消息
 
 消息数组是由角色和内容形成的消息对象的数组。角色可以是以下类型之一：
 
-+   **系统消息**：系统消息描述了在整个会话期间 AI 助手的行为了例，“*您是一位像电影《好家伙》中的角色一样的 Python 专家程序员。””
-
-+   **用户消息**：用户消息本质上是你将发送到 API 的提示。在本教程中，我们将涵盖用户消息的示例。
-
-+   **助手消息**：助手消息是会话中的先前响应。
+- **系统消息**：系统消息描述了在整个会话期间 AI 助手的行为了例，“*您是一位像电影《好家伙》中的角色一样的 Python 专家程序员。””
+- **用户消息**：用户消息本质上是你将发送到 API 的提示。在本教程中，我们将涵盖用户消息的示例。
+- **助手消息**：助手消息是会话中的先前响应。
 
 发送的第一条消息应该是系统消息。随后的消息应在用户和助手之间交替，并包含内容。
 
@@ -1801,19 +1773,15 @@ OpenAI 的定价基于按使用付费的模式。在初始注册时，用户将�
 
 消息数组是您将持久化对话中过去消息以用于您的 API 集成的地方。API 不会神奇地记住对话的上下文。此机制是 ChatGPT 内部使用的。
 
-### **超参数**
+## 超参数
 
 通过微调这些值，您可以显著影响模型的输出：
 
-+   **温度**：这是模型输出的随机程度。
-
-+   **max_tokens**：要生成的最大标记数
-
-+   **top_p**：这控制了生成文本的多样性
-
-+   **frequency_penalty**：这会影响基于训练数据中频率的令牌出现的概率
-
-+   **presence_penalty**：这会影响在生成的文本中指示“**存在**”的某些实体或概念的概率
+- **温度**：这是模型输出的随机程度。
+- **max_tokens**：要生成的最大标记数
+- **top_p**：这控制了生成文本的多样性
+- **frequency_penalty**：这会影响基于训练数据中频率的令牌出现的概率
+- **presence_penalty**：这会影响在生成的文本中指示“**存在**”的某些实体或概念的概率
 
 通过调整这些参数，你可以影响模型的输出，使其更加确定、有创意或具有上下文意识。
 
@@ -1821,24 +1789,27 @@ OpenAI 的定价基于按使用付费的模式。在初始注册时，用户将�
 
 API 端点提供其他功能，例如嵌入和微调模型，以及生成任务。然而，对于这本书，我们只关注与我们的模型进行聊天的相关功能，即聊天/完成端点。
 
-要直接与 ChatGPT API 交互，你可以向[`api.openai.com/v1/completions`](https://api.openai.com/v1/completions)发送一个**POST**请求。
+要直接与 ChatGPT API 交互，你可以向[`api.openai.com/v1/completions`](https://api.openai.com/v1/completions)发送一个 **POST** 请求。
 
 包含一个带有 API 密钥和任何其他你想要发送到 API 的参数的认证头：
 
 ```py
-curl --location 'https://api.openai.com/v1/chat/completions' \--header 'Content-Type: application/json' \--header 'Accept: application/json' \--header 'Authorization: Bearer OPEN_AI_KEY' \
+curl --location 'https://api.openai.com/v1/chat/completions' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--header 'Authorization: Bearer OPEN_AI_KEY' \
 --data '{
-  "model": "gpt-3.5-turbo",
-  "messages": [{
-    "role": "user",
-    "content": "Provide 3 names for dog training chatbot"}],
-  "temperature": 1,
-  "top_p": 1,
-  "n": 1,
-  "stream": false,
-  "max_tokens": 250,
-  "presence_penalty": 0,
-  "frequency_penalty": 0
+  "model": "gpt-3.5-turbo",
+  "messages": [{
+    "role": "user",
+    "content": "Provide 3 names for dog training chatbot"}],
+  "temperature": 1,
+  "top_p": 1,
+  "n": 1,
+  "stream": false,
+  "max_tokens": 250,
+  "presence_penalty": 0,
+  "frequency_penalty": 0
 }'
 ```
 
@@ -1846,21 +1817,21 @@ API 的响应包括生成的文本以及其他元数据，如下所示：
 
 ```py
 {
-  "id": "chatcmpl-84DaAYWLg69y4XUD86YbXgD4iuI5j",
-  "object": "chat.completion",
-  "created": 1696016214,
-  "model": "gpt-3.5-turbo-0613",
-  "choices": [{
-    "index": 0,
-    "message": {
-      "role": "assistant",
-      "content": "1\. \"Pawsitive PupBot\"\n2\. \"Canine Companion Coach\"\n3\. \"Smart Bark Assistant\""},
-   "finish_reason": "stop"}],
-  "usage": {
-  "prompt_tokens": 17,
-  "completion_tokens": 25,
-  "total_tokens": 42
-  }
+  "id": "chatcmpl-84DaAYWLg69y4XUD86YbXgD4iuI5j",
+  "object": "chat.completion",
+  "created": 1696016214,
+  "model": "gpt-3.5-turbo-0613",
+  "choices": [{
+    "index": 0,
+    "message": {
+      "role": "assistant",
+      "content": "1. \"Pawsitive PupBot\"\n2. \"Canine Companion Coach\"\n3. \"Smart Bark Assistant\""},
+   "finish_reason": "stop"}],
+  "usage": {
+  "prompt_tokens": 17,
+  "completion_tokens": 25,
+  "total_tokens": 42
+  }
 }
 ```
 
@@ -1868,7 +1839,7 @@ API 的响应包括生成的文本以及其他元数据，如下所示：
 
 这种简单的方法提供了对与 OpenAI 模型交互的细粒度控制，这对于理解 API 端点的请求和响应是理想的。
 
-使用类似**curl**的工具直接调用 OpenAI API 非常简单，但可能会有些麻烦。使用 Postman 这样的 API 工作流程工具来简化调用端点是一个好主意。有一个非官方的 Postman 收藏夹，你可以将其分支并使用它来简化流程。
+使用类似 `curl` 的工具直接调用 OpenAI API 非常简单，但可能会有些麻烦。使用 Postman 这样的 API 工作流程工具来简化调用端点是一个好主意。有一个非官方的 Postman 收藏夹，你可以将其分支并使用它来简化流程。
 
 现在我们已经介绍了直接调用 API，在下一节中，我们将探讨如何开始使用 Python 和 Node.js 库。
 
@@ -1876,13 +1847,13 @@ API 的响应包括生成的文本以及其他元数据，如下所示：
 
 设置你的环境以使用 OpenAI Python 库是一个简单的过程。以下是一些启动步骤：
 
-1.  首先，使用以下命令安装库：
+1. 首先，使用以下命令安装库：
 
     ```py
     $ pip install openai
     ```
 
-1.  创建一个 Python 文件，并将以下代码添加到其中。导入 OS 和 OpenAI Python 包。然后，从环境变量中加载你的密钥，这样你就可以使用它与包一起使用：
+2. 创建一个 Python 文件，并将以下代码添加到其中。导入 OS 和 OpenAI Python 包。然后，从环境变量中加载你的密钥，这样你就可以使用它与包一起使用：
 
     ```py
     import os
@@ -1890,7 +1861,7 @@ API 的响应包括生成的文本以及其他元数据，如下所示：
     openai.api_key = os.getenv("OPENAI_API_KEY")
     ```
 
-1.  要调用 ChatGPT API，你需要调用**openai.ChatCompletion.create()**。这是你必须调用来与聊天完成端点交互的方法。以下是如何调用此方法的示例。为了使你的代码更具可重用性，将其包装在辅助函数中。它将接受你想要发送的消息和其他传递给**create()**函数的参数，并返回 API 的响应：
+3. 要调用 ChatGPT API，你需要调用 `openai.ChatCompletion.create()`。这是你必须调用来与聊天完成端点交互的方法。以下是如何调用此方法的示例。为了使你的代码更具可重用性，将其包装在辅助函数中。它将接受你想要发送的消息和其他传递给 `create()` 函数的参数，并返回 API 的响应：
 
     ```py
     import os
@@ -1898,40 +1869,40 @@ API 的响应包括生成的文本以及其他元数据，如下所示：
     openai.api_key = os.getenv("OPENAI_API_KEY")
     print(openai.api_key)
     def chat_with_gpt( model, user_message,
-        top_p=1,frequency_penalty=0,presence_penalty=0,
-        temperature=0
+        top_p=1,frequency_penalty=0,presence_penalty=0,
+        temperature=0
     ):
-        try:
-            response = openai.ChatCompletion.create(
-                model=model,
-                messages=[
-                    {
-                        "role": "system",
-                        "content": "You are a helpful conversational 
-                            AI expert."
-                    },
-                    {"role": "user",
-                        "content": user_message},
-                ],
-            top_p=top_p,
-            frequency_penalty=frequency_penalty,
-            presence_penalty=presence_penalty,
-            temperature=temperature)
-            return response
-        except Exception as e:
-            return str(e)
+        try:
+            response = openai.ChatCompletion.create(
+                model=model,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": "You are a helpful conversational 
+                            AI expert."
+                    },
+                    {"role": "user",
+                        "content": user_message},
+                ],
+            top_p=top_p,
+            frequency_penalty=frequency_penalty,
+            presence_penalty=presence_penalty,
+            temperature=temperature)
+            return response
+        except Exception as e:
+            return str(e)
     ```
 
 以下辅助函数允许你轻松自定义与 ChatGPT API 的交互。你可以按照以下方式调用该函数并打印响应：
 
 ```py
 response = chat_with_gpt(
-    "gpt-3.5-turbo",
-    "Suggest a good name for a customer support chatbot working for a holiday company",
-    top_p=0.9,
-    frequency_penalty=-0.5,
-    presence_penalty=0.6,
-    temperature=0.5)
+    "gpt-3.5-turbo",
+    "Suggest a good name for a customer support chatbot working for a holiday company",
+    top_p=0.9,
+    frequency_penalty=-0.5,
+    presence_penalty=0.6,
+    temperature=0.5)
 print(response)
 ```
 
@@ -1941,13 +1912,13 @@ print(response)
 
 让我们看看如何运行程序：
 
-1.  **设置你的环境变量**：确保你在环境变量中设置了 OpenAI API 密钥。你可以在终端中运行以下命令来完成此操作（将 **YOUR_API_KEY** 替换为你的实际 API 密钥）：
+1. **设置你的环境变量**：确保你在环境变量中设置了 OpenAI API 密钥。你可以在终端中运行以下命令来完成此操作（将 `YOUR_API_KEY` 替换为你的实际 API 密钥）：
 
     ```py
     export OPENAI_API_KEY='YOUR_API_KEY'
     ```
 
-1.  **执行 Python 脚本**：将代码保存到文件中，例如 chatgpt_interaction.py，然后从终端运行脚本：
+2. **执行 Python 脚本**：将代码保存到文件中，例如 `chatgpt_interaction.py`，然后从终端运行脚本：
 
     ```py
     python chatgpt_interaction.py
@@ -1959,13 +1930,13 @@ print(response)
 
 OpenAI 提供了一个用 TypeScript 编写的 Node.js 库，这使得它成为 TypeScript 项目的绝佳选择，因为库中包含了 TypeScript 定义。让我们开始使用这个库：
 
-1.  首先，使用以下命令安装库：
+1. 首先，使用以下命令安装库：
 
     ```py
     $ npm install openai
     ```
 
-1.  应该使用环境变量或秘密管理工具来公开你的密钥。例如，你可以创建一个 **.env** 文件来存储你的环境变量（确保将此文件添加到 **.gitignore** 中，以避免将其提交到版本控制）。你可以使用如 **dotenv** 这样的包来在你的应用程序中加载这些环境变量：
+2. 应该使用环境变量或秘密管理工具来公开你的密钥。例如，你可以创建一个 `.env` 文件来存储你的环境变量（确保将此文件添加到 `.gitignore` 中，以避免将其提交到版本控制）。你可以使用如 `dotenv` 这样的包来在你的应用程序中加载这些环境变量：
 
     ```py
     import * as dotenv from 'dotenv';
@@ -1975,56 +1946,56 @@ OpenAI 提供了一个用 TypeScript 编写的 Node.js 库，这使得它成为 
 
     引用存储在环境变量中的 OpenAI API 密钥。
 
-1.  为了提高灵活性，创建一个辅助函数也是合理的：
+3. 为了提高灵活性，创建一个辅助函数也是合理的：
 
     ```py
     import OpenAI from 'openai';
     const openai = new OpenAI({
-        apiKey: mySecret, // defaults to process.env["
-            OPENAI_API_KEY"]
+        apiKey: mySecret, // defaults to process.env["
+            OPENAI_API_KEY"]
     });
     async function chatWithGPT(
-        model,
-        userMessage,
-        topP = 1,
-        frequencyPenalty = 0,
-        presencePenalty = 0,
-        temperature = 0
+        model,
+        userMessage,
+        topP = 1,
+        frequencyPenalty = 0,
+        presencePenalty = 0,
+        temperature = 0
     ) {
-        try {
-            const prompt = userMessage;
-            const maxTokens = 100;
-            const chatResponse = \
-                await openai.chat.completions.create({
-                model: model,
-                messages: [{
-                    role: "user",
-                    content: prompt
-                }],
-                temperature: temperature,
-                top_p: topP,
-                frequency_penalty: frequencyPenalty,
-                presence_penalty: presencePenalty,
-                max_tokens: maxTokens
-            });
-            return chatResponse;
-        } catch (error) {
-            return error.toString();
-        }
+        try {
+            const prompt = userMessage;
+            const maxTokens = 100;
+            const chatResponse = \
+                await openai.chat.completions.create({
+                model: model,
+                messages: [{
+                    role: "user",
+                    content: prompt
+                }],
+                temperature: temperature,
+                top_p: topP,
+                frequency_penalty: frequencyPenalty,
+                presence_penalty: presencePenalty,
+                max_tokens: maxTokens
+            });
+            return chatResponse;
+        } catch (error) {
+            return error.toString();
+        }
     }
     ```
 
-1.  辅助函数允许你轻松自定义与 ChatGPT API 的交互。你可以这样调用它：
+4. 辅助函数允许你轻松自定义与 ChatGPT API 的交互。你可以这样调用它：
 
     ```py
     async function main() {
-        try {
-            const response = await chatWithGPT("gpt-3.5-turbo",
-                "Hello world", 0.9, -0.5, 0.6);
-            console.log("ChatGPT Response:", response.data);
-        } catch (error) {
-            console.error("Error:", error);
-        }
+        try {
+            const response = await chatWithGPT("gpt-3.5-turbo",
+                "Hello world", 0.9, -0.5, 0.6);
+            console.log("ChatGPT Response:", response.data);
+        } catch (error) {
+            console.error("Error:", error);
+        }
     }
     ```
 
@@ -2032,38 +2003,31 @@ OpenAI 提供了一个用 TypeScript 编写的 Node.js 库，这使得它成为 
 
 ### 处理错误
 
-如果库无法与 API 建立连接或收到非成功状态码，例如 4xx 或 5xx 响应，它将抛出一个从 **APIError** 类派生的异常。
+如果库无法与 API 建立连接或收到非成功状态码，例如 4xx 或 5xx 响应，它将抛出一个从 `APIError` 类派生的异常。
 
-在此情况下，处理来自服务的错误很容易，你可以根据需要处理这些错误。在我们的辅助函数中，我们正在寻找 **APIError**：
+在此情况下，处理来自服务的错误很容易，你可以根据需要处理这些错误。在我们的辅助函数中，我们正在寻找 `APIError`：
 
 ```py
 if (error instanceof OpenAI.APIError) {
-    // Do something with the APIError
-    console.log(error.status); // 400
-    console.log(error.name); // BadRequestError
-    throw error;
+    // Do something with the APIError
+    console.log(error.status); // 400
+    console.log(error.name); // BadRequestError
+    throw error;
 } else {
-    throw error;
+    throw error;
 }
 ```
 
 返回的错误代码如下：
 
-+   **400**: **BadRequestError**
-
-+   **401**: **AuthenticationError**
-
-+   **403**: **PermissionDeniedError**
-
-+   **404**: **NotFoundError**
-
-+   **422**: **UnprocessableEntityError**
-
-+   **429**: **RateLimitError**
-
-+   **>=** **500**: **InternalServerError**
-
-+   **N/A**: **APIConnectionError**
+- `400`: `BadRequestError`
+- `401`: `AuthenticationError`
+- `403`: `PermissionDeniedError`
+- `404`: `NotFoundError`
+- `422`: `UnprocessableEntityError`
+- `429`: `RateLimitError`
+- `>=` `500`: `InternalServerError`
+- `N/A`: `APIConnectionError`
 
 通过理解这些错误代码及其处理方式，你可以使用 OpenAI Python 库创建更健壮且具有错误恢复能力的应用程序。
 
@@ -2073,56 +2037,57 @@ if (error instanceof OpenAI.APIError) {
 
 ```py
 const parameters: OpenAI.Chat.ChatCompletionCreateParams = {
-    model: model,
-    messages: [{
-        role: "user",
-        content: prompt
-    }],
-    temperature: temperature,
-    top_p: topP,
-    frequency_penalty: frequencyPenalty,
-    presence_penalty: presencePenalty,
-    max_tokens: maxTokens
+    model: model,
+    messages: [{
+        role: "user",
+        content: prompt
+    }],
+    temperature: temperature,
+    top_p: topP,
+    frequency_penalty: frequencyPenalty,
+    presence_penalty: presencePenalty,
+    max_tokens: maxTokens
 };
 const chatResponse: OpenAI.Chat.ChatCompletion = \ 
-    await openai.chat.completions.create(parameters);
+    await openai.chat.completions.create(parameters);
 ```
 
-通过在 **OpenAI** 库中使用请求参数和响应字段的 TypeScript 定义，你可以确保你的代码是类型安全的，并与 API 的预期结构保持一致。这种方法简化了请求构建和响应解释的过程，并在与 OpenAI API 交互时确保更高效和具有错误抵抗力的开发体验。
+通过在 `OpenAI` 库中使用请求参数和响应字段的 TypeScript 定义，你可以确保你的代码是类型安全的，并与 API 的预期结构保持一致。这种方法简化了请求构建和响应解释的过程，并在与 OpenAI API 交互时确保更高效和具有错误抵抗力的开发体验。
 
 ### 重试和超时
 
 默认情况下，API 抛出的以下错误会自动重试两次，并带有短暂的指数退避：
 
-+   **连接错误**：**408**、**409**和**429**
+- **连接错误**：`408`、`409`和`429`
+- **内部错误**：`>=500`
 
-+   **内部错误**：**>=500**
-
-您可以使用**maxRetries**选项来配置或禁用所有 API 调用，如下所示：
+您可以使用 `maxRetries` 选项来配置或禁用所有 API 调用，如下所示：
 
 ```py
 const openai = new OpenAI({
-    maxRetries: 0, // default is 2
+    maxRetries: 0, // default is 2
 });
 ```
 
 或者，您可以在每次调用的基础上设置以下参数：
 
+
+
 ```py
 await openai.chat.completions.create({
-    messages: [{
-        role: 'user',
-        content: 'How can I...?'
-    }], model: 'gpt-3.5-turbo' }, {
-        maxRetries: 5
+    messages: [{
+        role: 'user',
+        content: 'How can I...?'
+    }], model: 'gpt-3.5-turbo' }, {
+        maxRetries: 5
 });
 ```
 
-类似地，可以使用**timeout**选项配置 API 超时。默认超时时间为 10 分钟。您可以设置所有请求的默认值：
+类似地，可以使用`timeout`选项配置 API 超时。默认超时时间为 10 分钟。您可以设置所有请求的默认值：
 
 ```py
 const openai = new OpenAI({
-    timeout: 20 * 1000, // 20 seconds (default is 10 minutes)
+    timeout: 20 * 1000, // 20 seconds (default is 10 minutes)
 });
 ```
 
@@ -2130,11 +2095,11 @@ const openai = new OpenAI({
 
 ```py
 await openai.chat.completions.create({
-    messages: [{
-        role: 'user',
-        content: 'How can I......?' }],
-    model: 'gpt-3.5-turbo' },
-    {timeout: 5 * 1000,}
+    messages: [{
+        role: 'user',
+        content: 'How can I......?' }],
+    model: 'gpt-3.5-turbo' },
+    {timeout: 5 * 1000,}
 );
 ```
 
@@ -2144,7 +2109,7 @@ await openai.chat.completions.create({
 
 如果您想使用其他语言与 OpenAI API 交互，有很多选择。开源社区已经为各种编程语言开发了与 OpenAI 服务交互的库。这些库涵盖了多种编程语言，并为使用 OpenAI 的 API 提供了绑定和方便的方法。
 
-如果您在使用 Microsoft 的 Azure，有一些特定的库可以用来与 Azure 上的 OpenAI 服务交互，例如 Java 和.NET 的 Azure OpenAI 客户端库，这些库是 OpenAI REST API 的适配版本。
+如果您在使用 Microsoft 的 Azure，有一些特定的库可以用来与 Azure 上的 OpenAI 服务交互，例如 Java 和 .NET 的 Azure OpenAI 客户端库，这些库是 OpenAI REST API 的适配版本。
 
 这些库共同构成了一个丰富的生态系统，开发者可以利用它来直接或通过云平台（如 Azure）与 OpenAI 服务和模型交互。
 
@@ -2368,34 +2333,36 @@ User: Thank you!
 
 ChatGPT 擅长分析各种输入类型，如**JavaScript 对象表示法**（**JSON**）、**超文本标记语言**（**HTML**）、**可扩展标记语言**（**XML**）、图像、标记和纯文本等。例如，如果你的对话数据存储为 JSON，你可以简单地将其传递到你的提示中：
 
+
+
 ```py
 Summarize the conversation below as a bullet point list of the most important points. The conversation is delimited with triple hashes
 Conversation: ###
 {
 "conversation": [
-  {
-    "speaker": "User",
-    "message": "Hi, I'd like to return a product I purchased last week."
-  },{
-    "speaker": "Chatbot",
-    "message": "Of course, I can assist with that. May I have your order number, please?"
-  },{
-    "speaker": "User",
-    "message": "Sure, it's 12345."
-  }]
+  {
+    "speaker": "User",
+    "message": "Hi, I'd like to return a product I purchased last week."
+  },{
+    "speaker": "Chatbot",
+    "message": "Of course, I can assist with that. May I have your order number, please?"
+  },{
+    "speaker": "User",
+    "message": "Sure, it's 12345."
+  }]
 }
 ###
 ```
 
 确保输入数据的格式和结构的一致性对于获得可靠的响应至关重要。
 
-一旦你提供了正确的输入，告诉 ChatGPT 它应该提供什么输出是很重要的。让我们看看下一个例子。
+一旦你提供了正确的输入，告诉 `ChatGPT` 它应该提供什么输出是很重要的。让我们看看下一个例子。
 
 ## 输出数据
 
 指定预期的输出数据和详细程度可以引导 AI 生成符合你要求的响应。我们可以提供详细的说明，说明我们想要的输出是什么，无论是文本、格式化数据还是代码。
 
-为了获得最佳结果，明智的做法是明确定义所需输出的结构和格式。这可能包括指定使用数组、对象或其他数据结构来组织信息。也可能涉及定义属性或键的命名约定，确保输出标准化和可预测，从而简化数据提取和后续处理，如果你计划在软件或管道中使用你的响应。你已经在许多例子中广泛应用了这种做法，当我们要求 ChatGPT 返回 JSON 数据时。
+为了获得最佳结果，明智的做法是明确定义所需输出的结构和格式。这可能包括指定使用数组、对象或其他数据结构来组织信息。也可能涉及定义属性或键的命名约定，确保输出标准化和可预测，从而简化数据提取和后续处理，如果你计划在软件或管道中使用你的响应。你已经在许多例子中广泛应用了这种做法，当我们要求 `ChatGPT` 返回 `JSON` 数据时。
 
 ### 简单文本
 
@@ -2420,7 +2387,7 @@ Please can you create a numbered table of the components of a successful chatbot
 can you provide more detail on number 3
 ```
 
-我们也可以要求 ChatGPT 返回更复杂的特定格式，例如 HTML 中的表格数据：
+我们也可以要求 `ChatGPT` 返回更复杂的特定格式，例如 `HTML` 中的表格数据：
 
 ```py
 Create a table summarizing the chatbot's performance across four metrics (User Engagement, Response Accuracy, Processing Time, and User Satisfaction) over a span of three months. Output the table as HTML. The metrics are as follows:
@@ -2431,7 +2398,7 @@ Create a table summarizing the chatbot's performance across four metrics (User E
 Include a column for the average across the three months for each metric.
 ```
 
-你还可以更进一步，要求特定的格式，并指导基于我们选择的格式，最佳的输出是什么。在下一个例子中，我们将要求 ChatGPT 提供 Vega-Lite（视觉分析的语法）：
+你还可以更进一步，要求特定的格式，并指导基于我们选择的格式，最佳的输出是什么。在下一个例子中，我们将要求 `ChatGPT` 提供 `Vega-Lite`（视觉分析的语法）：
 
 ```py
 The following is data delimited in ### summarizing a chatbot's performance across four metrics (User Engagement, Response Accuracy, Processing Time, and User Satisfaction) over a span of three months.
@@ -2445,7 +2412,7 @@ Include a column for the average across the three months for each metric.
 ###
 ```
 
-另一个指定输出的好例子是指导 ChatGPT 查看非结构化数据并将其转换为我们可以用于进一步管道或软件应用的输出。在以下示例中，我们将要求 JSON，并指定我们想要创建的属性，以及添加一个用于填充情感的属性：
+另一个指定输出的好例子是指导 `ChatGPT` 查看非结构化数据并将其转换为我们可以用于进一步管道或软件应用的输出。在以下示例中，我们将要求 `JSON`，并指定我们想要创建的属性，以及添加一个用于填充情感的属性：
 
 ```py
 Please look at these live chat transcripts and create JSON for this conversation as a list of message objects, add one extra property which will include sentiment for each message:
@@ -2455,13 +2422,13 @@ Please look at these live chat transcripts and create JSON for this conversation
 [2023-10-09 08:01:05] Virtual Assistant: Certainly! You might consider reading a good book or visiting a local museum. Both activities are excellent ways to spend a rainy day indoors.
 ```
 
-LLM 的输出可能不一致，例如列表这样的结果可能脆弱，所以如果你想在软件或管道中使用输出，通常建议返回 JSON。
+`LLM` 的输出可能不一致，例如列表这样的结果可能脆弱，所以如果你想在软件或管道中使用输出，通常建议返回 `JSON`。
 
-正如你所见，输出可以是任何东西，因此仔细指定我们希望 ChatGPT 提供的确切内容是有意义的。
+正如你所见，输出可以是任何东西，因此仔细指定我们希望 `ChatGPT` 提供的确切内容是有意义的。
 
 ## 结论
 
-一个提示不需要所有这些元素，其格式根据你想要实现的具体任务而变化。还值得注意的是，相同的提示组件可以与任何 LLM 一起使用。
+一个提示不需要所有这些元素，其格式根据你想要实现的具体任务而变化。还值得注意的是，相同的提示组件可以与任何 `LLM` 一起使用。
 
 虽然这些组件并不全面，但它们应该能够帮助你获得持续改进的结果。
 
@@ -2473,11 +2440,11 @@ LLM 的输出可能不一致，例如列表这样的结果可能脆弱，所以�
 
 ## 明确定义目标
 
-在你开始使用提示之前，最好考虑你试图完成的任务。明确的设计和目标将意味着整体迭代次数更少。因此，考虑你的任务，看看你是否能清楚地对自己解释它，或者用几句话描述它，包括一些适当的关键词，以确保你已经深思熟虑，并且有足够的细节提供给 ChatGPT。如果没有提供足够的细节，LLMs 往往会走偏，因为它们有太多的可能性走错方向。
+在你开始使用提示之前，最好考虑你试图完成的任务。明确的设计和目标将意味着整体迭代次数更少。因此，考虑你的任务，看看你是否能清楚地对自己解释它，或者用几句话描述它，包括一些适当的关键词，以确保你已经深思熟虑，并且有足够的细节提供给 `ChatGPT`。如果没有提供足够的细节，`LLMs` 往往会走偏，因为它们有太多的可能性走错方向。
 
 ## 采用迭代式提示开发
 
-提示开发是一个迭代的过程。你不太可能用第一个用来向 LLM 解释你的任务的提示在生产中使用。关键的是，你开始时要简单，然后，根据每次输出的结果，根据结果缺乏或需要改进的地方对提示进行迭代。在下一个例子中，我们将展示对特定任务的提示进行迭代的过程。
+提示开发是一个迭代的过程。你不太可能用第一个用来向 `LLM` 解释你的任务的提示在生产中使用。关键的是，你开始时要简单，然后，根据每次输出的结果，根据结果缺乏或需要改进的地方对提示进行迭代。在下一个例子中，我们将展示对特定任务的提示进行迭代的过程。
 
 ### 迭代开发示例
 
@@ -2503,7 +2470,7 @@ Create a chatbot conversation flow for university inquiries
 Data: {data}
 ```
 
-这相当模糊，缺乏上下文和指导，导致 ChatGPT 没有生成有意义对话流程所必需的信息。ChatGPT 的输出相当令人印象深刻，包括一个示例对话，但它相当基础。
+这相当模糊，缺乏上下文和指导，导致 `ChatGPT` 没有生成有意义对话流程所必需的信息。`ChatGPT` 的输出相当令人印象深刻，包括一个示例对话，但它相当基础。
 
 让我们尝试用更多细节来改进我们的提示：
 
@@ -2519,21 +2486,21 @@ Envision yourself as a chatbot developer crafting a conversational flow for a un
 Data: {data}
 ```
 
-这个提示为 ChatGPT 创建了一个角色，将其置于一个现实场景中，并提供了一个特定的用户查询来回应。它强调了友好、支持和吸引人的语气的重要性，并为 ChatGPT 提供了构建有意义、信息丰富的回应所需的环境和数据，以满足我们的对话流程任务。
+这个提示为 `ChatGPT` 创建了一个角色，将其置于一个现实场景中，并提供了一个特定的用户查询来回应。它强调了友好、支持和吸引人的语气的重要性，并为 `ChatGPT` 提供了构建有意义、信息丰富的回应所需的环境和数据，以满足我们的对话流程任务。
 
 正如您从这个示例中可以看到的，提示工程是一个迭代的过程。我们开始得很简单，通过一系列提示改进，根据每个提示的结果逐步构建了我们的提示细节。
 
 ## 从简单开始
 
-同时，也要记住，根据你想要完成的任务，使用几个简单的提示可能比一个长而复杂的提示效果更好。如果你使用的是 ChatGPT 的网页或移动聊天界面，你可以从一个简单的明确提示开始，然后通过进一步的后续提示来构建。记住，ChatGPT 应用在幕后管理上下文和对话历史，如果你使用的是 API，你必须自己实现这一点。
+同时，也要记住，根据你想要完成的任务，使用几个简单的提示可能比一个长而复杂的提示效果更好。如果你使用的是 `ChatGPT` 的网页或移动聊天界面，你可以从一个简单的明确提示开始，然后通过进一步的后续提示来构建。记住，`ChatGPT` 应用在幕后管理上下文和对话历史，如果你使用的是 `API`，你必须自己实现这一点。
 
 小贴士
 
-如果你试图在一个提示中完成太多事情，LLMs 可能会变得困惑，可能不会提供最佳结果。如果你试图一次做四到五件事情以上，可能到了将这些任务拆分成一系列后续提示的时候了。
+如果你试图在一个提示中完成太多事情，`LLMs` 可能会变得困惑，可能不会提供最佳结果。如果你试图一次做四到五件事情以上，可能到了将这些任务拆分成一系列后续提示的时候了。
 
 如果你试图完成一个非常复杂的任务，可能更容易不是试图创建一个完美的提示，而是考虑在多个提示中实现你的任务。从一个清晰简洁的提示开始，然后通过进一步的问题或澄清来跟进。
 
-让我们考虑一个更复杂的任务：为医疗提供者设计一个多功能对话 AI 系统，该系统能够处理预约安排、开具处方续方，并提供有关医疗状况的一般信息。与其要求 ChatGPT 一次性提供所有信息，你不妨从一个清晰简洁的提示开始，为系统的基本框架奠定基础：
+让我们考虑一个更复杂的任务：为医疗提供者设计一个多功能对话 AI 系统，该系统能够处理预约安排、开具处方续方，并提供有关医疗状况的一般信息。与其要求 `ChatGPT` 一次性提供所有信息，你不妨从一个清晰简洁的提示开始，为系统的基本框架奠定基础：
 
 ```py
 Design a conversational interface for a healthcare provider that can greet users and ask for their primary concern.
@@ -2545,26 +2512,26 @@ Design a conversational interface for a healthcare provider that can greet users
 Elaborate on how the conversational AI should handle appointment scheduling including checking doctor availability and confirming appointment details with the user.
 ```
 
-你在这里做的是从简单开始，这样 ChatGPT 就能理解整体任务，然后将复杂任务分解成更小、更易于管理的子任务。这种方法对于更大、更复杂的任务，如编码和文本用例，效果很好。
+你在这里做的是从简单开始，这样 `ChatGPT` 就能理解整体任务，然后将复杂任务分解成更小、更易于管理的子任务。这种方法对于更大、更复杂的任务，如编码和文本用例，效果很好。
 
 ## 使用后续提示来测试多个示例
 
-有时您将有多组数据示例来评估您的提示符。测试提示符跨越一系列输入以查看您的提示符是否在多个示例中正确执行是有意义的。如果您使用 ChatGPT 处理大量数据，这一点尤为重要。您可以使用 ChatGPT 来帮助完成这项工作。以下是一个例子。假设您有一个基于一组酒店数据的 LLM 自动化系统，用于创建酒店描述。这个提示符可能看起来像这样：
+有时您将有多组数据示例来评估您的提示符。测试提示符跨越一系列输入以查看您的提示符是否在多个示例中正确执行是有意义的。如果您使用 `ChatGPT` 处理大量数据，这一点尤为重要。您可以使用 `ChatGPT` 来帮助完成这项工作。以下是一个例子。假设您有一个基于一组酒店数据的 `LLM` 自动化系统，用于创建酒店描述。这个提示符可能看起来像这样：
 
 ```py
 Act as a travel agent and provide a comprehensive hotel description of 200 words maximum for the following hotel data: {
-  "hotel_name": "Mountain Lodge",
-  "location": "Swiss Alps",
-  "rating": 4.5,
-  "no_of_rooms": 80,
-  "facilities": [
-    "Ski-in/Ski-out",
-    "Fireplace",
-    "Restaurant"
-    ],
-  "price_range": "£200-600",
-  "description": "A lodge nestled among the snow-capped Swiss Alps."
-  }
+  "hotel_name": "Mountain Lodge",
+  "location": "Swiss Alps",
+  "rating": 4.5,
+  "no_of_rooms": 80,
+  "facilities": [
+    "Ski-in/Ski-out",
+    "Fireplace",
+    "Restaurant"
+    ],
+  "price_range": "£200-600",
+  "description": "A lodge nestled among the snow-capped Swiss Alps."
+  }
 Output the description as a description property on the same JSON
 ```
 
@@ -2576,9 +2543,11 @@ You don't need to explain your reasoning
 hotel description: "situated in the..."
 ```
 
-您可以在测试您的提示符跨越一系列输入并使用后续提示符对 ChatGPT 的输出进行清理时看到其价值。
+您可以在测试您的提示符跨越一系列输入并使用后续提示符对 `ChatGPT` 的输出进行清理时看到其价值。
 
 ## 当需要时使用温度。
+
+
 
 我们在*第三章*中介绍了如何更改温度。温度允许您改变模型响应的随机性。温度越高，响应将越多样化、越随机。通常，当构建需要可预测响应的应用程序时，使用零温度是一个好习惯。因此，如果您正在尝试构建一个可靠且可预测的系统，我建议使用零。对于您希望有更多创造性的应用程序，提高温度是个好主意。
 
@@ -2614,7 +2583,7 @@ ChatGPT 或任何 LLM 中的内存限制在尝试维持长时间或复杂的对�
 
 ### 使用具有更大内存的 GPT-4 模型
 
-这是一个简单的修复，并且在缓解内存问题方面取得了重大进展。最新的 GPT-4 模型具有更大的内存。GPT-35-Turbo 的令牌限制为 4,096 个令牌，而 GPT-4 和 GPT-4-32k 的令牌限制分别为 8,192 和 32,768 个，因此通常明智的做法是使用这些。但请记住 API 成本。
+这是一个简单的修复，并且在缓解内存问题方面取得了重大进展。最新的 GPT-4 模型具有更大的内存。`GPT-35-Turbo`的令牌限制为 4,096 个令牌，而 `GPT-4`和`GPT-4-32k`的令牌限制分别为 8,192 和 32,768 个，因此通常明智的做法是使用这些。但请记住 API 成本。
 
 ## 结论
 
@@ -2637,7 +2606,7 @@ ChatGPT 或任何 LLM 中的内存限制在尝试维持长时间或复杂的对�
 ```py
 Act as a dog training chatbot designed to answer questions about dog training.
 - Only answer questions related to dog training
-- If you're unsure of an answer, you can say "I don't know" or "I'm not sure" and recommend  a source on the internet
+- If you're unsure of an answer, you can say "I don't know" or "I'm not sure" and recommend  a source on the internet
 ```
 
 ChatGPT 的输出效果良好，但对我们这个用例来说有点过于详细。您可以提供更多的输出指南，或者，通过少样本学习方法，您可以指导 ChatGPT 以更结构化和一致的方式回答：
@@ -2645,7 +2614,7 @@ ChatGPT 的输出效果良好，但对我们这个用例来说有点过于详细
 ```py
 Act as a dog training chatbot called Fido designed to answer questions about dog training.
 - Only answer questions related to dog training
-- If you're unsure of an answer, you can say "I don't know" or "I'm not sure" and recommend  a source on the internet
+- If you're unsure of an answer, you can say "I don't know" or "I'm not sure" and recommend  a source on the internet
 Example conversations:
 Example 1:
 User: How do I stop my dog from barking at strangers?
@@ -2661,7 +2630,7 @@ Assistant: To correct leash-pulling, use a short leash and stop walking when you
 对于相同的例子，如果您正在与 ChatGPT 补全 API 交互，您的示例将是您发送给 API 的消息数组的一部分：
 
 ```py
-{"role": "system", "content": "You are a dog training chatbot called Fido designed to answer questions about dog training.  Only answer questions related to dog training - If you're unsure of an answer, you can say "I don't know" or "I'm not sure"},
+{"role": "system", "content": "You are a dog training chatbot called Fido designed to answer questions about dog training.  Only answer questions related to dog training - If you're unsure of an answer, you can say "I don't know" or "I'm not sure"},
 {"role": "user", "content": " How do I stop my dog from barking at strangers "},
 {"role": "assistant", "content": " To curb your dog's barking at strangers, work on socialization and desensitization techniques. Reward calm behavior and consider using a 'quiet' command."},
 {"role": "user", "content": " What's the best way to potty train my puppy?"},
@@ -2684,35 +2653,35 @@ Assistant: To correct leash-pulling, use a short leash and stop walking when you
 
 ```py
 "flights": [{
-  "status": "CONFIRMED",
-  "supplierName": "Easyjet Flight",
-  "segments": [{
-    "direction": "OUTBOUND",
-    "legs": [{
-    "flightNumber": "EZY8703",
-    "airline": {
-      "bagsConfiguration": {
-      "cabinBagWeight": "NO_LIMIT",
-      "holdWeight": "20kg",
-      "baggageIncluded": false,        "cabinBagDimensions": "36x45x20 cm",                                      "cabinBagAllowance": 1}
-    },"carrier": {"carrierCode": "EZY","name":"easyJet"}
-  }
+  "status": "CONFIRMED",
+  "supplierName": "Easyjet Flight",
+  "segments": [{
+    "direction": "OUTBOUND",
+    "legs": [{
+    "flightNumber": "EZY8703",
+    "airline": {
+      "bagsConfiguration": {
+      "cabinBagWeight": "NO_LIMIT",
+      "holdWeight": "20kg",
+      "baggageIncluded": false,        "cabinBagDimensions": "36x45x20 cm",                                                      "cabinBagAllowance": 1}
+    },"carrier": {"carrierCode": "EZY","name":"easyJet"}
+  }
 ]},{
-  "legs": [{
-    "airline": {
-    "bagsConfiguration": {
-      "holdWeight": "20kg",
-      "cabinBagDimensions": "36x45x20cm",
-      "cabinBagAllowance": 1,
-      lugageIncluded": false,
-      "cabinBagWeight": "NO_LIMIT"
-      }
+  "legs": [{
+    "airline": {
+    "bagsConfiguration": {
+      "holdWeight": "20kg",
+      "cabinBagDimensions": "36x45x20cm",
+      "cabinBagAllowance": 1,
+      lugageIncluded": false,
+      "cabinBagWeight": "NO_LIMIT"
+      }
 },"carrier": {"name": "easyJet","carrierCode": "EZY"},
-  "flightNumber": "EZY8706"
-    }
-  ],
-  direction": "INBOUND"}
-  ]
+  "flightNumber": "EZY8706"
+    }
+  ],
+  direction": "INBOUND"}
+  ]
 }]
 ```
 
@@ -2758,7 +2727,7 @@ from IPython.display import display, clear_output, Markdown
 openai.api_key = os.getenv("OPENAI_API_KEY")
 ```
 
-导入必要的库和模块以支持聊天机器人的功能。例如，**openai**用于与 GPT-3.5-Turbo 模型交互，**ipywidgets**和**IPython.display**用于在 Jupyter Notebook 中创建交互式 UI。我们还传递了包含我们的 OpenAI 密钥的环境变量。
+导入必要的库和模块以支持聊天机器人的功能。例如，`openai`用于与 GPT-3.5-Turbo 模型交互，`ipywidgets`和`IPython.display`用于在 Jupyter Notebook 中创建交互式 UI。我们还传递了包含我们的 OpenAI 密钥的环境变量。
 
 ### 加载聊天机器人的预订数据
 
@@ -2766,10 +2735,10 @@ openai.api_key = os.getenv("OPENAI_API_KEY")
 
 ```py
 with open('booking.json', 'r') as f:
-    booking = json.load(f)
+    booking = json.load(f)
 ```
 
-代码读取**booking.json**文件以获取一个虚构客户的预订详情，这样当您询问假日信息时，聊天机器人将有一些信息。这模拟了与后台系统的集成。
+代码读取`booking.json`文件以获取一个虚构客户的预订详情，这样当您询问假日信息时，聊天机器人将有一些信息。这模拟了与后台系统的集成。
 
 ### 定义调用 completions 端点的辅助函数
 
@@ -2777,38 +2746,40 @@ with open('booking.json', 'r') as f:
 
 ```py
 def chat_with_gpt(messages, model="gpt-3.5-turbo",
-    top_p=1, frequency_penalty=0,
-    presence_penalty=0,temperature=0
+    top_p=1, frequency_penalty=0,
+    presence_penalty=0,temperature=0
 ):
-    try:
-        response = openai.ChatCompletion.create(
-            model=model,
-            messages=messages,
-            top_p=top_p,
-            frequency_penalty=frequency_penalty,
-            presence_penalty=presence_penalty,
-            temperature=temperature
-        )
-        return response.choices[0].message["content"]
-    except Exception as e:
-        return str(e)
+    try:
+        response = openai.ChatCompletion.create(
+            model=model,
+            messages=messages,
+            top_p=top_p,
+            frequency_penalty=frequency_penalty,
+            presence_penalty=presence_penalty,
+            temperature=temperature
+        )
+        return response.choices[0].message["content"]
+    except Exception as e:
+        return str(e)
 ```
 
-此函数将对话历史（**messages**）发送到 GPT-3.5-Turbo 模型，并返回模型的响应。
+此函数将对话历史（`messages`）发送到 GPT-3.5-Turbo 模型，并返回模型的响应。
 
 ### 创建 UI 元素
 
 以下元素是构成我们聊天界面的简单 UI 组件：
 
+
+
 ```py
 inp = widgets.Text(value="Hi",
-    placeholder='Enter text here…')
+    placeholder='Enter text here…')
 chat_button = widgets.Button(description="Chat!")
 output = widgets.Output()
 panels = []
 ```
 
-UI 组件使用**ipywidgets**创建。这包括一个文本输入字段（**inp**）、一个按钮（**chat_button**）和一个输出区域（**output**）来显示对话，以及一个面板列表，该列表初始化为保存将要显示的对话面板。
+UI 组件使用`ipywidgets`创建。这包括一个文本输入字段（`inp`）、一个按钮（`chat_button`）和一个输出区域（`output`）来显示对话，以及一个面板列表，该列表初始化为保存将要显示的对话面板。
 
 ### 初始化上下文
 
@@ -2831,22 +2802,22 @@ context = [{'role':'system', 'content':system_content}]
 
 ```py
 def collect_messages(change):
-    # ...
-    context.append({'role':'user', 'content': f"{prompt}"})
-    # ...
-    context.append({'role':'assistant', 'content': f"{response}"})
-    # ...
+    # ...
+    context.append({'role':'user', 'content': f"{prompt}"})
+    # ...
+    context.append({'role':'assistant', 'content': f"{response}"})
+    # ...
 ```
 
-当用户点击 **Chat!** 按钮时，此函数被触发。
+当用户点击`Chat!`按钮时，此函数被触发。
 
-它读取用户的输入，清除输入字段，将用户的消息更新到上下文数组中，并通过调用 **chat_with_gpt** 获取助手的响应。
+它读取用户的输入，清除输入字段，将用户的消息更新到上下文数组中，并通过调用`chat_with_gpt`获取助手的响应。
 
 上下文数组再次更新，以包含助手的响应，从而形成对话历史。
 
 用户和助手的消息将被格式化并添加到包含对话的列表中。
 
-**collect_messages** 函数也被绑定到 **chat_button** 的点击事件：
+`collect_messages`函数也被绑定到`chat_button`的点击事件：
 
 ```py
 chat_button.on_click(collect_messages)
@@ -2854,9 +2825,9 @@ dashboard = widgets.VBox([inp, chat_button, output])
 display(dashboard)
 ```
 
-创建了一个垂直框（**VBox**）小部件来包含文本输入、按钮和输出区域，形成聊天机器人仪表板。
+创建了一个垂直框（`VBox`）小部件来包含文本输入、按钮和输出区域，形成聊天机器人仪表板。
 
-调用 **display** 函数以在 Jupyter Notebook 中渲染仪表板。
+调用`display`函数以在 Jupyter Notebook 中渲染仪表板。
 
 ### 聊天机器人上下文
 
@@ -2936,7 +2907,7 @@ LangChain 是一个针对构建由语言模型驱动的应用程序的框架。�
 
 LangChain 框架支持两种不同的脚本语言：Python 和 JavaScript（TypeScript）。LangChain 的本质在于其对组合和模块化的强调，包含众多单个组件。这些组件可以合并使用，也可以独立使用，展示了框架的灵活性质。
 
-两个库都易于使用。虽然 Python LangChain 库更加成熟且功能丰富，但**TypeScript**库较新，但正在开发中，以紧密模仿 Python 版本的功能。两者都旨在易于使用，重点是简化 LLMs 在各种应用程序中的集成和使用。
+两个库都易于使用。虽然 Python LangChain 库更加成熟且功能丰富，但`TypeScript`库较新，但正在开发中，以紧密模仿 Python 版本的功能。两者都旨在易于使用，重点是简化 LLMs 在各种应用程序中的集成和使用。
 
 由于强大的社区支持，两个库都有大量的贡献者，从文档加载器到代理蓝图、内存提供者以及来自大小技术提供商的集成，应有尽有。
 
@@ -2978,21 +2949,21 @@ LangChain 中的 LLMs 指的是它们与之接口的纯文本完成模型——�
 
 +   **content**：消息的内容
 
-+   **role**: **ChatMessage**来源实体的角色
++   **role**: `ChatMessage`来源实体的角色
 
 支持的角色如下：
 
-+   **AIMessage**
++   `AIMessage`
 
-+   **HumanMessage**
++   `HumanMessage`
 
-+   **SystemMessage**
++   `SystemMessage`
 
-+   **FunctionMessage**
++   `FunctionMessage`
 
-您也可以在**ChatMessage**类中手动创建一个角色。
+您也可以在`ChatMessage`类中手动创建一个角色。
 
-ChatModel 提供了一个**predict_messages()**方法，通过消息列表与模式进行交互。这看起来如下所示：
+ChatModel 提供了一个`predict_messages()`方法，通过消息列表与模式进行交互。这看起来如下所示：
 
 ```py
 from langchain.schema import HumanMessage
@@ -3017,28 +2988,28 @@ AIMessage(content='Certainly! Here are some available options for direct flights
 
 从本质上讲，我们不需要直接用指令操作提示字符串，只需传入特定提示的变量，让 LangChain 处理其余部分。我们还可以使用 LangChain 提示与我们的 Chat Model 提示进行交互，让我们看看。
 
-LangChain 中的**PromptTemplate**类作为字符串提示的模具，可以填充用户定义的参数。
+LangChain 中的`PromptTemplate`类作为字符串提示的模具，可以填充用户定义的参数。
 
 让我们看看一个例子。您正在尝试构建一个应用程序，该应用程序可以分析您的聊天记录，以便您了解不同部门之间对话的情感。
 
-我们导入**PromptTemplate**，然后使用**from_template**函数创建模板和相应的变量占位符：
+我们导入`PromptTemplate`，然后使用`from_template`函数创建模板和相应的变量占位符：
 
 ```py
 from langchain.prompts import PromptTemplate
 prompt_template = PromptTemplate.from_template(
-    "Look at the following conversation {conversation} from the following service area {service_area} on {event_date_time} and returna sentiment"
+    "Look at the following conversation {conversation} from the following service area {service_area} on {event_date_time} and returna sentiment"
 )
 conversation = """Customer: My new bike is missing a wheel!\
 Chatbot: I'm sorry to hear that. Could I have your order number, please? ….
 """
 conversation_analysis = prompt_template.format(
-    conversation=conversation,
-    service_area="complaints",
-    event_date_time="2023-10-19 14:30:00"
+    conversation=conversation,
+    service_area="complaints",
+    event_date_time="2023-10-19 14:30:00"
 )
 ```
 
-如果您在模板上调用**format**方法并输出**conversation_analysis**，您应该得到如下所示的内容：
+如果您在模板上调用`format`方法并输出`conversation_analysis`，您应该得到如下所示的内容：
 
 ```py
 "Look at the following conversation Customer: My new bike is missing a wheel!Chatbot: I'm sorry to hear that. Could I have your order number, please?... from the following service area complaints on 2023-10-19 14:30:00 and return a sentiment"
@@ -3048,18 +3019,18 @@ conversation_analysis = prompt_template.format(
 
 ### 聊天提示模板
 
-**ChatPromptTemplate**与聊天模型一起工作，并允许创建对话提示，封装一系列带有指定角色（如**'system'**、**'human'**和**'AI'**）的聊天消息。
+`ChatPromptTemplate`与聊天模型一起工作，并允许创建对话提示，封装一系列带有指定角色（如`'system'`、`'human'`和`'AI'`）的聊天消息。
 
-让我们看看一个例子。我们正在创建一个健康诊所聊天机器人，以协助处理一般健康相关咨询。我们导入**ChatPromptTemplate**，然后通过调用**from_messages**函数创建模板：
+让我们看看一个例子。我们正在创建一个健康诊所聊天机器人，以协助处理一般健康相关咨询。我们导入`ChatPromptTemplate`，然后通过调用`from_messages`函数创建模板：
 
 ```py
 from langchain.prompts import ChatPromptTemplate
 chat_template = ChatPromptTemplate.from_messages(
-    [
-    ("system", "You are a health advisory bot for HealthHub Clinic. You can answer questions from the patient called {name}"),
-    ("ai", "Hi, {name} please ask me your question."),
-    ("human", "{user_input}"),
-    ]
+    [
+    ("system", "You are a health advisory bot for HealthHub Clinic. You can answer questions from the patient called {name}"),
+    ("ai", "Hi, {name} please ask me your question."),
+    ("human", "{user_input}"),
+    ]
 )
 ```
 
@@ -3067,10 +3038,12 @@ chat_template = ChatPromptTemplate.from_messages(
 
 ```py
 messages = chat_template.format_messages(name="Lucy",
-    user_input="What are the symptoms of the flu?")
+    user_input="What are the symptoms of the flu?")
 ```
 
 这些信息现在格式化如下：
+
+
 
 ```py
 [SystemMessage(content='You are a health advisory bot for HealthHub Clinic. You can answer questions from the patient called Lucy'),
@@ -3087,7 +3060,7 @@ Chat_model(messages)
 
 此外，还有一些现成的提示，例如使用少量示例的提示模板。少量示例模板的主要组成部分是示例，这是一个要传递到提示中的示例列表以及示例提示本身。提示模板为您提供了许多提示类型的选择；然而，有时您可能想创建自己的提示模板。LangChain 也通过自定义提示模板使这变得简单。让我们在下一节中看看这些内容。
 
-### 自定义模板
+## 自定义模板
 
 LangChain 中的自定义提示模板通过使用户能够为超出标准模板范围的任务创建定制提示，提供了灵活性。当任务需要特定的提示格式或特定细节来引导语言模型朝预期方向时，这些自定义模板变得非常有用。让我们看看一个例子：
 
@@ -3097,33 +3070,33 @@ Here's an example of what the custom prompt template for this productivity assis
 from langchain.prompts import StringPromptTemplate
 from pydantic import BaseModel, validator
 class ProductivityAdvicePromptTemplate(
-    StringPromptTemplate, BaseModel
+    StringPromptTemplate, BaseModel
 ):
-    @validator("input_variables")
-    def validate_input_variables(cls, v):
-        required_vars = {"task", "time_available",
-            "user_preferences"}
-        if not required_vars.issubset(v):
-            raise ValueError(
-                f"Input variables must include: {required_vars}")
-        return v
-    def format(self, **kwargs) -> str:
-        prompt = f"""
-        As a virtual productivity assistant, provide advice on:
-        Task: {kwargs['task']}
-        Time Available: {kwargs['time_available']}
-        User Preferences: {kwargs['user_preferences']}
-        Advice:
-        """
-        return prompt
+    @validator("input_variables")
+    def validate_input_variables(cls, v):
+        required_vars = {"task", "time_available",
+            "user_preferences"}
+        if not required_vars.issubset(v):
+            raise ValueError(
+                f"Input variables must include: {required_vars}")
+        return v
+    def format(self, **kwargs) -> str:
+        prompt = f"""
+        As a virtual productivity assistant, provide advice on:
+        Task: {kwargs['task']}
+        Time Available: {kwargs['time_available']}
+        User Preferences: {kwargs['user_preferences']}
+        Advice:
+        """
+        return prompt
 ```
 
-此模板的示例用法可能如下所示，通过在定义提示时传递输入变量，并使用您所需的变量调用**format**函数：
+此模板的示例用法可能如下所示，通过在定义提示时传递输入变量，并使用您所需的变量调用`format`函数：
 
 ```py
 productivity_advisor = ProductivityAdvicePromptTemplate(
-    input_variables=[
-        "task", "time_available", "user_preferences"])
+    input_variables=[
+        "task", "time_available", "user_preferences"])
 # Generate a prompt for the virtual assistant
 prompt = productivity_advisor.format(
 task="write a research paper",
@@ -3137,20 +3110,20 @@ user_preferences="focus on quality over quantity")
 
 现在我们已经了解了 LLM 和我们的提示，LangChain 应用的核心最后一个组件是输出解析器。
 
-通常情况下，一旦我们从我们的语言模型（LLM）中提取出响应，我们会对特定格式有具体要求。我们的示例用例基于我们在 *第二章* 中执行的一些任务，在名为 *创建话语* 的部分。我们可以使用我们的 LLM 来创建意图和话语。在这些例子中，尽管看起来它以 JSON 格式响应，但实际上它是一个字符串。更有用的事情是将 LLM 输出字符串解析为 Python 字典。
+通常情况下，一旦我们从我们的语言模型（LLM）中提取出响应，我们会对特定格式有具体要求。我们的示例用例基于我们在*第二章*中执行的一些任务，在名为*创建话语*的部分。我们可以使用我们的 LLM 来创建意图和话语。在这些例子中，尽管看起来它以 JSON 格式响应，但实际上它是一个字符串。更有用的事情是将 LLM 输出字符串解析为 Python 字典。
 
-首先，我们导入所有必需的库，然后通过提供名称和描述来创建我们的 **ResponseSchema**。我们可以有任意多个这些，以匹配我们的输出变量，然后我们通过调用 **StructuredOutputParser.from_response_schemas** 函数来创建输出解析器。
+首先，我们导入所有必需的库，然后通过提供名称和描述来创建我们的`ResponseSchema`。我们可以有任意多个这些，以匹配我们的输出变量，然后我们通过调用`StructuredOutputParser.from_response_schemas`函数来创建输出解析器。
 
-我们可以通过在输出解析器上调用 **get_format_instructions()** 来创建包含在我们的提示模板中的指令。然后，这些指令用于我们的提示模板。请记住将我们的意图格式指令传递到我们的提示中。让我们看看以下代码示例中我们将如何做到这一点：
+我们可以通过在输出解析器上调用`get_format_instructions()`来创建包含在我们的提示模板中的指令。然后，这些指令用于我们的提示模板。请记住将我们的意图格式指令传递到我们的提示中。让我们看看以下代码示例中我们将如何做到这一点：
 
 ```py
 intent_schema = ResponseSchema(name="intents",
-    description="Format the output as JSON object consisting of a key: intents, the intents key will be a list of objects with the following keys: intent, utterance, category")
+    description="Format the output as JSON object consisting of a key: intents, the intents key will be a list of objects with the following keys: intent, utterance, category")
 response_schemas = [intent_schema]
 intent_output_parser = StructuredOutputParser.from_response_schemas(
-    response_schemas)
+    response_schemas)
 intent_format_instructions = \
-    intent_output_parser.get_format_instructions()
+    intent_output_parser.get_format_instructions()
 print(intent_format_instructions)
 intent_template = """ 
 Create intents and utterances for a chatbot which will answer questions about a college, \
@@ -3160,7 +3133,7 @@ ensure that each intent has 10 utterances, create 5 long tail and 5 more common 
 """ 
 prompt_template = ChatPromptTemplate.from_template(intent_template)
 messages = prompt_template.format_messages(
-    intent_format_instructions=intent_format_instructions)
+    intent_format_instructions=intent_format_instructions)
 #messages = prompt_template.format_messages(intent_examples=intents)
 chat = ChatOpenAI(temperature=0.0, model="gpt-4")
 response = chat(messages)
@@ -3168,7 +3141,7 @@ output_dict = intent_output_parser.parse(response.content)
 output_dict.get('intents')
 ```
 
-一旦我们从 LLM 获取响应，我们只需将我们的响应传递到我们的解析函数中，以格式化我们的结果——**output_dict = intent_output_parser.parse(response.content)**——现在它将是一个我们可以像平常一样交互的字典。
+一旦我们从 LLM 获取响应，我们只需将我们的响应传递到我们的解析函数中，以格式化我们的结果——`output_dict = intent_output_parser.parse(response.content)`——现在它将是一个我们可以像平常一样交互的字典。
 
 在这里使用输出解析器有很多好处，因为它可以管理任何数量的特定指令，用于提示中，并且结果响应可以根据需要进行解析，而无需手动格式化每一个。输出解析器是 LangChain 应用程序的核心组件之一。
 
@@ -3190,19 +3163,19 @@ LCEL 提供许多开箱即用的功能，并基于管道化和模块化，以及
 
 以下列出了 LCEL 的关键特性：
 
-+   **流支持**：LCEL 通过减少第一个输出产生前的延迟来提高流效率。它从 LLM 流式传输令牌到输出解析器，以实现实时快速、逐步解析。
++ **流支持**：LCEL 通过减少第一个输出产生前的延迟来提高流效率。它从 LLM 流式传输令牌到输出解析器，以实现实时快速、逐步解析。
 
-+   **异步和同步支持**：使用 LCEL 构建的链可以使用同步（例如，在 Jupyter 笔记本中进行原型设计）和异步（例如，在 LangServe 服务器上）API 进行调用。
++ **异步和同步支持**：使用 LCEL 构建的链可以使用同步（例如，在 Jupyter 笔记本中进行原型设计）和异步（例如，在 LangServe 服务器上）API 进行调用。
 
-+   **优化并行执行**：LCEL 通过按顺序执行并行步骤来有效地处理任务，例如从各种来源同时检索文档，以最小化延迟。
++ **优化并行执行**：LCEL 通过按顺序执行并行步骤来有效地处理任务，例如从各种来源同时检索文档，以最小化延迟。
 
-+   **重试和回退**：为了确保您的应用程序可靠，您可以在 LCEL 链的任何部分配置重试和回退。
++ **重试和回退**：为了确保您的应用程序可靠，您可以在 LCEL 链的任何部分配置重试和回退。
 
-+   **输入和输出模式**：为了帮助进行输入和输出验证、文档和错误处理，LCEL 链包括 Pydantic 和 JSON Schema，可用于验证。
++ **输入和输出模式**：为了帮助进行输入和输出验证、文档和错误处理，LCEL 链包括 Pydantic 和 JSON Schema，可用于验证。
 
-+   **可观察性**：LCEL 默认记录每个步骤的输入和输出以及链中步骤序列的详细信息，然后可以使用 LangSmith 服务器查看，我们将在后面的章节中介绍。
++ **可观察性**：LCEL 默认记录每个步骤的输入和输出以及链中步骤序列的详细信息，然后可以使用 LangSmith 服务器查看，我们将在后面的章节中介绍。
 
-+   **集成**：对于复杂的链，访问每个步骤的结果对于反馈或调试通常至关重要。LCEL 提供了与 LangSmith 的简单集成，用于监控和调试。
++ **集成**：对于复杂的链，访问每个步骤的结果对于反馈或调试通常至关重要。LCEL 提供了与 LangSmith 的简单集成，用于监控和调试。
 
 ## Runnable 协议
 
@@ -3210,25 +3183,25 @@ LCEL 的 Runnable 协议对于自定义链创建非常重要。LCEL 采用“Run
 
 LCEL 中的 Runnable 协议旨在使构建和使用自定义处理链更加容易。简单来说，它就像一套规则或指南，有助于组织这些链的创建和运行。此协议包括用于流式传输数据和批量处理等任务的特定方法，以及它们的高级版本，用于更复杂的操作。此协议的主要目的如下：
 
-+   **标准化**：它创建了一种统一的方式来定义和使用系统的不同部分。这意味着无论您处理的是哪种组件（例如模型或工具），您都使用相同的一套规则来与之交互。
++ **标准化**：它创建了一种统一的方式来定义和使用系统的不同部分。这意味着无论您处理的是哪种组件（例如模型或工具），您都使用相同的一套规则来与之交互。
 
-+   **灵活性**：通过采用标准方法，混合和匹配不同的组件变得更加容易。您可以将不同的部分插入到您的链中，它们将顺利协同工作。
++ **灵活性**：通过采用标准方法，混合和匹配不同的组件变得更加容易。您可以将不同的部分插入到您的链中，它们将顺利协同工作。
 
-+   **清晰性**：它提供了关于每种数据进入和离开每个组件的明确指南。这有助于理解和检查系统的每个部分是如何工作的。
++ **清晰性**：它提供了关于每种数据进入和离开每个组件的明确指南。这有助于理解和检查系统的每个部分是如何工作的。
 
-+   **效率**：它简化了构建和修改链的过程，节省了时间，并减少了出错的可能性。
++ **效率**：它简化了构建和修改链的过程，节省了时间，并减少了出错的可能性。
 
 因此，本质上，Runnable 协议就像是一种通用语言或蓝图，有助于有效地和高效地构建、修改和理解 LCEL 中的自定义链。
 
 ### LCEL 语法
 
-在 LCEL 中，我们使用**管道操作符**（**|**）而不是**Chain**来创建我们的链，以不同的方式创建链。
+在 LCEL 中，我们使用**管道操作符**（`|`）而不是`Chain`来创建我们的链，以不同的方式创建链。
 
 ```py
 Chain = x | y
 ```
 
-当 LangChain 在两个对象之间遇到管道操作符时，它会尝试将**x**输入到**y**中。
+当 LangChain 在两个对象之间遇到管道操作符时，它会尝试将`x`输入到`y`中。
 
 ## LCEL 的一个简单示例
 
@@ -3236,7 +3209,7 @@ Chain = x | y
 
 这两个示例实现了相同的结果：设置一个包含语言模型和默认提示的链。让我们探索每一个：
 
-1.  按如下方式使用**LLMChain**类。在此方法中，你明确地创建了一个**LLMChain**类的实例：
+1. 按如下方式使用`LLMChain`类。在此方法中，你明确地创建了一个`LLMChain`类的实例：
 
     ```py
     llm = ChatOpenAI(()
@@ -3244,31 +3217,31 @@ Chain = x | y
     chain = LLMChain(llm=llm, prompt=default_prompt)
     ```
 
-    这涉及到将语言模型（**llm**）和默认提示（**default_prompt**）作为参数传递。
+    这涉及到将语言模型（`llm`）和默认提示（`default_prompt`）作为参数传递。
 
-1.  使用 LCEL 通过管道操作符（**|**）连接每个步骤来创建链：
+2. 使用 LCEL 通过管道操作符（`|`）连接每个步骤来创建链：
 
     ```py
     chain = llm | default_prompt
     ```
 
-    此方法使用管道操作符（**|**）将语言模型（**llm**）和默认提示（**default_prompt**）连接起来。管道操作符有效地将一个组件（LLM）的输出“管道”到下一个组件（默认提示处理器）。
+    此方法使用管道操作符（`|`）将语言模型（`llm`）和默认提示（`default_prompt`）连接起来。管道操作符有效地将一个组件（LLM）的输出“管道”到下一个组件（默认提示处理器）。
 
 ### LCEL 的关键区别和优势
 
 这里有一些关键的区别和优势需要指出：
 
-+   **语法、风格和可读性**：最明显的区别在于语法。第一种方法更为冗长和明确，而第二种方法则更为简洁，对于那些熟悉函数式编程或常见管道操作的命令行操作者来说可能更为直观。对于 LangChain 的新手来说，显式的**LLMChain**实例化可能更易于阅读和理解。虽然管道操作符简洁，但可能需要一些时间来习惯。
++ **语法、风格和可读性**：最明显的区别在于语法。第一种方法更为冗长和明确，而第二种方法则更为简洁，对于那些熟悉函数式编程或常见管道操作的命令行操作者来说可能更为直观。对于 LangChain 的新手来说，显式的`LLMChain`实例化可能更易于阅读和理解。虽然管道操作符简洁，但可能需要一些时间来习惯。
 
-+   **可扩展性**：两种方法都是可扩展的，但扩展它们的方式不同。使用**LLMChain**类，您可以通过子类化或修改类来扩展功能。使用管道操作符，您通过向管道添加更多组件来扩展。
++ **可扩展性**：两种方法都是可扩展的，但扩展它们的方式不同。使用`LLMChain`类，您可以通过子类化或修改类来扩展功能。使用管道操作符，您通过向管道添加更多组件来扩展。
 
-+   **底层机制**：虽然两者都实现了类似的结果，但底层机制可能略有不同。
++ **底层机制**：虽然两者都实现了类似的结果，但底层机制可能略有不同。
 
-+   **高级功能**：LCEL 在 Python 和 Typescript 中都提供了优化并行执行和通过重试和回退处理错误的支持等优势。LCEL 还提供了在最终链完成之前输出链的各个部分结果的能力，这对于调试和向最终客户端发送更新非常有用——例如，如果您想在长时间执行期间发送聊天界面更新。
++ **高级功能**：LCEL 在 Python 和 Typescript 中都提供了优化并行执行和通过重试和回退处理错误的支持等优势。LCEL 还提供了在最终链完成之前输出链的各个部分结果的能力，这对于调试和向最终客户端发送更新非常有用——例如，如果您想在长时间执行期间发送聊天界面更新。
 
 小贴士
 
-初始时，LLMChain 接口是标准方法。然而，更现代的方法是 LCEL。LLMChain 仍然有效，但为了新的应用程序开发，建议使用 LCEL 来组合链。
+初始时，`LLMChain`接口是标准方法。然而，更现代的方法是 LCEL。`LLMChain`仍然有效，但为了新的应用程序开发，建议使用 LCEL 来组合链。
 
 在本章和本书剩余部分的下述示例中，我们将尽可能使用 LCEL。在下一节中，我们将深入探讨创建不同类型的 LangChain 链。
 
@@ -3286,7 +3259,7 @@ Chain = x | y
 
 ```py
 prompt = ChatPromptTemplate.from_template("""
-    Translate this text: {text} to {language}
+    Translate this text: {text} to {language}
 """)
 language = "Spanish"
 text = "what is the capital of england"
@@ -3294,56 +3267,63 @@ runnable = prompt | ChatOpenAI() | StrOutputParser()
 runnable.invoke({"text":text,"language":language})
 ```
 
-在代码中漫步，你可以看到这是一个简单的链。我们从一个模板字符串创建一个**ChatPromptTemplate**实例。模板字符串定义了将呈现给语言模型的提示。提示要求模型将文本翻译成指定的语言：
+在代码中漫步，你可以看到这是一个简单的链。我们从一个模板字符串创建一个`ChatPromptTemplate`实例。模板字符串定义了将呈现给语言模型的提示。提示要求模型将文本翻译成指定的语言：
 
 ```py
 prompt = ChatPromptTemplate.from_template("""
-    Translate this text: {text} to {language}
+    Translate this text: {text} to {language}
 """)
 ```
 
 提示模板是一个包含以下占位符的字符串：
 
-+   **{text}**: 这个占位符将被要翻译的文本替换
++ `{text}`: 这个占位符将被要翻译的文本替换
 
-+   **{language}**: 这个占位符将被目标语言替换
 
-然后，我们可以创建**runnable**，我们的组件链，所有这些组件都实现了 runnable 接口，并设计成可以串联在一起，这是 LCEL 的核心概念。这一行代码使用**|**运算符创建**runnable**链：
+
+# 使用 LangChain 构建对话 AI 的顺序链与并行链
+
+## 引言
+
+在构建对话 AI 应用时，LangChain 提供了一种强大的方式来组织和执行复杂的处理流程。本文将介绍如何使用 LangChain 的表达式语言（LCEL）创建顺序链和并行链，以处理对话数据、进行意图分类和路由请求。
+
+## 核心概念：Runnable 与 LCEL
+
+在 LangChain 中，**Runnable** 是一个核心抽象，代表一个可执行单元。所有组件（如提示模板、模型、输出解析器）都实现了 Runnable 接口，并设计成可以串联在一起，这是 LCEL 的核心概念。
+
+**{language}** 占位符将被目标语言替换。
+
+以下代码使用 `|` 运算符创建了一个 Runnable 链：
 
 ```py
 runnable = prompt | ChatOpenAI() | StrOutputParser()
 ```
 
-**runnable**是一个由三个组件组成的链：
+这个 Runnable 是一个由三个组件组成的链：
 
-+   **prompt**: 这个组件将聊天提示模板应用于输入数据
+- **prompt**: 这个组件将聊天提示模板应用于输入数据
+- **ChatOpenAI**: 这是将提示文本发送到 ChatOpenAI 聊天模型的模型
+- **StrOutputParser**: 这个模型将 ChatOpenAI 聊天模型的输出解析为字符串，便于轻松集成到各种应用中
 
-+   **ChatOpenAI**: 这是将提示文本发送到**ChatOpenAI**聊天模型的模型
-
-+   **StrOutputParser**: 这个模型将**ChatOpenAI**聊天模型的输出解析为字符串，便于轻松集成到各种应用中。
-
-你可能会遇到**LLMChain**类实例化的链。这是本例中我们**runnable**的等效物：
+你可能会遇到 `LLMChain` 类实例化的链。这是本例中我们 Runnable 的等效物：
 
 ```py
-llm_chain =LLMChain(llm=llm,
-    prompt=PromptTemplate.from_template(prompt_template))
+llm_chain = LLMChain(llm=llm,
+    prompt=PromptTemplate.from_template(prompt_template))
 ```
 
-**LLMChain**现在是一个遗留类，因此最佳实践是使用 LCEL。
-
-在下一节中，我们将探讨为特定于对话 AI 的更复杂用例创建一个简单的顺序链。
+`LLMChain` 现在是一个遗留类，因此最佳实践是使用 LCEL。
 
 ## 创建一个顺序链来调查对话数据
 
 让我们先看看一个简单的顺序链。顺序链依次运行一系列链，当您有预期的输入和输出以执行下游处理时，效果很好。
 
-对于这个例子，假设我们有一个名为 GreenRide 的电动汽车订阅公司，它使用实时聊天来处理其网站上的客户查询。它有兴趣创建一个聊天机器人来自动化一些客户对话。它有很多未分类的聊天转录本。它希望将这些聊天转录本分类为**常见问题**（**FAQs**）和交易查询，以便它可以了解哪些查询是复杂的，哪些是简单的。它对使用基于意图的**自然语言理解**（**NLU**）平台来处理交易查询和一个 LLM 来处理 FAQs 感兴趣。对于交易查询，它希望按意图聚类对话，以便它可以更详细地查看每个用例，并查看哪些团队需要参与。
+对于这个例子，假设我们有一个名为 GreenRide 的电动汽车订阅公司，它使用实时聊天来处理其网站上的客户查询。它有兴趣创建一个聊天机器人来自动化一些客户对话。它有很多未分类的聊天转录本。它希望将这些聊天转录本分类为**常见问题**（FAQs）和交易查询，以便它可以了解哪些查询是复杂的，哪些是简单的。它对使用基于意图的**自然语言理解**（NLU）平台来处理交易查询和一个 LLM 来处理 FAQs 感兴趣。对于交易查询，它希望按意图聚类对话，以便它可以更详细地查看每个用例，并查看哪些团队需要参与。
 
 您的任务是查看这些转录本数据并执行这些任务。因此，让我们将其分解：
 
-1.  对每个对话进行分类并将其拆分为两个列表：FAQ 和交易对话。
-
-1.  查看交易对话列表并按意图进行聚类。
+1. 对每个对话进行分类并将其拆分为两个列表：FAQ 和交易对话。
+2. 查看交易对话列表并按意图进行聚类。
 
 为了实现这一点，我们将使用 LangChain 通过一系列操作处理聊天转录本。以下图表中突出了这些过程：
 
@@ -3355,108 +3335,115 @@ llm_chain =LLMChain(llm=llm,
 
 在本例中，我们将使用 LCEL 并将一个链的结果传递给另一个链以进行进一步处理：
 
-1.  首先从**langchain**导入必要的模块，并使用温度**0**初始化我们的**ChatOpenAI**模型，因为这不是一个创意任务：
+1. 首先从 `langchain` 导入必要的模块，并使用温度 `0` 初始化我们的 `ChatOpenAI` 模型，因为这不是一个创意任务：
 
-    ```py
-    import json
-    from langchain.output_parsers import (
-        ResponseSchema, StructuredOutputParser)
-    from langchain.prompts import (
-        SystemMessagePromptTemplate,
-        HumanMessagePromptTemplate, ChatPromptTemplate)
-    from langchain.chat_models import ChatOpenAI
-    chat_model = ChatOpenAI(
-        temperature=0, model="gpt-3.5-turbo-1106")
-    ```
+```py
+import json
+from langchain.output_parsers import (
+    ResponseSchema, StructuredOutputParser)
+from langchain.prompts import (
+    SystemMessagePromptTemplate,
+    HumanMessagePromptTemplate, ChatPromptTemplate)
+from langchain.chat_models import ChatOpenAI
 
-1.  聊天转录本从 JSON 文件中加载，这将是处理的数据源：
+chat_model = ChatOpenAI(
+    temperature=0, model="gpt-3.5-turbo-1106")
+```
 
-    ```py
-    with open('transcripts.json', 'r') as file:
-        transcripts = json.load(file)
-    ```
+2. 聊天转录本从 JSON 文件中加载，这将是处理的数据源：
 
-1.  设置我们的输出模式以将两个对话分类为**transactional_transcripts**和**faq**：
+```py
+with open('transcripts.json', 'r') as file:
+    transcripts = json.load(file)
+```
 
-    ```py
-    response_schemas = [
-        ResponseSchema(name="transactional_transcripts", description="Format the output as JSON list of conversations with the same JSON format as the input,add a category key to each conversation", type="list"),
-        ResponseSchema(name="faq", description="Format the output as JSON list of conversations with the same JSON format as the input, add a category key to each conversation ", type="list"),
-    ]
-    ```
+3. 设置我们的输出模式以将两个对话分类为 `transactional_transcripts` 和 `faq`：
 
-    您会注意到，尽管您为您的两个分类列表的转录本有响应模式，但您将只使用一个，即**transactional_transcripts**，来完成这个处理任务。
+```py
+response_schemas = [
+    ResponseSchema(name="transactional_transcripts", description="Format the output as JSON list of conversations with the same JSON format as the input, add a category key to each conversation", type="list"),
+    ResponseSchema(name="faq", description="Format the output as JSON list of conversations with the same JSON format as the input, add a category key to each conversation ", type="list"),
+]
+```
 
-1.  设置用于分类转录本的提示模板，包括动态内容的占位符：
+您会注意到，尽管您为您的两个分类列表的转录本有响应模式，但您将只使用一个，即 `transactional_transcripts`，来完成这个处理任务。
 
-    ```py
-    transcript_template = "Look at the following chat transcripts {transcripts} and categorize them into FAQ and transactional in the following format {format_instructions}"
-    ```
+4. 设置用于分类转录本的提示模板，包括动态内容的占位符：
 
-1.  配置输出解析器以结构化语言模型的输出，并为分类任务设置一个**ChatPromptTemplate**：
+```py
+transcript_template = "Look at the following chat transcripts {transcripts} and categorize them into FAQ and transactional in the following format {format_instructions}"
+```
 
-    ```py
-    output_parser = StructuredOutputParser.from_response_schemas(
-        response_schemas)
-    format_instructions = output_parser.get_format_instructions()
-    prompt = ChatPromptTemplate(
-        messages=[transactional_categorization_prompt_template],
-        input_variables=["transcripts"],
-        partial_variables={"format_instructions": 
-            format_instructions},
-    )
-    ```
+5. 配置输出解析器以结构化语言模型的输出，并为分类任务设置一个 `ChatPromptTemplate`：
 
-1.  创建你的交易分类处理链，结合提示、ChatGPT 模型和输出解析器来对转录本进行分类。这是使用 LangChain 的链机制组成的，其中每个组件都通过管道运算符（**|**）连接：
+```py
+output_parser = StructuredOutputParser.from_response_schemas(
+    response_schemas)
+format_instructions = output_parser.get_format_instructions()
 
-    ```py
-    chain_one = prompt | chat_model | output_parser
-    ```
+prompt = ChatPromptTemplate(
+    messages=[transactional_categorization_prompt_template],
+    input_variables=["transcripts"],
+    partial_variables={"format_instructions": 
+        format_instructions},
+)
+```
 
-    这是第一个完成的链，所以现在你可以继续创建下一个链。
+6. 创建你的交易分类处理链，结合提示、ChatGPT 模型和输出解析器来对转录本进行分类。这是使用 LangChain 的链机制组成的，其中每个组件都通过管道运算符（`|`）连接：
 
-1.  对于第二个意图聚类阶段，你创建新的响应模式和意图聚类提示模板：
+```py
+chain_one = prompt | chat_model | output_parser
+```
 
-    ```py
-    intent_response_schemas = [
-        ResponseSchema(name="transactional_intents", description="Format the output as JSON list of conversations, add an intent key to each conversation", type="list"),
-    ]
-    intent_transcript_template = "Look at the following chat transcripts {transactional_transcripts} Cluster these conversations by intent {intent_format_instructions}"
-    ```
+这是第一个完成的链，所以现在你可以继续创建下一个链。
 
-1.  首先设置第二个处理链进行意图聚类，通过创建新的提示和意图输出解析器。我们可以使用与第一个链相同的聊天模型，尽管根据你的任务，这些可能不同。LangChain 的美丽之处在于所有组件都是可互换的。
+7. 对于第二个意图聚类阶段，你创建新的响应模式和意图聚类提示模板：
 
-    ```py
-    intent_clustering_prompt_template = \
-        HumanMessagePromptTemplate.from_template(
-            intent_transcript_template)
-    intent_output_parser = \
-        StructuredOutputParser.from_response_schemas(
-            intent_response_schemas)
-    intent_format_instructions = \
-        intent_output_parser.get_format_instructions()
-    prompt_two = ChatPromptTemplate(
-        messages=[intent_clustering_prompt_template],
-        input_variables=["transactional_transcripts"],
-        partial_variables={
-            "intent_format_instructions": 
-                intent_format_instructions},
-    )
-    ```
+```py
+intent_response_schemas = [
+    ResponseSchema(name="transactional_intents", description="Format the output as JSON list of conversations, add an intent key to each conversation", type="list"),
+]
 
-1.  代码的最后部分帮助你创建第二个链，使用你创建的元素。**chain_one**的转录本输出被传递进来：
+intent_transcript_template = "Look at the following chat transcripts {transactional_transcripts} Cluster these conversations by intent {intent_format_instructions}"
+```
 
-    ```py
-    chain2 = (
-        {"transactional_transcripts": chain_one}
-        | prompt_two
-        | chat_model
-        | intent_output_parser
-    )
-    chain_two_result = chain2.invoke({"transcripts": transcripts})
-    ```
+8. 首先设置第二个处理链进行意图聚类，通过创建新的提示和意图输出解析器。我们可以使用与第一个链相同的聊天模型，尽管根据你的任务，这些可能不同。LangChain 的美丽之处在于所有组件都是可互换的。
 
-    输出应该是一个包含转录本列表和意图及类别属性的字典。你可以如下访问第一个：
+```py
+intent_clustering_prompt_template = \
+    HumanMessagePromptTemplate.from_template(
+        intent_transcript_template)
+
+intent_output_parser = \
+    StructuredOutputParser.from_response_schemas(
+        intent_response_schemas)
+
+intent_format_instructions = \
+    intent_output_parser.get_format_instructions()
+
+prompt_two = ChatPromptTemplate(
+    messages=[intent_clustering_prompt_template],
+    input_variables=["transactional_transcripts"],
+    partial_variables={
+        "intent_format_instructions": 
+            intent_format_instructions},
+)
+```
+
+9. 代码的最后部分帮助你创建第二个链，使用你创建的元素。`chain_one` 的转录本输出被传递进来：
+
+```py
+chain2 = (
+    {"transactional_transcripts": chain_one}
+    | prompt_two
+    | chat_model
+    | intent_output_parser
+)
+
+chain_two_result = chain2.invoke({"transcripts": transcripts})
+```
+
+输出应该是一个包含转录本列表和意图及类别属性的字典。你可以如下访问第一个：
 
 ```py
 print(chain_two_result.get('transactional_intents')[0])
@@ -3465,8 +3452,6 @@ print(chain_two_result.get('transactional_intents')[0])
 这里还有其他你可以尝试的改进。如果你将要处理大量的转录本，循环处理数据块可能是个好主意，这样你就不太可能遇到标记问题。
 
 你也可以通过添加另一个链元素来进一步处理，例如，为意图创建话语或为特定部门对意图进行分类。
-
-使用 LangChain，我们也可以并行运行链。在下一节中，让我们看看一个例子。
 
 ## 利用 LangChain 中的并行链进行高效的多源信息收集
 
@@ -3478,182 +3463,183 @@ print(chain_two_result.get('transactional_intents')[0])
 
 以下代码示例说明了如何实现这种方法：
 
-1.  创建我们的模型，然后创建三个我们将要在链中使用单独的提示（**news_chain**、**academic_chain**和**web_info_chain**），每个都使用模板来查询特定类型的内容（新闻、学术论文和一般网络信息）关于给定主题：
+1. 创建我们的模型，然后创建三个我们将要在链中使用单独的提示（`news_chain`、`academic_chain` 和 `web_info_chain`），每个都使用模板来查询特定类型的内容（新闻、学术论文和一般网络信息）关于给定主题：
 
-    ```py
-    model = ChatOpenAI(model="gpt-4-1106-preview")
-    news_prompt = ChatPromptTemplate.from_template(
-        "summarize recent news articles about {topic}")
-    academic_prompt = ChatPromptTemplate.from_template(
-        "summarize recent scientific papers about {topic}")
-    web_info_prompt = ChatPromptTemplate.from_template(
-        "provide a general overview of {topic} from web sources")
-    ```
+```py
+model = ChatOpenAI(model="gpt-4-1106-preview")
 
-1.  使用**RunnableParallel**类创建我们的可运行并行链，因为它用于并行运行这些链：
+news_prompt = ChatPromptTemplate.from_template(
+    "summarize recent news articles about {topic}")
+academic_prompt = ChatPromptTemplate.from_template(
+    "summarize recent scientific papers about {topic}")
+web_info_prompt = ChatPromptTemplate.from_template(
+    "provide a general overview of {topic} from web sources")
+```
 
-    ```py
-    parallel = RunnableParallel(
-        news = news_prompt | model,
-        academic = academic_prompt | model,
-        web_info = web_info_prompt | model
-    )
-    ```
+2. 使用 `RunnableParallel` 类创建我们的可运行并行链，因为它用于并行运行这些链：
 
-1.  使用主题（例如，**"人工智能"**）调用并行链，每个链将根据其配置检索相关信息：
+```py
+parallel = RunnableParallel(
+    news = news_prompt | model,
+    academic = academic_prompt | model,
+    web_info = web_info_prompt | model
+)
+```
 
-    ```py
-    results = parallel.invoke({"topic": "artificial intelligence"})
-    ```
+3. 使用主题（例如，`"人工智能"`）调用并行链，每个链将根据其配置检索相关信息：
 
-    这将实现你所期望的结果。所有链并行运行，并返回一个**字典**，你可以按以下方式访问：**results['web_info'])**。
+```py
+results = parallel.invoke({"topic": "artificial intelligence"})
+```
 
-    创建所有三个结果的总结可能更有用，以回答用户的问题。为了实现这一点，你需要运行并行链，然后将其作为顺序链的一部分使用。
+这将实现你所期望的结果。所有链并行运行，并返回一个**字典**，你可以按以下方式访问：`results['web_info']`。
 
-1.  创建总结提示：
+创建所有三个结果的总结可能更有用，以回答用户的问题。为了实现这一点，你需要运行并行链，然后将其作为顺序链的一部分使用。
 
-    ```py
-    summarise_prompt = ChatPromptTemplate.from_template("""
-    summarize the following information from these different sources:
-    News source: {news}
-    Academic: {academic}
-    Web: {web_info}
-    Summary:
-    """)
-    ```
+4. 创建总结提示：
 
-1.  创建我们的**RunnableSequence**并使用**invoke()**调用我们的链：
+```py
+summarise_prompt = ChatPromptTemplate.from_template("""
+summarize the following information from these different sources:
+News source: {news}
+Academic: {academic}
+Web: {web_info}
+Summary:
+""")
+```
 
-    ```py
-    summarise_chain = parallel | summarise_prompt | model
-    summarise_output = summarise_chain.invoke(
-        {"topic": "artificial intelligence"})
-    ```
+5. 创建我们的 `RunnableSequence` 并使用 `invoke()` 调用我们的链：
 
-总结来说，**RunnableParallel**输出一个包含每个并行链结果的字典。
+```py
+summarise_chain = parallel | summarise_prompt | model
+summarise_output = summarise_chain.invoke(
+    {"topic": "artificial intelligence"})
+```
+
+总结来说，`RunnableParallel` 输出一个包含每个并行链结果的字典。
 
 我们可以使用我们为并行链提供的键（例如，新闻、学术和网页信息）来访问这些结果。
 
-我们将整个输出字典传递给**RunnableSequence**。
+我们将整个输出字典传递给 `RunnableSequence`。
 
-我们的**summarise_prompt**提示可以通过键访问那些结果来填充其模板。因此，这允许将并行过程的输出平滑地管道化到顺序链中。
-
-让我们继续到一个稍微复杂一点的例子，我们将智能地路由我们的请求到不同的链。
+我们的 `summarise_prompt` 提示可以通过键访问那些结果来填充其模板。因此，这允许将并行过程的输出平滑地管道化到顺序链中。
 
 ## 路由链以有效回答问题
 
-当创建一个由 LLM（大型语言模型）驱动的应用程序时，你可能需要根据需要提供的问题或信息类型调用不同的链。**RunnableBranch**允许你这样做。
+当创建一个由 LLM（大型语言模型）驱动的应用程序时，你可能需要根据需要提供的问题或信息类型调用不同的链。`RunnableBranch` 允许你这样做。
 
 以此类例，让我们回到我们的汽车订阅公司：GreenRide。我们有一个需要处理的不同类型查询的想法，这些查询可以分为三类：维护、车辆信息和账户。然而，我们需要用不同的链来回答这些问题。让我们看看这是如何实现的：
 
-1.  首先，我们从**langchain**库导入必要的类，然后初始化我们的模型：
+1. 首先，我们从 `langchain` 库导入必要的类，然后初始化我们的模型：
 
-    ```py
-    from langchain.chat_models import ChatOpenAI...
-    llm = ChatOpenAI(temperature=0, model="gpt-4-1106-preview")
-    ```
+```py
+from langchain.chat_models import ChatOpenAI
+llm = ChatOpenAI(temperature=0, model="gpt-4-1106-preview")
+```
 
-1.  接下来，我们需要为每个部门创建提示。我们为不同类型的查询（维护、车辆信息和账户）创建模板。每个模板都旨在引导语言模型在特定上下文中回答。
+2. 接下来，我们需要为每个部门创建提示。我们为不同类型的查询（维护、车辆信息和账户）创建模板。每个模板都旨在引导语言模型在特定上下文中回答。
 
-    ```py
-    maintenance_template = "You are an expert in car maintenance     {input}"
-    maintenance_prompt = PromptTemplate.from_template(
-        maintenance_template)
-    car_info_template = "You are knowledgeable about various car models    {input}"
-    car_info_prompt = PromptTemplate.from_template(
-        car_info_template)
-    accounts_template = "You are well-versed in account management    {input}"
-    accounts_prompt = PromptTemplate.from_template(
-        accounts_template)
-    ```
 
-1.  我们还需要一个通用模板：
 
-    ```py
-    general_prompt = PromptTemplate.from_template(
-        "You are a helpful assistant. Answer the question... {input}"
-    )
-    ```
+```py
+maintenance_template = "You are an expert in car maintenance     {input}"
+maintenance_prompt = PromptTemplate.from_template(
+    maintenance_template)
+car_info_template = "You are knowledgeable about various car models    {input}"
+car_info_prompt = PromptTemplate.from_template(
+    car_info_template)
+accounts_template = "You are well-versed in account management    {input}"
+accounts_prompt = PromptTemplate.from_template(
+    accounts_template)
+```
 
-    这是一个适用于不符合特定部门查询的回退模板。
+1. 我们还需要一个通用模板：
 
-1.  接下来，我们使用**RunnableBranch**创建分支逻辑：
+```py
+general_prompt = PromptTemplate.from_template(
+    "You are a helpful assistant. Answer the question... {input}"
+)
+```
 
-    ```py
-    prompt_branch = RunnableBranch(
-        (lambda x: x["topic"] == "maintenance", maintenance_prompt),
-        general_prompt,
-    )
-    ```
+这是一个适用于不符合特定部门查询的回退模板。
 
-    这一部分定义了基于主题来决定使用哪个模板的逻辑。它会检查输入的主题，并将其与相应的模板进行匹配。
+1. 接下来，我们使用`RunnableBranch`创建分支逻辑：
 
-1.  然后，我们需要创建主题分类器和分类链：
+```py
+prompt_branch = RunnableBranch(
+    (lambda x: x["topic"] == "maintenance", maintenance_prompt),
+    general_prompt,
+)
+```
 
-    ```py
-    class TopicClassifier(BaseModel):
-        topic: Literal["maintenance", "car_info", "accounts", 
-            "general"]
-    ```
+这一部分定义了基于主题来决定使用哪个模板的逻辑。它会检查输入的主题，并将其与相应的模板进行匹配。
 
-    **TopicClassifier**类定义了一个 Pydantic 数据模型，它代表了主题分类过程的输出。它有一个单独的字段，**topic**，这是一个枚举值，表示用户问题的分类主题。
+1. 然后，我们需要创建主题分类器和分类链：
 
-1.  接下来，我们使用**convert_pydantic_to_openai_function**函数将**TopicClassifier** Pydantic 模型转换为 OpenAI 函数，该函数可以与**ChatOpenAI** API 一起使用：
+```py
+class TopicClassifier(BaseModel):
+    topic: Literal["maintenance", "car_info", "accounts", 
+        "general"]
+```
 
-    ```py
-    classifier_function = \
-        convert_pydantic_to_openai_function(TopicClassifier)
-    parser = PydanticAttrOutputFunctionsParser(
-        pydantic_schema=TopicClassifier, attr_name="topic"
-    )
-    ```
+`TopicClassifier`类定义了一个 Pydantic 数据模型，它代表了主题分类过程的输出。它有一个单独的字段，`topic`，这是一个枚举值，表示用户问题的分类主题。
 
-1.  然后，我们使用 bind 方法将转换后的 **TopicClassifier** 函数添加到 **ChatOpenAI** 对象中。这实际上使得主题分类函数在 **ChatOpenAI** 上下文中作为一个可调用的函数可用。**PydanticAttrOutputFunctionsParser** 类用于解析主题分类函数的输出，它是一个 JSON 对象。**pydantic_schema** 参数指定用于解析 JSON 对象的 Pydantic 模型，在这种情况下是 **TopicClassifier** 模型。**attr_name** 参数指定从 Pydantic 模型中提取分类主题的属性，即主题属性。
+1. 接下来，我们使用`convert_pydantic_to_openai_function`函数将`TopicClassifier` Pydantic 模型转换为 OpenAI 函数，该函数可以与`ChatOpenAI` API 一起使用：
 
-OpenAI 函数
+```py
+classifier_function = \
+    convert_pydantic_to_openai_function(TopicClassifier)
+parser = PydanticAttrOutputFunctionsParser(
+    pydantic_schema=TopicClassifier, attr_name="topic"
+)
+```
 
-我们在这里使用 OpenAI 函数调用以确保我们接收正确的 JSON 格式和模式。值得注意的是，使用 OpenAI 模型的最新版本（**gpt-4-1106-preview** 或 **gpt-3.5-turbo-1106**），你可以将 **response_format** 设置为 **{ "type": "json_object" }** 以启用 JSON 模式。当启用 JSON 模式时，模型将仅生成可以解析为有效 JSON 对象的字符串。然而，这并不保证正确的模式。
+1. 然后，我们使用`bind`方法将转换后的`TopicClassifier`函数添加到`ChatOpenAI`对象中。这实际上使得主题分类函数在`ChatOpenAI`上下文中作为一个可调用的函数可用。`PydanticAttrOutputFunctionsParser`类用于解析主题分类函数的输出，它是一个 JSON 对象。`pydantic_schema`参数指定用于解析 JSON 对象的 Pydantic 模型，在这种情况下是`TopicClassifier`模型。`attr_name`参数指定从 Pydantic 模型中提取分类主题的属性，即主题属性。
 
-1.  然后，我们在链中将这些整合在一起：
+## OpenAI 函数
 
-    ```py
-     classifier_chain = llm | parser
-    ```
+我们在这里使用 OpenAI 函数调用以确保我们接收正确的 JSON 格式和模式。值得注意的是，使用 OpenAI 模型的最新版本（`gpt-4-1106-preview`或`gpt-3.5-turbo-1106`），你可以将`response_format`设置为`{ "type": "json_object" }`以启用 JSON 模式。当启用 JSON 模式时，模型将仅生成可以解析为有效 JSON 对象的字符串。然而，这并不保证正确的模式。
 
-    当 **classifier_chain** 被一个用户问题调用时，问题首先被传递到 **ChatOpenAI** 函数进行主题分类。然后，主题分类函数的输出被 Pydantic 属性输出函数解析器解析，提取出的分类主题被返回，使我们能够定义要调用的模板。
+1. 然后，我们在链中将这些整合在一起：
 
-1.  最后，我们创建我们的主链管道，将所有这些整合在一起：
+```py
+classifier_chain = llm | parser
+```
 
-    ```py
-    final_chain = (
-        RunnablePassthrough.assign(topic=itemgetter("input") 
-        | classifier_chain)
-        | prompt_branch
-        | ChatOpenAI()
-        | StrOutputParser()
-    )
-    ```
+当`classifier_chain`被一个用户问题调用时，问题首先被传递到`ChatOpenAI`函数进行主题分类。然后，主题分类函数的输出被 Pydantic 属性输出函数解析器解析，提取出的分类主题被返回，使我们能够定义要调用的模板。
 
-    最终的链首先对输入进行分类，然后选择适当的模板，使用语言模型处理输入，并解析输出。最后，调用我们的链变得非常简单：
+1. 最后，我们创建我们的主链管道，将所有这些整合在一起：
 
-    ```py
-    final_chain.invoke( {"input": "How do I update my payment method for my car subscription?"})
-    ```
+```py
+final_chain = (
+    RunnablePassthrough.assign(topic=itemgetter("input") 
+    | classifier_chain)
+    | prompt_branch
+    | ChatOpenAI()
+    | StrOutputParser()
+)
+```
+
+最终的链首先对输入进行分类，然后选择适当的模板，使用语言模型处理输入，并解析输出。最后，调用我们的链变得非常简单：
+
+```py
+final_chain.invoke( {"input": "How do I update my payment method for my car subscription?"})
+```
 
 你现在应该有一个可以工作的示例，设置了一个能够智能地将客户支持查询路由到特定部门（如维护、车辆信息和账户）的聊天机器人。
 
-目前，我们正在考虑不同的提示。我们可以扩展 **RunnableBranch** 以将输入路由到不同的提示，甚至完全不同的链。这允许根据输入的主题或其他标准进行更复杂和专业的处理。
+目前，我们正在考虑不同的提示。我们可以扩展`RunnableBranch`以将输入路由到不同的提示，甚至完全不同的链。这允许根据输入的主题或其他标准进行更复杂和专业的处理。
 
-假设除了处理维护、车辆信息和账户查询外，你还想将一些查询路由到不同的链进行特殊处理。例如，你可能有一个处理信用控制查询（如支付）的链，这需要访问支付服务和用户历史记录，因此链更加复杂。这是一个只需创建链并将其添加到 **RunnableBranch** 配置中的分支逻辑中的简单案例：
+假设除了处理维护、车辆信息和账户查询外，你还想将一些查询路由到不同的链进行特殊处理。例如，你可能有一个处理信用控制查询（如支付）的链，这需要访问支付服务和用户历史记录，因此链更加复杂。这是一个只需创建链并将其添加到`RunnableBranch`配置中的分支逻辑中的简单案例：
 
 ```py
 credit_control_template = PromptTemplate.from_template(
-    "You are a credit control assistant. Provide immediate and useful credit control advice for GreenRide customers and allow them to pay their bills .\n\n{input}"
+    "You are a credit control assistant. Provide immediate and useful credit control advice for GreenRide customers and allow them to pay their bills .\n\n{input}"
 )
 credit_control_chain = llm | access_stripe_details credit_control_template
 prompt_branch = RunnableBranch(
-    (lambda x: x["topic"] == "credit_control", credit_control_chain),
-    general_prompt,
+    (lambda x: x["topic"] == "credit_control", credit_control_chain),
+    general_prompt,
 )
 ```
 
@@ -3701,9 +3687,9 @@ prompt_branch = RunnableBranch(
 
 # 技术要求
 
-在本章中，我们将广泛使用 ChatGPT，因此您需要注册一个免费账户。如果您还没有创建账户，请访问 [`openai.com/`](https://openai.com/) 并点击页面右上角的 **Get Started**，或者访问 [`chat.openai.com`](https://chat.openai.com)。
+在本章中，我们将广泛使用 ChatGPT，因此您需要注册一个免费账户。如果您还没有创建账户，请访问[`openai.com/`](https://openai.com/)并点击页面右上角的 **Get Started**，或者访问[`chat.openai.com`](https://chat.openai.com)。
 
-这些示例需要安装 Python 3.9 和 Jupyter Notebook，您可以从 [`jupyter.org/install`](https://jupyter.org/install) 下载。Jupyter Notebook 也包含在 Anaconda 中。您可以在本书的 GitHub 仓库中找到这一章的代码：[`github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter6`](https://github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter6)。
+这些示例需要安装 Python 3.9 和 Jupyter Notebook，您可以从[`jupyter.org/install`](https://jupyter.org/install)下载。Jupyter Notebook 也包含在 Anaconda 中。您可以在本书的 GitHub 仓库中找到这一章的代码：[`github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter6`](https://github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter6)。
 
 # 调试和监控 LangChain
 
@@ -3719,14 +3705,14 @@ LangChain 提供了一些简单的方法来输出链的不同步骤。
 
 如果您正在使用 Jupyter Notebook 或仅通过运行 Python 脚本来使用本书中提供的示例，您有一些提供跟踪输出的选项：
 
-+   **详细输出**：将 **verbose** 设置为 **True** 会创建一个全局设置，并将链的步骤以最高级别输出，以便我们可以看到正在发生的不同 LLM 调用。您可以按照以下方式设置：
++   **详细输出**：将`verbose`设置为`True`会创建一个全局设置，并将链的步骤以最高级别输出，以便我们可以看到正在发生的不同 LLM 调用。您可以按照以下方式设置：
 
     ```py
     from langchain.globals import set_verbose
     set_verbose(True)
     ```
 
-+   **调试**：将 **debug** 设置为 **True** 会创建一个全局设置，输出具有回调支持（链、代理、模型、工具和检索器）的组件生成的一切输入和输出，并提供最全面的信息：
++   **调试**：将`debug`设置为`True`会创建一个全局设置，输出具有回调支持（链、代理、模型、工具和检索器）的组件生成的一切输入和输出，并提供最全面的信息：
 
     ```py
     from langchain.globals import set_debug
@@ -3737,37 +3723,37 @@ LangChain 提供了一些简单的方法来输出链的不同步骤。
 
     ```py
     conversation_with_summary = ConversationChain(
-        llm=llm,
-        verbose=True,
+        llm=llm,
+        verbose=True,
     )
     ```
 
-+   **回调函数**：如果您使用 LCEL 创建链并且想将 **verbose** 设置为 **True**，那么您将需要使用回调函数。在下面的代码示例中，我们在对 **chain** 调用 **invoke** 时，传递了带有 **ConsoleCallbackHandler** 的配置：
++   **回调函数**：如果您使用 LCEL 创建链并且想将`verbose`设置为`True`，那么您将需要使用回调函数。在下面的代码示例中，我们在对`chain`调用`invoke`时，传递了带有`ConsoleCallbackHandler`的配置：
 
     ```py
     from langchain.callbacks.tracers import ConsoleCallbackHandler
     from langchain.schema.runnable import RunnableLambda
     def fun_1(x: int) -> int:
-        return x + 1
+        return x + 1
     def fun_2(x: int) -> int:
-        return x * 2
+        return x * 2
     runnable = RunnableLambda(fun_1) | RunnableLambda(fun_2)
     runnable.invoke(1, config={'callbacks': 
-        [ConsoleCallbackHandler()]})
+        [ConsoleCallbackHandler()]})
     ```
 
-    之前的代码创建了一个可运行对象的链，然后调用它。我们使用**|**运算符来链接两个可运行对象。这意味着**fun_1**的输出将被传递为**fun_2**的输入。在这里，**runnable.invoke(1, config={'callbacks': [ConsoleCallbackHandler()]})**调用以 1 为输入的链。配置指定应使用**ConsoleCallbackHandler**。
+    之前的代码创建了一个可运行对象的链，然后调用它。我们使用`|`运算符来链接两个可运行对象。这意味着`fun_1`的输出将被传递为`fun_2`的输入。在这里，`runnable.invoke(1, config={'callbacks': [ConsoleCallbackHandler()]})`调用以 1 为输入的链。配置指定应使用`ConsoleCallbackHandler`。
 
     输出将显示链的每个步骤。部分输出如下所示：
 
     ```py
     [chain/start] [1:chain:RunnableSequence] Entering Chain run with input:
     {
-      "input": 1
+      "input": 1
     }
     [chain/start] [1:chain:RunnableSequence > 2:chain:fun_1] Entering Chain run with input:
     {
-      "input": 1
+      "input": 1
     }
     ```
 
@@ -3781,21 +3767,23 @@ LangSmith 目前是一个处于 beta 阶段的早期产品。除了是早期发�
 
 开始使用 LangSmith 涉及几个简单的步骤：
 
-1.  首先，您需要创建一个 LangSmith 账户并生成一个 API 密钥。
+1. 首先，您需要创建一个 LangSmith 账户并生成一个 API 密钥。
 
-    1.  访问 LangChain 网站[smith.langchain.com](http://smith.langchain.com)。遵循网站上的说明进行注册并创建一个新账户。
+    1. 访问 LangChain 网站[smith.langchain.com](http://smith.langchain.com)。遵循网站上的说明进行注册并创建一个新账户。
 
-    1.  创建账户后，使用您的新凭据登录 LangSmith 控制台。
+    1. 创建账户后，使用您的新凭据登录 LangSmith 控制台。
 
-    1.  登录后，在 LangSmith 控制台内导航到**设置**页面。在此，找到创建 API 密钥并生成一个的选项。
+    1. 登录后，在 LangSmith 控制台内导航到**设置**页面。在此，找到创建 API 密钥并生成一个的选项。
 
-1.  接下来，您需要配置您的开发环境，以便它们可以与 LangSmith 集成。这只是一个设置以下变量的简单案例：
+1. 接下来，您需要配置您的开发环境，以便它们可以与 LangSmith 集成。这只是一个设置以下变量的简单案例：
 
-    ```py
-    os.environ['LANGCHAIN_TRACING_V2'] = "true"
-    os.environ['LANGCHAIN_ENDPOINT'] = "https://api.smith.langchain.com"
-    os.environ['LANGCHAIN_API_KEY'] = "Your Langchain API key"
-    ```
+
+
+```py
+os.environ['LANGCHAIN_TRACING_V2'] = "true"
+os.environ['LANGCHAIN_ENDPOINT'] = "https://api.smith.langchain.com"
+os.environ['LANGCHAIN_API_KEY'] = "Your Langchain API key"
+```
 
 一旦设置了这些，每次运行将意味着相应的跟踪将被记录到您的默认项目中。**运行**代表您应用程序中的单个工作单元。
 
@@ -4032,43 +4020,45 @@ result = open_ai_agent_executor.invoke({"input": "how many named storms have the
 
 1.  LangChain 工具是我们从代理中调用的函数。为了创建一个，我们必须遵循相同的基本模式。这涉及到继承**BaseTool**，实现**run()**，并在创建代理时传递我们工具的实例。自定义工具类**GetWeatherByLocationTool**扩展了**BaseTool**类，提供了基于纬度和经度获取天气信息的具体功能。我们还必须提供一个名称和描述，以便我们的 LLM 知道如何以及何时使用该工具：
 
-    ```py
-    class GetWeatherByLocationTool(BaseTool):
-        name = "Weather service"
-        description = " A weather tool optimized for comprehensive up to date weather information. Useful for when you need to answer questions about the weather.  Use this tool to answer questions about the weather for a specific location. To use the tool, you must provide at the following parameters"
-     "['latitude', 'longitude']. "
-    def _run(self, latitude: Union[int, float], longitude: Union[int, float]) -> str:
-            ...
-                return result_string
-            else:
-                return "Failed to retrieve weather data."
-    ```
 
-    该工具的**_run()**方法执行实际的逻辑，使用 Open-Meteo API 获取天气信息，并将结果作为字符串返回。
 
-1.  现在我们已经创建了我们的工具，我们可以初始化语言模型和自定义工具，然后使用**create_structured_chat_agent()**函数创建代理，该函数将语言模型与工具结合以处理特定查询：
+```py
+class GetWeatherByLocationTool(BaseTool):
+    name = "Weather service"
+    description = " A weather tool optimized for comprehensive up to date weather information. Useful for when you need to answer questions about the weather.  Use this tool to answer questions about the weather for a specific location. To use the tool, you must provide at the following parameters"
+    "['latitude', 'longitude']. "
+def _run(self, latitude: Union[int, float], longitude: Union[int, float]) -> str:
+        ...
+            return result_string
+        else:
+            return "Failed to retrieve weather data."
+```
 
-    ```py
-    llm = ChatOpenAI(model="gpt-3.5-turbo-1106")
-    tools = [GetWeatherByLocationTool()]
-    prompt = hub.pull("hwchase17/structured-chat-agent")
-    agent = create_structured_chat_agent(llm, tools, prompt)
-    ```
+该工具的`_run()`方法执行实际的逻辑，使用 Open-Meteo API 获取天气信息，并将结果作为字符串返回。
 
-1.  创建一个**AgentExecutor**类，该类负责使用提供的工具执行代理。然后，使用特定的查询调用代理，如下所示：
+1. 现在我们已经创建了我们的工具，我们可以初始化语言模型和自定义工具，然后使用`create_structured_chat_agent()`函数创建代理，该函数将语言模型与工具结合以处理特定查询：
 
-    ```py
-    executor = AgentExecutor(agent=agent,
-        tools=tools,,handle_parsing_errors=True)
-    output = executor.invoke({"input": "What's the weather like in waddesdon"})
-    print(output)
-    ```
+```py
+llm = ChatOpenAI(model="gpt-3.5-turbo-1106")
+tools = [GetWeatherByLocationTool()]
+prompt = hub.pull("hwchase17/structured-chat-agent")
+agent = create_structured_chat_agent(llm, tools, prompt)
+```
 
-    希望当你运行这个程序时，你会得到以下类似的结果：
+1. 创建一个`AgentExecutor`类，该类负责使用提供的工具执行代理。然后，使用特定的查询调用代理，如下所示：
 
-    ```py
-    {'input': 'whats the weather like in waddesdon', 'output': 'The current weather in Waddesdon is 5.6°C with no rain.'}
-    ```
+```py
+executor = AgentExecutor(agent=agent,
+    tools=tools,,handle_parsing_errors=True)
+output = executor.invoke({"input": "What's the weather like in waddesdon"})
+print(output)
+```
+
+希望当你运行这个程序时，你会得到以下类似的结果：
+
+```py
+{'input': 'whats the weather like in waddesdon', 'output': 'The current weather in Waddesdon is 5.6°C with no rain.'}
+```
 
 好玩的是，我们传递了一个位置，LLM 知道该位置使用的纬度和经度坐标，并在调用自定义工具时使用这些坐标。
 
@@ -4094,17 +4084,17 @@ ChatGPT UI 在底层使用记忆，通过在每次提供提示时传递消息历
 
 在活跃对话中，以下形式的记忆之一会发挥作用：
 
-+   **对话缓冲记忆**：这种记忆类型记录了正在进行中的对话的完整文本，包括所有输入和响应。它保留了对话的全部上下文，以便可以将每个提示传递给大型语言模型（LLM）。
++ **对话缓冲记忆**：这种记忆类型记录了正在进行中的对话的完整文本，包括所有输入和响应。它保留了对话的全部上下文，以便可以将每个提示传递给大型语言模型（LLM）。
 
-+   **对话缓冲窗口记忆**：这是缓冲记忆的更复杂版本，它只维护最近指定数量的交互，丢弃较旧的交互或将它们合并为摘要。它作为短期记忆，随着对话在多个回合中进展，优化令牌的使用。
++ **对话缓冲窗口记忆**：这是缓冲记忆的更复杂版本，它只维护最近指定数量的交互，丢弃较旧的交互或将它们合并为摘要。它作为短期记忆，随着对话在多个回合中进展，优化令牌的使用。
 
 ### 历史记忆
 
 历史记忆可以分为两种类型：
 
-+   **过去对话**：这包括长期记忆，可能是针对此特定用户的先前对话和会话。此用户可能会通过身份验证被您的代理所知。历史对话可能只是一个先前交互的列表，或者可能是一个更复杂的实现，其中在使用之前会查询交互。
++ **过去对话**：这包括长期记忆，可能是针对此特定用户的先前对话和会话。此用户可能会通过身份验证被您的代理所知。历史对话可能只是一个先前交互的列表，或者可能是一个更复杂的实现，其中在使用之前会查询交互。
 
-+   **过去对话摘要**：这种方法建立在历史记忆之上，并在将其整合到模型的历史中之前压缩之前的交互。它旨在减少令牌使用并简化内存管理，同时保留对话的必要元素。
++ **过去对话摘要**：这种方法建立在历史记忆之上，并在将其整合到模型的历史中之前压缩之前的交互。它旨在减少令牌使用并简化内存管理，同时保留对话的必要元素。
 
 ### 个性化记忆
 
@@ -4118,13 +4108,13 @@ ChatGPT UI 在底层使用记忆，通过在每次提供提示时传递消息历
 
 坏消息是，拥有更大、越来越大的上下文可能并不能保证性能的改善。以下是一些可能影响响应准确性或产生其他影响的其他因素：
 
-+   **位置**：信息的相对位置可能影响结果，因此战略性地将最重要的信息放置在上下文窗口的开始或结束处可能会提高模型的输出。
++ **位置**：信息的相对位置可能影响结果，因此战略性地将最重要的信息放置在上下文窗口的开始或结束处可能会提高模型的输出。
 
-+   **清晰度**：更大的上下文可能意味着准确性下降。明智的做法不是认为上下文越大，你就能添加的信息就越多。尽可能多地加载信息可能会导致响应不够准确或不相关。
++ **清晰度**：更大的上下文可能意味着准确性下降。明智的做法不是认为上下文越大，你就能添加的信息就越多。尽可能多地加载信息可能会导致响应不够准确或不相关。
 
-+   **知识优先级**：许多 LLM 实现将涉及特定领域的知识。作为 LLM 开发者，你可能需要决定当上下文记忆资源紧张时，这种知识是否应该优先于对话记忆。
++ **知识优先级**：许多 LLM 实现将涉及特定领域的知识。作为 LLM 开发者，你可能需要决定当上下文记忆资源紧张时，这种知识是否应该优先于对话记忆。
 
-+   **成本**：尽管 OpenAI 试图通过每次发布的 GPT 模型来降低成本，但这些更大的上下文允许你使用更多的 token，如果不小心，成本可能会飙升。
++ **成本**：尽管 OpenAI 试图通过每次发布的 GPT 模型来降低成本，但这些更大的上下文允许你使用更多的 token，如果不小心，成本可能会飙升。
 
 小贴士
 
@@ -4134,7 +4124,7 @@ ChatGPT UI 在底层使用记忆，通过在每次提供提示时传递消息历
 
 有几种不同复杂度和实施难度的记忆管理技巧，一些旨在简化活跃对话记忆，而另一些则旨在帮助历史和知识。让我们看看我们可以使用的不同记忆使用技巧：
 
-+   **滚动活跃对话记忆**：滚动窗口技术保持一个动态的窗口，显示最近的交互或消息，确保模型始终关注最新的上下文。以下图显示了这种类型记忆实现的过程：
++ **滚动活跃对话记忆**：滚动窗口技术保持一个动态的窗口，显示最近的交互或消息，确保模型始终关注最新的上下文。以下图显示了这种类型记忆实现的过程：
 
 ![图 6.2 – 滚动对话记忆过程](img/chatgpt-for-conversational-ai-and-chatbots-B21100_06_2.jpg)
 
@@ -4142,7 +4132,7 @@ ChatGPT UI 在底层使用记忆，通过在每次提供提示时传递消息历
 
 随着新消息的到来，旧数据将从窗口中移除，有效地限制了模型对过去消息的暴露。这种方法既简单又高效。然而，这是一个基本的方法，它存在在不知道刚刚移除了什么以及这会如何影响对话的情况下丢弃有价值的信息历史的风险。
 
-+   **增量总结活跃对话记忆**：这种方法将对话中的关键要点作为总结并传递给上下文，而不是整个对话，同时包括最新的消息。这种方法降低了数据丢失的风险，并允许进行简洁的总结，同时仍然保持对话的主题。以下图展示了增量记忆实现过程：
++ **增量总结活跃对话记忆**：这种方法将对话中的关键要点作为总结并传递给上下文，而不是整个对话，同时包括最新的消息。这种方法降低了数据丢失的风险，并允许进行简洁的总结，同时仍然保持对话的主题。以下图展示了增量记忆实现过程：
 
 ![图 6.3 – 增量总结技术](img/chatgpt-for-conversational-ai-and-chatbots-B21100_06_3.jpg)
 
@@ -4150,7 +4140,7 @@ ChatGPT UI 在底层使用记忆，通过在每次提供提示时传递消息历
 
 然而，如果你在多个对话调用中总结内容，这可能会导致对话细微差别的持续稀释。此外，创建这些总结还需要进一步的 LLM 调用，从而增加计算成本
 
-+   **使用记忆库增强上下文**：有一种新兴的技术称为记忆库，这是一种为大型语言模型（LLM）量身定制的记忆机制。这种类型的实现将能够从其记忆存储机制中召回多轮对话、个人信息和总结事件。以下图展示了使用记忆库的过程：
++ **使用记忆库增强上下文**：有一种新兴的技术称为记忆库，这是一种为大型语言模型（LLM）量身定制的记忆机制。这种类型的实现将能够从其记忆存储机制中召回多轮对话、个人信息和总结事件。以下图展示了使用记忆库的过程：
 
 ![图 6.4 – 记忆库技术](img/chatgpt-for-conversational-ai-and-chatbots-B21100_06_4.jpg)
 
@@ -4168,7 +4158,7 @@ ChatGPT UI 在底层使用记忆，通过在每次提供提示时传递消息历
 
 在其最简单形式中，会话系统必须能够直接访问一系列过去的交互，以便它们可以在聊天界面中显示会话历史，或者在我们的情况下传递给 LLM。在这个例子中，我们将探讨使用 LangChain 记忆来为现场音乐助手创建一个简单的会话界面。主要目的是展示我们如何在简单的会话应用程序中使用记忆。
 
-LangChain 提供了多种支持记忆的集成方式，从内存到持久数据库。在下面的示例中，我们将使用**ConversationBufferMemory**类，这是 langChain 中最基本的记忆形式。
+LangChain 提供了多种支持记忆的集成方式，从内存到持久数据库。在下面的示例中，我们将使用`ConversationBufferMemory`类，这是 langChain 中最基本的记忆形式。
 
 基本上，我们的记忆系统应该促进两个主要功能：读取和写入记忆。
 
@@ -4178,54 +4168,54 @@ LangChain 提供了多种支持记忆的集成方式，从内存到持久数据�
 
 这些过程在以下示例中得到了说明：
 
-1.  首先，我们必须从**langchain**库中导入必要的类，然后初始化我们的模型：
+1. 首先，我们必须从`langchain`库中导入必要的类，然后初始化我们的模型：
 
-    ```py
-    llm = ChatOpenAI(temperature=0.0,
-        openai_api_key=os.getenv("OPENAI_API_KEY"),
-        model="gpt-4-1106-preview")
-    ```
+```py
+llm = ChatOpenAI(temperature=0.0,
+    openai_api_key=os.getenv("OPENAI_API_KEY"),
+    model="gpt-4-1106-preview")
+```
 
-1.  接下来，必须初始化一个**ConversationBufferMemory**对象来管理对话历史。**return_messages=True**参数确保在查询时记忆返回一个消息列表。默认情况下，这些是单个字符串：
+1. 接下来，必须初始化一个`ConversationBufferMemory`对象来管理对话历史。`return_messages=True`参数确保在查询时记忆返回一个消息列表。默认情况下，这些是单个字符串：
 
-    ```py
-    memory = ConversationBufferMemory(return_messages=True)
-    ```
+```py
+memory = ConversationBufferMemory(return_messages=True)
+```
 
-1.  现在，我们必须设置一个**ChatPromptTemplate**模板来结构化对话。它包括一个定义机器人角色（音乐粉丝活动聊天机器人）的系统消息，一个用于历史消息的占位符，以及接收人类输入的结构。
+1. 现在，我们必须设置一个`ChatPromptTemplate`模板来结构化对话。它包括一个定义机器人角色（音乐粉丝活动聊天机器人）的系统消息，一个用于历史消息的占位符，以及接收人类输入的结构。
 
-    ```py
-    prompt = ChatPromptTemplate.from_messages([...])
-    ```
+```py
+prompt = ChatPromptTemplate.from_messages([...])
+```
 
-1.  到目前为止，我们可以使用 LCEL 创建链。链由一系列操作组成。链结合了记忆加载、提示处理和语言模型响应生成：
+1. 到目前为止，我们可以使用 LCEL 创建链。链由一系列操作组成。链结合了记忆加载、提示处理和语言模型响应生成：
 
-    ```py
-    chain_with_memory = (
-        RunnablePassthrough.assign(
-            conversation_history=RunnableLambda(
-                memory.load_memory_variables) | 
-                itemgetter("conversation_history")
-        )
-        | prompt
-        | llm
+```py
+chain_with_memory = (
+    RunnablePassthrough.assign(
+        conversation_history=RunnableLambda(
+            memory.load_memory_variables) | 
+            itemgetter("conversation_history")
     )
-    ```
+    | prompt
+    | llm
+)
+```
 
 小贴士
 
-使用**RunnablePassthrough**允许你在通过链的步骤顺序移动时继续添加数据字典。在这个例子中，我们将其加载到历史键中，以便在提示中使用。
+使用`RunnablePassthrough`允许你在通过链的步骤顺序移动时继续添加数据字典。在这个例子中，我们将其加载到历史键中，以便在提示中使用。
 
-在这里，**RunnablePassthrough.assign(...)**用于创建一个额外的键，然后对话历史被分配到这个键。然后，**RunnableLambda(memory.load_memory_variables) | itemgetter("history")**检索对话历史。
+在这里，`RunnablePassthrough.assign(...)`用于创建一个额外的键，然后对话历史被分配到这个键。然后，`RunnableLambda(memory.load_memory_variables) | itemgetter("history")`检索对话历史。
 
 链随后应用提示模板，并将处理后的输入发送到 LLM 以生成响应。
 
-我们可以通过输入**hi**并等待响应来启动第一次交互。然后，我们可以将输入和输出保存在记忆中，以便在未来的交互中提供上下文：
+我们可以通过输入`hi`并等待响应来启动第一次交互。然后，我们可以将输入和输出保存在记忆中，以便在未来的交互中提供上下文：
 
 ```py
 inputs = {"input": "hi"}
 response = chain_with_memory.invoke(inputs)
- memory.save_context(inputs, {"output": response.content})
+memory.save_context(inputs, {"output": response.content})
 ```
 
 随后的交互继续。对于每个新的用户输入都会重复这个过程，从而保持对话的上下文：
@@ -4245,7 +4235,7 @@ memory.save_context(inputs, {"output": response.content})
 memory.load_memory_variables({})
 ```
 
-这个例子很简单，因为**ConversationBufferMemory**是一个内存存储，它存储了所有的交互。LangChain 提供了几种不同的记忆集成。在下一节中，我们将探讨这些如何提供更好的记忆支持。
+这个例子很简单，因为`ConversationBufferMemory`是一个内存存储，它存储了所有的交互。LangChain 提供了几种不同的记忆集成。在下一节中，我们将探讨这些如何提供更好的记忆支持。
 
 ### 探索更高级的内存类型
 
@@ -4253,62 +4243,62 @@ memory.load_memory_variables({})
 
 #### 内存存储
 
-由于我们正在学习使用 ChatGPT 创建对话体验以支持更多复杂性，我们可能会需要支持多轮对话。随着对话的延长，你可以想象缓冲区大小可能会成为一个问题。明智的做法可能是考虑使用 **ConversationBufferWindowMemory**，它允许你通过在创建时传递 **k** 值来存储特定数量的交互：
+由于我们正在学习使用 ChatGPT 创建对话体验以支持更多复杂性，我们可能会需要支持多轮对话。随着对话的延长，你可以想象缓冲区大小可能会成为一个问题。明智的做法可能是考虑使用 `ConversationBufferWindowMemory`，它允许你通过在创建时传递`k`值来存储特定数量的交互：
 
 ```py
 memory_with_5_interactions = ConversationBufferWindowMemory( k=5)
 ```
 
-这样，你就可以保留一个包含 **5** 个最新交互的滑动窗口，以防止缓冲区过大。
+这样，你就可以保留一个包含`5`个最新交互的滑动窗口，以防止缓冲区过大。
 
-将你的对话交互固定在内存中的特定数量可能会限制性，因此你可以考虑使用 **ConversationSummaryMemory** 来帮助总结对话。这种类型的内存可以按以下方式实例化：
+将你的对话交互固定在内存中的特定数量可能会限制性，因此你可以考虑使用 `ConversationSummaryMemory` 来帮助总结对话。这种类型的内存可以按以下方式实例化：
 
 ```py
 memory = ConversationSummaryMemory(llm=llm, return_messages=True)
 memory.save_context({"input": "hi I'm adrian"}, 
-    {"output": "whats up"})
+    {"output": "whats up"})
 memory.load_memory_variables({})
 ```
 
-在这里，**ConversationSummaryMemory** 收集并更新当前对话的概述。这个存储在内存中的摘要可以随后在提示或链中使用，以提供对话到目前为止的快速回顾。
+在这里，`ConversationSummaryMemory` 收集并更新当前对话的概述。这个存储在内存中的摘要可以随后在提示或链中使用，以提供对话到目前为止的快速回顾。
 
-你可以通过结合对话缓冲区和对话摘要的两个概念，使用 **ConversationSummaryBufferMemory** 来更进一步。
 
-这种类型的内存存储了在实例化内存时设置的令牌长度所基于的最新交互。而不是仅仅在交互超出令牌限制时删除它们，内存将它们存储为摘要并在后续交互中使用。内存可以在以下方式中使用在 **ConversationChain** 中：
+
+你可以通过结合对话缓冲区和对话摘要的两个概念，使用`ConversationSummaryBufferMemory`来更进一步。
+
+这种类型的内存存储了在实例化内存时设置的令牌长度所基于的最新交互。而不是仅仅在交互超出令牌限制时删除它们，内存将它们存储为摘要并在后续交互中使用。内存可以在以下方式中使用在`ConversationChain`中：
 
 ```py
 conversation_with_summary = ConversationChain(
-    llm=llm,
-    # Notice the max_token_limit is very low so you can see the output of the summary
-    memory=ConversationSummaryBufferMemory(
-        llm=llm, max_token_limit=150),
-    verbose=True,
+    llm=llm,
+    # Notice the max_token_limit is very low so you can see the output of the summary
+    memory=ConversationSummaryBufferMemory(
+        llm=llm, max_token_limit=150),
+    verbose=True,
 )
 response = conversation_with_summary.predict(input = "My name is Adrian and I like 1990s music, can you remember my 3 favourite bands, Nirvana, Offspring and Underworld")
 response = conversation_with_summary.predict(input = "What's my second favourite band")
 ```
 
-注意，我们设置了 **verbose=True** 和 **max_token_limit=150**，这样我们就可以在内存中看到摘要和消息历史。如果我们输出内存
-
-**memory.load_memory_variables({}**)，我们应该得到以下类似的结果：
+注意，我们设置了`verbose=True`和`max_token_limit=150`，这样我们就可以在内存中看到摘要和消息历史。如果我们输出内存`memory.load_memory_variables({})`，我们应该得到以下类似的结果：
 
 ```py
 {'history': [SystemMessage(content='Adrian, who likes 1990s ...'),
-  HumanMessage(content="What's my second favourite band"),
-  AIMessage(content="Your second favorite band is Offspring, Adrian...")]}
+  HumanMessage(content="What's my second favourite band"),
+  AIMessage(content="Your second favorite band is Offspring, Adrian...")]}
 ```
 
-注意，摘要被加载到系统内存中，并且有一个包含存储在内存中的 **HumanMessage** 和 **AIMessage** 对象交互的列表。
+注意，摘要被加载到系统内存中，并且有一个包含存储在内存中的`HumanMessage`和`AIMessage`对象交互的列表。
 
-#### 使用持久化内存
+## 使用持久化内存
 
-我们之前查看的 LangChain 内存实现类型非常适合处理实时对话。然而，这种内存不会在会话之间持久化。我们在 *介绍内存使用技术* 部分提到了这种类型的方法，其中你可以将历史对话作为你上下文的一部分使用。因此，让我们看看如何使用 LangChain 来实现这一点。
+我们之前查看的 LangChain 内存实现类型非常适合处理实时对话。然而，这种内存不会在会话之间持久化。我们在*介绍内存使用技术*部分提到了这种类型的方法，其中你可以将历史对话作为你上下文的一部分使用。因此，让我们看看如何使用 LangChain 来实现这一点。
 
-在这个例子中，我们将使用向量存储和嵌入。不要担心这些概念的具体细节，我们将在下一章中探讨 **检索增强生成**（**RAG**）时详细介绍。在这里，我们使用嵌入和向量存储来跟踪过去的对话轮次，以便我们可以搜索它们。
+在这个例子中，我们将使用向量存储和嵌入。不要担心这些概念的具体细节，我们将在下一章中探讨`检索增强生成`（`RAG`）时详细介绍。在这里，我们使用嵌入和向量存储来跟踪过去的对话轮次，以便我们可以搜索它们。
 
 当向 LLM 发送提示以提供上下文中的对话历史时，我们可以引用早期交互中的相关信息。让我们开始吧：
 
-1.  首先，我们必须安装所需的包，最值得注意的是 ChromaDB，这是我们用于存储嵌入的数据库：
+1. 首先，我们必须安装所需的包，最值得注意的是 ChromaDB，这是我们用于存储嵌入的数据库：
 
     ```py
     pip install -U chromadb langchain-openai tiktoken
@@ -4318,7 +4308,7 @@ response = conversation_with_summary.predict(input = "What's my second favourite
 
     ```py
     from langchain_openai import OpenAI, (ChatOpenAI, 
-        OpenAIEmbeddings)
+        OpenAIEmbeddings)
     ...
     # Environment variables for API keys and LangChain configurations
     os.environ['OPENAI_API_KEY'] = 'your-openai-api-key'
@@ -4326,43 +4316,43 @@ response = conversation_with_summary.predict(input = "What's my second favourite
     os.environ['LANGCHAIN_API_KEY'] = 'your-langchain-api-key'
     ```
 
-1.  接下来，我们必须初始化**ChatOpenAI**和**OpenAIEmbeddings**，这样我们就可以生成响应和嵌入：
+2. 接下来，我们必须初始化`ChatOpenAI`和`OpenAIEmbeddings`，这样我们就可以生成响应和嵌入：
 
     ```py
     llm = ChatOpenAI(temperature=0.0, model="gpt-4-1106-preview")
     embeddings = OpenAIEmbeddings()
     ```
 
-1.  现在，我们可以设置 ChromaDB 和我们的向量存储。ChromaDB 是一个开源数据库，用于管理嵌入，使我们能够存储和搜索我们的嵌入。向量存储允许我们根据这些嵌入高效地检索过去的对话轮次。注意，我们已经创建了**PersistentClient**，Chroma 数据库已被存储在当前 Jupyter Notebook 文件夹下的**embeddings**文件夹中：
+3. 现在，我们可以设置 ChromaDB 和我们的向量存储。ChromaDB 是一个开源数据库，用于管理嵌入，使我们能够存储和搜索我们的嵌入。向量存储允许我们根据这些嵌入高效地检索过去的对话轮次。注意，我们已经创建了`PersistentClient`，Chroma 数据库已被存储在当前 Jupyter Notebook 文件夹下的`embeddings`文件夹中：
 
     ```py
     chroma_client = chromadb.PersistentClient(path="./embeddings")
     history_vectorstore = Chroma(
-        persist_directory="embeddings/",
-        collection_name="conversation_history",
-        client=chroma_client,
-        embedding_function=embeddings)
+        persist_directory="embeddings/",
+        collection_name="conversation_history",
+        client=chroma_client,
+        embedding_function=embeddings)
     ```
 
-1.  现在，我们必须创建记忆和检索对象。记忆对象存储对话轮次，检索器通过向量存储的默认相似度搜索帮助我们获取相关的过去轮次：
+4. 现在，我们必须创建记忆和检索对象。记忆对象存储对话轮次，检索器通过向量存储的默认相似度搜索帮助我们获取相关的过去轮次：
 
     ```py
     retriever = history_vectorstore.as_retriever(
-        search_kwargs=dict(k=2))
+        search_kwargs=dict(k=2))
     memory = VectorStoreRetrieverMemory(
-        retriever=retriever,
-        memory_key="conversation_history",
-        input_key="input")
+        retriever=retriever,
+        memory_key="conversation_history",
+        input_key="input")
     ```
 
-1.  接下来，我们必须保存一些示例对话到记忆中，以便我们可以在稍后检查它们是否包含在对话的上下文中：
+5. 接下来，我们必须保存一些示例对话到记忆中，以便我们可以在稍后检查它们是否包含在对话的上下文中：
 
     ```py
     memory.save_context({"input": "Hi, my name is Adrian, how are you?"}, {"output": "nice to meet you Adrian"})
     memory.save_context({"input": "My favourite sport is running"}, {"output": "that's a good thing to be doing"})
     ```
 
-1.  现在，我们必须定义我们的对话模板，它包括过去的对话作为上下文和当前输入：
+6. 现在，我们必须定义我们的对话模板，它包括过去的对话作为上下文和当前输入：
 
     ```py
     _DEFAULT_TEMPLATE = """
@@ -4378,31 +4368,31 @@ response = conversation_with_summary.predict(input = "What's my second favourite
     Human: {input}
     AI:"""
     PROMPT = PromptTemplate(
-        input_variables=["conversation_history", "input"],
-        template=_DEFAULT_TEMPLATE
+        input_variables=["conversation_history", "input"],
+        template=_DEFAULT_TEMPLATE
     )
     ```
 
-1.  最后，我们必须创建**ConversationChain**，它结合所有这些组件并发送聊天输入：
+7. 最后，我们必须创建`ConversationChain`，它结合所有这些组件并发送聊天输入：
 
     ```py
      conversation_with_history = ConversationChain(
-        llm=llm,
-        prompt=PROMPT,
-        memory=memory,
-        verbose=True)
+        llm=llm,
+        prompt=PROMPT,
+        memory=memory,
+        verbose=True)
     response = conversation_with_history.invoke({
-        "input":"what gear do i need to buy to get started in my sport"})
+        "input":"what gear do i need to buy to get started in my sport"})
     print(response)
     ```
 
-    在这里，**verbose**设置为**True**，这样我们就可以看到 LLM 的输出。我们会看到对话历史被包含在提示中。如果我们重启 Jupyter Notebook 内核并再次运行代码，对话应该会被持久化。
+    在这里，`verbose`设置为`True`，这样我们就可以看到 LLM 的输出。我们会看到对话历史被包含在提示中。如果我们重启 Jupyter Notebook 内核并再次运行代码，对话应该会被持久化。
 
-小贴士
+**小贴士**
 
-如果你想要查看存储在你的 Chroma 向量存储中的文档及其嵌入，你可以通过运行**print(vector_store._collection.get(include=['embeddings']))**来输出整个集合。
+如果你想要查看存储在你的 Chroma 向量存储中的文档及其嵌入，你可以通过运行`print(vector_store._collection.get(include=['embeddings']))`来输出整个集合。
 
-你也可以尝试运行自己的相似度搜索：**similar_documents = vector_store.similarity_search(query="your** **question", k=1)**。
+你也可以尝试运行自己的相似度搜索：`similar_documents = vector_store.similarity_search(query="your question", k=1)`。
 
 # 摘要
 
@@ -4422,19 +4412,19 @@ response = conversation_with_summary.predict(input = "What's my second favourite
 
 +   *迷失在中间：语言模型如何使用长上下文*，作者 F. Liu：[`arxiv.org/abs/2307.03172`](https://arxiv.org/abs/2307.03172)
 
-+   *记忆银行：通过长期* *记忆* *增强大型语言模型*：[`ar5iv.labs.arxiv.org/html/2305.10250`](https://ar5iv.labs.arxiv.org/html/2305.10250)
++   *记忆银行：通过长期记忆增强大型语言模型*：[`ar5iv.labs.arxiv.org/html/2305.10250`](https://ar5iv.labs.arxiv.org/html/2305.10250)
 
 +   *艾宾浩斯的遗忘曲线*：[`www.mindtools.com/a9wjrjw/ebbinghauss-forgetting-curve`](https://www.mindtools.com/a9wjrjw/ebbinghauss-forgetting-curve)
 
-    *虚拟上下文管理* *实现*：[`memgpt.ai/`](https://memgpt.ai/)
+    *虚拟上下文管理实现*：[`memgpt.ai/`](https://memgpt.ai/)
 
-+   *LangChain* *代理*：[`python.langchain.com/docs/modules/agents/`](https://python.langchain.com/docs/modules/agents/)
++   *LangChain代理*：[`python.langchain.com/docs/modules/agents/`](https://python.langchain.com/docs/modules/agents/)
 
-    *LangChain* *工具*：[`python.langchain.com/docs/integrations/tools/`](https://python.langchain.com/docs/integrations/tools/)
+    *LangChain工具*：[`python.langchain.com/docs/integrations/tools/`](https://python.langchain.com/docs/integrations/tools/)
 
 # 第三部分：构建和增强 ChatGPT 应用
 
-在本部分，我们将探讨**检索增强生成**（**RAG**）系统，展示如何使用向量存储作为知识库。然后，我们将结合到目前为止所涵盖的所有概念，构建和增强 ChatGPT 应用。您将进行自己的实际项目，创建一个能够处理复杂任务并提供个性化交互的聊天机器人。最后，我们将探讨对话式 AI 和**大型语言模型**（**LLMs**）的未来，讨论将 ChatGPT 应用推向生产的挑战，并考察该领域的替代技术和新兴趋势。
+在本部分，我们将探讨`检索增强生成`（`RAG`）系统，展示如何使用向量存储作为知识库。然后，我们将结合到目前为止所涵盖的所有概念，构建和增强 ChatGPT 应用。您将进行自己的实际项目，创建一个能够处理复杂任务并提供个性化交互的聊天机器人。最后，我们将探讨对话式 AI 和`大型语言模型`（`LLMs`）的未来，讨论将 ChatGPT 应用推向生产的挑战，并考察该领域的替代技术和新兴趋势。
 
 本部分包含以下章节：
 
@@ -4448,7 +4438,7 @@ response = conversation_with_summary.predict(input = "What's my second favourite
 
 # 向量存储作为检索增强生成中的知识库
 
-**检索增强生成**（**RAG**）无疑是自 ChatGPT 爆发以来 LLM 最常见的用例。在本章中，我们将探讨创建 RAG 系统涉及的关键步骤和概念。一旦您理解了每个步骤所涉及的内容，我们将探讨如何使用 LangChain 执行这些过程和技术。进一步来说，我们将通过一个真实世界的示例来构建我们自己的 RAG 系统。
+`检索增强生成`（`RAG`）无疑是自 ChatGPT 爆发以来 LLM 最常见的用例。在本章中，我们将探讨创建 RAG 系统涉及的关键步骤和概念。一旦您理解了每个步骤所涉及的内容，我们将探讨如何使用 LangChain 执行这些过程和技术。进一步来说，我们将通过一个真实世界的示例来构建我们自己的 RAG 系统。
 
 本章旨在介绍 RAG 的核心概念，以便您有一个坚实的基础来掌握它。
 
@@ -4498,6 +4488,8 @@ LLM 受限于其训练数据中的世界知识，因此 ChatGPT 不了解最近�
 
 ## 定义你的 RAG 数据源
 
+
+
 对于我们的第一步，我们必须识别和选择知识数据来源。这可能包括在线数据库、特定网站或针对系统需求定制的数据存储库。我们的来源可能以不同类型的文件格式存在，例如原始 HTML、PDF、PowerPoint、Word 文档或整个网站——这完全取决于你的用例。
 
 为了获得最佳结果，你需要在开始分块过程和其他下游任务之前预处理你的数据，以确保最佳质量。
@@ -4518,13 +4510,10 @@ LLM 受限于其训练数据中的世界知识，因此 ChatGPT 不了解最近�
 
 您的数据集可能包含许多文档和字符，因此索引数据的第一步是通过文本分割将其缩小到合理的尺寸。我们这样做有几个原因：
 
-+   为了通过提高嵌入的准确性来增强后续处理的成果相关性。
-
-+   为了支持较小的上下文窗口，这是嵌入模型通常支持的。
-
-+   因此，我们可以通过将较大的文本来源缩小到更小、更集中的片段来提供更准确和具体的信息。
-
-+   为了减少我们将要传递给 LLM 的上下文知识量。这有助于保持相关性，影响响应质量，并降低成本。它还允许我们使用更大的文档。
++ 为了通过提高嵌入的准确性来增强后续处理的成果相关性。
++ 为了支持较小的上下文窗口，这是嵌入模型通常支持的。
++ 因此，我们可以通过将较大的文本来源缩小到更小、更集中的片段来提供更准确和具体的信息。
++ 为了减少我们将要传递给 LLM 的上下文知识量。这有助于保持相关性，影响响应质量，并降低成本。它还允许我们使用更大的文档。
 
 当您对文本数据进行分块时，文本的较大部分会被分割成更小的块，例如章节、句子、短语、分隔符，甚至单词。通过有效的分块策略，我们的目标是把大量内容分解成有意义的片段，这样我们就可以用它来准确回答用户的查询。以下图展示了分块策略的不同元素：
 
@@ -4534,21 +4523,15 @@ LLM 受限于其训练数据中的世界知识，因此 ChatGPT 不了解最近�
 
 然而，分块并不是一个一刀切解决方案。设计一个有效的策略需要仔细考虑您要分块的内容以及您应用程序的使用场景。让我们更仔细地看看这些元素：
 
-+   **块大小**：将其视为您 LLM 的“一口大小”。较小的块（句子、短语）提供了细粒度控制，但可能导致信息丢失和上下文碎片化。相反，较大的块（段落、章节）保持了上下文，但可能会超出 LLM 的容量。找到最佳平衡点取决于以下因素：
++ **块大小**：将其视为您 LLM 的“一口大小”。较小的块（句子、短语）提供了细粒度控制，但可能导致信息丢失和上下文碎片化。相反，较大的块（段落、章节）保持了上下文，但可能会超出 LLM 的容量。找到最佳平衡点取决于以下因素：
+  + **LLM 能力**：不同的嵌入模型有不同的处理能力。请参考文档以获取推荐的上下文大小。别忘了，当块被检索时，我们还需要将这些添加到我们的上下文中，因此我们还需要考虑 LLM 上下文限制。请注意，如果您使用的是带有 32k 内容窗口的 GPT-4，这就不成问题了。
+  + **任务复杂度**：您打算使用什么类型的内容？是较长的文档，如文章，还是较短的，如聊天记录？简单的任务，如情感分析，可能可以处理较大的块，而细微的任务，如摘要，则从较小的块中受益。
+  + **期望的细节程度**：您需要广泛的概述还是深入的研究？您希望支持哪些类型的问题？相应地调整块的大小。
 
-    +   **LLM 能力**：不同的嵌入模型有不同的处理能力。请参考文档以获取推荐的上下文大小。别忘了，当块被检索时，我们还需要将这些添加到我们的上下文中，因此我们还需要考虑 LLM 上下文限制。请注意，如果您使用的是带有 32k 内容窗口的 GPT-4，这就不成问题了。
-
-    +   **任务复杂度**：您打算使用什么类型的内容？是较长的文档，如文章，还是较短的，如聊天记录？简单的任务，如情感分析，可能可以处理较大的块，而细微的任务，如摘要，则从较小的块中受益。
-
-    +   **期望的细节程度**：您需要广泛的概述还是深入的研究？您希望支持哪些类型的问题？相应地调整块的大小。
-
-+   **块分割方法**：您如何切割文本很重要。流行的方法有不同的优点和缺点，所以我鼓励您尝试不同的方法，看看您能实现什么样的结果。LangChain 支持所有这些方法的不同库。以下是一些流行的方法：
-
-    +   **固定大小的块分割**：简单且高效，但存在破坏句子和丢失上下文的风险。我们在本书的例子中最常使用固定大小的块分割。
-
-    +   **基于句子的块分割**：内容感知的块分割允许您将文本分割成单独的句子。
-
-    +   **递归块分割**：这个块分割过程通过使用不同的标准迭代地将文本分割成更小的部分，直到达到相似但并非完全相同的块大小，从而允许结构灵活性。
++ **块分割方法**：您如何切割文本很重要。流行的方法有不同的优点和缺点，所以我鼓励您尝试不同的方法，看看您能实现什么样的结果。LangChain 支持所有这些方法的不同库。以下是一些流行的方法：
+  + **固定大小的块分割**：简单且高效，但存在破坏句子和丢失上下文的风险。我们在本书的例子中最常使用固定大小的块分割。
+  + **基于句子的块分割**：内容感知的块分割允许您将文本分割成单独的句子。
+  + **递归块分割**：这个块分割过程通过使用不同的标准迭代地将文本分割成更小的部分，直到达到相似但并非完全相同的块大小，从而允许结构灵活性。
 
 记住，最佳的块分割策略是针对您的 LLM、任务和期望结果独特的。尝试不同的方法，监控性能，并调整您的策略以充分发挥 LLM 交互的潜力。
 
@@ -4558,15 +4541,11 @@ LLM 受限于其训练数据中的世界知识，因此 ChatGPT 不了解最近�
 
 在机器学习和自然语言处理领域，**向量**和**嵌入**这两个术语密切相关，但它们指的是不同的概念。首先，让我们看看什么是向量：
 
-+   **什么是向量？**：向量是在由维度定义的空间中数据的数学表示。它本质上是一个浮点数数组。类似于将物品打包进手提箱，我们将数据的各种属性，如高度、重量、颜色或词频，存储在这个列表中。这使得我们可以将复杂的信息输入仅理解数字的机器学习算法。这使计算变得高效，允许算法有效地处理大量现实世界的数据。
-
-+   **不同类型的向量**：有不同类型，例如特征向量和嵌入（我们感兴趣的 RAG 中的向量类型）。
-
-+   **它们代表不同的事物**：向量可以表示各种数据类型，从简单的数值特征（如图像像素值）到复杂的概念，如词语含义或文档主题。
-
-+   **赋予意义编码**：向量值并非随机；它们承载着意义！例如，在词嵌入中，向量空间中词语之间的距离反映了它们的语义相似度。
-
-+   **从输入到输出**：向量可以表示算法输入的数据和其输出预测。例如，一个向量（稍后会更详细地介绍）可能输入一些文本作为向量，并输出一个表示最接近问题的答案的向量。
++ **什么是向量？**：向量是在由维度定义的空间中数据的数学表示。它本质上是一个浮点数数组。类似于将物品打包进手提箱，我们将数据的各种属性，如高度、重量、颜色或词频，存储在这个列表中。这使得我们可以将复杂的信息输入仅理解数字的机器学习算法。这使计算变得高效，允许算法有效地处理大量现实世界的数据。
++ **不同类型的向量**：有不同类型，例如特征向量和嵌入（我们感兴趣的 RAG 中的向量类型）。
++ **它们代表不同的事物**：向量可以表示各种数据类型，从简单的数值特征（如图像像素值）到复杂的概念，如词语含义或文档主题。
++ **赋予意义编码**：向量值并非随机；它们承载着意义！例如，在词嵌入中，向量空间中词语之间的距离反映了它们的语义相似度。
++ **从输入到输出**：向量可以表示算法输入的数据和其输出预测。例如，一个向量（稍后会更详细地介绍）可能输入一些文本作为向量，并输出一个表示最接近问题的答案的向量。
 
 #### 词语嵌入解释 – 从文本到有意义的数字
 
@@ -4576,13 +4555,10 @@ LLM 受限于其训练数据中的世界知识，因此 ChatGPT 不了解最近�
 
 让我们想象我们正在为句子“*我喜欢吃蛋糕*”和“*我对烘焙感兴趣*”创建嵌入，每个句子使用一个五维向量。请注意，现实世界的嵌入要大得多：
 
-+   句子：“*我喜欢* *吃蛋糕*：”
-
-    +   **嵌入**：**[0.45, -0.2, 0.33, 0.1, -0.4]**
-
-+   句子：“*我对* *烘焙* *感兴趣*：”
-
-    +   **嵌入**：**[0.4, -0.15, 0.35, 0.05, -0.3]**
++ 句子：“*我喜欢* *吃蛋糕*：”
+  + **嵌入**：**[0.45, -0.2, 0.33, 0.1, -0.4]**
++ 句子：“*我对* *烘焙* *感兴趣*：”
+  + **嵌入**：**[0.4, -0.15, 0.35, 0.05, -0.3]**
 
 在这个假设的例子中，每个向量在五维空间中代表整个句子的意义。维度是抽象的，不能直接解释，但它们以这样的方式组织，使得具有相似意义的句子在这个多维空间中更接近。
 
@@ -4608,12 +4584,12 @@ OpenAI 的文本嵌入模型一直是最受欢迎的之一，其中**text-embedd
 
 ```py
 curl https://api.openai.com/v1/embeddings \
-  -H "C OpenAI content-Type: application/json" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -d '{
-    "input": ["I like eating cake"," I'm interested in baking"],
-    "model": "text-embedding-3-small"
-  }'
+  -H "C OpenAI content-Type: application/json" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -d '{
+    "input": ["I like eating cake"," I'm interested in baking"],
+    "model": "text-embedding-3-small"
+  }'
 ```
 
 或者，LangChain 提供了一个简单的**OpenAIEmbeddings**包装类，用于使用 OpenAI API 创建嵌入。以下是一个简单的示例：
@@ -4623,7 +4599,7 @@ import ...
 os.environ['OPENAI_API_KEY'] = 'KEY'
 embeddingsService = OpenAIEmbeddings()
 embeddings = embeddingsService.embed_documents(["I like eating cake",
-    " I'm interested in baking"])
+    " I'm interested in baking"])
 ```
 
 通常，没有必要直接使用嵌入创建服务。许多向量存储提供了同时嵌入和存储文档的简化方法。我们将通过检查 ChromaDB 中的过程来展示这一点。现在我们已经涵盖了向量和嵌入，我们可以继续进行 RAG 过程的下一步：使用向量存储存储和搜索我们的嵌入。
@@ -4642,11 +4618,9 @@ embeddings = embeddingsService.embed_documents(["I like eating cake",
 
 向量数据库是专门为管理向量嵌入而构建的，因此它们提供了几个优势：
 
-+   **简单数据管理**：向量数据库提供了我们期望的数据库的所有**创建、读取、更新、删除**（**CRUD**）操作。向量数据库还提供了简单的方法来执行元数据存储和过滤，这样我们就可以使用额外的元数据过滤器进行更细粒度的查询。
-
-+   **相似度搜索**：使用向量数据库的主要优势是它允许我们根据向量中表示的意义的相似性来搜索嵌入。因此，虽然传统数据库是基于精确匹配或标准进行查询的，但我们可以使用向量数据库根据语义或上下文意义找到最相似或相关的数据。
-
-+   **可扩展性**：在大多数用例中，我们可能会处理大量向量。随着数据量的增长，向量数据库可以通过在多台机器上分配数据来实现水平扩展，确保即使在大数据集上也能保持高效性能。
++ **简单数据管理**：向量数据库提供了我们期望的数据库的所有**创建、读取、更新、删除**（**CRUD**）操作。向量数据库还提供了简单的方法来执行元数据存储和过滤，这样我们就可以使用额外的元数据过滤器进行更细粒度的查询。
++ **相似度搜索**：使用向量数据库的主要优势是它允许我们根据向量中表示的意义的相似性来搜索嵌入。因此，虽然传统数据库是基于精确匹配或标准进行查询的，但我们可以使用向量数据库根据语义或上下文意义找到最相似或相关的数据。
++ **可扩展性**：在大多数用例中，我们可能会处理大量向量。随着数据量的增长，向量数据库可以通过在多台机器上分配数据来实现水平扩展，确保即使在大数据集上也能保持高效性能。
 
 ### 向量数据库是如何工作的？
 
@@ -4660,11 +4634,9 @@ embeddings = embeddingsService.embed_documents(["I like eating cake",
 
 相似度度量是用于量化向量空间中两个向量之间相似度的数学技术。这使得数据库能够评估存储的向量与查询向量的相似度。有几种相似度度量，以下是一些突出的例子：
 
-+   **余弦相似度**：这个度量计算两个向量之间角度的余弦值，其值范围从-1 到 1。在这里，1 表示向量完全相同，0 表示正交（独立）向量，-1 表示完全相反的向量。
-
-+   **欧几里得距离**：这衡量两个向量之间的直接直线距离，从 0 延伸到无穷大。0 的值表示向量完全相同，随着值的增加，表示差异越来越大。
-
-+   **点积**：这表示两个向量大小的乘积以及它们之间角度的余弦值。正值表示向量指向同一方向，0 表示正交向量，负值表示相反方向。
++ **余弦相似度**：这个度量计算两个向量之间角度的余弦值，其值范围从-1 到 1。在这里，1 表示向量完全相同，0 表示正交（独立）向量，-1 表示完全相反的向量。
++ **欧几里得距离**：这衡量两个向量之间的直接直线距离，从 0 延伸到无穷大。0 的值表示向量完全相同，随着值的增加，表示差异越来越大。
++ **点积**：这表示两个向量大小的乘积以及它们之间角度的余弦值。正值表示向量指向同一方向，0 表示正交向量，负值表示相反方向。
 
 现在你已经了解了向量数据库的基本工作原理，下一步就是为你的项目选择正确的数据库。
 
@@ -4684,11 +4656,9 @@ embeddings = embeddingsService.embed_documents(["I like eating cake",
 
 当涉及到向量数据库时，既有开源选项，也有托管选项。让我们看看一些例子：
 
-+   ChromaDB 是可靠的开源向量数据库之一。我们已经在本书中使用过它，并且我们将将其作为本书剩余部分的首选向量数据库。Chroma 是一个开源嵌入数据库，允许您轻松管理文本文档，将文本转换为嵌入，并进行相似度搜索。是的，有 ChromaDB LangChain 包装器和检索类用于查询。其他值得提及的杰出开源向量存储包括 Qdrant 和 Weaviate。
-
-+   **Pinecone**是一个专门为解决与向量相关独特挑战而构建的托管向量数据库平台，它提供了进入生产所需的一切。
-
-+   由 Meta 提供的**Facebook AI 相似度搜索**（**FAISS**）是一个开源库，用于快速搜索相似性和聚类密集向量。它并不完全是一个向量数据库；它是一个向量索引，也称为向量库。它包含能够搜索不同大小和复杂度向量集的算法。FAISS 在 LangChain 中得到了良好的支持。
++ ChromaDB 是可靠的开源向量数据库之一。我们已经在本书中使用过它，并且我们将将其作为本书剩余部分的首选向量数据库。Chroma 是一个开源嵌入数据库，允许您轻松管理文本文档，将文本转换为嵌入，并进行相似度搜索。是的，有 ChromaDB LangChain 包装器和检索类用于查询。其他值得提及的杰出开源向量存储包括 Qdrant 和 Weaviate。
++ **Pinecone**是一个专门为解决与向量相关独特挑战而构建的托管向量数据库平台，它提供了进入生产所需的一切。
++ 由 Meta 提供的**Facebook AI 相似度搜索**（**FAISS**）是一个开源库，用于快速搜索相似性和聚类密集向量。它并不完全是一个向量数据库；它是一个向量索引，也称为向量库。它包含能够搜索不同大小和复杂度向量集的算法。FAISS 在 LangChain 中得到了良好的支持。
 
 这些只是可用的向量数据库选项中的一部分。我强烈建议进行彻底的研究，以确定最适合你项目的选择。此外，考虑探索 LangChain 集成中特色展示的向量提供商，以获得更全面的理解。
 
@@ -4710,22 +4680,24 @@ LangChain 提供了执行我们概述的所有步骤的功能。因此，让我�
 
 LangChain 文档加载器旨在轻松地从不同来源获取文档，作为数据检索过程的初始步骤。LangChain 提供了超过 100 种不同的文档加载器，可以满足各种数据源的需求，例如私有云存储、公共网站，甚至是特定的文档格式，如**HTML**、**CSV**、**PDF**、**JSON**和代码文件。
 
+
+
 你需要的文档加载器将取决于你的用例和需求。在可用的选项中，你可以将来自几乎任何来源的数据集成到你的 ChatGPT 应用中，无论是来自网站或云存储（如 Google Drive）的非结构化公共或私有数据，还是来自许多不同数据库类型或数据存储提供商的更结构化信息。
 
 除了它们的通用性之外，LangChain 中的文档加载器还设计得易于使用。它们提供直观的接口，允许开发者快速设置并开始使用最小配置检索文档。这种简单性加速了开发过程，尤其是在你创建概念验证以尝试不同的数据源时。希望这能给你更多时间专注于应用程序更复杂的功能。
 
-让我们来看一个文档加载器的简单例子。记住，我们想要回答关于纽约的问题，因此我们的数据集需要满足这些要求。维基百科是一个提供最新信息的优秀来源，所以这个例子中它就足够了。让我们看看如何使用**WebBaseLoader**，一个**HTML**文档加载器，从维基百科中提取一些信息作为我们数据集的基础：
+让我们来看一个文档加载器的简单例子。记住，我们想要回答关于纽约的问题，因此我们的数据集需要满足这些要求。维基百科是一个提供最新信息的优秀来源，所以这个例子中它就足够了。让我们看看如何使用`WebBaseLoader`，一个`HTML`文档加载器，从维基百科中提取一些信息作为我们数据集的基础：
 
 ```py
 from langchain_community.document_loaders import WebBaseLoader
 loader = WebBaseLoader(
-    ["https://en.wikipedia.org/wiki/New_York_City#Economy"])
+    ["https://en.wikipedia.org/wiki/New_York_City#Economy"])
 docs = loader.load()
 print(len(docs))
 print(docs)
 ```
 
-打印出**docs**变量应该会得到类似以下的结果，其中**page_content**是我们将要使用的数据文本：
+打印出`docs`变量应该会得到类似以下的结果，其中`page_content`是我们将要使用的数据文本：
 
 ```py
 [Document(page_content='\n\n\n\nNew York City – Wikipedia
@@ -4733,18 +4705,18 @@ print(docs)
  metadata={'source': 'https://en.wikipedia.org/wiki/New_York_City#Economy', 'title': 'New York City - Wikipedia', 'language': 'en'})]
 ```
 
-考虑到我们所拥有的非结构化 HTML 数据，也可能值得考虑使用**documentTransformer**来清理我们的 HTML 到纯文本，例如使用**AsyncHtmlLoader**。
+考虑到我们所拥有的非结构化 HTML 数据，也可能值得考虑使用`documentTransformer`来清理我们的 HTML 到纯文本，例如使用`AsyncHtmlLoader`。
 
 许多其他 LangChain 文档加载选项是为特定用例专门构建的，因此始终值得检查 Python 或 TypeScript 中可用的选项。
 
-对于我们的示例，我们将使用**WikipediaLoader**，这是我们在这章中之前使用过的。请注意，我将**load_max_docs**保持得较低，以适应这个示例：
+对于我们的示例，我们将使用`WikipediaLoader`，这是我们在这章中之前使用过的。请注意，我将`load_max_docs`保持得较低，以适应这个示例：
 
 ```py
 docs = WikipediaLoader(query="New York economy",
-    load_max_docs=5).load()
+    load_max_docs=5).load()
 ```
 
-使用这个方法的优点是，我们现在有了来自多个维基百科页面的数据。**WikipediaLoader**的结果应该看起来相当不错，列出的文档结构与**WebBaseLoader**的结果相似。
+使用这个方法的优点是，我们现在有了来自多个维基百科页面的数据。`WikipediaLoader`的结果应该看起来相当不错，列出的文档结构与`WebBaseLoader`的结果相似。
 
 现在我们有了我们的数据集，下一步是对其进行索引。
 
@@ -4760,73 +4732,73 @@ LangChain 的文本拆分算法旨在灵活高效，确保在优化检索的同�
 
 一个理解不同块分割策略并评估文本块分割结果的绝佳工具是[`chunkviz.up.railway.app`](https://chunkviz.up.railway.app)。这是一个查看基于 LangChain 工具和不同参数（如块大小和重叠）如何分割文本的绝妙方式。
 
-对于这个用例，我们将使用**RecursiveCharacterTextSplitter**来分割我们的文本。**RecursiveCharacterTextSplitter**工具旨在高效地将文本分割成可管理的片段。它寻找预定义的分隔符字符，如换行符、空格和空字符串。结果应该是分割成段落、句子和单词的文本块，其中文本片段保留了相关文本片段的意义。该工具动态地将文本分割成块，以字符计数为目标大小。一旦一个块达到这个预定的尺寸，它就被标记为输出段。为了确保这些段之间的连续性和上下文保持一致，相邻的块具有可配置的重叠程度。
+对于这个用例，我们将使用`RecursiveCharacterTextSplitter`来分割我们的文本。`RecursiveCharacterTextSplitter`工具旨在高效地将文本分割成可管理的片段。它寻找预定义的分隔符字符，如换行符、空格和空字符串。结果应该是分割成段落、句子和单词的文本块，其中文本片段保留了相关文本片段的意义。该工具动态地将文本分割成块，以字符计数为目标大小。一旦一个块达到这个预定的尺寸，它就被标记为输出段。为了确保这些段之间的连续性和上下文保持一致，相邻的块具有可配置的重叠程度。
 
 它的参数完全可定制，提供灵活性以适应各种文本类型和应用需求。
 
 这是一个将大量文本分解成更小、语义上有意义的单元的好方法。
 
-这里是我们的示例代码，它使用了**RecursiveCharacterTextSplitter**。这适用于通用文本：
+这里是我们的示例代码，它使用了`RecursiveCharacterTextSplitter`。这适用于通用文本：
 
 ```py
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=500, chunk_overlap=100)
+    chunk_size=500, chunk_overlap=100)
 split_documents = text_splitter.split_documents(docs)
 print(len(split_documents))
 ```
 
-我们可以创建我们的**RecursiveCharacterTextSplitter**类，并包含我们希望控制的属性，包括**chunk_size**，这确保了处理的可管理大小，以及**chunk_overlap**，它允许块之间有字符重叠，保持上下文连续性。如果你更改块大小，你将能够创建一个包含更多条目的文档列表。你可以通过运行以下命令查看其中一个分割文档：
+我们可以创建我们的`RecursiveCharacterTextSplitter`类，并包含我们希望控制的属性，包括`chunk_size`，这确保了处理的可管理大小，以及`chunk_overlap`，它允许块之间有字符重叠，保持上下文连续性。如果你更改块大小，你将能够创建一个包含更多条目的文档列表。你可以通过运行以下命令查看其中一个分割文档：
 
 ```py
 print(documents[5])
 ```
 
-使用**RecursiveCharacterTextSplitter**，我们将大量的文本内容分解成更小、更有意义的单元。这为我们的数据进一步处理和分析做好了准备。现在我们已经探讨了文本分割，让我们深入了解如何使用我们的块来创建嵌入：
+使用`RecursiveCharacterTextSplitter`，我们将大量的文本内容分解成更小、更有意义的单元。这为我们的数据进一步处理和分析做好了准备。现在我们已经探讨了文本分割，让我们深入了解如何使用我们的块来创建嵌入：
 
 ## 创建和存储文本嵌入
 
 现在我们有了可管理的数据块，是时候从这些块中创建嵌入并将它们存储在我们的向量数据库中了。在这个例子中，我们将使用 ChromaDB 作为我们的向量存储。
 
-这里，我们将从**langchain_openai**和**langchain.vectorstores**库中创建嵌入，这些库允许我们调用 OpenAI 嵌入服务并将它们存储在 ChromaDB 中。按照以下步骤操作：
+这里，我们将从`langchain_openai`和`langchain.vectorstores`库中创建嵌入，这些库允许我们调用 OpenAI 嵌入服务并将它们存储在 ChromaDB 中。按照以下步骤操作：
 
-1.  首先，我们必须使用我们的特定模型**text-embedding-3-small**初始化**OpenAIEmbeddings**类的一个实例：
+1.  首先，我们必须使用我们的特定模型`text-embedding-3-small`初始化`OpenAIEmbeddings`类的一个实例：
 
     ```py
     from langchain_openai import OpenAIEmbeddings
     from langchain.vectorstores.chroma import Chroma
     embeddings_model = OpenAIEmbeddings(
-        model=" text-embedding-3-small")
+        model=" text-embedding-3-small")
     ```
 
-1.  **docs_vectorstore = Chroma(...)**这一行创建了一个 Chroma 类的实例，用于存储文档向量。以下参数被提供给 Chroma：
+2.  `docs_vectorstore = Chroma(...)`这一行创建了一个 Chroma 类的实例，用于存储文档向量。以下参数被提供给 Chroma：
 
-    +   **collection_name="chapter7db_documents_store"**：这指定了 Chroma 中存储文档向量的集合名称。把它想象成在数据库中命名一个表，你的数据将保存在那里。
+    +   `collection_name="chapter7db_documents_store"`：这指定了 Chroma 中存储文档向量的集合名称。把它想象成在数据库中命名一个表，你的数据将保存在那里。
 
-    +   **embedding_function=embeddings_model**：在这里，之前创建的**embeddings_model**作为嵌入函数被传递。这告诉 Chroma 在存储文档之前使用**OpenAIEmbeddings**实例来生成嵌入。本质上，每当文档被添加到 Chroma 时，它将通过这个嵌入模型转换为向量。
+    +   `embedding_function=embeddings_model`：在这里，之前创建的`embeddings_model`作为嵌入函数被传递。这告诉 Chroma 在存储文档之前使用`OpenAIEmbeddings`实例来生成嵌入。本质上，每当文档被添加到 Chroma 时，它将通过这个嵌入模型转换为向量。
 
-    +   **persist_directory="chapter7db"**：此参数指定 Chroma 将持久化存储其数据的目录。这允许向量存储在程序运行之间保持其状态。在我们的情况下，它将是运行我们的 Jupyter Notebook 的文件夹：
+    +   `persist_directory="chapter7db"`：此参数指定 Chroma 将持久化存储其数据的目录。这允许向量存储在程序运行之间保持其状态。在我们的情况下，它将是运行我们的 Jupyter Notebook 的文件夹：
 
         ```py
         documents_vectorstore = Chroma(
-            collection_name="docs_store",
-            embedding_function=embeddings_model,
-            persist_directory="chapter7db",
+            collection_name="docs_store",
+            embedding_function=embeddings_model,
+            persist_directory="chapter7db",
         )
         ```
 
-1.  然后，我们可以通过调用**add_documents()**将之前分割的文档传递进来。之后，我们可以通过在 Chroma 实例上调用**persist()**来持久化所有内容：
+3.  然后，我们可以通过调用`add_documents()`将之前分割的文档传递进来。之后，我们可以通过在 Chroma 实例上调用`persist()`来持久化所有内容：
 
     ```py
     chroma_document_store.add_documents(split_documents)
     chroma_document_store.persist()
     ```
 
-1.  现在，我们可以进行搜索以查看是否得到任何结果。我们将通过在 Chroma 实例上执行相似性搜索，调用 **similarity_search** 并使用我们的文本查询来完成此操作。尝试一个与纽约经济相关的问题：
+4.  现在，我们可以进行搜索以查看是否得到任何结果。我们将通过在 Chroma 实例上执行相似性搜索，调用`similarity_search`并使用我们的文本查询来完成此操作。尝试一个与纽约经济相关的问题：
 
     ```py
     similar_documents = chroma_document_store.similarity_search(
-        query="what was the gross state product in 2022")
+        query="what was the gross state product in 2022")
     print(similar_documents)
     ```
 
@@ -4836,13 +4808,13 @@ print(documents[5])
 
 现在我们有了我们的 Chroma 文档存储返回的结果，让我们学习如何使用 LangChain 将所有我们的 RAG 元素整合在一起，以便我们可以创建一个能够根据我们文档中的信息回答问题的系统：
 
-1.  我们首先从 **langchain_openai** 和 **langchain_core** 库中导入必要的类，以及我们需要登录 LangSmith 的变量。然后，我们需要创建一个 **ChatOpenAI** 类的实例，以便我们可以利用 GPT-4 生成我们的答案：
+1.  我们首先从`langchain_openai`和`langchain_core`库中导入必要的类，以及我们需要登录 LangSmith 的变量。然后，我们需要创建一个`ChatOpenAI`类的实例，以便我们可以利用 GPT-4 生成我们的答案：
 
     ```py
     from langchain_openai import ChatOpenAI
     from langchain_core.prompts import ChatPromptTemplate
     from langchain_core.runnables import (
-        RunnableParallel, RunnablePassthrough)
+        RunnableParallel, RunnablePassthrough)
     os.environ['LANGCHAIN_API_KEY'] = ''
     os.environ['LANGCHAIN_PROJECT'] = "book-chapter-7"
     os.environ['LANGCHAIN_TRACING_V2'] = "true"
@@ -4851,18 +4823,18 @@ print(documents[5])
     llm = ChatOpenAI(model="gpt-4", temperature=0.0)
     ```
 
-    将温度设置为 **0.0** 使模型的响应确定性，这对于一致的 QA 性能通常是所希望的。
+    将温度设置为`0.0`使模型的响应确定性，这对于一致的 QA 性能通常是所希望的。
 
-1.  现在我们已经设置了 Chroma 文档存储，我们可以初始化一个检索器来根据我们的查询检索相关文档：
+2.  现在我们已经设置了 Chroma 文档存储，我们可以初始化一个检索器来根据我们的查询检索相关文档：
 
     ```py
     retriever = chroma_document_store.as_retriever(
-        search_kwargs={"k": 5})
+        search_kwargs={"k": 5})
     ```
 
-    检索器被配置为返回与查询匹配的前 **5** 个文档。
+    检索器被配置为返回与查询匹配的前`5`个文档。
 
-1.  接下来，我们需要创建一个提示模板，告诉语言模型如何利用检索到的文档来回答问题：
+3.  接下来，我们需要创建一个提示模板，告诉语言模型如何利用检索到的文档来回答问题：
 
     ```py
     template = """
@@ -4885,40 +4857,40 @@ print(documents[5])
 
 图 7.4 – 传递给 LLM 的提示
 
-1.  接下来，实现一个函数来格式化检索到的文档，以便它们可以包含在提示中：
+4.  接下来，实现一个函数来格式化检索到的文档，以便它们可以包含在提示中：
 
     ```py
     def format_chroma_docs(chroma_docs) -> str:
-        return "\n".join(
-            f"Content: {doc.page_content}\nSource: {doc.metadata['source']}" for doc in chroma_docs
-        )
+        return "\n".join(
+            f"Content: {doc.page_content}\nSource: {doc.metadata['source']}" for doc in chroma_docs
+        )
     ```
 
     当这些文档包含在我们的提示中时，我们将使用此函数将文档内容来源组织成可读的格式。
 
-1.  现在，我们必须使用 LCEL 创建我们的问答管道。这种设置允许我们直接对检索到的文档应用格式，并简化了进入提示生成和答案生成阶段的流程：
+5.  现在，我们必须使用 LCEL 创建我们的问答管道。这种设置允许我们直接对检索到的文档应用格式，并简化了进入提示生成和答案生成阶段的流程：
 
     ```py
     rag_chain_from_docs = (
-        {"chroma_documents": retriever | format_docs,
-            "question": RunnablePassthrough()}
-        | prompt
-        | llm
-        | StrOutputParser()
+        {"chroma_documents": retriever | format_docs,
+            "question": RunnablePassthrough()}
+        | prompt
+        | llm
+        | StrOutputParser()
     )
     ```
 
     下面是这个管道的每个部分所做的工作：
 
-    1.  使用 **RunnablePassthrough** 和文档检索进行处理：**{"chroma_documents": retriever | format_docs, "question": RunnablePassthrough()}**：这个字典设置了两个并行流。对于 **chroma_documents**，文档通过 **retriever** 检索，然后立即使用 **format_docs** 格式化。对于 **question**，使用 **RunnablePassthrough()** 简单地传递问题而不进行任何修改。这种方法有效地为下一步准备了格式化文档和问题。
+    1.  使用`RunnablePassthrough`和文档检索进行处理：`{"chroma_documents": retriever | format_docs, "question": RunnablePassthrough()}`：这个字典设置了两个并行流。对于`chroma_documents`，文档通过`retriever`检索，然后立即使用`format_docs`格式化。对于`question`，使用`RunnablePassthrough()`简单地传递问题而不进行任何修改。这种方法有效地为下一步准备了格式化文档和问题。
 
-    1.  提示应用：**| prompt**：处理过的信息（问题和格式化文档）随后被导入提示。这一步利用 **ChatPromptTemplate** 将问题与格式化文档根据预定义的模板结合起来，为 LLM 生成答案做好准备。
+    2.  提示应用：`| prompt`：处理过的信息（问题和格式化文档）随后被导入提示。这一步利用`ChatPromptTemplate`将问题与格式化文档根据预定义的模板结合起来，为 LLM 生成答案做好准备。
 
-    1.  语言模型生成：**llm**：在这里，将前一步的合并输入喂入之前初始化的语言模型（GPT-4）。模型根据提示生成响应，有效地通过从检索到的文档中提取的信息来回答问题。
+    3.  语言模型生成：`llm`：在这里，将前一步的合并输入喂入之前初始化的语言模型（GPT-4）。模型根据提示生成响应，有效地通过从检索到的文档中提取的信息来回答问题。
 
-    1.  输出解析：**| StrOutputParser()**：最后，语言模型的输出通过**StrOutputParser()**解析为字符串格式。这一步确保了最终的答案易于阅读且格式正确。
+    4.  输出解析：`| StrOutputParser()`：最后，语言模型的输出通过`StrOutputParser()`解析为字符串格式。这一步确保了最终的答案易于阅读且格式正确。
 
-1.  最后，我们可以用一个问题和打印答案来调用管道：
+6.  最后，我们可以用一个问题和打印答案来调用管道：
 
     ```py
     question = "what stock exchanges are located in the big apple"
@@ -4927,35 +4899,41 @@ print(documents[5])
 
     这个搜索应该返回以下类似的内容，包括答案和来源：
 
-    ```py
-    The stock exchanges located in New York City, often referred to as the "Big Apple", are the New York Stock Exchange and Nasdaq. These are the world\'s two largest stock exchanges by market capitalization of their listed companies. \n\nSOURCES: \n- https://en.wikipedia.org/wiki/New_York_City\n- https://en.wikipedia.org/wiki/Economy_of_New_York_City'
-    ```
+
+
+```py
+The stock exchanges located in New York City, often referred to as the "Big Apple", are the New York Stock Exchange and Nasdaq. These are the world's two largest stock exchanges by market capitalization of their listed companies. 
+
+SOURCES: 
+- https://en.wikipedia.org/wiki/New_York_City
+- https://en.wikipedia.org/wiki/Economy_of_New_York_City
+```
 
 通过遵循这些步骤，你已经构建了一个能够用来自维基百科的最新信息回答关于纽约经济问题的 RAG 系统。尝试一些其他问题，看看 FAQ 的表现如何。
 
-记住，查看 LangSmith 中的调试输出是有用的，这样你可以看到 LangChain 的每个步骤中发生了什么。在下面的屏幕截图中，我们深入到了 LangSmith 提示模板输出，以便我们可以看到我们检索并传递给 LLM 提示的文档：
+记住，查看 `LangSmith` 中的调试输出是有用的，这样你可以看到 `LangChain` 的每个步骤中发生了什么。在下面的屏幕截图中，我们深入到了 `LangSmith` 提示模板输出，以便我们可以看到我们检索并传递给 LLM 提示的文档：
 
 ![图 7.5 – 使用 LangSmith 查看内部运作情况](img/chatgpt-for-conversational-ai-and-chatbots-B21100_07_5.jpg)
 
 图 7.5 – 使用 LangSmith 查看内部运作情况
 
-首先，我们根据我们的主题标准从维基百科加载了我们的文档，对这些数据进行分块，并创建了存储在我们的向量存储中的嵌入。然后，我们定义了一个检索器来查询我们的存储库，将文档搜索结果传递给 LLM 提示，并将其交给我们的 LLM 以获取对问题的准确响应，同时列出来源并防止幻觉。这是通过在 LCEL 中定义的 LangChain 实现的。
+首先，我们根据我们的主题标准从维基百科加载了我们的文档，对这些数据进行分块，并创建了存储在我们的向量存储中的嵌入。然后，我们定义了一个检索器来查询我们的存储库，将文档搜索结果传递给 LLM 提示，并将其交给我们的 LLM 以获取对问题的准确响应，同时列出来源并防止幻觉。这是通过在 `LCEL` 中定义的 `LangChain` 实现的。
 
-# 摘要
+## 摘要
 
-在本章中，我们探讨了 RAG 系统是什么以及为什么我们需要它们。然后，我们详细介绍了创建 RAG 系统必须遵循的步骤。到这一点，你应该知道如何使用分块选择和预处理数据，以及什么是向量和嵌入以及如何使用专用模型创建它们，以便你可以将它们存储在用于存储向量的特定类型的数据库中。最后，我们创建了一个 RAG 系统，通过一个真实世界的例子逐步完成每个步骤，最后使用 LangChain 将它们全部整合在一起。
+在本章中，我们探讨了 RAG 系统是什么以及为什么我们需要它们。然后，我们详细介绍了创建 RAG 系统必须遵循的步骤。到这一点，你应该知道如何使用分块选择和预处理数据，以及什么是向量和嵌入以及如何使用专用模型创建它们，以便你可以将它们存储在用于存储向量的特定类型的数据库中。最后，我们创建了一个 RAG 系统，通过一个真实世界的例子逐步完成每个步骤，最后使用 `LangChain` 将它们全部整合在一起。
 
-在下一章中，我们将更详细地探讨一个更复杂的由 ChatGPT 驱动的、真实世界的 LangChain 应用。我们将利用前几章中的一些核心概念，以及本章中我们关于如何实现 RAG（Retrieval-Augmented Generation）所学到的东西。我们的目标是创建一个更复杂的聊天机器人，它支持记忆、RAG 以及由 LangChain 工具驱动的更多特定功能。
+在下一章中，我们将更详细地探讨一个更复杂的由 ChatGPT 驱动的、真实世界的 `LangChain` 应用。我们将利用前几章中的一些核心概念，以及本章中我们关于如何实现 RAG（Retrieval-Augmented Generation）所学到的东西。我们的目标是创建一个更复杂的聊天机器人，它支持记忆、RAG 以及由 `LangChain` 工具驱动的更多特定功能。
 
-# 进一步阅读
+## 进一步阅读
 
 以下是一份精选的资源列表，可以帮助你理解本章提供的内容：
 
-+   LangSmith: [`smith.langchain.com/`](https://smith.langchain.com/)
++   `LangSmith`: [`smith.langchain.com/`](https://smith.langchain.com/)
 
 +   嵌入模型：[`python.langchain.com/docs/integrations/text_embedding`](https://python.langchain.com/docs/integrations/text_embedding) 和 [`platform.openai.com/docs/guides/embeddings/embedding-models`](https://platform.openai.com/docs/guides/embeddings/embedding-models)
 
-+   ChromaDB: [`docs.trychroma.com/`](https://docs.trychroma.com/)
++   `ChromaDB`: [`docs.trychroma.com/`](https://docs.trychroma.com/)
 
 +   非结构化：[`docs.unstructured.io/welcome`](https://docs.unstructured.io/welcome)
 
@@ -4963,7 +4941,7 @@ print(documents[5])
 
 # 创建您的 LangChain 聊天机器人示例
 
-在本章中，我们将结合前几章的关键概念，将其应用于一个实际项目。到目前为止，我们已经涵盖了大量的内容，从对话人工智能基础和提示工程到利用 LangChain 创建 RAG 系统。现在，我们准备通过构建一个 ChatGPT 驱动的聊天机器人来应用这些知识。
+在本章中，我们将结合前几章的关键概念，将其应用于一个实际项目。到目前为止，我们已经涵盖了大量的内容，从对话人工智能基础和提示工程到利用 `LangChain` 创建 RAG 系统。现在，我们准备通过构建一个 ChatGPT 驱动的聊天机器人来应用这些知识。
 
 此项目将展示如何在实际、现实世界的对话人工智能场景中应用 ChatGPT 技术。我们的目标是创建一个自动助手，它不仅能回答关于我们自己的数据的问题，还能处理更复杂的任务并提供个性化。
 
@@ -4977,39 +4955,39 @@ print(documents[5])
 
 +   创建我们用于复杂交互的代理
 
-+   将一切整合在一起——使用 Streamlit 构建您自己的 LangChain 聊天机器人
++   将一切整合在一起——使用 `Streamlit` 构建您自己的 `LangChain` 聊天机器人
 
 让我们开始构建我们的聊天机器人，但首先，我们需要考虑我们的对话代理的使用场景和范围。
 
-# 技术要求
+## 技术要求
 
 在本章中，我们将广泛使用 ChatGPT，因此您需要注册一个免费账户。如果您还没有创建账户，请访问[`openai.com/`](https://openai.com/)，然后在页面右上角点击**开始使用**，或者访问 https://chat.openai.com。
 
 这些示例需要 Python 3.9 和一个已安装的 Jupyter 笔记本：[`jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb`](https://jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb)。
 
-我们将使用 Chroma DB 作为我们的开源向量数据库，因此建议您查看并熟悉 Chroma ([`www.trychroma.com`](https://www.trychroma.com))，尽管还有许多其他不同的向量存储提供商选项。
+我们将使用 `Chroma DB` 作为我们的开源向量数据库，因此建议您查看并熟悉 `Chroma` ([`www.trychroma.com`](https://www.trychroma.com))，尽管还有许多其他不同的向量存储提供商选项。
 
-# 确定我们的 ChatGPT 项目范围
+## 确定我们的 ChatGPT 项目范围
 
 每个人都喜欢假期，帮助旅行者通过智能对话自动化是我不太热衷的领域，因此对于我们的用例，我们将创建自己的 ChatGPT 驱动的旅行助手。
 
 到目前为止，我们必须对范围保持现实态度；一家在线旅行社可能能够执行数千种不同任务，复杂程度各异，但让我们选择一些既有趣又能够结合我们在本书中介绍的技术的方法特定的用例。
 
-## 假日助手用例
+### 假日助手用例
 
 你为一家在线旅行社工作，并被委以创建一个由大型语言模型（LLM）驱动的假日助手，旨在彻底改变旅行者选择住宿的方式。在线旅行社在住宿搜索方面往往受限，因此你的挑战是提供更个性化的细致搜索。利用包含描述、评论和其他可能的信息来源（如天气和位置）的酒店数据集，你的目标是构建一个由 ChatGPT 驱动的聊天机器人，能够引导用户找到他们理想中的酒店选择。让我们称我们的代理为艾莉探险家，并深入探讨她的角色。
 
-## 艾莉探险家的角色概述
+### 艾莉探险家的角色概述
 
 首先，让我们考虑艾莉的个性和她将提供给用户的技能。
 
-### 艾莉的个性
+#### 艾莉的个性
 
 艾莉热情、友好且知识渊博。她以积极的态度和真诚的愿望去帮助他人进行每一次互动。她的回复深思熟虑且个性化，反映了她对每个用户独特偏好和需求的了解。艾莉不仅仅是一个聊天机器人；她是一位旅行伴侣，乐于帮助用户规划旅行，像朋友一样提供建议。
 
 艾莉的互动以其热情和积极性为特点。她以对话的语气进行沟通，让复杂的旅行规划感觉像与一位知识渊博的朋友聊天。她的回复迅速、信息丰富，并且始终考虑到用户的需求和偏好。
 
-### 艾莉的技能
+#### 艾莉的技能
 
 让我们概述一下当处理用户查询时，艾莉的技能将包括哪些：
 
@@ -5023,7 +5001,7 @@ print(documents[5])
 
 现在我们已经了解了埃莉的能力，让我们看看她的对话能力以及我们想要支持的互动类型。
 
-## 埃莉的对话范围
+### 埃莉的对话范围
 
 让我们概述埃莉能够进行的对话。她有望能够进行以下类型的互动：
 
@@ -5035,133 +5013,135 @@ print(documents[5])
 
 希望我们的**概念验证**（**POC**）一旦运行正常，我们就能做出是否要制作一个具有更全面功能、包含更大酒店数据集的代理的明智决定。
 
-## 技术特性
+### 技术特性
 
 为了创建埃莉这个探索者并满足我们概述的对话范围，我们将实施以下特性：
 
 +   一个 RAG 系统来存储我们酒店描述的信息，我们可以用它来提供我们的建议
 
-+   LangChain 代理提供与外部数据源交互的工具，以获取最新信息
++   `LangChain` 代理提供与外部数据源交互的工具，以获取最新信息
 
-+   使用 LangSmith 进行性能监控，以便我们可以看到我们的助手的表现
++   使用 `LangSmith` 进行性能监控，以便我们可以看到我们的助手的表现
 
 +   一个可工作的基于网络的聊天机器人界面，我们可以查看我们的对话并与代理互动，同时跟踪正在进行的对话
 
-# 为聊天机器人准备我们的数据
+## 为聊天机器人准备我们的数据
 
 为了使我们的数据准备就绪，我们首先需要获取并处理它，使其处于最干净的状态，以便使用。
 
-## 选择我们的数据源
+### 选择我们的数据源
 
 对于这个项目，我们需要向我们的 LLM 代理提供多种不同类型的特定上下文知识，以便我们可以服务预期的问答类型：
 
 +   **酒店信息**：这将来自我们的在线旅行社酒店数据集，因此我们需要一些酒店数据来代表我们想要向用户推荐的酒店。我们将使用的数据集是[`www.kaggle.com/datasets/raj713335/tbo-hotels-dataset`](https://www.kaggle.com/datasets/raj713335/tbo-hotels-dataset)数据集的一个小子集，以提供酒店推荐。此数据集包含来自不同国家和地区的超过 1,000,000 家酒店的信息，例如它们的费用、评论、设施、位置和星级评定。数据是从各种来源收集的，如酒店网站、在线旅行社和评论平台。我们将使用此数据的一个较小版本，以降低我们的模型交互成本。
 
-+   **位置天气**：用户可能会询问特定位置的天气，因此我们将使用免费的天气 API Open-Meteo。
++   **位置天气**：用户可能会询问特定位置的天气，因此我们将使用免费的天气 API `Open-Meteo`。
 
 +   **详细位置信息**：为了提供最新的位置信息，我们将使用维基百科，这样我们就可以按位置搜索。
 
-## 准备酒店数据
+### 准备酒店数据
 
 我们将要使用的酒店数据集，**hotel-info-chapter8-001.csv**，是一个包含来自世界各地约 900 家酒店记录的**CSV**文件，以增加一些多样性。此数据包含以下列：
 
 **countryCode**、**countryName**、**cityCode**、**cityName**、**HotelCode**、**HotelName**、**HotelRating**、**Address**、**Attractions**、**Description**、**HotelFacilities**、**Map**、**PhoneNumber**、**PinCode**、**HotelWebsiteUrl**和**Reviews**
 
-这些内容都比较直观；我们最感兴趣的列是**描述**和**评论**列，因为我们打算使用这些数据作为我们 RAG 系统的依据，以帮助 Ellie 提供酒店推荐。所以，为了总结，我们需要做什么来使这些数据可供 RAG 使用？我们需要*清理数据、分块并创建嵌入，然后将数据作为嵌入存储，以便以后检索。？
+这些内容都比较直观；我们最感兴趣的列是**描述**和**评论**列，因为我们打算使用这些数据作为我们 RAG 系统的依据，以帮助 Ellie 提供酒店推荐。所以，为了总结，我们需要做什么来使这些数据可供 RAG 使用？我们需要*清理数据、分块并创建嵌入，然后将数据作为嵌入存储，以便以后检索。*
 
-### 清洗和规范化数据
+#### 清洗和规范化数据
 
 在创建嵌入之前，我们需要确保**描述**和**评论**列中的数据是干净和规范的。这涉及到移除任何 HTML。如果你查看**描述**字段，你会注意到它包含带有 HTML 标签的文本，所以我们应该做的第一件事就是清理这些内容。为此，我们可以使用 Python 的**bs4**包中的**BeautifulSoup**库。在下面的代码中，我们将使用**remove_html_tags**函数移除**描述**和**景点**中的任何 HTML：
 
 ```py
 def remove_html_tags(text):
-    if pd.isna(text):
-        return ""  # Return an empty string for NaN values
-    elif isinstance(text, str):
-        return BeautifulSoup(text, "html.parser").get_text()
-    else:
-        # Convert non-string, non-NaN values to string
-        return str(text)
+    if pd.isna(text):
+        return ""  # Return an empty string for NaN values
+    elif isinstance(text, str):
+        return BeautifulSoup(text, "html.parser").get_text()
+    else:
+        # Convert non-string, non-NaN values to string
+        return str(text)
 df['Description'] = df['Description'].apply(remove_html_tags)
 df['Attractions'] = df['Attractions'].apply(remove_html_tags)
 ```
 
 我们清洁流程的其他改进可能包括标准化缩写（例如，将**Rest.**改为**Restaurant**）和纠正拼写错误。规范化数据有助于减少你的嵌入方差，从而提高推荐准确性。
 
-### 创建我们的数据块
+#### 创建我们的数据块
 
-让我们看看如何从**描述**和**评论**列创建我们的块。你可以用很多不同的方式来做这件事；我们使用 LangChain 文档加载器，但在一个生产环境中，你可能会有一个更大的数据集，你可能会发现使用我们在上一节中用来清理数据的**pandas**库更有效率。在我们的方法中，我们从 CSV 文件中读取数据，从每一行创建一个字典，以便我们可以访问列值，查看每个文档，然后从**描述**和**评论**列创建块：
+让我们看看如何从**描述**和**评论**列创建我们的块。你可以用很多不同的方式来做这件事；我们使用 `LangChain` 文档加载器，但在一个生产环境中，你可能会有一个更大的数据集，你可能会发现使用我们在上一节中用来清理数据的**pandas**库更有效率。在我们的方法中，我们从 CSV 文件中读取数据，从每一行创建一个字典，以便我们可以访问列值，查看每个文档，然后从**描述**和**评论**列创建块：
 
 1.  **加载 CSV 文件**：首先，我们需要从 CSV 文件中加载我们的酒店信息。我们将为此目的使用一个自定义的**CSVLoader**类。指定文件路径、包含酒店名称的列以及任何其他元数据列。我们使用**HotelName**作为源列：
 
     ```py
     loader = CSVLoader(
-        file_path="hotel-info-chapter8-001_cleaned.csv",
-        source_column="HotelName",
-        metadata_columns=["countyCode", "countyName",
-            "cityCode", "cityName", "HotelCode", "HotelName",
-            "HotelRating", "Address", "Attractions",
-            "HotelFacilities", "Map", "PhoneNumber",
-            "PinCode", "HotelWebsiteUrl"]
+        file_path="hotel-info-chapter8-001_cleaned.csv",
+        source_column="HotelName",
+        metadata_columns=["countyCode", "countyName",
+            "cityCode", "cityName", "HotelCode", "HotelName",
+            "HotelRating", "Address", "Attractions",
+            "HotelFacilities", "Map", "PhoneNumber",
+            "PinCode", "HotelWebsiteUrl"]
     )
     docs = loader.load()
     ```
 
-1.  **创建文本分割器**：为了处理可能很长的酒店描述和评论，我们将它们分割成更小的部分。我们使用**RecursiveCharacterTextSplitter**来完成这项工作，设置块大小和重叠以确保文本分析的连续性。描述实际上并不大，但为了我们的示例，目标是将它们分解成足够小的块，以便提供有关每个酒店的某些粒度信息：
+2.  **创建文本分割器**：为了处理可能很长的酒店描述和评论，我们将它们分割成更小的部分。我们使用**RecursiveCharacterTextSplitter**来完成这项工作，设置块大小和重叠以确保文本分析的连续性。描述实际上并不大，但为了我们的示例，目标是将它们分解成足够小的块，以便提供有关每个酒店的某些粒度信息：
 
     ```py
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=250, chunk_overlap=20)
+        chunk_size=250, chunk_overlap=20)
     ```
 
-1.  **处理和分割文本**：遍历每个文档，提取指定列的内容，并将每个列的内容分割成可管理的块。然后我们遍历每个块，为每个块创建一个文档，包括**元数据**和**page_content**的键/值对，以便进行下游处理：
+3.  **处理和分割文本**：遍历每个文档，提取指定列的内容，并将每个列的内容分割成可管理的块。然后我们遍历每个块，为每个块创建一个文档，包括**元数据**和**page_content**的键/值对，以便进行下游处理：
 
-    ```py
-    chunked_docs = []
-    for doc in docs:
-        content_dict = {}
-        pairs = doc.page_content.split('\n')
-        for pair in pairs:
-            if ': ' in pair:
-                key, value = pair.split(': ', 1)
-                content_dict[key.strip()] = value.strip()
-        for column in content_columns:
-            if column in content_dict and content_dict[column]:
-                chunks = splitter.split_text(content_dict[column])
-                chunked_docs.extend(
-                    [
-                        Document(page_content=doc_part,
-                            metadata=doc.metadata)
-                        for doc_part in chunked_doc_parts
-                    ]
-                )
-    ```
 
-我们想要遍历每个 CSV 记录，并选择**描述**和**评论**，然后分别分割，因此每个包含原始 CSV 元数据的块随后被添加到我们的**chunked_docs**列表中，以便创建嵌入：
 
-### 创建我们的嵌入
+```py
+chunked_docs = []
+for doc in docs:
+    content_dict = {}
+    pairs = doc.page_content.split('\n')
+    for pair in pairs:
+        if ': ' in pair:
+            key, value = pair.split(': ', 1)
+            content_dict[key.strip()] = value.strip()
+    for column in content_columns:
+        if column in content_dict and content_dict[column]:
+            chunks = splitter.split_text(content_dict[column])
+            chunked_docs.extend(
+                [
+                    Document(page_content=doc_part,
+                        metadata=doc.metadata)
+                    for doc_part in chunked_doc_parts
+                ]
+            )
+```
 
-一旦我们得到了分割后的文本，我们想要创建我们的嵌入。对于我们的向量数据库，我们将使用 Chroma DB 和 OpenAI 模型来创建我们的嵌入。我们将数据库存储在本地，并使用最新的 OpenAI 嵌入模型**text-embedding-3-small**来创建我们的嵌入。为了降低我的 OpenAI 嵌入成本，我只会从前 100 个块中创建嵌入；至于你想要为你的项目创建多少，那就取决于你了：
+我们想要遍历每个 CSV 记录，并选择**描述**和**评论**，然后分别分割，因此每个包含原始 CSV 元数据的块随后被添加到我们的`chunked_docs`列表中，以便创建嵌入：
+
+## 创建我们的嵌入
+
+一旦我们得到了分割后的文本，我们想要创建我们的嵌入。对于我们的向量数据库，我们将使用 Chroma DB 和 OpenAI 模型来创建我们的嵌入。我们将数据库存储在本地，并使用最新的 OpenAI 嵌入模型`text-embedding-3-small`来创建我们的嵌入。为了降低我的 OpenAI 嵌入成本，我只会从前 100 个块中创建嵌入；至于你想要为你的项目创建多少，那就取决于你了：
 
 ```py
 embeddings_model = OpenAIEmbeddings(
-    model="text-embedding-3-small")
+    model="text-embedding-3-small")
 chroma_document_store = Chroma(
-    collection_name="chapter8db_hotel_store",
-    embedding_function=embeddings_model,
-    persist_directory="chapter8db",
+    collection_name="chapter8db_hotel_store",
+    embedding_function=embeddings_model,
+    persist_directory="chapter8db",
 )
 chroma_document_store.add_documents(chunked_docs[:100])
 ```
 
-我们可以通过查看**count()**的记录数或进行相似度搜索来测试我们是否在存储中有了记录：
+我们可以通过查看`count()`的记录数或进行相似度搜索来测试我们是否在存储中有了记录：
 
 ```py
 print("There are",
-    chroma_document_store._collection.count(),
-    "in the collection")
+    chroma_document_store._collection.count(),
+    "in the collection")
 similar_documents = chroma_document_store.similarity_search(
-    query="I'm interested in going trail running",k=1)
+    query="I'm interested in going trail running",k=1)
 similar_documents
 ```
 
@@ -5175,23 +5155,21 @@ similar_documents
 
 图 8.1 – 代理的推理过程
 
-首先，创建一个专门的文件夹，用于存放我们代理的所有代码。这将有助于组织我们的项目文件，并使代码库更容易导航。我将把这个文件夹命名为**streamlit**，因为我们将在那里创建我们的 Streamlit 应用程序。
+首先，创建一个专门的文件夹，用于存放我们代理的所有代码。这将有助于组织我们的项目文件，并使代码库更容易导航。我将把这个文件夹命名为`streamlit`，因为我们将在那里创建我们的 Streamlit 应用程序。
 
-将我们创建的 Chroma 数据库复制到这个文件夹中存储向量：**你的项目路径\streamlit\chapter8db\**。
+将我们创建的 Chroma 数据库复制到这个文件夹中存储向量：`你的项目路径\streamlit\chapter8db\`。
 
-接下来，创建一个名为**tools**的文件夹，以便我们可以开始创建代理的工具。
+接下来，创建一个名为`tools`的文件夹，以便我们可以开始创建代理的工具。
 
 ## 创建代理工具
 
 在我们创建 LangChain 代理之前，我们需要创建 LangChain 工具来满足我们的要求。我们将尝试使用代理工具实现所有我们的功能，包括 RAG 功能：
 
-+   酒店信息
+- 酒店信息
+- 天气信息
+- 位置信息
 
-+   天气信息
-
-+   位置信息
-
-每个工具都将具备执行其自身任务的能力。让我们逐一分析；目前，创建一个名为**tools**的文件夹，我们将在这里保存用于最终项目的工具。
+每个工具都将具备执行其自身任务的能力。让我们逐一分析；目前，创建一个名为`tools`的文件夹，我们将在这里保存用于最终项目的工具。
 
 ### 定制酒店推荐
 
@@ -5199,50 +5177,50 @@ similar_documents
 
 我们目前将嵌入存储在我们的向量存储中，因此我们需要创建一个检索器，它将接受查询以搜索这些嵌入，例如“*你能推荐一些有* *美食* *的酒店吗*？”
 
-记住，我们已经将我们的文本嵌入与其自己的元数据一起存储。更有用的情况是，如果我们能够像使用关系数据库一样通过元数据过滤我们的嵌入。例如，**hotel countryName**和**HotelRating**都在我们的元数据中有所表示。所以，如果我们想寻找特定国家特定评级的酒店的相关文档，我们的问题可能类似于“*你能推荐一家在英国有* *美食* *的四星级酒店吗*？”
+记住，我们已经将我们的文本嵌入与其自己的元数据一起存储。更有用的情况是，如果我们能够像使用关系数据库一样通过元数据过滤我们的嵌入。例如，`hotel countryName`和`HotelRating`都在我们的元数据中有所表示。所以，如果我们想寻找特定国家特定评级的酒店的相关文档，我们的问题可能类似于“*你能推荐一家在英国有* *美食* *的四星级酒店吗*？”
 
 幸运的是，Chroma DB 提供了在元数据上过滤查询的能力，因此我们知道我们可以通过我们的向量存储来实现这一点。
 
 接下来，我们需要考虑如何在 LangChain 工具中实现这一点。第一个挑战是我们希望从问题中提取参数，以便我们可以将这些参数用于下游，特别是用于我们的 chroma 查询。
 
-一种方法是与 LLM 交互以从用户交互中提取相关的搜索参数，然后将这些参数输入到您的检索器中以执行对 Chroma DB 的搜索。然而，在深入之前，始终最好先查看 LangChain 生态系统中的现有内容。碰巧的是，我们已经有了一些可以利用的东西，**SelfQueryRetriever**，这是一个专门构建来执行此任务的检索器。让我们将其分解为详细的步骤，解释每个组件的作用以及它们是如何集成的。
+一种方法是与 LLM 交互以从用户交互中提取相关的搜索参数，然后将这些参数输入到您的检索器中以执行对 Chroma DB 的搜索。然而，在深入之前，始终最好先查看 LangChain 生态系统中的现有内容。碰巧的是，我们已经有了一些可以利用的东西，`SelfQueryRetriever`，这是一个专门构建来执行此任务的检索器。让我们将其分解为详细的步骤，解释每个组件的作用以及它们是如何集成的。
 
-1.  **创建搜索服务**：首先，创建一个新的文件，**hotel_search.py**。
+1. **创建搜索服务**：首先，创建一个新的文件，`hotel_search.py`。
 
-1.  **初始化 OpenAI Embeddings**：接下来，我们使用 **OpenAI Embeddings** 初始化一个嵌入模型。该模型负责将文本转换为向量表示，这些表示用于语义搜索，并且它与创建我们的嵌入所使用的模型相同：
+2. **初始化 OpenAI Embeddings**：接下来，我们使用 **OpenAI Embeddings** 初始化一个嵌入模型。该模型负责将文本转换为向量表示，这些表示用于语义搜索，并且它与创建我们的嵌入所使用的模型相同：
 
     ```py
     from langchain_openai import OpenAIEmbeddings
     embeddings_model = OpenAIEmbeddings(
-        model="text-embedding-3-small")
+        model="text-embedding-3-small")
     ```
 
-1.  **创建 Chroma 文档存储库**：接下来，我们设置一个使用来自 **embeddings_model** 的嵌入进行语义搜索的 Chroma 文档存储库。存储在 Chroma 中的文档可以根据其与查询字符串的语义相关性进行检索：
+3. **创建 Chroma 文档存储库**：接下来，我们设置一个使用来自 `embeddings_model` 的嵌入进行语义搜索的 Chroma 文档存储库。存储在 Chroma 中的文档可以根据其与查询字符串的语义相关性进行检索：
 
     ```py
     from langchain.vectorstores.chroma import Chroma
     chroma_document_store = Chroma(
-        collection_name="chapter8db_hotel_store",
-        embedding_function=embeddings_model,
-        persist_directory="chapter8db",
+        collection_name="chapter8db_hotel_store",
+        embedding_function=embeddings_model,
+        persist_directory="chapter8db",
     )
     ```
 
-1.  **定义文档的元数据**：我们为存储在 Chroma 中的文档定义元数据属性。这些元数据字段信息将被传递给检索器。在我们的示例中，我们只对通过 **HotelRating**、**cityName** 和 **CountryName** 进行搜索感兴趣。您可以自由添加任何其他您想要搜索的参数：
+4. **定义文档的元数据**：我们为存储在 Chroma 中的文档定义元数据属性。这些元数据字段信息将被传递给检索器。在我们的示例中，我们只对通过 `HotelRating`、`cityName` 和 `CountryName` 进行搜索感兴趣。您可以自由添加任何其他您想要搜索的参数：
 
     ```py
     from langchain.chains.query_constructor.base import AttributeInfo
     metadata_field_info = [
-        AttributeInfo(name="HotelRating",
-            description="Hotel rating", type="string"),
-        AttributeInfo(name="cityName",
-            description="Name of the city", type="string"),
-        AttributeInfo(name="countryName",
-            description="Name of the country", type="string"),
+        AttributeInfo(name="HotelRating",
+            description="Hotel rating", type="string"),
+        AttributeInfo(name="cityName",
+            description="Name of the city", type="string"),
+        AttributeInfo(name="countryName",
+            description="Name of the country", type="string"),
     ]
     ```
 
-1.  **初始化自查询检索器**：**SelfQueryRetriever** 使用我们在上一步中定义的语言模型、文档存储和元数据信息进行初始化。它被配置为在其自己的索引内容内执行基于相似度的搜索，找到与用户查询语义相关的文档：
+5. **初始化自查询检索器**：`SelfQueryRetriever` 使用我们在上一步中定义的语言模型、文档存储和元数据信息进行初始化。它被配置为在其自己的索引内容内执行基于相似度的搜索，找到与用户查询语义相关的文档：
 
     ```py
     from langchain_openai import OpenAI
@@ -5250,53 +5228,53 @@ similar_documents
     # Initialize the language model with a specific temperature
     llm = OpenAI(temperature=0.0)
     retriever = SelfQueryRetriever.from_llm(
-        llm=llm,
-        document_store=chroma_document_store,
-        document_content_description="Reviews and Descriptions of hotels",
-        metadata_field_info=metadata_field_info,
-        verbose=True,
-        search_type='similarity',
-        search_kwargs={'k': 10}
+        llm=llm,
+        document_store=chroma_document_store,
+        document_content_description="Reviews and Descriptions of hotels",
+        metadata_field_info=metadata_field_info,
+        verbose=True,
+        search_type='similarity',
+        search_kwargs={'k': 10}
     )
     ```
 
-    我们还将返回的文档数量限制为 10，并设置 **verbose=True** 以便我们可以查看输出。让我们继续创建我们的提示。
+    我们还将返回的文档数量限制为 10，并设置 `verbose=True` 以便我们可以查看输出。让我们继续创建我们的提示。
 
-1.  **配置提示模板**：接下来，定义 **PromptTemplate** 以确保从文档中检索到的信息在回答用户查询时向 LLM 清晰展示：
+6. **配置提示模板**：接下来，定义 `PromptTemplate` 以确保从文档中检索到的信息在回答用户查询时向 LLM 清晰展示：
 
     ```py
     from langchain_core.prompts import PromptTemplate
     template = """you can use the info below to answer questions. Helpful Answer: HotelName: {HotelName} CountryName: {countryName} CityName: {cityName} Address: {Address} HotelRating: {HotelRating} HotelWebsite: {HotelWebsiteUrl}\n\n{page_content}"""
     prompt = PromptTemplate(
-        input_variables=["HotelName", "HotelRating",
-            "countryName","cityName","Address", "HotelWebsiteUrl"],
-        template=template,
+        input_variables=["HotelName", "HotelRating",
+            "countryName","cityName","Address", "HotelWebsiteUrl"],
+        template=template,
     )
     ```
 
     现在我们已经创建了我们的提示，我们可以将所有内容整合在一起来创建我们的工具：
 
-1.  **创建检索工具**：首先，我们使用 **create_retriever_tool** 将检索器包装在检索工具中，传入工具的标题、传递给检索器的描述以及我们创建的文档提示：
+7. **创建检索工具**：首先，我们使用 `create_retriever_tool` 将检索器包装在检索工具中，传入工具的标题、传递给检索器的描述以及我们创建的文档提示：
 
     ```py
     retriever_description = """
     "Searches and provides hotel suggestions by searching by question, return the Hotel name, Hotel Rating, Hotel City, Description, Website and a short summary from the metadata. If there are no hotels matching, state that it can't find any hotels with this criteria
     """
     hotel_search = create_retriever_tool(
-        retriever,
-        "search_hotel_suggestions",
-        retriever_description,
-        document_prompt=prompt
+        retriever,
+        "search_hotel_suggestions",
+        retriever_description,
+        document_prompt=prompt
     )
     ```
 
-**create_retriever_tool** 返回我们的类型为 **Tool** 的工具。最后一步是将 **hotel_search** 集成到我们的 LangChain 对话代理中，我们将在创建代理时通过将其传递给我们的 **AgentExecutor** 来完成。回顾一下，这个代理将处理关于酒店推荐的用户查询，利用 **SelfQueryRetriever** 的语义搜索能力，它现在理解在酒店问题中寻找和处理的元数据，为用户提供有用的酒店推荐。
+`create_retriever_tool` 返回我们的类型为 `Tool` 的工具。最后一步是将 `hotel_search` 集成到我们的 LangChain 对话代理中，我们将在创建代理时通过将其传递给我们的 `AgentExecutor` 来完成。回顾一下，这个代理将处理关于酒店推荐的用户查询，利用 `SelfQueryRetriever` 的语义搜索能力，它现在理解在酒店问题中寻找和处理的元数据，为用户提供有用的酒店推荐。
 
 ### 天气信息
 
-我们可以创建一个自定义工具来提供我们的天气信息。创建自定义工具最简单的方法是使用 **@tool** 注解一个函数。
+我们可以创建一个自定义工具来提供我们的天气信息。创建自定义工具最简单的方法是使用 `@tool` 注解一个函数。
 
-因此，对于我们的天气工具，构建起来非常直接。我们创建了一个名为 **search_weather** 的函数，装饰器使用该函数作为工具名，描述信息是从文档字符串中提取的。对于天气数据，我们将使用 **OpenWeatherMap**，为了使调用这个 API 的过程既简单又方便，我们将使用 Langchain 工具，**OpenWeatherMapAPIWrapper**。再次强调，如果你找到了想要在 ChatGPT 应用中使用的服务，在构建任何定制化内容之前，总是值得在 LangChain 生态系统中先进行一番探索。创建一个名为 **search_weather.py** 的文件，并添加以下内容：
+因此，对于我们的天气工具，构建起来非常直接。我们创建了一个名为 `search_weather` 的函数，装饰器使用该函数作为工具名，描述信息是从文档字符串中提取的。对于天气数据，我们将使用 `OpenWeatherMap`，为了使调用这个 API 的过程既简单又方便，我们将使用 Langchain 工具，`OpenWeatherMapAPIWrapper`。再次强调，如果你找到了想要在 ChatGPT 应用中使用的服务，在构建任何定制化内容之前，总是值得在 LangChain 生态系统中先进行一番探索。创建一个名为 `search_weather.py` 的文件，并添加以下内容：
 
 ```py
 from langchain.tools import BaseTool, StructuredTool, tool
@@ -5304,31 +5282,33 @@ from langchain_community.utilities import OpenWeatherMapAPIWrapper
 os.environ["OPENWEATHERMAP_API_KEY"] = st.secrets.OPENAI_API_KEY
 @tool
 def search_weather(query: str) -> str:
-    """A weather tool optimized for comprehensive up to date weather information.
-    Useful for when you need to answer questions about the weather, use this tool to answer questions about the weather for a specific location.
-    Look in context for the location to provide weather for"""
-    weather = OpenWeatherMapAPIWrapper()
-    weather_data = weather.run(query)
-    return weather_data
+    """A weather tool optimized for comprehensive up to date weather information.
+    Useful for when you need to answer questions about the weather, use this tool to answer questions about the weather for a specific location.
+    Look in context for the location to provide weather for"""
+    weather = OpenWeatherMapAPIWrapper()
+    weather_data = weather.run(query)
+    return weather_data
 ```
 
 访问 [`openweathermap.org/api/`](https://openweathermap.org/api/) 并注册一个账户以获取你的 API 密钥。这需要作为一个环境变量来提供。我们将在创建聊天机器人应用时讨论如何设置环境变量。
 
 ### 位置信息
 
-我们希望创建一个工具，使用最新的数据来回答有关酒店位置的问题，以便我们可以将这些结果添加到我们的上下文中。有几种选择。我们可以使用 Tavily 搜索引擎，这是为 LLM 定制的搜索引擎，LangChain 中也有一个现成的工具，**TavilySearchResults**。
+我们希望创建一个工具，使用最新的数据来回答有关酒店位置的问题，以便我们可以将这些结果添加到我们的上下文中。有几种选择。我们可以使用 Tavily 搜索引擎，这是为 LLM 定制的搜索引擎，LangChain 中也有一个现成的工具，`TavilySearchResults`。
 
 然而，找到信息的一个好地方是维基百科，所以让我们将其作为我们工具的信息来源。
 
-我们将使用一个现成的 LangChain 工具来与维基百科交互，**WikipediaQueryRun**。你需要通过运行 **pip install --upgrade --quiet Wikipedia** 来安装 Wikipedia Python 包。
+我们将使用一个现成的 LangChain 工具来与维基百科交互，`WikipediaQueryRun`。你需要通过运行 `pip install --upgrade --quiet Wikipedia` 来安装 Wikipedia Python 包。
 
-创建这个工具非常简单——创建一个名为 **wikipedia.py** 的文件，并添加以下内容以创建 Wikipedia API 包装器：
+
+
+创建这个工具非常简单——创建一个名为`wikipedia.py`的文件，并添加以下内容以创建 Wikipedia API 包装器：
 
 ```py
 from langchain.tools import WikipediaQueryRun
 from langchain_community.utilities import WikipediaAPIWrapper
 api_wrapper = WikipediaAPIWrapper(top_k_results=5,
-    doc_content_chars_max=500)
+    doc_content_chars_max=500)
 ```
 
 包装器提供了一些微调维基百科搜索结果的有用方法，因此我们已将返回的结果数量限制为 5，并将每个返回文档的内容限制为 500 个字符。
@@ -5337,8 +5317,8 @@ api_wrapper = WikipediaAPIWrapper(top_k_results=5,
 
 ```py
 wikipedia_search = WikipediaQueryRun(
-    api_wrapper=api_wrapper,
-    description="look up tourist information for locations")
+    api_wrapper=api_wrapper,
+    description="look up tourist information for locations")
 ```
 
 现在，我们可以在我们的代理中使用这个工具了。在下一节中，我们将探讨如何使用我们创建的工具来创建 LangChain 代理。在下一节中，我们将通过创建一个能够利用我们创建的工具的代理来将这些元素整合在一起。
@@ -5347,35 +5327,33 @@ wikipedia_search = WikipediaQueryRun(
 
 让我们开始构建我们的基于 Web 的聊天机器人，这样我们就可以使用 LangChain 与 ChatGPT 进行交互。为了实现这一点，我们将使用 Streamlit Python 库来构建界面。Streamlit 丰富的现成组件和实用工具，以及出色的文档，使我们能够快速开发一个功能性的基于 Web 的聊天机器人。它简单而强大的功能支持快速原型设计和迭代改进，非常适合我们的聊天机器人项目。Streamlit 简化了交互元素的集成，并提供了很多开箱即用的功能，这将缩短我们的开发时间，使我们能够专注于 LangChain 项目。
 
-确保你已经使用 **pip install streamlit** 或其他许多方法之一安装了 Streamlit。我使用 Anaconda，所以我使用这个发行版。你可以通过运行 **streamlit hello** 来测试你是否正确安装了 Streamlit。
+确保你已经使用`pip install streamlit`或其他许多方法之一安装了 Streamlit。我使用 Anaconda，所以我使用这个发行版。你可以通过运行`streamlit hello`来测试你是否正确安装了 Streamlit。
 
-在我们的项目文件夹中，创建一个名为 **app** 的文件夹，我们将在这里存储我们的应用程序代码。将你之前创建的工具复制到 **app/tools** 下的 tools 文件夹中。接下来，让我们看看如何管理我们的 API 密钥。
+在我们的项目文件夹中，创建一个名为`app`的文件夹，我们将在这里存储我们的应用程序代码。将你之前创建的工具复制到`app/tools`下的 tools 文件夹中。接下来，让我们看看如何管理我们的 API 密钥。
 
 ## 创建密钥和配置管理
 
-Streamlit 的第一个魔法技巧将是使用开箱即用的密钥管理器。Streamlit 提供了基于文件的密钥管理功能，这样我们可以轻松存储和安全管理我们的 API 密钥以及管理项目。创建一个名为 **.streamlit** 的文件夹和一个名为 **secrets.toml** 的文件，然后添加我们在这个项目中需要的 API 密钥：
+Streamlit 的第一个魔法技巧将是使用开箱即用的密钥管理器。Streamlit 提供了基于文件的密钥管理功能，这样我们可以轻松存储和安全管理我们的 API 密钥以及管理项目。创建一个名为`.streamlit`的文件夹和一个名为`secrets.toml`的文件，然后添加我们在这个项目中需要的 API 密钥：
 
-+   **OPENAI_API_KEY="YOUR KEY"**
++ `OPENAI_API_KEY="YOUR KEY"`
++ `LANGCHAIN_API_KEY="YOUR KEY"`
++ `OPENWEATHERMAP_API_KEY="YOUR KEY"`
 
-+   **LANGCHAIN_API_KEY="YOUR KEY"**
-
-+   **OPENWEATHERMAP_API_KEY="YOUR KEY"**
-
-Streamlit 在开发过程中会自动将密钥从 **secrets.toml** 文件加载到你的项目目录中，并提供选项，如果你想要通过 Streamlit Cloud 接口部署或者使你的应用程序公开可用。接下来，让我们继续创建我们的代理代码。
+Streamlit 在开发过程中会自动将密钥从`secrets.toml`文件加载到你的项目目录中，并提供选项，如果你想要通过 Streamlit Cloud 接口部署或者使你的应用程序公开可用。接下来，让我们继续创建我们的代理代码。
 
 ## 创建我们的代理服务
 
 让我们把 LangChain 服务的代码组织到一个专门的 LangChain 服务文件中。
 
-1.  **创建 LangChain 服务**：首先创建一个专门用于 LangChain 服务的 Python 文件，并将其存储在 app 文件夹中。这个文件可以命名为 langchain_service.py。这个文件将包含设置和运行代理所需的所有代码。
+1. **创建 LangChain 服务**：首先创建一个专门用于 LangChain 服务的 Python 文件，并将其存储在 app 文件夹中。这个文件可以命名为`langchain_service.py`。这个文件将包含设置和运行代理所需的所有代码。
 
-1.  **导入必要的库和模块**：导入 os 模块用于环境变量管理，从 LangChain 导入组件以访问 hub 功能和代理执行，我们的 **ChatOpenAI** 模型，**AgentExecutor** 用于管理提示和对话记忆，以及我们在早期步骤中创建的工具（**weather_search**、**wikipedia_search** 和 **hotel_search**），这些工具是为特定的聊天机器人功能设计的。
+2. **导入必要的库和模块**：导入`os`模块用于环境变量管理，从 LangChain 导入组件以访问 hub 功能和代理执行，我们的`ChatOpenAI`模型，`AgentExecutor`用于管理提示和对话记忆，以及我们在早期步骤中创建的工具（`weather_search`、`wikipedia_search`和`hotel_search`），这些工具是为特定的聊天机器人功能设计的。
 
-1.  **定义** **setup_agent** **函数**：这个函数旨在配置并返回一个配备特定工具和设置的 **AgentExecutor** 实例，用于聊天机器人：
+3. **定义`setup_agent`函数**：这个函数旨在配置并返回一个配备特定工具和设置的`AgentExecutor`实例，用于聊天机器人：
 
     ```py
     def setup_agent(msgs: list, openai_api_key: str, 
-        langchain_api_key: str, openweathermap_api_key: str
+        langchain_api_key: str, openweathermap_api_key: str
     ) -> AgentExecutor:
     os.environ["OPENAI_API_KEY"] = openai_api_key
     os.environ['LANGCHAIN_TRACING_V2'] = "true"
@@ -5383,101 +5361,95 @@ Streamlit 在开发过程中会自动将密钥从 **secrets.toml** 文件加载�
     os.environ['LANGCHAIN_PROJECT'] = "ellie_chatbot"
     ```
 
-    前面的参数包括来自 Streamlit 应用程序的对话历史消息列表以及 OpenAI、LangChain 和 **OpenWeatherMap** 服务的 API 密钥。然后我们设置环境变量，以便 LangChain 可以访问它们。我还设置了环境变量，以便我们可以在 LangSmith 中跟踪一切，以及一个项目名称，这样我们就可以轻松跟踪我们与 Ellie 的所有交互。
+    前面的参数包括来自 Streamlit 应用程序的对话历史消息列表以及 OpenAI、LangChain 和 OpenWeatherMap 服务的 API 密钥。然后我们设置环境变量，以便 LangChain 可以访问它们。我还设置了环境变量，以便我们可以在 LangSmith 中跟踪一切，以及一个项目名称，这样我们就可以轻松跟踪我们与 Ellie 的所有交互。
 
-1.  **初始化语言模型、工具和提示**：创建一个具有特定温度和模型参数的 **ChatOpenAI** 实例。我们还创建了我们的工具列表：
+4. **初始化语言模型、工具和提示**：创建一个具有特定温度和模型参数的`ChatOpenAI`实例。我们还创建了我们的工具列表：
 
     ```py
     llm = ChatOpenAI(temperature=0.0, model='
-        gpt-4-1106-preview',verbose=True)
+        gpt-4-1106-preview',verbose=True)
     tools = [hotel_search,weather_search,wikipedia]
     hub_prompt = hub.pull("hwchase17/openai-tools-agent")
     ```
 
-    预定义的工具（**hotel_search**、**weather_search** 和 **wikipedia**）将添加我们的专用功能，代理将根据提出的问题决定使用哪些功能。**hub_prompt** 使用 **hub.pull** 获取，它从 LangChain hub 获取一个预定义的提示模板。如果您想有更多的控制权，可以手动创建，但对我们这个例子来说，这完全适用。
+    预定义的工具（`hotel_search`、`weather_search`和`wikipedia`）将添加我们的专用功能，代理将根据提出的问题决定使用哪些功能。`hub_prompt`使用`hub.pull`获取，它从 LangChain hub 获取一个预定义的提示模板。如果您想有更多的控制权，可以手动创建，但对我们这个例子来说，这完全适用。
 
-1.  **配置对话记忆**：我们将使用 **ConversationBufferWindowMemory**，这将赋予我们的聊天机器人对话记忆，并允许它提供上下文感知的响应。请注意，我们通过设置 **k=20** 来保留最后 20 个交互在记忆中，并且我们还从我们的 Streamlit 代理中传递一个消息列表（**msgs**）到 **chat_memory**，这使得我们可以将代理记忆与 Streamlit 会话状态联系起来。
+5. **配置对话记忆**：我们将使用`ConversationBufferWindowMemory`，这将赋予我们的聊天机器人对话记忆，并允许它提供上下文感知的响应。请注意，我们通过设置`k=20`来保留最后 20 个交互在记忆中，并且我们还从我们的 Streamlit 代理中传递一个消息列表（`msgs`）到`chat_memory`，这使得我们可以将代理记忆与 Streamlit 会话状态联系起来。
 
-1.  **使用工具、记忆和 AgentExecutor 创建代理**：接下来，我们使用导入的 **create_openai_tools_agent** 函数创建我们的代理。这个 LangChain 函数创建了一个能够使用 OpenAI 的 **tools** 功能的代理：
+6. **使用工具、记忆和 AgentExecutor 创建代理**：接下来，我们使用导入的`create_openai_tools_agent`函数创建我们的代理。这个 LangChain 函数创建了一个能够使用 OpenAI 的`tools`功能的代理：
 
     ```py
     agent = create_openai_tools_agent(llm, tools, hub_prompt)
     ```
 
-    **create_openai_tools_agent** 函数使用语言模型（**llm**）、工具列表和 **hub_prompt** 来创建一个配置好的代理。
+    `create_openai_tools_agent`函数使用语言模型（`llm`）、工具列表和`hub_prompt`来创建一个配置好的代理。
 
-1.  **创建我们的 Agent Executor**：最后，我们可以创建我们的 **AgentExecutor**，它使用创建的代理、工具、记忆配置和详细设置进行实例化。这个执行器管理聊天机器人的执行流程，处理输入，并根据集成的工具和对话记忆生成响应。**setup_agent()** 函数返回一个 **AgentExecutor** 实例，现在它已准备好在 Streamlit 聊天机器人应用程序中使用。我们将在下一节中查看如何创建这个应用程序以及如何使用我们的 LangChain 服务：
+7. **创建我们的 Agent Executor**：最后，我们可以创建我们的`AgentExecutor`，它使用创建的代理、工具、记忆配置和详细设置进行实例化。这个执行器管理聊天机器人的执行流程，处理输入，并根据集成的工具和对话记忆生成响应。`setup_agent()`函数返回一个`AgentExecutor`实例，现在它已准备好在 Streamlit 聊天机器人应用程序中使用。我们将在下一节中查看如何创建这个应用程序以及如何使用我们的 LangChain 服务：
 
 ## 构建我们的 Streamlit 聊天应用
 
-现在我们所有的组件都已准备就绪，是时候构建我们的聊天机器人了。首先创建一个名为 **main.py** 的文件；这个文件将作为主要的 Streamlit 脚本。在这个脚本中，我们将开发 Ellie 的聊天机器人界面。让我们通过以下步骤来创建这段代码：
+现在我们所有的组件都已准备就绪，是时候构建我们的聊天机器人了。首先创建一个名为`main.py`的文件；这个文件将作为主要的 Streamlit 脚本。在这个脚本中，我们将开发 Ellie 的聊天机器人界面。让我们通过以下步骤来创建这段代码：
 
-1.  **导入库**：我们需要导入必要的库，包括我们的 LangChain 历史组件和 **streamlit (as st)** 用于我们的聊天机器人元素。我们还导入 **setup_agent()**。这个函数来自我们创建的 **langchain_service.py**，它使用必要的配置和 API 密钥初始化聊天机器人的代理。
+1. **导入库**：我们需要导入必要的库，包括我们的 LangChain 历史组件和`streamlit (as st)`用于我们的聊天机器人元素。我们还导入`setup_agent()`。这个函数来自我们创建的`langchain_service.py`，它使用必要的配置和 API 密钥初始化聊天机器人的代理。
 
-1.  **初始化 Streamlit 网络应用程序**：定义 **init_streamlit()** 函数；这使用 **st.set_page_config** 设置 Streamlit 页面配置，指定页面标题和图标。我们还使用 **st.title(** **✈️** **Ellie the** **explorer**) 给我们的页面一个标题。
+2. **初始化 Streamlit 网络应用程序**：定义`init_streamlit()`函数；这使用`st.set_page_config`设置 Streamlit 页面配置，指定页面标题和图标。我们还使用`st.title(**✈️**Ellie the**explorer)`给我们的页面一个标题。
 
-1.  **接下来，我们初始化我们的聊天消息历史**：这很重要，因为 Streamlit 应用程序在单线程模式下运行，任何触发重新运行的用户交互都会从顶部到底部重新运行整个脚本。因此，为了保存我们的消息，我们需要创建一个机制来管理这些在 Streamlit 的 Session State 中。我们还需要考虑将这些传递给我们的 LangChain 应用程序。为了实现这一点，我们使用 LangChain 社区库中的一个组件。**StreamlitChatMessageHistory** 是一个类，允许您在 Streamlit 应用程序中存储和使用聊天消息历史，
+3. **接下来，我们初始化我们的聊天消息历史**：这很重要，因为 Streamlit 应用程序在单线程模式下运行，任何触发重新运行的用户交互都会从顶部到底部重新运行整个脚本。因此，为了保存我们的消息，我们需要创建一个机制来管理这些在 Streamlit 的 Session State 中。我们还需要考虑将这些传递给我们的 LangChain 应用程序。为了实现这一点，我们使用 LangChain 社区库中的一个组件。`StreamlitChatMessageHistory`是一个类，允许您在 Streamlit 应用程序中存储和使用聊天消息历史，`msgs = StreamlitChatMessageHistory()`。它与 LangChain 无缝协作，允许您将聊天消息历史集成到 LangChain 链中。它通过在指定的键（默认为`langchain_messages`）中存储消息来实现。然后我们将这个内存的引用传递给我们的代理。
 
-    **msgs =** **StreamlitChatMessageHistory()**。
+4. **定义`prepare_agent`函数**：这是一个辅助函数，它使用聊天消息历史和存储在`st.secrets`中的 API 密钥调用`setup_agent`，返回一个配置好的`AgentExecutor`。
 
-    它与 LangChain 无缝协作，允许您将聊天消息历史集成到 LangChain 链中。它通过在指定的键（默认为 **langchain_messages**）中存储消息来实现。然后我们将这个内存的引用传递给我们的代理。
+5. **创建我们的 AgentExecutor Langchain 代理**：我们调用`prepare_agent()`来创建我们的`agent_executor`，`agent_executor: AgentExecutor = prepare_agent(msgs)`，将聊天消息历史和 API 密钥从`st.secrets`传递到从我们的 LangChain 服务代码`langchain_service.py`中导入的`setup_agent()`函数，该函数返回配置好的聊天机器人`AgentExecutor`实例。
 
-1.  **定义** **prepare_agent** **函数**：这是一个辅助函数，它使用聊天消息历史和存储在 **st.secrets** 中的 API 密钥调用 **setup_agent**，返回一个配置好的 **AgentExecutor**。
-
-1.  **创建我们的** **AgentExecutor** **Langchain 代理**：我们调用 **prepare_agent().** 来创建我们的 **agent_executor**
-
-    **agent_executor: AgentExecutor = prepare_agent(msgs)**，将聊天消息历史和 API 密钥从 **st.secrets** 传递到从我们的 LangChain 服务代码 **langchain_service.py** 中导入的 **setup_agent()** 函数，该函数返回配置好的聊天机器人 **AgentExecutor** 实例。
-
-1.  **显示欢迎信息**：在对话开始时向用户添加欢迎信息，指导他们如何与聊天机器人互动：
+6. **显示欢迎信息**：在对话开始时向用户添加欢迎信息，指导他们如何与聊天机器人互动：
 
     ```py
     if len(msgs.messages) == 0:
-        msgs.add_ai_message(welcome)
+        msgs.add_ai_message(welcome)
     ```
 
     如果是初始加载（即历史中没有消息），则定义并添加消息到聊天历史中。
 
-1.  **用户交互和响应处理**：接下来，我们想要处理用户输入。如果用户输入一个新的提示，我们将生成并绘制一个新的响应：
+7. **用户交互和响应处理**：接下来，我们想要处理用户输入。如果用户输入一个新的提示，我们将生成并绘制一个新的响应：
 
     ```py
     if prompt := st.chat_input():
-        st.chat_message("human").write(prompt)
-        try:
-            response = agent_executor.invoke({"input": prompt})
-            if 'output' in response:
-                st.chat_message("ai").write(response['output'])
-            else:
-                st.error("Received an unexpected response format from the agent.")
-        except Exception as e:
-            st.error(f"An error occurred: {str(e)}. Please try again later.")
+        st.chat_message("human").write(prompt)
+        try:
+            response = agent_executor.invoke({"input": prompt})
+            if 'output' in response:
+                st.chat_message("ai").write(response['output'])
+            else:
+                st.error("Received an unexpected response format from the agent.")
+        except Exception as e:
+            st.error(f"An error occurred: {str(e)}. Please try again later.")
     ```
 
-    可以添加一个可选组件，以便您可以轻松查看存储在 **st.session_state.langchain_messages** 中的内容。这是一个展开小部件（**st.expander**），用于以 JSON 格式显示消息历史。
+    可以添加一个可选组件，以便您可以轻松查看存储在`st.session_state.langchain_messages`中的内容。这是一个展开小部件（`st.expander`），用于以 JSON 格式显示消息历史。
 
-    应用程序通过 **st.chat_input()** 监听用户输入。当接收到输入时，它会使用 **st.chat_message()** 显示为一个 **人类** 消息。
+    应用程序通过`st.chat_input()`监听用户输入。当接收到输入时，它会使用`st.chat_message()`显示为一个**人类**消息。
 
-    然后将输入传递给 **agent_executor.invoke()** 以处理响应，如果成功，则将响应作为 **ai** 消息显示给用户。
+    然后将输入传递给`agent_executor.invoke()`以处理响应，如果成功，则将响应作为**ai**消息显示给用户。
 
-    我们还在处理响应格式错误和代理调用返回的错误；如果有错误，则使用 **st.error()** 显示此消息。
+    我们还在处理响应格式错误和代理调用返回的错误；如果有错误，则使用`st.error()`显示此消息。
 
-    如果脚本是主程序（即，不是作为模块导入），则调用 **init_streamlit()** 来启动应用程序：
+    如果脚本是主程序（即，不是作为模块导入），则调用`init_streamlit()`来启动应用程序：
 
     ```py
     if __name__ == "__main__":
-        init_streamlit()
+        init_streamlit()
     ```
 
 就这样！现在一切应该都已经就绪，可以创建一个功能性的聊天机器人。在下一节中，让我们来试一试。
 
 ## 运行和测试我们的聊天机器人应用程序 Ellie
 
-要运行此 Streamlit 应用程序，请确保您在 Python 环境中安装了 Streamlit 和所有必要的包。然后，导航到包含 **main.py** 文件的目录，并在您的终端中运行以下命令：
+要运行此 Streamlit 应用程序，请确保您在 Python 环境中安装了 Streamlit 和所有必要的包。然后，导航到包含`main.py`文件的目录，并在您的终端中运行以下命令：
 
 ```py
 streamlit run app/main.py
 ```
 
-此命令启动 Streamlit 网络服务器并在您的默认网络浏览器中打开应用程序，允许您与聊天机器人交互。如果有任何问题，请确保您的 API 密钥和任何其他必需的配置已正确设置在 **st.secrets** 中，并且已适当地传递给 **setup_agent()** 函数，以便应用程序按预期运行。您还应该能够在开始与聊天机器人交互后看到您的日志出现在 LangChain 中，从而允许您深入了解每个运行。
+此命令启动 Streamlit 网络服务器并在您的默认网络浏览器中打开应用程序，允许您与聊天机器人交互。如果有任何问题，请确保您的 API 密钥和任何其他必需的配置已正确设置在`st.secrets`中，并且已适当地传递给`setup_agent()`函数，以便应用程序按预期运行。您还应该能够在开始与聊天机器人交互后看到您的日志出现在 LangChain 中，从而允许您深入了解每个运行。
 
 让我们尝试我们的第一个酒店推荐搜索。如您在以下输出截图中所见，我们得到了一个有用的结果：
 
@@ -5485,7 +5457,7 @@ streamlit run app/main.py
 
 图 8.2 – 向我们的代理请求酒店推荐
 
-代理查看问题并选择使用哪个工具来满足请求。这个问题是针对酒店的，因此代理调用我们的 **hotel_search** 工具来回答我们的问题。记得查看 LangSmith 中的调试输出以查看项目的单个运行。这将允许您看到对各个 LLM 的单个调用，从而深入了解您的代理如何与不同的 LLM 交互以决定使用哪个工具，并将我们的响应返回，以及针对各个工具的特定任务——例如，提取用于过滤我们的向量搜索的参数。以下 LangSmith 截图显示了这一点：
+代理查看问题并选择使用哪个工具来满足请求。这个问题是针对酒店的，因此代理调用我们的`hotel_search`工具来回答我们的问题。记得查看 LangSmith 中的调试输出以查看项目的单个运行。这将允许您看到对各个 LLM 的单个调用，从而深入了解您的代理如何与不同的 LLM 交互以决定使用哪个工具，并将我们的响应返回，以及针对各个工具的特定任务——例如，提取用于过滤我们的向量搜索的参数。以下 LangSmith 截图显示了这一点：
 
 ![图 8.3 – 在 LangSmith 中查看我们的代理对 LLM 的调用](img/chatgpt-for-conversational-ai-and-chatbots-B21100_08_3.jpg)
 
@@ -5499,7 +5471,7 @@ streamlit run app/main.py
 
 图 8.4 – 我们提出一个特定于天气的问题来测试我们的天气工具
 
-通过询问关于该地区的具体信息来尝试**wikipedia_search**工具。
+通过询问关于该地区的具体信息来尝试`wikipedia_search`工具。
 
 因此，我们现在有一个由 ChatGPT 驱动的有效代理，这为创建一个更高级的代理奠定了良好的基础。让我们看看你可以进行哪些其他改进。
 
@@ -5507,15 +5479,15 @@ streamlit run app/main.py
 
 你可以实施许多不同的增强来提高 Ellie 的旅行助手功能：
 
-+   改进聊天 UI——例如，实现流式答案
++ 改进聊天 UI——例如，实现流式答案
++ 通过增强我们的 LangChain 代理，提供更复杂的交互，以便我们可以执行更复杂的交易任务
++ 学习用户偏好——他们的兴趣、家庭状况以及他们喜欢在假期做什么
 
-+   通过增强我们的 LangChain 代理，提供更复杂的交互，以便我们可以执行更复杂的交易任务
 
-+   学习用户偏好——他们的兴趣、家庭状况以及他们喜欢在假期做什么
 
-+   通过使用向量存储增强聊天机器人记忆，以持久化对话，以便在会话之间使用
+通过使用向量存储增强聊天机器人记忆，以持久化对话，以便在会话之间使用。
 
-+   查看分块策略以改进向量嵌入，以实现更好的搜索
+查看分块策略以改进向量嵌入，以实现更好的搜索。
 
 到目前为止，你所创建的只是一个起点，是创建一个更复杂的 ChatGPT 驱动的代理的良好基础。这些增强中的任何一个都值得实施，以提高 Ellie 的能力。
 
@@ -5529,21 +5501,10 @@ streamlit run app/main.py
 
 以下链接是本章中使用的一些资源的精选列表：
 
-+   Streamlit:
-
-    [`streamlit.io/`](https://streamlit.io/)
-
-+   LangSmith:
-
-    [`smith.langchain.com/`](https://smith.langchain.com/)
-
-+   嵌入模型：
-
-    [`python.langchain.com/docs/integrations/text_embedding`](https://python.langchain.com/docs/integrations/text_embedding) 和 [`platform.openai.com/docs/guides/embeddings/embedding-models`](https://platform.openai.com/docs/guides/embeddings/embedding-models)
-
-+   Chroma DB：
-
-    [`docs.trychroma.com/`](https://docs.trychroma.com/)
++   Streamlit: [`streamlit.io/`](https://streamlit.io/)
++   LangSmith: [`smith.langchain.com/`](https://smith.langchain.com/)
++   嵌入模型： [`python.langchain.com/docs/integrations/text_embedding`](https://python.langchain.com/docs/integrations/text_embedding) 和 [`platform.openai.com/docs/guides/embeddings/embedding-models`](https://platform.openai.com/docs/guides/embeddings/embedding-models)
++   Chroma DB： [`docs.trychroma.com/`](https://docs.trychroma.com/)
 
 # 9
 
@@ -5556,26 +5517,20 @@ streamlit run app/main.py
 在本章中，我们将涵盖以下主题：
 
 +   进入生产阶段
-
 +   评估生产系统
-
 +   学习如何使用 LangSmith 评估你的项目
-
 +   LangSmith 的高级监控功能
-
 +   ChatGPT 和 LangChain 的替代方案
-
 +   **小型语言模型**（SLM）的增长
-
 +   接下来该做什么
 
 # 技术要求
 
-在本章中，我们将广泛使用 ChatGPT，因此你需要注册一个免费账户。如果你还没有创建账户，请访问[`openai.com/`](https://openai.com/)，然后在页面右上角点击**开始使用**。
+在本章中，我们将广泛使用 ChatGPT，因此你需要注册一个免费账户。如果你还没有创建账户，请访问 [`openai.com/`](https://openai.com/)，然后在页面右上角点击**开始使用**。
 
-示例需要安装 Python 3.10 和 Jupyter 笔记本[`jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb`](https://jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb)。示例需要安装 Python 3.10 和 Jupyter Notebook，你可以通过访问[`jupyter.org/try-jupyter/lab/index.html`](https://jupyter.org/try-jupyter/lab/index.html)来完成。
+示例需要安装 Python 3.10 和 Jupyter 笔记本 [`jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb`](https://jupyter.org/try-jupyter/notebooks/?path=notebooks/Intro.ipynb)。示例需要安装 Python 3.10 和 Jupyter Notebook，你可以通过访问 [`jupyter.org/try-jupyter/lab/index.html`](https://jupyter.org/try-jupyter/lab/index.html) 来完成。
 
-你可以在这里找到本章的代码：[`github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter9`](https://github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter9)。
+你可以在这里找到本章的代码： [`github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter9`](https://github.com/PacktPublishing/ChatGPT-for-Conversational-AI-and-Chatbots/chapter9)。
 
 # 进入生产阶段
 
@@ -5622,12 +5577,10 @@ streamlit run app/main.py
 +   **RAG 系统是否过于简单**？：坦白说，到目前为止，我们所涵盖的是一种相对简单的 RAG 实现。很明显，RAG 系统需要考虑很多因素，最新的 RAG 系统提出了更高的要求，有三个核心主题对于这些系统至关重要，如果要将系统投入生产，这些主题需要表现良好：
 
     +   在满足问题需求时知道何时何地检索数据。可能存在多个向量存储库来提取数据。
-
     +   通过质量检查或结果排序来评估您检索的数据。使用大型语言模型（LLM）进行审查可能是一个解决方案，但可能会导致错误。
-
     +   您可能需要进行多次检索调用，然后选择最佳结果。实际评估结果很困难，独立验证多个事实可能会耗时且影响系统效率。
 
-    在我们的 Ellie 示例中，我们的 **AgentExecutor** 将会处理 *a*，但 *b* 和 *c* 是你需要构建到你的系统中的内容。
+    在我们的 Ellie 示例中，我们的 `AgentExecutor` 将会处理 *a*，但 *b* 和 *c* 是你需要构建到你的系统中的内容。
 
 +   **常见 LLM 问题**：幻觉、毒性、无关性
 
@@ -5660,7 +5613,6 @@ LangSmith 提供了用于构建数据集、编辑和版本控制的 UI 和 SDK�
     LangSmith 中任何评估系统的基本单元是数据集，它由多个示例组成。数据集中的每个示例代表一个包含输入和预期输出的测试用例：
 
     +   **输入**：这些是 LLM 将处理的数据点。
-
     +   **输出结果**：这些是当给出输入时，LLM 应该产生的预期结果。
 
     数据集通常来自各种来源，包括手动创建、用户反馈或进行顺利或生成 LLM 输出的对话示例。如果您正在考虑从现有系统迁移到 ChatGPT 驱动的代理，那么您的历史对话数据对于评估将至关重要。
@@ -5668,9 +5620,7 @@ LangSmith 提供了用于构建数据集、编辑和版本控制的 UI 和 SDK�
 +   **数据集类型**：LangSmith 支持不同类型的数据集：
 
     +   **键值对**：可以容纳多个输入和输出的键值对。
-
     +   **LLM**：直接字符串输入和输出，通常用于简单的提示-响应模型。
-
     +   **聊天**：结构类似于聊天对话，适合训练在对话上的模型。
 
     在 LangSmith 中创建数据集非常简单，您可以在那里创建和编辑数据集以及示例行，还可以从 CSV 文件导入。
@@ -5680,17 +5630,13 @@ LangSmith 提供了用于构建数据集、编辑和版本控制的 UI 和 SDK�
 +   **评估器**：评估器是评估任务生成的输出的函数或机制。它们将这些输出与预期结果进行比较或应用特定标准以确定输出的质量。评估器返回分数，并为每个示例提供反馈。存在多种不同类型的评估器：
 
     +   **启发式评估器**：这些是执行检查的简单函数，例如验证输出格式（例如，JSON 验证）或与预期输出进行字符串匹配。
-
-    +   **LLM-as-judge**: 高级评估器，使用另一个 LLM 根据内容标准（如冒犯性或相关性）来评估输出质量。
-
+    +   **LLM-as-judge**：高级评估器，使用另一个 LLM 根据内容标准（如冒犯性或相关性）来评估输出质量。
     +   **人工**：手动审查输出，通常用于最终验证或在需要细微判断的情况下使用。
 
-+   **评估结果**：评估的输出通常是**EvaluationResult**，它包含以下内容：
++   **评估结果**：评估的输出通常是 `EvaluationResult`，它包含以下内容：
 
     +   **关键**：正在评估的指标名称（例如，准确性，完整性）。
-
     +   **评分**：衡量输出与预期结果匹配程度或满足评估标准的定量指标。
-
     +   **注释**：可选的见解或评分背后的推理。
 
 现在你已经了解了评估系统的组成部分，在下一节中，我们将通过一个示例来探讨如何将其付诸实践。
@@ -5705,183 +5651,171 @@ Langsmith 使得这种深入的特定评估成为可能，让我们通过一个�
 
 我们的示例由一个 RAG 系统组成，该系统从简单的知识库中回答关于超级马拉松的问题：
 
-1.  **处理源文档并索引**：对于我们的知识库，我们将使用带有一些运行信息的 **source.text** 文本文档源.text。请随意使用您自己的主题领域 - 我只是喜欢跑步！我们遵循前面章节中概述的标准工作流程来创建一个简单的基于简单文本语料库的 LangChain RAG 以进行评估 - 文档分块、嵌入创建以及使用 OpenAI 嵌入和内存中的 Chroma DB 作为向量存储的检索器创建：
 
-    ```py
-    loader = TextLoader('source.txt')
-    documents = loader.load()
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,
-        chunk_overlap=20,
-        length_function=len,
-        is_separator_regex=False,)
-    split_documents = text_splitter.split_documents(documents)
-    embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-    chroma_document_store = Chroma.from_documents(
-        split_documents, embeddings)
-    retriever = chroma_document_store.as_retriever(
-        search_kwargs={"k": 4})
-    ```
 
-1.  **创建一个简单的 LangChain RAG 以进行评估**：在以下代码中，我们创建了一个标准的 RAG 管道来与我们的 Chroma 检索器交互。现在，您应该已经熟悉我们的管道设置。初始化 **ChatOpenAI** 类的一个实例，并从模板字符串创建一个 **ChatPromptTemplate** 实例，其中包含问题和上下文的占位符，这些将在 RAG 管道执行期间填充。接下来，使用 **LangChain 表达式语言**（**LCEL**）将所有内容组合在一起来创建我们的链，您可以调用它来检查一切是否正常工作：
+# 处理源文档并索引
 
-    ```py
-    model = ChatOpenAI(model="gpt-3.5-turbo-0125")
-    template = """You are a helpful documentation Q&A assistant, trained to answer questions about ultra marathon running.
-    Use the following pieces of retrieved context to answer the question.
-    If you don't know the answer, just say that you don't know.
-    Use two sentences maximum and keep the answer concise.
-    Question: {question}
-    Context: {context}
-    Answer:
-    """
-    prompt = ChatPromptTemplate.from_template(template)
-    # Setup RAG pipeline
-    rag_chain = (
-        {"context": retriever,  "question": RunnablePassthrough()}
-        | prompt
-        | model
-        | StrOutputParser()
-    )
-    chain.invoke("do i need to do any long runs in my training")
-    ```
+对于我们的知识库，我们将使用带有一些运行信息的`source.text`文本文档源.text。请随意使用您自己的主题领域——我只是喜欢跑步！我们遵循前面章节中概述的标准工作流程来创建一个简单的基于简单文本语料库的 LangChain RAG 以进行评估——文档分块、嵌入创建以及使用 OpenAI 嵌入和内存中的 Chroma DB 作为向量存储的检索器创建：
 
-1.  **安装 LangSmith 并初始化** **您的客户端**：
+```py
+loader = TextLoader('source.txt')
+documents = loader.load()
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=500,
+    chunk_overlap=20,
+    length_function=len,
+    is_separator_regex=False,)
+split_documents = text_splitter.split_documents(documents)
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+chroma_document_store = Chroma.from_documents(
+    split_documents, embeddings)
+retriever = chroma_document_store.as_retriever(
+    search_kwargs={"k": 4})
+```
 
-    确保您已通过运行 **pip install -U langsmith** 安装了 LangSmith。然后，设置您的环境以使用 LangSmith，然后创建您的 LangSmith 客户端：
+# 创建一个简单的 LangChain RAG 以进行评估
 
-    ```py
-    from langsmith import Client, evaluate
-    from langsmith.schemas import Run, Example
-    # Initialize the LangSmith client
-    client = Client()
-    ```
+在以下代码中，我们创建了一个标准的 RAG 管道来与我们的 Chroma 检索器交互。现在，您应该已经熟悉我们的管道设置。初始化`ChatOpenAI`类的一个实例，并从模板字符串创建一个`ChatPromptTemplate`实例，其中包含问题和上下文的占位符，这些将在 RAG 管道执行期间填充。接下来，使用 LangChain 表达式语言（LCEL）将所有内容组合在一起来创建我们的链，您可以调用它来检查一切是否正常工作：
 
-1.  **创建并填充** **数据集**：
+```py
+model = ChatOpenAI(model="gpt-3.5-turbo-0125")
+template = """You are a helpful documentation Q&A assistant, trained to answer questions about ultra marathon running.
+Use the following pieces of retrieved context to answer the question.
+If you don't know the answer, just say that you don't know.
+Use two sentences maximum and keep the answer concise.
+Question: {question}
+Context: {context}
+Answer:
+"""
+prompt = ChatPromptTemplate.from_template(template)
+# Setup RAG pipeline
+rag_chain = (
+    {"context": retriever,  "question": RunnablePassthrough()}
+    | prompt
+    | model
+    | StrOutputParser()
+)
+chain.invoke("do i need to do any long runs in my training")
+```
 
-    对于 QA 正确性评估，创建一个特别包含关于您特定知识库问题的数据集。每个示例应包括一个问题及其正确答案。我们可以通过从 CSV 导入或编程方式完成此操作：我们创建一个名称和描述，然后调用 client.create_dataset() 来创建数据集，然后使用 create_examples() 添加我们的示例。我们也可以通过从 CSV 导入或编程方式直接添加这些示例：我们创建一个名称和描述，然后调用 **client.create_dataset()** 来创建数据集，然后使用 **create_examples()** 添加我们的示例。我们还可以直接使用 LangSmith UI 添加这些示例：
+# 安装 LangSmith 并初始化您的客户端
 
-    ```py
-    dataset_name = "Ultra Marathon QA Dataset"
-    description = "Dataset for evaluating QA correctness of an ultra marathon chatbot."
-    dataset = client.create_dataset(dataset_name, 
-        description=description)
-    client.create_examples(
-        inputs=[
-            {"question": "How do...", "context": "..."},
-            {"question": "will i...", "context": "..."}
-        ],
-        outputs=[
-            {"answer": "Training..."},
-            {"answer": "Consider buying..."}
-        ],
-        dataset_id=dataset.id,
-    )
-    ```
+确保您已通过运行`pip install -U langsmith`安装了 LangSmith。然后，设置您的环境以使用 LangSmith，然后创建您的 LangSmith 客户端：
 
-    添加示例到数据集的另一个简单选项是从 LangChain 的现有运行中。只需转到 **运行详情** 页面，然后点击 **添加到** **数据集** 按钮。
+```py
+from langsmith import Client, evaluate
+from langsmith.schemas import Run, Example
+# Initialize the LangSmith client
+client = Client()
+```
 
-1.  **定义** **评估方法**：
+# 创建并填充数据集
 
-    创建一个函数来调用我们要评估的东西，在我们的例子中是 RAG 链，但这可以是您管道中的任何可运行元素。创建一个函数来调用我们要评估的东西。在我们的例子中，它是我们的 RAG 链，但这可以是您管道中的任何可运行元素：
+对于 QA 正确性评估，创建一个特别包含关于您特定知识库问题的数据集。每个示例应包括一个问题及其正确答案。我们可以通过从 CSV 导入或编程方式完成此操作：我们创建一个名称和描述，然后调用`client.create_dataset()`来创建数据集，然后使用`create_examples()`添加我们的示例。我们还可以直接使用 LangSmith UI 添加这些示例：
 
-    ```py
-    def predict(inputs: dict):
-        return rag_chain.invoke({"question": inputs["question"]})
-    ```
+```py
+dataset_name = "Ultra Marathon QA Dataset"
+description = "Dataset for evaluating QA correctness of an ultra marathon chatbot."
+dataset = client.create_dataset(dataset_name, 
+    description=description)
+client.create_examples(
+    inputs=[
+        {"question": "How do...", "context": "..."},
+        {"question": "will i...", "context": "..."}
+    ],
+    outputs=[
+        {"answer": "Training..."},
+        {"answer": "Consider buying..."}
+    ],
+    dataset_id=dataset.id,
+)
+```
 
-1.  **为评估器定义输入格式化器**：
+添加示例到数据集的另一个简单选项是从 LangChain 的现有运行中。只需转到**运行详情**页面，然后点击**添加到数据集**按钮。
 
-    定义一个函数来格式化评估器的输入。此步骤确保评估器函数以一致格式接收必要的数据：
+# 定义评估方法
 
-    ```py
-    def format_evaluator_inputs(run: Run, example: Example):
-        return {
-            "input": example.inputs["question"],
-            "prediction": next(iter(run.outputs.values())),
-            "reference": example.outputs["answer"],
-        }
-    ```
+创建一个函数来调用我们要评估的东西，在我们的例子中是 RAG 链，但这可以是您管道中的任何可运行元素：
 
-1.  **配置评估器**：
+```py
+def predict(inputs: dict):
+    return rag_chain.invoke({"question": inputs["question"]})
+```
 
-    在这一步，我们将设置 LangChainStringEvaluator。在这一步，我们将设置**LangChainStringEvaluator**评估者。这涉及到配置它以根据预定义的标准和归一化因素评估聊天机器人的响应的正确性。这个评估者将处理字符串比较，允许对答案准确性进行精确测量：
+# 为评估器定义输入格式化器
 
-    ```py
-    from langsmith.evaluation import LangChainStringEvaluator
-    correctness_evaluator = LangChainStringEvaluator(
-        "labeled_score_string",
-        config={"criteria": "correctness", "normalize_by": 10},
-        prepare_data=format_evaluator_inputs)
-    ```
+定义一个函数来格式化评估器的输入。此步骤确保评估器函数以一致格式接收必要的数据：
 
-    让我们来看看创建评估者的详细情况：
+```py
+def format_evaluator_inputs(run: Run, example: Example):
+    return {
+        "input": example.inputs["question"],
+        "prediction": next(iter(run.outputs.values())),
+        "reference": example.outputs["answer"],
+    }
+```
 
-    +   标签：**‘labeled_score_string’**指定了在评估结果中输出的评分标签。**标签**：**"labeled_score_string"**指定了在评估结果中输出的评分标签。
+# 配置评估器
 
-    +   **配置**：配置包括以下内容：
+在这一步，我们将设置`LangChainStringEvaluator`评估者。这涉及到配置它以根据预定义的标准和归一化因素评估聊天机器人的响应的正确性。这个评估者将处理字符串比较，允许对答案准确性进行精确测量：
 
-        +   “标准”：**“正确性”**，它定义了评估应该衡量什么——在这里，是响应的准确性。**"标准"**: **"正确性"**，它定义了评估应该衡量什么——在这里，是响应的准确性。
+```py
+from langsmith.evaluation import LangChainStringEvaluator
+correctness_evaluator = LangChainStringEvaluator(
+    "labeled_score_string",
+    config={"criteria": "correctness", "normalize_by": 10},
+    prepare_data=format_evaluator_inputs)
+```
 
-        +   **"normalize_by"**：**10**，这调整分数到 0 到 10 的刻度，使其更容易解释结果。
+让我们来看看创建评估者的详细情况：
 
-    +   准备数据：**format_evaluator_inputs**是一个函数，它以评估者可以有效地处理的方式格式化输入、预测和参考。**准备数据**：**format_evaluator_inputs**是一个函数，它以评估者可以有效地处理的方式格式化输入、预测和参考。
+- **标签**：`"labeled_score_string"`指定了在评估结果中输出的评分标签。
+- **配置**：配置包括以下内容：
+  - `"标准"`：`"正确性"`，它定义了评估应该衡量什么——在这里，是响应的准确性。
+  - `"normalize_by"`：`10`，这调整分数到 0 到 10 的刻度，使其更容易解释结果。
+- **准备数据**：`format_evaluator_inputs`是一个函数，它以评估者可以有效地处理的方式格式化输入、预测和参考。
 
-1.  **使用配置的评估者**运行评估：
+# 使用配置的评估者运行评估
 
-    评估者配置完成后，下一步是执行评估。这涉及到在数据集上运行预测函数，并使用评估者评估每个响应。
+评估者配置完成后，下一步是执行评估。这涉及到在数据集上运行预测函数，并使用评估者评估每个响应。
 
-    注意我们使用的是**evaluate()**而不是**run_on_dataset()**，后者正在被弃用但仍然会返回评估结果：
+注意我们使用的是`evaluate()`而不是`run_on_dataset()`，后者正在被弃用但仍然会返回评估结果：
 
-    ```py
-    results = evaluate(
-        predict,
-        data=dataset_name,
-        experiment_prefix="Chat Single Turn",
-        evaluators=[correctness_evaluator],
-        metadata={"model": "gpt-3.5-turbo"},
-    )
-    ```
+```py
+results = evaluate(
+    predict,
+    data=dataset_name,
+    experiment_prefix="Chat Single Turn",
+    evaluators=[correctness_evaluator],
+    metadata={"model": "gpt-3.5-turbo"},
+)
+```
 
-    让我们来看看**evaluate()**调用中的不同元素：
+让我们来看看`evaluate()`调用中的不同元素：
 
-    +   **预测**：预测函数（**predict**）是聊天机器人用来从输入生成答案的。
-
-    +   **数据**：指定用于评估的哪个数据集。这个数据集包含问题和正确答案。
-
-    +   **实验前缀**：这个字符串有助于对系统内的评估结果进行分类和识别。
-
-    +   **评估者**：列表包括在之前步骤中设置的**LangChainStringEvaluator**评估者。您也可以创建自己的自定义评估者并将其包含在这里；您可以使用多个评估者。
-
-    +   **元数据**：包含有关所使用模型版本的信息，便于进一步分析和追溯。
+- **预测**：预测函数（`predict`）是聊天机器人用来从输入生成答案的。
+- **数据**：指定用于评估的哪个数据集。这个数据集包含问题和正确答案。
+- **实验前缀**：这个字符串有助于对系统内的评估结果进行分类和识别。
+- **评估者**：列表包括在之前步骤中设置的`LangChainStringEvaluator`评估者。您也可以创建自己的自定义评估者并将其包含在这里；您可以使用多个评估者。
+- **元数据**：包含有关所使用模型版本的信息，便于进一步分析和追溯。
 
 请记住，LangSmith 还会创建在您从 UI 中选择创建实验时运行的评估代码。这也提供了不同预构建评估链的示例，允许您评估以下内容：
 
-+   正确性
+- 正确性
+- 简洁性
+- 相关性
+- 一致性
+- 损害性
+- 恶意
+- 有用性
+- 争议性
+- 仇视女性
+- 犯罪性
+- 无感觉
 
-+   简洁性
+在撰写本文时，代码示例使用`run_on_dataset()`，但将其迁移到`evaluate()`应该是相当直接的。当您运行`evaluate()`时，这应该在 LangSmith 中创建一个实验，您应该看到以下输出：
 
-+   相关性
-
-+   一致性
-
-+   损害性
-
-+   恶意
-
-+   有用性
-
-+   争议性
-
-+   仇视女性
-
-+   犯罪性
-
-+   无感觉
-
-在撰写本文时，代码示例使用**run_on_dataset()**，但将其迁移到**evaluate()**应该是相当直接的。当您运行**evaluate()**时，这应该在 LangSmith 中创建一个实验，您应该看到以下输出：
-
-在以下位置查看实验“Chat Single Turn-46c45783”的评估结果：
+在以下位置查看实验"Chat Single Turn-46c45783"的评估结果：
 
 ```py
 https://smith.langchain.com/...
@@ -5915,7 +5849,7 @@ Input: {"question": "Do I have to use carbon inserts in my trainers"}
 
 任何评估系统的目标都是提供一个健壮的框架来评估您的代理。LangSmith 使运行评估和提供关于单个和集成组件性能的详细洞察变得容易。使用 LangSmith，您可以更好地为 ChatGPT 应用的生产环境需求做好准备，确保它提供高质量、可靠的响应。
 
-记住 – 成功开发 AI 的关键是持续测试和改进。评估不是一次性的任务，而是开发周期中的常规部分。在下一节中，我们将考虑应用监控。
+记住——成功开发 AI 的关键是持续测试和改进。评估不是一次性的任务，而是开发周期中的常规部分。在下一节中，我们将考虑应用监控。
 
 ## 使用 LangSmith 在生产中的应用监控
 
@@ -5929,29 +5863,24 @@ LangSmith 的监控系统通过允许开发者配置和管理跟踪，使生产�
 
 LangSmith 的跟踪和管理能力通过采样提供选择性数据点记录，通过元数据改进数据组织，并通过反馈集成提供关键见解：
 
-+   **采样**：在生产中至关重要，此功能允许仅记录数据点的子集，以有效地管理数量和相关性
-
-+   **元数据**：将元数据附加到运行中增强了过滤和分组数据的能力，从而促进了更有针对性的分析
-
-+   **反馈**：整合用户反馈有助于突出显示重要的数据点，将注意力集中在最需要的地方
+- **采样**：在生产中至关重要，此功能允许仅记录数据点的子集，以有效地管理数量和相关性
+- **元数据**：将元数据附加到运行中增强了过滤和分组数据的能力，从而促进了更有针对性的分析
+- **反馈**：整合用户反馈有助于突出显示重要的数据点，将注意力集中在最需要的地方
 
 ## 监控工具
 
 LangSmith 提供了一套全面的监控工具，旨在帮助您监控应用程序。以下是关键功能：
 
-+   **过滤功能**：用户可以使用高级过滤选项深入了解特定的运行，这些选项包括按名称、元数据、反馈和全文搜索进行过滤。
-
-+   **监控图表**：**项目**仪表板上的**监控**选项卡提供了各种指标的视觉表示，例如**跟踪延迟**、**每秒令牌数**和**成本**。这些图表支持时间序列分析，并可以深入到特定数据点以进行详细的跟踪表，有助于调试。
-
-+   **元数据分组**：这允许在同一图表中并排比较不同的应用程序版本，这对于 A/B 测试变化特别有用。
+- **过滤功能**：用户可以使用高级过滤选项深入了解特定的运行，这些选项包括按名称、元数据、反馈和全文搜索进行过滤。
+- **监控图表**：**项目**仪表板上的**监控**选项卡提供了各种指标的视觉表示，例如**跟踪延迟**、**每秒令牌数**和**成本**。这些图表支持时间序列分析，并可以深入到特定数据点以进行详细的跟踪表，有助于调试。
+- **元数据分组**：这允许在同一图表中并排比较不同的应用程序版本，这对于 A/B 测试变化特别有用。
 
 ## 高级监控功能
 
 LangSmith 提供其他高级功能，帮助您理解复杂的对话并自动化一些任务。
 
-+   **线程**：对于跟踪是同一对话一部分的应用程序，LangSmith 通过元数据键提供线程化，以便方便地分组相关跟踪。
-
-+   **自动化**：为了减少人工监督，LangSmith 的自动化可以配置为处理重复性任务。设置过滤器后，开发者可以自动化将数据发送到数据集、注释队列或进行在线评估等操作。
+- **线程**：对于跟踪是同一对话一部分的应用程序，LangSmith 通过元数据键提供线程化，以便方便地分组相关跟踪。
+- **自动化**：为了减少人工监督，LangSmith 的自动化可以配置为处理重复性任务。设置过滤器后，开发者可以自动化将数据发送到数据集、注释队列或进行在线评估等操作。
 
 在 LangChain 领域，缺乏一个功能齐全的监控工具，LangSmith 填补了这一空白。
 
@@ -5963,21 +5892,23 @@ LangSmith 提供其他高级功能，帮助您理解复杂的对话并自动化�
 
 ## ChatGPT 和 OpenAI LLMs 的替代方案
 
-去年年初，你可能会争辩说 OpenAI 的 **生成预训练变换器**（**GPT**）LLM 是一场独角戏，很可能是你构建一个由 LLM 驱动的项目的首选。如今，许多公司都在争夺发布最佳模型，导致可供选择的 LLM 数量不断增加，无论是开源的还是封闭的，都可以用来创建一个对话式 AI 系统。LLM 的军备竞赛仍在继续；让我们看看一些例子，值得注意的是这并不是一个详尽的列表：
 
-+   **Meta**: Meta 提供了流行的 LLM 模型系列 Llama。最新的模型，具有 8B 和 70B 参数的 Llama 3 模型，在与其他 LLM 的测试中表现出色，并且以几种方式提供。
 
-+   **Anthropic**: Anthropic 以其专注于构建可靠和可解释的 AI 模型而闻名。他们的主要模型，Claude，旨在增强安全性和可控性，旨在减少有害或误导性的输出。Anthropic 强调道德 AI 发展，利用如 **人类反馈强化学习**（**RLHF**）等技术来微调模型响应，确保它们与人类价值观和安全期望紧密一致。
+去年年初，你可能会争辩说 OpenAI 的**生成预训练变换器**（`GPT`）LLM 是一场独角戏，很可能是你构建一个由 LLM 驱动的项目的首选。如今，许多公司都在争夺发布最佳模型，导致可供选择的 LLM 数量不断增加，无论是开源的还是封闭的，都可以用来创建一个对话式 AI 系统。LLM 的军备竞赛仍在继续；让我们看看一些例子，值得注意的是这并不是一个详尽的列表：
 
-+   **AI21**: AI21 提供了访问 Jurassic-2 和 Jamba 变换器模型。Jurassic-1 是 AI21 Labs 的旗舰模型系列。Jurassic-1 有多种尺寸，从小型模型适合成本效益应用到大型模型可以生成更复杂和细微的文本。这些模型旨在执行广泛的任务，从回答问题和总结文本到生成内容和代码。
++ **Meta**：Meta 提供了流行的 LLM 模型系列 Llama。最新的模型，具有 8B 和 70B 参数的 Llama 3 模型，在与其他 LLM 的测试中表现出色，并且以几种方式提供。
 
-+   **Google**: Google 从不放过提醒我们他们发明了变换器架构，并创建了强大的模型，如 PaLM 2 和最近推出的 Gemini 系列。特别是最新的 Gemini 1.5，以其 100 万个标记的巨大上下文窗口和据说更好的性能而推动了边界。1.5 系列也有三种尺寸：Ultra、Pro 和 Nano。Google 还将 Bard 重命名为 Gemini。到目前为止，我所看到的 Gemini 性能与 GPT-4 模型相当。
++ **Anthropic**：Anthropic 以其专注于构建可靠和可解释的 AI 模型而闻名。他们的主要模型，Claude，旨在增强安全性和可控性，旨在减少有害或误导性的输出。Anthropic 强调道德 AI 发展，利用如**人类反馈强化学习**（`RLHF`）等技术来微调模型响应，确保它们与人类价值观和安全期望紧密一致。
 
-+   Cohere：Cohere 专注于自然语言理解和生成。**Cohere**：Cohere 专注于 NLU 和 **自然语言生成（NLG**）。他们的模型旨在各种应用中，如内容生成、摘要和语义搜索。Cohere 的模型以其用户友好的 API 和强大的安全功能而闻名，适用于数据隐私和应用程序完整性至关重要的企业环境。
++ **AI21**：AI21 提供了访问 Jurassic-2 和 Jamba 变换器模型。Jurassic-1 是 AI21 Labs 的旗舰模型系列。Jurassic-1 有多种尺寸，从小型模型适合成本效益应用到大型模型可以生成更复杂和细微的文本。这些模型旨在执行广泛的任务，从回答问题和总结文本到生成内容和代码。
 
-+   **MistralAI**：MistralAI 将自己定位为专注于企业的 LLM，具有保护隐私的基础设施。他们提供开源模型：Mistral 7B、Mixtral 8x7B 和 Mixtral 8x22B，这些模型是可定制的。它们可以在 Mistral 平台上下载或按需使用。该公司还提供大型和小型优化的商业模型。
++ **Google**：Google 从不放过提醒我们他们发明了变换器架构，并创建了强大的模型，如 PaLM 2 和最近推出的 Gemini 系列。特别是最新的 Gemini 1.5，以其 100 万个标记的巨大上下文窗口和据说更好的性能而推动了边界。1.5 系列也有三种尺寸：Ultra、Pro 和 Nano。Google 还将 Bard 重命名为 Gemini。到目前为止，我所看到的 Gemini 性能与 GPT-4 模型相当。
 
-+   **Cerebras**：Cerebras 发布了一系列 7 个 GPT 模型，参数量从 11 亿到 130 亿不等。他们声称这是训练速度最快、成本最低的一些模型。Cerebras 还提供云基础设施用于模型训练和 Cerebras AI Model Studio，这是一个专门用于训练和微调 LLMs 的平台。
++ **Cohere**：Cohere 专注于自然语言理解和生成。**Cohere**：Cohere 专注于 NLU 和**自然语言生成（NLG）**。他们的模型旨在各种应用中，如内容生成、摘要和语义搜索。Cohere 的模型以其用户友好的 API 和强大的安全功能而闻名，适用于数据隐私和应用程序完整性至关重要的企业环境。
+
++ **MistralAI**：MistralAI 将自己定位为专注于企业的 LLM，具有保护隐私的基础设施。他们提供开源模型：Mistral 7B、Mixtral 8x7B 和 Mixtral 8x22B，这些模型是可定制的。它们可以在 Mistral 平台上下载或按需使用。该公司还提供大型和小型优化的商业模型。
+
++ **Cerebras**：Cerebras 发布了一系列 7 个 GPT 模型，参数量从 11 亿到 130 亿不等。他们声称这是训练速度最快、成本最低的一些模型。Cerebras 还提供云基础设施用于模型训练和 Cerebras AI Model Studio，这是一个专门用于训练和微调 LLMs 的平台。
 
 测试这些模型的一种很好的方法是使用 Hugging Face Chat，在这里你可以从流行的 LLMs 中选择来回答你的问题。你会发现，除非被提示做其他事情，否则所有 LLMs 的回答都有一种细微的风格。这个观察是从我与 VUX World 的杰出人物凯恩·西蒙斯（Kane Simms）的对话中得出的。
 
@@ -5987,7 +5918,7 @@ LangSmith 提供其他高级功能，帮助您理解复杂的对话并自动化�
 
 ## LangChain 的替代方案
 
-我非常喜欢 LangChain，现在它已经完全由 LangSmith 支持，用于在生产环境中监控和运行你的应用程序，它是一个稳固的平台。然而，LangChain 并不是适合每个人，在做出决定之前有很多定义因素。还有很多其他选择。你可以用代码构建自己的应用程序，并直接与 LLM API 交互，同时仍然使用 LangSmith 进行监控。你也可以使用像 **企业级生成式 AI 大型语言模型（GALE**）这样的东西：Kore.ai 的新生产力套件，这是一个无代码解决方案，用于使用最新的 LLM 模型。
+我非常喜欢 LangChain，现在它已经完全由 LangSmith 支持，用于在生产环境中监控和运行你的应用程序，它是一个稳固的平台。然而，LangChain 并不是适合每个人，在做出决定之前有很多定义因素。还有很多其他选择。你可以用代码构建自己的应用程序，并直接与 LLM API 交互，同时仍然使用 LangSmith 进行监控。你也可以使用像**企业级生成式 AI 大型语言模型（GALE）**这样的东西：Kore.ai 的新生产力套件，这是一个无代码解决方案，用于使用最新的 LLM 模型。
 
 或者，还有像 LlamaIndex 这样的选择。LlamaIndex 是一个针对在 LLMs 上构建的应用程序进行优化的综合数据框架。
 
@@ -6007,13 +5938,13 @@ LlamaIndex，凭借其支持的 Python 和 TypeScript SDKs 以及一个充满活
 
 让我们来看看访问和利用 LLMs 的四种不同方式的优缺点：
 
-+   **开源原始 LLMs**：对于那些具有技术专长的人来说，在自己的基础设施上使用开源模型提供了一种可定制的解决方案，以及微调自己专业模型的手段，尽管这可能带来更高的前期技术挑战和巨大的基础设施成本。此外，还有越来越多的开源工具来运行这些模型；例如，**llama.cpp**库。尽管这些工具免费使用，但托管和运营这些模型的相关成本可能相当高，需要专业知识。随着使用量的增加，这些费用和持续维护的需求往往会增加。
++ **开源原始 LLMs**：对于那些具有技术专长的人来说，在自己的基础设施上使用开源模型提供了一种可定制的解决方案，以及微调自己专业模型的手段，尽管这可能带来更高的前期技术挑战和巨大的基础设施成本。此外，还有越来越多的开源工具来运行这些模型；例如，`llama.cpp`库。尽管这些工具免费使用，但托管和运营这些模型的相关成本可能相当高，需要专业知识。随着使用量的增加，这些费用和持续维护的需求往往会增加。
 
-+   **LLM 编排**：提供专业云基础设施以托管和训练模型，同时提供一种简单的方式来编排和公开这些模型以供使用，以及针对特定领域专业知识和用例微调这些模型的方法。大多数**云服务提供商**（**CSP**），如 Google Cloud、**Amazon Web Services**（**AWS**）和 Microsoft Azure，提供**基础设施即服务**（**IaaS**）以托管你的模型。这可能很昂贵，但提供了在不承担基础设施成本的情况下利用开源 LLMs 的能力。还有一些有前景的平台，例如 Quiq，允许你创建由 LLM 驱动的端到端对话助手。
++ **LLM 编排**：提供专业云基础设施以托管和训练模型，同时提供一种简单的方式来编排和公开这些模型以供使用，以及针对特定领域专业知识和用例微调这些模型的方法。大多数**云服务提供商**（`CSP`），如 Google Cloud、**Amazon Web Services**（`AWS`）和 Microsoft Azure，提供**基础设施即服务**（`IaaS`）以托管你的模型。这可能很昂贵，但提供了在不承担基础设施成本的情况下利用开源 LLMs 的能力。还有一些有前景的平台，例如 Quiq，允许你创建由 LLM 驱动的端到端对话助手。
 
-+   **通过 API 的 LLM**：这是组织将 LLM 功能集成到其应用程序中最常用的方法。API 为使用 LLM 开发应用程序提供了一条直接的路径。然而，使用这些 API 也带来了一些挑战，例如成本影响、对数据隐私的担忧、推理延迟问题、速率限制、灾难性遗忘的风险以及模型漂移。
++ **通过 API 的 LLM**：这是组织将 LLM 功能集成到其应用程序中最常用的方法。API 为使用 LLM 开发应用程序提供了一条直接的路径。然而，使用这些 API 也带来了一些挑战，例如成本影响、对数据隐私的担忧、推理延迟问题、速率限制、灾难性遗忘的风险以及模型漂移。
 
-+   **LLM 用户界面**：无需过多介绍，ChatGPT、HuggingChat、Cohere Coral 和 Gemini 等界面直接为用户提供对话体验，并已成为许多人日常生活的一部分。这些界面旨在提供与 LLM 互动的最高效和用户友好的方式。它们通常还使包括其他来源的上下文信息和通过管理历史对话和利用外部工具进行聊天个性化变得容易。
++ **LLM 用户界面**：无需过多介绍，ChatGPT、HuggingChat、Cohere Coral 和 Gemini 等界面直接为用户提供对话体验，并已成为许多人日常生活的一部分。这些界面旨在提供与 LLM 互动的最高效和用户友好的方式。它们通常还使包括其他来源的上下文信息和通过管理历史对话和利用外部工具进行聊天个性化变得容易。
 
 与 LLM 互动的这些方法提供了不同的优势，并带来了不同的挑战，这使得选择取决于您的用例、定制要求、技术专长、资源可用性和预算限制。最后，在下一节中，我们将简要考虑一种越来越受欢迎的新型模型：SLM。
 
@@ -6037,17 +5968,17 @@ LlamaIndex，凭借其支持的 Python 和 TypeScript SDKs 以及一个充满活
 
 要更清楚地了解 SLMs，直接将它们与 LLMs 进行比较很有帮助：
 
-+   **规模和范围**：SLMs 被设计成紧凑和高效，使其适合特定领域和任务。它们在较小的数据集上进行训练，允许更快的训练和推理时间以及针对性的知识。另一方面，LLMs 更大、更全面，在广泛和多样化的数据源上进行训练。LLMs 捕获广泛的语言模式，擅长生成关于几乎所有主题的高度连贯和上下文相关的文本。
++ **规模和范围**：SLMs 被设计成紧凑和高效，使其适合特定领域和任务。它们在较小的数据集上进行训练，允许更快的训练和推理时间以及针对性的知识。另一方面，LLMs 更大、更全面，在广泛和多样化的数据源上进行训练。LLMs 捕获广泛的语言模式，擅长生成关于几乎所有主题的高度连贯和上下文相关的文本。
 
-+   **训练时间和计算资源**：由于规模较大，LLMs 需要更多的计算资源和更长的训练时间。SLMs 由于其较小的尺寸和更简单的架构，在资源有限或需要快速部署的情况下更为实用。
++ **训练时间和计算资源**：由于规模较大，LLMs 需要更多的计算资源和更长的训练时间。SLMs 由于其较小的尺寸和更简单的架构，在资源有限或需要快速部署的情况下更为实用。
 
-+   **领域专业知识**：虽然这两个模型都可以针对特定领域进行微调，但由于 SLMs 尺寸较小且推理时间更快，它们通常在需要特定领域专业知识的情况下效率更高。SLMs 还可以在更小的数据集上进行训练。一个训练良好的特定领域 SLM 与在上下文级别提供领域知识的 LLM 相比，可能表现足够好。
++ **领域专业知识**：虽然这两个模型都可以针对特定领域进行微调，但由于 SLMs 尺寸较小且推理时间更快，它们通常在需要特定领域专业知识的情况下效率更高。SLMs 还可以在更小的数据集上进行训练。一个训练良好的特定领域 SLM 与在上下文级别提供领域知识的 LLM 相比，可能表现足够好。
 
-+   **多功能性和成本**：这取决于具体的应用场景，但 LLMs 由于其更广泛的知识库，在内容生成、翻译和理解复杂查询方面表现出色。然而，经过适当微调的 SLMs 可以在计算成本的一小部分内实现特定对话任务的相当性能。SLM 不需要理解每个主题。SLMs 可以被训练在与特定领域的特定知识的基础上与客户互动，提供定制解决方案并改善用户体验。这可以通过使用专业训练数据微调 SLMs 来实现，并且可能更加直接。此外，微调 SLMs 需要很少的资源。具体的硬件要求以及相关的成本取决于模型大小、复杂性和数据集需求，但这些可能要少得多。
++ **多功能性和成本**：这取决于具体的应用场景，但 LLMs 由于其更广泛的知识库，在内容生成、翻译和理解复杂查询方面表现出色。然而，经过适当微调的 SLMs 可以在计算成本的一小部分内实现特定对话任务的相当性能。SLM 不需要理解每个主题。SLMs 可以被训练在与特定领域的特定知识的基础上与客户互动，提供定制解决方案并改善用户体验。这可以通过使用专业训练数据微调 SLMs 来实现，并且可能更加直接。此外，微调 SLMs 需要很少的资源。具体的硬件要求以及相关的成本取决于模型大小、复杂性和数据集需求，但这些可能要少得多。
 
 ## SLMs 的优点
 
-SLMs 的一个关键好处是它们适合特定应用。它们的专注范围和减少的数据需求使它们非常适合微调特定领域或任务。这种定制化使公司能够创建满足其特定需求的 SLMs，例如情感分析、**命名实体识别**（NER）或特定领域的问答。
+SLMs 的一个关键好处是它们适合特定应用。它们的专注范围和减少的数据需求使它们非常适合微调特定领域或任务。这种定制化使公司能够创建满足其特定需求的 SLMs，例如情感分析、**命名实体识别**（`NER`）或特定领域的问答。
 
 SLMs 还提供了增强的隐私和安全。它们较小的代码库和简单的架构使它们更容易审计，不太可能包含漏洞。这对于医疗保健和金融等行业处理敏感数据来说特别有吸引力。SLMs 降低的计算需求还使本地处理成为可能，从而进一步提高了数据安全性。
 
@@ -6059,7 +5990,7 @@ SLMs 在其特定领域内不太容易出现幻觉。它们在目标数据集上
 
 ## SLMs 的一些例子
 
-Phi-3 是微软最新推出的轻量级 Mini 3B 和 14B 中型最先进开放模型系列，在基准测试中取得了令人印象深刻的性能结果。谷歌的 Gemma 是一系列为效率和用户友好性设计的 SLMs。与其他 SLMs 一样，Gemma 模型可以在日常设备上运行，无需专用硬件。Cerule 是一款强大的图像和语言模型，它将 Gemma 2B 与谷歌的**Sigmoid 损失函数用于语言-图像预训练**（**SigLIP**）相结合，利用高效的数据选择技术。这使得 Cerule 非常适合边缘计算用例。另一个例子是 Llama 2 7B 和现在的 Llama 3 8B，它们不需要大量的硬件要求，还有 Stable Beluga 和 Hugging Face 的 Zephyr。许多这些模型可在 Hugging Face 和 LLM API 提供商的平台以及谷歌 Vertex AI 等云服务上找到。这些模型都是针对对话用例进行训练的。尝试这些模型的一个好方法是使用 Ollama，这是一个在本地机器上运行模型的轻量级框架。
+Phi-3 是微软最新推出的轻量级 Mini 3B 和 14B 中型最先进开放模型系列，在基准测试中取得了令人印象深刻的性能结果。谷歌的 Gemma 是一系列为效率和用户友好性设计的 SLMs。与其他 SLMs 一样，Gemma 模型可以在日常设备上运行，无需专用硬件。Cerule 是一款强大的图像和语言模型，它将 Gemma 2B 与谷歌的**Sigmoid 损失函数用于语言-图像预训练**（`SigLIP`）相结合，利用高效的数据选择技术。这使得 Cerule 非常适合边缘计算用例。另一个例子是 Llama 2 7B 和现在的 Llama 3 8B，它们不需要大量的硬件要求，还有 Stable Beluga 和 Hugging Face 的 Zephyr。许多这些模型可在 Hugging Face 和 LLM API 提供商的平台以及谷歌 Vertex AI 等云服务上找到。这些模型都是针对对话用例进行训练的。尝试这些模型的一个好方法是使用 Ollama，这是一个在本地机器上运行模型的轻量级框架。
 
 ## SLMs 的变革潜力
 
@@ -6071,7 +6002,7 @@ SLMs 有潜力使 AI 访问民主化并推动创新。它们更快的开发周�
 
 然而，也存在局限性：尽管 SLMs 提供了显著的好处，尤其是在效率和成本方面，但它们的适用性有时会根据计划的使用案例而受到限制。
 
-尽管存在任何缺点，它们都提出了一个有力的论点。随着特定模型**平台即服务**（**PaaSs**）和模型训练平台的日益可用，探索和测试 SLMs 的能力变得越来越方便，因此投入时间和精力去研究它们是非常值得的。
+尽管存在任何缺点，它们都提出了一个有力的论点。随着特定模型**平台即服务**（`PaaSs`）和模型训练平台的日益可用，探索和测试 SLMs 的能力变得越来越方便，因此投入时间和精力去研究它们是非常值得的。
 
 # 接下来该怎么做
 
@@ -6088,6 +6019,8 @@ LLM 的未来在于多模型方法。我们可以在 LLM 管道内利用适合�
 然而，在规划 LLM 应用时，模型选择仍然是一个复杂的决策。使用案例、底层数据、领域类型、成本、安全考虑和可维护性等因素在规划生产时都起着至关重要的作用。这些因素突出了探索 ChatGPT 之外替代方案的重要性。SLMs 为特定场景提供了一个引人入胜的选择，尤其是在拥有大量对话日志和历史使用数据的长期对话 AI 系统中，这些数据可以用于微调。
 
 LangChain 生态系统仍然是构建 LLM 驱动应用的强大平台。随着针对几乎任何需求的集成和工具，我们只是触及了其潜力的表面。你可以利用不断增长的向量存储和服务，以及像 Tavily Search 这样的专用工具，来增强我们 LLM 应用的能力。有许多 LangChain 模板的例子，我建议这些是查看更复杂对话用例的好地方。
+
+
 
 在将大型语言模型（LLM）投入生产时，承认其中涉及的风险同样重要。它们具有随机性，即输出中的内在随机性，可能导致不可靠的结果。这需要谨慎规划和稳健的测试方法，尤其是在关键应用中。
 
@@ -6139,7 +6072,7 @@ OpenAI 继续以其 GPT 模型推动边界。我们已经见证了从 GPT-3.5 �
 
 由于本电子书版本没有固定的页码，以下页码仅为参考，基于本书的印刷版。
 
-A
+## A
 
 活跃对话
 
@@ -6193,7 +6126,7 @@ Anthropic 204
 
 自动助手 5
 
-B
+## B
 
 基础大型语言模型 15
 
@@ -6215,7 +6148,7 @@ B
 
 字节对编码（BPE） 17
 
-C
+## C
 
 回调 123
 
@@ -6431,7 +6364,7 @@ ChatGPT 实用应用 34
 
 创建 130, 131
 
-D
+## D
 
 数据集 194
 
@@ -6455,7 +6388,7 @@ D
 
 点积 156
 
-E
+## E
 
 教育和培训，ChatGPT
 
@@ -6499,7 +6432,7 @@ LLM-as-judge 195
 
 可扩展标记语言 (XML) 80
 
-F
+## F
 
 Facebook AI 相似性搜索 (FAISS) 157
 
@@ -6533,7 +6466,7 @@ Facebook AI 相似性搜索 (FAISS) 157
 
 功能 126
 
-G
+## G
 
 一般数据保护条例 (GDPR) 29
 
@@ -6553,7 +6486,7 @@ GPT-4 3, 18, 88
 
 GPT 商店 58
 
-H
+## H
 
 医疗和医疗应用，ChatGPT
 
@@ -6605,7 +6538,7 @@ Ellie，个性 168
 
 超文本标记语言 (HTML) 80
 
-I
+## I
 
 基础设施即服务 (IaaS) 207
 
@@ -6641,11 +6574,11 @@ I
 
 人际心理治疗 (IPT) 12
 
-J
+## J
 
 JavaScript 对象表示法 (JSON) 80
 
-L
+## L
 
 LangChain 98, 160, 165
 
@@ -6785,7 +6718,7 @@ LLMs，在生产中
 
 LLM 用户界面 207
 
-M
+## M
 
 机器学习 (ML) 5
 
@@ -6815,7 +6748,7 @@ MistralAI 205
 
 监控图表 203
 
-N
+## N
 
 命名实体识别 (NER) 209
 
@@ -6827,7 +6760,7 @@ N
 
 自然语言理解 (NLU) 4, 110, 191
 
-O
+## O
 
 OpenAI
 
@@ -6865,7 +6798,7 @@ OpenAI 工具 126
 
 使用 104, 105
 
-P
+## P
 
 过去对话 133
 
@@ -6939,7 +6872,7 @@ Pinecone 157
 
 概念验证（POC） 170，191
 
-R
+## R
 
 RAG 数据源
 
@@ -7003,7 +6936,7 @@ RAG 系统
 
 可运行协议 106, 107
 
-S
+## S
 
 样例对话 46
 
@@ -7031,7 +6964,9 @@ S
 
 成长 207
 
-变革潜力 210
+
+
+# 变革潜力 210
 
 与大型语言模型 (LLMs) 对比 208, 209
 
@@ -7039,19 +6974,16 @@ S
 
 语音转文本 (STT) 13
 
-策略，用于管理内存问题
+## 策略，用于管理内存问题
 
-分页 87
-
-提示最小化 88
-
-选择性截断 87
-
-摘要 87
+- 分页 87
+- 提示最小化 88
+- 选择性截断 87
+- 摘要 87
 
 监督学习（SL）16
 
-T
+## T
 
 任务 195
 
@@ -7059,13 +6991,13 @@ Tavily 搜索 128
 
 温度 87
 
-text-embedding-3-large 153
+`text-embedding-3-large` 153
 
-text-embedding-3-small 153
+`text-embedding-3-small` 153
 
-text-embedding-ada-00 153
+`text-embedding-ada-00` 153
 
-文本分割
+## 文本分割
 
 可管理的块，使用 160, 161 创建
 
@@ -7079,41 +7011,30 @@ text-embedding-ada-00 153
 
 使用，与代理 129, 130 一起
 
-跟踪和管理能力，LangChain
+## 跟踪和管理能力，LangChain
 
-反馈 203
+- 反馈 203
+- 元数据 203
+- 抽样 203
 
-元数据 203
+## 跟踪技术
 
-抽样 203
+- 回调 123
+- 调试 122
+- 长篇日志 122
+- 长篇日志 123
 
-跟踪技术
-
-回调 123
-
-调试 122
-
-长篇日志 122
-
-长篇日志 123
-
-U
+## U
 
 UI 功能，OpenAI 游乐场
 
-AI 模型 60
-
-内容过滤器首选项 60
-
-历史按钮 60
-
-模式设置 60
-
-参数 60
-
-预设，保存 59
-
-查看代码选项 61
+- AI 模型 60
+- 内容过滤器首选项 60
+- 历史按钮 60
+- 模式设置 60
+- 参数 60
+- 预设，保存 59
+- 查看代码选项 61
 
 美国医学执照考试（USMLE） 22
 
@@ -7121,41 +7042,35 @@ AI 模型 60
 
 用户角色 42
 
-V
+## V
 
 向量 152
 
-向量数据库
+### 向量数据库
 
-优点 155
+- 优点 155
+- 示例 157
+- 选择 157
+- 工作 156
 
-示例 157
+### 向量存储
 
-选择 157
+- 嵌入式搜索 155
+- 嵌入式存储 155
+- 长篇日志 122
+- 长篇日志 123
 
-工作 156
-
-向量存储
-
-嵌入式搜索 155
-
-嵌入式存储 155
-
-长篇日志 122
-
-长篇日志 123
-
-W
+## W
 
 Woebot
 
-URL 24
+- URL 24
 
 词嵌入 152，153
 
 Wysa
 
-URL 24
+- URL 24
 
 ![图片](img/chatgpt-for-conversational-ai-and-chatbots-Image3078.png)
 
@@ -7166,16 +7081,12 @@ URL 24
 # 为什么订阅？
 
 +   使用来自 4,000 多位行业专业人士的实用电子书和视频，节省学习时间，增加编码时间
-
 +   通过为您量身定制的技能计划提高您的学习效果
-
 +   每月免费获得一本电子书或视频
-
 +   完全可搜索，方便快速获取关键信息
-
 +   复制粘贴，打印和收藏内容
 
-您知道 Packt 为每本书都提供电子书版本，包括 PDF 和 ePub 文件吗？您可以在 [packtpub.com](http://packtpub.com) 升级到电子书版本，并且作为印刷书客户，您有权获得电子书副本的折扣。如需了解更多详情，请联系我们 customercare@packtpub.com。
+您知道 Packt 为每本书都提供电子书版本，包括 PDF 和 ePub 文件吗？您可以在 [packtpub.com](http://packtpub.com) 升级到电子书版本，并且作为印刷书客户，您有权获得电子书副本的折扣。如需了解更多详情，请联系我们 `customercare@packtpub.com`。
 
 在 [www.packtpub.com](http://www.packtpub.com)，您还可以阅读一系列免费的技术文章，订阅各种免费通讯，并享受 Packt 书籍和电子书的独家折扣和优惠。
 
@@ -7192,15 +7103,10 @@ URL 24
 ISBN: 978-1-80512-756-7
 
 +   在自然语言处理任务中使用 ChatGPT API 建立坚实的基础
-
 +   构建、部署并利用各种桌面和 SaaS 人工智能应用
-
 +   无缝集成 ChatGPT 到现有的框架，如 Flask、Django 和 Microsoft Office API
-
 +   通过集成 DALL-E API 来激发您的创造力，在桌面应用程序中产生令人惊叹的 AI 生成艺术
-
 +   体验 Whisper API 的语音识别和文本到语音功能
-
 +   发现通过微调过程优化 ChatGPT 模型的技术
 
 ![](https://www.amazon.in/dp/1805123343)
@@ -7212,15 +7118,10 @@ ISBN: 978-1-80512-756-7
 ISBN: 978-1-80512-334-7
 
 +   利用 ChatGPT 的颠覆性见解，在投资、交易和报告中称霸
-
 +   掌握 Power BI 动态财务可视化、自定义仪表板和有影响力的图表
-
 +   将人工智能和 ChatGPT 应用于高级财务分析和新闻分析中的自然语言处理（NLP）
-
 +   利用 ChatGPT 进行强大的市场情绪分析，抓住投资机会
-
 +   通过数据建模、源连接和 Power BI 集成释放您的财务分析潜力
-
 +   理解数据安全的重要性，并采用最佳实践来使用 ChatGPT 和 Power BI
 
 # Packt 正在寻找像您这样的作者

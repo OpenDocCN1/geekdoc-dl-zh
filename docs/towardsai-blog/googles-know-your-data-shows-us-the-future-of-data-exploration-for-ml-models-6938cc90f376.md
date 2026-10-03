@@ -1,3 +1,4 @@
+
 # Google 的 Know Your Data 向我们展示了 ML 模型数据探索的未来
 
 > 原文：<https://pub.towardsai.net/googles-know-your-data-shows-us-the-future-of-data-exploration-for-ml-models-6938cc90f376?source=collection_archive---------0----------------------->
@@ -25,8 +26,11 @@ thesequence.substack.com](https://thesequence.substack.com/)
 从功能的角度来看，KYD 提供了视觉探索机制，可以帮助回答 ML 数据集中的以下问题:
 
 *   *数据损坏了吗？*
+
 *   *数据敏感吗？*
+
 *   *数据有差距吗？*
+
 *   *数据集在各种属性之间是否平衡？*
 
 在高层次上，KYD 提供了广泛的功能，允许数据科学家探索 ML 数据集的要素和属性之间的关系。KYD 包括现有功能，也包括使用谷歌[云视觉 API](https://cloud.google.com/vision) 自动计算的功能。例如，下图说明了如何使用 KYD 来探索著名的 [COCO 字幕数据集](https://arxiv.org/pdf/1504.00325.pdf)中图像的性别偏见相关性。

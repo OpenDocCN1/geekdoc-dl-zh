@@ -1,3 +1,4 @@
+
 # ELI5:期望最大化聚类
 
 > 原文：<https://pub.towardsai.net/expectation-maximization-em-clustering-every-data-scientist-should-know-2b47fbd0dbc0?source=collection_archive---------1----------------------->
@@ -74,11 +75,11 @@
 
 **第二步(E 步):**找出哪一个点离两个高斯点中的哪一个更近。没有硬任务完成。每个点都有分配给蓝色和黄色分布的概率。
 
-使用以下公式计算将点 x 分配给具有均值‘μ’和标准偏差’**【σ’**的高斯分布的概率:
+使用以下公式计算将点 `x` 分配给具有均值`‘μ’`和标准偏差`’**【σ’**`的高斯分布的概率:
 
 ![](img/4159e855cb559cd777f21d0932c06d0c.png)
 
-将数据点 x 分配给分布 y 的概率(图片由作者提供)
+将数据点 `x` 分配给分布 `y` 的概率(图片由作者提供)
 
 ![](img/f0814cd2e2ea05d368351c70ce4d1b24.png)
 
@@ -92,7 +93,7 @@
 
 **第三步(M 步):**更新高斯分布的均值和方差，以改进点分配。
 
-使用每个点(y *1* ，y *2* ，…)的概率更新每个分布的平均值和标准偏差。第二步计算的 y *n* ，如下图。
+使用每个点(`y *1* `，`y *2* `，…)的概率更新每个分布的平均值和标准偏差。第二步计算的 `y *n* `，如下图。
 
 ![](img/b681554d2b161642d56ff483a636cb20.png)
 
@@ -114,7 +115,7 @@
 
 ## 怎么挑 K？
 
-就像 k-means 聚类中没有直接的方法找到 k 一样，高斯混合也没有直接的方法。
+就像 k-means 聚类中没有直接的方法找到 `k` 一样，高斯混合也没有直接的方法。
 
 直觉上，我们希望在假设数据是从高斯混合模型生成的情况下，最大化数据的对数似然。
 
@@ -124,7 +125,7 @@
 
 如果高斯数等于数据点数(每个数据点都有自己的高斯数)，对数似然将达到最大值。但是，凭直觉，这并不理想，所以我们必须找出一个停止条件。那么解决办法是什么呢？
 
-奥卡姆剃刀原则:我们需要在所有模型中选择最‘简单’的模型来拟合我们的数据。我们可以通过最大化 BIC 和最小化 AIC 来做到这一点，在这种情况下，它会惩罚具有大量特征(或高斯)的模型，并尝试选择一个简单的模型。
+奥卡姆剃刀原则:我们需要在所有模型中选择最‘简单’的模型来拟合我们的数据。我们可以通过最大化 `BIC` 和最小化 `AIC` 来做到这一点，在这种情况下，它会惩罚具有大量特征(或高斯)的模型，并尝试选择一个简单的模型。
 
 ## 什么时候使用高斯混合模型？
 
@@ -135,7 +136,7 @@
 
 ***导入需要的包***
 
-```
+```python
 # for matrix inverse
 **import** **numpy** **as** **np**                              
 **from** **numpy.linalg** **import** inv                    *# for matrix inverse*
@@ -145,7 +146,7 @@
 
 ***创建输入数据***
 
-```
+```python
 # consider a random mean and covariance value
 m1 = [2,2]     
 m2 = [10,10]                                              
@@ -158,7 +159,7 @@ d = np.concatenate((x, y), axis=0)
 
 ***标绘输入数据***
 
-```
+```python
 plt.figure(figsize=(10,10))                                 
 plt.scatter(d[:,0], d[:,1], marker='o')     
 plt.axis('equal')                                  
@@ -173,7 +174,7 @@ plt.show()
 
 > ***第一步:参数的初始猜测***
 
-```
+```python
 m1 = random.choice(d)
 m2 = random.choice(d)
 cov1 = np.cov(np.transpose(d))
@@ -183,7 +184,7 @@ pi = 0.5
 
 ***标绘初始状态***
 
-```
+```python
 x1 = np.linspace(-4,11,200)  
 x2 = np.linspace(-4,11,200)
 X, Y = np.meshgrid(x1,x2) Z1 = multivariate_normal(m1, cov1)  
@@ -204,7 +205,7 @@ plt.show()
 
 > ***第二步:期望第二步***
 
-```
+```python
 *##Expectation step*
 **def** Estep(lis1):
     m1=lis1[0]
@@ -222,7 +223,7 @@ plt.show()
 
 > ***第三步:最大化步骤***
 
-```
+```python
 *## Maximization step*
 **def** Mstep(eval1):
     num_mu1,din_mu1,num_mu2,din_mu2=0,0,0,0 **for** i **in** range(0,len(d)):
@@ -243,7 +244,7 @@ plt.show()
 
 ***功能绘制 EM 算法***
 
-```
+```python
 **def** plot(lis1):
     mu1=lis1[0]
     mu2=lis1[1]
@@ -264,7 +265,7 @@ plt.show()
 
 > ***第四步:调用函数，重复直到收敛***
 
-```
+```python
 iterations = 20
 lis1=[m1,m2,cov1,cov2,pi]
 for i in range(0,iterations):
@@ -282,12 +283,12 @@ for i in range(0,iterations):
 
 你可以在收件箱里看到我所有的帖子。 [***说到这里*** *！*](https://anmol3015.medium.com/subscribe)
 
-*如果你自己喜欢体验中等，可以考虑通过* [***报名会员***](https://anmol3015.medium.com/membership) *来支持我和其他几千个作家。它每个月只需要 5 美元，它极大地支持了我们，作家，你可以在媒体上看到所有精彩的故事。*
 
-## **参考:**
 
-[](https://medium.com/@prateek.shubham.94/expectation-maximization-algorithm-7a4d1b65ca55) [## 期望值最大化算法
+如果你自己喜欢体验中等，可以考虑通过[报名会员](https://anmol3015.medium.com/membership)来支持我和其他几千个作家。它每个月只需要 5 美元，它极大地支持了我们，作家，你可以在媒体上看到所有精彩的故事。
 
-### K-means 方法是硬分配聚类的一个例子，其中每个点只能属于一个聚类…
+## 参考
 
-medium.com](https://medium.com/@prateek.shubham.94/expectation-maximization-algorithm-7a4d1b65ca55)
+[期望值最大化算法](https://medium.com/@prateek.shubham.94/expectation-maximization-algorithm-7a4d1b65ca55)
+
+K-means 方法是硬分配聚类的一个例子，其中每个点只能属于一个聚类…

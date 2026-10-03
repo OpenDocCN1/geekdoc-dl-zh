@@ -1,8 +1,9 @@
+
 # 如何在 PyTorch 中从头开始实现 YOLO (v3)对象检测器:第 2 部分
 
 > 原文：<https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-2/>
 
-图片来源:凯罗尔·马杰克。查看他的 YOLO v3 实时检测视频[这里](https://www.youtube.com/watch?v=8jfscFuP9k)
+图片来源:凯罗尔·马杰克。查看他的 YOLO v3 实时检测视频[这里](https://www.youtube.com/watch?v=8jscfFuP9k)
 
 这是从头开始实现 YOLO v3 检测器教程的第 2 部分。在最后一部分，我解释了 YOLO 是如何工作的，在这一部分，我们将在 PyTorch 中实现 YOLO 使用的层。换句话说，这是我们创建模型的构建模块的部分。
 
@@ -11,13 +12,9 @@
 本教程分为 5 个部分:
 
 1.  第一部分:了解 YOLO 是如何运作的
-
 2.  第 2 部分(这一部分):创建网络体系结构的各层
-
 3.  [第三部分:实现网络的前向传递](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-3/)
-
 4.  [第 4 部分:目标置信度阈值和非最大值抑制](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-4/)
-
 5.  [第五部分:设计输入和输出管道](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-5/)
 
 #### 先决条件
@@ -311,33 +308,37 @@ def create_modules(blocks):
 
 接下来，我们编写代码来创建*路线*和*快捷方式*层。
 
-```py
- #If it is a route layer
-        elif (x["type"] == "route"):
-            x["layers"] = x["layers"].split(',')
-            #Start  of a route
-            start = int(x["layers"][0])
-            #end, if there exists one.
-            try:
-                end = int(x["layers"][1])
-            except:
-                end = 0
-            #Positive anotation
-            if start > 0: 
-                start = start - index
-            if end > 0:
-                end = end - index
-            route = EmptyLayer()
-            module.add_module("route_{0}".format(index), route)
-            if end < 0:
-                filters = output_filters[index + start] + output_filters[index + end]
-            else:
-                filters= output_filters[index + start]
 
-        #shortcut corresponds to skip connection
-        elif x["type"] == "shortcut":
-            shortcut = EmptyLayer()
-            module.add_module("shortcut_{}".format(index), shortcut) 
+
+# 创建路径层
+
+```py
+# If it is a route layer
+elif (x["type"] == "route"):
+    x["layers"] = x["layers"].split(',')
+    # Start of a route
+    start = int(x["layers"][0])
+    # end, if there exists one.
+    try:
+        end = int(x["layers"][1])
+    except:
+        end = 0
+    # Positive anotation
+    if start > 0:
+        start = start - index
+    if end > 0:
+        end = end - index
+    route = EmptyLayer()
+    module.add_module("route_{0}".format(index), route)
+    if end < 0:
+        filters = output_filters[index + start] + output_filters[index + end]
+    else:
+        filters = output_filters[index + start]
+
+# shortcut corresponds to skip connection
+elif x["type"] == "shortcut":
+    shortcut = EmptyLayer()
+    module.add_module("shortcut_{}".format(index), shortcut)
 ```
 
 创建路径层的代码值得好好解释一下。首先，我们提取`layers`属性的值，将其转换为整数并存储在一个列表中。
@@ -345,91 +346,91 @@ def create_modules(blocks):
 然后，我们有一个新的层称为`EmptyLayer`，顾名思义，这只是一个空层。
 
 ```py
-route = EmptyLayer() 
+route = EmptyLayer()
 ```
 
-它被定义为。
+它被定义为：
 
 ```py
 class EmptyLayer(nn.Module):
     def __init__(self):
-        super(EmptyLayer, self).__init__() 
+        super(EmptyLayer, self).__init__()
 ```
 
-###### 等等，一个空层？
+## 等等，一个空层？
 
-现在，一个空层可能看起来很奇怪，因为它什么也不做。路由层就像任何其他层一样执行操作(向前移动上一层/连接)。在 PyTorch 中，当我们定义一个新的层时，我们子类化`nn.Module`并在`nn.Module`对象的`forward`函数中编写该层执行的操作。
+现在，一个空层可能看起来很奇怪，因为它什么也不做。路由层就像任何其他层一样执行操作（向前移动上一层/连接）。在 PyTorch 中，当我们定义一个新的层时，我们子类化`nn.Module`并在`nn.Module`对象的`forward`函数中编写该层执行的操作。
 
 为了设计路由块的层，我们必须构建一个用属性`layers`的值初始化的`nn.Module`对象作为它的成员。然后，我们可以编写代码在`forward`函数中连接/提出特征地图。最后，我们在网络的第`forward`功能中执行这一层。
 
-但是考虑到连接的代码相当短且简单(在特性图上调用`torch.cat`),如上设计一个层将导致不必要的抽象，这只会增加锅炉板代码。相反，我们可以做的是放置一个虚拟层来代替建议的路由层，然后在代表暗网的`nn.Module`对象的`forward`函数中直接执行连接。(如果最后一行对你来说没有太大意义，建议你去看看`nn.Module`类在 PyTorch 中是如何使用的。底部链接)
+但是考虑到连接的代码相当短且简单（在特性图上调用`torch.cat`），如上设计一个层将导致不必要的抽象，这只会增加锅炉板代码。相反，我们可以做的是放置一个虚拟层来代替建议的路由层，然后在代表暗网的`nn.Module`对象的`forward`函数中直接执行连接。（如果最后一行对你来说没有太大意义，建议你去看看`nn.Module`类在 PyTorch 中是如何使用的。底部链接）
 
-路径层前面的卷积层将其内核应用于(可能连接)来自前一层的要素地图。以下代码更新了变量`filters`以保存路径图层输出的过滤器数量。
+路径层前面的卷积层将其内核应用于（可能连接）来自前一层的要素地图。以下代码更新了变量`filters`以保存路径图层输出的过滤器数量。
 
 ```py
 if end < 0:
-    #If we are concatenating maps
+    # If we are concatenating maps
     filters = output_filters[index + start] + output_filters[index + end]
 else:
-    filters= output_filters[index + start] 
+    filters = output_filters[index + start]
 ```
 
-快捷层也利用空层，因为它也执行非常简单的操作(加法)。不需要更新变量`filters`,因为它只是将前一层的特征图添加到后一层的特征图中。
+快捷层也利用空层，因为它也执行非常简单的操作（加法）。不需要更新变量`filters`，因为它只是将前一层的特征图添加到后一层的特征图中。
 
-###### YOLO 层
+## YOLO 层
 
 最后，我们编写创建 *YOLO* 层的代码。
 
 ```py
- #Yolo is the detection layer
-        elif x["type"] == "yolo":
-            mask = x["mask"].split(",")
-            mask = [int(x) for x in mask]
+# Yolo is the detection layer
+    elif x["type"] == "yolo":
+        mask = x["mask"].split(",")
+        mask = [int(x) for x in mask]
 
-            anchors = x["anchors"].split(",")
-            anchors = [int(a) for a in anchors]
-            anchors = [(anchors[i], anchors[i+1]) for i in range(0, len(anchors),2)]
-            anchors = [anchors[i] for i in mask]
+        anchors = x["anchors"].split(",")
+        anchors = [int(a) for a in anchors]
+        anchors = [(anchors[i], anchors[i+1]) for i in range(0, len(anchors), 2)]
+        anchors = [anchors[i] for i in mask]
 
-            detection = DetectionLayer(anchors)
-            module.add_module("Detection_{}".format(index), detection) 
+        detection = DetectionLayer(anchors)
+        module.add_module("Detection_{}".format(index), detection)
 ```
 
 我们定义了一个新的层`DetectionLayer`，它包含了用来检测边界框的锚点。
 
-检测层定义为
+检测层定义为：
 
 ```py
 class DetectionLayer(nn.Module):
     def __init__(self, anchors):
         super(DetectionLayer, self).__init__()
-        self.anchors = anchors 
+        self.anchors = anchors
 ```
 
 在循环的最后，我们做一些簿记工作。
 
 ```py
- module_list.append(module)
-        prev_filters = filters
-        output_filters.append(filters) 
+module_list.append(module)
+prev_filters = filters
+output_filters.append(filters)
 ```
 
 这就结束了循环体。在函数`create_modules`的末尾，我们返回一个包含`net_info`和`module_list`的元组。
 
 ```py
-return (net_info, module_list) 
+return (net_info, module_list)
 ```
 
-#### 测试代码
+## 测试代码
 
 您可以通过在`darknet.py`的末尾键入以下几行并运行该文件来测试您的代码。
 
 ```py
 blocks = parse_cfg("cfg/yolov3.cfg")
-print(create_modules(blocks)) 
+print(create_modules(blocks))
 ```
 
-您将看到一个很长的列表，(正好包含 106 个条目)，其元素如下所示
+您将看到一个很长的列表，（正好包含 106 个条目），其元素如下所示：
 
 ```py
 .
@@ -451,15 +452,15 @@ print(create_modules(blocks))
    )
 .
 .
-. 
+.
 ```
 
 这部分到此为止。在接下来的[部分](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-3/)中，我们将组装已经创建的构建模块，以从图像中产生输出。
 
-#### 进一步阅读
+## 进一步阅读
 
-1.  [PyTorch 教程](http://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html)
-2.  [nn。模块，nn。参数类别](http://pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html#define-the-network)
-3.  [nn。ModuleList 和 nn。顺序](https://discuss.pytorch.org/t/when-should-i-use-nn-modulelist-and-when-should-i-use-nn-sequential/5463)
+1. [PyTorch 教程](http://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html)
+2. [nn.Module，nn.Parameter 类别](http://pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html#define-the-network)
+3. [nn.ModuleList 和 nn.Sequential](https://discuss.pytorch.org/t/when-should-i-use-nn-modulelist-and-when-should-i-use-nn-sequential/5463)
 
-Ayoosh Kathuria 目前在印度国防研究与发展组织实习，致力于改进粒状视频中的物体检测。当他不工作的时候，他不是在睡觉就是在用吉他弹奏平克·弗洛伊德。你可以在 [LinkedIn](https://www.linkedin.com/in/ayoosh-kathuria-44a319132/) 上和他联系，或者在[GitHub](https://github.com/ayooshkathuria)T5 上看看他做了些什么
+Ayoosh Kathuria 目前在印度国防研究与发展组织实习，致力于改进粒状视频中的物体检测。当他不工作的时候，他不是在睡觉就是在用吉他弹奏平克·弗洛伊德。你可以在 [LinkedIn](https://www.linkedin.com/in/ayoosh-kathuria-44a319132/) 上和他联系，或者在 [GitHub](https://github.com/ayooshkathuria) 上看看他做了些什么。

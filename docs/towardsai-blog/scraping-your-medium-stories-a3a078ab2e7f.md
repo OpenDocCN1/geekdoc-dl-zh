@@ -1,3 +1,4 @@
+
 # 刮掉你的媒介故事
 
 > 原文：<https://pub.towardsai.net/scraping-your-medium-stories-a3a078ab2e7f?source=collection_archive---------2----------------------->
@@ -18,7 +19,7 @@
 
 # 网页抓取
 
-网络抓取是从网站提取数据的过程。我们可以用它来“收集”社交媒体上的帖子、新闻文章，就我们而言，还有媒体报道。为了帮助我们，我们可以使用几个库，包括 BeautifulSoup 和 requests。有了这些，只需要三到四行代码就可以完成几乎所有的事情:
+网络抓取是从网站提取数据的过程。我们可以用它来“收集”社交媒体上的帖子、新闻文章，就我们而言，还有媒体报道。为了帮助我们，我们可以使用几个库，包括 `BeautifulSoup` 和 `requests`。有了这些，只需要三到四行代码就可以完成几乎所有的事情:
 
 ```
 url='[https://medium.com'](https://medium.com/feed/@joaquindecastro')
@@ -37,7 +38,7 @@ some_tag = content.find_all('tag')
 
 ## 网址
 
-正如我们在上面看到的，我们需要一个真正的网页，在那里我们可以获得所有这些有趣的数据。我们可以尝试我们的中型个人资料页面(像 https://medium.com/@joaquindecastro 的 T4 T5)，但是那里的信息隐藏在混乱的源代码中，解析起来很麻烦。相反，我们可以使用 Medium 为每个作者提供的 RSS 提要(比如[https://medium.com/feed/@joaquindecastro)](https://medium.com/feed/@joaquindecastro))。
+正如我们在上面看到的，我们需要一个真正的网页，在那里我们可以获得所有这些有趣的数据。我们可以尝试我们的中型个人资料页面(像 `https://medium.com/@joaquindecastro`)，但是那里的信息隐藏在混乱的源代码中，解析起来很麻烦。相反，我们可以使用 Medium 为每个作者提供的 RSS 提要(比如 `https://medium.com/feed/@joaquindecastro`)。
 
 当我们打开这个页面时，我们可以看到信息已经在 XML 标记中显示出来了。这不仅更容易刮擦，而且我们可以完全避免检查任何源代码！
 
@@ -61,11 +62,11 @@ content = str(content).replace('<![CDATA[','').replace(']]>','')
 content = BeautifulSoup(content, 'html.parser')
 ```
 
-> *💡*记得先将内容变量转换成一个**字符串**，然后再转换回一个 BeautifulSoup **对象**，否则我们会遇到属性和类型错误
+> *💡*记得先将内容变量转换成一个**字符串**，然后再转换回一个 `BeautifulSoup` **对象**，否则我们会遇到属性和类型错误
 
 ## 获取最近文章的列表
 
-查看 RSS 提要，我们看到每篇文章的信息都在一个<item>标签中。</item>
+查看 RSS 提要，我们看到每篇文章的信息都在一个 `<item>` 标签中。
 
 ```
 A snippet of my RSS feed**<item>**
@@ -102,7 +103,7 @@ A snippet of my RSS feed**<item>**
 
 由于我们想要获得每篇文章的信息**，我们应该遍历所有这些条目标签。**
 
-要获得一个“可迭代”对象，我们可以使用 BeautifulSoup 的 find_all 属性，如下所示:
+要获得一个“可迭代”对象，我们可以使用 `BeautifulSoup` 的 `find_all` 属性，如下所示:
 
 ```
 articles = content.find_all('item')
@@ -120,7 +121,7 @@ for a in articles:
 
 ## 标题
 
-首先，获取每篇文章的标题是有意义的。扫描 XML 文档，我们可以发现所有的标题都在一个<title>标签中</title>
+首先，获取每篇文章的标题是有意义的。扫描 XML 文档，我们可以发现所有的标题都在一个 `<title>` 标签中。
 
 ```
 <item>
@@ -128,13 +129,13 @@ for a in articles:
 ...
 ```
 
-要检索它，我们所要做的就是使用 BeautifulSoup 的‘find’属性(每篇文章只有一个标题，所以不需要使用 find_all)
+要检索它，我们所要做的就是使用 `BeautifulSoup` 的 `find` 属性(每篇文章只有一个标题，所以不需要使用 `find_all`)
 
 ```
 title = a.find('title').text
 ```
 
-> *💡*这个。文本只是删除标签，在本例中是<标题>和</标题>，只留下我们需要的文本
+> *💡*这个。文本只是删除标签，在本例中是 `<title>` 和 `</title>`，只留下我们需要的文本
 
 ## 小标题
 
@@ -147,14 +148,14 @@ title = a.find('title').text
 ...
 ```
 
-在我们的中型文章上加一个副标题是一个很好的做法，这样读者就知道从一篇文章中可以期待什么。回头看看我们的 RSS 提要，我们可以在一个段落标签中找到我们的副标题。但是页面中有多个段落标签，所以我们需要一种方法来区分它和其他的。这可以通过唯一的 class = " medium-feed-snippet "--我们可以看到它只分配给了副标题-和 attrs 参数来实现。
+在我们的中型文章上加一个副标题是一个很好的做法，这样读者就知道从一篇文章中可以期待什么。回头看看我们的 RSS 提要，我们可以在一个段落标签中找到我们的副标题。但是页面中有多个段落标签，所以我们需要一种方法来区分它和其他的。这可以通过唯一的 `class = " medium-feed-snippet "` --我们可以看到它只分配给了副标题--和 `attrs` 参数来实现。
 
 ```
 for subtitle in a.find_all('p', attrs={'class':'medium-feed-snippet'}):
   subtitle = subtitle.text
 ```
 
-我们在这里使用 find_all 是因为使用 find 会导致属性错误:
+我们在这里使用 `find_all` 是因为使用 `find` 会导致属性错误:
 
 ```
 subtitle = a.find('subtitle').text
@@ -172,7 +173,7 @@ subtitle = a.find('subtitle').text
 ...
 ```
 
-提要还为我们提供了图像源。我们可以应用到目前为止我们所做的，除了我们使用一个['src']键来获得图像的链接:
+提要还为我们提供了图像源。我们可以应用到目前为止我们所做的，除了我们使用一个 `['src']` 键来获得图像的链接:
 
 ```
 for img in a.find_all('img', src=True):
@@ -188,7 +189,7 @@ for img in a.find_all('img', src=True):
 ...
 ```
 
-长话短说，我们不会抓取整篇文章的内容，但是我们可以获得中间文章的链接。当我们将这些文章列在一个单独的网站(比如博客或作品集)上时，这是很有帮助的，我们可以在那里将浏览者重定向到完整的文章。同样，除了我们使用['href']键之外，它几乎与特征图像完全相同。
+长话短说，我们不会抓取整篇文章的内容，但是我们可以获得中间文章的链接。当我们将这些文章列在一个单独的网站(比如博客或作品集)上时，这是很有帮助的，我们可以在那里将浏览者重定向到完整的文章。同样，除了我们使用 `['href']` 键之外，它几乎与特征图像完全相同。
 
 ```
 for link in a.find_all('a', href=True):
@@ -197,7 +198,7 @@ for link in a.find_all('a', href=True):
 
 ## 出版者
 
-找到发表该故事的出版物可能会有点棘手。没有直接指定发布名称。但是只要稍微动动脑筋，我们就可以看到，通过文章链接可以找到该出版物。因此，给定用户提交的出版物以及相应的出版物 slug(medium.com/的“走向人工智能”部分**走向人工智能**)，我们可以如下运行可能的出版物:
+找到发表该故事的出版物可能会有点棘手。没有直接指定发布名称。但是只要稍微动动脑筋，我们就可以看到，通过文章链接可以找到该出版物。因此，给定用户提交的出版物以及相应的出版物 slug(`medium.com/`的“走向人工智能”部分**走向人工智能**)，我们可以如下运行可能的出版物:
 
 ```
 if 'towards-artificial-intelligence' in link:
@@ -228,7 +229,7 @@ if 'towards-artificial-intelligence' in link:
 </category>
 ```
 
-刮中等标签可以帮助是在我们的网站后来纳入搜索功能。扫描文档时，我们看到一篇文章的标签都嵌套在一个<category>标签中。由于一篇文章可以有多个标签，我们将使用 find_all 并将每个标签附加到一个列表中，如下所示</category>
+刮中等标签可以帮助是在我们的网站后来纳入搜索功能。扫描文档时，我们看到一篇文章的标签都嵌套在一个 `<category>` 标签中。由于一篇文章可以有多个标签，我们将使用 `find_all` 并将每个标签附加到一个列表中，如下所示
 
 ```
 tags = []
@@ -246,7 +247,7 @@ tags = []
 ...
 ```
 
-最后但同样重要的是，日期。我们在解析日期时必须小心。我们不仅要注意文档中的日期格式，还要注意我们希望将其转换成的格式(尤其是在处理数据库时)。我们将使用`datatime`模块来完成这项工作。
+最后但同样重要的是，日期。我们在解析日期时必须小心。我们不仅要注意文档中的日期格式，还要注意我们希望将其转换成的格式(尤其是在处理数据库时)。我们将使用 `datatime` 模块来完成这项工作。
 
 ```
 import datetime # DON'T FORGET!date = a.find('pubdate').text
@@ -255,7 +256,7 @@ import datetime # DON'T FORGET!date = a.find('pubdate').text
  date = date.strftime('%Y-%m-%d') # CONVERT TO DJANGO DateField FORMAT
 ```
 
-正如我们在<pubdate>标签中看到的，日期的格式是“工作日，日，月，年，小时，分钟，秒，GMT”。GMT 可以忽略，所以我们将完全删除它。有了这些，让我们把剩下的数据转换成`strptime()`可以理解的代码(查看[这个链接](https://www.programiz.com/python-programming/datetime/strftime#format-code)获取完整的日期格式代码)。</pubdate>
+正如我们在 `<pubdate>` 标签中看到的，日期的格式是“工作日，日，月，年，小时，分钟，秒，GMT”。GMT 可以忽略，所以我们将完全删除它。有了这些，让我们把剩下的数据转换成 `strptime()` 可以理解的代码(查看[这个链接](https://www.programiz.com/python-programming/datetime/strftime#format-code)获取完整的日期格式代码)。
 
 ```
 '%a, %d %b %Y %H:%M:%S'
@@ -277,82 +278,78 @@ import datetime # DON'T FORGET!date = a.find('pubdate').text
 
 为了保持输出清晰，让我们将所有这些数据传递到每篇文章的字典中，然后再传递到一个列表中:
 
-```
- ... # EVERYTHING WE DID UP THERE
-   # PUT ALL INFO IN A DICTIONARY
-   article_info = {
-   'title':title,
-   'img':img,
-   'date':date,
-   'subtitle':subtitle,
-   'publisher':publisher,
-   'link':link,
-   'tags':tags 
-   }
-   # PUT article_info IN article_all
-   articles_all.append(article_info)
-print(articles_all)
-```
+
 
 # 最终代码
 
 这是我们所有的代码。最终结果是我们所有文章的列表——每篇文章都由包含标题、副标题、图像、链接、日期、出版商和标签的字典表示。
 
-```
+```python
 import requests
 from bs4 import BeautifulSoup
 import pandas
-from datetime import datetime# GET ACTUAL CONTENT
-url='[https://medium.com/feed/@joaquindecastro'](https://medium.com/feed/@joaquindecastro')
+from datetime import datetime
+
+# GET ACTUAL CONTENT
+url='https://medium.com/feed/@joaquindecastro'
 response = requests.get(url)
-content = BeautifulSoup(response.content, 'html.parser')# REMOVE UNNECESSARY STRINGS
+content = BeautifulSoup(response.content, 'html.parser')
+
+# REMOVE UNNECESSARY STRINGS
 content = str(content).replace('<![CDATA[','').replace(']]>','')
-content = BeautifulSoup(content, 'html.parser')# GET LIST OF ALL ARTICLES 
+content = BeautifulSoup(content, 'html.parser')
+
+# GET LIST OF ALL ARTICLES 
 # FOUND IN <item> TAG
-articles = content.find_all('item')# CREATE ARRAY FOR ALL article_info
-articles_all = []# GET ARTICLE INFO PER ARTICLE
+articles = content.find_all('item')
+
+# CREATE ARRAY FOR ALL article_info
+articles_all = []
+
+# GET ARTICLE INFO PER ARTICLE
 for a in articles:
- # GET TITLE
- title = str(a.find('title').text)
- # GET SUBTITLE
- for subtitle in a.find_all('p', attrs={'class':'medium-feed-snippet'}):
-  subtitle = subtitle.text
- # GET IMG SOURCE
- for img in a.find_all('img', src=True):
-  img = img['src']
- # GET DATE
- date = a.find('pubdate').text
- date = str(date).replace(' GMT','') # REMOVE GMT STRING
- date = datetime.strptime(date, '%a, %d %b %Y %H:%M:%S') # CONVERT date TO DATETIME OBJECT
- date = date.strftime('%Y-%m-%d') # CONVERT TO DJANGO DateField FORMAT
- # GET LINK TO MEDIUM ARTICLE
- for href in a.find_all('a', href=True):
-  link = href['href']
- # GET PUBLISHER BASED ON LINK (eg medium.com/my-publication/article-slug)
- if 'towards-artificial-intelligence' in link:
-  publisher = "Towards AI"
- elif 'cantors-paradise' in link:
-  publisher = "Cantor's Paradise"
- elif 'mindreform' in link:
-  publisher = 'MindReform'
- # GET LIST OF TAGS
- tags = []
- for tag in a.find_all('category'):
-  tag = tag.text
-  tags.append(tag)
- # PUT ALL INFO IN A DICTIONARY
- article_info = {
- 'title':title,
- 'img':img,
- 'date':date,
- 'subtitle':subtitle,
- 'publisher':publisher,
- 'link':link,
- 'tags':tags 
- }
- # PUT article_info IN article_all
- articles_all.append(article_info)
+    # GET TITLE
+    title = str(a.find('title').text)
+    # GET SUBTITLE
+    for subtitle in a.find_all('p', attrs={'class':'medium-feed-snippet'}):
+        subtitle = subtitle.text
+    # GET IMG SOURCE
+    for img in a.find_all('img', src=True):
+        img = img['src']
+    # GET DATE
+    date = a.find('pubdate').text
+    date = str(date).replace(' GMT','') # REMOVE GMT STRING
+    date = datetime.strptime(date, '%a, %d %b %Y %H:%M:%S') # CONVERT date TO DATETIME OBJECT
+    date = date.strftime('%Y-%m-%d') # CONVERT TO DJANGO DateField FORMAT
+    # GET LINK TO MEDIUM ARTICLE
+    for href in a.find_all('a', href=True):
+        link = href['href']
+    # GET PUBLISHER BASED ON LINK (eg medium.com/my-publication/article-slug)
+    if 'towards-artificial-intelligence' in link:
+        publisher = "Towards AI"
+    elif 'cantors-paradise' in link:
+        publisher = "Cantor's Paradise"
+    elif 'mindreform' in link:
+        publisher = 'MindReform'
+    # GET LIST OF TAGS
+    tags = []
+    for tag in a.find_all('category'):
+        tag = tag.text
+        tags.append(tag)
+    # PUT ALL INFO IN A DICTIONARY
+    article_info = {
+        'title':title,
+        'img':img,
+        'date':date,
+        'subtitle':subtitle,
+        'publisher':publisher,
+        'link':link,
+        'tags':tags 
+    }
+    # PUT article_info IN article_all
+    articles_all.append(article_info)
+
 print(articles_all)
 ```
 
-这里是 Github 库:[https://github.com/JoaquindeCastro/medium_scraper](https://github.com/JoaquindeCastro/medium_scraper)
+这里是 Github 库：[https://github.com/JoaquindeCastro/medium_scraper](https://github.com/JoaquindeCastro/medium_scraper)

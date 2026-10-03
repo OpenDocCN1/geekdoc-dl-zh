@@ -1,16 +1,17 @@
+
 # 使用僧侣的卡纳达 MNIST 分类法
 
 > 原文：<https://pub.towardsai.net/kannada-mnist-classification-using-monk-157ab4c4db1e?source=collection_archive---------1----------------------->
 
 ## 图像处理
 
-**卡纳达语**是德拉维甸语四种主要语言(超过 70 种)中第二古老的一种，主要由印度西南部的卡纳塔克邦的人和与卡纳塔克邦接壤的邦(即马哈拉施特拉邦、安得拉邦、泰米尔纳德邦、特伦甘纳邦、喀拉拉邦和果阿)的语言少数群体使用，也有海外的卡纳提人使用。这种语言在 T4 大约有 4400 万母语使用者，他们被称为 Kannadigas。也是印度共和国的官方语言之一，卡纳塔克邦的 ***官方和行政语言*** 。
+**卡纳达语**是德拉维甸语四种主要语言（超过 70 种）中第二古老的一种，主要由印度西南部的卡纳塔克邦的人和与卡纳塔克邦接壤的邦（即马哈拉施特拉邦、安得拉邦、泰米尔纳德邦、特伦甘纳邦、喀拉拉邦和果阿）的语言少数群体使用，也有海外的卡纳提人使用。这种语言在 T4 大约有 4400 万母语使用者，他们被称为 Kannadigas。也是印度共和国的官方语言之一，卡纳塔克邦的**官方和行政语言**。
 
 卡纳达语是印度南部和中部一些最强大的帝国的宫廷语言，例如查鲁克亚王朝、拉什特拉库塔王朝、维贾亚纳加拉帝国和霍伊萨拉帝国。最古老的卡纳达语碑文是在哈尔米地的小社区发现的，可以追溯到大约公元 450 年。
 
 ![](img/f3da263a9253384563ffa9aec2e51a3f.png)
 
-来源: [Blogspot](https://2.bp.blogspot.com/-e13ee8EcKxU/Wl7dQ32q44I/AAAAAAAAAB4/um6EcQ9gq0YL9un_WWQNpw_d_uTvrDpBgCLcBGAs/s1600/numbers-kannada1.jpg)
+来源：[Blogspot](https://2.bp.blogspot.com/-e13ee8EcKxU/Wl7dQ32q44I/AAAAAAAAAB4/um6EcQ9gq0YL9un_WWQNpw_d_uTvrDpBgCLcBGAs/s1600/numbers-kannada1.jpg)
 
 # 修道士
 
@@ -81,14 +82,14 @@ $ test.head()
 
 测试数据帧
 
-让 X_train 包含像素值，Y_train 包含相应的标签。
+让`X_train`包含像素值，`Y_train`包含相应的标签。
 
 ```
 $ X_train=train.drop('label',axis=1)
 $ Y_train=train.label
 ```
 
-探索 X 列车和 Y 列车
+探索`X_train`和`Y_train`
 
 ```
 $ X_train.head()
@@ -96,7 +97,7 @@ $ X_train.head()
 
 ![](img/9f8dbfc1b2c66f2cfcf6ed7dab5c497b.png)
 
-x _ 火车
+`X_train`
 
 ```
 $ Y_train.head()
@@ -104,7 +105,7 @@ $ Y_train.head()
 
 ![](img/58a8b13962f653a7d9e481892d68a1ab.png)
 
-y _ 火车
+`Y_train`
 
 ```
 $ test=test.drop('id',axis=1)
@@ -118,7 +119,7 @@ $ test.head()
 
 ![](img/a512ec90537f43f3fa5a99ce39dcbab5.png)
 
-试验
+`test`
 
 ```
 $ X_train=X_train/255
@@ -210,7 +211,7 @@ $ !cd monk_v1/installation/Misc && pip install -r requirements_colab.txt
 $ !cd monk_v1/installation/Linux && pip install -r requirements_cu9.txt
 ```
 
-有关安装的更多信息，请访问 [Github-repo](https://github.com/Tessellate-Imaging/monk_v1/tree/master/installation) 。
+有关安装的更多信息，请访问 [Github-repo](https://github.com/Tessellate-Imaging/monk_v1/tree/master/installation)。
 
 引进和尚
 
@@ -239,7 +240,7 @@ $ from keras_prototype import prototype
 $ from pytorch_prototype import prototype
 ```
 
-注意:我用过 PyTorch 后端。
+注意：我用过 PyTorch 后端。
 
 ## 创建和管理实验
 
@@ -329,7 +330,7 @@ $ gtf.Train();
 
 以推理模式加载实验
 
-*   将标志 eval_infer 设置为真
+*   将标志`eval_infer`设置为真
 
 ```
 $ gtf = prototype(verbose=0);

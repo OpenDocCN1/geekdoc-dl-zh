@@ -1,3 +1,4 @@
+
 # 人工智能对商业领导力的影响
 
 > 原文：<https://pub.towardsai.net/the-impact-of-artificial-intelligence-on-business-leadership-bdc50080c9aa?source=collection_archive---------1----------------------->
@@ -6,7 +7,7 @@
 
 照片由 [LinkedIn 销售解决方案](https://unsplash.com/@linkedinsalesnavigator?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
 ## 探索领导者应该如何适应人工智能，启用和学习新的决策技能。
 
@@ -58,15 +59,15 @@ Infosys 最近的一项研究《人工智能时代的领导力》(Leadership in 
 
 公司领导层使用人工智能有几个好处。让我们列举一些主要的。
 
-**信息—** 在公司管理中使用人工智能的一个主要积极方面是拥有基于所选解决方案自动执行的几项分析的特权信息。
+**信息** — 在公司管理中使用人工智能的一个主要积极方面是拥有基于所选解决方案自动执行的几项分析的特权信息。
 
-**快速回答—** 经理能够迅速观察到公司所处市场环境的任何变化，并对任何风险或机会做出迅速反应。
+**快速回答** — 经理能够迅速观察到公司所处市场环境的任何变化，并对任何风险或机会做出迅速反应。
 
-**数据过滤器——**公司董事会使用人工智能的另一个令人兴奋的地方是，它可以充当信息过滤器，只传递与经理相关的信息，从而防止他最终淹没在与日常生活无关的数据中。
+**数据过滤器** — 公司董事会使用人工智能的另一个令人兴奋的地方是，它可以充当信息过滤器，只传递与经理相关的信息，从而防止他最终淹没在与日常生活无关的数据中。
 
-**生产力—** 通过快速、直接地提供答案，公司领导将更好地协助你做出任何决定，提高你和整个组织的生产力。
+**生产力** — 通过快速、直接地提供答案，公司领导将更好地协助你做出任何决定，提高你和整个组织的生产力。
 
-**进化—** 通过人工智能执行的预测分析，经理将测试场景并可视化未来的可能性。这样，领导层会更好地规划公司的长期发展。
+**进化** — 通过人工智能执行的预测分析，经理将测试场景并可视化未来的可能性。这样，领导层会更好地规划公司的长期发展。
 
 ![](img/d4784a0dd792d91b7ba94df2a167290e.png)
 
@@ -86,7 +87,7 @@ Infosys 最近的一项研究《人工智能时代的领导力》(Leadership in 
 *   来自生产工厂的信息；
 *   人力资源管理和招聘；
 *   供应商数据；
-*   合同和谈判。
+*   合同和谈判；
 *   通信；
 *   除其他外。
 
@@ -102,7 +103,7 @@ Infosys 最近的一项研究《人工智能时代的领导力》(Leadership in 
 
 照片由[普里西拉·杜·普里兹](https://unsplash.com/@priscilladupreez?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 拍摄
 
-# 在人工智能时代你需要领导的关键技能。
+# 在人工智能时代你需要领导的关键技能
 
 AI 正在改变工作的性质，建立新的人机关系。因此，预计它将提高工作效率，使人们能够更有效地利用时间。
 
@@ -118,13 +119,13 @@ AI 正在改变工作的性质，建立新的人机关系。因此，预计它�
 
 人工智能不会取代人类，相反，它会让人类从事其他更具战略性和重要性的活动。然而，一个领导者永远不能忽视人的因素。
 
-## **专注创新**
+## 专注创新
 
 很多领导都是以结果为导向的。这是可行的，也是必要的，但它包含许多风险(你可能成功，也可能失败)。
 
 在分析和人工智能时代，一切都比以前的时代更快(例如，智能手机的宝贵周期和平均更换时间仅为 12 个月)，因此以创新为导向是适应这一速度并保持市场领先的最佳方式。
 
-## **未来思考**
+## 未来思考
 
 分析和人工智能时代是我们对不断进化的世界变化、越来越快的生活的回答。分析和人工智能使用历史数据作为参考来预测场景并做出最佳决策。
 
@@ -160,26 +161,26 @@ AI 正在改变工作的性质，建立新的人机关系。因此，预计它�
 
 像市场分析师、营销专家以及行政和销售经理这样的分析和管理角色将受到人工智能的影响。此外，人工智能还可以为专业人士增加一项重要的分析能力。
 
-**人工智能、**以及 **RPA、**可以被视为一种技术，它将允许专业人员创造一些新的机会:
+人工智能，以及 RPA，可以被视为一种技术，它将允许专业人员创造一些新的机会:
 
 *   领导层开始执行较少的重复性工作和低战略影响的流程。
-*   它开启了学习解释人工智能*洞察力*以做出更好决策的可能性。
+*   它开启了学习解释人工智能洞察力以做出更好决策的可能性。
 
 > 一些工作的自动化将允许领导者和员工致力于更复杂的需求。这是事实。但是，即使人工智能比人类代理更敏捷，技术也不具备社交情感或软技能。
 
-技术成分使得这些技能更加相关。要领导一家公司或一个部门，必须具备管理和协作的敏感性*技能*，有效的沟通和包容。
+技术成分使得这些技能更加相关。要领导一家公司或一个部门，必须具备管理和协作的敏感性技能，有效的沟通和包容。
 
 这种数字化和协作的旅程还需要专门研究数据的专业人士来构建公司的数据库，分析和处理它们，以提供合理的商业想法。
 
 一些职位是:
 
 *   数据科学家
-*   ***数据和 AI 翻译者*** 是专业人士，他们会用数据支持来识别公司的痛点，从而产生价值。
-*   **人工智能**总监。
-*   *数据科学总监*
-*   *技术负责人*
+*   数据和 AI 翻译者是专业人士，他们会用数据支持来识别公司的痛点，从而产生价值。
+*   人工智能总监。
+*   数据科学总监
+*   技术负责人
 *   首席数字官 (CDO)。
-*   *首席转型官* (CTO)
+*   首席转型官 (CTO)
 
 尽管人工智能可能是企业向前迈出的重要一步，但认识到成功部署基于技术的解决方案的挑战是至关重要的。
 
@@ -205,13 +206,13 @@ AI 正在改变工作的性质，建立新的人机关系。因此，预计它�
 
 # 链接、来源和参考
 
-*   在人工智能和商业之间搭建桥梁…[https://medium . com/codex/building-bridges-between-ai-and-the-business-1294 c 001 be5e](https://medium.com/codex/building-bridges-between-ai-and-the-business-1294c001be5e)
-*   人工智能时代的领导力。[https://www . Infosys . com/age-of-ai/documents/age-of-ai-Infosys-research-report . pdf](https://www.infosys.com/age-of-ai/documents/age-of-ai-infosys-research-report.pdf)
-*   Tieto 是第一家任命人工智能进入新的数据驱动业务部门领导团队的北欧公司。[https://www . Bloomberg . com/press-releases/2016-10-17/tieto-the-first-nordic-company-to-appoint-the-leadership-team-of-the-new-data-driven-business-unit](https://www.bloomberg.com/press-releases/2016-10-17/tieto-the-first-nordic-company-to-appoint-artificial-intelligence-to-the-leadership-team-of-the-new-data-driven-businesses-unit)
-*   分析和信息时代的商业智能。[https://www . vis Vero . com/business-intelligence-in-age-of-analytics-and-artificial-intelligence/](https://www.visvero.com/business-intelligence-in-the-age-of-analytics-and-artificial-intelligence/)
+*   在人工智能和商业之间搭建桥梁…[https://medium.com/codex/building-bridges-between-ai-and-the-business-1294c001be5e](https://medium.com/codex/building-bridges-between-ai-and-the-business-1294c001be5e)
+*   人工智能时代的领导力。[https://www.infosys.com/age-of-ai/documents/age-of-ai-infosys-research-report.pdf](https://www.infosys.com/age-of-ai/documents/age-of-ai-infosys-research-report.pdf)
+*   Tieto 是第一家任命人工智能进入新的数据驱动业务部门领导团队的北欧公司。[https://www.bloomberg.com/press-releases/2016-10-17/tieto-the-first-nordic-company-to-appoint-artificial-intelligence-to-the-leadership-team-of-the-new-data-driven-businesses-unit](https://www.bloomberg.com/press-releases/2016-10-17/tieto-the-first-nordic-company-to-appoint-artificial-intelligence-to-the-leadership-team-of-the-new-data-driven-businesses-unit)
+*   分析和信息时代的商业智能。[https://www.visvero.com/business-intelligence-in-the-age-of-analytics-and-artificial-intelligence/](https://www.visvero.com/business-intelligence-in-the-age-of-analytics-and-artificial-intelligence/)
 *   算法任命董事会董事…[https://www.bbc.com/news/technology-27426942](https://www.bbc.com/news/technology-27426942)
-*   大数据时代的研究数据管理:角色与研究。[https://content . IOs press . com/articles/information-services-and-use/ISU 797](https://content.iospress.com/articles/information-services-and-use/isu797)
-*   预测分析简介。[https://link . springer . com/chapter/10.1007/978-3-030-14038-0 _ 1](https://link.springer.com/chapter/10.1007/978-3-030-14038-0_1)
-*   在日本，人工智能被任命为…[https://www . spring wise . com/Japan-artificial-intelligence-appointed-creative-director/](https://www.springwise.com/japan-artificial-intelligence-appointed-creative-director/)
-*   人工智能的未来。[https://master-artificial intelligence . com/the-future-of-artificial-intelligence/](https://master-artificialintelligence.com/the-future-of-artificial-intelligence/)
-*   每天会产生多少数据？….[https://seed scientific . com/每天创建多少数据](https://seedscientific.com/how-much-data-is-created-every-day)
+*   大数据时代的研究数据管理:角色与研究。[https://content.iospress.com/articles/information-services-and-use/isu797](https://content.iospress.com/articles/information-services-and-use/isu797)
+*   预测分析简介。[https://link.springer.com/chapter/10.1007/978-3-030-14038-0_1](https://link.springer.com/chapter/10.1007/978-3-030-14038-0_1)
+*   在日本，人工智能被任命为…[https://www.springwise.com/japan-artificial-intelligence-appointed-creative-director/](https://www.springwise.com/japan-artificial-intelligence-appointed-creative-director/)
+*   人工智能的未来。[https://master-artificialintelligence.com/the-future-of-artificial-intelligence/](https://master-artificialintelligence.com/the-future-of-artificial-intelligence/)
+*   每天会产生多少数据？….[https://seedscientific.com/how-much-data-is-created-every-day](https://seedscientific.com/how-much-data-is-created-every-day)

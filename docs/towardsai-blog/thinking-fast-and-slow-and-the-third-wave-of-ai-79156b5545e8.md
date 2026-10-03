@@ -1,3 +1,4 @@
+
 # 思维的快慢与第三次人工智能浪潮
 
 > 原文：<https://pub.towardsai.net/thinking-fast-and-slow-and-the-third-wave-of-ai-79156b5545e8?source=collection_archive---------0----------------------->
@@ -12,14 +13,14 @@
 
 # 目录
 
-*   [**走向更通用更值得信赖的 AI**](#9ceb)
-*   [**神经符号 AI:第三波**](#87a1)
-*   [**思维快慢**](#edfb)
-*   [**思维忽快忽慢艾**](#978d)
-*   [**给 AI 研究界的 10 个问题**](#992a)
-*   [**结论**](#d74f)
-*   [**完整视频**](#9d62)
-*   [**参考文献**](#263b)
+* [**走向更通用更值得信赖的 AI**](#9ceb)
+* [**神经符号 AI:第三波**](#87a1)
+* [**思维快慢**](#edfb)
+* [**思维忽快忽慢艾**](#978d)
+* [**给 AI 研究界的 10 个问题**](#992a)
+* [**结论**](#d74f)
+* [**完整视频**](#9d62)
+* [**参考文献**](#263b)
 
 ## 走向更通用、更可信的人工智能
 
@@ -113,13 +114,16 @@ Neurosymbolic 基本上是另一种类型的人工智能系统，它试图使用
 
 如果你喜欢我的工作，并想了解最新的人工智能技术，你绝对应该在我的社交媒体频道上关注我。
 
-*   订阅我的 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。
-*   关注我的项目上 [**LinkedIn**](https://www.linkedin.com/in/whats-ai/) 和这里上[**中**](https://whats-ai.medium.com/) **。**
-*   一起学习 AI，加入我们的 [**不和谐社区**](https://discord.gg/learnaitogether) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！*
+* 订阅我的 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。
+* 关注我的项目上 [**LinkedIn**](https://www.linkedin.com/in/whats-ai/) 和这里上[**中**](https://whats-ai.medium.com/) **。**
+* 一起学习 AI，加入我们的 [**不和谐社区**](https://discord.gg/learnaitogether) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！*
 
 ## 参考
 
 《思考的快与慢》(书)，作者:https://amzn.to/2XHehG1(2013 年)[。
+
 神经符号人工智能:第三波，加西亚等，(2020)，](https://amzn.to/2XHehG1)[https://arxiv.org/pdf/2012.05876.pdf](https://arxiv.org/pdf/2012.05876.pdf)。
+
 思维的快与慢见于艾、布奇等人，(2020)。
+
 AI 辩论 2 由蒙特利尔 AI(2020)[https://youtu.be/VOI3Bb3p4GM](https://youtu.be/VOI3Bb3p4GM)。

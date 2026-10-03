@@ -1,3 +1,4 @@
+
 # 27 快速傅里叶变换 (FFT)
 
 > 原文：[`skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/fourier_transform_fft.html`](https://skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/fourier_transform_fft.html)
@@ -20,7 +21,7 @@
 
 ## 27.2 Radix-2 decimation-in-time(DIT) 演示
 
-由 *时间抽取* 导致的简化可以表示为两步逻辑。反映这种观点，并重新使用（具有不同语义）在卷积章节中使用的术语，我可以称它们为“输入视图阶段”和“输出视图阶段”。然而，这些都不是时间意义上的阶段，更重要的是——在以软件为重点的书中——我们将看到，在转换为代码时，它们的影响差异很大。因此，我将用反映重要性的方式命名接下来的两个部分。（我仍然会在这里清楚地说明输入和输出视图的含义。）
+由 *时间抽取* 引起的简化可以表示为两步逻辑。反映这种观点，并重新使用（具有不同语义）在卷积章节中使用的术语，我可以称它们为“输入视图阶段”和“输出视图阶段”。然而，这些都不是时间意义上的阶段，更重要的是——在以软件为重点的书中——我们将看到，在转换为代码时，它们的影响差异很大。因此，我将用反映重要性的方式命名接下来的两个部分。（我仍然会在这里清楚地说明输入和输出视图的含义。）
 
 ### 27.2.1 主要思想：递归拆分
 
@@ -162,7 +163,13 @@ $$ \begin{aligned} &X_0 = X^{upper}_0 = X^{even}_0 + w⁰_4 \ X^{odd}_0 = (x_1 +
 
 这为我们提供了要应用于向量输入的乘数因子。剩下要做的就是将它们放入一个矩阵中。直接读取上述方程，并在不使用输入时填充零，这就是我们得到的“蝴蝶”矩阵 $\mathbf{B}$：
 
-$$ \mathbf{B}_4 = \begin{bmatrix} 1 & 0 & 1 & 0\\ 0 & 1 & 0 & -i\\ 1 & 0 & -1 & 0\\ 0 & 1 & 0 & i\\ \end{bmatrix} $$
+
+
+# 傅里叶变换的矩阵分解与实现
+
+$$
+\mathbf{B}_4 = \begin{bmatrix} 1 & 0 & 1 & 0\\ 0 & 1 & 0 & -i\\ 1 & 0 & -1 & 0\\ 0 & 1 & 0 & i\\ \end{bmatrix}
+$$
 
 与分解中的最左边的矩阵进行比较，我们看到我们得到了正确的结果。
 
@@ -170,7 +177,9 @@ $$ \mathbf{B}_4 = \begin{bmatrix} 1 & 0 & 1 & 0\\ 0 & 1 & 0 & -i\\ 1 & 0 & -1 & 
 
 然后，递归过程可以非常清晰地展示出来。例如，对于 8 个输入大小的完整过程如下：
 
-$$ \mathbf{W}_8 = \mathbf{B}_8 \begin{bmatrix} \mathbf{B}_4 & \mathbf{0}\\ \mathbf{0} & \mathbf{B}_4\\ \end{bmatrix} \begin{bmatrix} \mathbf{B}_2 & \mathbf{0} & \mathbf{0} & \mathbf{0}\\ \mathbf{0} & \mathbf{B}_2 & \mathbf{0} & \mathbf{0}\\ \mathbf{0} & \mathbf{0} & \mathbf{B}_2 & \mathbf{0}\\ \mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{B}_2\\ \end{bmatrix} \mathbf{R} $$
+$$
+\mathbf{W}_8 = \mathbf{B}_8 \begin{bmatrix} \mathbf{B}_4 & \mathbf{0}\\ \mathbf{0} & \mathbf{B}_4\\ \end{bmatrix} \begin{bmatrix} \mathbf{B}_2 & \mathbf{0} & \mathbf{0} & \mathbf{0}\\ \mathbf{0} & \mathbf{B}_2 & \mathbf{0} & \mathbf{0}\\ \mathbf{0} & \mathbf{0} & \mathbf{B}_2 & \mathbf{0}\\ \mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{B}_2\\ \end{bmatrix} \mathbf{R}
+$$
 
 $\mathbf{R}$ 是一个矩阵，它一次就能按照所需的方式对输入进行排序。我将其写作 $\mathbf{R}$ 表示“位反转”，因为这就是实际使用的算法。我们在这里不会深入探讨其工作原理，但网上可以找到相关的解释。
 
@@ -204,7 +213,7 @@ dft <- function(x) {
 }
 ```
 
-*### 27.4.2 向量化 DFT
+### 27.4.2 向量化 DFT
 
 接下来，我们继续通过在矩阵中排列基向量来替换循环。
 
@@ -220,7 +229,7 @@ dft_vec <- function(x) {
 }
 ```
 
-*### 27.4.3 基数-2 时间抽取 FFT，递归
+### 27.4.3 基数-2 时间抽取 FFT，递归
 
 就像我们对 DFT 算法本身所做的那样，我们可以直接根据规格实现 FFT。这次，逻辑上设计的是递归的，而不是迭代的。在每次调用 `fft()` 时，输入被分成偶数和奇数索引，分别计算相应的一半大小的 FFT，然后将两组输出按要求合并。
 
@@ -247,7 +256,9 @@ fft <- function(x) {
 }
 ```
 
-*此函数期望输入大小等于 2 的幂次。*  *### 27.4.4 通过矩阵分解的基数-2 时间抽取 FFT
+此函数期望输入大小等于 2 的幂次。
+
+### 27.4.4 通过矩阵分解的基数-2 时间抽取 FFT
 
 接下来，我们实现上述描述的矩阵分解策略。`fft_vec()`是 Brad Osgood 在其关于傅里叶变换的精彩书籍中阐述的逻辑的推广（Osgood (2019)）。
 
@@ -321,7 +332,7 @@ fft_matrix <- function(x) {
 }
 ```
 
-*### 27.4.5 基于向量化的 Radix-2 时域分解 FFT
+### 27.4.5 基于向量化的 Radix-2 时域分解 FFT
 
 最后，让我再介绍一种实现方式。这是对[Jake van der Plas](http://jakevdp.github.io/blog/2013/08/28/understanding-the-fft/#Vectorized-Numpy-Version)在其博客上发布的 Python 代码的直译。尽管它看起来比上面的递归`fft()`更复杂，但它实际上实现了相同的算法，同时尽可能多地使用了向量化。换句话说，它对`fft()`的作用就像`dft_vec()`对`dft()`的作用一样。
 
@@ -369,7 +380,7 @@ fft_vec <- function(x) {
 }
 ```
 
-*### 27.4.6 与`torch_fft_fft()`的比较
+### 27.4.6 与`torch_fft_fft()`的比较
 
 现在，在我们比较这五个函数的性能之前，让我们检查它们是否与`torch_fft_fft()`产生相同的结果。我们不期望在大量小数位上完全一致；但了解不同实现之间最终准确性的差异将是有益的。
 
@@ -400,7 +411,9 @@ torch_allclose(y_fft_matrix, y_ref, atol = atol)
 [1] TRUE
 ```
 
-令人放心的是，FFT 实现似乎都足够准确。*  *### 27.4.7 性能比较
+令人放心的是，FFT 实现似乎都足够准确。
+
+### 27.4.7 性能比较
 
 为了评估相对性能，我们再次使用`bench::mark()`，每个函数迭代二十次（图 27.1）。
 
@@ -433,7 +446,7 @@ res %>%
  autoplot(type = "ridge") + theme_minimal()
 ```
 
-*![执行时间的密度图，每行对应一个 FFT 实现。详细信息请参阅正文。](img/9ea7c777bfddbb5c90fa52879e68839f.png)
+![执行时间的密度图，每行对应一个 FFT 实现。详细信息请参阅正文。](img/9ea7c777bfddbb5c90fa52879e68839f.png)
 
 图 27.1：比较各种 FFT 和 DFT 实现（见正文）。还包括`torch_fft_fft()`作为参考。
 
@@ -441,19 +454,21 @@ res %>%
 
 在`torch`以及 R 语言中，向量化的操作比迭代（更不用说递归）要高效得多。从这个角度来看，我们可以这样理解结果：
 
-+   `dft()`和`fft()`，这两种直接实现，由于没有使用向量操作，速度最慢。在这两者中，`fft()`——在理论上应该更优越——由于依赖于递归（在 R 中强烈不建议使用递归）而受到了严重的惩罚。
+- `dft()`和`fft()`，这两种直接实现，由于没有使用向量操作，速度最慢。在这两者中，`fft()`——在理论上应该更优越——由于依赖于递归（在 R 中强烈不建议使用递归）而受到了严重的惩罚。
 
-+   *两种向量化实现，`dft_vec()`和`fft_vec()`，在性能上明显优于它们的非向量化版本。在这些中，`fft_vec()`比`dft_vec()`快得多，这正是我们所期望的。*
+- 两种向量化实现，`dft_vec()`和`fft_vec()`，在性能上明显优于它们的非向量化版本。在这些中，`fft_vec()`比`dft_vec()`快得多，这正是我们所期望的。
 
-+   *鉴于其概念和美学吸引力，`fft_matrix()`的结果有些令人失望。*
+- 鉴于其概念和美学吸引力，`fft_matrix()`的结果有些令人失望。
 
-*受美好愿望的启发，我们能做些什么呢？* *### 27.4.8 利用即时（JIT）编译*
+受美好愿望的启发，我们能做些什么呢？
+
+### 27.4.8 利用即时（JIT）编译
 
 我们可以尝试。在`torch`中，一个名为即时（JIT）编译的功能允许我们跟踪一个函数或模型，以获得高度优化的图表示。这种能力在许多方面都很有用：显然可以减少执行时间；例如，如果您想在没有安装 R 的环境中部署一个模型（在 R 中训练），这也很有用。如果您感兴趣，请参阅[vignette](https://github.com/mlverse/torch/blob/main/vignettes/torchscript.Rmd)，以及一个专门的[博客文章](https://blogs.rstudio.com/ai/posts/2021-08-10-jit-trace-module/)。在这里，我们只是直接将 JIT 编译应用到实际中。
 
-*我们只需调用一个函数，`jit_trace()`，并传递一个哑变量张量，其形状必须与未来预期输入的形状相匹配。我们希望对两个最有希望的 FFT 实现，`fft_vec()`和`fft_matrix()`，以及`torch`自己的`torch_fft_fft()`进行此操作。需要注意的是，如果我们认为改进是值得的，我们将需要跟踪所有我们感兴趣的输入形状。（考虑到我们的实现期望输入大小是 2 的幂，这不会造成太大的问题。）*
+我们只需调用一个函数，`jit_trace()`，并传递一个哑变量张量，其形状必须与未来预期输入的形状相匹配。我们希望对两个最有希望的 FFT 实现，`fft_vec()`和`fft_matrix()`，以及`torch`自己的`torch_fft_fft()`进行此操作。需要注意的是，如果我们认为改进是值得的，我们将需要跟踪所有我们感兴趣的输入形状。（考虑到我们的实现期望输入大小是 2 的幂，这不会造成太大的问题。）
 
-*在上面，我们用于基准测试的输入大小是 2¹³，因此我们也将使用这个大小进行跟踪。在这里，首先，我们运行`jit_trace()`对`fft_vec()`和`torch_fft_fft()`进行跟踪：*
+在上面，我们用于基准测试的输入大小是 2¹³，因此我们也将使用这个大小进行跟踪。在这里，首先，我们运行`jit_trace()`对`fft_vec()`和`torch_fft_fft()`进行跟踪：
 
 ```r
 x_trace <- torch_randn(2¹³)
@@ -462,7 +477,9 @@ fft_vec_jit <- jit_trace(fft_vec, x_trace)
 fft_fft_jit <- jit_trace(torch_fft_fft, x_trace)
 ```
 
-*`fft_matrix()`的情况却有些特殊：在内部，我们调用了`bitrevorder()`函数，这个函数不应该成为`torch`图的一部分。然而，一个解决方案很快就被找到了：只需将这部分逻辑移出函数之外——无论如何，它对执行时间的影响微乎其微。重新定义的函数现在看起来是这样的：*
+
+
+`fft_matrix()`的情况却有些特殊：在内部，我们调用了`bitrevorder()`函数，这个函数不应该成为`torch`图的一部分。然而，一个解决方案很快就被找到了：只需将这部分逻辑移出函数之外——无论如何，它对执行时间的影响微乎其微。重新定义的函数现在看起来是这样的：
 
 ```r
 fft_matrix_for_jit <- function(x) {
@@ -519,7 +536,7 @@ fft_matrix_for_jit <- function(x) {
 }
 ```
 
-*我们使用预先排序的输入进行跟踪：*
+我们使用预先排序的输入进行跟踪：
 
 ```r
 fft_matrix_jit <- jit_trace(
@@ -531,7 +548,7 @@ fft_matrix_jit <- jit_trace(
 )
 ```
 
-*在基准测试中，我们也用预先排序的张量调用`fft_matrix_jit()`。以下是`fft_vec()`、`fft_matrix()`、`torch_fft_fft()`及其各自优化版本的比较（图 27.2）：*
+在基准测试中，我们也用预先排序的张量调用`fft_matrix_jit()`。以下是`fft_vec()`、`fft_matrix()`、`torch_fft_fft()`及其各自优化版本的比较（图 27.2）：
 
 ```r
 x_rev <- torch_tensor(
@@ -563,7 +580,7 @@ res %>%
  autoplot(type = "ridge") + theme_minimal()
 ```
 
-*![执行时间的密度图，每行对应一个 FFT 实现。详细信息请参阅正文。](img/43e2ab5d61b40065a6fb467d4d6b7589.png)*
+![执行时间的密度图，每行对应一个 FFT 实现。详细信息请参阅正文。](img/43e2ab5d61b40065a6fb467d4d6b7589.png)
 
 图 27.2：探索即时编译（JIT）对`fft_vec()`、`fft_matrix()`和`torch_fft_fft()`性能的影响。
 
@@ -574,8 +591,7 @@ res %>%
 到现在为止，我们已经学到了很多关于离散傅里叶变换的知识，包括如何以高效的方式实现它。有了所有这些知识，我们应该足够自信地直接使用`torch_fft_ftt()`。这正是我们将在下一章——也是最后一章——要做的：我们将经典傅里叶分析与其年轻的同行，*小波*相结合。
 
 Osgood, Brad. 2019\. *傅里叶变换及其应用讲义*. 美国数学会.
- 
+
  * *
 
 1.  注意，现在我们有一个标量，而不是一个向量。↩︎
-

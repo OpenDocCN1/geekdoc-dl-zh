@@ -1,3 +1,4 @@
+
 # 人工智能如何扼杀技术分析
 
 > 原文：<https://pub.towardsai.net/how-artificial-intelligence-killed-technical-analysis-968856a20983?source=collection_archive---------0----------------------->
@@ -14,7 +15,7 @@
 
 ![](img/459a5da45cf105cae7eaf96ba3865e05.png)
 
-[https://stock market video . com/trial/technical-analysis-video-library/introduction-to-chart-patterns/page/2/](https://stockmarketvideo.com/trial/technical-analysis-video-library/introduction-to-chart-patterns/page/2/)
+[https://stockmarketvideo.com/trial/technical-analysis-video-library/introduction-to-chart-patterns/page/2/](https://stockmarketvideo.com/trial/technical-analysis-video-library/introduction-to-chart-patterns/page/2/)
 
 我认为技术分析如此受欢迎的原因是这些模式很容易被发现。大胆的、有一些容易理解的“逻辑”的预测，才是得到关注的预测。相比之下，当深度[自回归](https://en.wikipedia.org/wiki/Autoregressive_model)神经网络根据股市数据进行训练时，它们通常会推荐一些接近随机游走的东西(这意味着它们对未来的最佳预测只是当前价格)。这意味着对这些模型来说，所有的价格变动都是未知的。如果一个复杂的深度学习模型不能仅根据过去的价格预测价格，那么技术分析就没有机会。
 

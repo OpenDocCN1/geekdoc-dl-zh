@@ -1,9 +1,8 @@
-# 08.2 数据集加载逻辑
 
 # 08.2 数据集加载逻辑
 
 ```
- # References
+# References
 # https://github.com/yunjey/pytorch-tutorial/blob/master/tutorials/01-basics/pytorch_basics/main.py
 # http://pytorch.org/tutorials/beginner/data_loading_tutorial.html#dataset-class
 import torch
@@ -86,5 +85,5 @@ for epoch in range(2):
         # Zero gradients, perform a backward pass, and update the weights.
         optimizer.zero_grad()
         loss.backward()
-        optimizer.step() 
+        optimizer.step()
 ```

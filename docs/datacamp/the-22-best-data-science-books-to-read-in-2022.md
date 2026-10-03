@@ -1,3 +1,5 @@
+
+
 # 2022 年最值得阅读的 22 本数据科学书籍
 
 > 原文：<https://web.archive.org/web/20221129052847/https://www.datacamp.com/blog/the-22-best-data-science-books-to-read-in-2022>
@@ -10,7 +12,7 @@
 
 ### 数据科学最佳编程书籍
 
-#### 从零开始的数据科学:Python 的基本原则
+#### 从零开始的数据科学：Python 的基本原则
 
 ![Data Science from Scratch: First Principles with Python by Joel Grus](img/d10ecccd1dd7fb560c1b6eff8577504c.png)
 
@@ -26,9 +28,9 @@
 
 这本由 Jake VanderPlas 撰写的综合性书籍包含了使用 Python 数据科学生态系统中最流行的工具和包的分步指南。这包括 [Jupyter](https://web.archive.org/web/20220926065032/https://www.datacamp.com/cheat-sheet/jupyter-notebook-cheat-sheet) ，iPython， [NumPy](https://web.archive.org/web/20220926065032/https://www.datacamp.com/courses/introduction-to-numpy) ，[熊猫](https://web.archive.org/web/20220926065032/https://www.datacamp.com/community/blog/how-to-learn-pandas)， [scikit-learn](https://web.archive.org/web/20220926065032/https://www.datacamp.com/courses/supervised-learning-with-scikit-learn) ， [matplotlib](https://web.archive.org/web/20220926065032/https://www.datacamp.com/courses/introduction-to-data-visualization-with-matplotlib) 等库。你会通过例子了解到你可以很容易地复制。
 
-[Python 数据科学手册](https://web.archive.org/web/20220926065032/https://www.oreilly.com/library/view/python-data-science/9781491912126/)自 2016 年发布以来，迅速成为 Python 中科学计算的参考。好消息是,[的修订版](https://web.archive.org/web/20220926065032/https://www.oreilly.com/library/view/python-data-science/9781098121211/)有望在 2022 年底问世。你还可以在[数据框架播客](https://web.archive.org/web/20220926065032/https://www.datacamp.com/podcast/data-science-astronomy-and-the-open-source)上听到杰克·范德普拉斯讨论这本书以及其他话题。
+[Python 数据科学手册](https://web.archive.org/web/20220926065032/https://www.oreilly.com/library/view/python-data-science/9781491912126/)自 2016 年发布以来，迅速成为 Python 中科学计算的参考。好消息是，[的修订版](https://web.archive.org/web/20220926065032/https://www.oreilly.com/library/view/python-data-science/9781098121211/)有望在 2022 年底问世。你还可以在[数据框架播客](https://web.archive.org/web/20220926065032/https://www.datacamp.com/podcast/data-science-astronomy-and-the-open-source)上听到杰克·范德普拉斯讨论这本书以及其他话题。
 
-#### 数据科学的 r:导入、整理、转换、可视化和建模数据
+#### 数据科学的 r：导入、整理、转换、可视化和建模数据
 
 ![R for Data Science](img/0e0c2fb29e9534a355b4c6f59a8fb189.png)
 
@@ -48,7 +50,7 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 
 这本书广泛地涵盖了统计学中的关键概念，如描述性统计，分布，概率规则，可视化等等。你也可以看看 Allen Downey 关于 DataCamp 的书——《Python 中的探索性分析》。
 
-#### 统计学习导论:在 R 中的应用
+#### 统计学习导论：在 R 中的应用
 
 ![An Introduction to Statistical Learning](img/31a909f9d3e8dc32a3f6c6ff42f37aed.png)
 
@@ -56,7 +58,7 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 
 它包括统计学习中一些关键主题的广泛和可访问的处理，包括线性回归，分类，重采样方法，收缩方法，基于树的方法，支持向量机，聚类等。还可以通过 R 技能赛道查看[统计基础知识，陪伴学习。](https://web.archive.org/web/20220926065032/https://www.datacamp.com/tracks/learn-statistics-with-r)
 
-#### 数据科学家实用统计学:使用 R 和 Python 的 50 多个基本概念
+#### 数据科学家实用统计学：使用 R 和 Python 的 50 多个基本概念
 
 ![Practical Statistics for Data Scientists](img/e281a85bba87c78966fa28105096a100.png)
 
@@ -66,7 +68,7 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 
 ### 数据科学的最佳机器学习书籍
 
-#### Python 机器学习导论:数据科学家指南
+#### Python 机器学习导论：数据科学家指南
 
 ![Introduction to Machine Learning with Python](img/460db672ddf4055a486f54138550b24a.png)
 
@@ -74,7 +76,7 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 
 [Python 机器学习入门](https://web.archive.org/web/20220926065032/https://www.oreilly.com/library/view/introduction-to-machine/9781449369880/)是开启你机器学习之旅的理想书籍。由 scikit-learn 包的核心开发者之一编写，这本书广泛地涵盖了在 Python 的 [scikit-learn](https://web.archive.org/web/20220926065032/https://www.datacamp.com/courses/supervised-learning-with-scikit-learn) 包中构建机器学习模型的来龙去脉。
 
-#### 使用 Scikit-Learn、Keras 和 TensorFlow 进行机器实践学习:构建智能系统的概念、工具和技术
+#### 使用 Scikit-Learn、Keras 和 TensorFlow 进行机器实践学习：构建智能系统的概念、工具和技术
 
 ![Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow](img/e4b8e18689b9dd3fe36a916d130369b4.png)
 
@@ -102,7 +104,7 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 
 从数据可视化最佳实践的详细概述出发，Cairo 总结了我们大脑的特性以及它们如何影响我们感知和记忆图形信息的方式。读完这本书后，你处理数据可视化的方式将永远改变。
 
-#### 信息仪表板设计:显示数据进行一览式监控
+#### 信息仪表板设计：显示数据进行一览式监控
 
 ![Information Dashboard Design](img/5ff277544bce7f77c1e86ccac902c580.png)
 
@@ -110,13 +112,13 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 
 [信息仪表板设计](https://web.archive.org/web/20220926065032/http://www.stephen-few.com/idd.php)被认为是创建引人注目的仪表板的实用指南。从设计理论和数据可视化的原则出发，这本书继续介绍设计仪表板的行业最佳实践。它还提供了许多从理论到实践无缝过渡的例子。
 
-#### 有效的数据叙事:如何用数据、叙事和视觉推动变革
+#### 有效的数据叙事：如何用数据、叙事和视觉推动变革
 
 ![Effective Data Storytelling](img/41d9279f70b2953585a39e11610157df.png)
 
 对于任何从事数据科学工作的人来说，与数据有效沟通的能力都是一项关键技能。数据可视化可以帮助我们完成这项任务。然而，如果我们想确保我们的数据洞察力转化为行动，我们需要考虑影响沟通的其他资源和元素。这就是[有效数据讲述](https://web.archive.org/web/20220926065032/https://www.effectivedatastorytelling.com/)背后的理念。
 
-布伦特·戴克斯(Brent Dykes)出现在数据框架播客“[有效的数据故事讲述:如何将见解转化为行动](https://web.archive.org/web/20220926065032/https://www.datacamp.com/community/podcast/effective-data-storytelling-how-turn-insights-into-actions)”的一集中，在他的书中，戴克斯开发了一个数据故事讲述的框架，这种方法结合了三个核心元素:数据、叙事和视觉。总而言之，这本书是任何经常用数据交流的人的必备资源。
+布伦特·戴克斯(Brent Dykes)出现在数据框架播客“[有效的数据故事讲述：如何将见解转化为行动](https://web.archive.org/web/20220926065032/https://www.datacamp.com/community/podcast/effective-data-storytelling-how-turn-insights-into-actions)”的一集中，在他的书中，戴克斯开发了一个数据故事讲述的框架，这种方法结合了三个核心元素：数据、叙事和视觉。总而言之，这本书是任何经常用数据交流的人的必备资源。
 
 #### Sandra Rendgen 和 Julius Wiedemann 的信息图表
 
@@ -129,6 +131,9 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 ### 凯西·奥尼尔的《摧毁数学的武器》
 
 ![Weapons of Math Destruction by Cathy O’Neill](img/33a679e4decb2bb30342fcf8531b81c7.png)
+
+
+
 
 2016 年出版的[数学毁灭的武器](https://web.archive.org/web/20220926065032/https://www.penguinrandomhouse.com/books/241363/weapons-of-math-destruction-by-cathy-oneil/)为关于大数据的伦理影响的必要辩论铺平了道路。根据凯茜·奥尼尔的说法，算法正在延续有害的偏见。奥尼尔用真实的例子说明了这些偏见，他在书的最后指出，透明度和算法审计对于一个更加公平的未来是多么必要。听听凯茜·奥尼尔在[数据框架播客](https://web.archive.org/web/20220926065032/https://www.datacamp.com/podcast/weapons-of-math-destruction)上讨论她的书。
 
@@ -185,6 +190,9 @@ Think Stats 是 Python 程序员对概率和统计的介绍。通过整本书的
 我们希望你发现这个列表很有见地。书籍是学习数据科学的重要资源，无论是开始一个新的主题还是成为一名专家。但是如果你没有时间看书，我们还是会帮你的。查看以下资源并立即开始！
 
 *   大型[课程目录](https://web.archive.org/web/20220926065032/https://www.datacamp.com/courses-all)，包含+380 门数据科学课程，涵盖编程、统计、可视化等。
+
 *   订阅我们的[博客](https://web.archive.org/web/20220926065032/https://www.datacamp.com/blog)获取最新见解
+
 *   订阅[数据框架播客](https://web.archive.org/web/20220926065032/https://www.datacamp.com/podcast)
+
 *   查看我们的[数据科学备忘单](https://web.archive.org/web/20220926065032/https://www.datacamp.com/cheat-sheet)

@@ -1,3 +1,5 @@
+
+
 # AWS ML 相关服务简介——AWS 情感分析
 
 > 原文：<https://pub.towardsai.net/sentiment-analysis-with-aws-a-gentle-intro-to-aws-ml-related-services-e975a5592950?source=collection_archive---------2----------------------->
@@ -10,9 +12,9 @@
 
 您将获得对 AWS Athena、AWS Glue、AWS comprehension 和 AWS QuickSight 的简单介绍。
 
-# 内容
+## 内容
 
-[简介 ](#b103)
+[简介](#b103)
 
 [**演示案例**](#c86f)
 
@@ -28,7 +30,7 @@
 
 [**结论**](#ce47)
 
-# 介绍
+## 介绍
 
 在这个温和的介绍中，我们将通过使用几个 AWS ML 相关的服务进行基本的情感分析。
 
@@ -41,10 +43,12 @@
 
 我们开始吧。
 
-# 演示案例
+## 演示案例
 
 你是咨询公司 z 的一名数据科学家。
+
 蓝绿色零售店是 z 公司的客户之一。
+
 他们的客户对他们的购买有许多意见。蓝绿零售店希望从这些评论中获得一些见解。
 
 没什么复杂的:)
@@ -57,7 +61,7 @@
 
 作者图片
 
-# AWS S3 —云对象存储
+## AWS S3 —云对象存储
 
 “亚马逊简单存储服务(亚马逊 S3)是一种对象存储服务，提供行业领先的可扩展性、数据可用性、安全性和性能。”([https://aws.amazon.com/s3/](https://aws.amazon.com/s3/))
 
@@ -83,7 +87,7 @@
 
 作者捕获的图像
 
-# AWS 理解—情感分析
+## AWS 理解—情感分析
 
 "从文档文本中获取并理解有价值的见解."
 
@@ -145,7 +149,7 @@
 
 我们可以转到 SQL 查询。
 
-# AWS GLUE —无服务器数据集成服务
+## AWS GLUE —无服务器数据集成服务
 
 “AWS Glue 是一种无服务器的数据集成服务，可以轻松发现、准备和组合用于分析、机器学习和应用程序开发的数据。AWS Glue 提供了数据集成所需的所有功能，因此您可以在几分钟内开始分析数据并投入使用，而不是几个月。”(www.amazon.com)
 
@@ -177,7 +181,7 @@ AWS Glue 通过 Glue 数据目录自动发现和分析数据。让我们使用�
 
 现在我们已经准备好对数据进行 SQL 查询了。
 
-# AWS ATHENA —无服务器交互式查询服务
+## AWS ATHENA —无服务器交互式查询服务
 
 “Amazon Athena 是一种交互式查询服务，使用标准 SQL 可以轻松分析亚马逊 S3 的数据。Athena 是无服务器的，所以不需要管理基础设施，您只需为运行的查询付费。”(www.amazon.com)
 
@@ -201,7 +205,7 @@ AWS Glue 通过 Glue 数据目录自动发现和分析数据。让我们使用�
 
 好多了。我们已经准备好可视化我们的分析。
 
-# AWS QUICKSIGHT —商业智能服务
+## AWS QUICKSIGHT —商业智能服务
 
 ![](img/43a6cbf751b2790245db39f4203f59ab.png)
 
@@ -237,7 +241,7 @@ AWS Glue 通过 Glue 数据目录自动发现和分析数据。让我们使用�
 
 照片由[阿齐兹·阿查基](https://unsplash.com/@acharki95?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)在 [Unsplash](https://unsplash.com/s/photos/feeling?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 上拍摄
 
-# 结论
+## 结论
 
 在本教程中，我们对几个 AWS ML 服务做了一个温和的介绍。
 
@@ -253,6 +257,7 @@ AWS Glue 通过 Glue 数据目录自动发现和分析数据。让我们使用�
 
 欢迎发表评论。
 
-# 万事如意🤘
+## 万事如意🤘
 
 如果你喜欢看我的内容， [*请考虑关注我*](https://medium.com/@kaanboke/membership) 。还有，你可以通过 [**订阅 Medium**](https://medium.com/@kaanboke/membership) 来支持其他作家和我。使用我的推荐链接不会额外花费你。
+

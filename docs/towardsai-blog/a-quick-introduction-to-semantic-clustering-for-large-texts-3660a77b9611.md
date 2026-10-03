@@ -1,8 +1,10 @@
+
+
 # 大文本语义聚类快速介绍
 
 > 原文：<https://pub.towardsai.net/a-quick-introduction-to-semantic-clustering-for-large-texts-3660a77b9611?source=collection_archive---------1----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
 ## 在大型语料库中轻松地将具有相似含义的文档分组在一起。
 
@@ -13,7 +15,7 @@
 很多时候，一个简单的自然语言处理任务，比如将大量的句子组合在一起，看起来会令人望而生畏。这些数据可能会遇到多种障碍和多种技术障碍。
 
 > 我们本地机器的 GPU 可能无法满足我们运行传统聚类算法所需的处理能力。类似地，我们可能会在对大量数据(例如 100k+句子)进行编码时耗尽内存。
-> 
+
 > 目前也有许多先进的模型，当用于新任务的迁移学习而不是通过从头开始训练建立新的模型时，这些模型表现得更好。
 
 在这篇文章中，我记录了一个免费的、开源的 NLP 库是如何帮助我以最小的努力完成所有这些任务的，以及它是如何在内存使用和性能方面如此高效，并产生最先进的结果。
@@ -36,10 +38,10 @@
 
 **有四列:**
 
-1.  注释的文本
-2.  评论的作者
-3.  comment ID(在聚类算法中不使用它，但无论如何都要保留它，因为它可以用于以后的一些应用程序)最后，
-4.  每个评论对应的赞。
+1. 注释的文本
+2. 评论的作者
+3. comment ID(在聚类算法中不使用它，但无论如何都要保留它，因为它可以用于以后的一些应用程序)最后，
+4. 每个评论对应的赞。
 
 我收集的数据包括从 YouTube 上一个创作者的不同视频中收集的 37k 条评论。你可以继续自己的实验，通过摆弄 API 和脚本，从而尝试构建一个包含更多不同视频的综合数据集。
 
@@ -51,8 +53,8 @@
 
 根据收集到的意见，我们希望首先确定两件关键的事情:
 
-*   我们认为什么样的话题是相同的，以及
-*   在这些话题应该如何分组的问题上，*的喜欢数*有发言权吗
+* 我们认为什么样的话题是相同的，以及
+* 在这些话题应该如何分组的问题上，*的喜欢数*有发言权吗
 
 下一步是安装[句子 Bert 变形金刚库](https://sbert.net)。这是他们的官方文档，你可以用它来更熟悉这个库本身。不过，为了继续，让我们先构建一个新的虚拟环境。
 
@@ -96,9 +98,9 @@ import pandas as pddf1 = pd.read_csv('data/MAKE YOUR OWN CAMERA TRANSITIONS!!.cs
 
 我已经把我的数据放入**数据**文件夹，根据你的需要更改它。我还做了另外三件事:
 
-1.  评论将按喜欢数降序排列，因此我们将获得整个视频中最有影响力的评论(如果我们认为喜欢决定了评论获得的参与度)。您也可以定义另一个度量来决定这一点。
-2.  我已经重置了索引，并确保不包含任何索引列。
-3.  我已经确保只包括文本和类似的计数在这个项目中进一步使用。**评论 ID** 和**作者**列也有它们的用处，但是在这里，为了基于主题对评论进行聚类，我们并不真的需要它们。
+1. 评论将按喜欢数降序排列，因此我们将获得整个视频中最有影响力的评论(如果我们认为喜欢决定了评论获得的参与度)。您也可以定义另一个度量来决定这一点。
+2. 我已经重置了索引，并确保不包含任何索引列。
+3. 我已经确保只包括文本和类似的计数在这个项目中进一步使用。**评论 ID** 和**作者**列也有它们的用处，但是在这里，为了基于主题对评论进行聚类，我们并不真的需要它们。
 
 现在，我们得到这样的数据帧:
 
@@ -147,8 +149,8 @@ def detect_clusters(embeddings, threshold=0.90, min_community_size=20):
 
 这里有两个主要参数需要理解，所以让我们来看一下:
 
-*   **阈值** —每个评论相对于其他评论的语义相似度的余弦值。
-*   **min_community_size** —这是为了将一个集群定义为单独的集群而必须堆积到该集群中的最小评论数量。
+* **阈值** —每个评论相对于其他评论的语义相似度的余弦值。
+* **min_community_size** —这是为了将一个集群定义为单独的集群而必须堆积到该集群中的最小评论数量。
 
 ```
 # Compute cosine similarity scores
@@ -268,8 +270,8 @@ Cluster 19, #15 Elements now i'm craving coffee..i don't even like coffee.
 
 **结束…以下是我谈到的资源:**
 
-1.  [NLP 嵌入深度探讨](https://medium.com/@b.terryjack/nlp-everything-about-word-embeddings-9ea21f51ccfe) —从这篇精彩的文章中了解如何从文本中生成嵌入。
-2.  [为数据科学/深度学习建立一个全新的 Python 环境。](https://medium.com/this-code/5-step-guide-to-setting-up-a-new-python-environment-for-data-science-fcae3c3951c7?source=your_stories_page-------------------------------------) —帮助您快速启动并运行的指南。
+1. [NLP 嵌入深度探讨](https://medium.com/@b.terryjack/nlp-everything-about-word-embeddings-9ea21f51ccfe) —从这篇精彩的文章中了解如何从文本中生成嵌入。
+2. [为数据科学/深度学习建立一个全新的 Python 环境。](https://medium.com/this-code/5-step-guide-to-setting-up-a-new-python-environment-for-data-science-fcae3c3951c7?source=your_stories_page-------------------------------------) —帮助您快速启动并运行的指南。
 
 快乐学习！😁
 
@@ -284,3 +286,4 @@ Cluster 19, #15 Elements now i'm craving coffee..i don't even like coffee.
 github.com](https://github.com/yashprakash13/data-another-day) 
 
 联系我的 [LinkedIn](https://www.linkedin.com/in/yashprakash13/) 和 [Twitter](https://twitter.com/csandyash) ！
+

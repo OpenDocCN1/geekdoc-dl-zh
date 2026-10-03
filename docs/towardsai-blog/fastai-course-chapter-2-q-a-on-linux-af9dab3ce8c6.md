@@ -1,3 +1,4 @@
+
 # Fastai 课程第二章 Linux 问答
 
 > 原文：<https://pub.towardsai.net/fastai-course-chapter-2-q-a-on-linux-af9dab3ce8c6?source=collection_archive---------1----------------------->
@@ -13,7 +14,7 @@
 教科书的第二章提供了该模型的概述。它涵盖了与构建模型相关的一些功能、限制、挑战和注意事项。它还涵盖了与将模型部署到生产环境中相关的一些挑战和考虑事项。
 
 > 我们花了很多周时间写问卷。这样做的原因是，因为我们试图思考我们希望你从每一章中学到什么。因此，如果您先阅读调查问卷，您可以了解我们认为您在继续下一章之前应该了解的内容，因此，请确保在继续下一章之前完成调查问卷。
-> 
+
 > —杰瑞米·霍华德，Fast.ai
 
 ## 1.文本模型目前在哪些方面有重大缺陷？
@@ -63,16 +64,16 @@
 
 ## 10.我们需要告诉 fastai 哪四件事来创建数据加载器？
 
-*数据块*是在 [Fastai](#9fe1) 中用于构建数据集和数据加载器对象的类。它必须指定 blocks、get_items、splitter 和 get_y 参数来构建 dataloaders 对象。它还可以使用参数的各种组合来为深度学习模型构建不同类型的数据加载器。
+*数据块*是在 [Fastai](#9fe1) 中用于构建数据集和数据加载器对象的类。它必须指定 `blocks`、`get_items`、`splitter` 和 `get_y` 参数来构建 `dataloaders` 对象。它还可以使用参数的各种组合来为深度学习模型构建不同类型的数据加载器。
 
-1.  `*blocks*` *:* 设置输入(左)和输出(右)类型的功能
-2.  `*get_items*`:使用`get_image_files`功能设置输入文件路径
+1.  `blocks`:设置输入(左)和输出(右)类型的功能
+2.  `get_items`:使用`get_image_files`功能设置输入文件路径
 3.  `splitter`:设置分割训练集和验证集的功能
 4.  `get_y`:设置从数据集中提取标签的标签函数
 
 ## 11.数据块的拆分器参数有什么作用？
 
-*Splitter* 是 Fastai 中使用的 DataBlock 类中的一个参数，用于将数据集分割成子集。它设置了定义如何将数据集分成训练和验证子集的函数。它也主要使用 RandomSplitter 函数来随机拆分数据，但是有九种方法来拆分数据。
+*Splitter* 是 Fastai 中使用的 `DataBlock` 类中的一个参数，用于将数据集分割成子集。它设置了定义如何将数据集分成训练和验证子集的函数。它也主要使用 `RandomSplitter` 函数来随机拆分数据，但是有九种方法来拆分数据。
 
 ## 12.我们如何确保随机分割总是给出相同的验证集？
 
@@ -118,7 +119,7 @@
 
 ## 19.出口拯救了什么？
 
-*Export* 是 Fastai 中使用的一个函数，用于保存训练好的模型，以便在生产中进行预测。它保存了重建学习者所需的一切，包括架构和训练参数。它还包括定义如何转换数据的 dataloader 参数。
+*Export* 是 Fastai 中使用的一个函数，用于保存训练好的模型，以便在生产中进行预测。它保存了重建学习者所需的一切，包括架构和训练参数。它还包括定义如何转换数据的 `dataloader` 参数。
 
 ## 20.当我们使用一个模型进行预测，而不是训练时，这叫什么？
 
@@ -182,67 +183,93 @@ GPU 是并行协处理器，设计用于理想的推理，因为它们比 CPU �
 
 本文是帮助您设置开始使用人工智能、机器学习和深度学习所需的一切的系列文章的一部分。它包含扩展的指南，提供术语和命令的定义，帮助您了解正在发生的事情。它还包含简明指南，提供说明和屏幕截图，帮助您更快获得结果。
 
-```
-**Linux:**
-01\. [Install and Manage Multiple Python Versions](https://medium.com/p/916990dabe4b)
-02\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/cd5b3a4f824)
-03\. [Install the Jupyter Notebook Server](https://medium.com/p/b2c14c47b446)
-04\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/1556c8655506)
-05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/765678fcb4fb)**WSL2:**
-01\. [Install Windows Subsystem for Linux 2](https://medium.com/p/cbdd835612fb)
-02\. [Install and Manage Multiple Python Versions](https://medium.com/p/1131c4e50a58)
-03\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/9800abd74409) 
-04\. [Install the Jupyter Notebook Server](https://medium.com/p/7c96b3705df1)
-05\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/3e6bf456041b)
-06\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/612240cb8c0c)
-07\. [Install Ubuntu Desktop With a Graphical User Interface](https://medium.com/p/95911ee2997f) (Bonus)**Windows 10:**
-01\. [Install and Manage Multiple Python Versions](https://medium.com/p/c90098d7ba5a)
-02\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/55febc19b58)
-03\. [Install the Jupyter Notebook Server](https://medium.com/p/e8f3e9436044)
-04\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/5c189856479)
-05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/23c34b2baf12)**Mac:** 01\. [Install and Manage Multiple Python Versions](https://medium.com/p/ca01a5e398d4)
-02\. [Install the Jupyter Notebook Server](https://medium.com/p/2a276f679e0)
-03\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/e3de97491b3a)
-04\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/2b2353d7bcc3)
-```
 
-## 词汇表:
+
+## Linux
+
+01. [Install and Manage Multiple Python Versions](https://medium.com/p/916990dabe4b)
+02. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/cd5b3a4f824)
+03. [Install the Jupyter Notebook Server](https://medium.com/p/b2c14c47b446)
+04. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/1556c8655506)
+05. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/765678fcb4fb)
+
+## WSL2
+
+01. [Install Windows Subsystem for Linux 2](https://medium.com/p/cbdd835612fb)
+02. [Install and Manage Multiple Python Versions](https://medium.com/p/1131c4e50a58)
+03. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/9800abd74409)
+04. [Install the Jupyter Notebook Server](https://medium.com/p/7c96b3705df1)
+05. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/3e6bf456041b)
+06. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/612240cb8c0c)
+07. [Install Ubuntu Desktop With a Graphical User Interface](https://medium.com/p/95911ee2997f) (Bonus)
+
+## Windows 10
+
+01. [Install and Manage Multiple Python Versions](https://medium.com/p/c90098d7ba5a)
+02. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/55febc19b58)
+03. [Install the Jupyter Notebook Server](https://medium.com/p/e8f3e9436044)
+04. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/5c189856479)
+05. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/23c34b2baf12)
+
+## Mac
+
+01. [Install and Manage Multiple Python Versions](https://medium.com/p/ca01a5e398d4)
+02. [Install the Jupyter Notebook Server](https://medium.com/p/2a276f679e0)
+03. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/e3de97491b3a)
+04. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/2b2353d7bcc3)
+
+---
+
+## 词汇表
 
 *上下文单词*是根据句子的上下文来表达不同意思的单词，如“跑去商店”和“用完牛奶”文本模型可能很难在上下文中区分这些种类的单词，即使它已经学习了所有的定义。
+
 [返回](#a350)
 
 *同音异义词*是拼写和发音相同但含义不同的词，如“银行”，如金融机构和沿河的土地。当单词不是以文本形式书写时，文本模型很难执行问答和语音到文本转换。
-[回车](#a350)
+
+[返回](#a350)
 
 *同义词*是与“大”和“大”等其他单词具有相同含义的单词文本模型可能难以理解同义词的正确含义，因为一些单词在某些上下文中具有相同的含义，但并非在所有上下文中都具有相同的含义，例如“big”和“large”brother。
-[ [返回](#a350)
+
+[返回](#a350)
 
 *讽刺*指的是定义上可能有正面或负面情绪，但实际上暗示相反情绪的词。文本模型可能很难检测讽刺，因为它需要理解情境的上下文、特定主题和引用的环境。
+
 [返回](#a350)
 
 *歧义*指有多种解释的句子，比如“我用双筒望远镜看到一只狗在沙滩上。”文本模型可能难以解释歧义，因为一些单词强烈依赖于句子上下文，这使得不可能预先定义极性。
-[回车](#a350)
+
+[返回](#a350)
 
 *人工智能* *(AI)* 是计算机科学的一个广泛领域，它构建了能够执行通常需要人类智能才能完成的任务的智能机器。它使机器能够模拟人类的感知、学习、解决问题和决策。还包括机器学习、深度学习、人工神经网络等概念。
-[ [返回](#7ae4)
+
+[返回](#7ae4)
 
 *增强智能*是人工智能的替代使用，它专注于将技术作为增强人类智能的工具，而不是取代它。它可以将人类从高要求、耗时和重复的任务中解放出来。它也可以支持人类的思考和决策，但解释和决策完全由人类做出。
+
 [返回](#7ae4)
 
 *深度学习(DL)* 是机器学习的一个子类，它使用特殊的算法来学习如何越来越准确地执行特定的任务。它有四种学习方法，包括监督、半监督、无监督和强化学习。它还基于包含两个或更多隐藏层的人工神经网络生成模型。
-[ [返回](#6558)
+
+[返回](#6558)
 
 *机器学习(ML)* 是人工智能的一个子类，它使用算法来分析数据，从数据中学习，并对新数据做出决策或预测。它有三种学习方法，包括监督、非监督和半监督学习。它还产生基于具有一个隐藏层的人工神经网络的模型。
-[回车](#6558)
 
-PyTorch 是一个 C++库，在 Python 中用于构建、训练和部署深度学习模型以进行原型开发。它提供了高性能、可用性和灵活性。它还针对 Python 进行了优化，这带来了更好的内存和优化、错误消息、模型结构和模型行为。
+[返回](#6558)
+
+`PyTorch`是一个`C++`库，在`Python`中用于构建、训练和部署深度学习模型以进行原型开发。它提供了高性能、可用性和灵活性。它还针对`Python`进行了优化，这带来了更好的内存和优化、错误消息、模型结构和模型行为。
+
 [返回](#8d6d)
 
-Fastai 是 Python 中用于深度学习的库。它提供了一个构建在低级 API 层次结构之上的高级 API，可以通过重新构建来定制高级功能。它还支持计算机视觉、自然语言处理和表格数据处理。
-[回车](#87f6)
+`Fastai`是`Python`中用于深度学习的库。它提供了一个构建在低级 API 层次结构之上的高级 API，可以通过重新构建来定制高级功能。它还支持计算机视觉、自然语言处理和表格数据处理。
 
-Jupyter Notebook 是一个用于创建、修改和分发包含代码、等式、可视化和叙述性文本的笔记本的程序。它提供了一个在 web 浏览器中运行的交互式编码环境。它也已经成为机器学习和数据科学的首选工具。
-[ [返回](#3b74)
+[返回](#87f6)
 
-Python 是一种面向对象的语言，以其简单的语法、代码可读性、灵活性和可伸缩性而闻名。它主要用于开发 web 和软件应用程序。它也已经成为人工智能、机器学习和数据科学最流行的语言之一。
-[ [返回](#3b74) ]
+`Jupyter Notebook`是一个用于创建、修改和分发包含代码、等式、可视化和叙述性文本的笔记本的程序。它提供了一个在 web 浏览器中运行的交互式编码环境。它也已经成为机器学习和数据科学的首选工具。
+
+[返回](#3b74)
+
+`Python`是一种面向对象的语言，以其简单的语法、代码可读性、灵活性和可伸缩性而闻名。它主要用于开发 web 和软件应用程序。它也已经成为人工智能、机器学习和数据科学最流行的语言之一。
+
+[返回](#3b74)

@@ -1,3 +1,4 @@
+
 # Microsoft IceCAPS 是一个用于对话建模的开源框架
 
 > 原文：<https://pub.towardsai.net/microsoft-icecaps-is-an-open-source-framework-for-conversational-modeling-4f78492ca685?source=collection_archive---------4----------------------->
@@ -16,7 +17,7 @@
 
 ### 订阅人工智能世界中最相关的项目和研究论文。受到 85，000 多人的信任…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 神经对话系统和自然语言处理(NLP)等学科在过去几年中取得了重大进展。然而，目前大多数 NLP 栈是为基于一两句话的简单对话而设计的。构建更复杂的对话，将个性或背景等因素考虑在内，仍然是一个公开的挑战。最近，微软研究院发布了 [IceCAPS](https://github.com/microsoft/icecaps) ，这是一个用于高级对话建模的开源框架。
 

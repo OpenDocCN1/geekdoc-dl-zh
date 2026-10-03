@@ -1,3 +1,4 @@
+
 # 使用 Python 和 Twint 从推文中获得有价值的见解和可视化
 
 > 原文：<https://pub.towardsai.net/getting-valuable-insights-and-visualizations-from-tweets-using-python-and-twint-28d9f9eb9128?source=collection_archive---------1----------------------->
@@ -12,7 +13,7 @@
 
 最近我迷上了一部日本电视剧。我发现自己无法停止在 Twitter、Instagram 和一个名为豆瓣的中国应用程序上查看关于该节目的更新和讨论。其间偶遇[一篇关于 Python 库](https://nealcaren.org/lessons/twint/) [Twint](https://github.com/twintproject/twint) 的介绍文章，在收集 twitter 数据方面非常方便。虽然每周等待新一集的到来是一种折磨，但我决定利用等待的时间探索 Twint，并从 Twitter 上获得一些关于该剧的见解。
 
-本文将讨论`twint`的使用，包括如何安装`twint`，如何查找用户信息，以及在给定条件下搜索历史推文。收集完数据后，我将使用`Pandas`库来清理数据并得出见解。我希望这篇文章可以让你开始`twint.`最重要的是，如果你有一些你非常有兴趣使用数据科学技能探索的话题，我希望我的文章可以启发你构建你的思想，并引导你走向一个起点。
+本文将讨论`twint`的使用，包括如何安装`twint`，如何查找用户信息，以及在给定条件下搜索历史推文。收集完数据后，我将使用`Pandas`库来清理数据并得出见解。我希望这篇文章可以让你开始`twint`。最重要的是，如果你有一些你非常有兴趣使用数据科学技能探索的话题，我希望我的文章可以启发你构建你的思想，并引导你走向一个起点。
 
 # Twint 简介和安装
 
@@ -55,7 +56,7 @@ import nest_asyncionest_asyncio.apply()
 
 ## 指定引擎:
 
-首先，我们需要从`twint`调用一个 Config()函数，并指定我们想用这个引擎搜索什么。你可以用“搜索”指定引擎，寻找带有特定单词、标签、提及等的推文；您可以使用“用户名”来查找特定用户使用他们的用户名发布的推文。你可以把你在这里输入的内容想象成你在 Twitter 搜索框中输入的内容，以获得你想要的内容:
+首先，我们需要从`twint`调用一个`Config()`函数，并指定我们想用这个引擎搜索什么。你可以用“搜索”指定引擎，寻找带有特定单词、标签、提及等的推文；您可以使用“用户名”来查找特定用户使用他们的用户名发布的推文。你可以把你在这里输入的内容想象成你在 Twitter 搜索框中输入的内容，以获得你想要的内容:
 
 ![](img/198dd67d50868242322863390068d166.png)
 
@@ -173,7 +174,7 @@ ax = df_short.groupby("date").sum()[['replies_count','retweets_count', 'likes_co
 
 What about the tweets regarding the two leading actors? To answer this question, I use the hashtag ‘#赤楚衛二’ for Eiji Akaso and ‘#町田啓太’ for Keita Machida to start new searches. They are outstanding actors, and their performances in the show are important reasons that this show attracts so many fans.
 
-为了在一个图中可视化两个不同的搜索，我将 value_counts()结果导出到 DataFrames 中并合并它们。然后，我通过绘制数据帧的多列来绘制图表:
+为了在一个图中可视化两个不同的搜索，我将`value_counts()`结果导出到 DataFrames 中并合并它们。然后，我通过绘制数据帧的多列来绘制图表:
 
 ```
 #read the json files
@@ -198,27 +199,45 @@ values = values_k.merge(values_a,on='dates',how='outer')values.rename(columns={"
 
 我使用的搜索包括'チェリまほ'这个节目的日文符号，以及两个英文单词，“tx_cherimaho”，“CherryMagic”。其中一个是官方账号的名字，另一个是类似'チェリまほ'的日文翻译，被所有粉丝使用。包括英语单词可以帮助增加从世界各地获取推文的数量。
 
-```
-#read the json files and count the use of different languages
-lan_t = tweets_total['language'].value_counts().rename_axis('language').reset_index(name='チェリまほ')lan_c = df_cherry[‘language’].value_counts().rename_axis(‘language’).reset_index(name=’CherryMagic’)lan_tx = df_cherry[‘language’].value_counts().rename_axis(‘language’).reset_index(name=’tx_cherimaho’)#merge datasets
-lans = lan_tx.merge(lan_t.merge(lan_c,on='language',how='outer'),on='language',how='outer')#Use language rather than language code
-#source: [https://www.w3schools.com/tags/ref_language_codes.asp](https://www.w3schools.com/tags/ref_language_codes.asp)lan_list = pd.read_excel('language_code.xlsx')
-lan_list.rename(columns={'ISO Code':'language'},inplace=True)
-#merge
-lans_f = lans.merge(lan_list, on='language',how='left')#sum, sort, get rid of Japanese, and delete unrecognized languages
+
+
+# 语言使用统计
+
+以下代码用于读取 JSON 文件并统计不同语言的使用情况：
+
+```python
+# read the json files and count the use of different languages
+lan_t = tweets_total['language'].value_counts().rename_axis('language').reset_index(name='チェリまほ')
+lan_c = df_cherry['language'].value_counts().rename_axis('language').reset_index(name='CherryMagic')
+lan_tx = df_cherry['language'].value_counts().rename_axis('language').reset_index(name='tx_cherimaho')
+
+# merge datasets
+lans = lan_tx.merge(lan_t.merge(lan_c, on='language', how='outer'), on='language', how='outer')
+
+# Use language rather than language code
+# source: https://www.w3schools.com/tags/ref_language_codes.asp
+lan_list = pd.read_excel('language_code.xlsx')
+lan_list.rename(columns={'ISO Code': 'language'}, inplace=True)
+
+# merge
+lans_f = lans.merge(lan_list, on='language', how='left')
+
+# sum, sort, get rid of Japanese, and delete unrecognized languages
 lans_f['total'] = lans_f.sum(axis=1)
-lans_f.sort_values(by=['total'],ascending=False, inplace=True)
-lans_short = lans_f[lans_f['language']!='ja']
-lans_short.dropna(inplace=True)lans_short.plot(x='Language',y='total',kind='bar',figsize=(12,8),rot=75)
+lans_f.sort_values(by=['total'], ascending=False, inplace=True)
+lans_short = lans_f[lans_f['language'] != 'ja']
+lans_short.dropna(inplace=True)
+
+lans_short.plot(x='Language', y='total', kind='bar', figsize=(12, 8), rot=75)
 ```
 
 ![](img/ad1b1eb060e374efb6a445011c7511da.png)
 
-日语岗位数量为 136170
+日语岗位数量为 136170。
 
-包括日语在内，在这些搜索中检测到 36 种语言。与其他语言的推文相比，日语的帖子太高了(136170 比 8987 的泰语)。在图表中包含日语会使图表很难阅读。在这里，我已经把日本人从之前的图表中排除了。根据图表，我们可以看到该节目在泰国的收视率最高，这与该节目在泰国的 Twitter 趋势上多次出现的事实是一致的。对于中国这样的国家，我知道这个节目肯定比这里显示的数字更受欢迎。由于 Twitter 不是中国人使用的主要社交媒体，所以中国人的推文比其他国家低是可以理解的。
+包括日语在内，在这些搜索中检测到 36 种语言。与其他语言的推文相比，日语的帖子太高了（136170 比 8987 的泰语）。在图表中包含日语会使图表很难阅读。在这里，我已经把日本人从之前的图表中排除了。根据图表，我们可以看到该节目在泰国的收视率最高，这与该节目在泰国的 Twitter 趋势上多次出现的事实是一致的。对于中国这样的国家，我知道这个节目肯定比这里显示的数字更受欢迎。由于 Twitter 不是中国人使用的主要社交媒体，所以中国人的推文比其他国家低是可以理解的。
 
-# **未来的步骤**
+# 未来的步骤
 
 在收集 Twitter 数据方面是如此有用和强大，以至于仍然有很多东西可以获得更多的见解。其中很大一部分就是分析官方账号的关注者。到目前为止，官方账号已经有超过 47000 名粉丝，并且这个数字还在持续增长。关注一个账户是最省力的操作，相比之下，在推特上发布关于该节目的消息，回复和转发其他推文，以及喜欢一条相关主题的推文。因此，预计分析关注者将涉及更多用户，并提供更丰富的数据。
 
@@ -228,12 +247,18 @@ lans_short.dropna(inplace=True)lans_short.plot(x='Language',y='total',kind='bar'
 
 感谢您的阅读！这是我所有博客帖子的列表。如果你感兴趣的话，可以去看看！
 
-[](https://zzhu17.medium.com/my-blog-posts-gallery-ac6e01fe5cc3) [## 我的博客文章库
+[我的博客文章库](https://zzhu17.medium.com/my-blog-posts-gallery-ac6e01fe5cc3)
 
-### 我快乐的地方
+### 我的博客文章库
 
-zzhu17.medium.com](https://zzhu17.medium.com/my-blog-posts-gallery-ac6e01fe5cc3) [](https://zzhu17.medium.com/membership) [## 阅读朱(以及媒体上成千上万的其他作家)的每一个故事
+我快乐的地方
 
-### 作为一个媒体会员，你的会员费的一部分会给你阅读的作家，你可以完全接触到每一个故事…
+zzhu17.medium.com
 
-zzhu17.medium.com](https://zzhu17.medium.com/membership)
+[阅读朱（以及媒体上成千上万的其他作家）的每一个故事](https://zzhu17.medium.com/membership)
+
+### 阅读朱（以及媒体上成千上万的其他作家）的每一个故事
+
+作为一个媒体会员，你的会员费的一部分会给你阅读的作家，你可以完全接触到每一个故事…
+
+zzhu17.medium.com

@@ -1,3 +1,4 @@
+
 # 开发现实生活中的项目
 
 > 原文：<https://winder.ai/developing-a-real-life-project/>
@@ -6,7 +7,7 @@
 
 在我的一个[强化学习](https://rl-book.com)项目中，我需要一个库来与一些新的伺服系统通信。我认为发布一个最初开发的日志来演示从头开始构建一个项目是很有趣的。
 
-这是一个 Python 库，所以我希望你有一些这方面的经验，像往常一样，我不想打印大量的代码，所以我在全文中链接了这个库。我建议您看看我在文本中展示的提交，以了解我的想法。主要有五个阶段:[让它工作](#phase-1---get-it-working)，[不要重复自己](#phase-2---dont-repeat-yourself-dry)，[创建抽象](#phase-3---creating-abstractions)，[分离类](#phase-4---separating-classes)和[发布](#phase-5---release)。
+这是一个 Python 库，所以我希望你有一些这方面的经验，像往常一样，我不想打印大量的代码，所以我在全文中链接了这个库。我建议您看看我在文本中展示的提交，以了解我的想法。主要有五个阶段：[让它工作](#phase-1---get-it-working)，[不要重复自己](#phase-2---dont-repeat-yourself-dry)，[创建抽象](#phase-3---creating-abstractions)，[分离类](#phase-4---separating-classes)和[发布](#phase-5---release)。
 
 ## 阶段 1 -让它工作
 
@@ -146,8 +147,11 @@
 现在我有了两个清晰的抽象，`Servo`和`Protocol`，我准备将代码移动到单独的文件中。我们想这样做有三个原因。
 
 1.  有了清晰的分界线，你就不需要看协议代码来理解伺服代码，反之亦然。
-2.  通过分割成单独的文件，这使得文件中的行数很少。
-3.  使得单元测试更容易。
+
+
+
+2. 通过分割成单独的文件，这使得文件中的行数很少。
+3. 使得单元测试更容易。
 
 移动之后，你可以看到主文件[现在几乎是空的](https://gitlab.com/WinderAI/robotics/lx16a/-/blob/a70947d3734a83038de63d3d812f3eff1a76fce7/main.py)。在我对这个库做任何事情之前，现在是添加单元测试的时候了。
 

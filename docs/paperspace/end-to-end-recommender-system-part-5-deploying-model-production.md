@@ -1,4 +1,6 @@
-# 具有梯度的端到端推荐系统——第 5 部分:将模型部署到产品中
+
+
+# 具有梯度的端到端推荐系统——第 5 部分：将模型部署到产品中
 
 > 原文：<https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/>
 
@@ -8,30 +10,35 @@
 
 ### 系列零件
 
-[第 1 部分:提出业务问题](https://blog.paperspace.com/end-to-end-recommender-system-part-1-business-problem/)
-[第 2 部分:准备数据](https://blog.paperspace.com/end-to-end-recommender-system-part-2-data-preparation/)
-[第 3 部分:构建张量流模型](https://blog.paperspace.com/end-to-end-recommender-system-part-3-building-tensorflow-model/)
-[第 4 部分:调整模型以获得最佳性能](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)
-[**第 5 部分:将模型部署到生产中**](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)
-[第 6 部分:总结、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)
+[第 1 部分：提出业务问题](https://blog.paperspace.com/end-to-end-recommender-system-part-1-business-problem/)
+
+[第 2 部分：准备数据](https://blog.paperspace.com/end-to-end-recommender-system-part-2-data-preparation/)
+
+[第 3 部分：构建张量流模型](https://blog.paperspace.com/end-to-end-recommender-system-part-3-building-tensorflow-model/)
+
+[第 4 部分：调整模型以获得最佳性能](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)
+
+[**第 5 部分：将模型部署到生产中**](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)
+
+[第 6 部分：总结、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)
 
 ### 伴随材料
 
-*   本博客系列附带资料的主要位置是位于[https://github.com/gradient-ai/Deep-Learning-Recommender-TF](https://github.com/gradient-ai/Deep-Learning-Recommender-TF)的 GitHub 资源库。
-*   其中包含项目的笔记本`deep_learning_recommender_tf.ipynb`，可以在渐变笔记本或 JupyterLab 界面中运行，以及渐变工作流的 3 个文件:`workflow_train_model.py`、`workflow-train-model.yaml`和`workflow-deploy-model.yaml`。
+*   本博客系列附带资料的主要位置是位于 <https://github.com/gradient-ai/Deep-Learning-Recommender-TF> 的 GitHub 资源库。
+*   其中包含项目的笔记本`deep_learning_recommender_tf.ipynb`，可以在渐变笔记本或 JupyterLab 界面中运行，以及渐变工作流的 3 个文件：`workflow_train_model.py`、`workflow-train-model.yaml`和`workflow-deploy-model.yaml`。
 *   回购的目的是能够被使用和遵循，而不必参考博客系列，反之亦然，但它们相互补充。
 
 ### 注意
 
 公共集群上的 Gradient 产品和工作流中的模型部署支持目前正处于待定状态，预计将于 2021 年第四季度推出。因此，笔记本`deep_learning_recommender_tf.ipynb`中关于模型部署的第 5 部分已显示，但尚未运行。
 
-* * *
+---
 
 ## 部署模型
 
 既然我们已经有了训练好的模型，我们就可以将它部署到生产中了。
 
-生产不同于实验和培训，因为重点从解决问题(例如，我们可以在笔记本上完成)转移到为可靠部署的模型设计解决方案。
+生产不同于实验和培训，因为重点从解决问题（例如，我们可以在笔记本上完成）转移到为可靠部署的模型设计解决方案。
 
 当到了部署模型的时候，我们不再仅仅关心分析的正确性，而是关心服务于解决方案的架构的健壮性。
 
@@ -41,13 +48,13 @@
 
 按照我们的标准，全面生产意味着向模型设置发送原始的、不可见的数据，并让模型返回正确的、可操作的输出，如预测。
 
-该设置需要对输入中的意外变化具有鲁棒性。它需要能够检测应用程序问题(如延迟)和数据科学问题(如模型漂移)。并且它需要能够在需要时处理模型的再训练。
+该设置需要对输入中的意外变化具有鲁棒性。它需要能够检测应用程序问题（如延迟）和数据科学问题（如模型漂移）。并且它需要能够在需要时处理模型的再训练。
 
 可能没有与模型输出相比较的基本事实标签，所以必须利用其他方法来确保模型的输出是有意义的。
 
 机器学习模型是高度非线性的，因此输入的小变化会导致输出的大变化。有可能在几分之一秒内将输出从有价值的商业信息变成无意义的信息。负责部署的团队很可能不负责发送给他们的数据，因此在部署过程中注意不要破坏底层模型至关重要。
 
-Gradient 的主要优势在于，它通过提供硬件、配置的 Kubernetes 集群、容器，以及对于 TensorFlow，与 TF 服务的集成，使生产(或类似生产)部署步骤比其他方式更容易。
+Gradient 的主要优势在于，它通过提供硬件、配置的 Kubernetes 集群、容器，以及对于 TensorFlow，与 TF 服务的集成，使生产（或类似生产）部署步骤比其他方式更容易。
 
 可以通过 GUI、SDK 或命令行创建和管理部署。如果用户不希望使用云资源，并且需要内部设置，那么公司也可以提供帮助。
 
@@ -67,11 +74,11 @@ Gradient model deployments, showing versioning
 
 Gradient 支持在其注册表中部署模型，这意味着它们要么是由用户上传的，要么是由 Gradient 工作流创建的，正如我们在第 4 部分中所做的那样。
 
-部署模型时，用户选择以下选项:
+部署模型时，用户选择以下选项：
 
 *   模型
-*   容器–渐变提供的容器或自定义容器
-*   机器–公共集群或私有集群
+*   容器——渐变提供的容器或自定义容器
+*   机器——公共集群或私有集群
 *   加速器——CPU 或 GPU 机器
 *   实例——单台机器或分布式机器
 *   在容器中运行的命令
@@ -89,16 +96,16 @@ Gradient 支持在其注册表中部署模型，这意味着它们要么是由�
 
 ## 部署实施
 
-可以通过命令行(或者将来的 GUI)调用工作流，也可以使用笔记本中的 SDK。这里我们使用后一种方法。
+可以通过命令行（或者将来的 GUI）调用工作流，也可以使用笔记本中的 SDK。这里我们使用后一种方法。
 
-至于工作流中的模型训练，我们需要导入 Gradient SDK 并将我们的 API 密钥传递给它，以便安全地访问系统:
+至于工作流中的模型训练，我们需要导入 Gradient SDK 并将我们的 API 密钥传递给它，以便安全地访问系统：
 
 ```py
 from gradient import sdk_client
 workflows_client = sdk_client.WorkflowsClient(api_key) 
 ```
 
-然后，我们指向要运行的特定工作流并调用它:
+然后，我们指向要运行的特定工作流并调用它：
 
 ```py
 spec_path = './workflow-train-model.yaml'
@@ -133,9 +140,9 @@ Recommender model deployment Workflow in Gradient
 
 在全面的生产环境中，每秒可能会有数百万个点流向模型。
 
-我们不打算在这里重复，而是发送几行数据来查看模型响应。更大规模的行可以用同样的方式发送，也许发送到分布式部署(由 Gradient 支持)而不是单个端点。
+我们不打算在这里重复，而是发送几行数据来查看模型响应。更大规模的行可以用同样的方式发送，也许发送到分布式部署（由 Gradient 支持）而不是单个端点。
 
-给定每行字典形式的测试数据:
+给定每行字典形式的测试数据：
 
 ```py
 test_rows_1 = {'movie_title': 'Devils Advocate, The (1997)',
@@ -153,13 +160,13 @@ test_rows_3 = {'movie_title': 'Craft, The (1996)',
 ... 
 ```
 
-让我们先转换成 JSON 如下:
+让我们先转换成 JSON 如下：
 
 ```py
 data = json.dumps({'signature_name': 'serving_default', 'instances': [test_rows_1, test_rows_2, test_rows_3, ... ]}) 
 ```
 
-然后发送到模型的 API 端点:
+然后发送到模型的 API 端点：
 
 ```py
 endpoint = deployment[0].endpoint
@@ -167,7 +174,7 @@ headers = {'content-type': 'application/json'}
 json_response = requests.post(endpoint, data=data, headers=headers) 
 ```
 
-返回的预测通过以下方式可见:
+返回的预测通过以下方式可见：
 
 ```py
 predictions = json.loads(json_response.text)['predictions']
@@ -175,7 +182,7 @@ print(predictions[0]["output_3"])
 ... 
 ```
 
-如果这个给定的用户要观看这个给定的电影，则预测评级在 0-5 的范围内给出:
+如果这个给定的用户要观看这个给定的电影，则预测评级在 0-5 的范围内给出：
 
 ```py
 [3.42430091]
@@ -184,11 +191,11 @@ print(predictions[0]["output_3"])
 ... 
 ```
 
-因此用户 587 更可能喜欢《魔鬼代言人》,而用户 280 更可能喜欢《手艺》,等等。
+因此用户 587 更可能喜欢《魔鬼代言人》，而用户 280 更可能喜欢《手艺》，等等。
 
 我们现在已经部署了一个模型，该模型将为用户和电影的新组合返回评级预测！
 
-这些预测可以用来推荐用户接下来应该看什么电影。虽然我们可能会添加组件来以更大的规模传输数据流(我们并没有试图展示这一点)，但这种架构可以放心地用于生产。
+这些预测可以用来推荐用户接下来应该看什么电影。虽然我们可能会添加组件来以更大的规模传输数据流（我们并没有试图展示这一点），但这种架构可以放心地用于生产。
 
 ## 进一步的步骤
 
@@ -200,4 +207,5 @@ Gradient 还可以轻松地将上述设置扩展到分布式培训和部署，�
 
 ## 然后
 
-在本系列的[最后部分](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)-*[讨论、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)* 中，我们将讨论本系列中所展示的要点，得出一些关于我们的推荐模型的结论，特别是，详细说明本项目未来可以做出的一些改进。
+在本系列的[最后部分](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/) - *[讨论、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)* 中，我们将讨论本系列中所展示的要点，得出一些关于我们的推荐模型的结论，特别是，详细说明本项目未来可以做出的一些改进。
+

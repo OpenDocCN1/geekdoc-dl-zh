@@ -1,3 +1,4 @@
+
 # 适用于新手的惊人强大的数据集探索技术
 
 > 原文：<https://pub.towardsai.net/surprisingly-powerful-dataset-exploration-techniques-for-rookies-260f5e5d7111?source=collection_archive---------0----------------------->
@@ -218,6 +219,9 @@ Number of Samples:  18056
 ******https://Neptune . ai/blog/explorative-data-analysis-natural-language-processing-tools******
 
 ******[https://realpython.com/pandas-python-explore-dataset/](https://realpython.com/pandas-python-explore-dataset/)
+
 [https://towards data science . com/exploring-the-data-using-python-47 C4 BC 7 b 8 fa 2](https://towardsdatascience.com/exploring-the-data-using-python-47c4bc7b8fa2)
+
 [https://towards data science . com/a-gentle-introduction-to-explorative-data-analysis-f11d 843 b 8184](https://towardsdatascience.com/a-gentle-introduction-to-exploratory-data-analysis-f11d843b8184)
+
 [https://towards data-science . com/introduction-to-data-visualization-in-python-89 a54c 99](https://towardsdatascience.com/introduction-to-data-visualization-in-python-89a54c97fbed)******

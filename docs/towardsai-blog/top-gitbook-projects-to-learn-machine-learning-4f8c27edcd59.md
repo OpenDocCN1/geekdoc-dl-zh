@@ -1,3 +1,4 @@
+
 # 学习机器学习的顶级 GitBook 项目
 
 > 原文：<https://pub.towardsai.net/top-gitbook-projects-to-learn-machine-learning-4f8c27edcd59?source=collection_archive---------2----------------------->
@@ -12,7 +13,7 @@
 
 为了帮助每个人找到合适的学习材料，我想在本文中介绍我的顶级机器学习 GitHub 图书项目。让我们开始吧。
 
-# 1.ml 纲要
+## 1. ml 纲要
 
 [ml 简编](https://mlcompendium.gitbook.io/machine-and-deep-learning-compendium/) GitBook 项目是由 [Ori Cohen](https://github.com/orico) 发起的一个开源项目。该项目旨在将所有机器学习教育材料集中在一个地方，他们做得很好。如果我们试着数一数，已经有超过 500 个主题被添加到了 mlcompendium GitBook 项目中。
 
@@ -34,7 +35,7 @@
 
 如果你想为这个汇编做贡献，不要犹豫，联系[作者](https://www.linkedin.com/in/cohenori/)。
 
-# 2.瑞特潘
+## 2. 瑞特潘
 
 [瑞特潘](https://ruipeterpan.gitbook.io/paper-reading-notes/)或潘瑞的博客是由[潘瑞](https://ruipan.xyz/)发起的 GitBook 项目，旨在策划一篇机器学习论文。正是为了托管他的读书论文和各种关于机器学习和操作系统的博客。
 
@@ -48,7 +49,7 @@
 
 在我看来，Ruiterpan GitBook 非常适合从学术角度热爱学习机器学习并希望应用更多实验数据科学的人。
 
-# 3.剪贴簿
+## 3. 剪贴簿
 
 如果说瑞特潘 GitBook 项目侧重于学术视角的话，[剪贴簿](https://stephanosterburg.gitbook.io/scrapbook/)则是一个侧重于动手学习的项目。它专注于让自己成为一名机器学习工程师，因为该项目是由[斯蒂芬·奥斯特伯格](https://www.linkedin.com/in/stephanosterburg/)开发的，他本人就是一名机器学习工程师。
 
@@ -64,7 +65,7 @@
 
 如果你喜欢动手而不是理论，我建议你看看剪贴簿 GitBook。对于想要准备机器学习面试和数据科学就业的人来说，内容非常好。
 
-# 4.Irosyadi
+## 4. Irosyadi
 
 [Irosyadi GitBook 项目](https://irosyadi.gitbook.io/irosyadi/)不是一个简单的机器学习 GitBook 项目；相反，它侧重于他们的数据(和其他)应用程序，以便我们理解。Irosyadi GitBook 的名字来源于作者 [Imron Rosyadi](https://irosyadi.netlify.app/) 。
 
@@ -82,7 +83,7 @@
 
 内容分类得很好。尽管如此，还是希望访问许多外部链接，因为这些知识来自所列的各种应用，而不是 GitBook 中的详尽解释。
 
-# 5.使用 TensorFlow.js 进行机器学习
+## 5. 使用 TensorFlow.js 进行机器学习
 
 这个名字是自我描述的，因为这本 GitBook 致力于通过 TensorFlow.js 教授所有你需要知道的关于[机器学习的知识。](https://adnanhashmi.gitbook.io/machine-learning-with-tensorflow-js/)
 
@@ -90,24 +91,24 @@
 
 作者图片
 
-本 GitBook 项目的内容分为四个部分，即:
+本 GitBook 项目的内容分为四个部分，即：
 
-1.  用于机器学习的 JavaScript
-2.  开发神经网络解决方案
-3.  使用 TensorFlow.js 的深度学习
-4.  总结和总结
+1. 用于机器学习的 JavaScript
+2. 开发神经网络解决方案
+3. 使用 TensorFlow.js 的深度学习
+4. 总结和总结
 
 这个 GitBook 项目对于想要更详细地使用 TensorFlow 学习机器学习的人来说是很好的。有些部分还没有完成，但大多数学习材料对学生来说还是很不错的。
 
-# **结论**
+## 结论
 
-机器学习对于数据科学家来说是必不可少的，因为它是我们工作中使用的工具。为了帮助每个人找到合适的学习材料，我想介绍一下我的顶级机器学习 GitHub 图书项目:
+机器学习对于数据科学家来说是必不可少的，因为它是我们工作中使用的工具。为了帮助每个人找到合适的学习材料，我想介绍一下我的顶级机器学习 GitHub 图书项目：
 
-1.  ml 纲要
-2.  瑞特潘
-3.  剪贴簿
-4.  Irosyadi
-5.  使用 Tensorflow.js 进行机器学习
+1. ml 纲要
+2. 瑞特潘
+3. 剪贴簿
+4. Irosyadi
+5. 使用 Tensorflow.js 进行机器学习
 
 希望有帮助！
 

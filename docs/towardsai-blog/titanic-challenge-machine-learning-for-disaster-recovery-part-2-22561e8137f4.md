@@ -1,3 +1,5 @@
+
+
 # 泰坦尼克号挑战—灾难恢复的机器学习—第二部分
 
 > 原文：<https://pub.towardsai.net/titanic-challenge-machine-learning-for-disaster-recovery-part-2-22561e8137f4?source=collection_archive---------0----------------------->
@@ -8,7 +10,7 @@
 
 ## 第 2 部分—预测模型构建
 
-代码位置:[https://github.com/BindhuVinodh/Titanic 预测建模](https://github.com/BindhuVinodh/Titanic---Predictive-Model-Building)
+代码位置: [https://github.com/BindhuVinodh/Titanic 预测建模](https://github.com/BindhuVinodh/Titanic---Predictive-Model-Building)
 
 # II —特征工程
 
@@ -70,15 +72,18 @@ combined.head()
 
 ![](img/97b1f4f94bfcb3c3259a4b0c9e72cc28.png)
 
-提取乘客姓名
+# 提取乘客姓名
 
 当查看乘客姓名时，人们可能会想知道如何处理它们以提取有用的信息。
 
 如果你仔细观察这些第一个例子:
 
 *   **布劳恩先生**欧文·哈里斯
+
 *   **黑金小姐。**莱娜
+
 *   Oliva y Ocana，Dona。费米纳
+
 *   彼得，主人。迈克尔·J
 
 你会注意到每个名字里面都有一个标题！这可能是一个简单的失误。或者夫人，但有时也可以是更高级的称呼，如主人、先生或夫人。在这种情况下，我们可以通过简单地解析姓名、提取头衔并将其转换为二进制变量来引入关于社会地位的附加信息。
@@ -87,8 +92,11 @@ combined.head()
 
 让我们先来看看火车系列中有哪些不同的标题
 
-`print(titles)
-# set(['Sir', 'Major', 'the Countess', 'Don', 'Mlle', 'Capt', 'Dr', 'Lady', 'Rev', 'Mrs', 'Jonkheer', 'Master', 'Ms', 'Mr', 'Mme', 'Miss', 'Col'])`
+```
+print(titles)
+
+# set(['Sir', 'Major', 'the Countess', 'Don', 'Mlle', 'Capt', 'Dr', 'Lady', 'Rev', 'Mrs', 'Jonkheer', 'Master', 'Ms', 'Mr', 'Mme', 'Miss', 'Col'])
+```
 
 ```
 Title_Dictionary = {
@@ -109,7 +117,9 @@ Title_Dictionary = {
     "Miss" : "Miss",
     "Master" : "Master",
     "Lady" : "Royalty"
-}def get_titles():
+}
+
+def get_titles():
     # we extract the title from each name
     combined['Title'] = combined['Name'].map(lambda name:name.split(',')[1].split('.')[0].strip())
 
@@ -120,13 +130,18 @@ Title_Dictionary = {
     return combined
 ```
 
-# 这个函数解析名字并提取标题。然后，它将标题映射到标题的类别。我们选择了:
+这个函数解析名字并提取标题。然后，它将标题映射到标题的类别。我们选择了:
 
 *   警官
+
 *   版税
+
 *   先生
+
 *   夫人
+
 *   小姐ˌ女士
+
 *   掌握
 
 让我们运行它！
@@ -142,7 +157,7 @@ combined.head()
 combined[combined['Title'].isnull()]
 ```
 
-第 1305 行中确实有一个 NaN 值。其实对应的名字是 Oliva y Ocana， **Dona** 。费尔米纳。
+第 1305 行中确实有一个 NaN 值。其实对应的名字是 Oliva y Ocana，**Dona**。费尔米纳。
 
 在训练数据集中没有遇到此标题。
 
@@ -167,9 +182,13 @@ print(combined.iloc[:891].Age.isnull().sum())
 
 ```
 print(combined.iloc[891:].Age.isnull().sum())
-# 86grouped_train = combined.iloc[:891].groupby(['Sex','Pclass','Title'])
+# 86
+
+grouped_train = combined.iloc[:891].groupby(['Sex','Pclass','Title'])
 grouped_median_train = grouped_train.median()
-grouped_median_train = grouped_median_train.reset_index()[['Sex', 'Pclass', 'Title', 'Age']]grouped_median_train.head()
+grouped_median_train = grouped_median_train.reset_index()[['Sex', 'Pclass', 'Title', 'Age']]
+
+grouped_median_train.head()
 ```
 
 该数据框将帮助我们根据不同的标准估算缺失的年龄值。
@@ -179,6 +198,7 @@ grouped_median_train = grouped_median_train.reset_index()[['Sex', 'Pclass', 'Tit
 例如:
 
 *   如果乘客是女性，从 1 级乘客到皇室成员，平均年龄为 40.5 岁。
+
 *   如果乘客是男性，来自 Pclass 3，具有 Mr 头衔，则中值年龄为 26 岁。
 
 让我们创建一个函数，根据这些不同的属性来填充缺少的年龄是**组合**。
@@ -238,7 +258,9 @@ combined.head()
 如你所见:
 
 *   不再有名称功能。
+
 *   出现了新的变量(Title_X)。这些特征是二元的。
+
 *   例如，如果 Title_Mr = 1，则对应的标题是 Mr。
 
 # 加工费
@@ -278,13 +300,17 @@ def process_embarked():
 该功能用最频繁的装载值替换装载的两个缺失值。
 
 ```
-combined = process_embarked()combined.head()
+combined = process_embarked()
+
+combined.head()
 ```
 
 # 加工舱
 
 ```
-train_cabin, test_cabin = set(), set()for c in combined.iloc[:891]['Cabin']:
+train_cabin, test_cabin = set(), set()
+
+for c in combined.iloc[:891]['Cabin']:
     try:
         train_cabin.add(c[0])
     except:
@@ -294,8 +320,12 @@ for c in combined.iloc[891:]['Cabin']:
     try:
         test_cabin.add(c[0])
     except:
-        test_cabin.add('U')print(train_cabin)
-# set(['A', 'C', 'B', 'E', 'D', 'G', 'F', 'U', 'T'])print(test_cabin)
+        test_cabin.add('U')
+
+print(train_cabin)
+# set(['A', 'C', 'B', 'E', 'D', 'G', 'F', 'U', 'T'])
+
+print(test_cabin)
 # set(['A', 'C', 'B', 'E', 'D', 'G', 'F', 'U'])
 ```
 
@@ -322,36 +352,36 @@ def process_cabin():
 该函数用 U 替换 NaN 值(对于未知的*)。然后，它将每个 Cabin 值映射到第一个字母。然后，它再次使用虚拟编码对客舱值进行编码。*
 
 ```
-*combined = process_cabin()*
+combined = process_cabin()
 ```
 
-*好了，现在没有丢失值了。*
+好了，现在没有丢失值了。
 
 ```
-*combined.head()*
+combined.head()
 ```
 
-# *加工性*
+# 加工性
 
 ```
-*def process_sex():
+def process_sex():
     global combined
     # mapping string values to numerical one 
     combined['Sex'] = combined['Sex'].map({'male':1, 'female':0})
     status('Sex')
-    return combined*
+    return combined
 ```
 
-*这个函数将字符串值 male 和 female 分别映射到 1 和 0。*
+这个函数将字符串值 male 和 female 分别映射到 1 和 0。
 
 ```
-*combined = process_sex()*
+combined = process_sex()
 ```
 
-# *处理 Pclass*
+# 处理 Pclass
 
 ```
-*def process_pclass():
+def process_pclass():
 
     global combined
     # encoding into 3 categories:
@@ -364,21 +394,30 @@ def process_cabin():
     combined.drop('Pclass',axis=1,inplace=True)
 
     status('Pclass')
-    return combined*
+    return combined
 ```
 
-*此函数使用虚拟编码对 Pclass (1，2，3)的值进行编码。*
+此函数使用虚拟编码对 Pclass (1，2，3)的值进行编码。
 
 ```
-*combined = process_pclass()*
+combined = process_pclass()
 ```
 
-# *加工票*
+# 加工票
 
-*让我们首先来看看我们数据集中不同的票据前缀*
+让我们首先来看看我们数据集中不同的票据前缀
 
-```
-*def cleanTicket(ticket):
+
+
+
+# 数据清洗与特征工程
+
+## 票号（Ticket）清洗
+
+首先定义`cleanTicket()`函数，用于从票号中提取前缀信息：
+
+```python
+def cleanTicket(ticket):
     ticket = ticket.replace('.', '')
     ticket = ticket.replace('/', '')
     ticket = ticket.split()
@@ -395,7 +434,11 @@ for t in combined['Ticket']:
 
 print(len(tickets))
 #37
+```
 
+接下来定义`process_ticket()`函数，将票号前缀转换为虚拟变量：
+
+```python
 def process_ticket():
 
     global combined
@@ -422,17 +465,17 @@ def process_ticket():
     status('Ticket')
     return combined
 
-combined = process_ticket()*
+combined = process_ticket()
 ```
 
-# *加工系列*
+## 家庭特征加工
 
-*这一部分包括根据家庭的大小创建新的变量(顺便说一下，大小是我们创建的另一个变量)。*
+这一部分包括根据家庭的大小创建新的变量（顺便说一下，大小是我们创建的另一个变量）。
 
-*这种新变量的创造是在一个现实的假设下完成的:大家庭聚集在一起，因此他们比独自旅行的人更有可能获救。*
+这种新变量的创造是在一个现实的假设下完成的：大家庭聚集在一起，因此他们比独自旅行的人更有可能获救。
 
-```
-*def process_family():
+```python
+def process_family():
 
     global combined
     # introducing a new feature : the size of families (including the passenger)
@@ -444,48 +487,49 @@ combined = process_ticket()*
     combined['LargeFamily'] = combined['FamilySize'].map(lambda s: 1 if 5 <= s else 0)
 
     status('family')
-    return combined*
+    return combined
 ```
 
-*该功能引入了 4 项新功能:*
+该功能引入了 4 项新功能：
 
-*   *FamilySize:包括乘客本人在内的亲属总数。*
-*   *西格顿:描述大小为 1 的家族的布尔变量*
-*   *SmallFamily:描述 2 <= size <= 4 的家庭的布尔变量*
-*   *LargeFamily:描述 5*
+- `FamilySize`：包括乘客本人在内的亲属总数。
+- `Singleton`：描述大小为 1 的家族的布尔变量
+- `SmallFamily`：描述 `2 <= size <= 4` 的家庭的布尔变量
+- `LargeFamily`：描述 `size >= 5` 的家庭的布尔变量
 
-```
-*combined = process_family()print(combined.shape)
-# (1309, 67)*
-```
-
-*我们最终总共有 67 个特征。*
-
-```
-*combined.head()*
+```python
+combined = process_family()
+print(combined.shape)
+# (1309, 67)
 ```
 
-# *三——建模*
+我们最终总共有 67 个特征。
 
-*在这一部分，我们根据我们创建的特征使用我们对乘客的了解，然后建立一个统计模型。你可以把这个模型想象成一个盒子，它处理任何新乘客的信息，并决定他是否幸存。*
-
-*有各种各样的模型可以使用，从逻辑回归到决策树和更复杂的模型，如随机森林和梯度推进树。*
-
-*我们将使用随机森林。随机森林在纸牌游戏中证明了巨大的效率。*
-
-*回到我们的问题，我们现在必须:*
-
-1.  *断开训练集和测试集中的组合数据集。*
-2.  *使用训练集建立预测模型。*
-3.  *使用训练集评估模型。*
-4.  *使用测试集测试模型，并为提交生成一个输出文件。*
-
-*请记住，我们将不得不重申 2。第三。直到达到可接受的评估分数。*
-
-*让我们从导入有用的库开始。*
-
+```python
+combined.head()
 ```
-*from sklearn.pipeline import make_pipeline
+
+# 三——建模
+
+在这一部分，我们根据我们创建的特征使用我们对乘客的了解，然后建立一个统计模型。你可以把这个模型想象成一个盒子，它处理任何新乘客的信息，并决定他是否幸存。
+
+有各种各样的模型可以使用，从逻辑回归到决策树和更复杂的模型，如随机森林和梯度推进树。
+
+我们将使用随机森林。随机森林在纸牌游戏中证明了巨大的效率。
+
+回到我们的问题，我们现在必须：
+
+1. 断开训练集和测试集中的组合数据集。
+2. 使用训练集建立预测模型。
+3. 使用训练集评估模型。
+4. 使用测试集测试模型，并为提交生成一个输出文件。
+
+请记住，我们将不得不重申 2、3 步骤，直到达到可接受的评估分数。
+
+让我们从导入有用的库开始。
+
+```python
+from sklearn.pipeline import make_pipeline
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.ensemble.gradient_boosting import GradientBoostingClassifier
 from sklearn.feature_selection import SelectKBest
@@ -493,23 +537,23 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.model_selection import GridSearchCV
 from sklearn.model_selection import cross_val_score
 from sklearn.feature_selection import SelectFromModel
-from sklearn.linear_model import LogisticRegression, LogisticRegressionCV*
+from sklearn.linear_model import LogisticRegression, LogisticRegressionCV
 ```
 
-*为了评估我们的模型，我们将使用五重交叉验证，因为它是竞争对手在排行榜中使用的指标。*
+为了评估我们的模型，我们将使用五重交叉验证，因为它是竞争对手在排行榜中使用的指标。
 
-*为此，我们将定义一个小的评分函数。*
+为此，我们将定义一个小的评分函数。
 
-```
-*def compute_score(clf, X, y, scoring='accuracy'):
+```python
+def compute_score(clf, X, y, scoring='accuracy'):
     xval = cross_val_score(clf, X, y, cv = 5, scoring=scoring)
-    return np.mean(xval)*
+    return np.mean(xval)
 ```
 
-*从组合的数据集中恢复训练集和测试集是一项简单的任务。*
+从组合的数据集中恢复训练集和测试集是一项简单的任务。
 
-```
-*def recover_train_test_target():
+```python
+def recover_train_test_target():
     global combined
 
     targets = pd.read_csv('./data/train.csv', usecols=['Survived'])['Survived'].values
@@ -518,53 +562,59 @@ from sklearn.linear_model import LogisticRegression, LogisticRegressionCV*
 
     return train, test, targets
 
-train, test, targets = recover_train_test_target()*
+train, test, targets = recover_train_test_target()
 ```
 
-# *特征选择*
+# 特征选择
 
-*到目前为止，我们已经开发了 30 多个功能。这个数字相当大。*
+到目前为止，我们已经开发了 30 多个功能。这个数字相当大。
 
-*当特征工程完成后，我们通常倾向于通过选择“正确的”数量的捕捉本质的特征来降低维度。*
+当特征工程完成后，我们通常倾向于通过选择“正确的”数量的捕捉本质的特征来降低维度。
 
-*事实上，功能选择有很多好处:*
+事实上，功能选择有很多好处：
 
-*   *它减少了数据间的冗余*
-*   *它加快了训练过程*
-*   *它减少了过度拟合*
+- 它减少了数据间的冗余
+- 它加快了训练过程
+- 它减少了过度拟合
 
-*基于树的估计器可用于计算特征重要性，这又可用于丢弃不相关的特征。*
+基于树的估计器可用于计算特征重要性，这又可用于丢弃不相关的特征。
 
+```python
+clf = RandomForestClassifier(n_estimators=50, max_features='sqrt')
+clf = clf.fit(train, targets)
 ```
-*clf = RandomForestClassifier(n_estimators=50, max_features='sqrt')
-clf = clf.fit(train, targets)*
-```
 
-*让我们来看看每个特性的重要性。*
+让我们来看看每个特性的重要性。
 
-```
-*features = pd.DataFrame()
+```python
+features = pd.DataFrame()
 features['feature'] = train.columns
 features['importance'] = clf.feature_importances_
 features.sort_values(by=['importance'], ascending=True, inplace=True)
-features.set_index('feature', inplace=True)features.plot(kind='barh', figsize=(25, 25))*
+features.set_index('feature', inplace=True)
+
+features.plot(kind='barh', figsize=(25, 25))
 ```
 
-*![](img/ee117cefcd4cc1e93a00ace3db24aa56.png)*
+![](img/ee117cefcd4cc1e93a00ace3db24aa56.png)
 
-*你可能注意到了，头衔、先生、年龄、费用和性别都很重要。*
+你可能注意到了，头衔、先生、年龄、费用和性别都很重要。
 
-*与 Passenger_Id 还有一个重要的关联。*
+与 `PassengerId` 还有一个重要的关联。
 
-*现在，让我们将我们的训练集和测试集转换成一个更紧凑的数据集。*
+现在，让我们将我们的训练集和测试集转换成一个更紧凑的数据集。
 
-```
-*model = SelectFromModel(clf, prefit=True)
+```python
+model = SelectFromModel(clf, prefit=True)
 train_reduced = model.transform(train)
 print(train_reduced.shape)
-# (891L, 14L)test_reduced = model.transform(test)
+# (891L, 14L)
+
+test_reduced = model.transform(test)
 print(test_reduced.shape)
-# (418L, 14L)logreg = LogisticRegression()
+# (418L, 14L)
+
+logreg = LogisticRegression()
 logreg_cv = LogisticRegressionCV()
 rf = RandomForestClassifier()
 gboost = GradientBoostingClassifier()
@@ -575,17 +625,17 @@ for model in models:
     print('Cross-validation of : {0}'.format(model.__class__))
     score = compute_score(clf=model, X=train_reduced, y=targets, scoring='accuracy')
     print('CV score = {0}'.format(score))
-    print('****')*
+    print('****')
 ```
 
-*耶！现在我们减少了很多功能。*
+耶！现在我们减少了很多功能。
 
-*我们会看看我们是否会使用简化版或完整版的列车组。*
+我们会看看我们是否会使用简化版或完整版的列车组。
 
-# *让我们试试不同的基本型号*
+# 让我们试试不同的基本型号
 
-```
-*logreg = LogisticRegression()
+```python
+logreg = LogisticRegression()
 logreg_cv = LogisticRegressionCV()
 rf = RandomForestClassifier()
 gboost = GradientBoostingClassifier()
@@ -596,7 +646,13 @@ for model in models:
     print('Cross-validation of : {0}'.format(model.__class__))
     score = compute_score(clf=model, X=train_reduced, y=targets, scoring='accuracy')
     print('CV score = {0}'.format(score))
-    print('****')Cross-validation of : <class 'sklearn.linear_model.logistic.LogisticRegression'>
+    print('****')
+```
+
+输出结果：
+
+```
+Cross-validation of : <class 'sklearn.linear_model.logistic.LogisticRegression'>
 CV score = 0.817071431282
 ****
 Cross-validation of : <class 'sklearn.linear_model.logistic.LogisticRegressionCV'>
@@ -607,21 +663,21 @@ CV score = 0.805891969854
 ****
 Cross-validation of : <class 'sklearn.ensemble.gradient_boosting.GradientBoostingClassifier'>
 CV score = 0.830560996274
-*****
+****
 ```
 
-# *超参数调谐*
+# 超参数调谐
 
-*正如建模部分开始时提到的，我们将使用随机森林模型。它可能不是这个任务的最佳模型，但是我们将展示如何调优。这项工作可以适用于不同的模型。*
+正如建模部分开始时提到的，我们将使用随机森林模型。它可能不是这个任务的最佳模型，但是我们将展示如何调优。这项工作可以适用于不同的模型。
 
-*随机森林相当方便。然而，为了获得预测任务的最佳模型，它们确实带有一些要调整的参数。*
+随机森林相当方便。然而，为了获得预测任务的最佳模型，它们确实带有一些要调整的参数。
 
-*要了解更多关于随机森林的信息，您可以参考此[链接](https://www.analyticsvidhya.com/blog/2015/06/tuning-random-forest-model/):*
+要了解更多关于随机森林的信息，您可以参考此[链接](https://www.analyticsvidhya.com/blog/2015/06/tuning-random-forest-model/)：
 
-*此外，我们将使用全套列车。*
+此外，我们将使用全套列车。
 
-```
-*# turn run_gs to True if you want to run the gridsearch again.
+```python
+# turn run_gs to True if you want to run the gridsearch again.
 run_gs = False
 
 if run_gs:
@@ -655,41 +711,43 @@ else:
                   'min_samples_split': 10, 'max_features': 'sqrt', 'max_depth': 6}
 
     model = RandomForestClassifier(**parameters)
-    model.fit(train, targets)*
+    model.fit(train, targets)
 ```
 
-*既然模型是通过扫描超参数的几种组合构建的，我们可以生成一个输出文件提交到 Kaggle 上。*
+既然模型是通过扫描超参数的几种组合构建的，我们可以生成一个输出文件提交到 Kaggle 上。
 
-```
-*output = model.predict(test).astype(int)
+```python
+output = model.predict(test).astype(int)
 df_output = pd.DataFrame()
 aux = pd.read_csv('./data/test.csv')
 df_output['PassengerId'] = aux['PassengerId']
 df_output['Survived'] = output
-df_output[['PassengerId','Survived']].to_csv('./predictions/gridsearch_rf.csv', index=False)*
+df_output[['PassengerId','Survived']].to_csv('./predictions/gridsearch_rf.csv', index=False)
 ```
 
-# *四、结论*
+# 四、结论
 
-*在本文中，我们探索了由 [Kaggle](http://kaggle.com/) 带给我们的一个有趣的数据集。*
+在本文中，我们探索了由 [Kaggle](http://kaggle.com/) 带给我们的一个有趣的数据集。
 
-*我们经历了数据科学管道的基本砖块:*
+我们经历了数据科学管道的基本砖块：
 
-*   *数据探索和可视化:形成假设的第一步*
-*   *数据清理*
-*   *特征工程*
-*   *特征选择*
-*   *超参数调谐*
-*   *提交*
-*   *混合*
+- 数据探索和可视化：形成假设的第一步
+- 数据清理
+- 特征工程
+- 特征选择
+- 超参数调谐
+- 提交
+- 混合
 
-*关于这个挑战已经写了很多文章，所以很明显还有改进的空间。*
 
-*以下是我对后续步骤的建议:*
 
-*   *在数据中挖掘更多信息，并最终构建新功能。*
-*   *尝试不同的模型:逻辑回归，梯度推进树，XGboost，…*
-*   *尝试集成学习技术(堆叠)*
-*   *运行自动 ML 框架*
+关于这个挑战已经写了很多文章，所以很明显还有改进的空间。
 
-*如果你能找到改进我的解决方案的方法，我会非常高兴。这可能会让我更新文章，并肯定给你的信用。所以请随意发表评论。*
+以下是我对后续步骤的建议：
+
+- 在数据中挖掘更多信息，并最终构建新功能。
+- 尝试不同的模型：逻辑回归、梯度推进树、`XGboost` 等。
+- 尝试集成学习技术（堆叠）。
+- 运行自动 `ML` 框架。
+
+如果你能找到改进我的解决方案的方法，我会非常高兴。这可能会让我更新文章，并肯定给你的信用。所以请随意发表评论。

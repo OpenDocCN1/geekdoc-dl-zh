@@ -1,3 +1,4 @@
+
 # 解码生成性对抗网络背后的科学
 
 > 原文：<https://pub.towardsai.net/decoding-science-behind-generative-adversarial-networks-4d188a67d863?source=collection_archive---------3----------------------->
@@ -8,9 +9,9 @@
 
 ![](img/d298862094be12f65ab674ec45af4568.png)
 
-去年，生成对抗网络(GANs)凭借那些令人印象深刻的假人类面孔在机器学习领域掀起了风暴。
+去年，生成对抗网络（GANs）凭借那些令人印象深刻的假人类面孔在机器学习领域掀起了风暴。
 
-**加分*** 他们基本上是从无到有产生的。
+**加分** 他们基本上是从无到有产生的。
 
 无可辩驳的是，GANs 实现了隐式学习方法，其中模型在没有数据直接通过网络的情况下进行学习，不像那些直接从数据中学习权重的显式技术。
 
@@ -24,13 +25,13 @@
 
 这是甘斯背后的基本直觉。
 
-在 GANs 中，有两个网络鉴别器(侦探)和生成器(伪造者)。生成器旨在创建假数据，而鉴别器则有望破解假数据。递归过程使得生成器和鉴别器都竞争以获得更好的性能。他们相互依赖，因为他们都在彼此的学习过程中发挥着重要作用。
+在 GANs 中，有两个网络鉴别器（侦探）和生成器（伪造者）。生成器旨在创建假数据，而鉴别器则有望破解假数据。递归过程使得生成器和鉴别器都竞争以获得更好的性能。他们相互依赖，因为他们都在彼此的学习过程中发挥着重要作用。
 
 另一点值得思考的是，两个网络都在不断学习。假设鉴别器错误地将假数据分类为真数据，这将导致生成器学习到当前开发的数据是好数据。但是，这在技术上是错误的，当鉴别器从政府得到同样的反馈时，它将被纠正。
 
 # 甘如何学习？
 
-> **目标**:生成新数据，即新图像、文本、语音等。
+> **目标**：生成新数据，即新图像、文本、语音等。
 
 ## 生成建模
 
@@ -40,27 +41,27 @@
 
 ![](img/a6ba2eeca4be8d3af7b5ef7ba7d29763.png)
 
-> 最终目标是从 y 中得到 X。
-> 
-> **P(X，Y)** 可以读作变量 X **和** Y 的概率分布
+> 最终目标是从 `y` 中得到 `X`。
+
+> `P(X，Y)` 可以读作变量 `X` **和** `Y` 的概率分布
 
 ## 判别建模
 
 这种类型的模型通常包括那些旨在对来自给定趋势的数据进行分类的算法。把一个图像分析成里面的一只猫或者一只狗，可以算是它最好的例子。
 
-而判别模型是对来自给定分布的数据进行判别(分类)的模型。辨别一幅给定的图片中是一只猫还是一只狗，是辨别建模最简单的例子。
+而判别模型是对来自给定分布的数据进行判别（分类）的模型。辨别一幅给定的图片中是一只猫还是一只狗，是辨别建模最简单的例子。
 
 ![](img/eab800c307e8729c92fdc68f3a7dfe96.png)
 
-> 最终目标是从 x 预测 Y。
-> 
-> **P(Y|X)** 可以看作是“给定事件 X 已经发生，事件 Y 发生的概率”。
+> 最终目标是从 `x` 预测 `Y`。
+
+> `P(Y|X)` 可以看作是“给定事件 `X` 已经发生，事件 `Y` 发生的概率”。
 
 ![](img/fcd7ab9c39379189e4a1a6377027fc52.png)
 
 区别性 vs 生成性，[来源](https://developers.google.com/machine-learning/gan/images/generative_v_discriminative.png)
 
-> GAN 遵循生成模型，因此它的目标是生成 **P(X，Y)**
+> GAN 遵循生成模型，因此它的目标是生成 `P(X，Y)`
 
 # 模型架构
 
@@ -92,7 +93,7 @@
 
 发电机运行，[来源](https://developers.google.com/machine-learning/gan/generator)
 
-**发电机培训:**
+**发电机培训：**
 
 *   样本随机噪声。
 *   使用随机噪声产生输出。
@@ -100,15 +101,15 @@
 *   通过鉴别器和发生器反向传播以获得梯度。
 *   使用渐变更新权重。
 
-**目标:**最大限度降低检测出真假数据的概率。
+**目标：** 最大限度降低检测出真假数据的概率。
 
-**接受输入:**随机噪声
+**接受输入：** 随机噪声
 
-**输出生成:**假数据
+**输出生成：** 假数据
 
 ## 鉴别器
 
-它只是一个常规的分类器，试图区分真实数据和虚假数据。它的网络架构取决于它所实现的数据类型，例如，它可能将 RNN 用于文本数据，将 CNN 用于图像数据。
+它只是一个常规的分类器，试图区分真实数据和虚假数据。它的网络架构取决于它所实现的数据类型，例如，它可能将 `RNN` 用于文本数据，将 `CNN` 用于图像数据。
 
 它试图增加通道的数量，从而简化了解更多数据特征的过程。
 
@@ -118,17 +119,17 @@
 
 鉴频器操作，[源](https://developers.google.com/machine-learning/gan/discriminator)
 
-甄别培训:
+甄别培训：
 
 *   将输入数据分类为真或假。
 *   分析错误分类的损失函数。
 *   使用反向传播更新权重。
 
-目标:最大化检测真假数据的概率。
+目标：最大化检测真假数据的概率。
 
-输入:数据(真+假)
+输入：数据（真+假）
 
-输出:数据真假的概率。
+输出：数据真假的概率。
 
 ## 训练我们的模型
 
@@ -136,7 +137,7 @@
 
 如果我们试图同时训练两个网络，这就像瞄准一只飞鸟，因此增加了我们失败的机会。
 
-随着生成器通过训练变得更好，鉴别器的性能受到影响，即它变得难以分类真实和虚假数据。如果发生器完美地成功实现其目标，即最小化检测的概率，鉴别器的精度下降到 0.5。降级的不准确性表明 discriminator 已经将其策略从统计方法转向随机方法。这进一步降低了生成器的准确性，降低了模型的性能。
+随着生成器通过训练变得更好，鉴别器的性能受到影响，即它变得难以分类真实和虚假数据。如果发生器完美地成功实现其目标，即最小化检测的概率，鉴别器的精度下降到 `0.5`。降级的不准确性表明 discriminator 已经将其策略从统计方法转向随机方法。这进一步降低了生成器的准确性，降低了模型的性能。
 
 # GAN 型号的类型
 
@@ -146,27 +147,27 @@
 
 # 结论
 
-希望这篇文章能帮助你以尽可能好的方式理解生成对抗网络(GAN ),并帮助你实际运用它。
+希望这篇文章能帮助你以尽可能好的方式理解生成对抗网络（GAN），并帮助你实际运用它。
 
 一如既往，非常感谢您的阅读，如果您觉得这篇文章有用，请分享！
 
-请随意连接:
+请随意连接：
 
-> 领英~[https://www.linkedin.com/in/dakshtrehan/](https://www.linkedin.com/in/dakshtrehan/)
-> 
-> insta gram ~[https://www.instagram.com/_daksh_trehan_/](https://www.instagram.com/_daksh_trehan_/)
-> 
-> github ~[https://github.com/dakshtrehan](https://github.com/dakshtrehan)
+> 领英 ~ [https://www.linkedin.com/in/dakshtrehan/](https://www.linkedin.com/in/dakshtrehan/)
+
+> insta gram ~ [https://www.instagram.com/_daksh_trehan_/](https://www.instagram.com/_daksh_trehan_/)
+
+> github ~ [https://github.com/dakshtrehan](https://github.com/dakshtrehan)
 
 关注更多机器学习/深度学习博客。
 
-> https://medium.com/@dakshtrehan 中型~
+> 中型 ~ https://medium.com/@dakshtrehan
 
 # 想了解更多？
 
 [利用深度学习检测新冠肺炎](https://towardsdatascience.com/detecting-covid-19-using-deep-learning-262956b6f981)
 
-[无法逃脱的人工智能算法:抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+[无法逃脱的人工智能算法：抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
 
 [使用机器学习的卡通化内部指南](https://medium.com/towards-artificial-intelligence/an-insiders-guide-to-cartoonization-using-machine-learning-ce3648adfe8)
 
@@ -182,7 +183,7 @@
 
 [为什么选择随机森林而不是决策树](https://medium.com/towards-artificial-intelligence/why-choose-random-forest-and-not-decision-trees-a28278daa5d)
 
-[聚类:是什么？什么时候用？](https://medium.com/@dakshtrehan/clustering-what-it-is-when-to-use-it-a612bbe95881)
+[聚类：是什么？什么时候用？](https://medium.com/@dakshtrehan/clustering-what-it-is-when-to-use-it-a612bbe95881)
 
 [从 k 个最近邻居开始你的 ML 之旅](https://medium.com/@dakshtrehan/start-off-your-ml-journey-with-k-nearest-neighbors-f72a122f428)
 

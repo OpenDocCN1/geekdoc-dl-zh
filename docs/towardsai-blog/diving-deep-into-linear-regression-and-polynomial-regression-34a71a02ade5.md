@@ -1,8 +1,10 @@
+
+
 # 深入研究线性回归和多项式回归
 
 > 原文：<https://pub.towardsai.net/diving-deep-into-linear-regression-and-polynomial-regression-34a71a02ade5?source=collection_archive---------0----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ![](img/2608f50c248c1dfb1034082cff69bbaf.png)
 
@@ -22,7 +24,7 @@
 
 没有进一步的原因，让我们深入线性和多项式回归。
 
-# **线性回归**
+## 线性回归
 
 ![](img/2ff2c85c892d84a53f1d276aa27ad9be.png)
 
@@ -58,7 +60,7 @@
 
 如果我们同意这种算法的预测，那么我们很乐意去做！简单，容易，可解释。但是一般我们观察到，对于现实世界的问题，情况并非如此。在大多数现实世界的问题中，因变量和自变量之间的关系不是线性的，在这种情况下，通常会发现线性回归表现不佳。
 
-# **多项式回归**
+## 多项式回归
 
 ![](img/bab1bde5f4a2acdf78349267b7e3624e.png)
 
@@ -84,20 +86,23 @@
 
 这种方法表现出比线性回归技术更好的性能，因为它能够处理更复杂的关系。但是对于这种方法来说，重要的是我们知道 *X* 和变量 *y* 中的值是如何相关的。如果不知道这一点，就更像是一种尝试和错误。此外，如果没有仔细选择功率，这很容易过度拟合。
 
-# **初始化方程系数**
+## 初始化方程系数
 
 你可能已经想过，在训练过程之前，给系数 *w* 和 *b* 分配什么值，以及在训练过程中如何优化这些值？如果我们仔细观察，我们会意识到，为了使我们的 ML 模型更好地预测，我们希望在训练过程中估计这些系数。
 
 **分配初始值的过程称为‘初始化’**。有多种方法可以初始化系数。一些常见的初始化有:
 
 1.  零
+
 2.  二进制反码
+
 3.  正态分布
+
 4.  截尾正态分布
 
 为了理解如何在训练过程中优化这些系数，我们需要研究两个概念:*【损失函数】*和*【随机梯度下降(SGD)】*。这些条款可能听起来有点难以承受，但不要担心，我会支持你的！
 
-# **损失函数**
+## 损失函数
 
 让我们考虑一个有两个独立变量的多元线性回归。我们的等式是:
 
@@ -118,12 +123,14 @@
 基于手头的任务类型(回归或分类)，有几种方法来定义损失函数。回归的一些损失函数是:
 
 1.  均方误差损失
+
 2.  均方对数误差损失
+
 3.  平均绝对误差损失
 
 我们将在以后的文章中详细讨论它们。
 
-## **随机梯度下降**
+### 随机梯度下降
 
 我们需要将 *wi* 和 *b* 优化至最佳系数，从而获得接近实际值的结果。为了做到这一点，我们使用优化器。这些优化器在训练时使用数学函数使系数值更接近最佳值。我们可以使用许多优化器。但是，让我们看一个例子来理解优化器是如何工作的。我们将关注的是随机梯度下降(SGD)。
 
@@ -149,7 +156,7 @@
 
 要了解线性和多项式回归如何在**‘房价数据集’**上执行，请查看下面的代码。
 
-# 房价数据集
+## 房价数据集
 
 本教程使用的数据集是**房价预测**。我已经修改过了，让它更容易理解。完整代码(Jupyter 笔记本)和数据集可在以下网址找到:
 
@@ -164,7 +171,9 @@ github.com](https://github.com/jashrathod/machine-learning-series/blob/master/Li
 **自变量:**
 
 *1 层平方英尺* —一层平方英尺
+
 *2 层平方英尺* —二层平方英尺
+
 *年份建造* —原建造日期
 
 **因变量:**
@@ -181,7 +190,7 @@ www.kaggle.com](https://www.kaggle.com/c/house-prices-advanced-regression-techni
 
 让我们马上进入代码！
 
-## 第一步。导入 Python 库
+### 第一步。导入 Python 库
 
 所有库的简短描述:
 
@@ -195,53 +204,59 @@ www.kaggle.com](https://www.kaggle.com/c/house-prices-advanced-regression-techni
 
 [数学](https://docs.python.org/3/library/math.html) —提供对 C 标准定义的数学函数的访问
 
-## 第二步。使用 Pandas 将数据集作为数据帧读取
+### 第二步。使用 Pandas 将数据集作为数据帧读取
 
 需要首先调用文件 **"data.csv"** ，以使用它来训练我们的模型。我们将其读取为一个**熊猫**数据帧，并将其赋给变量 **df** 。为此，我们将利用 [**read_csv()**](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html) 函数。
 
-## 第三步。初始化自变量和因变量
+### 第三步。初始化自变量和因变量
 
 我们现在需要将因变量( *y* )与自变量( *X* )分开。这可以通过运行以下代码来完成:
 
-## 第四步。培训和测试数据
+### 第四步。培训和测试数据
 
 我们的任务需要两组数据，一组用于训练，另一组用于测试。Sklearn 提供了一个函数[**train _ test _ split()**](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html)来做到这一点。对于我们打算执行的任务，我们将使用总数据的 80%进行训练，剩余的 20%进行测试。
 
 *X_train* —部分 X 用于训练
+
 *y_train* —部分 y 用于训练
+
 *X_test* —部分 X 用于测试
+
 *y_test* —部分 y 用于测试
 
-## 第五步。线性回归模型
+### 第五步。线性回归模型
 
 最后，我们的线性回归模型终于来了！变量**“模型”**创建了我们的 [**线性回归**](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html?highlight=linear%20regression#sklearn.linear_model.LinearRegression) 模型的一个实例。在第二行，我们可以看到**【fit】**函数。 [**fit()**](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html#sklearn.linear_model.LinearRegression.fit) 函数真正做的是使用训练数据训练我们的模型。现在我们的模型已经训练好了。我们将使用 [**predict()**](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html#sklearn.linear_model.LinearRegression.predict) 函数来获得对 *X_test* 的预测。这些预测可以与实际值进行比较，以确定我们的模型表现如何。
 
-## 第六步。多项式特征
+### 第六步。多项式特征
 
 为了获得多项式相关的特性，scikit-learn 提供了一个名为[多项式特性()](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PolynomialFeatures.html)的函数。如果一个变量 *p* 与 *q* 二次相关，那么 *p* 线性依赖于 *q* 。因此，我们将生成更高功效的特征，并将它们提供给线性回归模型。这将使我们能够实现多项式回归。在下面的代码中，X_poly 将作为新的 X_train，用于训练任务。
 
-## 第七步。多项式回归模型
+### 第七步。多项式回归模型
 
 类似于线性回归，我们使用具有多项式特征的[线性回归](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html?highlight=linear%20regression#sklearn.linear_model.LinearRegression)模型作为输入。
 
-## 第八步。将结果列表
+### 第八步。将结果列表
 
 这一步是创建一个新的数据帧，存储两个模型的实际/真实值以及预测值。这是使用函数 [**DataFrame()**](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html) 完成的。
 
-## 第九步。评估指标—均方根误差(RMSE)
+### 第九步。评估指标—均方根误差(RMSE)
 
-我们如何定量评估我们的模型表现如何？为此，我们使用一种叫做“评估指标”的东西，它将预测值和实际值进行比较，并给出一个数字。根据值的高低，我们可以说我们的模型有多好。一个这样的评估标准是**“均方根误差”**或简单的 **RMSE** 。我相信你可能已经研究过了。如果你想了解 RMSE 更多，看看这篇文章:[**【RMSE 到底是什么意思？**](https://towardsdatascience.com/what-does-rmse-really-mean-806b65f2e48e)
 
-通过线性回归得到的 RMSE 是**413955685014**而通过多项式回归得到的是**41356**。48656.66668666666
 
-我知道 RMSEs 太差了。我们将使用完整的数据，执行更好的特征工程，并实施更鲁棒的算法，以在未来获得更好的结果。
 
-我们可以观察到一点，多项式回归的 RMSE 比线性回归的好。因此，**我们可以得出结论，多项式回归通常优于线性回归，因为多项式基本上适合大范围的曲率。**
+我们如何定量评估我们的模型表现如何？为此，我们使用一种叫做“评估指标”的东西，它将预测值和实际值进行比较，并给出一个数字。根据值的高低，我们可以说我们的模型有多好。一个这样的评估标准是“均方根误差”或简单的`RMSE`。我相信你可能已经研究过了。如果你想了解`RMSE`更多，看看这篇文章：[【RMSE 到底是什么意思？】](https://towardsdatascience.com/what-does-rmse-really-mean-806b65f2e48e)
+
+通过线性回归得到的`RMSE`是`413955685014`，而通过多项式回归得到的是`41356`。`48656.66668666666`
+
+我知道`RMSE`太差了。我们将使用完整的数据，执行更好的特征工程，并实施更鲁棒的算法，以在未来获得更好的结果。
+
+我们可以观察到一点，多项式回归的`RMSE`比线性回归的好。因此，我们可以得出结论，多项式回归通常优于线性回归，因为多项式基本上适合大范围的曲率。
 
 感谢您的阅读！
 
-有任何问题或建议吗？想和我分享任何想法或观点吗？随时联系我 [**LinkedIn**](https://linkedin.com/in/jash-rathod-902512145) 。随时乐意帮忙！
+有任何问题或建议吗？想和我分享任何想法或观点吗？随时联系我 [LinkedIn](https://linkedin.com/in/jash-rathod-902512145)。随时乐意帮忙！
 
-另外，你可以在 GitHub 的[](https://github.com/jashrathod)**和我的博客的[](https://jashrathod.github.io)**上查看其他作品。****
+另外，你可以在 GitHub 的 [GitHub](https://github.com/jashrathod) 和我的博客的 [博客](https://jashrathod.github.io) 上查看其他作品。
 
-****在那之前，在我的下一篇文章中再见！****
+在那之前，在我的下一篇文章中再见！

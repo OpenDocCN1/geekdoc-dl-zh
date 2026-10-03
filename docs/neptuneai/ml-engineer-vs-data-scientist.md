@@ -1,3 +1,4 @@
+
 # ML 工程师 vs 数据科学家
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/ml-engineer-vs-data-scientist>
@@ -14,10 +15,10 @@
 
 执行数据科学项目有四个核心步骤:
 
-1.  **问题表述**—将业务问题转化为数据科学问题
-2.  **数据工程**–准备数据和管道，以处理用于建模的原始数据
-3.  **建模**–设计并试验用例的算法和模型
-4.  **部署**–在测试和监控其性能后生产该模型。
+1. **问题表述**—将业务问题转化为数据科学问题
+2. **数据工程**–准备数据和管道，以处理用于建模的原始数据
+3. **建模**–设计并试验用例的算法和模型
+4. **部署**–在测试和监控其性能后生产该模型。
 
 ![MLOps life cycle](img/9ddce682bdb3fb146bee2ee45a66cca2.png)
 
@@ -29,8 +30,8 @@
 
 **在这篇文章中，我将:**
 
-*   回顾并比较机器学习行业中数据科学家和机器学习工程师不断演变的角色和职责；
-*   讨论每个角色的范围、相似点和不同点，以及如何确保这两个核心配置文件之间强有力的沟通和协作，否则数据科学项目肯定会失败。
+* 回顾并比较机器学习行业中数据科学家和机器学习工程师不断演变的角色和职责；
+* 讨论每个角色的范围、相似点和不同点，以及如何确保这两个核心配置文件之间强有力的沟通和协作，否则数据科学项目肯定会失败。
 
 ## 数据科学家和机器学习工程师的区别
 
@@ -42,137 +43,40 @@
 
 这些因素转化为各个角色在技能、职责和技术组合方面的潜在差异，如下表所示。
 
-数据科学家
-
-机器学习工程师
-
-Machine Learning Engineer:
-
-编程；编排
-
-Machine Learning Engineer:
-
-数据结构
-
-Machine Learning Engineer:
-
-数据建模
-
-Machine Learning Engineer:
-
-软件工程
-
-机器学习:监督与非监督
-
-Machine Learning Engineer:
-
-机器学习框架
-
-Machine Learning Engineer:
-
-统计数字
-
-Machine Learning Engineer:
-
-ML 的概念知识
-
-书面和口头沟通技巧
-
-机器学习工程师:
-
-机器学习工程师:
+| 数据科学家 | 机器学习工程师 |
+| --- | --- |
+| 编程；编排 | Machine Learning Engineer: 编程；编排 |
+| 数据结构 | Machine Learning Engineer: 数据结构 |
+| 数据建模 | Machine Learning Engineer: 数据建模 |
+| 软件工程 | Machine Learning Engineer: 软件工程 |
+| 机器学习:监督与非监督 | Machine Learning Engineer: 机器学习框架 |
+| 统计数字 | Machine Learning Engineer: 统计数字 |
+| ML 的概念知识 | Machine Learning Engineer: ML 的概念知识 |
+| 书面和口头沟通技巧 | 机器学习工程师: |
 
 表 1。数据科学家与机器学习工程师的技能
 
-数据科学家
-
-机器学习工程师
-
-识别和验证可以用 ML 解决的业务问题
-
-Machine Learning Engineer:
-
-将 ML 和 DL 模型部署到生产中
-
-分析和可视化 ML 生命周期不同阶段的数据
-
-Machine Learning Engineer:
-
-优化模型以获得更好的性能、延迟、内存和吞吐量
-
-开发定制算法和模型
-
-Machine Learning Engineer:
-
-在各种硬件上进行推理测试，包括 CPU、GPU 和边缘设备
-
-识别附加数据集并生成合成数据
-
-Machine Learning Engineer:
-
-监控模型性能、维护、调试
-
-开发数据注释策略
-
-Machine Learning Engineer:
-
-模型、实验和元数据的版本控制
-
-与跨职能利益相关方协调
-
-Machine Learning Engineer:
-
-开发定制工具来优化整个部署工作流
-
-开发定制工具以优化整个建模工作流程
-
-机器学习工程师:
+| 数据科学家 | 机器学习工程师 |
+| --- | --- |
+| 识别和验证可以用 ML 解决的业务问题 | Machine Learning Engineer: 将 ML 和 DL 模型部署到生产中 |
+| 分析和可视化 ML 生命周期不同阶段的数据 | Machine Learning Engineer: 优化模型以获得更好的性能、延迟、内存和吞吐量 |
+| 开发定制算法和模型 | Machine Learning Engineer: 在各种硬件上进行推理测试，包括 CPU、GPU 和边缘设备 |
+| 识别附加数据集并生成合成数据 | Machine Learning Engineer: 监控模型性能、维护、调试 |
+| 开发数据注释策略 | Machine Learning Engineer: 模型、实验和元数据的版本控制 |
+| 与跨职能利益相关方协调 | Machine Learning Engineer: 开发定制工具来优化整个部署工作流 |
+| 开发定制工具以优化整个建模工作流程 | 机器学习工程师: |
 
 表二。数据科学家与机器学习工程师的职责
 
-数据科学家
-
-机器学习工程师
-
-Machine Learning Engineer:
-
-Python / C++ / Scala
-
-Jupyter，SageMaker，Google Colab 笔记本
-
-Machine Learning Engineer:
-
-Linux，Bash
-
-Machine Learning Engineer:
-
-去吧，Github/ Bitbucket
-
-Machine Learning Engineer:
-
-云:AWS/ Azure/ GCP
-
-ML: Scikit-learn，Rapids，Fast.ai
-
-Machine Learning Engineer:
-
-DL: PyTorch，TensorFlow，JAX，MXNet
-
-Machine Learning Engineer:
-
-码头工人，库比涅斯
-
-可视化:Matplotlib，Seaborn，Bokeh
-
-Machine Learning Engineer:
-
-上菜:TFServing，TensorRT，TorchServe，ONNX
-
-元数据存储:Neptune.ai，Comet.ml，Weights & Biases
-
-Machine Learning Engineer:
-
-元数据存储:Neptune.ai，Comet.ml，Weights & Biases
+| 数据科学家 | 机器学习工程师 |
+| --- | --- |
+| Python / C++ / Scala | Machine Learning Engineer: Python / C++ / Scala |
+| Jupyter，SageMaker，Google Colab 笔记本 | Machine Learning Engineer: Linux，Bash |
+| 去吧，Github/ Bitbucket | Machine Learning Engineer: 云:AWS/ Azure/ GCP |
+| ML: Scikit-learn，Rapids，Fast.ai | Machine Learning Engineer: DL: PyTorch，TensorFlow，JAX，MXNet |
+| 可视化:Matplotlib，Seaborn，Bokeh | Machine Learning Engineer: 码头工人，库比涅斯 |
+| 元数据存储:Neptune.ai，Comet.ml，Weights & Biases | Machine Learning Engineer: 上菜:TFServing，TensorRT，TorchServe，ONNX |
+|  | Machine Learning Engineer: 元数据存储:Neptune.ai，Comet.ml，Weights & Biases |
 
 表 3。数据科学家与机器学习工程师的技术堆栈
 
@@ -196,14 +100,14 @@ Machine Learning Engineer:
 
 合同应规定:
 
-*   模型精度，
-*   潜伏期，
-*   记忆，
-*   参数的数量，
-*   所使用的机器学习或深度学习框架，
-*   型号版本，
-*   模型预测，
-*   和用于验证或测试集的接地标签以及其他参数。
+* 模型精度，
+* 潜伏期，
+* 记忆，
+* 参数的数量，
+* 所使用的机器学习或深度学习框架，
+* 型号版本，
+* 模型预测，
+* 和用于验证或测试集的接地标签以及其他参数。
 
 结构化的移交合同确保机器学习工程师拥有所有必要的信息来进行模型优化、任何进一步的实验和部署过程。移交后，数据科学家可以专注于下一个用于生产的机器学习用例。
 
@@ -237,10 +141,10 @@ Machine Learning Engineer:
 
 截至今天，在整个科技行业，机器学习工程师的需求远远超过数据科学家。
 
-*   行业领导者已经认识到，虽然大型、复杂的机器学习和深度学习模型在学术基准或训练数据上实现最先进的性能是很好的，但这些模型不会给企业带来任何商业价值，除非部署并以高准确度可靠、快速地服务于客户请求。
-*   随着越来越多的企业成为数据驱动的公司，并建立数据科学和机器学习团队或组织[ [3](/web/20220926103052/https://neptune.ai/building-ai-ml-projects-for-business-best-practices) ]，他们必须衡量并实现所需的 ROI 水平。
-*   早期涉足并投资人工智能的以客户为中心的大型科技公司已经建立了强大的科学家团队，现在正在寻求提高生产能力，并将数据和研究科学家开发的 R&D 产品商业化。
-*   虽然顶尖的数据科学家，特别是那些拥有博士等高等学位的科学家，将永远是高需求的，但我们目前正在见证一个寻找熟练的机器学习工程师的就业市场，与数据科学家相比，他们的供应是有限的。
+* 行业领导者已经认识到，虽然大型、复杂的机器学习和深度学习模型在学术基准或训练数据上实现最先进的性能是很好的，但这些模型不会给企业带来任何商业价值，除非部署并以高准确度可靠、快速地服务于客户请求。
+* 随着越来越多的企业成为数据驱动的公司，并建立数据科学和机器学习团队或组织[ [3](/web/20220926103052/https://neptune.ai/building-ai-ml-projects-for-business-best-practices) ]，他们必须衡量并实现所需的 ROI 水平。
+* 早期涉足并投资人工智能的以客户为中心的大型科技公司已经建立了强大的科学家团队，现在正在寻求提高生产能力，并将数据和研究科学家开发的 R&D 产品商业化。
+* 虽然顶尖的数据科学家，特别是那些拥有博士等高等学位的科学家，将永远是高需求的，但我们目前正在见证一个寻找熟练的机器学习工程师的就业市场，与数据科学家相比，他们的供应是有限的。
 
 ## 从数据科学家到机器学习工程师的转变
 
@@ -270,27 +174,29 @@ Machine Learning Engineer:
 
 [3][https://Neptune . ai/blog/building-ai-ml-projects-for-business-best-practices](/web/20220926103052/https://neptune.ai/blog/building-ai-ml-projects-for-business-best-practices)
 
+
+
 ### 他是个混蛋
 
-人工智能和神经科学领域的领导者，在 4 个国家(美国、英国、法国、印度)拥有跨大科技(亚马逊 Alexa AI 的对话式人工智能)、独角兽初创公司(Swiggy 的应用人工智能)和 R&D(牛津大学和伦敦大学学院的神经科学)的专业经验。发表了 40+篇关于神经科学和 AI 的论文(h-index: 23，2000+引文)；为消费技术产品构建和部署人工智能；为科技初创公司提供人工智能/人工智能方面的咨询，并为有志于数据科学的学生、专业人士和公司提供辅导和技能提升服务。
+人工智能和神经科学领域的领导者，在 4 个国家（美国、英国、法国、印度）拥有跨大科技（`Amazon Alexa AI` 的对话式人工智能）、独角兽初创公司（`Swiggy` 的应用人工智能）和 R&D（牛津大学和伦敦大学学院的神经科学）的专业经验。发表了 40+ 篇关于神经科学和 AI 的论文（`h-index: 23`，2000+ 引文）；为消费技术产品构建和部署人工智能；为科技初创公司提供 AI/人工智能方面的咨询，并为有志于数据科学的学生、专业人士和公司提供辅导和技能提升服务。
 
-* * *
+---
 
 **阅读下一篇**
 
 ## 最佳 MLOps 工具以及如何评估它们
 
-12 分钟阅读| Jakub Czakon |年 8 月 25 日更新
+12 分钟阅读 | `Jakub Czakon` | 年 8 月 25 日更新
 
-在我们的一篇文章中——[机器学习团队实际使用的最好的工具、库、框架和方法——我们从 41 家 ML 初创公司学到的东西](https://web.archive.org/web/20220926103052/https://neptune.ai/blog/tools-libraries-frameworks-methodologies-ml-startups-roundup)——Acerta 的 CTO Jean-Christophe Petkovich 解释了他们的 ML 团队如何接近 MLOps。
+在我们的一篇文章中——[机器学习团队实际使用的最好的工具、库、框架和方法——我们从 41 家 ML 初创公司学到的东西](https://web.archive.org/web/20220926103052/https://neptune.ai/blog/tools-libraries-frameworks-methodologies-ml-startups-roundup)——`Acerta` 的 CTO `Jean-Christophe Petkovich` 解释了他们的 ML 团队如何接近 MLOps。
 
-**据他所说，一个完整的 MLOps 系统有几个要素:**
+**据他所说，一个完整的 MLOps 系统有几个要素：**
 
-*   您需要能够构建包含预处理数据和生成结果所需的所有信息的模型工件。
-*   一旦您能够构建模型工件，您必须能够跟踪构建它们的代码，以及它们被训练和测试的数据。
-*   您需要跟踪所有这三样东西，模型、它们的代码和它们的数据，是如何关联的。
-*   一旦您可以跟踪所有这些内容，您还可以将它们标记为准备就绪，进行生产，并通过 CI/CD 流程运行它们。
-*   最后，为了在该过程的最后实际部署它们，您需要某种方法来基于该模型工件旋转服务。
+- 您需要能够构建包含预处理数据和生成结果所需的所有信息的模型工件。
+- 一旦您能够构建模型工件，您必须能够跟踪构建它们的代码，以及它们被训练和测试的数据。
+- 您需要跟踪所有这三样东西，模型、它们的代码和它们的数据，是如何关联的。
+- 一旦您可以跟踪所有这些内容，您还可以将它们标记为准备就绪，进行生产，并通过 CI/CD 流程运行它们。
+- 最后，为了在该过程的最后实际部署它们，您需要某种方法来基于该模型工件旋转服务。
 
 这是对如何在公司中成功实施 MLOps 的高度概括。但是理解高层需要什么只是拼图的一部分。另一个是采用或创建适当的工具来完成工作。
 
@@ -298,4 +204,4 @@ Machine Learning Engineer:
 
 [Continue reading ->](/web/20220926103052/https://neptune.ai/blog/best-mlops-tools)
 
-* * *
+---

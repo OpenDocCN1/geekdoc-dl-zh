@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:17
-
--->
 
 # Bug boogie: Git 和符号链接 : ezyang’s blog
 
@@ -27,7 +20,6 @@ added_files = new_files - old_files
 for f in added_files:
     if os.path.lexists(f): # *
         shell.call("git", "add", f)
-
 ```
 
 以前，代码中的星号行为 `if os.path.exists(f)`。你能猜到这有什么错误吗？回想一下 `exists` 和 `lexists` 之间的区别；如果涉及的文件是符号链接，`exists` 会跟随它，而 `lexists` 则不会。因此，如果将要被覆盖的文件是一个损坏的符号链接，旧版本的代码将不会将其删除。在许多情况下，你无法区分这些情况：如果文件符号链接指向的父目录存在，我可以通过符号链接创建一个文件，以及其他正常的“文件操作”。

@@ -1,3 +1,4 @@
+
 # 神经科学的一个基本原则是激发神经网络的优化
 
 > 原文：<https://pub.towardsai.net/a-fundamental-principle-of-neuroscience-that-is-inspiring-optimizations-in-neural-networks-1a5850951089?source=collection_archive---------1----------------------->
@@ -16,7 +17,7 @@
 
 ### 订阅人工智能世界中最相关的项目和研究论文。受到 102，000 多人的信任…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 连接主义是认知科学的一个流派，旨在建立受人脑启发的人工智能(AI)系统。作为市场上最活跃的技术趋势之一，连接主义学派一直是最近深度学习和深度神经网络出现的背后原因。尽管最近取得了技术进步，但神经网络体系结构仅适用于高度专业化的任务，并且没有表现出与人类如何随着时间的推移建立知识的兼容性。几个月前，来自 IBM [的一组研究人员发表了一篇新论文，提出了一种从神经科学模式中汲取灵感的学习方法，以改善深度神经网络](https://www.pnas.org/content/early/2019/03/27/1820458116)的学习过程。
 

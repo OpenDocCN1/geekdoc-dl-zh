@@ -1,18 +1,17 @@
+
 # 去除季节性数据趋势
 
 > 原文：<https://winder.ai/detrending-seasonal-data/>
 
-# 去除季节性数据趋势
-
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
 `statsmodels`是一个时间序列数据分析的综合库。它有一套非常简洁的函数来还原数据。因此，如果您发现您的要素有任何与时间相关的趋势，那么请尝试一下。
 
-它本质上符合乘法模型:
+它本质上符合乘法模型：
 
-y(t) =水平*趋势*季节性*噪声美元
+`y(t) = 水平 * 趋势 * 季节性 * 噪声`
 
-下面我们有一些 20 世纪 50 年代的数据，显示了乘坐一家航空公司航班的人数(每月，以千计)。你可以看到明显有一些季节性变化。
+下面我们有一些 20 世纪 50 年代的数据，显示了乘坐一家航空公司航班的人数（每月，以千计）。你可以看到明显有一些季节性变化。
 
 ```py
 from pandas import Series

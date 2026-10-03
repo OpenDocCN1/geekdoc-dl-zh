@@ -1,3 +1,4 @@
+
 # 分水岭 OpenCV
 
 > 原文：<https://pyimagesearch.com/2015/11/02/watershed-opencv/>
@@ -6,11 +7,11 @@
 
 [分水岭算法](https://en.wikipedia.org/wiki/Watershed_(image_processing))是一种用于分割的经典算法，在提取图像中的*接触*或*重叠*物体时特别有用，比如上图中的硬币。
 
-使用传统的图像处理方法，如阈值处理和轮廓检测，我们无法从图像中提取每枚*硬币，但通过利用分水岭算法，我们能够毫无问题地检测和提取每枚硬币。*
+使用传统的图像处理方法，如阈值处理和轮廓检测，我们无法从图像中提取每枚*硬币*，但通过利用分水岭算法，我们能够毫无问题地检测和提取每枚硬币。
 
-使用分水岭算法时，我们必须从*用户定义的标记*开始。这些标记既可以是通过点击手动定义的*，也可以是自动定义的*或启发式定义的。**
+使用分水岭算法时，我们必须从*用户定义的标记*开始。这些标记既可以是通过点击手动定义的*，也可以是自动定义的*或启发式定义的。
 
- **基于这些标记，分水岭算法将我们输入图像中的像素视为局部高程(称为 *[地形](https://en.wikipedia.org/wiki/Topography)* ) —该方法“淹没”山谷，从标记开始并向外移动，直到不同标记的山谷彼此相遇。为了获得准确的分水岭分割，必须正确放置标记。
+基于这些标记，分水岭算法将我们输入图像中的像素视为局部高程（称为 *[地形](https://en.wikipedia.org/wiki/Topography)*）—该方法“淹没”山谷，从标记开始并向外移动，直到不同标记的山谷彼此相遇。为了获得准确的分水岭分割，必须正确放置标记。
 
 在这篇文章的剩余部分，我将向您展示如何使用分水岭算法来分割和提取图像中既接触又重叠的对象。为此，我们将使用各种 Python 包，包括 [SciPy](http://www.scipy.org/) 、 [scikit-image](http://scikit-image.org/) 和 OpenCV。
 
@@ -24,7 +25,7 @@
 
 ### 基本阈值和轮廓提取的问题
 
-让我们继续演示简单阈值处理和轮廓检测的局限性。打开一个新文件，命名为`contour_only.py`，让我们开始编码:
+让我们继续演示简单阈值处理和轮廓检测的局限性。打开一个新文件，命名为`contour_only.py`，让我们开始编码：
 
 ```py
 # import the necessary packages
@@ -47,18 +48,17 @@ args = vars(ap.parse_args())
 image = cv2.imread(args["image"])
 shifted = cv2.pyrMeanShiftFiltering(image, 21, 51)
 cv2.imshow("Input", image)
-
 ```
 
 我们从**线 2-8** 开始，导入我们需要的包。**第 11-14 行**然后解析我们的命令行参数。这里我们只需要一个开关，`--image`，它是我们想要处理的图像的路径。
 
-从那里，我们将在第 18 行**上从磁盘加载我们的图像，应用[金字塔均值漂移滤波](http://docs.opencv.org/modules/imgproc/doc/filtering.html#pyrmeanshiftfiltering) ( **第 19** 行)来帮助我们的阈值步骤的准确性，并最终在我们的屏幕上显示我们的图像。到目前为止，我们的输出示例如下:**
+从那里，我们将在**第 18 行**上从磁盘加载我们的图像，应用[金字塔均值漂移滤波](http://docs.opencv.org/modules/imgproc/doc/filtering.html#pyrmeanshiftfiltering)（**第 19 行**）来帮助我们的阈值步骤的准确性，并最终在我们的屏幕上显示我们的图像。到目前为止，我们的输出示例如下：
 
 [![Figure 2: Output from the pyramid mean shift filtering step.](img/95cbd25d822c594bff53f8b599f26e31.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_mean_shift.jpg)
 
 **Figure 2:** Output from the pyramid mean shift filtering step.
 
-现在，让我们对均值偏移图像进行阈值处理:
+现在，让我们对均值偏移图像进行阈值处理：
 
 ```py
 # convert the mean shift image to grayscale, then apply
@@ -67,16 +67,15 @@ gray = cv2.cvtColor(shifted, cv2.COLOR_BGR2GRAY)
 thresh = cv2.threshold(gray, 0, 255,
 	cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
 cv2.imshow("Thresh", thresh)
-
 ```
 
-给定我们的输入`image`，然后我们将它转换为灰度，并应用 Otsu 的阈值处理将背景从前景中分割出来:
+给定我们的输入`image`，然后我们将它转换为灰度，并应用 Otsu 的阈值处理将背景从前景中分割出来：
 
 [![Figure 3: Applying Otsu's automatic thresholding to segment the foreground coins from the background.](img/de88c92ec436cfee199fbb3676d2be8b.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_threshold.jpg)
 
 **Figure 3:** Applying Otsu’s automatic thresholding to segment the foreground coins from the background.
 
-最后，最后一步是检测阈值图像中的轮廓，并绘制每个单独的轮廓:
+最后，最后一步是检测阈值图像中的轮廓，并绘制每个单独的轮廓：
 
 ```py
 # find contours in the thresholded image
@@ -96,10 +95,9 @@ for (i, c) in enumerate(cnts):
 # show the output image
 cv2.imshow("Image", image)
 cv2.waitKey(0)
-
 ```
 
-下面我们可以看到我们的图像处理管道的输出:
+下面我们可以看到我们的图像处理管道的输出：
 
 [![Figure 4: The output of our simple image processing pipeline. Unfortunately, our results are pretty poor -- we are not able to detect each individual coin.](img/25c7ced4b8072c735b54e724af792129.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_contours_only.jpg)
 
@@ -109,11 +107,11 @@ cv2.waitKey(0)
 
 这个问题的原因来自于硬币边界在图像中彼此接触的事实——因此，`cv2.findContours`函数仅将硬币组视为单个对象，而事实上它们是多个*独立的*硬币。
 
-***注意:**一系列的形态学操作(具体来说，腐蚀)将帮助我们获得这个特定的图像。然而，对于*重叠*的物体来说，这些腐蚀是不够的。为了这个例子，让我们假设形态学操作不是一个可行的选择，以便我们可以探索分水岭算法。*
+***注意：** 一系列的形态学操作（具体来说，腐蚀）将帮助我们获得这个特定的图像。然而，对于*重叠*的物体来说，这些腐蚀是不够的。为了这个例子，让我们假设形态学操作不是一个可行的选择，以便我们可以探索分水岭算法。*
 
 ### 使用分水岭算法进行分割
 
-既然我们已经了解了简单阈值处理和轮廓检测的局限性，让我们继续讨论分水岭算法。打开一个新文件，将其命名为`watershed.py`，并插入以下代码:
+既然我们已经了解了简单阈值处理和轮廓检测的局限性，让我们继续讨论分水岭算法。打开一个新文件，将其命名为`watershed.py`，并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -143,23 +141,21 @@ gray = cv2.cvtColor(shifted, cv2.COLOR_BGR2GRAY)
 thresh = cv2.threshold(gray, 0, 255,
 	cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
 cv2.imshow("Thresh", thresh)
-
 ```
 
-同样，我们将从**行 2-8** 开始，导入我们需要的包。我们将使用来自 [SciPy](http://www.scipy.org/) 、 [scikit-image](http://scikit-image.org/) 、 [imutils](https://github.com/jrosebr1/imutils) 和 OpenCV 的函数。如果您的系统上还没有安装 SciPy 和 scikit-image，您可以使用`pip`为您安装它们:
+同样，我们将从**行 2-8** 开始，导入我们需要的包。我们将使用来自 [SciPy](http://www.scipy.org/) 、 [scikit-image](http://scikit-image.org/) 、 [imutils](https://github.com/jrosebr1/imutils) 和 OpenCV 的函数。如果您的系统上还没有安装 SciPy 和 scikit-image，您可以使用`pip`为您安装它们：
 
 ```py
 $ pip install --upgrade scipy
 $ pip install --upgrade scikit-image
 $ pip install --upgrade imutils
-
 ```
 
 **第 11-14 行**处理解析我们的命令行参数。就像前面的例子一样，我们只需要一个开关，即我们要应用分水岭算法的图像路径`--image`。
 
 从那里，**行 18 和 19** 从磁盘加载我们的图像，并应用金字塔平均移动滤波。**第 24-26 行**执行灰度转换和阈值处理。
 
-给定我们的阈值图像，我们现在可以应用分水岭算法:
+给定我们的阈值图像，我们现在可以应用分水岭算法：
 
 ```py
 # compute the exact Euclidean distance from every binary
@@ -174,22 +170,23 @@ localMax = peak_local_max(D, indices=False, min_distance=20,
 markers = ndimage.label(localMax, structure=np.ones((3, 3)))[0]
 labels = watershed(-D, markers, mask=thresh)
 print("[INFO] {} unique segments found".format(len(np.unique(labels)) - 1))
-
 ```
 
-应用分水岭算法进行分割的第一步是通过`distance_transform_edt`函数(**第 32 行**)计算欧几里德距离变换(EDT)。顾名思义，这个函数计算每个前景像素到最近的零(即背景像素)的欧几里德距离。我们可以在下图中看到 EDT:
+应用分水岭算法进行分割的第一步是通过`distance_transform_edt`函数（**第 32 行**）计算欧几里德距离变换（EDT）。顾名思义，这个函数计算每个前景像素到最近的零（即背景像素）的欧几里德距离。我们可以在下图中看到 EDT：
 
 [![Figure 5: Visualizing the Euclidean Distance Transform.](img/b1496fc6f8a257f392baddb44dcf699c.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_distance_map.jpg)
 
 **Figure 5:** Visualizing the Euclidean Distance Transform.
 
-在**线 33** 上，我们使用`D`，我们的距离地图，并在地图中找到峰值(即，局部最大值)。我们将确保每个峰值之间的距离至少为*20 像素。*
+在**线 33** 上，我们使用`D`，我们的距离地图，并在地图中找到峰值（即，局部最大值）。我们将确保每个峰值之间的距离至少为*20 像素*。
 
- ***线 38** 获取`peak_local_max`函数的输出，并使用 8-连通性应用[连通分量分析](https://en.wikipedia.org/wiki/Connected-component_labeling)。这个函数的输出给了我们`markers`，然后我们将它输入到**线 39** 上的`watershed`函数中。由于分水岭算法假设我们的标记代表我们的距离图中的局部最小值(即山谷)，所以我们取负值`D`。
+**线 38** 获取`peak_local_max`函数的输出，并使用 8-连通性应用[连通分量分析](https://en.wikipedia.org/wiki/Connected-component_labeling)。这个函数的输出给了我们`markers`，然后我们将它输入到**线 39** 上的`watershed`函数中。由于分水岭算法假设我们的标记代表我们的距离图中的局部最小值（即山谷），所以我们取负值`D`。
 
 `watershed`函数返回一个`labels`的矩阵，这是一个 NumPy 数组，其宽度和高度与我们的输入图像相同。每个像素值作为一个唯一的标签值。*标签值相同的像素属于同一个对象。*
 
-最后一步是简单地遍历唯一标签值并提取每个唯一对象:
+最后一步是简单地遍历唯一标签值并提取每个唯一对象：
+
+
 
 ```py
 # loop over the unique labels returned by the Watershed
@@ -220,7 +217,6 @@ for label in np.unique(labels):
 # show the output image
 cv2.imshow("Output", image)
 cv2.waitKey(0)
-
 ```
 
 在**第 44 行**我们开始循环每个独特的`labels`。如果`label`是零，那么我们正在检查“背景成分”，所以我们简单地忽略它。
@@ -249,7 +245,6 @@ cv2.waitKey(0)
 
 ```py
 $ python watershed.py --image images/coins_02.png
-
 ```
 
 [![Figure 8: Again, we are able to cleanly segment each of the coins in the image.](img/1d51f8ce03a93c03a72d967b9d51944b.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_output_coins_021.jpg)
@@ -260,7 +255,6 @@ $ python watershed.py --image images/coins_02.png
 
 ```py
 $ python watershed.py --image images/coins_03.png
-
 ```
 
 [![Figure 9: The watershed algorithm is able to segment the overlapping coins from each other.](img/0c0635872f8afdad88cab6f7035427af.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_output_coins_03.jpg)
@@ -271,7 +265,6 @@ $ python watershed.py --image images/coins_03.png
 
 ```py
 $ python watershed.py --image images/pills_01.png
-
 ```
 
 [![Figure 10: We are able to correctly count the number of pills in the image.](img/44cf9bce25be9c2e20c0c655c48e3a97.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_output_pills_01.jpg)
@@ -282,7 +275,6 @@ $ python watershed.py --image images/pills_01.png
 
 ```py
 $ python watershed.py --image images/pills_02.png
-
 ```
 
 [![Figure 11: Applying the watershed algorithm with OpenCV to count the number of pills in an image.](img/105982cca0533774b478b1282c13de1d.png)](https://pyimagesearch.com/wp-content/uploads/2015/10/watershed_output_pills_02.jpg)
@@ -299,4 +291,4 @@ $ python watershed.py --image images/pills_02.png
 
 分水岭算法的输出是一组标签，其中每个标签对应于图像中的一个唯一对象。从那里开始，我们需要做的就是分别遍历每个标签并提取每个对象。
 
-无论如何，我希望你喜欢这篇文章！请务必下载代码并尝试一下。尝试使用各种参数，特别是`peak_local_max`函数的`min_distance`参数。请注意改变该参数的值会如何改变输出图像。***
+无论如何，我希望你喜欢这篇文章！请务必下载代码并尝试一下。尝试使用各种参数，特别是`peak_local_max`函数的`min_distance`参数。请注意改变该参数的值会如何改变输出图像。

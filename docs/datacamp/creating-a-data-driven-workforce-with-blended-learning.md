@@ -1,3 +1,4 @@
+
 # 通过混合学习创建数据驱动的员工队伍
 
 > 原文：<https://web.archive.org/web/20221129034451/https://www.datacamp.com/blog/creating-a-data-driven-workforce-with-blended-learning>
@@ -18,7 +19,7 @@
 
 ## 评估技能提升的成功
 
-评估培训项目直接投资回报的方法是 Kirkpatrick 评估模型。简而言之，Kirkpatrick 模型提出了四个不同的评估级别:培训计划后的最初反应、学习评估、行为变化以及所获技能的业务影响。
+评估培训项目直接投资回报的方法是 Kirkpatrick 评估模型。简而言之，Kirkpatrick 模型提出了四个不同的评估级别：培训计划后的最初反应、学习评估、行为变化以及所获技能的业务影响。
 
 [![](img/5e1636ef7d56b3001f71d2d9f2351c32.png)](https://web.archive.org/web/20220525034133/https://www.datacamp.com/webinars/train-your-workforce-to-thrive-in-a-data-driven-age)
 

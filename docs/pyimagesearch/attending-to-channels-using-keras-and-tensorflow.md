@@ -1,24 +1,25 @@
+
 # 使用 Keras 和 TensorFlow 关注渠道
 
 > 原文：<https://pyimagesearch.com/2022/05/30/attending-to-channels-using-keras-and-tensorflow/>
 
-* * *
+---
 
-## **目录**
+## 目录
 
-* * *
+---
 
-## [**利用 Keras 和 TensorFlow**](#TOC) 参加渠道
+## 利用 Keras 和 TensorFlow 参加渠道
 
 使用卷积神经网络(CNN)，我们可以让我们的模型从图像中找出空间和通道特征。然而，空间特征侧重于如何计算等级模式。
 
 在本教程中，您将了解如何使用 Keras 和 TensorFlow 关注渠道，这是一种新颖的研究理念，其中您的模型侧重于信息的渠道表示，以更好地处理和理解数据。
 
-**要学习如何实施渠道关注，** ***只要保持阅读。***
+**要学习如何实施渠道关注，只要保持阅读。**
 
-* * *
+---
 
-## [**利用 Keras 和 TensorFlow**](#TOC) 参加渠道
+## 利用 Keras 和 TensorFlow 参加渠道
 
 2017 年，胡等人发表了题为[压缩-激发网络](https://arxiv.org/abs/1709.01507)的论文。他们的方法基于这样一个概念，即以某种方式关注通道方式的特征表示和空间特征将产生更好的结果。
 
@@ -26,25 +27,19 @@
 
 这种被提议的结构被称为挤压激励(SE)网络。作者成功地实现了利用频道功能重新校准的附加功能来帮助网络更多地关注基本功能，同时抑制不太重要的功能的目标。
 
-* * *
+---
 
-### [](#TOC)
+### SE 网络块
 
- **SE 网络块可以是任何标准卷积神经网络的附加模块。网络的完整架构见**图 1** 。
+SE 网络块可以是任何标准卷积神经网络的附加模块。网络的完整架构见**图 1**。
 
 在进入代码之前，让我们先看一下完整的架构。
 
-首先，我们有一个输入数据![X](img/14a1a1e7b35926121db08139c5a26552.png "X")
+首先，我们有一个输入数据 `X`，维度为 `H' × W' × C'`。`X` 通过一个变换（可以视为卷积操作）`F_tr`。
 
-, of dimensions ![H' \times W' \times C'](img/25d5773dee9be652fac487659748d696.png "H' \times W' \times C'"). ![X](img/14a1a1e7b35926121db08139c5a26552.png "X")is passed through a transformation (consider it to be a convolution operation) ![F_{tr}](img/428c8eb452125b5ea10aedb86364ae04.png "F_{tr}").
+现在我们有 `U` 特征图，维度为 `H × W × C`。我们知道另一个正常的卷积操作会给我们带来一些空间信息或其他信息的通道。
 
-现在我们有![U](img/55f5222d9ac77429dfcdceb35a4939bc.png "U")
-
-feature map of dimensions ![H \times W \times C](img/5085834a1897c8ac3b909a4204debf6f.png "H \times W \times C"). We know that another normal convolution operation will give us channels that will have some spatial information or the other.
-
-但是如果我们走不同的路线呢？我们使用操作![F_{sq}](img/49556c417b6f43f13e84a61227b1380b.png "F_{sq}")
-
-to squeeze out our input feature map ![U](img/55f5222d9ac77429dfcdceb35a4939bc.png "U"). Now we have a representation of the shape ![1 \times 1 \times C](img/2253b4b07983a1735b25a107d88bb61c.png "1 \times 1 \times C"). This is considered a global representation of the channels.
+但是如果我们走不同的路线呢？我们使用操作 `F_sq` 来压缩我们的输入特征图 `U`。现在我们有了一个形状为 `1 × 1 × C` 的表示。这被认为是通道的全局表示。
 
 现在我们将应用“激发”操作。我们将简单地创建一个具有 sigmoid 激活函数的小型密集网络。这确保了我们没有对这种表示使用简单的一次性编码。
 
@@ -52,55 +47,51 @@ to squeeze out our input feature map ![U](img/55f5222d9ac77429dfcdceb35a4939bc.p
 
 通过该模块的激励部分，我们旨在创建一个没有线性的小网络。当我们在网络中前进时，你可以看到层的形状是如何变化的。
 
-第一密集层使用比率![r](img/7377e386ebdd72917946b9b5f85cf8d9.png "r")减少过滤器
+第一密集层使用比率 `r` 减少过滤器。这降低了计算复杂度，同时保持了网络的非线性、sigmoid 性质。
 
-. This reduces the computational complexity while the network’s intention of a non-linear, sigmoidal nature is maintained.
+SE 块的最后一个 sigmoid 层输出一个通道式关系，应用到你的特征图 `U`。现在你已经实现了一个卷积块输出，其中通道的重要性也被指定了！（检查**图 1** 末尾的彩色输出。颜色方案表示通道级的重要性。）
 
-SE 块的最后一个 sigmoid 层输出一个通道式关系，应用到你的特征图![U](img/55f5222d9ac77429dfcdceb35a4939bc.png "U")
+---
 
-. Now you have achieved a convolution block output where the importance of channels is also specified! (Check **Figure 1** for the colored output at the end. The color scheme represents channel-wise importance.)
-
-* * *
-
-### [**配置您的开发环境**](#TOC)
+### 配置您的开发环境
 
 要遵循这个指南，您需要在您的系统上安装 OpenCV 库。
 
-幸运的是，OpenCV 可以通过 pip 安装:
+幸运的是，OpenCV 可以通过 pip 安装：
 
 ```py
 $ pip install opencv-contrib-python
 $ pip install tensorflow
 ```
 
-**如果您需要帮助配置 OpenCV 的开发环境，我们*强烈推荐*阅读我们的** [***pip 安装 OpenCV* 指南**](https://www.pyimagesearch.com/2018/09/19/pip-install-opencv/)——它将在几分钟内让您启动并运行。
+**如果您需要帮助配置 OpenCV 的开发环境，我们强烈推荐阅读我们的** [**pip 安装 OpenCV 指南**](https://www.pyimagesearch.com/2018/09/19/pip-install-opencv/)——它将在几分钟内让您启动并运行。
 
-* * *
+---
 
-### [**在配置开发环境时遇到了问题？**](#TOC)
+### 在配置开发环境时遇到了问题？
 
-说了这么多，你是:
+说了这么多，你是：
 
-*   时间紧迫？
-*   了解你雇主的行政锁定系统？
-*   想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
-*   **准备好在您的 Windows、macOS 或 Linux 系统上运行代码*****？***
+- 时间紧迫？
+- 了解你雇主的行政锁定系统？
+- 想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
+- **准备好在您的 Windows、macOS 或 Linux 系统上运行代码？**
 
- *那今天就加入 [PyImageSearch 大学](https://www.pyimagesearch.com/pyimagesearch-university/)吧！
+那今天就加入 [PyImageSearch 大学](https://www.pyimagesearch.com/pyimagesearch-university/)吧！
 
-**获得本教程的 Jupyter 笔记本和其他 PyImageSearch 指南，这些指南是** ***预先配置的*** **，可以在您的网络浏览器中运行在 Google Colab 的生态系统上！**无需安装。
+**获得本教程的 Jupyter 笔记本和其他 PyImageSearch 指南，这些指南是预先配置的，可以在您的网络浏览器中运行在 Google Colab 的生态系统上！**无需安装。
 
 最棒的是，这些 Jupyter 笔记本可以在 Windows、macOS 和 Linux 上运行！
 
-* * *
+---
 
-### [**项目结构**](#TOC)
+### 项目结构
 
 我们首先需要回顾我们的项目目录结构。
 
-首先访问本教程的 ***“下载”*** 部分，检索源代码和示例图像。
+首先访问本教程的 **“下载”** 部分，检索源代码和示例图像。
 
-从这里，看一下目录结构:
+从这里，看一下目录结构：
 
 ```py
 !tree .
@@ -117,23 +108,23 @@ $ pip install tensorflow
 1 directory, 7 files
 ```
 
-首先，让我们检查一下`pyimagesearch`目录:
+首先，让我们检查一下 `pyimagesearch` 目录：
 
-*   `config.py`:包含完整项目的端到端配置管道。
-*   `data.py`:包含处理数据的实用函数。
-*   包含了我们项目要使用的模型架构。
-*   `__init__.py`:在 python 目录中创建目录，以便于包调用和使用。
+- `config.py`：包含完整项目的端到端配置管道。
+- `data.py`：包含处理数据的实用函数。
+- `model.py`：包含了我们项目要使用的模型架构。
+- `__init__.py`：在 python 目录中创建目录，以便于包调用和使用。
 
-在核心目录中，我们有:
+在核心目录中，我们有：
 
-*   `output.txt`:包含我们项目输出的文本文件。
-*   `train.py`:包含我们项目的培训程序。
+- `output.txt`：包含我们项目输出的文本文件。
+- `train.py`：包含我们项目的培训程序。
 
-* * *
+---
 
-### [**配置先决条件**](#TOC)
+### 配置先决条件
 
-首先，我们将回顾位于我们代码的`pyimagesearch`目录中的`config.py`脚本。该脚本包含几个定义的参数和超参数，将在整个项目流程中使用。
+首先，我们将回顾位于我们代码的 `pyimagesearch` 目录中的 `config.py` 脚本。该脚本包含几个定义的参数和超参数，将在整个项目流程中使用。
 
 ```py
 # define the number of convolution layer filters and dense layer units
@@ -170,19 +161,19 @@ BATCH_SIZE = 32
 
 在第 6 行的**上，定义了我们的图像数据集的输入形状。**
 
-VGG 模型的块超参数在第 9-13 行的**中定义。它采用元组格式，包含层的数量和层的过滤器数量。接下来指定数据集中类的数量(**第 16 行**)。**
+VGG 模型的块超参数在第 9-13 行的**中定义。它采用元组格式，包含层的数量和层的过滤器数量。接下来指定数据集中类的数量（**第 16 行**）。**
 
 励磁块所需的比率已在**行 19** 中定义。然后，在**的第 22-24 行**，指定了优化器、损失和度量等模型规范。
 
-我们最终的配置变量是时期和批量大小(**第 27 行和第 28 行**)。
+我们最终的配置变量是时期和批量大小（**第 27 行和第 28 行**）。
 
-* * *
+---
 
-### [**预处理 CIFAR-10 数据集**](#TOC)
+### 预处理 CIFAR-10 数据集
 
 对于我们今天的项目，我们将使用 [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) 数据集来训练我们的模型。数据集将为我们提供 60000 个 **32×32×3** 图像的实例，每个实例属于 **10 个类别**中的一个。
 
-在将其插入我们的项目之前，我们将执行一些预处理，以使数据更适合于训练。为此，让我们转到`pyimagesearch`目录中的`data.py`脚本。
+在将其插入我们的项目之前，我们将执行一些预处理，以使数据更适合于训练。为此，让我们转到 `pyimagesearch` 目录中的 `data.py` 脚本。
 
 ```py
 # import the necessary packages
@@ -204,9 +195,9 @@ def standardization(xTrain, xVal, xTest):
 	return (xTrain, xVal, xTest)
 ```
 
-我们已经使用 tensorflow 将`cifar10`数据集直接加载到我们的项目中( **Line 2** )。
+我们已经使用 tensorflow 将 `cifar10` 数据集直接加载到我们的项目中（**Line 2**）。
 
-我们将使用的第一个预处理函数是`standardization` ( **第 5 行**)。它使用训练图像、验证图像和测试图像作为其参数。
+我们将使用的第一个预处理函数是 `standardization`（**第 5 行**）。它使用训练图像、验证图像和测试图像作为其参数。
 
 我们在第 7 行和第 8 行获取训练集的平均值和标准偏差。我们将使用这些值来改变我们所有的分割。在**的第 11-13 行**，我们根据训练集的平均值和标准偏差值对训练集、验证集和测试集进行标准化。
 
@@ -230,17 +221,21 @@ def get_cifar10_data():
 	return ((xTrain, yTrain), (xVal, yVal), (xTest, yTest))
 ```
 
-我们的下一个功能是 19 号线的**上的`get_cifar10_data`。我们使用 **`tensorflow`** 加载 **`cifar10`** 数据集，并将其解包到训练集和测试集中。**
+我们的下一个功能是 19 号线的**上的 `get_cifar10_data`。我们使用 **`tensorflow`** 加载 **`cifar10`** 数据集，并将其解包到训练集和测试集中。**
 
-接下来，在**第 24-27 行**，我们使用索引将训练集分成两部分:训练集和验证集。在返回 3 个分割之前，我们使用之前创建的`standardization`函数来预处理数据集(**第 28-31 行**)。
+接下来，在**第 24-27 行**，我们使用索引将训练集分成两部分：训练集和验证集。在返回 3 个分割之前，我们使用之前创建的 `standardization` 函数来预处理数据集（**第 28-31 行**）。
 
-* * *
+---
 
-### [**定义我们的培训模式架构**](#TOC)
+### 定义我们的培训模式架构
 
-随着我们的数据管道都开始工作，我们清单上的下一件事是模型架构。为此，我们将转移到位于`pyimagesearch`目录中的`model.py`脚本。
+随着我们的数据管道都开始工作，我们清单上的下一件事是模型架构。为此，我们将转移到位于 `pyimagesearch` 目录中的 `model.py` 脚本。
 
 模型架构受到[惯用程序员模型动物园](https://github.com/GoogleCloudPlatform/keras-idiomatic-programmer)的大量启发。
+
+
+
+为了使事情更简单，我们在第 13 行为我们的模型架构创建了一个类模板，命名为`VGG`。
 
 ```py
 # import the necessary packages
@@ -281,20 +276,18 @@ class VGG:
 		self.metrics = metrics
 ```
 
-为了使事情更简单，我们在第 13 行的**上为我们的模型架构创建了一个类模板，命名为`VGG`。**
+我们的第一个函数是`__init__`，它接受以下参数（第 14-36 行）。
 
-我们的第一个函数是 `__init__`，它接受以下参数(**第 14-36 行**)。
-
-*   `inputShape`:确定输入数据的形状，以馈入我们的模型。
-*   `ratio`:确定`excitation`模块降维时的比率。
-*   `blocks`:指定我们想要的图层块的数量。
-*   `numClasses`:指定我们需要的输出类的数量。
-*   `denseUnits`:指定密集节点的数量。
-*   `convFilters`:指定一个`conv`层的卷积滤波器的数量。
-*   `isSqueezeExcite`:检查一个块是否是阿瑟块。
-*   `optimizer`:定义用于模型的优化器。
-*   `loss`:定义用于模型的损耗。
-*   `metrics`:定义模型训练要考虑的指标。
+- `inputShape`：确定输入数据的形状，以馈入我们的模型。
+- `ratio`：确定`excitation`模块降维时的比率。
+- `blocks`：指定我们想要的图层块的数量。
+- `numClasses`：指定我们需要的输出类的数量。
+- `denseUnits`：指定密集节点的数量。
+- `convFilters`：指定一个`conv`层的卷积滤波器的数量。
+- `isSqueezeExcite`：检查一个块是否是阿瑟块。
+- `optimizer`：定义用于模型的优化器。
+- `loss`：定义用于模型的损耗。
+- `metrics`：定义模型训练要考虑的指标。
 
 ```py
 	def stem(self, inputs):
@@ -314,11 +307,11 @@ class VGG:
 		return x
 ```
 
-接下来，我们有基本功能。第一个是`stem` ( **第 38 行**)，它接受一个层输入作为它的参数。然后，在函数内部，它通过卷积层传递层输入并返回输出(**第 40-44 行**)。
+接下来，我们有基本功能。第一个是`stem`（第 38 行），它接受一个层输入作为它的参数。然后，在函数内部，它通过卷积层传递层输入并返回输出（第 40-44 行）。
 
-**线 46** 上的以下功能为`learner`。它将图层输入作为其参数。此功能的目的是堆叠层块。
+第 46 行上的以下功能为`learner`。它将图层输入作为其参数。此功能的目的是堆叠层块。
 
-我们之前已经将`blocks`定义为包含层和针对层的过滤器的元组的集合。我们迭代那些在**第 48 行**的。在**第 49 行**引用了一个名为`group`的函数，在此之后定义。
+我们之前已经将`blocks`定义为包含层和针对层的过滤器的元组的集合。我们迭代那些在第 48 行的。在第 49 行引用了一个名为`group`的函数，在此之后定义。
 
 ```py
 	def group(self, x, numLayers, numFilters):
@@ -343,11 +336,11 @@ class VGG:
 		return x
 ```
 
-之前引用的函数`group`在**行 54** 中定义。它接受层输入、层数和过滤器数作为参数。
+之前引用的函数`group`在第 54 行中定义。它接受层输入、层数和过滤器数作为参数。
 
-在第 57 行**上，我们迭代层数并添加卷积层。一旦循环结束，我们添加一个最大池层(**第 63 行**)。**
+在第 57 行上，我们迭代层数并添加卷积层。一旦循环结束，我们添加一个最大池层（第 63 行）。
 
-在**线路 66** 上，我们检查该模型是否为 SE 网络，并相应地在**线路 69** 上添加一个 SE 块。接下来是一个`ReLU`层。
+在第 66 行上，我们检查该模型是否为 SE 网络，并相应地在第 69 行上添加一个 SE 块。接下来是一个`ReLU`层。
 
 ```py
 	def squeeze_excite_block(self, x):
@@ -377,19 +370,15 @@ class VGG:
 		return x
 ```
 
-最后，我们到达 SE 块(**第 75 行**)。但是，首先，我们将输入存储在**线 77** 上以备后用。
+最后，我们到达 SE 块（第 75 行）。但是，首先，我们将输入存储在第 77 行上以备后用。
 
-在**第 80 行**上，我们计算挤压操作的过滤器数量。
+在第 80 行上，我们计算挤压操作的过滤器数量。
 
-在**85**行，我们有`squeeze`操作。接下来是`excitation`操作。我们首先将过滤器的数量减少到![C/r](img/5eeb8ba22a5725bf67e03b07d9116388.png "C/r")
+在第 85 行，我们有`squeeze`操作。接下来是`excitation`操作。我们首先将过滤器的数量减少到![C/r](img/5eeb8ba22a5725bf67e03b07d9116388.png "C/r")，用于引言部分所解释的目的，即通过添加一个具有![C/r](img/5eeb8ba22a5725bf67e03b07d9116388.png "C/r")节点的密集层来实现。（快速提醒一下，这是为了降低复杂度。）
 
-for purposes explained in the introduction section by adding a dense layer with ![C/r](img/5eeb8ba22a5725bf67e03b07d9116388.png "C/r")nodes. (For a quick reminder, it is for complexity reduction.)
+随后是维度恢复，因为我们有另一个密度函数，其滤波器等于![C](img/7852c8853a7958057557b495c64dba38.png "C")。
 
-随后是维度恢复，因为我们有另一个密度函数，其滤波器等于![C](img/7852c8853a7958057557b495c64dba38.png "C")
-
-.
-
-恢复维度后，sigmoid 函数为我们提供了每个通道的权重。因此，我们需要做的就是将它乘以我们之前存储的输入，现在我们有了加权的通道输出(**第 96 行**)。这也是论文作者所说的规模经营。
+恢复维度后，sigmoid 函数为我们提供了每个通道的权重。因此，我们需要做的就是将它乘以我们之前存储的输入，现在我们有了加权的通道输出（第 96 行）。这也是论文作者所说的规模经营。
 
 ```py
 	def classifier(self, x):
@@ -420,9 +409,9 @@ for purposes explained in the introduction section by adding a dense layer with 
 		return model
 ```
 
-在**第 101** 行，我们为架构的剩余层定义了`classifier`函数。我们添加一个展平层，然后是 3 个密集层，最后一个是我们的输出层，其过滤器的数量等于`cifar10`数据集中的类的数量(**第 106-111 行**)。
+在第 101 行，我们为架构的剩余层定义了`classifier`函数。我们添加一个展平层，然后是 3 个密集层，最后一个是我们的输出层，其过滤器的数量等于`cifar10`数据集中的类的数量（第 106-111 行）。
 
-有了我们的架构，我们接下来的函数就是`build_model` ( **第 113 行**)。这个函数只是用来使用我们到目前为止定义的函数，并按照正确的顺序设置它。在**第 118-120 行**上，我们首先使用`stem`函数，然后使用`learner`函数，最后用`classifier`函数将其加满。
+有了我们的架构，我们接下来的函数就是`build_model`（第 113 行）。这个函数只是用来使用我们到目前为止定义的函数，并按照正确的顺序设置它。在第 118-120 行上，我们首先使用`stem`函数，然后使用`learner`函数，最后用`classifier`函数将其加满。
 
 在第 124-126 行上，我们初始化并返回模型。这就完成了我们的模型架构。
 
@@ -450,27 +439,33 @@ for purposes explained in the introduction section by adding a dense layer with 
 		return model
 ```
 
-在第 128 行的**上，我们有函数`train_model`，它接受以下参数:**
+在第 128 行上，我们有函数`train_model`，它接受以下参数：
 
-*   `model`:将用于训练的模型。
-*   `xTrain`:训练图像输入数据集。
-*   `yTrain`:训练数据集标签。
-*   `xVal`:验证图像数据集。
-*   `yVal`:验证标签。
-*   `epochs`:指定运行训练的次数。
-*   `batchSize`:指定抓取数据的批量大小。
+- `model`：将用于训练的模型。
+- `xTrain`：训练图像输入数据集。
+- `yTrain`：训练数据集标签。
+- `xVal`：验证图像数据集。
+- `yVal`：验证标签。
+- `epochs`：指定运行训练的次数。
+- `batchSize`：指定抓取数据的批量大小。
 
-我们首先用优化器、损失和指标来编译我们的模型(**第 131-133 行**)。
+我们首先用优化器、损失和指标来编译我们的模型（第 131-133 行）。
 
-在第 136-141 行上，我们设置了一些回调函数来帮助我们的训练。最后，我们将数据放入我们的模型，并开始训练(**第 144 和 145 行**)。
+在第 136-141 行上，我们设置了一些回调函数来帮助我们的训练。最后，我们将数据放入我们的模型，并开始训练（第 144 和 145 行）。
 
-* * *
+---
 
-### [**训练压缩激励网络**](#TOC)
+## 训练压缩激励网络
 
 我们最后的任务是训练 SE 网络并记录其结果。然而，首先，为了理解它如何优于常规的 CNN，我们将一起训练一个普通的 CNN 和阿瑟区块供电的 CNN 来记录它们的结果。
 
 为此，让我们转到位于我们项目根目录中的`train.py`脚本。
+
+
+
+# 训练 VGG 模型
+
+## 设置随机种子
 
 ```py
 # USAGE
@@ -488,7 +483,15 @@ from pyimagesearch.data import get_cifar10_data
 # get the dataset
 print("[INFO] downloading the dataset...")
 ((xTrain, yTrain), (xVal, yVal), (xTest, yTest)) = get_cifar10_data()
+```
 
+在第 6 行，和其他导入一起，我们定义了一个特定的随机种子，使得我们的项目在每次有人运行时都是可重复的。
+
+## 构建模型
+
+### 构建普通 VGG 模型
+
+```py
 # build a vanilla VGG model
 print("[INFO] building a vanilla VGG model...")
 vggObject = VGG(inputShape=config.INPUT_SHAPE, ratio=config.RATIO,
@@ -497,7 +500,15 @@ vggObject = VGG(inputShape=config.INPUT_SHAPE, ratio=config.RATIO,
 	isSqueezeExcite=False, optimizer=config.OPTIMIZER, loss=config.LOSS,
 	metrics=config.METRICS)
 vggModel = vggObject.build_model()
+```
 
+在第 14 和 15 行，我们使用之前在`data.py`脚本中创建的`get_cifar10_data`函数下载`cifar10`数据集。数据被分成三部分：训练、验证和测试。
+
+然后，我们使用我们的模型架构脚本`model.py`（第 19-24 行）初始化普通 CNN。如果你没记错的话，我们的类中有一个`isSqueezeExcite` bool 变量，它告诉函数要初始化的模型是否有 SE 块。对于普通的 CNN，我们只需将该变量设置为`False`（第 22 行）。
+
+### 构建带 SE 层的 VGG 模型
+
+```py
 # build a VGG model with SE layer
 print("[INFO] building VGG model with SE layer...")
 vggSEObject = VGG(inputShape=config.INPUT_SHAPE, ratio=config.RATIO,
@@ -508,15 +519,13 @@ vggSEObject = VGG(inputShape=config.INPUT_SHAPE, ratio=config.RATIO,
 vggSEModel = vggSEObject.build_model()
 ```
 
-在第 6 行的**上，和其他导入一起，我们定义了一个特定的随机种子，使得我们的项目在每次有人运行时都是可重复的。**
-
-在**的第 14 和 15 行，**我们使用之前在`data.py`脚本中创建的`get_cifar10_data`函数下载`cifar10`数据集。数据被分成三部分:训练、验证和测试。
-
-然后，我们使用我们的模型架构脚本`model.py` ( **第 19-24 行**)初始化普通 CNN。如果你没记错的话，我们的类中有一个`isSqueezeExcite` bool 变量，它告诉函数要初始化的模型是否有阿瑟块。对于普通的 CNN，我们只需将该变量设置为`False` ( **第 22 行**)。
-
 现在，我们将使用 SE 块初始化 CNN。我们遵循与之前创建的普通 CNN 相同的步骤，保持所有参数不变，除了`isSqueezeExcite` bool 变量，在本例中我们将它设置为`True`。
 
-***注意:*** *所有你看到正在使用的参数都已经在我们的`config.py`脚本中定义好了。*
+**注意：** 所有你看到正在使用的参数都已经在我们的`config.py`脚本中定义好了。
+
+## 训练模型
+
+### 训练普通 VGG 模型
 
 ```py
 # train the vanilla VGG model
@@ -536,7 +545,9 @@ print(f"[INFO] VANILLA VGG TEST Loss: {loss:0.4f}")
 print(f"[INFO] VANILLA VGG TEST Accuracy: {acc:0.4f}")
 ```
 
-首先，使用来自`VGG`类模板的`train_model`函数训练普通的 CNN(**第 37-39 行**)。然后，使用测试数据集测试的普通 CNN 的损失和准确性被存储在**行 43 和 44** 上。
+首先，使用来自`VGG`类模板的`train_model`函数训练普通的 CNN（第 37-39 行）。然后，使用测试数据集测试的普通 CNN 的损失和准确性被存储在第 43 和 44 行。
+
+### 训练带 SE 层的 VGG 模型
 
 ```py
 # train the VGG model with the SE layer
@@ -556,11 +567,13 @@ print(f"[INFO] SE VGG TEST Loss: {loss:0.4f}")
 print(f"[INFO] SE VGG TEST Accuracy: {acc:0.4f}")
 ```
 
-现在是用 SE 块(**线 53-55** )训练`VGG`模型的时候了。我们类似地存储在测试数据集上测试的`VGG` SE 模型的损失和准确性(**行 59 和 60** )。
+现在是用 SE 块（第 53-55 行）训练`VGG`模型的时候了。我们类似地存储在测试数据集上测试的`VGG` SE 模型的损失和准确性（第 59 和 60 行）。
 
 我们打印这些值，以便与普通的 CNN 结果进行比较。
 
-让我们来看看这些模特们的表现如何！
+## 实验结果
+
+### 普通 VGG 模型结果
 
 ```py
 [INFO] building a vanilla VGG model...
@@ -590,6 +603,8 @@ Epoch 10/100
 
 在评估测试数据集时，精确度达到`74%`。
 
+### 带 SE 层的 VGG 模型结果
+
 ```py
 [INFO] building VGG model with SE layer...
 [INFO] training the VGG model with SE layer...
@@ -618,25 +633,23 @@ SE VGG 达到了`99%`的训练精度。验证精度在`81%`达到峰值。概括
 
 经过相同次数的训练后，测试精度达到了`75%`，超过了普通的 VGG。
 
-* * *
+---
 
-* * *
+## 汇总
 
-## [**汇总**](#TOC)
-
-这篇文章结束了我们关于修正卷积神经网络(CNN)的连续博客。在我们的上一篇文章中，我们看到了如何教会 CNN 自己校正图像的方向。本周，我们知道了当频道特性也包含在特性池中时会发生什么。
+这篇文章结束了我们关于修正卷积神经网络（CNN）的连续博客。在我们的上一篇文章中，我们看到了如何教会 CNN 自己校正图像的方向。本周，我们知道了当频道特性也包含在特性池中时会发生什么。
 
 结果一清二楚；我们可以推动 CNN 采取额外的措施，并通过正确的方法获得更好的结果。
 
 今天，我们使用了经常被忽略的通道来支持空间信息。虽然空间信息对肉眼来说更有意义，但算法提取信息的方式不应受到破坏。
 
-我们比较了附加挤压激励(SE)模块的普通架构。结果显示，当 SE 模块连接到网络上时，网络评估模式的能力有所提高。SE 块简单地添加到全局特征池中，允许模型从更多特征中进行选择。
+我们比较了附加挤压激励（SE）模块的普通架构。结果显示，当 SE 模块连接到网络上时，网络评估模式的能力有所提高。SE 块简单地添加到全局特征池中，允许模型从更多特征中进行选择。
 
-* * *
+---
 
-### [**引用信息**](#TOC)
+### 引用信息
 
-**Chakraborty，D.** “使用 Keras 和 TensorFlow 关注频道”， *PyImageSearch* ，P. Chugh，A. R. Gosthipaty，S. Huot，K. Kidriavsteva，R. Raha 和 A. Thanki 编辑。，2022 年，【https://pyimg.co/jq94n 
+**Chakraborty，D.** “使用 Keras 和 TensorFlow 关注频道”， *PyImageSearch* ，P. Chugh，A. R. Gosthipaty，S. Huot，K. Kidriavsteva，R. Raha 和 A. Thanki 编辑。，2022 年，https://pyimg.co/jq94n
 
 ```py
 @incollection{Chakraborty_2022_Attending_Channels,
@@ -648,6 +661,6 @@ SE VGG 达到了`99%`的训练精度。验证精度在`81%`达到峰值。概括
 }
 ```
 
-* * *
+---
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！******
+**要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！**

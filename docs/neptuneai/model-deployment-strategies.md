@@ -1,3 +1,4 @@
+
 # 模型部署策略
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/model-deployment-strategies>
@@ -12,21 +13,19 @@
 
 **我们将介绍以下模型部署的策略和技术:**
 
-## 
-
-*   1 影子评估
-*   2 A/B 测试
-*   3 多臂土匪
-*   4 蓝绿色展开
-*   金丝雀测试
-*   6 特征标志
-*   7 滚动部署
-*   8 再造战略
+1. 影子评估
+2. A/B 测试
+3. 多臂土匪
+4. 蓝绿色展开
+5. 金丝雀测试
+6. 特征标志
+7. 滚动部署
+8. 再造战略
 
 这些策略可以分为两类:
 
-*   **静态部署策略**:这些是手动处理流量或请求分配的策略。例如影子评估、A/B 测试、金丝雀测试、滚动部署、蓝绿色部署等等。
-*   **动态部署策略:**这些是自动处理流量或请求分配的策略。多臂强盗就是一个例子。
+- **静态部署策略**:这些是手动处理流量或请求分配的策略。例如影子评估、A/B 测试、金丝雀测试、滚动部署、蓝绿色部署等等。
+- **动态部署策略:**这些是自动处理流量或请求分配的策略。多臂强盗就是一个例子。
 
 ![Model deployment strategies](img/e6f7e6309fee48dc734634c4acd88418.png)
 
@@ -36,21 +35,19 @@
 
 ## ML 模型的生命周期
 
-机器学习模型的生命周期指的是构建整个数据科学或人工智能项目的整个过程。它类似于软件开发生命周期(SDLC ),但在一些关键领域有所不同，例如在部署之前使用实时数据来评估模型性能。ML 模型的生命周期或模型开发生命周期(MDLC)主要有五个阶段:
+机器学习模型的生命周期指的是构建整个数据科学或人工智能项目的整个过程。它类似于软件开发生命周期(SDLC)，但在一些关键领域有所不同，例如在部署之前使用实时数据来评估模型性能。ML 模型的生命周期或模型开发生命周期(MDLC)主要有五个阶段:
 
-## 
-
-*   1 数据采集
-*   2 创建模型和培训
-*   3 测试和评估
-*   4 部署和生产
-*   5 监控
+1. 数据采集
+2. 创建模型和培训
+3. 测试和评估
+4. 部署和生产
+5. 监控
 
 [![Model development lifecycle (MDLC)](img/226c5921358f1ef05dce5f608a49a198.png)](https://web.archive.org/web/20230119095952/https://neptune.ai/model-deployment-strategies_12)
 
 *Model development lifecycle (MDLC) | [Source](https://web.archive.org/web/20230119095952/https://towardsdatascience.com/the-machine-learning-lifecycle-in-2021-473717c633bc)*
 
-现在，另一个你必须熟悉的术语是 **[MLOps](/web/20230119095952/https://neptune.ai/blog/mlops)** 。MLOps 通常是实现 ML 生命周期的一系列实践。它将机器学习和软件应用结合在一起。简而言之，这是数据科学家和运营团队之间的合作，负责并协调整个 ML 生命周期。MLOps 关注的三个关键领域是**持续集成**、**持续部署、**和**持续测试**。
+现在，另一个你必须熟悉的术语是 **[MLOps](/web/20230119095952/https://neptune.ai/blog/mlops)** 。MLOps 通常是实现 ML 生命周期的一系列实践。它将机器学习和软件应用结合在一起。简而言之，这是数据科学家和运营团队之间的合作，负责并协调整个 ML 生命周期。MLOps 关注的三个关键领域是**持续集成**、**持续部署**和**持续测试**。
 
 ## 什么是模型部署(或模型发布)？
 
@@ -70,7 +67,7 @@
 
 ![Shadow deployment strategy](img/02120186d95dd32d20bda776e24d0bbb.png)
 
-*Shadow deployment strategy | [Sour](https://web.archive.org/web/20230119095952/https://alexgude.com/blog/machine-learning-deployment-shadow-mode/)[ce](https://web.archive.org/web/20230119095952/https://alexgude.com/blog/machine-learning-deployment-shadow-mode/)*
+*Shadow deployment strategy | [Source](https://web.archive.org/web/20230119095952/https://alexgude.com/blog/machine-learning-deployment-shadow-mode/)*
 
 #### 方法论:冠军 vs 挑战者
 
@@ -82,20 +79,20 @@
 
 **优点**:
 
-*   模型评估是高效的，因为两个模型并行运行，对流量没有影响。
-*   无论交通状况如何，都不能超载。
-*   您可以监控影子模型，它允许您检查稳定性和性能；这降低了风险。
+- 模型评估是高效的，因为两个模型并行运行，对流量没有影响。
+- 无论交通状况如何，都不能超载。
+- 您可以监控影子模型，它允许您检查稳定性和性能；这降低了风险。
 
 **缺点**:
 
-*   因为支持影子模型所需的资源而昂贵。
-*   影子部署可能是乏味的，尤其是如果您关注模型性能的不同方面，比如度量比较、延迟、负载测试等等。
-*   不提供用户响应数据。
+- 因为支持影子模型所需的资源而昂贵。
+- 影子部署可能是乏味的，尤其是如果您关注模型性能的不同方面，比如度量比较、延迟、负载测试等等。
+- 不提供用户响应数据。
 
 **什么时候用？**
 
-*   如果你想相互比较多个模型，那么阴影测试是很棒的，尽管很乏味。
-*   影子测试将允许您评估管道、延迟，同时产生结果以及承载能力。
+- 如果你想相互比较多个模型，那么阴影测试是很棒的，尽管很乏味。
+- 影子测试将允许您评估管道、延迟，同时产生结果以及承载能力。
 
 ### 2.A/B 测试模型部署策略
 
@@ -111,10 +108,8 @@ A/B 测试是一种基于数据的策略方法。它用于评估两个模型，�
 
 在 A/B 测试中，有两种假设:
 
-## 
-
-*   1 零假设是指模型中出现的现象纯属偶然，并不是因为某个特征。
-*   2 替代假设通过陈述模型中发生的现象是由于某个特征而挑战原假设。
+1. 零假设是指模型中出现的现象纯属偶然，并不是因为某个特征。
+2. 替代假设通过陈述模型中发生的现象是由于某个特征而挑战原假设。
 
 在[假设测试](https://web.archive.org/web/20230119095952/https://www.analyticsvidhya.com/blog/2021/09/hypothesis-testing-in-machine-learning-everything-you-need-to-know/)中，目标是通过设置类似 A/B 测试的实验并向少数用户展示具有特定功能的新模型来拒绝无效假设。新模型本质上是基于另一个假设设计的。如果替代假设被接受而无效假设被拒绝，那么该特征被添加并且新模型被全局部署。
 
@@ -126,12 +121,12 @@ A/B 测试是一种基于数据的策略方法。它用于评估两个模型，�
 
 **优点**:
 
-*   很简单。
-*   快速产生结果，并有助于消除低性能模型。
+- 很简单。
+- 快速产生结果，并有助于消除低性能模型。
 
 **缺点**:
 
-*   如果复杂性增加，模型可能不可靠。在简单假设检验的情况下，应该使用 A/B 检验。
+- 如果复杂性增加，模型可能不可靠。在简单假设检验的情况下，应该使用 A/B 检验。
 
 **什么时候用？**
 
@@ -163,13 +158,13 @@ MAB 在很大程度上依赖于两个概念:勘探和开发。
 
 **优点**:
 
-*   随着探索和利用 MAB 提供适应性测试。
-*   资源不会像 A/B 测试那样被浪费。
-*   更快更有效的测试方法。
+- 随着探索和利用 MAB 提供适应性测试。
+- 资源不会像 A/B 测试那样被浪费。
+- 更快更有效的测试方法。
 
 **缺点**:
 
-*   这是昂贵的，因为开发需要大量的计算能力，这在经济上是昂贵的。
+- 这是昂贵的，因为开发需要大量的计算能力，这在经济上是昂贵的。
 
 **什么时候用？**
 
@@ -195,13 +190,13 @@ MAB 对于转化率是你唯一关心的，并且做决定的时间很短的情�
 
 **优点:**
 
-*   它确保应用程序全天候可用。
-*   回滚很容易，因为一旦出现问题，您可以快速将流量转移到蓝色环境。
-*   由于两种环境相互独立，部署风险较小。
+- 它确保应用程序全天候可用。
+- 回滚很容易，因为一旦出现问题，您可以快速将流量转移到蓝色环境。
+- 由于两种环境相互独立，部署风险较小。
 
 **缺点**:
 
-*   由于两种模式都需要独立的环境，因此成本很高。
+- 由于两种模式都需要独立的环境，因此成本很高。
 
 **什么时候用？**
 
@@ -223,29 +218,30 @@ canary 部署旨在通过逐渐增加用户数量来部署新版本的模型。�
 
 金丝雀部署策略可以分为三个步骤:
 
-## 
-
-*   1 设计一个新模型，并将一小部分用户请求发送到新模型。
-*   检查新模型中的错误、效率、报告和问题，如果发现，则执行回滚。
-*   3 在将所有流量路由到新模型之前，重复步骤 1 和 2，直到所有错误和问题都得到解决。
+1. 设计一个新模型，并将一小部分用户请求发送到新模型。
+2. 检查新模型中的错误、效率、报告和问题，如果发现，则执行回滚。
+3. 在将所有流量路由到新模型之前，重复步骤 1 和 2，直到所有错误和问题都得到解决。
 
 **优点**:
 
-*   与蓝绿色部署相比更便宜。
-*   易于根据真实数据测试新模型。
-*   零停机时间。
-*   在失败的情况下，模型可以很容易地回滚到当前版本。
+- 与蓝绿色部署相比更便宜。
+- 易于根据真实数据测试新模型。
+- 零停机时间。
+- 在失败的情况下，模型可以很容易地回滚到当前版本。
 
 **缺点:**
 
-*   推出很容易，但速度很慢。
-*   由于测试是针对真实数据进行的，用户很少，因此必须进行适当的监控，以便在失败的情况下，用户可以有效地路由到实时版本。
+- 推出很容易，但速度很慢。
+
+
+
+由于测试是针对真实数据进行的，用户很少，因此必须进行适当的监控，以便在失败的情况下，用户可以有效地路由到实时版本。
 
 **什么时候用？**
 
 当根据真实世界的实时数据评估模型时，必须使用 Canary 部署策略。此外，它比 A/B 测试更有优势，因为从用户那里收集足够的数据来找到具有统计意义的结果需要很长时间。金丝雀部署可以在几个小时内完成。
 
-### 6.其他模型部署策略和技术
+### 6. 其他模型部署策略和技术
 
 #### 特征标志
 
@@ -261,30 +257,30 @@ canary 部署旨在通过逐渐增加用户数量来部署新版本的模型。�
 
 左上角的图像代表三个实例。下一步是部署 1.2 版。随着 1.2 版单个实例的部署，1.1 版的一个实例将被淘汰。所有其他实例都遵循相同的趋势，即每当部署新的实例时，旧的实例就被淘汰。
 
-**优点**:
+**优点**：
 
-*   它比蓝/绿部署更快，因为没有环境限制。
+- 它比蓝/绿部署更快，因为没有环境限制。
 
-**缺点**:
+**缺点**：
 
-*   虽然这样更快，但是如果进一步的更新失败，回滚会很困难。
+- 虽然这样更快，但是如果进一步的更新失败，回滚会很困难。
 
 #### 重新制定战略
 
 重建是一个简单的策略，即关闭模型的活动版本，然后部署新版本。
 
-上图描述了重建策略的工作原理。实际上，旧实例(即 V1 实例)被关闭并丢弃，而新实例(即 V2 实例)被部署。
+上图描述了重建策略的工作原理。实际上，旧实例（即 V1 实例）被关闭并丢弃，而新实例（即 V2 实例）被部署。
 
-**优点**:
+**优点**：
 
-*   轻松简单的设置。
-*   整个环境焕然一新。
+- 轻松简单的设置。
+- 整个环境焕然一新。
 
-**缺点**:
+**缺点**：
 
-*   对用户有负面影响，因为它会停机并重启。
+- 对用户有负面影响，因为它会停机并重启。
 
-## 比较:使用哪种模型发布策略？
+## 比较：使用哪种模型发布策略？
 
 可以使用各种指标来确定哪种策略最适合他们。但这主要取决于项目的复杂性和资源的可用性。下面的比较表给出了一些何时使用哪种策略的想法。
 
@@ -294,45 +290,45 @@ canary 部署旨在通过逐渐增加用户数量来部署新版本的模型。�
 
 ## 关键要点
 
-部署策略通常有助于数据科学家了解他们的模型在给定情况下的表现。一个好的策略取决于产品的类型和目标用户。综上所述，以下是你应该记住的几点:
+部署策略通常有助于数据科学家了解他们的模型在给定情况下的表现。一个好的策略取决于产品的类型和目标用户。综上所述，以下是你应该记住的几点：
 
-*   如果你想在真实世界的数据中测试模型，那么必须考虑影子评估策略或类似的策略。与使用用户样本的其他策略不同，影子评估策略使用实时和真实的用户请求。
-*   检查任务的复杂性，如果模型需要简单或微小的调整，那么 A/B 测试是可行的。
-*   如果有时间限制和更多的想法，那么你应该选择多臂强盗，因为它在这种情况下给你最好的结果。
-*   如果你的模型很复杂，在部署之前需要适当的监控，那么蓝绿策略将帮助你分析和监控你的模型。
-*   如果您不想停机，并且您可以向公众公开您的模型，那么选择 Canary 部署。
-*   当您想要逐步部署模型的新版本时，必须使用滚动部署。
+- 如果你想在真实世界的数据中测试模型，那么必须考虑影子评估策略或类似的策略。与使用用户样本的其他策略不同，影子评估策略使用实时和真实的用户请求。
+- 检查任务的复杂性，如果模型需要简单或微小的调整，那么 A/B 测试是可行的。
+- 如果有时间限制和更多的想法，那么你应该选择多臂强盗，因为它在这种情况下给你最好的结果。
+- 如果你的模型很复杂，在部署之前需要适当的监控，那么蓝绿策略将帮助你分析和监控你的模型。
+- 如果您不想停机，并且您可以向公众公开您的模型，那么选择 Canary 部署。
+- 当您想要逐步部署模型的新版本时，必须使用滚动部署。
 
 希望你们喜欢阅读这篇文章。如果您想了解更多关于这个主题的内容，可以参考附加的参考资料。继续学习！
 
 ### 参考
 
-1.  [使用 Python 进行数据科学的 A/B 测试——数据科学家的必读指南](https://web.archive.org/web/20230119095952/https://www.analyticsvidhya.com/blog/2020/10/ab-testing-data-science/)
-2.  [以影子模式部署机器学习模型](https://web.archive.org/web/20230119095952/https://christophergs.com/machine%20learning/2019/03/30/deploying-machine-learning-applications-in-shadow-mode/)
-3.  [2021 年的机器学习生命周期](https://web.archive.org/web/20230119095952/https://towardsdatascience.com/the-machine-learning-lifecycle-in-2021-473717c633bc)
-4.  机器学习生命周期解释！
-5.  [机器学习模型的自动金丝雀释放](https://web.archive.org/web/20230119095952/https://towardsdatascience.com/automatic-canary-releases-for-machine-learning-models-38874a756f87)
-6.  [部署策略介绍:蓝绿色、淡黄色等](https://web.archive.org/web/20230119095952/https://harness.io/blog/blue-green-canary-deployment-strategies/)
-7.  [部署机器学习模型的策略](https://web.archive.org/web/20230119095952/https://www.alessandroai.com/strategies-to-deploy-your-machine-learning-models/)
-8.  [机器学习部署策略](https://web.archive.org/web/20230119095952/https://www.data4v.com/machine-learning-deployment-strategies/)
-9.  [什么是蓝绿部署？](https://web.archive.org/web/20230119095952/https://www.opsmx.com/blog/blue-green-deployment/)
-10.  [安全推出量产车型](https://web.archive.org/web/20230119095952/https://towardsdatascience.com/safely-rolling-out-ml-models-to-production-13e0b8211a2f)
-11.  [最大限度地减少因低性能变化导致的 A/B 测试损失](https://web.archive.org/web/20230119095952/https://vwo.com/blog/multi-armed-bandit-algorithm/)
-12.  [部署机器学习模型的终极指南](https://web.archive.org/web/20230119095952/https://mlinproduction.com/deploying-machine-learning-models/)
-13.  [机器学习部署:影子模式](https://web.archive.org/web/20230119095952/https://alexgude.com/blog/machine-learning-deployment-shadow-mode/)
-14.  [多臂土匪](https://web.archive.org/web/20230119095952/https://www.optimizely.com/optimization-glossary/multi-armed-bandit/)
-15.  [顺序 A/B 测试与多臂 Bandit 测试](https://web.archive.org/web/20230119095952/https://splitmetrics.com/blog/sequential-ab-testing-vs-multi-armed-bandit/)
-16.  [什么是蓝绿部署？](https://web.archive.org/web/20230119095952/https://semaphoreci.com/blog/blue-green-deployment)
-17.  [金丝雀发布的利与弊以及连续交付中的特征标志](https://web.archive.org/web/20230119095952/https://www.split.io/blog/canary-release-feature-flags/)
-18.  [滚动部署](https://web.archive.org/web/20230119095952/https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/rolling-deployments.html)
-19.  [滚动部署:这是什么以及它如何消除软件部署的风险](https://web.archive.org/web/20230119095952/https://www.cloudbees.com/blog/rolling-deployment)
-20.  [AWS 中机器学习模型的影子部署](https://web.archive.org/web/20230119095952/https://www.linkedin.com/pulse/shadow-deployments-machine-learning-models-aws-carlos-lara)
-21.  [在亚马逊 SageMaker 中部署影子 ML 模型](https://web.archive.org/web/20230119095952/https://aws.amazon.com/blogs/machine-learning/deploy-shadow-ml-models-in-amazon-sagemaker/)
-22.  [阴影 AB 测试模式](https://web.archive.org/web/20230119095952/https://mercari.github.io/ml-system-design-pattern/QA-patterns/Shadow-ab-test-pattern/design_en.html)
-23.  [MLOps 解释](https://web.archive.org/web/20230119095952/https://www.arrikto.com/mlops-explained/)
-24.  [MLOps:它是什么，为什么重要，以及如何实施](/web/20230119095952/https://neptune.ai/blog/mlops)
-25.  [用亚马逊 SageMaker MLOps 项目对机器学习模型进行动态 A/B 测试](https://web.archive.org/web/20230119095952/https://aws.amazon.com/blogs/machine-learning/dynamic-a-b-testing-for-machine-learning-models-with-amazon-sagemaker-mlops-projects/)
-26.  [多臂土匪对亚马逊评分数据集进行推荐和 A/B 测试](https://web.archive.org/web/20230119095952/https://abhishek-maheshwarappa.medium.com/multi-arm-bandits-for-recommendations-and-a-b-testing-on-amazon-ratings-data-set-9f802f2c4073)
-27.  [自动化金丝雀测试，确保持续质量](https://web.archive.org/web/20230119095952/https://www.blazemeter.com/shiftleft/automate-canary-testing-continuous-quality)
-28.  [CanaryRelease](https://web.archive.org/web/20230119095952/https://martinfowler.com/bliki/CanaryRelease.html)
-29.  [最佳的 Kubernetes 部署策略是什么？](https://web.archive.org/web/20230119095952/https://www.cloudbolt.io/blog/what-is-best-kubernetes-deployment-strategy/)
+1. [使用 Python 进行数据科学的 A/B 测试——数据科学家的必读指南](https://web.archive.org/web/20230119095952/https://www.analyticsvidhya.com/blog/2020/10/ab-testing-data-science/)
+2. [以影子模式部署机器学习模型](https://web.archive.org/web/20230119095952/https://christophergs.com/machine%20learning/2019/03/30/deploying-machine-learning-applications-in-shadow-mode/)
+3. [2021 年的机器学习生命周期](https://web.archive.org/web/20230119095952/https://towardsdatascience.com/the-machine-learning-lifecycle-in-2021-473717c633bc)
+4. 机器学习生命周期解释！
+5. [机器学习模型的自动金丝雀释放](https://web.archive.org/web/20230119095952/https://towardsdatascience.com/automatic-canary-releases-for-machine-learning-models-38874a756f87)
+6. [部署策略介绍：蓝绿色、淡黄色等](https://web.archive.org/web/20230119095952/https://harness.io/blog/blue-green-canary-deployment-strategies/)
+7. [部署机器学习模型的策略](https://web.archive.org/web/20230119095952/https://www.alessandroai.com/strategies-to-deploy-your-machine-learning-models/)
+8. [机器学习部署策略](https://web.archive.org/web/20230119095952/https://www.data4v.com/machine-learning-deployment-strategies/)
+9. [什么是蓝绿部署？](https://web.archive.org/web/20230119095952/https://www.opsmx.com/blog/blue-green-deployment/)
+10. [安全推出量产车型](https://web.archive.org/web/20230119095952/https://towardsdatascience.com/safely-rolling-out-ml-models-to-production-13e0b8211a2f)
+11. [最大限度地减少因低性能变化导致的 A/B 测试损失](https://web.archive.org/web/20230119095952/https://vwo.com/blog/multi-armed-bandit-algorithm/)
+12. [部署机器学习模型的终极指南](https://web.archive.org/web/20230119095952/https://mlinproduction.com/deploying-machine-learning-models/)
+13. [机器学习部署：影子模式](https://web.archive.org/web/20230119095952/https://alexgude.com/blog/machine-learning-deployment-shadow-mode/)
+14. [多臂土匪](https://web.archive.org/web/20230119095952/https://www.optimizely.com/optimization-glossary/multi-armed-bandit/)
+15. [顺序 A/B 测试与多臂 Bandit 测试](https://web.archive.org/web/20230119095952/https://splitmetrics.com/blog/sequential-ab-testing-vs-multi-armed-bandit/)
+16. [什么是蓝绿部署？](https://web.archive.org/web/20230119095952/https://semaphoreci.com/blog/blue-green-deployment)
+17. [金丝雀发布的利与弊以及连续交付中的特征标志](https://web.archive.org/web/20230119095952/https://www.split.io/blog/canary-release-feature-flags/)
+18. [滚动部署](https://web.archive.org/web/20230119095952/https://docs.aws.amazon.com/whitepapers/latest/overview-deployment-options/rolling-deployments.html)
+19. [滚动部署：这是什么以及它如何消除软件部署的风险](https://web.archive.org/web/20230119095952/https://www.cloudbees.com/blog/rolling-deployment)
+20. [AWS 中机器学习模型的影子部署](https://web.archive.org/web/20230119095952/https://www.linkedin.com/pulse/shadow-deployments-machine-learning-models-aws-carlos-lara)
+21. [在亚马逊 SageMaker 中部署影子 ML 模型](https://web.archive.org/web/20230119095952/https://aws.amazon.com/blogs/machine-learning/deploy-shadow-ml-models-in-amazon-sagemaker/)
+22. [阴影 AB 测试模式](https://web.archive.org/web/20230119095952/https://mercari.github.io/ml-system-design-pattern/QA-patterns/Shadow-ab-test-pattern/design_en.html)
+23. [MLOps 解释](https://web.archive.org/web/20230119095952/https://www.arrikto.com/mlops-explained/)
+24. [MLOps：它是什么，为什么重要，以及如何实施](/web/20230119095952/https://neptune.ai/blog/mlops)
+25. [用亚马逊 SageMaker MLOps 项目对机器学习模型进行动态 A/B 测试](https://web.archive.org/web/20230119095952/https://aws.amazon.com/blogs/machine-learning/dynamic-a-b-testing-for-machine-learning-models-with-amazon-sagemaker-mlops-projects/)
+26. [多臂土匪对亚马逊评分数据集进行推荐和 A/B 测试](https://web.archive.org/web/20230119095952/https://abhishek-maheshwarappa.medium.com/multi-arm-bandits-for-recommendations-and-a-b-testing-on-amazon-ratings-data-set-9f802f2c4073)
+27. [自动化金丝雀测试，确保持续质量](https://web.archive.org/web/20230119095952/https://www.blazemeter.com/shiftleft/automate-canary-testing-continuous-quality)
+28. [CanaryRelease](https://web.archive.org/web/20230119095952/https://martinfowler.com/bliki/CanaryRelease.html)
+29. [最佳的 Kubernetes 部署策略是什么？](https://web.archive.org/web/20230119095952/https://www.cloudbolt.io/blog/what-is-best-kubernetes-deployment-strategy/)

@@ -1,3 +1,4 @@
+
 # 自然语言处理的 Python 指南（第 3 版）
 
 *献给我的父母，*
@@ -19,13 +20,12 @@
 最后说说我自己：2016 年 8 月 15 日是我生命中不幸的一天，一家装修公司的员工在没有适当警告、信号或确保工作场所安全的情况下，拆除了我办公室的窗户。这导致我内耳受损和严重的耳鸣。这大大延迟了本版的出版。只有我妻子 Charlotte 的帮助，以及我的孩子 Andreas 和 Louise 的关心，才帮助我克服了这种令人发狂的状况。我希望有一天研究能找到治愈它的方法（Wang et al., 2019）。
 
 Pierre M. Nugues  
+
 隆德，瑞典  
+
 2024 年 1 月
 
 ## 第二版前言
-
-
-
 
 八年，从 2006 年到 2014 年，在计算机科学领域是一段非常漫长的时光。我在第一版前言中描述的趋势不仅得到了证实，而且加速发展。我试图通过对本书中介绍的技术进行全面修订来反映这一点：我重新设计或更新了所有章节，引入了两个新章节，尤其值得注意的是，我大幅扩展了使用机器学习技术的部分。为了腾出空间，我删除了一些价值较小的算法。这使我得以将本书的篇幅控制在约 700 页。程序和配套幻灯片可从本书网站获取：[`ilppp.cs.lth.se/`](http://ilppp.cs.lth.se/)。
 
@@ -36,7 +36,9 @@ Pierre M. Nugues
 如果没有对逝去亲人的只言片语，这篇前言就不完整——我的姑妈 Madeleine 和我的父亲 Pierre。我无时无刻不在思念你们。
 
 Pierre M. Nugues
+
 瑞典隆德
+
 2014 年 4 月
 
 # 第一版前言
@@ -56,18 +58,25 @@ Pierre M. Nugues
 最后，如果没有我最珍视、赋予我生命意义的人的名字，我的致谢就不完整：我的妻子 Charlotte，以及我的孩子 Andreas 和 Louise。
 
 Pierre M. Nugues
+
 瑞典隆德
+
 2006 年 1 月
 
 © 作者，经 Springer Nature Switzerland AG 2024 独家许可
+
 P. M. Nugues
+
 Python 自然语言处理
+
 认知技术
+
 [`doi.org/10.1007/978-3-031-57549-5_1`](https://doi.org/10.1007/978-3-031-57549-5_1)
 
 # 1. 语言处理概述
 
 Pierre M. Nugues^(1)
+
 (1) 隆德大学计算机科学系，瑞典隆德
 
 语言是人类认知能力的体现。我们每天通过听和说，或读和写，在对话中使用它。它可能是我们首选的沟通和互动方式。尽管它如此难以企及，但建模、复制和机械化这种人类能力自计算机科学诞生以来一直是一个梦想。理想情况下，自然语言处理将使计算机能够理解文本或语音，并据此与人类进行交互。
@@ -77,9 +86,6 @@ Pierre M. Nugues^(1)
 ## 1.1 语言处理的应用
 
 语言处理或许通过描述要达到的结果比通过技术的分析定义更容易理解。理想情况下，语言处理将使计算机能够分析海量文本并理解它们；以书面或口头方式与我们交流；无论通过键盘还是语音识别设备，都能捕捉我们的话语；解析我们的句子；理解我们的言语，回答我们的问题，并可能与我们——人类——进行讨论。
-
-
-
 
 语言处理的历史几乎与计算机一样悠久，它包含了大量的研究成果。然而，许多早期尝试仍停留在实验室演示阶段，或者干脆失败了。重大应用的出现一直很缓慢，但它们逐渐改进，如今已成为工业产品。
 
@@ -171,8 +177,6 @@ Pierre M. Nugues^(1)
 
 历史上，解决歧义的一种方法是使用词汇、句法和语义技术的结合。在 McMahon 和 Smith 给出的例子中，八种可能的解释中有五种是不符合语法的。这些用星号标出。进一步的句法分析可以排除它们。
 
-
-
 当前系统现在会使用词序列和上下文的数学模型来替代。这些基于从大量文本（语料库）中提取的词出现概率的模型，能够捕捉语法和语义模式，以及常识。像`<boys eat sand>`和`<buys eat sand>`这样不太可能的组合在语料库中出现的概率极低，现代语言模型会将其排除。
 
 ### 1.3.2 模型及其实现
@@ -197,6 +201,10 @@ Pierre M. Nugues^(1)
 
 第 6 章《信息论与机器学习主题》继续介绍信息论的基本概念，如熵和困惑度。利用这些概念、一个小数据集和`scikit-learn`机器学习工具包，我们将创建第一个基于决策树的分类器。
 
+
+
+# 逻辑回归与神经网络基础
+
 逻辑回归是一种线性分类技术，也是许多机器学习系统的基本要素。第 7 章《线性与逻辑回归》介绍了逻辑回归以及梯度下降——一种将逻辑回归模型参数拟合到数据集的技术。再次使用`scikit-learn`，我们将训练一个逻辑回归分类器，根据字符计数来确定文本的语言。
 
 逻辑回归是一种有效但基础的技术。第 8 章《神经网络》描述了如何通过堆叠更多层和函数来扩展它，并创建一个前馈神经网络。本章还描述了反向传播算法，以将梯度下降应用于多层网络。这次使用`Keras`和`PyTorch`，我们将训练新的神经网络来对文本进行分类。
@@ -210,8 +218,6 @@ Pierre M. Nugues^(1)
 本书的重点主要放在机器学习技术上。第 12 章《词、词性与形态学》稍微偏离了这个领域，描述了如何使用传统的语法概念来分析词。它介绍了词性，即我们可以分配给具有相似句法或语义属性的词的语言类别。它介绍了主要的标注标准，以及如何通过形态分析将一个词分解为句法或语义元素。
 
 从使用语素的词分解出发，第 13 章《子词分词》描述了纯统计方法。这些方法使用字符对计数和语言模型，从大型语料库中推导出有限的子词词汇表。本章包含实现了字节对编码、`WordPiece`和 unigram 算法的程序。
-
-
 
 # 第 14 章，*词性与序列标注*
 
@@ -227,19 +233,20 @@ Transformer 最初由两部分组成：编码器和解码器。第 17 章，*序
 
 互联网已成为教学和技术参考的主要来源：在线课程、数字图书馆、通用参考、语料库和软件资源，以及注册表和门户。维基百科包含了机器学习和自然语言处理中使用的概念和理论的定义和一般性文章。
 
-许多程序以开源形式提供。它们包括语音合成与识别、语言模型、形态分析、解析、Transformer 等等。spaCy 库^(²)是一个用 Python 编写的开源 NLP 工具包，具有许多用于训练和应用模型的组件。自然语言工具包（NLTK）^(³)是另一个宝贵的开源 Python 程序、数据集和教程套件。它有一本配套书籍：Bird 等人所著的《*Python 自然语言处理*》（2009）。在机器学习方面，scikit-learn 工具包^(⁴)（Pedregosa 等人 2011）是一套易于使用的通用机器学习算法。它拥有出色的文档和教程。
+许多程序以开源形式提供。它们包括语音合成与识别、语言模型、形态分析、解析、Transformer 等等。spaCy 库²是一个用 Python 编写的开源 NLP 工具包，具有许多用于训练和应用模型的组件。自然语言工具包（NLTK）³是另一个宝贵的开源 Python 程序、数据集和教程套件。它有一本配套书籍：Bird 等人所著的《*Python 自然语言处理*》（2009）。在机器学习方面，scikit-learn 工具包⁴（Pedregosa 等人 2011）是一套易于使用的通用机器学习算法。它拥有出色的文档和教程。
 
 这三个工具包（spaCy、NLTK 和 scikit-learn）的源代码都可以在 GitHub 上找到，值得至少部分地研究一下。要理解一个程序是如何设计的；其文件是如何组织的；什么是最佳的编码实践，阅读代码总是很有启发性的。除了这些工具包，GitHub 上还有海量的开源代码，当需要理解一个算法或模型时，搜索 GitHub 可能会帮助你找到稀有的瑰宝。
 
-由于该领域不断发展，阅读科学论文对于跟上变化是必要的。一个起点是 ACL 文集^(⁵)，这是在 ACL 主持下发表的研究论文（期刊和会议）的极其宝贵的来源。这些论文通常是可靠的，因为它们在发表前经过了其他科学家的同行评审。
+由于该领域不断发展，阅读科学论文对于跟上变化是必要的。一个起点是 ACL 文集⁵，这是在 ACL 主持下发表的研究论文（期刊和会议）的极其宝贵的来源。这些论文通常是可靠的，因为它们在发表前经过了其他科学家的同行评审。
 
-与几年前的科学出版物相比，一个关键区别是传播速度和持续基准测试的出现。许多作者一旦有了新发现或在特定应用中超越了当前最先进水平，就会立即发表论文，然后将其提交给会议。arXiv^(⁶)是此类论文的主要开放获取存储库。
+与几年前的科学出版物相比，一个关键区别是传播速度和持续基准测试的出现。许多作者一旦有了新发现或在特定应用中超越了当前最先进水平，就会立即发表论文，然后将其提交给会议。arXiv⁶是此类论文的主要开放获取存储库。
 
 脚注 123456© 作者，根据 Springer Nature Switzerland AG 2024 的独家许可 P. M. NuguesPython 用于自然语言处理认知技术[`doi.org/10.1007/978-3-031-57549-5_2`](https://doi.org/10.1007/978-3-031-57549-5_2)
 
 # 2. Python 之旅
 
-Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
+Pierre M. Nugues¹  
+(1)计算机科学系，隆德大学，隆德，瑞典
 
 > | 学 | 知 | 见 | 闻 | 不 |
 > | --- | --- | --- | --- | --- |
@@ -270,8 +277,6 @@ Python 有两种版本：Python 2 和 Python 3。在本书中，我们只使用 
 ![](img/116925_3_En_2_Figa_HTML.png)
 
 一系列 Python 命令在开头定义了变量的值，表示了它们相加的结果，执行了进一步的算术运算，为输出值分配了文本，并在最后打印了结果。
-
-
 
 我们也可以将这些语句写入一个名为 `first.py` 的文件中：
 
@@ -482,11 +487,11 @@ alphabet[0::2]   # acegikmoqzuwy
 "Python's strings"     # "Python's strings"
 ```
 
-Python 会插值某些反斜杠序列，如 `\n` 或 `\t`。例如，`\n` 被解释为换行符，`\t` 被解释为制表符。表 2.1 展示了转义序列及其含义的列表。
 
-表 2.1
 
-Python 中的转义序列
+Python 会插值某些反斜杠序列，如`\n`或`\t`。例如，`\n`被解释为换行符，`\t`被解释为制表符。表 2.1 展示了转义序列及其含义的列表。
+
+**表 2.1** Python 中的转义序列
 
 | 序列 | 描述 | 序列 | 描述 |
 | --- | --- | --- | --- |
@@ -495,39 +500,45 @@ Python 中的转义序列
 | `\r` | 回车符 | `\N{COMMERCIAL AT}` | Unicode 名称，此处为 @ |
 | `\f` | 换页符 | `\u0152` | Unicode 码点，16 位，此处为 Œ |
 | `\b` | 退格符 | `\U00000152` | Unicode 码点，32 位，此处为 Œ |
-| `\a` | 响铃符 |   |   |
-| `\'` | 单引号 |   |   |
-| `\"` | 双引号 |   |   |
-| `\\` | 反斜杠 |   |   |
-
-
+| `\a` | 响铃符 | | |
+| `\'` | 单引号 | | |
+| `\"` | 双引号 | | |
+| `\\` | 反斜杠 | | |
 
 表 2.1 的右列列出了使用 ASCII 和 Unicode 标准表示字符的数值。`\N{name}`名称以及`\uxxxx`和`\Uxxxxxxxx`序列使我们能够通过 Unicode 名称（如`\N{LATIN CAPITAL LETTER O WITH DIAERESIS}`和`\N{LATIN CAPITAL LIGATURE OE}`）或码点（如`\u00D6`和`\u0152`）来指定任何字符，例如*Ö*和*Œ*。我们将在第 4 章*编码与标注方案*中回顾 ASCII 和 Unicode 方案。我们也可以使用`\ooo`八进制和`\xhh`十六进制序列：
 
 ```
-'\N{COMMERCIAL AT}'    # '@''\x40'                 # '@''\100'                 # '@''\u0152'               # 'Œ'
+'\N{COMMERCIAL AT}'    # '@'
+'\x40'                 # '@'
+'\100'                 # '@'
+'\u0152'               # 'Œ'
 ```
 
 如果我们想将反斜杠视为普通字符，可以在字符串前添加`r`前缀（原始字符串），如下所示：
 
 ```
-r'\N{COMMERCIAL AT}'    # '\\N{COMMERCIAL AT}'r'\x40'                 # '\\x40'r'\100'                 # '\\100'r'\u0152'               # '\\u0152'
+r'\N{COMMERCIAL AT}'    # '\\N{COMMERCIAL AT}'
+r'\x40'                 # '\\x40'
+r'\100'                 # '\\100'
+r'\u0152'               # '\\u0152'
 ```
 
-这些原始字符串对于编写正则表达式很有用；参见第 3.​4 节。
+这些原始字符串对于编写正则表达式很有用；参见第 3.4 节。
 
 ### 2.4.5 格式化字符串
 
 Python 可以在字符串内插值变量。这个过程称为格式化，使用`str.format()`函数。变量在字符串中的位置由花括号`{}`指定，它们将按照`format()`中参数的相同顺序被替换，例如：
 
 ```
-begin = 'my''{} string {}'.format(begin, 'is empty')                                     # 'my string is empty'
+begin = 'my'
+'{} string {}'.format(begin, 'is empty')                                     # 'my string is empty'
 ```
 
 `format()`有许多选项，例如通过索引重新排序参数：
 
 ```
-begin = 'my''{1} string {0}'.format('is empty', begin)                                     # 'my string is empty'
+begin = 'my'
+'{1} string {0}'.format('is empty', begin)                                     # 'my string is empty'
 ```
 
 如果输入字符串包含花括号，我们可以通过加倍来转义它们：`{{`表示字面量`{`，`}}`表示`}`。
@@ -539,13 +550,17 @@ Python 使用对象来建模数据。这意味着我们目前使用的所有变�
 我们使用`id()`函数返回对象标识，使用`type()`函数返回其类型。`12`的相应值、标识和类型是：
 
 ```
-12              # 12id(12)          # 140390267284112type(12)        # <class 'int'>
+12              # 12
+id(12)          # 140390267284112
+type(12)        # <class 'int'>
 ```
 
 当我们将对象赋值给`a`（或将 Python 对象`12`命名为`a`）时，我们得到相同的标识：
 
 ```
-a = 12id(a)           # 140390267284112type(a)         # <class 'int'>
+a = 12
+id(a)           # 140390267284112
+type(a)         # <class 'int'>
 ```
 
 标识值是唯一的，但它将取决于程序运行的机器。
@@ -553,27 +568,40 @@ a = 12id(a)           # 140390267284112type(a)         # <class 'int'>
 除了整数`int`，原始类型还包括：
 
 *   浮点数`float`。
-
 *   布尔类型`bool`，其值为`True`和`False`；
-
 *   `None`类型，其唯一成员是`None`值，相当于 C 或 Java 中的`null`；
 
 一些例子：
 
 ```
-type(12.0)          # <class 'float'>type(True)         # <class 'bool'>type(1 < 2)        # <class 'bool'>type(None)         # <class 'NoneType'>
+type(12.0)          # <class 'float'>
+type(True)         # <class 'bool'>
+type(1 < 2)        # <class 'bool'>
+type(None)         # <class 'NoneType'>
 ```
 
 我们还看到了由 Unicode 字符序列组成的`str`字符串数据类型：
 
 ```
-id('12')           # 140388663362928type('12')         # <class 'str'>alphabet           # 'abcdefghijklmnopqrstuvwxyz'id(alphabet)       # 140389733251552type(alphabet)     # <class 'str'>
+id('12')           # 140388663362928
+type('12')         # <class 'str'>
+alphabet           # 'abcdefghijklmnopqrstuvwxyz'
+id(alphabet)       # 140389733251552
+type(alphabet)     # <class 'str'>
 ```
 
 Python 支持使用类型名称作为函数（如`int()`或`str()`）进行类型转换。当转换不可能时，Python 会抛出错误：
 
 ```
-int('12')          # 12str(12)            # '12'int('12.0')        # ValueErrorint(alphabet)      # ValueErrorint(True)          # 1int(False)         # 0bool(7)            # Truebool(0)            # Falsebool(None)         # False
+int('12')          # 12
+str(12)            # '12'
+int('12.0')        # ValueError
+int(alphabet)      # ValueError
+int(True)          # 1
+int(False)         # 0
+bool(7)            # True
+bool(0)            # False
+bool(None)         # False
 ```
 
 与其他编程语言一样，布尔值`True`和`False`在其他类型中有同义词：
@@ -595,7 +623,9 @@ Python 中的列表是可以容纳任意数量、任意类型元素的数据结�
 以下是一些列表示例：
 
 ```
-list1 = []         # An empty listlist1 = list()     # Another way to create an empty listlist2 = [1, 2, 3]  # List containing 1, 2, and 3
+list1 = []         # An empty list
+list1 = list()     # Another way to create an empty list
+list2 = [1, 2, 3]  # List containing 1, 2, and 3
 ```
 
 及其 Python 类型：
@@ -607,19 +637,27 @@ type(list2)        # <class 'list'>
 读取或写入列表位置的值是通过方括号内的索引完成的，索引从 0 开始。如果读取或赋值给不存在的位置，Python 会返回索引错误：
 
 ```
-list2[1]           # 2list2[1] = 8list2              # [1, 8, 3]list2[4]           # Index error
+list2[1]           # 2
+list2[1] = 8
+list2              # [1, 8, 3]
+list2[4]           # Index error
 ```
 
 列表可以包含不同类型的元素：
 
 ```
-var1 = 3.14var2 = 'my string'list3 = [1, var1, 'Prolog', var2]list3              # [1, 3.14, 'Prolog', 'my string']
+var1 = 3.14
+var2 = 'my string'
+list3 = [1, var1, 'Prolog', var2]
+list3              # [1, 3.14, 'Prolog', 'my string']
 ```
 
 与字符串一样，我们可以使用切片从列表中提取子列表。语法相同，但与字符串不同的是，我们也可以将列表赋值给切片：
 
 ```
-list3[1:3]        # [3.14, 'Prolog']list3[1:3] = [2.72, 'Perl', 'Python']list3             # [1, 2.72, 'Perl', 'Python', 'my string']
+list3[1:3]        # [3.14, 'Prolog']
+list3[1:3] = [2.72, 'Perl', 'Python']
+list3             # [1, 2.72, 'Perl', 'Python', 'my string']
 ```
 
 我们可以创建列表的列表：
@@ -631,13 +669,15 @@ list4 = [list2, list3]    # [[1, 8, 3], [1, 2.72, 'Perl', 'Python', 'my string']
 其中我们通过方括号内的一系列索引访问内部列表的元素：
 
 ```
-list4[0][1]     # 8list4[1][3]     # 'Python'
+list4[0][1]     # 8
+list4[1][3]     # 'Python'
 ```
 
 我们也可以将完整列表赋值给变量，或将列表赋值给变量列表，例如：
 
 ```
-list5 = list2[v1, v2, v3] = list5
+list5 = list2
+[v1, v2, v3] = list5
 ```
 
 其中`list5`和`list2`引用同一个列表，而`v1`、`v2`、`v3`分别包含`1`、`8`和`3`。
@@ -655,25 +695,38 @@ list6 = list2.copy()
 我们可以通过这个简单的例子看到`copy()`是如何工作的：
 
 ```
-list2                     # [1, 8, 3]list5                     # [1, 8, 3] same as list2id(list2)                # 140388791294656id(list5)                # 140388791294656 same as list2list6 = list2.copy()      # [1, 8, 3] initialized with                          # the content of list2id(list6)                # 140389740778688 new identity
+list2                     # [1, 8, 3]
+list5                     # [1, 8, 3] same as list2
+id(list2)                # 140388791294656
+id(list5)                # 140388791294656 same as list2
+list6 = list2.copy()      # [1, 8, 3] initialized with
+                          # the content of list2
+id(list6)                # 140389740778688 new identity
 ```
 
 此时，`list2`和`list6`只是相等，而`list2`和`list5`是相同的。我们使用`==`检查相等性，使用`is`检查同一性：
 
 ```
-list2 == list5            # Truelist2 == list6            # Truelist2 is list5            # Truelist2 is list6            # False
+list2 == list5            # True
+list2 == list6            # True
+list2 is list5            # True
+list2 is list6            # False
 ```
 
 在后续影响`list2`的操作中，`list6`将完全独立：
 
 ```
-list2[1] = 2              # [1, 2, 3]list2                     # [1, 2, 3]list5                     # [1, 2, 3] same as list2list6                     # [1, 8, 3] independent list
+list2[1] = 2              # [1, 2, 3]
+list2                     # [1, 2, 3]
+list5                     # [1, 2, 3] same as list2
+list6                     # [1, 8, 3] independent list
 ```
 
 请注意，`copy()`不会复制列表的内部对象，只复制标识：
 
 ```
-id(list2)                # 140388791294656id(list4.copy()[0])       # 140388791294656
+id(list2)                # 140388791294656
+id(list4.copy()[0])       # 140388791294656
 ```
 
 这意味着如果我们修改`list2`的内容，`list4`的浅拷贝也会改变。
@@ -681,7 +734,8 @@ id(list2)                # 140388791294656id(list4.copy()[0])       # 1403887912
 要创建列表的深拷贝或递归拷贝，我们需要使用`copy.deepcopy()`：
 
 ```
-import copyid(copy.deepcopy(list4)[0])    # 140460465905280
+import copy
+id(copy.deepcopy(list4)[0])    # 140460465905280
 ```
 
 现在深拷贝与原始列表完全独立，`list4`的第一个元素不再与`list2`相关。
@@ -690,26 +744,24 @@ import copyid(copy.deepcopy(list4)[0])    # 140460465905280
 
 列表有内置运算符和函数。与字符串一样，我们可以使用`+`和`*`运算符来连接和重复列表：
 
-
-
-# 2.6.3 列表操作
-
-`list2`                     # `[1, 2, 3]`
-`list3[:-1]`                # `[1, 2.72, 'Perl', 'Python']`
-`[1, 2, 3] + ['a', 'b']`    # `[1, 2, 3, 'a', 'b']`
-`list2[:2] + list3[2:-1]`   # `[1, 2, 'Perl', 'Python']`
-`list2 * 2`                 # `[1, 2, 3, 1, 2, 3]`
-`[0.0] * 4`                 # 初始化一个包含四个 0.0 的列表
-                            # `[0.0, 0.0, 0.0, 0.0]`
+```
+list2                     # [1, 2, 3]
+list3[:-1]                # [1, 2.72, 'Perl', 'Python']
+[1, 2, 3] + ['a', 'b']    # [1, 2, 3, 'a', 'b']
+list2[:2] + list3[2:-1]   # [1, 2, 'Perl', 'Python']
+list2 * 2                 # [1, 2, 3, 1, 2, 3]
+[0.0] * 4                 # 初始化一个包含四个 0.0 的列表
+                          # [0.0, 0.0, 0.0, 0.0]
+```
 
 除了运算符，列表还包含以下函数：
 
-*   `list.extend(elements)`：使用参数中传递的 `elements` 的元素扩展列表；
-*   `list.append(element)`：将 `element` 追加到列表末尾；
-*   `list.insert(idx, element)`：在索引 `idx` 处插入 `element`；
-*   `list.remove(value)`：移除 `value` 的第一次出现；
-*   `list.pop(i)`：移除索引 `i` 处的元素并返回其值；如果没有索引，`list.pop()` 取列表中的最后一个元素；
-*   `del list[i]`：一个也移除索引 `i` 处元素的语句。此外，`del` 可以移除切片、清空整个列表或删除列表变量；
+*   `list.extend(elements)`：使用参数中传递的`elements`的元素扩展列表；
+*   `list.append(element)`：将`element`追加到列表末尾；
+*   `list.insert(idx, element)`：在索引`idx`处插入`element`；
+*   `list.remove(value)`：移除`value`的第一次出现；
+*   `list.pop(i)`：移除索引`i`处的元素并返回其值；如果没有索引，`list.pop()`取列表中的最后一个元素；
+*   `del list[i]`：一个也移除索引`i`处元素的语句。此外，`del`可以移除切片、清空整个列表或删除列表变量；
 *   `len()`：返回列表长度的函数；
 *   `list.sort()`：对列表进行排序；
 *   `sorted()`：返回已排序列表的函数。
@@ -727,7 +779,7 @@ list2.remove(1)           # [2, 3, 4, 5, 6]
 list2.insert(0, 'a')      # ['a', 2, 3, 4, 5, 6]
 ```
 
-要了解与某个类型相关的所有函数，我们可以使用 `dir()`，例如：
+要了解与某个类型相关的所有函数，我们可以使用`dir()`，例如：
 
 ```
 dir(list)
@@ -739,7 +791,7 @@ dir(list)
 dir(str)
 ```
 
-要获取关于特定类型或函数的帮助，我们可以使用 `help`，例如：
+要获取关于特定类型或函数的帮助，我们可以使用`help`，例如：
 
 ```
 help(list)
@@ -766,7 +818,7 @@ tuple2[1:4]           # (2, 3, 4)
 tuple2[3] = 8         # 类型错误：元组是不可变的
 ```
 
-括号括起一个项目可能是有歧义的，例如 `(1)`，因为它已经表示一个算术表达式。这就是为什么单个项目的元组需要一个尾随逗号：
+括号括起一个项目可能是有歧义的，例如`(1)`，因为它已经表示一个算术表达式。这就是为什么单个项目的元组需要一个尾随逗号：
 
 ```
 type((1))   # <class 'int'>            # 对应于整数 1 的算术表达式
@@ -786,6 +838,8 @@ list((1,))            # [1]                     # 转换为包含一个项目的
 
 元组可以包含不同类型的元素。如果内部元素是可变的，我们可以更改其值，例如：
 
+
+
 ```
 tuple4 = (tuple2, list7) # ((1, 2, 3, 4), ['a', 'b', 'c'])
 tuple4[0]                # (1, 2, 3, 4),
@@ -797,7 +851,7 @@ tuple4[1][1] = 'b'       # ((1, 2, 3, 4), ['a', 'b', 'c'])
 
 ## 2.6.5 集合
 
-集合是没有重复项的集合。我们用花括号括起来的序列创建一个集合，或者用 `set()` 函数创建一个空集合：
+集合是没有重复项的集合。我们用花括号括起来的序列创建一个集合，或者用`set()`函数创建一个空集合：
 
 ```
 set1 = set()                      # 一个空集合
@@ -805,7 +859,7 @@ set2 = {'a', 'b', 'c', 'c', 'b'} # {'a', 'b', 'c'}
 type(set2)                        # <class 'set'>
 ```
 
-然后我们可以使用 `add()` 和 `remove()` 函数添加和删除元素：
+然后我们可以使用`add()`和`remove()`函数添加和删除元素：
 
 ```
 set2.add('d')                     # {'a', 'b', 'c', 'd'}
@@ -820,7 +874,7 @@ set3 = set(list9)                 # {'a', 'b', 'c'}
 iliad_chars = set(iliad_opening.lower())     # iliad_opening 字符串的唯一字符集合
 ```
 
-集合是无序的。我们可以使用 `sorted()` 创建它们的排序列表，例如：
+集合是无序的。我们可以使用`sorted()`创建它们的排序列表，例如：
 
 ```
 >>> sorted(iliad_chars)
@@ -832,13 +886,18 @@ iliad_chars = set(iliad_opening.lower())     # iliad_opening 字符串的唯一�
 集合方法包括经典的集合操作：
 
 *   `set1.intersection(set2, ...)`
+
 *   `set1.union(set2, ...)`
+
 *   `set1.difference(set2, ...)`
+
 *   `set1.symmetric_difference(set2)`
+
 *   `set1.issuperset(set2)`
+
 *   `set1.issubset(set2)`
 
-对于交集和并集操作，我们可以使用 `&` 和 `|` 运算符代替。
+对于交集和并集操作，我们可以使用`&`和`|`运算符代替。
 
 一些示例：
 
@@ -868,9 +927,9 @@ wordcount['And'] = 10   # 'And' 的值为 10
 wordcount['the'] = 18
 ```
 
-创建了字典 `wordcount` 并添加了三个键：`a`、`And`、`the`，其值分别为 21、10 和 18。
+创建了字典`wordcount`并添加了三个键：`a`、`And`、`the`，其值分别为 21、10 和 18。
 
-我们使用表示法 `wordcount` 引用整个字典。
+我们使用表示法`wordcount`引用整个字典。
 
 ```
 wordcount               # {'the': 18, 'a': 21, 'And': 10}
@@ -886,7 +945,7 @@ wordcount['a']          # 21
 wordcount['And']        # 10
 ```
 
-当值被赋给字典条目时，该条目就被创建。它的存在可以使用 `in` 布尔函数进行测试：
+当值被赋给字典条目时，该条目就被创建。它的存在可以使用`in`布尔函数进行测试：
 
 ```
 'And' in wordcount      # True
@@ -899,10 +958,11 @@ wordcount['And']        # 10
 wordcount['is']         # 键错误
 ```
 
-要在不冒错误风险的情况下访问字典中的键，我们可以使用 `get()` 函数，如果键未定义，该函数具有默认值：
+要在不冒错误风险的情况下访问字典中的键，我们可以使用`get()`函数，如果键未定义，该函数具有默认值：
 
-*   `get('And')` 返回键的值，如果未定义则返回 `None`；
-*   `get('is', val)` 返回键的值，如果未定义则返回 `val`。
+*   `get('And')`返回键的值，如果未定义则返回`None`；
+
+*   `get('is', val)`返回键的值，如果未定义则返回`val`。
 
 例如：
 
@@ -912,7 +972,7 @@ wordcount.get('is', 0)  # 0
 wordcount.get('is')     # None
 ```
 
-避免缺少键错误的另一种方法是用 `defaultdict(default)` 替换 `dict()`。`default` 通常是一个类型，如 `str`、`int`、`list` 或 `dict`。如果 `defaultdict` 对象访问不存在的键，它会使用默认值创建该键，即该类型的布尔同义词 `False`，对于我们示例，分别是：`''`、`0`、`[]` 和 `{}`。
+避免缺少键错误的另一种方法是用`defaultdict(default)`替换`dict()`。`default`通常是一个类型，如`str`、`int`、`list`或`dict`。如果`defaultdict`对象访问不存在的键，它会使用默认值创建该键，即该类型的布尔同义词`False`，对于我们示例，分别是：`''`、`0`、`[]`和`{}`。
 
 ```
 from collections import defaultdict
@@ -924,17 +984,18 @@ missing_proof['the']    # 0
 
 字典有一组内置函数。最有用的是：
 
-*   `keys()` 返回字典的键；
-*   `values()` 返回字典的值；
-*   `items()` 返回字典的键值对。
+*   `keys()`返回字典的键；
+
+*   `values()`返回字典的值；
+
+*   `items()`返回字典的键值对。
 
 一些示例：
 
-
-
-
 `wordcount.keys()`       # `dict_keys(['the', 'a', 'And'])`
+
 `wordcount.values()`     # `dict_values([18, 21, 10])`
+
 `wordcount.items()`      # `dict_items([('the', 18), ('a', 21), ('And', 10)])`
 
 键可以是字符串、数字或不可变结构。可变的键，比如列表，会产生错误：
@@ -947,7 +1008,7 @@ my_dict[['And', 'the']] = 3  # 类型错误：不可哈希的类型：'list'
 
 ### 2.6.9 统计文本中的字母
 
-让我们以一个统计文本字母的程序作为结束。我们使用 `for in` 语句来扫描以小写字母形式存储的 `iliad_opening` 文本集；如果当前字母在字典中，我们就增加其频率，如果之前没见过，则将其设置为 1。
+让我们以一个统计文本字母的程序作为结束。我们使用`for in`语句来扫描以小写字母形式存储的`iliad_opening`文本集；如果当前字母在字典中，我们就增加其频率，如果之前没见过，则将其设置为 1。
 
 完整的程序如下：
 
@@ -988,9 +1049,9 @@ e 9
 ...
 ```
 
-默认情况下，`sorted()` 按字母顺序对元素进行排序。如果我们想按频率对字母排序，可以使用 `sorted()` 的 `key` 参数：`key` 指定一个函数，其结果用于比较元素。在我们的例子中，我们想比较频率，即字典的值。我们已经知道可以使用 `get` 方法提取这些值，这里是 `letter_count.get`，因此我们将其赋值给 `key`。
+默认情况下，`sorted()`按字母顺序对元素进行排序。如果我们想按频率对字母排序，可以使用`sorted()`的`key`参数：`key`指定一个函数，其结果用于比较元素。在我们的例子中，我们想比较频率，即字典的值。我们已经知道可以使用`get`方法提取这些值，这里是`letter_count.get`，因此我们将其赋值给`key`。
 
-使用 `get`，字母将按从最不频繁到最频繁的顺序排序。如果我们想反转这个顺序，可以使用第三个参数 `reverse`，这是一个布尔值，我们将其设置为 `True`。
+使用`get`，字母将按从最不频繁到最频繁的顺序排序。如果我们想反转这个顺序，可以使用第三个参数`reverse`，这是一个布尔值，我们将其设置为`True`。
 
 最后，我们的新循环：
 
@@ -1013,13 +1074,13 @@ h 6
 
 ## 2.7 控制结构
 
-在 Python 中，控制流语句包括条件语句、循环、异常和函数。这些语句由两部分组成：头部和代码块。头部以 `if`、`for` 或 `while` 等关键字开头，以冒号结束。代码块由头部控制的语句序列组成；我们已经看到代码块中的语句必须缩进四个字符。
+在 Python 中，控制流语句包括条件语句、循环、异常和函数。这些语句由两部分组成：头部和代码块。头部以`if`、`for`或`while`等关键字开头，以冒号结束。代码块由头部控制的语句序列组成；我们已经看到代码块中的语句必须缩进四个字符。
 
 此时，我们可能会想如何将表达式分成多行，例如为了提高长列表或长算术运算的可读性。答案是利用圆括号、方括号或花括号。括号内的语句等同于一个逻辑行，即使它包含换行符。
 
 ### 2.7.1 条件语句
 
-Python 使用 `if`、`elif` 和 `else` 语句来表达条件，例如：
+Python 使用`if`、`elif`和`else`语句来表达条件，例如：
 
 ```python
 digits = '0123456789'
@@ -1035,11 +1096,11 @@ else:
     print('Other')
 ```
 
-这将打印 `Punctuation`。
+这将打印`Punctuation`。
 
 ### 2.7.2 for 循环
 
-Python 中的 `for in` 循环遍历序列（如字符串或列表）的元素。这与 Perl、C 或 Java 等语言不同，这些语言中的典型 `for` 迭代是针对数字的。如果我们需要创建这样的循环，Python 有 `range(start, stop, step)` 函数，它返回一个数字序列。只需要一个参数：`stop`。变量 `start` 和 `step` 将默认为 0 和 1。
+Python 中的`for in`循环遍历序列（如字符串或列表）的元素。这与 Perl、C 或 Java 等语言不同，这些语言中的典型`for`迭代是针对数字的。如果我们需要创建这样的循环，Python 有`range(start, stop, step)`函数，它返回一个数字序列。只需要一个参数：`stop`。变量`start`和`step`将默认为 0 和 1。
 
 下一个程序生成从 0 到 99 的整数并计算它们的和：
 
@@ -1052,15 +1113,15 @@ print(sum)   # 从 0 到 99 的整数之和：4950
              # sum(range(100)) 会产生相同的结果。
 ```
 
-`range()` 的行为类似于列表，但列表会随着长度增长，而 `range()` 使用恒定的内存。尽管如此，我们可以将 range 转换为列表：
+`range()`的行为类似于列表，但列表会随着长度增长，而`range()`使用恒定的内存。尽管如此，我们可以将 range 转换为列表：
 
 ```python
 list10 = list(range(5))      # [0, 1, 2, 3, 4]
 ```
 
-我们已经看到了如何使用 `range()` 遍历列表和索引。如果我们想同时遍历两者，可以使用 `enumerate()` 函数。`enumerate()` 接受一个序列作为参数，并返回一个 `(index, element)` 对的序列，其中 `element` 是序列的元素，`index` 是其索引。
+我们已经看到了如何使用`range()`遍历列表和索引。如果我们想同时遍历两者，可以使用`enumerate()`函数。`enumerate()`接受一个序列作为参数，并返回一个`(index, element)`对的序列，其中`element`是序列的元素，`index`是其索引。
 
-我们可以使用 `enumerate()` 来获取字母表中的字母及其索引，程序如下：
+我们可以使用`enumerate()`来获取字母表中的字母及其索引，程序如下：
 
 ```python
 for idx, letter in enumerate(alphabet):
@@ -1079,9 +1140,9 @@ for idx, letter in enumerate(alphabet):
 ...
 ```
 
-注意 `idx` 和 `letter` 的并行赋值。
+注意`idx`和`letter`的并行赋值。
 
-最后，与 C 等其他语言不同，在 Python 的 `for` 循环中不能更改迭代变量。例如，循环：
+最后，与 C 等其他语言不同，在 Python 的`for`循环中不能更改迭代变量。例如，循环：
 
 ```python
 for i in list10:
@@ -1089,7 +1150,7 @@ for i in list10:
         i = 10
 ```
 
-不会改变 `list10` 列表：
+不会改变`list10`列表：
 
 ```python
 list10    # [0, 1, 2, 3, 4]
@@ -1097,7 +1158,7 @@ list10    # [0, 1, 2, 3, 4]
 
 ### 2.7.3 while 循环
 
-`while` 循环是 `for` 循环的替代方案，尽管在 Python 程序中不太常见。这个循环只要条件为真就执行一个语句块。我们可以使用 `while` 重新表述第 2.7.2 节中的计数 `for` 循环：
+`while`循环是`for`循环的替代方案，尽管在 Python 程序中不太常见。这个循环只要条件为真就执行一个语句块。我们可以使用`while`重新表述第 2.7.2 节中的计数`for`循环：
 
 ```python
 sum, i = 0, 0
@@ -1107,7 +1168,7 @@ while i < 100:
 print(sum)
 ```
 
-另一种可能的结构是使用无限循环和 `break` 语句来退出循环：
+另一种可能的结构是使用无限循环和`break`语句来退出循环：
 
 ```python
 sum, i = 0, 0
@@ -1119,11 +1180,11 @@ while True:
 print(sum)
 ```
 
-注意，不能在 `while` 语句的条件中为变量赋值。
+注意，不能在`while`语句的条件中为变量赋值。
 
 ### 2.7.4 异常
 
-Python 有一种处理错误的机制，使它们不会停止程序。它使用 `try` 和 `except` 关键字。我们在第 2.5 节中看到，将 `alphabet` 和 `'12.0'` 字符串转换为整数会打印错误并退出程序。我们可以使用 `try/except` 结构安全地处理它：
+Python 有一种处理错误的机制，使它们不会停止程序。它使用`try`和`except`关键字。我们在第 2.5 节中看到，将`alphabet`和`'12.0'`字符串转换为整数会打印错误并退出程序。我们可以使用`try/except`结构安全地处理它：
 
 ```python
 try:
@@ -1134,9 +1195,9 @@ except:
 print('Cleared the exception!')
 ```
 
-其中 `pass` 是一个空语句，用作 `except` 块的占位符。
+其中`pass`是一个空语句，用作`except`块的占位符。
 
-也可以，而且更好，告诉 `except` 捕获特定的异常，例如：
+也可以，而且更好，告诉`except`捕获特定的异常，例如：
 
 ```python
 try:
@@ -1156,7 +1217,7 @@ Caught a value error!
 
 ## 2.8 函数
 
-我们使用 `def` 关键字在 Python 中定义函数，并使用 `return` 返回结果。在第 2.6.7 节中，我们编写了一个统计文本字母的小程序。让我们从中创建一个函数，它接受任何文本而不是 `iliad_opening`。我们还添加一个布尔值 `lc` 来设置文本是否为小写：
+我们使用`def`关键字在 Python 中定义函数，并使用`return`返回结果。在第 2.6.7 节中，我们编写了一个统计文本字母的小程序。让我们从中创建一个函数，它接受任何文本而不是`iliad_opening`。我们还添加一个布尔值`lc`来设置文本是否为小写：
 
 ```python
 def count_letters(text, lc):
@@ -1184,13 +1245,15 @@ count_letters(iliad_opening, True)
 def count_letters(text, lc=True):
 ```
 
-在这种情况下，使用单个参数调用 `count_letters(iliad_opening)` 将等同于：
+
+
+在这种情况下，使用单个参数调用`count_letters(iliad_opening)`将等同于：
 
 ```python
 count_letters(iliad_opening, True)
 ```
 
-函数的类型是 `function`：
+函数的类型是`function`：
 
 ```python
 type(count_letters)       # <class 'function'>
@@ -1200,23 +1263,23 @@ type(count_letters)       # <class 'function'>
 
 ### 2.9.1 文档字符串
 
-编写大型程序时，用注释记录代码至关重要。对于函数，Python 有一个特定的文档字符串，称为 *docstring*：一个位于函数名下方的字符串，通常包含函数的描述、其参数以及函数返回的内容，例如：
+编写大型程序时，用注释记录代码至关重要。对于函数，Python 有一个特定的文档字符串，称为*docstring*：一个位于函数名下方的字符串，通常包含函数的描述、其参数以及函数返回的内容，例如：
 
-
-
-
-
-def `count_letters(text, lc=True)`:
+```python
+def count_letters(text, lc=True):
     """
     统计文本中的字母数量
+
     参数：
         text: 输入文本
         lc: 小写。如果为真，则将字符设置为小写
+
     返回：字母计数
     """
     ...
+```
 
-运行 `help(function_name)` 并传入函数名会打印其文档字符串：
+运行`help(function_name)`并传入函数名会打印其文档字符串：
 
 ```python
 >>> help(count_letters)
@@ -1227,7 +1290,7 @@ Count the letters in a text...
 
 文档化函数的第二种方式是为其提供一个*签名*，即像 Java 或 C 语言那样，用类型注解其参数和返回值。然而，与这些语言不同的是，解释器不会检查这些类型。它们是可选的，仅仅是为了帮助程序员更容易地理解和使用函数。我们在函数的第一行添加这种注解。
 
-对于 `count_letter()`，有两个参数 `text` 和 `lc`。我们用冒号后跟它们的类型（分别是字符串和布尔值：`str` 和 `bool`）来注解它们。函数返回 `letter_count`，一个以字符串为键、整数为值的字典。这种类型的语法是 `dict[str, int]`。我们在参数列表和冒号之间插入这个注解，并在前面加上一个箭头：
+对于`count_letter()`，有两个参数`text`和`lc`。我们用冒号后跟它们的类型（分别是字符串和布尔值：`str`和`bool`）来注解它们。函数返回`letter_count`，一个以字符串为键、整数为值的字典。这种类型的语法是`dict[str, int]`。我们在参数列表和冒号之间插入这个注解，并在前面加上一个箭头：
 
 ```python
 def count_letters(text: str, lc=True: bool) -> dict[str, int]:
@@ -1261,7 +1324,7 @@ splits = [(word[:i], word[i:]) for i in range(len(word) + 1)]
 
 其中我们遍历字符索引序列，并创建由前缀和剩余部分组成的对。
 
-如果输入单词是 *acress*，`splits` 中的结果列表是：
+如果输入单词是*acress*，`splits`中的结果列表是：
 
 ```python
 [('', 'acress'), ('a', 'cress'), ('ac', 'ress'),
@@ -1274,13 +1337,13 @@ splits = [(word[:i], word[i:]) for i in range(len(word) + 1)]
 deletes = [a + b[1:] for a, b in splits if b]
 ```
 
-`deletes` 中的结果是：
+`deletes`中的结果是：
 
 ```python
 ['cress', 'aress', 'acess', 'acrss', 'acres', 'acres']
 ```
 
-其中 *cress* 和 *acres* 是字典中的单词。
+其中*cress*和*acres*是字典中的单词。
 
 推导式等同于循环。第一个推导式等同于：
 
@@ -1299,7 +1362,7 @@ for a, b in splits:
         deletes.append(a + b[1:])
 ```
 
-我们可以通过将外层的方括号替换为花括号 `{}` 来以同样的方式创建集合和字典推导式。
+我们可以通过将外层的方括号替换为花括号`{}`来以同样的方式创建集合和字典推导式。
 
 ### 2.10.2 生成器
 
@@ -1332,7 +1395,7 @@ for i in splits_generator: print(i)
 
 然而，这种迭代只能进行一次。我们需要重新创建生成器才能再次遍历序列。
 
-最后，我们也可以使用函数来创建生成器。为此，我们将 `return` 关键字替换为 `yield`，如函数：
+最后，我们也可以使用函数来创建生成器。为此，我们将`return`关键字替换为`yield`，如函数：
 
 ```python
 def splits_generator_function():
@@ -1350,7 +1413,7 @@ splits_generator = splits_generator_function()
 
 我们刚刚看到，我们只能对生成器进行一次迭代。Python 中具有这种特性的对象称为迭代器。我们可以将迭代器想象成一个打开的文件（一个数据流），我们按顺序读取元素，直到到达文件末尾，没有更多数据可用。
 
-我们可以使用 `iter()` 函数从某些现有对象（如字符串、列表或元组）创建迭代器，并使用 `next()` 函数返回下一个项目，如：
+我们可以使用`iter()`函数从某些现有对象（如字符串、列表或元组）创建迭代器，并使用`next()`函数返回下一个项目，如：
 
 ```python
 my_iterator = iter('abc')
@@ -1359,7 +1422,7 @@ next(my_iterator)     # 'b'
 next(my_iterator)     # 'c'
 ```
 
-这个 `next()` 函数序列等同于一个 `for` 循环。当我们到达末尾且没有更多项目时，Python 会引发一个 `StopIteration` 异常：
+这个`next()`函数序列等同于一个`for`循环。当我们到达末尾且没有更多项目时，Python 会引发一个`StopIteration`异常：
 
 ```python
 next(my_iterator)
@@ -1370,7 +1433,7 @@ StopIteration
 
 如果我们想再次使用这个迭代器，必须重新创建它。
 
-迭代器是非常高效的设备，因为 `next()` 只在内存中加载一个项目，同时，对于初学者来说可能不如列表直观。
+迭代器是非常高效的设备，因为`next()`只在内存中加载一个项目，同时，对于初学者来说可能不如列表直观。
 
 ### 2.10.4 zip
 
@@ -1385,9 +1448,9 @@ cyrillic_alphabet = 'абвгдеёжзийклмнопрстуфхцчшщъы�
 len(cyrillic_alphabet)      # 33
 ```
 
-`zip()` 将字符串、列表或元组编织在一起，创建一个元组的迭代器，其中每个元组包含具有相同索引的项目：`latin_alphabet[0]` 和 `greek_alphabet[0]`，`latin_alphabet[1]` 和 `greek_alphabet[1]`，依此类推。如果字符串大小不同，`zip()` 将在最短的那个处停止。
+`zip()`将字符串、列表或元组编织在一起，创建一个元组的迭代器，其中每个元组包含具有相同索引的项目：`latin_alphabet[0]`和`greek_alphabet[0]`，`latin_alphabet[1]`和`greek_alphabet[1]`，依此类推。如果字符串大小不同，`zip()`将在最短的那个处停止。
 
-以下代码将 `zip()` 应用于我们字母表的前三个字母：
+以下代码将`zip()`应用于我们字母表的前三个字母：
 
 ```python
 la_gr = zip(latin_alphabet[:3], greek_alphabet[:3])
@@ -1402,7 +1465,7 @@ la_gr  # ('a', 'a'), ('b', 'b'), ('c', 'g')
 la_gr_cy  # ('a', 'a', 'а'), ('b', 'b', 'б'), ('c', 'g', 'в')
 ```
 
-一旦创建，我们就像第一个示例中那样使用 `next()` 访问项目：
+一旦创建，我们就像第一个示例中那样使用`next()`访问项目：
 
 ```python
 next(la_gr)   # ('a', 'a')
@@ -1425,29 +1488,29 @@ la_gr_cy_list       # [('a', 'a', 'а'), ('b', 'b', 'б'), ('c', 'g', 'в')]
 la_gr_cy_list       # [('a', 'a', 'а'), ('b', 'b', 'б'), ('c', 'g', 'в')]
 ```
 
-我们必须意识到，列表转换会运行迭代器遍历整个序列，如果我们尝试第二次转换 `la_gr_cy`，我们只会得到一个空列表：
+我们必须意识到，列表转换会运行迭代器遍历整个序列，如果我们尝试第二次转换`la_gr_cy`，我们只会得到一个空列表：
 
 ```python
 list(la_gr_cy)   # []
 ```
 
-要恢复原始的字母表列表，我们可以使用 `zip(*)` 反函数：
+要恢复原始的字母表列表，我们可以使用`zip(*)`反函数：
 
+```python
+la_gr_cy = zip(latin_alphabet[:3], greek_alphabet[:3], cyrillic_alphabet[:3])  # ('a', 'a', 'а'), ('b', 'b', 'б'), ('c', 'g', 'в')
+zip(*la_gr_cy)  # ('a', 'b', 'c'), ('a', 'b', 'g'), ('а', 'б', 'в')
+```
 
+我们可以使用这个`zip(*)`迭代器来高效地转置一个列表的列表，即将输入中索引为`[i][j]`的每个项移动到输出中的索引`[j][i]`。这个操作类似于矩阵的转置，我们将在第 5.5.8 节中看到。
 
-
-
-`la_gr_cy = zip(latin_alphabet[:3], greek_alphabet[:3], cyrillic_alphabet[:3])`  # `('a', 'a', 'а')`, `('b', 'b', 'б')`, `('c', 'g', 'в')`
-`zip(*la_gr_cy)`  # `('a', 'b', 'c')`, `('a', 'b', 'g')`, `('а', 'б', 'в')`
-
-我们可以使用这个 `zip(*)` 迭代器来高效地转置一个列表的列表，即将输入中索引为 `[i][j]` 的每个项移动到输出中的索引 `[j][i]`。这个操作类似于矩阵的转置，我们将在第 5.5.8 节中看到。
-
-`la_gr_cy_list`  # `[('a', 'a', 'а'), ('b', 'b', 'б'), ('c', 'g', 'в')]`
-`list(zip(*la_gr_cy_list))`  # `[('a', 'b', 'c'), ('a', 'b', 'g'), ('а', 'б', 'в')]`
+```python
+la_gr_cy_list  # [('a', 'a', 'а'), ('b', 'b', 'б'), ('c', 'g', 'в')]
+list(zip(*la_gr_cy_list))  # [('a', 'b', 'c'), ('a', 'b', 'g'), ('а', 'б', 'в')]
+```
 
 ## 2.11 模块
 
-Python 附带了一组非常庞大的库，称为模块，例如 `math` 模块，它包含一组数学函数。我们使用 `import` 关键字加载模块，并使用模块名作为前缀后跟一个点来使用其函数：
+Python 附带了一组非常庞大的库，称为模块，例如`math`模块，它包含一组数学函数。我们使用`import`关键字加载模块，并使用模块名作为前缀后跟一个点来使用其函数：
 
 ```python
 import math
@@ -1457,7 +1520,7 @@ math.log(8, 2)        # 3.0
 type(math)            # <class 'module'>
 ```
 
-我们可以使用 `as` 关键字为模块创建一个别名：
+我们可以使用`as`关键字为模块创建一个别名：
 
 ```python
 import statistics as stats
@@ -1465,7 +1528,7 @@ stats.mean([1, 2, 3, 4, 5])    # 3.0
 stats.stdev([1, 2, 3, 4, 5])   # 1.5811388300841898
 ```
 
-模块只是文件，其名称是模块名加上 `.py` 后缀。要导入一个文件，Python 首先搜索标准库、当前文件夹中的文件，然后是 `PYTHONPATH` 中的文件。
+模块只是文件，其名称是模块名加上`.py`后缀。要导入一个文件，Python 首先搜索标准库、当前文件夹中的文件，然后是`PYTHONPATH`中的文件。
 
 当 Python 导入一个模块时，它会执行其语句，就像我们运行：
 
@@ -1488,9 +1551,9 @@ else:
 
 ## 2.12 安装模块
 
-Python 附带了一个标准模块库，如 `math`。尽管很全面，我们将在接下来的章节中使用不属于标准发行版的外部库，例如第 4 章 *编码和注释方案* 中的 `regex` 模块。我们可以使用 `pip`，Python 包管理器来安装我们需要的模块。`pip` 将从 Python 包索引（PyPI）检索它们并为我们获取。
+Python 附带了一个标准模块库，如`math`。尽管很全面，我们将在接下来的章节中使用不属于标准发行版的外部库，例如第 4 章*编码和注释方案*中的`regex`模块。我们可以使用`pip`，Python 包管理器来安装我们需要的模块。`pip`将从 Python 包索引（PyPI）检索它们并为我们获取。
 
-要安装 `regex`，我们只需运行命令：
+要安装`regex`，我们只需运行命令：
 
 ```bash
 $ pip install regex
@@ -1512,9 +1575,9 @@ $ python -m pip install --upgrade regex
 
 ## 2.13 基本文件输入/输出
 
-Python 有一组内置的输入/输出函数来读写文件：`open()`、`read()`、`write()` 和 `close()`。在运行下面的代码之前，你需要一个文件。要遵循示例，请从麻省理工学院（MIT）古典学系下载荷马的 *《伊利亚特》* 和 *《奥德赛》*：[`classics.mit.edu/`](https://classics.mit.edu/) 并将它们存储在你的计算机上。
+Python 有一组内置的输入/输出函数来读写文件：`open()`、`read()`、`write()`和`close()`。在运行下面的代码之前，你需要一个文件。要遵循示例，请从麻省理工学院（MIT）古典学系下载荷马的*《伊利亚特》*和*《奥德赛》*：[`classics.mit.edu/`](https://classics.mit.edu/)并将它们存储在你的计算机上。
 
-以下几行打开并读取包含荷马 *《伊利亚特》* 的 `iliad.txt` 文件：
+以下几行打开并读取包含荷马*《伊利亚特》*的`iliad.txt`文件：
 
 ```python
 try:
@@ -1525,9 +1588,9 @@ except:
     pass
 ```
 
-其中 `open()` 以只读模式 `r` 打开文件并返回一个文件对象；`read()` 读取文件的全部内容并返回一个字符串；`close()` 关闭文件对象；在上面的代码中，我们使用了一个 `try-except` 块，以防文件不存在或我们无法读取它。
+其中`open()`以只读模式`r`打开文件并返回一个文件对象；`read()`读取文件的全部内容并返回一个字符串；`close()`关闭文件对象；在上面的代码中，我们使用了一个`try-except`块，以防文件不存在或我们无法读取它。
 
-很容易忘记关闭文件。`with` 语句是一个简写，可以在块之后自动关闭它。在下面的代码中，我们使用 `count_letter()` 计算文本中的字母，并将结果存储在 `iliad_stats.txt` 文件中：`open()` 使用写入模式 `w` 创建一个新文件，`write()` 将结果作为字符串写入。
+很容易忘记关闭文件。`with`语句是一个简写，可以在块之后自动关闭它。在下面的代码中，我们使用`count_letter()`计算文本中的字母，并将结果存储在`iliad_stats.txt`文件中：`open()`使用写入模式`w`创建一个新文件，`write()`将结果作为字符串写入。
 
 ```python
 iliad_stats = count_letters(iliad_txt)
@@ -1540,7 +1603,9 @@ with open('iliad_stats.txt', 'w') as f:
 
 ## 2.14 从互联网收集语料库
 
-在上一节中，我们使用了荷马的 *《伊利亚特》*，我们从麻省理工学院古典学系手动下载并将其存储在本地的 `iliad.txt` 文件中。实际上，使用 Python 的 `requests` 模块自动完成要容易得多。古典时期的文本很容易获得。例如，除了荷马，麻省理工学院还维护了一个包含 400 多部希腊和拉丁作家作品的语料库，这些作品被翻译成英文。使用下面的代码，我们将从这个语料库中收集五个文本：荷马的 *《伊利亚特》* 和 *《奥德赛》* 以及维吉尔的 *《牧歌集》*、*《农事诗》* 和 *《埃涅阿斯纪》*，并将它们存储在我们的计算机上。
+在上一节中，我们使用了荷马的*《伊利亚特》*，我们从麻省理工学院古典学系手动下载并将其存储在本地的`iliad.txt`文件中。实际上，使用 Python 的`requests`模块自动完成要容易得多。古典时期的文本很容易获得。例如，除了荷马，麻省理工学院还维护了一个包含 400 多部希腊和拉丁作家作品的语料库，这些作品被翻译成英文。使用下面的代码，我们将从这个语料库中收集五个文本：荷马的*《伊利亚特》*和*《奥德赛》*以及维吉尔的*《牧歌集》*、*《农事诗》*和*《埃涅阿斯纪》*，并将它们存储在我们的计算机上。
+
+
 
 为此，我们首先创建一个包含其互联网地址的字典：
 
@@ -1554,7 +1619,7 @@ classics_url = {
 }
 ```
 
-然后我们使用 `requests` 模块和 `get()` 方法下载文本。我们使用 `text` 变量访问文本内容。我们将语料库存储在一个字典中，其中键是标题，值是文本：
+然后我们使用`requests`模块和`get()`方法下载文本。我们使用`text`变量访问文本内容。我们将语料库存储在一个字典中，其中键是标题，值是文本：
 
 ```python
 import requests
@@ -1563,7 +1628,7 @@ for key in classics_url:
     classics[key] = requests.get(classics_url[key]).text
 ```
 
-麻省理工学院的所有文本在开头和结尾都包含许可信息，这些信息不应成为统计的一部分。文本本身包含在两条虚线之间。我们使用正则表达式和 `re.search()` 函数提取它。我们将在第 3 章 *语料库处理工具* 中详细描述它们。现在，我们只需运行此代码：
+麻省理工学院的所有文本在开头和结尾都包含许可信息，这些信息不应成为统计的一部分。文本本身包含在两条虚线之间。我们使用正则表达式和`re.search()`函数提取它。我们将在第 3 章 *语料库处理工具* 中详细描述它们。现在，我们只需运行此代码：
 
 ```python
 import regex as re
@@ -1583,7 +1648,7 @@ with open('iliad.txt', 'w') as f_il, \
     f_od.write(classics['odyssey'])
 ```
 
-然而，这不会保留字典结构，更好的方法是使用 JavaScript 对象表示法（JSON），这是一种方便的数据格式，接近 Python 字典的结构，将保留结构。这里，我们将语料库输出到 `classics.json` 文件：
+然而，这不会保留字典结构，更好的方法是使用 JavaScript 对象表示法（JSON），这是一种方便的数据格式，接近 Python 字典的结构，将保留结构。这里，我们将语料库输出到`classics.json`文件：
 
 ```python
 import json
@@ -1605,15 +1670,14 @@ with open('classics.json', 'r') as f:
 记忆函数是记住结果而不是计算它的函数。这个过程也称为 *记忆化*。斐波那契数列是一个案例，其中记忆函数提供了显著的执行速度提升。
 
 斐波那契数列由以下关系定义：
+
 $$F(n) = F(n - 1) + F(n - 2)$$
+
 其中 $$F(1) = F(2) = 1$$。
 
 Python 中的一个朴素实现是直接了当的：
 
-
-
-
-
+```python
 def fibonacci(n):
     if n == 1:
         return 1
@@ -1621,8 +1685,9 @@ def fibonacci(n):
         return 1
     else:
         return fibonacci(n - 1) + fibonacci(n - 2)
+```
 
-然而，这个函数存在昂贵的双重递归，我们可以通过将结果存储在字典中来大幅改进。这个存储结构 `f_numbers` 将节省指数级的重复计算：
+然而，这个函数存在昂贵的双重递归，我们可以通过将结果存储在字典中来大幅改进。这个存储结构`f_numbers`将节省指数级的重复计算：
 
 ```python
 f_numbers = {}
@@ -1656,15 +1721,15 @@ def memo_function(f):
     return memo
 ```
 
-使用这个记忆函数，我们可以通过以下语句重新定义 `fibonacci()`：
+使用这个记忆函数，我们可以通过以下语句重新定义`fibonacci()`：
 
 ```python
 fibonacci = memo_function(fibonacci)
 ```
 
-这导致 `memo()` 被赋值给 `fibonacci()` 函数。当我们调用 `fibonacci()` 时，我们实际上调用的是 `memo()`，它会查找缓存或调用原始的 `fibonacci()` 函数。
+这导致`memo()`被赋值给`fibonacci()`函数。当我们调用`fibonacci()`时，我们实际上调用的是`memo()`，它会查找缓存或调用原始的`fibonacci()`函数。
 
-一个细节可能令人困惑：新函数是如何知道 `cache()` 变量及其初始化，以及 `f` 参数（即原始的 `fibonacci()` 函数）的值的？这是因为 Python 实现了一种闭包机制，使内部函数能够访问其外部函数的局部变量。
+一个细节可能令人困惑：新函数是如何知道`cache()`变量及其初始化，以及`f`参数（即原始的`fibonacci()`函数）的值的？这是因为 Python 实现了一种闭包机制，使内部函数能够访问其外部函数的局部变量。
 
 现在说说装饰器：Python 为记忆函数提供了一种简写法；我们不必写：
 
@@ -1672,7 +1737,7 @@ fibonacci = memo_function(fibonacci)
 fibonacci = memo_function(fibonacci)
 ```
 
-我们只需在 `fibonacci()` 之前用 `@memo_function` 这一行来装饰它：
+我们只需在`fibonacci()`之前用`@memo_function`这一行来装饰它：
 
 ```python
 @memo_function
@@ -1682,13 +1747,13 @@ def fibonacci(n):
 
 ## 2.16 面向对象编程
 
-尽管初看并不明显，Python 是一种面向对象的语言，其中所有语言实体都是继承自某个类的对象：例如，字符串的 `str` 类。每个类都有一组方法，我们使用 `object.method()` 的表示法来调用它们。
+尽管初看并不明显，Python 是一种面向对象的语言，其中所有语言实体都是继承自某个类的对象：例如，字符串的`str`类。每个类都有一组方法，我们使用`object.method()`的表示法来调用它们。
 
 ### 2.16.1 类和对象
 
-我们使用 `class` 关键字定义自己的类。在第 2.8 节中，我们编写了一个 `count_letters()` 函数，它基本上应用于文本。让我们用一个 `Text` 类来反映这一点，并将这个函数封装为该类的一个方法。此外，我们给 `Text` 类四个变量：内容、其长度和字母计数，这些将是每个对象特有的，以及一个所有对象共享的字母表字符串。我们说 `alphabet` 是一个类变量，而 `content`、`length` 和 `letter_count` 是实例变量。
+我们使用`class`关键字定义自己的类。在第 2.8 节中，我们编写了一个`count_letters()`函数，它基本上应用于文本。让我们用一个`Text`类来反映这一点，并将这个函数封装为该类的一个方法。此外，我们给`Text`类四个变量：内容、其长度和字母计数，这些将是每个对象特有的，以及一个所有对象共享的字母表字符串。我们说`alphabet`是一个类变量，而`content`、`length`和`letter_count`是实例变量。
 
-我们通过将函数作为代码块插入类中来封装它。在这些方法中，有一个**构造函数**，它在创建对象时被调用。它的名字是 `__init()__`。不幸的是，Python 中的这种表示法不像语言的其他部分那样直观，我们需要在方法以及实例变量中添加一个额外的 `self` 参数。这个 `self` 关键字表示对象本身。我们使用 `__init()__` 为 `content`、`length` 和 `letter_count` 变量赋初始值。
+我们通过将函数作为代码块插入类中来封装它。在这些方法中，有一个**构造函数**，它在创建对象时被调用。它的名字是`__init()__`。不幸的是，Python 中的这种表示法不像语言的其他部分那样直观，我们需要在方法以及实例变量中添加一个额外的`self`参数。这个`self`关键字表示对象本身。我们使用`__init()__`为`content`、`length`和`letter_count`变量赋初始值。
 
 最终，我们得到了这个类：
 
@@ -1719,13 +1784,13 @@ class Text:
         return letter_counts
 ```
 
-类的类型是 `type`：
+类的类型是`type`：
 
 ```python
 type(Text)          # <class 'type'>
 ```
 
-我们使用 `Text(init_value)` 语法创建新对象：
+我们使用`Text(init_value)`语法创建新对象：
 
 ```python
 txt = Text(iliad_opening)
@@ -1756,20 +1821,20 @@ txt.content = classics['iliad']                    # txt.content 现在是字典
 txt.count_letters() # 返回 txt.content 的字母计数
 ```
 
-最后，我们为类及其方法添加了**文档字符串**和签名。我们使用 `.__doc__` 变量访问文档字符串，如：
+最后，我们为类及其方法添加了**文档字符串**和签名。我们使用`.__doc__`变量访问文档字符串，如：
 
 ```python
 Text.__doc__    # 'Text class to hold and process text'
 Text.count_letters.__doc__                # 'Function to count the letters of a text'
 ```
 
-或者使用 `help()` 函数。
+或者使用`help()`函数。
 
 ### 2.16.2 子类化
 
 使用类，我们可以构建一个层次结构，其中子类将从其父类继承方法。
 
-让我们创建一个 `Word` 类，将其定义为 `Text` 的子类。每个单词都有一个类型，称为词性，如动词、名词、代词、形容词等。让我们将这个词性作为实例变量 `part_of_speech` 添加，并添加一个 `annotate()` 函数来为单词分配其词性。我们得到新的类：
+让我们创建一个`Word`类，将其定义为`Text`的子类。每个单词都有一个类型，称为词性，如动词、名词、代词、形容词等。让我们将这个词性作为实例变量`part_of_speech`添加，并添加一个`annotate()`函数来为单词分配其词性。我们得到新的类：
 
 ```python
 class Word(Text):
@@ -1780,7 +1845,7 @@ class Word(Text):
         self.part_of_speech = part_of_speech
 ```
 
-其中 `super().__init__(word)` 函数将调用 `Text` 的构造函数。
+其中`super().__init__(word)`函数将调用`Text`的构造函数。
 
 然后我们可以创建一个新单词：
 
@@ -1788,7 +1853,7 @@ class Word(Text):
 word = Word('Muse')
 ```
 
-它继承了 `Text` 的实例变量：
+它继承了`Text`的实例变量：
 
 ```python
 word.length         # 4
@@ -1800,7 +1865,7 @@ word.length         # 4
 word.count_letters(lc=False)                    # {'M': 1, 'u': 1, 's': 1, 'e': 1}
 ```
 
-我们也可以调用 `Word` 特有的方法：
+我们也可以调用`Word`特有的方法：
 
 ```python
 word.annotate('Noun')
@@ -1814,7 +1879,7 @@ word.part_of_speech # Noun
 
 ### 2.16.3 使用 Counter 类进行计数
 
-我们创建的 `Text` 类在 Python 中有一个内置的等价物：`Counter`。它是 `dict` 的一个子类，具有计数功能，可以应用于任何可迭代对象：字符串、列表、元组等。我们通过传递可迭代对象作为参数来创建一个计数器：
+我们创建的`Text`类在 Python 中有一个内置的等价物：`Counter`。它是`dict`的一个子类，具有计数功能，可以应用于任何可迭代对象：字符串、列表、元组等。我们通过传递可迭代对象作为参数来创建一个计数器：
 
 ```python
 from collections import Counter
@@ -1827,14 +1892,14 @@ char_cnts
 # '.': 1})
 ```
 
-它返回一个 `Counter` 对象，这里是 `char_cnts`，其中键是字符串的字符或列表的项，值是计数。`Counter` 拥有字典的所有方法以及一些其他方法。我们特别有 `most_common(n)` 返回 `n` 个最常见的项，以及 `total()` 返回值的总和：
+它返回一个`Counter`对象，这里是`char_cnts`，其中键是字符串的字符或列表的项，值是计数。`Counter`拥有字典的所有方法以及一些其他方法。我们特别有`most_common(n)`返回`n`个最常见的项，以及`total()`返回值的总和：
 
 ```python
 char_cnt.most_common(3)  # [(' ', 15), ('e', 9), ('s', 9)]
 char_cnt.total()         # 100
 ```
 
-访问一个不存在的键会返回 `0`，但是，与 `defaultdict` 不同，它不会创建该键：
+访问一个不存在的键会返回`0`，但是，与`defaultdict`不同，它不会创建该键：
 
 ```python
 char_cnts['z']    # 0
@@ -1843,31 +1908,32 @@ char_cnts['z']    # 0
 
 ## 2.17 函数式编程
 
-Python 通过 `map` 和 `reduce` 函数提供了一些函数式编程机制。
+Python 通过`map`和`reduce`函数提供了一些函数式编程机制。
 
 ### 2.17.1 map()
 
-`map()` 使我们能够将一个函数应用于可迭代对象的所有元素，例如一个列表。`map()` 的第一个参数是要应用的函数，第二个参数是可迭代对象。`map()` 返回一个迭代器。
+`map()`使我们能够将一个函数应用于可迭代对象的所有元素，例如一个列表。`map()`的第一个参数是要应用的函数，第二个参数是可迭代对象。`map()`返回一个迭代器。
 
-让我们使用 `map()` 来计算一系列文本的长度，在我们的例子中，是《*伊利亚特*》和《*奥德赛*》的开头句子。我们将 `len()` 应用于字符串列表，并将结果迭代器转换为列表以打印它。
+让我们使用`map()`来计算一系列文本的长度，在我们的例子中，是《*伊利亚特*》和《*奥德赛*》的开头句子。我们将`len()`应用于字符串列表，并将结果迭代器转换为列表以打印它。
 
-
-
-
+```python
 odyssey_opening = """请告诉我，缪斯女神，关于那位多才多艺的英雄，在攻陷特洛伊城后，他远行四方的故事。"""
+
 text_lengths = map(len, [iliad_opening, odyssey_opening])
+
 list(text_lengths)     # [100, 111]
+```
 
 ### 2.17.2 Lambda 表达式
 
-现在，假设我们有一个文件列表而不是字符串列表，这里包括 `iliad.txt` 和 `odyssey.txt`。为了处理这个列表，我们可以将 `map()` 中的 `len()` 替换为一个读取文件并计算其长度的函数：
+现在，假设我们有一个文件列表而不是字符串列表，这里包括`iliad.txt`和`odyssey.txt`。为了处理这个列表，我们可以将`map()`中的`len()`替换为一个读取文件并计算其长度的函数：
 
 ```python
 def file_length(file: str) -> int:
     return len(open(file).read())
 ```
 
-对于如此简短的函数，lambda 表达式可以更紧凑地完成这项工作。lambda 是一个匿名函数，用 `lambda` 关键字表示，后跟函数参数、冒号和返回的表达式。要计算文件的长度，我们编写 lambda：
+对于如此简短的函数，lambda 表达式可以更紧凑地完成这项工作。lambda 是一个匿名函数，用`lambda`关键字表示，后跟函数参数、冒号和返回的表达式。要计算文件的长度，我们编写 lambda：
 
 ```python
 lambda file: len(open(file).read())
@@ -1881,7 +1947,7 @@ text_lengths = map(lambda x: len(open(x).read()), files)
 list(text_lengths)                  # [807485, 610483]
 ```
 
-我们可以使用元组返回多个值。如果我们想以 `($text, length$)` 的形式同时保留文本及其长度，我们只需编写：
+我们可以使用元组返回多个值。如果我们想以`($text, length$)`的形式同时保留文本及其长度，我们只需编写：
 
 ```python
 text_lengths = (
@@ -1891,7 +1957,9 @@ text_lengths = list(text_lengths)
 [text_lengths[0][1], text_lengths[1][1]]  # [807485, 610483]
 ```
 
-在前面的代码片段中，我们不得不读取文本两次：一次在元组的第一个元素中，一次在第二个元素中。我们可以改用两次 `map()` 调用：一次读取文件，第二次计算长度。结果如下：
+
+
+在前面的代码片段中，我们不得不读取文本两次：一次在元组的第一个元素中，一次在第二个元素中。我们可以改用两次`map()`调用：一次读取文件，第二次计算长度。结果如下：
 
 ```python
 text_lengths = (
@@ -1903,7 +1971,7 @@ text_lengths = list(text_lengths)
 
 ### 2.17.3 `reduce()`
 
-`reduce()` 是 `map()` 的补充，它对序列的元素对应用一个操作。我们可以使用 `reduce()` 和加法来计算我们文件集的总字符数。我们将其表述为一个 lambda 表达式：
+`reduce()`是`map()`的补充，它对序列的元素对应用一个操作。我们可以使用`reduce()`和加法来计算我们文件集的总字符数。我们将其表述为一个 lambda 表达式：
 
 ```python
 lambda x, y: x[1] + y[1]
@@ -1911,7 +1979,7 @@ lambda x, y: x[1] + y[1]
 
 以对连续元素求和，其中每个文件的长度是元组中的第二个元素；第一个元素是文本。
 
-`reduce()` 是 `functools` 模块的一部分，我们需要导入它。生成的代码如下：
+`reduce()`是`functools`模块的一部分，我们需要导入它。生成的代码如下：
 
 ```python
 import functools
@@ -1924,17 +1992,17 @@ char_count     # 1417968
 
 ### 2.17.4 `filter()`
 
-`filter()` 是我们可以用来保留可迭代对象中满足条件的元素的第三个函数。`filter()` 有两个参数：一个函数（可能是 lambda）和一个可迭代对象。它返回可迭代对象中函数为真的元素。
+`filter()`是我们可以用来保留可迭代对象中满足条件的元素的第三个函数。`filter()`有两个参数：一个函数（可能是 lambda）和一个可迭代对象。它返回可迭代对象中函数为真的元素。
 
-作为 `filter()` 函数的一个例子，让我们编写一段代码来提取并计算文本中的小写元音字母。
+作为`filter()`函数的一个例子，让我们编写一段代码来提取并计算文本中的小写元音字母。
 
-我们首先需要一个 lambda，当字符 `x` 是元音时返回 true：
+我们首先需要一个 lambda，当字符`x`是元音时返回 true：
 
 ```python
 lambda x : x in 'aeiou'
 ```
 
-我们将其应用于 `iliad_opening` 字符串以获取其所有元音：
+我们将其应用于`iliad_opening`字符串以获取其所有元音：
 
 ```python
 ''.join(filter(lambda x : x in 'aeiou', iliad_opening))     # ioeeaeoieooeeuaououeiuoeaea
@@ -1947,7 +2015,7 @@ lambda x : x in 'aeiou'
                open('iliad.txt').read()))
 ```
 
-并使用 `map()` 轻松地将提取扩展到文件列表：
+并使用`map()`轻松地将提取扩展到文件列表：
 
 ```python
 map(lambda y:
@@ -1956,7 +2024,7 @@ map(lambda y:
     files)
 ```
 
-最后，我们使用 `len()` 并通过第二次 `map()` 应用来计算两个文件中的元音数量：
+最后，我们使用`len()`并通过第二次`map()`应用来计算两个文件中的元音数量：
 
 ```python
 list(map(len,
@@ -1968,7 +2036,7 @@ list(map(len,
 
 ## 2.18 延伸阅读
 
-Python 已经变得非常流行，有许多优秀的书籍或教程可以补充本介绍。[Python.org](http://doi.org/) 是 Python 软件基金会的官方网站，可以在这里找到最新的 Python 版本、文档、教程、新闻等。它还包含大量指向 Python 资源的链接。Python 的一个优势是它拥有大量的库或模块。Anaconda 是一个包含其中许多库的 Python 发行版^(⁷)。
+Python 已经变得非常流行，有许多优秀的书籍或教程可以补充本介绍。[Python.org](http://doi.org/)是 Python 软件基金会的官方网站，可以在这里找到最新的 Python 版本、文档、教程、新闻等。它还包含大量指向 Python 资源的链接。Python 的一个优势是它拥有大量的库或模块。Anaconda 是一个包含其中许多库的 Python 发行版^(⁷)。
 
 Python 自带一个名为 IDLE 的集成开发环境（IDE），可以满足基本需求。PyCharm 是一个更精致的代码编辑器，界面美观。它有一个免费的社区版^(⁸)。Visual Studio Code 是另一个开发环境。IPython 是一个交互式计算平台，程序员可以在其中以笔记本的形式混合代码和文本。
 
@@ -1985,15 +2053,25 @@ Python 自带一个名为 IDLE 的集成开发环境（IDE），可以满足基�
 Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 | **A. a. a.** | Je. | I.a. | [A, a, a,] 主啊上帝，看哪，我不会说话。 |
+
 | --- | --- | --- | --- |
+
 |   |   | XIIII.b. | [A, a, a, 主啊上帝，] 先知们告诉他们。 |
+
 |   | Eze. | IIII.d. | [A, a, a,] 主啊上帝，看哪，我的灵魂不在 |
+
 |   |   | XXI.a. | [A, a, a,] 主啊上帝。 |
+
 |   | Joel | I.c. | [A, a, a,] 那日子。 |
+
 | **Aaron** | exo. | IIII.c | [Aaron...] 将出来迎接 |
+
 |   |   | VII.a. | [Aaron 你的兄弟] 将是你的先知。 |
+
 |   |   | XVII.d. | [Aaron 和] Hur 支撑着双手。 |
+
 |   |   | XXIIII.d. | 你们有 Aaron 和 Hur 同在。 |
+
 |   | ... |   |   |
 
 > 摘自《武加大译本》第三部索引的开头几行。
@@ -2008,8 +2086,6 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 ### 3.1.1 语料库的类型
 
-
-
 一些语料库专注于特定体裁：法律、科学、小说、新闻广播、电子通信，或电话通话及对话的转录。另一些则试图收集更广泛的连续文本。从单一来源（例如科学杂志）收集的文本，可能会偏向于某些日常生活中不出现的特定词汇。表 3.1 比较了《创世记》和当代连续文本集合中最常见的词汇。它给出了这种差异的一个例子。因此，为语料库选择包含的文档时，必须多样化，以全面、准确地考察语言用法。这个过程被称为语料库平衡。
 
 表 3.1
@@ -2017,16 +2093,27 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 当代文本与《创世记》中最常见词汇列表。改编自 Crystal (1997)
 
 |   | 英语 | 法语 | 德语 |
+
 | --- | --- | --- | --- |
+
 | 当代连续文本集合中的最常见词汇 | *the* | *de* | *der* |
+
 |   | *of* | *le* (冠词) | *die* |
+
 |   | *to* | *la* (冠词) | *und* |
+
 |   | *in* | *et* | *in* |
+
 |   | *and* | *les* | *des* |
+
 | 《创世记》中的最常见词汇 | *and* | *et* | *und* |
+
 |   | *the* | *de* | *die* |
+
 |   | *of* | *la* | *der* |
+
 |   | *his* | *à* | *da* |
+
 |   | *he* | *il* | *er* |
 
 平衡语料库是一项困难且成本高昂的任务。它需要从各种来源收集数据：小说、报纸、技术文献和通俗读物。平衡语料库还扩展到口语数据。宾夕法尼亚大学的语言数据联盟（LDC）和欧洲语言资源协会（ELRA）等组织分发书面和口语语料库集合。它们包含杂志、法律、英语、法语、德语、西班牙语、中文、阿拉伯语等平行文本、电话通话、广播等的样本。
@@ -2052,26 +2139,40 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 《约翰福音》中 *miracle* 的语境共现。英语文本：詹姆斯国王版本；法语文本：奥古斯丁·克朗蓬；德语文本：路德圣经
 
 | 语言 | 语境共现 |
+
 | --- | --- |
+
 | 英语 | l now. This beginning of miracles did Jesus in Cana of Ga |
+
 |   | name, when they saw the miracles which he did. But Jesus |
+
 |   | for no man can do these miracles that thou doest, except |
+
 |   | This is again the second miracle that Jesus did, when he |
+
 |   | im, because they saw his miracles which he did on them th |
+
 | 法语 | Galilée, le premier des miracles que fit Jésus, et il ma |
+
 |   | que, beaucoup voyant les miracles qu’il faisait, crurent |
+
 |   | nne ne saurait faire les miracles que vous faites, si Die |
+
 |   | maison. Ce fut le second miracle que fit Jésus en revenan |
+
 |   | parce qu’elle voyait les miracles qu’il opérait sur ceux |
+
 | 德语 | alten. Das ist das erste Zeichen, das Jesus tat, geschehe |
+
 |   | as zeigst du uns für ein Zeichen, daß du dies tun darfst? |
+
 |   | seinen Namen, da sie die Zeichen sahen, die er tat. Aber |
+
 |   | n; denn niemand kann die Zeichen tun, die du tust, es sei |
+
 |   | h zu ihm: Wenn ihr nicht Zeichen und Wunder seht, so glau |
 
 语境共现表最早是为古代和宗教研究制作的。圣舍尔的休（Hugh of St-Cher）在十三世纪主持编写了第一部圣经语境共现索引，这是众所周知的。它包含约 11,800 个单词，从 *A, a, a.* 到 *Zorobabel*，以及 130,000 个参考条目（Rouse 和 Rouse 1974）。其他更精细的语境共现索引考虑了单词的形态变化，或将单词按语义主题分组。d'Arc (1970) 为圣经研究制作了这样一个语境共现索引的例子。
-
-
 
 语料库索引是研究词语用法模式和撰写定义的强大工具。它还能提供动词与介词、形容词与名词、重复表达或常见句法形式之间特定偏好的证据。这些组合被称为**搭配**。Church 和 Mercer（1993）引用了一个关于 *strong* 和 *powerful* 特殊搭配的显著例子。虽然 *strong* 和 *powerful* 的定义相似，但它们出现在不同的语境中，如表 3.3 所示。
 
@@ -2079,12 +2180,17 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 比较 *strong* 和 *powerful*。德语单词 *eng* 和 *schmal*（意为“窄”）是近义词，但搭配词不同
 
-|   | 英语 | 法语 | 德语 |
+|   | 英语 | 法语 | 德语 |
+
 | --- | --- | --- | --- |
+
 | 你会说 | *Strong tea* | *Thé fort* | *Schmales Gesicht* |
-|   | *Powerful computer* | *Ordinateur puissant* | *Enge Kleidung* |
+
+|   | *Powerful computer* | *Ordinateur puissant* | *Enge Kleidung* |
+
 | 你不会说 | *Strong computer* | *Thé puissant* | *Schmale Kleidung* |
-|   | *Powerful tea* | *Ordinateur fort* | *Enges Gesicht* |
+
+|   | *Powerful tea* | *Ordinateur fort* | *Enges Gesicht* |
 
 表 3.4 展示了 *strong* 和 *powerful* 的更多搭配。这些词语偏好无法用理性定义来解释，但可以在语料库中观察到。多种统计测试可以衡量词对的强度，我们可以从语料库中自动提取它们。
 
@@ -2093,13 +2199,20 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 从美联社语料库中收集的 *strong* 和 *powerful* 的词语偏好。列中的数字表示与单词 *w* 的搭配出现次数。引自 Church 和 Mercer（1993）
 
 | 偏好 *strong* 而非 *powerful* | 偏好 *powerful* 而非 *strong* |
+
 | --- | --- |
+
 | *strongw* | *powerfulw* | *w* | *strongw* | *powerfulw* | *w* |
+
 | --- | --- | --- | --- | --- | --- |
+
 | 161 | 0 | *showing* | 1 | 32 | *than* |
+
 | 175 | 2 | *support* | 1 | 32 | *figure* |
+
 | 106 | 0 | *defense* | 3 | 31 | *minority* |
-| ... |   |   |   |   |   |
+
+| ... |   |   |   |   |   |
 
 ### 3.1.3 语料库作为知识来源
 
@@ -2110,6 +2223,8 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 标注语料库是衡量系统性能的基本工具。手工标注作为参考，用于与自动分析的结果进行比较。然后，程序员可以确定算法或模型的准确性和鲁棒性，并通过将其应用于各种文本来观察其扩展性如何。
 
 **定义规范**。
+
+
 
 用户与机器之间的对话语料库对于开发交互式口语系统也至关重要。该语料库通常通过真实用户与模拟机器回答的人之间的模拟对话来收集。用合理数量的用户重复此类实验，使我们能够获取一个涵盖机器可能从潜在用户那里收到的文本集。这样更容易确定应用程序的词汇，精确了解词频，并知道句子的平均长度。此外，对话语料库使分析人员能够理解用户对机器的期望以及他们如何与之交互。
 
@@ -2131,27 +2246,23 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 FSA 理论是在计算机科学初期作为抽象计算机器的模型而设计的。它形成了一个定义明确的形式体系，经过了几代程序员的测试和使用。FSA 源于一个简单的想法。它们是接受（识别）或拒绝字符输入流的设备。FSA 在速度和内存占用方面非常高效。除了文本搜索，它们还有许多其他应用：形态学解析、词性标注和语音处理。
 
-图 3.1 展示了一个具有三个状态（编号从 0 到 2）的自动机，其中状态 ![$$q_{0}$$](img/116925_3_En_3_Chapter_TeX_IEq1.png) 称为起始状态，![$$q_{2}$$](img/116925_3_En_3_Chapter_TeX_IEq2.png) 称为终止状态。一个自动机有一个起始状态和任意数量的终止状态（用双圈表示）。状态之间的弧线表示可能的转换。每条弧线都有一个标签，表示该转换接受或生成相应的字符。
+图 3.1 展示了一个具有三个状态（编号从 0 到 2）的自动机，其中状态 `q_{0}` 称为起始状态，`q_{2}` 称为终止状态。一个自动机有一个起始状态和任意数量的终止状态（用双圈表示）。状态之间的弧线表示可能的转换。每条弧线都有一个标签，表示该转换接受或生成相应的字符。
 
 ![](img/116925_3_En_3_Fig1_HTML.png)
 
-示意图显示输入 q 0 被发送到 q 1，接收到的输出是 q 2。循环 b 在 q 1 处形成，通道 a 和 c 连接输入 q 0 到 q 1 以及 q 1 到 q 2。
+示意图显示输入 `q_{0}` 被发送到 `q_{1}`，接收到的输出是 `q_{2}`。循环 `b` 在 `q_{1}` 处形成，通道 `a` 和 `c` 连接输入 `q_{0}` 到 `q_{1}` 以及 `q_{1}` 到 `q_{2}`。
 
-图 3.1
+**图 3.1** 一个有限状态自动机
 
-一个有限状态自动机
+自动机接受输入字符串的方式如下：它从初始状态开始，沿着弧线字符与字符串第一个字符匹配的转换进行，消耗相应的字符串字符，并到达目标状态。然后它用字符串的第二个字符进行第二次转换，并以这种方式继续，直到它到达某个终止状态且没有剩余字符。图 3.1 中的自动机接受或生成诸如：`ac`、`abc`、`abbc`、`abbbc`、`abbbbbbbbbbbbc` 等字符串。如果自动机未能到达终止状态，要么是因为输入字符串中没有更多字符，要么是因为它被困在非终止状态，它就会拒绝该字符串。
 
-自动机接受输入字符串的方式如下：它从初始状态开始，沿着弧线字符与字符串第一个字符匹配的转换进行，消耗相应的字符串字符，并到达目标状态。然后它用字符串的第二个字符进行第二次转换，并以这种方式继续，直到它到达某个终止状态且没有剩余字符。图 3.1 中的自动机接受或生成诸如：*ac*、*abc*、*abbc*、*abbbc*、*abbbbbbbbbbbbc* 等字符串。如果自动机未能到达终止状态，要么是因为输入字符串中没有更多字符，要么是因为它被困在非终止状态，它就会拒绝该字符串。
+举个例子，让我们看看自动机如何接受字符串 `abbc` 并拒绝 `abbcb`。输入字符串 `abbc` 被送入起始状态 `q_{0}`。字符串的第一个字符与出弧上的字符匹配。自动机消耗字符 `a` 并移动到状态 `q_{1}`。剩余的字符串是 `bbc`。接着，自动机在状态 `q_{1}` 上循环两次并消耗 `bb`。得到的字符串是字符 `c`。最后，自动机消耗 `c` 并到达状态 `q_{2}`，这是一个终态。相反，自动机不接受字符串 `abbcb`。它移动到状态 `q_{0}`、`q_{1}` 和 `q_{2}`，并消耗 `abbc`。剩余的字符串是字母 `b`。由于没有匹配符号的出弧，自动机卡在状态 `q_{2}` 并拒绝该字符串。
 
-
-
-举个例子，让我们看看自动机如何接受字符串 *abbc* 并拒绝 *abbcb*。输入字符串 *abbc* 被送入起始状态 `q_{0}`。字符串的第一个字符与出弧上的字符匹配。自动机消耗字符 *a* 并移动到状态 `q_{1}`。剩余的字符串是 *bbc*。接着，自动机在状态 `q_{1}` 上循环两次并消耗 *bb*。得到的字符串是字符 *c*。最后，自动机消耗 *c* 并到达状态 `q_{2}`，这是一个终态。相反，自动机不接受字符串 *abbcb*。它移动到状态 `q_{0}`、`q_{1}` 和 `q_{2}`，并消耗 *abbc*。剩余的字符串是字母 *b*。由于没有匹配符号的出弧，自动机卡在状态 `q_{2}` 并拒绝该字符串。
-
-自动机可能包含从一个状态到另一个状态的 `\varepsilon`-转移。在这种情况下，自动机在不消耗输入字符串任何字符的情况下进行转移。图 3.2 中的自动机接受字符串 *a*、*ab*、*abb* 等，以及 *ac*、*abc*、*abbc* 等。
+自动机可能包含从一个状态到另一个状态的 `\varepsilon`-转移。在这种情况下，自动机在不消耗输入字符串任何字符的情况下进行转移。图 3.2 中的自动机接受字符串 `a`、`ab`、`abb` 等，以及 `ac`、`abc`、`abbc` 等。
 
 ![](img/116925_3_En_3_Fig2_HTML.png)
 
-一个示意图，显示输入 `q_{0}` 被发送到 `q_{1}`，接收到的输出是 `q_{2}`。循环 *b* 在 `q_{1}` 处形成，通道 *a* 和 *c* 将输入 `q_{0}` 连接到 `q_{1}`，以及将 `q_{1}` 连接到 `q_{2}`。epsilon 通道将 `q_{1}` 连接到 `q_{2}`。
+一个示意图，显示输入 `q_{0}` 被发送到 `q_{1}`，接收到的输出是 `q_{2}`。循环 `b` 在 `q_{1}` 处形成，通道 `a` 和 `c` 将输入 `q_{0}` 连接到 `q_{1}`，以及将 `q_{1}` 连接到 `q_{2}`。`epsilon` 通道将 `q_{1}` 连接到 `q_{2}`。
 
 **图 3.2** 一个带有 `\varepsilon`-转移的有限状态自动机
 
@@ -2160,10 +2271,14 @@ FSA 理论是在计算机科学初期作为抽象计算机器的模型而设计�
 FSA 有一个形式化定义。一个 FSA 由五个部分 `(Q, \varSigma , q_0, F, \delta )` 组成，其中：
 
 1.  `Q` 是一个有限的状态集合。
+
 2.  `\varSigma` 是一个有限的符号或字符集合：输入字母表。
+
 3.  `q_0` 是起始状态，`q_0 \in Q`。
+
 4.  `F` 是终态集合，`F \subseteq Q`。
-5.  `\delta` 是转移函数 `Q \times \varSigma \to Q`，其中 `\delta (q, i)` 返回当自动机处于状态 *q* 并消耗输入符号 *i* 时所移动到的状态。
+
+5.  `\delta` 是转移函数 `Q \times \varSigma \to Q`，其中 `\delta (q, i)` 返回当自动机处于状态 `q` 并消耗输入符号 `i` 时所移动到的状态。
 
 定义图 3.1 中自动机的五元组是 `Q = \left \{ {q_0, q_1, q_2 } \right \}`，`\varSigma = \left \{ {a,b,c} \right \}`，`F = \left \{ {q_2} \right \}`，以及 `\delta = \left \{ {\delta (q_0, a) = q_1, \delta (q_1, b) = q_1, \delta (q_1, c) = q_2} \right \}`。表 3.5 中的状态转移表是 `\delta` 函数的另一种表示形式。
 
@@ -2179,17 +2294,15 @@ FSA 有一个形式化定义。一个 FSA 由五个部分 `(Q, \varSigma , q_0, 
 
 图 3.1 中的自动机被称为确定性（DFSA），因为给定一个状态和一个输入，只有一个可能的目标状态。相反，非确定性自动机（NFSA）具有可以选择的状态：路径不是预先确定的。
 
-图 3.3 展示了一个 NFSA 的例子，它接受字符串 *ab*、*abb*、*abbb*、*abbbb* 等。以 *abb* 作为输入，自动机消耗字母 *a* 到达状态 `q_{1}`。然后，它在两个状态之间有一个选择。自动机可以移动到状态 `q_{2}` 或者停留在状态 `q_{1}`。如果它首先移动到状态 `q_{2}`，将剩下一个字符，自动机将会失败。正确的路径是在 `q_{1}` 上循环，然后移动到 `q_{2}`。`\varepsilon`-转移也会导致自动机具有非确定性，如图 3.2 所示，其中任何到达状态 `q_{1}` 的字符串也可以到达状态 `q_{2}`。
+图 3.3 展示了一个 NFSA 的例子，它接受字符串 `ab`、`abb`、`abbb`、`abbbb` 等。以 `abb` 作为输入，自动机消耗字母 `a` 到达状态 `q_{1}`。然后，它在两个状态之间有一个选择。自动机可以移动到状态 `q_{2}` 或者停留在状态 `q_{1}`。如果它首先移动到状态 `q_{2}`，将剩下一个字符，自动机将会失败。正确的路径是在 `q_{1}` 上循环，然后移动到 `q_{2}`。`\varepsilon`-转移也会导致自动机具有非确定性，如图 3.2 所示，其中任何到达状态 `q_{1}` 的字符串也可以到达状态 `q_{2}`。
 
 ![](img/116925_3_En_3_Fig3_HTML.png)
 
-一个示意图，显示输入 `q_{0}` 被发送到 `q_{1}`，接收到的输出是 `q_{2}`。循环 *b* 在 `q_{1}` 处形成，通道 *a* 和 *b* 将输入 `q_{0}` 连接到 `q_{1}`，以及将 `q_{1}` 连接到 `q_{2}`。
+一个示意图，显示输入 `q_{0}` 被发送到 `q_{1}`，接收到的输出是 `q_{2}`。循环 `b` 在 `q_{1}` 处形成，通道 `a` 和 `b` 将输入 `q_{0}` 连接到 `q_{1}`，以及将 `q_{1}` 连接到 `q_{2}`。
 
 **图 3.3** 一个非确定性自动机
 
-
-
-处理非确定性的一种可能策略是使用回溯。当自动机在两个或多个状态之间进行选择时，它会选择其中一个，并记住做出决定时的状态：选择点。如果随后失败，自动机将回溯到选择点，并选择另一个状态继续。在我们的图 3.3 示例中，如果自动机首先使用字符串 *bb* 移动到状态 `q2`，它将最终进入一个没有出边转换的状态。它将不得不回溯并选择状态 `q1`。
+处理非确定性的一种可能策略是使用回溯。当自动机在两个或多个状态之间进行选择时，它会选择其中一个，并记住做出决定时的状态：选择点。如果随后失败，自动机将回溯到选择点，并选择另一个状态继续。在我们的图 3.3 示例中，如果自动机首先使用字符串 `bb` 移动到状态 `q2`，它将最终进入一个没有出边转换的状态。它将不得不回溯并选择状态 `q1`。
 
 ### 3.2.4 从非确定性自动机构建确定性自动机
 
@@ -2197,25 +2310,23 @@ FSA 有一个形式化定义。一个 FSA 由五个部分 `(Q, \varSigma , q_0, 
 
 该算法从一个非确定性有限状态自动机 (NFSA) `(Q_N, Σ, q_0, F_N, δ_N)` 开始，并构建一个等效的确定性有限状态自动机 (DFSA) `(Q_D, Σ, {q_0}, F_D, δ_D)`，其中：
 
-*   `Q_D` 是 `Q_N` 所有可能状态子集的集合。它被称为幂集。图 3.3 中自动机的状态集是 `Q_N = {q_0, q_1, q_2}`。相应的集合的集合是 `Q_D = {∅, {q_0}, {q_1}, {q_2}, {q_0, q_1}, {q_0, q_2}, {q_1, q_2}, {q_0, q_1, q_2}}`。如果 `Q_N` 有 *n* 个状态，`Q_D` 将有 `2^n` 个状态。通常，这些状态中有许多是不可达的，将被丢弃。
+*   `Q_D` 是 `Q_N` 所有可能状态子集的集合。它被称为幂集。图 3.3 中自动机的状态集是 `Q_N = {q_0, q_1, q_2}`。相应的集合的集合是 `Q_D = {∅, {q_0}, {q_1}, {q_2}, {q_0, q_1}, {q_0, q_2}, {q_1, q_2}, {q_0, q_1, q_2}}`。如果 `Q_N` 有 `n` 个状态，`Q_D` 将有 `2^n` 个状态。通常，这些状态中有许多是不可达的，将被丢弃。
 
 *   `F_D` 是包含 `Q_N` 中至少一个终态的集合的集合。在我们的示例中，`F_D = {{q_2}, {q_0, q_2}, {q_1, q_2}, {q_0, q_1, q_2}}`。
 
-*   对于每个集合 `S ⊂ Q_N` 和每个输入符号 *a*，`δ_D(S, a) = ∪_{s∈S} δ_N(s, a)`。表 3.6 中的状态转换表表示图 3.3 中的自动机。表 3.7 表示其确定化版本。
+*   对于每个集合 `S ⊂ Q_N` 和每个输入符号 `a`，`δ_D(S, a) = ∪_{s∈S} δ_N(s, a)`。表 3.6 中的状态转换表表示图 3.3 中的自动机。表 3.7 表示其确定化版本。
 
-**表 3.6**
-图 3.3 所示非确定性自动机的状态转换表
+**表 3.6** 图 3.3 所示非确定性自动机的状态转换表
 
-| 状态/输入 | a | b |
+| 状态/输入 | `a` | `b` |
 | --- | --- | --- |
 | `q_0` | `q_1` | `∅` |
 | `q_1` | `∅` | `q_1`, `q_2` |
 | `q_2` | `∅` | `∅` |
 
-**表 3.7**
-图 3.3 中确定化自动机的状态转换表
+**表 3.7** 图 3.3 中确定化自动机的状态转换表
 
-| 状态/输入 | a | b |
+| 状态/输入 | `a` | `b` |
 | --- | --- | --- |
 | `∅` | `∅` | `∅` |
 | `{q_0}` | `{q_1}` | `∅` |
@@ -2228,91 +2339,75 @@ FSA 有一个形式化定义。一个 FSA 由五个部分 `(Q, \varSigma , q_0, 
 
 ### 3.2.5 使用有限状态自动机搜索字符串
 
-
-
 在文本中搜索字符串的出现，相当于用自动机识别它们，其中字符串的字符标记了状态转移的序列。然而，该自动机必须跳过文本开头、出现之间以及结尾的块。因此，自动机由一个接受搜索字符串的核心和处理剩余部分的循环组成。再次考虑图 3.1 中的自动机，并修改它以在文本中搜索字符串 `ac`、`abc`、`abbc`、`abbbc` 等。我们添加两个循环：一个在开头，另一个用于返回并重新开始搜索（图 3.4）。
 
 ![](img/116925_3_En_3_Fig4_HTML.png)
 
 输入 `q 0` 发送到 `q 1` 的示意图，接收到的输出是 `q 2`。循环 `b` 在 `q 1` 处形成，通道 `a` 和 `c` 将输入 `q 0` 连接到 `q 1`，以及 `q 1` 连接到 `q 2`。另一个求和循环位于输入 `q 0`。一个通道 `epsilon` 从 `q 2` 形成到 `q 0`。
 
-图 3.4
-
-搜索字符串 `ac`、`abc`、`abbc`、`abbbc` 等。
+**图 3.4** 搜索字符串 `ac`、`abc`、`abbc`、`abbbc` 等。
 
 这样做时，我们构建了一个非确定性有限状态自动机（NFSA），最好将其转换为确定性有限状态自动机（DFSA）。Hopcroft 等人（2007）描述了此类自动机的数学性质以及为给定搜索模式集自动构建自动机的算法。他们特别指出，生成的 DFSA 与相应的 NFSA 具有完全相同的状态数。我们提供一个非正式的解决方案来确定图 3.4 中自动机的转移。
 
-如果输入文本不以 `a` 开头，自动机必须消耗开头的字符并在起始状态上循环，直到找到一个 `a`。图 3.5 通过从状态 0 到状态 1 的标记为 `a` 的出边转移以及其余字符的循环来表示这一点。`$$\varSigma - a$$` 表示除 `a` 外的有限符号集。从状态 1 开始，如果文本继续是 `b` 或 `c`，自动机将继续。如果是 `a`，则前面的 `a` 不是字符串的开头，但仍有机会，因为它可以重新开始。这对应于状态 1 上的第二个循环。否则，如果下一个字符属于集合 `$$\varSigma - \{a,b,c\}$$`，自动机将返回到状态 0。如果自动机到达状态 2，则成功识别字符串。然后它返回到状态 0 并重新开始搜索，除非下一个字符是 `a`，在这种情况下它可以直接转到状态 1。
+如果输入文本不以 `a` 开头，自动机必须消耗开头的字符并在起始状态上循环，直到找到一个 `a`。图 3.5 通过从状态 0 到状态 1 的标记为 `a` 的出边转移以及其余字符的循环来表示这一点。`\varSigma - a` 表示除 `a` 外的有限符号集。从状态 1 开始，如果文本继续是 `b` 或 `c`，自动机将继续。如果是 `a`，则前面的 `a` 不是字符串的开头，但仍有机会，因为它可以重新开始。这对应于状态 1 上的第二个循环。否则，如果下一个字符属于集合 `\varSigma - \{a,b,c\}`，自动机将返回到状态 0。如果自动机到达状态 2，则成功识别字符串。然后它返回到状态 0 并重新开始搜索，除非下一个字符是 `a`，在这种情况下它可以直接转到状态 1。
 
 ![](img/116925_3_En_3_Fig5_HTML.png)
 
 输入 `q 0` 发送到 `q 1` 的示意图，接收到的输出是 `q 2`。循环 `a` 和 `b` 在 `q 1` 处形成，通道 `a` 和 `c` 将输入 `q 0` 连接到 `q 1`，以及 `q 1` 连接到 `q 2`。另一个求和减去 `a` 的循环位于输入 `q 0`。
 
-图 3.5
-
-用于在文本中搜索字符串 `ac`、`abc`、`abbc`、`abbbc` 等的自动机
+**图 3.5** 用于在文本中搜索字符串 `ac`、`abc`、`abbc`、`abbbc` 等的自动机
 
 ### 3.2.6 有限状态自动机上的操作
 
 有限状态自动机（FSA）可以使用一组操作进行组合。最有用的是并集、连接和闭包。
 
-两个自动机 `A` 和 `B` 的并集或和接受或生成 `A` 的所有字符串和 `B` 的所有字符串。它表示为 `$$A \cup B$$`。我们通过添加一个新的初始状态来获得它，该状态使用 `$$\varepsilon $$`-转移（图 3.7）链接到 `A` 和 `B` 的初始状态（图 3.6）。
+两个自动机 `A` 和 `B` 的并集或和接受或生成 `A` 的所有字符串和 `B` 的所有字符串。它表示为 `A \cup B`。我们通过添加一个新的初始状态来获得它，该状态使用 `\varepsilon`-转移（图 3.7）链接到 `A` 和 `B` 的初始状态（图 3.6）。
 
 ![](img/116925_3_En_3_Fig6_HTML.png)
 
 输入 `q 0` 发送到 `q 1` 的示意图，接收到的输出是 `q 2` 和 `q 3`。循环 `b` 在 `q 1` 处形成，通道 `a`、`b` 和 `c` 将输入 `q 0` 连接到 `q 1`，以及 `q 1` 连接到 `q 2` 和 `q 3`。
 
-图 3.6
-
-自动机 `A`（*左*）和 `B`（*右*）
+**图 3.6** 自动机 `A`（*左*）和 `B`（*右*）
 
 ![](img/116925_3_En_3_Fig7_HTML.png)
 
 输入 `q dash 0` 发送到 `q 0` 的示意图，接收到的输出是 `q 2` 和 `q 3`。循环 `b` 在 `q 1` 处形成，通道 `a`、`b` 和 `c` 将输入 `q 0` 连接到 `q 1`，以及 `q 1` 连接到 `q 2` 和 `q 3`。`epsilon` 通道连接 `q dash 0` 以形成 `q 0`。
 
-图 3.7
+**图 3.7** 两个自动机的并集：`A \cup B`
 
-两个自动机的并集：`$$A \cup B$$`
-
-`A` 和 `B` 的连接或乘积接受所有由两个字符串连接而成的字符串，其中第一个字符串被 `A` 接受，第二个字符串被 `B` 接受。它表示为 `$$A.B$$`。我们通过使用 `$$\varepsilon $$`-转移（图 3.8）将 `A` 的所有最终状态连接到 `B` 的初始状态来获得结果自动机。
+`A` 和 `B` 的连接或乘积接受所有由两个字符串连接而成的字符串，其中第一个字符串被 `A` 接受，第二个字符串被 `B` 接受。它表示为 `A.B`。我们通过使用 `\varepsilon`-转移（图 3.8）将 `A` 的所有最终状态连接到 `B` 的初始状态来获得结果自动机。
 
 ![](img/116925_3_En_3_Fig8_HTML.png)
 
 输入 `q 0` 的示意图，接收到的输出是 `q 2`。循环 `b` 在 `q 1` 处形成，通道 `a`、`b`、`c` 和 `epsilon` 将输入 `q 0` 连接到 `q 1`，以及 `q 1` 连接到 `q 2` 和 `q 3`。`epsilon` 通道连接 `q 2` 和 `q 3` 到 `q 0`。
 
-图 3.8
+**图 3.8** 两个自动机的连接：`A.B`
 
-两个自动机的连接：`$$A.B$$`
-
-自动机 `A` 的迭代或 Kleene 闭包接受其任意数量字符串的连接以及空字符串。它表示为 `$$A^\ast $$`，其中 `$$A^\ast = \{\varepsilon \} \cup A \cup A.A \cup A.A.A \cup A.A.A.A \cup \ldots .$$` 我们通过使用 `$$\varepsilon $$`-转移将 `A` 的最终状态链接到其初始状态并添加一个新的初始状态来获得结果自动机，如图 3.9 所示。新的初始状态使我们能够获得空字符串。
+自动机 `A` 的迭代或 Kleene 闭包接受其任意数量字符串的连接以及空字符串。它表示为 `A^\ast`，其中 `A^\ast = \{\varepsilon \} \cup A \cup A.A \cup A.A.A \cup A.A.A.A \cup \ldots .` 我们通过使用 `\varepsilon`-转移将 `A` 的最终状态链接到其初始状态并添加一个新的初始状态来获得结果自动机，如图 3.9 所示。新的初始状态使我们能够获得空字符串。
 
 ![](img/116925_3_En_3_Fig9_HTML.png)
 
 输入 `q 0` 的示意图，接收到的输出是 `q 2` 和 `q 3`。循环 `b` 在 `q 1` 处形成，通道 `epsilon` 将输入 `q 0` 连接到 `q 2` 和 `q 3`。
 
-图 3.9
+**图 3.9** `A` 的闭包
 
-`A` 的闭包
-
-符号 `$$\varSigma ^\ast $$` 表示从字母表 `$$\varSigma $$` 生成的所有可能字符串的无限集合。其他重要的操作有：
-
-*   两个自动机 `$$A \cap B$$` 的交集，接受所有同时被 `A` 和 `B` 接受的字符串。如果 `$$A = (\varSigma , Q_1, q_1, F_1, \delta _1)$$` 且 `$$B = (\varSigma , Q_2, q_2, F_2, \delta _2)$$`，则结果自动机由状态的笛卡尔积 `$$\left(\varSigma , Q_1 \times Q_2, \left \langle {q_1, q_2} \right \rangle , F_1 \times F_2, \delta _3\right)$$` 得到，其转移函数为 `$$\delta _3(\left \langle {s_1, s_2}\right \rangle , i) = \lbrace \left \langle {t_1, t_2} \right \rangle \mid t_1 \in \delta _1(s_1, i) \wedge t_2 \in \delta _2(s_2, i)\rbrace $$`。
-
-*   两个自动机 `$$A - B$$` 的差集，接受所有被 `A` 接受但不被 `B` 接受的字符串。
+符号 `\varSigma ^\ast` 表示从字母表 `\varSigma` 生成的所有可能字符串的无限集合。其他重要的操作有：
 
 
 
-*   自动机 `A` 在 `Σ*` 中的补集，它接受所有不被 `A` 接受的字符串。它被记为 `Ā`，其中 `Ā = Σ* - A`。
+两个自动机 `A ∩ B` 的交集，接受所有同时被 `A` 和 `B` 接受的字符串。如果 `A = (Σ, Q1, q1, F1, δ1)` 且 `B = (Σ, Q2, q2, F2, δ2)`，则结果自动机由状态的笛卡尔积 `(Σ, Q1 × Q2, ⟨q1, q2⟩, F1 × F2, δ3)` 得到，其转移函数为 `δ3(⟨s1, s2⟩, i) = {⟨t1, t2⟩ | t1 ∈ δ1(s1, i) ∧ t2 ∈ δ2(s2, i)}`。
 
-*   自动机 `A` 的反转，它接受所有被 `A` 接受的字符串的反转。
+两个自动机 `A - B` 的差集，接受所有被 `A` 接受但不被 `B` 接受的字符串。
+
+自动机 `A` 在 `Σ*` 中的补集，它接受所有不被 `A` 接受的字符串。它被记为 `Ā`，其中 `Ā = Σ* - A`。
+
+自动机 `A` 的反转，它接受所有被 `A` 接受的字符串的反转。
 
 当两个自动机接受或生成完全相同的字符串集合时，它们被称为等价。有用的等价变换可以优化计算速度或内存需求。它们包括：
 
-*   `ε`-消除，它将一个初始自动机转换为一个没有 `ε`-转移的等价自动机；
-
-*   确定化，它将一个非确定性自动机转换为一个确定性自动机；
-
-*   最小化，它在等价的自动机中确定状态数最少的那个。
+- `ε`-消除，它将一个初始自动机转换为一个没有 `ε`-转移的等价自动机；
+- 确定化，它将一个非确定性自动机转换为一个确定性自动机；
+- 最小化，它在等价的自动机中确定状态数最少的那个。
 
 优化算法超出了本书的范围。Hopcroft 等人（2007）以及 Roche 和 Schabes（1997）对此进行了详细描述。
 
@@ -2322,9 +2417,7 @@ FSA 有一个形式化定义。一个 FSA 由五个部分 `(Q, \varSigma , q_0, 
 
 正则表达式由字面字符（即普通文本字符，如 `abc`）和元字符（如具有特殊含义的 `*`）组成。正则表达式的最简单形式是字面字符序列：字母、数字、空格或标点符号。正则表达式 `regular` 和 `Prolog` 分别匹配文本中包含的字符串 *regular* 或 *Prolog*。表 3.8 展示了使用字面字符进行模式匹配的示例。正则表达式区分大小写，并根据所使用的正则表达式语言，匹配字符串的第一个实例或其在文本中的所有实例。
 
-表 3.8
-
-简单模式和匹配结果示例
+**表 3.8 简单模式和匹配结果示例**
 
 | 模式 | 字符串 |
 | --- | --- |
@@ -2364,9 +2457,7 @@ grep 'ab*c' myFile1 myFile2
 
 一个包含 3 列的表格列出了 6 个元字符、它们的描述和示例。这些元字符是星号、问号、加号、左花括号 n 右花括号、左花括号 n 逗号右花括号以及左花括号 n 和 m 右花括号。
 
-图 3.10
-
-重复元字符（量词）
+**图 3.10 重复元字符（量词）**
 
 ### 3.3.2 点元字符
 
@@ -2390,16 +2481,14 @@ grep 'ab*c' myFile1 myFile2
 
 图 3.10 中重复元字符的描述有时会使字符串匹配产生歧义，例如字符串 `aabbc` 和正则表达式 `a+b*`，它可能有六种可能的匹配：*a*、*aa*、*ab*、*aab*、*abb* 和 *aabb*。事实上，匹配算法使用两条所有正则表达式语言通用的规则：
 
-1.  它们在字符串中尽早匹配。
-2.  它们匹配尽可能多的字符。
+1. 它们在字符串中尽早匹配。
+2. 它们匹配尽可能多的字符。
 
 因此，`a+b*` 匹配 *aabb*，这是最长的可能匹配。重复元字符的匹配策略被称为贪婪的。
 
 在某些情况下，贪婪策略并不合适。为了显示句子
 
 > They match **as early** and **as many** characters as they can.
-
-
 
 在一个网页中，如果有两个短语被设置为粗体，我们需要在源文件中插入特定的标签。使用网页语言 HTML，这个句子可能会被标注为
 
@@ -2421,9 +2510,7 @@ grep 'ab*c' myFile1 myFile2
 
 一个可能的解决方案是修改重复元字符的行为，使其变为“惰性”的。这样它们就会尽可能少地消耗字符。我们通过在重复元字符后附加一个问号来创建其惰性变体（表 3.9）。正则表达式
 
-表 3.9
-
-惰性元字符
+**表 3.9 惰性元字符**
 
 ![](img/116925_3_En_3_Figaab_HTML.png)
 
@@ -2444,22 +2531,17 @@ grep 'ab*c' myFile1 myFile2
 字符类对于搜索有拼写差异的模式很有用，例如 `[Cc]omputer [Ss]cience`，它匹配四个不同的字符串：
 
 > Computer Science
-
 > Computer science
-
 > computer Science
-
 > computer science
 
 #### 否定字符类
 
 我们可以使用脱字符 `^` 作为方括号内的第一个符号来定义字符类的补集，即不属于该类的集合字符。例如：
 
-*   表达式 `[^a]` 表示任何不是 *a* 的字符；
-
-*   `[⁰¹²³⁴⁵⁶⁷⁸⁹]` 表示任何不是数字的字符；
-
-*   `[^ABCD]+` 表示任何不包含 *A*、*B*、*C* 或 *D* 的字符串。
+- 表达式 `[^a]` 表示任何不是 *a* 的字符；
+- `[⁰¹²³⁴⁵⁶⁷⁸⁹]` 表示任何不是数字的字符；
+- `[^ABCD]+` 表示任何不包含 *A*、*B*、*C* 或 *D* 的字符串。
 
 这类类也称为否定字符类。
 
@@ -2467,9 +2549,8 @@ grep 'ab*c' myFile1 myFile2
 
 在方括号内，我们还可以使用连字符 `-` 指定范围。例如：
 
-*   表达式 `[1-4]` 表示数字 *1*、*2*、*3* 或 *4* 中的任意一个，而 `a[1-4]b` 匹配 *a1b*、*a2b*、*a3c* 和 *a4b*。
-
-*   表达式 `[a-zàâäæçéèêëîïôöœßùûüÿ]` 匹配法语和德语中任何带变音符号或不带变音符号的小写字母。
+- 表达式 `[1-4]` 表示数字 *1*、*2*、*3* 或 *4* 中的任意一个，而 `a[1-4]b` 匹配 *a1b*、*a2b*、*a3c* 和 *a4b*。
+- 表达式 `[a-zàâäæçéèêëîïôöœßùûüÿ]` 匹配法语和德语中任何带变音符号或不带变音符号的小写字母。
 
 #### 元字符
 
@@ -2481,9 +2562,7 @@ grep 'ab*c' myFile1 myFile2
 
 大多数正则表达式变体（Perl、Java、POSIX）都有预定义的类。表 3.10 列出了你在 Python 程序中可能遇到的一些。有些类被所有正则表达式变体采用，而有些则更具体。它们的定义也可能不同。例如，`\w+` 在 Python 中会匹配带变音符号的字母，但在 Perl 或 Java 中则不会。如有疑问，请参考相应文档。
 
-表 3.10
-
-一些预定义字符类及其在 Perl 中的定义，引自 Wall 等人 (2000)。这些类在 Python 的正则表达式模块中也可用。但请注意，`\w` 类的内容在 Python 中不同，因为它包含带变音符号的字符。始终优先使用带有 `\p{...}` 表示法的 Unicode 类，我们将在第 4 章 *编码与标注方案* 中介绍。
+**表 3.10 一些预定义字符类及其在 Perl 中的定义，引自 Wall 等人 (2000)。** 这些类在 Python 的正则表达式模块中也可用。但请注意，`\w` 类的内容在 Python 中不同，因为它包含带变音符号的字符。始终优先使用带有 `\p{...}` 表示法的 Unicode 类，我们将在第 4 章 *编码与标注方案* 中介绍。
 
 ![](img/116925_3_En_3_Figaab_HTML.png)
 
@@ -2507,19 +2586,15 @@ egrep '^[aeiou]+$' file
 
 类似地，在 Python 中，锚点 `\b` 匹配单词边界。表达式 `\bace` 匹配 *aces* 和 *acetylene*，但不匹配 *place*。相反，`ace\b` 匹配 *place*，但不匹配 *aces* 或 *acetylene*。表达式 `\bact\b` 精确匹配单词 *act*，而不匹配 *react* 或 *acted*。表 3.11 总结了锚点和一些不可打印字符。
 
-表 3.11
-
-Python 中匹配不可打印字符的一些元字符
+**表 3.11 Python 中匹配不可打印字符的一些元字符**
 
 ![](img/116925_3_En_3_Figaac_HTML.png)
 
 一个表格列出了 3 个元字符、它们的描述及其等价物。这些符号分别是脱字符、美元符号和右斜杠 b，分别匹配字符串的开始、字符串的结束和单词边界。
 
-从表 3.11 和 2.​1 中，你可能已经注意到元字符 `\b` 有两种不同的含义：在正则表达式中表示单词边界，或在 Python 字符串中表示退格符。事实上，它的解释取决于上下文：在字符类中它是退格符；否则，它匹配单词边界。
+从表 3.11 和 2.1 中，你可能已经注意到元字符 `\b` 有两种不同的含义：在正则表达式中表示单词边界，或在 Python 字符串中表示退格符。事实上，它的解释取决于上下文：在字符类中它是退格符；否则，它匹配单词边界。
 
 ### 3.3.7 并集与布尔运算符
-
-
 
 我们回顾了编写正则表达式的基本构造。一个强大的特性是，我们还可以像处理自动机一样，使用运算符组合表达式。用数学术语来说，我们称它们定义了一个代数。用一个更简单的类比来说，这意味着我们可以像处理算术表达式一样排列正则表达式。例如，这意味着重复元字符 `*` 或 `+` 不仅可以应用于前一个字符，还可以应用于前一个正则表达式。这极大地简化了复杂表达式的设计，使其非常灵活。
 
@@ -2535,9 +2610,11 @@ Python 中匹配不可打印字符的一些元字符
 
 三种主要运算符并集、连接和闭包的优先级顺序如下：
 
-1.  闭包和其他重复运算符（最高）；
-2.  连接、行和单词边界；
-3.  并集（最低）。
+1. 闭包和其他重复运算符（最高）；
+2. 连接、行和单词边界；
+3. 并集（最低）。
+
+
 
 这意味着 `abc*` 描述集合 `ab`、`abc`、`abcc`、`abccc` 等。要重复模式 `abc`，我们需要括号；表达式 `(abc)*` 对应于 `abc`、`abcabc`、`abcabcabc` 等。
 
@@ -2623,8 +2700,6 @@ for line in sys.stdin:
 *   不区分大小写：`i`。指令 `m/pattern/i` 在目标字符串中搜索模式，无论其大小写。在 Python 中，这对应于标志：`re.I`。
 *   多行：`m`（Python 中为 `re.M`）。默认情况下，锚点 `^` 和 `$` 匹配输入字符串的开始和结束。指令 `m/pattern/m` 将输入字符串视为由换行符分隔的多行，其中锚点 `^` 和 `$` 匹配字符串中任何行的开始和结束。
 *   单行：`s`（Python 中为 `re.S`）。通常，点符号 `.` 不匹配换行符。`s` 修饰符使指令 `m/pattern/s` 中的点匹配任何字符，包括换行符。
-
-
 
 修饰符可以按任意顺序组合，例如 `m/pattern/im` 或 `m/pattern/sm`，其中模式中的点号匹配任意字符，锚点 `^` 和 `$` 分别匹配换行符之后和之前的位置。
 
@@ -2792,7 +2867,6 @@ re.sub(r'\$ *([0-9]+)\.?([0-9]*)',
 我们在第 3.4.1 节中看到 `search()` 操作的结果是匹配对象。我们使用它们的 `group()` 方法返回匹配的组，其中：
 
 *   `match_object.group()` 或 `match_object.group(0)` 返回整个匹配；
-
 *   `match_object.group(n)` 返回第 n 个带括号的子组。
 
 此外，`match_object.groups()` 返回一个包含所有组的元组，`match_object.string` 实例变量包含输入字符串。
@@ -2813,15 +2887,21 @@ match_object.end([group])
 
 其中 `[group]` 是组号，`0` 或无参数表示整个匹配的子字符串。我们可以将它们与切片一起使用，以提取匹配模式之前和之后的字符串，如本程序所示：
 
-
-
+```python
 odyssey_opening = """Tell me, O muse, of that ingenious hero who travelled far and wide after he had sacked the famous town of Troy.""".strip()
+
 match = re.search(r',.*,', odyssey_opening, re.S)
+
 odyssey_opening[0:match.start()]             # 'Tell me'
+
 odyssey_opening[match.start():match.end()]   # ', O muse,'
+
 odyssey_opening[match.end():]                # 'of that ingenious hero who travelled far and wide after he had sacked the famous town of Troy.'
+```
 
 ### 3.4.11 可参数化的正则表达式
+
+
 
 我们经常需要根据参数来创建正则表达式，就像第 3.4.2 节中的 `minigrep` 程序那样。这对应于一个返回正则表达式的函数。对于 `minigrep`，该函数很简单，因为它直接使用了模式。让我们看一个更复杂的例子，该模式匹配一个字符串，其左右两侧各有特定数量的字符：
 
@@ -2979,17 +3059,17 @@ drive a spear into Hector, but Hector was so
 
 为了显示这两行，我们需要一种特殊类型的匹配，称为**前瞻**，它告诉正则表达式匹配右侧的 `width` 个字符，但不推进结束索引。这种前瞻匹配由 `(?=...)` 结构表示。
 
-
-
 我们需要的正则表达式是：`(.{0,20}Hector(?=.{0,20}))`。然而，反向引用无法捕获前瞻部分，我们需要通过在该结构内部用括号将其包围来创建一个特定的捕获组以访问它：`.{0,20}Hector(?=(.{0,20}))`。
 
 左侧部分，对应于匹配对象，存储在 `group(0)` 中，而右侧部分，即前瞻部分，存储在 `group(1)` 中。
 
 类似地，如果我们想提取左侧上下文，我们需要一个后顾断言，其语法为：`(?<=...)`。最终，这得到正则表达式：`la_pattern = '(?<=(.{0,20}))Hector(?=(.{0,20}))'`，并运行循环：
+
 ```python
 for match in re.finditer(la_pattern, lookahead_text):
     print(match.group(1), match.group(0), match.group(2))
 ```
+
 我们现在得到两行：`drive a spear into  Hector , but Hector was soar into Hector, but  Hector  was so skilful that`
 
 ## 3.7 近似字符串匹配
@@ -3017,13 +3097,21 @@ Kernighan 等人（1990）用拼写错误的单词 `acress` 及其可能的更�
 拼写错误（typos）和更正。字符串相差一个操作。*更正*是源，*拼写错误*是目标。除非另有说明，其他操作只是复制。根据 Kernighan 等人（1990）
 
 | 拼写错误（目标） | 更正（源） | 源 | 目标 | 位置 | 操作 |
+
 | --- | --- | --- | --- | --- | --- |
+
 | acress | actress | – | t | 2 | 删除 |
+
 | acress | cress | a | – | 0 | 插入 |
+
 | acress | caress | ac | ca | 0 | 转置 |
+
 | acress | access | r | c | 2 | 替换 |
+
 | acress | across | e | o | 3 | 替换 |
+
 | acress | acres | s | – | 4 | 插入 |
+
 | acress | acres | s | – | 5 | 插入 |
 
 ### 3.7.2 用于拼写检查的编辑操作
@@ -3056,6 +3144,7 @@ def edits1(word):
 那么，我们如何从完整的编辑集合中提取可接受的单词呢？在他的程序中，Norvig（2007）使用了一个包含 100 万个单词的语料库来构建词汇表（有关执行此操作的程序，请参见第 9.​4.​2 节）；候选词在此词典中查找以找到可能的更正。当有多个有效候选词时，Norvig（2007）根据他在语料库中观察到的频率对它们进行排序。
 
 对于 `acress`，编辑操作产生以下五个可能的更正，其中数字是语料库中的单词频率：
+
 ```python
 {'caress': 4, 'across': 223, 'access': 57, 'acres': 37, 'actress': 8}
 ```
@@ -3068,23 +3157,23 @@ def edits1(word):
 
 与编辑操作互补，编辑距离衡量字符串之间的相似性。它们为每个编辑操作分配一个成本，通常复制为 0，删除和插入为 1。替换和转置都对应于一次插入和一次删除。我们可以由此推断出它们各自的成本为 2。编辑距离表示源字符串与目标字符串的距离：距离越低，字符串越接近。
 
-
-
 给定一组编辑操作，最小编辑距离是指将源字符串转换为目标字符串所需成本最小的操作序列。若将操作限制为复制/替换、插入和删除，我们可以用一个表格来表示编辑操作，其中表格中某个位置的距离值由已计算的相邻位置距离推导得出。其公式表达如下：
 
 ![编辑距离公式](img/116925_3_En_3_Chapter_TeX_Equa.png)
 
-第一行和第一列的边界条件对应一系列删除和插入操作。它们定义为 `edit_distance(i, 0) = i` 和 `edit_distance(0, j) = j`。
 
-我们通过从字符串起始位置（左下角）开始遍历表格来计算单元格的值，并向上和向右推进，从已知值的单元格填充相邻单元格。图 3.11 中的箭头表示三种编辑操作，表 3.13 展示了将 *language* 转换为 *lineage* 的距离。最小编辑距离的值为 5，显示在表格的右上角。
+
+第一行和第一列的边界条件对应一系列删除和插入操作。它们定义为`edit_distance(i, 0) = i`和`edit_distance(0, j) = j`。
+
+我们通过从字符串起始位置（左下角）开始遍历表格来计算单元格的值，并向上和向右推进，从已知值的单元格填充相邻单元格。图 3.11 中的箭头表示三种编辑操作，表 3.13 展示了将*language*转换为*lineage*的距离。最小编辑距离的值为 5，显示在表格的右上角。
 
 ![编辑操作示意图](img/116925_3_En_3_Fig11_HTML.png)
 
-示意图：(i, j-1) 插入到坐标 (i, j)；(i-1, j-1) 替换到坐标 (i, j)；(i-1, j) 删除形成坐标 (i, j)。
+示意图：`(i, j-1)`插入到坐标`(i, j)`；`(i-1, j-1)`替换到坐标`(i, j)`；`(i-1, j)`删除形成坐标`(i, j)`。
 
 **图 3.11** 编辑操作
 
-**表 3.13** *language* 与 *lineage* 之间的距离。最终距离由表格右上角的粗体值给出：5
+**表 3.13** *language*与*lineage*之间的距离。最终距离由表格右上角的粗体值给出：5
 
 | e | 7 | 6 | 5 | 6 | 5 | 6 | 7 | 6 | **5** |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -3101,7 +3190,7 @@ def edits1(word):
 
 ### 3.7.4 在 Python 中计算最小编辑距离
 
-要在 Python 中实现最小编辑距离，我们使用 `len()` 计算源字符串和目标字符串的长度，将表格创建为列表的列表，初始化第一行和第一列，并使用编辑距离方程填充表格：
+要在 Python 中实现最小编辑距离，我们使用`len()`计算源字符串和目标字符串的长度，将表格创建为列表的列表，初始化第一行和第一列，并使用编辑距离方程填充表格：
 
 ```python
 [source, target] = ('language', 'lineage')
@@ -3138,21 +3227,19 @@ print('Minimum distance: ', table[length_s - 1][length_t - 1])
 
 ![对齐示意图](img/116925_3_En_3_Fig12_HTML.png)
 
-一个包含和不包含空位符号的对齐表格。第一和第三个对齐在没有空位符号的情况下将 language 读作 lineage。第一和第三个对齐在有空位符号的情况下将 language 读作 line epsilon age。
+一个包含和不包含空位符号的对齐表格。第一和第三个对齐在没有空位符号的情况下将*language*读作*lineage*。第一和第三个对齐在有空位符号的情况下将*language*读作*line epsilon age*。
 
-**图 3.12** *lineage* 与 *language* 的对齐。该图包含两种可能的表示方式。在*上行*中，源字符串中的删除以斜体表示，目标字符串中的插入也以斜体表示。*下行*显示了一个同步对齐，其中源字符串的删除和目标字符串的插入都与空位符号（空符号）对齐。
+**图 3.12** *lineage*与*language*的对齐。该图包含两种可能的表示方式。在*上行*中，源字符串中的删除以斜体表示，目标字符串中的插入也以斜体表示。*下行*显示了一个同步对齐，其中源字符串的删除和目标字符串的插入都与空位符号（空符号）对齐。
 
-一种常用的技术是考虑表 3.13 中的每个单元格，并存储所有使我们能够填充它的相邻单元格的坐标。例如，程序填充了坐标为 `(8, 7)` 的最后一个单元格，其值为 5（`table[8][7]`），使用了单元格 `(7, 6)` 的内容。存储可以是一个并行表格，其中每个单元格包含紧邻前一个位置的坐标（回溯指针）。从最后一个单元格向下遍历到左下角单元格 `(0, 0)`，我们从相邻单元格到相邻单元格遍历表格以恢复所有对齐。此程序留作练习。
+一种常用的技术是考虑表 3.13 中的每个单元格，并存储所有使我们能够填充它的相邻单元格的坐标。例如，程序填充了坐标为`(8, 7)`的最后一个单元格，其值为 5（`table[8][7]`），使用了单元格`(7, 6)`的内容。存储可以是一个并行表格，其中每个单元格包含紧邻前一个位置的坐标（回溯指针）。从最后一个单元格向下遍历到左下角单元格`(0, 0)`，我们从相邻单元格到相邻单元格遍历表格以恢复所有对齐。此程序留作练习。
 
 ## 3.8 延伸阅读
 
-现在语料库很容易获取。诸如语言数据联盟、ELRA 或大规模 Common Crawl 等组织收集并分发多种语言的文本。尽管未被广泛引用，但 Busa（1974，1996）是第一个大型计算机化语料库 *Index Thomisticus* 的作者，这是圣托马斯·阿奎那著作的完整版本。该语料库完全进行了词元化，可在线获取。^(¹¹)FranText 也是一个著名的早期语料库，包含超过 1 亿个单词。它帮助编写了 *Trésor de la langue française*（Imbs 和 Quemada，1971–1994），一部全面的法语词典。其他早期语料库包括 Bank of English，它为 *Collins COBUILD Dictionary*（Sinclair 1987）做出了贡献。
+现在语料库很容易获取。诸如语言数据联盟、ELRA 或大规模 Common Crawl 等组织收集并分发多种语言的文本。尽管未被广泛引用，但 Busa（1974，1996）是第一个大型计算机化语料库*Index Thomisticus*的作者，这是圣托马斯·阿奎那著作的完整版本。该语料库完全进行了词元化，可在线获取。^(¹¹)FranText 也是一个著名的早期语料库，包含超过 1 亿个单词。它帮助编写了*Trésor de la langue française*（Imbs 和 Quemada，1971–1994），一部全面的法语词典。其他早期语料库包括 Bank of English，它为*Collins COBUILD Dictionary*（Sinclair 1987）做出了贡献。
 
 语料库索引在当今的作用远不止词典编纂。谷歌、必应和其他网络搜索引擎可以被视为现代的语料库索引工具，因为它们返回文档中引用短语或单词的一小段——摘要。十三世纪创建第一批语料库索引的多明我修会修士们肯定没有预见到他们的智慧结晶的未来以及它每天将带来的数十亿次搜索。关于早期圣经语料库索引的历史，请参阅 Rouse 和 Rouse（1974）。
 
-本章的代码示例使我们能够在语料库中搜索字符串和模式。对于大量文本，更现实的应用程序会首先索引所有单词，然后用户才能搜索它们。我们将在第 9 章 *统计与索引单词* 中看到这种技术。
-
-
+本章的代码示例使我们能够在语料库中搜索字符串和模式。对于大量文本，更现实的应用程序会首先索引所有单词，然后用户才能搜索它们。我们将在第 9 章*统计与索引单词*中看到这种技术。
 
 文本与语料库分析是当前研究的一个活跃领域。凯丁（1897）和埃斯图普（1912），后者被彼得鲁舍维奇（1973）引用，是二十世纪之交该领域的先驱，当时他们使用语料库对速记法的字母和单词频率进行了系统研究。矛盾的是，计算机科学家进行的自然语言处理在很大程度上忽略了语料库，直到 1990 年代，他们才重新发现了人文学科中常规使用的技术。简史可参见赞波利（2003）和布萨（2009）。
 
@@ -3206,39 +3293,25 @@ ASCII 字符集排列在一个由 6 行 16 列组成的表格中。我们通过�
 
 |   | 0 | 1 | 2 | 4 | 3 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-
-
-
-
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-| 32 |   | ! | " | # | $ | % | & | ' | ( | ) | * | + | , | - | . | / |
-
-| 48 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | : | ; | < |   | > | ? |
-
+| 32 |   | ! | " | # | $ | % | & | ' | ( | ) | * | + | , | - | . | / |
+| 48 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | : | ; | < |   | > | ? |
 | 64 | @ | A | B | C | D | E | F | G | H | I | J | K | L | M | N | O |
-
 | 80 | P | Q | R | S | T | U | V | W | X | Y | Z |  | ![差集) | ] | ˆ | _ |
-
 | 96 | ` | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o |
+| 112 | p | q | r | s | t | u | v | w | x | y | z | { | &#124; | } | ˜ |   |
 
-| 112 | p | q | r | s | t | u | v | w | x | y | z | { | &#124; | } | ˜ |   |
-
-ASCII 最初是为英语创建的。它无法处理其他带有重音字母的欧洲语言，例如 *é*、*à*，或其他变音符号如 *ø* 和 *ä*，更不用说不使用拉丁字母的语言了。表 4.2 显示了法语和德语中被 ASCII 忽略的字符。大多数计算机过去使用八位字节（八个比特的字）来表示字符，ASCII 利用第八个未使用的位扩展到了 [128..255] 的值范围（![$$2^{8}$$](img/116925_3_En_4_Chapter_TeX_IEq4.png) = 256）。不幸的是，这些扩展没有标准化，并且依赖于操作系统。例如，同一个字符 *ê* 在 Windows、Macintosh 和 Unix 操作系统中可能有不同的编码。
+ASCII 最初是为英语创建的。它无法处理其他带有重音字母的欧洲语言，例如*é*、*à*，或其他变音符号如*ø*和*ä*，更不用说不使用拉丁字母的语言了。表 4.2 显示了法语和德语中被 ASCII 忽略的字符。大多数计算机过去使用八位字节（八个比特的字）来表示字符，ASCII 利用第八个未使用的位扩展到了 [128..255] 的值范围（![$$2^{8}$$](img/116925_3_En_4_Chapter_TeX_IEq4.png) = 256）。不幸的是，这些扩展没有标准化，并且依赖于操作系统。例如，同一个字符*ê*在 Windows、Macintosh 和 Unix 操作系统中可能有不同的编码。
 
 表 4.2
 
 法语和德语特有的字符
 
-|   | 法语 | 德语 |
-
+|   | 法语 | 德语 |
 | --- | --- | --- |
-
 | 小写 | à â æ ç é è ê ë î ï ô œ ù û ü ÿ | ä ö ü ß |
-
 | 大写 | À Â Æ Ç É È Ê Ë Î Ï Ô Œ Ù Û Ü Ÿ | Ä Ö Ü |
 
-ISO Latin 1 字符集（ISO-8859-1）是一个试图统一西欧字符编码的标准（表 4.3）。不幸的是，Latin 1 设计不佳，遗漏了诸如法语 *Œ*、*œ*、德语引号 „ 或荷兰语 *ĳ*、*Ĳ* 等字符。Windows 和 macOS 等操作系统使用了它的变体，并不得不补充缺失的字符。后来，ISO Latin 9（ISO-8859-15）更新了 Latin 1（表 4.4）。它恢复了被遗忘的法语和芬兰语字符，并添加了欧元货币符号 €。
+ISO Latin 1 字符集（ISO-8859-1）是一个试图统一西欧字符编码的标准（表 4.3）。不幸的是，Latin 1 设计不佳，遗漏了诸如法语*Œ*、*œ*、德语引号„或荷兰语*ĳ*、*Ĳ*等字符。Windows 和 macOS 等操作系统使用了它的变体，并不得不补充缺失的字符。后来，ISO Latin 9（ISO-8859-15）更新了 Latin 1（表 4.4）。它恢复了被遗忘的法语和芬兰语字符，并添加了欧元货币符号€。
 
 表 4.3
 
@@ -3250,7 +3323,7 @@ ISO Latin 1 字符集（ISO-8859-1），涵盖大多数西欧语言的字符
 
 表 4.4
 
-ISO Latin 9 字符集（ISO-8859-15），用字符 œ、Œ、š、Š、ž、Ž、Ÿ 和 € 替换了 Latin 1 中的稀有符号。该表仅显示与 Latin 1 不同的行
+ISO Latin 9 字符集（ISO-8859-15），用字符œ、Œ、š、Š、ž、Ž、Ÿ和€替换了 Latin 1 中的稀有符号。该表仅显示与 Latin 1 不同的行
 
 ![](img/116925_3_En_4_Tab4_HTML.png)
 
@@ -3260,11 +3333,13 @@ ISO Latin 9 字符集（ISO-8859-15），用字符 œ、Œ、š、Š、ž、Ž�
 
 虽然 ASCII 非常流行，但其 128 个位置无法支持世界上大多数语言的字符。因此，一组公司组成了一个联盟来创建一种新的通用编码方案：Unicode。Unicode 很快取代了旧的编码方案，Windows、macOS 和 Python 现在都采用了它，同时有时确保向后兼容性。
 
-Unicode 的最初目标是定义所有其他字符集（ASCII、Latin 1 等）的超集，以表示世界上所有的语言。Unicode 联盟制作了欧洲、亚洲、非洲和近东语言的大多数字母和文字的字符表，并为字符分配了数值。Unicode 从一个 16 位代码开始，最多可以表示 65,000 个字符。该代码随后扩展到 32 位，值范围从十六进制的 0 到 10FFFF。因此，Unicode 代码空间占据了 32 位中的 24 位，对应 1,114,112 个有效字符的容量。
+
+
+Unicode 的最初目标是定义所有其他字符集（ASCII、Latin 1 等）的超集，以表示世界上所有的语言。Unicode 联盟制作了欧洲、亚洲、非洲和近东语言的大多数字母和文字的字符表，并为字符分配了数值。Unicode 从一个 16 位代码开始，最多可以表示 65,000 个字符。该代码随后扩展到 32 位，值范围从十六进制的 `0` 到 `10FFFF`。因此，Unicode 代码空间占据了 32 位中的 24 位，对应 1,114,112 个有效字符的容量。
 
 标准化的 Unicode 字符集称为通用字符集（UCS）。它分为几个平面，其中基本多语言平面（BMP）包含所有常用字符，但一些中文表意文字除外。BMP 中的字符适合 2 字节代码（UCS-2）。正如我们所见，4 字节代码（UCS-4）可以表示超过一百万个字符。它涵盖了所有 UCS-2 字符和稀有字符：历史文字、一些数学符号、私有字符等。
 
-Unicode 通过码位和名称来标识每个字符或符号。码位由 U+ 前缀和一个十六进制数字组成，从 U+0000 开始，例如：
+Unicode 通过码位和名称来标识每个字符或符号。码位由 `U+` 前缀和一个十六进制数字组成，从 `U+0000` 开始，例如：
 
 ```
 U+0041 LATIN CAPITAL LETTER A
@@ -3286,84 +3361,47 @@ chr(67), chr(915)     # ('C', 'G')
 
 Unicode 将相同文字的字符分组在连续的代码块中。它们从字母文字开始：拉丁文、希腊文、西里尔文、希伯来文、阿拉伯文、印度文等，然后是符号区域，以及亚洲表意文字或字母。中文、日文和韩文（CJK）使用的表意文字被统一以避免重复。表 4.5 显示了文字分配。分配给亚洲文字的空间占据了表格的大部分。
 
-表 4.5
+**表 4.5**
 
 通用字符集的 Unicode 子范围分配（简化）
 
 | 代码 | 名称 | 代码 | 名称 |
-
 | --- | --- | --- | --- |
-
 | 0000 | 基本拉丁文 | 1400 | 统一加拿大原住民音节文字 |
-
 | 0080 | Latin-1 补充 | 1680 | 欧甘文 |
-
 | 0100 | 拉丁文扩展-A | 16A0 | 卢恩字母 |
-
 | 0180 | 拉丁文扩展-B | 1780 | 高棉文 |
-
 | 0250 | IPA 扩展 | 1800 | 蒙古文 |
-
 | 02B0 | 间隔修饰字母 | 1E00 | 拉丁文扩展附加 |
-
 | 0300 | 组合变音符号 | 1F00 | 希腊文扩展 |
-
 | 0370 | 希腊文和科普特文 | 2000 | 通用标点 |
-
 | 0400 | 西里尔文 | 2800 | 盲文图案 |
-
 | 0500 | 西里尔文补充 | 2E80 | CJK 部首补充 |
-
 | 0530 | 亚美尼亚文 | 2F00 | 康熙部首 |
-
 | 0590 | 希伯来文 | 3000 | CJK 符号和标点 |
-
 | 0600 | 阿拉伯文 | 3040 | 平假名 |
-
 | 0700 | 叙利亚文 | 30A0 | 片假名 |
-
 | 0750 | 阿拉伯文补充 | 3100 | 注音符号 |
-
 | 0780 | 塔纳文 | 3130 | 韩文兼容字母 |
-
 | 07C0 | NKo 文 | 3190 | 汉文训读 |
-
 | 0800 | 撒马利亚文 | 31A0 | 注音符号扩展 |
-
 | 0900 | 天城文 | 3200 | 带圈 CJK 字母和月份 |
-
 | 0980 | 孟加拉文 | 3300 | CJK 兼容 |
-
 | 0A00 | 古尔穆基文 | 3400 | CJK 统一表意文字扩展 A |
-
 | 0A80 | 古吉拉特文 | 4E00 | CJK 统一表意文字 |
-
 | 0B00 | 奥里亚文 | A000 | 彝文音节 |
-
 | 0B80 | 泰米尔文 | A490 | 彝文部首 |
-
 | 0C00 | 泰卢固文 | AC00 | 韩语音节 |
-
 | 0C80 | 卡纳达文 | D800 | 高位替代区 |
-
 | 0D00 | 马拉雅拉姆文 | E000 | 私用区 |
-
 | 0D80 | 僧伽罗文 | F900 | CJK 兼容表意文字 |
-
 | 0E00 | 泰文 | 10000 | 线形文字 B 音节文字 |
-
 | 0E80 | 老挝文 | 10140 | 古希腊数字 |
-
 | 0F00 | 藏文 | 10190 | 古代符号 |
-
 | 1000 | 缅甸文 | 10300 | 古意大利文 |
-
 | 10A0 | 格鲁吉亚文 | 10900 | 腓尼基文 |
-
 | 1100 | 韩文字母 | 10920 | 吕底亚文 |
-
 | 1200 | 埃塞俄比亚文 | 12000 | 楔形文字 |
-
 | 13A0 | 切罗基文 | 100000 | 补充私用区-B |
 
 ### 4.1.3 字符组合与规范化
@@ -3374,9 +3412,6 @@ Unicode 允许从一个基本字符和一个或多个变音符号组合成重音
 U+00CA LATIN CAPITAL LETTER E WITH CIRCUMFLEX
 U+00C5 LATIN CAPITAL LETTER A WITH RING ABOVE
 ```
-
-
-
 
 它们也可以被定义为两个按键的序列：`E + ˆ` 和 `A + ˚`，分别对应于
 
@@ -3389,29 +3424,40 @@ U+00C5 LATIN CAPITAL LETTER A WITH RING ABOVE
 由此产生的图形符号被称为字形。字形是一个“自然”的字符或符号。它可能对应于单个码位，如 `E` 或 `A`，也可能由组合产生，如 `Ê` 或 `Å`。
 
 这可能会使两个字符的比较变得困难：我们看到 `E + ˆ` 和 `Ê` 具有相同的渲染效果，但我们如何从它们的 Unicode 编码来确定它们是相等的呢？从视觉上看，这两个字母是相同的：
+
 ```python
 e_1 = '\N{LATIN CAPITAL LETTER E WITH CIRCUMFLEX}'  # 'Ê'
 e_2 = '\N{LATIN CAPITAL LETTER E}\N{COMBINING CIRCUMFLEX ACCENT}'  # 'Ê'
 ```
+
 但码位是不同的：
+
 ```python
 e_1 == e_2  # False
 ```
+
 因为我们有：
+
 ```python
 [hex(ord(cp)) for cp in e_1]  # ['0xca']
 [hex(ord(cp)) for cp in e_2]  # ['0x45', '0x302']
 ```
+
 为了解决这个问题，Unicode 标准定义了规范化过程，将一个字符分解为规范的码位序列，然后再将其重新组合。这被称为规范化形式分解（NFD）和组合（NFC）。例如，`Ê` 将被分解为 `U+0045` + `U+0302`，因此等于 `E` 和 `ˆ`。我们使用 `unicodedata.normalize(form, unistr)` 函数来执行此操作。作为 `form`，我们使用 `'NFD'` 将字符串分解为规范序列：
+
 ```python
 [hex(ord(cp)) for cp in unicodedata.normalize('NFD', e_1)]  # ['0x45', '0x302']
 [hex(ord(cp)) for cp in unicodedata.normalize('NFD', e_2)]  # ['0x45', '0x302']
 ```
+
 使用 `'NFC'` 则进行分解并重新组合：
+
 ```python
 [hex(ord(cp)) for cp in unicodedata.normalize('NFC', e_2)]  # ['0xca']
 ```
+
 这也将使两个外观相似的字符等效，例如长度单位埃格斯特朗，用码位 `U+212B` 表示的 `Å`，与瑞典语字母 `Å` 等效。由于分解总是遵循相同的固定顺序，我们将能够比较字符串。
+
 ```python
 unicodedata.normalize('NFC', e_1) == unicodedata.normalize('NFC', e_2)  # True
 ```
@@ -3471,16 +3517,19 @@ Unicode 为每个码位关联了一系列属性。此列表在 Unicode 字符数
 |   |   | Cn | Unassigned |
 
 在 Python 中，我们使用以下方式提取字符名称和类别：
+
 ```python
 unicodedata.name('G')  # 'GREEK CAPITAL LETTER GAMMA'
 unicodedata.category('G')  # 'Lu'
 ```
-我们可以在 Python 正则表达式中使用这些 Unicode 属性，通过它们的名称来搜索字符、类别、区块和文字。然而，我们需要导入 `regex` 模块，而不是标准的 `re`。我们使用 `\N{name}` 构造来匹配特定的码位，其中 `name` 是码位的名称，或者使用其十六进制 `\uxxxx` 代码（参见表 2.​1），例如：
+
+我们可以在 Python 正则表达式中使用这些 Unicode 属性，通过它们的名称来搜索字符、类别、区块和文字。然而，我们需要导入 `regex` 模块，而不是标准的 `re`。我们使用 `\N{name}` 构造来匹配特定的码位，其中 `name` 是码位的名称，或者使用其十六进制 `\uxxxx` 代码（参见表 2.1），例如：
 
 *   `\N{LATIN CAPITAL LETTER E WITH CIRCUMFLEX}` 和 `\u00CA` 匹配 `Ê`，以及
+
 *   `\N{GREEK CAPITAL LETTER GAMMA}` 和 `\u0393` 匹配 `Γ`。
 
-我们使用第 3.​3.​5 节介绍的 `\p{property}` 构造来匹配区块、类别和文字中的码位，或者使用其补集 `\P{property}` 来匹配不具有该属性的码位：
+我们使用第 3.3.5 节介绍的 `\p{property}` 构造来匹配区块、类别和文字中的码位，或者使用其补集 `\P{property}` 来匹配不具有该属性的码位：
 
 **对于区块**，
 
@@ -3510,15 +3559,11 @@ Unicode 文字名称
 | Meetei_Mayek Mongolian Myanmar New_Tai_Lue Nko Ogham Ol_Chiki Old_Italic |
 | Old_Persian Old_South_Arabian Old_Turkic Oriya Osmanya Phags_Pa Phoenician Rejang |
 | Runic Samaritan Saurashtra Shavian Sinhala Sundanese Syloti_Nagri Syriac Tagalog |
-
-
-
-
 | Tagbanwa Tai_Le Tai_Tham Tai_Viet Tamil Telugu Thaana Thai Tibetan Tifinagh Ugaritic |
-
 | Vai Yi |
 
 实际上，以下三条指令分别匹配由 ASCII 字符、希腊字母和科普特字母区块中的字符以及希腊字母组成的行：
+
 ```python
 import regex as re
 alphabet = 'abgdezhjiklμnxoprstufqyw'
@@ -3529,20 +3574,24 @@ match     # matches alphabet
 match = re.search(r'^\p{Greek}+$', alphabet)
 match     # matches alphabet
 ```
+
+
+
 或者匹配特定的 Unicode 字符：
+
 ```python
 match = re.search(r'\N{GREEK SMALL LETTER ALPHA}', alphabet)
 match     # matches 'a'
 match = re.search('a', alphabet)
 match     # matches 'a'
 ```
-除了类别、区块和文字系统，Unicode 还创建了属性，以提供与 POSIX 正则表达式等效的类。例如，
 
-*   `\p{space}` 或 `\p{Whitespace}` 等同于 `\s`；
+除了类别、区块和文字系统，Unicode 还创建了属性，以提供与 POSIX 正则表达式等效的类。例如：
 
-*   `\p{digit}` 等同于 `\d`。
+- `\p{space}` 或 `\p{Whitespace}` 等同于 `\s`；
+- `\p{digit}` 等同于 `\d`。
 
-使用 Python 的 `regex` 模块，我们可以将这些 Unicode 属性与第 3.​3.​5 节中定义的类结合使用。例如，类 `[\p{N}\p{L}]` 对应于数字和字母的集合。
+使用 Python 的 `regex` 模块，我们可以将这些 Unicode 属性与第 3.3.5 节中定义的类结合使用。例如，类 `[\p{N}\p{L}]` 对应于数字和字母的集合。
 
 ### 4.1.5 Unicode 编码方案
 
@@ -3550,19 +3599,17 @@ Unicode 提供了三种主要的不同编码方案：UTF-8、UTF-16 和 UTF-32�
 
 UTF-16 是 Unicode 最初采用 16 位时的原始编码方案。它使用固定的 16 位（2 字节）单位直接编码大多数字符。代码单元对应于其码点的序列，可以使用预组合字符，例如 *FÊTE* 中的 *Ê*
 
-0046 00CA 0054 0045
+`0046 00CA 0054 0045`
 
 或者将其分解为 E+ˆ，如 FEˆTE
 
-0046 0045 0302 0054 0045
+`0046 0045 0302 0054 0045`
 
 根据操作系统不同，像 `U+00CA` 这样的 16 位代码可以按最高字节在前（`00CA`）或在后（`CA00`）的方式存储。为了识别操作系统如何排列文件的字节顺序，可以在文件开头插入一个*字节顺序标记*（BOM），一个虚拟字符标记。UTF-16 使用码点 `U+FEFF` 来指示存储是使用大端序（代码的“大”部分先存储，即 `FEFF`）还是小端序（`FFFE`）。
 
 UTF-8 是一种可变长度编码。它将 ASCII 码字符 `U+0000` 到 `U+007F` 映射到其字节值 `00` 到 `7F`。然后它继承了 ASCII 的特性。范围 `U+007F` 到 `U+FFFF` 中的所有其他字符都编码为两个或更多字节的序列。表 4.8 显示了 32 位字符码点到 8 位单元的映射原理。
 
-表 4.8
-
-根据 UTF-8，32 位字符码点到 8 位单元的映射。xxx 对应于字符码点中使用的最右边位值
+**表 4.8** 根据 UTF-8，32 位字符码点到 8 位单元的映射。xxx 对应于字符码点中使用的最右边位值
 
 | 范围 | 编码 |
 | --- | --- |
@@ -3585,13 +3632,11 @@ UTF-32 通过其代码值精确地表示码点。还有一个问题：UTF-16 如
 
 ### 4.2.1 呈现时间、数字信息和有序词语
 
-除了使用不同的字符集外，语言通常对时间、日期、数字或电话号码有特定的呈现方式，即使它们仅限于数字。大多数非英语的欧洲语言会写 ![$$\pi = 3,14159$$](img/116925_3_En_4_Chapter_TeX_IEq7.png) 而不是 ![$$\pi = 3.14159$$](img/116925_3_En_4_Chapter_TeX_IEq8.png)。在同一种语言内部，不同的社区可能有不同的呈现惯例。美国英语日期 February 24, 2003，在英国会写成 24 February 2003 或 February 24th, 2003。在美国会缩写为 2/24/03，在英国为 24/02/2003，在瑞典为 2003/02/24。某些社区可能仅限于某个行政部门或公司，例如美国的军队，其书写时间和日期的方式与社会其他部分不同。
+除了使用不同的字符集外，语言通常对时间、日期、数字或电话号码有特定的呈现方式，即使它们仅限于数字。大多数非英语的欧洲语言会写 `π = 3,14159` 而不是 `π = 3.14159`。在同一种语言内部，不同的社区可能有不同的呈现惯例。美国英语日期 February 24, 2003，在英国会写成 24 February 2003 或 February 24th, 2003。在美国会缩写为 2/24/03，在英国为 24/02/2003，在瑞典为 2003/02/24。某些社区可能仅限于某个行政部门或公司，例如美国的军队，其书写时间和日期的方式与社会其他部分不同。
 
 国际标准化组织（ISO）已将语言和社区的识别标准化为**区域设置**。每个区域设置使用一组规则，定义日期、时间、数字、货币的格式，以及如何**排序**——排列字符串。区域设置由三个参数定义：语言、区域和变体，变体对应于受限社区使用的更具体的惯例。表 4.9 显示了英语、法语和德语的一些区域设置。
 
-表 4.9
-
-区域设置示例
+**表 4.9** 区域设置示例
 
 | 区域设置 | 语言 | 区域 | 变体 |
 | --- | --- | --- | --- |
@@ -3606,14 +3651,9 @@ UTF-32 通过其代码值精确地表示码点。还有一个问题：UTF-16 如
 
 这些基本的排序过程不会按照经典的词典顺序排列单词。在 ASCII 和 Unicode 中，小写字母的代码值大于大写字母。因此，一个基本算法会将 *above* 排在 *Zambia* 之后，这对大多数用户来说会相当误导。
 
-
-
-
 当前英语、法语和德语词典使用不同的排序规则。当字符串仅大小写不同时，小写字母排在其大写对应项之前。表 4.10 展示了一些字符串的排序结果。
 
-### 表 4.10
-
-使用 ASCII 码比较和字典顺序进行排序
+**表 4.10** 使用 ASCII 码比较和字典顺序进行排序
 
 | ASCII 顺序 | 字典顺序 |
 | --- | --- |
@@ -3626,29 +3666,27 @@ UTF-32 通过其代码值精确地表示码点。还有一个问题：UTF-16 如
 
 基本排序算法可能足以满足某些应用需求。然而，大多数情况下，当排序后的单词呈现给用户时，这种结果是难以接受的。对于带重音的字符，结果会更加混乱，因为它们在扩展 ASCII 表中的位置完全是随机的。
 
-此外，单词的词典排序因语言而异。法语和英语词典将带重音的字母视为非重音字母排序，除非两个字符串仅重音不同。瑞典语词典将字母*Å*、*Ä*和*Ö*视为字母表中的独立符号，并将它们排在*Z*之后。德语词典有两种排序标准。它们处理带重音的字母时，要么将其视为单个字符，要么视为非重音字母的组合。在后一种情况下，*Ä*、*Ö*、*Ü*和*ß*分别被视为*AE*、*OE*、*UE*和*ss*。
+此外，单词的词典排序因语言而异。法语和英语词典将带重音的字母视为非重音字母排序，除非两个字符串仅重音不同。瑞典语词典将字母 *Å*、*Ä* 和 *Ö* 视为字母表中的独立符号，并将它们排在 *Z* 之后。德语词典有两种排序标准。它们处理带重音的字母时，要么将其视为单个字符，要么视为非重音字母的组合。在后一种情况下，*Ä*、*Ö*、*Ü* 和 *ß* 分别被视为 *AE*、*OE*、*UE* 和 *ss*。
 
 ### 4.2.2 Unicode 排序算法
 
 Unicode 联盟定义了一种排序算法（Whistler 和 Scherer 2023），该算法考虑了词汇排序中不同的实践和文化。它可以参数化以覆盖大多数语言和惯例。它使用三个差异级别来比较字符串。我们概述它们在欧洲语言和拉丁文字中的特征：
 
-*   第一级考虑基本字符之间的差异，例如*A*和*B*之间的差异。
-*   如果第一级没有差异，则第二级考虑字符上的重音。
-*   最后，第三级考虑字符之间的大小写差异。
+- 第一级考虑基本字符之间的差异，例如 *A* 和 *B* 之间的差异。
+- 如果第一级没有差异，则第二级考虑字符上的重音。
+- 最后，第三级考虑字符之间的大小写差异。
 
-这些级别特征是通用的，但并非普遍适用。在许多语言中，重音是次要差异，但我们看到瑞典语将带重音的字母视为独立字母，因此在*A*和*Å*，或*o*和*Ö*之间设置了主要差异。根据语言的不同，级别可能具有其他特征。
+这些级别特征是通用的，但并非普遍适用。在许多语言中，重音是次要差异，但我们看到瑞典语将带重音的字母视为独立字母，因此在 *A* 和 *Å*，或 *o* 和 *Ö* 之间设置了主要差异。根据语言的不同，级别可能具有其他特征。
 
 为了处理第一级，Unicode 排序算法定义了字母类，这些类汇集了大小写变体、带重音和不带重音的形式。因此，我们有有序集合：{a, A, á, Á, à, À, 等} < {b, B} < {c, C, ć, Ć, ĉ, Ĉ, ç, Ç, 等} < {e, E, é, É, è, È, ê, Ê, ë, Ë, 等} < …。
 
-如果两个字符串在第一级相等，则第二级考虑带重音的字母。带重音的字母排在其非重音对应项之后。第一个重音是锐音符（´），然后是重音符（`）、扬抑符（ˆ）和分音符（¨）。因此，字母*E*的带重音实例，无论大小写，顺序为：{e, E} << {é, É} << {è, È} << {ê, Ê} << {ë, Ë}，其中<<表示第二级的差异。在英语和大多数语言中，第二级的比较是从单词的左到右进行的。在法语中，它是从右到左进行的，即从单词的末尾到开头。
+如果两个字符串在第一级相等，则第二级考虑带重音的字母。带重音的字母排在其非重音对应项之后。第一个重音是锐音符（´），然后是重音符（`）、扬抑符（ˆ）和分音符（¨）。因此，字母 *E* 的带重音实例，无论大小写，顺序为：{e, E} << {é, É} << {è, È} << {ê, Ê} << {ë, Ë}，其中 << 表示第二级的差异。在英语和大多数语言中，第二级的比较是从单词的左到右进行的。在法语中，它是从右到左进行的，即从单词的末尾到开头。
 
-类似地，当第一级和第二级没有差异时，第三级考虑字母的大小写。小写字母排在大写字母之前，即{a} <<< {A}，其中<<<表示第三级的差异。
+类似地，当第一级和第二级没有差异时，第三级考虑字母的大小写。小写字母排在大写字母之前，即 {a} <<< {A}，其中 <<< 表示第三级的差异。
 
-表 4.11 展示了法语和英语中*pêcher*（桃树）和*Péché*（罪）的词典顺序，以及动词*pécher*（犯罪）和*pêcher*（钓鱼）的各种变位形式。该顺序考虑了三个级别以及法语中第二级比较的反向方向。德语对这些重音采用英语排序规则。
+表 4.11 展示了法语和英语中 *pêcher*（桃树）和 *Péché*（罪）的词典顺序，以及动词 *pécher*（犯罪）和 *pêcher*（钓鱼）的各种变位形式。该顺序考虑了三个级别以及法语中第二级比较的反向方向。德语对这些重音采用英语排序规则。
 
-### 表 4.11
-
-带重音单词的词典顺序。注意法语中第二级比较的反向顺序
+**表 4.11** 带重音单词的词典顺序。注意法语中第二级比较的反向顺序
 
 | 英语 | 法语 |
 | --- | --- |
@@ -3662,9 +3700,9 @@ Unicode 联盟定义了一种排序算法（Whistler 和 Scherer 2023），该�
 | *pécher* | *pécher* |
 | *pêcher* | *pêcher* |
 
-在比较之前，一些字符会被扩展或收缩。在法语中，字母*Œ*和*Æ*被视为两个不同字母的组合：*OE*和*AE*。在电话簿中使用的传统德语中，*Ä*、*Ö*、*Ü*和*ß*被扩展为*AE*、*OE*、*UE*和*ss*，然后作为与相应字母组合的重音差异进行排序。在传统西班牙语中，*Ch*被收缩为一个单独的字母，排序在*Cz*和*D*之间。
+在比较之前，一些字符会被扩展或收缩。在法语中，字母 *Œ* 和 *Æ* 被视为两个不同字母的组合：*OE* 和 *AE*。在电话簿中使用的传统德语中，*Ä*、*Ö*、*Ü* 和 *ß* 被扩展为 *AE*、*OE*、*UE* 和 *ss*，然后作为与相应字母组合的重音差异进行排序。在传统西班牙语中，*Ch* 被收缩为一个单独的字母，排序在 *Cz* 和 *D* 之间。
 
-排序算法的实现（Whistler 和 Scherer 2023）首先将字符映射到排序元素，这些元素有三个数值字段来表示三个不同的比较级别。每个字符都有在排序元素表中定义的恒定数值字段。映射可能需要初步扩展，例如将*æ*和*œ*扩展为*ae*和*oe*，或者收缩。然后，算法为每个字符串形成其字符的排序元素序列。它通过重新排列字符串的元素并根据级别连接字段来创建排序键：首先是字符串的第一字段，然后是第二字段，最后是第三字段。最后，算法使用二进制比较来比较两个排序键，该比较应用于第一级，在相等的情况下应用于第二级，最后如果第一级和第二级没有差异，则应用于第三级。
+排序算法的实现（Whistler 和 Scherer 2023）首先将字符映射到排序元素，这些元素有三个数值字段来表示三个不同的比较级别。每个字符都有在排序元素表中定义的恒定数值字段。映射可能需要初步扩展，例如将 *æ* 和 *œ* 扩展为 *ae* 和 *oe*，或者收缩。然后，算法为每个字符串形成其字符的排序元素序列。它通过重新排列字符串的元素并根据级别连接字段来创建排序键：首先是字符串的第一字段，然后是第二字段，最后是第三字段。最后，算法使用二进制比较来比较两个排序键，该比较应用于第一级，在相等的情况下应用于第二级，最后如果第一级和第二级没有差异，则应用于第三级。
 
 ### 4.2.3 使用 Python 进行排序
 
@@ -3678,42 +3716,41 @@ locale.getlocale(locale.LC_CTYPE) # ('en_US', 'UTF-8')
 
 这里表明机器使用 UTF-8 编码，并将按照美国英语规则处理字符。这些参数遵循 POSIX 标准，该标准组织成类别：
 
-*   `LC_COLLATE`定义字符串的排序方式；
-*   `LC_TIME`定义时间的格式化方式；
-*   `LC_NUMERIC`定义数字的格式化方式；
-*   `LC_MONETARY`定义货币值的格式化方式，等等。
+- `LC_COLLATE` 定义字符串的排序方式；
+- `LC_TIME` 定义时间的格式化方式；
+- `LC_NUMERIC` 定义数字的格式化方式；
+- `LC_MONETARY` 定义货币值的格式化方式，等等。
 
-每个类别可以有特定的语言。通常，我们对所有类别使用相同的语言。我们使用`setlocale()`设置新的区域设置。如果我们想更改所有参数值，我们使用`LC_ALL`，如：
+每个类别可以有特定的语言。通常，我们对所有类别使用相同的语言。我们使用 `setlocale()` 设置新的区域设置。如果我们想更改所有参数值，我们使用 `LC_ALL`，如：
 
 ```python
 locale.setlocale(locale.LC_ALL, 'fr_FR.UTF-8')   # 'fr_FR.UTF-8'
 locale.getlocale(locale.LC_COLLATE)              # 'fr_FR.UTF-8'
 ```
 
-请注意，Python 只是从操作系统中提取这些参数，默认情况下这些设置遵循存储在`LANG`中的语言变量。
+请注意，Python 只是从操作系统中提取这些参数，默认情况下这些设置遵循存储在 `LANG` 中的语言变量。
 
 使用这些参数，Python 可以用特定语言格式化时间、货币等。这里我们将专注于字符串排序。
 
-默认情况下，Python 的`sorted()`函数遵循 Unicode 表中的码点顺序：
+默认情况下，Python 的 `sorted()` 函数遵循 Unicode 表中的码点顺序：
 
 ```python
 accented = 'aäeéAÄEÉ'
 sorted(accented)   # ['A', 'E', 'a', 'e', 'Ä', 'É', 'ä', 'é']
 ```
 
-其中*E*在*a*之前。要使用区域设置排序，我们将键设置为`locale.strxfrm`，它将转换字符串，以便可以使用 Unicode 排序算法进行比较。使用这个键，我们通常得到通常的词典顺序：
+其中 *E* 在 *a* 之前。要使用区域设置排序，我们将键设置为 `locale.strxfrm`，它将转换字符串，以便可以使用 Unicode 排序算法进行比较。使用这个键，我们通常得到通常的词典顺序：
 
 ```python
 sorted(accented, key=locale.strxfrm)                   # ['a', 'A', 'ä', 'Ä', 'e', 'E', 'é', 'É']
 ```
 
-其中*a*在*E*之前。
-
-
+其中 *a* 在 *E* 之前。
 
 不幸的是，`locale` 模块在不同操作系统上的实现有所不同。例如，macOS 打印的结果与 Linux 不同。这就是为什么最好使用 *Unicode 国际组件*（ICU），它是 Unicode 标准的一部分。ICU 包含用于处理 Unicode 文本（包括排序）的 Java 和 C++ 类。它有一个对应的 Python 模块叫做 `icu`。
 
 下面的语句从法语区域设置创建一个 ICU 排序器，并将其用作排序字母的键。这在所有操作系统或编程语言上都能产生正确的顺序：
+
 ```python
 import icu
 collator = icu.Collator.createInstance(icu.Locale('fr_FR.UTF8'))
@@ -3730,12 +3767,14 @@ ICU 是一个非常完整的组件集，包括排序、数字、日期和时间�
 
 在本节中，我们将考虑 Quora 问题对数据集（QQP）（Iyer 等人 2017），因为它在加载之前不需要任何预处理。QQP 有超过 400,000 个标注样本和六列，分别给出问题对的索引、第一个问题的索引、第二个问题的索引、问题 1 和问题 2 的文本，以及问题是否重复。表 4.12 显示了此类对的示例。
 
-**表 4.12**
-Quora 问题对数据集摘录。根据 Iyer 等人（2017）
+**表 4.12** Quora 问题对数据集摘录。根据 Iyer 等人（2017）
 
 | Id | Qid1 | Qid2 | Question1 | Question2 | Is_duplicate |
 | --- | --- | --- | --- | --- | --- |
 | 447 | 895 | 896 | What are natural numbers? | What is a least natural number? | 0 |
+
+
+
 | 1518 | 3037 | 3038 | Which pizzas are the most popularly ordered pizzas on Domino’s menu? | How many calories does a Dominos pizza have? | 0 |
 | 3272 | 6542 | 6543 | How do you start a bakery? | How one can start a bakery business? | 1 |
 | 3362 | 6722 | 6723 | Should I learn python or Java first | If I had to choose between Java and Python, what should I choose to learn first? | 1 |
@@ -3749,6 +3788,7 @@ Python 有一个 `csv` 模块，可以读写 TSV 和 CSV 文件。Pandas 模块�
 我们将使用 `csv.DictReader(csvfile, delimiter='\t')` 类来读取和格式化 QQP 数据集，其中 `csvfile` 是一个文件对象或迭代器，`delimiter` 是列分隔符。在 QQP 文件中，第一行包含列名，读取器使用这些名称来格式化表格。如果不是这种情况，我们需要用 `fieldnames` 参数命名列。
 
 QQP 可以从互联网获取。我们可以下载它并从本地文件读取。相反，我们像在第 2.14 节中处理经典语料库一样，直接从服务器加载它。我们使用 `requests` 模块打开连接：
+
 ```python
 import csv
 import requests
@@ -3760,13 +3800,17 @@ qqp_reader = csv.DictReader(
     requests.get(qqp_url).text.splitlines(),
     delimiter='\t')
 ```
+
 我们遍历行序列并从中创建一个列表。列表项是字典，其中键是列名，值是读取器从行中提取的内容：
+
 ```python
 >>> qqp_dataset = [row for row in qqp_reader]
 >>> qqp_dataset[447]
 {'id': '447', 'qid1': '892', 'qid2': '893', 'question1': 'What are natural numbers?', 'question2': 'What is a least natural number?', 'is_duplicate': '0'}
 ```
+
 `csv` 模块还有一个写入器类 `csv.DictWriter()`，具有 `writeheader()` 和 `writerow()` 方法来写入标题和行：
+
 ```python
 with open('qqp.tsv', 'w') as qqp_tsv:
     writer = csv.DictWriter(qqp_tsv, fieldnames=col_names)
@@ -3780,6 +3824,7 @@ with open('qqp.tsv', 'w') as qqp_tsv:
 Pandas 模块（McKinney 2010）是一个非常全面的套件，用于处理表格数据以及时间序列。它可以在 `DataFrame` 数据结构中存储表格，并使用类似于数据库的函数来组合和查询它们。我们使用语句 `pandas.read_csv(filepath, sep='\t')` 创建一个读取器，其中 `filepath` 是文件名或文件对象。与 `csv` 一样，它使用第一行来命名列。否则，我们需要添加一个 `names` 参数。
 
 我们应该能够直接从数据集 URL 创建 `DataFrame`，但不幸的是，QQP 服务器不允许 Pandas 请求。因此，我们像处理 `csv` 一样使用 `requests` 模块，但必须使用 `StringIO` 从数据集字符串创建内存文件：
+
 ```python
 import pandas as pd
 
@@ -3787,7 +3832,9 @@ qqp_pandas = pd.read_csv(
     StringIO(requests.get(qqp_url).text),
     sep='\t')
 ```
+
 我们使用整数位置切片方法 `iloc[]` 提取行：
+
 ```python
 >>> qqp_pandas.iloc[447]
 id                                          447
@@ -3797,16 +3844,22 @@ question1              What are natural numbers?
 question2       What is a least natural number?
 is_duplicate                                 0
 ```
+
 并使用 `to_dict('records')` 方法导出字典：
+
 ```python
 >>> qqp_pandas.iloc.to_dict('records')[447]
 {'id': 447, 'qid1': 892, 'qid2': 893, 'question1': 'What are natural numbers?', 'question2': 'What is a least natural number?', 'is_duplicate': 0}
 ```
+
 我们使用 `to_csv` 方法将 `DataFrame` 保存到文件中：
+
 ```python
 qqp_pandas.to_csv('qqp_pd.tsv')
 ```
+
 最后，我们还可以将记录（构成数据集的字典列表）保存为 JSON 对象，如第 2.14 节所示：
+
 ```python
 import json
 
@@ -3815,8 +3868,6 @@ with open('qqp.json', 'w') as f:
 ```
 
 ## 4.4 标记语言
-
-
 
 在表格数据集中，我们通过将标注写入特定列来将其与原始文本分离。有时，这并不十分方便，例如当我们想要描述句子中某个词或词序列的属性时。一种更直观的做法是将词语的标注以标签集的形式嵌入文本中，这也被称为标记语言。语料库标记语言与 Microsoft Word 或 LaTeX 等标准文字处理软件的标记语言类似。它们由插入文本中的标签组成，这些标签用于请求执行某些操作，例如开始新段落，或将短语设置为斜体或粗体。ISO/IEC 的 Office Open XML（2016）和 Knuth 设计的(La)TeX 格式（1986）是广泛使用的标记语言（表 4.13）。
 
@@ -3838,9 +3889,7 @@ XML 是一种定义文档结构化方式的标记语言。XML 可以包含逻辑
 XML 将结构指令的定义与内容——数据——分离。结构指令通常在文档类型定义（DTD）中描述，DTD 对一类 XML 文档进行建模。DTD 对应于特定的标签集，允许用户标记文本。DTD 列出了合法的标签及其与其他标签的关系，例如，定义什么是章节并验证它包含一个标题。在 DTD 定义的编码方案中，有：
 
 *   可扩展超文本标记语言（XHTML），HTML 的一种简洁 XML 实现，对互联网网页进行建模；
-
 *   文本编码倡议（TEI），一些学术项目用于编码文本，特别是文学作品；
-
 *   DocBook，出版商和开源项目用于制作书籍和技术文档。
 
 DTD 由三种类型的组件组成，称为元素、属性和实体。DTD 和 XML 文档的注释包含在`<!--`和`-->`标签之间。
@@ -3910,8 +3959,6 @@ XML 的预定义实体
 
 ### 4.4.2 XML 与数据库
 
-
-
 尽管我们引入 XML 来标注语料库和叙事文档，但许多应用程序使用它来存储和交换结构化数据，如记录、数据库或配置文件。事实上，使用 XML 以属性名和值的集合形式创建表格数据非常容易：我们只需定义元素来标记名称（或键）和值。这种结构被称为字典，如下所示：
 
 ```xml
@@ -3969,6 +4016,8 @@ HTML 最重要的特性之一是能够通过超链接定义指向网络上任何
 ### 4.5.3 解析 HTML
 
 在我们将语言处理组件应用于从网络收集的页面之前，我们需要解析其 HTML 结构并提取数据。为此，我们将使用 Beautiful Soup，一个非常流行的 HTML 解析器（[`www.crummy.com/software/BeautifulSoup/`](https://www.crummy.com/software/BeautifulSoup/)）。
+
+
 
 与上一节一样，我们使用`requests`模块获取文档。然后我们用 Beautiful Soup 解析它，需要告诉它使用哪个 HTML 解析器。在下面的代码中，我们使用标准的 Python 解析器`html.parser`：
 
@@ -4044,14 +4093,11 @@ url_en = 'https://en.wikipedia.org/wiki/Aristotle'
 
 许多操作系统（如 Windows、macOS 和 Unix）或编程语言已经采用了 Unicode，并考虑了计算机的语言参数。基本的词法方法，如日期和货币格式化、单词排序和索引，现在都在操作系统级别得到支持。操作系统或编程语言提供了工具箱和例程，你可以在应用程序中使用。
 
-Unicode 联盟出版书籍、规范和技术报告，描述了该标准的各个方面。*《Unicode 标准》*（Unicode 联盟 2022）是最全面的文档，而 Whistler 和 Scherer（2023）详细描述了 Unicode 排序算法。这两份文档均可从 Unicode 网站以电子格式获取^(¹⁷)。Unicode 联盟还维护着一个公开且最新的字符数据库^(¹⁸)。IBM 在 Java 和 C++中实现了一个大型 Unicode 组件库，这些组件作为开源软件提供^(¹⁹)。
+Unicode 联盟出版书籍、规范和技术报告，描述了该标准的各个方面。《Unicode 标准》（Unicode 联盟 2022）是最全面的文档，而 Whistler 和 Scherer（2023）详细描述了 Unicode 排序算法。这两份文档均可从 Unicode 网站以电子格式获取^(¹⁷)。Unicode 联盟还维护着一个公开且最新的字符数据库^(¹⁸)。IBM 在 Java 和 C++中实现了一个大型 Unicode 组件库，这些组件作为开源软件提供^(¹⁹)。
 
 Pandas 是存储、操作和分析表格数据的便捷工具。它具有许多统计和数据库功能，使其可与商业电子表格相媲美。这解释了为什么它在 Python 和机器学习社区中变得流行。Pandas 的创建者 McKinney（2022）写了一本关于它的书，这是一本极好的参考书。网络上也有许多 Pandas 教程。
 
-HTML 和 XML 标记标准在不断发展。它们的规范可从万维网联盟^(²⁰)获取。大多数编程语言都有 HTML 和 XML 解析器。Beautiful Soup 是 Python 中最流行的一个，并且有优秀的文档^(²¹)。最后，关于 XML 的一个很好的参考是*《Learning XML》*（Ray 2003）。
-
-
-
+HTML 和 XML 标记标准在不断发展。它们的规范可从万维网联盟^(²⁰)获取。大多数编程语言都有 HTML 和 XML 解析器。Beautiful Soup 是 Python 中最流行的一个，并且有优秀的文档^(²¹)。最后，关于 XML 的一个很好的参考是《Learning XML》（Ray 2003）。
 
 # 5. 用于数值计算的 Python
 
@@ -4255,10 +4301,8 @@ iliad_cnt_pt.size()
 
 #### PyTorch 中的索引
 
-
-
-
 该表示法与 NumPy 相同，只是标量也是张量。
+
 ```python
 vector = torch.tensor([1, 2, 3, 4])
 vector[1]   # tensor(2)
@@ -4269,11 +4313,14 @@ vector[1:3] # tensor([2, 3])
 #### NumPy/PyTorch 转换
 
 我们可以将 NumPy 数组转换为 PyTorch 张量：
+
 ```python
 np_array = np.array([1, 2, 3])
 tensor = torch.from_numpy(np_array) # tensor([1, 2, 3])
 ```
+
 其中两个变量共享相同的内存，反之亦然：
+
 ```python
 tensor = torch.tensor([1, 2, 3])
 np_array = tensor.numpy() # array([1, 2, 3])
@@ -4284,19 +4331,26 @@ np_array = tensor.numpy() # array([1, 2, 3])
 PyTorch 与 NumPy 的一个显著区别是，我们可以使用`device`参数指定执行计算的处理器。默认设备是中央处理单元（CPU），但使用图形处理单元（GPU）计算速度要快得多。有多种 GPU 具有不同的编程接口。最流行的是来自 Nvidia 公司的计算统一设备架构（CUDA）。这是机器学习中的事实标准。金属性能着色器（MPS）是苹果公司的一个竞争者。
 
 我们通过`device`属性访问张量设备。默认情况下，张量在 CPU 上创建：
+
 ```python
 tensor = torch.tensor([1, 2, 3])
 tensor.device
 # tensor([1, 2, 3], device='cpu')
 ```
+
 我们使用以下代码检查机器上是否有可用的 CUDA 或 MPS 设备：
+
 ```python
 torch.cuda.is_available()
 # False
 torch.backends.mps.is_available()
 # True
 ```
+
+
+
 我们使用以下代码块设置设备，如果 GPU 不可用，则回退到 CPU：
+
 ```python
 if torch.cuda.is_available():
     device = torch.device('cuda')
@@ -4307,85 +4361,108 @@ else:
 device
 # device(type='mps')
 ```
+
 我们使用以下代码在特定设备上创建张量：
+
 ```python
 tensor = torch.tensor([1, 2, 3], device=device)
 tensor
 # tensor([1, 2, 3], device='mps:0')
 ```
+
 我们使用`to()`方法将张量移动到设备。通过这些语句，我们在 CPU 上创建一个张量，然后将其移动到 GPU：
+
 ```python
 tensor = torch.tensor([1, 2, 3]) # 在 CPU 上
 tensor.to(device)                # 如果可用，则在 GPU 上
 # tensor([1, 2, 3], device='mps:0')
 ```
 
-### 5.2.8 数学背景：向量空间
+## 5.2.8 数学背景：向量空间
 
 我们刚才所做的可以用数学中的向量空间来建模。在本节中，我们定义术语并指定一些概念。向量空间是一组称为向量的元素。向量空间具有固定的维度*n*，向量表示为$\mathbb {R}^n$元组，例如：
 
-*   如果$n=2$，$\mathbb {R}²$向量如$(2, 3)$，
-
-*   如果$n=3$，$\mathbb {R}³$向量如$(1, 2, 3)$，
-
-*   更一般地，$\mathbb {R}^n$中的*n*维向量：$(1, 2, 3, 4, \ldots )$，
+* 如果$n=2$，$\mathbb {R}²$向量如$(2, 3)$，
+* 如果$n=3$，$\mathbb {R}³$向量如$(1, 2, 3)$，
+* 更一般地，$\mathbb {R}^n$中的*n*维向量：$(1, 2, 3, 4, \ldots )$，
 
 在我们的例子中，我们使用了 26 维向量来按字母顺序排列文本的字符计数。
+
 一个*n*维向量空间有两个称为：
 
-1.  两个向量的加法，记为$+$；
-
-2.  向量与标量（实数）的乘法，用点“$\cdot $”表示。
+1. 两个向量的加法，记为$+$；
+2. 向量与标量（实数）的乘法，用点“$\cdot $”表示。
 
 设$\mathbf {u}$和$\mathbf {v}$为两个向量：
+
 $$
+
 \begin{aligned}
+
 \begin{array}{lcl}
+
 \mathbf{u} &=& (u_1, u_2, \ldots, u_n),\\
+
 \mathbf{v} &=& (v_1, v_2, \ldots, v_n),
+
 \end{array}
+
 \end{aligned}
+
 $$
+
 $\lambda $为一个标量。运算的结果是：
 
-1.  加法：$\mathbf {u} + \mathbf {v}$，一个向量：$(u_1 + v_1, u_2 + v_2, \ldots , u_n + v_n)$；
-
-2.  标量乘法：$\lambda \cdot \mathbf {u}$，一个向量。我们通常省略点：$(\lambda u_1, \lambda u_2, \ldots , \lambda u_n)$。
+1. 加法：$\mathbf {u} + \mathbf {v}$，一个向量：$(u_1 + v_1, u_2 + v_2, \ldots , u_n + v_n)$；
+2. 标量乘法：$\lambda \cdot \mathbf {u}$，一个向量。我们通常省略点：$(\lambda u_1, \lambda u_2, \ldots , \lambda u_n)$。
 
 我们看到它们在 NumPy 和 PyTorch 中有直接的实现。
 
 ## 5.3 NumPy 函数
 
 NumPy 拥有本书中我们需要的所有基本数学函数。当输入值是数组时，NumPy 函数应用于每个单独的元素。我们说这些函数是**向量化**的。数学函数的例子包括平方根和余弦。我们设置小数点后三位的精度：
+
 ```python
 np.set_printoptions(precision=3)
 ```
+
 并应用函数：
+
 ```python
 np.sqrt(iliad_cnt)     # array([225.867,  94.541, 107.508, ...])
 np.cos(iliad_cnt)      # array([ -0.948, -0.986, -0.997,  0.993,, ...])
 ```
+
 这与仅适用于单个数字（而不是数字列表）的 Python 函数形成对比。语句：
+
 ```python
 math.sqrt(iliad_cnt)  # TypeError
 ```
+
 会抛出类型错误。
 
 然而，我们可以使用`np.vectorize()`向量化一个 Python 函数：
+
 ```python
 np_sqrt = np.vectorize(math.sqrt)
 np_sqrt(iliad_cnt)     # array([225.867,  94.541, 107.508, ...])
 ```
+
 Python 的`sum()`函数返回列表中项目的总和。NumPy 将返回数组中所有元素的总和：
+
 ```python
 np.sum(odyssey_cnt)  # 472937
 ```
+
 使用总和，我们可以计算字母的相对频率，首先从计数向量开始，可以是标量与向量的乘法，$\lambda \mathbf {v}$，其中$\lambda $是总和的倒数，$\mathbf {v}$是计数向量：
+
 ```python
 iliad_dist = (1/np.sum(iliad_cnt)) * iliad_cnt
 odyssey_dist = (1/np.sum(odyssey_cnt)) * odyssey_cnt
 ```
+
 或者作为除法：
+
 ```python
 iliad_cnt / np.sum(iliad_cnt)    # array([0.081, 0.014, 0.018, 0.045, ...])
 odyssey_cnt / np.sum(odyssey_cnt)    # array([0.08 , 0.014, 0.018, 0.044, ...])
@@ -4396,33 +4473,40 @@ odyssey_cnt / np.sum(odyssey_cnt)    # array([0.08 , 0.014, 0.018, 0.044, ...])
 ## 5.4 点积
 
 两个等长向量$\mathbf {u} = (u_{1}, u_{2}, \ldots , u_{n})$和$\mathbf {v} = (v_{1}, v_{2}, \ldots , v_{n})$的点积定义为$\mathbf {u} \cdot \mathbf {v} = \sum _i u_i v_i$。对应的 NumPy 函数是`np.dot()`或`@`中缀运算符：
+
 ```python
 np.dot(np.array([1, 2, 3]), np.array([4, 5, 6])) # 32
 np.array([1, 2, 3]) @ np.array([4, 5, 6])        # 32
 ```
+
 现在让我们将其应用于从*伊利亚特*和*奥德赛*中提取的两个字母频率向量：
+
 ```python
 np.dot(iliad_dist, odyssey_dist)    # 0.06581149298284382
 ```
+
 或者使用`@`：
+
 ```python
 iliad_dist @ odyssey_dist    # 0.06581149298284382
 ```
 
 ### 5.4.1 向量的欧几里得范数
 
-
-
 向量与其自身的点积定义了欧几里得向量空间中的一个度量。其平方根被称为范数：
+
 ![$$\displaystyle \begin{aligned} ||\mathbf{u}|| = \sqrt{\mathbf{u} \cdot \mathbf{u}}. \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equb.png)
+
 它对应于向量的大小（其长度）。
 
-*   在 NumPy 中，我们使用 `np.linalg.norm()` 函数来计算它：
+* 在 NumPy 中，我们使用 `np.linalg.norm()` 函数来计算它：
+
     ```python
     np.linalg.norm(np.array([1, 2, 3]))  # 3.74
     ```
 
-*   在 PyTorch 中，只需使用 `torch.linalg.vector_norm()`：
+* 在 PyTorch 中，只需使用 `torch.linalg.vector_norm()`：
+
     ```python
     torch.linalg.vector_norm(torch.tensor([1.0, 2.0, 3.0]))  # tensor(3.74)
     ```
@@ -4430,8 +4514,11 @@ iliad_dist @ odyssey_dist    # 0.06581149298284382
 ### 5.4.2 两个向量的余弦值
 
 最后，利用前面章节的运算符和函数，我们可以计算两个向量之间夹角的广义余弦值。我们将把它应用于文档或单词的数值表示。这是一个我们将经常用来量化它们相似性的属性。给定两个向量 ![$$\mathbf {u}$$](img/116925_3_En_5_Chapter_TeX_IEq25.png) 和 ![$$\mathbf {v}$$](img/116925_3_En_5_Chapter_TeX_IEq26.png)，它们夹角的余弦值定义为它们的点积除以它们范数的乘积：
+
 ![$$\displaystyle \begin{aligned} \cos{}(\widehat{\mathbf{u}, \mathbf{v}}) = \frac{\mathbf{u} \cdot \mathbf{v}}{||\mathbf{u}|| . ||\mathbf{v}||}. \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equc.png)
+
 我们现在将这个公式应用于代表*《伊利亚特》*和*《奥德赛》*的两个字母频率向量，得到余弦值：
+
 ```python
 (iliad_dist @ odyssey_dist) / (
     np.linalg.norm(iliad_dist) *
@@ -4443,20 +4530,31 @@ iliad_dist @ odyssey_dist    # 0.06581149298284382
 ### 5.4.3 数学中的点积
 
 在数学中，点积是一种双线性形式，它将两个向量映射到一个标量：
+
 ![$$\displaystyle \begin{aligned} \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R} \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equd.png)
+
 ![$$\displaystyle \begin{aligned} f(\mathbf{u}, \mathbf{v}) = z. \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Eque.png)
+
 给定两个向量 ![$$\mathbf {u}$$](img/116925_3_En_5_Chapter_TeX_IEq27.png) 和 ![$$\mathbf {v}$$](img/116925_3_En_5_Chapter_TeX_IEq28.png)，其中：
+
 ![$$\displaystyle \begin{aligned} \begin{array}{lcl} \mathbf{u} &amp; = &amp; (u_1, u_2, \ldots, u_n),\\ \mathbf{v} &amp; = &amp; (v_1, v_2, \ldots, v_n),\\ \end{array} \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equf.png)
+
 它被定义为
+
 ![$$\displaystyle \begin{aligned} \begin{array}{lcl} \mathbf{u} \cdot \mathbf{v} &amp;=&amp; \sum_i u_i v_i . \end{array} \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equg.png)
+
 当向向量空间添加这样一个乘积时，我们就得到了一个欧几里得向量空间。
 
 ### 5.4.4 逐元素乘积
 
 我们还可以定义一种逐元素乘积，称为哈达玛积：
+
 ![$$\displaystyle \begin{aligned} \mathbf{u} \odot \mathbf{v} = (u_1 v_1, u_2 v_2, \ldots, u_n v_n). \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equh.png)
+
 哈达玛积不是向量空间的一部分，但它是一种方便的操作。
+
 在 NumPy 和 PyTorch 中，逐元素乘积运算符是 `*`：
+
 ```python
 np.array([1, 2, 3]) * np.array([4, 5, 6])  # array([ 4, 10, 18])
 ```
@@ -4468,21 +4566,27 @@ np.array([1, 2, 3]) * np.array([4, 5, 6])  # array([ 4, 10, 18])
 在统计学中，数据传统上被安排在表格中，其中行代表观测值或对象，列代表特定属性的值。在表 5.1 中，每一行与一个特定的文本或文档相关联，并且给定一行，各列显示字母计数。这是我们在本书中遵循的数据集格式。
 
 跳过表 5.1 中的第一列以及给出文本和字母名称的第一行，我们得到一个具有统一数值数据类型的矩形表格，称为**矩阵**。当与数据集相关联时，我们通常将其表示为 `X`：
+
 ![$$\displaystyle \begin{aligned} {X} = \begin{bmatrix} 51016 &amp; 8938 &amp; 11558 &amp; 28331 &amp; 77461 &amp; 16114 &amp; 12595 &amp; 50192 &amp; 38149 &amp; 1624\\ 37627 &amp; 6595 &amp; 8580 &amp; 20736 &amp; 59777 &amp; 10449 &amp; 9803 &amp; 34785 &amp; 28793 &amp; 424\\ 2716 &amp; 577 &amp; 722 &amp; 1440 &amp; 4363 &amp; 846 &amp; 806 &amp; 2508 &amp; 2250 &amp; 22\\ 6841 &amp; 1618 &amp; 2016 &amp; 4027 &amp; 12110 &amp; 2424 &amp; 2147 &amp; 6987 &amp; 6035 &amp; 59\\ 36675 &amp; 6867 &amp; 10023 &amp; 23862 &amp; 55367 &amp; 11618 &amp; 9606 &amp; 33055 &amp; 30576 &amp; 907\\ \end{bmatrix} \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equi.png)
 
 ### 5.5.1 NumPy 中的矩阵
 
 与向量类似，我们从计数的列表的列表创建一个矩阵，这次包含整个数据集：
+
 ```python
 hv_cnts = np.array(cnt_lists)
 hv_cnts  # array([[51016,  8938, 11558, ...],
          #        [37627,  6595,  8580, ...], ...]])
 ```
+
 与向量一样，数据类型是从输入数字推断出来的，是一个 64 位整数：
+
 ```python
 hv_cnts.dtype  # dtype('int64')
 ```
+
 而形状，这次给出了矩阵的大小，这里是 5 ![$$\times $$](img/116925_3_En_5_Chapter_TeX_IEq29.png) 26，因为我们有 5 个文本，由 26 个字母的计数表示：
+
 ```python
 hv_cnts.shape  # (5, 26)
 ```
@@ -4490,11 +4594,14 @@ hv_cnts.shape  # (5, 26)
 ### 5.5.2 索引和切片
 
 与向量一样，我们使用索引来读取或赋值数组中的元素，例如：
+
 ```python
 iliad_cnt[2]   # 11558
 hv_cnts[1, 2]  # 8580
 ```
+
 切片运算符使我们能够提取数组的部分：
+
 ```python
 hv_cnts[:, 2]    # array([11558,  8580,   722,  2016, 10023])
 hv_cnts[1, :]    # array([37627,  6595,  8580, 20736, ...])
@@ -4511,6 +4618,7 @@ hv_cnts[3:, 2:4] # array([[ 2016,  4027],
 要访问向量中的一个元素，我们需要一个索引；对于矩阵，我们需要两个索引。更一般地，我们通过索引的数量来表征多维数组或张量。这个数量被称为张量的阶，其中每个索引对应于数组的一个轴。在 NumPy 中，轴从 0 开始编号。对于矩阵，轴 0 对应于沿行的垂直轴，而轴 1 是沿列的水平轴。
 
 请注意，阶、秩和维度之间经常存在混淆。阶通常被称为（不恰当地）秩。在 NumPy 中，数组的索引数量被称为维数，并存储在 `ndim` 属性中：
+
 ```python
 odyssey_cnt.ndim  # 1
 hv_cnts.ndim      # 2
@@ -4522,98 +4630,88 @@ hv_cnts.ndim      # 2
 
 ### 5.5.4 标量加法和乘法
 
-
-
 与向量类似，我们对两个大小相同的矩阵进行加法运算，例如大小为 $$(2, 2)$$ 的矩阵：
+
 $$
+
 \displaystyle \begin{aligned} A = \begin{bmatrix} a_{11} &a_{12} \\ a_{21} &a_{22}\\ \end{bmatrix} ; B = \begin{bmatrix} b_{11} &b_{12} \\ b_{21} &b_{22}\\ \end{bmatrix} \end{aligned}
+
 $$
+
 通过将相同位置的元素相加：
-$$
-\displaystyle \begin{aligned} A + B = \begin{bmatrix} a_{11} + b_{11} &a_{12} + b_{12}\\ a_{21} + b_{21} &a_{22} + b_{22}\\ \end{bmatrix}, \end{aligned}
-$$
-例如：
-$$
-\displaystyle \begin{aligned} \begin{bmatrix} 1 &2 \\ 3 &4\\ \end{bmatrix} + \begin{bmatrix} 5 &6 \\ 7 &8\\ \end{bmatrix} = \begin{bmatrix} 6 &8 \\ 10 &12\\ \end{bmatrix}. \end{aligned}
-$$
-我们将矩阵乘以标量，方法是将每个元素乘以该标量：
-$$
-\displaystyle \begin{aligned} \lambda A = \begin{bmatrix} \lambda a_{11} & \lambda a_{12} \\ \lambda a_{21} &\lambda a_{22}\\ \end{bmatrix}, \end{aligned}
-$$
-例如：
-$$
-\displaystyle \begin{aligned} 0.5 \begin{bmatrix} 1 &2 \\ 3 &4\\ \end{bmatrix} = \begin{bmatrix} 0.5 &1 \\ 1.5 &2\\ \end{bmatrix}. \end{aligned}
-$$
-这两种运算在 NumPy 中都有直接的实现：
-```python
-np.array([[1, 2], [3, 4]]) + np.array([[5, 6], [7, 8]])
-# array([[ 6,  8],
-# [10, 12]])
 
-0.5 * np.array([[1, 2], [3, 4]])
-# array([[0.5, 1. ],
-# [1.5, 2. ]])
-```
+$$
 
-以下是使用我们的数据集的另一个示例：
-```python
-hv_cnts - 2 * hv_cnts  # array([[-51016,  -8938, -11558, ...],
-# [-37627,  -6595,  -8580, ...],
-# ...]])
-```
 
-### 5.5.5 PyTorch 中的矩阵
+
+# 矩阵运算
+
+## 5.5.5 PyTorch 中的矩阵
 
 在 PyTorch 中，我们使用与 NumPy 类似的语法创建矩阵：
+
 ```python
 hv_cnts_pt = torch.tensor(cnt_lists)
 hv_cnts_pt   # tensor([[51016,  8938, 11558, ...],
 # [37627,  6595,  8580, ...],
 # ...])
 ```
+
 我们使用以下方式获取数据类型：
+
 ```python
 hv_cnts_pt.dtype         # torch.int64
 ```
+
 使用以下方式获取维度数（阶数）：
+
 ```python
 hv_cnts_pt.dim()         # 2
 ```
+
 使用以下方式获取大小：
+
 ```python
 hv_cnts_pt.size()        # torch.Size([5, 26])
 ```
+
 并使用 `dim` 参数名获取特定维度的大小：
+
 ```python
 hv_cnts_pt.size(dim=0)   # 5
 hv_cnts_pt.size(dim=1)   # 26
 ```
+
 与其他 Python 索引一样，我们可以使用负数，`-1` 表示最后一个维度：
+
 ```python
 hv_cnts_pt.size(dim=-1)  # 26
 ```
 
-### 5.5.6 矩阵创建函数
+## 5.5.6 矩阵创建函数
 
-NumPy 和 PyTorch 都提供了创建具有特定初始值的 $$(m, n)$$ 大小矩阵的函数，例如
+NumPy 和 PyTorch 都提供了创建具有特定初始值的 $(m, n)$ 大小矩阵的函数，例如：
 
-*   用零填充：`np.zeros((m,n))` 和 `torch.zeros((m,n))`；
-*   用一填充：`np.ones((m,n))` 和 `torch.ones((m,n))`；
-*   用均匀分布的随机值填充：`np.random.rand(m, n)` 和 `torch.rand(m, n)`；
-*   用正态分布的随机值填充：`np.random.randn(m, n)` 和 `torch.randn(m, n)`。
+- 用零填充：`np.zeros((m,n))` 和 `torch.zeros((m,n))`；
+- 用一填充：`np.ones((m,n))` 和 `torch.ones((m,n))`；
+- 用均匀分布的随机值填充：`np.random.rand(m, n)` 和 `torch.rand(m, n)`；
+- 用正态分布的随机值填充：`np.random.randn(m, n)` 和 `torch.randn(m, n)`。
 
 我们使用 `np.eye(n)` 和 `torch.eye(n)` 创建对角线为一、其他位置为零的单位方阵。
 
-### 5.5.7 应用函数
+## 5.5.7 应用函数
 
 与向量一样，我们可以将 NumPy 和 PyTorch 函数（如平方根或余弦）应用于矩阵的所有元素。我们也可以选择性地将它们应用于特定维度，例如，通过按列求和来计算整个语料库中某个字母的计数，或通过按行求和来计算文本中的字母总数。为此，我们必须在 NumPy 中指定 `axis` 参数的值，`0` 表示沿行方向，因此给出每列的和，`1` 表示沿列方向，给出每行的和：
+
 ```python
 np.sum(hv_cnts)          # 1705964
 np.sum(hv_cnts, axis=0)  # array([ 134875,  24595,  32899, ...])
 np.sum(hv_cnts, axis=1)  # array([629980, 472937,  36313,  96739,
 # 469995])
 ```
+
 在 PyTorch 中，我们使用 `dim` 参数：
+
 ```python
 torch.sum(hv_cnts_pt)          # tensor(1705964)
 torch.sum(hv_cnts_pt, dim=0)   # tensor([ 134875,  24595,  32899, ...])
@@ -4621,54 +4719,71 @@ torch.sum(hv_cnts_pt, dim=1)   # tensor([629980, 472937,  36313,  96739,
 # 469995])
 ```
 
-### 5.5.8 转置和重塑数组
+## 5.5.8 转置和重塑数组
 
-矩阵的转置是一个操作，我们交换元素的索引。$$X = [x_{ij}]$$ 的转置记为 $$X^\intercal = [y_{ij}]$$，其中 $$y_{ij} = x_{ji}$$。我们在 NumPy 或 PyTorch 中通过添加 `T` 后缀来转置矩阵：
+矩阵的转置是一个操作，我们交换元素的索引。$X = [x_{ij}]$ 的转置记为 $X^\intercal = [y_{ij}]$，其中 $y_{ij} = x_{ji}$。我们在 NumPy 或 PyTorch 中通过添加 `T` 后缀来转置矩阵：
+
 ```python
 hv_cnts.T  # array([[51016, 37627,  2716,  6841, 36675],
 # [ 8938,  6595,   577,  1618,  6867],
 # [11558,  8580,   722,  2016, 10023],
 # ...]])
 ```
+
 请注意，NumPy 向量（一阶张量）的转置是同一个向量。`iliad_cnt` 的转置：
+
 ```python
 iliad_cnt.T   # array([51016,  8938, 11558,...])
 ```
+
 与 `iliad_cnt` 相同。
 
 在程序中转置 NumPy 向量可能是一个设计错误。在 PyTorch 中，对维度不为 2 的张量执行此操作已被弃用，并会打印警告（在未来版本中将抛出错误）。
 
 向量的视觉表示，如行或列，例如：
+
 $$
 \displaystyle \begin{aligned} \mathbf{x} = \begin{bmatrix} x_1,&x_2,& \ldots,& x_n\\ \end{bmatrix} \text{和 } \mathbf{y} = \begin{bmatrix} y_1\\ y_2\\ \ldots\\ y_n\\ \end{bmatrix}, \end{aligned}
 $$
-从数值角度来看是等价的。如果我们想区分它们，必须创建行向量或列向量，它们实际上是矩阵，我们需要在 NumPy 和 PyTorch 中明确说明这一点。我们使用这些索引创建单行矩阵（$$1 \times n$$ 矩阵）或单列矩阵（$$n \times 1$$ 矩阵）：
+
+从数值角度来看是等价的。如果我们想区分它们，必须创建行向量或列向量，它们实际上是矩阵，我们需要在 NumPy 和 PyTorch 中明确说明这一点。我们使用这些索引创建单行矩阵（$1 \times n$ 矩阵）或单列矩阵（$n \times 1$ 矩阵）：
+
 $$
 \displaystyle \begin{aligned} \mathbf{x} = \begin{bmatrix} x_{1,1},&x_{1,2},& \ldots,& x_{1,n}\\ \end{bmatrix} \text{和 } \mathbf{y} = \begin{bmatrix} y_{1,1}\\ y_{2,1}\\ \ldots\\ y_{n,1}\\ \end{bmatrix}. \end{aligned}
 $$
+
 我们的行或列向量的元素现在有两个索引，我们可以对它们进行转置。行向量的转置是列向量，反之亦然。
 
 我们通过将其包装在列表中来创建行向量：
+
 ```python
 np.array([iliad_cnt])   # array([[51016,  8938, 11558, ...]])
 np.array([iliad_cnt]).shape  # (1, 26)
 ```
+
 然后我们通过转置行向量来创建列向量：
+
 ```python
 np.array([iliad_cnt]).T    # array([[51016],
 # [ 8938],
 # [11558],
 # ...])
 ```
+
 我们也可以使用 `reshape` 并指定新的形状参数来改变向量或矩阵的形状，例如：
+
 ```python
 iliad_cnt.reshape(1, 26)
 ```
-以创建行向量，或者让 NumPy 用 $$-1$$ 猜测缺失的维度：
+
+以创建行向量，或者让 NumPy 用 $-1$ 猜测缺失的维度：
+
 ```python
 iliad_cnt.reshape(1, -1)   # array([[51016,  8938, 11558, ...]])
 ```
+
 我们类似地创建列向量：
+
 ```python
 iliad_cnt.reshape(-1, 1)   # array([[51016],
 # [ 8938],
@@ -4676,16 +4791,17 @@ iliad_cnt.reshape(-1, 1)   # array([[51016],
 # ...])
 ```
 
-### 5.5.9 使用 PyTorch 重塑
-
-
+## 5.5.9 使用 PyTorch 重塑
 
 在 PyTorch 中，我们可以像在 NumPy 中一样使用 `reshape()` 方法，也可以使用 `torch.unsqueeze(tensor, dim)`，它会在指定的 `dim` 索引处增加一个维度。例如，当 `dim` 值为 0 时，元素 $x_i$ 变为 $x_{0,i}$：
+
 ```python
 torch.unsqueeze(torch.tensor([1, 2, 3]), 0)
 # tensor([[1, 2, 3]])
 ```
+
 而当 `dim` 值为 1 时，$x_i$ 变为 $x_{i,0}$：
+
 ```python
 torch.unsqueeze(torch.tensor([1, 2, 3]), 1)
 # tensor([[1],
@@ -4697,7 +4813,7 @@ torch.unsqueeze(torch.tensor([1, 2, 3]), 1)
 
 在物理内存层面，PyTorch 将张量元素存储在块中，并根据张量大小读取这些元素。`view()` 返回一个具有新大小的张量，告诉 PyTorch 必须如何读取元素。数据将保持不变，它只改变了从内存中读取数据的方式。要应用 `view()`，这些块必须是连续的，否则会失败。`reshape()` 总是返回一个张量。如果块是连续的，它与输入张量共享数据；如果不连续，则会克隆数据。通常使用 `reshape()` 更安全。
 
-### 5.5.10 广播
+## 5.5.10 广播
 
 到目前为止，我们已经看到可以对两个大小相等的矩阵进行加法或减法运算，也可以将矩阵乘以或除以一个标量。NumPy 定义了额外的规则来处理不同大小矩阵的加法和逐元素乘法。这些规则会自动复制某些元素，使矩阵大小相等，然后应用运算。这被称为**广播**。
 
@@ -4706,6 +4822,7 @@ torch.unsqueeze(torch.tensor([1, 2, 3]), 1)
 在第 5.3 节中，我们使用了标量乘法（或除法）来计算文本中的字母分布。我们将为数据集复制此操作。这将涉及两个矩阵：存储在 `hv_cnts` 矩阵中的文本字母计数，以及一个包含每个文本字母总和的列向量。
 
 使用广播，列向量与矩阵相乘的结果是：
+
 $$
 \begin{aligned}
 \begin{bmatrix}
@@ -4733,9 +4850,11 @@ x_{5,1}&x_{5,2}&x_{5,3}& x_{5,4}& \ldots\\
 \end{bmatrix},
 \end{aligned}
 $$
+
 其中 NumPy 通过复制向量的元素来扩展向量，使其与矩阵大小匹配。然后应用逐元素乘法。算术运算符可以是加法、减法或除法。
 
 我们在上一节中计算了计数的总和，NumPy 返回了一个行向量。要将除法应用于行，我们需要将这些总和转换为列向量：
+
 ```python
 np.array([np.sum(hv_cnts, axis=1)]).T
 # array([[629980],
@@ -4746,6 +4865,7 @@ np.array([np.sum(hv_cnts, axis=1)]).T
 ```
 
 然后我们可以计算相对频率：
+
 ```python
 hv_dist = hv_cnts / np.array([np.sum(hv_cnts, axis=1)]).T
 # array([[0.081, 0.014, 0.018, ...],
@@ -4755,6 +4875,7 @@ hv_dist = hv_cnts / np.array([np.sum(hv_cnts, axis=1)]).T
 ```
 
 与向量一样，当我们对大小相同的张量应用逐元素乘积时，我们称之为哈达玛积：
+
 $$
 \begin{aligned}
 \begin{bmatrix}
@@ -4782,7 +4903,9 @@ x_{5,1}y_{5,1}& x_{5,2}y_{5,2}&x_{5,3}y_{5,3}&x_{5,4}y_{5,4}& \ldots\\
 \end{bmatrix},
 \end{aligned}
 $$
+
 例如：
+
 ```python
 hv_dist * hv_dist
 # array([[6.558e-03, 2.013e-04, 3.366e-04, ...],
@@ -4795,66 +4918,99 @@ hv_dist * hv_dist
 
 ### 5.6.1 矩阵-向量乘法
 
-矩阵 *X* 与向量 $\mathbf {y}$ 的乘法是机器学习中的常见操作。这个乘积 $X\mathbf {y}$ 是矩阵行与向量之间点积的序列，结果是一个向量：
-$$
-\begin{aligned}
-X\mathbf{y} = \begin{bmatrix}
-X_{1 .} \cdot \mathbf{y} \\
-X_{2 .} \cdot \mathbf{y} \\
-\ldots\\
-X_{n .} \cdot \mathbf{y} \\
-\end{bmatrix},
-\end{aligned}
-$$
-其中 $X_{i .}$ 表示矩阵 *X* 的第 $i^{\text{th}}$ 行。
+矩阵 *X* 与向量 $\mathbf {y}$ 的乘法是机器学习中的常见操作。这个乘积 $X\mathbf {y}$ 是矩阵行与向量之间点积的序列，结果是一个向量。
 
-在最简单的形式中，如果 *X* 只包含一行，我们就是将一个行向量乘以一个向量。结果将是一个只有一个坐标的向量：
+
+
 $$
+
 \begin{aligned}
-X \mathbf{y} = \begin{bmatrix}
-x_{1,1},&x_{1,2},& \ldots,& x_{1,n}\\
-\end{bmatrix}
-\begin{bmatrix}
-y_{1}\\
-y_{2}\\
+
+X\mathbf{y} = \begin{bmatrix}
+
+X_{1 .} \cdot \mathbf{y} \\
+
+X_{2 .} \cdot \mathbf{y} \\
+
 \ldots\\
-y_{n}\\
-\end{bmatrix}
-= [\sum_{i = 1}^n x_{1,i} y_{i}].
+
+X_{n .} \cdot \mathbf{y} \\
+
+\end{bmatrix},
+
 \end{aligned}
+
+$$
+
+其中 $X_{i .}$ 表示矩阵 `X` 的第 $i^{\text{th}}$ 行。
+
+在最简单的形式中，如果 `X` 只包含一行，我们就是将一个行向量乘以一个向量。结果将是一个只有一个坐标的向量：
+
+$$
+
+\begin{aligned}
+
+X \mathbf{y} = \begin{bmatrix}
+
+x_{1,1},&x_{1,2},& \ldots,& x_{1,n}\\
+
+\end{bmatrix}
+
+\begin{bmatrix}
+
+y_{1}\\
+
+y_{2}\\
+
+\ldots\\
+
+y_{n}\\
+
+\end{bmatrix}
+
+= [\sum_{i = 1}^n x_{1,i} y_{i}].
+
+\end{aligned}
+
 $$
 
 使用 NumPy，矩阵-向量乘法，以及更一般的矩阵乘法，使用中缀运算符 `@`。对于《伊利亚特》和《奥德赛》，结果如下：
+
 ```python
 hv_dist[0, :].reshape(1, -1) @ hv_dist[1, :]
 # array([0.066])
 ```
+
 其中我们将第一个向量重塑为行向量。
 
 再次注意，坐标值等于向量的点积：
+
 ```python
 np.dot(hv_dist[0, :], hv_dist[1, :])
 ```
+
 或
+
 ```python
 hv_dist[0, :] @ hv_dist[1, :]
 ```
 
 ### 5.6.2 矩阵乘法
 
+两个矩阵 `X` 和 `Y` 的乘积，其尺寸分别为 `(n, p)` 和 `(p, q)`，是矩阵-向量乘法对 `Y` 所有列的推广。它是一个尺寸为 `(n, q)` 的矩阵，定义为：
 
-
-两个矩阵 `X` 和 `Y` 的乘积，其尺寸分别为 `$(n, p)$` 和 `$(p, q)$`，是矩阵-向量乘法对 `Y` 所有列的推广。它是一个尺寸为 `$(n, q)$` 的矩阵，定义为：
 `$$\displaystyle \begin{aligned} XY = \begin{bmatrix} X_{1 .} \cdot Y_{. 1} & X_{1 .} \cdot Y_{. 2}& \ldots&X_{1 .} \cdot Y_{. q}\\ X_{2 .} \cdot Y_{. 1} & X_{2 .} \cdot Y_{. 2}& \ldots&X_{2 .} \cdot Y_{. q}\\ \ldots\\ X_{n .} \cdot Y_{. 1} & X_{n .} \cdot Y_{. 2}& \ldots&X_{n .} \cdot Y_{. q} \\ \end{bmatrix}, \end{aligned}$$`
-其中 `$Y_{. i}$` 表示矩阵 `Y` 的第 `$i^{\text{th}}$` 列。
+
+其中 $Y_{. i}$ 表示矩阵 `Y` 的第 $i^{\text{th}}$ 列。
 
 我们在 NumPy 和 PyTorch 中使用中缀运算符 `@` 来计算矩阵乘积：`X @ Y`。
 
 ### 5.6.3 计算余弦值
 
-我们现在将计算 `hv_dist` 矩阵中所有代表作品的向量对（即矩阵的行）的余弦值。为此，我们将首先计算所有向量对的点积 `$\mathbf {x} \cdot \mathbf {y}$`，然后计算范数 `$||\mathbf {x}||$` 和 `$||\mathbf {y}||$`，范数的乘积 `$||\mathbf {x}|| \cdot ||\mathbf {y}||$`，最后计算余弦值 `$\displaystyle {\frac {\mathbf {x} \cdot \mathbf {y}}{||\mathbf {x}|| \cdot ||\mathbf {y}||}}$`。
+我们现在将计算 `hv_dist` 矩阵中所有代表作品的向量对（即矩阵的行）的余弦值。为此，我们将首先计算所有向量对的点积 $\mathbf {x} \cdot \mathbf {y}$，然后计算范数 $||\mathbf {x}||$ 和 $||\mathbf {y}||$，范数的乘积 $||\mathbf {x}|| \cdot ||\mathbf {y}||$，最后计算余弦值 $\displaystyle {\frac {\mathbf {x} \cdot \mathbf {y}}{||\mathbf {x}|| \cdot ||\mathbf {y}||}}$。
 
-1.  矩阵 `${X}$` 所有行的点积 `$\mathbf {x} \cdot \mathbf {y}$` 就是 `${X} {X}^\intercal $`：
+1.  矩阵 ${X}$ 所有行的点积 $\mathbf {x} \cdot \mathbf {y}$ 就是 ${X} {X}^\intercal $：
+
     ```python
     hv_dot = hv_dist @ hv_dist.T
     # array([[0.066, 0.066, 0.065, 0.066, 0.065],
@@ -4864,15 +5020,19 @@ hv_dist[0, :] @ hv_dist[1, :]
     #        [0.065, 0.065, 0.064, 0.065, 0.065]])
     ```
 
-2.  对于向量范数 `$||\mathbf {x}||$` 和 `$||\mathbf {y}||$`，我们可以使用 `np.linalg.norm()`。这里我们将使用基本运算来分解计算过程。我们将应用哈达玛积 `$X \odot X$` 来得到坐标的平方，然后沿行求和，最后开平方根：
+2.  对于向量范数 $||\mathbf {x}||$ 和 $||\mathbf {y}||$，我们可以使用 `np.linalg.norm()`。这里我们将使用基本运算来分解计算过程。我们将应用哈达玛积 $X \odot X$ 来得到坐标的平方，然后沿行求和，最后开平方根：
+
     ```python
     hv_norm = np.sqrt(np.sum(hv_dist * hv_dist, axis=1))
     # array([0.257, 0.257, 0.253, 0.257, 0.255])
     ```
 
-3.  我们将范数的乘积 `$||\mathbf {x}|| \cdot ||\mathbf {y}||$` 计算为列向量与行向量的矩阵乘积，如下所示：
+3.  我们将范数的乘积 $||\mathbf {x}|| \cdot ||\mathbf {y}||$ 计算为列向量与行向量的矩阵乘积，如下所示：
+
     `$$\displaystyle \begin{aligned} \begin{bmatrix} x_{1,1}\\ x_{2,1}\\ \ldots\\ x_{n,1}\\ \end{bmatrix} \begin{bmatrix} y_{1,1}, y_{1,2}, \ldots, y_{1,n}\\ \end{bmatrix} = \begin{bmatrix} x_{1,1} y_{1,1}& x_{1,1} y_{1,2}& \ldots&x_{1,1} y_{1,n}\\ x_{2,1} y_{1,1}& x_{2,1} y_{1,2}& \ldots&x_{2,1} y_{1,n}\\ \ldots\\ x_{n,1}y_{1,1}& x_{n,1} y_{1,2}& \ldots&x_{n,1} y_{1,n} \\ \end{bmatrix}. \end{aligned}$$`
+
     在 NumPy 中，这对应于：
+
     ```python
     hv_norm_pairs = hv_norm.reshape(-1, 1) @ hv_norm.reshape(1, -1)
     # array([[0.066, 0.066, 0.065, 0.066, 0.065],
@@ -4882,7 +5042,8 @@ hv_dist[0, :] @ hv_dist[1, :]
     #        [0.065, 0.065, 0.064, 0.065, 0.065]])
     ```
 
-4.  现在我们几乎完成了余弦值的计算。我们只需要将矩阵元素除以范数乘积 `$\displaystyle {\frac {\mathbf {x} \cdot \mathbf {y}}{||\mathbf {x}|| \cdot ||\mathbf {y}||}}$`：
+4.  现在我们几乎完成了余弦值的计算。我们只需要将矩阵元素除以范数乘积 $\displaystyle {\frac {\mathbf {x} \cdot \mathbf {y}}{||\mathbf {x}|| \cdot ||\mathbf {y}||}}$：
+
     ```python
     hv_cos = hv_dot / hv_norm_pairs
     # array([[1.   , 0.999, 0.997, 0.996, 0.995],
@@ -4903,38 +5064,49 @@ hv_dist[0, :] @ hv_dist[1, :]
 矩阵-向量乘法对应于一个线性映射。如果我们在该乘法上加上一个向量，就得到了一个仿射映射。两者都是两个向量空间之间的函数。以下是映射的最简形式：
 
 *   线性映射（函数）
+
     `$$\displaystyle \begin{aligned} \begin{array}{lcl} \mathbb{R}& \to &\mathbb{R}\\ x & \to&f(x) = ax\\ \end{array} \end{aligned}$$`
 
 *   仿射映射（函数）
+
     `$$\displaystyle \begin{aligned} \begin{array}{lcl} \mathbb{R}& \to &\mathbb{R}\\ x & \to&f(x) = ax + b\\ \end{array} \end{aligned}$$`
 
 线性映射由以下性质定义：
+
 `$$\displaystyle \begin{aligned} \begin{array}{lcl} f(x + y) &=& f(x) + f(y)\\ f(\lambda x) &=& \lambda f(x) \end{array} \end{aligned}$$`
 
 ### 5.7.2 线性函数与向量
 
-我们可以将线性函数扩展到向量，例如这里使用 `$\mathbb {R}²$` 向量坐标的线性组合：
+我们可以将线性函数扩展到向量，例如这里使用 $\mathbb {R}²$ 向量坐标的线性组合：
+
 `$$\displaystyle \begin{aligned} \begin{array}{cclcc} \mathbb{R}²& \to &\mathbb{R}²\\ \mathbf{x} & \to&f(\mathbf{x}) &=& \mathbf{y}\\ \begin{bmatrix} x_1\\ x_2\\ \end{bmatrix} & \to & \begin{bmatrix} a_{11} x_1 + a_{12} x_2\\ a_{21} x_1 + a_{22} x_2\\ \end{bmatrix}& =& \begin{bmatrix} y_1\\ y_2\\ \end{bmatrix}\\ \mathbf{x}&\to& A\mathbf{x} & = & \mathbf{y} \end{array} \end{aligned}$$`
+
 用矩阵表示法，我们有：
+
 `$$\displaystyle \begin{aligned} A\mathbf{x} = \begin{bmatrix} a_{11} &a_{12} \\ a_{21} &a_{22}\\ \end{bmatrix} \begin{bmatrix} x_1\\ x_2\\ \end{bmatrix} = \begin{bmatrix} a_{11} x_1 + a_{12} x_2\\ a_{21} x_1 + a_{22} x_2\\ \end{bmatrix} = \begin{bmatrix} y_1\\ y_2\\ \end{bmatrix} = \mathbf{y} \end{aligned}$$`
-这是 `$\mathbf {x}$` 与矩阵每一行的点积。
+
+这是 $\mathbf {x}$ 与矩阵每一行的点积。
+
 等价的仿射映射是：
+
 `$$\displaystyle \begin{aligned} \begin{array}{cclc} \mathbf{x}&\to& A\mathbf{x} + \mathbf{b}& \\ \begin{bmatrix} x_1\\ x_2\\ \end{bmatrix} & \to & \begin{bmatrix} a_{11} &a_{12} \\ a_{21} &a_{22}\\ \end{bmatrix} \begin{bmatrix} x_1\\ x_2\\ \end{bmatrix} + \begin{bmatrix} b_1\\ b_2\\ \end{bmatrix}\\ \end{array} \end{aligned}$$`
 
 ### 5.7.3 矩阵示例
 
-
-
 让我们为线性系统赋予数值：
+
 $$\displaystyle \begin{aligned} \begin{array}{lcl} a_{11} x_1 + a_{12} x_2 &=& y_1\\ a_{21} x_1 + a_{22} x_2 &=& y_2\\ \end{array} \end{aligned}$$
 
 例如：
+
 $$\displaystyle \begin{aligned} \begin{array}{lcl} 1\times x_1 + 2\times x_2 &=& y_1\\ 3 \times x_1 + 4 \times x_2 &=& y_2\\ \end{array} \end{aligned}$$
 
 我们用矩阵表示为：
+
 $$\displaystyle \begin{aligned} \begin{bmatrix} 1 &2\\ 3 &4\\ \end{bmatrix} \begin{bmatrix} 5\\ 6\\ \end{bmatrix} = \begin{bmatrix} 17\\ 39\\ \end{bmatrix} \end{aligned}$$
 
 在 NumPy 中，这对应于：
+
 ```python
 A = np.array([[1, 2],
               [3, 4]])
@@ -4947,9 +5119,11 @@ A @ np.array([5, 6])
 我们已经看到，矩阵 $A =[a_{i,j}]$ 的转置定义为 $A^{\intercal } = [a_{j,i}]$。这是关于对角线翻转后的矩阵。
 
 我们有这个重要性质：
+
 $$\displaystyle \begin{aligned} (AB)^{\intercal} = B^{\intercal} A^{\intercal}. \end{aligned}$$
 
 在 NumPy 中用一个例子来说明：
+
 ```python
 A = np.array([[1, 2],
               [3, 4]])
@@ -4969,9 +5143,11 @@ B.T @ A.T
 ### 5.7.5 矩阵与旋转
 
 为了结束本节，让我们来看看向量旋转。从代数课程中我们知道，我们可以使用矩阵来计算角度为 $\theta$ 的旋转。对于二维向量，旋转矩阵是：
+
 $$\displaystyle \begin{aligned} {R}_{\theta} = \begin{bmatrix} \cos \theta &-\sin \theta \\ \sin \theta & \cos \theta \\ \end{bmatrix}. \end{aligned}$$
 
 我们创建一个角度为 $\pi /4$ 的 NumPy 旋转矩阵：
+
 ```python
 theta_45 = np.pi / 4
 rot_mat_45 = np.array([[np.cos(theta_45), -np.sin(theta_45)],
@@ -4981,25 +5157,30 @@ rot_mat_45 = np.array([[np.cos(theta_45), -np.sin(theta_45)],
 ```
 
 然后我们用这个角度旋转向量 (1, 1)，语句如下：
+
 ```python
 rot_mat_45 @ np.array([1, 1])
 # array([1.110e-16, 1.414e+00])
 ```
 
 NumPy 产生了舍入误差，因为精确值是：
+
 $$\displaystyle \begin{aligned} \begin{bmatrix} \frac{\sqrt{2}}{2} &-\frac{\sqrt{2}}{2}\\ \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2} \\ \end{bmatrix} \begin{bmatrix} 1\\ 1 \\ \end{bmatrix} = \begin{bmatrix} 0\\ \sqrt{2} \\ \end{bmatrix} \end{aligned}$$
 
 ### 5.7.6 函数复合
 
-两个函数 *f* 和 *g* 的复合是将 *g* 应用于变量 *x*，然后将 *f* 应用于 $g(x)$。它表示为：
+两个函数 `f` 和 `g` 的复合是将 `g` 应用于变量 `x`，然后将 `f` 应用于 $g(x)$。它表示为：
+
 $$\displaystyle \begin{aligned} (f \circ g)(x) = f(g(x)) \end{aligned}$$
 
 线性映射的复合等于它们的矩阵乘积：
+
 $$\displaystyle \begin{aligned} M_{(f\circ g)} = M_f M_g. \end{aligned}$$
 
 正如我们所见，我们通过计算 $M_f$ 与 $M_g$ 的每一列的乘积来计算 $M_{(f \circ g)}$。
 
 在 NumPy 和 PyTorch 中，矩阵乘积的运算符是 `@`。
+
 ```python
 M_fg = M_f @ M_g
 ```
@@ -5007,9 +5188,13 @@ M_fg = M_f @ M_g
 ### 5.7.7 应用于旋转
 
 一系列旋转，例如先旋转 $\pi /6$ 再旋转 $\pi /4$，是一个函数复合。它的矩阵就是各个旋转矩阵的乘积：
+
 $$\displaystyle \begin{aligned} {R}_{{\theta}_1} {R}_{{\theta}_2} = {R}_{{\theta}_1 + {\theta}_2}, \end{aligned}$$
 
+
+
 这里 ${R}_{\pi /4} {R}_{\pi /6} = {R}_{5\pi /12}$。这个乘积在 NumPy 中只需一行代码：
+
 ```python
 theta_30 = np.pi / 6
 rot_mat_30 = np.array([[np.cos(theta_30), -np.sin(theta_30)],
@@ -5022,12 +5207,15 @@ rot_mat_45 @ rot_mat_30
 ### 5.7.8 逆函数
 
 函数 *f* 的逆函数 *g* 定义为：
+
 $$\displaystyle \begin{aligned} \forall x, (f \circ g)(x) = (g \circ f)(x) = x. \end{aligned}$$
 
 它表示为：
+
 $$\displaystyle \begin{aligned} g = f^{-1}. \end{aligned}$$
 
 矩阵的表示法是：
+
 $$\displaystyle \begin{aligned} M M^{-1} = M^{-1}M = I, \end{aligned}$$
 
 其中 *I* 是对角线为 1 的单位矩阵。
@@ -5035,12 +5223,15 @@ $$\displaystyle \begin{aligned} M M^{-1} = M^{-1}M = I, \end{aligned}$$
 ### 5.7.9 在 NumPy 和 PyTorch 中求逆矩阵
 
 在 NumPy 中，我们有函数
+
 ```python
 np.linalg.inv(rot_mat_30)
 # array([[ 0.8660254,  0.5      ],
 # [-0.5      ,  0.8660254]])
 ```
+
 来求矩阵的逆。我们验证其乘积（几乎）得到单位矩阵：
+
 ```python
 np.linalg.inv(rot_mat_30) @ rot_mat_30
 # array([[1.00000000e+00, 0.00000000e+00],
@@ -5048,6 +5239,7 @@ np.linalg.inv(rot_mat_30) @ rot_mat_30
 ```
 
 在 PyTorch 中，函数是：
+
 ```python
 torch.linalg.inv(torch.from_numpy(rot_mat_30))
 ```
@@ -5064,24 +5256,32 @@ torch.linalg.inv(torch.from_numpy(rot_mat_30))
 
 图 5.1
 
-
-
-
 记 ![$$\mathbf {x} = (x_1, x_2, x_3)$$](img/116925_3_En_5_Chapter_TeX_IEq77.png) 为输入向量，以及 ![$${\mathbf {a}}^{(1)} = (a_1^{(1)}, a_2^{(1)}, a_3^{(1)}, a_4^{(1)})$$](img/116925_3_En_5_Chapter_TeX_IEq78.png) 为第一隐藏层的向量，我们将第一步的计算建模为一个仿射变换：
+
 ![$$\displaystyle \begin{aligned} {\mathbf{a}}^{(1)} = W^{(1)} \mathbf{x} + {\mathbf{b}}^{(1)}. \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equao.png)
+
 在神经网络中，第一层的矩阵元素 ![$$W^{(1)}$$](img/116925_3_En_5_Chapter_TeX_IEq79.png) 被称为权重，而截距，此处为 ![$${\mathbf {b}}^{(1)}$$](img/116925_3_En_5_Chapter_TeX_IEq80.png)，被称为偏置。注意在图 5.1 中，我们没有包含偏置。在本节的剩余部分，我们将暂时忽略它们以简化说明。
 
 ### 5.8.1 矩阵与数据集
 
 从左到右的层序列：
+
 ![$$\displaystyle \begin{aligned} \mathbf{x} \to W^{(1)} \to W^{(2)} \to W^{(3)} \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equap.png)
+
 对应于从右到左的矩阵乘法：
+
 ![$$\displaystyle \begin{aligned} W^{(3)} W^{(2)} W^{(1)} \mathbf{x}. \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equaq.png)
+
 更直观的方式是保持相同的顺序，从 ![$$\mathbf {x}$$](img/116925_3_En_5_Chapter_TeX_IEq81.png) 开始，然后链接 ![$$W^{(1)}$$](img/116925_3_En_5_Chapter_TeX_IEq82.png)、![$$W^{(2)}$$](img/116925_3_En_5_Chapter_TeX_IEq83.png) 和 ![$$W^{(3)}$$](img/116925_3_En_5_Chapter_TeX_IEq84.png)，这就是神经网络转置矩阵的原因。
+
 将 ![$$\mathbf {x}$$](img/116925_3_En_5_Chapter_TeX_IEq85.png) 输入表示为列向量（单列矩阵），第一网络层由矩阵 ![$$W^{(1)}$$](img/116925_3_En_5_Chapter_TeX_IEq86.png) 表示，我们有：
+
 ![$$\displaystyle \begin{aligned} \begin{array}{lcl} (W^{(1)}\mathbf{x})^\intercal &amp;=&amp; {\mathbf{x}}^\intercal W^{(1)^\intercal}.\\ \end{array} \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equar.png)
+
 ![$${\mathbf {x}}^\intercal $$](img/116925_3_En_5_Chapter_TeX_IEq87.png) 现在是一个行向量（单行矩阵）。这对应于我们在第 4.​3 节看到的表格数据集格式，其中观测值（样本）按行排列。我们将整个数据集记为 *X*，并以相同的操作数顺序计算矩阵乘积：![$$X W^\intercal $$](img/116925_3_En_5_Chapter_TeX_IEq88.png)。对于图 5.1 中的网络，我们有三个矩阵，得到：
+
 ![$$\displaystyle \begin{aligned} X W^{(1)\intercal} W^{(2)\intercal} W^{(3)\intercal} = \hat{\mathbf{y}}, \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equas.png)
+
 其中 ![$$\hat {\mathbf {y}}$$](img/116925_3_En_5_Chapter_TeX_IEq89.png) 表示输出向量。
 
 注意，矩阵与向量的乘法 ![$$W\mathbf {x}$$](img/116925_3_En_5_Chapter_TeX_IEq90.png) 是一个有效的操作，并且等于 ![$$\mathbf {x} W^\intercal $$](img/116925_3_En_5_Chapter_TeX_IEq91.png)。
@@ -5089,10 +5289,13 @@ torch.linalg.inv(torch.from_numpy(rot_mat_30))
 ### 5.8.2 矩阵与 PyTorch：单层
 
 我们现在可以检查 PyTorch 是否遵循此结构。我们使用 `Linear` 类创建一个层函数，参数为矩阵的大小。为了简单起见，我们将偏置设置为零。
+
 ```python
 layer1 = torch.nn.Linear(3, 4, bias=False)
 ```
+
 权重是随机初始化的，我们通过 `weight` 属性访问它们：
+
 ```python
 layer1.weight
 # tensor([[ 0.2472, -0.4360,  0.0955],
@@ -5100,13 +5303,17 @@ layer1.weight
 # [ 0.2489,  0.3770,  0.2392],
 # [-0.1870, -0.0463, -0.2020]])
 ```
+
 注意，这些数值每次运行都会不同。
 
 我们创建一个输入向量：
+
 ```python
 x = torch.tensor([1.0, 2.0, 3.0])
 ```
+
 并通过将 `x` 传递给 `layer1()` 函数，或使用矩阵乘法 ![$$W^{(1)}\mathbf {x}$$](img/116925_3_En_5_Chapter_TeX_IEq92.png) 或 ![$$\mathbf {x} W^{(1)\intercal }$$](img/116925_3_En_5_Chapter_TeX_IEq93.png) 来检查输出。由于 ![$$\mathbf {x}$$](img/116925_3_En_5_Chapter_TeX_IEq94.png) 是一个向量，我们不对它进行转置：
+
 ```python
 layer1(x)
 # tensor([-0.3382, -0.9072,  1.7203, -0.8855])
@@ -5121,12 +5328,15 @@ x @ layer1.weight.T
 ### 5.8.3 更多层
 
 在图 5.1 中，我们有三层：
+
 ```python
 layer1 = torch.nn.Linear(3, 4, bias=False)
 layer2 = torch.nn.Linear(4, 2, bias=False)
 layer3 = torch.nn.Linear(2, 1, bias=False)
 ```
+
 我们检查函数组合的输出是否与矩阵乘法的输出相同：
+
 ```python
 layer3(layer2(layer1(x)))
 # tensor([0.3210])
@@ -5140,41 +5350,54 @@ x @ layer1.weight.T @ layer2.weight.T @ layer3.weight.T
 PyTorch 与 NumPy 的一个区别在于，PyTorch 张量（即此处的标量、向量或矩阵）存储了转换它们的函数记录，以便自动计算其梯度。没有它，我们就无法找到解决问题的最优网络参数。我们将在第 7 章《线性与逻辑回归》中展开讨论，但在此之前，让我们先研究如何从 PyTorch 张量中提取梯度。
 
 作为一个例子，让我们考虑一条三维曲线：
+
 ![$$\displaystyle \begin{aligned} z = x² + xy + y² \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equat.png)
+
 其 Python 实现很简单：
+
 ```python
 def f(x, y):
     return x**2 + x * y + y**2
 ```
+
 它的梯度由偏导数给出：
+
 ![$$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\partial z}{\partial x} &amp;=&amp; 2x + y,\\ \frac{\partial z}{\partial y} &amp;=&amp; x + 2y\\ \end{array} } \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equau.png)
+
 在点 ![$$(3, 4)$$](img/116925_3_En_5_Chapter_TeX_IEq95.png) 处的手动梯度计算结果为：
+
 ![$$\displaystyle \begin{aligned} \begin{array}{lcl} \nabla f(3, 4) &amp;=&amp; (2 \times 3 + 4, 3 + 2 \times 4),\\ &amp;=&amp; (10, 11). \end{array} \end{aligned}$$](img/116925_3_En_5_Chapter_TeX_Equav.png)
+
 让我们创建两个张量来保存输入。我们指定希望记录应用于这些张量的函数，使用 `requires_grad`。这将使 PyTorch 能够计算梯度：
+
 ```python
 x = torch.tensor(3.0, requires_grad=True)
 y = torch.tensor(4.0, requires_grad=True)
 ```
+
 我们计算该点的函数值：
+
 ```python
 z = f(x, y)
 # tensor(37., grad_fn=<AddBackward0>)
 ```
+
 PyTorch 构建了张量计算中涉及的所有函数的图。在神经网络术语中，这被称为前向传播。我们使用 `grad_fn` 提取创建此变量的最后一个函数，对于 `z`：
+
 ```python
 z.grad_fn
 # <AddBackward0 at 0x1a2a66fb0>
 ```
+
 从这个函数开始，我们可以使用 `next_functions` 从末尾遍历计算图到输入，对于最后一个节点：
+
 ```python
 z.grad_fn.next_functions
 # ((<AddBackward0 at 0x1a2a65780>, 0),
 # (<PowBackward0 at 0x1a2a66cb0>, 0))
 ```
+
 然后递归进行。
-
-
-
 
 PyTorch 使用其 autograd 引擎，通过导数链式法则计算梯度。利用记录的操作，它从末端节点开始，使用 `backward()` 函数向后计算梯度：`z.backward()`，这样我们就可以得到相对于输入变量的梯度值：`x.grad`, `y.grad`（`tensor(10.)`, `tensor(11.)`）。我们可以使用 `torch_viz` 模块及其 `make_dot()` 函数来可视化张量的计算图：
 
@@ -5213,31 +5436,35 @@ Pierre M. Nugues^(1  )(1)Department of Computer Science, Lund University, Lund, 
 
 ## 6.1 编码与信息论
 
+
+
 信息论是编码设计的基础。Claude Shannon 可能以一篇开创性的文章（1948）开创了这个领域，他在其中定义了信息的度量：**熵**。在本节中，我们将介绍信息论的基本概念：熵、最优编码、交叉熵和**困惑度**。熵是衡量符号序列平均信息内容的一个非常通用的度量，我们将探讨它如何帮助我们设计高效的编码。
 
 ### 6.1.1 熵
 
-信息论将文本建模为符号序列。设 $x_1, x_2, \ldots , x_N$ 是表示字符的离散符号集。符号的**信息内容**定义为：
+信息论将文本建模为符号序列。设 `x_1, x_2, ..., x_N` 是表示字符的离散符号集。符号的**信息内容**定义为：
 
-$$I(x_i) = - \log _2 P(x_i) = \log _2 \frac{1}{P(x_i )}$$
+```
+I(x_i) = - log_2 P(x_i) = log_2 (1 / P(x_i))
+```
 
 并以比特为单位。当符号具有相等的概率时，它们被称为等概率的，并且：
 
-$$P(x_1) = P(x_2) = \ldots = P(x_N) = \frac{1}{N}$$
+```
+P(x_1) = P(x_2) = ... = P(x_N) = 1 / N
+```
 
-$x_i$ 的信息内容则为 $I(x_i) = \log _2 N$。
+`x_i` 的信息内容则为 `I(x_i) = log_2 N`。
 
-信息内容对应于编码符号集所需的比特数。假设字母表由 26 个不带重音的等概率字符和空格组成，其信息内容为 $\log _2 (26 + 1) = 4.75$，这意味着需要 5 比特来编码它。如果我们添加 16 个带重音的字符、大写字母、11 个标点符号（[, . ; : ? ! " – ( ) ’]）和空格，我们需要 $(26 + 16)\times 2 + 12 = 96$ 个符号。它们的信息内容是 $\log _2 96 = 6.58$，可以用 7 比特编码。
-
-
+信息内容对应于编码符号集所需的比特数。假设字母表由 26 个不带重音的等概率字符和空格组成，其信息内容为 `log_2 (26 + 1) = 4.75`，这意味着需要 5 比特来编码它。如果我们添加 16 个带重音的字符、大写字母、11 个标点符号（`[, . ; : ? ! " – ( ) ’]`）和空格，我们需要 `(26 + 16) × 2 + 12 = 96` 个符号。它们的信息内容是 `log_2 96 = 6.58`，可以用 7 比特编码。
 
 信息内容假设符号具有相等的概率。这在现实中很少成立。因此，可以使用熵的概念来改进这一度量，即平均信息内容，其定义为：
 
-$$
-\displaystyle \begin{aligned} H(X) = - \sum_{x \in X} {P(x)\log _2 P(x)}, \end{aligned}
-$$
+```
+H(X) = - Σ_{x ∈ X} P(x) log_2 P(x)
+```
 
-其中 `X` 是离散变量集上的随机变量，`P(x) = P(X = x),x \in X`，并约定 `0\log _2 0 = 0`。当符号等概率时，`H(X) = \log _2 N`。这也对应于熵值的上限，对于任何随机变量，我们有不等式 `H(X) \le \log _2 N`。
+其中 `X` 是离散变量集上的随机变量，`P(x) = P(X = x), x ∈ X`，并约定 `0 log_2 0 = 0`。当符号等概率时，`H(X) = log_2 N`。这也对应于熵值的上限，对于任何随机变量，我们有不等式 `H(X) ≤ log_2 N`。
 
 为了评估印刷法语的熵，我们计算了古斯塔夫·福楼拜小说《萨朗波》中可打印法语字符的频率。表 6.1 显示了 26 个无重音字母、16 个带重音或特殊字母以及空格（空格）的频率。
 
@@ -5247,25 +5474,28 @@ $$
 
 | 字母 | 频率 | 字母 | 频率 | 字母 | 频率 | 字母 | 频率 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| *A* | 42,439 | *L* | 30,960 | *W* | 1 | *Ë* | 6 |
-| *B* | 5757 | *M* | 13,090 | *X* | 2206 | *Î* | 277 |
-| *C* | 14,202 | *N* | 32,911 | *Y* | 1232 | *Ï* | 66 |
-| *D* | 18,907 | *O* | 22,647 | *Z* | 413 | *Ô* | 397 |
-| *E* | 71,186 | *P* | 13,161 | *À* | 1884 | *Œ* | 96 |
-| *F* | 4993 | *Q* | 3964 | *Â* | 605 | *Ù* | 179 |
-| *G* | 5148 | *R* | 33,555 | *Æ* | 9 | *Û* | 213 |
-| *H* | 5293 | *S* | 46,753 | *Ç* | 452 | *Ü* | 0 |
-| *I* | 33,627 | *T* | 35,084 | *É* | 7709 | *Ÿ* | 0 |
-| *J* | 1220 | *U* | 29,268 | *È* | 2002 | 空格 | 103,496 |
-| *K* | 92 | *V* | 6916 | *Ê* | 898 | 总计： | 593,314 |
+| `A` | 42,439 | `L` | 30,960 | `W` | 1 | `Ë` | 6 |
+| `B` | 5757 | `M` | 13,090 | `X` | 2206 | `Î` | 277 |
+| `C` | 14,202 | `N` | 32,911 | `Y` | 1232 | `Ï` | 66 |
+| `D` | 18,907 | `O` | 22,647 | `Z` | 413 | `Ô` | 397 |
+| `E` | 71,186 | `P` | 13,161 | `À` | 1884 | `Œ` | 96 |
+| `F` | 4993 | `Q` | 3964 | `Â` | 605 | `Ù` | 179 |
+| `G` | 5148 | `R` | 33,555 | `Æ` | 9 | `Û` | 213 |
+| `H` | 5293 | `S` | 46,753 | `Ç` | 452 | `Ü` | 0 |
+| `I` | 33,627 | `T` | 35,084 | `É` | 7709 | `Ÿ` | 0 |
+| `J` | 1220 | `U` | 29,268 | `È` | 2002 | 空格 | 103,496 |
+| `K` | 92 | `V` | 6916 | `Ê` | 898 | 总计： | 593,314 |
 
 仅限于表 6.1 中字符的文本熵定义为：
 
-$$
-\displaystyle \begin{aligned} \begin{array}{lcl} H(X) &=& - \sum_{x \in X} {P(x)\log _2 P(x)}. \\ &=& - P(A)\log _2 P(A) - P(B)\log _2 P(B) - P(C)\log _2 P(C) - \ldots \\ && - P(Z)\log _2 P(Z) - P(\grave{A})\log _2 P(\grave{A}) - P(\hat{A})\log _2 P(\hat{A}) - \ldots\\ && - P(\ddot {U})\log _2 P(\ddot {U}) - P(\ddot {Y})\log _2 P(\ddot {Y}) - P(空格)\log _2 P(空格). \\ \end{array} \end{aligned}
-$$
+```
+H(X) = - Σ_{x ∈ X} P(x) log_2 P(x)
+     = - P(A) log_2 P(A) - P(B) log_2 P(B) - P(C) log_2 P(C) - ...
+     - P(Z) log_2 P(Z) - P(À) log_2 P(À) - P(Â) log_2 P(Â) - ...
+     - P(Ü) log_2 P(Ü) - P(Ÿ) log_2 P(Ÿ) - P(空格) log_2 P(空格)
+```
 
-如果我们区分大小写字母，并且包括标点符号、数字和所有其他可打印字符——ASCII `\ge` 32——那么古斯塔夫·福楼拜的法语小说《萨朗波》的熵为 `H(X) = 4.370`。
+如果我们区分大小写字母，并且包括标点符号、数字和所有其他可打印字符——ASCII `≥ 32`——那么古斯塔夫·福楼拜的法语小说《萨朗波》的熵为 `H(X) = 4.370`。
 
 ### 6.1.2 Python 实现
 
@@ -5313,7 +5543,7 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 法语字符集的信息内容小于等概率符号所需的 7 位。虽然它没有提供编码算法的线索，但它表明理论上可能存在更高效的编码。这正是我们现在用霍夫曼编码来研究的，这是一种构建此类编码的通用且简单的方法。
 
-霍夫曼编码使用可变长度的码元。让我们简化问题，仅使用八个符号 *A*、*B*、*C*、*D*、*E*、*F*、*G* 和 *H*，其计数频率如表 6.2 所示。
+霍夫曼编码使用可变长度的码元。让我们简化问题，仅使用八个符号 `A`、`B`、`C`、`D`、`E`、`F`、`G` 和 `H`，其计数频率如表 6.2 所示。
 
 **表 6.2**
 
@@ -5324,7 +5554,7 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 | 频率 | 42,439 | 5757 | 14,202 | 18,907 | 71,186 | 4993 | 5148 | 5293 |
 | 概率 | 0.25 | 0.03 | 0.08 | 0.11 | 0.42 | 0.03 | 0.03 | 0.03 |
 
-等概率符号的信息内容为 `\log _2 8 = 3` 位。表 6.3 显示了一个可能的固定长度码元编码。
+等概率符号的信息内容为 `log_2 8 = 3` 位。表 6.3 显示了一个可能的固定长度码元编码。
 
 **表 6.3**
 
@@ -5334,9 +5564,9 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
 
-霍夫曼编码的思想是使用短码值编码频繁符号，使用较长的码元编码稀有符号。这也是莫尔斯电码的思想，它为字母 *E* 分配一个信号：.，为字母 *X* 分配四个信号：-..-。
+霍夫曼编码的思想是使用短码值编码频繁符号，使用较长的码元编码稀有符号。这也是莫尔斯电码的思想，它为字母 `E` 分配一个信号：`.`，为字母 `X` 分配四个信号：`-..-`。
 
-第一步使用频率计数构建霍夫曼树。符号及其频率是树的叶子。我们从叶子到根递归地生长树。我们将频率最低的两个符号合并到一个新节点中，并用它们频率的总和来标注该节点。在图 6.1 中，这个新节点对应于字母 *F* 和 *G*，组合频率为 4993 + 5148 = 10,141（图 6.2）。第二次迭代合并 *B* 和 *H*（图 6.3）；第三次迭代合并 `(F, G)` 和 `(B, H)`（图 6.4），依此类推（图 6.5、6.6、6.7 和 6.8）。
+第一步使用频率计数构建霍夫曼树。符号及其频率是树的叶子。我们从叶子到根递归地生长树。我们将频率最低的两个符号合并到一个新节点中，并用它们频率的总和来标注该节点。在图 6.1 中，这个新节点对应于字母 `F` 和 `G`，组合频率为 4993 + 5148 = 10,141（图 6.2）。第二次迭代合并 `B` 和 `H`（图 6.3）；第三次迭代合并 `(F, G)` 和 `(B, H)`（图 6.4），依此类推（图 6.5、6.6、6.7 和 6.8）。
 
 ![一幅插图展示了 8 个由符号 A 到 H 表示的圆圈。每个都有其对应的频率。从 A 到 H，频率分别为 42439、5757、14202、18907、71186、4993、5148 和 5293。](img/116925_3_En_6_Fig1_HTML.png)
 
@@ -5350,13 +5580,11 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 合并频率最低的符号
 
-
-
 ![](img/116925_3_En_6_Fig3_HTML.png)
 
 一幅插图展示了 8 个用符号 A 到 H 表示的圆圈及其对应的频率。A、C、D 和 E 的频率分别为 42439、14202、18907 和 71186。B 和 H 的频率分别为 5757 和 5293，G 和 F 的频率分别为 5148 和 4993，它们的组合频率分别为 11050 和 10141。
 
-图 6.3
+**图 6.3**
 
 第二次迭代
 
@@ -5364,7 +5592,7 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 一幅插图展示了 8 个用符号 A 到 H 表示的圆圈，每个都有其对应的频率。A、C、D 和 E 的频率分别为 42439、14202、18907 和 71186。B、H、G 和 F 的频率分别为 5757、5293、5148 和 4993，它们的组合频率为 21191。
 
-图 6.4
+**图 6.4**
 
 第三次迭代
 
@@ -5372,7 +5600,7 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 一幅插图展示了 8 个用符号 A 到 H 表示的圆圈，每个都有其对应的频率。A 和 E 的频率分别为 42439 和 71186。C 和 D 的频率分别为 14202 和 18907，它们的组合频率为 33109，而 B、H、G 和 F 的组合频率为 21191。
 
-图 6.5
+**图 6.5**
 
 第四次迭代
 
@@ -5380,7 +5608,7 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 一幅插图展示了 8 个用符号 A 到 H 表示的圆圈，每个都有其对应的频率。A 和 E 的频率分别为 42439 和 71186。C、D、B、H、G 和 F 的组合频率为 54300。
 
-图 6.6
+**图 6.6**
 
 第五次迭代
 
@@ -5388,7 +5616,7 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 一幅插图展示了 8 个用符号 A 到 H 表示的圆圈，每个都有其对应的频率。E 的频率为 71186。A、C D、B H 和 G F 的组合频率为 96739。
 
-图 6.7
+**图 6.7**
 
 第六次迭代
 
@@ -5396,13 +5624,13 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 一幅插图展示了 8 个用符号 A 到 H 表示的圆圈，每个都有其对应的频率。最终的树结构中，符号 E、A、C D、B H 和 G F 的组合频率为 167925。
 
-图 6.8
+**图 6.8**
 
 最终的霍夫曼树
 
 算法的第二步通过为左分支分配 0、为右分支分配 1 来生成霍夫曼码（表 6.4）。
 
-表 6.4
+**表 6.4**
 
 霍夫曼码
 
@@ -5412,11 +5640,18 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 平均比特数是符号的加权长度。如果我们根据表 6.2 中的数据进行计算，结果如下：
 
-![$$\displaystyle \begin{aligned} \begin{array}{l} 0.25\times 2 \text{ bit} + 0.03\times 5 \text{ bit} + 0.08 \times 4 \text{ bit} + 0.11\times 4 \text{ bit} + 0.42 \times 1 \text{ bit} \\ + 0.03\times 5 \text{ bit} + 0.03\times 5 \text{ bit} + 0.03\times 5 \text{ bit} = 2.35 \end{array} \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Eque.png)
+```
+0.25 × 2 bit + 0.03 × 5 bit + 0.08 × 4 bit + 0.11 × 4 bit + 0.42 × 1 bit
++ 0.03 × 5 bit + 0.03 × 5 bit + 0.03 × 5 bit = 2.35
+```
 
 我们可以根据表 6.2 中的计数来计算熵。其定义由以下表达式给出：
 
-![$$\displaystyle \begin{aligned} \begin{array}{l} \displaystyle -\bigg( \frac{42439}{167925}\log_2 \frac{42439}{167925} + \frac{5757}{167925}\log_2\frac{5757}{167925} + \frac{14202}{167925} \log_2\frac{14202}{167925} + \\ \\ \displaystyle \frac{18907}{167925} \log_2 \frac{18907}{167925} + \frac{71186}{167925} \log_2\frac{71186}{167925} + \frac{4993}{167925} \log_2\frac{4993}{167925} + \\ \\ \displaystyle \frac{5148}{167925} \log_2\frac{5148}{167925} + \frac{5293}{167925} \log_2\frac{5293}{167925} \bigg) = 2.31 \\ \end{array} \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equf.png)
+```
+- ( (42439/167925) log_2 (42439/167925) + (5757/167925) log_2 (5757/167925) + (14202/167925) log_2 (14202/167925) +
+(18907/167925) log_2 (18907/167925) + (71186/167925) log_2 (71186/167925) + (4993/167925) log_2 (4993/167925) +
+(5148/167925) log_2 (5148/167925) + (5293/167925) log_2 (5293/167925) ) = 2.31
+```
 
 我们可以看到，尽管霍夫曼码将平均比特数从 3 减少到了 2.35，但它并未达到熵所定义的极限，在我们的例子中，该极限是 2.31。
 
@@ -5424,101 +5659,100 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 现在让我们比较一下《萨朗波》两个部分之间的字母频率，然后比较《萨朗波》与另一篇法语文本或英语文本之间的字母频率。符号的概率肯定会不同。直观地说，同一部小说两个部分的分布可能比较接近，而《萨朗波》与另一篇二十一世纪的法语文本之间的分布则会相距更远，与一篇英语文本的分布则会相距更远。这就是交叉熵的概念，它用于比较两个概率分布。
 
-在交叉熵公式中，一个分布被称为模型。它对应于概率训练所基于的数据。我们将其命名为 *M*，其分布为 ![$$M(x_1), M(x_2), \ldots , M(x_N)$$](img/116925_3_En_6_Chapter_TeX_IEq16.png)。另一个分布 *P* 对应于测试数据：![$$P(x_1), P(x_2), \ldots , P(x_N)$$](img/116925_3_En_6_Chapter_TeX_IEq17.png)。*M* 在 *P* 上的交叉熵定义为：
+在交叉熵公式中，一个分布被称为模型。它对应于概率训练所基于的数据。我们将其命名为 `M`，其分布为 `M(x_1), M(x_2), ..., M(x_N)`。另一个分布 `P` 对应于测试数据：`P(x_1), P(x_2), ..., P(x_N)`。`M` 在 `P` 上的交叉熵定义为：
 
-![$$\displaystyle \begin{aligned} H(P,M) = - \sum_{x \in X} {P(x)\log_2 M(x).} \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equg.png)
+```
+H(P,M) = - Σ_{x ∈ X} P(x) log_2 M(x)
+```
 
-交叉熵量化了分布面对模型时的平均意外程度。对于任何其他分布 *M*，我们有不等式 ![$$H(P) \le H(P,M)$$](img/116925_3_En_6_Chapter_TeX_IEq18.png)，当且仅当对所有 *i* 都有 ![$$M(x_i) = P(x_i)$$](img/116925_3_En_6_Chapter_TeX_IEq19.png) 时等号成立。这个差值，也称为 Kullback 和 Leibler (1951) 散度，
+交叉熵量化了分布面对模型时的平均意外程度。对于任何其他分布 `M`，我们有不等式 `H(P) ≤ H(P,M)`，当且仅当对所有 `i` 都有 `M(x_i) = P(x_i)` 时等号成立。这个差值，也称为 Kullback 和 Leibler (1951) 散度，
 
-![$$\displaystyle \begin{aligned} D_{KL}(P||M) = H(P,M) - H(P) \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equh.png)
+```
+D_KL(P||M) = H(P,M) - H(P)
+```
 
 是衡量模型相关性的指标：交叉熵越接近，模型越好。
 
 为了了解福楼拜小说的概率分布在其他文本上的表现如何，我们在《萨朗波》的前十四章上训练了一个模型，并将其应用于《萨朗波》的最后一章（第 15 章）、维克多·雨果的法语小说《巴黎圣母院》以及乔治·奥威尔的英语小说《一九八四》。
 
-在交叉熵的定义中，求和范围是 *M* 和 *P* 中符号的集合 *X*。然而，我们的一些测试文本包含《萨朗波》训练集中没有的字符。例如，《巴黎圣母院》包含希腊字母，而《萨朗波》只有拉丁字符。对于这些希腊字母，![$$M(x) = 0$$](img/116925_3_En_6_Chapter_TeX_IEq20.png)，并且由于 ![$$- \log _2 0$$](img/116925_3_En_6_Chapter_TeX_IEq21.png) 是无穷大，这将导致交叉熵为无穷大。在实际情况下，我们应该避免这种情况，并找到处理未知符号的方法。我们将在第 10 章《词序列》中讨论如何平滑分布的技术。在这个实验中，我们将 *X* 限制为训练集中出现的符号。
+
+
+# 交叉熵与困惑度
+
+在交叉熵的定义中，求和范围是`M`和`P`中符号的集合`X`。然而，我们的一些测试文本包含《萨朗波》训练集中没有的字符。例如，《巴黎圣母院》包含希腊字母，而《萨朗波》只有拉丁字符。对于这些希腊字母，`M(x) = 0`，并且由于`-log2(0)`是无穷大，这将导致交叉熵为无穷大。在实际情况下，我们应该避免这种情况，并找到处理未知符号的方法。我们将在第 10 章《词序列》中讨论如何平滑分布的技术。在这个实验中，我们将`X`限制为训练集中出现的符号。
 
 使用这种简化，表 6.5 中的数据符合我们的直觉。它们表明，《萨朗波》的前几章是《萨朗波》最后一章的更好模型，而不是《巴黎圣母院》的模型，甚至比《一九八四》的模型更好。
 
-表 6.5
+**表 6.5** 熵是在测试集上测量的，交叉熵是以古斯塔夫·福楼拜《萨朗波》的第 1-14 章作为模型测量的
 
-熵是在测试集上测量的，交叉熵是以古斯塔夫·福楼拜《萨朗波》的第 1-14 章作为模型测量的
-
-|   |   | 熵 | 交叉熵 | 差值 |
+|  | 训练/测试 | 熵 | 交叉熵 | 差值 |
 | --- | --- | --- | --- | --- |
-|   | 训练/测试 | ![$$H(P)$$](img/116925_3_En_6_Chapter_TeX_IEq22.png) | ![$$H(P&#124;M)$$](img/116925_3_En_6_Chapter_TeX_IEq23.png) | ![$$H(P, M) - H(P)$$](img/116925_3_En_6_Chapter_TeX_IEq24.png) |
-| 《萨朗波》，第 1-14 章 | 训练集 (*M*) | 4.37168 | 4.37168 | 0.00000 |
-| 《萨朗波》，第 15 章 | 测试集 (*P*) | 4.31338 | 4.32544 | 0.01206 |
+|  | 训练/测试 | `H(P)` | `H(P\|M)` | `H(P, M) - H(P)` |
+| 《萨朗波》，第 1-14 章 | 训练集 (`M`) | 4.37168 | 4.37168 | 0.00000 |
+| 《萨朗波》，第 15 章 | 测试集 (`P`) | 4.31338 | 4.32544 | 0.01206 |
+| 《巴黎圣母院》 | 测试集 (`P`) | 4.42285 | 4.44187 | 0.01889 |
+| 《一九八四》 | 测试集 (`P`) | 4.34982 | 4.79617 | 0.44635 |
 
+## 6.1.5 困惑度与交叉困惑度
 
-
-| *巴黎圣母院* | 测试集 (*P*) | 4.42285 | 4.44187 | 0.01889 |
-| *一九八四* | 测试集 (*P*) | 4.34982 | 4.79617 | 0.44635 |
-
-### 6.1.5 困惑度与交叉困惑度
-
-困惑度是信息的一种替代度量，主要被语音处理领域使用。困惑度简单地定义为 `2^{H(X)}`。交叉困惑度类似地定义为 `2^{H(P, M)}`。
+困惑度是信息的一种替代度量，主要被语音处理领域使用。困惑度简单地定义为`2^{H(X)}`。交叉困惑度类似地定义为`2^{H(P, M)}`。
 
 尽管困惑度并未给熵带来任何新内容，但它以不同的方式呈现信息。困惑度反映了一个随机变量的平均选择数。它等同于一个假想的等概率符号集合的大小，这可能更容易理解。
 
-表 6.6 显示了以居斯塔夫·福楼拜的《*萨朗波*》第 1–14 章作为模型测量的相同文本的困惑度和交叉困惑度。
+表 6.6 显示了以居斯塔夫·福楼拜的《萨朗波》第 1–14 章作为模型测量的相同文本的困惑度和交叉困惑度。
 
-**表 6.6**
-以居斯塔夫·福楼拜的《*萨朗波*》第 1–14 章作为模型测量的文本困惑度和交叉困惑度
+**表 6.6** 以居斯塔夫·福楼拜的《萨朗波》第 1–14 章作为模型测量的文本困惑度和交叉困惑度
 
-|   | 训练/测试 | 困惑度 | 交叉困惑度 |
+|  | 训练/测试 | 困惑度 | 交叉困惑度 |
 | --- | --- | --- | --- |
-| 《*萨朗波*》，第 1–14 章 | 训练集 | 20.70 | 20.70 |
-| 《*萨朗波*》，第 15 章 | 测试集 | 19.88 | 20.05 |
-| 《*巴黎圣母院*》 | 测试集 | 21.45 | 21.73 |
-| 《*一九八四*》 | 测试集 | 20.39 | 27.78 |
+| 《萨朗波》，第 1–14 章 | 训练集 | 20.70 | 20.70 |
+| 《萨朗波》，第 15 章 | 测试集 | 19.88 | 20.05 |
+| 《巴黎圣母院》 | 测试集 | 21.45 | 21.73 |
+| 《一九八四》 | 测试集 | 20.39 | 27.78 |
 
-## 6.2 熵与决策树
+# 6.2 熵与决策树
 
 决策树是将对象分类到一组类别的有用工具。在本节中，我们将描述它们是什么，并了解熵如何帮助我们从一组数据中自动学习——或归纳——决策树。该算法类似于反向霍夫曼编码，是最简单的机器学习技术之一。
 
-### 6.2.1 一个玩具数据集
+## 6.2.1 一个玩具数据集
 
-机器学习考虑对象或观测值的集合，称为**数据集**，其中每个对象由一组属性 *SA* 定义。每个属性都有一组可能的值，称为属性域。表 6.7（来自 Quinlan (1986)）展示了一个包含 14 个天气观测值的小型数据集，其中每个观测值由四个属性描述：
+机器学习考虑对象或观测值的集合，称为**数据集**，其中每个对象由一组属性`SA`定义。每个属性都有一组可能的值，称为属性域。表 6.7（来自 Quinlan (1986)）展示了一个包含 14 个天气观测值的小型数据集，其中每个观测值由四个属性描述：
 
 `SA = {Outlook, Temperature, Humidity, Windy}`
 
-**表 6.7**
-一个包含两个类别 *P* 和 *N* 的对象成员的数据集。这里的对象是天气观测值。引自 Quinlan (1986)
+**表 6.7** 一个包含两个类别`P`和`N`的对象成员的数据集。这里的对象是天气观测值。引自 Quinlan (1986)
 
-|   | 属性 |   |
-| --- | --- | --- |
 | 对象 | 天气 | 温度 | 湿度 | 有风 | 类别 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 晴朗 | 炎热 | 高 | 否 | *N* |
-| 2 | 晴朗 | 炎热 | 高 | 是 | *N* |
-| 3 | 多云 | 炎热 | 高 | 否 | *P* |
-| 4 | 下雨 | 温和 | 高 | 否 | *P* |
-| 5 | 下雨 | 凉爽 | 正常 | 否 | *P* |
-| 6 | 下雨 | 凉爽 | 正常 | 是 | *N* |
-| 7 | 多云 | 凉爽 | 正常 | 是 | *P* |
-| 8 | 晴朗 | 温和 | 高 | 否 | *N* |
-| 9 | 晴朗 | 凉爽 | 正常 | 否 | *P* |
-| 10 | 下雨 | 温和 | 正常 | 否 | *P* |
-| 11 | 晴朗 | 温和 | 正常 | 是 | *P* |
-| 12 | 多云 | 温和 | 高 | 是 | *P* |
-| 13 | 多云 | 炎热 | 正常 | 否 | *P* |
-| 14 | 下雨 | 温和 | 高 | 是 | *N* |
+| 1 | 晴朗 | 炎热 | 高 | 否 | `N` |
+| 2 | 晴朗 | 炎热 | 高 | 是 | `N` |
+| 3 | 多云 | 炎热 | 高 | 否 | `P` |
+| 4 | 下雨 | 温和 | 高 | 否 | `P` |
+| 5 | 下雨 | 凉爽 | 正常 | 否 | `P` |
+| 6 | 下雨 | 凉爽 | 正常 | 是 | `N` |
+| 7 | 多云 | 凉爽 | 正常 | 是 | `P` |
+| 8 | 晴朗 | 温和 | 高 | 否 | `N` |
+| 9 | 晴朗 | 凉爽 | 正常 | 否 | `P` |
+| 10 | 下雨 | 温和 | 正常 | 否 | `P` |
+| 11 | 晴朗 | 温和 | 正常 | 是 | `P` |
+| 12 | 多云 | 温和 | 高 | 是 | `P` |
+| 13 | 多云 | 炎热 | 正常 | 否 | `P` |
+| 14 | 下雨 | 温和 | 高 | 是 | `N` |
 
 这些属性分别具有以下定义域：
 
-*   `dom(Outlook) = {sunny, overcast, rain}`
-*   `dom(Temperature) = {hot, mild, cool}`
-*   `dom(Humidity) = {normal, high}`
-*   `dom(Windy) = {true, false}`
+- `dom(Outlook) = {sunny, overcast, rain}`
+- `dom(Temperature) = {hot, mild, cool}`
+- `dom(Humidity) = {normal, high}`
+- `dom(Windy) = {true, false}`
 
-每个观测值都属于一个类别，在此数据集中为 *P* 或 *N*，分别对应适合打网球的日子（*P*）和不适合的日子（*N*）。
+每个观测值都属于一个类别，在此数据集中为`P`或`N`，分别对应适合打网球的日子（`P`）和不适合的日子（`N`）。
 
-机器学习算法可以分为两大类：监督分类和无监督分类。在监督机器学习中，每个对象都属于一个预定义的类别，这里是 *P* 和 *N*。这正是我们将用于归纳决策树的技术，我们将从训练集（即图 6.7 中的示例）自动创建一棵树。一旦树被归纳出来，它就能够预测训练集之外示例的类别。
+机器学习算法可以分为两大类：监督分类和无监督分类。在监督机器学习中，每个对象都属于一个预定义的类别，这里是`P`和`N`。这正是我们将用于归纳决策树的技术，我们将从训练集（即图 6.7 中的示例）自动创建一棵树。一旦树被归纳出来，它就能够预测训练集之外示例的类别。
 
 机器学习技术使得构建分类数据的模型成为可能，例如带注释的语料库，而无需费力地手动解释这种组织或分类背后的规则。由于海量数据的可用性，它们在语言处理的所有领域都变得极其流行。它们现在在大多数自然语言处理应用和任务中都发挥着关键作用，包括文本分类、词性标注、组检测、命名实体识别或翻译，我们将在本书的后续章节中进行描述。
 
-### 6.2.2 决策树
+## 6.2.2 决策树
 
 决策树是一种用于分类对象的工具，例如表 6.7 中的对象。树的节点表示对象属性上的条件，一个节点的分支数与其对应属性的值数量相同。一个对象被呈现在树的根节点，其属性值由树节点从根向下测试到叶子节点。叶子节点返回一个决策，即对象类别或属于某个类别的概率。
 
@@ -5526,68 +5760,87 @@ def entropy(rel_freqs: dict[str, float]) -> float:
 
 ![一棵树状图。天气（Outlook）有 9 个 P 和 5 个 N 分支，通过晴朗（sunny）分支到湿度（humidity）有 2 个 P 和 3 个 N，通过多云（overcast）分支到 4 个 P，通过下雨（rain）分支到有风（Windy）有 3 个 P 和 2 个 N。湿度分支通过高（high）到 3 个 N，通过正常（normal）到 2 个 P。有风分支通过是（true）到 2 个 N，通过否（false）到 3 个 P。](img/116925_3_En_6_Fig9_HTML.png)
 
-**图 6.9**
-对表 6.7 中对象进行分类的决策树。每个节点代表一个属性，以及类别 *P* 和 *N* 中的对象数量。在过程开始时，集合中有九个属于类别 *P* 的对象和五个属于类别 *N* 的对象。分类是通过在节点中测试每个对象的属性值，直到到达一个叶子节点，在该节点处所有对象都属于一个类别，*P* 或 *N*。引自 Quinlan (1986)
+**图 6.9** 对表 6.7 中对象进行分类的决策树。每个节点代表一个属性，以及类别`P`和`N`中的对象数量。在过程开始时，集合中有九个属于类别`P`的对象和五个属于类别`N`的对象。分类是通过在节点中测试每个对象的属性值，直到到达一个叶子节点，在该节点处所有对象都属于一个类别，`P`或`N`。引自 Quinlan (1986)
 
-### 6.2.3 自动归纳决策树
+## 6.2.3 自动归纳决策树
 
 可以设计许多树来成功分类表 6.7 中的对象。图 6.9 中的树很有趣，因为它很高效：可以用最少的测试次数做出决策。
 
-可以使用熵度量，从一组属于互斥类别的示例中归纳出高效的决策树。我们将使用 *p* 个正例和 *n* 个负例这两个类别来描述归纳算法，尽管它可以推广到任意数量的类别。正如我们之前所见，每个示例由一组有限的属性 *SA* 定义。
-
-
+可以使用熵度量，从一组属于互斥类别的示例中归纳出高效的决策树。我们将使用`p`个正例和`n`个负例这两个类别来描述归纳算法，尽管它可以推广到任意数量的类别。正如我们之前所见，每个示例由一组有限的属性`SA`定义。
 
 在决策树的根节点，条件（即属性）必须具有最强的区分能力，也就是说，它能将大多数正例聚集到一个分支，而将负例聚集到其他分支。一个理想的根属性会创建一个划分，其子集仅包含正例或仅包含负例。这样，只需一次测试即可做出决策。ID3 算法（Quinlan 1986）正是利用这一思想，并结合熵来选择最佳属性作为根节点。一旦确定了根节点，初始数据集就会根据根属性的取值对应的分支条件被划分为若干子集。然后，算法递归地确定每个子节点的后续属性。
 
-ID3 将属性的信息增益定义为决策前后熵的差值。它衡量了属性的分离能力：增益越大，属性越好。在根节点，数据集的熵是固定的。如前所述（第 6.1.1 节），对于一个包含*p*个正例和*n*个负例的两类集合![$$X = \{P, N\}$$](img/116925_3_En_6_Chapter_TeX_IEq31.png)，其熵为：
-![$$\displaystyle \begin{aligned} H(X) = - \frac{p}{p + n}\log _2 \frac{p}{p + n} - \frac{n}{p + n}\log _2 \frac{n}{p + n}. \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equj.png)
+ID3 将属性的信息增益定义为决策前后熵的差值。它衡量了属性的分离能力：增益越大，属性越好。在根节点，数据集的熵是固定的。如前所述（第 6.1.1 节），对于一个包含`p`个正例和`n`个负例的两类集合`X = {P, N}`，其熵为：
 
-图 6.10 展示了这个二元熵函数，其中![$$\displaystyle {x = \frac {p}{p + n}}$$](img/116925_3_En_6_Chapter_TeX_IEq32.png)，*x*的取值范围从 0 到 1。当*x* = 0.5 时，即![$$p = n$$](img/116925_3_En_6_Chapter_TeX_IEq33.png)，集合中正例和负例数量相等，函数达到最大值 1；当*x* = 0 或*x* = 1 时，即![$$p = 0$$](img/116925_3_En_6_Chapter_TeX_IEq34.png)或![$$n = 0$$](img/116925_3_En_6_Chapter_TeX_IEq35.png)，集合中的样本全为正例或全为负例，函数达到最小值 0。
+```
+H(X) = - (p / (p + n)) * log2(p / (p + n)) - (n / (p + n)) * log2(n / (p + n))
+```
 
-![](img/116925_3_En_6_Fig10_HTML.png)
+图 6.10 展示了这个二元熵函数，其中`x = p / (p + n)`，`x`的取值范围从 0 到 1。当`x = 0.5`时，即`p = n`，集合中正例和负例数量相等，函数达到最大值 1；当`x = 0`或`x = 1`时，即`p = 0`或`n = 0`，集合中的样本全为正例或全为负例，函数达到最小值 0。
 
-一张 y 轴对 x 轴的图。它绘制了一条从原点开始、顶点在 x 轴上 10 单位处的向下开口的抛物线，表示熵函数。
+![一张 y 轴对 x 轴的图。它绘制了一条从原点开始、顶点在 x 轴上 10 单位处的向下开口的抛物线，表示熵函数。](img/116925_3_En_6_Fig10_HTML.png)
 
-图 6.10
+**图 6.10** 二元熵函数：`-x * log2(x) - (1 - x) * log2(1 - x)`
 
-二元熵函数：![$$-x \log _2 x -(1 - x) \log _2 (1 - x)$$](img/116925_3_En_6_Chapter_TeX_IEq36.png)
+一个具有`v`个可能取值`{A1, A2, ..., Av}`的属性`A`会将数据集划分为`v`个子集，其中每个子集`Xi`对应`A`的一个取值，并包含`pi`个正例和`ni`个负例。子集的熵为`H(Xi)`，而由`A`创建的划分的熵的加权平均值为：
 
-一个具有*v*个可能取值![$$\left \{ {A_1, A_2, \ldots , A_v} \right \}$$](img/116925_3_En_6_Chapter_TeX_IEq37.png)的属性*A*会将数据集划分为*v*个子集，其中每个子集![$$X_i$$](img/116925_3_En_6_Chapter_TeX_IEq38.png)对应*A*的一个取值，并包含![$$p_i$$](img/116925_3_En_6_Chapter_TeX_IEq39.png)个正例和![$$n_i$$](img/116925_3_En_6_Chapter_TeX_IEq40.png)个负例。子集的熵为![$$H(X_i)$$](img/116925_3_En_6_Chapter_TeX_IEq41.png)，而由*A*创建的划分的熵的加权平均值为：
-![$$\displaystyle \begin{aligned} E(A) = \sum_{i = 1}^v {\frac{p_i + n_i}{p + n}H(X_i)}. \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equk.png)
+```
+E(A) = Σ(i=1 to v) ((pi + ni) / (p + n)) * H(Xi)
+```
 
-信息增益定义为![$$Gain(A) = H(X) - E(A)$$](img/116925_3_En_6_Chapter_TeX_IEq42.png)（或![$$H_{\mathrm {before}} - H_{\mathrm {after}}$$](img/116925_3_En_6_Chapter_TeX_IEq43.png)）。如果一个属性能创建出仅包含全正例或全负例子集的划分，我们就能获得最大可能的信息增益。在这种情况下，根节点下方子节点的熵将为 0。
+信息增益定义为`Gain(A) = H(X) - E(A)`（或`H_before - H_after`）。如果一个属性能创建出仅包含全正例或全负例子集的划分，我们就能获得最大可能的信息增益。在这种情况下，根节点下方子节点的熵将为 0。
 
-对于图 6.9 中的决策树，让我们计算属性*Outlook*的信息增益。完整数据集的熵为（表 6.7）：
-![$$\displaystyle \begin{aligned} H(X) = - \frac{9}{14}\log _2 \frac{9}{14} - \frac{5}{14}\log _2 \frac{5}{14} = 0.940. \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equl.png)
+对于图 6.9 中的决策树，让我们计算属性`Outlook`的信息增益。完整数据集的熵为（表 6.7）：
 
-*Outlook*有三个取值：*sunny*、*overcast*和*rain*。这些取值分别创建的子集包含以下对象：
-![$$\displaystyle \begin{aligned} \begin{array}{lll} sunny: &amp; \{1, 2, 8, 9, 11\}, &amp;\text{两个正例和三个负例},\\ overcast: &amp; \{3, 7, 12, 13\}, &amp;\text{全为正例},\\ rain : &amp; \{4, 5, 6, 10, 14\}, &amp;\text{三个正例和两个负例}, \end{array} \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equm.png)
+```
+H(X) = - (9/14) * log2(9/14) - (5/14) * log2(5/14) = 0.940
+```
+
+`Outlook`有三个取值：`sunny`、`overcast`和`rain`。这些取值分别创建的子集包含以下对象：
+
+```
+sunny:    {1, 2, 8, 9, 11},   两个正例和三个负例,
+overcast: {3, 7, 12, 13},     全为正例,
+rain:     {4, 5, 6, 10, 14},  三个正例和两个负例,
+```
 
 它们的熵分别为：
-![$$\displaystyle \begin{aligned} \begin{array}{lllcl} sunny: &amp;&amp; H(X_1) &amp; = &amp; \displaystyle - \frac{2}{5}\log _2 \frac{2}{5} - \frac{3}{5}\log _2 \frac{3}{5} = 0.971.\\ overcast: &amp;&amp; H(X_2) &amp; = &amp; \displaystyle 0.\\ rain : &amp;&amp; H(X_3) &amp;= &amp; \displaystyle - \frac{3}{5}\log _2 \frac{3}{5} - \frac{2}{5}\log _2 \frac{2}{5} = 0.971. \end{array} \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equn.png)
+
+```
+sunny:    H(X1) = - (2/5) * log2(2/5) - (3/5) * log2(3/5) = 0.971
+overcast: H(X2) = 0
+rain:     H(X3) = - (3/5) * log2(3/5) - (2/5) * log2(2/5) = 0.971
+```
 
 因此
-![$$\displaystyle \begin{aligned} E(Outlook) = \frac{5}{14}H(X_1) + \frac{4}{14}H(X_2) + \frac{5}{14}H(X_3) = 0.694. \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equo.png)
 
-![$$Gain(Outlook)$$](img/116925_3_En_6_Chapter_TeX_IEq44.png)的值为 0.940 ![$$-$$](img/116925_3_En_6_Chapter_TeX_IEq45.png) 0.694 = 0.246，这是四个属性中最高的。![$$Gain(Temperature)$$](img/116925_3_En_6_Chapter_TeX_IEq46.png)、![$$Gain(Humidity)$$](img/116925_3_En_6_Chapter_TeX_IEq47.png)和![$$Gain(Windy)$$](img/116925_3_En_6_Chapter_TeX_IEq48.png)的计算方法类似。
+```
+E(Outlook) = (5/14) * H(X1) + (4/14) * H(X2) + (5/14) * H(X3) = 0.694
+```
+
+`Gain(Outlook)`的值为 0.940 - 0.694 = 0.246，这是四个属性中最高的。`Gain(Temperature)`、`Gain(Humidity)`和`Gain(Windy)`的计算方法类似。
 
 构建决策树的算法很简单。首先计算数据集中所有属性的信息增益，然后选择增益最高的属性：
-![$$\displaystyle \begin{aligned} A = \mathop{\arg \max}\limits_{a \in SA} H(X) - E(a). \end{aligned}$$](img/116925_3_En_6_Chapter_TeX_Equp.png)
 
-作为树的根节点。然后，数据集被划分为*v*个子集![$$\{N_1, \ldots , N_v\}$$](img/116925_3_En_6_Chapter_TeX_IEq49.png)，其中![$$N_i$$](img/116925_3_En_6_Chapter_TeX_IEq50.png)中对象的属性*A*的值为![$$A_i$$](img/116925_3_En_6_Chapter_TeX_IEq51.png)，并在根节点下为每个子集创建一个对应的子节点。这个过程对树的每个节点及其包含的子集递归进行，直到节点中的所有对象都属于同一类别（全为正例或全为负例）。对于一个包含*N*个实例、每个实例有*M*个属性的训练集，Quinlan（1986）证明了 ID3 生成决策树的时间复杂度为![$$O(NM)$$](img/116925_3_En_6_Chapter_TeX_IEq52.png)。
+```
+A = argmax(a ∈ SA) H(X) - E(a)
+```
 
-### 6.2.4 数值属性
+作为树的根节点。然后，数据集被划分为`v`个子集`{N1, ..., Nv}`，其中`Ni`中对象的属性`A`的值为`Ai`，并在根节点下为每个子集创建一个对应的子节点。这个过程对树的每个节点及其包含的子集递归进行，直到节点中的所有对象都属于同一类别（全为正例或全为负例）。对于一个包含`N`个实例、每个实例有`M`个属性的训练集，Quinlan（1986）证明了 ID3 生成决策树的时间复杂度为`O(NM)`。
+
+## 6.2.4 数值属性
 
 ID3 仅处理类别属性。在 ID3 的后续版本中，Quinlan（1993, p. 25）提出了一种简单的技术来处理数值（或连续）属性，并为相应的节点找到二元划分。每个划分由一个阈值定义，其中第一部分是小于该阈值的值，第二部分是大于该阈值的值。对于每个连续属性，算法的概要如下：
 
-1.  首先，对数据集中观察到的值进行排序。值的数量是有限的：![$$\{v_1, v_2, \ldots ,v_m\}$$](img/116925_3_En_6_Chapter_TeX_IEq53.png)；
 
 
+1. 首先，对数据集中观察到的值进行排序。值的数量是有限的：![$$\{v_1, v_2, \ldots ,v_m\}$$](img/116925_3_En_6_Chapter_TeX_IEq53.png)；
 
-2. 然后，对于所有连续值对 `v_i` 和 `v_{i + 1}`，计算由此产生的划分 `{v_1, v_2, \ldots ,v_i}` 和 `{v_{i + 1}, \ldots ,v_m}` 的增益，并确定使增益最大化的值对 `(v_{i_{max}}, v_{i_{max} + 1})`。作为阈值，Quinlan (1993) 提议使用中点：
-    $$
-    \frac{v_{i_{max}} + v_{i_{max} + 1}}{2}.
-    $$
+2. 然后，对于所有连续值对`v_i`和`v_{i + 1}`，计算由此产生的划分`{v_1, v_2, \ldots ,v_i}`和`{v_{i + 1}, \ldots ,v_m}`的增益，并确定使增益最大化的值对`(v_{i_{max}}, v_{i_{max} + 1})`。作为阈值，Quinlan (1993) 提议使用中点：
+
+$$
+\frac{v_{i_{max}} + v_{i_{max} + 1}}{2}.
+$$
 
 ## 6.3 将分类值编码为数值特征
 
@@ -5595,9 +5848,9 @@ ID3 仅处理类别属性。在 ID3 的后续版本中，Quinlan（1993, p. 25�
 
 实现这一点的经典方法是将每个属性域——即一个属性允许或观察到的值的集合——表示为一个二进制数字向量（Suits 1957）。让我们以表 6.7 中的 *Outlook* 属性为例进行说明：
 
-*   *Outlook* 有三个可能的值：`{sunny, overcast, rain}`。其数值表示则是一个三维向量 `(x_1, x_2, x_3)`，其坐标轴分别对应 *sunny*、*overcast* 和 *rain*。
+* *Outlook* 有三个可能的值：`{sunny, overcast, rain}`。其数值表示则是一个三维向量`(x_1, x_2, x_3)`，其坐标轴分别对应 *sunny*、*overcast* 和 *rain*。
 
-*   为了反映属性的值，我们将对应的坐标设为 1，其他坐标设为 0。这对应于一个单位向量。使用表 6.7 中的示例，名称-值对 `[Outlook = sunny]` 将被编码为 `(1, 0, 0)`，`[Outlook = overcast]` 编码为 `(0, 1, 0)`，`[Outlook = rain]` 编码为 `(0, 0, 1)`。
+* 为了反映属性的值，我们将对应的坐标设为 1，其他坐标设为 0。这对应于一个单位向量。使用表 6.7 中的示例，名称-值对`[Outlook = sunny]`将被编码为`(1, 0, 0)`，`[Outlook = overcast]`编码为`(0, 1, 0)`，`[Outlook = rain]`编码为`(0, 0, 1)`。
 
 对于给定的属性，向量的维度将由其可能值的数量定义，每个向量坐标将与该属性的一个可能值相关联。
 
@@ -5632,24 +5885,23 @@ ID3 仅处理类别属性。在 ID3 的后续版本中，Quinlan（1993, p. 25�
 
 ## 6.4 编程：使用 Scikit-Learn 诱导决策树
 
-`scikit-learn` (Pedregosa et al. 2011) 是一个流行且全面的机器学习库，我们将在本书中使用它。它提供了大量 Python 中的监督和无监督算法。例如，`sklearn.tree` 模块包含一个 `DecisionTreeClassifier`，而 `sklearn.linear_model` 包含感知器和逻辑回归，`sklearn.svm` 提供支持向量机算法。
+`scikit-learn` (Pedregosa et al. 2011) 是一个流行且全面的机器学习库，我们将在本书中使用它。它提供了大量 Python 中的监督和无监督算法。例如，`sklearn.tree` 模块包含一个`DecisionTreeClassifier`，而`sklearn.linear_model`包含感知器和逻辑回归，`sklearn.svm`提供支持向量机算法。
 
-分类器使用两个主要函数：`fit()` 用于训练模型，`predict()` 用于预测类别。在 scikit-learn 文档中，函数采用以下符号表示：
+分类器使用两个主要函数：`fit()`用于训练模型，`predict()`用于预测类别。在 scikit-learn 文档中，函数采用以下符号表示：
 
-*   `\mathbf {x}` 表示描述一个观测值的特征向量（预测变量），而 `{X}` 表示代表数据集的特征矩阵；
+* `\mathbf {x}`表示描述一个观测值的特征向量（预测变量），而`{X}`表示代表数据集的特征矩阵；
 
-*   *y* 表示一个观测值的类别（或响应、目标），而 `\mathbf {y}` 表示整个数据集的类别向量。
+* *y* 表示一个观测值的类别（或响应、目标），而`\mathbf {y}`表示整个数据集的类别向量。
 
-`{X}` 和 `\mathbf {y}` 都必须是 NumPy 数组格式，参见第 5 章 *Python 数值计算*，scikit-learn 正是基于此构建。
+`{X}`和`\mathbf {y}`都必须是 NumPy 数组格式，参见第 5 章 *Python 数值计算*，scikit-learn 正是基于此构建。
 
 ### 6.4.1 分类数据的转换
 
-scikit-learn 的分类器使用数值算法，我们无法直接将其应用于表 6.7 中的分类数据，其中 `{X}` 和 `\mathbf {y}` 对应于：
+scikit-learn 的分类器使用数值算法，我们无法直接将其应用于表 6.7 中的分类数据，其中`{X}`和`\mathbf {y}`对应于：
+
 $$
 {X} = \begin{bmatrix} \text{Sunny}& \text{Hot}& \text{High}& \text{False}\\ \text{Sunny}& \text{Hot}& \text{High}& \text{True}\\ \text{Overcast}& \text{Hot}& \text{High}& \text{False}\\ \text{Rain}& \text{Mild}& \text{High}& \text{False}\\ \text{Rain}& \text{Cool}& \text{Normal}& \text{False}\\ \text{Rain}& \text{Cool}& \text{Normal}& \text{True}\\ \text{Overcast}& \text{Cool}& \text{Normal}& \text{True} \\ \text{Sunny}& \text{Mild}& \text{High}& \text{False}\\ \text{Sunny}& \text{Cool}& \text{Normal}& \text{False}\\ \text{Rain}& \text{Mild}& \text{Normal}& \text{False} \\ \text{Sunny}& \text{Mild}& \text{Normal}& \text{True}\\ \text{Overcast}& \text{Mild}& \text{High}& \text{True} \\ \text{Overcast}& \text{Hot}& \text{Normal}& \text{False} \\ \text{Rain}& \text{Mild}& \text{High}& \text{True} \end{bmatrix} ; \mathbf{y} = \begin{bmatrix} N\\ N\\ P\\ P\\ P\\ N\\ P\\ N\\ P\\ P\\ P\\ P\\ P\\ N \end{bmatrix}
 $$
-
-
 
 我们首先需要将此数据集转换为二进制向量，正如我们在第 6.3 节中所见。这可以通过`DictVectorizer`类完成，它将表示观测值的字典列表转换为向量。
 
@@ -5762,11 +6014,11 @@ print('Score', scores.mean())
 
 信息论涵盖了许多书籍，通常需要良好的数学背景。Manning 和 Schütze（1999，第 2 章）提供了一个简短且可读的介绍，面向自然语言处理。
 
-
-
 机器学习技术如今已广泛应用于自然语言处理的各个领域。ID3 算法以易于理解的决策树形式输出分类器。它是一种简单且稳健的算法，在某些应用场景中可能已足够。其他基于决策树的更复杂算法，如随机森林（Ho 1995）和梯度提升（Friedman 2001），性能更优。它们更为复杂，其详细阐述超出了本书范围。
 
-许多机器学习工具包都包含用于构建决策树的程序。我们使用了`scikit-learn`（Pedregosa 等人 2011）来格式化数据、构建决策树并评估其性能。`scikit-learn`拥有出色的文档，且其所有代码均以开源形式提供。^(²³)R 是另一套统计和机器学习函数库^(²⁴)，其中也包含基于决策树的分类算法。R 使用其自身的脚本语言。Weka（Witten 和 Frank 2005；Hall 等人 2009）是另一个机器学习算法集合，其中实现了 ID3 算法，这次是用 Java 编写的。^(²⁵)
+许多机器学习工具包都包含用于构建决策树的程序。我们使用了`scikit-learn`（Pedregosa 等人 2011）来格式化数据、构建决策树并评估其性能。`scikit-learn`拥有出色的文档，且其所有代码均以开源形式提供。²³R 是另一套统计和机器学习函数库²⁴，其中也包含基于决策树的分类算法。R 使用其自身的脚本语言。Weka（Witten 和 Frank 2005；Hall 等人 2009）是另一个机器学习算法集合，其中实现了 ID3 算法，这次是用 Java 编写的。²⁵
+
+
 
 脚注 123© 作者，经 Springer Nature Switzerland AG 2024 独家许可 P. M. NuguesPython 自然语言处理认知技术[`doi.org/10.1007/978-3-031-57549-5_7`](https://doi.org/10.1007/978-3-031-57549-5_7)
 
@@ -5774,35 +6026,29 @@ print('Score', scores.mean())
 
 Pierre M. Nugues^(1 )(1)瑞典隆德大学计算机科学系
 
-> 我甚至发现了一件令人惊奇的事情，那就是我们可以用数字来表示各种真理和推论。[ …] 所有的推理都可以用数字的方式来确定，甚至对于那些给定条件或*数据*不足以确定问题的情况，我们仍然可以在数学上确定其概率的程度。
-
-> 
-
 > “我甚至发现了一件令人惊奇的事情，那就是我们可以用数字来表示各种真理和推论。[ …] 所有的推理都可以用数字的方式来确定，甚至对于那些给定条件或*数据*不足以确定问题的情况，我们仍然可以在数学上确定其概率的程度。”
-
-> 
-
+>
 > G. W. 莱布尼茨，《推进发明艺术的计划与尝试》，1688–1690 年，A VI 4 A 版，第 963–964 页。翻译：谷歌翻译。
 
 在本章中，我们将继续描述线性回归和线性分类器中最流行的两种：感知机和逻辑回归。我们将特别概述正确使用这些技术所需的数学背景和符号。除了作为独立技术使用外，逻辑回归也是大多数现代神经网络的核心组成部分。
 
 ## 7.1 线性分类器
 
-决策树是设计分类器的简单而高效的工具。结合信息增益，它们使我们能够从一组示例中构建最优树，并处理诸如*sunny*、*hot*和*high*之类的名义值。
+决策树是设计分类器的简单而高效的工具。结合信息增益，它们使我们能够从一组示例中构建最优树，并处理诸如`sunny`、`hot`和`high`之类的名义值。
 
-线性分类器是另一组具有相同目的的技术。与决策树一样，它们产生一个函数，将一组对象划分为两个或多个类别。然而，这一次，对象将由一个数值参数向量来表示。在接下来的几节中，我们将研究*n*维空间中的线性分类方法，其中向量空间的维度等于用于表征对象的参数数量。
+线性分类器是另一组具有相同目的的技术。与决策树一样，它们产生一个函数，将一组对象划分为两个或多个类别。然而，这一次，对象将由一个数值参数向量来表示。在接下来的几节中，我们将研究`n`维空间中的线性分类方法，其中向量空间的维度等于用于表征对象的参数数量。
 
 ## 7.2 选择数据集
 
-为了说明二维空间中的线性分类，我们将再次使用《萨朗波》的原始法语版本和英语翻译版本，并尝试自动预测版本的语言。作为参数，我们将使用每章中的字母计数：有多少个*A*、*B*、*C*等。字母的分布在两种语言中是不同的，例如，*W*在英语中相当常见，而在法语中则很罕见。这使得使用分布模型作为识别文本语言的基本方法成为可能。
+为了说明二维空间中的线性分类，我们将再次使用《萨朗波》的原始法语版本和英语翻译版本，并尝试自动预测版本的语言。作为参数，我们将使用每章中的字母计数：有多少个`A`、`B`、`C`等。字母的分布在两种语言中是不同的，例如，`W`在英语中相当常见，而在法语中则很罕见。这使得使用分布模型作为识别文本语言的基本方法成为可能。
 
-尽管一个更现实的语言猜测器会使用字母表中的所有字母，但我们将将其限制为*A*。我们将统计 15 章中每章的总字符数和*A*的出现频率，并尝试从数据中推导出一个模型。表 7.1 显示了法语和英语中的这些计数。表 7.1
+尽管一个更现实的语言猜测器会使用字母表中的所有字母，但我们将将其限制为`A`。我们将统计 15 章中每章的总字符数和`A`的出现频率，并尝试从数据中推导出一个模型。表 7.1 显示了法语和英语中的这些计数。表 7.1
 
-《萨朗波》各章中*A*的频率，英语和法语。字母已统一为大写，并删除了重复空格
+《萨朗波》各章中`A`的频率，英语和法语。字母已统一为大写，并删除了重复空格
 
 |   | 法语 | 英语 |
 | --- | --- | --- |
-| 章节 | # 字符数 | # *A* | # 字符数 | # *A* |
+| 章节 | # 字符数 | # `A` | # 字符数 | # `A` |
 | --- | --- | --- | --- | --- |
 | 第 1 章 | 36,961 | 2503 | 35,680 | 2217 |
 | 第 2 章 | 43,621 | 2992 | 42,514 | 2761 |
@@ -5825,11 +6071,11 @@ Pierre M. Nugues^(1 )(1)瑞典隆德大学计算机科学系
 
 在我们尝试区分法语和英语之前，让我们先研究如何对一种语言中的字母分布进行建模。
 
-图 7.1 显示了表 7.1 中数据的散点图，其中每个点代表 15 章中某一章的字母计数。*x*轴对应于该章的总字母数，*y*轴对应于*A*的数量。从图中我们可以看到，两种语言中的点都可以相当精确地拟合到两条直线上。这个拟合过程称为线性回归，其中直线方程由下式给出：
+图 7.1 显示了表 7.1 中数据的散点图，其中每个点代表 15 章中某一章的字母计数。`x`轴对应于该章的总字母数，`y`轴对应于`A`的数量。从图中我们可以看到，两种语言中的点都可以相当精确地拟合到两条直线上。这个拟合过程称为线性回归，其中直线方程由下式给出：
 
-$$
-\displaystyle \begin{aligned} y = mx + b. \end{aligned}
-$$
+```
+y = mx + b.
+```
 
 ![](img/116925_3_En_7_Fig1_HTML.png)
 
@@ -5837,84 +6083,112 @@ $$
 
 图 7.1
 
-《萨朗波》15 章中*A*的频率（*y*）与总字符数（*x*）的关系图。*方块*对应英语版本，*三角形*对应法语原版。
+《萨朗波》15 章中`A`的频率（`y`）与总字符数（`x`）的关系图。*方块*对应英语版本，*三角形*对应法语原版。
 
-为了确定系数*m*和*b*，我们将最小化由*q*个观测值集合给出的点分布：$\{(x_i, y_i) | i = 1..q\}$与由集合$\{(x_i, f(x_i)) | i=1..q \text{ and } f(x_i) = m x_i + b\}$给出的完美线性排列之间的拟合误差。在我们的数据集中，我们有来自《萨朗波》每章的 15 个观测值，因此$q = 15$。
+为了确定系数`m`和`b`，我们将最小化由`q`个观测值集合给出的点分布：`{(x_i, y_i) | i = 1..q}`与由集合`{(x_i, f(x_i)) | i=1..q 且 f(x_i) = m x_i + b}`给出的完美线性排列之间的拟合误差。在我们的数据集中，我们有来自《萨朗波》每章的 15 个观测值，因此`q = 15`。
 
 ### 7.3.1 最小二乘法
 
+最小二乘法可能是用于建模拟合误差并估计 `m` 和 `b` 的最常用技术。这个误差，或称**损失函数**，被定义为所有 `q` 个点的误差平方和（SSE）（Legendre 1805）：
 
-
-最小二乘法可能是用于建模拟合误差并估计 *m* 和 *b* 的最常用技术。这个误差，或称**损失函数**，被定义为所有 *q* 个点的误差平方和（SSE）（Legendre 1805）：
-![$$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \displaystyle SSE(m, b) &amp;=&amp; \sum_{i = 1}^{q}{(f(x_i) - y_i)²},\\ \displaystyle &amp;=&amp;\sum_{i = 1}^{q}{(mx_i + b - y_i)²}. \end{array}} \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equb.png)
+```
+SSE(m, b) = ∑_{i = 1}^{q}{(f(x_i) - y_i)²} = ∑_{i = 1}^{q}{(mx_i + b - y_i)²}.
+```
 
 理想情况下，所有点都应共线，这个和应为零。但在实践中很少如此，我们转而采用一种近似方法来最小化它。
 
-图 7.2 展示了应用于 *Salammbô* 英文版 15 个章节的 ![$$SSE(m, b)$$](img/116925_3_En_7_Chapter_TeX_IEq4.png) 的绘图。使用对数刻度，该曲面在 *m* 介于 0.6 和 0.8 之间、*b* 接近 0 的某处显示出一个明显的最小值。现在让我们精确计算这些值。
+图 7.2 展示了应用于 `Salammbô` 英文版 15 个章节的 `SSE(m, b)` 的绘图。使用对数刻度，该曲面在 `m` 介于 0.6 和 0.8 之间、`b` 接近 0 的某处显示出一个明显的最小值。现在让我们精确计算这些值。
+
 ![](img/116925_3_En_7_Fig2_HTML.png)
 
 一个三维平面表示一个不均匀表面的分布。该图被标记为 S S E (x, y)。坐标轴 S S E (m, b) 和 m 已标出。
 
 图 7.2
 
-应用于 *Salammbô* 英文版 15 个章节的 ![$$SSE(m, b)$$](img/116925_3_En_7_Chapter_TeX_IEq5.png) 的绘图
+应用于 `Salammbô` 英文版 15 个章节的 `SSE(m, b)` 的绘图
 
-根据微分学，我们知道当 ![$$SSE(m, b)$$](img/116925_3_En_7_Chapter_TeX_IEq6.png) 对 *m* 和 *b* 的偏导数为零时，它达到最小值：
-![$$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lclclcl} \displaystyle \frac{\partial{SSE(m, b)}}{\partial{m}} &amp;=&amp; \sum_{i = 1}^{q}{\frac{\partial{}}{\partial{m}}(mx_i + b - y_i)²} &amp;=&amp; 2\sum_{i = 1}^{q}{x_i(mx_i + b - y_i )} &amp;=&amp; 0,\\ \displaystyle \frac{\partial{SSE(m, b)}}{\partial{b}} &amp;=&amp; \sum_{i = 1}^{q}{\frac{\partial{}}{\partial{b}}(mx_i + b - y_i)²} &amp;=&amp; 2 \sum_{i = 1}^{q}{(mx_i + b - y_i)} &amp;=&amp; 0\. \end{array}} \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equc.png)
+根据微分学，我们知道当 `SSE(m, b)` 对 `m` 和 `b` 的偏导数为零时，它达到最小值：
+
+```
+∂SSE(m, b)/∂m = ∑_{i = 1}^{q}{∂/∂m(mx_i + b - y_i)²} = 2∑_{i = 1}^{q}{x_i(mx_i + b - y_i)} = 0,
+∂SSE(m, b)/∂b = ∑_{i = 1}^{q}{∂/∂b(mx_i + b - y_i)²} = 2∑_{i = 1}^{q}{(mx_i + b - y_i)} = 0.
+```
 
 然后我们得到：
-![$$\displaystyle \begin{aligned} \begin{array}{ccccc} m = \frac{\displaystyle{\sum_{i = 1}^{q}{x_i y_i} - q \overline{x}\overline{y}}}{\displaystyle{\sum_{i = 1}^{q}{x_i²} - q\overline{x}²}} &amp;~&amp;\mbox{and} &amp;~&amp; b = \overline{y} - m \overline{x}, \end{array} \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equd.png)
+
+```
+m = (∑_{i = 1}^{q}{x_i y_i} - q x̄ȳ) / (∑_{i = 1}^{q}{x_i²} - q x̄²)  且   b = ȳ - m x̄,
+```
 
 其中
-![$$\displaystyle \begin{aligned} \begin{array}{ccccc} \displaystyle{\overline{x} = \frac{1}{q}\sum_{i=1}^{q}{x_i}} &amp;~&amp; \mbox{and}&amp;~&amp; \displaystyle{\overline{y} = \frac{1}{q}\sum_{i=1}^{q}{y_i}}. \end{array} \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Eque.png)
+
+```
+x̄ = (1/q)∑_{i=1}^{q}{x_i}   且    ȳ = (1/q)∑_{i=1}^{q}{y_i}.
+```
 
 使用这些公式，我们找到了法语和英语的两条回归线：
-![$$\displaystyle \begin{aligned} \begin{array}{lccl} \mbox{French:}&amp;y&amp;=&amp;0.0683x + 8.7253\\ \mbox{English:}&amp;y&amp;=&amp;0.0643x - 3.5972 \end{array} \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equf.png)
+
+```
+法语: y = 0.0683x + 8.7253
+英语: y = 0.0643x - 3.5972
+```
 
 ### 7.3.2 最小绝对偏差
 
 作为最小二乘法的替代损失函数，我们可以最小化绝对误差和（SAE）（Boscovich 1770, Livre V, note）：
-![$$\displaystyle \begin{aligned} SAE(m, b) = \sum_{i = 1}^{q}{|f(x_i) - y_i|}. \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equg.png)
+
+```
+SAE(m, b) = ∑_{i = 1}^{q}{|f(x_i) - y_i|}.
+```
 
 相应的最小值称为最小绝对偏差（LAD）。求解此最小值的方法使用线性规划。它们的描述超出了本书的范围。
 
-## 7.4 *n*维空间中的表示法
+## 7.4 `n`维空间中的表示法
 
-到目前为止，我们用两个参数表述了回归问题：字母计数和 *A* 的计数。在大多数实际情况下，我们将拥有一个大得多的参数集。为了描述适用于任意数量参数的算法，我们需要将我们的表示法扩展到一般的 *n* 维空间。现在让我们引入它。
+到目前为止，我们用两个参数表述了回归问题：字母计数和 `A` 的计数。在大多数实际情况下，我们将拥有一个大得多的参数集。为了描述适用于任意数量参数的算法，我们需要将我们的表示法扩展到一般的 `n` 维空间。现在让我们引入它。
 
-在 *n* 维空间中，将线性回归描述为一种预测技术可能更容易：给定以特征向量形式存在的输入参数，预测输出值。在 *Salammbô* 示例中，输入将是一个章节中的字母数，输出是 *A* 的数量。
+在 `n` 维空间中，将线性回归描述为一种预测技术可能更容易：给定以特征向量形式存在的输入参数，预测输出值。在 `Salammbô` 示例中，输入将是一个章节中的字母数，输出是 `A` 的数量。
 
 在如表 7.1 所示的典型数据集中，我们有：
 
 **输入参数**：
 
-这些参数描述了我们将用于预测输出的观测值。它们也称为**特征向量**或预测变量，我们将其表示为 ![$$(1, x_{1}, x_{2}, \ldots , x_{n-1})$$](img/116925_3_En_7_Chapter_TeX_IEq7.png) 或 ![$$\mathbf {x}$$](img/116925_3_En_7_Chapter_TeX_IEq8.png)。在 NumPy 和 PyTorch 中，我们将它们表示为行向量；参见第 5.​5.​8 节。第一个参数设置为 1，以考虑截距并使计算更容易。在 *Salammbô* 示例中，这对应于一个章节中的字母数，例如：法语第 1 章中的 (1, 36,961)。为了表示整个数据集，我们使用一个矩阵 ![$${X}$$](img/116925_3_En_7_Chapter_TeX_IEq9.png)，其中每一行对应一个观测值。
+这些参数描述了我们将用于预测输出的观测值。它们也称为**特征向量**或预测变量，我们将其表示为 `(1, x_{1}, x_{2}, ..., x_{n-1})` 或 `x`。在 NumPy 和 PyTorch 中，我们将它们表示为行向量；参见第 5.5.8 节。第一个参数设置为 1，以考虑截距并使计算更容易。在 `Salammbô` 示例中，这对应于一个章节中的字母数，例如：法语第 1 章中的 `(1, 36,961)`。为了表示整个数据集，我们使用一个矩阵 `X`，其中每一行对应一个观测值。
 
 **输出值**：
 
-每个输出，也称为响应或目标，代表对一个特征向量的回答，当我们观测它时，我们将其表示为 *y*，当我们使用回归线预测它时，表示为 ![$$\hat {y}$$](img/116925_3_En_7_Chapter_TeX_IEq10.png)。在 *Salammbô* 中，法语第 1 章的 *A* 计数为 ![$$y = 2503$$](img/116925_3_En_7_Chapter_TeX_IEq11.png)，使用回归线预测的值为 ![$$\hat {y} = 0.0683 \times 36,961 + 8.7253 = 2533.22$$](img/116925_3_En_7_Chapter_TeX_IEq12.png)。我们使用一个向量 ![$$\mathbf {y}$$](img/116925_3_En_7_Chapter_TeX_IEq13.png) 来表示数据集中的所有输出。
+每个输出，也称为响应或目标，代表对一个特征向量的回答，当我们观测它时，我们将其表示为 `y`，当我们使用回归线预测它时，表示为 `ŷ`。在 `Salammbô` 中，法语第 1 章的 `A` 计数为 `y = 2503`，使用回归线预测的值为 `ŷ = 0.0683 × 36,961 + 8.7253 = 2533.22`。我们使用一个向量 `y` 来表示数据集中的所有输出。
 
 **平方误差**：
 
-平方误差是预测值与观测值之间的平方差，即 ![$$(\hat {y} - y)²$$](img/116925_3_En_7_Chapter_TeX_IEq14.png)。在 *Salammbô* 中，第 1 章的平方误差为 ![$$( 2533.22 - 2503)² = 30.22² = 913.26$$](img/116925_3_En_7_Chapter_TeX_IEq15.png)。
+平方误差是预测值与观测值之间的平方差，即 `(ŷ - y)²`。在 `Salammbô` 中，第 1 章的平方误差为 `(2533.22 - 2503)² = 30.22² = 913.26`。
 
-正如我们所看到的，为了计算回归线，最小二乘法最小化了所有观测值（此处为所有章节）的误差平方和。它在二维空间中由其系数 *m* 和 *b* 定义。在 *n* 维空间中，我们有：
+正如我们所看到的，为了计算回归线，最小二乘法最小化了所有观测值（此处为所有章节）的误差平方和。它在二维空间中由其系数 `m` 和 `b` 定义。在 `n` 维空间中，我们有：
 
 **权重向量**：
 
-当 ![$$n &gt; 2$$](img/116925_3_En_7_Chapter_TeX_IEq16.png) 时，回归线的等价物是一个超平面，其系数向量表示为 ![$$(w_{0}, w_{1}, w_{2}, \ldots , w_{n-1})$$](img/116925_3_En_7_Chapter_TeX_IEq17.png) 或 ![$$\mathbf {w}$$](img/116925_3_En_7_Chapter_TeX_IEq18.png)。这些系数通常称为权重。当 ![$$n= 2$$](img/116925_3_En_7_Chapter_TeX_IEq20.png) 时，它们对应于 ![$$(b, m)$$](img/116925_3_En_7_Chapter_TeX_IEq19.png)。在 *Salammbô* 中，法语的权重向量将是 ![$$(8.7253, 0.0683)$$](img/116925_3_En_7_Chapter_TeX_IEq21.png)，英语的将是 ![$$(- 3.5972, 0.0643)$$](img/116925_3_En_7_Chapter_TeX_IEq22.png)。
+当 `n > 2` 时，回归线的等价物是一个超平面，其系数向量表示为 `(w_{0}, w_{1}, w_{2}, ..., w_{n-1})` 或 `w`。这些系数通常称为权重。当 `n = 2` 时，它们对应于 `(b, m)`。在 `Salammbô` 中，法语的权重向量将是 `(8.7253, 0.0683)`，英语的将是 `(-3.5972, 0.0643)`。
 
 **截距**：
 
-
-
-这是权重向量的第一个权重 `w_{0}`。当 `n= 2` 时，它对应于 `b`。
+这是权重向量的第一个权重 `w_{0}`。当 `n = 2` 时，它对应于 `b`。
 
 超平面方程由权重与特征变量的点积给出。其定义为：
-`y = \mathbf{w} \cdot \mathbf{x} = \sum_{i=0}^{n-1}{w_{i}x_{i}}`
-其中 `\mathbf {w} = (w_{0}, w_{1}, w_{2}, \ldots , w_{n-1})`，`\mathbf {x} = (x_{0}, x_{1}, x_{2}, \ldots , x_{n-1})`，且 `x_{0} = 1`。使用矩阵表示法，数据集 `{X}` 中所有观测值的预测值 `\hat {\mathbf {y}}` 由以下乘积给出：
-`\hat{\mathbf{y}} = X\mathbf{w}`。
+
+```
+y = w · x = ∑_{i=0}^{n-1}{w_{i}x_{i}}
+```
+
+其中 `w = (w_{0}, w_{1}, w_{2}, ..., w_{n-1})`，`x = (x_{0}, x_{1}, x_{2}, ..., x_{n-1})`，且 `x_{0} = 1`。使用矩阵表示法，数据集 `X` 中所有观测值的预测值 `ŷ` 由以下乘积给出：
+
+```
+ŷ = Xw。
+```
+
 对于法国数据集，完整的矩阵和向量为：
+
+
+
 ```
 {X} = \begin{bmatrix} 1&36961\\ 1&43621\\ 1 &15694\\ 1 &36231\\ 1 &29945\\ 1 &40588\\ 1 &75255\\ 1 &37709\\ 1 &30899\\ 1 &25486\\ 1 &37497\\ 1 &40398\\ 1 &74105\\ 1 &76725\\ 1 &18317 \end{bmatrix}; \mathbf{w} = \begin{bmatrix} 8.7253\\ 0.0683\\ \end{bmatrix}; \hat{\mathbf{y}} = \begin{bmatrix} 2533.22\\ 2988.11 \\ 1080.65\\ 2483.36\\ 2054.02\\ 2780.95\\ 5148.76\\ 2584.31\\ 2119.18\\ 1749.46\\ 2569.83\\ 2767.97\\ 5070.21\\ 5249.16\\ 1259.81\\ \end{bmatrix}; \mathbf{y} = \begin{bmatrix} 2503\\ 2992\\ 1042\\ 2487\\ 2014\\ 2805\\ 5062\\ 2643\\ 2126\\ 1784\\ 2641\\ 2766\\ 5047\\ 5312\\ 1215\\ \end{bmatrix};\\ \mathbf{se} = \begin{bmatrix} 913.26\\ 15.14\\ 1493.86\\ 13.25\\ 1601.31\\ 578.40\\ 7527.51\\ 3444.53\\ 46.57\\ 1193.04\\ 5065.18\\ 38920\\ 538.909\\ 3948.29\\ 2007.53\\ \end{bmatrix}.
 ```
@@ -5926,104 +6200,181 @@ $$
 ### 7.5.1 数学描述
 
 梯度下降（Cauchy 1847）是一种数值方法，用于找到函数的全局或局部最小值：
+
 `y = f(w_0, w_1, w_2, \ldots, w_n) = f(\mathbf{w})`
+
 即使没有解析解。
 
 正如我们在图 7.2 中所看到的，平方误差之和存在一个最小值。这是最小二乘法的一个普遍性质，而梯度下降的思想是通过一系列点 `({\mathbf {w}}_k)`（这里代表权重向量）的序列形式来推导连续的近似值，以找到它。在每次迭代中，当前点将向最小值方向移动一步。对于函数 `f`，这意味着我们将有以下不等式：
+
 `f({\mathbf{w}}_{1}) > f({\mathbf{w}}_{2}) > \ldots > f({\mathbf{w}}_{k}) > f({\mathbf{w}}_{k + 1}) > \ldots > min`。
 
 现在给定一个点，一个初始权重向量 `\mathbf {w}`，我们如何找到迭代的下一个点？梯度下降中的步长通常很小，我们可以通过 `\mathbf {w} + \mathbf {v}` 来定义 `\mathbf {w}` 邻域内的点，其中 `\mathbf {v}` 是 `\mathbb {R}^n` 中的一个向量，且 `|| \mathbf {v}||` 很小。因此，梯度下降的问题可以重新表述为：给定 `\mathbf {x}`，找到满足 `f(\mathbf {w}) > f(\mathbf {w} + \mathbf {v})` 的 `\mathbf {v}`。
 
 由于 `|| \mathbf {v}||` 很小，我们可以使用一阶泰勒展开来近似 `f(\mathbf {w} + \mathbf {v})`：
+
 `f(\mathbf{w} + \mathbf{v}) \approx f(\mathbf{w}) + \mathbf{v} \cdot \nabla f(\mathbf{w})`，
+
 其中 `f` 的梯度，记为 `\nabla f(\mathbf {w})`，定义为：
+
 `\nabla f(w_0, w_1, w_2, \ldots, w_n) = (\frac{\partial f}{\partial w_0}, \frac{\partial f}{\partial w_1}, \frac{\partial f}{\partial w_2}, \ldots, \frac{\partial f}{\partial w_n})`
+
 它是一个对应于最陡斜率的方向向量。
 
 当我们选择 `\mathbf {v}` 与 `\nabla f(\mathbf {w})` 共线时，我们得到最速下降：
+
 `\mathbf{v} = - \alpha \nabla f(\mathbf{w}), \text{with} \alpha > 0`。
+
 于是我们有：
+
 `f(\mathbf{w} - \alpha \nabla f(\mathbf{w})) \approx f(\mathbf{w}) - \alpha ||\nabla f(\mathbf{w})||²`，
+
 从而得到不等式：
+
 `f(\mathbf{w})> f(\mathbf{w} - \alpha \nabla f(\mathbf{w}))`。
+
 这个不等式使我们能够写出两个连续步骤之间的递推关系：
+
 `{\mathbf{w}}_{k + 1} = {\mathbf{w}}_{k} - \alpha_{k} \nabla f({\mathbf{w}}_{k})`
+
 并找到一个通向最小值的步长序列，其中 `\alpha _{k}` 是一个称为步长或学习率的小正数。这个数可以在整个下降过程中保持不变，也可以在每一步发生变化。当梯度变为零时，下降收敛。如果学习率在迭代过程中减小或适应梯度值，这种收敛通常会更快。在实践中，当 `||\nabla f(\mathbf {w})||` 小于预定义的阈值、不再减小或达到最大迭代次数时，我们终止下降。
 
-
-
 与最速下降法对称地，当
-$$\mathbf{v} = \alpha \nabla f(\mathbf{w})$$
+
+```
+\mathbf{v} = \alpha \nabla f(\mathbf{w})
+```
+
 时，我们得到最速上升法。
 
-当函数表示我们将要最小化的损失时，例如平方误差和，我们将其记为 $L(\mathbf {w})$ 或 $Loss(\mathbf {w})$ 并应用下降法。当它是一个需要最大化的量时，我们将其记为 $\ell (\mathbf {w})$ 并应用上升法。
+当函数表示我们将要最小化的损失时，例如平方误差和，我们将其记为 `L(\mathbf {w})` 或 `Loss(\mathbf {w})` 并应用下降法。当它是一个需要最大化的量时，我们将其记为 `\ell (\mathbf {w})` 并应用上升法。
 
 ### 7.5.2 梯度下降与线性回归
 
-对于一个数据集 *DS*，我们通过使用上述递推关系在曲面上向下行走，来寻找平方误差和的最小值以及回归方程的系数。让我们先在二维空间中计算梯度，然后将其推广到多维空间。
+对于一个数据集 `DS`，我们通过使用上述递推关系在曲面上向下行走，来寻找平方误差和的最小值以及回归方程的系数。让我们先在二维空间中计算梯度，然后将其推广到多维空间。
 
 #### 在二维空间中
 
-为了使推广更容易，让我们将 $y = mx + b$ 中的直线系数 $(b, m)$ 重命名为 $(w_0, w_1)$。然后，给定一个包含 *q* 个样本的数据集 *DS*：$DS = \{(1, x_{i,1}, y_{i}) | i : 1..q \}$，我们希望找到回归直线：
-$$\hat{y} = w_0 + w_1x_1$$
+为了使推广更容易，让我们将 `y = mx + b` 中的直线系数 `(b, m)` 重命名为 `(w_0, w_1)`。然后，给定一个包含 `q` 个样本的数据集 `DS`：`DS = {(1, x_{i,1}, y_{i}) | i : 1..q }`，我们希望找到回归直线：
+
+```
+\hat{y} = w_0 + w_1x_1
+```
+
 其中误差定义为：
-$$SSE(w_0, w_1) = \sum_{i = 1}^q{(\hat{y}_i - y_i)²} = \sum_{i = 1}^q{(w_0 + w_1x_{i,1} - y_i )²}.$$
-这个二维方程的梯度 $\nabla SSE(\mathbf {w})$ 是：
-$$\frac{\partial SSE(w_0, w_1)}{\partial w_0} = 2 \sum_{i = 1}^q(w_0 + w_1x_{i,1} - y_{i}),$$
-$$\frac{\partial SSE(w_0, w_1)}{\partial w_{1}} = 2 \sum_{i = 1}^qx_{i,1} \times (w_0 + w_1x_{i,1} - y_i).$$
-根据这个梯度，我们现在可以计算迭代步长。对于 *q* 个样本和一个与样本数量成反比的学习率 $\frac {\alpha }{2q}$，我们有：
-$$w_0 \leftarrow w_0 - \frac{\alpha}{q} \cdot \sum_{i = 1}^q(w_0 + w_1x_{i,1} - y_i),$$
-$$w_1 \leftarrow w_1 - \frac{\alpha}{q} \cdot \sum_{i = 1}^qx_{i,1} \times (w_0 + w_1x_{i,1} - y_i).$$
 
-在上述迭代中，我们在更新权重之前，先对所有样本计算梯度之和。这种技术称为**批量梯度下降**。另一种技术是遍历 *DS*，并为每个样本计算一次更新：
-$$w_0 \leftarrow w_0 - \alpha \cdot (w_0 + w_1x_{i,1} - y_i ),$$
-$$w_1 \leftarrow w_1 - \alpha \cdot x_{i,1} \cdot (w_0 + w_1x_{i,1} - y_i ).$$
+```
+SSE(w_0, w_1) = \sum_{i = 1}^q{(\hat{y}_i - y_i)²} = \sum_{i = 1}^q{(w_0 + w_1x_{i,1} - y_i )²}.
+```
 
-样本通常从 *DS* 中随机选择。这称为**随机梯度下降**或**在线学习**。
+这个二维方程的梯度 `\nabla SSE(\mathbf {w})` 是：
+
+```
+\frac{\partial SSE(w_0, w_1)}{\partial w_0} = 2 \sum_{i = 1}^q(w_0 + w_1x_{i,1} - y_{i}),
+```
+
+```
+\frac{\partial SSE(w_0, w_1)}{\partial w_{1}} = 2 \sum_{i = 1}^qx_{i,1} \times (w_0 + w_1x_{i,1} - y_i).
+```
+
+根据这个梯度，我们现在可以计算迭代步长。对于 `q` 个样本和一个与样本数量成反比的学习率 `\frac {\alpha }{2q}`，我们有：
+
+```
+w_0 \leftarrow w_0 - \frac{\alpha}{q} \cdot \sum_{i = 1}^q(w_0 + w_1x_{i,1} - y_i),
+```
+
+```
+w_1 \leftarrow w_1 - \frac{\alpha}{q} \cdot \sum_{i = 1}^qx_{i,1} \times (w_0 + w_1x_{i,1} - y_i).
+```
+
+在上述迭代中，我们在更新权重之前，先对所有样本计算梯度之和。这种技术称为**批量梯度下降**。另一种技术是遍历 `DS`，并为每个样本计算一次更新：
+
+```
+w_0 \leftarrow w_0 - \alpha \cdot (w_0 + w_1x_{i,1} - y_i ),
+```
+
+```
+w_1 \leftarrow w_1 - \alpha \cdot x_{i,1} \cdot (w_0 + w_1x_{i,1} - y_i ).
+```
+
+样本通常从 `DS` 中随机选择。这称为**随机梯度下降**或**在线学习**。
 
 对于大型数据集，批量梯度下降可能不切实际，因为它会占用太多内存。随机变体没有这个限制，并且通常收敛更快。然而，它更不稳定。为了使收敛更规律，大多数现代机器学习工具包使用小批量，即通过 4 到 256 个输入的小子集来计算梯度。这种技术称为**小批量梯度下降**。
 
-下降的持续时间以**周期**来衡量，一个周期对应于对整个数据集（即 *q* 个样本）进行一次迭代。
+下降的持续时间以**周期**来衡量，一个周期对应于对整个数据集（即 `q` 个样本）进行一次迭代。
 
-#### *N* 维空间
+#### `N` 维空间
 
-在 *n* 维空间中，给定一个包含 *q* 个样本的数据集 *DS*：$DS = \{(1, x_{i,1}, x_{i,2}, \ldots , x_{i,n}, y_i) | i : 1..q \}$，我们希望找到回归超平面：
-$$\hat{y} = w_0 + w_1x_1 + w_2x_2 + \ldots + w_nx_{n},$$
+在 `n` 维空间中，给定一个包含 `q` 个样本的数据集 `DS`：`DS = {(1, x_{i,1}, x_{i,2}, \ldots , x_{i,n}, y_i) | i : 1..q }`，我们希望找到回归超平面：
+
+```
+\hat{y} = w_0 + w_1x_1 + w_2x_2 + \ldots + w_nx_{n},
+```
+
 其中误差定义为：
-$$SSE(w_0, w_1, \ldots, w_n) = \sum_{i = 1}^q{(\hat{y}_i - y_i)²} = \sum_{i = 1}^q{(w_0 + w_1x_{i,1} + w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)²}.$$
-为了简化偏导数的计算，我们引入参数 $x_{i,0} = 1$，使得：
-$$SSE(w_0, w_1, \ldots, w_n) = \sum_{i= 1}^q{(w_0 x_{i,0} + w_1x_{i,1} + w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)²}.$$
-*SSE* 的梯度由偏导数定义：
-$$\frac{\partial SSE}{\partial w_{j}} = 2 \sum_{i = 1}^q{x_{i,j} \cdot (w_0 x_{i,0}+ w_1x_{i,1}+ w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)}.$$
-在批量版本中，迭代步长考虑 *DS* 中的所有样本：
-$$w_j \leftarrow w_j - \frac{\alpha}{q} \cdot \sum_{i = 1}^q{x_{i,j} \cdot (w_0 x_{i,0} + w_1x_{i,1} + w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)}.$$
-或使用矩阵表示法：
-$$\mathbf{w} \leftarrow \mathbf{w} - \frac{\alpha}{q} \cdot {X}^\intercal (\hat{\mathbf{y}} - \mathbf{y} ) ,$$
-其中 $\hat {\mathbf {y}}= {X} \mathbf {w}$。
 
-在随机版本中，我们一次使用一个样本来执行更新。对于对应于 ${\mathbf {x}}_i$ 和 $y_i$ 的第 *i* 个样本，更新结果为：
-$$\mathbf{w} \leftarrow \mathbf{w} - \alpha \cdot (\hat{y}_i - y_i) \cdot {\mathbf{x}}_i,$$
-其中 $\hat {y}_i = {\mathbf {x}}_i \cdot \mathbf {w}$。
+```
+SSE(w_0, w_1, \ldots, w_n) = \sum_{i = 1}^q{(\hat{y}_i - y_i)²} = \sum_{i = 1}^q{(w_0 + w_1x_{i,1} + w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)²}.
+```
+
+为了简化偏导数的计算，我们引入参数 `x_{i,0} = 1`，使得：
+
+```
+SSE(w_0, w_1, \ldots, w_n) = \sum_{i= 1}^q{(w_0 x_{i,0} + w_1x_{i,1} + w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)²}.
+```
+
+`SSE` 的梯度由偏导数定义：
+
+```
+\frac{\partial SSE}{\partial w_{j}} = 2 \sum_{i = 1}^q{x_{i,j} \cdot (w_0 x_{i,0}+ w_1x_{i,1}+ w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)}.
+```
+
+在批量版本中，迭代步长考虑 `DS` 中的所有样本：
+
+```
+w_j \leftarrow w_j - \frac{\alpha}{q} \cdot \sum_{i = 1}^q{x_{i,j} \cdot (w_0 x_{i,0} + w_1x_{i,1} + w_2x_{i,2} + \ldots + w_nx_{i,n} - y_i)}.
+```
+
+或使用矩阵表示法：
+
+```
+\mathbf{w} \leftarrow \mathbf{w} - \frac{\alpha}{q} \cdot {X}^\intercal (\hat{\mathbf{y}} - \mathbf{y} ) ,
+```
+
+其中 `\hat {\mathbf {y}}= {X} \mathbf {w}`。
+
+在随机版本中，我们一次使用一个样本来执行更新。对于对应于 `{\mathbf {x}}_i` 和 `y_i` 的第 `i` 个样本，更新结果为：
+
+```
+\mathbf{w} \leftarrow \mathbf{w} - \alpha \cdot (\hat{y}_i - y_i) \cdot {\mathbf{x}}_i,
+```
+
+其中 `\hat {y}_i = {\mathbf {x}}_i \cdot \mathbf {w}`。
 
 ## 7.6 正则化
 
 ### 7.6.1 再次讨论解析解
 
-
-
 在第 7.3.1 节中，我们看到二维空间中的线性回归存在解析解。这可以推广到任意维度。遵循第 7.3.1 节的表述，线性回归在于找到使 `Xw` 和 `y` 之间平方误差和最小化的权重向量 `w`。理想情况下，我们会有这个等式：
+
 ```
 Xw = y.
 ```
+
 为了解这个方程，我们可以考虑对 `X` 求逆，得到：
+
 ```
 w = X^{-1} y.
 ```
+
 不幸的是，这个简单的操作通常不可行，因为 `X` 不是方阵，因此不可逆。尽管如此，Fredholm (1903) 以及后来的 Moore (1920) 表明，我们可以定义 `X` 的一个 `伪逆`，形式为：
+
 ```
 (X^T X)^{-1} X^T
 ```
+
 它解决了最小二乘问题：
+
 ```
 w = (X^T X)^{-1} X^T y.
 ```
@@ -6033,29 +6384,39 @@ w = (X^T X)^{-1} X^T y.
 此时，我们可能会想是否总能推导出伪逆。为此，我们需要对 `X^T X` 求逆，如果 `X` 的列是线性无关的，这是可能的。在实际数据集中，我们经常遇到高度相关的列，甚至是重复的列。这意味着 `X^T X` 将是奇异的，因此不可逆。
 
 使 `X^T X` 可逆的一种方法是加上一个标量矩阵 `λI`，其中 `λ` 很小（Hoerl 1962）：
+
 ```
 w = (X^T X + λI)^{-1} X^T y
 ```
-这个操作被称为 `正则化`，相当于在平方误差和（*SSE*）中添加了 `λ || w ||²` 项。它也用于分类。
+
+这个操作被称为 `正则化`，相当于在平方误差和（`SSE`）中添加了 `λ || w ||²` 项。它也用于分类。
 
 ### 7.6.3 正则化
 
-相关的特征会导致 `w` 的值很大，正则化试图对此进行惩罚。在大多数实际的回归和分类案例中，我们将损失 *L*（回归中的平方误差和）替换为一个 *代价*：
+相关的特征会导致 `w` 的值很大，正则化试图对此进行惩罚。在大多数实际的回归和分类案例中，我们将损失 `L`（回归中的平方误差和）替换为一个 `代价`：
+
 ```
 Cost(w) = L(w) + λ L_q(w),
 ```
+
 其中
+
 ```
 L_q = Σ_{i=1}^{n} |w_i|^q.
 ```
+
 最常见的正则化是：
+
 ```
 L_2 = Σ_{i=1}^{n} w_i²,
 ```
+
 称为岭回归，以及：
+
 ```
 L_1 = Σ_{i=1}^{n} |w_i|
 ```
+
 称为 LASSO 回归。在实践中，`w_0` 通常也包含在正则化中。
 
 ## 7.7 线性分类
@@ -6063,69 +6424,85 @@ L_1 = Σ_{i=1}^{n} |w_i|
 ### 7.7.1 一个例子
 
 我们现在将使用表 7.1 中的数据集来描述将文本分为法语或英语的分类技术。如果我们仔细观察，图 7.1 显示我们可以在两条回归线之间画一条直线来分隔这两个类别。这就是线性分类的思想。从欧几里得空间中的数据表示来看，分类将包括找到一条直线：
+
 ```
 w_0 + w_1 x + w_2 y = 0
 ```
+
 将平面分成两个半平面，由不等式定义：
+
 ```
 w_0 + w_1 x + w_2 y > 0
 ```
+
 和
+
 ```
 w_0 + w_1 x + w_2 y < 0.
 ```
+
 这些不等式意味着属于数据集一个类别的点位于分隔线的一侧，而其他点位于另一侧。
 
 在表 7.1 和图 7.1 中，法语章节的斜率比相应的英语章节更陡。代表法语章节的点将位于分隔线的上方。让我们写出反映这一点的不等式，并将 `w_2` 设为 1 以进行归一化。我们寻找的直线将具有以下性质：
+
 ```
 y_i > w_0 + w_1 x_i   对于点集：{ (x_i, y_i) | (x_i, y_i) ∈ 法语} 且
 y_i < w_0 + w_1 x_i   对于点集：{ (x_i, y_i) | (x_i, y_i) ∈ 英语},
 ```
-其中 *x* 是章节中字母的总数，*y* 是 *A* 的数量。总共，我们将有 30 个不等式，15 个用于法语，15 个用于英语，如表 7.2 所示。任何满足所有这些不等式的权重向量 `w = (w_0, w_1)` 都将定义一个分类器，正确地将章节分为两类：法语或英语。
+
+其中 `x` 是章节中字母的总数，`y` 是 `A` 的数量。总共，我们将有 30 个不等式，15 个用于法语，15 个用于英语，如表 7.2 所示。任何满足所有这些不等式的权重向量 `w = (w_0, w_1)` 都将定义一个分类器，正确地将章节分为两类：法语或英语。
 
 表 7.2
-根据表 7.1 推导出的《*萨朗波*》法语和英语 15 个章节的不等式
+
+根据表 7.1 推导出的《`萨朗波`》法语和英语 15 个章节的不等式
 
 | 章节 | 法语 | 英语 |
 | --- | --- | --- |
 | 1 | `2503 > w_0 + 36961 w_1` | `2217 < w_0 + 35680 w_1` |
 | 2 | `2992 > w_0 + 43621 w_1` | `2761 < w_0 + 42514 w_1` |
 | 3 | `1042 > w_0 + 15694 w_1` | `990 < w_0 + 15162 w_1` |
+| 4 | `2487 > w_0 + 36231w_1` | `2274 < w_0 + 35298w_1` |
+| 5 | `2014 > w_0 + 29945w_1` | `1865 < w_0 + 29800w_1` |
+| 6 | `2805 > w_0 + 40588w_1` | `2606 < w_0 + 40255w_1` |
+| 7 | `5062 > w_0 + 75255w_1` | `4805 < w_0 + 74532w_1` |
 
 
 
-| 4 | ![$$2487 > w_0 + 36231w_1$$](img/116925_3_En_7_Chapter_TeX_IEq86.png) | ![$$2274 < w_0 + 35298w_1$$](img/116925_3_En_7_Chapter_TeX_IEq87.png) |
-| 5 | ![$$2014 > w_0 + 29945w_1$$](img/116925_3_En_7_Chapter_TeX_IEq88.png) | ![$$1865 < w_0 + 29800w_1$$](img/116925_3_En_7_Chapter_TeX_IEq89.png) |
-| 6 | ![$$2805 > w_0 + 40588w_1$$](img/116925_3_En_7_Chapter_TeX_IEq90.png) | ![$$2606 < w_0 + 40255w_1$$](img/116925_3_En_7_Chapter_TeX_IEq91.png) |
-| 7 | ![$$5062 > w_0 + 75255w_1$$](img/116925_3_En_7_Chapter_TeX_IEq92.png) | ![$$4805 < w_0 + 74532w_1$$](img/116925_3_En_7_Chapter_TeX_IEq93.png) |
 | 8 | ![$$2643 > w_0 + 37709w_1$$](img/116925_3_En_7_Chapter_TeX_IEq94.png) | ![$$2396 < w_0 + 37464w_1$$](img/116925_3_En_7_Chapter_TeX_IEq95.png) |
+
 | 9 | ![$$2126 > w_0 + 30899w_1$$](img/116925_3_En_7_Chapter_TeX_IEq96.png) | ![$$1993 < w_0 + 31030w_1$$](img/116925_3_En_7_Chapter_TeX_IEq97.png) |
+
 | 10 | ![$$1784 > w_0 + 25486w_1$$](img/116925_3_En_7_Chapter_TeX_IEq98.png) | ![$$1627 < w_0 + 24843w_1$$](img/116925_3_En_7_Chapter_TeX_IEq99.png) |
+
 | 11 | ![$$2641 > w_0 + 37497w_1$$](img/116925_3_En_7_Chapter_TeX_IEq100.png) | ![$$2375 < w_0 + 36172w_1$$](img/116925_3_En_7_Chapter_TeX_IEq101.png) |
+
 | 12 | ![$$2766 > w_0 + 40398w_1$$](img/116925_3_En_7_Chapter_TeX_IEq102.png) | ![$$2560 < w_0 + 39552w_1$$](img/116925_3_En_7_Chapter_TeX_IEq103.png) |
+
 | 13 | ![$$5047 > w_0 + 74105w_1$$](img/116925_3_En_7_Chapter_TeX_IEq104.png) | ![$$4597 < w_0 + 72545w_1$$](img/116925_3_En_7_Chapter_TeX_IEq105.png) |
+
 | 14 | ![$$5312 > w_0 + 76725w_1$$](img/116925_3_En_7_Chapter_TeX_IEq106.png) | ![$$4871 < w_0 + 75352w_1$$](img/116925_3_En_7_Chapter_TeX_IEq107.png) |
+
 | 15 | ![$$1215 > w_0 + 18317w_1$$](img/116925_3_En_7_Chapter_TeX_IEq108.png) | ![$$1119 < w_0 + 18031w_1$$](img/116925_3_En_7_Chapter_TeX_IEq109.png) |
 
-让我们用图形表示表 7.2 中的不等式，并在由![$$w_0$$](img/116925_3_En_7_Chapter_TeX_IEq110.png)和![$$w_1$$](img/116925_3_En_7_Chapter_TeX_IEq111.png)定义的二维空间中求解该系统。图 7.3 显示了前两章的图表，其中![$$w_1$$](img/116925_3_En_7_Chapter_TeX_IEq112.png)是横坐标，![$$w_0$$](img/116925_3_En_7_Chapter_TeX_IEq113.png)是纵坐标。每个不等式定义了一个半平面，限制了可能的权重值集合。四个不等式在白色区域界定了求解区域，其中上方的两条线是法语两章施加的约束，下方的两条线是其英语翻译施加的约束。
+让我们用图形表示表 7.2 中的不等式，并在由`w_0`和`w_1`定义的二维空间中求解该系统。图 7.3 显示了前两章的图表，其中`w_1`是横坐标，`w_0`是纵坐标。每个不等式定义了一个半平面，限制了可能的权重值集合。四个不等式在白色区域界定了求解区域，其中上方的两条线是法语两章施加的约束，下方的两条线是其英语翻译施加的约束。
 
 ![](img/116925_3_En_7_Fig3_HTML.png)
 
 `w_0`与`w_1`的面积图突出了`f_1x`、`f_2x`、`e_1x`和`e_2x`的区域。y 轴范围从-1500 到 100，x 轴范围从 0.04 到 0.1。`f_1x`的区域在所有区域中最高。
 
-**图 7.3** 限制于法语前两章![$$f_1$$](img/116925_3_En_7_Chapter_TeX_IEq114.png)和![$$f_2$$](img/116925_3_En_7_Chapter_TeX_IEq115.png)，以及英语![$$e_1$$](img/116925_3_En_7_Chapter_TeX_IEq116.png)和![$$e_2$$](img/116925_3_En_7_Chapter_TeX_IEq117.png)的不等式系统的图形表示。我们可以使用*白色区域*中的任何点坐标作为分离这两章的直线的参数。
+**图 7.3** 限制于法语前两章`f_1`和`f_2`，以及英语`e_1`和`e_2`的不等式系统的图形表示。我们可以使用*白色区域*中的任何点坐标作为分离这两章的直线的参数。
 
-图 7.4 显示了所有章节的图表。剩余的不等式进一步缩小了可能值的多边形区域。该区域中的点坐标![$$(w_1, w_0)$$](img/116925_3_En_7_Chapter_TeX_IEq118.png)，例如![$$(0.066, 0)$$](img/116925_3_En_7_Chapter_TeX_IEq119.png)或![$$(0.067,-20)$$](img/116925_3_En_7_Chapter_TeX_IEq120.png)，将满足所有不等式，并将 30 个观测值正确地分为两类：15 章法语和 15 章英语。
+图 7.4 显示了所有章节的图表。剩余的不等式进一步缩小了可能值的多边形区域。该区域中的点坐标`(w_1, w_0)`，例如`(0.066, 0)`或`(0.067,-20)`，将满足所有不等式，并将 30 个观测值正确地分为两类：15 章法语和 15 章英语。
 
 ![](img/116925_3_En_7_Fig4_HTML.png)
 
 `w_0`与`w_1`的图表以不同的色调突出了 6 个不同的区域。y 轴范围从-50 到 30，x 轴范围从 0.065 到 0.068。
 
-**图 7.4** 包含所有章节的不等式系统的图形表示。*白色多边形区域*中的点坐标对应于定义所有章节分离线的权重向量![$$(w_1, w_0)$$](img/116925_3_En_7_Chapter_TeX_IEq121.png)。
+**图 7.4** 包含所有章节的不等式系统的图形表示。*白色多边形区域*中的点坐标对应于定义所有章节分离线的权重向量`(w_1, w_0)`。
 
 ### 7.7.2 *N*维空间中的分类
 
-在上面的例子中，我们使用了一组二维点![$$(x_i, y_i)$$](img/116925_3_En_7_Chapter_TeX_IEq122.png)来表示我们的观测值。这个过程可以推广到维度为*n*的空间中的向量。分离器将是一个维度为![$$n - 1$$](img/116925_3_En_7_Chapter_TeX_IEq123.png)的超平面。在二维空间中，超平面是一条线；在三维空间中，超平面是一个二维平面，等等。在*n*维空间中，定义两类的不等式将是：
+在上面的例子中，我们使用了一组二维点`(x_i, y_i)`来表示我们的观测值。这个过程可以推广到维度为*n*的空间中的向量。分离器将是一个维度为`n - 1`的超平面。在二维空间中，超平面是一条线；在三维空间中，超平面是一个二维平面，等等。在*n*维空间中，定义两类的不等式将是：
 
 ![$$\displaystyle \begin{aligned} w_{0} + w_{1}x_{1} + w_{2}x_{2} + \ldots + w_{n}x_{n} > 0 \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equas.png)
 
@@ -6133,19 +6510,17 @@ y_i < w_0 + w_1 x_i   对于点集：{ (x_i, y_i) | (x_i, y_i) ∈ 英语},
 
 ![$$\displaystyle \begin{aligned} w_{0} + w_{1}x_{1} + w_{2}x_{2} + \ldots + w_{n}x_{n} < 0, \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equat.png)
 
-其中每个观测值由一个特征向量![$$\mathbf {x}$$](img/116925_3_En_7_Chapter_TeX_IEq124.png)描述。
+其中每个观测值由一个特征向量`x`描述。
 
-不等式中的求和对应于权重向量![$$\mathbf {w}$$](img/116925_3_En_7_Chapter_TeX_IEq125.png)与特征向量![$$\mathbf {x}$$](img/116925_3_En_7_Chapter_TeX_IEq126.png)的点积，定义为
+不等式中的求和对应于权重向量`w`与特征向量`x`的点积，定义为
 
 ![$$\displaystyle \begin{aligned} \mathbf{w}\cdot \mathbf{x} = \sum_{i=0}^{n}{w_{i}x_{i}}, \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equau.png)
 
-其中![$$\mathbf {w} = (w_{0}, w_{1}, w_{2}, \ldots , w_{n})$$](img/116925_3_En_7_Chapter_TeX_IEq127.png)，![$$\mathbf {x} = (x_{0}, x_{1}, x_{2}, \ldots , x_{n})$$](img/116925_3_En_7_Chapter_TeX_IEq128.png)，且![$$x_{0} = 1$$](img/116925_3_En_7_Chapter_TeX_IEq129.png)。
+其中`w = (w_{0}, w_{1}, w_{2}, \ldots , w_{n})`，`x = (x_{0}, x_{1}, x_{2}, \ldots , x_{n})`，且`x_{0} = 1`。
 
-分类算法的目的是找到直线或超平面，将由数值向量表示的一组数据最准确地分成两类。与决策树一样，这些分离器将从训练集中近似得到，并在不同的测试集上进行评估。我们将在第 10.​3.​2 节更详细地回顾机器学习方法中使用的术语。
+分类算法的目的是找到直线或超平面，将由数值向量表示的一组数据最准确地分成两类。与决策树一样，这些分离器将从训练集中近似得到，并在不同的测试集上进行评估。我们将在第 10.3.2 节更详细地回顾机器学习方法中使用的术语。
 
 ### 7.7.3 线性可分性
-
-
 
 并非总能用一条直线完美地分隔数据集的两个类别。让我们回到表 7.1 中的数据集，并仅关注三个最短的章节：第 3 章、第 10 章和第 15 章。图 7.5 左侧展示了根据实际文本中收集的计数绘制的这三个章节的散点图。一条细线可以将这些章节分为两类。现在，让我们想象在另一个数据集中，第 10 章的法语文本有 18,317 个字母和 1115 个*A*，而不是 18,317 和 1215。图 7.5 右侧展示了这个散点图。这一次，没有一条直线可以穿过两个类别之间，因此该数据集被称为线性不可分。
 
@@ -6169,45 +6544,49 @@ y_i < w_0 + w_1 x_i   对于点集：{ (x_i, y_i) | (x_i, y_i) ∈ 英语},
 
 ## 7.8 感知器
 
-给定一个类似于表 7.1 的数据集，其中每个对象由特征向量 ![$$\mathbf {x}$$](img/116925_3_En_7_Chapter_TeX_IEq130.png) 和一个类别（*P* 或 *N*）来表征，感知器算法（Rosenblatt 1958）是一种简单的方法，用于找到一个超平面，将空间分割为正半空间和负半空间，从而分离对象。感知器使用一种梯度下降法来迭代调整代表超平面的权重 ![$$(w_0, w_1, w_2, \ldots , w_n)$$](img/116925_3_En_7_Chapter_TeX_IEq131.png)，直到所有属于 *P* 的对象都满足 ![$$\mathbf {w} \cdot \mathbf {x} \geq 0$$](img/116925_3_En_7_Chapter_TeX_IEq132.png)，而属于 *N* 的对象具有负的点积。
+给定一个类似于表 7.1 的数据集，其中每个对象由特征向量`x`和一个类别（*P* 或 *N*）来表征，感知器算法（Rosenblatt 1958）是一种简单的方法，用于找到一个超平面，将空间分割为正半空间和负半空间，从而分离对象。感知器使用一种梯度下降法来迭代调整代表超平面的权重`(w_0, w_1, w_2, \ldots , w_n)`，直到所有属于 *P* 的对象都满足`w \cdot x \geq 0`，而属于 *N* 的对象具有负的点积。
 
 ### 7.8.1 海维赛德函数
 
-由于我们使用数值向量来表示样本，在计算中将负类和正类（*N* 和 *P*）与两个离散的数值集合 ![$$\{0, 1\}$$](img/116925_3_En_7_Chapter_TeX_IEq133.png) 关联起来更为方便。为此，我们将点积的结果传递给海维赛德阶跃函数（*符号函数*的一种变体）：
+由于我们使用数值向量来表示样本，在计算中将负类和正类（*N* 和 *P*）与两个离散的数值集合`{0, 1}`关联起来更为方便。为此，我们将点积的结果传递给海维赛德阶跃函数（*符号函数*的一种变体）：
 
 ![$$\displaystyle \begin{aligned} H( \mathbf{w} \cdot \mathbf{x}) = \begin{cases}1 &amp; \text{if } \mathbf{w} \cdot \mathbf{x} \geq 0\\0 &amp; \text{otherwise}\end{cases} \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equav.png)
 
-使用海维赛德函数 *H*，我们可以重新表述分类问题。给定一个包含 *q* 个样本的数据集：![$$DS = \{(1, x_{i,1}, x_{i,2}, \ldots , x_{i,n}, y_{i}) | i : 1..q \}$$](img/116925_3_En_7_Chapter_TeX_IEq134.png)，其中 ![$$y_{i} \in \{0, 1\}$$](img/116925_3_En_7_Chapter_TeX_IEq135.png)，我们有：
+使用海维赛德函数 *H*，我们可以重新表述分类问题。给定一个包含 *q* 个样本的数据集：`DS = {(1, x_{i,1}, x_{i,2}, \ldots , x_{i,n}, y_{i}) | i : 1..q }`，其中`y_{i} \in \{0, 1\}`，我们有：
 
 ![$$\displaystyle \begin{aligned} \begin{array}{lcl} \hat{y}({\mathbf{x}}_i) &amp;= &amp; H( \mathbf{w} \cdot {\mathbf{x}}_i),\\ &amp;=&amp; H(w_0 + w_1x_{i,1} + w_2x_{i,2} + \ldots + w_nx_{i,n}). \end{array} \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equaw.png)
 
-我们使用 ![$$x_{i,0} = 1$$](img/116925_3_En_7_Chapter_TeX_IEq136.png) 来简化方程，集合 ![$$\{0, 1\}$$](img/116925_3_En_7_Chapter_TeX_IEq137.png) 对应于表 7.1 中的类别 {英语, 法语}。
+我们使用`x_{i,0} = 1`来简化方程，集合`{0, 1}`对应于表 7.1 中的类别 {英语, 法语}。
 
 ### 7.8.2 迭代过程
 
-让我们用 ![$${\mathbf {w}}_{k}$$](img/116925_3_En_7_Chapter_TeX_IEq138.png) 表示第 *k* 步的权重向量。感知器算法从一个随机选择或设置为 ![$$\mathbf {0}$$](img/116925_3_En_7_Chapter_TeX_IEq140.png) 的权重向量 ![$${\mathbf {w}}_0$$](img/116925_3_En_7_Chapter_TeX_IEq139.png) 开始迭代，然后对数据集的所有成员（![$$i: 1..q$$](img/116925_3_En_7_Chapter_TeX_IEq142.png)）逐个应用点积 ![$${\mathbf {w}}_{k} \cdot {\mathbf {x}}_i$$](img/116925_3_En_7_Chapter_TeX_IEq141.png)：
+让我们用`w_k`表示第 *k* 步的权重向量。感知器算法从一个随机选择或设置为`0`的权重向量`w_0`开始迭代，然后对数据集的所有成员（`i: 1..q`）逐个应用点积`w_k \cdot x_i`：
 
 *   如果对象被正确分类，感知器算法保持权重不变；
 
-*   如果对象被错误分类，算法尝试通过使用梯度下降调整 ![$${\mathbf {w}}_{k}$$](img/116925_3_En_7_Chapter_TeX_IEq143.png) 来纠正错误：
+*   如果对象被错误分类，算法尝试通过使用梯度下降调整`w_k`来纠正错误：
 
 ![$$\displaystyle \begin{aligned} {\mathbf{w}}_{k+1} = {\mathbf{w}}_{k} - \alpha \cdot (\hat{y}_i- y_i ) \cdot {\mathbf{x}}_i, \end{aligned}$$](img/116925_3_En_7_Chapter_TeX_Equax.png)
 
 直到所有对象都被正确分类。
 
-对于一个被错误分类的对象，我们有 ![$$\hat {y}_i - y_i$$](img/116925_3_En_7_Chapter_TeX_IEq144.png) 等于 ![$$1 - 0$$](img/116925_3_En_7_Chapter_TeX_IEq145.png) 或 ![$$0 - 1$$](img/116925_3_En_7_Chapter_TeX_IEq146.png)。因此更新值为 ![$$- \alpha \cdot {\mathbf {x}}_{i}$$](img/116925_3_En_7_Chapter_TeX_IEq147.png) 或 ![$$\alpha \cdot {\mathbf {x}}_{i}$$](img/116925_3_En_7_Chapter_TeX_IEq148.png)，其中 ![$$\alpha $$](img/116925_3_En_7_Chapter_TeX_IEq149.png) 是学习率。对于一个被正确分类的对象，我们有 ![$$\hat {y}_i - y_i= 0$$](img/116925_3_En_7_Chapter_TeX_IEq150.png)，对应于 ![$$0 - 0$$](img/116925_3_En_7_Chapter_TeX_IEq151.png) 或 ![$$1 - 1$$](img/116925_3_En_7_Chapter_TeX_IEq152.png)，因此没有权重更新。学习率通常设置为 1，因为权重向量除以一个常数不会影响更新规则。
-
-
+对于一个被错误分类的对象，我们有`\hat {y}_i - y_i`等于`1 - 0`或`0 - 1`。因此更新值为`- \alpha \cdot x_i`或`\alpha \cdot x_i`，其中`\alpha`是学习率。对于一个被正确分类的对象，我们有`\hat {y}_i - y_i= 0`，对应于`0 - 0`或`1 - 1`，因此没有权重更新。学习率通常设置为 1，因为权重向量除以一个常数不会影响更新规则。
 
 感知机也有一个批量版本，其更新规则定义为：
+
 $$\displaystyle \begin{aligned} {\mathbf{w}}_{k+1} = {\mathbf{w}}_{k} - \frac{\alpha}{q} {X}^\intercal (\hat{\mathbf{y}} - \mathbf{y}). \end{aligned}$$
 
 ### 7.8.3 二维情况
 
-让我们在二维空间中详细说明更新规则。我们将特征向量和权重向量定义为：$${\mathbf {x}}_i = (1, x_{i,1}, x_{i,2})$$ 和 $$\mathbf {w} = (w_{0}, w_{1}, w_{2})$$。使用随机梯度下降法，我们通过以下关系进行更新：
-$$\displaystyle \begin{aligned} \begin{array}{lcl} w_0 &\leftarrow& w_0 - (\hat{y}_i - y_i) \cdot 1, \\ w_1 &\leftarrow& w_1 - (\hat{y}_i - y_i) \cdot x_{i,1},\\ w_2 &\leftarrow& w_2 - (\hat{y}_i - y_i) \cdot x_{i,2}, \end{array} \end{aligned}$$
+让我们在二维空间中详细说明更新规则。我们将特征向量和权重向量定义为：`x_i = (1, x_{i,1}, x_{i,2})` 和 `w = (w_{0}, w_{1}, w_{2})`。使用随机梯度下降法，我们通过以下关系进行更新：
 
-其中 $$\hat {y}_i - y_i$$ 的取值为 0、$$-1$$ 或 1。
+
+
+$$
+\displaystyle \begin{aligned} \begin{array}{lcl} w_0 &\leftarrow& w_0 - (\hat{y}_i - y_i) \cdot 1, \\ w_1 &\leftarrow& w_1 - (\hat{y}_i - y_i) \cdot x_{i,1},\\ w_2 &\leftarrow& w_2 - (\hat{y}_i - y_i) \cdot x_{i,2}, \end{array} \end{aligned}
+$$
+
+其中 $\hat {y}_i - y_i$ 的取值为 0、$-1$ 或 1。
 
 ### 7.8.4 停止条件
 
@@ -6219,8 +6598,11 @@ $$\displaystyle \begin{aligned} \begin{array}{lcl} w_0 &\leftarrow& w_0 - (\hat{
 
 在其基本形式中，感知机使用超平面作为类别之间绝对的、未经缓和的边界。然而，在许多数据集中，并没有这样清晰的阈值来分离这些点。图 7.5 就是一个例子，它显示了非线性可分的类别在特征值重叠的区域有点。
 
-逻辑回归试图定义一个更平滑的类别间过渡。逻辑回归不使用阶跃函数形式的刚性边界，而是使用逻辑曲线（Verhulst 1838, 1845）来建模一个点 $$\mathbf {x}$$（一个观测值）属于某个类别的概率。图 7.6 展示了这条曲线，其方程为：
-$$\displaystyle \begin{aligned} f(x) = \displaystyle{\frac{1}{1+e^{-x}}}. \end{aligned}$$
+逻辑回归试图定义一个更平滑的类别间过渡。逻辑回归不使用阶跃函数形式的刚性边界，而是使用逻辑曲线（Verhulst 1838, 1845）来建模一个点 $\mathbf {x}$（一个观测值）属于某个类别的概率。图 7.6 展示了这条曲线，其方程为：
+
+$$
+\displaystyle \begin{aligned} f(x) = \displaystyle{\frac{1}{1+e^{-x}}}. \end{aligned}
+$$
 
 ![图 7.6](img/116925_3_En_7_Fig6_HTML.png)
 
@@ -6228,35 +6610,45 @@ $$\displaystyle \begin{aligned} f(x) = \displaystyle{\frac{1}{1+e^{-x}}}. \end{a
 
 图 7.6
 
-逻辑曲线：$$f(x) = { \frac {1}{1+e^{-x}}}$$
+逻辑曲线：$f(x) = { \frac {1}{1+e^{-x}}}$
 
 逻辑曲线也称为 **S 形曲线**。
 
 逻辑回归最初由 Berkson (1944) 提出，旨在模拟摄入致命药物导致的个体死亡率。Berkson 观察到，药物剂量越高，死亡率越高，但由于某些个体比其他个体更具抵抗力，因此不存在一个阈值，使得低于该阈值所有个体都能存活，高于该阈值所有个体都会死亡。直观地说，这与图 7.6 中逻辑曲线的形状非常吻合，其中死亡率在 *x*（药物剂量）值较低时接近 0，然后增加，并在 *x* 值较高时达到 1。
 
 Berkson 使用一个特征，即剂量 *x*，来估计死亡率，并推导出概率模型：
-$$\displaystyle \begin{aligned} P(y = 1|x) = \frac{1}{1+e^{- w_0 - w_1 x}}, \end{aligned}$$
 
-其中 *y* 表示类别，即存活或死亡，分别标记为 0 和 1，而 $$(w_0, w_1)$$ 是使用最大似然法拟合的权重系数。
+$$
+\displaystyle \begin{aligned} P(y = 1|x) = \frac{1}{1+e^{- w_0 - w_1 x}}, \end{aligned}
+$$
 
-基于这个假设，我们可以为任意维度的特征向量 $$\mathbf {x}$$ 写出一个通用的概率模型：
-$$\displaystyle \begin{aligned} P(y = 1|\mathbf{x}) = \frac{1}{1+e^{-\mathbf{w} \cdot \mathbf{x}}}, \end{aligned}$$
+其中 *y* 表示类别，即存活或死亡，分别标记为 0 和 1，而 $(w_0, w_1)$ 是使用最大似然法拟合的权重系数。
 
-其中 $$\mathbf {w}$$ 是一个权重向量。
+基于这个假设，我们可以为任意维度的特征向量 $\mathbf {x}$ 写出一个通用的概率模型：
+
+$$
+\displaystyle \begin{aligned} P(y = 1|\mathbf{x}) = \frac{1}{1+e^{-\mathbf{w} \cdot \mathbf{x}}}, \end{aligned}
+$$
+
+其中 $\mathbf {w}$ 是一个权重向量。
 
 由于我们有两个类别，且它们的概率之和为 1，因此我们有：
-$$\displaystyle \begin{aligned} P(y = 0|\mathbf{x}) = \frac{e^{-\mathbf{w} \cdot \mathbf{x}}}{1+e^{-\mathbf{w} \cdot \mathbf{x}}}. \end{aligned}$$
+
+$$
+\displaystyle \begin{aligned} P(y = 0|\mathbf{x}) = \frac{e^{-\mathbf{w} \cdot \mathbf{x}}}{1+e^{-\mathbf{w} \cdot \mathbf{x}}}. \end{aligned}
+$$
 
 这些概率在实践中非常有用。
 
 对应于对数几率比的对数变换：
-$$\displaystyle \begin{aligned} \ln{\frac{P(y = 1|\mathbf{x})}{P(y = 0|\mathbf{x})}} = \ln{\frac{P(y = 1|\mathbf{x})}{1 - P(y = 1|\mathbf{x})}} = \mathbf{w} \cdot \mathbf{x} \end{aligned}$$
+
+$$
+\displaystyle \begin{aligned} \ln{\frac{P(y = 1|\mathbf{x})}{P(y = 0|\mathbf{x})}} = \ln{\frac{P(y = 1|\mathbf{x})}{1 - P(y = 1|\mathbf{x})}} = \mathbf{w} \cdot \mathbf{x} \end{aligned}
+$$
 
 也经常用于将数据拟合到一条直线或一个超平面。
 
 ### 7.9.1 拟合权重向量
-
-
 
 要构建一个功能性的分类器，我们现在需要拟合权重向量 $\mathbf{w}$；最大似然法是实现这一目标的经典方法。给定一个数据集 $DS = \{(1, x_{i,1}, x_{i,2}, \ldots , x_{i,n}, y_i) | i : 1..q \}$，其中包含两个类别的划分：$P$ ($y = 1$) 和 $N$ ($y = 0$)，以及一个权重向量 $\mathbf{w}$，在该数据集中观察到给定分类的似然函数为：
 
@@ -6348,48 +6740,85 @@ $$
 
 #### 计算梯度
 
-
-
 为了计算 $\nabla _{\mathbf {w}} BCELoss(\hat {\mathbf {y}}, \mathbf {y})$ 的梯度，我们将考虑单个数据点 $({\mathbf {x}}_i, y_i)$ 的损失：
-$$\displaystyle \begin{aligned} {\displaystyle L(\hat{y}_i, y_i) = - y_i\ln\hat{y}_i - (1-y_i)\ln(1-\hat{y}_i).} \end{aligned}$$
+
+$$
+\displaystyle \begin{aligned} {\displaystyle L(\hat{y}_i, y_i) = - y_i\ln\hat{y}_i - (1-y_i)\ln(1-\hat{y}_i).} \end{aligned}
+$$
+
 损失 $\nabla _{\mathbf {w}} L(\hat {y}, y)$ 的梯度由偏导数定义：$\displaystyle {\frac {\partial L(\hat {y}_i, y_i)}{\partial w_j}}$。使用链式法则，我们有：
-$$\displaystyle \begin{aligned} {\displaystyle \frac{\partial L(\hat{y}_i, y_i)}{\partial w_j} = \frac{\mathrm{d} L(\hat{y}_i, y_i)}{\mathrm{d} \hat{y}_i} \cdot \frac{\partial \hat{y}_i}{\partial w_j}.} \end{aligned}$$
+
+$$
+\displaystyle \begin{aligned} {\displaystyle \frac{\partial L(\hat{y}_i, y_i)}{\partial w_j} = \frac{\mathrm{d} L(\hat{y}_i, y_i)}{\mathrm{d} \hat{y}_i} \cdot \frac{\partial \hat{y}_i}{\partial w_j}.} \end{aligned}
+$$
+
 让我们分别计算等式右边的两项，首先是 $\frac {\mathrm {d} L(\hat {y}_i, y_i)}{\mathrm {d} \hat {y}_i}$，然后是 $\frac {\partial \hat {y}_i}{\partial w_j}$：
 
 1.  损失对 $\hat {y}_i$ 的导数为：
-    $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\mathrm{d} L(\hat{y}_i, y_i)}{\mathrm{d} \hat{y}_i} &amp;=&amp;\frac{\mathrm{d}}{\mathrm{d} \hat{y}_i}(- y_i\ln\hat{y}_i - (1-y_i)\ln(1-\hat{y}_i)),\\ &amp;=&amp; - \frac{y_i}{\hat{y}_i} + \frac{1-y_i}{1-\hat{y}_i},\\ &amp;=&amp; \frac{\hat{y}_i - y_i}{\hat{y}_i(1 - \hat{y}_i)}. \end{array}} \end{aligned}$$
+
+    $$
+    \displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\mathrm{d} L(\hat{y}_i, y_i)}{\mathrm{d} \hat{y}_i} &amp;=&amp;\frac{\mathrm{d}}{\mathrm{d} \hat{y}_i}(- y_i\ln\hat{y}_i - (1-y_i)\ln(1-\hat{y}_i)),\\ &amp;=&amp; - \frac{y_i}{\hat{y}_i} + \frac{1-y_i}{1-\hat{y}_i},\\ &amp;=&amp; \frac{\hat{y}_i - y_i}{\hat{y}_i(1 - \hat{y}_i)}. \end{array}} \end{aligned}
+    $$
 
 2.  对于第二项，再次使用链式法则，我们有：
-    $$\displaystyle \begin{aligned} {\displaystyle \frac{\partial \hat{y}_i}{\partial w_j} = \frac{\mathrm{d} \hat{y}_i}{\mathrm{d} \mathbf{w} \cdot {\mathbf{x}}_i} \cdot \frac{\partial \mathbf{w} \cdot {\mathbf{x}}_i}{\partial w_j}.} \end{aligned}$$
+
+    $$
+    \displaystyle \begin{aligned} {\displaystyle \frac{\partial \hat{y}_i}{\partial w_j} = \frac{\mathrm{d} \hat{y}_i}{\mathrm{d} \mathbf{w} \cdot {\mathbf{x}}_i} \cdot \frac{\partial \mathbf{w} \cdot {\mathbf{x}}_i}{\partial w_j}.} \end{aligned}
+    $$
+
     让我们计算右边乘积的两项：
 
     (a) 第一项是 logistic 函数的导数：
-    $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \left(\frac{1}{1 + e^{-x}}\right)' &amp;=&amp; \frac{e^{-x}}{(1 + e^{-x})²},\\ &amp;=&amp; \frac{1}{1 + e^{-x}} \cdot (1 - \frac{1}{1 + e^{-x}}) \end{array}} \end{aligned}$$
+
+    $$
+    \displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \left(\frac{1}{1 + e^{-x}}\right)' &amp;=&amp; \frac{e^{-x}}{(1 + e^{-x})²},\\ &amp;=&amp; \frac{1}{1 + e^{-x}} \cdot (1 - \frac{1}{1 + e^{-x}}) \end{array}} \end{aligned}
+    $$
+
     因此我们有：
-    $$\displaystyle \begin{aligned} {\displaystyle \frac{\mathrm{d} \hat{y}_i}{\mathrm{d} \mathbf{w} \cdot {\mathbf{x}}_i} = \hat{y}_i \cdot (1 - \hat{y}_i),} \end{aligned}$$
+
+    $$
+    \displaystyle \begin{aligned} {\displaystyle \frac{\mathrm{d} \hat{y}_i}{\mathrm{d} \mathbf{w} \cdot {\mathbf{x}}_i} = \hat{y}_i \cdot (1 - \hat{y}_i),} \end{aligned}
+    $$
+
     这是一个有用的恒等式。
 
     (b) $\frac {\partial \mathbf {w} \cdot {\mathbf {x}}_i}{\partial w_j}$ 的偏导数就是 $x_{i,j}$。
 
     我们将这两项相乘，得到：
-    $$\displaystyle \begin{aligned} {\displaystyle\begin{array}{lcl} \frac{\partial \hat{y}_i}{\partial w_j} &amp;=&amp; \frac{\mathrm{d} \hat{y}_i}{\mathrm{d} \mathbf{w} \cdot {\mathbf{x}}_i} \cdot \frac{\partial \mathbf{w} \cdot {\mathbf{x}}_i}{\partial w_j}, \\ &amp;=&amp; \hat{y}_i \cdot (1 - \hat{y}_i) \cdot x_{i,j}. \end{array}} \end{aligned}$$
+
+    $$
+    \displaystyle \begin{aligned} {\displaystyle\begin{array}{lcl} \frac{\partial \hat{y}_i}{\partial w_j} &amp;=&amp; \frac{\mathrm{d} \hat{y}_i}{\mathrm{d} \mathbf{w} \cdot {\mathbf{x}}_i} \cdot \frac{\partial \mathbf{w} \cdot {\mathbf{x}}_i}{\partial w_j}, \\ &amp;=&amp; \hat{y}_i \cdot (1 - \hat{y}_i) \cdot x_{i,j}. \end{array}} \end{aligned}
+    $$
 
 最后，我们可以将梯度参数重写为：
-$$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\partial L(\hat{y}_i, y_i)}{\partial w_j} &amp;=&amp; \frac{\mathrm{d} L(\hat{y}_i, y_i)}{\mathrm{d} \hat{y}_i} \cdot \frac{\partial \hat{y}_i}{\partial w_j},\\ &amp;=&amp; \frac{\hat{y}_i - y_i}{\hat{y}_i(1 - \hat{y}_i)} \cdot \hat{y}_i \cdot (1 - \hat{y}_i) \cdot x_{i,j},\\ &amp;=&amp; (\hat{y}_i - y_i) \cdot x_{i,j}. \end{array}} \end{aligned}$$
+
+$$
+\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\partial L(\hat{y}_i, y_i)}{\partial w_j} &amp;=&amp; \frac{\mathrm{d} L(\hat{y}_i, y_i)}{\mathrm{d} \hat{y}_i} \cdot \frac{\partial \hat{y}_i}{\partial w_j},\\ &amp;=&amp; \frac{\hat{y}_i - y_i}{\hat{y}_i(1 - \hat{y}_i)} \cdot \hat{y}_i \cdot (1 - \hat{y}_i) \cdot x_{i,j},\\ &amp;=&amp; (\hat{y}_i - y_i) \cdot x_{i,j}. \end{array}} \end{aligned}
+$$
 
 ### 权重更新
 
 利用梯度值，我们现在可以计算每次迭代步骤中的权重更新。与线性回归一样，我们可以使用随机或批量方法。对于 $DS = \{(1, x_{i,1}, x_{i,2}, \ldots , x_{i,n}, y_i) | i : 1..q \}$，$\mathbf {w} = (w_0, w_1, \ldots , w_n)$ 的更新为：
 
 *   使用随机梯度下降：
-    $$\displaystyle \begin{aligned} w_{j\, (k+1)} = w_{j (k)} - \alpha \cdot \left (\frac{1}{1+e^{-{\mathbf{w}}_{k} \cdot {\mathbf{x}}_i}} - y_i \right) \cdot x_{i,j}; \end{aligned}$$
-    或者对于整个 $\mathbf {w}$ 向量：
-    $$\displaystyle \begin{aligned} {\mathbf{w}}_{k+1} = {\mathbf{w}}_{k} - \alpha \cdot (\hat{y}_i - y_i) \cdot {\mathbf{x}}_i; \end{aligned}$$
 
-*   使用批量梯度下降：
-    $$\displaystyle \begin{aligned} w_{j\, (k+1)} = w_{j\, (k)} - \displaystyle{\frac{\alpha}{q}} \cdot \sum_{i=1}^{q}{x_{i,j} \cdot \left (\frac{1}{1+e^{-{\mathbf{w}}_{k} \cdot {\mathbf{x}}_i}} - y_i \right)} \end{aligned}$$
-    或者使用矩阵表示法：
-    $$\displaystyle \begin{aligned} {\mathbf{w}}_{k+1} = {\mathbf{w}}_{k} - \frac{\alpha}{q} {X}^\intercal (\hat{\mathbf{y}} - \mathbf{y}). \end{aligned}$$
+
+
+## 梯度下降更新规则
+
+$$\displaystyle \begin{aligned} w_{j\, (k+1)} = w_{j (k)} - \alpha \cdot \left (\frac{1}{1+e^{-{\mathbf{w}}_{k} \cdot {\mathbf{x}}_i}} - y_i \right) \cdot x_{i,j}; \end{aligned}$$
+
+或者对于整个 $\mathbf {w}$ 向量：
+
+$$\displaystyle \begin{aligned} {\mathbf{w}}_{k+1} = {\mathbf{w}}_{k} - \alpha \cdot (\hat{y}_i - y_i) \cdot {\mathbf{x}}_i; \end{aligned}$$
+
+使用批量梯度下降：
+
+$$\displaystyle \begin{aligned} w_{j\, (k+1)} = w_{j\, (k)} - \displaystyle{\frac{\alpha}{q}} \cdot \sum_{i=1}^{q}{x_{i,j} \cdot \left (\frac{1}{1+e^{-{\mathbf{w}}_{k} \cdot {\mathbf{x}}_i}} - y_i \right)} \end{aligned}$$
+
+或者使用矩阵表示法：
+
+$$\displaystyle \begin{aligned} {\mathbf{w}}_{k+1} = {\mathbf{w}}_{k} - \frac{\alpha}{q} {X}^\intercal (\hat{\mathbf{y}} - \mathbf{y}). \end{aligned}$$
 
 当梯度小于预定义的阈值或经过一定数量的轮次后，我们停止下降。
 
@@ -6403,25 +6832,32 @@ $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\partial
 
 Qian (1999) 注意到，当损失曲面是一个狭长的山谷时，下降轨迹会在山脊之间振荡，这使得下降特别缓慢。他提出重新定义更新规则，以便能够抵消振荡并实现更直接的下降。
 
-
-
 他在更新项 `$$\alpha \nabla _{\mathbf {w}} L(\mathbf {w})$$` 中添加了一个表示累积过去梯度的动量。新的更新项为：
+
 `$$\displaystyle \begin{aligned} \begin{array}{lcll} \varDelta_{k}& = & \rho \varDelta_{k-1} + \alpha \nabla_{\mathbf{w}} L({\mathbf{w}}_{k}) & \text{if }k > 0, \end{array} \end{aligned}$$`
+
 其中 `$$\rho $$` 是动量参数，例如 0.9，其初始化为：
+
 `$$\displaystyle \begin{aligned} \begin{array}{lcll} \varDelta_{0}& = & \alpha \nabla_{\mathbf{w}} L({\mathbf{w}}_{0}). \end{array} \end{aligned}$$`
+
 动量更新规则变为：
+
 `$$\displaystyle \begin{aligned} \begin{array}{lcl} {\mathbf{w}}_{k + 1} &=& {\mathbf{w}}_{k} - \varDelta_{k}. \end{array} \end{aligned}$$`
 
 ### 7.10.2 RMSprop
 
 RMSprop 从应用于损失函数的梯度下降更新规则开始，正如我们在第 7.5 节中定义的那样：
+
 `$$\displaystyle \begin{aligned} {\mathbf{w}}_{k + 1} = {\mathbf{w}}_k - \alpha_k \nabla L ({\mathbf{w}}_k), \end{aligned}$$`
 
 但它将常数 `$$\alpha $$` 除以梯度的平方的移动平均。
 
 梯度的平方是一个标量，其在第 *k* 步的值为 `$$\nabla L ({\mathbf {w}}_k)²$$`。移动平均是梯度平方和先前移动平均的加权平均。让我们用 *ms* 表示这个移动平均。我们有：
+
 `$$\displaystyle \begin{aligned} ms_{k} = \rho ms_{k-1} + (1 - \rho) \nabla L ({\mathbf{w}}_k)², \end{aligned}$$`
+
 以及以下更新规则：
+
 `$$\displaystyle \begin{aligned} {\mathbf{w}}_{k + 1} = {\mathbf{w}}_k - \frac{\alpha}{\sqrt{ms_{k}}} \nabla L ({\mathbf{w}}_k). \end{aligned}$$`
 
 在他的幻灯片中，Hinton (2012) 使用了 `$$\rho $$` 值为 0.9。
@@ -6466,6 +6902,7 @@ y = np.array(
 #### 使用 Pandas 加载 TSV 文件
 
 在第 4.​3 节中，我们已经使用了 TSV 格式和 pandas。对于我们的数据集，TSV 文件将包含三列，分别包含字符数、A 的数量和类别：
+
 ```
 35680 2217 0
 42514 2761 0
@@ -6476,7 +6913,9 @@ y = np.array(
 15694 1042 1
 ...
 ```
+
 我们使用以下语句将数据集加载到 pandas DataFrame 中：
+
 ```python
 import pandas as pd
 
@@ -6484,7 +6923,9 @@ dataset_pd = pd.read_csv('../salammbo/salammbo_a_binary.tsv',
                          sep='\t',
                          names=['cnt_chars', 'cnt_a', 'class'])
 ```
+
 然后我们使用以下代码将其转换为 numpy 数组：
+
 ```python
 X = dataset_pd.to_numpy()[:, :2]
 y = dataset_pd.to_numpy()[:, 2]
@@ -6493,10 +6934,13 @@ y = dataset_pd.to_numpy()[:, 2]
 #### Svmlight 格式
 
 svmlight 是一种较旧的格式，但仍然广泛用于分发数值数据集。每一行的结构如下：
+
 ```
 <class-label> <feature-idx>:<value> <feature-idx>:<value> ...
 ```
+
 对于表 7.1 中的数据集，对应的文件包含以下行：
+
 ```
 0 1:35680 2:2217
 0 1:42514 2:2761
@@ -6507,9 +6951,11 @@ svmlight 是一种较旧的格式，但仍然广泛用于分发数值数据集�
 1 1:15694 2:1042
 ...
 ```
+
 当特征值为 0 时，我们不需要存储它。这意味着 svmlight 非常适合数据稀疏的情况。
 
 我们使用这段代码加载数据集：
+
 ```python
 from sklearn.datasets import load_svmlight_file
 
@@ -6519,22 +6965,29 @@ X, y = load_svmlight_file(file)
 ### 7.11.4 使用 Scikit-Learn 拟合模型
 
 一旦我们准备好 NumPy 数组中的数据集，我们就选择并拟合一个模型，这里是使用默认参数的逻辑回归，使用以下代码行：
+
 ```python
 from sklearn.linear_model import LogisticRegression
 
 classifier = linear_model.LogisticRegression()
 classifier.fit(X, y)
 ```
+
 根据数据集的大小，模型可能需要一段时间来训练。这里它是瞬时的。当拟合完成后，我们可以预测新观测值的类别：
+
 ```python
 classifier.predict([X[-1]])                    # 1
 classifier.predict(np.array([[35680, 2217]]))  # 0
 ```
+
 下一条指令将模型重新应用于整个训练集：
+
 ```python
 y_predicted = classifier.predict(X)
 ```
+
 它预测的类别与我们在这个集合中的类别完全一致：
+
 ```
 [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1]
 ```
@@ -6542,8 +6995,6 @@ y_predicted = classifier.predict(X)
 更彻底的评估将使用测试集或交叉验证。这正是我们将在第 7.12 节中做的，但首先让我们检查一下模型。
 
 ### 7.11.5 逻辑回归模型
-
-
 
 我们在第 7.9 节中看到，逻辑斯谛曲线对预测的概率进行建模：我们通过 `predict_proba()` 获取它们，该函数返回两个值：$P(0|\mathbf {x})$ 和 $P(1|\mathbf {x})$：
 
@@ -6586,7 +7037,9 @@ x = np.append([1.0], X[-1])
 在第 7.9.1 节中，我们看到由以下公式定义的二元交叉熵损失
 
 $$
+
 \displaystyle \begin{aligned} BCELoss(\hat{\mathbf{y}}, \mathbf{y}) = -\frac{1}{q}\sum_{i=1}^{q} y_i\ln\hat{y}_i + (1-y_i)\ln(1-\hat{y}_i) \end{aligned}
+
 $$
 
 使我们能够拟合模型。这可能看起来很抽象，那么给定一个模型和一个数据集，我们如何具体计算它呢？
@@ -6596,19 +7049,25 @@ $$
 *   第三个观测值 `X[2]` 属于类别 0，我们有
 
 $$
+
 \displaystyle \begin{aligned} (\hat{y}_2, y_2) = (0.0086976, 0); \end{aligned}
+
 $$
 
 *   最后一个观测值 `X[-1]` 属于类别 1，我们有
 
 $$
+
 \displaystyle \begin{aligned} (\hat{y}_{29}, y_{29}) = (0.9819817, 1). \end{aligned}
+
 $$
 
 我们将这些值代入方程，以获得 `X[2]` 和 `X[-1]` 的损失：
 
 $$
+
 \displaystyle \begin{aligned} \begin{array}{lcl} BCELoss(\hat{y}_2, y_2) &=& - 0 \cdot \ln(0.0086976) - (1 - 0) \cdot \ln(1 - 0.0086976),\\ &=& -\ln(0.9913024),\\ &=& 0.0087,\\ BCELoss(\hat{y}_{29}, y_{29}) &=-1 \cdot \ln( 0.9819817) - (1 -1) \ln(1 - 0.9819817),\\ &=& -\ln(0.9819817),\\ &=& 0.0182.\\ \end{array} \end{aligned}
+
 $$
 
 要将此方程应用于整个数据集，我们使用以下代码提取类别 1 的概率：
@@ -6634,6 +7093,12 @@ metrics.log_loss(y, classifier.predict_proba(X))        # 0.00206177
 
 ### 7.11.7 比较交叉熵与平方误差
 
+
+
+# 第 7 章 逻辑回归与分类
+
+## 7.11 逻辑回归的损失函数
+
 在第 7.3 节的线性回归算法中，我们使用了由平方误差之和或均值（MSE）组成的损失，而在逻辑斯谛回归中，我们使用了二元交叉熵和概率的对数。二元交叉熵是我们在第 7.9.1 节中决定追求最大似然的结果。
 
 事实上，我们也可以通过预测概率与真实类别值（0 或 1）之间的距离来衡量预测损失。图 7.7 显示了相对于类别 1 的这些损失，并比较了定义为
@@ -6646,9 +7111,7 @@ $$
 
 一条折线图显示了两条线的下降趋势。这两条线从正 y 轴上的不同点开始下降，并在 x 轴上的同一点相交。
 
-图 7.7
-
-比较蓝色的逻辑斯谛损失和红色的平方误差损失
+**图 7.7** 比较蓝色的逻辑斯谛损失和红色的平方误差损失
 
 蓝色的二元交叉熵损失与红色的平方误差损失
 
@@ -6668,9 +7131,7 @@ $$
 
 ### 7.11.8 多项逻辑斯谛回归
 
-
-
-逻辑回归可以扩展到两个以上的类别。这时我们称之为多项分类。在 scikit-learn 中，我们使用完全相同的函数。为了说明这一点，让我们从古腾堡计划的*Salammbô*德语译本中提取统计数据^(²⁶)，并为三种语言训练一个分类器。
+逻辑回归可以扩展到两个以上的类别。这时我们称之为多项分类。在 `scikit-learn` 中，我们使用完全相同的函数。为了说明这一点，让我们从古腾堡计划的*Salammbô*德语译本中提取统计数据^(²⁶)，并为三种语言训练一个分类器。
 
 ```python
 X_de = np.array(
@@ -6681,7 +7142,7 @@ X_de = np.array(
      ])
 ```
 
-我们使用`vstack`将这个数组添加到`X`中，并创建一个新的$\mathbf{y}$向量，其中类别 2 代表德语：
+我们使用 `vstack` 将这个数组添加到 `X` 中，并创建一个新的 $\mathbf{y}$ 向量，其中类别 2 代表德语：
 
 ```python
 X = np.vstack((X, X_de))
@@ -6702,15 +7163,15 @@ y_hat = cls_de.predict(X)
 # 2, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2])
 ```
 
-通过这个实验，我们看到 scikit-learn 的编程接口对于二元和多项逻辑回归是相同的。然而，它们背后的概率模型和损失函数并不完全相同。我们将在第 8.​6 节中看到如何推广逻辑回归。
+通过这个实验，我们看到 `scikit-learn` 的编程接口对于二元和多项逻辑回归是相同的。然而，它们背后的概率模型和损失函数并不完全相同。我们将在第 8.​6 节中看到如何推广逻辑回归。
 
 ## 7.12 分类系统的评估
 
 ### 7.12.1 准确率
 
-这次的预测不像英语和法语那样完美。我们可以使用 scikit-learn 的内置函数更精确地评估它，使用*N*折交叉验证，其中$N = 5$，首先使用准确率：分类器正确预测了多少个观测值。
+这次的预测不像英语和法语那样完美。我们可以使用 `scikit-learn` 的内置函数更精确地评估它，使用 *N* 折交叉验证，其中 $N = 5$，首先使用准确率：分类器正确预测了多少个观测值。
 
-我们再次使用一个 scikit-learn 函数，该函数打乱数据集，将其*N*次分割为训练集和测试集，拟合模型并进行评估。该函数对数据进行分层，意味着分割保持了每个类别的原始观测百分比。每次分割使用大约 80%的数据作为训练集，其余作为测试集。
+我们再次使用一个 `scikit-learn` 函数，该函数打乱数据集，将其 *N* 次分割为训练集和测试集，拟合模型并进行评估。该函数对数据进行分层，意味着分割保持了每个类别的原始观测百分比。每次分割使用大约 80% 的数据作为训练集，其余作为测试集。
 
 ```python
 from sklearn.model_selection import cross_val_score
@@ -6723,7 +7184,7 @@ scores.mean()
 
 ### 7.12.2 精确率和召回率
 
-准确率有时具有误导性，正如我们在第 6.​4.​3 节中讨论的那样。对分类结果更好的评估是报告每个类别的三个数字：召回率、精确率和*F*值。后者最初借鉴自图书馆科学，被证明是总结系统整体有效性的非常通用的指标。此后，它已被用于语言处理的许多其他领域。
+准确率有时具有误导性，正如我们在第 6.​4.​3 节中讨论的那样。对分类结果更好的评估是报告每个类别的三个数字：召回率、精确率和 *F* 值。后者最初借鉴自图书馆科学，被证明是总结系统整体有效性的非常通用的指标。此后，它已被用于语言处理的许多其他领域。
 
 为了解释这些数字，让我们留在图书馆里，想象我们想检索所有关于特定主题的文档，比如*形态学解析*。一个自动查询图书馆目录的系统，我们希望，会返回其中一些，但可能不是全部。另一方面，任何搜索过目录的人都知道我们会得到不相关的文档：*形态病理学*、*细胞形态学*等等。表 7.3 总结了文档可能落入的情况。
 
@@ -6750,15 +7211,15 @@ $$
 
 对于给定的类别，这可以转化为：在预测属于该类别的观测值中，有多少是正确的？
 
-召回率和精确率结合成*F*值，定义为这两个数字的调和平均数：
+召回率和精确率结合成 *F* 值，定义为这两个数字的调和平均数：
 
 $$
 \displaystyle \begin{aligned} F = \frac{2}{\displaystyle{\frac{1}{P} + \frac{1}{R}}} = \frac{2PR}{P + R}. \end{aligned}
 $$
 
-*F*值是一个复合指标，反映了系统的整体性能。它不会以牺牲召回率为代价来偏重精确率，反之亦然。算术平均数会使得很容易达到 50%，例如，使用非常选择性的规则，精确率为 100，召回率很低。
+*F* 值是一个复合指标，反映了系统的整体性能。它不会以牺牲召回率为代价来偏重精确率，反之亦然。算术平均数会使得很容易达到 50%，例如，使用非常选择性的规则，精确率为 100，召回率很低。
 
-然而，使用$\beta$系数，可以给精确率（$\beta > 1$）或召回率（$\beta < 1$）额外的权重：
+然而，使用 $\beta$ 系数，可以给精确率（$\beta > 1$）或召回率（$\beta < 1$）额外的权重：
 
 $$
 \displaystyle \begin{aligned} F = \frac{(\beta² + 1)PR}{\beta ²P + R}. \end{aligned}
@@ -6770,7 +7231,7 @@ $$
 \displaystyle \begin{aligned} \mbox{Fallout} = \frac{|B|}{|B \cup D|}. \end{aligned}
 $$
 
-回到我们的*Salammbô*实验和训练集上的预测，我们使用 scikit-learn 的分类报告打印三个类别的分数：
+回到我们的*Salammbô*实验和训练集上的预测，我们使用 `scikit-learn` 的分类报告打印三个类别的分数：
 
 ```python
 print(metrics.classification_report(y, y_hat))
@@ -6790,8 +7251,6 @@ print(metrics.classification_report(y, y_hat))
 ## 7.13 延伸阅读
 
 逻辑回归和感知器是流行的分类器，此外还有其他技术，如支持向量机。选择哪一个没有简单的答案，因为它们在不同的数据集上可能有不同的性能。然而，在开始分析时，我建议将逻辑回归作为基线，尽管这并不排除其他方法。
-
-
 
 监督式机器学习是一个庞大且不断发展的领域。在本章中，我们省略了许多细节和技术。Hastie 等人（2009）、Saporta（2011）、Murphy（2022）、James 等人（2021）以及 Goodfellow 等人（2016）是关于分类和统计学习的通用数学参考文献，可以作为本章的补充。Grus（2019）则是一本关于如何在 Python 中实现机器学习算法的教学性描述。
 
@@ -6813,9 +7272,7 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，瑞典隆德
 
 一张图表展示了神经网络的复杂结构以及不同层和节点之间的连接。它包括标记的层，如输入层、隐藏层和输出层。
 
-图 8.1
-
-神经网络概览
+**图 8.1** 神经网络概览
 
 多年来，神经网络已成为最高效的机器学习设备之一。在本章中，我们将描述如何将感知器和逻辑回归重新表述为神经网络，然后看看如何用多层来扩展网络。在接下来的章节中，我们将介绍其他类型的神经网络。
 
@@ -6826,56 +7283,58 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，瑞典隆德
 然而，用矩阵和以下数学符号来表示网络更容易：
 
 *   与前面的章节一样，让我们用 ![$$\mathbf {x}$$](img/116925_3_En_8_Chapter_TeX_IEq1.png) 表示代表一个观测值的输入向量；
-
 *   让我们用 ![$$a_i^{(j)}$$](img/116925_3_En_8_Chapter_TeX_IEq2.png) 表示第 ![$$(j)$$](img/116925_3_En_8_Chapter_TeX_IEq3.png) 层的一个节点。例如，在图 8.1 中，第一个隐藏层由四个节点组成：![$$a_1^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq4.png)、![$$a_2^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq5.png)、![$$a_3^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq6.png) 和 ![$$a_4^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq7.png)；隐藏层的节点构成一个向量，我们记为 ![$${\mathbf {a}}^{(j)}$$](img/116925_3_En_8_Chapter_TeX_IEq8.png)，例如 ![$${\mathbf {a}}^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq9.png)；
-
 *   让我们用 ![$${\mathbf {w}}_i^{(j)}$$](img/116925_3_En_8_Chapter_TeX_IEq10.png) 表示节点 ![$$a_{i}^{(j)}$$](img/116925_3_En_8_Chapter_TeX_IEq11.png) 入射突触权重的向量。例如，![$$a_2^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq12.png) 有三个入射连接，其权重由 ![$${\mathbf {w}}_2^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq13.png) 表示；
-
 *   给定一层 ![$$(j)$$](img/116925_3_En_8_Chapter_TeX_IEq14.png)，我们可以将所有入射权重存储在一个矩阵中，我们称之为 ![$${W}^{(j)}$$](img/116925_3_En_8_Chapter_TeX_IEq15.png)。该矩阵的行数与该层中的隐藏节点数相同。在图 8.1 的情况下，我们将 ![$${\mathbf {w}}_{1}^{(1)}, {\mathbf {w}}_{2}^{(1)}, {\mathbf {w}}_{3}^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq16.png) 和 ![$${\mathbf {w}}_{4}^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq17.png) 向量作为矩阵的行堆叠起来；
-
 *   这些矩阵的大小对于第一个隐藏层 ![$${W}^{(1)}$$](img/116925_3_En_8_Chapter_TeX_IEq19.png) 将是 ![$$4 \times 3$$](img/116925_3_En_8_Chapter_TeX_IEq18.png)，对于第二个隐藏层 ![$${W}^{(2)}$$](img/116925_3_En_8_Chapter_TeX_IEq21.png) 是 ![$$2 \times 4$$](img/116925_3_En_8_Chapter_TeX_IEq20.png)，最后对于第三层 ![$${W}^{(3)}$$](img/116925_3_En_8_Chapter_TeX_IEq23.png) 是 ![$$1 \times 2$$](img/116925_3_En_8_Chapter_TeX_IEq22.png)。
 
 ## 8.2 前馈计算
 
 在给定层中，神经元执行的计算有两个主要步骤：
 
+1.  结合来自前一层神经元的信息；这通过突触权重的点积简单完成。在图 8.1 中，节点 `a_{1}^{(1)}` 处的线性组合为：`{\mathbf {w}}_{1}^{(1)} \cdot \mathbf {x}`。我们通过将矩阵 `{W}^{(1)}` 乘以 `\mathbf {x}` 来计算所有节点 `a_i^{(1)}` 的输入值：
 
-
-
-1.  结合来自前一层神经元的信息；这通过突触权重的点积简单完成。在图 8.1 中，节点`a_{1}^{(1)}`处的线性组合为：`{\mathbf {w}}_{1}^{(1)} \cdot \mathbf {x}`。我们通过将矩阵`{W}^{(1)}`乘以`\mathbf {x}`来计算所有节点`a_i^{(1)}`的输入值：
     ```
     {W}^{(1)} \mathbf{x}.
     ```
+
     在大多数网络中，我们还有一个截距或偏置。我们通过一个向量来实现它，将其加到乘积上：
+
     ```
     {W}^{(1)} \mathbf{x} + {\mathbf{b}}^{(1)},
     ```
+
     这个偏置在图 8.1 中没有表示；
 
-2.  将得到的数字（一个向量）传递给一个**激活函数**。这产生了神经元的输出。对于第一层，我们有：
-    ```
-    \text{activation}^{(1)}({W}^{(1)} \mathbf{x} + {\mathbf{b}}^{(1)}),
-    ```
-    产生`{\mathbf {a}}^{(1)}`向量；
 
-    用作激活的四种最常见函数是：我们已经见过的 Heaviside 函数、逻辑函数、双曲正切函数，以及修正线性单元（reLU）函数（图 8.2），其中：
-    ```
-    reLU(x) = \max(0, x).
-    ```
-    ![](img/116925_3_En_8_Fig2_HTML.png)
 
-    一条折线图描绘了一个 X-Y 轴坐标平面。该线从第二象限延伸到第一象限，并以 45 度角移动。数据为估计值。
+## 2. 将得到的数字（一个向量）传递给一个**激活函数**。这产生了神经元的输出。对于第一层，我们有：
 
-    图 8.2
+```
+\text{activation}^{(1)}({W}^{(1)} \mathbf{x} + {\mathbf{b}}^{(1)}),
+```
 
-    reLU 函数
+产生`{\mathbf {a}}^{(1)}`向量；
 
-    我们将激活函数应用于向量的所有坐标。我们也说我们将函数映射到向量上。
+用作激活的四种最常见函数是：我们已经见过的 Heaviside 函数、逻辑函数、双曲正切函数，以及修正线性单元（reLU）函数（图 8.2），其中：
 
-3.  对于第*i*个隐藏层，我们应用与输入层和第一层之间相同的计算，我们有如下关系：
-    ```
-    \text{activation}^{(i)}({W}^{(i)} {\mathbf{a}}^{(i - 1)} + {\mathbf{b}}^{(i)}) = {\mathbf{a}}^{(i)}.
-    ```
+```
+reLU(x) = \max(0, x).
+```
+
+![](img/116925_3_En_8_Fig2_HTML.png)
+
+一条折线图描绘了一个 X-Y 轴坐标平面。该线从第二象限延伸到第一象限，并以 45 度角移动。数据为估计值。
+
+**图 8.2** reLU 函数
+
+我们将激活函数应用于向量的所有坐标。我们也说我们将函数映射到向量上。
+
+## 3. 对于第*i*个隐藏层，我们应用与输入层和第一层之间相同的计算，我们有如下关系：
+
+```
+\text{activation}^{(i)}({W}^{(i)} {\mathbf{a}}^{(i - 1)} + {\mathbf{b}}^{(i)}) = {\mathbf{a}}^{(i)}.
+```
 
 构成网络的权重矩阵`{W}^{(j)}`和偏置向量`{\mathbf {b}}^{(j)}`是可训练参数，我们使用数据集来拟合它们；参见第 8.2.2 节。
 
@@ -6885,21 +7344,17 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，瑞典隆德
 
 ![](img/116925_3_En_8_Fig3_HTML.png)
 
-一个神经网络图示说明了加权求和与激活函数产生输出的过程。输入是 x 1 到 x n，接着是函数 sigma i w i x i，输出为 1 或 0。
+一个神经网络图示说明了加权求和与激活函数产生输出的过程。输入是`x1`到`xn`，接着是函数`sigma i w i x i`，输出为 1 或 0。
 
-图 8.3
-
-感知机的神经网络表示
+**图 8.3** 感知机的神经网络表示
 
 我们也可以将第 7.​9 节中的逻辑回归重新表述为一个神经网络。它也只有一层，其中的激活函数是逻辑函数；参见图 8.4。
 
 ![](img/116925_3_En_8_Fig4_HTML.png)
 
-一个逻辑回归神经网络图示说明了加权求和与激活函数产生输出的过程。输入是 x 1 到 x n，接着是函数 sigma i w i x i，输出为 1 或 0。
+一个逻辑回归神经网络图示说明了加权求和与激活函数产生输出的过程。输入是`x1`到`xn`，接着是函数`sigma i w i x i`，输出为 1 或 0。
 
-图 8.4
-
-逻辑回归的神经网络表示
+**图 8.4** 逻辑回归的神经网络表示
 
 ### 8.2.2 隐藏层
 
@@ -6907,11 +7362,9 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，瑞典隆德
 
 ![](img/116925_3_En_8_Fig5_HTML.png)
 
-一个神经网络图示描绘了数据从输入节点 x 1 到 x 3 通过隐藏层产生二进制输出 1 或 0 的流程。
+一个神经网络图示描绘了数据从输入节点`x1`到`x3`通过隐藏层产生二进制输出 1 或 0 的流程。
 
-图 8.5
-
-具有隐藏层和两种激活函数（reLU 和逻辑回归）的网络
+**图 8.5** 具有隐藏层和两种激活函数（reLU 和逻辑回归）的网络
 
 训练神经网络模型与我们之前看到的感知机或逻辑回归相同。给定一个网络拓扑结构和激活函数，我们将一个训练算法应用于数据集，以找到（拟合）最优的突触权重，即网络的权重矩阵和偏置向量：`{W}^{(j)}`和`{\mathbf {b}}^{(j)}`。为此，训练算法使用**反向传播**：一种从最后一层开始，迭代计算误差梯度，并逐层反向传播，直到到达第一层的技术。然后，第 7.​5 节的更新规则将使我们能够调整权重和偏置。
 
@@ -6920,29 +7373,34 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，瑞典隆德
 ### 8.3.1 概述
 
 反向传播是一个相对复杂的数学主题。在本书中，我们只给出一个概要。我们将使用图 8.5 以及文本来举例说明，其中我们将忽略偏置。在一个前馈网络中，对于第一层，我们有：
+
 ```
 f^{(1)}({W}^{(1)} \mathbf{x}),
 ```
+
 其中`f^{(1)}`是第 1 层的激活函数。对于第二层：
+
 ```
 f^{(2)}({W}^{(2)} f^{(1)}({W}^{(1)} \mathbf{x})),
 ```
+
 直到我们到达第*L*层（最后一层），并输出预测：
+
 ```
 \hat{y} = f^{(L)}({W}^{(L)} \ldots f^{(2)}({W}^{(2)} f^{(1)}({W}^{(1)} \mathbf{x})) \ldots).
 ```
+
 对于图 8.5 中的例子，并使用两个线性激活（即无激活）和一个最终的逻辑函数，我们有：
+
 ```
 \hat{y} = f^{(3)}({W}^{(3)} {W}^{(2)} {W}^{(1)} \mathbf{x}),
 ```
+
 其中`f^{(3)}(x)`是逻辑函数。
 
 与线性回归一样，我们将使用损失函数来衡量网络的质量，我们将尝试最小化预测值与观测值之间的差异：`Loss(\hat {y}, y)`。
 
 ### 8.3.2 朴素梯度下降
-
-
-
 
 如第 7.5 节所述，为了拟合矩阵，我们可以计算所有权重的偏导数，即梯度，并应用梯度下降算法，直到找到最小损失。计算所有网络矩阵的乘积，并将`w_{ij}^{(l)}`系数展平为一个单一向量`\mathbf {w}`，我们将在下降的第*k*步得到以下递推关系：
 
@@ -6964,9 +7422,9 @@ f^{(2)}({W}^{(2)} f^{(1)}({W}^{(1)} \mathbf{x})),
 
 我们不会一次性计算整个网络的梯度，而是将问题分解，逐层计算。为此，我们将遵循 Le Cun (1987)的方法，并分两步进行：
 
-1.  我们将首先考虑输入和隐藏层中的值，分别是激活前后的`\mathbf {z}^{(l)}`和`\mathbf {a}^{(l)}`，其中`\mathbf {a}^{(l)} = f^{(l)}(\mathbf {z}^{(l)})`。从这些输入和隐藏节点的梯度开始更容易，因为`\mathbf {a}^{(l)}`中的参数数量远少于`{W}^{(l)}`中的权重数量。
+1. 我们将首先考虑输入和隐藏层中的值，分别是激活前后的`\mathbf {z}^{(l)}`和`\mathbf {a}^{(l)}`，其中`\mathbf {a}^{(l)} = f^{(l)}(\mathbf {z}^{(l)})`。从这些输入和隐藏节点的梯度开始更容易，因为`\mathbf {a}^{(l)}`中的参数数量远少于`{W}^{(l)}`中的权重数量。
 
-2.  然后，我们将看到这些梯度可以作为中间步骤来计算关于权重的梯度。
+2. 然后，我们将看到这些梯度可以作为中间步骤来计算关于权重的梯度。
 
 为方便起见，我们将变量`\hat {y}`表示为`\mathbf {a}^{(L)}`，以便于迭代。我们有：
 
@@ -6990,21 +7448,19 @@ f^{(2)}({W}^{(2)} f^{(1)}({W}^{(1)} \mathbf{x})),
 
 ### 8.3.4 关于输入的梯度
 
-
-
-正如我们所说，我们将从输出开始反向进行，逐步移向输入。让我们首先考虑最后一个隐藏层，并计算损失 `$$Loss(\hat {y}, y)$$` 关于 `$$z^{(L)}_i$$` 的偏导数。利用链式法则，我们有：
+正如我们所说，我们将从输出开始反向进行，逐步移向输入。让我们首先考虑最后一个隐藏层，并计算损失 `Loss(\hat {y}, y)` 关于 `z^{(L)}_i` 的偏导数。利用链式法则，我们有：
 
 ```
 $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\partial Loss({\mathbf{a}}^{(L)}, y)}{\partial z^{(L)}_i} &=& \frac{\partial Loss({\mathbf{a}}^{(L)}, y)}{\partial {\mathbf{a}}^{(L)}} \frac{\partial {\mathbf{a}}^{(L)}}{\partial z_{i}^{(L)}},\\ &=& \frac{\partial Loss({\mathbf{a}}^{(L)}, y)}{\partial {\mathbf{a}}^{(L)}} f^{(L)\prime}(z_{i}^{(L)}). \end{array}} \end{aligned}$$
 ```
 
-计算所有偏导数，我们得到损失关于 `$$\mathbf {z}^{(L)}$$` 的梯度：
+计算所有偏导数，我们得到损失关于 `\mathbf {z}^{(L)}` 的梯度：
 
 ```
 $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \boldsymbol{\nabla}_{{\mathbf{z}}^{(L)}} Loss({\mathbf{a}}^{(L)}, y) &=&\frac{\partial Loss({\mathbf{a}}^{(L)}, y)}{\partial {\mathbf{z}}^{(L)}},\\ &=& \frac{\partial Loss({\mathbf{a}}^{(L)}, y)}{\partial {\mathbf{a}}^{(L)}} \odot f^{(L)\prime}({\mathbf{z}}^{(L)}),\\ &=& \boldsymbol{\nabla}_{{\mathbf{a}}^{(L)}} Loss({\mathbf{a}}^{(L)}, y) \odot f^{(L)\prime}({\mathbf{z}}^{(L)}). \end{array}} \end{aligned}$$
 ```
 
-其中 `$$\odot $$` 是逐元素乘积，也称为哈达玛积。
+其中 `\odot` 是逐元素乘积，也称为哈达玛积。
 
 再向后退一步，我们用以下等式连接前两个隐藏层：
 
@@ -7012,57 +7468,52 @@ $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \boldsymbol{\n
 $$\displaystyle \begin{aligned} {\mathbf{z}}^{(L)} = {W}^{(L)} f^{(L-1)}({\mathbf{z}}^{(L-1)}), \end{aligned}$$
 ```
 
-其中 `$$\mathbf {z}^{(L)}$$` 的每个坐标 `$$z^{(L)}_i$$` 都是一个标量函数，我们可以计算其关于 `$$ {\mathbf {z}}^{(L-1)}$$` 的梯度：
+其中 `\mathbf {z}^{(L)}` 的每个坐标 `z^{(L)}_i` 都是一个标量函数，我们可以计算其关于 `{\mathbf {z}}^{(L-1)}` 的梯度：
 
 ```
 $$\displaystyle \begin{aligned} \boldsymbol{\nabla}_{{\mathbf{z}}^{(L-1)}} z^{(L)}_i = \frac{\partial z^{(L)}_i}{\partial {\mathbf{z}}^{(L-1)}}. \end{aligned}$$
 ```
 
-总共，如果 `$$I^{(L)}$$` 是第 `L` 层的隐藏节点数，我们就有 `$$I^{(L)}$$` 个梯度。这些梯度是向量，我们可以将它们排列成一个称为 *雅可比矩阵* 的矩阵。按照惯例，梯度对应于矩阵的行，每个单元格 `$$m_{ij}$$` 的值为 `$$\displaystyle {\frac {\partial z^{(L)}_i}{\partial z^{(L-1)}_j}}$$`：
+总共，如果 `I^{(L)}` 是第 `L` 层的隐藏节点数，我们就有 `I^{(L)}` 个梯度。这些梯度是向量，我们可以将它们排列成一个称为 *雅可比矩阵* 的矩阵。按照惯例，梯度对应于矩阵的行，每个单元格 `m_{ij}` 的值为 `\displaystyle {\frac {\partial z^{(L)}_i}{\partial z^{(L-1)}_j}}`：
 
 ```
 $$\displaystyle \begin{aligned} \displaystyle J_{{\mathbf{z}}^{(L-1)}}({\mathbf{z}}^{(L)}) &= \frac{\partial {\mathbf{z}}^{(L)}}{\partial {\mathbf{z}}^{(L-1)}} = \begin{bmatrix} \boldsymbol{\nabla}_{{\mathbf{z}}^{(L-1)}} z^{(L)}_1\\ \boldsymbol{\nabla}_{{\mathbf{z}}^{(L-1)}} z^{(L)}_2\\ \ldots\\ \boldsymbol{\nabla}_{{\mathbf{z}}^{(L-1)}} z^{(L)}_{I^{(L)}}\\ \end{bmatrix} = \begin{bmatrix} \frac{\partial z^{(L)}_1}{\partial {\mathbf{z}}^{(L-1)}}\\ \frac{\partial z^{(L)}_2}{\partial {\mathbf{z}}^{(L-1)}}\\ \ldots\\ \frac{\partial z^{(L)}_{I^{(L)}}}{\partial {\mathbf{z}}^{(L-1)}}\\ \end{bmatrix} \\ &= \begin{bmatrix} \frac{\partial z^{(L)}_1}{\partial z^{(L-1)}_1} & \frac{\partial z^{(L)}_1}{\partial z^{(L-1)}_2} & \ldots&\frac{\partial z^{(L)}_1}{\partial z^{(L-1)}_{I^{(L-1)}}}\\ \frac{\partial z^{(L)}_2}{\partial z^{(L-1)}_1} & \frac{\partial z^{(L)}_2}{\partial z^{(L-1)}_2} & \ldots&\frac{\partial z^{(L)}_2}{\partial z^{(L-1)}_{I^{(L-1)}}}\\ \ldots\\ \frac{\partial z^{(L)}_{I^{(L)}}}{\partial z^{(L-1)}_1} & \frac{\partial z^{(L)}_{I^{(L)}}}{\partial z^{(L-1)}_2} & \ldots&\frac{\partial z^{(L)}_{I^{(L)}}}{\partial z^{(L-1)}_{I^{(L-1)}}}\\ \end{bmatrix}. \end{aligned} $$
 ```
 
-现在让我们计算第 `L` 层的 `$$\mathbf {z}$$` 向量关于前一层变量 `$$z_j^{L-1}$$` 的导数。它对应于索引为 `j` 的列中的值：
+现在让我们计算第 `L` 层的 `\mathbf {z}` 向量关于前一层变量 `z_j^{L-1}` 的导数。它对应于索引为 `j` 的列中的值：
 
 ```
 $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \frac{\partial {\mathbf{z}}^{(L)}}{\partial z^{(L -1)}_j} & = & \frac{\partial {W}^{(L)} f^{(L-1)}({\mathbf{z}}^{(L-1)})}{\partial z^{(L -1)}_j},\\ &=& f^{(L-1)\prime}(z_j^{(L-1)}) \begin{bmatrix} w_{1,j}^{(L)}\\ w_{2,j}^{(L)}\\ \ldots\\ w_{I^{(L)},j}^{(L)} \end{bmatrix}. \end{array}} \end{aligned}$$
 ```
 
-考虑所有列并计算关于所有 `$$z^{(L -1)}_j$$` 变量的偏导数，我们可以构建完整的雅可比矩阵：
+考虑所有列并计算关于所有 `z^{(L -1)}_j` 变量的偏导数，我们可以构建完整的雅可比矩阵：
 
 ```
 $$\displaystyle \begin{aligned} \boldsymbol{\nabla}_{{\mathbf{z}}^{(L - 1)}} {\mathbf{z}}^{(L)} = f^{(L-1)\prime}({\mathbf{z}}^{(L-1)})^\intercal \odot {W}^{(L)}. \end{aligned}$$
 ```
 
-通过哈达玛积，我们将行向量 `$$f^{(L-1)\prime }({\mathbf {z}}^{(L-1)})^\intercal $$` 的每个元素与 `$$W^{(L)}$$` 中相应索引的列相乘。
+通过哈达玛积，我们将行向量 `f^{(L-1)\prime }({\mathbf {z}}^{(L-1)})^\intercal` 的每个元素与 `W^{(L)}` 中相应索引的列相乘。
 
-我们可以证明这个关系适用于网络中任何一对相邻层 `l` 和 `$$l-1$$`：
+我们可以证明这个关系适用于网络中任何一对相邻层 `l` 和 `l-1`：
 
-```
+
+
 $$\displaystyle \begin{aligned} \boldsymbol{\nabla}_{{\mathbf{z}}^{(l- 1)}} {\mathbf{z}}^{(l)}= f^{(l-1)\prime}({\mathbf{z}}^{(l-1)})^\intercal \odot {W}^{(l)}. \end{aligned}$$
-```
 
-我们现在可以使用复合函数的链式法则，通过计算关于隐藏单元的中间梯度的乘积来计算 `$$\boldsymbol {\nabla }_{\mathbf {x}} Loss(y, \hat {y})$$`：
+我们现在可以使用复合函数的链式法则，通过计算关于隐藏单元的中间梯度的乘积来计算`$$\boldsymbol {\nabla }_{\mathbf {x}} Loss(y, \hat {y})$$`：
 
-```
 $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \boldsymbol{\nabla}_{\mathbf{x}} Loss(\hat{y}, y) &=& \boldsymbol{\nabla}_{\mathbf{x}} Loss(f^{(L)}({W}^{(L)} \ldots f^{(2)}({W}^{(2)} f^{(1)}({W}^{(1)} \mathbf{x})) \ldots), y),\\ &=& \frac{\partial Loss(\hat{y}, y)}{\partial {\mathbf{z}}^{(L)}} \frac{\partial {\mathbf{z}}^{(L)}}{\partial {\mathbf{z}}^{(L-1)}} \frac{\partial {\mathbf{z}}^{(L-1)}}{\partial {\mathbf{z}}^{(L-2)}} \ldots \frac{\partial {\mathbf{z}}^{(2)}}{\partial {\mathbf{z}}^{(1)}} \frac{\partial {\mathbf{z}}^{(1)}}{\partial \mathbf{x}},\\ &=& \boldsymbol{\nabla}_{{\mathbf{a}}^{(L)}} Loss({\mathbf{a}}^{(L)}, y) \odot f^{(L)\prime}({\mathbf{z}}^{(L)}) f^{(L-1)\prime}({\mathbf{z}}^{(L-1)})^\intercal \\ && \odot {W}^{(L)} \ldots f^{(1)\prime}({\mathbf{z}}^{(1)})^\intercal \odot {W}^{(2)} {W}^{(1)}.\\ \end{array}} \end{aligned} $$
-```
 
-更一般地，对于索引为 `l` 的隐藏层，我们有：
+更一般地，对于索引为`l`的隐藏层，我们有：
 
-```
 $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \boldsymbol{\nabla}_{{\mathbf{z}}^{(l)}} Loss(\hat{y}, y) &=& \boldsymbol{\nabla}_{{\mathbf{z}}^{(l)}} Loss(f^{(L)}({W}^{(L)} \ldots f^{(l+2)}({W}^{(l+2)} f^{(l+1)}\\ &&\times({W}^{(l+1)} {\mathbf{z}}^{(l)})) \ldots), y),\\ &=& \boldsymbol{\nabla}_{{\mathbf{a}}^{(L)}} Loss({\mathbf{a}}^{(L)}, y) \odot f^{(L)\prime}({\mathbf{z}}^{(L)}) f^{(L-1)\prime}({\mathbf{z}}^{(L-1)})^\intercal \\ &&\odot {W}^{(L)} \ldots f^{(l)\prime}({\mathbf{z}}^{(l)})^\intercal \odot {W}^{(l+1)} ,\\ &=& \boldsymbol{\nabla}_{{\mathbf{z}}^{(l+1)}} Loss(\hat{y}, y) f^{(l)\prime}({\mathbf{z}}^{(l)})^\intercal \odot {W}^{(l+1)}. \end{array}} \end{aligned}$$
-```
 
-最后一项表明，我们可以递归地计算，即**反向传播**，从输出直到输入的关于隐藏值的梯度。注意 `$$\boldsymbol {\nabla }_{{\mathbf {z}}^{(l)}} Loss(\hat {y}, y) $$` 有时也记为 `$$\delta ^{(l)}$$`。
-
-
+最后一项表明，我们可以递归地计算，即**反向传播**，从输出直到输入的关于隐藏值的梯度。注意`$$\boldsymbol {\nabla }_{{\mathbf {z}}^{(l)}} Loss(\hat {y}, y) $$`有时也记为`$$\delta ^{(l)}$$`。
 
 以图 8.5 中的示例为例，使用两个线性激活函数（而非 ReLU）`f^{(1)}`和`f^{(2)}`，一个最终的逻辑函数`f^{(3)}`，以及一个逻辑损失函数，我们有`f^{(1)\prime } = f^{(2)\prime } = 1`，`f^{(3)\prime } = f^{(3)} (1 - f^{(3)})`，以及`\frac {\mathrm {d} L(\hat {y}, y)}{\mathrm {d} \hat {y}} = \frac {\hat {y} - y}{\hat {y}(1 - \hat {y})}`（参见第 7.​9.​1 节）。
 
 损失函数关于`\mathbf {x}`的梯度为：
+
 ```
 \boldsymbol{\nabla}_{\mathbf{x}} Loss(\hat{y}, y) = - \frac{\partial(y \ln\hat{y} + (1 - y)\ln(1 - \hat{y}))}{\partial \mathbf{x}}
 = \boldsymbol{\nabla}_{\hat{y}} Loss(\hat{y}, y) \hat{y}' {W}^{(3)} {W}^{(2)} {W}^{(1)}
@@ -7074,90 +7525,122 @@ $$\displaystyle \begin{aligned} {\displaystyle \begin{array}{lcl} \boldsymbol{\n
 ### 8.3.5 关于权重的梯度
 
 既然我们已经得到了关于输入层和隐藏层的梯度，现在让我们来定义反向传播算法，其中我们计算关于`{W}^{(l)}`的梯度，`l`是任意层的索引。根据链式法则，对于最后一层`L`，我们有：
+
 ```
 \boldsymbol{\nabla}_{{W}^{(L)}} Loss(\hat{y}, y) = \frac{\partial Loss(\hat{y}, y)}{\partial {\mathbf{z}}^{(L)}} \frac{\partial {\mathbf{z}}^{(L)}}{\partial {W}^{(L)}}
 ```
+
 以及
+
 ```
 {\mathbf{z}}^{(L)} = {W}^{(L)} f^{(L-1)}({\mathbf{z}}^{(L-1)})
 = {W}^{(L)} {\mathbf{a}}^{(L-1)}
 ```
+
 `{\mathbf {z}}^{(L)}`关于`{W}^{(L)}`的偏导数简单地由`{\mathbf {a}}^{(L-1)}`的转置构成。因此，我们有：
+
 ```
 \frac{\partial {\mathbf{z}}^{(L)}}{\partial {W}^{(L)}} = {\mathbf{a}}^{(L-1)\intercal}
 ```
+
 我们现在可以计算损失函数关于`{W}^{(L)}`的梯度：
+
 ```
 \boldsymbol{\nabla}_{{W}^{(L)}} Loss(\hat{y}, y) = \boldsymbol{\nabla}_{{\mathbf{a}}^{(L)}} Loss({\mathbf{a}}^{(L)}, y) f^{(L)\prime}({\mathbf{z}}^{(L)}) {\mathbf{a}}^{(L-1)\intercal}
 ```
+
 这使我们能够使用在前向传播中存储的`{\mathbf {a}}^{(L-1)}`、`{\mathbf {a}}^{(L)}`和`{\mathbf {z}}^{(L)}`值，对最后一层的所有权重应用更新规则。
 
 以图 8.5 中的示例为例，这对应于：
+
 ```
 \boldsymbol{\nabla}_{{W}^{(3)}} Loss(\hat{y}, y) = - \frac{\partial(y \ln\hat{y} + (1 - y)\ln(1 - \hat{y}))}{\partial {W}^{(3)}}
 = \boldsymbol{\nabla}_{{\mathbf{a}}^{(3)}} Loss({\mathbf{a}}^{(3)}, y) f^{(3)\prime}({\mathbf{z}}^{(3)}) {\mathbf{a}}^{(2)\intercal}
 = (\hat{y} - y) {\mathbf{a}}^{(2)\intercal}
 = (f^{(3)}({W}^{(3)} {W}^{(2)} {W}^{(1)} \mathbf{x}) - y) ({W}^{(2)} {W}^{(1)} \mathbf{x})^{\intercal}
 ```
+
 回到一般情况，我们现在可以对任意`l`使用链式法则反向进行：
+
 ```
 \boldsymbol{\nabla}_{{W}^{(l)}} Loss(\hat{y}, y) = \frac{\partial Loss(\hat{y}, y)}{\partial {\mathbf{z}}^{(l)}} \frac{\partial {\mathbf{z}}^{(l)}}{\partial {W}^{(l)}}
 ```
+
 其中
+
 ```
 {\mathbf{z}}^{(l)} = {W}^{(l)} {\mathbf{a}}^{(l-1)}
 ```
+
 以及
+
 ```
 \frac{\partial {\mathbf{z}}^{(l)}}{\partial {W}^{(l)}} = {\mathbf{a}}^{(l-1)\intercal}
 ```
+
 最终，我们得到
+
 ```
 \boldsymbol{\nabla}_{{\mathbf{W}}^{(l)}} Loss(\hat{y}, y) = \boldsymbol{\nabla}_{{\mathbf{z}}^{(l)}} Loss(\hat{y}, y) {\mathbf{a}}^{(l-1)\intercal}
 ```
+
 这给出了索引为`l`的权重的梯度值。该梯度使我们能够对权重矩阵应用更新规则。
 
 ## 8.4 将神经网络应用于数据集
 
 在实际应用中，我们将网络应用于数据集或小批量数据。正如我们在第 7.​4 节和第 7.​11.​1 节中所见，数据集按行排列，每一行是一个观测值。在我们第 8.2 节对前馈计算的描述中，我们将输入`\mathbf {x}`表示为一个列向量（一个单列矩阵）。
 
-
-
 将输入转换为适合数据集格式很容易。我们只需转置矩阵乘积：
+
 $$\displaystyle \begin{aligned} \begin{array}{lcl} ({W}\mathbf{x})^\intercal &amp;=&amp; {\mathbf{x}}^\intercal {W}^\intercal,\\ &amp;=&amp; \hat{y}. \end{array} \end{aligned}$$
-$${\mathbf {x}}^\intercal $$ 现在是一个单行矩阵，我们可以通过垂直堆叠所有输入行，将乘积应用于整个 $${X}$$ 数据集。该乘积产生预测输出：
+
+`$${\mathbf {x}}^\intercal $$`现在是一个单行矩阵，我们可以通过垂直堆叠所有输入行，将乘积应用于整个`$${X}$$`数据集。该乘积产生预测输出：
+
 $$\displaystyle \begin{aligned} {X} {W}^\intercal = \hat{\mathbf{y}}. \end{aligned}$$
-将其扩展到一个 *L* 层的网络，并忽略偏置项，我们有：
+
+将其扩展到一个*L*层的网络，并忽略偏置项，我们有：
+
 $$\displaystyle \begin{aligned} \begin{array}{lcl} &amp;&amp;f^{(L)}({W}^{(L)} \ldots f^{(2)}({W}^{(2)} f^{(1)}({W}^{(1)} \mathbf{x})) \ldots)^\intercal \\ &amp;=&amp; f^{(L)}( \ldots f^{(2)}(f^{(1)}({\mathbf{x}}^\intercal {{W}^{(1)}}^\intercal) {{W}^{(2)}}^\intercal) \ldots {{W}^{(L)}}^\intercal),\\ &amp;= &amp;\hat{y},\\ \end{array} \end{aligned} $$
-对于整个 $${X}$$ 数据集：
+
+对于整个`$${X}$$`数据集：
+
 $$\displaystyle \begin{aligned} f^{(L)}( \ldots f^{(2)}(f^{(1)}({X} {{W}^{(1)}}^\intercal) {{W}^{(2)}}^\intercal) \ldots {{W}^{(L)}}^\intercal) = \hat{\mathbf{y}}. \end{aligned}$$
+
 对于图 8.5 中的示例，这得到：
+
 $$\displaystyle \begin{aligned} f^{(3)}({X} {{W}^{(1)}}^\intercal {{W}^{(2)}}^\intercal {{W}^{(3)}}^\intercal) = \hat{\mathbf{y}}, \end{aligned}$$
-其中 $$f^{(3)}(x)$$ 是逻辑函数。
+
+其中`$$f^{(3)}(x)$$`是逻辑函数。
 
 ## 8.5 编程实现神经网络
 
-我们现在将把学到的概念应用到 *Salammbô* 数据集上。对于这个编程部分，我们将从 Keras (Chollet 2021) 开始，因为它与 scikit-learn 的过渡很平滑，然后在本书的其余部分我们将使用 PyTorch (Paszke et al. 2019)。两者都是全面的神经网络算法库。Keras 实际上是一个高级编程接口，构建在 Tensorflow (Abadi et al. 2016)、PyTorch 或 JAX 之上。
+我们现在将把学到的概念应用到*Salammbô*数据集上。对于这个编程部分，我们将从 Keras (Chollet 2021) 开始，因为它与 scikit-learn 的过渡很平滑，然后在本书的其余部分我们将使用 PyTorch (Paszke et al. 2019)。两者都是全面的神经网络算法库。Keras 实际上是一个高级编程接口，构建在 Tensorflow (Abadi et al. 2016)、PyTorch 或 JAX 之上。
 
 在拟合模型之前，我们将对数据进行归一化。这部分对 Keras 和 PyTorch 是通用的。然后，我们将使用两个库构建相同的网络，以便比较它们的编程接口。
 
 ### 8.5.1 数据表示与预处理
 
-我们使用与第 7.​11.​1 节相同的结构，将 *Salammbô* 数据集 $${X}$$ 和 $$\mathbf {y}$$ 存储在 NumPy 数组中。Keras 和 PyTorch 中的算法对特征之间的数值范围差异相当敏感。在拟合模型之前，一个常见的做法是标准化列，这里是每个字符的计数，方法是从计数中减去均值并除以标准差：
+我们使用与第 7.​11.​1 节相同的结构，将*Salammbô*数据集`$${X}$$`和`$$\mathbf {y}$$`存储在 NumPy 数组中。Keras 和 PyTorch 中的算法对特征之间的数值范围差异相当敏感。在拟合模型之前，一个常见的做法是标准化列，这里是每个字符的计数，方法是从计数中减去均值并除以标准差：
+
 $$\displaystyle \begin{aligned} x_{{i,j}_{std}} = {x_{i,j}- \bar{x}_{.,j} \over \sigma_{x_{.,j}}}. \end{aligned}$$
-对于字母 A，即 $${X}$$ 矩阵中的第二列，我们使用以下两条语句计算计数的均值和标准差：
+
+对于字母 A，即`$${X}$$`矩阵中的第二列，我们使用以下两条语句计算计数的均值和标准差：
+
 ```python
 mean = np.mean(X[:,1])
 std = np.std(X[:,1])
 ```
-其中结果是 2716.5 和 1236.21。应用标准化会将 $$x_{15,1}$$ 的值 2503 替换为 $$-$$0.1727。
 
-*Salammbô* 的各章长度不同：最长的章节是最短章节的五倍。为了缓解计数差异，我们也可以在标准化之前对行进行归一化，即通过将章节向量除以其范数来实现。结果，所有章节行将具有单位范数：
+其中结果是 2716.5 和 1236.21。应用标准化会将`$$x_{15,1}$$`的值 2503 替换为`$$-$$`0.1727。
+
+*Salammbô*的各章长度不同：最长的章节是最短章节的五倍。为了缓解计数差异，我们也可以在标准化之前对行进行归一化，即通过将章节向量除以其范数来实现。结果，所有章节行将具有单位范数：
+
 $$\displaystyle \begin{aligned} x_{{i,j}_{norm}} = \frac{x_{i,j}}{\sqrt{\sum_{k=0}^{n-1}{x_{i,k}²}}}. \end{aligned}$$
 
-我们不再自己计算均值和标准差，而是依赖 scikit-learn 及其内置类 `Normalizer` 和 `StandardScaler` 来归一化和标准化数组。这些类有两个主要方法：`fit()` 和 `transform()`。我们首先使用 `fit()` 来确定归一化或标准化的参数，然后使用 `transform()` 将它们应用于数据集。我们通常使用一次 `fit()`，并根据需要多次使用 `transform()` 来标准化数据。
+我们不再自己计算均值和标准差，而是依赖 scikit-learn 及其内置类`Normalizer`和`StandardScaler`来归一化和标准化数组。这些类有两个主要方法：`fit()`和`transform()`。我们首先使用`fit()`来确定归一化或标准化的参数，然后使用`transform()`将它们应用于数据集。我们通常使用一次`fit()`，并根据需要多次使用`transform()`来标准化数据。
 
-我们可以在 `fit_transform()` 序列中组合 `fit()` 和 `transform()`：
+我们可以在`fit_transform()`序列中组合`fit()`和`transform()`：
+
 ```python
 from sklearn.preprocessing import StandardScaler, Normalizer
 X_norm = Normalizer().fit_transform(X)
@@ -7168,7 +7651,8 @@ X_scaled = StandardScaler().fit_transform(X_norm)
 
 #### 构建网络
 
-使用 Keras 构建前馈网络很容易。我们只需要用层来描述其结构。全连接节点对应于 `Dense` 层，我们将使用 `Sequential` 类来组装它们。为了实现逻辑回归，我们使用一个 `Sequential` 模型，其中序列中包含一个 `Dense()` 层。在 `Dense()` 对象中，我们指定输出维度作为第一个参数，1，表示英语 (0) 或法语 (1)，然后使用命名参数指定激活函数，一个 sigmoid，`activation='sigmoid'`。为了获得可重现的模型，我们还设置一个随机种子。创建我们的网络就是这么简单：
+使用 Keras 构建前馈网络很容易。我们只需要用层来描述其结构。全连接节点对应于`Dense`层，我们将使用`Sequential`类来组装它们。为了实现逻辑回归，我们使用一个`Sequential`模型，其中序列中包含一个`Dense()`层。在`Dense()`对象中，我们指定输出维度作为第一个参数，1，表示英语 (0) 或法语 (1)，然后使用命名参数指定激活函数，一个 sigmoid，`activation='sigmoid'`。为了获得可重现的模型，我们还设置一个随机种子。创建我们的网络就是这么简单：
+
 ```python
 import numpy as np
 import keras_core as keras
@@ -7180,24 +7664,25 @@ model = keras.Sequential([
 
 #### 设置梯度下降参数
 
-在训练模型之前，我们需要指定损失函数（要最小化的量）和计算权重的算法。我们通过 `compile()` 方法和两个参数来完成：`loss` 和 `optimizer`，其中我们分别使用 `binary_crossentropy` 用于逻辑回归，`sgd` 用于随机梯度下降。拟合过程将报告每个 epoch 的损失。我们还通过 `metrics` 参数告诉它报告准确率。
+
+
+在训练模型之前，我们需要指定损失函数（要最小化的量）和计算权重的算法。我们通过`compile()`方法和两个参数来完成：`loss`和`optimizer`，其中我们分别使用`binary_crossentropy`用于逻辑回归，`sgd`用于随机梯度下降。拟合过程将报告每个 epoch 的损失。我们还通过`metrics`参数告诉它报告准确率。
+
 ```python
 model.compile(loss='binary_crossentropy',
               optimizer='sgd',
               metrics=['accuracy'])
 ```
-优化器通常对下降结果有很大影响。Keras 支持最常见的算法，如 `RMSprop`、`rmsprop` 或 `Adam`、`adam`，我们在第 7.​10 节中描述过。在这里，它们会产生与 `sgd` 相同的结果。
 
-#### 训练模型
+优化器通常对下降结果有很大影响。Keras 支持最常见的算法，如`RMSprop`、`rmsprop`或`Adam`、`adam`，我们在第 7.10 节中描述过。在这里，它们会产生与`sgd`相同的结果。
 
-一旦模型编译完成，我们使用 `fit()` 方法训练它，其中我们传入缩放后的数据集、epoch 数和批量大小。对于批量梯度下降，`batch_size` 将设置为数据集的大小。这里我们应用随机下降，并将 `batch_size` 设置为 1。在大多数应用中，我们会使用小批量（第 7.​5 节），其中批量大小应具有更高的值，例如 8、16、32 或 64。
+### 训练模型
 
-
-
+一旦模型编译完成，我们使用`fit()`方法训练它，其中我们传入缩放后的数据集、epoch 数和批量大小。对于批量梯度下降，`batch_size`将设置为数据集的大小。这里我们应用随机下降，并将`batch_size`设置为 1。在大多数应用中，我们会使用小批量（第 7.5 节），其中批量大小应具有更高的值，例如 8、16、32 或 64。
 
 `history = model.fit(X_scaled, y, epochs=20, batch_size=1)`
 
-返回的变量 `history.history` 是一个包含两个键的字典：损失和准确率。我们使用以下语句绘制损失曲线：
+返回的变量`history.history`是一个包含两个键的字典：损失和准确率。我们使用以下语句绘制损失曲线：
 
 ```python
 import matplotlib.pyplot as plt
@@ -7209,7 +7694,7 @@ plt.ylabel('BCE')
 plt.show()
 ```
 
-只需将 `loss` 替换为 `accuracy` 即可绘制准确率曲线（图 8.6）。
+只需将`loss`替换为`accuracy`即可绘制准确率曲线（图 8.6）。
 
 ![](img/116925_3_En_8_Fig6_HTML.png)
 
@@ -7228,11 +7713,11 @@ history = model.fit(X_train, y_train,
                     validation_data=(X_val, y_val))
 ```
 
-然后绘制 `val_loss` 和 `val_accuracy`。
+然后绘制`val_loss`和`val_accuracy`。
 
-#### 预测类别
+### 预测类别
 
-训练完成后，我们可以使用 `predict()` 方法将模型应用于数据集，这里再次应用于训练集。
+训练完成后，我们可以使用`predict()`方法将模型应用于数据集，这里再次应用于训练集。
 
 ```python
 y_pred_proba = model.predict(X_scaled)
@@ -7267,7 +7752,7 @@ predict_class(y_pred_proba)   # array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., .
 # ... 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.])
 ```
 
-我们也可以使用 Keras 的 `evaluate()` 方法评估模型，并报告二元交叉熵和准确率：
+我们也可以使用 Keras 的`evaluate()`方法评估模型，并报告二元交叉熵和准确率：
 
 ```python
 # evaluate the model
@@ -7276,9 +7761,9 @@ scores = model.evaluate(X_scaled, y)     # [0.13300223648548126, 1.0]
 
 请记住，如果你在自己的机器上运行此程序，由于初始化是随机的，结果数字会有所不同。
 
-#### 模型参数
+### 模型参数
 
-模型参数包括矩阵权重（这里是一个列向量）和偏置，我们可以通过 `model.get_weights()` 获取。由于输入有两个参数（字母数量和 A 的数量），我们的向量有两个坐标。偏置只有一个坐标：
+模型参数包括矩阵权重（这里是一个列向量）和偏置，我们可以通过`model.get_weights()`获取。由于输入有两个参数（字母数量和 A 的数量），我们的向量有两个坐标。偏置只有一个坐标：
 
 ```python
 >>> model.get_weights()
@@ -7286,9 +7771,9 @@ scores = model.evaluate(X_scaled, y)     # [0.13300223648548126, 1.0]
         [ 1.1318369]], dtype=float32), array([0.00644173], dtype=float32)]
 ```
 
-#### 添加隐藏层
+### 添加隐藏层
 
-到目前为止，我们只使用了单层。如果我们想添加隐藏层，例如插入一个包含五个节点的层，只需在传递给 `Sequential` 类的列表中声明它们即可。如第 8.2.2 节所述，中间层应使用 `relu` 激活函数。我们不需要指定中间层的输入大小；Keras 会自动推断：
+到目前为止，我们只使用了单层。如果我们想添加隐藏层，例如插入一个包含五个节点的层，只需在传递给`Sequential`类的列表中声明它们即可。如第 8.2.2 节所述，中间层应使用`relu`激活函数。我们不需要指定中间层的输入大小；Keras 会自动推断：
 
 ```python
 model = keras.Sequential([
@@ -7301,7 +7786,7 @@ model = keras.Sequential([
 
 最后一个例子展示了如何构建一个多层前馈网络。然而，考虑到数据集的大小，这种架构在这里并不现实：相对于数据集大小，节点数量过多肯定会造成过拟合。
 
-### 8.5.3 PyTorch
+## 8.5.3 PyTorch
 
 继 scikit-learn 和 Keras 之后，PyTorch 是第三个机器学习库。与 Keras 一样，它也用于深度学习应用，但它们的应用程序编程接口（API）有很大不同。使用 PyTorch，程序员必须管理更底层的细节，这使其更灵活，但也更难编程。
 
@@ -7315,9 +7800,9 @@ X_scaled = torch.from_numpy(X_scaled).float()
 Y = torch.from_numpy(Y).float()
 ```
 
-#### 使用 Sequential 构建网络
+### 使用 Sequential 构建网络
 
-与 Keras 类似，PyTorch 也有一个 `Sequential` 类，我们在其中声明一个处理流程。我们最简单的模型——逻辑回归，只有一层，有两个输入参数和一个输出：
+与 Keras 类似，PyTorch 也有一个`Sequential`类，我们在其中声明一个处理流程。我们最简单的模型——逻辑回归，只有一层，有两个输入参数和一个输出：
 
 ```python
 import torch.nn as nn
@@ -7325,9 +7810,9 @@ model = nn.Sequential(
     nn.Linear(2, 1))
 ```
 
-`Linear` 是一个全连接层，其参数是输入和输出维度。一个 `Linear` 对象包含表示 ![$${W}$$](img/116925_3_En_8_Chapter_TeX_IEq96.png) 矩阵和 ![$$\mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq97.png) 偏置的参数。在第 5.​8 节中，我们看到将此矩阵应用于输入 *X* 对应于：![$$X W^\intercal + \mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq98.png)。后续的拟合过程将确定 ![$${W}$$](img/116925_3_En_8_Chapter_TeX_IEq99.png) 和 ![$$\mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq100.png) 的参数。
+`Linear`是一个全连接层，其参数是输入和输出维度。一个`Linear`对象包含表示 ![$${W}$$](img/116925_3_En_8_Chapter_TeX_IEq96.png) 矩阵和 ![$$\mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq97.png) 偏置的参数。在第 5.8 节中，我们看到将此矩阵应用于输入 *X* 对应于：![$$X W^\intercal + \mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq98.png)。后续的拟合过程将确定 ![$${W}$$](img/116925_3_En_8_Chapter_TeX_IEq99.png) 和 ![$$\mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq100.png) 的参数。
 
-#### 设置梯度下降参数
+### 设置梯度下降参数
 
 定义模型架构后，我们指定梯度下降的参数：要优化的损失和优化算法。与 Keras 一样，这里是二元交叉熵和随机梯度下降。
 
@@ -7337,17 +7822,17 @@ model = nn.Sequential(
 loss_fn = nn.BCEWithLogitsLoss()    # binary cross entropy loss
 ```
 
-它包含了逻辑函数，这解释了它在这里的长名称：`BCEWithLogitsLoss()`。作为输入，此损失函数使用 `model` 的线性层的输出。这样的输出称为 logit，它是逻辑函数的逆。虽然这个术语有点绕，但它是该领域的标准术语。打个比方，我们可以想象正弦函数，并将输入称为反正弦而不是角度。
+它包含了逻辑函数，这解释了它在这里的长名称：`BCEWithLogitsLoss()`。作为输入，此损失函数使用`model`的线性层的输出。这样的输出称为 logit，它是逻辑函数的逆。虽然这个术语有点绕，但它是该领域的标准术语。打个比方，我们可以想象正弦函数，并将输入称为反正弦而不是角度。
 
-一个真正的二元交叉熵损失，正如我们在第 7.​9.​1 节中定义的那样，在 PyTorch 中也存在，名为 `BCELoss()`，但不推荐使用。原因是，即使对于像 ![$$-1000$$](img/116925_3_En_8_Chapter_TeX_IEq102.png) 这样相对较小的数字，逻辑函数 ![$$\frac {1}{1 + e^{-x}}$$](img/116925_3_En_8_Chapter_TeX_IEq101.png) 的朴素计算也是不稳定的，`math.exp(1000)` 会抛出溢出错误。来自 logits 的交叉熵使用了一种称为 log-sum-exp 技巧的技术，它对项进行因式分解，使计算成为可能。
+一个真正的二元交叉熵损失，正如我们在第 7.9.1 节中定义的那样，在 PyTorch 中也存在，名为`BCELoss()`，但不推荐使用。原因是，即使对于像 ![$$-1000$$](img/116925_3_En_8_Chapter_TeX_IEq102.png) 这样相对较小的数字，逻辑函数 ![$$\frac {1}{1 + e^{-x}}$$](img/116925_3_En_8_Chapter_TeX_IEq101.png) 的朴素计算也是不稳定的，`math.exp(1000)`会抛出溢出错误。来自 logits 的交叉熵使用了一种称为 log-sum-exp 技巧的技术，它对项进行因式分解，使计算成为可能。
 
-然后我们选择一个优化器，这里是随机梯度下降，我们给出要优化的参数 `model.parameters()`（这里对应于 ![$${W}$$](img/116925_3_En_8_Chapter_TeX_IEq103.png) 和 ![$$\mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq104.png)），以及学习率 `lr`：
+然后我们选择一个优化器，这里是随机梯度下降，我们给出要优化的参数`model.parameters()`（这里对应于 ![$${W}$$](img/116925_3_En_8_Chapter_TeX_IEq103.png) 和 ![$$\mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq104.png)），以及学习率`lr`：
 
 ```python
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
 ```
 
-#### 编译模型
+### 编译模型
 
 在 2.0 版本中，PyTorch 引入了可选的模型代码编译，这应该能使其执行更快。如果我们想编译模型，只需在训练前添加一条语句：
 
@@ -7357,10 +7842,7 @@ model = torch.compile(model)
 
 但请注意，加速效果将取决于底层执行平台，而且这仍然是一个可能不稳定的新功能。
 
-
-
-
-#### 训练模型
+### 训练模型
 
 现在我们已经有了模型、损失函数和优化器，就可以开始拟合参数了。与 scikit-learn 和 Keras 不同，我们需要编写一个循环来显式地遍历梯度下降的轮次。对于批量下降，其流程如下：
 
@@ -7378,7 +7860,7 @@ for epoch in range(30):
 
 其中，我们首先使用`model.train()`将模型设置为训练模式，然后`model()`对输入执行前向传播，`loss_fn()`计算预测值与真实值之间的损失。接下来的两条语句执行梯度反向传播，如第 8.3 节所述。默认情况下，PyTorch 会累积梯度，而`zero_grad()`会将梯度值重置为零。最后，`step()`更新权重，如第 7.5 节所述。我们记录损失的变化过程，以便可以像图 8.6 那样绘制出来。
 
-#### 预测类别
+### 预测类别
 
 训练完成后，我们可以将模型应用于输入（这里是训练集`X_scaled`）来预测类别。这被称为推理或评估模式。在开始预测之前，我们使用`model.eval()`告诉 PyTorch 我们处于此模式。这将跳过训练步骤中执行的一些操作。然后，我们计算矩阵乘积并输出 logits：
 
@@ -7415,7 +7897,7 @@ tensor([[0.2562],
 
 我们应用 0.5 的阈值来获得最终的类别向量。
 
-#### 模型参数
+### 模型参数
 
 该模型的结构与 Keras 几乎相同。我们可以通过以下方式获取它：
 
@@ -7433,7 +7915,7 @@ OrderedDict([('0.weight', tensor([[-0.6147,  0.1383]])),
              ('0.bias', tensor([0.2068]))])
 ```
 
-#### 添加隐藏层
+### 添加隐藏层
 
 我们添加隐藏层的方式与 Keras 类似，但必须在序列中指定矩阵的完整大小和激活函数（这里是`ReLU()`）：
 
@@ -7461,9 +7943,11 @@ model = nn.Sequential(OrderedDict([
 
 与我们的第一个 PyTorch 模型一样，我们省略了最后的逻辑激活函数，并返回 logits。训练循环和预测过程与第一个模型相同。
 
-#### PyTorch 数据加载器
+### PyTorch 数据加载器
 
 我们使用了一个循环来遍历批量下降中的轮次。如果我们想应用随机下降或使用小批量，就必须编写一个内层循环，如下所示（批量大小为 4）。在这个内层循环中，语句序列是相同的：
+
+
 
 ```python
 BATCH_SIZE = 4
@@ -7502,14 +7986,14 @@ for epoch in range(50):
         optimizer.step()
 ```
 
-#### 构建网络：派生 Module 类
+### 构建网络：派生 Module 类
 
 我们使用`Sequential`类创建了我们的第一个 PyTorch 前馈网络。如果网络只是基本组件的管道，这是最简单的方式。但情况并非总是如此，我们将在这里看到另一种实现方式，即在一个专用类中封装和创建所有需要的基本组件，并明确指定如何在前向传播中应用它们。
 
 PyTorch 使用`nn.Module`基类来构建其所有神经网络。要创建一个新模型，我们将其子类化并实现两个方法：`__init__()`和`forward()`。对于逻辑回归模型：
 
-1.  在`__init__()`中，我们创建网络的层，这里是一个`Linear`层；
-2.  `forward()`方法根据![$${X}$$](img/116925_3_En_8_Chapter_TeX_IEq110.png)输入计算矩阵乘积![$${X}{W}^\intercal + \mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq109.png)，如第 8.4 节所述。
+1. 在`__init__()`中，我们创建网络的层，这里是一个`Linear`层；
+2. `forward()`方法根据![$${X}$$](img/116925_3_En_8_Chapter_TeX_IEq110.png)输入计算矩阵乘积![$${X}{W}^\intercal + \mathbf {b}$$](img/116925_3_En_8_Chapter_TeX_IEq109.png)，如第 8.4 节所述。
 
 ```python
 class Model(nn.Module):
@@ -7537,9 +8021,7 @@ optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
 
 拟合过程也是相同的。
 
-#### 添加隐藏层
-
-
+### 添加隐藏层
 
 要在我们之前的模型中插入一个包含五个节点的隐藏层，我们只需在类中添加一个`Linear`层。在`forward()`方法中，我们在第一层之后插入一个`relu()`，并应用第二层：
 
@@ -7571,9 +8053,9 @@ class Model(nn.Module):
 
 假设我们的数据集中有三种语言：英语、法语和德语，按此顺序，我们首先将它们关联到一个索引：0、1、2，然后将这些索引转换为独热向量。*y* 将有三个可能的值：
 
-1.  ![$$\mathbf {y} = (1, 0, 0)$$](img/116925_3_En_8_Chapter_TeX_IEq115.png) 对应英语，
-2.  ![$$\mathbf {y} = (0, 1, 0)$$](img/116925_3_En_8_Chapter_TeX_IEq116.png) 对应法语，以及
-3.  ![$$\mathbf {y} = (0, 0, 1)$$](img/116925_3_En_8_Chapter_TeX_IEq117.png) 对应德语。
+1. ![$$\mathbf {y} = (1, 0, 0)$$](img/116925_3_En_8_Chapter_TeX_IEq115.png) 对应英语，
+2. ![$$\mathbf {y} = (0, 1, 0)$$](img/116925_3_En_8_Chapter_TeX_IEq116.png) 对应法语，以及
+3. ![$$\mathbf {y} = (0, 0, 1)$$](img/116925_3_En_8_Chapter_TeX_IEq117.png) 对应德语。
 
 给定一个观测值 ![$$\mathbf {x}$$](img/116925_3_En_8_Chapter_TeX_IEq118.png)，分类器将输出一个三维向量，估计其属于某个类别的概率：
 
@@ -7589,24 +8071,38 @@ class Model(nn.Module):
 
 ### 8.6.2 Softmax 函数
 
-
-
 对于输入 `$\mathbf{x}$` 属于类别 *i* 的预测概率 `$P(y = i|\mathbf{x})$`，由一个称为 **softmax 函数** 的广义逻辑函数给出。该 softmax 函数以向量 `$\mathbf{z} = (z_1, z_2, \ldots, z_C)$` 作为输入，并返回一个归一化向量，其第 *i* 个坐标为：
+
 $$
+
 \sigma(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^C e^{z_j}}.
+
 $$
+
 容易验证
+
 $$
+
 \sum_{i = 1}^C \sigma(\mathbf{z})_i = 1.
+
 $$
+
 多项逻辑回归对应于只有一个层的网络。作为模型参数，我们将拥有与需要识别的语言或类别数量相同的权重向量。对于 *C* 种语言，我们将有向量 `$\mathbf{w}_1$` 到 `$\mathbf{w}_C$`，其中 `$\mathbf{w}_i$` 对应于语言 *i*。对于输入向量 `$\mathbf{x}$`，在 *C* 个类别上的 softmax 概率分布为：
+
 $$
+
 \sigma(\mathbf{w}_1 \cdot \mathbf{x}, \mathbf{w}_2 \cdot \mathbf{x}, \ldots, \mathbf{w}_C \cdot \mathbf{x}) = \left (\frac{e^{\mathbf{w}_1 \cdot \mathbf{x}}} {\sum_{j=1}^C e^{\mathbf{w}_j \cdot \mathbf{x}} }, \frac{e^{\mathbf{w}_2 \cdot \mathbf{x}}} {\sum_{j=1}^C e^{\mathbf{w}_j \cdot \mathbf{x}} }, \ldots, \frac{e^{\mathbf{w}_C \cdot \mathbf{x}}} {\sum_{j=1}^C e^{\mathbf{w}_j \cdot \mathbf{x}} }\right ).
+
 $$
+
 输入向量 `$\mathbf{x}$` 属于语言 *i*（例如法语或德语）的概率，就是 softmax 分布的第 *i* 个坐标：
+
 $$
+
 P(y=i| \mathbf{x}) = \frac{e^{\mathbf{w}_i \cdot \mathbf{x}}} {\sum_{j=1}^C e^{\mathbf{w}_j \cdot \mathbf{x}} }
+
 $$
+
 基于梯度下降的训练过程确定了与每种语言 *j* 相关联的权重值 `$\mathbf{w}_j$`。
 
 如果我们的网络有多个层，我们将 softmax 函数应用于最后一层。所有前面的层通常使用 relu 激活函数。
@@ -7615,22 +8111,26 @@ $$
 
 用于多类别网络的 Keras 函数与二元网络的函数几乎相同。我们只需将损失从 `binary_crossentropy` 改为 `categorical_crossentropy`，并将最后一层的激活函数从 `sigmoid` 改为 `softmax`。然而，Keras 处理输出标签的方式与 scikit-learn 不同，我们需要将它们转换为 Keras 兼容的格式。有两种选择：独热向量或整数索引：
 
-1.  我们可以将观测值的类别 *y* 表示为一个独热向量，就像在第 8.6 节中一样，例如，对于英语，`$\mathbf{y} = (1, 0, 0)$`。给定一个观测值 `$\mathbf{x}$`，分类器输出属于某个类别的概率，例如 `$\hat{\mathbf{y}} = (0.2, 0.7, 0.1)$`。我们通过选择最大值的索引 `$\mathop{\arg\max}\limits_{i}{\hat{\mathbf{y}}}$` 来预测类别，这里 `$i = 1$`，即法语，概率为 0.7。由于在此示例中真实语言的索引为 0，损失为 `$-\ln 0.2$`。
-
-2.  独热向量等同于索引，我们也可以用一个数字来编码 *y*，例如，对于三个类别，使用 0、1 和 2。在这种情况下，我们将损失参数替换为 `sparse_categorical_crossentropy`。
+1. 我们可以将观测值的类别 *y* 表示为一个独热向量，就像在第 8.6 节中一样，例如，对于英语，`$\mathbf{y} = (1, 0, 0)$`。给定一个观测值 `$\mathbf{x}$`，分类器输出属于某个类别的概率，例如 `$\hat{\mathbf{y}} = (0.2, 0.7, 0.1)$`。我们通过选择最大值的索引 `$\mathop{\arg\max}\limits_{i}{\hat{\mathbf{y}}}$` 来预测类别，这里 `$i = 1$`，即法语，概率为 0.7。由于在此示例中真实语言的索引为 0，损失为 `$-\ln 0.2$`。
+2. 独热向量等同于索引，我们也可以用一个数字来编码 *y*，例如，对于三个类别，使用 0、1 和 2。在这种情况下，我们将损失参数替换为 `sparse_categorical_crossentropy`。
 
 我们现在将编写一个程序来说明这些概念。我们将使用与第 7.11.8 节中 scikit-learn 相同的数据集，该数据集包含法语、英语和德语版本的 *Salammbô* 的字母计数。我们将它们存储在 `X` 矩阵中，并在 *y* 向量中存储这些计数的类别：
+
 ```python
 y = np.array(
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
 ```
+
 在拟合模型之前，我们按照第 8.5.1 节的方法对 `X` 进行缩放，并将结果存储在 `X_scaled` 中。我们使用实用函数 `to_categorical` 将 `y` 转换为独热向量：
+
 ```python
 Y_cat = keras.utils.to_categorical(y)
 ```
+
 该函数返回矩阵：
+
 ```
 array([[1., 0., 0.],
        [1., 0., 0.],
@@ -7639,69 +8139,95 @@ array([[1., 0., 0.],
        [0., 0., 1.],
        [0., 0., 1.]])
 ```
+
+
+
 模型架构与第 8.5.2 节相同，除了最后一层的参数，我们将输出类别数更改为 3，并将激活函数从 `sigmoid` 更改为 `softmax`。对于单层网络，我们有：
+
 ```python
 model = keras.Sequential([
     keras.layers.Dense(3, activation='softmax')
 ])
 ```
+
 对于带有一个隐藏层的网络：
+
 ```python
 model = keras.Sequential([
     keras.layers.Dense(5, activation='relu'),
     keras.layers.Dense(3, activation='softmax')
 ])
 ```
+
 我们现在可以编译并拟合模型。这部分也与第 8.5.2 节中的代码几乎相同：我们只需将损失更改为 `categorical_crossentropy`，因为我们有超过两个类别：
+
 ```python
 model.compile(loss='categorical_crossentropy',
               optimizer='sgd',
               metrics=['accuracy'])
 model.fit(X_scaled, Y_cat, epochs=50, batch_size=1)
 ```
+
 一旦我们拟合了模型，就可以预测新观测值的类别。在下面的代码中，我们将模型重新应用于训练集：
+
 ```python
 Y_pred_proba = model.predict(X_scaled)
 ```
+
 带有一个隐藏层的模型返回矩阵：
+
 ```
 array([[0.692, 0.075, 0.233],
        [0.606, 0.273, 0.121],
        ...
        [0.005, 0.004, 0.991]], dtype=float32)
 ```
+
 每一行代表一个观测值的概率估计。为了提取类别，我们选择最高值的索引。在第一行中，这是索引 0，代表英语，概率为 0.692。在最后一行中，这是索引 2，代表德语，概率为 0.991。
 
 我们使用 `np.argmax()` 函数从概率估计矩阵中提取类别：
+
 ```python
 y_pred = np.argmax(Y_pred_proba, axis=-1)
 ```
+
 返回 `$\hat{\mathbf{y}}$`：
+
 ```
 np.array(
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
      2, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2])
 ```
+
 与 `$\mathbf{y}$` 相比，`$\hat{\mathbf{y}}$` 包含三个错误，因为模型错误地预测了三个德语样本。这产生了 93% 的准确率。
 
-
-
 尽管准确率是直观的，但梯度下降法仅试图最小化损失。对于一个观测值 `($\mathbf{x}_i, \mathbf{y}_i$)`，其中 `$\mathbf{y}_i$` 是表示为独热向量的类别，这对应于点积：
+
 `$-\mathbf{y}_i \cdot \ln\hat{\mathbf{y}}_i$`
+
 正如我们在第 8.6 节所见。对于第一行，我们用以下代码计算其值：
+
 `-[1, 0, 0] @ np.log([0.692, 0.075, 0.233])   # 0.368`
+
 对于整个数据集，我们提取观测值真实类别的概率，计算它们的对数及其均值：
+
 `np.mean(np.log(Y_pred_proba[range(0, len(y)), y]))`
+
 我们得到损失为 0.32。我们也可以用以下代码计算损失和准确率：
+
 `model.evaluate(X_scaled, Y_cat)`
 
 ## 8.8 使用 PyTorch 进行多类别分类
 
 数据集的创建和标准化与 Keras 相同。不过，我们需要将数据转换为 PyTorch 张量：
+
 `X_scaled = torch.from_numpy(X_scaled).float()`
+
 `y = torch.from_numpy(y).long()`
+
 我们将 `$\mathbf{y}$` 向量表示为一个长整数的一维张量：
+
 ```
 tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -7711,9 +8237,13 @@ tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 复制逻辑回归或具有一个隐藏层的前馈架构与第 8.5.3 节中的类似。我们在最后一层有三个类别的输出，并且没有激活函数。原因是 PyTorch 的交叉熵损失会自动从 logits（最后一个矩阵输出）计算它。
 
 逻辑回归模型由一个线性层组成：
+
 `input_dim = X_scaled.size(dim=1)`
+
 `model = nn.Sequential(nn.Linear(input_dim, 3))`
+
 我们通过添加一个线性模块后跟一个 `reLU` 激活函数，创建一个具有五个节点隐藏层的模型：
+
 ```python
 from collections import OrderedDict
 model = nn.Sequential(OrderedDict([
@@ -7722,17 +8252,25 @@ model = nn.Sequential(OrderedDict([
     ('W2', nn.Linear(5, 3))
 ]))
 ```
+
 与第 8.5.3 节一样，我们定义一个损失函数，这次是 `nn.CrossEntropyLoss()`，以及一个优化器：
+
 `loss_fn = nn.CrossEntropyLoss(reduction='sum')`
+
 `optimizer = torch.optim.SGD(model.parameters(), lr=0.01)`
 
 默认情况下，PyTorch 交叉熵使用均值来减少每个小批量的损失。在接下来的步骤中，我们将计算整个数据集的损失均值。因此，最好将每个小批量的损失求和，然后对所有小批量求和，最后计算均值。
 
 数据加载器与第 8.5.3 节相同：
+
 `BATCH_SIZE = 4`
+
 `dataset = TensorDataset(X_scaled, y)`
+
 `dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)`
+
 拟合循环也类似，我们记录损失。参见图 8.7。
+
 ```python
 model.train()
 ce_loss = []
@@ -7747,6 +8285,7 @@ for epoch in range(150):
         optimizer.step()
     ce_loss += [loss_train/len(y)]
 ```
+
 ![](img/116925_3_En_8_Fig7_HTML.png)
 
 交叉熵与轮次关系的散点图。图表显示从 (0, 1.4) 到 (150, 0.35) 的下降趋势。数据为估计值。
@@ -7756,33 +8295,45 @@ for epoch in range(150):
 逻辑回归模型在训练轮次中的损失
 
 我们将模型应用于数据集以查看预测值：
+
 `model.eval()`
+
 ```python
 with torch.no_grad():
     Y_pred_logits = model(X_scaled)
 ```
+
 我们得到逻辑回归模型的以下结果。由于最后一层没有激活函数，结果未归一化：
+
 ```
 tensor([[ 1.2929, -1.4799,  0.4301],
         [ 0.9736,  0.2044, -0.9725],
         [ 0.9331,  0.4184, -1.1506],
         ...])
 ```
+
 Logits 难以解释，我们对行应用 softmax 函数：
+
 ```python
 with torch.no_grad():
     Y_pred_proba = torch.softmax(model(X_scaled), dim=-1)
 ```
+
 这样我们就得到了概率：
+
 ```
 tensor([[0.6736, 0.0421, 0.2843],
         [0.6226, 0.2885, 0.0889],
         [0.5807, 0.3471, 0.0723],
         ...])
 ```
+
 最后，我们用 `argmax` 提取预测类别：
+
 `y_pred = torch.argmax(Y_pred_proba, dim=-1)`
+
 结果与 Keras 相同：
+
 ```
 tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -7795,13 +8346,14 @@ tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 我们在第 8.5.3 节首次介绍的 PyTorch 训练循环比 Keras 和 scikit-learn 的拟合函数更复杂，也更难理解。此外，它与梯度下降（第 7.5 节）和反向传播数学方程（第 8.3 节）的联系初看并不明显。我们将使用上一节中具有 5 个隐藏节点的网络（学习率为 0.01）来逐步讲解这个循环，并看看 PyTorch 是如何实现这一切的。
 
-
-
 让我们检查一下在运行训练轮次后的模型，并假设我们处于第 *k* 步。我们将重点关注由五个节点组成的第一层 `W^{(1)}`。所有其他参数也会表现出相同的行为。我们使用以下命令打印其权重矩阵：
+
 ```python
 model.W1.weight
 ```
+
 输出：
+
 ```
 tensor([[-0.8995,  0.3332],
         [ 0.9948, -1.4310],
@@ -7809,15 +8361,21 @@ tensor([[-0.8995,  0.3332],
         [-1.9805,  2.0227],
         [-0.6628,  0.2297]], requires_grad=True)
 ```
+
 这代表了模型在某个迭代次数（此处为第 *k* 步）的状态。使用这个模型，我们可以预测目标值，并使用交叉熵损失（此处简化为求和）来衡量与真实值的差异。这对应于以下语句：
+
 ```python
 loss = loss_fn(model(X_scaled), y)     # tensor(10.3754, grad_fn=<NllLossBackward0>)
 ```
+
 当 `requires_grad` 为真时，张量会存储梯度。我们使用以下命令打印 `W^{1}` 的梯度：
+
 ```python
 model.W1.weight.grad
 ```
+
 输出：
+
 ```
 tensor([[-0.0000,  0.0000],
         [-0.0000,  0.0000],
@@ -7825,19 +8383,27 @@ tensor([[-0.0000,  0.0000],
         [-0.0000,  0.0000],
         [ 0.0039, -0.0158]])
 ```
+
 这个梯度来自之前的操作。我们看到 PyTorch 会累积它们。在反向传播当前损失的梯度之前，我们需要使用以下命令清除旧的梯度：
+
 ```python
 optimizer.zero_grad()
 ```
+
 再次调用
+
 ```python
 model.W1.weight.grad
 ```
+
 将不会打印任何内容。我们现在可以安全地从最后一层开始，将梯度反向传播到所有层：
+
 ```python
 loss.backward()
 ```
+
 `W^{(1)}` 有了一个对应于当前损失的新梯度：
+
 ```python
 >>> model.W1.weight.grad
 tensor([[ 0.1993, -0.1766],
@@ -7846,9 +8412,13 @@ tensor([[ 0.1993, -0.1766],
         [ 0.5730, -0.4875],
         [ 0.0860, -0.0710]])
 ```
+
 我们现在可以使用以下关系更新权重参数：
+
 `w_{k + 1} = w_{k} - \alpha_{k} \nabla f(w_{k})`
+
 以获得它们在第 `k+1` 步的值。这对应于以下语句：
+
 ```python
 >>> model.W1.weight - 0.01 * model.W1.weight.grad
 tensor([[-0.9015,  0.3350],
@@ -7857,11 +8427,15 @@ tensor([[-0.9015,  0.3350],
         [-1.9862,  2.0276],
         [-0.6636,  0.2304]], grad_fn=<SubBackward0>)
 ```
+
 在训练循环中，我们使用以下语句应用更新：
+
 ```python
 >>> optimizer.step()
 ```
+
 这产生的权重值与我们手动计算的结果完全相同：
+
 ```python
 >>> model.W1.weight
 tensor([[-0.9015,  0.3350],
@@ -7907,27 +8481,20 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 
 
-词边界因语言和正字法惯例而异。比较以下不同的拼写形式：*news stand*、*news-stand* 和 *newsstand*。尽管后者被认为更正确，但其他两种形式也很常见。再比较德语中将相邻名词连接在一起的惯例，如 *Gesundheitsreform*，而英语则更常将它们分开，如 *health reform*。最后比较标点符号的歧义性，例如法语单词 *aujourd’hui*（“今天”）构成一个单词，而 *l’article*（“这篇文章”）中冠词和名词的序列在进一步处理前必须分开。
+词边界因语言和正字法惯例而异。比较以下不同的拼写形式：`news stand`、`news-stand` 和 `newsstand`。尽管后者被认为更正确，但其他两种形式也很常见。再比较德语中将相邻名词连接在一起的惯例，如 `Gesundheitsreform`，而英语则更常将它们分开，如 `health reform`。最后比较标点符号的歧义性，例如法语单词 `aujourd’hui`（“今天”）构成一个单词，而 `l’article`（“这篇文章”）中冠词和名词的序列在进一步处理前必须分开。
 
-在语料库处理中，文本元素通常被称为 **标记**。标记包括单词，也包括标点符号、数字、缩写或任何其他类似的字符串类型。标记可以混合字符和符号，例如：
+在语料库处理中，文本元素通常被称为**标记**。标记包括单词，也包括标点符号、数字、缩写或任何其他类似的字符串类型。标记可以混合字符和符号，例如：
 
-*   数字：9,812.345（英语和十八至十九世纪的法语）、9 812,345（现代法语和德语）、9.812,345（十九世纪至二十世纪初的法语）；
+- 数字：`9,812.345`（英语和十八至十九世纪的法语）、`9 812,345`（现代法语和德语）、`9.812,345`（十九世纪至二十世纪初的法语）；
+- 日期：`01/02/2003`（法语和英式英语）、`02/01/2003`（美式英语）、`2003/02/01`（瑞典语）；
+- 缩写和首字母缩略词：`km/h`、`m.p.h.`、`S.N.C.F.`；
+- 命名规范：`A1-B45`、`/home/pierre/book.tex`；
+- 目的地：`Paris–New York`、`Las Palmas–Stockholm`、`Rio de Janeiro–Frankfurt am Main`；
+- 电话号码：`(0046) 46 222 96 40`；
+- 表格；
+- 公式：`E = mc![$${ }^{2}$$](img/116925_3_En_9_Chapter_TeX_IEq1.png)`。
 
-*   日期：01/02/2003（法语和英式英语）、02/01/2003（美式英语）、2003/02/01（瑞典语）；
-
-*   缩写和首字母缩略词：km/h、m.p.h.、S.N.C.F.；
-
-*   命名规范：A1-B45、`/home/pierre/book.tex`；
-
-*   目的地：Paris–New York、Las Palmas–Stockholm、Rio de Janeiro–Frankfurt am Main；
-
-*   电话号码：(0046) 46 222 96 40；
-
-*   表格；
-
-*   公式：E = mc![$${ }^{2}$$](img/116925_3_En_9_Chapter_TeX_IEq1.png)。
-
-至于单词，句子的定义也很棘手。一个朴素的定义是以句号结尾的单词序列。不幸的是，句号也具有歧义性。它们出现在数字中并终止缩写，如 *etc*. 或 *Mr*.，这使得句子的隔离同样复杂。在接下来的章节中，我们将研究将文本分解为单词和句子以及计算单词数量的技术。
+至于单词，句子的定义也很棘手。一个朴素的定义是以句号结尾的单词序列。不幸的是，句号也具有歧义性。它们出现在数字中并终止缩写，如 `etc`. 或 `Mr`.，这使得句子的隔离同样复杂。在接下来的章节中，我们将研究将文本分解为单词和句子以及计算单词数量的技术。
 
 ### 9.1.2 将文本分解为单词和句子
 
@@ -7947,9 +8514,8 @@ InPython,itresultsinalistofatoms.Forthisparagraph,suchalistlookslike:
 
 我们现在介绍两种互补的分词技术：
 
-1.  第一种技术匹配分隔符之间的标记内容；
-
-2.  第二种技术识别边界，并在边界处分割输入字符串。
+1. 第一种技术匹配分隔符之间的标记内容；
+2. 第二种技术识别边界，并在边界处分割输入字符串。
 
 两者都使用空格来分隔单词。我们将以《奥德赛》的前几行为例：
 
@@ -7969,7 +8535,7 @@ town of Troy."""
 import regex as re
 ```
 
-我们将使用字母 `\p{L}`、数字 `\p{N}`、标点 `\p{P}` 和符号 `\p{S}`；有关类的完整列表，请参见表 4.​6。
+我们将使用字母 `\p{L}`、数字 `\p{N}`、标点 `\p{P}` 和符号 `\p{S}`；有关类的完整列表，请参见表 4.6。
 
 ### 9.2.1 定义内容
 
@@ -8015,9 +8581,8 @@ r’\p{L}+|\p{N}+|\p{P}|[^\s\p{L}\p{N}\p{P}]+’
 
 Python 有一个 `split()` 函数可以做到这一点。它有两个变体：
 
-*   `str.split(separator)`，其中分隔符是一个常量字符串。如果没有参数，默认分隔符是一系列空格，包括制表符和换行符；
-
-*   `re.split(pattern, string)`，其中分隔符是一个正则表达式 `pattern`，它根据 `pattern` 在 `string` 中匹配的次数来分割字符串变量。
+- `str.split(separator)`，其中分隔符是一个常量字符串。如果没有参数，默认分隔符是一系列空格，包括制表符和换行符；
+- `re.split(pattern, string)`，其中分隔符是一个正则表达式 `pattern`，它根据 `pattern` 在 `string` 中匹配的次数来分割字符串变量。
 
 我们将使用 `re.split()`，因为它更灵活，模式为：
 
@@ -8072,7 +8637,7 @@ filter(None, token_list)
 
 ### 9.2.3 改进分词
 
-我们目前创建的分词程序还不完美。例如，小数将无法正确处理。它们会匹配小数点，如 3.14，并创建标记 3 和 14。单词内部的撇号是另一个歧义符号。英语中助动词和否定缩略形式的分词则需要形态分析。
+我们目前创建的分词程序还不完美。例如，小数将无法正确处理。它们会匹配小数点，如 `3.14`，并创建标记 `3` 和 `14`。单词内部的撇号是另一个歧义符号。英语中助动词和否定缩略形式的分词则需要形态分析。
 
 改进分词器需要更复杂的正则表达式，这些表达式需要考虑表 9.1 中的单词形式。
 
@@ -8080,28 +8645,26 @@ filter(None, token_list)
 
 | 缩略形式 | 示例 | 分词结果 | 展开形式 |
 | --- | --- | --- | --- |
-| ’m | *I’m* | I ’m | *I am* |
-| ’d | *we’d* | we ’d | *we had* 或 *we would* |
-| ’ll | *we’ll* | we ’ll | *we will* |
-| ’re | *you’re* | you ’re | *you are* |
-| ’ve | *I’ve* | I ’ve | *I have* |
-| n’t | *can’t* | can n’t | *cannot* |
-| ’s | *she’s* | she ’s | *she has* 或 *she is* |
-| ’s | *Pierre’s book* | Pierre ’s book | 所有格标记 |
+| ’m | `I’m` | I ’m | `I am` |
+| ’d | `we’d` | we ’d | `we had` 或 `we would` |
+| ’ll | `we’ll` | we ’ll | `we will` |
+| ’re | `you’re` | you ’re | `you are` |
+| ’ve | `I’ve` | I ’ve | `I have` |
+| n’t | `can’t` | can n’t | `cannot` |
+| ’s | `she’s` | she ’s | `she has` 或 `she is` |
+| ’s | `Pierre’s book` | Pierre ’s book | 所有格标记 |
 
+在法语中，与省略的 `e` 对应的撇号具有规律性行为，例如
 
+> `Si j'aime et d'aventure`![$$\to $$](img/116925_3_En_9_Chapter_TeX_IEq2.png)`si j' aime et d' aventure`
 
-在法语中，与省略的*e*对应的撇号具有规律性行为，例如
-
-> *Si j'aime et d'aventure*![$$\to $$](img/116925_3_En_9_Chapter_TeX_IEq2.png)si j' aime et d' aventure
-
-但像 *aujourd'hui*（意为“今天”）这样的词，对应一个整体，不会被分词。这需要更复杂的正则表达式。
+但像 `aujourd'hui`（意为“今天”）这样的词，对应一个整体，不会被分词。这需要更复杂的正则表达式。
 
 ### 9.2.4 使用分类器进行分词
 
-到目前为止，我们使用通过正则表达式或 Python 显式定义和实现的规则进行分词。第二种选择是使用分类器，如逻辑回归（第 7.​9 节），并从语料库中训练分词器。给定一个字符输入队列，我们将分词表述为二元分类：当前字符是否是词的结尾？如果分类器预测是词尾，我们就插入一个换行符。
+到目前为止，我们使用通过正则表达式或 Python 显式定义和实现的规则进行分词。第二种选择是使用分类器，如逻辑回归（第 7.9 节），并从语料库中训练分词器。给定一个字符输入队列，我们将分词表述为二元分类：当前字符是否是词的结尾？如果分类器预测是词尾，我们就插入一个换行符。
 
-在训练分类器之前，我们需要一个语料库和标注来标记词边界。让我们以 OpenNLP 格式为例。Apache OpenNLP 库是一个用于自然语言处理的开源工具包。它具有基于分类器的分词器，并为其定义了标注格式（Apache OpenNLP Development Community 2012）。训练语料库由句子列表组成，每行一个句子，其中空格是明确的词边界。其他词边界用`<SPLIT>`标签标记，如以下两个句子：
+在训练分类器之前，我们需要一个语料库和标注来标记词边界。让我们以 OpenNLP 格式为例。Apache OpenNLP 库是一个用于自然语言处理的开源工具包。它具有基于分类器的分词器，并为其定义了标注格式（Apache OpenNLP Development Community 2012）。训练语料库由句子列表组成，每行一个句子，其中空格是明确的词边界。其他词边界用 `<SPLIT>` 标签标记，如以下两个句子：
 
 ```
 Pierre Vinken<SPLIT>, 61 years old<SPLIT>, will join the board as a nonexecutive director Nov. 29<SPLIT>.Mr. Vinken is chairman of Elsevier N.V.<SPLIT>, the Dutch publishing group<SPLIT>.
@@ -8109,29 +8672,24 @@ Pierre Vinken<SPLIT>, 61 years old<SPLIT>, will join the board as a nonexecutive
 
 请注意，在上面的示例中，句子长度过长，不适合本书的版面，因此我们插入了两个额外的换行符和前导空格以表示句子的延续。在语料库文件中，每个新行对应一个新句子。
 
-一旦有了标注，我们需要定义用于分类器的特征。我们已经在第 7.​1 节中使用了字母频率等形式的特征来分类文本的语言。对于分词，我们将遵循 Reynar（1998，第 69–70 页）的方法，他描述了一个由四个特征组成的简单特征集：
+一旦有了标注，我们需要定义用于分类器的特征。我们已经在第 7.1 节中使用了字母频率等形式的特征来分类文本的语言。对于分词，我们将遵循 Reynar（1998，第 69–70 页）的方法，他描述了一个由四个特征组成的简单特征集：
 
-*   当前字符，
+- 当前字符，
+- 由前一个字符和当前字符组成的字符对，
+- 下一个字符，
+- 由接下来两个字符组成的字符对。
 
-*   由前一个字符和当前字符组成的字符对，
+例如，表 9.2 显示了从上述句子中三个字符提取的特征：`Pierre Vinken` 中的第二个 `n`、`old` 中的 `d` 以及 `Nov.` 中的点号。分类器将根据这些特征创建一个模型，并区分两类：**词内**和**词尾**。
 
-*   下一个字符，
-
-*   由接下来两个字符组成的字符对。
-
-例如，表 9.2 显示了从上述句子中三个字符提取的特征：*Pierre Vinken*中的第二个*n*、*old*中的*d*以及*Nov.*中的点号。分类器将根据这些特征创建一个模型，并区分两类：**词内**和**词尾**。
-
-表 9.2
-
-从*Pierre Vinken*中的第二个*n*、*old*中的*d*以及*Nov.*中的点号提取的特征。需要学习的两个类别是**词内**和**词尾**
+表 9.2 从 `Pierre Vinken` 中的第二个 `n`、`old` 中的 `d` 以及 `Nov.` 中的点号提取的特征。需要学习的两个类别是**词内**和**词尾**
 
 | 上下文 | 当前字符 | 前一个字符对 | 下一个字符 | 下一个字符对 | 类别 | 操作 |
 | --- | --- | --- | --- | --- | --- | --- |
-| *Vinke**n***, | *n* | *en* | , | *,␣* | 词尾 | 换行 |
-| *ol**d***, | *d* | *ld* | , | *,␣* | 词尾 | 换行 |
-| *No**v***. | *v* | *ov* | . | .␣ | 词内 | 无操作 |
+| `Vinke**n**` | `n` | `en` | , | `,␣` | 词尾 | 换行 |
+| `ol**d**` | `d` | `ld` | , | `,␣` | 词尾 | 换行 |
+| `No**v**.` | `v` | `ov` | . | `.␣` | 词内 | 无操作 |
 
-在学习分类器之前，我们需要一个用`<SPLIT>`标签标注的语料库。我们可以通过手动分词大量文本来创建一个——这是一项繁琐的任务——或者从已分词的文本重建未分词的文本。例如，参见用于英语的 Penn Treebank（Marcus et al. 1993）或用于包括英语在内的 150 多种语言的 Universal Dependencies（Nivre et al. 2017）。
+在学习分类器之前，我们需要一个用 `<SPLIT>` 标签标注的语料库。我们可以通过手动分词大量文本来创建一个——这是一项繁琐的任务——或者从已分词的文本重建未分词的文本。例如，参见用于英语的 Penn Treebank（Marcus et al. 1993）或用于包括英语在内的 150 多种语言的 Universal Dependencies（Nivre et al. 2017）。
 
 我们通过读取所有字符并提取每个字符的四个特征及其类别，从语料库中提取训练数据集。然后我们训练分类器，例如使用逻辑回归，来创建一个模型。最后，给定一个未分词的文本，我们将分类器和模型应用于文本的每个字符，以决定它是在词内还是词尾。
 
@@ -8155,11 +8713,9 @@ Pierre Vinken<SPLIT>, 61 years old<SPLIT>, will join the board as a nonexecutive
 
 从识别句子边界的最简单规则开始，句号对应句点，Grefenstette 和 Tapanainen（1994）在一系列日益复杂的正则表达式上进行了分割实验。他们在 Brown 语料库（Francis and Kucera 1982）上进行了评估。
 
-Brown 语料库中约 7%的句子包含至少一个不是句点的句号。使用他们的第一条规则，Grefenstette 和 Tapanainen 能够正确识别 93.20%的句子。作为第二步，他们设计了表 9.3 中的正则表达式集来识别数字，并从句点列表中移除小数点。他们将正确分割的句子数量提高到 93.78%。
+Brown 语料库中约 7% 的句子包含至少一个不是句点的句号。使用他们的第一条规则，Grefenstette 和 Tapanainen 能够正确识别 93.20% 的句子。作为第二步，他们设计了表 9.3 中的正则表达式集来识别数字，并从句点列表中移除小数点。他们将正确分割的句子数量提高到 93.78%。
 
-表 9.3
-
-识别数字。根据 Grefenstette 和 Tapanainen（1994）
+表 9.3 识别数字。根据 Grefenstette 和 Tapanainen（1994）
 
 | 分数、日期 | `[0-9]+(\/[0-9]+)+` |
 | --- | --- |
@@ -8174,19 +8730,13 @@ Brown 语料库中约 7%的句子包含至少一个不是句点的句号。使�
 
 最后，Grefenstette 和 Tapanainen 添加了识别缩写的正则表达式。他们使用了三种类型的模式：
 
-*   单个大写字母后跟句点，如*A.*、*B.*、*C.*
-
-*   字母和句点的序列，如*U.S.*、*i.e.*、*m.p.h.*，
-
-*   大写字母后跟辅音序列，如*Mr.*、*St.*、*Ms.*
-
-
+- 单个大写字母后跟句点，如 `A.`、`B.`、`C.`
+- 字母和句点的序列，如 `U.S.`、`i.e.`、`m.p.h.`，
+- 大写字母后跟辅音序列，如 `Mr.`、`St.`、`Ms.`
 
 表 9.4 展示了相应的正则表达式，以及它们识别的缩写数量和引入的错误。结合用于识别十进制数的正则表达式，Grefenstette 和 Tapanainen 能够将正确的分词率提高到 97.66%。
 
-表 9.4
-
-用于识别缩写的正则表达式及其性能分析。*正确*列表示正确识别的实例数量，*错误*列表示正则表达式引入的错误数量，*句点*列表示缩写位于句末且句点同时作为句号的情况。数据来源于 Grefenstette 和 Tapanainen (1994)
+表 9.4 用于识别缩写的正则表达式及其性能分析。*正确*列表示正确识别的实例数量，*错误*列表示正则表达式引入的错误数量，*句点*列表示缩写位于句末且句点同时作为句号的情况。数据来源于 Grefenstette 和 Tapanainen (1994)
 
 | 正则表达式 | 正确 | 错误 | 句点 |
 | --- | --- | --- | --- |
@@ -8196,6 +8746,8 @@ Brown 语料库中约 7%的句子包含至少一个不是句点的句号。使�
 | 总计 | 3835 | 96 | 106 |
 
 ### 9.3.4 使用词典改进分词器
+
+
 
 Grefenstette 和 Tapanainen (1994)通过从语料库中自动构建缩写词典，进一步改进了他们的分词器。为了识别潜在的缩写，他们采用了以下思路：一个以句点结尾的单词，如果其后紧跟逗号、分号、问号或小写字母，则很可能是缩写。Grefenstette 和 Tapanainen (1994)将此思路应用于他们的语料库；然而，由于他们收集了许多并非缩写的单词，他们从列表中移除了所有在语料库其他地方出现时没有尾随句点的字符串。之后，他们达到了 98.35%的正确率。
 
@@ -8207,18 +8759,16 @@ Grefenstette 和 Tapanainen (1994)通过从语料库中自动构建缩写词典�
 
 实际上，我们需要收集一个数据集，并定义与句点相关联的特征。Reynar 和 Ratnaparkhi (1997)提出了一种方法，我们在此描述。他们使用宾夕法尼亚树库（Penn Treebank）（Marcus 等人 1993）作为语料库，从中提取所有由空格分隔且包含句点的字符串。他们使用了一组紧凑的八个特征：
 
-1.  句点左侧字符串中的字符（前缀）；
-2.  句点右侧的字符（后缀）；
-3.  字符串左侧的单词；
-4.  字符串右侧的单词；
-5.  前缀（或后缀）是否在缩写列表中；
-6.  左侧（或右侧）的单词是否在缩写列表中。
+1. 句点左侧字符串中的字符（前缀）；
+2. 句点右侧的字符（后缀）；
+3. 字符串左侧的单词；
+4. 字符串右侧的单词；
+5. 前缀（或后缀）是否在缩写列表中；
+6. 左侧（或右侧）的单词是否在缩写列表中。
 
 表 9.5 展示了第 9.2.4 节示例句子中*Nov.*和*29.*处句点的特征。前四个特征很容易提取。其余特征需要一个缩写列表。我们可以使用第 9.3.4 节描述的方法自动构建此列表。
 
-表 9.5
-
-从第 9.2.4 节示例句子中的*Nov.*和*29.*提取的特征。需要学习的两个类别是**句内**和**句末**
+**表 9.5** 从第 9.2.4 节示例句子中的*Nov.*和*29.*提取的特征。需要学习的两个类别是**句内**和**句末**
 
 | 上下文 | 前缀 | 后缀 | 前一个词 | 后一个词 | 前缀缩写 | 类别 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -8245,11 +8795,11 @@ Reynar 和 Ratnaparkhi (1997)使用逻辑回归来训练他们的分类模型，
 
 使用 Python 提取和统计词频非常直接且快速。我们可以通过以下算法获得它们：
 
-1.  对文本文件进行分词；
-2.  统计单词并将其存储在字典中；
-3.  可选地，按字母顺序或频率对单词进行排序。
+1. 对文本文件进行分词；
+2. 统计单词并将其存储在字典中；
+3. 可选地，按字母顺序或频率对单词进行排序。
 
-生成的程序类似于第 2.​6.​9 节的字母统计。让我们使用函数来实现不同的步骤。对于第一步，我们对文本应用分词器（第 9.2 节），并输出一个单词列表。然后，统计函数使用一个以单词为键、频率为值的字典。它扫描单词列表，并在单词出现时增加其频率。
+生成的程序类似于第 2.6.9 节的字母统计。让我们使用函数来实现不同的步骤。对于第一步，我们对文本应用分词器（第 9.2 节），并输出一个单词列表。然后，统计函数使用一个以单词为键、频率为值的字典。它扫描单词列表，并在单词出现时增加其频率。
 
 该程序读取一个文件，将字符转换为小写，调用分词器和计数器。它使用`sorted(dict.keys())`按字母顺序对单词进行排序，并打印它们及其频率。完整的程序如下：
 
@@ -8281,11 +8831,9 @@ if __name__ == '__main__':
 python count.py < file.txt
 ```
 
-如果我们想按频率对单词排序，我们在第 2.​6.​9 节中看到，必须在`sorted()`中将`key`参数赋值为`word_freqs.get`。我们还将`reverse`参数设置为`True`。
+如果我们想按频率对单词排序，我们在第 2.6.9 节中看到，必须在`sorted()`中将`key`参数赋值为`word_freqs.get`。我们还将`reverse`参数设置为`True`。
 
-
-
-sorted(`word_freqs.keys()`, `key=word_freqs.get`, `reverse=True`)
+`sorted(word_freqs.keys(), key=word_freqs.get, reverse=True)`
 
 我们的程序现在准备就绪，可以将其应用于语料库。让我们用荷马的*《伊利亚特》*来试试，其中塞缪尔·巴特勒翻译的英文版本可在网址 [`classics.mit.edu/Homer/iliad.mb.txt`](https://classics.mit.edu/Homer/iliad.mb.txt) 获取。我们使用以下语句下载文件：
 
@@ -8364,41 +8912,41 @@ False
 
 本特利收到了两个解决方案：一个来自唐纳德·克努特，这位著名的 TeX 发明者；另一个来自道格·麦克罗伊，Unix 管道的开发者，以评论的形式提出。克努特发送了一个 8 页的程序，而麦克罗伊提出了一个引人注目的六行 Unix shell 脚本。^(³³) 我们在此重现它（稍作修改）：
 
-1.  `tr -cs 'A-Za-z' '\n' <input_file |`
+1. `tr -cs 'A-Za-z' '\n' <input_file |`
 
-    将 `input_file` 中的文本分词，每行一个单词。这个转写命令是六个命令中最复杂的。
+   将 `input_file` 中的文本分词，每行一个单词。这个转写命令是六个命令中最复杂的。
 
-    (a) `tr` 有两个参数 `search_list` 和 `replacement_list`。它将 `search_list` 中所有字符的出现替换为 `replacement_list` 中对应的字符：`search_list` 中的第一个字符被 `replacement_list` 中的第一个字符替换，依此类推。例如，指令 `tr 'ABC' 'abc'` 将 *A*、*B* 和 *C* 的出现分别替换为 *a*、*b* 和 *c*。
+   (a) `tr` 有两个参数 `search_list` 和 `replacement_list`。它将 `search_list` 中所有字符的出现替换为 `replacement_list` 中对应的字符：`search_list` 中的第一个字符被 `replacement_list` 中的第一个字符替换，依此类推。例如，指令 `tr 'ABC' 'abc'` 将 *A*、*B* 和 *C* 的出现分别替换为 *a*、*b* 和 *c*。
 
-    (b) `tr` 有一些选项：
+   (b) `tr` 有一些选项：
 
-    *   `-d` 删除搜索列表中在替换列表中没有对应字符的任何字符；
-    *   `-c` 转写属于搜索列表补集的字符。在对搜索列表取补后，如果替换列表长度不同，则重复替换列表的最后一个字符以使长度相等；
-    *   `-s` 将转写为相同字符的字符序列压缩（挤压、压扁）为单个实例。
+   * `-d` 删除搜索列表中在替换列表中没有对应字符的任何字符；
+   * `-c` 转写属于搜索列表补集的字符。在对搜索列表取补后，如果替换列表长度不同，则重复替换列表的最后一个字符以使长度相等；
+   * `-s` 将转写为相同字符的字符序列压缩（挤压、压扁）为单个实例。
 
-    命令 `tr -d 'AEIOUaeiou'` 删除所有元音字母，而 `tr -cs 'A-Za-z' '\n'` 将所有非字母字符替换为换行符。连续的转写换行符序列被缩减为单个换行符。
+   命令 `tr -d 'AEIOUaeiou'` 删除所有元音字母，而 `tr -cs 'A-Za-z' '\n'` 将所有非字母字符替换为换行符。连续的转写换行符序列被缩减为单个换行符。
 
-    `tr` 的输出被传递给下一个命令。
+   `tr` 的输出被传递给下一个命令。
 
-2.  `tr 'A-Z' 'a-z' |`
+2. `tr 'A-Z' 'a-z' |`
 
-    将大写字符转写为小写字母，并将输出传递给下一个命令。
+   将大写字符转写为小写字母，并将输出传递给下一个命令。
 
-3.  `sort |`
+3. `sort |`
 
-    对单词进行排序。相同的单词将被分组在相邻的行中。
+   对单词进行排序。相同的单词将被分组在相邻的行中。
 
-4.  `uniq -c |`
+4. `uniq -c |`
 
-    删除重复的行。相邻的相同行将被替换为单行。输出中的每个唯一行前面都会加上它在输入文件中的重复次数（`-c`）。
+   删除重复的行。相邻的相同行将被替换为单行。输出中的每个唯一行前面都会加上它在输入文件中的重复次数（`-c`）。
 
-5.  `sort -rn |`
+5. `sort -rn |`
 
-    按逆序（`-r`）数值（`-n`）排序。最频繁的单词将排在最前面。
+   按逆序（`-r`）数值（`-n`）排序。最频繁的单词将排在最前面。
 
-6.  `head -5`
+6. `head -5`
 
-    打印文件的前五行（五个最频繁的单词）。
+   打印文件的前五行（五个最频繁的单词）。
 
 前两个 `tr` 命令没有考虑可能的重音字符。要纠正这一点，我们只需修改字符列表并包含重音符号。尽管如此，我们可以将该脚本直接应用于英文文本。在小说《一九八四》（奥威尔 1949）上，输出是：
 
@@ -8422,7 +8970,7 @@ False
 
 D1: Chrysler plans new investments in Latin America.
 
-表 9.6 一个倒排索引。字典中的每个单词都链接到一个倒排列表，该列表给出了集合中所有包含该单词的文档及其在文档中的位置。这里，位置是单词在文档中的索引。在示例中，一个单词在文档中最多出现一次。这可以很容易地推广到多次出现的情况
+**表 9.6** 一个倒排索引。字典中的每个单词都链接到一个倒排列表，该列表给出了集合中所有包含该单词的文档及其在文档中的位置。这里，位置是单词在文档中的索引。在示例中，一个单词在文档中最多出现一次。这可以很容易地推广到多次出现的情况
 
 | 单词 | 倒排列表 |
 | --- | --- |
@@ -8441,8 +8989,6 @@ D2: Chrysler plans major investments in Mexico.
 倒排索引非常像一本书的索引，只不过它考虑了所有单词。当用户请求一个特定的单词时，搜索系统会返回包含该单词的页面。更完整的描述请参见 Baeza-Yates 和 Ribeiro-Neto（2011）以及 Manning 等人（2008）。
 
 ### 9.5.2 在 Python 中构建倒排索引
-
-
 
 为了表示倒排索引，我们将使用一个字典，其中集合中的单词作为键，对应的倒排列表作为值。此外，我们将在倒排列表中补充单词在每个文档中的位置信息。我们还将把倒排列表表示为字典，其中键是文档标识符，值是位置列表：
 
@@ -8514,7 +9060,9 @@ for file in corpus_files:
             master_index[word][file] = idx[word]
 ```
 
-运行此程序会生成一个主索引，通过它我们可以找到一个单词（例如 *vendor*）在包含它的文档中的所有位置：
+运行此程序会生成一个主索引，通过它我们可以找到一个单词（例如 *vendor*）在包含它的文档中的所有位置。
+
+
 
 ```python
 >>> master_index['vendor']
@@ -8527,9 +9075,9 @@ for file in corpus_files:
 
 ### 9.5.3 将文档表示为向量
 
-一旦完成索引，搜索引擎就会使用统计或流行度模型来比较、分类和排序文档。向量空间模型（Salton 1988）是实现此目的的一种广泛使用的表示方法。其思想是将文档表示在一个以单词为轴的向量空间中。因此，文档就是单词空间中的向量。由于单词顺序在表示中不起作用，它通常被称为 *词袋模型*。
+一旦完成索引，搜索引擎就会使用统计或流行度模型来比较、分类和排序文档。向量空间模型（Salton 1988）是实现此目的的一种广泛使用的表示方法。其思想是将文档表示在一个以单词为轴的向量空间中。因此，文档就是单词空间中的向量。由于单词顺序在表示中不起作用，它通常被称为*词袋模型*。
 
-让我们首先假设文档坐标是每个单词的出现次数。一个文档 *D* 可以表示为：
+让我们首先假设文档坐标是每个单词的出现次数。一个文档*D*可以表示为：
 
 $$\displaystyle \begin{aligned} \mathbf{d} = (C(w_1), C(w_2), C(w_3), ..., C(w_n)). \end{aligned}$$
 
@@ -8555,7 +9103,7 @@ $$\displaystyle \begin{aligned} \mathbf{d} = (C(w_1), C(w_2), C(w_3), ..., C(w_n
 | … |   |   |   |   |   |
 | $$D_n$$ | $$C(w_1, D_n)$$ | $$C(w_2, D_n)$$ | $$C(w_3, D_n)$$ | … | $$C(w_m, D_n)$$ |
 
-使用向量空间模型，我们可以通过两个文档 *D* 和 *Q* 在向量空间中形成的夹角来衡量它们之间的相似度。在实践中，计算表示 *Q* 的向量 $$\mathbf {q}$$ 和表示 *D* 的向量 $$\mathbf {d}$$ 之间夹角的余弦值更为容易，其定义为：
+使用向量空间模型，我们可以通过两个文档*D*和*Q*在向量空间中形成的夹角来衡量它们之间的相似度。在实践中，计算表示*Q*的向量 $$\mathbf {q}$$ 和表示*D*的向量 $$\mathbf {d}$$ 之间夹角的余弦值更为容易，其定义为：
 
 $$\displaystyle \begin{aligned} \cos (\mathbf{q},\mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{||\mathbf{q} || \cdot ||\mathbf{d} ||} = \frac{\sum_{i = 1}^n {q_i d_i } }{\sqrt {\sum_{i = 1}^n {q_i² } } \sqrt {\sum_{i = 1}^n {d_i²}}}. \end{aligned}$$
 
@@ -8563,9 +9111,7 @@ $$\displaystyle \begin{aligned} \cos (\mathbf{q},\mathbf{d}) = \frac{\mathbf{q} 
 
 ### 9.5.4 向量坐标
 
-事实上，大多数情况下，用作向量坐标的粗略词频计数会被一个更精细的术语所取代：词频乘以逆文档频率，通常称为 *tf–idf* 或 $$\mathit {tf}\times \mathit {idf}$$（Salton 1988）。为了了解其工作原理，让我们以短语 *internet in Somalia* 为例。
-
-
+事实上，大多数情况下，用作向量坐标的粗略词频计数会被一个更精细的术语所取代：词频乘以逆文档频率，通常称为*tf–idf*或 $$\mathit {tf}\times \mathit {idf}$$（Salton 1988）。为了了解其工作原理，让我们以短语*internet in Somalia*为例。
 
 一篇包含许多*互联网*词汇的文档，可能比只包含一个该词的文档更具相关性。文档*j*中词项*i*的频率反映了这一点。这是一种“质量”相关性。对于每个向量，词项频率`tf_{i, j}`通常通过文档中所有词项频率之和进行归一化，并定义为：
 
@@ -8606,9 +9152,13 @@ $$\displaystyle \begin{aligned} \cos (\mathbf{q},\mathbf{d}) = \frac{\mathbf{q} 
 路透社新闻文章语料库提供了另一个文本集合的例子，它也作为分类算法的标准化基准（Lewis 等人 2004）。该语料库包含 80 万篇英文经济新闻稿和约 50 万篇其他 13 种语言的新闻稿，其中每篇新闻稿都由人工标注一个或多个主题，这些主题选自 103 个预定义类别，例如：
 
 C11：战略/计划，
+
 C12：法律/司法，
+
 C13：监管/政策，
+
 C14：股票上市
+
 等等。
 
 ### 9.6.2 使用 Scikit-Learn 构建分类器
@@ -8635,13 +9185,14 @@ Book I\n\nTHE GODS IN COUNCIL--MINERVA'S VISIT TO ITHACA--THE
 
 在我们训练模型之前，我们使用 scikit-learn 中的`train_test_split()`函数将语料库分为训练集和测试集。由于语料库较小，我们将测试集的大小设置为 20%：
 
-
-
+```python
 from sklearn.model_selection import train_test_split
+
 X_train, X_test, y_train, y_test = train_test_split(
     homer_corpus,
     homer_titles,
     test_size=0.20)
+```
 
 `homer_corpus`列表包含字符串。我们需要将它们转换为数值表示。为此，我们应用两种转换来生成文档的词袋表示，两者都使用 scikit-learn 函数。第一种`CountVectorizer()`生成词频向量，第二种`TfidfTransformer()`生成 tf-idf 参数：
 
@@ -8690,8 +9241,8 @@ accuracy_score(y_test, y_test_hat)
 
 分词和句子分割是自然语言处理中非常频繁的操作。尽管至关重要，但它们仅被视为技术细节，并未引起太多科学兴趣。尽管如此，有几个工具包提供了执行分词和句子检测的功能：
 
-1.  自然语言工具包（NLTK）^(³⁵)和 spaCy^(³⁶)是 Python 中流行的开源库。它们提供了一组分词器、分割器以及文档分类器；
-2.  Apache OpenNLP^(³⁷)是一个完整的 Java 自然语言处理模块套件，还包括，*除其他外*，句子检测器、分词器和文档分类器。
+1. 自然语言工具包（NLTK）^(³⁵)和 spaCy^(³⁶)是 Python 中流行的开源库。它们提供了一组分词器、分割器以及文档分类器；
+2. Apache OpenNLP^(³⁷)是一个完整的 Java 自然语言处理模块套件，还包括，*除其他外*，句子检测器、分词器和文档分类器。
 
 由于每种语言的特殊性，开发基于规则的多语言分词器很困难。统计或机器学习方法不需要专家知识，只需要分词语料库。Shao 等人（2018）创建了这样一个基于机器学习的分词器，作者在通用依赖语料库上进行了训练。
 
@@ -8709,11 +9260,7 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 > 由此我们发现，一个事件连续发生任意次数后，它下一次发生的概率等于该次数加一，除以该次数加二。例如，假设历史最早时期为五千年，即 1826213 天，而太阳在此期间每 24 小时周期内持续升起，那么有 1826214 比 1 的赔率认为它明天还会升起。
 
-> 
-
 > Pierre-Simon Laplace. *Essai philosophique sur les probabilités*. 1840.
-
-> 
 
 > 解释见第 10.4.2 节。
 
@@ -8735,40 +9282,37 @@ Jelinek（1990）用以下句子举例说明了语料库统计和三元组：
 
 
 
-
 选自一个包含 9000 万词的 IBM 办公信函语料库。表 10.1 展示了该句子中的每个词、它在语料库中的排名，以及根据三元组、二元组和一元组概率的线性组合，排名在其之前的其他词。在该语料库中，`We`是作为句子开头的第九个最可能的词。更可能的词是`The`、`This`等。在`We`之后，`need`是第七个最可能的词。更可能的二元组是`We are`、`We will`、`We the`、`We would`……。已知写下了`We need`这两个词，`to`是紧随其后最可能出现的词。同样，`the`是`all of`之后最可能出现的词。
 
-表 10.1
-
-使用三元组对词进行排序和生成。改编自 Jelinek (1990)
+**表 10.1** 使用三元组对词进行排序和生成。改编自 Jelinek (1990)
 
 | 词 | 排名 | 更可能的替代词 |
 | --- | --- | --- |
 | `We` | 9 | `The This One Two A Three Please In` |
 | `need` | 7 | `are will the would also do` |
-| `to` | 1 |   |
+| `to` | 1 |  |
 | `resolve` | 85 | `have know do…` |
 | `all` | 9 | `the this these problems…` |
 | `of` | 2 | `the` |
-| `the` | 1 |   |
+| `the` | 1 |  |
 | `important` | 657 | `document question first…` |
 | `issues` | 14 | `thing point to…` |
 | `within` | 74 | `to of and in that…` |
-| `the` | 1 |   |
+| `the` | 1 |  |
 | `next` | 2 | `company` |
 | `two` | 5 | `page exhibit meeting day` |
 | `days` | 5 | `weeks years pages months` |
 
 ### 10.2.1 使用 Python 计算二元组
 
-我们计算二元组的方式与计算一元组相同。唯一的区别是我们使用相邻词对而不是单个词。我们使用切片表示法`words[i:i+2]`来提取这些词对`($w_i$, $w_{i+1}$)`，该表示法生成一个包含两个字符串的列表。与一元组一样，我们将二元组用作字典的键，将其频率用作值。我们需要确保为此使用了正确的数据类型。Python 字典只接受不可变结构作为键（参见第 2.​6.​7 节），因此我们将二元组转换为元组。我们使用列表推导式创建二元组列表：
+我们计算二元组的方式与计算一元组相同。唯一的区别是我们使用相邻词对而不是单个词。我们使用切片表示法`words[i:i+2]`来提取这些词对（`$w_i$`，`$w_{i+1}$`），该表示法生成一个包含两个字符串的列表。与一元组一样，我们将二元组用作字典的键，将其频率用作值。我们需要确保为此使用了正确的数据类型。Python 字典只接受不可变结构作为键（参见第 2.6.7 节），因此我们将二元组转换为元组。我们使用列表推导式创建二元组列表：
 
 ```python
 bigrams = [tuple(words[idx:idx + 2])
            for idx in range(len(words) - 1)]
 ```
 
-程序的其余部分与第 9.​4.​2 节中用于一元组的程序几乎相同。作为输入，我们使用相同的词列表和`Counter`来计算列表中的项目：
+程序的其余部分与第 9.4.2 节中用于一元组的程序几乎相同。作为输入，我们使用相同的词列表和`Counter`来计算列表中的项目：
 
 ```python
 words = tokenize(text.lower())
@@ -8784,14 +9328,14 @@ bigram_freqs = Counter(bigrams)
 [(('of', 'the'), 1239), (('son', 'of'), 825), (('to', 'the'), 582), (('and', 'the'), 518), (('in', 'the'), 500)]
 ```
 
-二元组计数可以很容易地通过以下语句推广到*n*-元组：
+二元组计数可以很容易地通过以下语句推广到 *n*-元组：
 
 ```python
 ngrams = [tuple(words[idx:idx + n])
           for idx in range(len(words) - n + 1)]
 ```
 
-设置$n = 3$，我们可以通过以下方式从*《伊利亚特》*中获得出现频率最高的五个三元组：
+设置 `n = 3`，我们可以通过以下方式从*《伊利亚特》*中获得出现频率最高的五个三元组：
 
 ```python
 >>> Counter(ngrams).most_common(5)
@@ -8800,18 +9344,21 @@ ngrams = [tuple(words[idx:idx + n])
 
 ### 10.2.2 使用 Unix 计算二元组
 
-使用第 9.​4.​4 节中的 Unix 工具，也可以轻松地将计数从一元组扩展到二元组。我们首先需要创建一个文件，其中每行包含一个二元组：索引为*i*和$i + 1$的词在同一行，用空格分隔。我们使用 Unix 命令：
+使用第 9.4.4 节中的 Unix 工具，也可以轻松地将计数从一元组扩展到二元组。我们首先需要创建一个文件，其中每行包含一个二元组：索引为 `i` 和 `i + 1` 的词在同一行，用空格分隔。我们使用 Unix 命令：
 
-1.  `tr -cs 'A-Za-z' '\n' < input_file > token_file`
-    对输入进行分词，并创建一个包含一元组的文件。
+1. `tr -cs 'A-Za-z' '\n' < input_file > token_file`
 
-2.  `tail +2 < token_file > next_token_file`
-    创建第二个一元组文件，从第一个分词文件的第二个词开始（+2）。
+   对输入进行分词，并创建一个包含一元组的文件。
 
-3.  `paste token_file next_token_file > bigrams`
-    成对合并行（分词）。二元组文件的每一行包含索引为*i*和$i + 1$的词，用制表符分隔。
+2. `tail +2 < token_file > next_token_file`
 
-4.  然后我们像之前的脚本一样计算二元组。
+   创建第二个一元组文件，从第一个分词文件的第二个词开始（+2）。
+
+3. `paste token_file next_token_file > bigrams`
+
+   成对合并行（分词）。二元组文件的每一行包含索引为 `i` 和 `i + 1` 的词，用制表符分隔。
+
+4. 然后我们像之前的脚本一样计算二元组。
 
 ## 10.3 词序列的概率模型
 
@@ -8819,16 +9366,13 @@ ngrams = [tuple(words[idx:idx + n])
 
 我们在表 10.1 中观察到，某些词序列比其他序列更可能出现。使用统计模型，我们可以量化这些观察结果。该模型将使我们能够为词序列分配概率，并预测序列之后的下一个词。
 
-设$S = w_1, w_2, \ldots , w_i, \ldots , w_n$为一个词序列。给定一个训练语料库，该序列概率$P(S)$的一个直观估计是字符串$w_1, w_2, \ldots , w_i, \ldots , w_n$在语料库中的相对频率。这个估计被称为*最大似然估计*（MLE）：
+设 `S = w_1, w_2, ..., w_i, ..., w_n` 为一个词序列。给定一个训练语料库，该序列概率 `P(S)` 的一个直观估计是字符串 `w_1, w_2, ..., w_i, ..., w_n` 在语料库中的相对频率。这个估计被称为*最大似然估计*（MLE）：
 
-$$
-\displaystyle \begin{aligned} P_{\text{MLE}} (S) = \frac{C(w_1, \ldots, w_n)}{N}, \end{aligned}
-$$
+```
+P_MLE(S) = C(w_1, ..., w_n) / N
+```
 
-其中$C(w_1, \ldots , w_n )$是字符串$w_1, w_2, \ldots , w_i, \ldots , w_n$在语料库中的频率或计数，*N*是长度为*n*的字符串的总数。
-
-
-
+其中 `C(w_1, ..., w_n)` 是字符串 `w_1, w_2, ..., w_i, ..., w_n` 在语料库中的频率或计数，`N` 是长度为 `n` 的字符串的总数。
 
 然而，大多数情况下，我们无法获得这个估计值。即使语料库达到数十亿词，其规模也是有限的，我们不太可能总是找到我们正在搜索的精确序列。我们可以尝试简化计算，并使用链式法则进一步分解 `P(S)`：
 
@@ -8870,7 +9414,7 @@ P(S) ≈ P(It) × P(was | It) × P(a | It, was) × P(bright | was, a) × ...
 P(S) ≈ P(w_1) ∏_{i=2}^n P(w_i | w_{i-1})
 ```
 
-其估计值为
+其估计值为：
 
 ```
 P_MLE(w_i | w_{i-1}) = C(w_{i-1}, w_i) / ∑_w C(w_{i-1}, w) = C(w_{i-1}, w_i) / C(w_{i-1})
@@ -8927,11 +9471,9 @@ NLL(P(S)) ≈ -log P(w_1) - ∑_{i=2}^n log P(w_i | w_{i-1})
 
 处理 OOV 词主要有两种类型的方法：
 
+* 第一种方法假设一个**封闭词表**。训练集和测试集中的所有词语都是预先已知的。根据语言模型设置的不同，词表外的任何词语要么会被丢弃，要么会导致错误。这种方法用于某些应用中，例如设备的语音控制。
 
-
-*   第一种方法假设一个**封闭词表**。训练集和测试集中的所有词语都是预先已知的。根据语言模型设置的不同，词表外的任何词语要么会被丢弃，要么会导致错误。这种方法用于某些应用中，例如设备的语音控制。
-
-*   **开放词表**则为新词的出现做了准备，使用一个特定符号`<UNK>`，称为未知词元。所有词表外（OOV）的词语在训练集和测试集中都被映射到`<UNK>`。
+* **开放词表**则为新词的出现做了准备，使用一个特定符号`<UNK>`，称为未知词元。所有词表外（OOV）的词语在训练集和测试集中都被映射到`<UNK>`。
 
 词表本身可以来自外部词典，也可以直接从训练集中提取。在这种情况下，通常会排除罕见词，特别是那些只出现一次的词——即*一次词*。然后，词表将由语料库中最常见的词型组成，例如，最频繁的 20,000 个词型。其他未见过或频率低于某个截止值（1、2 或最多 5）的词将被映射到`<UNK>`。
 
@@ -8945,9 +9487,7 @@ NLL(P(S)) ≈ -log P(w_1) - ∑_{i=2}^n log P(w_i | w_{i-1})
 
 训练语料库有 115,212 个词；8,635 个词型，其中包括 3,928 个一次词；以及 49,524 个二元语法，其中 37,365 个二元语法的频率为 1。表 10.2 显示了测试句子中单词的一元语法和二元语法频率。
 
-表 10.2
-
-一元语法和二元语法的频率。我们在词计数中排除了`<s>`符号
+**表 10.2** 一元语法和二元语法的频率。我们在词计数中排除了`<s>`符号
 
 ![](img/116925_3_En_10_Figaaa_HTML.png)
 
@@ -8955,55 +9495,58 @@ NLL(P(S)) ≈ -log P(w_1) - ∑_{i=2}^n log P(w_i | w_{i-1})
 
 句子中的所有单词都在训练语料库中出现过，我们可以使用一元语法相对频率来计算其概率估计：
 
-$$
-\displaystyle \begin{aligned} {\begin{array}{lll} {P(S)} & \approx & {P(a)\times P(good)\times \ldots\times P(way)\times P(\mathtt{\!\textless /s\!\textgreater })}, \\ & \approx & {3.67\times 10^{-48}}. \\ \end{array} } \end{aligned}
-$$
+```
+P(S) ≈ P(a) × P(good) × ... × P(way) × P(</s>)
+     ≈ 3.67 × 10^{-48}
+```
 
-由于$P(\mathtt {\!\textless s\!\textgreater })$是一个常数，无论我们使用一元语法还是二元语法，它都会以相同的因子缩放所有句子，因此我们在计算$P(S)$时将其排除。
+由于 `P(<s>)` 是一个常数，无论我们使用一元语法还是二元语法，它都会以相同的因子缩放所有句子，因此我们在计算 `P(S)` 时将其排除。
 
 二元语法估计定义为：
 
-$$
-\displaystyle \begin{aligned} {\begin{array}{lll} {P(S)} & \approx & {P(a\vert \mathtt{\!\textless s\!\textgreater })\times P(good\vert a)\times \ldots\times P(way\vert this)\times P(\mathtt{\!\textless /s\!\textgreater } \vert way)}. \\ \end{array} } \end{aligned}
-$$
+```
+P(S) ≈ P(a | <s>) × P(good | a) × ... × P(way | this) × P(</s> | way)
+```
 
 其概率为零。这是由于**数据稀疏**：语料库不够大，无法用现实的估计覆盖所有二元语法。我们将在下一节中看到如何处理它们。
 
-## 10.4 平滑*N*元语法概率
+## 10.4 平滑 *N* 元语法概率
 
 ### 10.4.1 数据稀疏
 
-使用最大似然估计的方法有一个明显的缺点，因为训练语料库的大小不可避免地有限。给定一个包含 20,000 个词型的词表，潜在的二元语法数量是$20{,}000² = 400{,}000{,}000$，而三元语法则达到了天文数字$20{,}000³ = 8{,}000{,}000{,}000{,}000$。目前还没有任何语料库的规模能够覆盖相应的词语组合。
+使用最大似然估计的方法有一个明显的缺点，因为训练语料库的大小不可避免地有限。给定一个包含 20,000 个词型的词表，潜在的二元语法数量是 `20,000² = 400,000,000`，而三元语法则达到了天文数字 `20,000³ = 8,000,000,000,000`。目前还没有任何语料库的规模能够覆盖相应的词语组合。
 
-在潜在的*n*元语法集合中，有些几乎不可能出现，除非是机器生成的随机序列；另一些则只是在语料库中未被观察到。这种现象被称为**数据稀疏**，而最大似然估计器没有提供如何估计其概率的线索。
+在潜在的 *n* 元语法集合中，有些几乎不可能出现，除非是机器生成的随机序列；另一些则只是在语料库中未被观察到。这种现象被称为**数据稀疏**，而最大似然估计器没有提供如何估计其概率的线索。
 
-在本节中，我们介绍**平滑**技术来估计未见过的*n*元语法的概率。由于给定长度的所有*n*元语法的概率之和为 1，平滑技术也必须重新分配已观察到的*n*元语法的概率。平滑将一部分概率质量分配给未见过的*n*元语法，作为交换，它从其他*n*元语法中转移或**折扣**了这部分概率。
+在本节中，我们介绍**平滑**技术来估计未见过的 *n* 元语法的概率。由于给定长度的所有 *n* 元语法的概率之和为 1，平滑技术也必须重新分配已观察到的 *n* 元语法的概率。平滑将一部分概率质量分配给未见过的 *n* 元语法，作为交换，它从其他 *n* 元语法中转移或**折扣**了这部分概率。
 
 ### 10.4.2 拉普拉斯法则
 
 拉普拉斯法则（Laplace 1820, p. 17）可能是已发表的处理数据稀疏问题的最古老方法。它仅仅是在所有计数上加一。因此，一些作者也称其为加一法。
 
+
+
 拉普拉斯想估计太阳明天升起的概率，他设想了这个法则：他将两个事件计数（升起和不升起）任意设为一，并用相应的观察结果来增加它们。从时间开始，人类每天都看到太阳升起。拉普拉斯从他所认为的最古老的历史时期推导出这个事件的频率：5000 年或 1,826,213 天。由于没有人观察到太阳不升起，他得出太阳明天升起的机会是 1,826,214 比 1。
 
-拉普拉斯法则指出，未见过的*n*元语法的频率等于 1，二元语法概率的一般估计为：
+拉普拉斯法则指出，未见过的`n`元语法的频率等于 1，二元语法概率的一般估计为：
 
-$$
+```
 \displaystyle \begin{aligned} P_{\text{Laplace}} (w_{i} \vert w_{i-1} ) = \frac{C(w_{i-1} ,w_{i} ) + 1}{\sum_w {(C(w_{i-1}, w) + 1)} } = \frac{C(w_{i-1}, w_{i} ) + 1}{C(w_{i-1}) + |V|}, \end{aligned}
-$$
+```
 
-其中$|V|$是词表的基数，即词型的数量。分母的修正对于使概率之和等于 1 是必要的。
+其中`|V|`是词表的基数，即词型的数量。分母的修正对于使概率之和等于 1 是必要的。
 
 使用拉普拉斯法则，我们可以使用二元语法来计算句子概率（表 10.3）：
 
-$$
+```
 \displaystyle \begin{aligned} {\begin{array}{lll} {P_{\text{Laplace}}(S)} & \approx & {P(a\vert \mathtt{\!\textless s\!\textgreater } )\times P(good\vert a)\times \ldots\times P( \mathtt{\!\textless /s\!\textgreater } \vert way)}, \\ & \approx & {4.62\times 10^{-57}}. \\ \end{array} } \end{aligned}
-$$
+```
 
 表 10.3
 
 使用拉普拉斯法则的二元语法频率
 
-| $w_{i-1} ,w_{i}$ | $C(w_{i-1} ,w_{i} ) + 1$ | $C(w_{i-1} ) + |V|$ | $P_{\text{Lap}} (w_{i} \vert w_{i-1})$ |
+| `w_{i-1} ,w_{i}` | `C(w_{i-1} ,w_{i} ) + 1` | `C(w_{i-1} ) + |V|` | `P_{\text{Lap}} (w_{i} \vert w_{i-1})` |
 | --- | --- | --- | --- |
 | `<s>a` | 133 + 1 | 7072 + 8635 | 0.0085 |
 | `a good` | 14 + 1 | 2482 + 8635 | 0.0013 |
@@ -9014,8 +9557,6 @@ $$
 | `literature of` | 3 + 1 | 7 + 8635 | 0.00046 |
 | `of the` | 742 + 1 | 3310 + 8635 | 0.062 |
 | `the past` | 70 + 1 | 6248 + 8635 | 0.0048 |
-
-
 
 ### 10.4.3 古德-图灵估计
 
@@ -9028,13 +9569,13 @@ $$
 | *转换在* | 0 + 1 | 1 + 8635 | 0.00012 |
 | *在这个* | 14 + 1 | 1759 + 8635 | 0.0014 |
 | *这个方式* | 3 + 1 | 264 + 8635 | 0.00045 |
-| *方式*</s> | 18 + 1 | 122 + 8635 | 0.0022 |
+| *方式*`</s>` | 18 + 1 | 122 + 8635 | 0.0022 |
 
-拉普拉斯方法易于理解和实现。然而，它有一个明显的缺点：它将大量的概率质量转移给了未见过的 *n*-gram，并赋予了它们相当大的重要性。不太可能出现的二元组 *the of* 的频率将变为 1，是更常见的 *this way* 的四分之一。
+拉普拉斯方法易于理解和实现。然而，它有一个明显的缺点：它将大量的概率质量转移给了未见过的`n`-gram，并赋予了它们相当大的重要性。不太可能出现的二元组 *the of* 的频率将变为 1，是更常见的 *this way* 的四分之一。
 
-**折扣**值是平滑后的频率与其在语料库中实际计数之间的比率。二元组 *this way* 被折扣了 `0.011/0.00045 = 24.4`，以便为未见过的二元组腾出空间。这是不现实的，显示了该方法的主要缺点。对于这个小语料库，应用于二元组的拉普拉斯规则产生的结果与我们期望的相反。它并没有比基于一元组的句子概率有所提高。这意味着二元组语言模型比单词在句子中随机出现还要差。
+**折扣**值是平滑后的频率与其在语料库中实际计数之间的比率。二元组 *this way* 被折扣了`0.011/0.00045 = 24.4`，以便为未见过的二元组腾出空间。这是不现实的，显示了该方法的主要缺点。对于这个小语料库，应用于二元组的拉普拉斯规则产生的结果与我们期望的相反。它并没有比基于一元组的句子概率有所提高。这意味着二元组语言模型比单词在句子中随机出现还要差。
 
-如果加 1 太多，为什么不试试更少的值，比如 0.5？这就是利德斯通规则的思想。这个值记为 `λ`。新的公式变为：
+如果加 1 太多，为什么不试试更少的值，比如 0.5？这就是利德斯通规则的思想。这个值记为`λ`。新的公式变为：
 
 ```
 P_{\text{Lidstone}} (w_{i} \vert w_{i-1}) = \frac{C(w_{i-1}, w_{i}) + \lambda}{C(w_{i-1} ) + \lambda |V|}
@@ -9042,31 +9583,31 @@ P_{\text{Lidstone}} (w_{i} \vert w_{i-1}) = \frac{C(w_{i-1}, w_{i}) + \lambda}{C
 
 然而，这并没有带来太大的改进。
 
-古德-图灵估计（Good 1953）是最有效的平滑方法之一。与拉普拉斯规则类似，它通过折扣来重新估计语料库中观察到的 *n*-gram 的计数，并将削减的概率质量转移给未见过的二元组。然而，折扣因子是可变的，取决于 *n*-gram 在语料库中出现的次数。对于出现一次的 *n*-gram 会有一个特定的折扣值，对于出现两次的二元组有另一个值，对于出现三次的有第三个值，依此类推。
+古德-图灵估计（Good 1953）是最有效的平滑方法之一。与拉普拉斯规则类似，它通过折扣来重新估计语料库中观察到的`n`-gram 的计数，并将削减的概率质量转移给未见过的二元组。然而，折扣因子是可变的，取决于`n`-gram 在语料库中出现的次数。对于出现一次的`n`-gram 会有一个特定的折扣值，对于出现两次的二元组有另一个值，对于出现三次的有第三个值，依此类推。
 
-让我们用 `N_c` 表示在语料库中恰好出现 *c* 次的 *n*-gram 的数量。`N_0` 是未见过的 *n*-gram 的数量，`N_1` 是出现一次的 *n*-gram 的数量，`N_2` 是出现两次的 *n*-gram 的数量，等等。如果我们考虑二元组，`N_0` 的值是 `|V|²` 减去我们见过的所有二元组。
+让我们用`N_c`表示在语料库中恰好出现`c`次的`n`-gram 的数量。`N_0`是未见过的`n`-gram 的数量，`N_1`是出现一次的`n`-gram 的数量，`N_2`是出现两次的`n`-gram 的数量，等等。如果我们考虑二元组，`N_0`的值是`|V|²`减去我们见过的所有二元组。
 
-古德-图灵方法使用以下公式重新估计出现 *c* 次的 *n*-gram 的频率：
+古德-图灵方法使用以下公式重新估计出现`c`次的`n`-gram 的频率：
 
 ```
 c^\ast = (c + 1)\frac{E(N_{c + 1})}{E(N_c )}
 ```
 
-其中 `E(x)` 表示随机变量 *x* 的期望值。这个公式通常近似为：
+其中`E(x)`表示随机变量`x`的期望值。这个公式通常近似为：
 
 ```
 c^\ast = (c + 1)\frac{N_{c + 1}}{N_c}
 ```
 
-为了理解这个公式是如何设计的，让我们以 `c = 0` 的未见过的二元组为例。假设我们抽取一系列二元组来构建训练语料库，而我们抽取的最后一个二元组是之前未见过的。从这一刻起，它在训练语料库中出现了一次，而处于相同情况的二元组计数是 `N_1`。使用最大似然估计，抽取这样一个未见过的二元组的概率是出现一次的二元组计数除以到目前为止见过的二元组总计数：`N_1/N`。我们通过将这个项除以未见过的二元组计数，得到抽取某个特定未见过的二元组的概率：
+为了理解这个公式是如何设计的，让我们以`c = 0`的未见过的二元组为例。假设我们抽取一系列二元组来构建训练语料库，而我们抽取的最后一个二元组是之前未见过的。从这一刻起，它在训练语料库中出现了一次，而处于相同情况的二元组计数是`N_1`。使用最大似然估计，抽取这样一个未见过的二元组的概率是出现一次的二元组计数除以到目前为止见过的二元组总计数：`N_1/N`。我们通过将这个项除以未见过的二元组计数，得到抽取某个特定未见过的二元组的概率：
 
 ```
 \frac{1}{N} \times \frac{N_1}{N_0}
 ```
 
-因此，古德-图灵对未见过的 *n*-gram 的重新估计计数是 `c^\ast = \displaystyle \frac {N_1}{N_0}`。类似地，对于在训练语料库中见过一次的 *n*-gram，我们将有 `c^\ast = \displaystyle \frac {2N_2 }{N_1}`。
+因此，古德-图灵对未见过的`n`-gram 的重新估计计数是`c^\ast = \displaystyle \frac {N_1}{N_0}`。类似地，对于在训练语料库中见过一次的`n`-gram，我们将有`c^\ast = \displaystyle \frac {2N_2 }{N_1}`。
 
-《一九八四》中的三章包含 37,365 个唯一的二元组和 5820 个出现两次的二元组。其 8635 个词的词汇表生成了 `8635² = \mbox{74,563,225}` 个二元组，其中 74,513,701 个是未见过的。古德-图灵方法将每个未见过的二元组的频率重新估计为 `37,365/74,513,701 = 0.0005`，将唯一的二元组重新估计为 `2 \times (5820/37,365) = 0.31`。表 10.4 显示了高达 9 的 *n*-gram 的完整重新估计频率。
+《一九八四》中的三章包含 37,365 个唯一的二元组和 5820 个出现两次的二元组。其 8635 个词的词汇表生成了`8635² = \mbox{74,563,225}`个二元组，其中 74,513,701 个是未见过的。古德-图灵方法将每个未见过的二元组的频率重新估计为`37,365/74,513,701 = 0.0005`，将唯一的二元组重新估计为`2 \times (5820/37,365) = 0.31`。表 10.4 显示了高达 9 的`n`-gram 的完整重新估计频率。
 
 **表 10.4** 二元组的重新估计频率
 
@@ -9083,90 +9624,99 @@ c^\ast = (c + 1)\frac{N_{c + 1}}{N_c}
 | 8 | 250 | 6.44 |
 | 9 | 179 | 8.94 |
 
-实际上，只有 `N_c` 的高值是可靠的，这对应于 *c* 的低值。此外，超过某个阈值后，大多数频率的频率将等于零。因此，古德-图灵估计应用于 `c < k`，其中 *k* 是一个常数，设置为 5、6、……或 10。其他计数不进行重新估计。详见卡茨（1987）。
+实际上，只有`N_c`的高值是可靠的，这对应于`c`的低值。此外，超过某个阈值后，大多数频率的频率将等于零。因此，古德-图灵估计应用于`c < k`，其中`k`是一个常数，设置为 5、6、……或 10。其他计数不进行重新估计。详见卡茨（1987）。
 
+一个`n`-gram 的概率由以下公式给出：
 
+```
+P_{\text{GT}} (w_1, \ldots, w_n ) = \frac{c^\ast (w_1, \ldots, w_n )}{N}
+```
 
-一个 *n*-gram 的概率由以下公式给出：
-$$P_{\text{GT}} (w_1, \ldots, w_n ) = \frac{c^\ast (w_1, \ldots, w_n )}{N}$$
-其中 $c^\ast$ 是 $w_1 \ldots w_n$ 的重新估计计数，$N$ 是语料库中 *n*-gram 的原始计数。条件频率为
-$$P_{\text{GT}} (w_n \vert w_1, \ldots, w_{n - 1} ) = \frac{c^\ast (w_1, \ldots, w_n )}{C(w_1, \ldots, w_{n - 1} )}.$$
-表 10.5 显示了条件概率，其中只有频率小于 10 的被重新估计。使用二元组的句子概率为 $2.56 \times 10^{-50}$。这比使用拉普拉斯规则要好，但由于语料库非常小，仍然大于一元组概率。
+其中`c^\ast`是`w_1 \ldots w_n`的重新估计计数，`N`是语料库中`n`-gram 的原始计数。条件频率为
+
+```
+P_{\text{GT}} (w_n \vert w_1, \ldots, w_{n - 1} ) = \frac{c^\ast (w_1, \ldots, w_n )}{C(w_1, \ldots, w_{n - 1} )}.
+```
+
+表 10.5 显示了条件概率，其中只有频率小于 10 的被重新估计。使用二元组的句子概率为`2.56 \times 10^{-50}`。这比使用拉普拉斯规则要好，但由于语料库非常小，仍然大于一元组概率。
 
 ### 表 10.5
+
 使用 Good–Turing 方法的条件频率。当频率大于 9 时，我们没有重新估计。
 
-| $w_{i-1}, w_{i}$ | $C(w_{i-1} ,w_{i})$ | $c^\ast (w_{i-1}, w_{i})$ | $C(w_{i-1})$ | $P_{\text{GT}} (w_{i} \vert w_{i-1})$ |
+| `w_{i-1}, w_{i}` | `C(w_{i-1} ,w_{i})` | `c^\ast (w_{i-1}, w_{i})` | `C(w_{i-1})` | `P_{\text{GT}} (w_{i} \vert w_{i-1})` |
 | --- | --- | --- | --- | --- |
 | `<s>` *a* | 133 | 133 | 7072 | 0.019 |
 | *a good* | 14 | 14 | 2482 | 0.006 |
-| *good deal* | 0 | 0.0005 | 53 | $9.46 \times 10^{-6}$ |
+| *good deal* | 0 | 0.0005 | 53 | `9.46 \times 10^{-6}` |
 | *deal of* | 1 | 0.31 | 5 | 0.062 |
 | *of the* | 742 | 742 | 3310 | 0.224 |
-| *the literature* | 1 | 0.31 | 6248 | $4.99 \times 10^{-5}$ |
+| *the literature* | 1 | 0.31 | 6248 | `4.99 \times 10^{-5}` |
 | *literature of* | 3 | 2.02 | 7 | 0.29 |
 | *of the* | 742 | 742 | 3310 | 0.224 |
 | *the past* | 70 | 70 | 6248 | 0.011 |
 | *past was* | 4 | 3.37 | 99 | 0.034 |
-| *was indeed* | 0 | 0.0005 | 2211 | $2.27 \times 10^{-7}$ |
-| *indeed already* | 0 | 0.0005 | 17 | $2.95 \times 10^{-5}$ |
-| *already being* | 0 | 0.0005 | 64 | $7.84 \times 10^{-6}$ |
-| *being transformed* | 0 | 0.0005 | 80 | $6.27 \times 10^{-6}$ |
+| *was indeed* | 0 | 0.0005 | 2211 | `2.27 \times 10^{-7}` |
+| *indeed already* | 0 | 0.0005 | 17 | `2.95 \times 10^{-5}` |
+| *already being* | 0 | 0.0005 | 64 | `7.84 \times 10^{-6}` |
+| *being transformed* | 0 | 0.0005 | 80 | `6.27 \times 10^{-6}` |
 | *transformed in* | 0 | 0.0005 | 1 | 0.00050 |
 | *in this* | 14 | 14 | 1759 | 0.008 |
 | *this way* | 3 | 2.02 | 264 | 0.0077 |
 | *way* `</s>` | 18 | 18 | 122 | 0.148 |
 
-## 10.5 使用可变长度的 *N*-Gram
+## 10.5 使用可变长度的`N`-Gram
 
-在上一节中，我们使用平滑技术来重新估计固定长度 *n*-gram 的概率，无论它们是否出现在训练语料库中。这些技术的一个特点是，它们为所有未见过的 *n*-gram 分配相同的概率。
+在上一节中，我们使用平滑技术来重新估计固定长度`n`-gram 的概率，无论它们是否出现在训练语料库中。这些技术的一个特点是，它们为所有未见过的`n`-gram 分配相同的概率。
 
-另一种策略是依赖于观察到的但长度较短的序列的频率：$n -1$、$n - 2$ 等等。与平滑相反，每个未见过的 *n*-gram 的估计将特定于它所包含的单词。在本节中，我们介绍两种技术：线性插值和 Katz 的回退模型。
+另一种策略是依赖于观察到的但长度较短的序列的频率：`n - 1`、`n - 2`等等。与平滑相反，每个未见过的`n`-gram 的估计将特定于它所包含的单词。在本节中，我们介绍两种技术：线性插值和 Katz 的回退模型。
 
 ### 10.5.1 线性插值
 
-线性插值，也称为删除插值（Jelinek 和 Mercer 1980），线性地结合了从长度 1 到 *n* 的最大似然估计。对于三元组，它对应于：
-$$P_{\text{Interpolation}} (w_n \vert w_{n - 2}, w_{n - 1}) = \lambda_3 P_{\text{MLE}} (w_n \vert w_{n - 2}, w_{n - 1}) + \lambda_2 P_{\text{MLE}} (w_n \vert w_{n - 1}) + \lambda_1 P_{\text{MLE}} (w_n),$$
-其中 $0 \le \lambda _i \le 1$ 且 $\sum \limits _{i = 1}³ {\lambda _i} = 1$。
+线性插值，也称为删除插值（Jelinek 和 Mercer 1980），线性地结合了从长度 1 到`n`的最大似然估计。对于三元组，它对应于：
 
-这些值可以是常数并手动设置，例如，$\lambda _3 = 0.6$、$\lambda _2 = 0.3$ 和 $\lambda _1 = 0.1$。它们也可以从语料库中训练和优化（Jelinek 1997）。
+```
+P_{\text{Interpolation}} (w_n \vert w_{n - 2}, w_{n - 1}) = \lambda_3 P_{\text{MLE}} (w_n \vert w_{n - 2}, w_{n - 1}) + \lambda_2 P_{\text{MLE}} (w_n \vert w_{n - 1}) + \lambda_1 P_{\text{MLE}} (w_n),
+```
 
-表 10.6 显示了使用 $\lambda _2 = 0.7$ 和 $\lambda _1 = 0.3$ 的二元组插值概率。使用这些插值的句子概率为 $9.46 \times 10^{-45}$。
+其中`0 \le \lambda _i \le 1`且`\sum \limits _{i = 1}³ {\lambda _i} = 1`。
+
+这些值可以是常数并手动设置，例如，`\lambda _3 = 0.6`、`\lambda _2 = 0.3`和`\lambda _1 = 0.1`。它们也可以从语料库中训练和优化（Jelinek 1997）。
+
+表 10.6 显示了使用`\lambda _2 = 0.7`和`\lambda _1 = 0.3`的二元组插值概率。使用这些插值的句子概率为`9.46 \times 10^{-45}`。
 
 ### 表 10.6
-使用公式 $\lambda _2 P_{\text{MLE}} (w_i \vert w_{i - 1}) + \lambda _1 P_{\text{MLE}} (w_i)$、$\lambda _2 = 0.7$ 和 $\lambda _1 = 0.3$ 的二元组插值概率。单词总数为 108,140。
 
-| $w_{i - 1}, w_i$ | $C(w_{i - 1}, w_i )$ | $C(w_{i - 1})$ | $P_{\text{MLE}} (w_i \vert w_{i - 1} )$ | $P_{\text{MLE}} (w_i )$ | $P_{\text{Interp}} (w_i \vert w_{i - 1} )$ |
+使用公式`\lambda _2 P_{\text{MLE}} (w_i \vert w_{i - 1}) + \lambda _1 P_{\text{MLE}} (w_i)`、`\lambda _2 = 0.7`和`\lambda _1 = 0.3`的二元组插值概率。单词总数为 108,140。
+
+| `w_{i - 1}, w_i` | `C(w_{i - 1}, w_i )` | `C(w_{i - 1})` | `P_{\text{MLE}} (w_i \vert w_{i - 1} )` | `P_{\text{MLE}} (w_i )` | `P_{\text{Interp}} (w_i \vert w_{i - 1} )` |
 | --- | --- | --- | --- | --- | --- |
 | `<s>` *a* | 133 | 7072 | 0.019 | 0.023 | 0.020 |
 | *a good* | 14 | 2482 | 0.006 | 0.00049 | 0.0041 |
-| *good deal* | 0 | 53 | 0.0 | $4.62 \times 10^{-5}$ | $1.38 \times 10^{-5}$ |
+| *good deal* | 0 | 53 | 0.0 | `4.62 \times 10^{-5}` | `1.38 \times 10^{-5}` |
 | *deal of* | 1 | 5 | 0.2 | 0.031 | 0.149 |
 | *of the* | 742 | 3310 | 0.224 | 0.058 | 0.174 |
-| *the literature* | 1 | 6248 | 0.00016 | $6.47 \times 10^{-5}$ | 0.000131 |
+| *the literature* | 1 | 6248 | 0.00016 | `6.47 \times 10^{-5}` | 0.000131 |
 | *literature of* | 3 | 7 | 0.429 | 0.031 | 0.309 |
 | *of the* | 742 | 3310 | 0.224 | 0.058 | 0.174 |
 | *the past* | 70 | 6248 | 0.011 | 0.00092 | 0.00812 |
 | *past was* | 4 | 99 | 0.040 | 0.020 | 0.0344 |
-| *was indeed* | 0 | 2211 | 0.0 | 0.00016 | $4.71 \times 10^{-5}$ |
+| *was indeed* | 0 | 2211 | 0.0 | 0.00016 | `4.71 \times 10^{-5}` |
 | *indeed already* | 0 | 17 | 0.0 | 0.00059 | 0.000177 |
 | *already being* | 0 | 64 | 0.0 | 0.00074 | 0.000222 |
-
-
-
 | *正在被转换* | 0 | 80 | 0.0 | `9.25 \times 10^{-6}` | `2.77 \times 10^{-6}` |
-
 | *转换于* | 0 | 1 | 0.0 | 0.016 | 0.00488 |
-
 | *在此* | 14 | 1759 | 0.008 | 0.0024 | 0.0063 |
-
 | *此方式* | 3 | 264 | 0.011 | 0.0011 | 0.00829 |
+| *方式*`</s>` | 18 | 122 | 0.148 | 0.065 | 0.123 |
 
-| *方式*</s> | 18 | 122 | 0.148 | 0.065 | 0.123 |
-
-我们现在可以理解，为什么二元组 *we the* 在表 10.1 中的排名如此之高，仅次于 *we are* 和 *we will*。虽然它在英语中确实存在，例如在美国宪法中 *We the people*……，但它并不是一个非常常见的组合。事实上，这个估计是通过插值得到的，其中项 `\lambda _1 P_{\text{MLE}} (the)` 由于 *the* 的高频出现，将该二元组提升到了顶部。
+我们现在可以理解，为什么二元组 *we the* 在表 10.1 中的排名如此之高，仅次于 *we are* 和 *we will*。虽然它在英语中确实存在，例如在美国宪法中 *We the people*……，但它并不是一个非常常见的组合。事实上，这个估计是通过插值得到的，其中项`\lambda _1 P_{\text{MLE}} (the)`由于 *the* 的高频出现，将该二元组提升到了顶部。
 
 ### 10.5.2 回退
+
+
+
+# 回退模型
 
 回退模型的思想是使用最长可用 *n*-gram 的频率，如果没有可用的 *n*-gram，则回退到 (`n - 1`)-gram，然后是 (`n - 2`)-gram，依此类推。如果 *n* 等于 3，我们首先尝试三元组，然后是二元组，最后是一元组。对于二元语言模型，回退概率可以表示为：
 
@@ -9182,51 +9732,29 @@ P_{\text{Backoff}} (w_i \vert w_{i - 1}) = \begin{cases} P_{\text{MLE}} (w_i \ve
 
 表 10.7 展示了我们可以从小型语料库中推导出的概率估计。它们为我们的示例句子得出的概率为 `2.11\times 10^{-40}`。
 
-表 10.7
-
-使用基本回退技术的概率估计
+## 表 10.7 使用基本回退技术的概率估计
 
 | `w_{i - 1}, w_i ` | `C(w_{i - 1}, w_i )` |   | `C(w_{i})` | `P_{\text{Backoff}} (w_i \vert w_{i - 1} )` |
-
 | --- | --- | --- | --- | --- |
-
-| <s> |   |   | 7072 | – |
-
-| <s>*a* | 133 |   | 2482 | 0.019 |
-
+| `<s>` |   |   | 7072 | – |
+| `<s>*a*` | 133 |   | 2482 | 0.019 |
 | *a good* | 14 |   | 53 | 0.006 |
-
 | *good deal* | 0 | 回退 | 5 | `4.62 \times 10^{-5}` |
-
 | *deal of* | 1 |   | 3310 | 0.2 |
-
 | *of the* | 742 |   | 6248 | 0.224 |
-
 | *the literature* | 1 |   | 7 | 0.00016 |
-
 | *literature of* | 3 |   | 3310 | 0.429 |
-
 | *of the* | 742 |   | 6248 | 0.224 |
-
 | *the past* | 70 |   | 99 | 0.011 |
-
 | *past was* | 4 |   | 2211 | 0.040 |
-
 | *was indeed* | 0 | 回退 | 17 | 0.00016 |
-
 | *indeed already* | 0 | 回退 | 64 | 0.00059 |
-
 | *already being* | 0 | 回退 | 80 | 0.00074 |
-
 | *being transformed* | 0 | 回退 | 1 | `9.25 \times 10^{-6}` |
-
 | *transformed in* | 0 | 回退 | 1759 | 0.016 |
-
 | *in this* | 14 |   | 264 | 0.008 |
-
 | *this way* | 3 |   | 122 | 0.011 |
-
-| *way*</s> | 18 |   | 7072 | 0.148 |
+| *way*`</s>` | 18 |   | 7072 | 0.148 |
 
 这种回退技术相对容易实现，Brants 等人 (2007) 将其应用于一个包含三万亿个词元的语料库上的 5-gram，回退因子 `\alpha = 0.4`。他们使用了递归定义：
 
@@ -9236,7 +9764,7 @@ P_{\text{Backoff}} (w_i \vert w_{i - k}, \ldots, w_{i - 1}) = \begin{cases} P_{\
 
 然而，结果并不是一个概率，因为所有概率之和 `\sum _{w_i} P(w_i \vert w_{i - 1} )` 可能大于 1。在下一节中，我们将描述 Katz (1987) 的回退模型，它为这个问题提供了一个高效而优雅的解决方案。
 
-### 10.5.3 Katz 回退模型
+## 10.5.3 Katz 回退模型
 
 与第 10.5.1 节中的线性插值一样，回退结合了可变长度的 *n*-gram，同时保持概率总和为 1。这意味着对于二元语言模型，我们需要对二元组估计进行折扣，为一元组腾出空间，然后对这些一元组进行加权，以确保概率总和等于 1。这正是 Katz 模型的定义，其中 Katz (1987) 用 Good-Turing 估计替换了二元组的最大似然估计：
 
@@ -9244,15 +9772,13 @@ P_{\text{Backoff}} (w_i \vert w_{i - k}, \ldots, w_{i - 1}) = \begin{cases} P_{\
 P_{\text{Katz}} (w_i \vert w_{i - 1}) = \begin{cases} \tilde{P}(w_i \vert w_{i - 1}), & \text{if }C(w_{i - 1}, w_i ) \ne 0,\\ \alpha P(w_i), & \text{otherwise}. \end{cases}
 ```
 
-我们首先使用 Good-Turing 估计来折扣观察到的二元组，
+我们首先使用 Good-Turing 估计来折扣观察到的二元组：
 
 ```
 \tilde {P}(w_i \vert w_{i - 1} ) = \frac{c^\ast (w_{i - 1}, w_i )}{C(w_{i - 1} )},
 ```
 
 例如，使用我们句子在表 10.4 和 10.5 中的值。然后，我们将剩余的概率质量分配给一元组。
-
-
 
 要计算 `α`，我们需要将卡茨回退模型的两个项相加：已观测到的二元组的折扣概率，以及对于未观测到的二元组，加权的一元组概率：
 
@@ -9274,29 +9800,29 @@ P_{\text{Katz}} (w_i \vert w_{i - 2}, w_{i - 1}) \\
 = \begin{cases} \tilde{P}(w_i \vert w_{i - 2}, w_{i - 1}), & \text{if }C(w_{i - 2}, w_{i - 1}, w_i ) \ne 0,\\ \alpha(w_{i - 2}, w_{i - 1}) P_{\text{Katz}}(w_i| w_{i - 1}), & \text{otherwise}. \end{cases}
 ```
 
-### 10.5.4 Kneser–Ney 平滑模型
+## 10.5.4 Kneser–Ney 平滑模型
 
 Kneser–Ney 模型（Ney 等人 1994）是我们用于平滑概率估计的最后一种方法。`P_{KN}(w_i|w_{i-1})` 由两项组成：
 
-1.  第一项使用最大似然估计来估计存在的二元组概率，减去一个折扣值，以便为训练语料库中未出现的二元组留出空间。我们通过取折扣值和 0 中的最大值，确保第一项始终为正：
+1. 第一项使用最大似然估计来估计存在的二元组概率，减去一个折扣值，以便为训练语料库中未出现的二元组留出空间。我们通过取折扣值和 0 中的最大值，确保第一项始终为正：
 
-    ```
-    \frac{\max(0, C(w_{i-1},w_{i}) - \delta)}{C(w_{i-1})} \text{ with } 0 < \delta < 1.
-    ```
+   ```
+   \frac{\max(0, C(w_{i-1},w_{i}) - \delta)}{C(w_{i-1})} \text{ with } 0 < \delta < 1.
+   ```
 
-2.  第二项 `P_{KN}(w_i)` 衡量的是，以第二个词为 `w_i` 的唯一二元组数量，占所有唯一二元组数量的百分比。我们从语料库中至少出现一次的二元组集合来计算它：
+2. 第二项 `P_{KN}(w_i)` 衡量的是，以第二个词为 `w_i` 的唯一二元组数量，占所有唯一二元组数量的百分比。我们从语料库中至少出现一次的二元组集合来计算它：
 
-    ```
-    \{(w_k, w_{k+1}): C(w_k, w_{k+1}) > 0\}
-    ```
+   ```
+   \{(w_k, w_{k+1}): C(w_k, w_{k+1}) > 0\}
+   ```
 
-    并从中提取一个子集，其中第二个词是 `w_i`：`{(w_k, w_{i})}`。`P_{KN}(w_i)` 定义为它们基数的比值：
+   并从中提取一个子集，其中第二个词是 `w_i`：`{(w_k, w_{i})}`。`P_{KN}(w_i)` 定义为它们基数的比值：
 
-    ```
-    P_{KN}(w_i) = \frac{|\{(w_k, w_{i}): C(w_k, w_i) > 0)\}|}{|\{(w_k, w_{k+1}): C(w_k, w_{k+1}) > 0)\}|}.
-    ```
+   ```
+   P_{KN}(w_i) = \frac{|\{(w_k, w_{i}): C(w_k, w_i) > 0)\}|}{|\{(w_k, w_{k+1}): C(w_k, w_{k+1}) > 0)\}|}.
+   ```
 
-    我们用 `λ_{w_{i-1}}` 来缩放这第二项。
+   我们用 `λ_{w_{i-1}}` 来缩放这第二项。
 
 最终，我们得到：
 
@@ -9358,9 +9884,6 @@ H(L) = - \frac{1}{n}\sum_{w_1, \ldots, w_n \in L} {P(w_1, \ldots, w_n )\log_2 P(
 H(L) = \lim_{n \to \infty} - \frac{1}{n}\log_2 P(w_1, \ldots, w_n).
 ```
 
-
-
-
 StartLayout 1st Row 1st Column upper H left parenthesis upper L right parenthesis 2nd Column equals 3rd Column limit Underscript n right arrow normal infinity Endscripts minus StartFraction 1 Over n EndFraction sigma summation Underscript w 1 comma ellipsis comma w Subscript n Baseline element of upper L Endscripts upper P left parenthesis w 1 comma ellipsis comma w Subscript n Baseline right parenthesis log Subscript 2 Baseline upper P left parenthesis w 1 comma ellipsis comma w Subscript n Baseline right parenthesis comma 2nd Row 1st Column Blank 2nd Column equals 3rd Column limit Underscript n right arrow normal infinity Endscripts minus StartFraction 1 Over n EndFraction log Subscript 2 Baseline upper P left parenthesis w 1 comma ellipsis comma w Subscript n Baseline right parenthesis comma EndLayout
 
 这意味着我们可以从一个非常长的序列（理想情况下是无限长）来计算 `H(L)`，而不是对所有固定长度的序列求和。
@@ -9392,11 +9915,13 @@ H(P, M) = limit Underscript n right arrow normal infinity Endscripts minus Start
 PP(P, M) = 2^{H(P, M)}.
 ```
 
+
+
 困惑度被解释为一个词的平均*分支因子*：即在统计上加权的、跟在给定词后面的词的数量。困惑度等价于熵。困惑度的唯一优势在于它产生的数字对人类来说更易于理解。因此，它更常用于衡量语言模型的质量。与熵一样，目标是最小化它：语言模型越好，困惑度越低。
 
 ## 10.8 从语言模型生成文本
 
-在早期的语音识别系统中，给定一个词序列 `x_1, x_2, \ldots , x_{i-1}`、一个词汇表 `V` 和一个声学输入 `A`，语言模型帮助预测下一个词 `x_i`：
+在早期的语音识别系统中，给定一个词序列`x_1, x_2, \ldots , x_{i-1}`、一个词汇表`V`和一个声学输入`A`，语言模型帮助预测下一个词`x_i`：
 
 ```
 \arg \max_{x_i \in V}P(x_i|x_1, x_2, \ldots, x_{i-1}, A),
@@ -9404,7 +9929,7 @@ PP(P, M) = 2^{H(P, M)}.
 
 以便我们得到最可能的序列。
 
-在这个应用中，预测是以 `A` 为条件的。我们可以将其搁置，只使用从语料库导出的 *n*-gram 语言模型来预测下一个词：
+在这个应用中，预测是以`A`为条件的。我们可以将其搁置，只使用从语料库导出的*n*-gram语言模型来预测下一个词：
 
 ```
 P(x_i|x_1, x_2, \ldots, x_{i-1}).
@@ -9419,7 +9944,7 @@ P(x_{i+3}|x_1, x_2, \ldots, x_{i-1}, x_i, x_{i + 1}, x_{i + 2}),
 \ldots
 ```
 
-尽管如此，这将会相当乏味。给定一个起始词（可能是句子起始符号 `<s>`），并选择概率最高的下一个词：
+尽管如此，这将会相当乏味。给定一个起始词（可能是句子起始符号`<s>`），并选择概率最高的下一个词：
 
 ```
 \arg \max_{x_i \in V} P(x_i|x_1, x_2, \ldots, x_{i-1}),
@@ -9429,24 +9954,26 @@ P(x_{i+3}|x_1, x_2, \ldots, x_{i-1}, x_i, x_{i + 1}, x_{i + 2}),
 
 ### 10.8.1 使用多项式分布
 
-另一个选择是根据我们语言模型的多项式分布来选择下一个词。也就是说，例如，如果一个词 `w` 在语料库中有三个观察到的跟随者 `w_a`、`w_b` 和 `w_c`，且 `P(w_a|w) = 0.5`、`P(w_b|w) = 0.3` 和 `P(w_c|w) = 0.2`，那么我们将有 50% 的时间选择 `w_a`，30% 的时间选择 `w_b`，20% 的时间选择 `w_c`。然后我们将生成与我们的训练语料库具有相同统计特性的文本。
+另一个选择是根据我们语言模型的多项式分布来选择下一个词。也就是说，例如，如果一个词`w`在语料库中有三个观察到的跟随者`w_a`、`w_b`和`w_c`，且`P(w_a|w) = 0.5`、`P(w_b|w) = 0.3`和`P(w_c|w) = 0.2`，那么我们将有50%的时间选择`w_a`，30%的时间选择`w_b`，20%的时间选择`w_c`。然后我们将生成与我们的训练语料库具有相同统计特性的文本。
 
+要从一个实数值列表形式的分布中选择一个结果，例如`[0.5, 0.3, 0.2]`，我们可以使用：
 
-
-
-要从一个实数值列表形式的分布中选择一个结果，例如 `[0.5, 0.3, 0.2]`，我们可以使用：
 ```python
 np.random.multinomial(1, distribution)
 ```
-这将返回一个独热向量：50% 的概率返回 `[1, 0, 0]`，30% 的概率返回 `[0, 1, 0]`，20% 的概率返回 `[0, 0, 1]`。然后我们可以用 `np.argmax()` 提取词索引：
+
+这将返回一个独热向量：50%的概率返回`[1, 0, 0]`，30%的概率返回`[0, 1, 0]`，20%的概率返回`[0, 0, 1]`。然后我们可以用`np.argmax()`提取词索引：
+
 ```python
 np.argmax(np.random.multinomial(1, distribution))
 ```
 
 让我们以小写的*伊利亚特*语料库为例，并使用二元语法来简化：
+
 $$\displaystyle \begin{aligned} P(x_i|x_{i - 1}) \end{aligned}$$
 
-我们首先对文本进行分词，并将结果存储在 `words` 列表中。我们统计一元语法、二元语法的频率，并用以下代码计算条件概率：
+我们首先对文本进行分词，并将结果存储在`words`列表中。我们统计一元语法、二元语法的频率，并用以下代码计算条件概率：
+
 ```python
 unigram_freqs = Counter(words)
 bigrams = [tuple(words[idx:idx + 2])
@@ -9456,9 +9983,12 @@ cond_probs = {k: v/unigram_freqs[k[0]]
               for k, v in bigram_freqs.items()}
 ```
 
-从序列的最后一个词开始，比如 *Hector*，我们从语料库中估计
+从序列的最后一个词开始，比如*Hector*，我们从语料库中估计
+
 $$\displaystyle \begin{aligned} P(x|hector) \end{aligned}$$
+
 对于给定的词，我们用以下代码提取条件概率：
+
 ```python
 def bigram_dist(word, cond_probs):
     bigram_cprobs = sorted(
@@ -9468,10 +9998,12 @@ def bigram_dist(word, cond_probs):
     return bigram_cprobs
 ```
 
-我们有 184 个二元语法 $$(hector, x)$$，其中概率最高的五个是：
+我们有184个二元语法$$(hector, x)$$，其中概率最高的五个是：
+
 $$\displaystyle \begin{aligned} \begin{array}{lcl} P(and|hector)&=&0.117,\\ P(son|hector)&=&0.052,\\ P(s|hector)&=&0.048,\\ P(was|hector)&=&0.031,\\ P(in|hector)&=&0.023.\\ \end{array} \end{aligned}$$
 
-生成过程就很简单了。我们从一个词开始，这里是 *Hector*。然后我们运行一个循环，在循环中根据多项式分布选择下一个词，并用下一个词替换当前词：
+生成过程就很简单了。我们从一个词开始，这里是*Hector*。然后我们运行一个循环，在循环中根据多项式分布选择下一个词，并用下一个词替换当前词：
+
 ```python
 print(start_word, end=' ')
 current_word = start_word
@@ -9493,22 +10025,24 @@ for i in range(50):
 在上一节中，我们使用与训练语料库（即*伊利亚特*）相同的二元语法分布生成了文本。我们可以对其进行变换，使其更具确定性或更具随机性。
 
 Chollet (2021, pp. 369–373) 提出了一种使用幂函数对二元语法的第二个词进行变换的方法，该函数具有这种特性。他将幂的倒数称为*温度*，*T*，指的是玻尔兹曼分布中的温度：
+
 $$\displaystyle \begin{aligned} f_T(x) = x^{\frac{1}{T}}. \end{aligned}$$
 
-我们以原始的二元语法分布作为输入，对其进行变换并归一化，使概率之和为 1。
+我们以原始的二元语法分布作为输入，对其进行变换并归一化，使概率之和为1。
+
 ```python
 def power_transform(distribution, T=0.5):
     new_dist = np.power(distribution, 1/T)
     return new_dist / np.sum(new_dist)
 ```
 
-图 10.1 展示了不同温度下的幂函数。鉴于概率范围在 0 到 1 之间，温度为 1 时得到原始分布；较低的温度会压缩低概率并突出高概率，这使得预测更具确定性。相反，较高的温度会使分布趋于均匀，使预测更具随机性。
+图10.1展示了不同温度下的幂函数。鉴于概率范围在0到1之间，温度为1时得到原始分布；较低的温度会压缩低概率并突出高概率，这使得预测更具确定性。相反，较高的温度会使分布趋于均匀，使预测更具随机性。
 
 ![一张 f T of x 对 x 的折线图。这些线代表以下数据。T = 1 by 3 f of x = x cube. T = 1 f of x = x. T = 3 f of x = x power 1 by 3.](img/116925_3_En_10_Fig1_HTML.png)
 
 **图 10.1**
 
-指数为 $$ \frac {1}{3}$$、1 和 3 的幂函数在 0 到 1 之间
+指数为$$ \frac {1}{3}$$、1和3的幂函数在0到1之间
 
 ## 10.9 搭配
 
@@ -9516,9 +10050,9 @@ def power_transform(distribution, T=0.5):
 
 > 两个或更多词语的连续组合，必须作为一个整体来学习，而不是从其组成部分拼凑而成
 
-或者称为*词语的聚合*。搭配在英语、法语、德语和其他语言中无处不在且具有任意性。最简单的搭配是固定的 *n*-gram，例如 *The White House* 和 *Le Président de la République*。其他搭配涉及一些形态或句法变化，例如美式英语中连接 *make* 和 *decision* 的搭配：*to make a decision*、*decisions to be made*、*make an important decision*。
+或者称为*词语的聚合*。搭配在英语、法语、德语和其他语言中无处不在且具有任意性。最简单的搭配是固定的*n*-gram，例如*The White House*和*Le Président de la République*。其他搭配涉及一些形态或句法变化，例如美式英语中连接*make*和*decision*的搭配：*to make a decision*、*decisions to be made*、*make an important decision*。
 
-搭配构成了词语偏好，这些偏好大多数时候无法通过句法或语义推理来轻易解释：它们仅仅是出于习惯用法。作为在日本的英语教师，Palmer (1933) 注意到了搭配对语言学习者的重要性。搭配存在于母语者的意识中。他们能够识别出哪些搭配是有效的。相反，非母语者在未意识到搭配或试图进行逐字翻译时可能会犯错。因此，许多第二语言学习者词典会描述最频繁的词语组合。在英语中，《牛津高阶英语词典》、《朗文当代英语词典》和《柯林斯 COBUILD 词典》都仔细列出了常见的动词与介词或小品词的搭配，例如短语动词 *set up*、*set off* 和 *set out*。
+搭配构成了词语偏好，这些偏好大多数时候无法通过句法或语义推理来轻易解释：它们仅仅是出于习惯用法。作为在日本的英语教师，Palmer (1933) 注意到了搭配对语言学习者的重要性。搭配存在于母语者的意识中。他们能够识别出哪些搭配是有效的。相反，非母语者在未意识到搭配或试图进行逐字翻译时可能会犯错。因此，许多第二语言学习者词典会描述最频繁的词语组合。在英语中，《牛津高阶英语词典》、《朗文当代英语词典》和《柯林斯 COBUILD 词典》都仔细列出了常见的动词与介词或小品词的搭配，例如短语动词*set up*、*set off*和*set out*。
 
 词典编纂者过去常常通过内省和观察语料库来识别搭配，但这有遗漏的风险。统计检验可以从原始语料库中自动提取关联词或“粘性”词对。本节我们将介绍其中三种检验方法，并附上相应的 Python 计算程序。
 
@@ -9526,67 +10060,79 @@ def power_transform(distribution, T=0.5):
 
 #### 互信息
 
-互信息（Fano 1961）是一种统计度量，被广泛用于量化词语关联的强度（Church and Hanks 1990）。^(³⁹) 二元语法 $$w_i, w_j$$ 的互信息定义为：
+互信息（Fano 1961）是一种统计度量，被广泛用于量化词语关联的强度（Church and Hanks 1990）。^(³⁹) 二元语法$$w_i, w_j$$的互信息定义为：
+
 $$\displaystyle \begin{aligned} I(w_i ,w_j ) = \log_2 \frac{P(w_i ,w_j )}{P(w_i )P(w_j )}, \end{aligned}$$
 
-如果两个词一起出现的频率高于单独出现的频率，则该值为正；如果它们是独立的，则等于零（此时 $$P(w_i ,w_j ) = P(w_i ) P(w_j)$$）；如果它们一起出现的频率低于单独出现的频率，则为负。
+如果两个词一起出现的频率高于单独出现的频率，则该值为正；如果它们是独立的，则等于零（此时$$P(w_i ,w_j ) = P(w_i ) P(w_j)$$）；如果它们一起出现的频率低于单独出现的频率，则为负。
 
 使用最大似然估计，这对应于：
+
 $$\displaystyle \begin{aligned} \begin{array}{lll} I(w_i ,w_j ) &=&\displaystyle{\log_2 \frac{N²}{N - 1} \cdot \frac{C(w_i, w_j)}{C(w_i)C(w_j)}},\\ &\approx&\displaystyle{ \log_2 \frac{N \cdot C(w_i, w_j)}{C(w_i)C(w_j)}}, \end{array} \end{aligned}$$
 
+其中`C(w_i)`和`C(w_j)`分别是语料库中单词`w_i`和单词`w_j`的频率，`C(w_i ,w_j)`是二元组`w_i, w_j`的频率，而`N`是语料库中的总词数。
 
+我们不仅可以统计`j = i + 1`的二元组，还可以统计两个单词`w_i`和`w_j`在足够近（但不一定相邻）的距离内共同出现的次数。此时，`C(w_i ,w_j)`表示在`k`个词的窗口内（`k`通常取值在1到10之间），或在一个句子内，单词`w_i`后面或前面出现`w_j`的次数。
 
-其中 `C(w_i)` 和 `C(w_j)` 分别是语料库中单词 `w_i` 和单词 `w_j` 的频率，`C(w_i ,w_j)` 是二元组 `w_i, w_j` 的频率，而 `N` 是语料库中的总词数。
-
-我们不仅可以统计 `j = i + 1` 的二元组，还可以统计两个单词 `w_i` 和 `w_j` 在足够近（但不一定相邻）的距离内共同出现的次数。此时，`C(w_i ,w_j)` 表示在 `k` 个词的窗口内（`k` 通常取值在 1 到 10 之间），或在一个句子内，单词 `w_i` 后面或前面出现 `w_j` 的次数。
-
-表 10.8 展示了单词 *surgery* 的搭配词。高互信息值通常显示那些共同出现但频率较低的词对，例如专业术语。
+表10.8展示了单词*surgery*的搭配词。高互信息值通常显示那些共同出现但频率较低的词对，例如专业术语。
 
 **表 10.8**
 
-使用互信息测试从英语语料库中提取的 *surgery* 的搭配词。注意拼写错误的单词 *pioneeing*
+使用互信息测试从英语语料库中提取的*surgery*的搭配词。注意拼写错误的单词*pioneeing*
 
 | 单词 | 频率 | 二元组 单词 + *surgery* | 互信息 |
+
 | --- | --- | --- | --- |
+
 | *Arthroscopic* | 3 | 3 | 11.822 |
+
 | *Pioneeing* | 3 | 3 | 11.822 |
+
 | *Reconstructive* | 14 | 11 | 11.474 |
+
 | *Refractive* | 6 | 4 | 11.237 |
+
 | *Rhinoplasty* | 5 | 3 | 11.085 |
 
 #### *t*-分数
 
-给定两个单词，*t*-分数（Church 和 Mercer 1993）比较了这两个词构成搭配的假设与*零假设*，后者认为共现仅由偶然因素决定，即 `P(w_i, w_j) = P(w_i) \times P(w_j)`。
+给定两个单词，*t*-分数（Church 和 Mercer 1993）比较了这两个词构成搭配的假设与*零假设*，后者认为共现仅由偶然因素决定，即`P(w_i, w_j) = P(w_i) \times P(w_j)`。
 
-*t*-分数计算了两个假设的均值之差，即 `mean(P(w_i, w_j))` 和 `mean(P(w_i))mean(P(w_j))`，并将其除以方差。其定义公式如下：
+*t*-分数计算了两个假设的均值之差，即`mean(P(w_i, w_j))`和`mean(P(w_i))mean(P(w_j))`，并将其除以方差。其定义公式如下：
 
 ```
 t(w_i, w_j) = \frac{mean(P(w_i, w_j)) - mean(P(w_i))mean(P(w_j))}{\sqrt {\sigma²(P(w_i, w_j)) + \sigma ²(P(w_i) P(w_j))}}
 ```
 
-假设 `w_i` 和 `w_j` 是搭配的假设给出的均值为 `\frac {C(w_i, w_j)}{N}`；零假设下的均值乘积为 `\frac {C(w_i)}{N} \times \frac {C(w_j)}{N}`；并且基于二项分布假设，分母近似为 `\sqrt {\frac {C(w_i, w_j)}{N²}}`。于是我们得到：
+假设`w_i`和`w_j`是搭配的假设给出的均值为`\frac {C(w_i, w_j)}{N}`；零假设下的均值乘积为`\frac {C(w_i)}{N} \times \frac {C(w_j)}{N}`；并且基于二项分布假设，分母近似为`\sqrt {\frac {C(w_i, w_j)}{N²}}`。于是我们得到：
 
 ```
 t(w_i, w_j) = \frac{C(w_i, w_j) - \frac{1}{N}C(w_i)C(w_j)}{\sqrt {C(w_i, w_j)}}
 ```
 
-表 10.9 展示了使用 *t*-分数从英语语料库中提取的 *set* 的搭配词。高 *t*-分数显示了语法词或高频词的重复组合，例如 *of the*、*and the* 等。Church 和 Mercer (1993) 暗示阈值为 2 或更高。
+表10.9展示了使用*t*-分数从英语语料库中提取的*set*的搭配词。高*t*-分数显示了语法词或高频词的重复组合，例如*of the*、*and the*等。Church 和 Mercer (1993) 暗示阈值为2或更高。
 
 **表 10.9**
 
-使用 *t*-分数从英语语料库中提取的 *set* 的搭配词
+使用*t*-分数从英语语料库中提取的*set*的搭配词
 
 | 单词 | 频率 | 二元组 *set* + 单词 | *t*-分数 |
+
 | --- | --- | --- | --- |
+
 | *up* | 134,882 | 5512 | 67.980 |
+
 | *a* | 1,228,514 | 7296 | 35.839 |
+
 | *to* | 1,375,856 | 7688 | 33.592 |
+
 | *off* | 52,036 | 888 | 23.780 |
+
 | *out* | 12,3831 | 1252 | 23.320 |
 
 #### 似然比
 
-Dunning (1993) 批评了 *t*-分数检验，并提出了一种基于二项分布和似然比的替代度量方法。假设单词服从二项分布，我们可以将已知单词 *w* 的概率为 *p* 时，在 *N* 个词的序列中出现 *k* 次的概率表示为：
+Dunning (1993) 批评了*t*-分数检验，并提出了一种基于二项分布和似然比的替代度量方法。假设单词服从二项分布，我们可以将已知单词*w*的概率为*p*时，在*N*个词的序列中出现*k*次的概率表示为：
 
 ```
 f(k; N, p) = \left(\begin{array}{c}N \\k\end{array}\right) p^k(1-p)^{N-k}
@@ -9598,54 +10144,84 @@ f(k; N, p) = \left(\begin{array}{c}N \\k\end{array}\right) p^k(1-p)^{N-k}
 \left(\begin{array}{c}N \\k\end{array}\right) = \frac{N!}{k! (N - k)!}
 ```
 
-该公式反映了单词 *w* 出现 *k* 次的概率 `p^k`，以及不出现 *w* 的 `N - k` 次的概率 `(1 - p)^{N-k}`。二项系数 `\left (\begin {array}{c}N \\k\end {array}\right )` 对应于在 *N* 个词的序列中分配单词 *w* 的 *k* 次出现的不同方式的数量。
+该公式反映了单词*w*出现*k*次的概率`p^k`，以及不出现*w*的`N - k`次的概率`(1 - p)^{N-k}`。二项系数`\left (\begin {array}{c}N \\k\end {array}\right )`对应于在*N*个词的序列中分配单词*w*的*k*次出现的不同方式的数量。
 
-在搭配的情况下，我们不是要衡量单个单词的分布，而是要评估 `w_i w_j` 二元组分布的似然性。为此，我们可以重新表述二项公式，考虑 `w_j` 前面的单词，该单词可以是 `w_i`，也可以是一个不同的单词，我们记为 `\neg w_i`。
+在搭配的情况下，我们不是要衡量单个单词的分布，而是要评估`w_i w_j`二元组分布的似然性。为此，我们可以重新表述二项公式，考虑`w_j`前面的单词，该单词可以是`w_i`，也可以是一个不同的单词，我们记为`\neg w_i`。
 
+令$n_1$为$w_i$的计数，$k_1$为词序列（语料库）中二元组$w_i w_j$的计数。令$n_2$为$\neg w_i$的计数，$k_2$为二元组$\neg w_i w_j$的计数，其中$\neg w_i w_j$表示第一个词不是$w_i$而第二个词是$w_j$的二元组。令$p_1$为已知$w_i$在前时$w_j$出现的概率，$p_2$为已知$\neg w_i$在前时$w_j$出现的概率。在我们的序列中观察到二元组$w_i w_j$和$\neg w_i w_j$的二项分布为：
 
-
-令 $n_1$ 为 $w_i$ 的计数，$k_1$ 为词序列（语料库）中二元组 $w_i w_j$ 的计数。令 $n_2$ 为 $\neg w_i$ 的计数，$k_2$ 为二元组 $\neg w_i w_j$ 的计数，其中 $\neg w_i w_j$ 表示第一个词不是 $w_i$ 而第二个词是 $w_j$ 的二元组。令 $p_1$ 为已知 $w_i$ 在前时 $w_j$ 出现的概率，$p_2$ 为已知 $\neg w_i$ 在前时 $w_j$ 出现的概率。在我们的序列中观察到二元组 $w_i w_j$ 和 $\neg w_i w_j$ 的二项分布为：
 $$
+
 \begin{aligned}
+
 f(k_1; n_1, p_1) f(k_2; n_2, p_2) = \left(\begin{array}{c}n_{1} \\k_{1}\end{array}\right) p_{1}^{k_{1}}(1-p_{1})^{{n_{1}-k_{1}}} \left(\begin{array}{c}n_{2} \\k_{2}\end{array}\right) p_{2}^{k_{2}}(1-p_{2})^{{n_{2}-k_{2}}}.
+
 \end{aligned}
+
 $$
-评估二元组 $w_iw_j$ 搭配强度的基本思想是检验两个假设：
 
-*   两个词 $w_i$ 和 $w_j$ 是搭配的一部分。在这种情况下，我们将有 $p_1 = P(w_j \vert w_i) \neq p_2= P(w_j \vert \neg w_i)$（依赖性假设，$H_{dep}$）。
+评估二元组$w_iw_j$搭配强度的基本思想是检验两个假设：
 
-*   两个词 $w_i$ 和 $w_j$ 独立出现。在这种情况下，我们将有 $p_1 = P(w_j \vert w_i) = p_2 = P(w_j \vert \neg w_i) = P(w_j) = p$（独立性假设，$H_{ind}$）。
+
+
+两个词 $w_i$ 和 $w_j$ 是搭配的一部分。在这种情况下，我们将有 $p_1 = P(w_j \vert w_i) \neq p_2= P(w_j \vert \neg w_i)$（依赖性假设，$H_{dep}$）。
+
+两个词 $w_i$ 和 $w_j$ 独立出现。在这种情况下，我们将有 $p_1 = P(w_j \vert w_i) = p_2 = P(w_j \vert \neg w_i) = P(w_j) = p$（独立性假设，$H_{ind}$）。
 
 假设比值的对数对应于：
+
 $$
+
 \begin{aligned}
+
 \begin{array}{lll}
+
 -2 \log \lambda &=& \displaystyle 2 \log \frac{H_{dep}}{H_{ind}},\\
+
 & =& \displaystyle 2 \log \frac{f(k_1; n_1, p_1) f(k_2; n_2, p_2)}{f(k_1; n_1, p) f(k_2; n_2, p)},\\
+
 &=& 2(\log f(k_1; n_1, p_1) + \log f(k_2; n_2, p_2) - \log f(k_1; n_1, p) \\
+
 & & - \log f(k_2; n_2, p)),\\
+
 \end{array}
+
 \end{aligned}
+
 $$
+
 其中 $k_1 = C(w_i, w_j)$，$n_1 = C(w_i)$，$k_2 = C(w_j ) - C(w_i ,w_j )$，$n_2 = N - C(w_i )$，且 $\log f(k; N, p) = k\log p + (N-k)\log (1 - p)$。
 
 使用表 10.10 中的计数和最大似然估计，我们有
+
 $$
+
 \begin{aligned}
+
 \begin{array}{lllll}
+
 p&=& P(w_j) &=& \displaystyle \frac{C(w_j )}{N},\\
+
 p_1 &=& P(w_j \vert w_i) &=& \displaystyle \frac{C(w_i ,w_j )}{C(w_i )}, \text{且}\\
+
 p_2 &=& P(w_j \vert \neg w_i) &=& \displaystyle \frac{C(w_j ) - C(w_i ,w_j )}{N - C(w_i )},\\
+
 \end{array}
+
 \end{aligned}
+
 $$
+
 表 10.10
 
 一个包含二元组计数的列联表，其中 $\neg w_i w_j$ 表示第一个词不是 $w_i$ 而第二个词是 $w_j$ 的二元组。*N* 是语料库中的单词数
 
 |   | $w_i$ | $\neg w_i$ |
+
 | --- | --- | --- |
+
 | $w_j$ | $C(w_i, w_j)$ | $C(\neg w_i, w_j) = C(w_j) - C(w_i, w_j)$ |
+
 | $\neg w_j$ | $C(w_i, \neg w_j) = C(w_i) - C(w_i, w_j)$ | $C(\neg w_i, \neg w_j) = N - C(w_i, w_j)$ |
 
 其中 *N* 是语料库中的单词数。
@@ -9658,8 +10234,6 @@ $$
 
 互信息函数遍历 `freq_bigrams` 列表并应用互信息公式：
 
-
-
 # 10.9.2 应用搭配度量
 
 为了具体观察三种度量方法提取的搭配，我们将它们应用于由*《伊利亚特》*和*《奥德赛》*组成的荷马语料库。我们将文本转换为小写，进行分词，并运行了第 10.9.2 节中的程序。表 10.11 展示了结果，并比较了根据互信息、t-分数和对数似然度得出的前 10 个最强搭配。
@@ -9669,16 +10243,27 @@ $$
 根据三种度量方法，在由*《伊利亚特》*和*《奥德赛》*组成的语料库上得出的前 10 个最强搭配。我们对互信息应用了 15 的截断值。
 
 | 排名 | 互信息 | t-分数 | 对数似然度 |
+
 | --- | --- | --- | --- |
+
 | 1 | rosy fingered | of the | son of |
+
 | 2 | mixing bowl | son of | of the |
+
 | 3 | barley meal | in the | the achaeans |
+
 | 4 | fingered dawn | the achaeans | i am |
+
 | 5 | dawn appeared | the trojans | the trojans |
+
 | 6 | thigh bones | he was | he was |
+
 | 7 | outer court | as he | at once |
+
 | 8 | aegis bearing | to the | as he |
+
 | 9 | morning rosy | on the | i will |
+
 | 10 | ox hide | i will | you are |
 
 互信息在唯一配对中达到最大值，其中配对的第一和第二个成员也是唯一的。这些独特的词语实际上并不重要；因此我们应用了截断值，以丢弃在语料库中出现次数少于 15 次的配对。表 10.11 中通过互信息获得的搭配反映了荷马世界中的概念或术语，例如 *rosy fingered*、*barley meal* 或 *ox hide* 等配对。考虑到输入语料库，这并不奇怪。
@@ -9710,8 +10295,6 @@ Pierre M. Nugues^(1  )(1)瑞典隆德大学计算机科学系
 一个表格描绘了每章的字符计数。字符总数如下。40。未重音字母从 1 到 z 都存在。
 
 图 11.1
-
-
 
 每章的字符计数，其中 `fr` 和 `en` 后缀分别表示语言，即法语或英语。总共有多达 40 个字符：从 `a` 到 `z` 的 26 个无重音字母和 14 个法语重音字母：`à`、`â`、`é` 等。
 
@@ -9775,63 +10358,61 @@ Us = U @ np.diag(s)
 
 2.  然后我们将使用图 11.1 中每个字符的计数来获得一个完整的示例。
 
-
-
 ### 11.3.1 字母 A 的计数
 
 对于第一个实验，我们将表 7.1 左侧的数据存储在一个矩阵`$${X}_{\text{original}}$$`中，并对其进行标准化，得到`$${X}_{\text{scaled}}$$`。对于这个非常小的数据集，我们省略了归一化步骤。
 
 $$
-\displaystyle \begin{aligned} {X}_{\text{original}} = \begin{bmatrix} 36961\. & 2503.\\ 43621\. & 2992.\\ 15694\. & 1042.\\ 36231\. & 2487.\\ 29945\. & 2014.\\ 40588\. & 2805.\\ 75255\. & 5062.\\ 37709.& 2643.\\ 30899.& 2126.\\ 25486\. & 1784.\\ 37497\. & 2641.\\ 40398\. & 2766.\\ 74105\. & 5047.\\ 76725\. & 5312.\\ 18317\. &1215.\\ \end{bmatrix} ;{X}_{\text{scaled}} = \begin{bmatrix} -0.232 &-0.2556\\ 0.1245 & 0.1275\\ -1.3706 &-1.4001\\ -0.2711 &-0.2681\\ -0.6076 &-0.6386\\ -0.0379& -0.019 \\ 1.818 & 1.749 \\ -0.192 &-0.1459\\ -0.5566& -0.5509\\ -0.8464& -0.8188\\ -0.2033& -0.1475\\ -0.048 &-0.0496\\ 1.7565& 1.7373\\ 1.8967 & 1.9449\\ -1.2302 &-1.2645\\ \end{bmatrix} \end{aligned}
-$$
+
+
+
+# 11.3.1 示例：字符的 SVD
+
+`\displaystyle \begin{aligned} {X}_{\text{original}} = \begin{bmatrix} 36961\. & 2503.\\ 43621\. & 2992.\\ 15694\. & 1042.\\ 36231\. & 2487.\\ 29945\. & 2014.\\ 40588\. & 2805.\\ 75255\. & 5062.\\ 37709.& 2643.\\ 30899.& 2126.\\ 25486\. & 1784.\\ 37497\. & 2641.\\ 40398\. & 2766.\\ 74105\. & 5047.\\ 76725\. & 5312.\\ 18317\. &1215.\\ \end{bmatrix} ;{X}_{\text{scaled}} = \begin{bmatrix} -0.232 &-0.2556\\ 0.1245 & 0.1275\\ -1.3706 &-1.4001\\ -0.2711 &-0.2681\\ -0.6076 &-0.6386\\ -0.0379& -0.019 \\ 1.818 & 1.749 \\ -0.192 &-0.1459\\ -0.5566& -0.5509\\ -0.8464& -0.8188\\ -0.2033& -0.1475\\ -0.048 &-0.0496\\ 1.7565& 1.7373\\ 1.8967 & 1.9449\\ -1.2302 &-1.2645\\ \end{bmatrix} \end{aligned}`
 
 然后我们对标准化后的矩阵应用 SVD（奇异值分解）。分解结果如下：
 
-$$
-\displaystyle \begin{aligned} {U} = \begin{bmatrix} -0.0630 & 0.1783\\ 0.0325 &-0.0225\\ -0.3577& 0.2233\\ -0.0696 &-0.0228\\ -0.1609 & 0.2348\\ -0.0073& -0.1429\\ 0.4606 & 0.5228\\ -0.0436 &-0.3491\\ -0.1430& -0.0429\\ -0.2150& -0.2087\\ -0.0453 &-0.4232\\ -0.0126& 0.0115\\ 0.4511& 0.1455\\ 0.4960 & -0.3645\\ -0.3221& 0.2605 \end{bmatrix} ; {\varSigma} = \begin{bmatrix} 5.4764 &0\\ 0 & 0.0933 \end{bmatrix} ;{V} = \begin{bmatrix} 0.7071 & 0.7071\\ 0.7071 &-0.7071 \end{bmatrix}. \end{aligned}
-$$
+`\displaystyle \begin{aligned} {U} = \begin{bmatrix} -0.0630 & 0.1783\\ 0.0325 &-0.0225\\ -0.3577& 0.2233\\ -0.0696 &-0.0228\\ -0.1609 & 0.2348\\ -0.0073& -0.1429\\ 0.4606 & 0.5228\\ -0.0436 &-0.3491\\ -0.1430& -0.0429\\ -0.2150& -0.2087\\ -0.0453 &-0.4232\\ -0.0126& 0.0115\\ 0.4511& 0.1455\\ 0.4960 & -0.3645\\ -0.3221& 0.2605 \end{bmatrix} ; {\varSigma} = \begin{bmatrix} 5.4764 &0\\ 0 & 0.0933 \end{bmatrix} ;{V} = \begin{bmatrix} 0.7071 & 0.7071\\ 0.7071 &-0.7071 \end{bmatrix}. \end{aligned}`
 
-`$${V}$$`中的第一个列向量对应于第 7.3 节给出的回归线方向，而第二个向量与之正交；`$${\varSigma }$$`包含奇异值；`$${U} {\varSigma }$$`包含各章节在由`$${V}$$`定义的新坐标系中的坐标。我们通过将`$${\varSigma }$$`中的其他值（此处为第二个值）设为 0，将点投影到某个轴上，例如第一个轴：
+`${V}$`中的第一个列向量对应于第 7.3 节给出的回归线方向，而第二个向量与之正交；`${\varSigma }$`包含奇异值；`${U} {\varSigma }$`包含各章节在由`${V}$`定义的新坐标系中的坐标。我们通过将`${\varSigma }$`中的其他值（此处为第二个值）设为 0，将点投影到某个轴上，例如第一个轴：
 
 ![](img/116925_3_En_11_Equd_HTML.png)
 
-normal upper Sigma equals Start 2 By 2 Matrix 1st Row 1st Column 5.4764 2nd Column 0 2nd Row 1st Column 0 2nd Column 0 EndMatrix period
+`normal upper Sigma equals Start 2 By 2 Matrix 1st Row 1st Column 5.4764 2nd Column 0 2nd Row 1st Column 0 2nd Column 0 EndMatrix period`
 
-图 11.3 在三个面板中展示了分析结果。左侧面板显示原始的标准化数据集；中间面板显示旋转后的数据集，对应于`$${U} {\varSigma }$$`；右侧面板显示在第一个奇异向量上的投影。这相当于从 2 维降到 1 维，等同于投影到回归线上。
+图 11.3 在三个面板中展示了分析结果。左侧面板显示原始的标准化数据集；中间面板显示旋转后的数据集，对应于`${U} {\varSigma }$`；右侧面板显示在第一个奇异向量上的投影。这相当于从 2 维降到 1 维，等同于投影到回归线上。
 
 ![](img/116925_3_En_11_Fig3_HTML.png)
 
 三张图分别展示了带有奇异向量的标准化数据集、旋转后的数据集以及第一个奇异向量。
 
-图 11.3
+**图 11.3**
 
 左侧面板：带有奇异向量的标准化数据集；中间面板：旋转后的数据集，注意刻度的变化；右侧面板：在第一个（水平）奇异向量上的投影
 
-### 11.3.2 所有字符的计数
+## 11.3.2 所有字符的计数
 
 既然我们已经了解了二维数据如何旋转和投影，现在让我们将分解应用于图 11.1 中的所有字符。这次分解产生了一个包含 30 个奇异值的向量，范围从 30.17 到 1.34 `$10^{-14}$`，我们可以将其与相应方向所携带的信息量联系起来。
 
-将数据投影到与两个最大奇异值相关的平面上，可以将维度从 30 降到 2，同时保留了点之间的大部分方差。为此，我们只需将`$${\varSigma }$$`中除前两个之外的所有奇异值设为 0。图 11.4 显示了截断后的`$${U} {\varSigma }$$`矩阵各行对应的投影章节。
+将数据投影到与两个最大奇异值相关的平面上，可以将维度从 30 降到 2，同时保留了点之间的大部分方差。为此，我们只需将`${\varSigma }$`中除前两个之外的所有奇异值设为 0。图 11.4 显示了截断后的`${U} {\varSigma }$`矩阵各行对应的投影章节。
 
 ![](img/116925_3_En_11_Fig4_HTML.png)
 
 两张图展示了截断 U sigma 矩阵各行对应的投影章节。上图：英文章节在左侧，而法文章节在右侧。下图：图表呈现上升趋势。
 
-图 11.4
+**图 11.4**
 
 左侧面板：投影到平面上的章节。英文章节在*x*轴左侧，而法文章节在右侧；右侧面板：奇异值的累积和。前两个值约占总和的 40%
 
-结果非常显著：在图的左侧面板中，章节形成了两个相对紧凑的簇，分别位于*x*轴的左侧和右侧，对应于英文和法文版本。此外，尽管远非完美，我们可以应用一个平移向量`$${\mathbf {v}}_{\text{French\_to\_English}}$$`来根据法文章节的位置预测英文章节的大致位置：
+结果非常显著：在图的左侧面板中，章节形成了两个相对紧凑的簇，分别位于*x*轴的左侧和右侧，对应于英文和法文版本。此外，尽管远非完美，我们可以应用一个平移向量`${\mathbf {v}}_{\text{French\_to\_English}}$`来根据法文章节的位置预测英文章节的大致位置：
 
-$$
-\displaystyle \begin{aligned} \text{chapter\_in\_English} \approx \text{chapter\_in\_French} + {\mathbf{v}}_{\text{French\_to\_English}}. \end{aligned}
-$$
+`\displaystyle \begin{aligned} \text{chapter\_in\_English} \approx \text{chapter\_in\_French} + {\mathbf{v}}_{\text{French\_to\_English}}. \end{aligned}`
 
 在图的右侧面板中，我们看到了奇异值的累积和：前两个值为 39.37，所有值的总和为 94.90。
 
-### 11.3.3 文档空间中的字符
+## 11.3.3 文档空间中的字符
 
-在图 11.1 中，我们在字符空间中表示了章节。我们可以做相反的事情：在文档空间中描述字符。这很简单；我们只需要转置`$${X}$$`，应用分解，并截断`$${U} {\varSigma }$$`。
+在图 11.1 中，我们在字符空间中表示了章节。我们可以做相反的事情：在文档空间中描述字符。这很简单；我们只需要转置`${X}$`，应用分解，并截断`${U} {\varSigma }$`。
 
 图 11.5 展示了结果。同样，它使我们能够快速可视化字符相对于法语和英语的特性。在法语中常见但在英语中罕见的带重音字母，如É或È，聚集在左下角；在法语和英语中都罕见的字母，如Ë或Æ，位于左侧角落；在法语中罕见但在英语中常见的字母位于右侧；而在法语和英语中频率相当的字母则位于中间。因此，我们可以粗略地将*x*轴解释为从法语到英语的方向；而*y*轴则是一种稀有度-频率轴。
 
@@ -9839,19 +10420,17 @@ $$
 
 一张图，y 轴值范围从 8 到-2，x 轴值范围从-6 到 8。点散布在-4 到 6 之间。
 
-图 11.5
+**图 11.5**
 
 投影到平面上的字符
 
-### 11.3.4 奇异值分解与主成分分析
-
-
+## 11.3.4 奇异值分解与主成分分析
 
 在自然语言处理文献中，我们发现刚才介绍的降维技术有两个名称：SVD 和主成分分析（PCA）。它们通常指代相同的事物，尽管存在一些细微差别。PCA 可以看作是 SVD 的一种即用型应用：
 
-*   它通常包含标准化处理，或至少进行中心化；
-*   输出维度是程序的一个参数；并且
-*   它只返回`UΣ`或`U`矩阵。
+- 它通常包含标准化处理，或至少进行中心化；
+- 输出维度是程序的一个参数；并且
+- 它只返回`UΣ`或`U`矩阵。
 
 我们使用 NumPy 来计算奇异值分解。PyTorch 有一个类似的函数：`torch.linalg.svd`。scikit-learn 为此提供了两个类：`PCA`和`TruncatedSVD`。这两个程序都有一个参数来设置要保留的维度数量，并返回一个截断矩阵。它们之间的区别在于`PCA`会对列进行中心化处理，而`TruncatedSVD`则直接应用于原始矩阵。最后，`fbpca`是 Facebook 非常快速的 PCA 实现。默认情况下，它也会对列进行中心化。
 
@@ -9860,6 +10439,7 @@ $$
 我们可以将上一节描述的针对字符的技术扩展到单词。矩阵结构将保持不变，但行将对应于语料库中的单词，列则对应于文档，或者更简单地说，对应于一个由几个单词组成的上下文，例如一个段落。表 11.1 中单词-文档对`(w_i, D_j)`的矩阵恰好是表 9.8 的转置。每个矩阵元素衡量了单词`w_i`和文档`D_j`之间的关联强度。
 
 **表 11.1**
+
 单词-文档矩阵。每个单元格`(w_i, D_j)`包含`w_i`和`D_j`之间的关联分数
 
 | 单词\D# | `D_1` | `D_2` | `D_3` | **…** | `D_n` |
@@ -9886,13 +10466,9 @@ Dumais（1991）描述了权重的变体，其中计算文档*j*中术语*i*对�
 
 ## 11.5 基于共现矩阵的词嵌入
 
-
-
 潜在语义索引将文档作为单词的上下文。然而，在许多情况下，我们拥有的文档数量少于单词数量，这使得使用该技术计算词嵌入变得困难。例如，想象一个仅包含单个超长文档的语料库。我们可以不考虑文档，而是考虑一个以焦点词 `w_i` 为中心的左右窗口。单词上下文 `C_j`（替代文档 `D_j`）则被定义为以 `w_i` 为中心、包含 2*K* 个单词的窗口：
 
-$$
-\displaystyle \begin{aligned} w_{i-K}, w_{i-K+1}, \ldots, w_{i-1}, \underline{{w}_i}, w_{i+1}, \ldots, w_{i+K-1}, w_{i+K}, \end{aligned}
-$$
+`\displaystyle \begin{aligned} w_{i-K}, w_{i-K+1}, \ldots, w_{i-1}, \underline{{w}_i}, w_{i+1}, \ldots, w_{i+K-1}, w_{i+K}, \end{aligned}`
 
 利用这个上下文，表 11.1 中关联分数 `X(w_i, D_j)` 的一个非常简单的替代方法是使用计数：`C_{i\neq k}(w_i, w_k), w_k \in C_j`，该计数基于语料库中 `w_i` 的所有上下文计算，如表 11.2 所示。该矩阵的大小为 `n \times n`，其中 *n* 是语料库中唯一单词的数量。主成分分析（PCA）将使我们能够将 `U \Sigma` 的列截断为 50、100、300 或 500 维，并从其行中创建词嵌入。
 
@@ -9982,9 +10558,9 @@ C_dict = build_C(words_idx, K)
 
 ### 11.5.3 应用 PCA
 
-
-
 我们现在已获得表 11.2 中所需的数据，并可以对其进行降维处理。在此之前，由于我们的数值库只能对矩阵应用 PCA，我们必须先将共现词典转换为 NumPy 数组。为此，我们创建一个大小为词汇表尺寸的零方矩阵，并将词典中的值赋给它：
+
+
 
 ```python
 def build_matrix(C_dict):
@@ -10001,13 +10577,13 @@ def build_matrix(C_dict):
 cooc_mat = build_matrix(C_dict)
 ```
 
-我们使用 Facebook 的 PCA 计算*U*、![$$\varSigma $$](img/116925_3_En_11_Chapter_TeX_IEq122.png)和*V*矩阵，因为它速度非常快。在下一条语句中，我们将*U*的行向量的降维维度设为 50：
+我们使用 Facebook 的 PCA 计算`U`、![$$\varSigma $$](img/116925_3_En_11_Chapter_TeX_IEq122.png)和`V`矩阵，因为它速度非常快。在下一条语句中，我们将`U`的行向量的降维维度设为 50：
 
 ```python
 (U, s, Va) = fbpca.pca(cooc_mat, 50)
 ```
 
-我们通过语句 `U @ np.diag(s)` 计算嵌入向量 ![$$U\varSigma $$](img/116925_3_En_11_Chapter_TeX_IEq123.png)。
+我们通过语句`U @ np.diag(s)`计算嵌入向量 ![$$U\varSigma $$](img/116925_3_En_11_Chapter_TeX_IEq123.png)。
 
 ### 11.5.4 保存向量
 
@@ -10044,7 +10620,7 @@ df.to_csv('cooc50d.txt', sep=' ', header=False)
 
 ### 11.6.2 编程实现
 
-PyTorch 有一个 `nn.CosineSimilarity()` 函数，它接受一个行向量 ![$$\mathbf {u}$$](img/116925_3_En_11_Chapter_TeX_IEq126.png) 和一个矩阵 *E* 作为输入，并默认沿维度 1 返回一个相似度向量。以下函数：
+PyTorch 有一个`nn.CosineSimilarity()`函数，它接受一个行向量 ![$$\mathbf {u}$$](img/116925_3_En_11_Chapter_TeX_IEq126.png) 和一个矩阵`E`作为输入，并默认沿维度 1 返回一个相似度向量。以下函数：
 
 ```python
 def most_sim_vecs(u, E, N=10):
@@ -10055,9 +10631,9 @@ def most_sim_vecs(u, E, N=10):
     return sorted_vectors[1:N + 1]
 ```
 
-计算 *E* 中与 ![$$\mathbf {u}$$](img/116925_3_En_11_Chapter_TeX_IEq127.png) 最相似的 *N* 个向量的列表，并返回它们的索引。请注意，![$$\mathbf {u}$$](img/116925_3_En_11_Chapter_TeX_IEq128.png) 和 *E* 必须是 PyTorch 张量，并且我们使用 `torch.from_numpy()` 函数将 NumPy 数组转换为张量。
+计算`E`中与 ![$$\mathbf {u}$$](img/116925_3_En_11_Chapter_TeX_IEq127.png) 最相似的`N`个向量的列表，并返回它们的索引。请注意，![$$\mathbf {u}$$](img/116925_3_En_11_Chapter_TeX_IEq128.png) 和`E`必须是 PyTorch 张量，并且我们使用`torch.from_numpy()`函数将 NumPy 数组转换为张量。
 
-以荷马的《伊利亚特》和《奥德赛》作为语料库，上下文窗口为四个单词，对于共现矩阵，*he*、*she*、*ulysses*、*penelope*、*achaeans* 和 *trojans* 这三个最相似的词分别是：
+以荷马的《伊利亚特》和《奥德赛》作为语料库，上下文窗口为四个单词，对于共现矩阵，`he`、`she`、`ulysses`、`penelope`、`achaeans`和`trojans`这三个最相似的词分别是：
 
 ```
 he ['she', 'it', 'they']
@@ -10087,23 +10663,22 @@ trojans ['sea', 'danaans', 'achaeans']
 
 ![$$\displaystyle \begin{aligned} I(w_i ,w_j ) = \log_2 \frac{P(w_i ,w_j )}{P(w_i )P(w_j )}, \end{aligned}$$](img/116925_3_En_11_Chapter_TeX_Equj.png)
 
-我们已经从表 11.2 或第 11.5 节程序中的 `cooc_mat` 获得了计数。
+我们已经从表 11.2 或第 11.5 节程序中的`cooc_mat`获得了计数。
 
 我们将首先根据计数估计概率。我们必须考虑到，每个单词或单词对在表中出现的次数远多于在语料库中出现的次数。
 
-1.  为了归一化 ![$$C(w_i, w_j)$$](img/116925_3_En_11_Chapter_TeX_IEq129.png) 计数，我们必须将它们除以矩阵中所有元素的总和。这只需除以 `np.sum(cooc_mat)`；
+1.  为了归一化 ![$$C(w_i, w_j)$$](img/116925_3_En_11_Chapter_TeX_IEq129.png) 计数，我们必须将它们除以矩阵中所有元素的总和。这只需除以`np.sum(cooc_mat)`；
 
-2.  对于焦点词 ![$$w_i$$](img/116925_3_En_11_Chapter_TeX_IEq130.png)，其总计数是第 *i* 行元素的总和。![$$P(w_i)$$](img/116925_3_En_11_Chapter_TeX_IEq131.png) 然后是这个总和除以总计数；
+2.  对于焦点词 ![$$w_i$$](img/116925_3_En_11_Chapter_TeX_IEq130.png)，其总计数是第`i`行元素的总和。![$$P(w_i)$$](img/116925_3_En_11_Chapter_TeX_IEq131.png) 然后是这个总和除以总计数；
 
-3.  最后，对于上下文词 ![$$w_j$$](img/116925_3_En_11_Chapter_TeX_IEq132.png)，其总计数是第 *j* 列元素的总和。![$$P(w_i)$$](img/116925_3_En_11_Chapter_TeX_IEq133.png) 然后是这个总和除以总计数。
+3.  最后，对于上下文词 ![$$w_j$$](img/116925_3_En_11_Chapter_TeX_IEq132.png)，其总计数是第`j`列元素的总和。![$$P(w_i)$$](img/116925_3_En_11_Chapter_TeX_IEq133.png) 然后是这个总和除以总计数。
 
 有了这些计数，我们就可以从共现矩阵计算 ![$$\frac {P(w_i ,w_j )}{P(w_i )P(w_j )}$$](img/116925_3_En_11_Chapter_TeX_IEq134.png)。
 
 下一步是计算单元格的对数。给定矩阵，这是不可能的，因为某些词对 ![$$(w_i, w_j)$$](img/116925_3_En_11_Chapter_TeX_IEq135.png) 的计数为 0，导致负无穷值。为了解决这个问题，Bullinaria 和 Levy (2007) 提议，当一对词未出现时，将其互信息设为零，并且为了与其他词对保持一致，也将具有负互信息的词对设为零。这意味着我们保留正值，对应于比随机出现更频繁的关联，而将其余的设为零。
 
-
-
 最后，我们可以使用这个函数计算正点互信息矩阵：
+
 ```python
 def build_pmi_mat(cooc_mat):
     pair_cnt = np.sum(cooc_mat)
@@ -10118,11 +10693,15 @@ def build_pmi_mat(cooc_mat):
     mi_mat[mi_mat < 0.0] = 0.0
     return mi_mat
 ```
+
 其中，`np.log2()`的`where`参数告诉它不要对零元素应用该函数，而`out`参数则用 0 来替换它们。我们使用以下代码计算正点互信息矩阵：
+
 ```python
 pmi_mat = build_pmi_mat(cooc_mat)
 ```
+
 在荷马作品上计算正点互信息后，对`pmi_mat`应用`fbpca()`进行 PCA 降维至 50 维，并检索最相似的词，我们得到以下列表：
+
 ```
 he ['him', 'his', 'was']
 she ['her', 'herself', 'minerva']
@@ -10131,35 +10710,44 @@ penelope ['telemachus', 'euryclea', 'nurse']
 achaeans ['trojans', 'danaans', 'hector']
 trojans ['achaeans', 'danaans', 'battle']
 ```
+
 这看起来似乎比前一种方法的相关性稍弱一些。
 
 ## 11.8 GloVe
 
-全局向量（Global Vectors）或 GloVe（Pennington 等人 2014）是另一种从语料库创建词嵌入的技术。与 PCA 类似，GloVe 的假设是：具有相似含义的词会出现在相似的上下文中。为了对此进行数值化表示，作者提取了与表 11.2 中相同的共现计数，上下文范围为中心词左右各 10 个词。他们还根据`1/d`对每个上下文词的计数进行了加权，其中*d*是到中心词的距离，如第 11.5 节所述。
+全局向量（Global Vectors）或 GloVe（Pennington 等人 2014）是另一种从语料库创建词嵌入的技术。与 PCA 类似，GloVe 的假设是：具有相似含义的词会出现在相似的上下文中。为了对此进行数值化表示，作者提取了与表 11.2 中相同的共现计数，上下文范围为中心词左右各 10 个词。他们还根据`1/d`对每个上下文词的计数进行了加权，其中`d`是到中心词的距离，如第 11.5 节所述。
 
 ### 11.8.1 模型
 
 在第 11.6 节中，我们通过余弦相似度评估了两个词`w_i`和`w_j`的嵌入向量之间的语义相似性。GloVe 则使用嵌入向量的点积，使其与`w_j`在`w_i`附近出现的次数相匹配。更准确地说，GloVe 将中心词`w_i`的嵌入向量与其上下文词`w_j`的嵌入向量的点积，加上两个偏置项，建模为等于它们加权共现计数的对数：
+
 ```
 E_L(w_i) · E_R(w_j) + b_L(w_i) + b_R(w_j) = log C(w_i, w_j)
 ```
+
 其中`E_L(w_i)`和`b_L(w_i)`是中心词的嵌入向量及其偏置，`E_R(w_j)`和`b_R(w_j)`是上下文词的嵌入向量及其偏置。
 
 ### 11.8.2 损失函数
 
 我们描述的模型对应于一个优化问题，我们将其重新表述为一个损失函数，即一对词的平方误差：
+
 ```
 (E_L(w_i) · E_R(w_j) + b_L(w_i) + b_R(w_j) - log C(w_i, w_j))²
 ```
+
 以及整个语料库的平方误差之和或平均值。于是我们得到：
+
 ```
 L = Σ_{i, j = 1}^V (E_L(w_i) · E_R(w_j) + b_L(w_i) + b_R(w_j) - log C(w_i, w_j))²
 ```
+
 我们在第 11.7 节讨论互信息时看到，对数可能会带来问题，因为表 11.2 中包含零值。GloVe 通过在`C(w_i, w_j) = 0`时将损失设为零来解决这个问题。为此，它定义了函数：
+
 ```
 f(x) = { (x / x_max)^α, 如果 x < x_max,
          1,              否则 }
 ```
+
 如图 11.6 所示，并将其与平方误差相乘。因此，当计数为零时，损失为零，因为`f(0) = 0`，并且根据惯例`0 · log 0 = 0`。此外，Pennington 等人（2014）将`x_max`设为 100，`α`设为`3/4`。
 
 ![一张 f(X_ij)与 X_ij 关系的折线图。该线从原点开始向上延伸。数值如下。f(x) = 1。f(x) = (x / x_max)^α。](img/116925_3_En_11_Fig6_HTML.png)
@@ -10169,9 +10757,11 @@ f(x) = { (x / x_max)^α, 如果 x < x_max,
 GloVe 的加权函数，其中`α = 3/4`
 
 现在我们有了 GloVe 损失的最终定义：
+
 ```
 L = Σ_{i, j = 1}^V f(C(w_i, w_j)) (E_L(w_i) · E_R(w_j) + b_L(w_i) + b_R(w_j) - log C(w_i, w_j))²
 ```
+
 这样的损失使我们能够通过梯度下降来拟合嵌入向量，我们现在将描述如何使用 PyTorch 来实现这一点。
 
 ### 11.8.3 嵌入向量
@@ -10179,6 +10769,7 @@ L = Σ_{i, j = 1}^V f(C(w_i, w_j)) (E_L(w_i) · E_R(w_j) + b_L(w_i) + b_R(w_j) -
 用于统计共现次数`C(w_i, w_j)`的语料库预处理步骤与第 11.5 节完全相同。然后，我们将表示单词的嵌入向量存储在一个查找表中，作为给定维度的行。在训练之前，它们只是随机值。
 
 在 PyTorch 中，我们为 9768 个词（词汇表大小）创建一个嵌入表，其中每个词的嵌入维度为 5，语句如下：
+
 ```python
 >>> embedding_dim = 5
 >>> embedding = nn.Embedding(vocab_size, embedding_dim)
@@ -10190,9 +10781,11 @@ tensor([[-1.1903,  0.6513, -0.0738, -0.8198,  1.0269],
         [ 0.9579,  0.0194,  0.3023, -0.3885,  0.4006]],
        grad_fn=<SliceBackward0>)
 ```
+
 这些参数默认是可训练的。
 
 然后，我们使用一个索引张量来提取嵌入向量：
+
 ```python
 >>> word_idx = torch.LongTensor([3, 2, 1])
 >>> embedding(word_idx)[:5]
@@ -10201,7 +10794,9 @@ tensor([[-2.2183, -1.3953,  0.6825,  0.6301,  1.1582],
         [ 1.7192,  1.9402,  0.8532,  0.0069,  0.1495]],
        grad_fn=<EmbeddingBackward0>)
 ```
+
 一旦我们训练好嵌入向量，我们将保存它们，并可能在其他应用中重用。我们使用`from_pretrained()`方法加载训练好的嵌入向量：
+
 ```python
 >>> rand_matrix = torch.rand((vocab_size, embedding_dim))
 >>> embedding_rand = nn.Embedding.from_pretrained(
@@ -10209,16 +10804,17 @@ tensor([[-2.2183, -1.3953,  0.6825,  0.6301,  1.1582],
     freeze=False)
 ```
 
-
-
-我们可以通过将 `freeze` 参数设置为 `false` 或 `true` 来决定这些嵌入是否可训练。
+我们可以通过将`freeze`参数设置为`false`或`true`来决定这些嵌入是否可训练。
 
 ### 11.8.4 数据加载器
 
-为了在训练循环中建模数据，我们将使用 PyTorch 的数据集和数据加载器，如第 8.5.3 节所述。我们将数据集表示为一个 `TensorDataset`，它包含两个参数：
+为了在训练循环中建模数据，我们将使用 PyTorch 的数据集和数据加载器，如第 8.5.3 节所述。我们将数据集表示为一个`TensorDataset`，它包含两个参数：
 
 1.  一个输入张量，包含对应于 ![$$(w_i, w_j)$$](img/116925_3_En_11_Chapter_TeX_IEq155.png) 的词对索引，以及
-2.  一个输出张量，包含表示 ![$$C(w_i, w_j)$$](img/116925_3_En_11_Chapter_TeX_IEq156.png) 的计数。
+
+
+
+## 2. 一个输出张量，包含表示 `C(w_i, w_j)` 的计数
 
 我们使用函数 `cooc_cnts2Xy()` 将保存计数的原始数据结构 `C_dict`（参见第 11.5 节）转换为这些张量：
 
@@ -10254,7 +10850,7 @@ def loss_fn(Cij_pred, Cij, alpha=0.75, x_max=100):
     return loss.mean()
 ```
 
-我们派生一个 `nn.Module` 类来计算嵌入的乘积。初始化创建两个嵌入表，其大小为词表大小乘以嵌入维度。它还创建两个包含偏置的列嵌入。`forward()` 函数计算一批词对中 ![$$w_i$$](img/116925_3_En_11_Chapter_TeX_IEq157.png) 和 ![$$w_j$$](img/116925_3_En_11_Chapter_TeX_IEq158.png) 的点积，并加上偏置。
+我们派生一个 `nn.Module` 类来计算嵌入的乘积。初始化创建两个嵌入表，其大小为词表大小乘以嵌入维度。它还创建两个包含偏置的列嵌入。`forward()` 函数计算一批词对中 `w_i` 和 `w_j` 的点积，并加上偏置。
 
 ```python
 class GloVe(nn.Module):
@@ -10323,7 +10919,7 @@ achaeans ['trojans', 'suitors', 'danaans']
 
 需要用 `goddess` 一词填空。这种设置与填空问卷或 *完形填空测试* (Taylor 1953) 相同。
 
-在机器学习中，这个任务对应于一个预测任务。输入 ![$$\mathbf {x}$$](img/116925_3_En_11_Chapter_TeX_IEq159.png)（称为上下文）是一个缺少一个词的词序列。这个缺失的词或目标就是 *y* 答案。我们可以很容易地从任何文本中创建一个数据集。使用我们上面的例子和五个词的序列，我们通过移除中间的词来生成 ![$${X}$$](img/116925_3_En_11_Chapter_TeX_IEq160.png) 上下文，并构建要预测的词的 ![$$\mathbf {y}$$](img/116925_3_En_11_Chapter_TeX_IEq161.png) 向量：
+在机器学习中，这个任务对应于一个预测任务。输入 `x`（称为上下文）是一个缺少一个词的词序列。这个缺失的词或目标就是 `y` 答案。我们可以很容易地从任何文本中创建一个数据集。使用我们上面的例子和五个词的序列，我们通过移除中间的词来生成 `X` 上下文，并构建要预测的词的 `y` 向量：
 
 ![](img/116925_3_En_11_Equp_HTML.png)
 
@@ -10335,7 +10931,7 @@ achaeans ['trojans', 'suitors', 'danaans']
 
 虽然之前的技术使用了共现关系，但 word2vec 从 one-hot 编码的词（以索引形式）作为输入开始，并在神经网络内部进行降维。为了计算嵌入，我们首先训练一个模型来根据上下文预测词，然后提取模型的输入权重，这些权重将对应于 CBOW 嵌入。
 
-给定一个训练语料库，第一步是提取其词汇表。网络输入由上下文词组成，这些词通过它们在词汇表中的索引进行编码，后面跟着一个 **嵌入层。** 正如我们在第 11.8.3 节所见，这个层只是一个查找机制，它将词索引替换为其稠密表示：嵌入维度的向量。实际上，一个稠密表示是一个 10-300 维的可训练向量。下一层计算嵌入向量的和或平均值，得到一个单一的向量。最后，一个线性层和一个 softmax 函数预测目标词。这最后一层的权重数量与嵌入的维度相同；参见图 11.7。
+给定一个训练语料库，第一步是提取其词汇表。网络输入由上下文词组成，这些词通过它们在词汇表中的索引进行编码，后面跟着一个 **嵌入层**。正如我们在第 11.8.3 节所见，这个层只是一个查找机制，它将词索引替换为其稠密表示：嵌入维度的向量。实际上，一个稠密表示是一个 10-300 维的可训练向量。下一层计算嵌入向量的和或平均值，得到一个单一的向量。最后，一个线性层和一个 softmax 函数预测目标词。这最后一层的权重数量与嵌入的维度相同；参见图 11.7。
 
 ![](img/116925_3_En_11_Fig7_HTML.png)
 
@@ -10345,8 +10941,6 @@ achaeans ['trojans', 'suitors', 'danaans']
 
 CBOW 架构。改编自 Mikolov 等人 (2013a)
 
-
-
 我们随机初始化词的稠密向量表示。然后通过拟合过程学习向量参数。通过这种技术，词嵌入对应于网络第一层的权重。
 
 ### 11.9.3 编程实现 CBOW
@@ -10355,7 +10949,7 @@ CBOW 架构。改编自 Mikolov 等人 (2013a)
 
 在图 11.7 中，输入由五个词或五个词的批次组成。我们首先需要格式化数据以适应这种输入。我们使用与第 11.5.1 节相同的语句来分词并创建索引。我们将它们应用于由《*伊利亚特*》和《*奥德赛*》拼接而成的语料库。
 
-然后，给定上下文大小`c_size`为 5，左右上下文`w_size`为 2，我们使用此函数创建`X`中的上下文列表和`y`中待预测的词列表：
+然后，给定上下文大小 `c_size` 为 5，左右上下文 `w_size` 为 2，我们使用此函数创建 `X` 中的上下文列表和 `y` 中待预测的词列表：
 
 ```python
 def create_Xy(words):
@@ -10368,7 +10962,7 @@ def create_Xy(words):
     return X, y
 ```
 
-我们将此函数应用于词列表，得到与 CBOW 描述中相同的`X`值：
+我们将此函数应用于词列表，得到与 CBOW 描述中相同的 `X` 值：
 
 ```python
 >>> X, y = create_Xy(words)
@@ -10376,27 +10970,27 @@ def create_Xy(words):
 [['sing', 'o', 'the', 'anger'], ['o', 'goddess', 'anger', 'of'], ['goddess', 'the', 'of', 'achilles']]
 ```
 
-以及`y`：
+以及 `y`：
 
 ```python
 >>> y[2:5]
 ['goddess', 'the', 'anger']
 ```
 
-为了创建等效的张量，我们需要数值。我们使用索引列表`words_idx`作为输入调用`create_Xy()`，而不是使用词：
+为了创建等效的张量，我们需要数值。我们使用索引列表 `words_idx` 作为输入调用 `create_Xy()`，而不是使用词：
 
 ```python
 X, y = create_Xy(words_idx)
 ```
 
-然后我们将`X`和`y`转换为 PyTorch 张量，即输入和目标值：
+然后我们将 `X` 和 `y` 转换为 PyTorch 张量，即输入和目标值：
 
 ```python
 X = torch.LongTensor(X)
 y = torch.LongTensor(y)
 ```
 
-现在`X`中的词被替换为索引：
+现在 `X` 中的词被替换为索引：
 
 ```python
 >>> X[2:5]
@@ -10405,14 +10999,14 @@ tensor([[7663, 5691, 8548,  358],
         [3697, 8548, 5735,   67]])
 ```
 
-以及`y`：
+以及 `y`：
 
 ```python
 >>> y[2:5]
 tensor([3697, 8548,  358])
 ```
 
-### 嵌入
+#### 嵌入
 
 图 11.7 中的第一层由一个嵌入层组成。正如我们在第 11.8.3 节所见，这只是一个查找表，我们以给定维度的行形式存储嵌入向量。在我们训练它们之前，它们只是随机值。
 
@@ -10424,9 +11018,9 @@ tensor([3697, 8548,  358])
 torch.Size([3, 4, 5])
 ```
 
-其中第一个轴对应于批处理大小，这里是 3，从`X[2]`到`X[4]`；第二个轴对应于输入大小，这里是构成上下文的四个词；第三个轴是嵌入向量的维度：5。
+其中第一个轴对应于批处理大小，这里是 3，从 `X[2]` 到 `X[4]`；第二个轴对应于输入大小，这里是构成上下文的四个词；第三个轴是嵌入向量的维度：5。
 
-在图 11.7 中，我们对构成上下文的嵌入求和或计算均值。我们只需在张量上添加`sum()`或`mean()`，并指定要操作的维度，这里是四个上下文词：
+在图 11.7 中，我们对构成上下文的嵌入求和或计算均值。我们只需在张量上添加 `sum()` 或 `mean()`，并指定要操作的维度，这里是四个上下文词：
 
 ```python
 >>> embedding(X[2:5]).mean(dim=1)
@@ -10438,7 +11032,7 @@ tensor([[ 0.0108, -0.6135,  0.1026,  0.0504,  0.3282],
 
 #### 嵌入袋
 
-由于嵌入的求和或均值是常见操作，PyTorch 有一个专门的嵌入类`EmbeddingBag`来自动计算它，默认是均值。
+由于嵌入的求和或均值是常见操作，PyTorch 有一个专门的嵌入类 `EmbeddingBag` 来自动计算它，默认是均值。
 
 ```python
 >>> embedding_bag = nn.EmbeddingBag(vocab_size, embedding_dim)
@@ -10451,7 +11045,7 @@ embedding_bag = nn.EmbeddingBag.from_pretrained(
     embedding.state_dict()['weight'])
 ```
 
-结果与上一节中使用`mean()`的结果相同：
+结果与上一节中使用 `mean()` 的结果相同：
 
 ```python
 >>> embedding_bag(X[2:5])
@@ -10485,7 +11079,7 @@ dataset = TensorDataset(X, y)
 dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
 ```
 
-训练循环与第 8.​8 节中的相同。
+训练循环与第 8.8 节中的相同。
 
 #### CBOW 嵌入
 
@@ -10505,7 +11099,7 @@ model[0].weight
 
 #### 语义相似度
 
-一旦我们的模型训练完成，我们可以使用第 11.6 节中的函数计算几个词的余弦相似度。使用批处理大小为 1024，`mean()`函数聚合向量，以及五个训练周期，`he`、`she`、`ulysses`、`penelope`、`achaeans`和`trojans`的五个最相似词分别是：
+一旦我们的模型训练完成，我们可以使用第 11.6 节中的函数计算几个词的余弦相似度。使用批处理大小为 1024，`mean()` 函数聚合向量，以及五个训练周期，`he`、`she`、`ulysses`、`penelope`、`achaeans` 和 `trojans` 的五个最相似词分别是：
 
 ```
 he ['she', 'they', 'i']
@@ -10522,46 +11116,60 @@ trojans ['danaans', 'achaeans', 'argives']
 
 #### 模型
 
-在 skipgram 任务中，我们试图预测给定词的上下文，即其周围的词。例如，取以下句子中的词`goddess`：
+在 skipgram 任务中，我们试图预测给定词的上下文，即其周围的词。例如，取以下句子中的词 `goddess`：
 
 > Sing, O goddess, the anger of Achilles son of Peleus,
 
-
-
 并且在其左右各两个词的窗口内，我们将预测：*Sing*、*O*、*the* 和 *anger*。为此，skipgram 模型试图最大化上下文的平均对数概率。对于一个由 *T* 个词组成的语料库序列 `w_1, w_2, \ldots , w_T`，这可以表示为：
+
+
+
+# 11.9 Skipgrams 负采样
+
+## 11.9.1 Skipgram 模型
+
+Skipgram 模型的目标函数如下：
+
 ```
 \frac{1}{T} \sum_{t=c + 1}^{T-c} \sum_{\substack{j = -c, \\ j \neq 0}}^{c} \log P(w_{t + j}|w_t),
 ```
-其中 *c* 是上下文大小。以我们的例子和单词 *goddess* 为例，这对应于以下对数的总和：`P(\text{sing}|\text{goddess})`、`P(\text{o}|\text{goddess})`、`P(\text{the}|\text{goddess})` 和 `P(\text{anger}|\text{goddess})`。
 
-给定一个输入词 `w_i`，例如 *goddess*，我们使用它们各自嵌入向量的点积来计算单词 `w_o` 出现在其上下文中的概率 `P(w_o|w_i)`，其中 `{\mathbf {v}}_{w_i}` 是中心词的嵌入向量，`\mathbf {v'}_{w_o}` 是上下文词的嵌入向量。这个点积 `{\mathbf {v}}_{w_i} \cdot \mathbf {v'}_{w_o}` 反映了两个嵌入向量的接近程度。然后我们使用 softmax 函数对值进行归一化，得到总和为一的概率：
+其中`c`是上下文大小。以我们的例子和单词`goddess`为例，这对应于以下对数的总和：`P(\text{sing}|\text{goddess})`、`P(\text{o}|\text{goddess})`、`P(\text{the}|\text{goddess})`和`P(\text{anger}|\text{goddess})`。
+
+给定一个输入词`w_i`，例如`goddess`，我们使用它们各自嵌入向量的点积来计算单词`w_o`出现在其上下文中的概率`P(w_o|w_i)`，其中`{\mathbf {v}}_{w_i}`是中心词的嵌入向量，`\mathbf {v'}_{w_o}`是上下文词的嵌入向量。这个点积`{\mathbf {v}}_{w_i} \cdot \mathbf {v'}_{w_o}`反映了两个嵌入向量的接近程度。然后我们使用 softmax 函数对值进行归一化，得到总和为一的概率：
+
 ```
 P(w_o|w_i) = \frac{\exp({\mathbf{v}}_{w_i} \cdot \mathbf{v'}_{w_o})}{\sum_{w \in V} \exp({\mathbf{v}}_{w_i} \cdot \mathbf{v'}_w)},
 ```
-其中 *V* 是词汇表。
 
-#### Skipgrams 负采样
+其中`V`是词汇表。
 
-skipgram 的初始设置会导致一个参数数量巨大的模型。为了减少参数量，Mikolov 等人 (2013b) 提出了一种二元分类方法，他们提取由一个词和一个上下文词组成的词对作为正类，以及第二个词在上下文之外的词对作为负类。因此，当两个词共现时，类别标签为 `y = 1`，否则为 `y = 0`。
+## 11.9.2 负采样
+
+skipgram 的初始设置会导致一个参数数量巨大的模型。为了减少参数量，Mikolov 等人 (2013b) 提出了一种二元分类方法，他们提取由一个词和一个上下文词组成的词对作为正类，以及第二个词在上下文之外的词对作为负类。因此，当两个词共现时，类别标签为`y = 1`，否则为`y = 0`。
 
 我们用词的嵌入向量来表示这些词，并计算由输入词和上下文中的一个词组成的向量对的点积。对于负类，我们使用由输入词和从语料库中随机抽取的一个词组成的词对。
 
-再次使用我们的 *goddess* 例子，并取其左右各两个词的窗口，我们得到正类词对：
+再次使用我们的`goddess`例子，并取其左右各两个词的窗口，我们得到正类词对：
+
 ```
 X = \begin{bmatrix} \text{goddess} & \text{sing} \\ \text{goddess} & \text{o} \\ \text{goddess} & \text{the} \\ \text{goddess} & \text{anger} \end{bmatrix}; \mathbf{y} = \begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}
 ```
 
-对于每个正类词对，Mikolov 等人 (2013b) 提议随机抽取 *k* 个负类词对，例如 *labours*、*to*、*end*、*before*、*and* 等。
+对于每个正类词对，Mikolov 等人 (2013b) 提议随机抽取`k`个负类词对，例如`labours`、`to`、`end`、`before`、`and`等。
+
 ```
 X = \begin{bmatrix} \text{goddess} & \text{labours} \\ \text{goddess} & \text{to} \\ \text{goddess} & \text{end} \\ \text{goddess} & \text{before} \\ \text{goddess} & \ldots \end{bmatrix}; \mathbf{y} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ \ldots \end{bmatrix}
 ```
-其中 *k* 是一个介于 2 到 25 之间的参数。
 
-点积的范围是从 `- \infty` 到 `\infty`。为了使对数损失与神经网络架构兼容，我们使用逻辑曲线作为激活函数。请参见下面的损失函数。
+其中`k`是一个介于 2 到 25 之间的参数。
 
-#### 网络结构
+点积的范围是从`- \infty`到`\infty`。为了使对数损失与神经网络架构兼容，我们使用逻辑曲线作为激活函数。请参见下面的损失函数。
 
-根据这些定义，我们可以构建一个网络。与 CBOW 模型相反，其架构不是一个序列，我们需要像第 8.​5.​3 节那样定义一个新的类。我们有一个由输入词 `i_word` 和一个上下文词组成的词对，该上下文词对应于网络中的输出 `o_word`。这两个词分别通过我们在 `__init__` 方法中定义的嵌入层。在 `forward` 方法中，我们将输入 *X* 拆分为两列，并计算成对向量的点积：
+## 11.9.3 网络结构
+
+根据这些定义，我们可以构建一个网络。与 CBOW 模型相反，其架构不是一个序列，我们需要像第 8.5.3 节那样定义一个新的类。我们有一个由输入词`i_word`和一个上下文词组成的词对，该上下文词对应于网络中的输出`o_word`。这两个词分别通过我们在`__init__`方法中定义的嵌入层。在`forward`方法中，我们将输入`X`拆分为两列，并计算成对向量的点积：
+
 ```python
 class Skipgram(nn.Module):
     def __init__(self):
@@ -10578,23 +11186,28 @@ class Skipgram(nn.Module):
         return x
 ```
 
-#### 损失函数
+## 11.9.4 损失函数
 
 为了训练模型，我们需要一个损失函数。Mikolov 等人 (2013b) 根据网络输出（即输入和输出嵌入向量的点积）将其定义为：
+
 ```
 - \log \sigma ({\mathbf{v}}_{w_i} \cdot \mathbf{v'}_{w_o}) - \sum_{i = 1}^k \log \sigma(-{\mathbf{v}}_{w_i} \cdot \mathbf{v'}_{w_n}),
 ```
-其中 `\sigma` 是逻辑函数，`w_i` 是中心词，`w_o` 是上下文中的一个词，`w_n` 是上下文之外的一个词。这个损失函数反映了这样的特性：上下文中的词应该与中心词相似，而其他词则应该不相似。
 
-PyTorch 中没有这样的内置损失函数，所以我们需要自己定义。在第 11.8.5 节中，我们编写了一个函数来计算自定义损失。这里，我们将看到另一种方法，即使用一个类来处理具有相同签名 `loss_fn(y_pred, y)` 的批次，并返回批次的均值或总和。
+其中`\sigma`是逻辑函数，`w_i`是中心词，`w_o`是上下文中的一个词，`w_n`是上下文之外的一个词。这个损失函数反映了这样的特性：上下文中的词应该与中心词相似，而其他词则应该不相似。
 
-
+PyTorch 中没有这样的内置损失函数，所以我们需要自己定义。在第 11.8.5 节中，我们编写了一个函数来计算自定义损失。这里，我们将看到另一种方法，即使用一个类来处理具有相同签名`loss_fn(y_pred, y)`的批次，并返回批次的均值或总和。
 
 `y_pred`向量包含对正类和负类的预测。我们计算两个中间损失向量：对于类别 1，为`log σ(v_{w_i} · v'_{w_o})`；对于类别 0，为`log σ(-v_{w_i} · v'_{w_n})`。然后，我们通过与`y`进行逐点乘法来提取与正类相关的值：
+
 `y ⊙ log σ(v_{w_i} · v'_{w_o})`
+
 对于负类，则与`1 - y`进行逐点乘法：
+
 `(1 - y) ⊙ log σ(-v_{w_i} · v'_{w_n})`。
+
 我们将这两个向量相加，并计算均值以得到损失。这对应于以下类：
+
 ```python
 class NegSamplingLoss(nn.Module):
     def __init__(self):
@@ -10604,24 +11217,31 @@ class NegSamplingLoss(nn.Module):
         n = (1.0 - y) * torch.log(torch.sigmoid(-y_pred))
         return -(p + n).mean(dim=0)
 ```
+
 我们使用以下语句创建损失函数、模型和优化器：
+
 ```python
 model = Skipgram()
 loss_fn = NegSamplingLoss()
 optimizer = torch.optim.RMSprop(model.parameters(), lr=0.001)
 ```
 
-#### 数据集准备
+## 11.9.5 数据集准备
 
 与 CBOW 类似，我们对语料库进行分词，并通过遍历列表提取`(w_i, w_o)`对。然后，我们需要构建负样本对：`(w_i, w_n)`。接着，我们从它们的分布中随机抽取。我们可以使用以下函数来实现：
+
 ```python
 random.choices(word_idx, weights=frequencies, k=N)
 ```
+
 该函数将根据权重分布返回`k`个索引。
 
-为了得到分布，我们需要统计词频并除以语料库大小，从而得到一个概率分布*U*。然而，Mikolov 等人（2013b）注意到，对*U*应用幂次变换能获得更好的结果：
+为了得到分布，我们需要统计词频并除以语料库大小，从而得到一个概率分布`U`。然而，Mikolov 等人（2013b）注意到，对`U`应用幂次变换能获得更好的结果：
+
 `U(w) = C(w)^power / Σ_i C(w_i)^power`
+
 我们使用以下函数对初始计数或分布应用幂次变换：
+
 ```python
 def power_transform(dist, power):
     dist_pow = {k: math.pow(v, power)
@@ -10631,15 +11251,19 @@ def power_transform(dist, power):
                 for k, v in dist_pow.items()}
     return dist_pow
 ```
+
 并返回经过幂次变换的概率。我们使用`3/4`作为幂次。
 
-利用这些函数，我们可以构建索引的*X*和`y`矩阵，创建数据集和数据加载器，并运行训练循环。Mikolov 等人（2013b）还提出了对高频词进行下采样。为此，他们以如下概率丢弃语料库中的每个词*w*：
+利用这些函数，我们可以构建索引的`X`和`y`矩阵，创建数据集和数据加载器，并运行训练循环。Mikolov 等人（2013b）还提出了对高频词进行下采样。为此，他们以如下概率丢弃语料库中的每个词`w`：
+
 `P(w) = 1 - t√(Σ_i C(w_i) / C(w))`
+
 其中`t ≈ 0.003`。
 
-#### 语义相似性
+## 11.9.6 语义相似性
 
 在荷马的《伊利亚特》和《奥德赛》上训练五个周期后，与我们列表中词语最相似的三个词是：
+
 ```
 he ['she', 'they', 'it']
 she ['he', 'her', 'him']
@@ -10649,31 +11273,37 @@ achaeans ['trojans', 'argives', 'two']
 trojans ['achaeans', 'argives', 'cyprian']
 ```
 
-## 11.10 嵌入在语言检测中的应用
+# 11.10 嵌入在语言检测中的应用
 
-语言检测是分类的一个例子，我们预测文本或句子的语言，正如我们在第 8.5 节和 8.6 节中所见。到目前为止，我们一直使用字母计数作为逻辑回归的输入。作为本章所学内容的一个应用，我们将训练一个模型，其输入由字符*n*-gram 的嵌入组成。这个模型类似于 Google 公开的紧凑语言检测器（CLD3）。^(⁴⁰)
+语言检测是分类的一个例子，我们预测文本或句子的语言，正如我们在第 8.5 节和 8.6 节中所见。到目前为止，我们一直使用字母计数作为逻辑回归的输入。作为本章所学内容的一个应用，我们将训练一个模型，其输入由字符*n*-gram 的嵌入组成。这个模型类似于 Google 公开的紧凑语言检测器（CLD3）。⁴⁰
 
 这个模型代表了一个比我们之前在本章中看到的更现实的应用案例。它的开发将需要一个较长的程序，我们将把它分解成更小的任务，其中我们将：
 
-1.  选择并预处理一个数据集；
-2.  平衡它；
-3.  使用嵌入表对文本的字符、字符二元组和三元组进行编码，并计算它们的均值。这对应于图 11.8 的左侧部分；
-    ![](img/116925_3_En_11_Fig8_HTML.png)
-    CLD3 架构。它包含以下层：嵌入层、拼接层、Soft Max 层、预测层。
-    图 11.8
-    Google 的 CLD3 架构
-4.  创建一个逻辑回归模型，该模型接收嵌入均值的拼接作为输入，并输出语言代码；参见图 11.8 的中间和右侧部分；
-5.  训练这个模型，即嵌入表和逻辑层，并报告结果。
+1. 选择并预处理一个数据集；
+2. 平衡它；
+3. 使用嵌入表对文本的字符、字符二元组和三元组进行编码，并计算它们的均值。这对应于图 11.8 的左侧部分；
 
-### 11.10.1 语料库
+![](img/116925_3_En_11_Fig8_HTML.png)
 
-在训练模型之前，第一步是找到一个数据集。我们将使用 Tatoeba 的数据集，这是一个协作网站，用户在其中添加或翻译短文本，并用语言标签进行标注。截至 2023 年底，Tatoeba 语料库已包含近 1200 万条文本，涵盖 400 多种语言。它以名为`sentences.csv`的单个文件提供。^(⁴¹) 许多应用程序使用 Tatoeba 来训练机器学习模型，包括翻译和语言检测。
+CLD3 架构。它包含以下层：嵌入层、拼接层、Soft Max 层、预测层。
+
+图 11.8 Google 的 CLD3 架构
+
+4. 创建一个逻辑回归模型，该模型接收嵌入均值的拼接作为输入，并输出语言代码；参见图 11.8 的中间和右侧部分；
+5. 训练这个模型，即嵌入表和逻辑层，并报告结果。
+
+## 11.10.1 语料库
+
+在训练模型之前，第一步是找到一个数据集。我们将使用 Tatoeba 的数据集，这是一个协作网站，用户在其中添加或翻译短文本，并用语言标签进行标注。截至 2023 年底，Tatoeba 语料库已包含近 1200 万条文本，涵盖 400 多种语言。它以名为`sentences.csv`的单个文件提供。⁴¹ 许多应用程序使用 Tatoeba 来训练机器学习模型，包括翻译和语言检测。
 
 数据集的结构如下：每行一个文本，每行由一个唯一标识符、文本和语言代码组成：
+
 ```
 sentence identifier [tab] language code [tab] text [cr]
 ```
+
 字段之间用制表符分隔，并以回车符结束。语言代码遵循 ISO 标准：`eng`代表英语，`fra`代表法语，`cmn`代表中文，`deu`代表德语，等等。以下是数据集中的几行示例：
+
 ```
 ('1276', 'eng', "Let's try something.")
 ('1277', 'eng', 'I have to go to sleep.')
@@ -10683,13 +11313,12 @@ sentence identifier [tab] language code [tab] text [cr]
 ('6058', 'deu', 'Ich gehe in einem Park spazieren.')
 ```
 
-### 11.10.2 数据集的预处理与平衡
+## 11.10.2 数据集的预处理与平衡
 
 Tatoeba 数据集非常庞大，同时，有些语言只有少量文本。我们将从中提取一个工作数据集，只包含至少有 20,000 个句子的语言。然后，我们将对这些数据进行下采样，使每种语言的句子数量相等。最后，我们将它分割成训练集、验证集和测试集。
 
-
-
 我们首先使用一个生成器来读取句子：
+
 ```python
 def file_reader(file):
     with open(file, encoding='utf8', errors='ignore') as f:
@@ -10697,13 +11326,17 @@ def file_reader(file):
             row = line.strip()
             yield tuple(row.split('\t'))
 ```
+
 然后我们统计每种语言的文本数量，以便保留拥有足够训练数据的语言：
+
 ```python
 >>> lang_freqs = Counter(map(lambda x: x[1], line_generator))
 >>> lang_freqs.most_common(3)
 [('eng', 1854349), ('rus', 1027631), ('ita', 867469)]
 ```
+
 我们使用以下语句选择样本数超过 20,000 的语言：
+
 ```python
 SENT_PER_LANG = 20000
 selected_langs = {lang: freq for lang, freq
@@ -10711,15 +11344,18 @@ selected_langs = {lang: freq for lang, freq
                   if freq > SENT_PER_LANG}
 ```
 
-分类器倾向于偏向选择数量最多的类别。为了抵消这种倾向，我们将平衡语料库，并为每种语言保留大约 20,000 篇文本。这对应于 Tatoeba 语料库中取决于语言的一个比例。英语有 1,854,349 个样本，我们将选择其中的 ![$$\frac {20,000}{1,854,349} = 0.011\%$$](img/116925_3_En_11_Chapter_TeX_IEq193.png)；俄语有 1,027,631 个样本，我们将选择 ![$$\frac {20,000}{1,027,631} = 0.019\%$$](img/116925_3_En_11_Chapter_TeX_IEq194.png)，依此类推。
+分类器倾向于偏向选择数量最多的类别。为了抵消这种倾向，我们将平衡语料库，并为每种语言保留大约 20,000 篇文本。这对应于 Tatoeba 语料库中取决于语言的一个比例。英语有 1,854,349 个样本，我们将选择其中的`20,000 / 1,854,349 = 0.011%`；俄语有 1,027,631 个样本，我们将选择`20,000 / 1,027,631 = 0.019%`，依此类推。
 
 为了选择样本，我们将使用一个在 0 和 1 之间均匀分布的随机数生成器。我们将扫描数据集中的句子，并为每个句子抽取一个随机数。如果我们想选择某种语言 10%的句子，我们将返回随机数小于 0.1 的句子；对于 20%，则返回小于 0.2 的句子，依此类推。在我们的案例中，我们计算百分比，以便每种语言都有 20,000 篇文本。
+
 ```python
 lang_percentage = dict()
 for lang, cnt in selected_langs.items():
     lang_percentage[lang] = SENT_PER_LANG/cnt
 ```
+
 现在我们可以提取工作语料库的句子并对其进行打乱：
+
 ```python
 line_generator = file_reader('sentences.csv')
 working_corpus = []
@@ -10730,7 +11366,9 @@ for lang_tuple in line_generator:
         working_corpus += [lang_tuple]
 random.shuffle(working_corpus)
 ```
+
 我们按照 80%、10%和 10%的比例将其划分为训练集、验证集和测试集：
+
 ```python
 TRAIN_PERCENT = 0.8
 VAL_PERCENT = 0.1
@@ -10742,11 +11380,16 @@ split_sizes = list(map(lambda x: int(len(working_corpus) * x),
 这分别产生了 656,871、82,108 和 82,108 个样本的数据集。
 
 我们使用以下代码计算工作语料库中相应的偏移量：
+
 ```python
 offsets = [sum(split_sizes[:i])
            for i in range(len(split_sizes))]
 ```
+
 并从中提取我们的数据集：
+
+
+
 ```python
 training_set = working_corpus[:offsets[1]]
 val_set = working_corpus[offsets[1]:offsets[2]]
@@ -10754,20 +11397,24 @@ test_set = working_corpus[offsets[2]:]
 ```
 
 我们也将它们存储为 pandas DataFrames：
+
 ```python
 dp_train = pd.DataFrame(working_corpus[:offsets[1]])
 dp_val = pd.DataFrame(working_corpus[offsets[1]:offsets[2]])
 dp_test = pd.DataFrame(working_corpus[offsets[2]:])
 ```
-我们可以像第 4.​3 节那样保存它们。
+
+我们可以像第 4.3 节那样保存它们。
+
 ```python
 dp_train.to_csv('tatoeba.train', sep='\t',
                 header=False, index=False)
 ```
 
-### 11.10.3 字符 *N*-Gram
+## 字符 *N*-Gram
 
 谷歌的 CLD3 使用字符作为输入，同时也使用字符二元组和三元组，每个都有自己的嵌入表。我们使用这个函数从字符串中提取给定 *n* 值的 *n*-gram：
+
 ```python
 def ngrams(sentence: str,
            n: int = 1) -> list[str]:
@@ -10776,7 +11423,9 @@ def ngrams(sentence: str,
         ngram_l += [sentence[i:i+n]]
     return ngram_l
 ```
+
 并使用这个函数收集从 ![$$n=1$$](img/116925_3_En_11_Chapter_TeX_IEq195.png) 到 3 的所有 *n*-gram：
+
 ```python
 def all_ngrams(sentence: str,
                max_ngram: int = 3,
@@ -10789,11 +11438,12 @@ def all_ngrams(sentence: str,
     return all_ngram_list
 ```
 
-应用于训练集，这产生了超过 5000 个唯一字符、100,000 个唯一二元组和 340,000 个三元组，因为存在许多非拉丁字母表。在第 4.​1.​2 节中，我们看到 Unicode 具有 24 位的编码能力，导致超过 1,000,000 个不同字符的上限。这使得在这种应用中使用独热编码变得不可能。
+应用于训练集，这产生了超过 5000 个唯一字符、100,000 个唯一二元组和 340,000 个三元组，因为存在许多非拉丁字母表。在第 4.1.2 节中，我们看到 Unicode 具有 24 位的编码能力，导致超过 1,000,000 个不同字符的上限。这使得在这种应用中使用独热编码变得不可能。
 
-### 11.10.4 编码 *N*-Gram
+## 编码 *N*-Gram
 
 我们将使用哈希函数来减少这些数字，这种技术有时被称为 *哈希技巧*。哈希函数将数据对象映射到固定长度的数字，例如 Python 内置的哈希函数：
+
 ```python
 >>> hash('a')
 7642859311653074128
@@ -10802,7 +11452,9 @@ def all_ngrams(sentence: str,
 >>> hash('abc')
 29577857799253695
 ```
+
 我们可以通过将 *n*-gram 的哈希码除以一个固定的整数（*模数*），例如 100，然后取余数或 *模*，来减少其范围，从而最多产生 100 个不同的代码。
+
 ```python
 >>> MOD_CHARS = 100
 >>> hash('a') % MOD_CHARS
@@ -10814,6 +11466,7 @@ def all_ngrams(sentence: str,
 对于字符、二元组和三元组的模数，我们将使用质数 `MODS = [2053, 4099, 4099]`，因为它们通常具有更好的分布特性。
 
 Python 哈希函数的一个问题是，它在不同机器上执行时并不总是返回相同的值。我们用 MD5 标准和这个函数来替代它（Klang 2023）：
+
 ```python
 import hashlib
 def reproducible_hash(string: str) -> int:
@@ -10821,9 +11474,11 @@ def reproducible_hash(string: str) -> int:
                     usedforsecurity=False)
     return int.from_bytes(h.digest()[0:8], 'big', signed=True)
 ```
+
 其中 `hashlib.md5()` 创建一个哈希编码器，`digest()` 以字节形式计算代码。然后我们从中返回一个整数。
 
 我们现在可以将 *n*-gram 转换为数字代码。我们编写一个函数来将其应用于字符串列表，其中模数是一个参数：
+
 ```python
 def hash_str_list(text: list[str],
                   char_mod: int) -> list[int]:
@@ -10832,9 +11487,7 @@ def hash_str_list(text: list[str],
     return list(values)
 ```
 
-### 11.10.5 构建 *X* 和 ![$$\mathbf {y}$$](img/116925_3_En_11_Chapter_TeX_IEq196.png)
-
-
+## 构建 *X* 和 ![$$\mathbf {y}$$](img/116925_3_En_11_Chapter_TeX_IEq196.png)
 
 我们现在将创建输入和输出矩阵。由于三个数据集的处理方式相同，我们只为训练集编写代码。首先，为语言创建索引：
 
@@ -10883,7 +11536,7 @@ X_train = build_X(training_set)
 
 `X_train` 是一个三元组列表，其中每个三元组代表一个文本，由字符、双字母组合和三字母组合的三个索引张量组成。
 
-### 11.10.6 嵌入袋
+## 嵌入袋
 
 语言检测器将文本的每个字符关联到一个嵌入，并计算这些嵌入的均值；参见图 11.8。它对双字母组合和三字母组合也执行相同操作，并将三个张量连接起来。最后，它将结果传递给逻辑回归层。我们在第 11.9.3 节中看到了如何创建计算均值的嵌入袋。然而，这里不同文本的字符或 *n*-gram 数量不同。这将导致无法处理批量输入，因为它们必须是矩形的。幸运的是，PyTorch 可以创建可变长度的嵌入袋。我们传递一个一维索引列表，并将标记每个袋位置的偏移量作为第二个参数。
 
@@ -10937,7 +11590,7 @@ bags_idx, bags_offsets = zip(
 
 *X* 表中的一个批次，例如 `X[:5]`，是三元组的堆栈：字符、双字母组合和三字母组合。我们必须为它们每个生成一个单独的袋。内部的 `zip` 提取三列，分别对应字符、双字母组合和三字母组合，并对它们应用 `bag_generator`。然后我们得到三个由索引和偏移量对组成的袋。第二个 `zip` 创建两个列表：一个用于索引，另一个用于偏移量。
 
-### 11.10.7 模型
+## 模型
 
 模型遵循语言检测器架构，我们首先查找字符、双字母组合和三字母组合的嵌入，使用嵌入袋计算它们各自的均值，连接这些均值，然后将向量传递给线性层：
 
@@ -10971,7 +11624,7 @@ class LangDetector(nn.Module):
 model = LangDetector(MODS, EMBEDDING_DIM, len(lang2idx))
 ```
 
-### 11.10.8 训练循环
+## 训练循环
 
 我们现在可以训练模型了。我们选择一个损失函数和一个优化器：
 
@@ -11013,7 +11666,7 @@ for epoch in tqdm(range(5)):
     loss_train_history += [loss_train]
 ```
 
-### 11.10.9 评估
+## 评估
 
 图 11.9 中的曲线显示了训练和验证损失及准确率随 epoch 的变化。如我们所见，训练和验证指标在两个 epoch 后开始出现分歧，暗示从第 3 个 epoch 开始出现过拟合。再次运行拟合循环并在两个 epoch 后停止，我们得到验证集的宏平均值为 0.9723，测试集的宏平均值为 0.9735。
 
@@ -11023,17 +11676,17 @@ for epoch in tqdm(range(5)):
 
 训练损失和准确率随 epoch 的变化
 
-## 11.11 延伸阅读
+## 延伸阅读
 
 
 
 我们在第 11.2 节看到的共现矩阵表达了上下文或语义相似性。可视化和聚类启发了使用奇异值分解进行的首批实验，因为这些矩阵的维度使其理解超出了人类的能力范围。关于早期分析的描述，请参阅 Benzécri（1973a, b），特别是 Benzécri（1981b），其中包含了涵盖多种语言和体裁的研究，并附有大量图表。这就是词嵌入的思想：将单词的离散表示映射到可以在平面或三维空间中展示的连续向量。
 
-在本章中，我们了解了基于互信息的词嵌入、word2vec（Mikolov 等人 2013a）和 Glove（Pennington 等人 2014）。fastText（Bojanowski 等人 2017）是另一种流行的方法。所有这些系统都使用迭代训练过程，并且能够处理比奇异值分解更大的语料库。
+在本章中，我们了解了基于互信息的词嵌入、`word2vec`（Mikolov 等人 2013a）和 `Glove`（Pennington 等人 2014）。`fastText`（Bojanowski 等人 2017）是另一种流行的方法。所有这些系统都使用迭代训练过程，并且能够处理比奇异值分解更大的语料库。
 
 随着计算机和图形处理单元（GPU）能力的急剧提升，词嵌入找到了新的应用。最值得注意的是，用预训练的嵌入替换输入单词是缓解数据稀疏性的一种有效方式。一个巨大的优势是，我们可以在大型原始语料库上训练这些嵌入，从而捕捉到语义规律。这解释了为什么它们现在在分类和其他自然语言处理模型中无处不在。
 
-最后，我们创建了教学程序来理解其内部工作原理。word2vec、Glove 和 fastText 的原始程序是开源且经过优化的。它们可能是生产应用的更好选择。此外，作者在大型语料库上训练了它们，并发布了其向量。这使得在神经网络模型中将它们作为预训练参数重用成为可能。我们将在第 14 章《*词性与序列标注*》中看到使用 GloVe 向量的一个应用。
+最后，我们创建了教学程序来理解其内部工作原理。`word2vec`、`Glove` 和 `fastText` 的原始程序是开源且经过优化的。它们可能是生产应用的更好选择。此外，作者在大型语料库上训练了它们，并发布了其向量。这使得在神经网络模型中将它们作为预训练参数重用成为可能。我们将在第 14 章《词性与序列标注》中看到使用 `GloVe` 向量的一个应用。
 
 脚注 12© 作者，根据 Springer Nature Switzerland AG 2024 的独家许可 P. M. NuguesPython 用于自然语言处理认知技术[`doi.org/10.1007/978-3-031-57549-5_12`](https://doi.org/10.1007/978-3-031-57549-5_12)
 
@@ -11053,7 +11706,7 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 在前面的章节中，当我们处理单词时，我们没有对其可能的内在性质做任何区分。由于单词具有不同的语法属性，古典语言学家设计了类别来汇集那些具有共同属性的单词。他们称这些类别为**词性**。词性的概念可以追溯到古典哲学和教学。柏拉图区分了动词和名词。在他之后，单词分类进一步发展，词性数量增加，直到狄奥尼修斯·特拉克斯将其固定并表述为我们今天仍在使用的形式。Aelius Donatus 在其著作《语法学》中普及了八种词性的列表：名词、代词、动词、副词、分词、连词、介词和感叹词，该书在中世纪是参考读物。
 
-单词解析（parsing）一词来自拉丁语短语*partes orationis*，意为“词性”。它对应于在句子中识别单词的词性。在自然语言处理中，词性标注是用语法类别（也称为词性标签）自动标注单词。词性有时也被称为词汇类别。
+单词解析（`parsing`）一词来自拉丁语短语*partes orationis*，意为“词性”。它对应于在句子中识别单词的词性。在自然语言处理中，词性标注是用语法类别（也称为词性标签）自动标注单词。词性有时也被称为词汇类别。
 
 大多数欧洲语言继承了希腊语和拉丁语的词性分类，并做了一些调整。尽管存在一些不一致，但今天教授的单词类别在英语、法语和德语中大致相同。这并非新鲜事。为了处理拉丁语中不存在冠词的问题，拉丁语法学家试图将希腊语冠词纳入拉丁语代词类别。
 
@@ -11105,8 +11758,6 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 
 可以进一步指定主要类别的附加属性通常被称为**语法特征**。语法特征在欧洲语言中各不相同，主要包括数、性、人称、格和时态。每个特征都有一组可能的值；例如，数可以是单数或复数。
 
-
-
 语法特征因其词性而异。在英语中，动词有时态，名词有数，而形容词既无时态也无数。在法语和德语中，形容词有数但无时态。一个词的特征列表定义了它的词性及其在句子中的作用。
 
 ### 12.1.3 两个重要的词性：名词和动词
@@ -11120,12 +11771,19 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 表 12.3：普通名词的特征
 
 | 特征 | 英语 | 法语 | 德语 |
+
 | --- | --- | --- | --- |
+
 | 数 | 单数，复数 | 单数，复数 | 单数，复数 |
+
 |  | *Waiter/waiters, book/books* | *Serveur/serveurs, livre/livres* | *Buch/Bücher* |
+
 | 性 |  | 阳性，阴性 | 阳性，阴性，中性 |
+
 |  |  | *Serveur/table* | *Ober/Gabel/Tuch* |
+
 | 格 |  |  | 主格，宾格，属格，与格 |
+
 |  |  |  | *Junge/Jungen/Jungen/Jungen* |
 
 虽然数和性可能显而易见，但对于那些不了解拉丁语、俄语或德语等语言的人来说，格可能有点晦涩。格是一个功能标记，它使名词或形容词等词发生屈折变化。例如，在德语中有四种格：主格、宾格、属格和与格。主格对应主语功能，宾格对应直接宾语功能，与格对应间接宾语功能。属格表示领属关系。这些格在英语和法语中仍用于代词。
@@ -11141,8 +11799,11 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 实义动词是所有其他动词。传统上，实义动词根据其补语的功能进行分类：
 
 *   系动词或连系动词——将主语与（形容词）补语连接起来的动词。系动词包括**存在动词**，如 *be, être, sein*（当不作为助动词使用时），以及其他动词如 *seem, sembler, scheinen*。
+
 *   不及物动词——不带宾语的动词。
+
 *   及物动词——带宾语的动词。
+
 *   双及物动词——带两个宾语的动词。
 
 动词比其他词性具有更多的特征。首先，动词短语共享名词的某些特征（表 12.4）。这些特征必须与动词主语的相应特征保持一致。
@@ -11150,15 +11811,25 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 表 12.4：动词和名词共有的特征
 
 | 特征 | 英语 | 法语 | 德语 |
+
 | --- | --- | --- | --- |
+
 | 人称 | 第一、第二和第三人称 | 第一、第二和第三人称 | 第一、第二和第三人称 |
+
 |  | *I am* | *je suis* | *ich bin* |
+
 |  | *You are* | *tu es* | *du bist* |
+
 |  | *She is* | *elle est* | *sie ist* |
+
 | 数 | 单数，复数 | 单数，复数 | 单数，复数 |
+
 |  | *I am/we are* | *je suis/nous sommes* | *ich bin/wir sind* |
+
 |  | *She eats/they eat* | *elle mange/elles mangent* | *sie ißt/sie essen* |
+
 | 性 |  | 阳性，阴性 |  |
+
 |  | – | *il est mangé/elle est mangée* | – |
 
 动词还有特定的特征，即时态、语气和语态：
@@ -11184,36 +11855,57 @@ Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，隆德，瑞典
 表 12.5：词性和语法特征
 
 | 主要词性 | 特征（子类） |
+
 | --- | --- |
+
 | 形容词、名词、代词 | 规则 原级 比较级 最高级 疑问 人称 数 格 |
+
 | 副词 | 规则 原级 比较级 最高级 疑问 |
+
 | 冠词、限定词、介词 | 人称 格 数 |
+
 | 动词 | 时态 语态 语气 人称 数 格 |
-
-
 
 MULTEXT（Ide 和 Véronis 1995；Monachini 和 Calzolari 1996）是一项多国倡议，旨在为所有西欧和东欧语言提供一套标注方案。在词性方面，MULTEXT 仅仅是沿用了传统的词类并为其分配了代码。通用词性标签集（UPOS）（Petrov 等人 2012）几乎与之相同，但包含了与其他旧语料库中使用的标签集的映射关系。这确保了其普及性，UPOS 现已被广泛采用；参见表 12.6。
 
 表 12.6：UPOS 词性标签集
 
 | 词性 | 通用词性标签集 |
+
 | --- | --- |
+
 | 名词 | NOUN |
+
 | 专有名词 | PNOUN |
+
 | 动词 | VERB |
+
 | 助动词 | AUX |
+
 | 形容词 | ADJ |
+
 | 限定词（包括冠词） | DET |
+
 | 数词 | NUM |
+
 | 副词 | ADV |
+
 | 代词 | PRON |
+
 | 介词（前置词和后置词） | ADP |
+
 | 并列连词 | CCONJ |
+
 | 从属连词 | SCONJ |
+
 | 感叹词 | INTJ |
+
 | 小品词 | PART |
+
 | 其他（外来词等） | X |
+
 | 符号（非标点） | SYM |
+
 | 标点 | PUNCT |
 
 ### 12.2.2 多语言语法特征
@@ -11223,46 +11915,83 @@ MULTEXT 用一组语法特征（他们称之为属性）补充了词性。属性
 表 12.7：名词的特征（属性）和值
 
 | 位置 | 属性 | 值 | 代码 |
+
 | --- | --- | --- | --- |
+
 | 1 | 类型 | 普通 | c |
+
 |  |  | 专有 | p |
+
 |  |  | 阳性 | m |
+
 | 2 | 性 | 阴性 | f |
+
 |  |  | 中性 | n |
+
 | 3 | 数 | 单数 | s |
+
 |  |  | 复数 | p |
+
 |  |  | 主格 | n |
+
 | 4 | 格 | 属格 | g |
+
 |  |  | 与格 | d |
+
 |  |  | 宾格 | a |
 
 表 12.8：动词的属性（特征）和值
 
 | 位置 | 属性 | 值 | 代码 |
+
 | --- | --- | --- | --- |
+
 | 1 | 类型 | 主要 | m |
+
 |  |  | 助动 | a |
+
 |  |  | 情态 | o |
+
 |  |  | 直陈式 | i |
+
 |  |  | 虚拟式 | s |
+
 |  |  | 祈使式 | m |
+
 | 2 | 语气/形式 | 条件式 | c |
+
 |  |  | 不定式 | i |
+
 |  |  | 分词 | p |
+
 |  |  | 动名词 | g |
+
 |  |  | 古分词 | s |
+
 |  |  | 基本形式 | b |
+
 |  |  | 现在时 | p |
+
 | 3 | 时态 | 未完成时 | i |
+
 |  |  | 将来时 | f |
+
 |  |  | 过去时 | s |
+
 |  |  | 第一人称 | 1 |
+
 | 4 | 人称 | 第二人称 | 2 |
+
 |  |  | 第三人称 | 3 |
+
 | 5 | 数 | 单数 | s |
+
 |  |  | 复数 | p |
+
 |  |  | 阳性 | m |
+
 | 6 | 性 | 阴性 | f |
+
 |  |  | 中性 | n |
 
 MULTEXT 属性仅涉及形态句法层面，并且代表了所有语言所需特征的超集。某些属性可能与特定语言无关。例如，英语名词没有性，法语名词没有格。此外，即使某些属性是语言的一部分，应用程序也可能不会使用它们。例如，时态对于某些应用可能没有用处。
@@ -11284,12 +12013,16 @@ MULTEXT 属性仅涉及形态句法层面，并且代表了所有语言所需特
 最后，很容易看出，像 `Nc-s-` 这样的属性序列，只是键值对列表 `N[type=common number=singular]` 的重复。此外，这个序列需要排序。我们可以消除冗余，只使用 UPOS 代码和一组由竖线分隔的键值对。我们可以将上面的三个例子编码为：
 
 `NOUN number=singular`
+
+
+
 `NOUN gender=masculine|number=singular`
+
 `NOUN gender=neuter|number=singular|case=nominative`
 
 其中键值对的顺序可以任意。当与 UPOS 关联时，我们不需要名词类型，因为 UPOS 名词就是普通名词。
 
-这种语法特征格式被 CoNLL-U 和通用依存关系语料库所采用。它已成为一种*事实上的*标准；参见接下来的两节。
+这种语法特征格式被 CoNLL-U 和通用依存关系语料库所采用。它已成为一种事实上的标准；参见接下来的两节。
 
 ## 12.3 CoNLL 格式
 
@@ -11320,24 +12053,16 @@ CoNLL 格式已变得非常流行，因为它可用于标注语言分析的任�
 
 CoNLL 的词汇和词性标注经过多年演变，逐渐形成了与 MULTEXT 等效的格式。CoNLL-U（de Marneffe 等人 2021）是最新版本，表 12.9 以西班牙语句子（Palomar 等人 2004）为例说明了这一点：
 
-
-
 > 其他捷克银行的重组伴随着人员的缩减。
-
 > 
-
 > ‘捷克银行的重组伴随着人员的缩减’。
 
 其中
 
 *   `ID`列是句子中的单词索引；
-
 *   `FORM`列对应单词本身；
-
 *   `LEMMA`列包含词元，短语*los otros bancos*从索引 4 开始，其词元化形式为*el otro banco*；
-
 *   `UPOS`列对应词性：*los*和*otros*都是限定词；*bancos*是名词；
-
 *   最后，`FEATS`列对应语法特征，这些特征以竖线分隔的无序集合列出。单词*bancos*（‘银行’）具有阳性语法性别（`Gender=Masc`）和复数数量（`Number=Plur`）。
 
 各列由制表符分隔，句子由空行分隔。每个句子前都有以`#`字符开头的注释，提供句子标识符及其原始文本版本：
@@ -11389,7 +12114,7 @@ CoNLL 的词汇和词性标注经过多年演变，逐渐形成了与 MULTEXT �
 
 通用依赖（UD）仓库（de Marneffe 等人 2021）包含超过 100 种语言的 200 多个标注语料库。它们都采用了我们在第 12.2 节和 12.3 节中描述的 CoNLL-U 格式，用于词性和语法特征。由于其规模庞大且涵盖多种语言，它是构建形态解析器和词性标注器的宝贵训练数据来源。我们在此描述一个 Python 读取器，用于加载语料库并提取词形、词元和特征。
 
-UD 语料库可从 GitHub 获取^(⁴²)，我们可以使用第 2.​14 节中描述的技术来收集它们。然后，为了提取 CoNLL 语料库的字段，我们需要解析其结构。我们在此给出一个示例程序，包含两个用于 CoNLL-U 格式的类。我们可以轻松地将其调整为不同 CoNLL 任务所使用的轻微格式变化。第一个类`Token`，模拟 CoNLL 语料库的一行：一个标注的单词。我们只需创建一个字典的子类：
+UD 语料库可从 GitHub 获取⁴²，我们可以使用第 2.14 节中描述的技术来收集它们。然后，为了提取 CoNLL 语料库的字段，我们需要解析其结构。我们在此给出一个示例程序，包含两个用于 CoNLL-U 格式的类。我们可以轻松地将其调整为不同 CoNLL 任务所使用的轻微格式变化。第一个类`Token`，模拟 CoNLL 语料库的一行：一个标注的单词。我们只需创建一个字典的子类：
 
 ```python
 class Token(dict):
@@ -11457,8 +12182,6 @@ train_dict = conll_dict.transform(train_sentences)
 
 ## 12.5 词典
 
-
-
 词典是一个词语列表，在此语境下，词条也被称为**词位**。词典通常涵盖特定领域。有些词典专注于整个语言，如英语、法语或德语，而有些则专攻特定领域，如专有名词、技术、科学和金融。在某些应用中，词典力求尽可能详尽。网络爬虫就是这种情况，它们会索引所有能找到的网页中的所有单词。计算机化词典现已嵌入许多流行应用中，例如拼写检查器、同义词库或文字处理软件的定义词典。它们也常常是大多数语言处理程序的首个构建模块。
 
 构建计算机化词典时可以采取多种方案。这些方案从简单的词语集合——词表——到精心标注了发音、形态学以及句法和语义标签的词语不等。词语之间还可以通过语义关系和定义相互关联。
@@ -11494,62 +12217,96 @@ train_dict = conll_dict.transform(train_sentences)
 | abaci | ’&b@saI | Kj$ | 3 |
 | aback | @’b&k | Pu% | 2 |
 | abacus | ’&b@k@s | K7% | 3 |
+
+
+
 | abacuses | ’&b@k@sIz | Kj% | 4 |
+
 | abaft | @’bAft | Pu$,T-$ | 2 |
+
 | abandon | @’b&nd@n | H0%,L@% | 36A,14 |
+
 | abandoned | @’b&nd@nd | Hc%,Hd%,OA% | 36A,14 |
+
 | abandoning | @’b&nd@nIN | Hb% | 46A,14 |
+
 | abandonment | @’b&nd@nm@nt | L@% | 4 |
+
 | abandons | @’b&nd@nz | Ha% | 36A,14 |
+
 | abase | @’beIs | H2% | 26B |
+
 | abased | @’beIst | Hc%,Hd% | 26B |
+
 | abasement | @’beIsm@nt | L@% | 3 |
 
-BDLex——代表 *Base de Données Lexicale*（词汇数据库）——是一个早期的简单法语词典示例（Pérennou and de Calmès 1987）。BDLex 的特点是提供了一个词目列表，这些词目以词元形式呈现，并附有其词性和句法类型（表 12.14）。
+`BDLex`——代表 *Base de Données Lexicale*（词汇数据库）——是一个早期的简单法语词典示例（Pérennou and de Calmès 1987）。`BDLex` 的特点是提供了一个词目列表，这些词目以词元形式呈现，并附有其词性和句法类型（表 12.14）。
 
-表 12.14
+**表 12.14**
 
-BDLex 节选。数字编码表示字母上的重音符号。动词的句法标签对应于《Bescherelle》参考书中的变位类型
+`BDLex` 节选。数字编码表示字母上的重音符号。动词的句法标签对应于《Bescherelle》参考书中的变位类型
 
 | 词目 | 词性 | 词元 | 句法标签 |
+
 | --- | --- | --- | --- |
+
 | a2 | Prep | a2 | Prep_00_00; |
+
 | abaisser | Verbe | abaisser | Verbe_01_060_**; |
+
 | abandon | Nom | abandon | Nom_Mn_01; |
+
 | abandonner | Verbe | abandonner | Verbe_01_060_**; |
+
 | abattre | Verbe | abattre | Verbe_01_550_**; |
+
 | abbe1 | Nom | abbe1 | Nom_gn_90; |
+
 | abdiquer | Verbe | abdiquer | Verbe_01_060_**; |
+
 | abeille | Nom | abeille | Nom_Fn_81; |
+
 | abi3mer | Verbe | abi3mer | Verbe_01_060_**; |
+
 | abolition | Nom | abolition | Nom_Fn_81; |
+
 | abondance | Nom | abondance | Nom_Fn_81; |
+
 | abondant | Adj | abondant | Adj_gn_01; |
+
 | abonnement | Nom | abonnement | Nom_Mn_01; |
+
 | abord | Nom | abord | Nom_Mn_01; |
+
 | aborder | Verbe | aborder | Verbe_01_060_**; |
+
 | aboutir | Verbe | aboutir | Verbe_00_190_**; |
+
 | aboyer | Verbe | aboyer | Verbe_01_170_**; |
+
 | abre1ger | Verbe | abre1ger | Verbe_01_140_**; |
+
 | abre1viation | Nom | abre1viation | Nom_Fn_81; |
+
 | abri | Nom | abri | Nom_Mn_01; |
+
 | abriter | Verbe | abriter | Verbe_01_060_**; |
 
-从前面的例子可以看出，词典的格式差异很大。基于 XML（参见第 4.​4 节）的 XML 文本编码倡议（XML-TEI）（TEI Consortium 2023）是一项旨在促进带注释文本数据交换和重用的标准化尝试。XML-TEI 为不同类别的文本定义了结构，重点关注数字人文领域。它特别提供了编码单语和多语词典的具体指南，包含词头、发音、语法信息、词源、义项和定义等字段。采用 XML-TEI 标准的著名例子包括 1905 年法国《小拉鲁斯插图词典》历史版本的数字化转录（Bohbot et al. 2018）以及 1751–1772 年狄德罗的《百科全书》（Guilbaud 2017）。
+从前面的例子可以看出，词典的格式差异很大。基于 `XML`（参见第 4.​4 节）的 `XML` 文本编码倡议（`XML-TEI`）（TEI Consortium 2023）是一项旨在促进带注释文本数据交换和重用的标准化尝试。`XML-TEI` 为不同类别的文本定义了结构，重点关注数字人文领域。它特别提供了编码单语和多语词典的具体指南，包含词头、发音、语法信息、词源、义项和定义等字段。采用 `XML-TEI` 标准的著名例子包括 1905 年法国《小拉鲁斯插图词典》历史版本的数字化转录（Bohbot et al. 2018）以及 1751–1772 年狄德罗的《百科全书》（Guilbaud 2017）。
 
 ### 12.5.1 编码词典
 
-字母树（de la Briandais 1959）或 tries（发音为 try ees）是存储大型词典并快速搜索词语的有用数据结构。Trie 背后的思想是将词语存储为字符树，并在两个词语的字母相同时共享分支。Trie 可以被视为有限状态自动机，图 12.1 展示了一个编码了词语 *bin*、*dark*、*dawn*、*tab*、*table*、*tables* 和 *tablet* 的 trie 的图形表示。
+字母树（de la Briandais 1959）或 `tries`（发音为 try ees）是存储大型词典并快速搜索词语的有用数据结构。`Trie` 背后的思想是将词语存储为字符树，并在两个词语的字母相同时共享分支。`Trie` 可以被视为有限状态自动机，图 12.1 展示了一个编码了词语 *bin*、*dark*、*dawn*、*tab*、*table*、*tables* 和 *tablet* 的 `trie` 的图形表示。
 
 ![images/116925_3_En_12_Chapter/116925_3_En_12_Fig1_HTML.png](img/116925_3_En_12_Fig1_HTML.png)
 
-字母树图示说明了 tab、table、tablet 和 tables 这些词的 trie 编码。
+字母树图示说明了 `tab`、`table`、`tablet` 和 `tables` 这些词的 `trie` 编码。
 
-图 12.1
+**图 12.1**
 
 一个编码了词语 *tab*、*table*、*tablet* 和 *tables* 的字母树
 
-在 Python 中，我们可以将这个 trie 表示为嵌套列表，其中每个分支是一个列表。分支的第一个元素是根字母：对应于该分支的所有子词的首字母。Trie 的叶子节点是词条，这里就是词语本身。当然，这些词条可以包含更多信息，例如词性、发音等。
+在 `Python` 中，我们可以将这个 `trie` 表示为嵌套列表，其中每个分支是一个列表。分支的第一个元素是根字母：对应于该分支的所有子词的首字母。`Trie` 的叶子节点是词条，这里就是词语本身。当然，这些词条可以包含更多信息，例如词性、发音等。
 
 ```
 [['b', ['i', ['n', 'bin']]], ['d', ['a', ['r', ['k', 'dark']],
@@ -11563,16 +12320,15 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 ### 12.6.1 语素
 
-从形态学的角度看，语言是一组语素的集合，分为**词汇**语素和**语法**语素。词汇语素对应于词干，构成了词汇的主体。语法语素包括语法词和词缀。在欧洲语言中，词语由一个或多个语素构成（表 12.15）。词缀连接在词干（粗体）上：在它之前——前缀（下划线）；在它之后——后缀（双下划线）。当围绕词干的前缀和后缀结合在一起时，称为中缀，例如德语过去分词中的 (ge-, -t) 或 (ge-, -en) 组合（波浪下划线）。
+从形态学的角度看，语言是一组语素的集合，分为**词汇**语素和**语法**语素。词汇语素对应于词干，构成了词汇的主体。语法语素包括语法词和词缀。在欧洲语言中，词语由一个或多个语素构成（表 12.15）。词缀连接在词干（粗体）上：在它之前——前缀（下划线）；在它之后——后缀（双下划线）。当围绕词干的前缀和后缀结合在一起时，称为中缀，例如德语过去分词中的 `(ge-, -t)` 或 `(ge-, -en)` 组合（波浪下划线）。
 
-表 12.15
+**表 12.15**
 
 语素分解。我们用相应的词元替换了词干
 
 |   | 词语 | 语素分解 |
+
 | --- | --- | --- |
-
-
 
 | 英语 | *disentangling* | *dis*+*en*+***tangle***+*ing* |
 
@@ -11592,25 +12348,25 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 三个区块包含以下标签：前缀、词干、后缀。
 
-图 12.2
+**图 12.2**
 
 前缀和后缀黏着到词干上的黏着语素
 
-然而，黏着语素并非普遍现象。例如，闪米特语族（如阿拉伯语或希伯来语）具有**屈折语素**，将语法语素交织到词干中。欧洲语言中也存在非黏着模式的例子，例如德语中的不规则动词。动词 *singen*（“唱”）有 *sangst*（“你唱了”）和 *gesungen*（“唱过”）等形式，其中词干 [s–ng] 嵌入到表示第二人称过去时的语法语素 [–a–st]（图 12.3）和表示过去分词的语法语素 [ge–u–en]（图 12.4）中。
+然而，黏着语素并非普遍现象。例如，闪米特语族（如阿拉伯语或希伯来语）具有**屈折语素**，将语法语素交织到词干中。欧洲语言中也存在非黏着模式的例子，例如德语中的不规则动词。动词 *singen*（“唱”）有 *sangst*（“你唱了”）和 *gesungen*（“唱过”）等形式，其中词干 `[s–ng]` 嵌入到表示第二人称过去时的语法语素 `[–a–st]`（图 12.3）和表示过去分词的语法语素 `[ge–u–en]`（图 12.4）中。
 
 ![](img/116925_3_En_12_Fig3_HTML.png)
 
-一个图示说明了词干的嵌入。区块代表以下内容：语法语素过去时、语法语素第二人称单数、词汇语素 singen。
+一个图示说明了词干的嵌入。区块代表以下内容：语法语素过去时、语法语素第二人称单数、词汇语素 `singen`。
 
-图 12.3
+**图 12.3**
 
 德语动词 *sangst*（*singen* 的第二人称过去时）中词干嵌入语法语素。引自 Simone (2007, p. 144)
 
 ![](img/116925_3_En_12_Fig4_HTML.png)
 
-一个图示说明了词干嵌入语法语素过去分词和词汇语素 singen。
+一个图示说明了词干嵌入语法语素过去分词和词汇语素 `singen`。
 
-图 12.4
+**图 12.4**
 
 德语动词 *gesungen*（*singen* 的过去分词）中词干嵌入语法语素。引自 Simone (2007, p. 144)
 
@@ -11622,7 +12378,7 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 *   在英语中，后缀 *-s*、*-es* 等。
 
-表 12.16
+**表 12.16**
 
 复数语素变体
 
@@ -11662,7 +12418,7 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 屈折对应于将语法特征应用于单词，例如将名词变为复数或将动词变为过去分词（表 12.17）。它也受其在句子中的上下文支配；例如，该词必须与某些相邻词在数上保持一致。
 
-表 12.17
+**表 12.17**
 
 动词过去分词屈折
 
@@ -11686,7 +12442,7 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 派生与词汇语义相关，涉及另一组词缀（表 12.18）。大多数词缀只能附加到特定的词汇类别（词性）上：有些附加到名词，有些附加到动词，等等。一些词缀使派生词保持相同的类别，而另一些则导致类别变化。例如，一些词缀将形容词变为副词，名词变为形容词，动词变为名词（表 12.19）。派生规则可以组合，有时很复杂。例如，单词 *disentangling* 包含两个前缀：*dis*- 和 *en*-，以及一个后缀 *-ing*。
 
-表 12.18
+**表 12.18**
 
 派生词缀
 
@@ -11698,7 +12454,7 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 | 后缀 | *manage**able**, rigor**ous*** | *gér**able**, rigour**eux*** | *vorsicht**ich**, streit**bar*** |
 
-表 12.19
+**表 12.19**
 
 与词性相关的派生
 
@@ -11707,9 +12463,6 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 | --- | --- | --- | --- | --- | --- | --- |
 
 | 英语 | *recent* | *recently* | *air* | *aerial* | *compute* | *computation* |
-
-
-
 
 |   | *frank* | *frankly* | *base* | *basic* |   |   |
 
@@ -11723,7 +12476,7 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 词语的一些语义特征，如对立性或可能性，可以大致与词缀相关联，因此可以使用它们来改变词义（表 12.20）。然而，派生是非常不规则的。许多词不能如此简单地生成，因为该词不存在或听起来很奇怪。此外，一些词缀无法映射到清晰的语义特征。
 
-表 12.20
+**表 12.20**
 
 词语派生
 
@@ -11743,7 +12496,7 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 形态处理包括解析和生成（表 12.21）。解析包括将一个屈折、派生或复合的词拆分为语素；这个过程也称为**词形还原**。词形还原是指将一个词转换为其规范的词典形式，例如，将 *retrieving* 转换为 *retrieve*，将 *recherchant* 转换为 *rechercher*，或将 *suchend* 转换为 *suchen*。词干提取包括从词的其余部分移除后缀。以上述例子为例，这会得到 *retriev*、*recherch* 和 *such*。词形还原和词干提取经常被混淆。相反，生成是指从一组语素产生一个词——一个词汇形式。
 
-表 12.21
+**表 12.21**
 
 形态生成与解析
 
@@ -11757,40 +12510,33 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 | *dog+s* | *dogs* | *chien+s* | *chiens* | *Hund+e* | *Hunde* |
 
+
+
+# 12.6.3 派生与屈折
+
 | *work+ing* | *working* | *travailler+ant* | *travaillant* | *arbeiten+end* | *arbeitend* |
-
+| --- | --- | --- | --- | --- | --- |
 | *un+do* | *undo* | *dé+faire* | *défaire* |   |   |
-
 | ![$${\leftarrow }$$](img/116925_3_En_12_Chapter_TeX_IEq7.png) 解析 |
 
 在法语、英语和德语中，派生作用于开放类词。在英语和法语中，这类词由一个词干组成，前面可以有零个或多个派生前缀，后面可以有零个或多个派生后缀。屈折后缀可以附加到该词上。在德语中，一个词由一个或多个词干组成，前面可以有零个或多个派生前缀，后面可以有零个或多个派生后缀。屈折前缀和屈折后缀可以附加到该词上（表 12.22）。正如我们之前所见，这些规则是连接形态学的一般原则，存在例外情况。
 
-表 12.22
-
-开放类词形态学，其中 * 表示零个或多个元素，? 表示可选元素
+**表 12.22** 开放类词形态学，其中 * 表示零个或多个元素，? 表示可选元素
 
 | 英语和法语 | prefix* stem suffix* inflection? |
-
 | --- | --- |
-
 | 德语 | inflection? prefix* stem* suffix* inflection? |
 
-#### 歧义
+## 歧义
 
 词语词形还原通常存在歧义。一个孤立的词可能导致多种解读：多个词干和语素，因此有多个类别和特征，如表 12.23 所示。
 
-表 12.23
-
-词形还原歧义
+**表 12.23** 词形还原歧义
 
 |   | 词语 | 上下文中的词语 | 词形还原 |
-
 | --- | --- | --- | --- |
-
 | 英语 | *Run* | 1.2. | 1.2. |
-
 | 法语 | *Marche* | 1.2. | 1.2. |
-
 | 德语 | *Lauf* | 1.2. | 1.2. |
 
 词形还原歧义通常使用句子中的词语上下文来解决。通常只有一种解读在句法或语义上是可能的，而其他解读则不是。词语词性的正确解读是通过考虑该词与周围词语以及句子其余部分的关系来确定的。从人类的角度来看，这对应于确定该词在句子中的功能。正如我们在引言中所看到的，这个过程已经由一代又一代的学生完成，最早可以追溯到古希腊和罗马帝国的学校。
@@ -11801,28 +12547,18 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 自动形态处理试图模仿这种人类行为。然而，它在英语中的实现远不如在其他语言中广泛。程序员通常更喜欢将所有英语单词打包到一个单独的字典中，而不是实现一个解析器来完成这项工作。这种策略对于欧洲语言是可行的，因为形态是有限的：名词形式、形容词形式或动词形式的数量是有限的。然而，将其扩展到英语以外的语言是笨拙的，因为它会显著增加词典的大小。
 
-施乐公司的统计数据（表 12.24）显示，用于存储英语单词的技术对于许多其他语言来说成本非常高。最广泛使用的形态解析器——KIMMO——最初是为芬兰语构建的，这并不奇怪，因为芬兰语是屈折最丰富的语言之一。此外，虽然英语的屈折可以通过在词典中存储所有形式来处理，但通常需要借助形态解析器来处理诸如 *computer*、*computerize*、*computerization*、*recomputerize*（Antworth 1994）等形式，这些形式无法被词典编纂者全部预见。
+施乐公司的统计数据（表 12.24）显示，用于存储英语单词的技术对于许多其他语言来说成本非常高。最广泛使用的形态解析器——`KIMMO`——最初是为芬兰语构建的，这并不奇怪，因为芬兰语是屈折最丰富的语言之一。此外，虽然英语的屈折可以通过在词典中存储所有形式来处理，但通常需要借助形态解析器来处理诸如 *computer*、*computerize*、*computerization*、*recomputerize*（Antworth 1994）等形式，这些形式无法被词典编纂者全部预见。
 
-表 12.24
-
-来自施乐宣传单的一些语言统计数据
+**表 12.24** 来自施乐宣传单的一些语言统计数据
 
 | 语言 | 词干数量 | 屈折形式数量 | 词典大小 (kb) |
-
 | --- | --- | --- | --- |
-
 | 英语 | 55,000 | 240,000 |   | 200–300 |
-
 | 法语 | 50,000 | 5,700,000 |   | 200–300 |
-
 | 德语 | 50,000 | 350,000 | 或 | 450 |
-
 |   |   | 无限 | （复合词） |   |
-
 | 日语 | 130,000 | 200 | 后缀 | 500 |
-
 |   |   | 20,000,000 | 词语形式 |   |
-
 | 西班牙语 | 40,000 | 3,000,000 |   | 200–300 |
 
 ## 12.7 形态解析
@@ -11831,15 +12567,11 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 使用一种内存消耗大的方法，可以通过一个包含所有词语及其所有可能屈折形式的词典来完成词形还原。然后，词典查找可以得到文本中每个词的词元。虽然这种方法经常用于英语，但对于许多其他语言来说效率不高。我们现在介绍 Kimmo Koskenniemi（1983）的双层模型，它是通用的，并已被许多形态解析器采用。
 
-双层形态模型使我们能够将词语的**表层形式**——它在文本中的实际形式——与其**词汇形式**或**底层形式**——它的语素序列——联系起来。Karttunen（1983）首次实现了这个模型，他将其命名为 `KIMMO`。后来的实现——`PC-KIMMO 2`——由 Antworth（1995）用 C 语言完成。
+双层形态模型使我们能够将词语的**表层形式**——它在文本中的实际形式——与其**词汇形式**或**底层形式**——它的语素序列——联系起来。Karttunen（1983）首次实现了这个模型，他将其命名为`KIMMO`。后来的实现——`PC-KIMMO 2`——由 Antworth（1995）用 C 语言完成。
 
+表 12.25 展示了表层形式与词汇形式之间对应关系的示例。词汇形式中的语素边界用`+`表示。
 
-
-
-表 12.25 展示了表层形式与词汇形式之间对应关系的示例。词汇形式中的语素边界用 `+` 表示。
-
-表 12.25
-表层形式与词汇形式
+**表 12.25** 表层形式与词汇形式
 
 | 生成：词汇形式到表层形式 `→` |
 | --- |
@@ -11853,10 +12585,9 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 解析：`←` 表层形式到词汇形式
 
-在双层模型中，表层形式与词汇形式之间的映射是同步的。两个字符串需要按照字母对字母的对应关系进行对齐。也就是说，第一个形式的第一个字母映射到第二个形式的第一个字母，依此类推。为了保持对齐，可能在任一形式中插入空符号，用 `ε` 或 0 表示（如果希腊字母不可用）。它们反映了字母的删除或插入。表 12.26 展示了对齐后的表层形式与词汇形式。
+在双层模型中，表层形式与词汇形式之间的映射是同步的。两个字符串需要按照字母对字母的对应关系进行对齐。也就是说，第一个形式的第一个字母映射到第二个形式的第一个字母，依此类推。为了保持对齐，可能在任一形式中插入空符号，用`ε`或 0 表示（如果希腊字母不可用）。它们反映了字母的删除或插入。表 12.26 展示了对齐后的表层形式与词汇形式。
 
-表 12.26
-词汇形式与表层形式之间的对应关系
+**表 12.26** 词汇形式与表层形式之间的对应关系
 
 | 英语 | `dis+en+tangle+ed` | `happy+er` | `move+ed` |
 | --- | --- | --- | --- |
@@ -11871,13 +12602,13 @@ BDLex 节选。数字编码表示字母上的重音符号。动词的句法标�
 
 ### 12.7.2 解释语素
 
-仅考虑屈折变化时，使用语法特征而非语素来解释形态信息更为容易。大多数形态解析器将词汇形式表示为词干及其特征的连接，而非语素。例如，Xerox 解析器（Beesley 和 Karttunen 2003）对 `disentangled`、`happier` 和 `Gründe` 的输出为：
+仅考虑屈折变化时，使用语法特征而非语素来解释形态信息更为容易。大多数形态解析器将词汇形式表示为词干及其特征的连接，而非语素。例如，Xerox 解析器（Beesley 和 Karttunen 2003）对`disentangled`、`happier`和`Gründe`的输出为：
 
 ```
 disentangle+Verb+PastBoth+123SPhappy+Adj+CompGrund+Noun+Masc+Pl+NomAccGen
 ```
 
-其中特征 `+Verb` 表示动词，`+PastBoth` 表示过去时或过去分词，`+123SP` 表示任意人称、单数或复数；`+Adj` 表示形容词，`+Comp` 表示比较级；`+Noun` 表示名词，`+Masc` 表示阳性，`+Pl` 表示复数，`+NomAccGen` 表示主格、宾格或属格。（所有这些形式都是有歧义的，Xerox 解析器为每个形式显示了不止一种解释。）
+其中特征`+Verb`表示动词，`+PastBoth`表示过去时或过去分词，`+123SP`表示任意人称、单数或复数；`+Adj`表示形容词，`+Comp`表示比较级；`+Noun`表示名词，`+Masc`表示阳性，`+Pl`表示复数，`+NomAccGen`表示主格、宾格或属格。（所有这些形式都是有歧义的，Xerox 解析器为每个形式显示了不止一种解释。）
 
 给定这些新的词汇形式，解析器必须将特征符号与字母或空符号对齐。然而，原则不变（图 12.5）。
 
@@ -11885,37 +12616,33 @@ disentangle+Verb+PastBoth+123SPhappy+Adj+CompGrund+Noun+Masc+Pl+NomAccGen
 
 三幅插图描绘了表层形式与词汇形式之间的映射。词汇形式包括以下内容。顶部：`disentangle + verb, past both + 123 s p`。中部：`happy + Adj + Comp`。底部：`Grund +Noun + Masc + P 1+ Nom Acc Gen`。
 
-图 12.5
-带特征的对齐
+**图 12.5** 带特征的对齐
 
 ### 12.7.3 有限状态转换器
 
-双层模型通常使用有限状态转换器（FST）实现。转换器是接受、翻译或生成字符串对的自动机。弧上标有两个符号：第一个符号是输入，第二个符号是输出。当在弧上发生转换时，输入符号被转换为输出符号。例如，图 12.6 中的转换器接受或生成字符串 `abbbc` 并将其翻译为 `zyyyx`。
+双层模型通常使用有限状态转换器（FST）实现。转换器是接受、翻译或生成字符串对的自动机。弧上标有两个符号：第一个符号是输入，第二个符号是输出。当在弧上发生转换时，输入符号被转换为输出符号。例如，图 12.6 中的转换器接受或生成字符串`abbbc`并将其翻译为`zyyyx`。
 
 ![](img/116925_3_En_12_Fig6_HTML.png)
 
-一个图示说明了以下字符串：`a b b b c` 和 `z y y y x`。
+一个图示说明了以下字符串：`a b b b c`和`z y y y x`。
 
-图 12.6
-一个转换器
+**图 12.6** 一个转换器
 
-有限状态转换器有一个形式化定义，类似于有限状态自动机。一个 FST 由五个组件 `(Q, Σ, q₀, F, δ)` 组成，其中：
+有限状态转换器有一个形式化定义，类似于有限状态自动机。一个 FST 由五个组件`(Q, Σ, q₀, F, δ)`组成，其中：
 
-1.  `Q` 是一个有限状态集。
-2.  `Σ` 是一个有限的符号或字符对 `i:o` 的集合，其中 `i` 是输入字母表的符号，`o` 是输出字母表的符号。如我们所见，两个字母表都可能包含 epsilon 转换。
-3.  `q₀` 是起始状态，`q₀ ∈ Q`。
-4.  `F` 是终止状态集，`F ⊆ Q`。
-5.  `δ` 是转换函数 `Q × Σ → Q`，其中 `δ(q, i, o)` 返回自动机在状态 `q` 并消耗输入符号对 `i:o` 时所移动到的状态。
+1. `Q`是一个有限状态集。
+2. `Σ`是一个有限的符号或字符对`i:o`的集合，其中`i`是输入字母表的符号，`o`是输出字母表的符号。如我们所见，两个字母表都可能包含 epsilon 转换。
+3. `q₀`是起始状态，`q₀ ∈ Q`。
+4. `F`是终止状态集，`F ⊆ Q`。
+5. `δ`是转换函数`Q × Σ → Q`，其中`δ(q, i, o)`返回自动机在状态`q`并消耗输入符号对`i:o`时所移动到的状态。
 
-定义图 12.6 中自动机的五元组是 `Q = {q₀, q₁, q₂}`，`Σ = {a:z, b:y, c:x}`，`δ = {δ(q₀, a:z) = q₁, δ(q₁, b:y) = q₁, δ(q₁, c:x) = q₂}`，以及 `F = {q₂}`。
+定义图 12.6 中自动机的五元组是`Q = {q₀, q₁, q₂}`，`Σ = {a:z, b:y, c:x}`，`δ = {δ(q₀, a:z) = q₁, δ(q₁, b:y) = q₁, δ(q₁, c:x) = q₂}`，以及`F = {q₂}`。
 
 ### 12.7.4 法语动词的变位
 
 形态 FST 编码词典并表达所有合法的转换。弧上标有代表表层形式（单词）和词汇形式（语素集）字母的符号对。
 
-
-
-表 12.27 展示了法语规则动词 *chanter*（“唱歌”）的将来时态，其中后缀因人称和数而异，但所有所谓的第一组动词共享这些后缀。第一组动词占法语动词的绝大多数。表 12.28 展示了对齐形式，图 12.7 展示了相应的转换器。弧线由输入/输出对标注，其中左侧符号对应词汇形式，右侧符号对应表层形式。当词汇字符和表层字符相等时，如 `c:c`，我们只在弧线上使用单个符号。
+表 12.27 展示了法语规则动词 *chanter*（“唱歌”）的将来时态，其中后缀因人称和数而异，但所有所谓的第一组动词共享这些后缀。第一组动词占法语动词的绝大多数。表 12.28 展示了对齐形式，图 12.7 展示了相应的转换器。弧线由输入/输出对标注，其中左侧符号对应词汇形式，右侧符号对应表层形式。当词汇字符和表层字符相等时，如`c:c`，我们只在弧线上使用单个符号。
 
 ![](img/116925_3_En_12_Fig7_HTML.png)
 
@@ -11935,9 +12662,9 @@ disentangle+Verb+PastBoth+123SPhappy+Adj+CompGrund+Noun+Masc+Pl+NomAccGen
 | 数![$$\backslash $$](img/116925_3_En_12_Chapter_TeX_IEq36.png)人称 | 第一人称 | 第二人称 | 第三人称 |
 | --- | --- | --- | --- |
 | 单数 | `chanter+erai` | `chanter+eras` | `chanter+era` |
-|   | `chant000erai` | `chant000eras` | `chant000era` |
+|   | `chant000erai` | `chant000eras` | `chant000era` |
 | 复数 | `chanter+erons` | `chanter+erez` | `chanter+eront` |
-|   | `chant000erons` | `chant000erez` | `chant000eront` |
+|   | `chant000erons` | `chant000erez` | `chant000eront` |
 
 通过移除词干部分并在第一个状态上插入一个自循环转换，这个转换器可以推广到任何第一组的法语规则动词（图 12.8）。
 
@@ -11960,11 +12687,11 @@ disentangle+Verb+PastBoth+123SPhappy+Adj+CompGrund+Noun+Masc+Pl+NomAccGen
 | 语言 | 数![$$\backslash $$](img/116925_3_En_12_Chapter_TeX_IEq37.png)人称 | 第一人称 | 第二人称 | 第三人称 |
 | --- | --- | --- | --- | --- |
 | 意大利语 | 单数 | *canterò* | *canterai* | *canterà* |
-|   | 复数 | *canteremo* | *canterete* | *canteranno* |
+|   | 复数 | *canteremo* | *canterete* | *canteranno* |
 | 西班牙语 | 单数 | *cantaré* | *cantarás* | *cantará* |
-|   | 复数 | *cantaremos* | *cantaréis* | *cantarán* |
+|   | 复数 | *cantaremos* | *cantaréis* | *cantarán* |
 | 葡萄牙语 | 单数 | *cantarei* | *cantarás* | *cantará* |
-|   | 复数 | *cantaremos* | *cantareis* | *cantarão* |
+|   | 复数 | *cantaremos* | *cantareis* | *cantarão* |
 
 ### 12.7.6 歧义性
 
@@ -11995,15 +12722,17 @@ disentangle+Verb+PastBoth+123SPhappy+Adj+CompGrund+Noun+Masc+Pl+NomAccGen
 
 有限状态转换器具有与有限状态自动机类似的数学性质。此外，它们可以被反转和组合：
 
-*   设 *T* 为一个转换器。其逆![$$T^{-1}$$](img/116925_3_En_12_Chapter_TeX_IEq39.png)反转了转换函数的输入和输出符号。图 12.6 中转换器的转换函数则为 ![$$\delta = \left \{{\delta (q_0, z:a) = q_1 ,\delta (q_1, y:b) = q_1 ,\delta (q_1, x:c) = q_2} \right \}$$](img/116925_3_En_12_Chapter_TeX_IEq40.png)。
-
-*   设 ![$$T_1$$](img/116925_3_En_12_Chapter_TeX_IEq41.png) 和 ![$$T_2$$](img/116925_3_En_12_Chapter_TeX_IEq42.png) 为两个转换器。组合![$$T_1 \circ T_2$$](img/116925_3_En_12_Chapter_TeX_IEq43.png) 是一个转换器，其中 ![$$T_1$$](img/116925_3_En_12_Chapter_TeX_IEq44.png) 的输出作为 ![$$T_2$$](img/116925_3_En_12_Chapter_TeX_IEq45.png) 的输入。
-
-反转和组合运算都会产生新的转换器。对于反转来说这是显而易见的。对于组合来说，证明稍微复杂一些。设 ![$$T_1 = (\varSigma , Q_1, q_1, F_1, \delta _1)$$](img/116925_3_En_12_Chapter_TeX_IEq46.png) 和 ![$$T_2 = (\varSigma ,Q_2, q_2, F_2, \delta _2)$$](img/116925_3_En_12_Chapter_TeX_IEq47.png) 为两个转换器。组合 ![$$T_3 = T_1 \circ T_2$$](img/116925_3_En_12_Chapter_TeX_IEq48.png) 定义为 ![$$(\varSigma , Q_1 \times Q_2, \left \langle {q_1, q_2} \right \rangle , F_1 \times F_2, \delta _3)$$](img/116925_3_En_12_Chapter_TeX_IEq49.png)。转换函数 ![$$\delta _3$$](img/116925_3_En_12_Chapter_TeX_IEq50.png) 使用转换函数 ![$$\delta _1$$](img/116925_3_En_12_Chapter_TeX_IEq51.png) 和 ![$$\delta _2$$](img/116925_3_En_12_Chapter_TeX_IEq52.png) 构建，并生成所有它们相互作用的配对（Kaplan and Kay 1994）：
-
-![$$\displaystyle \begin{aligned} \delta_3 (\left\langle {s_1, s_2 } \right\rangle, i, o) = \left\{ {\langle t_1, t_2 \rangle \vert \exists c \in \varSigma \cup \varepsilon ,t_1 \in \delta _1 (s_1, i, c) \wedge t_2 \in \delta _2 (s_2, c, o)} \right\}. \end{aligned}$$](img/116925_3_En_12_Chapter_TeX_Equa.png)
+* 设 *T* 为一个转换器。其逆![$$T^{-1}$$](img/116925_3_En_12_Chapter_TeX_IEq39.png)反转了转换函数的输入和输出符号。图 12.6 中转换器的转换函数则为 ![$$\delta = \left \{{\delta (q_0, z:a) = q_1 ,\delta (q_1, y:b) = q_1 ,\delta (q_1, x:c) = q_2} \right \}$$](img/116925_3_En_12_Chapter_TeX_IEq40.png)。
 
 
+
+设 `T1` 和 `T2` 为两个转换器。组合 `T1 ∘ T2` 是一个转换器，其中 `T1` 的输出作为 `T2` 的输入。
+
+反转和组合运算都会产生新的转换器。对于反转来说这是显而易见的。对于组合来说，证明稍微复杂一些。设 `T1 = (Σ, Q1, q1, F1, δ1)` 和 `T2 = (Σ, Q2, q2, F2, δ2)` 为两个转换器。组合 `T3 = T1 ∘ T2` 定义为 `(Σ, Q1 × Q2, ⟨q1, q2⟩, F1 × F2, δ3)`。转换函数 `δ3` 使用转换函数 `δ1` 和 `δ2` 构建，并生成所有它们相互作用的配对（Kaplan and Kay 1994）：
+
+```
+δ3(⟨s1, s2⟩, i, o) = {⟨t1, t2⟩ | ∃c ∈ Σ ∪ ε, t1 ∈ δ1(s1, i, c) ∧ t2 ∈ δ2(s2, c, o)}
+```
 
 逆反特性使得转换器能够在生成或解析模式下运行。它们同时接受表层字符串和词汇字符串。第一个字符串的每个符号都映射到第二个字符串的符号。因此，你可以遍历自动机，从表层形式中检索词汇形式，反之亦然。
 
@@ -12015,7 +12744,7 @@ disentangle+Verb+PastBoth+123SPhappy+Adj+CompGrund+Noun+Masc+Pl+NomAccGen
 
 关于有限状态形态学的论述可以在 Sproat (1992) 和 Ritchie 等人 (1992) 的著作中找到。Roche 和 Schabes (1997) 是一本有用的书，描述了有限状态机在语言处理中的基本算法和应用，特别是针对法语。Kornai (1999) 涵盖了其他方面和语言。Kiraz (2001) 论述了闪米特语族的形态学：叙利亚语、阿拉伯语和希伯来语。Beesley 和 Karttunen (2003) 详细描述了与历史上的施乐工具相关的双层模型。
 
-通用的有限状态转换器工具包可在线获取。它们包括 FSA 工具（van Noord 和 Gerdemann 2001）、FSM 库（Mohri 等人 1998）及其后续者 OpenFst。^(⁴³)
+通用的有限状态转换器工具包可在线获取。它们包括 FSA 工具（van Noord 和 Gerdemann 2001）、FSM 库（Mohri 等人 1998）及其后续者 OpenFst。⁴³
 
 尽管本章中的词形还原器使用了转换器和规则，但也可以使用分类器来制定词形还原，这些分类器可以在标注语料库上进行训练。有关这些技术的有趣论述，请参见 Chrupała (2006)，有关实现，请参见 Björkelund 等人 (2010)。
 
@@ -12023,9 +12752,9 @@ disentangle+Verb+PastBoth+123SPhappy+Adj+CompGrund+Noun+Masc+Pl+NomAccGen
 
 # 13. 子词分词
 
-Pierre M. Nugues^(1  )(1)计算机科学系，隆德大学，瑞典隆德
+Pierre M. Nugues¹ ¹计算机科学系，隆德大学，瑞典隆德
 
-在第 12 章《词汇、词性和形态学》中，我们使用规则将单词分割成语素。表 12.​24 中的图表显示，这大大减少了词典的大小。然而，编写形态解析器需要语言学知识，这些知识有时难以表述和实现。在本章中，我们将讨论从语料库中自动提取子词的技术，这些子词通常与语素匹配，并使我们能够为词典设置大小限制。
+在第 12 章《词汇、词性和形态学》中，我们使用规则将单词分割成语素。表 12.24 中的图表显示，这大大减少了词典的大小。然而，编写形态解析器需要语言学知识，这些知识有时难以表述和实现。在本章中，我们将讨论从语料库中自动提取子词的技术，这些子词通常与语素匹配，并使我们能够为词典设置大小限制。
 
 我们将首先研究一种算法，该算法利用字符分布的基本统计信息来识别语素，而无需任何语言规则知识。然后，我们将研究另外三种基于统计的自动方法来推导子词，即字节对编码（Gage, 1994; Sennrich 等人, 2016）、WordPiece（Schuster & Nakajima, 2012）和 Unigram/SentencePiece（Kudo, 2018; Kudo & Richardson, 2018）。
 
@@ -12035,9 +12764,9 @@ Schuster 和 Nakajima (2012) 将他们的词汇模型应用于日语和韩语的
 
 Déjean (1998) 提出了一种发现语言语素的算法。其核心思想是，他观察到语素对应于固定的字符序列，而位于语素之前或之后、从而标记边界的字母具有更随机的分布。输入是一个原始语料库，该算法包括两个步骤：它从高频的词前缀和词后缀中选择第一组语素。然后，它用行为类似于高频语素的语素来补充这个集合。
 
-1.  对于第一步，让我们从词前缀开始。算法生成所有以单个字符开头的词前缀，并为每个前缀计算其后跟字符的分布。如果此分布中的字符数量大于字母表大小的一半，并且最频繁的下一个字符在分布中所占比例小于 50%，则该前缀是一个语素。我们通过对单词进行反转，对词后缀应用相同的算法。
+1. 对于第一步，让我们从词前缀开始。算法生成所有以单个字符开头的词前缀，并为每个前缀计算其后跟字符的分布。如果此分布中的字符数量大于字母表大小的一半，并且最频繁的下一个字符在分布中所占比例小于 50%，则该前缀是一个语素。我们通过对单词进行反转，对词后缀应用相同的算法。
 
-2.  接下来，我们通过将每个单词分割为前缀和后缀来补充语素列表。对于给定的前缀，如果超过一半的后缀属于在步骤 1 中发现的语素，我们也认为其余的后缀是语素。我们还将此规则应用于给定的后缀，以找到带前缀的语素。两个步骤都有一个截止频率。
+2. 接下来，我们通过将每个单词分割为前缀和后缀来补充语素列表。对于给定的前缀，如果超过一半的后缀属于在步骤 1 中发现的语素，我们也认为其余的后缀是语素。我们还将此规则应用于给定的后缀，以找到带前缀的语素。两个步骤都有一个截止频率。
 
 表 13.1 显示了 Déjean (1998) 在几种语言中发现的最常见语素。
 
@@ -12046,16 +12775,12 @@ Déjean (1998) 提出了一种发现语言语素的算法。其核心思想是�
 最常见的语素
 
 | 英语 | -e -s -ed -ing -al -ation -ly -ic -ent |
-
+|------|----------------------------------------|
 | 法语 | -s -e -es -ent -er -ds -re -ation -ique |
-
 | 德语 | -en -e -te -ten -er -es -lich -el |
-
 | 土耳其语 | -m -in -lar -ler -dan -den -inl -ml |
-
 | 斯瓦希里语 | -wa -ia -u -eni -o -isha -ana -we |
-
-|   | wa- m- ku- ali- ni- aka- ki- vi- |
+|  | wa- m- ku- ali- ni- aka- ki- vi- |
 
 使用这些列表，我们用最长匹配算法对单词进行分词。我们使用一个由语素析取构成的正则表达式来实现它。为了提取后缀，我们需要反转相应的字符串。在下面的代码中，我们构建了表 13.1 中英语语素的列表并将其反转：
 
@@ -12092,32 +12817,31 @@ list(map(lambda x: x[::-1],
 
 ## 13.2 字节对编码
 
-
-
 虽然 Déjean（1998）设计前一种方法时考虑了自然语言处理，但 Gage（1994）创建字节对编码（BPE）是作为一种压缩算法。他的程序读取以字节形式存在的数据序列，并将最频繁出现的相邻字节对替换为原始数据中不存在的单个字节。此过程递归重复，并将找到的每一对及其替换存储在表中。我们可以根据该表恢复原始数据。
 
 ### 13.2.1 算法概述
 
 Sennrich 等人（2016）改编了原始的 BPE 算法，以从语料库中自动构建子词词典。这些子词由单个字符、字符序列（可能是一个完整的单词）组成，词典的大小是预先固定的。算法的主要步骤如下：
 
-1.  将语料库分割成单个字符。这些字符将成为初始子词，并构成起始词汇表。
-2.  然后：
-    (a) 从语料库中提取出现频率最高的相邻字符对；
-    (b) 合并该字符对，并将相应的子词添加到词汇表中；
-    (c) 用新的子词替换语料库中所有出现的该字符对；
-    (d) 重复此过程，直到达到所需的词汇表大小。
+1. 将语料库分割成单个字符。这些字符将成为初始子词，并构成起始词汇表。
+
+2. 然后：
+   (a) 从语料库中提取出现频率最高的相邻字符对；
+   (b) 合并该字符对，并将相应的子词添加到词汇表中；
+   (c) 用新的子词替换语料库中所有出现的该字符对；
+   (d) 重复此过程，直到达到所需的词汇表大小。
 
 ### 13.2.2 预分词
 
 BPE 通常不会跨越空格。这意味着我们可以通过对语料库进行预分词和词频统计来加速学习过程。
 
-最简单的预分词使用空格作为分隔符，我们使用以下正则表达式（如第 9.​2.​1 节所述）来匹配单词、数字和其余部分（不包括空格）：
+最简单的预分词使用空格作为分隔符，我们使用以下正则表达式（如第 9.2.1 节所述）来匹配单词、数字和其余部分（不包括空格）：
 
 ```python
 pattern = r'\p{L}+|\p{N}+|[^\s\p{L}\p{N}]+'
 ```
 
-要将其应用于语料库，我们首先将其作为字符串读取并存储在`text`变量中。然后，我们使用以下代码对其进行预分词，同时保留单词位置，如第 9.​5.​2 节所述：
+要将其应用于语料库，我们首先将其作为字符串读取并存储在`text`变量中。然后，我们使用以下代码对其进行预分词，同时保留单词位置，如第 9.5.2 节所述：
 
 ```python
 import regex as re
@@ -12248,6 +12972,8 @@ def _count_bigrams(self):
 
 我们使用下面的函数应用此操作，其中字符对和子词都是列表。我们遍历子词，并用其项目或匹配的字符对扩展一个新列表：
 
+
+
 ```python
 def _merge_pair(self, pair, swords):
     pair_str = ''.join(pair)
@@ -12266,7 +12992,7 @@ def _merge_pair(self, pair, swords):
     return swords
 ```
 
-当将此操作应用于*they*时，我们有：
+当将此操作应用于`they`时，我们有：
 
 ```python
 >>> bpe._merge_pair(['h', 'e'], ['t', 'h', 'e', 'y'])
@@ -12321,8 +13047,6 @@ def __init__(self, merge_cnt=200):
 
 ### 13.2.7 编码
 
-
-
 一旦我们推导出一系列合并操作，我们就可以按照创建这些操作的相同顺序，将它们应用于单词的字符：
 
 ```python
@@ -12333,7 +13057,7 @@ def encode(self, word):
     return swords
 ```
 
-对于 *therefore* 这个词，这会产生：
+对于`therefore`这个词，这会产生：
 
 ```python
 >>> bpe = BPE()
@@ -12342,7 +13066,7 @@ def encode(self, word):
 ['there', 'fore']
 ```
 
-在 `fit()` 中，我们定义了一个由训练语料库中的字符和子词组成的词汇表。通过进一步处理，我们可以将此集合之外的字符映射为 `'UNK'`。否则，初始词汇表将包含所有 Unicode 字符。
+在`fit()`中，我们定义了一个由训练语料库中的字符和子词组成的词汇表。通过进一步处理，我们可以将此集合之外的字符映射为`'UNK'`。否则，初始词汇表将包含所有 Unicode 字符。
 
 ### 13.2.8 分词
 
@@ -12377,7 +13101,7 @@ ecloges_str = """Sit careless in the shade"""
 
 ### 13.2.9 可视化空白字符
 
-在上一段的分词字符串中，我们丢失了可视的单词分隔符。这使得文本难以阅读，并且可能有点令人困惑。GPT2 (Radford 等人, 2019) 通过预分词提供了一种解决方案，该方案创建带有前导空白符的初始标记，然后将空白符替换为 Ġ 字符。
+在上一段的分词字符串中，我们丢失了可视的单词分隔符。这使得文本难以阅读，并且可能有点令人困惑。GPT2 (Radford 等人, 2019) 通过预分词提供了一种解决方案，该方案创建带有前导空白符的初始标记，然后将空白符替换为Ġ字符。
 
 这个想法很容易实现。我们只需要修改预分词模式，使其匹配一个可能的前导空白符：
 
@@ -12385,17 +13109,17 @@ ecloges_str = """Sit careless in the shade"""
 pattern = r' ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+'
 ```
 
-以及修改预分词函数以转换前导空白符。我们添加一个 `leading_space` 参数来选择这种预分词方式：
+以及修改预分词函数以转换前导空白符。我们添加一个`leading_space`参数来选择这种预分词方式：
 
 ![](img/116925_3_En_13_Figaaq_HTML.png)
 
-一段代码展示了以下后缀词素列表：`e`、`s`、`e d`、`i n g`、`a l`、`a t i o n`、`l y`、`i c` 和 `e n t`，所有这些都以连字符开头并包含在单引号中。
+一段代码展示了以下后缀词素列表：`e`、`s`、`e d`、`i n g`、`a l`、`a t i o n`、`l y`、`i c`和`e n t`，所有这些都以连字符开头并包含在单引号中。
 
 我们使用这种预分词方式再次在语料库上运行程序，并获得了新的合并规则。然后，我们将这些规则应用于分词维吉尔的诗句，得到：
 
 ![](img/116925_3_En_13_Figaar_HTML.png)
 
-一段代码。第 1 行读作 `s patterns = sorted of rev morphemes, key = lambda x colon space of hyphen len of x, x`。第 2 行读作 `s regex = a vertical bar in quotes, dot join of s patterns`。
+一段代码。第 1 行读作`s patterns = sorted of rev morphemes, key = lambda x colon space of hyphen len of x, x`。第 2 行读作`s regex = a vertical bar in quotes, dot join of s patterns`。
 
 在这里我们可以更容易地看到单词。
 
@@ -12403,13 +13127,13 @@ pattern = r' ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+'
 
 到目前为止，我们一直使用 Unicode 字符作为初始词汇表。由于 Unicode 大约有 150,000 个字符，如果我们想在任何语言的任何文本上训练 BPE，这可能会导致一个非常大的词典。这就是为什么 GPT-2 分词器使用了 Gage (1994) 的原始字节级编码，并将初始符号集限制为 256 个可能的字节。
 
-为了使字节可打印，GPT-2 预分词将所有 ASCII 和 Latin-1 控制字符或不可打印字符替换为偏移了 256 的码位。这些字符的码位范围是 `[0, 32]` 和 `[127, 160]`，加上软连字符 173，参见表 4.​1 和 4.​3。总共有 68 个字符，我们将其编号为 0 到 67。我们使用函数 `chr(n + 256)` 对它们进行偏移，其中 `n` 是它们的序号，从 0 到 67。对于上一节中的空白符，即这些偏移字符中的第一个，我们有：
+为了使字节可打印，GPT-2 预分词将所有 ASCII 和 Latin-1 控制字符或不可打印字符替换为偏移了 256 的码位。这些字符的码位范围是`[0, 32]`和`[127, 160]`，加上软连字符 173，参见表 4.1 和 4.3。总共有 68 个字符，我们将其编号为 0 到 67。我们使用函数`chr(n + 256)`对它们进行偏移，其中`n`是它们的序号，从 0 到 67。对于上一节中的空白符，即这些偏移字符中的第一个，我们有：
 
 ![](img/116925_3_En_13_Figaas_HTML.png)
 
-一段代码读作 `import regex as re, re dot findall of s regex + start quote bar backslash p, L in braces + end quote, word, colon colon negative 1 in square brackets`。
+一段代码读作`import regex as re, re dot findall of s regex + start quote bar backslash p, L in braces + end quote, word, colon colon negative 1 in square brackets`。
 
-虽然这种技术导致了更小的词典，但它损害了非 ASCII 字符的可读性，因此也损害了英语以外语言的可读性。例如，像 *é* 或 *ä* 这样的字母的 UTF-8 编码由两个字节组成，并显示为![](img/116925_3_En_13_Figaaa_HTML.png)
+虽然这种技术导致了更小的词典，但它损害了非 ASCII 字符的可读性，因此也损害了英语以外语言的可读性。例如，像`é`或`ä`这样的字母的 UTF-8 编码由两个字节组成，并显示为![](img/116925_3_En_13_Figaaa_HTML.png)
 
 一段代码读作以下内容。左单引号，大写字母 A 带波浪号，大写字母 C 带圆圈，右单引号。
 
@@ -12423,32 +13147,37 @@ pattern = r' ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+'
 
 WordPiece (Schuster & Nakajima, 2012; Wu 等人, 2016) 是一种类似于 BPE 的分词器：它通过合并相邻对，从语料库中增量构建一个子词词典。然后，它使用这些子词对文本进行分词。然而，有两个主要区别：
 
-1.  合并一对的标准是生成的语言模型的质量；参见第 10 章 *词序列*；
-2.  分词使用贪婪的最长匹配算法。
+1. 合并一对的标准是生成的语言模型的质量；参见第 10 章*词序列*；
+
+2. 分词使用贪婪的最长匹配算法。
 
 对每一对进行精确的语言模型比较将非常昂贵。这就是为什么 Schuster 和 Nakajima (2012) 应用了一系列简化，不幸的是，他们没有详细描述这些简化。
 
-在没有任何进一步信息的情况下，我们将推测 WordPiece 使用了一个简单的单字语言模型。这将加速计算。长度为 *N* 的子词序列 ![$$(x_1, x_2, ..., x_N)$$](img/116925_3_En_13_Chapter_TeX_IEq1.png) 的似然度是 ![$$\prod _{i=1}^N P(x_i)$$](img/116925_3_En_13_Chapter_TeX_IEq2.png)；使用对数，这等价于 ![$$\sum _{i=1}^N \log P(x_i)$$](img/116925_3_En_13_Chapter_TeX_IEq3.png)。给定一个在原始序列中出现 ![$$C(xy)$$](img/116925_3_En_13_Chapter_TeX_IEq5.png) 次的相邻子词对 ![$$(x, y)$$](img/116925_3_En_13_Chapter_TeX_IEq4.png)，模型的对数似然度等价于：
+在没有任何进一步信息的情况下，我们将推测 WordPiece 使用了一个简单的单字语言模型。这将加速计算。长度为*N*的子词序列![$$(x_1, x_2, ..., x_N)$$](img/116925_3_En_13_Chapter_TeX_IEq1.png)的似然度是![$$\prod _{i=1}^N P(x_i)$$](img/116925_3_En_13_Chapter_TeX_IEq2.png)；使用对数，这等价于![$$\sum _{i=1}^N \log P(x_i)$$](img/116925_3_En_13_Chapter_TeX_IEq3.png)。给定一个在原始序列中出现![$$C(xy)$$](img/116925_3_En_13_Chapter_TeX_IEq5.png)次的相邻子词对![$$(x, y)$$](img/116925_3_En_13_Chapter_TeX_IEq4.png)，模型的对数似然度等价于：
+
 ![$$\displaystyle \begin{aligned} \sum_{\substack{i=1\\ x_i, x_{i+1} \neq x, y}}^N \log P(x_i) + C(xy) (\log P(x) + \log P(y)). \end{aligned}$$](img/116925_3_En_13_Chapter_TeX_Equa.png)
+
 当我们合并这一对时，对数似然度变为：
+
 ![$$\displaystyle \begin{aligned} \sum_{\substack{i=1\\x_i, x_{i+1} \neq x, y}}^N \log P(x_i) + C(xy) \log P(xy). \end{aligned}$$](img/116925_3_En_13_Chapter_TeX_Equb.png)
+
 这两个对数似然度之间的差异是：
+
 ![$$\displaystyle \begin{aligned} C(xy) \cdot (\log P(xy) - \log P(x) - \log P(y)). \end{aligned}$$](img/116925_3_En_13_Chapter_TeX_Equc.png)
 
 为了构建词典，我们像 BPE 一样迭代进行，并且在每一步，我们选择最能改善上述标准的对。
 
 ### 13.3.1 预分词和初始词汇表
 
-与 BPE 类似，WordPiece 使用空白符预分词，对应于 `str.split()` 函数，然后对标点符号进行分词 (Google, 2019)。我们使用正则表达式执行此操作：
+与 BPE 类似，WordPiece 使用空白符预分词，对应于`str.split()`函数，然后对标点符号进行分词 (Google, 2019)。我们使用正则表达式执行此操作：
 
 ```python
 pattern = r'\p{P}|[^\s\p{P}]+'
 ```
+
 我们计算预分词后的单词，并将它们存储在与 BPE 相同的数据结构中。与 BPE 一样，我们跟踪单词的起始位置，这次使用![](img/116925_3_En_13_Figaac_HTML.png)
 
 一段代码包含以下内容。左单引号，双下划线，右单引号。
-
-
 
 (U+2581) 字符。
 
@@ -12514,6 +13243,8 @@ def _calc_pair_gains(self):
 
 我们按改进程度降序排列符号对。对于荷马的《*伊利亚特*》和《*奥德赛*》，结果如下：
 
+
+
 ```python
 >>> wp = WordPiece()
 >>> wp._wp_init(text)
@@ -12524,7 +13255,7 @@ def _calc_pair_gains(self):
 
 ### 13.3.3 构建子词
 
-我们从该列表中选择最佳符号对，并在 `self.words_wp` 的所有子词中合并其所有出现。我们使用与 BPE 相同的函数：
+我们从该列表中选择最佳符号对，并在`self.words_wp`的所有子词中合并其所有出现。我们使用与 BPE 相同的函数：
 
 `_merge_pair(self, pair, swords)`
 
@@ -12573,7 +13304,7 @@ def _create_regex(self):
     self.sword_regex = '|'.join(self.vocab)
 ```
 
-我们在 `_build_vocabulary()` 结束时调用此 `_create_regex()` 函数：
+我们在`_build_vocabulary()`结束时调用此`_create_regex()`函数：
 
 ```python
 def _build_vocab(self):
@@ -12591,7 +13322,7 @@ def _build_vocab(self):
 '__Trojans|__should|__their|__which|__would|__about|__shall| ...'
 ```
 
-我们使用 `re.findall()` 查找所有子词，如同
+我们使用`re.findall()`查找所有子词，如同
 
 ```python
 >>> re.findall(wp.sword_regex, '__Therefore')
@@ -12668,7 +13399,7 @@ def tokenize(self, text):
 
 ### 13.3.6 BERT 的 WordPiece
 
-WordPiece 最流行的实现可能是在 BERT 中。在这个变体中，分词器使用 `##` 序列来标记连续片段，而不是使用
+WordPiece 最流行的实现可能是在 BERT 中。在这个变体中，分词器使用`##`序列来标记连续片段，而不是使用
 
 ![A code has double underscores.](img/116925_3_En_13_Figaaf_HTML.png)
 
@@ -12704,28 +13435,29 @@ def bert_wp(swords):
 ['the']
 ```
 
-
-
 BPE 和 WordPiece 总是产生相同的结果，因为它们使用确定性算法，要么应用一系列合并操作，要么寻找最长匹配。在本节中，我们将描述一种最大化单语语言模型（Kudo，2018）的算法。这意味着，对于给定的单词，在所有可能的分词方式中，分词器保留具有最大似然性的那一种。
 
-与 BPE 一样，我们首先进行预分词，将文本分割成单词。然后，给定一个子词词汇表 `V` 和一个单词 `w`，其中 `w = concat(sw_1, sw_2, ..., sw_n)` 且 `∀ i ∈ 1..n, sw_i ∈ V`，`w` 的单语分词是使 `∏_{i=1}^{n} P(sw_i)` 最大化的子词序列 `sw_1, sw_2, ..., sw_n`，该乘积遍历所有可能的子词。
+与 BPE 一样，我们首先进行预分词，将文本分割成单词。然后，给定一个子词词汇表`V`和一个单词`w`，其中`w = concat(sw_1, sw_2, ..., sw_n)`且`∀ i ∈ 1..n, sw_i ∈ V`，`w`的单语分词是使`∏_{i=1}^{n} P(sw_i)`最大化的子词序列`sw_1, sw_2, ..., sw_n`，该乘积遍历所有可能的子词。
 
-使用我们之前的例子，`V = {t, h, e, th, he, the}` 和单词 `the`，分词器评估四个乘积：
+使用我们之前的例子，`V = {t, h, e, th, he, the}`和单词`the`，分词器评估四个乘积：
 
 1.  `P(t) × P(h) × P(e)`，
+
 2.  `P(th) × P(e)`，
+
 3.  `P(t) × P(he)`，
+
 4.  `P(the)`，
 
 并选择概率最高的那个。这些可能的分词方式对应于图 13.1 中所示的转换。
 
 ![Fig. 13.1](img/116925_3_En_13_Fig1_HTML.png)
 
-一个状态图展示了单词 `the` 的可能分词方式。它包含四个状态 `q_0`、`q_1`、`q_2` 和 `q_3`，其中 `q_0` 通过 `the` 转换到结束状态 `q_3`，`q_0` 通过 `t` `h` 转换到 `q_2`，`q_2` 通过 `e` 转换到 `q_3`，`q_0` 通过 `t` 转换到 `q_1`，`q_1` 通过 `he` 转换到 `q_3`，`q_1` 通过 `h` 转换到 `q_2`，`q_2` 通过 `e` 转换到 `q_3`。
+一个状态图展示了单词`the`的可能分词方式。它包含四个状态`q_0`、`q_1`、`q_2`和`q_3`，其中`q_0`通过`the`转换到结束状态`q_3`，`q_0`通过`t` `h`转换到`q_2`，`q_2`通过`e`转换到`q_3`，`q_0`通过`t`转换到`q_1`，`q_1`通过`he`转换到`q_3`，`q_1`通过`h`转换到`q_2`，`q_2`通过`e`转换到`q_3`。
 
 图 13.1
 
-`the` 的可能分词方式
+`the`的可能分词方式
 
 为了防止算术下溢，在我们的实现中，如同第 10.​3 节一样，我们将用负对数和（即负对数似然，NLL）来替代乘积：`-∑_{i=1}^{n} log P(sw_i)`，我们将最小化这个值。
 
@@ -12737,7 +13469,7 @@ BPE 和 WordPiece 总是产生相同的结果，因为它们使用确定性算�
 words = re.findall(r'\p{P}|[^\s\p{P}]+', text)
 ```
 
-并且像 WordPiece 一样，我们为单词添加 `'__'` 前缀。
+并且像 WordPiece 一样，我们为单词添加`'__'`前缀。
 
 ```python
 class Unigram():
@@ -12751,20 +13483,23 @@ class Unigram():
         return words
 ```
 
-然而，到目前为止，我们还不能创建一个 `Unigram` 对象，因为我们还没有单语概率的估计值。这将是下一节的主题。
+然而，到目前为止，我们还不能创建一个`Unigram`对象，因为我们还没有单语概率的估计值。这将是下一节的主题。
 
 ### 13.4.2 估计概率
 
-为了计算一种分词方式的似然性，我们需要子词概率的估计值，例如 `P(th)`。由于一个单词有多种可能的分词方式，我们无法直接估计这些概率。我们将迭代进行：
+为了计算一种分词方式的似然性，我们需要子词概率的估计值，例如`P(th)`。由于一个单词有多种可能的分词方式，我们无法直接估计这些概率。我们将迭代进行：
 
 1.  我们首先使用初始的 BPE 分词计算子词分布的估计值；
+
 2.  然后，我们使用这些估计值来找到使单语概率最大化的单词分词方式；
+
 3.  我们使用这种分词方式来计算子词分布的新估计值；
+
 4.  我们从步骤 2 开始重复这个过程，直到子词概率分布收敛。
 
 这个过程被称为**期望最大化**。在实践中，我们只重复几次。
 
-我们从第一步开始，使用 BPE 对文本进行分词。由于单语语言模型用 `'__'` 标记单词的开头，我们修改第 13.2 节中 `BPE` 类的预分词：
+我们从第一步开始，使用 BPE 对文本进行分词。由于单语语言模型用`'__'`标记单词的开头，我们修改第 13.2 节中`BPE`类的预分词：
 
 ```python
 class BPE():
@@ -12813,27 +13548,29 @@ def calc_nll(tokens):
 
 #### 暴力搜索
 
-给定一个单词，暴力算法将生成所有可能的子字符串序列。为此，我们使用布尔值来建模分割点，这些布尔值插入在字符之间。在图 13.1 中，字符间的节点对应于起始节点和结束节点之间的节点，即 `q_1` 和 `q_2`。然后，如果布尔值为 1，我们就在两个字符之间分割字符串。
+给定一个单词，暴力算法将生成所有可能的子字符串序列。为此，我们使用布尔值来建模分割点，这些布尔值插入在字符之间。在图 13.1 中，字符间的节点对应于起始节点和结束节点之间的节点，即`q_1`和`q_2`。然后，如果布尔值为 1，我们就在两个字符之间分割字符串。
 
-通过改变所有值，我们枚举所有可能的分割。表 13.2 显示了 `the` 的子词以及 `(q_1, q_2)` 的四种可能值。
+通过改变所有值，我们枚举所有可能的分割。表 13.2 显示了`the`的子词以及`(q_1, q_2)`的四种可能值。
 
 表 13.2
 
-`the` 的可能分割，其中 `q_1` 和 `q_2` 是图 13.1 中自动机中的节点。1 表示创建分割，0 表示不分割
+`the`的可能分割，其中`q_1`和`q_2`是图 13.1 中自动机中的节点。1 表示创建分割，0 表示不分割
 
 | `q_1` | `q_2` | 产生的分割 |
+
 | --- | --- | --- |
+
 | 0 | 0 | `['the']` |
+
 | 0 | 1 | `['th', 'e']` |
+
 | 1 | 0 | `['t', 'he']` |
+
 | 1 | 1 | `['t', 'h', 'e']` |
 
-现在让我们编写 `split_word()` 函数，该函数根据以二进制数字字符串形式给出的分割点来分割字符串。我们只需遍历分割点，如果值为 1 就创建一个新列表：
+现在让我们编写`split_word()`函数，该函数根据以二进制数字字符串形式给出的分割点来分割字符串。我们只需遍历分割点，如果值为 1 就创建一个新列表：
 
-
-
-
-### `split_word` 静态方法
+### `split_word`静态方法
 
 ```python
 @staticmethod
@@ -12850,16 +13587,18 @@ def split_word(string, splitpoints):
     return subwords
 ```
 
-让我们将这个函数作为 `Unigram` 类的一个静态方法。对于 *there*，我们将分割点建模为一个由四个布尔值组成的字符串，例如 `'0110'`：
+让我们将这个函数作为`Unigram`类的一个静态方法。对于 *there*，我们将分割点建模为一个由四个布尔值组成的字符串，例如`'0110'`：
 
 ```python
 >>> Unigram.split_word('there', '0110')
 ['th', 'e', 're']
 ```
 
-为了生成二进制数字字符串，例如 `'0110'`，我们将使用 Python 的格式化字符串字面量。这些字面量由一个 `f` 前缀和一个用花括号括起来的内容组成，即 `f'{number:formatting}'`。内容是一个带有格式规范的数字。格式说明符是一种小型语言，有许多选项。这里我们将使用字面量：`f'{number:0{number_of_bits}b}'`，它表示将数字格式化为指定位数的二进制数字，并用零填充。
 
-对于一个包含 *n* 个字符的单词，我们有 `2^{n-1}` 个二进制数字序列，对应于可能的分割点。这是幂集的一个变体，这里应用于子序列。为了创建分段，我们生成从 0 到 `2^{n-1}` 的所有数字，这些数字用 `n-1` 位编码，然后调用 `Unigram.split_word()`：
+
+为了生成二进制数字字符串，例如`'0110'`，我们将使用 Python 的格式化字符串字面量。这些字面量由一个`f`前缀和一个用花括号括起来的内容组成，即`f'{number:formatting}'`。内容是一个带有格式规范的数字。格式说明符是一种小型语言，有许多选项。这里我们将使用字面量：`f'{number:0{number_of_bits}b}'`，它表示将数字格式化为指定位数的二进制数字，并用零填充。
+
+对于一个包含*n*个字符的单词，我们有`2^{n-1}`个二进制数字序列，对应于可能的分割点。这是幂集的一个变体，这里应用于子序列。为了创建分段，我们生成从 0 到`2^{n-1}`的所有数字，这些数字用`n-1`位编码，然后调用`Unigram.split_word()`：
 
 ```python
 word = 'there'
@@ -12916,39 +13655,39 @@ def tokenize(self, text):
 
 这种暴力搜索具有指数级复杂度。这使得它在大多数实际情况下都不可行且无法使用。在下一节中，我们将研究 Viterbi 算法（Viterbi, 1967），它将为我们提供一个解决方案。
 
-#### Viterbi 算法
+## Viterbi 算法
 
 我们的第二个算法将从一个空列表开始，并逐步添加子词。它将评估不完整序列的似然，并消除那些没有机会最大化似然的序列。
 
-以 *there* 为例。在两个字符之后，我们可以比较两种分段：
+以*there*为例。在两个字符之后，我们可以比较两种分段：
 
 ![](img/116925_3_En_13_Figaai_HTML.png)
 
-一个列表读作：左方括号，左单引号，双下划线 `t`，右单引号，逗号，左单引号 `h`，右单引号，右方括号。
+一个列表读作：左方括号，左单引号，双下划线`t`，右单引号，逗号，左单引号`h`，右单引号，右方括号。
 
 和
 
 ![](img/116925_3_En_13_Figaaj_HTML.png)
 
-一个列表读作：左方括号，左单引号，双下划线 `th`，右单引号，右方括号。
+一个列表读作：左方括号，左单引号，双下划线`th`，右单引号，右方括号。
 
-在 Homer 的作品上使用 BPE 训练后，`__t`、`h` 和 `__th` 的负对数似然分别为 5.11、5.25 和 5.57。在这个分段点，5.11 + 5.25 = 10.36 不可能比 5.57 更好。因此我们可以丢弃
+在 Homer 的作品上使用 BPE 训练后，`__t`、`h`和`__th`的负对数似然分别为 5.11、5.25 和 5.57。在这个分段点，5.11 + 5.25 = 10.36 不可能比 5.57 更好。因此我们可以丢弃
 
 ![](img/116925_3_En_13_Figaam_HTML.png)
 
-一个列表读作：左方括号，左单引号，双下划线 `t`，右单引号，逗号，左单引号 `h`，右单引号，右方括号。
+一个列表读作：左方括号，左单引号，双下划线`t`，右单引号，逗号，左单引号`h`，右单引号，右方括号。
 
 我们将存储中间结果，即在索引 2 处的最佳分段
 
 ![](img/116925_3_En_13_Figaan_HTML.png)
 
-一个列表读作：左方括号，左单引号，双下划线 `th`，右单引号，右方括号。
+一个列表读作：左方括号，左单引号，双下划线`th`，右单引号，右方括号。
 
-并在我们进一步处理单词时重用它。这就是 Viterbi 算法（Viterbi, 1967）的思想。用 Viterbi 的话来说，我们将索引 *i* 处的中间结果称为一个“幸存者”。
+并在我们进一步处理单词时重用它。这就是 Viterbi 算法（Viterbi, 1967）的思想。用 Viterbi 的话来说，我们将索引*i*处的中间结果称为一个“幸存者”。
 
-作为数据结构，给定一个包含 *n* 个字符的单词，我们将使用两个列表：一个用于存储索引 *i* 处的幸存子词 `swords`，另一个用于存储最小负对数似然 `min_nlls`。我们将第一个列表初始化为从索引 *i* 到末尾截断的输入单词：`word[:i]`，即越来越长的前缀；第二个列表初始化为这些子词的负对数似然。
+作为数据结构，给定一个包含*n*个字符的单词，我们将使用两个列表：一个用于存储索引*i*处的幸存子词`swords`，另一个用于存储最小负对数似然`min_nlls`。我们将第一个列表初始化为从索引*i*到末尾截断的输入单词：`word[:i]`，即越来越长的前缀；第二个列表初始化为这些子词的负对数似然。
 
-按照我们的例子，我们用两个循环实现算法。第一个循环使用索引 *i* 遍历单词的字符；第二个循环使用索引 *j* 遍历从 1 到 *i* 的字符，并计算子词 `word[j:i]` 的似然。如果得到的分段更好，我们就更新索引 `i - 1` 处单词的 NLL。这里我们使用了一种动态规划技术：我们不是重新计算负对数似然，而是在这个列表中查找它们。
+按照我们的例子，我们用两个循环实现算法。第一个循环使用索引*i*遍历单词的字符；第二个循环使用索引*j*遍历从 1 到*i*的字符，并计算子词`word[j:i]`的似然。如果得到的分段更好，我们就更新索引`i - 1`处单词的 NLL。这里我们使用了一种动态规划技术：我们不是重新计算负对数似然，而是在这个列表中查找它们。
 
 最终，当我们到达单词末尾时，我们提取子词。为此，我们从末尾开始，那里有最后一个子词。我们移除导致这个最后一个子词的不完整序列。我们重复这个过程，直到到达列表的开头。
 
@@ -12976,7 +13715,7 @@ def encode(self, word):
     return final_swords[::-1], min_nlls[-1]
 ```
 
-我们用新的方法替换了暴力 `encode` 方法：
+我们用新的方法替换了暴力`encode`方法：
 
 ```python
 >>> unigram = Unigram(uni_probs_bpe)
@@ -12986,24 +13725,23 @@ def encode(self, word):
 (['__S', 'it', '__c', 'a', 're', 'le', 's', 's', '__in', '__the', '__sh', 'ad', 'e'], 61.6840259320422)
 ```
 
-### 13.4.4 期望最大化（EM）
+### 期望最大化（EM）
 
 在第 13.4.2 节中，我们概述了如何估计概率。现在我们已经使用 BPE 估计（`uni_probs_old`）进行了第一次分段，我们可以重新计算新的估计（`uni_probs_new`）。这对应于下面的函数。
 
-
-
-
-def `em(text, uni_probs_old)`:
+```python
+def em(text, uni_probs_old):
     cache = {}
     tokens = []
-    unigram = `Unigram(uni_probs_old)`
-    words = `unigram.pretokenize(text)`
+    unigram = Unigram(uni_probs_old)
+    words = unigram.pretokenize(text)
     for word in words:
         if word not in cache:
-            cache[word] = `unigram.encode(word)[0]`
+            cache[word] = unigram.encode(word)[0]
         tokens += cache[word]
-    uni_probs_new = `calc_nll(tokens)`
+    uni_probs_new = calc_nll(tokens)
     return uni_probs_new
+```
 
 然后我们可以重新应用分词并重复此过程几次，这里是 5 次，或者直到估计值收敛，即在两次分词之间不再变化。
 
@@ -13013,23 +13751,23 @@ for _ in range(5):
     uni_probs = em(words, uni_probs)
 ```
 
-### 13.4.5 创建词表
+### 创建词表
 
 最后，到目前为止，我们还不知道用于一元分词的最优子词词表。在前面的章节中，我们假设可以通过 BPE 获得它。但这仍然只是一种近似。对于给定的词表大小，我们需要生成并测试所有可能的子词组合才能找到它。在实践中，这是不可能的。
 
 作为一种可行的实现，Kudo (2018) 提出从通过另一种方法（这里是 BPE）获得的最终词表的超集开始。这个超集，*V*，是种子词表，其大小应该足够大，以确保它包含最优子集。然后，我们按照对语言模型质量的重要性从低到高的顺序从*V*中移除单词，直到达到所需的大小。我们始终保留长度为 1 的子词，以避免出现词表外单词。
 
-我们通过增量方式实现消除：对于所有子词 `sw_i ∈ V`，我们计算在一个移除了该子词的词表 `V \ {sw_i}` 上的语料库的 NLL 值：
+我们通过增量方式实现消除：对于所有子词`sw_i ∈ V`，我们计算在一个移除了该子词的词表`V \ {sw_i}`上的语料库的 NLL 值：
 
 $$\displaystyle \begin{aligned} \text{NLL}(\text{corpus}, V \backslash \{sw_i\}). \end{aligned}$$
 
-我们用这个损失方程来衡量 `sw_i` 对语言模型性能的贡献：
+我们用这个损失方程来衡量`sw_i`对语言模型性能的贡献：
 
 $$\displaystyle \begin{aligned} L_{\text{corpus}}(V \backslash \{sw_i\}, V) = \text{NLL}(\text{corpus}, V \backslash \{sw_i\}) - \text{NLL}(\text{corpus}, V), \end{aligned}$$
 
 即没有它我们会损失多少。
 
-高损失意味着语言模型在有 `sw_i` 时更好，因为似然度降低了（记住我们使用的是负对数似然）。低或负的损失意味着 `sw_i` 只有很小的影响，甚至会降低语言模型的性能，我们可以丢弃它。
+高损失意味着语言模型在有`sw_i`时更好，因为似然度降低了（记住我们使用的是负对数似然）。低或负的损失意味着`sw_i`只有很小的影响，甚至会降低语言模型的性能，我们可以丢弃它。
 
 为了构建最终词表，我们对 NLL 值进行排序，并移除一个或多个产生最低值的子词：
 
@@ -13037,11 +13775,11 @@ $$\displaystyle \begin{aligned} \arg \min_{i} \text{NLL}(\text{corpus}, V \backs
 
 我们对新的词表应用期望最大化算法来计算剩余子词的概率估计。我们重复这些步骤，直到达到所需的大小。
 
-## 13.5 SentencePiece 分词器
+## SentencePiece 分词器
 
 SentencePiece (Kudo & Richardson, 2018) 是一个最终的子词分词器，使用 BPE 或一元语言模型。与前面算法的主要区别在于没有预分词。这对于像中文和日文这样单词之间没有空格的语言特别有用。SentencePiece 将空格视为其他字符。
 
-作为预处理，SentencePiece 将所有空格替换为 `▁` (U+2581)。然后我们可以在原始语料库上训练它。分词文本的解码非常容易。Kudo 和 Richardson (2018) 只需用这个语句将 `__` 字符替换为空格：
+作为预处理，SentencePiece 将所有空格替换为`▁` (U+2581)。然后我们可以在原始语料库上训练它。分词文本的解码非常容易。Kudo 和 Richardson (2018) 只需用这个语句将`__`字符替换为空格：
 
 ```python
 detok = ''.join(tokens).replace('__', ' ')
@@ -13053,21 +13791,21 @@ SentencePiece 已成为最受欢迎的子词分词器之一。它可以从 GitHu
 pip install sentencepiece
 ```
 
-## 13.6 Hugging Face 分词器
+## Hugging Face 分词器
 
 Hugging Face 公司重新实现了一套包含最常用算法的分词器。它们易于使用且速度非常快。它们附带预训练模型，我们也可以在特定语料库上训练它们。
 
 Hugging Face 分词器在 Python 中共享一个通用 API。一个分词器由一系列类组成的流水线构成：
 
-1.  `Normalizer`，用于规范化文本，例如转换为小写、移除重音符号或规范化 Unicode；
-2.  `PreTokenizer`，例如空格分词器；
-3.  `Model`，用于从语料库训练的算法，例如 BPE；
-4.  `Decoder`，在拥有训练好的模型后用于分词文本的程序；
-5.  `PostProcessor`，用于添加一些特殊标记，如开始或结束标记。
+1. `Normalizer`，用于规范化文本，例如转换为小写、移除重音符号或规范化 Unicode；
+2. `PreTokenizer`，例如空格分词器；
+3. `Model`，用于从语料库训练的算法，例如 BPE；
+4. `Decoder`，在拥有训练好的模型后用于分词文本的程序；
+5. `PostProcessor`，用于添加一些特殊标记，如开始或结束标记。
 
 我们可以创建一个实现此序列的类，或者重用一个在语料库上训练过的现有类。在下一节中，我们将描述一个预训练的 BPE，然后是如何从头开始构建一个分词器。
 
-### 13.6.1 预训练的 BPE
+### 预训练的 BPE
 
 在这个实验中，我们将使用 GPT-2 分词器。我们用以下语句创建模型：
 
@@ -13076,7 +13814,7 @@ from tokenizers import Tokenizer
 tokenizer = Tokenizer.from_pretrained('gpt2')
 ```
 
-这会下载一个 `tokenizer.json` 文件，其中包含分词器参数以及合并规则。这用处理组件（例如预分词器）初始化了 `tokenizer`。我们可以检查这些组件：
+这会下载一个`tokenizer.json`文件，其中包含分词器参数以及合并规则。这用处理组件（例如预分词器）初始化了`tokenizer`。我们可以检查这些组件：
 
 ```python
 >>> tokenizer.pre_tokenizer
@@ -13100,7 +13838,7 @@ Sit careless in the shade"""
 
 ![完整分词结果](img/116925_3_En_13_Figaau_HTML.png)
 
-### 13.6.2 训练 BPE
+### 训练 BPE
 
 我们也可以从头开始创建一个分词器并在语料库上训练它。以下是 BPE 的最小配置：
 
@@ -13133,9 +13871,9 @@ tokenizer.train_from_iterator(text_sentences, trainer=trainer)
 tokenizer.save('homer.json')
 ```
 
+## 延伸阅读
 
 
-## 13.7 延伸阅读
 
 虽然 BPE 可追溯至 1994 年，但子词分词器在自然语言处理领域的应用却是相当晚近的事。它们的普及得益于超大规模多语言语料库的出现，以及无法对无限数量的词语进行编码的现实。这或许解释了为何其最初的应用场景是机器翻译；参见吴等人（2016）*等*研究。Transformer 模型（Vaswani 等人，2017）使其广为流行，因为子词分词是其标准输入格式。我们将在第 15 章《*自注意力与 Transformer*》中探讨这一架构。
 
@@ -13168,22 +13906,39 @@ Voutilainen 和 Järvinen（1995）用以下句子描述了一个更复杂的例
 句子*That round table might collapse*中的词性标注歧义
 
 | 词语 | 可能标签 | 使用示例 | UPOS 标签 |
+
 | --- | --- | --- | --- |
+
 | ***That*** | 从属连词 | *That he can swim is good* | SCONJ |
+
 |   | 限定词 | *That white table* | DET |
+
 |   | 副词 | *It is not that easy* | ADV |
+
 |   | 代词 | *That is the table* | PRON |
+
 |   | 关系代词 | *The table that collapsed* | PRON |
+
 | ***round*** | 动词 | *Round up the usual suspects* | VERB |
+
 |   | 介词 | *Turn round the corner* | ADP |
+
 |   | 名词 | *A big round* | NOUN |
+
 |   | 形容词 | *A round box* | ADJ |
+
 |   | 副词 | *He went round* | ADV |
+
 | ***table*** | 名词 | *That white table* | NOUN |
+
 |   | 动词 | *I table that* | VERB |
+
 | ***might*** | 名词 | *The might of the wind* | NOUN |
+
 |   | 情态动词 | *She might come* | AUX |
+
 | ***collapse*** | 名词 | *The collapse of the empire* | NOUN |
+
 |   | 动词 | *The empire can collapse* | VERB |
 
 作为创建自动词性标注器的初步构想，我们可以考虑词语的偏好性。词典中大多数词只有一种词性，或对其中一种有强烈偏好，尽管高频词往往更具歧义性。基于不同语料库的文本统计显示，在英语和法语中，Merialdo（1994）和 Vergne（1999）报告称，50%到 60%的词具有唯一可能标签，15%到 25%的词只有两种标签。在这两种语言中，用最常见词性标注单词的成功率均超过 75%。Charniak（1993）甚至报告英语的准确率超过 90%。这个数值被称为**基线**。
@@ -13195,8 +13950,6 @@ Voutilainen 和 Järvinen（1995）用以下句子描述了一个更复杂的例
 ## 14.2 基线
 
 在开始编写复杂的标注算法之前，让我们先实现基线技术，因为它所需的工作量极少。如前所述，基线方法是用每个词最常见的词性进行标注。我们可以从词性标注语料库（如通用依赖关系（UD）仓库中的语料库，参见第 12.​3 节）中获取词频统计。在英语 UD 语料库中，最大的是英语网络树库（EWT），包含约 25 万个词，分为训练集、验证集和测试集。
-
-
 
 我们从 GitHub 收集训练集、验证集和测试集，并将它们以字符串形式存储在`train_sentences`、`val_sentences`和`test_sentences`中。使用第 12.4 节中的`CoNLLDictorizer`，我们从这些字符串创建字典列表，其中列名作为键：
 
@@ -13234,14 +13987,21 @@ def distribution(corpus, word_key='FORM', pos_key='UPOS'):
 作为预处理，我们可以将字母小写化或保持原样。表 14.2 显示了句子*That round table might collapse*中单词的词性分布，计数是在不改变大小写的情况下提取的。
 
 **表 14.2**
+
 EWT 中的词性分布。我们保留了字母的原始大小写
 
 | 单词 | 词性计数 | 最常见词性 | 正确词性 |
+
 | --- | --- | --- | --- |
+
 | That | PRON: 58, DET: 15, SCONJ: 6 | PRON | DET |
+
 | round | NOUN: 4, ADV: 3, ADJ: 2, ADP: 2 | NOUN | ADJ |
+
 | table | NOUN: 14 | NOUN | NOUN |
+
 | might | AUX: 77 | AUX | AUX |
+
 | collapse | NOUN: 2, VERB: 1 | NOUN | VERB |
 
 然后，词性标注器模型只是一个将单词与其最常见词性相关联的字典。我们使用这个函数来获取关联：
@@ -13299,36 +14059,59 @@ Counter({'PROPN': 739,
 在 EWT 和 GSD 语料库中，缩写形式如*can’t*、*don’t*或*won’t*在标注句子中出现两次，如表 14.3 所示，一次是原始形式*can’t*，另一次是两个形态解析的词元*can*和*not*。同样在法语中，单词*du*和*des*分别扩展为*de le*和*de les*。我们没有应用任何特定的预处理来移除它们，因为这对最终准确率的影响微不足道。
 
 **表 14.3**
+
 英语句子*I can’t remember.*在 EWT 中的标注。注意，在这个语料库中，*not*被标注为小品词，而不是更传统的副词
 
 | ID | FORM | LEMMA | UPOS | FEATS |
+
 | --- | --- | --- | --- | --- |
+
 | 1 | I | I | PRON | Case=Nom&#124;Number=Sing&#124;Person=1&#124;PronType=Prs |
+
 | 2–3 | can’t | _ | _ | _ |
+
 | 2 | ca | can | AUX | VerbForm=Fin |
+
 | 3 | n’t | not | PART | _ |
+
 | 4 | remember | remember | VERB | VerbForm=Inf |
+
 | 5 | . | . | PUNCT | _ |
 
 除了准确率，我们还可以推导出一个混淆矩阵，显示每个标签被正确或错误标注的次数。表 14.4 显示了基线方法在 EWT 测试集上的结果。它使我们能够理解和追踪错误。对角线显示了正确分配的标签细分，例如，限定词（DET）为 96.8%。表格的其余部分显示了错误分配的标签，即 1.7%的限定词被标注为代词（PRON），0.9%被标注为从属连词（SCONJ）。此表仅为摘录，因此行总和不等于 100。
 
 **表 14.4**
+
 混淆矩阵分解了基线方法在 EWT 测试集上的结果。第一列对应正确的标签，对于每个标签，行给出了分配的标签。我们从表格中省略了一些词性。完美的标注将产生一个单位矩阵
 
 |   | 标注器 ![$$\rightarrow $$](img/116925_3_En_14_Chapter_TeX_IEq1.png) |   |
+
 | --- | --- | --- |
+
 | ![$$\downarrow $$](img/116925_3_En_14_Chapter_TeX_IEq2.png)正确 | ADJ | ADP | ADV | AUX | CCONJ | DET | NOUN | PRON | PROPN | SCONJ | VERB |
+
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 | ADJ | 82.8 | 0.6 | 1.5 | 0. | 0. | 0.1 | 1.9 | 0. | 11.5 | 0. | 1.6 |
+
 | ADP | 0. | 88.2 | 0.4 | 0. | 0. | 0. | 0. | 0. | 0.3 | 0.6 | 0. |
+
 | ADV | 5.3 | 7.1 | 78.5 | 0.1 | 0.2 | 1.3 | 0.8 | 2.5 | 2.1 | 1.4 | 0.1 |
+
 | AUX | 0. | 0. | 0. | 88.9 | 0. | 0. | 0.1 | 0.1 | 0.3 | 0. | 6.5 |
+
 | CCONJ | 0. | 0.1 | 0. | 0. | 99.7 | 0. | 0. | 0. | 0.1 | 0. | 0. |
+
 | DET | 0.2 | 0. | 0.1 | 0. | 0.2 | 96.8 | 0.1 | 1.7 | 0.1 | 0.9 | 0. |
+
 | NOUN | 0.8 | 0.1 | 0.2 | 0.1 | 0. | 0. | 76.2 | 0. | 19. | 0.1 | 3.1 |
+
 | PRON | 0. | 0. | 0. | 0. | 0. | 2.1 | 0. | 93.2 | 0.1 | 4.4 | 0. |
+
 | PROPN | 1.1 | 0.3 | 0. | 0.1 | 0. | 0. | 4.1 | 0. | 93.6 | 0. | 0.4 |
+
 | SCONJ | 0. | 33.3 | 1.6 | 0. | 0. | 0. | 0. | 0.3 | 1.6 | 60.4 | 0. |
+
 | VERB | 0.6 | 0.9 | 0.2 | 3.6 | 0. | 0. | 5.7 | 0. | 7.2 | 0. | 81.5 |
 
 ## 14.4 使用线性分类器进行词性标注
@@ -13337,27 +14120,27 @@ Counter({'PROPN': 739,
 
 为了训练和应用模型，标注器从周围的单词中提取一组特征，通常是一个以当前词为中心、跨越五个单词的滑动窗口。核心特征是该窗口内单词的词汇值。它们由分词器产生，可能随后进行形态解析。
 
-
-
 为了将数据集表示为矩阵，对于一个包含五个词的上下文窗口，我们将特征向量 `x_i = (w_{i-2}, w_{i -1}, w_i, w_{i+1}, w_{i+2})` 与索引 `i` 处的词性标签 `y_i = t_{i}` 关联起来。使用表 12.10 中的句子，图 14.1 展示了一个以单词 *visit* 为中心的示例：
 
 *   要预测的词性是 `t_{4}=` 动词；
 
     ![](img/116925_3_En_14_Fig1_HTML.png)
 
-    一个包含 I D、形式和 U P O S 三列的表格。I D 1 到 10 的形式输入为 Or, You, Can, Visit, Temples, or, Shrine, In, and Okinawa。预测的标签是动词。输入特征是 You Can Visit Temples Or。
 
-    图 14.1
 
-    从 EWT 中提取特征以预测词性。特征是从围绕单词 *visit* 的五个词的窗口中提取的
+一个包含 I D、形式和 U P O S 三列的表格。I D 1 到 10 的形式输入为 Or, You, Can, Visit, Temples, or, Shrine, In, and Okinawa。预测的标签是动词。输入特征是 You Can Visit Temples Or。
 
-*   周围的词是 `w_{2} = you`，`w_{3} = can`，`w_{4} = visit`，`w_{5} = temples`，和 `w_{6} = or`。
+图 14.1
+
+从 EWT 中提取特征以预测词性。特征是从围绕单词 *visit* 的五个词的窗口中提取的
+
+* 周围的词是 `w_{2} = you`，`w_{3} = can`，`w_{4} = visit`，`w_{5} = temples`，和 `w_{6} = or`。
 
 图 14.2 展示了该句子的更多特征向量。我们首先使用此表来训练模型；然后依次应用它来分配标签。如果我们使用逻辑回归，标注器会输出一个概率 `P(t_i|w_{i-2}, w_{i -1}, w_i, w_{i+1}, w_{i+2})`，我们可以将其与序列中的每个标签关联起来。
 
 ![](img/116925_3_En_14_Fig2_HTML.png)
 
-一个包含 I D、特征向量比率 X 和 U P O S 比率 Y 三列的表格。特征向量比率 X 的输入基于 w i 减 2、w i 减 1、w i、w i 加 1 和 w i 加 2。
+一个包含 I D、特征向量比率 X 和 U P O S 比率 Y 三列的表格。特征向量比率 X 的输入基于 `w_i` 减 2、`w_i` 减 1、`w_i`、`w_i` 加 1 和 `w_i` 加 2。
 
 图 14.2
 
@@ -13373,7 +14156,7 @@ Counter({'PROPN': 739,
 
 ![](img/116925_3_En_14_Fig3_HTML.png)
 
-一个大型矩形序列标注器的示意图，输出从 y 0 到 y n。标注器的输入包括从 x 0 到 x n 的数据。
+一个大型矩形序列标注器的示意图，输出从 `y_0` 到 `y_n`。标注器的输入包括从 `x_0` 到 `x_n` 的数据。
 
 图 14.3
 
@@ -13385,13 +14168,11 @@ Counter({'PROPN': 739,
 
 然后，给定一个句子，我们提取当前词之前和之后的词。我们将这些词存储在一个与 `scikit-learn` 转换器兼容的字典中，以便我们可以使用内置的 `DictVectorizer()` 类对其进行向量化；参见第 6.4.1 节。为了完成此提取，我们将分两步进行：
 
-1.  我们从字典中提取单词和词性；
-
-2.  我们将单词上下文创建为表格。
-
-
+1. 我们从字典中提取单词和词性；
+2. 我们将单词上下文创建为表格。
 
 我们使用以下函数提取句子中的单词和词性：
+
 ```python
 def extract_cols(sent_dict, x='FORM', y='UPOS'):
     (input, target) = ([], [])
@@ -13400,7 +14181,9 @@ def extract_cols(sent_dict, x='FORM', y='UPOS'):
         target += [word.get(y, None)]
     return input, target
 ```
+
 我们将其应用于完整的训练集、验证集和测试集：
+
 ```python
 train_cols = [extract_cols(sent_dict)
               for sent_dict in train_dict]
@@ -13409,23 +14192,31 @@ val_cols = [extract_cols(sent_dict)
 test_cols = [extract_cols(sent_dict)
              for sent_dict in test_dict]
 ```
+
 然后，我们使用以下代码将单词与词性分开：
+
 ```python
 train_sent_words, train_sent_pos = zip(*train_cols)
 val_sent_words, val_sent_pos = zip(*val_cols)
 test_sent_words, test_sent_pos = zip(*test_cols)
 ```
+
 此时，对于表 12.10 中的句子，我们得到单词：
+
 ```python
 >>> train_sent_words[8131]
 ['Or', 'you', 'can', 'visit', 'temples', 'or', 'shrines', 'in', 'Okinawa', '.']
 ```
+
 以及词性：
+
 ```python
 >>> train_pos_words[8131]
 ['CCONJ', 'PRON', 'AUX', 'VERB', 'NOUN', 'CCONJ', 'NOUN', 'ADP', 'PROPN', 'PUNCT']
 ```
+
 现在，我们可以创建以待预测词性位置为中心的单词组成的特征向量。特征列表的长度由 `w_size` 的左右上下文决定。该函数使用句首符号（`BOS`）和句尾符号（`EOS`）填充句子，并提取如表 14.1 所示的 2 * `w_size` + 1 个单词的窗口：
+
 ```python
 def create_X_cat(sentence: list[str],
                  w_size: int = 2) -> list[dict[int: str]]:
@@ -13442,7 +14233,9 @@ def create_X_cat(sentence: list[str],
     X = [dict(enumerate(x)) for x in X]
     return X
 ```
+
 将其应用于我们的句子，我们得到一个字典列表，每个字典都是一个特征值序列：
+
 ```python
 >>> create_X_cat(train_sent_words[8131])
 [{0: '__BOS__', 1: '__BOS__', 2: 'Or', 3: 'you', 4: 'can'},
@@ -13456,9 +14249,11 @@ def create_X_cat(sentence: list[str],
  {0: 'shrines', 1: 'in', 2: 'Okinawa', 3: '.', 4: '__EOS__'},
  {0: 'in', 1: 'Okinawa', 2: '.', 3: '__EOS__', 4: '__EOS__'}]
 ```
+
 这与图 14.2 中的内容相匹配。
 
-我们使用以下代码为整个训练集创建 $X_{\text{cat}}$ 矩阵和 $\mathbf {y}$ 向量：
+我们使用以下代码为整个训练集创建 `X_{\text{cat}}` 矩阵和 `\mathbf {y}` 向量：
+
 ```python
 X_train_cat = [row for sent in train_sent_words
                for row in create_X_cat(sent)]
@@ -13469,22 +14264,27 @@ y_train_cat = [pos for sent in train_sent_pos
 ### 14.5.2 特征编码
 
 我们使用 scikit-learn 内置的 `DictVectorizer` 类对存储在 `X_train_cat` 中的上下文进行向量化。正如我们在第 6.4.1 节中看到的，`DictVectorizer` 使用 `fit_transform()` 函数将符号拟合为数字，并将列表转换为矩阵：
+
 ```python
 from sklearn.feature_extraction import DictVectorizer
 dict_vectorizer = DictVectorizer()
 X_train = dict_vectorizer.fit_transform(X_train_cat)
 ```
-scikit-learn 分类器可以处理由符号组成的 $\mathbf {y}$ 向量，我们不需要将词性类别转换为数字。
+
+scikit-learn 分类器可以处理由符号组成的 `\mathbf {y}` 向量，我们不需要将词性类别转换为数字。
 
 ### 14.5.3 应用分类器
 
 现在我们有了 `X_train` 中的特征和 `y_train_cat` 中的词性，我们可以训练一个分类器。我们使用 scikit-learn 的 `linear_model` 模块中的逻辑回归及其 `fit()` 函数：
+
 ```python
 from sklearn import linear_model
 classifier = linear_model.LogisticRegression()
 model = classifier.fit(X_train, y_train_cat)
 ```
+
 我们编写一个 `predict()` 函数来执行从句子进行词性预测。它使用 `DictVectorizer` 的 `transform()` 函数对特征进行编码，这次它不需要拟合符号，并使用 `predict()` 应用分类器。我们将预测的词性标签存储在数据集字典的 `PPOS` 键中：
+
 ```python
 def predict_sentence(sentence,
                      model,
@@ -13499,6 +14299,7 @@ def predict_sentence(sentence,
         row[ppos_key] = y_pred
     return sentence
 ```
+
 然后我们将其应用于测试集的所有句子。
 
 使用这个简单的程序（其中大部分代码用于格式化 *X* 矩阵），我们在英语 Web Treebank (EWT) (Silveira et al. 2014) 上达到了 90.24% 的准确率，比基线提高了 3.8%，在法语 GSD 语料库上达到了 94.05%。
@@ -13510,21 +14311,28 @@ def predict_sentence(sentence,
 ### 14.6.1 编程实现用于词性标注的单层网络
 
 我们像上一节一样加载数据集，构建 *X* 矩阵的预处理几乎相同。唯一的区别是确保 PyTorch 张量具有与 NumPy 数组相同的数值类型。为此，我们将矩阵向量化为非稀疏格式，并使用 32 位浮点数的数据类型：
+
 ```python
 dict_vectorizer = DictVectorizer(sparse=False, dtype=np.float32)
 ```
+
 向量化后，我们使用以下代码将结果数组转换为张量：
+
 ```python
 X_train = torch.from_numpy(X_train)
 X_val = torch.from_numpy(X_val)
 X_test = torch.from_numpy(X_test)
 ```
-在 PyTorch 中，$\mathbf {y}$ 向量是索引向量，而在 scikit-learn 中它可以是字符串列表。我们首先创建转换字典：
+
+在 PyTorch 中，`\mathbf {y}` 向量是索引向量，而在 scikit-learn 中它可以是字符串列表。我们首先创建转换字典：
+
 ```python
 idx2pos = dict(enumerate(sorted(set(y_train_cat))))
 pos2idx = {v: k for k, v in idx2pos.items()}
 ```
+
 然后使用以下代码转换词性字符串：
+
 ```python
 y_train = torch.LongTensor(
     list(map(lambda x: pos2idx.get(x), y_train_cat)))
@@ -13533,7 +14341,9 @@ y_val = torch.LongTensor(
 y_test = torch.LongTensor(
     list(map(lambda x: pos2idx.get(x), y_test_cat)))
 ```
+
 我们为三个数据集创建 `TensorDataset` 和 `DataLoader` 对象。我们将训练过程的 `batch_size` 设置为 512，这意味着每次更新将使用 512 个样本：
+
 ```python
 train_dataset = TensorDataset(X_train, y_train)
 train_dataloader = DataLoader(
@@ -13545,12 +14355,16 @@ test_dataset = TensorDataset(X_test, y_test)
 test_dataloader = DataLoader(
     test_dataset, batch_size=2048, shuffle=False)
 ```
+
 我们像第 8.5.3 节一样使用 `Sequential` 模块。逻辑回归模型只有一个线性层。输入维度是 `X` 中行的长度，输出维度由词性的总数决定：
+
 ```python
 model = nn.Sequential(
     nn.Linear(X_train.size(dim=1), len(pos2idx)))
 ```
+
 作为优化器，我们使用学习率 `LR` 为 0.005 的 nadam：
+
 ```python
 loss_fn = nn.CrossEntropyLoss()    # cross entropy loss
 optimizer = torch.optim.NAdam(model.parameters(), lr=LR)
@@ -13558,9 +14372,7 @@ optimizer = torch.optim.NAdam(model.parameters(), lr=LR)
 
 ### 14.6.2 训练模型
 
-
-
-我们现在可以编写一个训练循环，在训练集上拟合参数，并在验证集上评估结果。这将使我们能够监控梯度下降过程，并观察模型何时开始过拟合。为了简化代码，我们首先定义一个评估函数，用于计算模型的损失和准确率。其输入参数是模型、损失函数和一个`DataLoader`对象：
+我们现在可以编写一个训练循环，在训练集上拟合参数，并在验证集上评估结果。这将使我们能够监控梯度下降过程，并观察模型何时开始过拟合。为了简化代码，我们首先定义一个评估函数，用于计算模型的损失和准确率。其输入参数是模型、损失函数和一个 `DataLoader` 对象：
 
 ```python
 def evaluate(model,
@@ -13582,31 +14394,7 @@ def evaluate(model,
 
 训练循环与我们之前编写的类似。训练部分之后是在验证集上的评估：
 
-```python
-for epoch in range(EPOCHS):
-    train_loss = 0
-    train_acc = 0
-    batch_cnt = 0
-    model.train()
-    for X_batch, y_batch in tqdm(train_dataloader):
-        batch_cnt += 1
-        y_batch_pred = model(X_batch)
-        loss = loss_fn(y_batch_pred, y_batch)
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
-        train_acc += (sum(
-            torch.argmax(y_batch_pred, dim=-1)
-            == y_batch)/y_batch.size(dim=0)).item()
-        train_loss += loss.item()
-    model.eval()
-    with torch.no_grad():
-        history['accuracy'] += [train_acc/batch_cnt]
-        history['loss'] += [train_loss/batch_cnt]
-        val_loss, val_acc = evaluate(model, loss_fn, val_dataloader)
-        history['val_loss'] += [val_loss]
-        history['val_accuracy'] += [val_acc]
-```
+
 
 我们绘制训练和验证损失及准确率曲线，以监控它们是否遵循相同的趋势。当验证准确率开始下降时，这意味着模型开始过拟合，我们应该停止训练。图 14.4 展示了这些曲线，我们观察到过拟合从第 17 个 epoch 开始。
 
@@ -13614,9 +14402,7 @@ for epoch in range(EPOCHS):
 
 两张图分别绘制了训练和验证损失的趋势，以及训练和验证准确率的趋势。训练和验证损失曲线呈现凹向下的下降趋势。训练和验证准确率曲线呈现凹向上的上升趋势。
 
-图 14.4
-
-具有独热输入的前馈网络。训练损失和准确率随 epoch 的变化
+**图 14.4** 具有独热输入的前馈网络。训练损失和准确率随 epoch 的变化
 
 我们将训练了 16 个 epoch 的模型应用于英语网络树库的测试集，并使用以下代码计算准确率：
 
@@ -13624,7 +14410,7 @@ for epoch in range(EPOCHS):
 evaluate(model, loss_fn, test_dataloader)
 ```
 
-我们达到了 91.62%的分数。
+我们达到了 91.62% 的分数。
 
 最后，我们使用以下代码保存模型：
 
@@ -13632,7 +14418,7 @@ evaluate(model, loss_fn, test_dataloader)
 torch.save(model.state_dict(), file_name)
 ```
 
-### 14.6.3 具有隐藏层的网络
+## 14.6.3 具有隐藏层的网络
 
 使用 PyTorch 构建具有更多层的网络非常容易。我们只需将它们添加到模型中，其中各层的激活函数将是 ReLU，除了最后一层。
 
@@ -13650,11 +14436,11 @@ model = nn.Sequential(
 
 ## 14.7 嵌入
 
-在上一节中，我们将单词编码为独热向量。除了产生非常大的矩阵外，这种表示方式没有考虑单词之间可能的邻近性。我们现在将使用词嵌入代替：这是一种我们在第 11.​2 节介绍的稠密表示，其中语义相似的词在向量空间中彼此接近。因此，只要嵌入词汇表足够大，分类器就能够将训练集中未出现的词与嵌入表中存在的词联系起来，并将其整合到模型中。
+在上一节中，我们将单词编码为独热向量。除了产生非常大的矩阵外，这种表示方式没有考虑单词之间可能的邻近性。我们现在将使用词嵌入代替：这是一种我们在第 11.2 节介绍的稠密表示，其中语义相似的词在向量空间中彼此接近。因此，只要嵌入词汇表足够大，分类器就能够将训练集中未出现的词与嵌入表中存在的词联系起来，并将其整合到模型中。
 
-在我们的程序中，我们将使用 GloVe（Pennington 等人 2014），这是一组流行的嵌入，我们在第 11.​8 节见过。我们可以从互联网下载预训练的 GloVe 嵌入。^(⁴⁷) 数据存储在文件中，其中单词由 25、50、100、200 或 300 维的向量表示。在一个文件中，每一行由一个单词及其嵌入向量组成。
+在我们的程序中，我们将使用 GloVe（Pennington 等人 2014），这是一组流行的嵌入，我们在第 11.8 节见过。我们可以从互联网下载预训练的 GloVe 嵌入。⁴⁷ 数据存储在文件中，其中单词由 25、50、100、200 或 300 维的向量表示。在一个文件中，每一行由一个单词及其嵌入向量组成。
 
-让我们定义一个函数来读取嵌入文件并返回一个字典，其中键是单词，值是嵌入向量。在这个例子中，我们使用`GloVe.6B.100d.txt`，这是一个包含 400,000 个不区分大小写单词的文件，每个单词表示为 100 维的向量。读取文件的代码如下：
+让我们定义一个函数来读取嵌入文件并返回一个字典，其中键是单词，值是嵌入向量。在这个例子中，我们使用 `GloVe.6B.100d.txt`，这是一个包含 400,000 个不区分大小写单词的文件，每个单词表示为 100 维的向量。读取文件的代码如下：
 
 ```python
 def read_embeddings(file):
@@ -13671,11 +14457,11 @@ def read_embeddings(file):
 >>> embeddings_dict = read_embeddings(embedding_file)
 ```
 
-例如，表示单词*table*的 100 维嵌入向量的前几个值是：
+例如，表示单词 *table* 的 100 维嵌入向量的前几个值是：
 
 ![$$\displaystyle \begin{aligned} (-0.615, 0.897, 0.568, 0.391, -0.224, 0.490, 0.109, 0.274, -0.238, -0.522, ... \end{aligned}$$](img/116925_3_En_14_Chapter_TeX_Equa.png)
 
-要在 PyTorch 分类器中使用嵌入层，我们需要构建一个唯一单词的索引，该索引应覆盖嵌入单词以及训练语料库中出现的单词：嵌入单词就是`embeddings_dict`的键，而语料库的单词对应于我们在第 14.5.1 节构建的上下文中的单词。我们首先从所有上下文中提取所有值，将它们转换为小写（因为 GloVe 不区分大小写），并构建一个集合：
+要在 PyTorch 分类器中使用嵌入层，我们需要构建一个唯一单词的索引，该索引应覆盖嵌入单词以及训练语料库中出现的单词：嵌入单词就是 `embeddings_dict` 的键，而语料库的单词对应于我们在第 14.5.1 节构建的上下文中的单词。我们首先从所有上下文中提取所有值，将它们转换为小写（因为 GloVe 不区分大小写），并构建一个集合：
 
 ```python
 corpus_words = [value.lower() for x in X_train_cat
@@ -13716,7 +14502,7 @@ for x_test_cat in X_test_cat:
             x_test_cat[word].lower(), 0)
 ```
 
-我们应用`DictVectorizer()`将包含训练集、验证集和测试集的字典转换为矩阵：
+我们应用 `DictVectorizer()` 将包含训练集、验证集和测试集的字典转换为矩阵：
 
 ```python
 dict_vectorizer = DictVectorizer(dtype=np.int64, sparse=False)
@@ -13727,21 +14513,23 @@ X_test = dict_vectorizer.transform(X_test_cat)
 
 请注意，生成的矩阵包含索引，而不是独热向量。我们处理词性的方式与我们在第 14.6.1 节所做的相同。
 
-
-
 我们使用随机初始化创建嵌入表：
+
 ```python
 embedding_table = torch.randn(
     (len(vocabulary) + 1, EMBEDDING_DIM)) / 10
 ```
+
 并在可用时用 GloVe 嵌入填充索引值：
+
 ```python
 for word in vocabulary:
     if word in embeddings_dict:
         embedding_table[word2idx[word]] = embeddings_dict[word]
 ```
 
-现在一切就绪，可以创建神经网络了。我们使用一个序列模型：它包含一个可训练的嵌入层，该层从存储上下文的`X`矩阵中的单词索引获取嵌入；我们使用`from_pretrained()`加载 100 维的 GloVe 嵌入，如第 11.8 节所述；一个`Flatten()`类用于展平嵌入向量；以及一个线性层：
+现在一切就绪，可以创建神经网络了。我们使用一个序列模型：它包含一个可训练的嵌入层，该层从存储上下文的 `X` 矩阵中的单词索引获取嵌入；我们使用 `from_pretrained()` 加载 100 维的 GloVe 嵌入，如第 11.8 节所述；一个 `Flatten()` 类用于展平嵌入向量；以及一个线性层：
+
 ```python
 model = nn.Sequential(
     nn.Embedding.from_pretrained(
@@ -13751,74 +14539,72 @@ model = nn.Sequential(
               len(pos2idx)))
 ```
 
-其余代码和超参数与上一节相同。我们还使用了学习率为`0.005`的`NAdam`优化器。
+其余代码和超参数与上一节相同。我们还使用了学习率为 `0.005` 的 `NAdam` 优化器。
 
 图 14.5 显示了损失和准确率曲线。我们看到模型在第 3 个 epoch 开始过拟合。在英语网络树库的训练集上训练两个 epoch 后，我们在测试集上获得了 93.34 的准确率。这比使用独热编码提高了近 2%。
+
 ![images/116925_3_En_14_Chapter/116925_3_En_14_Fig5_HTML.png](img/116925_3_En_14_Fig5_HTML.png)
 
 两张图分别绘制了训练和验证损失以及训练和验证准确率的趋势。验证损失曲线呈上升趋势，而训练损失曲线呈下降趋势。训练准确率曲线呈上升趋势，验证准确率曲线呈下降趋势。
 
-图 14.5
-
-具有嵌入输入的前馈网络。训练损失和准确率随 epoch 的变化
+**图 14.5** 具有嵌入输入的前馈网络。训练损失和准确率随 epoch 的变化
 
 ## 14.8 循环神经网络
 
-在图 14.1 和 14.2 中，我们从围绕它的单词$(w_{i-2}, w_{i-1}, w_i, w_{i+1}, w_{i+2})$预测词性$t_i$。一旦识别出来，这个词性肯定会对下一个词性施加约束，例如，限定词后面很可能不会跟动词。对我们之前程序的一个可能改进是将一个或两个先前的预测$t_{i-1}$和$t_{i-2}$包含在特征向量中，这样我们就能获得更多的上下文信息：
+在图 14.1 和 14.2 中，我们从围绕它的单词 $(w_{i-2}, w_{i-1}, w_i, w_{i+1}, w_{i+2})$ 预测词性 $t_i$。一旦识别出来，这个词性肯定会对下一个词性施加约束，例如，限定词后面很可能不会跟动词。对我们之前程序的一个可能改进是将一个或两个先前的预测 $t_{i-1}$ 和 $t_{i-2}$ 包含在特征向量中，这样我们就能获得更多的上下文信息：
+
 $$\displaystyle \begin{aligned} P(t_i|w_{i-2}, w_{i-1}, w_i, w_{i+1}, w_{i+2}, t_{i-2}, t_{i-1}). \end{aligned}$$
 
 虽然我们可以用前馈架构实现这样的特征，但循环神经网络（RNN）正是为此类任务设计的一类网络：将前一步的预测（输出）作为当前步的输入重新使用。
 
 Elman (1990) 提出了一种简单的循环结构，包含输入、隐藏和输出单元三层。这种结构与具有一个隐藏层的前馈网络非常相似。唯一的区别是，隐藏单元的输出被重新引入作为序列下一步的输入，见图 14.6。我们可以通过输入序列展开单元来理解网络如何处理每个输入。图 14.7 展示了一个简单 RNN 模型的展开单元。
+
 ![images/116925_3_En_14_Chapter/116925_3_En_14_Fig6_HTML.png](img/116925_3_En_14_Fig6_HTML.png)
 
 一个神经网络包括发送到隐藏单元的输入单元，隐藏单元产生输出单元。
 
-图 14.6
-
-一个简单的循环神经网络；虚线代表可训练的连接。改编自 Elman (1990)
+**图 14.6** 一个简单的循环神经网络；虚线代表可训练的连接。改编自 Elman (1990)
 
 ![images/116925_3_En_14_Chapter/116925_3_En_14_Fig7_HTML.png](img/116925_3_En_14_Fig7_HTML.png)
 
 一个示意图，显示了在每种情况下用于求和的输入范围从 x 0 到 x n，而输出范围从 y 0 到 y n。发送到求和后的数据范围从 U y 0 到 U y n 减 1。
 
-图 14.7
+**图 14.7** 图 14.6 中的网络在时间上展开。在此图中，隐藏状态和输出之间的连接不可训练
 
-图 14.6 中的网络在时间上展开。在此图中，隐藏状态和输出之间的连接不可训练
+我们使用两个矩阵来建模两个可训练的连接：一个在输入层和隐藏层之间，${W}$，另一个在序列中两个连续的隐藏单元之间，${U}$。我们使用这些矩阵和一个包含可能截距 $\mathbf {b}$ 的递归公式来计算序列中索引 *i* 处的隐藏层值：
 
-我们使用两个矩阵来建模两个可训练的连接：一个在输入层和隐藏层之间，${W}$，另一个在序列中两个连续的隐藏单元之间，${U}$。我们使用这些矩阵和一个包含可能截距$\mathbf {b}$的递归公式来计算序列中索引*i*处的隐藏层值：
 $$\displaystyle \begin{aligned} {W} {\mathbf{x}}_i + {U} {\mathbf{h}}_{i-1} + \mathbf{b}. \end{aligned}$$
-${W}$的行数对应于隐藏单元的数量。我们将结果通过一个激活函数（通常是双曲正切）传递，以获得索引*i*处隐藏层的输出：
+
+${W}$ 的行数对应于隐藏单元的数量。我们将结果通过一个激活函数（通常是双曲正切）传递，以获得索引 *i* 处隐藏层的输出：
+
 $$\displaystyle \begin{aligned} \begin{array}{lcl} {\mathbf{h}}_i = \tanh({W} {\mathbf{x}}_i + {U} {\mathbf{h}}_{i-1} + \mathbf{b}). \end{array} \end{aligned}$$
 
-隐藏向量${\mathbf {h}}_i$被传递到一个线性层，然后通过一个 softmax 函数来预测输出向量${\mathbf {y}}_i$。
+隐藏向量 ${\mathbf {h}}_i$ 被传递到一个线性层，然后通过一个 softmax 函数来预测输出向量 ${\mathbf {y}}_i$。
 
 ### 14.8.1 用循环神经网络进行词性标注编程
 
-使用循环神经网络和 PyTorch 设计一个简单的词性标注器很容易。我们加载数据集并像第 14.5.1 节那样进行字典化处理。然后我们从所有句子中提取对齐的$\mathbf {x}$和$\mathbf {y}$序列，以创建${X}$和${Y}$矩阵。我们将矩阵构建分为四个步骤：
+使用循环神经网络和 PyTorch 设计一个简单的词性标注器很容易。我们加载数据集并像第 14.5.1 节那样进行字典化处理。然后我们从所有句子中提取对齐的 $\mathbf {x}$ 和 $\mathbf {y}$ 序列，以创建 ${X}$ 和 ${Y}$ 矩阵。我们将矩阵构建分为四个步骤：
 
-1.  对于语料库中的每个句子，收集单词和词性的并行序列。这对应于表 12.10 中的 FORM 和 UPOS 列；
+1. 对于语料库中的每个句子，收集单词和词性的并行序列。这对应于表 12.10 中的 FORM 和 UPOS 列；
+2. 构建单词和词性索引，并将列表中的每个单词和词性替换为其索引；
+3. 用填充符号填充列表，使所有列表具有相同的长度，并从两个列表的列表创建两个矩阵；
+4. 最后，将数字转换为嵌入向量。与第 14.7 节一样，我们将使用 GloVe 嵌入。
 
-2.  构建单词和词性索引，并将列表中的每个单词和词性替换为其索引；
-
-3.  用填充符号填充列表，使所有列表具有相同的长度，并从两个列表的列表创建两个矩阵；
-
-4.  最后，将数字转换为嵌入向量。与第 14.7 节一样，我们将使用 GloVe 嵌入。
-
-
-
-我们使用`extract_cols()`函数来收集词列表和词性，如第 14.5.1 节所述。该函数默认提取`FORM`和`UPOS`列，并为每个句子返回两个列表。使用与第 14.5.1 节相同的列表推导式，我们构建词列表和词性列表：`train_sent_words`、`train_sent_pos`、`val_sent_words`、`val_sent_pos`、`test_sent_words`、`test_sent_pos`。
+我们使用 `extract_cols()` 函数来收集词列表和词性，如第 14.5.1 节所述。该函数默认提取 `FORM` 和 `UPOS` 列，并为每个句子返回两个列表。使用与第 14.5.1 节相同的列表推导式，我们构建词列表和词性列表：`train_sent_words`、`train_sent_pos`、`val_sent_words`、`val_sent_pos`、`test_sent_words`、`test_sent_pos`。
 
 对于训练集，我们运行以下语句：
+
 ```python
 train_sent_words = [list(map(str.lower, sentence))
                     for sentence in train_sent_words]
 ```
+
 其中我们将单词转换为小写以与 GloVe 兼容。对验证集和测试集执行相同操作。
 
 # 索引
 
 为了创建词索引和词性索引，我们首先从训练集中收集唯一的词列表以及词性列表。
+
 ```python
 corpus_words = sorted(set([word
                            for sentence in train_sent_words
@@ -13827,7 +14613,9 @@ pos_list = sorted(set([pos
                       for sentence in train_sent_pos
                       for pos in sentence]))
 ```
+
 我们还从嵌入字典中收集词汇，如第 14.7 节所述，并合并词汇表：
+
 ```python
 embeddings_words = embeddings_dict.keys()
 vocabulary = set(corpus_words + list(embeddings_words))
@@ -13835,20 +14623,26 @@ vocabulary = set(corpus_words + list(embeddings_words))
 
 然后我们创建词索引，这些索引将作为 PyTorch 嵌入表的输入。
 
+
+
 词或字符序列本质上长度不同。由于 PyTorch 主要处理矩形维度的张量，我们需要对输入进行填充，使所有序列具有相同的长度。为了与其他索引区分，`Embedding`类有一个参数将填充符号分配给特定索引：`padding_idx`。在嵌入表中，对应的行将用零填充，且参数不可训练。
 
 ```python
 >>> embedding_pad = nn.Embedding(vocab_size, embedding_dim,
                                  padding_idx=0)
 ```
+
 在词索引中，我们从 2 开始，为填充符号 0 和未知词 1 预留位置。词性索引将从 1 开始，以区分词性索引与填充符号：
+
 ```python
 idx2word = dict(enumerate(vocabulary, start=2))
 idx2pos = dict(enumerate(pos_list, start=1))
 word2idx = {v: k for k, v in idx2word.items()}
 pos2idx = {v: k for k, v in idx2pos.items()}
 ```
+
 我们使用`to_index()`函数创建并行的索引序列，该函数在索引字典中执行查找：
+
 ```python
 def to_index(X: list[list[str]],
              word2idx: dict[str, int],
@@ -13864,6 +14658,7 @@ def to_index(X: list[list[str]],
 ```
 
 我们将训练句子列表和词性列表转换为张量：
+
 ```python
 X_train_idx = to_index(train_sent_words, word2idx)
 Y_train_idx = to_index(train_sent_pos, pos2idx)
@@ -13882,6 +14677,7 @@ Y_train_idx = to_index(train_sent_pos, pos2idx)
 PyTorch 对循环网络和`pad_sequence()`函数有默认格式，其中列是句子，行是跨句子的单词。例如，第一行包含批次中所有句子的第一个单词。可以通过参数`batch_first=True`更改此顺序，恢复传统顺序。
 
 为查看差异，让我们用传统顺序填充语料库中的三个短句：
+
 ```python
 >>> pad_sequence(X_train_idx[8131:8134], batch_first=True)
 tensor([[272459, 396470,  91221, 381705, 357368, 272459,
@@ -13891,7 +14687,9 @@ tensor([[272459, 396470,  91221, 381705, 357368, 272459,
         [164208, 362757,  43521, 349110, 364861,    925,
                   0,      0,      0,      0]])
 ```
+
 以及默认顺序：
+
 ```python
 >>> pad_sequence(X_train_idx[8131:8134])
 tensor([[272459, 387146, 164208],
@@ -13922,6 +14720,7 @@ Y_train = pad_sequence(Y_train_idx, batch_first=True)
 ### 嵌入
 
 我们使用 GloVe 中的值或随机值创建嵌入矩阵，用于训练语料库中但不在 GloVe 中的词：
+
 ```python
 EMBEDDING_DIM = 100
 embedding_table = torch.randn(
@@ -13936,15 +14735,18 @@ for word in vocabulary:
 现在我们已处理数据，可将其用作 RNN 的输入。我们使用从`Module`派生的类构建网络，其中在管道中堆叠层。我们从嵌入层开始；添加 PyTorch `RNN()`层；最后添加`Linear()`层进行预测。`RNN()`最重要的参数是：
 
 1.  输入大小，此处对应嵌入维度；
+
 2.  隐藏大小，对应循环网络的输出维度。此处使用 128；
+
 3.  我们使用`num_layers`定义要堆叠的循环层数。将创建两层；
+
 4.  将`batch_first`设为 true；
+
 5.  可定义丢弃率，将在下一节解释；
+
 6.  默认情况下，`RNN()`从左到右运行单元，如图 14.7 所示。它不考虑当前词右侧的 RNN 输出。将双向布尔值设为 true 以并行从左到右和从右到左运行`RNN()`。然后对于给定词，双向 RNN 层连接左右 RNN 输出。
 
 在双向网络中，隐藏节点数是单向的两倍。因此需要将线性输入大小乘以二。
-
-
 
 作为输出，一个 RNN 对象返回两个值：整个预测序列和对应于句子中最后一个单词的最后一个预测。我们将预测整个词性序列。我们的类如下：
 
@@ -14106,92 +14908,89 @@ model.eval()
 
 ![使用嵌入输入的 RNN 网络。训练损失和准确率随 epoch 的变化](img/116925_3_En_14_Fig8_HTML.png)
 
-2 个图表绘制了训练和验证损失及准确率的趋势。验证损失曲线呈上升趋势，而训练损失点表示下降趋势。验证准确率曲线显示几乎恒定的趋势，而训练准确率曲线呈上升趋势。
 
-图 14.8
 
-使用嵌入输入的 RNN 网络。训练损失和准确率随 epoch 的变化
+## 图表与训练趋势
 
-### 14.8.3 LSTM
+两个图表绘制了训练和验证损失及准确率的趋势。验证损失曲线呈上升趋势，而训练损失点表示下降趋势。验证准确率曲线显示几乎恒定的趋势，而训练准确率曲线呈上升趋势。
+
+**图 14.8** 使用嵌入输入的 RNN 网络。训练损失和准确率随 epoch 的变化
+
+## 14.8.3 LSTM
 
 正如我们所看到的，简单的 RNN 使用前一个输出作为输入。因此，它们的特征上下文非常有限。尽管我们可以双向运行它们，但它们无法记忆大的词窗口并建模长距离依赖关系。
 
 长短期记忆单元（LSTM）（Hochreiter 和 Schmidhuber 1997）是 RNN 的一种扩展，可以记忆（可能遗忘）来自更长或更远序列的信息。这使得它们成为词性标注的一种流行技术。
 
-给定索引*t*处的输入`x_t`，一个 LSTM 单元产生：
+给定索引 `t` 处的输入 `x_t`，一个 LSTM 单元产生：
 
+*   一个短期状态，称为 `h_t`，以及
+*   一个长期状态，称为 `c_t` 或记忆单元。
 
+我们使用短期状态 `h_t` 来预测单元输出，即 `y_t`；长期和短期状态都作为下一个单元的输入。
 
-*   一个短期状态，称为 `$${\mathbf {h}}_{t}$$`，以及
+LSTM 单元从一个与 RNN 相同的核心方程开始。它使用两个矩阵，分别与输入 `x_t` 和前一个输出 `h_{t-1}` 计算点积。结果通过一个双曲正切激活函数：
 
-*   一个长期状态，称为 `$${\mathbf {c}}_{t}$$` 或记忆单元。
-
-我们使用短期状态 `$${\mathbf {h}}_{t}$$` 来预测单元输出，即 `$${\mathbf {y}}_{t}$$`；长期和短期状态都作为下一个单元的输入。
-
-LSTM 单元从一个与 RNN 相同的核心方程开始。它使用两个矩阵，分别与输入 `$${\mathbf {x}}_t$$` 和前一个输出 `$${\mathbf {h}}_{t-1}$$` 计算点积。结果通过一个双曲正切激活函数：
-
-$$
+```
 \begin{aligned}
 \begin{array}{lcl}
 {\mathbf{g}}_t & = & \tanh({W}_{g} {\mathbf{x}}_t + {U}_{g} {\mathbf{h}}_{t-1} + {\mathbf{b}}_g).
 \end{array}
 \end{aligned}
-$$
+```
 
-根据前一个输出和当前输入，我们计算三种过滤器或门，它们将控制多少信息通过 LSTM 单元。每个门使用两个矩阵、一个偏置，并具有 RNN 方程的形式。前两个门 `$${\mathbf {i}}$$` 和 `$${\mathbf {f}}$$` 定义为：
+根据前一个输出和当前输入，我们计算三种过滤器或门，它们将控制多少信息通过 LSTM 单元。每个门使用两个矩阵、一个偏置，并具有 RNN 方程的形式。前两个门 `i` 和 `f` 定义为：
 
-$$
+```
 \begin{aligned}
 \begin{array}{lcl}
 {\mathbf{i}}_t & = & \text{activation}({W}_{i} {\mathbf{x}}_t + {U}_{i} {\mathbf{h}}_{t-1} + {\mathbf{b}}_i), \\
 {\mathbf{f}}_t & = & \text{activation}({W}_{f} {\mathbf{x}}_t + {U}_{f} {\mathbf{h}}_{t-1} + {\mathbf{b}}_f),
 \end{array}
 \end{aligned}
-$$
+```
 
 分别模拟我们将从基础方程中保留多少信息，以及将从长期状态中遗忘多少信息。
 
-为了实现这种选择性记忆，我们将这两个门应用于基础方程和前一个长期状态，使用逐元素乘积（Hadamard 积），记为 `$\odot$`，并将结果项相加以获得当前长期状态：
+为了实现这种选择性记忆，我们将这两个门应用于基础方程和前一个长期状态，使用逐元素乘积（Hadamard 积），记为 `\odot`，并将结果项相加以获得当前长期状态：
 
-$$
+```
 \begin{aligned}
 \begin{array}{lcl}
 {\mathbf{c}}_t & = & {\mathbf{i}}_t \odot {\mathbf{g}}_{t} + {\mathbf{f}}_t \odot {\mathbf{c}}_{t-1}.
 \end{array}
 \end{aligned}
-$$
+```
 
 第三个门：
 
-$$
+```
 \begin{aligned}
 \begin{array}{lcl}
 {\mathbf{o}}_t & = & \text{activation}({W}_{o} {\mathbf{x}}_t + {U}_{o} {\mathbf{h}}_{t-1} + {\mathbf{b}}_o)
 \end{array}
 \end{aligned}
-$$
+```
 
 调节当前长期状态以产生输出：
 
-$$
+```
 \begin{aligned}
 \begin{array}{lcl}
 {\mathbf{h}}_t & = & {\mathbf{o}}_t \odot \tanh ({\mathbf{c}}_t).\\
 \end{array}
 \end{aligned}
-$$
+```
 
-图 14.9 显示了输入 `$${\mathbf {c}}_{t-1}$$` 和 `$${\mathbf {h}}_{t-1}$$` 与输出 `$${\mathbf {c}}_{t}$$` 和 `$${\mathbf {h}}_{t}$$` 之间的数据流。与其他形式的神经网络一样，LSTM 参数由梯度下降确定。
+图 14.9 显示了输入 `c_{t-1}` 和 `h_{t-1}` 与输出 `c_t` 和 `h_t` 之间的数据流。与其他形式的神经网络一样，LSTM 参数由梯度下降确定。
 
 ![](img/116925_3_En_14_Fig9_HTML.png)
 
-一个示意图包括输入 c t 减 1 和 h t 减 1，在每个分支中求和后得到 g t、f t 和 i t，用于另一轮求和。接收到的输出是 y t、c t、h t 和 x t。
+一个示意图包括输入 `c_t` 减 1 和 `h_t` 减 1，在每个分支中求和后得到 `g_t`、`f_t` 和 `i_t`，用于另一轮求和。接收到的输出是 `y_t`、`c_t`、`h_t` 和 `x_t`。
 
-图 14.9
+**图 14.9** 一个显示数据流的 LSTM 单元，其中 `g_t` 是单元输入，`i_t` 是输入门，`f_t` 是遗忘门，`o_t` 是输出门。激活函数已被省略
 
-一个显示数据流的 LSTM 单元，其中 `$${\mathbf {g}}_t$$` 是单元输入，`$${\mathbf {i}}_t$$` 是输入门，`$${\mathbf {f}}_t$$` 是遗忘门，`$${\mathbf {o}}_t$$` 是输出门。激活函数已被省略
-
-### 14.8.4 使用 LSTM 进行词性标注
+## 14.8.4 使用 LSTM 进行词性标注
 
 使用 PyTorch 实现 LSTM 标注器与 RNN 标注器相同。我们只需在模型定义中将 RNN 类替换为 LSTM。图 14.10 显示了训练和验证曲线。在 3 个 epoch 后，我们在英语网络树库的测试集上达到了 94.35% 的准确率。这比使用简单的 RNN 好了约 0.75%。
 
@@ -14199,11 +14998,9 @@ $$
 
 两个图表绘制了训练和验证损失以及训练和验证准确率的趋势。验证损失曲线呈上升趋势，而训练损失点表示下降趋势。训练准确率曲线呈上升趋势，而验证准确率曲线保持不变。
 
-图 14.10
+**图 14.10** 具有嵌入输入的 LSTM 网络。训练损失和准确率随 epoch 的变化
 
-具有嵌入输入的 LSTM 网络。训练损失和准确率随 epoch 的变化
-
-### 14.8.5 进一步改进
+## 14.8.5 进一步改进
 
 在我们的实验中，从准确率为 86.4% 的基线技术开始，经过不同的架构，我们逐步提高了标注性能，最终使用 LSTM 达到了 94.35% 的数字。
 
@@ -14219,24 +15016,18 @@ $$
 
 ### 14.9.1 名词组和动词组
 
-
-
-我们在第 `12.1.3` 节中看到，两个主要的词性是名词和动词。在句子中，名词和动词通常与其他修饰其意义的词相连，例如名词的形容词或限定词；动词的助动词。这些紧密相连的词对应于部分句法结构或词组，当结构中最重要的词是名词时，称为 `名词词组`；当它是动词时，称为 `动词词组`。术语 `名词块` 和 `动块` 也被广泛使用，它们在句子中的识别过程称为 `分块`。
+我们在第 `12.1.3` 节中看到，两个主要的词性是名词和动词。在句子中，名词和动词通常与其他修饰其意义的词相连，例如名词的形容词或限定词；动词的助动词。这些紧密相连的词对应于部分句法结构或词组，当结构中最重要的词是名词时，称为`名词词组`；当它是动词时，称为`动词词组`。术语`名词块`和`动块`也被广泛使用，它们在句子中的识别过程称为`分块`。
 
 更正式地说，名词词组（表 `14.5`）和动词词组（表 `14.6`）对应于动词和名词及其直接依存词。这通常被理解为（尽管并非总是如此）从成分开头延伸到中心名词或中心动词的词。也就是说，这些词组包括中心词及其左侧的依存词。它们不包括后置修饰语。对于名词词组，这意味着修饰性的介词短语，或者在法语中，名词右侧的形容词，不属于词组的一部分。
 
-表 14.5
-
-名词词组
+**表 14.5** 名词词组
 
 | 英语 | 法语 | 德语 |
 | --- | --- | --- |
 | ***The waiter**is bringing**the very big dish**to**the table*** | ***Le serveur**apporte**le très grand plat**sur**la table*** | ***Der Ober**bringt**die sehr große Speise**an**den Tisch*** |
 | ***Charlotte**has eaten**the meal**of**the day*** | ***Charlotte**a mangé**le plat**du**jour*** | ***Charlotte**hat**die Tagesspeise**gegessen* |
 
-表 14.6
-
-动词词组
+**表 14.6** 动词词组
 
 | 英语 | 法语 | 德语 |
 | --- | --- | --- |
@@ -14265,15 +15056,11 @@ $$
 
 一个包含条目及其对应照片的表格，展示了威廉·莎士比亚和斯特拉特福-埃文河畔的地图。一个笑脸表示我们的客人，一张带有楼梯的地板照片表示着陆面。
 
-图 14.11
-
-命名实体：我们可以通过其名称识别的实体。肖像：来源维基百科。地图：Samuel Lewis, *Atlas to the topographical dictionaries of England and Wales*, 1848, 来源：archive.org
+**图 14.11** 命名实体：我们可以通过其名称识别的实体。肖像：来源维基百科。地图：Samuel Lewis, *Atlas to the topographical dictionaries of England and Wales*, 1848, 来源：archive.org
 
 人名或组织名称在新闻和媒体中很常见，它们经常出现并迅速消失。在任何进一步处理之前的第一步是识别对应于人名、组织或地点名称的短语（表 `14.7`）。这样的短语可以是单个专有名词或一组词。
 
-表 14.7
-
-英语和法语中的命名实体
+**表 14.7** 英语和法语中的命名实体
 
 | 类型 | 英语 | 法语 |
 | --- | --- | --- |
@@ -14297,8 +15084,6 @@ $$
 
 ### 14.10.1 IOB 标签集
 
-
-
 Ramshaw 和 Marcus (1995) 定义了一个包含三个元素的标签集 `{I, O, B}`，其中 `I` 表示该词位于名词组内部，`O` 表示该词位于名词组外部，而 `B`（between，之间）表示该词位于紧接另一个名词组之后的名词组的开头。使用这种标注方案，上述句子的等效标注如下：
 
 > The/I government/I has/O other/I agencies/I and/I instruments/I for/O pursuing/O these/I other/I objectives/I ./O
@@ -14315,9 +15100,13 @@ Ramshaw 和 Marcus (1995) 定义了一个包含三个元素的标签集 `{I, O, 
 
 > Even/O Mao/B Tse-tung/I ’s/B China/I began/O in/O 1949/B with/O a/B partnership/I between/O the/B communists/I and/O a/B number/I of/O smaller/B ,/I non-communists/I parties/I ./O
 
+
+
+# BIO 标注方案
+
 BIO 标注方案在计算自然语言学习会议（CoNLL 2000，参见第 14.14 节）上被采纳并获得了认可，它变得非常流行，以至于许多人现在使用“IOB 方案”一词时，实际上指的是 BIO。
 
-### 14.10.3 BIOES 标签集
+## 14.10.3 BIOES 标签集
 
 BIOES 标签集是第三种方案，其中 `B` 标签代表组的开始，`I` 代表组的内部，`E` 代表组的结束，`S` 代表由单个词组成的组，最后 `O` 代表外部。使用 BIOES，上述两个例子被标注为：
 
@@ -14325,7 +15114,7 @@ BIOES 标签集是第三种方案，其中 `B` 标签代表组的开始，`I` �
 
 > Even/O Mao/B Tse-tung/E ’s/B China/E began/O in/O 1949/S with/O a/B partnership/E between/O the/B communists/E and/O a/B number/E of/O smaller/B ,/I non-communists/I parties/E ./O
 
-### 14.10.4 将 BIO 扩展到两个或更多组
+## 14.10.4 将 BIO 扩展到两个或更多组
 
 我们可以将 BIO 方案扩展到标注两个或更多组类别。这很简单：我们只需要使用带有类型后缀的标签，例如标签集 `{B-Type1, I-Type1, B-Type2, I-Type2, O}` 来标记两种不同的组类型，`Type1` 和 `Type2`。
 
@@ -14333,7 +15122,7 @@ CoNLL 2000 (Tjong Kim Sang & Buchholz 2000) 再次是这种标注扩展的一个
 
 名词短语、动词短语和介词短语构成了 CoNLL 2000 语料库中所有组的 90% 以上。
 
-### 14.10.5 CoNLL 2000、2002 和 2003 的标注示例
+## 14.10.5 CoNLL 2000、2002 和 2003 的标注示例
 
 正如我们所看到的，CoNLL 2000 共享任务使用 BIO (IOB2) 标签集来标注句法组。图 14.12 展示了一个使用该方案的句子示例：
 
@@ -14353,29 +15142,27 @@ CoNLL 2000 (Tjong Kim Sang & Buchholz 2000) 再次是这种标注扩展的一个
 
 其中介词组仅限于介词本身，以避免递归组。数据集格式是 CoNLL-U（第 12.​3 节）的一个旧变体，包含的信息较少。它仅由三列组成：
 
-1.  第一列包含句子中的词，每行一个词，每个句子后有一个空行。
-2.  第二列包含词的预测词性。CoNLL 2000 组织者使用 Brill 的标注器 (Brill 1995)，该标注器在宾夕法尼亚树库 (Marcus et al. 1993) 上训练，以分配这些词性 (Tjong Kim Sang & Buchholz 2000)。POS 标签源自宾夕法尼亚树库，现在被认为是遗留的。在多语言语料库中，它们被通用词性所取代，参见第 12.​2 节；
-3.  第三列包含带有手动分配标签的组。
+1. 第一列包含句子中的词，每行一个词，每个句子后有一个空行。
+2. 第二列包含词的预测词性。CoNLL 2000 组织者使用 Brill 的标注器 (Brill 1995)，该标注器在宾夕法尼亚树库 (Marcus et al. 1993) 上训练，以分配这些词性 (Tjong Kim Sang & Buchholz 2000)。POS 标签源自宾夕法尼亚树库，现在被认为是遗留的。在多语言语料库中，它们被通用词性所取代，参见第 12.​2 节；
+3. 第三列包含带有手动分配标签的组。
 
 CoNLL 2002 和 2003 共享任务的主题是标注命名实体。这些任务重用了 CoNLL 2001 中提出的 BIO (IOB2) 和 IOB 标签集的思想：
 
-*   CoNLL 2002 标注 (Tjong Kim Sang 2002) 包含两列，第一列是词，第二列是命名实体，包含四个类别：人物 (`PER`)、组织 (`ORG`)、地点 (`LOC`) 和其他 (`MISC`)。CoNLL 2002 使用 BIO (IOB2)。图 14.13 左侧部分展示了句子的标注：
+* CoNLL 2002 标注 (Tjong Kim Sang 2002) 包含两列，第一列是词，第二列是命名实体，包含四个类别：人物 (`PER`)、组织 (`ORG`)、地点 (`LOC`) 和其他 (`MISC`)。CoNLL 2002 使用 BIO (IOB2)。图 14.13 左侧部分展示了句子的标注：
 
-    ![](img/116925_3_En_14_Fig13_HTML.png)
+  ![](img/116925_3_En_14_Fig13_HTML.png)
 
-    两个表格列出了命名实体、词性和词组，例如 Wolff, currently, a, journalist, in, Argentina, played, with, Del, Bosque, in, the, final, years, of, the, the seventies, in, Real, Madrid, U N, official, Ekeus, heads, for, and Baghdad。
+  两个表格列出了命名实体、词性和词组，例如 Wolff, currently, a, journalist, in, Argentina, played, with, Del, Bosque, in, the, final, years, of, the, the seventies, in, Real, Madrid, U N, official, Ekeus, heads, for, and Baghdad。
 
-    图 14.13
+  图 14.13
 
+  使用 CoNLL 2002（*左*）和 CoNLL 2003（*右*）IOB 方案的命名实体标注示例。CoNLL 2002 有两列，使用 BIO（IOB2）。CoNLL 2003 有四列，对组和命名实体使用 IOB。数据由 Tjong Kim Sang（2002）和 Tjong Kim Sang 与 De Meulder（2003）提供。
 
+  > ![$${ }_{PER}$$ Wolff ![$${ }_{PER}$$](img/116925_3_En_14_Chapter_TeX_IEq90.png)]，一位目前在![$${ }_{LOC}$$ Argentina ![$${ }_{LOC}$$](img/116925_3_En_14_Chapter_TeX_IEq92.png)]的记者，在七十年代末期与![$${ }_{PER}$$ Del Bosque ![$${ }_{PER}$$](img/116925_3_En_14_Chapter_TeX_IEq94.png)]在![$${ }_{ORG}$$ Real Madrid ![$${ }_{ORG}$$](img/116925_3_En_14_Chapter_TeX_IEq96.png)]共事。
 
-使用 CoNLL 2002（*左*）和 CoNLL 2003（*右*）IOB 方案的命名实体标注示例。CoNLL 2002 有两列，使用 BIO（IOB2）。CoNLL 2003 有四列，对组和命名实体使用 IOB。数据由 Tjong Kim Sang（2002）和 Tjong Kim Sang 与 De Meulder（2003）提供。
+* CoNLL 2003 标注（Tjong Kim Sang 和 De Meulder 2003）有四列：单词、词性、句法组和命名实体。句法组和命名实体都使用原始的 IOB 方案。图 14.13 右侧部分展示了该句子的标注：
 
-> ![$${ }_{PER}$$ Wolff ![$${ }_{PER}$$](img/116925_3_En_14_Chapter_TeX_IEq90.png)]，一位目前在![$${ }_{LOC}$$ Argentina ![$${ }_{LOC}$$](img/116925_3_En_14_Chapter_TeX_IEq92.png)]的记者，在七十年代末期与![$${ }_{PER}$$ Del Bosque ![$${ }_{PER}$$](img/116925_3_En_14_Chapter_TeX_IEq94.png)]在![$${ }_{ORG}$$ Real Madrid ![$${ }_{ORG}$$](img/116925_3_En_14_Chapter_TeX_IEq96.png)]共事。
-
-*   CoNLL 2003 标注（Tjong Kim Sang 和 De Meulder 2003）有四列：单词、词性、句法组和命名实体。句法组和命名实体都使用原始的 IOB 方案。图 14.13 右侧部分展示了该句子的标注：
-
-    > ![$${ }_{ORG}$$ U.N. ![$${ }_{ORG}$$](img/116925_3_En_14_Chapter_TeX_IEq98.png)] official ![$${ }_{PER}$$ Ekeus ![$${ }_{PER}$$](img/116925_3_En_14_Chapter_TeX_IEq100.png)] heads for ![$${ }_{LOC}$$ Baghdad ![$${ }_{LOC}$$](img/116925_3_En_14_Chapter_TeX_IEq102.png)].
+  > ![$${ }_{ORG}$$ U.N. ![$${ }_{ORG}$$](img/116925_3_En_14_Chapter_TeX_IEq98.png)] official ![$${ }_{PER}$$ Ekeus ![$${ }_{PER}$$](img/116925_3_En_14_Chapter_TeX_IEq100.png)] heads for ![$${ }_{LOC}$$ Baghdad ![$${ }_{LOC}$$](img/116925_3_En_14_Chapter_TeX_IEq102.png)].
 
 ## 14.11 用于命名实体识别的循环网络
 
@@ -14413,8 +15200,6 @@ CoNLL 2002 和 2003 共享任务的主题是标注命名实体。这些任务重
 
 ### 14.12.1 对 *y* 转移进行建模
 
-
-
 如果我们限定 `y` 的可能转移仅限于使用 BIOES 标签集（参见第 14.10.3 节），并且假设 `$\mathcal {Y}$` 是完整的标签集，那么我们将有 `$|\mathcal {Y}|²$` 个指示函数。表 14.8 展示了一个不包含类别的命名实体识别标签集的函数集合。这里有五个标签，因此有 25 个指示函数。对于每一对标签，表 14.8 显示了在该转移时等于 1 的函数。例如，当发生 I `$\to$` E 的转移时，我们有 `$f_9(y_{j-1}, y_j) = 1$`，而对于所有其他转移，该函数值为 0。
 
 表 14.8：BIOES 标签集的指示函数
@@ -14428,32 +15213,45 @@ CoNLL 2002 和 2003 共享任务的主题是标注命名实体。这些任务重
 | S | `$f_{21}$` | `$f_{22}$` | `$f_{23}$` | `$f_{24}$` | `$f_{25}$` |
 
 对于单个位置 `j`，条件随机场的概率定义为以下表达式的指数：
+
 ```math
 \sum_{i = 1}^{|\mathcal{Y}|²} w_i f_i(y_{j-1}, y_{j})
 ```
+
 而对于长度为 `N` 的整个序列，概率是所有位置概率的乘积：
+
 ```math
 \prod_{j=1}^{N} \exp \sum_{i = 1}^{|\mathcal{Y}|²} w_i f_i(y_{j-1}, y_{j})
 ```
+
 为了使概率之和等于 1，我们需要一个归一化因子，即对所有可能的 `$\mathbf {y}'$` 序列求和。因此我们有：
+
 ```math
 P(\mathbf{y}|\mathbf{x})= \frac{\displaystyle{\prod_{j=1}^{N} \exp \sum_{i = 1}^{|\mathcal{Y}|²} w_i f_i(y_{j-1}, y_{j})}}{\displaystyle{\sum_{\mathbf{y}' \in Y} \prod_{j=1}^{N} \exp \sum_{i = 1}^{|\mathcal{Y}|²} w_i f_i(y^{\prime}_{j-1}, y^{\prime}_{j})}}
 ```
+
 我们通过梯度下降法来求得权重 `$w_i$`。
 
 ### 14.12.2 添加 `$\mathbf {x}$` 输入
 
 在我们之前的介绍中，我们省略了 `$\mathbf {x}$` 输入。当然，它在预测中扮演着角色，这就是为什么我们需要将其包含在概率中。为了将其考虑在内，我们将位置 `j` 的条件随机场概率重写为：
+
 ```math
 \exp \sum_{i = 1}^{K} w_i f_i(y_{j-1}, y_{j}, {\mathbf{x}}_j)
 ```
-其中 `${\mathbf {x}}_j$` 是索引 `j` 处的输入，`K` 是指示函数的数量。`${\mathbf {x}}_j$` 可以简单地是索引 `j` 处的单词，或者是围绕 `$x_j$` 的一个词窗口。一个指示函数可以是三元组 `$(y_{i-1}, y_j, x_i)$`，例如标签 Outside 和 Begin 以及单词 `the`，或者更简单地，是二元组 `$(y_{i-1}, y_j)$` 和 `$(y_j, x_i)$`。
+
+
+
+其中`${\mathbf {x}}_j$`是索引`j`处的输入，`K`是指示函数的数量。`${\mathbf {x}}_j$`可以简单地是索引`j`处的单词，或者是围绕`$x_j$`的一个词窗口。一个指示函数可以是三元组`$(y_{i-1}, y_j, x_i)$`，例如标签 Outside 和 Begin 以及单词`the`，或者更简单地，是二元组`$(y_{i-1}, y_j)$`和`$(y_j, x_i)$`。
 
 对于整个序列，我们有：
+
 ```math
 \prod_{j=1}^{N} \exp \sum_{i = 1}^{K} w_i f_i(y_{j-1}, y_{j}, {\mathbf{x}}_j)
 ```
+
 我们像上面一样对其进行归一化：
+
 ```math
 P(\mathbf{y}|\mathbf{x})= \frac{ \displaystyle{\prod_{j=1}^{N} \exp \sum_{i = 1}^{K} w_i f_i(y_{j-1}, y_{j}, {\mathbf{x}}_j)}}{\displaystyle{\sum_{\mathbf{y}' \in Y} \prod_{j=1}^{N} \exp \sum_{i = 1}^{K} w_i f_i(y^{\prime}_{j-1}, y^{\prime}_{j}, {\mathbf{x}}_j)}}
 ```
@@ -14461,44 +15259,57 @@ P(\mathbf{y}|\mathbf{x})= \frac{ \displaystyle{\prod_{j=1}^{N} \exp \sum_{i = 1}
 ### 14.12.3 预测序列
 
 在预测步骤中，最优序列由以下公式给出：
+
 ```math
 \mathop{\arg \max}\limits_{\mathbf{y}} \sum_{j=1}^{N} \sum_{i = 1}^{K} w_i f_i(y_{j-1}, y_{j}, {\mathbf{x}}_j)
 ```
+
 其中我们省略了分母，因为它对所有序列都是相同的，同时也省略了指数运算。
 
-然而，我们无法预先知道 `$\mathbf {y}$`。我们可以使用暴力方法：生成所有可能的序列并保留概率最高的那个，从而得到最佳的标签序列。当然，这种方法无法扩展，我们需要转而使用维特比搜索，如第 13.​4.​3 节所述。
+然而，我们无法预先知道`$\mathbf {y}$`。我们可以使用暴力方法：生成所有可能的序列并保留概率最高的那个，从而得到最佳的标签序列。当然，这种方法无法扩展，我们需要转而使用维特比搜索，如第 13.​4.​3 节所述。
 
 ### 14.12.4 在 LSTM 网络中添加 CRF 层
 
 在处理实际应用时，潜在的指示函数数量可能非常大，使得它们的选择相当棘手。为了解决这个问题，我们将遵循 Lample 等人 (2016) 的方法及其用于命名实体识别的序列标注器实现。这些作者提出了一种流水线架构，他们在双向 LSTM 上添加了一个 CRF 层。在这个模型中，
 
-1.  1.
-
-
-
-输入由一系列词嵌入或词嵌入与字符组成。作者使用 skipgram 算法来推导词嵌入，详见第 11.​9.​4 节；
-
-2.  嵌入被传递到一个双向 LSTM 层；
-
-3.  LSTM 的输出被传递到一个线性层，产生一系列标签预测。在序列的索引*i*处，每个可能的标签都与一个 logit 相关联。我们可以将这些 logit 与概率联系起来。我们只需要对它们应用 softmax 函数；
-
-4.  预测最终被传递到一个 CRF 层。该层使用一组仅限于二元输出转换以及 LSTM 输出与输出对的指示函数。
+1. 输入由一系列词嵌入或词嵌入与字符组成。作者使用 skipgram 算法来推导词嵌入，详见第 11.​9.​4 节；
+2. 嵌入被传递到一个双向 LSTM 层；
+3. LSTM 的输出被传递到一个线性层，产生一系列标签预测。在序列的索引`i`处，每个可能的标签都与一个 logit 相关联。我们可以将这些 logit 与概率联系起来。我们只需要对它们应用 softmax 函数；
+4. 预测最终被传递到一个 CRF 层。该层使用一组仅限于二元输出转换以及 LSTM 输出与输出对的指示函数。
 
 给定一个词序列作为输入：
-$$\displaystyle \begin{aligned} \mathbf{x} = (x_1, x_2, ..., x_N), \end{aligned}$$
-Lample 等人（2016）定义了预测标签序列的得分：
-$$\displaystyle \begin{aligned} \mathbf{y} = (y_1, y_2, ..., y_N) \end{aligned}$$
-为
-$$\displaystyle \begin{aligned} Score(\mathbf{x}, \mathbf{y}) = \sum_{i=0}^N a_{y_i, y_{i+1}}+ \sum_{i=1}^N P_{i,y_i}, \end{aligned}$$
 
-其中$a_{i,j}$是从标签*i*到标签*j*的转移得分，$P_{i,y_i}$是从 LSTM 获得的序列中索引*i*处标签$y_i$的 logit。后一项被称为发射得分。
+```math
+\displaystyle \begin{aligned} \mathbf{x} = (x_1, x_2, ..., x_N), \end{aligned}
+```
+
+Lample 等人（2016）定义了预测标签序列的得分：
+
+```math
+\displaystyle \begin{aligned} \mathbf{y} = (y_1, y_2, ..., y_N) \end{aligned}
+```
+
+为
+
+```math
+\displaystyle \begin{aligned} Score(\mathbf{x}, \mathbf{y}) = \sum_{i=0}^N a_{y_i, y_{i+1}}+ \sum_{i=1}^N P_{i,y_i}, \end{aligned}
+```
+
+其中`$a_{i,j}$`是从标签`i`到标签`j`的转移得分，`$P_{i,y_i}$`是从 LSTM 获得的序列中索引`i`处标签`$y_i$`的 logit。后一项被称为发射得分。
 
 条件概率为：
-$$\displaystyle \begin{aligned} P(\mathbf{y}|\mathbf{x}) = \frac{\exp Score(\mathbf{x},\mathbf{y})}{\sum_{\mathbf{y'} \in Y} \exp Score(\mathbf{x}, \mathbf{y'})} \end{aligned}$$
-或使用对数：
-$$\displaystyle \begin{aligned} \log P(\mathbf{y}|\mathbf{x}) = Score(\mathbf{x},\mathbf{y}) - \log \sum_{\mathbf{y'} \in Y} \exp Score(\mathbf{x}, \mathbf{y'}). \end{aligned}$$
 
-要拟合一个 CRF 模型，我们需要一个标注语料库，从中提取$X$和*Y*矩阵。与逻辑回归类似，我们最大化观测序列的对数似然（或最小化负对数似然）。我们通过梯度下降找到最优的 CRF 和 LSTM 权重。
+```math
+\displaystyle \begin{aligned} P(\mathbf{y}|\mathbf{x}) = \frac{\exp Score(\mathbf{x},\mathbf{y})}{\sum_{\mathbf{y'} \in Y} \exp Score(\mathbf{x}, \mathbf{y'})} \end{aligned}
+```
+
+或使用对数：
+
+```math
+\displaystyle \begin{aligned} \log P(\mathbf{y}|\mathbf{x}) = Score(\mathbf{x},\mathbf{y}) - \log \sum_{\mathbf{y'} \in Y} \exp Score(\mathbf{x}, \mathbf{y'}). \end{aligned}
+```
+
+要拟合一个 CRF 模型，我们需要一个标注语料库，从中提取`X`和`Y`矩阵。与逻辑回归类似，我们最大化观测序列的对数似然（或最小化负对数似然）。我们通过梯度下降找到最优的 CRF 和 LSTM 权重。
 
 截至今天，PyTorch 没有内置的 CRF 模块。然而，PyTorch 文档提供了一个关于如何为命名实体识别实现 CRF 的优秀教程^(⁴⁹)（Guthrie 2023）。示例程序使用的符号与 Lample 等人（2016）中的符号接近。
 
@@ -14516,17 +15327,15 @@ $$\displaystyle \begin{aligned} \log P(\mathbf{y}|\mathbf{x}) = Score(\mathbf{x}
 
 Shao 等人（2018）使用来自 Universal Dependencies 的语料库来构建训练集。他们从未经处理的句子及其 CoNLL-U 格式（第 12.​3 节）的分词中创建输入和输出序列。该模型包括：
 
-1.  一个嵌入层，其中嵌入表示当前字符。对于亚洲语言，嵌入是当前字符、当前字符与前一个字符的二元组以及与两个相邻字符的三元组的拼接。我们可以将其与我们在第 11.​10 节看到的内容联系起来，这里是使用循环网络；
+1. 一个嵌入层，其中嵌入表示当前字符。对于亚洲语言，嵌入是当前字符、当前字符与前一个字符的二元组以及与两个相邻字符的三元组的拼接。我们可以将其与我们在第 11.​10 节看到的内容联系起来，这里是使用循环网络；
+2. 双向门控循环单元（GRU），这是 LSTM 架构的一个更简单的变体，以及
+3. 一个 CRF 层。
 
-2.  双向门控循环单元（GRU），这是 LSTM 架构的一个更简单的变体，以及
+一旦训练完成，将模型应用于字符序列使我们能够从标签中提取标记：这些只是输出字符串中所有匹配 BI*E 和 S 模式的标记。对于上面的例子，这对应于`On`、`considère`、`qu’`、`environ`、`50 000`、`Allemands`、`du`、`Wartheland`、`ont`、`péri`以及结束句子的句号。请注意，空格分词器会错误地将多词`qu’environ`以及数字`50 000`进行分词。
 
-3.  一个 CRF 层。
+`B̄`和![](img/116925_3_En_14_Figaaa_HTML.png)
 
-一旦训练完成，将模型应用于字符序列使我们能够从标签中提取标记：这些只是输出字符串中所有匹配 BI*E 和 S 模式的标记。对于上面的例子，这对应于*On*、*considère*、*qu’*、*environ*、*50 000*、*Allemands*、*du*、*Wartheland*、*ont*、*péri*以及结束句子的句号。请注意，空格分词器会错误地将多词*qu’environ*以及数字*50 000*进行分词。
-
-B̄和![](img/116925_3_En_14_Figaaa_HTML.png)
-
-标签是 B 和 E 的变体。在句子中，它们意味着单词*du*应该进一步转换为*de*和*le*，如第 14.3 节和表 14.3 所示。由于这些转换在法语中总体上是明确的，作者使用字典来处理它们。
+标签是 B 和 E 的变体。在句子中，它们意味着单词`du`应该进一步转换为`de`和`le`，如第 14.3 节和表 14.3 所示。由于这些转换在法语中总体上是明确的，作者使用字典来处理它们。
 
 Shao 等人（2018）在他们论文发表时报告了最佳的分词性能。他们的模型也可以扩展到句子分割。
 
@@ -14535,12 +15344,14 @@ Shao 等人（2018）在他们论文发表时报告了最佳的分词性能。�
 词性标注在语言处理中有着悠久的历史。Brill 的程序标志着一个突破，当时他应用了从标注语料库中归纳出的规则的符号技术。Roche 和 Schabes（1995）使用转换器对他的标注器进行了显著的优化。
 
 我们在本章看到的线性分类器构成了另一条高效的工具线。Ratnaparkhi（1996）是使用逻辑回归的早期例子。除了局部分类外，Ratnaparkhi 还优化了完整的词性序列。他将每次标注操作的输出概率相乘，并搜索标签序列，使得乘积：
-$$\displaystyle \begin{aligned} \hat {T} = \mathop{\arg \max}\limits_{t_1, t_2, t_3, ..., t_n} \prod_{i = 1}^{n} P(t_i|w_{i-2}, w_{i -1}, w_i, w_{i+1}, w_{i+2}, t_{i-2}, t_{i-1}, t_{i-1}) \end{aligned}$$
+
+```math
+\displaystyle \begin{aligned} \hat {T} = \mathop{\arg \max}\limits_{t_1, t_2, t_3, ..., t_n} \prod_{i = 1}^{n} P(t_i|w_{i-2}, w_{i -1}, w_i, w_{i+1}, w_{i+2}, t_{i-2}, t_{i-1}, t_{i-1}) \end{aligned}
+```
+
 达到最大值。Ratnaparkhi 应用了束搜索来找到最优序列。
 
 组检测和命名实体识别的发展主要由应用驱动，而不考虑特定的语言框架。这与当时语言处理的许多其他领域形成了显著差异。由于所涉及方法的简单性，部分或浅层解析在 1990 年代引起了相当大的兴趣。
-
-
 
 Ramshaw 和 Marcus (1995) 创建了 IOB 标注集，并改编了 Brill (1995) 的算法，以从标注语料库中学习规则来检测组块。Kudoh 和 Matsumoto (2000) 应用了基于支持向量机的分类器进行组块检测。条件随机场通常用作循环神经网络的最后一层。Sutton 和 McCallum (2011) 对它们进行了全面描述，包括理论、算法和一些示例。
 
@@ -14560,15 +15371,15 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，隆德，瑞典
 
 更准确地说，编码器由 *N* 个相同层的堆栈组成，其中每一层是图 15.1 所示的两个主要组件的流水线：
 
-1.  一个注意力机制，将 *X* 输入向量转换为依赖于上下文的向量；此注意力并行应用，其结果称为头，被拼接形成多头注意力，参见图 15.1 中的粉色块；![](img/116925_3_En_15_Fig1_HTML.png)
+1. 一个注意力机制，将 *X* 输入向量转换为依赖于上下文的向量；此注意力并行应用，其结果称为头，被拼接形成多头注意力，参见图 15.1 中的粉色块；![](img/116925_3_En_15_Fig1_HTML.png)
 
-    Transformer 架构图。它包含 N 个相同层的堆栈。每一层是 2 个组件的流水线。X 输入向量被转换为依赖于上下文的向量以获得多头注意力，然后传递到前馈网络，产生最终输出 Y。
+   Transformer 架构图。它包含 N 个相同层的堆栈。每一层是 2 个组件的流水线。X 输入向量被转换为依赖于上下文的向量以获得多头注意力，然后传递到前馈网络，产生最终输出 Y。
 
-    图 15.1
+   图 15.1
 
-    编码器层堆叠 *N* 次。*X* 和 *Y* 矩阵具有相同的大小。根据 Vaswani 等人 (2017)
+   编码器层堆叠 *N* 次。*X* 和 *Y* 矩阵具有相同的大小。根据 Vaswani 等人 (2017)
 
-2.  多头注意力的输出随后被传递到前馈网络以产生最终输出 *Y*，参见图 15.1 中的绿色块。*X* 和 *Y* 矩阵具有相同的大小。
+2. 多头注意力的输出随后被传递到前馈网络以产生最终输出 *Y*，参见图 15.1 中的绿色块。*X* 和 *Y* 矩阵具有相同的大小。
 
 在本章中，我们将从描述注意力机制和 Transformer 的编码器部分开始，并概述如何用 Python 程序实现它们。PyTorch 也内置了注意力和编码器层的模块，可以直接使用。我们将描述它们，因为它们使编程变得容易得多。
 
@@ -14576,13 +15387,13 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，隆德，瑞典
 
 ## 15.2 自注意力
 
-一旦训练完成，我们在第 11 章 *稠密向量表示* 中看到的词嵌入（无论是 Word2Vec 还是 GloVe）的值，无论其周围的单词如何，都是不可变的。此外，这些嵌入忽略了单词可能的含义。例如，*note* 至少有两个含义，如 *musical note*（音符）和 *taking note*（记下），但只有一个嵌入向量。这种嵌入被称为静态或非上下文相关的。虽然静态嵌入改善了单词相对于独热编码的表示，但它们对上下文的不敏感性也带来了一个明显的局限性。
+一旦训练完成，我们在第 11 章 *稠密向量表示* 中看到的词嵌入（无论是 Word2Vec 还是 GloVe）的值，无论其周围的单词如何，都是不可变的。此外，这些嵌入忽略了单词可能的含义。例如，`note` 至少有两个含义，如 *musical note*（音符）和 *taking note*（记下），但只有一个嵌入向量。这种嵌入被称为静态或非上下文相关的。虽然静态嵌入改善了单词相对于独热编码的表示，但它们对上下文的不敏感性也带来了一个明显的局限性。
 
 自注意力是一种机制，它将使我们能够根据上下文改变嵌入向量。我们将通过《奥德赛》第一卷中的这段引文来展示这是如何工作的：
 
 > 我必须回到我的船和我的船员身边。
 
-并比较 *ship* 的嵌入与以下句子中同一单词的嵌入：
+并比较 `ship` 的嵌入与以下句子中同一单词的嵌入：
 
 > 我们以最具成本效益的方式处理和运送您的订单 [in the most cost-efficient way possible]
 
@@ -14590,7 +15401,7 @@ Pierre M. Nugues^(1 )(1)计算机科学系，隆德大学，隆德，瑞典
 
 ### 15.2.1 GloVe 静态嵌入
 
-作为静态嵌入，我们将在本章中使用 GloVe 50 维向量（Pennington 等人 2014）。^(⁵⁶) 我们使用第 14.​7 节中的 `read_embeddings()` 函数从 `glove.6B.50d.txt` 文件中读取 GloVe 嵌入，该函数将单词和嵌入存储在字典中。
+作为静态嵌入，我们将在本章中使用 GloVe 50 维向量（Pennington 等人 2014）。^(⁵⁶) 我们使用第 14.​7 节中的`read_embeddings()`函数从`glove.6B.50d.txt`文件中读取 GloVe 嵌入，该函数将单词和嵌入存储在字典中。
 
 ```python
 embedding_file = '/PATH/glove.6B.50d.txt'
@@ -14617,22 +15428,21 @@ def embedding_matrix(words, embeddings_dict):
 X = embedding_matrix(words_o, embeddings_dict)
 ```
 
-*ship* 的嵌入是一个 50 坐标的向量，开头为：
+`ship`的嵌入是一个 50 坐标的向量，开头为：
 
 ![$$\displaystyle \begin{aligned} \mathbf{emb}(ship) = (1.5213, 0.1052, 0.3816, -0.5080, 0.0324, -0.1348, -1.2474, \ldots) \end{aligned}$$](img/116925_3_En_15_Chapter_TeX_Equa.png)
 
 ### 15.2.2 使用加权余弦创建上下文相关嵌入
 
+我们在第 11.6 节中已经看到，可以通过两个词`w_i`和`w_j`的嵌入向量`emb(w_i)`和`emb(w_j)`的余弦值来评估它们之间的语义相似度，定义如下：
 
-
-我们在第 11.6 节中已经看到，可以通过两个词 `w_i` 和 `w_j` 的嵌入向量 `emb(w_i)` 和 `emb(w_j)` 的余弦值来评估它们之间的语义相似度，定义如下：
 ```
 cos(emb(w_i), emb(w_j)) = (emb(w_i) · emb(w_j)) / (||emb(w_i)|| · ||emb(w_j)||)
 ```
 
 通过自注意力机制，我们将计算句子或序列中所有词对之间的相似度。利用这种相似度，我们就能创建新的嵌入向量，以建模它们之间的相互影响。
 
-实际上，我们使用第 5.6.3 节中的程序来计算这些词对的余弦值。图 15.2 展示了荷马引文中所有嵌入向量对的余弦值。对于给定的词，其周围词的余弦值反映了它们与该词共享意义的程度。例如，`ship` 和 `crew` 这对词的分数为 0.78，这两个词可以说是相关的。
+实际上，我们使用第 5.6.3 节中的程序来计算这些词对的余弦值。图 15.2 展示了荷马引文中所有嵌入向量对的余弦值。对于给定的词，其周围词的余弦值反映了它们与该词共享意义的程度。例如，`ship`和`crew`这对词的分数为 0.78，这两个词可以说是相关的。
 
 ![图 15.2](img/116925_3_En_15_Fig2_HTML.png)
 
@@ -14640,24 +15450,29 @@ cos(emb(w_i), emb(w_j)) = (emb(w_i) · emb(w_j)) / (||emb(w_i)|| · ||emb(w_j)||
 
 **图 15.2**
 
-嵌入向量对的余弦值笛卡尔积，其中 `ship` 和 `crew` 以粗体标出。此表使用在 Wikipedia 2014 和 Gigaword 5 上训练的 GloVe 50d 向量。
 
-我们可以将这些余弦值用作权重，并将上下文嵌入定义为初始嵌入的加权和。使用图 15.2（黄色行）中的值，`ship` 在此句子中的上下文嵌入为：
+
+嵌入向量对的余弦值笛卡尔积，其中`ship`和`crew`以粗体标出。此表使用在 Wikipedia 2014 和 Gigaword 5 上训练的 GloVe 50d 向量。
+
+我们可以将这些余弦值用作权重，并将上下文嵌入定义为初始嵌入的加权和。使用图 15.2（黄色行）中的值，`ship`在此句子中的上下文嵌入为：
+
 ```
 ctx_emb(ship) = 0.35 · emb(i) + 0.42 · emb(must) + 0.41 · emb(go) +
                 0.49 · emb(back) + 0.54 · emb(to) + 0.38 · emb(my) +
                 1.00 · emb(ship) + 0.46 · emb(and) + 0.54 · emb(to) +
                 0.38 · emb(my) + 0.78 · emb(crew),
 ```
-其中 `ship` 从 `crew` 的嵌入向量中获得了 78% 的信息。
 
-我们通过一个简单的矩阵乘法来计算所有这些词的加权和，从而得到新的嵌入向量。将图 15.2 中的余弦矩阵记为 `C`，将按行排列的初始嵌入矩阵记为 `X`，那么上下文嵌入就是 `C X` 的各行。对于 `ship`，我们得到一个 50 维向量，其开头部分为：
+其中`ship`从`crew`的嵌入向量中获得了 78% 的信息。
+
+我们通过一个简单的矩阵乘法来计算所有这些词的加权和，从而得到新的嵌入向量。将图 15.2 中的余弦矩阵记为`C`，将按行排列的初始嵌入矩阵记为`X`，那么上下文嵌入就是`C X`的各行。对于`ship`，我们得到一个 50 维向量，其开头部分为：
+
 ```
 ctx_emb(ship)
     = (3.2319, 0.6408, 1.4718, -2.3434, 2.2358, -0.4188, -4.1002, ...)
 ```
 
-将《奥德赛》中的句子与图 15.3 中的 *We process and ship your order* 进行比较，我们看到，这一次，`ship` 的嵌入向量从 `order` 的嵌入向量中获得了 52% 的信息，这反映了一个完全不同的语境。
+将《奥德赛》中的句子与图 15.3 中的 *We process and ship your order* 进行比较，我们看到，这一次，`ship`的嵌入向量从`order`的嵌入向量中获得了 52% 的信息，这反映了一个完全不同的语境。
 
 ![图 15.3](img/116925_3_En_15_Fig3_HTML.png)
 
@@ -14665,33 +15480,41 @@ ctx_emb(ship)
 
 **图 15.3**
 
-嵌入向量对的余弦值笛卡尔积，其中 `ship` 和 `order` 以粗体标出。
+嵌入向量对的余弦值笛卡尔积，其中`ship`和`order`以粗体标出。
 
 ### 15.2.3 点积注意力
 
-Vaswani 等人 (2017) 提出的自注意力思想与余弦相似度非常相似；它只是用缩放点积取代了余弦。与上一节一样，我们将句子中词的嵌入记为 `X`，缩放因子记为 `λ`。所有词对的缩放点积矩阵是以下乘积：
+Vaswani 等人 (2017) 提出的自注意力思想与余弦相似度非常相似；它只是用缩放点积取代了余弦。与上一节一样，我们将句子中词的嵌入记为`X`，缩放因子记为`λ`。所有词对的缩放点积矩阵是以下乘积：
+
 ```
 λ X X^T.
 ```
-这个矩阵等同于图 15.2 中的权重矩阵，并且具有相同的大小。作为缩放因子，Vaswani 等人 (2017) 使用 `1 / sqrt(d_model)`，其中 `d_model` 是输入嵌入的维度。由于我们的示例中使用的是 GloVe 50d，因此 `d_model = 50`。我们使用 softmax 函数对这些权重进行归一化：
+
+这个矩阵等同于图 15.2 中的权重矩阵，并且具有相同的大小。作为缩放因子，Vaswani 等人 (2017) 使用`1 / sqrt(d_model)`，其中`d_model`是输入嵌入的维度。由于我们的示例中使用的是 GloVe 50d，因此`d_model = 50`。我们使用 softmax 函数对这些权重进行归一化：
+
 ```
 softmax( (X X^T) / sqrt(d_model) ),
 ```
+
 其定义为（参见第 8.6.2 节）：
+
 ```
 softmax(x_1, x_2, ..., x_j, ..., x_k)
     = ( e^{x_1} / Σ_{i=1}^k e^{x_i}, e^{x_2} / Σ_{i=1}^k e^{x_i}, ..., e^{x_j} / Σ_{i=1}^k e^{x_i}, ..., e^{x_k} / Σ_{i=1}^k e^{x_i} )
 ```
+
 使得每一行的和为 1。
 
-图 15.4 展示了使用点积和与图 15.2 中余弦计算相同的 GloVe 输入嵌入所得到的注意力权重。上下文嵌入是初始嵌入的加权和。对于 `ship`，我们有：
+图 15.4 展示了使用点积和与图 15.2 中余弦计算相同的 GloVe 输入嵌入所得到的注意力权重。上下文嵌入是初始嵌入的加权和。对于`ship`，我们有：
+
 ```
 ctx_emb(ship) = 0.03 · emb(i) + 0.03 · emb(must) + 0.03 · emb(go) +
                 0.04 · emb(back) + 0.05 · emb(to) + 0.03 · emb(my) +
                 0.55 · emb(ship) + 0.03 · emb(and) + 0.05 · emb(to) +
                 0.03 · emb(my) + 0.13 · emb(crew),
 ```
-其中这个词保留了其初始值的 55%，并从 `crew` 获得了 13% 的信息。
+
+其中这个词保留了其初始值的 55%，并从`crew`获得了 13% 的信息。
 
 ![图 15.4](img/116925_3_En_15_Fig4_HTML.png)
 
@@ -14701,19 +15524,20 @@ ctx_emb(ship) = 0.03 · emb(i) + 0.03 · emb(must) + 0.03 · emb(go) +
 
 自注意力权重。此表使用在 Wikipedia 2014 和 Gigaword 5 上训练的 GloVe 50d 向量。
 
-与余弦计算类似，我们通过权重矩阵与 `X` 的乘积来计算句子中所有词的上下文嵌入：
+与余弦计算类似，我们通过权重矩阵与`X`的乘积来计算句子中所有词的上下文嵌入：
+
 ```
 softmax( (X X^T) / sqrt(d_model) ) X.
 ```
 
 ### 15.2.4 投影输入
 
-
-
 上下文嵌入是权重与输入`X`相乘的结果。为了区分它们的不同贡献，自注意力机制并不直接使用原始嵌入。它首先将`X`乘以三个可训练矩阵：`W^Q`、`W^K`和`W^V`。这些矩阵的尺寸为：
 
 *   对于`X`，输入令牌数乘以`d_model`；
+
 *   对于`W^Q`和`W^K`，`d_model * d_k`；以及
+
 *   对于`W^V`，`d_model * d_v`。
 
 在本章的后续部分，我们将使用`d_k = d_v`。对于一个行输入向量`x_i`（表示索引`i`处的令牌），我们有：
@@ -14836,8 +15660,6 @@ d_model = embeddings_dict[
 
 ## 15.3 多头注意力
 
-
-
 Vaswani 等人 (2017) 发现，当他们将图 15.5 中的注意力机制复制到并行模块中时，可以捕获更多信息。这就是多头注意力的思想，它将单个注意力模块的结果拼接起来，并传递给一个线性函数，如图 15.6 所示。
 
 ![](img/116925_3_En_15_Fig6_HTML.png)
@@ -14848,19 +15670,23 @@ Vaswani 等人 (2017) 发现，当他们将图 15.5 中的注意力机制复制�
 
 多头注意力。摘自 Vaswani 等人 (2017)
 
-为了实现具有 *h* 个头的多头注意力，我们创建 *h* 个三元组矩阵 `$(W_i^Q, W_i^K, W_i^V)$`，其中 *i* 的范围从 1 到 *h*，这些矩阵的大小为 `$d_{\text{model}} \times d_k$`。对于每个头，我们计算一个注意力值：
+为了实现具有 *h* 个头的多头注意力，我们创建 *h* 个三元组矩阵`(W_i^Q, W_i^K, W_i^V)`，其中 *i* 的范围从 1 到 *h*，这些矩阵的大小为`d_model × d_k`。对于每个头，我们计算一个注意力值：
 
-`$$\displaystyle \begin{aligned} H_i = \text{softmax}\left(\frac{{Q_i} {K_i}^\intercal}{\sqrt{d_k}}\right) {V_i}. \end{aligned}$$`
+```
+H_i = softmax((Q_i K_i^T) / sqrt(d_k)) V_i.
+```
 
-我们将这些头拼接起来，并应用形式为矩阵 `$W^O$` 的线性函数，将输出维度降低到 `$d_{\text{model}}$`：
+我们将这些头拼接起来，并应用形式为矩阵`W^O`的线性函数，将输出维度降低到`d_model`：
 
-`$$\displaystyle \begin{aligned} \text{Concat}(H_1, H_2, \ldots H_h) W^O. \end{aligned}$$`
+```
+Concat(H_1, H_2, ..., H_h) W^O.
+```
 
-`$\text{Concat}(H_1, H_2, \ldots H_h)$` 的大小是输入令牌数乘以 `$h\cdot d_k$`，而 `$W^O$` 的大小是 `$h\cdot d_k \times d_{\text{model}}$`。在他们的实现中，Vaswani 等人 (2017) 使用了 `$h = 8$`，`$d_{\text{model}} = 512$`，以及 `$d_k = d_{\text{model}} / h = 64$`，这样多头输出的维度就与简单注意力模块的维度相同。`$W^O$` 的大小因此为 `$d_{\text{model}} \times d_{\text{model}}$`。
+`Concat(H_1, H_2, ..., H_h)`的大小是输入令牌数乘以`h · d_k`，而`W^O`的大小是`h · d_k × d_model`。在他们的实现中，Vaswani 等人 (2017) 使用了`h = 8`，`d_model = 512`，以及`d_k = d_model / h = 64`，这样多头输出的维度就与简单注意力模块的维度相同。`W^O`的大小因此为`d_model × d_model`。
 
-使用我们的 `Attention` 类，我们可以轻松创建一个多头注意力。作为输入，我们提供模型维度 `$d_{\text{model}}$` 和头数。这个数字必须是 `$d_{\text{model}}$` 的约数。我们实例化与头数相同数量的注意力模块，并将它们存储在一个 Python 列表中。我们将这个 Python 列表注册为模块列表，以将矩阵值声明为参数。
+使用我们的`Attention`类，我们可以轻松创建一个多头注意力。作为输入，我们提供模型维度`d_model`和头数。这个数字必须是`d_model`的约数。我们实例化与头数相同数量的注意力模块，并将它们存储在一个 Python 列表中。我们将这个 Python 列表注册为模块列表，以将矩阵值声明为参数。
 
-在前向传播中，我们将注意力模块应用于输入，以获得各个头及其对应的权重。我们拼接这些头，并将它们应用于输出矩阵 `$W^O$`。我们还返回权重矩阵的平均值：
+在前向传播中，我们将注意力模块应用于输入，以获得各个头及其对应的权重。我们拼接这些头，并将它们应用于输出矩阵`W^O`。我们还返回权重矩阵的平均值：
 
 ```python
 class MultiheadAttention(nn.Module):
@@ -14883,7 +15709,7 @@ class MultiheadAttention(nn.Module):
         return attn_output, attn_weights
 ```
 
-我们创建一个具有 5 个头的多头注意力，5 是 `$d_{\text{model}}$`（此处为 50）的约数。
+我们创建一个具有 5 个头的多头注意力，5 是`d_model`（此处为 50）的约数。
 
 ```python
 >>> nhead = 5
@@ -14902,29 +15728,37 @@ class MultiheadAttention(nn.Module):
 
 在优化神经网络时，收敛通常是不稳定的。He 等人 (2016) 表明，通过残差连接可以改善这一点，其中网络的输入被添加到其输出中。当应用于多头注意力模块时，新的输出为：
 
-`$$\displaystyle \begin{aligned} {X} + \text{MultiheadAttention}(X). \end{aligned}$$`
+```
+X + MultiheadAttention(X).
+```
 
-然后将此结果传递给层归一化（Ba 等人 2016），其中对于序列中索引为 *i* 的每个令牌，其嵌入向量 `${\mathbf {x}}_i = (x_{i,1}, x_{i,2}, \ldots , x_{i, d_{\text{model}}})$` 被单独归一化。该函数定义为向量标准化，然后与一个增益进行哈达玛积，并加上一个偏置。我们有：
+然后将此结果传递给层归一化（Ba 等人 2016），其中对于序列中索引为 *i* 的每个令牌，其嵌入向量`x_i = (x_{i,1}, x_{i,2}, ..., x_{i, d_model})`被单独归一化。该函数定义为向量标准化，然后与一个增益进行哈达玛积，并加上一个偏置。我们有：
 
-`$$\displaystyle \begin{aligned} &\text{LayerNorm}(x_{i,1}, \ldots, x_{i, j}, \ldots, x_{i, d_{\text{model}}})\\ &\quad = \mathbf{g} \odot (\frac{x_{i,1}- \bar{x}_{i,.}}{\sigma_{x_{i,.}}}, \ldots, \frac{x_{i,j}- \bar{x}_{i,.}}{\sigma_{x_{i,.}}}, \ldots, \frac{x_{i,d_{\text{model}}}- \bar{x}_{i,.}}{\sigma_{x_{i,.}}})\\ &\qquad + \mathbf{b}, \end{aligned} $$`
 
-其中 *j* 是坐标索引，`$\bar {x}_{i,.}$` 和 `$\sigma _{x_{i,.}}$` 是索引为 *i* 的嵌入向量的均值和标准差。`$\mathbf {g}$` 和 `$\mathbf {b}$` 是维度为 `$d_{\text{model}}$` 的可学习参数向量，分别初始化为 1 和 0。
+
+## 15.4 层归一化
+
+层归一化（LayerNorm）是 Transformer 架构中的关键组件。给定一个输入序列，其中第 `i` 个嵌入向量为 `x_{i,1}, ..., x_{i,j}, ..., x_{i,d_model}`，层归一化操作定义如下：
+
+```
+$$\displaystyle \begin{aligned} &\text{LayerNorm}(x_{i,1}, \ldots, x_{i, j}, \ldots, x_{i, d_{\text{model}}})\\ &\quad = \mathbf{g} \odot (\frac{x_{i,1}- \bar{x}_{i,.}}{\sigma_{x_{i,.}}}, \ldots, \frac{x_{i,j}- \bar{x}_{i,.}}{\sigma_{x_{i,.}}}, \ldots, \frac{x_{i,d_{\text{model}}}- \bar{x}_{i,.}}{\sigma_{x_{i,.}}})\\ &\qquad + \mathbf{b}, \end{aligned} $$
+```
+
+其中 `j` 是坐标索引，`$\bar {x}_{i,.}$` 和 `$\sigma _{x_{i,.}}$` 是索引为 `i` 的嵌入向量的均值和标准差。`$\mathbf {g}$` 和 `$\mathbf {b}$` 是维度为 `$d_{\text{model}}$` 的可学习参数向量，分别初始化为 1 和 0。
 
 完整的函数定义为（图 15.7）：
 
-`$$\displaystyle \begin{aligned} X' = \text{LayerNorm}({X} + \text{MultiheadAttention}(X)). \end{aligned}$$`
+```
+$$\displaystyle \begin{aligned} X' = \text{LayerNorm}({X} + \text{MultiheadAttention}(X)). \end{aligned}$$
+```
 
 ![](img/116925_3_En_15_Fig7_HTML.png)
 
-带有层归一化的残差连接架构图。反向流程包括 X 作为输入，X 的多头注意力，X 竖线多头注意力的加法和归一化，以及 X prime 作为输出。
+带有层归一化的残差连接架构图。反向流程包括 `X` 作为输入，`X` 的多头注意力，`X` 竖线多头注意力的加法和归一化，以及 `X prime` 作为输出。
 
-图 15.7
+图 15.7 带层归一化的残差连接。继 Vaswani 等人（2017）之后
 
-
-
-带层归一化的残差连接。继 Vaswani 等人（2017）之后
-
-我们使用 PyTorch 中的`nn.LayerNorm()`类来实现这个残差网络。`nn.LayerNorm()`对小批量样本进行归一化。这里我们仅将其用于单个序列。
+我们使用 PyTorch 中的 `nn.LayerNorm()` 类来实现这个残差网络。`nn.LayerNorm()` 对小批量样本进行归一化。这里我们仅将其用于单个序列。
 
 ```python
 class LayerNormAttention(nn.Module):
@@ -14967,7 +15801,7 @@ class LayerNormAttention(nn.Module):
 
 ## 15.6 编码器层
 
-图 15.1 中的编码器由 *N* 个相同层的堆栈组成。每层由一个多头注意力和一个前馈网络组成。根据其描述，层的实现非常直接。我们只需在之前的类中添加前馈网络：
+图 15.1 中的编码器由 `N` 个相同层的堆栈组成。每层由一个多头注意力和一个前馈网络组成。根据其描述，层的实现非常直接。我们只需在之前的类中添加前馈网络：
 
 ```python
 class TransformerEncoderLayer(nn.Module):
@@ -15005,17 +15839,15 @@ class TransformerEncoderLayer(nn.Module):
 
 ## 15.7 完整的编码器
 
-图 15.1 和 15.8 中的完整编码器由 *N* 个编码器层的堆栈组成。我们现在已编程实现了构建它所需的所有模块。我们将其称为 `TransformerEncoder`。
+图 15.1 和 15.8 中的完整编码器由 `N` 个编码器层的堆栈组成。我们现在已编程实现了构建它所需的所有模块。我们将其称为 `TransformerEncoder`。
 
 ![](img/116925_3_En_15_Fig8_HTML.png)
 
-位置编码和输入的架构图。反向流程包括 X 作为输入、输入嵌入和位置编码的总和、一个包含 4 个编码器层的编码器，以及 Y 作为输出。
+位置编码和输入的架构图。反向流程包括 `X` 作为输入、输入嵌入和位置编码的总和、一个包含 4 个编码器层的编码器，以及 `Y` 作为输出。
 
-图 15.8
+图 15.8 位置编码和输入。继 Vaswani 等人（2017）之后
 
-位置编码和输入。继 Vaswani 等人（2017）之后
-
-`TransformerEncoderLayer` 类有一个层。我们首先创建一个层对象 `encoder_layer`，并将其作为输入传递给 `TransformerEncoder` 类。在这个类中，我们通过深拷贝编码器层来创建一个包含 *N* 个层的列表，并像第 15.3 节中的多头注意力一样，使用 `ModuleList` 注册参数。在原始论文中，Vaswani 等人（2017）提出 ![$$N = 6$$](img/116925_3_En_15_Chapter_TeX_IEq74.png)。
+`TransformerEncoderLayer` 类有一个层。我们首先创建一个层对象 `encoder_layer`，并将其作为输入传递给 `TransformerEncoder` 类。在这个类中，我们通过深拷贝编码器层来创建一个包含 `N` 个层的列表，并像第 15.3 节中的多头注意力一样，使用 `ModuleList` 注册参数。在原始论文中，Vaswani 等人（2017）提出 ![$$N = 6$$](img/116925_3_En_15_Chapter_TeX_IEq74.png)。
 
 ```python
 class TransformerEncoder(nn.Module):
@@ -15039,7 +15871,7 @@ class TransformerEncoder(nn.Module):
 >>> encoder_layer = TransformerEncoderLayer(d_model, nhead)
 ```
 
-然后使用以下代码创建一个由 *N* 个 `encoder_layer` 对象组成的编码器：
+然后使用以下代码创建一个由 `N` 个 `encoder_layer` 对象组成的编码器：
 
 ```python
 >>> num_layers = 6
@@ -15056,14 +15888,14 @@ class TransformerEncoder(nn.Module):
 
 ## 15.8 输入嵌入
 
-在应用编码器之前，我们必须将输入单词转换为可训练的嵌入向量。我们首先从词汇表中创建索引到单词和单词到索引的字典。如第 14.​8 节所述，我们将未知标记分配给索引 1，填充符号分配给 0：
+在应用编码器之前，我们必须将输入单词转换为可训练的嵌入向量。我们首先从词汇表中创建索引到单词和单词到索引的字典。如第 14.8 节所述，我们将未知标记分配给索引 1，填充符号分配给 0：
 
 ```python
 idx2word = dict(enumerate(vocabulary, start=2))
 word2idx = {word: idx for idx, word in idx2word.items()}
 ```
 
-然后，我们像第 14.​8 节一样创建一个查找表 `input_embeddings`，并用 GloVe50 作为初始值填充它。我们用随机值初始化输入嵌入张量：
+然后，我们像第 14.8 节一样创建一个查找表 `input_embeddings`，并用 GloVe50 作为初始值填充它。我们用随机值初始化输入嵌入张量：
 
 ```python
 input_embeddings = torch.rand(
@@ -15079,17 +15911,15 @@ for word in embeddings_dict:
 
 ## 15.9 位置编码
 
-在第 9.​5.​3 节中，我们介绍了词袋技术，在文档或句子的向量化过程中，词序并不重要。到目前为止，我们的编码器具有相同的特性和弱点。显然，句子中单词的顺序传达了其部分含义，因此词袋方法会丢失这部分语义。
+在第 9.5.3 节中，我们介绍了词袋技术，在文档或句子的向量化过程中，词序并不重要。到目前为止，我们的编码器具有相同的特性和弱点。显然，句子中单词的顺序传达了其部分含义，因此词袋方法会丢失这部分语义。
 
 Vaswani 等人（2017）提出了两种添加单词位置信息的技术。两者都由维度为 ![$$d_{\text{model}}$$](img/116925_3_En_15_Chapter_TeX_IEq75.png) 的向量组成，这些向量与输入嵌入相加：
 
-1.  第一种是可训练的位置嵌入，即索引 *i* 与一个维度为 ![$$d_{\text{model}}$$](img/116925_3_En_15_Chapter_TeX_IEq76.png) 的向量相关联，该向量与索引 *i* 处输入单词的嵌入相加；
+1. 第一种是可训练的位置嵌入，即索引 `i` 与一个维度为 ![$$d_{\text{model}}$$](img/116925_3_En_15_Chapter_TeX_IEq76.png) 的向量相关联，该向量与索引 `i` 处输入单词的嵌入相加；
 
-2.  另一种是编码单词位置的固定向量。对于索引 *i* 处的单词，向量坐标由两个函数定义：
+2. 另一种是编码单词位置的固定向量。对于索引 `i` 处的单词，向量坐标由两个函数定义：
 
 ![$$\displaystyle \begin{aligned} \begin{array}{lcl} PE(i, 2j) &amp;=&amp; \sin\left(\frac{i}{10000^{\frac{2j}{d_{\text{model}}}}}\right),\\ \\ PE(i, 2j + 1) &amp;=&amp; \cos\left(\frac{i}{10000^{\frac{2j}{d_{\text{model}}}}}\right).\\ \end{array} \end{aligned}$$](img/116925_3_En_15_Chapter_TeX_Equu.png)
-
-
 
 让我们为长度为 `max_len` 的输入序列编写第二个函数。输出数据结构将是一个具有 `max_len` 行和 `d_model` 列的矩阵，其中索引 `i` 处的行包含该位置的嵌入向量。我们通过将其分解为被除数 `i`（代表词索引）和除数 `10000^{\frac {2j}{d_{\text{model}}}}`（代表嵌入中的一个坐标）来计算正弦和余弦的角度。然后，我们使用 PyTorch 的花式索引特性交替计算这些角度的正弦和余弦值：
 
@@ -15163,19 +15993,21 @@ class Embedding(nn.Module):
 
 然后，我们从 *Odyssey* 引文的单词列表生成输入索引：
 
+
+
 ```python
 >>> x = torch.LongTensor(
         list(map(lambda x: word2idx.get(x, 1), words_o)))
 ```
 
-由于 `Embedding` 类包含一个 dropout 层，它在训练模式下会丢弃样本。在评估模式下，它会保留所有样本。这正是我们这里想要的，我们将其应用于索引：
+由于`Embedding`类包含一个 dropout 层，它在训练模式下会丢弃样本。在评估模式下，它会保留所有样本。这正是我们这里想要的，我们将其应用于索引：
 
 ```python
 >>> embedding.eval()
 >>> X = embedding(x)
 ```
 
-`X` 是编码器的输入：
+`X`是编码器的输入：
 
 ```python
 >>> Y = encoder(X)
@@ -15187,7 +16019,7 @@ class Embedding(nn.Module):
 
 到目前为止，在本章中，我们已经描述了构建 transformer 编码器部分所需的所有元素。这使我们能够更深入地理解其结构。为了简化实现，我们创建了适用于单个样本（即一个句子）的函数。在实际应用中，对我们代码的可能改进之一将是处理存储在三阶张量（有时称为 3D 矩阵）中的小批量数据，其中第一轴对应于样本，第二轴对应于词索引，第三轴对应于嵌入。
 
-为了了解如何处理小批量，让我们将 *Odyssey* 和 Amazon.com 的两个句子整合到 `X` 矩阵中。我们首先使用以下代码创建一个索引列表：
+为了了解如何处理小批量，让我们将*Odyssey*和 Amazon.com 的两个句子整合到`X`矩阵中。我们首先使用以下代码创建一个索引列表：
 
 ```python
 sentences = [words_o] + [words_a]
@@ -15227,24 +16059,24 @@ tensor([[  43,  392,  244,  139,    6,  194, 1372,    7,
 torch.Size([2, 11, 50])
 ```
 
-然而，我们不能将我们的编码器堆栈 `encoder()` 应用于这个新的 `X_batch` 张量，因为我们是通过矩阵乘法计算自注意力的。操作：
+然而，我们不能将我们的编码器堆栈`encoder()`应用于这个新的`X_batch`张量，因为我们是通过矩阵乘法计算自注意力的。操作：
 
 ```python
 X_batch @ X_batch.T
 ```
 
-会抛出错误。相反，我们必须使用批量矩阵乘法 `bmm(a, b)`，它计算 `a` 和 `b` 中矩阵对的乘积。我们还需要转置第二项的索引轴和嵌入轴：
+会抛出错误。相反，我们必须使用批量矩阵乘法`bmm(a, b)`，它计算`a`和`b`中矩阵对的乘积。我们还需要转置第二项的索引轴和嵌入轴：
 
 ```python
 torch.bmm(X_batch,
           torch.transpose(X_batch, 1, 2))
 ```
 
-各自的矩阵乘积存储在一个批次中，我们可以用 softmax 函数对其进行归一化，并进一步与 `X_batch` 相乘。然后我们会将结果传递给堆栈的其余部分。尽管如此，将编码器完全适配到批量处理留作练习。
+各自的矩阵乘积存储在一个批次中，我们可以用 softmax 函数对其进行归一化，并进一步与`X_batch`相乘。然后我们会将结果传递给堆栈的其余部分。尽管如此，将编码器完全适配到批量处理留作练习。
 
 ## 15.12 PyTorch Transformer 模块
 
-幸运的是，PyTorch 有一组优化的模块来实现可以处理小批量的 transformer。我们现在来描述它们。总体而言，它们使用与前面章节相同的名称，并且对于基本输入，使用相同的参数。我们只需添加 `nn.` 来引用 PyTorch 模块。当然，这些模块有更多的选项。
+幸运的是，PyTorch 有一组优化的模块来实现可以处理小批量的 transformer。我们现在来描述它们。总体而言，它们使用与前面章节相同的名称，并且对于基本输入，使用相同的参数。我们只需添加`nn.`来引用 PyTorch 模块。当然，这些模块有更多的选项。
 
 在小批量中，索引矩阵与最长的句子对齐，因此对于其他句子包含填充标记。我们必须从注意力机制中移除这些标记。我们通过一个掩码矩阵来实现这一点，当我们有一个填充符号时，我们将元素设置为 true。对于我们的两个句子，我们有：
 
@@ -15267,20 +16099,23 @@ multihead_attn = nn.MultiheadAttention(d_model,
                                        batch_first=True)
 ```
 
-这里使用五个头和 GloVe 50 维嵌入。`d_k` 的值遵循第 15.3 节的规则：`d_model // nhead`。我们使用行对应于输入词的常规顺序的小批量，因此需要将 `batch_first` 设置为 `true`。
-
-
+这里使用五个头和 GloVe 50 维嵌入。`d_k`的值遵循第 15.3 节的规则：`d_model // nhead`。我们使用行对应于输入词的常规顺序的小批量，因此需要将`batch_first`设置为`true`。
 
 我们将注意力应用于输入向量，使用：
+
 ```python
 attn_output, attn_weights = multihead_attn(Q, K, V)
 ```
+
 以及一个`key_padding_mask`参数。在自注意力的情况下，`Q`、`K`和`V`是与第 15.2.3 节中相同的张量，这里是`X_batch`。对于我们的两个句子，这将是：
+
 ```python
 attn_output, attn_weights = multihead_attn(
     X_batch, X_batch, X_batch, key_padding_mask=padding_mask)
 ```
+
 `attn_output`包含输出嵌入，默认情况下`attn_weights`在各头之间取平均。`W^Q`、`W^K`、`W^V`和`W^O`矩阵是随机初始化的。我们可以用`state_dict()`方法检查它们：
+
 ```python
 >>> multihead_attn.state_dict()
 OrderedDict(('in_proj_weight',
@@ -15296,12 +16131,15 @@ OrderedDict(('in_proj_weight',
 ### 15.12.2 PyTorch TransformerEncoder 类
 
 PyTorch 有一个优化的类来创建一个功能完整的编码器层，它包含了上一节中的多头注意力，即`nn.TransformerEncoderLayer`：
+
 ```python
 encoder_layer = nn.TransformerEncoderLayer(d_model,
                                            nhead,
                                            batch_first=True)
 ```
+
 以及另一个类来创建*N*个相同层的堆栈，即`nn.TransformerEncoder`：
+
 ```python
 encoder = nn.TransformerEncoder(encoder_layer, num_layers)
 ```
@@ -15309,11 +16147,14 @@ encoder = nn.TransformerEncoder(encoder_layer, num_layers)
 使用这些类，创建编码器的核心只需要两行 Python 代码，因此极其简单。
 
 我们通过以下方式获取单层的输出向量：
+
 ```python
 enc_layer_output = encoder_layer(
     X_batch, src_key_padding_mask=padding_mask)
 ```
+
 并通过以下方式获取完整编码器堆栈的输出：
+
 ```python
 enc_output = encoder(X_batch,
                      src_key_padding_mask=padding_mask)
@@ -15354,12 +16195,16 @@ class Model(nn.Module):
             X, src_key_padding_mask=padding_mask)
         return self.fc(X)
 ```
+
 我们按照第 15.10 节中的相同类创建一个输入和位置嵌入对象。我们用`embedding_table`中的 GloVe 值初始化输入嵌入：
+
 ```python
 embedding = Embedding(vocab_size, d_model, dropout=dropout)
 embedding.input_embedding.weight = nn.Parameter(embedding_table)
 ```
+
 在创建模型时，我们将这个嵌入对象传递给它：
+
 ```python
 model = Model(embedding,
               d_model,
@@ -15383,10 +16228,13 @@ model = Model(embedding,
 使用编码器进行句子分类
 
 要实现这个想法，我们只需要修改上一个类的最后一行：
+
 ```python
 return self.fc(X)
 ```
+
 以及`X`矩阵，以提取批次中句子的第一个输出向量并将其传递给线性层：
+
 ```python
 return self.fc(X[:, 0, :])
 ```
@@ -15404,8 +16252,6 @@ return self.fc(X[:, 0, :])
 # 16. 预训练编码器：BERT 语言模型
 
 Pierre M. Nugues^(1  )(1)Department of Computer Science, Lund University, Lund, Sweden![](img/116925_3_En_16_Figa_HTML.png)
-
-
 
 一幅画描绘了一群人坐在长凳和课桌旁。右边一个人握着一台机器的把手。一位年长者正将一些书放入机器顶部的漏斗中。
 
@@ -15434,21 +16280,26 @@ Pierre M. Nugues^(1  )(1)Department of Computer Science, Lund University, Lund, 
 1.  掩码语言模型（MLM），我们用一个特殊的掩码标记`[MASK]`替换输入样本中的一些标记。我们训练模型预测被遮蔽词的值，如下例所示（仅限一个句子）：
 
     输入：Tell me , O [MASK] , of that ingenious [MASK]
+
     预测：Muse hero
 
-2.  下一句预测（NSP），我们创建可能接续也可能不接续的句子对。每对对应一个输入样本，我们训练模型预测第二个句子是否是第一个句子的后续。以下是两个带有两个类别的示例，其中可能被遮蔽的词以明文写出：
 
-    句子对：(1) Tell me , O Muse , of that ingenious hero (2) Many cities did he visit
-    是否为下一句：True
 
-    句子对：(1) Tell me , O Muse , of that ingenious hero (2) Exiled from home am I ;
-    是否为下一句：False
+## 下一句预测（NSP）
+
+我们创建可能接续也可能不接续的句子对。每对对应一个输入样本，我们训练模型预测第二个句子是否是第一个句子的后续。以下是两个带有两个类别的示例，其中可能被遮蔽的词以明文写出：
+
+- 句子对：(1) Tell me, O Muse, of that ingenious hero (2) Many cities did he visit
+- 是否为下一句：`True`
+
+- 句子对：(1) Tell me, O Muse, of that ingenious hero (2) Exiled from home am I;
+- 是否为下一句：`False`
 
 ## 16.2 创建数据集
 
 Devlin 等人（2019）创建了带有遮蔽词的句子对，以精确匹配这两个任务。作为预训练语料库，BERT 使用了英文维基百科（不包括表格和图表）和 BooksCorpus，总计约 33 亿词。他们将语料库格式化为每行一个句子，文档之间用空行分隔。他们使用 WordPiece 对文本进行分词，参见第 13 章*子词分割*，将词汇表限制为 30,000 个标记。
 
-我们现在将编写一个小程序来实现这些想法。完整的实现可从 Google Research GitHub 仓库获取。^(⁵⁸)
+我们现在将编写一个小程序来实现这些想法。完整的实现可从 Google Research GitHub 仓库获取。⁵⁸
 
 ### 16.2.1 输入序列
 
@@ -15463,11 +16314,11 @@ sentences = [
 
 对于每对标记为*A*和*B*的句子，我们构建两个输入序列：标记列表和段标识符列表。
 
-1.  我们连接两个段*A*和*B*的标记列表。我们插入两个特殊标记来标记它们的边界：在第一个段的开头插入`[CLS]`，在两个段的末尾都插入`[SEP]`。考虑我们的两个句子，并暂不考虑子词分词，这会产生以下标记：
+1. 我们连接两个段*A*和*B*的标记列表。我们插入两个特殊标记来标记它们的边界：在第一个段的开头插入`[CLS]`，在两个段的末尾都插入`[SEP]`。考虑我们的两个句子，并暂不考虑子词分词，这会产生以下标记：
 
-    > [CLS] Tell me , O Muse , of that ingenious hero [SEP] Many cities did he visit [SEP]
+   > `[CLS] Tell me , O Muse , of that ingenious hero [SEP] Many cities did he visit [SEP]`
 
-2.  在段列表中，我们将段*A*中的每个词替换为 0，段*B*中的每个词替换为 1。
+2. 在段列表中，我们将段*A*中的每个词替换为 0，段*B*中的每个词替换为 1。
 
 以下是实现此功能的代码，我们将这些对存储在一个字典列表中。一个字典目前包含三个键：`tokens`（标记列表）、`segment_ids`（段标记列表）和`is_next`（一个布尔值，表示两个段是否接续）：
 
@@ -15515,25 +16366,20 @@ for i in range(len(tokenized_sents) - 1):
 
 BERT 的预训练输入由段对组成。在这些对中，有一半的句子是相互接续的，如我们的例子所示。在另一半中，第二个句子是从另一个文档中随机采样的。在 BERT 的原始实现中，输入长度恰好是 128 或 512 个子词标记。为了创建这些对，完整的算法是：
 
-1.  追加语料库中的连续句子，直到达到或超过这个长度；
-
-2.  将结果随机分成两个段*A*和*B*，使得每个段由非空的句子序列组成；
-
-3.  在一半的对中，第二个段不应该是第一个段的后续。对于这些样本，用另一个文档中的句子替换第二个段；
-
-4.  修剪最长段的前部和尾部的多余标记，以匹配长度限制。
+1. 追加语料库中的连续句子，直到达到或超过这个长度；
+2. 将结果随机分成两个段*A*和*B*，使得每个段由非空的句子序列组成；
+3. 在一半的对中，第二个段不应该是第一个段的后续。对于这些样本，用另一个文档中的句子替换第二个段；
+4. 修剪最长段的前部和尾部的多余标记，以匹配长度限制。
 
 这个算法比我们本章中的例子更复杂。我们将其实现留给读者。
 
-一旦我们有了包含连续和非连续段的数据集，我们就可以训练模型了。下一句预测任务是一个二元分类，其中`is_next`布尔值设置为`True`或`False`。它旨在学习句子之间的关系。为此，我们在编码器顶部添加一个线性层，并使用`'[CLS]'`标记的编码值来预测`is_next`，如第 15.​14 节和图 15.​9 所示。
+一旦我们有了包含连续和非连续段的数据集，我们就可以训练模型了。下一句预测任务是一个二元分类，其中`is_next`布尔值设置为`True`或`False`。它旨在学习句子之间的关系。为此，我们在编码器顶部添加一个线性层，并使用`'[CLS]'`标记的编码值来预测`is_next`，如第 15.14 节和图 15.9 所示。
 
 ### 16.2.3 掩码语言模型
 
-
-
 此 MLM 任务是一个完形填空测试，其中 Devlin 等人（2019）随机选择 15%的单词进行掩码，且每个样本至少有一个被掩码的单词。这也适用于段落对，对于我们这两个句子，由于我们有 15 个词元，这将对应 3 个单词，例如：
 
-> [CLS] Tell me , O [MASK] , of that ingenious [MASK] [SEP] Many [MASK] did he visit [SEP]
+> `[CLS] Tell me , O [MASK] , of that ingenious [MASK] [SEP] Many [MASK] did he visit [SEP]`
 
 下面的程序对句子进行分词，并将 15%的词元替换为`[MASK]`。我们向字典中添加两个键：`masked_pos`，即被掩码单词的位置，以及`masked_tokens`，即它们的值。
 
@@ -15567,17 +16413,17 @@ def mask_tokens(sample,
 
 通过此过程，模型可能在其他应用中过度依赖`[MASK]`词元进行预测。为了消除这种依赖，在完整实现中，从选出的 15%词元中：
 
-*   80%的情况下，程序保持替换为`[MASK]`不变；
-*   10%的情况下，它用随机单词替换掩码；
-*   10%的情况下，它保留原始单词。
+- 80%的情况下，程序保持替换为`[MASK]`不变；
+- 10%的情况下，它用随机单词替换掩码；
+- 10%的情况下，它保留原始单词。
 
 ## 16.3 输入嵌入
 
 一旦我们创建了句子对，我们就将每个词元映射到三个可训练嵌入向量的总和：词元嵌入、段嵌入和词元在句子中的位置嵌入：
 
-*   词汇表中的每个词元（BERT 基础版中有 30,000 个 WordPiece 子词）都与一个特定的嵌入向量相关联；
-*   对于段，我们有两个嵌入向量，分别代表第一句或第二句；
-*   序列中的每个位置索引都与一个学习到的嵌入向量相关联。两个句子的组合长度小于 512，因此有 512 个位置嵌入。请注意，这与第 15.​9 节中编码器的恒定位置编码有所不同。
+- 词汇表中的每个词元（BERT 基础版中有 30,000 个 WordPiece 子词）都与一个特定的嵌入向量相关联；
+- 对于段，我们有两个嵌入向量，分别代表第一句或第二句；
+- 序列中的每个位置索引都与一个学习到的嵌入向量相关联。两个句子的组合长度小于 512，因此有 512 个位置嵌入。请注意，这与第 15.9 节中编码器的恒定位置编码有所不同。
 
 在 BERT 基础版本中，每个嵌入是一个 768 维的向量。
 
@@ -15588,9 +16434,9 @@ def mask_tokens(sample,
 ![](img/116925_3_En_16_Fig1_HTML.png)
 
 > 一个框图表示一组词元输入，经过词元嵌入、位置嵌入和段嵌入后，到达输入嵌入。
->
+
 > 图 16.1
->
+
 > BERT 输入由两个段组成，由`[CLS]`和`[SEP]`符号界定。输入嵌入是三个可训练嵌入的总和：词元、段和位置。每个嵌入是一个![$$d_{\text{model}}$$](img/116925_3_En_16_Chapter_TeX_IEq1.png)维向量，其中在 BERT 中![$$d_{\text{model}} = 768$$](img/116925_3_En_16_Chapter_TeX_IEq2.png)。
 
 我们去掉了标点符号。对于每个词元，BERT 查找三个对应的向量：词元、段和位置，并将它们相加得到输入表示。图 16.1 中的前两个向量是：![$${E}_{\mathtt {CLS}} + {E}_A + {E}_0$$](img/116925_3_En_16_Chapter_TeX_IEq3.png)和![$${E}_{\text{Tell}} + {E}_A + {E}_1$$](img/116925_3_En_16_Chapter_TeX_IEq4.png)。这 13 个单词的最终输入表示是一个大小为![$$13 \times 768$$](img/116925_3_En_16_Chapter_TeX_IEq5.png)的矩阵，每个单词对应一个向量（行）。
@@ -15646,33 +16492,49 @@ embeddings(dataset[0]['token_ids'].unsqueeze(0),
 
 与 BERT 不同，在我们的示例中，序列具有不同的长度。我们用填充符号填充词元和序列标识符以创建输入张量。它们在 PyTorch 填充函数和编码器转换器中的默认顺序是`(sequence, batch, d_model)`。我们更喜欢将批次索引放在前面的常见约定，因此我们使用参数`batch_first=True`来改变顺序。
 
+```python
+def make_batch(dataset, start, BATCH_SIZE=BATCH_SIZE):
+    tok_ids = []
+    seg_ids = []
+    masked_pos = []
+    masked_ids = []
+    y_nsp = []
 
-
-def `make_batch(dataset, start, BATCH_SIZE=BATCH_SIZE)`:
-    `tok_ids` = []
-    `seg_ids` = []
-    `masked_pos` = []
-    `masked_ids` = []
-    `y_nsp` = []
     if len(dataset) < start + BATCH_SIZE:
         end = len(dataset)
     else:
         end = start + BATCH_SIZE
+
     for i in range(start, end):
-        `tok_ids` += [dataset[i]['token_ids']]
-        `masked_pos` += [dataset[i]['masked_pos']]
-        `masked_ids` += [dataset[i]['masked_ids']]
-        `seg_ids` += [dataset[i]['segment_ids']]
-        if dataset[i]['is_next']:
-            `y_nsp` += [1]
-        else:
-            `y_nsp` += [0]
-    `y_nsp` = torch.LongTensor(`y_nsp`)
-    `tok_ids` = torch.nn.utils.rnn.pad_sequence(`tok_ids`,
-                                                batch_first=True)
-    `seg_ids` = torch.nn.utils.rnn.pad_sequence(`seg_ids`,
-                                                batch_first=True)
-    return `tok_ids`, `seg_ids`, `y_nsp`, `masked_pos`, `masked_ids`
+        tok_ids += [dataset[i]['token_ids']]
+        masked_pos += [dataset[i]['masked_pos']]
+```
+
+
+
+`masked_ids` += [dataset[i]['masked_ids']]
+
+`seg_ids` += [dataset[i]['segment_ids']]
+
+if dataset[i]['is_next']:
+
+    `y_nsp` += [1]
+
+else:
+
+    `y_nsp` += [0]
+
+`y_nsp` = torch.LongTensor(`y_nsp`)
+
+`tok_ids` = torch.nn.utils.rnn.pad_sequence(`tok_ids`,
+
+                                            batch_first=True)
+
+`seg_ids` = torch.nn.utils.rnn.pad_sequence(`seg_ids`,
+
+                                            batch_first=True)
+
+return `tok_ids`, `seg_ids`, `y_nsp`, `masked_pos`, `masked_ids`
 
 ## 16.5 BERT 架构
 
@@ -15837,22 +16699,26 @@ Devlin 等人 (2019) 将预训练的 BERT 编码器应用于一系列应用：�
 
 *   第一个任务是二元分类。它使用两个语料库：SST-2 (Socher 等人 2013) 和 CoLA (Warstadt 等人 2018)，其中 SST-2 中的句子被标注为正面或负面情感，而 CoLA 中的句子则标注为语言上是否可接受；
 
-
-
 *   第二项任务使用六个语料库，输入为句子对：`MNLI`（Williams 等人 2018）、`QQP`（Iyer 等人 2017）、`QNLI`（Wang 等人 2018）、`STS-B`（Cer 等人 2017）、`MRPC`（Dolan & Brockett 2005）和 `RTE`（Bentivogli 等人 2009）。`MNLI` 为每对句子标注为蕴含、矛盾或中性；`QQP` 和 `MRPC` 判断两个问题或句子是否等价；`STS-B` 判断两个句子在语义上是否等价，并给出 1 到 5 的评分；`RTE` 判断第二个句子是否是第一个句子的蕴含。最后，在 `QNLI` 语料库中，每对由一个问题和一个句子组成。如果句子包含问题的答案，则该对为正例，否则为负例。
 
 在前两项任务中，我们对单个句子 ![$$(x_1, x_2, ..., x_n)$$](img/116925_3_En_16_Chapter_TeX_IEq7.png) 进行分类；在其余六项任务中，我们对句子对 ![$$(x_1, x_2, \ldots , x_n)$$](img/116925_3_En_16_Chapter_TeX_IEq8.png) 和 ![$$(x^{\prime }_1, x^{\prime }_2, \ldots , x^{\prime }_p)$$](img/116925_3_En_16_Chapter_TeX_IEq9.png) 进行分类。Devlin 等人（2019）以类似于第 16.2 节的方式表示这种输入。他们在序列开头添加了一个 `[CLS]` 标记：
+
 ```
 (\mathtt{[CLS]}, x_1, x_2, \ldots, x_n)
 ```
+
 对于句子对，他们还在中间插入了一个 `[SEP]` 标记：
+
 ```
 (\mathtt{[CLS]}, x_1, x_2, \ldots, x_n, \mathtt{[SEP]}, x^{\prime}_1, x^{\prime}_2, \ldots, x^{\prime}_p).
 ```
+
 分类器由预训练的编码器模型组成，他们在编码器输出的 `[CLS]` 标记（即图 16.3 中的 ![$${\mathbf {h}}_0$$](img/116925_3_En_16_Chapter_TeX_IEq10.png)）之上添加了一个额外的线性层 `W`。预测概率向量由下式给出：
+
 ```
 \hat{\mathbf{y}} = \text{softmax}({\mathbf{h}}_0 W^\intercal).
 ```
+
 对于每个语料库，他们通过调整最后一层权重 `W` 或包括 `W` 在内的整个编码器的参数来微调分类器。这项微调任务所需的语料库远小于预训练任务，并且速度快得多。
 
 ![](img/116925_3_En_16_Fig3_HTML.png)
@@ -15866,14 +16732,19 @@ Devlin 等人 (2019) 将预训练的 BERT 编码器应用于一系列应用：�
 ### 16.8.2 序列标注
 
 在第 15.​13 节中，我们使用编码器来标注序列。我们可以用 BERT 替换它，因为它们的结构几乎相同。主要区别在于，我们使用通过掩码语言模型和下一句预测预训练的权重，而不是随机初始化。作为输入，我们有一个词序列：
+
 ```
 (\mathtt{[CLS]}, x_1, x_2, ..., x_n)
 ```
+
 BERT 将其编码为一个维度为 ![$$d_{\text{model}}$$](img/116925_3_En_16_Chapter_TeX_IEq11.png) 的向量序列：
+
 ```
 ({\mathbf{h}}_0, {\mathbf{h}}_1, {\mathbf{h}}_2, ..., {\mathbf{h}}_n).
 ```
+
 我们应用一个可训练的线性层 `W` 将其分类为标签序列，例如词性或第 14.​10 节描述的 BIO 命名实体标签，如 `B-PER`、`I-PER`、`B-LOC`、`I-LOC` 等。参见图 16.4 左图：
+
 ```
 \hat{\mathbf{y}}_i = \text{softmax}({\mathbf{h}}_i W^\intercal).
 ```
@@ -15888,19 +16759,19 @@ BERT 将其编码为一个维度为 ![$$d_{\text{model}}$$](img/116925_3_En_16_C
 
 ### 16.8.3 问答
 
+
+
 最后，Devlin 等人（2019）将 BERT 应用于问答任务，更具体地说是应用于斯坦福问答数据集 `SQuAD` 1.1 和 2.0（Rajpurkar 等人 2016, 2018）。`SQuAD` 由来自维基百科的问题和段落对作为输入，Rajpurkar 等人（2016）将问答定义为在输入段落中检索以文本跨度形式存在的答案。
 
-例如，从维基百科上关于 *降水* 的文章引言段落开始：
+例如，从维基百科上关于*降水*的文章引言段落开始：
 
 > 在气象学中，降水是大气水蒸气在重力作用下下落的任何凝结产物。降水的主要形式包括毛毛雨、雨、雨夹雪、雪、霰和冰雹……降水形成于较小的水滴通过与云中其他雨滴或冰晶碰撞而合并。分散地点的短暂、强烈的降雨被称为“阵雨”。
 
 Rajpurkar 等人（2016）提出了三个问题，其答案在文本中以下划线标出：
 
-1.  *是什么导致降水下落？* **重力**；
-2.  *除了毛毛雨、雨、雪、雨夹雪和冰雹，另一种主要的降水形式是什么？* **霰**；
-3.  *水滴在哪里与冰晶碰撞形成降水？* **在云中**。
-
-
+1. *是什么导致降水下落？* **重力**；
+2. *除了毛毛雨、雨、雪、雨夹雪和冰雹，另一种主要的降水形式是什么？* **霰**；
+3. *水滴在哪里与冰晶碰撞形成降水？* **在云中**。
 
 在 SQuAD 1.1 中，10 万个问题在其关联段落中总有答案。SQuAD 2.0 则不同，作者在其中增加了 5 万个无法回答的问题。为了微调 BERT，Devlin 等人（2019）将问题-段落对格式化为如下序列预测：
 
@@ -15948,9 +16819,8 @@ Devlin 等人（2019）报告的 SQuAD F1 分数在他们发表论文时超越�
 
 Transformer 速度太慢，无法检查有时回答问题所需的数百万份文档。这就是为什么我们必须将回答过程分为两个步骤：使用快速算法检索候选段落的短列表，然后在这些段落中识别答案。我们将这种组合称为检索器-阅读器模型：
 
-1.  给定一个问题，段落检索器选择集合中可能包含答案的段落并对其进行排序。排序算法使用第 9.​5.​3 节中的向量空间技术或第 11 章 *稠密向量表示* 中的稠密向量来表示段落；例如，我们可以使用 `Sentence-BERT` (`SBERT`) (Reimers and Gurevych 2019) 来创建句子或段落嵌入；然后段落检索器使用余弦相似度计算问题和段落之间的相似度。同样，我们可以为此使用 `Lucene` 或向量数据库；
-
-2.  使用上一步的候选短列表，阅读器应用分类器来决定答案是否在段落中，如果在，则使用 Transformer 进行识别。
+1. 给定一个问题，段落检索器选择集合中可能包含答案的段落并对其进行排序。排序算法使用第 9.​5.​3 节中的向量空间技术或第 11 章*稠密向量表示*中的稠密向量来表示段落；例如，我们可以使用 `Sentence-BERT` (`SBERT`) (Reimers and Gurevych 2019) 来创建句子或段落嵌入；然后段落检索器使用余弦相似度计算问题和段落之间的相似度。同样，我们可以为此使用 `Lucene` 或向量数据库；
+2. 使用上一步的候选短列表，阅读器应用分类器来决定答案是否在段落中，如果在，则使用 Transformer 进行识别。
 
 ## 16.9 使用预训练模型
 
@@ -15958,19 +16828,9 @@ Transformer 速度太慢，无法检查有时回答问题所需的数百万份�
 
 要微调模型，我们需要三个组件：
 
-1.
-
-
-
-例如，BERT 这样的模型是在一个大型未标注语料库上进行预训练的。微调步骤要么直接复用它（此时参数被称为冻结的），要么对其现有参数进行优化；
-
-2.  2.
-
-    与模型预训练时使用的分词器相匹配的子词分词器；
-
-3.  3.
-
-    将`[CLS]`输出向量映射到类别数量的分类头。这个分类头将从头开始训练。
+1. 例如，BERT 这样的模型是在一个大型未标注语料库上进行预训练的。微调步骤要么直接复用它（此时参数被称为冻结的），要么对其现有参数进行优化；
+2. 与模型预训练时使用的分词器相匹配的子词分词器；
+3. 将 `[CLS]` 输出向量映射到类别数量的分类头。这个分类头将从头开始训练。
 
 Transformer 模型非常庞大。在本例中，我们将使用一个更精简的 BERT 版本，称为 DistilBERT（Sanh 等人 2019）。DistilBERT 比基于 BERT 的 uncased 版本少了 40%的参数，但在 GLUE 基准测试上仍能达到 BERT 性能的 95%。这使得在没有图形处理单元（GPU）的个人电脑上进行实验成为可能。
 
@@ -16005,7 +16865,7 @@ DatasetDict({
 })
 ```
 
-表明该数据集由两个标注集（分为训练集和测试集）以及一个名为`unsupervised`的未标注集组成。
+表明该数据集由两个标注集（分为训练集和测试集）以及一个名为 `unsupervised` 的未标注集组成。
 
 我们使用以下语句分配训练集和测试集：
 
@@ -16047,14 +16907,14 @@ git clone https://huggingface.co/distilbert-base-uncased
 tokens = tokenizer(train_set['text'][0])
 ```
 
-其中`tokens`有两个键：
+其中 `tokens` 有两个键：
 
 ```python
 >>> tokens.keys()
 dict_keys(['input_ids', 'attention_mask'])
 ```
 
-`input_ids`是词元索引，`attention_mask`是有效词元。请记住，在一个批次中，我们必须将序列填充到相同长度以创建一个张量。我们在`attention_mask`中用 0 标记填充的词元。这里只有一个句子，所有词元都是有效的。
+`input_ids` 是词元索引，`attention_mask` 是有效词元。请记住，在一个批次中，我们必须将序列填充到相同长度以创建一个张量。我们在 `attention_mask` 中用 0 标记填充的词元。这里只有一个句子，所有词元都是有效的。
 
 ```python
 {'input_ids': [101, 1045, 12524, 1045, 2572,..., 102],
@@ -16091,7 +16951,7 @@ classics = [
 [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]]}
 ```
 
-我们对数据集进行分词，为了加快处理速度，我们使用`Dataset.map`函数。我们将最大长度设置为 128 以节省内存：
+我们对数据集进行分词，为了加快处理速度，我们使用 `Dataset.map` 函数。我们将最大长度设置为 128 以节省内存：
 
 ```python
 imdb_tokenized = imdb.map(lambda x: tokenizer(x['text'],
@@ -16115,7 +16975,9 @@ model = (AutoModelForSequenceClassification
          .to('cpu'))
 ```
 
-打印模型时，我们看到它的结构从嵌入层开始，然后是包含六个块的 Transformer（此处省略文本），最后是包含两个线性层`pre_classifier`和`classifier`的分类头：
+打印模型时，我们看到它的结构从嵌入层开始，然后是包含六个块的 Transformer（此处省略文本），最后是包含两个线性层 `pre_classifier` 和 `classifier` 的分类头。
+
+
 
 ```
 DistilBertForSequenceClassification(
@@ -16133,6 +16995,7 @@ DistilBertForSequenceClassification(
   (pre_classifier): Linear(in_features=768, out_features=768, bias=True)
   (classifier): Linear(in_features=768, out_features=2, bias=True)
   (dropout): Dropout(p=0.2, inplace=False)
+```
 ```
 
 ### 16.12.2 训练参数
@@ -16176,9 +17039,7 @@ def compute_accuracy(eval_output):
     return {'accuracy': np.mean(predictions == labels_ids)}
 ```
 
-
-
-此函数必须兼容 Hugging Face 的 `EvalPrediction` 格式，并返回一个包含指标值的字典。
+此函数必须兼容 Hugging Face 的`EvalPrediction`格式，并返回一个包含指标值的字典。
 
 ### 16.12.4 预测
 
@@ -16205,7 +17066,7 @@ classifier = pipeline('text-classification',
 
 训练模型时，默认情况下我们会拟合所有参数。实际上，Transformer 的不同层学习不同类型的模式，从非常通用的语义关系到应用就绪的特性，其中较低层更抽象，较高层更应用导向。因此，如果较低层在足够大的预训练语料库上训练过，它们可以原样重用。
 
-即使 `DistilBERT` 按照今天的标准相对较小，它也已经有相当多的参数。我们用这个函数来计数：
+即使`DistilBERT`按照今天的标准相对较小，它也已经有相当多的参数。我们用这个函数来计数：
 
 ```python
 def count_parameters(model):
@@ -16249,7 +17110,7 @@ for param in model.classifier.parameters():
 {'total': 66955010, 'trainable': 592130}
 ```
 
-重新加载原始预训练模型并按描述冻结参数后，我们创建一个新的 `Trainer` 并微调分类层。然而，经过两个 epoch 后，这种更简单的设置产生的准确率远低于原始设置：在测试集上约为 77.87%，而训练所有参数时为 87.83%。
+重新加载原始预训练模型并按描述冻结参数后，我们创建一个新的`Trainer`并微调分类层。然而，经过两个 epoch 后，这种更简单的设置产生的准确率远低于原始设置：在测试集上约为 77.87%，而训练所有参数时为 87.83%。
 
 ## 16.13 延伸阅读
 
@@ -16257,24 +17118,34 @@ BERT 是 Transformer 最早的成功成果之一。它展示了大型语言模�
 
 Devlin 等人（[2019]，第 5.2 节）表明，编码器的性能与模型大小相关：越大越好。这引发了 Transformer 模型（包括所有架构）向巨型化发展的竞赛，现在已达到万亿参数（Ren 等人 [2023]）。然而，拟合如此天文数字的参数并非没有代价。Strubell 等人（[2019]）强调了 NLP 模型在多大程度上依赖于密集使用耗电的计算平台，并且它们带来了相当大的能源成本。
 
-在本章中，我们使用 Hugging Face 应用程序编程接口微调并应用了一个文本分类模型。Tunstall 等人（[2022]）更详细地描述了该接口及其应用示例。除了 IMDB 和 `DistilBERT`，Hugging Face 仓库还托管了大量数据集、预训练模型和即用型类，用于实现我们在此描述的任务，包括序列标注和问答。由于其大量的开源工具，Hugging Face 已成为大型语言模型领域的热门资源。
+在本章中，我们使用 Hugging Face 应用程序编程接口微调并应用了一个文本分类模型。Tunstall 等人（[2022]）更详细地描述了该接口及其应用示例。除了 IMDB 和`DistilBERT`，Hugging Face 仓库还托管了大量数据集、预训练模型和即用型类，用于实现我们在此描述的任务，包括序列标注和问答。由于其大量的开源工具，Hugging Face 已成为大型语言模型领域的热门资源。
 
 脚注
+
 1
+
 2
+
 3
+
 4
+
 5
 
 © 作者，根据 Springer Nature Switzerland AG 2024 的独家许可
+
 P. M. Nugues
+
 Python 自然语言处理
+
 认知技术
+
 [`doi.org/10.1007/978-3-031-57549-5_17`](https://doi.org/10.1007/978-3-031-57549-5_17)
 
 # 17. 序列到序列架构：编码器-解码器和解码器
 
 Pierre M. Nugues^1 (1)
+
 计算机科学系，隆德大学，隆德，瑞典
 
 Vaswani 等人（[2017]）设计了 Transformer 架构，用于将输入序列转换为输出序列，更具体地说，用于机器翻译。事实上，自然语言处理诞生于机器翻译。面对二战后来自俄罗斯的竞争，美国政府决定资助大规模翻译计划，以便快速获取用俄语撰写的文件。机器翻译已经远远超出了这个目标，现在是网络上最受欢迎的工具之一。
@@ -16290,11 +17161,10 @@ Vaswani 等人（[2017]）设计了 Transformer 架构，用于将输入序列�
 **表 17.1** 瑞士联邦牛奶运输法的平行文本
 
 | 德语 | 法语 | 意大利语 |
+
 | --- | --- | --- |
+
 | Art. 35 Milchtransport | Art. 35 Transport du lait | Art. 35 Trasporto del latte |
-
-
-
 
 | 1. 牛奶应以温和且符合卫生标准的方式运输至加工厂。运输车辆必须始终保持清洁。不得与牛奶一同运输任何可能影响牛奶质量的动物或非乳制品相关物品。 | 1. Le lait doit être transporté jusqu’à l’entreprise de transformation avec ménagement et conformément aux normes d’hygiène. Le véhicule de transport doit être toujours propre. Il ne doit transporter avec le lait aucun animal ou objet susceptible d’en altérer la qualité. | 1\. Il latte va trasportato verso l’azienda di trasformazione in modo accurato e igienico. Il veicolo adibito al trasporto va mantenuto pulito. Con il latte non possono essere trasportati animali e oggetti estranei, che potrebbero pregiudicarne la qualità. |
 
@@ -16316,7 +17186,7 @@ Gale 和 Church (1993) 描述了一种简单有效的方法，其基于以下思
 
 他们的方法从目标文本和源文本中生成句子对，为它们分配一个分数（该分数对应于对齐对之间的字符长度差异），并使用动态规划来找到句子的最大似然对齐。
 
-源语言中的句子表示为 `s_i, 1 <= i <= I`，目标语言中的句子表示为 `t_i, 1 <= i <= J`。`D(i, j)` 是句子 `s_1, s_2, ..., s_i` 和 `t_1, t_2, ..., t_j` 之间的最小距离，`d(source_1, target_1; source_2, target_2)` 是句子之间的距离函数。该算法通过插入、删除、替换、扩展、收缩或合并，识别出六种可能的对齐情况。它们由以下公式表示：
+源语言中的句子表示为`s_i, 1 <= i <= I`，目标语言中的句子表示为`t_i, 1 <= i <= J`。`D(i, j)`是句子`s_1, s_2, ..., s_i`和`t_1, t_2, ..., t_j`之间的最小距离，`d(source_1, target_1; source_2, target_2)`是句子之间的距离函数。该算法通过插入、删除、替换、扩展、收缩或合并，识别出六种可能的对齐情况。它们由以下公式表示：
 
 ```
 D(i,j) = min(
@@ -16329,13 +17199,15 @@ D(i,j) = min(
 )
 ```
 
-距离函数定义为 `- log P(alignment | delta)`，其中
+距离函数定义为`- log P(alignment | delta)`，其中
 
 ```
 delta = (l_2 - l_1 * c) / sqrt(l_1 * s²)
 ```
 
-`l_1` 和 `l_2` 是所考虑句子的长度，`c` 是目标语言 `L_1` 每个字符对应的源语言 `L_2` 的平均字符数，`s²` 是其方差。Gale 和 Church (1993) 发现，对于法语-英语对，`c` 的值为 1.06，对于德语-英语对为 1.1。这意味着法语和德语文本比其英语对应文本更长：法语长 6%，德语长 10%。他们发现德语-英语的 `s² = 7.3`，法语-英语的 `s² = 5.6`。
+
+
+`l_1`和`l_2`是所考虑句子的长度，`c`是目标语言`L_1`每个字符对应的源语言`L_2`的平均字符数，`s²`是其方差。Gale 和 Church (1993) 发现，对于法语-英语对，`c`的值为 1.06，对于德语-英语对为 1.1。这意味着法语和德语文本比其英语对应文本更长：法语长 6%，德语长 10%。他们发现德语-英语的`s² = 7.3`，法语-英语的`s² = 5.6`。
 
 利用贝叶斯定理，我们可以推导出一个新的距离函数：
 
@@ -16343,7 +17215,7 @@ delta = (l_2 - l_1 * c) / sqrt(l_1 * s²)
 - log P(delta | alignment) - log P(alignment)
 ```
 
-Gale 和 Church (1993) 使用以下数值估算了他们六种可能对齐的概率 `P(alignment)`：替换 1–1：0.89，删除和替换 0–1 或 1–0：0.0099，扩展和收缩 2–1 或 1–2：0.089，合并 2–2：0.011。他们将 `P(delta | alignment)` 重写为 `2(1 - P(|delta|))`，这可以从统计表中计算得出。详见 Gale 和 Church 的原始文章。
+Gale 和 Church (1993) 使用以下数值估算了他们六种可能对齐的概率`P(alignment)`：替换 1–1：0.89，删除和替换 0–1 或 1–0：0.0099，扩展和收缩 2–1 或 1–2：0.089，合并 2–2：0.011。他们将`P(delta | alignment)`重写为`2(1 - P(|delta|))`，这可以从统计表中计算得出。详见 Gale 和 Church 的原始文章。
 
 单词和短语的对齐使用类似的技术，但更为复杂。图 17.1 和 17.2 展示了 Brown 等人 (1993) 的对齐示例。
 
@@ -16352,9 +17224,6 @@ Gale 和 Church (1993) 使用以下数值估算了他们六种可能对齐的概
 **图 17.1** 对齐。引自 Brown 等人 (1993)
 
 ![](img/116925_3_En_17_Fig2_HTML.png)
-
-
-
 
 一幅插图展示了将一行文本翻译成另一种语言的过程。该行文本为“穷人没有任何钱”。每个单词的翻译形式在底部标出。
 
@@ -16394,12 +17263,12 @@ Gale 和 Church (1993) 使用以下数值估算了他们六种可能对齐的概
 
 ### 17.4.1 掩码注意力
 
-
-
 正如我们之前提到的，Vaswani 等人（2017）首次将编码器-解码器 Transformer 应用于翻译任务。在图 17.4 中，输入和输出对应于源语言和目标语言对。移位后的输出仅仅是目标序列加上一个起始符号`<s>`，用于初始化解码过程：
 
 $$
+
 \displaystyle \begin{aligned} \displaystyle \begin{array}{cccccccccrcccccccc} &amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;\mathbf{Output:}&amp;\mathtt{B}&amp;\mathtt{o}&amp;\mathtt{n}&amp;\mathtt{j}&amp;\mathtt{o}&amp;\mathtt{u}&amp;\mathtt{r}&amp;\mathtt{\textless /s\textgreater }\\ &amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;\uparrow&amp;\uparrow&amp;\uparrow&amp;\uparrow&amp;\uparrow&amp;\uparrow&amp;\uparrow&amp;\uparrow\\ \mathbf{Input:} &amp;\mathtt{\textless s\textgreater }&amp;\mathtt{H}&amp;\mathtt{e}&amp;\mathtt{l}&amp;\mathtt{l}&amp;\mathtt{o}&amp;\mathtt{\textless /s\textgreater }&amp;~&amp;\mathbf{Shifted\ output:}&amp;\mathtt{\textless s\textgreater }&amp;\mathtt{B} &amp;\mathtt{o}&amp;\mathtt{n}&amp;\mathtt{j}&amp;\mathtt{o}&amp;\mathtt{u}&amp;\mathtt{r}\\ \end{array} \end{aligned}
+
 $$
 
 在翻译一个序列时，源序列是预先已知的，而目标序列则是一次解码一个符号（可以是词、子词或字符）。这与我们训练模型时的数据集格式不符，因为正如我们之前描述的，注意力函数可以完全访问源序列和目标序列对。为了在预测时获得相同的信息，在解码序列的第*i*个位置，解码器堆栈应该只关注它之前的符号。
@@ -16407,7 +17276,9 @@ $$
 因此，Vaswani 等人（2017）修改了注意力层，并添加了一个掩码来指示需要关注的位置。实际上，我们向$QK^\intercal$添加一个严格上三角矩阵$U_{-\infty}$，该矩阵填充了$-\infty$值，这样 softmax 函数就会将超过*i*的注意力权重设置为 0：
 
 $$
+
 \text{MaskedAttention}(Q, K, V, U_{-\infty}) = \text{softmax}\left (\frac{QK^\intercal}{\sqrt{d_k}} + U_{-\infty}\right ) V.
+
 $$
 
 让我们修改第 15.​2.​5 节中的`attention()`函数，以包含这个$U_{-\infty}$矩阵。我们首先使用以下函数创建一个掩码，其大小参数对应于序列长度：
@@ -16455,7 +17326,9 @@ def attention_masked(Q, K, V, U):
 在神经机器翻译的早期，Bahdanau 等人（2015）表明，编码器-解码器架构受益于解码器关注编码序列的所有位置。这正是图 17.4 中解码器第二个注意力层的目的，它接收记忆（即输入的编码值）作为输入，并与解码器第一个注意力的结果相结合。在此操作中，记忆提供键和值，$K_{\text{enc}}$和$V_{\text{enc}}$，而解码器提供查询，$Q_{\text{dec}}$：
 
 $$
+
 \text{softmax}\left (\frac{Q_{\text{dec}}K_{\text{enc}}^\intercal}{\sqrt{d_k}}\right )V_{\text{enc}}.
+
 $$
 
 该操作不再是自注意力，而是交叉注意力，因为它涉及源序列和目标序列。
@@ -16466,12 +17339,13 @@ $$
 
 *   一个包含*p*个词元的目标输入序列，例如$(\mathtt {\textless s\textgreater }, B, o, n, j, o, u, r)$，产生一个大小为$p \times d_{\text{model}}$的矩阵。这也是掩码注意力层之后$Q_{\text{enc}}$的大小。
 
-
-
 暂不考虑交叉注意力层输入端的三个线性函数，我们有：
+
 $$\displaystyle \begin{aligned} \text{CrossAttention}(Q, M) = \text{softmax}\left (\frac{Q_{\text{dec}}M^\intercal}{\sqrt{d_{\text{model}}}}\right )M. \end{aligned}$$
 
-乘积 $$Q_{\text{dec}} M^\intercal $$ 的尺寸为 $$p \times n$$，softmax 函数不改变其尺寸，将其与 `M` 相乘后，我们得到 $$p \times d_{\text{model}}$$。这证实了解码器目标输入序列的长度（图 17.4 右下角）与 transformer 输出序列的长度（图右上角）是相同的：`p` 个 token。
+
+
+乘积 `Q_{\text{dec}} M^\intercal` 的尺寸为 `p \times n`，softmax 函数不改变其尺寸，将其与 `M` 相乘后，我们得到 `p \times d_{\text{model}}`。这证实了解码器目标输入序列的长度（图 17.4 右下角）与 transformer 输出序列的长度（图右上角）是相同的：`p` 个 token。
 
 除了交叉注意力创建的连接外，transformer 还在输入、输出和解码器的最后一个线性层之间共享嵌入矩阵。
 
@@ -16483,7 +17357,7 @@ Vaswani 等人（2017）分别在 3600 万和 450 万对英法、英德句子对
 
 Papineni 等人指出，重复单词的序列，例如冠词，即使没有意义也可能获得高分。因此，他们修改了最初的算法，为每个单词设置了一个最大计数。这个最大计数是从人工翻译中计算得出的。
 
-BLEU 将逐词比较扩展到 *n*-gram，使用机器翻译的 *n*-gram 与人工翻译匹配的计数，除以机器翻译句子中的 *n*-gram 总数。
+BLEU 将逐词比较扩展到 `n`-gram，使用机器翻译的 `n`-gram 与人工翻译匹配的计数，除以机器翻译句子中的 `n`-gram 总数。
 
 当他们发表论文时，Vaswani 等人（2017）报告了法英对 41 分和德英对 26.4 分的 BLEU 分数。这优于当时的最新技术水平。
 
@@ -16496,12 +17370,15 @@ BLEU 将逐词比较扩展到 *n*-gram，使用机器翻译的 *n*-gram 与人�
 ### 17.5.1 PyTorch `TransformerDecoder` 类
 
 解码器的编程方案与编码器相同。我们首先使用 `TransformerDecoderLayer()` 创建一个解码器层：
+
 ```python
 decoder_layer = nn.TransformerDecoderLayer(d_model,
                                           nhead,
                                           batch_first=True)
 ```
+
 然后使用 `nn.TransformerDecoder` 创建一个由 `N` 个相同层组成的解码器堆栈：
+
 ```python
 decoder = nn.TransformerDecoder(decoder_layer, num_layers)
 ```
@@ -16519,25 +17396,33 @@ dec_output = decoder(target,
 ### 17.5.2 PyTorch `Transformer` 类
 
 `nn.Transformer` 类比单独的解码器更容易使用。语句
+
 ```python
 transformer = nn.Transformer(batch_first=True)
 ```
+
 创建一个具有默认参数的 transformer，这些参数与 Vaswani 等人基础模型中的相同：
 
 *   `d_model` = 512;
+
 *   `nhead` = 8
+
 *   `num_encoder_layers` 和 `num_decoder_layers` 设置为 6;
+
 *   `dim_feedforward` = 2048.
 
 参见他们论文中的表 3。
 
 在 `nn.Transformer` 类内部，`__init__()` 方法创建一个编码器和一个解码器。其 `forward()` 方法将它们应用于源、目标和目标掩码：
+
 ```python
 trans_output = transformer(source,
                            target,
                            tgt_mask=U)
 ```
+
 其中编码器对源进行编码并返回一个记忆，解码器解码这个记忆和目标。我们通过以下方式访问编码器和解码器对象：
+
 ```python
 >>> transformer.encoder
 TransformerEncoder(
@@ -16546,7 +17431,9 @@ TransformerEncoder(
       (self_attn): MultiheadAttention(
       ...
 ```
+
 和
+
 ```python
 >>> transformer.decoder
 TransformerDecoder(
@@ -16557,6 +17444,7 @@ TransformerDecoder(
 ```
 
 transformer 具有与单独的编码器或解码器相同的填充掩码参数。此外，`nn.Transformer` 有一个静态方法来创建上三角掩码，我们在前面的章节中将其表示为 `U`：
+
 ```python
 nn.Transformer.generate_square_subsequent_mask(size)
 ```
@@ -16571,19 +17459,22 @@ Tatoeba 双语语料库^(⁶⁵) 由句子对组成，每个句子前都有一�
 
 > What are you doing? Qu’est-ce que vous faites ? CC-BY 2.0 (France) Attribution: tatoeba.org #16492 (CK) & #4306545 (gillux)
 
-
-
 我们读取句子：
+
 ```python
 with open(data_path, 'r', encoding='utf-8') as f:
     lines = f.read().strip().split('\n')
 ```
+
 然后我们统计它们的数量：
+
 ```python
 >>> len(lines)
 229803
 ```
+
 这已经是一个相当大的数字了，我们将其限制为 50,000 对。我们创建两个列表，分别包含少于 100 个字符的源语言和目标语言句子：
+
 ```python
 max_len = 100
 num_samples = 50000
@@ -16602,19 +17493,25 @@ def create_pairs(lines, max_len, num_samples, shuffle=True):
 
 tgt_seqs, src_seqs = create_pairs(lines, max_len, num_samples)
 ```
+
 法语将是源语言，英语是目标语言。我们有：
+
 ```python
 >>> src_seqs[5]
 'Je suis sans argent.'
 >>> tgt_seqs[5]
 "I haven't got any money."
 ```
+
 现在我们可以按照 80/20 的比例将数据集划分为训练集和验证集。我们计算训练/验证集的索引：
+
 ```python
 TRAIN_PERCENTAGE = 0.8
 train_val = int(TRAIN_PERCENTAGE * num_samples)
 ```
+
 然后创建数据集：
+
 ```python
 train_src_seqs = src_seqs[:train_val]
 train_tgt_seqs = tgt_seqs[:train_val]
@@ -16629,6 +17526,7 @@ val_tgt_seqs = tgt_seqs[train_val:]
 到目前为止，我们的数据由字符字符串组成。我们现在将它们转换为索引列表。这是一个我们已经做过几次的过程。语言对将共享与 Vaswani 等人（2017）相同的词汇表。
 
 我们首先从源语言和目标语言训练集中收集字符，并提取字符集：
+
 ```python
 src_chars = set(''.join(train_src_seqs))
 tgt_chars = set(''.join(train_tgt_seqs))
@@ -16636,17 +17534,23 @@ charset = sorted(
     list(set.union(src_chars,
                    tgt_chars)))
 ```
+
 我们为填充和未知符号以及序列的开始和结束保留四个特殊标记：
+
 ```python
 special_tokens = ['<pad>', '<unk>', '<s>', '</s>']
 ```
+
 我们将它们添加到字符集中，并构建索引到标记和标记到索引的字典：
+
 ```python
 charset = special_tokens + charset
 idx2token = dict(enumerate(charset))
 token2idx = {char: idx for idx, char in idx2token.items()}
 ```
+
 我们现在有：
+
 ```python
 >>> idx2token
 {0: '<pad>', 1: '<unk>', 2: '<s>', 3: '</s>', 4: ' ', 5: '!', 6: '"', 7: '$', ...}
@@ -16655,6 +17559,7 @@ token2idx = {char: idx for idx, char in idx2token.items()}
 总共 110 个符号。
 
 我们现在有了将字符字符串列表转换为索引张量列表的数据结构：
+
 ```python
 def seqs2tensors(seqs, token2idx):
     tensors = []
@@ -16665,7 +17570,9 @@ def seqs2tensors(seqs, token2idx):
                      seq))])  # <unk> -> 1
     return tensors
 ```
+
 以及反向转换：
+
 ```python
 def tensors2seqs(tensors, idx2token):
     seqs = []
@@ -16676,12 +17583,16 @@ def tensors2seqs(tensors, idx2token):
                 tensor))]
     return seqs
 ```
+
 我们有：
+
 ```python
 >>> train_tgt_seqs[:2]
 ["I've always been very proud of you.", "I'm aware of the consequences."]
 ```
+
 以及
+
 ```python
 >>> seqs2tensors(train_tgt_seqs[:2], token2idx)
 [tensor([ 2, 36,  9, 75, 58,  4, 54, ...,  3]), tensor([ 2, 36,  9, 66,  4, 54, 76, ...,  3])]
@@ -16696,6 +17607,7 @@ def tensors2seqs(tensors, idx2token):
 *   在`__forward__()`方法中，我们嵌入源序列和目标序列；我们使用内置的 Transformer 方法创建目标自回归掩码；并将它们传递给 Transformer。我们还传递填充掩码。
 
 我们使用与`nn.Transformer()`类相同的默认值。大部分代码行是参数初始化：
+
 ```python
 class Translator(nn.Module):
     def __init__(self,
@@ -16739,11 +17651,13 @@ class Translator(nn.Module):
             tgt_key_padding_mask=tgt_padding)
         return self.fc(x)
 ```
+
 使用这个类，我们创建一个翻译器对象：
-```python
-translator = Translator(vocab_size=len(idx2token))
-```
+
+
+
 我们现在可以将我们的 Transformer 应用于输入并检查其输出。我们首先分别格式化源语言和目标语言字符：我们选择一个包含 32 个样本的小批量，将两个字符字符串列表转换为两个张量列表，并填充它们以获得张量：
+
 ```python
 src_batch = pad_sequence(seqs2tensors(
     train_src_seqs[:32], token2idx),
@@ -16756,11 +17670,14 @@ tgt_batch = pad_sequence(seqs2tensors(
 我们现在有两个张量，分别代表源语言和目标语言。
 
 我们创建填充掩码，以便从注意力中移除填充符号：
+
 ```python
 src_padding_mask = (src_batch == 0)
 tgt_padding_mask = (tgt_batch == 0).float()
 ```
+
 最后，我们将翻译器对象应用于小批量：
+
 ```python
 >>> translator.eval()
 >>> translator(src_batch, tgt_batch,
@@ -16771,6 +17688,7 @@ torch.Size([32, 64, 110])
 结果是，我们有 32 个样本，每个样本长度为 64 个字符（这是我们这里小批量的最大长度），以及 110 个字符的 logits（我们字符集的大小）。
 
 我们甚至可以通过取最后一个轴上的最大值来提取预测，并使用以下方式将它们映射到字符：
+
 ```python
 >>> tensors2seqs(
         torch.argmax(
@@ -16787,8 +17705,6 @@ torch.Size([32, 64, 110])
 这当然是无意义的，因为矩阵仍然具有随机值。
 
 ### 17.5.6 配置模型和训练过程
-
-
 
 在没有昂贵 GPU 的情况下训练模型可能需要大量时间。这里我们将使用较小的参数，这样在我们有限的实验中就不需要如此庞大的配置。我们将`d_model`设为 512，`d_ff`设为 512，层数设为 3。由于我们将使用`<s>`和`</s>`符号进行填充，因此序列的最大长度增加了 2：
 
@@ -16973,11 +17889,11 @@ for epoch in range(EPOCHS):
 
 ### 17.5.9 解码句子
 
-
-
 既然我们已经训练好了一个模型，就可以进行序列翻译了。我们首先将源字符嵌入并编码到记忆中。然后，从`<s>`开始，我们嵌入当前目标字符，并利用记忆进行解码。我们通过一个线性层对最后一个编码向量进行处理来预测下一个字符，并选择概率最高的字符。由于解码器是自回归的，我们通过将前一个输入与最后一个输出拼接来形成下一个输入。
 
 我们重复此操作，始终为最后一个字符选择最高概率。这是一种贪心解码，类似于 Rush (2018)提出的方法。当我们遇到序列结束符`</s>`，或者如 Vaswani 等人 (2017)所述，当输出比输入长超过 50 个字符时，我们终止解码。
+
+
 
 ```python
 def greedy_decode(model, src_seq, max_len):
@@ -17037,25 +17953,22 @@ def translate(model, src_sentence):
 
 我们编写的程序仅仅是一个起点，我们可以通过一些修改来提升其性能。最好的方法是遵循 Vaswani 等人 (2017)以及 Rush (2018)在*The Annotated Transformer*笔记本中的教学实现。^(⁶⁷) 我们在此概述几个选项：
 
-1.  首先，我们可以增加训练数据量。例如，机器翻译研讨会的数据集（如 WMT 2014）很容易获取，并且是该领域最受欢迎的数据集之一。它们也在论文中用作基准；^(⁶⁸)
+1. 首先，我们可以增加训练数据量。例如，机器翻译研讨会的数据集（如 WMT 2014）很容易获取，并且是该领域最受欢迎的数据集之一。它们也在论文中用作基准；^(⁶⁸)
+2. 然后，我们应该用子词替换字符序列。我们可以使用 BPE 算法对文本进行分词，参见第 13 章*子词分段*以及 SentencePiece 程序。^(⁶⁹) Vaswani 等人对英法对使用了 32,000 个子词；
+3. Vaswani 等人的优化器使用了可变学习率，他们从非常低的值开始，在所谓的预热阶段学习率随步数线性增加，然后随步数减少；
+4. Vaswani 等人还通过平滑输出符号（字符或子词）获得了改进。当我们计算经典的交叉熵时，我们用单位向量（独热编码）对真实值进行编码。相反，对于给定的预测，平滑会缩小真实单位向量`e_i`，并将剩余的概率质量分配给其他符号`e_{j \neq i}`。新的真实分布是：
 
-2.  然后，我们应该用子词替换字符序列。我们可以使用 BPE 算法对文本进行分词，参见第 13 章*子词分段*以及 SentencePiece 程序。^(⁶⁹) Vaswani 等人对英法对使用了 32,000 个子词；
+$$(1 - \epsilon) {\mathbf{e}}_i + \frac{\epsilon}{N_{\text{subwords}} -1}\sum_{j= 1, j \neq i}^{N_{\text{subwords}}} {\mathbf{e}}_j$$
 
-3.  Vaswani 等人的优化器使用了可变学习率，他们从非常低的值开始，在所谓的预热阶段学习率随步数线性增加，然后随步数减少；
+其中`\epsilon = 0.1`。我们使用第 6.​1.​4 节的 KL 散度来衡量真实分布与预测分布之间的损失。我们可以使用 PyTorch 的`nn.KLDivLoss()`来实现它。我们也可以将`nn.CrossEntropyLoss()`类的`label_smoothing`参数设置为 0.1；
 
-4.  Vaswani 等人还通过平滑输出符号（字符或子词）获得了改进。当我们计算经典的交叉熵时，我们用单位向量（独热编码）对真实值进行编码。相反，对于给定的预测，平滑会缩小真实单位向量`e_i`，并将剩余的概率质量分配给其他符号`e_{j \neq i}`。新的真实分布是：
+5. 在我们的实现中，我们使用了贪心解码。Vaswani 等人 (2017)则使用了束搜索，他们解码四个并发序列。在每个解码步骤，对于四个序列中的每一个`(<s>, x_1^b, x_2^b, \ldots, x_i^b)`（其中*b*从一到四），束搜索考虑四个得分最高的下一个标记`x_{i+1}^b`。总共，我们有 16 个候选序列。该算法计算每个候选序列的概率：
 
-    $$(1 - \epsilon) {\mathbf{e}}_i + \frac{\epsilon}{N_{\text{subwords}} -1}\sum_{j= 1, j \neq i}^{N_{\text{subwords}}} {\mathbf{e}}_j$$
+$$P(x_{i + 1}^b|\mathtt{\textless s\textgreater }, x_1^b, x_2^b, \ldots, x_i^b) \prod_{j=1}^{i} P(x_{j}^b|\mathtt{\textless s\textgreater }, x_1^b, x_2^b, \ldots, x_{j-1}^b)$$
 
-    其中`\epsilon = 0.1`。我们使用第 6.​1.​4 节的 KL 散度来衡量真实分布与预测分布之间的损失。我们可以使用 PyTorch 的`nn.KLDivLoss()`来实现它。我们也可以将`nn.CrossEntropyLoss()`类的`label_smoothing`参数设置为 0.1；
+对 16 个序列进行排序，并继续处理最好的四个。
 
-5.  在我们的实现中，我们使用了贪心解码。Vaswani 等人 (2017)则使用了束搜索，他们解码四个并发序列。在每个解码步骤，对于四个序列中的每一个`(<s>, x_1^b, x_2^b, \ldots, x_i^b)`（其中*b*从一到四），束搜索考虑四个得分最高的下一个标记`x_{i+1}^b`。总共，我们有 16 个候选序列。该算法计算每个候选序列的概率：
-
-    $$P(x_{i + 1}^b|\mathtt{\textless s\textgreater }, x_1^b, x_2^b, \ldots, x_i^b) \prod_{j=1}^{i} P(x_{j}^b|\mathtt{\textless s\textgreater }, x_1^b, x_2^b, \ldots, x_{j-1}^b)$$
-
-    对 16 个序列进行排序，并继续处理最好的四个。
-
-6.  所有这些将需要比普通笔记本电脑可用的计算能力更多的资源。GPU 可以提供显著的加速。PyTorch 文档提供了关于如何将程序适配到 GPU 计算的教程。^(⁷⁰)
+6. 所有这些将需要比普通笔记本电脑可用的计算能力更多的资源。GPU 可以提供显著的加速。PyTorch 文档提供了关于如何将程序适配到 GPU 计算的教程。^(⁷⁰)
 
 ## 17.6 解码器
 
@@ -17067,8 +17980,6 @@ def translate(model, src_sentence):
 
 带有后层归一化（左）和预归一化（右）的 Transformer 解码器
 
-
-
 其背后的原理是，如果编码器能够构建输入的语义表示，那么解码器也能做到，因为它具有几乎相同的结构。那么，为什么不直接将输入提供给编码器，然后让它以自回归的方式预测输出呢？Radford 等人（2018）将此表述为最大化每个预测的乘积：
 
 $$\displaystyle \begin{aligned} \prod_{i = 1}^N P(x_i|x_1, x_2, \ldots, x_{i-1}). \end{aligned}$$
@@ -17076,11 +17987,13 @@ $$\displaystyle \begin{aligned} \prod_{i = 1}^N P(x_i|x_1, x_2, \ldots, x_{i-1})
 例如，Radford 等人（2019）提出使用如下序列来训练模型：
 
 `answer the question, document, question, answer`
+
 `translate to french, english text, french text`
 
 以回答问题和翻译句子。在这两项任务中，我们都通过指定我们期望解码器做什么来辅助它：回答问题或翻译成法语。其余数据与第 16.​8.​3 节 BERT 应用或第 17.4 节翻译中的数据类似。然后，给定如下任务：
 
 `answer the question, document, question`
+
 `translate to french, english text`
 
 编码器将自回归地生成答案或法语文本。
@@ -17095,29 +18008,29 @@ $$\displaystyle \begin{aligned} P(\text{output}|\text{input}, \text{task}). \end
 
 最近的解码器架构，如 Touvron 等人（2023a）所实现的，具有一些特殊之处。
 
-1.  首先，归一化是在传递给注意力和前馈子层之前应用的（见图 17.7，右侧部分）：
+1. 首先，归一化是在传递给注意力和前馈子层之前应用的（见图 17.7，右侧部分）：
 
-    $$\displaystyle \begin{aligned} X' = X + \text{MultiheadAttention}(\text{Norm}(X))). \end{aligned}$$
+$$\displaystyle \begin{aligned} X' = X + \text{MultiheadAttention}(\text{Norm}(X))). \end{aligned}$$
 
-    在第 15.​4 节中，我们是在之后应用归一化的。
+在第 15.​4 节中，我们是在之后应用归一化的。
 
-2.  其次，`Norm`函数是嵌入向量的单位归一化，按嵌入维度缩放，$\sqrt {d_{\text{model}}} \frac {{\mathbf {x}}_i}{||{\mathbf {x}}_i||}$（Zhang 和 Sennrich 2019）：
+2. 其次，`Norm`函数是嵌入向量的单位归一化，按嵌入维度缩放，$\sqrt {d_{\text{model}}} \frac {{\mathbf {x}}_i}{||{\mathbf {x}}_i||}$（Zhang 和 Sennrich 2019）：
 
-    $$\displaystyle \begin{aligned} \begin{array}{ccl} \text{RMSNorm}(x_{i,1}, x_{i,2}, \ldots, x_{i,d_{\text{model}}}) &=& \sqrt{\frac{d_{\text{model}}}{\sum_{j=1}^{d_{\text{model}}} x_{i,j}²}} \cdot (x_{i,1}, x_{i,2}, \ldots, x_{i, d_{\text{model}}}),\\ &=&\frac{\sqrt{d_{\text{model}}}}{||{\mathbf{x}}_i||} \cdot {\mathbf{x}}_i.\\ \end{array} \end{aligned}$$
+$$\displaystyle \begin{aligned} \begin{array}{ccl} \text{RMSNorm}(x_{i,1}, x_{i,2}, \ldots, x_{i,d_{\text{model}}}) &=& \sqrt{\frac{d_{\text{model}}}{\sum_{j=1}^{d_{\text{model}}} x_{i,j}²}} \cdot (x_{i,1}, x_{i,2}, \ldots, x_{i, d_{\text{model}}}),\\ &=&\frac{\sqrt{d_{\text{model}}}}{||{\mathbf{x}}_i||} \cdot {\mathbf{x}}_i.\\ \end{array} \end{aligned}$$
 
-    这种归一化比第 15.​4 节中的更快，因为输入只是被重新缩放。
+这种归一化比第 15.​4 节中的更快，因为输入只是被重新缩放。
 
-3.  所有的 ReLU 激活函数，$\max (0, x)$，都被 SwiGLU 函数（Shazeer 2020）所取代。该函数使用定义为的 Swish 函数：
+3. 所有的 ReLU 激活函数，$\max (0, x)$，都被 SwiGLU 函数（Shazeer 2020）所取代。该函数使用定义为的 Swish 函数：
 
-    $$\displaystyle \begin{aligned} \text{Swish}_\beta (x) = x\sigma(\beta x), \end{aligned}$$
+$$\displaystyle \begin{aligned} \text{Swish}_\beta (x) = x\sigma(\beta x), \end{aligned}$$
 
-    其中$\sigma$是逻辑函数。该激活函数将 Swish 应用于输入的线性变换，$\mathbf {x}W + \mathbf {b}$，并与另一个线性变换，$\mathbf {x}V +\mathbf { c}$，计算 Hadamard 积：
+其中$\sigma$是逻辑函数。该激活函数将 Swish 应用于输入的线性变换，$\mathbf {x}W + \mathbf {b}$，并与另一个线性变换，$\mathbf {x}V +\mathbf { c}$，计算 Hadamard 积：
 
-    $$\displaystyle \begin{aligned} \text{Swish}_\beta (\mathbf{x}W + \mathbf{b}) \odot (\mathbf{x}V +\mathbf{ c}). \end{aligned}$$
+$$\displaystyle \begin{aligned} \text{Swish}_\beta (\mathbf{x}W + \mathbf{b}) \odot (\mathbf{x}V +\mathbf{ c}). \end{aligned}$$
 
-    ReLU 将所有负数设置为零，并且是非线性的。SwiGLU 是连续的，不会将小的负值归零。Shazeer（2020）表明，使用后者函数，transformer 在 GLUE 基准测试上获得了更好的结果。
+ReLU 将所有负数设置为零，并且是非线性的。SwiGLU 是连续的，不会将小的负值归零。Shazeer（2020）表明，使用后者函数，transformer 在 GLUE 基准测试上获得了更好的结果。
 
-4.  Touvron 等人（2023a）用旋转位置嵌入（RoPE）（Su 等人 2024）取代了绝对位置编码。使用带状矩阵，我们通过对初始位置编码中的坐标对应用旋转来获得它们。这种技术使注意力机制能够告知两个 token 它们的相对位置。
+4. Touvron 等人（2023a）用旋转位置嵌入（RoPE）（Su 等人 2024）取代了绝对位置编码。使用带状矩阵，我们通过对初始位置编码中的坐标对应用旋转来获得它们。这种技术使注意力机制能够告知两个 token 它们的相对位置。
 
 除了这些特性之外，编码器还包含大量技术细节，累积起来会产生重大差异。我们参考 Touvron 等人（2023a）、Touvron 等人（2023b）和 Jiang 等人（2023）了解一些最新的细节。
 
@@ -17128,8 +18041,6 @@ $$\displaystyle \begin{aligned} P(\text{output}|\text{input}, \text{task}). \end
 到目前为止，我们还没有指定编码器的架构参数及其数量。作为一般原则，编码器的大小必须与文本信息的数量相匹配。当前的模型，如 Llama，具有 32 到 80 层编码层，$d_{\text{model}}$值范围从 4096 到 8192，32 到 64 个注意力头，模型参数数量从 70 亿到 700 亿不等。一旦模型创建完成，拟合其参数的预训练过程就遵循监督自回归语言模型的过程，并根据前面的 token 预测下一个 token。
 
 一旦我们有了预训练模型，我们必须将其调整以适应我们希望它完成的不同任务。第一种可能性是在一组示例上对其进行微调，正如我们在 BERT（第 16.​8 节）中看到的那样。微调数据集由提示及其补全对组成。给定一对作为输入，模型使用监督自回归技术进行微调，就像在预训练步骤中一样。调整模型参数，使其预测正确的补全。关于公共指令对数据集，Longpre 等人（2023）描述了包含超过 1500 万个示例的 Flan 集合。该数据集是多语言的，作者将任务分为 1800 个不同的类别，如翻译、总结或解释。
-
-
 
 解码器模型是自回归的。这意味着，无论输入是什么，它们都会开始生成一个序列，如第 10.​8 节所述。一个令人惊讶的特性是，它们通常仅凭预训练参数就能输出合理的答案。除了微调之外，第二种技术就是利用这种被称为零样本学习的特性。这可以通过提供一个示例（单样本学习）或几个示例（少样本学习）来补充，以在称为提示工程的过程中进一步引导答案。对于所有这些设置，指令、示例和提示都作为输入给出，模型生成一个答案。Brown 等人（2020）给出了翻译的示例，我们在图 17.8 中进行了复现。![](img/116925_3_En_17_Fig8_HTML.png)
 
@@ -17147,8 +18058,6 @@ $$\displaystyle \begin{aligned} P(\text{output}|\text{input}, \text{task}). \end
 
 幸运的是，许多模型的作者现在会发布他们的参数以及训练程序。这激发了该领域令人难以置信的活动和创造力，因为任何人都可以重用这些模型（有时是在意想不到的应用中），微调参数，优化其表示，甚至找到以更低的成本从头开始重新创建它们的方法。新的模型和基准测试任务以惊人的速度出现，在这样一个快速发展的领域，很难写出一个确定的结论。未来尚未书写，我们能做的最好的事情，以避免过时，就是参与其中并努力塑造它。
 
-
-
 脚注 1234567891011
 
 # 索引
@@ -17156,756 +18065,1402 @@ $$\displaystyle \begin{aligned} P(\text{output}|\text{input}, \text{task}). \end
 ## A
 
 Abadi, M. 208
+
 Abeillé, A. 334, 335
+
 激活函数 199
+
 Adam 186
+
 形容词 326
+
 副词 326
+
 Aelius Donatus 325
+
 对齐 474
+
 Allauzen, C. 83
+
 语素变体 342
+
 歧义 4, 345
+
 美国信息交换标准代码 (ASCII) 85
+
 标注语料库 48
+
 标注方案 85
+
 Antworth, E.L. 346, 347
+
 近似字符串匹配 77
+
 `Ars grammatica` 325
+
 注意力 426
+
 属性 150
+
 属性域 150
+
 助动词 326
 
 ## B
 
 回退 267
+
 反向传播 201
+
 Baeza-Yates, R. 244, 251
+
 词袋模型 246
+
 Bahdanau, D. 480
+
 Ba, J. 186
+
 Ba, J.L. 435
+
 英国国家语料库 277, 278
+
 基线 382, 383
+
 基本多语言平面 88
+
 批量梯度下降 170
+
 Baudot, É. 86
+
 BDLex 338
+
 Beesley, K.R. 348, 353
+
 Beltrami, E. 287
+
 Bentivogli, L. 461
+
 Bentley, J. 242
+
 Benzécri, F. 294
+
 Benzécri, J.-P. 294, 322
+
 Berkson, J. 180, 192
+
 圣经研究 50
+
 来自 Transformer 的双向编码器表示 (BERT) 449
+
 二元语法 254
+
 双语评估替补 (BLEU) 482
+
 二元交叉熵 183
+
 BIOES 方案 414
+
 BIO 方案 413
+
 Bird, S. 8
+
 Björkelund, A. 353
+
+
+
+# B
+
 Bohbot, H. 339
+
 Bojanowski, P. 322
+
 玻尔兹曼分布 221
+
 Boscovich, R.J. 165
+
 Bourne, S.R. 242
+
 牛耕式转行书写法 229
+
 分支因子 272
+
 Brants, T. 267, 270
+
 Breiman, L. 158
+
 Brill 标注器 415
+
 Brill, E. 422, 423
+
 Brin, S. 248
+
 广播 127
+
 Brockett, C. 461
+
 Brown, P.F. 473, 476
+
 Brown, T. 498
+
 Buchholz, S. 414, 415
+
 Buckley, C. 248
+
 Bullinaria, J.A. 299
+
 Busa, R. 82, 83
+
 字节顺序标记 94
+
 字节对编码 (BPE) 357, 379
 
-## C
+# C
 
 Calmès, M. de 338
+
 Calzolari, N. 329, 330
+
 加拿大议会辩论记录 473
+
 Candito, M. 334
+
 Car, D. 461
+
 CART 158
+
 分类交叉熵 220
+
 Cauchy, A. 168
+
 CBOW 304
+
 链式法则 256
+
 字符类 63
+
 字符范围 63
+
 Charniak, E. 382
+
 Chen, S.F. 283
+
 Chollet, F. 208, 275
+
 Chrupała, G. 353
+
 组块标注方案 414
+
 组块分析 409
+
 Church, K.W. 50, 51, 253, 276, 475
+
 Clément, L. 334, 335
+
 封闭类 326
+
 封闭词汇表 259
+
 闭包算子 60
+
 完形填空测试 305, 450
+
 代码 141
+
 搭配 276
+
 Common Crawl 82
+
 组合 342
+
 复合 342
+
 连接形态学 341
+
 语料库索引 49, 74, 82
+
 条件随机场 417
+
 混淆矩阵 385
+
 连词 326
+
 CoNLL 格式 333
+
 CoNLL 读取器 334
+
 Cooper, D. 75
+
 系动词 328
+
 语料库 47
-语料库 47
+
 语料库平衡 48
+
 对应分析 294
+
 Crampon, A. 50
+
 交叉注意力 480
+
 交叉熵 148, 271
+
 交叉困惑度 149
+
 交叉验证 158, 258
+
 Crystal, D. 48
 
-## D
+# D
 
 决策树 149
+
 解码器 425, 473, 495
+
 装饰器 38
+
 Deerwester, S. 293, 294
+
 Déjean, H. 355
+
 de la Briandais, R. 339
+
 de Marneffe, M.-C. 49, 334
+
 De Meulder, F. 415, 416
+
 派生 342
+
 Dermatas, E. 329
+
 限定词 326
+
 确定性自动机 54
+
 开发集 158, 258
+
 Devlin, J. 446, 449, 451, 453, 455, 460, 461, 463, 464, 469
+
 词典 339
+
 降维 286
+
 Dionysius Thrax 325, 353
+
 折扣 263
+
 双及物 328
+
 DocBook 104
+
 文档字符串 41
+
 文档分类 249
+
 文档索引 243
+
 文档排序 248
+
 文档检索 243
+
 文档类型定义 (DTD) 103
+
 Dolan, W.B. 461
+
 Dozat, T. 186
+
 丢弃法 405
+
 Ducrot, O. 353
+
 Dumais, S.T. 293
+
 Dunning, T. 278, 283
 
-## E
+# E
 
 Eckart, C. 287
+
 编辑操作 77
+
 Elman, J.L. 398
+
 嵌入 395
+
 编码器 425
+
 编码器-解码器 473, 476
+
 编码 85
+
 英语网络树库 (EWT) 334, 391
+
 熵 141, 142
+
 熵率 271
+
 训练周期 170
+
 转义字符 61
+
 Estoup, J.-B. 83
+
 欧洲语言资源协会 (ELRA) 48
+
 欧洲议会会议记录 473
+
 分类系统评估 193
+
 期望最大化 371
+
 可扩展超文本标记语言 (XHTML) 104
+
 可扩展标记语言 (XML) 86
 
-## F
+# F
 
 Faiss 252
+
 误报率 195
+
 Fano, R. 299
+
 Fano, R.M. 276
+
 特征 326
+
 特征向量 176
+
 前馈神经网络 197
+
 Ferrucci, D.A. 3
+
 有限状态自动机 52
+
 有限状态转换器 349
+
 Flaubert, G. 142, 143, 149
+
 `F`-值 195
+
 Frank, E. 160
+
 FranText 82
+
 Franz, A. 270
+
 Fredholm, I. 172
+
 Friedl, J.E.F. 83
+
 Friedman, J.H. 159
+
 FST 组合 352
+
 FST 求逆 352
+
 FST 操作 352
+
 函数式编程 43
 
-## G
+# G
 
 Gage, P. 355, 357, 363
+
 Gale, W.A. 475
+
 Galton, F. 196
+
 通用语言理解评估 (GLUE) 460
+
 生成器 32
+
 创世纪 48
+
 Gerdemann, D. 83, 353
+
 GloVe 300, 395, 427
+
 黄金标准 49
+
 Goodfellow, I. 196, 228
+
 Good, I.J. 263
+
 Goodman, J. 283
+
 Good–Turing 估计 263, 264
+
 Google 248
+
 谷歌翻译 3
+
 约翰福音 50
+
 Goyvaerts, J. 83
+
 GPT-2 362, 363
+
 梯度上升 182
+
 梯度提升 159
+
 梯度下降 167
+
 语法检查器 2
+
 语法特征 326, 327
+
 语法语素 340
+
 Grefenstette, G. 237, 238
+
 Grep 83
+
 组标注 411
+
 组标注方案 414
+
 Grus, J. 196
+
 Guilbaud, A. 339
+
 Guillaume, B. 385
+
 Guo, P. 9
+
 Gurevych, I. 465
+
 Guthrie, R. 421
 
-## H
+# H
 
 哈达玛积 127
+
 Hall, M. 160
+
 Hanks, P. 276
+
 调和平均数 195
+
 哈希技巧 317
+
 Hastie, T. 196
+
 Hazel, P. 83
+
 Heafield, K. 283
+
 海维赛德函数 178
+
 He, K. 435
+
 Hinton, G. 186
+
 Hochreiter, S. 406
+
 Hoerl, A.E. 172
+
 Hopcroft, J.E. 54, 56, 59, 83
+
 Hornby, A.S. 337
+
 Ho, T.K. 159
+
 Huang, J. 270
+
 霍夫曼编码 145, 148
-霍夫曼编码 144
+
 霍夫曼树 144
+
 Hugging Face 377, 447
+
 圣歇尔的于格 50
+
 Hugo, V. 148
+
 超平面 176
 
-## I
+# I
 
 IBM Watson 3
+
 ID3 152, 159
+
 Ide, N. 329, 330
+
 Imbs, P. 82
+
 IMDB 语料库 249
+
 索引 251
+
 决策树归纳 152
+
 屈折变化 342
+
 信息检索 2, 243, 251
+
 信息论 141
+
 交互式语音应答 3
+
 标注者间一致性 49
+
 Unicode 国际组件 (ICU) 99
+
 网络爬虫 243
+
 不及物 328
+
 逆文档频率 248
+
 倒排索引 244
+
 IOB 方案 411, 414
+
 IPython 45
+
 ISO-8859-1 87
+
 ISO-8859-15 87
+
 迭代器 32
+
 Iyer, S. 100, 461
 
-## J
+# J
 
 Järvinen, T. 381
+
 雅可比矩阵 204
+
 James, G. 196, 228
+
 Jelinek, F. 254, 266
+
 危险边缘 3
+
 Jiang, A.Q. 497
+
 Johnson, J. 252
+
 Jordan, C. 287
+
 Jurafsky, D. 283
 
-## K
+# K
 
 Kaeding, F.W. 83
+
 Kaplan, R.M. 352
+
 Karpathy, A. 379
+
 Karttunen, L. 347, 348, 353
+
 Katz 回退 268
+
 Katz, S.M. 264, 267, 268
+
 Kay, M. 352
+
 KenLM 283
+
 Keras 208, 228
+
 Kernighan, M.D. 78
+
 詹姆斯国王版本 50
+
 Kingma, D.P. 186
+
 Kiraz, G.A. 353
+
 Kiss, T. 238
+
 Klang, M. 318
+
 Kleene, S.C. 83
+
 克林闭包 60
+
 Kneser–Ney 平滑 269
+
 Knuth, D.E. 103
+
 Kokkinakis, G.K. 329
+
 Kong, Q. 46
+
 Kornai, A. 353
+
 Koskenniemi, K. 347
+
 Kubrick, S. 1
+
 Kudo, T. 355, 369, 376, 379, 423
+
 Kullback-Leibler 散度 148
+
 Kullback, S. 148
 
-## L
+# L
 
 Lafferty, J. 417
+
 Lallot, J. 353
+
 Lambda 表达式 43
+
 Lample, G. 420, 421
+
 语言检测 313
+
 语言模型 253
+
 黑色石头 229
+
 拉普拉斯法则 261
+
 Laplace, P.-S. 261
+
 潜在语义索引 294
+
 拉丁 1 字符集 87
+
 拉丁 9 字符集 87
+
 惰性匹配 62
+
 学习率 169
+
 最小绝对偏差 (LAD) 165
+
 最小二乘法 164
+
 留一交叉验证 159
+
 Leavitt, J.R.R. 248
+
 Le Cun, Y. 203
+
 Legendre, A.-M. 164
+
 Leibler, R.A. 148
+
 词元 344
+
 词元化 344
+
 字母树 339
+
 Levithan, S. 83
+
 Levy, J.P. 299
+
 Lewis, D.D. 249
+
 词汇语素 340
+
 词典 337
+
 似然比 278
+
 线性分类 173
+
 线性插值 266
+
 线性回归 161, 163
+
 线性可分性 176
+
 语言数据联盟 (LDC) 48, 82
+
 系动词 328
+
 Lin, T. 447
+
 Llama 497
+
 区域设置 95
+
 逻辑曲线 180
+
 逻辑损失 183
+
 逻辑回归 161, 178, 180, 235, 388
+
 对数几率 181, 215
+
 对数似然 182
+
 对数似然比 281
+
 对数损失 183
+
 对数求和指数技巧 215
+
 最长匹配 61
+
 长短期记忆 (LSTM) 406
+
 Lonpre, S. 498
+
 前瞻 76
+
 后顾 76
+
 损失函数 164, 165
+
 路德圣经 50
+
 Lutz, M. 46
 
-## M
+# M
 
 Maas, A.L. 249, 465
+
 机器学习 141, 161, 197
+
 机器学习库 156
+
 机器学习技术 150
+
 机器翻译 3
+
 宏平均 195
+
 Manning, C.D. 159, 244, 251, 283
+
 Marcus, M. 236, 238, 411, 423
+
 标记语言 48, 103
+
 Martin, J.H. 283
+
 Matsumoto, Y. 423
+
 Matthes, E. 46
+
 Mauldin, M.L. 248
+
 最大似然估计 (MLE) 256
+
 McCallum, A. 417, 418, 423
+
 McKinney, W. 102, 109
+
 McMahon, J.G. 4
+
 记忆函数 38
+
 记忆化 38
+
 Mercer, R.L. 50, 51, 253, 266, 277
+
 Merialdo, B. 382
+
 字符类中的元字符 63
+
 Mikheev, A. 238
+
 Mikolov, T. 304, 306, 310–313, 322
+
 小批量 170
+
 最小编辑距离 80
+
 Mistral 497
+
 模型 5
+
 情态动词 326
+
 Mohri, M. 83, 353
+
 动量 186
+
 Monachini, M. 329, 330
+
 语气 328
+
 Moore, E.H. 172
+
 Morfin, M. 294
+
 语素变体 342
+
 语素 340
+
 形态学 325
+
 摩尔斯电码 144
+
 多项式分类 178
+
 多项式逻辑回归 192
+
 Murphy, K.P. 196, 228
+
 互信息 276, 280, 299
 
-## N
+# N
 
 Adam 186
+
 Nakajima, K. 355, 364
+
 命名实体识别 409
+
 自然语言工具包 (NLTK) 8, 251, 283
+
 否定字符类 63
+
 负对数似然 (NLL) 183, 258, 370
+
 神经网络 178, 197
+
 Ney, H. 269
+
 `n`-元语法 254
+
 一九八四 148, 149, 239, 243, 256, 258, 260, 264
+
 Nivre, J. 236
+
 非确定性自动机 54
+
 非打印位置 65
+
 非打印符号 65
+
 规范化形式兼容性分解 (NFKD) 91
+
 Norvig, P. 79, 283
+
 非线性可分 176
+
 巴黎圣母院 148
+
 名词 326
+
 名词组块 409
+
 名词短语 409
+
 零假设 277
+
 NumPy 111
 
-## O
+# O
 
 Office Open XML 103
+
 Oliphant, T.E. 139
+
 独热编码 155
+
 在线学习 170
+
 开放类 326
+
 OpenNLP 235
+
 开放词汇表 259
+
 观点挖掘 249
+
 优化器 185
+
 张量的阶 122
+
 Orwell, G. 148, 239, 243, 256
+
 词汇表外 (OOV) 词 259
+
 过度生成 351
 
-## P
+# P
 
 Pérennou, G. 338
+
 Page, L. 248
+
 PageRank 248
+
 Palmer, H.E. 276
+
 Palomar, M. 334
+
 Pandas 102
+
 Papineni, K. 482
+
 平行语料库 473
+
 词类 325
+
 词性 325
+
 Paszke, A. 208
+
 Pedregosa, F. 156, 160, 228, 388
+
 Pennington, J. 300, 304, 322, 395, 427
+
 宾夕法尼亚树库 236, 238
+
 感知机 178
+
 Pereira, F. 417
+
 Perl 兼容正则表达式 (PCRE) 60, 83
+
 困惑度 149, 272
+
 Petrov, S. 329, 330
+
 Petruszewycz, M. 83
+
 正互信息 299
+
 词性标注 381
+
 使用分类器的词性标注 385
+
 词性标注集 329
+
 倒排列表 243
+
 幂集 373
+
 精确率 194
+
 预定义字符类 64
+
 介词 326
+
 主成分分析 (PCA) 292
+
 Procter, P. 337
+
 代词 326
+
 伪逆矩阵 172
+
 PyCharm 45
+
 Python 9
+
 Python 反向引用 70
+
 Python 字典 23
+
 Python 列表 17
+
 Python 匹配对象 73
+
 Python 模式匹配 67
+
 Python 模式替换 70
+
 Python 集合 22
+
 Python 字符串 11
+
 Python 元组 21
+
 PyTorch 111, 208
 
-## Q
+# Q
 
 Qian, N. 186
+
 语言模型质量 270
+
 Quemada, B. 82
+
 问答 3
+
 Quinlan, J.R. 150–152, 154
+
 Quora 问题对 (QQP) 100
 
-## R
+# R
 
 R 160, 228
+
 Radford, A. 362, 495
+
 Rajpurkar, P. 463
+
 Ramshaw, L.A. 411, 423
+
 随机森林 159
+
 Raschka, S. 228
+
 Ratnaparkhi, A. 238, 239, 422
+
 原始字符串 71
+
 Ray, E.T. 110
+
 召回率 194
+
 修正线性单元 (reLU) 199
+
 循环神经网络 (RNN) 397
+
 正则表达式 59
-正则表达式 59
+
 正则化 171
+
 Reimers, N. 465
+
 Ren, X. 472
+
 重复元字符 60
+
 检索器-阅读器模型 465
+
 路透社语料库 249
+
 Reynar, J.C. 235, 238, 239
+
 Ribeiro-Neto, B. 244, 251
+
 Richardson, J. 355
+
 Ritchie, G.D. 353
+
 RMSprop 186
+
 Roche, E. 59, 83, 353, 422
+
 Rosenblatt, F. 178
+
 旋转位置嵌入 497
+
 Rouse, M.A. 83
+
 Rouse, R.H. 83
+
 Ruder, S. 196, 228
+
 Rush, A. 447, 489, 494
 
-## S
+# S
 
 萨朗波 142, 143, 148, 149
+
 Salton, G. 246–248
+
 Sanh, V. 466
+
 Saporta, G. 196
+
 Schütze, H. 159, 283
+
 Schabes, Y. 59, 83, 353, 422
+
 Schaeffer, J.-M. 353
+
 Scherer, M. 97, 98, 109
+
 Schmidhuber, J. 406
+
 Schuster, M. 355, 364
+
 Scikit-learn 8, 156, 160, 228
+
 网络抓取 106
+
 搜索编辑 82
+
 分段 229
+
 自注意力 425, 426
+
 Sennrich, R. 355, 357, 497
+
 句子检测 236
+
 SentencePiece 377, 379
+
 句子概率 260
+
 句子分段 236
+
 情感分析 249
+
 序列标注 381
+
 Shannon, C.E. 141
+
 Shao, Y. 251, 421
+
 Shazeer, N. 497
+
 Sigmoid 180
+
 Silveira, N. 334, 391
+
 Simone, R. 341
+
 Sinclair, J. 82
+
 奇异值分解 286
+
 Skipgram 304
+
 切片 14
+
 Smith, F.J. 4
+
 平滑 261
+
 Socher, R. 461
+
 Softmax 函数 221
+
 源语言 474
+
 Spärck-Jones, K. 248
+
 SpaCy 8, 251
+
 垃圾邮件检测 249
+
 稀疏数据 261
+
 语音转录 2
+
 拼写检查器 2
+
 Sproat, R. 353
+
 SQuAD 3, 463
+
 步长 169
+
+
+
 Stevens, E. 139, 228
+
 随机梯度下降 170
+
 Strubell, E. 472
+
 Strunk, J. 238
+
 Suits, D.B. 155
+
 Su, J. 497
+
 误差平方和 164
+
 监督分类 150
+
 监督机器学习 150
+
 Sutton, C. 418, 423
+
 SwiGLU 497
+
 瑞士联邦法律 474
+
 SYSTRAN 3
+
 圣女贞德修女 50
 
 ## T
 
 Tapanainen, P. 237, 238
+
 目标语言 474
+
 Taylor, W.L. 305, 450
+
 模板形态学 341
+
 时态 328
+
 张量 122
+
 Tensorflow 208
+
 测试集 158, 176, 258
+
 TeX 103
+
 文本分类 249
+
 文本编码倡议 (TEI) 104, 338
+
 文本生成 272
+
 文本分段 229
+
 `tf–idf` 246–248
+
 Thompson, K. 83
+
 Tjong Kim Sang, E.F. 413–416
+
 标记 229
+
 分词 229, 231
+
 Touvron, H. 496, 497
+
 训练集 151, 158, 176, 258
+
 Transformer 379, 425
+
 Transformer 解码器 495
+
 及物 328
+
 字典树 339
+
 三元语法 254
+
 `t`-分数 277, 281
+
 Tunstall, L. 472
+
 双层模型 347
+
 类型 239
 
 ## U
 
 Unicode 87, 109
+
 Unicode 字符数据库 91
+
 Unicode 字符属性 91
+
 Unicode 排序算法 97
+
 Unicode 转换格式 94
+
 一元语法 254
+
 一元分词器 369
+
 通用字符集 88
+
 通用依赖关系 49, 334
+
 通用词性标注集 (UPOS) 329
+
 UTF-16 94
+
 UTF-8 94
 
 ## V
 
 验证集 158, 258
+
 Van Noord, G. 83, 353
+
 Van Rossum, G. 10
+
 Vaswani, A. 379, 425, 429, 431, 438, 446, 473, 477–479, 481, 482, 485, 494
+
 向量空间模型 246
+
 Veenstra, J. 413
+
 动词 326
+
 动词组块 409
+
 动词短语 409
+
 Vergne, J. 382
+
 Verhulst, P.-F. 180
+
 Véronis, J. 329, 330
+
 维特比算法 374
+
 Viterbi, A.J. 374
+
 语态 328
+
 语音控制 2
+
 Voutilainen, A. 381
 
 ## W
 
 Wang, A. 3, 460, 461
+
 Wang, K. 270
+
 Wang, W. viii
+
 Warstadt, A. 461
+
 网络抓取 106
+
 权重向量 176
+
 Weka 160
+
 Wenzek, G. 498
+
 Whistler, K. 97, 98, 109
+
 维基百科 8
+
 Williams, A. 461
+
 Witten, I. H. 160
+
 Wolf, T. 447, 465
+
 词嵌入 286, 294
+
 词频偏好测量 276
+
 word2vec 304, 322
+
 词类型 239
+
 WordPiece 364, 451
+
 Wu, Y. 355, 364, 379
 
 ## X
 
 XML 属性 104
+
 XML 元素 104
+
 XML 实体 105
+
 XML-TEI 338
 
 ## Y
 
 Young, G. 287
+
 Yu, H.F. 249
 
 ## Z
 
 Zampolli, A. 83
+
 Zaragoza, H. 248
+
 Zhang, B. 497
+
 Zip 33
-
-
 
 * * *
 
@@ -18046,8 +19601,6 @@ Zip 33
 68.  [`huggingface.co/datasets/wmt14`](https://huggingface.co/datasets/wmt14)。↩︎
 
 69.  [`github.com/google/sentencepiece`](https://github.com/google/sentencepiece)。↩︎
-
-
 
 70.  参见例如 [`pytorch.org/tutorials/beginner/translation_transformer.html`](https://pytorch.org/tutorials/beginner/translation_transformer.html) 关于机器翻译的内容。↩︎
 

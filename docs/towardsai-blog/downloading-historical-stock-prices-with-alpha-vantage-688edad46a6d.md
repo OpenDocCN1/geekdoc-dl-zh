@@ -1,3 +1,4 @@
+
 # 用 Alpha Vantage 下载历史股票价格
 
 > 原文：<https://pub.towardsai.net/downloading-historical-stock-prices-with-alpha-vantage-688edad46a6d?source=collection_archive---------3----------------------->
@@ -6,7 +7,7 @@
 
 ## 版本 2.0，对我之前的代码做了一些改变。
 
-Alpha Vantage 是一个可能的在线工具，你可以使用代码下载股票历史数据。这个网站为你提供了一个个人 API 密匙，你可以用它来下载有限的数据量(每天最多 500 次免费请求，还不错)。
+Alpha Vantage 是一个可能的在线工具，你可以使用代码下载股票历史数据。这个网站为你提供了一个个人 API 密匙，你可以用它来下载有限的数据量（每天最多 500 次免费请求，还不错）。
 
 ![](img/92e1d7c444aec547c625994dd8eada66.png)
 
@@ -21,7 +22,8 @@ Alpha Vantage 是一个可能的在线工具，你可以使用代码下载股票
 ## 导入库
 
 ```
-!pip install alpha_vantagefrom alpha_vantage.timeseries import TimeSeries
+!pip install alpha_vantage
+from alpha_vantage.timeseries import TimeSeries
 import pandas as pd
 ```
 
@@ -43,15 +45,21 @@ def download_stock(tag):
 我现在将创建一系列函数。这些函数将创建一个空数据框，我将在其中下载我的股票数据。当我开始下载股票时，我会打电话给它。
 
 ```
-import timedef get_index(tag):
+import time
+
+def get_index(tag):
   df_, _ = download_stock(tag)
   df_ = pd.DataFrame(df_)
   df_ = df_.transpose()
   df_ = df_.loc['2020-09-10':'2019-09-10']
   df_ = df_['1\. open']
-  df_ = pd.DataFrame(df_)#extract index and return it as series
+  df_ = pd.DataFrame(df_)
+
+  #extract index and return it as series
   df_ = df_.reset_index()
-  return df_['index']#moduli di download
+  return df_['index']
+
+#moduli di download
 def stock(tag, df_to_add):
   #passimo come df_to_add il database di stock già creato
   try:
@@ -71,14 +79,20 @@ def stock(tag, df_to_add):
 
 # 下载算法
 
-我终于可以开始下载数据了。为了方便起见，您可以在 **tag_list** 中添加您想要的股票列表，只需确保将列表的第一个元素保持为**‘Skip’**，因为第一次调用将简单地创建空数据集的结构，而不填充任何信息。
+我终于可以开始下载数据了。为了方便起见，您可以在`tag_list`中添加您想要的股票列表，只需确保将列表的第一个元素保持为`'Skip'`，因为第一次调用将简单地创建空数据集的结构，而不填充任何信息。
 
 ```
-##Stock Downloader#se lo volgiamo in più tranches, invece di utilizzare timers lo spezziamo
-tag_list = ['Skip', 'GOOG']#questo scarica il giusto index, OVVERO IL TIMESTAMP
+##Stock Downloader
+
+#se lo volgiamo in più tranches, invece di utilizzare timers lo spezziamo
+tag_list = ['Skip', 'GOOG']
+
+#questo scarica il giusto index, OVVERO IL TIMESTAMP
 index = get_index(tag_list[1])
 index = pd.DataFrame(index) #conta come 1 richiesta
-index#csv of remaining stocks
+index
+
+#csv of remaining stocks
 empty = pd.DataFrame()
 df, _ = stock(tag_list[0], empty) #solo per la prima si utilizza empty
 for k in range(1, len(tag_list)):
@@ -99,16 +113,24 @@ for k in range(1, len(tag_list)):
 ```
 #every 4 stock pause 70 seconds
   if k%4 == 0:
-    time.sleep(70)#renaming the columns with tag_list
+    time.sleep(70)
+
+#renaming the columns with tag_list
 df.columns = tag_list[1:]
-dfdf1 = df.copy()#reattach index
+df
+
+df1 = df.copy()
+
+#reattach index
 total = pd.concat([index, df1], axis=1)
 total = total.set_index('index')
-totaltotal.to_csv('GOOG.csv')
+total
+
+total.to_csv('GOOG.csv')
 ```
 
 ![](img/2c11942c2e030b1291f6acde859abdc4.png)
 
 数据帧的快照
 
-我只使用了 ticker GOOG，但是你可以在 **tag_list** 中使用任意多的 ticker。
+我只使用了 ticker `GOOG`，但是你可以在`tag_list`中使用任意多的 ticker。

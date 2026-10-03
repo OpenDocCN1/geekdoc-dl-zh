@@ -1,10 +1,9 @@
-# 设置 Keras 深度学习框架和构建旅游推荐引擎的简明指南(第 1 部分)
+
+# 设置 Keras 深度学习框架和构建旅游推荐引擎的简明指南（第 1 部分）
 
 > 原文：<https://www.dlology.com/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/)四年零九个月前
-
-([评论](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine/#disqus_thread))
+发帖人：[程维](/blog/author/Chengwei/) 四年零九个月前（[评论](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine/#disqus_thread)）
 
 ![travel](img/7c425f0e6e5fe33df2d8d2641df1a2bd.png)
 
@@ -24,7 +23,7 @@ TL；这篇文章将带你开始使用 Keras 深度学习框架，而不会有�
 
 今天你可以消除深度学习的初始学习曲线。现在可以完全在云中运行您的代码，并且已经为您预装了所有必要的依赖项。更重要的是，你可以免费在显卡上更快地运行你的模型。
 
-在这一点上，我想介绍一下[Google Colab](https://colab.research.google.com/notebooks/welcome.ipynb)因为我发现与他人分享我的深度学习代码非常有用，他们可以在几秒钟内复制结果。
+在这一点上，我想介绍一下 [Google Colab](https://colab.research.google.com/notebooks/welcome.ipynb)，因为我发现与他人分享我的深度学习代码非常有用，他们可以在几秒钟内复制结果。
 
 你所需要的只是一个 Gmail 账户和一个互联网连接。繁重的计算将由 Google Colab 服务器处理。
 
@@ -62,19 +61,19 @@ TL；这篇文章将带你开始使用 Keras 深度学习框架，而不会有�
 
 ### 建立模型
 
-如果您是第一次看到下面的 Keras 型号代码，请不要惊慌。其实理解起来挺简单的。该模型有几个卷积层块。正如我们前面解释的，每个块提取不同级别的图像特征。例如，“块 1”处于输入级别，它提取像边缘和拐角这样的入门级特征。越深入，每个块提取的抽象特征越多。你也注意到了由两个完全连接的**层形成的最终分类块，它们负责做出最终预测。**
+如果您是第一次看到下面的 Keras 型号代码，请不要惊慌。其实理解起来挺简单的。该模型有几个卷积层块。正如我们前面解释的，每个块提取不同级别的图像特征。例如，“块 1”处于输入级别，它提取像边缘和拐角这样的入门级特征。越深入，每个块提取的抽象特征越多。你也注意到了由两个完全连接的层形成的最终分类块，它们负责做出最终预测。
 
- **### 预测图像的标签
+### 预测图像的标签
 
 让模型预测图像的标签。
 
 ![beach](img/65fa924332326ab9e54fca506a987f00.png)
 
-该模型预期图像输入的固定形状为 244 x 244 像素，具有三个颜色通道(RGB)。但是如果我们有另一个不同分辨率的图像呢？Keras 有一些助手功能派上用场。
+该模型预期图像输入的固定形状为 244 x 244 像素，具有三个颜色通道（RGB）。但是如果我们有另一个不同分辨率的图像呢？Keras 有一些助手功能派上用场。
 
 下面的代码将一幅图像转换成数据数组，然后在输入到模型之前进行一些数据值标准化。
 
-然后我们将处理过的 shape 数组(3，244，244)输入到模型中，‘**【preds】**’变量是一个 365 个浮点数的列表，对应 365 个地点/场景。
+然后我们将处理过的 shape 数组（3，244，244）输入到模型中，`preds` 变量是一个 365 个浮点数的列表，对应 365 个地点/场景。
 
 选择前 5 个预测，并将它们的索引映射到地点/场景的实际名称。
 
@@ -88,15 +87,15 @@ TL；这篇文章将带你开始使用 Keras 深度学习框架，而不会有�
 
 ## 总结和进一步阅读
 
-我们已经了解到，使用 Google Colab 快速获得预测地点/场景的深度学习模型是多么容易。阅读教程的第二部分 ，我将向你展示如何从图像中提取原始特征，并使用它来构建一个旅游推荐引擎。
+我们已经了解到，使用 Google Colab 快速获得预测地点/场景的深度学习模型是多么容易。阅读教程的第二部分，我将向你展示如何从图像中提取原始特征，并使用它来构建一个旅游推荐引擎。
 
 与此同时，查看一些可能有用的资源。
 
-Keras 文档[](https://keras.io/)，尤其是 [时序模型 API](https://keras.io/getting-started/sequential-model-guide/) 部分。
+Keras 文档 [Keras 文档](https://keras.io/)，尤其是 [时序模型 API](https://keras.io/getting-started/sequential-model-guide/) 部分。
 
 如果你想上传你的自定义图像到 Colab，请阅读我以前的一篇文章中的“ [用自定义图像预测](https://www.dlology.com/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/#predict-with-custom-images) ”部分。
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine/&text=Gentle%20guide%20to%20setup%20Keras%20deep%20learning%20framework%20and%20build%20a%20travel%20recommendation%20engine%20%28Part%201%29) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine/)
 
-*   [←如何处理 Keras 中的消失/爆炸渐变](/blog/how-to-deal-with-vanishingexploding-gradients-in-keras/)
-*   [设置 Keras 深度学习框架和构建旅游推荐引擎的温和指南(第二部分)→](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine-part-2/)**
+* [← 如何处理 Keras 中的消失/爆炸渐变](/blog/how-to-deal-with-vanishingexploding-gradients-in-keras/)
+* [设置 Keras 深度学习框架和构建旅游推荐引擎的温和指南（第二部分）→](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine-part-2/)

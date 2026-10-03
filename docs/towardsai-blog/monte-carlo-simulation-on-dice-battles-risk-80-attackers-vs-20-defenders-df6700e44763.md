@@ -1,4 +1,5 @@
-# 骰子战的蒙特卡罗模拟:风险，80 个攻击者对 20 个防御者
+
+# 骰子战的蒙特卡罗模拟：风险，80 个攻击者对 20 个防御者
 
 > 原文：<https://pub.towardsai.net/monte-carlo-simulation-on-dice-battles-risk-80-attackers-vs-20-defenders-df6700e44763?source=collection_archive---------2----------------------->
 
@@ -10,7 +11,7 @@
 
 ![](img/3745ebe69d64f2c42ad1928fcb0d0ffd.png)
 
-这将是最终结果:
+这将是最终结果：
 
 ![](img/668503f650b664f01cfb1885b0ffcfca.png)
 
@@ -18,13 +19,13 @@
 
 # 间谍软件
 
-这个实验的规则取自 SPQRisk，这是一个风险游戏的版本，但背景是罗马帝国。这是我和朋友一起长大时玩的最有趣的游戏之一。
+这个实验的规则取自 `SPQRisk`，这是一个风险游戏的版本，但背景是罗马帝国。这是我和朋友一起长大时玩的最有趣的游戏之一。
 
 ![](img/a38cc02ad63b1fda53a39fc0725b7e20.png)
 
 ## 这就是战斗的方式
 
-游戏是轮流组织的。每个玩家都有一定数量的部队可以用来攻击其他玩家(然后结盟、背叛、威胁……)。
+游戏是轮流组织的。每个玩家都有一定数量的部队可以用来攻击其他玩家（然后结盟、背叛、威胁……）。
 
 当一个玩家在敌对地区部署他的部队时，战斗开始了。
 
@@ -46,7 +47,7 @@
 
 按升序掷骰子
 
-*   比较结果:较低的骰子点数会输，掷骰子点数较低的玩家所拥有的队伍会被杀死。
+*   比较结果：较低的骰子点数会输，掷骰子点数较低的玩家所拥有的队伍会被杀死。
 *   因为防守有优势，在得分相等的情况下防守获胜
 
 ![](img/1446d70bd93f7f6bf34a2aa668db380d.png)
@@ -57,7 +58,7 @@
 
 *   当一个玩家没有多余的部队或者攻击者撤退时，比赛结束
 
-到目前为止一切顺利。正如你所看到的，计算一场战斗的结果的概率是一个非常复杂的问题。手写公式是做不到的(至少我还没到那一步)。本文的目的是创建一个算法，能够按照上述规则执行多达百万次的模拟:
+到目前为止一切顺利。正如你所看到的，计算一场战斗的结果的概率是一个非常复杂的问题。手写公式是做不到的（至少我还没到那一步）。本文的目的是创建一个算法，能够按照上述规则执行多达百万次的模拟：
 
 *   最接近一个事件的概率分布
 *   在做任何决定之前，让我们了解我们有多少劣势或优势
@@ -85,23 +86,27 @@ def dice_roll():
 ```
 def simulate_battle(annalis, iteration, white_army, black_army, return_winner):
   annalis.append([iteration, white_army, black_army])
-  iteration += 1if white_army == 0 or black_army == 0:
+  iteration += 1
+
+  if white_army == 0 or black_army == 0:
     if return_winner == 'all_data':
       #return entire battle
-      return annaliselif return_winner == 'only_winner':
+      return annalis
+    elif return_winner == 'only_winner':
       #print(white_army, black_army)
       #only return winner
       if white_army > black_army:
         return 1
       else:
-        return 0elif return_winner == 'man_killed':
+        return 0
+    elif return_winner == 'man_killed':
       return white_army - black_army
 ```
 
-有了上面的条件，算法会一直运行，直到其中一个玩家完成了它的部队。例如，如果我将白军和黑军变量设为 10，10(每个玩家 10 人)，第一次模拟将会有伤亡，导致防守者损失 1 人，进攻者损失 2 人。因此，该函数将再次调用自身，但这一次使用输入:9，8。
+有了上面的条件，算法会一直运行，直到其中一个玩家完成了它的部队。例如，如果我将白军和黑军变量设为 10，10（每个玩家 10 人），第一次模拟将会有伤亡，导致防守者损失 1 人，进攻者损失 2 人。因此，该函数将再次调用自身，但这一次使用输入：9，8。
 
 ```
- #make rolls for white and black according to the quantity of their men
+  #make rolls for white and black according to the quantity of their men
   white_rolls = []
   if white_army >= 3:
     #then make 3 rolls
@@ -114,7 +119,9 @@ def simulate_battle(annalis, iteration, white_army, black_army, return_winner):
   elif white_army == 1:
     #the only 1 roll
     for _ in range(0, 1):
-      white_rolls.append(dice_roll())black_rolls = []
+      white_rolls.append(dice_roll())
+
+  black_rolls = []
   if black_army >= 3:
     #then make 3 rolls
     for _ in range(0, 3):
@@ -126,7 +133,9 @@ def simulate_battle(annalis, iteration, white_army, black_army, return_winner):
   elif black_army == 1:
     #the only 1 roll
     for _ in range(0, 1):
-      black_rolls.append(dice_roll())#sort both of them
+      black_rolls.append(dice_roll())
+
+  #sort both of them
   white_rolls, black_rolls = sorted(white_rolls, reverse=True), sorted(black_rolls, reverse=True)
   #equal size
   minimum = min(len(white_rolls), len(black_rolls))
@@ -138,7 +147,7 @@ def simulate_battle(annalis, iteration, white_army, black_army, return_winner):
 每次战斗结束后，我都会记录每次迭代的伤亡情况。
 
 ```
-#kill men
+  #kill men
   #white = defender
   #black = attacker
   for fighter in range(0, 3):
@@ -156,7 +165,7 @@ def simulate_battle(annalis, iteration, white_army, black_army, return_winner):
 现在一场战斗结束了。我将需要重复这个过程，直到两个玩家中的一个没有更多的部队进攻或防守。我将通过再次调用函数来使用递归，直到满足这个条件。
 
 ```
- return simulate_battle(annalis, iteration, white_army, black_army, return_winner)
+  return simulate_battle(annalis, iteration, white_army, black_army, return_winner)
 ```
 
 # 模拟整个战斗
@@ -168,12 +177,12 @@ def simulate_battle(annalis, iteration, white_army, black_army, return_winner):
 通过运行下面的代码，我甚至可以通过查看每个回合的结果来模拟整个战斗。
 
 ```
-pd.DataFrame(simulate_battle(list(), 0, 10, 10, ‘all_data’))
+pd.DataFrame(simulate_battle(list(), 0, 10, 10, 'all_data'))
 ```
 
-*   列 0:迭代
-*   第一栏:捍卫者
-*   第二栏:攻击者
+*   列 0：迭代
+*   第一栏：捍卫者
+*   第二栏：攻击者
 
 ![](img/986b2c533529ea61c6c88502249e05db.png)
 
@@ -181,15 +190,15 @@ pd.DataFrame(simulate_battle(list(), 0, 10, 10, ‘all_data’))
 
 ## 返回伤亡人数
 
-例如，“man_killed”返回每个模拟中被杀死的防御者的数量。
+例如，`man_killed` 返回每个模拟中被杀死的防御者的数量。
 
 ```
 simulate_battle(list(), 0, 10, 10, 'man_killed')
 ```
 
-如果模拟的结果是-3，这意味着从逻辑上讲，当一个防御者失去了他所有的 10 个人时，模拟已经结束，并且仍然有 3 个人支持攻击者。
+如果模拟的结果是 -3，这意味着从逻辑上讲，当一个防御者失去了他所有的 10 个人时，模拟已经结束，并且仍然有 3 个人支持攻击者。
 
-相反，如果函数返回+3，则相反的情况有效:攻击者已经损失了 10 个人，而仍然有 3 个人站在防御者一边。
+相反，如果函数返回 +3，则相反的情况有效：攻击者已经损失了 10 个人，而仍然有 3 个人站在防御者一边。
 
 ## 赢与输的回归
 
@@ -202,7 +211,9 @@ for _ in range(0, 1000000):
   if out == 1:
     defender += 1
   else:
-    attacker += 1print(defender, attacker, defender/attacker)
+    attacker += 1
+
+print(defender, attacker, defender/attacker)
 809686 190314 4.2544741847683305
 ```
 
@@ -219,19 +230,21 @@ for _ in range(0, 1000000):
   man_killed.append(simulate_battle(list(), 0, 20, 80, 'man_killed'))
 ```
 
-因为问题的复杂性使我无法通过公式计算概率，所以我可以通过大量的模拟来获得相同的结果。为了获得我正在搜索的结果，我需要在所有的模拟中找出，哪些模拟返回了指标“man _ killed”< 5。这样做，我会孤立所有对我有利的案件。用这个数字除以模拟的总数，我可以找到我的概率，至少和我小时候在那个游戏中的成功程度一样。
+因为问题的复杂性使我无法通过公式计算概率，所以我可以通过大量的模拟来获得相同的结果。为了获得我正在搜索的结果，我需要在所有的模拟中找出，哪些模拟返回了指标 `man_killed` < 5。这样做，我会孤立所有对我有利的案件。用这个数字除以模拟的总数，我可以找到我的概率，至少和我小时候在那个游戏中的成功程度一样。
 
 ```
 #number of points after a treshold
 man_killed_ = pd.DataFrame(sorted(man_killed, reverse=True))
-man_killed_ = man_killed_.loc[man_killed_[0] >= -5]#successful simulations where defender has won or lost, but attackers remained with less or equal 5
+man_killed_ = man_killed_.loc[man_killed_[0] >= -5]
+
+#successful simulations where defender has won or lost, but attackers remained with less or equal 5
 print(len(man_killed)-man_killed_.shape[0], man_killed_.shape[0]/len(man_killed))
 997746 0.002254
 ```
 
 # 图形结果
 
-## 绘制 PDF(概率分布函数)
+## 绘制 PDF（概率分布函数）
 
 ```
 pd.DataFrame(man_killed).hist(bins=87, figsize=(15, 9))
@@ -248,13 +261,20 @@ pd.DataFrame(man_killed).hist(bins=87, figsize=(15, 9))
 all_battles = list()
 for _ in range(0, 100000):
   all_battles.append([x[1] for x in simulate_battle(list(), 0, 20, 80, 'all_data')])
-pd.DataFrame(all_battles)all_battles = pd.DataFrame(all_battles)
+
+pd.DataFrame(all_battles)
+all_battles = pd.DataFrame(all_battles)
 all_battles = all_battles.drop_duplicates()
-all_battlesall_battles = all_battles.transpose()#graph all stocks
-import matplotlib.pyplot as pltplt.figure(figsize=(28, 14))
+all_battles
+all_battles = all_battles.transpose()
+
+#graph all stocks
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(28, 14))
 fig = plt.plot(all_battles.index, all_battles, lw=1, alpha=1)
 ```
 
 ![](img/668503f650b664f01cfb1885b0ffcfca.png)
 
-100.000 模拟，全战报道(错别字:应该是防御者)
+100.000 模拟，全战报道（错别字：应该是防御者）

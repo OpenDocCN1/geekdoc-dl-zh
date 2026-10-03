@@ -1,3 +1,4 @@
+
 # 混淆矩阵介绍
 
 > 原文：<https://pub.towardsai.net/introduction-to-confusion-matrix-50676f2756ee?source=collection_archive---------0----------------------->
@@ -24,7 +25,7 @@
 
 当不同类中的观测值数量相差很大时，如果用于不平衡数据集，精度度量可能会产生误导。而混淆矩阵提供了正面和负面之间的详细比较。
 
-混淆矩阵由四个重要指标组成**真阳性(TP)、真阴性(TN)、假阳性(FP)、假阴性(FN)** 。
+混淆矩阵由四个重要指标组成**真阳性(TP)、真阴性(TN)、假阳性(FP)、假阴性(FN)**。
 
 让我们用一个类比来理解它们，算法必须对一个人是健康的还是生病的进行分类。
 
@@ -63,9 +64,9 @@ confusion_matrix(y_test, y_pred)**Output:** array([[ 63,   4],
        [  3, 118]])
 ```
 
-sklearn 中的 confusion_matrix API 提供了一个数组作为输出，该数组分别具有 TN、FP、FN 和 TP，并且可以使用任何可视化库的 ConfusionMatrixDisplay API 或 Heatmap API 绘制该数组。
+`sklearn`中的`confusion_matrix` API 提供了一个数组作为输出，该数组分别具有 TN、FP、FN 和 TP，并且可以使用任何可视化库的`ConfusionMatrixDisplay` API 或`Heatmap` API 绘制该数组。
 
-下面是评估和绘制混淆矩阵的 python 方法。它将给出一个包含 tn、fp、fn 和 tp 的数组作为返回类型，并打印 seaborn 主题中由创建的混淆矩阵。
+下面是评估和绘制混淆矩阵的 Python 方法。它将给出一个包含 tn、fp、fn 和 tp 的数组作为返回类型，并打印 seaborn 主题中由创建的混淆矩阵。
 
 ```
 from sklearn.datasets import load_breast_cancer
@@ -91,7 +92,7 @@ conf_mat, ax = confusion_matrix(y_test, y_pred)
 
 在这篇博客中，我们了解了什么是混淆矩阵，以及如何用 Python 绘制它。对真阳性(TP)、真阴性(TN)、假阳性(FP)和假阴性(FN)的解释是混淆矩阵的构建度量。
 
-然而，可以从混淆矩阵中导出多个度量，如准确度、精确度、召回率、ROC 等等。详见 [**深潜困惑矩阵**](/deep-dive-into-confusion-matrix-6b8111d5c3f7) 。
+然而，可以从混淆矩阵中导出多个度量，如准确度、精确度、召回率、ROC 等等。详见 [**深潜困惑矩阵**](/deep-dive-into-confusion-matrix-6b8111d5c3f7)。
 
 **参考文献:**
 

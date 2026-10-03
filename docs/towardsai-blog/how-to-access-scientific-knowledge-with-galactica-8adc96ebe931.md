@@ -1,3 +1,5 @@
+
+
 # 如何通过卡拉狄加获取科学知识
 
 > 原文：<https://pub.towardsai.net/how-to-access-scientific-knowledge-with-galactica-8adc96ebe931?source=collection_archive---------2----------------------->
@@ -20,13 +22,13 @@ Galactica 使用户能够访问科学知识和处理科学 NLP 任务(由作者�
 
 Galactica 是一个 120B 参数的大型语言模型，在精心策划的科学语料库上进行训练。训练数据不仅包括大量的科学文献，还包括下游科学 NLP 任务的数据集和代表科学现象的特殊标记。
 
-专门化的标记化是 Galactica 不可或缺的一部分，因为它使模型能够预测引用或处理形式，如蛋白质序列或微笑公式:
+专门化的标记化是 Galactica 不可或缺的一部分，因为它使模型能够预测引用或处理形式，如蛋白质序列或微笑公式：
 
-*   **引用**:引用用引用标记`[START_REF]`和`[END_REF]`包装。
-*   **推理** : `<work>` token 通过模仿内部工作记忆来实现一步一步的推理(本教程不涉及)。
-*   **SMILES 公式** : SMILES 公式序列用记号`[START_SMILES]`和`[END_SMILES]`包裹。对于异构微笑，使用标记`[START_I_SMILES]`和`[END_I_SMILES]`。
-*   **氨基酸序列**:氨基酸序列用记号`[START_AMINO]`和`[END_AMINO]`包裹。
-*   **DNA 序列** : DNA 序列用令牌`[START_DNA]`和`[END_DNA]`包裹。
+* **引用**：引用用引用标记`[START_REF]`和`[END_REF]`包装。
+* **推理**：`<work>` token 通过模仿内部工作记忆来实现一步一步的推理(本教程不涉及)。
+* **SMILES 公式**：SMILES 公式序列用记号`[START_SMILES]`和`[END_SMILES]`包裹。对于异构微笑，使用标记`[START_I_SMILES]`和`[END_I_SMILES]`。
+* **氨基酸序列**：氨基酸序列用记号`[START_AMINO]`和`[END_AMINO]`包裹。
+* **DNA 序列**：DNA 序列用令牌`[START_DNA]`和`[END_DNA]`包裹。
 
 Meta AI 报告称，Galactica 的引文预测生成方法优于检索方法，这表明了语言模型取代搜索引擎的潜力。此外，Galactica 在推理任务基准(如 MMLU 和 MATH)上击败了现有方法，并在几个下游科学 NLP 任务(如 PubMedQA 和 MedMCOA)上树立了新的艺术水平。
 
@@ -36,20 +38,20 @@ Meta AI 报告称，Galactica 的引文预测生成方法优于检索方法，�
 
 卡拉狄加可以通过`galai` Python 库访问。可以用`load_model`下载模型。
 
-```
+```python
 import galai as gal
 
 model = gal.load_model(name="standard", num_gpus=2)
 ```
 
-*   `name`参数是要使用的模型版本的名称。该模型有五个版本可用(`‘mini’, ‘base’, ‘standard’, ‘large’, ‘huge’`)，每个版本都有不同的参数大小(`125M, 1.3B, 6.7B, 30B, 120B`)。
-*   `num_gpus`参数是要使用的 GPU 数量。我能够在两个英伟达 RTX 3090 GPU 上加载`‘standard’`版本；该型号为每个设备占用了大约 19GB 的内存。
+* `name`参数是要使用的模型版本的名称。该模型有五个版本可用(`'mini', 'base', 'standard', 'large', 'huge'`)，每个版本都有不同的参数大小(`125M, 1.3B, 6.7B, 30B, 120B`)。
+* `num_gpus`参数是要使用的 GPU 数量。我能够在两个英伟达 RTX 3090 GPU 上加载`'standard'`版本；该型号为每个设备占用了大约 19GB 的内存。
 
 # 文本生成
 
 与大多数大型语言模型相似，Galactica 将每个 NLP 任务都框架为文本生成。您可以使用`generate`来生成文本。
 
-```
+```python
 # free-form text generation
 input_text = "The reason why Transformers replaced RNNs was because"
 
@@ -68,16 +70,16 @@ The attention mechanism was introduced in [START_REF] Neural Machine Translation
 """
 ```
 
-*   `input_text`是用于生成模型的输入上下文。卡拉狄加的其他高级功能可以通过输入环境的即时工程来使用。
-*   `max_length`修改生成文本的最大令牌长度。默认值是 60 个令牌，因此对于更长的代，`max_length`应该设置为更高的值。模型的最大上下文长度是 2048 个令牌。
-*   如果`new_doc`被设置为`True`，一个填充标记会自动附加到输入文本的前面，这样模型会把它当作一个新文档的开始。对于自由格式文本生成，`new_doc`应设置为`False`。
-*   `top_p`参数用于细胞核取样。如果生成的结果看起来太重复，将值设置为 1 到 0 之间的浮点数，如`0.9`。否则`top_p`默认为`None`并使用贪婪解码。
+* `input_text`是用于生成模型的输入上下文。卡拉狄加的其他高级功能可以通过输入环境的即时工程来使用。
+* `max_length`修改生成文本的最大令牌长度。默认值是 60 个令牌，因此对于更长的代，`max_length`应该设置为更高的值。模型的最大上下文长度是 2048 个令牌。
+* 如果`new_doc`被设置为`True`，一个填充标记会自动附加到输入文本的前面，这样模型会把它当作一个新文档的开始。对于自由格式文本生成，`new_doc`应设置为`False`。
+* `top_p`参数用于细胞核取样。如果生成的结果看起来太重复，将值设置为 1 到 0 之间的浮点数，如`0.9`。否则`top_p`默认为`None`并使用贪婪解码。
 
 ## 论文和调查
 
 你可以通过 prompt engineering 用 Galactica 生成各种类型的学术文献。如果一个提示被设计成类似于某种文档，那么它的完成也是如此。对于纸质文件，使用`Title:`。
 
-```
+```python
 # generate paper document
 input_text = "Title: Self-Supervised Learning, A Survey\n\nAuthors: John Smith\n\n"
 
@@ -101,7 +103,7 @@ Self-supervised learning is a class of machine learning methods that learn repre
 
 对于维基百科风格的文章或讲稿，以`#`开始提示。
 
-```
+```python
 # generate wiki style articles
 input_text = "# Multi-Head Attention\n\n"
 
@@ -137,9 +139,9 @@ Galactica 在一个大型科学语料库上接受训练，该语料库包括超�
 
 ## 搜索
 
-要搜索讨论某个主题的论文，请使用下面的提示— `PAPER TOPIC [START_REF]`。由于`[START_REF]`标记被附加到输入上下文的末尾，Galactica 会将其视为引用的开始并完成其余部分。
+要搜索讨论某个主题的论文，请使用下面的提示 — `PAPER TOPIC [START_REF]`。由于`[START_REF]`标记被附加到输入上下文的末尾，Galactica 会将其视为引用的开始并完成其余部分。
 
-```
+```python
 # search citation
 input_text = "An NLP paper that compares different ways of encoding positions in Transformer-based architectures "
 
@@ -156,7 +158,7 @@ An NLP paper that compares different ways of encoding positions in Transformer-b
 
 除了明确地搜索引文，你还可以提示 Galactica 在一个文档中建议一篇相关的论文。该模型已经在许多学术文本上进行了训练，其中包括隐式引用图的表示。因此，给出一个提示，比如`TEXT [START_REF]`，Galactica 可以自动建议与`TEXT`相关的引文。
 
-```
+```python
 # predict citation
 input_text = """Recurrent neural networks, long short-term memory and gated recurrent neural 
 networks in particular, have been firmly established as state of the art 
@@ -189,6 +191,11 @@ Jointly Learning to Align and Translate, Bahdanau[END_REF] ...
 
 要生成摘要，只需在文档末尾添加`TLDR:`。
 
+
+
+
+# 摘要生成
+
 ```
 # summarization
 input_text = """Information overload is a major obstacle to scientific progress. The explosive growth in scientific literature and data has made it ever harder to discover useful insights in a large mass of information. Today scientific knowledge is accessed through search engines, but they are unable to organize scientific knowledge alone. In this paper we introduce Galactica: a large language model that can store, combine and reason about scientific knowledge. We train on a large scientific corpus of papers, reference material, knowledge bases and many other sources. We outperform existing models on a range of scientific tasks. On technical knowledge probes such as LaTeX equations, Galactica outperforms the latest GPT-3 by 68.2% versus 49.0%. Galactica also performs well on reasoning, outperforming Chinchilla on mathematical MMLU by 41.3% to 35.7%, and PaLM 540B on MATH with a score of 20.4% versus 8.8%. It also sets a new state-of-the-art on downstream tasks such as PubMedQA and MedMCQA dev of 77.6% and 52.9%. And despite not being trained on a general corpus, Galactica outperforms BLOOM and OPT-175B on BIG-bench. We believe these results demonstrate the potential for language models as a new interface for science. We open source the model for the benefit of the scientific community."""
@@ -203,7 +210,7 @@ TLDR: We introduce Galactica, a large language model that can store, combine and
 """
 ```
 
-## 实体提取
+# 实体提取
 
 您可以从问答格式的文档中提取实体。设计如下提示— `TEXT\n\nQ:What scientific entities are mentioned in the abstract above?\n\nA:`。根据文档的主题，您可以用更特定于领域的术语来替换`scientific entities`，比如`biomedical entities`。
 
@@ -224,7 +231,7 @@ A: LaTeX equations, mathematical MMLU, MATH, PubMedQA, MedMCQA, BIG-bench</s>
 """
 ```
 
-## 问题回答
+# 问题回答
 
 在论文中，作者在问题前加上`Q:`或`Question:`。典型的格式是`Question: QUERY\n\nAnswer:`。
 
@@ -281,6 +288,10 @@ Answer: The Riemann zeta function is the sum of the reciprocals of all positive 
 ```
 
 有趣的是，卡拉狄加不知何故学会了将数学方程式转换成代码。
+
+
+
+# 将数学公式翻译为代码
 
 ```
 # translate math formula to code
@@ -347,7 +358,7 @@ Answer: \operatorname{argmin}_{p \in \text{products}} p.\text{price}
 
 ## 化学理解
 
-通过提供一个 SMILES 数据接口，Galactica 可以帮助组织化学信息。SMILES 公式将化学结构表示为一系列字符，并与自然语言描述或 IUPAC 名称(命名有机化合物的方法)一起出现在 Galactica 训练语料库中。这表明该模型可能已经学会在给定 SMILES 公式输入的情况下预测 IUPAC 名称。
+通过提供一个 SMILES 数据接口，Galactica 可以帮助组织化学信息。SMILES 公式将化学结构表示为一系列字符，并与自然语言描述或 IUPAC 名称（命名有机化合物的方法）一起出现在 Galactica 训练语料库中。这表明该模型可能已经学会在给定 SMILES 公式输入的情况下预测 IUPAC 名称。
 
 对于 IUPAC 名称预测，设计一个类似于 PubChem 文档的提示— `[START_I_SMILES] SMILES_FORMULA [END_I_SMILES]\n\n## Chemical and Physical Properties\n\nThe following are chemical properties for`。
 
@@ -372,7 +383,7 @@ The following are chemical properties for 2-amino-2-oxo-acetic acid
 
 ## 生物学理解
 
-Galactica 处理生物形态(即 DNA 和氨基酸序列)的能力可能在帮助组织生物医学信息方面发挥作用。例如，该模型可以用功能关键字来注释蛋白质序列。作者声称，该模型学会了将序列与它在训练中看到的相似序列进行匹配，并可以利用这一点来预测功能关键词。
+Galactica 处理生物形态（即 DNA 和氨基酸序列）的能力可能在帮助组织生物医学信息方面发挥作用。例如，该模型可以用功能关键字来注释蛋白质序列。作者声称，该模型学会了将序列与它在训练中看到的相似序列进行匹配，并可以利用这一点来预测功能关键词。
 
 蛋白质注释的提示可以设计如下— `[START_AMINO] AMINO_ACID_SEQUENCE [END_AMINO]\n\n## Keywords`。
 

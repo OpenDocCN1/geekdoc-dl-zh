@@ -1,8 +1,7 @@
-# 实验 13.1 使用作用域的 mnist
 
-# 实验 13.1 使用作用域的 mnist
+# 实验 13.1 使用作用域的 MNIST
 
-```
+```python
 # Lab 13 Using Scope
 import tensorflow as tf
 import random
@@ -104,8 +103,11 @@ print("Prediction: ", sess.run(
 # plt.imshow(mnist.test.images[r:r + 1].
 #           reshape(28, 28), cmap='Greys', interpolation='nearest')
 # plt.show()
+```
 
-'''
+训练输出示例：
+
+```
 Epoch: 0001 cost = 0.447322626
 Epoch: 0002 cost = 0.157285590
 Epoch: 0003 cost = 0.121884535
@@ -123,5 +125,4 @@ Epoch: 0014 cost = 0.041290121
 Epoch: 0015 cost = 0.043621063
 Learning Finished!
 Accuracy: 0.9804
-''' 
 ```

@@ -1,3 +1,4 @@
+
 # 完整解释的机器学习生命周期
 
 > 原文：<https://pub.towardsai.net/machine-learning-7c86b520720a?source=collection_archive---------2----------------------->
@@ -16,7 +17,9 @@ Topics to be covered
    - Artificial Intelligence
    - Machine learning 
    - Deep Learning
-   - Applications, Business Problems, Goals2\. **Machine Learning Life-cycle**3\. **Model Building and Evaluation**
+   - Applications, Business Problems, Goals
+2\. **Machine Learning Life-cycle**
+3\. **Model Building and Evaluation**
    a. Data Preparation
    b. Data Exploration
    c. Feature Engineering
@@ -24,7 +27,7 @@ Topics to be covered
    e. Model Evaluation
 ```
 
-> **简介 **
+> **简介**
 
 ## 人工智能
 
@@ -42,11 +45,11 @@ Topics to be covered
 
 如果我们谈论人工智能应用，我们在今天的世界中有意或无意地使用它们的应用。
 
-*   机器和深度学习:推荐引擎，欺诈检测系统。
-*   语音识别:语音到文本，文本到语音
-*   自然语言处理(NLP):亚马逊 Alexa，苹果的 Siri，IBM Watson，三星的 Voice。
-*   机器人:人体模拟
-*   计算机视觉和图像处理:成像诊断，自动驾驶汽车，谷歌图像搜索。
+*   机器和深度学习：推荐引擎，欺诈检测系统。
+*   语音识别：语音到文本，文本到语音。
+*   自然语言处理（NLP）：亚马逊 Alexa，苹果的 Siri，IBM Watson，三星的 Voice。
+*   机器人：人体模拟。
+*   计算机视觉和图像处理：成像诊断，自动驾驶汽车，谷歌图像搜索。
 
 ## 商业问题
 
@@ -54,7 +57,7 @@ Topics to be covered
 
 通过了解业务问题，我们可以节省大量时间。这些流程已经在公司中存在并发挥作用，但要在机器学习和深度学习等先进工具的帮助下以更好的方式改进流程。
 
-**例如:**在医疗保健应用中，医生正在处理胸部 x 光图像，手动查找所有风险因素，但这需要大量时间，因此他们需要一个模型来查看和分析图像，并自动预测风险因素。
+**例如：**在医疗保健应用中，医生正在处理胸部 x 光图像，手动查找所有风险因素，但这需要大量时间，因此他们需要一个模型来查看和分析图像，并自动预测风险因素。
 
 ## 假设
 
@@ -68,7 +71,7 @@ Topics to be covered
 
 人工智能的主要目标是理解业务目标并使流程自动化，优化流程的逻辑行为并预测结果。
 
-> ***机器学习生命周期***
+> **机器学习生命周期**
 
 机器学习是比传统编程更先进、更好的方法。传统的编程是基于规则的，而机器学习是基于算法的。
 
@@ -78,7 +81,7 @@ Topics to be covered
 
 历史数据被分成训练集、评估集。训练数据将提供给模型进行训练，并尝试使用评估集评估模型预测。
 
-> ***模型建立和评估***
+> **模型建立和评估**
 
 ## 数据准备
 
@@ -88,7 +91,7 @@ Topics to be covered
 
 ### 一种为机器学习估值器准备数据的稳健方法
 
-pub.towardsai.net](/data-preprocessing-concepts-with-python-b93c63f14bb6) 
+pub.towardsai.net](/data-preprocessing-concepts-with-python-b93c63f14bb6)
 
 *   **缺失值处理**
 
@@ -111,12 +114,12 @@ Treatment:
 
 ### 机器学习统计学中的定义和概念
 
-pub.towardsai.net](/z-statistics-t-statistics-p-statistics-are-still-confusing-you-87557047e20a) 
+pub.towardsai.net](/z-statistics-t-statistics-p-statistics-are-still-confusing-you-87557047e20a)
 
 *   **异常检测和处理**
 
-1.  **删除值:**有时，我们需要删除异常值，如果这些异常值是由于错误或者它们在数据中非常少。
-2.  **转换和宁滨值:**如果有机会不删除异常值，则通过转换为减少极值变化的自然对数来消除异常值。
+1.  **删除值：**有时，我们需要删除异常值，如果这些异常值是由于错误或者它们在数据中非常少。
+2.  **转换和宁滨值：**如果有机会不删除异常值，则通过转换为减少极值变化的自然对数来消除异常值。
 
 *   **不平衡数据处理**
 
@@ -149,25 +152,25 @@ Treatment:
 
 *   **单变量分析**
 
-它涉及描述单个变量的分布，包括如下所示:
+它涉及描述单个变量的分布，包括如下所示：
 
-1.  集中趋势:平均值、中间值和众数
-2.  离差:范围、四分位数、方差、标准差、偏斜度和峰度。
-3.  图形形式的特征:直方图、茎叶图和箱线图。
+1.  集中趋势：平均值、中间值和众数。
+2.  离差：范围、四分位数、方差、标准差、偏斜度和峰度。
+3.  图形形式的特征：直方图、茎叶图和箱线图。
 
 *   **双变量分析**
 
 它用于描述变量对之间的关系。
 
-1.  如果变量是分类的，那么使用 chi2 检验。
+1.  如果变量是分类的，那么使用 `chi2` 检验。
 2.  如果变量是数字-数字，那么使用相关性，散点图。
-3.  如果变量是数字分类的，那么使用 Z 检验、t 检验、ANOVA
+3.  如果变量是数字分类的，那么使用 Z 检验、t 检验、ANOVA。
 
 [](/chi-square-hypothesis-testing-in-statistics-87884bc73d99) [## 统计学中的卡方假设检验
 
 ### 分类特征之间的关系关联
 
-pub.towardsai.net](/chi-square-hypothesis-testing-in-statistics-87884bc73d99) 
+pub.towardsai.net](/chi-square-hypothesis-testing-in-statistics-87884bc73d99)
 
 ## 特征工程
 
@@ -186,7 +189,7 @@ pub.towardsai.net](/chi-square-hypothesis-testing-in-statistics-87884bc73d99)
 
 ### 机器学习算法中的统计非线性方法
 
-pub.towardsai.net](/fully-explained-logistic-regression-with-python-f4a16413ddcd) 
+pub.towardsai.net](/fully-explained-logistic-regression-with-python-f4a16413ddcd)
 
 *   无监督学习
 *   深度学习
@@ -202,7 +205,7 @@ pub.towardsai.net](/fully-explained-logistic-regression-with-python-f4a16413ddcd
 
 ### 使用度量 API 进行回归和分类的模型评估
 
-pub.towardsai.net](/regression-and-classification-metrics-in-machine-learning-with-python-6d9fcd8b73aa) 
+pub.towardsai.net](/regression-and-classification-metrics-in-machine-learning-with-python-6d9fcd8b73aa)
 
 *   过度装配和装配不足
 
@@ -214,7 +217,7 @@ medium.com](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-lear
 
 ### 对数据科学中使用的定义有基本的理解
 
-pub.towardsai.net](/concepts-of-bias-and-variance-in-dataset-aa119ccd2118) 
+pub.towardsai.net](/concepts-of-bias-and-variance-in-dataset-aa119ccd2118)
 
 *   交叉验证
 

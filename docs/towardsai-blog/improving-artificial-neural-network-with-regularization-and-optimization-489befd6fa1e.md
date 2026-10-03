@@ -1,3 +1,4 @@
+
 # 用正则化和最优化方法改进人工神经网络
 
 > 原文：<https://pub.towardsai.net/improving-artificial-neural-network-with-regularization-and-optimization-489befd6fa1e?source=collection_archive---------1----------------------->

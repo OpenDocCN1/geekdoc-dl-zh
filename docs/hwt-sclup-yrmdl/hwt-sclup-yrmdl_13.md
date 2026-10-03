@@ -1,59 +1,48 @@
+
+
 # 如何思考 GPU
 
 > 原文：[`jax-ml.github.io/scaling-book/gpus`](https://jax-ml.github.io/scaling-book/gpus)
 
 第十二部分 如何扩展您的模型 (第十一部分：结论 | 结束)
 
-我们在 Google 爱 TPU，但 GPU 也很好。本章深入探讨 GPU 的世界——每个芯片如何工作，它们如何相互连接，以及这对 LLM 意味着什么，特别是与 TPU 相比。虽然 NVIDIA、AMD、Intel 等公司有众多 GPU 架构，但在这里我们将专注于 NVIDIA GPU。本节基于 [第二章](https://jax-ml.github.io/scaling-book/tpus/) 和 [第五章](https://jax-ml.github.io/scaling-book/training)，因此鼓励您先阅读它们。  ### 内容
+我们在 Google 爱 TPU，但 GPU 也很好。本章深入探讨 GPU 的世界——每个芯片如何工作，它们如何相互连接，以及这对 LLM 意味着什么，特别是与 TPU 相比。虽然 NVIDIA、AMD、Intel 等公司有众多 GPU 架构，但在这里我们将专注于 NVIDIA GPU。本节基于 [第二章](https://jax-ml.github.io/scaling-book/tpus/) 和 [第五章](https://jax-ml.github.io/scaling-book/training)，因此鼓励您先阅读它们。
+
+### 内容
 
 什么是 GPU？
 
 +   内存
-
 +   GPU 规格摘要
-
 +   芯片级别的 GPU 与 TPU 对比
-
 +   测验 1：GPU 硬件
 
 网络
 
 +   节点级别
-
 +   测验 2：GPU 节点
-
 +   超越节点级别
-
 +   测验 3：超越节点级别
 
 GPU 上的集体操作如何工作？
 
 +   节点内集体操作
-
 +   跨节点集体操作
-
 +   测验 4：集体操作
 
 GPU 上 LLM 扩展的屋脊线
 
 +   数据并行
-
 +   张量并行
-
 +   专家并行
-
 +   管道并行
-
 +   示例
-
 +   LLM 在 GPU 上的扩展 TLDR
-
 +   测验 5：LLM 屋脊线
 
 致谢和进一步阅读附录
 
 +   附录 A：与 GB200 的变化
-
 +   附录 B：更多网络细节
 
 ## 什么是 GPU？
@@ -74,7 +63,7 @@ GPU 上 LLM 扩展的屋脊线
 
 每个 SM 被划分为 4 个相同的象限，NVIDIA 称之为 **SM 子分区**，每个子分区包含一个 Tensor Core、16k 32 位寄存器，以及一个 SIMD/SIMT 向量算术单元，称为 Warp Scheduler，其通道（ALU）NVIDIA 称为 **CUDA 核心数**。每个分区的核心组件可以说是 Tensor Core，它执行矩阵乘法并构成了其 FLOPs/s 的绝大多数，但它并不是唯一值得注意的组件。
 
-+   **CUDA Cores:** 每个子分区包含一组称为 CUDA Cores 的 ALU，它们执行 SIMD/SIMT 向量运算。每个 ALU 通常每周期可以执行 1 次算术运算，例如 f32.add。较新的 GPU 支持 FMA（融合乘加）指令，技术上每周期执行两次 FLOPs，这是 NVIDIA 毫不犹豫地将其报告规格翻倍的事实。每个子分区包含 32 个 fp32 核心（以及更少的 int32 和 fp64 核心），它们在每个周期执行相同的指令。像 TPU 的 VPU 一样，CUDA 核心负责 ReLU、逐点向量运算和归约（求和）。在 Tensor Core 引入之前，CUDA 核心是 GPU 的主要组件，用于渲染，包括光线-三角形交点和着色。在今天的游戏 GPU 上，它们仍然承担大量的渲染工作，而 Tensor Core 用于上采样（DLSS），这允许 GPU 以较低的分辨率（更少的像素=更少的工作）渲染，并使用 ML 进行上采样。
++   **CUDA Cores:** 每个子分区包含一组称为 CUDA Cores 的 ALU，它们执行 SIMD/SIMT 向量运算。每个 ALU 通常每周期可以执行 1 次算术运算，例如 `f32.add`。较新的 GPU 支持 FMA（融合乘加）指令，技术上每周期执行两次 FLOPs，这是 NVIDIA 毫不犹豫地将其报告规格翻倍的事实。每个子分区包含 32 个 fp32 核心（以及更少的 int32 和 fp64 核心），它们在每个周期执行相同的指令。像 TPU 的 VPU 一样，CUDA 核心负责 ReLU、逐点向量运算和归约（求和）。在 Tensor Core 引入之前，CUDA 核心是 GPU 的主要组件，用于渲染，包括光线-三角形交点和着色。在今天的游戏 GPU 上，它们仍然承担大量的渲染工作，而 Tensor Core 用于上采样（DLSS），这允许 GPU 以较低的分辨率（更少的像素=更少的工作）渲染，并使用 ML 进行上采样。
 
 +   **Tensor Core (TC):** 每个子分区都有自己的 Tensor Core，这是一个像 TPU MXU 一样的专用矩阵乘法单元。Tensor Core 代表了 GPU FLOPs/s 的大部分（例如，在 H100 上，我们有 990 bf16 TC TFLOP/s，而 CUDA 核心仅为 66 TFLOPs/s）。
 
@@ -159,19 +148,29 @@ GPU 最初用于渲染视频游戏，但自从 2010 年代深度学习兴起以�
 
 | GPU | TPU | H100 # | TPU v5p # |
 | --- | --- | --- | --- |
+
+
+
+
+# GPU 硬件与网络架构详解
+
+## 硬件规格对比
+
+| 组件 | 对应 TPU 组件 | 规格 | 数量 |
+|------|--------------|------|------|
 | SM（流多处理器） | 张量核心 | 132 | 2 |
 | 线程调度器 | VPU | 528 | 8 |
 | SMEM（L1 缓存） | VMEM | 32MB | 128MB |
 | 寄存器 | 向量寄存器（VRegs） | 32MB | 256kB |
 | 张量核心 | MXU | 528 | 8 |
 
-这种模块化的差异一方面使得 TPU 的构建成本更低、理解起来更简单，但同时也给编译器带来了更多的负担，使其能够正确地执行。因为 TPUs 只有一个控制线程，并且只支持向量化的 VPU-wide 指令，编译器需要手动流水线所有内存加载和 MXU/VPU 工作以避免停顿。GPU 程序员可以启动数十个不同的内核，每个内核都在一个完全独立的 SM 上运行。另一方面，这些内核可能会因为 L2 缓存的激烈争用或内存加载未能合并而导致性能极差；因为硬件控制了大部分的运行时，所以很难理解幕后发生了什么。因此，TPUs 通常可以通过更少的工作接近峰值性能。
+这种模块化的差异一方面使得 TPU 的构建成本更低、理解起来更简单，但同时也给编译器带来了更多的负担，使其能够正确地执行。因为 TPU 只有一个控制线程，并且只支持向量化的 `VPU-wide` 指令，编译器需要手动流水线所有内存加载和 `MXU/VPU` 工作以避免停顿。GPU 程序员可以启动数十个不同的内核，每个内核都在一个完全独立的 SM 上运行。另一方面，这些内核可能会因为 L2 缓存的激烈争用或内存加载未能合并而导致性能极差；因为硬件控制了大部分的运行时，所以很难理解幕后发生了什么。因此，TPU 通常可以通过更少的工作接近峰值性能。
 
-**历史上，单个 GPU 比同等 TPU 更强大（也更昂贵）：** 单个 H200 的 FLOPs/s 接近 TPU v5p 的两倍，HBM 为 1.5 倍。同时，在 Google Cloud 上，H200 的标价大约为每小时 10 美元，而 TPU v5p 为每小时 4 美元。TPUs 通常比 GPU 更多地依赖于将多个芯片连接在一起。
+**历史上，单个 GPU 比同等 TPU 更强大（也更昂贵）：** 单个 H200 的 FLOPs/s 接近 TPU v5p 的两倍，HBM 为 1.5 倍。同时，在 Google Cloud 上，H200 的标价大约为每小时 10 美元，而 TPU v5p 为每小时 4 美元。TPU 通常比 GPU 更多地依赖于将多个芯片连接在一起。
 
-**TPUs 拥有更多的快速缓存内存。** TPUs 还拥有比 GPU 的 SMEM（+TMEM）更多的 VMEM，并且这种内存可以用于以允许它们以极快的速度加载和使用的方式存储权重和激活。如果你能持续地将模型权重存储或预取到 VMEM 中，这可以使它们在 LLM 推理时更快。
+**TPU 拥有更多的快速缓存内存。** TPU 还拥有比 GPU 的 SMEM（+TMEM）更多的 VMEM，并且这种内存可以用于以允许它们以极快的速度加载和使用的方式存储权重和激活。如果你能持续地将模型权重存储或预取到 VMEM 中，这可以使它们在 LLM 推理时更快。
 
-### 测试 1：GPU 硬件
+## 测试 1：GPU 硬件
 
 这里有一些问题需要解决，以测试上述内容的一些内容。答案已提供，但在查看答案之前尝试回答问题可能是个好主意，手头拿着笔和纸。
 
@@ -191,7 +190,7 @@ GPU 最初用于渲染视频游戏，但自从 2010 年代深度学习兴起以�
 
 点击此处查看答案。
 
-**答案：** 对于 H100，我们有一个峰值 990e12 fp16 FLOPs 和 3.35e12 字节/秒的带宽。所以关键强度是 `990e12 / 3.35e12 = 295`，与 TPU 中的 240 相当接近。对于 B200，它是 `2250e12 / 8e12 = 281`，非常接近。这意味着，类似于 TPUs，我们需要一个大约 280 的批处理大小才能在矩阵乘法中达到计算限制。
+**答案：** 对于 H100，我们有一个峰值 990e12 fp16 FLOPs 和 3.35e12 字节/秒的带宽。所以关键强度是 `990e12 / 3.35e12 = 295`，与 TPU 中的 240 相当接近。对于 B200，它是 `2250e12 / 8e12 = 281`，非常接近。这意味着，类似于 TPU，我们需要一个大约 280 的批处理大小才能在矩阵乘法中达到计算限制。
 
 对于 H100 和 B200，我们都有 2x fp8 FLOPs，所以峰值强度也翻倍到 590 和 562，尽管在某些方面，如果我们考虑到我们的权重可能也会以 fp8 的形式加载，那么它似乎保持不变。
 
@@ -246,10 +245,10 @@ GPU 节点是一个小型单元，通常由 8 个 GPU（GB200 最多 72 个）�
 对于 Hopper 代（NVLink 4.0），每个 NVLink 链路有 25GB/s 的全双工带宽（B200 为 50GB/s），给我们从每个 GPU 到网络的`18 * 25=450GB/s`的全双工带宽。巨大的 NVSwitches 有高达 64 个 NVLink 端口，这意味着一个 8xH100 节点带有 4 个交换机可以处理高达`64 * 25e9 * 4=6.4TB/s`的带宽。以下是这些数字随着 GPU 代的变化的概述：
 
 | NVLink Gen | NVSwitch Gen | GPU Generation | NVLink Bandwidth (GB/s, full-duplex) | NVLink Ports / GPU | Node GPU to GPU bandwidth (GB/s full-duplex) | Node size (NVLink domain) | NVSwitches per node |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **3.0** | **2.0** | Ampere | 25 | 12 | 300 | 8 | 6 |
-| **4.0** | **3.0** | Hopper | 25 | 18 | 450 | 8 | 4 |
-| **5.0** | **4.0** | Blackwell | 50 | 18 | 900 | 8/72 | 2/18 |
+|------------|--------------|----------------|---------------------------------------|--------------------|-----------------------------------------------|---------------------------|---------------------|
+| **3.0**    | **2.0**      | Ampere         | 25                                    | 12                 | 300                                          | 8                         | 6                   |
+| **4.0**    | **3.0**      | Hopper         | 25                                    | 18                 | 450                                          | 8                         | 4                   |
+| **5.0**    | **4.0**      | Blackwell      | 50                                    | 18                 | 900                                          | 8/72                      | 2/18                |
 
 Blackwell（B200）有 8 个 GPU 的节点。GB200NVL72 支持更大的 NVLink 域，最多 72 个 GPU。我们展示了 8 和 72 个 GPU 系统的详细信息。
 
@@ -285,9 +284,13 @@ Blackwell（B200）有 8 个 GPU 的节点。GB200NVL72 支持更大的 NVLink �
 
 <picture>![](img/b86223de29bf3943a72cda7285f7a78d.png)</picture>
 
+
+
+### 图示：DGX SuperPod 架构
+
 **图示：** 1024 节点（有时为 127 个节点）的参考 1024 H100 DGX SuperPod 的图表，每个节点配备 8 个 H100 GPU，连接到 InfiniBand 扩展网络。32 节点（256 个 GPU）的集合被称为“可扩展单元”或 SU。叶子和脊 IB 交换机提供了足够的带宽，以实现节点之间的完全对分带宽。
 
-**可扩展单元：** 每组 32 个节点被称为“可扩展单元”（或 SU），位于一组 8 个叶 InfiniBand 交换机之下。这个 SU 有 256 个 GPU，每个节点有 4 个 NVSwitches 和 8 个 Infiniband 叶交换机。所有显示的电缆都是 InfiniBand NDR（50GB/s 全双工）和 64 端口 NDR IB 交换机（每个端口 50GB/s）。*请注意，IB 交换机的带宽是 NVSwitches 的两倍（64 个端口，每个端口 400 Gbps 链路）。*
+**可扩展单元：** 每组 32 个节点被称为“可扩展单元”（或 SU），位于一组 8 个叶 InfiniBand 交换机之下。这个 SU 有 256 个 GPU，每个节点有 4 个 NVSwitches 和 8 个 Infiniband 叶交换机。所有显示的电缆都是 InfiniBand NDR（50GB/s 全双工）和 64 端口 NDR IB 交换机（每个端口 50GB/s）。请注意，IB 交换机的带宽是 NVSwitches 的两倍（64 个端口，每个端口 400 Gbps 链路）。
 
 **SuperPod**：整体 SuperPod 然后通过 16 个顶级“脊柱”IB 交换机连接 4 个这样的 SU，给我们提供了 1024 个 GPU，512 个节点级 NVSwitches，32 个叶子 IB 交换机，和 16 个脊柱 IB 交换机，总共 560 个交换机。叶子交换机以 32 个节点的组连接到节点，因此每个 256 个 GPU 的组有 8 个叶子交换机。所有叶子交换机都连接到所有脊柱交换机。
 
@@ -411,6 +414,8 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 
 然而，在实践中，我们观察到启用 SHARP 后带宽大约增加了 30%，而预测值为 75%。这仅使我们的有效集体带宽达到大约 480GB/s，而不是近两倍。
 
+
+
 <picture>![](img/737b80c0e44ac61c284b799cf72397e6.png)</picture>
 
 **图示：** 在节点内启用或未启用 NVIDIA SHARP 的情况下，AllReduce 算法的带宽的实证测量。增益相当于在峰值时大约 30% 的吞吐量提升，尽管从算法上讲，它应该能够实现接近 75% 的增益。
@@ -506,12 +511,9 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 **答案：** 让我们一步一步来做，通过分析归约的各个部分：
 
 1.  每个 GPU 向交换机发送 $B / MN$ 字节，总流入为 $NB / MN = B / M$ 字节。
-
-1.  我们将完整的 $B / M$ 字节发送到脊交换机。
-
-1.  我们从脊交换机流入 $B * (M - 1) / M$ 字节。
-
-1.  我们流出 $B - B / MN$ 字节 N 次，总共流出 $N * (B - B / MN) = NB - B / M$。
+2.  我们将完整的 $B / M$ 字节发送到脊交换机。
+3.  我们从脊交换机流入 $B * (M - 1) / M$ 字节。
+4.  我们流出 $B - B / MN$ 字节 N 次，总共流出 $N * (B - B / MN) = NB - B / M$。
 
 总共是 $B$ 字节流入和 $BN$ 字节流出，因此我们应该在流出处成为瓶颈，总时间将是 $T_\text{AllGather} = BN / W_\text{node} = B / \text{450e9}$。
 
@@ -524,12 +526,9 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 **答案：** 如前所述，让我们一步一步来做。
 
 1.  每个 GPU 发送 $B * (N - 1) / N$ 字节，因此我们有 $N * B * (N - 1) / N = B * (N - 1)$ 字节流入。
-
-1.  我们累加部分和，并将 $B / N$ 字节发送回每个 GPU，因此 $N * B / N = B$ 字节流出。
-
-1.  我们在本地对残差进行部分求和，然后将这些数据发送回交换机。这总共是 $N * B / N = B$ 字节流入。
-
-1.  我们捕获所有碎片并将它们多播，发送 $B * (N - 1) / N$ 到 N 个目的地，总共流出 $B * (N - 1) / N * N = B * (N - 1)$ 字节。
+2.  我们累加部分和，并将 $B / N$ 字节发送回每个 GPU，因此 $N * B / N = B$ 字节流出。
+3.  我们在本地对残差进行部分求和，然后将这些数据发送回交换机。这总共是 $N * B / N = B$ 字节流入。
+4.  我们捕获所有碎片并将它们多播，发送 $B * (N - 1) / N$ 到 N 个目的地，总共流出 $B * (N - 1) / N * N = B * (N - 1)$ 字节。
 
 因此，总字节数为 $B * (N - 1) + B = BN$ 字节流入和流出。这支持整体吞吐量正好为 $B / W_\text{egress}$。
 
@@ -571,9 +570,11 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 
 **注意**：GPU 和节点的出带宽决定了我们 LLMs 的 rooflines。我们将使用术语 $W_\text{collective}$ 来描述 GPU 或节点带宽，具体取决于我们是在节点内部还是节点级别以上操作。
 
-让我们看看我们像为 TPUs 做的那样，对于 **数据并行、张量并行、流水线并行、专家并行** 以及它们的组合来查看计算通信 rooflines。在本节的其余部分，我们将专注于特定计算的 H100 rooflines。GB200-NVL72 有相同的一般 rooflines，但由于我们具有更大的节点出带宽，我们有时会在节点级别上成为瓶颈。
 
-### 数据并行
+
+让我们看看我们像为 TPUs 做的那样，对于**数据并行、张量并行、流水线并行、专家并行**以及它们的组合来查看计算通信 rooflines。在本节的其余部分，我们将专注于特定计算的 H100 rooflines。GB200-NVL72 有相同的一般 rooflines，但由于我们具有更大的节点出带宽，我们有时会在节点级别上成为瓶颈。
+
+## 数据并行
 
 如前所述，DP 和 ZeRO 分片在反向传播中涉及权重 AllReduce 或 ReduceScatter + AllGather。由于这两者成本相同，对于纯数据并行或 FSDP *没有网络减少*，在反向传播中，每层，具有大小为 X 的轴：
 
@@ -585,9 +586,9 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 
 其中 $W_\text{collective}$ 是 GPU 或节点级别的出带宽，具体取决于我们是在节点内部还是节点之间进行分片。因此：
 
-+   **在节点内部**，我们只需要每个 GPU 的 **标记** 批次大小 > $\text{990e12} / \text{450e9} = 2200$。
++ **在节点内部**，我们只需要每个 GPU 的**标记**批次大小 > $\text{990e12} / \text{450e9} = 2200$。
 
-+   **在 SU 内部或脊级别**，BS > $\text{990e12} / \text{400e9} = 2475$。
++ **在 SU 内部或脊级别**，BS > $\text{990e12} / \text{400e9} = 2475$。
 
 这比在 TPU 上要高得多，TPU 上的数字是 850，所有三个轴都是如此。例如，在 16000 个 H100 上训练的 LLaMA-3 需要至少 40M 个标记的批次（作为参考，他们使用了 16M）。在 2048 个 H800 GPU 上训练的 DeepSeek v3，带宽较低为 300GB/s（而不是 H100 上的 450GB/s），需要 $\text{990e12} / \text{300e9} = 3300$ 个标记的 GPU，或者大约 6.7M（实际上他们使用了 4M）。
 
@@ -611,7 +612,7 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 
 **要点：** 数据并行和 ZeRO 分片需要在 H100 或 B200 上每个 GPU 的批大小约为 2500 个 token，以在计算受限的情况下运行，假设完美的重叠和 FLOPs 利用率。对于 MoE 模型，这增加了一个因子$E / k$，即总参数与激活参数的比例。当进行少量数据并行时，关键的批大小会减小。
 
-### 张量并行
+## 张量并行
 
 张量并行需要在激活上执行 AllGather 和 ReduceScatter 操作，我们需要将其与 MLP FLOPs 重叠。换句话说，在正向传递中，我们有
 
@@ -625,7 +626,7 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 
 **要点：** 当$Y > F / 2475$时，张量并行在 Y 大小的轴上，前馈维度为 F 时，变为通信限制，这通常限制我们只能进行节点内 TP 或最多 2 节点 TP。
 
-### 专家并行
+## 专家并行
 
 如我们上面已经提到的，混合专家（MoE）模型具有 E 倍多的模型权重，但只有 k 倍多的 FLOPs，这使得数据并行变得非常困难。我们可以通过在专家维度上分片我们的权重来在一定程度上减轻这一点，即 W[in][E[Z], D, F]。为了执行 MLP 块，我们需要引入 2x AllToAll 来将我们的激活发送到相应的专家。
 
@@ -639,7 +640,7 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 
 **要点：** 如果 $F < 8 * C / W_\text{node}$，专家并行可以跨越 1-2 个节点，成本与 TP 相似（略低），或者如果 $F > 8 * C / W_\text{node}$，我们可以以相对较低的成本进行大量的专家并行（多达$E$个节点）。
 
-### 流水线并行
+## 流水线并行
 
 管道并行将层分布在节点之间，通信成本极低，因为我们只是在每几层发送一小批激活。历史上，流水线一直受到“流水线气泡”的困扰，但有了新的零气泡流水线方法，通常可以避免这种情况。
 
@@ -667,49 +668,49 @@ GPU 可以执行与 TPU 相同的所有集体操作：ReduceScatter、AllGather�
 
 **关于延迟的注意事项：**如前所述，即使消息相当大，GPU 也难以实现全 AllReduce 带宽。这意味着即使从理论上讲，我们可以跨多个节点扩展例如专家并行 AllToAlls，我们可能也难以实现总带宽的 50%。这意味着我们确实尝试将 TP 或 EP 保持在更少的节点内，以最小化延迟开销。
 
-### 示例
+## 示例
 
 **DeepSeek 做了什么？** 作为参考，[DeepSeek V3](https://arxiv.org/abs/2412.19437)使用 2048 个 H800 GPU 进行训练，
 
-+   涵盖 8 个节点的 64 路专家并行（EP）
++ 涵盖 8 个节点的 64 路专家并行（EP）
 
-+   16 路流水线并行（PP）
++ 16 路流水线并行（PP）
 
-+   2 路 ZeRO-1 数据并行（DP）
++ 2 路 ZeRO-1 数据并行（DP）
 
 他们有一个稳定的批处理大小为`4096 * 15360 = 62,914,560`个标记，或者每个 GPU 30k 个标记。你可以看到这已经相当大了，但他们的模型也非常稀疏（k=8，E=256），因此你需要一个相当大的批处理大小。你可以看到，在 64 路 EP 和 16 路 PP 的情况下，我们最终实现了总共 1024 路模型并行，这意味着 AllReduce 是在脊级别完成的，而且因为它只有 2 路，所以在实际中我们得到了$2 / (2 - 1) = 2$倍的带宽。这也帮助减少了最终数据并行 AllReduce 与最终流水线阶段的重叠成本。
 
 **LLaMA-3 做了什么？** LLaMA-3 在 16k 个 GPU 上使用 16M 个标记的批处理大小进行训练，或者大约每个 GPU 1k 个标记。他们做了：
 
-+   节点内的 8 路张量并行（TP）
++ 节点内的 8 路张量并行（TP）
 
-+   16 路流水线并行（PP）
++ 16 路流水线并行（PP）
 
-+   128 路 ZeRO-1 数据并行
++ 128 路 ZeRO-1 数据并行
 
 这也是一个密集模型，所以一般来说这些事情都很简单。16 路 PP 将数据并行 AllReduce 的成本降低了 16 倍，这有助于我们减少关键批处理大小。
 
-### LLM 在 GPU 上的扩展 TLDR
+## LLM 在 GPU 上的扩展 TLDR
 
 让我们回顾一下到目前为止我们已经学到的内容：
 
-+   **数据并行性或 FSDP（ZeRO-1/3）需要每个 GPU 大约 2500 个 token 的本地批量大小**，尽管在理论上，网络中的减少+纯 DP 可以减少这一点。
++ **数据并行性或 FSDP（ZeRO-1/3）需要每个 GPU 大约 2500 个 token 的本地批量大小**，尽管在理论上，网络中的减少+纯 DP 可以减少这一点。
 
-+   **张量并行性在 8 路以上是计算受限的**，但我们缺乏带宽来扩展超过这个范围，否则就会成为通信受限。这主要限制我们只能在一个 NVLink 域内（即单节点或需要使用 GB200NVL72 与 72 个 GPU）。
++ **张量并行性在 8 路以上是计算受限的**，但我们缺乏带宽来扩展超过这个范围，否则就会成为通信受限。这主要限制我们只能在一个 NVLink 域内（即单节点或需要使用 GB200NVL72 与 72 个 GPU）。
 
-+   **任何跨越多个节点的模型并行形式都可以进一步降低 FSDP 的成本**，因此我们通常希望混合 PP + EP + TP 以跨越多个节点并降低 FSDP 成本。
++ **任何跨越多个节点的模型并行形式都可以进一步降低 FSDP 的成本**，因此我们通常希望混合 PP + EP + TP 以跨越多个节点并降低 FSDP 成本。
 
-+   **如果能够处理零气泡流水线的代码复杂性并保持批量大小相当大以避免数据并行瓶颈，则流水线并行性效果良好。** 流水线通常会使 ZeRO-3 变得不可能（因为需要在每个流水线阶段进行 AllGather），但可以改为使用 ZeRO-1。
++ **如果能够处理零气泡流水线的代码复杂性并保持批量大小相当大以避免数据并行瓶颈，则流水线并行性效果良好。** 流水线通常会使 ZeRO-3 变得不可能（因为需要在每个流水线阶段进行 AllGather），但可以改为使用 ZeRO-1。
 
 **从高层次来看，这为我们提供了在 GPU 上分片大型模型的配方：**
 
-+   对于相对较小的密集模型，如果具有批量大小，则激进的 FSDP 效果很好，如果需要，可能还需要一些流水线或张量并行性。
++ 对于相对较小的密集模型，如果具有批量大小，则激进的 FSDP 效果很好，如果需要，可能还需要一些流水线或张量并行性。
 
-+   对于较大的密集模型，1-2 节点 TP + 多节点 PP + 纯 DP 的组合效果良好。
++ 对于较大的密集模型，1-2 节点 TP + 多节点 PP + 纯 DP 的组合效果良好。
 
-+   对于 MoEs，上述规则适用，但我们还可以进行专家并行性，这通常是我们更愿意选择的 TP。如果$F > 8 * C / W_\text{node}$，我们可以进行大量的多节点专家并行性，否则我们限制在约 2 节点 EP。
++ 对于 MoEs，上述规则适用，但我们还可以进行专家并行性，这通常是我们更愿意选择的 TP。如果$F > 8 * C / W_\text{node}$，我们可以进行大量的多节点专家并行性，否则我们限制在约 2 节点 EP。
 
-### 测验 5：LLM 屋顶线
+## 测验 5：LLM 屋顶线
 
 **问题 1 [B200 屋顶线]：** B200 DGX SuperPod（**不是 GB200 NVL72**）在节点内部有 2 倍的带宽（900GB/s 出口），但在扩展网络中的带宽相同（400GB/s）([来源](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/network-fabrics.html))。总 FLOPs 已在上面报告。这如何改变模型和数据并行的屋顶线？
 
@@ -723,27 +724,33 @@ GB200 SuperPods 带有 72-GPU 节点的改变是通过增加更多的出口带�
 
 **问题 2 [如何分片 LLaMA-3 70B]：** 考虑 LLaMA-3 70B，使用 bfloat16 进行训练，并使用 Adam 优化器状态。
 
-1.  至少，我们需要多少个 H100 来简单地存储权重和优化器？
+1. 至少，我们需要多少个 H100 来简单地存储权重和优化器？
 
-1.  假设我们想在 4096 个 H100 GPU 上训练 15T 个标记。假设我们实现了 45%的 MFU（模型 FLOPs 利用率）。训练需要多长时间？
+2. 假设我们想在 4096 个 H100 GPU 上训练 15T 个标记。假设我们实现了 45%的 MFU（模型 FLOPs 利用率）。训练需要多长时间？
 
-1.  LLaMA-3 70B 有`F = 28,672`，并且使用大约 4M 个标记的批大小进行训练。在不被通信限制的情况下，我们最多可以进行多少模型并行？加上纯 DP，我们能否在 4k 芯片上保持计算限制的情况下训练 LLaMA-3？ZeRO-3 呢？8 路流水线呢？*注意：考虑通信成本和 GPU 内存使用。*
+3. LLaMA-3 70B 有`F = 28,672`，并且使用大约 4M 个标记的批大小进行训练。在不被通信限制的情况下，我们最多可以进行多少模型并行？加上纯 DP，我们能否在 4k 芯片上保持计算限制的情况下训练 LLaMA-3？ZeRO-3 呢？8 路流水线呢？*注意：考虑通信成本和 GPU 内存使用。*
 
 点击此处查看答案。
 
-1.  我们需要 2 个字节的权重和 8 个字节的优化器状态，所以至少需要 700GB。有 80GB 的 DRAM，我们至少需要 9 个 GPU，或者（向上取整）至少 2 个 8xH100 节点。这将花费很长时间来训练，而且无法保存梯度检查点，但这是一个下限。
+1. 我们需要 2 个字节的权重和 8 个字节的优化器状态，所以至少需要 700GB。有 80GB 的 DRAM，我们至少需要 9 个 GPU，或者（向上取整）至少 2 个 8xH100 节点。这将花费很长时间来训练，而且无法保存梯度检查点，但这是一个下限。
 
-1.  这将需要总共`6 * 70e9 * 15e12 = 6.3e24 bf16 FLOPs`。每个 GPU 可以执行`990e12` FLOPs，所以在 45%的 MFU（模型 FLOPs 利用率）下，我们可以做到 1.8e18 FLOPs/s。因此，整个过程将需要 3.5e6 秒，即 40 天。
 
-1.  在节点内部，我们有 450GB/s 的带宽，所以限制大约是`F / 1995 = 28672 / 1995 = 14.372`。由于这没有跨越 2 个节点，这实际上意味着我们最多会进行 8 路模型并行。
 
-    1.  这将需要我们进行 512 路动态规划（DP）。首先，我们需要看看我们是否有足够的内存。由于我们的模型只分片了 8 路，这意味着`700GB / 8 = 87.5GB / GPU`，这不会合适，所以不行！
+# 计算与性能分析
 
-    1.  使用 ZeRO-3 和 8 路 TP，我们将进行 512 路 ZeRO-3。由于我们积极分片了所有内容，所以这不会有任何内存问题。我们将有每个 GPU 的批大小为`4e6 / 4096 = 976`。这相当低，甚至低于我们的纯 DP 限制，而且这是两倍的限制，因为我们必须移动我们的权重。所以不行。
+1. 这将需要总共`6 * 70e9 * 15e12 = 6.3e24 bf16 FLOPs`。每个 GPU 可以执行`990e12` FLOPs，所以在 45% 的 MFU（模型 FLOPs 利用率）下，我们可以做到`1.8e18 FLOPs/s`。因此，整个过程将需要`3.5e6`秒，即 40 天。
 
-    1.  使用 8 路流水线，每个模型并行分片现在跨越 8 个节点。正如我们所看到的，这减少了我们叶子级 AllGathers 的成本 8 倍，因此那里的整体 AllReduce/AllGather 带宽从 400GB/s 增加到`8 * 400GB/s = 3200GB/s`。因此，屋顶线是`990e12 / 3200e9 = 309`，所以我们应该是安全的！我们只需要有效地实现流水线。
+1. 在节点内部，我们有`450GB/s`的带宽，所以限制大约是`F / 1995 = 28672 / 1995 = 14.372`。由于这没有跨越 2 个节点，这实际上意味着我们最多会进行 8 路模型并行。
 
-**问题 3 [Megatron-LM 超参数]**：考虑来自[Megatron-LM 仓库](https://github.com/NVIDIA/Megatron-LM)的这张图，突出显示他们高 MFU（模型 FLOPs 利用率）数值。
+    1. 这将需要我们进行 512 路动态规划（DP）。首先，我们需要看看我们是否有足够的内存。由于我们的模型只分片了 8 路，这意味着`700GB / 8 = 87.5GB / GPU`，这不会合适，所以不行！
+
+    1. 使用 ZeRO-3 和 8 路 TP，我们将进行 512 路 ZeRO-3。由于我们积极分片了所有内容，所以这不会有任何内存问题。我们将有每个 GPU 的批大小为`4e6 / 4096 = 976`。这相当低，甚至低于我们的纯 DP 限制，而且这是两倍的限制，因为我们必须移动我们的权重。所以不行。
+
+    1. 使用 8 路流水线，每个模型并行分片现在跨越 8 个节点。正如我们所看到的，这减少了我们叶子级 AllGathers 的成本 8 倍，因此那里的整体 AllReduce/AllGather 带宽从`400GB/s`增加到`8 * 400GB/s = 3200GB/s`。因此，屋顶线是`990e12 / 3200e9 = 309`，所以我们应该是安全的！我们只需要有效地实现流水线。
+
+## 问题 3 [Megatron-LM 超参数]
+
+考虑来自[Megatron-LM 仓库](https://github.com/NVIDIA/Megatron-LM)的这张图，突出显示他们高 MFU（模型 FLOPs 利用率）数值。
 
 <picture>![](img/62e642e4ba8b9721137b8c764c106f95.png)</picture>
 
@@ -753,11 +760,9 @@ GB200 SuperPods 带有 72-GPU 节点的改变是通过增加更多的出口带�
 
 **答案**：让我们从每个 GPU 的批大小开始。
 
-+   **16B**：`192 * 4096 / 192 = 4096`个标记每个 GPU
-
-+   **70B**：每个 GPU `384 * 4096 / 768 = 2048` 个标记
-
-+   **314B**：每个 GPU `1536 * 4096 / 3072 = 2048` 个标记
++ **16B**：`192 * 4096 / 192 = 4096`个标记每个 GPU
++ **70B**：每个 GPU `384 * 4096 / 768 = 2048` 个标记
++ **314B**：每个 GPU `1536 * 4096 / 3072 = 2048` 个标记
 
 这意味着除了第一个之外，这些都在每个批次大约 2k 个标记左右，这明显接近我们为 FSDP 计算的关键阈值。我们根据脊柱级别缩减计算了这个界限，它应该在这里大致发挥作用。然而，对于 70B 和 314B 来说，因为我们有 16 和 64 路模型（PP + TP）分片，我们在脊柱级别获得了 2 倍和 8 倍更好的吞吐量，这意味着我们应该在大约 1k 和 300 个标记/步时分别处于计算瓶颈。
 
@@ -765,39 +770,25 @@ GB200 SuperPods 带有 72-GPU 节点的改变是通过增加更多的出口带�
 
 本章在很大程度上依赖于许多知识渊博的 GPU 专家的帮助，包括：
 
-+   Adam Paszke，他帮助解释了 GPU 上内核编程的现实。
-
-+   Swapnil Patil，他首先解释了 GPU 网络的工作原理。
-
-+   Stas Bekman，他指出 GPU 的实际现实往往与宣称的规格不同。
-
-+   Reiner Pope，他帮助澄清了 GPU 和 TPU 在硬件层面的比较。
-
-+   Frédéric Bastien，他提供了关于芯片级故事的详细反馈。
-
-+   Nouamane Tazi，他在 LLM 在 GPU 上的训练经验帮助改进了屋顶线部分。
-
-+   Sanford Miller，他帮助我理解了 GPU 如何进行网络连接以及 NVIDIA 的规格与现场通常部署的内容相比如何。
++ Adam Paszke，他帮助解释了 GPU 上内核编程的现实。
++ Swapnil Patil，他首先解释了 GPU 网络的工作原理。
++ Stas Bekman，他指出 GPU 的实际现实往往与宣称的规格不同。
++ Reiner Pope，他帮助澄清了 GPU 和 TPU 在硬件层面的比较。
++ Frédéric Bastien，他提供了关于芯片级故事的详细反馈。
++ Nouamane Tazi，他在 LLM 在 GPU 上的训练经验帮助改进了屋顶线部分。
++ Sanford Miller，他帮助我理解了 GPU 如何进行网络连接以及 NVIDIA 的规格与现场通常部署的内容相比如何。
 
 关于 GPU 有很多好的阅读材料，但其中一些我最喜欢的包括：
 
-+   [SemiAnalysis 的 NVIDIA Tensor Core 发展史](https://semianalysis.com/2025/06/23/nvidia-tensor-core-evolution-from-volta-to-blackwell/)：一篇出色的文章，描述了 GPU 如何从视频游戏引擎转变为机器学习加速器。
-
-+   [SemiAnalysis 对 Blackwell 性能的分析](https://semianalysis.com/2024/04/10/nvidia-blackwell-perf-tco-analysis/)：阅读此文档以了解 NVIDIA 下一代 GPU。
-
-+   [H100 DGX SuperPod 参考文档](https://docs.nvidia.com/dgx-superpod-reference-architecture-dgx-h100.pdf)：关于如何将更大的 GPU 集群进行网络连接的干燥但实用的阅读材料。[这里](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/network-fabrics.html#compute-fabric-576)是关于 GB200 系统的类似文档。
-
-+   [Hot Chips 关于 NVLink 交换机的讨论](https://hc34.hotchips.org/assets/program/conference/day2/Network%20and%20Switches/NVSwitch%20HotChips%202022%20r5.pdf)：关于 NVLink 和 NCCL 集体操作的有趣阅读，特别是包括网络缩减。
-
-+   [DeepSeek-V3 技术报告](https://arxiv.org/pdf/2412.19437)：一个大型半开放 LLM 训练报告的好例子，描述了他们如何选择他们的分片设置。
-
-+   [如何优化 CUDA 矩阵乘法](https://siboehm.com/articles/22/CUDA-MMM)：一篇优秀的博客，描述了如何使用 CUDA 核心实现高效的矩阵乘法，并关注 GPU 上的缓存一致性。
-
-+   [HuggingFace 超大规模操作手册](https://huggingface.co/spaces/nanotron/ultrascale-playbook)：一个关于 GPU 上 LLM 并行化的指南，部分启发了本章。
-
-+   [从第一性原理让深度学习冷下来](https://horace.io/brrr_intro.html)：一个更侧重于 GPU 和 PyTorch 的教程，关于 LLM rooflines 和性能工程。
-
-+   [康奈尔理解 GPU 架构网站](https://cvw.cac.cornell.edu/gpu-architecture)：与本书类似的指南，更具体地比较了 GPU 和 CPU 的内部结构。
++ [SemiAnalysis 的 NVIDIA Tensor Core 发展史](https://semianalysis.com/2025/06/23/nvidia-tensor-core-evolution-from-volta-to-blackwell/)：一篇出色的文章，描述了 GPU 如何从视频游戏引擎转变为机器学习加速器。
++ [SemiAnalysis 对 Blackwell 性能的分析](https://semianalysis.com/2024/04/10/nvidia-blackwell-perf-tco-analysis/)：阅读此文档以了解 NVIDIA 下一代 GPU。
++ [H100 DGX SuperPod 参考文档](https://docs.nvidia.com/dgx-superpod-reference-architecture-dgx-h100.pdf)：关于如何将更大的 GPU 集群进行网络连接的干燥但实用的阅读材料。[这里](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/network-fabrics.html#compute-fabric-576)是关于 GB200 系统的类似文档。
++ [Hot Chips 关于 NVLink 交换机的讨论](https://hc34.hotchips.org/assets/program/conference/day2/Network%20and%20Switches/NVSwitch%20HotChips%202022%20r5.pdf)：关于 NVLink 和 NCCL 集体操作的有趣阅读，特别是包括网络缩减。
++ [DeepSeek-V3 技术报告](https://arxiv.org/pdf/2412.19437)：一个大型半开放 LLM 训练报告的好例子，描述了他们如何选择他们的分片设置。
++ [如何优化 CUDA 矩阵乘法](https://siboehm.com/articles/22/CUDA-MMM)：一篇优秀的博客，描述了如何使用 CUDA 核心实现高效的矩阵乘法，并关注 GPU 上的缓存一致性。
++ [HuggingFace 超大规模操作手册](https://huggingface.co/spaces/nanotron/ultrascale-playbook)：一个关于 GPU 上 LLM 并行化的指南，部分启发了本章。
++ [从第一性原理让深度学习冷下来](https://horace.io/brrr_intro.html)：一个更侧重于 GPU 和 PyTorch 的教程，关于 LLM rooflines 和性能工程。
++ [康奈尔理解 GPU 架构网站](https://cvw.cac.cornell.edu/gpu-architecture)：与本书类似的指南，更具体地比较了 GPU 和 CPU 的内部结构。
 
 ## 附录 A：GB200 如何变化？
 
@@ -829,11 +820,9 @@ Blackwell 介绍了许多主要的网络变更，包括带宽翻倍的整体 NVL
 
 在每个级别，我们可能会因为可用的链路带宽或总交换机带宽而成为瓶颈。
 
-+   **节点级别：** 在节点级别，我们有 4 * 1.6TB/s = 6.4TB/s 的 NVSwitch 带宽，但我们的每个 8 个 GPU 只能向交换机输出 450GB/s，这意味着我们在节点内部实际上有一个峰值带宽为 450e9 * 8 = 3.6TB/s（全双工）。
-
-+   **SU/leaf 级别：** 在 SU 级别，我们有 8 个交换机以全对全的方式连接 32 个节点，使用 1x400 Gbps Infiniband。这给我们从节点处提供了 8 * 32 * 400 / 8 = 12.8TB/s 的出带宽，并且在交换机级别我们有 8 * 1.6TB/s = 12.8TB/s 的带宽，因此两者完全一致。
-
-+   **脊级别：** 在脊级别，我们有 16 个交换机通过 2x400 Gbps 链接连接 32 个叶子交换机，因此我们有 32 * 16 * 400 * 2 / 8 = 51.2TB/s 的出带宽。这 16 个交换机给我们 16 * 1.6TB/s = 25.6TB/s 的带宽，因此这是此级别的瓶颈。
++ **节点级别：** 在节点级别，我们有`4 * 1.6TB/s = 6.4TB/s`的 NVSwitch 带宽，但我们的每个 8 个 GPU 只能向交换机输出 450GB/s，这意味着我们在节点内部实际上有一个峰值带宽为`450e9 * 8 = 3.6TB/s`（全双工）。
++ **SU/leaf 级别：** 在 SU 级别，我们有 8 个交换机以全对全的方式连接 32 个节点，使用 1x400 Gbps Infiniband。这给我们从节点处提供了`8 * 32 * 400 / 8 = 12.8TB/s`的出带宽，并且在交换机级别我们有`8 * 1.6TB/s = 12.8TB/s`的带宽，因此两者完全一致。
++ **脊级别：** 在脊级别，我们有 16 个交换机通过 2x400 Gbps 链接连接 32 个叶子交换机，因此我们有`32 * 16 * 400 * 2 / 8 = 51.2TB/s`的出带宽。这 16 个交换机给我们`16 * 1.6TB/s = 25.6TB/s`的带宽，因此这是此级别的瓶颈。
 
 每个 GPU，这给我们节点级别的 450GB/s GPU 到 GPU 带宽，SU 级别的 50GB/s，以及脊级别的 25 GB/s。
 
@@ -861,7 +850,7 @@ TPU v5p 带宽（1 轴）：
 
 **关于 AllToAll 成本的更多内容：**
 
-在这里，我们可以将近似值 $\min(K / Z) * (Z - 1) / Z$ 与真实值 $(1 - ((Z - 1) / Z) ** K) * (Z - 1) / Z$ 进行比较。它们很相似，除了 $Z$ 的值较小的情况。
+在这里，我们可以将近似值`min(K / Z) * (Z - 1) / Z`与真实值`(1 - ((Z - 1) / Z) ** K) * (Z - 1) / Z`进行比较。它们很相似，除了`Z`的值较小的情况。
 
 <picture>![](img/c17aebd30020f1753192528d84066198.png)</picture>
 
@@ -874,19 +863,19 @@ TPU v5p 带宽（1 轴）：
 在学术环境中进行归属时，请引用此工作如下：
 
 ```py
- Austin et al., "How to Scale Your Model", Google DeepMind, online, 2025. 
+Austin et al., "How to Scale Your Model", Google DeepMind, online, 2025.
 ```
 
 或者作为一个 BibTeX 条目：
 
 ```py
- @article{scaling-book,
-      title = {How to Scale Your Model},
-      author = {Austin, Jacob and Douglas, Sholto and Frostig, Roy and Levskaya, Anselm and Chen, Charlie and Vikram, Sharad
-      and Lebron, Federico and Choy, Peter and Ramasesh, Vinay and Webson, Albert and Pope, Reiner},
-      publisher = {Google DeepMind},
-      howpublished = {Online},
-      note = {Retrieved from https://jax-ml.github.io/scaling-book/},
-      year = {2025}
-    } 
-``` 
+@article{scaling-book,
+    title = {How to Scale Your Model},
+    author = {Austin, Jacob and Douglas, Sholto and Frostig, Roy and Levskaya, Anselm and Chen, Charlie and Vikram, Sharad
+    and Lebron, Federico and Choy, Peter and Ramasesh, Vinay and Webson, Albert and Pope, Reiner},
+    publisher = {Google DeepMind},
+    howpublished = {Online},
+    note = {Retrieved from https://jax-ml.github.io/scaling-book/},
+    year = {2025}
+}
+```

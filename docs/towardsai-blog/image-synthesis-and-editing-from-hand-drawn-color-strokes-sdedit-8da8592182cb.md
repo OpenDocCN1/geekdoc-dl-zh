@@ -1,8 +1,9 @@
-# 手绘彩色笔画的图像合成和编辑。不再需要繁琐的训练！
+
+# 手绘彩色笔画的图像合成和编辑：不再需要繁琐的训练！
 
 > 原文：<https://pub.towardsai.net/image-synthesis-and-editing-from-hand-drawn-color-strokes-sdedit-8da8592182cb?source=collection_archive---------2----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
 ## 告别复杂的 GAN 和变压器架构，实现图像生成。这种新方法可以从任何基于用户的输入生成新图像。
 
@@ -20,15 +21,15 @@ SDEdit 示例。图片来自 [SDEdit，孟等，2021](https://chenlin9.github.io
 
 ![](img/50d63449999e8bbe36da9f62223c0e58.png)
 
-GANs 生成过程。需要两个数据集:真实人脸和卡通风格
+GANs 生成过程。需要两个数据集：真实人脸和卡通风格
 
 这个名为 SDEdits 的模型使用随机微分方程或 SDEs，这意味着通过注入高斯噪声，他们将任何复杂的数据分布转换为已知的先验分布。这个已知的分布在训练期间被看到，并且这是模型被训练以重建图像的基础。因此，该模型学习如何将这种高斯噪声转换成噪声更小的图像，并重复它，直到我们得到符合所需风格的图像。这种方法适用于任何类型的输入，因为如果你给它添加足够的噪声，图像将变得如此嘈杂，以至于它加入了已知的分布。
 
 ![](img/0368c425154799c9f842e4e906f4abe3.png)
 
-SDEdit 扰动(噪声附加)。图片来自 [SDEdit，孟等，2021](https://chenlin9.github.io/SDEdit/)
+SDEdit 扰动（噪声附加）。图片来自 [SDEdit，孟等，2021](https://chenlin9.github.io/SDEdit/)
 
-然后，该模型可以接受这个已知的输入并执行相反的步骤，根据它被训练的内容对图像进行去噪。事实上，就像 GANs 一样，我们需要一个目标数据集，也就是我们想要生成的那种数据或图像。例如，要生成真实的人脸，我们需要一个充满真实人脸的数据集。然后，我们向这些人脸图像添加噪声，并教会模型迭代地去噪。这就是这个模型的美妙之处，因为一旦它学会了如何去噪，我们就可以在添加噪声之前对图像做任何事情，比如添加笔画，因为它们混合在我们添加的噪声的预期图像分布中。通常，基于这样的笔画编辑图像对于 g an 架构来说是一项具有挑战性的任务，因为这些笔画与图像以及模型在训练期间所看到的极其不同。GAN 架构需要两个数据集来解决这个问题，一个是目标数据集，它是我们试图模仿的数据集，另一个是源数据集，它是我们试图编辑的带有笔画的图像。
+然后，该模型可以接受这个已知的输入并执行相反的步骤，根据它被训练的内容对图像进行去噪。事实上，就像 GANs 一样，我们需要一个目标数据集，也就是我们想要生成的那种数据或图像。例如，要生成真实的人脸，我们需要一个充满真实人脸的数据集。然后，我们向这些人脸图像添加噪声，并教会模型迭代地去噪。这就是这个模型的美妙之处，因为一旦它学会了如何去噪，我们就可以在添加噪声之前对图像做任何事情，比如添加笔画，因为它们混合在我们添加的噪声的预期图像分布中。通常，基于这样的笔画编辑图像对于 GAN 架构来说是一项具有挑战性的任务，因为这些笔画与图像以及模型在训练期间所看到的极其不同。GAN 架构需要两个数据集来解决这个问题，一个是目标数据集，它是我们试图模仿的数据集，另一个是源数据集，它是我们试图编辑的带有笔画的图像。
 
 ![](img/e0aedb5f0891e22dee50f82666179fd3.png)
 
@@ -38,7 +39,7 @@ SDEdit 扰动(噪声附加)。图片来自 [SDEdit，孟等，2021](https://chen
 
 ![](img/8bd58faeed22e308d3e7577fd9868297.png)
 
-SDEdit 扰动(噪声添加)和反向(噪声抑制)过程。图片来自 [SDEdit，孟等，2021](https://chenlin9.github.io/SDEdit/)
+SDEdit 扰动（噪声添加）和反向（噪声抑制）过程。图片来自 [SDEdit，孟等，2021](https://chenlin9.github.io/SDEdit/)
 
 在我们的例子中，对于 SDEdits，我们不需要任何成对的数据，因为笔画和图像样式由于这种噪声而被合并。这使得新的噪声图像成为模型的已知数据的一部分，模型使用它来生成与训练数据集非常相似的新图像，但是考虑了新的结构。换句话说，它可以很容易地将任何编辑过的图像作为输入，足够模糊，但不会太模糊，以保持全局语义和结构细节，并对其进行降噪，以产生一个新的图像，它会神奇地将您的编辑考虑在内。而且这个模型甚至没有用笔画或者编辑例子训练过，只有原始的人脸图像！当然，在简单的用户编辑的情况下，他们精心设计了架构，只生成编辑过的部分，不重新创建整个画面。
 
@@ -58,19 +59,24 @@ SDEdit 示例。图片来自 [SDEdit，孟等，2021](https://chenlin9.github.io
 
 ## 观看视频，查看更多示例，并在 YouTube 上支持我
 
-如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户( [LinkedIn](https://www.linkedin.com/in/whats-ai/) 、 [Twitter](https://twitter.com/Whats_AI) )，并订阅我的每周人工智能 [**简讯**](http://eepurl.com/huGLT5) ！
+如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户（[LinkedIn](https://www.linkedin.com/in/whats-ai/)、[Twitter](https://twitter.com/Whats_AI)），并订阅我的每周人工智能[**简讯**](http://eepurl.com/huGLT5)！
 
-## 支持我:
+## 支持我：
 
-*   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在 [**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 上订阅我的频道。
-*   在经济上支持我在 [**地区**](https://www.patreon.com/whatsai) 的工作
-*   在 [**中**](https://whats-ai.medium.com/) 跟我来
+*   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)上订阅我的频道。
+*   在经济上支持我在[**地区**](https://www.patreon.com/whatsai)的工作
+*   在[**中**](https://whats-ai.medium.com/)跟我来
 
-## 参考资料:
+## 参考资料：
 
-阅读全文:[https://www.louisbouchard.ai/image-synthesis-from-sketches/](https://www.louisbouchard.ai/image-synthesis-from-sketches/)
-我的时事通讯(每周向你的电子邮件解释一个新的人工智能应用！):【https://www.louisbouchard.ai/newsletter/
+阅读全文：[https://www.louisbouchard.ai/image-synthesis-from-sketches/](https://www.louisbouchard.ai/image-synthesis-from-sketches/)
+
+我的时事通讯（每周向你的电子邮件解释一个新的人工智能应用！）：[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)
+
 SDEdit，孟等人，2021，[https://arxiv.org/pdf/2108.01073.pdf](https://arxiv.org/pdf/2108.01073.pdf)
-项目链接:[https://chenlin9.github.io/SDEdit/](https://chenlin9.github.io/SDEdit/)
-代码:[https://github.com/ermongroup/SDEdit](https://github.com/ermongroup/SDEdit)
-演示:[https://colab . research . Google . com/drive/1k kls 53 pndxkqpppls 1 ik-k 1 nrqymlb 4 ao？usp =共享](https://colab.research.google.com/drive/1KkLS53PndXKQpPlS1iK-k1nRQYmlb4aO?usp=sharing)
+
+项目链接：[https://chenlin9.github.io/SDEdit/](https://chenlin9.github.io/SDEdit/)
+
+代码：[https://github.com/ermongroup/SDEdit](https://github.com/ermongroup/SDEdit)
+
+演示：[https://colab.research.google.com/drive/1KkLS53PndXKQpPlS1iK-k1nRQYmlb4aO?usp=sharing](https://colab.research.google.com/drive/1KkLS53PndXKQpPlS1iK-k1nRQYmlb4aO?usp=sharing)

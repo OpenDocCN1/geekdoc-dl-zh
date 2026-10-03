@@ -1,3 +1,4 @@
+
 # 用于深度强化学习的组合 PurgedKFold 交叉验证
 
 > 原文：<https://pub.towardsai.net/combinatorial-purgedkfold-cross-validation-for-deep-reinforcement-learning-f8df689ca874?source=collection_archive---------0----------------------->
@@ -12,9 +13,9 @@
 
 ### 一个共享金融 AI 工具的开源社区。FinRL:第一个用于财务强化的开源项目…
 
-github.com](https://github.com/AI4Finance-Foundation) 
+github.com](https://github.com/AI4Finance-Foundation)
 
-# 介绍
+## 介绍
 
 我们的前一篇文章详细描述了具有常规预测的分类器(或回归器)的组合 PurgedKFold 交叉验证方法。这种策略允许多条回溯测试路径，而不是单一的历史路径。
 
@@ -26,15 +27,15 @@ github.com](https://github.com/AI4Finance-Foundation)
 
 ### 本文由开源项目 AI4Finance 的核心团队成员 Berend Gort & Bruce Yang 撰写。这个…
 
-pub.towardsai.net](/the-combinatorial-purged-cross-validation-method-363eb378a9c5) 
+pub.towardsai.net](/the-combinatorial-purged-cross-validation-method-363eb378a9c5)
 
 在这篇文章中，我们写的是一个想法，而不是它的执行。我们需要对构思过程的反馈，并展开讨论。
 
-**新颖的想法**是组合 PurgedKFold 交叉验证(CPCV)深度强化学习(DRL)；CPCV DRL 。对于这个想法的可行性有一些真正的担忧，解决方案可能会有问题。
+**新颖的想法**是组合 PurgedKFold 交叉验证(CPCV)深度强化学习(DRL)；CPCV DRL。对于这个想法的可行性有一些真正的担忧，解决方案可能会有问题。
 
 在 DRL 领域应用这些想法是可取的，因为该方法在回测方面是样本有效的。具体来说，从~ 2018 年开始，许多硬币只在密码领域上市。因此，用于训练和测试模型的数据有限。其余的基本原理在我们之前的文章中已经介绍过了。
 
-# 简短介绍:交易的 DRL
+## 简短介绍:交易的 DRL
 
 成功的交易者有自己的交易系统，能够根据基本面和技术面的分析做出合理的判断。然而，由于:密码市场的信息不对称，缺乏交易专业知识，以及人类的脆弱性，这些分析方法对于普通投资者来说很难付诸实践。强化学习代理可以学习到针对**顺序**选择问题的有效策略，并且已经在各种任务中超越人类，例如 2019(！)Dota 2 世界冠军。想象一下现在已经是 2022 年了。
 
@@ -50,7 +51,7 @@ DRL 需要一个完全代表实际交易所的加密交易空间环境。该环�
 
 好了，这就是快速总结。从这里，我们假设读者知道 DRL(交易)算法，并想回测一个策略。在下一节中，我们将简要描述如何执行“单一”回溯测试。
 
-# 传统 DRL 回溯测试
+## 传统 DRL 回溯测试
 
 **基准**
 
@@ -76,7 +77,7 @@ DRL 需要一个完全代表实际交易所的加密交易空间环境。该环�
 
 ![](img/317d733180c373d7f35300eb369c8449.png)
 
-R(a)是资产收益，R(b)是无风险收益。e[R(a)-R(b)]是资产收益超过基准收益的预期值，σ(a)是资产超额收益的标准差。DRL 代理的目标是最大化回报，同时最小化风险。因此，夏普比率将被用作超参数优化的目标。
+`R(a)`是资产收益，`R(b)`是无风险收益。`e[R(a)-R(b)]`是资产收益超过基准收益的预期值，`σ(a)`是资产超额收益的标准差。DRL 代理的目标是最大化回报，同时最小化风险。因此，夏普比率将被用作超参数优化的目标。
 
 **型号选择**
 
@@ -138,7 +139,7 @@ R(a)是资产收益，R(b)是无风险收益。e[R(a)-R(b)]是资产收益超过
 
 让我们转到新的想法，它降低了超参数优化器找到“幸运”结果的风险。我们不想走运；我们希望被算计。
 
-# 新颖的想法:CPCV DRL
+## 新颖的想法:CPCV DRL
 
 如果读者还没有读过我们之前的文章，我们建议你先读一下。在那篇文章中，我们描述了传统机器学习的组合 PurgedKFold 交叉验证方法。文章:
 
@@ -146,7 +147,7 @@ R(a)是资产收益，R(b)是无风险收益。e[R(a)-R(b)]是资产收益超过
 
 ### 本文由开源项目 AI4Finance 的核心团队成员 Berend Gort & Bruce Yang 撰写。这个…
 
-pub.towardsai.net](/the-combinatorial-purged-cross-validation-method-363eb378a9c5) 
+pub.towardsai.net](/the-combinatorial-purged-cross-validation-method-363eb378a9c5)
 
 我们展示了 CombPurgedKFoldCV 方法的主要结果(图 6)。
 
@@ -189,15 +190,15 @@ DRL 本身就是一个向前行走的算法；这是一种顺序算法。因此�
 
 ![](img/1a837a3872950fb0f92a108452cb4cfa.png)
 
-其中，𝜎 (i)是策略 I 的路径上的夏普比率的方差，α(i)是{y，I，j } (j=1,…,𝜑).)之间的平均非对角相关 CPCV 导致比 CV 和 WF 更少的错误，因为α(i) < 1 implies that the variance of the sample means is lower than the variance of the sample. Imagine we have (almost) no correlation between the backtest paths to put matters into perspective. If no correlation is assumed, then α(i) ≪ 1\. The Equation above will reduce to:
+其中，`𝜎 (i)`是策略 I 的路径上的夏普比率的方差，`α(i)`是`{y，I，j } (j=1,…,𝜑).)`之间的平均非对角相关 CPCV 导致比 CV 和 WF 更少的错误，因为`α(i) < 1` implies that the variance of the sample means is lower than the variance of the sample. Imagine we have (almost) no correlation between the backtest paths to put matters into perspective. If no correlation is assumed, then `α(i) ≪ 1`. The Equation above will reduce to:
 
 ![](img/08aee209caac97b43bbcb048e36ece91.png)
 
 As a result, the lower the variance of CPCV, the**统计上有效的夏普比率**E【y(I)I】将被报告为在 *φ* →∞的极限内具有零方差(通向无穷大的路径的数量)。因为策略是从 i = 1，…中选择的，我将拥有最高的统计有效夏普比率，所以不会有选择偏差。
 
-最后，路径越多，方差就越小，我们就越接近**统计上有效的夏普比率**。但是，路径的数量上限是可用数据的数量。尽管如此，对于足够多的𝜑路径，CPCV 可以使回溯测试的方差小到可以忽略错误发现的概率。
+最后，路径越多，方差就越小，我们就越接近**统计上有效的夏普比率**。但是，路径的数量上限是可用数据的数量。尽管如此，对于足够多的`φ`路径，CPCV 可以使回溯测试的方差小到可以忽略错误发现的概率。
 
-# 结论
+## 结论
 
 在前一篇文章中，探讨了组合清除交叉验证方法。然后，本文建议将这种方法推广到 DRL 域。总结了传统 WF 方法存在的问题。之后，介绍了 DRL 的交易。随后，概述了传统的 DRL 回测，这是一个完整的回测分析。最后，以可能可行的方式提出了用 DRL 进行组合净化交叉验证的新颖想法。该方法可以使模型选择过程更接近统计上有效的夏普比率。
 
@@ -205,8 +206,7 @@ As a result, the lower the variance of CPCV, the**统计上有效的夏普比率
 
 *~贝伦德&布鲁斯*
 
-# 参考
+## 参考
 
 1.  贝利博士和洛佩兹·普拉多博士，2014 年。缩小的夏普比率:校正选择偏差，回测过度拟合和非正态性。 *SSRN 电子杂志*。
-
-2.普拉多医学博士。(2018).*金融机器学习的进展*。
+2. 普拉多医学博士。(2018).*金融机器学习的进展*。

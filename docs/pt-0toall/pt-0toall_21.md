@@ -1,9 +1,8 @@
-# 14.1 序列到序列
 
 # 14.1 序列到序列
 
-```
- # https://github.com/spro/practical-pytorch/blob/master/seq2seq-translation/seq2seq-translation.ipynb
+```python
+# https://github.com/spro/practical-pytorch/blob/master/seq2seq-translation/seq2seq-translation.ipynb
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
@@ -118,5 +117,5 @@ for epoch in range(1, N_EPOCH + 1):
             print('[(%d %d%%) %.4f]' %
                   (epoch, epoch / N_EPOCH * 100, train_loss))
             print(translate(srcs[0]), '\n')
-            print(translate(), '\n') 
+            print(translate(), '\n')
 ```

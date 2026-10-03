@@ -1,3 +1,4 @@
+
 # 来自文本的 3D 模型！
 
 > 原文：<https://pub.towardsai.net/3d-models-from-text-762673fa1fec?source=collection_archive---------2----------------------->
@@ -81,4 +82,5 @@ NeRF 方法。图片来自 NeRF [论文](https://arxiv.org/pdf/2003.08934.pdf)�
 ## 参考
 
 阅读全文:[https://www.louisbouchard.ai/dreamfusion/](https://www.louisbouchard.ai/dreamfusion/)T2【Poole，b .，Jain，a .，Barron，J.T .和 Mildenhall，b .，2022。DreamFusion:使用 2D 扩散将文本转换为 3D。arXiv 预印本 arXiv:2209.14988。
+
 项目网站:【https://dreamfusion3d.github.io/】T4我的时事通讯(一个新的人工智能应用每周向你的电子邮件解释！):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)

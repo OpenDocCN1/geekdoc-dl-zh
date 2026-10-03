@@ -1,10 +1,3 @@
-<!--yml
-
-类别：未分类
-
-日期：2024-07-01 18:17:42
-
--->
 
 # BlockedIndefinitelyOnMVar：ezyang 的博客
 
@@ -40,7 +33,6 @@ main3 = do
             then yield >> performGC >> loop
             else return ()
     loop
-
 ```
 
 不要偷看。要获取提示，请查看[forkIO](http://hackage.haskell.org/packages/archive/base/latest/doc/html/Control-Concurrent.html#v:forkIO)的文档。

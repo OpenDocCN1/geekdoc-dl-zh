@@ -1,10 +1,9 @@
+
 # 线性回归
 
 > 原文：<https://winder.ai/linear-regression/>
 
-# 线性回归
-
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
 回归是统计学中的一项传统任务，它试图将模型拟合到一些输入数据，以预测输出的数值。假设数据是连续的。
 
@@ -27,13 +26,13 @@ X = 2 * np.random.rand(50, 1)
 y = 8 + 6 * X + np.random.randn(50, 1) 
 ```
 
-因为我们只有一维输入(这并不经常发生！)让我们绘制数据图(输入对输出)。
+因为我们只有一维输入（这并不经常发生！）让我们绘制数据图（输入对输出）。
 
 当我们在 x-y 坐标上绘制观察结果时，这被称为*散点图*。
 
 ### 任务
 
-*   尝试改变绘图的颜色、标记和标签(您可能需要查看相关文档)
+* 尝试改变绘图的颜色、标记和标签（您可能需要查看相关文档）
 
 ```py
 plt.scatter(X, y, color='red', marker='o')
@@ -46,7 +45,7 @@ plt.show()
 
 ![png](img/fff4d03a23352d752718895bda0257ae.png)
 
-这里我们可以看到 x 和 y 值明显相关。让我们估计一下这种相关性..
+这里我们可以看到`x`和`y`值明显相关。让我们估计一下这种相关性..
 
 ```py
 cc = np.corrcoef(X, y, rowvar=0)
@@ -61,14 +60,14 @@ Correlation coefficient: 0.97
 
 现在，请记住，对于给定的数据，有一个封闭的解决方案可以找到最佳的 MSE。这就是所谓的正常方程。
 
-$ $ \ begin { align } \hat{w}=\left(\mathbf{x}^t\cdot\mathbf{x}\right)^{-1} \ cdot \mathbf{x}^t \ cdot \ mathbf { y } \ end { align } $ $
+$$ \begin { align } \hat{w}=\left(\mathbf{x}^t\cdot\mathbf{x}\right)^{-1} \ cdot \mathbf{x}^t \ cdot \ mathbf { y } \ end { align } $$
 
-让我们用 numpy 写这个方程，然后画出结果&mldr;
+让我们用`numpy`写这个方程，然后画出结果&mldr;
 
 ```py
 X_b = np.c_[np.ones((50, 1)), X] # add x0 = 1 to each instance (the intercept term, c, in y = mx + c)
 w = np.linalg.inv(X_b.T.dot(X_b)).dot(X_b.T).dot(y) # Implementation of the closed form solution.
-print(w) # Print the final values of the weights (intercept and slope, in this case) 
+print(w) # Print the final values of the weights (intercept and slope, in this case) 
 ```
 
 ```py
@@ -96,7 +95,7 @@ plt.show()
 
 现在手动做这些数学工作是很重要的，但是 95%的时候，使用库会更有效率，尤其是在数据科学项目的早期阶段。
 
-所以让我们在 sklearn &mldr;中重现之前的回归
+所以让我们在`sklearn`&mldr;中重现之前的回归
 
 ```py
 from sklearn.linear_model import LinearRegression

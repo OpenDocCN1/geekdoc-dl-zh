@@ -1,16 +1,17 @@
+
 # 算法交易模型——振荡指标
 
 > 原文：<https://pub.towardsai.net/algorithmic-trading-models-oscillators-d79e52300efa?source=collection_archive---------3----------------------->
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ![](img/291062f4d90bfe7d33adca4db4d00a7c.png)
 
 欧元/美元日线图上的 MACD 指标
 
-*在本系列的第三篇文章中，我们将继续总结一些常用的技术分析交易模型，这些模型的数学和计算复杂性将稳步增加。通常，这些模型可能对波动或周期性工具最有效，如外汇对或商品，这是我对它们进行回溯测试的结果。这些模型背后的目标是它们应该是客观的和系统的，即我们应该能够将它们转换成一个交易机器人，它将在每个时间段开始时检查一些条件，并决定是否应该发布买入或卖出订单，或者是否应该关闭已经开放的交易。*
+在本系列的第三篇文章中，我们将继续总结一些常用的技术分析交易模型，这些模型的数学和计算复杂性将稳步增加。通常，这些模型可能对波动或周期性工具最有效，如外汇对或商品，这是我对它们进行回溯测试的结果。这些模型背后的目标是它们应该是客观的和系统的，即我们应该能够将它们转换成一个交易机器人，它将在每个时间段开始时检查一些条件，并决定是否应该发布买入或卖出订单，或者是否应该关闭已经开放的交易。
 
-*请注意，并非所有这些交易模式都是成功的。事实上，他们中的很大一部分是不成功的。这个总结系列的唯一目的是描述不同类型的交易模型背后的理论，而不是关于你应该如何交易的金融建议。然而，如果你从这些文章中获得了一些灵感，并决定建立一个自己的交易机器人，请确保你正确地回测了你的策略，包括样本数据的输入和输出，以及虚拟账户中的真实数据。我将在后面的文章中介绍这些定义和我的测试策略。*
+请注意，并非所有这些交易模式都是成功的。事实上，他们中的很大一部分是不成功的。这个总结系列的唯一目的是描述不同类型的交易模型背后的理论，而不是关于你应该如何交易的金融建议。然而，如果你从这些文章中获得了一些灵感，并决定建立一个自己的交易机器人，请确保你正确地回测了你的策略，包括样本数据的输入和输出，以及虚拟账户中的真实数据。我将在后面的文章中介绍这些定义和我的测试策略。
 
 当我们增加算法交易模型的复杂程度时，我们会把振荡指标加入我们的策略库。与我们以前的模型相比，振荡指标需要更多的数学来计算，但是大多数自动交易软件应该有内置的例子来帮你计算。
 
@@ -68,8 +69,8 @@ MACD 振荡指标与 RSI 和随机指标略有不同，当它振荡时，它围�
 
 我将描述我们可以使用振荡器的两个潜在策略:
 
-1.  超买/超卖趋势反转策略
-2.  移动平均交叉策略
+1. 超买/超卖趋势反转策略
+2. 移动平均交叉策略
 
 第一个策略利用我们的超买和超卖区域。我们首先要注意的是，我们的 MACD 没有这些区域。我们可以使用某种形式的近期波动计算来创建临时区域。从分析的角度来看，这可能是一个有趣的策略，看看动态的超买和超卖水平是否会产生更好的回报。
 
@@ -93,10 +94,10 @@ MACD 振荡指标与 RSI 和随机指标略有不同，当它振荡时，它围�
 
 # 参考
 
-[1][https://www.electrical4u.com/what-is-an-oscillator/](https://www.electrical4u.com/what-is-an-oscillator/)
+[1] <https://www.electrical4u.com/what-is-an-oscillator/>
 
-[2]https://www.investopedia.com/terms/r/rsi.asp
+[2] <https://www.investopedia.com/terms/r/rsi.asp>
 
-[3][https://www . investopedia . com/terms/s/stochasticsoscillator . ASP](https://www.investopedia.com/terms/s/stochasticoscillator.asp)
+[3] <https://www.investopedia.com/terms/s/stochasticoscillator.asp>
 
-[4][https://corporate finance institute . com/resources/knowledge/trading-investing/random-oscillator/](https://corporatefinanceinstitute.com/resources/knowledge/trading-investing/stochastic-oscillator/)
+[4] <https://corporatefinanceinstitute.com/resources/knowledge/trading-investing/stochastic-oscillator/>

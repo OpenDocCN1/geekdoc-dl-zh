@@ -1,3 +1,4 @@
+
 # DataCamp 捐赠摘要 Q3
 
 > 原文：<https://web.archive.org/web/20230101103145/https://www.datacamp.com/blog/datacamp-donates-digest-q3>
@@ -79,7 +80,7 @@ Megan Myungwon Lee 是 Simple Steps Community Connection 的顾问，最近被�
 此外，本季度我们还分享了一些自己的成功案例！
 
 *   是通过美国和英国的老师免费提供给高中学生的——我们希望将来能在全世界推广！
-*   DataCamp for Mobile 是超过四分之一的发展中国家用户访问我们内容的主要途径——我们最近发表了一篇[文章](https://web.archive.org/web/20220524193002/https://www.datacamp.com/community/blog/a-cellular-story),详细介绍了如何改进我们的应用程序，该应用程序旨在为“午休学习者”,即有五分钟空闲时间的人，扩展到扩展整体数据素养。
+*   DataCamp for Mobile 是超过四分之一的发展中国家用户访问我们内容的主要途径——我们最近发表了一篇[文章](https://web.archive.org/web/20220524193002/https://www.datacamp.com/community/blog/a-cellular-story)，详细介绍了如何改进我们的应用程序，该应用程序旨在为“午休学习者”，即有五分钟空闲时间的人，扩展到扩展整体数据素养。
 *   DataCamp 最近与 Omdena 合作，提升他们全球团队的技能。Omdena 是一个人工智能工程师组织，旨在将他们的技能用于社会公益，如改善粮食安全或规划自然灾害后的资源分配。他们在 DataCamp 上的学习帮助他们提高了机器学习、编程和数据处理的技能。您可以在我们新的[案例研究](https://web.archive.org/web/20220524193002/https://www.datacamp.com/resources/case-studies/omdena-training-case-study)中了解更多关于我们合作关系的细节！
 
 ## 2021 年第 3 季度的新合作伙伴和回归合作伙伴

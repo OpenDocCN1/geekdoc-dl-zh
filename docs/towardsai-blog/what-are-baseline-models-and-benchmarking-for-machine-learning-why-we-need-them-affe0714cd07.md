@@ -1,3 +1,4 @@
+
 # 什么是机器学习的基线模型和基准，为什么我们需要它们？第 1 部分分类
 
 > 原文：<https://pub.towardsai.net/what-are-baseline-models-and-benchmarking-for-machine-learning-why-we-need-them-affe0714cd07?source=collection_archive---------1----------------------->
@@ -45,7 +46,7 @@ train_clf
 
 随机分类数据集-按作者分类的影像
 
-然后我们通过使用 pycaret compare_models 函数来比较机器学习模型。根据结果，最好的模型是**虚拟分类器**，因为特征和目标之间没有关系。
+然后我们通过使用 `pycaret` 的 `compare_models` 函数来比较机器学习模型。根据结果，最好的模型是**虚拟分类器**，因为特征和目标之间没有关系。
 
 ```
 from pycaret.classification import *clf = setup(data=train_clf, 
@@ -62,7 +63,7 @@ from pycaret.classification import *clf = setup(data=train_clf,
 
 如果数据是可预测的，第二步是创建一个 ml 基线模型。这个基线模型向我们展示了哪些特征对于预测是重要的，哪些是不重要的。通常，ml 基线模型与特征工程一起使用。
 
-## 1.基线分数
+### 1.基线分数
 
 第一步是基线 ml 模型的分数计算。
 
@@ -87,7 +88,7 @@ baseline_preds
 
 基线模型(随机森林)得分-作者提供的图片
 
-## 2.特征工程
+### 2.特征工程
 
 在这一部分中，我们向数据集添加新要素。
 
@@ -133,7 +134,7 @@ titanic_train_FeaEng['Cabin_Len'] = cabin_len
 *...*
 ```
 
-## 3.特征重要性
+### 3.特征重要性
 
 在特征工程之后，我们将一个接一个地向数据集添加新特征，并且我们查看基线机器学习的分数。如果我们有一个更好的分数，这意味着新的特征有利于预测。
 
@@ -154,7 +155,7 @@ old_features_temp].copy()
     feature_score_dict[feature] = scores
 ```
 
-## 4.分数数据准备
+### 4.分数数据准备
 
 在这一部分中，我们准备包括用于可视化的分数的数据集。
 
@@ -174,7 +175,7 @@ all_scores_pd['Feature'] = feature_list
 all_scores_pd['Score'] = score_list
 ```
 
-## 5.形象化
+### 5.形象化
 
 ```
 import matplotlib.pyplot as plt
@@ -192,9 +193,9 @@ score_color = {'Accuracy':'C0', 'AUC':'C1', 'Recall':'C2', 'Prec.':'C3', 'F1':'C
 
 最终的基线模型是自动化的 ml 基线模型。这是一个非常好的模型，可以作为你的 ml 模型的基准。如果你的 ml 模型比自动化基线模型更好，这是模型可以成为产品的一个非常强烈的信号。
 
-## 1.LightAutoML
+### 1.LightAutoML
 
-首先，我们安装并导入 lightautoml 库。
+首先，我们安装并导入 `lightautoml` 库。
 
 ```
 %%capture
@@ -206,7 +207,7 @@ from lightautoml.tasks import Task
 import torch
 ```
 
-之后，我们为 lightautoml 库准备任务、角色和度量。
+之后，我们为 `lightautoml` 库准备任务、角色和度量。
 
 ```
 from sklearn.metrics import accuracy_score
@@ -248,9 +249,9 @@ skf.get_n_splits(titanic_train)
 ...print('lightautoml_acc_score: ', lightautoml_acc_score)lightautoml_acc_score:  0.7957351290684626
 ```
 
-## 2.H2O 汽车公司
+### 2.H2O 汽车公司
 
-首先，我们导入 h2o 库。
+首先，我们导入 `h2o` 库。
 
 ```
 import h2o
@@ -272,7 +273,7 @@ for train_index, test_index **in** skf.split(titanic_train, titanic_train['Survi
     X_test.drop(['Survived'], axis=1, inplace=True)...print('h2o_tautoml_acc_score: ', h2o_tautoml_acc_score)h2o_tautoml_acc_score:  0.8271604938271605
 ```
 
-## 3.形象化
+### 3.形象化
 
 在计算自动 ml 模型的分数之后。现在，你可以在下面看到你应该通过的强力 ml 生产的分数。
 
@@ -297,27 +298,31 @@ ax.text(10, lightautoml_acc_score, 'Base_LightAutoMl');
 # 参考资料:
 
 [1]:[https://www . ka ggle . com/hasanbasriakcay/baseline-models-clf-random-ml-automl](https://www.kaggle.com/hasanbasriakcay/baseline-models-clf-random-ml-automl)
+
+
+
 【2】:[https://www.kaggle.com/c/titanic/data](https://www.kaggle.com/c/titanic/data)
+
 【3】:[https://pycaret.gitbook.io/docs/](https://pycaret.gitbook.io/docs/)
+
 【4】:[https://lightautoml.readthedocs.io/en/latest/index.html](https://lightautoml.readthedocs.io/en/latest/index.html)
+
 【5】:[https://docs.h2o.ai/h2o/latest-stable/h2o-docs/automl.html](https://docs.h2o.ai/h2o/latest-stable/h2o-docs/automl.html)
 
 # 更多…
 
-[](https://medium.com/databulls/welcome-2022-what-has-changed-in-data-science-in-2021-dac24bd37929) [## 欢迎，2022🎉。2021 年数据科学发生了什么变化？
+[欢迎，2022🎉。2021 年数据科学发生了什么变化？](https://medium.com/databulls/welcome-2022-what-has-changed-in-data-science-in-2021-dac24bd37929)
 
-### 最好的数据科学工具、方法和技术，如云计算产品、自动化 ML 工具、课程、IDEs…
+最好的数据科学工具、方法和技术，如云计算产品、自动化 ML 工具、课程、IDEs…
 
-medium.com](https://medium.com/databulls/welcome-2022-what-has-changed-in-data-science-in-2021-dac24bd37929) [](https://medium.com/databulls/what-are-the-differences-between-data-scientists-that-earn-500-and-225-000-yearly-ea60ccdf03d7) [## 挣 500 的数据科学家有什么区别💲和 225.000💲每年？
+[挣 500 的数据科学家有什么区别💲和 225.000💲每年？](https://medium.com/databulls/what-are-the-differences-between-data-scientists-that-earn-500-and-225-000-yearly-ea60ccdf03d7)
 
-### 这篇文章是关于重要的人才，工具，国家的特点，和公司的特点，为高收入在…
+这篇文章是关于重要的人才，工具，国家的特点，和公司的特点，为高收入在…
 
-medium.com](https://medium.com/databulls/what-are-the-differences-between-data-scientists-that-earn-500-and-225-000-yearly-ea60ccdf03d7) [](https://medium.com/databulls/5-important-python-libraries-and-methods-for-data-scientists-491186e9f999) [## 数据科学家的 5 个重要 Python 库和方法！
+[数据科学家的 5 个重要 Python 库和方法！](https://medium.com/databulls/5-important-python-libraries-and-methods-for-data-scientists-491186e9f999)
 
-### 大多数 python 库都是为数据科学编写的，但是数据科学和机器领域的新手…
+大多数 python 库都是为数据科学编写的，但是数据科学和机器领域的新手…
 
-medium.com](https://medium.com/databulls/5-important-python-libraries-and-methods-for-data-scientists-491186e9f999) [](https://medium.com/databulls/olympic-medal-numbers-predictions-with-timeseries-part-2-data-analysis-5d5d7e38fc37) [## 用时间序列预测奥运奖牌数，第 2 部分:数据分析
+[用时间序列预测奥运奖牌数，第 2 部分:数据分析](https://medium.com/databulls/olympic-medal-numbers-predictions-with-timeseries-part-2-data-analysis-5d5d7e38fc37)
 
-### Fbprophet、Darts、AutoTS、Arima、Sarimax 和蒙特卡洛模拟
-
-medium.com](https://medium.com/databulls/olympic-medal-numbers-predictions-with-timeseries-part-2-data-analysis-5d5d7e38fc37)
+Fbprophet、Darts、AutoTS、Arima、Sarimax 和蒙特卡洛模拟

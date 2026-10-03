@@ -1,3 +1,4 @@
+
 # 在医疗行业应用人工智能的两大障碍
 
 > 原文：<https://pub.towardsai.net/two-major-barriers-to-apply-ai-in-the-medical-industry-6a3243dafa7a?source=collection_archive---------3----------------------->
@@ -10,7 +11,7 @@
 
 ## 新冠肺炎疫情事件后的人工智能思考
 
-在此次新冠肺炎疫情中，IT 行业可能是受影响相对较小的行业之一。我们已经看到了 Zoom.us 和其他 IT 公司的加速发展，它们实际上已经从这场灾难中“受益”了。事实上，除了交流工具，还有一个曾经很热门的领域，但变得更加流行和有争议。那就是人工智能。
+在此次新冠肺炎疫情中，IT 行业可能是受影响相对较小的行业之一。我们已经看到了 `Zoom.us` 和其他 IT 公司的加速发展，它们实际上已经从这场灾难中“受益”了。事实上，除了交流工具，还有一个曾经很热门的领域，但变得更加流行和有争议。那就是人工智能。
 
 由于许多国家已经遭受或正在遭受医疗资源短缺，特别是医疗专业人员，越来越多的人开始关注人工智能。这是因为人工智能的诞生意味着将我们的手从一些手工和重复的工作中解放出来。
 
@@ -52,7 +53,7 @@
 
 并不是所有的机器学习算法都是黑盒，比如决策树算法。然而，不幸的是，最有效的方法不是经典的机器学习，而是深度学习。
 
-深度学习已经表明，它可以在许多人类曾经很有信心的领域超越人类，比如几年前 Alpha Go 已经破解的围棋。
+深度学习已经表明，它可以在许多人类曾经很有信心的领域超越人类，比如几年前 `Alpha Go` 已经破解的围棋。
 
 我们的科学已经发展了几百年。因果律一直是基石。这意味着如果我们不能解释它为什么有效，就很难说服人们相信它。
 
@@ -86,7 +87,7 @@
 
 ### 作为一个媒体会员，你的会员费的一部分会给你阅读的作家，你可以完全接触到每一个故事…
 
-medium.com](https://medium.com/@qiuyujx/membership) 
+medium.com](https://medium.com/@qiuyujx/membership)
 
 **如果你觉得我的文章有帮助，请考虑加入灵媒会员来支持我和成千上万的其他作家！(点击上面的链接)**
 
@@ -116,7 +117,7 @@ medium.com](https://medium.com/@qiuyujx/membership)
 
 ### 2020 年 3 月 31 日-易图开发的新冠肺炎胸部计算机断层扫描(CT)智能评估系统…
 
-www.itnonline.com](https://www.itnonline.com/content/yitu-launches%C2%A0ai-powered-intelligent-evaluation-system-chest-ct-covid-19) 
+www.itnonline.com](https://www.itnonline.com/content/yitu-launches%C2%A0ai-powered-intelligent-evaluation-system-chest-ct-covid-19)
 
 [2]拉筹伯大学在 3D 中模拟冠状病毒感染的肺部
 
@@ -124,7 +125,7 @@ www.itnonline.com](https://www.itnonline.com/content/yitu-launches%C2%A0ai-power
 
 ### 混合现实耳机 HoloLens 2 支持临床教育突破微软新闻中心拉筹伯大学…
 
-news.microsoft.com](https://news.microsoft.com/en-au/features/la-trobe-university-models-coronavirus-infected-lung-in-3d/) 
+news.microsoft.com](https://news.microsoft.com/en-au/features/la-trobe-university-models-coronavirus-infected-lung-in-3d/)
 
 [3]这就是为什么一位科技投资者认为一些医生将在五年内被“淘汰”
 
@@ -132,7 +133,7 @@ news.microsoft.com](https://news.microsoft.com/en-au/features/la-trobe-universit
 
 ### 维诺德·科斯拉曾宣称机器将取代 80%的医生，这引起了来自…
 
-www.cnbc.com](https://www.cnbc.com/2017/04/07/vinod-khosla-radiologists-obsolete-five-years.html) 
+www.cnbc.com](https://www.cnbc.com/2017/04/07/vinod-khosla-radiologists-obsolete-five-years.html)
 
 [4]为什么 AI 不会取代放射科医生
 
@@ -140,7 +141,7 @@ www.cnbc.com](https://www.cnbc.com/2017/04/07/vinod-khosla-radiologists-obsolete
 
 ### 2016 年末，神经网络的教父杰弗里·辛顿教授说,“很明显，我们应该停止…
 
-towardsdatascience.com](https://towardsdatascience.com/why-ai-will-not-replace-radiologists-c7736f2c7d80) 
+towardsdatascience.com](https://towardsdatascience.com/why-ai-will-not-replace-radiologists-c7736f2c7d80)
 
 [5]人工智能提高了数字乳腺断层合成的效率和准确性
 
@@ -148,7 +149,7 @@ towardsdatascience.com](https://towardsdatascience.com/why-ai-will-not-replace-r
 
 ### 人工智能(AI)有助于提高用于筛选的先进成像技术的效率和准确性…
 
-www.sciencedaily.com](https://www.sciencedaily.com/releases/2019/07/190731102144.htm) 
+www.sciencedaily.com](https://www.sciencedaily.com/releases/2019/07/190731102144.htm)
 
 [6]医生如何确定自学成才的计算机做出了正确的诊断？
 

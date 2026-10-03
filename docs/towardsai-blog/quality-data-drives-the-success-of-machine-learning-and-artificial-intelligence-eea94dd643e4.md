@@ -1,8 +1,8 @@
+
+
 # 优质数据推动机器学习和人工智能的成功
 
 > 原文：<https://pub.towardsai.net/quality-data-drives-the-success-of-machine-learning-and-artificial-intelligence-eea94dd643e4?source=collection_archive---------5----------------------->
-
-![](img/a88755fa9c3f322e0872779d9c25562c.png)
 
 AI/ML 应用程序来执行分析并生成见解，您需要提供有用的高质量数据。
 
@@ -34,16 +34,27 @@ AI/ML 应用程序来执行分析并生成见解，您需要提供有用的高�
 
 我们可以看到，高质量的数据是当前的需求，每个组织都应该在数据源本身建立一个数据质量评估流程，以便所有下游应用程序都可以拥有健康的数据。AI/ML 模型的牵强影响可能会因为数据质量差而被忽略或延迟。在这个竞争激烈的时代，数据质量和主数据管理是降低成本的最重要部分。我们应该记住 1–10–100 规则:“*在输入点验证数据的准确性需要 1 美元，以批处理形式更正或清理数据需要 10 美元，如果在初始级别*什么都不做，每条记录需要 100 美元(或更多)。
 
-## **参考文献**
+## 参考文献
 
 1.  瓦迪姆·埃利斯塞夫(1998 年)。文化和商业的高速公路。伯格汉图书公司。ISBN 978–1–57181–221–6。
+
 2.  j . N . Nanda(2005 年)。孟加拉:独特的国家。概念出版公司。第 10 页。2005.ISBN 978–81–8069–149–2。孟加拉除了生产丝绸和棉花的手摇纺织机外，还盛产谷物、盐、水果、酒类和葡萄酒、贵金属和装饰品。欧洲认为孟加拉是最富有的贸易伙伴。
+
 3.  “葡萄牙语，孟加拉语。”en.banglapedia.org。于 2017 年 4 月 1 日从原件存档。
+
 4.  门户网站:现代历史-维基百科。en.wikipedia.org/wiki/Portal:Modern_history
+
 5.  《十六世纪》。en.wikipedia.org。
+
 6.  “什么是人工智能？/基本问题，”。jmc.stanford.edu/artificial-intelligence.
+
 7.  《人工智能——简单英语维基百科》simple.wikipedia.org/wiki/Artificial_intelligence
+
 8.  “数据是人工智能的基础。”【www.forbes.com】T4。【2018 年 10 月。
+
 9.  “数据质量如此重要的 5 个关键原因”。cerasis.com/data-quality.
+
 10.  “质量成本:1-10-100 法则”。[www.makingstrategyhappen.com。](http://www.makingstrategyhappen.com.)
+
 11.  "弗雷斯特信息图:人工智能经历了一次现实检验."[www.forrester.com/report/.](http://www.forrester.com/report/.)2019 年 5 月。
+

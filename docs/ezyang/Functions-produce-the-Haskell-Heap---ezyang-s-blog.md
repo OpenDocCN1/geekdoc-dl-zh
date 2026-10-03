@@ -1,10 +1,4 @@
-<!--yml
 
-类别：未分类
-
-日期：2024-07-01 18:17:53
-
--->
 
 # 函数产生 Haskell 堆：ezyang 的博客
 
@@ -59,3 +53,4 @@ Ghost-o-matic 被人类和鬼魂批准使用。
 下一篇文章：[Grinch 是如何窃取 Haskell 堆的](http://blog.ezyang.com/2011/04/how-the-grinch-stole-the-haskell-heap/)
 
 本作品采用[知识共享署名-相同方式共享 3.0 未本地化许可协议](http://creativecommons.org/licenses/by-sa/3.0/)授权。
+

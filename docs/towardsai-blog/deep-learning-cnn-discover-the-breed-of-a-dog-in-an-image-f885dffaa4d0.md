@@ -1,21 +1,22 @@
+
 # 深度学习(CNN)——在图像中发现狗的品种
 
 > 原文：<https://pub.towardsai.net/deep-learning-cnn-discover-the-breed-of-a-dog-in-an-image-f885dffaa4d0?source=collection_archive---------4----------------------->
 
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
+## 深度学习
 
 # 介绍
 
 卷积神经网络(CNN)是深度学习网络，在图像的对象识别方面表现出色。它的设计灵感来自大脑中被称为视觉皮层的部分。视觉皮层的作用是处理视觉数据。它对高级人工智能产生了许多奇妙的影响，特别是在图像分类问题上取得了巨大的成功。
 
-在学习 CNN 之前，理解图像识别中的基本概念是非常重要的:
+在学习 CNN 之前，理解图像识别中的基本概念是非常重要的：
 
-*   特征检测
-*   盘旋
+- 特征检测
+- 盘旋
 
 # 特征检测
 
-图像由许多小方块组成的网格组成。这叫做像素。每个像素都与[0–225]范围内的一个值相关联，其中 0 表示黑色，255 表示白色。最后，彩色图像由一组三个度量表示，每个度量对应一个颜色通道(红、绿、蓝)。这种表示如下所示:
+图像由许多小方块组成的网格组成。这叫做像素。每个像素都与[0–225]范围内的一个值相关联，其中 0 表示黑色，255 表示白色。最后，彩色图像由一组三个度量表示，每个度量对应一个颜色通道(红、绿、蓝)。这种表示如下所示：
 
 ![](img/064a9ed2ad2c791828f62ca397c211a1.png)
 
@@ -53,11 +54,11 @@ CNN 可以由级联的几个卷积层组成。每个卷积层的输出是一组�
 
 # 构建数据集
 
-数据集:
+数据集：
 
-*   测试:-狗的图像
-*   训练:-不同狗的图像
-*   label.csv:-不同类型的品种
+- 测试：-狗的图像
+- 训练：-不同狗的图像
+- label.csv：-不同类型的品种
 
 ```
 import os
@@ -67,7 +68,7 @@ from shutil import copyfile
 import matplotlib.pyplot as plt
 ```
 
-读取品种标签数据:
+读取品种标签数据：
 
 ```
 labels = pd.read_csv('labels.csv')labels.head()
@@ -75,25 +76,25 @@ labels = pd.read_csv('labels.csv')labels.head()
 
 ![](img/d4af4b371ab7cb7622c8e64a4fc4625c.png)
 
-将品种分成不同的类别:
+将品种分成不同的类别：
 
 ```
 labels_dict = {i:j for i,j in zip(labels['id'],labels['breed'])}classes = set(labels_dict.values())classes
 ```
 
-获取狗的所有训练图像:
+获取狗的所有训练图像：
 
 ```
 images = [f for f in os.listdir('train/')]
 ```
 
-将训练图像拆分为训练图像和验证图像:
+将训练图像拆分为训练图像和验证图像：
 
 ```
 split = int(len(images) * 0.85)training_images = images[:split]validation_images  = images[split:]
 ```
 
-将 training_images 和 validation_images 保存在两个单独的目录中:
+将`training_images`和`validation_images`保存在两个单独的目录中：
 
 ```
 if  not os.path.exists('training_images'):
@@ -101,7 +102,7 @@ if  not os.path.exists('training_images'):
          os.makedirs('validation_images')
 ```
 
-为 training_images 创建类的子目录:
+为`training_images`创建类的子目录：
 
 ```
 for curClass in classes:
@@ -109,7 +110,7 @@ for curClass in classes:
           os.makedirs(os.path.join('training_images', curClass))
 ```
 
-为 validation_images 创建类的子目录:
+为`validation_images`创建类的子目录：
 
 ```
 for curClass in classes:
@@ -117,7 +118,7 @@ for curClass in classes:
           os.makedirs(os.path.join('validation_images', curClass))
 ```
 
-将分割的图像保存在两个不同的目录中:
+将分割的图像保存在两个不同的目录中：
 
 ```
 count = 0destination_directory = 'training_images/'for item in images:
@@ -137,7 +138,7 @@ count = 0destination_directory = 'training_images/'for item in images:
 
 # 预处理
 
-导入 Keras 的预处理库:
+导入 Keras 的预处理库：
 
 ```
 from keras.preprocessing.image import ImageDataGenerator, array_to_img, img_to_array, load_imgdatagen = ImageDataGenerator(
@@ -150,13 +151,13 @@ from keras.preprocessing.image import ImageDataGenerator, array_to_img, img_to_a
         fill_mode='nearest')
 ```
 
-转换为数组:
+转换为数组：
 
 ```
 x = img_to_array(img)x = x.reshape((1,) + x.shape)
 ```
 
-导入更多库:
+导入更多库：
 
 ```
 from keras.preprocessing.image import ImageDataGenerator
@@ -210,13 +211,13 @@ clf.add(Dense(units=120,activation='softmax'))
 #stochastic gradient descent -Adam -optimizerclf.compile(optimizer='adam',loss='categorical_crossentropy',metrics=['accuracy'])
 ```
 
-添加提前停止:
+添加提前停止：
 
 ```
 from keras.callbacks import EarlyStoppingearly_stopping_monitor=EarlyStopping(patience=6)
 ```
 
-安装发电机:
+安装发电机：
 
 ```
 hist=clf.fit_generator(
@@ -242,13 +243,13 @@ import cv2test_set = []test_set_ids = []for curImage in os.listdir('/kaggle/inpu
     test_set.append(cv2.resize(curImage,(128, 128)))test_set = np.array(test_set, np.float32)/255.0
 ```
 
-预测:
+预测：
 
 ```
 predictions= clf.predict(test_set)
 ```
 
-将预测数据与测试数据对应起来:
+将预测数据与测试数据对应起来：
 
 ```
 predictions_df = pd.DataFrame(predictions)predictions_df.columns = column_namespredictions_df.insert(0,'id', test_set_ids)predictions_df
@@ -258,7 +259,7 @@ predictions_df = pd.DataFrame(predictions)predictions_df.columns = column_namesp
 
 # 情节
 
-验证损失与时代:
+验证损失与时代：
 
 ```
 plt.plot(hist.history['val_loss'])plt.xlabel('epochs')plt.ylabel('validation loss')plt.show()
@@ -266,7 +267,7 @@ plt.plot(hist.history['val_loss'])plt.xlabel('epochs')plt.ylabel('validation los
 
 ![](img/ddd06c91fff93f8775fd3397fa2632fa.png)
 
-培训损失与验证损失:
+培训损失与验证损失：
 
 ```
 plt.plot(hist.history['loss'],label="traing loss")plt.plot(hist.history['val_loss'], label="Validation loss")plt.legend()plt.xlabel('epochs')plt.show()

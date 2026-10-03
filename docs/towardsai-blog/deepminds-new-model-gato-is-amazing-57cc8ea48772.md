@@ -1,3 +1,4 @@
+
 # Deepmind 的新模型加托太棒了！
 
 > 原文：<https://pub.towardsai.net/deepminds-new-model-gato-is-amazing-57cc8ea48772?source=collection_archive---------0----------------------->
@@ -68,7 +69,10 @@ DeepMind 的加托刚刚出版！它是一个单一的变压器，可以玩雅�
 
 ## 参考
 
-观看视频:[https://youtu.be/xZKSWNv6Esc](https://youtu.be/xZKSWNv6Esc)
-deep mind 的博文:[https://www.deepmind.com/publications/a-generalist-agent](https://www.deepmind.com/publications/a-generalist-agent)
-Paper，Reed S .等人，2022，Deemind:加托。[https://storage . Google APIs . com/deep mind-media/A % 20 general ist % 20 agent/generalit ist % 20 agent . pdf](https://storage.googleapis.com/deepmind-media/A%20Generalist%20Agent/Generalist%20Agent.pdf)
-我的简讯(一个新的人工智能应用，每周向您的电子邮件解释！):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)
+观看视频: [https://youtu.be/xZKSWNv6Esc](https://youtu.be/xZKSWNv6Esc)
+
+deep mind 的博文: [https://www.deepmind.com/publications/a-generalist-agent](https://www.deepmind.com/publications/a-generalist-agent)
+
+Paper，Reed S .等人，2022，Deemind:加托。 [https://storage . Google APIs . com/deep mind-media/A % 20 general ist % 20 agent/generalit ist % 20 agent . pdf](https://storage.googleapis.com/deepmind-media/A%20Generalist%20Agent/Generalist%20Agent.pdf)
+
+我的简讯(一个新的人工智能应用，每周向您的电子邮件解释！): [https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)

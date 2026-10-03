@@ -1,3 +1,4 @@
+
 # 数据科学项目中十大最常用的熊猫功能
 
 > 原文：<https://pub.towardsai.net/pandas-for-data-scientist-a2d8a8e81d04?source=collection_archive---------1----------------------->
@@ -24,27 +25,27 @@ import pandas as pd
 
 ```
 import pandas as pd
- data = pd.read_excel(‘path_to_your_excel file’, sep=‘ ’, index_col=‘name’, dtype=dtypes, sheet_name=’’)
+data = pd.read_excel('path_to_your_excel file', sep=' ', index_col='name', dtype=dtypes, sheet_name='')
 ```
 
 战斗支援车
 
 ```
 import pandas as pd
- data = pd.read_excel(‘path_to_your_excel file’, sep=‘ ’ , index_col=‘name’, dtype=dtypes)
+data = pd.read_excel('path_to_your_excel file', sep=' ' , index_col='name', dtype=dtypes)
 ```
 
 阅读 HTML
 
 ```
 import pandas as pd
-data = pd.read_html(‘data.html’, index_col=0)
+data = pd.read_html('data.html', index_col=0)
 ```
 
-注意:您可以在导入文件时添加数据类型。也就是说，如果你想忽略标题，设置 header=False。
+注意:您可以在导入文件时添加数据类型。也就是说，如果你想忽略标题，设置 `header=False`。
 
 ```
-dtypes = {‘colname’: ’datatype’, ‘Weight’: ‘float32’}
+dtypes = {'colname': 'datatype', 'Weight': 'float32'}
 ```
 
 熊猫认为这些是缺失的价值观
@@ -65,7 +66,7 @@ df.to_csv('new-data.csv', na_rep='(missing)')
 df['colName'].sum()
 ```
 
-**的意思是**
+的意思是
 
 ```
 df['colName'].mean()
@@ -114,19 +115,19 @@ df['colName'].var()
 df['colName'].std()
 ```
 
-**偏斜度**
+偏斜度
 
 ```
 df['colName'].skew()
 ```
 
-**峰度**
+峰度
 
 ```
 df['colName'].kurt()
 ```
 
-**值的相关矩阵**
+值的相关矩阵
 
 ```
 df.corr()
@@ -139,43 +140,43 @@ Pandas 在大型数据集中提供类似 SQL 的功能
 简单连接
 
 ```
-pd.concat([df_a, df_b], axis=**1**)
+pd.concat([df_a, df_b], axis=1)
 ```
 
-用 condition_column 值合并两个数据框
+用 `condition_column` 值合并两个数据框
 
 ```
-pd.merge(df_new, df_n, on=‘join_condition_column_name’)
+pd.merge(df_new, df_n, on='join_condition_column_name')
 ```
 
 与外部联接合并
 
 ```
-pd.merge(df_a, df_b, on=‘condition_column', how='outer’)
+pd.merge(df_a, df_b, on='condition_column', how='outer')
 ```
 
 用内部联接合并
 
 ```
-pd.merge(df_a, df_b, on=‘condition_column', how='inner’)
+pd.merge(df_a, df_b, on='condition_column', how='inner')
 ```
 
 用右连接合并
 
 ```
-pd.merge(df_a, df_b, on=’common_column_id’, how=’right’)
+pd.merge(df_a, df_b, on='common_column_id', how='right')
 ```
 
 用左连接合并
 
 ```
-pd.merge(df_a, df_b, on=‘common_column_id ‘, how=’left’)
+pd.merge(df_a, df_b, on='common_column_id', how='left')
 ```
 
 向重复的列名添加后缀时进行合并
 
 ```
-pd.merge(df_a, df_b, on=’ common_column_id ‘, how=’left’, suffixes=(‘_left’, ‘_right’))
+pd.merge(df_a, df_b, on='common_column_id', how='left', suffixes=('_left', '_right'))
 ```
 
 基于索引合并
@@ -225,7 +226,7 @@ data.describe()
 汇总所有列
 
 ```
-data.describe(include = “all”)
+data.describe(include = "all")
 ```
 
 列的平均值
@@ -242,13 +243,13 @@ data.columnnsme.value_counts().tail()
 
 ## 5.切片和切块
 
-熊猫中的 loc:来自[https://www . analyticsvidhya . com/blog/2020/02/loc-iloc-Pandas/](https://www.analyticsvidhya.com/blog/2020/02/loc-iloc-pandas/)
+熊猫中的 `loc`：来自[https://www . analyticsvidhya . com/blog/2020/02/loc-iloc-Pandas/](https://www.analyticsvidhya.com/blog/2020/02/loc-iloc-pandas/)
 
-> ***loc*** *是基于标签的，这意味着我们必须指定需要过滤掉的行和列的名称。*
+> `loc` 是基于标签的，这意味着我们必须指定需要过滤掉的行和列的名称。
 
-熊猫中的 iloc:来自[https://www . analyticsvidhya . com/blog/2020/02/loc-iloc-Pandas/](https://www.analyticsvidhya.com/blog/2020/02/loc-iloc-pandas/)
+熊猫中的 `iloc`：来自[https://www . analyticsvidhya . com/blog/2020/02/loc-iloc-Pandas/](https://www.analyticsvidhya.com/blog/2020/02/loc-iloc-pandas/)
 
-> 另一方面，iloc 是基于整数索引的。所以在这里，我们必须通过它们的整数索引来指定行和列。
+> 另一方面，`iloc` 是基于整数索引的。所以在这里，我们必须通过它们的整数索引来指定行和列。
 
 例子
 
@@ -296,7 +297,8 @@ print(df.iat[0,2])
 
 ```
 df = pd.DataFrame(data=np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), columns=['A', 'B', 'C'])
-print(df)# Append a column to `df`
+print(df)
+# Append a column to `df`
 df.loc[:, 'D'] = pd.Series(['5', '6' ,'7'], index=df.index)
 print(df)
 ```
@@ -311,9 +313,11 @@ print(df)
 
 ```
 df = pd.DataFrame({"A":["foo", "foo", "foo", "bar"], "B":[0,1,1,1], "C":["A","A","B","A"]})
-print(df)# droping duplicate value from A and C
+print(df)
+# droping duplicate value from A and C
 df = df.drop_duplicates(subset=['A', 'C'], keep=False) 
-print(df)# froping the whole column in index 1, which remove the whole row
+print(df)
+# froping the whole column in index 1, which remove the whole row
 df = df.drop(df.index[[1]]) 
 print(df)
 ```
@@ -328,9 +332,11 @@ print(df)
 
 ```
 df = pd.DataFrame({"A":["foo", "foo", "foo", "bar"], "B":[0,1,1,1], "C":["A","A","B","A"]})
-print(df)# Replace strings by number (0-4)
+print(df)
+# Replace strings by number (0-4)
 df = df.replace(['foo', 'A','B' ], [10,90 , 80]) 
-print(df)# Replace using `regex`
+print(df)
+# Replace using `regex`
 df = df.replace({r'[^0-9]+': 'apple'}, regex=True) 
 print(df)
 ```
@@ -341,7 +347,7 @@ print(df)
 
 ## 9.应用功能
 
-我们可以创建一个自定义函数或使用 lambda 函数一次性动态地更改数据框中的记录。
+我们可以创建一个自定义函数或使用 `lambda` 函数一次性动态地更改数据框中的记录。
 
 例子
 
@@ -377,7 +383,7 @@ dfa
 把字典作为你的数据框架的输入
 
 ```
-my_dict = {1: [‘1’, ‘3’], 2: [‘1’, ‘2’], 3: [‘2’, ‘4’]}
+my_dict = {1: ['1', '3'], 2: ['1', '2'], 3: ['2', '4']}
 print(pd.DataFrame(my_dict))
 ```
 
@@ -388,7 +394,7 @@ print(pd.DataFrame(my_dict))
 序列作为数据框的输入
 
 ```
-my_series = pd.Series({“England”:”London”, “Nepal”:”kathmandu”, “China”:”Baiging”, “Belgium”:”Brussels”})
+my_series = pd.Series({"England":"London", "Nepal":"kathmandu", "China":"Baiging", "Belgium":"Brussels"})
 print(pd.DataFrame(my_series))
 print(len(my_series.shape))
 ```

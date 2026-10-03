@@ -1,3 +1,4 @@
+
 # 分类模型的套索(L1)与岭(L2)与弹性网正则化
 
 > 原文：<https://pub.towardsai.net/lasso-l1-vs-ridge-l2-vs-elastic-net-regularization-for-classification-model-409c3d86f6e9?source=collection_archive---------0----------------------->
@@ -36,9 +37,9 @@ LASSO(最小绝对收缩和选择算子)也称为 L1 正则化，Ridge 也称为
 *   惩罚项有一个参数叫做λ。它控制着惩罚的力度。
 
 > 当λ等于 0 时，罚项等于 0。所以这个模型是一个没有正则化的模型。
-> 
+>
 > 当λ增加时，罚项值增加，模型系数值减少。
-> 
+>
 > 当λ趋于无穷大时，模型系数收缩到接近 0。模型只剩下截距，它预测每个数据点的平均值。
 
 *   LASSO 的罚项是罚参数λ乘以系数的绝对值之和。因为 LASSO 的系数可能会缩小到零，所以它可用于自动特征选择。
@@ -51,7 +52,7 @@ LASSO(最小绝对收缩和选择算子)也称为 L1 正则化，Ridge 也称为
 
 我们将在本教程中使用乳腺癌数据集，因此需要导入来自`sklearn`的`datasets`。`pandas`和`numpy`被导入进行数据处理。`matplotlib`是为了可视化，`StandardScaler`是为了数据标准化。
 
-对于模型训练，我们导入了 train_test_split 和 LogisticRegression。
+对于模型训练，我们导入了`train_test_split`和`LogisticRegression`。
 
 对于模型性能评估，我们导入了`plot_confusion_matrix`、`classification_report`、`log_loss`、`roc_curve`、`roc_auc_score`。
 
@@ -188,7 +189,7 @@ X_train.describe().T
 
 在第 5 步中，我们将创建一个没有正则化的逻辑回归作为基线模型。
 
-`sklearn`中的逻辑回归默认使用岭正则化。当检查 LogisticRegression()的默认超参数值时，我们看到了`penalty='l2'`，这意味着使用了 L2 正则化。
+`sklearn`中的逻辑回归默认使用岭正则化。当检查`LogisticRegression()`的默认超参数值时，我们看到了`penalty='l2'`，这意味着使用了 L2 正则化。
 
 ```
 # Check default values
@@ -240,7 +241,9 @@ plot_confusion_matrix(logistic, X_test_transformed, y_test)
 
 ![](img/45e394d23ab5fe8ee7f43a9c679bf79d.png)
 
-无正则化混淆矩阵的逻辑回归——来自 GrabNGoInfo.com 的图像
+
+
+# 无正则化混淆矩阵的逻辑回归——来自 GrabNGoInfo.com 的图像
 
 总共 7 个不正确的预测对应于 0.939 的准确度。
 
@@ -275,7 +278,7 @@ LogisticCoeff.sort_values(by='Coefficient_Abs', ascending=False)
 
 `penalty='l1'`表示应用套索正则化。
 
-`solver`是优化问题中使用的算法。有不同类型的解算器。对于小型数据集，“liblinear”是一个不错的选择，而“sag”和“saga”对于大型数据集更快。
+`solver`是优化问题中使用的算法。有不同类型的解算器。对于小型数据集，`liblinear`是一个不错的选择，而`sag`和`saga`对于大型数据集更快。
 
 ```
 # Run model
@@ -346,7 +349,7 @@ lassoCoeff.sort_values(by='Coefficient_Abs', ascending=False)
 
 # 山脊
 
-在第 7 步中，我们将通过将惩罚改为 l2 来运行岭回归。
+在第 7 步中，我们将通过将惩罚改为 `l2` 来运行岭回归。
 
 ```
 # Run model
@@ -478,124 +481,201 @@ elasticNetCoeff.sort_values(by='Coefficient_Abs', ascending=False)
 
 # 步骤 9:将所有代码放在一起
 
-```
-###### Step 1: Import Libraries# Dataset
-from sklearn import datasets# Data processing
-import pandas as pd
-import numpy as np# Visualization
-import matplotlib.pyplot as plt# Standardize the data
-from sklearn.preprocessing import StandardScaler# Model and performance evaluation
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import plot_confusion_matrix, classification_report, log_loss, roc_curve, roc_auc_score ###### Step 2: Read In Data# Load the breast cancer dataset
-data = datasets.load_breast_cancer()# Put the data in pandas dataframe format
-df = pd.DataFrame(data=data.data, columns=data.feature_names)
-df['target']=data.target# Check the data information
-df.info()# Check the target value distribution
-df['target'].value_counts(normalize=True) ###### Step 3: Train Test Split# Train test split
-X_train, X_test, y_train, y_test = train_test_split(df[df.columns.difference(['target'])], df['target'], test_size=0.2, random_state=42)# Check the number of records in training and testing dataset.
-print(f'The training dataset has {len(X_train)} records.')
-print(f'The testing dataset has {len(X_test)} records.') ###### Step 4: Standardization# Initiate scaler
-sc = StandardScaler()# Standardize the training dataset
-X_train_transformed = pd.DataFrame(sc.fit_transform(X_train),index=X_train.index, columns=X_train.columns)# Standardized the testing dataset
-X_test_transformed = pd.DataFrame(sc.transform(X_test),index=X_test.index, columns=X_test.columns)# Summary statistics after standardization
-X_train_transformed.describe().T# Summary statistics before standardization
-X_train.describe().T ###### Step 5: Logistic Regression With No Regularization# Check default values
-LogisticRegression()# Run model
-logistic = LogisticRegression(penalty='none', random_state=0).fit(X_train_transformed, y_train)# Make prediction
-logistic_prediction = logistic.predict(X_test_transformed)# Get predicted probability
-logistic_pred_Prob = logistic.predict_proba(X_test_transformed)[:,1]# Get the false positive rate and true positive rate
-fpr,tpr, _=roc_curve(y_test,logistic_pred_Prob)# Get auc value
-auc=roc_auc_score(y_test,logistic_pred_Prob)# Plot the chart
-plt.plot(fpr,tpr,label="area="+str(auc))
-plt.legend(loc=4)# Caclulate log loss
-log_loss(y_test,logistic_pred_Prob)# Confusion matrix
-plot_confusion_matrix(logistic, X_test_transformed, y_test)# Performance report
-print(classification_report(y_test, logistic_prediction, digits=3))# Model coefficients
-LogisticCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns),pd.DataFrame(np.transpose(logistic.coef_))], axis = 1)
-LogisticCoeff.columns=['Variable','Coefficient']
-LogisticCoeff['Coefficient_Abs']=LogisticCoeff['Coefficient'].apply(abs)
-LogisticCoeff.sort_values(by='Coefficient_Abs', ascending=False) ###### Step 6: LASSO# Run model
-lasso = LogisticRegression(penalty='l1', solver='liblinear', random_state=0).fit(X_train_transformed, y_train)# Make prediction
-lasso_prediction = lasso.predict(X_test_transformed)# Get predicted probability
-lasso_pred_Prob = lasso.predict_proba(X_test_transformed)[:,1]# Get the false positive rate and true positive rate
-fpr,tpr, _= roc_curve(y_test,lasso_pred_Prob)# Get auc value
-auc = roc_auc_score(y_test,lasso_pred_Prob)# Plot the chart
-plt.plot(fpr,tpr,label="area="+str(auc))
-plt.legend(loc=4)# Calculate log loss
-log_loss(y_test,lasso_pred_Prob)# Confusion matrix
-plot_confusion_matrix(lasso, X_test_transformed, y_test)# Performance report
-print(classification_report(y_test, lasso_prediction, digits=3))# Model coefficients
-lassoCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns),pd.DataFrame(np.transpose(lasso.coef_))], axis = 1)
-lassoCoeff.columns=['Variable','Coefficient']
-lassoCoeff['Coefficient_Abs']=lassoCoeff['Coefficient'].apply(abs)
-lassoCoeff.sort_values(by='Coefficient_Abs', ascending=False) ###### Step 7: Ridge# Run model
-ridge = LogisticRegression(penalty='l2', random_state=0).fit(X_train_transformed, y_train)# Make prediction
-ridge_prediction = ridge.predict(X_test_transformed)# Get predicted probability
-ridge_pred_Prob = ridge.predict_proba(X_test_transformed)[:,1]# Get the false positive rate and true positive rate
-fpr,tpr, _= roc_curve(y_test,ridge_pred_Prob)# Get auc value
-auc = roc_auc_score(y_test,ridge_pred_Prob)# Plot the chart
-plt.plot(fpr,tpr,label="area="+str(auc))
-plt.legend(loc=4)# Calculate log loss
-log_loss(y_test,ridge_pred_Prob)# Confusion matrix
-plot_confusion_matrix(ridge, X_test_transformed, y_test)# Performance matrix
-print(classification_report(y_test, ridge_prediction, digits=3))# Model coefficients
-ridgeCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns),pd.DataFrame(np.transpose(ridge.coef_))], axis = 1)
-ridgeCoeff.columns=['Variable','Coefficient']
-ridgeCoeff['Coefficient_Abs']=ridgeCoeff['Coefficient'].apply(abs)
-ridgeCoeff.sort_values(by='Coefficient_Abs', ascending=False) ###### Step 8: Elastic Net# Run model
-elasticNet = LogisticRegression(penalty='elasticnet', solver='saga', l1_ratio=0.5, random_state=0).fit(X_train_transformed, y_train)# Make prediction
-elasticNet_prediction = elasticNet.predict(X_test_transformed)# Get predicted probability
-elasticNet_pred_Prob = elasticNet.predict_proba(X_test_transformed)[:,1]# Get the false positive rate and true positive rate
-fpr,tpr, _ = roc_curve(y_test,elasticNet_pred_Prob)# Get auc value
-auc = roc_auc_score(y_test,elasticNet_pred_Prob)# Plot the chart
-plt.plot(fpr,tpr,label="area="+str(auc))
-plt.legend(loc=4)# Calculate log loss
-log_loss(y_test,elasticNet_pred_Prob)# Confusion matrix
-plot_confusion_matrix(elasticNet, X_test_transformed, y_test)# Performance report
-print(classification_report(y_test, elasticNet_prediction, digits=3))# Model coefficients
-elasticNetCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns),pd.DataFrame(np.transpose(elasticNet.coef_))], axis = 1)
-elasticNetCoeff.columns=['Variable','Coefficient']
-elasticNetCoeff['Coefficient_Abs']=elasticNetCoeff['Coefficient'].apply(abs)
-elasticNetCoeff.sort_values(by='Coefficient_Abs', ascending=False)
-```
+
 
 # 摘要
 
-在本教程中，我们介绍了
+在本教程中，我们介绍了：
 
-*   套索(L1)，山脊(L2)，弹力网有什么区别？
-*   如何为分类模型运行 LASSO？
-*   分类模型如何运行 Ridge？
-*   分类模型如何运行弹性网？
-*   如何比较套索、脊、弹力网的性能？
+- 套索（L1）、岭（L2）、弹性网有什么区别？
+- 如何为分类模型运行 LASSO？
+- 分类模型如何运行 Ridge？
+- 分类模型如何运行弹性网？
+- 如何比较套索、岭、弹性网的性能？
 
 我们可以看到，正则化比不使用正则化显著提高了模型性能。
 
 在三种正则化算法中，弹性网的性能最好，其次是岭和套索回归。然而，并非所有数据集都是如此。因此，我建议为您的项目尝试所有三种算法，进行超参数调优，并选择最适合您的数据集的算法。
 
-更多教程可在 GrabNGoInfo [YouTube 频道](https://www.youtube.com/channel/UCmbA7XB6Wb7bLwJw9ARPcYg)和 GrabNGoInfo.com[网站](https://grabngoinfo.com/tutorials/)上获得
+更多教程可在 GrabNGoInfo [YouTube 频道](https://www.youtube.com/channel/UCmbA7XB6Wb7bLwJw9ARPcYg)和 GrabNGoInfo.com [网站](https://grabngoinfo.com/tutorials/)上获得。
 
 # 推荐教程
 
-*   [GrabNGoInfo 机器学习教程盘点](https://medium.com/grabngoinfo/grabngoinfo-machine-learning-tutorials-inventory-9b9d78ebdd67)
-*   [用于异常检测的单级 SVM](https://medium.com/p/one-class-svm-for-anomaly-detection-6c97fdd6d8af)
-*   [使用 Python 中的 Prophet 进行多时间序列预测的 3 种方法](https://medium.com/p/3-ways-for-multiple-time-series-forecasting-using-prophet-in-python-7a0709a117f9)
-*   [使用 Python 实现不平衡分类的四种过采样和欠采样方法](https://medium.com/p/four-oversampling-and-under-sampling-methods-for-imbalanced-classification-using-python-7304aedf9037)
-*   [利用 Python 中的 Prophet 进行具有季节性和假日效应的多元时间序列预测](https://medium.com/p/multivariate-time-series-forecasting-with-seasonality-and-holiday-effect-using-prophet-in-python-d5d4150eeb57)
-*   [如何检测离群值|数据科学面试问答](https://medium.com/p/how-to-detect-outliers-data-science-interview-questions-and-answers-1e400284f6b4)
-*   [利用 Python 中的 Prophet 进行时间序列异常检测](https://medium.com/p/time-series-anomaly-detection-using-prophet-in-python-877d2b7b14b4)
-*   [如何用谷歌 Colab 笔记本使用 R](https://medium.com/p/how-to-use-r-with-google-colab-notebook-610c3a2f0eab)
+- [GrabNGoInfo 机器学习教程盘点](https://medium.com/grabngoinfo/grabngoinfo-machine-learning-tutorials-inventory-9b9d78ebdd67)
+- [用于异常检测的单级 SVM](https://medium.com/p/one-class-svm-for-anomaly-detection-6c97fdd6d8af)
+- [使用 Python 中的 Prophet 进行多时间序列预测的 3 种方法](https://medium.com/p/3-ways-for-multiple-time-series-forecasting-using-prophet-in-python-7a0709a117f9)
+- [使用 Python 实现不平衡分类的四种过采样和欠采样方法](https://medium.com/p/four-oversampling-and-under-sampling-methods-for-imbalanced-classification-using-python-7304aedf9037)
+- [利用 Python 中的 Prophet 进行具有季节性和假日效应的多元时间序列预测](https://medium.com/p/multivariate-time-series-forecasting-with-seasonality-and-holiday-effect-using-prophet-in-python-d5d4150eeb57)
+- [如何检测离群值 | 数据科学面试问答](https://medium.com/p/how-to-detect-outliers-data-science-interview-questions-and-answers-1e400284f6b4)
+- [利用 Python 中的 Prophet 进行时间序列异常检测](https://medium.com/p/time-series-anomaly-detection-using-prophet-in-python-877d2b7b14b4)
+- [如何用谷歌 Colab 笔记本使用 R](https://medium.com/p/how-to-use-r-with-google-colab-notebook-610c3a2f0eab)
 
 # 参考
 
-*   [套索回归解释](https://www.youtube.com/watch?v=NGf0voTMlcs)
-*   [岭回归解释](https://www.youtube.com/watch?v=Q81RR3yKn30)
-*   [sklearn 关于逻辑回归的文档](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)
-*   [标准定标器上的 sklearn 文档](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html)
+- [套索回归解释](https://www.youtube.com/watch?v=NGf0voTMlcs)
+- [岭回归解释](https://www.youtube.com/watch?v=Q81RR3yKn30)
+- [sklearn 关于逻辑回归的文档](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)
+- [标准定标器上的 sklearn 文档](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html)
 
-[](https://medium.com/@AmyGrabNGoInfo/membership) [## 通过我的推荐链接加入媒体-艾米 GrabNGoInfo
+## 代码实现
+
+```python
+# Step 1: Import Libraries
+# Dataset
+from sklearn import datasets
+# Data processing
+import pandas as pd
+import numpy as np
+# Visualization
+import matplotlib.pyplot as plt
+# Standardize the data
+from sklearn.preprocessing import StandardScaler
+# Model and performance evaluation
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import plot_confusion_matrix, classification_report, log_loss, roc_curve, roc_auc_score
+
+# Step 2: Read In Data
+# Load the breast cancer dataset
+data = datasets.load_breast_cancer()
+# Put the data in pandas dataframe format
+df = pd.DataFrame(data=data.data, columns=data.feature_names)
+df['target'] = data.target
+# Check the data information
+df.info()
+# Check the target value distribution
+df['target'].value_counts(normalize=True)
+
+# Step 3: Train Test Split
+# Train test split
+X_train, X_test, y_train, y_test = train_test_split(df[df.columns.difference(['target'])], df['target'], test_size=0.2, random_state=42)
+# Check the number of records in training and testing dataset.
+print(f'The training dataset has {len(X_train)} records.')
+print(f'The testing dataset has {len(X_test)} records.')
+
+# Step 4: Standardization
+# Initiate scaler
+sc = StandardScaler()
+# Standardize the training dataset
+X_train_transformed = pd.DataFrame(sc.fit_transform(X_train), index=X_train.index, columns=X_train.columns)
+# Standardized the testing dataset
+X_test_transformed = pd.DataFrame(sc.transform(X_test), index=X_test.index, columns=X_test.columns)
+# Summary statistics after standardization
+X_train_transformed.describe().T
+# Summary statistics before standardization
+X_train.describe().T
+
+# Step 5: Logistic Regression With No Regularization
+# Check default values
+LogisticRegression()
+# Run model
+logistic = LogisticRegression(penalty='none', random_state=0).fit(X_train_transformed, y_train)
+# Make prediction
+logistic_prediction = logistic.predict(X_test_transformed)
+# Get predicted probability
+logistic_pred_Prob = logistic.predict_proba(X_test_transformed)[:, 1]
+# Get the false positive rate and true positive rate
+fpr, tpr, _ = roc_curve(y_test, logistic_pred_Prob)
+# Get auc value
+auc = roc_auc_score(y_test, logistic_pred_Prob)
+# Plot the chart
+plt.plot(fpr, tpr, label="area=" + str(auc))
+plt.legend(loc=4)
+# Calculate log loss
+log_loss(y_test, logistic_pred_Prob)
+# Confusion matrix
+plot_confusion_matrix(logistic, X_test_transformed, y_test)
+# Performance report
+print(classification_report(y_test, logistic_prediction, digits=3))
+# Model coefficients
+LogisticCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns), pd.DataFrame(np.transpose(logistic.coef_))], axis=1)
+LogisticCoeff.columns = ['Variable', 'Coefficient']
+LogisticCoeff['Coefficient_Abs'] = LogisticCoeff['Coefficient'].apply(abs)
+LogisticCoeff.sort_values(by='Coefficient_Abs', ascending=False)
+
+# Step 6: LASSO
+# Run model
+lasso = LogisticRegression(penalty='l1', solver='liblinear', random_state=0).fit(X_train_transformed, y_train)
+# Make prediction
+lasso_prediction = lasso.predict(X_test_transformed)
+# Get predicted probability
+lasso_pred_Prob = lasso.predict_proba(X_test_transformed)[:, 1]
+# Get the false positive rate and true positive rate
+fpr, tpr, _ = roc_curve(y_test, lasso_pred_Prob)
+# Get auc value
+auc = roc_auc_score(y_test, lasso_pred_Prob)
+# Plot the chart
+plt.plot(fpr, tpr, label="area=" + str(auc))
+plt.legend(loc=4)
+# Calculate log loss
+log_loss(y_test, lasso_pred_Prob)
+# Confusion matrix
+plot_confusion_matrix(lasso, X_test_transformed, y_test)
+# Performance report
+print(classification_report(y_test, lasso_prediction, digits=3))
+# Model coefficients
+lassoCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns), pd.DataFrame(np.transpose(lasso.coef_))], axis=1)
+lassoCoeff.columns = ['Variable', 'Coefficient']
+lassoCoeff['Coefficient_Abs'] = lassoCoeff['Coefficient'].apply(abs)
+lassoCoeff.sort_values(by='Coefficient_Abs', ascending=False)
+
+# Step 7: Ridge
+# Run model
+ridge = LogisticRegression(penalty='l2', random_state=0).fit(X_train_transformed, y_train)
+# Make prediction
+ridge_prediction = ridge.predict(X_test_transformed)
+# Get predicted probability
+ridge_pred_Prob = ridge.predict_proba(X_test_transformed)[:, 1]
+# Get the false positive rate and true positive rate
+fpr, tpr, _ = roc_curve(y_test, ridge_pred_Prob)
+# Get auc value
+auc = roc_auc_score(y_test, ridge_pred_Prob)
+# Plot the chart
+plt.plot(fpr, tpr, label="area=" + str(auc))
+plt.legend(loc=4)
+# Calculate log loss
+log_loss(y_test, ridge_pred_Prob)
+# Confusion matrix
+plot_confusion_matrix(ridge, X_test_transformed, y_test)
+# Performance matrix
+print(classification_report(y_test, ridge_prediction, digits=3))
+# Model coefficients
+ridgeCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns), pd.DataFrame(np.transpose(ridge.coef_))], axis=1)
+ridgeCoeff.columns = ['Variable', 'Coefficient']
+ridgeCoeff['Coefficient_Abs'] = ridgeCoeff['Coefficient'].apply(abs)
+ridgeCoeff.sort_values(by='Coefficient_Abs', ascending=False)
+
+# Step 8: Elastic Net
+# Run model
+elasticNet = LogisticRegression(penalty='elasticnet', solver='saga', l1_ratio=0.5, random_state=0).fit(X_train_transformed, y_train)
+# Make prediction
+elasticNet_prediction = elasticNet.predict(X_test_transformed)
+# Get predicted probability
+elasticNet_pred_Prob = elasticNet.predict_proba(X_test_transformed)[:, 1]
+# Get the false positive rate and true positive rate
+fpr, tpr, _ = roc_curve(y_test, elasticNet_pred_Prob)
+# Get auc value
+auc = roc_auc_score(y_test, elasticNet_pred_Prob)
+# Plot the chart
+plt.plot(fpr, tpr, label="area=" + str(auc))
+plt.legend(loc=4)
+# Calculate log loss
+log_loss(y_test, elasticNet_pred_Prob)
+# Confusion matrix
+plot_confusion_matrix(elasticNet, X_test_transformed, y_test)
+# Performance report
+print(classification_report(y_test, elasticNet_prediction, digits=3))
+# Model coefficients
+elasticNetCoeff = pd.concat([pd.DataFrame(X_test_transformed.columns), pd.DataFrame(np.transpose(elasticNet.coef_))], axis=1)
+elasticNetCoeff.columns = ['Variable', 'Coefficient']
+elasticNetCoeff['Coefficient_Abs'] = elasticNetCoeff['Coefficient'].apply(abs)
+elasticNetCoeff.sort_values(by='Coefficient_Abs', ascending=False)
+```
+
+
+
+[通过我的推荐链接加入媒体 - 艾米 GrabNGoInfo](https://medium.com/@AmyGrabNGoInfo/membership)
 
 ### 作为一个媒体会员，你的会员费的一部分会给你阅读的作家，你可以完全接触到每一个故事…
 
-medium.com](https://medium.com/@AmyGrabNGoInfo/membership)
+[medium.com](https://medium.com/@AmyGrabNGoInfo/membership)

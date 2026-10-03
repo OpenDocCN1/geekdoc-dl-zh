@@ -1,10 +1,11 @@
+
 # 维度的诅咒
 
 > 原文：<https://pub.towardsai.net/curse-of-dimensionality-4335c09ed688?source=collection_archive---------1----------------------->
 
 ## [机器学习](https://towardsai.net/p/category/machine-learning)
 
-维数灾难——这是数学家理查德·贝尔曼在 1957 年的著作《**动态编程**中提出的一个吸引人的术语，指的是在高维实例中问题会变得更加难以解决。
+维数灾难——这是数学家理查德·贝尔曼在 1957 年的著作《动态编程》中提出的一个吸引人的术语，指的是在高维实例中问题会变得更加难以解决。
 
 让我们从一个问题开始。什么是**维度**？
 
@@ -12,13 +13,13 @@
 
 这听起来很简单。那么，为什么我们要使用这样一个与维度相关的负面词汇呢？这里的**诅咒**是什么？
 
-## **让我们用一个一般的例子来学习维数灾。**
+## 让我们用一个一般的例子来学习维数灾
 
 如果有人问我什么是机器学习模型？
 
 通俗地说，当我们给定数据集进行训练时，训练阶段的输出是一个**模型**。
 
-假设我们有 7 个模型，每个模型都有不同数量的维度，在所有 7 个模型中保持模型的动机相同:
+假设我们有 7 个模型，每个模型都有不同数量的维度，在所有 7 个模型中保持模型的动机相同：
 
 ![](img/68e5589581958db8994d435cf38b388a.png)
 
@@ -32,7 +33,7 @@
 
 我们可以说更多的特征导致更好的模型，但这仅在一定程度上是正确的，让我们称这个程度为阈值。
 
-**假设**:在我们的例子中，模型 5 是阈值。
+**假设**：在我们的例子中，模型 5 是阈值。
 
 模型 5 具有 14 个属性，并且在模型 1 至模型 7 中，相同属性的错误率最低。
 
@@ -58,27 +59,27 @@
 
 以一个分类问题为例。在分类问题中，目标是定义类别之间的明确界限。
 
-从一条单位长度的线上随机选取一点。点在边上的概率小于<0.001 from the border is:
+从一条单位长度的线上随机选取一点。点在边上的概率小于 `<0.001` from the border is：
 
 ![](img/7c187d062b2105a96711c3f3d5b37d98.png)
 
-Similarly, in a two-dimensional space, consider a unit square. The probability of a point being in the edges is:
+Similarly, in a two-dimensional space, consider a unit square. The probability of a point being in the edges is：
 
 ![](img/7692a4bde6131c898e3b542faf0687bb.png)
 
-In a three dimensional space, in a unit cube, the probability of a point being in the edges is:
+In a three dimensional space, in a unit cube, the probability of a point being in the edges is：
 
 ![](img/231b74028084b44fa61ac3a1a38d9a50.png)
 
-similarly, in an n-dimensional space, the probability of a point being on the edges is:
+similarly, in an n-dimensional space, the probability of a point being on the edges is：
 
 ![](img/3dfe23a73304cab37099638cc012b853.png)
 
-The point I am trying to make here is as “n” increases, the probability of a data point likely to be on the edges increases and the graph below gives a visual of the same.
+The point I am trying to make here is as "n" increases, the probability of a data point likely to be on the edges increases and the graph below gives a visual of the same.
 
 ![](img/47d19d25d804db95c4b68e18344c3dbb.png)
 
-## **我们能逃脱这个诅咒吗？**
+## 我们能逃脱这个诅咒吗？
 
 **哦，是的！！！降维。**
 
@@ -86,13 +87,13 @@ The point I am trying to make here is as “n” increases, the probability of a
 
 降维中基本上有两种类型的组件，本文不讨论，因为降维本身是一个巨大且非常有趣的主题，但只是定义组件。
 
-**特征选择:**该技术从原始数据集中提取最相关的变量，涉及三种方式；过滤器、包装器和嵌入式。
+**特征选择**：该技术从原始数据集中提取最相关的变量，涉及三种方式；过滤器、包装器和嵌入式。
 
-**特征提取:**该技术用于将维度数据降低到更低维度的空间。
+**特征提取**：该技术用于将维度数据降低到更低维度的空间。
 
 通过降低数据的维度，我们大大减少了计算工作量，减少了维度冗余，并获得了更有效的距离度量。
 
-## **距离度量？在高维空间中距离是如何被影响的？**
+## 距离度量？在高维空间中距离是如何被影响的？
 
 高维数据影响距离度量，尤其是欧几里德距离。从数学上讲，欧几里德距离的公式是，
 
@@ -106,17 +107,17 @@ The point I am trying to make here is as “n” increases, the probability of a
 
 x 是一个向量空间，其中 X₁，X₂，…Xₖ的 Xi 属于 x
 
-***distmax(Xi)——>****Xj 属于 X₁的 Xi 到 XJ 的最大距离，…，Xₖ & Xj ≠Xi*
+***distmax(Xi)——>*** Xj 属于 X₁的 Xi 到 XJ 的最大距离，…，Xₖ & Xj ≠Xi
 
-***distmin(Xi)——>****Xj 属于 X₁的 Xi 到 XJ 的最小距离，…，Xₖ & Xj ≠Xi*
+***distmin(Xi)——>*** Xj 属于 X₁的 Xi 到 XJ 的最小距离，…，Xₖ & Xj ≠Xi
 
-在较低的维度中，distmax()会比 distmin()大得多，因此比率会大于零(图)。
+在较低的维度中，`distmax()`会比`distmin()`大得多，因此比率会大于零(图)。
 
-然而，在更高的维度中，distmax()和 distmin()都是相同的，所以比率实际上会变成零，这意味着在高维度中，所有点几乎是**等距的(**图**)。**
+然而，在更高的维度中，`distmax()`和`distmin()`都是相同的，所以比率实际上会变成零，这意味着在高维度中，所有点几乎是**等距的**(图)。
 
 因此，在高维空间中，由于所有的点都是等距的，所以应用欧几里德距离是没有意义的。这是机器学习在计算高维距离时的主要问题之一。下面是上述 python 数学证明模拟的输出，它验证了我们关于欧几里德距离和高维度的陈述。
 
-**如下图:**
+**如下图**：
 
 ![](img/54b781a2e84d1b84a616b652d35d7b6a.png)
 
@@ -130,12 +131,12 @@ x 是一个向量空间，其中 X₁，X₂，…Xₖ的 Xi 属于 x
 
 尽管存在诅咒，但机器学习的许多最大成功都来自高维领域。
 
-## **参考文献:**
+## 参考文献
 
-1.贝尔曼环(1961)。适应性控制过程。有导游的旅行。新泽西州普林斯顿普林斯顿大学出版社
+1. 贝尔曼环(1961)。适应性控制过程。有导游的旅行。新泽西州普林斯顿普林斯顿大学出版社
 
-2.[使用 Scikit-Learn、Keras 和 tensor flow-aurélien géRon 进行机器实践学习](https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/)
+2. [使用 Scikit-Learn、Keras 和 tensor flow-aurélien géRon 进行机器实践学习](https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/)
 
-3.[高维几何，维数灾难，降维](https://www.cs.princeton.edu/courses/archive/fall15/cos521/lecnotes/lec12.pdf)
+3. [高维几何，维数灾难，降维](https://www.cs.princeton.edu/courses/archive/fall15/cos521/lecnotes/lec12.pdf)
 
-4.数据挖掘简介—庞·谭宁、迈克尔·斯坦巴克、维平·库马尔
+4. 数据挖掘简介—庞·谭宁、迈克尔·斯坦巴克、维平·库马尔

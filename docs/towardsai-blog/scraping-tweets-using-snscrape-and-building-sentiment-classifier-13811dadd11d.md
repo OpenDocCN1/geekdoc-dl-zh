@@ -1,3 +1,4 @@
+
 # 使用 snscrape 抓取推文并构建情感分类器
 
 > 原文：<https://pub.towardsai.net/scraping-tweets-using-snscrape-and-building-sentiment-classifier-13811dadd11d?source=collection_archive---------0----------------------->
@@ -45,7 +46,7 @@ df = pd.DataFrame(itertools.islice(sntwitter.TwitterSearchScraper(
     '"#vaccine"').get_items(),100))
 ```
 
-sntwitter。TwitterSearchScraper 是一个生成器，使用 itertool 模块进行提取。我只提取了 100 条 tweets 来检查属性，并将它们存储在一个名为 df 的数据帧中。
+`sntwitter.TwitterSearchScraper`是一个生成器，使用`itertool`模块进行提取。我只提取了 100 条 tweets 来检查属性，并将它们存储在一个名为`df`的数据帧中。
 
 ```
 # Reading the column names from the dataframe to check the attributesdf.columns

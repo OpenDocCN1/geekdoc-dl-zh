@@ -1,3 +1,4 @@
+
 # 处理分类值的不同方法
 
 > 原文：<https://pub.towardsai.net/different-approaches-to-handle-categorical-values-a2e35fbd6128?source=collection_archive---------3----------------------->
@@ -16,32 +17,35 @@
 
 ## 什么是分类数据？
 
-分类数据是一种包含标签值而非数值的变量。这些通常被称为名义。一些例子
--第一、第二、第三
--男性、女性
+分类数据是一种包含标签值而非数值的变量。这些通常被称为名义。一些例子：
+
+- 第一、第二、第三
+- 男性、女性
 
 ## 为什么处理？
 
 这是我们脑海中最常见的问题之一，为什么我们需要处理分类值如果机器学习是如此强大，那么我们为什么要在特征工程上花费大量时间。答案很简单，每个机器学习模型都是基于一些需要数字数据来执行任何类型计算的数学模型。
 
 > 我们将使用 Kaggle 上的泰坦尼克号数据集。我们已经对数据进行了预处理，并处理了先前博客[**中的所有空值**](https://medium.com/towards-artificial-intelligence/9-ways-to-handle-missing-values-in-machine-learning-1bbda345699a) **，**，因此我们使用的数据不包含任何空值。
-> **代号:** [Github](https://github.com/Abhayparashar31/feature-engineering)
+
+> **代号：** [Github](https://github.com/Abhayparashar31/feature-engineering)
 
 ## 编码类型
 
-1.  **名义编码:**当数据没有固有的顺序时
-    1.1 一个热编码
-    1.2 一个热编码多特征
-    1.3 表示编码
-2.  **顺序编码:**当数据有一个固有的顺序时
-    2.1 标签编码
-    2.2 目标导向编码
-3.  **计数编码**
+1. **名义编码：** 当数据没有固有的顺序时
+   - 1.1 一个热编码
+   - 1.2 一个热编码多特征
+   - 1.3 表示编码
+2. **顺序编码：** 当数据有一个固有的顺序时
+   - 2.1 标签编码
+   - 2.2 目标导向编码
+3. **计数编码**
 
 # 1.1-一个热编码
 
 在一个热编码中，我们根据它们的类别将所有的数据点转换成 0 和 1。它被用在性、性别、州等栏目中。在 python 中，我们用`pandas.get_dummies()`转换成一键编码
-**例子:**
+
+**例子：**
 
 ```
 **SEX         One Hot Representation** Male            1  1
@@ -54,10 +58,12 @@ China          0 0 0 1
 USA            0 1 0 0
 ```
 
-**优点** 1)比其他编码技术更快。
-2)使数据处理速度非常快。
+**优点**
+1) 比其他编码技术更快。
+2) 使数据处理速度非常快。
 
-**缺点** 1)为大量类别增加维度，导致维度诅咒问题。
+**缺点**
+1) 为大量类别增加维度，导致维度诅咒问题。
 
 **代码**
 
@@ -111,7 +117,7 @@ df[['Cabin','mean_encoding']].head()
 8      Saturday                   6 
 ```
 
-为此，我们首先创建一个编码字典，然后使用 map()将字典与数据集进行映射。
+为此，我们首先创建一个编码字典，然后使用`map()`将字典与数据集进行映射。
 
 ```
 **### STEP:1- Creating a dictionary of encoding**
@@ -152,7 +158,8 @@ medium.com](https://medium.com/towards-artificial-intelligence/9-ways-to-handle-
 
 ### 查找建模的最佳特征
 
-parasharabhay13.medium.com](https://parasharabhay13.medium.com/different-feature-selection-techniques-f47ec43f71b8) 
+parasharabhay13.medium.com](https://parasharabhay13.medium.com/different-feature-selection-techniques-f47ec43f71b8)
 
 【参考文献】https://www.youtube.com/user/krishnaik06
+
 【1】

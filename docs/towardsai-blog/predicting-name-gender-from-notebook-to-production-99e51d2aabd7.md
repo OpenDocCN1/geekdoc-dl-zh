@@ -1,8 +1,10 @@
-# 预测姓名性别:从笔记本到生产
+
+
+# 预测姓名性别：从笔记本到生产
 
 > 原文：<https://pub.towardsai.net/predicting-name-gender-from-notebook-to-production-99e51d2aabd7?source=collection_archive---------2----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 基于计数向量机和逻辑回归的文本分类探索
 
@@ -46,18 +48,24 @@
 
 ## 探索数据
 
-创建新的 Jupyter 笔记本。让我们加载数据并预览其内容:
+创建新的 Jupyter 笔记本。让我们加载数据并预览其内容：
 
 ```
 # import pandas
-**import pandas as pd**# read CSV into a pandas dataframe **df = pd.read_csv('wgnd_noctry.csv')**# print shape (number of rows and columns) **df.shape**
+import pandas as pd
+
+# read CSV into a pandas dataframe
+df = pd.read_csv('wgnd_noctry.csv')
+
+# print shape (number of rows and columns)
+df.shape
 ```
 
 ![](img/2c6d5d6b7680214fd711dd57b7973ae7.png)
 
 ```
 # display 5 random rows
-**df.sample(5)**
+df.sample(5)
 ```
 
 ![](img/fc06d09896869f46e97e48c4b1df12f5.png)
@@ -68,9 +76,13 @@
 
 ```
 # exclude rows where gender is undefined
-**df = df[df.gender.isin(['M', 'F'])]**# define input
-**X = df.name**# define labels (feminine = 0, masculine = 1)
-**y = df.gender == 'M'**
+df = df[df.gender.isin(['M', 'F'])]
+
+# define input
+X = df.name
+
+# define labels (feminine = 0, masculine = 1)
+y = df.gender == 'M'
 ```
 
 ## 分割训练和测试数据
@@ -79,9 +91,14 @@
 
 ```
 # relevant sklearn import
-**from sklearn.model_selection import train_test_split**# set aside 10% of the dataset for test **X_train, X_test, y_train, y_test = \
-    train_test_split(X, y, test_size=0.1)**# inspect resulting shapes
-**X_train.shape, y_train.shape, X_test.shape, y_test.shape**
+from sklearn.model_selection import train_test_split
+
+# set aside 10% of the dataset for test
+X_train, X_test, y_train, y_test = \
+    train_test_split(X, y, test_size=0.1)
+
+# inspect resulting shapes
+X_train.shape, y_train.shape, X_test.shape, y_test.shape
 ```
 
 ![](img/aee6eb8224ee607bb77eb96c856bb458.png)
@@ -90,17 +107,17 @@
 
 # 步骤 2-生成要素
 
-收集数据后，下一步是构建用作模型输入的要素。在这种情况下，许多特征可能会浮现在脑海中:字母的数量、元音的数量、姓名是以`a`还是`o`结尾(对西班牙语或意大利语姓名有用)、是否以辅音结尾，等等。
+收集数据后，下一步是构建用作模型输入的要素。在这种情况下，许多特征可能会浮现在脑海中：字母的数量、元音的数量、姓名是以`a`还是`o`结尾(对西班牙语或意大利语姓名有用)、是否以辅音结尾，等等。
 
 但我们将自动构建数以千计的功能，而不是手工设计。怎么会？使用一种叫做**计数矢量器**的东西。计数矢量器是一种从语料库中自动构建词汇和特征的方法。更准确地说，一个(*p*–*q*)-char count 矢量器通过收集出现在语料库中的 **n-grams** 生成特征，其中 *p ≤ n ≤ q* ，换句话说就是大小在 *p* 和*q*之间的**子串。**
 
-我们来举一个具体的例子。假设我们有五个名字:克里斯、克里斯蒂娜、马里乌斯、玛尔塔和马提亚斯。然后,( 2–4)字符计数矢量器将学习以下词汇。
+我们来举一个具体的例子。假设我们有五个名字：克里斯、克里斯蒂娜、马里乌斯、玛尔塔和马提亚斯。然后，( 2–4)字符计数矢量器将学习以下词汇。
 
 ![](img/9516bd3e08d3f9859e0c8cc6dd97296a.png)
 
 词汇表是在训练示例中找到的二元模型、三元模型和四元模型的集合。
 
-有了这个词汇表，计数矢量器可以将任何名字(无论是否在语料库中)转换成一个大型稀疏矢量`v`，其中`v(i)`是单词`i`在名字中出现的次数。例如，姓名 Rita 和 Laetitia 将被转换成大小为 55 的向量，如下所示:
+有了这个词汇表，计数矢量器可以将任何名字(无论是否在语料库中)转换成一个大型稀疏矢量`v`，其中`v(i)`是单词`i`在名字中出现的次数。例如，姓名 Rita 和 Laetitia 将被转换成大小为 55 的向量，如下所示：
 
 ![](img/0ff0cfe017461794e436aed21c7d59a5.png)
 
@@ -114,22 +131,31 @@
 
 ```
 # relevant sklearn import
-**from sklearn.feature_extraction.text import CountVectorizer**# configure our count vectorizer **vec = CountVectorizer(
+from sklearn.feature_extraction.text import CountVectorizer
+
+# configure our count vectorizer
+vec = CountVectorizer(
     min_df=50,
     ngram_range=(2, 5),
     analyzer='char',
     preprocessor=lambda x: f'^{x.lower().replace(" ", "")}$',
-)**# train it **vec.fit(X_train)**
+)
+
+# train it
+vec.fit(X_train)
 ```
 
-您会注意到几个参数:
+您会注意到几个参数：
 
 *   `min_df`是语料库中作为词汇表一部分的单词的最小出现次数。(例如，如果`khal`在卡丽熙这个名字中只出现过一次，我们就将它丢弃)。`min_df`有助于[过度拟合](https://en.wikipedia.org/wiki/Overfitting)，并减少我们的词汇和模型的大小。
+
 *   `ngram_range`是令牌中的最小和最大字符数。
+
 *   `analyzer='char'` 表示我们使用字符级标记化，而不是单词级标记化。
+
 *   `preprocessor`是在构建词汇表之前应用于每个名称的函数。这里我们添加了一个前导`^`和一个尾随`$`，这是表示开始和结束的常见做法。这很重要，因为例如，名字末尾的字母`a`与中间的字母`a`非常不同。
 
-让我们来探讨一下所学的词汇。提示:调用`.fit()`后由 Sckit-Learn 估计器学习的参数总是以下划线为后缀。
+让我们来探讨一下所学的词汇。提示：调用`.fit()`后由 Sckit-Learn 估计器学习的参数总是以下划线为后缀。
 
 ```
 len(vec.vocabulary_)
@@ -147,7 +173,7 @@ sorted(list(vec.vocabulary_))[:20]
 
 由于我们的计数矢量器，我们现在可以将训练集中的 150，000 个姓名转换为 8414 个数字特征。
 
-我们需要训练一个模型，将这 8414 个数字转换成一个预测，该预测表示一个名字是阴性( *p* = 0)还是阳性( *p* = 1)。有许多架构可供选择:逻辑回归、[决策树](https://towardsdatascience.com/decision-tree-from-scratch-in-python-46e99dfea775)、神经网络、支持向量机等等。然而，因为我们将在步骤 4 中序列化模型并将其嵌入到应用程序中，所以我们希望它尽可能地轻量级，并将使用**逻辑回归**。
+我们需要训练一个模型，将这 8414 个数字转换成一个预测，该预测表示一个名字是阴性( *p* = 0)还是阳性( *p* = 1)。有许多架构可供选择：逻辑回归、[决策树](https://towardsdatascience.com/decision-tree-from-scratch-in-python-46e99dfea775)、神经网络、支持向量机等等。然而，因为我们将在步骤 4 中序列化模型并将其嵌入到应用程序中，所以我们希望它尽可能地轻量级，并将使用**逻辑回归**。
 
 逻辑回归模型的形式是`f(x1, ... xn) = sigmoid(k1*x1 + k2*x2 + ... + kn*xn + b)`，其中`[sigmoid](https://en.wikipedia.org/wiki/Sigmoid_function)(x) = 1 / (1 + exp(-x))`总是在 0 和 1 之间，可以解释为概率。该模型通过一个称为[随机梯度下降(或 SGD)](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) 的迭代过程，通过逐渐减小其对输入给它的训练样本的预测误差，来学习其**参数** `k1`、`k2`、…、`kn`(称为**权重**)和`b`(称为**偏差**)。
 
@@ -159,27 +185,41 @@ sorted(list(vec.vocabulary_))[:20]
 
 ```
 # relevant sklearn imports
-**from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline**# same as before **vec = CountVectorizer(...)**# logistic regression with default parameters but more iterations
-# for the SGD to converge **clf = LogisticRegression(max_iter=500)**# a pipeline to wrap sequential named steps **pipeline = Pipeline([('vectorizer', vec), ('logreg', clf)])**# build the vocabulary and train the model in a single command **pipeline.fit(X_train, y_train)**
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+
+# same as before
+vec = CountVectorizer(...)
+
+# logistic regression with default parameters but more iterations
+# for the SGD to converge
+clf = LogisticRegression(max_iter=500)
+
+# a pipeline to wrap sequential named steps
+pipeline = Pipeline([('vectorizer', vec), ('logreg', clf)])
+
+# build the vocabulary and train the model in a single command
+pipeline.fit(X_train, y_train)
 ```
 
 我们现在可以预测性别了！
 
 ```
-# some masculine names **pipeline.predict([
+# some masculine names
+pipeline.predict([
     'jeff', 'elon', 'bernard', 'bill', 'mark', 'warren', 'larry',
     'sergey', 'mukesh', 'amancio', 'zhong', 'steve', 'ma', 'carlos',
-])**
+])
 ```
 
 ![](img/b39378c00cfd62c73ca6b1fc974ff5f3.png)
 
 ```
-# some feminine names **pipeline.predict([
+# some feminine names
+pipeline.predict([
     'francoise', 'alice', 'mackenzie', 'julia', 'miriam',
     'jacqueline', 'yang', 'susanne', 'gina', 'iris',
-])**
+])
 ```
 
 ![](img/175a1c1625a2c3dbe81e5015f11c1254.png)
@@ -189,10 +229,11 @@ from sklearn.pipeline import Pipeline**# same as before **vec = CountVectorizer(
 我们也可以计算原始概率来获得一种信心。下面的例子表明，它勉强把`Françoise`做对了，但是对`Gina`作为一个女性化的名字很有信心。
 
 ```
-# get raw probabilities instead **pipeline.predict_proba([
+# get raw probabilities instead
+pipeline.predict_proba([
     'francoise', 'alice', 'mackenzie', 'julia', 'miriam',
     'jacquline', 'yang', 'susanne', 'gina', 'iris',
-])**
+])
 ```
 
 ![](img/0c0fa1d83622740ae1898540dc2243a6.png)
@@ -200,19 +241,23 @@ from sklearn.pipeline import Pipeline**# same as before **vec = CountVectorizer(
 *可选。*我们可以进一步探索，看看模型认为哪些 n-grams 是典型的阳性和阴性。
 
 ```
-# *pipeline.named_steps.vectorizer.vocabulary_* is the learned
+# pipeline.named_steps.vectorizer.vocabulary_ is the learned
 # vocabulary, mapping n-gram to its index in the vocabulary, but we
 # need the inverse
-**inverted_index = {
+inverted_index = {
     v: k
     for k, v in pipeline.named_steps.vectorizer.vocabulary_.items()
-}**# *pipeline.named_steps.logreg.coef_* are the weights (called
+}
+
+# pipeline.named_steps.logreg.coef_ are the weights (called
 # k1 ... k8414 previously) learned by the logistic regression
-**sorted_ngrams = sorted(
+sorted_ngrams = sorted(
     enumerate(pipeline.named_steps.logreg.coef_[0]),
     key=lambda x: x[1]
-)**# large negative parameters indicate typically feminine n-grams
-**[inverted_index[ngram[0]] for ngram in sorted_ngrams[:10]]**
+)
+
+# large negative parameters indicate typically feminine n-grams
+[inverted_index[ngram[0]] for ngram in sorted_ngrams[:10]]
 ```
 
 ![](img/82e7df7c0b946ee2c890062a27718e57.png)
@@ -221,47 +266,54 @@ from sklearn.pipeline import Pipeline**# same as before **vec = CountVectorizer(
 
 ```
 # large positive parameters indicate typically masculine n-grams
-**[inverted_index[ngram[0]] for ngram in sorted_ngrams[-10:]]**
+[inverted_index[ngram[0]] for ngram in sorted_ngrams[-10:]]
 ```
 
 ![](img/9e55e1b5494968ee81536c6cd8ab7a72.png)
 
-我们可以认出 *Abd-* ，它是许多男性阿拉伯名字的前缀，日语后缀-ichi，以及-io 和-lino，它们是意大利语和西班牙语中常见的男性后缀。
+
+
+
+我们可以认出`Abd-`，它是许多男性阿拉伯名字的前缀，日语后缀`-ichi`，以及`-io`和`-lino`，它们是意大利语和西班牙语中常见的男性后缀。
 
 最后，我们可以评估模型在测试集上**有多准确**；换句话说，它预测正确性别的频率。
 
 ```
 # relevant sklearn import
-**from sklearn.metrics import accuracy_score**# predict gender of test names
-**y_pred = pipeline.predict(X_test)**# compute accuracy
-**accuracy_score(y_test, y_pred)**
+from sklearn.metrics import accuracy_score
+# predict gender of test names
+y_pred = pipeline.predict(X_test)
+# compute accuracy
+accuracy_score(y_test, y_pred)
 ```
 
 ![](img/78ea07aa26386c5e2d8075b21c40731a.png)
 
 87%的准确率——对于我们的第一次尝试来说还不错，但肯定还可以提高。
 
-# 步骤 4 —部署
+## 步骤 4 —部署
 
 许多书籍和在线教程都没有涉及到这一步，然而这却是至关重要的一步。一旦你在笔记本上训练了一个模型，你如何在生产中使用它？
 
-最简单的方法是使用`joblib`(对 Python 的`pickle`的改进)序列化您的模型:
+最简单的方法是使用`joblib`（对 Python 的`pickle`的改进）序列化您的模型：
 
 ```
 # in your notebook
-**from joblib import dump
-dump(pipeline, 'model.joblib')**# in prod
-**from joblib import load
-pipeline = load('model.joblib')**
+from joblib import dump
+dump(pipeline, 'model.joblib')
+# in prod
+from joblib import load
+pipeline = load('model.joblib')
 ```
 
-然而，它有两个明显的缺点:如果您的笔记本和 prod 中的 Scikit-Learn 版本不同，它可能会中断，并且它假设您的生产环境使用 Python。
+然而，它有两个明显的缺点：如果您的笔记本和 prod 中的 Scikit-Learn 版本不同，它可能会中断，并且它假设您的生产环境使用 Python。
 
-像 [ONNX](https://onnx.ai/) 这样更精细的解决方案已经被开发出来，但是因为我们有意保持我们的模型简单，我们将做一些不同的事情:**手动序列化它**。我们需要保存参数——模型学习到的东西，如词汇和逻辑回归权重和偏差——并编写我们自己版本的计数矢量器和逻辑回归。现在，您应该能够做到所有这些了！
+像 [ONNX](https://onnx.ai/) 这样更精细的解决方案已经被开发出来，但是因为我们有意保持我们的模型简单，我们将做一些不同的事情：**手动序列化它**。我们需要保存参数——模型学习到的东西，如词汇和逻辑回归权重和偏差——并编写我们自己版本的计数矢量器和逻辑回归。现在，您应该能够做到所有这些了！
 
 ```
-# vocabulary, found in *pipeline.named_steps.vectorizer.vocabulary_* **_VOCABULARY = {
-    ^j': 514,
+# vocabulary, found in pipeline.named_steps.vectorizer.vocabulary_
+_VOCABULARY = {
+    '^j': 514,
     'ji': 4676,
     'il': 4255,
     'll': 5228,
@@ -270,8 +322,11 @@ pipeline = load('model.joblib')**
     's$': 7010,
     '^ji': 576,
     ...
-}**# logistic regression weights (k1 ... k8414) and bias, found in
-# *pipeline.named_steps.logreg.coef_* and# *pipeline.named_steps.logreg.intercept_* **_WEIGHTS = [
+}
+# logistic regression weights (k1 ... k8414) and bias, found in
+# pipeline.named_steps.logreg.coef_ and
+# pipeline.named_steps.logreg.intercept_
+_WEIGHTS = [
     0.16934584,
     -0.04714591,
     -0.48276778,
@@ -279,9 +334,12 @@ pipeline = load('model.joblib')**
     0.17204447,
     -0.00234139,
     -0.35968848,
-]**
-**_BIAS = 0.19512928**# a count vectorizer is nothing more than an n-gram counter
-**def count_ngrams(name):
+]
+
+_BIAS = 0.19512928
+
+# a count vectorizer is nothing more than an n-gram counter
+def count_ngrams(name):
     num_ngrams = len(_VOCABULARY)
     vector = [0] * num_ngrams
     normalized_name = f'^{name.lower().replace(" ", "")}$'
@@ -291,19 +349,27 @@ pipeline = load('model.joblib')**
             ngram = normalized_name[i : i + n]
             if ngram in _VOCABULARY:
                 vector[_VOCABULARY[ngram]] += 1
-    return vector**# a logistic regression is nothing more than a few additions and
+    return vector
+
+# a logistic regression is nothing more than a few additions and
 # multiplications feeding into a sigmoid
-**from math import exp****def logreg(vector):
+from math import exp
+
+def logreg(vector):
     num_ngrams = len(_VOCABULARY)
     sigmoid_input = _BIAS + sum(
         _WEIGHTS[i] * vector[i] for i in range(num_ngrams)
     )
-    return 1.0 / (1.0 + exp(-sigmoid_input))**# our model!
-**def model_predict(name):
-    return logreg(count_ngrams(name))**# sanity check
-**expected = pipeline.predict_proba(['elizabeth'])[0][1]
+    return 1.0 / (1.0 + exp(-sigmoid_input))
+
+# our model!
+def model_predict(name):
+    return logreg(count_ngrams(name))
+
+# sanity check
+expected = pipeline.predict_proba(['elizabeth'])[0][1]
 actual = model_predict('elizabeth')
-print(actual == expected)**
+print(actual == expected)
 ```
 
 ![](img/b9b3a887f8fe522c427e870e6a00f00c.png)
@@ -322,22 +388,26 @@ space ≈ sizeof(_VOCABULARY) + sizeof(_WEIGHTS)
       ≈ 100 kB
 ```
 
-这比存储一个详尽的列表节省了**100 倍的空间**,非常适合嵌入到智能手机应用程序中。
+这比存储一个详尽的列表节省了**100 倍的空间**，非常适合嵌入到智能手机应用程序中。
 
-# 步骤 5 —监控和迭代
+## 步骤 5 —监控和迭代
 
 在将模型部署到生产环境中之后，应该对其进行监控，以衡量其实际性能。不幸的是，我们的模型并不完美，需要迭代才能变得更好。这里有几个问题和改进的思路。
 
-*   87%的准确率无疑可以通过玩模型架构来提高。例如，我们可以尝试用另一种分类器替代逻辑回归，或者使用计数矢量器[超参数](https://en.wikipedia.org/wiki/Hyperparameter_(machine_learning))。(如果这样做，记得使用[验证集](https://en.wikipedia.org/wiki/Training,_validation,_and_test_sets#Validation_data_set)。)
-*   有些名字在一些国家是阳性的，而在另一些国家是阴性的(比如`Alexis`或`Andrea`，在美国通常是阴性的，而在法国和意大利分别是阳性的)。您可以将国家作为一个特征添加到模型中。或者，你可以在每个国家培训**一个模特。**
-*   词汇表的大小可能仍然太大，这是模型大小的一个问题，可能会引入[过度拟合](https://en.wikipedia.org/wiki/Overfitting)。一种解决方案是增加**正则化**，例如，通过增加`min_df`或减少`ngram_range`。
-*   当前的数据集包含数十万个名称，无论其受欢迎程度如何，这些名称都被同等对待。然而，事实上，通用名的错误比不常用名的错误更糟糕，因为它们会影响更多的用户。可能的解决方法包括从训练集中删除最不常用的名字，并使用名字流行度作为**样本权重**。
-*   像`Alex`和`Leslie`这样的名字男女通用。我们可以为中性或无性别的名字引入第三个标签类别**。**
+- 87%的准确率无疑可以通过玩模型架构来提高。例如，我们可以尝试用另一种分类器替代逻辑回归，或者使用计数矢量器[超参数](https://en.wikipedia.org/wiki/Hyperparameter_(machine_learning))。（如果这样做，记得使用[验证集](https://en.wikipedia.org/wiki/Training,_validation,_and_test_sets#Validation_data_set)。）
 
-# 整个代码
+- 有些名字在一些国家是阳性的，而在另一些国家是阴性的（比如`Alexis`或`Andrea`，在美国通常是阴性的，而在法国和意大利分别是阳性的）。您可以将国家作为一个特征添加到模型中。或者，你可以在每个国家培训**一个模特**。
+
+- 词汇表的大小可能仍然太大，这是模型大小的一个问题，可能会引入[过度拟合](https://en.wikipedia.org/wiki/Overfitting)。一种解决方案是增加**正则化**，例如，通过增加`min_df`或减少`ngram_range`。
+
+- 当前的数据集包含数十万个名称，无论其受欢迎程度如何，这些名称都被同等对待。然而，事实上，通用名的错误比不常用名的错误更糟糕，因为它们会影响更多的用户。可能的解决方法包括从训练集中删除最不常用的名字，并使用名字流行度作为**样本权重**。
+
+- 像`Alex`和`Leslie`这样的名字男女通用。我们可以为中性或无性别的名字引入第三个标签类别**。
+
+## 整个代码
 
 在 [GitHub](https://gist.github.com/joachimvalente/b0b98375e53c0237a11edfa040fa358b) 上找到笔记本。
 
-# 参考
+## 参考
 
 > [0]拉福，胡里奥；Lax-Martinez，Gema，2018，《WGND 1.0》，[https://doi.org/10.7910/DVN/YPRQH8](https://doi.org/10.7910/DVN/YPRQH8)，哈佛数据世界，V1，UNF:6:bu iqbd/6 H9 bup 1 zi 2 pnwa = =[file UNF]

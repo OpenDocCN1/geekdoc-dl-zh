@@ -1,3 +1,5 @@
+
+
 # 使用 Python 中的 Twitter Rest APIs 来批量搜索和下载 Tweets
 
 > 原文：<https://pub.towardsai.net/using-twitter-rest-apis-in-python-to-search-and-download-tweets-in-bulk-da234b5f155a?source=collection_archive---------2----------------------->
@@ -96,7 +98,7 @@ array(['en', 'rw', 'nl', 'es'], dtype=object)
 
 # 让情绪为推文评分
 
-我们可以使用前面部分创建的 df_filtered，并通过预先训练的情感分析库运行它。出于说明的目的，我们使用 Textblob 中的一个，但是，我强烈建议使用更准确的情绪模型，如 coreNLP 中的模型，或者使用 Sklearn 或 Keras 训练您自己的模型。
+我们可以使用前面部分创建的 `df_filtered`，并通过预先训练的情感分析库运行它。出于说明的目的，我们使用 Textblob 中的一个，但是，我强烈建议使用更准确的情绪模型，如 coreNLP 中的模型，或者使用 Sklearn 或 Keras 训练您自己的模型。
 
 或者，如果你选择通过 API 途径，那么在 Algorithmia 上有一个非常好的[情绪 API](https://algorithmia.com/algorithms/specrom/GetSentimentsScorefromText) 。
 
@@ -133,3 +135,4 @@ df_filtered.head()
 ![](img/6e782e185c52fcc67cf69fba392ae59d.png)
 
 *原载于 2019 年 2 月 1 日*[*http://jaympatel.com*](http://jaympatel.com/2019/02/using-twitter-rest-apis-in-python-to-search-and-download-tweets-in-bulk/)*。*
+

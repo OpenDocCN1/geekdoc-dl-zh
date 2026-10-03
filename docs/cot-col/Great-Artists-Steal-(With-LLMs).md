@@ -1,18 +1,12 @@
-<!--yml
 
-类别：COT 专栏
-
-日期：2024-05-08 11:08:39
-
--->
 
 # 伟大的艺术家们偷取（使用 LLM）
 
 > 来源：[`every.to/chain-of-thought/great-artists-steal-with-llms`](https://every.to/chain-of-thought/great-artists-steal-with-llms)
 
-#### 由 Scrintal 赞助
+## 由 Scrintal 赞助
 
-本篇文章由[Scrintal](https://www.scrintal.com/?utm_source=NL&utm_medium=PNS&utm_campaign=A10171&d=EVERY10)赞助，这是知识管理的改变者。它不仅仅是一款应用，更是一个无限思想的画布，提供双向链接以实现无缝工作流程。完美用于研究、项目绘图、过程制定、规划或学习 - Scrintal 让你可以将所有思想整理并连接在一个地方。每个订阅者使用代码**EVERY10**时可以享受 9 折优惠。
+本篇文章由[Scrintal](https://www.scrintal.com/?utm_source=NL&utm_medium=PNS&utm_campaign=A10171&d=EVERY10)赞助，这是知识管理的改变者。它不仅仅是一款应用，更是一个无限思想的画布，提供双向链接以实现无缝工作流程。完美用于研究、项目绘图、过程制定、规划或学习 - Scrintal 让你可以将所有思想整理并连接在一个地方。每个订阅者使用代码`EVERY10`时可以享受 9 折优惠。
 
 [伟大的艺术家们偷取](https://austinkleon.com/steal/)。但是如何？
 
@@ -28,7 +22,7 @@
 
 如何找到这些资源？使用 LLM。
 
-.    .    .
+. . .
 
 上周我遇到了这样的问题。我想写篇[关于 ChatGPT 的实用解释](https://every.to/chain-of-thought/using-chatgpt-custom-instructions-for-fun-and-profit)，但不想让它变得无聊。我希望它有声音，个人化。我想让它有趣，也许甚至稍微有点诗意。
 
@@ -44,30 +38,18 @@
 
 最初的结果还不错：
 
-随着我改进我的提示，它们变得更好了。我跟进询问它是否能具体找到我互联网文章，并返回结合了实用性和有趣声音的文章。它给了我各种各样的建议——一些是主流的，一些我没听过的，一些是虚构的。（ChatGPT 毕竟是，
-
-[一个推理引擎，而不是一个知识数据库](https://every.to/chain-of-thought/gpt-4-is-a-reasoning-engine?sid=20916)
-
-.)
+随着我改进我的提示，它们变得更好了。我跟进询问它是否能具体找到我互联网文章，并返回结合了实用性和有趣声音的文章。它给了我各种各样的建议——一些是主流的，一些我没听过的，一些是虚构的。（ChatGPT 毕竟是，[一个推理引擎，而不是一个知识数据库](https://every.to/chain-of-thought/gpt-4-is-a-reasoning-engine?sid=20916)。）
 
 最终，它给出了一个吸引我的建议：
 
-那个标题就是如此 😘👌！它定义了个性和有声音，它做出了一个实际的、技术上的承诺。而且它是由一个我喜欢但没想到的作家写的：乔尔·斯波尔斯基——OG 技术互联网作家和 Trello、StackOverflow 的联合创始人。他在我起步时对我影响很大，
-
-[他写的文章](https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/)
-
-确实
-
-*确实*
-
-我希望能做到的，比我自己能做到的要好。
+那个标题就是如此 😘👌！它定义了个性和有声音，它做出了一个实际的、技术上的承诺。而且它是由一个我喜欢但没想到的作家写的：乔尔·斯波尔斯基——OG 技术互联网作家和 Trello、StackOverflow 的联合创始人。他在我起步时对我影响很大，[他写的文章](https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/)确实*确实*我希望能做到的，比我自己能做到的要好。
 
 2003 年，他成功地将一个深奥的技术主题——Unicode——变得让你感觉他就在你身边，眼中有星光，让这个话题既引人入胜又易于理解。以下是开头：
 
 > “曾经想过那个神秘的 Content-Type 标签吗？你知道，你应该放在 HTML 中的那个，但你永远不知道它应该是什么？
-> 
-> 你有没有收到来自你保加利亚朋友的邮件，主题是“???? ?????? ??? ????”？
-> 
+>
+> 你有没有收到来自你保加利亚朋友的邮件，主题是“???? ?????? ??? ???”？
+>
 > 我很失望地发现，有多少软件开发人员实际上并没有完全了解神秘的字符集、编码、Unicode 等等。”
 
 它很可爱。它有那种精确的难以言喻的闪光，那种声音和个性，我一直在找但找不到的。
@@ -76,7 +58,7 @@
 
 一旦我有了声音，其他的就很容易了。我一个下午写完了整个东西。这是我最近写的最受欢迎的作品之一。
 
-.    .    .
+. . .
 
 适当的灵感的力量在于它让你站在巨人的肩膀上。
 
@@ -87,3 +69,4 @@
 LLMs 是不同的。它们让你找到看不见的巨人——那些面对你正在面对的特定、独特的创造性情境的人。
 
 一旦你找到这些巨人，你就能站在他们的肩膀上。而且，相信我，从顶上看的景色相当不错。
+

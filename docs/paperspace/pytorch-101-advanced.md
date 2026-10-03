@@ -1,30 +1,30 @@
-# PyTorch 101，第 3 部分:深入 PyTorch
+
+
+# PyTorch 101，第 3 部分：深入 PyTorch
 
 > 原文：<https://blog.paperspace.com/pytorch-101-advanced/>
 
 读者们好，这是我们正在做的 PyTorch 系列的又一篇文章。这篇文章的目标读者是 PyTorch 用户，他们熟悉 PyTorch 的基础知识，并且希望进入中级水平。虽然我们已经在之前的帖子中介绍了如何实现基本的分类器，但在这篇帖子中，我们将讨论如何使用 PyTorch 实现更复杂的深度学习功能。这篇文章的一些目的是让你明白。
 
-1.  PyTorch 类像`nn.Module`、`nn.Functional`、`nn.Parameter`有什么区别，什么时候用哪个
-2.  如何定制您的培训选项，例如不同层次的不同学习率，不同的学习率计划
-3.  自定义重量初始化
+1. PyTorch 类像`nn.Module`、`nn.Functional`、`nn.Parameter`有什么区别，什么时候用哪个
+2. 如何定制您的培训选项，例如不同层次的不同学习率，不同的学习率计划
+3. 自定义重量初始化
 
 在我们开始之前，让我提醒您这是我们 PyTorch 系列的第 3 部分。
 
-1.  [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
-2.  [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
-3.  [深入 PyTorch](https://blog.paperspace.com/pytorch-101-advanced/blog.paperspace.com/pytorch-101-advanced/)
-4.  [内存管理和使用多个 GPU](https://blog.paperspace.com/pytorch-101-advanced/blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
-5.  [理解挂钩](https://blog.paperspace.com/pytorch-101-advanced/blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
+1. [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
+2. [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
+3. [深入 PyTorch](https://blog.paperspace.com/pytorch-101-advanced/blog.paperspace.com/pytorch-101-advanced/)
+4. [内存管理和使用多个 GPU](https://blog.paperspace.com/pytorch-101-advanced/blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
+5. [理解挂钩](https://blog.paperspace.com/pytorch-101-advanced/blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
 
-你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章(以及其他文章)中的所有代码。
+你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章（以及其他文章）中的所有代码。
 
 * * *
 
 那么，我们开始吧。
 
-你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章(以及其他文章)中的所有代码。
-
-## nn。模块 vs 神经网络。功能的
+## `nn.Module` vs `nn.Functional`
 
 这是经常发生的事情，尤其是当你阅读开源代码的时候。在 PyTorch 中，层通常被实现为`torch.nn.Module`对象或`torch.nn.Functional`函数。用哪个？哪个更好？
 
@@ -42,11 +42,11 @@
 
 或者为了避免麻烦，我们可以定义一个类来保存数据结构，并将卷积运算作为成员函数。这将真正简化我们的工作，因为我们不必担心函数外部存在有状态变量。在这些情况下，我们更喜欢使用`nn.Module`对象，这里我们有权重或其他可能定义层行为的状态。例如，在训练和推断过程中，辍学/批量范数层的行为会有所不同。
 
-另一方面，在不需要状态或权重的情况下，可以使用`nn.functional`。例如，调整大小(`nn.functional.interpolate`)、平均池(`nn.functional.AvgPool2d`)。
+另一方面，在不需要状态或权重的情况下，可以使用`nn.functional`。例如，调整大小（`nn.functional.interpolate`）、平均池（`nn.functional.AvgPool2d`）。
 
 尽管有上面的推理，大多数的`nn.Module`类都有它们的`nn.functional`对应物。然而，在实际工作中要尊重上述推理。
 
-## nn。参数
+## `nn.Parameter`
 
 PyTorch 中的一个重要类是`nn.Parameter`类，令我惊讶的是，它在 PyTorch 的介绍性文本中几乎没有涉及到。考虑下面的情况。
 
@@ -69,7 +69,7 @@ print(list(myNet.parameters()))
 
 这是由`nn.Parameter`类在内部实现的，它是`Tensor`类的子类。当我们调用一个`nn.Module`对象的`parameters()`函数时，它返回所有属于`nn.Parameter`对象的成员。
 
-事实上，`nn.Module`类的所有训练权重都被实现为`nn.Parameter`对象。每当一个`nn.Module`(在我们的例子中为`nn.Conv2d`)被指派为另一个`nn.Module`的成员时，被指派对象的“参数”(即`nn.Conv2d`的权重)也被添加到被指派对象的“参数”(`net`对象的参数)中。这被称为注册`nn.Module`的“参数”
+事实上，`nn.Module`类的所有训练权重都被实现为`nn.Parameter`对象。每当一个`nn.Module`（在我们的例子中为`nn.Conv2d`）被指派为另一个`nn.Module`的成员时，被指派对象的“参数”（即`nn.Conv2d`的权重）也被添加到被指派对象的“参数”（`net`对象的参数）中。这被称为注册`nn.Module`的“参数”。
 
 如果你试图给`nn.Module`对象分配一个张量，它不会出现在`parameters()`中，除非你将其定义为`nn.Parameter`对象。这样做是为了方便可能需要缓存一个不可微张量的场景，例如在 RNNs 的情况下缓存以前的输出。
 
@@ -115,7 +115,7 @@ myNet = net3()
 print(list(myNet.parameters())) 
 ```
 
-### nn。ModuleList 和 nn。参数列表()
+### `nn.ModuleList` 和 `nn.ParameterList()`
 
 我记得当我在 PyTorch 中实现 YOLO v3 时，我不得不使用一个`nn.ModuleList`。我必须通过解析包含架构的文本文件来创建网络。我将所有对应的`nn.Module`对象存储在一个 Python 列表中，然后将该列表作为我的代表网络的`nn.Module`对象的成员。
 
@@ -196,15 +196,15 @@ for module in Net.modules():
 
 Histogram of weights initialised with Mean = 1 and Std = 1
 
-在`torch..nn.init`模块中有大量的原位初始化功能。
+在`torch.nn.init`模块中有大量的原位初始化功能。
 
-### 模块()和子模块()
+### `modules()` 和 `children()`
 
 与`modules`非常相似的功能是`children`。这是一个微小但重要的区别。我们知道，`nn.Module`对象可以包含其他`nn.Module`对象作为它的数据成员。
 
 `children()`将只返回`nn.Module`对象的列表，这些对象是调用`children`的对象的数据成员。
 
-另一方面，`nn.Modules`递归地进入每个`nn.Module`对象，创建一个每个`nn.Module`对象的列表，直到没有`nn.module`对象。注意，`modules()`也返回它被调用的`nn.Module`作为列表的一部分。
+另一方面，`nn.Modules`递归地进入每个`nn.Module`对象，创建一个每个`nn.Module`对象的列表，直到没有`nn.Module`对象。注意，`modules()`也返回它被调用的`nn.Module`作为列表的一部分。
 
 注意，上面的陈述对于从`nn.Module`类继承的所有对象/类都是正确的。
 
@@ -234,13 +234,10 @@ print(list(Net.modules()))
 
 我们可能需要打印关于网络的信息，无论是为了用户还是为了调试目的。PyTorch 使用它的`named_*`函数提供了一种非常简洁的方式来打印大量关于我们网络的信息。有 4 个这样的函数。
 
-1.  `named_parameters`。返回一个迭代器，该迭代器给出一个元组，该元组包含参数的**名称**(如果一个卷积层被指定为`self.conv1`，那么它的参数将是`conv1.weight`和`conv1.bias`)以及由`nn.Parameter`的`__repr__`函数返回的值
-
-2.`named_modules`。同上，但是迭代器像`modules()`函数一样返回模块。
-
-3.`named_children`同上，但是迭代器返回模块像`children()`返回
-
-4.`named_buffers`返回缓冲张量，如批次范数层的移动平均。
+1. `named_parameters`。返回一个迭代器，该迭代器给出一个元组，该元组包含参数的**名称**（如果一个卷积层被指定为`self.conv1`，那么它的参数将是`conv1.weight`和`conv1.bias`）以及由`nn.Parameter`的`__repr__`函数返回的值
+2. `named_modules`。同上，但是迭代器像`modules()`函数一样返回模块。
+3. `named_children`。同上，但是迭代器返回模块像`children()`返回
+4. `named_buffers`。返回缓冲张量，如批次范数层的移动平均。
 
 ```py
 for x in Net.named_modules():
@@ -252,6 +249,9 @@ for x in Net.named_modules():
 在本节中，我们将学习如何对不同的层使用不同的学习率。总的来说，我们将讨论如何为不同的参数组设置不同的超参数，无论是不同层的不同学习率，还是偏差和权重的不同学习率。
 
 实现这种东西的想法相当简单。在我们之前的文章中，我们实现了一个 CIFAR 分类器，我们将网络的所有参数作为一个整体传递给优化器对象。
+
+
+
 
 ```py
 class myNet(nn.Module):
@@ -274,7 +274,7 @@ optimiser = torch.optim.SGD([{"params": Net.fc1.parameters(), 'lr' : 0.001, "mom
                              {"params": Net.fc2.parameters()}], lr = 0.01, momentum = 0.9)
 ```
 
-在上面的场景中，“fc1”的参数使用 0.01 的学习率和 0.99 的动量。如果没有为一组参数指定超参数(如“fc2 ”),它们将使用该超参数的默认值，作为优化器函数的输入参数。您可以使用上面提到的`named_parameters()`函数，基于不同的层创建参数列表，或者无论参数是权重还是偏差。
+在上面的场景中，`fc1`的参数使用 0.01 的学习率和 0.99 的动量。如果没有为一组参数指定超参数（如`fc2`），它们将使用该超参数的默认值，作为优化器函数的输入参数。您可以使用上面提到的`named_parameters()`函数，基于不同的层创建参数列表，或者无论参数是权重还是偏差。
 
 ## 学习率调度
 
@@ -284,11 +284,11 @@ optimiser = torch.optim.SGD([{"params": Net.fc1.parameters(), 'lr' : 0.001, "mom
 scheduler = torch.optim.lr_scheduler.MultiStepLR(optimiser, milestones = [10,20], gamma = 0.1)
 ```
 
-每当我们到达包含在`milestones`列表中的时期时，上面的调度程序将学习速率乘以`gamma`。在我们的例子中，学习率在第 10 个和第 20 个时期乘以 0.1。您还必须在代码的循环中编写一行`scheduler.step`,遍历各个时期，以便更新学习率。
+每当我们到达包含在`milestones`列表中的时期时，上面的调度程序将学习速率乘以`gamma`。在我们的例子中，学习率在第 10 个和第 20 个时期乘以 0.1。您还必须在代码的循环中编写一行`scheduler.step`，遍历各个时期，以便更新学习率。
 
-通常，训练循环由两个嵌套循环组成，其中一个循环遍历历元，而嵌套循环遍历该历元中的批次。确保在纪元循环开始时调用`scheduler.step`,以便更新你的学习率。注意不要写在批处理循环中，否则你的学习率可能会在第 10 个批处理而不是第 10 个历元更新。
+通常，训练循环由两个嵌套循环组成，其中一个循环遍历历元，而嵌套循环遍历该历元中的批次。确保在纪元循环开始时调用`scheduler.step`，以便更新你的学习率。注意不要写在批处理循环中，否则你的学习率可能会在第 10 个批处理而不是第 10 个历元更新。
 
-还要记住,`scheduler.step`不能代替`optim.step`,而且每次你后退的时候都必须调用`optim.step`。(这将在“批处理”循环中)。
+还要记住，`scheduler.step`不能代替`optim.step`，而且每次你后退的时候都必须调用`optim.step`。（这将在“批处理”循环中）。
 
 ## 保存您的模型
 
@@ -323,6 +323,8 @@ Net.load_state_dict(torch.load("net_state_dict.pth"))
 
 这就完成了我们对 PyTorch 的一些更高级特性的讨论。我希望你在这篇文章中读到的东西将帮助你实现你可能已经想到的复杂的深度学习想法。如果你感兴趣的话，这里有进一步研究的链接。
 
-1.  [py torch 中的学习率计划选项列表](https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate)
-2.  [保存和加载模型 PyTorch 官方教程](https://pytorch.org/tutorials/beginner/saving_loading_models.html)
-3.  [torch . nn 到底是什么？](https://pytorch.org/tutorials/beginner/nn_tutorial.html)
+1. [py torch 中的学习率计划选项列表](https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate)
+
+2. [保存和加载模型 PyTorch 官方教程](https://pytorch.org/tutorials/beginner/saving_loading_models.html)
+
+3. [torch . nn 到底是什么？](https://pytorch.org/tutorials/beginner/nn_tutorial.html)

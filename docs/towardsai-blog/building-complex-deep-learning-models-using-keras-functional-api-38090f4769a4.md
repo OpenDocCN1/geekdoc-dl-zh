@@ -1,3 +1,4 @@
+
 # 使用 Keras Functional API 构建复杂的深度学习模型
 
 > 原文：<https://pub.towardsai.net/building-complex-deep-learning-models-using-keras-functional-api-38090f4769a4?source=collection_archive---------0----------------------->
@@ -12,37 +13,35 @@ Keras 中的函数式 API 是顺序模型的强大扩展。它允许我们通过
 
 ## 目录:
 
-1.  **加载数据&构建简单模型**
-2.  **构建一个宽&深的神经网络**
-3.  **构建宽&多输入深度神经网络**
-4.  **构建宽&深度多输入神经网络&输出**
+1. **加载数据&构建简单模型**
+2. **构建一个宽&深的神经网络**
+3. **构建宽&多输入深度神经网络**
+4. **构建宽&深度多输入神经网络&输出**
 
 ## 您可以在 GitHub 知识库中找到本文中使用的代码和数据:
 
-[](https://github.com/youssefHosni/Machine-Learning-Practical-Guide) [## GitHub-youssefHosni/机器学习-实用指南
-
+[](https://github.com/youssefHosni/Machine-Learning-Practical-Guide)
+[## GitHub-youssefHosni/机器学习-实用指南
 ### 在 GitHub 上创建一个帐户，为 youssefHosni/Machine-Learning-Practical-Guide 开发做贡献。
-
-github.com](https://github.com/youssefHosni/Machine-Learning-Practical-Guide) 
+github.com](https://github.com/youssefHosni/Machine-Learning-Practical-Guide)
 
 **如果你想免费学习数据科学和机器学习，看看这些资源:**
 
-*   免费互动路线图，自学数据科学和机器学习。从这里开始:[https://aigents.co/learn/roadmaps/intro](https://aigents.co/learn/roadmaps/intro)
-*   数据科学学习资源搜索引擎(免费)。将你最喜欢的资源加入书签，将文章标记为完整，并添加学习笔记。[https://aigents.co/learn](https://aigents.co/learn)
-*   想要在导师和学习社区的支持下从头开始学习数据科学吗？免费加入这个学习圈:[https://community.aigents.co/spaces/9010170/](https://community.aigents.co/spaces/9010170/)
+* 免费互动路线图，自学数据科学和机器学习。从这里开始:[https://aigents.co/learn/roadmaps/intro](https://aigents.co/learn/roadmaps/intro)
+* 数据科学学习资源搜索引擎(免费)。将你最喜欢的资源加入书签，将文章标记为完整，并添加学习笔记。[https://aigents.co/learn](https://aigents.co/learn)
+* 想要在导师和学习社区的支持下从头开始学习数据科学吗？免费加入这个学习圈:[https://community.aigents.co/spaces/9010170/](https://community.aigents.co/spaces/9010170/)
 
 如果你想在数据科学&人工智能领域开始职业生涯，但不知道如何开始。我提供数据科学指导课程和长期职业指导:
 
-*   长期指导:[https://lnkd.in/dtdUYBrM](https://lnkd.in/dtdUYBrM)
-*   辅导会议:[https://lnkd.in/dXeg3KPW](https://lnkd.in/dXeg3KPW)
+* 长期指导:[https://lnkd.in/dtdUYBrM](https://lnkd.in/dtdUYBrM)
+* 辅导会议:[https://lnkd.in/dXeg3KPW](https://lnkd.in/dXeg3KPW)
 
 ***加入*** [***中等会员***](https://youssefraafat57.medium.com/membership) ***计划继续无限制学习。如果你使用下面的链接，我会收到一小部分会员费，不需要你额外付费。***
 
-[](https://youssefraafat57.medium.com/membership) [## 加入我的介绍链接媒体-优素福胡斯尼
-
+[](https://youssefraafat57.medium.com/membership)
+[## 加入我的介绍链接媒体-优素福胡斯尼
 ### 阅读 Youssef Hosni(以及媒体上成千上万的其他作家)的每一个故事。您的会员费直接支持…
-
-youssefraafat57.medium.com](https://youssefraafat57.medium.com/membership) 
+youssefraafat57.medium.com](https://youssefraafat57.medium.com/membership)
 
 # 1.加载数据并构建简单的模型
 
@@ -106,12 +105,12 @@ youssefraafat57.medium.com](https://youssefraafat57.medium.com/membership)
 
 让我们更详细地解释一下代码:
 
-*   **input_** :在第一行中，我们创建了一个输入对象。这定义了模型的输入，包括它的类型和形状。这个模型可以有多个对象，我们将在接下来的模型中看到。
-*   **hidden1** :下一步是用 30 个神经元和 ReLU 激活函数创建第一个隐藏层，我们把之前在这行中创建的输入传递给它。你可以看到它类似于调用一个函数，这就是为什么它被称为函数式 API。
-*   **hidden2:** 接下来，我们创建另一个隐藏层，它具有与先前隐藏层相同的属性，我们将先前隐藏层的输出传递给它。
-*   **连接:**这是一个**连接**层，用于连接第二个隐藏层的输入和输出。
-*   **输出:**这是输出层，为了简单起见，它由一个单个神经元组成，没有激活函数，但是你可以为你的模型添加你需要的东西。
-*   **模型:**最后，我们创建 Keras 模型，并指定使用哪个输入和输出。
+* **input_** :在第一行中，我们创建了一个输入对象。这定义了模型的输入，包括它的类型和形状。这个模型可以有多个对象，我们将在接下来的模型中看到。
+* **hidden1** :下一步是用 30 个神经元和 ReLU 激活函数创建第一个隐藏层，我们把之前在这行中创建的输入传递给它。你可以看到它类似于调用一个函数，这就是为什么它被称为函数式 API。
+* **hidden2:** 接下来，我们创建另一个隐藏层，它具有与先前隐藏层相同的属性，我们将先前隐藏层的输出传递给它。
+* **连接:**这是一个**连接**层，用于连接第二个隐藏层的输入和输出。
+* **输出:**这是输出层，为了简单起见，它由一个单个神经元组成，没有激活函数，但是你可以为你的模型添加你需要的东西。
+* **模型:**最后，我们创建 Keras 模型，并指定使用哪个输入和输出。
 
 下一步是编译模型，使其符合训练数据，并绘制学习曲线。这可以使用下面的代码来完成:
 
@@ -149,9 +148,9 @@ youssefraafat57.medium.com](https://youssefraafat57.medium.com/membership)
 
 最后，我们将构建一个既有多输入又有多输出的宽而深的神经网络，如图 10 所示。这可用于多种情况，例如:
 
-*   你有多个输出，比如在物体检测和分类中，你想返回物体的坐标和它的类。
-*   您可能正在处理多项任务，每个人都有不同的输出图层。例如，你可能正在进行面部检测任务、情感识别和身份识别。因此，您可以训练相同的网络，并为每个网络提供单独的输出层。
-*   另一个可能的用途是正则化，在本例中我们将使用多个输出。正则化方法用于减少过度拟合，并提高模型推广到新数据的能力。
+* 你有多个输出，比如在物体检测和分类中，你想返回物体的坐标和它的类。
+* 您可能正在处理多项任务，每个人都有不同的输出图层。例如，你可能正在进行面部检测任务、情感识别和身份识别。因此，您可以训练相同的网络，并为每个网络提供单独的输出层。
+* 另一个可能的用途是正则化，在本例中我们将使用多个输出。正则化方法用于减少过度拟合，并提高模型推广到新数据的能力。
 
 在下面的例子中，我们将在神经网络中使用一个辅助输出，以确保网络的底层部分将自己学习有用的信息，而不依赖于网络的其余部分。
 
@@ -173,18 +172,17 @@ youssefraafat57.medium.com](https://youssefraafat57.medium.com/membership)
 
 如您所见，这将返回如下五个数字:
 
-*   总损失:0.4938
-*   主输出损耗:0.4289
-*   辅助输出损耗:0.6451
-*   主输出精度:0.8497
-*   辅助输出精度:0.7645
+* 总损失:0.4938
+* 主输出损耗:0.4289
+* 辅助输出损耗:0.6451
+* 主输出精度:0.8497
+* 辅助输出精度:0.7645
 
 ***喜爱文章？成为*** [***中等会员***](https://youssefraafat57.medium.com/membership) ***继续无限制学习。如果你使用下面的链接，我会收到一小部分会员费，不需要你额外付费。***
 
-[](https://youssefraafat57.medium.com/membership) [## 加入我的介绍链接媒体-优素福胡斯尼
-
+[](https://youssefraafat57.medium.com/membership)
+[## 加入我的介绍链接媒体-优素福胡斯尼
 ### 阅读 Youssef Hosni(以及媒体上成千上万的其他作家)的每一个故事。您的会员费直接支持…
-
-youssefraafat57.medium.com](https://youssefraafat57.medium.com/membership) 
+youssefraafat57.medium.com](https://youssefraafat57.medium.com/membership)
 
 ***感谢阅读！如果你喜欢这篇文章，一定要鼓掌*** 👏 ***(最多 50！)并在***[***LinkedIn***](https://www.linkedin.com/in/youssef-hosni-b2960b135/)***上与我联系，并在*** [***上关注我，以便随时更新我的新文章。***](https://youssefraafat57.medium.com/)

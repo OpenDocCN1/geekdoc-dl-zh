@@ -1,3 +1,4 @@
+
 # Python 3.11 的新特性是什么？你是否应该为它费心？
 
 > 原文：<https://web.archive.org/web/20230101102924/https://www.datacamp.com/blog/whats-new-in-python-311-and-should-you-even-bother-with-it>
@@ -34,7 +35,7 @@ $ docker run -d python:3.11-rc-bullseye
 
 ![Docker installation of python 3.11](img/137673ba801ff10a6eff8a7013253f03.png)
 
-启动容器后，可以运行 docker ps 来查看容器 ID、图像、状态等细节。
+启动容器后，可以运行`docker ps`来查看容器 ID、图像、状态等细节。
 
 ![](img/ad52db14ef14c7bd020b0042bfb1c99c.png)
 
@@ -99,12 +100,16 @@ df.rename({"Base": "py310", "Changed": "py311", "Benchmark": "function"},
 >>> df.sample(5) 
 ```
 
-
 |   | **功能** | **py310** | **py311** |
+
 | **40** | `scimark_monte_carlo` | 0.12392 | 0.08052 |
+
 | **19** | `mako` | 0.01967 | 0.01289 |
+
 | **1** | `chameleon` | 0.01131 | 0.00843 |
+
 | **8** | `float` | 0.14265 | 0.09133 |
+
 | **35** | `regex_effbot` | 0.00315 | 0.00261 |
 
 数据帧中的每一行都记录了两个版本运行给定 Python 函数所花费的时间(以毫秒为单位)。让我们绘制一个加速直方图。
@@ -169,7 +174,7 @@ Python 3.11 的另一个令人兴奋的特性是更好的错误消息传递，�
 
 ![Traceback errors in python 3.10](img/7d418a9b4704092d868d50cfc51e0294.png)
 
-在上面的例子中，Python 解释器指向了导致脚本崩溃的 x，因为它的值为 None。该错误在当前版本的 Python 中是不明确的，因为有两个带有“x”属性的对象。但是 3.11 的错误处理明确指出了有问题的表述。
+在上面的例子中，Python 解释器指向了导致脚本崩溃的`x`，因为它的值为`None`。该错误在当前版本的 Python 中是不明确的，因为有两个带有“`x`”属性的对象。但是 3.11 的错误处理明确指出了有问题的表述。
 
 这个例子展示了 3.11 如何从一个深度嵌套的字典中找出一个错误，并且可以清楚地显示这个错误属于哪个键。
 
@@ -187,7 +192,7 @@ Python 3.11 的另一个令人兴奋的特性是更好的错误消息传递，�
 
 上面这句话是[Python 的禅](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/lessons-from-the-zen-of-python)的第二行，列举了 Python 的 20 条设计原则。这一条代表了 Python 代码应该尽可能有表现力的规则。
 
-为了加强这种设计模式，Python 3.11 引入了异常注释( [PEP 678](https://web.archive.org/web/20221212135819/https://peps.python.org/pep-0678/#example-usage) )。现在，在 except 子句中，可以调用`add_note()`函数，并在出现错误时传递自定义消息。
+为了加强这种设计模式，Python 3.11 引入了异常注释( [PEP 678](https://web.archive.org/web/20221212135819/https://peps.python.org/pep-0678/#example-usage) )。现在，在`except`子句中，可以调用`add_note()`函数，并在出现错误时传递自定义消息。
 
 ```py
 import math
@@ -220,7 +225,7 @@ except:
 
 现在，当解释器命中错误时，它会在常规消息体之后显示自定义消息。
 
-还有一个使用 except*子句引发异常的新语法，它与新的 ExceptionGroup 类一起使用。PEP 654 说你可以用它在不同的场景中同时引发多个不相关的错误。这些情况大部分都太小众了，比如使用 web sockets，用`asyncio`同时编程等等。，这在日常数据科学工作中很少出现，但是如果您感兴趣，您可以在这里了解新语法[。](https://web.archive.org/web/20221212135819/https://peps.python.org/pep-0678/#example-usage)
+还有一个使用`except*`子句引发异常的新语法，它与新的`ExceptionGroup`类一起使用。PEP 654 说你可以用它在不同的场景中同时引发多个不相关的错误。这些情况大部分都太小众了，比如使用 web sockets，用`asyncio`同时编程等等。，这在日常数据科学工作中很少出现，但是如果您感兴趣，您可以在这里了解新语法[。](https://web.archive.org/web/20221212135819/https://peps.python.org/pep-0678/#example-usage)
 
 ### 4.新的打字功能:自我
 
@@ -245,11 +250,11 @@ class Language:
 
 ![](img/f3c496293c8d1f074cd0d08da0accf6c.png)
 
-然而，Python 3.11 引入了 self 类，如果它的返回值是 Self 或该类本身的一个新实例，则可以将该类添加到函数的定义中。
+然而，Python 3.11 引入了`self`类，如果它的返回值是`Self`或该类本身的一个新实例，则可以将该类添加到函数的定义中。
 
 ### 5.对标准库的改进
 
-标准库还有一些其他的生活质量改进。首先，在数学模块中添加了两个期待已久的函数。
+标准库还有一些其他的生活质量改进。首先，在`math`模块中添加了两个期待已久的函数。
 
 ```py
 >>> import math
@@ -263,7 +268,7 @@ class Language:
 
 Python 花了 28 年才添加立方根函数，这一事实令人惊讶，但正如俗话所说，迟做总比不做好。
 
-分数模块还增加了一个新功能，允许您从字符串创建分数:
+`fractions`模块还增加了一个新功能，允许您从字符串创建分数:
 
 ```py
 >>> from fractions import Fraction
@@ -279,7 +284,7 @@ Fraction(-73, 41)
 Fraction(7074029114692207, 2251799813685248)
 ```
 
-如您所见，分数模块对于某些算术运算来说非常方便。主要是，我喜欢你如何找到最接近给定浮点数的分数。您可以进一步提供分母限制:
+如您所见，`fractions`模块对于某些算术运算来说非常方便。主要是，我喜欢你如何找到最接近给定浮点数的分数。您可以进一步提供分母限制:
 
 ```py
 >>> from math import pi

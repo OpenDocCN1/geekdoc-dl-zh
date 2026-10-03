@@ -1,8 +1,9 @@
+
 # PCA 清楚地解释了——何时、为什么、如何使用它以及特性的重要性:Python 指南
 
 > 原文：<https://pub.towardsai.net/pca-clearly-explained-when-why-how-to-use-it-and-feature-importance-a-guide-in-python-56b3da72d9d1?source=collection_archive---------0----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)，[机器学习](https://towardsai.net/p/category/machine-learning)
+## 数据科学，机器学习
 
 ## 在这篇文章中，我解释了什么是 PCA，何时以及为什么使用它，以及如何使用 scikit-learn 在 Python 中实现它。此外，我解释了如何在 PCA 分析后得到特征的重要性。
 
@@ -12,7 +13,7 @@
 
 # 1.简介和背景
 
-**主成分分析** (PCA)是一种众所周知的**无监督******降维**技术，通过原始变量(特征)的线性(线性 PCA)或非线性(核 PCA) **组合**来构造**相关**特征/变量。在本帖中，我们将只关注著名且广泛使用的**线性 PCA** 方法。**
+**主成分分析** (PCA)是一种众所周知的**无监督******降维**技术，通过原始变量(特征)的线性(线性 PCA)或非线性(核 PCA) **组合**来构造**相关**特征/变量。在本帖中，我们将只关注著名且广泛使用的**线性 PCA** 方法。
 
 **相关特征的构建是通过将相关变量线性转换成较少数量的**不相关变量**来实现的。这是通过**使用协方差/相关矩阵的特征向量(也称为主分量(PCs ))将**(点积)原始数据投影到**缩减的 PCA 空间**中来完成的。**
 
@@ -25,24 +26,30 @@
 # **2.何时/为何使用 PCA**
 
 *   **PCA 技术在处理**多** - **共线性**存在于**特征** / **变量**之间的数据时特别有用。**
+
 *   **当**输入特征的尺寸较大**(如大量变量)时，可使用 PCA。**
+
 *   **PCA 还可以用于**去噪**和**数据**压缩。**
 
 # **3.主成分分析方法的核心**
 
-**设`**X**`是包含形状为`[n_samples, n_features]`的原始数据的矩阵。**
+**设`X`是包含形状为`[n_samples, n_features]`的原始数据的矩阵。**
 
 **简而言之， **PCA** 分析由以下**步骤**组成:**
 
-*   **首先，`**X**`中存储的原始输入变量是 **z 得分**，这样每个原始变量(`**X**`列)的平均值和单位标准差为零。**
-*   **下一步涉及**协方差**矩阵`**Cx= (1/n)X'X**`的构造和 [**特征分解**](https://en.wikipedia.org/wiki/Eigendecomposition_of_a_matrix) (在 z 得分数据的情况下，协方差等于相关矩阵，因为所有特征的标准偏差为 1)。**
+*   **首先，`X`中存储的原始输入变量是 **z 得分**，这样每个原始变量(`X`列)的平均值和单位标准差为零。**
+
+*   **下一步涉及**协方差**矩阵`Cx= (1/n)X'X`的构造和 [**特征分解**](https://en.wikipedia.org/wiki/Eigendecomposition_of_a_matrix) (在 z 得分数据的情况下，协方差等于相关矩阵，因为所有特征的标准偏差为 1)。**
+
 *   ****特征值**然后按照**递减**的顺序**排序**，表示数据中的递减方差(特征值等于方差——我将在下面第 6 段使用 Python 来证明这一点)。**
+
 *   **最后，**原始** **归一化** **数据**到**约简 PCA 空间**的**投影**(变换)通过**乘以**(点积)**原始归一化数据**与协方差矩阵即 PCs 的**前导** **特征向量**得到。**
+
 *   **新的**减少的** PCA 空间**最大化**原**数据的**方差**。为了**可视化**投影数据以及原始变量的贡献，在联合绘图中，我们可以使用**双绘图**。****
 
 # **4.有意义组件的最大数量**
 
-****有意义的** **成分**有一个**上** **界**，可以用 **PCA** 提取。这与**协方差/相关性**矩阵(`**Cx**`)的 [**秩**](https://stattrek.com/matrix-algebra/matrix-rank.aspx) 有关。具有形状为`[n_samples, n_features/n_variables]`的数据矩阵`**X**`，则**协方差** / **相关性**矩阵将为`[n_features, n_features]`，其中**最大秩**等于`min(n_samples, n_features)`。**
+****有意义的** **成分**有一个**上** **界**，可以用 **PCA** 提取。这与**协方差/相关性**矩阵(`Cx`)的 [**秩**](https://stattrek.com/matrix-algebra/matrix-rank.aspx) 有关。具有形状为`[n_samples, n_features/n_variables]`的数据矩阵`X`，则**协方差** / **相关性**矩阵将为`[n_features, n_features]`，其中**最大秩**等于`min(n_samples, n_features)`。**
 
 **因此，我们可以在**处拥有最** `min(n_samples, n_features)` **有意义的** PC **组件/维度**归因于协方差/相关矩阵的**最大值** [**秩**](https://stattrek.com/matrix-algebra/matrix-rank.aspx) 。**
 
@@ -66,7 +73,7 @@ pca = PCA(n_components=2) # estimate only 2 PCs
 X_new = pca.fit_transform(X) # project the original data into the PCA space
 ```
 
-**让我们在 PCA 变换之前和**变换之后绘制数据，并使用花** `(y)`的相应**类对每个点(样本)进行**颜色**编码。****
+**让我们在 PCA 变换之前和**变换之后绘制数据，并使用花`(y)`的相应**类对每个点(样本)进行**颜色**编码。****
 
 ```
 fig, axes = plt.subplots(1,2)axes[0].scatter(X[:,0], X[:,1], c=y)
@@ -93,13 +100,13 @@ print(pca.explained_variance_ratio_)
 
 ## **数学公式和证明**
 
-**假设存储在`**X**`中的原始输入变量是 **z 得分的**，这样每个原始变量(`**X**`列)具有零均值和单位标准偏差，我们有:**
+**假设存储在`X`中的原始输入变量是 **z 得分的**，这样每个原始变量(`X`列)具有零均值和单位标准偏差，我们有:**
 
 **![](img/72c3d956556b5c2bf349b81bcd9766ac.png)**
 
 **作者写的 Latex 代码。**
 
-**上面的`**Λ**`矩阵存储了原始**空间/数据集的**协方差**矩阵的**特征值**。****
+**上面的`Λ`矩阵存储了原始**空间/数据集的**协方差**矩阵的**特征值**。****
 
 ## **使用 Python 验证**
 
@@ -219,15 +226,21 @@ towardsdatascience.com](https://towardsdatascience.com/roc-curve-explained-using
 
 ### 在这篇文章中，我解释了支持向量机的核心，为什么以及如何使用它们。此外，我还展示了如何绘制支持…
 
-towardsdatascience.com](https://towardsdatascience.com/support-vector-machines-svm-clearly-explained-a-python-tutorial-for-classification-problems-29c539f3ad8) [](https://towardsdatascience.com/everything-you-need-to-know-about-min-max-normalization-in-python-b79592732b79) [## 关于 Python 中的最小-最大规范化，您需要知道的一切
+
+
+[towardsdatascience.com](https://towardsdatascience.com/support-vector-machines-svm-clearly-explained-a-python-tutorial-for-classification-problems-29c539f3ad8)
+
+## 关于 Python 中的最小-最大规范化，您需要知道的一切
 
 ### 在这篇文章中，我将解释什么是最小-最大缩放，什么时候使用它，以及如何使用 scikit 在 Python 中实现它
 
-towardsdatascience.com](https://towardsdatascience.com/everything-you-need-to-know-about-min-max-normalization-in-python-b79592732b79) [](https://towardsdatascience.com/how-and-why-to-standardize-your-data-996926c2c832) [## Scikit-Learn 的标准定标器如何工作
+[towardsdatascience.com](https://towardsdatascience.com/everything-you-need-to-know-about-min-max-normalization-in-python-b79592732b79)
+
+## Scikit-Learn 的标准定标器如何工作
 
 ### 在这篇文章中，我将解释为什么以及如何使用 scikit-learn 应用标准化
 
-towardsdatascience.com](https://towardsdatascience.com/how-and-why-to-standardize-your-data-996926c2c832) 
+[towardsdatascience.com](https://towardsdatascience.com/how-and-why-to-standardize-your-data-996926c2c832)
 
 # 敬请关注并支持这一努力
 
@@ -245,5 +258,5 @@ towardsdatascience.com](https://towardsdatascience.com/how-and-why-to-standardiz
 
 # 和我联系
 
-*   **LinkedIn**:【https://www.linkedin.com/in/serafeim-loukas/ 
-*   https://www.researchgate.net/profile/Serafeim_Loukas**研究之门**:[](https://www.researchgate.net/profile/Serafeim_Loukas)
+* **LinkedIn**: [https://www.linkedin.com/in/serafeim-loukas/](https://www.linkedin.com/in/serafeim-loukas/)
+* **研究之门**: [https://www.researchgate.net/profile/Serafeim_Loukas](https://www.researchgate.net/profile/Serafeim_Loukas)

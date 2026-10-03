@@ -1,3 +1,4 @@
+
 # 理解张量核
 
 > 原文：<https://blog.paperspace.com/understanding-tensor-cores/>
@@ -8,7 +9,7 @@
 
 ## 什么是 CUDA 核心？
 
-![](img/a1b9d717b7f33169c3fe6a123ad0579a.png)
+![](img/a1b9d717b7f33169c3fe6a123ad057a9.png)
 
 Processing flow on CUDA for a GeForce 8800\. [Source](https://en.wikipedia.org/wiki/File:CUDA_processing_flow_(En).PNG)
 
@@ -44,21 +45,17 @@ A table comparison of the different supported precisions for each generation of 
 
 每一代 GPU 微体系结构都引入了一种新的方法来提高张量核运算的性能。这些变化扩展了张量核在不同计算机数字格式上操作的能力。实际上，这极大地提高了每一代 GPU 的吞吐量。
 
-#### 第一代
+### 第一代
 
 <https://blog.paperspace.com/content/media/2022/05/ezgif.com-gif-maker.mp4>
-
-
 
 Visualization of Pascal and Volta computation, with and without Tensor Cores respectively - [Source](https://www.nvidia.com/en-us/data-center/tensor-cores/)
 
 第一代张量内核来自 Volta GPU 微体系结构。这些核心支持 FP16 数字格式的混合精度训练。就万亿次浮点运算而言，这将这些 GPU 的潜在吞吐量提高了 12 倍。与上一代 Pascal GPUs 相比，旗舰版 V100 的 640 个内核将性能速度提高了 5 倍。[(来源)](https://www.nvidia.com/en-us/data-center/volta-gpu-architecture/)
 
-#### 第二代
+### 第二代
 
 <https://blog.paperspace.com/content/media/2022/05/ezgif.com-gif-maker--1--1.mp4>
-
-
 
 Visualization of Pascal and Turing computation, comparing speeds of different precision formats - [Source](https://www.nvidia.com/en-us/data-center/tensor-cores/)
 
@@ -66,7 +63,7 @@ Visualization of Pascal and Turing computation, comparing speeds of different pr
 
 除了第二代 GPU，图灵 GPU 还包含光线跟踪核心，用于计算图形可视化属性，如 3d 环境中的光线和声音。借助基于 Paperspace Core 的 RTX Quadro GPU，您可以利用这些专业内核将您的游戏和视频创作流程提升到新的水平。
 
-#### 第三代
+### 第三代
 
 ![](img/75001b6ff6ed3df17e87d19d88fabc5b.png)
 
@@ -78,7 +75,7 @@ GPU 的安培线推出了第三代张量核，也是迄今为止最强大的。
 
 凭借这些进步，Ampere GPUs 特别是数据中心 A100——是目前市场上最强大的 GPU。当处理更多预算时，工作站 GPU 系列，如 A4000、A5000 和 A6000，也提供了一个以较低价格利用强大的安培微体系结构及其第三代张量内核的绝佳途径。
 
-#### 第四代
+### 第四代
 
 ![](img/5536807d0468eec552cf0009b0aa27a2.png)
 
@@ -90,8 +87,8 @@ Plot showing comparative times to train a large language model as a function of 
 
 ## 哪些 Paperspace GPUs 有张量核？
 
-
 |  | M4000 | P4000 | P5000 | P6000 | V100 | RTX4000 | RTX5000 | A4000 | A5000 | A6000 | A100 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
 | 有张量核。 | 不 | 不 | 不 | 不 | 是 | 是 | 是 | 是 | 是 | 是 | 是 |
 | 有 RT 内核？ | 不 | 不 | 不 | 不 | 不 | 是 | 是 | 是 | 是 | 是 | 是 |
 

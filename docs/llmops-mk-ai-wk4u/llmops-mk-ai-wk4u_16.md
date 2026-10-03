@@ -1,3 +1,5 @@
+
+
 # 2.5 语义搜索——高级策略
 
 > 原文：[`boramorka.github.io/LLM-Book/en/CHAPTER-2/2.5%20Semantic%20Search%20%E2%80%94%20Advanced%20Strategies/`](https://boramorka.github.io/LLM-Book/en/CHAPTER-2/2.5%20Semantic%20Search%20%E2%80%94%20Advanced%20Strategies/)
@@ -16,36 +18,34 @@
 
 转向加强语义搜索的高级检索技术实践方面：在 RAG（检索增强生成）系统（如聊天机器人和问答）中，检索相关文档是一个关键阶段。以下技术有助于处理基本搜索中的边缘情况，并增加结果集的多样性和特异性。
 
-在 RAG（检索增强生成）系统（如聊天机器人和问答）中，检索相关文档是一个关键阶段。以下技术有助于处理基本搜索中的边缘情况，并增加结果集的多样性和特异性。
-
 在开始之前，导入必要的库并配置对外部服务的访问（例如，OpenAI 用于嵌入）。
 
 ```py
 # Import required libraries
-import  os
-from  openai  import OpenAI
-import  sys
+import os
+from openai import OpenAI
+import sys
 
 # Add the project root to sys.path for relative imports
 sys.path.append('../..')
 
 # Load environment variables from .env for safe API key management
-from  dotenv  import load_dotenv, find_dotenv
+from dotenv import load_dotenv, find_dotenv
 _ = load_dotenv(find_dotenv())
 
 # Initialize OpenAI using environment variables
 client = OpenAI()
 
 # Ensure required packages are installed, including `lark` for parsing if needed
-# !pip install lark 
+# !pip install lark
 ```
 
 现在配置一个向量存储库，以高效执行基于意义的搜索（使用映射到高维向量的嵌入）。
 
 ```py
 # Import the Chroma vector store and OpenAI embeddings from LangChain
-from  langchain.vectorstores  import Chroma
-from  langchain_openai  import OpenAIEmbeddings
+from langchain.vectorstores import Chroma
+from langchain_openai import OpenAIEmbeddings
 
 # Directory for the vector database to persist its data
 persist_directory = 'vector_db/chroma/'
@@ -61,7 +61,7 @@ vector_database = Chroma(
 
 # Print the current record count to verify readiness
 # Note: Using internal API for demo purposes. For production, use len() or other supported methods.
-print(len(vector_database.get()['ids']))  # Alternative to deprecated _collection.count() 
+print(len(vector_database.get()['ids']))  # Alternative to deprecated _collection.count()
 ```
 
 添加一个小型演示集以展示相似性搜索和 MMR。
@@ -86,7 +86,7 @@ print("Similarity search results:", similar_texts)
 
 # MMR search: diverse yet relevant (fetch extra candidates)
 diverse_texts = demo_vector_database.max_marginal_relevance_search(query_text, k=2, fetch_k=3)
-print("Diverse search (MMR) results:", diverse_texts) 
+print("Diverse search (MMR) results:", diverse_texts)
 ```
 
 一个常见问题是结果过于相似。MMR 平衡相关性和多样性，减少重复并扩大覆盖范围。一个实际的 MMR 示例：
@@ -107,7 +107,7 @@ diverse_documents = vector_database.max_marginal_relevance_search(query_for_info
 
 # Show the beginning of the first two diverse documents to observe differences
 print(diverse_documents[0].page_content[:100])
-print(diverse_documents[1].page_content[:100]) 
+print(diverse_documents[1].page_content[:100])
 ```
 
 此示例显示了标准相似度搜索和 MMR 之间的差异：后者产生相关但重复性较低的结果。
@@ -131,7 +131,7 @@ targeted_documents = vector_database.similarity_search(
 
 # Inspect metadata to highlight the specificity of the search
 for document in targeted_documents:
-    print(document.metadata) 
+    print(document.metadata)
 ```
 
 ### 结合元数据和自查询检索器
@@ -144,9 +144,9 @@ for document in targeted_documents:
 
 ```py
 # Import required modules from LangChain
-from  langchain_openai  import OpenAI
-from  langchain.retrievers.self_query.base  import SelfQueryRetriever
-from  langchain.chains.query_constructor.base  import AttributeInfo
+from langchain_openai import OpenAI
+from langchain.retrievers.self_query.base import SelfQueryRetriever
+from langchain.chains.query_constructor.base import AttributeInfo
 
 # Define the metadata attributes with detailed descriptions
 metadata_attributes = [
@@ -164,7 +164,7 @@ metadata_attributes = [
 
 # Note: switching to the OpenAI model gpt‑4o‑mini, as the previous default is deprecated
 document_content_description = "Detailed lecture notes"
-language_model = OpenAI(model='gpt-4o-mini', temperature=0) 
+language_model = OpenAI(model='gpt-4o-mini', temperature=0)
 ```
 
 #### 配置自查询检索器
@@ -177,7 +177,7 @@ self_query_retriever = SelfQueryRetriever.from_llm(
     document_content_description,
     metadata_attributes,
     verbose=True
-) 
+)
 ```
 
 #### 使用自动推断的元数据运行查询
@@ -192,7 +192,7 @@ relevant_documents = self_query_retriever.get_relevant_documents(specific_query)
 
 # Display metadata to demonstrate specificity
 for document in relevant_documents:
-    print(document.metadata) 
+    print(document.metadata)
 ```
 
 ## 实现上下文压缩
@@ -205,9 +205,9 @@ for document in relevant_documents:
 
 ```py
 # Import classes for contextual compression and document retrieval
-from  langchain.retrievers  import ContextualCompressionRetriever
-from  langchain.retrievers.document_compressors  import LLMChainExtractor
-from  langchain_openai  import OpenAI 
+from langchain.retrievers import ContextualCompressionRetriever
+from langchain.retrievers.document_compressors import LLMChainExtractor
+from langchain_openai import OpenAI
 ```
 
 ### 初始化压缩工具
@@ -219,7 +219,7 @@ from  langchain_openai  import OpenAI
 language_model = OpenAI(temperature=0, model="gpt-4o-mini")
 
 # Create a compressor that uses the LLM to extract relevant segments
-document_compressor = LLMChainExtractor.from_llm(language_model) 
+document_compressor = LLMChainExtractor.from_llm(language_model)
 ```
 
 ### 创建上下文压缩检索器
@@ -231,10 +231,21 @@ document_compressor = LLMChainExtractor.from_llm(language_model)
 compression_retriever = ContextualCompressionRetriever(
     base_compressor=document_compressor,
     base_retriever=vector_database.as_retriever()
-) 
+)
 ```
 
 运行查询并查看压缩感知检索器如何返回一组更聚焦的文档：
+
+
+
+
+# 高级检索技术
+
+## 上下文压缩与 MMR
+
+上下文压缩旨在通过关注与查询最相关的段落来提取文档的精华。结合 MMR，它平衡了相关性和多样性，为话题提供了更广阔的视角。
+
+首先，定义一个查询来查找相关文档片段，并使用压缩检索器获取与查询相关的文档：
 
 ```py
 # Define a query to look for relevant document segments
@@ -244,14 +255,14 @@ query_text = "what insights are offered on data analysis tools?"
 compressed_documents = compression_retriever.get_relevant_documents(query_text)
 
 # Helper to pretty‑print compressed document contents
-def  pretty_print_documents(documents):
-    print(f"\n{'-'  *  100}\n".join([f"Document {index  +  1}:\n\n" + doc.page_content for index, doc in enumerate(documents)]))
+def pretty_print_documents(documents):
+    print(f"\n{'-' * 100}\n".join([f"Document {index + 1}:\n\n" + doc.page_content for index, doc in enumerate(documents)]))
 
 # Display the compressed documents
-pretty_print_documents(compressed_documents) 
+pretty_print_documents(compressed_documents)
 ```
 
-上下文压缩旨在通过关注与查询最相关的段落来提取文档的精华。结合 MMR，它平衡了相关性和多样性，为话题提供了更广阔的视角。配置具有压缩和 MMR 的检索器：
+配置具有压缩和 MMR 的检索器：
 
 ```py
 # Initialize a retriever that uses both contextual compression and MMR
@@ -267,42 +278,35 @@ query_for_insights = "what insights are available on statistical analysis method
 compressed_documents = compression_based_retriever.get_relevant_documents(query_for_insights)
 
 # Pretty‑print the compressed documents
-pretty_print_documents(compressed_documents) 
+pretty_print_documents(compressed_documents)
 ```
 
 此方法优化了检索，确保结果不仅相关，而且多样，防止冗余并提高用户对主题的理解。
+
+## 其他检索方法
 
 除了语义搜索之外，还有其他检索方法。TF-IDF（词频-逆文档频率）是衡量一个词在集合中重要性的统计度量：它考虑了文档中的词频和在语料库中的稀有度；高值表示良好的描述符，适用于精确匹配搜索。SVM（支持向量机）可用于文档分类，并通过过滤或按预定义类别对文档进行排序间接提高检索。
 
 ## 有用链接
 
-+   LangChain 自查询检索器：https://python.langchain.com/docs/modules/data_connection/retrievers/self_query
-
-+   LangChain 最大边际相关度检索器：https://python.langchain.com/docs/modules/data_connection/retrievers/how_to/mmr
-
-+   TF-IDF 解释：https://www.youtube.com/watch?v=BtWcKEmM0g4
-
-+   SVM 解释：https://www.youtube.com/watch?v=efR1C6CvhmE
++ LangChain 自查询检索器：https://python.langchain.com/docs/modules/data_connection/retrievers/self_query
++ LangChain 最大边际相关度检索器：https://python.langchain.com/docs/modules/data_connection/retrievers/how_to/mmr
++ TF-IDF 解释：https://www.youtube.com/watch?v=BtWcKEmM0g4
++ SVM 解释：https://www.youtube.com/watch?v=efR1C6CvhmE
 
 ## 理论问题
 
-1.  最大边际相关度（MMR）相对于标准相似度搜索在文档检索中提供了哪些优势？
-
-1.  元数据如何提高语义搜索中的精确性和相关性？
-
-1.  描述 Self-Query Retriever 的工作原理及其关键优势。
-
-1.  在信息检索中何时使用 TF-IDF 和 SVM 是合理的，它们与基于嵌入的方法有何不同？
+1. 最大边际相关度（MMR）相对于标准相似度搜索在文档检索中提供了哪些优势？
+2. 元数据如何提高语义搜索中的精确性和相关性？
+3. 描述 Self-Query Retriever 的工作原理及其关键优势。
+4. 在信息检索中何时使用 TF-IDF 和 SVM 是合理的，它们与基于嵌入的方法有何不同？
 
 ## 实际任务
 
-1.  使用不同参数实现 MMR：对`k`和`fetch_k`进行实验，并分析它们如何影响多样性和相关性。
-
-1.  扩展元数据：添加新类型（例如，作者、出版日期、关键词）并用于过滤搜索。
-
-1.  集成 Self-Query Retriever：扩展元数据属性描述以包括新字段，并验证它是否可以自动形成复杂、受限的查询。
-
-1.  比较方法：在你的集合上实现基于 TF-IDF 或 SVM 的简单搜索，并与语义搜索进行比较，注意不同场景中的优势和劣势。
+1. 使用不同参数实现 MMR：对`k`和`fetch_k`进行实验，并分析它们如何影响多样性和相关性。
+2. 扩展元数据：添加新类型（例如，作者、出版日期、关键词）并用于过滤搜索。
+3. 集成 Self-Query Retriever：扩展元数据属性描述以包括新字段，并验证它是否可以自动形成复杂、受限的查询。
+4. 比较方法：在你的集合上实现基于 TF-IDF 或 SVM 的简单搜索，并与语义搜索进行比较，注意不同场景中的优势和劣势。
 
 ## 最佳实践
 
@@ -334,46 +338,30 @@ pretty_print_documents(compressed_documents)
 
 ## 其他理论问题
 
-1.  解释最大边际相关性（MMR）的原则及其在提高检索质量中的作用。
-
-1.  自查询检索如何处理结合语义内容和元数据的查询？
-
-1.  解释文档检索中的上下文压缩及其重要性。
-
-1.  列出使用 OpenAI API 和 LangChain 进行高级检索的环境设置步骤。
-
-1.  初始化向量数据库如何实现高效的语义相似性搜索？
-
-1.  描述如何填充和使用向量数据库以进行相似性和多样化（MMR）搜索。
-
-1.  在高级文档检索中，MMR 如何确保多样性？
-
-1.  如何利用元数据来增加文档检索系统的特定性？
-
-1.  讨论自查询检索在语义搜索中的优势和挑战。
-
-1.  上下文压缩在减少计算负载和提高答案质量方面扮演什么角色？
-
-1.  在实现语义搜索系统的高级检索时，哪些最佳实践最为重要？
-
-1.  比较基于向量的检索与 TF-IDF 和 SVM 在文档检索中的有效性。
-
-1.  集成高级检索技术如何提高语义搜索系统的性能和用户体验？
-
-1.  未来的 NLP 进步可能会对语义搜索的高级检索产生什么影响？
+1. 解释最大边际相关性（MMR）的原则及其在提高检索质量中的作用。
+2. 自查询检索如何处理结合语义内容和元数据的查询？
+3. 解释文档检索中的上下文压缩及其重要性。
+4. 列出使用 OpenAI API 和 LangChain 进行高级检索的环境设置步骤。
+5. 初始化向量数据库如何实现高效的语义相似性搜索？
+6. 描述如何填充和使用向量数据库以进行相似性和多样化（MMR）搜索。
+7. 在高级文档检索中，MMR 如何确保多样性？
+8. 如何利用元数据来增加文档检索系统的特定性？
+9. 讨论自查询检索在语义搜索中的优势和挑战。
+10. 上下文压缩在减少计算负载和提高答案质量方面扮演什么角色？
+11. 在实现语义搜索系统的高级检索时，哪些最佳实践最为重要？
+12. 比较基于向量的检索与 TF-IDF 和 SVM 在文档检索中的有效性。
+13. 集成高级检索技术如何提高语义搜索系统的性能和用户体验？
+14. 未来的 NLP 进步可能会对语义搜索的高级检索产生什么影响？
 
 ## 其他实用任务
 
-1.  实现一个名为 `VectorDatabase` 的 Python 类，包含以下方法：
+1. 实现一个名为`VectorDatabase`的 Python 类，包含以下方法：
+   - `__init__(self, persist_directory: str)`: 初始化向量数据库及其持久化目录。
+   - `add_text(self, text: str)`: 使用 OpenAI 嵌入将文本嵌入到高维向量中并存储它。假设存在一个函数`openai_embedding(text: str) -> List[float]`返回嵌入向量。
+   - `similarity_search(self, query: str, k: int) -> List[str]`: 执行相似性搜索并返回最相似的`k`个文本。使用简化的相似性函数。
 
-1.  `__init__(self, persist_directory: str)`: 初始化向量数据库及其持久化目录。
+2. 编写一个函数`compress_document`，它接受一个字符串列表（文档）和一个查询字符串，并返回一个字符串列表，其中每个元素都是与查询相关的文档压缩段。假设存在一个外部实用工具`compress_segment(segment: str, query: str) -> str`，该工具用于压缩单个段以匹配查询。
 
-1.  `add_text(self, text: str)`: 使用 OpenAI 嵌入将文本嵌入到高维向量中并存储它。假设存在一个函数 `openai_embedding(text: str) -> List[float]` 返回嵌入向量。
+3. 实现`max_marginal_relevance`函数，它接受文档 ID 列表、查询和两个参数`lambda`和`k`，并返回根据最大边际相关性标准选择的`k`个 ID 列表。假设存在相似性函数`similarity(doc_id: str, query: str) -> float`和多样性函数`diversity(doc_id1: str, doc_id2: str) -> float`。
 
-1.  `similarity_search(self, query: str, k: int) -> List[str]`: 执行相似性搜索并返回最相似的 `k` 个文本。使用简化的相似性函数。
-
-1.  编写一个函数 `compress_document`，它接受一个字符串列表（文档）和一个查询字符串，并返回一个字符串列表，其中每个元素都是与查询相关的文档压缩段。假设存在一个外部实用工具 `compress_segment(segment: str, query: str) -> str`，该工具用于压缩单个段以匹配查询。
-
-1.  实现 `max_marginal_relevance` 函数，它接受文档 ID 列表、查询和两个参数 `lambda` 和 `k`，并返回根据最大边际相关性标准选择的 `k` 个 ID 列表。假设存在相似性函数 `similarity(doc_id: str, query: str) -> float` 和多样性函数 `diversity(doc_id1: str, doc_id2: str) -> float`。
-
-1.  编写`initialize_vector_db`函数，演示如何使用预定义的文本列表填充向量数据库，然后运行相似性和多样化搜索，打印出两组结果。使用任务 1 中的`VectorDatabase`类作为后端存储。
+4. 编写`initialize_vector_db`函数，演示如何使用预定义的文本列表填充向量数据库，然后运行相似性和多样化搜索，打印出两组结果。使用任务 1 中的`VectorDatabase`类作为后端存储。

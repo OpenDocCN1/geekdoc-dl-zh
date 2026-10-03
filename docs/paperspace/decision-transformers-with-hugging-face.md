@@ -1,3 +1,4 @@
+
 # 拥抱脸的决策变形金刚
 
 > 原文：<https://blog.paperspace.com/decision-transformers-with-hugging-face/>
@@ -74,7 +75,7 @@ Choose GPU
 
 默认情况下，我们的 PyTorch 运行时指向我们的快速启动 PyTorch repo，所以这里我们想改为指向决策转换器。
 
-为此，打开*高级选项*，在*工作区*下，将工作区 URL 从 https://github.com/gradient-ai/PyTorch 的[更改为 https://github.com/gradient-ai/Decision-Transformers](https://github.com/gradient-ai/PyTorch)的[。其他选项可以保持原样。](https://github.com/gradient-ai/Decision-Transformers)
+为此，打开*高级选项*，在*工作区*下，将工作区 URL 从 `https://github.com/gradient-ai/PyTorch` 更改为 `https://github.com/gradient-ai/Decision-Transformers`。其他选项可以保持原样。
 
 通过同样的方法，在创建一个笔记本作为工作目录内容时，您可以指向任何可访问的 repo。
 
@@ -106,8 +107,6 @@ Part of the decision transformers notebook on Paperspace
 
 <https://blog.paperspace.com/content/media/2022/04/decision_transformer.mp4>
 
-
-
 Decision transformer output
 
 你可以看到模型表现得相当好，行驶了一段距离没有摔倒。
@@ -119,8 +118,11 @@ Decision transformer output
 既然您已经在 Paperspace 上建立了一个有效的决策转换器，这就打开了一系列的可能性。
 
 *   关于决策变形金刚的更多细节，参见[拥抱脸博客条目](https://huggingface.co/blog/decision-transformers)。这包括更多关于决策转换器的理论，到一些代表不同运动形式的预训练模型检查点的链接，模型学习的自回归预测函数的细节，以及一些模型评估。
-*   为了**运行你自己的拥抱脸模型**，你可以像上面一样启动一个笔记本，并指向他们的回复，例如 https://github.com/huggingface/transformers。
+
+*   为了**运行你自己的拥抱脸模型**，你可以像上面一样启动一个笔记本，并指向他们的回复，例如 `https://github.com/huggingface/transformers`。
+
 *   为了**大规模运行**，例如进行更长时间的预训练或微调运行，请从我们选择的 Pascal、Volta 和 Ampere GPUs 或多 GPU 中进行选择，作为您笔记本电脑的计算能力。
+
 *   要在生产环境中运行，请查看 Paperspace 的[工作流](https://docs.paperspace.com/gradient/workflows/)和部署。
 
 决策转换器是我们现在在深度学习中看到的一些令人兴奋的融合的一部分，在这些融合中，以前独立领域的模型，如文本和计算机视觉，正在变得更加通用，并且能够跨多个领域。

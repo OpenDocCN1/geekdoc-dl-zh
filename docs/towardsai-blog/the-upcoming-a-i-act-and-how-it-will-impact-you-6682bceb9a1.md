@@ -1,3 +1,5 @@
+
+
 # 即将到来的人工智能法案及其对你的影响
 
 > 原文：<https://pub.towardsai.net/the-upcoming-a-i-act-and-how-it-will-impact-you-6682bceb9a1?source=collection_archive---------6----------------------->
@@ -12,7 +14,7 @@
 
 ### 以结构化方式降低人工智能风险的简单步骤
 
-pub.towardsai.net](/how-to-create-a-practical-a-i-risk-management-framework-for-your-company-e6d77e5e6c29) 
+pub.towardsai.net](/how-to-create-a-practical-a-i-risk-management-framework-for-your-company-e6d77e5e6c29)
 
 可悲的事实是，公司通常优先考虑利润而不是控制，并将尽可能降低成本。
 
@@ -139,3 +141,4 @@ Taimur Ijlal 是一位多次获奖的信息安全领导者，在金融科技行�
 ### 阅读 Taimur Ijlal(以及媒体上成千上万的其他作家)的每一个故事。您的会员费直接支持…
 
 taimurcloud123.medium.com](https://taimurcloud123.medium.com/membership)
+

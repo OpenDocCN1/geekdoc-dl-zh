@@ -1,4 +1,5 @@
-# 使用 Streamlit 创建 Web 应用程序:入门
+
+# 使用 Streamlit 创建 Web 应用程序：入门
 
 > 原文：<https://pub.towardsai.net/creating-a-web-app-with-streamlit-getting-started-c73a9608d0aa?source=collection_archive---------2----------------------->
 
@@ -20,7 +21,7 @@
 
 ![](img/9bcdd1e7b92f15227fab50da1455261a.png)
 
-数据科学维恩图。(来源:[德鲁·康威](http://drewconway.com/zia/2013/3/26/the-data-science-venn-diagram)，知识共享许可)
+数据科学维恩图。(来源：[德鲁·康威](http://drewconway.com/zia/2013/3/26/the-data-science-venn-diagram)，知识共享许可)
 
 仅仅因为你擅长为数据科学问题编写代码，不一定你也会有 web 开发和软件工程技能。将代码投入生产需要完全不同的技能，你可能有也可能没有。
 
@@ -30,7 +31,7 @@
 
 所有的序言都是说我正在为绝对的初学者写一系列关于 Streamlit 的文章。如果这是你第一次听说 *Streamlit* ，或者你以前听说过但还没开始学(是的，我们都是拖延症！)这个系列可能对你有用。在这个系列的最后，我不能保证你会成为一名专家，但是如果你坚持下去，我可以告诉你你会有动力。
 
-我将这个系列分为 10 个部分(我们可以称之为#10daysofcode 吗？)关注不同的实际方面:
+我将这个系列分为 10 个部分(我们可以称之为#10daysofcode 吗？)关注不同的实际方面：
 
 **01)开始(今天)**
 
@@ -56,7 +57,7 @@
 
 实际上，一开始只需要很少的设置。在本系列课程中，我们将根据需要安装数据科学库，但是现在，只需确保您安装了最新版本的 Python(Python 3.6 或更高版本)。
 
-打开命令提示符，在你的电脑上安装 *Streamlit* :
+打开命令提示符，在你的电脑上安装 *Streamlit* ：
 
 ```
 pip install streamlit

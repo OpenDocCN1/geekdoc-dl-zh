@@ -1,3 +1,4 @@
+
 # 具有深度强化学习的连续控制
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/continuous-control-with-deep-reinforcement-learning>
@@ -33,6 +34,7 @@ MuJoCo 是一个快速精确的物理模拟引擎，旨在研究和开发机器�
 如上图所示，演员-评论家架构将代理分为两部分，演员**和评论家**分别为**和**。
 
 *   **参与者**代表策略——它学习从状态到动作的映射。
+
 *   **评论家**代表 Q 函数——它学习评估每个动作在每个可能的状态下有多好。你可以看到演员利用评论家的评价来改进政策。
 
 为什么要使用这样的构造？如果你已经知道 Q-Learning ( [这里](https://web.archive.org/web/20221206055216/https://medium.com/emergent-future/simple-reinforcement-learning-with-tensorflow-part-0-q-learning-with-tables-and-neural-networks-d195264329d0)你可以了解它)，你知道训练 Q-函数对于解决 RL 任务是有用的。Q 函数会告诉你每个动作在任何状态下有多好。然后，您可以简单地选择最佳行动。当你有一套固定的行动时，很容易做到，你只需简单地评估每一个行动，然后选择最好的！
@@ -56,12 +58,15 @@ SAC 的批评者是经过训练的非政策，这意味着它可以重用由旧�
 摆-v0 是连续控制环境，其中:
 
 | 行动 | 一维中只有一个关节的扭矩 |
+
 | --- | --- |
+
 |  | 
 
 三维向量，其中前两维代表摆的位置——它们是摆角的 cos 和 sin 第三维是摆角速度
 
  |
+
 |  |  |
 
 你可以把它想象成类似人形的更复杂的机器人的简化模型。人形机器人由许多相似的二维或三维关节组成。
@@ -71,10 +76,15 @@ SAC 的批评者是经过训练的非政策，这意味着它可以重用由旧�
 在回购中，SAC 代理代码是[这里是](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/tree/main/spinup_bis/algos/tf2/sac)。core.py 文件包括演员-评论家模型的工厂方法和其他实用程序。sac.py 包括重放缓冲区定义和上述训练算法的实现。我建议您浏览一下，并尝试将上面的伪代码行映射到该文件中的实际实现。然后，检查我的列表:
 
 *   伪代码的第 1-2 行的初始化在 sac.py 的第 [159 行](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L159)–[179 行](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L179)中实现，
+
 *   伪代码的第 3 行的主循环在 sac.py 中的第 [264](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L264) 行实现，
+
 *   伪代码第 4-8 行的数据收集在 sac.py 中的第[270](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L270)–[295](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L295)行实现。
+
 *   伪代码第 9-11 行的更新处理在 sac.py 的第 [298 行](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L298)–[300 行](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L300)中实现，
+
 *   伪代码第 12-15 行的参数更新在 sac.py 的第 [301](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L301) 行调用，在第[192](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L192)–[2](https://web.archive.org/web/20221206055216/https://github.com/awarelab/spinningup_tf2/blob/f6fd8f679d76d43d44a2388549eb2c123cf0e743/spinup_bis/algos/tf2/sac/sac.py#L240)40 行实现。
+
 *   sac.py 中的其余代码主要是日志处理和一些样板代码。
 
 Pendulum-v0 环境中的示例训练是在 repo 根中的 run_example.py 中实现的。简单地像这样运行它:python run_example.py。在训练之后——或者在 200，00 0 个环境步骤之后——训练将自动完成并在。/out/checkpoint 目录。
@@ -121,6 +131,8 @@ Pendulum-v0 环境中的示例训练是在 repo 根中的 run_example.py 中实�
 
 ### 训练后
 
+
+
 ```py
 ---------------------------------------
 |      AverageEpRet |            -176 |
@@ -152,21 +164,20 @@ Pendulum-v0 环境中的示例训练是在 repo 根中的 run_example.py 中实�
 |    StepsPerSecond |        2.11e+03 |
 |              Time |             482 |
 ---------------------------------------
-
 ```
 
 ## 可视化经过培训的策略
 
-现在，保存了训练好的模型，我们可以运行它，看看效果如何！运行此脚本:
+现在，保存了训练好的模型，我们可以运行它，看看效果如何！运行此脚本：
 
 ```py
 python run_policy.py --model_path ./out/checkpoint --env_name Pendulum-v0
 ```
 
-在回购根中。你会看到你的经纪人接连播放 10 集！是不是很酷？你的代理人受过训练能完美地垂直调整钟摆吗？我的不是。你可以试着玩玩 run_example.py 文件中的超参数(代理的函数参数)，让代理找到更好的策略。小提示:我发现早点结束训练可能会有帮助。所有超参数都在 sac.py 文件中的 SAC 的 docstring 中定义。
+在回购根中。你会看到你的经纪人接连播放 10 集！是不是很酷？你的代理人受过训练能完美地垂直调整钟摆吗？我的不是。你可以试着玩玩`run_example.py`文件中的超参数（代理的函数参数），让代理找到更好的策略。小提示：我发现早点结束训练可能会有帮助。所有超参数都在`sac.py`文件中的`SAC`的 docstring 中定义。
 
-你可能会奇怪，为什么每一集都不一样？这是因为每次环境重置和新一集开始时，初始条件(钟摆起始角度和速度)都是随机的。
+你可能会奇怪，为什么每一集都不一样？这是因为每次环境重置和新一集开始时，初始条件（钟摆起始角度和速度）都是随机的。
 
 ## 结论
 
-你的下一步是在一些更复杂的环境中训练 SAC，如人形或 MuJoCo 套件中的任何其他环境。 [*安装 MuJoCo 与 OpenAI 健身房环境一起工作*](/web/20221206055216/https://neptune.ai/blog/installing-mujoco-to-work-with-openai-gym-environments) 是我写的关于如何安装 MuJoCo 并访问这些复杂环境的指南。它还描述了要跟踪的有用诊断。你可以在强化学习框架中的 [*日志中了解更多关于记录这些诊断的信息——你需要知道的*](/web/20221206055216/https://neptune.ai/blog/logging-in-reinforcement-learning-frameworks) 。也有其他实现算法的框架可以解决连续控制任务。在这篇文章中阅读它们: [*强化学习的最佳基准:终极清单*](/web/20221206055216/https://neptune.ai/blog/best-benchmarks-for-reinforcement-learning) 。感谢您的参与，下次再见！
+你的下一步是在一些更复杂的环境中训练`SAC`，如人形或 MuJoCo 套件中的任何其他环境。 [安装 MuJoCo 与 OpenAI 健身房环境一起工作](/web/20221206055216/https://neptune.ai/blog/installing-mujoco-to-work-with-openai-gym-environments) 是我写的关于如何安装 MuJoCo 并访问这些复杂环境的指南。它还描述了要跟踪的有用诊断。你可以在强化学习框架中的 [日志中了解更多关于记录这些诊断的信息——你需要知道的](/web/20221206055216/https://neptune.ai/blog/logging-in-reinforcement-learning-frameworks) 。也有其他实现算法的框架可以解决连续控制任务。在这篇文章中阅读它们： [强化学习的最佳基准：终极清单](/web/20221206055216/https://neptune.ai/blog/best-benchmarks-for-reinforcement-learning) 。感谢您的参与，下次再见！

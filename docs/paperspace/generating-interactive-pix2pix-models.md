@@ -1,3 +1,4 @@
+
 # 用 Gradient 和 ml5.js 生成交互式 Pix2Pix 模型
 
 > 原文：<https://blog.paperspace.com/generating-interactive-pix2pix-models/>
@@ -15,5 +16,7 @@ Input, Output and target images using the CMP facades dataset. Image by [Christo
 这篇文章将关注于运行和训练你自己的模型。如果你对 Pix2Pix 如何工作的更详细描述感兴趣，一个很好的资源是艺术家的机器学习(ml4a) Pix2Pix 帖子。在那里，你可以找到对模型如何学习归纳的深入解释，技术的技术细节和人们已经建立的创造性应用的种类。例如，您可以创建这样的实时交互式项目:
 
 > 尝试对 [@runwayml](https://twitter.com/runwayml?ref_src=twsrc%5Etfw) 和[@ hello perspace](https://twitter.com/HelloPaperspace?ref_src=twsrc%5Etfw)中的角色进行图像到图像的翻译。我想我可以称之为“与 pic.twitter.com/sm8rAWdgUb 的另类晚间秀”
+
 > 
+
 > — Cris Valenzuela (@c_valenzuelab) [August 6, 2018](https://twitter.com/c_valenzuelab/status/1026453551135055873?ref_src=twsrc%5Etfw)

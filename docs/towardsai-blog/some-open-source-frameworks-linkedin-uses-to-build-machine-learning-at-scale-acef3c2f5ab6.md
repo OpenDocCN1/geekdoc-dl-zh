@@ -1,3 +1,4 @@
+
 # LinkedIn 用来大规模构建机器学习的一些开源框架
 
 > 原文：<https://pub.towardsai.net/some-open-source-frameworks-linkedin-uses-to-build-machine-learning-at-scale-acef3c2f5ab6?source=collection_archive---------2----------------------->
@@ -34,34 +35,34 @@ LinkedIn 的机器学习基础设施的核心是一个名为 Pro-ML 的专有系
 
 虽然 LinkedIn 的机器学习堆栈中使用的大多数技术都是众所周知的，但有几项新的贡献值得进一步探索:
 
-**[**Ambry**](https://github.com/linkedin/ambry)**:**LinkedIn 的 Ambry 是一个分布式不可变 blob 存储系统，它高度可用，非常容易扩展，经过优化，能够以高吞吐量和低延迟为几千字节到几千兆字节大小的不可变对象提供服务，并支持从客户端到存储层的端到端流，反之亦然。该系统构建为在跨多个数据中心的主动-主动设置下工作，并提供非常便宜的存储。**
+**[Ambry](https://github.com/linkedin/ambry):** LinkedIn 的 Ambry 是一个分布式不可变 blob 存储系统，它高度可用，非常容易扩展，经过优化，能够以高吞吐量和低延迟为几千字节到几千兆字节大小的不可变对象提供服务，并支持从客户端到存储层的端到端流，反之亦然。该系统构建为在跨多个数据中心的主动-主动设置下工作，并提供非常便宜的存储。
 
-****[**TonY**](https://github.com/Intel-bigdata/TensorFlowOnYARN)**:**TensorFlow on YARN(TonY)是一个在 Apache Hadoop 上原生运行 tensor flow 的框架。TonY 支持将单节点或分布式 TensorFlow 培训作为 Hadoop 应用程序运行。****
+**[TonY](https://github.com/Intel-bigdata/TensorFlowOnYARN):** TensorFlow on YARN(TonY)是一个在 Apache Hadoop 上原生运行 tensor flow 的框架。TonY 支持将单节点或分布式 TensorFlow 培训作为 Hadoop 应用程序运行。
 
-******[**Photon ML**](https://github.com/linkedin/photon-ml)**:**Photon ML 是一个基于 Apache Spark 的机器学习库。目前，Photon ML 支持不同训练类型的广义线性模型(GLMs)和广义线性混合模型(GLMMs/GLMix 模型):逻辑、线性和泊松。******
+**[Photon ML](https://github.com/linkedin/photon-ml):** Photon ML 是一个基于 Apache Spark 的机器学习库。目前，Photon ML 支持不同训练类型的广义线性模型(GLMs)和广义线性混合模型(GLMMs/GLMix 模型):逻辑、线性和泊松。
 
-# ****Hadoop 上的 TensorFlow****
+# Hadoop 上的 TensorFlow
 
-****上个月，LinkedIn 工程团队[开源了其 TensorFlow on YARN(TonY)框架](https://github.com/linkedin/TonY)的第一版。此次发布的目标是让 TensorFlow 程序能够在分布式纱线集群上运行。虽然 TensorFlow 工作流在 Apache Spark 等基础设施上得到广泛支持，但 YARN 仍然在很大程度上被机器学习社区所忽视。TonY e 通过处理资源协商和容器环境设置等任务，为在 Hadoop 上运行 TensorFlow 作业提供一流的支持。****
+上个月，LinkedIn 工程团队[开源了其 TensorFlow on YARN(TonY)框架](https://github.com/linkedin/TonY)的第一版。此次发布的目标是让 TensorFlow 程序能够在分布式纱线集群上运行。虽然 TensorFlow 工作流在 Apache Spark 等基础设施上得到广泛支持，但 YARN 仍然在很大程度上被机器学习社区所忽视。TonY e 通过处理资源协商和容器环境设置等任务，为在 Hadoop 上运行 TensorFlow 作业提供一流的支持。
 
-****![](img/5adee185f7a127a0308c55cb35b4f8d4.png)****
+![](img/5adee185f7a127a0308c55cb35b4f8d4.png)
 
-****来源:[https://engineering . LinkedIn . com/blog/2018/09/open-sourcing-Tony-native-support-of-tensor flow-on-Hadoop](https://engineering.linkedin.com/blog/2018/09/open-sourcing-tony--native-support-of-tensorflow-on-hadoop)****
+来源:[https://engineering . LinkedIn . com/blog/2018/09/open-sourcing-Tony-native-support-of-tensor flow-on-Hadoop](https://engineering.linkedin.com/blog/2018/09/open-sourcing-tony--native-support-of-tensorflow-on-hadoop)
 
-****在其核心部分，TonY 采用了一个 TensorFlow 程序，并将其拆分为多个可以在 YARN 集群上执行的并行任务。它这样做的同时保持了对 TensorFlow 的计算图的完全支持，这意味着 TensorBoard 等工具可以在 TonY 上使用，无需任何修改。****
+在其核心部分，TonY 采用了一个 TensorFlow 程序，并将其拆分为多个可以在 YARN 集群上执行的并行任务。它这样做的同时保持了对 TensorFlow 的计算图的完全支持，这意味着 TensorBoard 等工具可以在 TonY 上使用，无需任何修改。
 
-****![](img/37524efbffd6701bf1ea229e2df4a7f8.png)****
+![](img/37524efbffd6701bf1ea229e2df4a7f8.png)
 
-****来源:[https://engineering . LinkedIn . com/blog/2018/09/open-sourcing-Tony-native-support-of-tensor flow-on-Hadoop](https://engineering.linkedin.com/blog/2018/09/open-sourcing-tony--native-support-of-tensorflow-on-hadoop)****
+来源:[https://engineering . LinkedIn . com/blog/2018/09/open-sourcing-Tony-native-support-of-tensor flow-on-Hadoop](https://engineering.linkedin.com/blog/2018/09/open-sourcing-tony--native-support-of-tensorflow-on-hadoop)
 
-****TonY 是对 TensorFlow 生态系统的一个有趣贡献，可以改善 TensorFlow 应用程序大规模运行的体验。此外，TonY 可以受益于 YARN 生态系统中可用的各种工具和库，为训练和运行 TensorFlow 应用程序提供高度可扩展的运行时。****
+TonY 是对 TensorFlow 生态系统的一个有趣贡献，可以改善 TensorFlow 应用程序大规模运行的体验。此外，TonY 可以受益于 YARN 生态系统中可用的各种工具和库，为训练和运行 TensorFlow 应用程序提供高度可扩展的运行时。
 
-# ****测试****
+# 测试
 
-****LinkedIn 运行着数以千计的并发机器学习模型，这些模型在不断发展和版本化。在这些情况下，开发一种健壮的测试方法对于优化机器学习模型在运行时的性能至关重要。在 LinkedIn 的情况下，工程团队已经将 A/B 测试作为其 Pro-ML 架构的一等公民，允许机器学习工程师为特定场景部署竞争算法，并评估产生最佳结果的算法。****
+LinkedIn 运行着数以千计的并发机器学习模型，这些模型在不断发展和版本化。在这些情况下，开发一种健壮的测试方法对于优化机器学习模型在运行时的性能至关重要。在 LinkedIn 的情况下，工程团队已经将 A/B 测试作为其 Pro-ML 架构的一等公民，允许机器学习工程师为特定场景部署竞争算法，并评估产生最佳结果的算法。
 
-****![](img/2aacf1bfb57015fda0ff81f3947c7908.png)****
+![](img/2aacf1bfb57015fda0ff81f3947c7908.png)
 
-****来源:[https://engineering . LinkedIn . com/blog/2018/09/open-sourcing-Tony-native-support-of-tensor flow-on-Hadoop](https://engineering.linkedin.com/blog/2018/09/open-sourcing-tony--native-support-of-tensorflow-on-hadoop)****
+来源:[https://engineering . LinkedIn . com/blog/2018/09/open-sourcing-Tony-native-support-of-tensor flow-on-Hadoop](https://engineering.linkedin.com/blog/2018/09/open-sourcing-tony--native-support-of-tensorflow-on-hadoop)
 
-****像 LinkedIn 这样的互联网巨头处于大规模机器学习解决方案实施的最前沿，他们关于这一主题的见解对开始机器学习之旅的公司来说具有难以置信的价值。LinkedIn 的工作清楚地表明，大规模开发机器学习是一项永无止境的工作，它将流行的开源库和平台与专有框架和方法相结合。****
+像 LinkedIn 这样的互联网巨头处于大规模机器学习解决方案实施的最前沿，他们关于这一主题的见解对开始机器学习之旅的公司来说具有难以置信的价值。LinkedIn 的工作清楚地表明，大规模开发机器学习是一项永无止境的工作，它将流行的开源库和平台与专有框架和方法相结合。

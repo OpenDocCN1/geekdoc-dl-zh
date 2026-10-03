@@ -1,3 +1,4 @@
+
 # 让您的仪表盘脱颖而出—斜率图表
 
 > 原文：<https://pub.towardsai.net/make-your-dashboard-stand-out-slope-chart-7b565a0bb35b?source=collection_archive---------0----------------------->
@@ -32,7 +33,7 @@ pub.towardsai.net](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) [](
 
 ### 让你的仪表盘脱颖而出——哑铃图表
 
-让你的仪表盘脱颖而出——哑铃 Chartpub.towardsai.net](/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85) 
+让你的仪表盘脱颖而出——哑铃 Chartpub.towardsai.net](/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85)
 
 (*未完待续*
 

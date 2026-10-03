@@ -1,3 +1,4 @@
+
 # 我的熊猫用于探索性分析和数据处理
 
 > 原文：<https://pub.towardsai.net/my-pandas-cheatsheet-for-exploratory-analysis-and-data-manipulation-75c8ea462d12?source=collection_archive---------0----------------------->
@@ -93,7 +94,9 @@
 在这几行代码中，有几个操作:
 
 *   我们创建一个字典，其中的关键字是标题的名称，值是海峡群岛的人口估计。
+
 *   通过应用`from_dict()`函数，字典被转换成熊猫数据帧
+
 *   我们将这两个数据帧连接成一个唯一的数据帧。
 
 ## 10.连接两个数据框
@@ -111,13 +114,21 @@
 ## 总结:
 
 *   `head()`和`tail()`来可视化数据集的第一行和最后五行。
+
 *   `describe()`计算所有列的统计数据。
+
 *   `unique()`和`nunique()`分别获取一列的唯一值和唯一值的个数。
+
 *   `value_counts()`查看您的分类字段中每个模态的频率。
+
 *   `isnull().sum()`检查所有列的缺失值。
+
 *   `apply()`和`map()`功能用于创建新特征。
+
 *   `groupby()`根据一个或多个特征对数据进行分组的功能。
+
 *   向数据帧添加一行或多行的函数。
+
 *   `merge()`连接两个数据帧的功能。
 
 ## 最终想法:
@@ -134,6 +145,6 @@ better 编程. pub](https://betterprogramming.pub/how-to-deal-with-time-series-u
 
 ### 导入数据并进行简单和多重聚合
 
-better 编程. pub](https://betterprogramming.pub/3-pandas-functions-to-group-and-aggregate-data-9763a32583bb) 
+better 编程. pub](https://betterprogramming.pub/3-pandas-functions-to-group-and-aggregate-data-9763a32583bb)
 
 你喜欢我的文章吗？ [*成为会员*](https://eugenia-anello.medium.com/membership) *每天无限获取数据科学新帖！这是一种间接的支持我的方式，不会给你带来任何额外的费用。如果您已经是会员，* [*订阅*](https://eugenia-anello.medium.com/subscribe) *每当我发布新的数据科学和 python 指南时，您都会收到电子邮件！*

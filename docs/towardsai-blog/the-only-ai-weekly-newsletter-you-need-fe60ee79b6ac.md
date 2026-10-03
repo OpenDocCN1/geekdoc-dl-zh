@@ -1,3 +1,5 @@
+
+
 # 你需要的唯一人工智能周刊简讯
 
 > 原文：<https://pub.towardsai.net/the-only-ai-weekly-newsletter-you-need-fe60ee79b6ac?source=collection_archive---------1----------------------->
@@ -16,19 +18,23 @@
 
 ## 我的时事通讯——“你的人工智能每周文摘”
 
-与 AI 中所有其他时事通讯的不同之处在于，我将每周只分享**一篇论文，但这封电子邮件将包含关于论文**的所有内容，例如:
+与 AI 中所有其他时事通讯的不同之处在于，我将每周只分享**一篇论文，但这封电子邮件将包含关于论文**的所有内容，例如：
 
 *   一段视频解释得很清楚
+
 *   一篇关于它的完整文章
+
 *   论文、演示和代码的链接(如果适用)
+
 *   完整参考
+
 *   我从事的一些奖金项目包括 [**学习机学习**](/start-machine-learning-in-2020-become-an-expert-from-nothing-for-free-f31587630cf7) ， [**阅读更多研究论文**](/how-to-read-more-research-papers-7737e3770d7f) ， [**我的每月 AI 摘要**](/the-ai-monthly-top-3-june-2021-2a3c0170f240) ， [**我的完整和策划的年度摘要**](/2020-a-year-full-of-amazing-ai-papers-a-review-c42fa07aff4b) 等。
 
-如果您对此感兴趣，并且您希望收到一封超级有趣的每周电子邮件，您可以在此订阅:
+如果您对此感兴趣，并且您希望收到一封超级有趣的每周电子邮件，您可以在此订阅：
 
 [![](img/9b005910a47123af76f643dd29d45bfd.png)](http://eepurl.com/huGLT5)
 
-**还不信服**订阅？试一试，阅读一些最新的问题，而不必订阅:
+**还不信服**订阅？试一试，阅读一些最新的问题，而不必订阅：
 
 [](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6cd39551&id=aa1eb7a231) [## 阅读更多研究论文+从图像生成视频！
 
@@ -40,16 +46,17 @@ us1.campaign-archive.com](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6
 
 us1.campaign-archive.com](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6cd39551&id=d90953187b) [](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6cd39551&id=2cc39b3297) [## 人工智能比人类更快发现野火+我的新项目
 
-### 我们已经在这个人工智能每周文摘的末尾了！感谢您彻底经历了这次迭代！我希望你…
+### 我们已经在这个人工智能每周文摘的末尾了！感谢您的彻底经历了这次迭代！我希望你…
 
 us1.campaign-archive.com](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6cd39551&id=2cc39b3297) [](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6cd39551&id=85568d4221) [## 你的人工智能理发店+一个朋友需要你的帮助！
 
-### 我们已经在这个人工智能每周文摘的末尾了！感谢您彻底经历了这次迭代！我希望你…
+### 我们已经在这个人工智能每周文摘的末尾了！感谢您的彻底经历了这次迭代！我希望你…
 
-us1.campaign-archive.com](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6cd39551&id=85568d4221) 
+us1.campaign-archive.com](https://us1.campaign-archive.com/?u=718cbf5d31c54f8ad6cd39551&id=85568d4221)
 
 感谢您的阅读，我希望很快能在您的邮件中看到您！
 
 请随时直接回复我发送的带有您反馈的电子邮件！我很乐意与你交流这些论文和我的项目！
 
 —路易
+

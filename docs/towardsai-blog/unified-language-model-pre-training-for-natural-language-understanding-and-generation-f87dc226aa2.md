@@ -1,3 +1,4 @@
+
 # 面向自然语言理解和生成的统一语言模型预训练
 
 > 原文：<https://pub.towardsai.net/unified-language-model-pre-training-for-natural-language-understanding-and-generation-f87dc226aa2?source=collection_archive---------0----------------------->
@@ -79,4 +80,5 @@ UNILM 在 SQuAD、CoQA 和 GLUE 结果方面达到了最先进的水平。
 # 参考
 
 *   长度董，杨恩伟，王文伟，魏福荣，刘小玲，王玉英，高军，周明军，洪海伟[面向自然语言理解和生成的统一语言模型预训练](https://arxiv.org/pdf/1905.03197.pdf)。2019
+
 *   A.瓦斯瓦尼，n .沙泽尔，n .帕马尔，j .乌兹科雷特，l .琼斯，A. N .戈麦斯，l .凯泽。[注意力是你所需要的全部](https://arxiv.org/pdf/1706.03762.pdf)。2017

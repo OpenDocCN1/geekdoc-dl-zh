@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:25
-
--->
 
 # 用 Haskell 替换小型 C 程序：ezyang 的博客
 
@@ -29,7 +22,6 @@ $ ab -n 100 http://andersk.scripts.mit.edu/static-cat.perl.cgi/hello/hello.html
 Requests per second:    7.50 [#/sec] (mean)
 $ ab -n 100 http://andersk.scripts.mit.edu/static-cat.c.cgi/hello/hello.html
 Requests per second:    16.59 [#/sec] (mean)
-
 ```
 
 微基准测试显示没有 Apache 时有 4ms 的差异，Anders 怀疑这是由于 Haskell 可执行文件的大小。肯定需要进行一些性能调查，但 Haskell 版本在端到端测试中比 Perl 版本快两倍以上。

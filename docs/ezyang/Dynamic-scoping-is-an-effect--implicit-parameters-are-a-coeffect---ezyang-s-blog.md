@@ -1,10 +1,3 @@
-<!--yml
-
-类别：未分类
-
-日期：2024-07-01 18:16:50
-
--->
 
 # 动态作用域是一种效果，隐式参数是一种共效：ezyang 的博客
 
@@ -14,7 +7,7 @@
 
 [Oleg](http://okmij.org/ftp/Computation/dynamic-binding.html#implicit-parameter-neq-dynvar) 指出隐式参数并不真正是动态作用域，并且举了一个例子，展示了 Lisp 和 Haskell 在此问题上的分歧。而你甚至不希望在 Haskell 中出现 Lisp 的行为：如果你考虑动态作用域的操作概念（沿着堆栈向上走，直到找到动态变量的绑定位置），它与惰性计算并不兼容，因为一个 thunk（访问动态变量）将在程序执行的某个不可预测的点被强制执行。你确实不想要去思考 thunk 将在何处执行以确定它的动态变量将如何绑定，这样做只会导致疯狂。但在严格语言中，没人会觉得需要去理解动态作用域应该如何运行（[好吧](https://blog.klipse.tech/clojure/2018/12/25/dynamic-scope-clojure.html)，[大多数情况下](https://stuartsierra.com/2013/03/29/perils-of-dynamic-scope)--稍后会更详细说明）。
 
-研究界已经发现，隐式参数与**附效**有所不同。我相信这最初是在[Tomas Petricek](http://tomasp.net/academic/papers/coeffects/coeffects-icalp.pdf)的研究中首次观察到的（更现代的呈现在[Tomas Petricek](https://www.doc.ic.ac.uk/~dorchard/publ/coeffects-icfp14.pdf); 更 Haskelly 的呈现可以在[Tomas Petricek](http://tomasp.net/academic/papers/haskell-effects/haskell-effects.pdf)找到）。然而，Tomas 在 2012 年[在我的博客上发表评论](http://blog.ezyang.com/2012/10/generalizing-the-programmable-semicolon/)，探讨了类似的想法，所以这可能已经在酝酿了一段时间了。关键点是，对于一些附效（即隐式参数），按名调用的减少保持类型和附效，因此隐式参数不会像动态作用域（一种效果）那样在使用时出现问题。这些肯定有不同的行为方式！类型类也是附效，这就是为什么 Haskell 中现代隐式参数的使用明确承认了这一点（例如，在反射包中）。
+研究界已经发现，隐式参数与**附效**有所不同。我相信这最初是在[Tomas Petricek](http://tomasp.net/academic/papers/coeffects/coeffects-icalp.pdf)的研究中首次观察到的（更现代的呈现在[Tomas Petricek](https://www.doc.ic.ac.uk/~dorchard/publ/coeffects-icfp14.pdf)；更 Haskelly 的呈现可以在[Tomas Petricek](http://tomasp.net/academic/papers/haskell-effects/haskell-effects.pdf)找到）。然而，Tomas 在 2012 年[在我的博客上发表评论](http://blog.ezyang.com/2012/10/generalizing-the-programmable-semicolon/)，探讨了类似的想法，所以这可能已经在酝酿了一段时间了。关键点是，对于一些附效（即隐式参数），按名调用的减少保持类型和附效，因此隐式参数不会像动态作用域（一种效果）那样在使用时出现问题。这些肯定有不同的行为方式！类型类也是附效，这就是为什么 Haskell 中现代隐式参数的使用明确承认了这一点（例如，在反射包中）。
 
 在今年的 ICFP 上，我看到了有关[Koka 中隐式值和函数](https://www.microsoft.com/en-us/research/uploads/prod/2019/03/implicits-tr-v2.pdf)的有趣技术报告，这是动态作用域的一个新变化。我不禁想到了 Haskell 隐式参数可能从这项工作中学到一些东西。隐式值明智地选择在顶层全局定义隐式值，以便它们可以参与正常的模块命名空间，而不是一组没有命名空间的动态作用域名称（这也是反射在隐式参数上的改进）。但实际上，隐式函数似乎正在借鉴隐式参数的一部分！
 

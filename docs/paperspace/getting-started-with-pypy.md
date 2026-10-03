@@ -1,3 +1,4 @@
+
 # PyPy 入门
 
 > 原文：<https://blog.paperspace.com/getting-started-with-pypy/>
@@ -10,7 +11,7 @@ Python 编程语言是一种可以用多种方式实现的接口。一些例子�
 
 具体来说，本教程涵盖以下内容:
 
-*   python 的快速概述
+*   Python 的快速概述
 *   PyPy 及其特性介绍
 *   PyPy 限制
 *   在 Ubuntu 上运行 PyPy
@@ -18,7 +19,7 @@ Python 编程语言是一种可以用多种方式实现的接口。一些例子�
 
 让我们开始吧。
 
-## **CPython 的快速概述**
+## CPython 的快速概述
 
 在讨论 PyPy 之前，了解 CPython 的工作原理是很重要的。我之前的名为[用 Cython](https://blog.paperspace.com/boosting-python-scripts-cython) 提升 Python 脚本的教程详细介绍了 CPython 的工作原理，但是在这里快速回顾一下要点也无妨。下面你可以看到一个使用 CPython 实现的 Python 脚本的执行管道的可视化。
 
@@ -34,11 +35,11 @@ Python 编程语言是一种可以用多种方式实现的接口。一些例子�
 
 基于 CPython 的弊端，我们现在来看看 PyPy。
 
-## **PyPy 及其特性介绍**
+## PyPy 及其特性介绍
 
 PyPy 是一个类似于 CPython 的 Python 实现，既兼容又快速。“兼容”意味着 PyPy 与 CPython 兼容，因为您可以在 PyPy 中使用几乎所有的 CPython 语法。有一些兼容性的差异，这里提到的[就是](https://pypy.org/compat.html)。PyPy 最强大的优势就是速度。PyPy 比 CPython 快很多；稍后我们将看到 PyPy 执行速度快 7 倍的测试。在某些情况下，它甚至可能比 CPython 快几十倍或几百倍。那么 PyPy 是如何实现它的速度的呢？
 
-### **速度**
+### 速度
 
 PyPy 使用实时(JIT)编译器，能够显著提高 Python 脚本的速度。CPython 中使用的编译类型是超前的(AOT)，这意味着所有的代码在执行之前都会被转换成字节码。JIT 只是在运行时翻译代码，只是在需要的时候。
 
@@ -46,11 +47,11 @@ PyPy 使用实时(JIT)编译器，能够显著提高 Python 脚本的速度。CP
 
 PyPy 翻译了一部分代码后，就会被缓存。这意味着代码只被翻译一次，以后再使用这个翻译。每次执行代码时，CPython 解释器都要重复翻译，这也是它运行缓慢的另一个原因。
 
-### **毫不费力**
+### 毫不费力
 
 PyPy 不是提升 Python 脚本性能的唯一方法，但却是最简单的方法。例如，Cython 可以用来提高向变量分配 C 类型的速度。问题是 Cython 要求开发人员手动检查源代码并进行优化。这很烦人，而且随着代码大小的增加，复杂性也在增加。当使用 PyPy 时，您只需更快地运行常规 Python 代码，无需任何努力。
 
-### **无堆叠**
+### 无堆叠
 
 标准 Python 使用 C 栈。这个堆栈存储相互调用的函数序列(递归)。因为堆栈的大小是有限的，所以函数调用的次数也是有限的。
 
@@ -66,7 +67,7 @@ PyPy 使用了[无栈 Python](https://wiki.python.org/moin/StacklessPython) ，�
 
 在讨论了 PyPy 的好处之后，我们在下一节讨论它的局限性。
 
-## **PyPy 限制**
+## PyPy 限制
 
 虽然您可以在任何机器和任何 CPU 架构上使用 CPython，但是 PyPy 的支持相对有限。
 
@@ -86,7 +87,7 @@ PyPy 不能在所有的 Linux 发行版上工作，所以你必须小心使用�
 
 现在我们已经看到了 PyPy 的优点和局限性，让我们来看看如何在 Ubuntu 上运行 PyPy。
 
-## **在 Ubuntu 上运行 PyPy**
+## 在 Ubuntu 上运行 PyPy
 
 您可以在 Mac、Linux 或 Windows 上运行 PyPy，但是我们将讨论在 Ubuntu 上运行它。再次提及 PyPy Linux 二进制文件仅在特定的 Linux 发行版上受支持是非常重要的。您可以在[这个页面](https://pypy.org/download.html)上查看可用的 PyPy 二进制文件及其支持的发行版。例如，PyPy(Python 2.7 或 Python 3.6)仅支持 Ubuntu 的三个版本:18.04、16.04 和 14.04。如果你有最新版本的 Ubuntu(19.10)，那么你不能在上面运行 PyPy。尝试在不受支持的发行版上运行 PyPy 将返回以下错误:
 
@@ -122,7 +123,7 @@ print("Sum of 1,000 numbers is : ", sum)
 
 ![](img/90521059775055ddb3f250353ce15de0.png)
 
-## **PyPy 与 CPython 的执行时间**
+## PyPy 与 CPython 的执行时间
 
 为了比较 PyPy 和 CPython 对 1，000 个数字求和的运行时间，代码被更改为测量时间，如下所示。
 
@@ -142,7 +143,7 @@ print("Elapsed time is : ", t, " seconds")
 
 与 CPython 的`0.0002`秒相比，PyPy 的时间接近`0.00045`秒(我在我的 Core i7-6500U 机器上运行代码@ 2.5GHz)。在这种情况下，与 PyPy 相比，CPython 花费的时间更少，这是意料之中的，因为这个任务实际上不是一个长时间运行的任务。如果代码改为添加 100 万个数字，而不是 1000 个，那么 PyPy 将最终获胜。在这种情况下，Pypy 需要`0.00035`秒，CPython 需要`0.1`秒。PyPy 的好处现在很明显。这应该让您了解 CPython 在执行长时间运行的任务时要慢多少。
 
-## **结论**
+## 结论
 
 本教程介绍了 PyPy，这是最快的 Python 实现。PyPy 的主要优点是它的实时(JIT)编译，它提供了对编译后的机器码的缓存以避免再次执行。PyPy 的局限性也得到了强调，主要的一点是它对于纯 Python 代码来说工作得很好，但是对于 C 扩展来说效率不高。
 

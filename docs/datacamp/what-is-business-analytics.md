@@ -1,3 +1,4 @@
+
 # 什么是商业分析？你需要知道的一切
 
 > 原文：<https://web.archive.org/web/20221210085053/https://www.datacamp.com/blog/what-is-business-analytics>
@@ -20,7 +21,7 @@
 
 商业智能可以被认为是商业分析的一个子领域。商业分析包含数据分析、可视化和预测建模等更广泛的方面，而商业智能主要关注构建报告和仪表板，以讲述故事或描述业务的当前或过去状态。
 
-区分商业分析和商业智能问题是至关重要的，以便您使用正确的工具和技术或雇佣正确的人员来实现最佳解决方案。商业智能通常涉及专门的数据可视化软件，如 Power BI、Tableau、Sisense 或 Qlik。
+区分商业分析和商业智能问题是至关重要的，以便您使用正确的工具和技术或雇佣正确的人员来实现最佳解决方案。商业智能通常涉及专门的数据可视化软件，如 `Power BI`、`Tableau`、`Sisense` 或 `Qlik`。
 
 DataCamp 有一些强烈推荐的课程，可以帮助你快速掌握如何在两种最流行的商业智能工具中进行数据分析: [Power BI](https://web.archive.org/web/20221210080245/https://www.datacamp.com/learn/power-bi) 和 [Tableau](https://web.archive.org/web/20221210080245/https://www.datacamp.com/learn/tableau) 。
 
@@ -69,7 +70,7 @@ DataCamp 有一些强烈推荐的课程，可以帮助你快速掌握如何在�
 
 *   **像 [Excel](https://web.archive.org/web/20221210080245/https://www.datacamp.com/courses/data-analysis-in-excel) 这样的电子表格软件**，可以快速洞察数据并与其他团队成员快速共享。
 *   **编程语言**，如 [R](https://web.archive.org/web/20221210080245/https://www.datacamp.com/learn/r) 或 [Python](https://web.archive.org/web/20221210080245/https://www.datacamp.com/learn/python) ，用于数据挖掘、分析、预测建模和预测。
-*   【Power BI 或 Tableau 等数据可视化工具显示历史和当前数据趋势和统计数据。
+*   **数据可视化工具**，如 `Power BI` 或 `Tableau`，显示历史和当前数据趋势和统计数据。
 
 ## 商业分析示例
 
@@ -106,7 +107,7 @@ DataCamp 有一些强烈推荐的课程，可以帮助你快速掌握如何在�
 
 例如，使用统计技术和价格弹性等概念，公司可以确定其产品的最优价格以及促销和折扣的有效性。
 
-您可以使用 Python 等技术来获得这种见解，并且可以在我们的[客户分析和 Python 中的 A/B 测试](https://web.archive.org/web/20221210080245/https://www.datacamp.com/courses/customer-analytics-and-ab-testing-in-python)课程中深入探讨这一主题。
+您可以使用 `Python` 等技术来获得这种见解，并且可以在我们的[客户分析和 Python 中的 A/B 测试](https://web.archive.org/web/20221210080245/https://www.datacamp.com/courses/customer-analytics-and-ab-testing-in-python)课程中深入探讨这一主题。
 
 ### 操作
 

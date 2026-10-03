@@ -1,3 +1,4 @@
+
 # 如何使用 Golang 进行语音转文本
 
 > 原文：<https://www.assemblyai.com/blog/golang-speech-recognition/>
@@ -14,15 +15,15 @@
 
 ## 基于汇编语言的 Golang 语音识别
 
-我们只需要用 HTTP 客户端发送三个 API 请求，但是首先，我们需要获得一个有效的 API 键。您可以在此获得一个，并免费开始使用:
+我们只需要用 HTTP 客户端发送三个 API 请求，但是首先，我们需要获得一个有效的 API 键。您可以在此获得一个，并免费开始使用：
 
 [Get a free API Key](https://app.assemblyai.com/signup)
 
-### 步骤 1:上传文件
+### 步骤 1：上传文件
 
 如果您已经将文件托管在某个地方，您可以跳过这一步。否则，我们加载一个本地文件并向上传端点发送一个 post 请求。
 
-我们可以使用内置的`net/http`包来建立一个 HTTP 客户端，指定头数据并发送文件。然后我们可以解码返回的 JSON 数据并使用获得的`upload_url`:
+我们可以使用内置的`net/http`包来建立一个 HTTP 客户端，指定头数据并发送文件。然后我们可以解码返回的 JSON 数据并使用获得的`upload_url`：
 
 ```py
 package main
@@ -64,22 +65,22 @@ func main() {
 
     // Print the upload_url
     fmt.Println(result["upload_url"])
-} 
+}
 ```
 
 ```py
-https://cdn.assemblyai.com/upload/38174ca3-58b0 
+https://cdn.assemblyai.com/upload/38174ca3-58b0
 ```
 
-### 第二步:开始转录
+### 第二步：开始转录
 
-接下来，我们向脚本端点发送一个 POST 请求。这一次，我们发送 JSON 数据，该数据使用键`audio_url`和上一步中的`upload_url`:
+接下来，我们向脚本端点发送一个 POST 请求。这一次，我们发送 JSON 数据，该数据使用键`audio_url`和上一步中的`upload_url`：
 
 ```py
-{"audio_url": AUDIO_URL} 
+{"audio_url": AUDIO_URL}
 ```
 
-提交请求后，我们将得到一个包含 JSON 数据的响应，其中包含一个`id`键:
+提交请求后，我们将得到一个包含 JSON 数据的响应，其中包含一个`id`键：
 
 ```py
 const AUDIO_URL = "https://cdn.assemblyai.com/upload/38174ca3-58b0"
@@ -111,14 +112,14 @@ var result map[string]interface{}
 json.NewDecoder(res.Body).Decode(&result)
 
 // Print the id of the transcribed audio
-fmt.Println(result["id"]) 
+fmt.Println(result["id"])
 ```
 
 ```py
-og6cthhbf0-9195-4b81-8002-bdad76b7bd35 
+og6cthhbf0-9195-4b81-8002-bdad76b7bd35
 ```
 
-### 第三步:获取转录文本
+### 第三步：获取转录文本
 
 最后的任务是得到转录的文本。步骤和之前类似。我们用基本 url 和新收到的副本`id`组成一个新的 API 端点。
 
@@ -147,11 +148,11 @@ json.NewDecoder(res.Body).Decode(&result)
 // Check status and print the transcribed text
 if result["status"] == "completed" {
     fmt.Println(result["text"])
-} 
+}
 ```
 
 ```py
-This is your transcribed text of the audio file... 
+This is your transcribed text of the audio file...
 ```
 
 就是这样！你可以在我们的 [GitHub 库](https://github.com/AssemblyAI/speech-to-text-golang-example)中找到完整的代码。

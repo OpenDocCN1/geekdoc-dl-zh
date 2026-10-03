@@ -1,3 +1,4 @@
+
 # 使用 Pegasus 模型和变压器库进行总结
 
 > 原文：<https://pub.towardsai.net/summarization-using-pegasus-model-with-the-transformers-library-553cd0dc5c2?source=collection_archive---------0----------------------->
@@ -24,15 +25,17 @@ pip install transformers
 
 以下使用示例摘自[拥抱面](https://huggingface.co/transformers/model_doc/pegasus.html#usage-example)。正如您在下面看到的，只需几行代码，我们就可以使用 transformers 库生成最先进的摘要。如果您可以将这段代码与原始的 Pegasus 代码以及生成摘要所涉及的步骤进行比较，您就会体会到 transformers 库所提供的简单性。
 
-*   作为第一步，我们将从变形金刚进口`torch`和所需模块。既然我们对飞马型号感兴趣`PegasusForConditionalGeneration`和`PegasusTokenizer`都是进口的。
-*   Pegasus 在`C4` & `Hugenews`语料库上进行预训练，然后在 12 个下游数据集上进行微调。幸运的是，我们对所有的模型都有检查点，这样我们就可以直接使用这些预先训练好的模型来完成我们的下游任务。注意，这 12 个微调的模型本质上都是提取的和抽象的，因此模型的使用取决于用例(提取的或抽象的)。在上面的例子中，我们使用了在`reddit-tifu` 数据集上微调的模型，因为我们对抽象的摘要感兴趣。如果您需要使用不同于`reddit-tifu`的型号，您可以使用以下列表中的任何一种`model_name`。
+* 作为第一步，我们将从变形金刚进口`torch`和所需模块。既然我们对飞马型号感兴趣`PegasusForConditionalGeneration`和`PegasusTokenizer`都是进口的。
+
+* Pegasus 在`C4` & `Hugenews`语料库上进行预训练，然后在 12 个下游数据集上进行微调。幸运的是，我们对所有的模型都有检查点，这样我们就可以直接使用这些预先训练好的模型来完成我们的下游任务。注意，这 12 个微调的模型本质上都是提取的和抽象的，因此模型的使用取决于用例(提取的或抽象的)。在上面的例子中，我们使用了在`reddit-tifu` 数据集上微调的模型，因为我们对抽象的摘要感兴趣。如果您需要使用不同于`reddit-tifu`的型号，您可以使用以下列表中的任何一种`model_name`。
 
 ![](img/f0e2753b0fb7b9f0ac70cb32aef44626.png)
 
 作者图片
 
-*   在接下来的步骤中，创建 Pegasus tokenizer 对象`tokenizer`，然后下载模型检查点(在本例中为`reddit-tifu`)并将其分配给`model`。之后，我们要为其生成摘要的源文本被传递到`prepare_seq2seq_batch`。
-*   接下来，模型上的`generate`方法将生成编码格式的摘要，然后在通过`batch_encode`方法后，我们得到一个很好的摘要。`generate`方法有许多参数可用于控制汇总输出。您可以随意使用的一些重要参数有— `min_length`、`max_length`、`num_beams,`、`early stopping`等。有关这些参数的示例用法，请参考以下示例:
+* 在接下来的步骤中，创建 Pegasus tokenizer 对象`tokenizer`，然后下载模型检查点(在本例中为`reddit-tifu`)并将其分配给`model`。之后，我们要为其生成摘要的源文本被传递到`prepare_seq2seq_batch`。
+
+* 接下来，模型上的`generate`方法将生成编码格式的摘要，然后在通过`batch_encode`方法后，我们得到一个很好的摘要。`generate`方法有许多参数可用于控制汇总输出。您可以随意使用的一些重要参数有— `min_length`、`max_length`、`num_beams,`、`early stopping`等。有关这些参数的示例用法，请参考以下示例:
 
 ```
 translated = model.generate(**batch, min_length=50, num_beams=5)

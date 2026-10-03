@@ -1,16 +1,18 @@
-# 用遗传算法开发井字游戏代理:把它们放在一起(第 3 部分)
+
+
+# 用遗传算法开发井字游戏代理：把它们放在一起（第 3 部分）
 
 > 原文：<https://blog.paperspace.com/tic-tac-toe-genetic-algorithm-part-3/>
 
 ## 介绍
 
-当我们有正确的数据来训练我们的模型时，建立机器学习模型可能是一个简单的过程。例如，我们需要训练一个模型来预测某个客户是否会流失。如果我们有一个足够好的数据集，我们所要做的就是将这些数据插入到一个模型中，使用一个简单的库，如 Brains.js 或 TensorFlow，并添加一个反向传播算法来优化我们的模型。这样，我们就有了一个模型，它能够获取我们的输入数据，并返回一个优化的预测，预测客户是否会停止购买产品。
+当我们有正确的数据来训练我们的模型时，建立机器学习模型可能是一个简单的过程。例如，我们需要训练一个模型来预测某个客户是否会流失。如果我们有一个足够好的数据集，我们所要做的就是将这些数据插入到一个模型中，使用一个简单的库，如 `Brains.js` 或 `TensorFlow`，并添加一个反向传播算法来优化我们的模型。这样，我们就有了一个模型，它能够获取我们的输入数据，并返回一个优化的预测，预测客户是否会停止购买产品。
 
 但是，如果我们没有好的数据，收集数据超出了我们的能力，怎么办？我们必须定义我们的目标，或者我们认为最佳答案是什么，这就是像遗传算法和强化学习这样的算法发挥作用的地方。在这些范例中，我们能够定义一个目标，我们的模型与它所处的环境相互作用，从它以前的经验中学习，直到它能够解决它定义的任务。
 
 ## 系列摘要
 
-到目前为止，我们已经学习了遗传算法的基础知识，它的组成部分，以及它的功能背后的概念，使它能够找到简单和困难问题的最佳解决方案。我们通过比较有多少个字母是正确的来猜测一个短语，并使用那些最接近正确的实例来创建子实例或子代，这些子实例或子代将关于我们的问题空间的信息传递到下一代。你可以在这里查看教程。在[的第二篇文章](https://blog.paperspace.com/tic-tac-toe-genetic-algorithm-part-2/)中，我们能够使用前一篇文章中的知识来优化深度神经网络。我们采用从上一个教程中获得的信息来解决我们的优化问题，添加 2 个传递给它的数字，我们建立了自己的定制神经网络，它能够利用我们的定制来操纵权重和偏差的值，而不是通过像 TensorFlow 这样的已有库来这样做。
+到目前为止，我们已经学习了遗传算法的基础知识，它的组成部分，以及它的功能背后的概念，使它能够找到简单和困难问题的最佳解决方案。我们通过比较有多少个字母是正确的来猜测一个短语，并使用那些最接近正确的实例来创建子实例或子代，这些子实例或子代将关于我们的问题空间的信息传递到下一代。你可以在这里查看教程。在[的第二篇文章](https://blog.paperspace.com/tic-tac-toe-genetic-algorithm-part-2/)中，我们能够使用前一篇文章中的知识来优化深度神经网络。我们采用从上一个教程中获得的信息来解决我们的优化问题，添加 2 个传递给它的数字，我们建立了自己的定制神经网络，它能够利用我们的定制来操纵权重和偏差的值，而不是通过像 `TensorFlow` 这样的已有库来这样做。
 
 ### 本文的目标是
 
@@ -22,7 +24,7 @@
 
 #### 天真的选手
 
-以下是我们将在本教程中使用的 Player 类的完整代码:
+以下是我们将在本教程中使用的 `Player` 类的完整代码：
 
 ```py
 class Player {
@@ -174,21 +176,23 @@ class Player {
 
 我们天真的玩家能够观察环境，查看空白空间，并随机选择其中一个空间来画 X 或 O。我们天真的玩家没有利用我们的遗传算法模型；它不能学习如何玩游戏，只是选择随机的空白空间来玩。在我们建立了我们的遗传算法之后，我们会给我们的玩家做出更明智选择的能力。
 
-我们的 player 类能够通过调用 win()函数来查看棋盘并宣布他们在一步棋后是否赢了。胜利本质上可以是纵向的、横向的或相邻的。
+我们的 `player` 类能够通过调用 `win()` 函数来查看棋盘并宣布他们在一步棋后是否赢了。胜利本质上可以是纵向的、横向的或相邻的。
 
 ## 为我们的模型设计
 
-设计解决这个问题的方法可能有点棘手。我们需要弄清楚如何在我们的板上代表 3 个不同的州。这三种状态是:
+设计解决这个问题的方法可能有点棘手。我们需要弄清楚如何在我们的板上代表 3 个不同的州。这三种状态是：
 
 *   代理占据的空间
+
 *   对手占据的空间
+
 *   空白的空间
 
 ![](img/02f9653cc14b607ad1a866f80c639cf4.png)
 
-如果我们有两个状态，我们可以方便地将其中一个标识为 *1* ，另一个标识为 *0。*但是 three 留给我们两个选择:表示-1 到 1 (-1，0，1)范围内的值，或者长度为 18 的数组。在后一个选项中，索引 0 到 8 可以标记我们的代理选择的位置，索引 9 到 17 可以表示我们的对手占据的位置。让我们尝试本教程的第二个选项。你可以在上面看到这个阵列是如何形成的解释。
+如果我们有两个状态，我们可以方便地将其中一个标识为 *1* ，另一个标识为 *0。*但是 three 留给我们两个选择：表示 -1 到 1（-1，0，1）范围内的值，或者长度为 18 的数组。在后一个选项中，索引 0 到 8 可以标记我们的代理选择的位置，索引 9 到 17 可以表示我们的对手占据的位置。让我们尝试本教程的第二个选项。你可以在上面看到这个阵列是如何形成的解释。
 
-我们选择使用 ReLu 作为我们的隐藏层，因为像往常一样，它们的性能优于 sigmoid(这并不奇怪)。
+我们选择使用 `ReLu` 作为我们的隐藏层，因为像往常一样，它们的性能优于 `sigmoid`（这并不奇怪）。
 
 这是我们模型的直观解释。
 
@@ -199,6 +203,11 @@ class Player {
 对于本文，您需要已经阅读了本系列的第 1 部分和第 2 部分，并确保您理解了基础知识。我们将使用相同的代码模板，并检查代码库中的更改。
 
 ### 代码
+
+
+
+
+# GNN 类
 
 ```py
 class GNN {
@@ -438,29 +447,60 @@ class GNN {
 } 
 ```
 
+## 类方法说明
+
+- `constructor(number)`：初始化种群、基因池、精英列表等，并调用`initializePopulation()`。
+- `initializePopulation()`：创建指定数量的个体，每个个体包含染色体和适应度。
+- `solve()`：执行200代进化，每代计算适应度、交叉和变异，最后保存最优个体到`./config.json`。
+- `mutate()`：以30%概率对每个个体进行变异，每个基因有5%概率被重置为`-1`到`1`之间的随机值。
+- `playAGame(player1, player2, Player1StartsFirst)`：模拟一场游戏，返回1表示胜利或平局，0表示失败。
+- `calcFitnessAll()`：计算所有个体的适应度，并填充基因池，确保基因池大小至少等于种群大小。
+- `amIElite(object)`：维护精英列表，保留适应度最高的前30%个体。
+- `crossParents()`：通过交叉操作生成新种群，保留精英个体。
+- `makeIndividual()`：创建新的神经网络个体，结构为`[18, 15, 15, 9]`。
+
+## 关键变量
+
+- `this.population`：当前种群，每个元素包含`chromosomes`和`fitness`。
+- `this.genePool`：基因池，用于交叉选择父本。
+- `this.elites`：精英个体列表，用于保留最优解。
+- `this.elittSize`：精英数量，为种群大小的30%。
+- `this.mostFit`：记录当前最优适应度。
+- `this.soFar`：用于存储中间状态的空对象。
+
+## 使用说明
+
+1. 实例化`GNN`类时传入种群数量。
+2. 调用`solve()`方法开始进化过程。
+3. 进化结束后，最优个体将被保存到`./config.json`文件中。
+4. 可通过`console.log`查看每代的总游戏数、损失数和最优适应度。
+
+
+
+
 现在我们已经看了代码，让我们浏览一下函数，看看我们的代码库中有什么新内容。
 
-#### 适应度函数
+## 适应度函数
 
-我们让代理学习演奏的适应函数非常简单。我们的目标是减少我们失败的次数。如果这是梯度下降，我们的成本函数将是一个方程，它告诉我们我们输了多少次，或者代理人输了多少次游戏。知道了这一点，我们就可以推导出我们的适应度函数，即所玩游戏总数与未输游戏总数之比
+我们让代理学习演奏的适应函数非常简单。我们的目标是减少我们失败的次数。如果这是梯度下降，我们的成本函数将是一个方程，它告诉我们我们输了多少次，或者代理人输了多少次游戏。知道了这一点，我们就可以推导出我们的适应度函数，即所玩游戏总数与未输游戏总数之比：
 
-```py
-(totalGames - totalGamesLost)/totalGames 
+```
+(totalGames - totalGamesLost)/totalGames
 ```
 
 我们认为平局和胜利现在都是同样令人满意的结果，并试图优化其中任何一个，因为这是最低损失的优化。
 
 为了了解如何适合我们的代理，我们需要实际测试它与对手的对比，没有比我们创建的其他代理更好的对手了。每个代理与它的兄弟竞争，同时扮演第一个和第二个玩家。我们这样做是因为井字游戏玩家可以在游戏中第一个或第二个采取行动。
 
-#### 玩游戏功能
+## 玩游戏功能
 
-这个功能接受 2 个玩家，并且能够为我们的代理和它的对手模拟整个游戏。我们这样做是为了看看我们的经纪人是否比他的对手更好。我们更热衷于防止我们的代理松散，所以平局是可以的，但我们可以通过给 wins 1 和平局一半(0.5)来优化一场胜利(完成本教程后尝试一下，看看效果如何！).
+这个功能接受 2 个玩家，并且能够为我们的代理和它的对手模拟整个游戏。我们这样做是为了看看我们的经纪人是否比他的对手更好。我们更热衷于防止我们的代理松散，所以平局是可以的，但我们可以通过给 `wins` 1 和平局一半（0.5）来优化一场胜利（完成本教程后尝试一下，看看效果如何！）。
 
 ## 我们如何让代理不在一个被占用的盒子里玩？
 
 我们想给我们的代理的直觉是，它知道它不能玩已经被它或它的对手占据的盒子。为了训练出这种行为，当他们做出这样的举动时，我们就直接宣布游戏失败。
 
-```py
+```
 try {
     playerX.move();
 } catch (error) {
@@ -468,14 +508,13 @@ try {
 }
 ```
 
-如果 move 函数能够检查我们选择的游戏是否被占用，它会自动返回一个零(我们基本上也不鼓励这样做)。
+如果 `move` 函数能够检查我们选择的游戏是否被占用，它会自动返回一个零（我们基本上也不鼓励这样做）。
 
-## 
-完成我们的玩家代理
+## 完成我们的玩家代理
 
 我们需要对我们的玩家职业做一些改变。目前，它在玩之前不会思考，它只是选择一个可用的随机空间并标记该位置。这是不直观的，也没有传授取胜的策略。我们需要让我们的玩家利用我们传递给它的模型。看看下面的代码。
 
-```py
+```
  //generate random move
    move() {
        const freeIndexes = this.getFreeIndexes();
@@ -487,9 +526,9 @@ try {
 
        const think = this.think();
 
-       const maxOfArrray = think.max()
+       const maxOfArray = think.max()
        const dic = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]]
-       const loc = dic[maxOfArrray]
+       const loc = dic[maxOfArray]
        if (this.env.state[loc[0]][loc[1]] !== '-') {
            ///checks if this agent is trying to play a position thats already played
            throw new Error('Some one home Already')
@@ -508,9 +547,9 @@ try {
        ///flatten array
        const flat = state.flat();
        ///encoding data to enter the neuralNet
-       const opponnet = this.play === 'X' ? 'O' : 'X'
-       const firstHalf = flat.flat().join().replaceAll('-', '0').replaceAll(this.play, 1).replaceAll(opponnet, 0).split(',')
-       const secondHalf = flat.flat().join().replaceAll('-', '0').replaceAll(opponnet, 1).replaceAll(this.play, 0).split(',')
+       const opponent = this.play === 'X' ? 'O' : 'X'
+       const firstHalf = flat.flat().join().replaceAll('-', '0').replaceAll(this.play, 1).replaceAll(opponent, 0).split(',')
+       const secondHalf = flat.flat().join().replaceAll('-', '0').replaceAll(opponent, 1).replaceAll(this.play, 0).split(',')
 
        ///now we have two separate arrays showing us what boxes we occupy on the first half and the opponent boxes on the second half
        const together = firstHalf.concat(secondHalf).map((number) => {
@@ -519,37 +558,37 @@ try {
        // console.log({ player: this.play, together })
 
        // console.log(together)
-       ///pass data to neurral net
-       const prrediction = this.model.predict(together)
+       ///pass data to neural net
+       const prediction = this.model.predict(together)
        // console.log({
-       //     prrediction
+       //     prediction
        // })
-       return prrediction
+       return prediction
    } 
 ```
 
 ### 思考功能
 
-我们的思考功能能够通过获取环境状态并创建单个[1 * 18 ]矩阵来利用我们的模型，我们将该矩阵传递给机器学习模型并生成输出(注意:我们的模型使用 softmax 激活功能；我们选择最大值作为玩家标记的位置)。
+我们的思考功能能够通过获取环境状态并创建单个 `[1 * 18]` 矩阵来利用我们的模型，我们将该矩阵传递给机器学习模型并生成输出（注意：我们的模型使用 `softmax` 激活功能；我们选择最大值作为玩家标记的位置）。
 
 ### 移动功能
 
-运动是从思考功能中得到的。答案被 think 映射到游戏中的一个位置，移动功能可以将玩家的标记放在该位置，从而占据该位置。
+运动是从思考功能中得到的。答案被 `think` 映射到游戏中的一个位置，移动功能可以将玩家的标记放在该位置，从而占据该位置。
 
 ## 运行我们的代码
 
-要运行代码，我们需要做的就是调用 solve 函数，您可以按照下面的代码来完成:
+要运行代码，我们需要做的就是调用 `solve` 函数，您可以按照下面的代码来完成：
 
-```py
+```
 const gnn = new GNN(100)
 gnn.solve()
 ```
 
-我们用 100、200 和 1000 之间的不同群体大小测试了代码库，发现群体大小为 100 时代码训练更有效。它优化得非常快，我们能够获得 84%的最高适应度函数。这并不坏，但这意味着我们最好的模型只赢得了 84%的比赛。
+我们用 100、200 和 1000 之间的不同群体大小测试了代码库，发现群体大小为 100 时代码训练更有效。它优化得非常快，我们能够获得 84% 的最高适应度函数。这并不坏，但这意味着我们最好的模型只赢得了 84% 的比赛。
 
-下面是一个输出示例:
+下面是一个输出示例：
 
-```py
+```
 total games is 400 total loss is 65 total agents in testrun is 96937
 total games is 400 total loss is 206 total agents in testrun is 97422
 total games is 400 total loss is 66 total agents in testrun is 98257
@@ -595,7 +634,6 @@ total games is 400 total loss is 67 total agents in testrun is 126243
 total games is 400 total loss is 66 total agents in testrun is 127078
 total games is 400 total loss is 67 total agents in testrun is 127910
 total games is 400 total loss is 66 total agents in testrun is 128745
-total games is 400 total loss is 400 total agents in testrun is 128745
 total games is 400 total loss is 67 total agents in testrun is 129577
 total games is 400 total loss is 67 total agents in testrun is 130409
 total games is 400 total loss is 65 total agents in testrun is 131246

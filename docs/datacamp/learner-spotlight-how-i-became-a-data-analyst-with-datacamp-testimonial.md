@@ -1,4 +1,5 @@
-# 学员聚焦:我如何成为 DataCamp 的数据分析师[感言]
+
+# 学员聚焦：我如何成为 DataCamp 的数据分析师
 
 > 原文：<https://web.archive.org/web/20221129033105/https://www.datacamp.com/blog/learner-spotlight-how-i-became-a-data-analyst-with-datacamp-testimonial>
 
@@ -28,9 +29,9 @@ Chris Murphy 的职业目标是成为一家财富 100 强公司的数据科学�
 
 #### SQL、Python 和统计学课程
 
-在他在 DataCamp 中学到的技能中，Chris 发现最有用的技能是在 [SQL Server](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/how-to-learn-sql) (递归查询、存储过程、关系数据库等)。)和 [Python](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/how-to-learn-python) 基础、统计、包([熊猫](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/how-to-learn-pandas)、Numpy、Seaborn、Matplotlib、scikit-learn)。
+在他在 DataCamp 中学到的技能中，Chris 发现最有用的技能是在 [SQL Server](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/how-to-learn-sql)（递归查询、存储过程、关系数据库等）和 [Python](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/how-to-learn-python) 基础、统计、包（[熊猫](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/how-to-learn-pandas)、`Numpy`、`Seaborn`、`Matplotlib`、`scikit-learn`）。
 
-> 每天，我都利用特定于案例的 SQL Server join 语句从最新的状态记录中收集特定的数据。我用文本解析功能自动化每日报告。我还非常依赖清理数据操作包(如 pandas)中的数据帧的能力。我处理大量涉及日期时间的数据，因此学习如何用 Python 处理日期至关重要。
+> 每天，我都利用特定于案例的 SQL Server join 语句从最新的状态记录中收集特定的数据。我用文本解析功能自动化每日报告。我还非常依赖清理数据操作包（如 `pandas`）中的数据帧的能力。我处理大量涉及日期时间的数据，因此学习如何用 Python 处理日期至关重要。
 
 #### 技能轨迹
 
@@ -46,4 +47,4 @@ Chris 说，如果你刚刚开始 DataCamp 之旅，一点点就能走很长的�
 
 ## 立即报名！
 
-寻找一个数据爱好者社区来支持您的学习之旅？加入 [DataCamp Slack 社区](https://web.archive.org/web/20221212135913/https://support.datacamp.com/hc/en-us/articles/360001915993-The-DataCamp-Slack-Community-An-Overview)，用[定制的 LinkedIn 封面图片](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/linkedin-covers)告诉世界你是一个数据爱好者，并在 LinkedIn 上与克里斯[联系。](https://web.archive.org/web/20221212135913/https://www.linkedin.com/in/cmurphy1465)
+寻找一个数据爱好者社区来支持您的学习之旅？加入 [DataCamp Slack 社区](https://web.archive.org/web/20221212135913/https://support.datacamp.com/hc/en-us/articles/360001915993-The-DataCamp-Slack-Community-An-Overview)，用[定制的 LinkedIn 封面图片](https://web.archive.org/web/20221212135913/https://www.datacamp.com/community/blog/linkedin-covers)告诉世界你是一个数据爱好者，并在 LinkedIn 上与克里斯[联系](https://web.archive.org/web/20221212135913/https://www.linkedin.com/in/cmurphy1465)。

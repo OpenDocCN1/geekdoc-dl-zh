@@ -1,3 +1,4 @@
+
 # Algolia 在日本开设新办公室
 
 > 原文：<https://www.algolia.com/blog/algolia/announcing-expansion-japan/>

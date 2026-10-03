@@ -1,3 +1,4 @@
+
 # 基于 OpenCV 和深度学习的整体嵌套边缘检测
 
 > 原文：<https://pyimagesearch.com/2019/03/04/holistically-nested-edge-detection-with-opencv-and-deep-learning/>
@@ -10,9 +11,9 @@
 
 当使用 OpenCV 进行边缘检测时，你很可能会使用 [Canny 边缘检测器](https://pyimagesearch.com/2015/04/06/zero-parameter-automatic-canny-edge-detection-with-python-and-opencv/)；然而，**Canny 边缘检测器有几个问题，即:**
 
-1.  设置滞后阈值的下限值和上限值是一个*手动过程*，需要实验和视觉验证。
-2.  适用于一幅图像的滞后阈值可能不适用于另一幅图像(对于在不同光照条件下拍摄的图像来说，*几乎总是如此*)。
-3.  Canny 边缘检测器通常需要多个预处理步骤(即转换为灰度、模糊/平滑等。)以便获得良好的边缘图。
+1. 设置滞后阈值的下限值和上限值是一个*手动过程*，需要实验和视觉验证。
+2. 适用于一幅图像的滞后阈值可能不适用于另一幅图像(对于在不同光照条件下拍摄的图像来说，*几乎总是如此*)。
+3. Canny 边缘检测器通常需要多个预处理步骤(即转换为灰度、模糊/平滑等。)以便获得良好的边缘图。
 
 **整体嵌套边缘检测** (HED)试图通过*端到端深度神经网络*解决 Canny 边缘检测器的局限性。
 
@@ -20,7 +21,7 @@
 
 **要了解关于 OpenCV 整体嵌套边缘检测的更多信息，*请继续阅读！***
 
-### 基于 OpenCV 和深度学习的整体嵌套边缘检测
+## 基于 OpenCV 和深度学习的整体嵌套边缘检测
 
 在本教程中，我们将学习使用 OpenCV 和深度学习的整体嵌套边缘检测(HED)。
 
@@ -54,17 +55,16 @@
 $ tree --dirsfirst
 .
 ├── hed_model
-│   ├── deploy.prototxt
-│   └── hed_pretrained_bsds.caffemodel
+│   ├── deploy.prototxt
+│   └── hed_pretrained_bsds.caffemodel
 ├── images
-│   ├── cat.jpg
-│   ├── guitar.jpg
-│   └── janie.jpg
+│   ├── cat.jpg
+│   ├── guitar.jpg
+│   └── janie.jpg
 ├── detect_edges_image.py
 └── detect_edges_video.py
 
 2 directories, 7 files
-
 ```
 
 我们的 HED 咖啡模型包含在`hed_model/`目录中。
@@ -79,8 +79,8 @@ $ tree --dirsfirst
 
 **我在这里的主要贡献是:**
 
-1.  提供一些额外的文档(在适当的时候)
-2.  最重要的是，**向您展示如何在您自己的项目中使用整体嵌套边缘检测。**
+1. 提供一些额外的文档(在适当的时候)
+2. 最重要的是，**向您展示如何在您自己的项目中使用整体嵌套边缘检测。**
 
 让我们开始吧——打开`detect_edge_image.py`文件并插入以下代码:
 
@@ -97,15 +97,14 @@ ap.add_argument("-d", "--edge-detector", type=str, required=True,
 ap.add_argument("-i", "--image", type=str, required=True,
 	help="path to input image")
 args = vars(ap.parse_args())
-
 ```
 
 我们的进口货物是在**2-4 号线**处理的。我们将使用 [`argparse`来解析命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)。OpenCV 函数和方法通过`cv2`导入来访问。我们的`os`导入将允许我们在任何操作系统下构建文件路径。
 
 该脚本需要两个命令行参数:
 
-*   `--edge-detector`:OpenCV 深度学习边缘检测器的路径。该路径包含两个 Caffe 文件，稍后将用于初始化我们的模型。
-*   `--image`:测试用输入图像的路径。就像我之前说的——我已经在 ***【下载】*** 中提供了一些图片，但是你也应该在你自己的图片上尝试一下这个脚本。
+* `--edge-detector`:OpenCV 深度学习边缘检测器的路径。该路径包含两个 Caffe 文件，稍后将用于初始化我们的模型。
+* `--image`:测试用输入图像的路径。就像我之前说的——我已经在 ***【下载】*** 中提供了一些图片，但是你也应该在你自己的图片上尝试一下这个脚本。
 
 让我们定义一下我们的`CropLayer`类:
 
@@ -118,7 +117,6 @@ class CropLayer(object):
 		self.startY = 0
 		self.endX = 0
 		self.endY = 0
-
 ```
 
 为了利用 OpenCV 的整体嵌套边缘检测模型，我们需要定义一个自定义的层裁剪类——我们将这个类恰当地命名为`CropLayer`。
@@ -145,7 +143,6 @@ class CropLayer(object):
 		# return the shape of the volume (we'll perform the actual
 		# crop during the forward pass
 		return [[batchSize, numChannels, H, W]]
-
 ```
 
 **第 27 行**导出输入体积的形状以及目标形状。
@@ -165,7 +162,6 @@ class CropLayer(object):
 		# use the derived (x, y)-coordinates to perform the crop
 		return [inputs[0][:, :, self.startY:self.endY,
 				self.startX:self.endX]]
-
 ```
 
 **第 43 行和第 44 行**利用了 Python 和 NumPy 方便的列表/数组切片语法。
@@ -183,7 +179,6 @@ net = cv2.dnn.readNetFromCaffe(protoPath, modelPath)
 
 # register our new layer with the model
 cv2.dnn_registerLayer("Crop", CropLayer)
-
 ```
 
 我们的 prototxt 路径和模型路径是使用通过`args["edge_detector"]` ( **第 48-51 行**)可用的`--edge-detector`命令行参数构建的。
@@ -203,7 +198,6 @@ print("[INFO] performing Canny edge detection...")
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 blurred = cv2.GaussianBlur(gray, (5, 5), 0)
 canny = cv2.Canny(blurred, 30, 150)
-
 ```
 
 我们的原始数据`image`被加载，空间尺寸(宽度和高度)在**行 58 和 59** 被提取。
@@ -233,21 +227,20 @@ cv2.imshow("Input", image)
 cv2.imshow("Canny", canny)
 cv2.imshow("HED", hed)
 cv2.waitKey(0)
-
 ```
 
 为了将整体嵌套边缘检测(HED)与 OpenCV 和深度学习一起应用，我们:
 
-*   从我们的图像中构造一个`blob`(**第 70-72 行**)。
-*   将斑点通过 HED 网，获得`hed`输出(**行 77 和 78** )。
-*   将输出调整到我们的原始图像尺寸( **Line 79** )。
-*   将我们的图像像素缩放回范围*【0，255】*，并确保类型为`"uint8"` ( **第 80 行**)。
+* 从我们的图像中构造一个`blob`(**第 70-72 行**)。
+* 将斑点通过 HED 网，获得`hed`输出(**行 77 和 78**)。
+* 将输出调整到我们的原始图像尺寸( **Line 79**)。
+* 将我们的图像像素缩放回范围*【0，255】*，并确保类型为`"uint8"` ( **第 80 行**)。
 
 最后，我们将展示:
 
-1.  原始输入图像
-2.  Canny 边缘检测图像
-3.  我们的整体嵌套边缘检测结果
+1. 原始输入图像
+2. Canny 边缘检测图像
+3. 我们的整体嵌套边缘检测结果
 
 ### 图像和 HED 结果
 
@@ -258,12 +251,11 @@ $ python detect_edges_image.py --edge-detector hed_model --image images/cat.jpg
 [INFO] loading edge detector...
 [INFO] performing Canny edge detection...
 [INFO] performing holistically-nested edge detection...
-
 ```
 
 [![](img/14b236f3ab1fa3150953aa49cd0c5daa.png)](https://pyimagesearch.com/wp-content/uploads/2019/03/holistically_nested_edge_detection_cat.png)
 
-**Figure 2:** Edge detection via the HED approach with OpenCV and deep learning ([input image source](https://www.boredpanda.com/cat-guide-man- mountain-gimmelwald-switzerland/? utm_source=google&utm_medium=organic&utm_cam paign=organic)).
+**Figure 2:** Edge detection via the HED approach with OpenCV and deep learning ([input image source](https://www.boredpanda.com/cat-guide-man-mountain-gimmelwald-switzerland/?utm_source=google&utm_medium=organic&utm_campaign=organic)).
 
 左边的*是我们的输入图像。*
 
@@ -277,49 +269,55 @@ $ python detect_edges_image.py --edge-detector hed_model --image images/cat.jpg
 
 让我们尝试另一个图像:
 
+
+
+# 使用 OpenCV 进行整体嵌套边缘检测（HED）
+
+## 运行图像检测示例
+
+首先，让我们通过命令行运行图像边缘检测脚本：
+
 ```py
 $ python detect_edges_image.py --edge-detector hed_model --image images/guitar.jpg
 [INFO] loading edge detector...
 [INFO] performing Canny edge detection...
 [INFO] performing holistically-nested edge detection...
-
 ```
 
 [![](img/97af3a1a1971ee1d08c1d76a997fdd59.png)](https://pyimagesearch.com/wp-content/uploads/2019/03/holistically_nested_edge_detection_guitar.png)
 
-**Figure 3:** Me playing guitar in my office (*left*). Canny edge detection (*center*). Holistically-Nested Edge Detection (*right*).
+**Figure 3:** 我在办公室弹吉他的照片（*左*）。Canny 边缘检测结果（*中*）。整体嵌套边缘检测结果（*右*）。
 
-在上面的**图 3** 中，我们可以看到一个我弹吉他的例子。使用 Canny 边缘检测器，会有许多由地毯的纹理和图案引起的“噪声”——相反，HED 没有这样的噪声。
+在上面的**图 3** 中，我们可以看到我弹吉他的例子。使用 Canny 边缘检测器，会有许多由地毯纹理和图案引起的“噪声”——相反，HED 没有这样的噪声。
 
-此外，HED 在捕捉我的衬衫、牛仔裤(包括牛仔裤上的洞)和吉他的对象边界方面做得更好。
+此外，HED 在捕捉我的衬衫、牛仔裤（包括牛仔裤上的洞）和吉他的对象边界方面做得更好。
 
-让我们做最后一个例子:
+让我们做最后一个图像示例：
 
 ```py
 $ python detect_edges_image.py --edge-detector hed_model --image images/janie.jpg
 [INFO] loading edge detector...
 [INFO] performing Canny edge detection...
 [INFO] performing holistically-nested edge detection...
-
 ```
 
 [![](img/020704490b84e3536bc99ce32a6f8825.png)](https://pyimagesearch.com/wp-content/uploads/2019/03/holistically_nested_edge_detection_janie.png)
 
-**Figure 4:** My beagle, Janie, undergoes Canny and Holistically-Nested Edge Detection (HED) with OpenCV and deep learning.
+**Figure 4:** 我的比格犬 Janie，使用 OpenCV 和深度学习进行 Canny 和整体嵌套边缘检测（HED）。
 
-这幅图像中有两个物体:(1)珍妮，一只狗，和(2)她身后的椅子。
+这幅图像中有两个物体：（1）Janie，一只狗，和（2）她身后的椅子。
 
-精明的边缘检测器(*中心*)在突出椅子的轮廓方面做得很好，但不能正确地捕捉到狗的对象边界，主要是因为她的外套中的亮/暗和暗/亮过渡。
+Canny 边缘检测器（*中*）在突出椅子的轮廓方面做得很好，但不能正确地捕捉到狗的对象边界，主要是因为她的外套中的亮/暗和暗/亮过渡。
 
-HED ( *右*)更容易捕捉到简妮的整个轮廓。
+HED（*右*）更容易捕捉到 Janie 的整个轮廓。
 
-### 视频中整体嵌套的边缘检测
+## 视频中整体嵌套的边缘检测
 
 我们已经用 OpenCV 对图像应用了整体嵌套边缘检测——对视频也可以这样做吗？
 
 让我们找出答案。
 
-打开`detect_edges_video.py`文件并插入以下代码:
+打开`detect_edges_video.py`文件并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -337,21 +335,20 @@ ap.add_argument("-d", "--edge-detector", type=str, required=True,
 ap.add_argument("-i", "--input", type=str,
 	help="path to optional input video (webcam will be used otherwise)")
 args = vars(ap.parse_args())
-
 ```
 
-我们的视频脚本需要三个额外的导入:
+我们的视频脚本需要三个额外的导入：
 
-*   `VideoStream`:从网络摄像头、视频文件或其他输入源读取帧。
-*   `imutils`:我在 [GitHub](https://github.com/jrosebr1/imutils) 和 [PyPi](https://pypi.org/project/imutils/) 上提供的便利功能包。我们正在使用我的`resize`函数。
-*   `time`:该模块允许我们发出睡眠命令，以允许我们的视频流建立并“预热”。
+* `VideoStream`：从网络摄像头、视频文件或其他输入源读取帧。
+* `imutils`：我在 [GitHub](https://github.com/jrosebr1/imutils) 和 [PyPi](https://pypi.org/project/imutils/) 上提供的便利功能包。我们正在使用我的`resize`函数。
+* `time`：该模块允许我们发出睡眠命令，以允许我们的视频流建立并“预热”。
 
-第 10-15 行上的两个命令行参数非常相似:
+第 10-15 行上的两个命令行参数非常相似：
 
-*   `--edge-detector`:OpenCV 的 HED 边缘检测器之路。
-*   `--input`:输入视频文件的*可选*路径。如果没有提供路径，将使用网络摄像头。
+* `--edge-detector`：OpenCV 的 HED 边缘检测器之路。
+* `--input`：输入视频文件的*可选*路径。如果没有提供路径，将使用网络摄像头。
 
-我们的`CropLayer`类与我们之前定义的相同:
+我们的`CropLayer`类与我们之前定义的相同：
 
 ```py
 class CropLayer(object):
@@ -385,10 +382,9 @@ class CropLayer(object):
 		# use the derived (x, y)-coordinates to perform the crop
 		return [inputs[0][:, :, self.startY:self.endY,
 				self.startX:self.endX]]
-
 ```
 
-在定义了我们的*相同的* `CropLayer`类之后，我们将继续初始化我们的视频流和 HED 模型:
+在定义了我们的*相同的*`CropLayer`类之后，我们将继续初始化我们的视频流和 HED 模型：
 
 ```py
 # initialize a boolean used to indicate if either a webcam or input
@@ -416,12 +412,11 @@ net = cv2.dnn.readNetFromCaffe(protoPath, modelPath)
 
 # register our new layer with the model
 cv2.dnn_registerLayer("Crop", CropLayer)
-
 ```
 
-无论我们选择使用我们的`webcam`还是一个视频文件，脚本都将动态地为这两者工作(**第 51-62 行**)。
+无论我们选择使用我们的`webcam`还是一个视频文件，脚本都将动态地为这两者工作（**第 51-62 行**）。
 
-我们的 HED 模型被加载，`CropLayer`被注册在**行 65-73** 。
+我们的 HED 模型被加载，`CropLayer`被注册在**第 65-73 行**。
 
 让我们循环获取帧并应用边缘检测！
 
@@ -441,14 +436,13 @@ while True:
 	# resize the frame and grab its dimensions
 	frame = imutils.resize(frame, width=500)
 	(H, W) = frame.shape[:2]
-
 ```
 
-我们开始在第 76-80 行的**帧上循环。如果我们到达一个视频文件的结尾(当一帧是`None`时就会发生)，我们将从循环中断开(**第 84 行和第 85 行**)。**
+我们开始在第 76-80 行的**帧上循环**。如果我们到达一个视频文件的结尾（当一帧是`None`时就会发生），我们将从循环中断开（**第 84 行和第 85 行**）。
 
 第 88 行和第 89 行调整我们的框架大小，使其宽度为 500 像素。然后，我们在调整大小后获取框架的尺寸。
 
-现在，让我们像在之前的脚本中一样处理帧*和*:
+现在，让我们像在之前的脚本中一样处理帧*和*：
 
 ```py
 	# convert the frame to grayscale, blur it, and perform Canny
@@ -467,12 +461,11 @@ while True:
 	hed = net.forward()
 	hed = cv2.resize(hed[0, 0], (W, H))
 	hed = (255 * hed).astype("uint8")
-
 ```
 
-在输入帧上计算坎尼边缘检测(**行 93-95** )和 HED 边缘检测(**行 100-106** )。
+在输入帧上计算 Canny 边缘检测（**第 93-95 行**）和 HED 边缘检测（**第 100-106 行**）。
 
-从那里，我们将显示边缘检测结果:
+从那里，我们将显示边缘检测结果：
 
 ```py
 	# show the output edge detection results for Canny and
@@ -496,14 +489,13 @@ else:
 
 # close any open windows
 cv2.destroyAllWindows()
-
 ```
 
-我们的三个输出帧显示在**行 110-112** : (1)原始的、调整大小的帧，(Canny 边缘检测结果，以及(3)HED 结果。
+我们的三个输出帧显示在**第 110-112 行**：（1）原始的、调整大小的帧，（2）Canny 边缘检测结果，以及（3）HED 结果。
 
-按键通过**线 113** 捕获。如果按下`"q"`，我们将中断循环并清理(**第 116-128 行**)。
+按键通过**第 113 行**捕获。如果按下`"q"`，我们将中断循环并清理（**第 116-128 行**）。
 
-### 视频和 HED 结果
+## 视频和 HED 结果
 
 那么，如何使用 OpenCV 实时执行整体嵌套边缘检测呢？
 
@@ -511,13 +503,12 @@ cv2.destroyAllWindows()
 
 请务必使用这篇博文的 ***【下载】*** 部分下载源代码和 HED 模型。
 
-从那里，打开一个终端并执行以下命令:
+从那里，打开一个终端并执行以下命令：
 
 ```py
 $ python detect_edges_video.py --edge-detector hed_model
 [INFO] starting video stream...
 [INFO] loading edge detector...
-
 ```
 
 ![](img/80a95a38c259e508aab5e134f1f19e10.png)
@@ -528,13 +519,13 @@ $ python detect_edges_video.py --edge-detector hed_model
 
 在性能方面，我在收集上面的演示时使用的是我的 3Ghz 英特尔至强 W 处理器。我们使用 HED 模型在 CPU 上获得了接近实时的性能。
 
-要获得真正的实时性能，您需要利用 GPU 但是，请记住，OpenCV 的“dnn”模块的 GPU 支持特别有限(具体来说，目前不支持 NVIDIA GPUs)。
+要获得真正的实时性能，您需要利用 GPU。但是，请记住，OpenCV 的`dnn`模块的 GPU 支持特别有限（具体来说，目前不支持 NVIDIA GPUs）。
 
 与此同时，如果您需要实时性能，您可以考虑使用 Caffe + Python 绑定。
 
 ## 摘要
 
-在本教程中，您学习了如何使用 OpenCV 和深度学习来执行整体嵌套边缘检测(HED)。
+在本教程中，您学习了如何使用 OpenCV 和深度学习来执行整体嵌套边缘检测（HED）。
 
 与 Canny 边缘检测器不同，Canny 边缘检测器需要预处理步骤、手动调整参数，并且通常在使用不同照明条件捕获的图像上表现不佳，整体嵌套边缘检测寻求创建一个*端到端*深度学习边缘检测器。
 

@@ -1,8 +1,9 @@
+
 # 用 TF-IDF 创建词云
 
 > 原文：<https://pub.towardsai.net/natural-language-processing-c12b0d525f99?source=collection_archive---------0----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 一种通过更强大的功能来改进经典单词云的方法
 
@@ -22,12 +23,12 @@
 
 **目录:**
 
-1.  **导入库和数据集**
-2.  **标准字云**
-3.  **基于词频的词云**
-4.  **字云与 TF-IDF**
+1. 导入库和数据集
+2. 标准字云
+3. 基于词频的词云
+4. 字云与 TF-IDF
 
-# 1.导入库和数据集
+## 1. 导入库和数据集
 
 用 Python 生成单词云，需要的模块有 word cloud、matplotlib 和 pandas。如果您的 Jupiter 笔记本中没有安装 word cloud，您只需添加这行代码:
 
@@ -52,7 +53,7 @@ df['reviews.text']
 
 ![](img/bd7487c8334e365f9424dc39aa2c50c5.png)
 
-# 2.标准单词云
+## 2. 标准单词云
 
 为了创建单词 Cloud，我们现在只回顾一家酒店:
 
@@ -154,7 +155,7 @@ plt.show()
 
 瞧啊。现在，我们有了一个沙发形状的字云！它肯定比正方形更清晰。
 
-# **3。**基于词频的词云
+## 3. 基于词频的词云
 
 在展示基于词云的词频之前，有一个必经的步骤:文本预处理。我们需要删除不必要的单词，如标点符号、空格和停用词。我们也可以将单词规范化，将单词转换成它的基本形式。例如，open 转换为单词 open。
 
@@ -172,7 +173,7 @@ lem_words = [lemmatiser.lemmatize(w, pos='v') for w in words]
 words_counter = Counter(lem_words)
 ```
 
-我们将单词列表转换成一个计数器对象，其中键是单词，值是相应的频率。我们可以使用`generate_from_frequencies`方法获得基于词频的词云，而不是使用`generatethe` 方法。而且，输入是上一节得到的计数对象。
+我们将单词列表转换成一个计数器对象，其中键是单词，值是相应的频率。我们可以使用`generate_from_frequencies`方法获得基于词频的词云，而不是使用`generate`方法。而且，输入是上一节得到的计数对象。
 
 ```
 wordcloud = WordCloud(width = 3000, height = 2000,background_color='white')
@@ -189,7 +190,7 @@ plt.show()
 
 发现的单词 cloud 与之前获得的单词 cloud 没有太大不同，因为概念是相同的。我们仍然有非常大的单词“酒店”、“房间”、“住宿”、“员工”、“干净”、“棒极了”，而剩下的单词较小。使用 TF-IDF 看看单词 cloud 如何变化会很有趣。
 
-# 5.使用 TF-IDF 的词云
+## 4. 使用 TF-IDF 的词云
 
 我们重复清洁的部分，因为每一个酒店的审查应该被视为一个文件。所以，我们不能像以前一样合并所有的文本。
 
@@ -251,11 +252,11 @@ plt.show()
 *   在基于词频的词云中，“拿”、“一”、“使”这些词没有任何意义，在词云中被替换为来自 thanking、comfort、bed 的 TF-IDF，这些词似乎更适合上下文。
 *   即使两种表征之间有很多共同的词，维度也是变化的。例如，在第一个单词 cloud 中，“Stay”非常大，而在 TF-IDF 中，这个单词变得更小。相反，如果我们看“酒店”这个词，它在第二种情况下变得更大。
 
-# 最终想法:
+## 最终想法
 
 我希望这篇教程能帮助你对单词云表示有一个很好的了解，以及如何使用 TF-IDF 来改进它。代码在 [Github](https://github.com/eugeniaring/Medium-Articles/blob/main/NLP/hotel-cloud.ipynb) 上。感谢阅读。祝您愉快！
 
-# 参考资料:
+## 参考资料
 
 [1] [Wordcloud 文档](https://amueller.github.io/word_cloud/generated/wordcloud.WordCloud.html)
 

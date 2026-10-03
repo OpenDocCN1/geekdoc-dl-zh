@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:44
-
--->
 
 # Gnome 上的多显示器 xmobar 放置：ezyang 的博客
 
@@ -12,9 +6,9 @@ date: 2024-07-01 18:17:44
 
 ## Gnome 上的多显示器 xmobar 放置
 
-本文描述了如何在多显示器设置中更改 xmobar 出现的监视器。对我来说，这一直是一个烦恼，因为在切换到多显示器后，xmobar 可能会显示在正确的监视器上，但如果之后重新启动 XMonad，它会迁移到我的另一个监视器，让我非常恼火。请注意，监视器不同于 X 屏幕，可以使用 `-x` 命令行直接从 xmobar 配置。
+本文描述了如何在多显示器设置中更改 `xmobar` 出现的监视器。对我来说，这一直是一个烦恼，因为在切换到多显示器后，`xmobar` 可能会显示在正确的监视器上，但如果之后重新启动 XMonad，它会迁移到我的另一个监视器，让我非常恼火。请注意，监视器不同于 X 屏幕，可以使用 `-x` 命令行直接从 `xmobar` 配置。
 
-如何让 xmobar 选择使用哪个屏幕？它会选择“主要”监视器，默认情况下是您的 `xrandr` 列表中的第一个条目：
+如何让 `xmobar` 选择使用哪个屏幕？它会选择“主要”监视器，默认情况下是您的 `xrandr` 列表中的第一个条目：
 
 ```
 Screen 0: minimum 320 x 200, current 2464 x 900, maximum 8192 x 8192
@@ -32,7 +26,6 @@ LVDS1 connected 1024x768+0+0 (normal left inverted right x axis y axis) 245mm x 
    1024x768       60.0*+
    800x600        60.3     56.2
    640x480        59.9
-
 ```
 
 我们可以使用 `xrandr --output $MONITOR --primary` 命令切换主要监视器。但这种更改不是持久的；您每次添加新监视器时都需要运行此命令。
@@ -73,9 +66,9 @@ LVDS1 connected 1024x768+0+0 (normal left inverted right x axis y axis) 245mm x 
       </output>
   </configuration>
 </monitors>
-
 ```
 
 因此，我们只需在适当的监视器上将 `primary` 调整为 `yes`。
 
 特别感谢 David Benjamin 和 Evan Broder 告诉我如何做到这一点。
+

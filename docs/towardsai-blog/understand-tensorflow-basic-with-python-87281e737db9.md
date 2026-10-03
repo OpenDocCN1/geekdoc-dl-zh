@@ -1,3 +1,5 @@
+
+
 # 使用 Python 了解 TensorFlow Basic
 
 > 原文：<https://pub.towardsai.net/understand-tensorflow-basic-with-python-87281e737db9?source=collection_archive---------4----------------------->
@@ -10,7 +12,7 @@
 
 照片由[马库斯·斯皮斯克](https://unsplash.com/@markusspiske?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 拍摄
 
-为什么大家都想学习深度学习中的 TensorFlow，当我们深入到机器学习项目中时，我们使用“sklearn”库，当我们谈到深度神经网络时，TensorFlow 就进入了画面。Anaconda 发行版对于预装库包的数据科学和机器学习来说是完美的，但是我们必须显式地安装 TensorFlow，因为它没有包含在 anaconda 发行版中。要下载 TensorFlow，请在 anaconda 提示符下编写以下命令，然后按 enter 键。
+为什么大家都想学习深度学习中的 TensorFlow，当我们深入到机器学习项目中时，我们使用`sklearn`库，当我们谈到深度神经网络时，TensorFlow 就进入了画面。Anaconda 发行版对于预装库包的数据科学和机器学习来说是完美的，但是我们必须显式地安装 TensorFlow，因为它没有包含在 anaconda 发行版中。要下载 TensorFlow，请在 anaconda 提示符下编写以下命令，然后按 enter 键。
 
 ```
 #command to install TensorFlow
@@ -49,7 +51,7 @@ TensorFlow 是许多应用程序中深度计算过程的库，广泛用于深度
 
 *   张量:它是矩阵或向量的组合。
 
-sklearn 和 TensorFlow 都用于机器学习。我们知道谷歌有很好的算法和软件包用于机器，因为他们的大脑团队。他们正在进行机器学习项目，需要开发更快更好的编程方法，因此他们开发了 TensorFlow 供内部使用。2015 年，谷歌将 TensorFlow 作为开源软件发布。现在这个包用于神经网络，卷积神经网络等。TensorFlow 不仅使用 CPU 进行计算，还使用 GPU 和 TPU 来获得更快的速度和可靠性。Sklearn 库也可以做所有的机器学习算法，但是有一些限制。
+`sklearn`和 TensorFlow 都用于机器学习。我们知道谷歌有很好的算法和软件包用于机器，因为他们的大脑团队。他们正在进行机器学习项目，需要开发更快更好的编程方法，因此他们开发了 TensorFlow 供内部使用。2015 年，谷歌将 TensorFlow 作为开源软件发布。现在这个包用于神经网络，卷积神经网络等。TensorFlow 不仅使用 CPU 进行计算，还使用 GPU 和 TPU 来获得更快的速度和可靠性。`Sklearn`库也可以做所有的机器学习算法，但是有一些限制。
 
 TensorFlow 用于带有数据流图的计算过程。张量的工作流程如下所示，是我在实践中了解到的。
 
@@ -62,13 +64,13 @@ import numpy as np
 
 > ***生成数据***
 
-通常我们处理 CSV、excel 和其他文件。但是 TensorFlow 在 tensors 中使用文件格式。为此，我们将数据保存在(。npz)文件格式。可能是 NumPy 文件类型。在这个过程中，我们以张量格式保存输入和目标值。
+通常我们处理 CSV、excel 和其他文件。但是 TensorFlow 在 tensors 中使用文件格式。为此，我们将数据保存在(`.npz`)文件格式。可能是 NumPy 文件类型。在这个过程中，我们以张量格式保存输入和目标值。
 
 ```
 np.savez('file_name, arrays)
 ```
 
-这里数组是输入和输出值。File_name 是我们以张量文件格式保存的文件的名称。执行代码后，文件保存在。“npz”文件格式。
+这里数组是输入和输出值。`File_name`是我们以张量文件格式保存的文件的名称。执行代码后，文件保存在。`npz`文件格式。
 
 > ***张量流对象***
 
@@ -83,17 +85,17 @@ input = tf.placeholder(tf.float32,[none, input_size])
 target = tf.placeholder(tf.float32,[none, output_size])
 ```
 
-这些输入和目标是我们保存为'的值。“npz”文件格式。Float32 用于传输 32 位数据。
+这些输入和目标是我们保存为'的值。`npz`文件格式。`Float32`用于传输 32 位数据。
 
 **2。** ***变量:*** 用于插入权重和偏差值。变量能够保存值，而迭代和占位符则不能。现在，我们必须用权重乘法来求解图层的方程
 
-y = wx + b
+`y = wx + b`
 
 ```
 y1 = tf.matmul(input, weight) + bais
 ```
 
-matmul 用于将括号中的两个值相乘，作为张量中的点积。
+`matmul`用于将括号中的两个值相乘，作为张量中的点积。
 
 > ***目标函数***
 
@@ -130,7 +132,7 @@ sess.run(initializer)
 
 > ***训练数据加载***
 
-用于训练的数据来自保存的文件，我们将其保存为。npz '文件格式为张量。
+用于训练的数据来自保存的文件，我们将其保存为。`npz`文件格式为张量。
 
 ```
 np.load(file)
@@ -153,3 +155,4 @@ TensorFlow 是一个非常好的处理深度神经网络的软件包。使用 Te
 2. [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
 
 3. [MySQL:零到英雄](https://medium.com/towards-artificial-intelligence/mysql-zero-to-hero-with-syntax-of-all-topics-92e700762c7b?source=friends_link&sk=35a3f8dc1cf1ebd1c4d5008a5d12d6a3)
+

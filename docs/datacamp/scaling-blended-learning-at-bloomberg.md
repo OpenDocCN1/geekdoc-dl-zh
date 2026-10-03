@@ -1,3 +1,4 @@
+
 # 在彭博扩展混合学习
 
 > 原文：<https://web.archive.org/web/20221129034451/https://www.datacamp.com/blog/scaling-blended-learning-at-bloomberg>

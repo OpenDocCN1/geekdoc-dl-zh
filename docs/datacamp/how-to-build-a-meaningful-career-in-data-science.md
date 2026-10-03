@@ -1,3 +1,4 @@
+
 # 如何在数据科学领域建立有意义的职业生涯
 
 > 原文：<https://web.archive.org/web/20230101103339/https://www.datacamp.com/blog/how-to-build-a-meaningful-career-in-data-science>
@@ -14,7 +15,7 @@
 
 我们很荣幸与 DataCamp 合作，帮助我们不同经验水平的合作者利用互联网上最好的课程，按照他们自己的进度学习。
 
-### 来自创伤后应激障碍(PTSD)挑战的三个鼓舞人心的故事
+## 来自创伤后应激障碍(PTSD)挑战的三个鼓舞人心的故事
 
 Albert、Kulsoom 和 Anam 都获得了两个月免费参加所有 DataCamp 课程的机会，这是因为他们出色的表现和社区精神。在我们的 [PTSD 人工智能挑战赛](https://web.archive.org/web/20220518135621/https://omdena.com/projects)中，他们与 32 名人工智能爱好者合作了两个月，构建了一个智能聊天机器人，帮助在低资源环境中面临可怕情况的个人诊断 PTSD，例如在战争和难民区。他们都使用了 DataCamp 的课程来提高他们的个人技能，从而真正改变世界。
 

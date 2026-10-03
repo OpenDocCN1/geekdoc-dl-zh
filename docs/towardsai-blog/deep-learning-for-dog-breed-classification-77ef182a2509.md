@@ -1,3 +1,4 @@
+
 # 用于狗品种分类的深度学习
 
 > 原文：<https://pub.towardsai.net/deep-learning-for-dog-breed-classification-77ef182a2509?source=collection_archive---------1----------------------->
@@ -23,9 +24,13 @@
 # 环境和工具
 
 *   [scikit-learn](https://scikit-learn.org/stable/)
+
 *   [Keras](https://keras.io/)
+
 *   [数字价格](https://www.numpy.org/)
+
 *   [熊猫](https://pandas.pydata.org/)
+
 *   [matplotlib](https://matplotlib.org/)
 
 # 数据
@@ -95,7 +100,9 @@ encoder = LabelBinarizer()y = encoder.fit_transform(np.array(y))
 我们正在使用来自*sk learn . model _ selection*的[*train _ test _ split*](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjNl_SCxq_rAhXkzIUKHUdoA1kQFjAAegQIAxAB&url=http%3A%2F%2Fscikit-learn.org%2Fstable%2Fmodules%2Fgenerated%2Fsklearn.model_selection.train_test_split.html&usg=AOvVaw0VvM_hdQkS03aadJz9AKKA)依赖项。
 
 > `*train_test_split*`是 **Sklearn 模型选择**中的一个函数，用于将数据组分成**两个子集**:训练数据和测试数据。有了这个函数，就不需要手动划分数据集了。
+
 > 
+
 > 默认情况下，sk learn**train _ test _ split**会对这两个子集进行随机分区。但是，您也可以为操作指定随机状态。
 
 ```
@@ -227,14 +234,14 @@ medium.com](https://medium.com/swlh/a-guide-to-generative-adversarial-networks-g
 
 ### 自动编码器和风格转移小指南。
 
-medium.com](https://medium.com/analytics-vidhya/lets-discuss-encoders-and-style-transfer-c0494aca6090) 
+
 
 # 联系人
 
-如果你想了解我最新的文章和项目[，请关注我的媒体](/@D3nii)。以下是我的一些联系人详细信息:
+如果你想了解我最新的文章和项目，请关注我的[媒体](/@D3nii)。以下是我的一些联系人详细信息：
 
-*   [领英](https://www.linkedin.com/in/d3ni/)
-*   [GitHub](https://github.com/D3nii?tab=repositories)
-*   [推特](https://twitter.com/danyal0_o)
+- [领英](https://www.linkedin.com/in/d3ni/)
+- [GitHub](https://github.com/D3nii?tab=repositories)
+- [推特](https://twitter.com/danyal0_o)
 
 > 快乐学习。:)

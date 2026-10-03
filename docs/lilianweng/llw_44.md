@@ -1,10 +1,11 @@
+
 # 使用 RNN 预测股票价格：第 2 部分
 
 > 原文：[`lilianweng.github.io/posts/2017-07-22-stock-rnn-part-2/`](https://lilianweng.github.io/posts/2017-07-22-stock-rnn-part-2/)
 
 在第 2 部分教程中，我想继续讨论股价预测的主题，并赋予我在[第 1 部分](https://lilianweng.github.io/posts/2017-07-08-stock-rnn-part-1/)中构建的递归神经网络具有响应多只股票的能力。为了区分与不同价格序列相关的模式，我使用股票符号嵌入向量作为输入的一部分。
 
-* * *
+---
 
 # 数据集
 
@@ -28,9 +29,9 @@ try:  f = urllib2.urlopen(symbol_url) with open("GOOG.csv", 'w') as fin: print >
 
 该模型预计会学习不同股票的价格序列。由于不同的基础模式，我想明确告诉模型它正在处理哪只股票。[嵌入](https://en.wikipedia.org/wiki/Embedding)比独热编码更受青睐，因为：
 
-1.  鉴于训练集包括$N$只股票，独热编码将引入$N$（或$N-1$）个额外的稀疏特征维度。一旦每个股票符号被映射到长度为$k$的更小的嵌入向量，$k \ll N$，我们最终得到一个更压缩的表示和更小的数据集来处理。
+1. 鉴于训练集包括$N$只股票，独热编码将引入$N$（或$N-1$）个额外的稀疏特征维度。一旦每个股票符号被映射到长度为$k$的更小的嵌入向量，$k \ll N$，我们最终得到一个更压缩的表示和更小的数据集来处理。
 
-1.  由于嵌入向量是要学习的变量。相似的股票可能与相似的嵌入相关联，并有助于彼此的预测，比如“GOOG”和“GOOGL”，您将在图 5 中看到。
+2. 由于嵌入向量是要学习的变量。相似的股票可能与相似的嵌入相关联，并有助于彼此的预测，比如“GOOG”和“GOOGL”，您将在图 5 中看到。
 
 在递归神经网络中，在时间步$t$，输入向量包含第$i$只股票的`input_size`（标记为$w$）个每日价格值，$(p_{i, tw}, p_{i, tw+1}, \dots, p_{i, (t+1)w-1})$。股票符号被唯一映射到长度为`embedding_size`的向量（标记为$k$），$(e_{i,0}, e_{i,1}, \dots, e_{i,k})$。如图 1 所示，价格向量与嵌入向量连接，然后输入 LSTM 单元。
 
@@ -42,9 +43,9 @@ try:  f = urllib2.urlopen(symbol_url) with open("GOOG.csv", 'w') as fin: print >
 
 `RNNConfig`中添加了两个新的配置设置：
 
-+   `embedding_size`控制每个嵌入向量的大小；
++ `embedding_size`控制每个嵌入向量的大小；
 
-+   `stock_count`指的是数据集中唯一股票的数量。
++ `stock_count`指的是数据集中唯一股票的数量。
 
 它们共同定义了嵌入矩阵的大小，模型需要学习`embedding_size` $\times$ `stock_count`个额外变量，与[第 1 部分](https://lilianweng.github.io/posts/2017-07-08-stock-rnn-part-1/)的模型相比。
 
@@ -173,26 +174,32 @@ init_epoch = 5
 
 一种常见的可视化嵌入空间中聚类的技术是[t-SNE](https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding)（[Maaten 和 Hinton, 2008](http://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf)），在 Tensorboard 中得到很好的支持。t-SNE，即“t-分布随机邻域嵌入”，是随机邻域嵌入的一种变体（[Hinton 和 Roweis, 2002](http://www.cs.toronto.edu/~fritz/absps/sne.pdf)），但具有修改后的成本函数，更容易优化。
 
-1.  与 SNE 类似，t-SNE 首先将数据点之间的高维欧氏距离转换为表示相似性的条件概率。
+1. 与 SNE 类似，t-SNE 首先将数据点之间的高维欧氏距离转换为表示相似性的条件概率。
 
-1.  t-SNE 在低维空间中定义了与数据点类似的概率分布，并最小化了两个分布之间的[Kullback–Leibler 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence)，以便确定地图上点的位置。
+2. t-SNE 在低维空间中定义了与数据点类似的概率分布，并最小化了两个分布之间的[Kullback–Leibler 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence)，以便确定地图上点的位置。
 
 查看[此文章](http://distill.pub/2016/misread-tsne/)了解如何调整 t-SNE 可视化中的参数，困惑度和学习率（epsilon）。
 
 ![](img/f298f014ca41e996197be3e90d4a830d.png)
 
-图 4. 使用 t-SNE 可视化股票嵌入。每个标签根据股票行业部门进行着色。我们有 5 个聚类。有趣的是，GOOG、GOOGL 和 FB 属于同一聚类，而 AMZN 和 AAPL 属于另一个聚类。
 
-在嵌入空间中，我们可以通过检查它们的嵌入向量之间的相似性来衡量两只股票之间的相似性。例如，在学习的嵌入中，GOOG 与 GOOGL 最相似（见图 5）。
+
+# 图 4. 使用 t-SNE 可视化股票嵌入
+
+每个标签根据股票行业部门进行着色。我们有 5 个聚类。有趣的是，`GOOG`、`GOOGL` 和 `FB` 属于同一聚类，而 `AMZN` 和 `AAPL` 属于另一个聚类。
+
+在嵌入空间中，我们可以通过检查它们的嵌入向量之间的相似性来衡量两只股票之间的相似性。例如，在学习的嵌入中，`GOOG` 与 `GOOGL` 最相似（见图 5）。
 
 ![](img/f127e90bca6123cf8ce90291c38559ba.png)
 
-图 5. 在嵌入可视化图中点击“GOOG”，并用从深到浅的颜色突出显示前 20 个相似的邻居，随着相似性的降低颜色逐渐变浅。
+# 图 5. 在嵌入可视化图中点击“GOOG”
+
+并用从深到浅的颜色突出显示前 20 个相似的邻居，随着相似性的降低颜色逐渐变浅。
 
 ## 已知问题
 
-+   随着训练的进行，预测值会减少并趋于平缓。这就是为什么我在图 3 中将绝对值乘以一个常数，以便更清晰地看到趋势，因为我更关心预测的涨跌方向是否正确。然而，预测值减少的问题肯定有原因。可能不是使用简单的均方误差作为损失，我们可以采用另一种形式的损失函数，在预测方向错误时进行更多的惩罚。
++ 随着训练的进行，预测值会减少并趋于平缓。这就是为什么我在图 3 中将绝对值乘以一个常数，以便更清晰地看到趋势，因为我更关心预测的涨跌方向是否正确。然而，预测值减少的问题肯定有原因。可能不是使用简单的均方误差作为损失，我们可以采用另一种形式的损失函数，在预测方向错误时进行更多的惩罚。
 
-+   损失函数一开始下降得很快，但偶尔会出现数值爆炸（突然出现峰值然后立即回落）。我怀疑这也与损失函数的形式有关。一个更新和更智能的损失函数可能能够解决这个问题。
++ 损失函数一开始下降得很快，但偶尔会出现数值爆炸（突然出现峰值然后立即回落）。我怀疑这也与损失函数的形式有关。一个更新和更智能的损失函数可能能够解决这个问题。
 
 本教程中的完整代码可在[github.com/lilianweng/stock-rnn](https://github.com/lilianweng/stock-rnn)找到。

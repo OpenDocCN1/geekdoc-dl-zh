@@ -1,3 +1,4 @@
+
 # 用数据营的捐赠改变世界各地的生活
 
 > 原文：<https://web.archive.org/web/20230101103227/https://www.datacamp.com/blog/changing-lives-around-the-world-with-datacamp-donates>

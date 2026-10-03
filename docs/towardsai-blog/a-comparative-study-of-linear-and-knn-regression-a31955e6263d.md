@@ -1,3 +1,4 @@
+
 # 线性回归和 KNN 回归的比较研究
 
 > 原文：<https://pub.towardsai.net/a-comparative-study-of-linear-and-knn-regression-a31955e6263d?source=collection_archive---------1----------------------->
@@ -24,71 +25,113 @@ Benjamin O. Tayo 的图片
 
 # 三。线性和 K 近邻回归的 Sklearn 实现
 
-我们将使用 sklearn 进行建模。对于 KNN 回归，我们对参数 ***n_neighbors*** 的不同值进行了几次计算。我们发现 R2 分数相当稳定，不会随着 n_neighbors 的增加而波动太大。我们发现 n_neighbors = 3 比其他值略高，因此我们采用 n_neighbors = 3 进行计算。
+我们将使用 `sklearn` 进行建模。对于 KNN 回归，我们对参数 `n_neighbors` 的不同值进行了几次计算。我们发现 `R2` 分数相当稳定，不会随着 `n_neighbors` 的增加而波动太大。我们发现 `n_neighbors = 3` 比其他值略高，因此我们采用 `n_neighbors = 3` 进行计算。
 
 **III A .导入必要的库**
 
 ```
-import numpy as npimport pandas as pdimport matplotlib.pyplot as pltfrom sklearn.metrics import r2_scorefrom sklearn.model_selection import cross_val_scorefrom sklearn.model_selection import train_test_splitfrom sklearn.preprocessing import StandardScaler
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.metrics import r2_score
+from sklearn.model_selection import cross_val_score
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
-from sklearn.linear_model import LinearRegressionfrom sklearn.neighbors import KNeighborsRegressorfrom sklearn.pipeline import Pipelinepipe_lr = Pipeline([('scl', StandardScaler()),
-                    ('slr', LinearRegression())])knn_lr = KNeighborsRegressor(n_neighbors = 3)
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.pipeline import Pipeline
+
+pipe_lr = Pipeline([('scl', StandardScaler()),
+                    ('slr', LinearRegression())])
+
+knn_lr = KNeighborsRegressor(n_neighbors = 3)
 ```
 
 ## 读取数据集并选择预测值和目标变量
 
 ```
-df=pd.read_csv("cruise_ship_info.csv")cols_selected = ['Tonnage', 'passengers', 'length', 'cabins','crew']X = df[cols_selected].iloc[:,0:4].values  
+df = pd.read_csv("cruise_ship_info.csv")
+cols_selected = ['Tonnage', 'passengers', 'length', 'cabins', 'crew']
+X = df[cols_selected].iloc[:,0:4].values  
 
-y = df[cols_selected]['crew'] sc_y = StandardScaler()train_score_lr = []train_score_knn =  []
+y = df[cols_selected]['crew'] 
+sc_y = StandardScaler()
+train_score_lr = []
+train_score_knn =  []
 ```
 
 ## 三. c .模型建立和评估
 
 ```
-n = 15for i in range(n): X_train, X_test, y_train, y_test = train_test_split( X, y,  
-                                      test_size=0.3, random_state=i) y_train_std = sc_y.fit_transform(y_train[:, 
-                                      np.newaxis]).flatten() train_score_lr = np.append(train_score_lr, 
+n = 15
+for i in range(n):
+    X_train, X_test, y_train, y_test = train_test_split( X, y,  
+                                      test_size=0.3, random_state=i)
+    y_train_std = sc_y.fit_transform(y_train[:, 
+                                      np.newaxis]).flatten()
+    train_score_lr = np.append(train_score_lr, 
                                np.mean(cross_val_score(pipe_lr, 
                                X_train, y_train_std, 
-                               scoring ='r2' , cv = 10))) train_score_knn = np.append(train_score_knn, 
+                               scoring ='r2' , cv = 10)))
+    train_score_knn = np.append(train_score_knn, 
                                 np.mean(cross_val_score(knn_lr, 
                                 X_train, y_train_std, 
-                                scoring ='r2' , cv = 10)))train_mean_lr = np.mean(train_score_lr)train_std_lr = np.std(train_score_lr)train_mean_knn = np.mean(train_score_knn)train_std_knn = np.std(train_score_knn)print('R2 train for lr: %.3f +/- %.3f' %
-                             (train_mean_lr,train_std_lr))print('R2 train for knn_lr: %.3f +/- %.3f' % 
+                                scoring ='r2' , cv = 10)))
+
+train_mean_lr = np.mean(train_score_lr)
+train_std_lr = np.std(train_score_lr)
+train_mean_knn = np.mean(train_score_knn)
+train_std_knn = np.std(train_score_knn)
+
+print('R2 train for lr: %.3f +/- %.3f' %
+                             (train_mean_lr,train_std_lr))
+print('R2 train for knn_lr: %.3f +/- %.3f' % 
                              (train_mean_knn,train_std_knn))
 ```
 
 这段代码的输出是:
 
 ```
-R2 train for lr: 0.914 +/- 0.013R2 train for knn_lr: 0.843 +/- 0.033
+R2 train for lr: 0.914 +/- 0.013
+R2 train for knn_lr: 0.843 +/- 0.033
 ```
 
-我们清楚地看到，线性回归的总体 R2 分数优于 KNN 回归。
+我们清楚地看到，线性回归的总体 `R2` 分数优于 KNN 回归。
 
 ## III D .不同随机状态下平均交叉验证 R2 评分变化的可视化
 
 ```
-plt.figure(figsize=(15,11))plt.plot(range(n),train_score_lr,color='blue', linestyle='dashed', 
+plt.figure(figsize=(15,11))
+plt.plot(range(n),train_score_lr,color='blue', linestyle='dashed', 
          marker='o',markerfacecolor='blue', markersize=10, 
-         label='linear regression')plt.fill_between(range(n),
+         label='linear regression')
+plt.fill_between(range(n),
                  train_score_lr + train_std_lr,
                  train_score_lr - train_std_lr,
-                 alpha=0.15, color='blue')plt.plot(range(n),train_score_knn,color='green', linestyle='dashed', 
+                 alpha=0.15, color='blue')
+plt.plot(range(n),train_score_knn,color='green', linestyle='dashed', 
          marker='s',markerfacecolor='green', markersize=10, 
-         label = 'Kneighbors regression')plt.fill_between(range(n),
+         label = 'Kneighbors regression')
+plt.fill_between(range(n),
                  train_score_knn + train_std_knn,
                  train_score_knn - train_std_knn,
-                 alpha=0.15, color='green')plt.grid()plt.ylim(0.7,1)plt.title ('Mean cross-validation R2 score vs. random state 
-            parameter', size = 14)plt.xlabel('Random state parameter', size = 14)plt.ylabel('Mean cross-validation R2 score', size = 14)plt.legend()plt.show()
+                 alpha=0.15, color='green')
+plt.grid()
+plt.ylim(0.7,1)
+plt.title ('Mean cross-validation R2 score vs. random state 
+            parameter', size = 14)
+plt.xlabel('Random state parameter', size = 14)
+plt.ylabel('Mean cross-validation R2 score', size = 14)
+plt.legend()
+plt.show()
 ```
 
 ![](img/3630a8ec9ff3f70f3ec609a33c44674c.png)
 
 图片由 [Vivek Chaudhary](https://medium.com/u/27ca1e213060?source=post_page-----a31955e6263d--------------------------------) 和 [Benjamin Obi Tayo 博士](https://medium.com/u/3a025d440e6b?source=post_page-----a31955e6263d--------------------------------)拍摄
 
-该图显示了作为随机状态参数的函数绘制的平均交叉验证 R2 评分。浅蓝色和浅绿色阴影区域显示了计算的 R2 分数的 68%置信区间。我们看到，平均而言，线性回归的 R2 得分高于 KNN 回归，且方差较小。
+该图显示了作为随机状态参数的函数绘制的平均交叉验证 `R2` 评分。浅蓝色和浅绿色阴影区域显示了计算的 `R2` 分数的 68%置信区间。我们看到，平均而言，线性回归的 `R2` 得分高于 KNN 回归，且方差较小。
 
 # 四。总结和结论
 
@@ -99,7 +142,9 @@ plt.figure(figsize=(15,11))plt.plot(range(n),train_score_lr,color='blue', linest
 # 参考
 
 1.  [使用协方差矩阵图进行特征选择和降维](https://medium.com/towards-artificial-intelligence/feature-selection-and-dimensionality-reduction-using-covariance-matrix-plot-b4c7498abd07)。
+
 2.  拉什卡、塞巴斯蒂安和瓦希德·米尔贾利利**。** *Python 机器学习，第二版*。帕克特出版社，2017 年。
+
 3.  Benjamin O. Tayo，*预测船只船员规模的机器学习模型*，[https://github . com/bot 13956/ML _ Model _ for _ Predicting _ Ships _ Crew _ Size](https://github.com/bot13956/ML_Model_for_Predicting_Ships_Crew_Size)。
 
 由[向艾](https://towardsai.net/)发布

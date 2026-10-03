@@ -1,3 +1,4 @@
+
 # 使用机器学习在 0.05 秒内破解验证码
 
 > 原文：<https://pub.towardsai.net/breaking-captcha-using-machine-learning-in-0-05-seconds-9feefb997694?source=collection_archive---------0----------------------->
@@ -63,20 +64,35 @@ Adrian 的解决方案与来自 Lancaster、northwestern 和 Peking 的研究科
 # 推荐文章
 
 一、[机器学习和数据科学最佳数据集](https://towardsai.net/p/machine-learning/best-datasets-for-machine-learning-and-data-science-d80e9f030279)
+
 二。[艾薪资冲天](http://towardsai.net/ai-salaries)三世
+
 。[什么是机器学习？](https://towardsai.net/p/machine-learning/what-is-machine-learning-ml-b58162f97ec7)
+
 四世。[2020 年最佳机器学习硕士项目](https://towardsai.net/ml-masters)
+
 五、[2020 年最佳机器学习博士项目](https://towardsai.net/ml-phd)
+
 六、[最佳机器学习博客](https://towardsai.net/p/machine-learning/best-machine-learning-blogs-6730ea2df3bd)
+
 七。[关键机器学习定义](https://towardsai.net/p/machine-learning/key-machine-learning-ml-definitions-43e837ec6add)
+
 八。[用机器学习在 0.05 秒内破解验证码](https://towardsai.net/ml-captcha)
+
 九。[机器学习 vs. AI 及其重要区别](https://towardsai.net/p/machine-learning/machine-learning-vs-ai-important-differences-between-them/robiriondo/3432/)
+
 十.[确保成功开创机器学习事业(ML)](https://towardsai.net/p/machine-learning/moocs-vs-academia-ensuring-success-starting-in-a-machine-learning-ml-career-304b2e42315e)
+
 XI。[机器学习算法初学者](https://towardsai.net/p/machine-learning/machine-learning-algorithms-for-beginners-with-python-code-examples-ml-19c6afd60daa)
+
 十二。[神经网络从零开始详细用 Python 代码和数学](https://towardsai.net/neural-networks-with-python)
+
 XIII。[用 Python 构建神经网络](https://towardsai.net/p/machine-learning/building-neural-networks-with-python-code-and-math-in-detail-ii-bbe8accbf3d1)
+
 XIV。[神经网络的主要类型](https://towardsai.net/p/machine-learning/main-types-of-neural-networks-and-its-applications-tutorial-734480d7ec8e)
+
 十五。[用 Python 编写的蒙特卡洛模拟教程](https://towardsai.net/p/machine-learning/monte-carlo-simulation-an-in-depth-tutorial-with-python-bcf6eb7856c8)
+
 XVI。[Python 自然语言处理教程](https://towardsai.net/p/nlp/natural-language-processing-nlp-with-python-tutorial-for-beginners-1f54e610a1a0)
 
 ## 参考资料:

@@ -1,4 +1,6 @@
-# 验证码 v/s 机器:激烈的竞争？
+
+
+# 验证码 v/s 机器：激烈的竞争？
 
 > 原文：<https://pub.towardsai.net/captchas-vs-machines-a-bitter-rivalry-4faf86e993b7?source=collection_archive---------2----------------------->
 
@@ -100,9 +102,9 @@ Luis Von Ahn 开发了 CAPTCHA，给计算机一个随机的文本图像和它�
 
 ![](img/bbf3da024ee758316ad5a6e5058c5103.png)
 
-代码可以在:[使用 ML 解决验证码](https://github.com/dakshtrehan/Solving-CAPTCHA-using-ML)找到
+代码可以在：[使用 ML 解决验证码](https://github.com/dakshtrehan/Solving-CAPTCHA-using-ML)找到
 
-**如果你喜欢这篇文章，请考虑订阅我的简讯:** [**达克什·特雷汉每周简讯**](https://mailchi.mp/b535943b5fff/daksh-trehan-weekly-newsletter) **。**
+**如果你喜欢这篇文章，请考虑订阅我的简讯：** [**达克什·特雷汉每周简讯**](https://mailchi.mp/b535943b5fff/daksh-trehan-weekly-newsletter) **。**
 
 # 结论
 
@@ -110,28 +112,37 @@ Luis Von Ahn 开发了 CAPTCHA，给计算机一个随机的文本图像和它�
 
 这项工作是作为一个学术/有趣的项目，并不打算用于有害/恶意的目的。
 
-# 参考资料:
+# 参考资料：
 
 [1] [用于读取验证码的 OCR 模型。](https://keras.io/examples/vision/captcha_ocr/)
 
-在网上找我:**[**www.dakshtrehan.com**](http://www.dakshtrehan.com)**
+在网上找我：** [**www.dakshtrehan.com**](http://www.dakshtrehan.com)**
 
-**在领英关注我:[**www.linkedin.com/in/dakshtrehan**](http://www.linkedin.com/in/dakshtrehan)**
+**在领英关注我：** [**www.linkedin.com/in/dakshtrehan**](http://www.linkedin.com/in/dakshtrehan)**
 
-**阅读我的科技博客:[【www.dakshtrehan.medium.com】T21](http://www.dakshtrehan.medium.com)**
+**阅读我的科技博客：** [**www.dakshtrehan.medium.com**](http://www.dakshtrehan.medium.com)**
 
-**在 Instagram 跟我连线:[**www.instagram.com/_daksh_trehan_**](http://www.instagram.com/_daksh_trehan_)**
+**在 Instagram 跟我连线：** [**www.instagram.com/_daksh_trehan_**](http://www.instagram.com/_daksh_trehan_)**
 
-# **想了解更多？**
+# 想了解更多？
 
 **[YouTube 是如何利用 AI 推荐视频的？](/how-is-youtube-using-ai-to-recommend-videos-38a142c2d06d)
+
 [利用深度学习检测新冠肺炎](https://towardsdatascience.com/detecting-covid-19-using-deep-learning-262956b6f981)
-[逃不掉的 AI 算法:抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+
+[逃不掉的 AI 算法：抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+
 [GPT-3 向一个 5 岁的孩子解释。](/gpt-3-explained-to-a-5-year-old-1f3cb9fa030b)
-[Tinder+AI:一场完美的牵线搭桥？](https://medium.com/towards-artificial-intelligence/tinder-ai-a-perfect-matchmaking-b0a7b916e271)
+
+[Tinder+AI：一场完美的牵线搭桥？](https://medium.com/towards-artificial-intelligence/tinder-ai-a-perfect-matchmaking-b0a7b916e271)
+
 [一个内部人士的使用机器学习卡通化指南](https://medium.com/towards-artificial-intelligence/an-insiders-guide-to-cartoonization-using-machine-learning-ce3648adfe8)
+
 [谷歌是如何做出“哼哼来搜索？”](/how-google-made-hum-to-search-865f224b70d0)
+
 [一行神奇的代码执行 EDA！](/one-line-magical-code-to-perform-eda-f83a731fbc35)
+
 [给我 5 分钟，我给你深度假！](/give-me-5-minutes-ill-give-you-a-deepfake-ce83a645b0f9)**
 
 > ***欢呼***
+

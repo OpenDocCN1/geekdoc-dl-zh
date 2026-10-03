@@ -1,7 +1,5 @@
 
-
 # YOLO v8 开发入门指南：从 YOLO v8 基础用法到 Python 应用实现
-
 
 ## 引言
 
@@ -14,7 +12,6 @@
 ![](img/527da0a1d869095819c703160cfdec4a_1_0.png)
 
 将 YOLOv8 应用于免费素材
-
 
 ## 第 1 章：概述
 
@@ -34,11 +31,16 @@ YOLO（You Only Look Once）是一种基于深度学习的算法，专为检测�
 
 #### YOLO 的特点
 
-- 速度与精度的平衡
+- **速度与精度的平衡**
+
   YOLO 以极高的速度运行，使其能够实时进行目标检测。持续改进以在不牺牲速度的情况下实现高精度。
-- 集成框架
+
+- **集成框架**
+
   传统的目标检测系统通过多个步骤检测目标，先识别目标的候选区域，然后对每个区域应用分类器。YOLO 通过在单个网络中执行此过程，简化并加速了这一流程。
-- 泛化能力
+
+- **泛化能力**
+
   YOLO 对背景错误具有鲁棒性，并且具有泛化能力，这意味着无论目标在图像中如何呈现，它都能进行检测。这得益于其同时执行目标检测和分类的集成方法。
 
 #### YOLO 的工作原理
@@ -86,21 +88,26 @@ YOLOv8 的许可证是“GNU Affero 通用公共许可证 v3.0”。它允许免
 #### 开发环境
 
 操作系统：Windows 或 Mac
+
 编辑器：任何你选择的文本编辑器（如 Sakura Editor、Visual Studio Code、CotEditor 等）
+
 其他：网络摄像头（PC 内置或外接摄像头均可）
 
 #### 工具
 
 - Python（版本 3.7 或更高）
-- ultralytics
+- `ultralytics`
 
 #### 环境设置
 
 如果尚未安装 Python（版本 3.7 或更高），你需要进行安装。
+
 （如果已安装，可以跳过此步骤。）
+
 （其他要求将在实现步骤中说明。）
 
 - Python
+
   从 [Python 官方网站](https://www.python.org/downloads/) 的“Downloads”部分下载并安装该模块。
 
 ### 2.2 实现工作流程
@@ -128,30 +135,33 @@ YOLOv8 的许可证是“GNU Affero 通用公共许可证 v3.0”。它允许免
 
 我们将设置一个 Python 虚拟环境。
 
-这次，我们将使用 Python 3.5 及更高版本自带的“venv”命令。如果你更喜欢其他环境，如“Anaconda”，请相应调整说明。
+这次，我们将使用 Python 3.5 及更高版本自带的`venv`命令。如果你更喜欢其他环境，如`Anaconda`，请相应调整说明。
 
 #### 对于 Windows 用户：
 
 (1) 在任意位置创建一个用于开发的空文件夹。
-（作者在桌面上创建了一个名为“yolo_study”的文件夹。）
+
+（作者在桌面上创建了一个名为`yolo_study`的文件夹。）
+
 （这将被称为“项目文件夹”。）
 
 (2) 打开命令提示符。
 
 (3) 使用以下命令移动到步骤 (1) 中创建的项目文件夹。
+
 （方括号 [ ] 仅用于说明，执行命令时不需要。）
 
 ```
 cd [在 (1) 中创建的项目文件夹的目录]
 ```
 
-(4) 使用以下命令创建一个名为“env”的虚拟环境。
+(4) 使用以下命令创建一个名为`env`的虚拟环境。
 
 ```
 python -m venv env
 ```
 
-将创建一个“env”文件夹。
+将创建一个`env`文件夹。
 
 (5) 使用以下命令激活虚拟环境。
 
@@ -165,11 +175,11 @@ python -m venv env
 pip install ultralytics
 ```
 
-“Ultralytics”是一个包含 YOLO 的 Python 库。
+`Ultralytics`是一个包含 YOLO 的 Python 库。
 
-安装完成后，“yolo”命令将可用。
+安装完成后，`yolo`命令将可用。
 
-尝试运行“yolo”命令，看看是否有效。
+尝试运行`yolo`命令，看看是否有效。
 
 ```
 yolo
@@ -189,36 +199,41 @@ Where   TASK (optional) is one of ('detect', 'segment', 'classify', 'pose')
 
 ## 第3-1章：环境设置
 
-> 320' 覆盖默认值。
-所有参数请参阅 https://docs.ultralytics.com/usage/cfg 或使用 'yolo cfg'
+> `320'` 覆盖默认值。
+
+所有参数请参阅 https://docs.ultralytics.com/usage/cfg 或使用`yolo cfg`
+
 ~ 已省略 ~
 
 如果出现错误，可能是安装不正确。请检查错误信息，如有安装问题请重新安装。
 
 *请保持命令提示符打开，因为我们将继续使用它。如果已关闭，请使用步骤(5)中的命令重新激活虚拟环境。
 
-### 对于 Mac：
+#### 对于 Mac：
 
 (1) 在任意位置创建一个空文件夹用于开发。
-（作者在桌面上创建了一个名为 "yolo_study" 的文件夹。）
-（这将被称为 "项目文件夹"。）
+
+（作者在桌面上创建了一个名为`yolo_study`的文件夹。）
+
+（这将被称为“项目文件夹”。）
 
 (2) 打开终端。
 
 (3) 使用以下命令移动到步骤(1)中创建的项目文件夹。
+
 （方括号 [ ] 仅用于说明，执行命令时不需要。）
 
 ```
 cd [在(1)中创建的项目文件夹的目录]
 ```
 
-(4) 使用以下命令创建一个名为 "env" 的虚拟环境。
+(4) 使用以下命令创建一个名为`env`的虚拟环境。
 
 ```
 python -m venv env
 ```
 
-将创建一个 "env" 文件夹。
+将创建一个`env`文件夹。
 
 (5) 使用以下命令激活虚拟环境。
 
@@ -232,11 +247,11 @@ source env/bin/activate
 pip install ultralytics
 ```
 
-"Ultralytics" 是一个包含 YOLO 的 Python 库。
+`Ultralytics`是一个包含 YOLO 的 Python 库。
 
-安装完成后，"yolo" 命令将变得可用。
+安装完成后，`yolo`命令将变得可用。
 
-尝试运行 "yolo" 命令以查看是否正常工作。
+尝试运行`yolo`命令以查看是否正常工作。
 
 ```
 yolo
@@ -260,9 +275,9 @@ yolo TASK MODE ARGS
 
 *请保持终端打开，因为我们将继续使用它。如果已关闭，请使用步骤(5)中的命令重新激活虚拟环境。
 
-### （补充）什么是 "pip" 命令？
+### （补充）什么是`pip`命令？
 
-"pip" 是 Python 的包管理系统，用于从 Python 包索引 (PyPI) 安装、卸载和管理包。pip 默认包含在 Python 3.4 及更高版本中。使用 pip，开发者可以轻松找到并安装世界各地人们创建的 Python 库和工具，从而简化项目依赖的管理。
+`pip`是 Python 的包管理系统，用于从 Python 包索引 (PyPI) 安装、卸载和管理包。`pip`默认包含在 Python 3.4 及更高版本中。使用`pip`，开发者可以轻松找到并安装世界各地人们创建的 Python 库和工具，从而简化项目依赖的管理。
 
 #### 基本命令
 
@@ -294,7 +309,7 @@ pip show <package>
 pip install --upgrade pip
 ```
 
-将 pip 本身升级到最新版本。
+将`pip`本身升级到最新版本。
 
 本章到此结束。
 
@@ -307,12 +322,14 @@ pip install --upgrade pip
 本讲解基于以下官方文档：
 
 （参考）
+
 [ultralytics - GitHub](https://github.com/ultralytics/ultralytics)
+
 [YOLOv8 文档](https://docs.ultralytics.com/)
 
 在本章中，我们将学习如何执行 YOLOv8。
 
-运行 YOLOv8 有两种方式：通过命令行界面 (CLI) 和使用 Python。CLI 方法涉及直接使用 "yolo" 命令，而 Python 方法涉及通过 Python 程序执行 YOLO。
+运行 YOLOv8 有两种方式：通过命令行界面 (CLI) 和使用 Python。CLI 方法涉及直接使用`yolo`命令，而 Python 方法涉及通过 Python 程序执行 YOLO。
 
 让我们尝试以两种格式执行一个简单的对象检测。
 
@@ -324,15 +341,15 @@ yolo predict model=yolov8n.pt source='https://ultralytics.com/images/bus.jpg'
 
 *我们将在第3-5章解释每个参数。
 
-第一次运行可能需要一些时间，因为需要下载模型等。执行完成后，原始文件 "bus.jpg" 将直接保存在项目文件夹下，预测结果将保存在 "runs/detect/predict/bus.jpg" 中，如下所示。
+第一次运行可能需要一些时间，因为需要下载模型等。执行完成后，原始文件`bus.jpg`将直接保存在项目文件夹下，预测结果将保存在`runs/detect/predict/bus.jpg`中，如下所示。
 
 ![](img/527da0a1d869095819c703160cfdec4a_26_0.png)
 
 接下来，让我们也尝试一下 Python 格式。
 
-在项目文件夹下创建一个名为 "yolo_test.py" 的文件。
+在项目文件夹下创建一个名为`yolo_test.py`的文件。
 
-+   - yolo_test.py
+- `yolo_test.py`
 
 ```
 from ultralytics import YOLO
@@ -344,13 +361,13 @@ model = YOLO("yolov8n.pt")
 results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
 ```
 
-从命令提示符（终端）执行 "yolo_test.py"。
+从命令提示符（终端）执行`yolo_test.py`。
 
 ```
 python yolo_test.py
 ```
 
-与通过 CLI 获得的预测结果类似的结果将保存在 "runs/detect/predict2/bus.jpg" 中（"predict2" 中的 "2" 随每次运行而增加）。
+与通过 CLI 获得的预测结果类似的结果将保存在`runs/detect/predict2/bus.jpg`中（`predict2`中的`2`随每次运行而增加）。
 
 ![](img/527da0a1d869095819c703160cfdec4a_28_0.png)
 
@@ -360,7 +377,7 @@ CLI 模式允许方便地执行，而 Python 模式可以集成到 Python 程序
 
 CLI 和 Python 模式都可以使用类似的参数，因此使用任一方法可以利用的 YOLOv8 功能没有差异。
 
-但是，在操作使用 YOLOv8 执行结果的程序时，Python 模式（允许通过 "results =" 直接接收结果）被认为更可取。（在 CLI 模式下，结果输出到标准输出，与 Python 模式相比提供的信息较少。）
+但是，在操作使用 YOLOv8 执行结果的程序时，Python 模式（允许通过`results =`直接接收结果）被认为更可取。（在 CLI 模式下，结果输出到标准输出，与 Python 模式相比提供的信息较少。）
 
 假设要集成到应用程序中，本书将从这里开始重点讲解特定于 Python 模式的内容。
 
@@ -383,7 +400,7 @@ YOLOv8 有六种可用的执行模式。
 
 请注意，本章中的示例代码仅供参考，最好只有有空闲时间的人尝试运行它们。
 
-### 1 . 训练模式 (Train Mode)
+### 1. 训练模式 (Train Mode)
 
 此模式用于使用自定义数据训练 YOLOv8。
 
@@ -401,11 +418,11 @@ model = YOLO('yolov8n.pt')
 model.train(data='coco128.yaml', epochs=100, imgsz=640)
 ```
 
-### 2 . 验证模式 (Val Mode)
+### 2. 验证模式 (Val Mode)
 
 此模式用于在训练后验证 YOLOv8 模型。
 
-例如，要验证 "yolov8n.pt" 模型，您将使用如下所示的 Python 程序。（注意：此命令也可能需要相当长的时间，具体取决于您的机器规格。）
+例如，要验证`yolov8n.pt`模型，您将使用如下所示的 Python 程序。（注意：此命令也可能需要相当长的时间，具体取决于您的机器规格。）
 
 ```
 from ultralytics import YOLO
@@ -417,7 +434,7 @@ model = YOLO('yolov8n.pt')
 metrics = model.val()
 ```
 
-### 3 . 预测模式 (Predict Mode)
+### 3. 预测模式 (Predict Mode)
 
 这本质上是 YOLO 的主要功能，您输入图像或视频并使用 YOLOv8 模型执行对象检测。详细信息将在“第3-5步”中解释。
 
@@ -433,17 +450,19 @@ model = YOLO("yolov8n.pt")
 results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=True)
 ```
 
-顺便说一下，"model.predict" 中的 ".predict" 可以省略。但是，为了清晰起见，本书将不会省略 ".predict"。
+顺便说一下，`model.predict`中的`.predict`可以省略。但是，为了清晰起见，本书将不会省略`.predict`。
 
 ### 4. 导出模式
 
 此模式将 YOLOv8 模型转换为其他格式。
 
-YOLOv8 模型以 ".pt" 文件格式提供，该格式由 PyTorch 库使用。虽然在 Python 中使用它没有问题，但将其转换为更通用的格式（如 ".onnx"）可以更轻松地在其他编程语言或环境中使用。
+YOLOv8 模型以`.pt`文件格式提供，该格式由 PyTorch 库使用。虽然在 Python 中使用它没有问题，但将其转换为更通用的格式（如`.onnx`）可以更轻松地在其他编程语言或环境中使用。
 
-例如，要将 "yolov8n.pt" 文件转换为 ".onnx" 格式，您需要使用以下 Python 程序：
+例如，要将`yolov8n.pt`文件转换为`.onnx`格式，您需要使用以下 Python 程序：
 
-```
+
+
+```python
 from ultralytics import YOLO
 
 #### 加载模型
@@ -461,7 +480,7 @@ model.export(format='onnx')
 
 例如，要将其应用于 "Ultralytics" 的 YouTube 视频，您需要使用以下 Python 程序：
 
-```
+```python
 from ultralytics import YOLO
 
 #### 加载模型
@@ -479,19 +498,23 @@ results = model.track(source="https://youtu.be/Zgi9g1ksQHc", show=True)
 
 如果出现指示 "lap" 未安装的错误，请在命令提示符（终端）中输入并执行以下命令以安装 "lap"：
 
-```
+```bash
 pip install lap
 ```
 
 如果上述命令导致错误，请从 PyPI 下载 "lap" 并安装。
 
 - 下载和安装 "lap" 的步骤：
+
   1. 打开从 PyPI [下载 lap 文件](https://pypi.org/project/lap/) 的页面。
+
   2. 点击下载 "lap-0.4.0.tar.gz"。
+
   3. 将 "lap-0.4.0.tar.gz" 移动到项目文件夹下的 "env" 文件夹。
+
   4. 在命令提示符（终端）中输入并执行以下命令以安装 "lap"：
 
-```
+```bash
 python -m pip install ./env/lap-0.4.0.tar.gz
 ```
 
@@ -501,7 +524,7 @@ python -m pip install ./env/lap-0.4.0.tar.gz
 
 例如，要在 CPU 上验证 "yolov8n.pt" 模型，您需要使用以下 Python 程序。（注意：根据您的机器规格，此命令也可能需要相当长的时间。）
 
-```
+```python
 from ultralytics.yolo.utils.benchmarks import benchmark
 
 #### 基准测试
@@ -527,7 +550,7 @@ YOLOv8 提供四种主要类型的模型。
 
 请注意，如果您想运行任何示例程序，您应该修改 "yolo_test.py" 文件并在命令提示符（终端）中执行以下命令：
 
-```
+```bash
 python yolo_test.py
 ```
 
@@ -539,7 +562,7 @@ python yolo_test.py
 
 - yolo_test.py
 
-```
+```python
 from ultralytics import YOLO
 
 #### 加载模型
@@ -559,7 +582,7 @@ results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=Tr
 
 - yolo_test.py
 
-```
+```python
 from ultralytics import YOLO
 
 #### 加载模型
@@ -581,7 +604,7 @@ results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=Tr
 
 - yolo_test.py
 
-```
+```python
 from ultralytics import YOLO
 
 #### 加载模型
@@ -603,7 +626,7 @@ results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=Tr
 
 - yolo_test.py
 
-```
+```python
 from ultralytics import YOLO
 
 #### 加载模型
@@ -691,7 +714,9 @@ results = model.predict(source=0, show=True)
 ```
 
 ※ "source=0" 中的 "0" 可能因环境而异，因此如果 "0" 不起作用，请尝试将数字更改为 "1"、"2" 等，以检查网络摄像头是否工作。
+
 ※ 如果出现询问摄像头权限的对话框，请授予权限。
+
 ※ 在 "source=0" 中可以省略 "source="，但为了清晰起见，本书将不会省略 "source="。
 
 ![](img/527da0a1d869095819c703160cfdec4a_53_0.png)
@@ -806,7 +831,15 @@ results = model.predict(source="https://ultralytics.com/images/bus.jpg", save=Tr
 
 现在，让我们实际运行并检查。目前，让我们转储 "Results.boxes" 中的所有内容。
 
-- yolo_test.py
+
+
+# YOLOv8 开发入门
+
+## 第1章：使用YOLOv8进行预测
+
+### 1.1 执行预测
+
+在`yolo_test.py`文件中，编写以下代码：
 
 ```python
 from ultralytics import YOLO
@@ -874,21 +907,23 @@ xyxyn: tensor([[2.1340e-02, 2.1351e-01, 9.8953e-01, 7.1149e-01],
        [0.0000e+00, 5.1019e-01, 8.2846e-02, 8.0920e-01]])
 ```
 
-"cls: tensor([ 5., 0., 0., 0., 11., 0.])" 对应于前面提到的 COCO 数据集中的 "# Classes"，其中 "5" 是 "bus"，"0" 是 "person"，"11" 是 "stop sign"。
+`cls: tensor([ 5., 0., 0., 0., 11., 0.])` 对应于前面提到的 COCO 数据集中的 "# Classes"，其中 `5` 是 `bus`，`0` 是 `person`，`11` 是 `stop sign`。
 
-"conf: tensor([0.8705, 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])" 表示每个检测的置信度分数。
+`conf: tensor([0.8705, 0.8690, 0.8536, 0.8193, 0.3461, 0.3013])` 表示每个检测的置信度分数。
 
 输出了其他信息，例如坐标。
 
 因此，我们可以看到 YOLOv8 的预测结果可以全面获取。
 
-当将预测结果集成到应用程序中时，例如，可以创建诸如“当使用 'cls' 检测到公交车时执行 xx”或“当根据 'xyxy' 坐标在左上角检测到目标时执行 yy”之类的流程。它似乎非常通用。
+当将预测结果集成到应用程序中时，例如，可以创建诸如“当使用 `cls` 检测到公交车时执行 xx”或“当根据 `xyxy` 坐标在左上角检测到目标时执行 yy”之类的流程。它似乎非常通用。
 
 ## 第3-6章：使用YOLOv8实现应用程序
 
 在本章中，我们将实现一个利用YOLOv8预测结果的简单Python应用程序。这里，我们将创建一个当YOLOv8检测到“杯子”时显示消息的应用。由于我们希望修改摄像头图像，我们将使用OpenCV（一个开源图像处理库）进行实时图像处理。（OpenCV 4.5及更高版本的许可证是Apache License 2.0。）现在，让我们开始吧。
 
-(1) 如果尚未安装OpenCV，请安装它。（通常随“ultralytics”一起安装。）
+### 步骤1：安装OpenCV
+
+(1) 如果尚未安装OpenCV，请安装它。（通常随`ultralytics`一起安装。）
 
 - 要检查安装情况，请在命令提示符（终端）中执行以下命令：
 
@@ -896,7 +931,7 @@ xyxyn: tensor([[2.1340e-02, 2.1351e-01, 9.8953e-01, 7.1149e-01],
 pip list
 ```
 
-→ 如果列出了“opencv-python”，则表示已安装。
+→ 如果列出了`opencv-python`，则表示已安装。
 
 - 如果未安装，请执行以下命令进行安装：
 
@@ -904,11 +939,15 @@ pip list
 pip install opencv-python
 ```
 
-(2) 在项目文件夹下添加一个空的“yolo_app.py”文件。
+### 步骤2：创建项目文件
 
-(3) 创建一个使用OpenCV操作网络摄像头的过程。在“yolo_app.py”文件中写入以下内容：
+(2) 在项目文件夹下添加一个空的`yolo_app.py`文件。
 
-- yolo_app.py（新建）
+### 步骤3：使用OpenCV操作网络摄像头
+
+(3) 创建一个使用OpenCV操作网络摄像头的过程。在`yolo_app.py`文件中写入以下内容：
+
+- `yolo_app.py`（新建）
 
 ```python
 import cv2
@@ -934,7 +973,9 @@ cap.release()
 cv2.destroyAllWindows()
 ```
 
-“cap = cv2.VideoCapture(0)” - “0”可能因环境而异，因此如果“0”不起作用，请尝试将数字更改为“1”、“2”等，以检查网络摄像头是否工作。
+`cap = cv2.VideoCapture(0)` - `0`可能因环境而异，因此如果`0`不起作用，请尝试将数字更改为`1`、`2`等，以检查网络摄像头是否工作。
+
+### 步骤4：执行测试
 
 (4) 尝试执行它。
 
@@ -946,13 +987,15 @@ python yolo_app.py
 
 如果显示了网络摄像头图像，则表示成功。
 
-按“q”键停止。
+按`q`键停止。
+
+### 步骤5：集成YOLOv8进行目标检测
 
 (5) 修改它以使用YOLOv8检测对象。
 
-按如下方式更改“yolo_app.py”。（更改处标有“ ★★ 已添加 ★★ ”和“ ★★ 已更改 ★★ ”。）
+按如下方式更改`yolo_app.py`。（更改处标有“ ★★ 已添加 ★★ ”和“ ★★ 已更改 ★★ ”。）
 
-- yolo_app.py（已修改）
+- `yolo_app.py`（已修改）
 
 ```python
 import cv2
@@ -985,11 +1028,13 @@ cap.release()
 cv2.destroyAllWindows()
 ```
 
-“results = model.predict(source=frame, show=True)” - 这里，使用OpenCV获取的摄像头捕获被传递给YOLOv8。
+`results = model.predict(source=frame, show=True)` - 这里，使用OpenCV获取的摄像头捕获被传递给YOLOv8。
+
+### 步骤6：再次执行测试
 
 (6) 再次尝试执行。
 
-确保“cap = cv2.VideoCapture(0)”已根据您的环境正确修改，然后在命令提示符（终端）中输入以下内容并执行：
+确保`cap = cv2.VideoCapture(0)`已根据您的环境正确修改，然后在命令提示符（终端）中输入以下内容并执行：
 
 ```
 python yolo_app.py
@@ -1001,11 +1046,13 @@ python yolo_app.py
 
 使用网络摄像头进行实时目标检测的图像
 
+### 步骤7：添加显示消息功能
+
 (7) 添加一个在摄像头图像中显示消息的过程。
 
-按如下方式修改“yolo_app.py”。（更改处标有“ ★★ 已添加 ★★ ”。）
+按如下方式修改`yolo_app.py`。（更改处标有“ ★★ 已添加 ★★ ”。）
 
-- yolo_app.py（已修改）
+- `yolo_app.py`（已修改）
 
 ```python
 import cv2
@@ -1044,21 +1091,23 @@ cap.release()
 cv2.destroyAllWindows()
 ```
 
-消息“Please give me a cup.”将显示在摄像头图像的左上角。“cv2.putText(frame, message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)” - 参数含义如下：
+消息`Please give me a cup.`将显示在摄像头图像的左上角。`cv2.putText(frame, message, (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 0), 3)` - 参数含义如下：
 
-- (50, 50)：显示的位置坐标
-- cv2.FONT_HERSHEY_SIMPLEX：字体
-- 2：字体大小
-- (0, 255, 0)：字体颜色
-- 3：字体粗细
+- `(50, 50)`：显示的位置坐标
+- `cv2.FONT_HERSHEY_SIMPLEX`：字体
+- `2`：字体大小
+- `(0, 255, 0)`：字体颜色
+- `3`：字体粗细
 
 如果由于您的环境导致文本溢出等问题，请调整上述值。
 
+### 步骤8：添加检测到杯子时的响应
+
 (8) 添加一个当检测到“杯子”时显示新消息的过程。
 
-按如下方式修改“yolo_app.py”。（更改处标有“ ★★ 已添加 ★★ ”。）
+按如下方式修改`yolo_app.py`。（更改处标有“ ★★ 已添加 ★★ ”。）
 
-- yolo_app.py（已修改）
+- `yolo_app.py`（已修改）
 
 ```python
 import cv2
@@ -1117,9 +1166,11 @@ cap.release()
 cv2.destroyAllWindows()
 ```
 
-当检测到“杯子”时，“cup_flg”被设置为“True”，并显示消息“Thank you!”。很简单。
+当检测到“杯子”时，`cup_flg`被设置为`True`，并显示消息`Thank you!`。很简单。
 
-“CUP_ID”设置为“41”，因为在COCO数据集中“杯子”是“41”。
+`CUP_ID`设置为`41`，因为在COCO数据集中“杯子”是`41`。
+
+### 步骤9：最终执行
 
 (9) 完成了。让我们执行它。
 
@@ -1129,7 +1180,7 @@ cv2.destroyAllWindows()
 python yolo_app.py
 ```
 
-尝试将杯子举到网络摄像头前。如果检测到杯子时显示消息“Thank you!”（屏幕左上角的红色文本），则表示成功。
+尝试将杯子举到网络摄像头前。如果检测到杯子时显示消息`Thank you!`（屏幕左上角的红色文本），则表示成功。
 
 ![](img/527da0a1d869095819c703160cfdec4a_81_0.png)
 
@@ -1137,7 +1188,7 @@ python yolo_app.py
 
 ![](img/527da0a1d869095819c703160cfdec4a_82_0.png)
 
-屏幕左上角的红色文本“Thank you!”
+屏幕左上角的红色文本`Thank you!`
 
 这次，我们简单地创建了一个当检测到“杯子”时显示消息的应用程序。
 

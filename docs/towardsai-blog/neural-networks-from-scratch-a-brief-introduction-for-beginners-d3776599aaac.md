@@ -1,3 +1,5 @@
+
+
 # 探索神经网络
 
 > 原文：<https://pub.towardsai.net/neural-networks-from-scratch-a-brief-introduction-for-beginners-d3776599aaac?source=collection_archive---------2----------------------->
@@ -12,7 +14,7 @@
 
 # 介绍☕
 
-我们的大脑是我们仍在试图理解的世界奇迹之一。长期以来，我们一直对它的功能和复杂性感到好奇。目前我们能够在一定程度上理解它，但还有很长的路要走！在寻求更多了解大脑及其奇妙能力的过程中，我们受到启发，开发了我们今天称之为**的人工智能**。
+我们的大脑是我们仍在试图理解的世界奇迹之一。长期以来，我们一直对它的功能和复杂性感到好奇。目前我们能够在一定程度上理解它，但还有很长的路要走！在寻求更多了解大脑及其奇妙能力的过程中，我们受到启发，开发了我们今天称之为**人工智能**的技术。
 
 > “我们的智慧是我们成为人类的原因，人工智能是这种品质的延伸。”纽约大学教授 Yann LeCun
 
@@ -159,7 +161,9 @@ towardsdatascience.com](https://towardsdatascience.com/exploring-neural-networks
 ## —我们已经走了多远？计算机有多智能？
 
 > 计算机在医疗保健、工业、银行等各个领域表现最佳。一些热门的研究领域是，
+
 > 
+
 > 计算机视觉、自动文本生成、自动机器翻译、自然语言处理，
 
 最近开发的一个这样的例子是由开放人工智能开发的 [GPT-3。](https://www.technologyreview.com/2020/07/20/1005454/openai-machine-learning-language-generator-gpt-3-nlp/)
@@ -179,19 +183,29 @@ towardsdatascience.com](https://towardsdatascience.com/exploring-neural-networks
 *神经网络的元素(参数)可定义如下—*
 
 *   ***权重** —这些可以被认为是调整模型以给出更好预测的“旋钮”。权重是用来决定特定输入的重要性的值。*
+
 *   ***偏差** —添加这些偏差是为了满足期望的决策边界。这些就像截击。*
+
 *   ***目标函数** —输入、权重和偏差之间的关系。它将输入映射到结果。*
+
 *   ***学习率** —这是在最小化误差函数的同时控制每次迭代的步长。*
+
 *   ***错误** —性能指标，给出了我们的模型预测相对于实际标签/事实有多错误的想法。它被定义为调整权重，目标是最小化权重。例如——交叉熵。*
+
 *   ***优化器** —通过考虑误差度量来调整权重以获得准确结果的更新规则(函数)。例如随机梯度下降。*
 
 *神经网络*操作*可以细分为以下内容，*
 
 1.  *正向传播*
+
 2.  *激活功能*
+
 3.  *反向传播*
+
 4.  *更新规则*
+
 5.  *培养*
+
 6.  *预测*
 
 *![](img/77ecf3e49dda3235ea9acdddb70c73b6.png)*
@@ -215,8 +229,11 @@ towardsdatascience.com](https://towardsdatascience.com/exploring-neural-networks
 > *接下来检查什么？*
 
 1.  *[http://neuralnetworksanddeeplearning.com](http://neuralnetworksanddeeplearning.com)*
+
 2.  *[https://colah . github . io/post/2014-03-NN-Manifolds-Topology/](https://colah.github.io/posts/2014-03-NN-Manifolds-Topology/)*
+
 3.  *[http://alexminnaar.com/2015/02/14/deep-learning-basics.html](http://alexminnaar.com/2015/02/14/deep-learning-basics.html)*
+
 4.  *所有的图片和图表都是从我的笔记本里生成的[这里分享](https://github.com/pr2tik1/neural-networks/blob/master/mlp-numpy/nn-blog.ipynb)。还有，下一个要分享的帖子包含了所有的代码。*
 
 # *关于我😃*

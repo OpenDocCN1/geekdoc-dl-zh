@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:17:55
-
--->
 
 # GHC migrating to Git : ezyang’s blog
 
@@ -12,7 +5,7 @@ date: 2024-07-01 18:17:55
 
 ## GHC migrating to Git
 
-From `cvs-ghc@haskell.org`:
+从`cvs-ghc@haskell.org`：
 
 ```
 Hi all,
@@ -24,4 +17,4 @@ Ian
 
 ```
 
-我将会怀念 Darcs（`darcs send` 和“一切皆为补丁”确实运作良好的情况），但总体而言，看到 GHC 迁移到 Git 我感到非常满意。
+我将会怀念 Darcs（`darcs send`和“一切皆为补丁”确实运作良好的情况），但总体而言，看到 GHC 迁移到 Git 我感到非常满意。

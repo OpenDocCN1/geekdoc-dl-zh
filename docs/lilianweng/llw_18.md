@@ -1,3 +1,4 @@
+
 # 神经架构搜索
 
 > 原文：[`lilianweng.github.io/posts/2020-08-06-nas/`](https://lilianweng.github.io/posts/2020-08-06-nas/)
@@ -8,15 +9,15 @@
 
 当我开始研究 NAS 时，我发现[Elsken, et al 2019](https://arxiv.org/abs/1808.05377)的这篇很好的调查对我很有帮助。他们将 NAS 描述为一个具有三个主要组成部分的系统，这在其他 NAS 论文中也是常见的。
 
-1.  **搜索空间**：NAS 搜索空间定义了一组操作（例如卷积、全连接、池化）以及如何连接这些操作以构建有效的网络架构。搜索空间的设计通常涉及人类专业知识，同时也不可避免地存在人类偏见。
+1. **搜索空间**：NAS 搜索空间定义了一组操作（例如卷积、全连接、池化）以及如何连接这些操作以构建有效的网络架构。搜索空间的设计通常涉及人类专业知识，同时也不可避免地存在人类偏见。
 
-1.  **搜索算法**：NAS 搜索算法对网络架构候选人群进行采样。它接收子模型性能指标作为奖励（例如高准确性、低延迟），并优化以生成高性能的架构候选人。
+2. **搜索算法**：NAS 搜索算法对网络架构候选人群进行采样。它接收子模型性能指标作为奖励（例如高准确性、低延迟），并优化以生成高性能的架构候选人。
 
-1.  **评估策略**：我们需要测量、估计或预测大量提出的子模型的性能，以便为搜索算法提供反馈以学习。候选模型评估的过程可能非常昂贵，因此提出了许多新方法来节省时间或计算资源。
+3. **评估策略**：我们需要测量、估计或预测大量提出的子模型的性能，以便为搜索算法提供反馈以学习。候选模型评估的过程可能非常昂贵，因此提出了许多新方法来节省时间或计算资源。
 
 ![](img/f2ec97894b0a9be99ed47239193f62dc.png)
 
-图 1\. 神经架构搜索（NAS）模型的三个主要组成部分。（图片来源：[Elsken, et al. 2019](https://arxiv.org/abs/1808.05377)，标注为红色）
+图 1. 神经架构搜索（NAS）模型的三个主要组成部分。（图片来源：[Elsken, et al. 2019](https://arxiv.org/abs/1808.05377)，标注为红色）
 
 # 搜索空间
 
@@ -28,19 +29,16 @@ NAS 搜索空间定义了一组基本网络操作以及如何连接这些操作�
 
 ![](img/162cd5922b1fbf93bdca9c05fbaaf503.png)
 
-图 2\.（顶部）CNN 的顺序表示。（底部）递归单元树结构的顺序表示。（图片来源：[Zoph & Le 2017](https://arxiv.org/abs/1611.01578)）
+图 2.（顶部）CNN 的顺序表示。（底部）递归单元树结构的顺序表示。（图片来源：[Zoph & Le 2017](https://arxiv.org/abs/1611.01578)）
 
 为确保生成的架构有效，可能需要额外的规则（[Zoph & Le 2017](https://arxiv.org/abs/1611.01578)）：
 
-+   如果一层没有连接到任何输入层，则将其用作输入层；
++ 如果一层没有连接到任何输入层，则将其用作输入层；
++ 在最终层，取所有未连接的层输出并连接它们；
++ 如果一层有多个输入层，则所有输入层在深度维度上连接；
++ 如果要连接的输入层大小不同，我们用零填充小层，以使连接的层具有相同的大小。
 
-+   在最终层，取所有未连接的层输出并连接它们；
-
-+   如果一层有多个输入层，则所有输入层在深度维度上连接；
-
-+   如果要连接的输入层大小不同，我们用零填充小层，以使连接的层具有相同的大小。
-
-跳跃连接也可以被预测，使用类似[注意力](https://lilianweng.github.io/posts/2018-06-24-attention/)的机制。在第$i$层，添加一个锚点和$i−1$个基于内容的 sigmoid，指示要连接的前几层。每个 sigmoid 以当前节点的隐藏状态$h_i$和$i-1$个先前节点$h_j, j=1, \dots, i-1$作为输入。
+跳跃连接也可以被预测，使用类似[注意力](https://lilianweng.github.io/posts/2018-06-24-attention/)的机制。在第$i$层，添加一个锚点和$i-1$个基于内容的 sigmoid，指示要连接的前几层。每个 sigmoid 以当前节点的隐藏状态$h_i$和$i-1$个先前节点$h_j, j=1, \dots, i-1$作为输入。
 
 $$ P(\text{第 j 层是第 i 层的输入}) = \text{sigmoid}(v^\top \tanh(\mathbf{W}_\text{prev} h_j + \mathbf{W}_\text{curr} h_i)) $$
 
@@ -52,29 +50,26 @@ $$ P(\text{第 j 层是第 i 层的输入}) = \text{sigmoid}(v^\top \tanh(\mathb
 
 精确地说，NASNet 搜索空间学习网络构建的两种类型的单元：
 
-1.  *普通单元*：输入和输出特征图具有相同的维度。
-
-1.  *减少单元*：输出特征图的宽度和高度减半。
+1. *普通单元*：输入和输出特征图具有相同的维度。
+2. *减少单元*：输出特征图的宽度和高度减半。
 
 ![](img/430dd36492618672de78bd6322a3f3f7.png)
 
-图 3\. NASNet 搜索空间将架构约束为单元的重复堆叠。通过 NAS 算法优化单元架构。（图片来源：[Zoph 等人 2018](https://arxiv.org/abs/1707.07012))
+图 3. NASNet 搜索空间将架构约束为单元的重复堆叠。通过 NAS 算法优化单元架构。（图片来源：[Zoph 等人 2018](https://arxiv.org/abs/1707.07012)）
 
 每个单元的预测被分组为$B$个块（在 NASNet 论文中$B=5$），每个块由 5 个预测步骤组成，由 5 个不同的 softmax 分类器进行预测，对应于块中元素的离散选择。请注意，NASNet 搜索空间中的单元之间没有残差连接，模型仅在块内自行学习跳过连接。
 
 ![](img/a7508c8b568570cd21a9ddc882fc8380.png)
 
-图 4\. (a) 每个单元包含$B$个块，每个块由 5 个离散决策预测。 (b) 每个决策步骤中可以选择哪些操作的具体示例。
+图 4. (a) 每个单元包含$B$个块，每个块由 5 个离散决策预测。 (b) 每个决策步骤中可以选择哪些操作的具体示例。
 
 在实验中，他们发现[*DropPath*](https://arxiv.org/abs/1605.07648)的修改版本，称为*ScheduledDropPath*，显著提高了 NASNet 实验的最终性能。DropPath 随机丢弃路径（即 NASNet 中附有操作的边缘）的概率固定。ScheduledDropPath 是在训练期间路径丢弃概率线性增加的 DropPath。
 
 [Elsken 等人（2019）](https://arxiv.org/abs/1808.05377)指出 NASNet 搜索空间的三个主要优势：
 
-1.  搜索空间大小大大减小；
-
-1.  基于[motif](https://en.wikipedia.org/wiki/Network_motif)的架构更容易转移到不同的数据集。
-
-1.  它展示了在架构工程中重复堆叠模块的有用设计模式的强有力证据。例如，我们可以通过在 CNN 中堆叠残差块或在 Transformer 中堆叠多头注意力块来构建强大的模型。
+1. 搜索空间大小大大减小；
+2. 基于[motif](https://en.wikipedia.org/wiki/Network_motif)的架构更容易转移到不同的数据集。
+3. 它展示了在架构工程中重复堆叠模块的有用设计模式的强有力证据。例如，我们可以通过在 CNN 中堆叠残差块或在 Transformer 中堆叠多头注意力块来构建强大的模型。
 
 ## 分层结构
 
@@ -82,13 +77,12 @@ $$ P(\text{第 j 层是第 i 层的输入}) = \text{sigmoid}(v^\top \tanh(\mathb
 
 在第$\ell=1, \dots, L$级别上，计算图案可以由$(G^{(\ell)}, \mathcal{O}^{(\ell)})$表示，其中：
 
-+   $\mathcal{O}^{(\ell)}$是一组操作，$\mathcal{O}^{(\ell)} = \{ o^{(\ell)}_1, o^{(\ell)}_2, \dots \}$
-
-+   $G^{(\ell)}$是一个邻接矩阵，其中条目$G_{ij}=k$表示操作$o^{(\ell)}_k$放置在节点$i$和$j$之间。节点索引遵循 DAG 中的[拓扑排序](https://en.wikipedia.org/wiki/Topological_sorting)，其中索引$1$是源节点，最大索引是汇节点。
++ $\mathcal{O}^{(\ell)}$是一组操作，$\mathcal{O}^{(\ell)} = \{ o^{(\ell)}_1, o^{(\ell)}_2, \dots \}$
++ $G^{(\ell)}$是一个邻接矩阵，其中条目$G_{ij}=k$表示操作$o^{(\ell)}_k$放置在节点$i$和$j$之间。节点索引遵循 DAG 中的[拓扑排序](https://en.wikipedia.org/wiki/Topological_sorting)，其中索引$1$是源节点，最大索引是汇节点。
 
 ![](img/84eff081eea8da598c950e221697f152.png)
 
-图 5\.（顶部）三个一级原始操作组成一个二级图案。（底部）三个二级图案插入到基础网络结构中，并组装成一个三级图案。（图片来源：[Liu 等人 2017](https://arxiv.org/abs/1711.00436)）
+图 5.（顶部）三个一级原始操作组成一个二级图案。（底部）三个二级图案插入到基础网络结构中，并组装成一个三级图案。（图片来源：[Liu 等人 2017](https://arxiv.org/abs/1711.00436)）
 
 根据分层结构构建网络，我们从最低级别$\ell=1$开始，递归地定义第$m$个图案操作在第$\ell$级别上为
 
@@ -136,11 +130,9 @@ NAS 搜索算法对子网络的种群进行采样。它接收子模型的性能�
 
 控制器通过[REINFORCE](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#reinforce)作为*RL 任务*进行训练。
 
-+   **动作空间**：动作空间是控制器预测的子网络的标记列表（请参阅上述部分）。控制器输出*动作*，$a_{1:T}$，其中$T$是标记的总数。
-
-+   **奖励**：在收敛时可以实现的子网络准确性是训练控制器的奖励，$R$。
-
-+   **损失**：NAS 通过 REINFORCE 损失优化控制器参数$\theta$。我们希望最大化期望奖励（高准确性），梯度如下。这里策略梯度的好处是即使奖励是不可微的，它也能工作。
++ **动作空间**：动作空间是控制器预测的子网络的标记列表（请参阅上述部分）。控制器输出*动作*，$a_{1:T}$，其中$T$是标记的总数。
++ **奖励**：在收敛时可以实现的子网络准确性是训练控制器的奖励，$R$。
++ **损失**：NAS 通过 REINFORCE 损失优化控制器参数$\theta$。我们希望最大化期望奖励（高准确性），梯度如下。这里策略梯度的好处是即使奖励是不可微的，它也能工作。
 
 $$ \nabla_{\theta} J(\theta) = \sum_{t=1}^T \mathbb{E}[\nabla_{\theta} \log P(a_t \vert a_{1:(t-1)}; \theta) R ] $$
 
@@ -164,31 +156,31 @@ $$ Q^{(t+1)}(s_t, a_t) = (1 - \alpha)Q^{(t)}(s_t, a_t) + \alpha (R_t + \gamma \m
 
 [Real 等人（2018）](https://arxiv.org/abs/1802.01548)采用进化算法（EA）作为搜索高性能网络架构的方法，命名为**AmoebaNet**。他们应用了[锦标赛选择](https://en.wikipedia.org/wiki/Tournament_selection)方法，每次迭代从一组随机样本中选择最佳候选，并将其变异后代放回种群。当锦标赛大小为$1$时，等效于随机选择。
 
+
+
+# AmoebaNet 与进化算法
+
 AmoebaNet 修改了锦标赛选择以偏爱*年轻*的基因型，并始终在每个周期内丢弃最老的模型。这种方法，称为*老化进化*，使 AmoebaNet 能够覆盖和探索更多的搜索空间，而不是过早地缩小到性能良好的模型。
 
 具体来说，在带有老化正则化的锦标赛选择的每个周期中（见图 11）：
 
-1.  从种群中抽取$S$个模型，选择准确率最高的一个作为*父代*。
+1. 从种群中抽取`S`个模型，选择准确率最高的一个作为*父代*。
+2. 通过变异*父代*产生一个*子代*模型。
+3. 然后对子模型进行训练、评估并将其重新加入种群。
+4. 最老的模型从种群中移除。
 
-1.  通过变异*父代*产生一个*子代*模型。
+![图 11](img/1bb4b9b74a716bf7e004900a0458d1c8.png)
 
-1.  然后对子模型进行训练、评估并将其重新加入种群。
-
-1.  最老的模型从种群中移除。
-
-![](img/1bb4b9b74a716bf7e004900a0458d1c8.png)
-
-图 11。老化进化算法。（图片来源：[Real 等人 2018](https://arxiv.org/abs/1802.01548)）
+**图 11.** 老化进化算法。（图片来源：[Real 等人 2018](https://arxiv.org/abs/1802.01548)）
 
 应用两种类型的突变：
 
-1.  *隐藏状态突变*：随机选择一对组合，并重新连接一个随机端点，使图中没有循环。
+1. *隐藏状态突变*：随机选择一对组合，并重新连接一个随机端点，使图中没有循环。
+2. *操作突变*：随机替换现有操作为随机操作。
 
-1.  *操作突变*：随机替换现有操作为随机操作。
+![图 12](img/f7af6d8e48d4be6444e8c880b361cac3.png)
 
-![](img/f7af6d8e48d4be6444e8c880b361cac3.png)
-
-图 12。AmoebaNet 中的两种突变类型。（图片来源：[Real 等人 2018](https://arxiv.org/abs/1802.01548))
+**图 12.** AmoebaNet 中的两种突变类型。（图片来源：[Real 等人 2018](https://arxiv.org/abs/1802.01548)）
 
 在他们的实验中，EA 和 RL 在最终验证准确性方面表现相同，但 EA 在任何时候的性能更好，并且能够找到更小的模型。在 NAS 中使用 EA 仍然在计算方面昂贵，因为每个实验需要 450 个 GPU 花费 7 天。
 
@@ -200,15 +192,15 @@ AmoebaNet 修改了锦标赛选择以偏爱*年轻*的基因型，并始终在�
 
 *逐步 NAS*（**PNAS**；[Liu, et al 2018](https://arxiv.org/abs/1712.00559)）将 NAS 的问题框定为一个逐步搜索逐渐增加复杂性模型的过程。PNAS 采用顺序基于模型的贝叶斯优化（SMBO）作为搜索策略，而不是 RL 或 EA。PNAS 类似于 A*搜索，它从简单到困难搜索模型，同时学习一个替代函数来指导搜索。
 
-> [A*搜索算法](https://en.wikipedia.org/wiki/A*_search_algorithm)（“最佳优先搜索”）是一种用于路径查找的流行算法。该问题被构建为在加权图中从特定起始节点到给定目标节点找到最小成本路径。在每次迭代中，A*通过最小化找到要扩展的路径：$f(n)=g(n)+h(n)$，其中$n$是下一个节点，$g(n)$是从起点到$n$的成本，$h(n)$是启发式函数，估计从节点$n$到目标的最小成本。
+> [A*搜索算法](https://en.wikipedia.org/wiki/A*_search_algorithm)（“最佳优先搜索”）是一种用于路径查找的流行算法。该问题被构建为在加权图中从特定起始节点到给定目标节点找到最小成本路径。在每次迭代中，A*通过最小化找到要扩展的路径：`f(n)=g(n)+h(n)`，其中`n`是下一个节点，`g(n)`是从起点到`n`的成本，`h(n)`是启发式函数，估计从节点`n`到目标的最小成本。
 
-PNAS 使用 NASNet 搜索空间。每个块被指定为一个 5 元组，PNAS 只考虑逐元素加法作为第 5 步的组合运算符，不考虑连接。与将块数$B$设置为固定数不同，PNAS 从$B=1$开始，即一个单元格中只有一个块的模型，并逐渐增加$B$。
+PNAS 使用 NASNet 搜索空间。每个块被指定为一个 5 元组，PNAS 只考虑逐元素加法作为第 5 步的组合运算符，不考虑连接。与将块数`B`设置为固定数不同，PNAS 从`B=1`开始，即一个单元格中只有一个块的模型，并逐渐增加`B`。
 
 在验证集上的性能用作反馈来训练一个*替代*模型来*预测*新颖架构的性能。有了这个预测器，我们可以决定哪些模型应该优先评估。由于性能预测器应该能够处理各种大小的输入、准确性和样本效率，他们最终使用了一个 RNN 模型。
 
-![](img/c0c7168b03a6a9a7626b7465201e2223.png)
+![图 13](img/c0c7168b03a6a9a7626b7465201e2223.png)
 
-图 13. 逐步 NAS 算法。（图片来源：[Liu, et al 2018](https://arxiv.org/abs/1712.00559)）
+**图 13.** 逐步 NAS 算法。（图片来源：[Liu, et al 2018](https://arxiv.org/abs/1712.00559)）
 
 ## 梯度下降
 
@@ -226,13 +218,10 @@ PNAS 使用 NASNet 搜索空间。每个块被指定为一个 5 元组，PNAS �
 
 有几种方法可以使用代理任务性能作为子网络性能估计器，通常更便宜和更快速地计算：
 
-+   在较小的数据集上训练。
-
-+   减少训练周期。
-
-+   在搜索阶段训练和评估一个缩小规模的模型。例如，一旦学习了一个细胞结构，我们可以尝试改变细胞重复的次数或增加滤波器的数量（[Zoph 等人，2018](https://arxiv.org/abs/1707.07012)）。
-
-+   预测学习曲线。[Baker 等人（2018）](https://arxiv.org/abs/1705.10823)将验证准确性的预测建模为时间序列回归问题。回归模型的特征（$\nu$-支持向量机回归；$\nu$-SVR）包括每个时期的准确性的早期序列、架构参数和超参数。
+- 在较小的数据集上训练。
+- 减少训练周期。
+- 在搜索阶段训练和评估一个缩小规模的模型。例如，一旦学习了一个细胞结构，我们可以尝试改变细胞重复的次数或增加滤波器的数量（[Zoph 等人，2018](https://arxiv.org/abs/1707.07012)）。
+- 预测学习曲线。[Baker 等人（2018）](https://arxiv.org/abs/1705.10823)将验证准确性的预测建模为时间序列回归问题。回归模型的特征（`ν`-支持向量机回归；`ν`-SVR）包括每个时期的准确性的早期序列、架构参数和超参数。
 
 ## 参数共享
 
@@ -242,25 +231,23 @@ PNAS 使用 NASNet 搜索空间。每个块被指定为一个 5 元组，PNAS �
 
 一个元控制器学习生成*网络转换动作*，给定当前网络架构，该架构由一个可变长度的字符串指定。为了处理可变长度的架构配置，元控制器被实现为一个双向递归网络。多个演员网络输出不同的转换决策：
 
-1.  *Net2WiderNet*操作允许用更宽的层替换一个层，意味着全连接层有更多单元，或者卷积层有更多滤波器，同时保持功能性。
+1. *Net2WiderNet*操作允许用更宽的层替换一个层，意味着全连接层有更多单元，或者卷积层有更多滤波器，同时保持功能性。
+2. *Net2DeeperNet*操作允许插入一个新层，该层被初始化为在两个层之间添加一个恒等映射，以保持功能性。
 
-1.  *Net2DeeperNet*操作允许插入一个新层，该层被初始化为在两个层之间添加一个恒等映射，以保持功能性。
+![图 14](img/85ead62e0e2376b10b2a6c718a680ce7.png)
 
-![](img/85ead62e0e2376b10b2a6c718a680ce7.png)
-
-图 14\. Efficient Architecture Search（NAS）中基于 RL 的元控制器概述。在编码架构配置后，通过两个独立的演员网络输出 net2net 转换动作。（图片来源：[Cai et al 2017](https://arxiv.org/abs/1707.04873)）
+**图 14.** Efficient Architecture Search（NAS）中基于 RL 的元控制器概述。在编码架构配置后，通过两个独立的演员网络输出 net2net 转换动作。（图片来源：[Cai et al 2017](https://arxiv.org/abs/1707.04873)）
 
 凭借类似的动机，*Efficient NAS*（**ENAS**；[Pham et al. 2018](https://arxiv.org/abs/1802.03268)）通过在子模型之间积极共享参数来加速 NAS（即减少 1000 倍）。ENAS 背后的核心动机是观察到所有采样的架构图都可以看作是更大*超图*的*子图*。所有子网络都共享这个超图的权重。
 
-![](img/13a3b34d0e78744fb9f92287eaf8bca6.png)
+![图 15](img/13a3b34d0e78744fb9f92287eaf8bca6.png)
 
-图 15\.（左）图表示一个 4 节点循环单元的整个搜索空间，但只有红色连接是活跃的。（中）展示左侧活跃子图如何转换为子模型架构的示例。（右）由 RNN 控制器为中间架构产生的网络参数。（图片来源：[Pham et al. 2018](https://arxiv.org/abs/1802.03268)）
+**图 15.**（左）图表示一个 4 节点循环单元的整个搜索空间，但只有红色连接是活跃的。（中）展示左侧活跃子图如何转换为子模型架构的示例。（右）由 RNN 控制器为中间架构产生的网络参数。（图片来源：[Pham et al. 2018](https://arxiv.org/abs/1802.03268)）
 
-ENAS 在训练共享模型权重$\omega$和训练控制器$\theta$之间交替进行：
+ENAS 在训练共享模型权重`ω`和训练控制器`θ`之间交替进行：
 
-1.  控制器 LSTM $\theta$的参数使用[REINFORCE](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#reinforce)进行训练，其中奖励$R(\mathbf{m}, \omega)$在验证集上计算。
-
-1.  子模型的共享参数$\omega$通过标准监督学习损失进行训练。请注意，与超图中同一节点相关联的不同操作符将具有自己独特的参数。
+1. 控制器 LSTM `θ`的参数使用[REINFORCE](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#reinforce)进行训练，其中奖励`R(m, ω)`在验证集上计算。
+2. 子模型的共享参数`ω`通过标准监督学习损失进行训练。请注意，与超图中同一节点相关联的不同操作符将具有自己独特的参数。
 
 ## 基于预测
 
@@ -268,15 +255,15 @@ ENAS 在训练共享模型权重$\omega$和训练控制器$\theta$之间交替�
 
 他们使用[HyperNet](https://blog.otoro.net/2016/09/28/hyper-networks/)（[Ha 等人 2016](https://arxiv.org/abs/1609.09106)）直接生成模型的权重，条件是其架构配置的编码。然后，具有 HyperNet 生成的权重的模型直接进行验证。请注意，我们不需要为每个子模型额外训练，但我们确实需要训练 HyperNet。
 
-![](img/2cd317f43f55af6c55121bde877b265b.png)
+![图 16](img/2cd317f43f55af6c55121bde877b265b.png)
 
-图 16。SMASH 的算法。（图片来源：[Brock 等人 2017](https://arxiv.org/abs/1708.05344)）
+**图 16.** SMASH 的算法。（图片来源：[Brock 等人 2017](https://arxiv.org/abs/1708.05344)）
 
 模型性能与 SMASH 生成的权重和真实验证错误之间的相关性表明，预测的权重可以在一定程度上用于模型比较。我们确实需要足够大容量的 HyperNet，因为如果 HyperNet 模型与子模型大小相比太小，相关性将受损。
 
-![](img/6b06bd725a8bce3c26f8b4f186e193d1.png)
+![图 17](img/6b06bd725a8bce3c26f8b4f186e193d1.png)
 
-图 17。SMASH 的算法。（图片来源：[Brock 等人 2017](https://arxiv.org/abs/1708.05344)）
+**图 17.** SMASH 的算法。（图片来源：[Brock 等人 2017](https://arxiv.org/abs/1708.05344)）
 
 SMASH 可以被视为实现参数共享思想的另一种方式。正如[Pham 等人（2018）](https://arxiv.org/abs/1802.03268)指出的那样，SMASH 的一个问题是：HyperNet 的使用限制了 SMASH 子模型的权重到*低秩空间*，因为权重是通过张量积生成的。相比之下，ENAS 没有这样的限制。
 
@@ -286,51 +273,74 @@ SMASH 可以被视为实现参数共享思想的另一种方式。正如[Pham �
 
 **一次性**架构搜索扩展了权重共享的思想，并进一步将架构生成的学习与权重参数结合在一起。以下方法都将子架构视为超图中共享权重的常见边缘之间的不同子图。
 
-[Bender 等人（2018）](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)构建了一个单一的大型超参数化网络，被称为**一次性模型**，其中包含搜索空间中的每种可能操作。通过定期 DropPath（辍学率随时间增加，在训练结束时为$r^{1/k}$，其中$0 < r < 1$是一个超参数，$k$是传入路径的数量）和一些精心设计的技巧（例如幽灵批量归一化，仅在活跃架构上进行 L2 正则化），这样一个巨大模型的训练可以足够稳定，并用于评估从超图中采样的任何子模型。
+[Bender 等人（2018）](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)构建了一个单一的大型超参数化网络，被称为**一次性模型**，其中包含搜索空间中的每种可能操作。通过定期 DropPath（辍学率随时间增加，在训练结束时为`r^(1/k)`，其中`0 < r < 1`是一个超参数，`k`是传入路径的数量）和一些精心设计的技巧（例如幽灵批量归一化，仅在活跃架构上进行 L2 正则化），这样一个巨大模型的训练可以足够稳定，并用于评估从超图中采样的任何子模型。
 
-![](img/ae065a97797659d226b262c04694d171.png)
+![图 18](img/ae065a97797659d226b262c04694d171.png)
 
-图 18\. [Bender 等人 2018](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)中一次性模型的架构。每个细胞有$N$个选择块，每个选择块最多可以选择 2 个操作。实线用于每个架构，虚线是可选的。（图片来源：[Bender 等人 2018](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)）
+**图 18.** [Bender 等人 2018](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)中一次性模型的架构。每个细胞有`N`个选择块，每个选择块最多可以选择 2 个操作。实线用于每个架构，虚线是可选的。（图片来源：[Bender 等人 2018](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)）
 
 训练一次性模型后，可以用于评估通过随机采样归零或删除一些操作而得到的许多不同架构的性能。这种采样过程可以被 RL 或进化所取代。
 
 他们观察到，使用一次性模型测量的准确性与在进行微调后相同架构的准确性之间的差异可能非常大。他们的假设是，一次性模型会自动学习专注于网络中*最有用*的操作，并在这些操作可用时*依赖*这些操作。因此，归零有用操作会导致模型准确性大幅降低，而删除不太重要的组件只会造成小影响 — 因此，当使用一次性模型进行评估时，我们看到得分的差异较大。
 
-![](img/2b1a1fd1a7d09fc48145904f613d7872.png)
+![图 19](img/2b1a1fd1a7d09fc48145904f613d7872.png)
 
-图 19\. 不同一次性模型准确性的分层模型样本与它们作为独立模型的真实验证准确性之间的对比。 （图片来源：[Bender 等人 2018](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)）
+**图 19.** 不同一次性模型准确性的分层模型样本与它们作为独立模型的真实验证准确性之间的对比。（图片来源：[Bender 等人 2018](http://proceedings.mlr.press/v80/bender18a/bender18a.pdf)）
 
 显然设计这样一个搜索图并不是一项简单的任务，但它展示了一次性方法的强大潜力。它仅使用梯度下降，而不需要像 RL 或 EA 这样的额外算法。
 
 一些人认为 NAS 效率低下的一个主要原因是将架构搜索视为*黑盒优化*，因此我们陷入 RL、进化、SMBO 等方法。如果我们转而依赖标准梯度下降，可能会使搜索过程更有效。因此，[Liu 等人（2019）](https://arxiv.org/abs/1806.09055)提出了*可微架构搜索*（**DARTS**）。DARTS 在搜索超图中的每条路径上引入了连续的松弛，使得可以通过梯度下降联合训练架构参数和权重。
 
-让我们在这里使用有向无环图（DAG）表示。一个细胞是由拓扑排序的$N$个节点组成的 DAG。每个节点都有一个待学习的潜在表示$x_i$。每条边$(i, j)$都与一些操作$o^{(i,j)} \in \mathcal{O}$相关联，该操作将$x_j$转换为组成$x_i$：
+让我们在这里使用有向无环图（DAG）表示。一个细胞是由拓扑排序的`N`个节点组成的 DAG。每个节点都有一个待学习的潜在表示`x_i`。每条边`(i, j)`都与一些操作`o^(i,j)`相关联，该操作将`x_j`转换为组成`x_i`：
 
-$$ x_i = \sum_{j < i} o^{(i,j)}(x_j) $$
+```
+x_i = sum_{j < i} o^(i,j)(x_j)
+```
 
-为了使搜索空间连续，DARTS 将特定操作的分类选择松弛为对所有操作的 softmax，并且架构搜索的任务被简化为学习一组混合概率$\alpha = \{ \alpha^{(i,j)} \}$。
+为了使搜索空间连续，DARTS 将特定操作的分类选择松弛为对所有操作的 softmax，并且架构搜索的任务被简化为学习一组混合概率`α = { α^(i,j) }`。
 
-$$ \bar{o}^{(i,j)}(x) = \sum_{o\in\mathcal{O}} \frac{\exp(\alpha_{ij}^o)}{\sum_{o'\in\mathcal{O}} \exp(\alpha^{o'}_{ij})} o(x) $$
+```
+bar(o)^(i,j)(x) = sum_{o in O} (exp(α_ij^o) / sum_{o' in O} exp(α^o'_ij)) o(x)
+```
 
-其中$\alpha_{ij}$是一个维度为$\vert \mathcal{O} \vert$的向量，包含不同操作之间节点$i$和$j$之间的权重。
+其中`α_ij`是一个维度为`|O|`的向量，包含不同操作之间节点`i`和`j`之间的权重。
 
-双层优化存在是因为我们希望优化网络权重$w$和架构表示$\alpha$：
+双层优化存在是因为我们希望优化网络权重`w`和架构表示`α`：
 
-$$ \begin{aligned} \min_\alpha & \mathcal{L}_\text{validate} (w^*(\alpha), \alpha) \\ \text{s.t.} & w^*(\alpha) = \arg\min_w \mathcal{L}_\text{train} (w, \alpha) \end{aligned} $$
+```
+min_α L_validate(w*(α), α)
+s.t. w*(α) = argmin_w L_train(w, α)
+```
 
-在第$k$步，给定当前架构参数$\alpha_{k−1}$，我们首先通过将$w_{k−1}$朝着最小化训练损失$\mathcal{L}_\text{train}(w_{k−1}, \alpha_{k−1})$的方向移动来优化权重$w_k$，学习率为$\xi$。接下来，在保持新更新的权重$w_k$不变的情况下，我们更新混合概率，以便最小化验证损失*在权重的梯度下降的单步之后*：
+在第`k`步，给定当前架构参数`α_(k−1)`，我们首先通过将`w_(k−1)`朝着最小化训练损失`L_train(w_(k−1), α_(k−1))`的方向移动来优化权重`w_k`，学习率为`ξ`。接下来，在保持新更新的权重`w_k`不变的情况下，我们更新混合概率，以便最小化验证损失*在权重的梯度下降的单步之后*：
 
-$$ J_\alpha = \mathcal{L}_\text{val}(w_k - \xi \nabla_w \mathcal{L}_\text{train}(w_k, \alpha_{k-1}), \alpha_{k-1}) $$
+```
+J_α = L_val(w_k - ξ * grad_w L_train(w_k, α_(k-1)), α_(k-1))
+```
 
-这里的动机是，我们希望找到一种架构，当其权重通过梯度下降进行优化时，具有较低的验证损失，并且一步展开的权重作为$w^∗(\alpha)$的*替代品*。
+这里的动机是，我们希望找到一种架构，当其权重通过梯度下降进行优化时，具有较低的验证损失，并且一步展开的权重作为`w*(α)`的*替代品*。
 
 > 旁注：之前我们在[MAML](https://lilianweng.github.io/posts/2018-11-30-meta-learning/#maml)中看到了类似的公式，其中任务损失和元学习器更新之间发生了两步优化，以及在[Domain Randomization](https://lilianweng.github.io/posts/2019-05-05-domain-randomization/#dr-as-optimization)中将其构建为更好的在真实环境中进行迁移的双层优化。
 
-![](img/6a6bbab7b9da6028ab2d892fb76347f6.png)
+![图 20](img/6a6bbab7b9da6028ab2d892fb76347f6.png)
 
-图 20\. DARTS 如何在 DAG 超图的边缘上应用连续松弛并识别最终模型的示意图。（图片来源：[Liu et al 2019](https://arxiv.org/abs/1806.09055)）
+**图 20.** DARTS 如何在 DAG 超图的边缘上应用连续松弛并识别最终模型的示意图。（图片来源：[Liu et al 2019](https://arxiv.org/abs/1806.09055)）
 
-$$ \begin{aligned} \text{设 }w'_k &= w_k - \xi \nabla_w \mathcal{L}_\text{train}(w_k, \alpha_{k-1}) & \\ J_\alpha &= \mathcal{L}_\text{val}(w_k - \xi \nabla_w \mathcal{L}_\text{train}(w_k, \alpha_{k-1}), \alpha_{k-1}) = \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) & \\ \nabla_\alpha J_\alpha &= \nabla_{\alpha_{k-1}} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) \nabla_\alpha \alpha_{k-1} + \nabla_{w'_k} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1})\nabla_\alpha w'_k & \\& \text{；多变量链式法则}\\ &= \nabla_{\alpha_{k-1}} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) + \nabla_{w'_k} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) \big( - \xi \color{red}{\nabla²_{\alpha, w} \mathcal{L}_\text{train}(w_k, \alpha_{k-1})} \big) & \\ &\approx \nabla_{\alpha_{k-1}} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) - \xi \nabla_{w'_k} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) \color{red}{\frac{\nabla_\alpha \mathcal{L}_\text{train}(w_k^+, \alpha_{k-1}) - \nabla_\alpha \mathcal{L}_\text{train}(w_k^-, \alpha_{k-1}) }{2\epsilon}} & \\ & \text{；应用数值微分近似} \end{aligned} $$
+
+
+# 数学推导
+
+$$
+\begin{aligned}
+\text{设 }w'_k &= w_k - \xi \nabla_w \mathcal{L}_\text{train}(w_k, \alpha_{k-1}) & \\
+J_\alpha &= \mathcal{L}_\text{val}(w_k - \xi \nabla_w \mathcal{L}_\text{train}(w_k, \alpha_{k-1}), \alpha_{k-1}) = \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) & \\
+\nabla_\alpha J_\alpha &= \nabla_{\alpha_{k-1}} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) \nabla_\alpha \alpha_{k-1} + \nabla_{w'_k} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1})\nabla_\alpha w'_k & \\
+& \text{；多变量链式法则}\\
+&= \nabla_{\alpha_{k-1}} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) + \nabla_{w'_k} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) \big( - \xi \color{red}{\nabla²_{\alpha, w} \mathcal{L}_\text{train}(w_k, \alpha_{k-1})} \big) & \\
+&\approx \nabla_{\alpha_{k-1}} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) - \xi \nabla_{w'_k} \mathcal{L}_\text{val}(w'_k, \alpha_{k-1}) \color{red}{\frac{\nabla_\alpha \mathcal{L}_\text{train}(w_k^+, \alpha_{k-1}) - \nabla_\alpha \mathcal{L}_\text{train}(w_k^-, \alpha_{k-1}) }{2\epsilon}} & \\
+& \text{；应用数值微分近似}
+\end{aligned}
+$$
 
 红色部分使用数值微分近似，其中 $w_k^+ = w_k + \epsilon \nabla_{w’_k} \mathcal{L}_\text{val}(w’_k, \alpha_{k-1})$ 和 $w_k^- = w_k - \epsilon \nabla_{w’_k} \mathcal{L}_\text{val}(w’_k, \alpha_{k-1})$。
 
@@ -348,17 +358,31 @@ DARTS 能够大大降低 GPU 计算成本。他们用单个 GPU 进行搜索 CNN
 
 在 One-Shot 中，$m_\mathcal{O}(x)$是所有操作的总和。在 DARTS 中，它是加权和，其中权重是长度为$\vert \mathcal{O} \vert$的实值架构权重向量$\alpha$上的 softmax。ProxylessNAS 将$\alpha$的 softmax 概率转换为二进制门，并使用二进制门一次只保留一个操作处于活动状态。
 
-$$ \begin{aligned} m^\text{one-shot}_\mathcal{O}(x) &= \sum_{i=1}^{\vert \mathcal{O} \vert} o_i(x) \\ m^\text{DARTS}_\mathcal{O}(x) &= \sum_{i=1}^{\vert \mathcal{O} \vert} p_i o_i(x) = \sum_{i=1}^{\vert \mathcal{O} \vert} \frac{\exp(\alpha_i)}{\sum_j \exp(\alpha_j)} o_i(x) \\ m^\text{binary}_\mathcal{O}(x) &= \sum_{i=1}^{\vert \mathcal{O} \vert} g_i o_i(x) = \begin{cases} o_1(x) & \text{with probability }p_1, \\ \dots &\\ o_{\vert \mathcal{O} \vert}(x) & \text{with probability }p_{\vert \mathcal{O} \vert} \end{cases} \\ \text{ where } g &= \text{binarize}(p_1, \dots, p_N) = \begin{cases} [1, 0, \dots, 0] & \text{with probability }p_1, \\ \dots & \\ [0, 0, \dots, 1] & \text{with probability }p_N. \\ \end{cases} \end{aligned} $$![](img/f7b2de1bd5c2b3fc14ab6dfd4e6515d0.png)
+$$
+\begin{aligned}
+m^\text{one-shot}_\mathcal{O}(x) &= \sum_{i=1}^{\vert \mathcal{O} \vert} o_i(x) \\
+m^\text{DARTS}_\mathcal{O}(x) &= \sum_{i=1}^{\vert \mathcal{O} \vert} p_i o_i(x) = \sum_{i=1}^{\vert \mathcal{O} \vert} \frac{\exp(\alpha_i)}{\sum_j \exp(\alpha_j)} o_i(x) \\
+m^\text{binary}_\mathcal{O}(x) &= \sum_{i=1}^{\vert \mathcal{O} \vert} g_i o_i(x) = \begin{cases} o_1(x) & \text{with probability }p_1, \\ \dots &\\ o_{\vert \mathcal{O} \vert}(x) & \text{with probability }p_{\vert \mathcal{O} \vert} \end{cases} \\
+\text{ where } g &= \text{binarize}(p_1, \dots, p_N) = \begin{cases} [1, 0, \dots, 0] & \text{with probability }p_1, \\ \dots & \\ [0, 0, \dots, 1] & \text{with probability }p_N. \\ \end{cases}
+\end{aligned}
+$$
+
+![](img/f7b2de1bd5c2b3fc14ab6dfd4e6515d0.png)
 
 图 22。ProxylessNAS 有两个交替运行的训练步骤。（图片来源：[Cai et al., 2019](https://arxiv.org/abs/1812.00332)）
 
 ProxylessNAS 交替运行两个训练步骤：
 
-1.  在训练权重参数$w$时，冻结架构参数$\alpha$并根据上述$m^\text{binary}_\mathcal{O}(x)$随机采样二进制门$g$。权重参数可以使用标准梯度下降进行更新。
+1. 在训练权重参数$w$时，冻结架构参数$\alpha$并根据上述$m^\text{binary}_\mathcal{O}(x)$随机采样二进制门$g$。权重参数可以使用标准梯度下降进行更新。
 
-1.  在训练架构参数$\alpha$时，冻结$w$，重置二进制门，然后在验证集上更新$\alpha$。遵循*BinaryConnect*的思想，可以使用$\partial \mathcal{L} / \partial g_i$来近似估计架构参数的梯度，替代$\partial \mathcal{L} / \partial p_i$：
+2. 在训练架构参数$\alpha$时，冻结$w$，重置二进制门，然后在验证集上更新$\alpha$。遵循*BinaryConnect*的思想，可以使用$\partial \mathcal{L} / \partial g_i$来近似估计架构参数的梯度，替代$\partial \mathcal{L} / \partial p_i$：
 
-$$ \begin{aligned} \frac{\partial \mathcal{L}}{\partial \alpha_i} &= \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial p_j} \frac{\partial p_j}{\partial \alpha_i} \approx \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} \frac{\partial p_j}{\partial \alpha_i} = \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} \frac{\partial \frac{e^{\alpha_j}}{\sum_k e^{\alpha_k}}}{\partial \alpha_i} \\ &= \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} \frac{\sum_k e^{\alpha_k} (\mathbf{1}_{i=j} e^{\alpha_j}) - e^{\alpha_j} e^{\alpha_i} }{(\sum_k e^{\alpha_k})²} = \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} p_j (\mathbf{1}_{i=j} -p_i) \end{aligned} $$
+$$
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial \alpha_i} &= \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial p_j} \frac{\partial p_j}{\partial \alpha_i} \approx \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} \frac{\partial p_j}{\partial \alpha_i} = \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} \frac{\partial \frac{e^{\alpha_j}}{\sum_k e^{\alpha_k}}}{\partial \alpha_i} \\
+&= \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} \frac{\sum_k e^{\alpha_k} (\mathbf{1}_{i=j} e^{\alpha_j}) - e^{\alpha_j} e^{\alpha_i} }{(\sum_k e^{\alpha_k})²} = \sum_{j=1}^{\vert \mathcal{O} \vert} \frac{\partial \mathcal{L}}{\partial g_j} p_j (\mathbf{1}_{i=j} -p_i)
+\end{aligned}
+$$
 
 除了 BinaryConnect，还可以使用 REINFORCE 来进行参数更新，目标是最大化奖励，而不涉及 RNN 元控制器。
 
@@ -386,13 +410,13 @@ $$ \begin{aligned} \frac{\partial \mathcal{L}}{\partial \alpha_i} &= \sum_{j=1}^
 
 他们在一系列 UnNAS 实验中观察到：
 
-1.  在*同一数据集*上，监督准确性和前提准确性之间存在很高的等级相关性。通常，无论数据集、搜索空间和前提任务如何，等级相关性都高于 0.8。
+1. 在*同一数据集*上，监督准确性和前提准确性之间存在很高的等级相关性。通常，无论数据集、搜索空间和前提任务如何，等级相关性都高于 0.8。
 
-1.  在*跨数据集*上，监督准确性和前提准确性之间存在很高的等级相关性。
+2. 在*跨数据集*上，监督准确性和前提准确性之间存在很高的等级相关性。
 
-1.  更好的前提准确性会转化为更好的监督准确性。
+3. 更好的前提准确性会转化为更好的监督准确性。
 
-1.  UnNAS 架构的性能与监督对应物相当，尽管还没有更好。
+4. UnNAS 架构的性能与监督对应物相当，尽管还没有更好。
 
 一个假设是架构质量与图像统计数据相关。因为 CIFAR-10 和 ImageNet 都是关于自然图像的，它们是可比较的，结果是可转移的。UnNAS 有可能在搜索阶段吸收更多未标记数据，从而更好地捕捉图像统计数据。
 
@@ -400,11 +424,11 @@ $$ \begin{aligned} \frac{\partial \mathcal{L}}{\partial \alpha_i} &= \sum_{j=1}^
 
 它学习三个组件函数。每个函数只采用非常基本的操作。
 
-+   `设置`: 初始化内存变量（权重）。
++ `设置`: 初始化内存变量（权重）。
 
-+   `学习`: 修改内存变量
++ `学习`: 修改内存变量
 
-+   `预测`: 从输入 $x$ 进行预测。
++ `预测`: 从输入 $x$ 进行预测。
 
 ![](img/91e35e425d80cefdc533367d79b67b16.png)
 
@@ -412,11 +436,11 @@ $$ \begin{aligned} \frac{\partial \mathcal{L}}{\partial \alpha_i} &= \sum_{j=1}^
 
 当变异父基因型时，考虑三种操作类型：
 
-1.  在一个组件函数中的随机位置插入一个随机指令或删除一个指令;
+1. 在一个组件函数中的随机位置插入一个随机指令或删除一个指令;
 
-1.  在一个组件函数中随机化所有指令;
+2. 在一个组件函数中随机化所有指令;
 
-1.  通过用随机选择替换指令的一个参数来修改指令之一（例如“交换输出地址”或“更改常量的值”）
+3. 通过用随机选择替换指令的一个参数来修改指令之一（例如“交换输出地址”或“更改常量的值”）
 
 ![](img/05f4e105c9f2dd76faa6928646062b59.png)
 
@@ -425,21 +449,38 @@ $$ \begin{aligned} \frac{\partial \mathcal{L}}{\partial \alpha_i} &= \sum_{j=1}^
 # 附录: NAS 论文摘要
 
 | 模型名称 | 搜索空间 | 搜索算法 | 子模型评估 |
+
 | --- | --- | --- | --- |
+
 | [NEAT (2002)](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf) | - | 进化算法 (遗传算法) | - |
+
 | [NAS (2017)](https://arxiv.org/abs/1611.01578) | 顺序逐层操作 | 强化学习 (REINFORCE) | 从头开始训练直到收敛 |
+
 | [MetaQNN (2017)](https://arxiv.org/abs/1611.02167) | 顺序逐层操作 | 强化学习 (Q-learning with $\epsilon$-greedy) | 训练 20 个时代 |
+
 | [HNAS (2017)](https://arxiv.org/abs/1711.00436) | 分层结构 | 进化算法 (锦标赛选择) | 训练固定次数的迭代 |
+
 | [NASNet (2018)](https://arxiv.org/abs/1707.07012) | 基于单元的 | 强化学习 (PPO) | 训练 20 个时代 |
+
 | [AmoebaNet (2018)](https://arxiv.org/abs/1802.01548) | NASNet 搜索空间 | 进化算法 (带有老化正则化的锦标赛选择) | 训练 25 个时代 |
+
 | [EAS (2018a)](https://arxiv.org/abs/1707.04873) | 网络转换 | 强化学习 (REINFORCE) | 两阶段训练 |
+
 | [PNAS (2018)](https://arxiv.org/abs/1712.00559) | NASNet 搜索空间的简化版本 | SMBO; 逐渐搜索增加复杂性的架构 | 训练 20 个时代 |
+
 | [ENAS (2018)](https://arxiv.org/abs/1802.03268) | 顺序和基于单元的搜索空间 | 强化学习 (REINFORCE) | 使用共享权重训练一个模型 |
-| [SMASH (2017)](https://arxiv.org/abs/1708.05344) | 存储器库表示 | 随机搜索 | HyperNet 预测评估架构的权重。 |
+
+
+
+| [SMASH (2017)](https://arxiv.org/abs/1708.05344) | 存储器库表示 | 随机搜索 | `HyperNet` 预测评估架构的权重。 |
+
 | [One-Shot (2018)](http://proceedings.mlr.press/v80/bender18a.html) | 一个过度参数化的一次性模型 | 随机搜索（随机清除一些路径） | 训练一次性模型 |
-| [DARTS (2019)](https://arxiv.org/abs/1806.09055) | NASNet 搜索空间 | 梯度下降（Softmax 权重覆盖操作） |
-| [ProxylessNAS (2019)](https://arxiv.org/abs/1812.00332) | 树状结构架构 | 梯度下降（BinaryConnect）或 REINFORCE |
-| [SNAS (2019)](https://arxiv.org/abs/1812.09926) | NASNet 搜索空间 | 梯度下降（具体分布） |
+
+| [DARTS (2019)](https://arxiv.org/abs/1806.09055) | `NASNet` 搜索空间 | 梯度下降（`Softmax` 权重覆盖操作） |
+
+| [ProxylessNAS (2019)](https://arxiv.org/abs/1812.00332) | 树状结构架构 | 梯度下降（`BinaryConnect`）或 `REINFORCE` |
+
+| [SNAS (2019)](https://arxiv.org/abs/1812.09926) | `NASNet` 搜索空间 | 梯度下降（具体分布） |
 
 # 引用
 
@@ -457,7 +498,7 @@ $$ \begin{aligned} \frac{\partial \mathcal{L}}{\partial \alpha_i} &= \sum_{j=1}^
   year    = "2020",
   month   = "Aug",
   url     = "https://lilianweng.github.io/posts/2020-08-06-nas/"
-} 
+}
 ```
 
 # 参考

@@ -1,8 +1,9 @@
+
 # YOLO V5——已解释和非神秘化
 
 > 原文：<https://pub.towardsai.net/yolo-v5-explained-and-demystified-4e4719891d69?source=collection_archive---------1----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## YOLO V5 —模型架构和技术细节说明
 
@@ -10,7 +11,7 @@
 
 来源:https://pixabay.com/
 
-F 从我上一篇关于 [YOLOv5](https://towardsdatascience.com/yolo-v5-is-here-b668ce2a4908) 的文章中，我收到了许多关于 YOLOv5 有何不同的信息和疑问，以及其他相关的技术疑问。
+从我上一篇关于 [YOLOv5](https://towardsdatascience.com/yolo-v5-is-here-b668ce2a4908) 的文章中，我收到了许多关于 YOLOv5 有何不同的信息和疑问，以及其他相关的技术疑问。
 
 所以，我决定再写一篇文章，解释一下 YOLOv5 中用到的一些技术细节。
 
@@ -87,7 +88,7 @@ YOLO v5 的作者决定使用泄漏 ReLU 和 [Sigmoid](https://en.wikipedia.org/
 
 Ultralytics 使用 PyTorch 的[二进制交叉熵和 Logits Loss](https://pytorch.org/docs/master/generated/torch.nn.BCEWithLogitsLoss.html) 函数来计算类别概率和对象分数的损失。
 
-我们也可以选择[聚焦损失](https://arxiv.org/abs/1708.02002)函数来计算损失。您可以选择使用 fl_gamma 超参数进行失焦训练。
+我们也可以选择[聚焦损失](https://arxiv.org/abs/1708.02002)函数来计算损失。您可以选择使用 `fl_gamma` 超参数进行失焦训练。
 
 ## 权重、偏差、参数、梯度和最终模型总结
 
@@ -118,9 +119,9 @@ Model Summary: 191 layers, 7.46816e+06 parameters, 7.46816e+06 gradients
 **随意连接:**
 
 > *领英:*https://www.linkedin.com/in/mihir-rajput/
-> 
+
 > *insta gram:*[https://www.instagram.com/ai_dev_/](https://www.instagram.com/ai_dev_/)
-> 
+
 > *Github:*https://github.com/mihir135/
-> 
+
 > 谢谢，干杯！

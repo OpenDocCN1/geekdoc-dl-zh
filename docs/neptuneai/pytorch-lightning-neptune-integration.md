@@ -1,3 +1,4 @@
+
 # 如何跟踪海王星的 PyTorch 闪电实验
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/pytorch-lightning-neptune-integration>
@@ -23,7 +24,7 @@
 *   在不改变代码的情况下，在 CPU、GPU 或 TPUs 上进行训练，
 *   琐碎的多 GPU 和多节点训练
 *   微不足道的 16 位精度支持
-*   内置性能分析器(训练器(profile=True))
+*   内置性能分析器(`训练器(profile=True)`)
 
 以及一大堆其他伟大的功能。
 
@@ -40,7 +41,7 @@
 
 ### PyTorch 闪电记录器
 
-幸运的是，PyTorch Lightning 为您提供了一个将记录器轻松连接到 pl 的选项。训练器和一个[支持的记录器](https://web.archive.org/web/20221206015925/https://pytorch-lightning.readthedocs.io/en/latest/api_references.html#loggers)可以跟踪之前提到的所有东西(和许多其他东西)是 NeptuneLogger，它保存你的实验在…你猜对了，[海王星](https://web.archive.org/web/20221206015925/https://docs.neptune.ai/integrations-and-supported-tools/model-training/pytorch-lightning)。
+幸运的是，PyTorch Lightning 为您提供了一个将记录器轻松连接到`pl.训练器`的选项和一个[支持的记录器](https://web.archive.org/web/20221206015925/https://pytorch-lightning.readthedocs.io/en/latest/api_references.html#loggers)可以跟踪之前提到的所有东西(和许多其他东西)是`NeptuneLogger`，它保存你的实验在…你猜对了，[海王星](https://web.archive.org/web/20221206015925/https://docs.neptune.ai/integrations-and-supported-tools/model-training/pytorch-lightning)。
 
 海王星不仅跟踪你的实验文物，而且:
 
@@ -62,20 +63,19 @@ neptune_logger = NeptuneLogger(
     project_name="shared/pytorch-lightning-integration")
 ```
 
-并将其传递给`Trainer`的 logger 参数，以符合您的模型。
+并将其传递给`Trainer`的`logger`参数，以符合您的模型。
 
 ```py
 from pytorch_lightning import Trainer
 
 trainer = Trainer(logger=neptune_logger)
 trainer.fit(model)
-
 ```
 
 通过这样做，您可以自动:
 
 *   记录指标和损失(并创建图表)，
-*   记录并保存超参数(如果通过 lightning hparams 定义)，
+*   记录并保存超参数(如果通过 lightning `hparams`定义)，
 *   记录硬件利用率
 *   记录 Git 信息和执行脚本
 
@@ -110,7 +110,6 @@ neptune_logger = NeptuneLogger(
     project="shared/pytorch-lightning-integration",
     tags=["pytorch-lightning", "mlp"],
 )
-
 ```
 
 ### 用 PyTorch Lightning 记录训练中的额外事情
@@ -172,7 +171,6 @@ neptune_logger = NeptuneLogger(
     project_name="shared/pytorch-lightning-integration",
     ...
 )
-
 ```
 
 …您可以继续记录🙂
@@ -207,7 +205,6 @@ neptune_logger.experiment['test/confusion_matrix'].upload(File.as_image(fig))
 
 ```py
 neptune_logger.experiment('checkpoints').upload('my/checkpoints')
-
 ```
 
 [转到本实验](https://web.archive.org/web/20221206015925/https://app.neptune.ai/shared/pytorch-lightning-integration/e/PYTOR-173293/all?path=&attribute=confusion_matrix)查看这些对象是如何被记录的:
@@ -229,7 +226,6 @@ import neptune.new as neptune
 
 project = neptune.init('shared/pytorch-lightning-integration')
 project.fetch_runs_table().to_pandas()
-
 ```
 
 或者获取一个单独的实验并用训练后计算的一些外部度量来更新它:
@@ -244,7 +240,6 @@ exp['some_external_metric'].log(0.92)
 ```py
 exp = project.get_experiments(id='PYTOR-63')[0]
 exp.log_metric('some_external_metric', 0.92)
-
 ```
 
 如你所见，你可以从 Pytorch Lightning 将很多东西记录到 Neptune。
@@ -273,8 +268,13 @@ Pytorch Lightning 是一个很棒的库，可以帮助您:
 pip install --upgrade torch pytorch-lightning>=1.5.0
     neptune-client
     matplotlib scikit-plot
-
 ```
+
+
+
+# 使用 PyTorch Lightning 与 Neptune 进行 MNIST 分类
+
+## 导入依赖
 
 ```py
 import os
@@ -289,12 +289,20 @@ from torchvision import transforms
 import matplotlib.pyplot as plt
 
 import pytorch_lightning as pl
+```
 
+## 定义超参数
+
+```py
 MAX_EPOCHS=15
 LR=0.02
 BATCHSIZE=32
 CHECKPOINTS_DIR = 'my_models/checkpoints'
+```
 
+## 定义模型
+
+```py
 class CoolSystem(pl.LightningModule):
 
     def __init__(self):
@@ -360,6 +368,11 @@ class CoolSystem(pl.LightningModule):
     def test_dataloader(self):
 
         return DataLoader(MNIST(os.getcwd(), train=False, download=True, transform=transforms.ToTensor()), batch_size=BATCHSIZE)
+```
+
+## 配置 Neptune 日志记录器
+
+```py
 from pytorch_lightning.loggers.neptune import NeptuneLogger
 
 neptune_logger = NeptuneLogger(
@@ -368,7 +381,11 @@ neptune_logger = NeptuneLogger(
     tags=["pytorch-lightning", "mlp"],
 )
 model_checkpoint = pl.callbacks.ModelCheckpoint(filepath=CHECKPOINTS_DIR)
+```
 
+## 训练与测试模型
+
+```py
 from pytorch_lightning import Trainer
 
 model = CoolSystem()
@@ -378,7 +395,11 @@ trainer = Trainer(max_epochs=MAX_EPOCHS,
                   )
 trainer.fit(model)
 trainer.test(model)
+```
 
+## 评估模型性能
+
+```py
 import numpy as np
 
 model.freeze()
@@ -412,5 +433,4 @@ neptune_logger.experiment['confusion_matrix'].log(File.as_image(fig))
 neptune_logger.experiment('checkpoints').upload(CHECKPOINTS_DIR)
 
 neptune_logger.experiment.stop()
-
 ```

@@ -1,16 +1,18 @@
+
+
 # AI 抄录歌词有多好？
 
 > 原文：<https://www.assemblyai.com/blog/how-well-does-ai-transcribe-song-lyrics/>
 
-自从行业广泛采用深度学习技术以来，人工智能识别语音的能力大幅提高。如今， [AI 转录技术](https://www.assemblyai.com)与人类转录的准确度在同一水平上。至少，人类的*言语*就是如此。我们很好奇 AI 能多好地识别歌曲中的歌词。
+自从行业广泛采用深度学习技术以来，人工智能识别语音的能力大幅提高。如今，[AI 转录技术](https://www.assemblyai.com)与人类转录的准确度在同一水平上。至少，人类的*言语*就是如此。我们很好奇 AI 能多好地识别歌曲中的歌词。
 
 唱歌和说话在音调、持续时间和强度方面有很大的不同。歌唱有更高的强度，更多的音高变化，每个乐句使用更多的空气。唱歌也少了很多吐字，多了很多对元音的强调。在日常讲话中，元音和辅音的比例大约是五比一，在歌唱中，这个比例可以高达 200 比一。这是人工智能在更大的强度和音高范围内识别语音的预期元音时间的 40 倍。基于这些差异，我们不希望自动语音识别模型能够识别超过 5%或 1/20 的歌曲。在我们下面的发现中，这被证明是大部分正确的，但是在一些场景中，我们的自动语音识别模型能够相当好地转录一首歌曲！
 
 ## 如何测试 AI 在歌词上的转录
 
-我们用 AssemblyAI 的[语音转文本 API](https://www.assemblyai.com) 转录了来自 3 种不同流派和 15 位不同艺术家的 15 首歌曲，并用 Python [jiwer](https://pypi.org/project/jiwer/) 库计算了它们的[单词错误率(WERs)](https://www.assemblyai.com/blog/word-error-rate) ，以便了解 AI 转录音乐的能力。因为我们只希望人工智能能答对 1/20，或 5%的歌曲，我们希望 WER 的分数能超过 0.95。
+我们用 AssemblyAI 的[语音转文本 API](https://www.assemblyai.com) 转录了来自 3 种不同流派和 15 位不同艺术家的 15 首歌曲，并用 Python `jiwer` 库计算了它们的[单词错误率(WERs)](https://www.assemblyai.com/blog/word-error-rate) ，以便了解 AI 转录音乐的能力。因为我们只希望人工智能能答对 1/20，或 5%的歌曲，我们希望 WER 的分数能超过 0.95。
 
-我们是如何着手分析这些歌曲的？我们使用 Python 库 youtube_dl 从 youtube 下载视频，并将音频提取到 mp3 文件中。然后我们使用 [Python Click](https://www.assemblyai.com/blog/the-definitive-guide-to-python-click/) 和 AssemblyAI 语音转文本 API 来上传和转录音频到文本文件中。我们在谷歌上查找我们所选歌曲的官方歌词，并将它们复制到文本文件中。最后，我们使用 jiwer Python 库按流派计算每首歌曲的单词错误率并进行比较。你可以在这里找到[的源代码](https://github.com/ytang07/wer_calculator)。我们下面要评估的三种类型是流行音乐、摇滚和 RnB。
+我们是如何着手分析这些歌曲的？我们使用 Python 库 `youtube_dl` 从 youtube 下载视频，并将音频提取到 mp3 文件中。然后我们使用 [Python Click](https://www.assemblyai.com/blog/the-definitive-guide-to-python-click/) 和 AssemblyAI 语音转文本 API 来上传和转录音频到文本文件中。我们在谷歌上查找我们所选歌曲的官方歌词，并将它们复制到文本文件中。最后，我们使用 `jiwer` Python 库按流派计算每首歌曲的单词错误率并进行比较。你可以在这里找到[的源代码](https://github.com/ytang07/wer_calculator)。我们下面要评估的三种类型是流行音乐、摇滚和 RnB。
 
 ## AI 对流行音乐的识别能力有多强？
 
@@ -117,3 +119,4 @@ You used to call me on my you used to you used to yeah, you used to call me on m
 使用 AssemblyAI 的无代码沙箱快速转录自己的音频文件。
 
 [Transcribe now](https://www.assemblyai.com/sandbox)
+

@@ -1,3 +1,4 @@
+
 # 我分析了 2k 数据科学家和数据工程师的工作，这是我的发现
 
 > 原文：<https://pub.towardsai.net/i-analyzed-2k-data-scientist-and-data-engineer-jobs-and-this-is-what-i-found-1ed37f98a704?source=collection_archive---------0----------------------->
@@ -28,7 +29,7 @@ Diffbot 是一个工具，可以让你在不到 1 秒钟的时间里，通过一
 
 作者图片
 
-看到搜索页面后，从选择一个实体开始。由于我们要搜索作业，我们将选择实体作业:
+看到搜索页面后，从选择一个实体开始。由于我们要搜索作业，我们将选择实体作业：
 
 ![](img/8b8d09fdde7e1f15fc0eecf34ff09e23.png)
 
@@ -46,7 +47,7 @@ Diffbot 是一个工具，可以让你在不到 1 秒钟的时间里，通过一
 
 作者图片
 
-更好的是，我们可以通过单击屏幕右上角的 CSV 按钮来下载搜索结果的 CSV 数据:
+更好的是，我们可以通过单击屏幕右上角的 CSV 按钮来下载搜索结果的 CSV 数据：
 
 ![](img/dbba92f6387f2ed4cdb8d80e4fd3f0e3.png)
 
@@ -60,7 +61,7 @@ Diffbot 是一个工具，可以让你在不到 1 秒钟的时间里，通过一
 
 重复上述步骤，得到标题`data engineer`的搜索结果。
 
-你也可以使用`gdown`访问我从 Diffbot 下载的数据:
+你也可以使用`gdown`访问我从 Diffbot 下载的数据：
 
 ```
 pip install gdown
@@ -68,35 +69,35 @@ pip install gdown
 
 # 分析和处理数据
 
-从读取数据开始:
+从读取数据开始：
 
-您的`data_scientist`数据帧应该如下所示:
+您的`data_scientist`数据帧应该如下所示：
 
 不同网站中杂乱的数据被整理成`name`、`pageUrl`、`requirements`、`summary`、`tasks`、`text`、`title`。多酷啊。
 
-接下来，我们添加一个名为`title`的附加列，指定该工作是寻找数据科学家还是数据工程师，然后合并两个数据帧:
+接下来，我们添加一个名为`title`的附加列，指定该工作是寻找数据科学家还是数据工程师，然后合并两个数据帧：
 
-接下来，过滤掉没有任何`text`的作业:
+接下来，过滤掉没有任何`text`的作业：
 
 # 首页来源
 
-最常见的页面来源是什么？从使用 [yarl](https://github.com/aio-libs/yarl) 提取页面源开始:
+最常见的页面来源是什么？从使用 [yarl](https://github.com/aio-libs/yarl) 提取页面源开始：
 
 ```
 pip install yarl
 ```
 
-然后想象前 20 页:
+然后想象前 20 页：
 
 # 可视化文本
 
-为了理解与数据科学家和数据工程师相关的工作中的常用词，我们将可视化`text`列中的短语。首先使用 [texthero](https://texthero.org/) 清理文本:
+为了理解与数据科学家和数据工程师相关的工作中的常用词，我们将可视化`text`列中的短语。首先使用 [texthero](https://texthero.org/) 清理文本：
 
 ```
 pip install texthero
 ```
 
-然后使用 wordcloud 可视化所有文本:
+然后使用 wordcloud 可视化所有文本：
 
 ```
 pip install wordcloud
@@ -108,19 +109,19 @@ pip install wordcloud
 
 我们真正感兴趣的是数据科学家和数据工程师的工作要求的区别。用[散文本](https://github.com/JasonKessler/scattertext)可以很容易地找到。
 
-从安装分散文本开始:
+从安装分散文本开始：
 
 ```
 pip install scattertext
 ```
 
-然后处理`requirements`列:
+然后处理`requirements`列：
 
-建立语料库:
+建立语料库：
 
 接下来，我们得到每个类别中每个术语的[标度 F 值](https://github.com/JasonKessler/scattertext#understanding-scaled-f-score)。
 
-获得最高数据科学家 F 分数的术语:
+获得最高数据科学家 F 分数的术语：
 
 ```
 ['quantitative', 'statistics', 'r', 'machine', 'analysis', 'field', 'science', 'ability', 'computer', 'mathematics', 'analytics', 'work', 'techniques', 'degree', 'research', 'engineering', 'business', 'mining', 'environment', 'time', 'knowledge', 'python', 'experience', 'problems', 'skills', 'years', 'math', 'team', 'languages', 'bachelor']
@@ -134,7 +135,7 @@ pip install scattertext
 
 光看课文没意思。让我们用散点图来形象化这两个职位之间的区别。
 
-运行上面的代码后，打开文件`data_science_vs_data_engineer_requirements_terms.html`，您应该会看到如下内容:
+运行上面的代码后，打开文件`data_science_vs_data_engineer_requirements_terms.html`，您应该会看到如下内容：
 
 ![](img/152d96b59f14a7d73c8251eec159c499.png)
 
@@ -142,7 +143,7 @@ pip install scattertext
 
 酷！点击[这里](https://khuyentran1401.github.io/Data-science/nlp/diffbot_examples/data_science_vs_data_engineer_requirements_terms.html)探索自己上面的剧情。
 
-对以上情节的解释:
+对以上情节的解释：
 
 *   一个点越蓝，它就越与数据科学家这个头衔联系在一起
 *   圆点越红，就越与数据工程师这个头衔联系在一起
@@ -166,7 +167,7 @@ pip install scattertext
 
 我们可以[将类似的方法](https://github.com/khuyentran1401/Data-science/blob/master/nlp/diffbot_examples/data_scientist_vs_data_engineer_task.ipynb)应用于`task`栏，以比较数据科学家和数据工程师之间的任务差异。
 
-下面是结果:
+下面是结果：
 
 ![](img/76d9f030bdf92ff6a5462edd00e0d4ca.png)
 
@@ -180,17 +181,17 @@ pip install scattertext
 
 获得一份适合你技能和兴趣的工作需要你理解它的期望和任务。既然用 Diffbot 和 Python 不需要花太多力气就能得到上面这样的洞见，为什么不试一试呢？
 
-在这里，您可以随意使用本文的代码:
+在这里，您可以随意使用本文的代码：
 
 [](https://github.com/khuyentran1401/Data-science/tree/master/nlp/diffbot_examples) [## 数据科学/NLP/diff bot _ master khuyentran 1401/数据科学示例
 
 ### 收集有用的数据科学主题以及代码和文章-数据科学/NLP/diff bot _ master 上的示例…
 
-github.com](https://github.com/khuyentran1401/Data-science/tree/master/nlp/diffbot_examples) 
+github.com](https://github.com/khuyentran1401/Data-science/tree/master/nlp/diffbot_examples)
 
 我喜欢写一些基本的数据科学概念，并尝试不同的算法和数据科学工具。你可以在 LinkedIn 和 Twitter 上与我联系。
 
-如果你想查看我写的所有文章的代码，请点击这里。在 Medium 上关注我，了解我的最新数据科学文章，例如:
+如果你想查看我写的所有文章的代码，请点击这里。在 Medium 上关注我，了解我的最新数据科学文章，例如：
 
 [](/visualize-gender-specific-tweets-with-scattertext-5167e4600025) [## 用分散文本可视化特定性别的推文
 
@@ -204,7 +205,7 @@ towardsdatascience.com](https://towardsdatascience.com/pyvis-visualize-interacti
 
 ### 从 Github 上的顶级机器学习档案中获得见解
 
-towardsdatascience.com](https://towardsdatascience.com/i-scraped-more-than-1k-top-machine-learning-github-profiles-and-this-is-what-i-found-1ab4fb0c0474) [](https://towardsdatascience.com/top-6-python-libraries-for-visualization-which-one-to-use-fe43381cd658) [## 可视化的 6 大 Python 库:使用哪一个？
+towardsdatascience.com](https://towardsdatascience.com/i-scraped-more-than-1k-top-machine-learning-github-profiles-and-this-is-what-i-found-1ab4fb0c0474) [](https://towardsdatascience.com/top-6-python-libraries-for-visualization-which-one-to-use-fe43381cd658) [## 可视化的 6 大 Python 库：使用哪一个？
 
 ### 对使用哪种可视化工具感到困惑？我为你分析了每个图书馆的利弊
 

@@ -1,25 +1,39 @@
+
 # Python 和 ChatGPT 氛围编程入门
 
-
 > 原文：[USING CHATGPT: MADE EASY](https://annas-archive.gl/md5/2553725c58eaf8c51162b1941160f222)
-> 
+>
 > 译者：[飞龙](https://github.com/wizardforcel)
-> 
+>
 > 协议：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## 前言
 
 在本书中，我们带您进行一次有趣、实用的 Vibe 编码速成课程，使用 Python 和 ChatGPT。通过 Vibe 编码，您将使用 ChatGPT 和 Python 为您构建应用程序，而无需进行复杂的编码，同时您专注于大的概念。
 
-在本书的过程中，我们将介绍如何在几分钟内构建功能性的个人应用程序，包括：- 下载 YouTube 内容 - 通过 API/网络爬虫获取比特币价格 - 自动化网络浏览 - 文本转语音 - 使用 Elevenlabs API 生成声音克隆 - 自动化电子邮件
+在本书的过程中，我们将介绍如何在几分钟内构建功能性的个人应用程序，包括：
 
+- 下载 YouTube 内容
+- 通过 API/网络爬虫获取比特币价格
+- 自动化网络浏览
+- 文本转语音
+- 使用 Elevenlabs API 生成声音克隆
+- 自动化电子邮件
 - 计算机视觉
+- 创建和托管网站
+- 创建 Flappy Bird 游戏
+- 使用 OpenAI API 进行语音到文本和摘要
+- 创建 Telegram 机器人
+- 创建 RAG
+- 与 PDF 应用程序聊天
 
-- 创建和托管网站 - 创建 Flappy Bird 游戏 - 使用 OpenAI API 进行语音到文本和摘要 - 创建 Telegram 机器人 - 创建 RAG - 与 PDF 应用程序聊天 获取书籍更新
+### 获取书籍更新
 
-要接收书籍的更新版本，请通过发送邮件至 support@i-ducate.com 订阅我们的邮件列表。我试图更新我的书籍以使用最新的软件、库版本，并将更新本书中的代码/内容。因此，请订阅我的列表以接收更新副本！
+要接收书籍的更新版本，请通过发送邮件至 `support@i-ducate.com` 订阅我们的邮件列表。我试图更新我的书籍以使用最新的软件、库版本，并将更新本书中的代码/内容。因此，请订阅我的列表以接收更新副本！
 
-伴侣视频课程 通过发送邮件至 support@i-ducate.com 联系我以获取本书的伴侣视频。一些示例在视频中展示得更好。有关本书的评论或问题也可以发送至同一邮箱。
+### 伴侣视频课程
+
+通过发送邮件至 `support@i-ducate.com` 联系我以获取本书的伴侣视频。一些示例在视频中展示得更好。有关本书的评论或问题也可以发送至同一邮箱。
 
 # 第一章 - 简介
 
@@ -47,45 +61,45 @@
 
 要有效地完成这项任务，你需要具备基本编程概念的最小可行知识，以便解锁这项技能。
 
-Vibe 编码是“糟糕”的编码吗？
+### Vibe 编码是“糟糕”的编码吗？
 
 Vibe 编码并不是关于编写完美的代码。它是一种拥抱实用的“完成任务”的方法，尤其是在构建通常不需要与商业软件相同标准的个人应用程序时。你正在为自己编写代码，增加你的技能栈，并将其与你的其他技能相结合。
 
-为什么 Vibe 编码是一个好的开始
+### 为什么 Vibe 编码是一个好的开始
 
 Vibe 编码的学习曲线比传统的编程课程要平缓得多，实验想法、探索库和 API 很有趣，并为构建软件和应用程序提供了一种新颖实用的方法。你可以为自己创建它们，无论是为了娱乐、工作还是好奇心。你可以创建的东西太多了！
 
-那么，如何感受代码的魅力？
+### 那么，如何感受代码的魅力？
 
-你将从询问一个 LLM 开始——我们将使用 ChatGPT。简单来说
+你将从询问一个 LLM 开始——我们将使用 ChatGPT。简单来说：
 
 1. 提示你想要的 app
-
 2. 复制并粘贴它生成的代码。
-
 3. 只需运行代码（无需阅读）。
-
 4. 如果有错误或需要更改，复制粘贴错误或从 LLM 请求调整。
-
 5. 重复。
 
 ## 使用 Python
 
 我们将在本书中使用 Python。Python 是一种读起来有点像英语但有自己的语法的编程语言。我们选择 Python 是因为 LLMs 对其进行了很好的训练。任何语言的编程基础经验都将很有用，但您不需要深入学习 Python。
 
-您需要在您的机器上安装 Python。它可能已经安装了；如果没有，可以免费从 python.org 下载。网上有很多教程，或者您可以要求 ChatGPT 引导您完成设置。
+您需要在您的机器上安装 Python。它可能已经安装了；如果没有，可以免费从 `python.org` 下载。网上有很多教程，或者您可以要求 ChatGPT 引导您完成设置。
 
-要编写和运行 Python 程序，您需要一个代码编辑器。我推荐 VS Code，这是一个免费的 Mac 和 Windows 代码编辑器，可以从 code.visualstudio.com 下载。在 VS Code 中，您将使用终端窗口——屏幕底部的简单界面来运行您的代码、复制粘贴错误和查看结果。
+要编写和运行 Python 程序，您需要一个代码编辑器。我推荐 VS Code，这是一个免费的 Mac 和 Windows 代码编辑器，可以从 `code.visualstudio.com` 下载。在 VS Code 中，您将使用终端窗口——屏幕底部的简单界面来运行您的代码、复制粘贴错误和查看结果。
 
-Python 库
+### Python 库
 
 Python 库是免费的功能集合，可以为您的程序添加功能。有数千个用于数据库、数学、图形、计算机视觉等库。每个库通常都需要您使用以下方式在您的机器上安装它：
 
+```
 pip install [库名称]
+```
 
 并在您的代码中使用它们：
 
+```
 import [库名称]
+```
 
 我们将在稍后探索许多此类示例。
 
@@ -95,11 +109,13 @@ import [库名称]
 
 第一个典型的编程项目是“Hello World！”这是一个简单的程序，显示“Hello World！”
 
-让我们去 chatgpt.com 并说，“创建一个 Python hello world 程序”：
+让我们去 `chatgpt.com` 并说，“创建一个 Python hello world 程序”：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc114.jpg)
 
-这里是输出结果！![image_rsrc115.jpg](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc115.jpg)
+这里是输出结果！
+
+![image_rsrc115.jpg](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc115.jpg)
 
 我们不需要阅读它——只需复制它。然后在 VSCode 中创建一个新的 Python 文件：
 
@@ -113,7 +129,7 @@ import [库名称]
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc118.jpg)
 
-我们需要保存它。让我们称它为"hello.py"：
+我们需要保存它。让我们称它为 `hello.py`：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc119.jpg)
 
@@ -127,13 +143,15 @@ import [库名称]
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11B.jpg)
 
-我们可以在响应中看到，我们可以使用 pytube 库下载 YouTube 视频。让我们在 VSCode 终端中运行 pytube 来安装它：
+我们可以在响应中看到，我们可以使用 `pytube` 库下载 YouTube 视频。让我们在 VSCode 终端中运行 `pytube` 来安装它：
 
+```
 pip install pytube
+```
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11C.jpg)
 
-然后我们按照 pytube 使用说明的其余部分进行操作：
+然后我们按照 `pytube` 使用说明的其余部分进行操作：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11D.jpg)
 
@@ -141,7 +159,7 @@ pip install pytube
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11E.jpg)
 
-让我们运行它。我将称它为 youtube.py。现在当我运行它时，我得到一个错误消息，如下所示：
+让我们运行它。我将称它为 `youtube.py`。现在当我运行它时，我得到一个错误消息，如下所示：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11F.jpg)
 
@@ -155,7 +173,9 @@ pip install pytube
 
 如果我运行：
 
+```
 pip3 install pytube
+```
 
 再次运行应用程序，程序运行！
 
@@ -167,7 +187,7 @@ pip3 install pytube
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11K.jpg)
 
-再次，将错误复制粘贴到 ChatGPT
+再次，将错误复制粘贴到 ChatGPT：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11M.jpg)
 
@@ -177,11 +197,13 @@ pip3 install pytube
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11N.jpg)
 
-它建议使用 yt-dlp。所以我们来做：
+它建议使用 `yt-dlp`。所以我们来做：
 
+```
 pip3 install yt-dlp
+```
 
-然后将整个代码复制粘贴到替换 youtube.py，我得到了另一个错误：
+然后将整个代码复制粘贴到替换 `youtube.py`，我得到了另一个错误：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11P.jpg)
 
@@ -193,7 +215,7 @@ pip3 install yt-dlp
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11S.jpg)
 
-这次，程序成功运行并下载了视频（可能是与 youtube.py 相同的文件夹）！
+这次，程序成功运行并下载了视频（可能是与 `youtube.py` 相同的文件夹）！
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11T.jpg)
 
@@ -205,11 +227,13 @@ pip3 install yt-dlp
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11U.jpg)
 
-程序从 coingecko.com 的 API 中检索最新的比特币价格。
+程序从 `coingecko.com` 的 API 中检索最新的比特币价格。
 
-所以我复制并粘贴了代码。在运行之前，我用以下方式安装 requests：
+所以我复制并粘贴了代码。在运行之前，我用以下方式安装 `requests`：
 
+```
 pip3 install requests
+```
 
 现在，让我们运行它：
 
@@ -223,13 +247,13 @@ pip3 install requests
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11W.jpg)
 
-ChatGPT 建议使用一个名为 BeautifulSoup 的库，该库用于解析 HTML 代码。让我们复制粘贴此代码，安装库并尝试一下：
+ChatGPT 建议使用一个名为 `BeautifulSoup` 的库，该库用于解析 HTML 代码。让我们复制粘贴此代码，安装库并尝试一下：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11X.jpg)
 
 很遗憾，价格未找到。似乎我们需要提供更多 HTML 结构的详细信息，以便我们的程序知道从哪里收集价格。
 
-我们可以查看 coinmarketcap.com/currencies/bitcoin/：
+我们可以查看 `coinmarketcap.com/currencies/bitcoin/`：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc11Y.jpg)
 
@@ -251,7 +275,7 @@ ChatGPT 建议使用一个名为 BeautifulSoup 的库，该库用于解析 HTML 
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc122.jpg)
 
-ChatGPT 确定价格存储在 HTML 结构中的 span 标签内，现在它正在修改代码：
+ChatGPT 确定价格存储在 HTML 结构中的 `span` 标签内，现在它正在修改代码：
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc123.jpg)
 
@@ -287,15 +311,21 @@ ChatGPT 确定价格存储在 HTML 结构中的 span 标签内，现在它正在
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12A.jpg)
 
-如果我们查看代码，我们可以看到它导入了 Google Text-to-Speech 库，from gtts import gTTS。它从用户那里接收文本，然后调用一个函数来创建并保存为 MP3 格式的音频文件。
+如果我们查看代码，我们可以看到它导入了 Google Text-to-Speech 库，`from gtts import gTTS`。它从用户那里接收文本，然后调用一个函数来创建并保存为 MP3 格式的音频文件。
 
-首先，运行：pip install gtts
+首先，运行：
+
+```
+pip install gtts
+```
 
 现在，运行文件并输入一些简单的内容，例如，“你好，你怎么样？”
 
+
+
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12B.jpg)
 
-音频文件将被保存为类似 output.mp3 的文件：
+音频文件将被保存为类似`output.mp3`的文件：
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12C.jpg)
 
@@ -307,7 +337,7 @@ ChatGPT 确定价格存储在 HTML 结构中的 span 标签内，现在它正在
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12D.jpg)
 
-它告诉我们使用 pyttsx3 库来处理不同的语言和口音，并提供了更新的脚本：
+它告诉我们使用`pyttsx3`库来处理不同的语言和口音，并提供了更新的脚本：
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12E.jpg)
 
@@ -315,7 +345,7 @@ ChatGPT 确定价格存储在 HTML 结构中的 span 标签内，现在它正在
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12F.jpg)
 
-我们正在看到一个声音列表。如果我们选择一个声音并提供文本，它就会工作！现在，声音听起来可能相当机械。如果您想要更高品质的声音或克隆名人的声音，我们可以使用 Elevenlabs API，我们将在下一节中探讨。
+我们正在看到一个声音列表。如果我们选择一个声音并提供文本，它就会工作！现在，声音听起来可能相当机械。如果您想要更高品质的声音或克隆名人的声音，我们可以使用`Elevenlabs API`，我们将在下一节中探讨。
 
 ## 使用 Elevenlabs API 生成声音克隆
 
@@ -325,7 +355,7 @@ ChatGPT 确定价格存储在 HTML 结构中的 span 标签内，现在它正在
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12G.jpg)
 
-让我们提示，“创建一个使用 elevenlabs API 克隆声音并使用用户输入文本生成音频文件的 Python 程序”：
+让我们提示，“创建一个使用`elevenlabs API`克隆声音并使用用户输入文本生成音频文件的 Python 程序”：
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12H.jpg)
 
@@ -353,7 +383,7 @@ ChatGPT 确定价格存储在 HTML 结构中的 span 标签内，现在它正在
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc12R.jpg)
 
-你应该会听到你输入文本的语音音频文件（例如 audio.mp3）！
+你应该会听到你输入文本的语音音频文件（例如`audio.mp3`）！
 
 ## 邮件自动化
 
@@ -449,31 +479,27 @@ ChatGPT 使用了几个高级计算机视觉库进行图像识别，但我们不
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13B.jpg)
 
-ChatGPT 建议使用 Flask 来渲染网站。我们必须创建一个包含“index.html”的“templates”文件夹，其代码如下：![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13C.jpg)
+ChatGPT 建议使用 Flask 来渲染网站。我们必须创建一个包含`index.html`的`templates`文件夹，其代码如下：![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13C.jpg)
 
-确保您将 YouTube、Twitter 和 Gumroad 链接替换为您自己的：…
+确保您将 YouTube、Twitter 和 Gumroad 链接替换为您自己的：
 
+```
 <body>
-
 <div class="logo"></div>
-
 <div class="links">
-
 [YouTube](https://www.youtube.com/@codeschool-r8q) [Twitter](https://x.com/greglim81) [Gumroad](https://greglim.gumroad.com/)
-
 </body>
-
-…
+```
 
 我还要求 ChatGPT 为我生成一个标志：
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13D.jpg)
 
-下载它并将其放置在“static”文件夹中。
+下载它并将其放置在`static`文件夹中。
 
 最后，将主要代码复制粘贴到一个 Python 文件中并运行它：![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13E.jpg)
 
-网站将在本地运行，以我的情况为例：127.0.0.1:5000
+网站将在本地运行，以我的情况为例：`127.0.0.1:5000`
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13F.jpg)
 
@@ -495,13 +521,13 @@ ChatGPT 建议使用 Flask 来渲染网站。我们必须创建一个包含“in
 
 现在，假设我想“在不使用 Twitter API 的情况下嵌入我的最新 Twitter 帖子”：![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13N.jpg)
 
-它更新了我的 index.html，并添加了一个 Twitter 小部件：
+它更新了我的`index.html`，并添加了一个 Twitter 小部件：
 
 ![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13P.jpg)
 
 如果我们想更改页面布局以使 Twitter 小部件更宽，让我们提示 ChatGPT：![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13R.jpg)
 
-复制粘贴更新的 index.html，现在我们有了：![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13S.jpg)
+复制粘贴更新的`index.html`，现在我们有了：![图片](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc13S.jpg)
 
 我希望你能理解这个想法，只需简单地提示 ChatGPT 提出改进你网站的建议，并选择一个具体的建议来实施，然后是下一个，再下一个！
 
@@ -541,19 +567,21 @@ PythonAnywhere.com 有一个免费计划，所以只需注册创建一个账户�
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc141.jpg)
 
-这是“flask_app.py”文件：
+这是`flask_app.py`文件：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc142.jpg)
 
 这是一个默认文件。如果你点击它，你会看到“Hello from Flask”——这就是 PythonAnywhere 现在正在渲染的内容：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc143.jpg)
 
-返回到“我的站点”，删除“flask_app.py”并上传我们之前为我们的网站创建的 Python 文件。以我的情况为例：“page.py”![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc144.jpg)
 
-记住，在我们的“我的站点”文件夹中，我们还需要一个“templates”和“static”文件夹。所以，在“目录”下输入“templates”并点击“新建目录”：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc145.jpg)
 
-现在你已经进入了“templates”文件夹，你需要上传“index.html”文件：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc146.jpg)
+返回到“我的站点”，删除`flask_app.py`并上传我们之前为我们的网站创建的 Python 文件。以我的情况为例：`page.py`![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc144.jpg)
 
-接下来，回到“我的站点”，创建“static”文件夹并上传“logo.png”：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc147.jpg)
+记住，在我们的“我的站点”文件夹中，我们还需要一个`templates`和`static`文件夹。所以，在“目录”下输入`templates`并点击“新建目录”：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc145.jpg)
+
+现在你已经进入了`templates`文件夹，你需要上传`index.html`文件：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc146.jpg)
+
+接下来，回到“我的站点”，创建`static`文件夹并上传`logo.png`：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc147.jpg)
 
 返回到“Web”：
 
@@ -563,11 +591,11 @@ PythonAnywhere.com 有一个免费计划，所以只需注册创建一个账户�
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc149.jpg)
 
-在这里，将“flask_app”（我们删除的文件名）更改为你上传的文件名，例如‘page’
+在这里，将`flask_app`（我们删除的文件名）更改为你上传的文件名，例如`page`
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14A.jpg)
 
-基本上，它是从“page.py”导入的。点击“保存”。返回到“Web”，并重新加载网页：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14B.jpg)
+基本上，它是从`page.py`导入的。点击“保存”。返回到“Web”，并重新加载网页：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14B.jpg)
 
 点击 URL，你应该能看到你的网页！
 
@@ -583,7 +611,7 @@ PythonAnywhere.com 有一个免费计划，所以只需注册创建一个账户�
 
 要开始，我们将要求 ChatGPT 帮助我们创建一个 Flappy Bird 游戏：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14E.jpg)
 
-ChatGPT 决定使用一个名为"pygame"的库，该库是为简单游戏开发的。代码已经准备好了。它不到 100 行：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14F.jpg)
+ChatGPT 决定使用一个名为`pygame`的库，该库是为简单游戏开发的。代码已经准备好了。它不到 100 行：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14F.jpg)
 
 让我们复制、粘贴并运行它。好的，它就像 Flappy Bird，而且它在滚动（联系 support@i-ducate.com 以获取本章的视频版本）：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14G.jpg)
 
@@ -591,11 +619,9 @@ ChatGPT 决定使用一个名为"pygame"的库，该库是为简单游戏开发�
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14H.jpg)
 
-确保你添加一个 cloud.png，无论是从互联网下载还是让 ChatGPT 为你生成。复制粘贴并运行代码。我们现在有了滚动云彩，给鸟儿向前移动的印象。
+确保你添加一个`cloud.png`，无论是从互联网下载还是让 ChatGPT 为你生成。复制粘贴并运行代码。我们现在有了滚动云彩，给鸟儿向前移动的印象。
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14J.jpg)
-
-.
 
 接下来，我们为鸟儿添加可以收集的硬币：
 
@@ -605,7 +631,7 @@ ChatGPT 决定使用一个名为"pygame"的库，该库是为简单游戏开发�
 
 现在，游戏可能太难玩了。所以我给出了提示：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14N.jpg)
 
-复制粘贴并运行代码。现在，在游戏开始之前，我可以选择难度：.
+复制粘贴并运行代码。现在，在游戏开始之前，我可以选择难度：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14P.jpg)
 
@@ -625,7 +651,7 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14W.jpg)
 
-在代码中，现在正在加载"music.mp3"：
+在代码中，现在正在加载`music.mp3`：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14X.jpg)
 
@@ -645,7 +671,7 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc14Z.jpg)
 
-让我们安装 openai 库。接下来，ChatGPT 建议使用 Whisper 模型并创建我们自己的 Open AI 密钥：
+让我们安装`openai`库。接下来，ChatGPT 建议使用 Whisper 模型并创建我们自己的 Open AI 密钥：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc150.jpg)
 
@@ -659,7 +685,7 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc152.jpg)
 
-我提供了一个样本.wav 文件，程序成功转录了我的音频文件：
+我提供了一个样本`.wav`文件，程序成功转录了我的音频文件：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc153.jpg)
 
@@ -685,11 +711,11 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 要使用此代码，我们需要使用 Telegram 和名为 BotFather 的服务创建一个 Telegram 机器人。
 
-在 Telegram 中，转到 BotFather Telegram 账户并输入/newbot：
+在 Telegram 中，转到 BotFather Telegram 账户并输入`/newbot`：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc158.jpg)
 
-选择一个名称——我们将它命名为"VibeCodingPythonBot”（它必须是可用的）：
+选择一个名称——我们将它命名为`VibeCodingPythonBot`（它必须是可用的）：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc159.jpg)
 
@@ -703,7 +729,7 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc15B.jpg)
 
-然后，通过访问 api.telegram.org/bot<your_token>/getUpdates 获取聊天 ID
+然后，通过访问`api.telegram.org/bot<your_token>/getUpdates`获取聊天 ID
 
 在您的浏览器中：
 
@@ -733,7 +759,7 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 然而，前端目前是通过终端。假设我想让前端成为一个 Web UI。我可以提示：![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc15H.jpg)
 
-我可以将其复制粘贴，并使用以下命令运行 streamlit 应用程序：
+我可以将其复制粘贴，并使用以下命令运行`streamlit`应用程序：
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc15J.jpg)
 
@@ -749,7 +775,7 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 ![](img/vibe-coding-for-beginners-with-python-and-chatgpt-image_rsrc15N.jpg)
 
-结束语
+# 结束语
 
 首先，恭喜！你已经学会了如何提示 LLMs 生成代码并运行它。这是你的新超能力。
 
@@ -761,7 +787,7 @@ ChatGPT 还解释了他们如何通过改变某些推荐值来使游戏更容易
 
 如果您不喜欢这本书，或者觉得我应该涵盖某些额外的主题，请通过电子邮件告诉我们。这本书会因为像您这样的读者而变得更好。如果您喜欢这本书，我也非常感谢您能给我们留下评论。谢谢，祝您一切顺利！
 
-关于作者
+# 关于作者
 
 Greg Lim 是一位技术专家，也是几本编程书籍的作者。Greg 在高等教育机构教授编程已有多年经验，他特别强调通过实践学习。
 

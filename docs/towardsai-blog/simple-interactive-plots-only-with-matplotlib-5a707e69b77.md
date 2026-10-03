@@ -1,8 +1,9 @@
+
 # 仅使用 Matplotlib 的简单交互式绘图
 
 > 原文：<https://pub.towardsai.net/simple-interactive-plots-only-with-matplotlib-5a707e69b77?source=collection_archive---------6----------------------->
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 使用比 Plotly 更简单的语法
 

@@ -1,4 +1,5 @@
-# Python 中的文本挖掘:步骤和示例
+
+# Python 中的文本挖掘：步骤和示例
 
 > 原文：<https://pub.towardsai.net/text-mining-in-python-steps-and-examples-78b3f8fd913b?source=collection_archive---------0----------------------->
 
@@ -22,7 +23,7 @@
 
 > **自然语言处理(NLP)是处理人类语言的计算机科学和人工智能的一部分。**
 
-换句话说，NLP 是文本挖掘的一个组成部分，它执行一种特殊的语言分析，本质上是帮助机器“阅读”文本。它使用不同的方法来破译人类语言中的歧义，包括以下内容:自动摘要、词性标注、消歧、组块，以及消歧和自然语言理解和识别。我们将一步一步地看到使用 Python 的所有过程。
+换句话说，NLP 是文本挖掘的一个组成部分，它执行一种特殊的语言分析，本质上是帮助机器“阅读”文本。它使用不同的方法来破译人类语言中的歧义，包括以下内容：自动摘要、词性标注、消歧、组块，以及消歧和自然语言理解和识别。我们将一步一步地看到使用 Python 的所有过程。
 
 ![](img/ebbc6fdc2512d181c6b0ce56e371f10a.png)
 
@@ -32,9 +33,9 @@
 
 ## 标记化
 
-标记化是自然语言处理的第一步。它是将字符串分解成记号的过程，这些记号又是小的结构或单元。标记化包括三个步骤:将复杂的句子分解成单词，理解每个单词相对于句子的重要性，以及最终对输入句子产生结构描述。
+标记化是自然语言处理的第一步。它是将字符串分解成记号的过程，这些记号又是小的结构或单元。标记化包括三个步骤：将复杂的句子分解成单词，理解每个单词相对于句子的重要性，以及最终对输入句子产生结构描述。
 
-## **代码:**
+## **代码：**
 
 ```
 # Importing necessary library
@@ -285,7 +286,7 @@ Tree('S', [Tree('GPE', [('Google', 'NNP')]), ("'s", 'POS'), Tree('ORGANIZATION',
 
 ![](img/44114398758bad1dcc5d4502f8b9d89d.png)
 
-参赛:nltk.org
+参赛：nltk.org
 
 ## 密码
 
@@ -310,10 +311,14 @@ print(result)
 
 你也可以在 [KDnuggets 上阅读这篇文章。](https://www.kdnuggets.com/2020/05/text-mining-python-steps-examples.html)
 
-## 参考:
+## 参考：
 
 1.  [https://www . expert system . com/natural-language-processing-and-text-mining/](https://www.expertsystem.com/natural-language-processing-and-text-mining/)
+
 2.  https://www.nltk.org
+
 3.  【https://www.edureka.co 
+
 4.  [https://www . geeks forgeeks . org/NLP-chunk-tree-to-text-and-chaining-chunk-transformation/](https://www.geeksforgeeks.org/nlp-chunk-tree-to-text-and-chaining-chunk-transformation/)
+
 5.  [https://www . geeks forgeeks . org/part-speech-tagging-stop-words-using-nltk-python/](https://www.learntek.org/blog/categorizing-pos-tagging-nltk-python/)

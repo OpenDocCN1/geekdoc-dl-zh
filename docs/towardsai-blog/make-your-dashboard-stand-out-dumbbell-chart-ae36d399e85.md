@@ -1,3 +1,5 @@
+
+
 # 让你的仪表盘脱颖而出——哑铃图表
 
 > 原文：<https://pub.towardsai.net/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85?source=collection_archive---------3----------------------->
@@ -6,47 +8,34 @@
 
 图片由 tableau.com 拍摄
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 打动你的观众和老板！
 
-对我来说，Tableau 是唯一一种允许我作为艺术家进行数据科学研究的工具。然而，如果每个人都用 Tableau 做同样的可视化，那就没什么意思了。这篇文章是我的系列文章“让你的仪表板脱颖而出”中的一集，该系列文章为你提供了一些精彩但非默认的可视化想法。如果你对我来说是新的，一定要看看下面的文章:
+对我来说，`Tableau`是唯一一种允许我作为艺术家进行数据科学研究的工具。然而，如果每个人都用`Tableau`做同样的可视化，那就没什么意思了。这篇文章是我的系列文章“让你的仪表板脱颖而出”中的一集，该系列文章为你提供了一些精彩但非默认的可视化想法。如果你对我来说是新的，一定要看看下面的文章:
 
-[](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f) [## 让您的仪表板脱颖而出—填充百分比球图
+- [让您的仪表板脱颖而出—填充百分比球图](https://pub.towardsai.net/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f)
+- [让您的仪表板脱颖而出-虚线进度图](https://pub.towardsai.net/make-your-dashboard-stand-out-dotted-progress-chart-69b6a064a7d4)
+- [让您的仪表板脱颖而出—平铺地图](https://pub.towardsai.net/make-your-dashboard-stand-out-tile-map-e5d0b19387e8)
+- [让你的仪表板脱颖而出-华夫格图](https://pub.towardsai.net/make-your-dashboard-stand-out-waffle-chart-70232488ebba)
 
-### 打动你的观众和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f) [](/make-your-dashboard-stand-out-dotted-progress-chart-69b6a064a7d4) [## 让您的仪表板脱颖而出-虚线进度图
-
-### 用一种创造性的选择打动你的观众！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-dotted-progress-chart-69b6a064a7d4) [](/make-your-dashboard-stand-out-tile-map-e5d0b19387e8) [## 让您的仪表板脱颖而出—平铺地图
-
-### 让您的仪表板脱颖而出—平铺地图
-
-让您的仪表板脱颖而出—瓷砖 Mappub.towardsai.net](/make-your-dashboard-stand-out-tile-map-e5d0b19387e8) [](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) [## 让你的仪表板脱颖而出-华夫格图
-
-### 打动你的客户和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) 
-
-(*未完待续*
+(*未完待续*)
 
 在这篇文章中，我将向您展示一个理想的选项来说明分类/二进制数据之间的比较— **哑铃图**。
 
 GIF By [MightyMike](https://giphy.com/TeamTO/)
 
-# 主意
+## 主意
 
-很容易推断出它的名字来自哪里；如果没有，就想象下面的图表是由一堆堆叠着重量铃的棍子合成的。
+很容易推断出它的名字从哪里来；如果没有，就想象下面的图表是由一堆堆叠着重量铃的棍子合成的。
 
 ![](img/688ce007073b6733c8429651ca298fa4.png)
 
 作者图片
 
-从形态上看，“钟”可以看作是 Tableau 中的圆圈标记，而“棒”则是路径。所以对于细节，我们开始吧！
+从形态上看，“钟”可以看作是`Tableau`中的圆圈标记，而“棒”则是路径。所以对于细节，我们开始吧！
 
-# 履行
+## 履行
 
 首先，我将展示全国性别人口的数字差距，这是数据源的样子:
 
@@ -64,7 +53,7 @@ GIF By [MightyMike](https://giphy.com/TeamTO/)
 
 作者图片
 
-# 预先的
+## 预先的
 
 如果我们只能想出一个选择，那就没有意思了！在这个图表上，一个简单但令人印象深刻的改进是突出显示与两个实体的关系相对应的棒的颜色。例如，如果在一个状态下，女性的数量大于男性，那么用红色显示该棒；否则(虽然在美国似乎不存在)，用另一种颜色显示。
 
@@ -83,7 +72,7 @@ ELSE “Males are more than females” END
 
 作者图片
 
-Dumbell 图表的另一个变体可以用来反映排名的变化。我以几个世纪以来一些国家的人口为例。我想要的是他们在人口方面的排名，而不是简单的价值，在这段时间里发生了什么变化。让我们看一下数据:
+`Dumbell`图表的另一个变体可以用来反映排名的变化。我以几个世纪以来一些国家的人口为例。我想要的是他们在人口方面的排名，而不是简单的价值，在这段时间里发生了什么变化。让我们看一下数据:
 
 为了简化问题，我只考虑了一些目前人口最多的国家，包括中国、印度、美国、法国、德国和日本，从 1500 年到 2000 年。现在，创建一个新的计算字段，根据人口统计数据对国家进行排名:
 
@@ -107,12 +96,9 @@ RANK_UNIQUE(SUM([Population by Country]), 'desc')
 
 作者图片
 
-# 在我走之前…
+## 在我走之前…
 
 谢谢你坚持到这里！你的耐心阅读是对我最大的鼓励！如果你对我的原创作品感兴趣，去看看我的[公众画廊](https://public.tableau.com/profile/memphis4346#!/vizhome/DumbbellChart_16199172245490/Peak?publish=yes)！
 
- [## Tableau 公共
+- [Tableau 公共](https://public.tableau.com/profile/memphis4346#!/vizhome/DumbbellChart_16199172245490/Peak)
 
-### 编辑描述
-
-public.tableau.com](https://public.tableau.com/profile/memphis4346#!/vizhome/DumbbellChart_16199172245490/Peak)

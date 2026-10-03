@@ -1,3 +1,4 @@
+
 # 10 个让你兴奋不已的人工智能网站！第二部分
 
 > 原文：<https://pub.towardsai.net/10-ai-websites-that-will-excite-you-to-the-core-part-2-36c233e76401?source=collection_archive---------0----------------------->
@@ -28,7 +29,7 @@ pub.towardsai.net](/10-ai-websites-that-will-excite-you-to-the-core-3b08a3b9868b
 
 beta.openai.com](https://beta.openai.com/playground) 
 
-型号:基于 **GPT-3** 型号，称为**达芬奇、居里、巴贝奇和阿达**。您可以根据您的使用情况选择以上任何一种。
+型号：基于 **GPT-3** 型号，称为**达芬奇、居里、巴贝奇和阿达**。您可以根据您的使用情况选择以上任何一种。
 
 ![](img/d6de335e4d4ed7a6949bee007780360c.png)
 
@@ -38,14 +39,14 @@ beta.openai.com](https://beta.openai.com/playground)
 
 要求写代码[图片由作者提供]
 
-# 2]Deepfakes web
+# 2] Deepfakes web
 
 ![](img/5d01f10ee73bb153487a9ac03cbc4187.png)
 
 deepfakes 网站的视频
 
 > 埃隆·马斯克还是莱昂纳多·迪卡普里奥？？？
-> 
+
 > 有趣的是，两者都有！！！！！
 
 ## 什么是 deepfakes？
@@ -58,7 +59,7 @@ Deepfakes 是一种合成媒体，在这种媒体中，现有图像或视频中�
 
 deepfakesweb.com](https://deepfakesweb.com/) 
 
-# 3]推理工具
+# 3] 推理工具
 
  [## 推断工具
 
@@ -74,7 +75,7 @@ app.inferkit.com](https://app.inferkit.com/demo)
 
 要求以“我最喜欢的板球运动员”为题写一篇文章
 
-# 4]tensorflow 游乐场
+# 4] TensorFlow 游乐场
 
 ![](img/b5639ad8621e4d73e962f029b7211bb6.png)
 
@@ -90,7 +91,7 @@ deep playground 是使用 d3.js 以**类型脚本**编写的神经网络的交�
 
 playground.tensorflow.org](https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.87527&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false) 
 
-# 5]Lalal.ai
+# 5] Lalal.ai
 
 ![](img/686dd8a79a4c196f756574a4a5efc014.png)
 
@@ -108,7 +109,7 @@ www.lalal.ai](https://www.lalal.ai/)
 
 所以，伸展你的音乐感官，制作你最喜欢的音乐作品吧！
 
-# ⑹Replika.com
+# 6] Replika.com
 
 **独自感受**？想和谁聊天？还是和你想法一样的你的复制品？访问该网站。
 
@@ -130,11 +131,11 @@ Replika 结合了复杂的神经网络机器学习模型和脚本化的对话内
 
 replika.com](https://replika.com/) 
 
-# **7】快，画！**
+# 7] 快，画！
 
 ![](img/7c6a58cf987ead183fd4a189da812471.png)
 
-**快，画！**是谷歌开发的一款在线游戏，挑战玩家画出一个物体或想法的图片，然后使用神经网络人工智能来猜测这些图片代表什么。人工智能从每幅画中学习，提高它在未来正确猜测的能力。快速抽奖是一种新的社交空间抽奖游戏，T2 每五分钟抽奖一次，在店内显示器上显示中奖号码。最低 1 美元，玩家可以选择他们想玩的号码(点数),这决定了玩家的赔率和潜在奖金。
+**快，画！**是谷歌开发的一款在线游戏，挑战玩家画出一个物体或想法的图片，然后使用神经网络人工智能来猜测这些图片代表什么。人工智能从每幅画中学习，提高它在未来正确猜测的能力。快速抽奖是一种新的社交空间抽奖游戏，T2 每五分钟抽奖一次，在店内显示器上显示中奖号码。最低 1 美元，玩家可以选择他们想玩的号码(点数)，这决定了玩家的赔率和潜在奖金。
 
 [](https://quickdraw.withgoogle.com/) [## 快，画！
 
@@ -144,7 +145,7 @@ quickdraw.withgoogle.com](https://quickdraw.withgoogle.com/) ![](img/914947efc8f
 
 作者提供的视频
 
-# 8]火锅. ai
+# 8] 火锅. ai
 
 ![](img/823b0b3bd4b7c17ef1301ae35fa829af.png)
 
@@ -162,7 +163,7 @@ quickdraw.withgoogle.com](https://quickdraw.withgoogle.com/) ![](img/914947efc8f
 
 您可以使用许可证创建自己的映像和 NFT。对于 NFT 交易者来说，这将是一生的改变。
 
-# 9] AI +画图
+# 9] AI + 画图
 
 [](https://magenta.tensorflow.org/sketch-rnn-demo) [## 用神经网络绘制在一起
 
@@ -174,7 +175,7 @@ magenta.tensorflow.org](https://magenta.tensorflow.org/sketch-rnn-demo) [](http:
 
 蒸馏. pub](http://distill.pub/2016/handwriting/) 
 
-# 10] AI +音乐
+# 10] AI + 音乐
 
  [## 人工智能二重唱
 
@@ -186,7 +187,7 @@ experiments.withgoogle.com](https://experiments.withgoogle.com/ai/ai-duet/view/)
 
 semiconductor.withgoogle.com](https://semiconductor.withgoogle.com/) 
 
-# 11]AI +学习
+# 11] AI + 学习
 
 [](https://teachablemachine.withgoogle.com/) [## 可教机器
 
@@ -210,13 +211,13 @@ experiments.withgoogle.com](https://experiments.withgoogle.com/collection/ai)
 
 如果你觉得这篇文章很有见地，请关注我的 [**Linkedin**](https://www.linkedin.com/in/chinmay-bhalerao-6b5284137/) 和 [**medium**](https://medium.com/@BH_Chinmay) 。你也可以 [**订阅**](https://medium.com/@BH_Chinmay) 在我发表文章的时候得到通知。让我们创建一个社区！感谢您的支持！
 
-# 如果你想支持我:
+# 如果你想支持我：
 
 作为你的关注和鼓掌是最重要的事情，但你也可以通过买咖啡来支持我。 [**咖啡**](https://www.buymeacoffee.com/chinmaybhalerao) **。**
 
 # 你也可以阅读我的博客
 
-## 第一部分:人工智能网站
+## 第一部分：人工智能网站
 
 [](/10-ai-websites-that-will-excite-you-to-the-core-3b08a3b9868b) [## 10 个让你兴奋不已的人工智能网站！
 

@@ -1,4 +1,6 @@
-# 包围盒的数据扩充:旋转和剪切
+
+
+# 包围盒的数据扩充：旋转和剪切
 
 > 原文：<https://blog.paperspace.com/data-augmentation-for-object-detection-rotation-and-shearing/>
 
@@ -10,17 +12,21 @@
 
 本文和整个增强库的所有内容都可以在下面的 Github Repo 中找到。
 
-[https://github . com/paper space/dataincreasionforobjectdetection](https://github.com/Paperspace/DataAugmentationForObjectDetection)
+[https://github.com/Paperspace/DataAugmentationForObjectDetection](https://github.com/Paperspace/DataAugmentationForObjectDetection)
 
 ## 证明文件
 
 这个项目的文档可以在你的浏览器中打开`docs/build/html/index.html`或者点击[链接](https://augmentationlib.paperspace.com/)找到。
 
 这个系列有 4 个部分。
-[1。第 1 部分:基础设计和水平翻转](https://blog.paperspace.com/data-augmentation-for-bounding-boxes/)
-[2。第二部分:缩放和平移](https://blog.paperspace.com/data-augmentation-bounding-boxes-scaling-translation/)
-[3。第三部分:旋转和剪切](https://blog.paperspace.com/data-augmentation-for-object-detection-rotation-and-shearing/)
-[4。第 4 部分:烘焙增强到输入管道](https://blog.paperspace.com/data-augmentation-for-object-detection-building-input-pipelines/)
+
+[1. 第 1 部分：基础设计和水平翻转](https://blog.paperspace.com/data-augmentation-for-bounding-boxes/)
+
+[2. 第二部分：缩放和平移](https://blog.paperspace.com/data-augmentation-bounding-boxes-scaling-translation/)
+
+[3. 第三部分：旋转和剪切](https://blog.paperspace.com/data-augmentation-for-object-detection-rotation-and-shearing/)
+
+[4. 第 4 部分：烘焙增强到输入管道](https://blog.paperspace.com/data-augmentation-for-object-detection-building-input-pipelines/)
 
 这一部分假设您已经阅读了上面的文章，因为我们将使用在以前的文章中已经介绍过的功能。
 
@@ -36,7 +42,7 @@
 
 在我们接触代码之前，我想在这里定义一些术语。
 
-*   **仿射变换**。图像的一种变换，使得图像中的平行线在变换后保持平行。缩放、平移、旋转都是仿射变换的例子
+* **仿射变换**。图像的一种变换，使得图像中的平行线在变换后保持平行。缩放、平移、旋转都是仿射变换的例子
 
 在计算机图形学中，我们也使用一种叫做**变换矩阵**的东西，这是一种非常方便的工具来执行仿射变换。
 
@@ -98,9 +104,9 @@ OpenCV rotation side-effect.
 
 *Image source: https://cristianpb.github.io/blog/image-rotation-opencv*
 
-在哪里
+其中
 
-$ $ N _ w = h * sin(\ theta)+w * cos(\ theta)\ N _ h = h * cos(\ theta)+w * sin(\ theta)$ $
+$$ N_w = h * sin(\theta) + w * cos(\theta) \\ N_h = h * cos(\theta) + w * sin(\theta) $$
 
 现在，我们计算新的宽度和高度。注意，我们可以从转换矩阵中获得$\sin(\theta)$和$\cos(\theta)$的值。
 
@@ -291,6 +297,15 @@ def rotate_box(corners,angle,  cx, cy, h, w):
 
 现在，最后一件事是定义一个函数`get_enclosing_box`,它让我们得到了我们所说的最紧密的盒子。
 
+
+
+
+# 旋转和剪切边界框
+
+## 获取包围框
+
+`get_enclosing_box()` 函数用于获取旋转边界框的包围框。该函数接受一个形状为 `N x 8` 的 NumPy 数组，其中 `N` 是边界框的数量，每个边界框由其角坐标 `x1 y1 x2 y2 x3 y3 x4 y4` 描述。
+
 ```py
 def get_enclosing_box(corners):
     """Get an enclosing box for ratated corners of a bounding box
@@ -324,7 +339,7 @@ def get_enclosing_box(corners):
     return final
 ```
 
-这再次给了我们一个符号，其中每个边界框由 4 个坐标或两个角来确定。使用所有这些辅助函数，我们最终组装了我们的`__call__`函数。
+这再次给了我们一个符号，其中每个边界框由 4 个坐标或两个角来确定。使用所有这些辅助函数，我们最终组装了我们的 `__call__` 函数。
 
 ```py
 def __call__(self, img, bboxes):
@@ -359,7 +374,7 @@ def __call__(self, img, bboxes):
     return img, bboxes
 ```
 
-注意，在函数的末尾，我们重新调整了图像和边界框的尺寸，这样我们的最终尺寸是`w,h`而不是`nW, nH`。这只是为了保持图像的尺寸。我们还裁剪了一些方框，以防任何方框在变换后会从图像中消失。
+注意，在函数的末尾，我们重新调整了图像和边界框的尺寸，这样我们的最终尺寸是 `w,h` 而不是 `nW, nH`。这只是为了保持图像的尺寸。我们还裁剪了一些方框，以防任何方框在变换后会从图像中消失。
 
 ## 剪羊毛
 
@@ -371,7 +386,7 @@ def __call__(self, img, bboxes):
 
 ![](img/e7649bdac7487bae300a6df9d189be49.png)
 
-上面是一个水平剪切的例子。在此，坐标为`x`、`y`的像素被移动到`x + alpha*y`、`y`。`alpha`是剪切因子。因此，我们将`__init__`函数定义为。
+上面是一个水平剪切的例子。在此，坐标为 `x`、`y` 的像素被移动到 `x + alpha*y`、`y`。`alpha` 是剪切因子。因此，我们将 `__init__` 函数定义为。
 
 ```py
 class RandomShear(object):
@@ -414,7 +429,7 @@ class RandomShear(object):
 
 ### 增强逻辑
 
-因为我们只涉及水平剪切，我们只需要根据等式`x = x + alpha*y`改变盒子角的 x 坐标。我们的调用函数看起来像。
+因为我们只涉及水平剪切，我们只需要根据等式 `x = x + alpha*y` 改变盒子角的 x 坐标。我们的调用函数看起来像。
 
 ```py
 def __call__(self, img, bboxes):
@@ -446,16 +461,18 @@ def __call__(self, img, bboxes):
     return img, bboxes
 ```
 
-一个有趣的例子是负切变。负剪切需要更多一点的黑客工作。如果我们只是用正剪切的情况来剪切，我们得到的盒子一定会更小。这是因为为了让方程工作，盒子的坐标必须是格式`x1, y1, x2, y2`，其中`x2` **是我们剪切**方向的更远处的角。
+一个有趣的例子是负切变。负剪切需要更多一点的黑客工作。如果我们只是用正剪切的情况来剪切，我们得到的盒子一定会更小。这是因为为了让方程工作，盒子的坐标必须是格式 `x1, y1, x2, y2`，其中 `x2` **是我们剪切**方向的更远处的角。
 
-这适用于正剪切的情况，因为在我们的默认设置中，x2 是右下角的 *x* 坐标，而`x1`是左上角的坐标。剪切的方向是正的，或从左向右。
+这适用于正剪切的情况，因为在我们的默认设置中，`x2` 是右下角的 *x* 坐标，而 `x1` 是左上角的坐标。剪切的方向是正的，或从左向右。
 
-当我们使用负剪切时，剪切的方向是从右向左，而`x2`在负方向上不比`x1`更远。解决这个问题的一个方法是得到另一组角(这将满足约束，你能证明吗？).应用剪切变换，然后根据我们遵循的符号改变到另一组角。
+当我们使用负剪切时，剪切的方向是从右向左，而 `x2` 在负方向上不比 `x1` 更远。解决这个问题的一个方法是得到另一组角(这将满足约束，你能证明吗？).应用剪切变换，然后根据我们遵循的符号改变到另一组角。
 
-我们可以这么做，但有更好的方法。以下是如何用剪切因子`-alpha`执行负剪切。
+我们可以这么做，但有更好的方法。以下是如何用剪切因子 `-alpha` 执行负剪切。
 
 1.  水平翻转图像和方框。
-2.  使用剪切系数`alpha`应用正剪切变换
+
+2.  使用剪切系数 `alpha` 应用正剪切变换
+
 3.  再次水平翻转图像和方框。
 
 我更希望你拿一张纸和一支笔来验证为什么上面的方法有效！由于这个原因，你会在上面的函数中看到两个处理负剪力的代码行。
@@ -493,11 +510,15 @@ plt.imshow(draw_rect(img, bboxes))
 这里有一些你可以自己尝试的事情。
 
 1.  实现上述扩充的确定性版本。
+
 2.  缩放和平移也可以使用具有小得多的代码的变换矩阵来实现。试着用这种方式实现它们。
+
 3.  实施垂直剪切
 
 ## 进一步阅读
 
 1.  [OpenCV 中的旋转](https://cristianpb.github.io/blog/image-rotation-opencv)
+
 2.  [变换矩阵](https://www.tutorialspoint.com/computer_graphics/2d_transformation.htm)
+
 3.  [用 OpenCV 和 Python 旋转图像(正确地)](https://www.pyimagesearch.com/2017/01/02/rotate-images-correctly-with-opencv-and-python/)

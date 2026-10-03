@@ -1,4 +1,5 @@
-# 时间序列预测导论:回归和 LSTMs
+
+# 时间序列预测导论：回归和 LSTMs
 
 > 原文：<https://blog.paperspace.com/time-series-forecasting-regression-and-lstm/>
 
@@ -30,9 +31,16 @@ series = df['T (degC)'][5::6]
 series.index = time[5::6]
 ```
 
-在我们能够建立我们的模型之前，我们将不得不做一些基本的特征工程。我们使用特定长度的窗口从时间序列中创建滞后值矩阵。假设窗口长度为 4。那么你的数组看起来会像这样:
+在我们能够建立我们的模型之前，我们将不得不做一些基本的特征工程。我们使用特定长度的窗口从时间序列中创建滞后值矩阵。假设窗口长度为 4。那么你的数组看起来会像这样：
 
-$ $ \ begin { v matrix } x _ { t } & x _ { t-1 } & x _ { t-2 } & x _ { t-3 } \ \ x _ { t-1 } & x _ { t-2 } & x _ { t-3 } & x _ { t-4 } \ \..&..&..&..\\ ..&..&..&..\ \ x _ { 4 } & x _ { 3 } & x _ { 2 } & x _ { 1 } \ \ x _ { 3 } & x _ { 2 } & x _ { 1 } & x _ { 0 } \ end { v matrix } $ $
+```
+x_t   x_{t-1}   x_{t-2}   x_{t-3}
+x_{t-1}   x_{t-2}   x_{t-3}   x_{t-4}
+..   ..   ..   ..
+..   ..   ..   ..
+x_4   x_3   x_2   x_1
+x_3   x_2   x_1   x_0
+```
 
 在我们的预测模型中，最后一列将作为标签，其余列作为预测值。
 
@@ -64,13 +72,18 @@ X_train, y_train = split_sequence(train, window_size=24)
 
 ## 使用回归对时间序列建模
 
-回归算法试图找到给定数据集的最佳拟合线。线性回归算法试图最小化观察值和预测值之间的差的平方和的值。OLS 回归有几个被称为[高斯-马尔可夫假设](https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem#:~:text=In%20statistics%2C%20the%20Gauss%E2%80%93Markov,have%20equal%20variances%20and%20expectation)的基本假设。横截面数据的高斯-马尔可夫假设包括以下内容:
+回归算法试图找到给定数据集的最佳拟合线。线性回归算法试图最小化观察值和预测值之间的差的平方和的值。OLS 回归有几个被称为[高斯-马尔可夫假设](https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem#:~:text=In%20statistics%2C%20the%20Gauss%E2%80%93Markov,have%20equal%20variances%20and%20expectation)的基本假设。横截面数据的高斯-马尔可夫假设包括以下内容：
 
-1.  参数(例如，双变量回归线中最佳拟合线的斜率值)应该是线性的。
-2.  $X$和$Y$应该是随机变量。
+1.  参数（例如，双变量回归线中最佳拟合线的斜率值）应该是线性的。
+
+2.  `X`和`Y`应该是随机变量。
+
 3.  多个独立变量之间没有完美的共线性。
-4.  残差项和自变量的协方差应该是$0$，或者换句话说，残差项是内生的。
+
+4.  残差项和自变量的协方差应该是`0`，或者换句话说，残差项是内生的。
+
 5.  剩余项的同方差，即剩余项的方差不应随着自变量的变化而变化。
+
 6.  剩余项没有自相关。
 
 对于时间序列数据，我们不能满足自变量都是随机变量的假设，因为不同的列来自同一过程。为了弥补这一点，对自相关性、同方差性和内生性的假设更加严格。
@@ -88,7 +101,7 @@ result = model.fit()
 print(result.summary())
 ```
 
-模型摘要如下所示:
+模型摘要如下所示：
 
 ```py
  OLS Regression Results                            
@@ -140,10 +153,12 @@ Kurtosis:                      11.282   Cond. No.                         197.
 
 大于 2 的 [Durbin-Watson](https://en.wikipedia.org/wiki/Durbin%E2%80%93Watson_statistic) 值表明我们的序列没有自相关。
 
-可以通过以下测试来检查正常性:
+可以通过以下测试来检查正常性：
 
 1.  [Jarque-Bera 测试](https://en.wikipedia.org/wiki/Jarque%E2%80%93Bera_test)
+
 2.  [夏皮罗-维尔克检验](https://en.wikipedia.org/wiki/Shapiro%E2%80%93Wilk_test)
+
 3.  [科洛莫罗夫-斯米尔诺夫试验](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test)
 
 ```py
@@ -158,7 +173,7 @@ print('p value of Shapiro-Wilk test is: ', stats.shapiro(residual)[1])
 print('p value of Kolmogorov-Smirnov test is: ', stats.kstest(residual, 'norm')[1])
 ```
 
-我们得到以下结果:
+我们得到以下结果：
 
 ```py
 p value of Jarque-Bera test is:  0.0
@@ -168,9 +183,10 @@ p value of Kolmogorov-Smirnov test is:  0.0
 
 假设显著性水平为 0.05，所有三个测试都表明我们的系列不是正态分布的。
 
-对于异方差性，我们将使用以下测试:
+对于异方差性，我们将使用以下测试：
 
 1.  [布鲁赫-帕甘试验](https://en.wikipedia.org/wiki/Breusch%E2%80%93Pagan_test)
+
 2.  [白色测试](https://en.wikipedia.org/wiki/White_test)
 
 ```py
@@ -180,7 +196,7 @@ print('p value of Breusch–Pagan test is: ', sms.het_breuschpagan(result.resid,
 print('p value of White test is: ', sms.het_white(result.resid, result.model.exog)[1])
 ```
 
-我们得到以下结果:
+我们得到以下结果：
 
 ```py
 p value of Breusch–Pagan test is:  2.996182722643564e-246
@@ -190,6 +206,8 @@ p value of White test is:  0.0
 假设显著性水平为 0.05，两个测试表明我们的系列是异方差的。
 
 我们的级数既不是齐次的，也不是正态分布的。幸运的是，与 OLS 不同，广义最小二乘法解释了这些残余误差。
+
+
 
 ```py
 import statsmodels.api as sm
@@ -372,9 +390,14 @@ test_dataloader = DataLoader(test_data, shuffle=False, batch_size=batch_size)
 让我们定义我们将用来定义我们的神经网络架构的模块。我们将提供:
 
 *   香草 LSTM
+
 *   Stacked LSTM
+
 *   双向 LSTM
+
 *   LSTM 之后的一个全连接层
+
+
 
 ```py
 from torch import nn
@@ -586,18 +609,28 @@ Epoch    Train Loss                Test Loss                 Time (seconds)
 除了这些，你还可以做很多其他的实验:
 
 *   为更多的时代而训练。
+
 *   测试不同的优化器。
+
 *   改变我们 LSTM 建筑的超参数。
+
 *   添加更密集的层。
+
 *   在 LSTM 之前添加一个一维卷积层。
+
 *   在层之间使用批量标准化。
+
 *   测试除 MSE 和 MAE 之外的损失函数。
 
 在这些实验之后，我们仍然发现我们的回归模型比我们尝试的任何其他方法都要好得多。
 
 ## 结论
 
-这是我们时间序列分析和预测系列的最后一部分。首先我们看了[分析](https://blog.paperspace.com/introduction-time-series-analysis/):平稳性测试，使时间序列平稳，自相关和偏自相关，频率分析等。[在第 2 部分](https://blog.paperspace.com/time-series-forecasting-autoregressive-models-smoothing-methods/)中，我们研究了 AR、MA、ARIMA、SARIMA 等预测方法，以及简单平滑和霍尔特指数平滑等平滑方法。在本文中，我们介绍了使用回归和递归网络的预测方法，如 LSTMs。
+
+
+# 时间序列分析与预测系列（三）
+
+这是我们时间序列分析和预测系列的最后一部分。首先我们看了[分析](https://blog.paperspace.com/introduction-time-series-analysis/)：平稳性测试，使时间序列平稳，自相关和偏自相关，频率分析等。[在第 2 部分](https://blog.paperspace.com/time-series-forecasting-autoregressive-models-smoothing-methods/)中，我们研究了`AR`、`MA`、`ARIMA`、`SARIMA`等预测方法，以及简单平滑和霍尔特指数平滑等平滑方法。在本文中，我们介绍了使用回归和递归网络的预测方法，如`LSTMs`。
 
 在这个系列的过程中，我们发现对于我们使用的数据，回归模型表现最好。
 

@@ -1,3 +1,4 @@
+
 # 非英语语言的 Tesseract OCR
 
 > 原文：<https://pyimagesearch.com/2020/08/03/tesseract-ocr-for-non-english-languages/>
@@ -16,7 +17,7 @@
 
 **要了解如何使用 Tesseract 对非英语语言的文本进行 OCR，请继续阅读。**
 
-## **非英语语言的光学字符识别(OCR)**
+## 非英语语言的光学字符识别(OCR)
 
 在本教程的第一部分，您将学习如何为多种语言配置 Tesseract OCR 引擎，包括非英语语言。
 
@@ -33,7 +34,7 @@
 
 我们开始吧！
 
-### **为多种语言配置 Tesseract OCR】**
+### 为多种语言配置 Tesseract OCR
 
 在本节中，我们将为多种语言配置 Tesseract OCR。我们将一步一步地分解它，看看它在 macOS 和 Ubuntu 上是什么样子。
 
@@ -50,12 +51,12 @@
 
 让我们用下面的**图 1、**所示的`ls`命令快速查看一下这个`tessdata`目录的内容，它对应于我的 macOS 上的 Homebrew 安装，用于英语语言配置。
 
-*   ``eng.traineddata`` 是英语的语言包。
-*   ``osd.traineddata`` 是与方位和脚本相关的特殊数据文件。
-*   ``snum.traineddata`` 是宇宙魔方使用的内部序列号。
-*   ``pdf.ttf`` 是一个支持 pdf 渲染的 True Type 格式字体文件。
+*   `eng.traineddata` 是英语的语言包。
+*   `osd.traineddata` 是与方位和脚本相关的特殊数据文件。
+*   `snum.traineddata` 是宇宙魔方使用的内部序列号。
+*   `pdf.ttf` 是一个支持 pdf 渲染的 True Type 格式字体文件。
 
-### **下载语言包并添加到 Tesseract OCR**
+### 下载语言包并添加到 Tesseract OCR
 
 宇宙魔方的第一个版本只支持英语。在第二个版本中增加了对法语、意大利语、德语、西班牙语、巴西葡萄牙语和荷兰语的支持。
 
@@ -100,7 +101,7 @@ $ export TESSDATA_PREFIX=/Users/adrianrosebrock/Desktop/tessdata
 
 同样，您的完整路径将与我的不同，所以要注意仔细检查和三次检查您的文件路径。
 
-### **项目结构**
+### 项目结构
 
 让我们回顾一下项目结构。
 
@@ -110,11 +111,11 @@ $ export TESSDATA_PREFIX=/Users/adrianrosebrock/Desktop/tessdata
 $ tree --dirsfirst --filelimit 10
 .
 ├── images
-│   ├── arabic.png
-│   ├── german.png
-│   ├── german_block.png
-│   ├── swahili.png
-│   └── vietnamese.png
+│   ├── arabic.png
+│   ├── german.png
+│   ├── german_block.png
+│   ├── swahili.png
+│   └── vietnamese.png
 └── ocr_non_english.py
 
 1 directory, 6 files
@@ -124,7 +125,7 @@ $ tree --dirsfirst --filelimit 10
 
 Python 文件`ocr_non_english.py`，位于我们的主目录中，是我们的驱动文件。它将 OCR 我们的母语文本，然后从母语翻译成英语。
 
-### **验证 Tesseract 对非英语语言的支持**
+### 验证 Tesseract 对非英语语言的支持
 
 此时，您应该已经将 Tesseract 正确配置为支持非英语语言，但是作为一项健全性检查，让我们通过使用`echo`命令来验证`TESSDATA_PREFIX`环境变量是否设置正确:
 
@@ -144,7 +145,7 @@ $ tesseract german.png stdout -l deu
 
 只要有一点耐心，再加上一些练习，你就可以用 Tesseract 对非英语语言的文本进行 OCR。
 
-### **text blob 包的环境设置**
+### text blob 包的环境设置
 
 现在我们已经设置了 Tesseract 并添加了对非英语语言的支持，我们需要设置 TextBlob 包。
 
@@ -158,7 +159,7 @@ $ pip install textblob
 
 伟大的工作设置您的环境依赖！
 
-### **用非英语语言脚本实现我们的宇宙魔方**
+### 用非英语语言脚本实现我们的宇宙魔方
 
 我们现在已经准备好为非英语语言支持实现 Tesseract。让我们从下载小节回顾一下现有的`ocr_non_english.py`。
 
@@ -187,9 +188,9 @@ args = vars(ap.parse_args())
 **第 5 行**导入`TextBlob`，这是一个非常有用的处理文本数据的 Python 库。它可以执行各种自然语言处理任务，如标记词性。我们将使用它将 OCR 识别的外语文本翻译成英语。你可以在这里阅读更多关于 TextBlob 的内容:[https://textblob.readthedocs.io/en/dev/](https://textblob.readthedocs.io/en/dev/)
 
 *   `--image`:要进行 OCR 的输入图像的路径。
-*   ``--lang`` :宇宙魔方在 ORC 图像时使用的本地语言。
+*   `--lang`:宇宙魔方在 ORC 图像时使用的本地语言。
 *   我们将把本地 OCR 文本翻译成的语言。
-*   ``--psm`` :镶嵌的页面分割方式。我们的`default`是针对`13` **、**的页面分割模式，它将图像视为单行文本。对于我们今天的最后一个例子，我们将对一整块德语文本进行 OCR。对于这个完整的块，我们将使用一个页面分割模式`3`，这是一个没有方向和脚本检测(OSD)的全自动页面分割。
+*   `--psm`:镶嵌的页面分割方式。我们的`default`是针对`13` **、**的页面分割模式，它将图像视为单行文本。对于我们今天的最后一个例子，我们将对一整块德语文本进行 OCR。对于这个完整的块，我们将使用一个页面分割模式`3`，这是一个没有方向和脚本检测(OSD)的全自动页面分割。
 
 导入、便利函数和命令行`args`都准备好了，在循环遍历帧之前，我们只需要处理一些初始化:
 
@@ -234,7 +235,7 @@ print(translated)
 
 很好地实现了不同语言的 Tesseract 正如您所看到的，它相对简单。接下来，我们将确保我们的脚本和宇宙魔方正在所有的气缸上点火。
 
-### **细分 OCR 和非英语语言结果**
+### 细分 OCR 和非英语语言结果
 
 是时候让非英语语言的宇宙魔方发挥作用了！
 
@@ -298,8 +299,19 @@ I only speak a little Arabic ..
 
 对于我们的最后一个示例，让我们对一大块德语文本进行 OCR:
 
+
+
+# OCR 非英语语言配置指南
+
+## 命令行示例
+
 ```py
 $ python ocr_non_english.py --image images/german_block.png --lang deu --psm 3
+```
+
+## 原始文本（德语）
+
+```text
 ORIGINAL
 ========
 Erstes Kapitel
@@ -337,7 +349,11 @@ Umgebung von Menschen leer. Weder auf der gepflasterten
 Ungererstraße, deren Schienengeleise sich einsam gleißend gegen
 Schwabing erstreckten, noch auf der Föhringer Chaussee war ein
 Fuhrwerk zu sehen; hinter den Zäunen der Steinmetzereien, wo zu Kauf
+```
 
+## 翻译文本（英文）
+
+```text
 TRANSLATED
 ==========
 First chapter
@@ -381,14 +397,14 @@ See wagon; behind the fences of the stonemasons where to buy
 
 在这篇博文中，您了解了如何将 Tesseract 配置为 OCR 非英语语言。
 
-大多数 Tesseract 安装会自然地处理多种语言，不需要额外的配置；但是，在某些情况下，您需要:
+大多数 Tesseract 安装会自然地处理多种语言，不需要额外的配置；但是，在某些情况下，您需要：
 
-1.  手动下载宇宙魔方语言包
-2.  设置`TESSDATA_PREFIX`环境变量来指向语言包
-3.  请验证语言包目录是否正确
+1. 手动下载宇宙魔方语言包
+2. 设置`TESSDATA_PREFIX`环境变量来指向语言包
+3. 请验证语言包目录是否正确
 
 未能完成以上三个步骤可能会阻止您在非英语语言中使用 Tesseract，*所以请确保您严格遵循本教程中的步骤！*
 
 如果你这样做，你不应该有任何非英语语言的 OCR 问题。
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***
+**要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），*只需在下面的表格中输入您的电子邮件地址！***

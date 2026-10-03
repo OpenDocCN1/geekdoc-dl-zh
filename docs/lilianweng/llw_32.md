@@ -1,16 +1,17 @@
+
 # 注意力？注意力！
 
 > 原文：[`lilianweng.github.io/posts/2018-06-24-attention/`](https://lilianweng.github.io/posts/2018-06-24-attention/)
 
-更新于 2018-10-28：添加了[指针网络和[链接](https://github.com/lilianweng/transformer-tensorflow)到我的 Transformer 实现。]
+更新于 2018-10-28：添加了[指针网络](https://arxiv.org/abs/1506.03134)和[链接](https://github.com/lilianweng/transformer-tensorflow)到我的 Transformer 实现。
 
-[更新于 2018-11-06：添加了一个[链接](https://github.com/lilianweng/transformer-tensorflow)到 Transformer 模型的实现。]
+更新于 2018-11-06：添加了一个[链接](https://github.com/lilianweng/transformer-tensorflow)到 Transformer 模型的实现。
 
-更新于 2018-11-18：添加了[神经图灵机。]
+更新于 2018-11-18：添加了[神经图灵机](https://arxiv.org/abs/1410.5401)。
 
-[更新于 2019-07-18：在介绍[show-attention-tell](https://arxiv.org/abs/1502.03044)论文时，更正了使用术语“自注意力”的错误；将其移到自注意力部分。]
+更新于 2019-07-18：在介绍[show-attention-tell](https://arxiv.org/abs/1502.03044)论文时，更正了使用术语“自注意力”的错误；将其移到自注意力部分。
 
-[更新于 2020-04-07：有关改进的 Transformer 模型的后续帖子在[这里](https://lilianweng.github.io/posts/2020-04-07-the-transformer-family/)。]
+更新于 2020-04-07：有关改进的 Transformer 模型的后续帖子在[这里](https://lilianweng.github.io/posts/2020-04-07-the-transformer-family/)。
 
 注意力在某种程度上受到我们如何在图像的不同区域或在一句话中相关单词之间进行视觉关注的启发。以图 1 中的柴犬图片为例。
 
@@ -101,12 +102,19 @@ $$ \text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \mathbf{v}_a^\top \tanh(\m
 下面是几种流行的注意力机制及相应的对齐评分函数的总结表：
 
 | 名称 | 对齐评分函数 | 引用 |
+
 | --- | --- | --- |
+
 | 基于内容的注意力 | $\text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \text{cosine}[\boldsymbol{s}_t, \boldsymbol{h}_i]$ | [Graves2014](https://arxiv.org/abs/1410.5401) |
+
 | 加性(*) | $\text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \mathbf{v}_a^\top \tanh(\mathbf{W}_a[\boldsymbol{s}_{t-1}; \boldsymbol{h}_i])$ | [Bahdanau2015](https://arxiv.org/pdf/1409.0473.pdf) |
+
 | 基于位置 | $\alpha_{t,i} = \text{softmax}(\mathbf{W}_a \boldsymbol{s}_t)$ 注意：这简化了 softmax 对齐，只依赖于目标位置。 | [Luong2015](https://arxiv.org/pdf/1508.04025.pdf) |
+
 | 一般 | $\text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \boldsymbol{s}_t^\top\mathbf{W}_a\boldsymbol{h}_i$ 其中 $\mathbf{W}_a$ 是注意力层中的可训练权重矩阵。 | [Luong2015](https://arxiv.org/pdf/1508.04025.pdf) |
+
 | 点积 | $\text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \boldsymbol{s}_t^\top\boldsymbol{h}_i$ | [Luong2015](https://arxiv.org/pdf/1508.4025.pdf) |
+
 | 缩放点积(^) | $\text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \frac{\boldsymbol{s}_t^\top\boldsymbol{h}_i}{\sqrt{n}}$ 注意：与点积注意力非常相似，只是多了一个缩放因子；其中 n 是源隐藏状态的维度。 | [Vaswani2017](http://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf) |
 
 (*) 在 Luong 等人的 2015 年论文中被称为“concat”，在 Vaswani 等人的 2017 年论文中被称为“加性注意力”。
@@ -116,9 +124,13 @@ $$ \text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \mathbf{v}_a^\top \tanh(\m
 这里是注意力机制的更广泛类别的总结：
 
 | 名称 | 定义 | 引用 |
+
 | --- | --- | --- |
+
 | 自注意力(&) | 关联同一输入序列的不同位置。理论上，自注意力可以采用上述任何评分函数，只是将目标序列替换为相同的输入序列。 | [Cheng2016](https://arxiv.org/pdf/1601.06733.pdf) |
+
 | 全局/软 | 关注整个输入状态空间。 | [Xu2015](http://proceedings.mlr.press/v37/xuc15.pdf) |
+
 | 本地/硬 | 关注输入状态空间的一部分；即输入图像的一个补丁。 | [Xu2015](http://proceedings.mlr.press/v37/xuc15.pdf); [Luong2015](https://arxiv.org/pdf/1508.04025.pdf) |
 
 (&) 也被称为“内部注意力”在 Cheng 等人，2016 和其他一些论文中。
@@ -127,7 +139,7 @@ $$ \text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \mathbf{v}_a^\top \tanh(\m
 
 **自注意力**，也称为**内部注意力**，是一种注意力机制，涉及单个序列的不同位置，以计算相同序列的表示。已经证明在机器阅读、抽象摘要或图像描述生成中非常有用。
 
-[长短期记忆网络](https://arxiv.org/pdf/1601.06733.pdf)论文使用自注意力进行机器阅读。 在下面的示例中，自注意力机制使我们能够学习当前单词与句子先前部分之间的相关性。
+[长短期记忆网络](https://arxiv.org/pdf/1601.06733.pdf)论文使用自注意力进行机器阅读。在下面的示例中，自注意力机制使我们能够学习当前单词与句子先前部分之间的相关性。
 
 ![](img/2e52242205699e659b249b60a7554f4b.png)
 
@@ -135,7 +147,7 @@ $$ \text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \mathbf{v}_a^\top \tanh(\m
 
 ## 软注意力 vs 硬注意力
 
-在[show, attend and tell](http://proceedings.mlr.press/v37/xuc15.pdf)论文中，注意力机制被应用于图像以生成标题。 图像首先由 CNN 编码以提取特征。 然后，LSTM 解码器消耗卷积特征逐个生成描述性单词，其中权重通过注意力学习。 注意权重的可视化清楚地展示了模型关注图像的哪些区域，以便输出特定单词。
+在[show, attend and tell](http://proceedings.mlr.press/v37/xuc15.pdf)论文中，注意力机制被应用于图像以生成标题。图像首先由 CNN 编码以提取特征。然后，LSTM 解码器消耗卷积特征逐个生成描述性单词，其中权重通过注意力学习。注意权重的可视化清楚地展示了模型关注图像的哪些区域，以便输出特定单词。
 
 ![](img/e8ff5fefb56dad1a477f5c3c9cdd6062.png)
 
@@ -165,67 +177,83 @@ $$ \text{score}(\boldsymbol{s}_t, \boldsymbol{h}_i) = \mathbf{v}_a^\top \tanh(\m
 
 # 神经图灵机
 
-阿兰·图灵在[1936 年](https://en.wikipedia.org/wiki/Turing_machine)提出了一种计算的极简模型。它由一个无限长的带和一个与带交互的头组成。带上有无数个单元格，每个单元格填有符号：0、1 或空白（“ ”）。操作头可以读取符号，编辑符号，并在带上左右移动。理论上，图灵机可以模拟任何计算机算法，无论该过程有多复杂或昂贵。无限的存储器使得图灵机在数学上具有无限的可能性。然而，在现实的现代计算机中，无限的存储器是不可行的，因此我们只将图灵机视为计算的数学模型。
+
+
+# 神经图灵机与注意力机制
+
+阿兰·图灵在[1936 年](https://en.wikipedia.org/wiki/Turing_machine)提出了一种计算的极简模型。它由一个无限长的带和一个与带交互的头组成。带上有无数个单元格，每个单元格填有符号：`0`、`1` 或空白（`" "`）。操作头可以读取符号，编辑符号，并在带上左右移动。理论上，图灵机可以模拟任何计算机算法，无论该过程有多复杂或昂贵。无限的存储器使得图灵机在数学上具有无限的可能性。然而，在现实的现代计算机中，无限的存储器是不可行的，因此我们只将图灵机视为计算的数学模型。
 
 ![](img/a11e9eb6a12990baeab9a69ee3b8a5ce.png)
 
-图 9\. 图灵机的外观：带+处理带的头。（图片来源：[`aturingmachine.com/`](http://aturingmachine.com/)）
+图 9. 图灵机的外观：带+处理带的头。（图片来源：[`aturingmachine.com/`](http://aturingmachine.com/)）
 
 **神经图灵机**（**NTM**，[Graves，Wayne＆Danihelka，2014](https://arxiv.org/abs/1410.5401)）是一种将神经网络与外部存储器耦合的模型架构。存储器模拟图灵机带，神经网络控制操作头以从带上读取或写入。然而，NTM 中的存储器是有限的，因此它可能更像是“神经[冯·诺伊曼](https://en.wikipedia.org/wiki/Von_Neumann_architecture)机”。
 
-NTM 包含两个主要组件，一个*控制器*神经网络和一个*存储器*库。控制器：负责在存储器上执行操作。它可以是任何类型的神经网络，前馈或循环。存储器：存储处理过的信息。它是一个大小为$N \times M$的矩阵，包含 N 个向量行，每个向量有$M$个维度。
+NTM 包含两个主要组件，一个*控制器*神经网络和一个*存储器*库。控制器：负责在存储器上执行操作。它可以是任何类型的神经网络，前馈或循环。存储器：存储处理过的信息。它是一个大小为`N x M`的矩阵，包含 `N` 个向量行，每个向量有`M`个维度。
 
 在一个更新迭代中，控制器处理输入并相应地与存储器库交互以生成输出。交互由一组并行的*读*和*写*头处理。读和写操作都通过软地关注所有存储器地址来“模糊”。
 
 ![](img/85758b425b95dd14e2b42b524ed97207.png)
 
-图 10\. 神经图灵机架构。
+图 10. 神经图灵机架构。
 
 ## 阅读与写作
 
-在时间$t$从内存中读取时，大小为$N$的注意力向量$\mathbf{w}_t$控制分配给不同内存位置（矩阵行）的注意力量。读取向量$\mathbf{r}_t$是按注意力强度加权求和：
+在时间`t`从内存中读取时，大小为`N`的注意力向量`w_t`控制分配给不同内存位置（矩阵行）的注意力量。读取向量`r_t`是按注意力强度加权求和：
 
-$$ \mathbf{r}_t = \sum_{i=1}^N w_t(i)\mathbf{M}_t(i)\text{，其中 }\sum_{i=1}^N w_t(i)=1，\forall i: 0 \leq w_t(i) \leq 1 $$
+```
+r_t = sum_{i=1}^N w_t(i) M_t(i)，其中 sum_{i=1}^N w_t(i)=1，∀i: 0 ≤ w_t(i) ≤ 1
+```
 
-其中$w_t(i)$是$\mathbf{w}_t$中的第$i$个元素，$\mathbf{M}_t(i)$是内存中的第$i$行向量。
+其中`w_t(i)`是`w_t`中的第`i`个元素，`M_t(i)`是内存中的第`i`行向量。
 
-在时间$t$写入内存时，受 LSTM 中的输入和遗忘门的启发，写头首先根据擦除向量$\mathbf{e}_t$擦除一些旧内容，然后通过添加向量$\mathbf{a}_t$添加新信息。
+在时间`t`写入内存时，受 LSTM 中的输入和遗忘门的启发，写头首先根据擦除向量`e_t`擦除一些旧内容，然后通过添加向量`a_t`添加新信息。
 
-$$ \begin{aligned} \tilde{\mathbf{M}}_t(i) &= \mathbf{M}_{t-1}(i) [\mathbf{1} - w_t(i)\mathbf{e}_t] &\scriptstyle{\text{；擦除}}\\ \mathbf{M}_t(i) &= \tilde{\mathbf{M}}_t(i) + w_t(i) \mathbf{a}_t &\scriptstyle{\text{；添加}} \end{aligned} $$
+```
+M_t(i) = M_{t-1}(i) [1 - w_t(i)e_t]；擦除
+M_t(i) = M_t(i) + w_t(i) a_t；添加
+```
 
 ## 注意机制
 
-在神经图灵机中，如何生成注意力分布$\mathbf{w}_t$取决于寻址机制：NTM 使用基于内容和基于位置的寻址的混合。
+在神经图灵机中，如何生成注意力分布`w_t`取决于寻址机制：NTM 使用基于内容和基于位置的寻址的混合。
 
 **基于内容的寻址**
 
-基于内容的寻址根据控制器从输入和内存行中提取的关键向量$\mathbf{k}_t$之间的相似性创建注意力向量。基于内容的注意力分数通过余弦相似性计算，然后通过 softmax 进行归一化。此外，NTM 添加了一个强度乘数$\beta_t$来放大或减弱分布的焦点。
+基于内容的寻址根据控制器从输入和内存行中提取的关键向量`k_t`之间的相似性创建注意力向量。基于内容的注意力分数通过余弦相似性计算，然后通过 softmax 进行归一化。此外，NTM 添加了一个强度乘数`β_t`来放大或减弱分布的焦点。
 
-$$ w_t^c(i) = \text{softmax}(\beta_t \cdot \text{cosine}[\mathbf{k}_t, \mathbf{M}_t(i)]) = \frac{\exp(\beta_t \frac{\mathbf{k}_t \cdot \mathbf{M}_t(i)}{\|\mathbf{k}_t\| \cdot \|\mathbf{M}_t(i)\|})}{\sum_{j=1}^N \exp(\beta_t \frac{\mathbf{k}_t \cdot \mathbf{M}_t(j)}{\|\mathbf{k}_t\| \cdot \|\mathbf{M}_t(j)\|})} $$
+```
+w_t^c(i) = softmax(β_t · cosine[k_t, M_t(i)]) = exp(β_t (k_t · M_t(i)) / (||k_t|| · ||M_t(i)||)) / sum_{j=1}^N exp(β_t (k_t · M_t(j)) / (||k_t|| · ||M_t(j)||))
+```
 
 **插值**
 
-然后，插值门标量$g_t$用于将新生成的基于内容的注意力向量与上一个时间步的注意力权重混合：
+然后，插值门标量`g_t`用于将新生成的基于内容的注意力向量与上一个时间步的注意力权重混合：
 
-$$ \mathbf{w}_t^g = g_t \mathbf{w}_t^c + (1 - g_t) \mathbf{w}_{t-1} $$
+```
+w_t^g = g_t w_t^c + (1 - g_t) w_{t-1}
+```
 
 **基于位置的寻址**
 
-基于位置的寻址将不同位置的注意力向量加权求和，权重由允许的整数偏移的加权分布确定。这相当于具有位置偏移函数$\mathbf{s}_t(.)$的 1 维卷积。有多种定义此分布的方法。参见图 11 以获取灵感。
+基于位置的寻址将不同位置的注意力向量加权求和，权重由允许的整数偏移的加权分布确定。这相当于具有位置偏移函数`s_t(.)`的 1 维卷积。有多种定义此分布的方法。参见图 11 以获取灵感。
 
 ![](img/8c89f506eecd9f4137fbecd3cb78f6c6.png)
 
-图 11\. 表示偏移加权分布$\mathbf{s}\_t$的两种方法。
+图 11. 表示偏移加权分布`s_t`的两种方法。
 
-最后，注意力分布通过一个锐化标量$\gamma_t \geq 1$增强。
+最后，注意力分布通过一个锐化标量`γ_t ≥ 1`增强。
 
-$$ \begin{aligned} \tilde{w}_t(i) &= \sum_{j=1}^N w_t^g(j) s_t(i-j) & \scriptstyle{\text{; 循环卷积}}\\ w_t(i) &= \frac{\tilde{w}_t(i)^{\gamma_t}}{\sum_{j=1}^N \tilde{w}_t(j)^{\gamma_t}} & \scriptstyle{\text{; 锐化}} \end{aligned} $$
+```
+w_t(i) = sum_{j=1}^N w_t^g(j) s_t(i-j)；循环卷积
+w_t(i) = w_t(i)^{γ_t} / sum_{j=1}^N w_t(j)^{γ_t}；锐化
+```
 
-在时间步 t 生成注意力向量 $\mathbf{w}_t$ 的完整过程如图 12 所示。控制器产生的所有参数对于每个头部都是唯一的。如果并行存在多个读写头，控制器将输出多组参数。
+在时间步 `t` 生成注意力向量 `w_t` 的完整过程如图 12 所示。控制器产生的所有参数对于每个头部都是唯一的。如果并行存在多个读写头，控制器将输出多组参数。
 
 ![](img/de022c1149bf0aea138a5b547862e206.png)
 
-图 12\. 神经图灵机中的寻址机制流程图。 (图片来源: [Graves, Wayne & Danihelka, 2014](https://arxiv.org/abs/1410.5401))
+图 12. 神经图灵机中的寻址机制流程图。 (图片来源: [Graves, Wayne & Danihelka, 2014](https://arxiv.org/abs/1410.5401))
 
 # 指针网络
 
@@ -233,11 +261,14 @@ $$ \begin{aligned} \tilde{w}_t(i) &= \sum_{j=1}^N w_t^g(j) s_t(i-j) & \scriptsty
 
 ![](img/30beaa4eeff26420b441f8fd8b6d440e.png)
 
-图 13\. 指针网络模型的架构。 (图片来源: [Vinyals, et al. 2015](https://arxiv.org/abs/1506.03134))
+图 13. 指针网络模型的架构。 (图片来源: [Vinyals, et al. 2015](https://arxiv.org/abs/1506.03134))
 
-Ptr-Net 在给定输入向量序列 $\boldsymbol{x} = (x_1, \dots, x_n)$ 和 $1 \leq c_i \leq n$ 的情况下输出一个整数索引序列 $\boldsymbol{c} = (c_1, \dots, c_m)$。该模型仍然采用编码器-解码器框架。编码器和解码器的隐藏状态分别表示为 $(\boldsymbol{h}_1, \dots, \boldsymbol{h}_n)$ 和 $(\boldsymbol{s}_1, \dots, \boldsymbol{s}_m)$。注意，$\mathbf{s}_i$ 是解码器中细胞激活后的输出门。Ptr-Net 在状态之间应用加性注意力，然后通过 softmax 进行归一化以建模输出的条件概率：
+Ptr-Net 在给定输入向量序列 `x = (x_1, ..., x_n)` 和 `1 ≤ c_i ≤ n` 的情况下输出一个整数索引序列 `c = (c_1, ..., c_m)`。该模型仍然采用编码器-解码器框架。编码器和解码器的隐藏状态分别表示为 `(h_1, ..., h_n)` 和 `(s_1, ..., s_m)`。注意，`s_i` 是解码器中细胞激活后的输出门。Ptr-Net 在状态之间应用加性注意力，然后通过 softmax 进行归一化以建模输出的条件概率：
 
-$$ \begin{aligned} y_i &= p(c_i \vert c_1, \dots, c_{i-1}, \boldsymbol{x}) \\ &= \text{softmax}(\text{score}(\boldsymbol{s}_t; \boldsymbol{h}_i)) = \text{softmax}(\mathbf{v}_a^\top \tanh(\mathbf{W}_a[\boldsymbol{s}_t; \boldsymbol{h}_i])) \end{aligned} $$
+```
+y_i = p(c_i | c_1, ..., c_{i-1}, x)
+    = softmax(score(s_t; h_i)) = softmax(v_a^T tanh(W_a[s_t; h_i]))
+```
 
 注意机制被简化了，因为 Ptr-Net 不会使用注意权重将编码器状态混合到输出中。这样，输出只会响应位置而不是输入内容。
 
@@ -249,11 +280,13 @@ $$ \begin{aligned} y_i &= p(c_i \vert c_1, \dots, c_{i-1}, \boldsymbol{x}) \\ &=
 
 ## 键、值和查询
 
-transformer 中的主要组件是*多头自注意力机制*单元。transformer 将输入的编码表示视为一组维度为$n$（输入序列长度）的**键**-**值**对$(\mathbf{K}, \mathbf{V})$；在 NMT 的背景下，键和值都是编码器隐藏状态。在解码器中，先前的输出被压缩成一个维度为$m$的**查询**（$\mathbf{Q}$），并通过映射这个查询和键值对集合来产生下一个输出。
+transformer 中的主要组件是*多头自注意力机制*单元。transformer 将输入的编码表示视为一组维度为`n`（输入序列长度）的**键**-**值**对`(K, V)`；在 NMT 的背景下，键和值都是编码器隐藏状态。在解码器中，先前的输出被压缩成一个维度为`m`的**查询**（`Q`），并通过映射这个查询和键值对集合来产生下一个输出。
 
 transformer 采用了缩放点积注意力：输出是值的加权和，其中分配给每个值的权重由查询与所有键的点积确定：
 
-$$ \text{注意力}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{n}})\mathbf{V} $$
+```
+注意力(Q, K, V) = softmax(QK^T / sqrt(n)) V
+```
 
 ## 多头自注意力
 
@@ -263,9 +296,12 @@ $$ \text{注意力}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}(\frac{\
 
 多头机制不仅仅计算一次注意力，而是并行多次运行缩放点积注意力。独立的注意力输出简单地连接并线性转换为期望的维度。我猜想这样做的动机是因为集成总是有帮助的？;) 根据论文，“*多头注意力允许模型同时关注不同位置的不同表示**子空间**的信息。使用单个注意力头，平均会抑制这一点。”*
 
-$$ \begin{aligned} \text{多头}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) &= [\text{头}_1; \dots; \text{头}_h]\mathbf{W}^O \\ \text{其中头}_i &= \text{注意力}(\mathbf{Q}\mathbf{W}^Q_i, \mathbf{K}\mathbf{W}^K_i, \mathbf{V}\mathbf{W}^V_i) \end{aligned} $$
+```
+多头(Q, K, V) = [头_1; ...; 头_h] W^O
+其中头_i = 注意力(Q W^Q_i, K W^K_i, V W^V_i)
+```
 
-其中$\mathbf{W}^Q_i$、$\mathbf{W}^K_i$、$\mathbf{W}^V_i$和$\mathbf{W}^O$是要学习的参数矩阵。
+其中`W^Q_i`、`W^K_i`、`W^V_i`和`W^O`是要学习的参数矩阵。
 
 ## 编码器
 
@@ -275,41 +311,34 @@ $$ \begin{aligned} \text{多头}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) &= [\text{�
 
 编码器生成基于注意力的表示，能够从潜在无限大的上下文中定位特定信息片段。
 
-+   一堆 N=6 个相同的层。
-
-+   每一层都有一个**多头自注意力层**和一个简单的位置逐点**全连接前馈网络**。
-
-+   每个子层都采用了[**残差**](https://arxiv.org/pdf/1512.03385.pdf)连接和一个层**归一化**。所有子层的输出数据维度都是 $d_\text{model} = 512$。
++ 一堆 N=6 个相同的层。
++ 每一层都有一个**多头自注意力层**和一个简单的位置逐点**全连接前馈网络**。
++ 每个子层都采用了[**残差**](https://arxiv.org/pdf/1512.03385.pdf)连接和一个层**归一化**。所有子层的输出数据维度都是 `d_model = 512`。
 
 ## 解码器
 
 ![](img/9c0df1037f1cb471158fa2e4e9b3663b.png)
 
-图 16\. transformer 的解码器。（图片来源：[Vaswani, et al., 2017](http://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf)）
+图 16. transformer 的解码器。（图片来源：[Vaswani, et al., 2017](http://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf)）
 
 解码器能够从编码表示中检索。
 
-+   一堆叠的 N = 6 个相同层
-
-+   每一层都有两个子层的多头注意力机制和一个子层的全连接前馈网络。
-
-+   与编码器类似，每个子层都采用残差连接和层归一化。
-
-+   第一个多头注意力子层被**修改**以防止位置关注后续位置，因为在预测当前位置时我们不希望查看目标序列的未来。
++ 一堆叠的 N = 6 个相同层
++ 每一层都有两个子层的多头注意力机制和一个子层的全连接前馈网络。
++ 与编码器类似，每个子层都采用残差连接和层归一化。
++ 第一个多头注意力子层被**修改**以防止位置关注后续位置，因为在预测当前位置时我们不希望查看目标序列的未来。
 
 ## 完整架构
 
 最后这里是 transformer 架构的完整视图：
 
-+   源序列和目标序列都首先经过嵌入层，以产生相同维度的数据 $d_\text{model} =512$。
-
-+   为了保留位置信息，应用了基于正弦波的位置编码，并与嵌入输出相加。
-
-+   最终解码器输出中添加了 softmax 和线性层。
++ 源序列和目标序列都首先经过嵌入层，以产生相同维度的数据 `d_model = 512`。
++ 为了保留位置信息，应用了基于正弦波的位置编码，并与嵌入输出相加。
++ 最终解码器输出中添加了 softmax 和线性层。
 
 ![](img/acfbdba255fcf46769c8568a8e649a17.png)
 
-图 17\. transformer 的完整模型架构。（图片来源：[Vaswani, et al., 2017](http://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf)中的图 1 和图 2。）
+图 17. transformer 的完整模型架构。（图片来源：[Vaswani, et al., 2017](http://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf)中的图 1 和图 2。）
 
 尝试实现 transformer 模型是一次有趣的经历，这是我的实现：[lilianweng/transformer-tensorflow](https://github.com/lilianweng/transformer-tensorflow)。如果你感兴趣，阅读代码中的注释。
 
@@ -337,17 +366,21 @@ SNAIL 诞生于元学习领域，这是另一个值得单独发帖的重要主�
 
 图 19. 卷积操作和自注意力可以访问非常不同大小的区域。
 
-SAGAN 采用[非局部神经网络](https://arxiv.org/pdf/1711.07971.pdf)来应用注意力计算。卷积图像特征映射$\mathbf{x}$被分成三个副本，对应于变压器中的 key, value, and query 的概念：
+SAGAN 采用[非局部神经网络](https://arxiv.org/pdf/1711.07971.pdf)来应用注意力计算。卷积图像特征映射`x`被分成三个副本，对应于变压器中的 key, value, and query 的概念：
 
-+   键：$f(\mathbf{x}) = \mathbf{W}_f \mathbf{x}$
++ 键：`f(x) = W_f x`
++ 查询：`g(x) = W_g x`
++ 值：`h(x) = W_h x`
 
-+   查询：$g(\mathbf{x}) = \mathbf{W}_g \mathbf{x}$
 
-+   值：$h(\mathbf{x}) = \mathbf{W}_h \mathbf{x}$
 
 然后我们应用点积注意力来输出自注意力特征映射：
 
-$$ \begin{aligned} \alpha_{i,j} &= \text{softmax}(f(\mathbf{x}_i)^\top g(\mathbf{x}_j)) \\ \mathbf{o}_j &= \mathbf{W}_v \Big( \sum_{i=1}^N \alpha_{i,j} h(\mathbf{x}_i) \Big) \end{aligned} $$![](img/a300be7adb808f8d3a22989d7bc2860f.png)
+$$
+\begin{aligned} \alpha_{i,j} &= \text{softmax}(f(\mathbf{x}_i)^\top g(\mathbf{x}_j)) \\ \mathbf{o}_j &= \mathbf{W}_v \Big( \sum_{i=1}^N \alpha_{i,j} h(\mathbf{x}_i) \Big) \end{aligned}
+$$
+
+![](img/a300be7adb808f8d3a22989d7bc2860f.png)
 
 图 20. SAGAN 中的自注意力机制。（图片来源：[Zhang et al., 2018](https://arxiv.org/abs/1805.08318)中的图 2）
 
@@ -355,7 +388,9 @@ $$ \begin{aligned} \alpha_{i,j} &= \text{softmax}(f(\mathbf{x}_i)^\top g(\mathbf
 
 此外，注意力层的输出乘以一个比例参数，并添加回原始输入特征图：
 
-$$ \mathbf{y} = \mathbf{x}_i + \gamma \mathbf{o}_i $$
+$$
+\mathbf{y} = \mathbf{x}_i + \gamma \mathbf{o}_i
+$$
 
 在训练过程中，当缩放参数$\gamma$逐渐增加时，网络首先配置为依赖于局部区域的线索，然后逐渐学会给远离的区域分配更多的权重。
 
@@ -374,7 +409,7 @@ $$ \mathbf{y} = \mathbf{x}_i + \gamma \mathbf{o}_i $$
   journal = "lilianweng.github.io",
   year    = "2018",
   url     = "https://lilianweng.github.io/posts/2018-06-24-attention/"
-} 
+}
 ```
 
 # 参考文献

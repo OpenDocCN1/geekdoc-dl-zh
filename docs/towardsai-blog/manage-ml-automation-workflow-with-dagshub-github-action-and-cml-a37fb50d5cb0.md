@@ -1,3 +1,4 @@
+
 # 使用 DagsHub、GitHub Action 和 CML 管理 ML 自动化工作流
 
 > 原文：<https://pub.towardsai.net/manage-ml-automation-workflow-with-dagshub-github-action-and-cml-a37fb50d5cb0?source=collection_archive---------1----------------------->
@@ -10,45 +11,45 @@
 
 机器学习只有在投入生产时才有价值，然而这个过程并没有就此结束。我们的机器学习模型需要不断地被监控和自动控制。在生产中部署和维护机器学习模型的实践是 MLOps。
 
-MLOps 的叙述来自旧的 IT 实践，叫做 [DevOps](https://en.wikipedia.org/wiki/DevOps) ，那时我们自动维护软件以提供持续的集成和交付。但是，我们把软件改成了 MLOps 的机器学习模型。
+MLOps 的叙述来自旧的 IT 实践，叫做 [DevOps](https://en.wikipedia.org/wiki/DevOps)，那时我们自动维护软件以提供持续的集成和交付。但是，我们把软件改成了 MLOps 的机器学习模型。
 
 MLOps 可能很难实现，但是已经开发了各种工具来实现我们自动化项目的自动化工作流。在本文中，我想介绍一组开源工具，我们可以用它们来快速实现机器学习生产自动化。
 
 让我们开始吧。
 
-# **简介**
+## 简介
 
 在本文中，我们将学习如何构建一个机器学习自动化项目，在这个项目中，我们将使用 DagsHub、GitHub Action 和 CML 自动进行模型再训练和实验跟踪。
 
-在高级别中，**我们将使用以下工具**:
+在高级别中，**我们将使用以下工具**：
 
-**DagsHub** 作为一门数据科学，我们可以利用这些平台来:
+**DagsHub** 作为一门数据科学，我们可以利用这些平台来：
 
-*   存储实验结果，
-*   创建数据管道，
-*   存储库镜像，
+- 存储实验结果，
+- 创建数据管道，
+- 存储库镜像，
 
 **GitHub 动作**为了在 GitHub 仓库上自动化工作流开发，
 
 **CML** 在每个 GitHub Pull 请求中自动生成带有指标和图表的报告。
 
-我们将采取步骤**启动 ML 项目**包括:
+我们将采取步骤**启动 ML 项目**包括：
 
-1.  用模型再训练代码和数据集初始化 GitHub 存储库，
-2.  用 DagsHub 镜像 GitHub 存储库使用 DagsHub 连接并构建 DVC 管道，
-3.  当推送事件发生时，用 GitHub 动作设置 ML 模型再训练工作流，
-4.  使用 CML 在 Pull 请求时设置度量模型再训练输出，并在 DagsHub 上打开一个 Pull 请求，
-5.  使用 GitHub 操作在 DagsHub 上设置实验跟踪，
+1. 用模型再训练代码和数据集初始化 GitHub 存储库，
+2. 用 DagsHub 镜像 GitHub 存储库使用 DagsHub 连接并构建 DVC 管道，
+3. 当推送事件发生时，用 GitHub 动作设置 ML 模型再训练工作流，
+4. 使用 CML 在 Pull 请求时设置度量模型再训练输出，并在 DagsHub 上打开一个 Pull 请求，
+5. 使用 GitHub 操作在 DagsHub 上设置实验跟踪，
 
 让我详细解释一下我们在开发 ML 工作流自动化时使用的工具。
 
-# DagsHub 连接
+## DagsHub 连接
 
 DagsHub 是一个类似于 GitHub 的网络平台，但是它使用各种开源平台为数据科学家提供价值。
 
 DagsHub 中有许多令人兴奋的特性，对于**建立 ML 项目和 ML 自动化**非常有用，其中之一就是 **DagsHub 连接。**
 
-## DagsHub 连接
+### DagsHub 连接
 
 什么是 DagsHub connect？DagsHub 的一个特性是连接 DagsHub 和 GitHub 库，在这里平台可以相互镜像。这种连接将确保使用两个平台的 ML 工作流更加顺畅，包括动作。
 
@@ -94,31 +95,31 @@ Connect 不同于 Migration，因为它允许您的 GitHub 存储库与 DagsHub 
 
 作者图片
 
-利用 DagsHub connect 的另一个示例包括:
+利用 DagsHub connect 的另一个示例包括：
 
-*   使用 GitHub 动作和 DagsHub 实验跟踪来建模部署自动化，
-*   DagsHub DVC 存储与 GitHub 加载数据的操作相关联，
-*   在 GitHub 操作执行期间在 DagsHub 中记录输出，并在 CML 支持下获得相同的输出
+- 使用 GitHub 动作和 DagsHub 实验跟踪来建模部署自动化，
+- DagsHub DVC 存储与 GitHub 加载数据的操作相关联，
+- 在 GitHub 操作执行期间在 DagsHub 中记录输出，并在 CML 支持下获得相同的输出
 
 然而，在我们的例子中，我们将通过使用 GitHub 动作允许 ML 工作流自动化来进一步连接。
 
-# **GitHub 动作**
+## GitHub 动作
 
 什么是 [GitHub 动作](https://docs.github.com/en/actions)？它是 GitHub 存储库中使用的工具，用于在 GitHub 环境中自动化、定制和执行软件开发工作流。
 
-GitHub 动作允许用户简化任何重复动作，以在工作流中提供 CI/CD。要执行或自动化的事件可以是任何事情，例如:
+GitHub 动作允许用户简化任何重复动作，以在工作流中提供 CI/CD。要执行或自动化的事件可以是任何事情，例如：
 
-*   启动新的推送请求时部署代码
-*   创建新问题时自动发送消息
-*   推送新的实验代码时，删除旧的实验代码
+- 启动新的推送请求时部署代码
+- 创建新问题时自动发送消息
+- 推送新的实验代码时，删除旧的实验代码
 
 以上是我们可以定制 GitHub 动作的一个例子。
 
-那么，我们为什么需要了解 GitHub 的动作呢？难道不是用于软件开发而不是机器学习模型吗？。
+那么，我们为什么需要了解 GitHub 的动作呢？难道不是用于软件开发而不是机器学习模型吗？
 
 接下来，我们将讨论实现 GitHub 动作的工具，但重点是 MLOps。工具是 CML。
 
-# currentmodelogic 电流型逻辑的
+## CML
 
 [CML](https://cml.dev/) 或称连续机器学习，是 iterative.ai 提供的开源工具，用于在机器学习项目中实现 CI/CD。CML 提供了支持机器学习自动化开发工作流的能力——例如，模型训练和评估、ML 实验比较和监控数据集变化。
 
@@ -152,21 +153,45 @@ CML 在它们的文件和位置中只取一个特定的名称，所以我们需�
 
 我们需要在新文件中编写与下面代码类似的基本工作流结构。
 
+```
+name: model-training
+on: [push]
+jobs:
+  train-and-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: iterative/setup-cml@v1
+      - name: Train model
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install -r requirements.txt
+          python model.py
+      - name: Write CML report
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat results.txt >> report.md
+          cml-publish results.png --md >> report.md
+          cml-send-comment report.md
+```
+
 我们在上面的代码中用几个步骤定义了 ML 培训工作流。让我们稍微分析一下代码做了什么。
 
-*   第 1 行，我们设置了工作流名称，
-*   在第 2 行，我们设置了触发工作流的条件。在这种情况下，我们在[推送]发生时设置它，
-*   第 5–6 行是代码的环境，
-*   第 8 行，我们使用 action/checkout 来签出存储库，这样我们的工作流就可以访问它，
-*   第 12 行，我们设置了 ML 工作流，
-*   第 14–15 行是我们安装需求和执行模型训练(`model.py`)的地方，
-*   第 17–23 行将度量结果和模型性能发送到拉请求注释，
-*   第 25 行，我们发布评论的地方。
+- 第 1 行，我们设置了工作流名称，
+- 在第 2 行，我们设置了触发工作流的条件。在这种情况下，我们在[推送]发生时设置它，
+- 第 5–6 行是代码的环境，
+- 第 8 行，我们使用 action/checkout 来签出存储库，这样我们的工作流就可以访问它，
+- 第 12 行，我们设置了 ML 工作流，
+- 第 14–15 行是我们安装需求和执行模型训练(`model.py`)的地方，
+- 第 17–23 行将度量结果和模型性能发送到拉请求注释，
+- 第 25 行，我们发布评论的地方。
 
-在我们上面的代码中有两个特定的 CML 命令:
+在我们上面的代码中有两个特定的 CML 命令：
 
-*   `cml-publish`(第 23 行)用于在 CML 报告中存放图像
-*   `cml-send-comments`(第 25 行)用于以降价格式发布报告
+- `cml-publish`(第 23 行)用于在 CML 报告中存放图像
+- `cml-send-comments`(第 25 行)用于以降价格式发布报告
 
 创建新文件时，提交新文件，但要在不同于主文件的分支中。
 
@@ -188,7 +213,7 @@ CML 在它们的文件和位置中只取一个特定的名称，所以我们需�
 
 很有意思吧？GitHub action 提供了自动化 ML 工作流的能力，CML 通过给出 ML 工作流输出的命令来支持 GitHub action。
 
-要了解 GitHub Action 和 CML 的更多信息，请参考以下文档:
+要了解 GitHub Action 和 CML 的更多信息，请参考以下文档：
 
 [](https://cml.dev/doc/usage) [## 使用
 
@@ -202,9 +227,9 @@ github.com](https://github.com/iterative/setup-dvc) [](https://github.com/iterat
 
 ### 什么是 CML？持续机器学习(CML)是一个开源的 CLI 工具，用于实现持续集成和
 
-github.com](https://github.com/iterative/cml) 
+github.com](https://github.com/iterative/cml)
 
-# 使用 DagsHub 进一步增强工作流程
+## 使用 DagsHub 进一步增强工作流程
 
 我们知道 DagsHub Connect 将允许存储库镜像，GitHub actions 将使我们能够自动化开发自动化工作流，CML 支持 ML 自动化。让我们把所有的工具放在一起。
 
@@ -214,9 +239,9 @@ github.com](https://github.com/iterative/cml)
 
 ### 一个屋檐下代码、实验、模型和数据集成
 
-towardsdatascience.com](https://towardsdatascience.com/introducing-dagshub-complete-data-science-project-integration-platform-c3bec84e4e7c) 
+towardsdatascience.com](https://towardsdatascience.com/introducing-dagshub-complete-data-science-project-integration-platform-c3bec84e4e7c)
 
-## **CML 输出拉请求镜像**
+### CML 输出拉请求镜像
 
 GitHub 和 DagsHub 连接不仅允许连接存储库，还允许记录两个平台之间的所有动作。让我们看看 GitHub 和 DagsHub 之间是如何工作的。
 
@@ -260,11 +285,11 @@ DVC 管道对我们的工作流很有帮助，尤其是在应用 GitHub 动作�
 
 作者图片
 
-**ML 实验跟踪**
+### ML 实验跟踪
 
 让我举一个用例的例子，用 GitHub Action 和 DagsHub 来启发您的活动。
 
-在我们前面的例子中，我们已经使用 GitHub action 在每次 push 活动发生时启动训练，CML 将为 pull 请求生成一个报告。让我们采取进一步的步骤**,在每次 GitHub 动作运行时，使用 DagsHub 存储库**中的 MLFlow 记录实验。
+在我们前面的例子中，我们已经使用 GitHub action 在每次 push 活动发生时启动训练，CML 将为 pull 请求生成一个报告。让我们采取进一步的步骤**，在每次 GitHub 动作运行时，使用 DagsHub 存储库**中的 MLFlow 记录实验。
 
 对于上面的例子，我们需要修改一些文件。首先，我们必须通过添加额外的 MLFlow 包来更改 requirements.txt 文件。
 
@@ -296,12 +321,24 @@ GitHub action 和 MLFlow 在 DagsHub 存储库上的结合将导致每次发生�
 
 作者图片
 
-# **结论**
+## 结论
 
-GitHub Actions 是软件开发人员使用的工具，通过在 GitHub 存储库中提供 CI/CD 功能来自动化开发工作流。
 
-使用 CML(连续机器学习),我们可以为 GitHub 动作工作流提供 ML 支持，尤其是工作流输出。
 
-如果我们更进一步，我们可以将 GitHub 与 DagsHub 连接起来，使用 DagsHub 的特性来增强 GitHub 的操作能力。
+# GitHub Actions 与 CML、DagsHub 集成指南
+
+## 概述
+
+`GitHub Actions`是软件开发人员使用的工具，通过在`GitHub`存储库中提供 CI/CD 功能来自动化开发工作流。
+
+## 使用 CML 增强 ML 支持
+
+使用`CML`（连续机器学习），我们可以为`GitHub`动作工作流提供 ML 支持，尤其是工作流输出。
+
+## 连接 DagsHub 增强功能
+
+如果我们更进一步，我们可以将`GitHub`与`DagsHub`连接起来，使用`DagsHub`的特性来增强`GitHub`的操作能力。
+
+## 结语
 
 希望有帮助！

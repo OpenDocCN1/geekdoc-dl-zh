@@ -1,3 +1,5 @@
+
+
 # 在自定义数据集上训练 YOLOv7 的分步说明
 
 > 原文：<https://blog.paperspace.com/train-yolov7-custom-data/>
@@ -48,7 +50,7 @@ mkdir Road_Sign_Dataset
 cd Road_Sign_Dataset
 ```
 
-要从 Kaggle 下载用于渐变笔记本的数据集，首先要获得一个 Kaggle 帐户。接下来，通过转到您的帐户设置创建一个 API 令牌，并将 kaggle.json 保存到您的本地机器。将 kaggle.json 上传到渐变笔记本。最后，运行下面的代码单元格下载 zip 文件。
+要从 Kaggle 下载用于渐变笔记本的数据集，首先要获得一个 Kaggle 帐户。接下来，通过转到您的帐户设置创建一个 API 令牌，并将 `kaggle.json` 保存到您的本地机器。将 `kaggle.json` 上传到渐变笔记本。最后，运行下面的代码单元格下载 zip 文件。
 
 ```py
 pip install kaggle
@@ -269,6 +271,9 @@ def convert_to_yolov5(info_dict):
 
 接下来，我们对每个`xml`文件使用这个函数，将所有的`xml`注释转换成 YOLO 风格的`txt`注释。
 
+
+
+
 ```py
 # Get the annotations
 annotations = [os.path.join('annotations', x) for x in os.listdir('annotations') if x[-3:] == "xml"]
@@ -397,12 +402,19 @@ move_files_to_folder(test_annotations, 'annotations/test/')
 An example of letter-boxed image
 
 *   `batch`:批量大小对应于在训练期间的任何给定时间通过网络传播的图像-字幕对的数量
+
 *   `epochs`:训练的历元数。该值对应于模型训练将在整个数据集内通过的总次数
+
 *   数据 YAML 文件包含关于数据集的信息，以帮助指导 YOLO。里面的信息包括图像的路径、类别标签的数量和类别标签的名称
+
 *   `workers`:表示分配给培训的 CPU 工作人员的数量
+
 *   `cfg`:模型架构的配置文件。可能的选择有 [yolov7-e6e.yaml](https://github.com/WongKinYiu/yolov7/blob/main/cfg/training/yolov7-e6e.yaml) 、 [yolov7-d6.yaml](https://github.com/WongKinYiu/yolov7/blob/main/cfg/training/yolov7-d6.yaml) 、 [yolov7-e6.yaml](https://github.com/WongKinYiu/yolov7/blob/main/cfg/training/yolov7-e6.yaml) [、](https://github.com/WongKinYiu/yolov7/commit/e2a5a543fb3c055e0c2d7502c56ffefd84f15483)[yolov 7-w6 . YAML](https://github.com/WongKinYiu/yolov7/blob/main/cfg/training/yolov7-w6.yaml)[、](https://github.com/WongKinYiu/yolov7/commit/31e2a9059884b5f8de67b1650a2cc36894cb3b8f) [yolov7x.yaml](https://github.com/WongKinYiu/yolov7/blob/main/cfg/training/yolov7x.yaml) 、 [yolov7.yaml](https://github.com/WongKinYiu/yolov7/blob/main/cfg/training/yolov7.yaml) 和 [yolov7-tiny。这些模型的大小和复杂度以降序增加，并且我们可以使用这些来最好地选择适合我们的对象检测任务的复杂度的模型。在我们想要使用定制架构的情况下，我们必须在指定网络架构的`cfg`文件夹中定义一个`YAML`文件](https://github.com/WongKinYiu/yolov7/blob/main/cfg/training/yolov7-tiny.yaml)
+
 *   `weights`:我们想要重新开始训练的预训练模型重量。如果我们想从头开始训练，我们可以使用`--weights ' '`
+
 *   `name`:培训日志等各种培训输出的路径。输出的训练权重、日志和批量图像样本存储在与`runs/train/<name>`对应的文件夹中。
+
 *   `hyp`:描述模型训练的超参数选择的 YAML 文件。关于如何定义自定义超参数的示例，参见`data/hyp.scratch.yaml`。如果未指定，则使用`data/hyp.scratch.yaml`中的超参数。
 
 ### 数据配置文件
@@ -410,7 +422,9 @@ An example of letter-boxed image
 数据配置`YAML`文件定义了您想要训练模型的数据集的详细信息。必须在数据配置文件中定义以下参数:
 
 1.  `train`、`test`和`val`:训练、测试和验证图像的路径
+
 2.  `nc`:数据集中类的数量
+
 3.  `names`:数据集中类标签的名称。这个列表中的类的索引可以用作代码中类名的标识符。
 
 我们可以创建一个名为`road_sign_data.yaml`的新文件，并将其放在`data`文件夹中。然后用以下内容填充它。
@@ -476,11 +490,13 @@ mosaic: 1.0  # image mosaic (probability)
 mixup: 0.0  # image mixup (probability)
 ```
 
+
+
 您可以根据需要编辑这个文件，保存它，并使用`hyp`选项将其指定为训练脚本的一个参数。
 
 ### 定制网络架构
 
-如果某个预先定义的网络不适合我们的任务，YOLOv7 还允许我们定义自己的自定义体系结构和锚。为了利用这一点，我们将不得不定义一个自定义权重配置文件，或者只使用他们的预制规格之一。对于这个演示，我们不需要做任何修改，只需要使用`yolov7.yaml`。看起来是这样的:
+如果某个预先定义的网络不适合我们的任务，YOLOv7 还允许我们定义自己的自定义体系结构和锚。为了利用这一点，我们将不得不定义一个自定义权重配置文件，或者只使用他们的预制规格之一。对于这个演示，我们不需要做任何修改，只需要使用`yolov7.yaml`。看起来是这样的：
 
 ```py
 # parameters
@@ -625,29 +641,31 @@ head:
   ]
 ```
 
-如果我们想使用一个定制的网络，那么我们可以创建一个新文件(像`yolov7_training.yaml`)，并在我们训练时使用`cfg`标志指定它。
+如果我们想使用一个定制的网络，那么我们可以创建一个新文件（像`yolov7_training.yaml`），并在我们训练时使用`cfg`标志指定它。
 
 ### 训练模型
 
-我们现在已经使用我们的数据文件定义了`train`、`val`和`test`的位置、类的数量(`nc`)和类的名称，所以我们准备开始模型训练。由于数据集相对较小，并且每个图像没有很多对象，我们可以从可用的预训练模型的基本版本`yolosv7.pt`开始，以保持简单并避免过度拟合。我们将使用`8`的批量大小，因此这将在 Gradient 的免费 GPU 笔记本上运行，图像大小为`640`，我们将训练 100 个纪元。
+我们现在已经使用我们的数据文件定义了`train`、`val`和`test`的位置、类的数量（`nc`）和类的名称，所以我们准备开始模型训练。由于数据集相对较小，并且每个图像没有很多对象，我们可以从可用的预训练模型的基本版本`yolosv7.pt`开始，以保持简单并避免过度拟合。我们将使用`8`的批量大小，因此这将在 Gradient 的免费 GPU 笔记本上运行，图像大小为`640`，我们将训练 100 个纪元。
 
-如果您仍然无法将模型放入内存:
+如果您仍然无法将模型放入内存：
 
-*   使用较小的批处理大小:如果 8 不能工作，尝试 2 或 4 的批处理大小，但这不应该发生在免费的 GPU 上
-*   使用较小的网络:`yolov7-tiny.pt`检查点的运行成本将低于基本的`yolov7.pt`
-*   使用较小的图像尺寸:图像的尺寸直接对应于培训期间的费用。将图像从 640 减少到 320，以损失预测准确性为代价显著降低成本
+*   使用较小的批处理大小：如果 8 不能工作，尝试 2 或 4 的批处理大小，但这不应该发生在免费的 GPU 上
+
+*   使用较小的网络：`yolov7-tiny.pt`检查点的运行成本将低于基本的`yolov7.pt`
+
+*   使用较小的图像尺寸：图像的尺寸直接对应于培训期间的费用。将图像从 640 减少到 320，以损失预测准确性为代价显著降低成本
 
 更改上述任何一项都可能会影响性能。这种折衷是一种设计决策，我们必须根据可用的计算能力做出决定。根据具体情况，我们可能还想使用更大的 GPU 实例。例如，像 A100-80G 这样的更强大的 GPU 将大大减少训练时间，但对于这个更小的数据集训练任务来说，这将是非常过分的。点击这里查看我们对 YOLOv7 基准测试的分析。
 
 我们将使用名称`yolo_road_det`进行培训。请记住，如果我们要再次运行训练而不改变它，输出将重定向到`yolo_road_det1`，并在迭代时不断添加到追加的最后一个值。登船训练日志可以在`runs/train/yolo_road_det/results.txt`找到。您还可以利用 YOLOv7 模型与权重&偏差的集成，并连接一个`wandb`帐户，以便日志在您的[帐户](https://wandb.ai/site)上绘制。
 
-最后，我们已经完成了设置，并准备训练我们的模型。通过执行下面的代码单元格来运行培训:
+最后，我们已经完成了设置，并准备训练我们的模型。通过执行下面的代码单元格来运行培训：
 
 ```py
 !python train.py --img-size 640 --cfg cfg/training/yolov7.yaml --hyp data/hyp.scratch.custom.yaml --batch 8 --epochs 100 --data data/road_sign.yaml --weights yolov7_training.pt --workers 24 --name yolo_road_det
 ```
 
-> 注意:在免费的 GPU (M4000)上进行训练可能需要 5 个小时。如果时间是一个因素，考虑升级到我们的一个更强大的机器。
+> 注意：在免费的 GPU (M4000)上进行训练可能需要 5 个小时。如果时间是一个因素，考虑升级到我们的一个更强大的机器。
 
 ## 推理
 
@@ -655,12 +673,15 @@ head:
 
 当运行`detect.py`代码时，我们再次需要设置一些选项。
 
-*   `source`标志定义了我们的检测器的来源，它通常是以下之一:单个图像、一个图像文件夹、一个视频、或者来自某个视频流或网络摄像头的实时反馈。我们想在我们的测试图像上运行它，所以我们将`source`标志设置为`Road_Sign_Datasimg/test/`。
+*   `source`标志定义了我们的检测器的来源，它通常是以下之一：单个图像、一个图像文件夹、一个视频、或者来自某个视频流或网络摄像头的实时反馈。我们想在我们的测试图像上运行它，所以我们将`source`标志设置为`Road_Sign_Datasimg/test/`。
+
 *   `weights`选项定义了我们想要运行探测器的模型的路径。我们将使用上一次训练运行中的`best.pt`模型，就验证集上的 mAP 而言，它是定量的“最佳”执行模型。
+
 *   `conf`标志是阈值目标置信度。
+
 *   `name`标志定义了检测的存储位置。我们将这个标志设置为`yolo_road_det`；因此，检测结果将存储在`runs/detect/yolo_road_det/`中。
 
-决定了所有选项后，让我们用测试数据集进行推断，并定性地看看我们的模型训练是如何完成的。运行下面单元格中的代码:
+决定了所有选项后，让我们用测试数据集进行推断，并定性地看看我们的模型训练是如何完成的。运行下面单元格中的代码：
 
 ```py
 !python detect.py --source Road_Sign_Datasimg/test/ --weights runs/train/yolo_road_det5/weights/best.pt --conf 0.25 --name yolo_road_det
@@ -695,13 +716,15 @@ python detect.py --source 0  # webcam
 
 ### 计算测试数据集的平均精度(mAP)
 
-我们可以使用`test.py`脚本来计算测试集上的模型预测图。该脚本为我们计算每个类的平均精度，以及平均精度(mAP)。为了对我们的测试集进行评估，我们需要将`task`标志设置为`test`。然后，我们将该名称设置为`yolo_det`。`test.py`的各种输出，如各种曲线(F1，AP，Precision curves 等)的图，可以在输出文件夹:`runs/test/yolo_road_det`中找到。
+我们可以使用`test.py`脚本来计算测试集上的模型预测图。该脚本为我们计算每个类的平均精度，以及平均精度(mAP)。为了对我们的测试集进行评估，我们需要将`task`标志设置为`test`。然后，我们将该名称设置为`yolo_det`。`test.py`的各种输出，如各种曲线(F1，AP，Precision curves 等)的图，可以在输出文件夹：`runs/test/yolo_road_det`中找到。
 
 ```py
 !python test.py --weights runs/train/yolo_road_det/weights/best.pt --data road_sign_data.yaml --task test --name yolo_det 
 ```
 
-其输出如下所示:
+其输出如下所示：
+
+
 
 ```py
 Fusing layers... 

@@ -1,3 +1,4 @@
+
 # 当申请数据科学家或机器学习工程师职位时，你的投资组合中的项目质量非常重要
 
 > 原文：<https://pub.towardsai.net/the-quality-of-projects-in-your-portfolio-matters-a-lot-when-applying-for-data-scientist-or-machine-a65f7cdb4ea0?source=collection_archive---------3----------------------->

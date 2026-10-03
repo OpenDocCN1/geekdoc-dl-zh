@@ -1,3 +1,4 @@
+
 # 如何使用 Weka 和 Python 对肺癌进行机器学习
 
 > 原文：<https://pub.towardsai.net/machine-learning-c84c2795c296?source=collection_archive---------2----------------------->
@@ -11,25 +12,33 @@ Dmitriy Ermakov 在 [Unsplash](https://unsplash.com/photos/AXzC9pew07w) 拍摄�
 # 目录:
 
 一、数据集信息
+
 二。下载数据
+
 III。Python 数据准备
+
 四。Weka 实现
+
 V .精度
+
 VI。混乱矩阵
+
 VIII。参考
 
 ## 一.数据集信息
 
-以下信息列于 [**来源网站**](https://archive.ics.uci.edu/ml/datasets/Anticancer+peptides) **。**
+以下信息列于[来源网站](https://archive.ics.uci.edu/ml/datasets/Anticancer+peptides)。
 
 **来源:**
 
 Francesca Grisoni，Claudia S. Neuhaus，Miyabi Hishinuma，Gisela Gabernet，Jan A. Hiss，Masaaki Kotera，Gisbert Schneider
+
 联系人:Francesca Grisoni，苏黎世联邦理工学院，Francesca . gris oni**' @ '**pharma . ethz . ch
 
 **数据集信息:**
 
 膜分解抗癌肽(ACPs)作为潜在的未来抗癌治疗剂正引起越来越多的关注，因为它们能够阻碍细胞耐药性的发展，并且它们具有克服化疗的常见障碍，例如副作用和细胞毒性的潜力。
+
 该数据集包含关于肽(标注为单字母氨基酸代码)及其对乳腺癌和肺癌细胞系的抗癌活性的信息。
 
 从 CancerPPD 中手工组装和筛选了两个针对乳腺癌和肺癌细胞的肽数据集。保留了对乳腺癌和肺癌细胞的 EC50、IC50、LD50 和 LC50 注释(乳腺癌细胞系:mcf 7 ‰= 57 %, MDA-m b-361 ‰= 11 ‰, MT-1 ‰= 9 ‰;肺细胞系:H-1299 ‰= 45 %, A-549 ‰= 17.7%)；mg ml 值被转换为μm 单位。线性和 l-手性肽被保留，而环状、混合或 d-手性肽被丢弃。在同一序列同时存在酰胺化和非酰胺化数据的情况下，仅保留酰胺化肽的值。
@@ -39,19 +48,20 @@ Francesca Grisoni，Claudia S. Neuhaus，Miyabi Hishinuma，Gisela Gabernet，Ja
 具有冲突类注释的副本被手动地与原始源进行比较，并且如果必要的话，被纠正。如果同一个序列存在多个类注释，则选择最频繁出现的类；在平局的情况下，选择了不太活跃的班级。由于 CancerPPD 偏向于活性肽的注释，我们通过从存放在蛋白质数据库中的晶体结构中随机提取 750 个α-螺旋序列(7-30 个氨基酸)建立了一组可能无活性的肽。
 
 最终的训练集包含 949 个乳腺癌肽和 901 个肺癌肽。
-数据集用于开发抗癌肽设计的神经网络模型，并以. csv 文件的形式提供在. zip 文件夹中。
+
+数据集用于开发抗癌肽设计的神经网络模型，并以`.csv`文件的形式提供在`.zip`文件夹中。
 
 更多详情可参见:Grisoni，f .，Neuhaus，C.S .，Hishinuma，m .，Gabernet，g .，Hiss，J.A .，Kotera，m .和 Schneider，g .，2019。用集成人工神经网络从头设计抗癌肽。分子建模杂志，25(5)，112。
 
 ## 二。下载数据
 
-从下面的链接下载 zip 文件或者点击 [**这里**](https://archive.ics.uci.edu/ml/machine-learning-databases/00589/) :
+从下面的链接下载 zip 文件或者点击[这里](https://archive.ics.uci.edu/ml/machine-learning-databases/00589/):
 
- [## /ml/机器学习数据库/00589 的索引
+[## /ml/机器学习数据库/00589 的索引
 
 ### 编辑描述
 
-archive.ics.uci.edu](https://archive.ics.uci.edu/ml/machine-learning-databases/00589/) 
+archive.ics.uci.edu](https://archive.ics.uci.edu/ml/machine-learning-databases/00589/)
 
 解压缩下载的文件夹，然后将肺癌文件放在您选择的工作位置:
 
@@ -116,11 +126,11 @@ df2=df['sequence'].apply(lambda x: pd.Series(list(x)))
 
 这将创建一个熊猫数据框架，但只是在肽序列栏之外。
 
-下面是我们键入 df2.head()后的样子。
+下面是我们键入`df2.head()`后的样子。
 
 ![](img/b875e0189fee210be23d4f4621cc5299.png)
 
-如你所见，我们没有班级专栏。让我们继续插入 class 列，然后像这样做一个 df2.head:
+如你所见，我们没有班级专栏。让我们继续插入 class 列，然后像这样做一个`df2.head`:
 
 ```
 df2['class']=df['class']
@@ -133,7 +143,7 @@ df2.head()
 
 39 列，最后一列是 class。
 
-好了，我们已经完成了数据准备。现在还有最后一步。为了让 Weka 接收它，我们必须导出这个准备好的文件。确保包含 index=False 参数，因为除非重命名，否则索引无法正确导入 weka。此外，指数并不能起到预测阶层的作用。
+好了，我们已经完成了数据准备。现在还有最后一步。为了让 Weka 接收它，我们必须导出这个准备好的文件。确保包含`index=False`参数，因为除非重命名，否则索引无法正确导入 weka。此外，指数并不能起到预测阶层的作用。
 
 ```
 df2.to_csv(r'C:\Users\ashu0\OneDrive\Documents\ACPs_Lung_cancer_datacleaned.csv',index=False)
@@ -213,9 +223,10 @@ D --> 256 / (0+0+0+256) = 256/256 = 100%
 
 1-https://archive.ics.uci.edu/ml/datasets/Anticancer+peptides
 
-2- Grisoni，f .，Neuhaus，C.S .，Hishinuma，m .，Gabernet，g .，Hiss，J.A .，Kotera，m .和 Schneider，g .，2019。用集成人工神经网络从头设计抗癌肽。分子建模杂志，25(5)，112。[【网页链接】](https://link.springer.com/article/10.1007/s00894-019-4007-6)
+2- Grisoni，f .，Neuhaus，C.S .，Hishinuma，m .，Gabernet，g .，Hiss，J.A .，Kotera，m .和 Schneider，g .，2019。用集成人工神经网络从头设计抗癌肽。分子建模杂志，25(5)，112。[网页链接](https://link.springer.com/article/10.1007/s00894-019-4007-6)
 
 谢谢你的阅读，希望你能关注我，看看我的其他作品。在下面张贴一些链接:
 
 1.  [https://pub . toward sai . net/how-to-use-WEKA-to-predict-甲状腺疾病-e8571c9330d4？source = friends _ link&sk = b 979967 b 9 ced 2017723 c 98 b 82 ccaa2e](/how-to-use-weka-to-predict-thyroid-disease-e8571c9330d4?source=friends_link&sk=b979967b9ced2017723c98b82ccaaa2e)
+
 2.  [https://medium . com/analytics-vid hya/breast-cancer-prediction-with-geometric-mean-class ification-with-probability-optimization-2e 2988 CB 8 BD 1？source = friends _ link&sk = 1636 DD 225 be 0 ea 8 ba 5701 e0e 431 fdf 1c](https://medium.com/analytics-vidhya/breast-cancer-prediction-with-geometric-mean-classification-with-probabilistic-optimization-2e2988cb8bd1?source=friends_link&sk=1636dd225be0ea8ba5701e0e431fdf1c)

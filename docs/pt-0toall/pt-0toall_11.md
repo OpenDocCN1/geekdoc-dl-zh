@@ -1,9 +1,8 @@
-# 10.1 **卷积神经网络（CNN）** 手写数字识别
 
-# 10.1 **卷积神经网络（CNN）** 手写数字识别
+# 10.1 卷积神经网络（CNN）手写数字识别
 
 ```
- # https://github.com/pytorch/examples/blob/master/mnist/main.py
+# https://github.com/pytorch/examples/blob/master/mnist/main.py
 from __future__ import print_function
 import argparse
 import torch
@@ -90,5 +89,5 @@ def test():
 
 for epoch in range(1, 10):
     train(epoch)
-    test() 
+    test()
 ```

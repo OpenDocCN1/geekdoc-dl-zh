@@ -1,3 +1,4 @@
+
 # 评估
 
 评估是一个不断发展的方法。理解语言模型评估的关键，尤其是后训练评估，在于当前流行的评估制度反映了流行的训练最佳实践和目标。虽然具有挑战性的评估推动了语言模型向新领域的发展，但大多数评估都是为了构建对新模型有用的信号。
@@ -6,11 +7,11 @@
 
 RLHF 和后训练评估在其早期历史中经历了几个不同的阶段：
 
-1.  **早期聊天阶段**：早期使用 RLHF 或偏好调整训练的模型，其评估重点在于捕捉模型的聊天性能，特别是相对于 GPT-4 等已知强大模型。早期例子包括 MT-Bench [[131]](ch021.xhtml#ref-zheng2023judging)，AlpacaEval [[132]](ch021.xhtml#ref-dubois2024length)，和 Arena-Hard [[133]](ch021.xhtml#ref-li2024crowdsourced)。模型评估范围较窄，这些现在被认为是“聊天”或“指令遵循”领域。
+1. **早期聊天阶段**：早期使用 RLHF 或偏好调整训练的模型，其评估重点在于捕捉模型的聊天性能，特别是相对于 GPT-4 等已知强大模型。早期例子包括 MT-Bench [[131]](ch021.xhtml#ref-zheng2023judging)，AlpacaEval [[132]](ch021.xhtml#ref-dubois2024length)，和 Arena-Hard [[133]](ch021.xhtml#ref-li2024crowdsourced)。模型评估范围较窄，这些现在被认为是“聊天”或“指令遵循”领域。
 
-1.  **多技能时代**：随着时间的推移，常见的做法是 RLHF 可以用来提高比聊天更多的技能。例如，Tülu 评估套件包括知识（MMLU [[310]](ch021.xhtml#ref-hendrycks2020measuring)，PopQA [[311]](ch021.xhtml#ref-mallen2023llm_memorization)，TruthfulQA [[312]](ch021.xhtml#ref-lin2021truthfulqa))，推理（BigBenchHard [[313]](ch021.xhtml#ref-suzgun2022challenging)，DROP [[314]](ch021.xhtml#ref-dua2019drop))，数学（MATH [[315]](ch021.xhtml#ref-hendrycksmath2021)，GSM8K [[129]](ch021.xhtml#ref-cobbe2021gsm8k))，编码（HumanEval [[316]](ch021.xhtml#ref-chen2021codex)，HumanEval+ [[317]](ch021.xhtml#ref-evalplus))，指令遵循 [[115]](ch021.xhtml#ref-zhou2023instructionfollowingevaluationlargelanguage)和安全（许多评估的组合）。这反映了后训练被接受为一个多方面的解决方案，超越了安全和聊天领域。
+2. **多技能时代**：随着时间的推移，常见的做法是 RLHF 可以用来提高比聊天更多的技能。例如，Tülu 评估套件包括知识（MMLU [[310]](ch021.xhtml#ref-hendrycks2020measuring)，PopQA [[311]](ch021.xhtml#ref-mallen2023llm_memorization)，TruthfulQA [[312]](ch021.xhtml#ref-lin2021truthfulqa)），推理（BigBenchHard [[313]](ch021.xhtml#ref-suzgun2022challenging)，DROP [[314]](ch021.xhtml#ref-dua2019drop)），数学（MATH [[315]](ch021.xhtml#ref-hendrycksmath2021)，GSM8K [[129]](ch021.xhtml#ref-cobbe2021gsm8k)），编码（HumanEval [[316]](ch021.xhtml#ref-chen2021codex)，HumanEval+ [[317]](ch021.xhtml#ref-evalplus)），指令遵循 [[115]](ch021.xhtml#ref-zhou2023instructionfollowingevaluationlargelanguage)和安全（许多评估的组合）。这反映了后训练被接受为一个多方面的解决方案，超越了安全和聊天领域。
 
-1.  **推理与工具**：后训练的当前时代以关注具有挑战性的推理和工具使用问题为特征。这些问题包括许多更难的知识密集型任务，如 GPQA Diamond [[318]](ch021.xhtml#ref-rein2023gpqa)和人类最后的考试 [[319]](ch021.xhtml#ref-phan2025hle)，复杂的软件工程任务，如 SWE-Bench+ [[320]](ch021.xhtml#ref-aleithan2024swebenchplus)和 LiveCodeBench [[321]](ch021.xhtml#ref-jain2024livecodebench)，或由最近的 AIME 竞赛展示的具有挑战性的数学问题。
+3. **推理与工具**：后训练的当前时代以关注具有挑战性的推理和工具使用问题为特征。这些问题包括许多更难的知识密集型任务，如 GPQA Diamond [[318]](ch021.xhtml#ref-rein2023gpqa)和人类最后的考试 [[319]](ch021.xhtml#ref-phan2025hle)，复杂的软件工程任务，如 SWE-Bench+ [[320]](ch021.xhtml#ref-aleithan2024swebenchplus)和 LiveCodeBench [[321]](ch021.xhtml#ref-jain2024livecodebench)，或由最近的 AIME 竞赛展示的具有挑战性的数学问题。
 
 此外，新的领域将会发展。随着人工智能越来越成为一个工业化的领域，评估的激励正在转变并成为多利益相关者。自从 ChatGPT 发布以来，私人评估如 Scale Leaderboard [[322]](ch021.xhtml#ref-scale2024seal)，社区驱动的评估如 ChatBotArena [[113]](ch021.xhtml#ref-chiang2024chatbot)，以及第三方评估公司如 ArtificialAnalysis 和 Epoch AI 已经大量涌现。在本章中，我们将包括如何实施和理解这些评估的详细信息。
 
@@ -162,24 +163,24 @@ Epoch AI 的报告显示主要 AI 评估如何随着时间的推移迅速饱和�
 
 另一个在比较多个实验室的评估时产生混淆的例子是将推理时间缩放添加到评估比较中。推理时间缩放表明，模型可以通过在推理时使用更多标记来提高性能。因此，通过推理的总标记数来控制评估分数是很重要的，但还不是常见的做法。
 
-根据你的数据在后期训练中的格式，模型在评估格式上会有很大的差异。例如，两个流行的、公开的数学数据集 NuminaMath [[330]](ch021.xhtml#ref-li2024numinamath) 和 MetaMath [[331]](ch021.xhtml#ref-yu2023metamath) 由于答案格式上的微小差异而在训练中相互冲突——Numina 将答案放在`\boxed{XYZ}`中，而 MetaMath 将答案放在`The answer is: XYZ`之后——在两者上训练可能会使性能不如仅在一个上训练。强大的模型被训练成能够使用多种格式运行，但它们通常有一个最强的格式。
+
+
+根据你的数据在后期训练中的格式，模型在评估格式上会有很大的差异。例如，两个流行的、公开的数学数据集 `NuminaMath` [[330]](ch021.xhtml#ref-li2024numinamath) 和 `MetaMath` [[331]](ch021.xhtml#ref-yu2023metamath) 由于答案格式上的微小差异而在训练中相互冲突——`Numina` 将答案放在`\boxed{XYZ}`中，而 `MetaMath` 将答案放在`The answer is: XYZ`之后——在两者上训练可能会使性能不如仅在一个上训练。强大的模型被训练成能够使用多种格式运行，但它们通常有一个最强的格式。
 
 最后，我们留下了关于评估封闭模型状态的几个关键点：
 
 +   我们不知道或不一定拥有实验室正在攀登的关键测试集，因此一些评估只是代理。
-
-+   前沿模型的推理变得越来越复杂，有特殊的系统提示、特殊的标记等，而我们不知道它如何影响评估，
-
++   前沿模型的推理变得越来越复杂，有特殊的系统提示、特殊的标记等，而我们不知道它如何影响评估。
 +   我们不知道用于数值报告封闭评估的所有格式和细节。
 
 ## 污染
 
 当前语言模型实践（即不仅限于 RLHF 和训练后）的一个主要问题是故意或无意中使用评估数据集的数据进行训练。这被称为*数据集污染*，相应地，避免这种做法的实践是*去污*。为了去污一个数据集，一个人会在训练和测试数据集中进行搜索，寻找 n-gram（字符）或标记的匹配 [[332]](ch021.xhtml#ref-singh2024evaluation)。数据可能以多种方式被污染，但最常见的是从网络上抓取多个阶段的训练数据。基准通常列在公共网络域名上，这些域名会被爬取，或者用户将问题输入到模型中，这可能导致未来模型的候选训练数据。
 
-例如，在 Tülu 3 评估套件的去污过程中，作者发现流行的开源数据集被流行的 RLHF 评估污染 [[6]](ch021.xhtml#ref-lambert2024t)。这些重叠包括：UltraFeedback 与 TruthfulQA 的污染，Evol-CodeAlpaca 与 HumanEval 的污染，NuminaMath 与 MATH 的污染，以及 WildChat 与安全评估的污染。这些是通过从训练提示到评估集中确切提示的 8-gram 重叠发现的。
+例如，在 `Tülu 3` 评估套件的去污过程中，作者发现流行的开源数据集被流行的 RLHF 评估污染 [[6]](ch021.xhtml#ref-lambert2024t)。这些重叠包括：`UltraFeedback` 与 `TruthfulQA` 的污染，`Evol-CodeAlpaca` 与 `HumanEval` 的污染，`NuminaMath` 与 `MATH` 的污染，以及 `WildChat` 与安全评估的污染。这些是通过从训练提示到评估集中确切提示的 8-gram 重叠发现的。
 
-为了理解不披露或发布训练数据的模型污染，创建了带有略微扰动的原始问题的基准新版本，例如，对于 MATH [[333]](ch021.xhtml#ref-huang2025math)，以查看哪些模型被训练来匹配原始格式或问题。这些扰动基准上的高方差并不是污染的确认，污染难以证明，但可能表明那些以特定格式进行训练的模型，这些格式可能不会转化为现实世界的性能。
+为了理解不披露或发布训练数据的模型污染，创建了带有略微扰动的原始问题的基准新版本，例如，对于 `MATH` [[333]](ch021.xhtml#ref-huang2025math)，以查看哪些模型被训练来匹配原始格式或问题。这些扰动基准上的高方差并不是污染的确认，污染难以证明，但可能表明那些以特定格式进行训练的模型，这些格式可能不会转化为现实世界的性能。
 
 ## 工具
 
-有许多开源评估工具供人们选择。例如，来自英国安全研究所的 Inspect AI [[334]](ch021.xhtml#ref-inspectAI2024)，由 HuggingFace 提供的 LightEval [[335]](ch021.xhtml#ref-fourrier2023lighteval)，它为 Open LLM 排行榜 [[336]](ch021.xhtml#ref-open-llm-leaderboard-v2) 提供动力，Eleuther AI 基于其 GPT-Neo-X 模型（大约是 GPT-3 评估配置）构建的评估工具 [[337]](ch021.xhtml#ref-gao2023evalharness)，AI2 基于 OLMES 的库 [[339]](ch021.xhtml#ref-gu2024olmes)，斯坦福大学基础模型研究中心的 HELM [[340]](ch021.xhtml#ref-liang2023helm)，Mosaic（现在是 Databricks）的 Eval Gauntlet [[341]](ch021.xhtml#ref-mosaicml2024gauntlet)，以及其他更多。
+有许多开源评估工具供人们选择。例如，来自英国安全研究所的 `Inspect AI` [[334]](ch021.xhtml#ref-inspectAI2024)，由 `HuggingFace` 提供的 `LightEval` [[335]](ch021.xhtml#ref-fourrier2023lighteval)，它为 `Open LLM 排行榜` [[336]](ch021.xhtml#ref-open-llm-leaderboard-v2) 提供动力，`Eleuther AI` 基于其 `GPT-Neo-X` 模型（大约是 `GPT-3` 评估配置）构建的评估工具 [[337]](ch021.xhtml#ref-gao2023evalharness)，`AI2` 基于 `OLMES` 的库 [[339]](ch021.xhtml#ref-gu2024olmes)，斯坦福大学基础模型研究中心的 `HELM` [[340]](ch021.xhtml#ref-liang2023helm)，`Mosaic`（现在是 `Databricks`）的 `Eval Gauntlet` [[341]](ch021.xhtml#ref-mosaicml2024gauntlet)，以及其他更多。

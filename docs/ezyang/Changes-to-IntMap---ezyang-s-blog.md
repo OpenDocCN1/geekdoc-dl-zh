@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:17:41
-
--->
 
 # IntMap 的更改：ezyang's 博客
 
@@ -12,9 +5,9 @@ date: 2024-07-01 18:17:41
 
 ## IntMap 的更改
 
-目前，使用当前 containers API 无法对 [IntMaps](http://hackage.haskell.org/packages/archive/containers/0.4.0.0/doc/html/Data-IntMap.html) 定义某些严格值操作。例如，读者可以尝试高效地实现 `map :: (a -> b) -> IntMap a -> IntMap b`，使得对于非底部和非空映射 `m`，`Data.IntMap.map (\_ -> undefined) m == undefined`。
+目前，使用当前 `containers` API 无法对 [IntMaps](http://hackage.haskell.org/packages/archive/containers/0.4.0.0/doc/html/Data-IntMap.html) 定义某些严格值操作。例如，读者可以尝试高效地实现 `map :: (a -> b) -> IntMap a -> IntMap b`，使得对于非底部和非空映射 `m`，`Data.IntMap.map (\_ -> undefined) m == undefined`。
 
-现在，我们本可以简单地在现有的 API 上添加大量带有撇号后缀的操作，这样会大大增加其大小，但根据[libraries@haskell.org 上的讨论](http://www.haskell.org/pipermail/libraries/2011-May/016362.html)，我们决定将模块拆分为两个模块：`Data.IntMap.Strict` 和 `Data.IntMap.Lazy`。为了向后兼容，`Data.IntMap` 将成为模块的惰性版本，而当前存放在此模块中的值严格函数将被弃用。
+现在，我们本可以简单地在现有的 API 上添加大量带有撇号后缀的操作，这样会大大增加其大小，但根据 [libraries@haskell.org 上的讨论](http://www.haskell.org/pipermail/libraries/2011-May/016362.html)，我们决定将模块拆分为两个模块：`Data.IntMap.Strict` 和 `Data.IntMap.Lazy`。为了向后兼容，`Data.IntMap` 将成为模块的惰性版本，而当前存放在此模块中的值严格函数将被弃用。
 
 发生的细节有点微妙。这是读者文摘版本：
 

@@ -1,3 +1,5 @@
+
+
 # 作为初学者如何为开源项目做贡献
 
 > 原文：<https://pub.towardsai.net/how-to-contribute-to-open-source-projects-as-a-beginner-6c819075405d?source=collection_archive---------2----------------------->
@@ -10,7 +12,7 @@
 
 我想提一下，这是我正在使用的工作流程。它不是唯一的，也不是最好的。此外，本文假设了基本的 Git 知识。此外，我还想澄清一个常见的误解。为开源做贡献不仅仅是写代码。您可以通过改进文档、组织材料、公开问题或标记拉动请求来做出贡献。
 
-一般来说，在开始捐献之前，您必须阅读行为准则和捐献指南。行为准则是为项目参与者建立行为预期的文档。采纳并执行行为准则有助于为你的社区创造积极的社会氛围。(来源:[你的开源指南](http://opensource.guide/code-of-conduct/))投稿指南是一个解释你必须遵守的工作流程的文档。这包括分支命名约定，您应该在拉请求中包含什么，等等。
+一般来说，在开始捐献之前，您必须阅读行为准则和捐献指南。行为准则是为项目参与者建立行为预期的文档。采纳并执行行为准则有助于为你的社区创造积极的社会氛围。(来源：[你的开源指南](http://opensource.guide/code-of-conduct/))投稿指南是一个解释你必须遵守的工作流程的文档。这包括分支命名约定，您应该在拉请求中包含什么，等等。
 
 因此，让我们看看为开源项目做贡献的过程是什么。
 
@@ -52,7 +54,7 @@
 
 图 3
 
-图 3 说明了这一点。然后，您需要复制链接，并在您的计算机上运行以下命令:
+图 3 说明了这一点。然后，您需要复制链接，并在您的计算机上运行以下命令：
 
 ```
 git clone https://github.com/<profile_name>/<repo_name>.git
@@ -66,7 +68,7 @@ git clone https://github.com/<profile_name>/<repo_name>.git
 
 在命名您的分支时，所有开源项目都有一个命名约定。例如，“您的姓名/问题解决方案”。例如，假设我想修复一个损坏的文章图像。我的分支可能类似于“catalinpit/fix _ broken _ article _ image”。或者，您可以使用类似“问题-[问题编号]”的分支名称。但是，请务必阅读每个项目的规则和指南。每个项目都有不同的做法。
 
-您可以通过运行以下 Git 命令来创建分支:
+您可以通过运行以下 Git 命令来创建分支：
 
 ```
 git checkout -b "branch_name"
@@ -86,21 +88,27 @@ git checkout -b "branch_name"
 
 恭喜你！您已经完成了更改，现在是时候创建一个拉取请求了。但是，在打开一个拉取请求之前，您仍然需要做一些事情。
 
-首先，运行 git status 看看你修改了哪些文件。一旦看到文件发生了更改，并且决定了要提交的内容，请运行以下命令:
+首先，运行`git status`看看你修改了哪些文件。一旦看到文件发生了更改，并且决定了要提交的内容，请运行以下命令：
 
 ```
-git add . // it adds all filesORgit add file1 file2 file3 fileN // specifies what files are commited
+git add . // it adds all files
 ```
 
-我想提一下，你可能修改了一堆文件，或者只有一个。根据您想要推送的内容，您可以使用“git add”或者“git add <your_files>”。如果您要将所有内容添加到提交中，请使用“git add”。</your_files>
+或者
 
-下一步是提交您的更改。也就是用几句话解释一下你做了什么。例如，假设您修复了一个损坏的 URL。因此，提交命令可能看起来像这样:
+```
+git add file1 file2 file3 fileN // specifies what files are commited
+```
+
+我想提一下，你可能修改了一堆文件，或者只有一个。根据您想要推送的内容，您可以使用`git add .`或者`git add <your_files>`。如果您要将所有内容添加到提交中，请使用`git add .`。
+
+下一步是提交您的更改。也就是用几句话解释一下你做了什么。例如，假设您修复了一个损坏的 URL。因此，提交命令可能看起来像这样：
 
 ```
 git commit -m "Fixed the broken Home URL"
 ```
 
-尽量使用有意义的提交消息，但同时也不要太过火。现在，最后一步是推动你的改变。要推送您的更改，请运行以下命令:
+尽量使用有意义的提交消息，但同时也不要太过火。现在，最后一步是推动你的改变。要推送您的更改，请运行以下命令：
 
 ```
 git push -u origin <your-branch-name>
@@ -132,7 +140,7 @@ git push -u origin <your-branch-name>
 
 本文解释了为开源项目做出贡献的最直接的工作流。我已经使用这个工作流程成功地对 DEV To 进行了更改，这是开源的。
 
-概括一下:
+概括一下：
 
 *   将存储库分支到您的 GitHub 帐户。
 *   在您的机器上克隆项目。
@@ -145,7 +153,7 @@ git push -u origin <your-branch-name>
 
 *如果你想用技术写作赚钱，就去查查* [*那些付钱让你写*](https://catalins.tech/websites-that-pay-you-to-write-technical-articles) *技术文章的网站吧！*
 
-*如果你想学习 JavaScript，我推荐这些* [*5 资源作为初学者学习 JavaScript*](https://catalins.tech/5-best-resources-to-learn-javascript-as-a-beginner)*！*
+*如果你想学习 JavaScript，我推荐这些* [*5 资源作为初学者学习 JavaScript*](https://catalins.tech/5-best-resources-to-learn-javascript-as-a-beginner) *！*
 
 *谈判薪资至关重要——学习* [*作为开发人员如何谈判薪资*](https://catalins.tech/how-to-negotiate-your-salary-as-a-developer) *！*
 
@@ -161,7 +169,7 @@ GitHub 简介目前风靡一时。了解 [*如何创建 GitHub 个人资料页�
 
 *查看这 7 个* [*资源，帮你通过求职面试*](https://catalins.tech/7-github-repositories-to-help-you-crush-your-job-interviews) *！*
 
-*查看*[*JavaScript ECMAScript 2021 es 2021*](https://catalins.tech/javascript-es2021-you-need-to-see-these-ecmascript-2021-features)*即将推出的新功能！*
+*查看*[*JavaScript ECMAScript 2021 es 2021*](https://catalins.tech/javascript-es2021-you-need-to-see-these-ecmascript-2021-features) *即将推出的新功能！*
 
 *你是初学程序员吗？查看这些* [*编程项目思路适合初学者*](https://catalins.tech/10-programming-project-ideas-for-beginners) *！*
 
@@ -172,3 +180,4 @@ GitHub 简介目前风靡一时。了解 [*如何创建 GitHub 个人资料页�
 *如果你是 Node.js 的开发者，我建议你查看 Node.js* *中的这些* [*4 个创造性的设计模式！*](https://catalins.tech/the-4-creational-design-patterns-in-nodejs-you-should-know)
 
 *查看这些惊人的*[*JavaScript ECMAScript 2020 特性*](https://catalins.tech/javascript-es2020-the-features-you-should-know) *！*
+

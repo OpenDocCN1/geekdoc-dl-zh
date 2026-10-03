@@ -1,3 +1,5 @@
+
+
 # 使用具有 TensorFlow 1.14 和 Keras 的掩模 R-CNN 的对象检测
 
 > 原文：<https://blog.paperspace.com/mask-r-cnn-in-tensorflow-2-0/>
@@ -10,7 +12,7 @@
 
 本教程使用 TensorFlow 1.14 版本的 [Mask_RCNN](https://github.com/matterport/Mask_RCNN) 项目来使用自定义数据集进行预测和训练 Mask R-CNN 模型。在另一个教程中，该项目将被修改，使[面具 R-CNN 兼容 TensorFlow 2.0](https://blog.paperspace.com/mask-r-cnn-tensorflow-2-0-keras) 。
 
-本教程涵盖以下内容:
+本教程涵盖以下内容：
 
 *   [Mask_RCNN](https://github.com/matterport/Mask_RCNN) 项目概述
 *   使用 TensorFlow 1.14 进行对象检测
@@ -27,7 +29,7 @@
 *   TensorFlow 1.14 中的训练掩码 R-CNN
 *   结论
 
-## **Mask _ RCNN 项目概述**
+## Mask_RCNN 项目概述
 
 这个 [Mask_RCNN](https://github.com/matterport/Mask_RCNN) 项目是开源的，可以在 GitHub 上的[获得](https://github.com/matterport/Mask_RCNN)[麻省理工学院的许可](https://github.com/matterport/Mask_RCNN/blob/master/LICENSE)，允许任何人免费使用、修改或分发代码。
 
@@ -39,7 +41,7 @@
 
 项目第一次发布( [Mask_RCNN 1.0](https://github.com/matterport/Mask_RCNN/releases/tag/v1.0) )发布于 2017 年 11 月 3 日。最新发布( [Mask_RCNN 2.1](https://github.com/matterport/Mask_RCNN/releases/tag/v2.1) )发布于 2019 年 3 月 20 日。此后，没有发布新的版本。
 
-要在您的 PC 上获得该项目，只需根据下一个命令克隆它:
+要在您的 PC 上获得该项目，只需根据下一个命令克隆它：
 
 ```py
 $ git clone https://github.com/matterport/Mask_RCNN.git
@@ -47,32 +49,32 @@ $ git clone https://github.com/matterport/Mask_RCNN.git
 
 也可以从[这个链接](https://blog.paperspace.com/mask-r-cnn-in-tensorflow-2-0/github.com/matterport/Mask_RCNN/archive/master.zip)下载 ZIP 文件形式的项目。让我们快速浏览一下本地可用的项目内容。
 
-在撰写本教程时，该项目有 4 个目录:
+在撰写本教程时，该项目有 4 个目录：
 
-1.  mrcnn :这是保存项目 Python 代码的核心目录。
-2.  [samples](https://github.com/matterport/Mask_RCNN/tree/master/samples) : Jupyter 笔记本提供了一些使用项目的例子。
-3.  [图像](https://github.com/matterport/Mask_RCNN/tree/master/images):测试图像的集合。
-4.  [资产](https://github.com/matterport/Mask_RCNN/tree/master/assets):一些带注释的图片。
+1.  `mrcnn`：这是保存项目 Python 代码的核心目录。
+2.  [samples](https://github.com/matterport/Mask_RCNN/tree/master/samples) ：Jupyter 笔记本提供了一些使用项目的例子。
+3.  [图像](https://github.com/matterport/Mask_RCNN/tree/master/images)：测试图像的集合。
+4.  [资产](https://github.com/matterport/Mask_RCNN/tree/master/assets)：一些带注释的图片。
 
-最重要的目录是 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) ，因为它保存了项目的源代码。它包含以下 Python 文件:
+最重要的目录是 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) ，因为它保存了项目的源代码。它包含以下 Python 文件：
 
-*   `__init__.py`:将 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) 文件夹标记为 Python 库。
-*   `model.py`:具有用于构建层和模型的函数和类。
-*   `config.py`:保存一个名为`Config`的类，该类保存一些关于模型的配置参数。
-*   `utils.py`:包括一些帮助函数和类。
-*   `visualize.py`:可视化模型的结果。
-*   `parallel_model.py`:支持多个 GPU。
+*   `__init__.py`：将 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) 文件夹标记为 Python 库。
+*   `model.py`：具有用于构建层和模型的函数和类。
+*   `config.py`：保存一个名为`Config`的类，该类保存一些关于模型的配置参数。
+*   `utils.py`：包括一些帮助函数和类。
+*   `visualize.py`：可视化模型的结果。
+*   `parallel_model.py`：支持多个 GPU。
 
-项目根目录下的一些文件是:
+项目根目录下的一些文件是：
 
-*   [setup.py](https://github.com/matterport/Mask_RCNN/blob/master/setup.py) :用于使用 **pip** 安装项目。
-*   [README.md](https://github.com/matterport/Mask_RCNN/blob/master/README.md) :记录项目的 Markdown 文件。
-*   [执照](https://github.com/matterport/Mask_RCNN/blob/master/LICENSE):麻省理工学院执照。
-*   [requirements.txt](https://github.com/matterport/Mask_RCNN/blob/master/requirements.txt) :使用项目所需的库。
+*   [setup.py](https://github.com/matterport/Mask_RCNN/blob/master/setup.py) ：用于使用 **pip** 安装项目。
+*   [README.md](https://github.com/matterport/Mask_RCNN/blob/master/README.md) ：记录项目的 Markdown 文件。
+*   [执照](https://github.com/matterport/Mask_RCNN/blob/master/LICENSE)：麻省理工学院执照。
+*   [requirements.txt](https://github.com/matterport/Mask_RCNN/blob/master/requirements.txt) ：使用项目所需的库。
 
 基于 [requirements.txt](https://github.com/matterport/Mask_RCNN/blob/master/requirements.txt) 文件，TensorFlow 版本必须至少为 1.3.0。对于 Keras，必须是 2.0.8 或更高版本。
 
-有两种方法可以使用该项目:
+有两种方法可以使用该项目：
 
 1.  使用 **pip** 安装。
 2.  将 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) 文件夹复制到您将使用该项目的位置。在这种情况下，确保安装了 [requirements.txt](https://github.com/matterport/Mask_RCNN/blob/master/requirements.txt) 文件中所有需要的库。
@@ -83,9 +85,9 @@ $ git clone https://github.com/matterport/Mask_RCNN.git
 python setup.py install
 ```
 
-使用项目的另一种方法是将 mrcnn 文件夹复制到项目将被使用的地方。假设有一个名为“Object Detection”的目录，其中有一个名为`object_detection.py`的 Python 文件，它使用了 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) 文件夹中的代码。然后，简单地复制“对象检测”目录中的 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) 文件夹。
+使用项目的另一种方法是将`mrcnn`文件夹复制到项目将被使用的地方。假设有一个名为“Object Detection”的目录，其中有一个名为`object_detection.py`的 Python 文件，它使用了 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) 文件夹中的代码。然后，简单地复制“对象检测”目录中的 [mrcnn](https://github.com/matterport/Mask_RCNN/tree/master/mrcnn) 文件夹。
 
-下面是目录结构:
+下面是目录结构：
 
 ```py
 Object Detection
@@ -95,9 +97,9 @@ Object Detection
 
 现在我们准备使用 Mask_RCNN 项目。下一节讨论如何在 TensorFlow $\geq$ 1.0 中使用该项目。
 
-## **tensor flow 1 中的对象检测**
+## TensorFlow 1 中的对象检测
 
-在开始本节之前，请确保安装了 TensorFlow 1 ($\geq$1.3.0)。您可以使用以下代码检查版本:
+在开始本节之前，请确保安装了 TensorFlow 1 ($\geq$1.3.0)。您可以使用以下代码检查版本：
 
 ```py
 import tensorflow
@@ -105,7 +107,7 @@ import tensorflow
 print(tensorflow.__version__)
 ```
 
-使用 Mask_RCNN 项目检测图像中的对象的步骤如下:
+使用 Mask_RCNN 项目检测图像中的对象的步骤如下：
 
 1.  准备模型配置参数。
 2.  构建掩膜 R-CNN 模型架构。
@@ -116,7 +118,7 @@ print(tensorflow.__version__)
 
 本节构建了一个示例，该示例使用预训练的掩码 R-CNN 来检测 COCO 数据集中的对象。接下来的小节将讨论上面列出的每个步骤。
 
-### **1。准备模型配置参数**
+### 1. 准备模型配置参数
 
 为了建立屏蔽 R-CNN 模型，必须指定几个参数。这些参数控制非最大抑制(NMS)、联合交集(IoU)、图像大小、每幅图像的 ROI 数量、ROI 合并层等。
 
@@ -143,7 +145,7 @@ NUM_CLASSES = 81
 
 另外两个参数需要仔细赋值，分别是`GPU_COUNT`和`IMAGES_PER_GPU`。它们分别默认为 1 和 2。
 
-这两个变量用于计算批量大小:
+这两个变量用于计算批量大小：
 
 ```py
 BATCH_SIZE = IMAGES_PER_GPU * GPU_COUNT
@@ -172,13 +174,13 @@ class SimpleConfig(mrcnn.config.Config):
 	NUM_CLASSES = 81
 ```
 
-### **2。构建掩膜 R-CNN 模型架构**
+### 2. 构建掩膜 R-CNN 模型架构
 
-为了构建 Mask R-CNN 模型架构，`mrcnn.model`脚本有一个名为`MaskRCNN`的类。该类的构造函数接受 3 个参数:
+为了构建 Mask R-CNN 模型架构，`mrcnn.model`脚本有一个名为`MaskRCNN`的类。该类的构造函数接受 3 个参数：
 
-1.  `mode`:不是`"training"`就是`"inference"`。
-2.  `config`:配置类的一个实例。
-3.  `model_dir`:保存训练日志和训练重量的目录。
+1.  `mode`：不是`"training"`就是`"inference"`。
+2.  `config`：配置类的一个实例。
+3.  `model_dir`：保存训练日志和训练重量的目录。
 
 下一个例子创建了一个`mrcnn.model.MaskRCNN`类的实例。创建的实例保存在`model`变量中。
 
@@ -225,14 +227,17 @@ Trainable params: 64,047,096
 Non-trainable params: 111,488
 ```
 
-### **3。加载模型重量**
+### 3. 加载模型重量
 
 最后一小节创建了模型架构。该子部分使用`load_weights()`方法在创建的模型中加载权重。它是 Keras `load_weights()`方法的修改版本，除了能够排除一些层之外，还支持多 GPU 使用。
 
-使用的两个参数是:
+使用的两个参数是：
 
-1.  `filepath`:接受权重文件的路径。
-2.  `by_name`:如果为真，那么每个层根据其名称分配权重。
+1.  `filepath`：接受权重文件的路径。
+2.  `by_name`：如果为真，那么每个层根据其名称分配权重。
+
+
+
 
 下一段代码调用`load_weights()`方法，同时传递权重文件`mask_rcnn_coco.h5`的路径。这个文件可以从[这个链接](https://github.com/matterport/Mask_RCNN/releases/download/v2.0/mask_rcnn_coco.h5)下载。
 
@@ -241,7 +246,7 @@ model.load_weights(filepath="mask_rcnn_coco.h5",
                    by_name=True)
 ```
 
-### **4。读取输入图像**
+### 4. 读取输入图像
 
 一旦创建了模型并加载了它的权重，接下来我们需要读取一个图像并将其提供给模型。
 
@@ -258,7 +263,7 @@ image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 ![](img/5fc2319ade1d122175191805b571d5df.png)
 
-### **5。检测物体**
+### 5. 检测物体
 
 给定模型和输入图像，可以使用`detect()`方法检测图像中的物体。它接受两个参数:
 
@@ -303,7 +308,7 @@ print(r.keys())
 dict_keys(['rois', 'class_ids', 'scores', 'masks'])
 ```
 
-### **6。将结果可视化**
+### 6. 将结果可视化
 
 一旦`detect()`方法完成，就该可视化检测到的对象了。`mrcnn.visualize`脚本用于此目的。`mrcnn.visualize.display_instances()`功能用于显示检测框、掩码、类名和分数。
 
@@ -339,7 +344,7 @@ mrcnn.visualize.display_instances(image=image,
 
 至此，讨论了使用 Mask_RCNN 项目检测对象所需的所有步骤。
 
-## **预测的完整代码**
+## 预测的完整代码
 
 下面列出了使用 Mask_RCNN 项目检测图像中的对象的完整代码。
 
@@ -385,7 +390,7 @@ mrcnn.visualize.display_instances(image=image,
 
 至此，进行预测的代码已经完成。本教程的剩余部分将讨论如何使用自定义训练数据集来训练 Mask R-CNN 模型。下一节下载数据集。
 
-## **下载训练数据集**
+## 下载训练数据集
 
 你必须有一个数据集来训练机器学习或深度学习模型。对于训练数据中的每个样本，可能都有基本事实数据。这些数据可能是简单的，如类标签，也可能是复杂的，如用于对象检测模型的数据。
 
@@ -406,7 +411,7 @@ mrcnn.visualize.display_instances(image=image,
 
 下一部分准备数据集，以供以后用于训练和验证 Mask R-CNN 模型。
 
-## **准备训练数据集**
+## 准备训练数据集
 
 Mask_RCNN 项目在`mrcnn.utils`模块中有一个名为`Dataset`的类。这个类只是在列表中存储所有训练图像的信息。当所有图像的细节都存储在单个数据结构中时，管理数据集将更加容易。
 
@@ -447,66 +452,68 @@ class KangarooDataset(mrcnn.utils.Dataset):
 
 `load_dataset()`方法分割数据集，这样 150 幅图像用于训练，而其余的用于测试。
 
+
+
 ```py
 import mrcnn.utils
 
 class KangarooDataset(mrcnn.utils.Dataset):
 
     def load_dataset(self, dataset_dir, is_train=True):
-		self.add_class("dataset", 1, "kangaroo")
+        self.add_class("dataset", 1, "kangaroo")
 
-		images_dir = dataset_dir +img/'
-		annotations_dir = dataset_dir + '/annots/'
+        images_dir = dataset_dir +img/'
+        annotations_dir = dataset_dir + '/annots/'
 
-		for filename in os.listdir(images_dir):
-			image_id = filename[:-4]
+        for filename in os.listdir(images_dir):
+            image_id = filename[:-4]
 
-			if image_id in ['00090']:
-				continue
+            if image_id in ['00090']:
+                continue
 
-			if is_train and int(image_id) >= 150:
-				continue
+            if is_train and int(image_id) >= 150:
+                continue
 
-			if not is_train and int(image_id) < 150:
-				continue
+            if not is_train and int(image_id) < 150:
+                continue
 
-			img_path = images_dir + filename
-			ann_path = annotations_dir + image_id + '.xml'
+            img_path = images_dir + filename
+            ann_path = annotations_dir + image_id + '.xml'
 
-			self.add_image('dataset', image_id=image_id, path=img_path, annotation=ann_path)
+            self.add_image('dataset', image_id=image_id, path=img_path, annotation=ann_path)
 
     def extract_boxes(self, filename):
-		tree = xml.etree.ElementTree.parse(filename)
+        tree = xml.etree.ElementTree.parse(filename)
 
-		root = tree.getroot()
+        root = tree.getroot()
 
-		boxes = list()
-		for box in root.findall('.//bndbox'):
-			xmin = int(box.find('xmin').text)
-			ymin = int(box.find('ymin').text)
-			xmax = int(box.find('xmax').text)
-			ymax = int(box.find('ymax').text)
-			coors = [xmin, ymin, xmax, ymax]
-			boxes.append(coors)
+        boxes = list()
+        for box in root.findall('.//bndbox'):
+            xmin = int(box.find('xmin').text)
+            ymin = int(box.find('ymin').text)
+            xmax = int(box.find('xmax').text)
+            ymax = int(box.find('ymax').text)
+            coors = [xmin, ymin, xmax, ymax]
+            boxes.append(coors)
 
-		width = int(root.find('.//size/width').text)
-		height = int(root.find('.//size/height').text)
-		return boxes, width, height
+        width = int(root.find('.//size/width').text)
+        height = int(root.find('.//size/height').text)
+        return boxes, width, height
 
     def load_mask(self, image_id):
-		info = self.image_info[image_id]
-		path = info['annotation']
-		boxes, w, h = self.extract_boxes(path)
-		masks = zeros([h, w, len(boxes)], dtype='uint8')
+        info = self.image_info[image_id]
+        path = info['annotation']
+        boxes, w, h = self.extract_boxes(path)
+        masks = zeros([h, w, len(boxes)], dtype='uint8')
 
-		class_ids = list()
-		for i in range(len(boxes)):
-			box = boxes[i]
-			row_s, row_e = box[1], box[3]
-			col_s, col_e = box[0], box[2]
-			masks[row_s:row_e, col_s:col_e, i] = 1
-			class_ids.append(self.class_names.index('kangaroo'))
-		return masks, asarray(class_ids, dtype='int32')
+        class_ids = list()
+        for i in range(len(boxes)):
+            box = boxes[i]
+            row_s, row_e = box[1], box[3]
+            col_s, col_e = box[0], box[2]
+            masks[row_s:row_e, col_s:col_e, i] = 1
+            class_ids.append(self.class_names.index('kangaroo'))
+        return masks, asarray(class_ids, dtype='int32')
 ```
 
 基于`KangarooDataset`类，下面的代码准备了训练数据集。简单地创建了该类的一个新实例。为了加载图像，调用了`load_dataset()`方法，该方法接受数据集图像的路径及其在`dataset_dir`参数中的注释。这都是除了`is_train`旗。如果这个 fag 是`True`，那么这个数据就是训练数据。否则，数据将用于验证或测试。
@@ -529,7 +536,7 @@ valid_dataset.prepare()
 
 下一节将为模型准备一些配置参数。
 
-## **准备模型配置**
+## 准备模型配置
 
 必须创建一个`mrcnn.config.Config`类的子类来保存模型配置参数。下一段代码创建了一个名为`KangarooConfig`的新类，它扩展了`mrcnn.config.Config`类。
 
@@ -551,7 +558,7 @@ class KangarooConfig(mrcnn.config.Config):
 
 准备好数据集和模型配置后，下一节讨论使用 TensorFlow 1.0 训练 Mask R-CNN 模型。
 
-## **在 TensorFlow 1.0 中训练屏蔽 R-CNN**
+## 在 TensorFlow 1.0 中训练屏蔽 R-CNN
 
 本节假设安装了 TensorFlow 1.0 版本，并用于运行上述代码。还可以创建一个安装了 TensorFlow 1.0 的虚拟环境。
 
@@ -567,7 +574,9 @@ model = mrcnn.model.MaskRCNN(mode='training',
 一旦创建了模型架构，就使用`load_weights()`方法根据下一个代码加载权重。该方法接受以下 3 个参数:
 
 1.  `filepath`:权重文件的路径。`mask_rcnn_coco.h5`文件可以从[这个链接](https://github.com/matterport/Mask_RCNN/releases/download/v2.0/mask_rcnn_coco.h5)下载。
+
 2.  `by_name`:是否根据层的名称分配层的权重。
+
 3.  `exclude`:我们不为其加载权重的层的名称。这些是体系结构顶部的层，根据问题类型(例如，类的数量)而变化。
 
 被排除的图层是那些负责生成类别概率、边界框和遮罩的图层。
@@ -610,61 +619,61 @@ import mrcnn.model
 
 class KangarooDataset(mrcnn.utils.Dataset):
 
-	def load_dataset(self, dataset_dir, is_train=True):
-		self.add_class("dataset", 1, "kangaroo")
+    def load_dataset(self, dataset_dir, is_train=True):
+        self.add_class("dataset", 1, "kangaroo")
 
-		images_dir = dataset_dir +img/'
-		annotations_dir = dataset_dir + '/annots/'
+        images_dir = dataset_dir +img/'
+        annotations_dir = dataset_dir + '/annots/'
 
-		for filename in os.listdir(images_dir):
-			image_id = filename[:-4]
+        for filename in os.listdir(images_dir):
+            image_id = filename[:-4]
 
-			if image_id in ['00090']:
-				continue
+            if image_id in ['00090']:
+                continue
 
-			if is_train and int(image_id) >= 150:
-				continue
+            if is_train and int(image_id) >= 150:
+                continue
 
-			if not is_train and int(image_id) < 150:
-				continue
+            if not is_train and int(image_id) < 150:
+                continue
 
-			img_path = images_dir + filename
-			ann_path = annotations_dir + image_id + '.xml'
+            img_path = images_dir + filename
+            ann_path = annotations_dir + image_id + '.xml'
 
-			self.add_image('dataset', image_id=image_id, path=img_path, annotation=ann_path)
+            self.add_image('dataset', image_id=image_id, path=img_path, annotation=ann_path)
 
-	def extract_boxes(self, filename):
-		tree = xml.etree.ElementTree.parse(filename)
+    def extract_boxes(self, filename):
+        tree = xml.etree.ElementTree.parse(filename)
 
-		root = tree.getroot()
+        root = tree.getroot()
 
-		boxes = list()
-		for box in root.findall('.//bndbox'):
-			xmin = int(box.find('xmin').text)
-			ymin = int(box.find('ymin').text)
-			xmax = int(box.find('xmax').text)
-			ymax = int(box.find('ymax').text)
-			coors = [xmin, ymin, xmax, ymax]
-			boxes.append(coors)
+        boxes = list()
+        for box in root.findall('.//bndbox'):
+            xmin = int(box.find('xmin').text)
+            ymin = int(box.find('ymin').text)
+            xmax = int(box.find('xmax').text)
+            ymax = int(box.find('ymax').text)
+            coors = [xmin, ymin, xmax, ymax]
+            boxes.append(coors)
 
-		width = int(root.find('.//size/width').text)
-		height = int(root.find('.//size/height').text)
-		return boxes, width, height
+        width = int(root.find('.//size/width').text)
+        height = int(root.find('.//size/height').text)
+        return boxes, width, height
 
-	def load_mask(self, image_id):
-		info = self.image_info[image_id]
-		path = info['annotation']
-		boxes, w, h = self.extract_boxes(path)
-		masks = zeros([h, w, len(boxes)], dtype='uint8')
+    def load_mask(self, image_id):
+        info = self.image_info[image_id]
+        path = info['annotation']
+        boxes, w, h = self.extract_boxes(path)
+        masks = zeros([h, w, len(boxes)], dtype='uint8')
 
-		class_ids = list()
-		for i in range(len(boxes)):
-			box = boxes[i]
-			row_s, row_e = box[1], box[3]
-			col_s, col_e = box[0], box[2]
-			masks[row_s:row_e, col_s:col_e, i] = 1
-			class_ids.append(self.class_names.index('kangaroo'))
-		return masks, asarray(class_ids, dtype='int32')
+        class_ids = list()
+        for i in range(len(boxes)):
+            box = boxes[i]
+            row_s, row_e = box[1], box[3]
+            col_s, col_e = box[0], box[2]
+            masks[row_s:row_e, col_s:col_e, i] = 1
+            class_ids.append(self.class_names.index('kangaroo'))
+        return masks, asarray(class_ids, dtype='int32')
 
 class KangarooConfig(mrcnn.config.Config):
     NAME = "kangaroo_cfg"
@@ -704,7 +713,7 @@ model_path = 'Kangaro_mask_rcnn.h5'
 model.keras_model.save_weights(model_path)
 ```
 
-## **结论**
+## 结论
 
 本教程介绍了开源 Python 项目 [Mask_RCNN](https://github.com/matterport/Mask_RCNN) ，它为对象实例分割构建了 Mask R-CNN 模型。该项目仅支持 TensorFlow $\geq$ 1.0 版本。本教程讲述了进行预测以及在自定义数据集上训练模型的步骤。
 

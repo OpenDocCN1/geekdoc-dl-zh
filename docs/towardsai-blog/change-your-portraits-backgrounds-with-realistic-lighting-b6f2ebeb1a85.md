@@ -1,8 +1,9 @@
+
 # 用真实的灯光改变你的肖像背景
 
 > 原文：<https://pub.towardsai.net/change-your-portraits-backgrounds-with-realistic-lighting-b6f2ebeb1a85?source=collection_archive---------1----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## 根据您添加的新背景的照明，正确地重新照亮任何肖像。
 
@@ -16,16 +17,16 @@
 
 不良背景更改示例
 
-这就是谷歌研究试图通过这篇名为《完全重新照明》的新论文实现的目标。我们的目标是基于你添加的新背景的光照，正确地重新照亮任何肖像。这个任务叫做“人像重光照和背景替换”，顾名思义，它有两个非常复杂的子任务:
+这就是谷歌研究试图通过这篇名为《完全重新照明》的新论文实现的目标。我们的目标是基于你添加的新背景的光照，正确地重新照亮任何肖像。这个任务叫做“人像重光照和背景替换”，顾名思义，它有两个非常复杂的子任务：
 
-1.  背景替换，这意味着你需要准确地删除当前图像的背景，只有你的肖像。
-2.  肖像重新照明，你将根据新背景场景中的照明来调整你的肖像。
+1. 背景替换，这意味着你需要准确地删除当前图像的背景，只有你的肖像。
+2. 肖像重新照明，你将根据新背景场景中的照明来调整你的肖像。
 
 ![](img/2a32dc2e383e0e651aafbeb98961251a.png)
 
 整体模型。[潘迪等人，2021 年，完全重新点燃](https://augmentedperception.github.io/total_relighting/)
 
-正如你所料，这两项任务都极具挑战性，因为算法需要理解图像，以正确地将你从图像中删除，然后充分理解另一幅图像，以改变你的肖像的照明，使其适应新的场景。这篇论文最令人印象深刻的是，这两个任务是在没有任何先验知识的情况下完成的。这意味着他们不需要任何其他信息，除了两张图片:你的肖像和新的背景，以创造这个新的现实的形象。让我们回到他们是如何详细攻击这两个任务的:
+正如你所料，这两项任务都极具挑战性，因为算法需要理解图像，以正确地将你从图像中删除，然后充分理解另一幅图像，以改变你的肖像的照明，使其适应新的场景。这篇论文最令人印象深刻的是，这两个任务是在没有任何先验知识的情况下完成的。这意味着他们不需要任何其他信息，除了两张图片：你的肖像和新的背景，以创造这个新的现实的形象。让我们回到他们是如何详细攻击这两个任务的：
 
 ## 人体垫
 
@@ -33,19 +34,19 @@
 
 ![](img/3b8af9d681169b089010f2b25e595682.png)![](img/c6fc5477e075a9f378be9cec467485c8.png)
 
-一只红狐(左)和它的三分图(右)。作者图片
+一只红狐（左）和它的三分图（右）。作者图片
 
-这被称为三分图，它是使用一个经典的分割系统找到的，训练该系统就是为了做到这一点:分割图像中的人。如果你感兴趣的话，我已经在之前的视频中解释过了。它基本上把这个初始的三分图，缩小成浓缩的信息，用这个浓缩的信息把它放大成一个更好的三分图。
+这被称为三分图，它是使用一个经典的分割系统找到的，训练该系统就是为了做到这一点：分割图像中的人。如果你感兴趣的话，我已经在之前的视频中解释过了。它基本上把这个初始的三分图，缩小成浓缩的信息，用这个浓缩的信息把它放大成一个更好的三分图。
 
 ![](img/305be7a3bb1d4afa468f28868a9ae2ae.png)
 
-第一个模型:人体抠图。[潘迪等人，2021 年，完全重新点燃](https://augmentedperception.github.io/total_relighting/)
+第一个模型：人体抠图。[潘迪等人，2021 年，完全重新点燃](https://augmentedperception.github.io/total_relighting/)
 
 这看起来像魔术，但它是有效的，因为将这种三分图转换成代码和将代码转换成更好的三分图的网络是在数千个例子中训练出来的，并学会了如何实现这一点。然后，他们使用第二个三分图再次将其细化为最终预测的人类形状，这被称为阿尔法遮罩。这个步骤也使用神经网络。因此，我们这里基本上涉及三个网络，一个获取图像并生成三分图，第二个获取此图像和三分图以改进三分图，最后一个将所有这些作为输入来生成最终的 alpha 蒙版。所有这些子步骤都是在训练中学习的，在训练中，我们向网络展示了我们想要的许多例子，这些例子一起工作，以迭代地改善最终结果。同样，这非常类似于我之前在关于 MODNet 的视频中提到的内容，如果你想了解更多关于人类抠图的信息，MODNet 正是一个这样做的网络。
 
 [![](img/05be5cf3c9a3327be9f67d5ef4705504.png)](http://eepurl.com/huGLT5)
 
-这里，所有这些网络只构成了这个算法的第一步:人体抠图。这篇论文的新内容是第二个真正的步骤，他们称之为重新照明模块。
+这里，所有这些网络只构成了这个算法的第一步：人体抠图。这篇论文的新内容是第二个真正的步骤，他们称之为重新照明模块。
 
 ## 重新点火模块
 
@@ -57,7 +58,7 @@
 
 ![](img/7c5d22098e8d0c92f03fa19a91a0f527.png)
 
-第二个“模型”:重新照明模块。[潘迪等人，2021 年，完全重新照明](https://augmentedperception.github.io/total_relighting/)
+第二个“模型”：重新照明模块。[潘迪等人，2021 年，完全重新照明](https://augmentedperception.github.io/total_relighting/)
 
 正如您在这里看到的，这里又有多个网络。几何网、反照率网和阴影网。几何网络采用我们在上一步中生成的输入前景来生成表面法线。这是人的表面的模型化，以便模型可以理解深度和光的相互作用。然后，该表面法线与相同的前景图像耦合，并被发送到产生反照率图像的反照率网络中。这个反照率图像只是对我们感兴趣的物体反射的光的比例的测量，在这种情况下，我们感兴趣的物体是一个人，对来自不同光源的光做出反应。它告诉我们这个人的衣服和皮肤如何对它接收到的光做出反应，帮助我们进行下一步。下一步是新背景的光线。我们将尝试理解新的背景照明如何影响我们的肖像，使用我们肖像的镜面反射和漫射光表示，这里称为光照贴图。
 
@@ -87,16 +88,18 @@
 
 感谢您的阅读！
 
-如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户( [LinkedIn](https://www.linkedin.com/in/whats-ai/) ， [Twitter](https://twitter.com/Whats_AI) )，并订阅我的每周人工智能 [**简讯**](http://eepurl.com/huGLT5) ！
+如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户（[LinkedIn](https://www.linkedin.com/in/whats-ai/)，[Twitter](https://twitter.com/Whats_AI)），并订阅我的每周人工智能[**简讯**](http://eepurl.com/huGLT5)！
 
-## 支持我:
+## 支持我：
 
-*   支持我的最好方式是在 [**媒体**](https://medium.com/@whats-ai) 上关注我，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。**
-*   **支持我在 [**上的工作**](https://www.patreon.com/whatsai)**
-*   **加入我们的 [**Discord 社区:** **一起学习 AI**](https://discord.gg/learnaitogether)和*分享你的项目、论文、最佳课程、寻找 Kaggle 队友等等！***
+* 支持我的最好方式是在[**媒体**](https://medium.com/@whats-ai)上关注我，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)上订阅我的频道。
+* 支持我在[**上的工作**](https://www.patreon.com/whatsai)
+* 加入我们的[**Discord 社区：**一起学习 AI**](https://discord.gg/learnaitogether)和*分享你的项目、论文、最佳课程、寻找 Kaggle 队友等等！
 
-## **参考**
+## 参考
 
-**Pandey 等人，2021，Total Relighting:学习为背景替换重新照亮人像，doi:10.1145/3450626.3459872
-**论文**:[https://augmented perception . github . io/Total _ re lighting/Total _ re lighting _ Paper . pdf](https://augmentedperception.github.io/total_relighting/total_relighting_paper.pdf)
-**项目链接**:[https://augmentedperception.github.io/total_relighting/](https://augmentedperception.github.io/total_relighting/)**
+Pandey 等人，2021，Total Relighting：学习为背景替换重新照亮人像，doi:10.1145/3450626.3459872
+
+**论文**：[https://augmentedperception.github.io/total_relighting/total_relighting_paper.pdf](https://augmentedperception.github.io/total_relighting/total_relighting_paper.pdf)
+
+**项目链接**：[https://augmentedperception.github.io/total_relighting/](https://augmentedperception.github.io/total_relighting/)

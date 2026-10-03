@@ -1,10 +1,11 @@
+
 # 用 OpenCV 寻找轮廓中的极值点
 
 > 原文：<https://pyimagesearch.com/2016/04/11/finding-extreme-points-in-contours-with-opencv/>
 
 ![extreme_points_header](img/15ed2bbcb041ecb9a5cfa0abdb243bc2.png)
 
-几周前，我演示了如何以顺时针方式对旋转的边界框的 *(x，y)* 坐标进行[排序——这是一项非常有用的技能，在许多计算机视觉应用程序中至关重要，包括(但不限于)](https://pyimagesearch.com/2016/03/21/ordering-coordinates-clockwise-with-python-and-opencv/)[透视变换](https://pyimagesearch.com/2014/09/01/build-kick-ass-mobile-document-scanner-just-5-minutes/)和[计算图像中对象的尺寸](https://pyimagesearch.com/2016/03/28/measuring-size-of-objects-in-an-image-with-opencv/)。
+几周前，我演示了如何以顺时针方式对旋转的边界框的 *(x, y)* 坐标进行[排序——这是一项非常有用的技能，在许多计算机视觉应用程序中至关重要，包括(但不限于)](https://pyimagesearch.com/2016/03/21/ordering-coordinates-clockwise-with-python-and-opencv/)[透视变换](https://pyimagesearch.com/2014/09/01/build-kick-ass-mobile-document-scanner-just-5-minutes/)和[计算图像中对象的尺寸](https://pyimagesearch.com/2016/03/28/measuring-size-of-objects-in-an-image-with-opencv/)。
 
 一位 PyImageSearch 读者发来电子邮件，对这种顺时针顺序感到好奇，并提出了类似的问题:
 
@@ -72,7 +73,6 @@ cnts = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL,
 	cv2.CHAIN_APPROX_SIMPLE)
 cnts = imutils.grab_contours(cnts)
 c = max(cnts, key=cv2.contourArea)
-
 ```
 
 **2 号线和 3 号线**导入我们需要的包。然后，我们从磁盘加载示例图像，将其转换为灰度，并稍微模糊。
@@ -93,14 +93,13 @@ extLeft = tuple(c[c[:, :, 0].argmin()][0])
 extRight = tuple(c[c[:, :, 0].argmax()][0])
 extTop = tuple(c[c[:, :, 1].argmin()][0])
 extBot = tuple(c[c[:, :, 1].argmax()][0])
-
 ```
 
-例如，**行 24** 通过对 *x-* 值调用`argmin()`并抓取与`argmin()`返回的索引关联的整个 *(x，y)*-坐标，找到*整个*轮廓数组`c`中最小的**x*-坐标(即“西”值)。*
+例如，**行 24** 通过对 *x-* 值调用`argmin()`并抓取与`argmin()`返回的索引关联的整个 *(x，y)*-坐标，找到*整个*轮廓数组`c`中最小的**x*-坐标(即“西”值)。
 
- *类似地，**行 25** 使用`argmax()`函数找到轮廓数组中最大的***x*-坐标(即“东”值)。**
+类似地，**行 25** 使用`argmax()`函数找到轮廓数组中最大的***x*-坐标(即“东”值)。
 
- ****第 26 行和第 27 行**执行相同的操作，只是对于 *y* 坐标，分别给出“北”和“南”坐标。
+**第 26 行和第 27 行**执行相同的操作，只是对于 *y* 坐标，分别给出“北”和“南”坐标。
 
 现在我们有了最北、最南、最东和最西的坐标，我们可以把它们画在我们的`image`上:
 
@@ -117,15 +116,14 @@ cv2.circle(image, extBot, 8, (255, 255, 0), -1)
 # show the output image
 cv2.imshow("Image", image)
 cv2.waitKey(0)
-
 ```
 
 **线 32** 在*黄色*处画出手的轮廓，而**线 33-36** 为每个极值点画出圆圈，详细如下:
 
-*   **西:**红色
-*   **东方:**绿色
-*   **北:**蓝色
-*   **南方:**蓝绿色
+* **西:**红色
+* **东方:**绿色
+* **北:**蓝色
+* **南方:**蓝绿色
 
 最后，**第 39 行和第 40 行**将结果显示到我们的屏幕上。
 
@@ -133,7 +131,6 @@ cv2.waitKey(0)
 
 ```py
 $ python extreme_points.py
-
 ```
 
 然后，您应该会看到下面的输出图像:
@@ -168,4 +165,4 @@ $ python extreme_points.py
 
 要了解更多关于手势识别的信息，以及如何沿着轮廓寻找极值点对识别手势有用， ***[请务必注册 PyImageSearch Gurus 课程的下一次公开注册！](https://pyimagesearch.com/pyimagesearch-gurus/)***
 
-里面见！***
+里面见！

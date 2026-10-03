@@ -1,3 +1,4 @@
+
 # 自我监督学习
 
 > 原文：<https://pub.towardsai.net/self-supervised-learning-b65fc6d560ad?source=collection_archive---------2----------------------->
@@ -16,7 +17,7 @@
 
 自监督学习旨在从未标记数据中学习信息表示。通常，在这种情况下，标记数据集比未标记数据集相对较小。自我监督学习使用这些未标记的数据，并执行托词任务和对比学习。
 
-在一篇关于自我监督学习的精彩文章中，Jeremey Howard 将监督学习定义为两个阶段:“*我们用于预训练的任务被称为借口任务。我们随后用于微调的任务被称为下游任务*。自我监督学习的例子包括未来单词预测、屏蔽单词预测修补、彩色化和超分辨率。
+在一篇关于自我监督学习的精彩文章中，Jeremey Howard 将监督学习定义为两个阶段：“*我们用于预训练的任务被称为借口任务。我们随后用于微调的任务被称为下游任务*”。自我监督学习的例子包括未来单词预测、屏蔽单词预测修补、彩色化和超分辨率。
 
 # 计算机视觉的自我监督学习
 
@@ -24,19 +25,19 @@
 
 ![](img/e796091cf79fa23fc405ba502cd6e14e.png)
 
-图 1:该图摘自张等人的论文[1]
+图 1：该图摘自张等人的论文[1]
 
 另一种广泛用于计算机视觉的自我监督学习的方法是放置图像补片。这方面的一个例子包括 Doersch 等人的论文。在这项工作中，提供了一个大的未标记的图像数据集，并从中提取随机对的补丁。在初始步骤之后，卷积神经网络预测第二个面片相对于第一个面片的位置。图 2 展示了这个过程。
 
 ![](img/ef950ac55da3e3c9300883a0f0bd5695.png)
 
-图 2:图片取自 Doersch 等人的论文[2]
+图 2：图片取自 Doersch 等人的论文[2]
 
 有不同的其他方法用于自我监督学习，包括[修补](https://arxiv.org/abs/1604.07379)和[分类损坏的图像](https://openaccess.thecvf.com/content_cvpr_2018/papers/Jenni_Self-Supervised_Feature_Learning_CVPR_2018_paper.pdf)。如果你对这个话题感兴趣，请查阅参考文献[3]。它提供了一个关于上述主题的文献综述。
 
 # 自然语言处理的自我监督学习
 
-在自然语言处理任务的情况下，自我监督学习方法是最常见的。 [Word2Vec](https://arxiv.org/abs/1301.3781) 论文的“**连续单词袋**”方法是自我监督学习最著名的例子。
+在自然语言处理任务的情况下，自我监督学习方法是最常见的。[Word2Vec](https://arxiv.org/abs/1301.3781) 论文的“**连续单词袋**”方法是自我监督学习最著名的例子。
 
 类似地，存在用于自我监督学习的其他不同方法，包括相邻单词预测、相邻句子预测、自回归语言建模和屏蔽语言建模。在[伯特](https://arxiv.org/abs/1810.04805)、[罗伯塔](https://arxiv.org/abs/1907.11692)和[艾伯特](https://arxiv.org/abs/1909.11942)的论文中已经使用了屏蔽语言建模公式。在这项任务中，预测了一小组屏蔽词。
 
@@ -44,7 +45,7 @@
 
 ![](img/0dd0bdd8b743cd1a320fcef6c3f4710d.png)
 
-图 3:该图摘自张等人的论文[4]
+图 3：该图摘自张等人的论文[4]
 
 刘写了一篇关于这个话题的非常有趣的博客。更多见解请阅读。
 
@@ -60,13 +61,13 @@
 
 ![](img/d7310858625579428157df93d6882115.png)
 
-图 4:该图摘自 TabNet 论文[7]
+图 4：该图摘自 TabNet 论文[7]
 
 最近的一项工作([VIME](https://vanderschaar-lab.com/papers/NeurIPS2020_VIME.pdf))【9】提出了一种新颖的托辞任务，利用新颖的损坏样本生成技术来恢复掩码向量和原始样本。作者还提出了一种新的表格数据扩充机制，该机制可以与对比学习相结合，以扩展表格数据的监督学习。正如我在之前的[博客](https://towardsdatascience.com/data-transformation-methods-deep-neural-networks-for-tabular-data-8d9ebdeacc16)::*中所解释的，一个被破坏的样本是使用生成二进制掩码向量和输入样本的掩码生成器创建的。注意，输入样本是从未标记的数据集*中生成的。
 
 ![](img/ad534bad79db1677687ae34d201978fc.png)
 
-图 5:该图摘自 Yoon 等人的论文[9]
+图 5：该图摘自 Yoon 等人的论文[9]
 
 自我监督学习是深度学习的新规范。图像和文本数据的自我监督学习技术是惊人的，因为它们分别依赖于空间和序列相关性。但是，表格数据中没有通用的相关结构。这使得表格数据的自我监督学习更具挑战性。
 
@@ -74,22 +75,22 @@
 
 快乐阅读！
 
-# 参考资料:
+# 参考资料：
 
 [1]张曦轲、菲利普·伊索拉和阿列克谢·a·埃夫罗斯，[彩色图像着色](https://arxiv.org/pdf/1603.08511.pdf) (2016)，欧洲计算机视觉会议
 
 [2] Carl Doersch、Abhinav Gupta 和 Alexei A. Efros，[通过上下文预测进行无监督视觉表示学习](https://arxiv.org/pdf/1505.05192.pdf) (2015)，IEEE 计算机视觉国际会议论文集
 
-[3]景龙龙，田英丽，[深度神经网络的自监督视觉特征学习:综述](https://arxiv.org/pdf/1902.06162.pdf) (2020)，IEEE 模式分析与机器智能汇刊
+[3]景龙龙，田英丽，[深度神经网络的自监督视觉特征学习：综述](https://arxiv.org/pdf/1902.06162.pdf) (2020)，IEEE 模式分析与机器智能汇刊
 
-[4]张，，默罕默德萨勒，[帕伽索斯:用提取的间隔句进行抽象概括的预训练](https://arxiv.org/pdf/1912.08777.pdf) (2020)，机器学习国际会议
+[4]张，，默罕默德萨勒，[帕伽索斯：用提取的间隔句进行抽象概括的预训练](https://arxiv.org/pdf/1912.08777.pdf) (2020)，机器学习国际会议
 
 [5] Pascal Vincent、Hugo Larochelle、Yoshua Bengio 和 Pierre-Antoine Manzagol，[用去噪自动编码器提取和合成鲁棒特征](https://www.cs.toronto.edu/~larocheh/publications/icml-2008-denoising-autoencoders.pdf) (2008)，载于第 25 届机器学习国际会议论文集
 
-[6] Deepak Pathak，Philipp Krahenbuhl，Jeff Donahue，Trevor Darrell 和 Alexei A. Efros，[上下文编码器:通过修补进行特征学习](https://arxiv.org/pdf/1604.07379.pdf) (2016)，IEEE 计算机视觉和模式识别会议论文集
+[6] Deepak Pathak，Philipp Krahenbuhl，Jeff Donahue，Trevor Darrell 和 Alexei A. Efros，[上下文编码器：通过修补进行特征学习](https://arxiv.org/pdf/1604.07379.pdf) (2016)，IEEE 计算机视觉和模式识别会议论文集
 
-[7]塞尔詹。Arik 和 Tomas Pfister，Tabnet: [专注的可解释表格学习](https://arxiv.org/pdf/1908.07442.pdf) (2021)，AAAI 人工智能会议论文集
+[7]塞尔詹。Arik 和 Tomas Pfister，Tabnet：[专注的可解释表格学习](https://arxiv.org/pdf/1908.07442.pdf) (2021)，AAAI 人工智能会议论文集
 
-[8]尹鹏程，Graham Neubig，Wen-tau Yih，Sebastian Riedel， [TaBERT:联合理解文本和表格数据的预处理](https://arxiv.org/abs/2005.08314) (2020)，计算语言学协会第 58 届年会会议录
+[8]尹鹏程，Graham Neubig，Wen-tau Yih，Sebastian Riedel，[TaBERT：联合理解文本和表格数据的预处理](https://arxiv.org/abs/2005.08314) (2020)，计算语言学协会第 58 届年会会议录
 
-[9]尹金松、张尧、詹姆斯·乔登和米哈埃拉·范德沙尔、维梅:[将自我和半监督学习的成功扩展到表格域](https://vanderschaar-lab.com/papers/NeurIPS2020_VIME.pdf) (2020)，神经信息处理系统进展
+[9]尹金松、张尧、詹姆斯·乔登和米哈埃拉·范德沙尔、维梅：[将自我和半监督学习的成功扩展到表格域](https://vanderschaar-lab.com/papers/NeurIPS2020_VIME.pdf) (2020)，神经信息处理系统进展

@@ -1,3 +1,4 @@
+
 # 12 个最好的数据可视化工具
 
 > 原文：<https://web.archive.org/web/20221129035725/https://www.datacamp.com/blog/12-of-the-best-data-visualizations-tools>
@@ -40,17 +41,17 @@
 
 ### matplotlib
 
-matplotlib 是一个用于在 Python 中创建静态、动画和交互式可视化的综合库。matplotlib 由 John D. Hunter 于 2003 年创建，它提供了创建许多不同类型数据集的丰富可视化的构建块。使用 matplotlib，只需几行代码就可以轻松创建各种可视化效果，如线图、直方图、条形图和散点图。
+`matplotlib` 是一个用于在 Python 中创建静态、动画和交互式可视化的综合库。`matplotlib` 由 John D. Hunter 于 2003 年创建，它提供了创建许多不同类型数据集的丰富可视化的构建块。使用 `matplotlib`，只需几行代码就可以轻松创建各种可视化效果，如线图、直方图、条形图和散点图。
 
 ![matplotlib boxplots](img/5c94cc1a61784a51fca609ad763b47ec.png)
 
-你可以用 matplotlib 定制你能想到的一个情节的每个方面。这使得该工具非常灵活，但也可能是具有挑战性的和耗时的，以获得完美的情节。
+你可以用 `matplotlib` 定制你能想到的一个情节的每个方面。这使得该工具非常灵活，但也可能是具有挑战性的和耗时的，以获得完美的情节。
 
 **主要特性:**
 
 *   它是创建数据可视化的标准 Python 库。
 *   以多种文件格式导出可视化效果，如`.pdf`、`.png`和`.svg`。
-*   数据专业人员也可以使用 matplotlib 的 API 在图形用户界面(GUI)应用程序中嵌入图形。
+*   数据专业人员也可以使用 `matplotlib` 的 API 在图形用户界面(GUI)应用程序中嵌入图形。
 
 **优点:**
 
@@ -69,17 +70,17 @@ matplotlib 是一个用于在 Python 中创建静态、动画和交互式可视�
 
 ### 希伯恩
 
-使用 matplotlib，任何类型的可视化都是可能的。然而，有时 matplotlib 的广泛灵活性会变得难以掌握。你可能会花上几个小时在一个一开始设计似乎很简单的地方。Seaborn 旨在解决这些问题。
+使用 `matplotlib`，任何类型的可视化都是可能的。然而，有时 `matplotlib` 的广泛灵活性会变得难以掌握。你可能会花上几个小时在一个一开始设计似乎很简单的地方。`Seaborn` 旨在解决这些问题。
 
 ![Pairplots Seaborn](img/3ab786cb514a6236324f7f14ad821f4f.png)
 
-这是一个 Python 库，允许您轻松生成优雅的图形。Seaborn 基于 matplotlib，并提供了一个高级接口，用于绘制有吸引力和信息丰富的统计图形。
+这是一个 Python 库，允许您轻松生成优雅的图形。`Seaborn` 基于 `matplotlib`，并提供了一个高级接口，用于绘制有吸引力和信息丰富的统计图形。
 
 **主要特性:**
 
 *   强大的高级接口，用几行代码就可以构建情节。
 *   关注统计数据可视化。
-*   基于 matplotlib 构建。
+*   基于 `matplotlib` 构建。
 
 **优点:**
 
@@ -92,7 +93,7 @@ matplotlib 是一个用于在 Python 中创建静态、动画和交互式可视�
 
 *   定制选项有限。
 *   不提供交互式图形。
-*   用户可能需要使用 matplotlib 来优化可视化。
+*   用户可能需要使用 `matplotlib` 来优化可视化。
 
 **在 DataCamp 上学习:**
 
@@ -100,7 +101,7 @@ matplotlib 是一个用于在 Python 中创建静态、动画和交互式可视�
 
 ### 散景
 
-matplotlib 和 Seaborn 主要关注静态可视化。相比之下，散景的主要优势在于互动性。Bokeh 是一个用于交互式数据可视化的强大 Python 包。它使你能够超越静态图，并允许利益相关者与你的可视化互动，挖掘他们自己的见解。
+`matplotlib` 和 `Seaborn` 主要关注静态可视化。相比之下，散景的主要优势在于互动性。`Bokeh` 是一个用于交互式数据可视化的强大 Python 包。它使你能够超越静态图，并允许利益相关者与你的可视化互动，挖掘他们自己的见解。
 
 ![Box annotations with Bokeh](img/fc0cb9a7042e6585a9be0a2e740ef4ee.png)
 
@@ -132,11 +133,11 @@ matplotlib 和 Seaborn 主要关注静态可视化。相比之下，散景的主
 
 ### ggplot2
 
-可以说是 R 最强大的包，ggplot2 是一个绘图包，它提供了从数据框中的数据创建复杂绘图的有用命令。自 Hadley Wickham 于 2007 年推出以来，ggplot2 已成为 r 中灵活和专业绘图的首选工具。ggplot2 的灵感来自名为“图形语法”的数据可视化方法，其思想是独立指定图形的组件，然后将它们组合起来。
+可以说是 R 最强大的包，`ggplot2` 是一个绘图包，它提供了从数据框中的数据创建复杂绘图的有用命令。自 Hadley Wickham 于 2007 年推出以来，`ggplot2` 已成为 r 中灵活和专业绘图的首选工具。`ggplot2` 的灵感来自名为“图形语法”的数据可视化方法，其思想是独立指定图形的组件，然后将它们组合起来。
 
 ![Many variables with ggplot2](img/e79accec6820f502fc4cd0e6c70405da.png)
 
-这个包包含在 tidyverse 中，tidy verse 包含一组用于数据科学的包。ggplot2 还提供交互式和动画图形。
+这个包包含在 `tidyverse` 中，`tidyverse` 包含一组用于数据科学的包。`ggplot2` 还提供交互式和动画图形。
 
 **主要特性:**
 
@@ -152,7 +153,7 @@ matplotlib 和 Seaborn 主要关注静态可视化。相比之下，散景的主
 **缺点:**
 
 *   与其他 R 包相比，语法不一致。
-*   ggplot2 的计算速度通常比其他 R 包慢。
+*   `ggplot2` 的计算速度通常比其他 R 包慢。
 *   创建某些可视化的灵活性有限。
 
 **在 DataCamp 上学习:**
@@ -182,7 +183,7 @@ matplotlib 和 Seaborn 主要关注静态可视化。相比之下，散景的主
 **缺点:**
 
 *   有自己的语法。
-*   静态地图不如 ggplot2 的静态地图好。
+*   静态地图不如 `ggplot2` 的静态地图好。
 
 **在 DataCamp 上学习:**
 
@@ -190,11 +191,11 @@ matplotlib 和 Seaborn 主要关注静态可视化。相比之下，散景的主
 
 ### plotly
 
-plotly 是一个 R 包，用于通过开源 JavaScript 图形库 plotly(也可用于 [Python](https://web.archive.org/web/20220818192416/https://www.datacamp.com/courses/introduction-to-data-visualization-with-plotly-in-python) )创建交互式的、出版物质量的图形。由于其简单性和强大的输出，plotly 是许多大型技术公司的交互式数据可视化的标准库。
+`plotly` 是一个 R 包，用于通过开源 JavaScript 图形库 `plotly`（也可用于 [Python](https://web.archive.org/web/20220818192416/https://www.datacamp.com/courses/introduction-to-data-visualization-with-plotly-in-python) ）创建交互式的、出版物质量的图形。由于其简单性和强大的输出，`plotly` 是许多大型技术公司的交互式数据可视化的标准库。
 
 ![automated faceting with plotly](img/cc4312284defd27051c751b3b338f356.png)
 
-虽然 plotly 是基于 R 语法来创建绘图，但它使用 JavaScript 来呈现最终的图形，使得可视化非常适合现代 web 浏览器中的出版物。
+虽然 `plotly` 是基于 R 语法来创建绘图，但它使用 JavaScript 来呈现最终的图形，使得可视化非常适合现代 web 浏览器中的出版物。
 
 **主要特性:**
 
@@ -206,12 +207,11 @@ plotly 是一个 R 包，用于通过开源 JavaScript 图形库 plotly(也可�
 
 *   非常简单和直观的语法
 *   多种互动选项
-
-*   没有技术背景的人也可以使用 plotly GUI 创建交互式图形
+*   没有技术背景的人也可以使用 `plotly` GUI 创建交互式图形
 
 **缺点:**
 
-*   用 plotly 社区版本制作的可视化效果总是公开的
+*   用 `plotly` 社区版本制作的可视化效果总是公开的
 *   与其他工具相比，调色板和其他美学的数量是有限的
 
 **在 DataCamp 上学习:**
@@ -222,7 +222,7 @@ plotly 是一个 R 包，用于通过开源 JavaScript 图形库 plotly(也可�
 
 ### 草图
 
-RAWGraphs 是一个开源的数据可视化框架，旨在使复杂数据的可视化表示对每个人来说都很容易。它于 2013 年推出，是一个非常棒的数据可视化开源替代方案。
+`RAWGraphs` 是一个开源的数据可视化框架，旨在使复杂数据的可视化表示对每个人来说都很容易。它于 2013 年推出，是一个非常棒的数据可视化开源替代方案。
 
 这是一个免费、直观的平台，允许用户快速、舒适地绘制数据，而无需编码。此外，它还包括将这些可视化嵌入到另一个网站上的可能性，并且无需创建帐户或注册电子邮件地址。
 
@@ -311,7 +311,6 @@ Tableau 是同类最佳的商业智能工具之一，顶级公司使用它从大
 *   包括各种图表模板
 *   可以处理大量数据
 *   您可以从各种来源导入数据
-
 *   快速创建交互式可视化和仪表板
 
 **缺点:**
@@ -329,85 +328,87 @@ Tableau 是同类最佳的商业智能工具之一，顶级公司使用它从大
 
 Power BI 是一个基于云的业务分析解决方案，它允许您将不同的数据源汇集在一起，对它们进行分析，并通过可视化、报告和仪表板呈现数据分析。
 
+
+
 ![Power BI desktop](img/4b3d1fad2e0f95cac590a07774b04634.png)
 
 根据 Gartner 魔力象限，微软的 PowerBI 是业内 BI 解决方案的领导者。Power BI 使在组织内外的几乎任何设备上访问数据变得容易。
 
-**主要特性:**
+**主要特性：**
 
 *   一流的商业智能平台
-*   完全可定制的仪表板。
-*   实时视图。
-*   设想在公司内的用户和部门之间同时使用。
+*   完全可定制的仪表板
+*   实时视图
+*   设想在公司内的用户和部门之间同时使用
 
-**优点:**
+**优点：**
 
-*   包括许多预设的图表和报告模板。
-*   近年来，它已包括机器学习能力。
-*   可在桌面和移动设备上使用。
-*   比竞争对手更实惠的选择。
+*   包括许多预设的图表和报告模板
+*   近年来，它已包括机器学习能力
+*   可在桌面和移动设备上使用
+*   比竞争对手更实惠的选择
 
-**缺点:**
+**缺点：**
 
-*   有限的数据共享。
-*   笨重的用户界面。
+*   有限的数据共享
+*   笨重的用户界面
 
-**在 DataCamp 上学习:**
+**在 DataCamp 上学习：**
 
 *   [电力 BI 课程简介](https://web.archive.org/web/20220818192416/https://www.datacamp.com/courses/introduction-to-power-bi)
 
 ### Qlik
 
-Qlik Sense 是一款数据可视化工具，专为希望使用增强分析来分析数据的大公司和个人而设计。Qlik Sense 是“QlikView”的继任者，QlikView 是一种类似(但更小)的可视化分析工具。
+Qlik Sense 是一款数据可视化工具，专为希望使用增强分析来分析数据的大公司和个人而设计。Qlik Sense 是“QlikView”的继任者，QlikView 是一种类似（但更小）的可视化分析工具。
 
 Qlik Sense 可以部署在内部或云中。该公司还运营着一个名为 Data Market 的产品，该产品为 QlikView 用户提供了一个公共可用数据集的精选列表，包括人口普查数据、财务数据和业务备案数据。
 
-**主要特性:**
+**主要特性：**
 
-*   交互式图表。
-*   直观的 GUI，面向拖放。
-*   非常适合大型团队。
+*   交互式图表
+*   直观的 GUI，面向拖放
+*   非常适合大型团队
 
-**优点:**
+**优点：**
 
-*   在线和离线工作。
-*   可视化和先进的数据准备:它可以自动清理和排序您的数据。
-*   适用于大型公司。
+*   在线和离线工作
+*   可视化和先进的数据准备：它可以自动清理和排序您的数据
+*   适用于大型公司
 
-**缺点:**
+**缺点：**
 
-*   不灵活的数据提取功能。
-*   由于缺少一些基本图表，可视化有限。
-*   与竞争对手相比，定价模式昂贵。
-*   最适合有数据分析经验的人。
+*   不灵活的数据提取功能
+*   由于缺少一些基本图表，可视化有限
+*   与竞争对手相比，定价模式昂贵
+*   最适合有数据分析经验的人
 
 ## 顶级数据可视化工具示例
 
-如果您有兴趣了解上述工具的能力，这里有一个示例列表，可以从中获得启发:
+如果您有兴趣了解上述工具的能力，这里有一个示例列表，可以从中获得启发：
 
-### Tableau 可视化示例—杰里米·约翰逊在欧洲的远程工作和学习。
+### Tableau 可视化示例——杰里米·约翰逊在欧洲的远程工作和学习
 
 在这个由 Tableau 制作并在 Tableau Public 上发布的关于远程工作的[仪表盘](https://web.archive.org/web/20220818192416/https://public.tableau.com/views/RemoteWorkLearninginEurope/RemoteWorkLearninginEurope?:language=es-ES&:display_count=n&:origin=viz_share_link)中，Jeremy Johnson 研究了欧洲各国远程工作和在线教育的发展。
 
 ![Tableau dashboard on remote working](img/85341e2b845846b2b6544cc69f5d1be6.png)
 
-来源: [Tableau Public](https://web.archive.org/web/20220818192416/https://public.tableau.com/app/profile/jeremy.johnson/viz/RemoteWorkLearninginEurope/RemoteWorkLearninginEurope)
+来源：[Tableau Public](https://web.archive.org/web/20220818192416/https://public.tableau.com/app/profile/jeremy.johnson/viz/RemoteWorkLearninginEurope/RemoteWorkLearninginEurope)
 
-### Power BI 可视化示例— Themistoklis Apostolidis 的新冠肺炎信息仪表板
+### Power BI 可视化示例——Themistoklis Apostolidis 的新冠肺炎信息仪表板
 
 这个[新冠肺炎信息仪表板](https://web.archive.org/web/20220818192416/https://community.powerbi.com/t5/Data-Stories-Gallery/COVID-19-Information-Dashboard/td-p/1405743)就是一个很好的例子来说明 Power BI 的魔力。仪表板提供了世界各地疫情的多种信息。
 
 ![COVID-19 information dashboard](img/4cbd5e9d1bb68ef62d0bcc09e5f9124e.png)
 
-来源:[电力毕廊](https://web.archive.org/web/20220818192416/https://community.powerbi.com/t5/Data-Stories-Gallery/COVID-19-Information-Dashboard/td-p/1405743)
+来源：[电力毕廊](https://web.archive.org/web/20220818192416/https://community.powerbi.com/t5/Data-Stories-Gallery/COVID-19-Information-Dashboard/td-p/1405743)
 
-### DataWrapper 示例—Lisa Charlotte Muth 的全球 IT 部门能耗
+### DataWrapper 示例——Lisa Charlotte Muth 的全球 IT 部门能耗
 
 Lisa Charlotte Muth 使用 DataWrapper 创建了这张颇有见地的[可视化图，比较了 IT 部门的能耗](https://web.archive.org/web/20220818192416/https://blog.datawrapper.de/weekly45-energy-consumption-of-IT-sector/)和几个国家的能源预算。
 
 ![Energy consumption comparison using DataWrap](img/5c6e98f587f583d4af0fa006734b9083.png)
 
-来源:[数据包装器](https://web.archive.org/web/20220818192416/https://blog.datawrapper.de/weekly45-energy-consumption-of-IT-sector/)
+来源：[数据包装器](https://web.archive.org/web/20220818192416/https://blog.datawrapper.de/weekly45-energy-consumption-of-IT-sector/)
 
 ## 成为数据可视化专家
 

@@ -1,16 +1,15 @@
+
 # 可视化高维数据中的欠拟合和过拟合
 
 > 原文：<https://winder.ai/visualising-underfitting-and-overfitting-in-high-dimensional-data/>
 
-# 可视化高维数据中的欠拟合和过拟合
-
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
 在[之前的研讨会](https://winder.ai/501-over-and-underfitting/)中，我们绘制了欠拟合和过拟合分类器的决策边界。这很好，但是通常不可能可视化数据，通常是因为数据集中有太多的维度。
 
-在这种情况下，我们需要用另一种方式来想象表演。做到这一点的一个方法是产生一个*验证曲线*。这是一种强力方法，针对您指定的每个参数，根据维持数据对模型的性能进行重复评分。
+在这种情况下，我们需要用另一种方式来想象性能。做到这一点的一个方法是产生一个*验证曲线*。这是一种强力方法，针对您指定的每个参数，根据维持数据对模型的性能进行重复评分。
 
-但是 sklearns 实现最酷的地方是它执行*交叉验证*。这意味着这种方法是相当可靠的，我们得到了一些关于我们分数的统计上的信心。
+但是 `sklearns` 实现最酷的地方是它执行*交叉验证*。这意味着这种方法是相当可靠的，我们得到了一些关于我们分数的统计上的信心。
 
 简而言之，我们在各种超参数值上执行*网格搜索*来控制模型的拟合。
 

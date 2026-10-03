@@ -1,14 +1,16 @@
+
+
 # 新渐变 Python SDK
 
 > 原文：<https://blog.paperspace.com/new-gradient-sdk/>
 
-[2021 年 12 月 2 日更新:本文包含关于梯度实验的信息。实验现已被弃用，渐变工作流已经取代了它的功能。[请参见工作流程文档了解更多信息](https://docs.paperspace.com/gradient/explore-train-deploy/workflows)。]
+[2021 年 12 月 2 日更新：本文包含关于梯度实验的信息。实验现已被弃用，渐变工作流已经取代了它的功能。[请参见工作流程文档了解更多信息](https://docs.paperspace.com/gradient/explore-train-deploy/workflows)。]
 
 介绍用于机器学习模型培训、构建和部署的全新 Gradient Python SDK。轻松构建复杂的端到端机器学习管道。
 
 对于许多机器学习开发人员来说，通过简单的编程 API 与他们的开发过程进行交互的能力是一个长期的要求。SDK 加入了我们的命令行实用程序、构建器 GUI 和 GradientCI 构建自动化工具，成为在 Gradient 中构建和部署机器学习模型的一等公民。
 
-**注意:**查看[示例笔记本](https://ml-showcase.paperspace.com/projects/gradient-python-sdk-end-to-end-example)，其中包含一个您可以在自己的帐户中运行的端到端示例。
+**注意：**查看[示例笔记本](https://ml-showcase.paperspace.com/projects/gradient-python-sdk-end-to-end-example)，其中包含一个您可以在自己的帐户中运行的端到端示例。
 
 ### 安装
 
@@ -54,7 +56,7 @@ SDK 将任何创建调用的 id 作为 python 对象返回，以实现简单的�
 
 ## 创建多节点分布式实验
 
-### 步骤 1:设置超参数
+### 步骤 1：设置超参数
 
 ```py
 #Create a dictionary of parameters for running a distributed/multinode experiment
@@ -66,7 +68,7 @@ env = {
 } 
 ```
 
-### 步骤 2:用实验参数创建一个字典
+### 步骤 2：用实验参数创建一个字典
 
 ```py
 multi_node_parameters = { 
@@ -88,7 +90,7 @@ multi_node_parameters = {
 } 
 ```
 
-### 步骤 3:运行训练实验
+### 步骤 3：运行训练实验
 
 ```py
 #pass the dictionary into experiments client
@@ -96,7 +98,7 @@ experiment_id =
     client.experiments.run_multi_node(**multi_node_parameters) 
 ```
 
-### 步骤 3a:观察实验启动时的状态转换
+### 步骤 3a：观察实验启动时的状态转换
 
 ```py
 from gradient import constants.ExperimentState
@@ -124,7 +126,7 @@ state: running
 
 ![Screen-Shot-2019-08-29-at-11.18.36-PM](img/11f5baa5b24a273913b3bf90c4c8ff7e.png)
 
-### 步骤 3b:在运行时流式传输日志
+### 步骤 3b：在运行时流式传输日志
 
 ```py
 log_streamer = 
@@ -136,6 +138,11 @@ try:
 except:
     print("done streaming logs") 
 ```
+
+
+
+
+### 流式查看实验日志
 
 ```py
 Streaming logs of experiment
@@ -158,13 +165,13 @@ LogRow(line=138, message='2019-08-30 02:14:58.421029: I tensorflow/stream_execut
 LogRow(line=138, message='I0830 02:15:14.057311 140249388017408 basic_session_run_hooks.py:249] cross_entropy = 0.34506965, learning_rate = 1e-04, train_accuracy = 0.94', timestamp='2019-08-30T02:15:14.057Z')
 LogRow(line=139, message='I0830 02:15:14.057899 140249388017408 basic_session_run_hooks.py:249] loss = 0.34506965, step = 159', timestamp='2019-08-30T02:15:14.058Z')
 LogRow(line=139, message='I0830 02:15:04.954904 140254722529024 basic_session_run_hooks.py:249] cross_entropy = 2.3063064, learning_rate = 1e-04, train_accuracy = 0.11', timestamp='2019-08-30T02:15:04.955Z')
-LogRow(line=140, message='I0830 02:15:15.893357 140249388017408 basic_session_run_hooks.py:247] cross_entropy = 0.09328934, learning_rate = 1e-04, train_accuracy = 0.945 (1.836 sec)', timestamp='2019-08-30T02:15:15.893Z') 
+LogRow(line=140, message='I0830 02:15:15.893357 140249388017408 basic_session_run_hooks.py:247] cross_entropy = 0.09328934, learning_rate = 1e-04, train_accuracy = 0.945 (1.836 sec)', timestamp='2019-08-30T02:15:15.893Z')
 ```
 
 ### 现在查看和部署结果模型
 
 ```py
-model = client.models.list(experiment_id = experiment_id) 
+model = client.models.list(experiment_id = experiment_id)
 ```
 
 ```py
@@ -176,37 +183,37 @@ deploy_param = {
     "instance_count": 2,
     "model_id" : model[0].id
 }
-mnist = client.deployments.create(**deploy_param) 
+mnist = client.deployments.create(**deploy_param)
 ```
 
 ```py
-client.deployments.start(mnist) 
+client.deployments.start(mnist)
 ```
 
 ![Screen-Shot-2019-08-29-at-11.30.03-PM](img/ff05fa42c973bf88ce3866e84d13ee0f.png)
 
 ```py
-deployment = client.deployments.list(model_id=model[0].id) 
+deployment = client.deployments.list(model_id=model[0].id)
 ```
 
 #### 以编程方式获得结果端点
 
 ```py
 print(deployment)
-print("Endpoint: "+deployment[0].endpoint) 
+print("Endpoint: "+deployment[0].endpoint)
 ```
 
 ```py
 [Deployment(id_='des34dp4d58vav1', name='sdk_tutorial', endpoint='https://services.paperspace.io/model-serving/des34dp4d58vav1:predict', api_type='REST', state='Running', model_id='moj0e7uljjrsx8', project_id='pr8kr4qf1', image_url='tensorflow/serving:latest-gpu', deployment_type='Tensorflow Serving on K8s', machine_type='K80', instance_count=2)]
 
-Endpoint: 'https://services.paperspace.io/model-serving/des34dp4d58vav1:predict' 
+Endpoint: 'https://services.paperspace.io/model-serving/des34dp4d58vav1:predict'
 ```
 
 ### 执行推理
 
 ```py
 image = get_image_from_drive('example5.png')
-show_selected_image(image) 
+show_selected_image(image)
 ```
 
 ![output_13_0](img/fa7e16eca65c73eecda4855c98e27f0f.png)
@@ -222,7 +229,7 @@ def make_prediction_request(image, prediction_url):
     print('HTTP Response %s' % response.status_code)
     print(response.text)
 
-make_prediction_request(image, deployment[0].endpoint) 
+make_prediction_request(image, deployment[0].endpoint)
 ```
 
 ### 向 REST 端点发送 post 请求并获取分类
@@ -243,7 +250,7 @@ HTTP Response 200
                 0.0,
                 1.0,
                 0.0,
-                0.0, 
+                0.0,
 ```
 
 ### 额外资源

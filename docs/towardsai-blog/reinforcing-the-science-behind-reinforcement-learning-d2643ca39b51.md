@@ -1,14 +1,15 @@
-# 强化强化学习背后的科学
+
+# 强化学习背后的科学
 
 > 原文：<https://pub.towardsai.net/reinforcing-the-science-behind-reinforcement-learning-d2643ca39b51?source=collection_archive---------2----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)，强化学习
+## 机器学习，强化学习
 
-## 强化学习，Q 学习，贝尔曼方程。
+## 强化学习，Q 学习，贝尔曼方程
 
 ![](img/20b21c1fa194bc3f5155e1ac1a8c9432.png)
 
-你在禁闭中感到无聊，你决定玩电脑游戏来打发时间。
+你在禁闭中感到无聊，决定玩电脑游戏来打发时间。
 
 你推出了象棋，选择和电脑对战，你输了！
 
@@ -18,13 +19,13 @@
 
 由[皮奥特·马科夫斯基](https://unsplash.com/@maqov?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-这就是**强化学习的神奇之处。**
+这就是**强化学习**的神奇之处。
 
-**强化学习**位于**机器学习的保护伞下。他们的目标是在复杂的动态环境中开发智能行为。如今，由于人工智能的范围正在极大地扩展，我们可以很容易地找到它们在我们周围的重要性。从*自动驾驶、推荐搜索引擎、电脑游戏到机器人技能，*人工智能正在发挥至关重要的作用。**
+**强化学习**位于**机器学习**的保护伞下。它的目标是在复杂的动态环境中开发智能行为。如今，由于人工智能的范围正在极大地扩展，我们可以很容易地找到它们在我们周围的重要性。从*自动驾驶、推荐搜索引擎、电脑游戏到机器人技能*，人工智能正在发挥至关重要的作用。
 
 # 巴甫洛夫条件反射
 
-当我们想到人工智能时，我们有一种思考未来的感觉，但我们的想法把我们带回了 19 世纪晚期，*伊凡·巴甫洛夫*，一位俄罗斯生理学家正在研究狗的唾液分泌效应。他很想知道当狗看到食物时会分泌多少唾液，但是，在进行实验时，他注意到狗甚至在看到任何食物之前就会分泌唾液。在实验得出结论后，巴甫洛夫会在给它们喂食前摇铃，不出所料，它们又开始流口水了。他们行为背后的原因可能是他们的学习能力，因为他们知道铃响后，他们会被喂食。另一件要思考的事情是，狗分泌唾液不是因为铃声响了，而是因为过去的经验告诉它食物会跟着铃声走。
+当我们想到人工智能时，我们有一种思考未来的感觉，但我们的想法把我们带回了 19 世纪晚期，*伊凡·巴甫洛夫*，一位俄罗斯生理学家，正在研究狗的唾液分泌效应。他很想知道当狗看到食物时会分泌多少唾液，但是，在进行实验时，他注意到狗甚至在看到任何食物之前就会分泌唾液。在实验得出结论后，巴甫洛夫会在给它们喂食前摇铃，不出所料，它们又开始流口水了。它们行为背后的原因可能是它们的学习能力，因为它们知道铃响后，它们会被喂食。另一件要思考的事情是，狗分泌唾液不是因为铃声响了，而是因为过去的经验告诉它食物会跟着铃声走。
 
 ![](img/624e8d60b3a20b6a4700d1c83e62b22a.png)
 
@@ -71,9 +72,9 @@
 在强化学习中，我们的目标是主体和环境的相互作用。
 
 *   一个 **Agent** 可以看作是“解”，是我们期望做出决策来解决决策问题的计算机程序。
-*   一个**环境**可以被认为是“问题”,这是代理所做的决定被执行的地方。
+*   一个**环境**可以被认为是“问题”，这是代理所做的决定被执行的地方。
 
-例如，在国际象棋比赛的情况下，我们可以认为代理人是一个球员和环境构成董事会和竞争者。
+例如，在国际象棋比赛的情况下，我们可以认为代理人是一个球员，环境构成董事会和竞争者。
 
 这两个部分在某种程度上是相互依赖的，即主体试图根据环境的影响来调整其行为，而环境对主体的行为作出反应。
 
@@ -85,11 +86,11 @@
 
 ![](img/4d680c5ba1d04396b7874f78c70c0944.png)
 
-强化学习需要的另一件事是大量的训练时间，因为直到一集(游戏)结束，奖励才会透露给代理人。例如，如果我们的计算机正在与我们下棋，并且它赢了，那么它将会得到奖励(因为我们期望的结果是*赢*),但是它仍然需要弄清楚它是因为哪些动作而得到奖励的，这只有在给它大量训练时间和数据的情况下才能实现。
+强化学习需要的另一件事是大量的训练时间，因为直到一集(游戏)结束，奖励才会透露给代理人。例如，如果我们的计算机正在与我们下棋，并且它赢了，那么它将会得到奖励(因为我们期望的结果是*赢*)，但是它仍然需要弄清楚它是因为哪些动作而得到奖励的，这只有在给它大量训练时间和数据的情况下才能实现。
 
 # 强化学习是如何学习的？(Q-学习)
 
-> 目标:最大化总报酬
+> 目标：最大化总报酬
 
 ![](img/a27373d5c4a83cf3cd99b4013d978b03.png)
 
@@ -99,7 +100,7 @@
 
 理想情况
 
-但是，在实际情况中，我们会遇到延迟奖励，为了惩罚延迟奖励，我们将引入折扣因子()。
+但是，在实际情况中，我们会遇到延迟奖励，为了惩罚延迟奖励，我们将引入折扣因子。
 
 ![](img/c0eec37c568cacbf7d89f041db11c749.png)
 
@@ -129,7 +130,7 @@ q 学习
 
 勘探与开采，[来源](https://prakhartechviz.blogspot.com/2019/02/exploration-exploitation-dilemma-rl.html)
 
-简而言之，为了获得快速的回报，一个代理人必须利用 T7，但是它也应该探索使它的行为更好，因此这可能有助于它获得更好的回报。
+简而言之，为了获得快速的回报，一个代理人必须利用，但是它也应该探索使它的行为更好，因此这可能有助于它获得更好的回报。
 
 让我们回到岛上，你有三个钓鱼地点，每个地点是三种鱼的家园，地点 1 是有毒的黑色鱼的栖息地，地点 2 是美味且营养丰富的橙色鱼的家园，地点 3 是营养和味道最好的灰色鱼。我们的目标是不吃黑鱼，试着吃灰色的。
 
@@ -139,9 +140,9 @@ Spot1 vs Spot2 vs Spot3
 
 让我们假设，在第一天，你选择了地点 1 钓鱼，结果吃了一条黑鱼，拉肚子了。在第二天，你到达了第二点，最后吃了一顿美味的晚餐。现在，你的本能将试图利用你选择的道路，即通往第二点的道路，因为根据你过去的经验，第二点似乎是一个更好的政策。因此，你的思维会停留在一个为了适度奖励而牺牲的政策上。
 
-> **探索**:帮助你尝试各种动作；一开始很好。
-> 
-> **开发**:从过去的好经验中取样；需要内存空间；结尾很好
+> **探索**：帮助你尝试各种动作；一开始很好。
+>
+> **开发**：从过去的好经验中取样；需要内存空间；结尾很好
 
 # 结论
 
@@ -149,23 +150,23 @@ Spot1 vs Spot2 vs Spot3
 
 一如既往，非常感谢您的阅读，如果您觉得这篇文章有用，请分享！
 
-请随意连接:
+请随意连接：
 
-> 领英~[https://www.linkedin.com/in/dakshtrehan/](https://www.linkedin.com/in/dakshtrehan/)
-> 
-> insta gram ~[https://www.instagram.com/_daksh_trehan_/](https://www.instagram.com/_daksh_trehan_/)
-> 
-> github ~[https://github.com/dakshtrehan](https://github.com/dakshtrehan)
+> 领英 ~ <https://www.linkedin.com/in/dakshtrehan/>
+>
+> insta gram ~ <https://www.instagram.com/_daksh_trehan_/>
+>
+> github ~ <https://github.com/dakshtrehan>
 
 关注更多机器学习/深度学习博客。
 
-> 中等~[https://medium.com/@dakshtrehan](https://medium.com/@dakshtrehan)
+> 中等 ~ <https://medium.com/@dakshtrehan>
 
 # 想了解更多？
 
 [利用深度学习检测新冠肺炎](https://towardsdatascience.com/detecting-covid-19-using-deep-learning-262956b6f981)
 
-[无法逃脱的人工智能算法:抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+[无法逃脱的人工智能算法：抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
 
 [使用机器学习的卡通化内幕指南](https://medium.com/towards-artificial-intelligence/an-insiders-guide-to-cartoonization-using-machine-learning-ce3648adfe8)
 
@@ -183,7 +184,7 @@ Spot1 vs Spot2 vs Spot3
 
 [为什么选择随机森林而不是决策树](https://medium.com/towards-artificial-intelligence/why-choose-random-forest-and-not-decision-trees-a28278daa5d)
 
-[聚类:是什么？什么时候用？](https://medium.com/@dakshtrehan/clustering-what-it-is-when-to-use-it-a612bbe95881)
+[聚类：是什么？什么时候用？](https://medium.com/@dakshtrehan/clustering-what-it-is-when-to-use-it-a612bbe95881)
 
 从 k 个最近邻居开始你的 ML 之旅
 

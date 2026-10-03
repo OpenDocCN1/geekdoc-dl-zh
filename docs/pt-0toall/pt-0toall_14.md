@@ -1,9 +1,8 @@
-# 12.2 你好的循环神经网络
 
-# 12.2 你好的循环神经网络
+# 12.2 循环神经网络
 
 ```
- # Lab 12 RNN
+# Lab 12 RNN
 import sys
 import torch
 import torch.nn as nn
@@ -85,5 +84,5 @@ for epoch in range(100):
     loss.backward()
     optimizer.step()
 
-print("Learning finished!") 
+print("Learning finished!")
 ```

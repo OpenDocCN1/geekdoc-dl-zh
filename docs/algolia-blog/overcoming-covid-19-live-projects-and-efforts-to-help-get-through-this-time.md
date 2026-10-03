@@ -1,3 +1,4 @@
+
 # 战胜新冠肺炎
 
 > 原文：<https://www.algolia.com/blog/algolia/overcoming-covid-19-live-projects-and-efforts-to-help-get-through-this-time/>
@@ -9,6 +10,7 @@
 在几周前发布了 [Algolia 的 Pro 计划对任何在新冠肺炎相关的非营利性网站或应用程序上工作的开发人员或团队都是免费的](https://blog.algolia.com/supporting-our-communities-during-this-time-of-need/) 之后，我们对那些几乎一夜之间就建立并上线了他们有价值的网站的个人和团队表示感谢、感动…并留下了深刻的印象。其中一些项目包括以下内容:
 
 | **网站** | **目标** | **地区** |
+| --- | --- | --- |
 | [CovidVolunteers.org](https://covidvolunteers.org) | CovidVolunteers.org 帮助当地志愿者联系那些需要帮助的人，努力让被隔离者呆在家里。患病和有风险的用户可以搜索附近愿意帮助执行日常任务的志愿者，否则他们将被迫离开自己的家园并暴露他人。 | 美国 |
 | [反新冠肺炎](https://anticovid.inato.com/) | Anticovid 是关于 COVID19 临床试验的最新信息的单一来源，专注于联合临床研究的努力，以快速找到治疗方法和疫苗。 | 全球 |
 | [还在招人](https://www.stillhiring.io) | 仍然招聘的目标是展示正在招聘的公司的实时数据，以确保候选人有信心他们正在申请的工作在这个动荡的时期仍然被聘用。 | 全球 |
@@ -32,6 +34,7 @@
 下面是我们越来越多的 Algolia 顾客也在采取行动。
 
 | **客户** | **描述** |
+| --- | --- |
 | [BD.com](https://bd.com) | BD 是一家全球医疗技术公司，提供有价值的、可搜索的新冠肺炎相关医疗保健和医疗信息、资源，以及与医疗发现、诊断和护理交付相关的通知。 |
 | [Coursera](https://www.coursera.org/coronavirus) | Coursera 的冠状病毒应对计划正在向任何受影响的大学或学院免费提供 Coursera for Campus，以帮助最大限度地减少冠状病毒爆发对学生的影响。 |
 | [迪卡侬](https://www.decathlon.com/blogs/inside-decathlon/decathlon-easybreath-mask-covid-19-update) | 迪卡侬 [提供](https://dgiluz-wordpress-com.cdn.ampproject.org/c/s/dgiluz.wordpress.com/2020/03/23/its-working/amp/) 其 Easybreath 通气管面罩以及对该面罩的“技术协助探索变更”,作为潜在的呼吸器来帮助医疗专业人员和患者。 |

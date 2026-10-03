@@ -1,3 +1,4 @@
+
 # 我在 CUDAMat、深度信仰网络和 Python 方面的经验
 
 > 原文：<https://pyimagesearch.com/2014/10/06/experience-cudamat-deep-belief-networks-python/>
@@ -14,7 +15,7 @@
 
 然而，我从来没有设置我的 MacBook Pro 来利用 GPU 进行计算处理。我认为这很好。这将成为一个很好的教程，我通过试错进行实验——并记录下我一路上的步骤，希望其他人会发现这个教程很有用。
 
-简而言之就是:*我成功地安装了 CUDA 工具包、驱动程序和 CUDAMat。*
+简而言之就是：*我成功地安装了 CUDA 工具包、驱动程序和 CUDAMat。*
 
 **然而**。
 
@@ -28,9 +29,9 @@
 
 但与此同时，我将继续写下我安装 CUDA 工具包、驱动程序和 CUDAMat 的步骤。
 
-# 我在 OSX 使用 CUDAMat、深度信仰网络和 Python 的经历
+## 我在 OSX 使用 CUDAMat、深度信仰网络和 Python 的经历
 
-因此，在您考虑使用显卡来加快训练时间之前，您需要确保满足 CUDA 工具包最新版本的所有先决条件(在撰写本文时，版本 6.5.18 是最新版本)，包括:
+因此，在您考虑使用显卡来加快训练时间之前，您需要确保满足 CUDA 工具包最新版本的所有先决条件(在撰写本文时，版本 6.5.18 是最新版本)，包括：
 
 *   Mac OSX 10.8 或更高版本
 *   gcc 或 Clang 编译器(如果您的系统上有 Xcode，这些应该已经安装好了)
@@ -41,7 +42,7 @@
 
 要检查你在 OSX 上是否有支持 CUDA 的 GPU，只需点击屏幕左上方的苹果图标，选择“关于这台 Mac”，然后是“更多信息”，然后是“系统报告”，最后是“图形/显示”标签。
 
-它应该是这样的:
+它应该是这样的：
 
 [![The chipset of my MacBook Pro](img/0eb96121d2706e4cb76a94d3691b91d5.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/chipset.png)
 
@@ -51,7 +52,7 @@
 
 要执行检查，[只需点击此处查看支持的 GPU 列表](https://developer.nvidia.com/cuda-gpus)，并查看您的 GPU 是否在列表中。
 
-果然，我的 750m 被列为受支持:
+果然，我的 750m 被列为受支持：
 
 [![Determining of my GPU is CUDA-capable or not](img/1a6b1b1cfbe63e52f5b79605b9c0c44b.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/determing_graphics_card.png)
 
@@ -59,36 +60,38 @@
 
 下一步是下载并安装 CUDA 驱动程序、工具包和示例。
 
-为此，只需进入 [CUDA 下载页面](https://developer.nvidia.com/cuda-downloads)，选择您的操作系统(在我的例子中是 OSX)，并下载安装程序:
+为此，只需进入 [CUDA 下载页面](https://developer.nvidia.com/cuda-downloads)，选择您的操作系统(在我的例子中是 OSX)，并下载安装程序：
 
 [![Downloading the CUDA SDK](img/10754b00d6f1c7443b898e03d7721d61.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/cuda_sdk_download.png)
 
 在撰写本文时，CUDA 工具包的最新版本是 v6.5.18。这也是一个相当大的 800mb 的下载量，所以请确保您有一些带宽。
 
-PKG 下载完成后，开始安装过程:
+PKG 下载完成后，开始安装过程：
 
-[![Installing the CUDA Toolkit](img/e7af2accbf29f683b12bbb3d445ac98b.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/installing_cuda_sdk.png)对我来说，安装过程非常快捷，从打开安装程序到安装完成不到 30 秒。
+[![Installing the CUDA Toolkit](img/e7af2accbf29f683b12bbb3d445ac98b.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/installing_cuda_sdk.png)
 
-现在 CUDA 工具包已经安装好了，您需要设置一些环境变量:
+对我来说，安装过程非常快捷，从打开安装程序到安装完成不到 30 秒。
+
+现在 CUDA 工具包已经安装好了，您需要设置一些环境变量：
 
 ```py
 export PATH=/Developer/NVIDIA/CUDA-6.5/bin:$PATH
 export DYLD_LIBRARY_PATH=/Developer/NVIDIA/CUDA-6.5/lib:$DYLD_LIBRARY_PATH
-
 ```
 
-我喜欢把这些放在我的`.bash_profile`文件中，这样我每次打开一个新的终端时都会设置我的路径:
+我喜欢把这些放在我的`.bash_profile`文件中，这样我每次打开一个新的终端时都会设置我的路径：
 
-[![Setting up the environmental variables for the CUDA Toolkit](img/13f36c7ef920d3d5f2477168e31e9080.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/updating_paths.png)编辑完`.bash_profile`文件后，关闭终端并打开一个新的终端，这样您的更改就会被读取。或者。您可以执行`source ~/.bash_profile`来重新加载您的设置。
+[![Setting up the environmental variables for the CUDA Toolkit](img/13f36c7ef920d3d5f2477168e31e9080.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/updating_paths.png)
 
-为了验证 CUDA 驱动程序确实安装正确，我执行了以下命令:
+编辑完`.bash_profile`文件后，关闭终端并打开一个新的终端，这样您的更改就会被读取。或者。您可以执行`source ~/.bash_profile`来重新加载您的设置。
+
+为了验证 CUDA 驱动程序确实安装正确，我执行了以下命令：
 
 ```py
 $ kextstat | grep -i cuda
-
 ```
 
-并收到以下输出:
+并收到以下输出：
 
 [![Ensuring the CUDA Driver is found](img/1a07e78be73965fbd2e1b37c5e703ca8.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/ensuring_cuda_installed.png)
 
@@ -100,42 +103,46 @@ $ kextstat | grep -i cuda
 
 [![Adjusting System Preferences to use the CUDA Driver](img/8b6fee1dbc13583aba7cab2ae5fc5197.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/adjusting_settings.png)
 
-注意:老实说，我尝试过这两种设置。他们都没有提高我的表现。
+注意：老实说，我尝试过这两种设置。他们都没有提高我的表现。
 
 现在，让我们继续安装 CUDA 示例，这样我们就可以确保 CUDA 工具包正常工作，驱动程序正常工作。安装示例只是一个简单的 shell 脚本，如果您已经重新加载了您的`.bash_profile`，那么您的`PATH`上应该有这个脚本。
 
 ```py
 $ cuda-install-samples-6.5.sh
-
 ```
 
-这个脚本在我的主目录中安装了 CUDA 示例。以下脚本的输出并不令人兴奋，只是证明它成功了:
+这个脚本在我的主目录中安装了 CUDA 示例。以下脚本的输出并不令人兴奋，只是证明它成功了：
 
 [![Creating the CUDA Samples](img/3c50b4226cfb95960a8c284a4f18d585.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/creating_cuda_samples.png)
 
-在那里，我用以下命令编译了`deviceQuery`和`deviceBandwith`示例:
+在那里，我用以下命令编译了`deviceQuery`和`deviceBandwith`示例：
 
 ```py
 $ make -C 1_Utilities/deviceQuery
 $ make -C 1_Utilities/bandwidthTest
-
 ```
 
 这两个例子编译时都没有任何错误。
 
-运行编译过的`deviceQuery`程序，我能够确认 GPU 正在被拾取:
+运行编译过的`deviceQuery`程序，我能够确认 GPU 正在被拾取：
 
-[![Executing deviceQuery confirms that my GPU was found](img/55dadc7c74c8975ceed493dff7f9c9a9.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/device_query.png)类似地，`deviceBandwith`的输出表明 GPU 是可访问的并且行为正确:
+[![Executing deviceQuery confirms that my GPU was found](img/55dadc7c74c8975ceed493dff7f9c9a9.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/device_query.png)
 
-[![The deviceBandwidth test demonstrates that my GPU is behaving correctly](img/c4b3a728e7ba89d2de02b3df4c5c9d1b.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/device_bandwidth.png)此时我已经开始觉得不错了。
+类似地，`deviceBandwith`的输出表明 GPU 是可访问的并且行为正确：
+
+[![The deviceBandwidth test demonstrates that my GPU is behaving correctly](img/c4b3a728e7ba89d2de02b3df4c5c9d1b.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/device_bandwidth.png)
+
+此时我已经开始觉得不错了。
 
 CUDA 工具包、驱动程序和示例安装没有问题。我能够毫无问题地编译和执行这些示例。
 
 因此，现在是时候继续前进到 [CUDAMat](https://github.com/cudamat/cudamat) 了，它允许通过 Python 在 GPU 上进行矩阵计算，从而(有望)大幅加快神经网络的训练时间。
 
-我将 CUDAMat 克隆到我的系统中，并使用提供的`Makefile`顺利编译它:
+我将 CUDAMat 克隆到我的系统中，并使用提供的`Makefile`顺利编译它：
 
-[![Compiling CUDAMat](img/a55a2546d52368e568c01bd0bf4eec28.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/compling_cudamat.png)然后我运行`test_cudamat.py`以确保一切都运行顺利——确实看起来一切都运行良好。
+[![Compiling CUDAMat](img/a55a2546d52368e568c01bd0bf4eec28.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/compling_cudamat.png)
+
+然后我运行`test_cudamat.py`以确保一切都运行顺利——确实看起来一切都运行良好。
 
 现在我真的很兴奋！
 
@@ -143,7 +150,7 @@ CUDA 工具包安装完毕，CUDAMat 编译顺利，所有的 CUDAMat 测试都�
 
 至少我是这样认为的…
 
-# 丑陋的结果
+## 丑陋的结果
 
 所以我们在这里。结果部分。
 
@@ -153,7 +160,7 @@ CUDA 工具包安装完毕，CUDAMat 编译顺利，所有的 CUDAMat 测试都�
 
 在下面报告的基准测试中，我使用了在 MNIST 数据集上训练的深度信念网络(DBN)的 [nolearn](https://pythonhosted.org/nolearn/) 实现。我的网络包括一个 784 个节点的输入层(每个节点对应一个 28 x 28 像素图像的输入像素)，一个 300 个节点的隐藏层，以及一个 10 个节点的输出层，每个节点对应一个可能的数字。我允许网络训练 10 个纪元。
 
-我首先使用 CPU 获得了一个基线:
+我首先使用 CPU 获得了一个基线：
 
 ```py
 (deeplearning)annalee:deep-belief-network adrianrosebrock$ time python dbn.py 
@@ -230,14 +237,12 @@ avg / total       0.98      0.98      0.98     23100
 real	1m1.586s
 user	1m13.888s
 sys	0m7.856s
-
 ```
 
-如你所见，我收到了来自`gnumpy`(NumPy 的 GPU 优化版本)的警告，表明无法找到 CUDAMat，CPU 将用于训练:
+如你所见，我收到了来自`gnumpy`(NumPy 的 GPU 优化版本)的警告，表明无法找到 CUDAMat，CPU 将用于训练：
 
 ```py
 gnumpy: failed to import cudamat. Using npmat instead. No GPU will be used.
-
 ```
 
 10 个时期的训练和评估时间刚刚超过 1 分钟，感觉非常好。
@@ -246,7 +251,9 @@ gnumpy: failed to import cudamat. Using npmat instead. No GPU will be used.
 
 我当然满怀希望。
 
-但是结果让我很困惑:
+但是结果让我很困惑：
+
+
 
 ```py
 (deeplearning)annalee:deep-belief-network adrianrosebrock$ time python dbn.py 
@@ -323,12 +330,11 @@ avg / total       0.98      0.98      0.98     23100
 real	2m8.462s
 user	2m7.977s
 sys	0m0.505s
-
 ```
 
 在 GPU 上训练网络超过两分钟？
 
-这不可能是正确的——这是 ***两倍于*** 的 **CPU** 训练所花费的时间！
+这不可能是正确的——这是**两倍于**的**CPU**训练所花费的时间！
 
 但是果然。结果是这样说的。
 
@@ -336,7 +342,6 @@ sys	0m0.505s
 
 ```py
 gnumpy: failed to use gpu_lock. Using board #0 without knowing whether it is in use or not.
-
 ```
 
 我做了一些谷歌搜索，但我不知道这条消息是否是一个关键的警告。
@@ -355,7 +360,7 @@ gnumpy: failed to use gpu_lock. Using board #0 without knowing whether it is in 
 
 不幸的是，我的结果表明，GPU 产生的**训练时间比 CPU 慢——这对我来说完全没有意义，完全违背直觉。**
 
- **我的配置有问题吗？
+**我的配置有问题吗？
 
 我错过了一步吗？
 
@@ -367,4 +372,4 @@ gnumpy: failed to use gpu_lock. Using board #0 without knowing whether it is in 
 
 # 更新:
 
-我找到了我的救赎！要了解我是如何抛弃 MacBook Pro，转而使用亚马逊 EC2 GPU 的，[只需点击这里](https://pyimagesearch.com/2014/10/13/deep-learning-amazon-ec2-gpu-python-nolearn/)**
+我找到了我的救赎！要了解我是如何抛弃 MacBook Pro，转而使用亚马逊 EC2 GPU 的，[只需点击这里](https://pyimagesearch.com/2014/10/13/deep-learning-amazon-ec2-gpu-python-nolearn/)

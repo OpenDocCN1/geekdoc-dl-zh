@@ -1,3 +1,4 @@
+
 # 连续 SQL 问题的 Tabibitosan
 
 > 原文：<https://pub.towardsai.net/tabibitosan-for-consecutive-sql-problems-52c8159f7090?source=collection_archive---------3----------------------->
@@ -74,8 +75,11 @@ HAVING COUNT(*) >= 3
 **输出:**
 
 姓名
+
 ————
+
 汤姆
+
 杰瑞
 
 我们可以简单地将前面的查询包装在一个 CTE 中，并查询多于或等于 3 行的组。选择不同的名称对于消除由于同一个人连续出现多个符合 having 条件的重复名称非常重要。对此的另一种观点是，最终的 GROUP BY 作用于(name，grp ),因此如果只查看 name 列，可能会有重复项。
@@ -156,6 +160,7 @@ SELECT * From count_stats cs join longest_streak ls on cs.name = ls.name and cs.
 ## 用这种超能力你还能解决什么
 
 1.  每组的第一天和最后一天
+
 2.  连续跑了多少次
 
 # 不知道 Tabibitosan，原问题怎么解？
@@ -194,6 +199,7 @@ FROM event
 这个解决方案和之前的解决方案一样是静态的，没有使用 Tabibitosan，但是有一个窗口函数，但是编写起来更加繁琐。
 
 1.  自连接 3 个表，写出定义连续性的条件
+
 2.  生成另外 4 列，(lag2，lag1，lead1，lead2)并基于它们进行筛选
 
 # 相关链接
@@ -201,12 +207,19 @@ FROM event
 我只展示了冰山一角，下面是一些有用的链接:
 
 1.  [https://towards data science . com/top-SQL-interview-test-questions-techniques-part-1-971 bdccc 745 c](https://towardsdatascience.com/top-sql-interview-test-questions-techniques-part-1-971bdccc745c)(交叉连接和滞后，引导模式，对练习连接条件有价值)
+
 2.  http://rwijk.blogspot.com/2014/01/tabibitosan.html[(在 tabibitosan 中交换谁跑得快/谁跑得慢，改变时间序列的粒度，向前/向后填充空值)](http://rwijk.blogspot.com/2014/01/tabibitosan.html)
+
 3.  [https://community . Oracle . com/tech/developers/discussion/4417554/pl-SQL-101-grouping-sequence-ranges-tabi tosan-method](https://community.oracle.com/tech/developers/discussion/4417554/pl-sql-101-grouping-sequence-ranges-tabibitosan-method)(更多 tabi tosan，用`dense_rank()`代替`row_number()`处理重复项)
+
 4.  [https://social . TechNet . Microsoft . com/wiki/contents/articles/51523 . transact sql-simulating-ignore-nulls-functionality-on-first-value-last-value-functions . aspx](https://social.technet.microsoft.com/wiki/contents/articles/51523.transactsql-simulating-ignore-nulls-functionality-on-first-value-last-value-functions.aspx)(通用 SQL 数据操作技巧)
+
 5.  [https://blog . jooq . org/10-sql-tricks-that-you-not-think-be-possible/](https://blog.jooq.org/10-sql-tricks-that-you-didnt-think-were-possible/)(更多 SQL 操作技巧)
+
 6.  [https://learnsql.com/blog/range-clause/](https://learnsql.com/blog/range-clause/)(实际使用范围，链接备忘单非常好)
+
 7.  [https://sonra . io/data-warehouse/window-function-rows-and-RANGE-on-redshift-and-big query/](https://sonra.io/data-warehouse/window-function-rows-and-range-on-redshift-and-bigquery/)(更多范围)
+
 8.  [https://stack overflow . com/questions/47908423/DB2-SQL-finding-rows-with a-gap-of-1-minute-other-rows](https://stackoverflow.com/questions/47908423/db2-sql-finding-rows-with-a-gap-of-1-minute-with-other-rows)(自我测试的新挑战，不仅要跨行进行比较，还要跨列进行比较)
 
 # 本文的代码:
@@ -230,7 +243,9 @@ INSERT into event(name, joindate) values
 ('nibbles','2020-01-26')
 ```
 
-## 谁至少连续 3 天参加活动？
+
+
+# 谁至少连续 3 天参加活动？
 
 ```
 WITH tbb as ( 
@@ -248,7 +263,7 @@ GROUP BY name,grp
 HAVING COUNT(*) >= 3
 ```
 
-## 列出每个人连续就诊时间最长的行
+# 列出每个人连续就诊时间最长的行
 
 ```
 WITH tbb as (
@@ -273,7 +288,7 @@ longest_streak AS (
 SELECT * From count_stats cs join longest_streak ls on cs.name = ls.name and cs.cnt = ls.max_cnt
 ```
 
-## 无 tabibitosan，硬编码窗口大小
+# 无 tabibitosan，硬编码窗口大小
 
 ```
 SELECT 

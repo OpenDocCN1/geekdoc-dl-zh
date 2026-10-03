@@ -1,3 +1,4 @@
+
 # Paperspace 首席执行官 Dillon Erb 加入 TWIML AI 播客
 
 > 原文：<https://blog.paperspace.com/twiml-ai-paperspace-gradient/>
@@ -8,8 +9,8 @@
 
 Sam 和 Dillon 将讨论在建立机器学习组织时，强大的软件工程原则的重要性。他们将深入了解 ML 实际应用的成功关键，并在会议期间和会议结束后回答问题。
 
-查看 2020 年 8 月 27 日的首播:
+查看 2020 年 8 月 27 日的首播：
 
 [https://www.youtube.com/embed/4OIjxmBhXi0?feature=oembed](https://www.youtube.com/embed/4OIjxmBhXi0?feature=oembed)
 
-如果您想了解更多关于 MLOps 的纸张空间梯度方法，请联系我们的 hello@paperspace.com 或[给我们发邮件](https://info.paperspace.com/contact-sales)。
+如果您想了解更多关于 MLOps 的纸张空间梯度方法，请联系我们的 `hello@paperspace.com` 或[给我们发邮件](https://info.paperspace.com/contact-sales)。

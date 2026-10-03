@@ -1,38 +1,40 @@
 
-
 # Python 人工智能编程：计算智能体基础（更新版）
-
 
 ## 第1章：用于人工智能的Python
 
-AIPython 包含了《*Artificial Intelligence, foundations of computational agents, 3rd Edition*》[Poole and Mackworth, 2023] 一书的可运行代码。其设计目标如下：
+`AIPython` 包含了《*Artificial Intelligence, foundations of computational agents, 3rd Edition*》[Poole and Mackworth, 2023] 一书的可运行代码。其设计目标如下：
 
--   可读性比效率更重要，尽管渐进复杂度并未被妥协。AIPython 并非用于替代精心设计的库或优化工具。可以将其想象成由玻璃制成的发动机模型，这样你就能看到其内部运作；不要指望它能驱动一辆大卡车，但它能让你了解金属发动机如何驱动卡车。
--   它尽可能少地使用库。读者只需要理解 Python。库会隐藏我们使其明确化的细节。唯一使用的库是用于绘图的 matplotlib。
+- 可读性比效率更重要，尽管渐进复杂度并未被妥协。`AIPython` 并非用于替代精心设计的库或优化工具。可以将其想象成由玻璃制成的发动机模型，这样你就能看到其内部运作；不要指望它能驱动一辆大卡车，但它能让你了解金属发动机如何驱动卡车。
+- 它尽可能少地使用库。读者只需要理解 `Python`。库会隐藏我们使其明确化的细节。唯一使用的库是用于绘图的 `matplotlib`。
 
 ### 1.1 为什么选择 Python？
 
-我们使用 Python 是因为 Python 程序可以非常接近伪代码。它是为人类阅读而设计的。
-Python 具有相当的效率。对于小型示例，效率通常不是问题。如果你的 Python 代码效率不够高，一个通用的改进过程是找出耗时最多的部分，然后用某种更底层的语言更高效地实现该部分。大多数这些底层语言与 Python 都能很好地交互。与用底层语言编写所有内容相比，这将导致更少的编程量和更高效的代码（因为你将有更多时间进行优化）。如果你将这些代码用于较大的项目，就不必这样做。
+我们使用 `Python` 是因为 `Python` 程序可以非常接近伪代码。它是为人类阅读而设计的。
+
+`Python` 具有相当的效率。对于小型示例，效率通常不是问题。如果你的 `Python` 代码效率不够高，一个通用的改进过程是找出耗时最多的部分，然后用某种更底层的语言更高效地实现该部分。大多数这些底层语言与 `Python` 都能很好地交互。与用底层语言编写所有内容相比，这将导致更少的编程量和更高效的代码（因为你将有更多时间进行优化）。如果你将这些代码用于较大的项目，就不必这样做。
 
 ### 1.2 获取 Python
 
-你需要 Python 3.9 或更高版本（https://python.org/）以及兼容版本的 matplotlib（https://matplotlib.org/）。此代码与 Python 2（例如 Python 2.7）*不兼容*。
-从 https://python.org/ 或 https://www.anaconda.com/download 下载并安装最新的 Python 3 版本。这应该也会安装 pip3。你可以使用以下命令安装 matplotlib：
+你需要 `Python 3.9` 或更高版本（https://python.org/）以及兼容版本的 `matplotlib`（https://matplotlib.org/）。此代码与 `Python 2`（例如 `Python 2.7`）*不兼容*。
+
+从 https://python.org/ 或 https://www.anaconda.com/download 下载并安装最新的 `Python 3` 版本。这应该也会安装 `pip3`。你可以使用以下命令安装 `matplotlib`：
 
 ```
 pip3 install matplotlib
 ```
 
-在终端 shell 中（而不是在 Python 中）执行。这应该“直接生效”。如果不行，请尝试使用 pip 而不是 pip3。
-然后，命令 `python` 或 `python3` 应该会启动交互式 Python shell。你可以用 `Ctrl-D` 或 `quit()` 退出 Python。
-要将 matplotlib 升级到最新版本（如果你安装了新版本的 Python 就应该这样做），请执行：
+在终端 shell 中（而不是在 `Python` 中）执行。这应该“直接生效”。如果不行，请尝试使用 `pip` 而不是 `pip3`。
+
+然后，命令 `python` 或 `python3` 应该会启动交互式 `Python` shell。你可以用 `Ctrl-D` 或 `quit()` 退出 `Python`。
+
+要将 `matplotlib` 升级到最新版本（如果你安装了新版本的 `Python` 就应该这样做），请执行：
 
 ```
 pip3 install --upgrade matplotlib
 ```
 
-我们推荐使用增强型交互式 Python **ipython**（https://ipython.org/）[Pérez and Granger, 2007]。在安装 Python 之后安装 ipython：
+我们推荐使用增强型交互式 `Python` **ipython**（https://ipython.org/）[Pérez and Granger, 2007]。在安装 `Python` 之后安装 `ipython`：
 
 ```
 pip3 install ipython
@@ -40,8 +42,9 @@ pip3 install ipython
 
 ### 1.3 运行 Python
 
-我们假设所有操作都通过交互式 Python shell 完成。你可以使用 IDE，例如标准 Python 发行版附带的 IDLE，或者直接从 shell 运行 `ipython3` 或 `python3`（或者可能只是 `ipython` 或 `python`）。
-这里我们描述最简单、不使用 IDE 的版本。如果你下载 zip 文件并 `cd` 到包含 `.py` 文件的 “aipython” 文件夹，你应该能够执行以下操作，用户输入部分以粗体显示。第一条 `python` 命令是在操作系统 shell 中；`-i` 参数对于进入交互模式很重要。
+我们假设所有操作都通过交互式 `Python` shell 完成。你可以使用 IDE，例如标准 `Python` 发行版附带的 `IDLE`，或者直接从 shell 运行 `ipython3` 或 `python3`（或者可能只是 `ipython` 或 `python`）。
+
+这里我们描述最简单、不使用 IDE 的版本。如果你下载 zip 文件并 `cd` 到包含 `.py` 文件的 `aipython` 文件夹，你应该能够执行以下操作，用户输入部分以粗体显示。第一条 `python` 命令是在操作系统 shell 中；`-i` 参数对于进入交互模式很重要。
 
 ```
 python -i searchGeneric.py
@@ -66,21 +69,21 @@ No (more) solutions. Total of 33 paths expanded.
 
 然后你可以在最后的提示符下进行交互。
 
-有许多 Python 教科书。关于 Python 的最佳信息来源是 https://www.python.org/。文档在 https://docs.python.org/3/。
+有许多 `Python` 教科书。关于 `Python` 的最佳信息来源是 https://www.python.org/。文档在 https://docs.python.org/3/。
 
-本章的其余部分将介绍 AI 工具代码的特殊之处。我们将只使用标准 Python 库和 matplotlib。所有练习都可以（并且应该）在不使用其他库的情况下完成；目的是让你花时间思考如何解决问题，而不是去寻找现成的解决方案。
+本章的其余部分将介绍 AI 工具代码的特殊之处。我们将只使用标准 `Python` 库和 `matplotlib`。所有练习都可以（并且应该）在不使用其他库的情况下完成；目的是让你花时间思考如何解决问题，而不是去寻找现成的解决方案。
 
 ### 1.4 陷阱
 
 了解副作用何时发生很重要。AI 程序通常考虑在给定某些条件下会发生/可能发生什么。在许多此类情况下，我们不希望有副作用。当智能体在世界中行动时，副作用是合适的。
 
-在 Python 中，你需要谨慎理解副作用。例如，向列表添加元素的廉价操作 `append`，会改变列表。在像 Haskell 或 Lisp 这样的函数式语言中，向列表添加一个新元素而不改变原始列表是一个廉价的操作。例如，如果 `x` 是一个包含 n 个元素的列表，在 Python 中（使用 `append`）添加一个额外的元素很快，但它有改变列表 `x` 的副作用。要构造一个包含 `x` 的元素加上一个新元素的新列表，而不改变 `x` 的值，则需要复制列表，或使用不同的列表表示。在搜索代码中，我们将使用不同的列表表示来达到这个目的。
+在 `Python` 中，你需要谨慎理解副作用。例如，向列表添加元素的廉价操作 `append`，会改变列表。在像 `Haskell` 或 `Lisp` 这样的函数式语言中，向列表添加一个新元素而不改变原始列表是一个廉价的操作。例如，如果 `x` 是一个包含 n 个元素的列表，在 `Python` 中（使用 `append`）添加一个额外的元素很快，但它有改变列表 `x` 的副作用。要构造一个包含 `x` 的元素加上一个新元素的新列表，而不改变 `x` 的值，则需要复制列表，或使用不同的列表表示。在搜索代码中，我们将使用不同的列表表示来达到这个目的。
 
 ### 1.5 Python 的特性
 
 #### 1.5.1 f-strings
 
-Python 可以使用匹配的 `'`, `"`, `'''` 或 `"""`，后两者会保留字符串中的换行符。我们约定，当字符串表示一个唯一的符号时，我们使用单引号；当它旨在用于打印时，我们使用双引号。
+`Python` 可以使用匹配的 `'`, `"`, `'''` 或 `"""`，后两者会保留字符串中的换行符。我们约定，当字符串表示一个唯一的符号时，我们使用单引号；当它旨在用于打印时，我们使用双引号。
 
 - 12.1 决策网络 275
   - 12.1.1 决策网络示例 277
@@ -139,25 +142,25 @@ Python 可以使用匹配的 `'`, `"`, `'''` 或 `"""`，后两者会保留字�
 
 我们广泛使用f-字符串 https://docs.python.org/3/tutorial/inputoutput.html。其最简单的形式是
 
-f"str1{e1}str2{e2}str3"
+`f"str1{e1}str2{e2}str3"`
 
-其中 e1 和 e2 是表达式，它是以下形式的简写：
+其中 `e1` 和 `e2` 是表达式，它是以下形式的简写：
 
-"str1"+str(e1)+"str2"+str(e2)+"str3"
+`"str1"+str(e1)+"str2"+str(e2)+"str3"`
 
-其中 + 是字符串连接运算符，str 是返回其表达式参数的字符串表示的函数。
+其中 `+` 是字符串连接运算符，`str` 是返回其表达式参数的字符串表示的函数。
 
 #### 1.5.2 列表、元组、集合、字典与推导式
 
 我们广泛使用列表、元组、集合和字典（dicts）。参见 https://docs.python.org/3/library/stdtypes.html
 
-Python 的一个优良特性是使用**推导式**<sup>1</sup>（以及列表、元组、集合和字典推导式）。生成器表达式的形式为
+`Python` 的一个优良特性是使用**推导式**<sup>1</sup>（以及列表、元组、集合和字典推导式）。生成器表达式的形式为
 
-_(fe for e in iter if cond)_
+`(fe for e in iter if cond)`
 
-它枚举了 _iter_ 中每个满足 _cond_ 为真的 _e_ 所对应的 _fe_ 值。其中的“if _cond_”部分是可选的，但“for”和“in”是必须的。这里 _e_ 是一个变量（或一个可以出现在 = 左侧的模式），_iter_ 是一个迭代器，它可以生成一个数据流，例如列表、集合、范围对象（用于枚举指定范围内的整数）或文件。_cond_ 是一个对每个 _e_ 求值后结果为 True 或 False 的表达式，_fe_ 是一个对每个满足 _cond_ 返回 True 的 _e_ 值进行求值的表达式。
+它枚举了 `iter` 中每个满足 `cond` 为真的 `e` 所对应的 `fe` 值。其中的“if `cond`”部分是可选的，但“for”和“in”是必须的。这里 `e` 是一个变量（或一个可以出现在 `=` 左侧的模式），`iter` 是一个迭代器，它可以生成一个数据流，例如列表、集合、范围对象（用于枚举指定范围内的整数）或文件。`cond` 是一个对每个 `e` 求值后结果为 `True` 或 `False` 的表达式，`fe` 是一个对每个满足 `cond` 返回 `True` 的 `e` 值进行求值的表达式。
 
-结果可以放在一个列表中，或在另一次迭代中使用，也可以使用 next 直接调用。next 函数接受一个迭代器并返回下一个元素（使迭代器前进）；如果没有下一个元素，它会引发 StopIteration 异常。下面展示了一个简单的例子，用户输入以 >>> 开头：
+结果可以放在一个列表中，或在另一次迭代中使用，也可以使用 `next` 直接调用。`next` 函数接受一个迭代器并返回下一个元素（使迭代器前进）；如果没有下一个元素，它会引发 `StopIteration` 异常。下面展示了一个简单的例子，用户输入以 `>>>` 开头：
 
 ```
 >>> [e*e for e in range(20) if e%2==0]
@@ -184,9 +187,9 @@ Traceback (most recent call last):
 StopIteration
 ```
 
-请注意 list(a) 是如何继续之前的枚举并达到末尾的。
+请注意 `list(a)` 是如何继续之前的枚举并达到末尾的。
 
-推导式也可以用于字典。以下代码为列表 a 创建了一个索引：
+推导式也可以用于字典。以下代码为列表 `a` 创建了一个索引：
 
 ```
 >>> a = ["a", "f", "bar", "b", "a", "aaaaa"]
@@ -197,21 +200,21 @@ StopIteration
 3
 ```
 
-这意味着 'b' 是列表的第 3 个元素。
+这意味着 `'b'` 是列表的第 3 个元素。
 
-ind 的赋值也可以写成：
+`ind` 的赋值也可以写成：
 
 ```
 >>> ind = {val:i for (i,val) in enumerate(a)}
 ```
 
-其中 enumerate 是一个内置函数，它给定一个可迭代对象，返回一个 (索引, 值) 对的迭代器。
+其中 `enumerate` 是一个内置函数，它给定一个可迭代对象，返回一个 `(索引, 值)` 对的迭代器。
 
 #### 1.5.3 函数作为一等对象
 
-Python 可以创建包含函数的列表和其他数据结构。有一个问题会困扰许多 Python 新手。对于函数内的局部变量，函数使用的是该变量在函数被调用时的最后一个值，而不是该变量在函数定义时的值（这被称为“后期绑定”）。这意味着，如果你想使用一个变量在函数创建时的值，你需要保存该变量当前的值。虽然 Python 默认使用“后期绑定”，但新手们通常期望的是“早期绑定”，即函数使用该变量在函数定义时的值。以下示例展示了如何实现早期绑定。
+`Python` 可以创建包含函数的列表和其他数据结构。有一个问题会困扰许多 `Python` 新手。对于函数内的局部变量，函数使用的是该变量在函数被调用时的最后一个值，而不是该变量在函数定义时的值（这被称为“后期绑定”）。这意味着，如果你想使用一个变量在函数创建时的值，你需要保存该变量当前的值。虽然 `Python` 默认使用“后期绑定”，但新手们通常期望的是“早期绑定”，即函数使用该变量在函数定义时的值。以下示例展示了如何实现早期绑定。
 
-考虑以下程序，旨在创建一个包含 5 个函数的列表，其中第 i 个函数的功能是将其参数加上 i：²
+考虑以下程序，旨在创建一个包含 5 个函数的列表，其中第 `i` 个函数的功能是将其参数加上 `i`：²
 
 ```
 11 | fun_list1 = []
@@ -221,7 +224,7 @@ Python 可以创建包含函数的列表和其他数据结构。有一个问题�
 15 |     fun_list1.append(fun1)
 ```
 
-²带编号的行是位于代码目录 aipython 中的 Python 代码。文件名在代码清单上方的灰色文本中给出。数字对应于该文件中的行号。
+²带编号的行是位于代码目录 `aipython` 中的 `Python` 代码。文件名在代码清单上方的灰色文本中给出。数字对应于该文件中的行号。
 
 ```
 fun_list2 = []
@@ -249,17 +252,17 @@ i=56
 # print([f(10) for f in fun_list4])
 ```
 
-在第一个 for 循环中，函数 fun1 使用 i，其值是 i 被赋予的最后一个值。在第二个循环中，函数 fun2 使用 iv。每个函数都有一个独立的 iv 变量，其值是 i 在函数被定义时的值。因此 fun1 使用后期绑定，而 fun2 使用早期绑定。fun_list3 和 fun_list4 等价于前两个列表（只是 fun_list4 使用了一个不同的 i 变量）。
+在第一个 `for` 循环中，函数 `fun1` 使用 `i`，其值是 `i` 被赋予的最后一个值。在第二个循环中，函数 `fun2` 使用 `iv`。每个函数都有一个独立的 `iv` 变量，其值是 `i` 在函数被定义时的值。因此 `fun1` 使用后期绑定，而 `fun2` 使用早期绑定。`fun_list3` 和 `fun_list4` 等价于前两个列表（只是 `fun_list4` 使用了一个不同的 `i` 变量）。
 
-使用内嵌定义（如上面的 fun1 和 fun2）相对于 lambda 的一个优点是，可以为内嵌定义添加一个 __doc__ 字符串，这是 Python 中记录函数的标准方式。
+使用内嵌定义（如上面的 `fun1` 和 `fun2`）相对于 `lambda` 的一个优点是，可以为内嵌定义添加一个 `__doc__` 字符串，这是 `Python` 中记录函数的标准方式。
 
 #### 1.5.4 生成器
 
-Python 有生成器，可用于实现一种延迟求值——仅在需要时才计算值。
+`Python` 有生成器，可用于实现一种延迟求值——仅在需要时才计算值。
 
-yield 命令返回一个可通过 next 获取的值。它通常用于在 for 循环或生成器中枚举值。（yield 命令也可用于协程，但 AIPython 仅将其用于生成器。）
+`yield` 命令返回一个可通过 `next` 获取的值。它通常用于在 `for` 循环或生成器中枚举值。（`yield` 命令也可用于协程，但 `AIPython` 仅将其用于生成器。）
 
-具有 2 或 3 个参数（且步长为正）的内置 range 的一个实现可以是：
+具有 2 或 3 个参数（且步长为正）的内置 `range` 的一个实现可以是：
 
 ### 1.5. Python 的特性
 
@@ -277,13 +280,15 @@ def myrange(start, stop, step=1):
 print("list(myrange(2,30,3)):",list(myrange(2,30,3)))
 ```
 
-请注意，内置 range 在处理单个参数时是不寻常的，因为单个参数充当了函数的第二个参数。还要注意内置 range 也允许索引（例如 range(2,30,3)[2] 返回 8），但上述实现不支持。然而 myrange 也适用于浮点数，而内置 range 则不行。
+请注意，内置 `range` 在处理单个参数时是不寻常的，因为单个参数充当了函数的第二个参数。还要注意内置 `range` 也允许索引（例如 `range(2,30,3)[2]` 返回 `8`），但上述实现不支持。然而 `myrange` 也适用于浮点数，而内置 `range` 则不行。
 
-**练习 1.1** 实现一个 myrange 版本，当只有一个参数时，其行为与内置版本相同。（提示：将第二个参数设置为一个默认值，以便在函数中识别。）不需要实现索引功能。
 
-yield 可用于生成与第 1.5.2 节示例相同的值序列：
 
-```
+**练习 1.1** 实现一个`myrange`版本，当只有一个参数时，其行为与内置版本相同。（提示：将第二个参数设置为一个默认值，以便在函数中识别。）不需要实现索引功能。
+
+`yield`可用于生成与第 1.5.2 节示例相同的值序列：
+
+```python
 def ga(n):
     """generates square of even nonnegative integers less than n"""
     for e in range(n):
@@ -292,23 +297,23 @@ def ga(n):
 a = ga(20)
 ```
 
-next(a) 的序列和 list(a) 的结果与第 1.5.2 节中推导式的结果完全相同。
+`next(a)`的序列和`list(a)`的结果与第 1.5.2 节中推导式的结果完全相同。
 
-编写一个内置 enumerate 函数的版本 myenumerate 是很直接的：
+编写一个内置`enumerate`函数的版本`myenumerate`是很直接的：
 
-```
+```python
 def myenumerate(enum):
     for i in range(len(enum)):
         yield i,enum[i]
 ```
 
-**练习 1.2** 编写一个 enumerate 版本，其中唯一的迭代是“for val in enum”。提示：跟踪索引。
+**练习 1.2** 编写一个`enumerate`版本，其中唯一的迭代是“`for val in enum`”。提示：跟踪索引。
 
 ### 1.6 实用库
 
 #### 1.6.1 代码计时
 
-为了比较算法，我们经常想计算一个程序的运行时间；这被称为程序的**运行时间**。计算运行时间最直接的方法是使用 `time.perf_counter()`，如：
+为了比较算法，我们经常想计算一个程序的运行时间；这被称为程序的**运行时间**。计算运行时间最直接的方法是使用`time.perf_counter()`，如：
 
 ```python
 import time
@@ -318,13 +323,13 @@ end_time = time.perf_counter()
 print("Time:", end_time - start_time, "seconds")
 ```
 
-请注意 `time.perf_counter()` 测量的是时钟时间；因此应在两次调用之间避免用户交互。在交互式 Python shell 中，你应该这样做：
+请注意`time.perf_counter()`测量的是时钟时间；因此应在两次调用之间避免用户交互。在交互式 Python shell 中，你应该这样做：
 
 ```python
 start_time = time.perf_counter(); compute_for_a_while(); end_time = time.perf_counter()
 ```
 
-如果这个时间非常短（比如小于 0.2 秒），它可能很不准确，此时多次运行代码以获得更准确的计数可能更好。为此你可以使用 `timeit`（[https://docs.python.org/3/library/timeit.html](https://docs.python.org/3/library/timeit.html)）。要使用 `timeit` 对 `foo.bar(aaa)` 的调用进行计时，请使用：
+如果这个时间非常短（比如小于 0.2 秒），它可能很不准确，此时多次运行代码以获得更准确的计数可能更好。为此你可以使用`timeit`（[https://docs.python.org/3/library/timeit.html](https://docs.python.org/3/library/timeit.html)）。要使用`timeit`对`foo.bar(aaa)`的调用进行计时，请使用：
 
 ```python
 import timeit
@@ -332,20 +337,22 @@ time = timeit.timeit("foo.bar(aaa)",
                    setup="from __main__ import foo,aaa", number=100)
 ```
 
-需要 setup 是为了让 Python 能够找到在字符串中被调用的名称的含义。这将返回执行 `foo.bar(aaa)` 100 次所需的秒数。变量 `number` 应设置为使运行时间至少为 0.2 秒。
+需要`setup`是为了让 Python 能够找到在字符串中被调用的名称的含义。这将返回执行`foo.bar(aaa)`100 次所需的秒数。变量`number`应设置为使运行时间至少为 0.2 秒。
 
-你不应该相信单次测量，因为它可能会受到其他进程干扰的影响。`timeit.repeat` 可用于运行 `timeit` 几次（比如 3 次）。在报告任何计算的时间时，你应该明确说明你报告的是什么。通常应该报告最小时间。
+你不应该相信单次测量，因为它可能会受到其他进程干扰的影响。`timeit.repeat`可用于运行`timeit`几次（比如 3 次）。在报告任何计算的时间时，你应该明确说明你报告的是什么。通常应该报告最小时间。
 
 #### 1.6.2 绘图：Matplotlib
 
-Python 的标准绘图库是 `matplotlib`（[https://matplotlib.org/](https://matplotlib.org/)）。我们将使用 `pyplot` 接口进行最基础的绘图。
+Python 的标准绘图库是`matplotlib`（[https://matplotlib.org/](https://matplotlib.org/)）。我们将使用`pyplot`接口进行最基础的绘图。
 
 这里有一个使用我们将要用到的所有功能的简单示例。输出如图 1.1 所示。
 
 ```python
 pythonDemo.py - (continued)
 import matplotlib.pyplot as plt
-```![](img/4876dd46faf0697561fe235299a6bed6_16_0.png)
+```
+
+![](img/4876dd46faf0697561fe235299a6bed6_16_0.png)
 
 ```python
 def myplot(minv,maxv,step,fun1,fun2):
@@ -382,17 +389,17 @@ def sqfun(x):
 # plt.xscale('log')
 ```
 
-代码末尾有一些被注释掉的命令，你应该在交互模式下尝试它们。从文件中剪切并粘贴到Python中（记得移除注释符号和前导空格）。
+代码末尾有一些被注释掉的命令，你应该在交互模式下尝试它们。从文件中剪切并粘贴到 Python 中（记得移除注释符号和前导空格）。
 
 ### 1.7 工具函数
 
 #### 1.7.1 显示
 
-在此发行版中，为保持简单，仅使用标准Python，我们采用基于文本的代码跟踪方式。代码的图形化描述可以覆盖显示的定义（例如，参见第3.2.2节的SearcherGUI和第4.4.2节的ConsistencyGUI）。
+在此发行版中，为保持简单，仅使用标准 Python，我们采用基于文本的代码跟踪方式。代码的图形化描述可以覆盖显示的定义（例如，参见第 3.2.2 节的`SearcherGUI`和第 4.4.2 节的`ConsistencyGUI`）。
 
-方法`self.display`用于跟踪程序。任何调用`self.display(level, to_print...)`，只要level小于或等于max_display_level的值，就会被打印出来。to_print...可以是内置print函数接受的任何内容（包括任何关键字参数）。
+方法`self.display`用于跟踪程序。任何调用`self.display(level, to_print...)`，只要`level`小于或等于`max_display_level`的值，就会被打印出来。`to_print...`可以是内置`print`函数接受的任何内容（包括任何关键字参数）。
 
-display的定义如下：
+`display`的定义如下：
 
 ```python
 __display.py — A simple way to trace the intermediate steps of algorithms. __________________________
@@ -412,17 +419,17 @@ class Displayable(object):
             print(*args, **nargs) #if error you are using Python2 not
 ```
 
-（注意，args接收位置参数的元组，nargs接收关键字参数的字典）。这在Python 2中将无法工作，并会给出错误。
+（注意，`args`接收位置参数的元组，`nargs`接收关键字参数的字典）。这在 Python 2 中将无法工作，并会给出错误。
 
-任何想要使用display的类都可以成为Displayable的子类。要将一个类的最大显示级别更改为3，可以这样做：
+任何想要使用`display`的类都可以成为`Displayable`的子类。要将一个类的最大显示级别更改为 3，可以这样做：
 
 ```python
 Classname.max_display_level = 3
 ```
 
-这将使该类中对display的调用在level值小于或等于3时打印。默认显示级别为1。它也可以为单个对象更改（对象值会覆盖类值）。
+这将使该类中对`display`的调用在`level`值小于或等于 3 时打印。默认显示级别为 1。它也可以为单个对象更改（对象值会覆盖类值）。
 
-max_display_level的值按惯例为：
+`max_display_level`的值按惯例为：
 
 - 0 不显示任何内容
 - 1 显示解决方案（不显示重复发生的内容）
@@ -432,7 +439,7 @@ max_display_level的值按惯例为：
 
 #### 1.7.2 Argmax
 
-Python有一个内置的max函数，它接受一个生成器（或列表或集合并返回最大值。argmax方法返回具有最大值的元素的索引。如果有多个元素具有最大值，则会随机返回其中一个索引。argmaxe假设一个枚举；一个（元素，值）对的生成器，例如由内置的enumerate(list)为列表或dict.items()为字典生成的。
+Python 有一个内置的`max`函数，它接受一个生成器（或列表或集合）并返回最大值。`argmax`方法返回具有最大值的元素的索引。如果有多个元素具有最大值，则会随机返回其中一个索引。`argmaxe`假设一个枚举；一个（元素，值）对的生成器，例如由内置的`enumerate(list)`为列表或`dict.items()`为字典生成的。
 
 ```python
 import random
@@ -471,11 +478,11 @@ def argmaxd(dct):
 # argmaxd({2:5,5:9,7:7})
 ```
 
-**练习 1.3** 修改argmaxall，使其有一个可选参数，用于指定你是想要返回最大值的“第一个”、“最后一个”还是“随机”索引。如果你想要第一个或最后一个，你不需要维护一个最大元素的列表。使其他方法也具有这个可选参数。
+**练习 1.3** 修改`argmaxall`，使其有一个可选参数，用于指定你是想要返回最大值的“第一个”、“最后一个”还是“随机”索引。如果你想要第一个或最后一个，你不需要维护一个最大元素的列表。使其他方法也具有这个可选参数。
 
 #### 1.7.3 概率
 
-对于许多模拟，我们希望以某种概率使一个变量为True。flip(p)以概率p返回True，否则返回False。
+对于许多模拟，我们希望以某种概率使一个变量为 True。`flip(p)`以概率`p`返回 True，否则返回 False。
 
 ```python
 def flip(prob):
@@ -483,7 +490,7 @@ def flip(prob):
     return random.random() < prob
 ```
 
-select_from_dist方法接受一个*项目 : 概率*字典，并按其概率比例返回其中一个项目。概率总和应为1或更多。如果总和大于1，则忽略多余部分。
+`select_from_dist`方法接受一个*项目 : 概率*字典，并按其概率比例返回其中一个项目。概率总和应为 1 或更多。如果总和大于 1，则忽略多余部分。
 
 ```python
 def select_from_dist(item_prob_dist):
@@ -503,9 +510,9 @@ def select_from_dist(item_prob_dist):
 
 ### 1.8 测试代码
 
-尽早并经常测试代码非常重要。我们包含了一个简单的单元测试形式。当前模块的值在__name__中，如果模块在顶层运行，其值为"__main__"。参见 https://docs.python.org/3/library/__main__.html。
+尽早并经常测试代码非常重要。我们包含了一个简单的单元测试形式。当前模块的值在`__name__`中，如果模块在顶层运行，其值为`"__main__"`。参见 [https://docs.python.org/3/library/__main__.html](https://docs.python.org/3/library/__main__.html)。
 
-以下代码测试argmax和dict_union，但仅在utilities在顶层加载时运行。如果它在模块中加载，则测试代码不会运行。
+以下代码测试`argmax`和`dict_union`，但仅在`utilities`在顶层加载时运行。如果它在模块中加载，则测试代码不会运行。
 
 在你的代码中，你应该进行比这里更实质性的测试。特别是，你还应该测试边界情况。
 
@@ -521,7 +528,7 @@ if __name__ == "__main__":
     test()
 ```
 
-以下是对所有具有自动检查功能的AIPython的简单检查。如果你开发了新的算法或测试，请将它们添加到这里！
+以下是对所有具有自动检查功能的 AIPython 的简单检查。如果你开发了新的算法或测试，请将它们添加到这里！
 
 ```python
 ________utilities.py — (continued) ________
@@ -550,22 +557,33 @@ def test_aipython():
     logicExplain.test()
     logicNegation.test()
     # Planning
-```## 1.8. 测试代码
+```
+
+## 1.8. 测试代码
+
+
+
+# 多智能体系统：目前没有测试
+
+## 个体与关系
 
 ```python
-# 多智能体系统：目前没有测试
-# 个体与关系
 print("\n***** 测试 Datalog 和逻辑编程 *****")
 import relnExamples
 relnExamples.test_ask_all()
-# 知识图谱与本体
+```
+
+## 知识图谱与本体
+
+```python
 print("\n***** 测试知识图谱与本体 *****")
 import knowledgeGraph
 knowledgeGraph.test_kg()
-# 关系学习：目前没有测试
 ```
 
-## 智能体架构与分层控制
+## 关系学习：目前没有测试
+
+# 智能体架构与分层控制
 
 本节实现了 Poole 和 Mackworth [2023] 第 2 章中描述的控制器。
 
@@ -573,7 +591,7 @@ knowledgeGraph.test_kg()
 
 在此版本中，高层级调用低层级。在模拟环境中，当只有一个智能体，且低层级被编写为确保返回（不会无限运行），而高层级不会耗时过长（因为低层级会等待再次被调用）时，高层级调用低层级的方式是有效的。
 
-### 2.1 表示智能体与环境
+## 2.1 表示智能体与环境
 
 在初始实现中，智能体和环境都被视为面向对象程序意义上的对象：它们可以维护内部状态，并可以评估能够提供答案的方法。这与强化学习算法（第 13 章）使用的表示方法相同。
 
@@ -626,7 +644,7 @@ class Environment(Displayable):
 
 第一个实现是一个简单的程序，用于执行 `n` 步模拟，并在结束时返回智能体状态和环境状态。
 
-_agents.py — （续）
+`_agents.py` — （续）
 
 ```python
 class Simulate(Displayable):
@@ -649,21 +667,19 @@ class Simulate(Displayable):
             self.display(2,f"   percept={self.percept}")
 ```
 
-### 2.2 购纸智能体与环境
+## 2.2 购纸智能体与环境
 
-> 要运行演示，在 "aipython" 文件夹中，加载 "agents.py"，例如使用 `ipython -i agentBuying.py`，并复制粘贴该文件底部的注释掉的命令。
+> 要运行演示，在 `aipython` 文件夹中，加载 `agents.py`，例如使用 `ipython -i agentBuying.py`，并复制粘贴该文件底部的注释掉的命令。
 
 这是 Poole 和 Mackworth [2023] 示例 2.1 的一个实现。由于环境中存在随机性，你可能会得到与图 2.2 和图 2.3 不同的图表。
 
-#### 2.2.1 环境
+### 2.2.1 环境
 
 环境状态由时间和库存纸张数量给出。它还记录了库存历史和价格历史。感知由价格和库存纸张数量组成。智能体的动作是购买的数量。
 
-这里我们假设价格是从价格列表（循环使用）加上一个范围在 [0, max_price_addon) 内的随机整数，再加上一个线性的“库存-”获得的。
+这里我们假设价格是从价格列表（循环使用）加上一个范围在 `[0, max_price_addon)` 内的随机整数，再加上一个线性的“库存-”获得的。
 
-## 2. 智能体架构与分层控制
-
-“智能体无法访问价格模型；它只能观察价格和库存数量。
+智能体无法访问价格模型；它只能观察价格和库存数量。
 
 ```python
 import random
@@ -710,7 +726,7 @@ class TP_env(Environment):
                 'instock': self.stock}
 ```
 
-#### 2.2.2 智能体
+### 2.2.2 智能体
 
 智能体无法访问价格模型，只能观察当前价格和库存数量。它必须决定购买多少。智能体的信念状态是对纸张平均价格的估计，以及智能体已花费的总金额。
 
@@ -740,7 +756,7 @@ class TP_agent(Agent):
         return {'buy': tobuy}
 ```
 
-设置一个环境和一个智能体。取消注释最后几行以运行智能体90个步骤，并确定平均花费金额。
+设置一个环境和一个智能体。取消注释最后几行以运行智能体 90 个步骤，并确定平均花费金额。
 
 ```python
 env = TP_env()
@@ -750,7 +766,7 @@ sim = Simulate(ag,env)
 #ag.spent/env.time ## 每个时间段的平均花费
 ```
 
-#### 2.2.3 绘图
+### 2.2.3 绘图
 
 以下绘制价格和库存数量的历史记录：
 
@@ -785,27 +801,29 @@ class Plot_history(object):
 # pl = Plot_history(ag,env); pl.plot_env_hist(); pl.plot_agent_hist()
 ```
 
-图2.1显示了前面代码中绘图的结果。
+图 2.1 显示了前面代码中绘图的结果。
 
 ![img/4876dd46faf0697561fe235299a6bed6_29_0.png](img/4876dd46faf0697561fe235299a6bed6_29_0.png)
 
 **图 2.1：** 纸张购买智能体的感知和命令轨迹。
 
-#### 练习 2.1
+### 练习 2.1
+
 为纸张购买智能体设计一个更好的控制器。
+
 - 论证一个作为公平比较的性能度量。注意，最小化总花费金额对于已经建立库存的智能体可能不公平，并且有利于最终没有纸张的智能体。
 - 提供一个可以适用于许多不同价格历史的控制器。智能体可以使用其他局部状态变量，但无法访问环境模型。
 - 尝试推断家庭使用的纸张数量是否值得？（使用在 `TP_env.do` 中注释掉的不同纸张消耗量来测试你的控制器。）
 
-### 2.3 分层控制器
+## 2.3 分层控制器
 
-要运行分层控制器，在文件夹 "aipython" 中，加载 "agentTop.py"，例如使用 `ipython -i agentTop.py`，然后复制并粘贴该文件底部附近的命令。
+要运行分层控制器，在文件夹 `aipython` 中，加载 `agentTop.py`，例如使用 `ipython -i agentTop.py`，然后复制并粘贴该文件底部附近的命令。
 
 在此实现中，每一层，包括顶层，都实现了环境类，因为每一层都被上层视为一个环境。
 
 我们任意划分环境和身体，使得环境只定义墙壁，而身体包含与智能体相关的一切。请注意，命名的位置是（顶层的）智能体的一部分，而不是环境的一部分，尽管它们本可以是环境的一部分。
 
-#### 2.3.1 环境
+### 2.3.1 环境
 
 环境定义了墙壁。
 
@@ -823,12 +841,15 @@ class Rob_env(Environment):
         self.walls = walls
 ```
 
-#### 2.3.2 身体
+### 2.3.2 身体
 
 身体定义了关于智能体身体的一切。
 
-```python
+
+
 # agentEnv.py — （续）
+
+```python
 import math
 from agents import Environment
 import matplotlib.pyplot as plt
@@ -876,7 +897,7 @@ class Rob_body(Environment):
 
 ## 2.3. 分层控制器
 
-```
+```python
 63 | if any(line_segments_intersect(path,wall) for wall in
 64 |     self.env.walls):
 65 |     self.crashed = True
@@ -892,9 +913,9 @@ class Rob_body(Environment):
 75 | return self.percept()
 ```
 
-布尔触须法在触须与墙壁相交时返回真（True）。
+布尔触须法在触须与墙壁相交时返回真（`True`）。
 
-```
+```python
 76 | def whisker(self):
 77 |     """returns true whenever the whisker sensor intersects with a wall
 78 |     """
@@ -936,11 +957,11 @@ class Rob_body(Environment):
 # assert line_segments_intersect(((0,0),(1,1)),((1,0),(0.4,0.6)))
 ```
 
-#### 2.3.3 中间层
+### 2.3.3 中间层
 
-中间层既充当一个控制器（对环境层而言），也充当上层的一个环境。它必须告诉环境如何转向，因此它会调用 `env.do(·)`。同时，它也会被告知需要前往的位置以及超时限制。因此，它自身也需要实现 `do(·)` 方法。
+中间层既充当一个控制器（对环境层而言），也充当上层的一个环境。它必须告诉环境如何转向，因此它会调用`env.do(·)`。同时，它也会被告知需要前往的位置以及超时限制。因此，它自身也需要实现`do(·)`方法。
 
-```
+```python
 from agents import Environment
 import math
 
@@ -978,7 +999,8 @@ class Rob_middle_layer(Environment):
 以下方法根据目标位置相对于机器人朝向的左方或右方，来决定如何转向。
 
 agentMiddle.py — （续）
-```
+
+```python
 44 def steer(self,target_pos):
 45     if self.percept['whisker']:
 46         self.display(3,'whisker on', self.percept)
@@ -1011,11 +1033,11 @@ agentMiddle.py — （续）
 73     return (gx-rx)**2 + (gy-ry)**2 <= self.close_threshold_squared
 ```
 
-#### 2.3.4 顶层
+### 2.3.4 顶层
 
 顶层将中间层视为其环境。请注意，顶层本身也是一个环境，我们通过它来告知需要访问哪些位置。
 
-```
+```python
 agentTop.py — 顶层
 11 from display import Displayable
 12 from agentMiddle import Rob_middle_layer
@@ -1047,61 +1069,112 @@ agentTop.py — 顶层
 38             self.display(1,"Arrived at",loc,arrived)
 ```
 
-#### 2.3.5 绘图
+### 2.3.5 绘图
 
-以下代码用于绘制位置、墙壁以及（最终）机器人的移动轨迹。它可以选择在机器人移动时绘制轨迹（默认 `env.plotting = True`），或者不实时绘制（设置 `env.plotting = False`；在这种情况下，可以使用 `pl.plot_run()` 来绘制轨迹）。
+以下代码用于绘制位置、墙壁以及（最终）机器人的移动轨迹。它可以选择在机器人移动时绘制轨迹（默认`env.plotting = True`），或者不实时绘制（设置`env.plotting = False`；在这种情况下，可以使用`pl.plot_run()`来绘制轨迹）。
 
-```
+
+
+# 第 3 章
+
+## 搜索解决方案
+
+### 3.1 表示搜索问题
+
+一个搜索问题包括：
+
+- 一个起始节点
+- 一个*邻接*函数，给定一个节点，返回从该节点出发的弧的枚举
+- 一个目标规范，即一个布尔函数，接受一个节点并在该节点是目标时返回 `true`
+- 一个（可选的）启发式函数，接受一个节点并返回一个非负实数。启发式函数默认值为零。
+
+对搜索器而言，节点可以是任何事物。如果使用了多路径剪枝，则节点必须是可哈希的。在简单的例子中，它是一个字符串，但在更复杂的例子（后续章节）中，它可以是元组、冻结集或 Python 对象。
+
+在下面的代码中，`raise NotImplementedError()` 是一种方式，表明这是一个抽象方法，需要被重写以定义实际的搜索问题。
+
+```python
+# searchProblem.py — representations of search problems
+
+from display import Displayable
 import matplotlib.pyplot as plt
+import random
 
-class Plot_env(Displayable):
-    def __init__(self, body,top):
-        """sets up the plot
-        """
-        self.body = body
-        self.top = top
-        plt.ion()
-        plt.axes().set_aspect('equal')
-        self.redraw()
+class Search_problem(Displayable):
+    """A search problem consists of:
+    - a start node
+    - a neighbors function that gives the neighbors of a node
+    - a specification of a goal
+    - a (optional) heuristic function.
+    The methods must be overridden to define a search problem."""
 
-    def redraw(self):
-        plt.clf()
-        for wall in body.env.walls:
-            ((x0,y0),(x1,y1)) = wall
-            plt.plot([x0,x1],[y0,y1],"-k",linewidth=3)
-        for loc in top.locations:
-            (x,y) = top.locations[loc]
-            plt.plot([x],[y],"k<")
-            plt.text(x+1.0,y+0.5,loc) # print the label above and to the right
-        plt.plot([body.rob_x],[body.rob_y],"go")
-        plt.gca().figure.canvas.draw()
-        if self.body.history or self.body.wall_history:
-            self.plot_run()
+    def start_node(self):
+        """returns start node"""
+        raise NotImplementedError("start_node") # abstract method
 
-    def plot_run(self):
-        """plots the history after the agent has finished.
-        This is typically only used if body.plotting==False
-        """
-        if self.body.history:
-            xs,ys = zip(*self.body.history)
-            plt.plot(xs,ys,"go")
-        if self.body.wall_history:
-            wxs,wys = zip(*self.body.wall_history)
-            plt.plot(wxs,wys,"ro")
+    def is_goal(self,node):
+        """is True if node is a goal"""
+        raise NotImplementedError("is_goal") # abstract method
+
+    def neighbors(self,node):
+        """returns a list (or enumeration) of the arcs for the neighbors of
+            node"""
+        raise NotImplementedError("neighbors") # abstract method
+
+    def heuristic(self,n):
+        """Gives the heuristic value of node n.
+        Returns 0 if not overridden."""
+        return 0
 ```
 
-以下代码用于在智能体于世界中行动时进行绘图。图2.2展示了 `top.do` 的结果。
+邻接函数返回一个弧列表。（有向）弧由一个起始节点（`from_node`）和一个目标节点（`to_node`）组成。弧是 `(from_node, to_node)` 这个对，但也可以包含一个非负成本（默认值为 1），并可以被一个动作标记。
 
+```python
+class Arc(object):
+    """An arc has a from_node and a to_node node and a (non-negative)
+        cost"""
+    def __init__(self, from_node, to_node, cost=1, action=None):
+        self.from_node = from_node
+        self.to_node = to_node
+        self.action = action
+        self.cost = cost
+        assert cost >= 0, (f"Cost cannot be negative: {self}, cost={cost}")
+
+    def __repr__(self):
+        """string representation of an arc"""
+        if self.action:
+            return f"{self.from_node} --{self.action}--> {self.to_node}"
+        else:
+            return f"{self.from_node} --> {self.to_node}"
 ```
-75 from agentEnv import Rob_body, Rob_env
-76
-77 env = Rob_env({((20,0),(30,20)), ((70,-5),(70,25))})
-78 body = Rob_body(env)
-79 middle = Rob_middle_layer(body)
-80 top = Rob_top_layer(middle)
-81
-82 # try:
-```## 2.3. 分层控制器
+
+#### 3.1.1 搜索图的显式表示
+
+搜索问题的第一种表示来自一个显式的图（与按需生成的图相对）。
+
+一个**显式图**由以下部分组成：
+
+- 一个节点列表或集合
+- 一个弧列表或集合
+- 一个起始节点
+- 一个目标节点列表或集合
+- （可选地）一个字典，将节点映射到该节点的启发式值。
+
+要定义一个搜索问题，我们需要定义起始节点、目标谓词、邻接函数和启发式函数。
+
+---
+
+以下代码用于在智能体于世界中行动时进行绘图。图 2.2 展示了 `top.do` 的结果。
+
+```python
+from agentEnv import Rob_body, Rob_env
+
+env = Rob_env({((20,0),(30,20)), ((70,-5),(70,25))})
+body = Rob_body(env)
+middle = Rob_middle_layer(body)
+top = Rob_top_layer(middle)
+```
+
+## 2.3. 分层控制器
 
 ![](img/4876dd46faf0697561fe235299a6bed6_37_0.png)
 
@@ -1194,91 +1267,65 @@ class Plot_follow(Plot_env):
 
 **练习 2.3** 修改代码，以允许墙壁也能移动。
 
-# 第 3 章
+---
 
-## 搜索解决方案
-
-### 3.1 表示搜索问题
-
-一个搜索问题包括：
-
-- 一个起始节点
-- 一个*邻接*函数，给定一个节点，返回从该节点出发的弧的枚举
-- 一个目标规范，即一个布尔函数，接受一个节点并在该节点是目标时返回 true
-- 一个（可选的）启发式函数，接受一个节点并返回一个非负实数。启发式函数默认值为零。
-
-对搜索器而言，节点可以是任何事物。如果使用了多路径剪枝，则节点必须是可哈希的。在简单的例子中，它是一个字符串，但在更复杂的例子（后续章节）中，它可以是元组、冻结集或 Python 对象。
-
-在下面的代码中，“raise NotImplementedError()” 是一种方式，表明这是一个抽象方法，需要被重写以定义实际的搜索问题。
+以下代码定义了 `Plot_env` 类，用于在智能体于世界中行动时进行绘图。
 
 ```python
-# searchProblem.py — representations of search problems
-
-from display import Displayable
 import matplotlib.pyplot as plt
-import random
 
-class Search_problem(Displayable):
-    """A search problem consists of:
-    - a start node
-    - a neighbors function that gives the neighbors of a node
-    - a specification of a goal
-    - a (optional) heuristic function.
-    The methods must be overridden to define a search problem."""
+class Plot_env(Displayable):
+    def __init__(self, body,top):
+        """sets up the plot
+        """
+        self.body = body
+        self.top = top
+        plt.ion()
+        plt.axes().set_aspect('equal')
+        self.redraw()
 
-    def start_node(self):
-        """returns start node"""
-        raise NotImplementedError("start_node") # abstract method
+    def redraw(self):
+        plt.clf()
+        for wall in body.env.walls:
+            ((x0,y0),(x1,y1)) = wall
+            plt.plot([x0,x1],[y0,y1],"-k",linewidth=3)
+        for loc in top.locations:
+            (x,y) = top.locations[loc]
+            plt.plot([x],[y],"k<")
+            plt.text(x+1.0,y+0.5,loc) # print the label above and to the right
+        plt.plot([body.rob_x],[body.rob_y],"go")
+        plt.gca().figure.canvas.draw()
+        if self.body.history or self.body.wall_history:
+            self.plot_run()
 
-    def is_goal(self,node):
-        """is True if node is a goal"""
-        raise NotImplementedError("is_goal") # abstract method
-
-    def neighbors(self,node):
-        """returns a list (or enumeration) of the arcs for the neighbors of
-            node"""
-        raise NotImplementedError("neighbors") # abstract method
-
-    def heuristic(self,n):
-        """Gives the heuristic value of node n.
-        Returns 0 if not overridden."""
-        return 0
+    def plot_run(self):
+        """plots the history after the agent has finished.
+        This is typically only used if body.plotting==False
+        """
+        if self.body.history:
+            xs,ys = zip(*self.body.history)
+            plt.plot(xs,ys,"go")
+        if self.body.wall_history:
+            wxs,wys = zip(*self.body.wall_history)
+            plt.plot(wxs,wys,"ro")
 ```
 
-邻接函数返回一个弧列表。（有向）弧由一个起始节点（from_node）和一个目标节点（to_node）组成。弧是 (from_node, to_node) 这个对，但也可以包含一个非负成本（默认值为 1），并可以被一个动作标记。
 
-```python
-class Arc(object):
-    """An arc has a from_node and a to_node node and a (non-negative)
-        cost"""
-    def __init__(self, from_node, to_node, cost=1, action=None):
-        self.from_node = from_node
-        self.to_node = to_node
-        self.action = action
-        self.cost = cost
-        assert cost >= 0, (f"Cost cannot be negative: {self}, cost={cost}")
 
-    def __repr__(self):
-        """string representation of an arc"""
-        if self.action:
-            return f"{self.from_node} --{self.action}--> {self.to_node}"
-        else:
-            return f"{self.from_node} --> {self.to_node}"
-```
+# 搜索问题与路径
 
-#### 3.1.1 搜索图的显式表示
+## 3.1.1 显式图搜索问题
 
-搜索问题的第一种表示来自一个显式的图（与按需生成的图相对）。
+`Search_problem_from_explicit_graph` 类用于定义显式图上的搜索问题。其构造函数接受以下参数：
 
-一个**显式图**由以下部分组成：
-
-- 一个节点列表或集合
-- 一个弧列表或集合
-- 一个起始节点
-- 一个目标节点列表或集合
-- （可选地）一个字典，将节点映射到该节点的启发式值。
-
-要定义一个搜索问题，我们需要定义起始节点、目标谓词、邻接函数和启发式函数。
+- `title`：问题标题
+- `nodes`：节点列表或集合
+- `arcs`：弧列表或集合
+- `start`：起始节点
+- `goals`：目标节点集合
+- `hmap`：将每个节点映射到其启发式值的字典
+- `positions`：将每个节点映射到其 `(x,y)` 坐标的字典
+- `show_costs`：用于 `show()` 方法的布尔值
 
 ```python
 class Search_problem_from_explicit_graph(Search_problem):
@@ -1342,7 +1389,9 @@ class Search_problem_from_explicit_graph(Search_problem):
         return res
 ```
 
-#### 搜索图的图形显示
+### 搜索图的图形显示
+
+`show()` 方法用于将搜索图以图形方式显示出来，`show_graph()` 方法负责具体的绘制工作。
 
 ```python
 def show(self, fontsize=10, node_color='orange', show_costs = None):
@@ -1359,9 +1408,11 @@ def show(self, fontsize=10, node_color='orange', show_costs = None):
 
 def show_graph(self, ax, node_color='orange'):
     bbox = dict(boxstyle="round4,pad=1.0,rounding_size=0.5",facecolor=node_color)
-```## 3.1.2 路径
+```
 
-搜索器将返回从起始节点到目标节点的一条路径。Python 的列表（list）并不适合作为路径的表示方式，因为许多搜索算法会同时考虑多条路径，而这些路径应该共享初始部分。如果使用 Python 列表来实现，我们就需要不断复制列表，当列表很长时，开销会很大。这里采用了一种基于递归数据结构的替代表示方法，它可以共享子部分。一条路径要么是：
+## 3.1.2 路径
+
+搜索器将返回从起始节点到目标节点的一条路径。Python 的列表（`list`）并不适合作为路径的表示方式，因为许多搜索算法会同时考虑多条路径，而这些路径应该共享初始部分。如果使用 Python 列表来实现，我们就需要不断复制列表，当列表很长时，开销会很大。这里采用了一种基于递归数据结构的替代表示方法，它可以共享子部分。一条路径要么是：
 
 - 一个节点（表示长度为 0 的路径），要么
 - 一条初始路径和一条弧，其中弧的`from_node`是该初始路径末尾的节点。
@@ -1400,9 +1451,9 @@ def show_graph(self, ax, node_color='orange'):
 158                          ha='center',va='center',fontsize=self.fontsize)
 ```
 
-3. 求解搜索
+### 3. 求解搜索
 
-searchProblem.py —（续）
+`searchProblem.py` —（续）
 
 ```python
 class Path(object):
@@ -1455,7 +1506,7 @@ class Path(object):
 
 ## 3.1.3 搜索问题示例
 
-第一个搜索问题包含 5 个节点，其中最小代价路径包含多条弧。参见图 3.1。请注意，此示例用于单元测试，因此如果更改此示例，测试（位于 searchGeneric 中）也需要相应更改。
+第一个搜索问题包含 5 个节点，其中最小代价路径包含多条弧。参见图 3.1。请注意，此示例用于单元测试，因此如果更改此示例，测试（位于`searchGeneric`中）也需要相应更改。
 
 ```python
 from searchProblem import Arc, Search_problem_from_explicit_graph, Search_problem
@@ -1486,7 +1537,7 @@ problem2 = Search_problem_from_explicit_graph('Problem 2',
 
 第三个搜索问题是一个不连通的图（不含任何弧），其中起始节点本身就是目标节点。这是一个边界情况，用于确保特殊场景能正常工作。
 
-simp_delivery_graph 是图 3.3 所示的图。这是图 3.3，采用了图 3.1 的启发式值，如 Poole 和 Mackworth [2023] 的图 3.13 所示。
+`simp_delivery_graph` 是图 3.3 所示的图。这是图 3.3，采用了图 3.1 的启发式值，如 Poole 和 Mackworth [2023] 的图 3.13 所示。
 
 ```python
 problem3 = Search_problem_from_explicit_graph('Problem 3',
@@ -1495,6 +1546,12 @@ problem3 = Search_problem_from_explicit_graph('Problem 3',
     start = 'g',
     goals = {'k','g'})
 ```
+
+
+
+# 搜索问题示例
+
+## 1. 无环配送图
 
 ```python
 simp_delivery_graph = Search_problem_from_explicit_graph("Acyclic Delivery Graph",
@@ -1537,11 +1594,11 @@ simp_delivery_graph = Search_problem_from_explicit_graph("Acyclic Delivery Graph
 )
 ```
 
-cyclic_simp_delivery_graph 是图 3.4 所示的图。这是 [Poole and Mackworth, 2023] 中图 3.10 的图。启发式值与 simp_delivery_graph 相同。
+`cyclic_simp_delivery_graph` 是图 3.4 所示的图。这是 [Poole and Mackworth, 2023] 中图 3.10 的图。启发式值与 `simp_delivery_graph` 相同。
 
-3. 求解搜索
+## 2. 有环配送图
 
-searchExample.py —（续）
+`searchExample.py` —（续）
 
 ```python
 cyclic_simp_delivery_graph = Search_problem_from_explicit_graph("Cyclic Delivery Graph",
@@ -1591,7 +1648,9 @@ cyclic_simp_delivery_graph = Search_problem_from_explicit_graph("Cyclic Delivery
 
 下一个问题是图 3.6 所示的树形图，即 Poole 和 Mackworth [2023] 中的图 3.15。
 
-searchExample.py —（续）
+## 3. 树形图
+
+`searchExample.py` —（续）
 
 ```python
 tree_graph = Search_problem_from_explicit_graph("Tree Graph",
@@ -1601,13 +1660,15 @@ https://aipython.org
 
 版本 0.9.12
 
-2024 年 1 月 18 日# # 树形图
+2024 年 1 月 18 日
+
+### 树形图
 
 ![](img/4876dd46faf0697561fe235299a6bed6_50_0.png)
 
-图 3.5：tree_graph.show(show_costs = False)
+图 3.5：`tree_graph.show(show_costs = False)`
 
-```
+```python
 118 {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N',
 119    'O',
 120    'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'AA', 'BB',
@@ -1695,17 +1756,17 @@ https://aipython.org
 # tree_graph.show(show_costs = False)
 ```
 
-## 3. 寻找解决方案
+## 4. 寻找解决方案
 
-> 要运行搜索演示，请在文件夹 “aipython” 中，使用例如 `ipython -i searchGeneric.py` 的命令加载 “searchGeneric.py”，然后将该文件底部的示例查询复制并粘贴到命令行中。
+> 要运行搜索演示，请在文件夹 `aipython` 中，使用例如 `ipython -i searchGeneric.py` 的命令加载 `searchGeneric.py`，然后将该文件底部的示例查询复制并粘贴到命令行中。
 
-### 3.2 通用搜索器及其变体
+### 4.1 通用搜索器及其变体
 
-#### 3.2.1 搜索器
+#### 4.1.1 搜索器
 
 一个问题的搜索器可以被反复询问以获取下一条路径。要解决问题，你可以为该问题构造一个搜索器对象，然后反复使用 `search` 方法请求下一条路径。如果没有更多路径，将返回 `None`。
 
-```
+```python
 from display import Displayable
 
 class Searcher(Displayable):
@@ -1757,14 +1818,13 @@ class Searcher(Displayable):
                      self.num_expanded,"paths expanded.")
 ```
 
-请注意，这里反转了邻居节点列表，以便以直观的方式实现深度优先搜索（首先扩展第一个邻居）。调用 *list* 是考虑到邻居节点可能是生成的（而不在列表中）。对于其他方法，可能不需要反转邻居列表。可以移除对 *reversed* 和 *list* 的调用，算法仍然会实现深度优先搜索。
+请注意，这里反转了邻居节点列表，以便以直观的方式实现深度优先搜索（首先扩展第一个邻居）。调用 `list` 是考虑到邻居节点可能是生成的（而不在列表中）。对于其他方法，可能不需要反转邻居列表。可以移除对 `reversed` 和 `list` 的调用，算法仍然会实现深度优先搜索。
 
 要使用深度优先搜索为 `problem1` 和 `simp_delivery_graph` 寻找多条路径，请将以下内容复制并粘贴到 Python 的读取-执行-打印循环中；持续寻找下一个解，直到没有更多解为止：
 
 ![](img/4876dd46faf0697561fe235299a6bed6_54_0.png)
 
-```
-python
+```python
 # 对 problem1 进行深度优先搜索；执行以下操作：
 # searcher1 = Searcher(searchExample.problem1)
 # searcher1.search() # 寻找第一个解
@@ -1773,24 +1833,29 @@ python
 # searcher_sdg.search() # 寻找第一个或下一个解
 ```
 
-**练习 3.1** 实现广度优先搜索。只需要修改 *add_to_frontier* 和/或 *pop* 方法来实现一个先进先出队列。
+**练习 3.1** 实现广度优先搜索。只需要修改 `add_to_frontier` 和/或 `pop` 方法来实现一个先进先出队列。
 
-#### 3.2.2 用于跟踪搜索的图形用户界面
+#### 4.1.2 用于跟踪搜索的图形用户界面
 
 此图形用户界面实现了 AISpace.org 搜索应用的大部分功能。
+
 图 3.6 显示了用于逐步执行各种算法的 GUI。这里路径 $A \rightarrow B$ 正在被扩展，其邻居节点为 $E$ 和 $F$。搜索队列中其他路径末端的节点是 $C$ 和 $D$。因此，搜索队列包含指向 $C$ 和 $D$ 的路径，之前还包含 $A \rightarrow B$，现在将包含 $A \rightarrow B \rightarrow E$ 和 $A \rightarrow B \rightarrow F$。
+
 `SearcherGUI` 接受一个搜索类和一个问题，并在调用 `go()` 后允许用户探索搜索空间。一个 GUI 只能用于一次搜索；在搜索结束时，循环终止，按钮将不再起作用。
 
 这是通过重新定义 `display` 方法实现的。搜索算法本身不需要修改。如果你修改了它们（或创建了自己的算法），只需注意在 `display` 方法中使用适当的编号参数。`display` 的第一个参数具有以下含义：
 
-1.  找到了一个解。
-2.  在 GUI 的“步骤”中显示的内容；这里假定显示的是路径、路径末端的邻居节点，以及搜索队列中其他路径末端的节点。
-3.  （在“精细步骤”中显示，但在“步骤”中不显示）搜索队列和被选中的路径。
-4.  （在“精细步骤”中显示，但在“步骤”中不显示）搜索队列。
+1. 找到了一个解。
+2. 在 GUI 的“步骤”中显示的内容；这里假定显示的是路径、路径末端的邻居节点，以及搜索队列中其他路径末端的节点。
+3. （在“精细步骤”中显示，但在“步骤”中不显示）搜索队列和被选中的路径。
+
+
+
+4. （在“精细步骤”中显示，但在“步骤”中不显示）搜索队列。
 
 查看 Python 控制台也很有用，因为显示信息会打印在那里。
 
-```
+```python
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Button
 import time
@@ -1947,7 +2012,7 @@ from searchBranchAndBound import DF_branch_and_bound
 # shbt.go()
 ```
 
-#### 3.2.3 作为优先队列的前沿
+### 3.2.3 作为优先队列的前沿
 
 在许多搜索算法中，例如 *A* 和其他最佳优先搜索器，前沿被实现为优先队列。以下代码使用了 Python 内置的优先队列实现 `heapq`。
 
@@ -1955,7 +2020,7 @@ from searchBranchAndBound import DF_branch_and_bound
 
 变量 `frontier_index` 是已创建的前沿元素总数。除了用作唯一索引外，它对统计也很有用，特别是结合前沿的当前大小。
 
-```
+```python
 ____________searchGeneric.py --- (续) ____________
 import heapq   # part of the Python standard library
 from searchProblem import Path
@@ -2013,9 +2078,15 @@ def __iter__(self):
         yield path
 ```
 
-#### 3.2.4 A* 搜索
+### 3.2.4 A* 搜索
 
-对于 A* 搜索，前沿使用 FrontierPQ 类实现。
+对于 A* 搜索，前沿使用 `FrontierPQ` 类实现。
+
+
+
+# A* 搜索算法
+
+## 3.2.5 多路径剪枝
 
 ```python
 class AStarSearcher(Searcher):
@@ -2037,7 +2108,7 @@ class AStarSearcher(Searcher):
         self.frontier.add(path, value)
 ```
 
-代码应始终经过测试。以下提供了一个简单的 **单元测试**，使用 problem1 作为默认问题。
+代码应始终经过测试。以下提供了一个简单的**单元测试**，使用`problem1`作为默认问题。
 
 ```python
 import searchExample
@@ -2077,11 +2148,9 @@ if __name__ == "__main__":
 # searcher4.search() # find first path
 ```
 
-#### 3.2.5 多路径剪枝
+要运行多路径剪枝演示程序，请在文件夹`aipython`中，使用例如`ipython -i searchMPP.py`的方式加载`searchMPP.py`，并复制粘贴该文件底部的示例查询。
 
-要运行多路径剪枝演示程序，请在文件夹 "aipython" 中，使用例如 `ipython -i searchMPP.py` 的方式加载 "searchMPP.py"，并复制粘贴该文件底部的示例查询。
-
-以下代码实现了带多路径剪枝的A*算法。它重写了 `Searcher` 中的 `search()` 方法。
+以下代码实现了带多路径剪枝的A*算法。它重写了`Searcher`中的`search()`方法。
 
 ```python
 from searchGeneric import AStarSearcher
@@ -2129,11 +2198,11 @@ import searchExample
 # searcherMPPcdp.search() # find first path
 ```
 
-#### 练习 3.4
+## 练习 3.4
 
-Chris 对 `searchGeneric.py` 中 `FrontierPQ` 的 `add` 方法里，添加到堆的元组的第二个元素中为何有一个减号（“-”）感到非常困惑。
+Chris 对`searchGeneric.py`中`FrontierPQ`的`add`方法里，添加到堆的元组的第二个元素中为何有一个减号（“-”）感到非常困惑。
 
-Sam 建议用下面的例子来说明这个减号的重要性。考虑一个无限的整数网格，其中状态是一对整数，起点是 (0,0)，终点是 (10,10)。(i,j) 的邻居是 (i+1,j) 和 (i,j+1)。考虑启发式函数 `h((i,j)) = |10−i| + |10−j|`。Sam 建议你比较使用减号和不使用减号时分别扩展了多少条路径。`searchGrid` 是 Sam 的图形的一种表示。如果某些操作耗时过长，你可能需要考虑改变大小。
+Sam 建议用下面的例子来说明这个减号的重要性。考虑一个无限的整数网格，其中状态是一对整数，起点是`(0,0)`，终点是`(10,10)`。`(i,j)`的邻居是`(i+1,j)`和`(i,j+1)`。考虑启发式函数`h((i,j)) = |10−i| + |10−j|`。Sam 建议你比较使用减号和不使用减号时分别扩展了多少条路径。`searchGrid`是 Sam 的图形的一种表示。如果某些操作耗时过长，你可能需要考虑改变大小。
 
 ```python
 # searchGrid.py — A grid problem to demonstrate A*
@@ -2184,11 +2253,15 @@ def testGrid(size = 10):
 
 向 Chris 解释这个减号的作用以及它为何存在。为你的主张提供证据。在你的解释中，参考其他搜索策略可能会有所帮助。作为解释的一部分，请说明 Sam 的例子有何特殊之处。
 
-### 3.3 分支定界搜索
+## 3.3 分支定界搜索
 
-要运行演示程序，请在文件夹 "aipython" 中，加载 "searchBranchAndBound.py"，并复制粘贴该文件底部的示例查询。
+要运行演示程序，请在文件夹`aipython`中，加载`searchBranchAndBound.py`，并复制粘贴该文件底部的示例查询。
 
-深度优先搜索方法不需要优先队列，可以使用列表作为栈。在这个分支定界搜索的实现中，我们调用 `search` 来寻找一个代价小于界限的最优解。它使用深度优先搜索来找到一条通向目标的路径，该路径扩展的代价小于界限。一旦找到一条通向目标的路径，该路径就被记录为 `best_path`，界限被降低，然后搜索继续进行。
+深度优先搜索方法不需要优先队列，可以使用列表作为栈。在这个分支定界搜索的实现中，我们调用`search`来寻找一个代价小于界限的最优解。它使用深度优先搜索来找到一条通向目标的路径，该路径扩展的代价小于界限。一旦找到一条通向目标的路径，该路径就被记录为`best_path`，界限被降低，然后搜索继续进行。
+
+
+
+## 3. 寻找解决方案
 
 ```python
 from searchProblem import Path
@@ -2240,8 +2313,6 @@ class DF_branch_and_bound(Searcher):
         self.path = self.best_path
 ```
 
-## 3. 寻找解决方案
-
 ```python
 self.solution = self.best_path
 self.display(1, f"Optimal solution is {self.best_path}." if
@@ -2251,7 +2322,7 @@ self.display(1, f"Optimal solution is {self.best_path}." if
 return self.best_path
 ```
 
-请注意，这段代码使用了 `reversed`，以便按照人们可能期望的从左到右的顺序扩展节点的邻居。它这样做是因为 `pop()` 会移除列表最右边的元素。调用 `list` 是因为 `reversed` 只对列表和元组有效，但邻居可以是生成器。
+请注意，这段代码使用了`reversed`，以便按照人们可能期望的从左到右的顺序扩展节点的邻居。它这样做是因为`pop()`会移除列表最右边的元素。调用`list`是因为`reversed`只对列表和元组有效，但邻居可以是生成器。
 
 以下是一个单元测试和一些查询：
 
@@ -2268,11 +2339,11 @@ import searchExample
 # searcherb2.search()    # find optimal path
 ```
 
-**练习 3.6** 在上面的代码中，对于 `searcherb2`，如果 bound 更小，比如 10，会发生什么？如果 bound 更大，比如 1000 呢？
+**练习 3.6** 在上面的代码中，对于`searcherb2`，如果`bound`更小，比如 10，会发生什么？如果`bound`更大，比如 1000 呢？
 
 **练习 3.7** 使用递归实现一个分支定界搜索。提示：你不需要一个显式的边界，但可以对子节点进行递归调用。
 
-**练习 3.8** 在分支定界搜索找到一个解之后，Sam 再次运行搜索，并注意到一个不同的计数。Sam 假设这个计数与 A* 搜索会使用的节点数量（无论是扩展还是添加到边界）有关。或者 Sam 认为，当 bound 略高于最优路径情况时的节点计数可能与 A* 的工作方式有关。这些计数之间是否存在关系？是否存在不同的计数方式使它们相关？尝试找到最具体的正确陈述，并解释其原因。
+**练习 3.8** 在分支定界搜索找到一个解之后，Sam 再次运行搜索，并注意到一个不同的计数。Sam 假设这个计数与 A* 搜索会使用的节点数量（无论是扩展还是添加到边界）有关。或者 Sam 认为，当`bound`略高于最优路径情况时的节点计数可能与 A* 的工作方式有关。这些计数之间是否存在关系？是否存在不同的计数方式使它们相关？尝试找到最具体的正确陈述，并解释其原因。
 
 为了验证这个假设，Sam 编写了以下代码，但不确定它是否有帮助：
 
@@ -2382,8 +2453,11 @@ Searcher.max_display_level = 1
 一个约束包含：
 
 -   一个变量的元组（或列表），称为作用域。
--   一个条件，一个布尔函数，其参数数量与作用域中的变量数量相同。该条件必须有一个 `__name__` 属性，该属性给出函数的可打印名称；内置函数和使用 `def` 定义的函数具有此属性；对于其他函数，你可能需要定义此属性。
+
+-   一个条件，一个布尔函数，其参数数量与作用域中的变量数量相同。该条件必须有一个`__name__`属性，该属性给出函数的可打印名称；内置函数和使用`def`定义的函数具有此属性；对于其他函数，你可能需要定义此属性。
+
 -   一个可选的名称
+
 -   一个可选的 (x,y) 位置
 
 ```python
@@ -2417,9 +2491,11 @@ Searcher.max_display_level = 1
 
 一个**赋值**是一个*变量:值*字典。
 
-如果 *con* 是一个约束，*con.holds(assignment)* 根据该赋值下条件是否为真返回 True 或 False。赋值 *assignment* 必须为约束 *con* 作用域中的每个变量赋值（也可以为其他变量赋值）；如果 *con* 作用域中的所有变量在赋值中都未被赋值，*con.holds* 会给出错误。它忽略 *assignment* 中不在约束作用域内的变量。
+如果`con`是一个约束，`con.holds(assignment)`根据该赋值下条件是否为真返回 True 或 False。赋值`assignment`必须为约束`con`作用域中的每个变量赋值（也可以为其他变量赋值）；如果`con`作用域中的所有变量在赋值中都未被赋值，`con.holds`会给出错误。它忽略`assignment`中不在约束作用域内的变量。
 
-在 Python 中，`*` 符号用于解包元组。例如，`F(*(1,2,3))` 等同于 `F(1,2,3)`。因此，如果 `t` 的值为 `(1,2,3)`，那么 `F(*t)` 等同于 `F(1,2,3)`。
+在 Python 中，`*`符号用于解包元组。例如，`F(*(1,2,3))`等同于`F(1,2,3)`。因此，如果`t`的值为`(1,2,3)`，那么`F(*t)`等同于`F(1,2,3)`。
+
+
 
 ```python
 def can_evaluate(self, assignment):
@@ -2442,12 +2518,12 @@ def holds(self, assignment):
 
 一个约束满足问题（CSP）需要：
 
--   *variables*：一个变量列表或集合
--   *constraints*：一个约束集合或列表。
+- *variables*：一个变量列表或集合
+- *constraints*：一个约束集合或列表。
 
 其他属性从这些推断得出：
 
--   *var_to_const* 是一个从变量到约束集合的映射，使得 *var_to_const[var]* 是包含 *var* 在作用域中的约束集合。
+- *var_to_const* 是一个从变量到约束集合的映射，使得 `var_to_const[var]` 是包含 `var` 在作用域中的约束集合。
 
 ```python
 class CSP(object):
@@ -2459,6 +2535,7 @@ class CSP(object):
     """
 ```
 
+```python
 def __init__(self, title, variables, constraints):
     """title是一个字符串
     variables是变量的集合
@@ -2479,10 +2556,12 @@ def __str__(self):
 def __repr__(self):
     """CSP的更详细字符串表示"""
     return f"CSP({self.title}, {self.variables}, {[str(c) for c in self.constraints]})"
+```
 
-csp.consistent(assignment) 在赋值与csp中每个约束都一致时返回 true（即，所有可被评估的约束都评估为true）。注意，这是针对每个约束的局部一致性；它并不意味着该CSP是全局一致的或一定有解。
+`csp.consistent(assignment)` 在赋值与 `csp` 中每个约束都一致时返回 `true`（即，所有可被评估的约束都评估为 `true`）。注意，这是针对每个约束的局部一致性；它并不意味着该CSP是全局一致的或一定有解。
 
-def consistent(self,assignment):
+```python
+def consistent(self, assignment):
     """assignment是一个变量:值的字典
     如果所有可被评估的约束在给定赋值下
                 都评估为True，则返回True。
@@ -2490,9 +2569,11 @@ def consistent(self,assignment):
     return all(con.holds(assignment)
                for con in self.constraints
                if con.can_evaluate(assignment))
+```
 
-show方法使用matplotlib显示约束网络的图形结构。如果未指定节点位置，每次运行会给出不同的位置；如果你不喜欢该图，可以再试一次。
+`show` 方法使用 `matplotlib` 显示约束网络的图形结构。如果未指定节点位置，每次运行会给出不同的位置；如果你不喜欢该图，可以再试一次。
 
+```python
 def show(self, linewidth=3, showDomains=False, showAutoAC = False):
     self.linewidth = linewidth
     self.picked = None
@@ -2502,9 +2583,11 @@ def show(self, linewidth=3, showDomains=False, showAutoAC = False):
     self.nodes = {} # 节点:变量字典
     self.fig, self.ax= plt.subplots(1, 1)
     self.ax.set_axis_off()
+```
 
 ## 4.1. 约束满足问题
 
+```python
 for var in self.variables:
     if var.position is None:
         var.position = (random.random(), random.random())
@@ -2554,12 +2637,11 @@ def draw_graph(self, domains={}, to_do = {}, title=None, fontsize=10):
             node_label = f"{var.name}\n{domains[var]}"
         else:
             node_label = var.name
-
-node = plt.text(x, y, node_label, bbox=var_bbox, ha='center',
+    node = plt.text(x, y, node_label, bbox=var_bbox, ha='center',
               va='center',
               picker=True, fontsize=fontsize)
-self.nodes[node] = var
-self.fig.canvas.mpl_connect('pick_event', self.pick_handler)
+    self.nodes[node] = var
+    self.fig.canvas.mpl_connect('pick_event', self.pick_handler)
 
 def pick_handler(self,event):
     mouseevent = event.mouseevent
@@ -2576,11 +2658,13 @@ def pick_handler(self,event):
         #print("*** autoAC")
     else:
         print("### unknown click")
+```
 
 #### 4.1.4 示例
 
-在下面的代码中，ne_ 在给定一个数字时，返回一个函数，该函数在其参数不等于该数字时为真。例如，如果 f = ne_(3)，那么 f(2) 为 True，而 f(3) 为 False。也就是说，ne_(x)(y) 在 x ≠ y 时为真。允许一个多参数函数一次使用其一个参数的做法被称为**柯里化**，以逻辑学家 Haskell Curry 的名字命名。在约束中用作条件的函数需要命名（以便可以打印出来）。
+在下面的代码中，`ne_` 在给定一个数字时，返回一个函数，该函数在其参数不等于该数字时为真。例如，如果 `f = ne_(3)`，那么 `f(2)` 为 `True`，而 `f(3)` 为 `False`。也就是说，`ne_(x)(y)` 在 `x ≠ y` 时为真。允许一个多参数函数一次使用其一个参数的做法被称为**柯里化**，以逻辑学家 Haskell Curry 的名字命名。在约束中用作条件的函数需要命名（以便可以打印出来）。
 
+```python
 from cspProblem import Variable, CSP, Constraint
 from operator import lt,ne,eq,gt
 
@@ -2592,27 +2676,24 @@ def ne_(val):
         return val != x
     nev.__name__ = f"{val} != " # 函数的名称
     return nev
+```
 
-类似地，is_(x)(y) 在 x = y 时为真。
+类似地，`is_(x)(y)` 在 `x = y` 时为真。
 
+```python
 def is_(val):
     """是某个值"""
     # isv = lambda x: x == val # 替代定义
-
-# csp1
-
-![](img/4876dd46faf0697561fe235299a6bed6_74_0.png)
-
-图 4.1：csp1.show()
-
-# isv = partial(eq,val)  # 另一个替代定义
-def isv(x):
-    return val == x
-isv.__name__ = f"{val} == "
-return isv
+    # isv = partial(eq,val)  # 另一个替代定义
+    def isv(x):
+        return val == x
+    isv.__name__ = f"{val} == "
+    return isv
+```
 
 CSP，*csp0* 拥有变量 *X*、*Y* 和 *Z*，每个变量的取值范围都是 {1,2,3}。约束条件是 *X* < *Y* 和 *Y* < *Z*。
 
+```python
 # cspExamples.py — (续)
 X = Variable('X', {1,2,3})
 Y = Variable('Y', {1,2,3})
@@ -2620,9 +2701,11 @@ Z = Variable('Z', {1,2,3})
 csp0 = CSP("csp0", {X,Y,Z},
            [ Constraint([X,Y],lt),
              Constraint([Y,Z],lt)])
+```
 
 CSP，*csp1* 拥有变量 *A*、*B* 和 *C*，每个变量的取值范围都是 {1,2,3,4}。约束条件是 *A* < *B*，*B* ≠ 2，以及 *B* < *C*。这比 *csp0* 稍微有趣一些，因为它有更多的解。此示例用于单元测试，因此如果更改它，单元测试也需要更改。CSP *csp1s* 是相同的，但只包含约束 *A* < *B* 和 *B* < *C*。
 
+```python
 # cspExamples.py — (续)
 A = Variable('A', {1,2,3,4}, position=(0.2,0.9))
 B = Variable('B', {1,2,3,4}, position=(0.8,0.9))
@@ -2630,19 +2713,22 @@ C = Variable('C', {1,2,3,4}, position=(1,0.4))
 C0 = Constraint([A,B], lt, "A < B", position=(0.4,0.3))
 C1 = Constraint([B], ne_(2), "B != 2", position=(1,0.9))
 C2 = Constraint([B,C], lt, "B < C", position=(0.6,0.1))
+```
 
 ![](img/4876dd46faf0697561fe235299a6bed6_75_0.png)
 
 # 图 4.2：csp2.show()
 
+```python
 csp1 = CSP("csp1", {A, B, C},
            [C0, C1, C2])
-
 csp1s = CSP("csp1s", {A, B, C},
            [C0, C2]) # A<B, B<C
+```
 
-下一个CSP，csp2是Poole和Mackworth [2023]的示例4.9；应用一元约束后的域一致网络如图4.2所示。注意，我们使用与前面示例相同的变量，并添加了两个新变量。
+下一个CSP，`csp2` 是Poole和Mackworth [2023]的示例4.9；应用一元约束后的域一致网络如图4.2所示。注意，我们使用与前面示例相同的变量，并添加了两个新变量。
 
+```python
 D = Variable('D', {1,2,3,4}, position=(0,0.4))
 E = Variable('E', {1,2,3,4}, position=(0.5,0))
 csp2 = CSP("csp2", {A,B,C,D,E},
@@ -2655,26 +2741,19 @@ csp2 = CSP("csp2", {A,B,C,D,E},
             Constraint([E,A], lt, "E < A"),
             Constraint([E,B], lt, "E < B"),
             Constraint([E,C], lt, "E < C"),
-            Constraint([E,D], lt, "E < D"),![](img/4876dd46faf0697561fe235299a6bed6_76_0.png)
+            Constraint([E,D], lt, "E < D"),
+            Constraint([B,D], ne, "B != D")])
+```
+
+![](img/4876dd46faf0697561fe235299a6bed6_76_0.png)
 
 图 4.3：csp3.show()
 
-```
-Constraint([B,D], ne, "B != D")])
-```
-
 以下示例是另一个调度问题（但有多个解）。这与 AIspace.org 原始一致性应用中的“调度2”相同。
 
-```
-csp3 = CSP("csp3", {A,B,C,D,E},
-    [Constraint([A,B], ne, "A != B"),
-     Constraint([A,D], lt, "A < D"),
-     Constraint([A,E], lambda a,e: (a-e)%2 == 1, "A-E is odd"),
-     Constraint([B,E], lt, "B < E"),
-     Constraint([D,C], lt, "D < C"),
-     Constraint([C,E], ne, "C != E"),
-     Constraint([D,E], ne, "D != E")])
-```
+
+
+`csp3 = CSP("csp3", {A,B,C,D,E}, [Constraint([A,B], ne, "A != B"), Constraint([A,D], lt, "A < D"), Constraint([A,E], lambda a,e: (a-e)%2 == 1, "A-E is odd"), Constraint([B,E], lt, "B < E"), Constraint([D,C], lt, "D < C"), Constraint([C,E], ne, "C != E"), Constraint([D,E], ne, "D != E")])`
 
 以下示例是另一个抽象的调度问题。解决方案是什么？
 
@@ -2686,16 +2765,10 @@ def adjacent(x,y):
 
 ![](img/4876dd46faf0697561fe235299a6bed6_77_0.png)
 
-```
-csp4 = CSP("csp4", {A,B,C,D},
-    [Constraint([A,B], adjacent, "adjacent(A,B)"),
-     Constraint([B,C], adjacent, "adjacent(B,C)"),
-     Constraint([C,D], adjacent, "adjacent(C,D)"),
-     Constraint([A,C], ne, "A != C"),
-     Constraint([B,D], ne, "B != D" )])
-```
+`csp4 = CSP("csp4", {A,B,C,D}, [Constraint([A,B], adjacent, "adjacent(A,B)"), Constraint([B,C], adjacent, "adjacent(B,C)"), Constraint([C,D], adjacent, "adjacent(C,D)"), Constraint([A,C], ne, "A != C"), Constraint([B,D], ne, "B != D" )])`
 
 以下示例表示图 4.5 中显示的填字游戏。
+
 在第一种表示中，变量代表单词。填字游戏施加的约束是，在两个单词相交的位置，交点处的字母必须相同。使用 `meet_at` 方法来测试两个单词是否在相同的字母处相交。例如，约束 `meet_at(2,0)` 意味着第一个参数的第三个字母（位于位置 2）与第二个参数的第一个字母相同。这在图 4.6 中显示。
 
 ```
@@ -2718,9 +2791,13 @@ def meet_at(p1,p2):
 ![](img/4876dd46faf0697561fe235299a6bed6_78_0.png)
 
 **单词：**
+
 ant, big, bus, car, has,
+
 book, buys, hold, lane,
+
 year, ginger, search,
+
 symbol, syntax.
 
 图 4.5：crossword1：一个待解决的填字游戏
@@ -2841,7 +2918,9 @@ def test_csp(CSP_solver, csp=csp1,
     """CSP_solver is a solver that takes a csp and returns a solution
     csp is a constraint satisfaction problem
     solutions is the list of all solutions to csp
-```## 4.2 一个简单的深度优先求解器
+```
+
+## 4.2 一个简单的深度优先求解器
 
 第一个求解器在部分赋值的空间中执行深度优先搜索。它接受一个CSP问题和一个可选的变量顺序（CSP中的变量列表）。它返回一个解的生成器（关于枚举的`yield`请参见第1.5.4节）。
 
@@ -2889,16 +2968,18 @@ def test_csp(CSP_solver, csp=csp1,
 
 **练习 4.6** 不要在每个节点都测试所有约束，而是修改为：只有当一个约束的所有变量都被赋值后才测试该约束。给定一个消除顺序，可以确定每个约束何时需要被测试。请实现它。提示：创建一个约束集合的并行列表，其中在列表的每个位置 `i`，当位置 `i` 的变量被赋值后，位置 `i` 的约束就可以被评估了。
 
-**练习 4.7** 估算 `dfs_solve_all(crossword1d)` 在你的计算机上需要多长时间。为此，减少需要赋值的变量数量，使得简化后的问题可以在合理时间内（0.1秒到10秒之间）求解。这可以通过减少 `var_order` 中的变量数量来实现，因为程序只在这些变量上进行分支。如果变量数量增加1，需要多长时间？（试试看！）然后外推到所有变量。关于如何计时你的代码，请参见第1.6.1节。将代码速度提高100倍或使用速度快100倍的计算机会有帮助吗？
+
+
+**练习 4.7** 估算`dfs_solve_all(crossword1d)`在你的计算机上需要多长时间。为此，减少需要赋值的变量数量，使得简化后的问题可以在合理时间内（0.1秒到10秒之间）求解。这可以通过减少`var_order`中的变量数量来实现，因为程序只在这些变量上进行分支。如果变量数量增加1，需要多长时间？（试试看！）然后外推到所有变量。关于如何计时你的代码，请参见第1.6.1节。将代码速度提高100倍或使用速度快100倍的计算机会有帮助吗？
 
 ## 4.3 将CSP转换为搜索问题
 
-> 要运行演示，请在文件夹“aipython”中加载“cspSearch.py”，并复制粘贴该文件底部的示例查询。
+> 要运行演示，请在文件夹`aipython`中加载`cspSearch.py`，并复制粘贴该文件底部的示例查询。
 
 下一个求解器构建一个搜索空间，该空间可以使用上一章的搜索方法来求解。它接受一个CSP问题和一个可选的变量顺序（CSP中的变量列表）。在这个搜索空间中：
 
--   一个节点是一个不违反任何约束的变量：值的字典（因此违反任何约束的字典不会被添加）。
--   一条弧对应于为下一个变量赋值。这假定了一个静态顺序；选择下一个进行分支的变量不依赖于当前上下文。如果未给定变量顺序，则不会尝试选择一个好的顺序。
+- 一个节点是一个不违反任何约束的变量：值的字典（因此违反任何约束的字典不会被添加）。
+- 一条弧对应于为下一个变量赋值。这假定了一个静态顺序；选择下一个进行分支的变量不依赖于当前上下文。如果未给定变量顺序，则不会尝试选择一个好的顺序。
 
 ```python
 # cspSearch.py — 将搜索问题表示为CSP。
@@ -2941,7 +3022,7 @@ def test_csp(CSP_solver, csp=csp1,
 # 46     return res
 ```
 
-`neighbors(node)` 方法利用了节点的长度（即已赋值的变量数量）就是下一个要进行分支的变量的索引这一事实。注意我们不需要检查是否还有变量可以分支，因为根据构造，所有节点都是一致的，所以当没有更多变量时，我们得到了一个解，因此不需要邻居节点。
+`neighbors(node)`方法利用了节点的长度（即已赋值的变量数量）就是下一个要进行分支的变量的索引这一事实。注意我们不需要检查是否还有变量可以分支，因为根据构造，所有节点都是一致的，所以当没有更多变量时，我们得到了一个解，因此不需要邻居节点。
 
 单元测试依赖于一个求解器。以下过程创建了一个使用搜索方法的、可以被测试的求解器。
 
@@ -2973,15 +3054,15 @@ def test_csp(CSP_solver, csp=csp1,
 # #print(searcher4.search()) # 获取下一个解 (警告：较慢)
 ```
 
-**练习 4.8** 如果我们通过赋值 `node[var] = val`（带有副作用）来构建新赋值，而不是使用字典合并，会发生什么？给出一个这可能导致错误答案的例子。如何修改算法以使用副作用？（提示：思考节点中需要包含哪些信息）。
+**练习 4.8** 如果我们通过赋值`node[var] = val`（带有副作用）来构建新赋值，而不是使用字典合并，会发生什么？给出一个这可能导致错误答案的例子。如何修改算法以使用副作用？（提示：思考节点中需要包含哪些信息）。
 
-**练习 4.9** 修改 `neighbors`，使其返回一个值的迭代器，而不是一个列表。（提示：使用 `yield`。）
+**练习 4.9** 修改`neighbors`，使其返回一个值的迭代器，而不是一个列表。（提示：使用`yield`。）
 
 ## 4.4 一致性算法
 
-> 要运行演示，请在文件夹“aipython”中加载“cspConsistency.py”，并复制粘贴该文件底部被注释掉的示例查询。
+> 要运行演示，请在文件夹`aipython`中加载`cspConsistency.py`，并复制粘贴该文件底部被注释掉的示例查询。
 
-一个 *一致性求解器* 用于使用弧相容性简化CSP。
+一个*一致性求解器*用于使用弧相容性简化CSP。
 
 ```python
 # cspConsistency.py — 用弧相容性和域分裂求解CSP
@@ -3004,7 +3085,7 @@ def __init__(self, csp):
     super().__init__()  # 或 Displayable.__init__(self)
 ```
 
-以下弧相容性的实现维护了一个待检查的(变量，约束)对集合 *to_do*。它接受一个域字典并返回一个新的域字典。需要小心避免副作用（通过复制 *domains* 字典和 *to_do* 集合）。
+以下弧相容性的实现维护了一个待检查的(变量，约束)对集合*to_do*。它接受一个域字典并返回一个新的域字典。需要小心避免副作用（通过复制*domains*字典和*to_do*集合）。
 
 ```python
 # _cspConsistency.py — (续)
@@ -3054,7 +3135,7 @@ def new_to_do(self, var, const):
             if nvar != var}
 ```
 
-以下函数选择一个弧。*to_do* 中的任何元素都可以被选中。选中的元素需要从 *to_do* 中移除。默认实现只是选择集合的 *pop* 方法返回的元素。下面的图形用户界面允许用户选择一个弧。或者，也可以采用更复杂的选择策略。
+以下函数选择一个弧。*to_do*中的任何元素都可以被选中。选中的元素需要从*to_do*中移除。默认实现只是选择集合的*pop*方法返回的元素。下面的图形用户界面允许用户选择一个弧。或者，也可以采用更复杂的选择策略。
 
 ```python
 def select_arc(self, to_do):
@@ -3066,7 +3147,7 @@ def select_arc(self, to_do):
     return to_do.pop()
 ```
 
-*new_domain* 的值是 *var* 的域中，与其它变量赋值相一致的子集。为了更容易理解，以下将一元约束（约束中没有其他变量）和二元约束（约束中有一个其他变量）作为特例处理。这些情况并非绝对必要；最后一种情况涵盖了前两种情况，但如果不先看前两种情况，则更难理解。请注意，此情况分析不在代码分发中，但可以替换上面对 *new_domain* 的赋值。
+*new_domain*的值是*var*的域中，与其它变量赋值相一致的子集。为了更容易理解，以下将一元约束（约束中没有其他变量）和二元约束（约束中有一个其他变量）作为特例处理。这些情况并非绝对必要；最后一种情况涵盖了前两种情况，但如果不先看前两种情况，则更难理解。请注意，此情况分析不在代码分发中，但可以替换上面对*new_domain*的赋值。
 
 ```python
 if len(other_vars)==0:    # 一元约束
@@ -3082,7 +3163,7 @@ else:                     # 一般情况
                   if self.any_holds(self.domains, const, {var: val}, other_vars)}
 ```
 
-*any_holds* 是一个递归函数，它试图在给定 *env* 中赋值的情况下，找到对其他变量（*other_vars*）的一个满足约束 *const* 的赋值。整数变量 *ind* 指定接下来需要检查 *other_vars* 的哪个索引。一旦某个赋值返回 True，算法就返回 True。
+*any_holds*是一个递归函数，它试图在给定*env*中赋值的情况下，找到对其他变量（*other_vars*）的一个满足约束*const*的赋值。整数变量*ind*指定接下来需要检查*other_vars*的哪个索引。一旦某个赋值返回 True，算法就返回 True。
 
 ```python
 def any_holds(self, domains, const, env, other_vars, ind=0):
@@ -3102,85 +3183,17 @@ def any_holds(self, domains, const, env, other_vars, ind=0):
 
 ### 4.4.1 域分割的直接实现
 
-以下是使用弧相容性进行域分割的直接实现。它实现了Python的生成器接口（参见第1.5.4节）。当找到一个解时，它产出结果；否则，它递归地分割一个域（使用 `yield from`）。
+以下是使用弧相容性进行域分割的直接实现。它实现了Python的生成器接口（参见第1.5.4节）。当找到一个解时，它产出结果；否则，它递归地分割一个域（使用`yield from`）。
 
-```python
-def generate_sols(self, domains=None, to_do=None, context=dict()):
-    """返回当前CSP所有解的列表
-    to_do是要检查的弧列表
-    context是已进行分割的字典（用于显示）
-    """
-    new_domains = self.make_arc_consistent(domains, to_do)
-    if any(len(new_domains[var]) == 0 for var in new_domains):
-        self.display(1,f"对于上下文 {context} 无解")
-    elif all(len(new_domains[var]) == 1 for var in new_domains):
-        self.display(1, "解：", str({var: select(
-            new_domains[var]) for var in new_domains}))
-        yield {var: select(new_domains[var]) for var in new_domains}
-    else:
-        var = self.select_var(x for x in self.csp.variables if
-            len(new_domains[x]) > 1)
-        dom1, dom2 = partition_domain(new_domains[var])
-        self.display(5, "...将", var, "分割为", dom1, "和", dom2)
-        new_doms1 = new_domains | {var:dom1}
-        new_doms2 = new_domains | {var:dom2}
-        to_do = self.new_to_do(var, None)
-        self.display(4, " 向 to_do 添加", to_do if to_do else "无")
-        yield from self.generate_sols(new_doms1, to_do,
-                              context|{var:dom1})
-        yield from self.generate_sols(new_doms2, to_do,
-                              context|{var:dom2})
 
-def solve_all(self, domains=None, to_do=None):
-    return list(self.generate_sols())
 
-def solve_one(self, domains=None, to_do=None):
-    return select(self.generate_sols())
-
-def select_var(self, iter_vars):
-    """返回下一个要分割的变量"""
-    return select(iter_vars)
-
-def partition_domain(dom):
-    """将域dom分割成两部分。
-    """
-    split = len(dom) // 2
-    dom1 = set(list(dom)[:split])
-    dom2 = dom - dom1
-    return dom1, dom2
-```
-
-```python
-def select(iterable):
-    """从可迭代对象中选择一个元素。如果没有这样的元素，返回None。
-
-    此实现只选择第一个元素。
-    在许多用途中，选择哪个元素不影响正确性，
-    但可能影响效率。
-    """
-    for e in iterable:
-        return e # 返回找到的第一个元素
-```
-
-练习 4.10 实现一个 `solve_all`，它不使用 `yield` 返回所有解的集合。提示：它可以像 `generate_sols` 但返回一个解的集合；递归调用可以联合起来；`|` 是Python的并集运算符。
-
-练习 4.11 实现一个 `solve_one`，它返回一个解（如果存在），否则返回 `False`，且不使用 `yield`。提示：Python的 "or" 有以下行为：`A or B` 会返回 `A` 的值，除非 `A` 是 `None` 或 `False`，在这种情况下会返回 `B` 的值。
-
-单元测试：
-
-```python
-import cspExamples
-def ac_solver(csp):
-    "弧相容性求解器 (ac_solver)"
-```
-
-## 4.4.2 弧相容图形用户界面
+# 4.4.2 弧相容图形用户界面
 
 弧相容图形用户界面允许学生逐步执行算法，选择接下来要处理的弧以及要分割的变量。
 
 图4.8显示了两条弧已实现弧相容后的GUI状态。待处理列表（`to_do`）中的弧显示为蓝色。绿色的弧是已实现弧相容的弧。用户可以点击蓝色弧来处理该弧。如果选中的弧不满足弧相容，它会变为红色，其定义域被缩减，然后该弧会变为绿色。如果该弧原本已是弧相容的，则会直接变为绿色。
 
-这通过重写 `select_arc` 和 `select_var` 方法以允许用户选择弧和变量，并重写 `display` 方法以支持动画显示来实现。请注意，代码中 `display` 方法的第一个参数（数字）会被GUI赋予特殊含义，应谨慎更改。
+这通过重写`select_arc`和`select_var`方法以允许用户选择弧和变量，并重写`display`方法以支持动画显示来实现。请注意，代码中`display`方法的第一个参数（数字）会被GUI赋予特殊含义，应谨慎更改。
 
 点击“自动弧相容”（AutoAC）按钮，将自动进行弧的选择，直到整个网络达到弧相容状态。
 
@@ -3282,7 +3295,7 @@ import cspExamples
 # ConsistencyGUI(cspExamples.csp3, speed=4, fontsize=15).go()
 ```
 
-## 4.4.3 域分割作为图搜索的接口
+# 4.4.3 域分割作为图搜索的接口
 
 另一种实现方式是，基于第3章的搜索抽象来实现域分割。
 
@@ -3328,14 +3341,90 @@ class Search_with_AC_from_CSP(Search_problem,Displayable):
         return neighs
 ```
 
-#### 练习 4.12
+## 练习 4.12
+
 在分割定义域时，此代码将定义域大致平分为两半（未做任何明智的选择）。将定义域分割为一个元素和其余元素会更好吗？
 
-单元测试：
+## 单元测试
 
 ```python
+import cspExamples
+def ac_solver(csp):
+    "弧相容性求解器 (ac_solver)"
+```
+
+```python
+def generate_sols(self, domains=None, to_do=None, context=dict()):
+    """返回当前CSP所有解的列表
+    to_do是要检查的弧列表
+    context是已进行分割的字典（用于显示）
+    """
+    new_domains = self.make_arc_consistent(domains, to_do)
+    if any(len(new_domains[var]) == 0 for var in new_domains):
+        self.display(1,f"对于上下文 {context} 无解")
+    elif all(len(new_domains[var]) == 1 for var in new_domains):
+        self.display(1, "解：", str({var: select(
+            new_domains[var]) for var in new_domains}))
+        yield {var: select(new_domains[var]) for var in new_domains}
+    else:
+        var = self.select_var(x for x in self.csp.variables if
+            len(new_domains[x]) > 1)
+        dom1, dom2 = partition_domain(new_domains[var])
+        self.display(5, "...将", var, "分割为", dom1, "和", dom2)
+        new_doms1 = new_domains | {var:dom1}
+        new_doms2 = new_domains | {var:dom2}
+        to_do = self.new_to_do(var, None)
+        self.display(4, " 向 to_do 添加", to_do if to_do else "无")
+        yield from self.generate_sols(new_doms1, to_do,
+                              context|{var:dom1})
+        yield from self.generate_sols(new_doms2, to_do,
+                              context|{var:dom2})
+
+def solve_all(self, domains=None, to_do=None):
+    return list(self.generate_sols())
+
+def solve_one(self, domains=None, to_do=None):
+    return select(self.generate_sols())
+
+def select_var(self, iter_vars):
+    """返回下一个要分割的变量"""
+    return select(iter_vars)
+
+def partition_domain(dom):
+    """将域dom分割成两部分。
+    """
+    split = len(dom) // 2
+    dom1 = set(list(dom)[:split])
+    dom2 = dom - dom1
+    return dom1, dom2
+```
+
+```python
+def select(iterable):
+    """从可迭代对象中选择一个元素。如果没有这样的元素，返回None。
+
+    此实现只选择第一个元素。
+    在许多用途中，选择哪个元素不影响正确性，
+    但可能影响效率。
+    """
+    for e in iterable:
+        return e # 返回找到的第一个元素
+```
+
+## 练习 4.10
+
+实现一个`solve_all`，它不使用`yield`返回所有解的集合。提示：它可以像`generate_sols`但返回一个解的集合；递归调用可以联合起来；`|`是Python的并集运算符。
+
+## 练习 4.11
+
+实现一个`solve_one`，它返回一个解（如果存在），否则返回`False`，且不使用`yield`。提示：Python的 "or" 有以下行为：`A or B`会返回`A`的值，除非`A`是`None`或`False`，在这种情况下会返回`B`的值。
+
+
+
+
 # cspConsistency.py — （续）
 
+```python
 import cspExamples
 from searchGeneric import Searcher
 
@@ -3347,10 +3436,13 @@ def ac_search_solver(csp):
 
 if __name__ == "__main__":
     cspExamples.test_csp(ac_search_solver)
+```
 
-# 测试:
+## 测试
 
-## 测试使用弧相容和域分割求解CSP：
+测试使用弧相容和域分割求解CSP：
+
+```python
 #Con_solver.max_display_level = 4 # 显示弧相容的详细信息（0表示关闭）
 #Con_solver(cspExamples.csp1).solve_all()
 #searcher1d = Searcher(Search_with_AC_from_CSP(cspExamples.csp1))
@@ -3366,18 +3458,18 @@ if __name__ == "__main__":
 
 ## 4.5 使用随机局部搜索求解CSP
 
-> 要运行演示，在"aipython"文件夹中，加载"cspSLS.py"，并将文件底部注释掉的示例查询复制粘贴执行。此操作假定使用Python 3。部分查询需要matplotlib。
+> 要运行演示，在`aipython`文件夹中，加载`cspSLS.py`，并将文件底部注释掉的示例查询复制粘贴执行。此操作假定使用Python 3。部分查询需要`matplotlib`。
 
 以下代码实现了两阶段选择（选择一个涉及最多被违反约束的变量，然后选择值）、任意冲突算法（选择一个参与了被违反约束的变量）以及随机变量选择，还包括了这三种方式的概率性混合。
 
-给定一个CSP，随机局部搜索器（*SLSearcher*）会创建以下数据结构：
+给定一个CSP，随机局部搜索器（`SLSearcher`）会创建以下数据结构：
 
-- *variables_to_select* 是所有定义域大小大于一的变量集合。对于不在此集合中的变量，我们无法再为其选择另一个值。
-- *var_to_constraints* 将变量映射到它所参与的约束集合。请注意，从约束到变量的逆映射是约束定义的一部分。
+- `variables_to_select` 是所有定义域大小大于一的变量集合。对于不在此集合中的变量，我们无法再为其选择另一个值。
+- `var_to_constraints` 将变量映射到它所参与的约束集合。请注意，从约束到变量的逆映射是约束定义的一部分。
 
 ```python
 from cspProblem import CSP, Constraint
-```from searchProblem import Arc, Search_problem
+from searchProblem import Arc, Search_problem
 from display import Displayable
 import random
 import heapq
@@ -3385,6 +3477,7 @@ import heapq
 class SLSearcher(Displayable):
     """一个直接源自CSP的搜索问题。
     节点是一个变量:值的字典"""
+
     def __init__(self, csp):
         self.csp = csp
         self.variables_to_select = {var for var in self.csp.variables
@@ -3392,10 +3485,11 @@ class SLSearcher(Displayable):
         # 创建赋值和冲突集
         self.current_assignment = None # 这将触发随机重启
         self.number_of_steps = 0 # 初始化后的步数
+```
 
 重启会创建一个新的完全赋值，并构建冲突集（在此赋值中为假的约束）。
 
-```
+```python
 def restart(self):
     """创建一个新的完全赋值和冲突集
     """
@@ -3411,12 +3505,14 @@ def restart(self):
 ```
 
 搜索方法是顶层的搜索算法。它既可以用于开始搜索，也可以用于继续搜索。如果没有当前的赋值，它必须创建一个。注意，在计算步数时，一次重启被计为一步，这对于变量很多的CSP来说并不合适，因为对于这些情况，这是一个相对昂贵的操作。
-此方法选择两种实现之一。参数 `prob_best` 是选择最佳变量（涉及最多冲突的变量）的概率。当 `prob_best` 的值为正时，算法需要维护一个变量及其冲突数的优先队列（使用 `search_with_var_pq`）。如果选择最佳变量的概率为零，则不需要维护此优先队列（如 `search_with_any_conflict` 中实现的那样）。
-参数 `prob_anycon` 是使用任意冲突策略（随机选择一个处于冲突中的变量）的概率，假设它没有选择最佳变量。注意，对于概率参数，任何小于零的值都视为概率零，任何大于1的值都视为概率1。这意味着当 `prob_anycon = 1.0` 时，以概率 `prob_best` 选择一个最佳变量，否则选择一个处于任意冲突中的变量。只要 $1 − prob\_anycon − prob\_best$ 为正，就以该概率随机选择一个变量。
 
-此方法返回找到解决方案所需的步数，如果未找到解决方案则返回 `None`。如果有解决方案，它将位于 `self.current_assignment` 中。
+此方法选择两种实现之一。参数`prob_best`是选择最佳变量（涉及最多冲突的变量）的概率。当`prob_best`的值为正时，算法需要维护一个变量及其冲突数的优先队列（使用`search_with_var_pq`）。如果选择最佳变量的概率为零，则不需要维护此优先队列（如`search_with_any_conflict`中实现的那样）。
 
-```
+参数`prob_anycon`是使用任意冲突策略（随机选择一个处于冲突中的变量）的概率，假设它没有选择最佳变量。注意，对于概率参数，任何小于零的值都视为概率零，任何大于1的值都视为概率1。这意味着当`prob_anycon = 1.0`时，以概率`prob_best`选择一个最佳变量，否则选择一个处于任意冲突中的变量。只要$1 − prob\_anycon − prob\_best$为正，就以该概率随机选择一个变量。
+
+此方法返回找到解决方案所需的步数，如果未找到解决方案则返回`None`。如果有解决方案，它将位于`self.current_assignment`中。
+
+```python
 def search(self,max_steps, prob_best=0, prob_anycon=1.0):
     """
     返回步数，如果没有解决方案则返回 None。
@@ -3441,52 +3537,49 @@ def search(self,max_steps, prob_best=0, prob_anycon=1.0):
         return self.search_with_any_conflict(max_steps, prob_anycon)
 ```
 
-**练习 4.13** 这执行了初始随机赋值，但没有进行任何随机重启。实现一个搜索器，它接受最大行走步数（对应于现有的 `max_steps`）和最大重启次数，并返回找到第一个解决方案的总步数。（与 `search` 中一样，找到的解决方案可以从变量 `self.current_assignment` 中提取）。
+**练习 4.13** 这执行了初始随机赋值，但没有进行任何随机重启。实现一个搜索器，它接受最大行走步数（对应于现有的`max_steps`）和最大重启次数，并返回找到第一个解决方案的总步数。（与`search`中一样，找到的解决方案可以从变量`self.current_assignment`中提取）。
 
 ### 4.5.1 任意冲突
 
 在任意冲突启发式方法中，随机选择一个参与违反约束的变量。实现需要跟踪哪些变量处于冲突中。这可以避免在选择最佳变量的概率大于零时所需的优先队列。
 
-```
+```python
 def search_with_any_conflict(self, max_steps, prob_anycon=1.0):
-```
-
-```
-"""使用任意冲突启发式方法进行搜索。
-这仅依赖于维护冲突集；
-它不维护优先队列
-"""
-self.variable_pq = None # 我们不维护优先队列。
-                        # 这确保了如果
-                        #  我们调用 search_with_var_pq，它会被重新生成。
-for i in range(max_steps):
-    self.number_of_steps +=1
-    if random.random() < prob_anycon:
-        con = random_choice(self.conflicts) # 随机选择一个冲突
-        var = random_choice(con.scope) # 选择冲突中的变量
-    else:
-        var = random_choice(self.variables_to_select)
-    if len(var.domain) > 1:
-        val = random_choice([val for val in var.domain
-                             if val is not
-                             self.current_assignment[var]])
-        self.display(2, self.number_of_steps, "Assigning", var, "=", val)
-        self.current_assignment[var]=val
-        for varcon in self.csp.var_to_const[var]:
-            if varcon.holds(self.current_assignment):
-                if varcon in self.conflicts:
-                    self.conflicts.remove(varcon)
-            else:
-                if varcon not in self.conflicts:
-                    self.conflicts.add(varcon)
-        self.display(2, "Number of conflicts", len(self.conflicts))
-    if not self.conflicts:
-        self.display(1, "Solution found:", self.current_assignment,
-                    "in", self.number_of_steps, "steps")
-        return self.number_of_steps
-self.display(1, "No solution in", self.number_of_steps, "steps",
-            len(self.conflicts), "conflicts remain")
-return None
+    """使用任意冲突启发式方法进行搜索。
+    这仅依赖于维护冲突集；
+    它不维护优先队列
+    """
+    self.variable_pq = None # 我们不维护优先队列。
+                            # 这确保了如果
+                            #  我们调用 search_with_var_pq，它会被重新生成。
+    for i in range(max_steps):
+        self.number_of_steps +=1
+        if random.random() < prob_anycon:
+            con = random_choice(self.conflicts) # 随机选择一个冲突
+            var = random_choice(con.scope) # 选择冲突中的变量
+        else:
+            var = random_choice(self.variables_to_select)
+        if len(var.domain) > 1:
+            val = random_choice([val for val in var.domain
+                                 if val is not
+                                 self.current_assignment[var]])
+            self.display(2, self.number_of_steps, "Assigning", var, "=", val)
+            self.current_assignment[var]=val
+            for varcon in self.csp.var_to_const[var]:
+                if varcon.holds(self.current_assignment):
+                    if varcon in self.conflicts:
+                        self.conflicts.remove(varcon)
+                else:
+                    if varcon not in self.conflicts:
+                        self.conflicts.add(varcon)
+            self.display(2, "Number of conflicts", len(self.conflicts))
+        if not self.conflicts:
+            self.display(1, "Solution found:", self.current_assignment,
+                        "in", self.number_of_steps, "steps")
+            return self.number_of_steps
+    self.display(1, "No solution in", self.number_of_steps, "steps",
+                len(self.conflicts), "conflicts remain")
+    return None
 ```
 
 **练习 4.14** 这没有尝试为所选变量找到最佳值。修改代码以包含一个选项，为所选变量选择一个能最大程度减少冲突数量的值。有一个参数指定选择最佳值的概率，否则随机选择一个值。
@@ -3495,12 +3588,10 @@ return None
 
 这是维护一个按冲突数排序的变量优先队列的顶层搜索算法，以便首先选择冲突最多的变量。如果没有当前的变量优先队列，则创建一个。
 
-## 4.5. 使用随机局部搜索解决CSP
+这里的主要复杂性是维护优先队列。当变量`var`被赋值为`val`时，对于每个变得满足或不满足的约束，参与该约束的每个变量都需要更新其计数。更改记录在字典`var_differential`中，用于更新优先队列（参见第4.5.3节）。
 
-这里的主要复杂性是维护优先队列。当变量 `var` 被赋值为 `val` 时，对于每个变得满足或不满足的约束，参与该约束的每个变量都需要更新其计数。更改记录在字典 `var_differential` 中，用于更新优先队列（参见第4.5.3节）。
-
-```
-cspSLS.py — （续）
+```python
+# cspSLS.py — （续）
 def search_with_var_pq(self, max_steps, prob_best=1.0, prob_anycon=1.0):
     """使用变量优先队列进行搜索。
     这用于选择冲突最多的变量。
@@ -3544,6 +3635,8 @@ def search_with_var_pq(self, max_steps, prob_best=1.0, prob_anycon=1.0):
 ```
 
 ## 4. 约束推理
+
+
 
 ```python
 var_differential.get(v,0)+1
@@ -3745,6 +3838,8 @@ class SoftConstraint(Constraint):
     def value(self, assignment):
         return self.holds(assignment)
 ```
+
+
 
 ```python
 # cspSoft.py — （续）
@@ -4039,7 +4134,9 @@ def ask_askables(kb):
 
 以下提供了一个简单的**单元测试**，默认使用知识库 `triv_KB`：
 
-```
+
+
+```python
 from logicProblem import triv_KB
 def test(kb=triv_KB, fixedpt = {'i_am','i_think'}):
     fp = fixed_point(kb)
@@ -4063,9 +4160,9 @@ from logicProblem import elect
 
 ### 5.3 自顶向下证明（含可询问项）
 
-以下实现了命题确定性子句的自顶向下证明过程，如 Poole 和 Mackworth [2023] 第 5.3.2 节和图 5.4 所述。它通过遍历备选方案（使用 Python 的 `any`）实现“选择”，如果任一选择能导向证明则返回真。$prove(kb, goal)$ 用于从知识库 $kb$ 证明 $goal$，其中 $goal$ 是一个原子列表。如果 $kb \models goal$，则返回 $True$。$indent$ 用于显示代码（最初调用时无需使用非默认值）。
+以下实现了命题确定性子句的自顶向下证明过程，如 Poole 和 Mackworth [2023] 第 5.3.2 节和图 5.4 所述。它通过遍历备选方案（使用 Python 的 `any`）实现“选择”，如果任一选择能导向证明则返回真。`prove(kb, goal)` 用于从知识库 `kb` 证明 `goal`，其中 `goal` 是一个原子列表。如果 `kb \models goal`，则返回 `True`。`indent` 用于显示代码（最初调用时无需使用非默认值）。
 
-```
+```python
 from logicProblem import yes
 
 def prove(kb, ans_body, indent=""):
@@ -4087,7 +4184,7 @@ def prove(kb, ans_body, indent=""):
 
 以下提供了一个简单的**单元测试**，硬编码用于 `triv_KB`：
 
-```
+```python
 from logicProblem import triv_KB
 def test():
     a1 = prove(triv_KB,['i_am'])
@@ -4111,9 +4208,10 @@ from logicProblem import elect
 ### 5.4 调试与解释
 
 在此，我们修改自顶向下过程以构建一个证明树，该树可以被遍历用于解释和调试。
-`prove_atom(kb,atom)` 返回从知识库 *kb* 证明 *atom* 的一个证明，其中证明是一个原子对，包含该原子和用于证明该原子的子句体中各元素的证明列表。`prove_body(kb,body)` 返回从知识库 *kb* 证明列表 *body* 的证明列表。*indent* 用于显示代码（最初无需使用非默认值）。
 
-```
+`prove_atom(kb,atom)` 返回从知识库 `kb` 证明 `atom` 的一个证明，其中证明是一个原子对，包含该原子和用于证明该原子的子句体中各元素的证明列表。`prove_body(kb,body)` 返回从知识库 `kb` 证明列表 `body` 的证明列表。`indent` 用于显示代码（最初无需使用非默认值）。
+
+```python
 # logicExplain.py — 确定性子句的解释性证明过程
 from logicProblem import yes # 用于询问用户
 
@@ -4135,27 +4233,20 @@ def prove_atom(kb, atom, indent=""):
        return "fail"
 
 def prove_body(kb, ans_body, indent=""):
-```## 5. 命题与推理
-
-```python
-"""返回证明树，如果知识库 `kb` 能推导出 `ans_body`；如果无法证明，则返回 "fail"。
-`ans_body` 是一个原子列表，代表需要被证明的子句体。
-"""
-proofs = []
-for atom in ans_body:
-    proof_at = prove_atom(kb, atom, indent+" ")
-    if proof_at == "fail":
-        return "fail" # 如果任何证明失败，则整体失败
-    else:
-        proofs.append(proof_at)
-return proofs
+    """返回证明树，如果知识库 `kb` 能推导出 `ans_body`；如果无法证明，则返回 "fail"。
+    `ans_body` 是一个原子列表，代表需要被证明的子句体。
+    """
+    proofs = []
+    for atom in ans_body:
+        proof_at = prove_atom(kb, atom, indent+" ")
+        if proof_at == "fail":
+            return "fail" # 如果任何证明失败，则整体失败
+        else:
+            proofs.append(proof_at)
+    return proofs
 ```
 
 以下提供了一个简单的单元测试，它针对 `triv_KB` 是硬编码的：
-
-交互函数 `interact(kb)` 为一个知识库 `kb` 提供了交互式界面来探索其证明。用户可以请求证明某个原子，也可以询问一个原子是如何被证明的。
-
-要询问证明过程，必须有一个当前存在证明的原子。初始时，该原子是用户询问的那个原子。当用户输入 “how n” 时，当前原子会变为用于证明（之前的）当前原子的子句体中的第 n 个元素。命令 “up” 会使当前原子变回包含（之前的）当前原子的规则的头部原子。因此，“how n” 命令在证明树中向下移动，而 “up” 命令向上移动，允许用户探索完整的证明过程。
 
 ```python
 from logicProblem import triv_KB
@@ -4176,6 +4267,10 @@ from logicProblem import elect, elect_bug
 # prove_atom(elect, 'lit_l1')
 ```
 
+交互函数 `interact(kb)` 为一个知识库 `kb` 提供了交互式界面来探索其证明。用户可以请求证明某个原子，也可以询问一个原子是如何被证明的。
+
+要询问证明过程，必须有一个当前存在证明的原子。初始时，该原子是用户询问的那个原子。当用户输入 “how n” 时，当前原子会变为用于证明（之前的）当前原子的子句体中的第 n 个元素。命令 “up” 会使当前原子变回包含（之前的）当前原子的规则的头部原子。因此，“how n” 命令在证明树中向下移动，而 “up” 命令向上移动，允许用户探索完整的证明过程。
+
 ```python
 helptext = """命令如下：
 ask atom  询问某个原子是否有证明（原子名不加引号）
@@ -4187,8 +4282,6 @@ quit      退出本次交互（并返回 Python 环境）
 help      显示此帮助文本
 """
 ```
-
-## 5.4. 调试与解释
 
 ```python
 def interact(kb):
@@ -4297,10 +4390,12 @@ logicExplain: quit
 ```
 
 ### 练习 5.6
+
 上述代码仅探索一个证明——找到的第一个证明。请修改代码以列举所有证明树（通过返回所有证明树的列表，或者更好的是，使用 `yield`）。在用户界面中添加 “retry” 命令，以尝试另一个证明。
 
 ### 5.5 可假设原子
-原子 *a* 可以通过在知识库中包含 *Assumable(a)* 来使其成为可假设的。一个可以包含可假设原子的知识库使用 *KBA* 声明。
+
+原子 `a` 可以通过在知识库中包含 `Assumable(a)` 来使其成为可假设的。一个可以包含可假设原子的知识库使用 `KBA` 声明。
 
 ```python
 from logicProblem import Clause, Askable, KB, yes
@@ -4325,6 +4420,14 @@ class KBA(KB):
 ```
 
 自顶向下 Horn 子句解释器 `prove_all_ass` 返回一个可假设原子集合的列表，这些集合蕴含着 `ans_body`。该列表将包含所有最小的可假设原子集合，但如果通过不同的证明能够生成，也可能包含非最小集合和重复集合。集合 `assumed` 是已假设的可假设原子集合。
+
+
+
+# 逻辑编程与规划
+
+## 5.5 假设推理
+
+以下代码定义了 `prove_all_ass` 方法，用于返回一个可假设原子集合的列表，该列表扩展了 `assumed`，并能从 `self` 中蕴含 `ans_body`。
 
 ```python
 def prove_all_ass(self, ans_body, assumed=set()):
@@ -4374,7 +4477,7 @@ def minsets(ls):
 # minsets([{2, 3, 4}, {2, 3}, {6, 2, 3}, {2, 3}, {2, 4, 5}])
 ```
 
-警告：`minsets` 适用于集合列表或（冻结）集合的集合，但它不适用于集合的生成器（因为 `ls` 在循环中被引用）。例如，尝试预测然后测试：
+**警告**：`minsets` 适用于集合列表或（冻结）集合的集合，但它不适用于集合的生成器（因为 `ls` 在循环中被引用）。例如，尝试预测然后测试：
 
 `minsets(e for e in [{2, 3, 4}, {2, 3}, {6, 2, 3}, {2, 3}, {2, 4, 5}])`
 
@@ -4389,23 +4492,26 @@ def diagnoses(cons):
     ...
 ```
 
-https://aipython.org
+来源：https://aipython.org
 
 版本 0.9.12
 
 2024年1月18日
 
-#### 练习 5.8
+### 练习 5.8
+
 实现 `explanals(self,body)`，其中 `body` 是一个原子列表，它返回 `body` 的最小解释列表。这不需要修改 `prove_all_ass`。
 
-#### 练习 5.9
+### 练习 5.9
+
 实现 `explanals`，如前一题所述，使其永远不会生成非最小的解释。提示：修改 `prove_all_ass`，以实现对假设数量的迭代加深，同时生成冲突和解释，并尽可能早地进行剪枝。
 
-### 5.6 失败即否定
+## 5.6 失败即否定
+
 原子 `a` 的否定在 `body` 中写作 `Not(a)`。
 
-```
-logicNegation.py — 命题逻辑的失败即否定
+```python
+# logicNegation.py — 命题逻辑的失败即否定
 from logicProblem import KB, Clause, Askable, yes
 
 class Not(object):
@@ -4421,8 +4527,8 @@ class Not(object):
 
 使用失败即否定进行证明 (`prove_naf`) 类似于 `prove`，但有一个额外情况来处理 `Not`：
 
-```
-logicNegation.py — (续)
+```python
+# logicNegation.py — (续)
 def prove_naf(kb, ans_body, indent=""):
     """ 使用失败即否定和可询问项进行证明
     如果 kb |- ans_body 则返回 True
@@ -4451,7 +4557,7 @@ def prove_naf(kb, ans_body, indent=""):
 
 测试用例：
 
-```
+```python
 triv_KB_naf = KB([
     Clause('i_am', ['i_think']),
     Clause('i_think'),
@@ -4472,7 +4578,7 @@ if __name__ == "__main__":
 
 关于度假海滩的默认推理（来自 Poole 和 Mackworth [2023] 的示例 5.28）：
 
-```
+```python
 beach_KB = KB([
     Clause('away_from_beach', [Not('on_beach')]),
     Clause('beach_access', ['on_beach', Not('ab_beach_access')]),
@@ -4495,9 +4601,9 @@ beach_KB = KB([
 # prove_naf(beach_KB, ['swim_at_beach'])
 ```
 
-# ## 确定性规划
+# 确定性规划
 
-### ## 6.1 表示动作和规划问题
+## 6.1 表示动作和规划问题
 
 一个动作的 STRIPS 表示包含：
 
@@ -4505,10 +4611,7 @@ beach_KB = KB([
 - 前提条件：一个 *特征:值* 对的字典，指定了要使该动作可行，特征必须具有该值。
 - 效果：一个 *特征:值* 对的字典，这些对由该动作变为真。具体来说，字典中的特征在动作之后具有相应的值（而不是其先前的值），而不在字典中的特征保留其旧值。
 
-具体来说，字典中的特征在动作之后具有相应的值（而不是其先前的值），而不在字典中的特征保留其旧值。
-
-```
-python
+```python
 # stripsProblem.py — 动作的 STRIPS 表示
 class Strips(object):
     def __init__(self, name, preconds, effects, cost=1):
@@ -4535,9 +4638,8 @@ class Strips(object):
 - 一个字典，将每个特征映射到该特征的一组可能值。
 - 一组动作，每个动作使用 `Strips` 类表示。
 
-```
-python
-stripsProblem.py — (续)
+```python
+# stripsProblem.py — (续)
 class STRIPS_domain(object):
     def __init__(self, feature_domain_dict, actions):
         """问题域
@@ -4551,9 +4653,8 @@ class STRIPS_domain(object):
 
 一个规划问题包含一个规划域、一个初始状态和一个目标。目标不需要完全指定最终状态。
 
-```
-python
-stripsProblem.py — (续)
+```python
+# stripsProblem.py — (续)
 class Planning_problem(object):
     def __init__(self, prob_domain, initial_state, goal):
         """
@@ -4567,27 +4668,27 @@ class Planning_problem(object):
         self.goal = goal
 ```
 
-### ## 6.1.1 机器人配送域
+### 6.1.1 机器人配送域
 
 以下指定了第 6.1 节（如图 6.1 所示）的机器人配送域。
 
-```
-python
-stripsProblem.py — (续)
+```python
+# stripsProblem.py — (续)
 boolean = {False, True}
 delivery_domain = STRIPS_domain(
 ```
 
-#### 6.1.2 积木世界
+### 6.1.2 积木世界
 
 积木世界由积木和一张桌子组成。每个积木可以放在桌子上或另一个积木上。一个积木上只能放一个其他积木。图6.2展示了3个状态以及它们之间的一些动作。一个状态由两个特征定义：
 
--   `on`，其中 \( on(x) = y \) 表示积木 \( x \) 在积木或桌子 \( y \) 上
--   `clear`，其中 \( clear(x) = True \) 表示积木 \( x \) 上面没有任何东西。
+- `on`，其中 \( on(x) = y \) 表示积木 \( x \) 在积木或桌子 \( y \) 上
+- `clear`，其中 \( clear(x) = True \) 表示积木 \( x \) 上面没有任何东西。
 
 有一个带参数的动作：
 
--   \( move(x,y,z) \) 将积木 \( x \) 从 \( y \) 移动到 \( z \)，其中 \( y \) 和 \( z \) 可以是积木或桌子。
+- \( move(x,y,z) \) 将积木 \( x \) 从 \( y \) 移动到 \( z \)，其中 \( y \) 和 \( z \) 可以是积木或桌子。
+
 桌子是特例，因为积木需要是空闲的（`clear`），但桌子总有空间再放一个积木。
 
 ```python
@@ -4619,7 +4720,9 @@ def create_blocks_world(blocks = {'a','b','c','d'}):
     return STRIPS_domain(feature_domain_dict, stmap)
 ```
 
-问题 *blocks1* 是一个经典例子，有3个积木，目标包含两个条件。参见图6.3。这个例子很有挑战性，因为你不能先实现一个目标再实现另一个；无论你先实现哪一个，都必须撤销它才能实现第二个目标。
+
+
+问题`blocks1`是一个经典例子，有3个积木，目标包含两个条件。参见图6.3。这个例子很有挑战性，因为你不能先实现一个目标再实现另一个；无论你先实现哪一个，都必须撤销它才能实现第二个目标。
 
 ```python
 blocks1dom = create_blocks_world({'a','b','c'})
@@ -4630,7 +4733,7 @@ blocks1 = Planning_problem(blocks1dom,
     {on('a'):'b', on('c'):'a'}) #goal
 ```
 
-问题 *blocks2* 是反转一个4层高的塔。
+问题`blocks2`是反转一个4层高的塔。
 
 ```python
 blocks2dom = create_blocks_world({'a','b','c','d'})
@@ -4644,7 +4747,7 @@ blocks2 = Planning_problem(blocks2dom, tower4,
             on('b'):'c', on('a'):'b'})
 ```
 
-图6.3：积木问题 blocks1
+图6.3：积木问题`blocks1`
 
 ```python
 clear('d'):False, on('d'):'table'}
@@ -4653,7 +4756,7 @@ blocks2 = Planning_problem(blocks2dom,
     {on('d'):'c',on('c'):'b',on('b'):'a'}) #goal
 ```
 
-问题 blocks3 是将一个4层塔底部的积木移到顶部。
+问题`blocks3`是将一个4层塔底部的积木移到顶部。
 
 ```python
 blocks3 = Planning_problem(blocks2dom,
@@ -4661,11 +4764,11 @@ blocks3 = Planning_problem(blocks2dom,
     {on('d'):'a', on('a'):'b', on('b'):'c'}) #goal
 ```
 
-练习6.1 用以下问题建模：给定一个由4个积木组成的塔（a在b上，b在c上，c在d上，d在桌子上），目标是得到一个新的塔，原来的顶部积木在最底部（b在c上，c在d上，d在a上）。不要将桌子包含在你的目标中（目标不关心a是否在桌子上）。[在运行程序之前，估计解决这个问题需要多少步。] 最优规划器需要多少步？
+练习6.1 用以下问题建模：给定一个由4个积木组成的塔（`a`在`b`上，`b`在`c`上，`c`在`d`上，`d`在桌子上），目标是得到一个新的塔，原来的顶部积木在最底部（`b`在`c`上，`c`在`d`上，`d`在`a`上）。不要将桌子包含在你的目标中（目标不关心`a`是否在桌子上）。[在运行程序之前，估计解决这个问题需要多少步。] 最优规划器需要多少步？
 
-练习6.2 将领域建模，使 on(x,y) 成为一个布尔特征，当x在y上时为True。状态的表示需要包含“on”为假的事实吗？为什么需要或不需要？（注意，这可能取决于规划器；请针对特定规划器写出你的答案。）
+练习6.2 将领域建模，使`on(x,y)`成为一个布尔特征，当`x`在`y`上时为`True`。状态的表示需要包含“`on`”为假的事实吗？为什么需要或不需要？（注意，这可能取决于规划器；请针对特定规划器写出你的答案。）
 
-练习6.3 是否可以不使用 `clear` 来表示问题，其中 `clear(x)` 意味着x上没有任何东西。更改积木世界的定义，使其不使用 `clear`，而是使用 `on` 为假来替代。这对于任何规划器来说是否效果更好？
+练习6.3 是否可以不使用`clear`来表示问题，其中`clear(x)`意味着`x`上没有任何东西。更改积木世界的定义，使其不使用`clear`，而是使用`on`为假来替代。这对于任何规划器来说是否效果更好？
 
 ### 6.2 前向规划
 
@@ -4695,7 +4798,7 @@ class State(object):
         return str(self.assignment)
 ```
 
-为了定义一个搜索问题（第41页），我们需要定义目标条件、起始节点、相邻节点和（可选的）一个启发式函数。这里 *零* 是默认的启发式函数。
+为了定义一个搜索问题（第41页），我们需要定义目标条件、起始节点、相邻节点和（可选的）一个启发式函数。这里`零`是默认的启发式函数。
 
 ```python
 stripsForwardPlanner.py — (continued)
@@ -4729,77 +4832,121 @@ class Forward_STRIPS(Search_problem):
 
     def start_node(self):
         """returns start node"""
-``````
+```
+
+```python
 def dist(loc1, loc2):
+
     """返回从地点 loc1 到 loc2 的距离
+
     """
+
     if loc1==loc2:
+
         return 0
+
     if {loc1,loc2} in [{'cs','lab'},{'mr','off'}]:
+
         return 2
+
     else:
+
         return 1
 
 def h1(state,goal):
+
     """ 到目标地点的距离，如果存在的话"""
+
     if 'RLoc' in goal:
+
         return dist(state['RLoc'], goal['RLoc'])
+
     else:
+
         return 0
 
 def h2(state,goal):
+
     """ 到咖啡店的距离加上取咖啡和送达咖啡的距离
+
     """
+
     if ('SWC' in goal and goal['SWC']==False
+
         and state['SWC']==True
+
         and state['RHC']==False):
+
         return dist(state['RLoc'],'cs')+3
+
     else:
+
         return 0
 
 def maxh(*heuristics):
+
     """返回一个新的启发式函数，该函数是传入的启发式函数值中的最大值。
+
     heuristics 是必须为启发式函数的参数列表。
+
     """
+
     # return lambda state,goal: max(h(state,goal) for h in heuristics)
+
     def newh(state,goal):
+
         return max(h(state,goal) for h in heuristics)
+
     return newh
 ```
 
 以下展示了使用启发式函数和不使用启发式函数运行该示例的情况。
 
-```
+```python
 ##### 前向规划器 #####
+
 from searchMPP import SearcherMPP
+
 from stripsForwardPlanner import Forward_STRIPS
+
 import stripsProblem
 
 def test_forward_heuristic(thisproblem=stripsProblem.problem1):
+
     print("\n****** 无启发式的前向搜索")
+
     print(SearcherMPP(Forward_STRIPS(thisproblem)).search())
 
     print("\n****** 使用启发式 h1 的前向搜索")
+
     print(SearcherMPP(Forward_STRIPS(thisproblem,h1)).search())
 
     print("\n****** 使用启发式 h2 的前向搜索")
+
     print(SearcherMPP(Forward_STRIPS(thisproblem,h2)).search())
 
     print("\n****** 同时使用启发式 h1 和 h2 的前向搜索")
+
     print(SearcherMPP(Forward_STRIPS(thisproblem,maxh(h1,h2))).search())
 
 if __name__ == "__main__":
+
     test_forward_heuristic()
 ```
 
 以下是一些可供尝试的测试用例。
 
-```
+```python
 # SearcherMPP(Forward_STRIPS(stripsProblem.problem1)).search() #使用 MPP 的 A* 算法
+
 # DF_branch_and_bound(Forward_STRIPS(stripsProblem.problem1),10).search()
+
 #    #分支定界法
+
 # 要找到多个计划：
+
 # s1 = SearcherMPP(Forward_STRIPS(stripsProblem.problem1)) #A* 算法
+
 # s1.search() #找到另一个计划
 ```
 
@@ -4813,38 +4960,49 @@ if __name__ == "__main__":
 
 注意，当前状态是一个完整的描述；每个特征都有一个值。然而，目标状态不必完整；它不需要为每个特征定义值。在检查目标中某个特征的值之前，启发式函数需要定义该特征是否在目标中被定义。
 
-一组可接受启发式函数的最大值也是一个可接受的启发式函数。函数 `maxh` 以多个启发式函数作为参数，并返回一个新的启发式函数，该函数取这些启发式函数值中的最大值。例如，`h1` 和 `h2` 是启发式函数，因此 `maxh(h1,h2)` 也是。`maxh` 可以接受任意数量的参数。
+一组可接受启发式函数的最大值也是一个可接受的启发式函数。函数`maxh`以多个启发式函数作为参数，并返回一个新的启发式函数，该函数取这些启发式函数值中的最大值。例如，`h1`和`h2`是启发式函数，因此`maxh(h1,h2)`也是。`maxh`可以接受任意数量的参数。
 
-练习 6.4： 对于多种不同的初始状态/目标组合，分别测试仅使用启发式函数 `h1`、仅使用 `h2` 以及同时使用两者的前向规划器。解释为什么每一种情况会剪枝搜索空间，或者为什么不会剪枝。
+练习 6.4： 对于多种不同的初始状态/目标组合，分别测试仅使用启发式函数`h1`、仅使用`h2`以及同时使用两者的前向规划器。解释为什么每一种情况会剪枝搜索空间，或者为什么不会剪枝。
 
-练习 6.5： 创建一个比 `maxh(h1,h2)` 更好的启发式函数。在多种不同的问题上测试它。特别地，尝试包含以下成本：
+练习 6.5： 创建一个比`maxh(h1,h2)`更好的启发式函数。在多种不同的问题上测试它。特别地，尝试包含以下成本：
 
--   i) `h3` 与 `h2` 类似，但也考虑了 `Rloc` 在目标中的情况。
--   ii) `h4` 使用到邮件室的距离，加上取邮件和送达邮件的距离（如果机器人需要取送邮件）。
--   iii) `h5` 用于目标是机器人拥有邮件的情况，然后到达目标目的地（如果存在）。
+-   i) `h3`与`h2`类似，但也考虑了`Rloc`在目标中的情况。
+-   ii) `h4`使用到邮件室的距离，加上取邮件和送达邮件的距离（如果机器人需要取送邮件）。
+-   iii) `h5`用于目标是机器人拥有邮件的情况，然后到达目标目的地（如果存在）。
 
 练习 6.6： 为积木世界（blocks world）创建一个可接受的启发式函数。
 
 ## 6.3. 回归规划
 
-> 要运行演示程序，请在 “aipython” 文件夹中，加载 “stripsRegressionPlanner.py”，并复制粘贴该文件底部的注释掉的示例查询。
+> 要运行演示程序，请在 "aipython" 文件夹中，加载 "stripsRegressionPlanner.py"，并复制粘贴该文件底部的注释掉的示例查询。
 
-在回归规划器中，节点是一个需要实现的子目标。一个 `Subgoal` 对象由一个赋值（assignment）组成，赋值是一个变量:值字典。我们使其可哈希，以便多路径剪枝能够工作。哈希值仅在必要时计算（且仅计算一次）。
+在回归规划器中，节点是一个需要实现的子目标。一个`Subgoal`对象由一个赋值（assignment）组成，赋值是一个变量:值字典。我们使其可哈希，以便多路径剪枝能够工作。哈希值仅在必要时计算（且仅计算一次）。
 
 ```python
 from searchProblem import Arc, Search_problem
 
 class Subgoal(object):
+
     def __init__(self,assignment):
+
         self.assignment = assignment
+
         self.hash_value = None
+
     def __hash__(self):
+
         if self.hash_value is None:
+
             self.hash_value = hash(frozenset(self.assignment.items()))
+
         return self.hash_value
+
     def __eq__(self,st):
+
         return self.assignment == st.assignment
+
     def __str__(self):
+
         return str(self.assignment)
 ```
 
@@ -4854,73 +5012,104 @@ class Subgoal(object):
 from stripsForwardPlanner import zero
 
 class Regression_STRIPS(Search_problem):
+
     """一个搜索问题，其中：
+
     * 节点是一个需要实现的目标，由一组命题表示。
+
     * 动力学由动作的 STRIPS 表示指定
+
     """
 
     def __init__(self, planning_problem, heur=zero):
+
         """从规划问题创建一个回归搜索空间。
+
         heur(state,goal) 是一个启发式函数；
+
             是从 state 到 goal 成本的低估，其中
+
             state 和 goals 都是特征:值字典
+
         """
+
         self.prob_domain = planning_problem.prob_domain
+
         self.top_goal = Subgoal(planning_problem.goal)
+
         self.initial_state = planning_problem.initial_state
+
         self.heur = heur
 
     def is_goal(self, subgoal):
+
         """如果子目标在初始状态中为真，则找到了一条路径"""
+
         goal_asst = subgoal.assignment
+
         return all(self.initial_state[g]==goal_asst[g]
+
                    for g in goal_asst)
 
     def start_node(self):
+
         """起始节点是顶层目标"""
+
         return self.top_goal
 
     def neighbors(self,subgoal):
+
         """返回此问题中子目标邻居的弧列表"""
+
         goal_asst = subgoal.assignment
+
         return [ Arc(subgoal, self.weakest_precond(act,goal_asst),
+
                      act.cost, act)
-                 for act in self.prob_domain.actions
-                 if self.possible(act,goal_asst)]
+```
 
-    def possible(self,act,goal_asst):
-        """如果动作 act 有可能实现 goal_asst，则返回 True。
-        该动作实现了效果集中的一个元素，
-        并且该动作没有删除需要实现的任何内容，
-        并且前提条件与需要实现的其它子目标一致
-        """
-        return ( any(goal_asst[prop] == act.effects[prop]
+
+
+```
+for act in self.prob_domain.actions
+    if self.possible(act, goal_asst)
+```
+
+```
+def possible(self, act, goal_asst):
+    """如果动作 act 有可能实现 goal_asst，则返回 True。
+
+    该动作实现了效果集中的一个元素，
+    并且该动作没有删除需要实现的任何内容，
+    并且前提条件与需要实现的其它子目标一致
+    """
+    return (any(goal_asst[prop] == act.effects[prop]
+                for prop in act.effects if prop in goal_asst)
+            and all(goal_asst[prop] == act.effects[prop]
                     for prop in act.effects if prop in goal_asst)
-               and all(goal_asst[prop] == act.effects[prop]
-                       for prop in act.effects if prop in goal_asst)
-               and all(goal_asst[prop]== act.preconds[prop]
-                       for prop in act.preconds if prop not in act.effects
-                       and prop in goal_asst)
-               )
-
-    def weakest_precond(self,act,goal_asst):
-        """返回必须为真以使 goal_asst 在动作 act 执行后成立的子目标。
-        应该是：act.preconds | (goal_asst - act.effects)
-        """
-        new_asst = act.preconds.copy()
-        for g in goal_asst:
-            if g not in act.effects:
-                new_asst[g] = goal_asst[g]
-        return Subgoal(new_asst)
-
-    def heuristic(self,subgoal):
-        """在回归规划器中，节点是一个子目标。
+            and all(goal_asst[prop] == act.preconds[prop]
+                    for prop in act.preconds if prop not in act.effects
+                    and prop in goal_asst))
 ```
 
-该启发式是对从初始状态到子目标所需成本的（下）估计。
+```
+def weakest_precond(self, act, goal_asst):
+    """返回必须为真以使 goal_asst 在动作 act 执行后成立的子目标。
+
+    应该是：act.preconds | (goal_asst - act.effects)
+    """
+    new_asst = act.preconds.copy()
+    for g in goal_asst:
+        if g not in act.effects:
+            new_asst[g] = goal_asst[g]
+    return Subgoal(new_asst)
+```
 
 ```
-return self.heur(self.initial_state, subgoal.assignment)
+def heuristic(self, subgoal):
+    """在回归规划器中，节点是一个子目标。
+    """
+    return self.heur(self.initial_state, subgoal.assignment)
 ```
 
 ```
@@ -4933,9 +5122,9 @@ import stripsProblem
 DF_branch_and_bound(Regression_STRIPS(stripsProblem.problem1),10).search() #B&B
 ```
 
-**练习 6.7** 多重路径剪枝可以用于剪枝不止当前节点。具体来说，如果当前节点包含的条件比一个先前访问过的节点更多，那么它可以被剪枝。例如，如果已经访问过 $\{a : True, b : False\}$，那么任何是其超集的节点，例如 $\{a : True, b : False, d : True\}$，就不需要再扩展。如果更简单的子目标无法导致解决方案，那么更复杂的子目标也无法导致。实现这个更严格的剪枝。（提示：这可能需要对搜索器进行修改。）
+**练习 6.7** 多重路径剪枝可以用于剪枝不止当前节点。具体来说，如果当前节点包含的条件比一个先前访问过的节点更多，那么它可以被剪枝。例如，如果已经访问过 `{a : True, b : False}`，那么任何是其超集的节点，例如 `{a : True, b : False, d : True}`，就不需要再扩展。如果更简单的子目标无法导致解决方案，那么更复杂的子目标也无法导致。实现这个更严格的剪枝。（提示：这可能需要对搜索器进行修改。）
 
-**练习 6.8** 根据对领域的了解，某些变量赋值可能是永远无法实现的。例如，当有邮件等待时，机器人不可能正拿着邮件（假设它最初没有拿邮件）。如果没有任何可能的（可达的）状态能包含某个（部分）变量的赋值，那么该赋值就是不兼容的。例如，$\{'MW' : True, 'RHM' : True\}$ 就是一个不兼容的赋值。这些信息对规划器来说可能很有用；试图同时实现这些不兼容的赋值是没有意义的。定义一个 *STRIPS_domain* 的子类，使其能接受一个不兼容赋值列表。修改回归规划器代码以使用这样一个不兼容赋值列表。给出一个搜索空间因此变小的例子。
+**练习 6.8** 根据对领域的了解，某些变量赋值可能是永远无法实现的。例如，当有邮件等待时，机器人不可能正拿着邮件（假设它最初没有拿邮件）。如果没有任何可能的（可达的）状态能包含某个（部分）变量的赋值，那么该赋值就是不兼容的。例如，`{'MW' : True, 'RHM' : True}` 就是一个不兼容的赋值。这些信息对规划器来说可能很有用；试图同时实现这些不兼容的赋值是没有意义的。定义一个 `STRIPS_domain` 的子类，使其能接受一个不兼容赋值列表。修改回归规划器代码以使用这样一个不兼容赋值列表。给出一个搜索空间因此变小的例子。
 
 **练习 6.9** 在完成上一个练习后，为积木世界设计不兼容赋值。（这应该会带来显著的搜索改进。）
 
@@ -4952,7 +5141,6 @@ from stripsRegressionPlanner import Regression_STRIPS
 def test_regression_heuristic(thisproblem=stripsProblem.problem1):
     print("\n***** REGRESSION NO HEURISTIC")
     print(SearcherMPP(Regression_STRIPS(thisproblem)).search())
-
     print("\n***** REGRESSION WITH HEURISTICs h1 and h2")
     print(SearcherMPP(Regression_STRIPS(thisproblem,maxh(h1,h2))).search())
 
@@ -4960,19 +5148,20 @@ if __name__ == "__main__":
     test_regression_heuristic()
 ```
 
-**练习 6.10** 尝试分别使用仅 *h1* 和仅 *h2*（定义在 6.2.1 节）的启发式函数的回归规划器。解释每个启发式如何剪枝搜索空间或不剪枝。
+**练习 6.10** 尝试分别使用仅 `h1` 和仅 `h2`（定义在 6.2.1 节）的启发式函数的回归规划器。解释每个启发式如何剪枝搜索空间或不剪枝。
 
-**练习 6.11** 创建一个比 6.2.1 节定义的 *heuristic_fun* 更好的启发式函数。
+**练习 6.11** 创建一个比 6.2.1 节定义的 `heuristic_fun` 更好的启发式函数。
 
 ### 6.4 将规划作为约束满足问题（CSP）解决
 
-> 要运行该演示，在文件夹 "aipython" 中，加载 "stripsCSPPlanner.py"，然后将文件底部注释掉的示例查询复制粘贴。这假设你使用 Python 3。
+> 要运行该演示，在文件夹 `aipython` 中，加载 `stripsCSPPlanner.py`，然后将文件底部注释掉的示例查询复制粘贴。这假设你使用 Python 3。
 
 这里我们实现 CSP 规划器，假设每一步只有一个动作。这会创建一个 CSP，可以使用任何 CSP 算法来求解（例如，随机局部搜索或带域分割的弧一致性）。
 这假设与之前相同的动作表示；我们不考虑分解的动作（动作特征），也不实现状态约束。
 
 ```
 ____________________stripsCSPPlanner.py — CSP planner where actions are represented using STRIPS ____________________
+
 from cspProblem import Variable, CSP, Constraint
 
 class CSP_from_STRIPS(CSP):
@@ -4981,14 +5170,15 @@ class CSP_from_STRIPS(CSP):
         action and time
     * the dynamics are specified by the STRIPS representation of actions
     """
-
     def __init__(self, planning_problem, number_stages=2):
         prob_domain = planning_problem.prob_domain
         initial_state = planning_problem.initial_state
         goal = planning_problem.goal
+
         # self.action_vars[t] is the action variable for time t
         self.action_vars = [Variable(f"Action{t}", prob_domain.actions)
                             for t in range(number_stages)]
+
         # feat_time_var[f][t] is the variable for feature f at time t
         feat_time_var = {feat: [Variable(f"{feat}_{t}",dom)
                                 for t in range(number_stages+1)]
@@ -5020,6 +5210,7 @@ class CSP_from_STRIPS(CSP):
                         for act in prob_domain.actions
                         for feat,val in act.effects.items()
                         for t in range(number_stages)]
+
         # frame constraints:
         constraints += [Constraint((feat_time_var[feat][t],
                                     self.action_vars[t],
@@ -5029,6 +5220,7 @@ class CSP_from_STRIPS(CSP):
                                                   if feat in act.effects}))
                         for feat in prob_domain.feature_domain_dict
                         for t in range(number_stages) ]
+
         variables = set(self.action_vars) | {feat_time_var[feat][t]
                                              for feat in
                                              prob_domain.feature_domain_dict
@@ -5041,12 +5233,13 @@ class CSP_from_STRIPS(CSP):
 
 以下方法返回可以应用于特定环境的函数。
 
-例如，is_(3) 返回一个函数，当将其应用于 3 时返回 True，当应用于任何其他值时返回 False。因此 *is\_(3)(3)* 返回 *True*，而 *is\_(3)(7)* 返回 *False*。
-注意下划线（"_"）是函数名的一部分；这里我们使用一个约定，即它是一个返回函数的函数。这里用两种不同风格定义了 *is\_* 和 *if\_*；返回由 *lambda* 定义的函数等同于返回内嵌函数，只不过内嵌函数有一个名字。内嵌函数也可以有文档字符串。
+例如，`is_(3)` 返回一个函数，当将其应用于 3 时返回 `True`，当应用于任何其他值时返回 `False`。因此 `is_(3)(3)` 返回 `True`，而 `is_(3)(7)` 返回 `False`。
+注意下划线（`_`）是函数名的一部分；这里我们使用一个约定，即它是一个返回函数的函数。这里用两种不同风格定义了 `is_` 和 `if_`；返回由 `lambda` 定义的函数等同于返回内嵌函数，只不过内嵌函数有一个名字。内嵌函数也可以有文档字符串。
 
 ```
 python
 # stripsCSPlanner.py — (continued)
+
 def is_(val):
     """returns a function that is true when it is it applied to val."""
     #return lambda x: x == val
@@ -5072,17 +5265,23 @@ def eq_if_not_in_(actset):
     return eq_if_not_fun
 ```
 
-综合起来，该函数返回一个动作列表，该列表在给定规划水平（horizon）下为问题 *prob* 提供了一个解决方案。如果你想要的不仅仅是返回动作列表，你可能希望它返回完整的解决方案。或者甚至枚举所有解决方案（通过使用 *Search\_with\_AC\_from\_CSP*）。
+综合起来，该函数返回一个动作列表，该列表在给定规划水平（horizon）下为问题 `prob` 提供了一个解决方案。如果你想要的不仅仅是返回动作列表，你可能希望它返回完整的解决方案。或者甚至枚举所有解决方案（通过使用 `Search_with_AC_from_CSP`）。
 
 ```
 python
 # stripsCSPlanner.py — (continued)
+
 def con_plan(prob,horizon):
     """finds a plan for problem prob given horizon."""
-    csp = CSP_from_STRIPS(prob, horizon)
-    sol = Con_solver(csp).solve_one()
-    return csp.extract_plan(sol) if sol else sol
 ```
+
+
+
+`csp = CSP_from_STRIPS(prob, horizon)`
+
+`sol = Con_solver(csp).solve_one()`
+
+`return csp.extract_plan(sol) if sol else sol`
 
 ```python
 from searchGeneric import Searcher
@@ -5094,6 +5293,7 @@ import stripsProblem
 # con_plan(stripsProblem.problem0,1) # 应该会成功吗？
 # con_plan(stripsProblem.problem0,2) # 应该会成功吗？
 # con_plan(stripsProblem.problem0,3) # 应该会成功吗？
+
 # 要使用搜索来列举所有解
 #searcher0a = 
     Searcher(Search_with_AC_from_CSP(CSP_from_STRIPS(stripsProblem.problem0, 
@@ -5103,6 +5303,7 @@ import stripsProblem
 ## 问题 1
 # con_plan(stripsProblem.problem1,5) # 应该会成功吗？
 # con_plan(stripsProblem.problem1,4) # 应该会成功吗？
+
 ## 要使用搜索来列举所有解：
 #searcher15a = 
     Searcher(Search_with_AC_from_CSP(CSP_from_STRIPS(stripsProblem.problem1, 
@@ -5128,10 +5329,11 @@ problem4 = Planning_problem(stripsProblem.delivery_domain, {'SWC':True},
 #se0 = SLSearcher(cspplanning15); print(se0.search(100000,0.5))
 #p = Runtime_distribution(cspplanning15)
 #p.plot_runs(1000,1000,0.7) # 警告：这将花费几分钟时间
+```
 
 ### 6.5 偏序规划
 
-> 要运行此演示，请在 “aipython” 文件夹中加载 “stripsPOP.py”，然后将该文件底部注释掉的示例查询复制并粘贴执行。
+> 要运行此演示，请在 "aipython" 文件夹中加载 "stripsPOP.py"，然后将该文件底部注释掉的示例查询复制并粘贴执行。
 
 偏序规划器维护动作实例的偏序关系。一个动作实例由一个名称和一个索引组成。我们需要动作实例，因为同一个动作可以在不同时间被多次执行。
 
@@ -5157,9 +5359,9 @@ __repr__ = __str__ # __repr__ 函数与 __str__ 函数相同
 偏序规划器中的节点（即搜索空间的抽象）包含以下部分：
 
 - *动作*：一组动作实例。
-- *约束*：一组 (a1, a2) 对，其中 a1 和 a2 是动作实例，表示在偏序关系中 a1 必须在 a2 之前执行。这种约束可以通过多种方式表示。这里我们用一组处于 *before* 关系的传递闭包中的对来表示。这使我们能快速判断某个 *before* 关系是否与当前约束集一致。
-- *议程*：一组 (s, a) 对，其中 s 是一个 (变量, 值) 对，a 是一个动作实例。这意味着在动作 a 执行之前，变量 var 必须取值 val。
-- *因果链接*：一组 (a0, g, a1) 三元组，其中 a1 和 a2 是动作实例，g 是一个 (变量, 值) 对。当动作 a0 为动作 a1 实现了目标 g 时，此链接成立。
+- *约束*：一组 `(a1, a2)` 对，其中 `a1` 和 `a2` 是动作实例，表示在偏序关系中 `a1` 必须在 `a2` 之前执行。这种约束可以通过多种方式表示。这里我们用一组处于 *before* 关系的传递闭包中的对来表示。这使我们能快速判断某个 *before* 关系是否与当前约束集一致。
+- *议程*：一组 `(s, a)` 对，其中 `s` 是一个 `(变量, 值)` 对，`a` 是一个动作实例。这意味着在动作 `a` 执行之前，变量 `var` 必须取值 `val`。
+- *因果链接*：一组 `(a0, g, a1)` 三元组，其中 `a1` 和 `a2` 是动作实例，`g` 是一个 `(变量, 值)` 对。当动作 `a0` 为动作 `a1` 实现了目标 `g` 时，此链接成立。
 
 ```python
 class POP_node(object):
@@ -5272,7 +5474,7 @@ def neighbors(self, node):
                         cost=1)
 ```
 
-给定一个因果链接 (a0, subgoal, a1)，下面的方法保护该因果链接免受 `actions` 集合中每个动作的影响。每当一个动作删除 `subgoal` 时，该动作必须被安排在 `a0` 之前或 `a1` 之后。此方法枚举出保护因果链接不受所有动作影响所产生的所有约束。
+给定一个因果链接 `(a0, subgoal, a1)`，下面的方法保护该因果链接免受 `actions` 集合中每个动作的影响。每当一个动作删除 `subgoal` 时，该动作必须被安排在 `a0` 之前或 `a1` 之后。此方法枚举出保护因果链接不受所有动作影响所产生的所有约束。
 
 ```python
 def protect_cl_for_actions(self, actions, constrs, clink):
@@ -5302,32 +5504,134 @@ def protect_cl_for_actions(self, actions, constrs, clink):
         yield constrs
 ```
 
-给定一个动作 `act`，下面的方法保护 `clinks` 中所有因果链接免受 `act` 的影响。每当 `act` 从某个因果链接 (a0, subgoal, a1) 中删除子目标 `subgoal` 时，该动作需要被安排在 `a0` 之前或 `a1` 之后。
+给定一个动作 `act`，下面的方法保护 `clinks` 中所有因果链接免受 `act` 的影响。每当 `act` 从某个因果链接 `(a0, subgoal, a1)` 中删除子目标 `subgoal` 时，该动作需要被安排在 `a0` 之前或 `a1` 之后。
 
 # 6. 确定性规划
 
 动作 `act` 需要位于 `a0` 之前或 `a1` 之后。此方法枚举了所有因保护来自 `act` 的因果链接而产生的约束。
 
+
+
+# 监督式机器学习
+
+本章是关于机器学习的第一章。它涵盖以下主题：
+
+- 数据：如何加载数据，训练集和测试集
+- 特征：许多特征直接来自数据。有时构建特征很有用，例如，`$height > 1.9m$` 可能是从实数值特征 `$height$` 构建的布尔特征。下一章是关于神经网络以及如何学习特征；在本章中，我们显式地构建它们，这通常被称为**特征工程**。
+- 无输入特征的学习：这是许多方法的基础情况。如果我们没有输入特征，我们应该预测什么？这为许多算法（例如，决策树算法）提供了基础情况，以及更复杂算法需要超越的基线。它还提供了测试各种预测器的方法。
+- 决策树学习：经典且最简单的学习算法之一，是许多其他算法的基础。
+- 交叉验证和参数调优：防止过拟合的方法。
+- 线性回归和分类：其他经典且简单的技术，通常效果良好（特别是与特征学习或工程相结合时）。
+- 提升：结合更简单的学习方法以构建更好的学习器。
+
+经典数据集的一个很好的来源是 UCI 机器学习库 [Lichman, 2013] [Dua and Graff, 2017]。SPECT、IRIS 和 car 数据集（`carbool` 是 `car` 数据集的布尔版本）来自该库。
+
+| 数据集 | 示例数 | 列数 | 输入类型 | 目标类型 |
+|---|---|---|---|---|
+| SPECT | 267 | 23 | 布尔型 | 布尔型 |
+| IRIS | 150 | 5 | 数值型 | 分类型 |
+| carbool | 1728 | 7 | 分类型/数值型 | 数值型 |
+| holiday | 32 | 6 | 布尔型 | 布尔型 |
+| mail_reading | 28 | 5 | 布尔型 | 布尔型 |
+| tv_likes | 12 | 5 | 布尔型 | 布尔型 |
+| simp_regr | 7 | 2 | 数值型 | 数值型 |
+
+图 7.1：此处使用的一些数据集。
+
+## 7.1 数据和预测的表示
+
+代码使用以下定义和约定：
+
+- **数据集**是示例的枚举。
+- **示例**是值的列表（或元组）。值可以是数字或字符串。
+- **特征**是从示例到特征值域的函数。每个特征 `f` 还具有以下属性：
+  - `f.ftype`，`f` 的类型，可以是："boolean"、"categorical"、"numeric" 之一
+  - `f.frange`，在数据集中看到的 `f` 的值集，表示为列表。如果未明确给出，则从 `frange` 推断 `ftype`。
+  - `f.__doc__`，文档字符串，`f` 的字符串描述（用于打印）。
+  - 因此，例如，**布尔特征**是从示例到 `{False, True}` 的函数。所以，如果 `f` 是布尔特征，`f.frange == [False, True]`，并且如果 `e` 是示例，`f(e)` 要么是 `True` 要么是 `False`。
+
 ```python
-141 def protect_all_cls(self, clinks, act, constrs):
-142     """yields constraints that protect all causal links from act"""
-143     if clinks:
-144         (a0,cond,a1) = clinks[0] # select a causal link
-145         rem_clinks = clinks[1:] # remaining causal links
-146         if act != a0 and act != a1 and self.deletes(act,cond):
-147             if self.possible((act,a0),constrs):
-148                 new_const = self.add_constraint((act,a0),constrs)
-149                 for e in self.protect_all_cls(rem_clinks,act,new_const):
-150                     yield e
-151             if self.possible((a1,act),constrs):
-152                 new_const = self.add_constraint((a1,act),constrs)
-153                 for e in self.protect_all_cls(rem_clinks,act,new_const):
-154                     yield e
-155         else:
-156             for e in self.protect_all_cls(rem_clinks,act,constrs):
-157                 yield e
-158     else:
-159         yield constrs
+# learnProblem.py -- A Learning Problem
+import math, random, statistics
+import csv
+from display import Displayable
+from utilities import argmax
+
+boolean = [False, True]
+```
+
+创建数据集时，我们将数据划分为训练集（`train`）和测试集（`test`）。目标特征是我们要预测的特征。数据集 `ds` 具有以下属性：
+
+- `ds.train` 训练示例的列表
+- `ds.test` 测试示例的列表
+- `ds.target_index` 目标的索引
+- `ds.target` 对应于目标的特征（如上所述的函数）
+- `ds.input_features` 输入特征的列表
+
+```python
+18 class Data_set(Displayable):
+19     """ A dataset consists of a list of training data and a list of test
+20     data.
+21     """
+22     def __init__(self, train, test=None, prob_test=0.20, target_index=0,
+23                 header=None, target_type= None, seed=None): #12345):
+24         """A dataset for learning.
+25         train is a list of tuples representing the training examples
+26         test is the list of tuples representing the test examples
+27         if test is None, a test set is created by selecting each
+28             example with probability prob_test
+29         target_index is the index of the target.
+30             If negative, it counts from right.
+31             If target_index is larger than the number of properties,
+32             there is no target (for unsupervised learning)
+33         header is a list of names for the features
+34         target_type is either None for automatic detection of target type
+35             or one of "numeric", "boolean", "categorical"
+36         seed is for random number; None gives a different test set each time
+37         """
+38         if seed: # given seed makes partition consistent from run-to-run
+39             random.seed(seed)
+40         if test is None:
+41             train,test = partition_data(train, prob_test)
+42         self.train = train
+43         self.test = test
+44         self.display(1,"Training set has",len(train),"examples. Number of
+45             columns: ",{len(e) for e in train})
+46         self.display(1,"Test set has",len(test),"examples. Number of
+47             columns: ",{len(e) for e in test})
+48         self.prob_test = prob_test
+49         self.num_properties = len(self.train[0])
+50         if target_index < 0: #allows for -1, -2, etc.
+51             self.target_index = self.num_properties + target_index
+52         else:
+53             self.target_index = target_index
+54         self.header = header
+55         self.domains = [set() for i in range(self.num_properties)]
+56         for example in self.train:
+57             for ind,val in enumerate(example):
+```
+
+```python
+def conditions(self, max_num_cuts=8, categorical_only = False):
+    """从输入特征中返回一组布尔条件。
+    max_num_cuts 是数值特征的最大分割数。
+    categorical_only 为真时，仅对分类特征进行二值化。
+    """
+    if (max_num_cuts, categorical_only) in self.conditions_cache:
+        return self.conditions_cache[(max_num_cuts, categorical_only)]
+    conds = []
+    for ind,frange in enumerate(self.domains):
+        if ind != self.target_index and len(frange)>1:
+            if len(frange) == 2:
+                # 两个值，特征等于其中之一。
+                true_val = list(frange)[1] # 选择一个作为真值
+                def feat(e, i=ind, tv=true_val):
+                    return e[i]==tv
+                if self.header:
+                    feat.__doc__ = f"{self.header[ind]}=={true_val}"
+                else:
+                    feat.__doc__ = f"e[{ind}]=={true_val}"
+                feat.frange = boolean
 ```
 
 以下方法检查一个动作（或动作实例）是否实现或删除了某个子目标。
@@ -5404,170 +5708,83 @@ searcher2a = SearcherMPP(rplanning2)
 # a = searcher2a.search()
 ```
 
-# 监督式机器学习
-
-本章是关于机器学习的第一章。它涵盖以下主题：
-
-- 数据：如何加载数据，训练集和测试集
-- 特征：许多特征直接来自数据。有时构建特征很有用，例如，$height > 1.9m$ 可能是从实数值特征 $height$ 构建的布尔特征。下一章是关于神经网络以及如何学习特征；在本章中，我们显式地构建它们，这通常被称为**特征工程**。
-- 无输入特征的学习：这是许多方法的基础情况。如果我们没有输入特征，我们应该预测什么？这为许多算法（例如，决策树算法）提供了基础情况，以及更复杂算法需要超越的基线。它还提供了测试各种预测器的方法。
-- 决策树学习：经典且最简单的学习算法之一，是许多其他算法的基础。
-- 交叉验证和参数调优：防止过拟合的方法。
-- 线性回归和分类：其他经典且简单的技术，通常效果良好（特别是与特征学习或工程相结合时）。
-- 提升：结合更简单的学习方法以构建更好的学习器。
-
-经典数据集的一个很好的来源是 UCI 机器学习库 [Lichman, 2013] [Dua and Graff, 2017]。SPECT、IRIS 和 car 数据集（carbool 是 car 数据集的布尔版本）来自该库。
-
-| 数据集 | 示例数 | 列数 | 输入类型 | 目标类型 |
-|---|---|---|---|---|
-| SPECT | 267 | 23 | 布尔型 | 布尔型 |
-| IRIS | 150 | 5 | 数值型 | 分类型 |
-| carbool | 1728 | 7 | 分类型/数值型 | 数值型 |
-| holiday | 32 | 6 | 布尔型 | 布尔型 |
-| mail_reading | 28 | 5 | 布尔型 | 布尔型 |
-| tv_likes | 12 | 5 | 布尔型 | 布尔型 |
-| simp_regr | 7 | 2 | 数值型 | 数值型 |
-
-图 7.1：此处使用的一些数据集。
-
-### 7.1 数据和预测的表示
-
-代码使用以下定义和约定：
-
-- **数据集**是示例的枚举。
-- **示例**是值的列表（或元组）。值可以是数字或字符串。
-- **特征**是从示例到特征值域的函数。每个特征 `f` 还具有以下属性：
-    - `f.ftype`，`f` 的类型，可以是："boolean"、"categorical"、"numeric" 之一
-    - `f.frange`，在数据集中看到的 `f` 的值集，表示为列表。如果未明确给出，则从 `frange` 推断 `ftype`。
-    - `f.__doc__`，文档字符串，`f` 的字符串描述（用于打印）。
-    - 因此，例如，**布尔特征**是从示例到 `{False, True}` 的函数。所以，如果 `f` 是布尔特征，`f.frange == [False, True]`，并且如果 `e` 是示例，`f(e)` 要么是 `True` 要么是 `False`。
-
 ```python
-# learnProblem.py -- A Learning Problem
-import math, random, statistics
-import csv
-from display import Displayable
-from utilities import argmax
-
-boolean = [False, True]
+141 def protect_all_cls(self, clinks, act, constrs):
+142     """yields constraints that protect all causal links from act"""
+143     if clinks:
+144         (a0,cond,a1) = clinks[0] # select a causal link
+145         rem_clinks = clinks[1:] # remaining causal links
+146         if act != a0 and act != a1 and self.deletes(act,cond):
+147             if self.possible((act,a0),constrs):
+148                 new_const = self.add_constraint((act,a0),constrs)
+149                 for e in self.protect_all_cls(rem_clinks,act,new_const):
+150                     yield e
+151             if self.possible((a1,act),constrs):
+152                 new_const = self.add_constraint((a1,act),constrs)
+153                 for e in self.protect_all_cls(rem_clinks,act,new_const):
+154                     yield e
+155         else:
+156             for e in self.protect_all_cls(rem_clinks,act,constrs):
+157                 yield e
+158     else:
+159         yield constrs
 ```
 
-创建数据集时，我们将数据划分为训练集（`train`）和测试集（`test`）。目标特征是我们要预测的特征。数据集 `ds` 具有以下属性：
 
-- `ds.train` 训练示例的列表
-- `ds.test` 测试示例的列表
-- `ds.target_index` 目标的索引
-- `ds.target` 对应于目标的特征（如上所述的函数）
-- `ds.input_features` 输入特征的列表
+
+`feat.ftype = "boolean"`
+
+`conds.append(feat)`
 
 ```python
-18 class Data_set(Displayable):
-19     """ A dataset consists of a list of training data and a list of test
-20     data.
-21     """
-22     def __init__(self, train, test=None, prob_test=0.20, target_index=0,
-23                 header=None, target_type= None, seed=None): #12345):
-24         """A dataset for learning.
-25         train is a list of tuples representing the training examples
-26         test is the list of tuples representing the test examples
-27         if test is None, a test set is created by selecting each
-28             example with probability prob_test
-29         target_index is the index of the target.
-30             If negative, it counts from right.
-31             If target_index is larger than the number of properties,
-32             there is no target (for unsupervised learning)
-33         header is a list of names for the features
-34         target_type is either None for automatic detection of target type
-35             or one of "numeric", "boolean", "categorical"
-36         seed is for random number; None gives a different test set each time
-37         """
-38         if seed: # given seed makes partition consistent from run-to-run
-39             random.seed(seed)
-40         if test is None:
-41             train,test = partition_data(train, prob_test)
-42         self.train = train
-43         self.test = test
-44         self.display(1,"Training set has",len(train),"examples. Number of
-45             columns: ",{len(e) for e in train})
-46         self.display(1,"Test set has",len(test),"examples. Number of
-47             columns: ",{len(e) for e in test})
-48         self.prob_test = prob_test
-49         self.num_properties = len(self.train[0])
-50         if target_index < 0: #allows for -1, -2, etc.
-51             self.target_index = self.num_properties + target_index
-52         else:
-53             self.target_index = target_index
-54         self.header = header
-55         self.domains = [set() for i in range(self.num_properties)]
-56         for example in self.train:
-57             for ind,val in enumerate(example):
-```
-
-def conditions(self, max_num_cuts=8, categorical_only = False):
-    """从输入特征中返回一组布尔条件。
-    max_num_cuts 是数值特征的最大分割数。
-    categorical_only 为真时，仅对分类特征进行二值化。
-    """
-    if (max_num_cuts, categorical_only) in self.conditions_cache:
-        return self.conditions_cache[(max_num_cuts, categorical_only)]
-    conds = []
-    for ind,frange in enumerate(self.domains):
-        if ind != self.target_index and len(frange)>1:
-            if len(frange) == 2:
-                # 两个值，特征等于其中之一。
-                true_val = list(frange)[1] # 选择一个作为真值
-                def feat(e, i=ind, tv=true_val):
-                    return e[i]==tv
-                if self.header:
-                    feat.__doc__ = f"{self.header[ind]}=={true_val}"
-                else:
-                    feat.__doc__ = f"e[{ind}]=={true_val}"
-                feat.frange = boolean
-                feat.ftype = "boolean"
-                conds.append(feat)
-            elif all(isinstance(val,(int,float)) for val in frange):
-                if categorical_only: # 数值型，不进行分割
-                    def feat(e, i=ind):
-                        return e[i]
-                    feat.__doc__ = f"e[{ind}]"
-                    conds.append(feat)
-                else:
-                    # 全部为数值型，创建数据分割点
-                    sorted_frange = sorted(frange)
-                    num_cuts = min(max_num_cuts,len(frange))
-                    cut_positions = [len(frange)*i//num_cuts for i in
-                                      range(1,num_cuts)]
-                    for cut in cut_positions:
-                        cutat = sorted_frange[cut]
-                        def feat(e, ind_=ind, cutat=cutat):
-                            return e[ind_] < cutat
-                        if self.header:
-                            feat.__doc__ = self.header[ind]+"<"+str(cutat)
-                        else:
-                            feat.__doc__ = "e["+str(ind)+"]<"+str(cutat)
-                        feat.frange = boolean
-                        feat.ftype = "boolean"
-                        conds.append(feat)
+elif all(isinstance(val,(int,float)) for val in frange):
+    if categorical_only: # 数值型，不进行分割
+        def feat(e, i=ind):
+            return e[i]
+        feat.__doc__ = f"e[{ind}]"
+        conds.append(feat)
+    else:
+        # 全部为数值型，创建数据分割点
+        sorted_frange = sorted(frange)
+        num_cuts = min(max_num_cuts,len(frange))
+        cut_positions = [len(frange)*i//num_cuts for i in
+                          range(1,num_cuts)]
+        for cut in cut_positions:
+            cutat = sorted_frange[cut]
+            def feat(e, ind_=ind, cutat=cutat):
+                return e[ind_] < cutat
+            if self.header:
+                feat.__doc__ = self.header[ind]+"<"+str(cutat)
             else:
-                # 为每个值创建一个指示函数
-                for val in frange:
-                    def feat(e, ind_=ind, val_=val):
-                        return e[ind_] == val_
-                    if self.header:
-                        feat.__doc__ = self.header[ind]+"=="+str(val)
-                    else:
-                        feat.__doc__ = "e["+str(ind)+"]=="+str(val)
-                    feat.frange = boolean
-                    feat.ftype = "boolean"
-                    conds.append(feat)
-    self.conditions_cache[(max_num_cuts, categorical_only)] = conds
-    return conds
+                feat.__doc__ = "e["+str(ind)+"]<"+str(cutat)
+            feat.frange = boolean
+            feat.ftype = "boolean"
+            conds.append(feat)
+    else:
+        # 为每个值创建一个指示函数
+        for val in frange:
+            def feat(e, ind_=ind, val_=val):
+                return e[ind_] == val_
+            if self.header:
+                feat.__doc__ = self.header[ind]+"=="+str(val)
+            else:
+                feat.__doc__ = "e["+str(ind)+"]=="+str(val)
+            feat.frange = boolean
+            feat.ftype = "boolean"
+            conds.append(feat)
+```
 
-**练习 7.1** 修改代码，使其使用 $e[ind] \le cut$ 而不是 $e[ind] < cut$ 进行分割。检查边界情况，例如3个元素使用2个分割点。作为测试用例，确保当范围是从100到129的30个整数，并且需要2个分割点时，生成的布尔特征应为 $e[ind] \leq 109$ 和 $e[ind] \leq 119$，以确保每个生成的域大小相等。
+`self.conditions_cache[(max_num_cuts, categorical_only)] = conds`
+
+`return conds`
+
+**练习 7.1** 修改代码，使其使用 `$e[ind] \le cut$` 而不是 `$e[ind] < cut$` 进行分割。检查边界情况，例如3个元素使用2个分割点。作为测试用例，确保当范围是从100到129的30个整数，并且需要2个分割点时，生成的布尔特征应为 `$e[ind] \leq 109$` 和 `$e[ind] \leq 119$`，以确保每个生成的域大小相等。
 
 **练习 7.2** 这是基于特征是否小于训练集中的某个值进行分割。Sam建议在训练集的值之间进行分割可能更好，并建议使用
 
-$$cutat = (sorted\_frange[cut] + sorted\_frange[cut - 1])/2$$
+```math
+cutat = (sorted\_frange[cut] + sorted\_frange[cut - 1])/2
+```
 
 为什么Sam会这样建议？这样效果会更好吗？（在几个数据集上尝试一下）。
 
@@ -5577,7 +5794,7 @@ $$cutat = (sorted\_frange[cut] + sorted\_frange[cut - 1])/2$$
 
 **损失函数**接收一个预测值和一个实际值，并返回一个非负实数；值越小越好。数据集的**误差**通常是平均损失，有时是损失之和。报告结果时通常使用平均值。如果是求和，会明确说明。
 
-函数 $evaluate\_dataset$ 返回每个样本的平均误差，其中每个样本的误差取决于评估标准。这里我们考虑三种评估标准：平方误差（实际值与预测值之差的平方的平均值）、绝对误差（实际值与预测值之差的绝对值的平均值）和对数损失（负对数似然的平均值，可以解释为使用基于预测（视为概率）的代码描述一个样本所需的比特数）。
+函数 `evaluate_dataset` 返回每个样本的平均误差，其中每个样本的误差取决于评估标准。这里我们考虑三种评估标准：平方误差（实际值与预测值之差的平方的平均值）、绝对误差（实际值与预测值之差的绝对值的平均值）和对数损失（负对数似然的平均值，可以解释为使用基于预测（视为概率）的代码描述一个样本所需的比特数）。
 
 ```python
 def evaluate_dataset(self, data, predictor, error_measure):
@@ -5597,10 +5814,12 @@ def evaluate_dataset(self, data, predictor, error_measure):
         return math.nan # 非数字
 ```
 
-定义了以下评估标准。这是使用 Evaluate 类定义的，但不会创建实例。直接使用 Evaluate.squared_loss 等即可。
+定义了以下评估标准。这是使用 `Evaluate` 类定义的，但不会创建实例。直接使用 `Evaluate.squared_loss` 等即可。
 
-（请保持 __doc__ 字符串长度一致，因为它们在表格中使用。）
-预测值可以是一个实数值，或一个 {值 : 概率} 的字典，或一个列表。
+（请保持 `__doc__` 字符串长度一致，因为它们在表格中使用。）
+
+预测值可以是一个实数值，或一个 `{值 : 概率}` 的字典，或一个列表。
+
 实际值可以是一个实数，或预测值的一个键。
 
 ```python
@@ -5649,9 +5868,9 @@ all_criteria = [accuracy, absolute_loss, squared_loss, log_loss]
 
 ## 7.1.3 创建测试集和训练集
 
-以下方法将数据划分为训练集和测试集。请注意，这并不能保证测试集恰好包含数据中等于 *prob_test* 的比例。
+以下方法将数据划分为训练集和测试集。请注意，这并不能保证测试集恰好包含数据中等于 `prob_test` 的比例。
 
-> [另一种方法是使用 *random.sample()*，它可以保证测试集恰好包含特定比例的数据。但这需要知道数据集中有多少元素，而我们可能不知道，因为 *data* 可能只是一个数据生成器（例如，从文件中读取数据时）。]
+> [另一种方法是使用 `random.sample()`，它可以保证测试集恰好包含特定比例的数据。但这需要知道数据集中有多少元素，而我们可能不知道，因为 `data` 可能只是一个数据生成器（例如，从文件中读取数据时）。]
 
 ```python
 def partition_data(data, prob_test=0.30):
@@ -5672,9 +5891,11 @@ def partition_data(data, prob_test=0.30):
 
 数据集通常从文件加载。这里的默认方式是从 CSV（逗号分隔值）文件加载，尽管分隔符可以更改。这假定所有包含分隔符的行都是有效数据（因此我们只包含那些包含多个元素的数据项）。这允许存在不包含分隔符的空行和注释行。然而，这意味着此方法不适用于只有一个特征的情况。
 
-注意，*data_all* 和 *data_tuples* 是生成器。*data_all* 是一个字符串列表的列表生成器。此版本假定 CSV 文件是简单的。允许带引号参数的标准 *csv* 包可以通过取消 *data_all* 注释行并注释掉下一行来使用。*data_tuples* 仅包含包含分隔符的行（其他行被视为空行或注释），并尝试将元素转换为数字（如果可能）。
+注意，`data_all` 和 `data_tuples` 是生成器。`data_all` 是一个字符串列表的列表生成器。此版本假定 CSV 文件是简单的。允许带引号参数的标准 `csv` 包可以通过取消 `data_all` 注释行并注释掉下一行来使用。`data_tuples` 仅包含包含分隔符的行（其他行被视为空行或注释），并尝试将元素转换为数字（如果可能）。
 
-这允许包含部分列；由 *include_only* 指定。注意，如果指定了 *include_only*，目标索引将是所包含列的索引，而不是原始列的索引。
+这允许包含部分列；由 `include_only` 指定。注意，如果指定了 `include_only`，目标索引将是所包含列的索引，而不是原始列的索引。
+
+
 
 ```python
 class Data_from_file(Data_set):
@@ -5784,8 +6005,11 @@ class Data_from_files(Data_set):
                                 len(d)>1]
 ```
 
+```python
 test_tuples = [interpret_elements(d) for d in test_data if len(d)>1]
+
 Data_set.__init__(self,train_tuples, test_tuples, target_index=target_index, header=header)
+```
 
 从文件读取时，所有值都是字符串。接下来的这个方法尝试将每个值转换为数字（整数或浮点数）或布尔值（如果可能的话）。
 
@@ -5854,6 +6078,8 @@ class Data_set_augmented(Data_set):
 
 以下是一些有用的一元特征构造器和二元特征组合器。
 
+
+
 ```python
 def square(f):
     """一个一元特征构造器，用于构造特征的平方。
@@ -5909,9 +6135,11 @@ def neq_feat(f1,f2):
 # dataplus = Data_set_augmented(data,[],[prod_feat,neq_feat])
 ```
 
-练习 7.3 对于对称属性，例如乘积，我们不需要同时将 $f1*f2$ 和 $f2*f1$ 作为额外属性。允许用户能够将特征构造器声明为对称的（通过将一个布尔特征与之关联）。修改 `construct_features`，使其不为对称组合器创建两个版本。
+## 练习 7.3
 
-### 7.2 通用学习器接口
+对于对称属性，例如乘积，我们不需要同时将 `f1*f2` 和 `f2*f1` 作为额外属性。允许用户能够将特征构造器声明为对称的（通过将一个布尔特征与之关联）。修改 `construct_features`，使其不为对称组合器创建两个版本。
+
+## 7.2 通用学习器接口
 
 一个 `learner` 接受一个数据集（可能还有特定于该方法的其他参数）。要让它学习，我们调用 `learn()` 方法。这实现了 `Displayable`，以便我们可以在多个详细级别显示跟踪信息（可能带有 GUI）。
 
@@ -5928,21 +6156,23 @@ class Learner(Displayable):
         raise NotImplementedError("learn") # 抽象方法
 ```
 
-### 7.3 无输入特征的学习
+## 7.3 无输入特征的学习
 
 如果我们对每个样本做出相同的预测，我们应该做出什么预测？这可以用作一个简单的基线；如果一个更复杂的方法没有比这做得更好，那它就没有用。这也为某些方法（如决策树学习）提供了基本情况。
 
-> 要运行演示以比较不同预测方法在各种评估标准上的表现，在文件夹 "aipython" 中，加载 "learnNoInputs.py"，例如使用 `ipython -i learnNoInputs.py`，它会打印一些测试结果。
+> 要运行演示以比较不同预测方法在各种评估标准上的表现，在文件夹 `aipython` 中，加载 `learnNoInputs.py`，例如使用 `ipython -i learnNoInputs.py`，它会打印一些测试结果。
 
 关于预测中允许的内容，有几种选择：
 
--   点预测，我们只允许预测特征的值之一。例如，如果特征的值是 {0,1}，我们只允许预测 0 或 1；或者如果值是 {1,2,3,4,5} 中的评分，我们只能预测这些整数之一。
--   点预测，我们被允许预测任何值。例如，如果特征的值是 {0,1}，我们可能被允许预测 0.3、1，甚至 1.7。对于我们可以想象的所有标准，预测大于 1 或小于 0 的值是没有意义的（但这并不意味着我们不能），但预测 0 到 1 之间的值通常很有用。如果值是 {1,2,3,4,5} 中的评分，我们可能想预测 3.4。
--   特征值上的概率分布。对于每个值 $v$，我们预测一个非负数 $p_v$，使得所有预测的总和为 1。
+- 点预测，我们只允许预测特征的值之一。例如，如果特征的值是 `{0,1}`，我们只允许预测 `0` 或 `1`；或者如果值是 `{1,2,3,4,5}` 中的评分，我们只能预测这些整数之一。
+
+- 点预测，我们被允许预测任何值。例如，如果特征的值是 `{0,1}`，我们可能被允许预测 `0.3`、`1`，甚至 `1.7`。对于我们可以想象的所有标准，预测大于 `1` 或小于 `0` 的值是没有意义的（但这并不意味着我们不能），但预测 `0` 到 `1` 之间的值通常很有用。如果值是 `{1,2,3,4,5}` 中的评分，我们可能想预测 `3.4`。
+
+- 特征值上的概率分布。对于每个值 `v`，我们预测一个非负数 `p_v`，使得所有预测的总和为 `1`。
 
 对于回归，我们做第一种。对于分类，我们做第二种。第三种可以通过为目标拥有多个指示函数来实现。
 
-以下是一些预测函数，它们接受一个值的枚举、一个定义域，并返回一个值或 {值 : 预测} 的字典。注意，cmedian 在样本数量为偶数时返回中间值之一，而 median 给出它们的平均值（因此 cmedian 适用于不能被视为基数的序数）。类似地，当多个值具有最大元素数量时，cmode 选择其中一个值。
+以下是一些预测函数，它们接受一个值的枚举、一个定义域，并返回一个值或 `{值 : 预测}` 的字典。注意，`cmedian` 在样本数量为偶数时返回中间值之一，而 `median` 给出它们的平均值（因此 `cmedian` 适用于不能被视为基数的序数）。类似地，当多个值具有最大元素数量时，`cmode` 选择其中一个值。
 
 ```python
 learnNoInputs.py — 忽略所有输入特征的学习
@@ -5991,7 +6221,7 @@ class Predict(object):
 
 ## 7.3. 无输入特征的学习
 
-```
+```python
 def mean(data, domain=[0,1]):
     "mean"
     # returns a real number
@@ -6030,13 +6260,13 @@ select = {"boolean": [empirical, bounded_empirical, laplace, cmode,
         "numeric": [mean, rmean, mode, median]}
 ```
 
-#### 7.3.1 评估
+### 7.3.1 评估
 
-要评估一个点预测，我们首先从一个简单的（伯努利）分布中生成一些数据，其中目标特征有两个可能的值：0和1。给定 *prob*（一个介于0和1之间的数字），我们生成一些训练数据和测试数据，其中 *prob* 是每个示例为1的概率。要以概率 *prob* 生成1，我们生成一个介于0和1之间的随机数，如果该数字小于 *prob*，则返回1。预测是通过对训练数据应用预测器来计算的，然后在测试集上进行评估。这个过程重复 `num_samples` 次。
+要评估一个点预测，我们首先从一个简单的（伯努利）分布中生成一些数据，其中目标特征有两个可能的值：`0` 和 `1`。给定 `prob`（一个介于 `0` 和 `1` 之间的数字），我们生成一些训练数据和测试数据，其中 `prob` 是每个示例为 `1` 的概率。要以概率 `prob` 生成 `1`，我们生成一个介于 `0` 和 `1` 之间的随机数，如果该数字小于 `prob`，则返回 `1`。预测是通过对训练数据应用预测器来计算的，然后在测试集上进行评估。这个过程重复 `num_samples` 次。
 
 让我们根据不同的评估标准，评估不同训练规模下可能选择的预测器。
 
-```
+```python
 def test_no_inputs(error_measures = Evaluate.all_criteria,
     num_samples=10000,
     test_size=10, training_sizes=
@@ -6075,18 +6305,28 @@ if __name__ == "__main__":
 **练习 7.4** 当误差为下列哪种时，哪个预测器在样本量较少的情况下表现最佳？
 
 - (a) 平方误差
+
 - (b) 绝对误差
+
 - (c) 对数损失
 
 你可能需要尝试几次以确保你的答案有证据支持。随着示例数量的增加，与其他方法的差异是变大还是变小？
 
-**练习 7.5** 提出一些只使用训练数据的其他预测方法。你的方法是否比给定的方法更好？获得其他预测器的一个简单方法是改变有界平均法的阈值，或者改变拉普拉斯方法的伪计数（使用其他数字代替1和2）。
+**练习 7.5** 提出一些只使用训练数据的其他预测方法。你的方法是否比给定的方法更好？获得其他预测器的一个简单方法是改变有界平均法的阈值，或者改变拉普拉斯方法的伪计数（使用其他数字代替 `1` 和 `2`）。
 
-> 要运行决策树学习演示，请在文件夹 "aipython" 中加载 "learnDT.py"，例如使用 `ipython -i learnDT.py`，它会打印一些测试结果。要尝试更多示例，可以复制并粘贴该文件底部注释掉的命令。这需要带有 matplotlib 的 Python 3。
+> 要运行决策树学习演示，请在文件夹 `aipython` 中加载 `learnDT.py`，例如使用 `ipython -i learnDT.py`，它会打印一些测试结果。要尝试更多示例，可以复制并粘贴该文件底部注释掉的命令。这需要带有 matplotlib 的 Python 3。
 
 决策树算法进行二元分割，并假设所有输入特征都是示例的二元函数。如果没有输入特征、示例数量少于指定数量，或者所有示例在目标特征上达成一致，则停止分割。
 
-```
+
+
+# 决策树学习
+
+## 7.4 决策树学习
+
+以下代码定义了一个决策树学习器 `DT_learner`，它继承自 `Learner` 类。该学习器通过递归地选择最佳特征进行分裂来构建决策树。
+
+```python
 from learnProblem import Learner, Evaluate
 from learnNoInputs import Predict
 import math
@@ -6128,7 +6368,7 @@ class DT_learner(Learner):
 
 如果进行分割，它根据评估标准选择最佳分割（假设这是它唯一会做的分割），并返回用于分割的条件（在变量 `split` 中）以及示例的相应分区。
 
-```
+```python
 def learn_tree(self, conditions, data_subset):
     """returns a decision tree
     conditions is a set of possible conditions
@@ -6165,8 +6405,6 @@ def learn_tree(self, conditions, data_subset):
         #fun = lambda e: true_tree(e) if split(e) else false_tree(e)
         fun.__doc__ = (f"(if {split.__doc__} then {true_tree.__doc__}"
 ```
-
-## 7.4. 决策树学习
 
 ```python
 72 |             f" else {false_tree.__doc__})")
@@ -6233,7 +6471,7 @@ def learn_tree(self, conditions, data_subset):
 128 |     return false_examples, true_examples
 ```
 
-测试用例：
+## 测试用例
 
 ```python
 131 from learnProblem import Data_set, Data_from_file
@@ -6247,7 +6485,7 @@ def learn_tree(self, conditions, data_subset):
 139 |     print("分裂选择","叶子选择\t","#leaves",'\t'.join(eccrit.__doc__
 140 |                                     for eccrit in
 141 |                                     evaluation_criteria),sep="\t")
-142
+142 
 143 |     for crit in evaluation_criteria:
 144 |         for leaf in selections:
 145 |             tree = DT_learner(data, split_to_optimize=crit,
@@ -6259,7 +6497,7 @@ def learn_tree(self, conditions, data_subset):
 151 |                             for eccrit in evaluation_criteria),sep="\t")
 152 |         if print_tree:
 153 |             print(tree.__doc__)
-154
+154 
 155 #DT_learner.max_display_level = 4
 156 if __name__ == "__main__":
 157 |     # 选择一个数据文件
@@ -6277,7 +6515,9 @@ def learn_tree(self, conditions, data_subset):
 
 请注意，不同的运行可能会产生不同的值，因为它们对训练集和测试集的划分方式不同。因此，如果你对哪种方法更有效有一个假设，请确保它在不同的运行中都成立。
 
-**练习 7.6** 当前算法没有非常复杂的停止准则。当前的停止准则是什么？（提示：你需要查看 *learn_tree* 和 *select_split* 两个函数。）
+## 练习
+
+**练习 7.6** 当前算法没有非常复杂的停止准则。当前的停止准则是什么？（提示：你需要查看 `learn_tree` 和 `select_split` 两个函数。）
 
 **练习 7.7** 扩展当前算法，在停止准则中加入以下内容：
 
@@ -6287,13 +6527,19 @@ def learn_tree(self, conditions, data_subset):
 
 这些参数取什么值能使测试集上的预测误差最小？请在多个数据集上尝试。
 
-**练习 7.8** 在没有任何输入特征的情况下，通常最好加入一个伪计数，将其加到训练数据的计数中。修改代码，使其在预测中包含伪计数。在评估分裂时，包含伪计数可能会使分裂比不分裂更差。使用改进界限和伪计数进行剪枝，是否比单独使用改进界限能使算法表现更好？
 
-**练习 7.9** 有人建议使用信息增益（相当于对数损失的贪心优化）作为构建树时的改进度量，即使他们希望在最终树中得到非概率预测。这是否比短视地选择对我们用于判断最终预测的评估标准最佳的分裂效果更好？
+
+## 练习 7.8
+
+在没有任何输入特征的情况下，通常最好加入一个伪计数，将其加到训练数据的计数中。修改代码，使其在预测中包含伪计数。在评估分裂时，包含伪计数可能会使分裂比不分裂更差。使用改进界限和伪计数进行剪枝，是否比单独使用改进界限能使算法表现更好？
+
+## 练习 7.9
+
+有人建议使用信息增益（相当于对数损失的贪心优化）作为构建树时的改进度量，即使他们希望在最终树中得到非概率预测。这是否比短视地选择对我们用于判断最终预测的评估标准最佳的分裂效果更好？
 
 ### 7.5 交叉验证与参数调优
 
-> 要运行交叉验证演示，请在 "aipython" 文件夹中加载 "learnCrossValidation.py"，例如使用 `ipython -i learnCrossValidation.py`。运行末尾的示例以生成类似图 7.15 的图表。请注意，不同的运行会产生不同的图表，因此你的图表不会与教科书中的完全相同。要尝试更多示例，请复制并粘贴该文件底部被注释掉的命令。这需要安装了 matplotlib 的 Python 3。
+> 要运行交叉验证演示，请在 `aipython` 文件夹中加载 `learnCrossValidation.py`，例如使用 `ipython -i learnCrossValidation.py`。运行末尾的示例以生成类似图 7.15 的图表。请注意，不同的运行会产生不同的图表，因此你的图表不会与教科书中的完全相同。要尝试更多示例，请复制并粘贴该文件底部被注释掉的命令。这需要安装了 `matplotlib` 的 Python 3。
 
 上述决策树对数据存在过拟合。确定预测是否过拟合的一种方法是交叉验证。下面的代码实现了 $k$-折交叉验证，可用于选择参数值以最好地拟合训练数据。如果我们想使用参数调优来改善特定数据集上的预测，我们只能使用训练数据（而不是测试数据）来调整参数。
 
@@ -6332,131 +6578,182 @@ class K_fold_dataset(object):
 
 验证误差是每个示例的平均误差，我们在每一折上进行测试，并在其他折上进行学习。
 
+```python
 def validation_error(self, learner, error_measure, **other_params):
+
     error = 0
+
     try:
+
         for i in range(self.num_folds):
+
             predictor = learner(self,
+
                 train=list(self.fold_complement(i)),
+
                 **other_params).learn()
+
             error += sum(error_measure(predictor(e), self.target(e))
+
                          for e in self.fold(i))
+
     except ValueError:
+
         return float("inf") # 无穷大
+
     return error/len(self.data)
+```
 
-plot_error 方法绘制平均误差随决策树搜索中最小样本数变化的函数图像，分别针对验证集和测试集。验证集上的误差可用于调整参数——选择使误差最小化的参数值。测试集上的误差则不能用于调整参数；如果这样使用，它就无法用于测试该方法在未见样本上的表现。
+`plot_error` 方法绘制平均误差随决策树搜索中最小样本数变化的函数图像，分别针对验证集和测试集。验证集上的误差可用于调整参数——选择使误差最小化的参数值。测试集上的误差则不能用于调整参数；如果这样使用，它就无法用于测试该方法在未见样本上的表现。
 
+```python
 def plot_error(data, criterion=Evaluate.squared_loss,
+
     leaf_prediction=Predict.empirical,
+
     num_folds=5, maxx=None, xscale='linear'):
+
     """绘制验证集和测试集上的误差随最小样本数设置变化的图像。
+
     xscale 应为 'log' 或 'linear'
+
     """
+
     plt.ion()
+
     plt.xscale(xscale) # 在对数和线性刻度之间切换
+
     plt.xlabel("min_child_weight")
+
     plt.ylabel("average "+criterion.__doc__)
+
     folded_data = K_fold_dataset(data, num_folds)
+
     if maxx == None:
+
         maxx = len(data.train)//2+1
+
     verrors = [] # 验证误差
+
     terrors = [] # 测试集误差
+
     for mcw in range(1,maxx):
+
         verrors.append(folded_data.validation_error(DT_learner,criterion,leaf_prediction=leaf_prediction,
+
                                               min_child_weight=mcw))
+
         tree = DT_learner(data, criterion, leaf_prediction=leaf_prediction,
+
                          min_child_weight=mcw).learn()
+
         terrors.append(data.evaluate_dataset(data.test,tree,criterion))
+
     plt.plot(range(1,maxx), verrors, ls='-',color='k',
+
              label="validation for "+criterion.__doc__)
+
     plt.plot(range(1,maxx), terrors, ls='--',color='k',
+
              label="test set for "+criterion.__doc__)
+
     plt.legend()
+
     plt.draw()
+```
 
 ![](img/4876dd46faf0697561fe235299a6bed6_173_0.png)
 
+```python
 # 以下代码生成 Poole 和 Mackworth [2023] 图 7.18 的图表
+
 # data = Data_from_file('data/SPECT.csv',target_index=0, seed=123)
+
 # plot_error(data, criterion=Evaluate.log_loss,
+
 #            leaf_prediction=Predict.laplace)
+
 # 也可以尝试：
+
 # plot_error(data)
+
 # data = Data_from_file('data/carbool.csv', target_index=-1, seed=123)
+```
 
-图 7.2 显示了验证集和测试集上的平均平方损失随决策树学习算法中 min_child_weight 变化的函数关系。（使用种子 12345 的 SPECT 数据，随后调用 plot_error(data)）。不同的种子会产生不同的图表。交叉验证背后的假设是，使验证集损失最小化的参数，也将是测试集的良好参数。
+图 7.2 显示了验证集和测试集上的平均平方损失随决策树学习算法中 `min_child_weight` 变化的函数关系。（使用种子 12345 的 SPECT 数据，随后调用 `plot_error(data)`）。不同的种子会产生不同的图表。交叉验证背后的假设是，使验证集损失最小化的参数，也将是测试集的良好参数。
 
-请注意，对于相同数据的不同运行将具有相同的测试误差，但验证误差不同。如果你使用不同的种子重新运行 Data_from_file，你将获得新的测试集和训练集，因此图表也会改变。
+请注意，对于相同数据的不同运行将具有相同的测试误差，但验证误差不同。如果你使用不同的种子重新运行 `Data_from_file`，你将获得新的测试集和训练集，因此图表也会改变。
 
-## 练习 7.10 修改误差图，使其能够评估第 7.6 节练习中的停止标准。哪个标准影响最大？
+## 练习 7.10
+
+修改误差图，使其能够评估第 7.6 节练习中的停止标准。哪个标准影响最大？
 
 ### 7.6 线性回归与分类
 
 这是一个用于线性回归和分类的随机梯度下降搜索器。
 
-learnLinear.py — 线性回归与分类
+```python
+# learnLinear.py — 线性回归与分类
+from learnProblem import Learner
+import random, math
 
-11 from learnProblem import Learner
-12 import random, math
-13
-14 class Linear_learner(Learner):
-15     def __init__(self, dataset, train=None,
-16                 learning_rate=0.1, max_init = 0.2,
-17                 squashed=True, batch_size=10):
-18         """创建一个用于线性分类器的梯度下降搜索器。
-19         主要学习过程由 learn() 执行。
-20
-21         dataset 提供目标和输入特征
-22         train 提供要使用的训练数据子集
-23         number_iterations 是梯度下降的默认步数
-24         learning_rate 是梯度下降的步长
-25         max_init 是初始权重的最大绝对值
-25         squashed 指定输出是否为压缩的线性函数
-27         """
-28         self.dataset = dataset
-29         self.target = dataset.target
-30         if train==None:
-31             self.train = self.dataset.train
-32         else:
-33             self.train = train
-34         self.learning_rate = learning_rate
-35         self.squashed = squashed
-36         self.batch_size = batch_size
-37         self.input_features = [one]+dataset.input_features # one 在下面定义
-38                                     below
-39         self.weights = {feat:random.uniform(-max_init,max_init)
-40                                     for feat in self.input_features}
+class Linear_learner(Learner):
+    def __init__(self, dataset, train=None,
+                learning_rate=0.1, max_init = 0.2,
+                squashed=True, batch_size=10):
+        """创建一个用于线性分类器的梯度下降搜索器。
+        主要学习过程由 learn() 执行。
 
-predictor 根据当前参数设置预测一个样本的值。
-predictor_string 给出预测器的字符串表示。
+        dataset 提供目标和输入特征
+        train 提供要使用的训练数据子集
+        number_iterations 是梯度下降的默认步数
+        learning_rate 是梯度下降的步长
+        max_init 是初始权重的最大绝对值
+        squashed 指定输出是否为压缩的线性函数
+        """
+        self.dataset = dataset
+        self.target = dataset.target
+        if train==None:
+            self.train = self.dataset.train
+        else:
+            self.train = train
+        self.learning_rate = learning_rate
+        self.squashed = squashed
+        self.batch_size = batch_size
+        self.input_features = [one]+dataset.input_features # one 在下面定义
+        self.weights = {feat:random.uniform(-max_init,max_init)
+                                    for feat in self.input_features}
+```
 
-learnLinear.py — (续)
+`predictor` 根据当前参数设置预测一个样本的值。
 
-41
-42     def predictor(self,e):
-43         """返回学习器对样本 e 的预测"""
-44         linpred = sum(w*f(e) for f,w in self.weights.items())
-45         if self.squashed:
-46             return sigmoid(linpred)
-47         else:
-48             return linpred
-49
-50     def predictor_string(self, sig_dig=3):
+`predictor_string` 给出预测器的字符串表示。
 
-python
-"""返回当前预测函数的文档字符串
-sig_dig 是数字的有效位数"""
-doc = "+".join(str(round(val,sig_dig))+"*"+feat.__doc__
-            for feat,val in self.weights.items())
-if self.squashed:
-    return "sigmoid("+ doc+")"
-else:
-    return doc
+```python
+# learnLinear.py — (续)
 
-learn 是学习器的主要算法。它执行 num_iter 步随机梯度下降。只指定了迭代次数；其他参数从类中获取。
+def predictor(self,e):
+    """返回学习器对样本 e 的预测"""
+    linpred = sum(w*f(e) for f,w in self.weights.items())
+    if self.squashed:
+        return sigmoid(linpred)
+    else:
+        return linpred
 
-python
+def predictor_string(self, sig_dig=3):
+    """返回当前预测函数的文档字符串
+    sig_dig 是数字的有效位数"""
+    doc = "+".join(str(round(val,sig_dig))+"*"+feat.__doc__
+                for feat,val in self.weights.items())
+    if self.squashed:
+        return "sigmoid("+ doc+")"
+    else:
+        return doc
+```
+
+`learn` 是学习器的主要算法。它执行 `num_iter` 步随机梯度下降。只指定了迭代次数；其他参数从类中获取。
+
+```python
 def learn(self,num_iter=100):
     batch_size = min(self.batch_size, len(self.train))
     d = {feat:0 for feat in self.weights}
@@ -6471,32 +6768,35 @@ def learn(self,num_iter=100):
             self.weights[feat] -= d[feat]
             d[feat]=0
     return self.predictor
+```
 
-one 是一个始终返回 1 的函数。这用于其中一个输入属性。
+`one` 是一个始终返回 1 的函数。这用于其中一个输入属性。
 
-python
+```python
 def one(e):
     "1"
     return 1
+```
 
-sigmoid(x) 是函数 $$\frac{1}{1 + e^{-x}}$$
+`sigmoid(x)` 是函数 $$\frac{1}{1 + e^{-x}}$$
 
-sigmoid 的反函数是 logit 函数
+`sigmoid` 的反函数是 `logit` 函数
 
-python
+```python
 def sigmoid(x):
     return 1/(1+math.exp(-x))
 
 def logit(x):
     return -math.log(1/x-1)
+```
 
 $sigmoid([x_0, v_2, \dots])$ 返回 $[v_0, v_2, \dots]$，其中
 
 $$ v_i = \frac{exp(x_i)}{\sum_j exp(x_j)} $$
 
-sigmoid 的反函数是 logit 函数
+`sigmoid` 的反函数是 `logit` 函数
 
-python
+```python
 def softmax(xs,domain=None):
     """xs 是一个值列表，
     domain 是定义域（一个列表），如果列表应被返回则为 None
@@ -6512,10 +6812,11 @@ def softmax(xs,domain=None):
 
 def indicator(v, domain):
     return [1 if v==dv else 0 for dv in domain]
+```
 
 以下在数据集上测试学习器。取消注释其他数据集以获取不同的示例。
 
-python
+```python
 from learnProblem import Data_set, Data_from_file, Evaluate
 from learnProblem import Evaluate
 import matplotlib.pyplot as plt
@@ -6523,20 +6824,25 @@ import matplotlib.pyplot as plt
 def test(**args):
     data = Data_from_file('data/SPECT.csv', target_index=0)
     # data = Data_from_file('data/mail_reading.csv', target_index=-1)
-    # data = Data_from_file('data/carbool.csv', target_index=-1)
-    learner = Linear_learner(data,**args)
-    learner.learn()
-    print("function learned is", learner.predictor_string())
-    for ecrit in Evaluate.all_criteria:
-        test_error = data.evaluate_dataset(data.test, learner.predictor, ecrit)
-        print(" Average", ecrit.__doc__, "is", test_error)
+```
+
+
+
+# data = Data_from_file('data/carbool.csv', target_index=-1)
+
+learner = Linear_learner(data,**args)
+
+learner.learn()
+
+print("function learned is", learner.predictor_string())
+
+for ecrit in Evaluate.all_criteria:
+
+    test_error = data.evaluate_dataset(data.test, learner.predictor, ecrit)
+
+    print(" Average", ecrit.__doc__, "is", test_error)
 
 以下绘制训练集和测试集上的误差随梯度下降步数变化的图像。
-
-python
-def plot_steps(learner=None,
-               data = None,
-               criterion=Evaluate.squared_loss,## 7.6 学习曲线
 
 ```python
 def plot_steps(data,
@@ -6608,7 +6914,7 @@ if __name__ == "__main__":
 
 图 7.3 展示了上述代码中 `plot_steps(data=data, num_steps=1000)` 的运行结果。你认为使用增强后的数据（具有额外特征）会发生什么？提示：思考欠拟合和过拟合问题。
 
-**练习 7.11** 压缩学习器只在 (0,1) 范围内进行预测。如果输出值为 {1,2,3,4}，则预测值小于 1 或大于 4 没有意义。修改压缩学习器，使其能够学习 (1,4) 范围内的值。在文件 'data/car.csv' 上测试它。
+**练习 7.11** 压缩学习器只在 (0,1) 范围内进行预测。如果输出值为 {1,2,3,4}，则预测值小于 1 或大于 4 没有意义。修改压缩学习器，使其能够学习 (1,4) 范围内的值。在文件 `'data/car.csv'` 上测试它。
 
 以下代码绘制了预测值随梯度下降步数变化的曲线。我们首先定义一个允许实数（整数和浮点数）的 *range* 版本。
 
@@ -6732,7 +7038,11 @@ class Boosted_dataset(Data_set):
         return random.sample(conds, int(colsample_bytree*len(conds)))
 ```
 
-提升学习器接收一个数据集和一个基础学习器，并返回一个新的预测器。基础学习器接收一个数据集，并返回一个 Learner 对象。
+提升学习器接收一个数据集和一个基础学习器，并返回一个新的预测器。基础学习器接收一个数据集，并返回一个 `Learner` 对象。
+
+
+
+# 学习 Boosting
 
 ```python
 # learnBoosting.py — (续)
@@ -6759,6 +7069,7 @@ https://aipython.org
 
 2024年1月18日
 
+```python
 def learn(self, num_ensembles=10):
     """向集成中添加 num_ensemble 个学习器。
     返回一个新的预测器。
@@ -6779,11 +7090,13 @@ def learn(self, num_ensembles=10):
                                 f"{new_offset.num_leaves}. 均方损失="
                                 f"{self.errors[-1]}")
     return self.predictor
+```
 
 为了测试，`sp_DT_learner` 返回一个学习器，该学习器在叶节点预测均值并使用平方损失进行评估。它也可以接受参数来改变树的默认参数。
 
 # 测试
 
+```python
 from learnDT import DT_learner
 from learnProblem import Data_set, Data_from_file
 
@@ -6810,6 +7123,7 @@ data = Data_from_file('data/student/student-mat-nq.csv',
 #learner5 = Boosting_learner(data, sp_DT_learner(0.5))
 #predictor9 =learner9.learn(10)
 #for i in learner9.offsets: print(i.__doc__)
+
 import matplotlib.pyplot as plt
 
 def plot_boosting_trees(data, steps=10, mcws=[30,20,20,10], gammas=[100,200,300,500]):
@@ -6834,12 +7148,13 @@ def plot_boosting_trees(data, steps=10, mcws=[30,20,20,10], gammas=[100,200,300,
     plt.draw()
 
 # plot_boosting_trees(data)
+```
 
-#### 7.7.1 梯度树提升
+## 7.7.1 梯度树提升
 
 以下实现了用于分类的梯度提升树。如果你想将此梯度树提升用于实际问题，我们推荐使用 XGBoost [Chen and Guestrin, 2016] 或 LightGBM [Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu, 2017]。
 
-GTB_learner 是 DT_learner 的子类。learn_tree 方法未被修改。DT_learner 假设叶节点的值就是该叶节点的预测值，因此需要重写 leaf_value。它还假设一个叶节点中的所有节点具有相同的预测值，但在 GBT 中，一个叶节点中的元素可能具有不同的值，取决于之前的树。因此，也需要重写 sum_losses。
+`GTB_learner` 是 `DT_learner` 的子类。`learn_tree` 方法未被修改。`DT_learner` 假设叶节点的值就是该叶节点的预测值，因此需要重写 `leaf_value`。它还假设一个叶节点中的所有节点具有相同的预测值，但在 GBT 中，一个叶节点中的元素可能具有不同的值，取决于之前的树。因此，也需要重写 `sum_losses`。
 
 ```python
 class GTB_learner(DT_learner):
@@ -6899,15 +7214,13 @@ class GTB_learner(DT_learner):
 
 ## 7. 监督机器学习
 
-## 第 8 章
-
-# 神经网络和深度学习
+# 第 8 章 神经网络和深度学习
 
 警告：这并非旨在成为深度学习的高效实现。如果你想在中等规模或大规模数据上进行严肃的机器学习，我们推荐 Keras (https://keras.io) [Chollet, 2021] 或 PyTorch (https://pytorch.org)，它们非常高效，尤其是在 GPU 上。然而，它们是黑盒子。AIPython 的神经网络代码应该被看作是一个由玻璃制成的汽车发动机；你可以准确地看到它的工作原理，即使它不快。
 
 与 Keras 相同的参数具有相同的名称。在 AIPython 中，激活函数被视为单独的层，这使得它们更具模块化和可读性。
 
-### 8.1 层
+## 8.1 层
 
 神经网络由层构建而成。这提供了层的模块化实现。层可以轻松地以多种配置堆叠。一层需要实现一个函数来根据输入计算输出值，一种反向传播误差的方法，也许还要更新其参数。
 
@@ -6918,7 +7231,6 @@ import random, math, time
 class Layer(object):
     def __init__(self, nn, num_outputs=None):
         """给定输入列表，输出将产生长度为 num_outputs 的列表。
-
         nn 是此层所属的神经网络
         num_outputs 是此层的输出数量。
         """
@@ -6939,7 +7251,6 @@ class Layer(object):
         """反向传播输出上的误差
         errors 是输出的误差列表（长度为 self.num_outputs）。
         返回此层输入的误差（长度为 self.num_inputs）。
-
         你可以假设这只是在相应的 output_values 之后调用，
         它可以记住反向传播所需的信息。
         """
@@ -6951,11 +7262,13 @@ class Layer(object):
         pass
 ```
 
-#### 8.1.1 线性层
+### 8.1.1 线性层
 
-线性层维护一个权重数组。`self.weights[0][i]` 是输入 `i` 和输出 `o` 之间的权重。输入末尾会添加一个 1。默认初始化是 Glorot 均匀初始化器 [Glorot and Bengio, 2010]，这也是 Keras 中的默认设置。另一种方式是提供一个限制值，在这种情况下## 8.1. 层
+线性层维护一个权重数组。`self.weights[0][i]` 是输入 `i` 和输出 `o` 之间的权重。输入末尾会添加一个 1。默认初始化是 Glorot 均匀初始化器 [Glorot and Bengio, 2010]，这也是 Keras 中的默认设置。另一种方式是提供一个限制值，在这种情况下
 
-权重值在范围 `[−limit, limit]` 内均匀随机选择。Keras 单独处理偏置项，并默认初始化为零。
+
+
+权重值在范围`[−limit, limit]`内均匀随机选择。Keras 单独处理偏置项，并默认初始化为零。
 
 ```python
 class Linear_complete_layer(Layer):
@@ -7011,7 +7324,7 @@ class Linear_complete_layer(Layer):
 
 #### 8.1.2 ReLU 层
 
-隐藏节点的标准激活函数是 **ReLU**。
+隐藏节点的标准激活函数是**ReLU**。
 
 ```python
 class ReLU_layer(Layer):
@@ -7037,7 +7350,7 @@ class ReLU_layer(Layer):
 
 #### 8.1.3 Sigmoid 层
 
-隐藏层激活函数的传统标准之一是 **sigmoid**。这里包含它用于实验。
+隐藏层激活函数的传统标准之一是**sigmoid**。这里包含它用于实验。
 
 ```python
 class Sigmoid_layer(Layer):
@@ -7147,36 +7460,9 @@ class NN(Learner):
 
 #### 8.3.1 动量法
 
-```python
-class Linear_complete_layer_momentum(Linear_complete_layer):
-    """a completely connected layer"""
-    def __init__(self, nn, num_outputs, limit=None, alpha=0.9, epsilon=1e-07, vel0=0):
-        """A completely connected linear layer.
-        nn is a neural network that the inputs come from
-        num_outputs is the number of outputs
-        max_init is the maximum value for random initialization of
-            parameters
-        vel0 is the initial velocity for each parameter
-        """
-        Linear_complete_layer.__init__(self, nn, num_outputs, limit=limit)
-        # self.weights[o][i] is the weight between input i and output o
-        self.velocity = [[vel0 for inf in range(self.num_inputs+1)]
-                    for outf in range(self.num_outputs)]
-        self.alpha = alpha
-        self.epsilon = epsilon
 
-    def update(self):
-        """updates parameters after a batch"""
-        batch_step_size = self.nn.learning_rate / self.nn.batch_size
-        for out in range(self.num_outputs):
-            for inp in range(self.num_inputs+1):
-                self.velocity[out][inp] = self.alpha*self.velocity[out][inp] \
-                        - batch_step_size * self.delta[out][inp]
-                self.weights[out][inp] += self.velocity[out][inp]
-                self.delta[out][inp] = 0
-```
 
-#### 8.3.2 RMS-Prop
+## 8.3.2 RMS-Prop
 
 ```python
 class Linear_complete_layer_RMS_Prop(Linear_complete_layer):
@@ -7185,6 +7471,7 @@ class Linear_complete_layer_RMS_Prop(Linear_complete_layer):
         """A completely connected linear layer.
         nn is a neural network that the inputs come from
         num_outputs is the number of outputs
+        """
 ```
 
 ### 8.4 丢弃层
@@ -7323,7 +7610,7 @@ nn0.add_layer(Linear_complete_layer(nn0,1))
 #nn0.add_layer(Linear_complete_layer_RMS_Prop(nn0,1))
 ```
 
-绘图。图 8.1 显示了上述架构在 SPECT 数据集上的训练和测试性能。请注意，nn5 在测试集上的测试在大约 45,000 步后出现了无限的对数损失。预测的噪声可能表明步长过大。该图由以下代码生成：
+绘图。图 8.1 显示了上述架构在 SPECT 数据集上的训练和测试性能。请注意，`nn5`在测试集上的测试在大约 45,000 步后出现了无限的对数损失。预测的噪声可能表明步长过大。该图由以下代码生成：
 
 ```python
 from learnLinear import plot_steps
@@ -7372,7 +7659,9 @@ def test(data, hidden_widths = [5], epochs=100,
         nn.learn(epochs)
 ```
 
-以下测试在 MNIST 上进行。原始文件来自 http://yann.lecun.com/exdb/mnist/。此代码假定您使用来自 https://pjreddie.com/projects/mnist-in-csv/ 的 csv 文件，并将它们放在目录 .../MNIST/ 中。请注意，这**非常**低效；使用 Keras 或 Pytorch 会更好。有 28 * 28 = 784 个输入单元和 512 个隐藏单元，这使得最低的线性层有 401,408 个参数。因此，当它在 AIPython 中花费数小时时（即使在 Keras 中只花几秒钟），不要感到惊讶。
+
+
+以下测试在 MNIST 上进行。原始文件来自 http://yann.lecun.com/exdb/mnist/。此代码假定您使用来自 https://pjreddie.com/projects/mnist-in-csv/ 的 csv 文件，并将它们放在目录 `.../MNIST/` 中。请注意，这**非常**低效；使用 Keras 或 Pytorch 会更好。有 28 * 28 = 784 个输入单元和 512 个隐藏单元，这使得最低的线性层有 401,408 个参数。因此，当它在 AIPython 中花费数小时时（即使在 Keras 中只花几秒钟），不要感到惊讶。
 
 ## 8.4. Dropout
 
@@ -7402,13 +7691,13 @@ def test(data, hidden_widths = [5], epochs=100,
     print(data_mnist.target(eg),nn_mnist.predictor(eg),nn_mnist.predictor(eg)[data_mnist.target(eg)])
 ```
 
-**练习 8.1** 在上面*nn3*的定义中，对于以下每种情况，首先假设会发生什么，然后测试你的假设，最后解释你的测试是否证实了你的假设。请在多个数据集上进行测试，并且对每个数据集使用多次运行。
+**练习 8.1** 在上面 `nn3` 的定义中，对于以下每种情况，首先假设会发生什么，然后测试你的假设，最后解释你的测试是否证实了你的假设。请在多个数据集上进行测试，并且对每个数据集使用多次运行。
 
-- (a) 在第一个线性层之后，使用sigmoid层还是ReLU层能更好地拟合数据？
-- (b) 在第一个线性层之后，使用sigmoid层还是ReLU层更快？
-- (c) 如果在第一个线性层之后、第二个线性层之前，同时使用sigmoid层和ReLU层会发生什么？
-- (d) 如果在第一个线性层之后、第二个线性层之前，先使用ReLU层再使用sigmoid层会发生什么？
-- (e) 如果在第一个线性层之后，既不使用sigmoid层也不使用ReLU层会发生什么？
+- (a) 在第一个线性层之后，使用 sigmoid 层还是 ReLU 层能更好地拟合数据？
+- (b) 在第一个线性层之后，使用 sigmoid 层还是 ReLU 层更快？
+- (c) 如果在第一个线性层之后、第二个线性层之前，同时使用 sigmoid 层和 ReLU 层会发生什么？
+- (d) 如果在第一个线性层之后、第二个线性层之前，先使用 ReLU 层再使用 sigmoid 层会发生什么？
+- (e) 如果在第一个线性层之后，既不使用 sigmoid 层也不使用 ReLU 层会发生什么？
 
 **练习 8.2** 进行一些
 
@@ -7416,11 +7705,12 @@ def test(data, hidden_widths = [5], epochs=100,
 
 ### 9.1 表示概率模型
 
-概率模型使用与CSP（第4.1.1节，第69页）相同的变量定义。一个变量由一个名称、一个定义域和一个可选的（x,y）位置（用于显示）组成。变量的定义域是一个列表或元组，因为顺序在因子的表示中很重要。
+概率模型使用与 CSP（第4.1.1节，第69页）相同的变量定义。一个变量由一个名称、一个定义域和一个可选的（x,y）位置（用于显示）组成。变量的定义域是一个列表或元组，因为顺序在因子的表示中很重要。
 
 ### 9.2 表示因子
 
 **因子**在数学上是一个从变量到数字的函数；即给定其每个变量的值，它返回一个数字。因子用于条件概率、下一章中的效用，并且由某些算法（特别是变量消元法）显式构建。
+
 变量赋值，或简称**赋值**，表示为一个`{变量 : 值}`字典。当所有变量都被赋值时，可以对因子进行求值。方法`get_value`对一个赋值求因子的值。赋值可以包含不在因子中的额外变量。每个子类都需要定义此方法。
 
 ```
@@ -7505,7 +7795,7 @@ probFactors.py — 图形模型的因子
 76         """用于跟踪的因子简短描述"""
 77         if self.parents:
 78             return f"P({self.child}|{','.join(str(p) for p in
-79                     self.parents)})"
+79                    self.parents)})"
 80         else:
 81             return f"P({self.child})"
 82 
@@ -7571,7 +7861,9 @@ class NoisyOR(CPD):
             parents[i]的权重
         """
         assert len(weights) == 1+len(parents)
-```python
+```
+
+```
 122 |     CPD.__init__(self, child, parents, )
 123 |     self.weights = weights
 124 |
@@ -7586,6 +7878,7 @@ class NoisyOR(CPD):
 133 |         return 1-probfalse
 134 |     else:
 135 |         return probfalse
+```
 
 ## 9.3.3 表格因子与概率
 
@@ -7593,45 +7886,15 @@ class NoisyOR(CPD):
 
 如果 $V_i$ 的定义域是 $[0, \dots, n_i - 1]$，这可以表示为一个数组。否则，我们可以使用字典。Python的优点在于，它不关心使用的是数组还是字典，**除了在枚举值的时候**；枚举一个字典会得到键（变量），而枚举一个数组会得到值。所以我们必须小心不要这样做。
 
-```python
-# probFactors.py — (续)
-135 | class TabFactor(Factor):
-136 |
-137 |     def __init__(self, variables, values, name=None):
-138 |         Factor.__init__(self, variables, name=name)
-139 |         self.values = values
-140 |
-141 |     def get_value(self, assignment):
-142 |         return self.get_val_rec(self.values, self.variables, assignment)
-143 |
-144 |     def get_val_rec(self, value, variables, assignment):
-145 |         if variables == []:
-146 |             return value
-147 |         else:
-148 |             return self.get_val_rec(value[assignment[variables[0]]],
-149 |                                    variables[1:],assignment)
-```
 
-*概率*是一个通过枚举所有值来表示条件概率的因子。
 
-```python
-# probFactors.py — (续)
-151 | class Prob(CPD,TabFactor):
-152 |     """一个由条件概率表定义的因子"""
-153 |     def __init__(self, var, pars, cpt, name=None):
-154 |         """从条件概率表cpt创建一个因子
-155 |         cpt的值被假定为对应于顺序 par+[var]
-156 |         """
-157 |         TabFactor.__init__(self, pars+[var], cpt, name)
-158 |         self.child = var
-159 |         self.parents = pars
-```
+# 概率因子与图模型
 
 ## 9.3.4 因子的决策树表示
 
 条件概率的决策树表示要么是：
 
-- IFeq(var, val, true_cond, false_cond)，其中 true_cond 和 false_cond 是决策树。如果变量 var 在赋值中具有值 val，则使用 true_cond；如果 var 具有不同的值，则使用 false_cond。
+- `IFeq(var, val, true_cond, false_cond)`，其中`true_cond`和`false_cond`是决策树。如果变量`var`在赋值中具有值`val`，则使用`true_cond`；如果`var`具有不同的值，则使用`false_cond`。
 - 子变量上的一个分布
 
 请注意，并非所有父变量都需要被赋值才能评估决策树；你只需要沿着树向下找到给出分布的分支。
@@ -7663,7 +7926,7 @@ class IFeq:
         if assignment[self.var] == self.val:
             return self.true_cond.get_value(assignment, child)
         else:
-            return self.false_cond.get_value(assignment,child)
+            return self.false_cond.get_value(assignment, child)
 
     def can_evaluate(self, assignment):
         if self.var not in assignment:
@@ -7846,7 +8109,19 @@ bn_4ch = BeliefNetwork("4-chain", {A,B,C,D}, {f_a,f_b,f_c,f_d})
 
 ### 离开报告示例
 
-第二个信念网络 `bn_report` 是 Poole 和 Mackworth [2023] (http://artint.info) 中的示例 9.13。`bn_report.show()` 的输出显示在本文档的图 9.2 中。
+第二个信念网络`bn_report`是Poole和Mackworth [2023] (http://artint.info) 中的示例9.13。`bn_report.show()`的输出显示在本文档的图9.2中。
+
+
+
+# `_probExamples.py` — 信念网络示例
+
+## 概述
+
+本文件包含多个信念网络示例，均出自 Poole 和 Mackworth 的《人工智能》（2023），网址为 http://artint.info。以下示例展示了不同结构的信念网络及其 Python 实现。
+
+## 示例 9.13：离开报告
+
+该示例对应书中图 9.3，展示了“离开报告”场景的信念网络。
 
 ```python
 # _probExamples.py — (续)
@@ -7877,7 +8152,7 @@ bn_report = BeliefNetwork("Report-of-leaving",
 
 ![](img/4876dd46faf0697561fe235299a6bed6_211_0.png)
 
-图 9.3：简单诊断示例；simple_diagnosis.show()
+图 9.3：简单诊断示例；`simple_diagnosis.show()`
 
 这是 Poole 和 Mackworth [2023] 习题 9.1 中的“简单诊断示例”，此处复制为图 9.3。
 
@@ -7995,7 +8270,7 @@ p_cough_lr = LogisticRegression(Cough, [Cold,Flu,Covid], [-2.2, 1.67,
 
 ## 9.5 推理方法
 
-每种推理方法都实现了查询方法，该方法根据一组 {变量 : 值} 的观测字典，计算一个变量的后验概率。这些方法是可显示的（Displayable），因为它们实现了当前基于文本的显示方法。
+每种推理方法都实现了查询方法，该方法根据一组 {变量 : 值} 的观测字典，计算一个变量的后验概率。这些方法是可显示的（`Displayable`），因为它们实现了当前基于文本的显示方法。
 
 ```python
 from display import Displayable
@@ -8013,7 +8288,7 @@ class InferenceMethod(Displayable):
         raise NotImplementedError("InferenceMethod query") # abstract method
 ```
 
-我们使用 `bn_4ch` 作为测试用例，特别是计算 P(B | D = true)。这需要一个错误阈值，尤其是对于近似方法，默认阈值可能过于精确。
+我们使用 `bn_4ch` 作为测试用例，特别是计算 `P(B | D = true)`。这需要一个错误阈值，尤其是对于近似方法，默认阈值可能过于精确。
 
 ```python
 def testIM(self, threshold=0.0000000001):
@@ -8065,7 +8340,9 @@ def show_post(self, obs={}, num_format="{:.3f}", fontsize=10,
 
 ## 9.6 朴素搜索
 
-一个 `ProbSearch` 对象的实例接收一个概率图模型。其查询方法使用朴素搜索，根据其他变量的观测值来计算查询变量的概率。参见 Poole 和 Mackworth [2023] 的图 9.9。
+
+
+一个`ProbSearch`对象的实例接收一个概率图模型。其查询方法使用朴素搜索，根据其他变量的观测值来计算查询变量的概率。参见 Poole 和 Mackworth [2023] 的图 9.9。
 
 ```python
 import math
@@ -8180,7 +8457,7 @@ class ProbRC(ProbSearch):
 
 ## 9.7. 递归条件化
 
-```
+```python
 102         return 0
 103     else:
 104         return val * self.prob_search(context,
@@ -8211,10 +8488,12 @@ class ProbRC(ProbSearch):
 `connected_components` 返回一个连通分量的列表，其中每个连通分量是一组因子和一组变量，连接这些变量及涉及它们的因子的图是连通的。连通分量是一次构建一个；有一个当前的连通分量。在任何时候，`factors` 被划分为三个不相交的集合：
 
 - `component_factors`：包含当前连通分量中的因子，其中所有共享变量的因子都已经在分量中
+
 - `factors_to_check`：包含当前连通分量中的因子，其中可能有一些共享变量的因子不在分量中；这些需要检查
+
 - `other_factors`：不在（尚未在）连通分量中的其他因子
 
-```
+```python
 123 def connected_components(context, factors, split_order):
 124     """returns a list of (f,e) where f is a subset of factors and e is a
 125         subset of split_order
@@ -8249,87 +8528,13 @@ class ProbRC(ProbSearch):
 
 测试：
 
-```
-python
-149 from prob_examples import bn_4ch, A,B,C,D,f_a,f_b,f_c,f_d
-150 bn_4chv = ProbRC(bn_4ch)
-151 ## bn_4chv.query(A,{})
-152 ## bn_4chv.query(D,{})
-153 ## InferenceMethod.max_display_level = 3 # show more detail in displaying
-154 ## InferenceMethod.max_display_level = 1 # show less detail in displaying
-155 ## bn_4chv.query(A,{D:True},[C,B])
-156 ## bn_4chv.query(B,{A:True,D:False})
-157
-158 from prob_examples import bn_report,Alarm,Fire,Leaving,Report,Smoke,Tamper
-159 bn_reportRC = ProbRC(bn_report) # answers queries using recursive conditioning
-160 ## bn_reportRC.query(Tamper,{})
-161 ## InferenceMethod.max_display_level = 0 # show no detail in displaying
-162 ## bn_reportRC.query(Leaving,{})
-163 ## bn_reportRC.query(Tamper,{},
-164     split_order=[Smoke,Fire,Alarm,Leaving,Report])
-165 ## bn_reportRC.query(Tamper,{Report:True})
-166 ## bn_reportRC.query(Tamper,{Report:True,Smoke:False})
-167
-168 ## To display resulting posteriors try:
-169 # bn_reportRC.show_post({})
-170 # bn_reportRC.show_post({Smoke:False})
-171 # bn_reportRC.show_post({Report:True})
-```
 
-```
-python
-# bn_reportRC.show_post({Report:True, Smoke:False})
-# bn_reportRC.query(Tamper,{Report:True},
-#   split_order=[Smoke,Fire,Alarm,Leaving])
-# bn_reportRC.query(Smoke,{Report:True},
-#   split_order=[Tamper,Fire,Alarm,Leaving])
-# from prob_examples import bn_sprinkler, Season, Sprinkler, Rained,
-#   Grass_wet, Grass_shiny, Shoes_wet
-# bn_sprinklerv = ProbRC(bn_sprinkler)
-# bn_sprinklerv.query(Shoes_wet,{})
-# bn_sprinklerv.query(Shoes_wet,{Rained:True})
-# bn_sprinklerv.query(Shoes_wet,{Grass_shiny:True})
-# bn_sprinklerv.query(Shoes_wet,{Grass_shiny:False,Rained:True})
-# from prob_examples import bn_no1, bn_lr1, Cough, Fever, Sneeze, Cold, Flu,
-#   Covid
-# bn_no1v = ProbRC(bn_no1)
-# bn_lr1v = ProbRC(bn_lr1)
-# bn_no1v.query(Flu, {Fever:1, Sneeze:1})
-# bn_lr1v.query(Flu, {Fever:1, Sneeze:1})
-# bn_lr1v.query(Cough,{})
-# bn_lr1v.query(Cold,{Cough:1,Sneeze:0,Fever:1})
-# bn_lr1v.query(Flu,{Cough:0,Sneeze:1,Fever:1})
-# bn_lr1v.query(Covid,{Cough:1,Sneeze:0,Fever:1})
-# bn_lr1v.query(Covid,{Cough:1,Sneeze:0,Fever:1,Flu:0})
-# bn_lr1v.query(Covid,{Cough:1,Sneeze:0,Fever:1,Flu:1})
-# if __name__ == "__main__":
-#   InferenceMethod.testIM(ProbSearch)
-#   InferenceMethod.testIM(ProbRC)
-```
-
-以下示例使用了第9.3.4节（第207页）的决策树表示。对于下面注释掉的查询，递归条件化是否在变量 `full` 上进行拆分？可以采取什么措施来保证它不会？
-
-```
-python
-probRC.py — (continued)
-from prob_factors import Prob, action, rain, full, wet, p_wet
-from prob_graphical_models import BeliefNetwork
-p_action = Prob(action,[],{'go_out':0.3, 'get_coffee':0.7})
-p_rain = Prob(rain,[],[0.4,0.6])
-p_full = Prob(full,[],[0.1,0.9])
-wetBN = BeliefNetwork("Wet (decision tree CPD)", {action, rain, full, wet},
-{p_action, p_rain, p_full, p_wet})
-wetRC = ProbRC(wetBN)
-# wetRC.query(wet, {action:'go_out', rain:True})
-# wetRC.show_post({action:'go_out', rain:True})
-# wetRC.show_post({action:'go_out', wet:True})
-```
 
 ## 9.8. 变量消除
 
-一个 *VE* 对象的实例接受一个图模型。查询方法使用变量消除来计算给定某些其他变量的观测值下，一个变量的概率。
+一个 `VE` 对象的实例接受一个图模型。查询方法使用变量消除来计算给定某些其他变量的观测值下，一个变量的概率。
 
-```
+```python
 from prob_factors import Factor, FactorObserved, FactorSum, factor_times
 from prob_graphical_models import GraphicalModel, InferenceMethod
 
@@ -8363,17 +8568,15 @@ class VE(InferenceMethod):
             return {val:pr/p_obs for val,pr in zip(var.domain, unnorm)}
 ```
 
-一个 *FactorObserved* 是在另一个因子上进行某些观测后得到的因子。我们不会将值存储在列表中；我们只是在需要时查找它们。观测可以包含不在列表中的变量，但应与因子中的变量有某些交集。
+一个 `FactorObserved` 是在另一个因子上进行某些观测后得到的因子。我们不会将值存储在列表中；我们只是在需要时查找它们。观测可以包含不在列表中的变量，但应与因子中的变量有某些交集。
 
-```
+```python
 class FactorObserved(Factor):
     def __init__(self,factor,obs):
         Factor.__init__(self, [v for v in factor.variables if v not in obs])
         self.observed = obs
         self.orig_factor = factor
 ```
-
-## 9.8. 变量消除
 
 ```python
 def get_value(self, assignment):
@@ -8429,7 +8632,7 @@ def factor_times(variable, factors):
     return prods
 ```
 
-要将观测投影到因子上，对于因子中每个被观测的变量，我们构建一个新因子，即该因子投影到该变量上的结果。*Factor_observed* 创建一个新因子，其结果是为单个变量赋值。
+要将观测投影到因子上，对于因子中每个被观测的变量，我们构建一个新因子，即该因子投影到该变量上的结果。`FactorObserved` 创建一个新因子，其结果是为单个变量赋值。
 
 ```python
 def project_observations(self, factor, obs):
@@ -8478,48 +8681,87 @@ bn_4chv = VE(bn_4ch)
 ## bn_4chv.query(B, {A:True, D:False})
 ```
 
+以下示例使用了第9.3.4节（第207页）的决策树表示。对于下面注释掉的查询，递归条件化是否在变量 `full` 上进行拆分？可以采取什么措施来保证它不会？
+
 ```python
-from probExamples import bn_report, Alarm, Fire, Leaving, Report, Smoke, Tamper
-bn_reportv = VE(bn_report) # 使用变量消除回答查询
-## bn_reportv.query(Tamper, {})
-## InferenceMethod.max_display_level = 0 # 显示无详细信息
-## bn_reportv.query(Leaving, {})
-## bn_reportv.query(Tamper, {}, elim_order=[Smoke, Report, Leaving, Alarm, Fire])
-## bn_reportv.query(Tamper, {Report:True})
-## bn_reportv.query(Tamper, {Report:True, Smoke:False})
+from prob_factors import Prob, action, rain, full, wet, p_wet
+from prob_graphical_models import BeliefNetwork
+p_action = Prob(action,[],{'go_out':0.3, 'get_coffee':0.7})
+p_rain = Prob(rain,[],[0.4,0.6])
+p_full = Prob(full,[],[0.1,0.9])
+wetBN = BeliefNetwork("Wet (decision tree CPD)", {action, rain, full, wet},
+{p_action, p_rain, p_full, p_wet})
+wetRC = ProbRC(wetBN)
+# wetRC.query(wet, {action:'go_out', rain:True})
+# wetRC.show_post({action:'go_out', rain:True})
+# wetRC.show_post({action:'go_out', wet:True})
 ```
 
 ```python
-from probExamples import bn_sprinkler, Season, Sprinkler, Rained,
-       Grass_wet, Grass_shiny, Shoes_wet
-bn_sprinklerv = VE(bn_sprinkler)
-## bn_sprinklerv.query(Shoes_wet, {})
-## bn_sprinklerv.query(Shoes_wet, {Rained:True})
-## bn_sprinklerv.query(Shoes_wet, {Grass_shiny:True})
-## bn_sprinklerv.query(Shoes_wet, {Grass_shiny:False, Rained:True})
+from prob_examples import bn_4ch, A,B,C,D,f_a,f_b,f_c,f_d
+bn_4chv = ProbRC(bn_4ch)
+## bn_4chv.query(A,{})
+## bn_4chv.query(D,{})
+## InferenceMethod.max_display_level = 3 # show more detail in displaying
+## InferenceMethod.max_display_level = 1 # show less detail in displaying
+## bn_4chv.query(A,{D:True},[C,B])
+## bn_4chv.query(B,{A:True,D:False})
+
+from prob_examples import bn_report,Alarm,Fire,Leaving,Report,Smoke,Tamper
+bn_reportRC = ProbRC(bn_report) # answers queries using recursive conditioning
+## bn_reportRC.query(Tamper,{})
+## InferenceMethod.max_display_level = 0 # show no detail in displaying
+## bn_reportRC.query(Leaving,{})
+## bn_reportRC.query(Tamper,{},
+    split_order=[Smoke,Fire,Alarm,Leaving,Report])
+## bn_reportRC.query(Tamper,{Report:True})
+## bn_reportRC.query(Tamper,{Report:True,Smoke:False})
+
+## To display resulting posteriors try:
+# bn_reportRC.show_post({})
+# bn_reportRC.show_post({Smoke:False})
+# bn_reportRC.show_post({Report:True})
 ```
 
 ```python
-from probExamples import bn_lr1, Cough, Fever, Sneeze, Cold, Flu, Covid
-vediag = VE(bn_lr1)
-## vediag.query(Cough, {})
-## vediag.query(Cold, {Cough:1, Sneeze:0, Fever:1})
-## vediag.query(Flu, {Cough:0, Sneeze:1, Fever:1})
-## vediag.query(Covid, {Cough:1, Sneeze:0, Fever:1})
-## vediag.query(Covid, {Cough:1, Sneeze:0, Fever:1, Flu:0})
-## vediag.query(Covid, {Cough:1, Sneeze:0, Fever:1, Flu:1})
+# bn_reportRC.show_post({Report:True, Smoke:False})
+# bn_reportRC.query(Tamper,{Report:True},
+#   split_order=[Smoke,Fire,Alarm,Leaving])
+# bn_reportRC.query(Smoke,{Report:True},
+#   split_order=[Tamper,Fire,Alarm,Leaving])
+# from prob_examples import bn_sprinkler, Season, Sprinkler, Rained,
+#   Grass_wet, Grass_shiny, Shoes_wet
+# bn_sprinklerv = ProbRC(bn_sprinkler)
+# bn_sprinklerv.query(Shoes_wet,{})
+# bn_sprinklerv.query(Shoes_wet,{Rained:True})
+# bn_sprinklerv.query(Shoes_wet,{Grass_shiny:True})
+# bn_sprinklerv.query(Shoes_wet,{Grass_shiny:False,Rained:True})
+# from prob_examples import bn_no1, bn_lr1, Cough, Fever, Sneeze, Cold, Flu,
+#   Covid
+# bn_no1v = ProbRC(bn_no1)
+# bn_lr1v = ProbRC(bn_lr1)
+# bn_no1v.query(Flu, {Fever:1, Sneeze:1})
+# bn_lr1v.query(Flu, {Fever:1, Sneeze:1})
+# bn_lr1v.query(Cough,{})
+# bn_lr1v.query(Cold,{Cough:1,Sneeze:0,Fever:1})
+# bn_lr1v.query(Flu,{Cough:0,Sneeze:1,Fever:1})
+# bn_lr1v.query(Covid,{Cough:1,Sneeze:0,Fever:1})
+# bn_lr1v.query(Covid,{Cough:1,Sneeze:0,Fever:1,Flu:0})
+# bn_lr1v.query(Covid,{Cough:1,Sneeze:0,Fever:1,Flu:1})
+# if __name__ == "__main__":
+#   InferenceMethod.testIM(ProbSearch)
+#   InferenceMethod.testIM(ProbRC)
 ```
 
-```python
-if __name__ == "__main__":
-   InferenceMethod.testIM(VE)
-```
 
-## 9.9 随机模拟
 
-### 9.9.1 从离散分布中采样
+## 9. 不确定性推理
 
-方法 `sample_one` 从一个（可能未归一化的）分布中生成单个样本。`dist` 是一个 `{值 : 权重}` 的字典，其中权重 ≥ 0。它返回一个值，其概率与其权重成正比。
+### 9.9 随机模拟
+
+#### 9.9.1 从离散分布中采样
+
+方法`sample_one`从一个（可能未归一化的）分布中生成单个样本。`dist`是一个`{值 : 权重}`的字典，其中权重 ≥ 0。它返回一个值，其概率与其权重成正比。
 
 ```python
 import random
@@ -8534,9 +8776,9 @@ def sample_one(dist):
             return v
 ```
 
-如果我们想生成多个样本，重复调用 `sample_one` 可能效率不高。如果想生成 *n* 个样本，且分布定义在 *m* 个值上，`sample_one` 的时间复杂度为 *O(mn)*。如果 *m* 和 *n* 的量级相近，我们可以做得更好。
+如果我们想生成多个样本，重复调用`sample_one`可能效率不高。如果想生成*n*个样本，且分布定义在*m*个值上，`sample_one`的时间复杂度为*O(mn)*。如果*m*和*n*的量级相近，我们可以做得更好。
 
-方法 `sample_multiple` 从 `dist` 定义的分布中生成多个样本，其中 `dist` 是一个 `{值 : 权重}` 的字典，其中 *权重* ≥ 0 且权重不全为零。它返回一个长度为 `num_samples` 的值列表，每个样本根据其权重成比例地被选中。
+方法`sample_multiple`从`dist`定义的分布中生成多个样本，其中`dist`是一个`{值 : 权重}`的字典，其中*权重* ≥ 0且权重不全为零。它返回一个长度为`num_samples`的值列表，每个样本根据其权重成比例地被选中。
 
 该方法生成所有随机数，对它们进行排序，然后遍历分布一次，保存选中的样本。
 
@@ -8559,18 +8801,18 @@ def sample_multiple(dist, num_samples):
     return result
 ```
 
-## 练习 9.1
+#### 练习 9.1
 
-以下 4 种生成 *n* 个样本的方法的时间和空间复杂度是多少，其中 *m* 是 `dist` 的长度：
+以下 4 种生成*n*个样本的方法的时间和空间复杂度是多少，其中*m*是`dist`的长度：
 
-- (a) 调用 `sample_one` *n* 次
+- (a) 调用`sample_one`*n*次
 - (b) `sample_multiple`
 - (c) 创建累积分布（选择如何表示它），并对每个随机数执行二分搜索以确定与之关联的样本。
-- (d) 对每个 *i* ∈ *range(n)*，在范围 [*i/n*, (*i* + 1)/*n*) 内选择一个随机数，其中 *n* 是样本数。使用这些作为选择粒子的随机数。（这会得到随机样本吗？）
+- (d) 对每个*i* ∈ *range(n)*，在范围 [*i/n*, (*i* + 1)/*n*) 内选择一个随机数，其中*n*是样本数。使用这些作为选择粒子的随机数。（这会得到随机样本吗？）
 
 对于每种方法，建议在何种情况下它可能是最佳方法。
 
-`test_sampling` 方法可用于从多个样本中生成统计数据。了解变异性如何随样本数量变化很有用。尝试用于少量样本和大量样本。
+`test_sampling`方法可用于从多个样本中生成统计数据。了解变异性如何随样本数量变化很有用。尝试用于少量样本和大量样本。
 
 ```python
 def test_sampling(dist, num_samples):
@@ -8585,7 +8827,7 @@ def test_sampling(dist, num_samples):
 # test_sampling({1:1, 2:2, 3:3, 4:4}, 100000)
 ```
 
-### 9.9.2 信念网络推理的采样方法
+#### 9.9.2 信念网络推理的采样方法
 
 *采样推理方法 (SamplingInferenceMethod)* 是一种*推理方法 (InferenceMethod)*，但其查询方法还接受样本数量和样本顺序（因子的排序）作为参数。最初的方法假设是信念网络（而非无向图模型）。
 
@@ -8600,7 +8842,7 @@ class SamplingInferenceMethod(InferenceMethod):
         raise NotImplementedError("SamplingInferenceMethod query") # 抽象方法
 ```
 
-### 9.9.3 拒绝采样
+#### 9.9.3 拒绝采样
 
 ```python
 class RejectionSampling(SamplingInferenceMethod):
@@ -8648,7 +8890,7 @@ def query(self, qvar, obs={}, number_samples=1000, sample_order=None):
     return dist
 ```
 
-### 9.9.4 似然加权
+#### 9.9.4 似然加权
 
 似然加权为每个样本包含一个权重。它不基于观测拒绝样本，而是根据观测的概率成比例地改变样本的权重。这个权重成为了变量本应被拒绝的概率。
 
@@ -8696,13 +8938,52 @@ class LikelihoodWeighting(SamplingInferenceMethod):
         return dist
 ```
 
-- **练习 9.2** 修改这个算法，使其使用建议分布进行**重要性采样**。它需要使用一个不同的分布来采样 `sample_one`，然后更新当前样本的权重。为测试，使用一个仅对部分变量指定概率的建议分布（算法在其他情况下使用网络的概率）。
+**练习 9.2** 修改这个算法，使其使用建议分布进行**重要性采样**。它需要使用一个不同的分布来采样`sample_one`，然后更新当前样本的权重。为测试，使用一个仅对部分变量指定概率的建议分布（算法在其他情况下使用网络的概率）。
 
-### 9.9.5 粒子滤波
+#### 9.9.5 粒子滤波
 
-在此实现中，一个粒子是一个 `{变量 : 值}` 的字典。因为向字典添加新值涉及副作用，所以在重采样期间需要复制字典。
+在此实现中，一个粒子是一个`{变量 : 值}`的字典。因为向字典添加新值涉及副作用，所以在重采样期间需要复制字典。
 
-## 9. 不确定性推理
+```python
+from probExamples import bn_report, Alarm, Fire, Leaving, Report, Smoke, Tamper
+bn_reportv = VE(bn_report) # 使用变量消除回答查询
+## bn_reportv.query(Tamper, {})
+## InferenceMethod.max_display_level = 0 # 显示无详细信息
+## bn_reportv.query(Leaving, {})
+## bn_reportv.query(Tamper, {}, elim_order=[Smoke, Report, Leaving, Alarm, Fire])
+## bn_reportv.query(Tamper, {Report:True})
+## bn_reportv.query(Tamper, {Report:True, Smoke:False})
+```
+
+```python
+from probExamples import bn_sprinkler, Season, Sprinkler, Rained,
+       Grass_wet, Grass_shiny, Shoes_wet
+bn_sprinklerv = VE(bn_sprinkler)
+## bn_sprinklerv.query(Shoes_wet, {})
+## bn_sprinklerv.query(Shoes_wet, {Rained:True})
+## bn_sprinklerv.query(Shoes_wet, {Grass_shiny:True})
+## bn_sprinklerv.query(Shoes_wet, {Grass_shiny:False, Rained:True})
+```
+
+```python
+from probExamples import bn_lr1, Cough, Fever, Sneeze, Cold, Flu, Covid
+vediag = VE(bn_lr1)
+## vediag.query(Cough, {})
+## vediag.query(Cold, {Cough:1, Sneeze:0, Fever:1})
+## vediag.query(Flu, {Cough:0, Sneeze:1, Fever:1})
+## vediag.query(Covid, {Cough:1, Sneeze:0, Fever:1})
+## vediag.query(Covid, {Cough:1, Sneeze:0, Fever:1, Flu:0})
+## vediag.query(Covid, {Cough:1, Sneeze:0, Fever:1, Flu:1})
+```
+
+```python
+if __name__ == "__main__":
+   InferenceMethod.testIM(VE)
+```
+
+
+
+## 9.9. 随机模拟
 
 ```python
 # probStochSim.py — (续)
@@ -8751,9 +9032,9 @@ class ParticleFiltering(SamplingInferenceMethod):
         return dist
 ```
 
-##### 重采样
+### 重采样
 
-重采样基于 *sample_multiple*，但适用于粒子数组。（旁注：Python 不允许我们直接使用 *sample_multiple*，因为它使用字典，而表示为字典的粒子不能作为字典的键）。
+重采样基于`sample_multiple`，但适用于粒子数组。（旁注：Python 不允许我们直接使用`sample_multiple`，因为它使用字典，而表示为字典的粒子不能作为字典的键）。
 
 ```python
 # probStochSim.py — (续)
@@ -8817,11 +9098,11 @@ if __name__ == "__main__":
     InferenceMethod.testIM(ParticleFiltering, threshold=0.1)
 ```
 
-- **练习 9.3** 这段代码不断重新生成给定其父变量的变量分布。实现以下一项或两项，并将其与原始方法进行比较。让 `cond_dist` 返回一个对应于分布的切片，然后使用切片而不是字典（列表切片不会生成新的数据结构）。让 `cond_dist` 记住它已经计算过的值，并只返回这些值。
+- **练习 9.3** 这段代码不断重新生成给定其父变量的变量分布。实现以下一项或两项，并将其与原始方法进行比较。让`cond_dist`返回一个对应于分布的切片，然后使用切片而不是字典（列表切片不会生成新的数据结构）。让`cond_dist`记住它已经计算过的值，并只返回这些值。
 
 ### 9.9.7 吉布斯采样
 
-以下实现了**吉布斯采样**，这是一种**马尔可夫链蒙特卡洛（MCMC）** 方法。
+以下实现了**吉布斯采样**，这是一种**马尔可夫链蒙特卡洛（MCMC）**方法。
 
 ```python
 import random
@@ -8838,7 +9119,7 @@ class GibbsSampling(SamplingInferenceMethod):
     def __init__(self, gm=None):
         SamplingInferenceMethod.__init__(self, gm)
         self.gm = gm
-```## 9.9. 随机模拟
+```
 
 ```python
 def query(self, qvar, obs={}, number_samples=1000, burn_in=100,
@@ -8907,85 +9188,17 @@ if __name__ == "__main__":
 
 **练习 9.5** 在此算法中，解释它在哪里计算了给定其马尔可夫毯的变量的概率。除了返回查询变量的样本平均值外，也可以返回给定其马尔可夫毯的查询变量概率的平均估计值。这会收敛到与给定代码相同的结果吗？它的收敛速度是更快、更慢还是相同？
 
-## 9.9.8 绘制随机模拟器的行为
+### 9.9.8 绘制随机模拟器的行为
 
 随机模拟运行每次执行都可能给出不同的答案。对于那些在样本数量趋于无穷大时极限答案相同的算法（所有这些算法都是如此），可以通过比较多次运行的准确性来比较算法。像方差这样的汇总统计量可能提供一些信息，但方差适用的假设（即分布近似为高斯分布）对于预测值有界且通常偏斜的情况可能不成立。
 
-绘制多次运行的预测分布更为合适。*plot_stats* 方法绘制特定变量（或对于配分函数）在多次相同算法运行中的预测值。*x* 轴是算法的预测值。*y* 轴是预测值小于或等于 *x* 值的运行次数。因此，这类似于预测值的累积分布，但 *y* 轴是计数。
+绘制多次运行的预测分布更为合适。`plot_stats`方法绘制特定变量（或对于配分函数）在多次相同算法运行中的预测值。`x`轴是算法的预测值。`y`轴是预测值小于或等于`x`值的运行次数。因此，这类似于预测值的累积分布，但`y`轴是计数。
 
 请注意，对于没有与观测一致的样本的运行（例如拒绝采样可能发生的情况），概率的预测值为 1.0（作为 0/0 的约定）。
 
-变量 *what* 包含查询变量，或者 *what* 是 "prob_ev"，即证据的概率。
+变量`what`包含查询变量，或者`what`是 "prob_ev"，即证据的概率。
 
-```python
-import matplotlib.pyplot as plt
 
-def plot_stats(method, qvar, qval, obs, number_runs=1000, **queryargs):
-    """Plots a cumulative distribution of the prediction of the model.
-    method is a InferenceMethod (that implements appropriate query(..))
-    plots P(qvar=qval | obs)
-    qvar is the query variable, qval is corresponding value
-    obs is the {variable:value} dictionary representing the observations
-    number_iterations is the number of runs that are plotted
-    **queryargs is the arguments to query (often number_samples for sampling methods)
-    """
-    plt.ion()
-    plt.xlabel("value")
-    plt.ylabel("Cumulative Number")
-    method.max_display_level, prev_mdl = 0, method.max_display_level #no
-            display
-    answers = [method.query(qvar,obs,**queryargs)
-                for i in range(number_runs)]
-    values = [ans[qval] for ans in answers]
-    label = f"""{method.method_name}
-        P({qvar}={qval}|{','.join(f'{var}={val}'
-                for (var,val) in obs.items())}"""
-    values.sort()
-    plt.plot(values,range(number_runs),label=label)
-    plt.legend() #loc="upper left"
-    plt.draw()
-    method.max_display_level = prev_mdl # restore display level
-
-# Try:
-# plot_stats(bn_reportr,Tamper,True,{Report:True,Smoke:True},
-#            number_samples=1000, number_runs=1000)
-# plot_stats(bn_reportL,Tamper,True,{Report:True,Smoke:True},
-#            number_samples=1000, number_runs=1000)
-# plot_stats(bn_reportp,Tamper,True,{Report:True,Smoke:True},
-#            number_samples=1000, number_runs=1000)
-# plot_stats(bn_reportr,Tamper,True,{Report:True,Smoke:True},
-#            number_samples=100, number_runs=1000)
-# plot_stats(bn_reportL,Tamper,True,{Report:True,Smoke:True},
-#            number_samples=100, number_runs=1000)
-# plot_stats(bn_reportg,Tamper,True,{Report:True,Smoke:True},
-#            number_samples=1000, number_runs=1000)
-
-def plot_mult(methods, example, qvar, qval, obs, number_samples=1000,
-              number_runs=1000):
-    for method in methods:
-        solver = method(example)
-        if isinstance(method,SamplingInferenceMethod):
-            plot_stats(solver, qvar, qval, obs,
-                       number_samples=number_samples, number_runs=number_runs)
-        else:
-            plot_stats(solver, qvar, qval, obs, number_runs=number_runs)
-
-from probRC import ProbRC
-# Try following (but it takes a while..)
-methods =
-[ProbRC,RejectionSampling,LikelihoodWeighting,ParticleFiltering,GibbsSampling]
-#plot_mult(methods,bn_report,Tamper,True,{Report:True,Smoke:False},number_samples=100,
-    number_runs=1000)
-#
-    plot_mult(methods,bn_report,Tamper,True,{Report:False,Smoke:True},number_samples=100,
-    number_runs=1000)
-#
-# Sprinkler Example:
-#
-    plot_stats(bn_sprinklerr,Shoes_wet,True,{Grass_shiny:True,Rained:True},number_samples=1000)
-#
-    plot_stats(bn_sprinklerL,Shoes_wet,True,{Grass_shiny:True,Rained:True},number_samples=1000)
-```
 
 ## 9.10 隐马尔可夫模型
 
@@ -9112,7 +9325,7 @@ class HMMVEFilter(Displayable):
 
 ## 9.10. 隐马尔可夫模型
 
-以下是对 hmm1 的一些查询。
+以下是对 `hmm1` 的一些查询。
 
 ```python
 96 hmm1f1 = HMMVEfilter(hmm1)
@@ -9142,22 +9355,26 @@ class HMMVEFilter(Displayable):
 
 书中的定位示例是一个受控HMM，其中每个时间步有一个给定的动作，且转移依赖于该动作。
 
+
+
+# 9.10 隐马尔可夫模型
+
 ```python
-11 from probHMM import HMMVEfilter, HMM
-12 from display import Displayable
-13 import matplotlib.pyplot as plt
-14 from matplotlib.widgets import Button, CheckButtons
-15
-16 class HMM_Controlled(HMM):
-17     """一个受控HMM，其中转移概率依赖于
-18         动作。
-19     """
-20     def __init__(self, states, obsvars, pobs, act2trans, indist):
-21         self.act2trans = act2trans
-22         HMM.__init__(self, states, obsvars, pobs, None, indist)
+from probHMM import HMMVEfilter, HMM
+from display import Displayable
+import matplotlib.pyplot as plt
+from matplotlib.widgets import Button, CheckButtons
+
+class HMM_Controlled(HMM):
+    """一个受控HMM，其中转移概率依赖于
+        动作。
+    """
+    def __init__(self, states, obsvars, pobs, act2trans, indist):
+        self.act2trans = act2trans
+        HMM.__init__(self, states, obsvars, pobs, None, indist)
 ```
 
-它没有转移概率，而是有一个从动作到转移概率的函数 `act2trans`。任何算法都需要根据动作选择转移概率。
+它没有转移概率，而是有一个从动作到转移概率的函数`act2trans`。任何算法都需要根据动作选择转移概率。
 
 ```python
 local_states = list(range(16))
@@ -9202,72 +9419,67 @@ loc_filt = HMM_Local(hmm_16pos)
 
 ```python
 class Show_Localization(Displayable):
-```
+    def __init__(self,hmm, fontsize=10):
+        self.hmm = hmm
+        self.fontsize = fontsize
+        self.loc_filt = HMM_Local(hmm)
+        fig,(self.ax) = plt.subplots()
+        plt.subplots_adjust(bottom=0.2)
+        ## 设置按钮：
+        left_butt = Button(plt.axes([0.05,0.02,0.1,0.05]), "left")
+        left_butt.label.set_fontsize(self.fontsize)
+        left_butt.on_clicked(self.left)
+        right_butt = Button(plt.axes([0.25,0.02,0.1,0.05]), "right")
+        right_butt.label.set_fontsize(self.fontsize)
+        right_butt.on_clicked(self.right)
+        door_butt = Button(plt.axes([0.45,0.02,0.1,0.05]), "door")
+        door_butt.label.set_fontsize(self.fontsize)
+        door_butt.on_clicked(self.door)
+        nogo_butt = Button(plt.axes([0.65,0.02,0.1,0.05]), "no door")
+        nogo_butt.label.set_fontsize(self.fontsize)
+        nogo_butt.on_clicked(self.nodoor)
+        reset_butt = Button(plt.axes([0.85,0.02,0.1,0.05]), "reset")
+        reset_butt.label.set_fontsize(self.fontsize)
+        reset_butt.on_clicked(self.reset)
+        ## 绘制分布
+        plt.subplot(1, 1, 1)
+        self.draw_dist()
+        plt.show()
 
-## 9.10. 隐马尔可夫模型
+    def draw_dist(self):
+        self.ax.clear()
+        plt.ylim(0,1)
+        plt.ylabel("Probability", fontsize=self.fontsize)
+        plt.xlabel("Location", fontsize=self.fontsize)
+        plt.title("Location Probability Distribution",
+                  fontsize=self.fontsize)
+        plt.xticks(self.hmm.states,fontsize=self.fontsize)
+        plt.yticks(fontsize=self.fontsize)
+        vals = [self.loc_filt.state_dist[i] for i in self.hmm.states]
+        self.bars = self.ax.bar(self.hmm.states, vals, color='black')
+        self.ax.bar_label(self.bars,[f"{v:.2f}".format(v=v) for v in vals],
+                          padding = 1, fontsize=self.fontsize)
+        plt.draw()
 
-```python
-def __init__(self,hmm, fontsize=10):
-    self.hmm = hmm
-    self.fontsize = fontsize
-    self.loc_filt = HMM_Local(hmm)
-    fig,(self.ax) = plt.subplots()
-    plt.subplots_adjust(bottom=0.2)
-    ## 设置按钮：
-    left_butt = Button(plt.axes([0.05,0.02,0.1,0.05]), "left")
-    left_butt.label.set_fontsize(self.fontsize)
-    left_butt.on_clicked(self.left)
-    right_butt = Button(plt.axes([0.25,0.02,0.1,0.05]), "right")
-    right_butt.label.set_fontsize(self.fontsize)
-    right_butt.on_clicked(self.right)
-    door_butt = Button(plt.axes([0.45,0.02,0.1,0.05]), "door")
-    door_butt.label.set_fontsize(self.fontsize)
-    door_butt.on_clicked(self.door)
-    nogo_butt = Button(plt.axes([0.65,0.02,0.1,0.05]), "no door")
-    nogo_butt.label.set_fontsize(self.fontsize)
-    nogo_butt.on_clicked(self.nodoor)
-    reset_butt = Button(plt.axes([0.85,0.02,0.1,0.05]), "reset")
-    reset_butt.label.set_fontsize(self.fontsize)
-    reset_butt.on_clicked(self.reset)
-    ## 绘制分布
-    plt.subplot(1, 1, 1)
-    self.draw_dist()
-    plt.show()
+    def left(self,event):
+        self.loc_filt.go("left")
+        self.draw_dist()
 
-def draw_dist(self):
-    self.ax.clear()
-    plt.ylim(0,1)
-    plt.ylabel("Probability", fontsize=self.fontsize)
-    plt.xlabel("Location", fontsize=self.fontsize)
-    plt.title("Location Probability Distribution",
-              fontsize=self.fontsize)
-    plt.xticks(self.hmm.states,fontsize=self.fontsize)
-    plt.yticks(fontsize=self.fontsize)
-    vals = [self.loc_filt.state_dist[i] for i in self.hmm.states]
-    self.bars = self.ax.bar(self.hmm.states, vals, color='black')
-    self.ax.bar_label(self.bars,[f"{v:.2f}".format(v=v) for v in vals],
-                      padding = 1, fontsize=self.fontsize)
-    plt.draw()
+    def right(self,event):
+        self.loc_filt.go("right")
+        self.draw_dist()
 
-def left(self,event):
-    self.loc_filt.go("left")
-    self.draw_dist()
+    def door(self,event):
+        self.loc_filt.observe({'door':True})
+        self.draw_dist()
 
-def right(self,event):
-    self.loc_filt.go("right")
-    self.draw_dist()
+    def nodoor(self,event):
+        self.loc_filt.observe({'door':False})
+        self.draw_dist()
 
-def door(self,event):
-    self.loc_filt.observe({'door':True})
-    self.draw_dist()
-
-def nodoor(self,event):
-    self.loc_filt.observe({'door':False})
-    self.draw_dist()
-
-def reset(self,event):
-    self.loc_filt.state_dist = {i:1/16 for i in range(16)}
-    self.draw_dist()
+    def reset(self,event):
+        self.loc_filt.state_dist = {i:1/16 for i in range(16)}
+        self.draw_dist()
 
 # sl = Show_Localization(hmm_16pos)
 # sl = Show_Localization(hmm_16pos, fontsize=15) # 用于演示 - 扩大窗口
@@ -9275,7 +9487,7 @@ def reset(self,event):
 
 ## 9.10.3 面向隐马尔可夫模型的粒子滤波
 
-在这个实现中，粒子只是一个状态。如果你想做某种形式的平滑，粒子可能应该是一个状态历史。这维护了 *粒子*（一个状态数组）和 *权重*（一个（非负）实数数组），其中 *权重[i]* 是 *粒子[i]* 的权重。
+在这个实现中，粒子只是一个状态。如果你想做某种形式的平滑，粒子可能应该是一个状态历史。这维护了*粒子*（一个状态数组）和*权重*（一个（非负）实数数组），其中`weights[i]`是`particles[i]`的权重。
 
 ```python
 from display import Displayable
@@ -9336,7 +9548,7 @@ class HMMparticleFilter(Displayable):
         self.weights = [1] * len(self.particles)
 ```
 
-以下是一些针对 hmm1 的查询。
+以下是一些针对`hmm1`的查询。
 
 ```python
 hmm1pf1 = HMMParticleFilter(hmm1)
@@ -9361,38 +9573,40 @@ hmm1pf1 = HMMParticleFilter(hmm1)
 
 以下代码对生成示例很有用。
 
+
+
 ```python
-def simulate(hmm,horizon):
+def simulate(hmm, horizon):
     """返回长度为 horizon 的（状态序列，观测序列）对。
     对于每个时间步 t，智能体处于状态序列[状态序列(t)]并
     观测到观测序列[观测序列(t)]
     """
     state = sample_one(hmm.indist)
-    obsseq=[]
-    stateseq=[]
+    obsseq = []
+    stateseq = []
     for time in range(horizon):
         stateseq.append(state)
-        newobs = {obs:sample_one({0:1-hmm.pobs[obs][state],1:hmm.pobs[obs][state]}) for obs in hmm.obsvars}
+        newobs = {obs: sample_one({0: 1 - hmm.pobs[obs][state], 1: hmm.pobs[obs][state]}) for obs in hmm.obsvars}
         obsseq.append(newobs)
         state = sample_one(hmm.trans[state])
-    return stateseq,obsseq
+    return stateseq, obsseq
 
-def simobs(hmm,stateseq):
+def simobs(hmm, stateseq):
     """为状态序列返回观测序列"""
-    obsseq=[]
+    obsseq = []
     for state in stateseq:
-        newobs = {obs:sample_one({0:1-hmm.pobs[obs][state],1:hmm.pobs[obs][state]}) for obs in hmm.obsvars}
+        newobs = {obs: sample_one({0: 1 - hmm.pobs[obs][state], 1: hmm.pobs[obs][state]}) for obs in hmm.obsvars}
         obsseq.append(newobs)
     return obsseq
 
-def create_eg(hmm,n):
+def create_eg(hmm, n):
     """为 horizon n 创建带标注的示例"""
-    seq,obs = simulate(hmm,n)
-    print("真实状态序列:",seq)
-    print("观测序列:\n",obs)
+    seq, obs = simulate(hmm, n)
+    print("真实状态序列:", seq)
+    print("观测序列:\n", obs)
     hmmfilter = HMMEfilter(hmm)
     dist = hmmfilter.filter(obs)
-    print("得到的状态分布:\n",dist)
+    print("得到的状态分布:\n", dist)
 ```
 
 ## 9.11 动态信念网络
@@ -9400,6 +9614,7 @@ def create_eg(hmm,n):
 **动态信念网络（DBN）** 是一种在时间上延伸的信念网络。在 DBN 中可以采用多种方式进行推理，包括：
 
 - 将 DBN 展开一段时间，并使用标准的信念网络推理。需要在网络展开中最晚的时间是最新观测的时间或查询的时间（取较晚者）。这允许我们在任何时间观测任何变量，并在任何时间查询任何变量。这在第 9.11.2 节中介绍。
+
 - 展开的信念网络可能非常大，而我们可能只对询问“当前”感兴趣。在这种情况下，我们可以只表示“当前”的变量。在这种方法中，我们可以观测和查询当前变量。然后我们可以移动到下一个时间步。这不允许任意的历史查询（关于过去或未来），但可以简单得多。这在第 9.11.3 节中介绍。
 
 ## 9.11.1 表示动态信念网络
@@ -9407,7 +9622,9 @@ def create_eg(hmm,n):
 要指定一个 DBN，请考虑“当前”的分布。“当前”将表示为时间 1。每个变量都有一个对应的前一变量；这些变量将一起创建。动态信念网络由以下部分组成：
 
 - 一组特征。变量是一个特征-时间对。
+
 - 关于“当前”（时间 1）特征的初始分布。这是一个所有变量都是时间 1 变量的信念网络。
+
 - 动态性的规范。我们定义“当前”（时间 1）的变量如何依赖于“当前”和前一时间（时间 0）的变量，使得图是无环的。
 
 ```python
@@ -9419,77 +9636,72 @@ from display import Displayable
 
 class DBNvariable(Variable):
     """一个包含阶段（时间）的随机变量
+    """
+
+    def __init__(self, name, domain=[False, True], index=1):
+        Variable.__init__(self, f"{name}_{index}", domain)
+        self.basename = name
+        self.domain = domain
+        self.index = index
+        self.previous = None
+
+    def __lt__(self, other):
+        if self.name != other.name:
+            return self.name < other.name
+        else:
+            return self.index < other.index
+
+    def __gt__(self, other):
+        return other < self
 ```
 
-## 9. 基于不确定性的推理
-
-一个变量可以同时拥有名称和索引。索引默认值为 1。 """
-
-```
-def __init__(self,name,domain=[False,True],index=1):
-    Variable.__init__(self,f"{name}_{index}",domain)
-    self.basename = name
-    self.domain = domain
-    self.index = index
-    self.previous = None
-
-def __lt__(self,other):
-    if self.name != other.name:
-        return self.name<other.name
-    else:
-        return self.index<other.index
-
-def __gt__(self,other):
-    return other<self
-```
-
-```
-def variable_pair(name,domain=[False,True]):
+```python
+def variable_pair(name, domain=[False, True]):
     """返回一个变量及其前驱。用于定义
     2阶段动态贝叶斯网络。
     如果名称是 X，则返回变量对 X_prev, X_now。"""
-    var_now = DBNvariable(name,domain,index='now')
-    var_prev = DBNvariable(name,domain,index='prev')
+    var_now = DBNvariable(name, domain, index='now')
+    var_prev = DBNvariable(name, domain, index='prev')
     var_now.previous = var_prev
     return var_prev, var_now
 ```
 
-**因子重命名 (FactorRename)** 是一个因子，是将原因子中的变量重命名后得到的结果。它接受一个因子 *fac* 和一个 {新名 : 旧名} 的字典，其中 *新名* 是结果因子中变量的名称，*旧名* 是 *fac* 中对应的名称。此操作假定所有变量都被重命名。
+**因子重命名 (FactorRename)** 是一个因子，是将原因子中的变量重命名后得到的结果。它接受一个因子 `fac` 和一个 `{新名 : 旧名}` 的字典，其中 `新名` 是结果因子中变量的名称，`旧名` 是 `fac` 中对应的名称。此操作假定所有变量都被重命名。
 
-```
+```python
 class FactorRename(Factor):
-    def __init__(self,fac,renaming):
+    def __init__(self, fac, renaming):
         """一个重命名后的因子。
         fac 是一个因子
         renaming 是一个 {new:old} 形式的字典，其中 old 和 new
         是变量，
         并且 fac 中的变量在 renaming 中恰好出现一次。
         """
-        Factor.__init__(self,[n for (n,o) in renaming.items() if o in
-                             fac.variables])
+        Factor.__init__(self, [n for (n, o) in renaming.items() if o in
+                               fac.variables])
         self.orig_fac = fac
         self.renaming = renaming
 
-    def get_value(self,assignment):
-        return self.orig_fac.get_value({self.renaming[var]:val
-                                        for (var,val) in assignment.items()})
+    def get_value(self, assignment):
+        return self.orig_fac.get_value({self.renaming[var]: val
+                                        for (var, val) in assignment.items()})
 ```
 
 以下类重命名了条件概率分布的变量。它用于模板模型（例如，动态决策网络或关系模型）。
 
-```
-_probDBN.py — (续)
+```python
+# _probDBN.py — (续)
 class CPDrename(FactorRename, CPD):
     def __init__(self, cpd, renaming):
-        renaming_inverse = {old:new for (new,old) in renaming.items()}
-        CPD.__init__(self,renaming_inverse[cpd.child],[renaming_inverse[p]
-                         for p in cpd.parents])
+        renaming_inverse = {old: new for (new, old) in renaming.items()}
+        CPD.__init__(self, renaming_inverse[cpd.child], [renaming_inverse[p]
+                                                         for p in cpd.parents])
         self.orig_fac = cpd
         self.renaming = renaming
 ```
 
-```
-_probDBN.py — (续)
+```python
+# _probDBN.py — (续)
 class DBN(Displayable):
     """平稳动态信念网络的类。
     * name 是动态信念网络的名称。
@@ -9501,191 +9713,124 @@ class DBN(Displayable):
     转移因子图 + 初始因子图必须是无环的。
     """
     def __init__(self, title, vars_now, transition_factors=None,
-                init_factors=None):
+                 init_factors=None):
         self.title = title
         self.vars_now = vars_now
         self.vars_prev = [v.previous for v in vars_now]
         self.transition_factors = transition_factors
         self.init_factors = init_factors
         self.var_index = {}  # var_index[v] 是变量 v 的索引
-        for i,v in enumerate(vars_now):
-            self.var_index[v]=i
+        for i, v in enumerate(vars_now):
+            self.var_index[v] = i
 ```
 
 这是一个包含 3 个变量的动态贝叶斯网络示例：
 
-```
-_probDBN.py — (续)
-A0,A1 = variable_pair("A", domain=[False,True])
-B0,B1 = variable_pair("B", domain=[False,True])
-C0,C1 = variable_pair("C", domain=[False,True])
+```python
+# _probDBN.py — (续)
+A0, A1 = variable_pair("A", domain=[False, True])
+B0, B1 = variable_pair("B", domain=[False, True])
+C0, C1 = variable_pair("C", domain=[False, True])
 
 # 动态过程
-pc = Prob(C1,[B1,C0],[[[0.03,0.97],[0.38,0.62]],[[0.23,0.77],[0.78,0.22]]])
-pb = Prob(B1,[A0,A1],[[[0.5,0.5],[0.77,0.23]],[[0.4,0.6],[0.83,0.17]]])
-pa = Prob(A1,[A0,B0],[[[0.1,0.9],[0.65,0.35]],[[0.3,0.7],[0.8,0.2]]])
+pc = Prob(C1, [B1, C0], [[[0.03, 0.97], [0.38, 0.62]], [[0.23, 0.77], [0.78, 0.22]]])
+pb = Prob(B1, [A0, A1], [[[0.5, 0.5], [0.77, 0.23]], [[0.4, 0.6], [0.83, 0.17]]])
+pa = Prob(A1, [A0, B0], [[[0.1, 0.9], [0.65, 0.35]], [[0.3, 0.7], [0.8, 0.2]]])
 ```
 
-```
+```python
 # 初始分布
-pa0 = Prob(A1,[],[0.9,0.1])
-pb0 = Prob(B1,[A1],[[0.3,0.7],[0.8,0.2]])
-pc0 = Prob(C1,[],[0.2,0.8])
+pa0 = Prob(A1, [], [0.9, 0.1])
+pb0 = Prob(B1, [A1], [[0.3, 0.7], [0.8, 0.2]])
+pc0 = Prob(C1, [], [0.2, 0.8])
 
-dbn1 = DBN("Simple DBN",[A1,B1,C1],[pa,pb,pc],[pa0,pb0,pc0])
+dbn1 = DBN("Simple DBN", [A1, B1, C1], [pa, pb, pc], [pa0, pb0, pc0])
 ```
 
 以下是动物位置识别示例：
 
-```
+```python
 from probHMM import closeMic, farMic, midMic, sm, mmc, sc, mcm, mcc
 
-Pos_0,Pos_1 = variable_pair("Position",domain=[0,1,2,3])
-Mic1_0,Mic1_1 = variable_pair("Mic1")
-Mic2_0,Mic2_1 = variable_pair("Mic2")
-Mic3_0,Mic3_1 = variable_pair("Mic3")
+Pos_0, Pos_1 = variable_pair("Position", domain=[0, 1, 2, 3])
+Mic1_0, Mic1_1 = variable_pair("Mic1")
+Mic2_0, Mic2_1 = variable_pair("Mic2")
+Mic3_0, Mic3_1 = variable_pair("Mic3")
 
 # 条件概率 - sm, mmc 等值请参见 hmm 模块
 ppos = Prob(Pos_1, [Pos_0],
-[[sm, mmc, mmc, mmc], #之前在中间
-[mcm, sc, mcc, mcc], #之前在角落 1
-[mcm, mcc, sc, mcc], #之前在角落 2
-[mcm, mcc, mcc, sc]]) #之前在角落 3
-pm1 = Prob(Mic1_1, [Pos_1], [[1-midMic, midMic], [1-closeMic, closeMic],
-[1-farMic, farMic], [1-farMic, farMic]])
-pm2 = Prob(Mic2_1, [Pos_1], [[1-midMic, midMic], [1-farMic, farMic],
-[1-closeMic, closeMic], [1-farMic, farMic]])
-pm3 = Prob(Mic3_1, [Pos_1], [[1-midMic, midMic], [1-farMic, farMic],
-[1-farMic, farMic], [1-closeMic, closeMic]])
-ipos = Prob(Pos_1,[], [0.25, 0.25, 0.25, 0.25])
-dbn_an =DBN("Animal DBN",[Pos_1,Mic1_1,Mic2_1,Mic3_1],
-[ppos, pm1, pm2, pm3],
-[ipos, pm1, pm2, pm3])
+            [[sm, mmc, mmc, mmc],  # 之前在中间
+             [mcm, sc, mcc, mcc],  # 之前在角落 1
+             [mcm, mcc, sc, mcc],  # 之前在角落 2
+             [mcm, mcc, mcc, sc]])  # 之前在角落 3
+pm1 = Prob(Mic1_1, [Pos_1], [[1 - midMic, midMic], [1 - closeMic, closeMic],
+                             [1 - farMic, farMic], [1 - farMic, farMic]])
+pm2 = Prob(Mic2_1, [Pos_1], [[1 - midMic, midMic], [1 - farMic, farMic],
+                             [1 - closeMic, closeMic], [1 - farMic, farMic]])
+pm3 = Prob(Mic3_1, [Pos_1], [[1 - midMic, midMic], [1 - farMic, farMic],
+                             [1 - farMic, farMic], [1 - closeMic, closeMic]])
+ipos = Prob(Pos_1, [], [0.25, 0.25, 0.25, 0.25])
+dbn_an = DBN("Animal DBN", [Pos_1, Mic1_1, Mic2_1, Mic3_1],
+             [ppos, pm1, pm2, pm3],
+             [ipos, pm1, pm2, pm3])
 ```
 
 ### 9.11.2 展开动态信念网络
 
-```
+```python
 class BNfromDBN(BeliefNetwork):
     """从动态信念网络展开得到的信念网络
     """
 
-    def __init__(self,dbn,horizon):
+    def __init__(self, dbn, horizon):
         """dbn 是要展开的动态信念网络。
         horizon>0 是步数（因此每个动态信念网络变量将会有 horizon+1
         个时间步的变量）。
         """
         self.name2var = {var.basename:
-        [DBNvariable(var.basename,var.domain,index) for index in
-        range(horizon+1)]
-        for var in dbn.vars_now}
-        self.display(1,f"name2var={self.name2var}")
+                         [DBNvariable(var.basename, var.domain, index) for index in
+                          range(horizon + 1)]
+                         for var in dbn.vars_now}
+        self.display(1, f"name2var={self.name2var}")
         variables = {v for vs in self.name2var.values() for v in vs}
-        self.display(1,f"variables={variables}")
-        bnfactors = {CPDrename(fac,{self.name2var[var.basename][0]:var
-                                    for var in fac.variables})
-                    for fac in dbn.init_factors}
-        bnfactors |= {CPDrename(fac,{self.name2var[var.basename][i]:var
-                                    for var in fac.variables if
-                                    var.index=='prev'}
-                               | {self.name2var[var.basename][i+1]:var
-                                  for var in fac.variables if
-                                  var.index=='now'})
-                    for fac in dbn.transition_factors
-                    for i in range(horizon)}
-        self.display(1,f"bnfactors={bnfactors}")
+        self.display(1, f"variables={variables}")
+        bnfactors = {CPDrename(fac, {self.name2var[var.basename][0]: var
+                                     for var in fac.variables})
+                     for fac in dbn.init_factors}
+        bnfactors |= {CPDrename(fac, {self.name2var[var.basename][i]: var
+                                      for var in fac.variables if
+                                      var.index == 'prev'}
+                                | {self.name2var[var.basename][i + 1]: var
+                                   for var in fac.variables if
+                                   var.index == 'now'})
+                     for fac in dbn.transition_factors
+                     for i in range(horizon)}
+        self.display(1, f"bnfactors={bnfactors}")
         BeliefNetwork.__init__(self, dbn.title, variables, bnfactors)
 ```
 
 以下是两个示例。请注意，我们需要使用 `bn.name2var['B'][2]` 来获取变量 `B2`（时间步为 2 的 B）。
 
-```
-python
+```python
 # 尝试
-#from probRC import ProbRC
-#bn = BNfromDBN(dbn,2) # 构建信念网络
-#drc = ProbRC(bn)       # 初始化递归条件推理
-#B2 = bn.name2var['B'][2]
-#drc.query(B2) #P(B2)
-#drc.query(bn.name2var['B'][1],{bn.name2var['B'][0]:True,bn.name2var['C'][1]:False})
-#P(B1|B0,C1)
+# from probRC import ProbRC
+# bn = BNfromDBN(dbn, 2)  # 构建信念网络
+# drc = ProbRC(bn)        # 初始化递归条件推理
+# B2 = bn.name2var['B'][2]
+# drc.query(B2)  # P(B2)
+# drc.query(bn.name2var['B'][1], {bn.name2var['B'][0]: True, bn.name2var['C'][1]: False})
+# P(B1|B0,C1)
 ```
 
 ### 9.11.3 动态信念网络滤波
 
 如果我们只想询问当前状态的问题，可以通过遗忘历史变量来节省空间。
 
-```
-python
-class DBNVFilter(VE):
-    def __init__(self,dbn):
-        self.dbn = dbn
-        self.current_factors = dbn.init_factors
-        self.current_obs = {}
-    
-    def observe(self, obs):
-        """用新的观测 obs 更新当前的观测。
-        obs 是一个 变量:值 的字典，其中变量是当前变量。
-        """
-        assert all(self.current_obs[var]==obs[var] for var in obs
-                   if var in self.current_obs),"不一致的当前观测"
-        self.current_obs.update(obs) # 注意 'update' 是字典方法
-    
-    def query(self,var):
-        """返回当前变量 var 的后验概率"""
-        return VE(GraphicalModel(self.dbn.title,self.dbn.vars_now,self.current_factors)).query(var,self.current_obs)
-    
-    def advance(self):
-        """推进到下一个时间步"""
-        prev_factors = [self.make_previous(fac) for fac in
-            self.current_factors]
-        prev_obs = {var.previous:val for var,val in
-            self.current_obs.items()}
-        two_stage_factors = prev_factors + self.dbn.transition_factors
-        self.current_factors = self.elim_vars(two_stage_factors,self.dbn.vars_prev,prev_obs)
-        self.current_obs = {}
-    
-    def make_previous(self,fac):
-        """从 fac 创建新因子，其中 fac 中的当前变量
-        被重命名为前驱变量。
-        """
-        return FactorRename(fac, {var.previous:var for var in
-            fac.variables})
-    
-    def elim_vars(self,factors, vars, obs):
-        for var in vars:
-            if var in obs:
-                factors = [self.project_observations(fac,obs) for fac in
-                    factors]
-            else:
-                factors = self.eliminate_var(factors, var)
-        return factors
-```
 
-查询示例：
 
-```
-probDBN.py — (续)
-#df = DBNVFilter(dbn1)
-#df.observe({B1:True}); df.advance(); df.observe({C1:False})
-#df.query(B1)  #P(B1|B0,C1)
-#df.advance(); df.query(B1)
-#dfa = DBNVFilter(dbn_an)
-# dfa.observe({Mic1_1:0, Mic2_1:1, Mic3_1:1})
-# dfa.advance()
-# dfa.observe({Mic1_1:1, Mic2_1:0, Mic3_1:1})
-# dfa.query(Pos_1)
-```
+# 带不确定性的学习
 
-https://aipython.org
-
-版本 0.9.12
-
-2024 年 1 月 18 日
-
-## 带不确定性的学习
-
-### 10.1 贝叶斯学习
+## 10.1 贝叶斯学习
 
 本节包含（离散化的）贝塔分布的两个实现。第一个将贝叶斯学习表示为一个信念网络。第二个是一个理解贝塔分布的交互式工具。
 
@@ -9725,7 +9870,7 @@ def coinTossBN(num_bins = 10):
 # coinRC.show_post({tosses[0]: 'heads',tosses[1]: 'heads',tosses[2]: 'tails'})
 ```
 
-图10.2展示了在给定一些观测集合下贝塔分布（即上一个信念网络中的*P.head*变量）的图示。
+图10.2展示了在给定一些观测集合下贝塔分布（即上一个信念网络中的`P.head`变量）的图示。
 
 这是一个由以下交互式工具生成的图示。
 
@@ -9805,14 +9950,15 @@ class Show_Beta(Displayable):
 # s1 = Show_Beta(100, fontsize=15) # for demos - enlarge window
 ```
 
-### 10.2 K均值聚类
+## 10.2 K均值聚类
 
 K均值学习器维护两个列表，这两个列表作为足够的统计量，用于对样本进行分类和学习分类规则：
 
-- class_counts是一个列表，其中class_counts[c]是训练集中类别为c的样本数量。
-- feature_sum是一个列表，其中feature_sum[i][c]是类别c的成员在第i个特征上的值之和。第i个特征在类别c中的平均值为
+- `class_counts`是一个列表，其中`class_counts[c]`是训练集中类别为`c`的样本数量。
 
-该类通过随机将样本分配到各个类别来初始化，并更新class_counts和feature_sum的统计量。
+- `feature_sum`是一个列表，其中`feature_sum[i][c]`是类别`c`的成员在第`i`个特征上的值之和。第`i`个特征在类别`c`中的平均值为
+
+该类通过随机将样本分配到各个类别来初始化，并更新`class_counts`和`feature_sum`的统计量。
 
 ```python
 from learnProblem import Data_set, Learner, Data_from_file
@@ -9843,62 +9989,134 @@ class K_means_learner(Learner):
 一个类别（的均值）与一个样本之间的距离，是所有特征上该类别均值与样本值之差的平方和。
 
 ```python
-    def distance(self,cl,eg):
-        """distance of the eg from the mean of the class"""
-        return sum( (self.class_prediction(ind,cl)-feat(eg))**2
-                    for (ind,feat) in
-                    enumerate(self.dataset.input_features))
-
-    def class_prediction(self,feat_ind,cl):
-        """prediction of the class cl on the feature with index feat_ind"""
-        if self.class_counts[cl] == 0:
-            return 0 # there are no examples so we can choose any value
-        else:
-            return self.feature_sum[feat_ind][cl]/self.class_counts[cl]
-
-    def class_of_eg(self,eg):
-        """class to which eg is assigned"""
-        return (min((self.distance(cl,eg),cl)
-                    for cl in range(self.num_classes)))[1]
-        # second element of tuple, which is a class with minimum distance
+class DBNVFilter(VE):
+    def __init__(self,dbn):
+        self.dbn = dbn
+        self.current_factors = dbn.init_factors
+        self.current_obs = {}
+    
+    def observe(self, obs):
+        """用新的观测 obs 更新当前的观测。
+        obs 是一个 变量:值 的字典，其中变量是当前变量。
+        """
+        assert all(self.current_obs[var]==obs[var] for var in obs
+                   if var in self.current_obs),"不一致的当前观测"
+        self.current_obs.update(obs) # 注意 'update' 是字典方法
+    
+    def query(self,var):
+        """返回当前变量 var 的后验概率"""
+        return VE(GraphicalModel(self.dbn.title,self.dbn.vars_now,self.current_factors)).query(var,self.current_obs)
+    
+    def advance(self):
+        """推进到下一个时间步"""
+        prev_factors = [self.make_previous(fac) for fac in
+            self.current_factors]
+        prev_obs = {var.previous:val for var,val in
+            self.current_obs.items()}
+        two_stage_factors = prev_factors + self.dbn.transition_factors
+        self.current_factors = self.elim_vars(two_stage_factors,self.dbn.vars_prev,prev_obs)
+        self.current_obs = {}
+    
+    def make_previous(self,fac):
+        """从 fac 创建新因子，其中 fac 中的当前变量
+        被重命名为前驱变量。
+        """
+        return FactorRename(fac, {var.previous:var for var in
+            fac.variables})
+    
+    def elim_vars(self,factors, vars, obs):
+        for var in vars:
+            if var in obs:
+                factors = [self.project_observations(fac,obs) for fac in
+                    factors]
+            else:
+                factors = self.eliminate_var(factors, var)
+        return factors
 ```
 
-K均值算法的一步更新会修改*class_counts*和*feature_sum*。它使用旧值来确定类别，从而计算出*class_counts*和*feature_sum*的新值。最后，它判断这些值是否发生变化，然后用新值替换旧值。它返回一个指示值，表明这些值是否稳定（未改变）。
+查询示例：
 
 ```python
-    def k_means_step(self):
-        """Updates the model with one step of k-means.
-        Returns whether the assignment is stable.
-        """
-        new_class_counts = [0]*self.num_classes
-```python
-# feature_sum[i][c] 是特征i在类别c中的值的总和。
-c
-new_feature_sum = [[0]*self.num_classes
-for feat in self.dataset.input_features]
-for eg in self.dataset.train:
-    cl = self.class_of_eg(eg)
-    new_class_counts[cl] += 1
-    for (ind,feat) in enumerate(self.dataset.input_features):
-        new_feature_sum[ind][cl] += feat(eg)
-stable = (new_class_counts == self.class_counts) and
-    (self.feature_sum == new_feature_sum)
-self.class_counts = new_class_counts
-self.feature_sum = new_feature_sum
-self.num_iterations += 1
-return stable
+probDBN.py — (续)
+#df = DBNVFilter(dbn1)
+#df.observe({B1:True}); df.advance(); df.observe({C1:False})
+#df.query(B1)  #P(B1|B0,C1)
+#df.advance(); df.query(B1)
+#dfa = DBNVFilter(dbn_an)
+# dfa.observe({Mic1_1:0, Mic2_1:1, Mic3_1:1})
+# dfa.advance()
+# dfa.observe({Mic1_1:1, Mic2_1:0, Mic3_1:1})
+# dfa.query(Pos_1)
+```
+
+https://aipython.org
+
+版本 0.9.12
+
+2024 年 1 月 18 日
+
+
+
+# K-Means 算法实现
 
 ```python
-def learn(self,n=100):
+def distance(self, cl, eg):
+    """distance of the eg from the mean of the class"""
+    return sum((self.class_prediction(ind, cl) - feat(eg))**2
+               for (ind, feat) in
+               enumerate(self.dataset.input_features))
+
+def class_prediction(self, feat_ind, cl):
+    """prediction of the class cl on the feature with index feat_ind"""
+    if self.class_counts[cl] == 0:
+        return 0  # there are no examples so we can choose any value
+    else:
+        return self.feature_sum[feat_ind][cl] / self.class_counts[cl]
+
+def class_of_eg(self, eg):
+    """class to which eg is assigned"""
+    return (min((self.distance(cl, eg), cl)
+                for cl in range(self.num_classes)))[1]
+    # second element of tuple, which is a class with minimum distance
+```
+
+K均值算法的一步更新会修改`class_counts`和`feature_sum`。它使用旧值来确定类别，从而计算出`class_counts`和`feature_sum`的新值。最后，它判断这些值是否发生变化，然后用新值替换旧值。它返回一个指示值，表明这些值是否稳定（未改变）。
+
+```python
+def k_means_step(self):
+    """Updates the model with one step of k-means.
+    Returns whether the assignment is stable.
+    """
+    new_class_counts = [0] * self.num_classes
+    # feature_sum[i][c] 是特征i在类别c中的值的总和。
+    new_feature_sum = [[0] * self.num_classes
+                       for feat in self.dataset.input_features]
+
+    for eg in self.dataset.train:
+        cl = self.class_of_eg(eg)
+        new_class_counts[cl] += 1
+        for (ind, feat) in enumerate(self.dataset.input_features):
+            new_feature_sum[ind][cl] += feat(eg)
+
+    stable = (new_class_counts == self.class_counts) and \
+        (self.feature_sum == new_feature_sum)
+    self.class_counts = new_class_counts
+    self.feature_sum = new_feature_sum
+    self.num_iterations += 1
+    return stable
+```
+
+```python
+def learn(self, n=100):
     """do n steps of k-means, or until convergence"""
-    i=0
+    i = 0
     stable = False
-    while i<n and not stable:
+    while i < n and not stable:
         stable = self.k_means_step()
         i += 1
-        self.display(1,"Iteration",self.num_iterations,
-                    "class counts: ",self.class_counts,"
-                    Stable=",stable)
+        self.display(1, "Iteration", self.num_iterations,
+                     "class counts: ", self.class_counts, "
+                     Stable=", stable)
     return stable
 ```
 
@@ -9910,10 +10128,10 @@ def show_classes(self):
     class_examples = [[] for i in range(self.num_classes)]
     for eg in self.dataset.train:
         class_examples[self.class_of_eg(eg)].append(eg)
-    print("Class","Example",sep='\t')
+    print("Class", "Example", sep='\t')
     for cl in range(self.num_classes):
         for eg in class_examples[cl]:
-            print(cl,*eg,sep='\t')
+            print(cl, *eg, sep='\t')
 ```
 
 ```python
@@ -9926,34 +10144,34 @@ def plot_error(self, maxstep=20):
     train_errors = []
     if self.dataset.test:
         test_errors = []
-for i in range(maxstep):
-    self.learn(1)
-    train_errors.append( sum(self.distance(self.class_of_eg(eg),eg)
-                            for eg in self.dataset.train)
-                        /len(self.dataset.train))
+    for i in range(maxstep):
+        self.learn(1)
+        train_errors.append(sum(self.distance(self.class_of_eg(eg), eg)
+                                for eg in self.dataset.train)
+                            / len(self.dataset.train))
+        if self.dataset.test:
+            test_errors.append(
+                sum(self.distance(self.class_of_eg(eg), eg)
+                    for eg in self.dataset.test)
+                / len(self.dataset.test))
+    plt.plot(range(1, maxstep + 1), train_errors,
+             label=str(self.num_classes) + " classes. Training set")
     if self.dataset.test:
-        test_errors.append(
-            sum(self.distance(self.class_of_eg(eg),eg)
-                for eg in self.dataset.test)
-                /len(self.dataset.test))
-    plt.plot(range(1,maxstep+1),train_errors,
-             label=str(self.num_classes)+" classes. Training set")
-    if self.dataset.test:
-        plt.plot(range(1,maxstep+1),test_errors,
-                 label=str(self.num_classes)+" classes. Test set")
-plt.legend()
-plt.draw()
+        plt.plot(range(1, maxstep + 1), test_errors,
+                 label=str(self.num_classes) + " classes. Test set")
+    plt.legend()
+    plt.draw()
 ```
 
 ```python
 data = Data_from_file('data/emdata1.csv', num_train=10,
-    target_index=2000) # trivial example
+                      target_index=2000)  # trivial example
 data = Data_from_file('data/emdata2.csv', num_train=10, target_index=2000)
 # data = Data_from_file('data/emdata0.csv', num_train=14,
 #     target_index=2000) # example from textbook
-kml = K_means_learner(data,2)
-num_iter=4
-print("Class assignment after",num_iter,"iterations:")
+kml = K_means_learner(data, 2)
+num_iter = 4
+print("Class assignment after", num_iter, "iterations:")
 kml.learn(num_iter); kml.show_classes()
 ```
 
@@ -9973,12 +10191,15 @@ kml.learn(num_iter); kml.show_classes()
 # km3=K_means_learner(data,30); km3.plot_error(20) # 30 classes
 ```
 
-**练习 10.1** 修改 *boolean features = True* 标志以支持数值特征。K-means 假设特征是数值型的，因此我们希望将非数值特征转换为数值特征（使用特征函数），但我们可能不希望将数值特征转换为布尔型。
+## 练习
 
-**练习 10.2** 如果类别很多，某些类别可能会变为空（例如，尝试用 carbool.csv 设置 100 个类别）。实现一种方法，在可能的情况下将一些样本放入一个类别中。两个想法是：
+**练习 10.1** 修改`boolean_features = True`标志以支持数值特征。K-means 假设特征是数值型的，因此我们希望将非数值特征转换为数值特征（使用特征函数），但我们可能不希望将数值特征转换为布尔型。
+
+**练习 10.2** 如果类别很多，某些类别可能会变为空（例如，尝试用`carbool.csv`设置 100 个类别）。实现一种方法，在可能的情况下将一些样本放入一个类别中。两个想法是：
 
 - (a) 用实际的样本来初始化类别，这样类别就不会一开始就是空的。（类别会变为空吗？）
-- (b) 在 *class\_prediction* 中，我们测试类别是否为空，并为空类别预测为0。可以做出不同的预测来“窃取”一个样本（但你应该确保一个类别在循环中对于每个特征具有一致的值）。
+
+- (b) 在`class_prediction`中，我们测试类别是否为空，并为空类别预测为0。可以做出不同的预测来“窃取”一个样本（但你应该确保一个类别在循环中对于每个特征具有一致的值）。
 
 提出你自己的建议，并与原始方法进行比较，看看你认为哪种可能更有效。
 
@@ -9989,8 +10210,11 @@ kml.learn(num_iter); kml.show_classes()
 一个模型由两个列表组成，它们构成了充分统计量：
 
 - $class\_counts$ 是一个列表，其中 $class\_counts[c]$ 是类别 $class = c$ 的元组数量，每个元组按其概率加权，即，
+
 $$ class\_counts[c] = \sum_{t:class(t)=c} P(t) $$
+
 - $feature\_counts$ 是一个列表，其中 $feature\_counts[i][val][c]$ 是满足 $feat[i](t) = val$ 且 $class(t) = c$ 的元组 $t$ 的加权计数，每个元组按其概率加权，即，
+
 $$ feature\_counts[i][val][c] = \sum_{t:feat[i](t)=val \text{ and } class(t)=c} P(t) $$
 
 ```python
@@ -10001,41 +10225,42 @@ import math
 import matplotlib.pyplot as plt
 
 class EM_learner(Learner):
-    def __init__(self,dataset, num_classes):
+    def __init__(self, dataset, num_classes):
         self.dataset = dataset
         self.num_classes = num_classes
         self.class_counts = None
         self.feature_counts = None
 ```
 
-函数 *em\_step* 遍历训练样本并更新这些计数。第一次运行时（尚无模型），它使用随机分布。
+函数`em_step`遍历训练样本并更新这些计数。第一次运行时（尚无模型），它使用随机分布。
 
 ```python
 # learnEM.py — (continued)
-    def em_step(self, orig_class_counts, orig_feature_counts):
-        """updates the model."""
-        class_counts = [0]*self.num_classes
-        feature_counts = [{val:[0]*self.num_classes
-                           for val in feat.frange}
-                          for feat in self.dataset.input_features]
-        for tple in self.dataset.train:
-            if orig_class_counts: # a model exists
-                tpl_class_dist = self.prob(tple, orig_class_counts,
-                                           orig_feature_counts)
-            else:           # initially, with no model, return a random
-                distribution
-                tpl_class_dist = random_dist(self.num_classes)
-            for cl in range(self.num_classes):
-                class_counts[cl] += tpl_class_dist[cl]
-                for (ind,feat) in enumerate(self.dataset.input_features):
-                    feature_counts[ind][feat(tple)][cl] += tpl_class_dist[cl]
-        return class_counts, feature_counts
+def em_step(self, orig_class_counts, orig_feature_counts):
+    """updates the model."""
+    class_counts = [0] * self.num_classes
+    feature_counts = [{val: [0] * self.num_classes
+                       for val in feat.frange}
+                      for feat in self.dataset.input_features]
+    for tple in self.dataset.train:
+        if orig_class_counts:  # a model exists
+            tpl_class_dist = self.prob(tple, orig_class_counts,
+                                       orig_feature_counts)
+        else:           # initially, with no model, return a random distribution
+            tpl_class_dist = random_dist(self.num_classes)
+        for cl in range(self.num_classes):
+            class_counts[cl] += tpl_class_dist[cl]
+            for (ind, feat) in enumerate(self.dataset.input_features):
+                feature_counts[ind][feat(tple)][cl] += tpl_class_dist[cl]
+    return class_counts, feature_counts
 ```
 
-*prob* 在给定当前统计量的情况下，计算元组 $tpl$ 属于类别 $c$ 的概率。
+`prob`在给定当前统计量的情况下，计算元组 $tpl$ 属于类别 $c$ 的概率。
 
 $$P(c \mid tple) \propto P(c) * \prod_i P(X_i=tpl(i) \mid c)$$
+
 $$= \frac{class\_counts[c]}{len(self.dataset)} * \prod_i \frac{feature\_counts[i][feat_i(tpl)][c]}{class\_counts[c]}$$
+
 $$\propto \frac{\prod_i feature\_counts[i][feat_i(tpl)][c]}{class\_counts[c]^{|feats|-1}}$$
 
 最后一步是因为 $len(self.dataset)$ 是一个常数（与 $c$ 无关）。$class\_counts[c]$ 可以从乘积中提出，但需要提升到特征数的幂次，其中一个会抵消。
@@ -10047,25 +10272,27 @@ def prob(self, tple, class_counts, feature_counts):
     """
     feats = self.dataset.input_features
     unnorm = [prod(feature_counts[i][feat(tple)][c]
-                   for (i,feat) in enumerate(feats))
-              /(class_counts[c]**(len(feats)-1))
+                   for (i, feat) in enumerate(feats))
+              / (class_counts[c]**(len(feats) - 1))
               for c in range(self.num_classes)]
     thesum = sum(unnorm)
-    return [un/thesum for un in unnorm]
+    return [un / thesum for un in unnorm]
 ```
 
-*learn* 执行 $n$ 步 EM：
+`learn`执行 $n$ 步 EM：
 
 ```python
-def learn(self,n):
+def learn(self, n):
     """do n steps of em"""
     for i in range(n):
-        self.class_counts,self.feature_counts =
+        self.class_counts, self.feature_counts = \
             self.em_step(self.class_counts,
-                        self.feature_counts)
+                         self.feature_counts)
 ```
 
-以下用于可视化类别。它按类别c的概率对数据集进行排序并打印。
+
+
+以下用于可视化类别。它按类别`c`的概率对数据集进行排序并打印。
 
 ```python
 learnEM.py — (continued)
@@ -10084,12 +10311,14 @@ def show_class(self,c):
 ```
 
 以下用于评估类别。
+
 一个元组的概率可以通过对类别进行边缘化来计算：
 
 $P(tple) = \sum_c P(c) * \prod_i P(X_i=tp(i) | c)$
+
 $= \sum_c \frac{cc[c]}{len(self.dataset)} * \prod_i \frac{fc[i][feat_i(tple)][c]}{cc[c]}$
 
-其中 $cc$ 是类别计数，$fc$ 是特征计数。$len(self.dataset)$ 可以从求和中提出，$cc[c]$ 可以从乘积中提出：
+其中`cc`是类别计数，`fc`是特征计数。`len(self.dataset)`可以从求和中提出，`cc[c]`可以从乘积中提出：
 
 $= \frac{1}{len(self.dataset)} \sum_c \frac{1}{cc[c]^{\#feats-1}} * \prod_i fc[i][feat_i(tple)][c]$
 
@@ -10114,8 +10343,12 @@ https://aipython.org
 
 版本 0.9.12
 
-2024年1月18日for (i,feat) in
+2024年1月18日
+
+```python
+for (i,feat) in
     enumerate(feats))/(cc[c]**(len(feats)-1))
+
 if res>0:
     return -math.log2(res/len(self.dataset.train))
 else:
@@ -10164,7 +10397,9 @@ eml = EM_learner(data,2)
 num_iter=2
 print("Class assignment after",num_iter,"iterations:")
 eml.learn(num_iter); eml.show_class(0)
+```
 
+```python
 125 |
 126 | # 绘制误差图
 127 | # em2=EM_learner(data,2); em2.plot_error(40) # 2 类
@@ -10178,8 +10413,9 @@ eml.learn(num_iter); eml.show_class(0)
 135 | # em1.learn(20); em1.show_class(0)
 136 | # em3=EM_learner(data,3); em3.plot_error(60) # 3 类
 137 | # em3=EM_learner(data,30); em3.plot_error(60) # 30 类
+```
 
-**练习 10.3** 对于 EM 数据，其自然类别为 2 类，一段时间后，3 类模型在训练集上的表现优于 2 类模型，但在测试集上表现更差。请解释原因。提示：观察 3 类模型学习到的类别是什么。对每个类别 $i \in [0,3]$ 使用 "em3.show_class(i)" 命令。
+**练习 10.3** 对于 EM 数据，其自然类别为 2 类，一段时间后，3 类模型在训练集上的表现优于 2 类模型，但在测试集上表现更差。请解释原因。提示：观察 3 类模型学习到的类别是什么。对每个类别`i \in [0,3]`使用`em3.show_class(i)`命令。
 
 **练习 10.4** 编写代码，绘制在固定迭代次数下，对数损失随类别数（从 1 到例如 15）变化的函数图。（基于现有代码的经验，思考多少次迭代是合适的。）
 
@@ -10190,9 +10426,10 @@ eml.learn(num_iter); eml.show_class(0)
 ### 11.1 “Do”查询
 
 因果模型可以回答“干预”（“do”）问题。
-`intervene` 函数接收一个信念网络和一个指定要“干预”什么的变量:值字典，并返回通过干预将字典中每个变量设置为其指定值而得到的新信念网络。它将每个条件概率表（CPD）替换为一个常数 CPD。
 
-```
+`intervene`函数接收一个信念网络和一个指定要“干预”什么的变量:值字典，并返回通过干预将字典中每个变量设置为其指定值而得到的新信念网络。它将每个条件概率表（CPD）替换为一个常数 CPD。
+
+```python
 probDo.py — 使用 do 算子的概率推理
 11 from probGraphicalModels import InferenceMethod, BeliefNetwork
 12 from probFactors import CPD, ConstantCPD
@@ -10207,9 +10444,9 @@ probDo.py — 使用 do 算子的概率推理
 21         return BeliefNetwork(f"{bn.title}(do={do})", bn.variables, newfacs)
 ```
 
-下面的代码将 `queryDo` 方法添加到 `InferenceMethod` 类中，以便它可以与任何推理方法一起使用。它将推理模型替换为修改后的模型，运行推理算法，然后恢复初始的信念网络。
+下面的代码将`queryDo`方法添加到`InferenceMethod`类中，以便它可以与任何推理方法一起使用。它将推理模型替换为修改后的模型，运行推理算法，然后恢复初始的信念网络。
 
-```
+```python
 probDo.py — (续)
 23 def queryDo(self, qvar, obs={}, do={}):
 24     """扩展 query 方法，以允许干预操作。
@@ -10225,7 +10462,7 @@ probDo.py — (续)
 
 测试用例：
 
-```
+```python
 34 | from probRC import ProbRC
 35 | 
 36 | from probExamples import bn_sprinkler, Season, Sprinkler, Rained,
@@ -10246,7 +10483,7 @@ probDo.py — (续)
 
 以下是一个可能的模型表示，其中大麻是通向更硬毒品的入门毒品（或者不是）。请尝试末尾的查询。
 
-```
+```python
 50 | from variable import Variable
 51 | from probFactors import Prob
 52 | from probGraphicalModels import BeliefNetwork
@@ -10294,10 +10531,9 @@ probDo.py — (续)
 
 ### 11.2 反事实示例
 
-考虑链式结构 $A \rightarrow B \rightarrow C$，你想知道“如果 $A$ 为真会怎样”或“如果 $A$ 为假会怎样”。例如，假设观测到 $A=true, C=true$，你想知道如果 $A$ 为假，$C$ 的概率是多少。参见图 11.1。
+考虑链式结构$A \rightarrow B \rightarrow C$，你想知道“如果$A$为真会怎样”或“如果$A$为假会怎样”。例如，假设观测到$A=true, C=true$，你想知道如果$A$为假，$C$的概率是多少。参见图 11.1。
 
-```
-python
+```python
 #____________________________probCounterfactual.py — 反事实查询示例________________________
 
 from variable import Variable
@@ -10309,13 +10545,15 @@ from probDo import queryDo
 boolean = [False, True]
 ```
 
-以下是一个简单的链 $Ap \rightarrow Bp \rightarrow Cp$。根据概率，$Bp$ 与 $Ap$ 独立。这通常不会引起问题；通常包含父节点是因为它们可能相关。
+以下是一个简单的链$Ap \rightarrow Bp \rightarrow Cp$。根据概率，$Bp$与$Ap$独立。这通常不会引起问题；通常包含父节点是因为它们可能相关。
 
-```
-python
-#____________________________probCounterfactual.py — (续)________________________
 
-# 没有确定性系统
+
+# `probCounterfactual.py` — （续）
+
+## 没有确定性系统
+
+```python
 Ap = Variable("Ap", boolean, position=(0.2,0.8))
 Bp = Variable("Bp", boolean, position=(0.2,0.4))
 Cp = Variable("Cp", boolean, position=(0.2,0.0))
@@ -10327,34 +10565,33 @@ p_Bp = Prob(Bp, [Ap], [[0.6,0.4], [0.6,0.4]]) # 不依赖于 A！
 
 ![](img/4876dd46faf0697561fe235299a6bed6_269_0.png)
 
-图 11.1：用于“如果 $A$ 会怎样”的 $A \rightarrow B \rightarrow C$ 信念网络
+图 11.1：用于“如果 `A` 会怎样”的 `A → B → C` 信念网络
 
 ```python
-25 | p_Cp = Prob(Cp, [Bp], [[0.2,0.8], [0.9,0.1]])
-26 | abcSimple = BeliefNetwork("ABC Simple",
-27 |                            [Ap,Bp,Cp],
-28 |                            [p_Ap, p_Bp, p_Cp])
-29 | ABCsimpq = ProbRC(abcSimple)
-30 | # ABCsimpq.show_post(obs = {Ap:True, Cp:True})
+p_Cp = Prob(Cp, [Bp], [[0.2,0.8], [0.9,0.1]])
+abcSimple = BeliefNetwork("ABC Simple",
+                           [Ap,Bp,Cp],
+                           [p_Ap, p_Bp, p_Cp])
+ABCsimpq = ProbRC(abcSimple)
+# ABCsimpq.show_post(obs = {Ap:True, Cp:True})
 ```
 
-这是同一个网络，但表示为带有噪声变量的确定性系统。带撇的变量对应于“如果 $A$ 为真会怎样”或“如果 $A$ 为假会怎样”。在此场景中，应以 Aprime 为条件。以 Aprime 为条件不应影响不带撇的变量。（你应该验证这一点）。
+这是同一个网络，但表示为带有噪声变量的确定性系统。带撇的变量对应于“如果 `A` 为真会怎样”或“如果 `A` 为假会怎样”。在此场景中，应以 `Aprime` 为条件。以 `Aprime` 为条件不应影响不带撇的变量。（你应该验证这一点）。
 
-probCounterfactual.py — （续）
+`probCounterfactual.py` — （续）
 
 ```python
-32 | # as a deterministic system with independent noise
-33 | A = Variable("A", boolean, position=(0.2,0.8))
-34 | B = Variable("B", boolean, position=(0.2,0.4))
-35 | C = Variable("C", boolean, position=(0.2,0.0))
-36 | Aprime = Variable("A'", boolean, position=(0.8,0.8))
-37 | Bprime = Variable("B'", boolean, position=(0.8,0.4))
-38 | Cprime = Variable("C'", boolean, position=(0.8,0.0))
-39 | BifA = Variable("B if a", boolean, position=(0.4,0.8))
-40 | BifnA = Variable("B if not a", boolean, position=(0.6,0.8))
-41 | CifB = Variable("C if b", boolean, position=(0.4,0.4))
-42 | CifnB = Variable("C if not b", boolean, position=(0.6,0.4))
-43 |
+# as a deterministic system with independent noise
+A = Variable("A", boolean, position=(0.2,0.8))
+B = Variable("B", boolean, position=(0.2,0.4))
+C = Variable("C", boolean, position=(0.2,0.0))
+Aprime = Variable("A'", boolean, position=(0.8,0.8))
+Bprime = Variable("B'", boolean, position=(0.8,0.4))
+Cprime = Variable("C'", boolean, position=(0.8,0.0))
+BifA = Variable("B if a", boolean, position=(0.4,0.8))
+BifnA = Variable("B if not a", boolean, position=(0.6,0.8))
+CifB = Variable("C if b", boolean, position=(0.4,0.4))
+CifnB = Variable("C if not b", boolean, position=(0.6,0.4))
 ```
 
 ### 11.2. 反事实示例
@@ -10399,7 +10636,7 @@ abcCounter = BeliefNetwork("ABC Counterfactual Example",
 
 以下是一些你可能想尝试的查询。如果你有足够的空间显示多个查询，`show_post` 查询可能最有用。
 
-练习 11.1 上述内容合理吗？这有什么令人惊讶的地方？如果 \( B \) 确实依赖于 \( A \)，但依赖程度不大（例如 \( P(B \mid A) = 0.41 \)）会怎样？那时的答案合理吗？是否有指导原则来判断何时可以期望得到合理的反事实概率？
+**练习 11.1** 上述内容合理吗？这有什么令人惊讶的地方？如果 `B` 确实依赖于 `A`，但依赖程度不大（例如 `P(B | A) = 0.41`）会怎样？那时的答案合理吗？是否有指导原则来判断何时可以期望得到合理的反事实概率？
 
 #### 11.2.1 行刑队示例
 
@@ -10412,42 +10649,42 @@ abcCounter = BeliefNetwork("ABC Counterfactual Example",
 图 11.2：行刑队信念网络
 
 ```python
-80 Order = Variable("Order", boolean, position=(0.4,0.8))
-81 S1 = Variable("S1", boolean, position=(0.3,0.4))
-82 S1o = Variable("S1o", boolean, position=(0.1,0.8))
-83 S1n = Variable("S1n", boolean, position=(0.0,0.6))
-84 S2 = Variable("S2", boolean, position=(0.5,0.4))
-85 S2o = Variable("S2o", boolean, position=(0.7,0.8))
-86 S2n = Variable("S2n", boolean, position=(0.8,0.6))
-87 Dead = Variable("Dead", boolean, position=(0.4,0.0))
-88
-89 def eqto(var):
-90     return IFeq(var,True,Dist([0,1]), Dist([1,0]))
-91
-92 p_S1 = ProbDT(S1, [Order, S1o, S1n],
-93              IFeq(Order,True, eqto(S1o), eqto(S1n)))
-94 p_S2 = ProbDT(S2, [Order, S2o, S2n],
-95              IFeq(Order,True, eqto(S2o), eqto(S2n)))
-96 p_dead = Prob(Dead, [S1,S2], [[[1,0],[0,1]],[[0,1],[0,1]]])
-97 p_order = Prob(Order, [], [0.9, 0.1])
-98 p_s1o = Prob(S1o, [], [0.01, 0.99])
-99 p_s1n = Prob(S1n, [], [0.99, 0.01])
-100 p_s2o = Prob(S2o, [], [0.01, 0.99])
-101 p_s2n = Prob(S2n, [], [0.99, 0.01])
+Order = Variable("Order", boolean, position=(0.4,0.8))
+S1 = Variable("S1", boolean, position=(0.3,0.4))
+S1o = Variable("S1o", boolean, position=(0.1,0.8))
+S1n = Variable("S1n", boolean, position=(0.0,0.6))
+S2 = Variable("S2", boolean, position=(0.5,0.4))
+S2o = Variable("S2o", boolean, position=(0.7,0.8))
+S2n = Variable("S2n", boolean, position=(0.8,0.6))
+Dead = Variable("Dead", boolean, position=(0.4,0.0))
+
+def eqto(var):
+    return IFeq(var,True,Dist([0,1]), Dist([1,0]))
+
+p_S1 = ProbDT(S1, [Order, S1o, S1n],
+             IFeq(Order,True, eqto(S1o), eqto(S1n)))
+p_S2 = ProbDT(S2, [Order, S2o, S2n],
+             IFeq(Order,True, eqto(S2o), eqto(S2n)))
+p_dead = Prob(Dead, [S1,S2], [[[1,0],[0,1]],[[0,1],[0,1]]])
+p_order = Prob(Order, [], [0.9, 0.1])
+p_s1o = Prob(S1o, [], [0.01, 0.99])
+p_s1n = Prob(S1n, [], [0.99, 0.01])
+p_s2o = Prob(S2o, [], [0.01, 0.99])
+p_s2n = Prob(S2n, [], [0.99, 0.01])
 ```
 
 ```python
-103 firing_squad = BeliefNetwork("Firing squad",
-104                    [Order, S1, S1o, S1n, S2, S2o, S2n, Dead],
-105                    [p_order, p_dead, p_S1, p_s1o, p_s1n, p_S2, p_s2o,
-106                     p_s2n])
-107 fsq = ProbRC(firing_squad)
-108 # fsq.queryDo(Dead)
-109 # fsq.queryDo(Order, obs={Dead:True})
-110 # fsq.queryDo(Dead, obs={Order:True})
-111 # fsq.show_post({})
-112 # fsq.show_post({Dead:True})
-113 # fsq.show_post({Order:True})
+firing_squad = BeliefNetwork("Firing squad",
+                   [Order, S1, S1o, S1n, S2, S2o, S2n, Dead],
+                   [p_order, p_dead, p_S1, p_s1o, p_s1n, p_S2, p_s2o,
+                    p_s2n])
+fsq = ProbRC(firing_squad)
+# fsq.queryDo(Dead)
+# fsq.queryDo(Order, obs={Dead:True})
+# fsq.queryDo(Dead, obs={Order:True})
+# fsq.show_post({})
+# fsq.show_post({Dead:True})
+# fsq.show_post({Order:True})
 ```
 
 #### 练习 11.2
@@ -10488,15 +10725,13 @@ abcCounter = BeliefNetwork("ABC Counterfactual Example",
 
 建议用户及时更新以获得最佳体验。
 
-## 第 12 章
-
-## 不确定性下的规划
+## 第 12 章 不确定性下的规划
 
 ### 12.1 决策网络
 
 决策网络的代码建立在第 9 章信念网络表示的基础上。
 
-我们首先允许定义效用的因子。这里的**效用**是 *vars* 中变量的函数。在**效用表**中，效用通过表格因子（一个枚举值的列表）来定义，如第 9.3.3 节所述。
+我们首先允许定义效用的因子。这里的**效用**是 `vars` 中变量的函数。在**效用表**中，效用通过表格因子（一个枚举值的列表）来定义，如第 9.3.3 节所述。
 
 ```python
 from probGraphicalModels import GraphicalModel, BeliefNetwork
@@ -10518,9 +10753,7 @@ class UtilityTable(TabFactor, Utility):
         self.position = position
 ```
 
-**决策变量**类似于随机变量，有一个字符串名称和一个定义域（可能值的列表）。决策变量还包括父节点列表，即在做出决策时其值已知的变量列表。它还包括一个位置（position），仅用于绘图。
-
-## 12. 不确定性下的规划
+**决策变量**类似于随机变量，有一个字符串名称和一个定义域（可能值的列表）。决策变量还包括父节点列表，即在做出决策时其值已知的变量列表。它还包括一个位置（`position`），仅用于绘图。
 
 #### 12.1.1 示例决策网络
 
@@ -10557,6 +10790,8 @@ umbrella_dn = DecisionNetwork("Umbrella Decision Network",
 
 以下是雨伞决策有 2 个父节点的变体；其他内容没有变化。这很有趣，因为其中一个父节点是不必要的；如果智能体知道天气，它可以忽略预报。
 
+
+
 ```python
 Umbrella2p = DecisionVariable("Umbrella", ["Take", "Leave"], {Forecast,
     Weather}, position=(0.5,0))
@@ -10574,7 +10809,7 @@ umbrella_dn2p = DecisionNetwork("Umbrella Decision Network (extra arc)",
 # umbrella_dn2p.show(fontsize=15)
 ```
 
-##### 火灾决策网络
+### 火灾决策网络
 
 图 12.2 的火灾决策网络（显示 `fire_dn.show()` 的结果）表示如下：
 
@@ -10611,7 +10846,7 @@ fire_dn = DecisionNetwork("Fire Decision Network",
 # fire_dn.show(fontsize=15)
 ```
 
-##### 作弊决策网络
+### 作弊决策网络
 
 以下是图 12.3 作弊决策的表示。请注意，我们保持变量名称简短（少于 8 个字符），以便打印时表格看起来美观。
 
@@ -10640,7 +10875,7 @@ p_pun = Prob(Punish,[Caught1,Caught2],
               {"None":0.8,"Suspension":0.1,"Recorded":0.1}])
 ```
 
-# 作弊决策
+#### 作弊决策
 
 ![](img/4876dd46faf0697561fe235299a6bed6_280_0.png)
 
@@ -10688,7 +10923,7 @@ cheating_dn = DecisionNetwork("Cheating Decision Network",
 # cheating_dn.show(fontsize=15)
 ```
 
-3 步决策链
+#### 3 步决策链
 
 以下示例是一个有限阶段的完全可观测马尔可夫决策过程，仅在结束时获得单一奖励（效用）。它之所以有趣，是因为其父节点并未包含所有前驱节点。我们使用的方法在此场景下无需修改即可适用，即使智能体并不依据其所有先前的观测和行动进行决策。`ch3.show()` 的输出如图 12.4 所示。
 
@@ -10698,7 +10933,7 @@ D0 = DecisionVariable('D0', boolean, {S0}, position=(1/7,0.1))
 S1 = Variable('S1', boolean, position=(2/7,0.5))
 ```
 
-## 12.1. 决策网络
+### 12.1. 决策网络
 
 ```python
 205 D1 = DecisionVariable('D1', boolean, {S1}, position=(3/7,0.1))
@@ -10758,9 +10993,11 @@ DictFactor.__init__(self, parents, name=decision.name)
 
 一个 `RC_DN` 对象的实例接收一个决策网络。其 `query` 方法使用递归条件算法来计算最优策略的期望效用。`self.opt_policy` 最终会成为最优策略。
 
-```python
-# decnNetworks.py — (continued)
 
+
+# `decnNetworks.py` — (continued)
+
+```python
 import math
 from probGraphicalModels import GraphicalModel, InferenceMethod
 from probFactors import Factor
@@ -10796,7 +11033,7 @@ class RC_DN(InferenceMethod):
         print('\n'.join(df.to_table() for df in self.opt_policy.values()))
 ```
 
-以下是最简单的基于搜索的算法。其时间复杂度与变量数量呈指数关系，因此并非非常实用。然而，它很简单，在学习更复杂的算法之前有助于理解。注意，上述代码并未调用 `rc0`；你需要在上述代码中将 `self.rc` 改为 `self.rc0` 才能使用它。
+以下是最简单的基于搜索的算法。其时间复杂度与变量数量呈指数关系，因此并非非常实用。然而，它很简单，在学习更复杂的算法之前有助于理解。注意，上述代码并未调用`rc0`；你需要在上述代码中将`self.rc`改为`self.rc0`才能使用它。
 
 ## 12.1. 决策网络
 
@@ -10850,159 +11087,260 @@ class RC_DN(InferenceMethod):
 316            assignments in context
 317        context is a variable:value dictionary
 318        factors is a set of factors
-``````python
-split_order 是因子列表中不在上下文中的变量列表
+```
+
+`split_order`是因子列表中不在上下文中的变量列表
+
+```python
     """
+
     self.display(3,"calling rc",(context,factors))
+
     ce = (frozenset(context.items()), frozenset(factors)) # 缓存条目的
+
         键值
+
     if ce in self.cache:
+
         self.display(2,"rc cache lookup",(context,factors))
+
         return self.cache[ce]
+
 #   if not factors: # 没有因子；在你不使用遗忘和缓存时需要
+
 #   和缓存
+
     #       return 1
+
     elif vars_not_in_factors := {var for var in context
+
                                 if not any(var in fac.variables for
+
                                            fac in factors)}:
+
         # 遗忘不在任何因子中的变量
+
         self.display(3,"rc forgetting variables", vars_not_in_factors)
+
         return self.rc({key:val for (key,val) in context.items()
+
                         if key not in vars_not_in_factors},
+
                        factors, split_order)
+
     elif to_eval := {fac for fac in factors if
+
                      fac.can_evaluate(context)}:
+
         # 当所有变量都被赋值时评估因子
+
         self.display(3,"rc evaluating factors",to_eval)
+
         val = math.prod(fac.get_value(context) for fac in to_eval)
+
         if val == 0:
+
             return 0
+
         else:
+
             return val * self.rc(context, {fac for fac in factors if fac
+
                                           not in to_eval}, split_order)
+
     elif len(comp := connected_components(context, factors,
+
                                           split_order)) > 1:
+
         # 存在不连通的分量
+
         self.display(2,"splitting into connected components",comp)
+
         return(math.prod(self.rc(context,f,eo) for (f,eo) in comp))
+
     else:
+
         assert split_order, f"split_order为空 rc({context},{factors})"
+
         var = split_order[0]
+
         self.display(3, "rc branching on", var)
+
         if isinstance(var,DecisionVariable):
+
             assert set(context) <= set(var.parents), f"无法在上下文 {context}
+
                 中优化 {var}"
+
             maxres = -math.inf
+
             for val in var.domain:
+
                 self.display(3,"In rc, branching on",var,"=",val)
+
                 newres = self.rc({var:val}|context, factors,
+
                                  split_order[1:])
+
                 if newres > maxres:
+
                     maxres = newres
+
                     theval = val
+
             self.opt_policy[var].assign(context, theval)
+
             self.cache[ce] = maxres
+
             return maxres
+
         else:
+
             total = 0
+
             for val in var.domain:
+
                 total += self.rc({var:val}|context, factors,
+
                         split_order[1:])
+
             self.display(3, "rc branching on", var,"returning", total)
+
             self.cache[ce] = total
+
             return total
 ```
 
 以下是运行和优化决策网络的方法：
 
-```
+```python
 ##### 雨伞决策网络
+
 #urc = RC_DN(umbrella_dn)
+
 #urc.optimize(algorithm=urc.rc0) #RC0
+
 #urc.optimize()  #RC
+
 #urc.show_policy()
+
 #rc_fire = RC_DN(fire_dn)
+
 #rc_fire.optimize()
+
 #rc_fire.show_policy()
+
 #rc_cheat = RC_DN(cheating_dn)
+
 #rc_cheat.optimize()
+
 #rc_cheat.show_policy()
+
 #rc_ch3 = RC_DN(ch3)
+
 #rc_ch3.optimize()
+
 #rc_ch3.show_policy()
+
 # rc_ch3.optimize(algorithm=rc_ch3.rc0) # 为什么会发生这种情况？
 ```
 
 #### 12.1.4 决策网络的变量消除
 
-VE_DN 是用于决策网络的变量消除。*optimize* 方法用于优化所有决策。请注意，*optimize* 需要随机变量和决策变量的合法消除顺序，否则会引发异常。（只有当一个决策节点的所有非父变量都已被消除时，才能对其进行最大化。）
+`VE_DN`是用于决策网络的变量消除。*optimize* 方法用于优化所有决策。请注意，*optimize* 需要随机变量和决策变量的合法消除顺序，否则会引发异常。（只有当一个决策节点的所有非父变量都已被消除时，才能对其进行最大化。）
 
-```
+```python
 from probVE import VE
 
 class VE_DN(VE):
+
     """决策网络的变量消除"""
+
     def __init__(self,dn=None):
+
         """dn 是一个决策网络"""
+
         VE.__init__(self,dn)
+
         self.dn = dn
 
     def optimize(self,elim_order=None,obs={}):
-        if elim_order == None:
-            elim_order = reversed(self.gm.split_order())
-        self.opt_policy = {}
-        proj_factors = [self.project_observations(fact,obs)
-                        for fact in self.dn.factors]
-        for v in elim_order:
-            if isinstance(v,DecisionVariable):
-                to_max = [fac for fac in proj_factors
-                          if v in fac.variables and set(fac.variables) <=
-                             v.all_vars]
-                assert len(to_max)==1, "非法变量顺序 \
-                      "+str(elim_order)+" 在 "+str(v)
-                newFac = FactorMax(v, to_max[0])
-                self.opt_policy[v]=newFac.decision_fun
-                proj_factors = [fac for fac in proj_factors if fac is not
-                    to_max[0]]+[newFac]
-                self.display(2,"maximizing",v )
-                self.display(3,newFac)
-            else:
-                proj_factors = self.eliminate_var(proj_factors, v)
-        assert len(proj_factors)==1,"proj_factors 应该只有一个元素？"
-        return proj_factors[0].get_value({})
 
-    def show_policy(self):
-        print('\n'.join(df.to_table() for df in self.opt_policy.values()))
+        if elim_order == None:
+
+            elim_order = reversed(self.gm.split_order())
+
+        self.opt_policy = {}
+
+        proj_factors = [self.project_observations(fact,obs)
+
+                        for fact in self.dn.factors]
+
+        for v in elim_order:
+
+            if isinstance(v,DecisionVariable):
+
+                to_max = [fac for fac in proj_factors
+
+                          if v in fac.variables and set(fac.variables) <=
+
+                             v.all_vars]
+
+                assert len(to_max)==1, "非法变量顺序 \
+
+                      "+str(elim_order)+" 在 "+str(v)
+
+                newFac = FactorMax(v, to_max[0])
+
+                self.opt_policy[v]=newFac.decision_fun
+
+                proj_factors = [fac for fac in proj_factors if fac is not
+
+                    to_max[0]]+[newFac]
+
+                self.display(2,"maximizing",v )
+
+                self.display(3,newFac)
 ```
+
+
+
+`else:` 分支中，`proj_factors = self.eliminate_var(proj_factors, v)` 用于消除变量。
+
+断言 `len(proj_factors)==1` 确保 `proj_factors` 只有一个元素，然后返回 `proj_factors[0].get_value({})`。
+
+`show_policy()` 方法通过 `print('\n'.join(df.to_table() for df in self.opt_policy.values()))` 打印策略表。
 
 ```python
 class FactorMax(TabFactor):
     """通过对因子中的一个变量进行最大化而获得的因子。
+
     同时构建一个决策函数。这基于 FactorSum。
     """
 
     def __init__(self, dvar, factor):
         """dvar 是一个决策变量。
+
         factor 是一个包含 dvar 且仅包含 dvar 的父变量的因子
         """
         self.dvar = dvar
         self.factor = factor
         vars = [v for v in factor.variables if v is not dvar]
-        Factor.__init__(self,vars)
+        Factor.__init__(self, vars)
         self.values = {}
         self.decision_fun = DecisionFunction(dvar, dvar.parents)
 
-    def get_value(self,assignment):
+    def get_value(self, assignment):
         """惰性实现：如果已保存，返回保存的值；否则计算它"""
-        new_asst = {x:v for (x,v) in assignment.items() if x in self.variables}
+        new_asst = {x: v for (x, v) in assignment.items() if x in self.variables}
         asst = frozenset(new_asst.items())
         if asst in self.values:
             return self.values[asst]
         else:
-            max_val = float("-inf") # 负无穷大
+            max_val = float("-inf")  # 负无穷大
             for elt in self.dvar.domain:
-                fac_val = self.factor.get_value(assignment|{self.dvar:elt})
-                if fac_val>max_val:
+                fac_val = self.factor.get_value(assignment | {self.dvar: elt})
+                if fac_val > max_val:
                     max_val = fac_val
                     best_elt = elt
             self.values[asst] = max_val
@@ -11012,12 +11350,11 @@ class FactorMax(TabFactor):
 
 以下是一些示例查询：
 
-```
+```python
 # 示例查询：
 # vf = VE_DN(fire_dn)
 # vf.optimize()
 # vf.show_policy()
-
 # VE_DN.max_display_level = 3 # 如果你想显示大量细节
 # vc = VE_DN(cheating_dn)
 # vc.optimize()
@@ -11028,24 +11365,24 @@ def test(dn):
     rc0v = rc0dn.optimize(algorithm=rc0dn.rc0)
     rcdn = RC_DN(dn)
     rcv = rcdn.optimize()
-    assert abs(rc0v-rcv)<1e-10, f"rc0 产生 {rc0v}；rc 产生 {rcv}"
+    assert abs(rc0v - rcv) < 1e-10, f"rc0 产生 {rc0v}；rc 产生 {rcv}"
     vedn = VE_DN(dn)
     vev = vedn.optimize()
-    assert abs(vev-rcv)<1e-10, f"VE_DN 产生 {vev}；RC 产生 {rcv}"
+    assert abs(vev - rcv) < 1e-10, f"VE_DN 产生 {vev}；RC 产生 {rcv}"
     print(f"单元测试通过。rc0, rc 和 VE 为 {dn} 给出了相同的结果")
 
 if __name__ == "__main__":
     test(fire_dn)
 ```
 
-### 12.2 马尔可夫决策过程
+## 12.2 马尔可夫决策过程
 
 以下直接表示 **马尔可夫决策过程（MDP）**，而不是像决策网络那样使用递归条件或变量消除代码。
 
 两状态聚会示例（Poole and Mackworth [2023] 中的示例 12.29）：
 
-```
-mdpProblem.py — 马尔可夫决策过程的表示
+```python
+# mdpProblem.py — 马尔可夫决策过程的表示
 11| import random
 12| from display import Displayable
 13| from utilities import argmaxd
@@ -11063,25 +11400,25 @@ mdpProblem.py — 马尔可夫决策过程的表示
 25|        self.states = states
 26|        self.actions = actions
 27|        self.discount = discount
-28|        self.initv = self.V = {s:init for s in self.states}
+28|        self.initv = self.V = {s: init for s in self.states}
 29|        self.initq = self.Q = {s: {a: init for a in self.actions} for s in
 30|                                  self.states}
 31|
-32|    def P(self,s,a):
+32|    def P(self, s, a):
 33|        """转移概率函数
 34|           返回一个字典 {s1:p1}，使得 P(s1 | s,a)=p1。其他概率为零。
 35|        """
-36|        raise NotImplementedError("P") # 抽象方法
+36|        raise NotImplementedError("P")  # 抽象方法
 37|
-38|    def R(self,s,a):
+38|    def R(self, s, a):
 39|        """奖励函数 R(s,a)
 40|           返回在状态 s 执行动作 a 的期望奖励。
 41|        """
-42|        raise NotImplementedError("R") # 抽象方法
+42|        raise NotImplementedError("R")  # 抽象方法
 ```
 
-```
-mdpExamples.py — MDP 示例
+```python
+# mdpExamples.py — MDP 示例
 11| from mdpProblem import MDP, ProblemDomain, distribution
 12| from mdpGUI import GridDomain
 13| import matplotlib.pyplot as plt
@@ -11093,7 +11430,7 @@ mdpExamples.py — MDP 示例
 19|        actions = {'relax', 'party'}
 20|        MDP.__init__(self, "party MDP", states, actions, discount)
 21|
-22|    def R(self,s,a):
+22|    def R(self, s, a):
 ```
 
 ## 12.2. 马尔可夫决策过程
@@ -11117,6 +11454,7 @@ def P(self, s, a):
 ```python
 class distribution(dict):
     """分布是一个 item:prob 字典。
+
     唯一的新部分是，当添加新的 item:pr 且 item 已存在时，
     值会被累加。
     """
@@ -11131,7 +11469,7 @@ class distribution(dict):
         return self
 ```
 
-#### 12.2.1 问题域
+### 12.2.1 问题域
 
 MDP 不包含足够的信息来模拟一个领域，因为
 
@@ -11143,6 +11481,7 @@ MDP 不包含足够的信息来模拟一个领域，因为
 ```python
 class ProblemDomain(MDP):
     """ProblemDomain 实现
+
     self.result(state, action) -> {(reward, state):probability}。
     其他对的概率为零。
     概率之和必须为 1。
@@ -11151,6 +11490,7 @@ class ProblemDomain(MDP):
                  initial_state=None, x_dim=0, y_dim=0,
                  vinit=0, offsets={}):
         """一个领域
+
         * title 是标题列表
         * states 是状态列表
         * actions 是动作列表
@@ -11173,25 +11513,30 @@ class ProblemDomain(MDP):
 
     def state2pos(self, state):
         """当显示为网格时，这指定了状态如何映射到 (x,y) 位置。
+
         默认用于 (x,y) 位置就是状态的领域。
         """
         return state
 
     def state2goal(self, state):
         """当显示为网格时，这指定了状态如何映射到目标位置。
+
         默认用于没有目标的领域。
         """
         return None
 
     def pos2state(self, pos):
         """当显示为网格时，这指定了位置如何映射到状态。
+
         默认用于 (x,y) 位置就是状态的领域。
         """
         return pos
 
     def P(self, state, action):
         """转移概率函数
+
         返回一个 {s1:p1} 的字典，使得 P(s1 | state,action)=p1。
+
         其他概率为零。
         """
         res = self.result(state, action)
@@ -11204,12 +11549,13 @@ class ProblemDomain(MDP):
 
     def R(self, state, action):
         """奖励函数 R(s,a)
+
         返回在状态 s 下执行动作 a 的期望奖励。
         """
         return sum(r * p for ((r, s), p) in self.result(state, action).items())
 ```
 
-##### 微型游戏
+#### 微型游戏
 
 下一个例子是 Poole 和 Mackworth [2023] 的示例 13.1 和图 13.1 中的微型游戏。状态表示为 (x,y)，其中 x 从左边开始从零计数，y 从底部开始从零向上计数，因此状态 (0,0) 是左下角的状态。动作有 upC（小心向上）、upR（冒险向上）、left（向左）和 right（向右）。（注意，GridDomain 意味着它可以用第 12.2.3 节中的 MDP GUI 显示）。
 
@@ -11231,37 +11577,24 @@ class MDPtiny(ProblemDomain, GridDomain):
 
     def result(self, state, action):
         """返回一个 {(r,s):p} 的字典，其中 p 是奖励 r、状态 s 的概率。
+
         状态是一个 (x,y) 对。
         """
         (x, y) = state
         right = (-x, (1, y))  # 如果 x 是 1，则奖励为 -1
         left = (0, (0, y)) if x == 1 else [(-1, (0, 0)), (-100, (0, 1)),
-                (10, (0, 0))][y]
-        up = (0, (x, y + 1)) if y < 2 else (-1, (x, y))
-        if action == 'right':
-            return {right: 1}
-        elif action == 'upC':
-            (r, s) = up
-            return {(r - 1, s): 1}
-        elif action == 'left':
-            return {left: 1}
-        elif action == 'upR':
-            return distribution({left:
-                0.1}).add_prob(right, 0.1).add_prob(up, 0.8)
-            # 练习：return {left: 0.1, right: 0.1,
-            #     up: 0.8} 有什么问题？
-
-# 要显示 GUI，请执行
-# MDPtiny().viGUI()
 ```
 
-##### 网格世界
 
-这是 Poole 和 Mackworth [2023] 示例 12.30 的领域，如图 12.5 所示。状态表示为 $(x,y)$，其中 $x$ 从左边开始从零计数，$y$ 从底部开始从零向上计数，因此状态 $(0,0)$ 是左下角。
+
+### 网格世界
+
+这是 Poole 和 Mackworth [2023] 示例 12.30 的领域，如图 12.5 所示。状态表示为 `(x,y)`，其中 `x` 从左边开始从零计数，`y` 从底部开始从零向上计数，因此状态 `(0,0)` 是左下角。
 
 ```python
 class grid(ProblemDomain, GridDomain):
     """ x_dim * y_dim 网格，带有奖励状态"""
+
     def __init__(self, discount=0.9, x_dim=10, y_dim=10):
         ProblemDomain.__init__(self,
             "Grid World",
@@ -11303,20 +11636,19 @@ class grid(ProblemDomain, GridDomain):
             (r1, s1) = self.intended_next(s, a1)
             rs = (r1 + r0, s1)
             p = 0.7 if a1 == a else 0.1
-```## 怪物游戏
+```
 
-这是针对图13.1（来自Poole和Mackworth [2023]的示例13.2）中所示游戏的描述。
+### 怪物游戏
+
+这是针对图 13.1（来自 Poole 和 Mackworth [2023] 的示例 13.2）中所示游戏的描述。
 
 ```python
 class Monster_game(ProblemDomain, GridDomain):
-
     vwalls = [(0,3), (0,4), (1,4)] # 这些位置右侧的垂直墙壁
     crash_reward = -1
-
     prize_locs = [(0,0), (0,4), (4,0), (4,4)]
     prize_apears_prob = 0.3
     prize_reward = 10
-
     monster_locs = [(0,1), (1,1), (2,3), (3,1), (4,2)]
     monster_appears_prob = 0.4
     monster_reward_when_damaged = -10
@@ -11428,13 +11760,13 @@ class Monster_game(ProblemDomain, GridDomain):
 # mg.viGUI()
 ```
 
-## 12.2. 马尔可夫决策过程
+### 12.2. 马尔可夫决策过程
 
 #### 12.2.2 价值迭代
 
 以下实现了马尔可夫决策过程的价值迭代。
-Q函数表示为一个字典，因此 Q[s][a] 是在状态 s 下执行动作 a 的值。值函数表示为一个字典，因此 V[s] 是状态 s 的值。策略 π 表示为一个字典，其中 pi[s]（s 是一个状态）返回该动作。
-注意，以下定义将 vi 作为 MDP 的一个方法。
+`Q` 函数表示为一个字典，因此 `Q[s][a]` 是在状态 `s` 下执行动作 `a` 的值。值函数表示为一个字典，因此 `V[s]` 是状态 `s` 的值。策略 `π` 表示为一个字典，其中 `pi[s]`（`s` 是一个状态）返回该动作。
+注意，以下定义将 `vi` 作为 `MDP` 的一个方法。
 
 ```python
 def vi(self, n):
@@ -11468,22 +11800,23 @@ MDP.vi = vi
 # pt.vi(100)
 # partyMDP(discount=0.99).vi(100)
 # partyMDP(discount=0.4).vi(100)
-
 # gr = grid(discount=0.9)
 # gr.viGUI()
 # q,v,pi = gr.vi(100)
 # q[(7,2)]
 ```
 
+
+
 #### 12.2.3 网格域的价值迭代图形用户界面
 
-网格域（GridDomain）是一种状态可以映射到 (x,y) 位置，动作可以映射到上、下、左、右的域。它们很特殊，因为有 viGUI() 方法可以与它们交互。这要求定义以下值/方法：
+网格域（`GridDomain`）是一种状态可以映射到 `(x,y)` 位置，动作可以映射到上、下、左、右的域。它们很特殊，因为有 `viGUI()` 方法可以与它们交互。这要求定义以下值/方法：
 
-- self.x_dim 和 self.y_dim 定义网格的尺寸（因此状态是 (x,y)，其中 0 ≤ x < self.x_dim 且 0 ≤ y < self.y_dim）。
-- self.state2pos(state) 给出状态的 (x,y) 位置。默认情况下，状态就是 (x,y) 位置。
-- self.state2goal(state) 给出状态中目标的 (x,y) 位置。默认是 None。
-- self.pos2state(pos)，其中 pos 是一个 (x,y) 对，给出显示在 (x,y) 位置的状态。当状态包含比 (x,y) 对更多的信息时，额外信息取自 self.state。
-- self.offsets[a] 定义显示动作 a 的位置，作为显示 Q 值时动作 a 的 (x,y) 偏移量。
+- `self.x_dim` 和 `self.y_dim` 定义网格的尺寸（因此状态是 `(x,y)`，其中 `0 ≤ x < self.x_dim` 且 `0 ≤ y < self.y_dim`）。
+- `self.state2pos(state)` 给出状态的 `(x,y)` 位置。默认情况下，状态就是 `(x,y)` 位置。
+- `self.state2goal(state)` 给出状态中目标的 `(x,y)` 位置。默认是 `None`。
+- `self.pos2state(pos)`，其中 `pos` 是一个 `(x,y)` 对，给出显示在 `(x,y)` 位置的状态。当状态包含比 `(x,y)` 对更多的信息时，额外信息取自 `self.state`。
+- `self.offsets[a]` 定义显示动作 `a` 的位置，作为显示 Q 值时动作 `a` 的 `(x,y)` 偏移量。
 
 ```python
 import matplotlib.pyplot as plt
@@ -11491,7 +11824,6 @@ from matplotlib.widgets import Button, CheckButtons, TextBox
 from mdpProblem import MDP
 
 class GridDomain(object):
-
     def viGUI(self):
         #plt.ion()  # 交互模式
         fig,self.ax = plt.subplots()
@@ -11512,17 +11844,18 @@ class GridDomain(object):
 
     def set_font_size(self, s):
         plt.rcParams.update({'font.size': eval(s)})
-``````python
+```
+
+```python
 def show_vals(self,event):
     self.ax.cla() # 清除坐标轴
-
     array = [[self.V[self.pos2state((x,y))] for x in range(self.x_dim)]
                 for y in range(self.y_dim)]
     self.ax.pcolormesh([x-0.5 for x in range(self.x_dim+1)],
                         [y-0.5 for y in range(self.y_dim+1)],
                         array, edgecolors='black',cmap='summer')
         # 关于 cmap 参见
-        https://matplotlib.org/stable/tutorials/colors/colormaps.html
+        # https://matplotlib.org/stable/tutorials/colors/colormaps.html
     if self.qcheck.get_status()[1]: # "显示策略"
         for x in range(self.x_dim):
             for y in range(self.y_dim):
@@ -11593,7 +11926,7 @@ MDPTiny(discount=0.9).viGUI()
 
 图 12.8 展示了网格域的用户界面，该界面可通过 `grid(discount=0.9).viGUI()` 获得，调整其大小，勾选“显示 Q 值”和“显示策略”，并多次点击“步进”。
 
-练习 12.1 先计算 $q$ 再计算 $v$ 可能看起来浪费空间，因为我们不需要存储 $q$ 来计算值函数或策略。修改算法，使其在每次迭代中遍历一次状态和动作，并且只存储值函数和策略。请注意，为了获得与之前相同的结果，你需要确保在计算中使用 $v$ 的先前值而非当前值。使用 $v$ 的当前值会损害算法还是使其更好（在趋近真实值函数方面）？
+练习 12.1 先计算 `q` 再计算 `v` 可能看起来浪费空间，因为我们不需要存储 `q` 来计算值函数或策略。修改算法，使其在每次迭代中遍历一次状态和动作，并且只存储值函数和策略。请注意，为了获得与之前相同的结果，你需要确保在计算中使用 `v` 的先前值而非当前值。使用 `v` 的当前值会损害算法还是使其更好（在趋近真实值函数方面）？
 
 #### 12.2.4 异步值迭代
 
@@ -11680,6 +12013,7 @@ if __name__ == "__main__":
 - 环境实现 `do` 方法，该方法接受动作并返回奖励和所得环境状态的对。
 
 这些被链接在一起以模拟系统。
+
 这遵循第 2.1 节的架构；这里的感知是状态。模拟通过调用智能体方法 `initial_action(state)` 开始，该方法通常是记住状态并返回一个随机动作。
 
 #### 13.1.1 环境
@@ -11690,7 +12024,7 @@ if __name__ == "__main__":
 import random
 import math
 from display import Displayable
-```from agents import Agent, Environment
+from agents import Agent, Environment
 from utilities import select_from_dist, argmaxe, argmaxd, flip
 
 class RL_env(Environment):
@@ -11702,9 +12036,11 @@ class RL_env(Environment):
         self.reward = None     # 上一次获得的奖励
 
     # 必须实现 do(action)->(reward,state)
+```
 
 #### 13.1.2 智能体
 
+```python
 class RL_agent(Agent):
     """一个强化学习智能体
     具有感知(s, r)，其中s是某个状态，r是真实的奖励
@@ -11734,254 +12070,415 @@ class RL_agent(Agent):
     def v(self, state):
         "v 用于图形用户界面；智能体也必须实现 q() 方法"
         return max(self.q(state,a) for a in self.actions)
+```
 
-#### 13.1.3 模拟环境-智能体交互
 
-智能体与环境之间的交互由一个模拟器调解，该模拟器轮流调用它们。下面的 `Simulate` 类类似于第 2.1 节的 `Simulate`，区别在于它由 `agent.initial_action(state)` 初始化。
 
+### 13.1.3 模拟环境-智能体交互
+
+智能体与环境之间的交互由一个模拟器调解，该模拟器轮流调用它们。下面的`Simulate`类类似于第 2.1 节的`Simulate`，区别在于它由`agent.initial_action(state)`初始化。
+
+```python
 import matplotlib.pyplot as plt
 
 class Simulate(Displayable):
+
     """模拟智能体与环境之间在 n 个时间步长内的交互。
+
     返回一个由智能体状态和环境状态组成的元组。
+
     """
+
     def __init__(self, agent, environment):
+
         self.agent = agent
+
         self.env = environment
+
         self.reward_history = [] # 用于绘图
+
         self.step = 0
+
         self.sum_rewards = 0
 
     def start(self):
+
         self.action = self.agent.initial_action(self.env.state)
+
         return self
 
     def go(self, n):
+
         for i in range(n):
+
             self.step += 1
+
             (reward,state) = self.env.do(self.action)
+
             self.display(2,f"step={self.step} reward={reward}, state={state}")
+
             self.sum_rewards += reward
+
             self.reward_history.append(reward)
+
             self.action = self.agent.select_action(reward,state)
+
             self.display(2,f"    action={self.action}")
+
         return self
+```
 
 以下图表绘制了模拟过程中累计奖励随时间步变化的函数。
 
+```python
     def plot(self, label=None, step_size=None, xscale='linear'):
+
         """
+
         绘制模拟中的奖励历史。
+
         label 是图表的标签。
+
         step_size 是每个绘制点之间的时间步数。
+
         xscale 是 'log' 或 'linear'。
 
         返回累计奖励总和。
+
         """
+
         if step_size is None: # 对于长时间模拟（> 999），仅绘制部分点
+
             step_size = max(1,len(self.reward_history)//500)
+
         if label is None:
+
             label = self.agent.method
+
         plt.ion()
+
         plt.xscale(xscale)
+
         plt.xlabel("step")
+
         plt.ylabel("Sum of rewards")
+
         sum_history, sum_rewards = acc_rews(self.reward_history, step_size)
+
         plt.plot(range(0,len(self.reward_history),step_size), sum_history,
+
                  label=label)
+
         plt.legend()
+
         plt.draw()
+
         return sum_rewards
 
 def acc_rews(rews,step_size):
-    """返回对值进行滚动求和的结果，每隔 step_size 采样一次，以及总和"""
-    acc = []
-    sumr = 0; i=0
-    for e in rews:
-        sumr += e
-        i += 1
-        if (i%step_size == 0): acc.append(sumr)
-        return acc, sumr
 
-#### 13.1.4 派对环境
+    """返回对值进行滚动求和的结果，每隔 step_size 采样一次，以及总和"""
+
+    acc = []
+
+    sumr = 0; i=0
+
+    for e in rews:
+
+        sumr += e
+
+        i += 1
+
+        if (i%step_size == 0): acc.append(sumr)
+
+        return acc, sumr
+```
+
+### 13.1.4 派对环境
 
 这是一个简单的 2 状态、2 动作决策定义，决定是去派对还是放松（出自 Poole 和 Mackworth [2023] 的例 12.29）。（与第 290 页的 MDP 表示法比较）
 
+```python
 #_________________rlExamples.py — 一些强化学习环境示例________________
+
 from rlProblem import RL_env
+
 class Party_env(RL_env):
+
     def __init__(self):
+
         RL_env.__init__(self, "Party Decision", ["party", "relax"],
+
                         "healthy")
 
     def do(self, action):
+
         """根据智能体执行的动作更新状态。
+
         返回奖励, 状态。
+
         """
+
         if self.state=="healthy":
+
             if action=="party":
+
                 self.state = "healthy" if flip(0.7) else "sick"
+
                 self.reward = 10
+
             else: # action=="relax"
+
                 self.state = "healthy" if flip(0.95) else "sick"
+
                 self.reward = 7
+
         else: # self.state=="sick"
+
             if action=="party":
+
                 self.state = "healthy" if flip(0.1) else "sick"
+
                 self.reward = 2
+
             else:
+
                 self.state = "healthy" if flip(0.5) else "sick"
+
                 self.reward = 0
+
         return self.reward, self.state
+```
 
-#### 13.1.5 基于问题领域的环境
+### 13.1.5 基于问题领域的环境
 
-`Env_from_ProblemDomain` 接收一个 ProblemDomain（第 291 页），并构建一个可用于强化学习者的环境。
+`Env_from_ProblemDomain` 接收一个 `ProblemDomain`（第 291 页），并构建一个可用于强化学习者的环境。
 
-如第 12.2.1 节所述，MDP 的表示法不包含足够信息来模拟系统，因为它丢失了奖励与结果状态之间的任何依赖关系（例如，撞墙和获得负奖励可能是相关的），并且只表示奖励的期望值，而不是它们的分布方式。`ProblemDomain` 类定义了 `result` 方法，将状态和动作映射到（奖励，状态）对上的分布。
+如第 12.2.1 节所述，MDP 的表示法不包含足够信息来模拟系统，因为它丢失了奖励与结果状态之间的任何依赖关系（例如，撞墙和获得负奖励可能是相关的），并且只表示奖励的期望值，而不是它们的分布方式。`ProblemDomain` 类定义了`result`方法，将状态和动作映射到（奖励，状态）对上的分布。
 
+```python
 class Env_from_ProblemDomain(RL_env):
+
     def __init__(self, prob_dom):
+
         RL_env.__init__(self, prob_dom.title, prob_dom.actions,
+
                         prob_dom.state)
+
         self.problem_domain = prob_dom
+
         self.state = prob_dom.state
+
         self.x_dim = prob_dom.x_dim
+
         self.y_dim = prob_dom.y_dim
+
         self.offsets = prob_dom.offsets
+
         self.state2pos = self.problem_domain.state2pos
+
         self.state2goal = self.problem_domain.state2goal
+
         self.pos2state = self.problem_domain.pos2state
 
     def do(self, action):
+
         """根据智能体执行的动作更新状态。
+
         返回状态, 奖励。
+
         """
+
         (self.reward, self.state) = \
+
             select_from_dist(self.problem_domain.result(self.state, action))
+
         self.problem_domain.state = self.state
+
         self.display(2,f"do({action} -> ({self.reward}, {self.state})")
+
         return (self.reward,self.state)
+```
 
 ![](img/4876dd46faf0697561fe235299a6bed6_311_0.png)
 
 图 13.1：怪物游戏
 
-#### 13.1.6 怪物游戏环境
+### 13.1.6 怪物游戏环境
 
 此环境用于图 13.1 所示的游戏（Poole 和 Mackworth [2023] 的例 13.2）。这是对第 12.2.1 节表示法（定义了奖励-状态对的分布）的一种替代表示。它直接构建了一个模拟器，可能更容易理解或适应新环境。
 
+```python
 import random
+
 from utilities import flip
+
 from rlProblem import RL_env
 
 class Monster_game_env(RL_env):
+
     x_dim = 5
+
     y_dim = 5
-    
+
     vwalls = [(0,3), (0,4), (1,4)] # 这些位置右侧的垂直墙
+
     hwalls = [] # 未实现
+
     crashed_reward = -1
-    
+
     prize_locs = [(0,0), (0,4), (4,0), (4,4)]
+
     prize_apears_prob = 0.3
+
     prize_reward = 10
-    
+
     monster_locs = [(0,1), (1,1), (2,3), (3,1), (4,2)]
+
     monster_appears_prob = 0.4
+
     monster_reward_when_damaged = -10
+
     repair_stations = [(1,4)]
-    
+
     actions = ["up","down","left","right"]
 
     def __init__(self):
+
         # 状态：
+
         self.x = 2
+
         self.y = 2
+
         self.damaged = False
+
         self.prize = None
+
         # 统计信息
+
         self.number_steps = 0
+
         self.accumulated_rewards = 0 # 已获得奖励的总和
+
         self.min_accumulated_rewards = 0
+
         self.min_step = 0
+
         self.zero_crossing = 0
+
         RL_env.__init__(self, "Monster Game", self.actions, (self.x,
+
             self.y, self.damaged, self.prize))
+
         self.display(2,"","Step","Tot Rew","Ave Rew",sep="\t")
 
     def do(self,action):
+
         """根据智能体执行的动作更新状态。
+
         返回奖励, 状态。
+
         """
+
         assert action in self.actions, f"Monster game, unknown action: {action}"
+
         self.reward = 0.0
+
         # 奖励可能出现：
+
         if self.prize is None and flip(self.prize_apears_prob):
+
             self.prize = random.choice(self.prize_locs)
+
         # 动作可能有噪声
+
         if flip(0.4):
+
             actual_direction = random.choice(self.actions)
+
         else:
+
             actual_direction = action
+
         # 根据实际方向建模动作
+
         if actual_direction == "right":
+
             if self.x==self.x_dim-1 or (self.x,self.y) in self.vwalls:
+
                 self.reward += self.crashed_reward
+
             else:
+
                 self.x += 1
+
         elif actual_direction == "left":
+
             if self.x==0 or (self.x-1,self.y) in self.vwalls:
+
                 self.reward += self.crashed_reward
+
             else:
+
                 self.x += -1
+
         elif actual_direction == "up":
+
             if self.y==self.y_dim-1:
+
+                self.reward += self.crashed_reward
+
+            else:
+
+                self.y += 1
+
+        elif actual_direction == "down":
+
+            if self.y==0:
                 self.reward += self.crashed_reward
             else:
-                self.y += 1
-        elif actual_direction == "down":
-            if self.y==0:```python
-self.reward += self.crashed_reward
+                self.y += -1
         else:
-            self.y += -1
-    else:
-        raise RuntimeError(f"unknown_direction: {actual_direction}")
+            raise RuntimeError(f"unknown_direction: {actual_direction}")
 
-    # 怪物
-    if (self.x,self.y) in self.monster_locs and \
-        flip(self.monster_appears_prob):
-        if self.damaged:
-            self.reward += self.monster_reward_when_damaged
-        else:
-            self.damaged = True
-    if (self.x,self.y) in self.repair_stations:
-        self.damaged = False
+        # 怪物
+        if (self.x,self.y) in self.monster_locs and \
+            flip(self.monster_appears_prob):
+            if self.damaged:
+                self.reward += self.monster_reward_when_damaged
+            else:
+                self.damaged = True
+        if (self.x,self.y) in self.repair_stations:
+            self.damaged = False
 
-    # 奖励
-    if (self.x,self.y) == self.prize:
-        self.reward += self.prize_reward
-        self.prize = None
+        # 奖励
+        if (self.x,self.y) == self.prize:
+            self.reward += self.prize_reward
+            self.prize = None
 
-    # 统计信息
-    self.number_steps += 1
-    self.accumulated_rewards += self.reward
-    if self.accumulated_rewards < self.min_accumulated_rewards:
-        self.min_accumulated_rewards = self.accumulated_rewards
-        self.min_step = self.number_steps
-    if self.accumulated_rewards > 0 and \
-        self.reward > self.accumulated_rewards:
-        self.zero_crossing = self.number_steps
-    self.display(2, "", self.number_steps, self.accumulated_rewards,
-                 self.accumulated_rewards / self.number_steps, sep="\t")
+        # 统计信息
+        self.number_steps += 1
+        self.accumulated_rewards += self.reward
+        if self.accumulated_rewards < self.min_accumulated_rewards:
+            self.min_accumulated_rewards = self.accumulated_rewards
+            self.min_step = self.number_steps
+        if self.accumulated_rewards > 0 and \
+            self.reward > self.accumulated_rewards:
+            self.zero_crossing = self.number_steps
+        self.display(2, "", self.number_steps, self.accumulated_rewards,
+                     self.accumulated_rewards / self.number_steps, sep="\t")
 
-    return self.reward, (self.x, self.y, self.damaged, self.prize)
+        return self.reward, (self.x, self.y, self.damaged, self.prize)
 ```
 
 以下方法被GUI（第13.7节，第334页）使用，以便显示状态。
 
+
+
+## 用于GUI
+
 ```python
-##### 用于GUI
 def state2pos(self, state):
     """状态对应的(x,y)位置
     """
@@ -12004,7 +12501,7 @@ def pos2state(self, pos):
 
 ### 13.2 Q学习
 
-> 要运行Q学习演示，请在“aipython”文件夹中加载“rlQLearner.py”，并将该文件底部的示例查询复制粘贴到命令行运行。
+> 要运行Q学习演示，请在`aipython`文件夹中加载`rlQLearner.py`，并将该文件底部的示例查询复制粘贴到命令行运行。
 
 ```python
 import random
@@ -12139,9 +12636,11 @@ class SARSA(Q_learner):
 
 通常，一个探索策略接受两个参数，以及一些根据策略而定的可选参数。
 
-- *state* 是选择动作所处的状态
-- *Qs* 是一个为该状态提供的{动作 : *q值*}字典
-- *Vs* 是一个为当前状态提供的{动作 : *访问次数*}字典；其中*访问次数*是该动作在当前状态被执行的次数。
+- `state` 是选择动作所处的状态
+
+- `Qs` 是一个为该状态提供的{动作 : `q值`}字典
+
+- `Vs` 是一个为当前状态提供的{动作 : `访问次数`}字典；其中`访问次数`是该动作在当前状态被执行的次数。
 
 ```python
 def epsilon_greedy(state, Qs, Vs={}, epsilon=0.2):
@@ -12180,7 +12679,9 @@ def ucb(state, Qs, Vs, c=1.4):
 from rlProblem import Simulate, epsilon_greedy, ucb, Env_from_ProblemDomain
 from rlExamples import Party_env, Monster_game_env
 from rlQLearner import Q_learner
-``````python
+```
+
+```python
 from mdpExamples import MDPtiny, partyMDP
 
 def test_RL(learnerClass, mdp=partyMDP, env=Party_env(), discount=0.9,
@@ -12199,12 +12700,14 @@ def test_RL(learnerClass, mdp=partyMDP, env=Party_env(), discount=0.9,
         a in mdp1.actions})+f"""
         值迭代得到的 Q={q1}""")
     print(f"单元测试通过。对于环境 {env.name}，{ag.method} 方法得到的Q值与值迭代相同")
+
 if __name__ == "__main__":
     test_RL(Q_learner, alpha_fun=lambda k:10/(9+k))
     # test_RL(SARSA) # 这个测试应该通过吗？为什么？
 
 #env = Party_env()
 env = Env_from_ProblemDomain(MDPtiny())
+
 # 一些参数不同的强化学习智能体：
 ag = Q_learner(env.name, env.actions, 0.7, method="eps (0.1) greedy" )
 ag_ucb = Q_learner(env.name, env.actions, 0.7, exploration_strategy = ucb,
@@ -12220,7 +12723,6 @@ sucb = SARSA(env.name, env.actions, 0.9, exploration_strategy = ucb,
     es_kwargs={'c':1}, method="SARSA ucb")
 
 sim_ag = Simulate(ag,env).start()
-
 # sim_ag.go(1000)
 # ag.Q   # 获取学到的Q值
 # sim_ag.plot()
@@ -12233,35 +12735,41 @@ sim_ag = Simulate(ag,env).start()
 
 from mdpExamples import MDPtiny
 envt = Env_from_ProblemDomain(MDPtiny())
+```
+
+
+
 agt = Q_learner(envt.name, envt.actions, 0.8)
-#Simulate(agt, envt).start().go(1000).plot()
 
-##### 怪物游戏 ####
+# Simulate(agt, envt).start().go(1000).plot()
+
+## 怪物游戏
+
 mon_env = Monster_game_env()
-mag1 = Q_learner(mon_env.name, mon_env.actions, 0.9,
-                 method="alpha=0.2")
-#Simulate(mag1,mon_env).start().go(100000).plot()
-mag_ucb = Q_learner(mon_env.name, mon_env.actions, 0.9,
-                    exploration_strategy = ucb, es_kwargs={'c':0.1},
-                    method="UCB(0.1),alpha=0.2")
-#Simulate(mag_ucb,mon_env).start().go(100000).plot()
 
-mag2 = Q_learner(mon_env.name, mon_env.actions, 0.9,
-                 alpha_fun=lambda k:1/k,method="alpha=1/k")
-#Simulate(mag2,mon_env).start().go(100000).plot()
-mag3 = Q_learner(mon_env.name, mon_env.actions, 0.9,
-                 alpha_fun=lambda k:10/(9+k), method="alpha=10/(9+k)")
-#Simulate(mag3,mon_env).start().go(100000).plot()
+mag1 = Q_learner(mon_env.name, mon_env.actions, 0.9, method="alpha=0.2")
 
-mag4 = Q_learner(mon_env.name, mon_env.actions, 0.9,
-                 alpha_fun=lambda k:10/(9+k),
-                 exploration_strategy = ucb, es_kwargs={'c':0.1},
-                 method="ucb & alpha=10/(9+k)")
-#Simulate(mag4,mon_env).start().go(100000).plot()
+# Simulate(mag1, mon_env).start().go(100000).plot()
+
+mag_ucb = Q_learner(mon_env.name, mon_env.actions, 0.9, exploration_strategy=ucb, es_kwargs={'c': 0.1}, method="UCB(0.1),alpha=0.2")
+
+# Simulate(mag_ucb, mon_env).start().go(100000).plot()
+
+mag2 = Q_learner(mon_env.name, mon_env.actions, 0.9, alpha_fun=lambda k: 1/k, method="alpha=1/k")
+
+# Simulate(mag2, mon_env).start().go(100000).plot()
+
+mag3 = Q_learner(mon_env.name, mon_env.actions, 0.9, alpha_fun=lambda k: 10/(9+k), method="alpha=10/(9+k)")
+
+# Simulate(mag3, mon_env).start().go(100000).plot()
+
+mag4 = Q_learner(mon_env.name, mon_env.actions, 0.9, alpha_fun=lambda k: 10/(9+k), exploration_strategy=ucb, es_kwargs={'c': 0.1}, method="ucb & alpha=10/(9+k)")
+
+# Simulate(mag4, mon_env).start().go(100000).plot()
 
 ### 13.3 使用经验回放的Q学习
 
-一个有界缓冲区（bounded buffer）可存储最多 `buffer_size` 条经验。一旦存满，所有历史经验都有同等机会留在缓冲区中。
+一个有界缓冲区（bounded buffer）可存储最多`buffer_size`条经验。一旦存满，所有历史经验都有同等机会留在缓冲区中。
 
 ```python
 from rlQLearner import Q_learner
@@ -12274,7 +12782,7 @@ class BoundedBuffer(object):
         self.buffer = [0]*buffer_size
         self.number_added = 0
 
-    def add(self,experience):
+    def add(self, experience):
         if self.number_added < self.buffer_size:
             self.buffer[self.number_added] = experience
         else:
@@ -12288,7 +12796,7 @@ class BoundedBuffer(object):
             self.buffer_size))]
 ```
 
-`Q_ER_Learner` 类实现了使用经验回放的Q学习。它在经历 `burn_in` 个步骤后才开始使用历史经验。
+`Q_ER_Learner`类实现了使用经验回放的Q学习。它在经历`burn_in`个步骤后才开始使用历史经验。
 
 ```python
 class Q_ER_learner(Q_learner):
@@ -12312,35 +12820,35 @@ class Q_ER_learner(Q_learner):
 
     def select_action(self, reward, next_state):
         """给定奖励和新状态，选择下一个要执行的动作"""
-        self.experience_buffer.add((self.state,self.action,reward,next_state))
-            #记录经验
-        if next_state not in self.Q: # Q值和访问次数定义在相同的状态集上
-            self.Q[next_state] = {act:self.Qinit for act in self.actions}
-            self.visits[next_state] = {act:0 for act in self.actions}
-        self.visits[self.state][self.action] +=1
+        self.experience_buffer.add((self.state, self.action, reward, next_state))
+        # 记录经验
+        if next_state not in self.Q:  # Q值和访问次数定义在相同的状态集上
+            self.Q[next_state] = {act: self.Qinit for act in self.actions}
+            self.visits[next_state] = {act: 0 for act in self.actions}
+        self.visits[self.state][self.action] += 1
         alpha = self.alpha_fun(self.visits[self.state][self.action])
-        self.Q[self.state][self.action] += alpha*(
+        self.Q[self.state][self.action] += alpha * (
             reward
             + self.discount * max(self.Q[next_state].values())
             - self.Q[self.state][self.action])
-        self.display(2,self.state, self.action, reward, next_state,
+        self.display(2, self.state, self.action, reward, next_state,
                     self.Q[self.state][self.action], sep='\t')
         self.state = next_state
         # 从经验缓冲区中进行一些更新
         if self.experience_buffer.number_added > self.burn_in:
             for i in range(self.num_updates_per_action):
-                (s,a,r,ns) = self.experience_buffer.get()
-                self.visits[s][a] +=1 # 这样正确吗？
+                (s, a, r, ns) = self.experience_buffer.get()
+                self.visits[s][a] += 1  # 这样正确吗？
                 alpha = self.alpha_fun(self.visits[s][a])
                 self.Q[s][a] += alpha * (r +
-                            self.discount* max(self.Q[ns][na]
+                            self.discount * max(self.Q[ns][na]
                                 for na in self.actions)
-                            -self.Q[s][a] )
+                            - self.Q[s][a])
         ### 选择下一个动作 ###
         self.action = self.exploration_strategy(next_state,
                     self.Q[next_state],
-                    self.visits[next_state],**self.es_kwargs)
-        self.display(3,f"智能体 {self.role} 在状态 {self.state} 中执行动作 {self.action}")
+                    self.visits[next_state], **self.es_kwargs)
+        self.display(3, f"智能体 {self.role} 在状态 {self.state} 中执行动作 {self.action}")
         return self.action
 ```
 
@@ -12350,12 +12858,12 @@ from rlExamples import Monster_game_env
 from rlQLearner import mag1, mag2, mag3
 
 mon_env = Monster_game_env()
-mag1ar = Q_ER_learner(mon_env.name, mon_env.actions,0.9,method="Q_ER")
-# Simulate(mag1ar,mon_env).start().go(100000).plot()
+mag1ar = Q_ER_learner(mon_env.name, mon_env.actions, 0.9, method="Q_ER")
+# Simulate(mag1ar, mon_env).start().go(100000).plot()
 
 mag3ar = Q_ER_learner(mon_env.name, mon_env.actions, 0.9, alpha_fun=lambda
-    k:10/(9+k),method="Q_ER alpha=10/(9+k)")
-# Simulate(mag3ar,mon_env).start().go(100000).plot()
+    k: 10/(9+k), method="Q_ER alpha=10/(9+k)")
+# Simulate(mag3ar, mon_env).start().go(100000).plot()
 
 from rlQLearner import test_RL
 if __name__ == "__main__":
@@ -12368,10 +12876,10 @@ if __name__ == "__main__":
 
 ```python
 from display import Displayable
-import utilities # argmaxall用于处理 (元素, 值) 对
+import utilities  # argmaxall用于处理 (元素, 值) 对
 ```
 
-## 13.4. 随机策略学习智能体
+## 13.4 随机策略学习智能体
 
 ```python
 import matplotlib.pyplot as plt
@@ -12392,7 +12900,7 @@ class StochasticPIAgent(Q_learner):
         pi_init gives the prior counts (Dirichlet prior) for the policy
         (must be >0)
         """
-        #self.max_display_level = 3
+        # self.max_display_level = 3
         Q_learner.__init__(self, role, actions, discount,
                            exploration_strategy=self.action_from_stochastic_policy,
                            method=method, **nargs)
@@ -12402,14 +12910,14 @@ class StochasticPIAgent(Q_learner):
     def initial_action(self, state):
         """ update policy pi then do initial action from Q_learner
         """
-        self.pi[state] = {act:self.pi_init for act in self.actions}
+        self.pi[state] = {act: self.pi_init for act in self.actions}
         return Q_learner.initial_action(self, state)
 
     def action_from_stochastic_policy(self, next_state, qs, vs):
         a_best = utilities.argmaxd(self.Q[self.state])
-        self.pi[self.state][a_best] +=1
+        self.pi[self.state][a_best] += 1
         if next_state not in self.pi:
-            self.pi[next_state] = {act:self.pi_init for act in
+            self.pi[next_state] = {act: self.pi_init for act in
             self.actions}
         return select_from_dist(self.pi[next_state])
 
@@ -12419,11 +12927,11 @@ def normalize(dist):
     returns dict where the numbers sum to one
     """
     tot = sum(dist.values())
-    return {var:val/tot for (var,val) in dist.items()}
+    return {var: val/tot for (var, val) in dist.items()}
 
 def select_from_dist(dist):
     rand = random.random()
-    for (act,prob) in normalize(dist).items():
+    for (act, prob) in normalize(dist).items():
         rand -= prob
         if rand < 0:
             return act
@@ -12437,39 +12945,41 @@ from rlProblem import Simulate
 import rlExamples
 mon_env = rlExamples.Monster_game_env()
 magspi = StochasticPIAgent(mon_env.name, mon_env.actions, 0.9)
-#Simulate(magspi,mon_env).start().go(100000).plot()
+# Simulate(magspi, mon_env).start().go(100000).plot()
 magspi10 = StochasticPIAgent(mon_env.name, mon_env.actions, 0.9,
-    alpha_fun=lambda k:10/(9+k), method="stoch 10/(9+k)")
-#Simulate(magspi10,mon_env).start().go(100000).plot()
+    alpha_fun=lambda k: 10/(9+k), method="stoch 10/(9+k)")
+# Simulate(magspi10, mon_env).start().go(100000).plot()
 
 from rlQlearner import test_RL
 if __name__ == "__main__":
-    test_RL(StochasticPIAgent, alpha_fun=lambda k:10/(9+k))
+    test_RL(StochasticPIAgent, alpha_fun=lambda k: 10/(9+k))
 ```
 
-**练习 13.2** 测试其他确定 `StochasticPIAgent` 中随机策略概率的方法。（当前方法可视为使用狄利克雷分布，其中概率代表每个动作最优的次数比例加上伪计数）。
+**练习 13.2** 测试其他确定`StochasticPIAgent`中随机策略概率的方法。（当前方法可视为使用狄利克雷分布，其中概率代表每个动作最优的次数比例加上伪计数）。
 
-将 `self.pi[self.state][a_best] +=1` 替换为类似 `self.pi[self.state][a_best] *= c` 的形式，其中 `c > 1`。例如，`c = 1.1` 使得选择该动作的概率独立于尝试次数而增加10%。（尽量少地修改代码；使其能够在不修改代码的情况下运行原始值或不同的 `c` 值。注意：小心溢出。）
 
--   (a) 尝试多个 `c` 值；对于怪物游戏，哪个值效果最好？
--   (b) 提出一种替代方法来更新策略中的概率（例如，向策略中添加 δ 然后归一化，或其他方法）。效果如何？
+
+将`self.pi[self.state][a_best] +=1`替换为类似`self.pi[self.state][a_best] *= c`的形式，其中`c > 1`。例如，`c = 1.1`使得选择该动作的概率独立于尝试次数而增加10%。（尽量少地修改代码；使其能够在不修改代码的情况下运行原始值或不同的`c`值。注意：小心溢出。）
+
+- (a) 尝试多个`c`值；对于怪物游戏，哪个值效果最好？
+- (b) 提出一种替代方法来更新策略中的概率（例如，向策略中添加δ然后归一化，或其他方法）。效果如何？
 
 ## 13.5. 基于模型的强化学习器
 
-> 要运行该演示，请在 "aipython" 文件夹中加载 "rlModelLearner.py"，并复制粘贴该文件底部的示例查询。此过程假设使用 Python 3。
+> 要运行该演示，请在"aipython"文件夹中加载"rlModelLearner.py"，并复制粘贴该文件底部的示例查询。此过程假设使用Python 3。
 
 基于模型的强化学习器为领域构建一个马尔可夫决策过程模型，同时学习该模型并使用该模型进行规划。
 
 基于模型的强化学习器使用了以下数据结构：
 
--   $Q[s][a]$ 是一个字典，给定状态 $s$ 和动作 $a$ 返回 Q 值，即对处于状态 $s$ 并执行动作 $a$ 所带来的未来（折扣）价值的估计。
--   $R[s][a]$ 是一个字典，给定状态-动作对 $(s,a)$，返回在状态 $s$ 执行动作 $a$ 所获得的平均奖励。
--   $T[s][a][s']$ 是一个字典，给定状态 $s$、$s'$ 和动作 $a$，返回在状态 $s$ 执行动作 $a$ 并得到结果状态 $s'$ 的次数。注意，$s'$ 只有当它曾是在 $s$ 中执行 $a$ 的结果时才会作为键出现；未记录 0 次计数。
--   $visits[s][a]$ 是一个字典，给定状态 $s$ 和动作 $a$，返回在状态 $s$ 执行动作 $a$ 的次数。这是 Poole 和 Mackworth [2023] 图 13.6 中的 $C$。
+- `Q[s][a]`是一个字典，给定状态`s`和动作`a`返回Q值，即对处于状态`s`并执行动作`a`所带来的未来（折扣）价值的估计。
+- `R[s][a]`是一个字典，给定状态-动作对`(s,a)`，返回在状态`s`执行动作`a`所获得的平均奖励。
+- `T[s][a][s']`是一个字典，给定状态`s`、`s'`和动作`a`，返回在状态`s`执行动作`a`并得到结果状态`s'`的次数。注意，`s'`只有当它曾是在`s`中执行`a`的结果时才会作为键出现；未记录0次计数。
+- `visits[s][a]`是一个字典，给定状态`s`和动作`a`，返回在状态`s`执行动作`a`的次数。这是Poole和Mackworth [2023]图13.6中的`C`。
 
-注意 $visits[s][a] = \sum_{s'} T[s][a][s']$，但单独存储是为了保持代码更清晰。
+注意`visits[s][a] = sum_{s'} T[s][a][s']`，但单独存储是为了保持代码更清晰。
 
-与 Poole 和 Mackworth [2023] 图 13.6 的主要区别是，下面的代码在每一步执行固定次数的异步值迭代更新。
+与Poole和Mackworth [2023]图13.6的主要区别是，下面的代码在每一步执行固定次数的异步值迭代更新。
 
 ```python
 # rlModelLearner.py — Model-based Reinforcement Learner
@@ -12552,15 +13062,17 @@ class Model_based_reinforcement_learner(RL_agent):
 
     def q(self, state, action):
         if state in self.Q and action in self.Q[state]:
-```## 13.6 基于特征的强化学习
+```
 
-> 要运行演示程序，请在“aipython”文件夹中加载“rlFeatures.py”，并复制粘贴该文件底部的示例查询。这假设使用 Python 3。
+## 13.6 基于特征的强化学习
 
-#### 13.6.1 表示特征
+> 要运行演示程序，请在"aipython"文件夹中加载"rlFeatures.py"，并复制粘贴该文件底部的示例查询。这假设使用Python 3。
+
+### 13.6.1 表示特征
 
 特征是从状态和动作到某个值的函数。为了构建某个领域的特征，我们构建一个函数，该函数接受一个状态和一个动作，并返回该状态-动作对应的所有特征值的列表。特征集是为每个问题重新设计的。
 
-`party_features3` 和 `party_features4` 返回关于派对决策的特征值列表。`party_features4` 多了一个特征。
+`party_features3`和`party_features4`返回关于派对决策的特征值列表。`party_features4`多了一个特征。
 
 ```python
 from rlExamples import Monster_game_env
@@ -12573,24 +13085,32 @@ def party_features4(state,action):
     return [1, state=="sick", action=="party", state=="sick" and action=="party"]
 ```
 
-**练习 13.7** 使用 `party_features3`，可以发现哪些策略？假设一个动作在某个状态下是最优的，在其他状态下会发生什么。
+**练习 13.7** 使用`party_features3`，可以发现哪些策略？假设一个动作在某个状态下是最优的，在其他状态下会发生什么。
 
-`monster_features` 定义了给定状态和动作的特征值向量。
+`monster_features`定义了给定状态和动作的特征值向量。
+
+
+
+# 13.6 带特征的强化学习
+
+## 13.6.1 特征函数
+
+以下代码定义了怪物游戏环境中使用的特征函数。这些函数将状态-动作对转换为特征值列表，供线性函数近似器使用。
 
 ```python
-def monster_features(state,action):
+def monster_features(state, action):
     """返回状态-动作对的特征值列表
     """
     assert action in Monster_game_env.actions, f"Monster game, unknown action: {action}"
-    (x,y,d,p) = state
+    (x, y, d, p) = state
     # f1: 将会遇到怪物
-    f1 = monster_ahead(x,y,action)
+    f1 = monster_ahead(x, y, action)
     # f2: 将会撞墙
-    f2 = wall_ahead(x,y,action)
+    f2 = wall_ahead(x, y, action)
     # f3: 动作朝向奖品
-    f3 = towards_prize(x,y,action,p)
+    f3 = towards_prize(x, y, action, p)
     # f4: 受损且动作朝向维修站
-    f4 = towards_repair(x,y,action) if d else 0
+    f4 = towards_repair(x, y, action) if d else 0
     # f5: 受损且朝向怪物
     f5 = 1 if d and f1 else 0
     # f6: 受损
@@ -12601,95 +13121,99 @@ def monster_features(state,action):
     f8 = 1 if d and f3 else 0
     # f9: 未受损且前方有奖品
     f9 = 1 if not d and f3 else 0
-    features = [1,f1,f2,f3,f4,f5,f6,f7,f8,f9]
+    features = [1, f1, f2, f3, f4, f5, f6, f7, f8, f9]
     # 接下来的20个特征对应5个奖品位置
     # 和所有方向的外部4个距离
-    for pr in Monster_game_env.prize_locs+[None]:
-        if p==pr:
-            features += [x, 4-x, y, 4-y]
+    for pr in Monster_game_env.prize_locs + [None]:
+        if p == pr:
+            features += [x, 4 - x, y, 4 - y]
         else:
             features += [0, 0, 0, 0]
     # fp04 奖品位于(0,4)时的y值特征
     # 这考虑到了奖品右侧的墙壁
-    if p==(0,4):
-        if x==0:
+    if p == (0, 4):
+        if x == 0:
             fp04 = y
-        elif y<3:
+        elif y < 3:
             fp04 = y
         else:
-            fp04 = 4-y
+            fp04 = 4 - y
     else:
         fp04 = 0
     features.append(fp04)
     return features
 
-def monster_ahead(x,y,action):
+
+def monster_ahead(x, y, action):
     """如果从(x,y)执行动作预期到达的位置可能包含怪物，则返回1。
     """
-    if action == "right" and (x+1,y) in Monster_game_env.monster_locs:
+    if action == "right" and (x + 1, y) in Monster_game_env.monster_locs:
         return 1
-    elif action == "left" and (x-1,y) in Monster_game_env.monster_locs:
+    elif action == "left" and (x - 1, y) in Monster_game_env.monster_locs:
         return 1
-    elif action == "up" and (x,y+1) in Monster_game_env.monster_locs:
+    elif action == "up" and (x, y + 1) in Monster_game_env.monster_locs:
         return 1
-    elif action == "down" and (x,y-1) in Monster_game_env.monster_locs:
+    elif action == "down" and (x, y - 1) in Monster_game_env.monster_locs:
         return 1
     else:
         return 0
 
-def wall_ahead(x,y,action):
+
+def wall_ahead(x, y, action):
     """如果从(x,y)朝动作方向有墙，则返回1。
     由于内部墙壁的存在，此函数较复杂。
     """
-    if action == "right" and (x==Monster_game_env.x_dim-1 or (x,y) in
-        Monster_game_env.vwalls):
+    if action == "right" and (x == Monster_game_env.x_dim - 1 or (x, y) in
+                              Monster_game_env.vwalls):
         return 1
-    elif action == "left" and (x==0 or (x-1,y) in Monster_game_env.vwalls):
+    elif action == "left" and (x == 0 or (x - 1, y) in Monster_game_env.vwalls):
         return 1
-    elif action == "up" and y==Monster_game_env.y_dim-1:
+    elif action == "up" and y == Monster_game_env.y_dim - 1:
         return 1
-    elif action == "down" and y==0:
+    elif action == "down" and y == 0:
         return 1
     else:
         return 0
 
-def towards_prize(x,y,action,p):
+
+def towards_prize(x, y, action, p):
     """动作从(x,y)朝向奖品的方向"""
     if p is None:
         return 0
-    elif p==(0,4): # 考虑左上角奖品附近的墙壁
-       if action == "left" and (x>1 or x==1 and y<3):
-           return 1
-       elif action == "down" and (x>0 and y>2):
-           return 1
-       elif action == "up" and (x==0 or y<2):
-           return 1
-       else:
-           return 0
-   else:
-       px,py = p
-       if p==(4,4) and x==0:
-           if (action=="right" and y<3) or (action=="down" and y>2) or (action=="up" and y<2):
-               return 1
-           else:
-               return 0
-       if (action == "up" and y<py) or (action == "down" and py<y):
-           return 1
-       elif (action == "left" and px<x) or (action == "right" and x<px):
-           return 1
-       else:
-           return 0
+    elif p == (0, 4):  # 考虑左上角奖品附近的墙壁
+        if action == "left" and (x > 1 or x == 1 and y < 3):
+            return 1
+        elif action == "down" and (x > 0 and y > 2):
+            return 1
+        elif action == "up" and (x == 0 or y < 2):
+            return 1
+        else:
+            return 0
+    else:
+        px, py = p
+        if p == (4, 4) and x == 0:
+            if (action == "right" and y < 3) or (action == "down" and y > 2) or (action == "up" and y < 2):
+                return 1
+            else:
+                return 0
+        if (action == "up" and y < py) or (action == "down" and py < y):
+            return 1
+        elif (action == "left" and px < x) or (action == "right" and x < px):
+            return 1
+        else:
+            return 0
 
-def towards_repair(x,y,action):
+
+def towards_repair(x, y, action):
     """如果动作朝向维修站，则返回1。
     """
-    if action == "up" and (x>0 and y<4 or x==0 and y<2):
+    if action == "up" and (x > 0 and y < 4 or x == 0 and y < 2):
         return 1
-    elif action == "left" and x>1:
+    elif action == "left" and x > 1:
         return 1
-    elif action == "right" and x==0 and y<3:
+    elif action == "right" and x == 0 and y < 3:
         return 1
-    elif action == "down" and x==0 and y>2:
+    elif action == "down" and x == 0 and y > 2:
         return 1
     else:
         return 0
@@ -12698,23 +13222,23 @@ def towards_repair(x,y,action):
 以下使用了更简单的特征集。特别是，它只考虑了动作是否最可能导致遇到怪物或撞墙，以及动作是否朝向当前奖品。
 
 ```python
-def simp_features(state,action):
+def simp_features(state, action):
     """返回状态-动作对的特征值列表
     """
     assert action in Monster_game_env.actions
-    (x,y,d,p) = state
+    (x, y, d, p) = state
     # f1: 将会遇到怪物
-    f1 = monster_ahead(x,y,action)
+    f1 = monster_ahead(x, y, action)
     # f2: 将会撞墙
-    f2 = wall_ahead(x,y,action)
+    f2 = wall_ahead(x, y, action)
     # f3: 动作朝向奖品
-    f3 = towards_prize(x,y,action,p)
-    return [1,f1,f2,f3]
+    f3 = towards_prize(x, y, action, p)
+    return [1, f1, f2, f3]
 ```
 
-#### 13.6.2 基于特征的强化学习器
+## 13.6.2 基于特征的强化学习器
 
-该学习器学习Q值的线性函数近似。它需要一个函数 *get_features*，该函数给定一个状态和一个动作，返回所有特征值的列表。每个环境都需要提供这个函数。
+该学习器学习Q值的线性函数近似。它需要一个函数 `get_features`，该函数给定一个状态和一个动作，返回所有特征值的列表。每个环境都需要提供这个函数。
 
 ```python
 import random
@@ -12723,9 +13247,11 @@ from display import Displayable
 from utilities import argmaxe, flip
 import rlGameFeature
 
+
 class SARSA_LFA_learner(RL_agent):
     """一个使用线性函数近似（LFA）的SARSA学习智能体
     """
+
     def __init__(self, role, actions, discount,
                  get_features=rlGameFeature.party_features4,
                  exploration_strategy=epsilon_greedy, es_kwargs={},
@@ -12733,7 +13259,7 @@ class SARSA_LFA_learner(RL_agent):
         """role是智能体的角色（例如，在游戏中）
         actions是智能体可以执行的动作集合
         discount是折扣因子
-        get_features是一个函数 get_features(state,action) -> 特征值列表
+        get_features是一个函数 get_features(state, action) -> 特征值列表
         exploration_strategy是探索策略，默认为"epsilon_greedy"
         es_kwargs是探索策略的额外关键字参数
         step_size是梯度下降步长
@@ -12748,16 +13274,23 @@ class SARSA_LFA_learner(RL_agent):
         self.get_features = get_features
 ```
 
----
+### 练习 13.3
 
-练习 13.3 如果每一步只进行一次更新，算法可以变得更简单并使用更少的空间。解释如何实现。这是否使其更高效？对于这里实现的游戏，每步进行多次更新是否值得？
+如果每一步只进行一次更新，算法可以变得更简单并使用更少的空间。解释如何实现。这是否使其更高效？对于这里实现的游戏，每步进行多次更新是否值得？
 
-练习 13.4 有可能通过用单个字典替换 Q、R、T、访问次数、结果状态来实现基于模型的强化学习器，该字典给定一个状态和动作，返回一个对应于这些数据结构的元组。这是否使算法更容易理解？这是否使算法更高效？
+### 练习 13.4
 
-练习 13.5 如果状态和动作被映射为整数，字典或许可以更高效地实现为数组。代码需要如何改变？为怪物游戏实现这一点。它是否更高效？
+有可能通过用单个字典替换 `Q`、`R`、`T`、访问次数、结果状态来实现基于模型的强化学习器，该字典给定一个状态和动作，返回一个对应于这些数据结构的元组。这是否使算法更容易理解？这是否使算法更高效？
 
-练习 13.6 在 `select_action` 的更新中，`random_choice` 使得所有状态-动作对被选中的机会相同。按访问次数比例选择状态-动作对是否比当前实现的效果更好？为你的答案提供证据。
+### 练习 13.5
 
+如果状态和动作被映射为整数，字典或许可以更高效地实现为数组。代码需要如何改变？为怪物游戏实现这一点。它是否更高效？
+
+### 练习 13.6
+
+在 `select_action` 的更新中，`random_choice` 使得所有状态-动作对被选中的机会相同。按访问次数比例选择状态-动作对是否比当前实现的效果更好？为你的答案提供证据。
+
+```python
 def initial_action(self, state):
     """ 返回初始动作；随机选择
     初始化数据结构
@@ -12769,30 +13302,34 @@ def initial_action(self, state):
     self.display(2, "s\ta\tr\ts\'tQ")
     return self.action
 
+
 def q(self, state, action):
     """返回给定当前权重下，状态和动作的Q值
     """
     return dot_product(self.weights, self.get_features(state, action))
 
+
 def v(self, state):
     return max(self.q(state, a) for a in self.actions)
+
 
 def select_action(self, reward, next_state):
     """与环境进行 num_steps 步交互"""
     feature_values = self.get_features(self.state, self.action)
     oldQ = self.q(self.state, self.action)
     next_action = self.exploration_strategy(next_state,
-        {a:self.q(next_state, a)
-                            for a in self.actions}, {})
+                                            {a: self.q(next_state, a)
+                                             for a in self.actions}, {})
     nextQ = self.q(next_state, next_action)
     delta = reward + self.discount * nextQ - oldQ
     for i in range(len(self.weights)):
         self.weights[i] += self.step_size * delta * feature_values[i]
     self.display(2, self.state, self.action, reward, next_state,
-                self.q(self.state, self.action), delta, sep='\t')
+                 self.q(self.state, self.action), delta, sep='\t')
     self.state = next_state
     self.action = next_action
     return self.action
+
 
 def show_actions(self, state=None):
     """打印给定状态下每个动作的值。
@@ -12802,14 +13339,17 @@ def show_actions(self, state=None):
         state = self.state
     for next_act in self.actions:
         print(next_act, dot_product(self.weights,
-            self.get_features(state, next_act)))
+                                    self.get_features(state, next_act)))
+
 
 def dot_product(l1, l2):
     return sum(e1 * e2 for (e1, e2) in zip(l1, l2))
+```
 
 ### 13.6 带特征的强化学习
 
 测试代码：
+
 ```python
 from rlProblem import Simulate
 from rlExamples import Party_env, Monster_game_env
@@ -12818,49 +13358,60 @@ from rlGUI import rlGUI
 
 party = Party_env()
 pa3 = SARSA_LFA_learner(party.name, party.actions, 0.9,
-    rlGameFeature.party_features3)
-# Simulate(pa3,party).start().go(300).plot()
+                        rlGameFeature.party_features3)
+# Simulate(pa3, party).start().go(300).plot()
 pa4 = SARSA_LFA_learner(party.name, party.actions, 0.9,
-    rlGameFeature.party_features4)
-# Simulate(pa4,party).start().go(300).plot()
+                        rlGameFeature.party_features4)
+# Simulate(pa4, party).start().go(300).plot()
 
 mon_env = Monster_game_env()
 fa1 = SARSA_LFA_learner(mon_env.name, mon_env.actions, 0.9,
-    rlGameFeature.monster_features)
-# Simulate(fa1,mon_env).start().go(100000).plot()
+                        rlGameFeature.monster_features)
+# Simulate(fa1, mon_env).start().go(100000).plot()
 fas1 = SARSA_LFA_learner(mon_env.name, mon_env.actions, 0.9,
-    rlGameFeature.simp_features, method="LFA (simp features)")
-# Simulate(fas1,mon_env).start().go(100000).plot()
+                         rlGameFeature.simp_features, method="LFA (simp features)")
+# Simulate(fas1, mon_env).start().go(100000).plot()
 # rlGUI(mon_env, SARSA_LFA_learner(mon_env.name, mon_env.actions, 0.9,
 #     rlGameFeature.monster_features))
 
 from rlQLearner import test_RL
+
 if __name__ == "__main__":
-    test_RL(SARSA_LFA_learner, es_kwargs={'epsilon':1}) # 随机探索
+    test_RL(SARSA_LFA_learner, es_kwargs={'epsilon': 1})  # 随机探索
 ```
 
-**练习 13.8** 步长如何影响性能？尝试不同的步长（例如，0.1, 0.001，以及中间的其他值）。解释你观察到的行为。哪个步长在此示例中效果最好。解释你基于何种证据做出此预测。
+### 练习 13.8
 
-**练习 13.9** 增加额外特征是否总是有益？是否有时有益？其效果是否取决于步长？请为你的主张提供证据。
+步长如何影响性能？尝试不同的步长（例如，0.1, 0.001，以及中间的其他值）。解释你观察到的行为。哪个步长在此示例中效果最好。解释你基于何种证据做出此预测。
 
-**练习 13.10** 对于以下每种情况，请先预测，然后绘图，最后解释你观察到的行为：
-- (a) SARSA_LFA、基于模型的学习（每步更新1次）和 Q-learning，运行10,000步（20%探索），随后运行10,000步（100%利用）
-- (b) SARSA_LFA、基于模型的学习和 Q-learning，分别运行：
-    i) 100,000步（20%探索）后接100,000步（100%利用）
-    ii) 10,000步（20%探索）后接190,000步（100%利用）
+### 练习 13.9
+
+增加额外特征是否总是有益？是否有时有益？其效果是否取决于步长？请为你的主张提供证据。
+
+### 练习 13.10
+
+对于以下每种情况，请先预测，然后绘图，最后解释你观察到的行为：
+
+
+
+- (a) `SARSA_LFA`、基于模型的学习（每步更新1次）和 `Q-learning`，运行10,000步（20%探索），随后运行10,000步（100%利用）
+- (b) `SARSA_LFA`、基于模型的学习和 `Q-learning`，分别运行：
+  - i) 100,000步（20%探索）后接100,000步（100%利用）
+  - ii) 10,000步（20%探索）后接190,000步（100%利用）
 - (c) 假设你的目标是在200,000步后获得最佳累积奖励。你可以在固定的步数处改变探索率。对于每种方法，在哪个位置开始增加利用是最佳的？哪种方法更好？如果你想要在10,000或1,000步后获得最佳奖励呢？
 
-基于这些证据，解释何时更倾向于使用 SARSA_LFA、基于模型的学习者或 Q-learning。
+基于这些证据，解释何时更倾向于使用 `SARSA_LFA`、基于模型的学习者或 `Q-learning`。
 
 重要提示：你需要多次运行每个算法。你的解释应包括结果的变化性以及典型行为。
 
-**练习 13.11** 在调用 `self.exploration_strategy` 时，计数（counts）应该是什么？（上面的代码对于 ucb 方法会失败。）思考状态过多的情况。假设我们只学习当前状态邻域（例如，距离当前状态固定步数内）；算法如何修改以确保它至少探索了当前状态的近邻？
+**练习 13.11** 在调用 `self.exploration_strategy` 时，计数（`counts`）应该是什么？（上面的代码对于 `ucb` 方法会失败。）思考状态过多的情况。假设我们只学习当前状态邻域（例如，距离当前状态固定步数内）；算法如何修改以确保它至少探索了当前状态的近邻？
 
 ### 13.7 强化学习的图形用户界面
 
 本节为强化学习器实现了一个交互式图形用户界面。它允许用户选择动作并可视化价值函数和/或Q函数。
 
 警告：退出功能无效，因为它仅中断了一个线程。
+
 ```python
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Button, CheckButtons, TextBox
@@ -12926,131 +13477,136 @@ class rlGUI(object):
 
     def set_font_size(self, s):
         plt.rcParams.update({'font.size': eval(s)})
-```plt.draw()
+        plt.draw()
 
-def exit(self, s):
-    self.quit = True
-    raise ExitGUI
+    def exit(self, s):
+        self.quit = True
+        raise ExitGUI
 
-def show_vals(self, event):
-    self.ax.cla()
-    self.ax.set_title(f"{self.sim.step}: 状态: {self.state} 奖励: {self.env.reward} 累计奖励: {self.sim.sum_rewards}")
-    array = [[self.v(self.env.pos2state((x, y))) for x in range(self.x_dim)]
-             for y in range(self.y_dim)]
-    self.ax.pcolormesh([x - 0.5 for x in range(self.x_dim + 1)],
-                       [x - 0.5 for x in range(self.y_dim + 1)],
-                       array, edgecolors='black', cmap='summer')
-    # 有关颜色映射，请参见
-    # https://matplotlib.org/stable/tutorials/colors/colormaps.html
-    if self.qcheck.get_status()[1]:  # “显示策略”
+    def show_vals(self, event):
+        self.ax.cla()
+        self.ax.set_title(f"{self.sim.step}: 状态: {self.state} 奖励: {self.env.reward} 累计奖励: {self.sim.sum_rewards}")
+        array = [[self.v(self.env.pos2state((x, y))) for x in range(self.x_dim)]
+                 for y in range(self.y_dim)]
+        self.ax.pcolormesh([x - 0.5 for x in range(self.x_dim + 1)],
+                           [x - 0.5 for x in range(self.y_dim + 1)],
+                           array, edgecolors='black', cmap='summer')
+        # 有关颜色映射，请参见
+        # https://matplotlib.org/stable/tutorials/colors/colormaps.html
+        if self.qcheck.get_status()[1]:  # “显示策略”
+            for x in range(self.x_dim):
+                for y in range(self.y_dim):
+                    state = self.env.pos2state((x, y))
+                    maxv = max(self.agent.q(state, a) for a in
+                               self.env.actions)
+                    for a in self.env.actions:
+                        xoff, yoff = self.offsets[a]
+                        if self.agent.q(state, a) == maxv:
+                            # 在适当方向绘制箭头
+                            self.ax.arrow(x, y, xoff * 2, yoff * 2,
+                                          color='red', width=0.05, head_width=0.2,
+                                          length_includes_head=True)
+        if goal := self.env.state2goal(self.state):
+            self.ax.add_patch(plt.Circle(goal, 0.1, color='lime'))
+        self.ax.add_patch(plt.Circle(self.env.state2pos(self.state), 0.1,
+                                     color='w'))
+        if self.qcheck.get_status()[0]:  # “显示 Q 值”
+            self.show_q(event)
+        elif self.qcheck.get_status()[2] and 'visits' in vars(self.agent):
+            # “显示访问次数”
+            self.show_visits(event)
+        else:
+            self.show_v(event)
+        self.ax.set_xticks(range(self.x_dim))
+        self.ax.set_xticklabels(range(self.x_dim))
+        self.ax.set_yticks(range(self.y_dim))
+        self.ax.set_yticklabels(range(self.y_dim))
+        plt.draw()
+
+    def sel_action(self, event):
+        self.action = self.actButtons[event.artist]
+
+    def show_v(self, event):
+        """显示值函数"""
         for x in range(self.x_dim):
             for y in range(self.y_dim):
                 state = self.env.pos2state((x, y))
-                maxv = max(self.agent.q(state, a) for a in
-                           self.env.actions)
+                self.ax.text(x, y, "{val:.2f}".format(val=self.agent.v(state)), ha='center')
+
+    def show_q(self, event):
+        """显示 Q 值"""
+        for x in range(self.x_dim):
+            for y in range(self.y_dim):
+                state = self.env.pos2state((x, y))
                 for a in self.env.actions:
                     xoff, yoff = self.offsets[a]
-                    if self.agent.q(state, a) == maxv:
-                        # 在适当方向绘制箭头
-                        self.ax.arrow(x, y, xoff * 2, yoff * 2,
-                                      color='red', width=0.05, head_width=0.2,
-                                      length_includes_head=True)
+                    self.ax.text(x + xoff, y + yoff,
+                                "{val:.2f}".format(val=self.agent.q(state, a)), ha='center')
 
-    if goal := self.env.state2goal(self.state):
-        self.ax.add_patch(plt.Circle(goal, 0.1, color='lime'))
-    self.ax.add_patch(plt.Circle(self.env.state2pos(self.state), 0.1,
-                                 color='w'))
-    if self.qcheck.get_status()[0]:  # “显示 Q 值”
-        self.show_q(event)
-    elif self.qcheck.get_status()[2] and 'visits' in vars(self.agent):
-        # “显示访问次数”
-        self.show_visits(event)
-    else:
-        self.show_v(event)
-    self.ax.set_xticks(range(self.x_dim))
-    self.ax.set_xticklabels(range(self.x_dim))
-    self.ax.set_yticks(range(self.y_dim))
-    self.ax.set_yticklabels(range(self.y_dim))
-    plt.draw()
+    def show_visits(self, event):
+        """显示访问次数"""
+        for x in range(self.x_dim):
+            for y in range(self.y_dim):
+                state = self.env.pos2state((x, y))
+                for a in self.env.actions:
+                    xoff, yoff = self.offsets[a]
+                    if state in self.agent.visits and a in \
+                        self.agent.visits[state]:
+                        num_visits = self.agent.visits[state][a]
+                    else:
+                        num_visits = 0
+                    self.ax.text(x + xoff, y + yoff,
+                                str(num_visits), ha='center')
 
-def sel_action(self, event):
-    self.action = self.actButtons[event.artist]
+    def steps(self, event):
+        """执行步长输入框中给出的步数"""
+        num_steps = int(self.step_box.text)
+        if num_steps > 0:
+            self.do_steps = num_steps - 1
+            self.action = self.action_from_orig_exp_strategy()
 
-def show_v(self, event):
-    """显示值函数"""
-    for x in range(self.x_dim):
-        for y in range(self.y_dim):
-            state = self.env.pos2state((x, y))
-            self.ax.text(x, y, "{val:.2f}".format(val=self.agent.v(state)), ha='center')
+    def action_from_orig_exp_strategy(self):
+        """从原始探索策略中返回动作"""
+        visits = self.agent.visits[self.state] if 'visits' in \
+            vars(self.agent) else {}
+        return \
+            self.orig_exp_strategy(self.state, {a: self.agent.q(self.state, a)
+                                    for a in self.agent.actions},
+                                    visits, **self.agent.es_kwargs)
 
-def show_q(self, event):
-    """显示 Q 值"""
-    for x in range(self.x_dim):
-        for y in range(self.y_dim):
-            state = self.env.pos2state((x, y))
-            for a in self.env.actions:
-                xoff, yoff = self.offsets[a]
-                self.ax.text(x + xoff, y + yoff,
-                            "{val:.2f}".format(val=self.agent.q(state, a)), ha='center')
-
-def show_visits(self, event):
-    """显示访问次数"""
-    for x in range(self.x_dim):
-        for y in range(self.y_dim):
-            state = self.env.pos2state((x, y))
-            for a in self.env.actions:
-                xoff, yoff = self.offsets[a]
-                if state in self.agent.visits and a in \
-                    self.agent.visits[state]:
-                    num_visits = self.agent.visits[state][a]
-                else:
-                    num_visits = 0
-                self.ax.text(x + xoff, y + yoff,
-                            str(num_visits), ha='center')
-
-def steps(self, event):
-    """执行步长输入框中给出的步数"""
-    num_steps = int(self.step_box.text)
-    if num_steps > 0:
-        self.do_steps = num_steps - 1
-        self.action = self.action_from_orig_exp_strategy()
-
-def action_from_orig_exp_strategy(self):
-    """从原始探索策略中返回动作"""
-    visits = self.agent.visits[self.state] if 'visits' in \
-        vars(self.agent) else {}
-    return \
-        self.orig_exp_strategy(self.state, {a: self.agent.q(self.state, a)
-                                for a in self.agent.actions},
-                                visits, **self.agent.es_kwargs)
-
-python
-def actionFromGUI(self, state, *args, **kwargs):
-    """作为 RL 智能体的探索策略被调用。
-               返回一个动作，来自 GUI 或原始探索策略"""
-    self.state = state
-    if self.do_steps > 0:  # 使用原始策略
-        self.do_steps -= 1
-        return self.action_from_orig_exp_strategy()
-    else:  # 从用户获取动作
-        self.show_vals(None)
-        while self.action == None and not self.quit:  # 等待用户
-            action
-            plt.pause(0.05)  # 控制 GUI 的响应时间
-        act = self.action
-        self.action = None
-        return act
+    def actionFromGUI(self, state, *args, **kwargs):
+        """作为 RL 智能体的探索策略被调用。
+                   返回一个动作，来自 GUI 或原始探索策略"""
+        self.state = state
+        if self.do_steps > 0:  # 使用原始策略
+            self.do_steps -= 1
+            return self.action_from_orig_exp_strategy()
+        else:  # 从用户获取动作
+            self.show_vals(None)
+            while self.action == None and not self.quit:  # 等待用户
+                action
+                plt.pause(0.05)  # 控制 GUI 的响应时间
+            act = self.action
+            self.action = None
+            return act
 
 class ExitGUI(Exception):
     pass
+```
 
+```python
 from rlExamples import Monster_game_env
 from mdpExamples import MDPtiny, Monster_game
 from rlQLearner import Q_learner, SARSA
 from rlStochasticPolicy import StochasticPIAgent
 from rlProblem import Env_from_ProblemDomain, epsilon_greedy, ucb
+```
 
-env = Env_from_ProblemDomain(MDPtiny())
+
+
+`env = Env_from_ProblemDomain(MDPtiny())`
+
+```
 # env = Env_from_ProblemDomain(Monster_game())
 # env = Monster_game_env()
 # gui = rlGUI(env, Q_learner("Q", env.actions, 0.9)); gui.go()
@@ -13061,6 +13617,7 @@ env = Env_from_ProblemDomain(MDPtiny())
           exploration_strategy=ucb, es_kwargs={'c': 0.1})); gui.go()
 # gui = rlGUI(env, StochasticPIAgent("Q", env.actions, 0.9,
           alpha_fun=lambda k: 10 / (9 + k))); gui.go()
+```
 
 ## 第 14 章
 
@@ -13072,7 +13629,7 @@ env = Env_from_ProblemDomain(MDPtiny())
 
 #### 14.1.1 创建两人博弈
 
-python
+```python
 from display import Displayable
 
 class Node(Displayable):
@@ -13092,16 +13649,18 @@ class Node(Displayable):
         """如果这是一个叶节点，则返回 true"""
         return self.allchildren is None
 
-def children(self):
-    """返回所有子节点的列表。"""
-    return self.allchildren
+    def children(self):
+        """返回所有子节点的列表。"""
+        return self.allchildren
 
-def evaluate(self):
-    """如果是叶节点，则返回该节点的评估值"""
-    return self.value
+    def evaluate(self):
+        """如果是叶节点，则返回该节点的评估值"""
+        return self.value
+```
 
-以下展示了书中图 11.5 的搜索树。注意这里的 888 被用作一个值，但从未出现在追踪过程中。
+以下展示了书中图 11.5 的搜索树。注意这里的 `888` 被用作一个值，但从未出现在追踪过程中。
 
+```python
 fig10_5 = Node("a", True, None, [
     Node("b", False, None, [
         Node("d", True, None, [
@@ -13133,8 +13692,9 @@ fig10_5 = Node("a", True, None, [
             Node("o", False, None, [
                 Node("o1", True, 888, None),
                 Node("o2", True, 888, None)])])])
+```
 
-以下是一个“幻和”（magic-sum）博弈的表示。玩家轮流从 [1,9] 的范围内选择一个数字，最先集齐三个和为 15 的数字的玩家获胜。注意，这是井字棋（tic-tac-toe 或 naughts and crosses）的一个语法变体。要理解这一点，请考虑一个幻方（图 14.1）上的数字；和为 15 的三个数字正好对应于获胜位置。
+以下是一个“幻和”（magic-sum）博弈的表示。玩家轮流从 `[1,9]` 的范围内选择一个数字，最先集齐三个和为 `15` 的数字的玩家获胜。注意，这是井字棋（tic-tac-toe 或 naughts and crosses）的一个语法变体。要理解这一点，请考虑一个幻方（图 14.1）上的数字；和为 `15` 的三个数字正好对应于获胜位置。
 
 | 6 | 1 | 8 |
 |---|---|---|
@@ -13147,7 +13707,7 @@ fig10_5 = Node("a", True, None, [
 
 请注意，我们并未移除对称性。（对称性是什么？井字棋的对称性如何在此处体现？）
 
-```
+```python
 # masProblem.py -- (续)
 class Magic_sum(Node):
     def __init__(self, xmove=True, last_move=None,
@@ -13218,8 +13778,7 @@ def sum_to_15(last,selected):
 
 这是一个朴素的深度优先**极小极大**算法：
 
-```
-# python
+```python
 def minimax(node,depth):
     """返回节点的值，以及智能体的最佳路径
     """
@@ -13247,7 +13806,7 @@ def minimax(node,depth):
 
 以下是带有 α-β 剪枝的深度优先极小极大算法。它返回节点的值以及智能体的最佳路径。
 
-```
+```python
 def minimax_alpha_beta(node,alpha,beta,depth=0):
     """node 是一个节点，alpha 和 beta 是截断值，depth 是深度
     返回值，路径
@@ -13285,10 +13844,13 @@ def minimax_alpha_beta(node,alpha,beta,depth=0):
         return beta,best
 ```
 
--   测试：
+- 测试：
+
+
+
+# `___masMiniMax.py` — (续)
 
 ```
-# ___masMiniMax.py — (续)___
 from masProblem import fig10_5, Magic_sum, Node
 
 # Node.max_display_level=2 # 打印详细跟踪信息
@@ -13383,15 +13945,23 @@ class SimulateGame(Displayable):
         y_act = self.game.actions[1][y_action]
 ```
 
-plt.xlabel(f"概率 {self.game.players[0]} {self.agents[0].actions[x_action]}")
-plt.ylabel(f"概率 {self.game.players[1]} {self.agents[1].actions[y_action]}")
-plt.plot([self.dist_history[i][0][x_act]/sum(self.dist_history[i][0].values())
-        for i in range(len(self.dist_history))],
-        [self.dist_history[i][1][y_act]/sum(self.dist_history[i][1].values())
-        for i in range(len(self.dist_history))])
-#plt.legend()
-#plt.savefig('soccerplot.pdf') # 如果你想保存绘图
-plt.show()
+`plt.xlabel(f"概率 {self.game.players[0]} {self.agents[0].actions[x_action]}")`
+
+`plt.ylabel(f"概率 {self.game.players[1]} {self.agents[1].actions[y_action]}")`
+
+`plt.plot([self.dist_history[i][0][x_act]/sum(self.dist_history[i][0].values())`
+
+`        for i in range(len(self.dist_history))],`
+
+`        [self.dist_history[i][1][y_act]/sum(self.dist_history[i][1].values())`
+
+`        for i in range(len(self.dist_history))])`
+
+`#plt.legend()`
+
+`#plt.savefig('soccerplot.pdf') # 如果你想保存绘图`
+
+`plt.show()`
 
 #### 14.2.2 示例游戏
 
@@ -13499,12 +14069,13 @@ from rlStochasticPolicy import StochasticPIAgent
 
 **练习 14.1** 考虑第13.2题中实现随机策略迭代的替代方法。
 
-(a) 对于足球游戏，c 会收敛到什么值？解释你的结果。
+(a) 对于足球游戏，`c` 会收敛到什么值？解释你的结果。
+
 (b) 提出另一种方法，使其在足球游戏、其他游戏以及其他强化学习环境中都能很好地工作。
 
-**练习 14.2** 对于足球游戏，如何能经常击败一个 Q_learner？假设随机数生成器是保密的。（提示：你能预测它会做什么吗？）当它与一个知道其学习方式的对手对战时会发生什么？当两个这样的智能体相互对战时会发生什么？StochasticPIAgent 是否会以同样的方式被击败？
+**练习 14.2** 对于足球游戏，如何能经常击败一个 `Q_learner`？假设随机数生成器是保密的。（提示：你能预测它会做什么吗？）当它与一个知道其学习方式的对手对战时会发生什么？当两个这样的智能体相互对战时会发生什么？`StochasticPIAgent` 是否会以同样的方式被击败？
 
-**练习 14.3** 尝试用两个 StochasticPIAgent 智能体和 alpha_fun=lambda k:0.1 来玩综艺节目游戏（囚徒困境）。也尝试使用0.01。为什么这在本质上会产生不同的效果？这样更好吗？
+**练习 14.3** 尝试用两个 `StochasticPIAgent` 智能体和 `alpha_fun=lambda k:0.1` 来玩综艺节目游戏（囚徒困境）。也尝试使用`0.01`。为什么这在本质上会产生不同的效果？这样更好吗？
 
 # 第15章
 
@@ -13514,79 +14085,13 @@ from rlStochasticPolicy import StochasticPIAgent
 
 ### 15.1 表示 Datalog 和逻辑程序
 
-以下内容扩展了第5章的知识库以包含逻辑变量。在第5章中，原子没有结构，表示为字符串。这里的原子可以包含参数，包括变量（下文定义）和常量（由字符串表示）。函数符号与原子的表示方式相同。为使统一过程更简单，并在我们将子句视为数据时方便处理，Func 被定义为 Atom 的简称。
+以下内容扩展了第5章的知识库以包含逻辑变量。在第5章中，原子没有结构，表示为字符串。这里的原子可以包含参数，包括变量（下文定义）和常量（由字符串表示）。函数符号与原子的表示方式相同。为使统一过程更简单，并在我们将子句视为数据时方便处理，`Func` 被定义为 `Atom` 的简称。
 
-```
-python
-from display import Displayable
-import logicProblem
 
-class Var(Displayable):
-    """一个逻辑变量"""
-    def __init__(self, name):
-        """name"""
-        self.name = name
 
-    def __str__(self):
-        return self.name
-    __repr__ = __str__
+# 15.2 统一
 
-    def __eq__(self, other):
-        return isinstance(other, Var) and self.name == other.name
-    def __hash__(self):
-        return hash(self.name)
-
-class Atom(object):
-    """一个原子"""
-    def __init__(self, name, args):
-        self.name = name
-        self.args = args
-
-    def __str__(self):
-        return f"{self.name}({', '.join(str(a) for a in self.args)})"
-    __repr__ = __str__
-
-Func = Atom # 函数符号使用相同的语法
-```
-
-以下内容扩展了第5.1节的子句（Clause），使其也包含子句中的一组逻辑变量。它还允许原子是字符串（如第5章所示），并将它们转化为原子。
-
-```
-logicRelation.py — (续)
-class Clause(logicProblem.Clause):
-    next_index=0
-    def __init__(self, head, *args, **nargs):
-        if not isinstance(head, Atom):
-            head = Atom(head)
-        logicProblem.Clause.__init__(self, head, *args, **nargs)
-        self.logical_variables = log_vars([self.head,self.body],set())
-
-    def rename(self):
-        """创建子句的唯一副本"""
-        if self.logical_variables:
-            sub = {v:Var(f"{v.name}_{Clause.next_index}") for v in
-                        self.logical_variables}
-            Clause.next_index += 1
-            return Clause(apply(self.head,sub),apply(self.body,sub))
-        else:
-            return self
-
-def log_vars(exp, vs):
-    """exp 中的逻辑变量与集合 vs 的并集"""
-    if isinstance(exp,Var):
-        return {exp}|vs
-    elif isinstance(exp,Atom):
-        return log_vars(exp.name, log_vars(exp.args, vs))
-    elif isinstance(exp,(list,tuple)):
-        for e in exp:
-            vs = log_vars(e, vs)
-    return vs
-```
-
-### 15.2 统一
-
-```
-python
+```python
 unifdisp = Var(None) # 用于显示
 
 def unify(t1,t2):
@@ -13632,7 +14137,7 @@ def apply(e,sub):
         return e
 ```
 
-测试用例：### 测试用例：
+## 测试用例
 
 ```python
 # unidisp.max_display_level = 2 # 显示跟踪
@@ -13645,9 +14150,9 @@ e4 = Atom('p',[Var('Z'),Var('Z'),'b'])
 # unify(e3,e4)
 ```
 
-### 15.3 知识库
+# 15.3 知识库
 
-以下内容修改了第5.1节的KB，使得子句索引仅基于子句头部的谓词符号。
+以下内容修改了第5.1节的`KB`，使得子句索引仅基于子句头部的谓词符号。
 
 ```python
 class KB(logicProblem.KB):
@@ -13662,7 +14167,7 @@ class KB(logicProblem.KB):
             self.atom_to_clauses[c.head.name] = [c]
 ```
 
-simp_KB 是 Poole 和 Mackworth [2023] 第15.1图的简单知识库。
+`simp_KB` 是 Poole 和 Mackworth [2023] 第15.1图的简单知识库。
 
 ```python
 from logicRelation import Var, Atom, Clause, KB
@@ -13676,7 +14181,7 @@ simp_KB = KB([
 ])
 ```
 
-elect_KB 是 Poole 和 Mackworth [2023] 第15.11例中描述的家庭电气系统的知识库的关系版本。
+`elect_KB` 是 Poole 和 Mackworth [2023] 第15.11例中描述的家庭电气系统的知识库的关系版本。
 
 ```python
 # 定义缩写以使子句更易读：
@@ -13743,9 +14248,9 @@ elect_KB = KB([
 ])
 ```
 
-### 15.4 自顶向下证明过程
+# 15.4 自顶向下证明过程
 
-自顶向下证明过程定义在 Poole 和 Mackworth [2023] 第15.5.4节，并在图15.5中展示。它类似于第5.3节中定义的 `prove`。它实现了迭代器接口，以便答案可以逐个生成（或放入列表），并返回答案。为了实现“选择”，它会循环遍历所有备选方案，并*逐个产生*（返回）成功的证明。
+自顶向下证明过程定义在 Poole 和 Mackworth [2023] 第15.5.4节，并在图15.5中展示。它类似于第5.3节中定义的`prove`。它实现了迭代器接口，以便答案可以逐个生成（或放入列表），并返回答案。为了实现“选择”，它会循环遍历所有备选方案，并*逐个产生*（返回）成功的证明。
 
 ```python
 _logicRelation.py — (续)
@@ -13808,7 +14313,9 @@ def eval_built_in(self,ans, selected, remaining, indent):
         yield from self.eval_triple(ans, selected, remaining, indent)
 ```
 
-relnExamples.py — (续)
+`relnExamples.py` — (续)
+
+
 
 ```python
 # 示例查询：
@@ -13854,7 +14361,8 @@ append(c(A,X),Y,c(A,Z)) <-
     append(X,Y,Z).
 ```
 
-项 c(A,X) 使用 Atom 表示。
+项 `c(A,X)` 使用 `Atom` 表示。
+
 在 Prolog 语法中：
 
 ```
@@ -13863,7 +14371,7 @@ append([A|X],Y,[A|Z]) :-
     append(X,Y,Z).
 ```
 
-lst 的值是 [l,i,s,t]。查询是
+`lst` 的值是 `[l,i,s,t]`。查询是
 
 ```
 ? append(F,[L],[l,i,s,t]).
@@ -13884,7 +14392,7 @@ app_KB = KB([
     Clause(append('nil',W,W)),
     Clause(append(cons(A,X), Y,cons(A,Z)),
              [append(X,Y,Z)]))
-```## 15.5. 逻辑程序示例
+```
 
 ```
 200 | ])
@@ -14059,69 +14567,9 @@ Var('P'),Var('O')))])
 
 $(Q262802, P, O) \& (O, P1, Q1446672)$
 
-```python
-knowledgeReasoning.py — (continued)
-36 O = Var('O'); O1 = Var('O1')
-37 P = Var('P')
-38 P1 = Var('P1')
-39 T = Var('T')
-40 N = Var('N')
-41 def triple(s,v,o): return Atom('triple',[s,v,o])
-42 def lt(a,b): return Atom('lt',[a,b])
-43
-44 ts = TripleStore()
-45 kbts = KBT(ts)
-46 #ts.load_file('http://www.wikidata.org/wiki/Special:EntityData/Q262802.nt')
-47 q262802 ='http://www.wikidata.org/entity/Q262802'
-48 # Christine Sinclair (Q262802) 如何与 Portland Thorns
-49 # (Q1446672) 通过两跳相关联：
-# kbts.ask_all([triple(q262802, P, O), triple(O, P1,
-'http://www.wikidata.org/entity/Q1446672') ])
-```
 
-第二个查询是询问 Christine Sinclair (Q262802) 曾效力过的球队名称。它要求找到 $O$、$T$ 和 $N$，其中 $O$ 是表示关系的具化对象，$T$ 是球队，$N$ 是球队名称。非正式地（变量以大写字母开头，常量以小写字母开头）表示为
 
-$(q262802, p54, O) \& (O, p54, T) \& (T, name, N)$
-
-注意具化关系 'P54'（体育团队成员）是如何表示的：
-
-```python
-knowledgeReasoning.py — (continued)
-51 # Christine Sinclair 曾效力过的球队名称是什么：
-52 # kbts.ask_one([triple(q262802, 'http://www.wikidata.org/prop/P54',O),
-triple(O,'http://www.wikidata.org/prop/statement/P54',T),
-triple(T,'http://schema.org/name',N)])
-```
-
-第三个查询要求 Christine Sinclair (Q262802) 在两个不同开始时间效力过的球队名称。它要求找到 $N$、$D1$ 和 $D2$，其中 $N$ 是球队名称，$D1$ 和 $D2$ 是开始日期。在 Wikidata 中，P54 是“体育团队成员”，P580 是“开始时间”。
-
-```python
-knowledgeReasoning.py — (continued)
-54 # Christine Sinclair 在两个不同时间效力过的球队名称
-55 # 及相关日期
-def playedtwice(s,n,d0,d1): return Atom('playedtwice',[s,n,d0,d1])
-56 S = Var('S')
-57 N = Var('N')
-58 D0 = Var('D0')
-59 D1 = Var('D1')
-60
-61 kbts.add_clause(Clause(playedtwice(S,N,D0,D1), [
-62     triple(S, 'http://www.wikidata.org/prop/P54', O),
-63     triple(O, 'http://www.wikidata.org/prop/statement/P54', T),
-64     triple(S, 'http://www.wikidata.org/prop/P54', O1),
-65     triple(O1,'http://www.wikidata.org/prop/statement/P54', T),
-66     lt(O,O1), # 确保不同且仅生成一次
-67     triple(T, 'http://schema.org/name', N),
-68     triple(O, 'http://www.wikidata.org/prop/qualifier/P580', D0),
-69     triple(O1, 'http://www.wikidata.org/prop/qualifier/P580', D1)
-70     ]))
-71
-72 # kbts.ask_all([playedtwice(q262802,N,D0,D1)])
-```
-
-## 第 17 章
-
-## 关系学习
+## 第 17 章 关系学习
 
 ### 17.1 协同过滤
 
@@ -14160,7 +14608,7 @@ def playedtwice(s,n,d0,d1): return Atom('playedtwice',[s,n,d0,d1])
 34     ('s4','c4',1)])
 ```
 
-CF_learner 执行随机梯度下降，以预测用户-项目对的评分。
+`CF_learner` 执行随机梯度下降，以预测用户-项目对的评分。
 
 ```python
 relnCollFilt.py — (continued)
@@ -14209,7 +14657,7 @@ relnCollFilt.py — (continued)
 78         "test =",self.eval2string(self.test_data, useMean=True))
 ```
 
-prediction 返回当前用户对项目的预测值。
+`prediction` 返回当前用户对项目的预测值。
 
 ```python
 def prediction(self,user,item):
@@ -14226,14 +14674,13 @@ def prediction(self,user,item):
                            for p in range(self.num_properties)]))
         else: # 训练集包含用户但不包含项目
             return (self.ave_rating + self.user_bias[user])
-    elif item in self.item_bias: # 训练集包含项目但不包含
-        用户
+    elif item in self.item_bias: # 训练集包含项目但不包含用户
         return self.ave_rating + self.item_bias[item]
     else:
         return self.ave_rating
 ```
 
-learn 执行 num_epochs 个周期的随机梯度下降，batch_size 给出每个批次中的训练样本数。周期数大约是每个训练数据点被使用的平均次数。它是近似的，因为它处理的是批次大小的整数倍。
+`learn` 执行 `num_epochs` 个周期的随机梯度下降，`batch_size` 给出每个批次中的训练样本数。周期数大约是每个训练数据点被使用的平均次数。它是近似的，因为它处理的是批次大小的整数倍。
 
 ```python
 def learn(self, num_epochs = 50, batch_size=1000):
@@ -14242,19 +14689,89 @@ def learn(self, num_epochs = 50, batch_size=1000):
     gradient descent.
     """
     batch_size = min(batch_size, len(self.training_data))
-    batch_per_epoch = len(self.training_data) // batch_size #
-        近似值
+    batch_per_epoch = len(self.training_data) // batch_size # 近似值
     num_iter = batch_per_epoch*num_epochs
-    reglz =
-        self.step_size*self.regularization*batch_size/len(self.training_data)
-        #每个批次的正则化
+    reglz = self.step_size*self.regularization*batch_size/len(self.training_data)
+        # 每个批次的正则化
     for i in range(num_iter):
         if i % batch_per_epoch == 0:
             self.epoch += 1
             self.display(1,"Epoch", self.epoch, "(Ave Abs,AveSumSq)",
 ```
 
-## 17.1. 协同过滤
+### 17.1.1 关系学习示例
+
+以下代码展示了如何使用知识库推理（`knowledgeReasoning.py`）进行关系学习。第一个查询涉及 Christine Sinclair (Q262802) 如何与 Portland Thorns (Q1446672) 通过两跳相关联：
+
+```python
+knowledgeReasoning.py — (continued)
+36 O = Var('O'); O1 = Var('O1')
+37 P = Var('P')
+38 P1 = Var('P1')
+39 T = Var('T')
+40 N = Var('N')
+41 def triple(s,v,o): return Atom('triple',[s,v,o])
+42 def lt(a,b): return Atom('lt',[a,b])
+43
+44 ts = TripleStore()
+45 kbts = KBT(ts)
+46 #ts.load_file('http://www.wikidata.org/wiki/Special:EntityData/Q262802.nt')
+47 q262802 ='http://www.wikidata.org/entity/Q262802'
+48 # Christine Sinclair (Q262802) 如何与 Portland Thorns
+49 # (Q1446672) 通过两跳相关联：
+# kbts.ask_all([triple(q262802, P, O), triple(O, P1,
+'http://www.wikidata.org/entity/Q1446672') ])
+```
+
+第二个查询是询问 Christine Sinclair (Q262802) 曾效力过的球队名称。它要求找到 `O`、`T` 和 `N`，其中 `O` 是表示关系的具化对象，`T` 是球队，`N` 是球队名称。非正式地（变量以大写字母开头，常量以小写字母开头）表示为：
+
+`(q262802, p54, O) & (O, p54, T) & (T, name, N)`
+
+注意具化关系 `P54`（体育团队成员）是如何表示的：
+
+```python
+knowledgeReasoning.py — (continued)
+51 # Christine Sinclair 曾效力过的球队名称是什么：
+52 # kbts.ask_one([triple(q262802, 'http://www.wikidata.org/prop/P54',O),
+triple(O,'http://www.wikidata.org/prop/statement/P54',T),
+triple(T,'http://schema.org/name',N)])
+```
+
+第三个查询要求 Christine Sinclair (Q262802) 在两个不同开始时间效力过的球队名称。它要求找到 `N`、`D1` 和 `D2`，其中 `N` 是球队名称，`D1` 和 `D2` 是开始日期。在 Wikidata 中，`P54` 是“体育团队成员”，`P580` 是“开始时间”。
+
+```python
+knowledgeReasoning.py — (continued)
+54 # Christine Sinclair 在两个不同时间效力过的球队名称
+55 # 及相关日期
+def playedtwice(s,n,d0,d1): return Atom('playedtwice',[s,n,d0,d1])
+56 S = Var('S')
+57 N = Var('N')
+58 D0 = Var('D0')
+59 D1 = Var('D1')
+60
+61 kbts.add_clause(Clause(playedtwice(S,N,D0,D1), [
+62     triple(S, 'http://www.wikidata.org/prop/P54', O),
+63     triple(O, 'http://www.wikidata.org/prop/statement/P54', T),
+64     triple(S, 'http://www.wikidata.org/prop/P54', O1),
+65     triple(O1,'http://www.wikidata.org/prop/statement/P54', T),
+66     lt(O,O1), # 确保不同且仅生成一次
+67     triple(T, 'http://schema.org/name', N),
+68     triple(O, 'http://www.wikidata.org/prop/qualifier/P580', D0),
+69     triple(O1, 'http://www.wikidata.org/prop/qualifier/P580', D1)
+70     ]))
+71
+72 # kbts.ask_all([playedtwice(q262802,N,D0,D1)])
+```
+
+
+
+# 协同过滤
+
+## 17.1 协同过滤
+
+### 17.1.1 训练与评估
+
+以下代码展示了`CF_learner`类的训练过程，包括计算批次误差和更新参数：
 
 ```
 "training =",self.eval2string(self.training_data),
@@ -14287,7 +14804,7 @@ for item in self.items:
  self.item_prop_delta[item][p] = 0
 ```
 
-evaluate方法在评分集上评估当前的预测：
+`evaluate`方法在评分集上评估当前的预测：
 
 ```
 # relInCollFilt.py — (continued)
@@ -14312,7 +14829,7 @@ def evaluate(self, ratings, useMean=False):
         return f"({abs:.4f}, {ssq:.4f})"
 ```
 
-让我们在grades评分集上测试代码：
+让我们在`grades`评分集上测试代码：
 
 ```
 #lg = CF_learner(grades_rs,step_size = 0.1, regularization = 0.01,
@@ -14323,12 +14840,12 @@ def evaluate(self, ratings, useMean=False):
 # lg.plot_property(0,plot_all=True) # can you explain why?
 ```
 
-- 练习 17.1：在使用`grades_rs`的`CF_learner`时，使用0个属性是否效果更好？它是否过拟合了数据？如何调整过拟合？
-- 练习 17.2：修改代码，使得`self.ave_rating`也被学习。它应该从平均评分开始。应该对它进行正则化吗？它会从初始值改变吗？效果是变好还是变差？
-- 练习 17.3：使用Movielens 100K数据集，当批处理大小为整个训练集时，误差会趋向无穷大吗？如何修正这个问题？
-- 练习 17.4：正则化能否避免在每批处理后迭代所有用户和项目的参数？考虑那些出现在许多批次中的项目与只出现在少数或根本没有出现在批次中的项目。（警告：要正确实现具有挑战性。）
+- **练习 17.1**：在使用`grades_rs`的`CF_learner`时，使用0个属性是否效果更好？它是否过拟合了数据？如何调整过拟合？
+- **练习 17.2**：修改代码，使得`self.ave_rating`也被学习。它应该从平均评分开始。应该对它进行正则化吗？它会从初始值改变吗？效果是变好还是变差？
+- **练习 17.3**：使用Movielens 100K数据集，当批处理大小为整个训练集时，误差会趋向无穷大吗？如何修正这个问题？
+- **练习 17.4**：正则化能否避免在每批处理后迭代所有用户和项目的参数？考虑那些出现在许多批次中的项目与只出现在少数或根本没有出现在批次中的项目。（警告：要正确实现具有挑战性。）
 
-#### 17.1.1 绘图
+### 17.1.2 绘图
 
 `plot_predictions`方法绘制每个真实评分的累积分布。图17.1展示了Movielens 100K数据集的绘图。考虑评分=1的线条。x轴的值是当真实评分为1时，预测值≤x的预测的比例。其他线条同理。图17.1是在训练数据上运行一次的结果。你期望测试数据看起来会是什么样子？
 
@@ -14360,8 +14877,6 @@ def plot_predictions(self, examples="test"):
 `plot_property`方法绘制单个潜在属性；参见图17.2。每个`(user, item, rating)`都被绘制出来，其中x轴值是用户在该属性上的值，y轴值是项目在该属性上的值，而评分则被绘制在这个(x, y)位置。也就是说，评分被绘制在`(x, y)`位置`(p(user), p(item))`处。
 
 因为评分太多无法全部显示，`plot_property`会随机选择一些点进行绘制。这让人很难看清发生了什么；`create_top_subset`方法被创建出来，用于显示被评分最多的项目以及对这些项目评分最多的用户。这应该有助于可视化潜在属性的作用。
-
-## 17.1. 协同过滤
 
 ![](img/4876dd46faf0697561fe235299a6bed6_370_0.png)
 
@@ -14407,7 +14922,7 @@ def plot_property(self,
     plt.show()
 ```
 
-#### 17.1.2 从文件和网站加载评分集
+### 17.1.3 从文件和网站加载评分集
 
 此处假设使用Movielens数据集的格式，该数据集由Harper和Konstan [2015]提供，可从http://grouplens.org/datasets/movielens/获取。
 
@@ -14434,32 +14949,65 @@ reltnCollFilt.py — (continued)
 235         self.training_data = []
 236         self.training_stats = {1:0, 2:0, 3:0, 4:0 ,5:0}
 237         self.test_data = []
-```for (user,item,rating,timestamp) in all_ratings:
-    if timestamp < date_split: # rate[3] is timestamp
-        self.training_data.append((user,item,rating))
-        self.training_stats[rating] += 1
-    else:
-        self.test_data.append((user,item,rating))
-        self.test_stats[rating] += 1
-self.display(1,"...read:", len(self.training_data),"training ratings and",
-             len(self.test_data),"test ratings")
-tr_users = {user for (user,item,rating) in self.training_data}
-test_users = {user for (user,item,rating) in self.test_data}
-self.display(1,"users:",len(tr_users),"training,",len(test_users),"test,",
-             len(tr_users & test_users),"in common")
-tr_items = {item for (user,item,rating) in self.training_data}
-test_items = {item for (user,item,rating) in self.test_data}
-self.display(1,"items:",len(tr_items),"training,",len(test_items),"test,",
-             len(tr_items & test_items),"in common")
-self.display(1,"Rating statistics for training set: ",
-             self.training_stats)
-self.display(1,"Rating statistics for test set: ",self.test_stats)
+```
 
-#### 17.1.3 顶级项目和用户的评分
+```
+for (user,item,rating,timestamp) in all_ratings:
+
+    if timestamp < date_split: # rate[3] is timestamp
+
+        self.training_data.append((user,item,rating))
+
+        self.training_stats[rating] += 1
+
+    else:
+
+        self.test_data.append((user,item,rating))
+
+        self.test_stats[rating] += 1
+
+self.display(1,"...read:", len(self.training_data),"training ratings and",
+
+             len(self.test_data),"test ratings")
+
+tr_users = {user for (user,item,rating) in self.training_data}
+
+test_users = {user for (user,item,rating) in self.test_data}
+
+self.display(1,"users:",len(tr_users),"training,",len(test_users),"test,",
+
+             len(tr_users & test_users),"in common")
+
+tr_items = {item for (user,item,rating) in self.training_data}
+
+test_items = {item for (user,item,rating) in self.test_data}
+
+self.display(1,"items:",len(tr_items),"training,",len(test_items),"test,",
+
+             len(tr_items & test_items),"in common")
+
+self.display(1,"Rating statistics for training set: ",
+
+             self.training_stats)
+
+self.display(1,"Rating statistics for test set: ",self.test_stats)
+```
+
+### 17.1.4 顶级项目和用户的评分
 
 有时，为所有（用户，项目，评分）三元组绘制某个属性是有用的。数据集中这样的三元组太多了。`create_top_subset` 方法创建了一个更小的数据集，使得这种绘制变得有意义。它选取评分最多的项目，然后选取在这些项目上评分最多的用户。该方法旨在描绘属性的含义，可能对其他目的没有用处。生成的图表如图 17.3 所示。
 
-```
+
+
+# 374
+
+## 17. 关系学习
+
+![](img/4876dd46faf0697561fe235299a6bed6_373_0.png)
+
+图 17.3：针对 20 个评分最多的项目和 20 个在这些项目上评分最多的用户，执行 `learner1.plot_property(0)` 的结果。具有相似属性值的用户和项目会相互覆盖。
+
+```python
 class Rating_set_top_subset(Rating_set):
 
     def __init__(self, rating_set, num_items = (20,40), num_users =
@@ -14479,16 +15027,7 @@ class Rating_set_top_subset(Rating_set):
         item_counts = {i:0 for i in items}
 ```
 
-# 374
-
-## 17. 关系学习
-
-![](img/4876dd46faf0697561fe235299a6bed6_373_0.png)
-
-图 17.3：针对 20 个评分最多的项目和 20 个在这些项目上评分最多的用户，执行 `learner1.plot_property(0)` 的结果。具有相似属性值的用户和项目会相互覆盖。
-
-```
-python
+```python
 271    for (user,item,rating) in rating_set.training_data:
 272        item_counts[item] += 1
 273
@@ -14511,7 +15050,7 @@ python
 290                           if user in set_top_users and item in set_top_items]
 ```
 
-```
+```python
 291 |         self.test_data = []
 292 | 
 293 | movielens = Rating_set_from_file()
@@ -14532,7 +15071,7 @@ python
 
 以下实现了关系信念网络——带有板块的信念网络。板块对应于逻辑变量。
 
-```
+```python
 11 | from display import Displayable
 12 | from probGraphicalModels import BeliefNetwork
 13 | from variable import Variable
@@ -14545,7 +15084,7 @@ python
 
 `ParVar` 是一个参数化随机变量，由名称、逻辑变量列表（板块）、定义域和位置组成。对于每个逻辑变量的每个实体赋值，在基化中都有一个随机变量。
 
-```
+```python
 20 | class ParVar(object):
 21 |     """Parametrized random variable"""
 22 |     def __init__(self, name, log_vars, domain, position=None):
@@ -14559,12 +15098,11 @@ python
 
 `RBN` 类是关系信念网络。关系信念网络由一个标题、一组参数化变量和一组参数化因子组成。
 
-```
+```python
 29 | class RBN(Displayable):
 ```
 
-```
-python
+```python
 def __init__(self, title, parvars, parfactors):
     self.title = title
     self.parvars = parvars
@@ -14574,8 +15112,7 @@ def __init__(self, title, parvars, parfactors):
 
 信念网络的基化，为每个逻辑变量提供一个群体，结果是一个信念网络，任何信念网络推理算法都适用。
 
-```
-python
+```python
 def ground(self, populations, offsets=None):
     """Ground the belief network with the populations of the logical variables.
     populations is a dictionary that maps each logical variable to the list of individuals.
@@ -14590,8 +15127,7 @@ def ground(self, populations, offsets=None):
                          self.var_dict.values(), self.cps)
 ```
 
-```
-python
+```python
 def ground_parfactor(self, parfactor, lvs, populations, context, offsets):
     """
     parfactor is the parfactor to get instances of
@@ -14612,7 +15148,7 @@ def ground_parfactor(self, parfactor, lvs, populations, context, offsets):
         for val in populations[lvs[0]]:
 ```
 
-```
+```python
 65             self.ground_parfactor(parfactor, lvs[1:], populations,
 66                                 {lvs[0]:val}|context, offsets)
 67 
@@ -14637,7 +15173,7 @@ def ground_parfactor(self, parfactor, lvs, populations, context, offsets):
 
 `GrVar` 是通过将参数化随机变量与逻辑变量的值元组进行基化而构造的变量。
 
-```
+```python
 84 class GrVar(Variable):
 85     """Grounded Variable"""
 86     def __init__(self, parvar, args, offsets = None):
@@ -14671,6 +15207,8 @@ def ground_parfactor(self, parfactor, lvs, populations, context, offsets):
 以下是对 Poole 和 Mackworth [2023] 中示例 17.5-17.7 的一种表示。此处使用“成绩”表示的盘模型（Plate Model）如图 17.4 所示。`obs` 中的观察值对应于图 17.3 的数据集。`grades_gr` 中的接地（grounding）对应于图 17.5，但也包含了回答查询所需的所有成绩变量（见下方练习）。
 
 请在 Python shell 中尝试被注释掉的查询：
+
+
 
 ```python
 Int = ParVar("Intelligent", ["St"], boolean, position=(0.0,0.7))
@@ -14729,19 +15267,19 @@ obs = {GrVar(Grade,["s1","c1"]):"A", GrVar(Grade,["s2","c1"]):"C",
 
 ## 版本历史
 
--   2023-12-06 版本 0.9.12: Datalog (第 15 章) 和三元组存储 (第 16 章) 的自顶向下证明
--   2023-11-21 版本 0.9.11 更新并简化了关系学习，展示关系信念网络
--   2023-11-07 版本 0.9.10 改进了决策论规划 (MDP) 和强化学习的图形用户界面和测试用例。
--   2023-10-6 版本 0.9.8 用于搜索、贝叶斯学习、因果关系的图形用户界面以及许多小改动。
--   2023-07-31 版本 0.9.7 包含关系概率模型及一些小改动
--   2023-06-06 版本 0.9.6 控制器更加一致。许多小改动。
--   2022-08-13 版本 0.9.5 主要修订，包括用于因果关系和深度学习的额外代码
--   2021-07-08 版本 0.9.1 更新了 CSP 代码，使其与概率代码使用的变量表示法一致
--   2021-05-13 版本 0.9.0 对第 8 章和第 9 章进行了重大修订。引入递归条件化，简化了大量代码。新增多智能体强化学习章节。
--   2020-11-04 版本 0.8.6 简化了用于 MDP 的值迭代。
--   2020-10-20 版本 0.8.4 简化了规划并修复了弧代价问题。
--   2020-07-21 版本 0.8.2 在约束中添加了位置和字符串属性
--   2019-09-17 版本 0.8.0 由于 Donato Meoli 发现的错误，重新表示了积木世界 (第 6.1.2 节)。
+- 2023-12-06 版本 0.9.12: Datalog (第 15 章) 和三元组存储 (第 16 章) 的自顶向下证明
+- 2023-11-21 版本 0.9.11 更新并简化了关系学习，展示关系信念网络
+- 2023-11-07 版本 0.9.10 改进了决策论规划 (MDP) 和强化学习的图形用户界面和测试用例。
+- 2023-10-6 版本 0.9.8 用于搜索、贝叶斯学习、因果关系的图形用户界面以及许多小改动。
+- 2023-07-31 版本 0.9.7 包含关系概率模型及一些小改动
+- 2023-06-06 版本 0.9.6 控制器更加一致。许多小改动。
+- 2022-08-13 版本 0.9.5 主要修订，包括用于因果关系和深度学习的额外代码
+- 2021-07-08 版本 0.9.1 更新了 CSP 代码，使其与概率代码使用的变量表示法一致
+- 2021-05-13 版本 0.9.0 对第 8 章和第 9 章进行了重大修订。引入递归条件化，简化了大量代码。新增多智能体强化学习章节。
+- 2020-11-04 版本 0.8.6 简化了用于 MDP 的值迭代。
+- 2020-10-20 版本 0.8.4 简化了规划并修复了弧代价问题。
+- 2020-07-21 版本 0.8.2 在约束中添加了位置和字符串属性
+- 2019-09-17 版本 0.8.0 由于 Donato Meoli 发现的错误，重新表示了积木世界 (第 6.1.2 节)。
 
 ## 参考文献
 
@@ -14767,142 +15305,142 @@ Poole, D. L. and Mackworth, A. K. (2023), *Artificial Intelligence: foundations 
 
 ## 索引
 
--   α-β 剪枝, 343
--   A* 搜索, 53
--   A* Search, 60
--   动作, 125
--   智能体, 25, 307
--   最大值参数, 19
--   赋值, 71, 201
--   可假设的, 119
--   异步值迭代, 302
--   增强特征, 160
--   贝叶斯网络, 208
--   信念网络, 208
--   积木世界, 128
--   布尔特征, 150
--   自底向上证明, 112
--   分支定界搜索, 64
--   类
-    -   Action_instance, 142
-    -   Agent, 26
-    -   Arc, 42
-    -   Askable, 109
-    -   Assumable, 119
-    -   BNfromDBN, 250
-    -   BeliefNetwork, 208
-    -   Boosted_dataset, 181
-    -   Boosting_learner, 182
-    -   Branch_and_bound, 106
-    -   CF_learner, 365
-    -   CPD, 203
-    -   CPDrename, 249
-    -   CSP, 71
-    -   CSP_from_STRIPS, 138
-    -   Clause, 109, 350
-    -   Con_solver, 86
-    -   ConstantCPD, 203
-    -   Constraint, 70
-    -   DBN, 249
-    -   DBNVEfilter, 251
-    -   DBNvariable, 247
-    -   DF_Branch_and_bound, 65
-    -   DT_learner, 167
-    -   Data_from_file, 157
-    -   Data_from_files, 159
-    -   Data_set, 151
-    -   Data_set_augmented, 160
-    -   DecisionFunction, 283
-    -   DecisionNetwork, 276
-    -   DecisionVariable, 275
-    -   Displayable, 18
-    -   Dist, 207
-    -   Dropout_layer, 194
-    -   EM_learner, 261
-    -   Env_from_MDP, 311
-    -   Environment, 26
-    -   Evaluate, 156
-    -   Factor, 201
-    -   FactorMax, 288
-    -   FactorObserved, 224
-    -   FactorRename, 248
-    -   FactorSum, 225
-    -   Forward_STRIPS, 131
-    -   FrontierPQ, 59
-    -   GTB_learner, 184
-    -   GibbsSampling, 234
-    -   GrVar, 377
-    -   GraphicalModel, 208
-    -   GridDomain, 300
-    -   HMM, 238
-    -   HMMVEfilter, 240
-    -   HMM_Controlled, 241
-    -   HMM_Local, 242
-    -   HMMparticleFilter, 244
-    -   IFeq, 206
-    -   InferenceMethod, 216, 267
-    -   KB, 110, 352
-    -   KBA, 119
-    -   KBT, 362
-    -   K_fold_dataset, 172
-    -   K_means_learner, 257
-    -   Layer, 187
-    -   Learner, 162
-    -   LikelihoodWeighting, 230
-    -   Linear_complete_layer, 189
-    -   Linear_complete_layer_RMS_Prop, 193
-    -   Linear_complete_layer_momentum, 193
-    -   Linear_learner, 175
-    -   LogisticRegression, 204
-    -   MDP, 289
-    -   MDPtiny, 293
-    -   Magic_sum, 341
-    -   Model_based_reinforcement_learner, 325
-    -   Monster_game_env, 296, 312
-    -   NN, 191
-    -   Node, 339
-    -   NoisyOR, 204
-    -   POP_node, 142
-    -   POP_search_from_STRIPS, 143
-    -   ParVar, 375
-    -   ParticleFiltering, 231
-    -   Partyenv, 310
-    -   Path, 45
-    -   Planning_problem, 126
-    -   Plot_env, 36
-    -   Plot_prices, 29
-    -   Predict, 164
-    -   Prob, 205
-    -   ProbDT, 206
-    -   ProbRC, 220
-    -   ProbSearch, 218
-    -   Q_learner, 315
-    -   RBN, 375
-    -   RC_DN, 284
-    -   RL_agent, 308
-    -   RL_env, 307
-    -   Rating_set, 372
-    -   ReLU_layer, 190
-    -   Regression_STRIPS, 135
-    -   RejectionSampling, 229
-    -   Rob_body, 32
-    -   Rob_env, 31
-    -   Rob_middle_layer, 34
-    -   Rob_top_layer, 35
-    -   Runtime_distribution, 102
-    -   SARSA, 317
-    -   SARSA_LFA_learner, 331
-    -   SLSearcher, 95
-    -   STRIPS_domain, 126
-    -   SamplingInferenceMethod, 229
-    -   Search_from_CSP, 83, 85
-    -   Search_problem, 41
-    -   Search_problem_from_explicit_graph, 43
-    -   Search_with_AC_from_CSP, 94
-    -   Searcher, 53
-    -   SearcherGUI, 56
-    -   SearcherMPP, 62
-    -   Show_Localization, 242
+- α-β 剪枝, 343
+- A* 搜索, 53
+- A* Search, 60
+- 动作, 125
+- 智能体, 25, 307
+- 最大值参数, 19
+- 赋值, 71, 201
+- 可假设的, 119
+- 异步值迭代, 302
+- 增强特征, 160
+- 贝叶斯网络, 208
+- 信念网络, 208
+- 积木世界, 128
+- 布尔特征, 150
+- 自底向上证明, 112
+- 分支定界搜索, 64
+- 类
+  - `Action_instance`, 142
+  - `Agent`, 26
+  - `Arc`, 42
+  - `Askable`, 109
+  - `Assumable`, 119
+  - `BNfromDBN`, 250
+  - `BeliefNetwork`, 208
+  - `Boosted_dataset`, 181
+  - `Boosting_learner`, 182
+  - `Branch_and_bound`, 106
+  - `CF_learner`, 365
+  - `CPD`, 203
+  - `CPDrename`, 249
+  - `CSP`, 71
+  - `CSP_from_STRIPS`, 138
+  - `Clause`, 109, 350
+  - `Con_solver`, 86
+  - `ConstantCPD`, 203
+  - `Constraint`, 70
+  - `DBN`, 249
+  - `DBNVEfilter`, 251
+  - `DBNvariable`, 247
+  - `DF_Branch_and_bound`, 65
+  - `DT_learner`, 167
+  - `Data_from_file`, 157
+  - `Data_from_files`, 159
+  - `Data_set`, 151
+  - `Data_set_augmented`, 160
+  - `DecisionFunction`, 283
+  - `DecisionNetwork`, 276
+  - `DecisionVariable`, 275
+  - `Displayable`, 18
+  - `Dist`, 207
+  - `Dropout_layer`, 194
+  - `EM_learner`, 261
+  - `Env_from_MDP`, 311
+  - `Environment`, 26
+  - `Evaluate`, 156
+  - `Factor`, 201
+  - `FactorMax`, 288
+  - `FactorObserved`, 224
+  - `FactorRename`, 248
+  - `FactorSum`, 225
+  - `Forward_STRIPS`, 131
+  - `FrontierPQ`, 59
+  - `GTB_learner`, 184
+  - `GibbsSampling`, 234
+  - `GrVar`, 377
+  - `GraphicalModel`, 208
+  - `GridDomain`, 300
+  - `HMM`, 238
+  - `HMMVEfilter`, 240
+  - `HMM_Controlled`, 241
+  - `HMM_Local`, 242
+  - `HMMparticleFilter`, 244
+  - `IFeq`, 206
+  - `InferenceMethod`, 216, 267
+  - `KB`, 110, 352
+  - `KBA`, 119
+  - `KBT`, 362
+  - `K_fold_dataset`, 172
+  - `K_means_learner`, 257
+  - `Layer`, 187
+  - `Learner`, 162
+  - `LikelihoodWeighting`, 230
+  - `Linear_complete_layer`, 189
+  - `Linear_complete_layer_RMS_Prop`, 193
+  - `Linear_complete_layer_momentum`, 193
+  - `Linear_learner`, 175
+  - `LogisticRegression`, 204
+  - `MDP`, 289
+  - `MDPtiny`, 293
+  - `Magic_sum`, 341
+  - `Model_based_reinforcement_learner`, 325
+  - `Monster_game_env`, 296, 312
+  - `NN`, 191
+  - `Node`, 339
+  - `NoisyOR`, 204
+  - `POP_node`, 142
+  - `POP_search_from_STRIPS`, 143
+  - `ParVar`, 375
+  - `ParticleFiltering`, 231
+  - `Parteenv`, 310
+  - `Path`, 45
+  - `Planning_problem`, 126
+  - `Plot_env`, 36
+  - `Plot_prices`, 29
+  - `Predict`, 164
+  - `Prob`, 205
+  - `ProbDT`, 206
+  - `ProbRC`, 220
+  - `ProbSearch`, 218
+  - `Q_learner`, 315
+  - `RBN`, 375
+  - `RC_DN`, 284
+  - `RL_agent`, 308
+  - `RL_env`, 307
+  - `Rating_set`, 372
+  - `ReLU_layer`, 190
+  - `Regression_STRIPS`, 135
+  - `RejectionSampling`, 229
+  - `Rob_body`, 32
+  - `Rob_env`, 31
+  - `Rob_middle_layer`, 34
+  - `Rob_top_layer`, 35
+  - `Runtime_distribution`, 102
+  - `SARSA`, 317
+  - `SARSA_LFA_learner`, 331
+  - `SLSearcher`, 95
+  - `STRIPS_domain`, 126
+  - `SamplingInferenceMethod`, 229
+  - `Search_from_CSP`, 83, 85
+  - `Search_problem`, 41
+  - `Search_problem_from_explicit_graph`, 43
+  - `Search_with_AC_from_CSP`, 94
+  - `Searcher`, 53
+  - `SearcherGUI`, 56
+  - `SearcherMPP`, 62
+  - `Show_Localization`, 242
 
 https://aipython.org
 
@@ -14917,310 +15455,386 @@ https://aipython.org
 - 状态 (State), 130
 - 条件动作规划 (Strips), 125
 - 子目标 (Subgoal), 135
-- TP智能体 (TP_agent), 29
-- TP环境 (TP_env), 28
-- 表格化因子 (TabFactor), 205
-- 三元组存储 (TripleStore), 359
-- 可更新优先队列 (Updatable_priority_queue), 101
-- 效用 (Utility), 275
-- 效用表 (UtilityTable), 275
-- 变量消除 (VE), 224
-- 决策网络变量消除 (VE_DN), 287
-- 变量 (Variable), 69
-- 子句 (clause), 109
-- 协同过滤 (collaborative filtering), 365
-- 推导式 (comprehensions), 12
-- 条件 (condition), 70
-- 条件概率分布 (conditional probability distribution, CPD), 203
-- 一致性算法 (consistency algorithms), 86
-- 约束 (constraint), 70
-- 约束满足问题 (constraint satisfaction problem), 69
-- CPD (条件概率分布), 203
-- 交叉验证 (cross validation), 171
-- CSP (约束满足问题), 69
-  - 一致性 (consistency), 86
-  - 域分裂 (domain splitting), 89, 93
-  - 搜索 (search), 84
-  - 随机局部搜索 (stochastic local search), 95
-- 柯里化 (currying), 74
-- 数据日志 (datalog), 349
-- 数据集 (dataset), 150
-- DBN (动态贝叶斯网络)
-  - 滤波 (filtering), 251
-  - 展开 (unrolling), 250
-- DBN (动态贝叶斯网络), 247
-- 调试 (debugging), 115
-- 决策网络 (decision network), 275
-- 决策树学习 (decision tree learning), 167
-- 决策树因子 (decision tree factors), 206
-- 深度学习 (deep learning), 187
-- 显示 (display), 19
-- 可显示类 (Displayable), 18
-- 域分裂 (domain splitting), 89, 93
-- Dropout, 194
-- 动态贝叶斯网络 (dynamic belief network, DBN), 247
-  - 表示 (representation), 247
-- 期望最大化 (EM), 261
-- 环境 (environment), 25, 26, 307
-- 误差 (error), 155
-- 示例 (example), 150
-- 解释 (explanation), 115
-- 显式图 (explicit graph), 43
-- 因子 (factor), 201, 205
-- factor_times, 225
-- 特征 (feature), 150, 152
-- 特征工程 (feature engineering), 149
-- 文件
-  - agentBuying.py, 28
-  - agentEnv.py, 31
-  - agentFollowTarget.py, 38
-  - agentMiddle.py, 34
-  - agentTop.py, 35
-  - agents.py, 26
-  - cspConsistency.py, 86
-  - cspConsistencyGUI.py, 91
-  - cspDFS.py, 83
-  - cspExamples.py, 74
-  - cspProblem.py, 70
-  - cspSLS.py, 95
-  - cspSearch.py, 85
-  - cspSoft.py, 105
-  - decnNetworks.py, 275
-  - display.py, 18
-  - knowledgeGraph.py, 359
-  - knowledgeReasoning.py, 362
-  - learnBayesian.py, 253
-  - learnBoosting.py, 181
-  - learnCrossValidation.py, 172
-  - learnDT.py, 167
-  - learnEM.py, 261
-  - learnKMeans.py, 257
-  - learnLinear.py, 175
-  - learnNN.py, 187
-  - learnNoInputs.py, 164
-  - learnProblem.py, 150
-  - logicAssumables.py, 119
-  - logicBottomUp.py, 112
-  - logicExplain.py, 115
-  - logicNegation.py, 122
-  - logicProblem.py, 109
-  - logicRelation.py, 349
-  - logicTopDown.py, 114
-  - masLearn.py, 344
-  - masMiniMax.py, 342
-  - masProblem.py, 339
-  - mdpExamples.py, 290
-  - mdpGUI.py, 300
-  - mdpProblem.py, 289
-  - probCounterfactual.py, 269
-  - probDBN.py, 247
-  - probDo.py, 267
-  - probExamples.py, 210
-  - probFactors.py, 201
-  - probGraphicalModels.py, 208
-  - probHMM.py, 238
-  - probLocalization.py, 241
-  - probRC.py, 218
-  - probStochSim.py, 227
-  - probVE.py, 224
-  - pythonDemo.py, 13
-  - relnCollFilt.py, 365
-  - relnExamples.py, 352
-  - relnProbModels.py, 375
-  - rlExamples.py, 310
-  - rlFeatures.py, 331
-  - rlGUI.py, 334
-  - rlGameFeature.py, 328
-  - rlModelLearner.py, 325
-  - rlProblem.py, 307
-  - rlQExperienceReplay.py, 320
-  - rlQLearner.py, 315
-  - rlStochasticPolicy.py, 322
-  - searchBranchAndBound.py, 65
-  - searchExample.py, 47
-  - searchGUI.py, 56
-  - searchGeneric.py, 53
-  - searchGrid.py, 63
-  - searchMPP.py, 62
-  - searchProblem.py, 41
-  - searchTest.py, 66
-  - stripsCSPPlanner.py, 138
-  - stripsForwardPlanner.py, 130
-  - stripsHeuristic.py, 133
-  - stripsPOP.py, 142
-  - stripsProblem.py, 125
-  - stripsRegressionPlanner.py, 135
-  - utilities.py, 19
-  - variable.py, 69
-- 滤波 (filtering), 240, 244
+
+
+
+# 术语表
+
+## T
+
+- **TP智能体** (`TP_agent`), 29
+- **TP环境** (`TP_env`), 28
+- **表格化因子** (`TabFactor`), 205
+- **三元组存储** (`TripleStore`), 359
+- **可更新优先队列** (`Updatable_priority_queue`), 101
+- **效用** (`Utility`), 275
+- **效用表** (`UtilityTable`), 275
+
+## V
+
+- **变量消除** (`VE`), 224
+- **决策网络变量消除** (`VE_DN`), 287
+- **变量** (`Variable`), 69
+
+## C
+
+- **子句** (`clause`), 109
+- **协同过滤** (`collaborative filtering`), 365
+- **推导式** (`comprehensions`), 12
+- **条件** (`condition`), 70
+- **条件概率分布** (`conditional probability distribution`, `CPD`), 203
+- **一致性算法** (`consistency algorithms`), 86
+- **约束** (`constraint`), 70
+- **约束满足问题** (`constraint satisfaction problem`), 69
+- **CPD** (条件概率分布), 203
+- **交叉验证** (`cross validation`), 171
+- **CSP** (约束满足问题), 69
+  - 一致性 (`consistency`), 86
+  - 域分裂 (`domain splitting`), 89, 93
+  - 搜索 (`search`), 84
+  - 随机局部搜索 (`stochastic local search`), 95
+- **柯里化** (`currying`), 74
+
+## D
+
+- **数据日志** (`datalog`), 349
+- **数据集** (`dataset`), 150
+- **DBN** (动态贝叶斯网络)
+  - 滤波 (`filtering`), 251
+  - 展开 (`unrolling`), 250
+- **DBN** (动态贝叶斯网络), 247
+- **调试** (`debugging`), 115
+- **决策网络** (`decision network`), 275
+- **决策树学习** (`decision tree learning`), 167
+- **决策树因子** (`decision tree factors`), 206
+- **深度学习** (`deep learning`), 187
+- **显示** (`display`), 19
+- **可显示类** (`Displayable`), 18
+- **域分裂** (`domain splitting`), 89, 93
+- **Dropout**, 194
+- **动态贝叶斯网络** (`dynamic belief network`, `DBN`), 247
+  - 表示 (`representation`), 247
+
+## E
+
+- **期望最大化** (`EM`), 261
+- **环境** (`environment`), 25, 26, 307
+- **误差** (`error`), 155
+- **示例** (`example`), 150
+- **解释** (`explanation`), 115
+- **显式图** (`explicit graph`), 43
+
+## F
+
+- **因子** (`factor`), 201, 205
+- `factor_times`, 225
+- **特征** (`feature`), 150, 152
+- **特征工程** (`feature engineering`), 149
+- **文件**
+  - `agentBuying.py`, 28
+  - `agentEnv.py`, 31
+  - `agentFollowTarget.py`, 38
+  - `agentMiddle.py`, 34
+  - `agentTop.py`, 35
+  - `agents.py`, 26
+  - `cspConsistency.py`, 86
+  - `cspConsistencyGUI.py`, 91
+  - `cspDFS.py`, 83
+  - `cspExamples.py`, 74
+  - `cspProblem.py`, 70
+  - `cspSLS.py`, 95
+  - `cspSearch.py`, 85
+  - `cspSoft.py`, 105
+  - `decnNetworks.py`, 275
+  - `display.py`, 18
+  - `knowledgeGraph.py`, 359
+  - `knowledgeReasoning.py`, 362
+  - `learnBayesian.py`, 253
+  - `learnBoosting.py`, 181
+  - `learnCrossValidation.py`, 172
+  - `learnDT.py`, 167
+  - `learnEM.py`, 261
+  - `learnKMeans.py`, 257
+  - `learnLinear.py`, 175
+  - `learnNN.py`, 187
+  - `learnNoInputs.py`, 164
+  - `learnProblem.py`, 150
+  - `logicAssumables.py`, 119
+  - `logicBottomUp.py`, 112
+  - `logicExplain.py`, 115
+  - `logicNegation.py`, 122
+  - `logicProblem.py`, 109
+  - `logicRelation.py`, 349
+  - `logicTopDown.py`, 114
+  - `masLearn.py`, 344
+  - `masMiniMax.py`, 342
+  - `masProblem.py`, 339
+  - `mdpExamples.py`, 290
+  - `mdpGUI.py`, 300
+  - `mdpProblem.py`, 289
+  - `probCounterfactual.py`, 269
+  - `probDBN.py`, 247
+  - `probDo.py`, 267
+  - `probExamples.py`, 210
+  - `probFactors.py`, 201
+  - `probGraphicalModels.py`, 208
+  - `probHMM.py`, 238
+  - `probLocalization.py`, 241
+  - `probRC.py`, 218
+  - `probStochSim.py`, 227
+  - `probVE.py`, 224
+  - `pythonDemo.py`, 13
+  - `relnCollFilt.py`, 365
+  - `relnExamples.py`, 352
+  - `relnProbModels.py`, 375
+  - `rlExamples.py`, 310
+  - `rlFeatures.py`, 331
+  - `rlGUI.py`, 334
+  - `rlGameFeature.py`, 328
+  - `rlModelLearner.py`, 325
+  - `rlProblem.py`, 307
+  - `rlQExperienceReplay.py`, 320
+  - `rlQLearner.py`, 315
+  - `rlStochasticPolicy.py`, 322
+  - `searchBranchAndBound.py`, 65
+  - `searchExample.py`, 47
+  - `searchGUI.py`, 56
+  - `searchGeneric.py`, 53
+  - `searchGrid.py`, 63
+  - `searchMPP.py`, 62
+  - `searchProblem.py`, 41
+  - `searchTest.py`, 66
+  - `stripsCSPPlanner.py`, 138
+  - `stripsForwardPlanner.py`, 130
+  - `stripsHeuristic.py`, 133
+  - `stripsPOP.py`, 142
+  - `stripsProblem.py`, 125
+  - `stripsRegressionPlanner.py`, 135
+  - `utilities.py`, 19
+  - `variable.py`, 69
+- **滤波** (`filtering`), 240, 244
   - DBN, 251
-- 翻转 (flip), 20
-- 前向规划 (forward planning), 130
-- frange, 152
-- ftype, 152
-- 游戏 (game), 339
-- 吉布斯采样 (Gibbs sampling), 234
-- 图模型 (graphical model), 208
-- 启发式规划 (heuristic planning), 132, 137
-- 隐马尔可夫模型 (hidden Markov model), 238
-- 分层控制器 (hierarchical controller), 31
-- HMM (隐马尔可夫模型)
-  - 精确滤波 (exact filtering), 240
-  - 粒子滤波 (particle filtering), 244
-- HMM (隐马尔可夫模型), 238
-- 重要性采样 (importance sampling), 231
-- 交互
-  - 证明 (proofs), 116
-- ipython, 10
-- k均值聚类 (k-means), 257
-- 核 (kernel), 160
-- 知识库 (knowledge base), 110
-- 知识图谱 (knowledge graph), 359
-- 学习器 (learner), 162
-- 学习 (learning), 149–199, 253–265, 307–338, 365–375
-  - 交叉验证 (cross validation), 171
-  - 决策树 (decision tree), 167
-  - 深度 (deep), 187–199
-  - 深度学习 (deep learning), 187
-  - 期望最大化 (EM), 261
-  - k均值聚类 (k-means), 257
-  - 线性回归 (linear regression), 175
-  - 线性分类 (linear classification), 175
-  - 神经网络 (neural network), 187
-  - 无输入 (no inputs), 163
-  - 强化 (reinforcement), 307–338
-  - 关系型 (relational), 365
-  - 监督 (supervised), 149–186
-  - 不确定性 (with uncertainty), 253–265
-- LightGBM, 184
-- 似然加权 (likelihood weighting), 230
-- 线性回归 (linear regression), 175
-- 线性分类 (linear classification), 175
-- 定位 (localization), 241
-- 逻辑程序 (logic program), 349
-- 逻辑回归 (logistic regression), 203
-- logit, 176, 177
-- 损失 (loss), 155
-- 魔方 (magic square), 340
-- 魔术和游戏 (magic-sum game), 340
-- 马尔可夫链蒙特卡洛 (Markov Chain Monte Carlo), 234
-- 马尔可夫决策过程 (Markov decision process), 289
-- max_display_level, 19
-- MCMC (马尔可夫链蒙特卡洛), 234
-- MDP (马尔可夫决策过程), 289, 311
+- **翻转** (`flip`), 20
+- **前向规划** (`forward planning`), 130
+- `frange`, 152
+- `ftype`, 152
+
+## G
+
+- **游戏** (`game`), 339
+- **吉布斯采样** (`Gibbs sampling`), 234
+- **图模型** (`graphical model`), 208
+
+## H
+
+- **启发式规划** (`heuristic planning`), 132, 137
+- **隐马尔可夫模型** (`hidden Markov model`), 238
+- **分层控制器** (`hierarchical controller`), 31
+- **HMM** (隐马尔可夫模型)
+  - 精确滤波 (`exact filtering`), 240
+  - 粒子滤波 (`particle filtering`), 244
+- **HMM** (隐马尔可夫模型), 238
+
+## I
+
+- **重要性采样** (`importance sampling`), 231
+- **交互**
+  - 证明 (`proofs`), 116
+- `ipython`, 10
+
+## K
+
+- **k均值聚类** (`k-means`), 257
+- **核** (`kernel`), 160
+- **知识库** (`knowledge base`), 110
+- **知识图谱** (`knowledge graph`), 359
+
+## L
+
+- **学习器** (`learner`), 162
+- **学习** (`learning`), 149–199, 253–265, 307–338, 365–375
+  - 交叉验证 (`cross validation`), 171
+  - 决策树 (`decision tree`), 167
+  - 深度 (`deep`), 187–199
+  - 深度学习 (`deep learning`), 187
+  - 期望最大化 (`EM`), 261
+  - k均值聚类 (`k-means`), 257
+  - 线性回归 (`linear regression`), 175
+  - 线性分类 (`linear classification`), 175
+  - 神经网络 (`neural network`), 187
+  - 无输入 (`no inputs`), 163
+  - 强化 (`reinforcement`), 307–338
+  - 关系型 (`relational`), 365
+  - 监督 (`supervised`), 149–186
+  - 不确定性 (`with uncertainty`), 253–265
+- **LightGBM**, 184
+- **似然加权** (`likelihood weighting`), 230
+- **线性回归** (`linear regression`), 175
+- **线性分类** (`linear classification`), 175
+- **定位** (`localization`), 241
+- **逻辑程序** (`logic program`), 349
+- **逻辑回归** (`logistic regression`), 203
+- `logit`, 176, 177
+- **损失** (`loss`), 155
+
+## M
+
+- **魔方** (`magic square`), 340
+- **魔术和游戏** (`magic-sum game`), 340
+- **马尔可夫链蒙特卡洛** (`Markov Chain Monte Carlo`), 234
+- **马尔可夫决策过程** (`Markov decision process`), 289
+- `max_display_level`, 19
+- **MCMC** (马尔可夫链蒙特卡洛), 234
+- **MDP** (马尔可夫决策过程), 289, 311
   - GUI, 300
-- 方法
-  - *consistent*, 72
-  - *holds*, 71
-  - *maxh*, 133
-  - *zero*, 131
-- 极小极大 (minimax), 339
-- 极小极大算法 (minimax algorithm), 342
-- 最小集 (minsets), 120
-- 基于模型的强化学习器 (model-based reinforcement learner), 324
-- 多智能体系统 (multiagent system), 339
-- 多路径剪枝 (multiple path pruning), 62
-- 井字棋 (naughts and crosses), 340
-- n皇后问题 (n-queens problem), 82
-- 朴素搜索概率推理 (naive search probabilistic inference), 218
-- 神经网络 (neural network), 187
-- 噪声或 (noisy-or), 204
-- NotImplementedError, 26
-- 偏序规划器 (partial-order planner), 142
-- 粒子滤波 (particle filtering), 231
+- **方法**
+  - `consistent`, 72
+  - `holds`, 71
+  - `maxh`, 133
+  - `zero`, 131
+- **极小极大** (`minimax`), 339
+- **极小极大算法** (`minimax algorithm`), 342
+- **最小集** (`minsets`), 120
+- **基于模型的强化学习器** (`model-based reinforcement learner`), 324
+- **多智能体系统** (`multiagent system`), 339
+- **多路径剪枝** (`multiple path pruning`), 62
+
+## N
+
+- **井字棋** (`naughts and crosses`), 340
+- **n皇后问题** (`n-queens problem`), 82
+- **朴素搜索概率推理** (`naive search probabilistic inference`), 218
+- **神经网络** (`neural network`), 187
+- **噪声或** (`noisy-or`), 204
+- `NotImplementedError`, 26
+
+## P
+
+- **偏序规划器** (`partial-order planner`), 142
+- **粒子滤波** (`particle filtering`), 231
   - HMM (隐马尔可夫模型), 244
-- 规划 (planning), 125–147, 275–306
+- **规划** (`planning`), 125–147, 275–306
   - CSP (约束满足问题), 138
-  - 决策网络 (decision network), 275
-  - 前向 (forward), 130
+  - 决策网络 (`decision network`), 275
+  - 前向 (`forward`), 130
   - MDP (马尔可夫决策过程), 289
-  - 偏序 (partial order), 142
-  - 回归 (regression), 135
-  - 确定性 (with certainty), 125–147
-  - 带学习 (with learning), 324
-  - 不确定性 (with uncertainty), 275–306
-- 绘图
-  - 按时间的智能体 (agents in time), 29
-  - 强化学习 (reinforcement learning), 309
-  - 机器人环境 (robot environment), 36
-  - 运行时分布 (run-time distribution), 102
-  - 随机模拟 (stochastic simulation), 236
-- 预测器 (predictor), 155
-- Prob, 205
-- 概率推理方法 (probabilistic inference methods), 216
-- 概率 (probability), 201
-- 证明
-  - 自底向上 (bottom-up), 112
-  - 解释 (explanation), 115
-  - 自顶向下 (top-down), 114, 354
-- 命题 (proposition), 109
-- Python, 9
-- Q学习 (Q learning), 315
-- 查询 (query), 216
-- queryD0, 267
-- RC (递归条件化), 220, 284
-- 递归条件化 (recursive conditioning), 220
-- 递归条件化 (recursive conditioning, RC), 220
-- 决策网络的递归条件化 (recursive conditioning for decision networks), 284
-- 回归规划 (regression planning), 135
-- 强化学习 (reinforcement learning), 307–338
-  - 环境 (environment), 307
-  - 基于特征 (feature-based), 327
-  - 基于模型 (model-based), 324
-  - Q学习 (Q-learning), 315
-- 拒绝采样 (rejection sampling), 229
-- 关系学习 (relational learning), 365
-- 关系 (relations), 349
-- ReLU, 190
-- 重采样 (resampling), 232
-- 机器人
-  - 身体 (body), 32
-  - 环境 (environment), 31
-  - 中间层 (middle layer), 34
-  - 绘图 (plotting), 36
-  - 顶层 (top layer), 35
-- 机器人配送领域 (robot delivery domain), 126
-- 运行时 (run time), 16
-- 运行时分布 (runtime distribution), 102
-- 采样 (sampling), 227
-  - 重要性采样 (importance sampling), 231
-  - 信念网络 (belief networks), 229
-  - 似然加权 (likelihood weighting), 230
-  - 粒子滤波 (particle filtering), 231
-  - 拒绝 (rejection), 229
-- SARSA, 317
-- 作用域 (scope), 70
-- 搜索 (search), 41
+  - 偏序 (`partial order`), 142
+  - 回归 (`regression`), 135
+  - 确定性 (`with certainty`), 125–147
+  - 带学习 (`with learning`), 324
+  - 不确定性 (`with uncertainty`), 275–306
+- **绘图**
+  - 按时间的智能体 (`agents in time`), 29
+  - 强化学习 (`reinforcement learning`), 309
+  - 机器人环境 (`robot environment`), 36
+  - 运行时分布 (`run-time distribution`), 102
+  - 随机模拟 (`stochastic simulation`), 236
+- **预测器** (`predictor`), 155
+- `Prob`, 205
+- **概率推理方法** (`probabilistic inference methods`), 216
+- **概率** (`probability`), 201
+- **证明**
+  - 自底向上 (`bottom-up`), 112
+  - 解释 (`explanation`), 115
+  - 自顶向下 (`top-down`), 114, 354
+- **命题** (`proposition`), 109
+- **Python**, 9
+
+## Q
+
+- **Q学习** (`Q learning`), 315
+- **查询** (`query`), 216
+- `queryD0`, 267
+
+## R
+
+- **RC** (递归条件化), 220, 284
+- **递归条件化** (`recursive conditioning`), 220
+- **递归条件化** (`recursive conditioning`, `RC`), 220
+- **决策网络的递归条件化** (`recursive conditioning for decision networks`), 284
+- **回归规划** (`regression planning`), 135
+- **强化学习** (`reinforcement learning`), 307–338
+  - 环境 (`environment`), 307
+  - 基于特征 (`feature-based`), 327
+  - 基于模型 (`model-based`), 324
+  - Q学习 (`Q-learning`), 315
+- **拒绝采样** (`rejection sampling`), 229
+- **关系学习** (`relational learning`), 365
+- **关系** (`relations`), 349
+- `ReLU`, 190
+- **重采样** (`resampling`), 232
+- **机器人**
+  - 身体 (`body`), 32
+  - 环境 (`environment`), 31
+  - 中间层 (`middle layer`), 34
+  - 绘图 (`plotting`), 36
+  - 顶层 (`top layer`), 35
+- **机器人配送领域** (`robot delivery domain`), 126
+- **运行时** (`run time`), 16
+- **运行时分布** (`runtime distribution`), 102
+
+## S
+
+- **采样** (`sampling`), 227
+  - 重要性采样 (`importance sampling`), 231
+  - 信念网络 (`belief networks`), 229
+  - 似然加权 (`likelihood weighting`), 230
+  - 粒子滤波 (`particle filtering`), 231
+  - 拒绝 (`rejection`), 229
+- `SARSA`, 317
+- **作用域** (`scope`), 70
+- **搜索** (`search`), 41
   - A*, 53
-  - 分支定界 (branch-and-bound), 64
-  - 多路径剪枝 (multiple path pruning), 62
-- search_with_any_conflict, 97
-- search_with_var_pq, 99
-- 显示 (show), 72, 209
-- sigmoid, 176
-- softmax, 177
-- 随机局部搜索 (stochastic local search), 95
-  - 任意冲突 (any-conflict), 97
-  - 两阶段选择 (two-stage choice), 98
-- 随机模拟 (stochastic simulation), 227
-- 表格化因子 (tabular factor), 205
-- 测试
+  - 分支定界 (`branch-and-bound`), 64
+  - 多路径剪枝 (`multiple path pruning`), 62
+- `search_with_any_conflict`, 97
+- `search_with_var_pq`, 99
+- **显示** (`show`), 72, 209
+- `sigmoid`, 176
+- `softmax`, 177
+- **随机局部搜索** (`stochastic local search`), 95
+  - 任意冲突 (`any-conflict`), 97
+  - 两阶段选择 (`two-stage choice`), 98
+- **随机模拟** (`stochastic simulation`), 227
+
+## T
+
+- **表格化因子** (`tabular factor`), 205
+- **测试**
   - SLS, 103
-- 井字棋 (tic-tac-toe), 340
-- 自顶向下证明 (top-down proof), 114, 354
-- 三元组存储 (triple store), 359, 362
-- 不确定性 (uncertainty), 201
-- 统一 (unification), 351, 352
-- 单元测试 (unit test), 21, 61, 82, 113, 114, 116
+- **井字棋** (`tic-tac-toe`), 340
+- **自顶向下证明** (`top-down proof`), 114, 354
+- **三元组存储** (`triple store`), 359, 362
+
+## U
+
+- **不确定性** (`uncertainty`), 201
+- **统一** (`unification`), 351, 352
+
+
+
+- 单元测试（unit test），21, 61, 82, 113, 114, 116
+
 - 展开
-  - DBN (动态贝叶斯网络), 250
-- 可更新优先队列 (updatable priority queue), 101
-- 效用 (utility), 275
-- 效用表 (utility table), 275
-- 值迭代 (value iteration), 299
-- 变量 (variable), 69
-- 变量消除 (variable elimination, VE), 224
-- 决策网络的变量消除 (variable elimination for decision networks), 287
-- VE (变量消除), 224
-- XGBoost, 184
-- 产生式 (yield), 14
+
+  - DBN（动态贝叶斯网络），250
+
+- 可更新优先队列（updatable priority queue），101
+
+- 效用（utility），275
+
+- 效用表（utility table），275
+
+- 值迭代（value iteration），299
+
+- 变量（variable），69
+
+- 变量消除（variable elimination, VE），224
+
+- 决策网络的变量消除（variable elimination for decision networks），287
+
+- VE（变量消除），224
+
+- `XGBoost`，184
+
+- 产生式（yield），14

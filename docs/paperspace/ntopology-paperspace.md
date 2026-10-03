@@ -1,10 +1,11 @@
+
 # 拓扑+图纸空间
 
 > 原文：<https://blog.paperspace.com/ntopology-paperspace/>
 
 ## 查看案例研究
 
-<https://s3.amazonaws.com/ps.public.resources/pdf/case+studies/nTopology_CaseStudy.pdf?utm_source=newsletter3&amp;utm_medium=email&amp;utm_campaign=showcase&amp;utm_term=nTopology>
+<https://s3.amazonaws.com/ps.public.resources/pdf/case+studies/nTopology_CaseStudy.pdf?utm_source=newsletter3&utm_medium=email&utm_campaign=showcase&utm_term=nTopology>
 
 ![](img/06c08be6a018490d56b3551b8433adea.png)
 

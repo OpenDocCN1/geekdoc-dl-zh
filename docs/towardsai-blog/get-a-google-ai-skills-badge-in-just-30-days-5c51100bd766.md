@@ -1,8 +1,10 @@
+
+
 # 在短短 30 天内获得谷歌人工智能技能徽章
 
 > 原文：<https://pub.towardsai.net/get-a-google-ai-skills-badge-in-just-30-days-5c51100bd766?source=collection_archive---------1----------------------->
 
-## [教育](https://towardsai.net/p/category/education)
+## 教育
 
 ## 了解未来🚀
 
@@ -20,19 +22,19 @@
 
 简而言之，谷歌是一家以人工智能为先的公司，这使得谷歌成为学习人工智能的一个令人惊叹的教育资源。为什么不向行业领导者学习呢？
 
-# 谷歌技能挑战
+## 谷歌技能挑战
 
 谷歌提供了许多“技能挑战”，在这些挑战中，你可以选择一个挑战轨道，如人工智能和机器学习，并获得 30 天的免费机会来完成动手实验室，并获得技能徽章。
 
-## ML 和 AI 跟踪
+### ML 和 AI 跟踪
 
-人工智能和人工智能课程面向数据科学家和人工智能工程师，他们准备好证明自己在谷歌云工具(如 BigQuery、云语音 API、人工智能平台和云视觉 API)方面的技能。
+人工智能和人工智能课程面向数据科学家和人工智能工程师，他们准备好证明自己在谷歌云工具(如 `BigQuery`、`云语音 API`、`人工智能平台`和`云视觉 API`)方面的技能。
 
 换句话说，它不适合初学者。也就是说，即使是完全的初学者也可以用[无代码 AI](https://www.obviously.ai/post/free-no-code-ai-crash-course) 构建和部署 AI 模型。
 
-# 注册
+### 注册
 
-2 月底前可以在[这个链接](https://inthecloud.withgoogle.com/google-cloud-skills/register.html?utm_source=google&utm_medium=blog&utm_campaign=FY20-Q4-global-trainingandenablement-website-other-skills_challenge&utm_content=kick_off_2021_ml_ai&utm_term=-)报名。该网站有一个供您填写的快速表格，之后，您将收到一封电子邮件，让您可以通过 Qwiklabs 免费访问谷歌云实验室，参加您选择的挑战。
+2 月底前可以在[这个链接](https://inthecloud.withgoogle.com/google-cloud-skills/register.html?utm_source=google&utm_medium=blog&utm_campaign=FY20-Q4-global-trainingandenablement-website-other-skills_challenge&utm_content=kick_off_2021_ml_ai&utm_term=-)报名。该网站有一个供您填写的快速表格，之后，您将收到一封电子邮件，让您可以通过 `Qwiklabs` 免费访问谷歌云实验室，参加您选择的挑战。
 
 “选定的挑战”就是你在注册表格中点击的曲目。
 
@@ -45,10 +47,12 @@
 在 ML 和 AI 领域，有三种产品:
 
 *   与机器学习 API 集成
+
 *   在谷歌云中执行基础数据、ML 和 AI 任务
+
 *   探索具有可解释人工智能的机器学习模型
 
-# 值得吗？
+### 值得吗？
 
 人们往往对证书、徽章之类的东西着迷。
 
@@ -56,8 +60,9 @@
 
 证书不能做到所有这些，但是*课程*仍然是值得的，因为持续的学习是必须的。人工智能变化非常快，新的人工智能工具和技术层出不穷。如果你没有学习这些构建和部署人工智能的新方法，那么你将会落后。
 
-# 摘要
+### 摘要
 
 人工智能每天被数十亿人使用，人工智能内部创业者和企业家有无数的机会。
 
 如果你是高技术人员，谷歌人工智能技能徽章是一个很好的方式来正式化你的知识，但即使是非技术人员也可以用无代码工具构建和部署人工智能。
+

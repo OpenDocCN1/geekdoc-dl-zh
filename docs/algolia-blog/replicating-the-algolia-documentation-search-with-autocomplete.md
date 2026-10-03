@@ -1,10 +1,11 @@
+
 # 使用自动完成功能复制 Algolia 文档搜索
 
 > 原文：<https://www.algolia.com/blog/ux/replicating-the-algolia-documentation-search-with-autocomplete/>
 
 他们说一个 API 和它的文档一样好，但是**好的文档超越了内容质量。**技术文档提供了与 API 交互的体验。对于许多开发者来说，这是你产品的大门。错过这次体验，他们可能会转向下一个类似的产品。
 
-让医生脱颖而出没有单一的秘诀；你需要确定是什么让它与众不同，并创造性地解决它。然而，大多数用户期望的共同点是**快速、相关、设计良好的搜索体验。在 Algolia，我们最近使用开源的[自动完成](https://www.algolia.com/doc/ui-libraries/autocomplete/introduction/what-is-autocomplete/)库[重新设计了我们的文档搜索](https://www.algolia.com/blog/ux/taking-documentation-search-to-new-heights-with-algolia-and-autocomplete/)。**
+让医生脱颖而出没有单一的秘诀；你需要确定是什么让它与众不同，并创造性地解决它。然而，大多数用户期望的共同点是**快速、相关、设计良好的搜索体验。**在 Algolia，我们最近使用开源的[自动完成](https://www.algolia.com/doc/ui-libraries/autocomplete/introduction/what-is-autocomplete/)库[重新设计了我们的文档搜索](https://www.algolia.com/blog/ux/taking-documentation-search-to-new-heights-with-algolia-and-autocomplete/)。
 
 ![The new Algolia documentation search](img/11836ac31d1767a899cf9fb8d70701c9.png)
 
@@ -14,20 +15,20 @@ The new Algolia documentation search
 
 Autocomplete 已经运行 Algolia 文档搜索体验几个月了，我们已经收到了许多请求，希望教我们如何构建它。我们很高兴看到其他文档利用我们提出的模式，所以我们决定发布一个深入的指南，教你如何用 Autocomplete 构建类似的搜索体验。
 
-## [T15<path fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z">T17</path>](#getting-started)入门
+## 入门
 
 首先，您需要创建一个新的 JavaScript 项目。理想的起点是一个最小的[包](https://parceljs.org/)设置，带有一个`index.html`文档和一个`index.js`入口点。你还需要[巴贝尔](https://babeljs.io/)来转换 JSX 模板。
 
 你可以派生或下载这个[code sandbox vanilla JavaScript starter](https://codesandbox.io/s/vanilla)并把它作为一个基础。
 
-### [](#installing-dependencies)安装依赖
+### 安装依赖
 
 本教程使用`@algolia/autocomplete-js`和 [Preact](https://preactjs.com/) 进行模板化。一旦建立了项目，您需要以下依赖项:
 
-*   `@algolia/autocomplete-js`打造搜索体验
-*   `@algolia/autocomplete-theme-classic`使它看起来漂亮
-*   `algoliasearch`从 Algolia 检索搜索结果
-*   `preact`作为你的虚拟 DOM 实现
+* `@algolia/autocomplete-js`打造搜索体验
+* `@algolia/autocomplete-theme-classic`使它看起来漂亮
+* `algoliasearch`从 Algolia 检索搜索结果
+* `preact`作为你的虚拟 DOM 实现
 
 `@algolia/autocomplete-js`包是自动完成的一个不可知的虚拟 DOM 实现。如果不想使用 Preact，可以在一个 [React](https://www.algolia.com/doc/ui-libraries/autocomplete/integrations/using-react/) 或 [Vue](https://www.algolia.com/doc/ui-libraries/autocomplete/integrations/using-vue/) 项目中使用它。如果您根本不想使用 JSX，[您仍然可以使用为`createElement`和`Fragment`提供的实现手工构建虚拟 DOM 节点](https://www.algolia.com/doc/ui-libraries/autocomplete/core-concepts/templates/#returning-html)。
 
@@ -39,7 +40,7 @@ yarn add @algolia/autocomplete-js @algolia/autocomplete-theme-classic algoliasea
 npm install @algolia/autocomplete-js @algolia/autocomplete-theme-classic algoliasearch preact
 ```
 
-### [](#initializing-your-autocomplete)初始化您的自动完成功能
+### 初始化您的自动完成功能
 
 首先，您需要创建一个新的 autocomplete 实例，并将其附加到 DOM。对于要显示的每组结果，Autocomplete 接受几个来源。在我们的例子中，我们将使用`algoliasearch` API 客户端和提供的`getAlgoliaResults`助手从一组 Algolia 点击开始。
 
@@ -64,7 +65,7 @@ autocomplete({
 
 我们有一个工作的自动完成实例！当然，它还没有返回任何东西，因为`getSources`方法当前返回一个空数组。我们需要定义在哪里检索要显示的数据，并描述 Autocomplete 应该如何与它们交互。
 
-### [](#defining-data-sources)定义数据源
+### 定义数据源
 
 源是一个 JavaScript 对象，它实现了一个[给定接口](https://www.algolia.com/doc/ui-libraries/autocomplete/core-concepts/sources/#source)。最起码，它需要一个唯一的`sourceId`来识别数据源，并需要一个`getItems`函数来返回数据。
 
@@ -161,7 +162,7 @@ autocomplete({
 
 **这应该会给你一个有效的自动完成体验，可以在你输入的时候呈现高亮显示的搜索结果。这是一个好的开始，但是我们离在 [Algolia 文档上的经验还很远。让我们这样做✨](https://www.algolia.com/doc/?q=what+is+algolia)**
 
-## [](#search-in-a-modal)在一个模态中搜索
+## 在一个模态中搜索
 
 大多数自动完成体验使用下拉列表在搜索输入下方显示结果。这是电子商务网站如[亚马逊](https://www.amazon.com/)或通用搜索引擎如[谷歌](https://www.google.com/)和 [DuckDuckGo](https://duckduckgo.com) 的典型模式。在 Algolia 文档中，我们使用搜索模式来从更多的屏幕空间中获益。这创造了一种更具沉浸感的体验，可以在移动设备上全屏显示。
 
@@ -178,7 +179,7 @@ autocomplete({
 
 这应该会用文档中的搜索按钮替换您的搜索框。点击它，你将在一个模态中打开你的搜索体验🔥
 
-## [](#keyboard-support)键盘支持
+## 键盘支持
 
 没有键盘的支持，现代网络交互体验是不完整的。在搜索体验中，你需要方便地在输入查询和浏览结果之间切换，而不必伸手去拿鼠标。
 
@@ -210,6 +211,8 @@ autocomplete({
 
 您可以通过将`defaultActiveItemId`选项设置为`0`来启用自动选择。这将预先选择第一个项目，并让您在结果中循环。
 
+
+
 ```
 autocomplete({
   // ...
@@ -217,7 +220,7 @@ autocomplete({
 });
 ```
 
-## [](#mixing-different-types-of-results)混合不同类型的结果
+## 混合不同类型的结果
 
 你还记得谷歌的搜索结果是什么时候的样子吗？
 
@@ -229,7 +232,7 @@ Google search results back in 1998 | Source: [Ionos.fr](https://www.ionos.fr/dig
 
 在 Algolia docs 上，我们将搜索结果与[查询建议](https://www.algolia.com/doc/guides/building-search-ui/ui-and-ux-patterns/query-suggestions/js/)混合在一起。**这消除了分页的需要，当用户对结果不满意时，可以快速改进他们的查询。** Autocomplete 允许您传递任意多的源，从而可以直接混合结果类型并定制它们的外观。
 
-使用自动完成功能，有两种方法可以添加查询建议:
+使用自动完成功能，有两种方法可以添加查询建议：
 
 ### 手动设置额外的信号源
 
@@ -331,13 +334,13 @@ autocomplete({
 
 一个有用的 UX 技巧是总是在查询后附加一个空格。这为那些想继续打字的用户节省了一次击键，对 Algolia 来说没有什么不同。
 
-### [](#using-the-query-suggestions-plugin)使用查询建议插件
+### 使用查询建议插件
 
 你可以在亚马逊或谷歌等网站上找到的另一种搜索模式是在列表顶部提供建议，以帮助用户更有效地完成查询。这在手机上尤其有用，因为[粗手指效应](https://en.wikipedia.org/wiki/Fat-finger_error)让打字变得更加麻烦。
 
 Autocomplete 提供了一个官方的[查询建议插件](https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocomplete-plugin-query-suggestions/)来将这样的建议添加到您的体验中，而不需要手动添加源。查看文档中的[示例，了解如何将插件集成到您的体验中。](https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocomplete-plugin-query-suggestions/createQuerySuggestionsPlugin/#example)
 
-## [](#showing-detailed-information-in-a-preview-panel)在预览面板中显示详细信息
+## 在预览面板中显示详细信息
 
 与搜索结果页面不同，自动完成倾向于保持结果紧凑。这使您可以显示更多的信息，但会限制您可以显示的信息量。
 
@@ -347,10 +350,12 @@ Autocomplete 提供了一个官方的[查询建议插件](https://www.algolia.co
 
 A preview panel helps you display many results while exposing in-depth information about the active item
 
-自动完成提供了几种机制，您可以利用这些机制来组合预览面板:
+自动完成提供了几种机制，您可以利用这些机制来组合预览面板：
 
 *   一个[上下文 API](https://www.algolia.com/doc/ui-libraries/autocomplete/core-concepts/context/) 在自动完成生命周期中的任何地方存储和检索任意数据。
+
 *   一个`render`函数，输出自动完成面板，打开供你自定义。
+
 *   每个源都实现了一个`onActive`钩子，每当一个项目被激活时，这个钩子就会运行。
 
 首先，您需要在源代码中实现`onActive`方法。它允许您访问所有的自动完成设置器，包括一个让您持久化任意数据的`setContext`函数。您可以使用它来存储活动项目，以便以后在预览面板中显示。
@@ -375,7 +380,7 @@ autocomplete({
 
 每当你浏览一个搜索结果，`preview`的值就会改变。现在，您可以使用 autocomplete 的`render`功能在结果列表旁边的面板中显示这些数据。
 
-默认渲染实现如下:
+默认渲染实现如下：
 
 ```
 import { render } from 'preact';
@@ -435,7 +440,7 @@ autocomplete({
 
 The final Autocomplete implementation | Source code on [CodeSandbox](https://codesandbox.io/s/algoliaautocomplete-example-preview-panel-in-modal-zhhp8?file=/app.tsx)
 
-# [](#using-autocomplete-with-docsearch)使用 DocSearch 自动完成
+# 使用 DocSearch 自动完成
 
 如果您在现有的文档站点上有一个开源 API，您可能已经在使用我们的免费技术文档搜索解决方案 [DocSearch](https://docsearch.algolia.com/) 。DocSearch 带有一个前端 UI(用 Autocomplete 构建的)，但是您可以将其换成一个自定义的 UI。
 
@@ -445,16 +450,20 @@ The final Autocomplete implementation | Source code on [CodeSandbox](https://cod
 
 Inspecting the Algolia search response for a DocSearch implementation in the browser
 
-# [](#whats-next)接下来是什么
+# 接下来是什么
 
 这让您体验了使用自动完成和最少的用户代码可以构建的高级搜索体验。我们已经在开发新的 API 和插件，让您走得更远，并为您的项目带来强大的随键入搜索功能。
 
-以下是你在不久的将来可以期待的一瞥:
+以下是你在不久的将来可以期待的一瞥：
 
 *   公开状态设置器和获取器，以编程方式控制分离模式
+
 *   一个**标签 API** 在同一个界面中细化自动完成结果
+
 *   一个**组合 API** 来转换源组
+
 *   一个**流 API** 通过结果设计类似图形的导航场景
+
 *   以及更多的改进👀
 
 请继续关注我们的[论坛](https://discourse.algolia.com/tag/autocomplete)上的未来版本，并向我们展示您使用自动完成功能构建的内容！

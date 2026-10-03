@@ -1,3 +1,4 @@
+
 # LinkedIn 的类型化特征架构包括机器学习管道的有趣想法
 
 > 原文：<https://pub.towardsai.net/linkedins-typed-feature-architecture-includes-interesting-ideas-for-machine-learning-pipelines-7487e42d2f47?source=collection_archive---------4----------------------->
@@ -14,7 +15,7 @@
 
 ### 与机器学习、人工智能和数据发展保持同步的最佳资源…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 LinkedIn 是处于机器学习创新前沿的公司之一。LinkedIn 工程团队经常面临在大规模可扩展性水平上应用机器学习的问题，他们已经成为开源机器学习堆栈以及详细介绍他们在机器学习之旅中学习到的一些最佳实践的内容的定期贡献者。在 LinkedIn 体验的核心，我们有推荐新关系、工作或职位候选人的内容提要。这些内容由许多基于机器学习模型的推荐系统提供支持，这些系统需要不断的实验、版本控制和评估。这些目标依赖于一个非常健壮的特征工程过程。最近，LinkedIn 公布了一些关于他们的特征工程方法的细节，以实现快速实验，其中包含一些非常独特的创新。
 
@@ -40,7 +41,7 @@ LinkedIn 是处于机器学习创新前沿的公司之一。LinkedIn 工程团�
 
 值得注意的一点是，新的 LinkedIn 结构是专门为特性设计的，不依赖于 Avro 这样的通用数据类型格式。通过在张量的基础上构建，特征总是在相同的通用模式中序列化。这允许在不改变任何 API 的情况下灵活地向系统快速添加新特性。这是可以实现的，这要归功于元数据，它将以前空间效率低下的字符串或自定义模式映射为整数。
 
-下面的代码使用 LinkedIn 的新类型化特性模式说明了特性的定义。具体定义了一个特性“historicalActionsInFeed ”,它将列出一个成员在提要上采取的历史操作。特性元数据信息是在旗舰名称空间中定义的，带有名称和版本。这允许任何系统使用 urn *urn:li:(旗舰，历史输入，1，0)在元数据系统中查找该特征。*根据该特征定义，有两个重要的维度，包括*“feed actions”*中不同动作类型的分类列表，以及代表成员历史中不同时间窗口的离散计数。
+下面的代码使用 LinkedIn 的新类型化特性模式说明了特性的定义。具体定义了一个特性`historicalActionsInFeed`，它将列出一个成员在提要上采取的历史操作。特性元数据信息是在旗舰名称空间中定义的，带有名称和版本。这允许任何系统使用 urn `urn:li:(旗舰，历史输入，1，0)`在元数据系统中查找该特征。根据该特征定义，有两个重要的维度，包括`feed actions`中不同动作类型的分类列表，以及代表成员历史中不同时间窗口的离散计数。
 
 ```
 // Feature definition:

@@ -1,3 +1,4 @@
+
 # 使用 PyTorch 进行对象定位，第 1 部分
 
 > 原文：<https://blog.paperspace.com/object-localization-using-pytorch-1/>
@@ -20,7 +21,7 @@
 
 ![](img/fc2f9b781da218add77393641dd9d48f.png)
 
-[Source: Building A Deep Learning Model](https://cs231n.github.io/neural-networks-1/) 
+[Source: Building A Deep Learning Model](https://cs231n.github.io/neural-networks-1/)
 
 在这里，如果你看上面的图像，集中在红色和第一个蓝色层，它们之间的计算将采取(不准确，只是为了说明)3*4 操作。现在，即使对于 CPU 来说，这也是相当轻量级的。但是当我们处理图像时，让我们取一个典型的 64X64 大小的图像。图像大小为 64x64，每个有 3 个通道。每幅图像的 RGB 通道总共有 12，288 个像素。现在，这听起来很大，但当你想到用与上面完全连接的层相同的方式处理图像时，计算量会变得更大。当你将 12288 个神经元中的每一个与下一层的其他神经元相乘时，从计算的角度来看这是非常昂贵的，成本会急剧上升。
 
@@ -244,6 +245,10 @@ def preprocess_dataset():
 
 现在这个函数已经准备好了，让我们调用它并加载输入数据。作为数据预处理的最后一步，我们将混洗数据。
 
+
+
+到目前为止，我们已经完成了数据预处理，包括从 XML 文件中读取数据注释，现在我们准备在 `PyTorch` 和模型架构设计中构建定制的数据加载器。实现将在本文的下一部分继续，我们将详细讨论上述方法来完成实现。感谢阅读:)
+
 ```py
 # All images will resized to 300, 300 
 image_size = 256
@@ -258,5 +263,3 @@ random.shuffle(combined_list)
 # Extract back the contents of each list
 img_list, boxes, labels = zip(*combined_list)
 ```
-
-到目前为止，我们已经完成了数据预处理，包括从 XML 文件中读取数据注释，现在我们准备在 PyTorch 和模型架构设计中构建定制的数据加载器。实现将在本文的下一部分继续，我们将详细讨论上述方法来完成实现。感谢阅读:)

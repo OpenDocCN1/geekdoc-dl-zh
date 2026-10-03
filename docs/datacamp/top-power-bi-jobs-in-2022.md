@@ -1,3 +1,4 @@
+
 # 2022 年最重要的商务智能工作
 
 > 原文：<https://web.archive.org/web/20230101102924/https://www.datacamp.com/blog/top-power-bi-jobs-in-2022>
@@ -6,7 +7,7 @@
 
 如果你正在考虑从事分析或商业智能方面的职业，那么 [Power BI](https://web.archive.org/web/20220810141124/http://www.datacamp.com/learn/power-bi) 是添加到你简历中的最佳技能之一。Power BI 不仅提供了各种各样的工作机会，而且也是一项有助于长期职业发展的宝贵技能。
 
-如果你不知道[什么是 Power BI](https://web.archive.org/web/20220810141124/https://www.datacamp.com/blog/all-about-power-bi)或者如果你对 Power BI 职业是否真的值得持观望态度，那么请继续阅读！在本文中，我们将分析 Power BI 在市场中的位置，以及 Power BI 可以提供哪些职业机会。我们将讨论你期望的薪水是多少，你应该具备什么样的技能和经验，以及每份工作都涉及到什么。
+如果你不知道[什么是 Power BI](https://web.archive.org/web/20220810141124/https://www.datacamp.com/blog/all-about-power-bi) 或者如果你对 Power BI 职业是否真的值得持观望态度，那么请继续阅读！在本文中，我们将分析 Power BI 在市场中的位置，以及 Power BI 可以提供哪些职业机会。我们将讨论你期望的薪水是多少，你应该具备什么样的技能和经验，以及每份工作都涉及到什么。
 
 ## 什么是 Power BI？
 

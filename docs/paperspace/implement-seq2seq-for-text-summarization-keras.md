@@ -1,26 +1,27 @@
-# 基于 Keras 的‍Implementing Seq2Seq 文本摘要模型
+
+# 基于 Keras 的 Implementing Seq2Seq 文本摘要模型
 
 > 原文：<https://blog.paperspace.com/implement-seq2seq-for-text-summarization-keras/>
 
-到目前为止，我们已经在这个两部分系列的第 1 部分中介绍了以下内容:
+到目前为止，我们已经在这个两部分系列的第 1 部分中介绍了以下内容：
 
-*   Seq2Seq 型号介绍
-*   Seq2Seq 架构和应用
-*   使用编码器-解码器序列到序列模型的文本摘要
-    *   步骤 1 -导入数据集
-    *   步骤 2 -清理数据
-    *   步骤 3 -确定最大允许序列长度
-    *   步骤 4 -选择合理的文本和摘要
-    *   步骤 5 -标记文本
-    *   步骤 6 -删除空文本和摘要
+- Seq2Seq 型号介绍
+- Seq2Seq 架构和应用
+- 使用编码器-解码器序列到序列模型的文本摘要
+  - 步骤 1 - 导入数据集
+  - 步骤 2 - 清理数据
+  - 步骤 3 - 确定最大允许序列长度
+  - 步骤 4 - 选择合理的文本和摘要
+  - 步骤 5 - 标记文本
+  - 步骤 6 - 删除空文本和摘要
 
-在本教程中，我们将涵盖这个系列的第二部分编码器-解码器序列到序列的 RNNs:如何建立，训练和测试我们的 seq2seq 模型使用 Keras 的文本摘要。
+在本教程中，我们将涵盖这个系列的第二部分编码器-解码器序列到序列的 RNNs：如何建立、训练和测试我们的 seq2seq 模型使用 Keras 的文本摘要。
 
-不要忘记，你可以跟随本系列的所有代码，并从[Gradient Community Notebook](https://ml-showcase.paperspace.com/projects/text-summarization-with-seq2seq-models)在一个免费的 GPU 上运行它。
+不要忘记，你可以跟随本系列的所有代码，并从 [Gradient Community Notebook](https://ml-showcase.paperspace.com/projects/text-summarization-with-seq2seq-models) 在一个免费的 GPU 上运行它。
 
 我们继续吧！
 
-## 步骤 7:创建模型
+## 步骤 7：创建模型
 
 首先，导入所有必需的库。
 
@@ -35,19 +36,19 @@ from tensorflow.keras.callbacks import EarlyStopping
 
 接下来，定义编码器和解码器网络。
 
-#### 编码器
+### 编码器
 
-编码器接受的输入长度等于您已经在[步骤 3](https://blog.paperspace.com/introduction-to-seq2seq-models/) 中估算的最大文本长度。然后，这被给予尺寸为`(total number of words captured in the text vocabulary) x (number of nodes in an embedding layer)`(在[步骤 5](https://blog.paperspace.com/introduction-to-seq2seq-models/) 中计算)的嵌入层；`x_voc`变量)。接下来是三个 LSTM 网络，其中每一层返回 LSTM 输出，以及在先前时间步骤观察到的隐藏和单元状态。
+编码器接受的输入长度等于您已经在步骤 3 中估算的最大文本长度。然后，这被给予尺寸为 `(total number of words captured in the text vocabulary) x (number of nodes in an embedding layer)`（在步骤 5 中计算）的嵌入层；`x_voc` 变量）。接下来是三个 LSTM 网络，其中每一层返回 LSTM 输出，以及在先前时间步骤观察到的隐藏和单元状态。
 
-#### 解码器
+### 解码器
 
 在解码器中，定义了嵌入层，随后是 LSTM 网络。LSTM 网络的初始状态是从编码器获取的最后的隐藏和单元状态。LSTM 的输出被提供给被时间分布层包裹的密集层，该时间分布层具有附加的 softmax 激活功能。
 
-总之，模型接受编码器(文本)和解码器(摘要)作为输入，并输出摘要。预测是通过从摘要的前一个单词预测摘要的下一个单词来进行的(见下图)。
+总之，模型接受编码器（文本）和解码器（摘要）作为输入，并输出摘要。预测是通过从摘要的前一个单词预测摘要的下一个单词来进行的（见下图）。
 
 ![](img/0e68873595e9446de832983a204ba156.png)
 
-Consider the summary line to be “I want every age to laugh”. The model has to accept two inputs - the actual text and the summary. During the training phase, the decoder accepts the input summary given to the model, and learns every word that has to follow a certain given word. It then generates the predictions using an inference model during the test phase.
+考虑摘要行为“I want every age to laugh”。模型必须接受两个输入——实际文本和摘要。在训练阶段，解码器接受输入摘要，并学习在给定某个单词后必须跟随的每个单词。然后在测试阶段使用推理模型生成预测。
 
 添加以下代码来定义您的网络体系结构。
 
@@ -101,7 +102,7 @@ decoder_outputs = decoder_dense(decoder_outputs)
 # Define the model
 model = Model([encoder_inputs, decoder_inputs], decoder_outputs)
 
-model.summary() 
+model.summary()
 ```
 
 ```py
@@ -133,12 +134,12 @@ time_distributed (TimeDistribut (None, None, 12883)  3877783     lstm_3[0][0]
 Total params: 15,026,783
 Trainable params: 15,026,783
 Non-trainable params: 0
-__________________________________________________________________________________________________ 
+__________________________________________________________________________________________________
 ```
 
-### 步骤 8:训练模型
+### 步骤 8：训练模型
 
-在此步骤中，编译模型并定义`EarlyStopping`以在验证损失度量停止下降时停止训练模型。
+在此步骤中，编译模型并定义 `EarlyStopping` 以在验证损失度量停止下降时停止训练模型。
 
 ```py
 model.compile(optimizer='rmsprop', loss='sparse_categorical_crossentropy')
@@ -146,7 +147,7 @@ model.compile(optimizer='rmsprop', loss='sparse_categorical_crossentropy')
 es = EarlyStopping(monitor='val_loss', mode='min', verbose=1, patience=2)
 ```
 
-接下来，使用`model.fit()`方法拟合训练数据，您可以将批量定义为 128。发送文本和摘要(不包括摘要中的最后一个单词)作为输入，以及包含每个单词(从第二个单词开始)的重新整形的摘要张量作为输出(这解释了在给定前一个单词的情况下，将智能注入模型以预测单词)。此外，为了在训练阶段启用验证，也要发送验证数据。
+接下来，使用 `model.fit()` 方法拟合训练数据，您可以将批量定义为 128。发送文本和摘要（不包括摘要中的最后一个单词）作为输入，以及包含每个单词（从第二个单词开始）的重新整形的摘要张量作为输出（这解释了在给定前一个单词的情况下，将智能注入模型以预测单词）。此外，为了在训练阶段启用验证，也要发送验证数据。
 
 ```py
 history = model.fit(
@@ -160,6 +161,8 @@ history = model.fit(
                      , 1:]),
     )
 ```
+
+
 
 ```py
 # Output
@@ -283,7 +286,7 @@ target_word_index = y_tokenizer.word_index
 
 现在定义编码器和解码器推理模型，开始进行预测。使用`tensorflow.keras.Model()`对象创建您的推理模型。
 
-编码器推理模型接受文本并返回从三个 LSTMs、隐藏和单元状态生成的输出。解码器推理模型接受序列标识符(sostok)的开始，并预测即将到来的单词，最终导致预测整个摘要。
+编码器推理模型接受文本并返回从三个 LSTMs、隐藏和单元状态生成的输出。解码器推理模型接受序列标识符(`sostok`)的开始，并预测即将到来的单词，最终导致预测整个摘要。
 
 添加以下代码来定义推理模型的架构。
 
@@ -306,7 +309,7 @@ dec_emb2 = dec_emb_layer(decoder_inputs)
 
 # To predict the next word in the sequence, set the initial states to the states from the previous time step
 (decoder_outputs2, state_h2, state_c2) = decoder_lstm(dec_emb2,
-        initial_state=[decoder_state_input_h, decoder_state_input_c])
+    initial_state=[decoder_state_input_h, decoder_state_input_c])
 
 # A dense softmax layer to generate prob dist. over the target vocabulary
 decoder_outputs2 = decoder_dense(decoder_outputs2)
@@ -318,6 +321,8 @@ decoder_model = Model([decoder_inputs] + [decoder_hidden_state_input,
 ```
 
 现在定义一个函数`decode_sequence()`，它接受输入文本并输出预测的摘要。从`sostok`开始，继续生成单词，直到遇到`eostok`或者达到摘要的最大长度。通过选择具有最大附加概率的单词，从给定单词中预测即将到来的单词，并相应地更新解码器的内部状态。
+
+
 
 ```py
 def decode_sequence(input_seq):
@@ -437,7 +442,7 @@ Predicted summary:  start india richest man lost billion in wealth in 2017 end
 
 ## 结论
 
-我们构建的编码器-解码器序列到序列模型(LSTM)根据它在训练文本中学习的内容生成了可接受的摘要。尽管在 50 个时代之后，预测的摘要与预期的摘要并不完全一致(我们的模型还没有达到人类水平的智能！)，我们的模型所获得的智能肯定是有价值的。
+我们构建的编码器-解码器序列到序列模型（LSTM）根据它在训练文本中学习的内容生成了可接受的摘要。尽管在 50 个时代之后，预测的摘要与预期的摘要并不完全一致（我们的模型还没有达到人类水平的智能！），我们的模型所获得的智能肯定是有价值的。
 
 要从该模型中获得更准确的结果，您可以增加数据集的大小，调整网络的超参数，尝试使其更大，并增加历元的数量。
 

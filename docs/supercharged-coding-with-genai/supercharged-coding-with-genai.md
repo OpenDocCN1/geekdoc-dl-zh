@@ -2,15 +2,12 @@
 # 生成式人工智能与超级增强的编码
 
 > 原文：[Supercharged Coding with GenAI](https://annas-archive.gl/md5/49bb63b135396c349d7060cb08f2c9dc)
-> 
 > 译者：[飞龙](https://github.com/wizardforcel)
-> 
 > 协议：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ![Cover.png](img/supercharged-coding-with-genai-Cover.png)
 
 从 vibe 编码到使用 GitHub Copilot、ChatGPT 和 OpenAI 的最佳实践
-
 
 # 前言
 
@@ -72,23 +69,23 @@ Alice Fridberg 是一位拥有特拉维夫大学应用统计学硕士学位的�
 
 *第一章*，*从自动化到全软件生命周期开发：GenAI 的当前机遇*，描述了软件开发工具与基于 LLM 的 AI 转型的最新融合。它提出现在是提高 GenAI 技能以更快地生成高质量代码的最佳时机。
 
-*第二章*, *OpenAI API 快速入门指南*，介绍了开始使用 OpenAI 所需了解的一切。到本章结束时，你将能够开始用它来编写代码。
+*第二章*，*OpenAI API 快速入门指南*，介绍了开始使用 OpenAI 所需了解的一切。到本章结束时，你将能够开始用它来编写代码。
 
-*第三章*, *GitHub Copilot 在 PyCharm、VS Code 和 Jupyter Notebook 中的指南*，提供了 GitHub Copilot（一种配对编程 GenAI 工具）的设置说明。然后展示了如何将 GitHub Copilot 与两个最受欢迎的 IDE 集成。有了这个背景，你将能够使用 GenAI 进行提示。
+*第三章*，*GitHub Copilot 在 PyCharm、VS Code 和 Jupyter Notebook 中的指南*，提供了 GitHub Copilot（一种配对编程 GenAI 工具）的设置说明。然后展示了如何将 GitHub Copilot 与两个最受欢迎的 IDE 集成。有了这个背景，你将能够使用 GenAI 进行提示。
 
-*第四章*, *使用 ChatGPT 进行提示的最佳实践*，深入探讨了提示，这是 GenAI 编码的核心技能。本章介绍了用于一致输出的五个 S 框架。
+*第四章*，*使用 ChatGPT 进行提示的最佳实践*，深入探讨了提示，这是 GenAI 编码的核心技能。本章介绍了用于一致输出的五个 S 框架。
 
-*第五章*, *使用 OpenAI API 和 GitHub Copilot 进行提示的最佳实践*，通过将提示方法扩展到函数、类和方法，完成了本书的*第一部分*。这些方法不仅应用于编写代码，还用于修复错误和提供文档。
+*第五章*，*使用 OpenAI API 和 GitHub Copilot 进行提示的最佳实践*，通过将提示方法扩展到函数、类和方法，完成了本书的*第一部分*。这些方法不仅应用于编写代码，还用于修复错误和提供文档。
 
-*第六章*, *幕后揭秘：ChatGPT、GitHub Copilot 和其他 LLMs 是如何工作的*，揭示了 LLMs 底层的工作原理，因为这种理解有助于了解其优势和局限性。本章从一个统计示例开始，然后继续讨论通用的 LLMs。本章以扩展到 GitHub Copilot 核心的代码特定 LLMs 结束。
+*第六章*，*幕后揭秘：ChatGPT、GitHub Copilot 和其他 LLMs 是如何工作的*，揭示了 LLMs 底层的工作原理，因为这种理解有助于了解其优势和局限性。本章从一个统计示例开始，然后继续讨论通用的 LLMs。本章以扩展到 GitHub Copilot 核心的代码特定 LLMs 结束。
 
-*第七章*, *使用 GenAI 阅读和理解代码库*，展示了不同 GenAI 工具在处理完整代码库中的有效性。本章展示了 GenAI 如何解释代码的工作原理，并使用代码和支持文档帮助调试问题。
+*第七章*，*使用 GenAI 阅读和理解代码库*，展示了不同 GenAI 工具在处理完整代码库中的有效性。本章展示了 GenAI 如何解释代码的工作原理，并使用代码和支持文档帮助调试问题。
 
-*第八章*, *提示工程导论*，将这一新兴领域应用于代码开发，并介绍了少样本学习。提示工程方法通过 OpenAI API 和 GitHub Copilot 用于代码重构，以支持一致的编码风格。
+*第八章*，*提示工程导论*，将这一新兴领域应用于代码开发，并介绍了少样本学习。提示工程方法通过 OpenAI API 和 GitHub Copilot 用于代码重构，以支持一致的编码风格。
 
-*第九章*, *与编码相关任务的进阶提示工程*，将第八章中介绍的少样本方法扩展到推理模型。迭代提示、思维链提示和链式提示可以有效地生成高度可预测的代码，实现关键功能，包括代码和注释。
+*第九章*，*与编码相关任务的进阶提示工程*，将第八章中介绍的少样本方法扩展到推理模型。迭代提示、思维链提示和链式提示可以有效地生成高度可预测的代码，实现关键功能，包括代码和注释。
 
-*第十章*, *使用 GenAI 重构代码*，回顾并扩展了思维链提示技术以提高代码质量。本章涵盖了重构代码以提高质量和性能的示例。
+*第十章*，*使用 GenAI 重构代码*，回顾并扩展了思维链提示技术以提高代码质量。本章涵盖了重构代码以提高质量和性能的示例。
 
 *第十一章*，*使用 OpenAI 微调模型*，比较和对比了少样本学习方法和微调，这是定制 LLMs 的标准方法。本章使用 OpenAI 游乐场来比较两种方法的有效性和成本。
 
@@ -133,7 +130,7 @@ Alice Fridberg 是一位拥有特拉维夫大学应用统计学硕士学位的�
 
 本书使用了多种文本约定。
 
-`CodeInText`: 表示文本中的代码词汇、数据库表名、文件夹名、文件名、文件扩展名、路径名、虚拟 URL、用户输入和 X 处理。例如：“编辑窗口支持如`/fix`、`/explain`和`/test`等斜杠命令，以及定制指令来修改您的代码。”
+`CodeInText`：表示文本中的代码词汇、数据库表名、文件夹名、文件名、文件扩展名、路径名、虚拟 URL、用户输入和 X 处理。例如：“编辑窗口支持如`/fix`、`/explain`和`/test`等斜杠命令，以及定制指令来修改您的代码。”
 
 代码块应如下设置：
 
@@ -142,16 +139,16 @@ def get_geometric_mean_of_two_numbers(
  a: float,
  b: float, ) -> float: return pow(a * b, 1 / 2)
 num1: float = 5.0 num2: float = 20.0
-print(get_geometric_mean_of_two_numbers(num1, num2)) 
+print(get_geometric_mean_of_two_numbers(num1, num2))
 ```
 
 任何命令行输入或输出都应如下所示：
 
 ```py
-(.venv) $ pip install openai 
+(.venv) $ pip install openai
 ```
 
-**粗体**: 表示新术语、重要词汇或您在屏幕上看到的词汇，例如在菜单或对话框中。例如：“在本章中，我们将介绍**提示工程**的实践，这是一个始于 2020 年的研究领域，它提供了用于改进提示的高级技术，以在**大型语言模型**（**LLM**）应用中实现更可靠、可预测和理想的结果。”
+**粗体**：表示新术语、重要词汇或您在屏幕上看到的词汇，例如在菜单或对话框中。例如：“在本章中，我们将介绍**提示工程**的实践，这是一个始于 2020 年的研究领域，它提供了用于改进提示的高级技术，以在**大型语言模型**（**LLM**）应用中实现更可靠、可预测和理想的结果。”
 
 警告或重要注意事项如下所示。
 
@@ -165,9 +162,9 @@ print(get_geometric_mean_of_two_numbers(num1, num2))
 
 我们读者的反馈总是受欢迎的！
 
-**一般反馈**: 请通过电子邮件`feedback@packtpub.com`发送反馈，并在邮件主题中提及本书的标题。如果您对本书的任何方面有疑问，请通过电子邮件`questions@packtpub.com`联系我们。
+**一般反馈**：请通过电子邮件`feedback@packtpub.com`发送反馈，并在邮件主题中提及本书的标题。如果您对本书的任何方面有疑问，请通过电子邮件`questions@packtpub.com`联系我们。
 
-**勘误**: 尽管我们已经尽最大努力确保内容的准确性，但错误仍然可能发生。如果您在这本书中发现了错误，如果您能向我们报告，我们将不胜感激。请访问[`www.packtpub.com/submit-errata`](http://www.packtpub.com/submit-errata)，点击**提交勘误**，并填写表格。
+**勘误**：尽管我们已经尽最大努力确保内容的准确性，但错误仍然可能发生。如果您在这本书中发现了错误，如果您能向我们报告，我们将不胜感激。请访问[`www.packtpub.com/submit-errata`](http://www.packtpub.com/submit-errata)，点击**提交勘误**，并填写表格。
 
 **盗版**：如果您在互联网上以任何形式发现我们作品的非法副本，如果您能提供位置地址或网站名称，我们将不胜感激。请通过 `copyright@packtpub.com` 联系我们，并提供材料的链接。
 
@@ -192,44 +189,49 @@ print(get_geometric_mean_of_two_numbers(num1, num2))
 
 #### 现在解锁这本书的独家优惠
 
-扫描此二维码或访问 [packtpub.com/unlock](http://packtpub.com/unlock)，然后按名称搜索此书。确保是正确的版本。 | ![](img/supercharged-coding-with-genai-Unlock-01.png)![](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
 
-| *注意：在开始之前，请准备好您的购买发票。* |
-| --- |
 
-![](img/supercharged-coding-with-genai-nextgen.png)
+扫描此二维码或访问[packtpub.com/unlock](http://packtpub.com/unlock)，然后按名称搜索此书。确保是正确的版本。
+
+![二维码图片](img/supercharged-coding-with-genai-Unlock-01.png)![二维码图片](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+
+**注意**：在开始之前，请准备好您的购买发票。
+
+---
+
+![书籍封面](img/supercharged-coding-with-genai-nextgen.png)
 
 使用我们的下一代阅读器增强阅读体验：
 
-![黑色背景上的黑色方块  AI 生成的可能内容可能不正确。](img/supercharged-coding-with-genai-cloud-computing.png) **多设备进度同步**：在任何设备上无缝同步进度。
+![云图标](img/supercharged-coding-with-genai-cloud-computing.png) **多设备进度同步**：在任何设备上无缝同步进度。
 
-![黑色背景上的黑色方块  AI 生成的可能内容可能不正确。](img/supercharged-coding-with-genai-highlighter.png) **高亮和笔记**：将您的阅读转化为持久的知识。
+![高亮图标](img/supercharged-coding-with-genai-highlighter.png) **高亮和笔记**：将您的阅读转化为持久的知识。
 
-![黑色背景上的黑色方块  AI 生成的可能内容可能不正确。](img/supercharged-coding-with-genai-bookmark-white.png) **书签**：随时回顾您最重要的学习内容。
+![书签图标](img/supercharged-coding-with-genai-bookmark-white.png) **书签**：随时回顾您最重要的学习内容。
 
-![黑色背景上的黑色方块  AI 生成的可能内容可能不正确。](img/supercharged-coding-with-genai-brightness-and-contrast.png) **暗黑模式**：通过切换到暗色或棕褐色模式，以最小的眼部疲劳来集中注意力。
+![亮度对比度图标](img/supercharged-coding-with-genai-brightness-and-contrast.png) **暗黑模式**：通过切换到暗色或棕褐色模式，以最小的眼部疲劳来集中注意力。
 
 使用我们的 AI 助手（Beta）更智能地学习：
 
-![黑色背景上的黑色方块  AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-sparkler.png) **总结**: 总结关键部分或整章内容。
+![火花图标](img/supercharged-coding-with-genai-sparkler.png) **总结**：总结关键部分或整章内容。
 
-![黑色背景上的黑色方块  AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-sparkler.png) **AI 代码解释器**: 在下一代 Packt Reader 中，点击每个代码块上方的**解释**按钮以获取 AI 驱动的代码解释。
+![火花图标](img/supercharged-coding-with-genai-sparkler.png) **AI 代码解释器**：在下一代 Packt Reader 中，点击每个代码块上方的**解释**按钮以获取 AI 驱动的代码解释。
 
-注意：AI 助手是下一代 Packt Reader 的一部分，目前处于测试阶段。
+**注意**：AI 助手是下一代 Packt Reader 的一部分，目前处于测试阶段。
 
 任何时间、任何地点学习：
 
-![PDF 图片](img/supercharged-coding-with-genai-pdf.png)![EPUB 图片](img/supercharged-coding-with-genai-epub_%281%29.png) 使用无 DRM 的 PDF 和 ePub 版本离线访问您的内容——与您喜欢的电子阅读器兼容。
+![PDF 图标](img/supercharged-coding-with-genai-pdf.png)![EPUB 图标](img/supercharged-coding-with-genai-epub_%281%29.png) 使用无 DRM 的 PDF 和 ePub 版本离线访问您的内容——与您喜欢的电子阅读器兼容。
 
 # 解锁您书籍的专属权益
 
 您的这本书附带以下专属权益：
 
-![黑色背景上的黑色方块  AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-cloud-computing.png) 下一代 Packt Reader
+![云图标](img/supercharged-coding-with-genai-cloud-computing.png) 下一代 Packt Reader
 
-![黑色背景上的黑色方块  AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-sparkler.png) AI 助手（测试版）
+![火花图标](img/supercharged-coding-with-genai-sparkler.png) AI 助手（测试版）
 
-![PDF 图片](img/supercharged-coding-with-genai-pdf.png) 无 DRM PDF/ePub 下载
+![PDF 图标](img/supercharged-coding-with-genai-pdf.png) 无 DRM PDF/ePub 下载
 
 如果您尚未解锁，请使用以下指南进行解锁。此过程只需几分钟，并且只需完成一次。
 
@@ -241,34 +243,37 @@ print(get_geometric_mean_of_two_numbers(num1, num2))
 
 想要了解更多关于查找发票的帮助，请访问[`www.packtpub.com/unlock-benefits/help`](https://www.packtpub.com/unlock-benefits/help)。
 
-**注意**: 您是否直接从 Packt 购买此书？您不需要发票。完成第二步后，您可以直接跳转到您的专属内容。
-
-|
+**注意**：您是否直接从 Packt 购买此书？您不需要发票。完成第二步后，您可以直接跳转到您的专属内容。
 
 ## Step 2
 
-扫描此二维码或访问[packtpub.com/unlock](http://packtpub.com/unlock)。| ![二维码图片](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
+扫描此二维码或访问[packtpub.com/unlock](http://packtpub.com/unlock)。
 
-| 在打开的页面（如果您在桌面，将类似于*图 0.1*），通过名称搜索此书。请确保您选择了正确的版本。网页截图  AI 生成的内容可能不正确。图 0.1：桌面上的 Packt 解锁登录页面 |
-| --- |
+![二维码图片](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+
+在打开的页面（如果您在桌面，将类似于*图 0.1*），通过名称搜索此书。请确保您选择了正确的版本。
+
+![网页截图](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+
+图 0.1：桌面上的 Packt 解锁登录页面
 
 ## Step 3
 
 登录您的 Packt 账户或免费创建一个新账户。登录后，上传您的发票。可以是 PDF、PNG 或 JPG 格式，且大小不得超过 10 MB。按照屏幕上的其余说明完成此过程。
 
-|
-
 ## 需要帮助？
 
-如果遇到困难需要帮助，请访问[`www.packtpub.com/unlock-benefits/help`](https://www.packtpub.com/unlock-benefits/help)获取如何查找发票等详细 FAQ。以下二维码将直接带您到帮助页面：| ![二维码图片](img/supercharged-coding-with-genai-help_qr.jpg) |
+如果遇到困难需要帮助，请访问[`www.packtpub.com/unlock-benefits/help`](https://www.packtpub.com/unlock-benefits/help)获取如何查找发票等详细 FAQ。以下二维码将直接带您到帮助页面：
 
-**注意**: 如果您仍然遇到问题，请联系`customercare@packtpub.com`
+![二维码图片](img/supercharged-coding-with-genai-help_qr.jpg)
+
+**注意**：如果您仍然遇到问题，请联系`customercare@packtpub.com`
 
 # Part 1
 
 # 使用 GenAI 进行编码的基础
 
-在本书的第一部分，我们介绍了 GenAI 在编码方面的基础知识，并帮助您开始使用 OpenAI API 和 GitHub Copilot。本部分从讨论 GenAI 在编码领域是如何从软件开发工具的长期演变和 AI 领域最近出现的**大型语言模型（LLMs**）的交汇点中出现的开始。这种技术的最新融合已经彻底改变了编程的格局。现在开始这段旅程是完美的，因为将它们应用于软件开发任务需要培训和练习。
+在本书的第一部分，我们介绍了 GenAI 在编码方面的基础知识，并帮助您开始使用 OpenAI API 和 GitHub Copilot。本部分从讨论 GenAI 在编码领域是如何从软件开发工具的长期演变和 AI 领域最近出现的**大型语言模型（LLMs）**的交汇点中出现的开始。这种技术的最新融合已经彻底改变了编程的格局。现在开始这段旅程是完美的，因为将它们应用于软件开发任务需要培训和练习。
 
 *第一部分*的剩余部分提供了使用 OpenAI API 和 GitHub Copilot 的实战指导。在设置这些工具之后，本部分介绍了使用 OpenAI API 和 GitHub Copilot 的最佳实践。
 
@@ -288,7 +293,7 @@ print(get_geometric_mean_of_two_numbers(num1, num2))
 
 # 从自动化到完整的软件开发生命周期：GenAI 的当前机遇
 
-如果您正在阅读这本书，您可能已经听到了一些关于**生成式人工智能（GenAI**）在编码方面的兴奋、炒作、担忧和现实。您可能已经在线查看了一些教程，甚至可能探索过使用这项技术进行自己的编码。
+如果您正在阅读这本书，您可能已经听到了一些关于**生成式人工智能（GenAI）**在编码方面的兴奋、炒作、担忧和现实。您可能已经在线查看了一些教程，甚至可能探索过使用这项技术进行自己的编码。
 
 学习将 GenAI 应用于软件编码需要实践和时间。虽然有很多在线演示其功能，但还没有一种系统的方法可以始终如一地实现功能齐全、高质量的代码。此外，也没有很多资源指导开发者使用 GenAI 进行简单的代码补全或测试之外的应用。GenAI 在加速诸如标准化编码风格以提高可读性、调试、优化性能以及软件工程师执行的其他许多任务等方面特别有用。
 
@@ -328,9 +333,9 @@ print(get_geometric_mean_of_two_numbers(num1, num2))
 
 构建工具和**持续集成和持续部署**（**CI/CD**）系统加速了软件的交付过程。如 Jenkins 和 Maven 之类的构建工具将源代码转换为可执行代码。CI/CD 工具通常由构建触发，但会进一步自动化测试、执行**代码检查器**或其他代码工具，并经常将更新版本部署给用户。完整的部署管道让开发者从许多手动步骤中解放出来，并能够以快速和一致的方式向用户提供最新的功能。
 
-在**软件测试**方面投入了大量的研究。除了针对不同测试形式的各种专用工具外，测试框架现在几乎成为所有软件开发套件的标准部分。IDE 通过使用方法签名和标准测试命名约定，已经通过这些方式加快了从现有代码创建骨架测试的过程。"unittest"框架运行所有测试并报告失败，显著加快了过程。
+在**软件测试**方面投入了大量的研究。除了针对不同测试形式的各种专用工具外，测试框架现在几乎成为所有软件开发套件的标准部分。IDE 通过使用方法签名和标准测试命名约定，已经通过这些方式加快了从现有代码创建骨架测试的过程。`unittest`框架运行所有测试并报告失败，显著加快了过程。
 
-**代码分析**和**重构**工具可以识别代码中的问题，并可以提升整体质量。"SonarQube"是一个执行静态代码分析的代码分析工具的例子。它识别代码中潜在的问题，通常被称为**代码异味**，但也可以检查一系列潜在的问题，例如代码风格的偏差和安全性处理不当。
+**代码分析**和**重构**工具可以识别代码中的问题，并可以提升整体质量。`SonarQube`是一个执行静态代码分析的代码分析工具的例子。它识别代码中潜在的问题，通常被称为**代码异味**，但也可以检查一系列潜在的问题，例如代码风格的偏差和安全性处理不当。
 
 一些更高级的工具不仅能识别编码问题，还能修复它们。例如，*ReSharper*实际上重构代码以提升其质量。这些工具节省了开发者的时间，并通过**模式匹配**和人工智能的组合来实现这一结果。
 
@@ -379,6 +384,8 @@ SDLC 过程始于收集需求，然后是规划、可行性分析和风险评估
 本书专注于软件开发中的三个独立工具：ChatGPT、OpenAI API 和 GitHub Copilot。到 2024 年，这三个工具在软件工程应用中的市场规模约为 3500 万美元。根据*Research and Markets*的报告，预计整个十年内市场年增长率为 25%。本书的后续章节将提供如何订阅这些服务以及如何开始的指导。这些工具提供不同类型的功能，了解何时使用哪个工具是学习曲线的一部分。后续章节将突出介绍每个工具的功能和用例。
 
 ## ChatGPT
+
+
 
 OpenAI 自 2015 年以来一直是 LLM 的领导者。在 CEO Sam Altman 的领导下，公司推出了其**生成式预训练变换器**（**GPT**）LLM 的多个版本。虽然这些版本受到了好评，但 2022 年 12 月 ChatGPT 的发布改变了全球对 AI 的看法。
 
@@ -477,6 +484,7 @@ GenAI 在解决更不为人知的编码任务时遇到了更大的困难，因�
 扫描此二维码或访问 [packtpub.com/unlock](http://packtpub.com/unlock)，然后通过名称搜索此书。 | ![白色背景上的二维码 AI 生成的内容可能不正确](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
 
 | *注意：在开始之前，请准备好您的购买发票。* |
+
 | --- |
 
 # 2
@@ -507,47 +515,42 @@ OpenAI 提供了众多服务，如聊天、图像生成和文本到语音。这�
 
 +   分析请求参数
 
-+   使用 OpenAI API 生成代码
 
-# 技术要求
+
+# 使用 OpenAI API 生成代码
+
+## 技术要求
 
 为了充分利用本章内容，请确保您具备以下条件：
 
-+   您的个人 OpenAI 账户凭据
++ 您的个人 OpenAI 账户凭据
++ 访问本书的 GitHub 仓库，网址为 [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
++ 在您的**集成开发环境**（**IDE**）中设置虚拟环境，无论是 VS Code 还是 PyCharm
 
-+   访问本书的 GitHub 仓库，网址为 [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
+如果您在设置 OpenAI 账户或 IDE 中的虚拟环境方面需要额外帮助，请参阅*附录*以获取详细说明。
 
-+   在您的 **集成开发环境**（**IDE**）中设置虚拟环境，无论是 VS Code 还是 PyCharm
+## 介绍 OpenAI API
 
-如果您在设置 OpenAI 账户或 IDE 中的虚拟环境方面需要额外帮助，请参阅 *附录* 以获取详细说明。
-
-# 介绍 OpenAI API
-
-OpenAI 平台提供各种 **自然语言处理**（**NLP**）服务，为许多 AI 应用程序提供动力。在其核心，平台利用在大量数据上训练的 **大型语言模型**（**LLMs**），具有复杂的架构和数十亿可学习的参数，以生成 AI 生成的响应。开发者可以通过其 API 通过基于文本的请求与平台交互，这些请求通常被称为 **提示**。提示在经过处理、丰富和转换后，被传递到 LLM 模型。模型的输出进一步细化并作为对 API 请求的响应交付。
+OpenAI 平台提供各种**自然语言处理**（**NLP**）服务，为许多 AI 应用程序提供动力。在其核心，平台利用在大量数据上训练的**大型语言模型**（**LLMs**），具有复杂的架构和数十亿可学习的参数，以生成 AI 生成的响应。开发者可以通过其 API 通过基于文本的请求与平台交互，这些请求通常被称为**提示**。提示在经过处理、丰富和转换后，被传递到 LLM 模型。模型的输出进一步细化并作为对 API 请求的响应交付。
 
 OpenAI 的 Chat 服务旨在与 LLM 进行对话交互，其中对话使用三种类型的提示角色 - 用户、系统和助手：
 
-+   **用户提示**代表系统的一个最终用户，例如 ChatGPT 用户，类似于我们输入到 ChatGPT 中的提示，例如 `告诉我关于斐波那契数列的事情。`
++ **用户提示**代表系统的一个最终用户，例如 ChatGPT 用户，类似于我们输入到 ChatGPT 中的提示，例如`告诉我关于斐波那契数列的事情。`
++ **助手提示**通过对话表示模型输出，类似于我们从 ChatGPT 收到的答案，例如`斐波那契数列是一系列数字，其中每个数字都是前两个数字的和。`
++ **系统提示**通过对话定义助手行为的指南，例如`你是一位有用的编程讲师。`
 
-+   **助手提示**通过对话表示模型输出，类似于我们从 ChatGPT 收到的答案，例如 `斐波那契数列是一系列数字，其中每个数字都是前两个数字的和。`
+与行业中的许多其他 GenAI 工具一样，OpenAI API 调用主要是付费服务。它确实提供了一些有限的免费使用，例如每分钟对受限制的模型选择进行三次请求，不包括*GPT-4o*。只需 $5 的 OpenAI 信用额度，您就可以完全参与本书中展示的示例和实验室。我们将在最初的*Lab 2.1*实验之后指导您如何做到这一点。
 
-+   **系统提示**通过对话定义助手行为的指南，例如 `你是一位有用的编程讲师。`
+### 通过 RESTful HTTP 请求使用 OpenAI API
 
-与行业中的许多其他 GenAI 工具一样，OpenAI API 调用主要是付费服务。它确实提供了一些有限的免费使用，例如每分钟对受限制的模型选择进行三次请求，不包括 *GPT-4o*。只需 $5 的 OpenAI 信用额度，您就可以完全参与本书中展示的示例和实验室。我们将在最初的 *Lab 2.1* 实验之后指导您如何做到这一点。
+OpenAI API 服务通过**RESTful HTTP 请求**访问，这是一种基于**表示状态转移**（**REST**）架构原则的通信协议，并使用**超文本传输协议**（**HTTP**）。RESTful HTTP 提供了一种标准化的方式，通过互联网从服务器发送和检索数据。对 OpenAI API 的请求包括四个关键组件：
 
-## 通过 RESTful HTTP 请求使用 OpenAI API
++ **端点**：指定您要访问的服务 URL，例如用于 Chat 服务的 [`api.openai.com/v1/chat/completions`](https://api.openai.com/v1/chat/completions)
++ **HTTP 方法**：要执行的操作，例如 OpenAI Chat 服务请求的`POST`，它将数据发送到服务器
++ **头部**：关于请求的元数据，包括您的 API 令牌，用于身份验证和提供请求的上下文
++ **正文**：包含使用 LLM 和输入提示等详细信息的请求数据负载
 
-OpenAI API 服务通过 **RESTful HTTP 请求** 访问，这是一种基于 **表示状态转移**（**REST**）架构原则的通信协议，并使用 **超文本传输协议**（**HTTP**）。RESTful HTTP 提供了一种标准化的方式，通过互联网从服务器发送和检索数据。对 OpenAI API 的请求包括四个关键组件：
-
-+   **端点**：指定您要访问的服务 URL，例如用于 Chat 服务的 [`api.openai.com/v1/chat/completions`](https://api.openai.com/v1/chat/completions)
-
-+   **HTTP 方法**：要执行的操作，例如 OpenAI Chat 服务请求的 `POST`，它将数据发送到服务器
-
-+   **头部**：关于请求的元数据，包括您的 API 令牌，用于身份验证和提供请求的上下文
-
-+   **正文**：包含使用 LLM 和输入提示等详细信息的请求数据负载
-
-下面是一个使用 Python 中的 `requests` 包向 OpenAI API Chat 服务发送请求的示例。它演示了如何向服务发送 `POST` 请求，包括一个包含您的 API 密钥进行身份验证的头部和一个包含数据负载的正文，例如模型和提示：
+下面是一个使用 Python 中的`requests`包向 OpenAI API Chat 服务发送请求的示例。它演示了如何向服务发送`POST`请求，包括一个包含您的 API 密钥进行身份验证的头部和一个包含数据负载的正文，例如模型和提示：
 
 ```py
 import requests import json
@@ -561,17 +564,13 @@ response = requests.post("https://api.openai.com/v1/chat/completions",
 chat_response = response.json()["choices"][0]["message"]["content"] 
 ```
 
-![](img/supercharged-coding-with-genai-3.png) **快速提示**：使用**AI 代码解释器**和**快速复制**功能增强您的编码体验。在下一代 Packt 阅读器中打开本书。点击**复制**按钮
+![](img/supercharged-coding-with-genai-3.png) **快速提示**：使用**AI 代码解释器**和**快速复制**功能增强您的编码体验。在下一代 Packt 阅读器中打开本书。点击**复制**按钮（**1**）快速将代码复制到您的编码环境，或点击**解释**按钮（**2**）让 AI 助手为您解释代码块。
 
-（**1**）快速将代码复制到您的编码环境，或点击**解释**按钮
-
-（**2**）让 AI 助手为您解释代码块。
-
-![白色背景上的黑色文字  AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-image_%282%29.png)
+![白色背景上的黑色文字 AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-image_%282%29.png)
 
 **![](img/supercharged-coding-with-genai-4.png)** **新一代 Packt 阅读器**随本书免费赠送。扫描二维码或访问 packtpub.com/unlock，然后使用搜索栏通过书名查找此书。请仔细核对显示的版本，以确保您获得正确的版本。
 
-![白色背景上的二维码  AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+![白色背景上的二维码 AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
 注意，此代码示例也可以在本书的存储库路径中找到，*ch2/code_samples/openai_request.py*。
 
@@ -579,7 +578,7 @@ chat_response = response.json()["choices"][0]["message"]["content"]
 
 对于 Python 开发者来说，有一种更有效的方法可以访问 OpenAI 聊天服务。我们不必处理构建和发送 RESTful HTTP 请求的复杂性，例如构造正确的端点 URL、在头中设置身份验证令牌、格式化 JSON 有效负载以及处理潜在的响应错误，我们可以利用专门的`openai`包。
 
-## OpenAI API Python 包安装
+### OpenAI API Python 包安装
 
 `openai` Python 包通过抽象诸如 URL 路径、重试、错误处理和身份验证等复杂性，简化了安装过程。这使得我们能够直接与 Python 对象交互，而不是手动构建 RESTful HTTP 请求。
 
@@ -603,13 +602,13 @@ chat_response = response.json()["choices"][0]["message"]["content"]
 
 如果您已经在处理本书的存储库，则无需单独安装`openai`包。它已在`requirements.txt`文件中指定，并应在您的虚拟环境中安装。如果您需要设置虚拟环境的额外帮助，请参阅*附录*以获取详细说明。
 
-## 从 OpenAI 获取您的项目 API 密钥
+### 从 OpenAI 获取您的项目 API 密钥
 
 所有对 OpenAI API 的请求都需要一个认证令牌，我们必须在提交任何请求之前获取一个。
 
 导航到 [`platform.openai.com`](https://platform.openai.com) 并使用与你在 [`chat.openai.com/`](https://chat.openai.com/) 上使用的相同凭据登录。
 
-登录后，点击右上角的 **仪表板**，然后在左侧菜单中选择 **API 密钥**。
+登录后，点击右上角的**仪表板**，然后在左侧菜单中选择**API 密钥**。
 
 最近，OpenAI 用创建项目 API 密钥的选项替换了个人 API 密钥。这个新密钥有两个用途。首先，它允许个人使用，正如本书中的工作所要求的那样。其次，它支持服务 API 密钥，这些密钥用于非人类身份，例如在生产中运行的微服务。
 
@@ -617,13 +616,13 @@ chat_response = response.json()["choices"][0]["message"]["content"]
 
 图 2.1：项目 API 密钥仪表板
 
-要生成你的第一个 API 密钥，点击右上角账户图标下的 **创建新密钥**。选择一个属于 **你** 的 API 密钥，因为我们将会使用这个密钥而不是将其分配给服务账户。你可以为它指定一个名称以便将来参考，并且它应该与一个项目相关联（如果你还没有更改项目名称，则命名为 *默认项目*）。
+要生成你的第一个 API 密钥，点击右上角账户图标下的**创建新密钥**。选择一个属于**你**的 API 密钥，因为我们将会使用这个密钥而不是将其分配给服务账户。你可以为它指定一个名称以便将来参考，并且它应该与一个项目相关联（如果你还没有更改项目名称，则命名为*默认项目*）。
 
 ![图 2.2：为个人使用创建新的密钥](img/supercharged-coding-with-genai-B31534_02_2.png)
 
 图 2.2：为个人使用创建新的密钥
 
-点击 **创建密钥** 后，平台将为你生成一个新的密钥。
+点击**创建密钥**后，平台将为你生成一个新的密钥。
 
 返回你的 IDE，无论是 VS Code 还是 PyCharm，然后在终端运行以下命令以将环境变量导出：
 
@@ -637,21 +636,19 @@ $ export OPENAI_API_KEY="your-key-here"
 
 图 2.3：.env 文件模板，位于仓库根目录
 
-如果你选择使用 *.env* 来管理环境变量，你应该验证你的运行配置是否设置为与该文件一起工作。如需额外帮助，请参阅 *附录*。
+如果你选择使用 *.env* 来管理环境变量，你应该验证你的运行配置是否设置为与该文件一起工作。如需额外帮助，请参阅*附录*。
 
-接下来，我们将学习如何使用 `openai` Python 包提交我们的第一个 OpenAI API 请求，我们将遵循一个将在整本书中使用的模板。
+接下来，我们将学习如何使用`openai` Python 包提交我们的第一个 OpenAI API 请求，我们将遵循一个将在整本书中使用的模板。
 
-# 实验 2.1 – 使用 openai Python 包发送你的第一个 OpenAI API 请求
+## 实验 2.1 – 使用 openai Python 包发送你的第一个 OpenAI API 请求
 
 安装了 Python 包和 API 密钥后，我们就准备好执行第一个 OpenAI API 请求了。请注意，完成这个实验不需要 OpenAI 平台的信用额度，我们将在本章后面指导你如何将信用额度加载到你的账户中。如果你之前已经将信用额度加载到 OpenAI 平台，这个示例的执行成本不会超过几分之一美分。
 
 在这个实验中，我们将从一个简单的模板开始，用于执行对 Chat 服务的 OpenAI API 请求并打印响应输出。我们将有三个步骤：
 
-1.  创建一个 `openai.OpenAI` 类实例。
-
-1.  使用单个用户提示和一个模型选择（如 *GPT-4o-mini* 或 *GPT-3.5-turbo*）向聊天服务提交请求。
-
-1.  打印响应输出。
+1. 创建一个`openai.OpenAI`类实例。
+2. 使用单个用户提示和一个模型选择（如*GPT-4o-mini*或*GPT-3.5-turbo*）向聊天服务提交请求。
+3. 打印响应输出。
 
 这些步骤已包含在我们的起始代码中，我们将引导您完成它、运行它并分析我们得到的结果：
 
@@ -663,26 +660,26 @@ import openai from openai import OpenAI if __name__ == "__main__":
             model="", # Your model's name here messages=[] # Your messages here )) print("your print here") 
 ```
 
-在这个实验室演示中，我们将在此基础上完成 `model` 和 `messages` 参数，使我们能够从 OpenAI 平台接收对请求的 AI 生成的响应。
+在这个实验室演示中，我们将在此基础上完成`model`和`messages`参数，使我们能够从 OpenAI 平台接收对请求的 AI 生成的响应。
 
-## 实验室 2.1 指导性演示
+### 实验室 2.1 指导性演示
 
-在位于 *ch2/labs/lab21.py* 的书籍仓库中打开 *Lab 2.1*。首先，我们将创建 `openai.OpenAI` 类的新实例：
+在位于 *ch2/labs/lab21.py* 的书籍仓库中打开 *Lab 2.1*。首先，我们将创建`openai.OpenAI`类的新实例：
 
 ```py
 client: OpenAI = OpenAI() 
 ```
 
-我们在代码中不直接指定任何认证参数。`OpenAI` 客户端会自动从 `OPENAI_API_KEY` 环境变量中检索 API 密钥。虽然您可以在实例化时使用 `api_key` 参数传递 API 密钥，但我们强烈建议出于安全原因不要在脚本中硬编码凭证。
+我们在代码中不直接指定任何认证参数。`OpenAI`客户端会自动从`OPENAI_API_KEY`环境变量中检索 API 密钥。虽然您可以在实例化时使用`api_key`参数传递 API 密钥，但我们强烈建议出于安全原因不要在脚本中硬编码凭证。
 
-下一步是使用 OpenAI 客户端发送请求。我们将通过访问 `chat.completion` 来发起对聊天服务的调用，在那里我们将定义必要的 RESTful HTTP 请求参数。这至少包括两个部分：`model` 和 `messages` 关键字参数。`model` 参数代表您查询的 LLM 名称，而 `messages` 参数代表发送给模型的输入提示：
+下一步是使用 OpenAI 客户端发送请求。我们将通过访问`chat.completion`来发起对聊天服务的调用，在那里我们将定义必要的 RESTful HTTP 请求参数。这至少包括两个部分：`model`和`messages`关键字参数。`model`参数代表您查询的 LLM 名称，而`messages`参数代表发送给模型的输入提示：
 
 ```py
 completion = client.chat.completions.create( 
     model="", # Your model's name here messages=[] # Your messages here ) 
 ```
 
-如果您已在您的 OpenAI 平台账户中充值了积分，请在双引号内输入 `model` 值：
+如果您已在您的 OpenAI 平台账户中充值了积分，请在双引号内输入`model`值：
 
 ```py
 gpt-4o-mini 
@@ -694,13 +691,13 @@ gpt-4o-mini
 gpt-3.5-turbo 
 ```
 
-接下来，将单个用户提示添加到 `messages` 参数中：
+接下来，将单个用户提示添加到`messages`参数中：
 
 ```py
 messages = [{"role": "user", "content": "What is the FizzBuzz problem?"}] 
 ```
 
-最后一步是打印聊天服务的响应输出。在最后一行，将 `print` 语句替换为以下内容：
+最后一步是打印聊天服务的响应输出。在最后一行，将`print`语句替换为以下内容：
 
 ```py
 print(completion.choices[0].message.content) 
@@ -721,33 +718,43 @@ import openai from openai import OpenAI if __name__ == "__main__":
 
 注意
 
-在编写实验室代码时，您始终可以在 `ch2/solutions` 文件夹中找到完整的实验室解决方案。
+在编写实验室代码时，您始终可以在`ch2/solutions`文件夹中找到完整的实验室解决方案。
 
-## Lab 2.1 分析
+### Lab 2.1 分析
 
-如果您使用 VS Code，请在终端中运行脚本并检查输出；如果您使用 PyCharm，请在 `run` 控制台中检查输出。程序的输出应该是聊天服务对用户提示 `What is the FizzBuzz problem?` 的响应，这是我们将在后续章节中再次讨论的问题。
+如果您使用 VS Code，请在终端中运行脚本并检查输出；如果您使用 PyCharm，请在`run`控制台中检查输出。程序的输出应该是聊天服务对用户提示`What is the FizzBuzz problem?`的响应，这是我们将在后续章节中再次讨论的问题。
 
-根据您选择的模型（无论是 *GPT-3.5-turbo* 还是更高级的 *GPT-4o-mini*），您可能从聊天服务中获得相当不同的输出。为了您的参考，这里是一个来自 *GPT-3.5-turbo* 模型的响应，其中包含上下文和问题描述：
+根据您选择的模型（无论是*GPT-3.5-turbo*还是更高级的*GPT-4o-mini*），您可能从聊天服务中获得相当不同的输出。为了您的参考，这里是一个来自*GPT-3.5-turbo*模型的响应，其中包含上下文和问题描述：
 
 ```py
 FizzBuzz is a common programming problem often used in job interviews to test a candidate's ability to write simple code. The problem is as follows:
 Write a program that prints the numbers from 1 to 100\. But for multiples of three, print "Fizz" instead of the number, and for the multiples of five, print "Buzz For numbers which are multiples of both three and five, print "FizzBuzz" 
 ```
 
-这里是来自 *GPT-4o-mini* 模型的响应，除了上下文和描述外，还包括了编码任务阶段的详细说明、示例输出以及任务的挑战：
+这里是来自*GPT-4o-mini*模型的响应，除了上下文和描述外，还包括了编码任务阶段的详细说明、示例输出以及任务的挑战：
 
-```py
-The FizzBuzz problem is a classic programming task often used in coding interviews and educational settings to test a developer's basic understanding of control structures, loops, and conditional statements. The problem is simple:
-1\. Write a program that prints the numbers from 1 to a specified number, typically 100. 2\. For multiples of three, print "Fizz" instead of the number. 3\. For multiples of five, print "Buzz" instead of the number. 4\. For numbers that are multiples of both three and five, print "FizzBuzz." The output would look something like this:
+
+
+# FizzBuzz 问题
+
+FizzBuzz 问题是一个经典的编程任务，常用于编码面试和教育场景，以测试开发者对控制结构、循环和条件语句的基本理解。问题很简单：
+
+1. 编写一个程序，打印从 1 到指定数字（通常为 100）的数字。
+2. 对于三的倍数，打印“Fizz”代替数字。
+3. 对于五的倍数，打印“Buzz”代替数字。
+4. 对于同时是三和五的倍数的数字，打印“FizzBuzz”。
+
+输出结果大致如下：
+
+```
+1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz, 11, Fizz, 13, 14, FizzBuzz, ...
 ```
 
-1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz, 11, Fizz, 13, 14, FizzBuzz, ... ```py
-This task helps demonstrate an understanding of loops and conditionals, often revealing both logical reasoning and code clarity. 
-```
+此任务有助于展示对循环和条件语句的理解，通常能揭示逻辑推理和代码清晰度。
 
-在*第六章*中，我们将更详细地探讨*GPT-4o*和*GPT-3.5*之间的底层差异。
+在*第六章*中，我们将更详细地探讨`GPT-4o`和`GPT-3.5`之间的底层差异。
 
-重要提示
+## 重要提示
 
 如*第一章*中所述，建立在 LLM 之上的应用程序很少输出确定性的结果，并且由于提示构造、用户定制和随机性，相似提示的响应可能不同。在本书接下来的内容中，我们将进一步讨论如何控制这三个方面以实现模型所需的结果。
 
@@ -784,7 +791,7 @@ OpenAI 平台根据**标记**计算请求成本，这些标记是文本的小段
 
 图 2.5：OpenAI 标记器模拟
 
-输出令牌也会收费。例如，在*Lab 2.1*中，*GPT-4o-mini*模型的输出响应包含 292 个令牌。您可以通过调用以下代码来访问`completion_tokens`属性：
+输出令牌也会收费。例如，在*Lab 2.1*中，`GPT-4o-mini`模型的输出响应包含 292 个令牌。您可以通过调用以下代码来访问`completion_tokens`属性：
 
 ```py
 >> completion.usage.completion_tokens
@@ -800,17 +807,17 @@ OpenAI 平台根据**标记**计算请求成本，这些标记是文本的小段
 
 ## 账单是如何计算的
 
-OpenAI 对输入和输出令牌都收费，费用因模型而异。较新、更先进的模型通常费用更高，而优化版本，例如带有*-mini*或*-turbo*后缀的模型，则更经济实惠。您可以在[`openai.com/api/pricing/`](https://openai.com/api/pricing/)找到完整的定价详情。
+OpenAI 对输入和输出令牌都收费，费用因模型而异。较新、更先进的模型通常费用更高，而优化版本，例如带有`-mini`或`-turbo`后缀的模型，则更经济实惠。您可以在[`openai.com/api/pricing/`](https://openai.com/api/pricing/)找到完整的定价详情。
 
-截至 2025 年 1 月，*GPT-4o*模型的输入令牌每百万个令牌定价为 2.50 美元（或每 40 万个输入令牌收费 1 美元），输出令牌每百万个令牌定价为 10 美元（或每 10 万个输出令牌收费 1 美元）。
+截至 2025 年 1 月，`GPT-4o`模型的输入令牌每百万个令牌定价为 2.50 美元（或每 40 万个输入令牌收费 1 美元），输出令牌每百万个令牌定价为 10 美元（或每 10 万个输出令牌收费 1 美元）。
 
-在*Lab 2.1*中，我们使用了更经济的*GPT-4o-mini*模型。该模型的输入令牌每百万个令牌收费 0.15 美元（或每 660 万个输入令牌收费 1 美元），输出令牌每百万个令牌收费 0.60 美元（或每 160 万个输出令牌收费 1 美元）。这些成本大约是*GPT-4o*模型定价的 1/16。
+在*Lab 2.1*中，我们使用了更经济的`GPT-4o-mini`模型。该模型的输入令牌每百万个令牌收费 0.15 美元（或每 660 万个输入令牌收费 1 美元），输出令牌每百万个令牌收费 0.60 美元（或每 160 万个输出令牌收费 1 美元）。这些成本大约是`GPT-4o`模型定价的 1/16。
 
 ![图 2.6：GPT-4o 输入和输出令牌的成本](img/supercharged-coding-with-genai-B31534_02_6.png)
 
 图 2.6：GPT-4o 输入和输出令牌的成本
 
-例如，我们可以计算运行*Lab 2.1*的成本，该实验使用了 15 个输入令牌和 292 个输出令牌。根据*GPT-4o-mini*模型的定价，成本如下：
+例如，我们可以计算运行*Lab 2.1*的成本，该实验使用了 15 个输入令牌和 292 个输出令牌。根据`GPT-4o-mini`模型的定价，成本如下：
 
 ```py
 >> (15 * 0.15 + 292 * 0.6) / 1000000
@@ -819,7 +826,7 @@ OpenAI 对输入和输出令牌都收费，费用因模型而异。较新、更�
 
 这大约是 1/55 分。
 
-如果我们使用更大的*GPT-4o*模型来运行*Lab 2.1*，成本如下：
+如果我们使用更大的`GPT-4o`模型来运行*Lab 2.1*，成本如下：
 
 ```py
 >> (15 * 2.5 + 292 * 10) / 1000000
@@ -834,7 +841,7 @@ OpenAI 对输入和输出令牌都收费，费用因模型而异。较新、更�
 
 # 理解免费和付费 OpenAI 账户的速率限制和使用限制
 
-OpenAI 的使用受到三个因素的限制：**每分钟请求数**（**RPM**）、**每天请求数**（**RPD**）和**每分钟令牌数**（**TPM**）。每个限制的值根据模型和您拥有的账户类型而有所不同。对于未添加信用额的免费层账户，限制为每分钟三个 RPM，并且只有某些模型可用，不包括*GPT-4o*。对于像*GPT-4o*这样的高级模型，令牌限制通常更为严格，适用于所有账户层级，而较老或迷你模型，如*GPT-4o-mini*，则有更宽松的限制。
+OpenAI 的使用受到三个因素的限制：**每分钟请求数**（**RPM**）、**每天请求数**（**RPD**）和**每分钟令牌数**（**TPM**）。每个限制的值根据模型和您拥有的账户类型而有所不同。对于未添加信用额的免费层账户，限制为每分钟三个 RPM，并且只有某些模型可用，不包括`GPT-4o`。对于像`GPT-4o`这样的高级模型，令牌限制通常更为严格，适用于所有账户层级，而较老或迷你模型，如`GPT-4o-mini`，则有更宽松的限制。
 
 仅供参考，以下是截至 2025 年 1 月的免费层账户的速率限制：
 
@@ -866,11 +873,9 @@ completion: openai.ChatCompletion = (
 
 在本实验室的指导性说明中，我们将添加以下有效负载参数：
 
-`n`：指定响应变体的数量
-
-`temperature`：控制模型输出的随机程度，范围从 `0` 到 `2`
-
-`max_tokens`：限制每个响应中的标记数
+- `n`：指定响应变体的数量
+- `temperature`：控制模型输出的随机程度，范围从 `0` 到 `2`
+- `max_tokens`：限制每个响应中的标记数
 
 诸如代码补全服务之类的应用程序通常从语言模型为用户提供多个建议，因此我们可能希望检索多个响应。此外，在某些情况下，例如生成创意提示（例如，`给我一个关于 GenAI 编码的书的营销标语`），我们可能更喜欢输出中更高的随机度，这可以通过将 `temperature` 参数设置得更接近其最大值 2 来实现。
 
@@ -884,7 +889,7 @@ completion: openai.ChatCompletion = (
 
 作为第一步，更新第 7 行 `.create` 方法的参数如下：
 
-1.  将模型设置为 `gpt-4o-mini`：
+1. 将模型设置为 `gpt-4o-mini`：
 
     ```py
     model = "gpt-4o-mini" 
@@ -892,45 +897,45 @@ completion: openai.ChatCompletion = (
 
 如果您尚未向您的 OpenAI 平台账户添加信用，您的访问可能仅限于某些模型，不包括 `gpt-4o-mini`。在这种情况下，请使用 `gpt-3.5-turbo` 模型。
 
-1.  设置一个低的`temperature`参数以减少输出的随机性：
+2. 设置一个低的`temperature`参数以减少输出的随机性：
 
     ```py
     temperature=0.2 
     ```
 
-1.  将`max_tokens`参数设置为限制模型的输出最多为 100 个令牌：
+3. 将`max_tokens`参数设置为限制模型的输出最多为 100 个令牌：
 
     ```py
     max_tokens=100 
     ```
 
-1.  将`n`参数设置为指示模型为请求返回单个响应：
+4. 将`n`参数设置为指示模型为请求返回单个响应：
 
     ```py
     n=1 
     ```
 
-1.  将系统提示添加到`messages`参数中，以给代理商一个科技公司招聘经理的语气：
+5. 将系统提示添加到`messages`参数中，以给代理商一个科技公司招聘经理的语气：
 
     ```py
     {"role": "system", "content": "You are a hiring manager at a tech company."} 
     ```
 
-1.  将额外的用户提示添加到`messages`参数中，询问关于两数之和问题：
+6. 将额外的用户提示添加到`messages`参数中，询问关于两数之和问题：
 
     ```py
-    `{`"role"`:` "user"`,` "content"`:` "What is the Two Sum problem?"`}` 
+    {"role": "user", "content": "What is the Two Sum problem?"} 
     ```
 
-1.  对于第二步，更新`print`语句以显示输出令牌计数和模型输出。
+7. 对于第二步，更新`print`语句以显示输出令牌计数和模型输出。
 
-1.  将第一个`print`语句修改为指示输出计数：
+8. 将第一个`print`语句修改为指示输出计数：
 
     ```py
     print("Completion Tokens: ", completion.usage.completion_tokens) 
     ```
 
-1.  要显示输出响应，更新第二个`print`语句如下：
+9. 要显示输出响应，更新第二个`print`语句如下：
 
     ```py
     print("Output: ", completion.choices[0].message.content) 
@@ -975,7 +980,10 @@ Given an array of integers `nums` and an integer `target`, you need to determine
 
 答案：
 
-`>> (28 * 0.15 + 100 * 0.6) / 1000000>> 0.000064`
+```py
+>> (28 * 0.15 + 100 * 0.6) / 1000000
+>> 0.000064
+```
 
 这大约是 1/150 美分。
 
@@ -993,8 +1001,12 @@ n=3 temperature = 2
 
 现在，更新`print`语句以包括聊天服务的附加输出：
 
+
+
 ```py
-print("Output 1: ", completion.choices[0].message.content) print("Output 2: ", completion.choices[1].message.content) print("Output 3: ", completion.choices[2].message.content) 
+print("Output 1: ", completion.choices[0].message.content)
+print("Output 2: ", completion.choices[1].message.content)
+print("Output 3: ", completion.choices[2].message.content)
 ```
 
 再次运行实验室以查看聊天服务解释两数之和问题的三个不同响应。你可以自由地进一步实验参数，看看它们如何影响输出。
@@ -1003,304 +1015,261 @@ print("Output 1: ", completion.choices[0].message.content) print("Output 2: ", c
 
 # 实验 2.3 – 使用 OpenAI API 生成代码
 
-现在我们已经学会了如何执行 OpenAI API 调用并配置各种参数，我们可以使用它们来创建我们自己的基本代码补全程序。以前，开发者可以选择像 `code-davinci-002` 这样的模型，这些模型专门用于代码补全。这些模型现在已经弃用，现在聊天服务可以有效地处理代码补全任务。
+现在我们已经学会了如何执行 OpenAI API 调用并配置各种参数，我们可以使用它们来创建我们自己的基本代码补全程序。以前，开发者可以选择像`code-davinci-002`这样的模型，这些模型专门用于代码补全。这些模型现在已经弃用，现在聊天服务可以有效地处理代码补全任务。
 
 ## 将聊天功能路由到代码补全
 
 在本实验中，我们将通过五个步骤创建一个代码补全程序：
 
-1.  仅定义函数签名输入。
-
-1.  添加系统提示以引导模型生成完整的代码。
-
-1.  使用特定指令包装函数签名以让模型完成代码。
-
-1.  获取我们请求的聊天服务响应。
-
-1.  仅从模型的输出中提取代码以呈现给最终用户。
+1. 仅定义函数签名输入。
+2. 添加系统提示以引导模型生成完整的代码。
+3. 使用特定指令包装函数签名以让模型完成代码。
+4. 获取我们请求的聊天服务响应。
+5. 仅从模型的输出中提取代码以呈现给最终用户。
 
 这些步骤展示了基于 LLM 模型的应用程序需要采用定制方法，例如使用包装设计和特定提示，以使模型的输出与当前的业务问题相匹配。我们将在本书的后面深入探讨这一点。
 
 我们的开源代码包含所有五个步骤，我们将在引导演示中完成它们：
 
 ```py
-import openai from openai import OpenAI
+import openai
+from openai import OpenAI
+
 USER_PROMPT = """
 user prompt here
-""" SYSTEM_PROMPT = "system prompt here"
-def get_code_with_instructions(code: str) -> str: """ 
- Add a comment to the code for specific code completion instruction 
- :param code: Python code as string 
- :return: The code with additional instruction - "Complete this code" 
- """ 
+"""
+
+SYSTEM_PROMPT = "system prompt here"
+
+def get_code_with_instructions(code: str) -> str:
+    """
+    Add a comment to the code for specific code completion instruction
+    :param code: Python code as string
+    :return: The code with additional instruction - "Complete this code"
+    """
     return code + "your wrapping instructions here"
-if __name__ == "__main__": 
-    client: OpenAI = OpenAI() 
+
+if __name__ == "__main__":
+    client: OpenAI = OpenAI()
     completion: openai.ChatCompletion = (
-        client.chat.completions.create()) for i in range(2): 
-        output = completion.choices[i].message.content print(f"Output {i + 1}:") try: 
-            suggested_code = output.split("```")[1] print(suggested_code) except IndexError: print(output)
-
-```py
-
-In this lab walk-through, we will learn how to complete the system prompt, wrapping instructions for the `get_code_with_instructions` function, and payload arguments for `client.chat.completions.create`. Combined with a function signature as the user prompt, these elements will channel OpenAI’s Chat service capabilities toward a targeted code completion program.
-
-## Lab 2.3 guided walk-through
-
-Open *Lab 2.3* in the book repository at *ch2/labs/lab23.py* and ensure that you have either set the `OPENAI_API_KEY` environment variable or configured your `run` settings to point to the *.env* file.
-
-First, set the user prompt to be a function signature for printing the Fibonacci sequence:
-
+        client.chat.completions.create()
+    )
+    for i in range(2):
+        output = completion.choices[i].message.content
+        print(f"Output {i + 1}:")
+        try:
+            suggested_code = output.split("```")[1]
+            print(suggested_code)
+        except IndexError:
+            print(output)
 ```
 
+在本实验的引导演示中，我们将学习如何完善系统提示、`get_code_with_instructions`函数的包装指令以及`client.chat.completions.create`的载荷参数。结合作为用户提示的函数签名，这些元素将引导 OpenAI 的聊天服务能力，实现一个针对性的代码补全程序。
+
+## 实验 2.3 引导演示
+
+打开书籍仓库中的*实验 2.3*，路径为`ch2/labs/lab23.py`，并确保你已经设置了`OPENAI_API_KEY`环境变量，或者将你的`run`设置配置为指向`.env`文件。
+
+首先，将用户提示设置为打印斐波那契数列的函数签名：
+
+```py
 USER_PROMPT="""
 
 def print_fibonacci_sequence(n: int) -> None:
 
 """
-
-```py
-
-Next, include a system prompt to set guidelines for the assistant to act as an AI pair programmer:
-
 ```
 
+接下来，添加一个系统提示，为助手设定作为 AI 结对程序员的行为准则：
+
+```py
 SYSTEM_PROMPT = "您将获得一个 Python 函数签名。您的任务是实现该函数。仅返回代码。"
-
-```py
-
-We will also wrap the function signature to include a specific instruction for code completion. Update the `get_code_with_instructions` function to wrap the given code with an extended comment that instructs the model to complete the function signature:
-
 ```
 
+我们还将包装函数签名，以包含一个用于代码补全的特定指令。更新`get_code_with_instructions`函数，将给定代码与一个扩展注释包装起来，指示模型完成函数签名：
+
+```py
 return code + "\n# 完成此代码"
-
-```py
-
-Next, configure the payload arguments by specifying the appropriate model, the desired number of responses, and the level of randomness:
-
-1.  Set the model to `gpt-4o-mini`:
-
-    ```
-
-    model = "gpt-4o-mini"
-
-    ```py
-
-If you have not loaded credits to your OpenAI platform account yet, your access may be limited to certain models, excluding `gpt-4o-mini`. In that case, use the `gpt-3.5-turbo` model instead.
-
-1.  Set a medium `temperature` argument to increase the randomness of the outputs:
-
-    ```
-
-    temperature=1
-
-    ```py
-
-2.  Set the `n` argument to instruct the model to return two different coding suggestions:
-
-    ```
-
-    n=2
-
-    ```py
-
-3.  Finally, set up the request arguments to include the wrapped function signature as the user prompt, along with a system prompt:
-
-    ```
-
-    model = "gpt-4o-mini" temperature=1 n=2 messages = [
-
-        {"role": "system", "content": SYSTEM_PROMPT},
-
-        {"role": "user", "content": get_code_with_instructions(USER_PROMPT)}
-
-    ]
-
-    ```py
-
-If you followed all the steps correctly, your lab’s code should be implemented as follows:
-
 ```
 
-import openai from openai import OpenAI
+接下来，通过指定适当的模型、期望的响应数量以及随机性水平来配置载荷参数：
+
+1. 将模型设置为`gpt-4o-mini`：
+
+    ```py
+    model = "gpt-4o-mini"
+    ```
+
+    如果你尚未向 OpenAI 平台账户充值，你的访问权限可能仅限于某些模型，不包括`gpt-4o-mini`。在这种情况下，请改用`gpt-3.5-turbo`模型。
+
+2. 设置一个中等的`temperature`参数以增加输出的随机性：
+
+    ```py
+    temperature=1
+    ```
+
+3. 设置`n`参数以指示模型返回两个不同的编码建议：
+
+    ```py
+    n=2
+    ```
+
+4. 最后，设置请求参数，将包装后的函数签名作为用户提示，并附带系统提示：
+
+    ```py
+    model = "gpt-4o-mini"
+    temperature=1
+    n=2
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": get_code_with_instructions(USER_PROMPT)}
+    ]
+    ```
+
+如果你正确完成了所有步骤，你的实验室代码应如下实现：
+
+```py
+import openai
+from openai import OpenAI
 
 USER_PROMPT = """
 
 def print_fibonacci_sequence(n: int) -> None:
 
-""" SYSTEM_PROMPT = "您将获得一个 Python 函数签名。您的任务是实现该函数。仅返回代码。"
-
-def get_code_with_instructions(code: str) -> str: """
-
-在代码中添加注释以提供特定的代码补全指令
-
-:param code: 字符串形式的 Python 代码
-
-:return: 带有附加指令 "完成此代码" 的代码
-
 """
 
+SYSTEM_PROMPT = "您将获得一个 Python 函数签名。您的任务是实现该函数。仅返回代码。"
+
+def get_code_with_instructions(code: str) -> str:
+    """
+    在代码中添加注释以提供特定的代码补全指令
+    :param code: 字符串形式的 Python 代码
+    :return: 带有附加指令 "完成此代码" 的代码
+    """
     return code + "\n# 完成此代码"
 
 if __name__ == "__main__":
-
     client: OpenAI = OpenAI()
-
     completion: openai.ChatCompletion = (
-
         client.chat.completions.create(
-
             model="gpt-4o-mini",
-
             temperature=1,
-
             n=2,
-
             messages=[
-
                 {"role": "system", "content": SYSTEM_PROMPT},
-
                 {"role": "user", "content": get_code_with_instructions(USER_PROMPT)}
-
             ],
-
         )
-
     )
-
     ...
-
-```py
-
-*Lab 2.3* is now ready to run and will print two coding suggestions for the Fibonacci sequence.
-
-## Lab 2.3 analysis
-
-In this lab, we wrapped the user prompt and added a supporting system prompt to explicitly define the task for the Chat service: to complete a function that prints the Fibonacci sequence based solely on its signature. The following is a sample output generated when running this lab with two outputs. The first response provides a shorter solution without type checking, printing the Fibonacci numbers one by one. The second response includes input validation, creates the sequence up to the `n` limit, and then prints the entire sequence:
-
 ```
 
+*实验 2.3* 现在可以运行了，它将为斐波那契数列打印两个编码建议。
+
+## 实验 2.3 分析
+
+在本实验中，我们包装了用户提示，并添加了一个支持性的系统提示，以明确为聊天服务定义任务：仅根据函数签名完成一个打印斐波那契数列的函数。以下是运行此实验并生成两个输出时的示例输出。第一个响应提供了一个较短的解决方案，没有类型检查，逐个打印斐波那契数字。第二个响应包含输入验证，创建序列直到`n`限制，然后打印整个序列：
+
+```py
 输出 1:
 
 def print_fibonacci_sequence(n: int) -> None:
-
     a, b = 0, 1
-
     for _ in range(n):
-
         print(a, end=' ')
-
         a, b = b, a + b
-
     print()   # 在序列后换行
 
 输出 2:
 
 def print_fibonacci_sequence(n: int) -> None:
-
     if n <= 0:
-
         print("请输入一个正整数。")
-
         return
-
     sequence = []
-
     a, b = 0, 1
-
     count = 0
-
     while count < n:
-
         sequence.append(a)
-
         a, b = b, a + b
-
         count += 1
-
     print(sequence)
-
-```py
-
-To further explore code completion, try adding additional system prompts such as `add a docstring` or `add type hints` and observe the results. You can also increase the number of returned outputs or modify the instructions in the wrapped user prompt to see how these changes affect the generated code.
-
-Important note
-
-In this lab, the system prompt includes specific instructions for the desired output: `Return code only`. In later chapters, we will explore how to craft more effective instructions to guide the model toward the desired output structure using best practices and prompt engineering techniques.
-
-# Summary
-
-In the first quickstart guide, we used the `openai` Python package to build three different programs based on AI-generated output. We experimented with various models, including *GPT-4o* and *GPT-3.5*, explored different request parameters, and combined user prompts with system prompts.
-
-We also loaded credits to the OpenAI platform, which increased our rate limits and allowed us to use a broader range of models. We learned how request costs are calculated based on the number of input and output tokens.
-
-Finally, we developed a basic code completion program that wrapped a function signature, guiding the model to generate the rest of the function’s implementation.
-
-With these foundations in place, we can progress to the next chapter, *Quickstart Guide to GitHub Copilot*, and better understand how Copilot generates coding suggestions and how to tailor them to fit our unique preferences when necessary.
-
-# Quiz time
-
-Before you proceed to the next chapter, make sure that you can confidently answer the following questions:
-
-**Question 1**: What is the difference between a system prompt and a user prompt in a Chat service request?
-
-**Answer**: User prompts are the inputs provided by the end user, such as the questions or commands given to ChatGPT. They represent the direct interaction with the AI-generated content, such as the following:
-
 ```
 
+为了进一步探索代码补全，尝试添加额外的系统提示，例如`add a docstring`或`add type hints`，并观察结果。你还可以增加返回输出的数量，或修改包装用户提示中的指令，以查看这些更改如何影响生成的代码。
+
+重要说明
+
+在本实验中，系统提示包含了对期望输出的具体指令：`Return code only`。在后续章节中，我们将探索如何使用最佳实践和提示工程技术，制定更有效的指令，以引导模型达到期望的输出结构。
+
+# 总结
+
+在第一个快速入门指南中，我们使用`openai` Python 包构建了三个基于 AI 生成输出的不同程序。我们尝试了各种模型，包括*GPT-4o*和*GPT-3.5*，探索了不同的请求参数，并将用户提示与系统提示相结合。
+
+我们还向 OpenAI 平台充值，这提高了我们的速率限制，并允许我们使用更广泛的模型。我们了解了请求成本是如何根据输入和输出 token 的数量计算的。
+
+最后，我们开发了一个基本的代码补全程序，它包装了一个函数签名，引导模型生成函数其余部分的实现。
+
+有了这些基础，我们可以进入下一章*GitHub Copilot 快速入门指南*，更好地理解 Copilot 如何生成编码建议，以及如何在必要时调整它们以适应我们独特的偏好。
+
+# 测验时间
+
+在进入下一章之前，请确保你能自信地回答以下问题：
+
+**问题 1**：在聊天服务请求中，系统提示和用户提示有什么区别？
+
+**答案**：用户提示是终端用户提供的输入，例如给 ChatGPT 的问题或命令。它们代表了与 AI 生成内容的直接交互，例如：
+
+```py
 解释两数之和问题
-
-```py
-
-Here is another example:
-
 ```
 
-def print_fibonacci_sequence(n): # complete this code
+以下是另一个示例：
 
 ```py
+def print_fibonacci_sequence(n): # complete this code
+```
+
+
 
 System prompts, however, define the guidelines and tone for the Chat interaction. They instruct the assistant on how to behave during the conversation with the end user, as in this example:
 
 ```
-
 您是软件工程实习生的技术面试官
-
-```py
+```
 
 Here is another example:
 
 ```
-
 您将获得一个 Python 函数签名。您的任务是实现该函数。仅返回代码。
+```
 
-```py
 
-**Question 2**: What are tokens, and how do they impact the cost of an OpenAI API request?
+
+## Question 2: What are tokens, and how do they impact the cost of an OpenAI API request?
 
 **Answer**: Tokens are small segments of text, typically averaging around 0.75 words or 4 characters each when the text is split into tokens based on elements such as punctuation, root words, and word endings. The cost of an OpenAI API request is calculated based on the number of input tokens, output tokens, and the `max_tokens` argument, with different models having varying token costs.
 
-# Further reading
+## Further reading
 
 To learn more about the topics that were covered in this chapter, take a look at the following resources:
 
-*   OpenAI Platform home page: [`platform.openai.com`](https://platform.openai.com)
-*   OpenAI API official documentation: [`platform.openai.com/docs/overview`](https://platform.openai.com/docs/overview)
-*   OpenAI Pricing: [`openai.com/api/pricing/`](https://openai.com/api/pricing/)
-*   OpenAI Rate Limits (General): [`platform.openai.com/docs/guides/rate-limits`](https://platform.openai.com/docs/guides/rate-limits)
-*   OpenAI available models: [`platform.openai.com/docs/models/model-endpoint-compatibility`](https://platform.openai.com/docs/models/model-endpoint-compatibility)
-*   OpenAI individual rate limits: [`platform.openai.com/settings/organization/limits`](https://platform.openai.com/settings/organization/limits)
-*   The FizzBuzz wiki page: [`en.wikipedia.org/wiki/Fizz_buzz`](https://en.wikipedia.org/wiki/Fizz_buzz)
-*   The Two Sum Leet Code page: [`leetcode.com/problems/two-sum/description/`](https://leetcode.com/problems/two-sum/description/)
+* OpenAI Platform home page: [`platform.openai.com`](https://platform.openai.com)
+* OpenAI API official documentation: [`platform.openai.com/docs/overview`](https://platform.openai.com/docs/overview)
+* OpenAI Pricing: [`openai.com/api/pricing/`](https://openai.com/api/pricing/)
+* OpenAI Rate Limits (General): [`platform.openai.com/docs/guides/rate-limits`](https://platform.openai.com/docs/guides/rate-limits)
+* OpenAI available models: [`platform.openai.com/docs/models/model-endpoint-compatibility`](https://platform.openai.com/docs/models/model-endpoint-compatibility)
+* OpenAI individual rate limits: [`platform.openai.com/settings/organization/limits`](https://platform.openai.com/settings/organization/limits)
+* The FizzBuzz wiki page: [`en.wikipedia.org/wiki/Fizz_buzz`](https://en.wikipedia.org/wiki/Fizz_buzz)
+* The Two Sum Leet Code page: [`leetcode.com/problems/two-sum/description/`](https://leetcode.com/problems/two-sum/description/)
 
-# Subscribe for a free eBook
+## Subscribe for a free eBook
 
 New frameworks, evolving architectures, research drops, production breakdowns—AI_Distilled filters the noise into a weekly briefing for engineers and researchers working hands-on with LLMs and GenAI systems. Subscribe now and receive a free eBook, along with weekly insights that help you stay focused and informed.
 
 Subscribe at [`packt.link/TRO5B`](https://packt.link/TRO5B) or scan the QR code below.
 
-![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-B31534_Newsletter_NEW.png)
+![A qr code on a white background AI-generated content may be incorrect.](img/supercharged-coding-with-genai-B31534_Newsletter_NEW.png)
 
 # 3
 
@@ -1316,30 +1285,30 @@ Through three interactive labs, we will implement a geometric mean calculator us
 
 In this chapter, we will cover the following key topics:
 
-*   Introducing GitHub Copilot – our AI pair programmer
-*   Understanding GitHub Copilot’s free account limits, costs, and policies
-*   Setting up Copilot in PyCharm and VS Code
-*   Using Copilot chat
-*   Introducing completion and keyboard shortcuts for geometric mean calculations
-*   Analyzing code with Copilot
-*   Working with Copilot in VS Code’s Jupyter Notebook for code analysis
+* Introducing GitHub Copilot – our AI pair programmer
+* Understanding GitHub Copilot’s free account limits, costs, and policies
+* Setting up Copilot in PyCharm and VS Code
+* Using Copilot chat
+* Introducing completion and keyboard shortcuts for geometric mean calculations
+* Analyzing code with Copilot
+* Working with Copilot in VS Code’s Jupyter Notebook for code analysis
 
-# Technical requirements
+## Technical requirements
 
 To get the most out of this chapter, ensure you have the following:
 
-*   GitHub account
-*   Access to IDE – either VS Code or PyCharm
-*   Access to the book’s repository, which is available at [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
-*   Virtual environment set up in your preferred IDE, VS Code or PyCharm
+* GitHub account
+* Access to IDE – either VS Code or PyCharm
+* Access to the book’s repository, which is available at [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
+* Virtual environment set up in your preferred IDE, VS Code or PyCharm
 
 If you require additional assistance in setting up your OpenAI account or a virtual environment in your IDE, refer to the *Appendix* for detailed instructions.
 
-# Introducing GitHub Copilot – our AI pair programmer
+## Introducing GitHub Copilot – our AI pair programmer
 
 **GitHub Copilot** is an AI-powered tool that uses LLMs trained on vast and diverse datasets containing a significant amount of open source code from public repositories across various programming languages, including Python. By combining the model’s extensive knowledge with your code’s context, GitHub Copilot provides tailored coding suggestions, as well as chat and code analysis features, to assist in your development process.
 
-## Code completion design overview
+### Code completion design overview
 
 To provide meaningful code completions, Copilot processes the input and output of the LLM, like the code completion program developed in *Lab 2.3*. For the input, Copilot structures a prompt based on the lines surrounding the cursor, function signatures, and additional context, such as recent edits, Git details, file names and open files. The LLM’s output is further processed, including validation to ensure it compiles successfully.
 
@@ -1355,31 +1324,31 @@ In addition to code completion, GitHub Copilot offers two other modes of interac
 
 Some developers may think that GitHub Copilot sends the entire Git repository code they are working on to the LLM. This is very unlikely given two reasons: the cost of input tokens and the relevance of the entire code to the specific code completion task. It is far more likely that only relevant code is preprocessed by Copilot first. Then, only the necessary information including coding style preferences or relevant classes, code, and variables, is added to the prompt in addition to the cursor’s surrounding context.
 
-# Understanding GitHub Copilot’s free account limits, costs, and policies
+## Understanding GitHub Copilot’s free account limits, costs, and policies
 
 To enable GitHub Copilot in your IDE, you first need to subscribe to the service through GitHub’s platform. Like many other GenAI services, GitHub Copilot is primarily a paid service, though some exceptions allow free access.
 
-## Who is eligible for a free account?
+### Who is eligible for a free account?
 
 There are three ways to qualify for GitHub Copilot at no cost:
 
-*   Free account available to anyone, which includes up to 2,000 code completions and 50 chat requests per month.
-*   Free pro account for students and educators with a valid university email
-*   Free pro account for maintainers of popular open source repositories
+* Free account available to anyone, which includes up to 2,000 code completions and 50 chat requests per month.
+* Free pro account for students and educators with a valid university email
+* Free pro account for maintainers of popular open source repositories
 
 If you are a student or educator with a university email and the required documentation, you can apply for GitHub’s Student Pack at [`education.github.com/pack`](https://education.github.com/pack).
 
-If you are a leading maintainer of a popular open source repository, you may have free access to Copilot. GitHub determines eligibility based on internal criteria, without requiring an application process. If eligible, upon clicking your profile icon and selecting **Your Copilot,** you will be directed to a page titled *GitHub Copilot Individual* instead of a payment page, as detailed later in this chapter.
+If you are a leading maintainer of a popular open source repository, you may have free access to Copilot. GitHub determines eligibility based on internal criteria, without requiring an application process. If eligible, upon clicking your profile icon and selecting **Your Copilot**, you will be directed to a page titled *GitHub Copilot Individual* instead of a payment page, as detailed later in this chapter.
 
 Some organizations and enterprises cover the cost of GitHub Copilot access for their users. If you belong to such an organization or enterprise, you will find a **request access** button next to the organization’s name at [`github.com/settings/copilot`](https://github.com/settings/copilot). In these cases, you will not be charged for using Copilot, as the organization or enterprise will handle the licensing fees on your behalf.
 
 Compared to individual accounts, GitHub Copilot for business and enterprises offers additional features, such as pull request summaries, a knowledge base, and the ability to fine-tune a custom LLM for enterprise versions. These options come at a higher cost than individual memberships.
 
-## Pricing
+### Pricing
 
 For individual users, the service is priced at $10 per month or $100 annually. For Copilot business, the rate is $19 per user per month, while the enterprise version increases to $39 per user per month.
 
-## Code completion policies
+### Code completion policies
 
 All GitHub Copilot users are governed by specific policies that define the scope of code suggestions, privacy, and access points, including your IDE and [github.com](https://github.com/).
 
@@ -1393,13 +1362,13 @@ Figure 3.2: Privacy and ownership options in Copilot
 
 ![](img/supercharged-coding-with-genai-2.png) **The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR go to packtpub.com/unlock, then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
 
-![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+![A qr code on a white background AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
 Here, suggestions that match public code are allowed. We also recommend enabling additional underlying models such as Anthropic Claude and Google Gemini alongside to support further experimentation.
 
 For business or enterprise accounts, the policies are pre-determined by the administrator of the organization or enterprise. Individual account users, however, can set their own policies during account setup or through the Copilot settings page: [`github.com/settings/copilot`](https://github.com/settings/copilot).
 
-## Activating your GitHub Copilot account
+### Activating your GitHub Copilot account
 
 To participate in the labs and hands-on exercises in this book, you will need either a free, pro, business, or enterprise GitHub Copilot account. If you wish to set up an individual account, go to [`www.github.com`](https://www.github.com), click on your profile icon, and select **Your Copilot**.
 
@@ -1421,7 +1390,7 @@ This page shows your access level, provides links to resources for setting up Co
 
 With our account now activated, we are ready to proceed and connect Copilot to our IDE.
 
-# Setting up Copilot in PyCharm and VS Code
+## Setting up Copilot in PyCharm and VS Code
 
 GitHub Copilot is available via a PyCharm plugin or a VS Code extension. The core features of GitHub Copilot in both IDEs are similar, offering the three interaction modes we will cover in this book: chat, completion, and analysis.
 
@@ -1429,7 +1398,7 @@ However, Copilot is more tightly integrated with VS Code, meaning new features, 
 
 Since your GitHub Copilot subscription can be used across multiple IDEs, we encourage PyCharm users to try VS Code to explore Jupyter Notebook support. However, the labs in this book are tailored for both PyCharm and VS Code.
 
-## GitHub Copilot plugin for PyCharm
+### GitHub Copilot plugin for PyCharm
 
 To install the GitHub Copilot plugin in PyCharm, go to **PyCharm** | **Settings** | **Plugins**, then search `GitHub Copilot` in the marketplace. After installation, you will be prompted to restart your IDE.
 
@@ -1447,7 +1416,7 @@ Figure 3.6: GitHub Copilot plugin icon health check in PyCharm
 
 This confirms that the plugin is set up correctly, allowing us to start using Copilot.
 
-## GitHub Copilot extension for VS Code
+### GitHub Copilot extension for VS Code
 
 To install the Copilot extension, navigate to **Code** | **Extensions**, search `GitHub Copilot`, and install it. When you do this, the GitHub Copilot Chat extension will also be automatically installed.
 
@@ -1471,17 +1440,17 @@ Figure 3.9: Verifying GitHub Copilot extension status in VS Code
 
 This confirms that the extension is set up correctly, allowing us to start using Copilot.
 
-## The three interaction modes – chat, completion, and analysis
+### The three interaction modes – chat, completion, and analysis
 
 Originally designed to provide tailored code completion suggestions, GitHub Copilot now offers three key interaction modes powered by LLMs: chat, completion, and analysis:
 
-1.  **Chat** is accessible via a chat window resembling the ChatGPT interface or through an inline compact view. We will use this mode when we want contextual assistance with coding-related questions.
-2.  **Completion** is available automatically in our files. As we type, Copilot will suggest code completions based on the code we write. We will use this mode when implementing new code.
-3.  **Analysis** includes features such as *explain*, *fix*, and *tests*, which are available through the chat window, the inline chat, and the edits window in VS Code. We will use this mode when interacting with existing code.
+1. **Chat** is accessible via a chat window resembling the ChatGPT interface or through an inline compact view. We will use this mode when we want contextual assistance with coding-related questions.
+2. **Completion** is available automatically in our files. As we type, Copilot will suggest code completions based on the code we write. We will use this mode when implementing new code.
+3. **Analysis** includes features such as *explain*, *fix*, and *tests*, which are available through the chat window, the inline chat, and the edits window in VS Code. We will use this mode when interacting with existing code.
 
 In the next three labs, we will experiment with each of these interaction modes.
 
-# Using Copilot chat
+## Using Copilot chat
 
 The chat feature complements GitHub Copilot’s code completion capabilities. The chat window can assist with questions related to your code, external topics, terminal commands, and even the VS Code IDE itself.
 
@@ -1501,83 +1470,63 @@ Let us look at an example. Open a new chat window and enter this prompt:
 
 ```
 
-您能做什么？
+
+
+## 您能做什么？
 
 ```py
-
 Copilot will respond with examples of use cases across the three interaction modes, such as refactoring existing code (analysis), generating unit tests (completion), providing version control assistance (chat), and more. In addition to the response itself, GitHub Copilot chat will also display the pre-processed context in addition to the prompt itself, and the steps taken to prepare the input for the LLMs such as the following:
 
 *   Collecting recent files
 *   Retrieving Git information
 *   Analyzing problems and errors
+```
 
 This aligns with the GitHub Copilot process flow we discussed earlier in this chapter.
 
 Here is an example of the prompt, `What can you do?`, output in PyCharm:
 
-```
-
+```py
 我可以帮助您处理各种编程任务，例如：
 
 - 编写和调试代码
-
 - 解释代码片段和概念
-
 - 提供代码示例和模板
-
 - 协助版本控制（例如，Git）
-
 - 帮助配置和设置开发环境
-
 - 提供最佳实践和优化技巧
 
 如果您有具体问题或需要帮助解决特定的代码片段，请随时提问！
-
-```py
+```
 
 Here is an example of the prompt, `What can you do?`, output in VS Code:
 
-```
-
+```py
 我可以帮助处理各种编程任务，包括：
 
 * 回答一般编程问题
-
 * 解释您活动编辑器中的代码如何工作
-
 * 审查您活动编辑器中的选定代码
-
 * 为选定的代码生成单元测试
-
 * 为选定的代码中的问题提出修复方案
-
 * 为您的工作区中的新文件或项目搭建代码框架
-
 * 创建一个新的 Jupyter Notebook
-
 * 找到与您的查询相关的代码
-
 * 提出测试失败的修复方案
-
 * 回答关于 VS Code 的问题
-
 * 生成工作区搜索的查询参数
-
-运行命令
-
+* 运行命令
 * 解释终端输出
-
 * 为终端任务提供逐步指导
 
 今天我能帮您做什么？
-
-```py
+```
 
 The PyCharm plugin and the VS Code extension may produce different outputs for the same prompt. This occurs because the GitHub Copilot application handles files in PyCharm and VS Code slightly differently, offers distinct features in each, and incorporates an element of randomness. Keep in mind that, like any GenAI output, suggestions may not always be accurate or complete, as we will observe later in this chapter.
 
 Next, we will explore how the chat window can enhance code completion tasks within our IDE, even when further exploration of a topic is needed (such as an explanation of the geometric mean).
 
-# Lab 3.1 – calculating geometric mean with chat completion
+## Lab 3.1 – calculating geometric mean with chat completion
 
 In *Lab 3.1*, we will explore the geometric mean through the chat interaction mode. The geometric mean is a way of averaging numbers that are multiplicative in nature, such as financial portfolio growth rates, population growth rates, or drug concentrations that vary exponentially over time. Unlike the arithmetic mean, which calculates the sum of a sequence of numbers divided by its length, the geometric mean is the *n*-th root of the product of the numbers:
 
@@ -1593,92 +1542,78 @@ Similarly, the geometric mean of 5, 20, and 10 is also 10, because of the follow
 
 In this lab, we will use the chat window along with code completion. First, we will obtain an explanation of the geometric mean using the chat window. Next, we will utilize Copilot to complete an implementation based on a function signature, including the name, parameters, type hints, and return values. Finally, we will print the function’s output by defining sample call parameters.
 
-## Lab 3.1 guided walk-through
+### Lab 3.1 guided walk-through
 
-Open *Lab 3.1* in the book’s repository at *ch3/labs/lab31.py* and ensure that you have a stable internet connection, and that GitHub Copilot is ready.
+Open *Lab 3.1* in the book’s repository at `ch3/labs/lab31.py` and ensure that you have a stable internet connection, and that GitHub Copilot is ready.
 
 The starter code consists of three parts:
 
-```
-
-# 第一部分：打开聊天窗口并要求解释几何平均数。
-
-# 第二部分：实现两个浮点数的几何平均数函数。
-
-# 第三部分：调用
-
 ```py
+# 第一部分：打开聊天窗口并要求解释几何平均数。
+# 第二部分：实现两个浮点数的几何平均数函数。
+# 第三部分：调用
+```
 
 `Part 1` is for practice only, `Part 2` requires specifying the function signature for code completion, and `Part 3` involves adding sample parameters and printing their response.
 
 For `Part 1`, delete the comment, open the Copilot chat window and enter the following prompt:
 
-```
-
-解释几何平均数。
-
 ```py
+解释几何平均数。
+```
 
 This prompt will provide an explanation of the geometric mean. Note that the explanation may be truncated due to the `max_tokens` limit of Copilot, which we have no control over, or contain raw mathematical formatting, such as LaTeX code instead of compiled equations. Despite this, it should still provide enough information for us to understand the topic.
 
 For `Part 2`, delete the comment and type the function signature to calculate the geometric mean of two floating-point numbers:
 
-```
-
-def get_geometric_mean_of_two_numbers(
-
-a: float,
-
-b: float, ) -> float:
-
 ```py
+def get_geometric_mean_of_two_numbers(
+    a: float,
+    b: float,
+) -> float:
+```
 
 This function signature, with its name, parameters, type hints, and return type, is considered a complete prompt to Copilot that should yield a desirable implementation.
 
 In `Part 3`, delete the comment and add a sample call that tests the implementation. Enter the following prompt:
 
-```
-
-num1: float = 5.0 num2: float = 20.0
+```py
+num1: float = 5.0
+num2: float = 20.0
 
 print
-
-```py
+```
 
 The `print` statement acts as the cue for Copilot, which will likely suggest a call to the `get_geometric_mean` function using `num1` and `num2` as arguments.
 
 If you followed all the steps correctly, your code should look like this:
 
-```
-
+```py
 def get_geometric_mean_of_two_numbers(
+    a: float,
+    b: float,
+) -> float:
+    return pow(a * b, 1 / 2)
 
-a: float,
-
-b: float, ) -> float: return pow(a * b, 1 / 2)
-
-num1: float = 5.0 num2: float = 20.0
+num1: float = 5.0
+num2: float = 20.0
 
 print(get_geometric_mean_of_two_numbers(num1, num2))
-
-```py
+```
 
 *Lab 3.1* is now ready to run and will print the geometric mean of 5 and 20, which is as follows:
 
+```py
+10.0
 ```
 
-10.0
-
-```py
-
-## Lab 3.1 analysis
+### Lab 3.1 analysis
 
 In this lab, we used Copilot chat to learn about the geometric mean. We also leveraged code completion based on either a function signature as a starter code or a print call as a cue.
 
 For your reference, here is the Copilot chat response to the prompt, `Explain the geometric mean`. We generated it using the VS Code chat window with the *GPT-4o* model. The response includes raw LaTeX code and is truncated before the full output:
 
-```
-
+```py
 >> 几何平均数是一种中心趋势度量，特别适用于那些数值需要相乘或具有指数性质的数字集合。它定义为 n 个数的乘积的 n 次方根。公式
 
 对于一组（n）正数（x_1, x_2, ..., x_n），几何平均数（G）由以下公式给出：
@@ -1694,8 +1629,9 @@ For your reference, here is the Copilot chat response to the prompt, `Explain th
 将数字相乘：（2 × 8 × 4 = 64）
 
 由于有 3 个数字，取立方根：（√[3]{64} =）
+```
 
-```py
+
 
 Choosing the underlying models to power the chat is available in the bottom-right corner of the chat window.
 
@@ -1711,10 +1647,10 @@ Next, we will further explore GitHub Copilot’s code completion capabilities us
 
 Keyboard shortcuts are vital for enhancing a programmer’s efficiency, especially when working with Copilot, which provides a wide range of options to accept or reject suggestions partially or fully. This lab will focus on implementing the geometric mean using code completion, incorporating keyboard shortcuts to do the following:
 
-*   Reject a suggestion
-*   Regenerate a rejected suggestion
-*   Accept a full suggestion or parts of it
-*   Switch between different code options.
+* Reject a suggestion
+* Regenerate a rejected suggestion
+* Accept a full suggestion or parts of it
+* Switch between different code options.
 
 In this lab, we will implement the geometric mean for a sequence of floating-point numbers using a function signature and an instructive prompt to validate the input arguments. We will explore various implementation suggestions, selectively accepting or rejecting parts of them.
 
@@ -1724,128 +1660,132 @@ This lab includes standard keyboard shortcuts for working with Copilot. If any o
 
 ## Lab 3.2 guided walk-through
 
-Open *Lab 3.2* in the book repository at *ch3/labs/lab32.py* and ensure that you have a stable internet connection, and that GitHub Copilot is ready.
+Open *Lab 3.2* in the book repository at `ch3/labs/lab32.py` and ensure that you have a stable internet connection, and that GitHub Copilot is ready.
 
 There is no starter code for this lab. Our task is to begin by typing an instructive function signature to calculate the geometric mean of a sequence of floating-point numbers.
 
 Add the following code to the file. If you type it rather than copy and paste it, Copilot may offer early completion suggestions. Ignore these until you complete the prompt:
 
 ```
-
 def get_geometric_mean(*nums):
+```
 
-```py
 
-At this point, you should already see completion suggestions by Copilot. Use the following instructions for both PyCharm and VS Code to explore these suggestions:
+
+此时，你应该已经能看到 Copilot 提供的补全建议。请按照以下说明，在 PyCharm 和 VS Code 中探索这些建议：
 
 ![Figure 3.13: Copilot code completion example in VS Code](img/supercharged-coding-with-genai-B31534_03_13.png)
 
 Figure 3.13: Copilot code completion example in VS Code
 
-To experiment with Copilot’s keyboard shortcuts, follow these steps. If any of the keyboard shortcuts are different or missing in your interface, make sure to find the alternate shortcuts:
+要试验 Copilot 的键盘快捷键，请按照以下步骤操作。如果你的界面中某些快捷键不同或缺失，请务必找到替代快捷键：
 
-1.  Accept the entire code completion by pressing *Tab*.
-2.  Then, undo it by *Ctrl* + *Z* / *cmd* + *Z*.
-3.  In PyCharm, accept a single line from the suggestion by pressing *Ctrl* + *Alt* + the right arrow (*cmd* + *control* + right if you are a Mac user).
-4.  In VS Code, there is no default keyboard shortcut for this. Instead, hover over the suggested text, click on the ellipsis (**...**), and select **Accept Line**.
-5.  Then, undo it by pressing *Ctrl* + *Z* / *cmd* + *Z*.
-6.  Accept a single word from the suggestion by pressing *Ctrl* + the right arrow (*cmd* + the right arrow if you are a Mac user).
-7.  Then, undo it by pressing *Ctrl* + *Z* / *cmd* + *Z*.
-8.  Hide the suggestion by pressing *Esc*.
-9.  Retrigger the Copilot suggestion by pressing *Alt* + *\* (*option* + *\* if you are a Mac user).
-10.  Toggle to the next suggestion by pressing *Alt* + *]* (*option* + *]* if you are a Mac user). Go back to previous suggestions by pressing *Alt* + ** (*option* + *[* if you are a Mac user).
-11.  In PyCharm, access the code completion pane by right-clicking on Copilot’s suggestions and selecting **Copilot: Open Completion**.
-12.  In VS Code, access it by pressing *Ctrl* + *Enter*.
+1. 按`Tab`接受整个代码补全。
+2. 然后按`Ctrl` + `Z` / `cmd` + `Z`撤销。
+3. 在 PyCharm 中，按`Ctrl` + `Alt` + 右箭头（Mac 用户为`cmd` + `control` + 右箭头）接受建议中的单行。
+4. 在 VS Code 中，没有默认的快捷键。请将鼠标悬停在建议文本上，点击省略号（`...`），然后选择 **Accept Line**。
+5. 然后按`Ctrl` + `Z` / `cmd` + `Z`撤销。
+6. 按`Ctrl` + 右箭头（Mac 用户为`cmd` + 右箭头）接受建议中的单个单词。
+7. 然后按`Ctrl` + `Z` / `cmd` + `Z`撤销。
+8. 按`Esc`隐藏建议。
+9. 按`Alt` + `\`（Mac 用户为`option` + `\`）重新触发 Copilot 建议。
+10. 按`Alt` + `]`（Mac 用户为`option` + `]`）切换到下一个建议。按`Alt` + `[`（Mac 用户为`option` + `[`）返回上一个建议。
+11. 在 PyCharm 中，右键点击 Copilot 建议并选择 **Copilot: Open Completion** 访问代码补全面板。
+12. 在 VS Code 中，按`Ctrl` + `Enter`访问该面板。
 
-Next, we encourage you to modify the prompt by adjusting the function name, arguments, type hints, or return type. Keep practicing with the keyboard shortcuts and observe how the completions evolve with each change.
+接下来，我们鼓励你通过调整函数名、参数、类型提示或返回类型来修改提示词。持续练习这些快捷键，并观察补全结果如何随每次修改而变化。
 
-## Lab 3.2 analysis
+## Lab 3.2 分析
 
-In this lab, we practiced keyboard shortcuts in PyCharm and VS Code to streamline pairing with Copilot, making it easier to accept, reject, or switch between completion suggestions smoothly.
+在本实验中，我们练习了 PyCharm 和 VS Code 中的键盘快捷键，以简化与 Copilot 的协作，使接受、拒绝或切换补全建议变得更加顺畅。
 
-For your reference, a sample completion for the `get_geometric_mean` implementation in PyCharm is shown in *Figure 3.14*.
+供你参考，PyCharm 中`get_geometric_mean`实现的示例补全结果如*Figure 3.14*所示。
 
-![Figure 3.14: Copilot inline menu in PyCharmFigure 3.14: Copilot inline menu in PyCharmWhen right-clicking on the completion and selecting **Copilot: Open Completion**, the completion pane displays various suggestions provided by Copilot.![Figure 3.15: Copilot code completion pane in PyCharm](img/supercharged-coding-with-genai-B31534_03_15.jpg)
+![Figure 3.14: Copilot inline menu in PyCharm](img/supercharged-coding-with-genai-B31534_03_14.jpg)
+
+Figure 3.14: Copilot inline menu in PyCharm
+
+右键点击补全并选择 **Copilot: Open Completion** 后，补全面板会显示 Copilot 提供的各种建议。
+
+![Figure 3.15: Copilot code completion pane in PyCharm](img/supercharged-coding-with-genai-B31534_03_15.jpg)
 
 Figure 3.15: Copilot code completion pane in PyCharm
 
-We can then choose to accept any of these suggested solutions.
+然后我们可以选择接受其中任何一个建议的解决方案。
 
-Similarly, VS Code will also display a variety of different completion suggestions.
+同样，VS Code 也会显示各种不同的补全建议。
 
 ![Figure 3.16: VS Code Copilot code completion pane](img/supercharged-coding-with-genai-B31534_03_16.jpg)
 
 Figure 3.16: VS Code Copilot code completion pane
 
-Here too, we can then choose to accept any of these suggested solutions.
+在这里，我们同样可以选择接受其中任何一个建议的解决方案。
 
-**Important Note**
+**重要提示**
 
-In later chapters, we will explore best practices for prompt precision and prompt engineering techniques. These will help us better structure a function’s content by covering aspects like input validation, formatting with type hints, and handling side effects such as monitoring and logging.
+在后续章节中，我们将探讨提示词精确性和提示工程技巧的最佳实践。这些将帮助我们更好地构建函数内容，涵盖输入验证、使用类型提示进行格式化，以及处理监控和日志记录等副作用。
 
-Next, we will explore Copilot’s code analysis options, demonstrating how they complement code completion when working with existing code.
+接下来，我们将探索 Copilot 的代码分析选项，展示它们如何与现有代码的补全功能相辅相成。
 
-# Analyzing code with Copilot
+# 使用 Copilot 分析代码
 
-The recently introduced code analysis features in both PyCharm and VS Code complement GitHub Copilot’s code completion capabilities. It can be accessed via the Copilot menu or the inline chat window using commands such as `/fix` `/explain` and `/test`
+PyCharm 和 VS Code 中最近引入的代码分析功能，补充了 GitHub Copilot 的代码补全能力。可以通过 Copilot 菜单或内联聊天窗口使用`/fix`、`/explain`和`/test`等命令来访问这些功能。
 
-To use these features, right-click on your code, select **Copilot**, and you will see the available options. This menu is accessible in both PyCharm and VS Code.
+要使用这些功能，请右键点击你的代码，选择 **Copilot**，即可看到可用选项。此菜单在 PyCharm 和 VS Code 中均可访问。
 
-Here is how the menu appears in PyCharm:
+以下是 PyCharm 中的菜单显示方式：
 
 ![Figure 3.17: Copilot code analysis in PyCharm](img/supercharged-coding-with-genai-B31534_03_17.jpg)
 
 Figure 3.17: Copilot code analysis in PyCharm
 
-Here is how the menu appears in VS Code:
+以下是 VS Code 中的菜单显示方式：
 
 ![Figure 3.18: Copilot code analysis in VS Code](img/supercharged-coding-with-genai-B31534_03_18.jpg)
 
 Figure 3.18: Copilot code analysis in VS Code
 
-For quicker access, you can use Copilot inline chat commands. In VS Code, press *Ctrl* + *I* (*cmd* + *I* for Mac).
+为了更快访问，你可以使用 Copilot 内联聊天命令。在 VS Code 中，按`Ctrl` + `I`（Mac 为`cmd` + `I`）。
 
 ![Figure 3.19: Copilot editor inline chat in VS Code](img/supercharged-coding-with-genai-B31534_03_19.jpg)
 
 Figure 3.19: Copilot editor inline chat in VS Code
 
-In PyCharm, press *Ctrl* + *Shift* + *I* (*cmd* + *shift* + *I* for older Mac versions of PyCharm).
+在 PyCharm 中，按`Ctrl` + `Shift` + `I`（旧版 Mac PyCharm 为`cmd` + `shift` + `I`）。
 
 ![Figure 3.20: Copilot inline chat in PyCharm](img/supercharged-coding-with-genai-B31534_03_20.jpg)
 
 Figure 3.20: Copilot inline chat in PyCharm
 
-In the inline chat window, type your code analysis command, such as `/fix` or `/explain`.
+在内联聊天窗口中，输入你的代码分析命令，例如`/fix`或`/explain`。
 
-## Analyzing code with Copilot editor window in VS Code
+## 在 VS Code 中使用 Copilot 编辑器窗口分析代码
 
-GitHub Copilot has recently introduced a dedicated editor window to enhance editing tasks and streamline working across multiple files simultaneously. To access the window, open the chat window and select **Edit**, as shown in *Figure 3.21*:
+GitHub Copilot 最近引入了一个专用的编辑器窗口，以增强编辑任务并简化跨多个文件的同时工作。要访问该窗口，请打开聊天窗口并选择 **Edit**，如*Figure 3.21*所示：
 
 ![Figure 3.21: Accessing Copilot’s edits window](img/supercharged-coding-with-genai-B31534_03_21.png)
 
 Figure 3.21: Accessing Copilot’s edits window
 
-In this editor window, you can add files you want to work on or target specific sections using the annotation `#selection`, as shown in *Figure 3.22*:
+在此编辑器窗口中，你可以添加要处理的文件，或使用`#selection`注释定位特定部分，如*Figure 3.22*所示：
 
 ![Figure 3.22: Working with #selection in Copilot edits window](img/supercharged-coding-with-genai-B31534_03_22.jpg)
 
 Figure 3.22: Working with #selection in Copilot edits window
 
-The edits window supports the slash commands such as `/fix`, `/explain`, and `/test`, as well as tailored instructions to modify your code. For instance, to add input validation for `float` inputs to the following function:
+编辑窗口支持`/fix`、`/explain`和`/test`等斜杠命令，以及用于修改代码的定制指令。例如，要为以下函数添加`float`输入的输入验证：
 
 ```
-
 def get_geometric_mean_for_three_numbers(a, b, c):
-
-```py
-
-We can type the prompt:
-
 ```
 
-#selection add input validation for float inputs.
+我们可以输入提示词：
 
-```py
+```
+#selection add input validation for float inputs.
+```
+
+
 
 Copilot will generate suggestions to include input validation for float types, as shown in *Figure 3.23*:
 
@@ -1867,25 +1807,28 @@ The lab is available in two formats: a Jupyter Notebook or a Python script. If y
 
 ## Lab 3.3 guided walk-through
 
-Open *Lab 3.3* from the book repository: If you are using VS Code, go to *ch3/labs/lab33.ipynb*, and if you are using PyCharm, go to *ch3/labs/lab33.py*. Make sure you have a stable internet connection, and that GitHub Copilot is ready.
+Open *Lab 3.3* from the book repository: If you are using VS Code, go to `ch3/labs/lab33.ipynb`, and if you are using PyCharm, go to `ch3/labs/lab33.py`. Make sure you have a stable internet connection, and that GitHub Copilot is ready.
 
 Our starter code includes two functions that we will apply code analysis to. The first function, `get_geometric_mean_for_three_numbers`, incorrectly implements the geometric mean for three floating-point numbers, as it takes the square root of their product instead of the cube root.
 
 The second function, `get_geometric_mean`, calculates the geometric mean for a sequence of numbers of any length. It first validates that there is at least one item in the sequence. Then, it computes the product of all the numbers using a `reduce` operation. It also checks that the root results in a real number, which occurs if either the product is positive, or the required root is odd. Finally, after validation, it returns the *n*-th root of the product for a sequence of length *n*:
 
 ```
+from functools import reduce
+def get_geometric_mean_for_three_numbers(a, b, c):
+    return (a*b*c)**(1/2)
 
-from functools import reduce def get_geometric_mean_for_three_numbers(a, b, c): return (a*b*c)**(1/2) def get_geometric_mean(*nums: float) -> float: """
-
-计算一系列数字的几何平均值
-
-"""
-
-    if not len(nums): raise ValueError("Cannot calculate the geometric mean of an empty sequence")
-
-    product = reduce(lambda a, b: a * b, nums) if product < 0 and len(nums) % 2 == 0: raise ValueError("Cannot calculate the geometric mean") return pow(product, 1 / len(nums))
-
-```py
+def get_geometric_mean(*nums: float) -> float:
+    """
+    计算一系列数字的几何平均值
+    """
+    if not len(nums):
+        raise ValueError("Cannot calculate the geometric mean of an empty sequence")
+    product = reduce(lambda a, b: a * b, nums)
+    if product < 0 and len(nums) % 2 == 0:
+        raise ValueError("Cannot calculate the geometric mean")
+    return pow(product, 1 / len(nums))
+```
 
 The calculation in `get_geometric_mean_for_three_numbers` is incorrect, as it takes the square root of the product of the numbers instead of the cube root.
 
@@ -1894,10 +1837,8 @@ To fix this code, choose the fix option or type `/fix` in the inline chat.
 Copilot should suggest replacing the incorrect square root with the cube root:
 
 ```
-
 return (a*b*c)**(1/3)
-
-```py
+```
 
 For your reference, here is a sample output in VS Code with the proposed fix (note that this fix could be implemented in your code using the **Accept** button):
 
@@ -1936,18 +1877,16 @@ In this lab, we used the code analysis mode to efficiently review existing code.
 For reference, here is the code explanation we obtained in VS Code, covering the four steps of the function:
 
 ```
-
 提供的代码定义了一个名为 get_geometric_mean 的函数，该函数用于计算一系列数字的几何平均值。该函数接受可变数量的浮点数参数 (*nums) 并返回一个浮点数结果。函数首先使用 if not len(nums) 检查数字序列是否为空。如果序列为空，则抛出一个包含消息 "Cannot calculate the geometric mean of an empty sequence" 的 ValueError。这确保了函数不会对无效输入进行操作。接下来，函数使用 reduce 函数和 lambda 函数（lambda a, b: a * b）结合计算序列中所有数字的乘积。reduce 函数将 lambda 函数累积应用于序列的项，从而将所有数字相乘。在计算乘积后，函数检查乘积是否为负数以及序列中的元素数量是否为偶数（if product < 0 and len(nums) % 2 == 0）。如果这两个条件都成立，则抛出一个包含消息 "Cannot calculate the geometric mean" 的 ValueError。这个检查是必要的，因为包含偶数个负值的数字集的几何平均值在实数系统中是未定义的。最后，函数通过取乘积的 n 次方根来返回几何平均值，其中 n 是序列中的元素数量（pow(product, 1 / len(nums))）。pow 函数用于计算 n 次方根，相当于将乘积提升到元素数量的倒数次幂。总的来说，该函数旨在处理各种边缘情况并确保对有效输入正确计算几何平均值。
-
-```py
+```
 
 Overall, Copilot explains all four steps of the function well and addresses its input. However, the interpretation of the real geometric mean output is missing from Copilot’s explanation, as shown in the highlighted part of the output:
 
 ```
-
 在计算乘积后，函数检查乘积是否为负数以及序列中的元素数量是否为偶数...
+```
 
-```py
+
 
 Rather than being a limitation of the tool, this suggests that our implementation could be improved. We will explore this further in *Chapter 4*.
 
@@ -2023,27 +1962,24 @@ If you need help creating an OpenAI account, refer to the *Appendix* for detaile
 Yet, the web is filled with screenshots, videos, and examples of highly undesirable outputs from certain prompts. Not long ago, the author encountered a **pull request** (**PR**) containing a file named `new.env` that exposed seven secret keys. A post-mortem meeting dedicated to that issue revealed that the data scientist who committed the file had used the following prompt:
 
 ```
-
 如何从 PyCharm 终端提交我的文件到 GitHub？
-
-```py
+```
 
 The output included the following instruction:
 
 ```
-
 git add .
-
-```py
-
-The data scientist, who typically utilized PyCharm’s **Git tool window** and was used to choosing the files to commit manually, failed to notice that the file named `new.env` with the secret keys had been included in the commit. This incident highlights that following GenAI-generated instructions can sometimes lead to risky outcomes.
-
-This example does not imply that we should distrust all GenAI output or validate every detail. The fault did not occur because of the model’s hindsight about exposing secret keys through a `.env` file. Instead, it stemmed from a poorly crafted prompt combined with the model’s bias toward suggesting CLI commands such as `git add .`, which frequently appear in online manuals.
-
-We argue that crafting a better prompt, such as the following, would lead to a more desirable model output:
-
 ```
 
+
+
+数据科学家通常使用 PyCharm 的 **Git 工具窗口**，并习惯于手动选择要提交的文件，但未能注意到包含密钥的 `new.env` 文件已被纳入提交。这一事件凸显了遵循 GenAI 生成的指令有时可能导致风险后果。
+
+这个例子并不意味着我们应该不信任所有 GenAI 输出或验证每个细节。问题并非源于模型对通过 `.env` 文件暴露密钥的事后反思，而是源于一个构造不佳的提示词，加上模型倾向于推荐诸如 `git add .` 之类的 CLI 命令，而这些命令在在线手册中频繁出现。
+
+我们认为，构造一个更好的提示词，例如以下内容，将引导模型产生更理想的输出：
+
+```
 CONTEXT: 你将获得包含在 {{{ STEPS }}} 中的 PyCharm GUI 步骤，以执行包含在 {{{ PROCESS }}} 中的过程。TASK: 将步骤转换为 CLI 命令。PROCESS: {{{ 提交并推送文件到远程 git 分支 }}}
 
 STEPS: {{{
@@ -2063,72 +1999,68 @@ STEPS: {{{
 }}}
 
 CLI COMMANDS:
-
-```py
-
-This prompt, which follows the best practices for crafting effective prompts, is structured, provides surrounding context for the problem, focuses on a single task, is specific, and is short enough. In this chapter, we will explore how to create such prompts and understand why following these practices leads to better GenAI outputs.
-
-## The three pillars of good outputs
-
-To achieve good results from GenAI applications, we will focus on the three pillars: model mastery, evaluation metrics, and crafting precise prompts.
-
-**Model mastery** refers to an LLM’s ability to handle a specific task described in a prompt. For instance, GPT models are extensively trained in Python code and problems such as those found on *LeetCode*, a platform for coding interview preparation. However, when the task deviates from mainstream topics, such as integrating Python **threading** to parallelize code execution across cores and virtual cores, there is significantly less training material available online, leading to outputs that may not match the quality of those for well-covered topics. Keep in mind that for such topics, LLM outputs may be suboptimal. However, we can enhance model mastery using techniques such as fine-tuning to achieve more desirable outputs. This will be covered in greater detail later in the book.
-
-**Evaluation metrics** refer to the manual and automatic methods we use to assess the quality of GenAI outputs. Effective prompting always involves evaluating the GenAI output, as it is not guaranteed that good results will be achieved on the first attempt. Manual evaluations involve tasks we can personally verify, such as the following:
-
-*   Reading code in a language we recognize, such as Python
-*   Asking for CLI commands we can identify as incorrect
-*   Evaluating visual outputs such as plots to see whether they align with our expectations
-*   Verifying straightforward outputs, such as ensuring a requested CSS color matches light pink
-
-Automatic evaluations rely on computational checks, such as:
-
-*   Compiling suggested code to ensure it runs without errors.
-*   Running unit tests to validate functional correctness.
-*   Using frameworks such as *OpenAI Evals* to systematically assess outputs.
-
-These evaluations help detect faulty outputs and guide iterative improvements toward better suggestions.
-
-OpenAI Evals in brief
-
-*Evals* is a system designed to assess the performance of LLM applications by using a collection of prompts and expected outputs. These can include prompts and outputs provided by the system itself or custom examples that we create. Accessible via both Python package installers and a CLI, it compares the application’s outputs against the expected results and assigns a performance score to the full set. In later chapters, we will delve into strategies for improving evaluation metrics and explore how to effectively leverage the OpenAI Evals system for evaluating GenAI outputs.
-
-**Precise prompts** refer to how closely the instructions given to the model align with the actual task we want it to perform. When prompts are ambiguous, the model is likely to fill in gaps with assumptions based on its training data, which may not always align with the task at hand.
-
-For example, the prompt `How can I commit my files to GitHub from the PyCharm terminal?` is less precise than a prompt providing specific steps performed in the PyCharm GUI and a request to convert these steps to CLI commands.
-
-Next, we will explore best practices for designing prompts for coding tasks and learn how to refine these prompts into precise inputs that produce high-quality outputs.
-
-# Best practices for crafting prompts for coding tasks
-
-When working with GenAI applications for coding-related tasks, the best practices for crafting precise prompts can be summarized by the five S’s:
-
-*   **Structured** prompts with a clear separation between the instructions and provided data
-*   **Surrounding** information that provides context for the problem, such as the code language for the provided code and whether it compiles
-*   **Single-task** focus to ensure each prompt addresses only one objective
-*   **Specific** instructions detailing how the coding task should be performed, rather than using generic requests
-*   **Short** and minimal prompts that avoid fluff, redundant, or overly verbose instructions
-
-Let us dive into each of these practices.
-
-## Structured
-
-Just as well-written, functional Python code separates logic from data, a good prompt should also distinguish instructions from provided data. When including elements such as steps, code snippets, or code drafts, ensure they are separated from the main instructions and aliased appropriately for clarity and reusability.
-
-Replace unstructured prompts that mix supporting data with instructions, such as the following:
-
 ```
 
+这个提示词遵循了构造有效提示词的最佳实践，结构清晰，提供了问题的上下文，聚焦于单一任务，具体且足够简短。在本章中，我们将探讨如何创建此类提示词，并理解为什么遵循这些实践能带来更好的 GenAI 输出。
+
+## 优质输出的三大支柱
+
+要从 GenAI 应用中获得良好结果，我们将聚焦于三大支柱：模型精通、评估指标和精确提示词。
+
+**模型精通**指的是 LLM 处理提示词中特定任务的能力。例如，GPT 模型在 Python 代码和诸如 *LeetCode*（一个用于编程面试准备的平台）上的问题方面接受了广泛训练。然而，当任务偏离主流主题时，例如集成 Python **线程**以在核心和虚拟核心之间并行化代码执行，在线可用的训练材料显著减少，导致输出质量可能无法与覆盖良好的主题相匹配。请记住，对于此类主题，LLM 输出可能不尽如人意。然而，我们可以使用微调等技术来增强模型精通，以获得更理想的输出。这将在本书后续部分更详细地介绍。
+
+**评估指标**指的是我们用来评估 GenAI 输出质量的手动和自动方法。有效的提示词编写总是涉及评估 GenAI 输出，因为无法保证首次尝试就能获得良好结果。手动评估涉及我们可以亲自验证的任务，例如：
+
+*   阅读我们熟悉的语言（如 Python）编写的代码
+*   要求提供我们能识别为错误的 CLI 命令
+*   评估可视化输出（如图表）以判断其是否符合我们的预期
+*   验证直接输出，例如确保请求的 CSS 颜色与浅粉色匹配
+
+自动评估依赖于计算检查，例如：
+
+*   编译建议的代码以确保其无错误运行
+*   运行单元测试以验证功能正确性
+*   使用诸如 *OpenAI Evals* 之类的框架系统评估输出
+
+这些评估有助于检测有缺陷的输出，并引导迭代改进以获得更好的建议。
+
+### OpenAI Evals 简介
+
+*Evals* 是一个通过使用一组提示词和预期输出来评估 LLM 应用性能的系统。这些可以包括系统自身提供的提示词和输出，或我们创建的自定义示例。它可通过 Python 包安装器和 CLI 访问，将应用的输出与预期结果进行比较，并为整个集合分配性能分数。在后续章节中，我们将深入探讨改进评估指标的策略，并探索如何有效利用 OpenAI Evals 系统来评估 GenAI 输出。
+
+**精确提示词**指的是提供给模型的指令与实际要求其执行的任务之间的契合程度。当提示词含糊不清时，模型很可能会基于其训练数据用假设填补空白，而这些假设可能并不总是与手头任务一致。
+
+例如，提示词 `How can I commit my files to GitHub from the PyCharm terminal?` 就不如提供在 PyCharm GUI 中执行的具体步骤并要求将这些步骤转换为 CLI 命令的提示词精确。
+
+接下来，我们将探讨为编码任务设计提示词的最佳实践，并学习如何将这些提示词精炼为能产生高质量输出的精确输入。
+
+# 为编码任务构造提示词的最佳实践
+
+在使用 GenAI 应用处理编码相关任务时，构造精确提示词的最佳实践可以概括为五个 S：
+
+*   **结构化**（Structured）提示词，在指令和提供的数据之间有清晰分离
+*   **上下文**（Surrounding）信息，为问题提供背景，例如所提供代码的编程语言及其是否可编译
+*   **单一任务**（Single-task）聚焦，确保每个提示词只针对一个目标
+*   **具体**（Specific）指令，详细说明编码任务应如何执行，而非使用泛化请求
+*   **简短**（Short）且精简的提示词，避免冗余、重复或过于冗长的指令
+
+让我们深入探讨每一项实践。
+
+## 结构化
+
+正如编写良好的功能性 Python 代码将逻辑与数据分离一样，一个好的提示词也应区分指令和提供的数据。当包含步骤、代码片段或代码草稿等元素时，确保它们与主要指令分离，并适当命名以便清晰和可复用。
+
+替换将支持数据与指令混合的非结构化提示词，例如：
+
+```
 转换 COBOL 代码
 
 IDENTIFICATION DIVISION. PROGRAM-ID. ... 转换为 Python。
-
-```py
-
-Use a structured approach that separates the instructions from the data:
-
 ```
 
+使用将指令与数据分离的结构化方法：
+
+```
 CONTEXT: 你将获得包含在 {{{ COBOL CODE }}} 中的 COBOL 代码。TASK: 你的任务是将其转换为 Python，以下是一些指导原则：
 
 ... COBOL CODE: {{{
@@ -2136,283 +2068,251 @@ CONTEXT: 你将获得包含在 {{{ COBOL CODE }}} 中的 COBOL 代码。TASK: �
 }}}
 
 Python 代码：
+```
 
-```py
+这个结构化提示词可以轻松复用于其他 COBOL 片段。
 
-This structured prompt is simple to reuse with other COBOL snippets.
+## 上下文信息
 
-## Surrounding information
-
-When specifying the surrounding context, include information about the data relevant to the problem. Here are three examples of three different prompt pieces that could be used for different tasks:
+在指定上下文时，包含与问题相关的数据信息。以下是三个可用于不同任务的提示词片段示例：
 
 *   `You are provided with Python code / a function / a function signature.`
 *   `You are provided with a Python function that contains a bug.`
 *   `You are provided with GUI steps.`
 
-These instructions are general and avoid specific details, making them reusable:
+这些指令具有通用性，避免具体细节，使其可复用：
 
-*   The first and second examples do not specify any function
-*   The third example does not describe specific GUI steps
+*   第一个和第二个示例未指定任何函数
+*   第三个示例未描述具体的 GUI 步骤
 
-As a result, these prompt pieces are reusable across various tasks.
+因此，这些提示词片段可跨各种任务复用。
 
-## Single task per prompt
+## 每个提示词单一任务
 
-Always aim for a single task in your prompts. This approach not only improves your ability to evaluate the model’s output by focusing on a single task but also increases the likelihood that the model has encountered similar tasks during its training, enhancing its mastery of the topic.
+始终力求在提示词中实现单一任务。这种方法不仅通过聚焦单一任务来提高你评估模型输出的能力，还增加了模型在训练期间遇到类似任务的可能性，从而增强其对该主题的精通程度。
 
-For example, in refactoring tasks, refrain from combining multiple objectives, as follows:
+例如，在重构任务中，避免组合多个目标，如下所示：
 
 ```
-
 解释以下函数并修复编译错误。
-
-```py
-
-While LLMs are well trained on both individual tasks, combining them into a single prompt may be less common, reducing the model’s mastery of the topic. Instead, focus on either explaining the function or fixing its compilation bugs.
-
-## Specific instructions
-
-As software developers, it is tempting to use keywords such as *optimize*, *improve*, *refactor*, or *scale*. However, these are broad and ambiguous, often leaving room for interpretation by the model.
-
-To achieve better results, use specific instructions, such as the following:
-
-*   `Use list comprehensions instead of for loops.`
-*   `Use np.array to vectorize for loop computations.`
-*   `Convert hard-coded integers to global constants.`
-*   `Cache function results using lru_cache.`
-
-Specific instructions eliminate ambiguity, ensuring the model understands exactly what changes or actions are expected, and increase the likelihood of producing the desired outcome.
-
-## Short prompts
-
-Focus on including only relevant information, leaving fluff out, and avoiding ambiguity in your language. Note that this does not mean that you should avoid valuable and relevant information. With the GPT-o1 model supporting over 65,000 tokens (about 164 pages), it can handle longer prompts if its content is minimal and relevant.
-
-For example, avoid phrases such as the following:
-
 ```
 
+
+
+虽然 LLM 在单项任务上训练有素，但将多个任务合并到单个提示中可能并不常见，这会降低模型对该主题的掌握程度。因此，应专注于解释函数或修复其编译错误，而不是同时进行。
+
+## 具体指令
+
+作为软件开发人员，我们很容易使用诸如 *优化*、*改进*、*重构* 或 *扩展* 等关键词。然而，这些词过于宽泛和模糊，常常给模型留下解释空间。
+
+为了获得更好的结果，应使用具体指令，例如：
+
+*   `使用列表推导式代替 for 循环。`
+*   `使用 np.array 向量化 for 循环计算。`
+*   `将硬编码的整数转换为全局常量。`
+*   `使用 lru_cache 缓存函数结果。`
+
+具体指令消除了歧义，确保模型准确理解预期的更改或操作，并提高产生预期结果的可能性。
+
+## 简短提示
+
+专注于仅包含相关信息，剔除冗余内容，并避免语言歧义。请注意，这并不意味着应避免有价值的相关信息。GPT-o1 模型支持超过 65,000 个 token（约 164 页），只要内容精简且相关，它可以处理更长的提示。
+
+例如，应避免使用如下表述：
+
+```
 我认为以下函数存在错误 [...]
-
-```py
-
-Prefer instructions such as the following:
-
 ```
 
+应优先使用如下指令：
+
+```
 在 [...] 中找到编译错误
-
-```py
-
-Additionally, avoid vague phrases such as the following:
-
 ```
 
+此外，避免使用如下模糊表述：
+
+```
 这个 for 循环看起来可以被转换为一个列表推导式。
-
-```py
-
-Prefer instead the following instruction:
-
 ```
 
+应优先使用如下指令：
+
+```
 将 for 循环转换为列表推导式。
-
-```py
-
-Keeping your prompts minimal and relevant and avoiding fluff and ambiguity allows the model to focus on the specific instructions at hand.
-
-Next, we will see how to adapt these best practices to crafting prompts for ChatGPT.
-
-# Crafting prompts for ChatGPT
-
-When crafting prompts for ChatGPT, we can apply the structured approach suggested earlier:
-
 ```
 
+保持提示简洁、相关，避免冗余和歧义，能让模型专注于手头的具体指令。
+
+接下来，我们将了解如何将这些最佳实践应用于为 ChatGPT 设计提示。
+
+# 为 ChatGPT 设计提示
+
+在为 ChatGPT 设计提示时，我们可以采用之前建议的结构化方法：
+
+```
 CONTEXT: ... TASK: ... SUPPORTING_DATA: {{{
-
 }}}
-
 COMPLETION:
-
-```py
-
-Replace `SUPPORTING_DATA` with terms such as `CODE`, `STEPS`, `OLD_CODE`, or any other appropriate label for the provided data. Replace `COMPLETION` with terms such as `SOLUTION`, `CLI COMMANDS`, `NEW_CODE`, or another label that matches the desired model output.
-
-When working with the *GPT-4o* model with the integrated *canvas editor*, apply the following structure:
-
 ```
 
+将 `SUPPORTING_DATA` 替换为 `CODE`、`STEPS`、`OLD_CODE` 或任何其他适合所提供数据的标签。将 `COMPLETION` 替换为 `SOLUTION`、`CLI COMMANDS`、`NEW_CODE` 或与期望模型输出相匹配的其他标签。
+
+在使用集成了 *canvas 编辑器* 的 *GPT-4o* 模型时，应用以下结构：
+
+```
 CONTEXT: ... TASK: ... SUPPORTING_DATA: {{{ }}}
-
-```py
-
-To access it, start a new GPT-4o chat and type the following to launch the canvas editor:
-
 ```
 
+要访问它，请启动一个新的 GPT-4o 聊天，并输入以下内容以启动 canvas 编辑器：
+
+```
 打开 Python 编辑器
+```
 
-```py
-
-Then, add your supporting code to the Python editor as you would in any IDE, as shown in *Figure 4.1*:
+然后，像在任何 IDE 中一样，将你的支持代码添加到 Python 编辑器中，如图 4.1 所示：
 
 ![Figure 4.1: GPT-4o with canvas editor for Python](img/supercharged-coding-with-genai-B31534_04_01.png)
 
-Figure 4.1: GPT-4o with canvas editor for Python
+图 4.1：GPT-4o 带 Python canvas 编辑器
 
-ChatGPT will edit your code based on your request and provide additional output in the chat window, as shown in *Figure 4.2*:
+ChatGPT 将根据你的请求编辑代码，并在聊天窗口中提供额外输出，如图 4.2 所示：
 
 ![Figure 4.2: Sample edited code from canvas editor](img/supercharged-coding-with-genai-B31534_04_02.png)
 
-Figure 4.2: Sample edited code from canvas editor
+图 4.2：canvas 编辑器编辑后的示例代码
 
-Later in this chapter, we will use the canvas editor in ChatGPT to fix errors in a function.
+在本章后面，我们将使用 ChatGPT 中的 canvas 编辑器来修复函数中的错误。
 
-In the upcoming lab, we will follow these practices to refine a ChatGPT prompt for converting PyCharm GUI steps into Git CLI commands. We will also evaluate how these improvements improve the model output.
+在接下来的实验中，我们将遵循这些实践来优化一个 ChatGPT 提示，将 PyCharm GUI 步骤转换为 Git CLI 命令。我们还将评估这些改进如何提升模型输出质量。
 
-## Lab 4.1 – converting PyCharm GUI steps to CLI
+## 实验 4.1 – 将 PyCharm GUI 步骤转换为 CLI
 
-When transitioning from GUI steps to working directly with the CLI for Git operations, we can use ChatGPT to construct the steps required for committing and pushing staged files to a remote repository. A critical part of this process involves manually reviewing the staged files to ensure that only the desired ones are committed to our remote branch.
+在从 GUI 步骤过渡到直接使用 Git 操作的 CLI 时，我们可以使用 ChatGPT 来构建提交并将暂存文件推送到远程仓库所需的步骤。此过程的关键部分涉及手动审查暂存文件，以确保只有所需文件被提交到远程分支。
 
-By applying the best practices for prompt precision, we will refine the following initial prompt into a prompt that produces a more reliable output:
+通过应用提示精确性的最佳实践，我们将优化以下初始提示，使其产生更可靠的输出：
 
 ```
-
 我如何在 PyCharm 终端将文件提交到 GitHub？
+```
 
-```py
-
-For reference, using this initial prompt alone may result in a response such as the one shown in the following figure when entering it into the GitHub Copilot chat window:
+作为参考，仅使用此初始提示在 GitHub Copilot 聊天窗口中输入时，可能会产生如下图所示的响应：
 
 ![Figure 4.3: Copilot chat suggestion](img/supercharged-coding-with-genai-B31534_04_03.png)
 
-Figure 4.3: Copilot chat suggestion
+图 4.3：Copilot 聊天建议
 
-![](img/supercharged-coding-with-genai-1.png) **Quick tip**: Need to see a high-resolution version of this image? Open this book in the next-gen Packt Reader or view it in the PDF/ePub copy.
+![](img/supercharged-coding-with-genai-1.png) **快速提示**：需要查看此图像的高分辨率版本？在下一代 Packt Reader 中打开本书，或在 PDF/ePub 副本中查看。
 
-![](img/supercharged-coding-with-genai-2.png) **The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR go to packtpub.com/unlock, then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
+![](img/supercharged-coding-with-genai-2.png) **下一代 Packt Reader** 随本书购买免费提供。扫描二维码或访问 packtpub.com/unlock，然后使用搜索栏按名称查找本书。请仔细核对显示的版本，确保获得正确的版本。
 
 ![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
-In our guided walk-through, we will apply the following best practices to craft a more effective prompt:
+在我们的引导式演练中，我们将应用以下最佳实践来设计更有效的提示：
 
-*   **Structured format**: Separate the logic of the task from the actual steps to be converted and the desired GUI process
-*   **Surrounding context**: Provide the context of the data and structure
-*   **Single-task focus**: Narrow the task to converting GUI steps into CLI commands
-*   **Specific instructions**: Clearly indicate all steps previously executed from the GUI, avoiding a generic request
-*   **Short prompt**: Eliminate redundant details such as `PyCharm terminal`
+*   **结构化格式**：将任务的逻辑与要转换的实际步骤及期望的 GUI 过程分开
+*   **周围上下文**：提供数据和结构的上下文
+*   **单一任务聚焦**：将任务缩小为将 GUI 步骤转换为 CLI 命令
+*   **具体指令**：明确指示所有先前从 GUI 执行的步骤，避免泛泛请求
+*   **简短提示**：消除冗余细节，如 `PyCharm 终端`
 
-We will then feed this refined prompt to ChatGPT and observe how applying these best practices enhances the trustworthiness and reliability of the model’s output.
+然后，我们将此优化后的提示输入 ChatGPT，并观察应用这些最佳实践如何增强模型输出的可信度和可靠性。
 
-### Lab 4.1 guided walk-through
+### 实验 4.1 引导式演练
 
-Navigate to [`chatgpt.com/`](https://chatgpt.com/) and start a new chat with the *GPT-o1-mini* model. This model has high proficiency in **science, technology, engineering, and mathematics** (**STEM**) tasks, particularly coding and mathematics. As of November 2024, it achieves the highest performance among available GPT models on the *Codeforces* coding exam.
+导航至 [`chatgpt.com/`](https://chatgpt.com/) 并使用 *GPT-o1-mini* 模型开始新的聊天。该模型在 **科学、技术、工程和数学**（**STEM**）任务中具有很高的熟练度，尤其是在编码和数学方面。截至 2024 年 11 月，它在 *Codeforces* 编码考试中达到了可用 GPT 模型中的最高性能。
 
 ![Figure 4.4: ChatGPT model menu](img/supercharged-coding-with-genai-B31534_04_04.png)
 
-Figure 4.4: ChatGPT model menu
+图 4.4：ChatGPT 模型菜单
 
-Our starter information consists of the following:
+我们的起始信息包括以下内容：
 
-*   **Scenario**: A data scientist aims to work with the terminal instead of the PyCharm GUI to push changes into a desired branch
-*   **Initial prompt**:
+*   **场景**：数据科学家希望使用终端而非 PyCharm GUI 将更改推送到目标分支
+*   **初始提示**：
 
     ```
-
     我如何在 PyCharm 终端将文件提交到 GitHub？
-
     终端？
+    ```
 
-    ```py
+我们现在将按照以下四个准则，逐一处理编码相关提示的五个 S 最佳实践：
 
-We will now address each of the five S’s best practices for coding-related prompts following these four guidelines:
+*   构建提示结构
+*   添加周围上下文
+*   聚焦特定任务
+*   包含具体指令
 
-*   Structure the prompt
-*   Add surrounding context
-*   Focus on a specific task
-*   Include specific instructions
+在整个步骤中，我们将遵循第五条最佳实践——保持提示简短，确保提示精简且不包含不必要的细节和冗余内容。
 
-Throughout the steps, we will follow the fifth best practice of keeping prompts short, ensuring they remain minimal and free of unnecessary details and fluff.
+**步骤 1 – 构建提示结构**
 
-**Step 1 – structure the prompt**
-
-A well-structured prompt separates the instructions from the data, ensuring clarity and allowing for simple adjustments. In this case, the instructions outline the task, while the data contains the specific steps required to push the files to the remote branch. For ChatGPT, one strategy is to alias the data by enclosing it within delimiters such as `{{{ DATA }}}` for easy reference:
+结构良好的提示将指令与数据分开，确保清晰并便于简单调整。在此案例中，指令概述了任务，而数据包含将文件推送到远程分支所需的具体步骤。对于 ChatGPT，一种策略是通过将数据括在诸如 `{{{ DATA }}}` 之类的分隔符中来为数据设置别名，以便于引用：
 
 ```
-
 指令中包含对数据的引用，用 {{{ DATA }}} 包围
-
 ... DATA: {{{
-
 ... }}}
-
 解决方案：
-
-```py
-
-Important note
-
-We recommend using `{{{ DATA }}}` as an alias because the `{{{ }}}` delimiter is rare in both code and other types of data. However, choosing alternative separators is also acceptable if they do not commonly appear in your code. For example, enclosers such as `""" """` are used in Python for multi-line strings and could cause confusion for the model if used as delimiters.
-
-**Step 2 – add surrounding context**
-
-A precise prompt should include information about the surrounding context of the problem and the provided data. When converting GUI commands into terminal commands, a clear and relevant surrounding context might look like this:
-
 ```
 
+
+
+# Important note
+
+我们建议使用`{{{ DATA }}}`作为别名，因为`{{{ }}}`分隔符在代码和其他类型的数据中很少出现。然而，如果替代分隔符在代码中不常见，选择它们也是可以接受的。例如，在 Python 中，`""" """`这样的包围符用于多行字符串，如果用作分隔符可能会让模型感到困惑。
+
+## Step 2 – 添加周围上下文
+
+精确的提示词应包含问题及所提供数据的周围上下文信息。在将 GUI 命令转换为终端命令时，清晰且相关的周围上下文可能如下所示：
+
+```
 CONTEXT: 你将获得 PyCharm GUI 步骤，用 {{{ STEPS }}} 包围，以执行用 {{{ PROCESS }}} 包围的过程。
-
-```py
-
-By avoiding references to specific processes, such as committing and pushing files to a remote Git branch, this context remains flexible and can be reused for similar tasks in the future.
-
-Add this context at the beginning of your ChatGPT prompt to establish the context of the task.
-
-**Step 3 – single task**
-
-Our single task in this lab is to translate GUI steps into CLI commands. A clear phrasing of this task could be as follows:
-
 ```
 
+通过避免提及特定过程（例如提交并推送文件到远程 Git 分支），此上下文保持灵活性，并可在未来类似任务中复用。
+
+将此上下文添加到 ChatGPT 提示词的开头，以建立任务背景。
+
+## Step 3 – 单一任务
+
+本实验室的单一任务是将 GUI 步骤转换为 CLI 命令。清晰表述此任务的方式如下：
+
+```
 TASK: 将步骤转换为 CLI 命令。
-
-```py
-
-This prompt piece specifies that the GUI step needs to be converted into corresponding CLI commands.
-
-Add this prompt piece directly below the surrounding context information. Then, complete the structured prompt with the following line at the end:
-
 ```
 
+此提示片段指定了 GUI 步骤需要转换为相应的 CLI 命令。
+
+将此提示片段直接添加到周围上下文信息下方。然后，在末尾添加以下行来完成结构化提示词：
+
+```
 CLI COMMANDS:
+```
 
-```py
+这向模型表明输出应为要执行的 CLI 命令列表。
 
-This signals to the model that the output should be the list of CLI commands to execute.
+## Step 4 – 具体指令
 
-**Step 4 – specific instructions**
-
-In this lab, we aim to provide detailed and accurate instructions reflecting what is typically done when pushing changed files to a remote branch. In PyCharm, the first step of reviewing changed files can be performed by navigating to the Git tool window icon in the left menu:
+在本实验室中，我们旨在提供详细且准确的指令，反映将更改的文件推送到远程分支时的典型操作。在 PyCharm 中，审查已更改文件的第一步可以通过导航到左侧菜单中的 Git 工具窗口图标来执行：
 
 ![Figure 4.5: Git tool window](img/supercharged-coding-with-genai-B31534_04_05.png)
 
-Figure 4.5: Git tool window
+图 4.5：Git 工具窗口
 
-It is good practice to manually review your staged files in the working directory, ensuring that files such as `new.env`, which should be ignored by Git, are not included in the commit.
+良好的实践是手动审查工作目录中的暂存文件，确保诸如`new.env`等应被 Git 忽略的文件不包含在提交中。
 
-After adding a commit message and clicking on **Commit and Push**, PyCharm pops up the push window, indicating that the selected files are about to be pushed to the remote branch.
+添加提交信息并点击 **Commit and Push** 后，PyCharm 会弹出推送窗口，指示所选文件即将被推送到远程分支。
 
 ![Figure 4.6: Pushing a commit to a remote branch from PyCharm](img/supercharged-coding-with-genai-B31534_04_06.png)
 
-Figure 4.6: Pushing a commit to a remote branch from PyCharm
+图 4.6：从 PyCharm 将提交推送到远程分支
 
-In this figure, we can see that a single file, the solution to *Lab 4.1*, is being pushed to a new remote branch called `ch4-labs`.
+在此图中，我们可以看到单个文件（即 *Lab 4.1* 的解决方案）正被推送到名为`ch4-labs`的新远程分支。
 
-Describing these steps may look like this:
+描述这些步骤可能如下所示：
 
 ```
-
 STEPS: {{{
 
 1. 审查已更改的文件
@@ -2428,15 +2328,13 @@ STEPS: {{{
 6. 将更改推送到远程分支
 
 }}}
-
-```py
-
-Include these steps in the prompt, placing them directly beneath the `TASK` line.
-
-If you have followed all the steps correctly, your final prompt should look like this:
-
 ```
 
+将这些步骤包含在提示词中，直接放置在`TASK`行下方。
+
+如果你已正确遵循所有步骤，最终提示词应如下所示：
+
+```
 CONTEXT: 你将获得 PyCharm GUI 步骤，用 {{{ STEPS }}} 包围，以执行用 {{{ PROCESS }}} 包围的过程。TASK: 将步骤转换为 CLI 命令。PROCESS: {{{ 提交并推送文件到远程 Git 分支 }}}
 
 STEPS: {{{
@@ -2456,14 +2354,15 @@ STEPS: {{{
 }}}
 
 CLI COMMANDS:
+```
 
-```py
+
 
 Your prompt is now ready to use in ChatGPT. Execute it and refer to the lab analysis for a sample output generated by the model.
 
 ### Lab 4.1 analysis
 
-In this lab, we crafted a precise prompt by applying the five S’s best practices. When we ran the prompt in ChatGPT using the *GPT-o1-mini* model, the output provided a set of CLI commands for committing and pushing the desired files to a remote branch. The generated commands were as follows:
+In this lab, we crafted a precise prompt by applying the five S’s best practices. When we ran the prompt in ChatGPT using the `GPT-o1-mini` model, the output provided a set of CLI commands for committing and pushing the desired files to a remote branch. The generated commands were as follows:
 
 ![Figure 4.7: ChatGPT’s response to the Lab 4.1 prompt](img/supercharged-coding-with-genai-B31534_04_07.png)
 
@@ -2515,29 +2414,29 @@ In the guided walk-through, we will identify the errors in the provided code, so
 
 Before we can analyze the output of the model, here are the errors in the user-provided functions:
 
-*   **Compilation errors**:
-    *   **Typo in import statement**: `import Random` should be corrected to `import random`.
-    *   **Type error**: The `question` variable cannot concatenate integers `a` and `b` with strings directly. This needs to be resolved by converting integers to strings.
-    *   **Missing colon**: The `if` statement is missing a `:` character at the end, leading to `SyntaxError`.
-    *   **Invalid assignment**: The `answer = a*b` statement attempts to assign a value within the `if` condition. Modern Python compilers will raise `SyntaxError` as this is an invalid syntax.
-    *   **Invalid print statement**: The string `Well done!` is not enclosed with quotes and therefore is an invalid syntax.
-*   **Logical errors**:
-    *   The `a` and `b` variables are generated once before the loop and remain constant through all 10 iterations. This is not desirable.
-    *   The output from the user is a string, while the comparison is made against integers. As a result, `answer` of type `str` can never be equal to `a * b`, which is of type `int`.
-*   **Reproducibility issue**:
-    *   The code with random numbers is not reproducible across runs due to the absence of a `random seed` set. Without this, the output will vary unpredictably between executions.
+* **Compilation errors**:
+  * **Typo in import statement**: `import Random` should be corrected to `import random`.
+  * **Type error**: The `question` variable cannot concatenate integers `a` and `b` with strings directly. This needs to be resolved by converting integers to strings.
+  * **Missing colon**: The `if` statement is missing a `:` character at the end, leading to `SyntaxError`.
+  * **Invalid assignment**: The `answer = a*b` statement attempts to assign a value within the `if` condition. Modern Python compilers will raise `SyntaxError` as this is an invalid syntax.
+  * **Invalid print statement**: The string `Well done!` is not enclosed with quotes and therefore is an invalid syntax.
+* **Logical errors**:
+  * The `a` and `b` variables are generated once before the loop and remain constant through all 10 iterations. This is not desirable.
+  * The output from the user is a string, while the comparison is made against integers. As a result, `answer` of type `str` can never be equal to `a * b`, which is of type `int`.
+* **Reproducibility issue**:
+  * The code with random numbers is not reproducible across runs due to the absence of a `random seed` set. Without this, the output will vary unpredictably between executions.
 
 Considering the output published on the OpenAI website, here is a summary of identified and fixed code errors and issues:
 
 | **Error type** | **Problem** | **Error** | **Found** | **Fixed** |
 | --- | --- | --- | --- | --- |
-| Compilation | Invalid case | import `R`andom | Yes | Yes |
-| Compilation | Concatenate `int` and `str` | a + " x " + b | Yes | Yes |
-| Compilation | Missing colon in `if` statement | if statement... | **No** | Yes |
-| Compilation | Assignment in `if`statement | if answer `=` a * b | Yes | Yes |
-| Compilation | Missing quotes for `str` | print(Well done!) | Yes | Yes |
+| Compilation | Invalid case | `import Random` | Yes | Yes |
+| Compilation | Concatenate `int` and `str` | `a + " x " + b` | Yes | Yes |
+| Compilation | Missing colon in `if` statement | `if` statement... | **No** | Yes |
+| Compilation | Assignment in `if` statement | `if answer = a * b` | Yes | Yes |
+| Compilation | Missing quotes for `str` | `print(Well done!)` | Yes | Yes |
 | Logic | Random numbers generated once | `a, b` outside the `for` loop | **No** | **No** |
-| Logic | `str` compared to `int` | answer = a * b | Yes | Yes |
+| Logic | `str` compared to `int` | `answer = a * b` | Yes | Yes |
 | Reproduce | No seed set | Missing `random.seed(...)`, or equivalent initialization | **No** | **No** |
 
 Table 4.1: OpenAI API’s performance in detecting and fixing errors
@@ -2547,12 +2446,18 @@ The proposed solution also introduced a new issue related to casting the input t
 The following is the full model response, as published on the OpenAI website:
 
 ```
-
 提供的代码中存在几个错误：
 
-1. 导入语句不正确。Python 区分大小写，所以 "Random" 应该是 "random"。2. 变量 `a` 和 `b` 在循环外部定义，因此它们在每次迭代中都不会改变。如果你想生成不同的问题，它们应该位于循环内部。3. 在问题字符串中，`a` 和 `b` 是整数，所以你需要使用 `str()` 函数将它们转换为字符串以进行连接。4. 在 if 语句中，你使用单个等号 `=`，这是一个赋值运算符。你应该使用双等号 `==` 进行比较。5. 打印语句 "Well done!" 没有被引号包围。在 Python 中，字符串必须被引号包围。6. 用户输入是一个字符串，所以在将其与 `a` 和 `b` 的乘积进行比较之前，你需要使用 `int()` 函数将其转换为整数。以下是修正后的代码：
+1. 导入语句不正确。Python 区分大小写，所以 "Random" 应该是 "random"。
+2. 变量 `a` 和 `b` 在循环外部定义，因此它们在每次迭代中都不会改变。如果你想生成不同的问题，它们应该位于循环内部。
+3. 在问题字符串中，`a` 和 `b` 是整数，所以你需要使用 `str()` 函数将它们转换为字符串以进行连接。
+4. 在 `if` 语句中，你使用单个等号 `=`，这是一个赋值运算符。你应该使用双等号 `==` 进行比较。
+5. 打印语句 "Well done!" 没有被引号包围。在 Python 中，字符串必须被引号包围。
+6. 用户输入是一个字符串，所以在将其与 `a` 和 `b` 的乘积进行比较之前，你需要使用 `int()` 函数将其转换为整数。
 
-```pypython
+以下是修正后的代码：
+
+```python
 import random
 for i in range(10):
     a = random.randint(1,12)
@@ -2564,48 +2469,42 @@ for i in range(10):
     else:
         print("No.")
 ```
-
-```py
-
-Next, we will analyze the prompt through the lens of the five S’s, evaluate the quality of the output based on the errors identified, fixed, and introduced, and propose improvements to achieve a better outcome.
-
-### Lab 4.2 analysis
-
-The prompt introduced in this example mostly aligns with the five S’s guidelines:
-
-*   **Good structure**: The instructions are clearly separated from the code, making the prompt reusable and adaptable for other tasks.
-*   **Sufficient surrounding context**: The prompt provides context by mentioning Python code as the supporting data.
-*   **No single task**: The prompt combines two related tasks, identifying and fixing errors in the code. While these tasks are interconnected, focusing solely on fixing the errors could improve the model’s response and responsibility.
-*   **Specific**: The task specifies that the model should identify and fix the errors in the code. However, the instructions could be improved by explicitly stating the types of errors to address, such as compilation, logical scoping, reproducibility, or error handling.
-*   **Short**: The prompt is concise and avoids unnecessary or irrelevant details.
-
-Overall, following most of the guidelines resulted in a decent output. Since we have strong evaluation capabilities and are aware of all the errors the model should address, we can continue iterating to resolve all remaining issues in the code.
-
-Alternatively, we could better align the best practices with the following prompt:
-
 ```
 
+
+
+接下来，我们将从五个 S 的角度分析该提示词，基于识别、修复和引入的错误来评估输出质量，并提出改进方案以获得更优结果。
+
+### Lab 4.2 分析
+
+本示例中给出的提示词基本符合五个 S 的指导原则：
+
+*   **结构良好**：指令与代码清晰分离，使提示词可复用且易于适配其他任务。
+*   **上下文充分**：提示词通过提及 Python 代码作为支撑数据来提供上下文。
+*   **任务单一性不足**：该提示词将识别和修复代码错误这两个相关任务合并在一起。虽然这两个任务相互关联，但若仅专注于修复错误，可能会提升模型的响应质量与责任感。
+*   **具体性**：任务明确要求模型识别并修复代码中的错误。然而，指令可通过明确说明需处理的错误类型（如编译、逻辑作用域、可复现性或错误处理）来进一步优化。
+*   **简洁性**：提示词简明扼要，避免了不必要或不相关的细节。
+
+总体而言，遵循大部分指导原则产生了不错的输出。由于我们具备较强的评估能力，且清楚模型应处理的所有错误，因此可以继续迭代以解决代码中所有剩余问题。
+
+或者，我们可以通过以下提示词更好地对齐最佳实践：
+
+```
 CONTEXT: 你将获得 Python 编辑器中的 Python 代码，其中包含用
-
-{{{ CODE_EXPLANATION }}} 可能包含错误，用 {{{ ERRORS }}} 包围。TASK: 修复代码中的错误。CODE_EXPLANATION: {{{
-
+{{{ CODE_EXPLANATION }}} 可能包含错误，用 {{{ ERRORS }}} 包围。
+TASK: 修复代码中的错误。
+CODE_EXPLANATION: {{{
 运行 10 次随机的乘法测验，并对每个测验向用户提供反馈
-
 }}}
-
 ERRORS: {{{
-
 1. 编译
-
 2. 随机数生成的可重复性
-
 3. 变量赋值的逻辑作用域
-
 4. 输入类型转换的错误处理
-
 }}}
+```
 
-```py
+
 
 Using this prompt with *GPT-4o with canvas* resulted in an output that addressed all the required fixes.
 
@@ -2615,7 +2514,7 @@ Figure 4.11: Better output
 
 All compilation, logic, reproducibility, and error handling are addressed in the fixes.
 
-#### Even better prompts
+## Even better prompts
 
 In the next chapters, we will explore advanced prompt engineering techniques such as **iterative prompting** for creating a feedback loop with LLMs and **chain-of-thought prompting** for guiding model reasoning. These techniques will enable us to refine prompts that yield decent results for manual use and scale them effectively for broader applications.
 
@@ -2667,7 +2566,7 @@ Subscribe at [`packt.link/TRO5B`](https://packt.link/TRO5B) or scan the QR code 
 
 # Best Practices for Prompting with OpenAI API and GitHub Copilot
 
-In the concluding chapter of *Part 1*, we will explore how to apply best practices for crafting prompts tailored to OpenAI API and GitHub Copilot. These practices are encapsulated in the **five S’s**: **structuring** the prompt, providing **surrounding**context, focusing on a **single** task, including **specific** instructions, and keeping prompts **short** and fluff-free. While the core principles remain consistent, their application varies slightly across different GenAI tools.
+In the concluding chapter of *Part 1*, we will explore how to apply best practices for crafting prompts tailored to OpenAI API and GitHub Copilot. These practices are encapsulated in the **five S’s**: **structuring** the prompt, providing **surrounding** context, focusing on a **single** task, including **specific** instructions, and keeping prompts **short** and fluff-free. While the core principles remain consistent, their application varies slightly across different GenAI tools.
 
 We will delve into working with Python objects such as functions, classes, and methods for coding-related tasks. We will leverage the built-in `inspect` package to extract key details about objects, such as their source code, docstrings, and filenames. We will also learn how to integrate this information into the system and user prompts offered by OpenAI API, combining context, task focus, and concise, structured instructions.
 
@@ -2688,7 +2587,7 @@ In this chapter, we will cover the following topics:
 To get the most out of this chapter, ensure you have the following:
 
 *   GitHub Copilot account
-*   I**ntegrated development environment** (**IDE**) – either VS Code or PyCharm
+*   **Integrated development environment** (**IDE**) – either VS Code or PyCharm
 *   OpenAI account with access to OpenAI API
 *   Access to the book’s repository, which is available at [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
 *   Virtual environment set up in VS Code or PyCharm
@@ -2715,67 +2614,67 @@ For example, we can use `inspect.getsource(obj)` to retrieve the source code for
 
 ```
 
-def multiplication_quiz() -> None: """
 
-此函数生成一个包含 1 到 12 之间十种不同随机乘法问题的乘法测验。
 
-The user is prompted to answer each question. If the user answers correctly, the function prints "Well done!".
+# 乘法测验函数
 
-If the user answers incorrectly, the function prints "No.".
+```python
+def multiplication_quiz() -> None:
+    """
+    此函数生成一个包含 1 到 12 之间十种不同随机乘法问题的乘法测验。
 
-""" a = random.randint(1, 12)
+    The user is prompted to answer each question. If the user answers correctly, the function prints "Well done!".
 
+    If the user answers incorrectly, the function prints "No.".
+    """
+    a = random.randint(1, 12)
     b = random.randint(1, 12)
-
     score = 0
 
     for _ in range(10):
-
-        question = "What is " + a + " x " + b + "? " answer = input(question) if answer == a * b: print("Well done!")
-
+        question = "What is " + a + " x " + b + "? "
+        answer = input(question)
+        if answer == a * b:
+            print("Well done!")
             score += 1
+        else:
+            print("No.")
+    print(f"Your score is {score} out of 10.")
+```
 
-        else: print("No.") print(f"Your score is {score} out of 10.")
+![img/supercharged-coding-with-genai-3.png](img/supercharged-coding-with-genai-3.png)
 
-```py
+**Quick tip**: Enhance your coding experience with the **AI Code Explainer** and **Quick Copy** features. Open this book in the next-gen Packt Reader. Click the **Copy** button (**1**) to quickly copy code into your coding environment, or click the **Explain** button (**2**) to get the AI assistant to explain a block of code to you.
 
-![](img/supercharged-coding-with-genai-3.png)**Quick tip**: Enhance your coding experience with the **AI Code Explainer** and **Quick Copy** features. Open this book in the next-gen Packt Reader. Click the **Copy** button
+![A white background with a black text AI-generated content may be incorrect.](img/supercharged-coding-with-genai-image_%282%29.png)
 
-(**1**) to quickly copy code into your coding environment, or click the **Explain** button
+![img/supercharged-coding-with-genai-4.png](img/supercharged-coding-with-genai-4.png)
 
-(**2**) to get the AI assistant to explain a block of code to you.
+**The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR visit `packtpub.com/unlock`, then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
 
-![A white background with a black text  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-image_%282%29.png)
-
-**![](img/supercharged-coding-with-genai-4.png)** **The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR visit packtpub.com/unlock, then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
-
-![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+![A qr code on a white background AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
 The code for the function can be extracted using the `getsource` function:
 
-```
-
+```python
 inspect.getsource(multiplication_quiz)
-
-```py
-
-The returned value will be a string containing the function’s code as text, as shown here:
-
 ```
 
-'def multiplication_quiz() -> None:\n    """\n    This function generates a multiplication quiz of ten different random multiplication questions between 1 and 12\. ... the rest of the code is omitted for brevity ...'
+The returned value will be a string containing the function's code as text, as shown here:
 
-```py
+```python
+'def multiplication_quiz() -> None:\n    """\n    This function generates a multiplication quiz of ten different random multiplication questions between 1 and 12\. ... the rest of the code is omitted for brevity ...'
+```
 
 This format is easily interpreted by GenAI applications and **large language models** (**LLMs**), and we will use it to include Python objects and code blocks in our prompts, enclosed within `{{{ }}}`.
 
-Next, we will explore how these objects are integrated into OpenAI prompts using the five S’s best practices for crafting precise and effective prompts.
+Next, we will explore how these objects are integrated into OpenAI prompts using the five S's best practices for crafting precise and effective prompts.
 
 # Crafting precise prompts for OpenAI API
 
 Applying best practices for building a precise prompt with OpenAI API enables us to automate and scale the prompting process while ensuring quality outputs from the underlying LLMs.
 
-We will revisit the five S’s best practices, beginning with structuring OpenAI API prompts. We will craft system prompts that incorporate the surrounding context and focus on a single task, enabling the development of reproducible and adaptable templates. Additionally, we will explore how incorporating specific and short instructions helps transform diverse inputs into concise user prompts.
+We will revisit the five S's best practices, beginning with structuring OpenAI API prompts. We will craft system prompts that incorporate the surrounding context and focus on a single task, enabling the development of reproducible and adaptable templates. Additionally, we will explore how incorporating specific and short instructions helps transform diverse inputs into concise user prompts.
 
 ## Structured prompts
 
@@ -2783,27 +2682,24 @@ To structure prompts for OpenAI API, we use **system prompts** and **user prompt
 
 In Python, this prompt structure usually includes a variable called `SURROUND` to provide the surrounding context and a variable called `SINGLE_TASK` to specify the task for the model. It may be structured as follows:
 
-```
+```python
+SURROUND = " Your surrounding context here "
+SINGLE_TASK = " Your task here "
 
-SURROUND = " Your surrounding context here " SINGLE_TASK = " Your task here "
+def get_user_prompt(*args, **kwargs) -> str:
+    return """
+    # your code here
+    COMPLETION:
+    """
 
-def get_user_prompt(*args, **kwargs) -> str: return """"
-
-# your code here
-
-COMPLETION:
-
-""" system_prompt = f"{SURROUND}  {SINGLE_TASK}" user_prompt = get_user_prompt(...)
+system_prompt = f"{SURROUND}  {SINGLE_TASK}"
+user_prompt = get_user_prompt(...)
 
 messages = [
-
-    {"role": "system", "content": "system_prompt"
-
-{"role": "user", "content": user_prompt},
-
+    {"role": "system", "content": "system_prompt"},
+    {"role": "user", "content": user_prompt},
 ]
-
-```py
+```
 
 In this structure, the `messages` parameter combines both `system_prompt` and `user_prompt` to form a precise prompt for OpenAI API. `system_prompt` integrates `SURROUND` and `SINGLE_TASK`, while the `get_user_prompt` function provides details such as steps, source code, and object information, concluding with a lead-in cue such as `COMPLETION` to align with `SINGLE_TASK`, as we will discuss in depth throughout this chapter.
 
@@ -2815,29 +2711,21 @@ In OpenAI API, system prompts are used to define the surrounding context and spe
 
 For instance, a system prompt might state that the model is provided with a code snippet and tasked with identifying the programming language:
 
-```
-
+```python
 SURROUND = "You will be provided with a code snippet enclosed with {{{ CODE }}}."
-
 SINGLE_TASK = "Your task is to identify the programming language of the provided code snippet."
-
 system_prompt = f"{SURROUND} {SINGLE_TASK}"
-
-```py
+```
 
 The `SURROUND` context specifies that the provided data is a code snippet in an unidentified language, while `SINGLE_TASK` clarifies that the expected output should identify the programming language of the code.
 
 In another scenario, the task might involve generating documentation for a Python function where the programming language (Python) and object type (function) are already known. In such cases, this information should be included in the surrounding context to help the model focus on generating the docstring rather than determining the language or object type:
 
-```
-
+```python
 SURROUND = "You will be provided with a Python function enclosed with {{{ FUNCTION }}}."
-
 SINGLE_TASK = "Your task is to generate a Google Style docstring for it."
-
 system_prompt = f"{SURROUND} {SINGLE_TASK}"
-
-```py
+```
 
 In this case, `SURROUND` provides context about the Python function, enabling the model to concentrate on the task of generating docstrings, as specified in `SINGLE_TASK`.
 
@@ -2847,37 +2735,27 @@ To create an effective user prompt for OpenAI API call, we typically define a `g
 
 For example, if the task is to identify the programming language from the source code, the function implementation might look like this:
 
+```python
+def get_user_prompt(code_source: str) -> str:
+    return f"""
+    CODE: {{{{{{ {code_source} }}}}}}
+    PROGRAMMING LANGUAGE:
+    """
 ```
 
-def get_user_prompt(code_source: str) -> str: return f"""
-
-CODE: {{{{{{ {code_source} }}}}}}
-
-PROGRAMMING LANGUAGE:
-
-"""
-
-```py
-
-In the preceding implementation, {{ in f-strings are used to represent a literal {. As a result, `{{{{{{` is required to represent `{{{`. Also, the source code is retrieved as a string, requiring no further conversion.
+In the preceding implementation, `{{` in f-strings are used to represent a literal `{`. As a result, `{{{{{{` is required to represent `{{{`. Also, the source code is retrieved as a string, requiring no further conversion.
 
 In a different scenario involving Python objects, such as extracting the docstring for a class method, the source code can be directly obtained from the object. The implementation of `get_user_prompt` in this case might look like this:
 
+```python
+def get_user_prompt(func: callable) -> str:
+    return f"""
+    FUNCTION: {{{{{{ {inspect.getsource(func)} }}}}}}
+    DOCSTRING:
+    """
 ```
 
-def get_user_prompt(func: callable) -> str: return f"""
 
-FUNCTION: {{{{{{ {inspect.getsource(func)} }}}}}}
-
-    DOCSTRING:
-
-    """
-
-```py
-
-In this implementation, the `inspect.getsource` function is used to extract the source code from the function.
-
-Next, we will combine system prompts and user prompts to observe how they work together to produce high-quality outputs.
 
 # Lab 5.1 – Generating docstrings with OpenAI API
 
@@ -2885,125 +2763,103 @@ In this lab, we will utilize OpenAI API to generate a docstring for the `__call_
 
 ## Singleton design pattern
 
-As Python developers, we often use design patterns to define and control the behavior of Python objects, such as functions and classes. One such pattern is the **Singleton pattern**, which ensures that only one instance of a class is created and used throughout the program’s execution.
+As Python developers, we often use design patterns to define and control the behavior of Python objects, such as functions and classes. One such pattern is the **Singleton pattern**, which ensures that only one instance of a class is created and used throughout the program's execution.
 
 Regular classes create a new instance from scratch with each instantiation, using either provided arguments or default parameters. For example, consider the following program with an `Environment` class that defaults to the name `Production`:
 
-```
-
-class Environment: def __init__(self, name: str = "Production"): self.name = name
+```python
+class Environment:
+    def __init__(self, name: str = "Production"):
+        self.name = name
 
 env1 = Environment("Development")
-
-env2 = Environment() print("env1 name: ", env1.name) print("env2 name: ", env2.name)
-
-```py
+env2 = Environment()
+print("env1 name: ", env1.name)
+print("env2 name: ", env2.name)
+```
 
 In this case, `env1` and `env2` are two separate instances of the `Environment` class. For instance, the `name` attribute of `env1` is set to `Development`, while the name of `env2` is set to `Production` based on the provided default argument.
 
 The output of this program is as follows:
 
 ```
-
 env1 name:  Development
-
 env2 name:  Production
+```
 
-```py
-
-The Singleton design pattern ensures that only one instance of a class is created and maintained throughout the program’s runtime. It is typically implemented using a **metaclass**, which acts as a **class of classes**, defining how other classes are structured and behave.
+The Singleton design pattern ensures that only one instance of a class is created and maintained throughout the program's runtime. It is typically implemented using a **metaclass**, which acts as a **class of classes**, defining how other classes are structured and behave.
 
 A typical Singleton implementation maintains a **registry** dictionary of instantiated classes. For each class defined with `metaclass=Singleton`, whenever a new instance is requested, the Singleton checks its registry for an existing instance of that class. If an instance is found, it is returned; otherwise, a new instance is created and added to the registry. Here is an example of such an implementation:
 
+```python
+class Singleton(type):
+    _instances = {}
+    def __call__(cls, *args, **kwargs):
+        if cls not in cls._instances:
+            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
+        return cls._instances[cls]
 ```
 
-class Singleton(type):
-
-    _instances = {} def __call__(cls, *args, **kwargs): if cls not in cls._instances:
-
-            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs) return cls._instances[cls]
-
-```py
-
-In this implementation, the `__call__` method is invoked whenever a class of the `Singleton` type, referred to as `cls` (a common name for a class argument), attempts to instantiate a new instance. If an instance of the class already exists, it is stored in the `_instances` attribute with the class’s hash as the key, and the existing instance is returned. Otherwise, a new instance of `cls` is created as usual and added to the `_instances` registry for future use.
+In this implementation, the `__call__` method is invoked whenever a class of the `Singleton` type, referred to as `cls` (a common name for a class argument), attempts to instantiate a new instance. If an instance of the class already exists, it is stored in the `_instances` attribute with the class's hash as the key, and the existing instance is returned. Otherwise, a new instance of `cls` is created as usual and added to the `_instances` registry for future use.
 
 To use classes of the `Singleton` type, such as `Environment`, we specify that the metaclass for the class is `Singleton`, as shown here:
 
+```python
+class Environment(metaclass=Singleton):
+    def __init__(self, name: str = "Production"):
+        self.name = name
 ```
-
-class Environment(metaclass=Singleton): def __init__(self, name: str = "Production"): self.name = name
-
-```py
 
 Assigning the `Singleton` metaclass ensures that all instances of the class refer to the same object. When two instances are created, one with the `Development` name and the other without any parameters, both `Environment` instances will share the name `Development`:
 
-```
-
+```python
 env1 = Environment("Development")
-
-env2 = Environment() print("env1 name: ", env1.name)
-
+env2 = Environment()
+print("env1 name: ", env1.name)
 print("env2 name: ", env2.name)
-
-```py
+```
 
 In this case, `env1` and `env2` are the same instance and `env2.name` is also expected to be `Development`. The program output confirms this, as shown here:
 
 ```
-
 env1 name:  Development
-
 env2 name:  Development
-
-```py
+```
 
 Next, we will see how to leverage OpenAI API to generate a docstring for the Singleton `__call__` method.
 
 ## Generating a docstring
 
-A **docstring** is a special string literal in Python that provides a clear description of an object’s purpose, behavior, arguments, and return values, typically for functions or classes, and would be followed by the code implementation. For instance, here is a **Google-style docstring** for a function that calculates the *n*th Fibonacci number:
+A **docstring** is a special string literal in Python that provides a clear description of an object's purpose, behavior, arguments, and return values, typically for functions or classes, and would be followed by the code implementation. For instance, here is a **Google-style docstring** for a function that calculates the *n*th Fibonacci number:
 
+```python
+def fibonacci(n):
+    """
+    Calculate the n-th Fibonacci number.
+
+    The Fibonacci sequence is a series of numbers where each number is the sum
+    of the two preceding ones, starting from 0 and 1. This implementation uses
+    an iterative approach for better performance with large values of n.
+
+    Args:
+        n (int): The position in the Fibonacci sequence (0-indexed).
+
+    Returns:
+        int: The n-th Fibonacci number.
+
+    Raises:
+        ValueError: If n is a negative integer.
+
+    Examples:
+        >>> fibonacci(0)
+        0
+        >>> fibonacci(1)
+        1
+        >>> fibonacci(5)
+        5
+    """
+    ...
 ```
-
-def fibonacci(n): """
-
-Calculate the n-th Fibonacci number.
-
-The Fibonacci sequence is a series of numbers where each number is the sum
-
-of the two preceding ones, starting from 0 and 1\. This implementation uses
-
-an iterative approach for better performance with large values of n.
-
-Args:
-
-n (int): The position in the Fibonacci sequence (0-indexed).
-
-Returns:
-
-int: The n-th Fibonacci number.
-
-Raises:
-
-ValueError: If n is a negative integer.
-
-Examples:
-
->>> fibonacci(0)
-
-0
-
->>> fibonacci(1)
-
-1
-
->>> fibonacci(5)
-
-5
-
-""" ...
-
-```py
 
 We will explore how to effectively create and utilize high-quality docstrings for Python objects in greater detail in *Chapter 18*.
 
@@ -3015,80 +2871,77 @@ Open *Lab 5.1* in the book repository at `ch5/labs/lab51.py` and ensure that you
 
 The starter code includes the implementation of the `Singleton` metaclass, along with placeholders for the `SURROUND` and `SINGLE_TASK` strings, the `get_user_prompt` function, and the `messages` parameter for OpenAI API:
 
-```
+```python
+import inspect
+from openai import OpenAI
+from openai.types.chat import ChatCompletion
 
-import inspect from openai import OpenAI from openai.types.chat import ChatCompletion
-
-SURROUND = "" SINGLE_TASK = ""
+SURROUND = ""
+SINGLE_TASK = ""
 
 class Singleton(type):
+    _instances = {}
+    def __call__(cls, *args, **kwargs):
+        if cls not in cls._instances:
+            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
+        return cls._instances[cls]
 
-    _instances = {} def __call__(cls, *args, **kwargs): if cls not in cls._instances:
+def get_user_prompt(func: callable) -> str:
+    ...
 
-            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs) return cls._instances[cls] def get_user_prompt(func: callable) -> str:
-
-    ... if __name__ == "__main__":
-
+if __name__ == "__main__":
     client: OpenAI = OpenAI()
-
     completion: ChatCompletion = client.chat.completions.create(
-
         model="gpt-4o-mini",
-
         messages=[],
-
-    ) 打印("文档字符串:", completion.choices[0].message.content)
-
-```py
+    )
+    print("文档字符串:", completion.choices[0].message.content)
+```
 
 In the guided walk-through, we will complete the `SURROUND` and `SINGLE_TASK` strings, the `get_user_prompt` function, and the `messages` parameter.
 
 First, we will define the surrounding context and single task for the reusable system prompt. Update the `SURROUND` and `SINGLE_TASK` strings as follows:
 
+```python
+SURROUND = "您将获得一个包含在{{{ Function }}}中的 Python 函数。"
+SINGLE_TASK = "您的任务是为其生成 Google 风格的文档字符串。"
 ```
-
-SURROUND = "您将获得一个包含在{{{ Function }}}中的 Python 函数。" SINGLE_TASK = "您的任务是为其生成 Google 风格的文档字符串。"
-
-```py
 
 These strings inform the model that the provided source code is a Python function and specify that the generated docstring should follow Google-style conventions.
 
 Next, we will integrate specific and short instructions into the user prompt. Implement the `get_user_prompt` function to encapsulate the source code of a provided function, along with a lead-in cue to generate a Google-style docstring:
 
-```
-
-def get_user_prompt(func: callable) -> str: return f"""
-
+```python
+def get_user_prompt(func: callable) -> str:
+    return f"""
 FUNCTION: {{{{{{ {inspect.getsource(func)} }}}}}}
-
 GOOGLE STYLE DOCSTRING:
-
 """
-
-```py
+```
 
 Finally, complete the `messages` argument for OpenAI API call by including the system prompt with the `SURROUND` and `SINGLE_TASK` strings, along with the output of `get_user_prompt` encapsulating the `__call__` method of the `Singleton` class:
 
-```
-
+```python
 messages=[
-
     {"role": "system", "content": f"{SURROUND}  {SINGLE_TASK}"},
-
     {"role": "user", "content": get_user_prompt(Singleton.__call__)},
-
 ],
-
-```py
+```
 
 If you have completed all the steps correctly, your lab code should appear as follows:
 
+```python
+import inspect
+from openai import OpenAI
+from openai.types.chat import ChatCompletion
 ```
 
-import inspect from openai import OpenAI from openai.types.chat import ChatCompletion
 
-SURROUND = "您将提供包含在{{{ Function }}}中的 Python 函数。" SINGLE_TASK = "您的任务是为其生成 Google 风格的文档字符串。"
 
+`SURROUND = "您将提供包含在{{{ Function }}}中的 Python 函数。"`  
+`SINGLE_TASK = "您的任务是为其生成 Google 风格的文档字符串。"`
+
+```
 class Singleton(type):
 
     _instances = {} def __call__(cls, *args, **kwargs): if cls not in cls._instances:
@@ -3118,10 +2971,11 @@ if __name__ == "__main__":
         ],
 
     ) 打印("文档字符串:", completion.choices[0].message.content)
+```
 
 ```py
-
 Your lab is now ready to execute and generate a Google-style docstring. Stay tuned for the lab analysis, where we will review a sample output from the run.
+```
 
 ## Lab 5.1 analysis
 
@@ -3130,7 +2984,6 @@ In this lab, we demonstrated how applying the five S’s best practices for prec
 For reference, here is a sample output from the lab, which produced a Google-style docstring that clearly explains the method’s general purpose, its arguments, and its return value, ensuring that the same single instance of the class is returned for every instantiation:
 
 ```
-
 文档字符串: ```pypython
 def __call__(cls, *args, **kwargs):
     """Overrides the default behavior of instance creation to ensure that only one instance of
@@ -3140,10 +2993,11 @@ def __call__(cls, *args, **kwargs):
         cls: The class that is being instantiated. *args: Variable length argument list for the class constructor. **kwargs: Arbitrary keyword arguments for the class constructor. Returns:
         The single instance of the class. """
 ```
+```
 
 ```py
-
 This docstring accurately describes the `_instances` attribute of the `Singleton` metaclass, which stores the single instances of the class, as well as the arguments of the `__call__` method and its return value.
+```
 
 Having explored how to craft prompts for OpenAI API using the five S’s, including system and user prompts that integrate information about Python objects for coding tasks, identifying the programming language of a code snippet, and generating a Google-style docstring, we will now turn to implementing the five S’s best practices for prompt precision when crafting prompts for GitHub Copilot.
 
@@ -3164,69 +3018,68 @@ To improve Copilot’s structured prompts, you can provide lead-in cues such as 
 For example, consider a prompt such as the following:
 
 ```
-
 class Singleton
-
-```py
-
-This is more effective than a comment such as the following:
-
 ```
 
-# 实现一个 Singleton 元类，确保一个类只有一个实例被创建。
-
 ```py
+This is more effective than a comment such as the following:
+```
 
-The first option provides a clear lead-in cue indicating the class to be implemented, while the latter is likely to result in another comment instead of initiating the actual implementation.
+```
+# 实现一个 Singleton 元类，确保一个类只有一个实例被创建。
+```
 
-For reference, here is a sample completion generated by Copilot, which includes an additional comment on the next line:
+
+
+第一个选项提供了一个清晰的引导提示，指明了要实现的具体类，而后者则更可能导致生成另一条注释，而非开始实际实现。
+
+作为参考，以下是 Copilot 生成的一个示例补全，其中在下一行包含了一条额外的注释：
 
 ![Figure 5.1: Comment completion with a code comment instead of an implementation](img/supercharged-coding-with-genai-B31534_05_01.png)
 
-Figure 5.1: Comment completion with a code comment instead of an implementation
+图 5.1：以代码注释而非实现方式完成的注释补全
 
-Copilot interprets the request as an opportunity to elaborate further on the Singleton implementation as a comment rather than starting the actual implementation.
+Copilot 将请求理解为在注释中进一步阐述 Singleton 实现的机会，而不是开始实际的实现。
 
-Here is a sample completion based on the lead-in cue, `class Singleton`:
+以下是一个基于引导提示`class Singleton`的示例补全：
 
 ![Figure 5.2: Lead-in code for Copilot to implement the Singleton metaclass](img/supercharged-coding-with-genai-B31534_05_02.png)
 
-Figure 5.2: Lead-in code for Copilot to implement the Singleton metaclass
+图 5.2：引导 Copilot 实现 Singleton 元类的代码
 
-In this case, Copilot correctly inferred that it should generate the metaclass implementation even before the `Singleton` class name was fully specified.
+在这种情况下，Copilot 正确推断出，即使在`Singleton`类名尚未完全指定之前，它就应该生成元类实现。
 
-## Surrounding with imports and hashtags
+## 使用导入和标签增强上下文
 
-GitHub Copilot already supplies the underlying LLM with extensive context across its three interaction modes. This includes information such as the filename, analysis of open files for coding preferences and customization, `import` statements, code before and after the cursor, the programming language being used, and preferred styling guidelines.
+GitHub Copilot 已经在其三种交互模式中为底层 LLM 提供了广泛的上下文。这包括文件名、对打开文件的分析以了解编码偏好和自定义设置、`import`语句、光标前后的代码、所使用的编程语言以及偏好的样式指南等信息。
 
-When writing new code, we can enhance the surrounding context by explicitly including cues about the `import` statements we plan to use. For instance, if we plan to use the built-in `@dataclass` decorator, which simplifies data-focused classes by automatically generating boilerplate code such as the `__init__` method, adding an `import` statement such as `from dataclasses import dataclass` helps Copilot understand the decorators we want to work with:
+在编写新代码时，我们可以通过明确包含计划使用的`import`语句提示来增强周围上下文。例如，如果我们计划使用内置的`@dataclass`装饰器（它通过自动生成诸如`__init__`方法之类的样板代码来简化数据类），添加诸如`from dataclasses import dataclass`之类的`import`语句有助于 Copilot 理解我们想要使用的装饰器：
 
 ![Figure 5.3: Import cues for dataclass decorators](img/supercharged-coding-with-genai-B31534_05_03.png)
 
-Figure 5.3: Import cues for dataclass decorators
+图 5.3：用于数据类装饰器的导入提示
 
-In this example, Copilot autocompletes the `@` cue with the appropriate `@dataclass` decorator. See the *Further reading* section for additional resources on data classes.
+在此示例中，Copilot 使用适当的`@dataclass`装饰器自动补全了`@`提示。有关数据类的更多资源，请参阅*进一步阅读*部分。
 
-When using Copilot in VS Code, you can enhance the surrounding context in the chat by referencing elements such as `@workspace` or `@terminal`. These annotations, while beginning with `@`, do not refer to decorators but rather specify the environment the chat should consider.
+在 VS Code 中使用 Copilot 时，您可以通过引用诸如`@workspace`或`@terminal`之类的元素来增强聊天中的周围上下文。这些注释虽然以`@`开头，但并非指装饰器，而是指定聊天应考虑的环境。
 
-Additionally, specific files or code selections can be referenced using the hashtag, `#`.
+此外，可以使用标签`#`引用特定文件或代码选择。
 
-For example, to request an explanation of the `__call__` method in the `Singleton` metaclass, you can select the method, type `#selection` in the chat, and then use the `/explain` command, as shown in *Figure 5.4*.
+例如，要请求解释`Singleton`元类中的`__call__`方法，您可以选择该方法，在聊天中输入`#selection`，然后使用`/explain`命令，如图 5.4 所示。
 
-![ Figure 5.4: Using #selection /explain in VS Code/Copilot Chat](img/supercharged-coding-with-genai-B31534_05_04.png)
+![Figure 5.4: Using #selection /explain in VS Code/Copilot Chat](img/supercharged-coding-with-genai-B31534_05_04.png)
 
-Figure 5.4: Using #selection /explain in VS Code/Copilot Chat
+图 5.4：在 VS Code/Copilot Chat 中使用`#selection`和`/explain`
 
-![](img/supercharged-coding-with-genai-1.png) **Quick tip**: Need to see a high-resolution version of this image? Open this book in the next-gen Packt Reader or view it in the PDF/ePub copy.
+![](img/supercharged-coding-with-genai-1.png) **快速提示**：需要查看此图像的高分辨率版本吗？请在下一代 Packt Reader 中打开本书，或在 PDF/ePub 副本中查看。
 
-![](img/supercharged-coding-with-genai-2.png) **The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR go to packtpub.com/unlock, then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
+![](img/supercharged-coding-with-genai-2.png) **下一代 Packt Reader** 随本书购买免费附带。扫描二维码或前往 packtpub.com/unlock，然后使用搜索栏按名称查找本书。请仔细核对显示的版本，以确保您获得正确的版本。
 
 ![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
-This gives the chat context about the specific code snippet you want explained. For reference, here is the explanation we received for the selected code:
+这为聊天提供了关于您想要解释的特定代码片段的上下文。作为参考，以下是我们针对所选代码收到的解释：
 
 ```
-
 此代码定义了一个 Python 中的 Singleton 元类。Singleton 是一种设计模式，确保一个类只有一个实例，并提供一个全局访问点。以下是代码的分解：
 
 1. 类定义: class Singleton(type):
@@ -3242,8 +3095,9 @@ This gives the chat context about the specific code snippet you want explained. 
 如果类不在 _instances 中，它将使用 super() 创建一个新的实例并将其存储在 _instances 字典中。 6. 返回实例：return cls._instances[cls]
 
 这返回类的实例，确保只有一个实例存在。总之，这个元类确保使用它的任何类都只有一个实例，实现了单例模式。
+```
 
-```py
+
 
 Copilot identified the purpose of the `Singleton` metaclass and provided a clear explanation of its key components.
 
@@ -3302,25 +3156,19 @@ A better approach is to use meaningful names, type hints, docstrings, and unit t
 For example, to instruct Copilot for code completion, it is better to provide a meaningful class signature that aligns with the intended implementation:
 
 ```
-
 class TestSingleton(TestCase):
-
-```py
+```
 
 That is better than adding unnecessary comments such as the following:
 
 ```
-
 # 实现一个测试用例以验证 Environment 类的单例行为
-
-```py
+```
 
 Similarly, prefer a docstring instead of comments:
 
 ```
-
 def recursive_fibonacci(n): """
-
 使用递归方法计算第 n 个斐波那契数。
 
 参数：
@@ -3350,52 +3198,38 @@ ValueError：如果 n 是负整数。
 5
 
 """
-
-```py
+```
 
 That is better than using comments such as the following:
 
 ```
-
 # 在此处实现 recursive_fibonacci 函数
-
 # 函数应该使用递归方法计算第 n 个斐波那契数
-
 # 如果 n 是负整数，函数应该引发 ValueError
-
 # 参数是 n，返回类型是整数
-
 # 示例：
-
 # recursive_fibonacci(0) => 0
-
 # recursive_fibonacci(1) => 1
-
 # recursive_fibonacci(5) => 5
+```
 
-```py
-
-The former approach is not only more predictable for Copilot but also helps avoid clutter in the code base if the comment is kept after the class generation, or confusion about the code’s origin if the comment is removed.
+The former approach is not only more predictable for Copilot but also helps avoid clutter in the code base if the comment is kept after the class generation, or confusion about the code's origin if the comment is removed.
 
 Also, prefer variable names with type hints instead of inline comments:
 
 ```
-
 product: float =
-
-```py
+```
 
 Use the preceding code instead of the following:
 
 ```
-
 # 初始化一个 product 变量为 1
-
-```py
+```
 
 Here, too, the former approach is more predictable to Copilot and avoids clutter in the code base.
 
-Next, we will explore how to implement the five S’s best practices with Copilot and apply them in the upcoming lab to fix a faulty implementation of a `Singleton` metaclass.
+Next, we will explore how to implement the five S's best practices with Copilot and apply them in the upcoming lab to fix a faulty implementation of a `Singleton` metaclass.
 
 # Lab 5.2 – Fixing faulty implementation with GitHub Copilot
 
@@ -3404,26 +3238,22 @@ In this lab, we will address a faulty `Singleton` implementation by adding a uni
 The initial faulty implementation of the `Singleton` metaclass was as follows:
 
 ```
-
 class Singleton(type):
 
     _instances = {} def __call__(cls, *args, **kwargs): if cls not in cls._instances:
 
             cls._instances[cls.__name__] = super(Singleton, cls).__call__(*args, **kwargs) return cls._instances[cls.__name__]
-
-```py
+```
 
 This implementation is close to the correct implementation of a Singleton `__call__` function:
 
 ```
-
 class Singleton(type):
 
     _instances = {} def __call__(cls, *args, **kwargs): if cls not in cls._instances:
 
             cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs) return cls._instances[cls]
-
-```py
+```
 
 However, the faulty implementation searches for an instantiated class instance using the `cls` hash key but stores it under the `cls.__name__` key. This inconsistency causes a bug that prevents the Singleton from maintaining its intended behavior.
 
@@ -3433,10 +3263,9 @@ In this lab, we will address this logical error by first using Copilot to implem
 
 Open *Lab 5.2* in the book repository at `ch5/labs/lab52.py` and ensure that you have a stable internet connection and that GitHub Copilot is ready.
 
-The starter code includes the faulty `Singleton` implementation along with an `import` statement for the `TestCase` class and the `main` runner from Python’s `unittest` package:
+The starter code includes the faulty `Singleton` implementation along with an `import` statement for the `TestCase` class and the `main` runner from Python's `unittest` package:
 
 ```
-
 from dataclasses import dataclass from unittest import TestCase, main class Singleton(type):
 
     _instances = {} def __call__(cls, *args, **kwargs): if cls not in cls._instances:
@@ -3450,221 +3279,184 @@ class Environment(metaclass=Singleton):
 if __name__ == "__main__":
 
     main()
-
-```py
-
-In the next steps, we will create a unit test to debug the faulty behavior of the `Singleton` metaclass, analyze why it fails, and correct the implementation accordingly.
-
-To test a metaclass’s behavior, we might want to include a class implementation that utilizes the Singleton and compare different instances of it, as follows:
-
 ```
 
+
+
+在接下来的步骤中，我们将创建一个单元测试来调试`Singleton`元类的错误行为，分析其失败原因，并相应地修正实现。
+
+为了测试元类的行为，我们可能需要包含一个使用`Singleton`的类实现，并比较它的不同实例，如下所示：
+
+```
 def test_something(self):
 
     @dataclass
-
     Class A(metaclass=Singleton):
-
         a: int = 0
 
 self.assertEqual(A(2), A())
-
-```py
-
-To ensure Copilot follows this guideline, we will provide a lead-in cue to start the test case implementation by beginning with the class name. Type the following lead-in:
-
 ```
 
+为了确保Copilot遵循这一准则，我们将提供一个引导提示，从类名开始启动测试用例的实现。输入以下提示：
+
+```
 class TestSingleton
-
-```py
-
-As you type, Copilot should recognize that you are attempting to test the `Singleton` metaclass. It may suggest a complete test case, but to tailor it more specifically to our requirements, accept only the first line, which should be as follows:
-
 ```
 
+在你输入时，Copilot应识别出你正在尝试测试`Singleton`元类。它可能会建议一个完整的测试用例，但为了更具体地满足我们的需求，只接受第一行，内容应如下：
+
+```
 class TestSingleton(TestCase):
-
-```py
-
-Continue by adding a descriptive name for the test case:
-
 ```
 
+继续为测试用例添加一个描述性名称：
+
+```
 def test_singleton_should_return_same_instance(self):
-
-```py
-
-Using descriptive names for unit tests is good practice, as it clearly conveys the purpose of the test and serves as a documentation tool.
-
-At this point, Copilot may suggest an implementation involving the `Environment` class. However, the preferred approach is to test a designated class that uses the `Singleton` metaclass, as our goal is to validate the metaclass itself rather than the `Environment` class. Begin the implementation with the following:
-
 ```
 
-@dataclass
+为单元测试使用描述性名称是良好的实践，因为它清晰地传达了测试的目的，并作为文档工具。
 
+此时，Copilot可能会建议一个涉及`Environment`类的实现。然而，首选的方法是测试一个使用`Singleton`元类的指定类，因为我们的目标是验证元类本身，而不是`Environment`类。使用以下内容开始实现：
+
+```
+@dataclass
 class A(
-
-```py
-
-At this point, Copilot should detect that we are testing an implementation of the metaclass. By combining the test name and the lead-in cue, it may suggest a unit test such as the following:
-
 ```
 
+此时，Copilot应检测到我们正在测试元类的实现。通过结合测试名称和引导提示，它可能会建议一个类似以下的单元测试：
+
+```
 @dataclass
-
 class A(metaclass=Singleton):
-
     a: int = 0
 
 self.assertEqual(A(2), A())
-
-```py
-
-This unit test verifies that an instance of `A` initialized with a non-default value of `2` should be equal to a new instantiation of the class without additional parameters, ensuring the Singleton behavior is maintained.
-
-We will delve deeper into writing unit tests with GenAI applications in *Chapter 16*. For now, accept the suggested test case if it resembles the preceding one or tests similar functionality.
-
-If you have completed all the steps correctly, your test class should look like this:
-
 ```
 
-class TestSingleton(TestCase): def test_singleton_should_return_same_instance(self):
+这个单元测试验证了使用非默认值`2`初始化的`A`实例，应与不带额外参数的新实例化相等，从而确保`Singleton`行为得以维持。
 
-@dataclass
+我们将在*第16章*中深入探讨使用GenAI应用编写单元测试。现在，如果建议的测试用例与上述内容相似或测试类似功能，请接受它。
 
+如果你已正确完成所有步骤，你的测试类应如下所示：
+
+```
+class TestSingleton(TestCase):
+    def test_singleton_should_return_same_instance(self):
+
+        @dataclass
         class A(metaclass=Singleton):
-
             a: int = 0
 
         self.assertEqual(A(2), A())
-
-```py
-
-Please note that this test will fail because the `Singleton` implementation has not yet been corrected.
-
-Next, execute the lab using the following shell command:
-
 ```
 
+请注意，此测试将会失败，因为`Singleton`实现尚未修正。
+
+接下来，使用以下shell命令执行实验：
+
+```
 python -m unittest ch5/labs/lab52.py
+```
 
-```py
-
-This should result in a failing unit test:
+这应导致单元测试失败：
 
 ![Figure 5.9: Failing unit test for Singleton behavior](img/supercharged-coding-with-genai-B31534_05_09.png)
 
-Figure 5.9: Failing unit test for Singleton behavior
+图5.9：`Singleton`行为的失败单元测试
 
-Failure is expected because the `__call__` method of the Singleton is not properly implemented. When a new instance of `A` is created, its attribute, `a`, is set to the default value of `0` instead of retaining the value from the previous instantiation of `a=2`.
+失败是预期的，因为`Singleton`的`__call__`方法未正确实现。当创建`A`的新实例时，其属性`a`被设置为默认值`0`，而不是保留先前实例化`a=2`时的值。
 
-If you are using VS Code, you can get an explanation of the terminal error by typing the following in the **Chat** window:
+如果你使用VS Code，可以通过在**聊天**窗口中输入以下内容来获取终端错误的解释：
 
 ```
-
 @terminal /解释失败的单元测试
+```
 
-```py
-
-This prompt specifies that the context is the terminal, instructing Copilot to explain the test failure as shown in the terminal trace. Here is an example explanation generated by Copilot Chat using the *GPT-4o* model:
+此提示指定上下文为终端，指示Copilot解释终端跟踪中显示的测试失败。以下是使用*GPT-4o*模型的Copilot Chat生成的示例解释：
 
 ![Figure 5.10: VS Code explanation for the failing unit test](img/supercharged-coding-with-genai-B31534_05_10.png)
 
-Figure 5.10: VS Code explanation for the failing unit test
+图5.10：VS Code对失败单元测试的解释
 
-Note that the objects in the explanation are clickable for added convenience. Clicking on objects such as `A` will direct you to their location in the code:
+请注意，解释中的对象是可点击的，以提供额外便利。点击`A`等对象将直接跳转到它们在代码中的位置：
 
 ![Figure 5.11: Clicking on A would highlight the objects in the file](img/supercharged-coding-with-genai-B31534_05_11.png)
 
-Figure 5.11: Clicking on A would highlight the objects in the file
+图5.11：点击`A`将突出显示文件中的对象
 
-The explanation correctly identifies that the incorrect implementation of the `Singleton` metaclass results in two different instances of the `A` class, causing the test to fail.
+解释正确识别出`Singleton`元类的错误实现导致`A`类的两个不同实例，从而使测试失败。
 
-If you are using PyCharm, copy the failing traceback and paste it into the chat as follows, following the five S’s:
+如果你使用PyCharm，请复制失败的跟踪信息并按照五个S粘贴到聊天中，如下所示：
 
 ```
-
 CONTEXT：您将获得一个包含在 {{{ TRACEBACK }}} 中的失败的 Python 单元测试跟踪。任务：解释为什么单元测试会失败。跟踪：{{{
-
 python -m unittest ch5/labs/lab52_singleton.py
-
 F
-
 ======================================================================
-
 失败：test_singleton_behavior_should_return_same_instance (ch5.labs.lab52_singleton.TestSingleton.test_singleton_behavior_should_return_same_instance)
-
 ----------------------------------------------------------------------
-
 Traceback (most recent call last):
-
     文件 "supercharge/ch5/labs/lab52.py"，第 26 行，在 test_singleton_behavior_should_return_same_instance 中
-
     self.assertEqual(A(2), A())
-
 AssertionError: TestS[13 chars]_singleton_behavior_should_return_same_instance.<locals>.A(a=2) != TestS[13 chars]_singleton_behavior_should_return_same_instance.<locals>.A(a=0)
-
 ----------------------------------------------------------------------
-
 运行 1 个测试用例耗时 0.001 秒
-
 失败 (失败用例数=1)
-
 }}}
-
 EXPLANATION:
+```
 
-```py
+这个结构化提示，包括周围上下文、解释失败单元测试的具体任务、带有封闭别名的跟踪信息以及引导解释提示，将帮助我们理解测试失败的原因。
 
-This structured prompt, which includes surrounding context, a specific task to explain the failing unit test, the traceback with an enclosed alias, and a lead-in explanation cue, will help us understand why our test is failing.
-
-For reference, here is a sample output from Copilot Chat in PyCharm that correctly identifies the cause of the failing test, specifically, the error in the singleton `__call__` method implementation:
+作为参考，以下是PyCharm中Copilot Chat的示例输出，它正确识别了失败测试的原因，特别是单例`__call__`方法实现中的错误：
 
 ![Figure 5.12: Copilot Chat explanation for the failing unit test](img/supercharged-coding-with-genai-B31534_05_12.png)
 
-Figure 5.12: Copilot Chat explanation for the failing unit test
+图5.12：Copilot Chat对失败单元测试的解释
 
-Although this chat does not contain clickable elements, it accurately identifies the problem in the `__call__` method that is not implemented correctly.
+虽然此聊天不包含可点击元素，但它准确识别了`__call__`方法中未正确实现的问题。
 
-Now that we have identified the issue with the `Singleton` metaclass, we can adjust the `__call__` method to properly maintain the single class instance design pattern.
+既然我们已经确定了`Singleton`元类的问题，我们可以调整`__call__`方法以正确维护单类实例设计模式。
 
-To fix the issue, navigate to the `__call__` method, highlight it, and prompt Copilot to fix the `cls` instantiation, as follows:
+要修复此问题，请导航到`__call__`方法，突出显示它，并提示Copilot修复`cls`实例化，如下所示：
 
 ```
-
 /修复类实例化
+```
 
-```py
-
-This prompt will suggest the correct fix for the `cls._instances` registry. For your reference, here is a sample output we received when using the Copilot extension in VS Code with the *GPT-4o* model:
+此提示将建议对`cls._instances`注册表的正确修复。供参考，以下是我们使用VS Code中的Copilot扩展和*GPT-4o*模型收到的示例输出：
 
 ![Figure 5.13: Suggested fix for the cls instantiation](img/supercharged-coding-with-genai-B31534_05_13.png)
 
-Figure 5.13: Suggested fix for the cls instantiation
+图5.13：`cls`实例化的建议修复
 
-Copilot provided the correct implementation of the `Singleton` metaclass using `cls._instances[cls]` instead of `cls._instances[cls.__name__]`.
+Copilot提供了使用`cls._instances[cls]`而不是`cls._instances[cls.__name__]`的`Singleton`元类的正确实现。
 
-Accept this solution. At this point, your code should appear as follows:
-
-```
-
-from dataclasses import dataclass from unittest import TestCase, main class Singleton(type):
-
-    _instances = {} def __call__(cls, *args, **kwargs): if cls not in cls._instances:
-
-            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs) return cls._instances[cls]
-
-```py
-
-Rerun the lab using the following shell command:
+接受此解决方案。此时，你的代码应如下所示：
 
 ```
+from dataclasses import dataclass
+from unittest import TestCase, main
 
+class Singleton(type):
+    _instances = {}
+
+    def __call__(cls, *args, **kwargs):
+        if cls not in cls._instances:
+            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
+        return cls._instances[cls]
+```
+
+使用以下shell命令重新运行实验：
+
+```
 python -m unittest ch5/labs/lab52.py
+```
+
+
 
 ```py
-
 The unit test should pass, confirming that the singleton is correctly implemented:
 
 ![Figure 5.14: Test ran with no errors](img/supercharged-coding-with-genai-B31534_05_14.png)
@@ -3672,6 +3464,7 @@ The unit test should pass, confirming that the singleton is correctly implemente
 Figure 5.14: Test ran with no errors
 
 The unit test verifies that a new instantiation of the `A` class retrieves the previously created instance with the argument of `a=2`, and the `main()` runner completes without errors.
+```
 
 ## Lab 5.2 analysis
 
@@ -3681,11 +3474,9 @@ In this lab, we debugged the `Singleton` implementation by creating a unit test 
 
 To create a test for the `Singleton` metaclass, we began with a code lead-in cue for Copilot:
 
-```
-
-class TestSingleton
-
 ```py
+class TestSingleton
+```
 
 We also followed the *short* best practice, by avoiding unnecessary comments. This was enough for Copilot to suggest the name `class TestSingleton(TestCase)` for the test class.
 
@@ -3693,29 +3484,21 @@ We also followed the *short* best practice, by avoiding unnecessary comments. Th
 
 To generate a unit test that utilizes the singleton as a metaclass, we used a descriptive test name, `test_singleton_should_return_same_instance`, along with a lead-in `@dataclass` decorator and class implementation:
 
-```
-
-@dataclass
-
-class A(metaclass=Singleton):
-
 ```py
+@dataclass
+class A(metaclass=Singleton):
+```
 
 This was sufficient for Copilot to understand that the test should validate the correct instantiation of the Singleton:
 
-```
-
-class TestSingleton(TestCase): def test_singleton_should_return_same_instance(self):
-
-@dataclass
-
-        class A(metaclass=Singleton):
-
-            a: int = 0
-
-        self.assertEqual(A(2), A())
-
 ```py
+class TestSingleton(TestCase):
+    def test_singleton_should_return_same_instance(self):
+        @dataclass
+        class A(metaclass=Singleton):
+            a: int = 0
+        self.assertEqual(A(2), A())
+```
 
 This test case compares two instances of the `A` class: one created with the default parameter and another with a specified parameter. If the Singleton is implemented correctly, the two instances should be equal.
 
@@ -3723,11 +3506,9 @@ This test case compares two instances of the `A` class: one created with the def
 
 After running the failing unit test, we enhanced the prompt with the additional surrounding context and a single task by using the following:
 
-```
-
-@terminal /解释失败的单元测试
-
 ```py
+@terminal /解释失败的单元测试
+```
 
 This provided detailed information about the incorrect implementation of the `__call__` method.
 
@@ -3739,11 +3520,11 @@ When using PyCharm chat, we applied the same prompt techniques that work with Ch
 
 Once Copilot identified that the issue was with the `__call__` method’s `cls` instantiation, we provided the following `/fix` command with a narrowed-down single task:
 
+```py
+/修复类实例化
 ```
 
-/修复类实例化
 
-```py
 
 This allowed Copilot to focus on the correct fix required from this method.
 
@@ -4110,6 +3891,8 @@ In this book’s repository, we provide a small code base example located under 
 
 ```
 
+
+
 ch7/
 
 ├── app.py
@@ -4126,11 +3909,11 @@ ch7/
 
 In this tree view, the core business logic that we will explore next is located in `src/manhattan.py`. In addition, we have the following:
 
-`app.py`, which serves as the entry point and handles basic **Hypertext Transfer Protocol** (**HTTP**) `POST` requests, routing them to the business logic. As introduced in *Chapter 2*, HTTP `POST` is a standard method for sending data to a server.
+`app.py`, which serves as the entry point and handles basic Hypertext Transfer Protocol (HTTP) `POST` requests, routing them to the business logic. As introduced in Chapter 2, HTTP `POST` is a standard method for sending data to a server.
 
-**Dockerfile**, a text file that outlines the steps and dependencies needed to build a container image for running the application. We will return to this later in the chapter.
+`Dockerfile`, a text file that outlines the steps and dependencies needed to build a container image for running the application. We will return to this later in the chapter.
 
-`requirements.txt`, which lists the application’s dependencies, such as *pandas* and *Flask*, as introduced in *Chapter 2*.
+`requirements.txt`, which lists the application’s dependencies, such as `pandas` and `Flask`, as introduced in Chapter 2.
 
 `README.md`, a markdown file commonly used to provide documentation about a code base. In our case, it includes examples of how to use the application.
 
@@ -4138,125 +3921,106 @@ Next, we will introduce the Manhattan distance, which serves as the core busines
 
 ## Introducing the Manhattan distance
 
-In this chapter, our code focuses on calculating the **Manhattan distance** between two points. This distance is defined as the sum of the absolute differences along each dimension. In two-dimensional space, we can relate this to classic computer games such as *Pacman*, where movement is restricted to vertical or horizontal directions, with no diagonal steps allowed. For example, consider Pacman and a ghost positioned in locations `(1,1)` and `(3,2)`, respectively, in *Figure 7.1*.
+In this chapter, our code focuses on calculating the Manhattan distance between two points. This distance is defined as the sum of the absolute differences along each dimension. In two-dimensional space, we can relate this to classic computer games such as `Pacman`, where movement is restricted to vertical or horizontal directions, with no diagonal steps allowed. For example, consider Pacman and a ghost positioned in locations `(1,1)` and `(3,2)`, respectively, in Figure 7.1.
 
 ![Figure 7.1: Pacman and ghost positions](img/supercharged-coding-with-genai-B31534_07_1.png)
 
 Figure 7.1: Pacman and ghost positions
 
-In this figure, the characters can move either horizontally or vertically. The Manhattan distance between them is two units along the *x* axis and one unit along the *y* axis, which totals 3:
+In this figure, the characters can move either horizontally or vertically. The Manhattan distance between them is two units along the `x` axis and one unit along the `y` axis, which totals 3:
 
 ![](img/supercharged-coding-with-genai-B31534_07_001.png)
 
 A simple Python implementation for calculating this distance might look like this:
 
 ```
-
 def get_manhattan_distance(
-
-x1: Tuple[int, int],
-
-x2: Tuple[int, int], ) -> int:
-
+    x1: Tuple[int, int],
+    x2: Tuple[int, int],
+) -> int:
     x_dist: int = abs(x1[0] - x2[0])
-
     y_dist: int = abs(x1[1] - x2[1])
-
-    dist: int = x_dist + y_dist return dist
-
-```py
+    dist: int = x_dist + y_dist
+    return dist
+```
 
 In this implementation, we use two-dimensional vectors represented as `Tuple[int, int]` to represent a position on a board. However, the Manhattan distance can be generalized to higher dimensions computed between matrices of floats, as we will see next.
 
 ## Manhattan distance for matrices
 
-The Manhattan distance, also referred to as the **L1 norm**, extends naturally to higher-dimensional data. It is widely used in image analysis when comparing two images and in machine learning research when evaluating prediction errors.
+The Manhattan distance, also referred to as the L1 norm, extends naturally to higher-dimensional data. It is widely used in image analysis when comparing two images and in machine learning research when evaluating prediction errors.
 
-To compute the Manhattan distance between matrices, we can use pandas `DataFrame` objects. *pandas* is a standard library for data manipulation and should be listed in the book’s `requirements.txt` file and already installed in your virtual environment.
+To compute the Manhattan distance between matrices, we can use pandas `DataFrame` objects. `pandas` is a standard library for data manipulation and should be listed in the book’s `requirements.txt` file and already installed in your virtual environment.
 
 Here is an example of a DataFrame with two rows, `A` and `B`, and three columns labeled `a`, `b`, and `c`:
 
 ```
-
 import pandas as pd
 
 df1: pd.DataFrame = pd.DataFrame(
-
-    data={ "A": [1, 2, 3], "B": [4, 5, 6],
-
+    data={
+        "A": [1, 2, 3],
+        "B": [4, 5, 6],
     },
-
     index=["a", "b", "c"],
-
 )
-
-```py
-
-We can implement the Manhattan distance using the *pandas* methods `.abs()` for absolute values and `.sum()` for summing along axes:
-
 ```
 
+We can implement the Manhattan distance using the `pandas` methods `.abs()` for absolute values and `.sum()` for summing along axes:
+
+```
 def get_manhattan_distance(
-
-df1: pd.DataFrame,
-
-df2: pd.DataFrame, ) -> np.float64:
-
+    df1: pd.DataFrame,
+    df2: pd.DataFrame,
+) -> np.float64:
     element_wise_dist: pd.DataFrame = (df1 - df2).abs()
+    dist: float = element_wise_dist.sum().sum().astype(float)
+    return dist
+```
 
-    dist: float = element_wise_dist.sum().sum().astype(float) return dist
-
-```py
-
-The distance calculation uses `.sum()` twice: first to sum across rows, and then again to sum the resulting column totals. We convert the result to a float to standardize the output, since summing over integer values may return a *NumPy* `int64` data type.
+The distance calculation uses `.sum()` twice: first to sum across rows, and then again to sum the resulting column totals. We convert the result to a float to standardize the output, since summing over integer values may return a `NumPy` `int64` data type.
 
 Let’s take these two DataFrames:
 
 ```
-
 A = [[1 3]
-
-[2 4]]
+     [2 4]]
 
 B = [[5 7]
-
-[6 8]]
-
-```py
+     [6 8]]
+```
 
 Calling `get_manhattan_distance` on these will return the following:
 
 ```
-
 |5-1| + |6-2| + |7-3| + |8-4| = 16
-
-```py
+```
 
 Now that we have a clear understanding of the core business logic and supporting code around the distance computation, we can explore how GitHub Copilot, ChatGPT, and OpenAI API can help us navigate and familiarize ourselves with the code base.
 
 # Using LLMs to explain code
 
-In *Chapter 3*, we noted that GitHub Copilot does not include the entire code base in the prompt. This is due to context window limitations, potential cost, and the fact that much of the content may not be relevant to the specific task.
+In Chapter 3, we noted that GitHub Copilot does not include the entire code base in the prompt. This is due to context window limitations, potential cost, and the fact that much of the content may not be relevant to the specific task.
 
-However, this does not prevent GenAI from helping us understand the code bases we are working with. Rather than relying blindly on **Large Language Models** (**LLMs**) to identify key components, we will explore how to request explanations for both simple elements and more complex scenarios.
+However, this does not prevent GenAI from helping us understand the code bases we are working with. Rather than relying blindly on Large Language Models (LLMs) to identify key components, we will explore how to request explanations for both simple elements and more complex scenarios.
 
 ## Using the /explain command with GitHub Copilot
 
 GitHub Copilot includes several slash commands, among them the `/explain` command, which is available in both the inline chat and the chat window. Unlike code completion tasks, the output of this prompt is explanatory text covering arguments, data transformations, and return values.
 
-The command can be used alone or with extra instructions. For example, in PyCharm, we can ask Copilot to explain the `get_manhatt``a``n_distance` function by placing the cursor anywhere within the function signature, opening the inline chat window, typing `/explain`, and hitting *Enter*, as shown in *Figure 7.2*:
+The command can be used alone or with extra instructions. For example, in PyCharm, we can ask Copilot to explain the `get_manhattan_distance` function by placing the cursor anywhere within the function signature, opening the inline chat window, typing `/explain`, and hitting Enter, as shown in Figure 7.2:
 
 ![Figure 7.2: Using GitHub Copilot /explain for methods](img/supercharged-coding-with-genai-B31534_07_2.png)
 
 Figure 7.2: Using GitHub Copilot `/explain` for methods
 
-Another available option is to select the contents of the function, open a chat window, and type `/explain`. Note that in VS Code, you will need to choose `@workspace` `/explain` by either typing it directly or selecting the `/explain @workspace` option in the drop-down menu after typing `/explain`, as shown in *Figure 7.3*:
+Another available option is to select the contents of the function, open a chat window, and type `/explain`. Note that in VS Code, you will need to choose `@workspace /explain` by either typing it directly or selecting the `/explain @workspace` option in the drop-down menu after typing `/explain`, as shown in Figure 7.3:
 
 ![Figure 7.3: Choosing @workspace /explain in VS Code chat](img/supercharged-coding-with-genai-B31534_07_3.png)
 
 Figure 7.3: Choosing @workspace /explain in VS Code chat
 
-For either IDE, Copilot is likely to yield a general explanation about the purpose of the function, the data transformation, and the returned value, as shown in *Figure 7.4*.
+For either IDE, Copilot is likely to yield a general explanation about the purpose of the function, the data transformation, and the returned value, as shown in Figure 7.4.
 
 ![Figure 7.4: Sample /explain output in VS Code](img/supercharged-coding-with-genai-B31534_07_4.png)
 
@@ -4265,10 +4029,10 @@ Figure 7.4: Sample `/explain` output in VS Code
 If we wanted a broader analysis of the arguments and their type, for example, we could use this prompt:
 
 ```
-
 /解释参数类型
+```
 
-```py
+
 
 This should yield an extended explanation about the arguments, as shown in *Figure 7.5*.
 
@@ -4293,7 +4057,6 @@ While Copilot includes a built-in slash command for code explanations, we can ap
 For instance, the following prompt focuses on describing the function’s purpose, its arguments and types, the data flow, expected output, and possible edge cases:
 
 ```
-
 CONTEXT: 你被提供了：1. 一个带有 {{ FUNCTION }} 封闭的 Python 函数 2. 带有 {{ HEADERS }} 封闭的解释点。任务：使用解释点解释函数。函数：{{ ...省略以节省空间 ... }}
 
 HEADERS: {{{ 1. 函数目的 2. 参数及其类型 3. 步骤数据流 4. 输出及其类型 5. 可能的边缘情况
@@ -4301,8 +4064,7 @@ HEADERS: {{{ 1. 函数目的 2. 参数及其类型 3. 步骤数据流 4. 输出�
 }}}
 
 EXPLANATION:
-
-```py
+```
 
 When using *GPT-4o* with this structure, we received an explanation that covered all bullet points with the headers, as partially shown in *Figure 7.6*:
 
@@ -4313,12 +4075,10 @@ Figure 7.6: ChatGPT returned extended explanation
 For reference, here is the output generated by ChatGPT under the edge cases header, which adds value by uncovering situations where the function might fail or produce unexpected behavior:
 
 ```
-
 5\. 边缘情况
 
 形状不匹配：如果 df1 和 df2 的形状不同，减法操作将引发 ValueError。非数值列：如果 DataFrame 包含非数值数据，减法操作将引发 TypeError 或产生影响结果的 NaNs。缺失值（NaNs）：如果任一 DataFrame 包含 NaNs，除非事先明确处理，否则输出距离可能为 NaN。空 DataFrame：如果两个输入都是空 DataFrame，则结果将为 0.0。
-
-```py
+```
 
 Although writing a prompt for ChatGPT might take slightly more effort compared to using the `/explain` command, it can be worthwhile when we need more targeted explanations, such as uncovering edge cases.
 
@@ -4331,15 +4091,12 @@ Using the same prompt structure from ChatGPT, we can make a programmatic call to
 We will define the same system prompt components that mirror our ChatGPT prompt:
 
 ```
-
 SURROUND = """...省略以节省空间...""" SINGLE_TASK = """...省略以节省空间...""" HEADERS = """...省略以节省空间"""
-
-```py
+```
 
 We will add a `get_user_prompt` function that merges the `HEADERS` prompt piece with the source code of the function:
 
 ```
-
 def get_user_prompt(func: callable) -> str: return f"""
 
 FUNCTION: {{{{{{ {inspect.getsource(func)} }}}}}}
@@ -4349,13 +4106,11 @@ HEADERS: {{{{{{ {POINTS} }}}}}}
 EXPLANATION:
 
 """
-
-```py
+```
 
 Then, we can call OpenAI API using the *gpt-4o-mini* model:
 
 ```
-
 if __name__ == "__main__":
 
     client: OpenAI = OpenAI()
@@ -4375,13 +4130,11 @@ if __name__ == "__main__":
         ],
 
     ) print("Explanation:", completion.choices[0].message.content)
-
-```py
+```
 
 Just as with ChatGPT, we will receive a detailed explanation of the function, covering all points specified. For reference, here is a sample output from running this script:
 
 ```
-
 函数目的：< ...省略以节省空间... >
 
 参数及其类型：该函数接受两个参数：
@@ -4391,8 +4144,7 @@ Just as with ChatGPT, we will receive a detailed explanation of the function, co
 可能的边缘情况：
 
 * 如果 df1 和 df2 的形状不同，由于无法对不同大小的数据框执行元素级操作，函数可能会引发一个值错误。* 如果任一 DataFrame 为空，由于没有元素可以计算差异，函数将返回 0.0 的距离。* 需要考虑 NaN（非数字）值的处理，因为当它们存在于任一 DataFrame 中时，可能会影响计算。
-
-```py
+```
 
 The output here also provides an overview of the edge cases. In later chapters of the book, we will explore how to make use of this when designing a test suite for functions.
 
@@ -4407,10 +4159,8 @@ The `/explain` command is not limited to `.py` files or core business logic. For
 There are times when we may want a summary of a complete non-project file. For example, consider the `requirements.txt` file in our project:
 
 ```
-
 pandas==2.2.3 flask==3.1.0
-
-```py
+```
 
 To get a general explanation, we can highlight the entire content with the cursor, then open the inline chat or chat window and enter `/explain`. *Figure 7.7* shows an example of this using the chat window in VS Code:
 
@@ -4431,7 +4181,6 @@ Take the `Dockerfile` from our Manhattan distance project as an example. **Docke
 Below is the Dockerfile we used for our Manhattan distance application:
 
 ```
-
 FROM python:3.10-slim
 
 WORKDIR /app
@@ -4439,8 +4188,9 @@ WORKDIR /app
 COPY requirements.txt . RUN pip install -r requirements.txt
 
 COPY . . EXPOSE 5000 CMD ["python", "app.py"]
+```
 
-```py
+
 
 Copilot can provide an explanation for the entire file, but there are times when we want to focus on a specific line. For instance, we may want to understand the meaning of `EXPOSE 5000`. Although it might seem like this command publishes port `5000` for incoming requests, it serves as documentation only. The application will still need to explicitly expose this port when launching the container, using a shell command such as `docker run -p 5000:5000`. When we highlight just this line and request an explanation, Copilot incorporates context from nearby lines, the filename and extension, and other signals to generate a relevant and accurate response, as shown in *Figure 7.8*:
 
@@ -4459,7 +4209,6 @@ When seeking an explanation for a specific line within a non-project file or the
 For instance, if we want to understand the role of an exposed port in a `Dockerfile`, we should include both the entire file contents and the specific line to get a more accurate explanation, as demonstrated in the following prompt:
 
 ```
-
 CONTEXT: 你提供的信息：
 
 1\. 包含{{{ DOCKERFILE }}}的 Dockerfile
@@ -4469,8 +4218,7 @@ CONTEXT: 你提供的信息：
 LINE: {{{EXPOSE 5000}}}
 
 EXPLANATION:
-
-```py
+```
 
 This prompt effectively identifies the function of the line in the `Dockerfile`, as shown in *Figure 7.9*:
 
@@ -4487,19 +4235,16 @@ Next, we will explore how to use a similar approach when working with OpenAI API
 Similar to ChatGPT, we can use OpenAI API to explain specific lines from non-project files. Let us revisit the `Dockerfile` example and apply a comparable system prompt:
 
 ```
-
 SURROUND = """你提供的信息：
 
 1\. 包含{{{ DOCKERFILE }}}的 Dockerfile
 
 2\. 文件中包含{{{ LINE }}}的行。SINGLE_TASK = "你的任务是解释该行的目的。"
-
-```py
-
-Unlike earlier examples where we passed a function’s source code to OpenAI API, this time we want to send the entire `Dockerfile` content. We can do this by using Python’s built-in `open` function inside the `get_user_prompt` function:
-
 ```
 
+Unlike earlier examples where we passed a function's source code to OpenAI API, this time we want to send the entire `Dockerfile` content. We can do this by using Python's built-in `open` function inside the `get_user_prompt` function:
+
+```
 def get_user_prompt(path: str, line: str) -> str: with open(path, 'r') as file:
 
         dockerfile_content = file.read() return f"""
@@ -4511,13 +4256,11 @@ LINE: {{{{{{ {line} }}}}}}
 EXPLANATION:
 
 """
-
-```py
+```
 
 We can then call OpenAI API using the following code:
 
 ```
-
 if __name__ == "__main__":
 
     client: OpenAI = OpenAI()
@@ -4537,16 +4280,13 @@ if __name__ == "__main__":
         ],
 
     ) print("Explanation:", completion.choices[0].message.content)
-
-```py
-
-For reference, running this script produced the expected result, identifying the line’s purpose as specifying the port to be exposed. Here is an example output:
-
 ```
 
-说明：Dockerfile 中的 `EXPOSE 5000` 行用于通知 Docker，容器内运行的应用程序将监听端口 5000 的传入网络连接。当从该 Docker 镜像创建容器时，端口 5000 将对外公开，使用户或其他应用程序能够连接到容器中运行的应用程序提供的服务。`然而，这个命令实际上并没有发布端口`；要使端口从 Docker 环境外部可访问，用户必须在运行容器时将其显式映射到主机机器上的端口，通常使用 `docker run` 命令的 `-p` 选项。总之，`EXPOSE 5000` 是一个文档功能，表示预期的服务端口，并增强了 Docker 容器的可理解性。
+For reference, running this script produced the expected result, identifying the line's purpose as specifying the port to be exposed. Here is an example output:
 
-```py
+```
+说明：Dockerfile 中的 `EXPOSE 5000` 行用于通知 Docker，容器内运行的应用程序将监听端口 5000 的传入网络连接。当从该 Docker 镜像创建容器时，端口 5000 将对外公开，使用户或其他应用程序能够连接到容器中运行的应用程序提供的服务。`然而，这个命令实际上并没有发布端口`；要使端口从 Docker 环境外部可访问，用户必须在运行容器时将其显式映射到主机机器上的端口，通常使用 `docker run` 命令的 `-p` 选项。总之，`EXPOSE 5000` 是一个文档功能，表示预期的服务端口，并增强了 Docker 容器的可理解性。
+```
 
 To conclude, both ChatGPT and OpenAI API can deliver accurate results even when using smaller models such as *GPT-4o*, if we supply the necessary context, including the filename and extension if it exists, its contents, and the specific line we want explained.
 
@@ -4561,7 +4301,6 @@ As our Python objects or non-project files become more complex, a straightforwar
 Take, for instance, the private method `_constructor_from_mgr` in the widely used pandas `DataFrame` class. This method constructs a DataFrame from a set of data blocks and their associated axes. For your reference, here is the source code, which lacks argument type hints, a docstring, or any reference to tests:
 
 ```
-
 def _constructor_from_mgr(self, mgr, axes) -> DataFrame:
 
     df = DataFrame._from_mgr(mgr, axes=axes) if type(self) is DataFrame: # 这也会工作 `if self._constructor is DataFrame`, 但
@@ -4577,15 +4316,13 @@ def _constructor_from_mgr(self, mgr, axes) -> DataFrame:
     # pd.DataFrame 对象。
 
     return self._constructor(df)
-
-```py
+```
 
 One issue here is the naming of the first argument. Although it is called `manager`, a name typically associated with the `_mgr` property of a DataFrame, it refers to a block of data, which is essentially the cell content without axis labels. This misleading name, combined with the absence of type hints, a docstring, or proper testing, makes the code block hard to understand for both humans and GenAI applications.
 
 For reference, here is the explanation output from Copilot when prompting `/explain` from a PyCharm inline chat:
 
 ```
-
 _constructor_from_mgr 方法是 DataFrame 类中的一个辅助函数。它用于从给定的 BlockManager（或 ArrayManager）及其相关轴创建一个新的 DataFrame 实例。关键点：
 
 1. 参数：
@@ -4599,8 +4336,9 @@ def _constructor_from_mgr(self, mgr, axes) -> DataFrame:
     df = DataFrame._from_mgr(mgr, axes=axes)
 
 这里，_from_mgr 是一个类方法，用于从给定管理器和轴初始化 DataFrame。此方法确保新的 DataFrame 与提供的数据结构正确对齐。
+```
 
-```py
+
 
 This output includes all the elements we are looking for, such as arguments, the return value, and some level of data transformation. However, deciphering the explanation can be just as challenging as deciphering the code itself. We propose a better approach by debugging the code using the generated content.
 
@@ -4611,18 +4349,14 @@ Copilot is built for code generation, which makes it useful for interacting with
 We can do this by writing the function call directly:
 
 ```
-
 get_manhattan_distance(
-
-```py
+```
 
 Or, we can do it by assigning the result to a variable with a matching type hint for the function’s return value:
 
 ```
-
 d: float = get_manhattan_distance(
-
-```py
+```
 
 In both cases, Copilot is expected to generate two `DataFrame` arguments for the function. An example of this kind of completion in PyCharm is shown in *Figure 7.10*:
 
@@ -4663,10 +4397,8 @@ Just like with the `get_manhattan_distance` case, we can use Copilot to help gen
 We will begin by asking Copilot to complete a `DataFrame` instance. A sample prompt may look like this:
 
 ```
-
 coordinates_a : pd.DataFrame =
-
-```py
+```
 
 This prompt offers sufficient context for Copilot to suggest an assignment. As shown in *Figure 7.14*, Copilot begins by proposing an initial completion for a `pd.DataFrame`.
 
@@ -4683,10 +4415,8 @@ Figure 7.15: Chained completion in PyCharm
 At this point, we can either trigger additional columns by accepting chained suggestions or type `}` to flag to Copilot that we do not want any additional columns. We then move on to the method call with the following prompt:
 
 ```
-
 coordinates_a._constructor_from_mgr(
-
-```py
+```
 
 Note that your IDE may automatically complete the closing bracket, `)`. In that case, press *Enter* between the brackets to let Copilot generate a completion suggestion.
 
@@ -4713,7 +4443,6 @@ GitHub Copilot is generally better suited for quickly generating debugging calls
 For example, to generate suitable arguments for debugging the `get_manhattan_distance` function, we might want five rows and three columns, and can use the following prompt:
 
 ```
-
 环境：你提供的是：
 
 1. 一个用 {{{ FUNCTION }}} 封闭的 Python 函数
@@ -4733,14 +4462,15 @@ For example, to generate suitable arguments for debugging the `get_manhattan_dis
 }}}
 
 CALL:
+```
 
-```py
+
 
 For reference, the output is shown in *Figure 7.18*:
 
 ![Figure 7.18: Call parameters for get_manhattan_distance](img/supercharged-coding-with-genai-B31534_07_18.png)
 
-Figure 7.18: Call parameters for get_manhattan_distance
+Figure 7.18: Call parameters for `get_manhattan_distance`
 
 In this example, both DataFrames, `df1` and `df2`, have the same shape of five rows and three columns, which makes them appropriate arguments for the function call.
 
@@ -4757,7 +4487,6 @@ For example, the `DataFrame` class in pandas is about 12,000 lines long, which i
 Below is a sample prompt used with ChatGPT to generate a call to the `_constructor_from_mgr` method:
 
 ```
-
 CONTEXT: 给定 Pandas DataFrame 2.2.3 类，你将获得以下内容：
 
 1. 调用包含在{{{ FUNCTION }}}中的 Pandas DataFrame 方法
@@ -4775,14 +4504,15 @@ REQUIREMENTS: {{{
 }}}
 
 CALL:
+```
 
-```py
+
 
 *Figure 7.19* shows an example output from *GPT-4o* in response to this prompt.
 
 ![Figure 7.19: Sample test call to _constructor_from_mgr](img/supercharged-coding-with-genai-B31534_07_19.png)
 
-Figure 7.19: Sample test call to _constructor_from_mgr
+Figure 7.19: Sample test call to `_constructor_from_mgr`
 
 Here, ChatGPT successfully generated a method call using `df._mgr` and `df.axes`, producing a DataFrame with the required dimensions.
 
@@ -4803,7 +4533,7 @@ In our own work, we typically begin with Copilot when we need an explanation. As
 
 # Summary
 
-In this chapter, we expanded our focus beyond `.py` files and explored how GenAI can help us understand entire code bases. Using GitHub Copilot, we applied the `/explain` command in its plain form as well as with more tailored instructions to grasp the role of the `get_manhatt``a``n_distance` function. We also applied this command to understand non-project files such as `requirements.txt` and `Dockerfile`.
+In this chapter, we expanded our focus beyond `.py` files and explored how GenAI can help us understand entire code bases. Using GitHub Copilot, we applied the `/explain` command in its plain form as well as with more tailored instructions to grasp the role of the `get_manhattan_distance` function. We also applied this command to understand non-project files such as `requirements.txt` and `Dockerfile`.
 
 Next, we used ChatGPT to craft prompts that offered useful explanations about edge cases and argument types. We then moved on to OpenAI API to generate a script that programmatically provided multiple explanations with one call.
 
@@ -4898,228 +4628,174 @@ Few-shot learning research demonstrates how, with a few examples (or **shots**) 
 
 ```
 
-指示：解决以下算术问题。示例：
 
-问题：5 加 3 等于多少？答案：8
 
-问题：12 减去 4 等于多少？答案：8
+# 指示：解决以下算术问题
 
-问题：7 乘以 6 等于多少？答案：42
+示例：
 
-问题：15 除以 3 等于多少？答案：
+- 问题：5 加 3 等于多少？答案：8
+- 问题：12 减去 4 等于多少？答案：8
+- 问题：7 乘以 6 等于多少？答案：42
+- 问题：15 除以 3 等于多少？答案：
 
 ```py
-
-The model’s output was as follows:
-
-```
-
 5
-
-```py
-
-Compared to prompts that only specify the task (`Solve the following arithmetic problem`), this example-based approach reduces ambiguity. The model aligns its output more closely to the expected structure, providing only the number as the answer, without additional explanation or formatting inconsistencies.
-
-Few-shot prompting is a useful technique for a variety of coding-related tasks, such as code refactoring, code analysis, and code generation. By including specific examples in the prompt, we can guide the model to produce outputs that align with our desired patterns.
-
-## Few-shot learning for code refactoring
-
-In a code refactoring scenario, we may want to transform `print` statements into structured `logger` messages, a common practice for maintaining production-level software. Replacing the variety of `print` statements across many files is both error-prone and tedious. However, we can use an LLM with a prompt with clear instructions and a few examples. For example, we can enrich a request to refactor the following `print` message:
-
 ```
 
+与仅指定任务（`Solve the following arithmetic problem`）的提示相比，这种基于示例的方法减少了歧义。模型将其输出与预期结构更紧密地对齐，仅提供数字作为答案，而无需额外的解释或格式不一致。
+
+少样本提示（Few-shot prompting）是一种适用于多种编码相关任务的有用技术，例如代码重构、代码分析和代码生成。通过在提示中包含特定示例，我们可以引导模型产生符合我们期望模式的输出。
+
+## 少样本学习用于代码重构
+
+在代码重构场景中，我们可能希望将`print`语句转换为结构化的`logger`消息，这是维护生产级软件时的常见做法。替换许多文件中的各种`print`语句既容易出错又繁琐。然而，我们可以使用带有清晰指令和几个示例的提示来使用LLM。例如，我们可以丰富一个请求，以重构以下`print`消息：
+
+```py
 print('错误！找不到文件：passwords.txt')
-
-```py
-
-We can refactor it to a log message, with a few examples:
-
 ```
 
-Old: print('以 verbose=True 开始处理 config.txt')
+我们可以通过几个示例将其重构为日志消息：
 
+```py
+Old: print('以 verbose=True 开始处理 config.txt')
 修改后：logger.info('Processing started', extra={'stage': 'start', file: 'config.txt'})
 
 Old: print('警告！无法从 user_info.csv 加载用户数据')
-
 修改后：logger.warning('User data failed to load', extra={'module': 'user_loader', 'status': 'failure', file: 'user_info.csv'})
 
 Old: print('错误！找不到文件：passwords.txt')
-
 修改后：
-
-```py
-
-![](img/supercharged-coding-with-genai-3.png)**Quick tip**: Enhance your coding experience with the **AI Code Explainer** and **Quick Copy** features. Open this book in the next-gen Packt Reader. Click the **Copy** button
-
-(**1**) to quickly copy code into your coding environment, or click the **Explain** button
-
-(**2**) to get the AI assistant to explain a block of code to you.
-
-![A white background with a black text  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-image_%282%29.png)
-
-**![](img/supercharged-coding-with-genai-4.png)** **The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR visit packtpub.com/unlock, then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
-
-![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
-
-The examples in this prompt highlight the distinctions between different logging levels with examples of transforming `print` messages into `info` and `warning` logging messages. The examples also demonstrate static log messages with additional information provided through the `extra` parameter.
-
-Next, we will see how enhancing our prompt with few-shot examples improves the output we get from ChatGPT.
-
-# Leveraging few-shot prompting with ChatGPT
-
-When using ChatGPT, if applying the **five S’s framework** from *Chapter 4* does not produce the desired results, we can enhance our prompts with a few-shot approach. In this case, we will still follow the five S’s framework but incorporate **indexed variables** that represent a series of inputs and outputs for the task.
-
-## Few-shot structure
-
-A typical approach to implement few-shot prompting in ChatGPT is by extending the five S’s framework to include indexed variables such as `{{{ Input_i }}}` and `{{{ Output_i }}}`. This implies that the context references these variables, for example:
-
 ```
 
-CONTEXT: 你将获得以下内容：
+![img/supercharged-coding-with-genai-3.png](img/supercharged-coding-with-genai-3.png)
 
+**快速提示**：通过**AI代码解释器**和**快速复制**功能增强您的编码体验。在下一代Packt Reader中打开本书。点击**复制**按钮（**1**）快速将代码复制到您的编码环境中，或点击**解释**按钮（**2**）让AI助手解释代码块。
+
+![AI生成的内容可能不正确。](img/supercharged-coding-with-genai-image_%282%29.png)
+
+**![img/supercharged-coding-with-genai-4.png](img/supercharged-coding-with-genai-4.png)** **下一代Packt Reader**随本书购买免费包含。扫描QR码或访问packtpub.com/unlock，然后使用搜索栏按名称查找本书。请仔细核对显示的版本，以确保您获得正确的版本。
+
+![白色背景上的二维码，AI生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+
+此提示中的示例通过将`print`消息转换为`info`和`warning`日志消息的示例，突出了不同日志级别之间的区别。这些示例还演示了通过`extra`参数提供附加信息的静态日志消息。
+
+接下来，我们将看到如何通过少样本示例增强提示来改进我们从ChatGPT获得的输出。
+
+# 利用少样本提示与ChatGPT
+
+使用ChatGPT时，如果应用*第4章*中的**五个S框架**未能产生预期结果，我们可以通过少样本方法增强提示。在这种情况下，我们仍将遵循五个S框架，但会纳入代表任务的一系列输入和输出的**索引变量**。
+
+## 少样本结构
+
+在ChatGPT中实现少样本提示的典型方法是将五个S框架扩展为包含诸如`{{{ Input_i }}}`和`{{{ Output_i }}}`之类的索引变量。这意味着上下文引用这些变量，例如：
+
+```py
+CONTEXT: 你将获得以下内容：
 1. 包含在{{{ OLD }}}中的 Python 代码片段
-
 2. 包含在{{{ OLD_i }}}中的示例，随后是包含在{{{ REFACTORED_i }}}中的期望输出
-
-```py
-
-We then supply the `OLD_i` and `REFACTORED_i` examples, followed by `{{{ OLD }}}`, as such:
-
 ```
 
-`OLD_1: {{{ }}}`
-
-`REFACTORED_1: {{{ }}}`
-
-`OLD_2: {{{ }}}`
-
-`REFACTORED_2: {{{ }}}`
-
-`...`
-
-`OLD: {{{ }}}`
+然后我们提供`OLD_i`和`REFACTORED_i`示例，随后是`{{{ OLD }}}`，如下所示：
 
 ```py
-
-Overall, a ChatGPT prompt that uses few-shot examples can be structured in this way:
-
+OLD_1: {{{ }}}
+REFACTORED_1: {{{ }}}
+OLD_2: {{{ }}}
+REFACTORED_2: {{{ }}}
+...
+OLD: {{{ }}}
 ```
 
+总的来说，使用少样本示例的ChatGPT提示可以这样构建：
+
+```py
 CONTEXT: 你将获得以下内容：
-
 1. ... 2. 包含在{{{ Input_i }}}中的示例，随后是包含在{{{ Output_i }}}中的期望输出
-
 任务：... Input_1: {{{ ... }}}
-
 Output_1: {{{ ... }}}
-
 Input_2: {{{ ... }}}
-
 Output_2: {{{ ... }}}
-
 ... 输入：{{{ }}}
-
 CUE:
-
-```py
-
-The labels for inputs and outputs should reflect their relationship and remain consistent across examples. For example, when solving arithmetic problems, `question` and `answer` are appropriate labels. When transforming `print` statements to log messages or performing other refactoring tasks, `old` and `refactored` make more sense.
-
-## Improvement in output with code refactoring
-
-Let us examine a case where we want to refactor `print` statements into structured logging. This involves using appropriate logging levels, enforcing static messages, and including extra parameters.
-
-To observe the default behavior without applying a few-shot approach, we can navigate to [`chatgpt.com/`](https://chatgpt.com/), start a new conversation with the *GPT-o3-mini-high* model, and prompt it to refactor a `print` statement into a log message using the following:
-
 ```
 
+输入和输出的标签应反映它们的关系，并在示例中保持一致。例如，在解决算术问题时，`question`和`answer`是合适的标签。在将`print`语句转换为日志消息或执行其他重构任务时，`old`和`refactored`更有意义。
+
+## 代码重构输出的改进
+
+让我们检查一个案例，我们希望将`print`语句重构为结构化日志记录。这涉及使用适当的日志级别、强制使用静态消息以及包含额外参数。
+
+为了观察不应用少样本方法时的默认行为，我们可以导航到[`chatgpt.com/`](https://chatgpt.com/)，使用*GPT-o3-mini-high*模型开始新的对话，并使用以下提示要求其将`print`语句重构为日志消息：
+
+```py
 CONTEXT: 你将获得一个包含在{{{ OLD }}}中的 Python 代码片段。任务：将代码片段重构为日志消息。OLD: {{{ print('错误！找不到文件：passwords.txt') }}}
-
 REFACTORED:
-
-```py
-
-The *GPT-o3-mini-high* model excels at coding tasks and is likely to generate a log message with an `error` level. However, without explicit instructions on structuring the log message, it may not use a logger instance nor distinguish the static log message from additional details such as the filename, as shown in *Figure 8.1*:
-
-![Figure 8.1: Working with Canvas in ChatGPT](img/supercharged-coding-with-genai-B31534_08_01.jpg)
-
-Figure 8.1: Working with Canvas in ChatGPT
-
-We can improve the model’s output by providing few-shot examples demonstrating how to extract key details from a `print` statement and use a logger instance. For example, we can refactor a `print` message to include a filename and verbosity setting:
-
 ```
 
+*GPT-o3-mini-high*模型擅长编码任务，并且可能会生成带有`error`级别的日志消息。然而，如果没有关于日志消息结构的明确指令，它可能不会使用logger实例，也不会区分静态日志消息和诸如文件名之类的附加细节，如*图8.1*所示：
+
+![图8.1：在ChatGPT中使用Canvas](img/supercharged-coding-with-genai-B31534_08_01.jpg)
+
+图8.1：在ChatGPT中使用Canvas
+
+我们可以通过提供少样本示例来改进模型的输出，这些示例演示如何从`print`语句中提取关键细节并使用logger实例。例如，我们可以重构一个`print`消息以包含文件名和详细程度设置：
+
+```py
 print('以 verbose=True 开始处理 config.txt')
-
-```py
-
-We can refactor it into a structured log message:
-
 ```
 
+我们可以将其重构为结构化日志消息：
+
+```py
 logger.info('Processing started', extra={'verbose': True, file: 'config.txt'})
-
-```py
-
-This example highlights the extraction of essential details to improve logging clarity. Similarly, we can add another example with `print` statements containing user and file path information:
-
 ```
 
+此示例突出了提取基本细节以提高日志清晰度的方法。类似地，我们可以添加另一个包含用户和文件路径信息的`print`语句示例：
+
+```py
 print('警告！无法从 user_info.csv 加载用户 U-232 数据')
-
-```py
-
-We can refactor it into the following structured log message:
-
 ```
 
+我们可以将其重构为以下结构化日志消息：
+
+```py
 logger.warning('用户数据加载失败', extra={'user': 'U-232', 'file': 'user_info.csv'})
-
-```py
-
-A complete prompt with these few-shot examples might be structured as follows:
-
 ```
 
-CONTEXT: 你将获得以下内容：
-
-1. 包含在{{{ OLD }}}中的 Python 代码片段
-
-2. 包含在{{{ OLD_i }}}中的示例，随后是包含在{{{ REFACTORED_i }}}中的期望输出
-
-任务：将代码片段重构为日志消息。OLD_1: {{{ print('以 verbose=True 开始处理 config.txt') }}}
-
-REFACTORED_1: {{{ logger.info('Processing started', extra={'verbose': True, file: 'config.txt'}) }}}
-
-OLD_2: {{{ print('警告！无法从 user_info.csv 加载用户 U-232 数据') }}}
-
-REFACTORED_2: {{{ logger.warning('User data failed to load', extra={'user': 'U-232', 'file': 'user_info.csv'}) }}}
-
-OLD: {{{ print('错误！找不到文件：passwords.txt') }}}
-
-REFACTORED:
+包含这些少样本示例的完整提示可能结构如下：
 
 ```py
+CONTEXT: 你将获得以下内容：
+1. 包含在{{{ OLD }}}中的 Python 代码片段
+2. 包含在{{{ OLD_i }}}中的示例，随后是包含在{{{ REFACTORED_i }}}中的期望输出
+任务：将代码片段重构为日志消息。OLD_1: {{{ print('以 verbose=True 开始处理 config.txt') }}}
+REFACTORED_1: {{{ logger.info('Processing started', extra={'verbose': True, file: 'config.txt'}) }}}
+OLD_2: {{{ print('警告！无法从 user_info.csv 加载用户 U-232 数据') }}}
+REFACTORED_2: {{{ logger.warning('User data failed to load', extra={'user': 'U-232', 'file': 'user_info.csv'}) }}}
+OLD: {{{ print('错误！找不到文件：passwords.txt') }}}
+REFACTORED:
+```
 
-Providing these two examples as guidance for the model will capture the desired output, as illustrated in *Figure 8.2*:
+
+
+提供这两个示例作为模型的指导，将能捕获所需的输出，如图 *Figure 8.2* 所示：
 
 ![Figure 8.2: Improved logging suggestion](img/supercharged-coding-with-genai-B31534_08_02.jpg)
 
 Figure 8.2: Improved logging suggestion
 
-This time, the model successfully extracted the parameters from the static log message and used the logger instance instead of a direct logging message, following the patterns demonstrated in the few-shot examples. We will revisit logging practices in greater detail in *Chapter 15*, so stay tuned.
+这次，模型成功地从静态日志消息中提取了参数，并使用 `logger` 实例代替直接的日志消息，遵循了少样本示例中展示的模式。我们将在 *Chapter 15* 中更详细地讨论日志记录实践，敬请期待。
 
-Next, we will explore how adopting a Python-formatted **style guide** with Copilot can go beyond traditional linting and code formatting tools. This few-shot approach is proactive, adaptable, and context-aware, enabling Copilot to predict our intended implementation easily.
+接下来，我们将探讨如何将 Python 格式化的**风格指南**与 `Copilot` 结合使用，这可以超越传统的代码检查和格式化工具。这种少样本方法具有前瞻性、适应性和上下文感知能力，使 `Copilot` 能够轻松预测我们的预期实现。
 
-# Crafting a style guide for GitHub Copilot
+# 为 GitHub Copilot 制定风格指南
 
-GitHub Copilot functions as a personalized AI assistant, predicting our next coding moves. Because LLMs excel at imitating style, Copilot quickly adapts to any style preferences it observes during a session.
+`GitHub Copilot` 作为个性化 AI 助手，预测我们的下一步编码操作。由于 LLM 擅长模仿风格，`Copilot` 会快速适应其在会话中观察到的任何风格偏好。
 
-For example, suppose we have a file named `ch8/code_samples/math_calculations.py` with two functions (`get_area` and `get_arithmetic_mean`), both implemented without type hints and with single-line function signatures:
+例如，假设我们有一个文件 `ch8/code_samples/math_calculations.py`，其中包含两个函数（`get_area` 和 `get_arithmetic_mean`），两者均未使用类型提示，且函数签名为单行：
 
 ```
-
 import numpy as np def get_area(radius):
 
 return np.pi * radius ** 2
@@ -5127,19 +4803,17 @@ return np.pi * radius ** 2
 def get_arithmetic_mean(x1, x2):
 
 return (x1 + x2) / 2
+```
 
-```py
-
-If we then start typing a new function signature for `get_euclidean_distance`, Copilot is likely to generate an implementation in the same style, with no type hints and one-line signatures, as shown in *Figure 8.3*:
+如果我们随后开始输入新函数 `get_euclidean_distance` 的签名，`Copilot` 很可能会以相同的风格生成实现，即无类型提示和单行签名，如图 *Figure 8.3* 所示：
 
 ![Figure 8.3: Copilot preserving our coding style](img/supercharged-coding-with-genai-B31534_08_03.jpg)
 
 Figure 8.3: Copilot preserving our coding style
 
-Alternatively, if our code implements type hints, hanging indents, and docstrings, Copilot will generate suggestions that reflect this updated style. For example, here is an alternate implementation of `get_area` and `get_arithmetic_mean`:
+或者，如果我们的代码实现了类型提示、悬挂缩进和文档字符串，`Copilot` 将生成反映此更新风格的建议。例如，这里是 `get_area` 和 `get_arithmetic_mean` 的另一种实现：
 
 ```
-
 系统提示 = f"{包围} {SINGLE_TASK}"
 
 半径: float,
@@ -5163,59 +4837,55 @@ x2: float,
 """ 算术平均值: float = (x1 + x2) / 2
 
     返回算术平均值
+```
 
-```py
-
-Based on this coding preference, *Figure 8.4* shows the suggested implementation of `get_euclidean_distance` reflecting the new coding style:
+基于此编码偏好，*Figure 8.4* 显示了 `get_euclidean_distance` 的建议实现，反映了新的编码风格：
 
 ![Figure 8.4: Copilot’s adapted coding style](img/supercharged-coding-with-genai-B31534_08_04.jpg)
 
 Figure 8.4: Copilot’s adapted coding style
 
-As developers, we would like a more robust method for informing Copilot of our preferred style guidelines without having to repeat them every session. We can achieve this by using a few-shot learning approach: creating a dedicated style guide file, as we will see next.
+作为开发者，我们希望有一种更稳健的方法来告知 `Copilot` 我们偏好的风格指南，而不必在每次会话中重复。我们可以通过使用少样本学习方法来实现：创建一个专用的风格指南文件，我们将在下面看到。
 
-## Style guide file
+## 风格指南文件
 
-A simple way to include our preferred style guide in Copilot is to maintain a single file outside the main project folder that we can copy and paste in place when we start a new Copilot session. Copying and pasting this file’s content makes our coding style part of the active session, although we hope that future versions of Copilot will introduce a more convenient method. For example, a sample file located at `ch8/code_samples/style_guide.py`, shown in *Figure 8.5*, includes two functions: `get_area` and `get_arithmetic_mean`.
+将我们偏好的风格指南包含在 `Copilot` 中的一种简单方法是，在主项目文件夹之外维护一个单一文件，当我们开始新的 `Copilot` 会话时，可以将其复制并粘贴到适当位置。复制并粘贴此文件的内容会使我们的编码风格成为活动会话的一部分，尽管我们希望 `Copilot` 的未来版本会引入更方便的方法。例如，位于 `ch8/code_samples/style_guide.py` 的示例文件，如图 *Figure 8.5* 所示，包含两个函数：`get_area` 和 `get_arithmetic_mean`。
 
 ![Figure 8.5: Style guide](img/supercharged-coding-with-genai-B31534_08_05.jpg)
 
 Figure 8.5: Style guide
 
-This file does not include a docstring, as adding one is considered a separate task from implementing the function. We will explore this topic in more detail in later chapters.
+此文件不包含文档字符串，因为添加文档字符串被视为与实现函数不同的任务。我们将在后续章节中更详细地探讨此主题。
 
-Next, if we open a new file at `ch8/code_samples/distances.py` and begin typing the signature of `get_euclidean_distance`, Copilot is likely to generate an implementation that aligns with that formatting, as shown in *Figure 8.6*:
+接下来，如果我们在 `ch8/code_samples/distances.py` 打开一个新文件，并开始输入 `get_euclidean_distance` 的签名，`Copilot` 很可能会生成与该格式一致的实现，如图 *Figure 8.6* 所示：
 
 ![Figure 8.6: Preserved coding style](img/supercharged-coding-with-genai-B31534_08_06.jpg)
 
 Figure 8.6: Preserved coding style
 
-Our coding preferences remain consistent in the new file, showing that Copilot has effectively captured our desired style. In later chapters, we will explore how adding more Python elements, such as decorators, to the style guide can further refine and expand our preferred coding approach.
+我们的编码偏好在新文件中保持一致，表明 `Copilot` 已有效捕获了我们期望的风格。在后续章节中，我们将探讨如何向风格指南添加更多 Python 元素（如装饰器），以进一步优化和扩展我们偏好的编码方法。
 
-Style guide as a next-generation code formatter
+## 风格指南作为下一代代码格式化器
 
-If you are used to code formatters or linters, you will notice that implementing a style guide may remind you of a code formatting initiative, but is more advanced. First, because the style guide approach is proactive rather than reactive, we get suggestions already formatted the way we want. Second, it offers more flexibility: we can adopt the *show, don’t tell* method by simply demonstrating our preferred style to Copilot. Finally, we can go beyond traditional formatters by including preferences such as type hints, which are not always clear using older methods.
+如果您习惯使用代码格式化器或 linter，您会注意到实施风格指南可能会让您想起代码格式化计划，但它更高级。首先，因为风格指南方法是主动的而非被动的，我们获得的建议已经按照我们想要的方式格式化。其次，它提供了更大的灵活性：我们可以采用 *show, don’t tell* 方法，通过简单地向 `Copilot` 演示我们偏好的风格。最后，我们可以超越传统格式化器，包括类型提示等偏好，这些在使用旧方法时并不总是清晰。
 
-Next, we will explore how to apply few-shot learning with OpenAI, using this technique to refactor code at scale.
+接下来，我们将探讨如何将少样本学习应用于 `OpenAI`，使用此技术大规模重构代码。
 
-# Working with few-shot learning for OpenAI API
+# 使用 OpenAI API 进行少样本学习
 
-For large-scale tasks, such as generating code implementations from function signatures, we can use OpenAI API programmatically and apply few-shot learning to illustrate the desired outcome effectively. To do this, we provide indexed examples of input and output and reference these examples in the system prompt.
+对于大规模任务，例如从函数签名生成代码实现，我们可以以编程方式使用 `OpenAI API`，并应用少样本学习来有效说明期望的结果。为此，我们提供索引的输入和输出示例，并在系统提示中引用这些示例。
 
-The system prompt should reference the indexed input and output examples as follows:
+系统提示应引用索引的输入和输出示例，如下所示：
 
 ```
-
 def print_fibonacci_sequence(n: int) -> None:
 
 单个任务 = "你的任务是 [...]。"
-
-```py
-
-Next, we update the `get_user_prompt` function to include the provided examples, ensuring that the labels align with those in the system prompt:
-
 ```
 
+接下来，我们更新 `get_user_prompt` 函数以包含提供的示例，确保标签与系统提示中的标签一致：
+
+```
 def get_user_prompt(some_input: str, few_shots: list) -> str:
 
     提示 = ""
@@ -5237,19 +4907,17 @@ def get_user_prompt(some_input: str, few_shots: list) -> str:
     """
 
     return prompt
-
-```py
-
-Similarly, we replace `INPUT_i` and `OUTPUT_i` with task-specific labels, such as `FUNCTION_i` and `CODE_i` for code completion tasks.
-
-## Implementing code with OpenAI API
-
-In *Chapter 2*, we built a code completion program that generates a Python implementation based on a function signature. For example, when implementing `print_fibonacci_sequence`, we provided a prompt that requested only the function’s implementation, without additional explanations or output samples.
-
-A more effective approach is to include a few examples that demonstrate the desired output format. For instance, we can provide implementations for `get_area` and `get_arithmetic_mean`, both based solely on their function signatures:
-
 ```
 
+类似地，我们将 `INPUT_i` 和 `OUTPUT_i` 替换为任务特定的标签，例如代码完成任务的 `FUNCTION_i` 和 `CODE_i`。
+
+## 使用 OpenAI API 实现代码
+
+在 *Chapter 2* 中，我们构建了一个代码补全程序，该程序根据函数签名生成 Python 实现。例如，在实现 `print_fibonacci_sequence` 时，我们提供了一个提示，仅请求函数的实现，不包含额外解释或输出示例。
+
+更有效的方法是包含几个示例，展示期望的输出格式。例如，我们可以提供 `get_area` 和 `get_arithmetic_mean` 的实现，两者都仅基于其函数签名：
+
+```
 completion: openai.ChatCompletion = (
 
 输出 _1 = """def get_area(radius: float) -> float:"""
@@ -5273,25 +4941,21 @@ completion: openai.ChatCompletion = (
     (输入 _2, 输出 _2),
 
 ]
-
-```py
-
-With these examples, we can construct a system prompt and user prompt that encourage the model to generate only the function implementation without additional explanations. The system prompt would be structured as follows:
-
 ```
 
+通过这些示例，我们可以构建一个系统提示和用户提示，鼓励模型仅生成函数实现，不包含额外解释。系统提示的结构如下：
+
+```
 包围 = """你将获得：
 
 系统提示 = f"{包围} {SINGLE_TASK}"
 
 单个任务 = "你的任务是实现该函数。"
-
-```py
-
-Next, we define a function to generate the user prompt, ensuring consistency with the system prompt’s structure:
-
 ```
 
+接下来，我们定义一个函数来生成用户提示，确保与系统提示的结构一致：
+
+```
 def get_user_prompt(signature: str, few_shots: list) -> str:
 
     1. 一个 Python 函数签名包含在 {{{ 函数 }}} 中。2. 示例签名包含在 {{{ 函数 _i }}} 后面，然后是相应的实现包含在 {{{ 代码 _i }}} 中。"""
@@ -5299,82 +4963,79 @@ def get_user_prompt(signature: str, few_shots: list) -> str:
     for i, (input_, output_) in enumerate(few_shots):
 
         提示 += f"""
+```
 
-    函数 _{i + 1}:  {{{{{{ {input_} }}}}}}
 
-    代码 _{i + 1}:       {{{{{{ {output_} }}}}}}"""
 
-    提示 += f"""
+函数 `_{i + 1}`: `{{{{{{ {input_} }}}}}}`
 
-    a, b = b, a + b print() # To add a newline after printing the sequence
+代码 `_{i + 1}`: `{{{{{{ {output_} }}}}}}`
 
-    输入 _1 = """def get_area(radius: float) -> float:"""
+提示 += f"""
 
-    """
+`a, b = b, a + b` `print()` # To add a newline after printing the sequence
 
-    return prompt
+输入 `_1` = """def get_area(radius: float) -> float:"""
+
+"""
+
+return prompt
 
 ```py
-
 For the implementation of `print_fibonacci_sequence`, we define the system and user prompts as follows:
-
 ```
 
 return 算术平均值"""
 
-用户提示 = get_user_prompt("def print_fibonacci_sequence(n: int) -> None:", FEW_SHOTS)
+用户提示 = `get_user_prompt("def print_fibonacci_sequence(n: int) -> None:", FEW_SHOTS)`
 
 ```py
-
 Finally, we call the API with the following snippet:
-
 ```
 
-客户端: OpenAI = OpenAI()
+客户端: `OpenAI` = `OpenAI()`
 
 3. 变量赋值的逻辑作用域
 
-    client.chat.completions.create(
+`client.chat.completions.create(`
 
-        模型="gpt-4o-mini",
+`模型="gpt-4o-mini",`
 
-        消息=[
+`消息=[`
 
-            {"role": "system", "content": system_prompt},
+`{"role": "system", "content": system_prompt},`
 
-            {"role": "user", "content": user_prompt},
+`{"role": "user", "content": user_prompt},`
 
-        ],
+`],`
 
-    )) print(completion.choices[0].message.content)
+`)` `print(completion.choices[0].message.content)`
 
 ```py
-
 By structuring the prompt this way, the model is more likely to follow the expected output format. Running the preceding example, which is available in `ch8/code_samples/openai_fibonacci.py`, we got the following function implementation:
-
 ```
 
 提示 = ""
 
-    a, b = 0, 1
+`a, b = 0, 1`
 
-    for _ in range(n): print(a, end=' ')
+`for _ in range(n):` `print(a, end=' ')`
 
-        1. 一个 [...] 包含在 {{{ 输入 }}} 中。2. 示例 [...] 包含在 {{{ 输入 _i }}} 后面，然后是相应的 [...] 包含在 {{{ 输出 _i }}} 中。"""
+1. 一个 `[...]` 包含在 `{{{ 输入 }}}` 中。2. 示例 `[...]` 包含在 `{{{ 输入 _i }}}` 后面，然后是相应的 `[...]` 包含在 `{{{ 输出 _i }}}` 中。
 
 ```py
-
 This implementation aligns with our provided examples and does not include surrounding explanations.
+```
 
-Fine-tuning as a better approach to OpenAI API
+## Fine-tuning as a better approach to OpenAI API
 
-When scaling projects, **fine-tuning** offers a more effective way to specialize a model for a specific task, such as generating code in a preferred style. This process involves training a pre-trained model such as *GPT-4o-mini* on a set of high-quality examples, allowing it to adjust its internal settings to better align with our preferences. We will explore this topic in greater detail in *Chapter 11*.
+When scaling projects, **fine-tuning** offers a more effective way to specialize a model for a specific task, such as generating code in a preferred style. This process involves training a pre-trained model such as `GPT-4o-mini` on a set of high-quality examples, allowing it to adjust its internal settings to better align with our preferences. We will explore this topic in greater detail in *Chapter 11*.
 
 Having explored few-shot learning with ChatGPT, GitHub Copilot, and OpenAI API, we will now introduce additional prompt engineering techniques, which we will examine in greater detail in the upcoming and later chapters of the book.
 
 # Introducing more prompt engineering techniques
 
-Variations of few-shot prompting can include edge cases, progressively complex examples, or contrastive examples that highlight both correct and incorrect outcomes. These variations on few-shot prompting enhance a model’s ability to generalize across diverse task requirements. The examples in this chapter on type hinting and style formatting are just the tip of the iceberg of how prompt engineering can be used.
+Variations of few-shot prompting can include edge cases, progressively complex examples, or contrastive examples that highlight both correct and incorrect outcomes. These variations on few-shot prompting enhance a model's ability to generalize across diverse task requirements. The examples in this chapter on type hinting and style formatting are just the tip of the iceberg of how prompt engineering can be used.
 
 In other scenarios of the SDLC, we will see how using different prompt engineering techniques can become handy.
 
@@ -5383,10 +5044,9 @@ In other scenarios of the SDLC, we will see how using different prompt engineeri
 Refer to the OpenAI example of effective prompts for fixing buggy code, enhanced with the refinements discussed in *Chapter 4*:
 
 ```
-
 上下文: 你将在 Python 编辑器中提供 Python 代码，描述包含在 {{{ 描述 }}} 中
 
-可能包含错误，包含在 {{{ 错误 }}} 中。任务：修复代码中的错误。描述：{{{ 执行 10 次乘法测验并验证答案 }}}}
+可能包含错误，包含在 {{{ 错误 }}} 中。任务：修复代码中的错误。描述：{{{ 执行 10 次乘法测验并验证答案 }}}
 
 错误: {{{
 
@@ -5399,12 +5059,13 @@ Refer to the OpenAI example of effective prompts for fixing buggy code, enhanced
 4. 输入类型转换的错误处理
 
 }}}
+```
 
 ```py
-
 While this prompt successfully identified all errors in the code, we cannot guarantee that GenAI applications will consistently capture all errors in different code snippets.
+```
 
-To improve results, we can explore techniques such as iterative prompting, where the output is verified for compilation and refined through model reiteration if needed. Template-based prompting can enforce a specific format for error descriptions, ensuring consistency and clarity in the output. Additionally, chain-of-thought prompting helps guide the model through a logical reasoning process, improving its ability to understand and fix code issues. Let’s explore these in the next subsections.
+To improve results, we can explore techniques such as iterative prompting, where the output is verified for compilation and refined through model reiteration if needed. Template-based prompting can enforce a specific format for error descriptions, ensuring consistency and clarity in the output. Additionally, chain-of-thought prompting helps guide the model through a logical reasoning process, improving its ability to understand and fix code issues. Let's explore these in the next subsections.
 
 ## Iterative prompting
 
@@ -5413,49 +5074,48 @@ To improve results, we can explore techniques such as iterative prompting, where
 For instance, if the goal is to address compilation issues, an iterative mechanism could involve attempting to compile the output and feeding the traceback error messages back to the model for refinement if the code fails to compile:
 
 ```
-
 for i in range(10): try: exec(user_code) print(f"成功编译:\n {user_code}") break
 
     except SyntaxError as se:
 
         user_code = get_refined_output(user_code, traceback.format_exc())
+```
 
 ```py
-
 Here, we will repeatedly prompt the model with traceback messages from the suggested code until it successfully compiles. Alternatively, we could evaluate the code by running it against a test suite or using other evaluation mechanisms, which we will explore in later chapters of the book.
+```
 
 ## Template-based prompting
 
 **Template-based** prompting involves providing specific guidelines for structuring the desired output. For instance, when fixing code, we may want to understand the type of error being addressed, such as whether it is a compilation error, a logical issue, or something else. In such cases, the output could follow this structure:
 
 ```
-
 这段代码因为 { ERROR TYPE} 需要修复。修复后的代码是 { CODE }。
-
-```py
-
-To guide the model toward generating this output, we include hints about the template within the context and provide a structure like this:
-
 ```
 
+```py
+To guide the model toward generating this output, we include hints about the template within the context and provide a structure like this:
+```
+
+```
 CONTEXT: 您将获得一个包含在 {{{ CODE }}} 中的 Python 代码，该代码无法编译，以及一个包含在 {{{ TRACEBACK }}} 中的错误跟踪信息，以及一个包含在 {{{ TEMPLATE }}} 中的输出模板。TASK: 使用提供的模板修复代码中的错误。TEMPLATE: 这段代码因为 { ERROR TYPE } 需要修复。修复后的代码是 { CODE }。
+```
 
 ```py
-
 Here, we guide the model by providing a specific template that includes placeholders for the error type and the fixed code. This approach differs from few-shot prompting in how the output is constructed; rather than offering input-output examples, we define the structure of the output with variables for the model to populate. These two techniques can be used independently or in combination to achieve the desired results.
+```
 
 ## Chain-of-thought prompting
 
 **Chain-of-thought** (**CoT**) prompting involves guiding the model through a step-by-step reasoning process toward a final answer. In coding, we apply CoT by referencing functions that are yet to be implemented, serving as a reasoning framework for the GenAI tool, which later fills in the implementation details. For instance, when validating that a code has no bugs, the process may involve the following steps:
 
-1.  Validating syntax
-2.  Checking compilation
-3.  Ensuring reproducibility across runs
+1. Validating syntax
+2. Checking compilation
+3. Ensuring reproducibility across runs
 
 Using CoT, we can explicitly reference functions that handle each of these steps while leaving the actual implementation for GenAI to complete. In code, this might look like this:
 
 ```
-
 def validate_no_bugs_in_source_code(sc: str) -> None:
 
     validate_syntax(sc)
@@ -5463,9 +5123,11 @@ def validate_no_bugs_in_source_code(sc: str) -> None:
     validate_compilation(sc)
 
     validate_reoroducibility_across_runs(sc)
+```
+
+
 
 ```py
-
 Here, `validate_no_bugs_in_source_code` outlines the logical steps needed to verify that the source code is bug-free but does not contain implementation details. GenAI tools are particularly effective at generating low-level implementations, and when typing the first referenced function, `validate_syntax`, Copilot can generate a suitable implementation, as illustrated in *Figure 8.7*:
 
 ![Figure 8.7: GitHub Copilot suggested implementation of validate_syntax](img/supercharged-coding-with-genai-B31534_08_07.jpg)
@@ -5561,212 +5223,196 @@ However, when some of the inputs are negative, such as net portfolio returns, th
 
 ```
 
-IBM_YEARLY_RETURNS: Dict[str, float] = { "2000": -0.2084, "2001": 0.4300, "2002": -0.3547 }
 
-```py
 
-If we were to use the geometric mean formula as is, we would get an average yearly return of 32%:
+# IBM 年回报率的几何平均值计算
+
+## 问题背景
+
+`IBM_YEARLY_RETURNS: Dict[str, float] = { "2000": -0.2084, "2001": 0.4300, "2002": -0.3547 }`
+
+如果我们直接使用几何平均公式，会得到平均年回报率为 32%：
 
 ![](img/supercharged-coding-with-genai-B31534_09_002.png)
 
-This result, however, is incorrect. A $1,000 investment in IBM stock in 2000 would shrink to approximately $730 by the end of 2002, reflecting a total decline of about 27%. Thus, we would expect an average annual return closer to -10%.
+然而，这个结果是错误的。2000 年对 IBM 股票的 1000 美元投资到 2002 年底将缩水至约 730 美元，反映出约 27% 的总跌幅。因此，我们期望的平均年回报率应接近 -10%。
 
-One way to handle negative returns is by using gross returns instead. This involves converting net returns to gross values, computing their product, and extracting the nth root:
+处理负回报的一种方法是使用总回报（gross returns）。这涉及将净回报转换为总回报值，计算它们的乘积，并提取 n 次方根：
 
-```
+## 实现代码
 
-从 typing 导入 Dict
+```py
+from typing import Dict
+import numpy as np
 
-导入 numpy 作为 np def get_average_return(
+def get_average_return(
+    net_returns: Dict[str, float],
+) -> float:
+    # 第 1 步：计算年总收益
+    gross_returns: np.ndarray = np.array(list(net_returns.values())) + 1
 
-net_returns: Dict[str, float], ) -> float: # 第 1 步：计算年总收益 gross_returns: np.ndarray = np.array(list(net_returns.values())) + 1
+    # 第 2 步：计算总收益的几何平均数
+    power: float = 1 / len(gross_returns)
+    gross_average: float = np.prod(gross_returns) ** power
 
-    # 第 2 步：计算总收益的几何平均数 power: float = 1 / len(gross_returns)
-
-    gross_average: float = np.prod(gross_returns) ** power # 第 3 步：计算净平均回报 net_average: float = gross_average - 1
+    # 第 3 步：计算净平均回报
+    net_average: float = gross_average - 1
 
     return net_average
-
-```py
-
-Applying this function to IBM’s returns produces an average return of -10%:
-
 ```
 
+将此函数应用于 IBM 的回报，得到平均回报率为 -10%：
+
+```py
 net_returns: [-0.2084, 0.43, -0.3547]
-
 gross_returns: [0.7916, 1.43, 0.6453]
-
 gross_average: 0.9006
-
 net_average: -0.099
-
-```py
-
-This implementation is more extensive than the functions we have generated so far, so it may require more advanced techniques to get desirable results with minimal iterations.
-
-Next, we will compare baseline responses from GitHub Copilot, ChatGPT, and OpenAI API, examining their limitations and potential pitfalls.
-
-## Evaluating baseline outputs
-
-In *Chapter 6*, we discussed how GitHub Copilot, ChatGPT, and OpenAI API each have strengths in different coding-related tasks. Copilot excels at code completion but can fall short when generating larger blocks of starter code. ChatGPT is better suited for producing more extensive initial code, though it often includes longer functions with excessive comments and computations. OpenAI API requires more effort to craft effective prompts but offers greater flexibility through programmatic automation and control over prompt history. For a refresher on these differences, you can revisit *Chapter 6*.
-
-These differences become apparent when implementing the geometric mean for portfolio returns over multiple years. Each tool requires different strategies to refine and enhance the quality of the generated output.
-
-### GitHub Copilot baseline
-
-To apply best practices for prompt precision with Copilot, we can start by providing the function signature for `get_geometric_mean` as follows:
-
 ```
 
-def get_geometric_mean(
+此实现比我们目前生成的函数更为复杂，因此可能需要更高级的技术才能在最小迭代次数内获得理想结果。
 
-net_returns: Dict[str, float], ) -> float:
+接下来，我们将比较 GitHub Copilot、ChatGPT 和 OpenAI API 的基线响应，检查它们的局限性和潜在陷阱。
 
-    ...
+## 评估基线输出
+
+在*第 6 章*中，我们讨论了 GitHub Copilot、ChatGPT 和 OpenAI API 在不同编码相关任务中各自的优势。Copilot 擅长代码补全，但在生成较大的起始代码块时可能有所不足。ChatGPT 更适合生成更广泛的初始代码，但通常包含带有过多注释和计算的长函数。OpenAI API 需要更多精力来设计有效的提示词，但通过程序化自动化和对提示历史的控制提供了更大的灵活性。如需回顾这些差异，可重新阅读*第 6 章*。
+
+在实现多年投资组合回报的几何平均值时，这些差异变得明显。每种工具都需要不同的策略来优化和提升生成输出的质量。
+
+### GitHub Copilot 基线
+
+为了将提示词精确性的最佳实践应用于 Copilot，我们可以先提供`get_geometric_mean`的函数签名，如下所示：
 
 ```py
+def get_geometric_mean(
+    net_returns: Dict[str, float],
+) -> float:
+    ...
+```
 
-This gives Copilot a clear starting point with the function name, an argument specifying the use case of net returns, and an expected return type. However, this prompt alone may not be sufficient to guide Copilot in handling negative inputs, as demonstrated in *Figure 9.1*.
+这为 Copilot 提供了一个清晰的起点，包括函数名、指定净回报用例的参数以及预期的返回类型。然而，仅凭此提示可能不足以指导 Copilot 处理负输入，如*图 9.1* 所示。
 
 ![Figure 9.1: Copilot’s completion does not support negative net returns](img/supercharged-coding-with-genai-B31534_09_01.png)
 
-Figure 9.1: Copilot’s completion does not support negative net returns
+图 9.1：Copilot 的补全不支持负净回报
 
-This implementation would yield incorrect results for negative inputs and should not be used. Later in the chapter, we will see how CoT can help us get the correct implementation we are after.
+此实现对负输入会产生错误结果，不应使用。在本章后面，我们将看到 CoT 如何帮助我们获得所需的正确实现。
 
-### ChatGPT baseline
+### ChatGPT 基线
 
-ChatGPT, on the other hand, presents a different challenge. While newer models, such as o3, excel at deeper reasoning (as discussed later in this chapter) and may produce more accurate implementations, more effort is required to prompt ChatGPT effectively than with Copilot. Additionally, achieving a coding format that aligns with our preferences is more challenging.
+另一方面，ChatGPT 提出了不同的挑战。虽然较新的模型（如 o3）擅长更深层次的推理（本章后面会讨论）并可能产生更准确的实现，但提示 ChatGPT 比提示 Copilot 需要更多努力。此外，实现符合我们偏好的编码格式更具挑战性。
 
-To replicate the GitHub Copilot implementation, we used the following prompt:
-
-```
-
-CONTEXT: 您将获得一个包含在 {{{ FUNCTION }}} 中的 Python 函数签名。TASK: 实现这个函数。FUNCTION: {{{ defget_geometric_mean(\n\t\tnet_returns: Dict[str, float],\n) -> float: }}}
-
-CODE:
+为了复现 GitHub Copilot 的实现，我们使用了以下提示：
 
 ```py
+CONTEXT: 您将获得一个包含在 {{{ FUNCTION }}} 中的 Python 函数签名。
+TASK: 实现这个函数。
+FUNCTION: {{{ def get_geometric_mean(\n\t\tnet_returns: Dict[str, float],\n) -> float: }}}
 
-Using the o3-mini-high model, we generated a functionally correct implementation. However, the resulting code was cluttered with excessive inline comments and docstrings, making it time-consuming to clean up. *Figure 9.2* illustrates this output in ChatGPT.
+CODE:
+```
+
+使用 o3-mini-high 模型，我们生成了功能正确的实现。然而，生成的代码充满了过多的内联注释和文档字符串，使得清理工作非常耗时。*图 9.2* 展示了 ChatGPT 中的输出。
 
 ![Figure 9.2: ChatGPT implementation](img/supercharged-coding-with-genai-B31534_09_02.png)
 
-Figure 9.2: ChatGPT implementation
+图 9.2：ChatGPT 实现
 
-![](img/supercharged-coding-with-genai-1.png) **Quick tip**: Need to see a high-resolution version of this image? Open this book in the next-gen Packt Reader or view it in the PDF/ePub copy.
+![](img/supercharged-coding-with-genai-1.png) **快速提示**：需要查看此图像的高分辨率版本？在下一代 Packt Reader 中打开本书，或在 PDF/ePub 副本中查看。
 
-![](img/supercharged-coding-with-genai-2.png) **The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR go to packtpub.com/unlock, then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
+![](img/supercharged-coding-with-genai-2.png) **下一代 Packt Reader** 随本书购买免费包含。扫描二维码或访问 packtpub.com/unlock，然后使用搜索栏按名称查找本书。仔细检查显示的版本以确保获得正确的版本。
 
 ![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
-For reference, the proposed code by ChatGPT is as follows:
-
-```
-
-导入 math 和 Dict 类型
-
-def get_geometric_mean(net_returns: Dict[str, float]) -> float: """ [... 省略以节省空间 ...] """
-
-    if not net_returns: return 0.0
-
-    # 计算每个净收益的 (1 + return) 的乘积 product = math.prod(1 + r for r in net_returns.values())
-
-    n = len(net_returns) # 计算乘积的第 n 次方根并减去 1 以获得几何平均数 geometric_mean = product ** (1 / n) - 1
-
-    return geometric_mean
+作为参考，ChatGPT 提出的代码如下：
 
 ```py
+import math
+from typing import Dict
 
-This code is functionally correct but includes several undesired elements:
+def get_geometric_mean(net_returns: Dict[str, float]) -> float:
+    """ [... 省略以节省空间 ...] """
+    if not net_returns:
+        return 0.0
 
-*   Unnecessary docstring
-*   Input validation
-*   Excessive comments
-*   Inline computations
+    # 计算每个净收益的 (1 + return) 的乘积
+    product = math.prod(1 + r for r in net_returns.values())
+    n = len(net_returns)
 
-Later in the chapter, we will explore how CoT and chaining requests to the initial implementation can help us achieve the desired output.
+    # 计算乘积的第 n 次方根并减去 1 以获得几何平均数
+    geometric_mean = product ** (1 / n) - 1
 
-### OpenAI API baseline
-
-We used the o3-mini-2025-01-31 model via OpenAI API and found that its output closely mirrored what ChatGPT produced. To evaluate this, we ran the script located at `ch9/baseline/baseline_openai.py`, using the following system and user prompts:
-
+    return geometric_mean
 ```
 
-SURROUND = "您将获得一个包含在 {{{ FUNCTION }}} 中的 Python 函数签名。" SINGLE_TASK = "您的任务是实现这个函数。" SRC_CODE = """def get_geometric_mean(\n\tnet_returns: Dict[str, float],\n) -> float:"""
+此代码功能正确，但包含几个不需要的元素：
+
+- 不必要的文档字符串
+- 输入验证
+- 过多的注释
+- 内联计算
+
+在本章后面，我们将探讨 CoT 和对初始实现的链式请求如何帮助我们实现所需的输出。
+
+### OpenAI API 基线
+
+我们通过 OpenAI API 使用了 o3-mini-2025-01-31 模型，发现其输出与 ChatGPT 产生的结果非常相似。为了评估这一点，我们运行了位于`ch9/baseline/baseline_openai.py`的脚本，使用以下系统和用户提示：
+
+```py
+SURROUND = "您将获得一个包含在 {{{ FUNCTION }}} 中的 Python 函数签名。"
+SINGLE_TASK = "您的任务是实现这个函数。"
+SRC_CODE = """def get_geometric_mean(\n\tnet_returns: Dict[str, float],\n) -> float:"""
 
 def get_user_prompt(src: str) -> str:
-
-    返回 f"""
-
+    return f"""
 FUNCTION: {{{{{{ {src} }}}}}}
 
 CODE:
-
 """
-
-```py
-
-We then called the model using the following code:
-
 ```
 
+然后我们使用以下代码调用模型：
+
+```py
 if __name__ == '__main__':
-
     client: OpenAI = OpenAI()
-
-    system_prompt = f"{SURROUND}  {SINGLE_TASK}" user_prompt = get_user_prompt(SRC_CODE)
+    system_prompt = f"{SURROUND}  {SINGLE_TASK}"
+    user_prompt = get_user_prompt(SRC_CODE)
 
     completion: ChatCompletion = client.chat.completions.create(
-
         model="o3-mini-2025-01-31",
-
         messages=[
-
             {"role": "system", "content": system_prompt},
-
             {"role": "user", "content": user_prompt},
-
         ],
-
     )
-
-    output = completion.choices[0].message.content print(output)
-
-```py
-
-The output generated by OpenAI API was very similar to the one produced by ChatGPT, as seen in the following sample result:
-
+    output = completion.choices[0].message.content
+    print(output)
 ```
 
+OpenAI API 生成的输出与 ChatGPT 生成的非常相似，如下示例结果所示：
+
+```py
 def get_geometric_mean(net_returns: Dict[str, float]) -> float:
-
     # 返回 0.0 如果没有回报（也可以选择抛出异常）
-
     if not net_returns:
-
         return 0.0
 
     import math
 
     # 计算每个期间的(1 + 回报)的乘积
-
     product = 1.0
-
     n = len(net_returns)
-
     for r in net_returns.values():
-
         product *= (1 + r)
 
     # 计算几何平均数：乘积的 n 次方根然后减去 1
-
     geom_mean = math.pow(product, 1 / n) - 1
-
     return geom_mean
+```
 
-```py
+
 
 In this implementation, the functionality is correct, but the formatting is less than ideal due to excessive inline comments, unnecessary input validation, and even an import statement placed inside the function. Later in the chapter, we will see how to refine this implementation using CoT and chaining to achieve desirable results even when working with lower-cost models such as GPT-4o mini.
 
@@ -5794,19 +5440,19 @@ This sequence follows two rules – first, multiply the previous number by 2 to 
 
 16 = 8 x 2
 
-The next number should be -4, which is 16 - 20\. However, prompting Copilot to predict the next number in the sequence is not straightforward, as shown in *Figure 9.3*.
+The next number should be -4, which is 16 - 20. However, prompting Copilot to predict the next number in the sequence is not straightforward, as shown in *Figure 9.3*.
 
 ![Figure 9.3: Copilot fails to predict the correct next number](img/supercharged-coding-with-genai-B31534_09_011.png)
 
 Figure 9.3: Copilot fails to predict the correct next number
 
-In this case, Copilot failed to predict the next number accurately, suggesting 4 instead of -4\. This demonstrates that the model did not fully grasp the sequence’s logic. To improve the outcome, we can guide the model by prompting it to reason through the relationship between the current number and the previous one before making a final prediction, as shown in *Figure 9.4*.
+In this case, Copilot failed to predict the next number accurately, suggesting 4 instead of -4. This demonstrates that the model did not fully grasp the sequence’s logic. To improve the outcome, we can guide the model by prompting it to reason through the relationship between the current number and the previous one before making a final prediction, as shown in *Figure 9.4*.
 
 ![Figure 9.4: Reasoning steps provided for the next number](img/supercharged-coding-with-genai-B31534_09_04.png)
 
 Figure 9.4: Reasoning steps provided for the next number
 
-*Figure 9.4* shows that, by adding comments in rows 4-8, Copilot predicted the next number in the sequence correctly and also explained its reasoning for the final number, 6\. Similarly, as we will explore later in this chapter, incorporating reasoning steps into our coding tasks can help the model produce more desirable outcomes.
+*Figure 9.4* shows that, by adding comments in rows 4-8, Copilot predicted the next number in the sequence correctly and also explained its reasoning for the final number, 6. Similarly, as we will explore later in this chapter, incorporating reasoning steps into our coding tasks can help the model produce more desirable outcomes.
 
 ## CoT in the GPT-o series
 
@@ -5855,261 +5501,230 @@ This method involves structuring the reasoning process by referencing functions 
 Expressing these steps in code involves defining each operation as a function, as shown in the following code:
 
 ```
-
 def get_average_return(
-
-net_returns: Dict[str, float], ) -> float:
-
+    net_returns: Dict[str, float], ) -> float:
     gross_returns: np.ndarray = get_gross_returns(net_returns)
-
     gross_average: float = get_geometric_mean(gross_returns)
+    net_average: float = get_net_average(gross_average)
+    return net_average
+```
 
-    net_average: float = get_net_average(gross_average) return net_average
 
-```py
 
-This function does not include any implementation details and only outlines the functions or steps to be completed. Since the functions are not yet implemented, typing their names in an IDE may look like an error, as shown in *Figure 9.9*:
+# 使用 CoT 提示词优化 AI 编程助手
+
+## 引言
+
+本函数不包含任何实现细节，仅概述需要完成的功能或步骤。由于函数尚未实现，在 IDE 中键入其名称时可能会显示错误提示，如图 9.9 所示：
 
 ![Figure 9.9: Error underline in the CoT definition](img/supercharged-coding-with-genai-B31534_09_09.png)
 
-Figure 9.9: Error underline in the CoT definition
+图 9.9：CoT 定义中的错误下划线
 
-This underlying error indicator is expected and resolved as Copilot generates the implementation for the function at hand.
+这种错误提示是预期行为，当 Copilot 为当前函数生成实现后，该提示将自动消失。
 
-This reasoning approach facilitates the generation of accurate and predictable code when working with the AI pair programmer. As each function is implemented (such as `get_gross_returns`, `get_geometric_mean`, etc.), Copilot learns enough context to write the correct provided parameters, how the return value is used, and the expected type hints.
+这种推理方法有助于在与 AI 结对编程时生成准确且可预测的代码。随着每个函数（如`get_gross_returns`、`get_geometric_mean`等）的实现，Copilot 能够学习足够的上下文来正确编写提供的参数、返回值的使用方式以及预期的类型提示。
 
-Additionally, we can predict how Copilot will complete the code and in what order. The implementation will follow the sequence of function calls in `get_average_return`. Indeed, as we press *Enter* twice and start typing `def`, Copilot will suggest an implementation for `get_gross_returns`, as shown in *Figure 9.10*:
+此外，我们可以预测 Copilot 完成代码的方式和顺序。实现将遵循`get_average_return`中的函数调用顺序。实际上，当我们按两次*Enter*并开始键入`def`时，Copilot 会建议`get_gross_returns`的实现，如图 9.10 所示：
 
 ![Figure 9.10: Copilot predicts the implementation of the first called function](img/supercharged-coding-with-genai-B31534_09_10.png)
 
-Figure 9.10: Copilot predicts the implementation of the first called function
+图 9.10：Copilot 预测第一个被调用函数的实现
 
-Once we accept the implementation and hit *Enter* twice again, Copilot will suggest the next function in the call sequence, `get_geometric_mean`, as shown in *Figure 9.11*:
+一旦我们接受该实现并再次按两次*Enter*，Copilot 将建议调用序列中的下一个函数`get_geometric_mean`，如图 9.11 所示：
 
 ![Figure 9.11: Copilot predicting the next function definition](img/supercharged-coding-with-genai-B31534_09_11.png)
 
-Figure 9.11: Copilot predicting the next function definition
+图 9.11：Copilot 预测下一个函数定义
 
-Here, we did not need to type anything. Just a two-line break, resembling the space between `get_average_return` and `get_gross_returns`, was enough to trigger a fully predictable implementation in this file. This demonstrates the optimal use of Copilot, truly leveraging the power of an AI pair programmer. For your reference, here is the full implementation suggested by Copilot:
+在此过程中，我们无需输入任何内容。仅需两次换行（类似于`get_average_return`和`get_gross_returns`之间的间隔），就足以触发该文件中完全可预测的实现。这展示了 Copilot 的最佳使用方式，真正发挥了 AI 结对编程的优势。供参考，以下是 Copilot 建议的完整实现：
 
-```
-
+```py
 def get_gross_returns(
-
-net_returns: Dict[str, float], ) -> np.ndarray:
-
-    gross_returns: np.ndarray = np.array( list(net_returns.values())
-
+    net_returns: Dict[str, float],
+) -> np.ndarray:
+    gross_returns: np.ndarray = np.array(
+        list(net_returns.values())
     ) + 1
+    return gross_returns
 
-    return gross_returns def get_geometric_mean(
+def get_geometric_mean(
+    gross_returns: np.ndarray,
+) -> float:
+    gross_average: float = np.prod(gross_returns) ** (
+        1 / len(gross_returns)
+    )
+    return gross_average
 
-gross_returns: np.ndarray, ) -> float:
-
-    gross_average: float = np.prod(gross_returns) ** ( 1 / len(gross_returns)
-
-    ) return gross_average def get_net_average(
-
-gross_average: float, ) -> float:
-
+def get_net_average(
+    gross_average: float,
+) -> float:
     net_average: float = gross_average - 1
-
     return net_average
-
-```py
-
-This implementation successfully captures the intended logic, and its structuring across different levels of abstraction is superior to what even the most advanced o3 models produce via ChatGPT and OpenAI API. This serves as a strong example of how effective prompting techniques can outperform more powerful and costly models.
-
-Educating your colleagues
-
-Next time you notice a colleague trying to use inline comments in GitHub Copilot such as `# step 1: Compute the gross returns`, suggest they try using CoT instead. This approach will not only be more efficient and a better way to use Copilot, but it will also help the team maintain higher-quality code.
-
-Next, we will explore how to replicate the desired outputs with ChatGPT and OpenAI API, even when using more affordable models such as GPT-4o mini.
-
-## CoT for the geometric mean with ChatGPT
-
-The same CoT approach can be applied to coding tasks, such as implementing a `get_average_return` function that supports negative returns. Rather than supplying the function signature, we will provide a full implementation of `get_average_return` as we did with Copilot and prompt the model to complete the lower-level details. A prompt for this might look like the following:
-
 ```
 
-CONTEXT: 你被提供了一个 Python 函数，该函数包含在{{{ FUNCTION }}}中，调用了一些需要完成的函数。任务：实现缺失的函数。函数：{{{def get_average_return(\n\t\tnet_returns: Dict[str, float],\n) -> float: \n\tgross_returns: np.ndarray = get_gross_returns(net_returns) \n\tgross_average: float = get_geometric_mean(gross_returns) \n\tnet_average: float = get_net_average(gross_average) \n\treturn net_average }}}
+该实现成功捕捉了预期逻辑，其在不同抽象层级上的结构设计优于通过 ChatGPT 和 OpenAI API 生成的最先进的 o3 模型。这有力地证明了有效的提示技术可以超越更强大且更昂贵的模型。
 
+## 教育同事
+
+下次您注意到同事在 GitHub Copilot 中尝试使用内联注释（如`# step 1: Compute the gross returns`）时，建议他们改用 CoT 方法。这种方法不仅更高效，能更好地利用 Copilot，还能帮助团队维护更高质量的代码。
+
+接下来，我们将探讨如何使用 ChatGPT 和 OpenAI API 复现所需输出，即使使用 GPT-4o mini 等更经济的模型也能实现。
+
+## 使用 ChatGPT 实现几何平均数的 CoT
+
+相同的 CoT 方法可应用于编码任务，例如实现一个支持负收益的`get_average_return`函数。我们不提供函数签名，而是像使用 Copilot 时那样提供`get_average_return`的完整实现，并提示模型完成底层细节。提示词可能如下所示：
+
+```text
+CONTEXT: 你被提供了一个 Python 函数，该函数包含在{{{ FUNCTION }}}中，调用了一些需要完成的函数。
+任务：实现缺失的函数。
+函数：{{{def get_average_return(
+    net_returns: Dict[str, float],
+) -> float:
+    gross_returns: np.ndarray = get_gross_returns(net_returns)
+    gross_average: float = get_geometric_mean(gross_returns)
+    net_average: float = get_net_average(gross_average)
+    return net_average }}}
 代码：
-
-```py
-
-This prompt outlines the necessary reasoning steps to generate the correct code. For reference, here is the output produced by ChatGPT using the GPT-4o mini model with the given prompt:
-
 ```
 
+该提示概述了生成正确代码所需的推理步骤。供参考，以下是使用 GPT-4o mini 模型通过 ChatGPT 根据给定提示生成的输出：
+
+```py
 def get_gross_returns(net_returns: Dict[str, float]) -> np.ndarray:
-
     """ ... 省略以节省空间 ... """
-
     return np.array([1 + net_return for net_return in net_returns.values()])
 
 def get_geometric_mean(values: np.ndarray) -> float:
-
     """ ... 省略以节省空间 ... """
-
     return np.prod(values) ** (1 / len(values))
 
 def get_net_average(gross_average: float) -> float:
-
     """ ... 省略以节省空间 ... """
-
     return gross_average - 1
 
 def get_average_return(net_returns: Dict[str, float]) -> float:
-
     gross_returns: np.ndarray = get_gross_returns(net_returns)
-
     gross_average: float = get_geometric_mean(gross_returns)
-
     net_average: float = get_net_average(gross_average)
-
     return net_average
-
-```py
-
-This output is more satisfactory than the baseline, even though it was generated with GPT-4o model instead of the more advanced O-series. It no longer includes inline comments or input validation, which significantly reduces the amount of manual editing required. Later in the chapter, we will see how chaining can help produce even more polished results that are ready to use as is.
-
-Next, we will apply this approach using OpenAI API.
-
-## CoT with OpenAI API
-
-We can leverage CoT prompting and provide a full implementation of `get_average_return` as we did with Copilot and ChatGPT. The system and user prompts may look as follows:
-
 ```
 
-SURROUND = "你被提供了一个 Python 函数，该函数包含在{{{ FUNCTION }}}中，调用了一些需要完成的函数。" SINGLE_TASK = "你的任务是实现缺失的函数。" def get_user_prompt(func: callable) -> str:
+该输出比基线结果更令人满意，尽管它是使用 GPT-4o 模型而非更先进的 O 系列生成的。它不再包含内联注释或输入验证，显著减少了手动编辑的工作量。在本章后续部分，我们将看到链式提示如何帮助生成更完善、可直接使用的结果。
 
+接下来，我们将使用 OpenAI API 应用此方法。
+
+## 使用 OpenAI API 实现 CoT
+
+我们可以利用 CoT 提示，像使用 Copilot 和 ChatGPT 时那样提供`get_average_return`的完整实现。系统提示和用户提示可能如下所示：
+
+```py
+SURROUND = "你被提供了一个 Python 函数，该函数包含在{{{ FUNCTION }}}中，调用了一些需要完成的函数。"
+SINGLE_TASK = "你的任务是实现缺失的函数。"
+
+def get_user_prompt(func: callable) -> str:
     return f"""
-
     函数：{{{{{{ {inspect.getsource(func)} }}}}}}
-
     代码：
-
     """
-
-```py
-
-We will integrate these prompt pieces into an OpenAI API call, including the system prompt, user prompt, and a GPT-4o mini model, as shown here:
-
 ```
 
+我们将这些提示片段集成到 OpenAI API 调用中，包括系统提示、用户提示和 GPT-4o mini 模型，如下所示：
+
+```py
 if __name__ == '__main__':
-
     client: OpenAI = OpenAI()
-
-    system_prompt = f"{SURROUND}  {SINGLE_TASK}" user_prompt = get_user_prompt(get_average_return)
-
+    system_prompt = f"{SURROUND}  {SINGLE_TASK}"
+    user_prompt = get_user_prompt(get_average_return)
     completion: ChatCompletion = client.chat.completions.create(
-
         model="gpt-4o-mini",
-
         messages=[
-
             {"role": "system", "content": system_prompt},
-
             {"role": "user", "content": user_prompt},
-
         ],
-
     )
-
-    output = completion.choices[0].message.content print(output)
-
-```py
-
-Note that the code sample can be found in this book’s repository at `ch9/cot/cot_openai.py`. For reference, here is sample output from the call:
-
+    output = completion.choices[0].message.content
+    print(output)
 ```
 
-import numpy as np
+请注意，代码示例可在本书的仓库中找到，路径为`ch9/cot/cot_openai.py`。供参考，以下是该调用的示例输出：
 
+```py
+import numpy as np
 from typing import Dict
 
 def get_gross_returns(net_returns: Dict[str, float]) -> np.ndarray:
-
     """将净收益转换为毛收益。"""
 
 def get_geometric_mean(gross_returns: np.ndarray) -> float:
-
     """计算一组净收益的几何平均值。返回值："""
 
 def get_net_average(gross_average: float) -> float:
-
     """将毛平均收益转换回净平均收益。"""
 
 def get_average_return(net_returns: Dict[str, float]) -> float:
-
     ... 省略以节省篇幅 ...
-
-```py
-
-Here, we obtained a better implementation than the baseline, maintaining the desired level of abstraction and avoiding input validation and inline comments.
-
-While leveraging CoT is highly effective when using GitHub Copilot, it is not always sufficient to produce ready-to-use code with ChatGPT or OpenAI API. To address this, we can incorporate chaining through follow-up prompts, as we will demonstrate next.
-
-# Using prompt chaining for LLMs
-
-Prompt chaining is another highly effective prompt engineering technique that helps us achieve better results from LLMs. It involves breaking down tasks into smaller, sequential steps that are more efficiently completed individually.
-
-For instance, when implementing `get_average_return`, we may want to enhance ChatGPT’s or OpenAI’s initial output by adding type hints and avoiding inline calculations in the return statement. With GitHub Copilot, we might want to construct a barebones implementation first and add a Google Style docstring later.
-
-Although we could include all these elements in the initial prompt, it is often more natural and effective to start with an implementation that is functionally correct. From there, we can refine the code step by step through a series of follow-up prompts.
-
-## Chaining with ChatGPT
-
-Applying chaining with ChatGPT is very intuitive given that the UI is already designed for a conversational style. The chat history helps us reference previous prompt pieces without needing to retype them.
-
-For instance, say that we wanted to improve the implementation of `get_average_return` with a Google Style docstring rather than an arbitrary one, and type hints to variables in all functions. Including all these elements in one prompt would defy the single-task best practice and result in suboptimal outputs. Instead, we recommend the following approach:
-
-*   For chained prompts with the same context, focus only on the new task
-*   For chained prompts with a different context, such as adding test cases, use a full prompt following the five S’s best practices
-
-For the task of coding `get_average_return`, adding type hints for variables, revising the docstring to be in a Google Style format, and adding a test suite can be done with the following strategy:
-
-*   **Prompt 1**: Write the full code prompt using the five S’s for the `get_average_return` implementation with a CoT.
-*   **Prompt 2**: Add type hints to all variables.
-*   **Prompt 3**: Change the docstring to Google Style.
-*   **Prompt 4**: Write unit tests. In this step, we will specify the test cases we want to cover, creating a new context. As a result, we need to provide a complete prompt that follows the five S’s best practices.
-
-For example, prompt 2, which focuses on the single task of removing comments, is simply as follows:
-
 ```
 
+
+
+在这里，我们获得了一个比基线更好的实现，保持了所需的抽象级别，并避免了输入验证和内联注释。
+
+虽然在使用 GitHub Copilot 时，利用思维链（CoT）非常有效，但对于 ChatGPT 或 OpenAI API，它并不总是足以生成可直接使用的代码。为了解决这个问题，我们可以通过后续提示引入链式调用，接下来我们将进行演示。
+
+# 为 LLM 使用提示链
+
+提示链是另一种非常有效的提示工程技术，可以帮助我们从 LLM 获得更好的结果。它涉及将任务分解为更小、更有序的步骤，这些步骤可以更高效地单独完成。
+
+例如，在实现`get_average_return`时，我们可能希望通过添加类型提示并避免在返回语句中进行内联计算来增强 ChatGPT 或 OpenAI 的初始输出。对于 GitHub Copilot，我们可能希望先构建一个基础实现，然后再添加 Google 风格的文档字符串。
+
+尽管我们可以将所有元素都包含在初始提示中，但通常更自然、更有效的方法是先从一个功能正确的实现开始。然后，我们可以通过一系列后续提示逐步完善代码。
+
+## 与 ChatGPT 进行链式调用
+
+鉴于 ChatGPT 的界面本身就是为对话风格设计的，因此使用链式调用非常直观。聊天历史记录帮助我们引用之前的提示片段，而无需重新输入。
+
+例如，假设我们想要改进`get_average_return`的实现，为其添加 Google 风格的文档字符串（而不是任意格式），并为所有函数中的变量添加类型提示。在一个提示中包含所有这些元素将违背单一任务的最佳实践，并导致次优的输出。相反，我们推荐以下方法：
+
+*   对于具有相同上下文的链式提示，只关注新任务
+*   对于具有不同上下文的链式提示（例如添加测试用例），请使用遵循五个 S 最佳实践的完整提示
+
+对于编码`get_average_return`的任务，为变量添加类型提示、将文档字符串修改为 Google 风格格式以及添加测试套件，可以通过以下策略完成：
+
+*   **提示 1**：使用五个 S 为`get_average_return`实现编写完整的代码提示，并包含思维链。
+*   **提示 2**：为所有变量添加类型提示。
+*   **提示 3**：将文档字符串更改为 Google 风格。
+*   **提示 4**：编写单元测试。在此步骤中，我们将指定要覆盖的测试用例，创建一个新的上下文。因此，我们需要提供一个遵循五个 S 最佳实践的完整提示。
+
+例如，专注于删除注释这一单一任务的提示 2，内容如下：
+
+```
 为所有变量添加类型提示。
-
-```py
-
-This will produce an updated implementation without the inline comments, as shown in *Figure 9.12*.
-
-![Figure 9.12: Added type hints to variables](img/supercharged-coding-with-genai-B31534_09_12.png)
-
-Figure 9.12: Added type hints to variables
-
-The initial implementation has been updated to include type hints for variables across the different functions. For instance, in the first function, `get_gross_returns`, the `gross_returns` variable is now correctly annotated with the `np.ndarray` type and returned in the following line.
-
-In prompt 3, the focus shifts to improving the docstring. We continue with a single-task prompt:
-
 ```
 
+这将生成一个没有内联注释的更新实现，如*图 9.12*所示。
+
+![图 9.12：为变量添加了类型提示](img/supercharged-coding-with-genai-B31534_09_12.png)
+
+图 9.12：为变量添加了类型提示
+
+初始实现已更新，为不同函数中的变量添加了类型提示。例如，在第一个函数`get_gross_returns`中，`gross_returns`变量现在已正确标注为`np.ndarray`类型，并在下一行返回。
+
+在提示 3 中，重点转向改进文档字符串。我们继续使用单一任务提示：
+
+```
 include Google Style docstring.
-
-```py
-
-This prompt is expected to yield a better implementation, as demonstrated in *Figure 9.13*.
-
-![Figure 9.13: Refined docstring](img/supercharged-coding-with-genai-B31534_09_13.png)
-
-Figure 9.13: Refined docstring
-
-The result confirms that we successfully obtained the desired docstring for the `get_gross_return` function in Google Style format. For reference, here are the docstrings generated by ChatGPT for the `get_geometric_mean`, `get_net_average`, and `get_average_return` functions:
-
 ```
 
+该提示预计将产生更好的实现，如*图 9.13*所示。
+
+![图 9.13：改进后的文档字符串](img/supercharged-coding-with-genai-B31534_09_13.png)
+
+图 9.13：改进后的文档字符串
+
+结果证实，我们成功地为`get_gross_return`函数获得了所需的 Google 风格文档字符串。作为参考，以下是 ChatGPT 为`get_geometric_mean`、`get_net_average`和`get_average_return`函数生成的文档字符串：
+
+```
 def get_geometric_mean(gross_returns: np.ndarray) -> float:
 
     """计算毛收益的几何平均值。参数：
@@ -6131,27 +5746,25 @@ def get_geometric_mean(gross_returns: np.ndarray) -> float:
     float: 净收益的几何平均值。"""
 
 ... 省略以节省篇幅 ...
-
-```py
-
-In later chapters of the book, we will explore a more robust approach to generating docstrings, along with additional chained tasks such as input validation, monitoring, and unit testing.
-
-One limitation of the ChatGPT interface is the lack of control over how prompts are constructed and sent to the underlying model, especially as the conversation grows longer. In the next section, we will see how to gain more control over the chat history by using OpenAI API.
-
-## Selective history with OpenAI API
-
-When working with OpenAI API for chained tasks, we can take a selective approach and explicitly choose which parts of the conversation history to include in each prompt.
-
-Let us consider the first three prompts from the previous ChatGPT session:
-
-*   **Prompt 1**: Leverage CoT for the `get_average_return` implementation
-*   **Prompt 2**: Add type hints
-*   **Prompt 3**: Refine the docstring
-
-A straightforward way to replicate this workflow with OpenAI API is to continuously append the chained prompt and the corresponding output to our messages list, as shown here:
-
 ```
 
+在本书的后续章节中，我们将探索一种更健壮的生成文档字符串的方法，以及输入验证、监控和单元测试等其他链式任务。
+
+ChatGPT 界面的一大局限是无法控制提示的构建方式以及发送给底层模型的方式，尤其是在对话变得很长时。在下一节中，我们将看到如何通过使用 OpenAI API 来更好地控制聊天历史记录。
+
+## 使用 OpenAI API 进行选择性历史记录
+
+在使用 OpenAI API 处理链式任务时，我们可以采用选择性方法，明确选择在每次提示中包含对话历史记录的哪些部分。
+
+让我们考虑之前 ChatGPT 会话中的前三个提示：
+
+*   **提示 1**：利用思维链实现`get_average_return`
+*   **提示 2**：添加类型提示
+*   **提示 3**：改进文档字符串
+
+使用 OpenAI API 复制此工作流的一种直接方法是，将链式提示及其对应的输出持续追加到我们的消息列表中，如下所示：
+
+```
 messages = [{"role": "system", "content": system_prompt}]
 
 prompt_1 = get_user_prompt(get_average_return)
@@ -6173,13 +5786,11 @@ completion: ChatCompletion = client.chat.completions.create(
 output: str = completion.choices[0].message.content
 
 messages.append({"role": "assistant", "content": output})
-
-```py
-
-In this naive setup, each user prompt and corresponding model response is appended to the conversation history. By the time we reach `prompt_3`, we expect the output to closely resemble what ChatGPT would generate. For reference, here is a sample response from the API that successfully produced a correct implementation, complete with Google Style docstrings and properly typed variables:
-
 ```
 
+在这种简单的设置中，每个用户提示和相应的模型响应都会被追加到对话历史记录中。当我们到达`prompt_3`时，我们期望输出与 ChatGPT 生成的内容非常相似。作为参考，以下是 API 的一个示例响应，它成功生成了正确的实现，并带有 Google 风格的文档字符串和正确类型的变量：
+
+```
 def get_gross_returns(net_returns: Dict[str, float]) -> np.ndarray:
 
     """将净收益转换为毛收益。参数：
@@ -6193,8 +5804,9 @@ def get_gross_returns(net_returns: Dict[str, float]) -> np.ndarray:
     gross_returns: np.ndarray= np.array([1 + return_value for return_value in net_returns.values()])
 
     return gross_returns
+```
 
-```py
+
 
 For reference, the full script can be found in `ch9/chaining/naive_chaining_openai.py`.
 
@@ -6208,105 +5820,69 @@ As more prompts are added, the total token count increases, which results in hig
 
 A more efficient alternative for longer chains is a selective history strategy, where only the relevant parts of the interaction are passed along. Instead of including the entire interaction history in each follow-up request, we can simply pass the code generated in response to the first prompt, along with a new system prompt tailored to the next transformation task.
 
-To isolate just the code from the assistant’s response, we can use the following utility function:
+To isolate just the code from the assistant's response, we can use the following utility function:
 
 ```
-
 def get_refactor_user_prompt(assistant_output: str) -> str:
-
-    code: str = re.sub( r"(.*?)```pypython(.*?)```(.*)", r"\2",
-
+    code: str = re.sub(
+        r"(.*?)```pypython(.*?)```(.*)", r"\2",
         assistant_output,
-
         flags=re.DOTALL
-
     ).strip()
-
     user_prompt: str = f"""
-
 OLD: {{{{{{ {code} }}}}}}
-
 REFACTORED:
-
 """
-
     return user_prompt
-
-```py
+```
 
 This extracts the relevant code and formats it into a new user prompt for the next step in the chain.
 
 In contrast to the static system prompt used in the naive approach, we now update the system prompt with each task:
 
 ```
-
 prompt_1: str = f"{SURROUND} {SINGLE_TASK}"
-
-prompt_2: str = "You are provided with a Python code enclosed in {{{ FUNCTION }}}. Your task is to add type hints to all variables." prompt_3: str = "You are provided with a Python code enclosed in {{{ FUNCTION }}}. Your task is to include Google Style docstring."
-
-```py
+prompt_2: str = "You are provided with a Python code enclosed in {{{ FUNCTION }}}. Your task is to add type hints to all variables."
+prompt_3: str = "You are provided with a Python code enclosed in {{{ FUNCTION }}}. Your task is to include Google Style docstring."
+```
 
 We can then use a `prompts` dictionary to associate each prompt with the appropriate input-generation function, linking `prompt_1` to `get_user_prompt` for the initial implementation, and the subsequent prompts to `get_refactor_user_prompt` for the refactoring steps:
 
 ```
-
 prompts: Dict[str, callable] = {
-
     prompt_1: get_user_prompt,
-
     prompt_2: get_refactor_user_prompt,
-
     prompt_3: get_refactor_user_prompt}
-
-```py
+```
 
 This allows us to generate the user prompt dynamically for each task using the correct function:
 
 ```
-
 for prompt, func in prompts.items():
-
     completion: ChatCompletion = client.chat.completions.create(
-
         model="gpt-4o-mini",
-
         messages=[
-
             {"role": "system", "content": prompt},
-
             {"role": "user", "content": func(next_input)},
-
         ],
-
     )
-
     next_input: str = completion.choices[0].message.content
-
-```py
+```
 
 Notice how each API call now contains only a system prompt and a single user message. This keeps the interaction focused, passing along only what is necessary rather than the full chain of previous prompts and outputs.
 
 For reference, here is a sample output from `prompt_3` using the selective history strategy:
 
 ```
-
 def get_gross_returns(net_returns: Dict[str, float]) -> np.ndarray:
-
     """
-
     Convert net returns to gross returns. Gross Return is calculated as:
-
     Gross Return = 1 + Net Return. Args:
-
         net_returns (Dict[str, float]): 一个字典，键是标识符（例如，资产名称），值是对应的净收益。Returns:
-
         np.ndarray: 从提供的净收益中派生出的总收益数组。"""
-
     gross_returns: np.ndarray = np.array([1 + net_return for net_return in net_returns.values()])
-
     return gross_returns
-
-```py
+```
 
 This output mirrors the quality of the naive approach, including type hints and a Google Style docstring. The key difference is efficiency: using selective history, we reduced the token count to just 296, which is less than 25% of the naive approach, as shown in *Figure 9.15*:
 
@@ -6326,19 +5902,17 @@ When working with Copilot for code completion tasks, we can also leverage chaini
 
 For example, a chaining flow to extend `get_average_return` with a docstring and input validation might look as follows:
 
-1.  **Initial task**: Implement `get_average_return` with CoT.
-2.  **Chained task 2**: Add docstrings to all functions.
-3.  **Chained task 3**: Add input validation.
+1. **Initial task**: Implement `get_average_return` with CoT.
+2. **Chained task 2**: Add docstrings to all functions.
+3. **Chained task 3**: Add input validation.
 
 After generating the initial implementation of `get_average_return`, as shown earlier in the chapter, we can proceed to the second chained task, which focuses on adding docstrings to all functions in the file.
 
 In VS Code, we can use Copilot Edits for this task by opening the chat window and selecting **Edit**. We will ensure that the working set includes the current file, `ch9/chaining/get_average_return.py`, and enter the following prompt:
 
 ```
-
 Add Google Style docstring to all functions.
-
-```py
+```
 
 This prompt will result in suggestions for adding type hints to the variables, as shown in *Figure 9.16*.
 
@@ -6351,10 +5925,8 @@ Here, we can see that Copilot correctly added a docstring to all functions with 
 In PyCharm, open GitHub Copilot Chat by clicking the Copilot icon in the bottom menu and selecting **Open GitHub Copilot Chat** or using the *Ctrl* + *Shift* + *C* keyboard shortcut. Enter the following prompt:
 
 ```
-
 Add Google Style docstring to all functions.
-
-```py
+```
 
 Copilot will suggest the necessary edits, adding a docstring to all functions, as seen in *Figure 9.17*:
 
@@ -6370,104 +5942,114 @@ In this chapter, we explored how to achieve desirable outcomes from LLMs by effe
 
 With CoT prompting, we saw how introducing reasoning steps into our prompts enables the model to handle more nuanced challenges, such as implementing a geometric mean function that supports negative net returns. We used function names as intermediate reasoning steps, while relying on Copilot, ChatGPT, and OpenAI API to fill in the implementation details.
 
-Through chaining, we began with an initial implementation that is functionally correct and iteratively improved by adding type hints and refining docstrings. When using OpenAI API, we introduced a selective history approach to make chaining more efficient, which still holds as the chain of tasks gets longer.
 
-In the next chapter, we will delve deeper into refactoring code with GenAI applications. Later in the book, we will introduce advanced prompt engineering techniques at various stages of the SDLC.
 
-# Quiz time
+通过链式调用，我们从最初功能正确的实现开始，逐步添加类型提示并完善文档字符串，实现迭代改进。在使用 OpenAI API 时，我们引入了选择性历史记录方法，使链式调用更加高效，且随着任务链变长，该方法依然有效。
 
-Before you proceed to the next chapter, make sure that you can confidently answer the following questions:
+在下一章中，我们将深入探讨使用 GenAI 应用进行代码重构。在本书后续部分，我们将在 SDLC 的各个阶段介绍高级提示工程技术。
 
-**Question 1**: Is prompt engineering always necessary when working with GenAI?
+## 测验时间
 
-**Answer**: Not always. For tasks with a smaller scope, such as implementing a short function, the five S’s framework is often enough to guide the model toward a good result. Prompt engineering becomes more important when the task grows in complexity, requiring us to either break it into smaller parts or guide the model with reasoning steps to help it succeed.
+在进入下一章之前，请确保你能自信地回答以下问题：
 
-**Question 2**: How is CoT applied with GitHub Copilot?
+**问题 1**：使用 GenAI 时，是否总是需要提示工程？
 
-**Answer**: To apply CoT with Copilot, we specify our reasoning steps in abstracted functions. This approach helps Copilot understand the reasoning behind the desired implementation, allowing it to generate the next lines of code with minimal input, often just by hitting *Enter*.
+**答案**：并非总是如此。对于范围较小的任务，例如实现一个短函数，`five S’s` 框架通常足以引导模型获得良好结果。当任务复杂度增加时，提示工程变得更加重要，这要求我们要么将任务分解为更小的部分，要么通过推理步骤引导模型，以帮助其成功。
 
-**Question 3**: Is chat history irrelevant when using prompt chaining?
+**问题 2**：如何将 CoT 应用于 GitHub Copilot？
 
-**Answer**: No. In chaining, we make use of the previously provided context and supporting data, such as code specifications and reasoning steps, and refer to them again, just as we would reference variables in our code. When additional context is needed, such as test cases to include in our test suite, we rebuild the full prompt.
+**答案**：要将 CoT 应用于 Copilot，我们在抽象函数中指定推理步骤。这种方法帮助 Copilot 理解所需实现背后的推理，使其只需极少的输入（通常只需按 *Enter* 键）即可生成后续代码行。
 
-# Further reading
+**问题 3**：使用提示链时，聊天历史是否无关紧要？
 
-To learn more about the topics that were covered in this chapter, refer to the following resources:
+**答案**：不是。在链式调用中，我们利用先前提供的上下文和支持数据（如代码规范和推理步骤），并再次引用它们，就像在代码中引用变量一样。当需要额外上下文（例如要包含在测试套件中的测试用例）时，我们会重建完整的提示。
 
-*   Geometric mean in financial applications, Wikipedia: [`en.wikipedia.org/wiki/Geometric_mean#Financial`](https://en.wikipedia.org/wiki/Geometric_mean#Financial)
-*   OpenAI learning to reason (CoT): [`openai.com/index/learning-to-reason-with-llms/`](https://openai.com/index/learning-to-reason-with-llms/)
+## 延伸阅读
 
-|  
-#### Unlock this book’s exclusive benefits now
+要了解本章所涵盖主题的更多信息，请参阅以下资源：
 
-Scan this QR code or go to [packtpub.com/unlock](http://packtpub.com/unlock), then search for this book by name. | ![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
-| *Note: Keep your purchase invoice ready before you start.* |
+*   金融应用中的几何平均数，维基百科：[`en.wikipedia.org/wiki/Geometric_mean#Financial`](https://en.wikipedia.org/wiki/Geometric_mean#Financial)
 
-# 10
+*   OpenAI 学习推理（CoT）：[`openai.com/index/learning-to-reason-with-llms/`](https://openai.com/index/learning-to-reason-with-llms/)
 
-# Refactoring Code with GenAI
+|  |  |
+|---|---|
+| #### 立即解锁本书专属福利<br>扫描此二维码或访问 [packtpub.com/unlock](http://packtpub.com/unlock)，然后按书名搜索本书。 | ![白底二维码图片  AI 生成内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
+| *注意：开始前请准备好您的购买发票。* |  |
 
-Software developers write in programming languages to instruct a computer to perform specific tasks. The source code in the programming language is translated by a compiler or interpreter into executable computer instructions. One might conclude that programming is only artificial communication with a computer, but it is much more than that.
+# 第 10 章
 
-The true, implicit goal of a computer program is to communicate with other developers. Once code is written, it is frequently read many times, hours, weeks, or even years later, by the same or other developers. The developers will read the code to understand it, debug it, and integrate it with other systems. The goal must be to communicate with the precision required by software, while maintaining clarity for future developers.
+# 使用 GenAI 重构代码
 
-Thus, code is written once but read many times. Before GenAI code generation became common, Python practitioners invested significant effort into code quality and style. Today, we can use prompting techniques with GenAI to enhance code quality and style more efficiently.
+软件开发人员使用编程语言编写代码，以指示计算机执行特定任务。编程语言中的源代码由编译器或解释器转换为可执行的计算机指令。有人可能会认为编程只是与计算机的人工通信，但它的意义远不止于此。
 
-In *Chapter 7*, we introduced techniques for quickly reading and debugging GenAI-generated code. In this chapter, we will focus on using GenAI for **refactoring**, which means rewriting existing code to improve readability, structure, or performance while preserving its original functionality.
+计算机程序真正隐含的目标是与开发人员进行沟通。代码一旦编写完成，就会在数小时、数周甚至数年后被同一或其他开发人员频繁阅读。开发人员阅读代码是为了理解、调试并将其与其他系统集成。目标必须是以软件所需的精确度进行沟通，同时为未来的开发人员保持清晰度。
 
-We will examine a poorly implemented function that computes the distance between two matrices. By applying the five S’s framework for prompt precision as introduced in *Chapter 4*, we will convert a nested loop into a vectorized operation. With **chain-of-thought** (**CoT**) prompting, we will restructure the function and delegate implementation details to GitHub Copilot, ChatGPT, and OpenAI API.
+因此，代码只编写一次，但会被阅读多次。在 GenAI 代码生成普及之前，Python 从业者在代码质量和风格上投入了大量精力。如今，我们可以利用 GenAI 的提示技术更高效地提升代码质量和风格。
 
-Topics covered in this chapter include the following:
+在*第 7 章*中，我们介绍了快速阅读和调试 GenAI 生成代码的技术。在本章中，我们将重点介绍如何使用 GenAI 进行**重构**，即在保留原有功能的同时，重写现有代码以提高可读性、结构或性能。
 
-*   Introducing code refactoring
-*   Refactoring for better structure with GenAI
-*   Refactoring for performance with GenAI
+我们将研究一个实现不佳的函数，该函数用于计算两个矩阵之间的距离。通过应用*第 4 章*中介绍的用于提示精确性的 `five S’s` 框架，我们将把嵌套循环转换为向量化操作。借助**思维链**（**CoT**）提示，我们将重构该函数，并将实现细节委托给 GitHub Copilot、ChatGPT 和 OpenAI API。
 
-# Technical requirements
+本章涵盖的主题包括：
 
-To get the most out of this chapter, ensure you have the following:
+*   介绍代码重构
 
-*   GitHub Copilot account
-*   IDE – either VS Code or PyCharm
-*   OpenAI account with access to OpenAI API
-*   Access to the book’s repository, available at [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
-*   Virtual environment set up in VS Code or PyCharm
-*   OpenAI API token
+*   使用 GenAI 优化代码结构
 
-For assistance setting up a GitHub Copilot account, refer to *Chapter 3*. For instructions on setting up OpenAI API access and token generation, see *Chapter 2*. If you need help creating an OpenAI account or setting up a virtual environment in your IDE, refer to *Appendix* for detailed guidance.
+*   使用 GenAI 优化代码性能
 
-# Introducing code refactoring
+## 技术要求
 
-Code is intended as communication to future software developers. Code that effectively and clearly communicates the purpose and mechanisms is described as **clean code**.
+为充分利用本章内容，请确保你具备以下条件：
 
-As described by Robert C. Martin (better known as *Uncle Bob*), clean code can be achieved through refactoring. Code refactoring is not merely modifying code, but a disciplined approach to continuously improving code. One aspect is removing the indiscriminate **code smell** that qualitatively characterizes poorly written code (see *Further reading*). A second aspect is improving the code’s actual design, which should improve its readability and maintainability. This is critical since firms spend an estimated 75% of their software development costs on the evolution and maintenance of software (Sommerville).
+*   GitHub Copilot 账户
 
-Software developers frequently dedicate time to refactoring, which involves rewriting sections of existing code while keeping the original functionality and purpose intact. The goal is to improve readability, structure, or performance. This is particularly evident in **Agile** software development, where continuous refactoring is linked to the sustainable evolution of code. The **Extreme Programming** (**XP**) agile methodology explicitly embraces refactoring along with ideals of collective ownership and the use of **Test-Driven Development** (**TDD**), as will be discussed in *Chapter 13*.
+*   IDE——VS Code 或 PyCharm
 
-IDEs such as PyCharm and VS Code offer built-in tools for tasks such as extracting variables, functions, and methods, renaming code elements, and formatting code. Still, they fall short when it comes to more complex scenarios such as extracting a function from non-consecutive lines of code.
+*   可访问 OpenAI API 的 OpenAI 账户
 
-Next, we will use an example of a function that computes two types of distances and identify hidden issues caused by poor implementation. Later in the chapter, we will refactor it using GenAI tools.
+*   访问本书的代码库，地址为 [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
 
-## Manhattan and Euclidean distance
+*   在 VS Code 或 PyCharm 中设置的虚拟环境
 
-In *Chapter 7*, we introduced the **Manhattan distance** between two matrices, also known as the **L1 norm**, defined as the sum of absolute differences between corresponding elements. The code example provided used a *Flask* application that receives matrix data through HTTP requests. If you need a refresher on this topic, refer to *Chapter 7*.
+*   OpenAI API 令牌
 
-Another way to measure the distance between matrices is the **Euclidean distance**, which is simply the straight-line distance. In two dimensions, the distance between points *(x1, y1)* and *(x2,y2)* is calculated as follows:
+有关设置 GitHub Copilot 账户的帮助，请参阅*第 3 章*。有关设置 OpenAI API 访问和令牌生成的说明，请参阅*第 2 章*。如果你需要创建 OpenAI 账户或在 IDE 中设置虚拟环境的帮助，请参阅*附录*获取详细指导。
+
+# 介绍代码重构
+
+代码旨在与未来的软件开发人员进行沟通。能够有效且清晰地传达目的和机制的代码被称为**整洁代码**。
+
+正如 Robert C. Martin（更为人熟知的名字是 *Uncle Bob*）所描述的那样，整洁代码可以通过重构来实现。代码重构不仅仅是修改代码，而是一种持续改进代码的规范化方法。一个方面是消除无差别的**代码异味**，这些异味从质量上表征了编写不佳的代码（参见*延伸阅读*）。第二个方面是改进代码的实际设计，这应提高其可读性和可维护性。这一点至关重要，因为企业估计将约 75% 的软件开发成本用于软件的演化和维护（Sommerville）。
+
+软件开发人员经常投入时间进行重构，即在保持原有功能和目的不变的情况下重写现有代码的某些部分。目标是提高可读性、结构或性能。这在**敏捷**软件开发中尤为明显，持续重构与代码的可持续演化密切相关。**极限编程**（**XP**）敏捷方法论明确拥抱重构，并秉持集体所有权和**测试驱动开发**（**TDD**）的理念，这将在*第 13 章*中讨论。
+
+PyCharm 和 VS Code 等 IDE 提供了内置工具，用于提取变量、函数和方法、重命名代码元素以及格式化代码等任务。然而，在更复杂的场景中，例如从非连续的代码行中提取函数，这些工具就显得力不从心了。
+
+接下来，我们将使用一个计算两种类型距离的函数示例，并识别因实现不佳而导致的隐藏问题。在本章后续部分，我们将使用 GenAI 工具对其进行重构。
+
+## 曼哈顿距离和欧几里得距离
+
+在*第 7 章*中，我们介绍了两个矩阵之间的**曼哈顿距离**，也称为**L1 范数**，定义为对应元素之间绝对差的总和。提供的代码示例使用了 *Flask* 应用程序，通过 HTTP 请求接收矩阵数据。如果你需要回顾该主题，请参阅*第 7 章*。
+
+另一种衡量矩阵之间距离的方法是**欧几里得距离**，它本质上就是直线距离。在二维空间中，点 *(x1, y1)* 和 *(x2, y2)* 之间的距离计算如下：
 
 ![](img/supercharged-coding-with-genai-B31534_10_001.png)
 
-When applied to a pair of two-dimensional matrices 𝑋 and 𝑌 of the same shape (with the same number of rows and columns), the distance is calculated as follows:
+
+
+当应用于一对形状相同（行数和列数相同）的二维矩阵`X`和`Y`时，距离的计算方式如下：
 
 ![](img/supercharged-coding-with-genai-B31534_10_002.png)
 
-This measure is also referred to as the **L2 norm** or **Frobenius** norm. It is widely used in tasks such as image similarity and machine learning, where it often represents the *squared error* of a prediction.
+该度量也被称为**L2范数**或**Frobenius范数**。它广泛应用于图像相似性和机器学习等任务中，在这些任务中，它通常表示预测的*平方误差*。
 
-### Implementing the distance function
+### 实现距离函数
 
-If we want to implement a function that computes both L1 and L2 norms based on a request, one way to approach this is to build upon our *Chapter 7* implementation of the Manhattan distance (L1) and extend it to include the Euclidean distance (L2) as well. A sample implementation, although poorly written, is as follows:
+如果我们想根据请求实现一个同时计算L1和L2范数的函数，一种方法是在*第7章*中曼哈顿距离（L1）的实现基础上进行构建，并扩展以包含欧几里得距离（L2）。以下是一个示例实现，虽然编写得不太好：
 
 ```
-
 @app.route("/distances", methods=["POST"])
 
 def calculate_distance():
@@ -6491,69 +6073,65 @@ def calculate_distance():
         for i in range(len(a)): for j in range(len(a[i])):
 
                 dist_2 += (a[i][j] - b[i][j]) ** 2 dist = np.sqrt(dist_2) return jsonify({"distance": dist})
-
-```py
-
-![](img/supercharged-coding-with-genai-31.png)**Quick tip**: Enhance your coding experience with the **AI Code Explainer** and **Quick Copy** features. Open this book in the next-gen Packt Reader. Click the **Copy** button
-
-(**1**) to quickly copy code into your coding environment, or click the **Explain** button
-
-(**2**) to get the AI assistant to explain a block of code to you.
-
-![A white background with a black text  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-image_%282%291.png)
-
-![](img/supercharged-coding-with-genai-41.png)**The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR visit [packtpub.com/unlock](https://packtpub.com/unlock), then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
-
-![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
-
-Maintaining this code may be challenging. For example, reading the parameters `a` and `b` is duplicated, so if we want to add validations such as checking that both matrices have the same shape, we need to do it twice. Such duplication of code is considered poor programming practice. If we plan to add unit tests, every test needs to mock the request. Adding another distance function would make the function even longer and harder to read.
-
-Next, we will categorize the several types of refactoring and see how they apply to this example.
-
-## Types of refactoring
-
-When we refactor code, our goal is to maintain its functionality while improving its quality. There is always a risk that the modifications will break the code or inadvertently change the functionality. To avoid this, unit tests should be in place before making any significant changes to ensure that the code still runs correctly. In addition, refactoring should be performed as a set of incremental changes that do not alter the behavior of the code.
-
-The term **refactoring** alone is not specific enough to define a single task, according to the **five S’s framework** introduced in *Chapter 4*. The changes we aim to make can vary from simple tasks such as renaming a variable to more extensive efforts such as redesigning an entire module.
-
-To achieve clean code, there are several common refactoring approaches. First, larger and more complex functions should be divided into several that perform a single task. Second, duplicate code should be removed or abstracted by the **Do not Repeat Yourself** (**DRY**) principle. Variables and functions should be named for clarity. This principle also applies to arbitrary numeric constants and strings, so there should not be hardcoded values (also referred to as **magic numbers**), but instead have these values assigned to a meaningful constant name.
-
-We typically divide refactoring tasks into three categories:
-
-*   **Readability**: This includes tasks such as renaming objects, removing redundant imports or excessive comments, introducing constants instead of hardcoded numbers, or adding type hints. For example, within the implementation of `calculate_distance`, we might change the name of the variable `a` to `df1` to indicate that it represents a matrix in the request. We might also want to add type hints to the request parameters.
-*   **Structure change**: This involves organizing code in a better way, such as extracting long code blocks into functions or classes. For example, within the implementation of `calculate_distance`, we might replace `print` statements with `logger` calls, improving how our code handles output. We might also extract the `L1` and `L2` calculations into separate functions.
-*   **Performance**: This means adjusting the implementation to better handle space or runtime constraints. For example, within the implementation of `calculate_distance`, instead of using a nested `for` loop to calculate `L2`, we might apply vectorization using the *NumPy* library to improve efficiency.
-
-There are already good capabilities for refactoring code, particularly for readability, using the built-in tools of our IDEs, as we will see next.
-
-## Improving readability before GenAI
-
-Modern IDEs such as VS Code and PyCharm offer built-in refactoring tools that help improve code readability. For example, in PyCharm, we can right-click a parameter we would like to rename and select **Refactor** | **Rename** to update the variable and all its references within the relevant scope (in this case, the `calculate_distance` function). This option is illustrated in *Figure 10.1*.
-
-![Figure 10.1: PyCharm built-in refactoring tools for refactoring/renaming](img/supercharged-coding-with-genai-B31534_10_1.png)
-
-Figure 10.1: PyCharm built-in refactoring tools for refactoring/renaming
-
-This figure also highlights other refactoring options such as changing a callable signature, extracting constants or methods, and more. The authors frequently use these features when refining existing code.
-
-Similarly, VS Code allows us to right-click the parameter we want to change and select **Rename Symbol** to update the variable and all its references within the relevant scope, as shown in *Figure 10.2*.
-
-![Figure 10.2: VS Code Rename Symbol](img/supercharged-coding-with-genai-B31534_10_2.png)
-
-Figure 10.2: VS Code Rename Symbol
-
-The **Rename Symbol** option appears fourth from the bottom in the figure and performs a similar renaming operation as in PyCharm.
-
-Next, we will explore the limitations of these built-in tools. Later in the chapter, we will use GenAI to address those challenges.
-
-## Limitations of code refactoring with IDE tools
-
-PyCharm and VS Code offer powerful refactoring features, but these are still limited.
-
-For example, we may want to extract argument parsing logic for `a`, `b`, and `dist_type` into a separate function, such as the following:
-
 ```
 
+![](img/supercharged-coding-with-genai-31.png)**快速提示**：使用**AI代码解释器**和**快速复制**功能增强您的编码体验。在下一代Packt Reader中打开本书。点击**复制**按钮（**1**）可快速将代码复制到您的编码环境中，或点击**解释**按钮（**2**）让AI助手为您解释代码块。
+
+![白色背景上的黑色文本 AI生成的内容可能不正确。](img/supercharged-coding-with-genai-image_%282%291.png)
+
+![](img/supercharged-coding-with-genai-41.png)**下一代Packt Reader**随本书购买免费包含。扫描二维码或访问[packtpub.com/unlock](https://packtpub.com/unlock)，然后使用搜索栏按名称查找本书。请仔细核对显示的版本，确保您获得正确的版本。
+
+![白色背景上的二维码 AI生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+
+维护这段代码可能具有挑战性。例如，读取参数`a`和`b`的代码是重复的，因此如果我们想添加验证（例如检查两个矩阵是否具有相同形状），我们需要执行两次。这种代码重复被认为是不良的编程实践。如果我们计划添加单元测试，每个测试都需要模拟请求。添加另一个距离函数会使函数变得更长且更难阅读。
+
+接下来，我们将对几种重构类型进行分类，并看看它们如何应用于此示例。
+
+## 重构的类型
+
+当我们重构代码时，我们的目标是在保持功能的同时提高其质量。修改总是存在破坏代码或无意中改变功能的风险。为避免这种情况，在进行任何重大更改之前，应确保单元测试到位，以确保代码仍然正确运行。此外，重构应作为一系列不改变代码行为的增量更改来执行。
+
+根据*第4章*中介绍的**五个S框架**，仅“重构”一词不足以定义一个单一任务。我们想要进行的更改可以从重命名变量等简单任务到重新设计整个模块等更广泛的努力。
+
+为了实现整洁的代码，有几种常见的重构方法。首先，较大且较复杂的函数应被划分为多个执行单一任务的函数。其次，重复代码应被移除或通过**不要重复自己**（**DRY**）原则进行抽象。变量和函数应命名清晰。这一原则也适用于任意数字常量和字符串，因此不应有硬编码值（也称为**魔法数字**），而应将这些值赋给有意义的常量名。
+
+我们通常将重构任务分为三类：
+
+*   **可读性**：这包括重命名对象、移除冗余导入或过多注释、引入常量代替硬编码数字、或添加类型提示等任务。例如，在`calculate_distance`的实现中，我们可能会将变量`a`的名称改为`df1`，以表明它代表请求中的矩阵。我们还可能希望为请求参数添加类型提示。
+
+*   **结构变更**：这涉及以更好的方式组织代码，例如将长代码块提取到函数或类中。例如，在`calculate_distance`的实现中，我们可能会用`logger`调用替换`print`语句，改进代码处理输出的方式。我们还可能将`L1`和`L2`的计算提取到单独的函数中。
+
+*   **性能**：这意味着调整实现以更好地处理空间或运行时约束。例如，在`calculate_distance`的实现中，我们可以使用*NumPy*库应用向量化，而不是使用嵌套的`for`循环来计算`L2`，以提高效率。
+
+对于重构代码，已经有很好的能力，特别是对于可读性，使用我们IDE的内置工具，我们接下来将看到。
+
+## 在GenAI之前提高可读性
+
+VS Code和PyCharm等现代IDE提供了内置的重构工具，有助于提高代码可读性。例如，在PyCharm中，我们可以右键单击要重命名的参数，选择**重构** | **重命名**，以更新变量及其在相关作用域（在本例中为`calculate_distance`函数）内的所有引用。此选项在*图10.1*中进行了说明。
+
+![图10.1：PyCharm内置的重构/重命名工具](img/supercharged-coding-with-genai-B31534_10_1.png)
+
+图10.1：PyCharm内置的重构/重命名工具
+
+此图还突出显示了其他重构选项，例如更改可调用签名、提取常量或方法等。作者在优化现有代码时经常使用这些功能。
+
+类似地，VS Code允许我们右键单击要更改的参数，选择**重命名符号**，以更新变量及其在相关作用域内的所有引用，如*图10.2*所示。
+
+![图10.2：VS Code重命名符号](img/supercharged-coding-with-genai-B31534_10_2.png)
+
+图10.2：VS Code重命名符号
+
+**重命名符号**选项在图中从底部数第四个，执行与PyCharm中类似的重命名操作。
+
+接下来，我们将探讨这些内置工具的局限性。在本章后面，我们将使用GenAI来应对这些挑战。
+
+## IDE工具重构代码的局限性
+
+PyCharm和VS Code提供了强大的重构功能，但这些功能仍然有限。
+
+例如，我们可能希望将`a`、`b`和`dist_type`的参数解析逻辑提取到一个单独的函数中，如下所示：
+
+```
 def parse_request_parameters(r: request) -> Tuple[np.ndarray, np.ndarray, str]:
 
     a = np.array(r["df1"])
@@ -6561,20 +6139,25 @@ def parse_request_parameters(r: request) -> Tuple[np.ndarray, np.ndarray, str]:
     b = np.array(r["df2"])
 
     dist_type = r["distance"] return a, b, dist_type
+```
 
-```py
+这种结构重构有助于减少代码重复。然而，当前的IDE工具无法将这三个参数提取到一个函数中，因为在原始实现中它们不是写在连续的行中，如*图10.3*所示。
 
-This kind of structural refactoring helps reduce code duplication. However, current IDE tools are unable to extract these three parameters into a single function because they are not written in consecutive lines in the original implementation, as shown in *Figure 10.3*.
+![图10.3：将代码块提取到函数的局限性](img/supercharged-coding-with-genai-B31534_10_3.png)
 
-![Figure 10.3: Limitation of extracting a code block to a function](img/supercharged-coding-with-genai-B31534_10_3.png)
 
-Figure 10.3: Limitation of extracting a code block to a function
 
-![A magnifying glass on a black background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-11.png)**Quick tip**: Need to see a high-resolution version of this image? Open this book in the next-gen Packt Reader or view it in the PDF/ePub copy.
+## Figure 10.3: Limitation of extracting a code block to a function
 
-![](img/supercharged-coding-with-genai-21.png)**The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR go to [packtpub.com/unlock](https://www.packtpub.com/unlock), then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
+![A magnifying glass on a black background AI-generated content may be incorrect.](img/supercharged-coding-with-genai-11.png)
 
-![A qr code on a white background  AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
+**Quick tip**: Need to see a high-resolution version of this image? Open this book in the next-gen Packt Reader or view it in the PDF/ePub copy.
+
+![The next-gen Packt Reader](img/supercharged-coding-with-genai-21.png)
+
+**The next-gen Packt Reader** is included for free with the purchase of this book. Scan the QR code OR go to [packtpub.com/unlock](https://www.packtpub.com/unlock), then use the search bar to find this book by name. Double-check the edition shown to make sure you get the right one.
+
+![A qr code on a white background AI-generated content may be incorrect.](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
 In this figure, we cannot extract `dist_type`, `a`, and `b` into a separate function since the lines are not written in a continuous block. As functions become more complex, this approach might no longer be practical.
 
@@ -6590,31 +6173,26 @@ When refactoring code, we want to include the old implementation as an additiona
 
 When reviewing the implementation of the `calculate_distance` function, we can break it down into three main steps:
 
-1.  Extracting the request parameters
-2.  Deciding whether to compute L1 (Manhattan) or L2 (Euclidean) distance
-3.  Calculating the distance
+1. Extracting the request parameters
+2. Deciding whether to compute L1 (Manhattan) or L2 (Euclidean) distance
+3. Calculating the distance
 
 A CoT prompt that reflects these steps could look like this:
 
 ```
-
 @app.route("/distances", methods=["POST"])
-
 def calculate_distance():
-
     a, b, dist_type = parse_request_parameters(request)
-
     dist_func = {"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type)
-
-    dist = dist_func(a, b) return jsonify({"distance": dist})
-
-```py
+    dist = dist_func(a, b)
+    return jsonify({"distance": dist})
+```
 
 In this high-level implementation, we can observe the three main steps:
 
-1.  Call a function called `parse_request_parameters` that should return the values for `a`, `b`, and `dist_type`.
-2.  Map `dist_function` based on the value of `dist_type` from the request.
-3.  Compute the distance using `a` and `b`.
+1. Call a function called `parse_request_parameters` that should return the values for `a`, `b`, and `dist_type`.
+2. Map `dist_function` based on the value of `dist_type` from the request.
+3. Compute the distance using `a` and `b`.
 
 Note that we have considerable flexibility in how we map `dist_type` to a function. This could involve more than an inline dictionary, such as using a function or an external dictionary. A less Pythonic but also acceptable approach would be to use a `switch-case` structure or an `if-else` block.
 
@@ -6645,40 +6223,25 @@ Here, Copilot effectively used the context from the previous version of the func
 For reference, here are the three implementations Copilot generated:
 
 ```
-
 def parse_request_parameters(request):
-
     data = request.get_json()
-
     a = np.array(data.get("df1"))
-
     b = np.array(data.get("df2"))
-
     dist_type = data.get("distance")
-
     return a, b, dist_type
 
 def get_manhattan_dist(a, b):
-
     print("Info: computing L1 distance...")
-
     return np.sum(np.abs(a - b))
 
 def get_euclidean_dist(a, b):
-
     print("Info: computing L2 distance...")
-
     dist_2 = 0
-
     for i in range(len(a)):
-
         for j in range(len(a[i])):
-
             dist_2 += (a[i][j] - b[i][j]) ** 2
-
     return np.sqrt(dist_2)
-
-```py
+```
 
 These functions mirror the original logic from `calculate_distance` while offering improved abstraction and avoiding code duplication. In a later section of the chapter, we will explore how to refactor for performance, including replacing nested loops with vectorized operations.
 
@@ -6691,16 +6254,14 @@ Just like GitHub Copilot, we can also make use of ChatGPT and OpenAI API to refa
 A structural refactoring prompt for ChatGPT can follow this general template:
 
 ```
-
 CONTEXT: You are provided with
-
-1\. Python function enclosed with {{{ fUNCTION }}} with calls to missing implementations. 2\. Old implementation enclosed with {{{ OLD }}} for reference. TASK: implement the missing functions. FUNCTION: {{{ ... omitted for brevity ... }}}
-
+1. Python function enclosed with {{{ fUNCTION }}} with calls to missing implementations.
+2. Old implementation enclosed with {{{ OLD }}} for reference.
+TASK: implement the missing functions.
+FUNCTION: {{{ ... omitted for brevity ... }}}
 OLD: {{{ ... omitted for brevity ...}}}
-
 CODE:
-
-```py
+```
 
 Note that in contrast to CoT for new code, refactoring prompts requires giving ChatGPT both the new structure of the function and the reference implementation enclosed in `{{{ OLD }}}`. This format is like how we prompt Copilot and produces desirable results that preserve functionality, even when using more cost-effective models such as *GPT-4o*. *Figure 10.7* shows the output we received from *GPT-4o* for this prompt.
 
@@ -6710,203 +6271,173 @@ Figure 10.7: ChatGPT suggested refactoring
 
 Here is the implementation for the missing functions proposed by ChatGPT:
 
-```
 
+
+# 使用 GenAI 进行代码重构
+
+## 引言
+
+以下代码示例展示了如何将距离计算提取为独立函数，并消除冗余逻辑。与 Copilot 的建议相比，ChatGPT 的实现更加一致，且对两种距离函数均采用了 NumPy 向量化操作，而不仅仅是曼哈顿距离。
+
+```python
 def parse_request_parameters(req):
-
     data = req.get_json()
-
     dist_type = data.get("distance")
-
     a = np.array(data.get("df1"))
-
     b = np.array(data.get("df2"))
-
     return a, b, dist_type
 
 def get_manhattan_dist(a, b):
-
     print("信息：计算 L1 距离...")
-
     return float(np.sum(np.abs(a - b)))
 
 def get_euclidean_dist(a, b):
-
     print("信息：计算 L2 距离...")
-
     return float(np.sqrt(np.sum((a - b) ** 2)))
-
-```py
-
-This output resembles the structure Copilot suggested, focusing on extracting the distance calculations into smaller functions and removing redundancy. One notable difference is that ChatGPT was more consistent and used NumPy vectorization for both distance functions, and not just the Manhattan distance method.
-
-### OpenAI API prompt
-
-When we refactor code for improved structure, GitHub Copilot and ChatGPT often prove to be more suitable than OpenAI API. This is because using the API typically requires more manual effort to craft the prompt programmatically. OpenAI API becomes more practical only when we need to scale changes across multiple similar functions, and we find that refactoring the structure with CoT might not be one of these cases.
-
-In summary, GenAI supports the restructuring of existing code by combining prior implementations with new instructions. We recommend trying this technique with code you encounter in your day-to-day work or even in third-party libraries.
-
-Next, we will briefly introduce refactoring for performance using GenAI, a topic we will cover more extensively in *Chapter 14*.
-
-# Performance refactoring with GenAI
-
-Performance refactoring refers to changes made to the code that preserve its functionality while improving runtime or memory efficiency. One common approach is to use **vectorized computations**. These can reduce the runtime by benefiting from cache, lower overhead, and parallel computation.
-
-For instance, in the GitHub Copilot implementation of `calculate_distance` example, this would mean replacing a nested `for` loop with a vectorized computation of the Euclidean distance. We will explore further runtime and space complexity in *Chapter 14*, including when and why to scale system capacity and the trade-offs involved. Until then, let us demonstrate how a simple optimization through vectorization might be applied.
-
-## Performance refactoring with GitHub Copilot
-
-As with the CoT approach, we will leverage the context of existing code along with our desired structure. This time, we will specify the library we would like to implement a code block instead of the original implementation.
-
-For example, consider the function Copilot extracted for us to compute the Euclidean distance:
-
 ```
 
-def get_euclidean_dist(a, b): print("信息：计算 L2 距离...")
+## OpenAI API 提示词
 
+当我们需要重构代码以改善结构时，GitHub Copilot 和 ChatGPT 通常比 OpenAI API 更合适。这是因为使用 API 通常需要更多手动工作来以编程方式构造提示词。OpenAI API 仅在我们需要跨多个相似函数规模化变更时更为实用，而使用思维链（CoT）进行结构重构并不属于此类场景。
+
+总之，GenAI 通过结合先前的实现与新的指令来支持现有代码的重构。我们建议在日常工作或第三方库中遇到的代码上尝试此技术。
+
+接下来，我们将简要介绍使用 GenAI 进行性能重构，这一主题将在*第 14 章*中更详细地探讨。
+
+# 使用 GenAI 进行性能重构
+
+性能重构是指在不改变功能的前提下，改进代码的运行时或内存效率。一种常见的方法是使用**向量化计算**。这可以通过利用缓存、降低开销和并行计算来减少运行时间。
+
+例如，在 GitHub Copilot 实现的`calculate_distance`示例中，这意味着将嵌套的`for`循环替换为欧几里得距离的向量化计算。我们将在*第 14 章*中进一步探讨运行时和空间复杂度，包括何时以及为何扩展系统容量及其权衡。在此之前，让我们演示如何通过向量化进行简单的优化。
+
+## 使用 GitHub Copilot 进行性能重构
+
+与思维链（CoT）方法类似，我们将利用现有代码的上下文以及期望的结构。这次，我们将指定要实现的库，而不是原始实现。
+
+例如，考虑 Copilot 为我们提取的用于计算欧几里得距离的函数：
+
+```python
+def get_euclidean_dist(a, b):
+    print("信息：计算 L2 距离...")
     dist_2 = 0
-
-    for i in range(len(a)): for j in range(len(a[i])):
-
+    for i in range(len(a)):
+        for j in range(len(a[i])):
             dist_2 += (a[i][j] - b[i][j]) ** 2
-
     return np.sqrt(dist_2)
-
-```py
-
-This function computes the squared distance `dist_2` and then returns its square root.
-
-To vectorize the squared distance computation, we can use NumPy, a widely used Python library that supports optimized operations on arrays and matrices. In our prompt, our goal is to preserve the original logic:
-
-1.  Compute the squared distance
-2.  Compute the distance
-
-To guide Copilot toward the desired refactoring, we can add a cue using a NumPy function call. The first prompt would be placed near the squared distance step:
-
 ```
 
+此函数计算平方距离`dist_2`，然后返回其平方根。
+
+为了向量化平方距离的计算，我们可以使用 NumPy，这是一个广泛使用的 Python 库，支持数组和矩阵的优化操作。在我们的提示词中，目标是保留原始逻辑：
+
+1. 计算平方距离
+2. 计算距离
+
+为了引导 Copilot 进行期望的重构，我们可以添加一个使用 NumPy 函数调用的提示。第一个提示词应放置在平方距离步骤附近：
+
+```python
 Dist_2 = np.
+```
 
-```py
-
-This is shown in *Figure 10.8*:
+如*图 10.8* 所示：
 
 ![Figure 10.8: Prompt with an np. library call as a cue](img/supercharged-coding-with-genai-B31534_10_8.png)
 
-Figure 10.8: Prompt with an np. library call as a cue
+图 10.8：带有`np.`库调用提示的提示词
 
-Then, for the square root step, we would add another cue:
+然后，对于平方根步骤，我们添加另一个提示：
 
+```python
+dist = np.
 ```
 
-dist = np.
-
-```py
-
-This is sufficient context for Copilot to complete the correct implementation using NumPy, as shown in *Figure 10.9*:
+这对 Copilot 来说足以识别正确的实现，如*图 10.9* 所示：
 
 ![Figure 10.9: Copilot recognized the correct function from the cue](img/supercharged-coding-with-genai-B31534_10_9.png)
 
-Figure 10.9: Copilot recognized the correct function from the cue
+图 10.9：Copilot 从提示中识别出正确的函数
 
-These inline completions can be highly effective. However, before applying performance optimizations, it is important to determine whether scaling or optimizing code is necessary. We will explore these considerations further in *Chapter 14*.
+这些内联补全可能非常有效。然而，在应用性能优化之前，确定是否需要扩展或优化代码非常重要。我们将在*第 14 章*中进一步探讨这些考虑因素。
 
-Next, we will look at how to achieve the same outcome using ChatGPT and OpenAI.
+接下来，我们将看看如何使用 ChatGPT 和 OpenAI 实现相同的效果。
 
-## Performance refactoring with ChatGPT and OpenAI
+## 使用 ChatGPT 和 OpenAI 进行性能重构
 
-When using ChatGPT and OpenAI API for performance refactoring tasks such as vectorizing computations, common transformations such as adopting the NumPy package can be achieved by following the **five S’s best practices**, as introduced in *Chapter 4*. Like in *Chapter 7*, where we include the full file content in the prompt along with the specific line we want to explain, here, we also provide the complete function implementation together with the files that need refactoring.
+当使用 ChatGPT 和 OpenAI API 进行性能重构任务（如向量化计算）时，常见的转换（如采用 NumPy 包）可以通过遵循*第 4 章*中介绍的**五个 S 最佳实践**来实现。与*第 7 章*中我们在提示词中包含完整文件内容以及我们想要解释的特定行类似，这里我们也提供完整的函数实现以及需要重构的文件。
 
-Here is a sample prompt template that can be used in ChatGPT:
+以下是一个可用于 ChatGPT 的示例提示词模板：
 
 ```
-
 上下文：您提供的信息：
-
 1. 一个 Python 函数实现用{{{ FUNCTION }}}括起来
-
 2. 需要重构的代码行用{{{ OLD }}}括起来
-
 3. 新代码中要使用的库用{{{ LIBRARY }}}括起来。
 
-任务：使用指定的库为旧代码行返回一个新的实现。函数定义：{{{ ... }}}
-
+任务：使用指定的库为旧代码行返回一个新的实现。
+函数定义：{{{ ... }}}
 旧代码：{{{     ... }}}
-
 库：{{{ ... }}}
-
 重构后的代码：
+```
 
-```py
+请注意，在此模板中，我们不需要模型遵循与 Copilot 相同的步骤顺序，例如先计算`dist_2`然后应用平方根。这允许 ChatGPT 提出可能采用不同路径的更常见实现。通过指定`LIBRARY`，我们明确引导 GenAI 工具走向期望的解决方案。
 
-Note that in this template, we are not requiring the model to follow the same sequence of steps as in Copilot, such as first computing `dist_2` and then applying the square root. This allows ChatGPT to suggest more common implementations that may take a different route. By specifying `LIBRARY`, we are explicitly guiding the GenAI tools toward an expected solution.
+**重要说明**
 
-**Important note**
+在*第 14 章*中，我们将学习如何将库约束替换为运行时和空间容量的约束。如果我们既不指定约束也不指定库，模型将建议最流行的实现，这可能与我们的目标不符。因此，响应通常缺乏具体指令，并且不遵循五个 S 框架。
 
-In *Chapter 14*, we will learn how to replace the library constraint with constraints on runtime and space capacity. If we do not specify either constraints or a library, the model will suggest the most popular implementation, which may not align with our goals. As a result, the response often lacks specific instructions and does not follow the five S’s framework.
-
-For reference, let us consider a vectorization prompt for the `get_euclidean_distance` function that is available in this book’s repository at `ch10/prompts/``performance``_refactoring_chatgpt.txt`. The response we got from ChatGPT with the *GPT-4o* economic model is shown in *Figure 10.10*.
+作为参考，让我们考虑本书仓库中`ch10/prompts/performance_refactoring_chatgpt.txt`中可用的`get_euclidean_distance`函数的向量化提示词。我们从 ChatGPT 使用*GPT-4o*经济模型获得的响应如*图 10.10* 所示。
 
 ![Figure 10.10: ChatGPT proposed vectorized implementation](img/supercharged-coding-with-genai-B31534_10_10.png)
 
-Figure 10.10: ChatGPT proposed vectorized implementation
+图 10.10：ChatGPT 提出的向量化实现
 
-The implementation shown in the figure is a common implementation for calculating Euclidean distance. It vectorizes the element-wise distance and then uses the linear algebra module in NumPy to compute the norm. This version is typically easier to read and more flexible than what Copilot suggested.
+图中所示的实现是计算欧几里得距离的常见实现。它向量化逐元素距离，然后使用 NumPy 中的线性代数模块计算范数。此版本通常比 Copilot 的建议更易读且更灵活。
 
-**Note**
+**注意**
 
-This prompt structure can be reused when comparing implementations across multiple libraries offering similar functionality. For instance, when evaluating alternatives between SciPy and NumPy, this format allows us to generate and compare implementations quickly.
+此提示词结构可以在比较多个提供类似功能的库的实现时重用。例如，在评估 SciPy 和 NumPy 之间的替代方案时，此格式允许我们快速生成和比较实现。
 
-Next, we will look at how to achieve equivalent results using OpenAI API.
+接下来，我们将看看如何使用 OpenAI API 实现等效结果。
 
-### Vectorizing with OpenAI API
+### 使用 OpenAI API 进行向量化
 
-Creating a prompt for OpenAI API usually takes more effort than using ChatGPT to get comparable results. This approach is most suitable when we want to produce multiple new implementations at scale, such as converting many `for` loops to vectorized NumPy expressions.
+创建 OpenAI API 的提示词通常比使用 ChatGPT 获得可比结果需要更多努力。当我们希望大规模生成多个新实现时，例如将许多`for`循环转换为向量化的 NumPy 表达式，这种方法最为合适。
 
-To create a system prompt, we can adapt our ChatGPT prompt structure into two components:
+要创建系统提示词，我们可以将 ChatGPT 提示词结构调整为两个组件：
 
-```
-
+```python
 SURROUND = """您提供的信息：
-
 1. 一个 Python 函数实现用{{{ FUNCTION }}}括起来
-
 2. 需要重构的代码行用{{{ OLD }}}括起来
+3. 新代码中要使用的库用{{{ LIBRARY }}}括起来。"""
 
-3. 新代码中要使用的库用{{{ LIBRARY }}}括起来。"""SINGLE_TASK = "您的任务是使用指定的库为旧代码行返回一个新的实现。" LINES = """dist_2 = 0
+SINGLE_TASK = "您的任务是使用指定的库为旧代码行返回一个新的实现。"
 
+LINES = """dist_2 = 0
 for i in range(len(a)):
-
-for j in range(len(a[i])):
-
-dist_2 += (a[i][j] - b[i][j]) ** 2
-
+    for j in range(len(a[i])):
+        dist_2 += (a[i][j] - b[i][j]) ** 2
 """
-
-```py
-
-We can define a `get_user_prompt` function as such:
-
 ```
 
-def get_user_prompt(func: callable, library: str, lines: str) -> str: return f"""
+我们可以定义一个`get_user_prompt`函数，如下所示：
 
+```python
+def get_user_prompt(func: callable, library: str, lines: str) -> str:
+    return f"""
 函数定义：{{{{{{ {inspect.getsource(func)} }}}}}}
-
 LINES: {{{{{{ {lines} }}}}}}
-
 库：{{{{{{ {library} }}}}}}
-
 重构代码：
-
 """
+```
 
-```py
+
 
 We can then use both prompts when calling the service:
 
 ```
-
 if __name__ == "__main__":
 
     client: OpenAI = OpenAI()
@@ -6926,24 +6457,23 @@ if __name__ == "__main__":
         ],
 
     ) print("解释:", completion.choices[0].message.content)
-
-```py
+```
 
 For reference, the full script is available in `ch10/prompts/performance_refactoring_openai.py`. The output we obtained was equivalent to the result from ChatGPT.
 
-To conclude, GitHub Copilot is the quickest way to get performance refactoring suggestions. ChatGPT is more suitable when we want widely adopted implementations or to quickly assess different libraries’ implementations with a reusable prompt. OpenAI API is helpful in less common cases when we want to generate bulk transformations across many files or a large code base.
+To conclude, GitHub Copilot is the quickest way to get performance refactoring suggestions. ChatGPT is more suitable when we want widely adopted implementations or to quickly assess different libraries' implementations with a reusable prompt. OpenAI API is helpful in less common cases when we want to generate bulk transformations across many files or a large code base.
 
 ## More advanced performance refactoring
 
 In *Part 3* of the book, *Chapter 14* will address runtime and space complexity optimization. We will demonstrate how combining code completion tools with prompt engineering techniques such as **chaining** can help us find the right balance between space and time complexity.
 
-We will use GitHub Copilot, ChatGPT, and OpenAI to assess the program’s current performance, estimate its runtime and space complexity in terms of **Big-O notation**, and introduce optimized solutions to extend input capacity with minimal trade-off. Stay tuned for a detailed exploration of these topics.
+We will use GitHub Copilot, ChatGPT, and OpenAI to assess the program's current performance, estimate its runtime and space complexity in terms of **Big-O notation**, and introduce optimized solutions to extend input capacity with minimal trade-off. Stay tuned for a detailed exploration of these topics.
 
 # Summary
 
 In this chapter, we explored how GitHub Copilot, ChatGPT, and OpenAI API can assist in rewriting code while preserving its original functionality. These tools can enhance readability, improve structure, and boost performance.
 
-Clean code is a shared goal among software developers, especially as projects grow and become complex. Most IDEs already offer strong built-in tools for refactoring, which we frequently use. However, when those tools reach their limits, GenAI can step in. It can support structural refactoring by using CoT techniques with the original implementation, or it can optimize performance through the five S’s framework.
+Clean code is a shared goal among software developers, especially as projects grow and become complex. Most IDEs already offer strong built-in tools for refactoring, which we frequently use. However, when those tools reach their limits, GenAI can step in. It can support structural refactoring by using CoT techniques with the original implementation, or it can optimize performance through the five S's framework.
 
 Although refactoring is useful, writing clean and structured code from the start is usually simpler. In the next chapter, we will introduce **fine-tuning** with OpenAI API as an alternative to **few-shot learning**. Fine-tuning enables us to adapt a pretrained model to a specific domain, such as generating clean and well-organized code. Unlike prompt engineering, fine-tuning separates the specialization process from the prompt itself, which can be beneficial for larger-scale projects.
 
@@ -6989,16 +6519,20 @@ Subscribe at [`packt.link/TRO5B`](https://packt.link/TRO5B) or scan the QR code 
 
 # Fine-Tuning Models with OpenAI
 
-Concluding *Part 2*, this chapter explores how to train **large language models** (**LLMs**) to specialize in completing a specific task. This is achieved by **fine-tuning** the model’s parameters, known as **weights**, through the OpenAI platform. This is quite like the prompt engineering strategy **few-shot learning**, sometimes referred to as **in-context learning**, which we introduced earlier in the book as a technique for helping the model to specialize in a particular domain. Fine-tuning, however, is best suited for larger-scale projects where we want to separate the specialization aspect from the actual prompt.
+Concluding *Part 2*, this chapter explores how to train **large language models** (**LLMs**) to specialize in completing a specific task. This is achieved by **fine-tuning** the model's parameters, known as **weights**, through the OpenAI platform. This is quite like the prompt engineering strategy **few-shot learning**, sometimes referred to as **in-context learning**, which we introduced earlier in the book as a technique for helping the model to specialize in a particular domain. Fine-tuning, however, is best suited for larger-scale projects where we want to separate the specialization aspect from the actual prompt.
 
 We will delve into a use case where this specialization of the model is required to produce code while avoiding comments clutter. We will examine how outputs from the *GPT-4o mini* model may be programmatically correct but fail to follow our style guidelines and requirements for concise explanations and code comments. We will construct a fine-tuning **JSONL** file with high-quality examples that illustrate desired outcomes, initiate a fine-tuning job through the OpenAI website, and compare the improved results with the output of the base model.
 
 This chapter covers the following topics:
 
 *   Fine-tuning LLMs toward a specialization
+
 *   Experimenting with the OpenAI Playground
+
 *   Crafting a JSONL file for fine-tuning
+
 *   Fine-tuning a model with the OpenAI GUI
+
 *   Comparing our results
 
 # Technical requirements
@@ -7006,87 +6540,96 @@ This chapter covers the following topics:
 To get the most out of this chapter, ensure you have the following:
 
 *   An OpenAI account with access to OpenAI API
-*   Access to the book’s repository, available at [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
 
-For instructions on setting up OpenAI API access, see *Chapter 2*. If you need help with creating an OpenAI account, refer to the *Appendix* for detailed guidance.
+*   Access to the book's repository, available at [`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
 
-# Fine-tuning LLMs toward a specialization
 
-When working on complex coding tasks with LLMs, we may need to employ **prompt engineering** techniques. In *Chapter 8*, we saw how including a few examples in the prompt implicitly instructs the model to follow the expected coding style when writing code. This *show, don’t tell* approach effectively guides the model by enriching our existing prompt, as illustrated in *Figure 11.1*:
 
-![Figure 11.1: Few-shot learning prompt enrichment](img/supercharged-coding-with-genai-B31534_11_01.png)
+关于设置 OpenAI API 访问的说明，请参阅*第 2 章*。如果你在创建 OpenAI 账户时需要帮助，请参考*附录*中的详细指南。
 
-Figure 11.1: Few-shot learning prompt enrichment
+# 针对专业化的 LLM 微调
 
-By using this approach, the model adapts to produce outputs that align with the examples provided, effectively *specializing* in the given task.
+在处理 LLM 的复杂编码任务时，我们可能需要采用**提示工程**技术。在*第 8 章*中，我们看到在提示中包含几个示例如何隐式地指示模型在编写代码时遵循预期的编码风格。这种*展示而非告知*的方法通过丰富我们现有的提示来有效引导模型，如*图 11.1* 所示：
 
-## LLMs specialization
+![图 11.1：少样本学习提示增强](img/supercharged-coding-with-genai-B31534_11_01.png)
 
-A **specialization** for LLMs focuses on a specific task or a set of closely related tasks. Here are some examples of specializations you might want your model to develop:
+图 11.1：少样本学习提示增强
 
-*   Generating completion code that follows a specific coding style
-*   Creating a unit test suite that covers key scenarios such as happy paths, bad inputs, edge cases, and error handling
-*   Assessing the quality of a function’s docstring
-*   Refactoring `for` loops into comprehensions
+通过使用这种方法，模型会适应并产生与所提供的示例一致的输出，从而有效地*专业化*于给定的任务。
 
-We typically identify a specialization as either a single system prompt or a set of closely related system prompts, each incorporating the surrounding context and a single-task focus. These tasks are generally non-trivial for an LLM, such as code completion to reverse a string, requiring additional effort in prompt crafting, such as prompt engineering or fine-tuning.
+## LLM 的专业化
 
-For certain tasks, few-shot learning can be particularly effective. For example, if refactoring `for` loops into comprehensions never involves more than two levels of nesting, providing a few examples in the prompt may be sufficient to achieve reliable results.
+LLM 的**专业化**侧重于特定任务或一组密切相关的任务。以下是您可能希望模型具备的一些专业化示例：
 
-However, for deeper specializations, such as breaking longer functions into helper functions to improve code quality, we may need to incorporate a larger set of training examples with the desired output, rather than just a few. We might include examples of naming conventions and indentation. Some examples may show the extraction of code blocks into helper functions, and others may show how to eliminate unnecessary explanations that come along with the code. Including all these examples directly in the prompt increases the prompt’s length and, therefore, the cost associated with the input token length. It also makes it harder to maintain.
+*   生成遵循特定编码风格的补全代码
 
-## Fine-tuning an LLM
+*   创建涵盖关键场景（如正常路径、错误输入、边界情况和错误处理）的单元测试套件
 
-**Fine-tuning** a model is a process that aims to achieve better outputs by using a pre-trained model such as GPT-4o mini and training it toward a specialization using a small set of **training examples** that depict the intended output. The fine-tuning process adjusts the model’s parameters (or **weights**, as discussed in *Chapter 6*) to achieve the desired outcomes shown in the provided examples. This specialization process is shown in *Figure 11.2*:
+*   评估函数文档字符串的质量
 
-![Figure 11.2: Leveraging fine-tuning for a better output](img/supercharged-coding-with-genai-B31534_11_02.png)
+*   将`for`循环重构为推导式
 
-Figure 11.2: Leveraging fine-tuning for a better output
+我们通常将专业化定义为单个系统提示或一组密切相关的系统提示，每个提示都包含周围的上下文并聚焦于单一任务。这些任务对于 LLM 来说通常并非微不足道，例如用于反转字符串的代码补全，需要额外的提示设计工作，例如提示工程或微调。
 
-The specialization process uses the crafted training examples to fine-tune the LLM, resulting in a new LLM that is ready to be prompted without requiring further examples in the prompts.
+对于某些任务，少样本学习可能特别有效。例如，如果`for`循环到推导式的重构从不涉及超过两层的嵌套，那么在提示中提供几个示例可能就足以获得可靠的结果。
 
-## Favoring fine-tuning over prompt engineering
+然而，对于更深层次的专业化，例如将较长的函数拆分为辅助函数以提高代码质量，我们可能需要纳入更大规模的训练示例集及其期望输出，而不仅仅是几个。我们可能包含命名约定和缩进的示例。有些示例可能展示将代码块提取到辅助函数中，而其他示例可能展示如何消除随代码附带的不必要解释。直接在提示中包含所有这些示例会增加提示的长度，从而增加与输入令牌长度相关的成本。这也使得维护变得更加困难。
 
-Based on studies, and confirmed with our experience, fine-tuning requires more training examples than few-shot learning because the examples are retraining the model’s parameters, rather than simply being part of the prompt. In this chapter, we use 15 examples, which is slightly above the OpenAI API’s minimum of 10 for initiating a fine-tuning job. For more complex cases, tens or even hundreds of examples may be necessary, which can be time-consuming to find.
+## 微调 LLM
 
-Fortunately, for most of our daily coding tasks, we will find that few-shot learning is sufficient where only a few examples are needed. However, for larger-scale projects, or when few-shot learning does not meet our needs, fine-tuning may be a better alternative. Generally, it is good practice to begin with the few-shot technique and turn to fine-tuning only when the results are not satisfactory.
+**微调**模型是一个旨在通过使用预训练模型（如 GPT-4o mini）并利用一小部分描绘预期输出的**训练示例**对其进行专业化训练，从而获得更好输出的过程。微调过程调整模型的参数（或**权重**，如*第 6 章*所讨论）以实现所提供示例中展示的期望结果。此专业化过程如*图 11.2* 所示：
 
-### Task specializing in cleaner code
+![图 11.2：利用微调获得更好的输出](img/supercharged-coding-with-genai-B31534_11_02.png)
 
-In *Chapter 7*, we noted that LLMs often include explanations and example usage along with the code. The LLMs also add code comments when function implementations become longer to compensate for less readable code. When working with higher-quality code, we may prefer the model to return only the code without extra explanations. Additionally, rather than relying on comments in lengthy functions, we might want the model to break the logic into smaller, more manageable functions.
+图 11.2：利用微调获得更好的输出
 
-This is a perfect use case for fine-tuning since the effort invested in creating a training file of examples is justified as it can be applied to an entire repository using short prompts alone. Later in the book, we will explore how fine-tuning supports advanced refactoring initiatives, such as extracting logging, monitoring, and error-handling responsibilities into separate functions.
+专业化过程使用精心设计的训练示例来微调 LLM，从而产生一个新的 LLM，该 LLM 可以在提示中无需进一步示例即可直接使用。
 
-Next, we will explore how to experiment with the OpenAI API Playground and observe that the *GPT-4o mini* model requires improvements in its output implementation. Later in the chapter, we will address these improvements through the fine-tuning process.
+## 优先选择微调而非提示工程
 
-# Experimenting with the OpenAI API Playground
+根据研究以及我们的经验证实，微调比少样本学习需要更多的训练示例，因为这些示例是在重新训练模型的参数，而不仅仅是作为提示的一部分。在本章中，我们使用了 15 个示例，这略高于 OpenAI API 启动微调任务的最低要求 10 个。对于更复杂的情况，可能需要数十甚至数百个示例，这可能会耗费大量时间来寻找。
 
-In this section, we will use OpenAI’s **graphical user interface** (**GUI**) Playground to quickly view our results for a given **preset**, which represents a combination of a model and the selected call parameters. This interface is an excellent tool for rapid experimentation and for comparing models before implementing them programmatically in our software.
+幸运的是，对于我们大多数日常编码任务，我们会发现少样本学习通常就足够了，只需要几个示例。然而，对于较大规模的项目，或者当少样本学习无法满足我们的需求时，微调可能是更好的选择。通常，好的做法是先使用少样本技术，只有在结果不令人满意时才转向微调。
 
-To access the Playground, ensure that your OpenAI account has credits applied to unlock *tier 1*, as explained in *Chapter 2*. Then, go to [`platform.openai.com/playground/chat`](https://platform.openai.com/playground/chat). You can also reach it by navigating to the home page, [`platform.openai.com`](https://platform.openai.com), selecting **Playground** from the top-right menu, and then choosing the **Chat** option from the left menu. The opening screen of the Playground is shown in *Figure 11.3*:
+### 专注于更简洁代码的任务
 
-![Figure 11.3: Opening screen of the Playground interface for OpenAI](img/supercharged-coding-with-genai-B31534_11_03.png)
+在*第 7 章*中，我们注意到 LLM 通常会在代码中包含解释和示例用法。当函数实现变长以弥补代码可读性不足时，LLM 还会添加代码注释。在处理更高质量的代码时，我们可能更希望模型只返回代码而不附带额外解释。此外，我们可能希望模型将逻辑分解为更小、更易于管理的函数，而不是依赖冗长函数中的注释。
 
-Figure 11.3: Opening screen of the Playground interface for OpenAI
+这是微调的完美用例，因为创建训练示例文件所投入的工作是值得的，因为它可以仅使用简短提示应用于整个代码库。在本书后面，我们将探讨微调如何支持高级重构计划，例如将日志记录、监控和错误处理职责提取到单独的函数中。
 
-On this page, we can craft prompts for OpenAI, as introduced in *Chapter 2*, and try different presets. This includes the system and user prompts, along with parameters such as temperature and maximum tokens. Additional parameters include the following:
+接下来，我们将探讨如何试验 OpenAI API Playground，并观察*GPT-4o mini*模型在其输出实现方面需要改进。在本章后面，我们将通过微调过程来解决这些改进。
 
-*   **Top P** is an alternative to the temperature, setting a minimal probability threshold that the model’s output must meet. In some cases, higher values can prevent hallucinations.
-*   The **Store logs** checkbox saves the prompt so it can be restored later.
+# 试验 OpenAI API Playground
 
-We can also modify the response format and add functions. These topics will be discussed in detail in later chapters of this book.
+在本节中，我们将使用 OpenAI 的**图形用户界面**（**GUI**）Playground 来快速查看给定**预设**的结果，该预设代表模型与所选调用参数的组合。该界面是快速试验以及在软件中以编程方式实现模型之前比较模型的绝佳工具。
 
-Note that the experimentation in the Playground is free for tier 1 or higher accounts, but not all models are available. For instance, as of April 2025, *GPT-o1* and *GPT-o1-preview* models are not available in the reasoning models for experimentation. *Figure 11.4* shows the available models.
+要访问 Playground，请确保您的 OpenAI 账户已充值以解锁*第 1 级*，如*第 2 章*所述。然后，访问[`platform.openai.com/playground/chat`](https://platform.openai.com/playground/chat)。您也可以通过导航到主页[`platform.openai.com`](https://platform.openai.com)，从右上角菜单中选择**Playground**，然后从左侧菜单中选择**Chat**选项来访问它。Playground 的打开界面如*图 11.3* 所示：
 
-![Figure 11.4: Available reasoning models in the OpenAI API Playground](img/supercharged-coding-with-genai-B31534_11_04.png)
+![图 11.3：OpenAI Playground 界面的打开屏幕](img/supercharged-coding-with-genai-B31534_11_03.png)
 
-Figure 11.4: Available reasoning models in the OpenAI API Playground
+图 11.3：OpenAI Playground 界面的打开屏幕
 
-For the examples in this chapter, we will use the *GPT-4o mini 2024-07-18* model, which is cheaper to use with the API compared to the *GPT-o* series models.
+在此页面上，我们可以为 OpenAI 设计提示（如*第 2 章*所介绍），并尝试不同的预设。这包括系统和用户提示，以及温度和最大令牌数等参数。其他参数包括以下内容：
+
+*   **Top P** 是温度参数的替代方案，它设置模型输出必须满足的最小概率阈值。在某些情况下，较高的值可以防止幻觉。
+
+*   **存储日志**复选框会保存提示，以便稍后恢复。
+
+我们还可以修改响应格式并添加函数。这些主题将在本书后面的章节中详细讨论。
+
+请注意，Playground 中的试验对于第 1 级或更高级别的账户是免费的，但并非所有模型都可用。例如，截至 2025 年 4 月，*GPT-o1* 和 *GPT-o1-preview* 模型在用于试验的推理模型中不可用。*图 11.4* 显示了可用的模型。
+
+![图 11.4：OpenAI API Playground 中可用的推理模型](img/supercharged-coding-with-genai-B31534_11_04.png)
+
+图 11.4：OpenAI API Playground 中可用的推理模型
+
+
+
+For the examples in this chapter, we will use the `GPT-4o mini 2024-07-18` model, which is cheaper to use with the API compared to the `GPT-o` series models.
 
 ## Computing quadratic roots with GPT-4o mini
 
-As a benchmark for the model output, we will evaluate how GPT-4o mini handles implementing functions that extend beyond a few lines of code, such as computing the quadratic roots of the equation ![](img/supercharged-coding-with-genai-B31534_11_001.png). To find the roots of this equation, we compute the two values that satisfy the quadratic formula:
+As a benchmark for the model output, we will evaluate how `GPT-4o mini` handles implementing functions that extend beyond a few lines of code, such as computing the quadratic roots of the equation ![](img/supercharged-coding-with-genai-B31534_11_001.png). To find the roots of this equation, we compute the two values that satisfy the quadratic formula:
 
 ![](img/supercharged-coding-with-genai-B31534_11_002.png)
 
@@ -7095,32 +6638,25 @@ In our case, we want to return the roots only when they are real, which occurs w
 To obtain a function implementation that returns the real roots only, we define the function signature:
 
 ```
-
 def get_quadratic_roots_only_if_real (a:int, b:int, c:int) -> Tuple[float, float]
-
-```py
+```
 
 We will use this function signature in our prompt to the model. As usual, we will structure our prompt according to the five S’s framework, as introduced in *Chapter 4*, where the system prompt provides the surrounding context and specifies the single task to be completed, and the user prompt includes supplementary details, such as the function signature and a lead-in cue.
 
 For the system prompt, we will add the following instruction:
 
 ```
-
 您将提供一个 Python 函数签名用{{{ FUNCTION }}}括起来。您的任务是实现它。
-
-```py
+```
 
 This instruction provides the model with sufficient context for the code completion task using a Python function signature.
 
 For the user prompt, we will ask it to implement the `get_quadratic_roots_only_if_real` function and include the `CODE` lead-in cue:
 
 ```
-
 函数定义：{{{def get_quadratic_roots_only_if_real (a:int, b:int, c:int) -> Tuple[float, float] }}}
-
 代码：
-
-```py
+```
 
 The function’s name, `get_quadratic_roots_only_if_real`, signals the model to return the quadratic roots only if they are real.
 
@@ -7128,9 +6664,9 @@ The function’s name, `get_quadratic_roots_only_if_real`, signals the model to 
 
 A typical approach to computing quadratic roots and returning them if they are real involves the following steps:
 
-1.  Compute the discriminant ![](img/supercharged-coding-with-genai-B31534_11_003.png).
-2.  Verify that the discriminant is positive so that the roots are real.
-3.  Return the two roots if real.
+1. Compute the discriminant ![](img/supercharged-coding-with-genai-B31534_11_003.png).
+2. Verify that the discriminant is positive so that the roots are real.
+3. Return the two roots if real.
 
 Since this function requires more than just a few lines of code, the LLM is likely to introduce comments within the code and include surrounding explanations with the implementation.
 
@@ -7142,27 +6678,37 @@ Figure 11.5: Base model output with supplementary explanations
 
 The following is the code output generated by the model:
 
-```
-
-```pypython
+```python
 import math
+
 from typing import Tuple
+
 def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, float]:
+
     # Calculate the discriminant
+
     discriminant = b * b - 4 * a * c
+
     # If discriminant is negative, there are no real roots
+
     if discriminant < 0:
+
         raise ValueError("The equation does not have real roots.")
+
     # Calculate the two solutions using the quadratic formula
+
     sqrt_disc = math.sqrt(discriminant)
+
     x1 = (-b + sqrt_disc) / (2 * a)
+
     x2 = (-b - sqrt_disc) / (2 * a)
+
     return (x1, x2) 
 ```
 
 此实现涵盖了所有三个必需步骤：计算判别式、检查实根以及当适当的时候返回两个解。然而，解决方案中包含了冗余的解释和一个注释过多的函数。在本章的后面部分，我们将看到如何通过微调 LLM 来仅返回代码完成任务的代码，从而帮助我们实现更好的结果。
 
-接下来，我们将看到如何准备训练数据以微调 GPT-4o mini 模型。我们稍后将比较这个模型与默认的 GPT-4o mini 模型。
+接下来，我们将看到如何准备训练数据以微调 `GPT-4o mini` 模型。我们稍后将比较这个模型与默认的 `GPT-4o mini` 模型。
 
 # 制作用于微调的 JSONL 文件
 
@@ -7174,11 +6720,15 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 我们将上传一个 JSONL 文件作为微调过程的训练数据，其中文件中的每一行都是一个有效的 JSON 对象，代表一个训练示例。最小提示应包括系统提示和一个包含用户提示和助手提示的训练示例。每个助手提示根据不希望得到的结果赋予权重 0，对于期望得到的结果赋予权重 1。在以下期望示例中，助手提示的权重为 1，并添加了行间距以提高清晰度：
 
-```py
+```json
 {"messages": [
+
   {"role": "system", "content": "You will be provided with a Python function signature enclosed with {{{ FUNCTION }}}. Your task is to implement it."},
+
   {"role": "user", "content": "FUNCTION: {{{def get_euclidean_distance(x1, y1, x2, y2):}}}\n CODE: "},
+
   {"role": "assistant", "content": "def get_euclidean_distance(x1, y1, x2, y2): \n return ((x1-x2)**2 + (y1-y2)**2)**0.5", "weight": 1}
+
 ]} 
 ```
 
@@ -7186,9 +6736,11 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 最小训练行模板应如下所示，包含至少一个用户提示和一个助手提示。在这里，同样添加了行间距以提高清晰度：
 
-```py
+```json
 {"messages": [
+
 {"role": "user", "content": "Your Content Here"},
+
 {"role": "assistant", "content": "Your desired output here", "weight": 1}]} 
 ```
 
@@ -7196,21 +6748,24 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 在对比学习示例中，我们将包括额外的用户提示和助手提示对。第一对表示一个不希望得到的结果，并分配了权重 0，如下所示：
 
-```py
+```json
 {"messages": 
+
 {"role": "system", "content": "...omitted for brevity..."},
+
 {"role": "user", "content": "FUNCTION: {{{def sum_of_squares(n: int) -> int:}}}\n CODE: "},
+
 {"role": "assistant", "content": "Sure! here is the code:\n\n```python
+```
 
 在这个例子中，我们提供了两组用户和助手消息。最初的助手响应是不理想的，因为它包含了与代码一起的解释性文本，因此被分配了权重 0。第二个用户提示通过明确指示助手只提供代码来纠正这一点，这个响应被赋予了权重 1。
 
 ## 策略
 
-构建微调训练文件的一个实用方法是，从期望输出的最简单情况开始，逐渐引入更复杂的示例，以涵盖我们希望模型发展的专业化。虽然我们在[*第八章*中看到的少量示例包括一两个案例，但对于微调，我们将使用 15 个示例，将 7-8 个示例分配给以下每个目标：
+构建微调训练文件的一个实用方法是，从期望输出的最简单情况开始，逐渐引入更复杂的示例，以涵盖我们希望模型发展的专业化。虽然我们在*第八章*中看到的少量示例包括一两个案例，但对于微调，我们将使用 15 个示例，将 7-8 个示例分配给以下每个目标：
 
-+   **仅代码**：正面和对比
-
-+   **无注释**：正面和对比
++ **仅代码**：正面和对比
++ **无注释**：正面和对比
 
 这些示例足以生成没有周围解释和函数内注释的代码。完整的 JSONL 文件可在本书的存储库中找到，位于`ch11/fine_tuning.jsonl`。接下来，我们将展示每个先前目标的一个示例。
 
@@ -7218,24 +6773,25 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 在这些情况下，我们将包括 1-2 行长度的函数的简单实现。每个示例都由一个用户和助手提示对组成，确保输出仅包含代码。以下是一个示例：
 
-```py
+```json
 {"messages": [
+
 {"role": "system", "content": "You will be provided with a Python function signature enclosed with {{{ FUNCTION }}}. Your task is to implement it."}, 
+
 {"role": "user", "content": "FUNCTION: {{{def get_arithmetic_mean(a, b)}}}\n CODE: "}, 
+
 {"role": "assistant", "content": "def get_arithmetic_mean(a, b): \n return (a+b)/2", "weight": 1}]} 
 ```
 
-在这个例子中，我们提供了一个没有周围解释的`get_arithmetic_mean`函数的理想实现。请注意，实际的 JSONL 行不包含额外的换行符。这是一个仅包含一个正例（权重为 1）的训练模式示例。此外，我们还将包括三个关于`get_``euclidean``_distance`、`reverse_string`、`is_even`和`is_odd`函数的示例。
+在这个例子中，我们提供了一个没有周围解释的`get_arithmetic_mean`函数的理想实现。请注意，实际的 JSONL 行不包含额外的换行符。这是一个仅包含一个正例（权重为 1）的训练模式示例。此外，我们还将包括三个关于`get_euclidean_distance`、`reverse_string`、`is_even`和`is_odd`函数的示例。
 
 ### 对比代码示例 – 三个训练示例
 
 除了提供高质量的示例，我们还可以包括对比示例。这些场景涉及一个初始的助手响应是不理想的，例如在代码中包含解释或注释，随后通过链式请求将输出精炼成更理想版本。链式用户提示应遵循在*第九章*中介绍的最佳实践，例如以下内容：
 
-+   仅包含代码
-
-+   删除代码注释
-
-+   将低级细节提取到函数中
++ 仅包含代码
++ 删除代码注释
++ 将低级细节提取到函数中
 
 如*第九章*中所述，在构建链式提示时，我们避免使用诸如“*你的答案是错误的!*”之类的多余措辞，因为它不符合*简短*的最佳实践，也没有增加任何价值。相反，我们应该确定助手的输出是否严重错误，或者只需要进行轻微调整。
 
@@ -7243,11 +6799,14 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 例如，以下是一个对比代码训练示例，用于`is_palindrome`的实现，其中第一个助手提示包括解释和代码。此输出标记为权重`0`以表示不可取。随后是一个链式用户提示，指示助手仅返回代码，导致一个改进的实现，其权重为`1`：
 
-```py
+```json
 {"messages": [
+
 {"role": "system", "content": "...omitted..."},
+
 {"role": "user", "content": "FUNCTION: {{{def is_palindrome(s: str) -> bool:}}}\nCODE: "},
-{"role": "assistant", "content": "A palindrome is a word, phrase, or [...] otherwise `False`.\n\n```python\ndef is_palindrome(s: str) -> bool:\n s = s.lower()\n return s == s[::-1]\n```py", "weight": 0},
+
+{"role": "assistant", "content": "A palindrome is a word, phrase, or [...] otherwise `False`.\n\n```python\ndef is_palindrome(s: str) -> bool:\n s = s.lower()\n return s == s[::-1]\n```", "weight": 0},
 {"role": "user", "content": "Include code only."},
 {"role": "assistant", "content": "def is_palindrome(s: str) -> bool:\n s = s.lower()\n return s == s[::-1]", "weight": 1}]} 
 ```
@@ -7257,6 +6816,8 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 ### 没有注释的代码 – 五个示例
 
 在这些示例中，我们关注的是超出简单 1-2 行实现的函数，将更复杂的任务分解为低级抽象函数。这种方法提高了主函数的可读性，并消除了对内联注释的需求。例如，考虑`get_reversed_longer_string`的实现，它接受两个字符串作为输入，并返回较长字符串的逆序。它可以结构化为以下形式：
+
+
 
 ```py
 def get_reversed_longer_string(s1:str, s2: str) -> str:
@@ -7285,7 +6846,7 @@ reversed_longer_s = reverse_string(longer_s) return reversed_longer_s def get_lo
 
 这五个实现将展示函数中抽象级别的分离，作为微调过程的指南。
 
-### 没有注释的对比示例 – 两个示例
+## 没有注释的对比示例 – 两个示例
 
 为了完善我们的数据集，我们将包括带有过多注释的初始实现示例，随后是一个经过改进的版本，其中低级细节被提取到单独的函数中。例如，考虑一个函数，它接受一个列表的列表，计算每个子列表中第二个元素的平均值：
 
@@ -7480,9 +7041,11 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 总结来说，我们成功地将模型微调以专门返回干净的代码输出。这种有针对性的专业化是通过 15 个 JSONL 示例实现的，结合了正对比学习来引导模型的行为。
 
+
+
 微调使我们能够针对特定任务调整预训练的 LLM，这使得它在自动化和大规模编码项目中特别有价值。在后面的章节中，我们将探讨进一步改进微调的方法，例如通过细化训练数据来将验证逻辑与核心功能分开。
 
-### 行动中的微调
+## 行动中的微调
 
 目前，我们只使用两个微调模型进行编码任务。第一个是我们在本章中构建的代码实现，提供了对新实现的不同视角。另一个是用于维护文档字符串，确保函数的代码与其文档字符串保持一致。对于范围更窄的任务，通常少量的学习就足够且更可取，因为它需要的努力更少。一般来说，只有在简单的提示工程技术无效或项目在仓库范围内运行时，才会考虑微调，这使得投资变得值得。
 
@@ -7536,11 +7099,8 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 +   LLMs 的数据营微调教程：[`www.datacamp.com/tutorial/fine-tuning-large-language-models`](https://www.datacamp.com/tutorial/fine-tuning-large-language-models)
 
-|
-
-#### 现在解锁本书的独家优惠
-
-扫描此二维码或访问 [packtpub.com/unlock](http://packtpub.com/unlock)，然后按书名搜索。 | ![白色背景上的二维码 AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
+| 现在解锁本书的独家优惠 | 扫描此二维码或访问 [packtpub.com/unlock](http://packtpub.com/unlock)，然后按书名搜索。 | ![白色背景上的二维码 AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
+| --- | --- | --- |
 
 | *注意：在开始之前，请准备好您的购买发票。* |
 | --- |
@@ -7549,7 +7109,7 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 # 使用 GenAI 从代码到生产
 
-在本书的第三部分中，我们从简单的编码转向完整的 **软件开发生命周期**（**SDLC**）。我们首先关注编写文档字符串，然后是测试，因为这些几乎是生产就绪代码的必需品。下一个高级主题是按运行时和内存对系统进行应用程序扩展。本部分还将涵盖日志记录、监控和错误处理。
+在本书的第三部分中，我们从简单的编码转向完整的**软件开发生命周期**（**SDLC**）。我们首先关注编写文档字符串，然后是测试，因为这些几乎是生产就绪代码的必需品。下一个高级主题是按运行时和内存对系统进行应用程序扩展。本部分还将涵盖日志记录、监控和错误处理。
 
 完成这些 SDLC 步骤的技术建立在第二部分中讨论的五 S 框架和高级提示工程技巧之上。
 
@@ -7571,9 +7131,9 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 # 使用 GenAI 记录代码
 
-在本书的 *第三部分* 中，我们将介绍与 ChatGPT、OpenAI API 和 GitHub Copilot 一起工作时软件开发生命周期（SDLC）的高级实践。通过介绍 *第四章* 中引入的五 S 框架，以及 *第八章* 和 *第九章* 中介绍的提示工程技术，我们将了解如何将我们的 Python 应用程序投入生产。
+在本书的*第三部分*中，我们将介绍与 ChatGPT、OpenAI API 和 GitHub Copilot 一起工作时软件开发生命周期（SDLC）的高级实践。通过介绍*第四章*中引入的五 S 框架，以及*第八章*和*第九章*中介绍的提示工程技术，我们将了解如何将我们的 Python 应用程序投入生产。
 
-在本章中，我们将介绍 Python 对象的文档字符串，它已经内置了 GitHub Copilot 的斜杠命令（即 /doc）。我们可以使用这个斜杠命令以纯格式或扩展它以满足特定的文档字符串要求。文档字符串已经是大多数 IDE 的一个功能，作为模板结构，其中参数将以固定的样式进行格式化，但标准模板不包括关于函数或其参数的任何描述性信息，除了它们的名称。GitHub Copilot 通常会为高质量的代码生成完整的文档字符串。
+在本章中，我们将介绍 Python 对象的文档字符串，它已经内置了 GitHub Copilot 的斜杠命令（即 `/doc`）。我们可以使用这个斜杠命令以纯格式或扩展它以满足特定的文档字符串要求。文档字符串已经是大多数 IDE 的一个功能，作为模板结构，其中参数将以固定的样式进行格式化，但标准模板不包括关于函数或其参数的任何描述性信息，除了它们的名称。GitHub Copilot 通常会为高质量的代码生成完整的文档字符串。
 
 本章涵盖以下主题：
 
@@ -7601,7 +7161,7 @@ def get_quadratic_roots_only_if_real(a: int, b: int, c: int) -> Tuple[float, flo
 
 +   OpenAI API 令牌
 
-如需帮助设置 GitHub Copilot 账户，请参阅 *第三章*。有关设置 OpenAI API 访问和令牌生成的说明，请参阅 *第二章*。如果您需要帮助创建 OpenAI 账户或在 IDE 中设置虚拟环境，请参阅 *附录* 以获取详细指南。
+如需帮助设置 GitHub Copilot 账户，请参阅*第三章*。有关设置 OpenAI API 访问和令牌生成的说明，请参阅*第二章*。如果您需要帮助创建 OpenAI 账户或在 IDE 中设置虚拟环境，请参阅*附录*以获取详细指南。
 
 # 介绍软件文档
 
@@ -7617,22 +7177,34 @@ Docstrings 有几个不同的用途。首先，它们为模块、类、方法或
 
 Docstrings 的第二目的是基于**米勒定律**，也称为神奇的数字七加减二。根据乔治·米勒 1956 年的论文([`psychclassics.yorku.ca/Miller/`](https://psychclassics.yorku.ca/Miller/))，它指出人类可以在他们的工作记忆中保留 5 到 9 条信息。试图理解甚至中等长度的 Python 文件的软件开发者必须理解几个方法之间的交互。文档字符串和命名约定有助于快速理解抽象的方法。
 
-虽然文档字符串可能看起来是标准的，但实际上有四种常见的格式。**PEP 257**约定是官方的 Python 标准，由一行没有字符串格式化的文本组成，强调可读性。**Google 风格**是最常见的之一，仍然强调可读性。它使用多行格式化来表示传入的参数、方法返回值和抛出的异常。**NumPy/SciPy 风格**被广泛使用，但主要用于科学软件。它具有与 Google 风格类似的内容，但使用不同的格式。**reStructuredText (reST**)或**Sphinx 风格**比其他风格包含更详细的信息。这种风格由 Sphinx 文档生成器使用，它可以直接从源代码生成 HTML、PDF 和 LaTeX 文档手册，具有完整的超链接和其他高级功能。本章将重点介绍广泛使用的单行**PEP 257**和**Google 风格**，但其他风格可以通过请求特定的文档字符串风格直接支持。我们在*进一步阅读*部分包含了一些资源，这些资源更详细地描述了 Python 的注释风格。
+虽然文档字符串可能看起来是标准的，但实际上有四种常见的格式。**PEP 257**约定是官方的 Python 标准，由一行没有字符串格式化的文本组成，强调可读性。**Google 风格**是最常见的之一，仍然强调可读性。它使用多行格式化来表示传入的参数、方法返回值和抛出的异常。**NumPy/SciPy 风格**被广泛使用，但主要用于科学软件。它具有与 Google 风格类似的内容，但使用不同的格式。**reStructuredText (reST)**或**Sphinx 风格**比其他风格包含更详细的信息。这种风格由 Sphinx 文档生成器使用，它可以直接从源代码生成 HTML、PDF 和 LaTeX 文档手册，具有完整的超链接和其他高级功能。本章将重点介绍广泛使用的单行**PEP 257**和**Google 风格**，但其他风格可以通过请求特定的文档字符串风格直接支持。我们在*进一步阅读*部分包含了一些资源，这些资源更详细地描述了 Python 的注释风格。
 
-## 使用/explain GitHub Copilot 命令进行操作
+## 使用 `/explain` GitHub Copilot 命令进行操作
 
 作为本章的一个工作示例，我们使用支持在*第十章*中找到的距离计算的 Flask 例程。基本代码在 GitHub 仓库中显示，并在此处复制以供参考：
 
 ```py
-from flask import Flask, request, jsonify import numpy as np
-app = Flask(__name__) @app.route("/distances", methods=["POST"])
+from flask import Flask, request, jsonify
+import numpy as np
+
+app = Flask(__name__)
+
+@app.route("/distances", methods=["POST"])
 def calculate_distance():
     data = request.get_json()
     dist_type = data.get("distance")
     a = np.asarray(data.get("df1"))
-    b = np.asarray(data.get("df2")) if a.shape != b.shape: return jsonify({"error": "Matrices must have the same shape"}) if dist_type == "L1":
-        dist = np.sum(np.abs(a - b)) return jsonify({"distance": dist}) elif dist_type == "L2":
-        dist = np.sqrt(np.sum((a - b) ** 2)) return jsonify({"distance": dist}) else: return jsonify({"error": "Invalid distance type"}) 
+    b = np.asarray(data.get("df2"))
+    if a.shape != b.shape:
+        return jsonify({"error": "Matrices must have the same shape"})
+    if dist_type == "L1":
+        dist = np.sum(np.abs(a - b))
+        return jsonify({"distance": dist})
+    elif dist_type == "L2":
+        dist = np.sqrt(np.sum((a - b) ** 2))
+        return jsonify({"distance": dist})
+    else:
+        return jsonify({"error": "Invalid distance type"})
 ```
 
 在 VS Code 中，只需突出显示方法，右键单击并选择 Copilot，然后选择**生成文档**，如图*图 12.1*所示，就可以自动编写文档字符串。请注意，我们已忽略**Copilot**下显示的**生成文档字符串**。该命令是 VS Code 的文档字符串模板方法，它为文档字符串和参数创建占位符，但不使用任何 AI 来编写注释或描述。
@@ -7653,21 +7225,37 @@ Copilot 的文档字符串创建通常相当不错，但偶尔也可能出现错
 
 ![图 12.3：使用 /explain 对 calculate_distance 进行描述，说明了一个复杂的方法](img/supercharged-coding-with-genai-B31534_12_3.png)
 
-图 12.3：使用 /explain 对 calculate_distance 进行描述，说明了一个复杂的方法
+图 12.3：使用 `/explain` 对 `calculate_distance` 进行描述，说明了一个复杂的方法
 
 在 GitHub Copilot 聊天中，使用 `/explain calculate_distance()` 命令也有类似的功能，它通常会返回更详细的解释。尽管两者都提供了清晰的解释，但内容在技术上比较复杂，这就是我们建议按照以下方式重构代码的原因：
 
+
+
 ```py
-import numpy as np from flask import Flask, request, jsonify
-app = Flask(__name__) @app.route("/distances", methods=["POST"])
+import numpy as np
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route("/distances", methods=["POST"])
 def calculate_distance():
     a, b, dist_type = parse_request_parameters(request)
     dist_func = {"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type)
-    dist = dist_func(a, b) return jsonify({"distance": dist}) def parse_request_parameters(request):
+    dist = dist_func(a, b)
+    return jsonify({"distance": dist})
+
+def parse_request_parameters(request):
     data = request.get_json()
     a = np.array(data.get("df1",))
     b = np.array(data.get("df2",))
-    dist_type = data.get("distance") return a, b, dist_type def get_manhattan_dist(a: np.ndarray, b: np.ndarray) -> float: return np.sum(np.abs(a - b)) def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float: return np.sum((a - b) ** 2) 
+    dist_type = data.get("distance")
+    return a, b, dist_type
+
+def get_manhattan_dist(a: np.ndarray, b: np.ndarray) -> float:
+    return np.sum(np.abs(a - b))
+
+def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float:
+    return np.sum((a - b) ** 2)
 ```
 
 本节介绍了一种指导 GenAI 编写文档字符串的方法。下一节将提供其他方法。
@@ -7678,15 +7266,16 @@ def calculate_distance():
 
 ## 单个方法的文档字符串
 
-在 VS Code 中生成文档字符串的最简单方法是在方法签名之后的空白行上简单地输入三个双引号“““或等效的单引号，如图 *图 12.4* 所示，结果在下面的代码块中显示，可以通过按 tab 键接受：
+在 VS Code 中生成文档字符串的最简单方法是在方法签名之后的空白行上简单地输入三个双引号`"""`或等效的单引号，如图*图 12.4*所示，结果在下面的代码块中显示，可以通过按 tab 键接受：
 
 ![图 12.4：使用三个单引号或双引号发起对文档字符串的请求](img/supercharged-coding-with-genai-B31534_12_4.png)
 
 图 12.4：使用三个单引号或双引号发起对文档字符串的请求
 
 ```py
-def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float: '''Calculates the squared Euclidean distance between two arrays.'''
-    return np.sum((a - b) ** 2) 
+def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float:
+    '''Calculates the squared Euclidean distance between two arrays.'''
+    return np.sum((a - b) ** 2)
 ```
 
 如我们所见，它描述了该方法，但这是 **PEP 257** 风格的最简单形式，只有一行字符串，没有参数或返回值。
@@ -7695,11 +7284,11 @@ def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float: '''Calculates the
 
 ![图 12.5：使用内联 /doc Google style 的 Google 风格文档字符串](img/supercharged-coding-with-genai-B31534_12_5.png)
 
-图 12.5：使用内联 /doc Google style 的 Google 风格文档字符串
+图 12.5：使用内联 `/doc Google style` 的 Google 风格文档字符串
 
 这种使用在线编辑器内联聊天的方法不会为文件中的所有方法创建文档字符串。接下来将讨论在文件级别工作的其他技术。
 
-类似地，使用 GitHub Copilot 聊天功能，我们可以突出显示单个方法，例如 `get_``euclidean``_dist`，并使用 `/doc Google style` 命令请求 Google 风格的文档字符串。如图 12.6 左侧所示，原始（上方）和新（下方）的文档字符串展示了保留或撤销更改的选项。
+类似地，使用 GitHub Copilot 聊天功能，我们可以突出显示单个方法，例如`get_euclidean_dist`，并使用`/doc Google style`命令请求 Google 风格的文档字符串。如图 12.6 左侧所示，原始（上方）和新（下方）的文档字符串展示了保留或撤销更改的选项。
 
 ![图 12.6：使用 GitHub Copilot 聊天在单个方法上更改到 Google 风格](img/supercharged-coding-with-genai-B31534_12_6.png)
 
@@ -7715,19 +7304,36 @@ GitHub Copilot 和 ChatGPT 可以通过聊天模式一次性为单个文件中�
 
 图 12.7：GitHub Copilot 聊天请求生成整个文件的文档字符串
 
-上传或粘贴文件后，结果将在以下代码块中显示。结果出现在聊天中，必须从其中复制到代码开发窗口。我们没有指定文档字符串的类型，它可能默认为 Google 风格或 `/doc Google style` 的等效风格。通过将提示修改为 `/doc single line style`，代码将生成相应的单行文档字符串。这两种版本都包含在这本书的 GitHub 仓库中。
+上传或粘贴文件后，结果将在以下代码块中显示。结果出现在聊天中，必须从其中复制到代码开发窗口。我们没有指定文档字符串的类型，它可能默认为 Google 风格或`/doc Google style`的等效风格。通过将提示修改为`/doc single line style`，代码将生成相应的单行文档字符串。这两种版本都包含在这本书的 GitHub 仓库中。
 
 ```py
 from flask import Flask, request, jsonify
-app = Flask(__name__) @app.route("/distances", methods=["POST"])
-def calculate_distance(): """Calculate distance between two vectors.""" a, b, dist_type = parse_request_parameters(request)
+
+app = Flask(__name__)
+
+@app.route("/distances", methods=["POST"])
+def calculate_distance():
+    """Calculate distance between two vectors."""
+    a, b, dist_type = parse_request_parameters(request)
     dist_func = {"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type)
-    dist = dist_func(a, b) return jsonify({"distance": dist}) def parse_request_parameters(request): """Parse and validate request parameters.""" data = request.get_json()
+    dist = dist_func(a, b)
+    return jsonify({"distance": dist})
+
+def parse_request_parameters(request):
+    """Parse and validate request parameters."""
+    data = request.get_json()
     a = np.array(data.get("df1",))
     b = np.array(data.get("df2",))
-    dist_type = data.get("distance") return a, b, dist_type def get_manhattan_dist(a: np.ndarray, b: np.ndarray) -> float: """Calculate Manhattan distance."""
-    return np.sum(np.abs(a - b)) def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float: """Calculate Euclidean distance."""
-    return np.sum((a - b) ** 2) 
+    dist_type = data.get("distance")
+    return a, b, dist_type
+
+def get_manhattan_dist(a: np.ndarray, b: np.ndarray) -> float:
+    """Calculate Manhattan distance."""
+    return np.sum(np.abs(a - b))
+
+def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float:
+    """Calculate Euclidean distance."""
+    return np.sum((a - b) ** 2)
 ```
 
 ![](img/supercharged-coding-with-genai-3.png)**快速提示**：使用 **AI 代码解释器** 和 **快速复制** 功能增强你的编码体验。在下一代 Packt Reader 中打开这本书。点击 **复制** 按钮
@@ -7755,40 +7361,56 @@ def calculate_distance(): """Calculate distance between two vectors.""" a, b, di
 对于注释，我们已根据之前的示例创建了两个版本的欧几里得距离，通过复制并修改代码来实现。新代码在此处显示。如您所见，第一种方法返回欧几里得距离，第二种方法返回欧几里得距离的平方，但 docstrings 尚未更新，实际上由于我们的复制粘贴方法，它们是相同的。
 
 ```py
-def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float: """Return the squared Euclidean (L2) distance between two arrays."""
-    return np.sqrt(np.sum((a - b) ** 2)) def get_euclidean_squared_dist(a: np.ndarray, b: np.ndarray) -> float: """Return the squared Euclidean (L2) distance between two arrays."""
-    return np.sum((a - b) ** 2) 
+def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float:
+    """Return the squared Euclidean (L2) distance between two arrays."""
+    return np.sqrt(np.sum((a - b) ** 2))
+
+def get_euclidean_squared_dist(a: np.ndarray, b: np.ndarray) -> float:
+    """Return the squared Euclidean (L2) distance between two arrays."""
+    return np.sum((a - b) ** 2)
 ```
 
-使用 GitHub Copilot 或 ChatGPT，我们可以简单地询问是否有任何 docstrings 不同步，如图*12.8*所示。这种方法巧妙地识别了`get_``euclidean``_dist`中的平方根函数调用，并建议更新 docstring：
+使用 GitHub Copilot 或 ChatGPT，我们可以简单地询问是否有任何 docstrings 不同步，如图*12.8*所示。这种方法巧妙地识别了`get_euclidean_dist`中的平方根函数调用，并建议更新 docstring：
 
-![图 12.8：使用 GitHub Cop﻿ilot 识别过时的 docstrings](img/supercharged-coding-with-genai-B31534_12_8.png)
+![图 12.8：使用 GitHub Copilot 识别过时的 docstrings](img/supercharged-coding-with-genai-B31534_12_8.png)
 
 图 12.8：使用 GitHub Copilot 识别过时的 docstrings
 
 更好的方法是使用 OpenAI API 在文件中单独比较代码和 docstrings。示例代码可以在本章名为`openai_docstring_review.py`的存储库中找到，该代码在`distance_versions.py`文件上运行。下面显示了每个方法的输出结果。
 
-输出解释了逻辑，并提供了 docstring 是否正确对应代码实现的答案。它正确地识别出`get_``euclidean``_dist`方法不匹配。
+输出解释了逻辑，并提供了 docstring 是否正确对应代码实现的答案。它正确地识别出`get_euclidean_dist`方法不匹配。
 
 ```py
 Function: calculate_distance
-Docstring: Calculate distance between two arrays from a POST request. Source: @app.route("/distances", methods=["POST"])
+Docstring: Calculate distance between two arrays from a POST request.
+Source:
+@app.route("/distances", methods=["POST"])
 def calculate_distance():
 <…code deleted for space…>
 Matches: The docstring matches the implementation. Both the docstring and the function's purpose convey that the function is designed to calculate the distance between two arrays based on parameters received from a POST request. Therefore, the conclusion is:
 MATCHES: Yes
+
 Function: get_euclidean_dist
-Docstring: Return the squared Euclidean (L2) distance between two arrays. Source: def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float:
+Docstring: Return the squared Euclidean (L2) distance between two arrays.
+Source:
+def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float:
 <…code deleted for space…>
-Matches: The provided docstring states that the function returns the "squared Euclidean (L2) distance between two arrays," but the implementation actually returns the Euclidean distance (not squared) by taking the square root of the sum of squared differences. Therefore, the docstring does not accurately describe the implementation. Thus, the conclusion is that the docstring does NOT match the implementation. Function: get_euclidean_squared_dist
-Docstring: Return the squared Euclidean (L2) distance between two arrays. Source: def get_euclidean_squared_dist(a: np.ndarray, b: np.ndarray) -> float:
+Matches: The provided docstring states that the function returns the "squared Euclidean (L2) distance between two arrays," but the implementation actually returns the Euclidean distance (not squared) by taking the square root of the sum of squared differences. Therefore, the docstring does not accurately describe the implementation. Thus, the conclusion is that the docstring does NOT match the implementation.
+
+Function: get_euclidean_squared_dist
+Docstring: Return the squared Euclidean (L2) distance between two arrays.
+Source:
+def get_euclidean_squared_dist(a: np.ndarray, b: np.ndarray) -> float:
 <…code deleted for space…>
 Matches: The docstring and the function implementation match. The function `get_euclidean_squared_dist` computes the squared Euclidean distance (also known as the L2 distance) between two numpy arrays `a` and `b`, and the docstring accurately describes this functionality. Therefore, the answer is:
 MATCHES
+
 Function: get_manhattan_dist
-Docstring: Return the Manhattan (L1) distance between two arrays. Source: def get_manhattan_dist(a: np.ndarray, b: np.ndarray) -> float:
+Docstring: Return the Manhattan (L1) distance between two arrays.
+Source:
+def get_manhattan_dist(a: np.ndarray, b: np.ndarray) -> float:
 <…code deleted for space…>
-Matches: MATCHES: Yes 
+Matches: MATCHES: Yes
 ```
 
 本章介绍了创建 docstrings 的几种技术。它还介绍了寻找过时注释问题的不同策略。在下一节中，我们将根据我们如何使用 GenAI 编写 docstrings 提供建议。
@@ -7796,6 +7418,8 @@ Matches: MATCHES: Yes
 # 实用见解
 
 在 GitHub Copilot、ChatGPT 和 OpenAI API 的选择中，我们发现 Copilot 在编写 docstrings 方面最为方便。在集成环境中进行配对编程的便利性使得请求文档变得简单，而不是在其他地方复制粘贴代码。Copilot 聊天通常可以自行准确定位过时的注释。我们遇到的一个问题是，发送代码到 Copilot 的上下文不可见。如果你复制代码并询问注释是否最新，可能会错过一些未包含在上下文中的方法。这个问题可以通过在原地复制粘贴代码来更新上下文来解决。
+
+
 
 我们建议在每个方法编写代码后创建 docstrings，或者在方法代码稳定后至少创建 docstrings，如果不是在每次重构后。我们进一步建议检查 docstring 是否准确反映了实现。在章节开头，我们讨论了文档应该反映为什么编写特定的方法，而不是描述代码的功能。当前技术对于“是什么”是相当合理的，但忽略了“为什么”，这是软件工程师阐述的机会。
 
@@ -7813,11 +7437,9 @@ Matches: MATCHES: Yes
 
 **答案**：本章讨论的三种方法如下：
 
-1.  GitHub Copilot 可以通过在方法签名之后的行中打开`"""`或`'''`来推荐代码
-
-1.  可以通过突出显示一个方法并使用其菜单来生成文档字符串来调用 GitHub Copilot
-
-1.  可以使用 ChatGPT 或 Copilot 为所有方法添加文档字符串
+1. GitHub Copilot 可以通过在方法签名之后的行中打开`"""`或`'''`来推荐代码
+2. 可以通过突出显示一个方法并使用其菜单来生成文档字符串来调用 GitHub Copilot
+3. 可以使用 ChatGPT 或 Copilot 为所有方法添加文档字符串
 
 **问题 2**：保持文档字符串与底层代码一致的两个方法是什么？
 
@@ -7831,11 +7453,9 @@ Matches: MATCHES: Yes
 
 # 进一步阅读
 
-+   米勒定律，也称为神奇数字 7 加减 2：[`en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two`](https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two)
-
-+   文档字符串格式类型：[`www.geeksforgeeks.org/python-docstrings/`](https://www.geeksforgeeks.org/python-docstrings/)
-
-+   进一步格式化文档字符串：[`www.linkedin.com/pulse/python-docstrings-formats-samuel-thomas/`](https://www.linkedin.com/pulse/python-docstrings-formats-samuel-thomas/)
++ 米勒定律，也称为神奇数字 7 加减 2：[`en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two`](https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two)
++ 文档字符串格式类型：[`www.geeksforgeeks.org/python-docstrings/`](https://www.geeksforgeeks.org/python-docstrings/)
++ 进一步格式化文档字符串：[`www.linkedin.com/pulse/python-docstrings-formats-samuel-thomas/`](https://www.linkedin.com/pulse/python-docstrings-formats-samuel-thomas/)
 
 # 免费订阅电子书
 
@@ -7853,9 +7473,8 @@ Matches: MATCHES: Yes
 
 质量的概念在多年中已被以不同的方式解释。然而，以下有两个关键方面：
 
-+   它必须满足用户需求
-
-+   它必须无缺陷
++ 它必须满足用户需求
++ 它必须无缺陷
 
 这两个要求通过验证和验证过程得到体现，这些过程断言软件实现了既定的目标，且没有任何缺陷。有许多软件工程技术旨在实现这些目标，包括代码审查、结对编程等，但最常见的是测试。尽管有许多书籍专注于软件测试的艺术和实践，但本章专注于单元测试，这是最广泛使用的方法。“测试驱动开发”（**TDD**）是一种流行的敏捷软件开发方法。与其先编写代码并确保其通过单元测试正确运行，不如先编写单元测试用例，然后编写通过测试的最少代码。该实践的拥护者声称，这种方法具有优越的代码质量和固有的可测试设计。在本章中，我们将把正在开发的主要代码称为**实现代码**，将单元测试称为**测试代码**。
 
@@ -7863,27 +7482,20 @@ Matches: MATCHES: Yes
 
 本章致力于使用 GitHub Copilot 和 ChatGPT 来提升我们创建单元测试的能力。在本章中，我们将涵盖以下主题：
 
-+   使用 GenAI 的单元测试
-
-+   数据驱动测试
-
-+   测试驱动开发
-
-+   使用 GenAI 创建示例数据
-
-+   实践见解
++ 使用 GenAI 的单元测试
++ 数据驱动测试
++ 测试驱动开发
++ 使用 GenAI 创建示例数据
++ 实践见解
 
 # 技术要求
 
 为了充分利用本章内容，请确保您具备以下条件：
 
-+   一个 GitHub 账户
-
-+   访问您首选的 IDE – 要么是 VS Code 或 PyCharm
-
-+   可以访问本书的代码库，位于[`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
-
-+   在您首选的 IDE、VS Code 或 PyCharm 中设置了一个虚拟环境
++ 一个 GitHub 账户
++ 访问您首选的 IDE – 要么是 VS Code 或 PyCharm
++ 可以访问本书的代码库，位于[`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
++ 在您首选的 IDE、VS Code 或 PyCharm 中设置了一个虚拟环境
 
 如需帮助设置 GitHub Copilot 账户，请参阅*第三章*。有关设置 OpenAI API 访问和令牌生成的说明，请参阅*第二章*。如果您需要帮助创建 OpenAI 账户或在您的 IDE 中设置虚拟环境，请参阅*附录*以获取详细指导。
 
@@ -7898,18 +7510,28 @@ GenAI 功能不是测试人员或测试的替代品，但它使熟练的测试�
 作为示例代码，我们使用创建给定文本字符串的 n-gram 的概念，这在 *第六章* 中介绍过。**N-gram** 简单地说，是字符串中任意位置开始的 N 个字母的相邻组，不超出字符串的左右边界。例如，从序列 “abcde” 中得到的 3-gram 是 [“abc”， “bcd”， “cde”]。由于我们想要限制可能的字符范围，我们只考虑了小写字母和空格，但留下了制表符和换行符。大写字母被转换为小写，并且数字和符号都被移除。此外，由于英文类型使用单空格，我们用单个空格替换了所有相邻的空格。此段代码如下：
 
 ```py
-import re def lowercase_remove_punct_numbers(text, supercharte=True): return re.sub(r'[^a-z\s]', '', text.lower()) def multiple_to_single_spaces(text):
-    letters_single_spaces = re.sub(r'\s+', ' ', text) return letters_single_spaces def create_ngrams(text, n) -> list: '''create a list of n-gram tuples from the input text.''' processed_text = lowercase_remove_punct_numbers(text)
+import re
+def lowercase_remove_punct_numbers(text, supercharte=True):
+    return re.sub(r'[^a-z\s]', '', text.lower())
+def multiple_to_single_spaces(text):
+    letters_single_spaces = re.sub(r'\s+', ' ', text)
+    return letters_single_spaces
+def create_ngrams(text, n) -> list:
+    '''create a list of n-gram tuples from the input text.'''
+    processed_text = lowercase_remove_punct_numbers(text)
     single_space_processed = multiple_to_single_spaces(processed_text)
-    u = [single_space_processed[i:i+n] for i in range(len(single_space_processed)-n+1)] return u if __name__ == "__main__":
-    text = "This is a sample text $ABC% for creating n-grams." n = 3
-    print(create_ngrams(text, n)) 
+    u = [single_space_processed[i:i+n] for i in range(len(single_space_processed)-n+1)]
+    return u
+if __name__ == "__main__":
+    text = "This is a sample text $ABC% for creating n-grams."
+    n = 3
+    print(create_ngrams(text, n))
 ```
 
 此函数的输出是跨越文本输入字符串的 3-gram 列表：
 
 ```py
-['thi', 'his', 'is ', 's i', ' is', 'is ', 's a', ' a ', 'a s', ' sa', 'sam', 'amp', 'mpl', 'ple', 'le ', 'e t', ' te', 'tex', 'ext', 'xt ', 't a', ' ab', 'abc', 'bc ', 'c f', ' fo', 'for', 'or ', 'r c', ' cr', 'cre', 'rea', 'eat', 'ati', 'tin', 'ing', 'ng ', 'g n', ' ng', 'ngr', 'gra', 'ram', 'ams'] 
+['thi', 'his', 'is ', 's i', ' is', 'is ', 's a', ' a ', 'a s', ' sa', 'sam', 'amp', 'mpl', 'ple', 'le ', 'e t', ' te', 'tex', 'ext', 'xt ', 't a', ' ab', 'abc', 'bc ', 'c f', ' fo', 'for', 'or ', 'r c', ' cr', 'cre', 'rea', 'eat', 'ati', 'tin', 'ing', 'ng ', 'g n', ' ng', 'ngr', 'gra', 'ram', 'ams']
 ```
 
 如果我们开始单元测试但尚未设置测试框架，可以使用带有提示 `@workspace /setupTests` 的 GitHub Copilot Chat，它将提供选择两个主要框架之一的选项：`pytest` 或 `unittest`，如图 13.1 所示。如果您是第一次安装 unittest，这些说明很有用。
@@ -7927,19 +7549,32 @@ import re def lowercase_remove_punct_numbers(text, supercharte=True): return re.
 用户将被提示保存生成的测试文件。以下代码显示了输出单元测试可能的样子，尽管它们的顺序和测试数量可能会有所不同：
 
 ```py
-import unittest from src.ngrams import lowercase_remove_punct_numbers # File: test_ngrams.py
-class TestLowercaseRemovePunctNumbers(unittest.TestCase): def test_mixed_input(self):
-        text = "Hello, World! 123" expected = "hello world"
-        self.assertEqual(lowercase_remove_punct_numbers(text), expected) def test_lowercase_only(self):
-        text = "this is a test" expected = "this is a test"
-        self.assertEqual(lowercase_remove_punct_numbers(text), expected) def test_punctuation_and_numbers(self):
-        text = "!@#$%^&*()1234567890" expected = ""
-        self.assertEqual(lowercase_remove_punct_numbers(text), expected) def test_empty_string(self):
-        text = "" expected = ""
-        self.assertEqual(lowercase_remove_punct_numbers(text), expected) def test_spaces_and_special_characters(self):
-        text = "   Hello!! World?? " expected = "   hello   world   "
-        self.assertEqual(lowercase_remove_punct_numbers(text), expected) if __name__ == "__main__":
-    unittest.main() 
+import unittest
+from src.ngrams import lowercase_remove_punct_numbers
+# File: test_ngrams.py
+class TestLowercaseRemovePunctNumbers(unittest.TestCase):
+    def test_mixed_input(self):
+        text = "Hello, World! 123"
+        expected = "hello world"
+        self.assertEqual(lowercase_remove_punct_numbers(text), expected)
+    def test_lowercase_only(self):
+        text = "this is a test"
+        expected = "this is a test"
+        self.assertEqual(lowercase_remove_punct_numbers(text), expected)
+    def test_punctuation_and_numbers(self):
+        text = "!@#$%^&*()1234567890"
+        expected = ""
+        self.assertEqual(lowercase_remove_punct_numbers(text), expected)
+    def test_empty_string(self):
+        text = ""
+        expected = ""
+        self.assertEqual(lowercase_remove_punct_numbers(text), expected)
+    def test_spaces_and_special_characters(self):
+        text = "   Hello!! World?? "
+        expected = "   hello   world   "
+        self.assertEqual(lowercase_remove_punct_numbers(text), expected)
+if __name__ == "__main__":
+    unittest.main()
 ```
 
 测试代码在某种程度上是合理的，因为它主要证明了正则表达式和转换为小写是正确的。可以使用 `python -m unittest test_lowercase_remove_punct_numbers.py` 命令从父级运行测试。
@@ -7962,7 +7597,9 @@ class TestLowercaseRemovePunctNumbers(unittest.TestCase): def test_mixed_input(s
 
 使用`#test create_ngrams with a 10-digit phone number and make sure the numbers are removed`请求修改测试后，测试中包含的数字减少了。然而，单元测试的正确和错误响应的变异性意味着检查它们必须是验证过程的一部分。
 
-如果我们使用编辑器内联聊天功能重复添加类似形式的邮政编码 12345-6789 的过程，结果会更加令人鼓舞，如 *图 13.5* 所示。它不仅正确地产生了测试，还添加了几个额外的测试。然而，作为一个注意事项，内联聊天并不总是产生准确的测试，有时会错误地包含数字。
+
+
+如果我们使用编辑器内联聊天功能重复添加类似形式的邮政编码`12345-6789`的过程，结果会更加令人鼓舞，如*图 13.5*所示。它不仅正确地产生了测试，还添加了几个额外的测试。然而，作为一个注意事项，内联聊天并不总是产生准确的测试，有时会错误地包含数字。
 
 ![图 13.5：编辑器内联聊天产生的正确测试以及其他测试](img/supercharged-coding-with-genai-B31534_13_5.png)
 
@@ -7986,19 +7623,19 @@ ________________________________________
 Output: 
 ```
 
-将此模板应用于 `ngrams.py` 代码产生了七个不同的测试，无需进一步说明。该文件列在 GitHub 仓库中的 `test_ngrams_chatgpt.py` 文件中。创建的测试之一是错误的，并随后失败，如 *图 13.6* 所示。测试错误地建议 `$` 和 `s` 是等效的，而不是用空格替换美元符号。
+将此模板应用于`ngrams.py`代码产生了七个不同的测试，无需进一步说明。该文件列在 GitHub 仓库中的`test_ngrams_chatgpt.py`文件中。创建的测试之一是错误的，并随后失败，如*图 13.6*所示。测试错误地建议`$`和`s`是等效的，而不是用空格替换美元符号。
 
 ![图 13.6：ChatGPT 在 ngrams.py 中产生了七个测试中的一个错误测试](img/supercharged-coding-with-genai-B31534_13_6.png)
 
 图 13.6：ChatGPT 在 ngrams.py 中产生了七个测试中的一个错误测试
 
-当被提示“是否应该包含额外的测试？”时，ChatGPT 产生了一组额外的测试，如 *图 13.7* 所示，每个测试都包含代码，并提供了将它们转换为代码库的选项：
+当被提示“是否应该包含额外的测试？”时，ChatGPT 产生了一组额外的测试，如*图 13.7*所示，每个测试都包含代码，并提供了将它们转换为代码库的选项：
 
 ![图 13.7：当被提示时 ChatGPT 建议的附加测试](img/supercharged-coding-with-genai-B31534_13_7.png)
 
 图 13.7：当被提示时 ChatGPT 建议的附加测试
 
-作为单元测试的补充，也可以直接在 ChatGPT 中运行额外的测试，并将其包含在整体测试套件中。GitHub 仓库中的 `test_ngrams_chatgpt_extra.py` 文件显示了生成的测试。除了在 ChatGPT 中运行测试外，该平台还解释了测试失败的原因。*图 13.8* 展示了对测试失败和制表符及换行符处理的宝贵讨论，这可能是失败的测试或原始代码的问题。这种对代码的洞察将有助于提高整体质量。ChatGPT 提出了更改测试并重新运行它们的建议：
+作为单元测试的补充，也可以直接在 ChatGPT 中运行额外的测试，并将其包含在整体测试套件中。GitHub 仓库中的`test_ngrams_chatgpt_extra.py`文件显示了生成的测试。除了在 ChatGPT 中运行测试外，该平台还解释了测试失败的原因。*图 13.8*展示了对测试失败和制表符及换行符处理的宝贵讨论，这可能是失败的测试或原始代码的问题。这种对代码的洞察将有助于提高整体质量。ChatGPT 提出了更改测试并重新运行它们的建议：
 
 ![图 13.8：ChatGPT 失败文本的解释](img/supercharged-coding-with-genai-B31534_13_8.png)
 
@@ -8074,7 +7711,7 @@ import unittest from rectangle_intersection import rect_intersection_area class 
         rect2 = (3, 3, 5, 5) self.assertEqual(rect_intersection_area(rect1, rect2), 0) 
 ```
 
-为了使测试在 TDD 流程的下一步中适当地失败，我们需要一个存根文件，`rectangle_intersection.py`，包含 `rect_intersection_area(rect1, rect)`，它任意返回 `None`。此代码的示例如下，并存储在同一文件夹中的 `rectangle_intersection.py`。这些名称基于前面测试文件代码开头的 `import` 语句，如下所示：
+为了使测试在 TDD 流程的下一步中适当地失败，我们需要一个存根文件，`rectangle_intersection.py`，包含`rect_intersection_area(rect1, rect)`，它任意返回`None`。此代码的示例如下，并存储在同一文件夹中的`rectangle_intersection.py`。这些名称基于前面测试文件代码开头的`import`语句，如下所示：
 
 ```py
 def rect_intersection_area(rect1, rect): return None 
@@ -8084,13 +7721,13 @@ def rect_intersection_area(rect1, rect): return None
 
 ## 在 VS Code 中使用 GitHub Copilot 进行 TDD
 
-VS Code 中的 TDD 方法可以说是最直接的。首先，我们确保 `rectangle_intersection.py` 和 `test_rectangle_intersection.py` 都已打开，然后运行后者单元测试文件。然后，我们可以在 Copilot 聊天窗口中使用此命令：
+VS Code 中的 TDD 方法可以说是最直接的。首先，我们确保`rectangle_intersection.py`和`test_rectangle_intersection.py`都已打开，然后运行后者单元测试文件。然后，我们可以在 Copilot 聊天窗口中使用此命令：
 
 ```py
 @terminal /fix rect_intersection_area according to the unit test failure 
 ```
 
-这在相同的聊天窗口中产生了一组更新的代码，我们将其复制粘贴作为 `rectangle_intersection.py` 实现的替代。如下所示：
+这在相同的聊天窗口中产生了一组更新的代码，我们将其复制粘贴作为`rectangle_intersection.py`实现的替代。如下所示：
 
 ```py
 def rect_intersection_area(rect1, rect2): """
@@ -8106,7 +7743,7 @@ def rect_intersection_area(rect1, rect2): """
 
 对新实现运行相同的单元测试将失败的测试数量从 21 减少到 9。大多数失败是由对无效矩形未抛出异常引起的。这些异常包含在测试中，但被 GenAI 忽略了。
 
-我们使用相同的 `/fix` 命令重复了该过程，以产生代码实现的下一个迭代版本，但错误仍然存在。在某些情况下，运行该过程两三次可以解决错误。在其他情况下，我们需要手动修改 `/fix` 命令，以提供更明确的指示：
+我们使用相同的`/fix`命令重复了该过程，以产生代码实现的下一个迭代版本，但错误仍然存在。在某些情况下，运行该过程两三次可以解决错误。在其他情况下，我们需要手动修改`/fix`命令，以提供更明确的指示：
 
 ```py
 @workspace /fix rectangle_intersection_area according to the unit test failure and be sure to raise ValueError for invalid rectangle dimensions 
@@ -8114,19 +7751,33 @@ def rect_intersection_area(rect1, rect2): """
 
 生成的实现通过了所有单元测试，如下所示：
 
+
+
 ```py
-def rect_intersection_area(rect1, rect2): """
- Calculate the area of intersection between two rectangles.
- Each rectangle is represented as a tuple (x1, y1, x2, y2):
- - (x1, y1): bottom-left corner
- - (x2, y2): top-right corner
- """
+def rect_intersection_area(rect1, rect2):
+    """
+    Calculate the area of intersection between two rectangles.
+    Each rectangle is represented as a tuple (x1, y1, x2, y2):
+    - (x1, y1): bottom-left corner
+    - (x2, y2): top-right corner
+    """
     # Ensure the rectangles are valid
-    if rect1[0] >= rect1[2] or rect1[1] >= rect1[3]: raise ValueError(f"Invalid rectangle dimensions for rect1: {rect1}") if rect2[0] >= rect2[2] or rect2[1] >= rect2[3]: raise ValueError(f"Invalid rectangle dimensions for rect2: {rect2}") # Calculate the overlapping region x_left = max(rect1[0], rect2[0])
+    if rect1[0] >= rect1[2] or rect1[1] >= rect1[3]:
+        raise ValueError(f"Invalid rectangle dimensions for rect1: {rect1}")
+    if rect2[0] >= rect2[2] or rect2[1] >= rect2[3]:
+        raise ValueError(f"Invalid rectangle dimensions for rect2: {rect2}")
+
+    # Calculate the overlapping region
+    x_left = max(rect1[0], rect2[0])
     y_bottom = max(rect1[1], rect2[1])
     x_right = min(rect1[2], rect2[2])
-    y_top = min(rect1[3], rect2[3]) # Check if there is an actual overlap
-    if x_left < x_right and y_bottom < y_top: return (x_right - x_left) * (y_top - y_bottom) else: return 0  # No overlap 
+    y_top = min(rect1[3], rect2[3])
+
+    # Check if there is an actual overlap
+    if x_left < x_right and y_bottom < y_top:
+        return (x_right - x_left) * (y_top - y_bottom)
+    else:
+        return 0  # No overlap
 ```
 
 在本节中，我们使用 VS Code 聊天中的一条简单单行命令创建了一个实现。它使用实现代码、单元测试和测试输出直接编写改进的实现代码。
@@ -8136,8 +7787,10 @@ def rect_intersection_area(rect1, rect2): """
 在 PyCharm 中使用 TDD 方法并不像在 VS Code 中那样简单。截至 2025 年 1 月，GitHub Copilot 无法访问 PyCharm 的终端窗口，这意味着它无法直接访问失败的单元测试。失败的测试输出通知 Copilot 在实现中需要修复的内容，因此这是一个关键组件。作为解决方案，我们可以将失败的错误消息粘贴到 GitHub Copilot 聊天窗口中：
 
 ```py
-CONTEXT: You will be given an error message enclosed in {{{ERROR}}}. TASK: Fix the implementation of rectangle_intersection_area _mean so it passes all tests. ERROR: {{{ ... <omitted for brevity> ... }}}
-FIXED CODE: 
+CONTEXT: You will be given an error message enclosed in {{{ERROR}}}.
+TASK: Fix the implementation of rectangle_intersection_area _mean so it passes all tests.
+ERROR: {{{ ... <omitted for brevity> ... }}}
+FIXED CODE:
 ```
 
 无论是在内联聊天窗口还是聊天窗口中，这个提示都应该生成一个完全功能的实现，该实现可以通过单元测试。
@@ -8150,13 +7803,16 @@ FIXED CODE:
 
 ```py
 CONTEXT: You are provided with
-1\. Python function enclosed with {{{ FUNCTION }}} that has a bug. 2\. Test suite code enclosed with {{{ UNIT TESTS }}}. 3\. Error message enclosed with {{{ ERROR }}}. TASK: Fix the function implementation
+1. Python function enclosed with {{{ FUNCTION }}} that has a bug.
+2. Test suite code enclosed with {{{ UNIT TESTS }}}.
+3. Error message enclosed with {{{ ERROR }}}.
+TASK: Fix the function implementation
 FUNCTION: {{{def rect_intersection_area(rect1, rect2):
     return None
  }}}
 UNIT TESTS: {{{ ... omitted for brevity ... }}}
 ERROR: {{{ ... omitted for brevity ... }}}
-CODE: 
+CODE:
 ```
 
 在这个例子中，ChatGPT 生成了以下输出代码，它与 GitHub Copilot 的输出相似，但略有不同。ChatGPT 解释了实现方式，并且所有创建的测试在第一次迭代中都通过了。
@@ -8164,14 +7820,27 @@ CODE:
 ```py
 def rect_intersection_area(rect1, rect2):
     x1_1, y1_1, x2_1, y2_1 = rect1
-    x1_2, y1_2, x2_2, y2_2 = rect2 # Validate input rectangles
-    def is_invalid_rect(x1, y1, x2, y2): return x1 >= x2 or y1 >= y2 if is_invalid_rect(x1_1, y1_1, x2_1, y2_1) or is_invalid_rect(x1_2, y1_2, x2_2, y2_2): raise ValueError("Invalid rectangle with non-positive width or height") # Find intersection bounds inter_left = max(x1_1, x1_2)
+    x1_2, y1_2, x2_2, y2_2 = rect2
+
+    # Validate input rectangles
+    def is_invalid_rect(x1, y1, x2, y2):
+        return x1 >= x2 or y1 >= y2
+
+    if is_invalid_rect(x1_1, y1_1, x2_1, y2_1) or is_invalid_rect(x1_2, y1_2, x2_2, y2_2):
+        raise ValueError("Invalid rectangle with non-positive width or height")
+
+    # Find intersection bounds
+    inter_left = max(x1_1, x1_2)
     inter_right = min(x2_1, x2_2)
     inter_bottom = max(y1_1, y1_2)
-    inter_top = min(y2_1, y2_2) # Check if rectangles intersect
-    if inter_left >= inter_right or inter_bottom >= inter_top: return 0
+    inter_top = min(y2_1, y2_2)
+
+    # Check if rectangles intersect
+    if inter_left >= inter_right or inter_bottom >= inter_top:
+        return 0
+
     # Compute and return intersection area
-    return (inter_right - inter_left) * (inter_top - inter_bottom) 
+    return (inter_right - inter_left) * (inter_top - inter_bottom)
 ```
 
 如果测试没有通过，新的代码需要复制并粘贴到 IDE 中，替换之前的版本。需要对新的代码重新运行单元测试。需要将修改后的实现代码和由此产生的单元测试错误再次复制到 ChatGPT 模板中。
@@ -8194,7 +7863,7 @@ last name
 address consisting of a number, street name, and whether it is a st., dr. or ave. city
 country
 disease
-age 
+age
 ```
 
 结果的表格输出如图 13.13 所示，包括典型的名称、地址格式、疾病等。这类数据可以保存到文件中并用于测试。尽管这种数据可以即时生成，但单元测试的目的是创建可重复的测试，以实现一致的结果。测试通常作为 CI/CD（持续集成/持续部署）方法的一部分添加到回归测试包中，并定期重新运行，以确保随着代码版本的演变，过去的错误不会再次发生。因此，数据应被存储和重复使用。
@@ -8214,8 +7883,9 @@ age
 在脚本编写时，另一个常用的用例是为函数创建一些临时数据，可能在 Jupyter 笔记本中。考虑欧几里得距离方法：
 
 ```py
-def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float: """Return the squared Euclidean (L2) distance between two arrays."""
-    return np.sqrt(np.sum((a - b) ** 2)) 
+def get_euclidean_dist(a: np.ndarray, b: np.ndarray) -> float:
+    """Return the squared Euclidean (L2) distance between two arrays."""
+    return np.sqrt(np.sum((a - b) ** 2))
 ```
 
 GitHub Copilot 使用 `为 get_``euclidean``_distance() 创建样本输入` 提示生成了一些可以直接应用的输入样本，如图 13.15 所示：
@@ -8244,7 +7914,7 @@ TDD（测试驱动开发）是极限编程（Extreme Programming）中的一种�
 
 本章还涵盖了两个额外主题，涉及为测试丰富数据。GenAI 可以通过合成不同场景来创建更复杂的测试。数据驱动测试为输入和输出创建测试对，以测试多个场景。此外，该技术可以创建适用于广泛学科的逼真测试集。
 
-在下一章中，我们将介绍 GenAI 如何从执行速度和内存管理方面识别容量限制的方法。我们还将展示 GenAI 如何在这些两个约束下优化代码以提高性能。
+在下一章中，我们将介绍 GenAI 如何从执行速度和内存管理方面识别容量限制的方法。我们还将展示 GenAI 如何在这两个约束下优化代码以提高性能。
 
 # 测验时间
 
@@ -8261,18 +7931,12 @@ TDD（测试驱动开发）是极限编程（Extreme Programming）中的一种�
 # 进一步阅读
 
 +   Kent Beck 关于极限编程的书籍。2000 年。*极限编程：拥抱变化*。
-
 +   Kent Beck 关于测试驱动开发的书籍。2002 年。*通过示例进行测试驱动开发*。
-
 +   *测试驱动开发的影响：经验研究的比较分析*。Simo Mäkinen & Jürgen Münch：[`link.springer.com/chapter/10.1007/978-3-319-03602-1_10`](https://link.springer.com/chapter/10.1007/978-3-319-03602-1_10)
-
 +   *利用大型语言模型进行 Python 单元测试*。Medlen Jiri，Bari Emese，Patrick Medlen。2024 年：[`ieeexplore.ieee.org/document/10685204`](https://ieeexplore.ieee.org/document/10685204)。
 
-|
-
-#### 现在解锁本书的独家优惠
-
-扫描此二维码或访问[packtpub.com/unlock](http://packtpub.com/unlock)，然后通过名称搜索此书。 | ![白色背景上的二维码 AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
+| 现在解锁本书的独家优惠 | 扫描此二维码或访问[packtpub.com/unlock](http://packtpub.com/unlock)，然后通过名称搜索此书。 | ![白色背景上的二维码 AI 生成的内容可能不正确。](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
+| --- | --- | --- |
 
 | *注意：在开始之前，请准备好您的购买发票。* |
 | --- |
@@ -8290,11 +7954,8 @@ TDD（测试驱动开发）是极限编程（Extreme Programming）中的一种�
 本章涵盖的主题包括：
 
 +   介绍时间和空间复杂度分析
-
 +   使用 GitHub Copilot 分析运行时和内存消耗
-
 +   使用 ChatGPT 分析最大容量
-
 +   使用链式提示优化代码
 
 # 技术要求
@@ -8302,16 +7963,14 @@ TDD（测试驱动开发）是极限编程（Extreme Programming）中的一种�
 为了充分利用本章内容，请确保您具备以下条件：
 
 +   GitHub Copilot 账户
-
 +   IDE – VS Code 或 PyCharm
 
-+   具有访问 ChatGPT 和 OpenAI API 的 OpenAI 账户
 
-+   访问本书的仓库，网址为：[`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
 
-+   在 VS Code 或 PyCharm 中设置虚拟环境
-
-+   OpenAI API 令牌
++ 具有访问 ChatGPT 和 OpenAI API 的 OpenAI 账户
++ 访问本书的仓库，网址为：[`github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI`](https://github.com/PacktPublishing/Supercharged-Coding-with-Gen-AI)
++ 在 VS Code 或 PyCharm 中设置虚拟环境
++ OpenAI API 令牌
 
 如需设置 GitHub Copilot 账户的帮助，请参阅*第三章*。有关设置 OpenAI API 访问和生成令牌的说明，请参阅*第二章*。如果您需要创建 OpenAI 账户或在其 IDE 中设置虚拟环境的帮助，请参阅*附录*以获取详细指南。
 
@@ -8319,7 +7978,7 @@ TDD（测试驱动开发）是极限编程（Extreme Programming）中的一种�
 
 在我们当前的技术周期中，大多数公司都在利用大数据和人工智能来改善他们的业务。例如，YouTube 和 TikTok 平台上的视频每天被观看超过十亿次，这产生了推荐和广告价值。在这些情况下，即使存储或计算效率提高 1%，也可能节省数百万美元。
 
-根据*Lamda Labs*，训练生成式预训练转换器模型*GPT-3*需要大约 700 千兆字节的**随机存取存储器（RAM**）和数千个并行工作的强大 Nvidia GPU，累计计算时间相当于 355 年。在实现这些模型时，即使是微小的低效也可能导致巨大的成本，或者在最坏的情况下，造成瓶颈，阻止模型有效运行。
+根据*Lamda Labs*，训练生成式预训练转换器模型*GPT-3*需要大约 700 千兆字节的**随机存取存储器（RAM）**和数千个并行工作的强大 Nvidia GPU，累计计算时间相当于 355 年。在实现这些模型时，即使是微小的低效也可能导致巨大的成本，或者在最坏的情况下，造成瓶颈，阻止模型有效运行。
 
 ## 程序的运行时间
 
@@ -8328,7 +7987,10 @@ TDD（测试驱动开发）是极限编程（Extreme Programming）中的一种�
 例如，考虑一个使用递归计算斐波那契数的低效实现：
 
 ```py
-def fibonacci_recursive(n): if n <= 1: return n return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2) 
+def fibonacci_recursive(n):
+    if n <= 1:
+        return n
+    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
 ```
 
 在这个实现中，每个斐波那契数的计算涉及两次递归调用：一次是前一个数，另一次是前一个数。这些调用中的每一个又触发了两次额外的递归调用，依此类推，直到满足基本条件`n <= 1`。
@@ -8349,9 +8011,8 @@ def fibonacci_recursive(n): if n <= 1: return n return fibonacci_recursive(n - 1
 
 例如：
 
-+   在长度为![长度](img/supercharged-coding-with-genai-B31534_14_002.png)的无序数组中查找最小数具有![复杂度](img/supercharged-coding-with-genai-B31534_14_003.png)的运行时复杂度
-
-+   打印长度为![长度](img/supercharged-coding-with-genai-B31534_14_002.png)的数组中所有![组合](img/supercharged-coding-with-genai-B31534_14_004.png)的元素具有![复杂度](img/supercharged-coding-with-genai-B31534_14_006.png)的运行时复杂度。
++ 在长度为![长度](img/supercharged-coding-with-genai-B31534_14_002.png)的无序数组中查找最小数具有![复杂度](img/supercharged-coding-with-genai-B31534_14_003.png)的运行时复杂度
++ 打印长度为![长度](img/supercharged-coding-with-genai-B31534_14_002.png)的数组中所有![组合](img/supercharged-coding-with-genai-B31534_14_004.png)的元素具有![复杂度](img/supercharged-coding-with-genai-B31534_14_006.png)的运行时复杂度。
 
 使用`fibonacci_recursive`计算第 n 个斐波那契数具有![复杂度](img/supercharged-coding-with-genai-B31534_14_007.png)的运行时复杂度。
 
@@ -8359,14 +8020,15 @@ def fibonacci_recursive(n): if n <= 1: return n return fibonacci_recursive(n - 1
 
 ## 程序的空间消耗
 
-程序在执行过程中消耗的 RAM 反映了其内存空间使用情况。例如，一个拥有 16 **千兆字节 (GB)** RAM 的 MacBook Pro 可以容纳大约 25 亿个 float64 值，其中每个 `float64` 占据 8 字节。
+程序在执行过程中消耗的 RAM 反映了其内存空间使用情况。例如，一个拥有 16 **千兆字节 (GB)** RAM 的 MacBook Pro 可以容纳大约 25 亿个 float64 值，其中每个`float64`占据 8 字节。
 
-考虑以下效率低下的函数 `get_top_video`，该函数将逗号分隔值 (CSV) 文件读取到内存中的 *Pandas DataFrame* 中，并返回平均观看百分比最高的视频：
+考虑以下效率低下的函数`get_top_video`，该函数将逗号分隔值 (CSV) 文件读取到内存中的 *Pandas DataFrame* 中，并返回平均观看百分比最高的视频：
 
 ```py
 def get_top_video(path):
     interactions = pd.read_csv(path)
-    avg_ratio = interactions.mean(axis=0, skipna=True) return avg_ratio.idxmax() 
+    avg_ratio = interactions.mean(axis=0, skipna=True)
+    return avg_ratio.idxmax()
 ```
 
 输入 CSV 文件可能表示如下矩阵，其中每个单元格表示用户观看特定视频的百分比：
@@ -8376,17 +8038,17 @@ def get_top_video(path):
 | user_1 |  | 0.5 |  |  |  | 1 |  |
 | user_2 | 0.1 |  |  | 0.7 |  | 0.9 |  |
 
-如果输入数据集包含 50,000 个用户（行）和 50,000 个视频（列），这将涉及将 25 亿个单元格加载到内存中。如此大的数据集超过了 16 GB RAM 的限制，导致 **内存不足错误**，并导致函数失败。
+如果输入数据集包含 50,000 个用户（行）和 50,000 个视频（列），这将涉及将 25 亿个单元格加载到内存中。如此大的数据集超过了 16 GB RAM 的限制，导致**内存不足错误**，并导致函数失败。
 
 ### 空间复杂度
 
-为了评估内存使用，开发者通常使用空间复杂度，用大 O 表示法表示，来描述内存使用如何随着数据结构的大小而扩展。例如，在 `get_top_video` 中，对于有 ![](img/supercharged-coding-with-genai-B31534_14_009.png) 行和 ![](img/supercharged-coding-with-genai-B31534_14_002.png) 列的 CSV 文件，空间复杂度是 ![](img/supercharged-coding-with-genai-B31534_14_008.png)，因为该函数将整个数据集加载到内存中。
+为了评估内存使用，开发者通常使用空间复杂度，用大 O 表示法表示，来描述内存使用如何随着数据结构的大小而扩展。例如，在`get_top_video`中，对于有![](img/supercharged-coding-with-genai-B31534_14_009.png)行和![](img/supercharged-coding-with-genai-B31534_14_002.png)列的 CSV 文件，空间复杂度是![](img/supercharged-coding-with-genai-B31534_14_008.png)，因为该函数将整个数据集加载到内存中。
 
 ### 平衡效率权衡
 
-在设计程序时，经常会遇到内存使用和运行效率之间的权衡。例如，**缓存**是将函数的计算输出值等信息存储在 RAM 中而不是重新计算的过程。这可以显著提高重复计算的速度，但也会增加内存消耗。在一个重复调用 `fibonacci_recursive` 函数的程序中，例如 `n=35`，之前运行需要 1.7 秒，缓存结果可以为后续每次调用节省 1.7 秒。
+在设计程序时，经常会遇到内存使用和运行效率之间的权衡。例如，**缓存**是将函数的计算输出值等信息存储在 RAM 中而不是重新计算的过程。这可以显著提高重复计算的速度，但也会增加内存消耗。在一个重复调用`fibonacci_recursive`函数的程序中，例如`n=35`，之前运行需要 1.7 秒，缓存结果可以为后续每次调用节省 1.7 秒。
 
-另一个权衡是在 `get_top_video` 中，我们在开始计算之前将整个文件读入内存。可能更实际的做法是从磁盘读取较小的数据批次，并按顺序计算每个批次的累积顶级视频，而不是一次性处理整个数据集。读取和处理大型 CSV 文件的小块数据可能需要更多时间，但有助于避免超过 RAM 限制。
+另一个权衡是在`get_top_video`中，我们在开始计算之前将整个文件读入内存。可能更实际的做法是从磁盘读取较小的数据批次，并按顺序计算每个批次的累积顶级视频，而不是一次性处理整个数据集。读取和处理大型 CSV 文件的小块数据可能需要更多时间，但有助于避免超过 RAM 限制。
 
 现在我们已经掌握了运行时间和空间效率的重要性，以及如何评估它们的复杂性和涉及的权衡，我们可以继续前进，探索 GenAI 如何在管理和优化程序效率的每个步骤中提供帮助。
 
@@ -8396,12 +8058,13 @@ def get_top_video(path):
 
 ## 分析运行时间
 
-在 Python 中测量函数的运行时间有助于评估源代码中完成任务所需的时间是否符合可接受的阈值，并识别潜在的改进区域。这可以通过以下脚本实现：
+在 Python 中测量函数的运行时间有助于评估执行源代码中完成任务所需的时间是否符合可接受的阈值，并识别潜在的改进区域。这可以通过以下脚本实现：
 
 ```py
 start = time.process_time()
 recursive_fibonacci(35)
-end = time.process_time() print(f"Time taken: {end – start:.3f} seconds") 
+end = time.process_time()
+print(f"Time taken: {end – start:.3f} seconds")
 ```
 
 通过记录执行前后的时间，我们可以计算运行时间，即这两个时间之间的差值，以计算第 35 个斐波那契数。
@@ -8419,7 +8082,7 @@ end = time.process_time() print(f"Time taken: {end – start:.3f} seconds")
 或者，我们可以使用聊天、ChatGPT 或 OpenAI API 从头生成分析脚本。例如，我们可以在 Copilot 聊天中使用以下提示：
 
 ```py
-print the runtime of fibonacci_recursive for n=35 
+print the runtime of fibonacci_recursive for n=35
 ```
 
 下面是 Copilot 在 PyCharm 中提供的示例实现：
@@ -8434,7 +8097,7 @@ print the runtime of fibonacci_recursive for n=35
 
 ```py
 Result: 9227465
-Runtime: 1.7093181610107422 seconds 
+Runtime: 1.7093181610107422 seconds
 ```
 
 虽然`n=35`时运行时间为 1.7 秒可能看起来合理，但对于更大的输入，如 50 或 100，运行时间变得不切实际。在本章的后面部分，我们将探讨识别和解决这些挑战的技术。
@@ -8446,11 +8109,16 @@ Runtime: 1.7093181610107422 seconds
 例如，为了配置`get_top_video`函数，该函数检索具有最高平均观看百分比的视频，我们可以在函数定义之前添加`@profile`装饰器。对包含 10,000 个用户观看 10,000 个视频观看百分比的文件*interactions_10_000.csv*的函数调用将记录每行的内存消耗：
 
 ```py
-import pandas as pd from memory_profiler import profile @profile
+import pandas as pd
+from memory_profiler import profile
+
+@profile
 def get_top_video(path):
     interactions = pd.read_csv(path)
-    avg_ratio = interactions.mean(axis=0, skipna=True) return avg_ratio.idxmax()
-get_top_video('interactions_10_000.csv') 
+    avg_ratio = interactions.mean(axis=0, skipna=True)
+    return avg_ratio.idxmax()
+
+get_top_video('interactions_10_000.csv')
 ```
 
 配置输出提供了诸如行号、总内存使用量、增量内存使用量、每个语句执行的次数以及这些执行的内容等详细信息。为了参考，*图 14.3* 展示了上述代码的输出：
@@ -8476,13 +8144,14 @@ get_top_video('interactions_10_000.csv')
 Copilot 可以帮助我们创建类似于单个配置的`fibonacci_recursive`配置循环。例如，如果我们想配置从 10 到 40 的输入的运行时间，步长为 5，我们可以在文件中添加以下导入语句：
 
 ```py
-import time from fibonacci import fibonacci_recursive 
+import time
+from fibonacci import fibonacci_recursive
 ```
 
 然后在 Copilot 聊天中使用如下提示：
 
 ```py
-print the runtime of fibonacci_recursive for n=10:41:5 
+print the runtime of fibonacci_recursive for n=10:41:5
 ```
 
 这个提示，连同文件中导入语句的周围上下文，很可能会生成一段代码来分析不同参数的运行时间：
@@ -8500,7 +8169,7 @@ Runtime for fibonacci_recursive(20): 0.0013 seconds
 Runtime for fibonacci_recursive(25): 0.0150 seconds
 Runtime for fibonacci_recursive(30): 0.1571 seconds
 Runtime for fibonacci_recursive(35): 1.7051 seconds
-Runtime for fibonacci_recursive(40): 19.5045 seconds 
+Runtime for fibonacci_recursive(40): 19.5045 seconds
 ```
 
 此运行时间剖析将被用作 GenAI 应用的输入，以分析函数的复杂度并确定输入大小容量。
@@ -8510,7 +8179,9 @@ Runtime for fibonacci_recursive(40): 19.5045 seconds
 使用简单的方法，可以通过多次运行`get_top_video`函数来剖析内存消耗：
 
 ```py
-paths = ['interactions_100.csv', 'interactions_1000.csv', 'interactions_10_000.csv'] for p in paths: print("top video: ", get_top_video(p)) 
+paths = ['interactions_100.csv', 'interactions_1000.csv', 'interactions_10_000.csv']
+for p in paths:
+    print("top video: ", get_top_video(p))
 ```
 
 在这个例子中，文件*interactions_100.csv, interactions_1000.csv*和*interactions_10_000.csv*代表用户-视频交互数据集，行和列的长度与它们文件名中的数字相对应。
@@ -8531,17 +8202,17 @@ paths = ['interactions_100.csv', 'interactions_1000.csv', 'interactions_10_000.c
 
 读取 CSV 文件的内存使用量增长如下：
 
-+   100 x 100 矩阵占用 0.6 MB
-
-+   1,000 x 1,000 矩阵占用 29.9 MB
-
-+   10,000 x 10,000 矩阵占用 889 MB
++ 100 x 100 矩阵占用 0.6 MB
++ 1,000 x 1,000 矩阵占用 29.9 MB
++ 10,000 x 10,000 矩阵占用 889 MB
 
 这内存消耗数据可以作为补充信息包含在我们的提示中，以估计函数可以处理的矩阵最大尺寸，正如我们在本章后面所看到的。
 
 ## 在运行时间限制内确定最大容量
 
-*GPT-4o1*模型专门设计用于在思维链推理方面表现出色，这使得它在确定运行时间限制下的最大容量方面非常有效。为了利用这一能力，我们可以创建遵循五个 S 的精确提示，包括函数的源代码和相关剖析。这些提示的理想结构可能如下所示：
+
+
+`GPT-4o1`模型专门设计用于在思维链推理方面表现出色，这使得它在确定运行时间限制下的最大容量方面非常有效。为了利用这一能力，我们可以创建遵循五个 S 的精确提示，包括函数的源代码和相关剖析。这些提示的理想结构可能如下所示：
 
 ```py
 CONTEXT: You are provided with:
@@ -8553,15 +8224,12 @@ LIMIT: {{{ ... }}}
 MAXIMAL INPUT: 
 ```
 
-例如，当使用此提示并设置 100 秒的运行时间限制时，ChatGPT 中的*GPTo1-mini*模型提供了以下推理步骤：
+例如，当使用此提示并设置 100 秒的运行时间限制时，ChatGPT 中的`GPTo1-mini`模型提供了以下推理步骤：
 
-1.  **剖析分析**：反复审查了报告的剖析。
-
-1.  **观察**：识别了运行时间的指数增长。
-
-1.  **计算**：在时间限制内计算了最大的输入。
-
-1.  **结论**：确定了最大输入为 43。
+1. **剖析分析**：反复审查了报告的剖析。
+2. **观察**：识别了运行时间的指数增长。
+3. **计算**：在时间限制内计算了最大的输入。
+4. **结论**：确定了最大输入为 43。
 
 这些推理步骤导致最终答案，即结论步骤，如图*图 14.7*所示：
 
@@ -8621,13 +8289,11 @@ MAXIMAL ROWS / MAXIMAL COLUMNS:
 
 在这里，提示中的提示稍微调整为`MAXIMAL ROWS / MAXIMAL COLUMNS`，以强调输入的二维维度。
 
-例如，当使用此模板在 ChatGPT 的`get_top_video`函数中与*GPT-4o1*模型一起使用，以及从 100 x 100、1,000 x 1,000 和 10,000 x 10,000 大小的稀疏矩阵中记录的结果时，模型生成了以下推理步骤：
+例如，当使用此模板在 ChatGPT 的`get_top_video`函数中与`GPT-4o1`模型一起使用，以及从 100 x 100、1,000 x 1,000 和 10,000 x 10,000 大小的稀疏矩阵中记录的结果时，模型生成了以下推理步骤：
 
-1.  **分析分析**：包括对内存使用数据和其缩放行为的理解。
-
-1.  **结论**：估计了 5GB 内存限制下的最大输入。
-
-1.  **最终推荐**：建议 22,000 x 22,000 矩阵大小为最大的可行输入。
+1. **分析分析**：包括对内存使用数据和其缩放行为的理解。
+2. **结论**：估计了 5GB 内存限制下的最大输入。
+3. **最终推荐**：建议 22,000 x 22,000 矩阵大小为最大的可行输入。
 
 这些推理步骤导致最终答案，即最终推荐步骤，如图*图 14.8*所示：
 
@@ -8658,7 +8324,7 @@ LIMIT: {{{ 5 GB }}}
 MAXIMAL ROWS / MAXIMAL COLUMNS: 
 ```
 
-由于篇幅限制，省略了分析信息，包括终端输出的直接复制粘贴，如图*图 14.6*所示。完整的提示可以在*ch14/code_samples/chatgpt_maximum_input_prompt.txt*中找到。这个提示成功预测了最大输入大小为 22,000 行和 22,000 列。
+由于篇幅限制，省略了分析信息，包括终端输出的直接复制粘贴，如图*图 14.6*所示。完整的提示可以在`ch14/code_samples/chatgpt_maximum_input_prompt.txt`中找到。这个提示成功预测了最大输入大小为 22,000 行和 22,000 列。
 
 在这两种情况下，ChatGPT 肯定是在外推输入值以预测运行时间或最大维度。它需要足够的输入值来做出这样的预测，并且可能不如自己计算准确，但这是一个合理的近似。
 
@@ -8670,11 +8336,9 @@ MAXIMAL ROWS / MAXIMAL COLUMNS:
 
 为了有效地增加输入容量，我们将优化提示与最大容量提示的结果**链式**连接。初始提示已经提供了基本细节，例如函数、运行时或内存限制，以及各种输入的剖析。优化提示还应包括以下关键信息：
 
-+   **优化目标**：明确指定主要目标，无论是提高运行时间复杂度、减少内存使用，还是两者兼而有之。尽可能详细地描述期望的方法，例如批处理或提高算法复杂度。
-
-+   **函数文档字符串**：提供对函数目的的简洁描述，以及任何约束或要求。
-
-+   **输入要求**：在运行时或内存约束下定义新的输入目标，例如计算 1,000,000^(th)斐波那契数或处理一个有 100,000 行和 100,000 列的矩阵。
++ **优化目标**：明确指定主要目标，无论是提高运行时间复杂度、减少内存使用，还是两者兼而有之。尽可能详细地描述期望的方法，例如批处理或提高算法复杂度。
++ **函数文档字符串**：提供对函数目的的简洁描述，以及任何约束或要求。
++ **输入要求**：在运行时或内存约束下定义新的输入目标，例如计算 1,000,000^(th)斐波那契数或处理一个有 100,000 行和 100,000 列的矩阵。
 
 对于更复杂的场景，提供更多细节可能有所帮助，例如之前的优化尝试、对外部函数或资源的依赖、函数调用的频率或并发使用模式，以及可接受的权衡，例如为了减少内存使用而允许更长的运行时间。
 
@@ -8696,13 +8360,13 @@ IMPROVED IMPLEMENTATION:
 
 此提示包含一个文档字符串，描述了我们的特定任务，即优化运行时间复杂度以实现目标输入 1,000,000。提供不同的约束，如较小的输入大小，将导致模型输出不同。
 
-一个典型的斐波那契数计算方法具有![](img/supercharged-coding-with-genai-B31534_14_003.png)复杂度，然而*GPT-4o1*提出了一种更有效的实现方法，通过快速加倍递归方法实现了![](img/supercharged-coding-with-genai-B31534_14_013.png)的运行时间复杂度：
+一个典型的斐波那契数计算方法具有![](img/supercharged-coding-with-genai-B31534_14_003.png)复杂度，然而`GPT-4o1`提出了一种更有效的实现方法，通过快速加倍递归方法实现了![](img/supercharged-coding-with-genai-B31534_14_013.png)的运行时间复杂度：
 
 ![图 14.10：处理大输入的快速加倍方法](img/supercharged-coding-with-genai-B31534_14_10.png)
 
 图 14.10：处理大输入的快速加倍方法
 
-以下是*GPT-4o1*提出的代码：
+以下是`GPT-4o1`提出的代码：
 
 ```py
 def fib_pair(n): if n == 0: return (0, 1)
@@ -8759,18 +8423,25 @@ IMPROVED IMPLEMENTATION:
 
 供您参考，以下是 ChatGPT 根据上述提示提供的分块处理矩阵的实现：
 
+
+
 ```py
 def get_top_video(path):
-    cumulative_sum = None cumulative_count = None chunksize = 1000
-   for chunk in pd.read_csv(path, chunksize=chunksize):
+    cumulative_sum = None
+    cumulative_count = None
+    chunksize = 1000
+    for chunk in pd.read_csv(path, chunksize=chunksize):
         chunk_sum = chunk.sum(skipna=True)
-        chunk_count = chunk.count() if cumulative_sum is None:
+        chunk_count = chunk.count()
+        if cumulative_sum is None:
             cumulative_sum = chunk_sum
-            cumulative_count = chunk_count else:
+            cumulative_count = chunk_count
+        else:
             cumulative_sum += chunk_sum
             cumulative_count += chunk_count
     average_ratio = cumulative_sum / cumulative_count
-    top_video = average_ratio.idxmax() return top_video 
+    top_video = average_ratio.idxmax()
+    return top_video
 ```
 
 当使用 100,000 行和 100,000 列的输入对实现进行性能分析时，分块实现最终以 4,326.1 GB 的内存使用量结束：
@@ -8882,7 +8553,7 @@ def get_top_video(path):
 作为起点，可以从函数签名生成一个基本的 FizzBuzz 实现：
 
 ```py
-def print_fizzbuzz(limit: int) -> None: 
+def print_fizzbuzz(limit: int) -> None:
 ```
 
 *图 15.1* 展示了 GitHub Copilot 在 PyCharm 中建议的实现：
@@ -8901,7 +8572,7 @@ def print_fizzbuzz(limit: int) -> None:
 
 ```py
 import logging
-logger = logging.getLogger(__name__) 
+logger = logging.getLogger(__name__)
 ```
 
 这通过使用`__name__`特殊属性（也称为**魔法属性**）将 logger 实例与模块名称关联起来。这种关联使得在该文件中对日志消息进行更好的过滤和定制成为可能。
@@ -8911,7 +8582,7 @@ logger = logging.getLogger(__name__)
 例如，当在 VS Code 的**编辑窗口**中使用 Copilot 时，我们可以选择`print_fizzbuzz`实现，并使用以下提示：
 
 ```py
-#selection log the function arguments 
+#selection log the function arguments
 ```
 
 以下是我们使用*3o-mini*模型在*图 15.2*中获得的建议：
@@ -8923,7 +8594,7 @@ logger = logging.getLogger(__name__)
 在 PyCharm 中，我们可以在选择函数代码后利用内联聊天，并提示以下内容以产生类似的结果：
 
 ```py
-Log the function arguments 
+Log the function arguments
 ```
 
 虽然生成的日志语句正确地记录了函数的参数，但它也在函数内部引入了两行不必要的代码杂乱，而这些代码应该专注于打印 FizzBuzz 序列。在章节的后面部分，我们将探讨如何使用提示工程技术来保持代码的整洁。
@@ -8937,13 +8608,13 @@ Log the function arguments
 当在 VS Code 的编辑窗口中使用 Copilot 时，我们可以选择`print_fizzbuzz`代码并使用以下提示：
 
 ```py
-#selection validate limit type, and that it is in the range [0,500] 
+#selection validate limit type, and that it is in the range [0,500]
 ```
 
 在 PyCharm 中，我们可以通过选择`print_fizzbuzz`函数并输入以下提示来使用内联聊天：
 
 ```py
-validate limit type, and that it is in the range [0,500] 
+validate limit type, and that it is in the range [0,500]
 ```
 
 以下是用 VS Code 的 Copilot 和 o3 mini 模型获得的结果：
@@ -8961,13 +8632,13 @@ validate limit type, and that it is in the range [0,500]
 一个简单的起点是跟踪我们程序中的函数调用次数。为了使用`print_fizzbuzz`做到这一点，我们可以定义一个全局计数变量`FIZZBUZZ_COUNTER = 0`，并指示 Copilot 在每次成功执行前后增加它。例如，当在 VS Code 的**编辑窗口**中使用 Copilot 时，我们可以选择`print_fizzbuzz`实现，并使用以下提示：
 
 ```py
-#selection increment FIZZBUZZ_COUNTER after a successful execution. 
+#selection increment FIZZBUZZ_COUNTER after a successful execution.
 ```
 
 类似地，在 PyCharm 中，我们可以选择代码并使用内联聊天来提示以下内容：
 
 ```py
-Increment FIZZBUZZ_COUNTER after a successful execution. 
+Increment FIZZBUZZ_COUNTER after a successful execution.
 ```
 
 *图 15.4*展示了在 VS Code 中使用 Copilot 和 o3 mini 模型时对这一提示的建议完成：
@@ -8985,12 +8656,17 @@ Increment FIZZBUZZ_COUNTER after a successful execution.
 为了平衡清洁代码原则，如单一职责原则，与上线需求，Pythonic 的方法是使用高级编码模式，如装饰器。而不是在函数内嵌入日志语句，我们将这一职责委托给装饰器模式：
 
 ```py
-def log_function_args(func: callable): # logging logic here
+def log_function_args(func: callable):
+    # logging logic here
+
 @log_function_args
-def print_fizzbuzz(limit: int) -> None: # main functionality here 
+def print_fizzbuzz(limit: int) -> None:
+    # main functionality here
 ```
 
 在这里，`log_function_args`负责记录函数调用，允许`print_fizzbuzz`专注于处理 FizzBuzz 序列。这种方法确保了更清洁、更模块化的代码，同时为多个函数启用日志记录。
+
+
 
 GenAI 应用可能不会建议这种模式，除非我们积极引导它们走向清洁编码实践。如在第*第九章*中介绍，CoT 提示帮助 LLM 通过复杂任务进行推理。我们可以通过使用 CoT 提示并明确编写装饰器调用（例如`@log_function_args`），在实现实际的装饰器函数之前，将模型引导向更好的设计选择。这将导致更清洁、更易于维护的实现。
 
@@ -9029,15 +8705,9 @@ LLMs can certainly include decorators in their generated code as their training 
 
 我们可以在实现上线功能时应用相同的技巧，通过定义装饰器结构并允许 Copilot 生成实现。只需添加对所需装饰器的调用，我们就可以引导 Copilot 生成相应的实现。例如，在我们的 FizzBuzz 用例中，我们可以在我们的函数上叠加三个监控功能：
 
-1.  **验证输入**：定义一个带有参数的装饰器以强制执行输入边界，即`@validate_args_types_and_limits(0, 500)`。
-
-1.  **增加全局计数器**：
-
-1.  `@increment_counter`。
-
-1.  **记录函数调用**：
-
-1.  `@log_function_args`。
+1. **验证输入**：定义一个带有参数的装饰器以强制执行输入边界，即`@validate_args_types_and_limits(0, 500)`。
+2. **增加全局计数器**：`@increment_counter`。
+3. **记录函数调用**：`@log_function_args`。
 
 For reference, here is how stacking these decorators would appear before Copilot generates their implementations:
 
@@ -9051,56 +8721,56 @@ For reference, here is how stacking these decorators would appear before Copilot
 def l 
 ```
 
-此提示足以让 Copilot 推断它应该生成第一个装饰器，将 `l` 解释为 `log_function_args` 的引用。将光标向上移动并按 *Enter* 三次就涉及到 **逆 CoT**，但非常有效。如图 15.7 所示，此提示使 Copilot 能够生成完整的日志机制实现，包括函数的参数。
+此提示足以让 Copilot 推断它应该生成第一个装饰器，将`l`解释为`log_function_args`的引用。将光标向上移动并按*Enter*三次就涉及到**逆 CoT**，但非常有效。如图 15.7 所示，此提示使 Copilot 能够生成完整的日志机制实现，包括函数的参数。
 
 ![图 15.7：Copilot 的装饰器实现](img/supercharged-coding-with-genai-B31534_15_7.png)
 
 图 15.7：Copilot 的装饰器实现
 
-建议的 `log_function_args` 实现方式正确地将函数名称和参数作为 `info` 级别的日志语句记录。
+建议的`log_function_args`实现方式正确地将函数名称和参数作为`info`级别的日志语句记录。
 
-在初始 `def l` 提示后，按 *Enter* 键两次就足以让 Copilot 生成下一个装饰器 `increment_counter`，如图 15.8 所示：
+在初始`def l`提示后，按*Enter*键两次就足以让 Copilot 生成下一个装饰器`increment_counter`，如图 15.8 所示：
 
 ![图 15.8：Enter 键作为 Copilot 实现下一个装饰器的提示](img/supercharged-coding-with-genai-B31534_15_8.png)
 
 图 15.8：Enter 键作为 Copilot 实现下一个装饰器的提示
 
-*Enter* 键作为足够的提示，用于下一个实现。这突出了 Copilot 如何提升我们的工作效率。为了您的参考，以下是 Copilot 建议的 `increment_counter` 实现方式：
+*Enter*键作为足够的提示，用于下一个实现。这突出了 Copilot 如何提升我们的工作效率。为了您的参考，以下是 Copilot 建议的`increment_counter`实现方式：
 
 ```py
 def increment_counter(func): def wrapper(*args, **kwargs): global FIZZBUZZ_COUNTER
         FIZZBUZZ_COUNTER += 1 logger.info(f"Function {func.__name__} called {FIZZBUZZ_COUNTER} times") return func(*args, **kwargs) return wrapper 
 ```
 
-此装饰器在函数调用之前正确地增加了先前初始化的全局变量 `FIZZBUZZ_COUNTER`。如果我们希望在执行后增加它，我们可以使用不同的装饰器调用，例如 `@increment_counter_after_call`。
+此装饰器在函数调用之前正确地增加了先前初始化的全局变量`FIZZBUZZ_COUNTER`。如果我们希望在执行后增加它，我们可以使用不同的装饰器调用，例如`@increment_counter_after_call`。
 
 最后，Copilot 建议的参数验证实现方式有效地使用参数化装饰器管理类型检查和值约束。这种类型的装饰器引入了一个额外的闭包层，允许我们指定参数，例如在本例中的最小和最大限制。
 
-通过调用 `@validate_args_types_and_limits(0, 500)`，我们为 Copilot 提供了一个清晰的提示，表明需要具有给定约束的参数化装饰器。以下是建议的实现方式：
+通过调用`@validate_args_types_and_limits(0, 500)`，我们为 Copilot 提供了一个清晰的提示，表明需要具有给定约束的参数化装饰器。以下是建议的实现方式：
 
 ```py
 def validate_args_types_and_limits(min_limit: int, max_limit: int): def decorator(func): def wrapper(limit: int): if not isinstance(limit, int): raise TypeError(f"Argument 'limit' must be of type int, got {type(limit)}") if limit < min_limit or limit > max_limit: raise ValueError(f"Argument 'limit' must be between {min_limit} and {max_limit}, got {limit}") return func(limit) return wrapper return decorator 
 ```
 
-在这里，参数化装饰器 `validate_args_types_and_limits` 确保在执行函数之前，参数位于指定的包含范围内。
+在这里，参数化装饰器`validate_args_types_and_limits`确保在执行函数之前，参数位于指定的包含范围内。
 
-为了参考，这里提供了一个调用 `print_fizzbuzz(-15)` 的示例，由于输入为负数，应该会引发一个值错误：
+为了参考，这里提供了一个调用`print_fizzbuzz(-15)`的示例，由于输入为负数，应该会引发一个值错误：
 
 ```py
 File "supercharge/ch15/application/fizzbuzz_printer.py", line 32, in wrapper
 ValueError: Argument 'limit' must be between 0 and 500, got -15 
 ```
 
-由于输入错误，`validate_args_types_and_limits` 引发了错误，防止了函数使用负数限制被调用。同样，如果我们调用 `print_fizbuzz(3.14)`，我们会收到一个 `TypeError` 错误，表明它处理整数但不处理浮点值。
+由于输入错误，`validate_args_types_and_limits`引发了错误，防止了函数使用负数限制被调用。同样，如果我们调用`print_fizbuzz(3.14)`，我们会收到一个`TypeError`错误，表明它处理整数但不处理浮点值。
 
-要查看我们的 `log_function_args` 和 `increment_counter` 装饰器的操作方式，我们将在文件开头添加一个基本的日志配置，捕获名为 `fizzbuzz.log` 的文件中的 `INFO` 级别及以上日志：
+要查看我们的`log_function_args`和`increment_counter`装饰器的操作方式，我们将在文件开头添加一个基本的日志配置，捕获名为`fizzbuzz.log`的文件中的`INFO`级别及以上日志：
 
 ```py
 logging.basicConfig(level=logging.INFO,
                     filename="fizzbuzz.log") 
 ```
 
-这确保了日志消息被存储在 `fizzbuzz.log` 中。在大多数软件系统中，`print` 语句不应使用，而应被能够将输出直接导向控制台或文件的日志所替代。
+这确保了日志消息被存储在`fizzbuzz.log`中。在大多数软件系统中，`print`语句不应使用，而应被能够将输出直接导向控制台或文件的日志所替代。
 
 接下来，我们添加两个带有有效输入的函数调用：
 
@@ -9109,13 +8779,13 @@ print_fizzbuzz(5)
 print_fizzbuzz(50) 
 ```
 
-为参考，`fizzbuzz_printer.py` 的输出显示在图 15.9 中：
+为参考，`fizzbuzz_printer.py`的输出显示在图 15.9 中：
 
 ![图 15.9：两个函数调用的控制台输出](img/supercharged-coding-with-genai-B31534_15_9.png)
 
 图 15.9：两个函数调用的控制台输出
 
-这会产生一个干净的输出，包含 FizzBuzz 结果。同时，`fizzbuzz.log` 日志文件按照指定的格式记录日志消息，如图 15.10 所示：
+这会产生一个干净的输出，包含 FizzBuzz 结果。同时，`fizzbuzz.log`日志文件按照指定的格式记录日志消息，如图 15.10 所示：
 
 ![图 15.10：包含日志和计数消息的 fizzbuzz.log 输出](img/supercharged-coding-with-genai-B31534_15_10.png)
 
@@ -9145,7 +8815,7 @@ def print_fizzbuzz(limit: int) -> None: ... full code implementation omitted for
 CODE: 
 ```
 
-当与 *o3-mini high* 模型（截至 2025 年 4 月对 Plus 订阅者可用）一起在 ChatGPT 中使用时，此提示生成了一个完整的脚本，包括缺失装饰器的完整实现，如下所示：
+当与*o3-mini high*模型（截至 2025 年 4 月对 Plus 订阅者可用）一起在 ChatGPT 中使用时，此提示生成了一个完整的脚本，包括缺失装饰器的完整实现，如下所示：
 
 ```py
 def log_function_args(func: callable) -> callable:
@@ -9181,7 +8851,7 @@ def validate_args_types_and_limits(min_limit: int, max_limit: int):
     return decorator 
 ```
 
-此实现保留了与 Copilot 生成的装饰器相同的功能，但在风格上有所不同。它包括文档字符串和添加了 `@functools.wraps(func)` 装饰器，这有助于保留原始函数的属性。在本章的后面部分，我们将探讨如何使用少样本学习来引导 ChatGPT 向更理想的实现风格发展。
+此实现保留了与 Copilot 生成的装饰器相同的功能，但在风格上有所不同。它包括文档字符串和添加了`@functools.wraps(func)`装饰器，这有助于保留原始函数的属性。在本章的后面部分，我们将探讨如何使用少样本学习来引导 ChatGPT 向更理想的实现风格发展。
 
 ## 使用 OpenAI API 监控装饰器
 
@@ -9195,16 +8865,20 @@ SURROUND = "You are provided with a partial Python script in {{{ FIZZBUZZ_PRINTE
 
 这些提示组件在 ChatGPT 提示中的作用与上下文和任务定义相同。用户提示应包含不完整的实现，例如，通过从文件中读取代码，如下所示：
 
-```py
-def get_user_prompt(script_path: str) -> str: with open(script_path, 'r') as file:
-        incomplete_code = file.read() return f"""
- FIZZBUZZ_PRINTER: {{{{{{ {incomplete_code} }}}}}}
 
- CODE:
- """ 
+
+```py
+def get_user_prompt(script_path: str) -> str:
+    with open(script_path, 'r') as file:
+        incomplete_code = file.read()
+    return f"""
+FIZZBUZZ_PRINTER: {{{{{{ {incomplete_code} }}}}}}
+
+CODE:
+"""
 ```
 
-通过提供不完整的脚本以及 `CODE:` 提示，我们可以引导 OpenAI API 生成缺失的装饰器实现。使用这些提示调用 OpenAI API 应该会产生类似于 ChatGPT 和 GitHub Copilot 输出的装饰器实现。完整的脚本可在 `ch15/inverse_cot_openai.py` 中找到。
+通过提供不完整的脚本以及`CODE:`提示，我们可以引导 OpenAI API 生成缺失的装饰器实现。使用这些提示调用 OpenAI API 应该会产生类似于 ChatGPT 和 GitHub Copilot 输出的装饰器实现。完整的脚本可在`ch15/inverse_cot_openai.py`中找到。
 
 现在我们已经看到了如何使用 GenAI 工具来实现监控装饰器，下一步是改进它们的风格以更好地满足我们的需求。这可以通过使用少量学习来引导 Copilot 和 ChatGPT，或者通过 OpenAI API GUI 对模型进行微调来实现。我们将在下一节中探讨这两种方法。
 
@@ -9212,27 +8886,44 @@ def get_user_prompt(script_path: str) -> str: with open(script_path, 'r') as fil
 
 虽然由 GenAI 应用程序生成的装饰器提供了所需的功能，但我们可以通过引入的少量学习技术进一步改进它们的风格*第八章*。
 
-例如，我们可能希望包括 `@functools.wraps` 装饰器以保留原始函数的属性，并使用 `extra` 参数强制执行特定的日志风格。这两个目标都可以通过向 Copilot 和 ChatGPT 提供少量示例或添加我们希望微调文件中使用的所需提示输出来实现。
+例如，我们可能希望包括`@functools.wraps`装饰器以保留原始函数的属性，并使用`extra`参数强制执行特定的日志风格。这两个目标都可以通过向 Copilot 和 ChatGPT 提供少量示例或添加我们希望微调文件中使用的所需提示输出来实现。
 
 ## GitHub Copilot 的少量装饰器风格
 
-如在 *第八章* 中所述，使用 GitHub Copilot 强制执行特定风格需要一些示例，这些示例可以作为风格指南脚本提供。这个少量示例实现了预期的实现。
+如在*第八章*中所述，使用 GitHub Copilot 强制执行特定风格需要一些示例，这些示例可以作为风格指南脚本提供。这个少量示例实现了预期的实现。
 
-为了实现这一点，我们可以创建一个 `style_guide_decorator.py` 文件，该文件应被视为另一个非项目文件，通常放置在项目仓库中的 `src` 文件夹之外。
+为了实现这一点，我们可以创建一个`style_guide_decorator.py`文件，该文件应被视为另一个非项目文件，通常放置在项目仓库中的`src`文件夹之外。
 
 这个风格指南应包括我们希望 Copilot 遵循的所有元素，例如日志消息格式化、类型提示和间距。这些示例引导 Copilot 并减少了链式提示或额外编辑的需求。
 
-在创建装饰器风格指南时，我们建议包括一个 `time_it` 装饰器来记录函数的运行时间。实现应该展示如何使用 `@functools.wraps` 保留装饰函数的属性，为参数和变量提供类型提示，以及使用额外参数的悬挂缩进日志风格：
+在创建装饰器风格指南时，我们建议包括一个`time_it`装饰器来记录函数的运行时间。实现应该展示如何使用`@functools.wraps`保留装饰函数的属性，为参数和变量提供类型提示，以及使用额外参数的悬挂缩进日志风格：
 
 ```py
-import logging import time from functools import wraps from typing import Any logger: logging.Logger = logging.getLogger(__name__) def time_it(func: callable) -> callable:
- @wraps(func)
+import logging
+import time
+from functools import wraps
+from typing import Any
+
+logger: logging.Logger = logging.getLogger(__name__)
+
+def time_it(func: callable) -> callable:
+    @wraps(func)
     def wrapper(*args, **kwargs):
         start_time: float = time.time()
         res: Any = func(*args, **kwargs)
         end_time: float = time.time()
-        logger.info( "Function called.",
-            extra={ "function": func.__name__, "args": args, "kwargs": kwargs, "error": "", "timing": f"{end_time - start_time} sec"}) return res return wrapper 
+        logger.info(
+            "Function called.",
+            extra={
+                "function": func.__name__,
+                "args": args,
+                "kwargs": kwargs,
+                "error": "",
+                "timing": f"{end_time - start_time} sec"
+            }
+        )
+        return res
+    return wrapper
 ```
 
 在这种情况下，日志消息将静态文本与`extra`参数结合，从而生成一个结构化的日志消息，更适合大规模日志记录。例如，为了快速识别所有执行时间超过五秒的计时消息，我们可以根据`timing`参数使用条件`timing > 5`来过滤日志。
@@ -9256,36 +8947,55 @@ import logging import time from functools import wraps from typing import Any lo
 我们首先通过包含一个参考示例来增强提示的上下文：
 
 ```py
-CONTEXT: You are provided with a partial Python script enclosed with {{{FIZZBUZZ_PRINTER}}} where some of the code is missing, and examples of a good implementation enclosed with {{{ EXAMPLES }}}. TASK: Implement the decorators with the missing implementation in the code while following the style guide. 
+CONTEXT: You are provided with a partial Python script enclosed with {{{FIZZBUZZ_PRINTER}}} where some of the code is missing, and examples of a good implementation enclosed with {{{ EXAMPLES }}}.
+TASK: Implement the decorators with the missing implementation in the code while following the style guide.
 ```
 
 对于少样本示例，我们将对输入和输出代码片段进行标记，使用`INCOMPLETE_CODE`表示输入，指示缺少`time_it`装饰器，而`COMPLETE_CODE`表示完整实现的脚本。这种区分清楚地突出了预期的转换：
 
 ```py
-INCOMPLETE_CODE: {{{ import logging
-logger: logging.Logger = logging.getLogger(__name__) @time_it
-def my_func(a: int, b: int) -> int: return a + b
-}}} 
+INCOMPLETE_CODE: {{{
+import logging
+
+logger: logging.Logger = logging.getLogger(__name__)
+
+@time_it
+def my_func(a: int, b: int) -> int:
+    return a + b
+}}}
 ```
 
 使用这个不完整的代码片段，我们期望模型生成一个遵循特定风格的完整实现的装饰器。为了指导模型，我们将提供所需代码的完整实现，如下所示：
 
 ```py
-COMPLETE_CODE: {{{ import logging import time from functools import wraps from typing import Any logger: logging.Logger = logging.getLogger(__name__) def time_it(func: callable) -> callable:
- @wraps(func) ...omitted for brevity but using "extra" parameter... @time_it
-def my_func(a: int, b: int) -> int: return a + b
-}}} 
+COMPLETE_CODE: {{{
+import logging
+import time
+from functools import wraps
+from typing import Any
+
+logger: logging.Logger = logging.getLogger(__name__)
+
+def time_it(func: callable) -> callable:
+    @wraps(func)
+    ...omitted for brevity but using "extra" parameter...
+
+@time_it
+def my_func(a: int, b: int) -> int:
+    return a + b
+}}}
 ```
 
 提供这个期望输出的示例有助于指导 ChatGPT 生成预期的实现。以下为提示的结构，为了简洁起见，省略了之前引入的部分：
 
 ```py
 CONTEXT: You are provided with a partial Python script enclosed with {{{FIZZBUZZ_PRINTER}}} where some of the code is missing, and examples of a good implementation enclosed with {{{ EXAMPLES }}}
-TASK: Implement the decorators with the missing implementation in the code while following the style guide. EXAMPLES:
+TASK: Implement the decorators with the missing implementation in the code while following the style guide.
+EXAMPLES:
 INCOMPLETE_CODE: {{{...omitted for brevity...}}}
 COMPLETE_CODE: {{{...omitted for brevity...}}}
 FIZZBUZZ_PRINTER: {{{...omitted for brevity...}}}
-CODE: 
+CODE:
 ```
 
 完整的提示可以在本书的仓库中找到，位于`ch15/decorators_few_shot_chatgpt.txt`。作为参考，使用此提示生成的结果与 Copilot 的代码补全非常相似，如图 15.12 所示：
@@ -9305,7 +9015,7 @@ CODE:
 例如，这里是一个添加到`ch13/fine_tuning.jsonl`中的`time_it`装饰器，其结构采用了 ChatGPT 中使用的系统和用户提示，以及分配了权重`1`的期望助手响应：
 
 ```py
-{"messages": [{"role": "system", "content": "You are provided with a partial Python script enclosed with {{{ INCOMPLETE_CODE }}} where some of the code is missing. Your task is to implement the decorators with the missing implementation"}, {"role": "user", "content": "INCOMPLETE_CODE: {{{import logging\nimport time\n\nlogger: logging.Logger = logging.getLogger(__name__)\n\n@time_it\ndef my_func(a: int, b: int) -> int:\n    return a + b\n}}}\n COMPLETE_CODE:"}, {"role": "assistant", "content": "...omitted for brevity...", "weight": 1}]} 
+{"messages": [{"role": "system", "content": "You are provided with a partial Python script enclosed with {{{ INCOMPLETE_CODE }}} where some of the code is missing. Your task is to implement the decorators with the missing implementation"}, {"role": "user", "content": "INCOMPLETE_CODE: {{{import logging\nimport time\n\nlogger: logging.Logger = logging.getLogger(__name__)\n\n@time_it\ndef my_func(a: int, b: int) -> int:\n    return a + b\n}}}\n COMPLETE_CODE:"}, {"role": "assistant", "content": "...omitted for brevity...", "weight": 1}]}
 ```
 
 然后，我们可以通过访问[platform.openai.com](https://platform.openai.com)，选择**仪表板** | **微调**，并上传 JSONL 文件来上传微调文件，如图*图 15.13*所示：
@@ -9331,14 +9041,16 @@ CODE:
 这种比较使我们能够评估两个模型的表现。接下来，我们在屏幕两侧添加系统指令，反映 ChatGPT 中使用的周围上下文和单任务方法：
 
 ```py
-You are provided with a partial Python script in {{{FIZZBUZZ_PRINTER}}}, where some of the code is missing. Your task is to implement the decorators with the missing implementation in the code. 
+You are provided with a partial Python script in {{{FIZZBUZZ_PRINTER}}}, where some of the code is missing. Your task is to implement the decorators with the missing implementation in the code.
 ```
 
 用户消息遵循类似于我们的 ChatGPT 提示的格式：
 
 ```py
-FIZZBUZZ_PRINTER: {{{ ...omitted for brevity... }}}
-CODE: 
+FIZZBUZZ_PRINTER: {{{
+...omitted for brevity...
+}}}
+CODE:
 ```
 
 在这个阶段，我们的提示已准备好运行，当使用微调模型时会产生更精确的结果。与**gpt-4o-mini-2024-07-18**相比，微调模型仅返回具有我们首选日志风格的代码，并包括`@functools.wraps`装饰器，如*图 15.16*所示：
@@ -9387,22 +9099,21 @@ CODE:
 
 +   代码度量，维基百科：[`en.wikipedia.org/wiki/Software_metric`](http://en.wikipedia.org/wiki/Software_metric)
 
-+   异常处理，维基百科：[`en.wikipedia.org/wiki/Exception_handling_(programming)`](https://en.wikipedia.org/wiki/Exception_handling_(programming))
 
-|
+
+异常处理，维基百科：[`en.wikipedia.org/wiki/Exception_handling_(programming)`](https://en.wikipedia.org/wiki/Exception_handling_(programming))
 
 #### 现在解锁这本书的独家优惠
 
-扫描此二维码或访问[packtpub.com/unlock](http://packtpub.com/unlock)，然后通过书名搜索此书。 | ![白色背景上的二维码 AI 生成的内容可能不正确](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png) |
+扫描此二维码或访问[`packtpub.com/unlock`](http://packtpub.com/unlock)，然后通过书名搜索此书。
 
-| *注意：在开始之前，请准备好您的购买发票。* |
-| --- |
+![白色背景上的二维码 AI 生成的内容可能不正确](img/supercharged-coding-with-genai-Split-B-PEN-Unlock-QR.png)
 
-# 16
+注意：在开始之前，请准备好您的购买发票。
 
-# 架构、设计和未来
+# 16 架构、设计和未来
 
-似乎每次关于人工智能未来发展的讨论都不可避免地要考虑到尼尔斯·玻尔的著名引言：“*预测是非常困难的，尤其是关于未来的预测*。”然而，当谈到人工智能时，我们已经有了一些关于未来会带来什么的想法。也就是说，我们阅读了艾萨克·阿西莫夫和其他作者的各种科幻书籍。我们观看了《终结者》和其他科幻电影和电视剧。甚至不同年代的卡通也体现了不同的未来版本，无论是《杰森一家》、《未来世界》还是各种动漫。我们对未来有什么样的概念；不确定性在于我们到达那里需要多长时间。
+似乎每次关于人工智能未来发展的讨论都不可避免地要考虑到尼尔斯·玻尔的著名引言：“预测是非常困难的，尤其是关于未来的预测。”然而，当谈到人工智能时，我们已经有了一些关于未来会带来什么的想法。也就是说，我们阅读了艾萨克·阿西莫夫和其他作者的各种科幻书籍。我们观看了《终结者》和其他科幻电影和电视剧。甚至不同年代的卡通也体现了不同的未来版本，无论是《杰森一家》、《未来世界》还是各种动漫。我们对未来有什么样的概念；不确定性在于我们到达那里需要多长时间。
 
 随着对 AI 的不断投资及其指数级增长，AI 和 GenAI 领域持续发展，其带来的新能力比大多数从业者预期的要快，更不用说跟上其步伐了。由于 AI 和 GenAI 为编码带来的新能力，软件工程的格局正在发生变化。在我们展望未来并估计未来进步的时间框架之前，回顾过去 10 年中加速转型的重大技术进步是有益的。本章简要回顾了这些主要进步，作为理解接下来发生的事情的概念框架。
 
@@ -9411,32 +9122,28 @@ CODE:
 在本章中，我们将探讨以下主题：
 
 +   GenAI 的快速崛起
-
 +   更快软件开发的经济效益
-
 +   软件开发者格局的变化
-
 +   GenAI 会改变编程语言吗？
-
 +   GenAI 在软件工程中的未来
 
-# GenAI 的快速崛起
+## GenAI 的快速崛起
 
-直到 2012 年底，托马斯·达文波特（Thomas Davenport）和 DJ 帕蒂尔（DJ Patil）在他们的《哈佛商业评论》文章中宣布，数据科学是“**21 世纪最性感的工作**”（[`hbr.org/2012/10/data-scientist-the-sexiest-job-of-the-21st-century`](https://hbr.org/2012/10/data-scientist-the-sexiest-job-of-the-21st-century)）。仅仅十多年后，行业的转型速度之快令人瞩目。
+直到 2012 年底，托马斯·达文波特（Thomas Davenport）和 DJ 帕蒂尔（DJ Patil）在他们的《哈佛商业评论》文章中宣布，数据科学是“21 世纪最性感的工作”（[`hbr.org/2012/10/data-scientist-the-sexiest-job-of-the-21st-century`](https://hbr.org/2012/10/data-scientist-the-sexiest-job-of-the-21st-century)）。仅仅十多年后，行业的转型速度之快令人瞩目。
 
 在过去十年中的同一时期，神经网络在经历了几次 AI 寒冬之后，终于迎来了第三次复兴。尽管神经网络研究始于 20 世纪 50 年代，但它面临着达到极度炒作的期望的困难，这导致了资金和研究最少期的“AI 寒冬”。到 2012 年，新的神经网络架构已经出现。一种名为**卷积神经网络**（**CNN**）的 AlexNet 在 2012 年以大幅优势赢得**ImageNet 大规模视觉识别挑战赛**（**ILSVRC**）后，引起了计算机视觉社区的广泛关注。这改变了计算机视觉的进程，所有图像理解工作迅速转向 CNN。接下来的几年研究使 CNN 在 2016 年能够像人类一样从图像中提取信息，根据 ILSVRC 竞赛，尽管人类准确率水平仍有争议。
 
-当计算机视觉工作通过 CNN 架构取得进展时，**Transformer 架构**通过 Google 在 2017 年的一篇论文被引入。这篇名为 *Attention Is All You Need* 的论文 ([`arxiv.org/abs/1706.03762`](https://arxiv.org/abs/1706.03762)) 描述了 **注意力机制** 和 Transformer 架构。自那以后，这种架构对神经网络和 AI 领域产生了巨大影响。尽管它为 AI 中的许多不同问题提供了改进的解决方案，但其主要受益者是 **自然语言处理**（**NLP**）这一子领域。这篇论文的工作导致了 **大型语言模型**（**LLMs**）的采用。
+当计算机视觉工作通过 CNN 架构取得进展时，**Transformer 架构**通过 Google 在 2017 年的一篇论文被引入。这篇名为 *Attention Is All You Need* 的论文（[`arxiv.org/abs/1706.03762`](https://arxiv.org/abs/1706.03762)）描述了**注意力机制**和 Transformer 架构。自那以后，这种架构对神经网络和 AI 领域产生了巨大影响。尽管它为 AI 中的许多不同问题提供了改进的解决方案，但其主要受益者是**自然语言处理**（**NLP**）这一子领域。这篇论文的工作导致了**大型语言模型**（**LLMs**）的采用。
 
 LLMs 对公众对 AI 的认知产生了深远的影响，尽管这一技术的早期代际远不如人意。OpenAI 在 2018 年和 2019 年发布了 GPT-1 和 GPT-2，这标志着 LLMs 的一大步。这些模型本质上是在大量文本上训练的预测模型，用于预测下一个单词。Transformer 架构学习了句子中单词之间的关系以预测下一个单词。实证研究表明，随着在更多数据上训练的更大模型，LLMs 的表现显著提高。GPT-3 于 2020 年发布，拥有 1750 亿个参数，相比之下，GPT-2 的参数为 15 亿。GPT-4 于 2023 年 3 月发布，参数量估计达到 1.76 万亿，是 GPT-3 的十倍。
 
-InstructGPT 和 ChatGPT 作为利用底层 GPT LLMs 的新工具被开发出来。InstructGPT 被设计用来生成遵循用户指令的特定任务的文本。这些任务可以是电子邮件、摘要，甚至是代码。InstructGPT 包含基于训练数据的 AI 预测，以及基于人类反馈的 **强化学习** 技术，以调整基于人类反馈机制的下一个单词预测。相比之下，OpenAI 的 **ChatGPT** 在 2022 年 11 月的发布基于 GPT-3.5，可能是第一次普通用户能够与 LLM 互动而无需编程。它专注于与用户的对话和一般对话，但也包括了强化学习方法。这两个工具开发了导致 **提示技术** 领域的许多 LLM 方法。
+InstructGPT 和 ChatGPT 作为利用底层 GPT LLMs 的新工具被开发出来。InstructGPT 被设计用来生成遵循用户指令的特定任务的文本。这些任务可以是电子邮件、摘要，甚至是代码。InstructGPT 包含基于训练数据的 AI 预测，以及基于人类反馈的**强化学习**技术，以调整基于人类反馈机制的下一个单词预测。相比之下，OpenAI 的**ChatGPT**在 2022 年 11 月的发布基于 GPT-3.5，可能是第一次普通用户能够与 LLM 互动而无需编程。它专注于与用户的对话和一般对话，但也包括了强化学习方法。这两个工具开发了导致**提示技术**领域的许多 LLM 方法。
 
 LLM 和 ChatGPT 方法专注于准确预测跨语言的下一个单词。相同的模型通过在其它类型的数据上训练，开辟了其他研究途径。生物学家发现，在基因组学和蛋白质序列预测中，同样的结果可以应用。化学家正在利用这项技术创造具有特殊性质的新药物和化学物质。当然，这本书是基于将相同的预测技术应用于代码，通过在公共代码库上训练来实现的这一想法。
 
 几年前，人工智能在媒体中很少被讨论。如今，财经新闻似乎聚焦于最近的技术进步及其对市场和更大经济的影响。下一节将讨论一些通用人工智能编码可能带来的经济问题。
 
-# 经济学视角下的快速软件开发
+## 经济学视角下的快速软件开发
 
 软件开发是技术和数字经济的关键推动力。软件影响着现代社会许多方面，从政府到企业。大多数行业都依赖于软件。软件与全球工人的生产力紧密相连，使其成为关键的经济指标。
 
@@ -9444,15 +9151,15 @@ LLM 和 ChatGPT 方法专注于准确预测跨语言的下一个单词。相同�
 
 利用通用人工智能，软件工程师可以显著更快地编写高质量的代码。根据本书中描述的技术，编写代码的效率应该会提高，而生成代码的质量应该保持相当高。自动化测试和文档的能力进一步降低了软件开发成本。从财务角度来看，相同劳动力使用通用人工智能将导致软件供应量的增加。目前通用人工智能编码赋能的成本为每月 25 美元或以下，这可以说是物有所值。成本的降低将增加对软件的需求，创造更大的自动化，并为企业增加价值。总有更多的问题需要解决，较低的开发成本障碍将改变软件工程的经济学。为了获得这些好处，软件工程师需要开始使用这项技术，下一节将讨论。
 
-# 通用人工智能会被软件工程师采用吗？
+## 通用人工智能会被软件工程师采用吗？
 
 通用人工智能为软件工程师带来的改进效率、速度和能力至少是一次范式转变，但可能是软件开发方式的革命。正如本书所讨论的，当前通用人工智能的能力包括许多软件工程师日常从事的任务。这包括编写代码和测试、生成文档、重构和优化代码。通用人工智能有助于从认知复杂的代码调试任务到不太需要关注的代码风格符合性等任务。
 
-Gartner 预测，到 2027 年，将有 50%的软件工程师使用 AI 驱动的编码工具，这一比例将从 2023 年的 5%增长，当时生成式 AI 正处于炒作周期的顶峰([`www.gartner.com/en/newsroom/press-releases/2023-11-28-gartner-hype-cycle-shows-ai-practices-and-platform-engineering-will-reach-mainstream-adoption-in-software-engineering-in-two-to-five-years`](https://www.gartner.com/en/newsroom/press-releases/2023-11-28-gartner-hype-cycle-shows-ai-practices-and-platform-engineering-will-reach-mainstream-adoption-in-software-engineering-in-two-to-five-years))。在过去的两年里，生成式 AI 工具已经从由于错误众多而仅有边际效用转变为软件工程师和企业认为有价值的广泛工具。在这个短暂的时期内，KPMG 声称生成式 AI 已经成为软件工程师最有价值的编码伙伴([`kpmg.com/us/en/articles/2023/generative-artificial-intelligence.html`](https://kpmg.com/us/en/articles/2023/generative-artificial-intelligence.html))。在未来几年，这些工具将继续进化，并产生更高质量的代码、测试实例、文档字符串和文档。
+Gartner 预测，到 2027 年，将有 50%的软件工程师使用 AI 驱动的编码工具，这一比例将从 2023 年的 5%增长，当时生成式 AI 正处于炒作周期的顶峰（[`www.gartner.com/en/newsroom/press-releases/2023-11-28-gartner-hype-cycle-shows-ai-practices-and-platform-engineering-will-reach-mainstream-adoption-in-software-engineering-in-two-to-five-years`](https://www.gartner.com/en/newsroom/press-releases/2023-11-28-gartner-hype-cycle-shows-ai-practices-and-platform-engineering-will-reach-mainstream-adoption-in-software-engineering-in-two-to-five-years)）。在过去的两年里，生成式 AI 工具已经从由于错误众多而仅有边际效用转变为软件工程师和企业认为有价值的广泛工具。在这个短暂的时期内，KPMG 声称生成式 AI 已经成为软件工程师最有价值的编码伙伴（[`kpmg.com/us/en/articles/2023/generative-artificial-intelligence.html`](https://kpmg.com/us/en/articles/2023/generative-artificial-intelligence.html)）。在未来几年，这些工具将继续进化，并产生更高质量的代码、测试实例、文档字符串和文档。
 
 考虑到生成式 AI 编码提供的改进准确性和整体效率，其影响可能不会在所有级别的开发者中均匀分布。下一节将探讨这些工具可能如何影响不同类别的程序员。
 
-# 软件开发者的格局变化
+## 软件开发者的格局变化
 
 在当前的市场定价下，生成式 AI 工具通常对所有开发者都是可用的。推测由于这项最近的技术，软件工程师的格局可能会发生怎样的变化，这很有趣。有些人认为，生成式 AI 工具将使竞争更加公平，因为任何开发者都能以更高的效率使用任何语言进行编程。他们认为，初级开发者可能会承担更多角色并增加交付的代码量，而更资深开发者可能会被组织淘汰。另一些人则持相反观点。
 
@@ -9464,7 +9171,7 @@ Gartner 预测，到 2027 年，将有 50%的软件工程师使用 AI 驱动的�
 
 初级开发者往往更专注于编写代码、测试和文档，而更资深开发者则关注系统需求、利益相关者、架构、设计和其他需要更多经验的复杂交互。GenAI 的效率明显与初级开发者的技能集重叠，但与资深开发者不重叠。
 
-## 与软件工程知识体系相关的 GenAI
+### 与软件工程知识体系相关的 GenAI
 
 另一种观点是，在软件工程中，GenAI 在有限的编码范围内表现非常出色。IEEE 计算机学会编制了一份**软件工程知识体系**（**SWEBOK**）。当前版本于 2024 年开发，汇集了软件工程职业的集体技能、方法、知识等。它由专家们编纂，旨在达成对核心知识体系的共识。*表 16.1*列出了 SWEBOK 指南中发现的 18 个**知识领域**（**KAs**），可在[`www.computer.org/education/bodies-of-knowledge/software-engineering`](https://www.computer.org/education/bodies-of-knowledge/software-engineering)找到：
 
@@ -9480,13 +9187,13 @@ Gartner 预测，到 2027 年，将有 50%的软件工程师使用 AI 驱动的�
 
 与 SWEBOK 相比，GenAI 增强了一些流程，但只是整体技能集的一小部分。具体来说，它直接增强了软件构建和软件测试。间接地，它有助于支持软件维护和软件质量 KAs（知识域）。
 
-## 软件工程师的民主化
+### 软件工程师的民主化
 
 GenAI 工具将帮助比许多人预期的更广泛的受众。我们讨论了如何帮助初级软件工程师和那些在新语言中提高速度的人获得编程帮助。资深开发者可以利用他们在架构、设计和其他软件系统方面的经验。有一大批前开发者有软件经验，但已经转向计算生物学、金融、商业或管理等领域。
 
 之前离开该领域承担不同职责的前程序员可能会在不久的将来利用 GenAI 工具回归编程。如果他们已经多年没有编程，他们就需要学习新的语言、云计算、新的 IDE 等。通常情况下，他们不太可能投入大量时间学习这些众多的新技能。然而，有了 GenAI，他们现在能够在其特定角色内编写利用自己的专业知识的利基应用。这意味着软件工程的一部分可能会从独立于领域的专业技术技能转变为领域专家的额外技能。也就是说，而不是雇佣那些传统上将他们的技术技能应用于为银行、医疗保健或其他行业编写代码的专家软件工程师，这些行业可能会转向那些不仅能够编程而且有经验的领域实践者。我们已经开始在**机器人流程自动化**（**RPA**）中体验到这一点，那里的领域专家学习了工具并推动了特定的工作流程。在过去的几年里，我们看到类似的领域专家学习提示工程，以利用 LLMs（大型语言模型）在其工作流程管道中。我们在 AI 民主化中也看到了类似的转变，其中领域专家可能会被具有 AI 经验的领域专家所取代。
 
-## 遗留软件和灵活团队
+### 遗留软件和灵活团队
 
 在 GenAI 技术的可解释性和指导帮助下，软件开发必将改变企业对软件以及特别是对遗留系统的处理方式。许多公司和行业依赖着几十年前开发的遗留软件系统，并且仍在运行。这些系统可能已经几十年历史，使用的是公司中只有一两个人曾经学习过的语言。这些软件系统对组织构成了重大风险。它们可能运行在遗留硬件上，但仍然是现有工作流程的一部分。理解这些系统，更不用说重写它们，都因成本过高而难以实现。
 
@@ -9498,7 +9205,7 @@ GenAI 系统现在可以在代码库上进行训练，并提供理解代码的�
 
 本节重点介绍了参与软件工程的人员以及 GenAI 对这一领域的影响。下一节将讨论基于 GenAI 能力，计算机语言可能发生的潜在变化。
 
-# GenAI 会改变编程语言吗？
+## GenAI 会改变编程语言吗？
 
 软件编写的传统艺术和科学涉及创建一套计算机可以遵循的指令。这种通信目前是通过特定的编程语言进行的。指令通常包括存储和操作数据的各种数据结构的组合。指令可能包括算法，这些算法可以有效地排序、操作或转换数据以增加业务价值。大多数编程语言都可以执行这些操作，但它们的真正力量只有在使用添加的库或包时才能实现，这些库或包可以启用用户界面、网络、数据库交互等等。
 
@@ -9507,6 +9214,8 @@ GenAI 系统现在可以在代码库上进行训练，并提供理解代码的�
 我们可以将使用大型语言模型（LLM）编写文档与使用生成式人工智能（GenAI）编写代码进行类比。ChatGPT 和其他 LLM 在为技术受众、医生或儿童重述文本方面表现出色，这相当于重构代码。要从头开始写一封信，不是一条单独的命令，而是一系列提示，这些提示规划了指令和顺序。同样，我们不会编写整个代码文件，而是必须将其分解成一系列命令，每个命令都可以发展成为代码。在这本书中，我们提供了许多例子来说明，GenAI 通常会编写合理的功能性代码。然而，通过将函数分解成更小的单元，GenAI 将产生更高质量、更易读的代码，这使维护变得更加容易。
 
 生成式人工智能软件开发的下一阶段可能是与计算机进行更自然语言交流的方式。虽然计算机语言强调命令的精确性，但它们需要一种不自然且更正式的结构来传达思想。这需要学习曲线，并且可能会减慢开发速度。自然语言可以加快翻译成计算机可读形式的速度，并使软件的访问性更高。
+
+
 
 计算机指令的自然语言的兴起可能需要一些时间，并可能面临一些可以通过伪代码克服的障碍。计算机语言的三个正式步骤是序列、迭代和选择（条件）。这些元素的交互是计算机程序的正式控制流。自然语言可以合理地处理序列和条件流，但迭代循环的概念可能不是语言中常见的部分。伪代码代表了一种相当任意的语法，但很好地捕捉了这三个正式步骤。可以被 LLM 解释以产生正式编程语言的通用伪代码可能进一步赋予更广泛的开发者权力。
 
@@ -9520,7 +9229,7 @@ GenAI 系统现在可以在代码库上进行训练，并提供理解代码的�
 
 ## 短期
 
-在过去的一年里，通用人工智能市场蓬勃发展，许多开发者现在正在使用这项技术。它作为 VSCode 扩展、JetBrains 产品包括 PyCharm 插件以及其他集成开发环境（IDE）提供，因此易于获取。此外，具有内置通用人工智能功能的新 IDE 已进入市场，包括 Cursor、Windsurf 和 Replit。其他工具，如 AWS CodeWhisperer 和 Tabnine，为多种语言提供代码建议。所有这些都以较低的价格提供，与开发者时间的潜在节省相比。在短期内，所有这些都将提高其准确性，并在更短的时间内创建更好的软件。
+在过去的一年里，通用人工智能市场蓬勃发展，许多开发者现在正在使用这项技术。它作为 `VSCode` 扩展、`JetBrains` 产品包括 `PyCharm` 插件以及其他集成开发环境（IDE）提供，因此易于获取。此外，具有内置通用人工智能功能的新 IDE 已进入市场，包括 `Cursor`、`Windsurf` 和 `Replit`。其他工具，如 `AWS CodeWhisperer` 和 `Tabnine`，为多种语言提供代码建议。所有这些都以较低的价格提供，与开发者时间的潜在节省相比。在短期内，所有这些都将提高其准确性，并在更短的时间内创建更好的软件。
 
 ## 长期
 
@@ -9536,11 +9245,11 @@ GenAI 系统现在可以在代码库上进行训练，并提供理解代码的�
 
 ## 风险和治理
 
-目前，人类对产生的代码最终负责，但使用 GenAI 提出了许多挑战。在运输、银行和医疗保健等高度监管的行业中，AI 的使用将受到重大审查。提供可解释性和理解不同程序员、代理或 AI 创建了代码的不同部分的能力可能会成为标准。需要解决软件的风险、法律责任和伦理考虑，包括责任和保障措施。今天围绕自动驾驶汽车的伦理、道德和法律问题提供了考虑的一些好例子。麻省理工学院的电车问题([`en.wikipedia.org/wiki/Trolley_problem`](https://en.wikipedia.org/wiki/Trolley_problem))和道德机器([`en.wikipedia.org/wiki/Moral_Machine`](https://en.wikipedia.org/wiki/Moral_Machine))提供了更多挑战的例子。
+目前，人类对产生的代码最终负责，但使用 GenAI 提出了许多挑战。在运输、银行和医疗保健等高度监管的行业中，AI 的使用将受到重大审查。提供可解释性和理解不同程序员、代理或 AI 创建了代码的不同部分的能力可能会成为标准。需要解决软件的风险、法律责任和伦理考虑，包括责任和保障措施。今天围绕自动驾驶汽车的伦理、道德和法律问题提供了考虑的一些好例子。麻省理工学院的电车问题（[`en.wikipedia.org/wiki/Trolley_problem`](https://en.wikipedia.org/wiki/Trolley_problem)）和道德机器（[`en.wikipedia.org/wiki/Moral_Machine`](https://en.wikipedia.org/wiki/Moral_Machine)）提供了更多挑战的例子。
 
 另一个挑战是软件的版权问题。对于常规文本，新闻集团、金融时报、美联社和其他媒体公司已与 OpenAI 协商，以许可其文本。微软和谷歌也与其他内容提供商协商，以扩大其训练集而不违反版权法。对于软件代码，法律不太明确，因为它是一个相对较新的问题，尚未得到解决。GenAI 可能会复制受版权保护的代码是肯定可能的。由于 GenAI 的准确性部分取决于训练集的大小，可能需要更多的代码许可来提高性能。
 
-编程语言的教育和技能评估也必须适应。学校和大学已经教授编程技能数十年。正如拼写和语法检查器是撰写报告的标准做法一样，通用人工智能（GenAI）最终可能不仅被接受，而且成为软件开发的一个必要部分。大学往往更关注语言细微差别和语法，而不是可用的工具集，例如编译器、调试器和代码检查器。然而，忽视 GenAI 将是困难的，因为它将被广泛使用。面试官经常使用 LeetCode 形式的编程问题来筛选候选人，尽管许多问题比行业常见做法更学术化。随着 GenAI 的应用，这种低级编码技能的相关性变得更低，我们预计这些形式的面试问题也会随之演变。
+编程语言的教育和技能评估也必须适应。学校和大学已经教授编程技能数十年。正如拼写和语法检查器是撰写报告的标准做法一样，通用人工智能（GenAI）最终可能不仅被接受，而且成为软件开发的一个必要部分。大学往往更关注语言细微差别和语法，而不是可用的工具集，例如编译器、调试器和代码检查器。然而，忽视 GenAI 将是困难的，因为它将被广泛使用。面试官经常使用 `LeetCode` 形式的编程问题来筛选候选人，尽管许多问题比行业常见做法更学术化。随着 GenAI 的应用，这种低级编码技能的相关性变得更低，我们预计这些形式的面试问题也会随之演变。
 
 # 摘要
 
@@ -9636,7 +9345,7 @@ df.to_markdown()
 
 ## 虚拟环境提示
 
-在本书中，我们利用 GenAI 对 SDLC 的每个步骤进行了利用，安装虚拟环境也不例外。这项任务非常适合在 GitHub Copilot 聊天窗口中使用 **代理** 模式，并使用遵循在 *第四章*** 中详细讨论的 **Five S’s** 的提示。
+在本书中，我们利用 GenAI 对 SDLC 的每个步骤进行了利用，安装虚拟环境也不例外。这项任务非常适合在 GitHub Copilot 聊天窗口中使用 **代理** 模式，并使用遵循在 *第四章* 中详细讨论的 **Five S’s** 的提示。
 
 安装我们的依赖项的提示应包括以下组件：
 
@@ -9665,6 +9374,8 @@ TOOL: {{{ venv }}}
 ENV NAME: {{{ .supercharged }}}
 LOCATION: {{{ project root }}} 
 ```
+
+
 
 为了参考，使用 GitHub Copilot 和底层 *Claude Sonnet 4.0* 的代理模式设置环境、激活它以及安装其依赖项的步骤如下。*图 5* 展示了创建具有我们所需名称的环境并激活它：
 
@@ -9714,7 +9425,7 @@ Add the environment path to .gitignore file.
 
 图 9：将路径添加到.gitignore 文件中
 
-如果您为环境命名不同，Copilot 可能会将正确的名称添加到文件中。如果您使用了`.supercharged`或`.venv`，则无需更改，因为这些名称已经存在于我们的文件中。
+如果您为环境命名不同，Copilot 可能会将正确的名称添加到文件中。如果您使用了 `.supercharged` 或 `.venv`，则无需更改，因为这些名称已经存在于我们的文件中。
 
 重要提示
 
@@ -9750,9 +9461,9 @@ Add the environment path to .gitignore file.
 
 +   复制粘贴、打印和收藏内容
 
-您知道吗？Packt 为每本书都提供了电子书版本，包括 PDF 和 ePub 文件。您可以在[packtpub.com](http://packtpub.com)升级到电子书版本，并且作为印刷书客户，您有权获得电子书副本的折扣。如需了解更多详情，请联系我们`customercare@packtpub.com`。
+您知道吗？Packt 为每本书都提供了电子书版本，包括 PDF 和 ePub 文件。您可以在 [packtpub.com](http://packtpub.com) 升级到电子书版本，并且作为印刷书客户，您有权获得电子书副本的折扣。如需了解更多详情，请联系我们 `customercare@packtpub.com`。
 
-在[www.packtpub.com](http://www.packtpub.com)，您还可以阅读一系列免费的技术文章，订阅各种免费通讯，并享受 Packt 书籍和电子书的独家折扣和优惠。
+在 [www.packtpub.com](http://www.packtpub.com)，您还可以阅读一系列免费的技术文章，订阅各种免费通讯，并享受 Packt 书籍和电子书的独家折扣和优惠。
 
 # 您可能喜欢的其他书籍
 
@@ -9815,13 +9526,14 @@ ISBN: 978-1-83702-201-4
 你不是唯一一个在导航碎片化工具、不断更新和不确定的最佳实践的人。加入一个不断壮大的专业社区，分享那些没有进入文档的见解。
 
 | 通过更新、讨论和作者幕后洞察保持信息畅通。加入我们的 Discord 空间 [`packt.link/z8ivB`](https://packt.link/z8ivB) 或扫描下面的二维码：![一个白色背景上的二维码  AI 生成的可能不正确。](img/supercharged-coding-with-genai-B31534_Discord_NEW.png) | 与同行建立联系，分享想法，并讨论真实世界的 GenAI 挑战。在 Reddit 上关注我们 [`packt.link/0rExL`](https://packt.link/0rExL) 或扫描下面的二维码：![一个白色背景上的二维码  AI 生成的可能不正确。](img/supercharged-coding-with-genai-B31534_Reddit_NEW.png) |
+
 | --- | --- |
 
 # 目录
 
 符号
 
-__call__ 方法 110
+`__call__` 方法 110
 
 A
 
@@ -9843,7 +9555,7 @@ Big-O 表示法 262, 337
 
 C
 
-calculate_distance 函数 250
+`calculate_distance` 函数 250
 
 调用
 
@@ -9987,7 +9699,7 @@ Dockerfile 159, 161
 
 文档字符串
 
-生成，用于 Singleton __call__ 方法 112, 113
+生成，用于 Singleton `__call__` 方法 112, 113
 
 生成，使用 OpenAI API 110
 
@@ -10143,7 +9855,7 @@ GitHub Copilot 10, 46, 155, 164, 196
 
 依赖代码，调试 180, 181
 
-/explain 命令，使用 164, 165
+`/explain` 命令，使用 164, 165
 
 扩展，为 VS Code 安装 53
 
@@ -10311,7 +10023,7 @@ ChatGPT，用于解释代码 166-168
 
 成本 280, 281
 
-/explain 命令，与 GitHub Copilot 一起使用 164, 166
+`/explain` 命令，与 GitHub Copilot 一起使用 164, 166
 
 微调模型，使用 284
 
@@ -10325,7 +10037,9 @@ ChatGPT，用于解释代码 166-168
 
 局限性 153, 154
 
-OpenAI API，用于解释代码 168, 169
+
+
+# OpenAI API，用于解释代码 168, 169
 
 输出，比较 285-287
 
@@ -10357,7 +10071,7 @@ LLMs 专业化 267
 
 长期 398
 
-M
+## M
 
 机器学习 (ML) 6
 
@@ -10381,7 +10095,7 @@ Maestro I 5
 
 监控 362, 366, 367
 
-N
+## N
 
 自然语言生成 (NLG) 7
 
@@ -10405,7 +10119,7 @@ n-gram 313
 
 NumPy/SciPy 风格 295
 
-O
+## O
 
 单次学习 152
 
@@ -10485,7 +10199,7 @@ OpenAI 图形用户界面
 
 用于微调大型语言模型 (LLMs) 280
 
-openai Python 包
+`openai` Python 包
 
 安装 21
 
@@ -10503,7 +10217,7 @@ OpenAI 标记化器
 
 搜索，使用 OpenAI API 304-307
 
-P
+## P
 
 配对程序员 10
 
@@ -10597,7 +10311,7 @@ OpenAI 提供的提示样本 94, 95
 
 ChatGPT 的提示
 
-分析 92- 94
+分析 92-94
 
 制作 84, 85
 
@@ -10641,7 +10355,7 @@ Python 对象属性
 
 Python 线程 80
 
-Q
+## Q
 
 二次根
 
@@ -10649,7 +10363,7 @@ Q
 
 计算，使用 GPT-4o mini 271
 
-R
+## R
 
 抛出错误 362
 
@@ -10697,7 +10411,7 @@ Reuters-21578 数据集 142
 
 机器人流程自动化 (RPA) 395
 
-S
+## S
 
 单一职责原则 361, 367
 
@@ -10747,7 +10461,7 @@ Stack Overflow 6
 
 带有周围上下文 108
 
-T
+## T
 
 测试代码 311
 
@@ -10773,7 +10487,7 @@ T
 
 Turbo Pascal 5
 
-U
+## U
 
 UCI 机器学习仓库 142
 
@@ -10783,7 +10497,7 @@ UCI 机器学习仓库 142
 
 统一标记语言 (UML) 398
 
-unittest 框架 5
+`unittest` 框架 5
 
 单元测试
 
@@ -10799,7 +10513,7 @@ unittest 框架 5
 
 使用特定指令 109
 
-V
+## V
 
 向量化计算 256
 
@@ -10809,7 +10523,7 @@ V
 
 虚拟环境 404
 
-添加到 .gitignore 409
+添加到 `.gitignore` 409
 
 创建 404，405
 
@@ -10829,15 +10543,15 @@ GitHub Copilot，与 69 合作
 
 指导性演示 69-71
 
-W
+## W
 
-word2vec 模型 149，150
+`word2vec` 模型 149，150
 
 单词级模型
 
 扩展 147-149
 
-Z
+## Z
 
 零样本跨语言迁移 153
 

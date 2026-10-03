@@ -1,3 +1,5 @@
+
+
 # ICLR 2022——你不该错过的 10 篇论文精选
 
 > 原文：<https://pub.towardsai.net/iclr-2022-a-selection-of-10-papers-you-shouldnt-miss-fbc172553479?source=collection_archive---------0----------------------->
@@ -14,7 +16,7 @@
 
 在任何情况下，我们都希望对这一庞大的内容阵容有所了解，我们已经深入研究了会议内容，以精选出最能激起我们兴趣的论文。事不宜迟，这里是我们的选择！
 
-## [1。自回归扩散模型](https://openreview.net/forum?id=Lm8T39vLDTE) |👾[代号](https://github.com/google-research/google-research/tree/master/autoregressive_diffusion)
+## 1. [自回归扩散模型](https://openreview.net/forum?id=Lm8T39vLDTE) |👾[代号](https://github.com/google-research/google-research/tree/master/autoregressive_diffusion)
 
 作者:Emiel Hoogeboom，Alexey A. Gritsenko，Jasmijn Bastings，Ben Poole，Rianne van den Berg，Tim Salimans。
 
@@ -32,7 +34,7 @@
 
 对于训练，类似 BERT 的去噪自动编码器自监督目标就足够了:给定一幅图像，屏蔽一部分像素，并预测其中几个像素的值。虽然结果不是惊天动地的，但这在概念上是扩散模型的简单而有效的演变，允许它们解码输出自回归，并应用于非从左到右的文本生成。如果你想更深入地研究这篇论文，Yannic Kilcher 有一个精彩的讲解视频，我强烈推荐。
 
-## [2。中毒和走后门对比学习](https://openreview.net/forum?id=iC4UHbQ01Mp)
+## 2. [中毒和走后门对比学习](https://openreview.net/forum?id=iC4UHbQ01Mp)
 
 *尼古拉斯·卡里尼，安德烈亚斯·泰尔齐斯。*
 
@@ -43,6 +45,7 @@
 **💡关键见解→** 本文探讨了对手可能如何毒害 CLIP 等模型的一小部分训练数据(使用来自网络的图像-文本对的对比学习进行训练),从而使模型将测试图像错误分类。为此，他们尝试了两种方法:
 
 *   **目标中毒:**通过添加中毒样本来修改训练数据集，目的是使最终模型用错误的特定标签将特定图像错误分类。根据结果，这可以通过仅毒化 0.0001%的训练数据集来一致地实现，例如将 3 个图像对添加到 300 万个实例的数据集。
+
 *   **后门攻击:**这种方法的目的是在任何图像上覆盖一小块像素，而不是有一个特定的目标图像，这样这将被误分类为一个期望的错误标签。通过毒害 0.01%的训练数据集，例如毒害 300 万个实例数据集中的 300 个图像，可以持续地实现这种更有野心的攻击。
 
 ![](img/4e110d3e0bd6439d01c275e91d7cd887.png)
@@ -51,7 +54,7 @@
 
 任何人都可以操纵公共互联网数据，这使得这些攻击可行。这是使用未精确数据训练模型的一个新的弱点，在开发和部署模型时应该考虑这些数据。
 
-## [3。自举元学习](https://openreview.net/forum?id=b-ny3x071E5)
+## 3. [自举元学习](https://openreview.net/forum?id=b-ny3x071E5)
 
 *作者:塞巴斯蒂安·弗伦纳哈格，亚尼克·施洛克尔，汤姆·萨哈维，哈多·范·哈瑟尔特，大卫·西尔弗，莎廷德·辛格。*
 
@@ -69,7 +72,7 @@
 
 作者证明了这种方法的一些很好的理论性质，并且实验结果在 [ATARI ALE 基准](https://github.com/mgbellemare/Arcade-Learning-Environment)上实现了新的最先进的(SOTA)以及多任务学习中的效率改进。
 
-## [4。等变子图聚合网络](https://openreview.net/forum?id=dFbKQaRk15w)
+## 4. [等变子图聚合网络](https://openreview.net/forum?id=dFbKQaRk15w)
 
 *作者:Beatrice Bevilacqua、Fabrizio 弗拉斯卡、Derek Lim、Balasubramaniam Srinivasan、蔡晨、Gopinath Balamurugan、Michael M. Bronstein、Haggai Maron。*
 
@@ -91,7 +94,7 @@ mpnn 可以理解为 WL 测试的可微分模拟，这就是为什么 mpnn 继�
 
 **其他 GNN 在 ICLR 的工作:** [具有可学习的结构和位置表示的图形神经网络](https://openreview.net/forum?id=wTTjnvGphYj)
 
-## [5。感知者 IO:结构化输入的通用架构&输出](https://openreview.net/forum?id=fILj7WpI-g)
+## 5. [感知者 IO:结构化输入的通用架构&输出](https://openreview.net/forum?id=fILj7WpI-g)
 
 *作者:Andrew Jaegle、Sebastian Borgeaud、让·巴普蒂斯特·阿拉拉克、卡尔·多伊尔施、卡特林·约内斯库、David Ding、塞犍陀·科普拉、Daniel Zoran、Andrew Brock、Evan Shelhamer、Olivier Hénaff、Matthew M. Botvinick、Andrew Zisserman、Oriol Vinyals、joo Carreira。*
 
@@ -111,7 +114,7 @@ mpnn 可以理解为 WL 测试的可微分模拟，这就是为什么 mpnn 继�
 
 如果你对这项研究感兴趣，你应该看看感知者的最新版本，即[等级感知者](https://arxiv.org/abs/2202.10890) ⁷.
 
-## [6。探索大规模预培训的极限](https://openreview.net/forum?id=V3C8p78sDa)
+## 6. [探索大规模预培训的极限](https://openreview.net/forum?id=V3C8p78sDa)
 
 周欣宇·阿布纳、穆斯塔法·德赫加尼、贝南·内沙布尔、哈尼·塞德吉。
 
@@ -135,7 +138,7 @@ mpnn 可以理解为 WL 测试的可微分模拟，这就是为什么 mpnn 继�
 
 在*没有人*真正从零开始训练模型，而是选择预先训练的模型来引导他们的应用的背景下，这项研究是关键。这篇论文不仅仅是几段话就能概括的，如果你想深入研究，它绝对值得一读！
 
-## [7。通过随机过程进行语言建模](https://openreview.net/forum?id=pMQwKL1yctf)
+## 7. [通过随机过程进行语言建模](https://openreview.net/forum?id=pMQwKL1yctf)
 
 罗斯·王锷，埃辛·杜马斯，诺亚·古德曼，桥本达森。
 
@@ -157,80 +160,81 @@ mpnn 可以理解为 WL 测试的可微分模拟，这就是为什么 mpnn 继�
 
 **ICLR**的其他关于语言模型的相关工作有(FLAN) [微调语言模型是零命中率学习者](https://openreview.net/forum?id=gEZrGCozdqR)、[多任务提示训练实现零命中率任务泛化](https://openreview.net/forum?id=9Vrb9D0WI4)、 [Charformer:基于梯度子词标记化的快速字符转换器](https://openreview.net/forum?id=JtBRnrlOEFN)、 [GreaseLM:图形推理增强语言模型](https://openreview.net/forum?id=41e9o6cQPj)、 [HTLM:超文本语言模型预训练和提示](https://openreview.net/forum?id=P-pPW1nxf1r)或[微调扭曲了预训练的特征和不足](https://openreview.net/forum?id=UYneFzXSJWh)
 
-## [8。通过共享的全局工作空间协调神经模块](https://openreview.net/forum?id=XzTtHjgPDsT)
+## 8. [通过共享的全局工作空间协调神经模块](https://openreview.net/forum?id=XzTtHjgPDsT)
 
 *作者:Anirudh Goyal、Aniket Didolkar、Alex Lamb、Kartikeya Badola、Nan Rosemary Ke、Nasim Rahaman、Jonathan Binas、Charles Blundell、Michael 莫泽尔、Yoshua Bengio。*
 
 > 作者 TL；DR → 不同专家之间使用共享工作空间进行交流，允许更高层次的互动。
 
-**❓为什么→** 脑启发的模块化神经架构正在兴起；尽管他们在流行的计算机视觉或自然语言处理基准上缺乏成功，但他们在鲁棒性、域外泛化，甚至学习因果 mechanisms⁶.方面显示出了有希望的结果
 
-**💡关键见解→** 全球工作空间理论(GWT)是一个提议的认知架构，用于解释人类有意识和无意识的思维过程是如何体现的。其核心假设之一是存在一个所有专家模块都可以访问的共享工作空间，从而使原本孤立的模块之间能够保持一致。本文将神经网络架构概念化，其中一组输入由专家神经网络处理，然后写入共享工作空间(一组向量)，然后再次广播给专家。
+
+
+# 脑启发模块化神经架构与持续学习
+
+## 脑启发的模块化神经架构
+
+**❓为什么→** 脑启发的模块化神经架构正在兴起；尽管他们在流行的计算机视觉或自然语言处理基准上缺乏成功，但他们在鲁棒性、域外泛化，甚至学习因果机制方面显示出了有希望的结果。
+
+**💡关键见解→** 全球工作空间理论（`GWT`）是一个提议的认知架构，用于解释人类有意识和无意识的思维过程是如何体现的。其核心假设之一是存在一个所有专家模块都可以访问的共享工作空间，从而使原本孤立的模块之间能够保持一致。本文将神经网络架构概念化，其中一组输入由专家神经网络处理，然后写入共享工作空间（一组向量），然后再次广播给专家。
 
 这听起来可能比实际情况更离奇。例如，想象一个处理输入序列的转换器，您可以将位置操作概念化为专家。共享工作空间对允许在共享全局工作空间中更新多少更新的隐藏状态施加了条件，施加了一定程度的稀疏性，这已被证明提高了鲁棒性和域外泛化。
 
 ![](img/3d48270019f14c27b5c44f040122dfb8.png)
 
-来源:https://openreview.net/pdf?id=XzTtHjgPDsT
+来源：`https://openreview.net/pdf?id=XzTtHjgPDsT`
 
 像往常一样，这些作品在不太受欢迎的任务和评估模式上表现良好，但在域内评估上不会优于单一网络，所以它们不会成为许多头条新闻。尽管如此，这是一个非常有趣的工作，值得关注。
 
-**其他 ICLR 致力于面向对象归纳的新架构:** [组合注意:解开搜索和检索](https://arxiv.org/abs/2110.09419)，[变压器中的自适应控制流改善系统归纳](https://openreview.net/forum?id=KBQP4A_J1K)，[面向对象任务中反事实不变分类的不对称学习](https://openreview.net/forum?id=avgclFZ221l)，[通过混合分布的稀疏通信](https://openreview.net/forum?id=WAid50QschI)。
+**其他 ICLR 致力于面向对象归纳的新架构：** [组合注意：解开搜索和检索](https://arxiv.org/abs/2110.09419)，[变压器中的自适应控制流改善系统归纳](https://openreview.net/forum?id=KBQP4A_J1K)，[面向对象任务中反事实不变分类的不对称学习](https://openreview.net/forum?id=avgclFZ221l)，[通过混合分布的稀疏通信](https://openreview.net/forum?id=WAid50QschI)。
 
-## [9。学得快，学得慢:一种基于互补学习系统的通用持续学习方法](https://openreview.net/forum?id=uxxFrDwrE7Y)
+## 学得快，学得慢：一种基于互补学习系统的通用持续学习方法
 
-作者:埃拉赫·阿拉尼，法赫德·萨拉兹。
+作者：埃拉赫·阿拉尼，法赫德·萨拉兹。
 
-> **作者的 TL；DR →** 一种双记忆体验重放方法，旨在模拟快速学习和慢速学习机制之间的相互作用，以在 DNNs 中实现有效的 CL。
+> **作者的 TL；DR →** 一种双记忆体验重放方法，旨在模拟快速学习和慢速学习机制之间的相互作用，以在 `DNNs` 中实现有效的 `CL`。
 
-**❓为什么→** 由丹尼尔·卡尼曼推广的人类思维模式的二分法——快和慢*是人类思维方式的核心。本文从这个想法中得到启发，构建了一个利用快速学习和慢速学习来改进持续学习的架构。*
+**❓为什么→** 由丹尼尔·卡尼曼推广的人类思维模式的二分法——快和慢，是人类思维方式的核心。本文从这个想法中得到启发，构建了一个利用快速学习和慢速学习来改进持续学习的架构。
 
 **💡关键见解→** 持续学习是一种让模型通过接触新数据或与动态环境交互来逐渐扩展其知识的方法。作为一个例子，考虑一个模型，它最初只学习用数字 0 到 7 对图像进行分类，并被教会识别数字 8 和 9，而不会忘记前面的数字。目标是能够利用现有的知识更有效地学习新事物，就像人类一样。
 
-为此，本文提出了一个针对长时间和短时间两种时间尺度的记忆体验回放系统。一个主要的创新是语义记忆的使用:两个神经网络代表了塑料和稳定的模型。为了实现快速和短期学习，稳定模型由快速模型的指数移动平均组成:这使得两个模型具有一致的权重，但是稳定模型的演变比塑料模型更慢且更平滑，塑料模型对最新数据更敏感。这种方法已经在其他场合使用，比如像 BYOL⁵.的对比学习该储存器作为情节记忆，保留数据流的样本，减轻灾难性遗忘。
+为此，本文提出了一个针对长时间和短时间两种时间尺度的记忆体验回放系统。一个主要的创新是语义记忆的使用：两个神经网络代表了塑料和稳定的模型。为了实现快速和短期学习，稳定模型由快速模型的指数移动平均组成：这使得两个模型具有一致的权重，但是稳定模型的演变比塑料模型更慢且更平滑，塑料模型对最新数据更敏感。这种方法已经在其他场合使用，比如像 `BYOL` 的对比学习。该储存器作为情节记忆，保留数据流的样本，减轻灾难性遗忘。
 
 ![](img/53bba71716c5d31b4dea7be1ba403e0a.png)
 
-来源:https://openreview.net/pdf?id=uxxFrDwrE7Y
+来源：`https://openreview.net/pdf?id=uxxFrDwrE7Y`
 
-实验在 3 个任务上表现出很强的性能:
+实验在 3 个任务上表现出很强的性能：
 
-*   类别增量学习:在分类设置中逐渐增加新的类别。
-*   领域增量学习:在不增加新类的情况下引入数据的分布转移。
-*   一般的增量学习:将模型暴露给新的类实例和数据的快速分布，就像 MNIST 分类任务中的旋转数字。
+- 类别增量学习：在分类设置中逐渐增加新的类别。
+- 领域增量学习：在不增加新类的情况下引入数据的分布转移。
+- 一般的增量学习：将模型暴露给新的类实例和数据的快速分布，就像 `MNIST` 分类任务中的旋转数字。
 
-## [10。自主强化学习:形式主义和基准测试](https://openreview.net/forum?id=nkaba3ND7B5)
+## 自主强化学习：形式主义和基准测试
 
-Archit Sharma，Kelvin Xu，Nikhil Sardana，Abhishek Gupta，Hausman，Sergey Levine，Chelsea Finn。
+作者：Archit Sharma，Kelvin Xu，Nikhil Sardana，Abhishek Gupta，Hausman，Sergey Levine，Chelsea Finn。
 
-**❓为什么→** 大多数 RL 基准测试都是阶段性的:代理通过在每次代理失败时都完全重启的环境中执行任务来学习。人类很少在这种环境中学习:当我们重新尝试做某事时，环境不会重新启动！如果机器人意味着在现实世界中，为什么我们仍然在情节基准中评估大多数 RL 算法？
+**❓为什么→** 大多数 `RL` 基准测试都是阶段性的：代理通过在每次代理失败时都完全重启的环境中执行任务来学习。人类很少在这种环境中学习：当我们重新尝试做某事时，环境不会重新启动！如果机器人意味着在现实世界中，为什么我们仍然在情节基准中评估大多数 `RL` 算法？
 
 ![](img/19e661aa36e5a996a310769bc5b00892.png)
 
-来源:[https://archit Sharma 97 . github . io/earl _ benchmark/overview . html](https://architsharma97.github.io/earl_benchmark/overview.html)
+来源：[https://architsharma97.github.io/earl_benchmark/overview.html](https://architsharma97.github.io/earl_benchmark/overview.html)
 
-**💡关键见解→** 这项工作提出了一个关注非情节性学习的基准，作者称之为自主强化学习环境(EARL ),希望它类似于*真实世界。*
+**💡关键见解→** 这项工作提出了一个关注非情节性学习的基准，作者称之为自主强化学习环境（`EARL`），希望它类似于真实世界。
 
-从技术上来说，EARL 是一个很好的旧 RL 的子集，其中环境随着代理与它的交互而不断演变，而不是在每一集的结尾重置。然而，在实践中很少这样做，因此这项工作通过建立形式主义(例如，学习主体、环境、奖励、政策评估、干预等概念的定义和数学公式)来奠定基础。).
+从技术上来说，`EARL` 是一个很好的旧 `RL` 的子集，其中环境随着代理与它的交互而不断演变，而不是在每一集的结尾重置。然而，在实践中很少这样做，因此这项工作通过建立形式主义（例如，学习主体、环境、奖励、政策评估、干预等概念的定义和数学公式）来奠定基础。
 
-你可以在他们的[项目页面](https://architsharma97.github.io/earl_benchmark/environments.html)上找到这项工作的概述，并通过从 GitHub 克隆[基准库，开始使用基准来评估你的算法。](https://github.com/architsharma97/earl_benchmark)
+你可以在他们的[项目页面](https://architsharma97.github.io/earl_benchmark/environments.html)上找到这项工作的概述，并通过从 `GitHub` 克隆[基准库](https://github.com/architsharma97/earl_benchmark)，开始使用基准来评估你的算法。
 
-**另一篇在 ICLR** 很受欢迎的 RL 论文是[最大熵 RL(可证明)解决了一些健壮的 RL 问题](https://openreview.net/forum?id=PtSAD3caaA2)。
+**另一篇在 ICLR 很受欢迎的 RL 论文是** [最大熵 RL（可证明）解决了一些健壮的 RL 问题](https://openreview.net/forum?id=PtSAD3caaA2)。
 
 我的选择到此结束，不幸的是，我无法包括许多绝对值得强调的有趣作品，所以你需要深入[会议论文的完整列表来找到它们](https://openreview.net/group?id=ICLR.cc/2021/Conference)。
 
-*参考文献*
+## 参考文献
 
-*【1】《街机学习环境:总代理评估平台》作者 Marc G. Bellemare、Yavar Naddaf、Joel Veness、Michael Bowling2012.*
-
-*【2】《从自然语言监督中学习可转移的视觉模型》亚历克·拉德福德等 2021。*
-
-*【3】《感知者:迭代注意的一般感知》安德鲁·耶格尔等 2021。*
-
-*[4]“零镜头文本到图像的生成”Aditya Ramesh 等人 2021。*
-
-Jean-Bastien Grill 等人的《引导你自己的潜能:自我监督学习的新方法》2020。
-
-*【6】《循环独立机制》Anirudh Goyal 等人 2021。*
-
-*【7】《等级感知者》若昂·卡雷拉等人 2022。*
+- 【1】《街机学习环境：总代理评估平台》作者 Marc G. Bellemare、Yavar Naddaf、Joel Veness、Michael Bowling，2012。
+- 【2】《从自然语言监督中学习可转移的视觉模型》亚历克·拉德福德等，2021。
+- 【3】《感知者：迭代注意的一般感知》安德鲁·耶格尔等，2021。
+- 【4】《零镜头文本到图像的生成》Aditya Ramesh 等人，2021。
+- 【5】《引导你自己的潜能：自我监督学习的新方法》Jean-Bastien Grill 等人，2020。
+- 【6】《循环独立机制》Anirudh Goyal 等人，2021。
+- 【7】《等级感知者》若昂·卡雷拉等人，2022。

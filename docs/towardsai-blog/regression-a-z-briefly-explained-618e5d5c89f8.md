@@ -1,8 +1,9 @@
+
 # 回归 A-Z 简要说明
 
 > 原文：<https://pub.towardsai.net/regression-a-z-briefly-explained-618e5d5c89f8?source=collection_archive---------2----------------------->
 
-## **快速提醒完整备忘单刷新**
+## 快速提醒完整备忘单刷新
 
 ![](img/3478df34c98e5d4abfba705695a2c793.png)
 
@@ -18,9 +19,9 @@
 
 ### 在这篇文章中，我试着向你简单解释一下机器学习 A-Z。
 
-pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a) 
+pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a)
 
-## **内容**
+## 内容
 
 ```
 · [Introduction](#e8ff)
@@ -58,11 +59,11 @@ pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a)
 
 假设你想预测一辆汽车的价格，它只取决于发动机的大小。
 
-那么，一辆汽车的价格将是 ***y*** ，发动机的大小将是 ***x.***
+那么，一辆汽车的价格将是`y`，发动机的大小将是`x`。
 
-**θ**
+`θ`
 
-*假设* **θ** *= 2，*如果你改变发动机尺寸 1，价格变化 2，就这么简单。
+假设`θ = 2`，如果你改变发动机尺寸 1，价格变化 2，就这么简单。
 
 **公式**
 
@@ -72,13 +73,13 @@ pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a)
 
 **变量**
 
-*y =预测值*
+`y` =预测值
 
-*n =特征数量*
+`n` =特征数量
 
-*在简单线性回归中，n = 1，如果 n > 1 那将是多元线性回归。*
+在简单线性回归中，`n = 1`，如果 `n > 1` 那将是多元线性回归。
 
-*θ =模型参数*
+`θ` =模型参数
 
 **图形**
 
@@ -100,11 +101,11 @@ pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a)
 
 ## 多次回归
 
-这次汽车 ***y*** 的价格取决于发动机尺寸**X1** 和里程数 ***X2。***
+这次汽车`y`的价格取决于发动机尺寸`X1`和里程数`X2`。
 
 **功能**
 
-同样的函数与线性回归，但是，这一次 n > 1。
+同样的函数与线性回归，但是，这一次 `n > 1`。
 
 ![](img/16b2552ce90d9b70fe5c29447adcdaab.png)
 
@@ -112,13 +113,13 @@ pub.towardsai.net](/machine-learning-a-z-briefly-explained-4ff86bd81e3a)
 
 **变量**
 
-*y =预测值*
+`y` =预测值
 
-*n =特征数量*
+`n` =特征数量
 
-*θ =模型参数*
+`θ` =模型参数
 
-x =特征
+`x` =特征
 
 **图形**
 
@@ -134,7 +135,7 @@ RMSE 和 MSE(将在下面解释)都是评估指标，让我们有机会对模型
 
 这是我们模型的一个评估指标&性能度量。
 
-假设你预测 y 是 5000，实际上是 4000，你得到了 y 值的 10。
+假设你预测 `y` 是 5000，实际上是 4000，你得到了 `y` 值的 10。
 
 现在，5000–4000 等于 1000。你必须找到 10 个这样的值，你将把这些值相加，取一个正方形，然后把这些值的个数相加。
 
@@ -148,13 +149,13 @@ RMSE 和 MSE(将在下面解释)都是评估指标，让我们有机会对模型
 
 **变数**
 
-*y =预测值*
+`y` =预测值
 
-*n =特征数量*
+`n` =特征数量
 
-*θ =模型参数*
+`θ` =模型参数
 
-x =特征
+`x` =特征
 
 ## 均方根误差
 
@@ -168,13 +169,13 @@ x =特征
 
 **变量**
 
-*y =预测值*
+`y` =预测值
 
-*n =特征数量*
+`n` =特征数量
 
-*θ =模型参数*
+`θ` =模型参数
 
-x =特征
+`x` =特征
 
 ## 价值函数
 
@@ -182,7 +183,7 @@ x =特征
 
 ## 正规方程
 
-现在，这个等式被用于寻找最佳模型参数( ***θ*** *)* ，其最小化线性模型中的成本函数。
+现在，这个等式被用于寻找最佳模型参数(`θ`)，其最小化线性模型中的成本函数。
 
 它看起来在数学上有点复杂，但是如果你熟悉 NumPy，它很容易编码。
 
@@ -194,11 +195,11 @@ x =特征
 
 **变量**
 
-*y =预测的*
+`y` =预测的
 
-*θ =最小化成本函数*的值
+`θ` =最小化成本函数的值
 
-x =特征
+`x` =特征
 
 ## 多项式回归
 
@@ -218,17 +219,17 @@ x =特征
 
 **变量**
 
-*y =预测值*
+`y` =预测值
 
-*n =特征数量*
+`n` =特征数量
 
-*θ =模型参数*
+`θ` =模型参数
 
-x =特征
+`x` =特征
 
 ## 二次函数
 
-这是一个简单的乘幂函数(x**2)
+这是一个简单的乘幂函数(`x**2`)
 
 **功能**
 
@@ -238,13 +239,13 @@ x =特征
 
 **变量**
 
-*y =预测值*
+`y` =预测值
 
-*a =截距*
+`a` =截距
 
-*θ =模型参数*
+`θ` =模型参数
 
-x =特征
+`x` =特征
 
 **图形**
 
@@ -258,7 +259,7 @@ x =特征
 
 ### 简要说明
 
-pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622) 
+pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 用不同的方式表达你的知识，用图表——公式和描述可以帮助你更新。
 
@@ -267,11 +268,17 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 另一方面，下面有太多的术语我可以在本文的第二章向你解释，比如；
 
 *   正则化线性模型
+
 *   里脊回归
+
 *   套索回归
+
 *   弹性网
+
 *   逻辑回归
+
 *   Softmax 回归
+
 *   置信区间
 
 这里还有我的另一篇文章。
@@ -280,33 +287,35 @@ pub.towardsai.net](/statistics-for-machine-learning-a-z-66a82fbf2622)
 
 ## bodycal
 
-这里我也写了一个 Python 库，名字[](https://github.com/gncll/body-calculator)****。****
+这里我也写了一个 Python 库，名字[](https://github.com/gncll/body-calculator)。
 
-*![](img/35adb9496d36c7ae91514b667c876e66.png)*
+![](img/35adb9496d36c7ae91514b667c876e66.png)
 
-*作者图片*
+作者图片
 
-***安装***
+**安装**
 
 ```
-*pip install bodycal*
+pip install bodycal
 ```
 
-*你可以找到你的*
+你可以找到你的
 
-*   *身体质量指数体重指数*
-*   *基础代谢率*
-*   *体脂百分比*
+*   身体质量指数体重指数
 
-*通过使用那个图书馆。*
+*   基础代谢率
 
-*听起来很有趣，让我们检查我的线性模型和我的图书馆。*
+*   体脂百分比
 
-*[](/machine-learning-model-in-weight-prediction-b22a4cb77e2c) [## 体重预测中的回归模型
+通过使用那个图书馆。
+
+听起来很有趣，让我们检查我的线性模型和我的图书馆。
+
+[](/machine-learning-model-in-weight-prediction-b22a4cb77e2c) [## 体重预测中的回归模型
 
 ### 介绍
 
-pub.towardsai.net](/machine-learning-model-in-weight-prediction-b22a4cb77e2c) 
+pub.towardsai.net](/machine-learning-model-in-weight-prediction-b22a4cb77e2c)
 
 # 结论
 
@@ -334,4 +343,4 @@ pub.towardsai.net](/machine-learning-model-in-weight-prediction-b22a4cb77e2c)
 
 ### 每当 Gencay I .出版时，就收到一封电子邮件。通过注册，您将创建一个中型帐户，如果您还没有…
 
-medium.com](https://medium.com/subscribe/@geencay)*
+medium.com](https://medium.com/subscribe/@geencay)

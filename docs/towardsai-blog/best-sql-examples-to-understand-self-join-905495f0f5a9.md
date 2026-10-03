@@ -1,3 +1,4 @@
+
 # 理解自联接的最佳 SQL 示例
 
 > 原文：<https://pub.towardsai.net/best-sql-examples-to-understand-self-join-905495f0f5a9?source=collection_archive---------1----------------------->
@@ -20,7 +21,7 @@
 
 ✅自连接—将表与其自身连接起来
 
-✅非相等连接—执行不带相等运算符的连接`**=**`
+✅非相等连接—执行不带相等运算符的连接`=`
 
 SQL 中的✅日期函数-根据日期时间值过滤记录
 
@@ -57,8 +58,8 @@ SQL 中的✅日期函数-根据日期时间值过滤记录
 ```
 SELECT t1.*, t2.*
 FROM sql_practice.earthquakes AS t1
-**JOIN sql_practice.earthquakes AS t2**
-**ON t1.ID = t2.ID**
+JOIN sql_practice.earthquakes AS t2
+ON t1.ID = t2.ID
 WHERE t1.Magnitude > t2.Magnitude
 AND DATEDIFF(t1.Dates, t2.Dates) = 1;
 ```
@@ -71,19 +72,19 @@ AND DATEDIFF(t1.Dates, t2.Dates) = 1;
 
 如果仔细观察原始数据集，您会发现每个 ID 对应一个日期时间值和一个量值。
 
-所以当你把表和它本身连接在一起的时候，它永远不会有两个不同的量级。这意味着条件`**t1.Magnitude > t2.Magnitude**`永远不会满足。因此，您会得到空数据集作为输出。
+所以当你把表和它本身连接在一起的时候，它永远不会有两个不同的量级。这意味着条件`t1.Magnitude > t2.Magnitude`永远不会满足。因此，您会得到空数据集作为输出。
 
 那么，❓有什么解决办法呢
 
-与 JOIN 子句中常用的等式运算符`**=**`不同，您需要使用非等式运算符(从`**>**`、`**<**`、`**≤**`、`**≥**`、`**<>**`中的任何一个)。这种类型的连接称为**非对等**连接。
+与 JOIN 子句中常用的等式运算符`=`不同，您需要使用非等式运算符(从`>`、`<`、`≤`、`≥`、`<>`中的任何一个)。这种类型的连接称为**非对等**连接。
 
 让我们用修改后的 JOIN 子句重写解决方案。
 
 ```
 SELECT t1.*, t2.*
 FROM sql_practice.earthquakes AS t1
-**JOIN sql_practice.earthquakes AS t2**
-**ON t1.Magnitude > t2.Magnitude**;
+JOIN sql_practice.earthquakes AS t2
+ON t1.Magnitude > t2.Magnitude;
 ```
 
 现在，您正在连接两个表，使得今天的数值总是高于昨天的数值。它很快返回输出，
@@ -94,14 +95,14 @@ FROM sql_practice.earthquakes AS t1
 
 如您所见，今天部分的日期(*标为红色*)总是多于昨天部分的日期(*标为黄色*)。但是，同一行中两个日期之间的差值并不总是等于 1，而是在大多数情况下大于 1。
 
-此时，您需要使用`**DATEDIFF**`函数将两个日期之间的差异限制在 1 天之内。
+此时，您需要使用`DATEDIFF`函数将两个日期之间的差异限制在 1 天之内。
 
 ```
 SELECT t1.*, t2.*
 FROM sql_practice.earthquakes AS t1
 JOIN sql_practice.earthquakes AS t2
 ON t1.Magnitude > t2.Magnitude
-AND **DATEDIFF(t1.Dates, t2.Dates) = 1**;
+AND DATEDIFF(t1.Dates, t2.Dates) = 1;
 ```
 
 ![](img/c4d179d8c638b7ec18aa0839b95fae8e.png)
@@ -113,9 +114,9 @@ AND **DATEDIFF(t1.Dates, t2.Dates) = 1**;
 ```
 SELECT t1.ID
 FROM sql_practice.earthquakes AS t1
-**JOIN sql_practice.earthquakes AS t2
+JOIN sql_practice.earthquakes AS t2
 ON t1.Magnitude > t2.Magnitude
-AND DATEDIFF(t1.Dates, t2.Dates) = 1;**
+AND DATEDIFF(t1.Dates, t2.Dates) = 1;
 ```
 
 ![](img/b39debf27ca2fabf1b147ac35426851b.png)
@@ -129,15 +130,15 @@ AND DATEDIFF(t1.Dates, t2.Dates) = 1;**
 ```
 SELECT today.id FROM Weather AS today 
 JOIN Weather AS yesterday
-**ON today.temperature > yesterday.temperature**
-**AND TIMESTAMPDIFF(DAY, yesterday.recordDate, today.recordDate) = 1**
+ON today.temperature > yesterday.temperature
+AND TIMESTAMPDIFF(DAY, yesterday.recordDate, today.recordDate) = 1
 ```
 
 您也可以使用`DATEDIFF`功能重新编写这个查询，并在这里 交叉检查您的答案 [***。***](https://towardsdatascience.com/top-5-sql-date-functions-you-should-know-in-2022-2180328ab940)
 
 仅此而已！
 
-我希望您发现这个示例很有用，并学会了如何一起使用 SQL `**SELF JOIN**`、`**Non-Equi**` Join 和`**DATE**`函数。我发现总结高级 SQL 查询的经验非常有用。
+我希望您发现这个示例很有用，并学会了如何一起使用 SQL `SELF JOIN`、`Non-Equi` Join 和`DATE`函数。我发现总结高级 SQL 查询的经验非常有用。
 
 关于日期-时间运算和自连接的问题通常是数据科学工作的面试问题，因为它们在现实世界的分析中更有用。
 

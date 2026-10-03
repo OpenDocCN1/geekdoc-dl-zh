@@ -1,8 +1,10 @@
-# 合理规模的 MLOps 终极指南]
+
+
+# 合理规模的 MLOps 终极指南
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/mlops-at-reasonable-scale>
 
-几年来， [MLOps](/web/20230304071956/https://neptune.ai/blog/mlops) 可能是 ML 行业中使用最多的术语。人们想要部署到生产中的模型越多，他们就越想如何组织这个过程的操作部分。
+几年来，[MLOps](/web/20230304071956/https://neptune.ai/blog/mlops)可能是 ML 行业中使用最多的术语。人们想要部署到生产中的模型越多，他们就越想如何组织这个过程的操作部分。
 
 自然地，市场上的大玩家——如谷歌、网飞和优步——已经决定了如何进行 MLOps。他们为社区所做的是伟大的，但他们解决了他们的 MLOps 问题。
 
@@ -224,28 +226,31 @@
 
 他们的堆栈:
 
+
+
+
 [![GreenSteam-MLOPs-toolstack_1](img/e33876f1c9632b7abcc4394448365b1a.png)](https://web.archive.org/web/20230304071956/https://i0.wp.com/neptune.ai/wp-content/uploads/2022/10/GreenSteam-MLOPs-toolstack_1.png?ssl=1)
 
 *GreenSteam tool stack | Credit: Neptune.ai*
 
 这些团队没有深入地解决所有问题，但是准确地指出了他们需要什么，并且做得很好。
 
-我们的客户中有更多合理规模的团队，以下是一些值得研究的案例:
+我们的客户中有更多合理规模的团队，以下是一些值得研究的案例：
 
-*   Zoined 与几位数据科学家谈论可扩展的 ML 工作流& ML 工程师
+*   `Zoined` 与几位数据科学家谈论可扩展的 ML 工作流和 ML 工程师
 *   [Hypefactors](/web/20230304071956/https://neptune.ai/customers/hypefactors) 讲述如何管理数量可变的 ML 实验过程
 *   [Deepsense.ai](/web/20230304071956/https://neptune.ai/customers/deepsense-ai) 谈论找到一种跟踪超过 100k 个模型的方法
-*   [Brainly](/web/20230304071956/https://neptune.ai/customers/brainly) 谈论在与 SageMaker Pipelines 合作时如何管理他们的实验
-*   [InstaDeep](/web/20230304071956/https://neptune.ai/customers/instadeep) 谈论建立一个有利于研究和团队的流程栈&
+*   [Brainly](/web/20230304071956/https://neptune.ai/customers/brainly) 谈论在与 `SageMaker Pipelines` 合作时如何管理他们的实验
+*   [InstaDeep](/web/20230304071956/https://neptune.ai/customers/instadeep) 谈论建立一个有利于研究和团队的流程栈
 
-如果您想了解更多合理规模团队如何建立其 MLOps 的示例，请查看以下文章:
+如果您想了解更多合理规模团队如何建立其 MLOps 的示例，请查看以下文章：
 
-此外，如果你想深入了解，还有一个 slack 频道，人们可以在这里分享和**讨论他们的 MLOps 堆栈。**
+此外，如果你想深入了解，还有一个 `slack` 频道，人们可以在这里分享和讨论他们的 MLOps 堆栈。
 
-你可以这样加入:
+你可以这样加入：
 
 *   [加入 mlops.community slack](https://web.archive.org/web/20230304071956/https://go.mlops.community/slack)
-*   找到**#煎饼堆**通道
+*   找到 **#煎饼堆** 通道
 *   在这个时候，来在 **#neptune-ai** 频道打个招呼，并询问我们关于这篇文章、MLOps 或其他任何东西的问题
 
 好吧，堆栈很好，但是你可能也需要一些模板。
@@ -254,21 +259,21 @@
 
 最佳合理规模的 MLOps 模板来自，你猜对了，雅格布·塔利亚布埃及其合作者。
 
-在[这个开源的 GitHub 知识库](https://web.archive.org/web/20230304071956/https://github.com/jacopotagliabue/you-dont-need-a-bigger-boat)中，他们将意图预测和会话推荐的端到端(基于元流)实现放在一起。
+在[这个开源的 GitHub 知识库](https://web.archive.org/web/20230304071956/https://github.com/jacopotagliabue/you-dont-need-a-bigger-boat)中，他们将意图预测和会话推荐的端到端（基于元流）实现放在一起。
 
 它展示了如何连接 MLOps 的[主要支柱，并构建一个端到端的工作 MLOps 系统。这是一个很好的起点，让您可以为每个组件使用默认或挑选工具。](https://web.archive.org/web/20230304071956/https://towardsdatascience.com/hagakure-for-mlops-the-four-pillars-of-ml-at-reasonable-scale-5a09bd073da#:~:text=The%20four%20pillars%20of%20ML%20at%20Reasonable%20Scale,-Photo%20by%20Jeremy&text=%E4%B8%80%20Data%20is%20superior%20to,Vertical%20cuts%20deeper%20than%20distributed.)
 
 另一个值得一提的资源是 [MLOps 基础设施堆栈文章。](https://web.archive.org/web/20230304071956/https://ml-ops.org/content/state-of-mlops)
 
-在那篇文章中，他们解释了如何:
+在那篇文章中，他们解释了如何：
 
-***“mlop 必须是与语言、框架、平台和基础设施无关的实践。MLOps 应该遵循“配置之上的约定”实现。***
+***“mlop 必须是与语言、框架、平台和基础设施无关的实践。MLOps 应该遵循‘配置之上的约定’实现。”***
 
 它附带了一个很好的图形模板，来自 [Valohai](https://web.archive.org/web/20230304071956/https://valohai.com/) 的人们。
 
 它们解释了一般注意事项、工具类别以及每个组件的示例工具选择。总的来说，这是一本好书。
 
-MyMLOps 为您提供了一个基于浏览器的工具堆栈构建器，它简要介绍了工具的作用以及它们在哪个类别中发挥作用。您还可以与其他人共享您的堆栈。
+`MyMLOps` 为您提供了一个基于浏览器的工具堆栈构建器，它简要介绍了工具的作用以及它们在哪个类别中发挥作用。您还可以与其他人共享您的堆栈。
 
 雅格布·塔利亚布埃的又一个模板。这是专门针对推荐系统的—[合理规模的推荐系统](https://web.archive.org/web/20230304071956/https://github.com/jacopotagliabue/recs-at-resonable-scale)。它的创建是为了以开源代码的形式发布一个现实的数据和 ML 管道，用于“刚刚工作”的尖端推荐系统。
 
@@ -276,7 +281,7 @@ MyMLOps 为您提供了一个基于浏览器的工具堆栈构建器，它简要
 
 *MLOps template for recommender systems | [Source](https://web.archive.org/web/20230304071956/https://github.com/jacopotagliabue/recs-at-resonable-scale)*
 
-您也可以查看我们的一些资源，为堆栈的特定组件选择工具:
+您也可以查看我们的一些资源，为堆栈的特定组件选择工具：
 
 ## 你下一步应该做什么？
 
@@ -285,11 +290,11 @@ MyMLOps 为您提供了一个基于浏览器的工具堆栈构建器，它简要
 我们在这里收集了很多资源，应该会对你有所帮助。但是，如果你在路上有具体的问题，或者只是想更深入地挖掘这个主题，这里有更有用的东西。
 
 *   MLOps 社区–我可能在重复我自己，但这绝对是最好的 MLOps 社区。在一个地方有将近 10，000 名练习者，他们问问题，分享知识，互相讨论关于 MLOps 的所有事情。
-*   除了非常活跃的 Slack 频道， [MLOps 社区还运营一个播客，](https://web.archive.org/web/20230304071956/https://open.spotify.com/show/7wZygk3mUUqBaRbBGB1lgh?si=c66412e52dd740d8)组织聚会和阅读小组，并发送时事通讯。确保检查所有这些资源。
-*   MLOps Live–这是由我们 Neptune.ai 组织的两周一次的活动，在这里，ML 从业者回答其他 ML 从业者关于一个选定的与 ML ops 相关的主题的问题。你可以在 [YouTube](https://web.archive.org/web/20230304071956/https://www.youtube.com/playlist?list=PLKePQLVx9tOczB07_oyDkdQqdNiqLV-zX) 上观看之前的剧集，或者作为[播客](https://web.archive.org/web/20230304071956/https://mlopspod.com/)收听。
+*   除了非常活跃的 `Slack` 频道， [MLOps 社区还运营一个播客，](https://web.archive.org/web/20230304071956/https://open.spotify.com/show/7wZygk3mUUqBaRbBGB1lgh?si=c66412e52dd740d8)组织聚会和阅读小组，并发送时事通讯。确保检查所有这些资源。
+*   MLOps Live–这是由我们 `Neptune.ai` 组织的两周一次的活动，在这里，ML 从业者回答其他 ML 从业者关于一个选定的与 ML ops 相关的主题的问题。你可以在 [YouTube](https://web.archive.org/web/20230304071956/https://www.youtube.com/playlist?list=PLKePQLVx9tOczB07_oyDkdQqdNiqLV-zX) 上观看之前的剧集，或者作为[播客](https://web.archive.org/web/20230304071956/https://mlopspod.com/)收听。
 *   ML 人的个人博客——许多 ML 从业者都有自己的博客，我们也强烈推荐。确保跟随例如[奇普·胡延](https://web.archive.org/web/20230304071956/https://huyenchip.com/)、[尤金·严](https://web.archive.org/web/20230304071956/https://eugeneyan.com/)、[杰瑞米·乔登](https://web.archive.org/web/20230304071956/https://www.jeremyjordan.me/)、[史瑞亚·尚卡尔](https://web.archive.org/web/20230304071956/https://www.shreya-shankar.com/)或[拉斯洛·斯朗格](https://web.archive.org/web/20230304071956/https://laszlo.substack.com/)。你也可以查看 [Outerbounds](https://web.archive.org/web/20230304071956/https://outerbounds.com/about/) 博客。
-*   MLOps 博客–我们自己的博客也充满了由数据科学家和 ML 工程师撰写的与 MLOps 相关的文章。您将找到涵盖最佳实践、工具、真实 MLOps 管道等更多内容的文章。这里有几篇文章，我认为你应该从它们开始:
+*   MLOps 博客–我们自己的博客也充满了由数据科学家和 ML 工程师撰写的与 MLOps 相关的文章。您将找到涵盖最佳实践、工具、真实 MLOps 管道等更多内容的文章。这里有几篇文章，我认为你应该从它们开始：
 *   [走向数据科学](https://web.archive.org/web/20230304071956/https://medium.com/towards-data-science)——这可能是一个显而易见的资源，但当涉及到合理规模的 ML 团队分享他们的解决方案和实践时，你可以在那里找到很多黄金。
 *   [apply(conf)](https://web.archive.org/web/20230304071956/https://www.applyconf.com/)–虽然也有来自超大规模公司的发言人，但本次会议在他们的议程中为合理规模的团队提供了大量空间。这是 ML 社区最喜欢的活动之一，所以这肯定是有原因的。
-*   太棒了 MLOps GitHub repos——实际上有两个同名的 repos——[这里是](https://web.archive.org/web/20230304071956/https://github.com/visenger/awesome-mlops)这里是[这里是](https://web.archive.org/web/20230304071956/https://github.com/kelvins/awesome-mlops)。他们列出了从文章、书籍和论文到工具、时事通讯、播客和事件的所有内容。
-*   如果您想后退一步，或者您刚刚开始了解 MLOps，请不要担心。每个人都有适合自己的东西。你可以去查其中一门课程:Coursera 上的 [MLOps Fundamentals](https://web.archive.org/web/20230304071956/https://www.coursera.org/learn/mlops-fundamentals?utm_source=gg&utm_medium=sem&utm_content=01-CatalogDSA-ML2-US&campaignid=12490862811&adgroupid=119269357576&device=c&keyword=&matchtype=&network=g&devicemodel=&adpostion=&creativeid=503940597764&hide_mobile_promo&gclid=CjwKCAjwp7eUBhBeEiwAZbHwkT2LvyxTJrO_ZjFy5mMvtUjNAe0W0lwWessNe1G2OJGTbLPegZwe2RoC2d0QAvD_BwE) ，DataTalks Club 组织的 [Zoomcamp](https://web.archive.org/web/20230304071956/https://github.com/DataTalksClub/mlops-zoomcamp) 或者 ML 制作的。
+*   太棒了 MLOps GitHub repos——实际上有两个同名的 repos——[这里是](https://web.archive.org/web/20230304071956/https://github.com/visenger/awesome-mlops)和[这里是](https://web.archive.org/web/20230304071956/https://github.com/kelvins/awesome-mlops)。他们列出了从文章、书籍和论文到工具、时事通讯、播客和事件的所有内容。
+*   如果您想后退一步，或者您刚刚开始了解 MLOps，请不要担心。每个人都有适合自己的东西。你可以去查其中一门课程：Coursera 上的 [MLOps Fundamentals](https://web.archive.org/web/20230304071956/https://www.coursera.org/learn/mlops-fundamentals?utm_source=gg&utm_medium=sem&utm_content=01-CatalogDSA-ML2-US&campaignid=12490862811&adgroupid=119269357576&device=c&keyword=&matchtype=&network=g&devicemodel=&adpostion=&creativeid=503940597764&hide_mobile_promo&gclid=CjwKCAjwp7eUBhBeEiwAZbHwkT2LvyxTJrO_ZjFy5mMvtUjNAe0W0lwWessNe1G2OJGTbLPegZwe2RoC2d0QAvD_BwE) ，`DataTalks Club` 组织的 [Zoomcamp](https://web.archive.org/web/20230304071956/https://github.com/DataTalksClub/mlops-zoomcamp) 或者 ML 制作的。

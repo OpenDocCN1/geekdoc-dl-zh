@@ -1,3 +1,4 @@
+
 # 机器学习面试问题-2
 
 > 原文：<https://pub.towardsai.net/16-interview-questions-that-test-your-machine-learning-skills-part-1-52cd58b64fbb?source=collection_archive---------2----------------------->
@@ -10,7 +11,7 @@
 
 照片由[在](https://unsplash.com/@thisisengineering?utm_source=medium&utm_medium=referral) [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上绘制
 
-## **1)什么是内部协变量转换，它的后果是什么？**
+## 1)什么是内部协变量转换，它的后果是什么？
 
 *   当输入数据的统计分布相对于其他输入数据发生剧烈变化时，就会发生内部协变量偏移。
 *   当输入数据分布改变时，隐藏层试图学习适应新的分布。这减慢了训练过程，从而需要很长时间来收敛到全局最小值。
@@ -67,9 +68,7 @@
 *   数据科学由数据驱动。低质量的数据是一种常见的情况，我们可以通过以下方法解决
 
 > 1)数据清理:缺失值插补、异常值处理、通过采样平衡数据
-> 
 > 2)数据扩充:从现有和可用的数据中生成更多的数据。
-> 
 > 3)数据风险分析:我们应该确定数据的可靠性和涉及的风险
 
 ## 11)为什么带动量的 SGD 优于传统的 SGD 优化器？

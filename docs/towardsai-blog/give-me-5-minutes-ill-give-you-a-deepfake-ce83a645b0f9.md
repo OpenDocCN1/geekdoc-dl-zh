@@ -1,3 +1,4 @@
+
 # 给我 5 分钟，我给你一个深度假！
 
 > 原文：<https://pub.towardsai.net/give-me-5-minutes-ill-give-you-a-deepfake-ce83a645b0f9?source=collection_archive---------0----------------------->
@@ -76,7 +77,7 @@
 
 ![](img/68b9ef2e0761501287c52f80d5976ecc.png)
 
-将“config/dataset_name.yml”、“path/to/driving”、“path/to/source”、“path/to/checkpoint”分别替换为数据集名称、驱动序列路径、源映像路径和检查点路径。
+将`config/dataset_name.yml`、`path/to/driving`、`path/to/source`、`path/to/checkpoint`分别替换为数据集名称、驱动序列路径、源映像路径和检查点路径。
 
 ![](img/a590f5477f3c589e9f238ccc9ffd5353.png)
 
@@ -87,7 +88,9 @@
 ## Google-Colab 技术:
 
 1.  访问[https://colab . research . Google . com/github/AwaleSajil/deep fake _ 1/blob/master/first _ order _ model _ demo(Youtube)_ new _ audio V5 _ a . ipynb](https://colab.research.google.com/github/AwaleSajil/DeepFake_1/blob/master/first_order_model_demo(Youtube)_new_audioV5_a.ipynb)
+
 2.  创建此 ipynb 文件的副本。
+
 3.  配置您的模型。
 
 ![](img/e397d380e704255ccf862e8fcfa3ccd5.png)
@@ -125,7 +128,9 @@
 请随意连接:
 
 > *作品集~*[*https://www.dakshtrehan.com*](http://www.dakshtrehan.com/)
+
 > 
+
 > *LinkedIn ~*[*https://www.linkedin.com/in/dakshtrehan*](https://www.linkedin.com/in/dakshtrehan/)
 
 关注更多机器学习/深度学习博客。
@@ -135,15 +140,25 @@
 # 想了解更多？
 
 [准备好拜 AI 神了吗？](https://medium.com/swlh/are-you-ready-to-worship-ai-gods-818c9b7490dc)
+
 [利用深度学习检测新冠肺炎](https://towardsdatascience.com/detecting-covid-19-using-deep-learning-262956b6f981)
+
 [逃不掉的 AI 算法:抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+
 [GPT-3 向一个 5 岁的孩子解释。](/gpt-3-explained-to-a-5-year-old-1f3cb9fa030b)
+
 [Tinder+AI:一场完美的牵线搭桥？](https://medium.com/towards-artificial-intelligence/tinder-ai-a-perfect-matchmaking-b0a7b916e271)
+
 [使用机器学习的卡通化内幕指南](https://medium.com/towards-artificial-intelligence/an-insiders-guide-to-cartoonization-using-machine-learning-ce3648adfe8)
+
 [强化强化学习背后的科学](https://medium.com/towards-artificial-intelligence/reinforcing-the-science-behind-reinforcement-learning-d2643ca39b51)
+
 [解码生成性对抗网络背后的科学](https://medium.com/towards-artificial-intelligence/decoding-science-behind-generative-adversarial-networks-4d188a67d863)
+
 [了解 LSTM 和 GRU 的](https://medium.com/towards-artificial-intelligence/understanding-lstms-and-gru-s-b69749acaa35)
+
 [用于假人的递归神经网络](https://medium.com/towards-artificial-intelligence/recurrent-neural-networks-for-dummies-8d2c4c725fbe)
+
 [用于假人的卷积神经网络](https://medium.com/towards-artificial-intelligence/convolutional-neural-networks-for-dummies-afd7166cd9e)
 
 > *欢呼*

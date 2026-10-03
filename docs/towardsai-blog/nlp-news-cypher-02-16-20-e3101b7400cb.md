@@ -1,4 +1,5 @@
-# NLP 新闻密码| 02.16.20
+
+# NLP 新闻密码 | 02.16.20
 
 > 原文：<https://pub.towardsai.net/nlp-news-cypher-02-16-20-e3101b7400cb?source=collection_archive---------2----------------------->
 
@@ -22,7 +23,7 @@ Yoshua 非常兴奋，他甚至开了一个博客…他的第一句话是:
 
 ### 我经常在社交媒体上写评论和帖子，但这些往往只是暂时可见的，所以我想我需要一个…
 
-yoshuabengio.org](https://yoshuabengio.org/2020/02/10/fusce-risus/) 
+yoshuabengio.org](https://yoshuabengio.org/2020/02/10/fusce-risus/)
 
 Yann 发表了演讲并分享了幻灯片:
 
@@ -30,7 +31,7 @@ Yann 发表了演讲并分享了幻灯片:
 
 ### 编辑描述
 
-drive.google.com](https://drive.google.com/file/d/1r-mDL4IX_hzZLDBKp8_e8VZqD7fOzBkF/view) 
+drive.google.com](https://drive.google.com/file/d/1r-mDL4IX_hzZLDBKp8_e8VZqD7fOzBkF/view)
 
 Yann 的自我监督学习谈话显示了 NLP 在过去几年里给我们带来了多少。你可能从 BERT 和其他变形金刚那里听说过“屏蔽”，这种过滤掉数据导致模型适应信息缺乏的关键概念是幻灯片的症结所在，其后果是深远的。问问计算机视觉领域的人就知道了:
 
@@ -39,19 +40,19 @@ Yann 的自我监督学习谈话显示了 NLP 在过去几年里给我们带来�
 # 本周:
 
 > 高尔基图来了
-> 
+>
 > 压缩伯特
-> 
+>
 > DeepMind 保持 PG-19
-> 
+>
 > 极速和零度冷却
-> 
+>
 > 开域 QA 反击！
-> 
+>
 > 为什么模型会失败
-> 
+>
 > 卡格尔，科拉布和伯恩斯先生
-> 
+>
 > 本周数据集:WinoGrande
 
 # 高尔基图来了
@@ -76,7 +77,7 @@ Yann 的自我监督学习谈话显示了 NLP 在过去几年里给我们带来�
 
 ### 2020 的第一个重大 AI 事件已经来了！希望你假期过得愉快🎄，或者新年快乐，如果你的…
 
-medium.com](https://medium.com/@mgalkin/knowledge-graphs-aaai-2020-c457ad5aafc0) 
+medium.com](https://medium.com/@mgalkin/knowledge-graphs-aaai-2020-c457ad5aafc0)
 
 # 压缩伯特
 
@@ -86,7 +87,7 @@ Peeps 在拥抱脸的社区图书馆上丢了一个新的 BERT。这是 BERT 的
 
 ### 参见我们的论文“BERT-of-Theseus:通过渐进式模块替换压缩 BERT”。忒修斯的伯特是一个新的压缩…
 
-huggingface.co](https://huggingface.co/canwenxu/BERT-of-Theseus-MNLI) 
+huggingface.co](https://huggingface.co/canwenxu/BERT-of-Theseus-MNLI)
 
 # DeepMind 保持 PG-19
 
@@ -104,7 +105,7 @@ transformer 的目标是通过能够维护书籍文本的长上下文来帮助�
 
 ### 这个博客介绍了一个新的长期记忆模型，压缩变压器，以及一个新的基准…
 
-deepmind.com](https://deepmind.com/blog/article/A_new_model_and_dataset_for_long-range_memory) 
+deepmind.com](https://deepmind.com/blog/article/A_new_model_and_dataset_for_long-range_memory)
 
 # 极速和零度冷却
 
@@ -118,7 +119,7 @@ deepmind.com](https://deepmind.com/blog/article/A_new_model_and_dataset_for_long
 
 ### 人工智能的最新趋势是，更大的自然语言模型提供更好的准确性；但是，较大的型号…
 
-www.microsoft.com](https://www.microsoft.com/en-us/research/blog/zero-deepspeed-new-system-optimizations-enable-training-models-with-over-100-billion-parameters/?OCID=msr_blog_zerodeep_tw) 
+www.microsoft.com](https://www.microsoft.com/en-us/research/blog/zero-deepspeed-new-system-optimizations-enable-training-models-with-over-100-billion-parameters/?OCID=msr_blog_zerodeep_tw)
 
 # 开域 QA 反击！
 
@@ -132,7 +133,7 @@ www.microsoft.com](https://www.microsoft.com/en-us/research/blog/zero-deepspeed-
 
 ### 来自谷歌研究的新消息！领域:http://realm.page.link/paper 我们训练了一个 LM，它很少出现在…
 
-线程应用程序](https://threader.app/thread/1227378652318330885) 
+线程应用程序](https://threader.app/thread/1227378652318330885)
 
 附注:他们计划开源它:
 
@@ -150,17 +151,17 @@ Hady Elsahar 在这篇直观的文章中讨论了畴变问题及其对模型性�
 
 ### 要不要批注？预测域转移下的性能下降。Hady Elsahar 和 Matthias 的#EMNLP2019 论文…
 
-medium.com](https://medium.com/@hadyelsahar/predicting-when-ml-models-fail-in-production-a8a021592f8a) 
+medium.com](https://medium.com/@hadyelsahar/predicting-when-ml-models-fail-in-production-a8a021592f8a)
 
 # 卡格尔，科拉布和伯恩斯先生
 
 现在在 Kaggle 上，你可以每周使用 30 个小时的 TPUs，一次最多使用 3 个小时。
 
- [## 张量处理单元(TPUs)文档
+[## 张量处理单元(TPUs)文档
 
 ### Kaggle 是世界上最大的数据科学社区，拥有强大的工具和资源来帮助您实现您的数据…
 
-www.kaggle.com](https://www.kaggle.com/docs/tpu?utm_medium=social&utm_source=twitter&utm_campaign=tpu-announcement-1) 
+www.kaggle.com](https://www.kaggle.com/docs/tpu?utm_medium=social&utm_source=twitter&utm_campaign=tpu-announcement-1)
 
 **科拉布:**
 
@@ -168,9 +169,9 @@ www.kaggle.com](https://www.kaggle.com/docs/tpu?utm_medium=social&utm_source=twi
 
 [](https://9to5google.com/2020/02/08/google-introduces-colab-pro/) [## 谷歌推出 Colab Pro w/更快的 GPU，更多内存-9 比 5
 
-### Google Colab 是数据科学家和人工智能研究人员在线共享工作的有用工具。该公司本周悄悄…
+### Google Colab 是数据科学家和 AI 研究人员在线共享工作的有用工具。该公司本周悄悄…
 
-9to5google.com](https://9to5google.com/2020/02/08/google-introduces-colab-pro/) 
+9to5google.com](https://9to5google.com/2020/02/08/google-introduces-colab-pro/)
 
 **谷歌像:**
 
@@ -196,12 +197,12 @@ www.kaggle.com](https://www.kaggle.com/docs/tpu?utm_medium=social&utm_source=twi
 
 ### 1.1 版(2019 年 12 月 2 日)通过 download_winogrande.sh 下载数据集。/data/ ├──火车 _[xs，s，m，l，xl]。jsonl #培训…
 
-github.com](https://github.com/allenai/winogrande) 
+github.com](https://github.com/allenai/winogrande)
 
 > 每周日，我们都会对来自世界各地的研究人员的 NLP 新闻和代码进行每周综述。
-> 
+>
 > 如果您喜欢这篇文章，请帮助我们，并与朋友或社交媒体分享！
-> 
+>
 > *完整报道，关注我们的推特:*[*@ Quantum _ Stat*](https://twitter.com/Quantum_Stat)
 
 ![](img/1dfe94e2d92c5185e234e6bf5291ceb3.png)

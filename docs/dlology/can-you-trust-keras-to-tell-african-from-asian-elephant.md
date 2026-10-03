@@ -1,8 +1,9 @@
+
 # 你能相信一个 Keras 模型能区分非洲象和亚洲象吗？
 
 > 原文：<https://www.dlology.com/blog/can-you-trust-keras-to-tell-african-from-asian-elephant/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/)四年零九个月前
+发帖人：[程维](/blog/author/Chengwei/)四年零九个月前
 
 ([评论](/blog/can-you-trust-keras-to-tell-african-from-asian-elephant/#disqus_thread))
 
@@ -10,11 +11,9 @@
 
 我不会撒谎，但我不久前刚刚学会区分非洲象和亚洲象。
 
- ***-电子慈善*
+*电子慈善*
 
-******
-
- *另一方面，最先进的 ImageNet 分类模型可以以 82.7%的准确率检测 1000 类对象，当然包括这两种类型的大象。ImageNet 模型经过超过 1400 万张图像的训练，可以找出对象之间的差异。
+另一方面，最先进的 ImageNet 分类模型可以以 82.7%的准确率检测 1000 类对象，当然包括这两种类型的大象。ImageNet 模型经过超过 1400 万张图像的训练，可以找出对象之间的差异。
 
 ![imagenet](img/f3215b6c037f6c5d9699cc18998cdb61.png)
 
@@ -106,11 +105,11 @@ pip install lime
 
 我的这个实验的完整源代码可以在我的 GitHub 库中找到[。](https://github.com/Tony607/Can_You_Trust_Keras_Model)
 
-*   标签:
-*   [深度学习](/blog/tag/deep-learning/)，
-*   [keras](/blog/tag/keras/)
+* 标签：
+* [深度学习](/blog/tag/deep-learning/)，
+* [keras](/blog/tag/keras/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/can-you-trust-keras-to-tell-african-from-asian-elephant/&text=Can%20you%20trust%20a%20Keras%20model%20to%20distinguish%20African%20elephant%20from%20Asian%20elephant%3F) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/can-you-trust-keras-to-tell-african-from-asian-elephant/)
 
-*   [←YOLO 对象定位如何与 Keras 协同工作的简明指南(第 1 部分)](/blog/gentle-guide-on-how-yolo-object-localization-works-with-keras/)
-*   [如何免费快速运行视频中的对象检测和分割→](/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/)***
+* [←YOLO 对象定位如何与 Keras 协同工作的简明指南(第 1 部分)](/blog/gentle-guide-on-how-yolo-object-localization-works-with-keras/)
+* [如何免费快速运行视频中的对象检测和分割→](/blog/how-to-run-object-detection-and-segmentation-on-video-fast-for-free/)

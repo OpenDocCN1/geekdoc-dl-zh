@@ -1,3 +1,4 @@
+
 # 十个省时的 R Hacks
 
 > 原文：<https://pub.towardsai.net/ten-time-saving-r-hacks-d5aa7866c456?source=collection_archive---------0----------------------->
@@ -10,27 +11,25 @@
 
 照片由 [ThisisEngineering RAEng](https://unsplash.com/@thisisengineering?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 在 [Unsplash](https://unsplash.com/s/photos/fast-coding?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 上拍摄
 
-我做的编码越多，对低效率就越敏感。对我来说，涅槃就是你可以超快地编码，而不需要在你最喜欢的代码编辑器之外做任何事情。
-
-因此，当我不能使用精简、高效的代码做我想做的事情时，或者当我必须进入我的文件系统或另一个程序来配置某些东西，或者任何我认为占用了不必要的时间和精力的事情时，我会感到非常沮丧。
+我做的编码越多，对低效率就越敏感。对我来说，涅槃就是你可以超快地编码，而不需要在你最喜欢的代码编辑器之外做任何事情。因此，当我不能使用精简、高效的代码做我想做的事情时，或者当我必须进入我的文件系统或另一个程序来配置某些东西，或者任何我认为占用了不必要的时间和精力的事情时，我会感到非常沮丧。
 
 以下是我经常使用的十个方法，以尽量减少干扰，保持我的生产进度。当我把这些告诉一些人时，我经常会得到一些类似*‘为什么我不知道这件事？’*。所以我希望至少其中一些对你来说是新的和有用的。
 
 # 1.直接从源文件下载和读取文件
 
-这个技巧将帮助您最大限度地减少管理本地数据文件的时间，并使您的整个项目更容易被其他人复制。如果你有一个数据文件在网上的某个地方，比如在 Google Drive 或其他 URL 中，`readr`包允许你使用`read_csv()`或`read_rds()`之类的函数直接从 URL 读取到一个数据帧中。例如:
+这个技巧将帮助您最大限度地减少管理本地数据文件的时间，并使您的整个项目更容易被其他人复制。如果你有一个数据文件在网上的某个地方，比如在 Google Drive 或其他 URL 中，`readr`包允许你使用`read_csv()`或`read_rds()`之类的函数直接从 URL 读取到一个数据帧中。例如：
 
 ```
 my_df <- readr::read_csv(url("https://www.website.com/data.csv"))
 ```
 
-如果数据在 Github 回购中，你可以通过在 URL 中添加`?raw=true`来下载原始文件，所以下面是你如何从我的 Github 回购中获得一些关于快速约会的数据:
+如果数据在 Github 回购中，你可以通过在 URL 中添加`?raw=true`来下载原始文件，所以下面是你如何从我的 Github 回购中获得一些关于快速约会的数据：
 
 ```
 speed_dating_data <- readr::read_rds("https://github.com/keithmcnulty/speed_dating/blob/master/speed_data_data.RDS?raw=true")
 ```
 
-如果你有一个奇怪的文件类型，`readr`不能处理，你可以简单地使用 base R 的`download.file()`函数把它放到你的会话中，然后你可以使用任何合适的包来读取它。你不需要这个 url 函数，所以用它来下载我的速配数据:
+如果你有一个奇怪的文件类型，`readr`不能处理，你可以简单地使用 base R 的`download.file()`函数把它放到你的会话中，然后你可以使用任何合适的包来读取它。你不需要这个 url 函数，所以用它来下载我的速配数据：
 
 ```
 download.file("https://github.com/keithmcnulty/speed_dating/blob/master/speed_data_data.RDS?raw=true", destfile = "speed_dating_data.RDS") speed_dating_data <- readRDS("speed_dating_data.RDS")
@@ -44,13 +43,13 @@ download.file("https://github.com/keithmcnulty/speed_dating/blob/master/speed_da
 
 如果你频繁地输入数据库或其他服务的密码，那么你就是在浪费时间，如果它们暴露在你的代码中，那就是不好的做法。r 有一个名为`.Renviron`的隐藏文件，你可以将凭证存储到你的全局环境中，这样你就不必不停地输入或暴露它们。
 
-使用`.Renviron`的最好方式是使用`usethis`包的`edit_r_environ()`功能。这将立即在您的会话中打开您的`.Renviron`文件，以便您可以添加环境变量。例如，假设您有一个经常使用的数据库密码。在`.Renviron`中会在新的一行中输入这个:
+使用`.Renviron`的最好方式是使用`usethis`包的`edit_r_environ()`功能。这将立即在您的会话中打开您的`.Renviron`文件，以便您可以添加环境变量。例如，假设您有一个经常使用的数据库密码。在`.Renviron`中会在新的一行中输入这个：
 
 ```
 MY_DB_PWD="[your password]"
 ```
 
-然后，在您的代码中，您只需输入以下内容来代替您的密码:
+然后，在您的代码中，您只需输入以下内容来代替您的密码：
 
 ```
 Sys.getenv("MY_DB_PWD")

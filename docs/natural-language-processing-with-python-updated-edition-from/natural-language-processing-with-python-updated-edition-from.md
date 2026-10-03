@@ -1,8 +1,5 @@
+
 # Python 自然语言处理 更新版：从基础到高级项目：掌握文本分析、机器学习模型与聊天机器人开发（精通人工智能革命）
-
-
-
-
 
 ## 我们是谁
 
@@ -12,17 +9,17 @@
 
 我们的软件开发方法以协作和创造力为中心。我们与客户密切合作，了解他们的需求，并创建根据其特定要求量身定制的解决方案。我们相信软件应该是直观的、易于使用的且具有视觉吸引力，我们努力创建满足这些标准的应用程序。
 
-本书旨在提供一种实用且动手实践的方法，帮助您开始**掌握AI的创造力**。无论您是没有编程经验的初学者，还是希望扩展技能的有经验的程序员，本书都旨在帮助您发展技能，并在**使用Python构建生成式深度学习的坚实基础**方面打下基础。
+本书旨在提供一种实用且动手实践的方法，帮助您开始掌握AI的创造力。无论您是没有编程经验的初学者，还是希望扩展技能的有经验的程序员，本书都旨在帮助您发展技能，并在使用Python构建生成式深度学习的坚实基础方面打下基础。
 
-## 我们的理念：
+## 我们的理念
 
 在 Cuantum 的核心，我们相信创建软件的最佳方式是通过协作和创造力。我们重视客户的输入，并与他们密切合作，创建满足其需求的解决方案。我们还相信软件应该是直观的、易于使用的且具有视觉吸引力，我们努力创建满足这些标准的应用程序。
 
 我们还相信，编程是一项可以随时间学习和发展的技能。我们鼓励我们的开发者探索新技术和新方法，并为他们提供所需的工具和资源，以保持在行业前沿。我们还认为编程应该是有趣且有回报的，我们努力创造一个促进创造力和创新的工作环境。
 
-## 我们的专业领域：
+## 我们的专业领域
 
-在我们的软件公司，我们专注于构建能够提供创造性体验并解决现实世界问题的 Web 应用程序。我们的开发者在广泛的编程语言和框架方面拥有专业知识，包括 Python、AI、ChatGPT、Django、React、Three.js 和 Vue.js 等。我们不断探索新技术和新方法，以保持在行业前沿，并且我们为自己能够创建满足客户需求的解决方案而感到自豪。
+在我们的软件公司，我们专注于构建能够提供创造性体验并解决现实世界问题的 Web 应用程序。我们的开发者在广泛的编程语言和框架方面拥有专业知识，包括`Python`、`AI`、`ChatGPT`、`Django`、`React`、`Three.js`和`Vue.js`等。我们不断探索新技术和新方法，以保持在行业前沿，并且我们为自己能够创建满足客户需求的解决方案而感到自豪。
 
 我们在数据分析和可视化、机器学习以及人工智能方面也拥有丰富的经验。我们相信这些技术有潜力改变我们的生活和工作方式，并且我们很高兴能够站在这场革命的前沿。
 
@@ -34,13 +31,11 @@
 
 ![](img/b7ede25fe7669dcb6a6a6d65dcb755c7_6_0.png)
 
-www.cuantum.tech/books/natural-language-processing-with-python-updated-edition/code
+`www.cuantum.tech/books/natural-language-processing-with-python-updated-edition/code`
 
 ## 高级客户支持
 
-在 Cuantum Technologies，我们致力于为我们的客户和读者提供最高质量的服务。如果您需要向我们发送消息或需要与本书相关的支持，请发送电子邮件至 **books@cuantum.tech**。我们的客户成功团队成员将在一个工作日内回复您。
-
-
+在 Cuantum Technologies，我们致力于为我们的客户和读者提供最高质量的服务。如果您需要向我们发送消息或需要与本书相关的支持，请发送电子邮件至`books@cuantum.tech`。我们的客户成功团队成员将在一个工作日内回复您。
 
 # 了解更多关于我们
 
@@ -70,11 +65,12 @@ print(tokens)
 ```
 
 最后，打印出标记列表。输出将是：
+
 `['Natural', 'Language', 'Processing', '(', 'NLP', ')', 'enables', 'machines', 'to', 'understand', 'human', 'language', '.']`
 
-`translate`库是一个简单易用的Python文本翻译库。它使用Google翻译API将文本从一种语言翻译成另一种语言。
+`translate`库是一个简单易用的`Python`文本翻译库。它使用`Google`翻译`API`将文本从一种语言翻译成另一种语言。
 
-要使用`translate`库，你首先需要安装它。你可以使用pip来完成：
+要使用`translate`库，你首先需要安装它。你可以使用`pip`来完成：
 
 ```
 pip install translate
@@ -93,7 +89,7 @@ translation = translator.translate("How are you?")
 print(translation)  # Output: ¿Cómo estás?
 ```
 
-在这个例子中，我们首先从`translate`库导入`Translator`类。然后我们创建一个`Translator`对象，并指定目标语言为西班牙语（`es`）。接着我们使用`translate`方法将短语"How are you?"翻译成西班牙语。最后，我们打印出翻译后的短语。
+在这个例子中，我们首先从`translate`库导入`Translator`类。然后我们创建一个`Translator`对象，并指定目标语言为西班牙语（`es`）。接着我们使用`translate`方法将短语`"How are you?"`翻译成西班牙语。最后，我们打印出翻译后的短语。
 
 `translate`库支持多种语言。你可以在库的文档中找到支持的语言列表。
 
@@ -304,6 +300,8 @@ python -m spacy download en_core_web_sm
 
 ## 验证安装
 
+
+
 ```python
 import nltk
 from nltk.tokenize import word_tokenize
@@ -475,10 +473,14 @@ parser = PlaintextParser.from_string(text, Tokenizer("english"))
 summarizer = LsaSummarizer()
 ```
 
+```python
 summary = summarizer(parser.document, 2)
+
 for sentence in summary:
     print(sentence)
+```
 
+```python
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 
@@ -487,7 +489,6 @@ labels = [1, 0, 1, 0]
 
 vectorizer = CountVectorizer()
 X = vectorizer.fit_transform(texts)
-
 classifier = MultinomialNB()
 classifier.fit(X, labels)
 
@@ -495,7 +496,9 @@ new_text = ["This experience was fantastic"]
 X_new = vectorizer.transform(new_text)
 prediction = classifier.predict(X_new)
 print(prediction)
+```
 
+```python
 # 示例文本
 text = "Natural Language Processing (NLP) enables computers to understand human language."
 
@@ -517,7 +520,9 @@ print("\n单词数量:", len(words))
 # 显示单词
 print("\n文本中的单词:")
 print(words)
+```
 
+```python
 # 示例文本
 text = "Natural Language Processing (NLP) enables computers to understand human language."
 
@@ -539,7 +544,9 @@ print("\n单词数量:", len(words))
 # 显示单词
 print("\n文本中的单词:")
 print(words)
+```
 
+```python
 Natural Language Processing (NLP) enables computers to understand human language.
 
 Length of the text: 77
@@ -549,8 +556,11 @@ Unique characters: {'r', ' ', 'm', 'P', 'N', 'a', 'o', 'u', 'L', 't', 'h', 'c', 
 Number of words: 10
 
 Words in the text:
+
 ['Natural', 'Language', 'Processing', '(NLP)', 'enables', 'computers', 'to', 'understand', 'human', 'language.']
+```
 
+```python
 import string
 
 # 示例文本
@@ -570,7 +580,9 @@ print(text)
 tokens = text.split()
 print("\n分词结果:")
 print(tokens)
+```
 
+```python
 import string
 
 # 示例文本
@@ -590,16 +602,21 @@ print(text)
 tokens = text.split()
 print("\n分词结果:")
 print(tokens)
+```
 
 **小写文本:**
+
 natural language processing (nlp) enables computers to understand human language.
 
 **无标点文本:**
+
 natural language processing nlp enables computers to understand human language
 
 **分词结果:**
+
 ['natural', 'language', 'processing', 'nlp', 'enables', 'computers', 'to', 'understand', 'human', 'language']
 
+```python
 import nltk
 from nltk.corpus import stopwords
 nltk.download('stopwords')
@@ -616,14 +633,43 @@ filtered_tokens = [word for word in tokens if word.lower() not in stop_words]
 
 print("原始分词结果:")
 print(tokens)
-
 print("\n过滤后的分词结果:")
 print(filtered_tokens)
+```
 
+```python
 ['Natural', 'Language', 'Processing', 'enables', 'computers', 'to', 'understand', 'human', 'language.']
-
 ['Natural', 'Language', 'Processing', 'enables', 'computers', 'understand', 'human', 'language.']
+```
 
+```python
+from nltk.stem import PorterStemmer
+
+# 示例文本
+text = "Natural Language Processing enables computers to understand human language."
+
+# 对文本进行分词
+tokens = text.split()
+
+# 初始化词干提取器
+stemmer = PorterStemmer()
+
+# 提取词干
+stemmed_tokens = [stemmer.stem(word) for word in tokens]
+
+print("原始分词结果:")
+print(tokens)
+```
+
+
+
+# 自然语言处理中的分词与文本预处理
+
+## 使用 NLTK 进行词干提取
+
+以下代码演示了如何使用 `PorterStemmer` 对文本进行词干提取：
+
+```python
 from nltk.stem import PorterStemmer
 
 # 示例文本
@@ -643,43 +689,25 @@ print(tokens)
 
 print("\n词干提取结果:")
 print(stemmed_tokens)
+```
 
-from nltk.stem import PorterStemmer
+输出结果：
 
-# 示例文本
-text = "Natural Language Processing enables computers to understand human language."
-
-# 对文本进行分词
-tokens = text.split()
-
-# 初始化词干提取器
-stemmer = PorterStemmer()
-
-# 提取词干
-stemmed_tokens = [stemmer.stem(word) for word in tokens]
-
-print("原始分词结果:")
-print(tokens)
-
-print("\n词干提取结果:")
-print(stemmed_tokens)
-
-# 提取词干
-stemmed_tokens = [stemmer.stem(word) for word in tokens]
-
-print("原始分词结果:")
-print(tokens)
-
-print("\n词干提取结果:")
-print(stemmed_tokens)
-
+```
 ['Natural', 'Language', 'Processing', 'enables', 'computers', 'to', 'understand', 'human', 'language.']
 
 Stemmed Tokens:
 ['natur', 'languag', 'process', 'enabl', 'comput', 'to', 'understand', 'human', 'languag.']
+```
 
+## 使用 NLTK 进行词形还原
+
+以下代码演示了如何使用 `WordNetLemmatizer` 对文本进行词形还原：
+
+```python
 from nltk.stem import WordNetLemmatizer
 import nltk
+
 nltk.download('wordnet')
 nltk.download('omw-1.4')
 
@@ -700,46 +728,25 @@ print(tokens)
 
 print("\n词形还原结果:")
 print(lemmatized_tokens)
+```
 
-from nltk.stem import WordNetLemmatizer
-import nltk
-nltk.download('wordnet')
-nltk.download('omw-1.4')
+输出结果：
 
-# 示例文本
-text = "Natural Language Processing enables computers to understand human language."
-
-# 对文本进行分词
-tokens = text.split()
-
-# 初始化词形还原器
-lemmatizer = WordNetLemmatizer()
-
-# 进行词形还原
-lemmatized_tokens = [lemmatizer.lemmatize(word) for word in tokens]
-
-print("原始分词结果:")
-print(tokens)
-
-print("\n词形还原结果:")
-print(lemmatized_tokens)
-
-# 进行词形还原
-lemmatized_tokens = [lemmatizer.lemmatize(word) for word in tokens]
-
-print("原始分词结果:")
-print(tokens)
-
-print("\n词形还原结果:")
-print(lemmatized_tokens)
-
+```
 ['Natural', 'Language', 'Processing', 'enables', 'computers', 'to', 'understand', 'human', 'language.']
 
 ['Natural', 'Language', 'Processing', 'enables', 'computer', 'to', 'understand', 'human', 'language.']
+```
 
+## 完整的文本预处理流程
+
+以下代码演示了结合小写转换、标点移除、停用词过滤、词干提取和词形还原的完整预处理流程：
+
+```python
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer, WordNetLemmatizer
 import nltk
+
 nltk.download('stopwords')
 nltk.download('wordnet')
 
@@ -775,12 +782,9 @@ print(filtered_tokens)
 
 print("\n处理后的分词结果（已进行词干提取和词形还原）:")
 print(processed_tokens)
+```
 
-from nltk.corpus import stopwords
-from nltk.stem import PorterStemmer, WordNetLemmatizer
-import nltk
-nltk.download('stopwords')
-nltk.download('wordnet')
+## 文本预处理详解
 
 自然语言处理（NLP）是计算机科学、人工智能和语言学的一个领域，关注计算机与人类（自然）语言之间的交互。它涉及编程计算机以处理和分析大量的自然语言数据。
 
@@ -815,7 +819,7 @@ tokens = text.split()
 
 文本使用 `split()` 方法被拆分为单个单词（标记）。
 
-最后，我们移除常见的停用词（如 'the'、'is'、'and'），这些词不携带显著意义。
+最后，我们移除常见的停用词（如 `'the'`、`'is'`、`'and'`），这些词不携带显著意义。
 
 ```python
 # Remove stop words
@@ -847,6 +851,8 @@ print("\nProcessed Tokens (Stemmed and Lemmatized):")
 print(processed_tokens)
 ```
 
+输出结果：
+
 ```
 Original Text:
 natural language processing enables computers to understand human language
@@ -857,6 +863,10 @@ Filtered Tokens (Stop Words Removed):
 Processed Tokens (Stemmed and Lemmatized):
 ['natur', 'languag', 'process', 'enabl', 'comput', 'understand', 'human', 'languag']
 ```
+
+## 使用正则表达式进行文本处理
+
+### 基本搜索
 
 ```python
 import re
@@ -877,6 +887,8 @@ else:
     print("No match found.")
 ```
 
+### 提取电子邮件地址
+
 ```python
 import re
 
@@ -894,16 +906,20 @@ print("Extracted Email Addresses:")
 print(emails)
 ```
 
+输出结果：
+
 ```
 Extracted Email Addresses:
 ['support@example.com', 'sales@example.com']
 ```
 
+## Python 正则表达式详解
+
 Python 正则表达式（Regular Expression，简称 regex 或 re）是一种强大的文本处理工具，用于匹配、搜索、替换和提取字符串中的特定模式。在 Python 中，正则表达式通过 `re` 模块实现。
 
 ### 1. 基本语法
 
-- **普通字符**：直接匹配自身，如 `abc` 匹配字符串 "abc"。
+- **普通字符**：直接匹配自身，如 `abc` 匹配字符串 `"abc"`。
 - **元字符**：具有特殊含义的字符，如 `.`、`*`、`+`、`?`、`^`、`$`、`[]`、`()`、`|`、`\` 等。
 - **转义字符**：使用 `\` 转义元字符，使其匹配字面值，如 `\.` 匹配点号。
 
@@ -951,6 +967,8 @@ Extracted Phone Numbers:
 - 复杂的模式可能影响性能，建议在必要时使用。
 - 正则表达式适用于文本验证、数据提取和清洗等场景。
 
+### 6. 示例：文本替换
+
 ```python
 import re
 
@@ -968,10 +986,14 @@ print("Modified Text:")
 print(new_text)
 ```
 
+输出结果：
+
 ```
 Modified Text:
 The quick brown cat jumps over the lazy dog. The cat is clever.
 ```
+
+### 7. 示例：提取日期
 
 ```python
 import re
@@ -990,10 +1012,14 @@ print("Extracted Dates:")
 print(dates)
 ```
 
+输出结果：
+
 ```
 Extracted Dates:
 ['2022-08-15', '15/08/2022']
 ```
+
+### 8. 示例：提取话题标签
 
 ```python
 import re
@@ -1012,14 +1038,14 @@ print("Extracted Hashtags:")
 print(hashtags)
 ```
 
+输出结果：
+
 ```
 Extracted Hashtags:
 ['#excited', '#newrelease', '#tech']
 ```
 
-## 自然语言处理中的分词与文本预处理
 
-### 使用NLTK进行词分词
 
 ```python
 import nltk
@@ -1037,6 +1063,7 @@ print(tokens)
 ```
 
 输出：
+
 ```
 Word Tokens:
 ['Natural', 'Language', 'Processing', 'enables', 'computers', 'to', 'understand', 'human', 'language', '.']
@@ -1062,6 +1089,7 @@ print(tokens)
 ```
 
 输出：
+
 ```
 Word Tokens:
 ['Natural', 'Language', 'Processing', 'enables', 'computers', 'to', 'understand', 'human', 'language', '.']
@@ -1085,6 +1113,7 @@ print(sentences)
 ```
 
 输出：
+
 ```
 Sentences:
 ['Natural Language Processing enables computers to understand human language.', 'It is a fascinating field.']
@@ -1110,6 +1139,7 @@ print(sentences)
 ```
 
 输出：
+
 ```
 Sentences:
 ['Natural Language Processing enables computers to understand human language.', 'It is a fascinating field.']
@@ -1129,6 +1159,7 @@ print(characters)
 ```
 
 输出：
+
 ```
 Characters:
 ['N', 'a', 't', 'u', 'r', 'a', 'l', ' ', 'L', 'a', 'n', 'g', 'u', 'a', 'g', 'e', ' ', 'P', 'r', 'o', 'c', 'e', 's', 's', 'i', 'n', 'g']
@@ -1175,6 +1206,7 @@ print(char_tokens)
 ```
 
 输出：
+
 ```
 Word Tokens:
 ['Natural', 'Language', 'Processing', 'enables', 'computers', 'to', 'understand', 'human', 'language', '.', 'It', 'is', 'a', 'fascinating', 'field', '.']
@@ -1217,6 +1249,7 @@ print(filtered_tokens)
 ```
 
 输出：
+
 ```
 Original Tokens:
 ['NLP', 'enables', 'computers', 'to', 'understand', 'human', 'language,', 'which', 'is', 'a', 'crucial', 'aspect', 'of', 'artificial', 'intelligence.']
@@ -1250,6 +1283,7 @@ print(stemmed_tokens)
 ```
 
 输出：
+
 ```
 Original Tokens:
 ['Stemming', 'helps', 'in', 'reducing', 'words', 'to', 'their', 'root', 'form,', 'which', 'can', 'be', 'beneficial', 'for', 'text', 'processing.']
@@ -1284,6 +1318,7 @@ print(lemmatized_tokens)
 ```
 
 输出：
+
 ```
 Original Tokens:
 ['Lemmatization', 'is', 'the', 'process', 'of', 'reducing', 'words', 'to', 'their', 'base', 'or', 'root', 'form.']
@@ -1292,6 +1327,7 @@ Lemmatized Tokens:
 ['Lemmatization', 'is', 'the', 'process', 'of', 'reducing', 'word', 'to', 'their', 'base', 'or', 'root', 'form.']
 ```
 
+```python
 import re
 
 # 示例文本
@@ -1305,12 +1341,14 @@ dates = re.findall(pattern, text)
 
 print("提取的日期：")
 print(dates)
+```
 
 ```
 提取的日期：
 ['2021-01-15', '2021-12-31']
 ```
 
+```python
 import nltk
 nltk.download('punkt')
 from nltk.tokenize import word_tokenize
@@ -1323,12 +1361,14 @@ tokens = word_tokenize(text)
 
 print("词元：")
 print(tokens)
+```
 
 ```
 词元：
 ['Tokenization', 'is', 'the', 'first', 'step', 'in', 'text', 'preprocessing', '.']
 ```
 
+```python
 import nltk
 nltk.download('punkt')
 from nltk.tokenize import sent_tokenize
@@ -1341,12 +1381,14 @@ sentences = sent_tokenize(text)
 
 print("句子：")
 print(sentences)
+```
 
 ```
 句子：
 ['Tokenization is essential.', 'It breaks down text into smaller units.']
 ```
 
+```python
 def character_tokenization(text):
     # 执行字符分词
     characters = list(text)
@@ -1360,20 +1402,32 @@ characters = character_tokenization(text)
 
 print("字符词元：")
 print(characters)
+```
 
 ```
 字符词元：
 ['C', 'h', 'a', 'r', 'a', 'c', 't', 'e', 'r', ' ', 't', 'o', 'k', 'e', 'n', 'i', 'z', 'a', 't', 'i', 'o', 'n', ' ', 'i', 's', ' ', 'u', 's', 'e', 'f', 'u', 'l', ' ', 'f', 'o', 'r', ' ', 'c', 'e', 'r', 't', 'a', 'i', 'n', ' ', 't', 'a', 's', 'k', 's', '.']
 ```
 
+
+
+# 自然语言处理与词袋模型
+
+## 文档与词汇表
+
 文档 1："自然语言处理很有趣"
+
 文档 2："语言模型在NLP中很重要"
 
-词汇表：["natural", "language", "processing", "is", "fun", "models", "are", "important", "in", "nlp"]
+词汇表：`["natural", "language", "processing", "is", "fun", "models", "are", "important", "in", "nlp"]`
 
-文档 1 向量：[1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
-文档 2 向量：[0, 1, 0, 0, 0, 1, 1, 1, 1, 1]
+文档 1 向量：`[1, 1, 1, 1, 1, 0, 0, 0, 0, 0]`
 
+文档 2 向量：`[0, 1, 0, 0, 0, 1, 1, 1, 1, 1]`
+
+## 使用 `CountVectorizer` 构建词袋模型
+
+```python
 from sklearn.feature_extraction.text import CountVectorizer
 
 # 示例文本语料库
@@ -1396,35 +1450,11 @@ vocab = vectorizer.get_feature_names_out()
 
 print("词汇表：")
 print(vocab)
-
 print("\n词袋数组：")
 print(bow_array)
+```
 
-from sklearn.feature_extraction.text import CountVectorizer
-
-# 示例文本语料库
-documents = [
-    "Natural language processing is fun",
-    "Language models are important in NLP"
-]
-
-# 初始化 CountVectorizer
-vectorizer = CountVectorizer()
-
-# 在文本数据上拟合向量化器
-X = vectorizer.fit_transform(documents)
-
-# 将结果转换为数组
-bow_array = X.toarray()
-
-# 获取特征名称（词汇表）
-vocab = vectorizer.get_feature_names_out()
-
-print("词汇表：")
-print(vocab)
-
-print("\n词袋数组：")
-print(bow_array)
+输出结果：
 
 ```
 词汇表：
@@ -1435,6 +1465,9 @@ print(bow_array)
  [1 0 1 1 0 1 1 0 1 0]]
 ```
 
+## 使用 `CountVectorizer` 和朴素贝叶斯进行分类
+
+```python
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.model_selection import train_test_split
@@ -1448,6 +1481,7 @@ documents = [
     "Machine learning and NLP are closely related",
     "Deep learning is a subset of machine learning"
 ]
+
 labels = [1, 1, 0, 1, 0]  # 1 表示与NLP相关，0 表示与AI相关
 
 # 初始化 CountVectorizer
@@ -1472,20 +1506,21 @@ y_pred = classifier.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 
 print("准确率：", accuracy)
+```
 
+### 分类流程详解
+
+首先，我们需要导入必要的库。我们将使用`sklearn`库中的`CountVectorizer`来将文本转换为特征向量，使用`MultinomialNB`作为分类器，并使用`train_test_split`来划分训练集和测试集。
+
+```python
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score
-
-首先，我们需要导入必要的库。我们将使用 `sklearn` 库中的 `CountVectorizer` 来将文本转换为特征向量，使用 `MultinomialNB` 作为分类器，并使用 `train_test_split` 来划分训练集和测试集。
-
-from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.model_selection import train_test_split
+```
 
 接下来，我们定义一些示例文档和对应的标签。在这个例子中，我们有5个文档，其中3个与自然语言处理（NLP）相关，2个与人工智能（AI）相关。
 
+```python
 documents = [
     "Natural language processing is fun",
     "Language models are important in NLP",
@@ -1493,37 +1528,52 @@ documents = [
     "Machine learning and NLP are closely related",
     "Deep learning is a subset of machine learning"
 ]
+
 labels = [1, 1, 0, 1, 0]  # 1 表示与NLP相关，0 表示与AI相关
+```
 
-现在，我们创建一个 `CountVectorizer` 对象，它将帮助我们将文本数据转换为数值特征。
+现在，我们创建一个`CountVectorizer`对象，它将帮助我们将文本数据转换为数值特征。
 
+```python
 vectorizer = CountVectorizer()
+```
 
-使用 `fit_transform` 方法，我们将文档转换为特征矩阵 `X`。
+使用`fit_transform`方法，我们将文档转换为特征矩阵`X`。
 
+```python
 X = vectorizer.fit_transform(documents)
+```
 
 为了评估模型的性能，我们将数据集划分为训练集和测试集。这里我们使用20%的数据作为测试集。
 
+```python
 X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=42)
+```
 
 最后，我们初始化一个多项式朴素贝叶斯分类器，并使用训练数据来训练它。
 
+```python
 classifier = MultinomialNB()
 classifier.fit(X_train, y_train)
+```
 
-classifier.fit(X_train, y_train)
+然后，我们使用训练好的分类器对测试集进行预测，并计算准确率。
 
+```python
 y_pred = classifier.predict(X_test)
-
 accuracy = accuracy_score(y_test, y_pred)
 print("准确率：", accuracy)
+```
+
+输出结果：
 
 ```
 准确率： 1.0
 ```
 
-准确率： 1.0
+## TF-IDF 模型
+
+### TF-IDF 公式
 
 $$TF(t, d) = \frac{\text{t 在 d 中出现的次数}}{\text{d 中的总词数}}$$
 
@@ -1531,6 +1581,9 @@ $$IDF(t) = \log \left( \frac{\text{文档总数}}{\text{包含 t 的文档数}} 
 
 $$TF - IDF(t, d) = TF(t, d) \times IDF(t)$$
 
+### 使用 `TfidfVectorizer` 构建 TF-IDF 模型
+
+```python
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 # 示例文本语料库
@@ -1556,33 +1609,11 @@ vocab = vectorizer.get_feature_names_out()
 
 print("词汇表：")
 print(vocab)
-
 print("\nTF-IDF 数组：")
 print(tfidf_array)
+```
 
-from sklearn.feature_extraction.text import TfidfVectorizer
-
-documents = [
-    "Natural language processing is fun",
-    "Language models are important in NLP",
-    "I enjoy learning about artificial intelligence",
-    "Machine learning and NLP are closely related",
-    "Deep learning is a subset of machine learning"
-]
-
-vectorizer = TfidfVectorizer()
-
-X = vectorizer.fit_transform(documents)
-
-tfidf_array = X.toarray()
-
-vocab = vectorizer.get_feature_names_out()
-
-print("词汇表：")
-print(vocab)
-
-print("\nTF-IDF 数组：")
-print(tfidf_array)
+输出结果：
 
 ```
 词汇表：
@@ -1608,6 +1639,9 @@ TF-IDF 数组：
  [0.41871033 0.         0.         0.         0.         0.         0.41871033]]
 ```
 
+### 使用 `TfidfVectorizer` 和朴素贝叶斯进行分类（中文文本）
+
+```python
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.model_selection import train_test_split
@@ -1621,6 +1655,7 @@ documents = [
     "机器学习和NLP密切相关",
     "深度学习是机器学习的一个子集"
 ]
+
 labels = [1, 1, 0, 1, 0]  # 1 表示与NLP相关，0 表示与AI相关
 
 # 初始化 TfidfVectorizer
@@ -1645,12 +1680,21 @@ y_pred = classifier.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 
 print("准确率:", accuracy)
+```
 
+输出结果：
+
+```
 准确率: 1.0
+```
 
+## 使用 `Word2Vec` 进行词嵌入
+
+```python
 from gensim.models import Word2Vec
 from nltk.tokenize import sent_tokenize, word_tokenize
 import nltk
+
 nltk.download('punkt')
 
 # 示例文本语料库
@@ -1667,62 +1711,73 @@ model = Word2Vec(sentences=tokenized_sentences, vector_size=100, window=5, sg=1,
 
 # 获取单词 "language" 的向量表示
 vector = model.wv['language']
+
 print("'language' 的向量表示:")
 print(vector)
 
 # 查找与 "language" 最相似的单词
 similar_words = model.wv.most_similar('language')
+
 print("\n与 'language' 最相似的单词:")
 print(similar_words)
+```
+
+
+
+# 使用 Word2Vec、GloVe 和 BERT 进行文本向量化
+
+## 1. 使用 Word2Vec 进行词向量训练
 
 首先，我们需要导入必要的库。这里我们使用 `nltk` 进行分词，使用 `gensim` 库中的 `Word2Vec` 模型。
 
-```
+```python
 from nltk.tokenize import sent_tokenize, word_tokenize
 from gensim.models import Word2Vec
 ```
 
-接下来，我们定义一个示例文本。这个文本将用于训练我们的 Word2Vec 模型。
+接下来，我们定义一个示例文本。这个文本将用于训练我们的 `Word2Vec` 模型。
 
-```
+```python
 text = """自然语言处理（NLP）是语言学、计算机科学和人工智能的一个子领域，关注计算机与人类语言之间的交互。它侧重于如何编程计算机来处理和分析大量的自然语言数据。"""
 ```
 
 首先，我们将文本分割成句子。
 
-```
+```python
 sentences = sent_tokenize(text)
 ```
 
 然后，我们将每个句子进一步分割成单词。
 
-```
+```python
 tokenized_sentences = [word_tokenize(sentence) for sentence in sentences]
 ```
 
-现在，我们可以使用这些分词后的句子来训练 Word2Vec 模型。我们设置向量大小为 100，窗口大小为 5，使用 Skip-gram 模型（`sg=1`），并且忽略出现次数少于 1 次的单词。
+现在，我们可以使用这些分词后的句子来训练 `Word2Vec` 模型。我们设置向量大小为 100，窗口大小为 5，使用 Skip-gram 模型（`sg=1`），并且忽略出现次数少于 1 次的单词。
 
-```
+```python
 model = Word2Vec(sentences=tokenized_sentences, vector_size=100, window=5, sg=1, min_count=1)
 ```
 
-训练完成后，我们可以获取特定单词的向量表示。例如，获取单词 'language' 的向量。
+训练完成后，我们可以获取特定单词的向量表示。例如，获取单词 `'language'` 的向量。
 
-```
+```python
 vector = model.wv['language']
 print("'language' 的向量表示:")
 print(vector)
 ```
 
-最后，我们可以查找与 'language' 最相似的单词。
+最后，我们可以查找与 `'language'` 最相似的单词。
 
-```
+```python
 similar_words = model.wv.most_similar('language')
 print("\n与 'language' 最相似的单词:")
 print(similar_words)
 ```
 
-'language' 的向量表示:
+`'language'` 的向量表示:
+
+```
 [ 0.00519886  0.00684365  0.00642186 -0.00834277  0.00250702  0.00881518
  -0.00464766 -0.00220312 -0.00399592  0.00754601 -0.00512845 -0.00214969
  -0.00220474 -0.00052471  0.00524944  0.00562795 -0.0086745  -0.00332443
@@ -1740,9 +1795,17 @@ print(similar_words)
   0.00169671  0.00800286 -0.00384679  0.00711657 -0.00641327 -0.00209838
   0.00186028  0.00569215 -0.00104245  0.0066743   0.00569666  0.00315327
  -0.00563311 -0.0066821   0.00172894 -0.00611016]
+```
 
-与 'language' 最相似的单词:
+与 `'language'` 最相似的单词:
+
+```
 [('learning', 0.16232115030288696), ('NLP', 0.14992471039295197), ('and', 0.14872395992279053), ('subset', 0.14478185772800446), ('important', 0.12664620578289032), ('artificial', 0.12497200816869736), ('enjoy', 0.11941015720367432), ('closely', 0.11867544054985046), ('fun', 0.10615817457437515), ('Natural', 0.0983983725309372)]
+```
+
+## 2. 使用 GloVe 进行词向量嵌入
+
+GloVe 模型通过矩阵分解来学习词向量，其核心公式为：
 
 $\mathbf{w}_i^T \mathbf{w}_j + b_i + b_j = \log(X_{ij})$
 
@@ -1750,9 +1813,9 @@ $\mathbf{w}_i^T \mathbf{w}_j + b_i + b_j = \log(X_{ij})$
 - $(b_i)$ 和 $(b_j)$ 是单词 $(i)$ 和 $(j)$ 的偏置项。
 - $(X_{ij})$ 是单词 $(j)$ 在单词 $(i)$ 的上下文中出现的次数。
 
-3. 例如，像 (vec(King) – vec(Man) + vec(Woman) ≈ vec(Queen)) 这样的向量算术演示了 GloVe 如何编码有意义的关系。
+例如，像 `(vec(King) – vec(Man) + vec(Woman) ≈ vec(Queen))` 这样的向量算术演示了 GloVe 如何编码有意义的关系。
 
-```
+```python
 import gensim.downloader as api
 
 # 加载预训练的 GloVe 嵌入
@@ -1769,12 +1832,16 @@ print("\n与 'language' 最相似的单词:")
 print(similar_words)
 ```
 
-'language' 的向量表示:
+`'language'` 的向量表示:
+
+```
 [-0.32952 -0.20872 -0.48088  0.58546  0.5037   0.087596 -0.49582
   0.18119 -0.90404 -0.80658 -0.021923 -0.31423 -0.31981  0.57045
  -0.44356  0.60659  0.33461  0.45104  0.20435  0.098832 -0.24574
  -0.6313  -0.037305 -0.17521  0.60092 -0.018736  0.61248 -0.044659]
+```
 
+```
 0.034479 -0.19533  1.3448 -0.42816 -0.17953 -0.17196 -0.30071
 0.58502 -0.36894 -0.53252  0.57357  0.14734 -0.05844  0.37152
 0.15227  0.54627 -0.1533  0.061322  0.1979 -0.23074  0.52418
@@ -1786,9 +1853,17 @@ print(similar_words)
 0.017051  0.052409  0.63595 -0.12524 -0.3283 -0.066999  0.19415
 -0.19166 -0.45651  0.010578  0.32749 -0.24258  0.22814 -0.099265
 0.34165 ]
+```
 
-与 'language' 最相似的词：
+与 `'language'` 最相似的词：
+
+```
 [('languages', 0.8382651805877686), ('linguistic', 0.7916512489318848), ('bilingual', 0.7653473010063171), ('translation', 0.7445309162139893), ('vocabulary', 0.7421764135360718), ('English', 0.7281025648117065), ('phonetic', 0.7253741025924683), ('Spanish', 0.7175680994987488), ('literacy', 0.710539698600769), ('fluency', 0.7083136439323425)]
+```
+
+## 3. 使用 BERT 生成上下文相关的嵌入向量
+
+### 3.1 获取文本的 BERT 嵌入向量
 
 ```python
 from transformers import BertTokenizer, BertModel
@@ -1838,6 +1913,8 @@ print(cls_embeddings)
 ```
 tensor([[ 0.1841,  0.2888, -0.4593, ...,  0.3565, -0.2848, -0.1151]])
 ```
+
+### 3.2 使用 BERT 进行文本分类
 
 ```python
 from transformers import BertTokenizer, BertForSequenceClassification, Trainer, TrainingArguments
@@ -1909,6 +1986,14 @@ print("评估结果：")
 print(results)
 ```
 
+
+
+# 自然语言处理示例
+
+## 基于 BERT 的文本分类
+
+以下代码演示了如何使用 `transformers` 库中的 BERT 模型进行文本分类任务。
+
 ```python
 from transformers import BertTokenizer, BertForSequenceClassification, Trainer, TrainingArguments
 from sklearn.model_selection import train_test_split
@@ -1975,6 +2060,10 @@ print(results)
 {'eval_loss': 0.234, 'eval_accuracy': 1.0, 'eval_f1': 1.0, 'eval_runtime': 0.2, 'eval_samples_per_second': 5.0}
 ```
 
+## 词袋模型（Bag of Words）
+
+以下代码演示了如何使用 `CountVectorizer` 构建词袋模型。
+
 ```python
 documents = [
     "Text processing is important for NLP.",
@@ -2019,6 +2108,10 @@ print(bow_array)
  [1 0 0 0 0 0 0 1 0 0 1 0 1 0 1 1 1 1]
  [0 1 1 1 0 0 1 1 1 1 0 0 0 0 0 0 1 0]]
 ```
+
+## TF-IDF 模型
+
+以下代码演示了如何使用 `TfidfVectorizer` 计算 TF-IDF 特征。
 
 ```python
 documents = [
@@ -2068,9 +2161,9 @@ TF-IDF数组：
  [0.42544054 0.42544054 0.         0.         0.32907473 0.         0.42544054]]
 ```
 
-## 自然语言处理示例
+## Word2Vec 模型示例
 
-### Word2Vec 模型示例
+以下代码演示了如何使用 `gensim` 库训练 Word2Vec 模型。
 
 ```python
 from gensim.models import Word2Vec
@@ -2117,7 +2210,9 @@ Vector representation of 'NLP':
   0.00096897 -0.00089062  0.0008063  -0.00095315]
 ```
 
-### GloVe 预训练模型示例
+## GloVe 预训练模型示例
+
+以下代码演示了如何使用预训练的 GloVe 词向量。
 
 ```python
 import gensim.downloader as api
@@ -2136,8 +2231,13 @@ print("\nMost similar words to 'machine':")
 print(similar_words)
 ```
 
+
+
+### 词向量表示示例
+
+`'machine'`的词向量表示为：
+
 ```
-Vector representation of 'machine':
 [-0.23018  0.27781  1.6578  -0.2664   0.59017 -0.09809  0.21556 -1.0702
  -0.51023  0.004074 -0.53847  0.72427 -0.66767  0.17668  0.83044 -0.3345
  -0.45815  0.15345 -0.34493  0.40692  0.60971 -0.026589 -0.52439  0.067242
@@ -2151,8 +2251,11 @@ Vector representation of 'machine':
   0.28371  0.48713 -0.25013 -0.060455  0.17036 -0.50412  0.24818  0.3285
   0.073748  0.39866  0.3705  -0.39499 -0.062568 -0.14089  0.030146  0.028165
  -0.50927  0.26688  0.17416  0.28888]
+```
 
-Most similar words to 'machine':
+与`'machine'`最相似的词：
+
+```
 [('machines', 0.8496959805488586), ('machinery', 0.8417460918426514), ('engine', 0.7669742107391357), ('robot', 0.7560766339302063), ('motor', 0.7522883415222168), ('device', 0.7312614917755127), ('equipment', 0.7073280811309814), ('mechanism', 0.7040226459503174), ('robotic', 0.6898794779777527), ('machine.', 0.684887170791626)]
 ```
 
@@ -2183,6 +2286,8 @@ print("BERT Embeddings for the text:")
 print(cls_embeddings)
 ```
 
+输出结果：
+
 ```
 BERT Embeddings for the text:
 tensor([[ 0.2644,  0.0887, -0.1956,  0.1046, -0.1695,  0.2912, -0.3764,  0.1233,
@@ -2202,7 +2307,7 @@ tensor([[ 0.2644,  0.0887, -0.1956,  0.1046, -0.1695,  0.2912, -0.3764,  0.1233,
 
 ### N-grams 生成示例
 
-首先，我们需要定义一个函数来生成n-grams。这个函数将接受一个标记列表和n的值作为参数，并返回一个n-grams列表。
+首先，我们需要定义一个函数来生成n-grams。这个函数将接受一个标记列表和`n`的值作为参数，并返回一个n-grams列表。
 
 ```python
 from nltk import ngrams
@@ -2265,9 +2370,9 @@ Trigrams:
 
 这些n-grams在自然语言处理中非常有用，例如在文本分类、机器翻译和语音识别等任务中。
 
-## N-gram语言模型
+### N-gram语言模型
 
-N-gram语言模型估计一个词在给定前N-1个词的条件下的概率。这对于预测序列中的下一个词很有用。一个词序列 $(w_1, w_2, ..., w_T)$ 的概率由以下公式给出：
+N-gram语言模型估计一个词在给定前`N-1`个词的条件下的概率。这对于预测序列中的下一个词很有用。一个词序列`(w_1, w_2, ..., w_T)`的概率由以下公式给出：
 
 $$P(w_1, w_2, ..., w_T) = P(w_1)P(w_2|w_1)P(w_3|w_1, w_2)...P(w_T|w_1, ..., w_{T-1})$$
 
@@ -2275,11 +2380,11 @@ $$P(w_1, w_2, ..., w_T) = P(w_1)P(w_2|w_1)P(w_3|w_1, w_2)...P(w_T|w_1, ..., w_{T
 
 $$P(w_1, w_2, ..., w_T) \approx \prod_{i=1}^{T} P(w_i|w_{i-N+1}, ..., w_{i-1})$$
 
-例如，计算条件概率 $P(\text{processing}|\text{language})$：
+例如，计算条件概率`P(processing|language)`：
 
 $$P(\text{processing}|\text{language}) = \frac{\text{Count}(\text{language processing})}{\text{Count}(\text{language})} = \frac{50}{200} = 0.25$$
 
-## 使用NLTK实现N-gram模型
+### 使用NLTK实现N-gram模型
 
 ```python
 import nltk
@@ -2339,7 +2444,7 @@ probability = get_ngram_probability(bigram_probabilities, ('for',), 'NLP')
 print("Bigram Probability (NLP | for):", probability)
 ```
 
-## 训练和使用Bigram模型
+### 训练和使用Bigram模型
 
 ```python
 from collections import defaultdict
@@ -2382,6 +2487,12 @@ print("Bigram Probability (NLP | for):")
 print(get_bigram_probability(bigram_model, 'for', 'NLP'))
 ```
 
+
+
+# 基于 N-gram 与隐马尔可夫模型的文本处理
+
+## 使用 N-gram 训练语言模型
+
 ```python
 from collections import defaultdict
 import nltk
@@ -2421,6 +2532,8 @@ print("Bigram Probability (NLP | for):")
 print(get_bigram_probability(bigram_model, 'for', 'NLP'))
 ```
 
+输出结果：
+
 ```
 Bigram Probability (NLP | for):
 0.5
@@ -2434,16 +2547,22 @@ Bigram Probability (NLP | for):
 - $B = \{b_j(k)\}$: 发射概率矩阵，其中 $b_j(k) = P(o_k|s_j)$。
 - $\pi = \{\pi_i\}$: 初始概率向量，其中 $\pi_i = P(s_i)$。
 
-## 使用hmmlearn实现HMM
+## 使用 hmmlearn 实现 HMM
+
+首先安装 `hmmlearn` 库：
 
 ```bash
 pip install hmmlearn
 ```
 
+导入必要的库：
+
 ```python
 import numpy as np
 from hmmlearn import hmm
 ```
+
+### 定义模型参数并创建 HMM
 
 ```python
 # Define the states and observations
@@ -2485,6 +2604,8 @@ print("Observations:", [observations[i] for i in observation_sequence.flatten()]
 print("Hidden states:", [states[i] for i in hidden_states])
 ```
 
+### 完整示例代码
+
 ```python
 import numpy as np
 from hmmlearn import hmm
@@ -2519,12 +2640,14 @@ print("Observations:", [observations[i] for i in observation_sequence.flatten()]
 print("Hidden states:", [states[i] for i in hidden_states])
 ```
 
+输出结果：
+
 ```
 Observations: ['I', 'run', 'to', 'the', 'store']
 Hidden states: ['Noun', 'Verb', 'Noun', 'Noun', 'Noun']
 ```
 
-## 训练HMM模型
+## 训练 HMM 模型
 
 ```python
 # Sample data: sequences of observations
@@ -2553,10 +2676,12 @@ print("Learned emission probabilities:")
 print(model.emissionprob_)
 ```
 
-此示例代码片段演示了如何使用hmmlearn库在序列数据集上训练一个HMM。
-以下是代码各部分的详细解释：
-# 示例数据：观测序列
+此示例代码片段演示了如何使用 `hmmlearn` 库在序列数据集上训练一个 HMM。
 
+以下是代码各部分的详细解释：
+
+```python
+# 示例数据：观测序列
 training_sequences = [
     [0, 1, 2, 3, 4],  # "I run to the store"
     [4, 2, 0, 1, 3],  # "store to I run the"
@@ -2580,7 +2705,11 @@ print(model.transmat_)
 
 print("学习到的发射概率：")
 print(model.emissionprob_)
+```
 
+训练后的输出结果：
+
+```
 学习到的初始概率：
 [0.66666667 0.33333333]
 
@@ -2591,8 +2720,13 @@ print(model.emissionprob_)
 学习到的发射概率：
 [[0.30769231 0.23076923 0.15384615 0.15384615 0.15384615]
  [0.1         0.4         0.1         0.2         0.2       ]]
+```
 
-$h_t$
+## 循环神经网络（RNN）
+
+### RNN 的基本公式
+
+在时间步 $t$，隐藏状态 $h_t$ 的计算公式为：
 
 $h_t = f(W \cdot x_t + U \cdot h_{t-1} + b)$
 
@@ -2602,24 +2736,39 @@ $h_t = f(W \cdot x_t + U \cdot h_{t-1} + b)$
 - $h_t$ 是时间步 $t$ 的隐藏状态。
 - $W$ 和 $U$ 是权重矩阵。
 - $b$ 是偏置向量。
-- $f$ 是非线性激活函数（通常是 tanh 或 ReLU）。
+- $f$ 是非线性激活函数（通常是 `tanh` 或 `ReLU`）。
 
 时间步 $t$ 的输出 $y_t$ 通常由以下公式给出：
 
 $y_t = g(V \cdot h_t + c)$
 
+其中：
+
 - $V$ 是输出的权重矩阵。
 - $c$ 是输出的偏置向量。
-- $g$ 是输出的激活函数（例如，用于分类的 softmax）。
+- $g$ 是输出的激活函数（例如，用于分类的 `softmax`）。
 
+### 使用 TensorFlow 实现 RNN
+
+首先安装 `tensorflow`：
+
+```bash
 pip install tensorflow
+```
 
+导入必要的库：
+
+```python
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, SimpleRNN
 from tensorflow.keras.utils import to_categorical
+```
 
+准备示例文本数据：
+
+```python
 # 示例文本语料库
 text = "hello world"
 
@@ -2632,6 +2781,7 @@ idx_to_char = {idx: char for char, idx in char_to_idx.items()}
 sequence_length = 3
 X = []
 y = []
+
 for i in range(len(text) - sequence_length):
     X.append([char_to_idx[char] for char in text[i:i + sequence_length]])
     y.append(char_to_idx[text[i + sequence_length]])
@@ -2641,7 +2791,11 @@ y = to_categorical(y, num_classes=len(chars))
 
 # 重塑输入以兼容 RNN 输入
 X = X.reshape((X.shape[0], X.shape[1], 1))
+```
 
+定义并训练 RNN 模型：
+
+```python
 # 定义 RNN 模型
 model = Sequential()
 model.add(SimpleRNN(50, input_shape=(sequence_length, 1)))
@@ -2652,8 +2806,11 @@ model.compile(optimizer='adam', loss='categorical_crossentropy')
 
 # 训练模型
 model.fit(X, y, epochs=200, verbose=1)
+```
 
-## 使用训练好的模型生成文本的函数
+### 使用训练好的模型生成文本的函数
+
+```python
 def generate_text(model, start_string, num_generate):
     input_eval = [char_to_idx[s] for s in start_string]
     input_eval = np.array(input_eval).reshape((1, len(input_eval), 1))
@@ -2663,7 +2820,6 @@ def generate_text(model, start_string, num_generate):
     for i in range(num_generate):
         predictions = model.predict(input_eval)
         predicted_id = np.argmax(predictions[-1])
-
         input_eval = np.append(input_eval[:, 1:], [[predicted_id]], axis=1)
         text_generated.append(idx_to_char[predicted_id])
 
@@ -2674,7 +2830,11 @@ start_string = "hel"
 generated_text = generate_text(model, start_string, 5)
 print("生成的文本：")
 print(generated_text)
+```
 
+### 完整 RNN 示例代码
+
+```python
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
@@ -2684,55 +2844,79 @@ from tensorflow.keras.utils import to_categorical
 text = "hello world"
 
 chars = sorted(set(text))
-char_to_idx = {char: idx for idx, char in enumerate(chars)}
-idx_to_char = {idx: char for char, idx in char_to_idx.items()}
+```
 
-sequence_length = 3
-X = []
-y = []
-for i in range(len(text) - sequence_length):
-    X.append([char_to_idx[char] for char in text[i:i + sequence_length]])
-    y.append(char_to_idx[text[i + sequence_length]])
 
-X = np.array(X)
-y = to_categorical(y, num_classes=len(chars))
 
-X = X.reshape((X.shape[0], X.shape[1], 1))
+`char_to_idx = {char: idx for idx, char in enumerate(chars)}`
 
-model = Sequential()
-model.add(SimpleRNN(50, input_shape=(sequence_length, 1)))
-model.add(Dense(len(chars), activation='softmax'))
+`idx_to_char = {idx: char for char, idx in char_to_idx.items()}`
 
-model.compile(optimizer='adam', loss='categorical_crossentropy')
+`sequence_length = 3`
 
-model.fit(X, y, epochs=200, verbose=1)
+`X = []`
 
-def generate_text(model, start_string, num_generate):
-    input_eval = [char_to_idx[s] for s in start_string]
-    input_eval = np.array(input_eval).reshape((1, len(input_eval), 1))
+`y = []`
 
-    text_generated = []
+`for i in range(len(text) - sequence_length):`
 
-    for i in range(num_generate):
-        predictions = model.predict(input_eval)
-        predicted_id = np.argmax(predictions[-1])
+`X.append([char_to_idx[char] for char in text[i:i + sequence_length]])`
 
-        input_eval = np.append(input_eval[:, 1:], [[predicted_id]], axis=1)
-        text_generated.append(idx_to_char[predicted_id])
+`y.append(char_to_idx[text[i + sequence_length]])`
 
-    return start_string + ''.join(text_generated)
+`X = np.array(X)`
 
-start_string = "hel"
-generated_text = generate_text(model, start_string, 5)
-print("生成的文本：")
-print(generated_text)
+`y = to_categorical(y, num_classes=len(chars))`
+
+`X = X.reshape((X.shape[0], X.shape[1], 1))`
+
+`model = Sequential()`
+
+`model.add(SimpleRNN(50, input_shape=(sequence_length, 1)))`
+
+`model.add(Dense(len(chars), activation='softmax'))`
+
+`model.compile(optimizer='adam', loss='categorical_crossentropy')`
+
+`model.fit(X, y, epochs=200, verbose=1)`
+
+`def generate_text(model, start_string, num_generate):`
+
+`input_eval = [char_to_idx[s] for s in start_string]`
+
+`input_eval = np.array(input_eval).reshape((1, len(input_eval), 1))`
+
+`text_generated = []`
+
+`for i in range(num_generate):`
+
+`predictions = model.predict(input_eval)`
+
+`predicted_id = np.argmax(predictions[-1])`
+
+`input_eval = np.append(input_eval[:, 1:], [[predicted_id]], axis=1)`
+
+`text_generated.append(idx_to_char[predicted_id])`
+
+`return start_string + ''.join(text_generated)`
+
+`start_string = "hel"`
+
+`generated_text = generate_text(model, start_string, 5)`
+
+`print("生成的文本：")`
+
+`print(generated_text)`
 
 生成的文本：
-hello w
 
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense
+`hello w`
 
+`from tensorflow.keras.models import Sequential`
+
+`from tensorflow.keras.layers import LSTM, Dense`
+
+```python
 # 定义 LSTM 模型
 model = Sequential()
 model.add(LSTM(50, input_shape=(sequence_length, num_features)))
@@ -2743,12 +2927,17 @@ model.compile(optimizer='adam', loss='categorical_crossentropy')
 
 # 训练模型
 model.fit(X_train, y_train, epochs=20, validation_data=(X_val, y_val))
+```
 
-1. **单元状态 ($C_t$)**：单元状态携带长期记忆。
-2. **隐藏状态 ($h_t$)**：隐藏状态携带短期记忆，并用于产生输出。
-3. **遗忘门 ($f_t$)**：决定从单元状态中丢弃哪些信息。
-4. **输入门 ($i_t$)**：决定更新单元状态中的哪些值。
-5. **输出门 ($o_t$)**：决定下一个隐藏状态应该是什么。
+1. **单元状态（$C_t$）**：单元状态携带长期记忆。
+
+2. **隐藏状态（$h_t$）**：隐藏状态携带短期记忆，并用于产生输出。
+
+3. **遗忘门（$f_t$）**：决定从单元状态中丢弃哪些信息。
+
+4. **输入门（$i_t$）**：决定更新单元状态中的哪些值。
+
+5. **输出门（$o_t$）**：决定下一个隐藏状态应该是什么。
 
 $$f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$$
 
@@ -2763,15 +2952,26 @@ $$o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o)$$
 $$h_t = o_t * \tanh(C_t)$$
 
 - $\sigma$ 是 sigmoid 函数。
+
 - $W$ 和 $b$ 分别是权重和偏置。
+
 - $x_t$ 是时间步 $t$ 的输入。
+
 - $h_t$ 和 $h_{t-1}$ 分别是时间步 $t$ 和 $t-1$ 的隐藏状态。
+
 - $C_t$ 和 $C_{t-1}$ 分别是时间步 $t$ 和 $t-1$ 的单元状态。
+
 - $\tilde{C}_t$ 是候选单元状态。
 
 首先，如果尚未安装 TensorFlow，请安装它：
+
+```bash
 pip install tensorflow
+```
+
 现在，让我们实现 LSTM：
+
+```python
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
@@ -2810,8 +3010,11 @@ model.compile(optimizer='adam', loss='categorical_crossentropy')
 
 # 训练模型
 model.fit(X, y, epochs=200, verbose=1)
+```
 
 ## 使用训练好的模型生成文本的函数
+
+```python
 def generate_text(model, start_string, num_generate):
     input_eval = [char_to_idx[s] for s in start_string]
     input_eval = np.array(input_eval).reshape((1, len(input_eval), 1))
@@ -2832,7 +3035,9 @@ start_string = "hel"
 generated_text = generate_text(model, start_string, 5)
 print("生成的文本：")
 print(generated_text)
+```
 
+```python
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
@@ -2840,6 +3045,7 @@ from tensorflow.keras.layers import Dense, LSTM
 from tensorflow.keras.utils import to_categorical
 
 text = "hello world"
+```
 
 首先，我们需要将文本中的字符转换为数字表示。这可以通过创建字符到索引的映射来实现。
 
@@ -2991,6 +3197,16 @@ Bigram Probability (Processing | Language):
 0.5
 ```
 
+
+
+## 基于 HMM 的词性标注
+
+以下代码演示了如何使用隐马尔可夫模型（HMM）进行词性标注。
+
+### 数据准备
+
+定义待标注的句子及其对应的词性标签序列：
+
 ```python
 sentences = [
     ["I", "run", "to", "the", "store"],
@@ -3002,6 +3218,10 @@ tags = [
     ["PRON", "VERB", "ADP", "DET", "NOUN"]
 ]
 ```
+
+### 模型训练与预测
+
+使用`hmmlearn`库构建并训练 HMM 模型，然后对观测序列进行解码（即预测隐藏状态）：
 
 ```python
 import numpy as np
@@ -3041,14 +3261,28 @@ print("Observations:", sentences[0] + sentences[1])
 print("Predicted states:", hidden_states)
 ```
 
+输出结果：
+
 ```
 Observations: ['I', 'run', 'to', 'the', 'store', 'She', 'jumps', 'over', 'the', 'fence']
 Predicted states: ['PRON', 'VERB', 'ADP', 'DET', 'NOUN', 'PRON', 'VERB', 'ADP', 'DET', 'NOUN']
 ```
 
+## 基于 RNN 的文本生成
+
+以下代码演示了如何使用循环神经网络（RNN）进行字符级别的文本生成。
+
+### 数据准备
+
+定义示例文本并构建字符级词汇表：
+
 ```python
 text = "hello world"
 ```
+
+### 模型训练
+
+使用`tensorflow.keras`构建并训练一个简单的 RNN 模型：
 
 ```python
 import numpy as np
@@ -3089,7 +3323,13 @@ model.compile(optimizer='adam', loss='categorical_crossentropy')
 
 # Train the model
 model.fit(X, y, epochs=200, verbose=1)
+```
 
+### 文本生成
+
+定义生成函数并使用训练好的模型生成新文本：
+
+```python
 # Function to generate text using the trained model
 def generate_text(model, start_string, num_generate):
     input_eval = [char_to_idx[s] for s in start_string]
@@ -3113,14 +3353,28 @@ print("Generated text:")
 print(generated_text)
 ```
 
+输出结果：
+
 ```
 Generated text:
 hello w
 ```
 
+## 基于 LSTM 的文本生成
+
+以下代码演示了如何使用长短期记忆网络（LSTM）进行字符级别的文本生成。
+
+### 数据准备
+
+定义示例文本并构建字符级词汇表：
+
 ```python
 text = "hello world"
 ```
+
+### 模型训练
+
+使用`tensorflow.keras`构建并训练一个 LSTM 模型：
 
 ```python
 import numpy as np
@@ -3163,7 +3417,12 @@ model.compile(optimizer='adam', loss='categorical_crossentropy')
 model.fit(X, y, epochs=200, verbose=1)
 ```
 
-## 使用训练好的模型生成文本的函数
+### 文本生成
+
+定义生成函数并使用训练好的模型生成新文本：
+
+```python
+# 使用训练好的模型生成文本的函数
 def generate_text(model, start_string, num_generate):
     input_eval = [char_to_idx[s] for s in start_string]
     input_eval = np.array(input_eval).reshape((1, len(input_eval), 1))
@@ -3184,17 +3443,42 @@ start_string = "hel"
 generated_text = generate_text(model, start_string, 5)
 print("生成的文本：")
 print(generated_text)
+```
 
+输出结果：
+
+```
 生成的文本：
 hello w
+```
 
+## 使用 NLTK 进行词性标注
+
+以下代码演示了如何使用`nltk`库进行词性标注。
+
+### 安装与导入
+
+首先安装`nltk`库：
+
+```
 pip install nltk
+```
 
+然后导入相关模块并下载必要的数据：
+
+```python
 import nltk
 from nltk import word_tokenize, pos_tag
+
 nltk.download('punkt')
 nltk.download('averaged_perceptron_tagger')
+```
 
+### 词性标注示例
+
+对示例文本进行分词和词性标注：
+
+```python
 # 示例文本
 text = "Natural Language Processing with Python is fascinating."
 
@@ -3206,30 +3490,29 @@ pos_tags = pos_tag(tokens)
 
 print("词性标注：")
 print(pos_tags)
+```
 
-import nltk
-from nltk import word_tokenize, pos_tag
+输出结果：
 
-nltk.download('punkt')
-nltk.download('averaged_perceptron_tagger')
-
-text = "Natural Language Processing with Python is fascinating."
-
-tokens = word_tokenize(text)
-
-pos_tags = pos_tag(tokens)
-
-print("词性标注：")
-print(pos_tags)
-
+```
 词性标注：
 [('Natural', 'JJ'), ('Language', 'NN'), ('Processing', 'NN'), ('with', 'IN'), ('Python', 'NNP'), ('is', 'VBZ'), ('fascinating', 'VBG'), ('.', '.')]
+```
 
+## 词性标注模型评估
+
+以下代码演示了如何使用`nltk`和`sklearn`评估词性标注器的性能。
+
+### 数据准备与预测
+
+加载树库语料库，使用预训练标注器进行预测：
+
+```python
 from nltk import pos_tag
 from nltk.corpus import treebank
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
-
 import nltk
+
 nltk.download('treebank')
 
 # 加载树库语料库
@@ -3245,7 +3528,13 @@ predicted_tags = [[tag for word, tag in sent] for sent in predicted_tags]
 # 展平列表以计算指标
 gold_standard_flat = [tag for sent in gold_standard for tag in sent]
 predicted_tags_flat = [tag for sent in predicted_tags for tag in sent]
+```
 
+### 计算评估指标
+
+计算准确率、精确率、召回率和 F1 分数：
+
+```python
 # 计算评估指标
 accuracy = accuracy_score(gold_standard_flat, predicted_tags_flat)
 precision = precision_score(gold_standard_flat, predicted_tags_flat, average='weighted')
@@ -3256,120 +3545,144 @@ print("准确率：", accuracy)
 print("精确率：", precision)
 print("召回率：", recall)
 print("F1 分数：", f1)
+```
 
-from nltk import pos_tag
-from nltk.corpus import treebank
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
-import nltk
-nltk.download('treebank')
 
-# 加载树库语料库
-test_data = treebank.tagged_sents()[3000:]
-test_sentences = [[word for word, tag in sent] for sent in test_data]
 
-gold_standard = [[tag for word, tag in sent] for sent in test_data]
-
-# 使用预训练的标注器对测试句子进行标注
-tagger = nltk.PerceptronTagger()
-predicted_tags = [tagger.tag(sent) for sent in test_sentences]
-predicted_tags = [[tag for word, tag in sent] for sent in predicted_tags]
-
-# 展平列表以计算指标
-gold_standard_flat = [tag for sent in gold_standard for tag in sent]
-predicted_tags_flat = [tag for sent in predicted_tags for tag in sent]
+`predicted_tags_flat = [tag for sent in predicted_tags for tag in sent]`
 
 # 计算评估指标
-accuracy = accuracy_score(gold_standard_flat, predicted_tags_flat)
-precision = precision_score(gold_standard_flat, predicted_tags_flat, average='weighted')
-recall = recall_score(gold_standard_flat, predicted_tags_flat, average='weighted')
-f1 = f1_score(gold_standard_flat, predicted_tags_flat, average='weighted')
 
-print("准确率：", accuracy)
-print("精确率：", precision)
-print("召回率：", recall)
-print("F1 分数：", f1)
+`accuracy = accuracy_score(gold_standard_flat, predicted_tags_flat)`
 
-from nltk.tag import UnigramTagger, BigramTagger
-from nltk.corpus import treebank
-nltk.download('treebank')
+`precision = precision_score(gold_standard_flat, predicted_tags_flat, average='weighted')`
+
+`recall = recall_score(gold_standard_flat, predicted_tags_flat, average='weighted')`
+
+`f1 = f1_score(gold_standard_flat, predicted_tags_flat, average='weighted')`
+
+`print("准确率：", accuracy)`
+
+`print("精确率：", precision)`
+
+`print("召回率：", recall)`
+
+`print("F1 分数：", f1)`
+
+`from nltk.tag import UnigramTagger, BigramTagger`
+
+`from nltk.corpus import treebank`
+
+`nltk.download('treebank')`
 
 # 加载树库语料库
-train_data = treebank.tagged_sents()[:3000]
-test_data = treebank.tagged_sents()[3000:]
+
+`train_data = treebank.tagged_sents()[:3000]`
+
+`test_data = treebank.tagged_sents()[3000:]`
 
 # 训练一个 UnigramTagger
-unigram_tagger = UnigramTagger(train_data)
+
+`unigram_tagger = UnigramTagger(train_data)`
 
 # 评估标注器
-accuracy = unigram_tagger.evaluate(test_data)
-print("Unigram 标注器准确率：", accuracy)
+
+`accuracy = unigram_tagger.evaluate(test_data)`
+
+`print("Unigram 标注器准确率：", accuracy)`
 
 # 训练一个以 UnigramTagger 为后备的 BigramTagger
-bigram_tagger = BigramTagger(train_data, backoff=unigram_tagger)
+
+`bigram_tagger = BigramTagger(train_data, backoff=unigram_tagger)`
 
 # 评估标注器
-accuracy = bigram_tagger.evaluate(test_data)
-print("Bigram 标注器准确率：", accuracy)
+
+`accuracy = bigram_tagger.evaluate(test_data)`
+
+`print("Bigram 标注器准确率：", accuracy)`
 
 Unigram 标注器准确率：0.865
+
 Bigram 标注器准确率：0.890
 
-from nltk.tag import UnigramTagger, BigramTagger
-from nltk.corpus import treebank
-import nltk
-nltk.download('treebank')
+`from nltk.tag import UnigramTagger, BigramTagger`
 
-train_data = treebank.tagged_sents()[:3000]
-test_data = treebank.tagged_sents()[3000:]
+`from nltk.corpus import treebank`
 
-unigram_tagger = UnigramTagger(train_data)
+`import nltk`
 
-accuracy = unigram_tagger.evaluate(test_data)
-print("Unigram 标注器准确率：", accuracy)
+`nltk.download('treebank')`
 
-bigram_tagger = BigramTagger(train_data, backoff=unigram_tagger)
+`train_data = treebank.tagged_sents()[:3000]`
 
-accuracy = bigram_tagger.evaluate(test_data)
-print("Bigram 标注器准确率：", accuracy)
+`test_data = treebank.tagged_sents()[3000:]`
 
-pip install spacy
-python -m spacy download en_core_web_sm
+`unigram_tagger = UnigramTagger(train_data)`
 
-import spacy
+`accuracy = unigram_tagger.evaluate(test_data)`
 
-# 加载预训练的 spaCy 模型
-nlp = spacy.load('en_core_web_sm')
+`print("Unigram 标注器准确率：", accuracy)`
 
-# 示例文本
-text = "Apple is looking at buying U.K. startup for 1 billion."
+`bigram_tagger = BigramTagger(train_data, backoff=unigram_tagger)`
 
-# 使用 spaCy 模型处理文本
-doc = nlp(text)
+`accuracy = bigram_tagger.evaluate(test_data)`
 
-# 打印命名实体及其标签
-print("命名实体：")
-for ent in doc.ents:
-    print(ent.text, ent.label_)
+`print("Bigram 标注器准确率：", accuracy)`
 
-import spacy
+`pip install spacy`
+
+`python -m spacy download en_core_web_sm`
+
+`import spacy`
 
 # 加载预训练的 spaCy 模型
-nlp = spacy.load('en_core_web_sm')
+
+`nlp = spacy.load('en_core_web_sm')`
 
 # 示例文本
-text = "Apple is looking at buying U.K. startup for 1 billion."
+
+`text = "Apple is looking at buying U.K. startup for 1 billion."`
 
 # 使用 spaCy 模型处理文本
-doc = nlp(text)
+
+`doc = nlp(text)`
 
 # 打印命名实体及其标签
-print("命名实体：")
-for ent in doc.ents:
-    print(ent.text, ent.label_)
+
+`print("命名实体：")`
+
+`for ent in doc.ents:`
+
+    `print(ent.text, ent.label_)`
+
+`import spacy`
+
+# 加载预训练的 spaCy 模型
+
+`nlp = spacy.load('en_core_web_sm')`
+
+# 示例文本
+
+`text = "Apple is looking at buying U.K. startup for 1 billion."`
+
+# 使用 spaCy 模型处理文本
+
+`doc = nlp(text)`
+
+# 打印命名实体及其标签
+
+`print("命名实体：")`
+
+`for ent in doc.ents:`
+
+    `print(ent.text, ent.label_)`
 
 命名实体：
+
 Apple ORG
+
 U.K. GPE
+
 1 billion MONEY
 
 精确率 = \frac{\text{真正例}}{\text{真正例} + \text{假正例}}
@@ -3378,41 +3691,53 @@ U.K. GPE
 
 F1 分数 = 2 \times \frac{\text{精确率} \times \text{召回率}}{\text{精确率} + \text{召回率}}
 
-from sklearn.metrics import precision_score, recall_score, f1_score
+`from sklearn.metrics import precision_score, recall_score, f1_score`
 
 # 文本中的真实实体（手动标注）
-true_entities = ["Apple", "U.K.", "startup", "1 billion"]
+
+`true_entities = ["Apple", "U.K.", "startup", "1 billion"]`
 
 # NER 系统识别的实体
-predicted_entities = ["Apple", "UK", "startup", "1B"]
+
+`predicted_entities = ["Apple", "UK", "startup", "1B"]`
 
 # 计算精确率、召回率和 F1 分数
-precision = precision_score(true_entities, predicted_entities, average='micro')
-recall = recall_score(true_entities, predicted_entities, average='micro')
-f1 = f1_score(true_entities, predicted_entities, average='micro')
 
-print(f"精确率：{precision}")
-print(f"召回率：{recall}")
-print(f"F1 分数：{f1}")
+`precision = precision_score(true_entities, predicted_entities, average='micro')`
 
-from sklearn.metrics import precision_score, recall_score, f1_score
+`recall = recall_score(true_entities, predicted_entities, average='micro')`
+
+`f1 = f1_score(true_entities, predicted_entities, average='micro')`
+
+`print(f"精确率：{precision}")`
+
+`print(f"召回率：{recall}")`
+
+`print(f"F1 分数：{f1}")`
+
+`from sklearn.metrics import precision_score, recall_score, f1_score`
 
 # 文本中的真实实体（手动标注）
-true_entities = ["Apple", "U.K.", "startup", "1 billion"]
+
+`true_entities = ["Apple", "U.K.", "startup", "1 billion"]`
 
 # NER 系统识别的实体
-predicted_entities = ["Apple", "UK", "startup", "1B"]
+
+`predicted_entities = ["Apple", "UK", "startup", "1B"]`
 
 # 计算精确率、召回率和 F1 分数
-precision = precision_score(true_entities, predicted_entities, average='micro')
-recall = recall_score(true_entities, predicted_entities, average='micro')
-f1 = f1_score(true_entities, predicted_entities, average='micro')
 
-precision = precision_score(true_entities, predicted_entities, average='micro')
+`precision = precision_score(true_entities, predicted_entities, average='micro')`
 
-recall = recall_score(true_entities, predicted_entities, average='micro')
+`recall = recall_score(true_entities, predicted_entities, average='micro')`
 
-f1 = f1_score(true_entities, predicted_entities, average='micro')
+`f1 = f1_score(true_entities, predicted_entities, average='micro')`
+
+`precision = precision_score(true_entities, predicted_entities, average='micro')`
+
+`recall = recall_score(true_entities, predicted_entities, average='micro')`
+
+`f1 = f1_score(true_entities, predicted_entities, average='micro')`
 
 ## spaCy 命名实体识别训练示例
 
@@ -3622,6 +3947,10 @@ Hawaii GPE
 
 ## spaCy 命名实体识别训练示例（重复）
 
+
+
+# spaCy 命名实体识别（NER）示例
+
 ```python
 import spacy
 from spacy.tokens import DocBin
@@ -3667,14 +3996,14 @@ doc = nlp("I just bought a new iPhone.")
 print("Named Entities:", [(ent.text, ent.label_) for ent in doc.ents])
 ```
 
-```
+```text
 Losses {'ner': 8.123456789}
 Losses {'ner': 5.987654321}
 ...
 Named Entities: [('iPhone', 'GADGET')]
 ```
 
-## spaCy 依存句法分析示例（重复）
+# spaCy 依存句法分析示例
 
 ```python
 import spacy
@@ -3698,15 +4027,15 @@ from spacy import displacy
 displacy.render(doc, style="dep", jupyter=True)
 ```
 
-## 依存句法分析
-
-```
+```text
 She (nsubj): enjoys
 enjoys (ROOT): enjoys
 reading (xcomp): enjoys
 books (dobj): reading
 . (punct): enjoys
 ```
+
+# 训练自定义依存句法解析器
 
 ```python
 import spacy
@@ -3756,7 +4085,7 @@ for token in doc:
     print(f"{token.text} ({token.dep_}): {token.head.text}")
 ```
 
-```
+```text
 Losses {'parser': 7.123456789}
 Losses {'parser': 5.987654321}
 ...
@@ -3766,7 +4095,7 @@ reading (dobj): enjoys
 books (pobj): reading
 ```
 
-## 使用 TextBlob 进行情感分析
+# 使用 TextBlob 进行情感分析
 
 ```bash
 pip install textblob
@@ -3786,12 +4115,12 @@ print("Sentiment Analysis:")
 print(f"Polarity: {sentiment.polarity}, Subjectivity: {sentiment.subjectivity}")
 ```
 
-```
+```text
 Sentiment Analysis:
 Polarity: 0.625, Subjectivity: 0.6
 ```
 
-## 使用 AFINN 进行情感分析
+# 使用 AFINN 进行情感分析
 
 ```bash
 pip install afinn
@@ -3823,14 +4152,14 @@ print(f"Sentiment Score: {sentiment_score}")
 print(f"Sentiment: {sentiment}")
 ```
 
-```
+```text
 Sentiment Analysis:
 Text: I hate the traffic in this city. It makes commuting a nightmare.
 Sentiment Score: -6.0
 Sentiment: Negative
 ```
 
-## TF-IDF 向量化
+# TF-IDF 向量化
 
 ```python
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -3853,7 +4182,7 @@ print("TF-IDF Feature Matrix:")
 print(X.toarray())
 ```
 
-```
+```text
 TF-IDF Feature Matrix:
 [[0.         0.         0.         0.         0.         0.40760129 ...]
  [0.         0.         0.         0.40760129 0.         0.         ...]
@@ -3861,7 +4190,7 @@ TF-IDF Feature Matrix:
  [0.         0.40760129 0.         0.         0.         0.         ...]]
 ```
 
-## 使用逻辑回归进行情感分类
+# 使用逻辑回归进行情感分类
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -3900,7 +4229,7 @@ print("Classification Report:")
 print(report)
 ```
 
-```
+```text
 Accuracy: 1.0
 Classification Report:
               precision    recall  f1-score   support
@@ -3911,7 +4240,7 @@ Classification Report:
 weighted avg       1.00      1.00      1.00         2
 ```
 
-## 其他评估指标
+# 其他评估指标
 
 ```python
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
@@ -3931,15 +4260,15 @@ print(f"Recall: {recall}")
 print(f"F1 Score: {f1}")
 ```
 
-首先，我们需要将数据集划分为训练集和测试集。这里我们使用 `train_test_split` 函数，将 25% 的数据作为测试集，并设置随机种子以确保结果可复现。
+首先，我们需要将数据集划分为训练集和测试集。这里我们使用`train_test_split`函数，将 25% 的数据作为测试集，并设置随机种子以确保结果可复现。
 
-```
+```python
 X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.25, random_state=42)
 ```
 
 接下来，我们构建一个基于卷积神经网络（CNN）的文本分类模型。模型首先通过嵌入层将输入的整数序列转换为稠密向量，然后通过一维卷积层提取局部特征，再通过全局最大池化层进行降维，最后通过全连接层输出分类结果。
 
-```
+```python
 model = Sequential()
 model.add(Embedding(input_dim=5000, output_dim=50, input_length=10))
 model.add(Conv1D(filters=128, kernel_size=5, activation='relu'))
@@ -3948,24 +4277,89 @@ model.add(Dense(10, activation='relu'))
 model.add(Dense(1, activation='sigmoid'))
 ```
 
-模型构建完成后，我们需要对其进行编译。这里我们选择 `adam` 优化器，损失函数为 `binary_crossentropy`（适用于二分类问题），并监控 `accuracy` 指标。
+模型构建完成后，我们需要对其进行编译。这里我们选择`adam`优化器，损失函数为`binary_crossentropy`（适用于二分类问题），并监控`accuracy`指标。
 
-```
+```python
 model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
 ```
 
-最后，我们使用训练数据对模型进行训练。这里我们设置训练轮数为 5，`verbose=1` 表示在训练过程中输出进度信息，并使用测试集作为验证数据来监控模型在未见数据上的表现。
+最后，我们使用训练数据对模型进行训练。这里我们设置训练轮数为 5，`verbose=1`表示在训练过程中输出进度信息，并使用测试集作为验证数据来监控模型在未见数据上的表现。
 
-```
+```python
 model.fit(X_train, y_train, epochs=5, verbose=1, validation_data=(X_test, y_test))
 ```
 
-```
+```python
 loss, accuracy = model.evaluate(X_test, y_test)
 print(f"Accuracy: {accuracy}")
 ```
 
+
+
+## 情感分析示例
+
+### 使用Keras进行情感分析
+
+首先，我们定义一个用于情感分析的小型文本数据集及其对应的标签。
+
+```python
+corpus = [
+    "I love this product! It's amazing.",
+    "This is the worst service I have ever experienced.",
+    "I am very happy with my purchase.",
+    "I am disappointed with the quality of this item."
+]
+labels = [1, 0, 1, 0]  # 1 for positive, 0 for negative
 ```
+
+接下来，我们对文本数据进行分词处理，并填充序列以确保长度统一。
+
+```python
+tokenizer = Tokenizer(num_words=5000)
+tokenizer.fit_on_texts(corpus)
+X = tokenizer.texts_to_sequences(corpus)
+X = pad_sequences(X, maxlen=10)
+```
+
+最后，我们将数据划分为训练集和测试集。
+
+```python
+X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.25, random_state=42)
+```
+
+定义CNN模型：
+
+```python
+model = Sequential()
+model.add(Embedding(input_dim=5000, output_dim=50, input_length=10))
+model.add(Conv1D(filters=128, kernel_size=5, activation='relu'))
+model.add(GlobalMaxPooling1D())
+model.add(Dense(10, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+```
+
+编译模型：
+
+```python
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+```
+
+训练模型：
+
+```python
+model.fit(X_train, y_train, epochs=5, verbose=1, validation_data=(X_test, y_test))
+```
+
+评估模型：
+
+```python
+loss, accuracy = model.evaluate(X_test, y_test)
+print(f"Accuracy: {accuracy}")
+```
+
+预测新文本的情感：
+
+```python
 new_text = ["The product is excellent and I love it."]
 new_text_seq = tokenizer.texts_to_sequences(new_text)
 new_text_padded = pad_sequences(new_text_seq, maxlen=10)
@@ -3973,7 +4367,9 @@ prediction = model.predict(new_text_padded)
 print("Prediction:", "Positive" if prediction[0][0] > 0.5 else "Negative")
 ```
 
-```
+训练过程输出示例：
+
+```text
 Epoch 1/5
 1/1 [==============================] - 1s 1s/step - loss: 0.6914 - accuracy: 0.5000 - val_loss: 0.6882 - val_accuracy: 0.5000
 Epoch 2/5
@@ -3983,115 +4379,9 @@ Accuracy: 0.5
 Prediction: Positive
 ```
 
-```
-accuracy = accuracy_score(y_test, y_pred)
-precision = precision_score(y_test, y_pred)
-recall = recall_score(y_test, y_pred)
-f1 = f1_score(y_test, y_pred)
-```
+使用LSTM模型进行情感分析：
 
-```
-print(f"Accuracy: {accuracy}")
-print(f"Precision: {precision}")
-print(f"Recall: {recall}")
-print(f"F1 Score: {f1}")
-```
-
-```
-Accuracy: 1.0
-Precision: 1.0
-Recall: 1.0
-F1 Score: 1.0
-```
-
-```
-pip install tensorflow
-```
-
-```
-import numpy as np
-import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Conv1D, GlobalMaxPooling1D, Embedding
-from tensorflow.keras.preprocessing.text import Tokenizer
-from tensorflow.keras.preprocessing.sequence import pad_sequences
-from sklearn.model_selection import train_test_split
-
-# Sample text corpus and labels
-corpus = [
-    "I love this product! It's amazing.",
-    "This is the worst service I have ever experienced.",
-    "I am very happy with my purchase.",
-    "I am disappointed with the quality of this item."
-]
-labels = [1, 0, 1, 0]  # 1 for positive, 0 for negative
-
-# Tokenize and pad the text data
-tokenizer = Tokenizer(num_words=5000)
-tokenizer.fit_on_texts(corpus)
-X = tokenizer.texts_to_sequences(corpus)
-X = pad_sequences(X, maxlen=10)
-
-# Split the data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.25, random_state=42)
-
-# Define the CNN model
-model = Sequential()
-model.add(Embedding(input_dim=5000, output_dim=50, input_length=10))
-model.add(Conv1D(filters=128, kernel_size=5, activation='relu'))
-model.add(GlobalMaxPooling1D())
-model.add(Dense(10, activation='relu'))
-model.add(Dense(1, activation='sigmoid'))
-
-# Compile the model
-model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
-
-# Train the model
-model.fit(X_train, y_train, epochs=5, verbose=1, validation_data=(X_test, y_test))
-
-# Evaluate the model
-loss, accuracy = model.evaluate(X_test, y_test)
-print(f"Accuracy: {accuracy}")
-
-# Predict the sentiment of new text
-```
-
-```
-new_text = ["The product is excellent and I love it."]
-new_text_seq = tokenizer.texts_to_sequences(new_text)
-new_text_padded = pad_sequences(new_text_seq, maxlen=10)
-prediction = model.predict(new_text_padded)
-print("Prediction:", "Positive" if prediction[0][0] > 0.5 else "Negative")
-```
-
-```
-import numpy as np
-import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Conv1D, GlobalMaxPooling1D, Embedding
-from tensorflow.keras.preprocessing.text import Tokenizer
-from tensorflow.keras.preprocessing.sequence import pad_sequences
-from sklearn.model_selection import train_test_split
-```
-
-```
-corpus = [
-    "I love this product! It's amazing.",
-    "This is the worst service I have ever experienced.",
-    "I am very happy with my purchase.",
-    "I am disappointed with the quality of this item."
-]
-labels = [1, 0, 1, 0]  # 1 for positive, 0 for negative
-```
-
-```
-tokenizer = Tokenizer(num_words=5000)
-tokenizer.fit_on_texts(corpus)
-X = tokenizer.texts_to_sequences(corpus)
-X = pad_sequences(X, maxlen=10)
-```
-
-```
+```python
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
@@ -4111,9 +4401,6 @@ labels = [1, 0, 1, 0]  # 1 for positive, 0 for negative
 
 # Tokenize and pad the text data
 tokenizer = Tokenizer(num_words=5000)
-```
-
-```
 tokenizer.fit_on_texts(corpus)
 X = tokenizer.texts_to_sequences(corpus)
 X = pad_sequences(X, maxlen=10)
@@ -4145,86 +4432,40 @@ prediction = model.predict(new_text_padded)
 print("Prediction:", "Positive" if prediction[0][0] > 0.5 else "Negative")
 ```
 
-```
-import numpy as np
-import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, LSTM, Embedding
-from tensorflow.keras.preprocessing.text import Tokenizer
-from tensorflow.keras.preprocessing.sequence import pad_sequences
-from sklearn.model_selection import train_test_split
-```
-
-首先，我们定义一个用于情感分析的小型文本数据集及其对应的标签。
-
-```
-corpus = [
-    "I love this product! It's amazing.",
-    "This is the worst service I have ever experienced.",
-    "I am very happy with my purchase.",
-    "I am disappointed with the quality of this item."
-]
-labels = [1, 0, 1, 0]  # 1 for positive, 0 for negative
-```
-
-接下来，我们对文本数据进行分词处理，并填充序列以确保长度统一。
-
-```
-tokenizer = Tokenizer(num_words=5000)
-tokenizer.fit_on_texts(corpus)
-X = tokenizer.texts_to_sequences(corpus)
-X = pad_sequences(X, maxlen=10)
-```
-
-最后，我们将数据划分为训练集和测试集。
-
-```
-X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.25, random_state=42)
-```
-
-```
-model = Sequential()
-model.add(Embedding(input_dim=5000, output_dim=50, input_length=10))
-model.add(LSTM(100))
-model.add(Dense(1, activation='sigmoid'))
-```
-
-```
-model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
-```
-
-```
-model.fit(X_train, y_train, epochs=5, verbose=1, validation_data=(X_test, y_test))
-```
-
-```
-loss, accuracy = model.evaluate(X_test, y_test)
-print(f"Accuracy: {accuracy}")
-```
-
-## 情感分析示例
-
-### 使用Keras进行情感分析
+评估指标计算：
 
 ```python
-new_text = ["The product is excellent and I love it."]
-new_text_seq = tokenizer.texts_to_sequences(new_text)
-new_text_padded = pad_sequences(new_text_seq, maxlen=10)
-prediction = model.predict(new_text_padded)
-print("Prediction:", "Positive" if prediction[0][0] > 0.5 else "Negative")
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)
 ```
 
-```
-Epoch 1/5
-1/1 [==============================] - 1s 1s/step - loss: 0.6914 - accuracy: 0.5000 - val_loss: 0.6882 - val_accuracy: 0.5000
-Epoch 2/5
-1/1 [==============================] - 0s 25ms/step - loss: 0.6872 - accuracy: 0.6667 - val_loss: 0.6851 - val_accuracy: 0.5000
-...
-Accuracy: 0.5
-Prediction: Positive
+打印评估结果：
+
+```python
+print(f"Accuracy: {accuracy}")
+print(f"Precision: {precision}")
+print(f"Recall: {recall}")
+print(f"F1 Score: {f1}")
 ```
 
-## 使用BERT进行情感分析
+评估结果示例：
+
+```text
+Accuracy: 1.0
+Precision: 1.0
+Recall: 1.0
+F1 Score: 1.0
+```
+
+安装TensorFlow：
+
+```bash
+pip install tensorflow
+```
+
+### 使用BERT进行情感分析
 
 首先安装必要的库：
 
@@ -4239,8 +4480,15 @@ from transformers import BertTokenizer, TFBertForSequenceClassification
 from sklearn.model_selection import train_test_split
 ```
 
+
+
+# 使用 BERT 进行情感分析
+
+## 数据准备
+
+首先，定义示例文本语料库和对应的情感标签（`1` 代表正面，`0` 代表负面）：
+
 ```python
-# 示例文本语料库和标签
 corpus = [
     "I love this product! It's amazing.",
     "This is the worst service I have ever experienced.",
@@ -4250,105 +4498,56 @@ corpus = [
 labels = [1, 0, 1, 0]  # 1 代表正面，0 代表负面
 ```
 
+## 模型构建与训练
+
+初始化 BERT 分词器：
+
 ```python
-# 初始化BERT分词器
 tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
 ```
 
+对文本数据进行分词和编码：
+
 ```python
-# 对文本数据进行分词和编码
 X = tokenizer(corpus, padding=True, truncation=True, max_length=10, return_tensors='tf')
 ```
 
+将数据划分为训练集和测试集：
+
 ```python
-# 将数据划分为训练集和测试集
 X_train, X_test, y_train, y_test = train_test_split(X['input_ids'], labels, test_size=0.25, random_state=42)
 ```
 
+初始化用于序列分类的 BERT 模型：
+
 ```python
-# 初始化用于序列分类的BERT模型
 model = TFBertForSequenceClassification.from_pretrained('bert-base-uncased', num_labels=2)
 ```
 
+编译模型：
+
 ```python
-# 编译模型
 model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=2e-5),
               loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
               metrics=['accuracy'])
 ```
 
-```python
-# 训练模型
-model.fit(X_train, np.array(y_train), epochs=3, batch_size=8, validation_data=(X_test, np.array(y_test)))
-```
-
-```python
-# 评估模型
-loss, accuracy = model.evaluate(X_test, np.array(y_test))
-print(f"Accuracy: {accuracy}")
-```
-
-```python
-# 预测新文本的情感
-new_text = ["The product is excellent and I love it."]
-new_text_enc = tokenizer(new_text, padding=True, truncation=True, max_length=10, return_tensors='tf')
-prediction = model.predict(new_text_enc['input_ids'])
-print("Prediction:", "Positive" if np.argmax(prediction.logits) == 1 else "Negative")
-```
-
-```python
-import numpy as np
-import tensorflow as tf
-from transformers import BertTokenizer, TFBertForSequenceClassification
-from sklearn.model_selection import train_test_split
-```
-
-```python
-corpus = [
-    "I love this product! It's amazing.",
-    "This is the worst service I have ever experienced.",
-    "I am very happy with my purchase.",
-    "I am disappointed with the quality of this item."
-]
-labels = [1, 0, 1, 0]  # 1 代表正面，0 代表负面
-```
-
-```python
-tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
-```
-
-```python
-X = tokenizer(corpus, padding=True, truncation=True, max_length=10, return_tensors='tf')
-```
-
-```python
-X_train, X_test, y_train, y_test = train_test_split(X['input_ids'], labels, test_size=0.25, random_state=42)
-```
-
-```python
-model = TFBertForSequenceClassification.from_pretrained('bert-base-uncased', num_labels=2)
-```
-
-```python
-model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=2e-5),
-loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
-metrics=['accuracy'])
-```
-
-模型训练完成后，我们可以使用测试集来评估模型的性能。
+训练模型：
 
 ```python
 model.fit(X_train, np.array(y_train), epochs=3, batch_size=8, validation_data=(X_test, np.array(y_test)))
 ```
 
-评估模型：
+## 模型评估与预测
+
+模型训练完成后，我们可以使用测试集来评估模型的性能：
 
 ```python
 loss, accuracy = model.evaluate(X_test, np.array(y_test))
 print(f"Accuracy: {accuracy}")
 ```
 
-最后，我们可以使用训练好的模型对新的文本进行情感分析。
+最后，我们可以使用训练好的模型对新的文本进行情感分析：
 
 ```python
 new_text = ["The product is excellent and I love it."]
@@ -4356,6 +4555,8 @@ new_text_enc = tokenizer(new_text, padding=True, truncation=True, max_length=10,
 prediction = model.predict(new_text_enc['input_ids'])
 print("Prediction:", "Positive" if np.argmax(prediction.logits) == 1 else "Negative")
 ```
+
+训练和评估过程的输出示例：
 
 ```
 Epoch 1/3
@@ -4367,7 +4568,7 @@ Accuracy: 0.5
 Prediction: Positive
 ```
 
-### 使用TextBlob进行情感分析
+## 使用 TextBlob 进行情感分析
 
 ```python
 from textblob import TextBlob
@@ -4387,6 +4588,8 @@ for text in texts:
     print()
 ```
 
+输出示例：
+
 ```
 Text: The weather is terrible today.
 Polarity: -1.0, Subjectivity: 1.0
@@ -4395,7 +4598,7 @@ Text: I am so excited about the new movie release.
 Polarity: 0.8, Subjectivity: 1.0
 ```
 
-### 使用Afinn进行情感分析
+## 使用 Afinn 进行情感分析
 
 ```python
 from afinn import Afinn
@@ -4419,6 +4622,8 @@ for text in texts:
     print()
 ```
 
+输出示例：
+
 ```
 Text: I hate waiting in long lines.
 Sentiment Score: -3.0
@@ -4429,7 +4634,7 @@ Sentiment Score: 4.0
 Sentiment: Positive
 ```
 
-### 使用TF-IDF和逻辑回归进行情感分析
+## 使用 TF-IDF 和逻辑回归进行情感分析
 
 ```python
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -4469,6 +4674,8 @@ print("Classification Report:")
 print(report)
 ```
 
+输出示例：
+
 ```
 Accuracy: 1.0
 Classification Report:
@@ -4482,7 +4689,7 @@ Classification Report:
 weighted avg       1.00      1.00      1.00         2
 ```
 
-### 使用LSTM进行情感分析
+## 使用 LSTM 进行情感分析
 
 ```python
 import numpy as np
@@ -4526,69 +4733,17 @@ model.fit(X_train, y_train, epochs=5, verbose=1, validation_data=(X_test, y_test
 # 评估模型
 ```
 
-## 使用BERT进行情感分析
 
-```python
-import numpy as np
-import tensorflow as tf
-from transformers import BertTokenizer, TFBertForSequenceClassification
-from sklearn.model_selection import train_test_split
 
-# Sample text corpus and labels
-corpus = [
-    "I love this product!",
-    "This is the worst service.",
-    "I am happy with my purchase.",
-    "The quality is terrible."
-]
-labels = [1, 0, 1, 0]  # 1 for positive, 0 for negative
+# 使用TF-IDF和LSA进行主题建模
 
-# Initialize the BERT tokenizer
-tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
-
-# Tokenize and encode the text data
-X = tokenizer(corpus, padding=True, truncation=True, max_length=10, return_tensors='tf')
-
-# Split the data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(X['input_ids'], labels, test_size=0.25, random_state=42)
-
-# Initialize the BERT model for sequence classification
-model = TFBertForSequenceClassification.from_pretrained('bert-base-uncased', num_labels=2)
-
-# Compile the model
-model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=2e-5),
-              loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
-              metrics=['accuracy'])
-
-# Train the model
-model.fit(X_train, np.array(y_train), epochs=3, batch_size=8, validation_data=(X_test, np.array(y_test)))
-
-# Evaluate the model
-loss, accuracy = model.evaluate(X_test, np.array(y_test))
-print(f"Accuracy: {accuracy}")
-
-# Predict the sentiment of new text
-new_text = ["The product is excellent and I love it."]
-new_text_enc = tokenizer(new_text, padding=True, truncation=True, max_length=10, return_tensors='tf')
-prediction = model.predict(new_text_enc['input_ids'])
-print("Prediction:", "Positive" if np.argmax(prediction.logits) == 1 else "Negative")
-```
-
-```
-Epoch 1/3
-1/1 [==============================] - 5s 5s/step - loss: 0.7070 - accuracy: 0.5000 - val_loss: 0.7048 - val_accuracy: 0.5000
-Epoch 2/3
-1/1 [==============================] - 0s 109ms/step - loss: 0.7008 - accuracy: 0.6667 - val_loss: 0.7021 - val_accuracy: 0.5000
-...
-Accuracy: 0.5
-Prediction: Positive
-```
-
-## 使用TF-IDF和LSA进行主题建模
+首先，安装所需的库：
 
 ```bash
 pip install scikit-learn
 ```
+
+然后，使用以下代码进行主题建模：
 
 ```python
 import numpy as np
@@ -4621,6 +4776,8 @@ for i, comp in enumerate(lsa.components_):
         print(f" - {term}: {weight:.4f}")
 ```
 
+输出结果：
+
 ```
 Topic 0:
  - the: 0.6004
@@ -4636,11 +4793,15 @@ Topic 1:
  - mat: -0.1883
 ```
 
-## 使用LDA进行主题建模
+# 使用LDA进行主题建模
+
+首先，安装所需的库：
 
 ```bash
 pip install gensim
 ```
+
+然后，使用以下代码进行主题建模：
 
 ```python
 import gensim
@@ -4725,6 +4886,8 @@ print("\nTopic Distribution for the new document:")
 pprint(lda_model.get_document_topics(new_doc_bow))
 ```
 
+输出结果：
+
 ```
 Topics:
 [(0,
@@ -4748,7 +4911,7 @@ coherence_lda = coherence_model_lda.get_coherence()
 print(f"Coherence Score: {coherence_lda}")
 ```
 
-## LDA模型一致性评估
+# LDA模型一致性评估
 
 ```python
 coherence_model_lda = CoherenceModel(model=lda_model, texts=texts, dictionary=dictionary, coherence='c_v')
@@ -4757,15 +4920,20 @@ print(f"Coherence Score: {coherence_lda}")
 ```
 
 输出结果：
+
 ```
 Coherence Score: 0.4296393173220406
 ```
 
-## HDP主题模型
+# HDP主题模型
 
-```python
+首先，安装所需的库：
+
+```bash
 pip install gensim
 ```
+
+然后，使用以下代码进行主题建模：
 
 ```python
 import gensim
@@ -4807,6 +4975,7 @@ pprint(hdp_model[new_doc_bow])
 ```
 
 输出结果：
+
 ```
 Topics:
 [(0, '0.160*cat + 0.160*dog + 0.160*sat + 0.160*the + 0.080*log'),
@@ -4816,7 +4985,7 @@ Topic Distribution for the new document:
 [(0, 0.9999999999999694)]
 ```
 
-## HDP模型一致性评估
+# HDP模型一致性评估
 
 ```python
 from gensim.models.coherencemodel import CoherenceModel
@@ -4828,11 +4997,74 @@ print(f"Coherence Score: {coherence_hdp}")
 ```
 
 输出结果：
+
 ```
 Coherence Score: 0.5274722678469468
 ```
 
-## LSA主题模型
+# LSA主题模型
+
+```python
+import numpy as np
+import tensorflow as tf
+from transformers import BertTokenizer, TFBertForSequenceClassification
+from sklearn.model_selection import train_test_split
+
+# Sample text corpus and labels
+corpus = [
+    "I love this product!",
+    "This is the worst service.",
+    "I am happy with my purchase.",
+    "The quality is terrible."
+]
+labels = [1, 0, 1, 0]  # 1 for positive, 0 for negative
+
+# Initialize the BERT tokenizer
+tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
+
+# Tokenize and encode the text data
+X = tokenizer(corpus, padding=True, truncation=True, max_length=10, return_tensors='tf')
+
+# Split the data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X['input_ids'], labels, test_size=0.25, random_state=42)
+
+# Initialize the BERT model for sequence classification
+model = TFBertForSequenceClassification.from_pretrained('bert-base-uncased', num_labels=2)
+
+# Compile the model
+model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=2e-5),
+              loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+              metrics=['accuracy'])
+
+# Train the model
+model.fit(X_train, np.array(y_train), epochs=3, batch_size=8, validation_data=(X_test, np.array(y_test)))
+
+# Evaluate the model
+loss, accuracy = model.evaluate(X_test, np.array(y_test))
+print(f"Accuracy: {accuracy}")
+
+# Predict the sentiment of new text
+new_text = ["The product is excellent and I love it."]
+new_text_enc = tokenizer(new_text, padding=True, truncation=True, max_length=10, return_tensors='tf')
+prediction = model.predict(new_text_enc['input_ids'])
+print("Prediction:", "Positive" if np.argmax(prediction.logits) == 1 else "Negative")
+```
+
+输出结果：
+
+```
+Epoch 1/3
+1/1 [==============================] - 5s 5s/step - loss: 0.7070 - accuracy: 0.5000 - val_loss: 0.7048 - val_accuracy: 0.5000
+Epoch 2/3
+1/1 [==============================] - 0s 109ms/step - loss: 0.7008 - accuracy: 0.6667 - val_loss: 0.7021 - val_accuracy: 0.5000
+...
+Accuracy: 0.5
+Prediction: Positive
+```
+
+
+
+# LSA主题模型示例
 
 ```python
 import numpy as np
@@ -4866,6 +5098,7 @@ for i, comp in enumerate(lsa.components_):
 ```
 
 输出结果：
+
 ```
 Topic 0:
  - machine: 0.5126
@@ -4881,7 +5114,7 @@ Topic 1:
  - is: -0.0000
 ```
 
-## LDA主题模型示例
+# LDA主题模型示例
 
 ```python
 import gensim
@@ -4915,6 +5148,7 @@ pprint(lda_model.print_topics(num_topics=2, num_words=5))
 ```
 
 输出结果：
+
 ```
 Topics:
 [(0,
@@ -4923,7 +5157,7 @@ Topics:
   '0.070*"machines" + 0.070*"computer" + 0.070*"science" + 0.070*"engineering" + 0.070*"combines"')]
 ```
 
-## HDP主题模型示例
+# HDP主题模型示例
 
 ```python
 import gensim
@@ -4957,6 +5191,7 @@ pprint(hdp_model.print_topics(num_topics=2, num_words=5))
 ```
 
 输出结果：
+
 ```
 Topics:
 [(0,
@@ -4965,7 +5200,7 @@ Topics:
   '0.107*emissions + 0.107*carbon + 0.107*reduce + 0.107*sources + 0.107*energy')]
 ```
 
-## 模型一致性评估与新文档预测
+# 模型一致性评估与新文档预测
 
 ```python
 from gensim.models.coherencemodel import CoherenceModel
@@ -4977,6 +5212,7 @@ print(f"Coherence Score: {coherence_lda}")
 ```
 
 输出结果：
+
 ```
 Coherence Score: 0.4705210160925866
 ```
@@ -4992,12 +5228,13 @@ pprint(hdp_model[new_doc_bow])
 ```
 
 输出结果：
+
 ```
 Topic Distribution for the new document:
 [(0, 0.6891036362224583), (1, 0.31089636377754165)]
 ```
 
-## NLTK文本摘要
+# NLTK文本摘要
 
 ```python
 pip install nltk
@@ -5107,88 +5344,147 @@ print(summary)
 自然语言处理（NLP）是语言学、计算机科学和人工智能的一个子领域，专注于计算机与人类语言之间的交互，特别是如何编程计算机来处理和分析大量的自然语言数据。
 ```
 
-## 示例文档
+# 示例文档
+
+```python
 documents = [
     "The cat sat on the mat",
     "The dog chased the ball",
     "The bird flew in the sky"
 ]
+```
 
-## 创建一个词项-文档矩阵（独热编码）
+# 创建一个词项-文档矩阵（独热编码）
+
+```python
 from sklearn.feature_extraction.text import CountVectorizer
+
 vectorizer = CountVectorizer()
 term_document_matrix = vectorizer.fit_transform(documents)
+```
 
-## 执行奇异值分解（SVD）
+# 执行奇异值分解（SVD）
+
+```python
 from sklearn.decomposition import TruncatedSVD
+
 svd = TruncatedSVD(n_components=2)  # 将维度降至2以进行可视化
 lsa_matrix = svd.fit_transform(term_document_matrix)
+```
 
-## 降维后的词项和文档表示（主题）
+# 降维后的词项和文档表示（主题）
+
+```python
 terms = vectorizer.get_feature_names_out()
 lsa_topics = svd.components_
+```
 
-## 打印结果（示例）
-print("Terms:", terms)
-print("Reduced Document Representations (Topics):")
-print(lsa_matrix)
-print("Reduced Term Representations (Topics):")
-print(lsa_topics)
+# 打印结果（示例）
+
+
+
+`print("Terms:", terms)`
+
+`print("Reduced Document Representations (Topics):")`
+
+`print(lsa_matrix)`
+
+`print("Reduced Term Representations (Topics):")`
+
+`print(lsa_topics)`
 
 ## 示例文档
+
+```python
 documents = [
     "The cat sat on the mat",
     "The dog chased the ball",
     "The bird flew in the sky"
 ]
+```
 
 ## 创建一个词项-文档矩阵（独热编码）
+
+```python
 from sklearn.feature_extraction.text import CountVectorizer
+
 vectorizer = CountVectorizer()
 term_document_matrix = vectorizer.fit_transform(documents)
+```
 
 ## 执行奇异值分解（SVD）
+
+```python
 from sklearn.decomposition import TruncatedSVD
+
 svd = TruncatedSVD(n_components=2)  # 将维度降至2以进行可视化
 lsa_matrix = svd.fit_transform(term_document_matrix)
+```
 
 ## 降维后的词项和文档表示（主题）
+
+```python
 terms = vectorizer.get_feature_names_out()
 lsa_topics = svd.components_
+```
 
 ## 打印结果（示例）
+
+```python
 print("Terms:", terms)
 print("Reduced Document Representations (Topics):")
 print(lsa_matrix)
 print("Reduced Term Representations (Topics):")
 print(lsa_topics)
+```
 
 ## 示例文本和摘要（带标签的数据）
+
+```python
 text = "The quick brown fox jumps over the lazy dog. Today is a beautiful day. The sun is shining brightly."
 summary = "The quick brown fox jumps over the lazy dog. Today is a beautiful day." # 包含了重要的句子
+```
 
 ## 预处理文本（分词等）
+
+```python
 # ... (省略号 - shuohuohao - 预处理代码的占位符)
+```
 
 ## 特征工程（词频、句子位置等）
+
+```python
 # ... (省略号 - shuohuohao - 特征工程代码的占位符)
+```
 
 ## 训练数据（特征和标签）
+
+```python
 X = features  # 从文本中提取的特征
 y = labels    # 标签，指示句子是否重要（1）或不重要（0）
+```
 
 ## 训练一个监督学习模型（逻辑回归示例）
+
+```python
 from sklearn.linear_model import LogisticRegression
+
 model = LogisticRegression()
 model.fit(X, y)
+```
 
 ## 用于摘要的新文本
+
+```python
 new_text = "This is a new piece of text to be summarized."
 
 # 预处理并从新文本中提取特征
 new_X = # 对 new_text 应用预处理和特征工程
+```
 
 ## 使用训练好的模型预测重要句子
+
+```python
 predicted_important_indices = model.predict(new_X)
 
 # 使用预测的重要句子生成摘要
@@ -5198,29 +5494,47 @@ for i, sentence in enumerate(new_text.split(".")):
         summary.append(sentence)
 
 print("Summary:", " ".join(summary))
+```
 
+```python
 text = "The quick brown fox jumps over the lazy dog. Today is a beautiful day. The sun is shining brightly."
 summary = "The quick brown fox jumps over the lazy dog. Today is a beautiful day."
+```
 
 ## 预处理文本（分词等）
+
+```python
 # ... (省略号 - shuohuohao - 预处理代码的占位符)
+```
 
 ## 特征工程（词频、句子位置等）
+
+```python
 # ... (省略号 - shuohuohao - 特征工程代码的占位符)
+```
 
 ## 训练数据（特征和标签）
+
+```python
 X = features  # 从文本中提取的特征
 y = labels    # 标签，指示句子是否重要（1）或不重要（0）
+```
 
+```python
 from sklearn.linear_model import LogisticRegression
+
 model = LogisticRegression()
 model.fit(X, y)
+```
 
+```python
 new_text = "This is a new piece of text to be summarized."
 
 # 预处理并从新文本中提取特征
 new_X = # 对 new_text 应用预处理和特征工程
+```
 
+```python
 predicted_important_indices = model.predict(new_X)
 
 summary = []
@@ -5229,9 +5543,13 @@ for i, sentence in enumerate(new_text.split(".")):
         summary.append(sentence)
 
 print("Summary:", " ".join(summary))
+```
 
+```bash
 pip install transformers
+```
 
+```python
 from transformers import BartForConditionalGeneration, BartTokenizer
 
 # 加载预训练的 BART 模型和分词器
@@ -5251,7 +5569,9 @@ summary = tokenizer.decode(summary_ids[0], skip_special_tokens=True)
 
 print("Summary:")
 print(summary)
+```
 
+```python
 from transformers import BartForConditionalGeneration, BartTokenizer
 
 model_name = "facebook/bart-large-cnn"
@@ -5263,12 +5583,13 @@ text = """Natural language processing (NLP) is a subfield of linguistics, comput
 inputs = tokenizer.encode("summarize: " + text, return_tensors="pt", max_length=512, truncation=True)
 
 summary_ids = model.generate(inputs, max_length=150, min_length=40, length_penalty=2.0, num_beams=4, early_stopping=True)
-
 summary = tokenizer.decode(summary_ids[0], skip_special_tokens=True)
 
 print("Summary:")
 print(summary)
+```
 
+```python
 from transformers import T5ForConditionalGeneration, T5Tokenizer
 
 # 加载预训练的 T5 模型和分词器
@@ -5288,12 +5609,15 @@ summary = tokenizer.decode(summary_ids[0], skip_special_tokens=True)
 
 print("Summary:")
 print(summary)
+```
 
+```python
 from transformers import T5ForConditionalGeneration, T5Tokenizer
 
 model_name = "t5-small"
 model = T5ForConditionalGeneration.from_pretrained(model_name)
 tokenizer = T5Tokenizer.from_pretrained(model_name)
+```
 
 自然语言处理（NLP）是语言学、计算机科学和人工智能的一个子领域，专注于计算机与人类语言之间的交互，特别是如何编程计算机来处理和分析大量的自然语言数据。自然语言处理中的挑战通常涉及语音识别、自然语言理解和自然语言生成。
 
@@ -5315,6 +5639,7 @@ print(summary)
 ```
 
 摘要：
+
 自然语言处理（NLP）是语言学、计算机科学和人工智能的一个子领域，专注于计算机与人类语言之间的交互。它涉及编程计算机来处理和分析大量的自然语言数据，通常包括语音识别、自然语言理解和自然语言生成等任务。
 
 ```python
@@ -5351,6 +5676,14 @@ def score_sentences(sentences):
     return sentence_scores
 ```
 
+
+
+# 文本摘要生成方法
+
+## 基于 TextRank 的摘要生成
+
+### 选择排名靠前的句子
+
 ```python
 # 选择排名靠前的句子
 def select_sentences(sentence_scores, num_sentences=2):
@@ -5358,6 +5691,8 @@ def select_sentences(sentence_scores, num_sentences=2):
     selected_sentences = [sentence[0] for sentence in sentence_scores[:num_sentences]]
     return selected_sentences
 ```
+
+### 生成摘要
 
 ```python
 # 生成摘要
@@ -5371,8 +5706,11 @@ print("Summary:")
 print(summary)
 ```
 
-摘要：
+**摘要：**
+
 机器学习广泛应用于图像识别、自然语言处理和自动驾驶等各种应用中。机器学习是人工智能的一个子集。
+
+### 完整实现
 
 ```python
 import nltk
@@ -5431,8 +5769,11 @@ print("Summary:")
 print(summary)
 ```
 
-摘要：
+**摘要：**
+
 机器学习广泛应用于图像识别、自然语言处理和自动驾驶等各种应用中。机器学习是人工智能的一个子集。
+
+## 基于 BART 模型的摘要生成
 
 ```python
 from transformers import BartForConditionalGeneration, BartTokenizer
@@ -5456,8 +5797,11 @@ print("Summary:")
 print(summary)
 ```
 
-摘要：
+**摘要：**
+
 机器学习是人工智能的一个子集，它使用算法和统计模型来执行无需明确指令的任务。它广泛应用于图像识别、自然语言处理和自动驾驶，依赖于模式和推理，而非预定义规则。
+
+## 基于 T5 模型的摘要生成
 
 ```python
 from transformers import T5ForConditionalGeneration, T5Tokenizer
@@ -5481,16 +5825,27 @@ print("Summary:")
 print(summary)
 ```
 
-摘要：
+**摘要：**
+
 机器学习是人工智能的一个子集，它使用算法和统计模型来执行无需明确指令的任务。它广泛应用于图像识别、自然语言处理和自动驾驶，依赖于模式和推理。
 
 机器学习是人工智能的一个子集，它使用算法和统计模型来执行任务，无需明确的指令。它广泛应用于图像识别、自然语言处理和自动驾驶等领域，依赖于模式和推理，而非预定义的规则。
 
 机器学习是人工智能的一个子集，它使用算法和统计模型来执行任务，无需明确的指令。它广泛应用于图像识别、自然语言处理和自动驾驶等领域，依赖于模式和推理。
 
+## 环境安装
+
 ```python
 pip install tensorflow
 ```
+
+
+
+# 基于 Seq2Seq 的机器翻译模型
+
+## 数据准备
+
+以下代码使用 TensorFlow 和 Keras 构建一个简单的序列到序列（Seq2Seq）模型，用于将英语短句翻译为法语。首先，我们准备训练数据：
 
 ```python
 import numpy as np
@@ -5516,7 +5871,13 @@ target_texts = [
     "Bonjour.",
     "Bonne nuit."
 ]
+```
 
+## 文本分词与序列填充
+
+接下来，我们对输入和输出文本进行分词，并将序列填充到相同长度：
+
+```python
 # Tokenize the data
 input_tokenizer = Tokenizer()
 input_tokenizer.fit_on_texts(input_texts)
@@ -5537,7 +5898,13 @@ target_sequences = pad_sequences(target_sequences, maxlen=target_maxlen, padding
 # Split target sequences into input and output sequences
 target_input_sequences = target_sequences[:, :-1]
 target_output_sequences = target_sequences[:, 1:]
+```
 
+## 构建 Seq2Seq 模型
+
+模型由编码器（Encoder）和解码器（Decoder）两部分组成。编码器将输入序列编码为上下文向量，解码器根据该向量逐步生成翻译结果：
+
+```python
 # Build the Seq2Seq model
 latent_dim = 256
 
@@ -5565,7 +5932,13 @@ model.compile(optimizer='adam', loss='sparse_categorical_crossentropy')
 # Train the model
 model.fit([input_sequences, target_input_sequences], target_output_sequences,
           batch_size=64, epochs=100, validation_split=0.2)
+```
 
+## 推理模型
+
+训练完成后，我们分别构建编码器和解码器的推理模型，用于实际的翻译预测：
+
+```python
 # Inference models for translation
 # Encoder model
 encoder_model = Model(encoder_inputs, encoder_states)
@@ -5581,7 +5954,13 @@ decoder_outputs = decoder_dense(decoder_outputs)
 decoder_model = Model(
     [decoder_inputs] + decoder_states_inputs,
     [decoder_outputs] + decoder_states)
+```
 
+## 序列解码函数
+
+`decode_sequence()` 函数负责将编码后的输入序列逐步解码为翻译文本：
+
+```python
 # Function to decode the sequence
 def decode_sequence(input_seq):
     # Encode the input as state vectors.
@@ -5618,7 +5997,13 @@ def decode_sequence(input_seq):
         states_value = [h, c]
 
     return decoded_sentence
+```
 
+## 模型测试
+
+最后，我们对训练数据中的前五个句子进行翻译测试：
+
+```python
 # Test the model
 for seq_index in range(5):
     input_seq = input_sequences[seq_index: seq_index + 1]
@@ -5627,6 +6012,10 @@ for seq_index in range(5):
     print('Input sentence:', input_texts[seq_index])
     print('Decoded sentence:', decoded_sentence)
 ```
+
+## 完整代码（无注释版）
+
+以下是去除注释后的完整代码，便于直接运行：
 
 ```python
 import numpy as np
@@ -5707,23 +6096,41 @@ decoder_model = Model(
     [decoder_outputs] + decoder_states)
 ```
 
+```python
 def decode_sequence(input_seq):
+
     states_value = encoder_model.predict(input_seq)
+
     target_seq = np.zeros((1, 1))
+
     target_seq[0, 0] = target_tokenizer.word_index['bonjour']
+
     stop_condition = False
+
     decoded_sentence = ''
+
     while not stop_condition:
+
         output_tokens, h, c = decoder_model.predict([target_seq] + states_value)
+
         sampled_token_index = np.argmax(output_tokens[0, -1, :])
+
         sampled_word = target_tokenizer.index_word[sampled_token_index]
+
         decoded_sentence += ' ' + sampled_word
-        if (sampled_word == '.' or len(decoded_sentence) > target_maxlen):
-            stop_condition = True
-        target_seq = np.zeros((1, 1))
-        target_seq[0, 0] = sampled_token_index
-        states_value = [h, c]
-    return decoded_sentence
+```
+
+
+
+```
+if (sampled_word == '.' or len(decoded_sentence) > target_maxlen):
+    stop_condition = True
+
+target_seq = np.zeros((1, 1))
+target_seq[0, 0] = sampled_token_index
+states_value = [h, c]
+
+return decoded_sentence
 
 for seq_index in range(5):
     input_seq = input_sequences[seq_index: seq_index + 1]
@@ -5731,7 +6138,9 @@ for seq_index in range(5):
     print('-')
     print('输入句子:', input_texts[seq_index])
     print('解码句子:', decoded_sentence)
+```
 
+```
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Model
@@ -5820,11 +6229,13 @@ decoder_state_input_h = Input(shape=(latent_dim,))
 decoder_state_input_c = Input(shape=(latent_dim,))
 decoder_states_inputs = [decoder_state_input_h, decoder_state_input_c]
 decoder_hidden_state_input = Input(shape=(input_maxlen, latent_dim))
+
 decoder_outputs, state_h, state_c = decoder_lstm(
     decoder_embedding, initial_state=decoder_states_inputs)
 attention_output = attention([decoder_outputs, decoder_hidden_state_input])
 decoder_concat_input = Concatenate(axis=-1)([decoder_outputs, attention_output])
 decoder_outputs = decoder_dense(decoder_concat_input)
+
 decoder_model = Model(
     [decoder_inputs] + [decoder_hidden_state_input] + decoder_states_inputs,
     [decoder_outputs] + [state_h, state_c])
@@ -5844,6 +6255,7 @@ def decode_sequence(input_seq):
     # 对一批序列进行采样循环
     stop_condition = False
     decoded_sentence = ''
+
     while not stop_condition:
         output_tokens, h, c = decoder_model.predict(
             [target_seq] + [encoder_outputs] + states_value)
@@ -5874,7 +6286,9 @@ for seq_index in range(5):
     print('-')
     print('输入句子:', input_texts[seq_index])
     print('解码句子:', decoded_sentence)
+```
 
+```
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Model
@@ -5956,23 +6370,37 @@ model.fit([input_sequences, target_input_sequences], target_output_sequences,
 
 # 用于翻译的推理模型
 # 编码器模型
-encoder_model = Model(encoder_inputs, [encoder_outputs] + encoder_states)
+```
 
-# 解码器模型
-decoder_state_input_h = Input(shape=(latent_dim,))
-decoder_state_input_c = Input(shape=(latent_dim,))
-decoder_states_inputs = [decoder_state_input_h, decoder_state_input_c]
-decoder_hidden_state_input = Input(shape=(input_maxlen, latent_dim))
-decoder_outputs, state_h, state_c = decoder_lstm(
-    decoder_embedding, initial_state=decoder_states_inputs)
-attention_output = attention([decoder_outputs, decoder_hidden_state_input])
-decoder_concat_input = Concatenate(axis=-1)([decoder_outputs, attention_output])
-decoder_outputs = decoder_dense(decoder_concat_input)
-decoder_model = Model(
-    [decoder_inputs] + [decoder_hidden_state_input] + decoder_states_inputs,
-    [decoder_outputs] + [state_h, state_c])
 
-# 解码序列的函数
+
+# 编码器模型
+
+`encoder_model = Model(encoder_inputs, [encoder_outputs] + encoder_states)`
+
+## 解码器模型
+
+`decoder_state_input_h = Input(shape=(latent_dim,))`
+
+`decoder_state_input_c = Input(shape=(latent_dim,))`
+
+`decoder_states_inputs = [decoder_state_input_h, decoder_state_input_c]`
+
+`decoder_hidden_state_input = Input(shape=(input_maxlen, latent_dim))`
+
+`decoder_outputs, state_h, state_c = decoder_lstm(decoder_embedding, initial_state=decoder_states_inputs)`
+
+`attention_output = attention([decoder_outputs, decoder_hidden_state_input])`
+
+`decoder_concat_input = Concatenate(axis=-1)([decoder_outputs, attention_output])`
+
+`decoder_outputs = decoder_dense(decoder_concat_input)`
+
+`decoder_model = Model([decoder_inputs] + [decoder_hidden_state_input] + decoder_states_inputs, [decoder_outputs] + [state_h, state_c])`
+
+### 解码序列的函数
+
+```python
 def decode_sequence(input_seq):
     # 将输入编码为状态向量。
     encoder_outputs, state_h, state_c = encoder_model.predict(input_seq)
@@ -5980,12 +6408,14 @@ def decode_sequence(input_seq):
 
     # 生成长度为1的空目标序列。
     target_seq = np.zeros((1, 1))
+
     # 用起始令牌填充目标序列的第一个令牌。
     target_seq[0, 0] = target_tokenizer.word_index['bonjour']
 
     # 批量序列的采样循环
     stop_condition = False
     decoded_sentence = ''
+
     while not stop_condition:
         output_tokens, h, c = decoder_model.predict(
             [target_seq] + [encoder_outputs] + states_value)
@@ -6008,15 +6438,20 @@ def decode_sequence(input_seq):
         states_value = [h, c]
 
     return decoded_sentence
+```
 
-# 测试模型
+### 测试模型
+
+```python
 for seq_index in range(5):
     input_seq = input_sequences[seq_index: seq_index + 1]
     decoded_sentence = decode_sequence(input_seq)
     print('-')
     print('输入句子:', input_texts[seq_index])
     print('解码句子:', decoded_sentence)
+```
 
+```
 -
 输入句子: Hello.
 解码句子: bonjour .
@@ -6032,9 +6467,15 @@ for seq_index in range(5):
 -
 输入句子: Good night.
 解码句子: bonne nuit .
+```
 
+# 使用 T5 模型进行翻译
+
+```bash
 pip install transformers
+```
 
+```python
 from transformers import T5ForConditionalGeneration, T5Tokenizer
 
 # 加载预训练的T5模型和分词器
@@ -6054,10 +6495,16 @@ translation = tokenizer.decode(output_ids[0], skip_special_tokens=True)
 
 print("翻译结果:")
 print(translation)
+```
 
+```
 翻译结果:
 L'apprentissage automatique est un sous-ensemble de l'intelligence artificielle. Il implique des algorithmes et des modèles statistiques pour effectuer des tâches sans instructions explicites. L'apprentissage automatique est largement utilisé dans diverses applications telles que la reconnaissance d'images, le traitement du langage naturel et la conduite autonome. Il repose sur des modèles et des inférences plutôt que sur des règles prédéfinies.
+```
 
+# 可视化注意力分数
+
+```python
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -6081,7 +6528,11 @@ def visualize_attention(model, tokenizer, text):
 # 可视化示例句子的注意力分数
 sample_text = "translate English to French: How are you?"
 visualize_attention(model, tokenizer, sample_text)
+```
 
+# 构建 Seq2Seq 模型
+
+```python
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Model
@@ -6102,7 +6553,6 @@ input_vocab_size = len(input_tokenizer.word_index) + 1
 
 target_tokenizer = Tokenizer()
 target_tokenizer.fit_on_texts(target_texts)
-
 target_sequences = target_tokenizer.texts_to_sequences(target_texts)
 target_maxlen = max(len(seq) for seq in target_sequences)
 target_vocab_size = len(target_tokenizer.word_index) + 1
@@ -6142,24 +6592,33 @@ model.compile(optimizer='adam', loss='sparse_categorical_crossentropy')
 # 训练模型
 model.fit([input_sequences, target_input_sequences], target_output_sequences,
           batch_size=64, epochs=100, validation_split=0.2)
+```
 
-# 用于翻译的推理模型
-# 编码器模型
-encoder_model = Model(encoder_inputs, encoder_states)
+## 用于翻译的推理模型
 
-# 解码器模型
-decoder_state_input_h = Input(shape=(latent_dim,))
-decoder_state_input_c = Input(shape=(latent_dim,))
-decoder_states_inputs = [decoder_state_input_h, decoder_state_input_c]
-decoder_outputs, state_h, state_c = decoder_lstm(
-    decoder_embedding, initial_state=decoder_states_inputs)
-decoder_states = [state_h, state_c]
-decoder_outputs = decoder_dense(decoder_outputs)
-decoder_model = Model(
-    [decoder_inputs] + decoder_states_inputs,
-    [decoder_outputs] + decoder_states)
+### 编码器模型
 
-# 解码序列的函数
+`encoder_model = Model(encoder_inputs, encoder_states)`
+
+### 解码器模型
+
+`decoder_state_input_h = Input(shape=(latent_dim,))`
+
+`decoder_state_input_c = Input(shape=(latent_dim,))`
+
+`decoder_states_inputs = [decoder_state_input_h, decoder_state_input_c]`
+
+`decoder_outputs, state_h, state_c = decoder_lstm(decoder_embedding, initial_state=decoder_states_inputs)`
+
+`decoder_states = [state_h, state_c]`
+
+`decoder_outputs = decoder_dense(decoder_outputs)`
+
+`decoder_model = Model([decoder_inputs] + decoder_states_inputs, [decoder_outputs] + decoder_states)`
+
+### 解码序列的函数
+
+```python
 def decode_sequence(input_seq):
     # 将输入编码为状态向量。
     states_value = encoder_model.predict(input_seq)
@@ -6173,36 +6632,54 @@ def decode_sequence(input_seq):
     # 批量序列的采样循环
     stop_condition = False
     decoded_sentence = ''
+
     while not stop_condition:
         output_tokens, h, c = decoder_model.predict(
             [target_seq] + states_value)
 
         # 采样一个标记
         sampled_token_index = np.argmax(output_tokens[0, -1, :])
-        sampled_word = target_tokenizer.index_word[sampled_token_index]
-        decoded_sentence += ' ' + sampled_word
+```
 
-        # 退出条件：达到最大长度或找到停止标记。
-        if (sampled_word == '.' or
-            len(decoded_sentence) > target_maxlen):
-            stop_condition = True
 
-        # 更新目标序列（长度为1）。
-        target_seq = np.zeros((1, 1))
-        target_seq[0, 0] = sampled_token_index
 
-        # 更新状态
-        states_value = [h, c]
+`sampled_word = target_tokenizer.index_word[sampled_token_index]`
 
-    return decoded_sentence
+`decoded_sentence += ' ' + sampled_word`
 
-# 测试模型
+退出条件：达到最大长度或找到停止标记。
+
+```
+if (sampled_word == '.' or
+    len(decoded_sentence) > target_maxlen):
+    stop_condition = True
+```
+
+更新目标序列（长度为1）。
+
+```
+target_seq = np.zeros((1, 1))
+target_seq[0, 0] = sampled_token_index
+```
+
+更新状态
+
+```
+states_value = [h, c]
+```
+
+`return decoded_sentence`
+
+## 测试模型
+
+```
 for seq_index in range(5):
     input_seq = input_sequences[seq_index: seq_index + 1]
     decoded_sentence = decode_sequence(input_seq)
     print('-')
     print('输入句子:', input_texts[seq_index])
     print('解码句子:', decoded_sentence)
+```
 
 - 输入句子: Hello.
   解码句子: hola .
@@ -6215,18 +6692,25 @@ for seq_index in range(5):
 - 输入句子: Good night.
   解码句子: buenas noches .
 
+```
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, LSTM, Dense, Embedding, Concatenate, TimeDistributed
 from tensorflow.keras.preprocessing.text import Tokenizer
 from tensorflow.keras.preprocessing.sequence import pad_sequences
+```
 
-# 示例数据
+## 示例数据
+
+```
 input_texts = ["Hello.", "How are you?", "What is your name?", "Good morning.", "Good night."]
 target_texts = ["Hola.", "¿Cómo estás?", "¿Cuál es tu nombre?", "Buenos días.", "Buenas noches."]
+```
 
-# 对数据进行分词
+## 对数据进行分词
+
+```
 input_tokenizer = Tokenizer()
 input_tokenizer.fit_on_texts(input_texts)
 input_sequences = input_tokenizer.texts_to_sequences(input_texts)
@@ -6238,68 +6722,110 @@ target_tokenizer.fit_on_texts(target_texts)
 target_sequences = target_tokenizer.texts_to_sequences(target_texts)
 target_maxlen = max(len(seq) for seq in target_sequences)
 target_vocab_size = len(target_tokenizer.word_index) + 1
+```
 
-# 填充序列
+## 填充序列
+
+```
 input_sequences = pad_sequences(input_sequences, maxlen=input_maxlen, padding='post')
 target_sequences = pad_sequences(target_sequences, maxlen=target_maxlen, padding='post')
+```
 
-# 将目标序列拆分为输入序列和输出序列
+## 将目标序列拆分为输入序列和输出序列
+
+```
 target_input_sequences = target_sequences[:, :-1]
 target_output_sequences = target_sequences[:, 1:]
+```
 
-# 定义带有注意力机制的 Seq2Seq 模型
+## 定义带有注意力机制的 Seq2Seq 模型
+
+```
 latent_dim = 256
+```
 
-# 编码器
+### 编码器
+
+```
 encoder_inputs = Input(shape=(input_maxlen,))
 encoder_embedding = Embedding(input_vocab_size, latent_dim)(encoder_inputs)
 encoder_lstm = LSTM(latent_dim, return_sequences=True, return_state=True)
 encoder_outputs, state_h, state_c = encoder_lstm(encoder_embedding)
 encoder_states = [state_h, state_c]
+```
 
-# 解码器
+### 解码器
+
+```
 decoder_inputs = Input(shape=(None,))
 decoder_embedding = Embedding(target_vocab_size, latent_dim)(decoder_inputs)
 decoder_lstm = LSTM(latent_dim, return_sequences=True, return_state=True)
 decoder_outputs, _, _ = decoder_lstm(decoder_embedding, initial_state=encoder_states)
+```
 
-# 注意力机制
+### 注意力机制
+
+```
 attention = tf.keras.layers.Attention()([decoder_outputs, encoder_outputs])
 decoder_concat_input = Concatenate(axis=-1)([decoder_outputs, attention])
+```
 
-# 用于生成预测的密集层
+### 用于生成预测的密集层
+
+```
 decoder_dense = TimeDistributed(Dense(target_vocab_size, activation='softmax'))
 decoder_outputs = decoder_dense(decoder_concat_input)
+```
 
-# 定义模型
+### 定义模型
+
+```
 model = Model([encoder_inputs, decoder_inputs], decoder_outputs)
+```
 
-# 编译模型
+### 编译模型
+
+```
 model.compile(optimizer='adam', loss='sparse_categorical_crossentropy')
+```
 
-# 训练模型
+### 训练模型
+
+```
 model.fit([input_sequences, target_input_sequences], target_output_sequences,
           batch_size=64, epochs=100, validation_split=0.2)
+```
 
-# 用于翻译的推理模型
-# 编码器模型
+## 用于翻译的推理模型
+
+### 编码器模型
+
+```
 encoder_model = Model(encoder_inputs, [encoder_outputs] + encoder_states)
+```
 
-# 解码器模型
+### 解码器模型
+
+```
 decoder_state_input_h = Input(shape=(latent_dim,))
 decoder_state_input_c = Input(shape=(latent_dim,))
 decoder_states_inputs = [decoder_state_input_h, decoder_state_input_c]
 decoder_hidden_state_input = Input(shape=(input_maxlen, latent_dim))
+
 decoder_outputs, state_h, state_c = decoder_lstm(
     decoder_embedding, initial_state=decoder_states_inputs)
 attention_output = attention([decoder_outputs, decoder_hidden_state_input])
 decoder_concat_input = Concatenate(axis=-1)([decoder_outputs, attention_output])
 decoder_outputs = decoder_dense(decoder_concat_input)
+
 decoder_model = Model(
     [decoder_inputs] + [decoder_hidden_state_input] + decoder_states_inputs,
     [decoder_outputs] + [state_h, state_c])
+```
 
-# 解码序列的函数
+## 解码序列的函数
+
+```
 def decode_sequence(input_seq):
     # 将输入编码为状态向量。
     encoder_outputs, state_h, state_c = encoder_model.predict(input_seq)
@@ -6314,6 +6840,7 @@ def decode_sequence(input_seq):
     # 批量序列的采样循环
     stop_condition = False
     decoded_sentence = ''
+
     while not stop_condition:
         output_tokens, h, c = decoder_model.predict(
             [target_seq] + [encoder_outputs] + states_value)
@@ -6336,15 +6863,18 @@ def decode_sequence(input_seq):
         states_value = [h, c]
 
     return decoded_sentence
+```
 
-# 测试模型
+## 测试模型
+
+```
 for seq_index in range(5):
     input_seq = input_sequences[seq_index: seq_index + 1]
     decoded_sentence = decode_sequence(input_seq)
     print('-')
-
 print('输入句子:', input_texts[seq_index])
 print('解码句子:', decoded_sentence)
+```
 
 - 输入句子: Hello.
   解码句子: hola .
@@ -6357,41 +6887,61 @@ print('解码句子:', decoded_sentence)
 - 输入句子: Good night.
   解码句子: buenas noches .
 
+```
 from transformers import T5ForConditionalGeneration, T5Tokenizer
+```
 
-# 加载预训练的T5模型和分词器
+## 加载预训练的T5模型和分词器
+
+```
 model_name = "t5-small"
 model = T5ForConditionalGeneration.from_pretrained(model_name)
 tokenizer = T5Tokenizer.from_pretrained(model_name)
+```
 
-# 示例文本
+## 示例文本
+
+```
 text = """translate English to Spanish: Machine learning is a subset of artificial intelligence.
 It involves algorithms and statistical models to perform tasks without explicit instructions.
 Machine learning is widely used in various applications such as image recognition,
 natural language processing, and autonomous driving.
 It relies on patterns and inference instead of predefined rules."""
+```
 
-# 对文本进行分词和编码
+## 对文本进行分词和编码
+
+```
 inputs = tokenizer.encode(text, return_tensors="pt", max_length=512, truncation=True)
+```
 
-# 生成翻译
+## 生成翻译
+
+```
 output_ids = model.generate(inputs, max_length=150, num_beams=4, early_stopping=True)
 translation = tokenizer.decode(output_ids[0], skip_special_tokens=True)
-
 print("翻译结果:")
 print(translation)
+```
 
 翻译结果:
+
+```
 El aprendizaje automático es un subconjunto de la inteligencia artificial.
 Implica algoritmos y modelos estadísticos para realizar tareas sin instrucciones explícitas.
 El aprendizaje automático se utiliza ampliamente en diversas aplicaciones como el reconocimiento de imágenes,
 el procesamiento del lenguaje natural y la conducción autónoma.
 Se basa en patrones e inferencias en lugar de reglas predefinidas.
+```
 
+```
 import matplotlib.pyplot as plt
 import seaborn as sns
+```
 
-# 可视化注意力分数的函数
+## 可视化注意力分数的函数
+
+```
 def visualize_attention(model, tokenizer, text):
     inputs = tokenizer.encode(text, return_tensors="pt", max_length=512, truncation=True)
     outputs = model.generate(inputs, output_attentions=True)
@@ -6407,80 +6957,135 @@ def visualize_attention(model, tokenizer, text):
     plt.xlabel("输入词元")
     plt.ylabel("输出词元")
     plt.show()
+```
 
-# 可视化示例句子的注意力分数
+## 可视化示例句子的注意力分数
+
+```
 sample_text = "translate English to Spanish: How are you?"
 visualize_attention(model, tokenizer, sample_text)
+```
 
-input_seq = pad_sequences(input_tokenizer.texts_to_sequences(["Good evening."]),
-maxlen=input_maxlen, padding='post')
-seq2seq_translation = decode_sequence(input_seq)
-print("Seq2Seq翻译结果:", seq2seq_translation)
 
-input_seq = pad_sequences(input_tokenizer.texts_to_sequences(["Good evening."]),
-maxlen=input_maxlen, padding='post')
-attention_translation = decode_sequence(input_seq)
-print("带注意力的Seq2Seq翻译结果:", attention_translation)
 
-text = "translate English to Spanish: Good evening."
-inputs = tokenizer.encode(text, return_tensors="pt", max_length=512, truncation=True)
-output_ids = model.generate(inputs, max_length=50, num_beams=4, early_stopping=True)
-transformer_translation = tokenizer.decode(output_ids[0], skip_special_tokens=True)
-print("Transformer (T5)翻译结果:", transformer_translation)
+`input_seq = pad_sequences(input_tokenizer.texts_to_sequences(["Good evening."]), maxlen=input_maxlen, padding='post')`
+
+`seq2seq_translation = decode_sequence(input_seq)`
+
+`print("Seq2Seq翻译结果:", seq2seq_translation)`
+
+`input_seq = pad_sequences(input_tokenizer.texts_to_sequences(["Good evening."]), maxlen=input_maxlen, padding='post')`
+
+`attention_translation = decode_sequence(input_seq)`
+
+`print("带注意力的Seq2Seq翻译结果:", attention_translation)`
+
+`text = "translate English to Spanish: Good evening."`
+
+`inputs = tokenizer.encode(text, return_tensors="pt", max_length=512, truncation=True)`
+
+`output_ids = model.generate(inputs, max_length=50, num_beams=4, early_stopping=True)`
+
+`transformer_translation = tokenizer.decode(output_ids[0], skip_special_tokens=True)`
+
+`print("Transformer (T5)翻译结果:", transformer_translation)`
 
 Seq2Seq翻译结果: buenas noches .
+
 带注意力的Seq2Seq翻译结果: buenas noches .
+
 Transformer (T5)翻译结果: buenas noches .
 
+```
 def chatbot_response(user_input):
+
     responses = {
+
         "hello": "你好！今天我能为您做些什么？",
+
         "hi": "嗨！有什么可以帮您的？",
+
         "how are you?": "我只是一个聊天机器人，但我在这里帮助您！",
+
         "what is your name?": "我是ChatBot，您的虚拟助手。",
+
         "bye": "再见！祝您有美好的一天！"
+
     }
 
     user_input = user_input.lower()
+
     return responses.get(user_input, "抱歉，我不太明白。您能换种方式表达吗？")
 
 # 测试聊天机器人
-while True:
-    user_input = input("您: ")
-    if user_input.lower() == "exit":
-        print("ChatBot: 再见！祝您有美好的一天！")
-        break
-    response = chatbot_response(user_input)
-    print(f"ChatBot: {response}")
 
+while True:
+
+    user_input = input("您: ")
+
+    if user_input.lower() == "exit":
+
+        print("ChatBot: 再见！祝您有美好的一天！")
+
+        break
+
+    response = chatbot_response(user_input)
+
+    print(f"ChatBot: {response}")
+```
+
+```
 def chatbot_response(user_input):
+
     responses = {
+
         "hello": "你好！今天我能为您做些什么？",
+
         "hi": "嗨！有什么可以帮您的？",
+
         "how are you?": "我只是一个聊天机器人，但我在这里帮助您！",
+
         "what is your name?": "我是ChatBot，您的虚拟助手。",
+
         "bye": "再见！祝您有美好的一天！"
+
     }
 
     user_input = user_input.lower()
+
     return responses.get(user_input, "抱歉，我不太明白。您能换种方式表达吗？")
 
 # 测试聊天机器人
+
 while True:
+
     user_input = input("您: ")
+
     if user_input.lower() == "exit":
+
         print("ChatBot: 再见！祝您有美好的一天！")
+
         break
+
     response = chatbot_response(user_input)
+
     print(f"ChatBot: {response}")
+```
 
 您: Hello
+
 ChatBot: 你好！今天我能为您做些什么？
+
 您: What is your name?
+
 ChatBot: 我是ChatBot，您的虚拟助手。
+
 您: How are you?
+
 ChatBot: 我只是一个聊天机器人，但我在这里帮助您！
+
 您: Exit
+
 ChatBot: 再见！祝您有美好的一天！
 
 首先，如果您尚未安装，请安装OpenAI Python客户端库：
@@ -6539,7 +7144,6 @@ openai.api_key = 'your-api-key'
 ```
 
 ```
-python
 def ecommerce_chatbot(user_input):
     # 为特定问题预定义的回复
     predefined_responses = {
@@ -6577,145 +7181,215 @@ while True:
     print(f"电商机器人: {response}")
 ```
 
+```
 import openai
 
 # 替换为你自己的 OpenAI API 密钥
+
 openai.api_key = 'your-api-key'
 
 def healthcare_chatbot(user_input):
+
     # 针对特定问题的预定义回复
+
     predefined_responses = {
+
         "what should I do if I have a fever?": "如果你发烧了，重要的是休息、保持水分并监测体温。如果持续不退，请咨询医疗专业人士。",
+
         "can I schedule an appointment?": "当然可以！请提供您希望预约的日期和时间。",
+
         "what are your office hours?": "我们的办公室开放时间为周一至周五，上午8点至下午5点。",
+
         "where is your clinic located?": "我们的诊所位于美国健康市健康大道456号。"
+
     }
 
     # 检查输入是否与任何预定义回复匹配
+
     user_input_lower = user_input.lower()
+
     if user_input_lower in predefined_responses:
+
         return predefined_responses[user_input_lower]
 
     # 如果没有匹配的预定义回复，则使用 GPT-4 生成更动态的回复
+
     response = openai.Completion.create(
+
         engine="gpt-4",
+
         prompt=f"User: {user_input}\nHealthcare Bot:",
+
         max_tokens=150,
+
         n=1,
+
         stop=None,
+
         temperature=0.7,
+
     )
 
     return response.choices[0].text.strip()
 
 # 测试聊天机器人
-while True:
-    user_input = input("You: ")
-    if user_input.lower() == "exit":
-        print("Healthcare Bot: 感谢您的咨询！祝您健康！")
-        break
-    response = healthcare_chatbot(user_input)
-    print(f"Healthcare Bot: {response}")
 
+while True:
+
+    user_input = input("You: ")
+
+    if user_input.lower() == "exit":
+
+        print("Healthcare Bot: 感谢您的咨询！祝您健康！")
+
+        break
+
+    response = healthcare_chatbot(user_input)
+
+    print(f"Healthcare Bot: {response}")
+```
+
+```
 def rule_based_chatbot(user_input):
+
     responses = {
+
         "hello": "你好！今天我能为您做些什么？",
+
         "hi": "嗨！有什么可以帮您的？",
+
         "how are you?": "我只是一个聊天机器人，但我在这里帮助您！",
+
         "what is your name?": "我是 ChatBot，您的虚拟助手。",
+
         "bye": "再见！祝您有美好的一天！"
+
     }
 
     user_input = user_input.lower()
+
     return responses.get(user_input, "抱歉，我不明白您的意思。您能换种方式表达吗？")
 
 # 测试聊天机器人
+
 while True:
+
     user_input = input("You: ")
+
     if user_input.lower() == "exit":
+
         print("ChatBot: 再见！祝您有美好的一天！")
+
         break
+
     response = rule_based_chatbot(user_input)
+
     print(f"ChatBot: {response}")
+```
 
-TF(t, d) = \frac{\text{术语 } t \text{ 在文档 } d \text{ 中出现的次数}}{\text{文档 } d \text{ 中的术语总数}}
+`TF(t, d) = \frac{\text{术语 } t \text{ 在文档 } d \text{ 中出现的次数}}{\text{文档 } d \text{ 中的术语总数}}`
 
-IDF(t) = \log \left( \frac{\text{文档总数}}{\text{包含术语 } t \text{ 的文档数}} \right)
+`IDF(t) = \log \left( \frac{\text{文档总数}}{\text{包含术语 } t \text{ 的文档数}} \right)`
 
-TF-IDF(t, d) = TF(t, d) \times IDF(t)
+`TF-IDF(t, d) = TF(t, d) \times IDF(t)`
 
-余弦相似度 = $\frac{\vec{A} \cdot \vec{B}}{\|\vec{A}\| \|\vec{B}\|}$
+余弦相似度 = `\frac{\vec{A} \cdot \vec{B}}{\|\vec{A}\| \|\vec{B}\|}`
 
-- $(\vec{A})$ 和 $(\vec{B})$ 是相关的向量。
-- $(\vec{A} \cdot \vec{B})$ 表示向量的点积。
-- $(\|\vec{A}\|)$ 和 $(\|\vec{B}\|)$ 表示向量的模（或长度）。
+- `(\vec{A})` 和 `(\vec{B})` 是相关的向量。
 
+- `(\vec{A} \cdot \vec{B})` 表示向量的点积。
+
+- `(\|\vec{A}\|)` 和 `(\|\vec{B}\|)` 表示向量的模（或长度）。
+
+```
 from sklearn.feature_extraction.text import TfidfVectorizer
+
 from sklearn.metrics.pairwise import cosine_similarity
 
 corpus = [
+
     "你好！今天我能为您做些什么？",
+
     "嗨！有什么可以帮您的？",
+
     "我只是一个聊天机器人，但我在这里帮助您！",
+
     "我是 ChatBot，您的虚拟助手。",
+
     "再见！祝您有美好的一天！"
+
 ]
 
 vectorizer = TfidfVectorizer()
+
 X = vectorizer.fit_transform(corpus)
 
 def retrieval_based_chatbot(user_input):
+
     user_input_vector = vectorizer.transform([user_input])
+
     similarities = cosine_similarity(user_input_vector, X)
+
     response_index = similarities.argmax()
+
     return corpus[response_index]
 
 # 测试聊天机器人
-while True:
-    user_input = input("You: ")
-    if user_input.lower() == "exit":
-        print("ChatBot: 再见！祝您有美好的一天！")
-        break
-    response = retrieval_based_chatbot(user_input)
-    print(f"ChatBot: {response}")
 
+while True:
+
+    user_input = input("You: ")
+
+    if user_input.lower() == "exit":
+
+        print("ChatBot: 再见！祝您有美好的一天！")
+
+        break
+
+    response = retrieval_based_chatbot(user_input)
+
+    print(f"ChatBot: {response}")
+```
+
+```
 from sklearn.feature_extraction.text import TfidfVectorizer
+
 from sklearn.metrics.pairwise import cosine_similarity
 
 corpus = [
+
     "我只是一个聊天机器人，但我在这里帮助您！",
+
     "我是 ChatBot，您的虚拟助手。",
+
     "再见！祝您有美好的一天！"
+
 ]
 
 vectorizer = TfidfVectorizer()
+
 X = vectorizer.fit_transform(corpus)
 
 def hybrid_chatbot(user_input):
+
     rule_based_responses = {
+
         "hello": "你好！今天我能为您做些什么？",
+
         "hi": "嗨！有什么可以帮您的？",
+
         "bye": "再见！祝您有美好的一天！"
+
     }
+```
 
-    user_input_lower = user_input.lower()
-    if user_input_lower in rule_based_responses:
-        return rule_based_responses[user_input_lower]
-    else:
-        user_input_vector = vectorizer.transform([user_input])
-        similarities = cosine_similarity(user_input_vector, X)
-        response_index = similarities.argmax()
-        return corpus[response_index]
 
-# 测试聊天机器人
-while True:
-    user_input = input("You: ")
-    if user_input.lower() == "exit":
-        print("ChatBot: 再见！祝您有美好的一天！")
-        break
-    response = hybrid_chatbot(user_input)
-    print(f"ChatBot: {response}")
 
+# 混合聊天机器人实现
+
+## 基于规则的聊天机器人
+
+```python
 def rule_based_chatbot(user_input):
     responses = {
         "hello": "你好！今天我能为您做些什么？",
@@ -6728,16 +7402,24 @@ def rule_based_chatbot(user_input):
 
     user_input = user_input.lower()
     return responses.get(user_input, "抱歉，我不明白您的意思。您能换种方式表达吗？")
+```
 
-# 测试聊天机器人
+### 测试聊天机器人
+
+```python
 while True:
     user_input = input("You: ")
     if user_input.lower() == "exit":
         print("ChatBot: 再见！祝您有美好的一天！")
         break
+
     response = rule_based_chatbot(user_input)
     print(f"ChatBot: {response}")
+```
 
+## 基于检索的聊天机器人
+
+```python
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -6755,16 +7437,24 @@ def retrieval_based_chatbot(user_input):
     similarities = cosine_similarity(user_input_vector, X)
     response_index = similarities.argmax()
     return corpus[response_index]
+```
 
-# 测试聊天机器人
+### 测试聊天机器人
+
+```python
 while True:
     user_input = input("You: ")
     if user_input.lower() == "exit":
         print("ChatBot: 再见！祝您有美好的一天！")
         break
+
     response = retrieval_based_chatbot(user_input)
     print(f"ChatBot: {response}")
+```
 
+## 基于生成的聊天机器人
+
+```python
 # 模拟预训练 Seq2Seq 模型的回复
 pretrained_responses = {
     "hello": "你好！今天我能为您做些什么？",
@@ -6776,16 +7466,24 @@ pretrained_responses = {
 def generative_chatbot(user_input):
     user_input = user_input.lower()
     return pretrained_responses.get(user_input, "我还在学习中。您能换种方式表达吗？")
+```
 
-# 测试聊天机器人
+### 测试聊天机器人
+
+```python
 while True:
     user_input = input("You: ")
     if user_input.lower() == "exit":
         print("ChatBot: 再见！保重！")
         break
+
     response = generative_chatbot(user_input)
     print(f"ChatBot: {response}")
+```
 
+## 混合聊天机器人
+
+```python
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -6806,6 +7504,7 @@ def hybrid_chatbot(user_input):
     }
 
     user_input_lower = user_input.lower()
+
     if user_input_lower in rule_based_responses:
         return rule_based_responses[user_input_lower]
     else:
@@ -6813,18 +7512,22 @@ def hybrid_chatbot(user_input):
         similarities = cosine_similarity(user_input_vector, X)
         response_index = similarities.argmax()
         return corpus[response_index]
+```
 
-# 测试聊天机器人
+### 测试聊天机器人
 
 ```python
 while True:
     user_input = input("You: ")
     if user_input.lower() == "exit":
-        print("ChatBot: Goodbye! Have a great day!")
+        print("ChatBot: 再见！祝您有美好的一天！")
         break
+
     response = hybrid_chatbot(user_input)
     print(f"ChatBot: {response}")
 ```
+
+## 增强版混合聊天机器人
 
 ```python
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -6858,16 +7561,22 @@ def enhanced_hybrid_chatbot(user_input):
         similarities = cosine_similarity(user_input_vector, X)
         response_index = similarities.argmax()
         return corpus[response_index]
+```
 
-# 测试聊天机器人
+### 测试聊天机器人
+
+```python
 while True:
     user_input = input("You: ")
     if user_input.lower() == "exit":
         print("ChatBot: Goodbye! Have a great day!")
         break
+
     response = enhanced_hybrid_chatbot(user_input)
     print(f"ChatBot: {response}")
 ```
+
+# 智能助手项目
 
 首先，我们需要创建一个项目文件夹，并在其中建立以下目录结构：
 
@@ -6887,7 +7596,7 @@ app.py
 requirements.txt
 ```
 
-接下来，我们编写主程序文件 `app.py`。
+接下来，我们编写主程序文件`app.py`。
 
 ```python
 from flask import Flask, request, jsonify
@@ -6914,7 +7623,7 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
-最后，我们需要安装所需的依赖库。在 `requirements.txt` 文件中添加以下内容：
+最后，我们需要安装所需的依赖库。在`requirements.txt`文件中添加以下内容：
 
 ```
 flask
@@ -6951,7 +7660,15 @@ nltk
 }
 ```
 
-https://www.cuantum.tech/post/mastering-json-creating-handling-and-working-with-json-files
+参考链接：https://www.cuantum.tech/post/mastering-json-creating-handling-and-working-with-json-files
+
+
+
+# NLP 意图识别与任务管理代码示例
+
+## 1. 数据准备与模型训练
+
+### 1.1 加载意图数据并构建特征
 
 ```python
 import json
@@ -6986,7 +7703,11 @@ y = np.array(labels)
 
 # 将数据划分为训练集和测试集
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+```
 
+### 1.2 构建并训练模型
+
+```python
 # 构建模型
 model = Sequential()
 model.add(Dense(128, input_shape=(X_train.shape[1],), activation='relu'))
@@ -7009,52 +7730,7 @@ with open('models/label_encoder.pickle', 'wb') as file:
     pickle.dump(label_encoder, file)
 ```
 
-```python
-import json
-import numpy as np
-import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Dropout
-from sklearn.preprocessing import LabelEncoder
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.model_selection import train_test_split
-
-with open('data/intents.json') as file:
-    intents = json.load(file)
-
-patterns = []
-tags = []
-for intent in intents['intents']:
-    for pattern in intent['patterns']:
-        patterns.append(pattern)
-        tags.append(intent['tag'])
-
-label_encoder = LabelEncoder()
-labels = label_encoder.fit_transform(tags)
-
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(patterns).toarray()
-y = np.array(labels)
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-model = Sequential()
-model.add(Dense(128, input_shape=(X_train.shape[1],), activation='relu'))
-model.add(Dropout(0.5))
-model.add(Dense(64, activation='relu'))
-model.add(Dropout(0.5))
-model.add(Dense(len(label_encoder.classes_), activation='softmax'))
-
-model.compile(loss='sparse_categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
-
-model.fit(X_train, y_train, epochs=100, batch_size=8, verbose=1, validation_data=(X_test, y_test))
-
-model.save('models/nlp_model.h5')
-with open('models/tokenizer.pickle', 'wb') as file:
-    pickle.dump(vectorizer, file)
-with open('models/label_encoder.pickle', 'wb') as file:
-    pickle.dump(label_encoder, file)
-```
+### 1.3 使用 SMOTE 平衡数据集
 
 ```python
 from imblearn.over_sampling import SMOTE
@@ -7076,6 +7752,10 @@ X_train, X_test, y_train, y_test = train_test_split(X_resampled, y_resampled, te
 model.fit(X_train, y_train, epochs=100, batch_size=8, verbose=1, validation_data=(X_test, y_test))
 ```
 
+## 2. 意图预测引擎
+
+### 2.1 加载预训练模型
+
 ```python
 import json
 import numpy as np
@@ -7095,11 +7775,12 @@ with open('models/label_encoder.pickle', 'rb') as file:
     label_encoder = pickle.load(file)
 
 # 初始化词形还原器
+lemmatizer = WordNetLemmatizer()
 ```
 
-```python
-lemmatizer = WordNetLemmatizer()
+### 2.2 定义预处理与预测函数
 
+```python
 # 定义预处理函数
 def preprocess_text(text):
     text = text.lower()
@@ -7121,6 +7802,10 @@ user_input = "Can you set a reminder?"
 predicted_intent = predict_intent(user_input)
 print(f"Predicted Intent: {predicted_intent}")
 ```
+
+## 3. 外部 API 集成
+
+### 3.1 天气查询功能
 
 ```python
 import requests
@@ -7147,6 +7832,10 @@ city = "New York"
 weather_update = get_weather(city)
 print(f"Weather Update: {weather_update}")
 ```
+
+## 4. 任务管理器功能
+
+### 4.1 提醒事项的增删查
 
 ```python
 import json
@@ -7199,6 +7888,14 @@ print(delete_reminder("Buy groceries"))
 print(view_reminders())
 ```
 
+
+
+# 聊天机器人系统代码示例
+
+以下代码展示了聊天机器人的核心逻辑、Web 服务集成以及相关测试。
+
+## 1. 核心聊天逻辑
+
 ```python
 from nlp_engine import predict_intent
 from api_integration import get_weather
@@ -7229,6 +7926,8 @@ while True:
     print(f"ChatBot: {response}")
 ```
 
+## 2. 模型评估
+
 ```python
 from sklearn.metrics import classification_report
 
@@ -7239,6 +7938,8 @@ y_pred_classes = np.argmax(y_pred, axis=1)
 # 打印分类报告
 print(classification_report(y_test, y_pred_classes, target_names=label_encoder.classes_))
 ```
+
+## 3. 性能测试
 
 ```python
 import time
@@ -7257,11 +7958,17 @@ response_time = measure_response_time(user_input)
 print(f"Response Time: {response_time} seconds")
 ```
 
+## 4. 环境准备
+
 ```bash
 pip install Flask
 ```
 
-# app.py
+## 5. Web 服务集成
+
+### 5.1 基础 API 服务
+
+文件：`app.py`
 
 ```python
 from flask import Flask, request, jsonify
@@ -7300,6 +8007,8 @@ def chat():
 if __name__ == '__main__':
     app.run(debug=True)
 ```
+
+### 5.2 Facebook Messenger 集成
 
 ```python
 from flask import Flask, request
@@ -7344,6 +8053,8 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
+#### 依赖库说明
+
 ```python
 from flask import Flask, request
 import requests
@@ -7351,9 +8062,11 @@ import requests
 app = Flask(__name__)
 ```
 
-Flask：用于创建应用程序的Web框架。
-request：用于处理传入的HTTP请求。
-requests：一个用于向Facebook Messenger API发起HTTP请求的库。
+- `Flask`：用于创建应用程序的Web框架。
+- `request`：用于处理传入的HTTP请求。
+- `requests`：一个用于向Facebook Messenger API发起HTTP请求的库。
+
+#### 消息发送函数
 
 ```python
 PAGE_ACCESS_TOKEN = 'your_facebook_page_access_token'
@@ -7368,7 +8081,9 @@ def send_message(recipient_id, message_text):
     requests.post(url, headers=headers, json=payload)
 ```
 
-# app.py
+## 6. 增强版 API 服务（含反馈功能）
+
+文件：`app.py`
 
 ```python
 from flask import Flask, request, jsonify
@@ -7416,6 +8131,8 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
+### 6.1 Webhook 验证端点
+
 ```python
 @app.route('/webhook', methods=['GET'])
 def webhook_verification():
@@ -7426,6 +8143,8 @@ def webhook_verification():
         return challenge
     return '验证失败', 403
 ```
+
+### 6.2 Webhook 消息接收端点
 
 ```python
 @app.route('/webhook', methods=['POST'])
@@ -7442,10 +8161,14 @@ def webhook():
     return 'OK', 200
 ```
 
+### 6.3 应用启动入口
+
 ```python
 if __name__ == '__main__':
     app.run(debug=True)
 ```
+
+## 7. 反馈数据示例
 
 ```json
 {
@@ -7455,6 +8178,8 @@ if __name__ == '__main__':
     "comment": "响应迅速且准确。"
 }
 ```
+
+
 
 ```json
 {
@@ -7642,7 +8367,7 @@ news_aggregator_chatbot/
 └── requirements.txt
 ```
 
-## 意图定义 (intents.json)
+## 意图定义 (`intents.json`)
 
 ```json
 {
@@ -7657,86 +8382,13 @@ news_aggregator_chatbot/
 }
 ```
 
-## 自然语言处理引擎 (nlp_engine.py)
+## 自然语言处理引擎 (`nlp_engine.py`)
 
-```python
-import json
-import numpy as np
-import tensorflow as tf
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Dense, Dropout
-from sklearn.preprocessing import LabelEncoder
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.model_selection import train_test_split
-import nltk
-from nltk.corpus import stopwords
-from nltk.stem import WordNetLemmatizer
-import string
-import pickle
 
-# Download NLTK resources
-nltk.download('punkt')
-nltk.download('stopwords')
-nltk.download('wordnet')
 
-# Load the updated intents file
-with open('data/intents.json') as file:
-    intents = json.load(file)
+# 新闻获取与处理模块
 
-# Initialize lemmatizer
-lemmatizer = WordNetLemmatizer()
-
-# Define preprocessing function
-def preprocess_text(text):
-    text = text.lower()
-    tokens = nltk.word_tokenize(text)
-    tokens = [word for word in tokens if word not in string.punctuation and word not in stopwords.words('english')]
-    tokens = [lemmatizer.lemmatize(word) for word in tokens]
-    return ' '.join(tokens)
-
-# Preprocess patterns and extract corresponding tags
-patterns = []
-tags = []
-for intent in intents['intents']:
-    for pattern in intent['patterns']:
-        patterns.append(preprocess_text(pattern))
-        tags.append(intent['tag'])
-
-# Encode the tags
-label_encoder = LabelEncoder()
-labels = label_encoder.fit_transform(tags)
-
-# Vectorize the patterns
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(patterns).toarray()
-y = np.array(labels)
-
-# Split the data into training and test sets
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-# Build the model
-model = Sequential()
-model.add(Dense(128, input_shape=(X_train.shape[1],), activation='relu'))
-model.add(Dropout(0.5))
-model.add(Dense(64, activation='relu'))
-model.add(Dropout(0.5))
-model.add(Dense(len(label_encoder.classes_), activation='softmax'))
-
-# Compile the model
-model.compile(loss='sparse_categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
-
-# Train the model
-model.fit(X_train, y_train, epochs=100, batch_size=8, verbose=1, validation_data=(X_test, y_test))
-
-# Save the model and tokenizer
-model.save('models/nlp_model.h5')
-with open('models/vectorizer.pickle', 'wb') as file:
-    pickle.dump(vectorizer, file)
-with open('models/label_encoder.pickle', 'wb') as file:
-    pickle.dump(label_encoder, file)
-```
-
-## 新闻获取模块 (news_fetcher.py)
+## 新闻获取模块 (`news_fetcher.py`)
 
 ```python
 import requests
@@ -7761,7 +8413,7 @@ news_update = get_news()
 print(f"News Update: {news_update}")
 ```
 
-## 应用主程序 (app.py)
+## 应用主程序 (`app.py`)
 
 ```python
 import logging
@@ -7799,7 +8451,7 @@ def chat():
     return jsonify({'response': response})
 ```
 
-## 新闻源配置 (news_sources.json)
+## 新闻源配置 (`news_sources.json`)
 
 ```json
 {
@@ -7850,7 +8502,9 @@ fetch_news()
 
 参考链接：https://www.cuantum.tech/post/mastering-json-creating-handling-and-working-with-json-files
 
-首先，我们需要导入必要的库。NLTK 是一个强大的自然语言处理库，提供了分词、停用词过滤和词形还原等功能。
+# 文本预处理与向量化
+
+首先，我们需要导入必要的库。`NLTK` 是一个强大的自然语言处理库，提供了分词、停用词过滤和词形还原等功能。
 
 ```python
 import json
@@ -7862,7 +8516,7 @@ import string
 import pickle
 ```
 
-接下来，我们需要下载 NLTK 的相关数据包，包括分词器、停用词列表和词形还原所需的 WordNet 数据。
+接下来，我们需要下载 `NLTK` 的相关数据包，包括分词器、停用词列表和词形还原所需的 `WordNet` 数据。
 
 ```python
 nltk.download('punkt')
@@ -7878,11 +8532,11 @@ lemmatizer = WordNetLemmatizer()
 
 现在，我们定义一个文本预处理函数。这个函数将执行以下步骤：
 
-1.  将文本转换为小写。
-2.  对文本进行分词。
-3.  移除标点符号和停用词。
-4.  对每个词进行词形还原。
-5.  将处理后的词重新组合成一个字符串。
+1. 将文本转换为小写。
+2. 对文本进行分词。
+3. 移除标点符号和停用词。
+4. 对每个词进行词形还原。
+5. 将处理后的词重新组合成一个字符串。
 
 ```python
 def preprocess_text(text):
@@ -7925,6 +8579,14 @@ contents = [article["content"] for article in preprocessed_articles]
 X = vectorizer.fit_transform(contents)
 ```
 
+
+
+# 新闻聚合聊天机器人项目文档
+
+## 数据持久化
+
+将向量化器（`vectorizer`）和向量化后的文章数据（`X`）保存到本地文件，以便后续使用：
+
 ```python
 with open('models/vectorizer.pickle', 'wb') as file:
     pickle.dump(vectorizer, file)
@@ -7932,7 +8594,11 @@ with open('data/vectorized_articles.pickle', 'wb') as file:
     pickle.dump(X, file)
 ```
 
-## summarizer.py
+## 摘要生成模块
+
+### 抽取式摘要（`summarizer.py`）
+
+该模块基于词频统计实现抽取式文本摘要，核心函数为`summarize_text(text, num_sentences=3)`：
 
 ```python
 import nltk
@@ -7982,7 +8648,9 @@ summary = summarize_text(text)
 print(f"Summary: {summary}")
 ```
 
-## summarizer.py
+### 生成式摘要（`summarizer.py`）
+
+该模块基于`transformers`库的预训练模型实现生成式摘要，核心函数为`abstractive_summarize_text(text, max_length=130, min_length=30)`：
 
 ```python
 from transformers import pipeline
@@ -8002,6 +8670,10 @@ Natural language processing (NLP) is a subfield of linguistics, computer science
 abstract_summary = abstractive_summarize_text(text)
 print(f"Abstractive Summary: {abstract_summary}")
 ```
+
+## 主题建模（LDA）
+
+使用`gensim`库对预处理后的文章进行主题建模，训练LDA模型并保存：
 
 ```python
 import gensim
@@ -8035,15 +8707,25 @@ for topic in topics:
     print(topic)
 
 # Save the LDA model and dictionary
-```
-
 lda_model.save('models/lda_model')
 dictionary.save('models/dictionary.gensim')
+```
 
+## Web应用部署
+
+### 环境准备
+
+安装`Flask`框架：
+
+```bash
 pip install Flask
+```
 
-app.py
+### 主应用（`app.py`）
 
+创建Flask应用，集成新闻获取、摘要生成和文章分类功能：
+
+```python
 from flask import Flask, request, jsonify, render_template
 from nlp_engine import preprocess_text, categorize_article
 from summarizer import summarize_text, abstractive_summarize_text
@@ -8065,17 +8747,21 @@ def get_news():
 def summarize():
     article = request.form.get('article')
     summary_type = request.form.get('summary_type')
-
     if summary_type == 'extractive':
         summary = summarize_text(article)
     else:
         summary = abstractive_summarize_text(article)
-
     return jsonify({'summary': summary})
 
 if __name__ == '__main__':
     app.run(debug=True)
+```
 
+### 前端页面（`index.html`）
+
+提供新闻类别选择、新闻展示和摘要生成功能的用户界面：
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8102,7 +8788,6 @@ if __name__ == '__main__':
         </form>
         <div id="news-articles" class="mt-4"></div>
     </div>
-
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script>
         $(document).ready(function() {
@@ -8128,9 +8813,14 @@ if __name__ == '__main__':
     </script>
 </body>
 </html>
+```
 
+### 扩展功能
+
+在`app.py`中添加文章分类和摘要生成的路由：
+
+```python
 # app.py
-
 @app.route('/categorize', methods=['POST'])
 def categorize():
     article = request.form.get('article')
@@ -8141,15 +8831,22 @@ def categorize():
 def summarize_article():
     article = request.form.get('article')
     summary_type = request.form.get('summary_type')
-
     if summary_type == 'extractive':
         summary = summarize_text(article)
     else:
         summary = abstractive_summarize_text(article)
-
     return jsonify({'summary': summary})
+```
 
-# 更新HTML模板以包含摘要和分类功能
+
+
+`summary = abstractive_summarize_text(article)`
+
+`return jsonify({'summary': summary})`
+
+## 更新HTML模板以包含摘要和分类功能
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8176,7 +8873,6 @@ def summarize_article():
         </form>
         <div id="news-articles" class="mt-4"></div>
     </div>
-
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script>
         $(document).ready(function() {
@@ -8211,8 +8907,11 @@ def summarize_article():
     </script>
 </body>
 </html>
+```
 
-# 定义文章分类函数
+## 定义文章分类函数
+
+```python
 def categorize_article(article):
     bow = dictionary.doc2bow(nltk.word_tokenize(article.lower()))
     topics = lda_model.get_document_topics(bow)
@@ -8227,8 +8926,11 @@ def categorize_article_route():
     article = request.form.get('article')
     category = categorize_article(article)
     return jsonify({'category': category})
+```
 
-# 用于文章分类的HTML模板
+## 用于文章分类的HTML模板
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8255,48 +8957,49 @@ def categorize_article_route():
         </form>
         <div id="news-articles" class="mt-4"></div>
     </div>
-
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script>$(document).ready(function() {
-    $('#news-form').on('submit', function(event) {
-        event.preventDefault();
-        const category = $('#category').val();
-        $.post('/get_news', { category: category }, function(data) {
-            let articlesHtml = '<div class="list-group">';
-            data.forEach(article => {
-                articlesHtml += `
-                    <div class="list-group-item">
-                        <h5 class="mb-1">${article.title}</h5>
-                        <p class="mb-1">${article.description}</p>
-                        <small>${article.source} - ${article.publishedAt}</small>
-                        <button class="btn btn-secondary btn-sm mt-2" onclick="categorizeArticle('${article.content}')">分类</button>
-                        <div class="category mt-2" id="category-${article.title}"></div>
-                        <button class="btn btn-secondary btn-sm mt-2" onclick="summarizeArticle('${article.content}')">摘要</button>
-                        <div class="summary mt-2" id="summary-${article.title}"></div>
-                    </div>
-                `;
+    <script>
+        $(document).ready(function() {
+            $('#news-form').on('submit', function(event) {
+                event.preventDefault();
+                const category = $('#category').val();
+                $.post('/get_news', { category: category }, function(data) {
+                    let articlesHtml = '<div class="list-group">';
+                    data.forEach(article => {
+                        articlesHtml += `
+                            <div class="list-group-item">
+                                <h5 class="mb-1">${article.title}</h5>
+                                <p class="mb-1">${article.description}</p>
+                                <small>${article.source} - ${article.publishedAt}</small>
+                                <button class="btn btn-secondary btn-sm mt-2" onclick="categorizeArticle('${article.content}')">分类</button>
+                                <div class="category mt-2" id="category-${article.title}"></div>
+                                <button class="btn btn-secondary btn-sm mt-2" onclick="summarizeArticle('${article.content}')">摘要</button>
+                                <div class="summary mt-2" id="summary-${article.title}"></div>
+                            </div>
+                        `;
+                    });
+                    articlesHtml += '</div>';
+                    $('#news-articles').html(articlesHtml);
+                });
             });
-            articlesHtml += '</div>';
-            $('#news-articles').html(articlesHtml);
         });
-    });
-});
 
-function summarizeArticle(article) {
-    const summaryType = 'extractive'; // 或 'abstractive'
-    $.post('/summarize_article', { article: article, summary_type: summaryType }, function(data) {
-        $('#summary-' + article.title).html('<p>' + data.summary + '</p>');
-    });
-}
+        function summarizeArticle(article) {
+            const summaryType = 'extractive'; // 或 'abstractive'
+            $.post('/summarize_article', { article: article, summary_type: summaryType }, function(data) {
+                $('#summary-' + article.title).html('<p>' + data.summary + '</p>');
+            });
+        }
 
-function categorizeArticle(article) {
-    $.post('/categorize_article', { article: article }, function(data) {
-        $('#category-' + article.title).html('<p>' + data.category.join(', ') + '</p>');
-    });
-}
-</script>
+        function categorizeArticle(article) {
+            $.post('/categorize_article', { article: article }, function(data) {
+                $('#category-' + article.title).html('<p>' + data.category.join(', ') + '</p>');
+            });
+        }
+    </script>
 </body>
 </html>
+```
 
 ## evaluate.py
 
@@ -8320,7 +9023,7 @@ predicted_categories_flat = [item for sublist in predicted_categories for item i
 print(classification_report(true_categories_flat, predicted_categories_flat))
 ```
 
-# app.py
+## app.py
 
 ```python
 feedback_data = []
@@ -8331,6 +9034,14 @@ def feedback():
     feedback_data.append(user_feedback)
     return jsonify({'message': '感谢您的反馈！'})
 ```
+
+
+
+# 新闻聚合聊天机器人
+
+## 前端界面
+
+以下是一个基于 `HTML`、`Bootstrap` 和 `jQuery` 的新闻聚合聊天机器人前端页面。用户可以选择新闻类别，获取新闻列表，并对每篇文章进行分类、摘要和评分反馈。
 
 ```html
 <!DOCTYPE html>
@@ -8428,7 +9139,11 @@ def feedback():
 </html>
 ```
 
-## evaluate.py
+## 性能评估
+
+### 响应时间测量
+
+以下脚本用于测量摘要功能的响应时间，通过记录请求发送前和接收响应后的时间差来计算。
 
 ```python
 import time
@@ -8448,7 +9163,9 @@ response_time = measure_response_time("http://localhost:5000/summarize_article",
 print(f"摘要响应时间：{response_time} 秒")
 ```
 
-# Heroku
+## 部署到 Heroku
+
+### 登录与创建应用
 
 ```bash
 heroku login
@@ -8458,9 +9175,15 @@ heroku login
 heroku create your-app-name
 ```
 
+### 配置应用
+
+在 `Procfile` 中指定启动命令：
+
 ```
 web: python app.py
 ```
+
+在 `requirements.txt` 中列出依赖：
 
 ```
 Flask
@@ -8470,6 +9193,8 @@ gensim
 transformers
 ```
 
+### 推送代码
+
 ```bash
 git init
 git add .
@@ -8477,9 +9202,17 @@ git commit -m "Initial commit"
 git push heroku master
 ```
 
+### 打开应用
+
 ```bash
 heroku open
 ```
+
+## 后端实现
+
+### Flask 应用与 Facebook Messenger 集成
+
+以下代码展示了如何使用 `Flask` 构建后端，并集成 Facebook Messenger 的 Webhook 来接收和回复消息。
 
 ```python
 from flask import Flask, request
@@ -8490,6 +9223,7 @@ app = Flask(__name__)
 PAGE_ACCESS_TOKEN = 'your_facebook_page_access_token'
 ```
 
+```python
 def send_message(recipient_id, message_text):
     url = f"https://graph.facebook.com/v11.0/me/messages?access_token={PAGE_ACCESS_TOKEN}"
     headers = {"Content-Type": "application/json"}
@@ -8498,7 +9232,9 @@ def send_message(recipient_id, message_text):
         "message": {"text": message_text}
     }
     requests.post(url, headers=headers, json=payload)
+```
 
+```python
 @app.route('/webhook', methods=['GET'])
 def webhook_verification():
     mode = request.args.get('hub.mode')
@@ -8507,7 +9243,9 @@ def webhook_verification():
     if mode == 'subscribe' and token == 'your_verify_token':
         return challenge
     return 'Verification failed', 403
+```
 
+```python
 @app.route('/webhook', methods=['POST'])
 def webhook():
     data = request.json
@@ -8520,10 +9258,20 @@ def webhook():
                     response_text = summarize_text(message_text)  # 修改为调用适当的摘要函数
                     send_message(sender_id, response_text)
     return 'OK', 200
+```
 
+```python
 if __name__ == '__main__':
     app.run(debug=True)
+```
 
+## 项目结构
+
+### 情感分析仪表盘
+
+以下是一个情感分析仪表盘项目的目录结构，包含数据、模型、脚本、模板和静态资源等模块。
+
+```
 sentiment_analysis_dashboard/
 ├── data/
 │   ├── raw_data/
@@ -8542,11 +9290,15 @@ sentiment_analysis_dashboard/
 │   └── js/
 ├── app.py
 └── requirements.txt
+```
 
-app.py
+## 数据处理与模型训练
 
-Kaggle
+### 数据加载与划分
 
+使用 `pandas` 和 `sklearn` 加载 IMDB 电影评论数据集，并将其划分为训练集和测试集。
+
+```python
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
@@ -8562,10 +9314,15 @@ train_data, test_data = train_test_split(data, test_size=0.2, random_state=42)
 # 保存训练集和测试集
 train_data.to_csv('data/processed_data/train_data.csv', index=False)
 test_data.to_csv('data/processed_data/test_data.csv', index=False)
+```
 
+### 文本预处理
+
+使用 `NLTK` 库进行文本预处理，包括小写转换、分词、移除标点符号和停用词，以及词形还原。
+
+```python
 import nltk
 from nltk.corpus import stopwords
-
 from nltk.stem import WordNetLemmatizer
 from sklearn.feature_extraction.text import TfidfVectorizer
 import string
@@ -8586,90 +9343,162 @@ def preprocess_text(text):
     # 对文本进行分词
     tokens = nltk.word_tokenize(text)
     # 移除标点符号和停用词
-    tokens = [word for word in tokens if word not in string.punctuation and word not in stopwords.words('english')]
-    # 对词元进行词形还原
-    tokens = [lemmatizer.lemmatize(word) for word in tokens]
+    tokens = [token for token in tokens if token not in string.punctuation and token not in stopwords.words('english')]
+    # 词形还原
+    tokens = [lemmatizer.lemmatize(token) for token in tokens]
     return ' '.join(tokens)
+```
 
-# 对训练集和测试集应用预处理
+
+
+# 文本预处理与模型训练代码
+
+## 1. 文本预处理
+
+### 1.1 去除标点与停用词
+
+```python
+tokens = [word for word in tokens if word not in string.punctuation and word not in stopwords.words('english')]
+```
+
+### 1.2 词形还原
+
+```python
+tokens = [lemmatizer.lemmatize(word) for word in tokens]
+return ' '.join(tokens)
+```
+
+### 1.3 应用预处理
+
+```python
 train_data['review'] = train_data['review'].apply(preprocess_text)
 test_data['review'] = test_data['review'].apply(preprocess_text)
+```
 
-# 保存预处理后的数据
+### 1.4 保存预处理后的数据
+
+```python
 train_data.to_csv('data/processed_data/train_data_preprocessed.csv', index=False)
 test_data.to_csv('data/processed_data/test_data_preprocessed.csv', index=False)
+```
 
-# 对预处理后的文本进行向量化
+### 1.5 文本向量化
+
+```python
 vectorizer = TfidfVectorizer(max_features=5000)
 X_train = vectorizer.fit_transform(train_data['review']).toarray()
 X_test = vectorizer.transform(test_data['review']).toarray()
+```
 
-# 保存向量化器和向量化数据
+### 1.6 保存向量化器与数据
+
+```python
 with open('models/vectorizer.pickle', 'wb') as file:
     pickle.dump(vectorizer, file)
+
 with open('data/processed_data/X_train.pickle', 'wb') as file:
     pickle.dump(X_train, file)
+
 with open('data/processed_data/X_test.pickle', 'wb') as file:
     pickle.dump(X_test, file)
+```
 
+## 2. 数据平衡（SMOTE）
+
+### 2.1 加载数据
+
+```python
 from imblearn.over_sampling import SMOTE
 
-# 加载预处理后的数据
 train_data = pd.read_csv('data/processed_data/train_data_preprocessed.csv')
 test_data = pd.read_csv('data/processed_data/test_data_preprocessed.csv')
+```
 
-# 提取特征和标签
+### 2.2 提取特征与标签
+
+```python
 X_train = train_data['review']
 y_train = train_data['sentiment']
 X_test = test_data['review']
 y_test = test_data['sentiment']
+```
 
-# 对预处理后的文本进行向量化
+### 2.3 向量化
+
+```python
 X_train_vectorized = vectorizer.fit_transform(X_train).toarray()
 X_test_vectorized = vectorizer.transform(X_test).toarray()
+```
 
-# 使用 SMOTE 平衡数据集
+### 2.4 应用 SMOTE
+
+```python
 smote = SMOTE(random_state=42)
 X_train_balanced, y_train_balanced = smote.fit_resample(X_train_vectorized, y_train)
+```
 
-# 保存平衡后的数据
+### 2.5 保存平衡后的数据
+
+```python
 with open('data/processed_data/X_train_balanced.pickle', 'wb') as file:
     pickle.dump(X_train_balanced, file)
+
 with open('data/processed_data/y_train_balanced.pickle', 'wb') as file:
     pickle.dump(y_train_balanced, file)
+```
 
+## 3. 逻辑回归模型
+
+### 3.1 加载数据
+
+```python
 import pandas as pd
 import pickle
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
 
-# 加载平衡后的训练数据
 with open('data/processed_data/X_train_balanced.pickle', 'rb') as file:
     X_train = pickle.load(file)
+
 with open('data/processed_data/y_train_balanced.pickle', 'rb') as file:
     y_train = pickle.load(file)
 
-# 加载测试数据
 with open('data/processed_data/X_test.pickle', 'rb') as file:
     X_test = pickle.load(file)
+
 test_data = pd.read_csv('data/processed_data/test_data_preprocessed.csv')
 y_test = test_data['sentiment']
+```
 
-# 训练逻辑回归模型
+### 3.2 训练模型
+
+```python
 model = LogisticRegression(max_iter=1000)
 model.fit(X_train, y_train)
+```
 
-# 保存训练好的模型
+### 3.3 保存模型
+
+```python
 with open('models/logistic_regression_model.pickle', 'wb') as file:
     pickle.dump(model, file)
+```
 
-# 在测试集上评估模型
+### 3.4 评估模型
+
+```python
 y_pred = model.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 print(f'Accuracy: {accuracy}')
 print(classification_report(y_test, y_pred))
+```
 
+## 4. LSTM 模型
+
+### 4.1 导入依赖
+
+```python
 import numpy as np
 import pandas as pd
 import pickle
@@ -8679,18 +9508,27 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, LSTM, Dense, Dropout
 from tensorflow.keras.optimizers import Adam
 from sklearn.metrics import accuracy_score, classification_report
+```
 
-# 加载预处理后的数据
+### 4.2 加载数据
+
+```python
 train_data = pd.read_csv('data/processed_data/train_data_preprocessed.csv')
 test_data = pd.read_csv('data/processed_data/test_data_preprocessed.csv')
+```
 
-# 提取特征和标签
+### 4.3 提取特征与标签
+
+```python
 X_train = train_data['review']
 y_train = train_data['sentiment'].apply(lambda x: 1 if x == 'positive' else 0)
 X_test = test_data['review']
 y_test = test_data['sentiment'].apply(lambda x: 1 if x == 'positive' else 0)
+```
 
-# 对文本进行分词和序列填充
+### 4.4 分词与序列填充
+
+```python
 tokenizer = Tokenizer(num_words=5000, oov_token='<OOV>')
 tokenizer.fit_on_texts(X_train)
 word_index = tokenizer.word_index
@@ -8701,8 +9539,11 @@ X_test_sequences = tokenizer.texts_to_sequences(X_test)
 max_length = 200
 X_train_padded = pad_sequences(X_train_sequences, maxlen=max_length, padding='post', truncating='post')
 X_test_padded = pad_sequences(X_test_sequences, maxlen=max_length, padding='post', truncating='post')
+```
 
-# 构建 LSTM 模型
+### 4.5 构建 LSTM 模型
+
+```python
 embedding_dim = 100
 model = Sequential([
     Embedding(input_dim=5000, output_dim=embedding_dim, input_length=max_length),
@@ -8712,74 +9553,111 @@ model = Sequential([
     Dropout(0.2),
     Dense(1, activation='sigmoid')
 ])
+```
 
-# 编译模型
+### 4.6 编译与训练
+
+```python
 model.compile(optimizer=Adam(learning_rate=0.001), loss='binary_crossentropy', metrics=['accuracy'])
-
-# 训练模型
 history = model.fit(X_train_padded, y_train, epochs=10, batch_size=32, validation_split=0.2)
+```
 
-# 保存训练好的模型和分词器
+### 4.7 保存模型与分词器
+
+```python
 model.save('models/lstm_model.h5')
 with open('models/tokenizer.pickle', 'wb') as file:
     pickle.dump(tokenizer, file)
+```
 
-# 在测试集上评估模型
+### 4.8 评估模型
+
+```python
 y_pred_prob = model.predict(X_test_padded)
 y_pred = (y_pred_prob > 0.5).astype(int)
 accuracy = accuracy_score(y_test, y_pred)
 print(f'Accuracy: {accuracy}')
 print(classification_report(y_test, y_pred))
+```
 
+## 5. 超参数调优
+
+### 5.1 定义参数网格
+
+```python
 from sklearn.model_selection import GridSearchCV
 
-# 定义要调整的超参数
 param_grid = {
     'C': [0.01, 0.1, 1, 10, 100],
     'solver': ['lbfgs', 'liblinear']
 }
+```
 
-# 初始化 GridSearchCV
+### 5.2 执行网格搜索
+
+```python
 grid_search = GridSearchCV(LogisticRegression(max_iter=1000), param_grid, cv=5,
                            scoring='accuracy', verbose=1)
-
-# 执行超参数调优
 grid_search.fit(X_train, y_train)
+```
 
-# 打印最佳参数和对应的分数
+### 5.3 输出最佳参数与分数
+
+```python
 print(f'最佳参数: {grid_search.best_params_}')
 print(f'最佳分数: {grid_search.best_score_}')
+```
 
-# 保存最佳模型
+### 5.4 保存最佳模型
+
+```python
 best_model = grid_search.best_estimator_
 with open('models/best_logistic_regression_model.pickle', 'wb') as file:
     pickle.dump(best_model, file)
+```
 
+## 6. 模型评估与可视化
+
+### 6.1 加载最佳模型
+
+```python
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
-# 加载最佳逻辑回归模型
 with open('models/best_logistic_regression_model.pickle', 'rb') as file:
     best_model = pickle.load(file)
+```
 
-# 在测试集上进行预测
+### 6.2 预测与指标计算
+
+```python
 y_pred = best_model.predict(X_test)
-
-# 计算指标
 accuracy = accuracy_score(y_test, y_pred)
 print(f'准确率: {accuracy}')
 print(classification_report(y_test, y_pred))
+```
 
-# 绘制混淆矩阵
+### 6.3 绘制混淆矩阵
+
+```python
 cm = confusion_matrix(y_test, y_pred, labels=[0, 1])
 disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=['负面', '正面'])
 disp.plot(cmap=plt.cm.Blues)
 plt.show()
+```
 
+## 7. Flask Web 应用
+
+### 7.1 安装 Flask
+
+```bash
 pip install Flask
+```
 
+### 7.2 应用代码
+
+```python
 # app.py
-
 from flask import Flask, request, render_template, jsonify
 import pickle
 import numpy as np
@@ -8812,7 +9690,6 @@ def home():
 def analyze():
     text = request.form['text']
     model_type = request.form['model_type']
-
     preprocessed_text = preprocess_text(text)
 
     if model_type == 'lstm':
@@ -8822,11 +9699,19 @@ def analyze():
         prediction = logistic_regression_model.predict(preprocessed_text)
 
     sentiment = '正面' if prediction[0] == 1 else '负面'
-
     return jsonify({'sentiment': sentiment})
 
 if __name__ == '__main__':
     app.run(debug=True)
+```
+
+
+
+# 情感分析仪表板
+
+## 前端页面
+
+### 情感分析仪表板页面
 
 ```html
 <!DOCTYPE html>
@@ -8873,23 +9758,7 @@ if __name__ == '__main__':
 </html>
 ```
 
-# app.py
-
-import plotly.express as px
-import pandas as pd
-
-@app.route('/visualize', methods=['GET'])
-def visualize():
-    # 用于可视化的示例数据
-    data = {
-        '文本': ['我喜欢这个！', '我讨厌这个！', '这太棒了！', '这太糟糕了！'],
-        '情感': ['正面', '负面', '正面', '负面']
-    }
-    df = pd.DataFrame(data)
-    fig = px.histogram(df, x='情感', title='情感分布')
-    graph_html = fig.to_html(full_html=False)
-
-    return render_template('visualize.html', graph_html=graph_html)
+### 情感分析可视化页面
 
 ```html
 <!DOCTYPE html>
@@ -8911,31 +9780,7 @@ def visualize():
 </html>
 ```
 
-# app.py
-
-import os
-from werkzeug.utils import secure_filename
-
-UPLOAD_FOLDER = 'data/uploads'
-ALLOWED_EXTENSIONS = {'csv'}
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-
-def allowed_file(filename):
-    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
-
-@app.route('/upload', methods=['GET', 'POST'])
-def upload_file():
-    if request.method == 'POST':
-        if 'file' not in request.files:
-            return jsonify({'message': '没有文件部分'})
-        file = request.files['file']
-        if file.filename == '':
-            return jsonify({'message': '未选择文件'})
-        if file and allowed_file(file.filename):
-            filename = secure_filename(file.filename)
-            file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
-            return jsonify({'message': '文件上传成功'})
-    return render_template('upload.html')
+### 上传文本数据页面
 
 ```html
 <!DOCTYPE html>
@@ -8961,8 +9806,58 @@ def upload_file():
 </html>
 ```
 
-# app.py
+## 后端逻辑
 
+### 情感分析路由
+
+```python
+import plotly.express as px
+import pandas as pd
+
+@app.route('/visualize', methods=['GET'])
+def visualize():
+    # 用于可视化的示例数据
+    data = {
+        '文本': ['我喜欢这个！', '我讨厌这个！', '这太棒了！', '这太糟糕了！'],
+        '情感': ['正面', '负面', '正面', '负面']
+    }
+    df = pd.DataFrame(data)
+    fig = px.histogram(df, x='情感', title='情感分布')
+    graph_html = fig.to_html(full_html=False)
+    return render_template('visualize.html', graph_html=graph_html)
+```
+
+### 文件上传路由
+
+```python
+import os
+from werkzeug.utils import secure_filename
+
+UPLOAD_FOLDER = 'data/uploads'
+ALLOWED_EXTENSIONS = {'csv'}
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@app.route('/upload', methods=['GET', 'POST'])
+def upload_file():
+    if request.method == 'POST':
+        if 'file' not in request.files:
+            return jsonify({'message': '没有文件部分'})
+        file = request.files['file']
+        if file.filename == '':
+            return jsonify({'message': '未选择文件'})
+        if file and allowed_file(file.filename):
+            filename = secure_filename(file.filename)
+            file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+            return jsonify({'message': '文件上传成功'})
+    return render_template('upload.html')
+```
+
+### 主应用逻辑
+
+```python
 from flask import Flask, request, render_template, jsonify
 import pickle
 import numpy as np
@@ -9005,19 +9900,14 @@ def home():
 def analyze():
     text = request.form['text']
     model_type = request.form['model_type']
-
     preprocessed_text = preprocess_text(text)
-
     if model_type == 'lstm':
         prediction_prob = lstm_model.predict(preprocessed_text)
         prediction = (prediction_prob > 0.5).astype(int)
     else:
         prediction = logistic_regression_model.predict(preprocessed_text)
-
     sentiment = '正面' if prediction[0] == 1 else '负面'
-
-```python
-return jsonify({'sentiment': sentiment})
+    return jsonify({'sentiment': sentiment})
 
 @app.route('/visualize', methods=['GET'])
 def visualize():
@@ -9026,10 +9916,8 @@ def visualize():
         'Sentiment': ['Positive', 'Negative', 'Positive', 'Negative']
     }
     df = pd.DataFrame(data)
-
     fig = px.histogram(df, x='Sentiment', title='Sentiment Distribution')
     graph_html = fig.to_html(full_html=False)
-
     return render_template('visualize.html', graph_html=graph_html)
 
 @app.route('/upload', methods=['GET', 'POST'])
@@ -9050,6 +9938,14 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
+
+
+# 模型评估与部署
+
+## 模型评估
+
+首先，加载测试数据和预处理后的文本，并准备标签数据：
+
 ```python
 import pandas as pd
 import pickle
@@ -9062,7 +9958,13 @@ with open('data/processed_data/X_test.pickle', 'rb') as file:
     X_test = pickle.load(file)
 
 y_test = test_data['sentiment'].apply(lambda x: 1 if x == 'positive' else 0)
+```
 
+### 逻辑回归模型评估
+
+加载逻辑回归模型并评估其性能：
+
+```python
 # 加载逻辑回归模型
 with open('models/best_logistic_regression_model.pickle', 'rb') as file:
     logistic_regression_model = pickle.load(file)
@@ -9077,7 +9979,13 @@ disp_lr = ConfusionMatrixDisplay(confusion_matrix=cm_lr, display_labels=['Negati
 disp_lr.plot(cmap=plt.cm.Blues)
 plt.title('逻辑回归混淆矩阵')
 plt.show()
+```
 
+### LSTM模型评估
+
+加载LSTM模型并评估其性能：
+
+```python
 # 加载LSTM模型
 from tensorflow.keras.models import load_model
 lstm_model = load_model('models/lstm_model.h5')
@@ -9096,7 +10004,11 @@ plt.title('LSTM混淆矩阵')
 plt.show()
 ```
 
-# app.py
+## Web应用部署
+
+### 反馈接口
+
+在`app.py`中实现反馈收集接口：
 
 ```python
 feedback_data = []
@@ -9108,7 +10020,7 @@ def feedback():
     return jsonify({'message': 'Thank you for your feedback!'})
 ```
 
-# 反馈表单的HTML模板
+### 反馈表单的HTML模板
 
 ```html
 <!DOCTYPE html>
@@ -9161,6 +10073,10 @@ def feedback():
 </html>
 ```
 
+### 响应时间测量
+
+测量情感分析接口的响应时间：
+
 ```python
 import time
 import requests
@@ -9179,7 +10095,9 @@ response_time = measure_response_time('http://localhost:5000/analyze', data)
 print(f'情感分析响应时间: {response_time} 秒')
 ```
 
-# Heroku
+## Heroku部署
+
+首先，登录Heroku并创建应用：
 
 ```bash
 heroku login
@@ -9188,6 +10106,8 @@ heroku login
 ```bash
 heroku create your-app-name
 ```
+
+在`Procfile`中指定启动命令：
 
 ```
 web: python app.py
@@ -9218,6 +10138,8 @@ git push heroku master
 ```bash
 heroku open
 ```
+
+## Slack集成
 
 现在，我们需要创建一个Slack Webhook，以便将数据发送到Slack频道。首先，我们需要在Slack API中创建一个应用，并获取Webhook URL。
 
@@ -9251,6 +10173,8 @@ def slack():
 if __name__ == '__main__':
     app.run(debug=True)
 ```
+
+## 参考资料
 
 www.cuantum.tech/books
 

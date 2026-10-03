@@ -1,3 +1,4 @@
+
 # 机器学习中异常值的处理
 
 > 原文：<https://pub.towardsai.net/handling-outliers-in-machine-learning-f842d8f4c1dc?source=collection_archive---------1----------------------->
@@ -14,8 +15,8 @@
 
 在这篇博客中，我将尝试回答关于离群值的两个最常见的问题。
 
-1.  如何找到他们
-2.  如何处理它们
+1. 如何找到他们
+2. 如何处理它们
 
 ## 什么是离群值？
 
@@ -25,11 +26,9 @@
 
 有三种异常值。
 
-1.**点或全局异常值:**如果数据点的值远在整个数据集之外，则该数据点被视为全局异常值。
-
-2.**上下文(条件)异常值:**如果一个单独的数据实例在特定的上下文或条件下是异常的，那么它被称为上下文异常值。
-
-3.**集体异常值:**当数据点的集合对于整个数据集来说是异常的时，值本身不是异常的。
+1. **点或全局异常值:** 如果数据点的值远在整个数据集之外，则该数据点被视为全局异常值。
+2. **上下文(条件)异常值:** 如果一个单独的数据实例在特定的上下文或条件下是异常的，那么它被称为上下文异常值。
+3. **集体异常值:** 当数据点的集合对于整个数据集来说是异常的时，值本身不是异常的。
 
 ![](img/e83f68df2b348cd0a591918bd84710fa.png)![](img/145f850110a41284bc28d0804655f45b.png)![](img/80dbf1ac95844dcb8acf9632055cd925.png)
 
@@ -41,8 +40,8 @@
 
 有两种基本方法:
 
-1.  百分位
-2.  箱形图
+1. 百分位
+2. 箱形图
 
 ## 百分位
 
@@ -53,11 +52,22 @@
 实际例子:
 
 ```
-**## Let's First Create a Dummy DataFrame With Outliers**
+## Let's First Create a Dummy DataFrame With Outliers
 lst = [random.randint(0,100) for i in range(0,100)]
-**## Adding a manual outlier**
+## Adding a manual outlier
 global_outlier = [300]
-df = pd.DataFrame(lst+global_outlier,columns=['number'])**## Minimum Percentile Value** min_val = df.quantile(0.05)**## Maximum Percentile Value** max_val = df.quantile(0.95)**## Finding All the Outliers** df[(df['number']<min_val[0])| (df['number']>max_val[0])]##############OUTPUT################
+df = pd.DataFrame(lst+global_outlier,columns=['number'])
+
+## Minimum Percentile Value
+min_val = df.quantile(0.05)
+
+## Maximum Percentile Value
+max_val = df.quantile(0.95)
+
+## Finding All the Outliers
+df[(df['number']<min_val[0])| (df['number']>max_val[0])]
+
+##############OUTPUT################
     number
 23    2
 64    1
@@ -83,25 +93,30 @@ df.boxplot(column=['number'])
 
 300 值作为异常值
 
-让我们使用这两种技术，并尝试在像泰坦尼克号这样的真实数据集中发现异常值。访问我的 Github repo，从[**这里**](https://raw.githubusercontent.com/Abhayparashar31/feature-engineering/main/data/titanic_with_no_nan.csv) 下载没有 nan 值的数据集的清理版本。
+让我们使用这两种技术，并尝试在像泰坦尼克号这样的真实数据集中发现异常值。访问我的 Github repo，从[**这里**](https://raw.githubusercontent.com/Abhayparashar31/feature-engineering/main/data/titanic_with_no_nan.csv)下载没有 nan 值的数据集的清理版本。
 
 **百分位数**
 
 ```
-**########## DETECTING OUTLIERS USING PERCENTILE ###############**
+########## DETECTING OUTLIERS USING PERCENTILE ###############
 df = pd.read_csv('data/titanic_with_no_nan.csv')
 max_val = df.Age.quantile(0.95)
 min_val = df.Age.quantile(0.05)
 df2 = df[(df['Age']<min_val) | (df['Age']>max_val)]
-print("Number of Outliers Detected in Age:",df2.shape[0])#########OUTPUT#########
-Number of Outliers Detected in Age: **86**
+print("Number of Outliers Detected in Age:",df2.shape[0])
+
+#########OUTPUT#########
+Number of Outliers Detected in Age: 86
 ```
 
 **方框图**
 
 ```
-**########## DETECTING OUTLIERS USING BOX PLOT ###############**
-df = pd.read_csv('data/titanic_with_no_nan.csv')*### LET'S USE SEABORN BOX PLOTS* import seaborn as sns
+########## DETECTING OUTLIERS USING BOX PLOT ###############
+df = pd.read_csv('data/titanic_with_no_nan.csv')
+
+### LET'S USE SEABORN BOX PLOTS
+import seaborn as sns
 sns.boxplot(df['Age'])
 ```
 
@@ -113,8 +128,8 @@ Titanic 数据集中“**年龄**”列中的异常值
 
 有两种方法可以处理异常值。
 
-1.  移除所有异常值。
-2.  用合适的值替换异常值
+1. 移除所有异常值。
+2. 用合适的值替换异常值
 
 ## 移除所有异常值
 
@@ -127,12 +142,20 @@ import warnings
 import pandas as pd
 warnings.filterwarnings("ignore")
 fig, axes = plt.subplots(1,2)
-plt.tight_layout(0.2)**## DataFrame**
+plt.tight_layout(0.2)
+
+## DataFrame
 df = pd.read_csv('data/titanic_with_no_nan.csv')
-print("Before Shape:",df.shape)**## Max and Min Quantile**
+print("Before Shape:",df.shape)
+
+## Max and Min Quantile
 max_val = df.Age.quantile(0.95)
-min_val = df.Age.quantile(0.05)**## Removing all the outliers**
-df2 = df[(df['Age']>min_val) & (df['Age']<max_val)]**## Visulization**
+min_val = df.Age.quantile(0.05)
+
+## Removing all the outliers
+df2 = df[(df['Age']>min_val) & (df['Age']<max_val)]
+
+## Visulization
 print("After Shape:",df2.shape)
 sns.boxplot(df['Age'],orient='v',ax=axes[0])
 axes[0].title.set_text("Before")
@@ -159,9 +182,19 @@ plt.tight_layout(0.2)
 df = pd.read_csv('data/titanic_with_no_nan.csv')
 print("Previous Shape With Outlier: ",df.shape)
 sns.boxplot(df['Age'],orient='v',ax=axes[0])
-axes[0].title.set_text("Before")**########### HANDLING OUTLIER ######**
+axes[0].title.set_text("Before")
+
+########### HANDLING OUTLIER ######
 max_val = df.Age.quantile(0.95)
-min_val = df.Age.quantile(0.05)df2 = df**####### REPLACING ALL THE Large values with MAX QUANTILE VALUE ####** df2['Age'] = np.where(df2['Age']>max_val,max_val,df2['Age'])print("Shape After Removing Outliers:", df2.shape)sns.boxplot(df2['Age'],orient='v',ax=axes[1])
+min_val = df.Age.quantile(0.05)
+
+df2 = df
+
+####### REPLACING ALL THE Large values with MAX QUANTILE VALUE ####
+df2['Age'] = np.where(df2['Age']>max_val,max_val,df2['Age'])
+
+print("Shape After Removing Outliers:", df2.shape)
+sns.boxplot(df2['Age'],orient='v',ax=axes[1])
 axes[1].title.set_text("After")
 plt.show()
 ```
@@ -176,10 +209,11 @@ IQR 或**四分位数范围**是基于将数据集划分为不同分位数的可
 
 IQR 等于 Q3 减去 Q1。
 
-Q1 = df . column . quantile(0.25)
-Q3 = df . column . quantile(0.75)
+`Q1 = df.column.quantile(0.25)`
 
-IQR = Q3-Q1
+`Q3 = df.column.quantile(0.75)`
+
+`IQR = Q3-Q1`
 
 计算 IQR 后，我们计算下限和上限，然后简单地丢弃所有小于或大于限制的值，并相应地用下限和上限替换它们。
 
@@ -195,15 +229,26 @@ fig, axes = plt.subplots(1,2)
 plt.tight_layout(0.2)
 print("Previous Shape With Outlier: ",df.shape)
 sns.boxplot(df['Age'],orient='v',ax=axes[0])
-axes[0].title.set_text("Before")########### HANDLING OUTLIER ######
+axes[0].title.set_text("Before")
+
+########### HANDLING OUTLIER ######
 Q1 = df.Age.quantile(0.25)
 Q3 = df.Age.quantile(0.75)
-print(Q1,Q3)IQR = Q3-Q1
-print(IQR)lower_limit = Q1 - 1.5*IQR
+print(Q1,Q3)
+
+IQR = Q3-Q1
+print(IQR)
+
+lower_limit = Q1 - 1.5*IQR
 upper_limit = Q3 + 1.5*IQR
-print(lower_limit,upper_limit)df2 = df
+print(lower_limit,upper_limit)
+
+df2 = df
 df2['Age'] = np.where(df2['Age']>upper_limit,upper_limit,df2['Age'])
-df2['Age'] = np.where(df2['Age']<lower_limit,lower_limit,df2['Age'])print("Shape After Removing Outliers:", df2.shape)sns.boxplot(df2['Age'],orient='v',ax=axes[1])
+df2['Age'] = np.where(df2['Age']<lower_limit,lower_limit,df2['Age'])
+
+print("Shape After Removing Outliers:", df2.shape)
+sns.boxplot(df2['Age'],orient='v',ax=axes[1])
 axes[1].title.set_text("After")
 plt.show()
 ```
@@ -215,16 +260,18 @@ plt.show()
 发现异常值并处理它们并不总是那么容易。在这种情况下，我们可以使用对异常值不敏感的不同的机器学习模型。
 
 ```
-1\. Naivye Bayes Classifier--- Not Sensitive To Outliers
-2\. SVM-------- Not Sensitive To Outliers
-3\. Decision Tree Regressor or Classifier---- Not Sensitive
-4\. Ensemble(RF,XGboost,GB)------------Not Sensitive
-5\. KNN--------------------------- Not Sensitive6\. Linear Regression------------- Sensitive
-7\. Logistic Regression----------- Sensitive 
-8\. Kmeans------------------------ Sensitive
-9\. Hierarichal------------------- Sensitive
-10\. PCA-------------------------- Sensitive
-11\. Neural Networks-------------- Sensitive
+1. Naivye Bayes Classifier--- Not Sensitive To Outliers
+2. SVM-------- Not Sensitive To Outliers
+3. Decision Tree Regressor or Classifier---- Not Sensitive
+4. Ensemble(RF,XGboost,GB)------------Not Sensitive
+5. KNN--------------------------- Not Sensitive
+
+6. Linear Regression------------- Sensitive
+7. Logistic Regression----------- Sensitive 
+8. Kmeans------------------------ Sensitive
+9. Hierarichal------------------- Sensitive
+10. PCA-------------------------- Sensitive
+11. Neural Networks-------------- Sensitive
 ```
 
 [***Github &笔记本链接***](https://github.com/Abhayparashar31/feature-engineering/blob/main/Handling%20Outliers.ipynb)

@@ -1,4 +1,3 @@
-# 实验 11.1 MNIST 卷积神经网络
 
 # 实验 11.1 MNIST 卷积神经网络
 
@@ -121,5 +120,5 @@ Epoch: 0014 cost = 0.010693789
 Epoch: 0015 cost = 0.009469977
 Learning Finished!
 Accuracy: 0.9885
-''' 
+'''
 ```

@@ -1,3 +1,4 @@
+
 # 在您的计算机上运行非常大的语言模型
 
 > 原文：<https://pub.towardsai.net/run-very-large-language-models-on-your-computer-390dd33838bb?source=collection_archive---------0----------------------->
@@ -12,11 +13,11 @@
 
 您可能认为这些模型只能在大型集群或云中运行。
 
-幸运的是，事实并非如此。PyTorch 的最新版本提出了几个机制，由于拥抱脸加速包，使得在标准计算机上使用大型语言模型相对容易，并且不需要太多工程。
+幸运的是，事实并非如此。`PyTorch`的最新版本提出了几个机制，由于拥抱脸加速包，使得在标准计算机上使用大型语言模型相对容易，并且不需要太多工程。
 
 在本文中，我将介绍一种在您自己的计算机或 Google Colab 的免费实例上使用大型语言模型的简单方法，使用拥抱面部变形器和加速包。
 
-出于本文的目的，我将使用 META AI 发布的 OPT 模型的 [6.7B 版本。如果您的硬盘上有足够的可用空间，您可以尝试更大的版本。](https://arxiv.org/abs/2205.01068)
+出于本文的目的，我将使用 META AI 发布的 OPT 模型的 [6.7B 版本](https://arxiv.org/abs/2205.01068)。如果您的硬盘上有足够的可用空间，您可以尝试更大的版本。
 
 # 要求和环境
 
@@ -41,11 +42,11 @@ conda install -c conda-forge accelerate
 
 # 被遗忘
 
-正如我上面提到的，我将使用抱脸轮毂的 [OPT-6.7B。](https://huggingface.co/facebook/opt-6.7b)
+正如我上面提到的，我将使用抱脸轮毂的 [OPT-6.7B](https://huggingface.co/facebook/opt-6.7b)。
 
 假设我的目标是使用这个模型来制作一个生成语言的应用程序。
 
-加载和使用带有变压器的模型的标准方法可以这样实现(如变压器文档所建议的[):](https://huggingface.co/docs/transformers/model_doc/opt)
+加载和使用带有变压器的模型的标准方法可以这样实现(如[变压器文档所建议的](https://huggingface.co/docs/transformers/model_doc/opt)):
 
 ```
 from transformers import GPT2Tokenizer, OPTForCausalLM
@@ -70,7 +71,7 @@ tokenizer.batch_decode(generate_ids, skip_special_tokens=True, clean_up_tokeniza
 
 虽然硬盘上的型号大小为 13.4 GB (9.96+3.36)，但它需要扩展并完全加载到 CPU RAM 中才能使用。由于该模型具有 6.7B 个参数，并且 1 个参数需要 4 字节的内存，因此该模型将需要 4*6700000=26.8 GB 的 CPU RAM。
 
-PyTorch 首先在内存中创建模型，然后加载另一个副本来获取模型的权重，所以实际上，您需要两倍的内存:53.6 GB。
+`PyTorch`首先在内存中创建模型，然后加载另一个副本来获取模型的权重，所以实际上，您需要两倍的内存:53.6 GB。
 
 拥有如此多 CPU RAM 的消费级硬件配置仍然非常罕见。
 
@@ -80,7 +81,7 @@ PyTorch 首先在内存中创建模型，然后加载另一个副本来获取模
 
 为了能够运行模型，我们需要对它进行拆分:模型的一些部分将位于 GPU VRAM、CPU RAM 和硬盘上。
 
-借助 Accelerate，我们可以非常轻松地实现这种拆分。
+借助 `Accelerate`，我们可以非常轻松地实现这种拆分。
 
 让我们用下面的代码来看看拆分是如何工作的:
 
@@ -96,7 +97,7 @@ with init_empty_weights():
 device_map = infer_auto_device_map(model)
 ```
 
-这里“infer_auto_device_map”将推断模型的最佳分割，以将模型尽可能多地加载到 GPU VRAM 上，然后加载到 CPU RAM 上，最后加载到硬盘上。
+这里`infer_auto_device_map`将推断模型的最佳分割，以将模型尽可能多地加载到 GPU VRAM 上，然后加载到 CPU RAM 上，最后加载到硬盘上。
 
 例如，我得到了这样的分割:
 
@@ -142,7 +143,7 @@ device_map = infer_auto_device_map(model)
 device_map = infer_auto_device_map(model,no_split_module_classes=["OPTDecoderLayer"])
 ```
 
-“no_split_module_classes”是指应该由模型实现的“_no_split_modules”变量。例如，对于 OPT，如果您查看[源代码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/opt/modeling_opt.py)，您会在那里找到它:
+`no_split_module_classes`是指应该由模型实现的`_no_split_modules`变量。例如，对于 OPT，如果您查看[源代码](https://github.com/huggingface/transformers/blob/main/src/transformers/models/opt/modeling_opt.py)，您会在那里找到它:
 
 ![](img/12ffcd034e85e8d864f220a05fcd66b2.png)
 
@@ -177,9 +178,9 @@ device_map = infer_auto_device_map(model,no_split_module_classes=["OPTDecoderLay
 'model.decoder.layers.31': 'disk', 'lm_head': 'disk'}
 ```
 
-你可以随意操纵这张地图。例如，由于 Accelerate 会在转到硬盘之前尝试最大化 CPU RAM 的使用，因此您系统的操作系统可能没有更多 CPU RAM 可供自己使用。
+你可以随意操纵这张地图。例如，由于 `Accelerate` 会在转到硬盘之前尝试最大化 CPU RAM 的使用，因此您系统的操作系统可能没有更多 CPU RAM 可供自己使用。
 
-如果发生这种情况，您可以通过修改“device_map”的值将一个层卸载到磁盘，如下所示:
+如果发生这种情况，您可以通过修改`device_map`的值将一个层卸载到磁盘，如下所示:
 
 ```
 device_map["model.decoder.layers.13"] = "disk"
@@ -187,13 +188,13 @@ device_map["model.decoder.layers.13"] = "disk"
 
 # 包扎
 
-最后，为了利用这种分割，我们只需要在加载模型时提供“device_map”参数，准确地说是“offload_folder”，这是一个将层存储在硬盘上的文件夹:
+最后，为了利用这种分割，我们只需要在加载模型时提供`device_map`参数，准确地说是`offload_folder`，这是一个将层存储在硬盘上的文件夹:
 
 ```
 model = OPTForCausalLM.from_pretrained("facebook/opt-6.7b", device_map="auto", offload_folder="offload")
 ```
 
-我将 device_map 设置为“auto”，但是您也可以将“auto”替换为用“infer_auto_device_map”创建的自定义映射，您可以对其进行修改。
+我将 `device_map` 设置为“auto”，但是您也可以将“auto”替换为用`infer_auto_device_map`创建的自定义映射，您可以对其进行修改。
 
 代码将会运行，但是当然，由于模型的某些部分在硬盘上，它可能会很慢。
 

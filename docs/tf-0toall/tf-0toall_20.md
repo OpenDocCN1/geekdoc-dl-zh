@@ -1,8 +1,7 @@
-# 实验 07.4 mnist 简介
 
 # 实验 07.4 mnist 简介
 
-```
+```python
 # Lab 7 Learning rate and Evaluation
 import tensorflow as tf
 import random
@@ -73,8 +72,9 @@ with tf.Session() as sess:
         cmap='Greys',
         interpolation='nearest')
     plt.show()
+```
 
-'''
+```text
 Epoch: 0001 cost = 2.868104637
 Epoch: 0002 cost = 1.134684615
 Epoch: 0003 cost = 0.908220728
@@ -92,5 +92,4 @@ Epoch: 0014 cost = 0.488425370
 Epoch: 0015 cost = 0.476968593
 Learning finished
 Accuracy:  0.888
-''' 
 ```

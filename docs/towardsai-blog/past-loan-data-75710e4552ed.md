@@ -1,3 +1,4 @@
+
 # 将分类算法应用于过去的贷款数据
 
 > 原文：<https://pub.towardsai.net/past-loan-data-75710e4552ed?source=collection_archive---------0----------------------->
@@ -8,7 +9,7 @@
 
 作者图片
 
-在这个数据集中，我将对过去的贷款数据进行分类机器学习分析，这些数据是；
+在这个数据集中，我将对过去的贷款数据进行分类机器学习分析，这些数据是：
 
 *   k 最近邻(KNN)
 *   决策图表
@@ -41,7 +42,7 @@ Content Table· [Data Visualization](#7f67)
 
 作者图片
 
-**Loan_train.csv** 数据集包括 346 名贷款已经还清或违约的客户的详细信息。
+`Loan_train.csv`数据集包括 346 名贷款已经还清或违约的客户的详细信息。
 
 ![](img/b825d3b3fa156ef7ac189deba4cae1c5.png)
 
@@ -127,7 +128,7 @@ Content Table· [Data Visualization](#7f67)
 
 作者图片
 
-# **功能选择**
+# 功能选择
 
 让我们定义特征；
 

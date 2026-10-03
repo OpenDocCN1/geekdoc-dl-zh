@@ -1,12 +1,5 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:47
-
--->
-
-# -   Calling all space leaks：ezyang's 博客
+# Calling all space leaks：ezyang's 博客
 
 > 来源：[`blog.ezyang.com/2011/05/calling-all-space-leaks/`](http://blog.ezyang.com/2011/05/calling-all-space-leaks/)
 
@@ -94,5 +87,4 @@ build (Leaf str : es) =
         in (spill, Tree str [] : siblings)
 build (Stop : es) = (es, [])
 build [] = ([], [])
-
 ```

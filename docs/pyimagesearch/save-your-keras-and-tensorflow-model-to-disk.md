@@ -1,3 +1,4 @@
+
 # 将 Keras 和 TensorFlow 模型保存到磁盘
 
 > 原文：<https://pyimagesearch.com/2021/05/22/save-your-keras-and-tensorflow-model-to-disk/>
@@ -10,11 +11,11 @@
 
 **要学习如何序列化一个模型，*继续阅读。***
 
-### **配置您的开发环境**
+## 配置您的开发环境
 
 要遵循这个指南，您需要在您的系统上安装 OpenCV 库。
 
-幸运的是，OpenCV 可以通过 pip 安装:
+幸运的是，OpenCV 可以通过 pip 安装：
 
 ```py
 $ pip install opencv-contrib-python
@@ -22,22 +23,22 @@ $ pip install opencv-contrib-python
 
 **如果你需要帮助为 OpenCV 配置开发环境，我*强烈推荐*阅读我的** [***pip 安装 OpenCV* 指南**](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)——它将在几分钟内让你启动并运行。
 
-### **在配置开发环境时遇到了问题？**
+## 在配置开发环境时遇到了问题？
 
 说了这么多，你是:
 
-*   时间紧迫？
-*   了解你雇主的行政锁定系统？
-*   想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
-*   **准备好在您的 Windows、macOS 或 Linux 系统上运行代码*****？***
+- 时间紧迫？
+- 了解你雇主的行政锁定系统？
+- 想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
+- **准备好在您的 Windows、macOS 或 Linux 系统上运行代码*****？***
 
- *那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！
+*那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！
 
 **获得本教程的 Jupyter 笔记本和其他 PyImageSearch 指南，这些指南是** ***预先配置的*** **，可以在您的网络浏览器中运行在 Google Colab 的生态系统上！**无需安装。
 
 最棒的是，这些 Jupyter 笔记本可以在 Windows、macOS 和 Linux 上运行！
 
-## **将模型序列化到磁盘**
+## 将模型序列化到磁盘
 
 使用 Keras 库，模型序列化就像在训练好的模型上调用`model.save`一样简单，然后通过`load_model`函数加载它。在本教程的第一部分，我们将修改来自[之前教程](https://pyimagesearch.com/2021/05/22/a-gentle-guide-to-training-your-first-cnn-with-keras-and-tensorflow/)的一个 ShallowNet 训练脚本，在动物数据集上训练后序列化网络。然后，我们将创建第二个 Python 脚本，演示如何从磁盘加载我们的序列化模型。
 
@@ -59,7 +60,7 @@ import numpy as np
 import argparse
 ```
 
-****第 2-13 行**** 导入我们需要的 Python 包。这个例子中的大部分代码与[“用 Keras 和 TensorFlow 训练你的第一个 CNN 的温和指南”中的`shallownet_animals.py`相同](https://pyimagesearch.com/2021/05/22/a-gentle-guide-to-training-your-first-cnn-with-keras-and-tensorflow/)为了完整起见，我们将回顾整个文件，我一定会指出为完成模型序列化所做的重要更改，但关于如何在 Animals 数据集上训练 ShallowNet 的详细回顾，请参考[之前的教程](https://pyimagesearch.com/2021/05/22/a-gentle-guide-to-training-your-first-cnn-with-keras-and-tensorflow/)。
+**第 2-13 行** 导入我们需要的 Python 包。这个例子中的大部分代码与[“用 Keras 和 TensorFlow 训练你的第一个 CNN 的温和指南”中的`shallownet_animals.py`相同](https://pyimagesearch.com/2021/05/22/a-gentle-guide-to-training-your-first-cnn-with-keras-and-tensorflow/)为了完整起见，我们将回顾整个文件，我一定会指出为完成模型序列化所做的重要更改，但关于如何在 Animals 数据集上训练 ShallowNet 的详细回顾，请参考[之前的教程](https://pyimagesearch.com/2021/05/22/a-gentle-guide-to-training-your-first-cnn-with-keras-and-tensorflow/)。
 
 接下来，让我们解析我们的命令行参数:
 
@@ -176,8 +177,8 @@ shallownet_load.py  shallownet_train.py  shallownet_weights.hdf5
 
 并且你会看到一个名为`shallownet_weights.hdf5`的文件——这个文件就是我们的连载网络。下一步是获取这个保存的网络并从磁盘加载它。
 
-### 摘要
+## 摘要
 
 恭喜你，现在你知道如何将你的 Keras 和 TensorFlow 模型保存到磁盘了。如您所见，这就像调用`model.save`并提供保存输出网络的路径一样简单。现在，您知道了如何训练模型并保存它，这样您就不需要每次训练模型时都从头开始。
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！****
+**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***

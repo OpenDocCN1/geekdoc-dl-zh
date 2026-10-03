@@ -1,16 +1,8 @@
-<!--yml
 
-category: 未分类
 
-date: 2024-07-01 18:18:06
-
--->
-
-# [为什么成为系统管理员会帮助你做科学！](http://blog.ezyang.com/2010/10/why-being-a-sysadmin-will-help-you-do-scienc/)：ezyang 的博客
+# 为什么成为系统管理员会帮助你做科学！
 
 > 来源：[`blog.ezyang.com/2010/10/why-being-a-sysadmin-will-help-you-do-scienc/`](http://blog.ezyang.com/2010/10/why-being-a-sysadmin-will-help-you-do-scienc/)
-
-## [为什么成为系统管理员会帮助你做科学！](http://blog.ezyang.com/2010/10/why-being-a-sysadmin-will-help-you-do-scienc/)
 
 有人曾经抱怨说 SIPB 偏向于系统管理方面：我们自豪地展示了我们部署的服务，却很少谈论实际的编程或进行新颖的计算机科学研究（尽管事实上我们大多数都是程序员，其中一些人非常研究导向）。所以如果你真的对这种事情一点兴趣都没有（就像我一样），你可能会自言自语地想，“那很好”，然后去做别的事情。
 
@@ -27,3 +19,4 @@ date: 2024-07-01 18:18:06
 +   我现在知道如何有效地进行源码深入研究。我已经利用这一点来帮助更有效地与上游沟通，修复错误，添加功能，填补缺失的文档等等。
 
 +   我现在更深入地了解了 MIT Athena 基础设施的工作原理。
+

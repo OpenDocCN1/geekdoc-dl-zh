@@ -1,4 +1,3 @@
-# 实验 09.6 多元线性反向传播
 
 # 实验 09.6 多元线性反向传播
 
@@ -63,5 +62,5 @@ sess.run(init)
 for i in range(10000):
     print(i, sess.run([step, RMSE], feed_dict={X: x_data, Y: y_data}))
 
-print(sess.run(hypothesis, feed_dict={X: x_data})) 
+print(sess.run(hypothesis, feed_dict={X: x_data}))
 ```

@@ -1,8 +1,9 @@
+
 # 向最需要的人赠送 10，000 多个 DataCamp 订阅
 
 > 原文：<https://web.archive.org/web/20221129040116/https://www.datacamp.com/blog/giving-away-10000-datacamp-subscriptions-to-those-who-need-them-most>
 
-在新冠肺炎事件和当前的经济衰退之后，日子很艰难。许多人希望提升自己的技能，以便在就业市场上更具竞争力，或者完全转向新的职业。作为学习数据技能的最佳在线平台，DataCamp 能够独一无二地帮助个人在家中安全地把握技能发展机会。我们正在兑现从 5 月开始的[承诺:在半价促销期间购买的每一个年度 DataCamp 订阅，我们都将赠送一个给有需要的人。](https://web.archive.org/web/20221221030715/https://www.datacamp.com/community/blog/free-week-thank-you)
+在新冠肺炎事件和当前的经济衰退之后，日子很艰难。许多人希望提升自己的技能，以便在就业市场上更具竞争力，或者完全转向新的职业。作为学习数据技能的最佳在线平台，DataCamp 能够独一无二地帮助个人在家中安全地把握技能发展机会。我们正在兑现从 5 月开始的[承诺：在半价促销期间购买的每一个年度 DataCamp 订阅，我们都将赠送一个给有需要的人。](https://web.archive.org/web/20221221030715/https://www.datacamp.com/community/blog/free-week-thank-you)
 
 ## 我们的使命是为每个人普及数据教育
 
@@ -10,11 +11,11 @@
 
 ## 通过免费的 DataCamp 访问服务有需要的社区
 
-我们与几个服务于不同社区的组织建立了合作伙伴关系，这些组织有一个共同点:他们的成员需要技能来获得工作，并在这些困难时期推进他们的职业发展。我们向这些组织捐赠年度 DataCamp Premium 订阅，以支持这些社区。这使我们能够帮助那些可能从未了解过我们的人，同时与那些与我们的数据技能民主化使命一致的组织建立新的关系。
+我们与几个服务于不同社区的组织建立了合作伙伴关系，这些组织有一个共同点：他们的成员需要技能来获得工作，并在这些困难时期推进他们的职业发展。我们向这些组织捐赠年度 DataCamp Premium 订阅，以支持这些社区。这使我们能够帮助那些可能从未了解过我们的人，同时与那些与我们的数据技能民主化使命一致的组织建立新的关系。
 
 ## 免费 DataCamp 订阅的收件人
 
-以下是将集体获得超过 10，000 份年度 DataCamp Premium 订阅的一些优秀组织:
+以下是将集体获得超过 10，000 份年度 DataCamp Premium 订阅的一些优秀组织：
 
 [![](img/e237d1f997a6cfa6ced8444c8b2a4801.png) ](https://web.archive.org/web/20221221030715/https://perscholas.org/) [通过严格、免费的技术培训和职业发展，Per Scholas 为积极和有才华的成年人做好了成为 IT 专业人员的准备，并为需要他们技能的雇主创造了条件。迄今为止，已有超过 10，000 人参加了 Per Scholas 的培训，发展了持久的技能，并在技术领域开始了成功的职业生涯。](https://web.archive.org/web/20221221030715/https://perscholas.org/)
 
@@ -42,4 +43,4 @@
 
 在我们的[帮助中心](https://web.archive.org/web/20221221030715/https://support.datacamp.com/hc/en-us/articles/360051596574)了解更多关于 DataCamp 的赠品计划。
 
-*本文于 2020 年 7 月 30 日编辑，以纳入其他培训合作伙伴:Blossom Academy、Boldr、Teach for the Philippines 和 WiTech。*
+*本文于 2020 年 7 月 30 日编辑，以纳入其他培训合作伙伴：Blossom Academy、Boldr、Teach for the Philippines 和 WiTech。*

@@ -1,3 +1,5 @@
+
+
 # Julia 包管理器的初学者指南— Pkg
 
 > 原文：<https://pub.towardsai.net/the-beginners-guide-to-julia-s-package-manager-pkg-c02704ac324c?source=collection_archive---------5----------------------->
@@ -10,7 +12,7 @@
 
 来源:朱莉娅
 
-`Pkg`是 Julia 内置的包和环境管理器。你可以将 Pkg 视为 Python 中 Pip & Conda 的等价物(在 Python 中，我们将 Pip 用作包管理器，将 Conda 用作包&环境管理器)。Julia 和 Pkg 都有自己的 REPL。朱莉娅·REPL 可以用来快速测试代码，也可以用来管理包&环境，而 Pkg REPL 只用于管理包和环境。
+`Pkg`是 Julia 内置的包和环境管理器。你可以将`Pkg`视为 Python 中`Pip` & `Conda`的等价物(在 Python 中，我们将`Pip`用作包管理器，将`Conda`用作包&环境管理器)。Julia 和`Pkg`都有自己的 REPL。朱莉娅·REPL 可以用来快速测试代码，也可以用来管理包&环境，而`Pkg` REPL 只用于管理包和环境。
 
 **什么是 REPL？** 根据[维基百科](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)*“REPL(read-eval-print loop，又称交互式顶级或语言外壳，是一个简单的交互式计算机编程环境，接受单个用户输入，执行它们，并将结果返回给用户；在 REPL 环境中编写的程序是分段执行的。”*
 
@@ -18,9 +20,9 @@
 
 # 管理包
 
-有两种方法来管理软件包——1)使用朱莉娅 REPL 和 2) Pkg REPL。在本文中，您将学习如何使用 Pkg 来管理包。
+有两种方法来管理软件包——1)使用朱莉娅 REPL 和 2) `Pkg` REPL。在本文中，您将学习如何使用`Pkg`来管理包。
 
-当你打开朱莉娅你会看到下面的屏幕。这是朱莉娅·REPL。要进入 Pkg REPL，你需要按下`]`。要退出 Pkg REPL，在 Windows 机器上按`Backspace`或`Control+C`，你将回到朱莉娅 press。
+当你打开朱莉娅你会看到下面的屏幕。这是朱莉娅·REPL。要进入`Pkg` REPL，你需要按下`]`。要退出`Pkg` REPL，在 Windows 机器上按`Backspace`或`Control+C`，你将回到朱莉娅 press。
 
 ![](img/1eef9e190d2011ef36c0b0bac1afd630.png)
 
@@ -130,3 +132,4 @@ chetanambi.medium.com](https://chetanambi.medium.com)
 # **参考文献**
 
 [1].[https://julialang.github.io/Pkg.jl/v1.1/](https://julialang.github.io/Pkg.jl/v1.1/)
+

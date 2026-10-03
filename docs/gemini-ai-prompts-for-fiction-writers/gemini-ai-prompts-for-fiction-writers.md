@@ -1,16 +1,13 @@
 
 # 小说作家的 Gemini AI 提示词
 
-> 原文：[Gemini AI Prompts for Fiction Writers:](https://annas-archive.org/md5/f156d69dd792f352163ef6c949dc2467)
-> 
+> 原文：[Gemini AI Prompts for Fiction Writers](https://annas-archive.org/md5/f156d69dd792f352163ef6c949dc2467)
 > 译者：[飞龙](https://github.com/wizardforcel)
-> 
 > 协议：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ![封面](img/gemini-ai-prompts-for-fiction-writers-cover.jpeg)
 
-超过 50 个强大的提示，让你的写作提升到新的水平！使用 AI 来写出更好、更聪明的文章，并将你的写作提升到下一个层次
-
+超过 50 个强大的提示，让你的写作提升到新的水平！使用 AI 来写出更好、更聪明的文章，并将你的写作提升到下一个层次。
 
 ## 开始吧
 
@@ -46,9 +43,9 @@ Gemini AI - 由 Google 提供的免费 AI 工具 - 使每个人都能轻松使�
 
 ● 加快你的工作（帮助你用分钟完成其他需要小时，甚至几天才能完成的工作！）
 
-●     使研究变得更容易
+● 使研究变得更容易
 
-●     还有更多！
+● 还有更多！
 
 最终，这些提示将帮助你做到的是使你的工作大大减少压力和耗时，并且更加有趣和甚至好玩。
 
@@ -56,139 +53,99 @@ Gemini AI - 由 Google 提供的免费 AI 工具 - 使每个人都能轻松使�
 
 那么，让我们开始吧。
 
-## 提示：
+## 提示
 
-类型突破：
+### 类型突破
 
-1.  给我一些关于如何从女巫的视角重写这个经典童话故事的点子。
+1. 给我一些关于如何从女巫的视角重写这个经典童话故事的点子。
+2. 想象一个技术和魔法并存的世界。在这个世界中写一个故事。
+3. 结合两种看似对立的类型（例如，科幻爱情，历史喜剧）并创造一个故事。
+4. 写一个故事，其中结局违背了你选择的类型的典型预期。
+5. 重新想象一个著名的历史事件并加入一个奇幻的转折。
 
-1.  想象一个技术和魔法并存的世界。在这个世界中写一个故事。
+### 角色提示
 
-1.  结合两种看似对立的类型（例如，科幻爱情，历史喜剧）并创造一个故事。
+1. 写一个关于一个角色可以与动物交谈的故事。
+2. 开发一个被过去的错误困扰的角色。
+3. 创造一个主角和反派被迫一起工作的故事。
+4. 写一个拥有不寻常才能或技能的角色，并探索它对他们生活的影响。
+5. 写一个关于一个角色醒来时失忆并必须拼凑他们的身份的故事。
 
-1.  写一个故事，其中结局违背了你选择的类型的典型预期。
+### 讲故事技巧
 
-1.  重新想象一个著名的历史事件并加入一个奇幻的转折。
+1. 开始你的故事以一个打击——一个戏剧性的事件，将你的主角投入行动。
+2. 写一个完全从非人类角色的视角出发的场景。
+3. 挑战自己，只用对话来写一个故事。
+4. 通过一系列信件、日记或报纸剪报来讲述你的故事。
+5. 写一个词汇量有限（例如，100 个单词）的故事。
 
-角色提示：
+### 世界观构建提示
 
-1.  写一个关于一个角色可以与动物交谈的故事。
+1. 创建一个拥有独特天气系统（例如，下雨玻璃，有感知的风）的世界。
+2. 开发一个拥有严格社会等级的社会并探索其后果。
+3. 想象一个资源是力量和生存的关键的世界。
+4. 写一个设定在建立在巨兽背后的城市中的故事。
+5. 创造一个情感有物理表现的世界。
 
-1.  开发一个被过去的错误困扰的角色。
+### 情感提示
 
-1.  创造一个主角和反派被迫一起工作的故事。
+1. 写一个关于一个角色面对生死考验的故事。
+2. 通过一个角色的旅程探索背叛的主题。
+3. 写一个关于一个角色克服他们最大恐惧的故事。
+4. 创作一个关于爱情（或失去）在两个角色之间力量的叙事。
+5. 探索面对逆境时的希望和韧性的主题。
 
-1.  写一个拥有不寻常才能或技能的角色，并探索它对他们生活的影响。
+### 情节提示
 
-1.  写一个关于一个角色醒来时失忆并必须拼凑他们的身份的故事。
+1. 一个神秘的物体从天空坠落，永远改变了世界。
+2. 一个被遗忘的预言浮现，导致一个关于真相的危险问题。
+3. 人们的梦想开始渗透到现实中，引起混乱和困惑。
+4. 一个隐藏的信息被发现，导致一个惊险的宝藏搜寻。
+5. 技术赋予人类不朽，但代价惨重。
 
-讲故事技巧：
+### 创意练习
 
-1.  开始你的故事以一个打击——一个戏剧性的事件，将你的主角投入行动。
+1. 创作一首受这幅艺术作品启发的诗歌：[链接详情]。
+2. 将一个常见物体变成一个角色并讲述它的生活故事。
+3. 将一条新闻标题变成一个虚构故事。
+4. 听一首音乐并根据它的情绪和节奏写一个故事。
+5. 使用随机单词生成器作为你的起点写一个故事。
 
-1.  写一个完全从非人类角色的视角出发的场景。
+### 角色发展提示
 
-1.  挑战自己，只用对话来写一个故事。
+1. 为现有故事中的小角色创造一个背景。
+2. 写一个场景展示一个角色最大的优势。
+3. 通过角色的行为探索一个隐藏的弱点。
+4. 描述一个塑造角色性格的关键时刻。
+5. 写一个对话场景，揭示角色最深切的渴望。
 
-1.  通过一系列信件、日记或报纸剪报来讲述你的故事。
+### 闪小说提示
 
-1.  写一个词汇量有限（例如，100 个单词）的故事。
+1. 写一个恰好 100 个单词的故事。
+2. 你的故事的第一句话必须是：“我最后没想到的是……”
+3. 写一个带有意外转折结局的故事。
+4. 你的故事的高潮发生在电梯里。
+5. 写一个受单一情感（例如，喜悦、恐惧、愤怒）启发的故事。
 
-世界观构建提示：
+### 额外奖励提示
 
-1.  创建一个拥有独特天气系统（例如，下雨玻璃，有感知的风）的世界。
+1. 在你的写作中探索平行宇宙的概念。
+2. 写一个关于人工智能变得自我意识的故事。
+3. 写一个人类面临重大威胁的反乌托邦未来。
+4. 用现代转折重新想象一个经典故事。
+5. 写一个结局留给读者解读的故事。
 
-1.  开发一个拥有严格社会等级的社会并探索其后果。
+## 最后的话、提示与资源
 
-1.  想象一个资源是力量和生存的关键的世界。
+你已经到了结尾，恭喜！
 
-1.  写一个设定在建立在巨兽背后的城市中的故事。
+现在你有了一个有效的提示工具箱，你可以直接将其插入 Gemini 并让事情发生。你在本指南中学到的提示将在使用这个 AI 工具时为你提供快速起步，并帮助你充分利用它。
 
-1.  创造一个情感有物理表现的世界。
+更重要的是，这些提示将为你节省大量时间和挫败感。你不会再被困在不知道下一步该做什么，或者需要担心创作障碍，因为你现在可以使用 Gemini 作为你的助手，帮助你提出伟大的想法和灵感，甚至为你检查事物和创造事物。
 
-情感提示：
+过去需要你花费数小时、数天和数周的事情，现在只需要几分钟——你只需要插入这里的提示，就能让魔法发生。
 
-1.  写一个关于一个角色面对生死考验的故事。
-
-1.  通过一个角色的旅程探索背叛的主题。
-
-1.  写一个关于一个角色克服他们最大恐惧的故事。
-
-1.  创作一个关于爱情（或失去）在两个角色之间力量的叙事。
-
-1.  探索面对逆境时的希望和韧性的主题。
-
-情节提示：
-
-1.  一个神秘的物体从天空坠落，永远改变了世界。
-
-1.  一个被遗忘的预言浮现，导致一个关于真相的危险问题。
-
-1.  人们的梦想开始渗透到现实中，引起混乱和困惑。
-
-1.  一个隐藏的信息被发现，导致一个惊险的宝藏搜寻。
-
-1.  技术赋予人类不朽，但代价惨重。
-
-创意练习：
-
-1.  创作一首受这幅艺术作品启发的诗歌：[链接详情]。
-
-1.  将一个常见物体变成一个角色并讲述它的生活故事。
-
-1.  将一条新闻标题变成一个虚构故事。
-
-1.  听一首音乐并根据它的情绪和节奏写一个故事。
-
-1.  使用随机单词生成器作为你的起点写一个故事。
-
-角色发展提示：
-
-1.  为现有故事中的小角色创造一个背景。
-
-1.  Write a scene showcasing a character's greatest strength.
-
-1.  Explore a character's hidden weakness through their actions.
-
-1.  Describe a pivotal moment that shaped a character's personality.
-
-1.  Write a dialogue scene that reveals a character's deepest desires.
-
-Flash Fiction Prompts:
-
-1.  Write a story in exactly 100 words.
-
-1.  The first sentence of your story must be: "The last thing I expected to find was..."
-
-1.  Write a story with a surprise twist ending.
-
-1.  The climax of your story takes place in an elevator.
-
-1.  Write a story inspired by a single emotion (e.g., joy, fear, anger).
-
-Bonus Prompts:
-
-1.  Explore the concept of parallel universes in your writing.
-
-1.  Write a story about artificial intelligence that becomes self-aware.
-
-1.  Write a dystopian future where humanity faces a major threat.
-
-1.  Reimagine a classic story with a modern twist.
-
-1.  Write a story that leaves the ending open to interpretation.
-
-## LAST WORDS, TIPS & RESOURCES
-
-You’ve made it to the end, congrats!
-
-Now you have an effective toolbox of prompts that you can just plug into Gemini and make things happen. The prompts you have learned about in this guide will give you a jump-start when it comes to using this AI tool, and also help you get the most out of it.
-
-What’s more, these prompts will save you a ton of time and frustration. You won’t be stuck wondering about what to do next, or need to worry about creative blocks, because you can now use Gemini as your assistant to help you come up with great ideas and inspirations, and even check things for you and create things for you.
-
-What used to take you hours, days and weeks will now take you minutes - and all you need to do is plug in the prompts here to make that magic happen.
-
-Additional Tips
+### 额外提示
 
 记住，这只是你旅程的开始。人工智能的领域广阔且不断演变。随着你继续你的旅程，牢记这些关键点，以充分利用这个工具和你的工作：
 
@@ -202,12 +159,12 @@ Additional Tips
 
 ● 享受乐趣：你对主题的热情和创作内容的乐趣是有感染力的。当你真正对某件事充满热情并享受乐趣时，这会表现出来，并让其他人也更有乐趣。所以让你的热情闪耀，别忘了享受乐趣！
 
-This guide may be coming to a close, but your journey continues! As you go deeper into the world of using AI for your work, never underestimate the power of the simple prompt. Keep this guide by your side as a reference, and continue to explore the vast library of creative possibilities that lie ahead. We are excited for you!
+本指南可能即将结束，但你的旅程还在继续！随着你更深入地使用 AI 进行工作，永远不要低估简单提示的力量。将本指南放在身边作为参考，并继续探索前方广阔的创意可能性库。我们为你感到兴奋！
 
-One last thing
+### 最后一件事
 
-If you want to get more out of ChatGPT and are interested in more prompts that can make your work and life easier (and help you get better results) - [click here to check out our other prompt guides](https://www.amazon.com/dp/B0C4G2F233).
+如果你想从 ChatGPT 中获得更多，并且对更多能让你的工作和生活更轻松（并帮助你获得更好结果）的提示感兴趣——[点击这里查看我们的其他提示指南](https://www.amazon.com/dp/B0C4G2F233)。
 
-All the best!
+祝一切顺利！
 
 ![](https://www.amazon.com/dp/B0C4G2F233)

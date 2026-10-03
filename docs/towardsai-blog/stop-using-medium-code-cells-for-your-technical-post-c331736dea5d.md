@@ -1,3 +1,4 @@
+
 # 不要在你的技术文章中使用中等代码单元格
 
 > 原文：<https://pub.towardsai.net/stop-using-medium-code-cells-for-your-technical-post-c331736dea5d?source=collection_archive---------4----------------------->
@@ -12,13 +13,13 @@
 
 ## 详述问题
 
-对于那些正在阅读这篇文章并在过去关注过我的文章的人来说，你可能会说我是一个伪君子。但是，如果你不知道我在说什么，那么你可以看看我的算法从零开始系列中的任何一篇文章:
+对于那些正在阅读这篇文章并在过去关注过我的文章的人来说，你可能会说我是一个伪君子。但是，如果你不知道我在说什么，那么你可以看看我的算法从零开始系列中的任何一篇文章：
 
 [](https://towardsdatascience.com/tagged/algorithms-from-scratch) [## 从零开始的算法——走向数据科学
 
 ### 阅读《走向数据科学》中关于算法的文章。分享概念、想法和…
 
-towardsdatascience.com](https://towardsdatascience.com/tagged/algorithms-from-scratch) 
+towardsdatascience.com](https://towardsdatascience.com/tagged/algorithms-from-scratch)
 
 我正在阅读一篇文章，这篇文章使用了 Medium 的代码单元的编码示例。我很沮丧！我最终将代码复制并粘贴到我的 visual studio 环境中，即使这样也不足以保存代码——没有缩进，所以我基本上必须自己清理代码。
 
@@ -107,19 +108,19 @@ towardsdatascience.com](https://towardsdatascience.com/tagged/algorithms-from-sc
 
 **如何创建要点并在媒体上分享**
 
-> **注意**:你需要一个 Github 账号！
+> **注意**：你需要一个 Github 账号！
 
-*步骤 1* :点击屏幕右上角附近的加号，向下滚动至新要点。
+*步骤 1*：点击屏幕右上角附近的加号，向下滚动至新要点。
 
 ![](img/606c504d6da900d15e4bcefdd895b68b.png)
 
-图 1:在屏幕右上角显示下拉列表。
+图 1：在屏幕右上角显示下拉列表。
 
-第二步:给你的文件起个名字，从你的 IDE(或者你使用的任何东西)中复制并粘贴你的代码——你也可以添加一个文件，但是我从来没有这样做过(没有特别的原因)。然后选择你希望你的要点是秘密的还是公开的，当你决定后，就创建要点。
+第二步：给你的文件起个名字，从你的 IDE（或者你使用的任何东西）中复制并粘贴你的代码——你也可以添加一个文件，但是我从来没有这样做过（没有特别的原因）。然后选择你希望你的要点是秘密的还是公开的，当你决定后，就创建要点。
 
 ![](img/dae0db6c07278f0d54094cf89e8a2d71.png)
 
-*第三步*:现在你的要点已经形成了。要在 Medium 中获取，只需将要点的 URL 复制并粘贴到 Medium 中。
+*第三步*：现在你的要点已经形成了。要在 Medium 中获取，只需将要点的 URL 复制并粘贴到 Medium 中。
 
 ![](img/f2a548d0c75a24a3c8f8cde178e94462.png)
 
@@ -128,7 +129,9 @@ towardsdatascience.com](https://towardsdatascience.com/tagged/algorithms-from-sc
 ## 外卖食品
 
 *   中等代码单元使你的代码难以阅读
+
 *   如果你真的想使用中等代码单元，花时间让你的代码看起来整洁
+
 *   Github Gist 是一个更容易、更快捷的选择。
 
 让我们保持联系…

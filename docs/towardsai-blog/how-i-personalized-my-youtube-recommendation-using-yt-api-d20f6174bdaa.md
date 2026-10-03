@@ -1,8 +1,10 @@
+
+
 # 我如何使用 YT API 个性化我的 YouTube 推荐？
 
 > 原文：<https://pub.towardsai.net/how-i-personalized-my-youtube-recommendation-using-yt-api-d20f6174bdaa?source=collection_archive---------4----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 如何利用 YouTube 的大部分 API？
 
@@ -10,11 +12,11 @@
 
 途经[科斯塔丁](https://kostadindraganov.com/youtube-video-marketing/)
 
-上周，我写了关于[**YouTube 算法如何工作**](/how-is-youtube-using-ai-to-recommend-videos-38a142c2d06d) 及其背后的人工智能工作流程。但基于其推荐系统的现有信息，我认为它存在一些缺陷:
+上周，我写了关于[**YouTube 算法如何工作**](/how-is-youtube-using-ai-to-recommend-videos-38a142c2d06d) 及其背后的人工智能工作流程。但基于其推荐系统的现有信息，我认为它存在一些缺陷：
 
-*   它高度偏好**观看时间**，显然，较长的视频将具有较高的观看时间，并且它倾向于在特定时段之后推荐更长持续时间的视频。
-*   YouTube 有很多 **clickbait 视频，低质量内容**然而它是推荐的，并且没有对传递的虚假信息采取行动。
-*   诸如 **LikeCount、DislikeCount** 之类的满意率对可以改进的推荐几乎没有影响。
+- 它高度偏好**观看时间**，显然，较长的视频将具有较高的观看时间，并且它倾向于在特定时段之后推荐更长持续时间的视频。
+- YouTube 有很多 **clickbait 视频，低质量内容**然而它是推荐的，并且没有对传递的虚假信息采取行动。
+- 诸如 **LikeCount、DislikeCount** 之类的满意率对可以改进的推荐几乎没有影响。
 
 在我研究 [**YT 算法**](/how-is-youtube-using-ai-to-recommend-videos-38a142c2d06d) 的过程中，我发现了一篇非常有趣的文章，作者是 [Chris Lovejoy](https://medium.com/u/c155ffc8de0e) ，他使用 YT API 成功创建了一个个性化推荐系统。受到他的思维过程和一篇有见地的文章的启发，我决定使用 YT APIs 创建自己的 YT 推荐算法。
 
@@ -58,7 +60,7 @@ YouTube API 是驱动这个项目的汽车。它会给你带来关于视频的�
 
 现在我已经熟悉了 YouTube API，可以轻松地生成有用的信息，是时候打开我的创意机器，开发适合我偏好的排名指标了。
 
-几个因素可以制作一个好的视频。它可能是我的搜索查询的**观看次数、观看时长、视频满意率(如评论、分享)**，或者可能是更多**相关标签。**
+几个因素可以制作一个好的视频。它可能是我的搜索查询的**观看次数、观看时长、视频满意率（如评论、分享）**，或者可能是更多**相关标签。**
 
 最简单的方法是接受高浏览量的视频，但从逻辑上讲，如果一个频道有 1000 万订户，那么一个视频获得 10 万次浏览量对他来说不是什么大事。但如果一个拥有 1 万名订阅者的频道的某些内容达到了 10 万的浏览量，我们可以推断这些内容是符合标准的。
 
@@ -98,24 +100,24 @@ YouTube 算法工作流程，由 Daksh Trehan 设计，版权所有
 
 总的来说，这是一个有趣的项目，围绕着对 YouTube 的 API 和 YouTube 的推荐系统工作流程的理解。
 
-代码的工作流程可以总结为:
+代码的工作流程可以总结为：
 
-*   **手动输入查询、时间段、API 键提取视频。**
-*   **根据描述和统计属性过滤视频。**
-*   **对视频进行排名。**
-*   **显示输出。**
+- **手动输入查询、时间段、API 键提取视频。**
+- **根据描述和统计属性过滤视频。**
+- **对视频进行排名。**
+- **显示输出。**
 
 你可以在我的 [**Github**](https://github.com/dakshtrehan/YouTube-personalized-algorithm) 找到完整的代码。
 
 # 结束语
 
-该项目仍处于初始阶段，可以改进很多，可以考虑的一些步骤有:
+该项目仍处于初始阶段，可以改进很多，可以考虑的一些步骤有：
 
-*   获取个性化视频的整个过程可以自动化。
-*   一个更好的度量实现来获得更好的结果。
-*   将代码部署在云服务器上供公众使用。
+- 获取个性化视频的整个过程可以自动化。
+- 一个更好的度量实现来获得更好的结果。
+- 将代码部署在云服务器上供公众使用。
 
-**如果你喜欢这篇文章，请考虑订阅我的简讯:** [**达克什·特雷汉每周简讯**](https://mailchi.mp/b535943b5fff/daksh-trehan-weekly-newsletter) **。**
+**如果你喜欢这篇文章，请考虑订阅我的简讯：** [**达克什·特雷汉每周简讯**](https://mailchi.mp/b535943b5fff/daksh-trehan-weekly-newsletter) **。**
 
 # 结论
 
@@ -123,34 +125,43 @@ YouTube 算法工作流程，由 Daksh Trehan 设计，版权所有
 
 但是，这篇文章中描述的关于通用 YouTube 推荐系统的信息仅仅是基于用户体验到的或者 YouTube 开发者宣传的一些理论。个性化算法可以被进一步推向极限，我们可以得到更好的结果。
 
-# 参考资料:
+# 参考资料：
 
-[1] [我创造了自己的 YouTube 算法(为了不让我浪费时间)](https://towardsdatascience.com/i-created-my-own-youtube-algorithm-to-stop-me-wasting-time-afd170f4ca3a)
+[1] [我创造了自己的 YouTube 算法（为了不让我浪费时间）](https://towardsdatascience.com/i-created-my-own-youtube-algorithm-to-stop-me-wasting-time-afd170f4ca3a)
 
 [2][YouTube 是如何利用 AI 推荐视频的？](/how-is-youtube-using-ai-to-recommend-videos-38a142c2d06d)
 
-[3] [探索 YouTube 数据 API:印度 Pythonista](https://www.youtube.com/playlist?list=PLyb_C2HpOQSBJRh38CTPvsouV4SBpyt_H)
+[3] [探索 YouTube 数据 API：印度 Pythonista](https://www.youtube.com/playlist?list=PLyb_C2HpOQSBJRh38CTPvsouV4SBpyt_H)
 
 [4] [YouTube 数据 API](https://developers.google.com/youtube/v3)
 
-网上找我:**[**【www.dakshtrehan.com】**](http://www.dakshtrehan.com)**
+网上找我：**[**【www.dakshtrehan.com】**](http://www.dakshtrehan.com)**
 
-**在领英关注我:[**www.linkedin.com/in/dakshtrehan**](http://www.linkedin.com/in/dakshtrehan)**
+**在领英关注我：[**www.linkedin.com/in/dakshtrehan**](http://www.linkedin.com/in/dakshtrehan)**
 
-**阅读我的科技博客:[**www.dakshtrehan.medium.com**](http://www.dakshtrehan.medium.com)**
+**阅读我的科技博客：[**www.dakshtrehan.medium.com**](http://www.dakshtrehan.medium.com)**
 
-**在 Instagram 跟我连线:[**www.instagram.com/_daksh_trehan_**](http://www.instagram.com/_daksh_trehan_)**
+**在 Instagram 跟我连线：[**www.instagram.com/_daksh_trehan_**](http://www.instagram.com/_daksh_trehan_)**
 
 # **想了解更多？**
 
 **[YouTube 是如何利用 AI 推荐视频的？](/how-is-youtube-using-ai-to-recommend-videos-38a142c2d06d)
+
 [利用深度学习检测新冠肺炎](https://towardsdatascience.com/detecting-covid-19-using-deep-learning-262956b6f981)
-[无法逃脱的 AI 算法:抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+
+[无法逃脱的 AI 算法：抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+
 [GPT-3 向一个 5 岁的孩子解释。](/gpt-3-explained-to-a-5-year-old-1f3cb9fa030b)
-[Tinder+AI:一场完美的牵线搭桥？](https://medium.com/towards-artificial-intelligence/tinder-ai-a-perfect-matchmaking-b0a7b916e271)
+
+[Tinder+AI：一场完美的牵线搭桥？](https://medium.com/towards-artificial-intelligence/tinder-ai-a-perfect-matchmaking-b0a7b916e271)
+
 [一个使用机器学习卡通化的内幕指南](https://medium.com/towards-artificial-intelligence/an-insiders-guide-to-cartoonization-using-machine-learning-ce3648adfe8)
+
 [谷歌是如何做出“哼哼来搜索？”](/how-google-made-hum-to-search-865f224b70d0)
+
 [一行神奇的代码执行 EDA！](/one-line-magical-code-to-perform-eda-f83a731fbc35)
+
 [给我 5 分钟，我给你一个深度假！](/give-me-5-minutes-ill-give-you-a-deepfake-ce83a645b0f9)**
 
 > ***欢呼***
+

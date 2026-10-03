@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:23
-
--->
 
 # 夏季实习在 Galois：ezyang 的博客
 

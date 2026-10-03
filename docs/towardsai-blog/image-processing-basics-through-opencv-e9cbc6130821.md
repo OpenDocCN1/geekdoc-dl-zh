@@ -1,8 +1,9 @@
+
 # OpenCV 中的图像处理基础知识
 
 > 原文：<https://pub.towardsai.net/image-processing-basics-through-opencv-e9cbc6130821?source=collection_archive---------2----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## 通过阈值处理(直方图投影)和过滤等主题对 Python 的基本介绍
 
@@ -10,7 +11,7 @@
 
 由[沙哈达特拉赫曼](https://unsplash.com/@hishahadat?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-# **图像处理**
+# 图像处理
 
 > *在计算机科学中，* ***数字图像处理*** *是利用数字计算机通过某种算法对数字图像进行处理。【*[*1*](https://en.wikipedia.org/wiki/Digital_image_processing)*】*
 
@@ -18,7 +19,7 @@
 
 答案在于，从网络安全到医学图像分析，几乎在生活的每一个方面都使用图像处理，并且图像处理正被迅速应用于所有领域。因此，这是一项非常需要掌握的技能。
 
-虽然图像处理应该用快速语言如 C++来完成，但为了理解和简洁起见，我将在本教程中使用 [Python](https://www.python.org/) 。
+虽然图像处理应该用快速语言如 C++ 来完成，但为了理解和简洁起见，我将在本教程中使用 [Python](https://www.python.org/) 。
 
 # OpenCV
 
@@ -141,6 +142,7 @@ plt.show()
 过滤可以通过两种方式实现:
 
 *   用滤波器进行图像卷积。
+
 *   在频域中掩蔽频率区域。
 
 **身份过滤**
@@ -198,8 +200,8 @@ for p in [ [0,1] , [1,0]]:
 
 [1]:数字图像处理百科，[https://en.wikipedia.org/wiki/Digital_image_processing](https://en.wikipedia.org/wiki/Digital_image_processing)
 
-[2]:OpenCv 维基百科，【https://en.wikipedia.org/wiki/OpenCV 
+[2]:OpenCv 维基百科，[https://en.wikipedia.org/wiki/OpenCV](https://en.wikipedia.org/wiki/OpenCV)
 
 [3]:默罕默德·贾韦德，*直接从游程长度压缩的文本文档中提取投影轮廓、游程直方图和熵特征，*[https://arxiv.org/pdf/1404.0627.pdf](https://arxiv.org/pdf/1404.0627.pdf)
 
-[4]:拉普拉斯是一个高通滤波器，[https://opencv-python-tutro als . readthedocs . io/en/latest/py _ tutorials/py _ imgproc/py _ transforms/py _ Fourier _ transforms/py _ Fourier _ transform . html # why-Laplacian-is-a-high-pass-filter](https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_transforms/py_fourier_transform/py_fourier_transform.html#why-laplacian-is-a-high-pass-filter)
+[4]:拉普拉斯是一个高通滤波器，[https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_transforms/py_fourier_transform/py_fourier_transform.html#why-laplacian-is-a-high-pass-filter](https://opencv-python-tutroals.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_transforms/py_fourier_transform/py_fourier_transform.html#why-laplacian-is-a-high-pass-filter)

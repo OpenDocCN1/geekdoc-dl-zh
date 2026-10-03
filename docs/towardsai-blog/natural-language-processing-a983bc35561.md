@@ -1,8 +1,10 @@
+
+
 # 在 NLP 中从头开始构建单词袋(BOW)模型
 
 > 原文：<https://pub.towardsai.net/natural-language-processing-a983bc35561?source=collection_archive---------2----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 自然语言处理中的文本表示模型
 
@@ -10,11 +12,11 @@
 
 由[布雷特·乔丹](https://unsplash.com/@brett_jordan?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-在本文中，我们将讨论自然语言处理中的词袋(BOW)模型构建。有时，我们试图找到文本文档中出现的单词，并尝试使用简单的计数方法来搜索一个单词的计数。但是如果我们想知道每个单词在文本文档中的出现及其计数，那么我们使用 ***单词包*** 方法，也称为 ***单词嵌入*** 。
+在本文中，我们将讨论自然语言处理中的词袋(BOW)模型构建。有时，我们试图找到文本文档中出现的单词，并尝试使用简单的计数方法来搜索一个单词的计数。但是如果我们想知道每个单词在文本文档中的出现及其计数，那么我们使用**单词包**方法，也称为**单词嵌入**。
 
 单词包用于从文本中提取信息，并试图用其字数将它们制作成字典或直方图。
 
-让我们用下面这句话来举例:
+让我们用下面这句话来举例：
 
 ```
 Sentence 1: “Thank you so much for your help.”
@@ -81,7 +83,7 @@ len(token_data)#output:
 
 这意味着在原始数据中有 3 个句子。
 
-为了移除这些，我们需要一个正则表达式(re)库，我们在开始时导入了这个库。
+为了移除这些，我们需要一个正则表达式(`re`)库，我们在开始时导入了这个库。
 
 ```
 #to remove the extra non-wordsfor i in range(len(token_data)):
@@ -122,14 +124,14 @@ for data in token_data:
 
 正如我们所看到的，这是一个小例子，但如果我们必须进行文本分类并对数千个单词进行建模，那么我们必须从所有单词中提取出最常见的单词。
 
-字数的总长度如下所示:
+字数的总长度如下所示：
 
 ```
 len(word2count)#output:
 52
 ```
 
-为了从 52 个单词中提取前 20 个最常用的单词，我们使用 heapq 库。
+为了从 52 个单词中提取前 20 个最常用的单词，我们使用 `heapq` 库。
 
 ```
 import heapqfreq_words = heapq.nlargest(20, word2count, key = word2count.get)
@@ -149,9 +151,9 @@ pub.towardsai.net](/latest-programming-languages-for-ai-5252d39e1c51) [](/natura
 
 ### 用 Python 实现自然语言处理中的词干化和词汇化
 
-pub.towardsai.net](/natural-language-processing-ea960ba12d42) 
+pub.towardsai.net](/natural-language-processing-ea960ba12d42)
 
-我们将尝试将 freq_words 与原始数据进行匹配，以制作单词袋模型。
+我们将尝试将 `freq_words` 与原始数据进行匹配，以制作单词袋模型。
 
 ```
 bow = []
@@ -191,12 +193,23 @@ array([[0, 0, 0, ..., 0, 0, 0],
 
 # 推荐文章
 
-[1。NLP —零到英雄用 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
-2。 [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
-3。[Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
-4。[为什么 LSTM 在深度学习方面比 RNN 更有用？](/deep-learning-88e218b74a14?source=friends_link&sk=540bf9088d31859d50dbddab7524ba35)
-5。[神经网络:递归神经网络的兴起](/neural-networks-the-rise-of-recurrent-neural-networks-df740252da88?source=friends_link&sk=6844935e3de14e478ce00f0b22e419eb)
-6。[用 Python 充分解释了线性回归](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
-7。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
-充分解释了 Logistic 回归 8。[concat()、merge()和 join()与 Python](/differences-between-concat-merge-and-join-with-python-1a6541abc08d?source=friends_link&sk=3b37b694fb90db16275059ea752fc16a)
-9 的区别。[与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)10。[机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)
+1. [NLP —零到英雄用 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
+
+2. [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
+
+3. [Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
+
+4. [为什么 LSTM 在深度学习方面比 RNN 更有用？](/deep-learning-88e218b74a14?source=friends_link&sk=540bf9088d31859d50dbddab7524ba35)
+
+5. [神经网络:递归神经网络的兴起](/neural-networks-the-rise-of-recurrent-neural-networks-df740252da88?source=friends_link&sk=6844935e3de14e478ce00f0b22e419eb)
+
+6. [用 Python 充分解释了线性回归](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+
+7. [用 Python 充分解释了 Logistic 回归](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+
+8. [concat()、merge()和 join()与 Python 的区别](/differences-between-concat-merge-and-join-with-python-1a6541abc08d?source=friends_link&sk=3b37b694fb90db16275059ea752fc16a)
+
+9. [与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)
+
+10. [机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)
+

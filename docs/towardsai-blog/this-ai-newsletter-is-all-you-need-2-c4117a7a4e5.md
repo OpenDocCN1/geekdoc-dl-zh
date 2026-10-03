@@ -1,4 +1,5 @@
-# 这份人工智能时事通讯是你所需要的| #2
+
+# 这份人工智能时事通讯是你所需要的 | #2
 
 > 原文：<https://pub.towardsai.net/this-ai-newsletter-is-all-you-need-2-c4117a7a4e5?source=collection_archive---------2----------------------->
 
@@ -6,13 +7,13 @@
 
 [](https://mailchi.mp/7006b426ea80/this-ai-newsletter-is-all-you-need-16523392?e=038ba1af63) [## 订阅→这份人工智能时事通讯就是你需要的全部
 
-### 我们本周的人工智能亮点是 DALL E mini 模型(现已更名为 craiyon ),该模型因其…
+### 我们本周的人工智能亮点是 DALL E mini 模型(现已更名为 craiyon)，该模型因其…
 
-mailchi.mp](https://mailchi.mp/7006b426ea80/this-ai-newsletter-is-all-you-need-16523392?e=038ba1af63) 
+mailchi.mp](https://mailchi.mp/7006b426ea80/this-ai-newsletter-is-all-you-need-16523392?e=038ba1af63)
 
 ## 这个星期在 AI 发生了什么
 
-我们本周的人工智能亮点无疑是《我的世界》。是的，《我的世界》，电子游戏。《我的世界》现在被用来训练多模态强化学习(RL)模型(可以接受多种类型输入的模型，如文本、图像、视频、表格数据……)。 [OpenAI 发布了一个叫做 VPT 的模型](https://openai.com/blog/vpt/)和一个关于 NeurIPS 2022 的公开[比赛。这个模型旨在学习如何玩《我的世界》，一个非常接近真实世界的复杂游戏。同样，该竞赛旨在促进从人类反馈中学习的研究，以使代理能够在没有清晰、容易定义的奖励函数的情况下完成任务。我们认为这个比赛对于任何对 RL 感兴趣并推进该领域的人来说都是一个很好的机会——另外，请查看卡耐基梅隆大学的《我的世界》RL 研究比赛。](https://www.aicrowd.com/challenges/neurips-2022-minerl-basalt-competition)
+我们本周的人工智能亮点无疑是《我的世界》。是的，《我的世界》，电子游戏。《我的世界》现在被用来训练多模态强化学习(RL)模型(可以接受多种类型输入的模型，如文本、图像、视频、表格数据……)。 [OpenAI 发布了一个叫做 VPT 的模型](https://openai.com/blog/vpt/)和一个关于 NeurIPS 2022 的公开[比赛](https://www.aicrowd.com/challenges/neurips-2022-minerl-basalt-competition)。这个模型旨在学习如何玩《我的世界》，一个非常接近真实世界的复杂游戏。同样，该竞赛旨在促进从人类反馈中学习的研究，以使代理能够在没有清晰、容易定义的奖励函数的情况下完成任务。我们认为这个比赛对于任何对 RL 感兴趣并推进该领域的人来说都是一个很好的机会——另外，请查看卡耐基梅隆大学的《我的世界》RL 研究比赛。
 
 我们下面分享的新闻，[MineDojo](https://developer.nvidia.com/blog/building-generally-capable-ai-agents-with-minedojo/)(NVIDIA)也与这项使用《我的世界》作为 RL 代理培训平台的倡议有关，这是一个有前途的框架，可以对具体化的 AI 代理进行基准测试。
 
@@ -24,15 +25,19 @@ mailchi.mp](https://mailchi.mp/7006b426ea80/this-ai-newsletter-is-all-you-need-1
 
 # 最热门新闻
 
-1.  [**MineDojo，一个由 NVIDIA 提供的对具体化 AI 智能体进行基准测试的框架！**](https://developer.nvidia.com/blog/building-generally-capable-ai-agents-with-minedojo/) MineDojo 以《我的世界》为基础，拥有数千个不同的、开放式的任务和一个巨大的互联网规模的知识库，人工智能代理可以自由探索《我的世界》的许多 3D 世界。
-2.  [**对 Craiyon AI 图像生成器看不够？试试其他这些人工智能工具。如果你像我们大多数人一样玩过 Dalle-mini 应用程序，现在更名为 craiyon，你肯定会喜欢这篇新文章，它分享了许多你可以免费玩的基于人工智能的酷应用程序。**](https://www.popsci.com/diy/free-ai-sites/)
-3.  GitHub Copilot 已经向个人开发者公开！人工智能编程助手每月 10 美元或每年 100 美元，最初对学生免费，每个人都可以使用。
+1. [**MineDojo，一个由 NVIDIA 提供的对具体化 AI 智能体进行基准测试的框架！**](https://developer.nvidia.com/blog/building-generally-capable-ai-agents-with-minedojo/) MineDojo 以《我的世界》为基础，拥有数千个不同的、开放式的任务和一个巨大的互联网规模的知识库，人工智能代理可以自由探索《我的世界》的许多 3D 世界。
+
+2. [**对 Craiyon AI 图像生成器看不够？试试其他这些人工智能工具。**](https://www.popsci.com/diy/free-ai-sites/) 如果你像我们大多数人一样玩过 Dalle-mini 应用程序，现在更名为 craiyon，你肯定会喜欢这篇新文章，它分享了许多你可以免费玩的基于人工智能的酷应用程序。
+
+3. GitHub Copilot 已经向个人开发者公开！人工智能编程助手每月 10 美元或每年 100 美元，最初对学生免费，每个人都可以使用。
 
 # 本周最有趣的报纸
 
-1.  [**(Deepmind)用无模型多智能体强化学习掌握 Stratego 的博弈**](https://arxiv.org/abs/2206.15378) DeepNash，一个经过无模型多智能体强化学习训练的智能体，能够从零开始学习玩不完美信息博弈 Stratego，达到人类专家水平。
-2.  [**3D 感知视频生成**](https://arxiv.org/abs/2206.14797) 探索 4D 生成式对抗网络(GAN ),学习无条件生成 3D 感知视频的 GAN 框架，合成仅用单目视频监督的 3D 视频。[代码](https://github.com/sherwinbahmani/3dvideogeneration/)
-3.  [**通往自主机器智能的道路**](https://openreview.net/forum?id=BZ5a1r-kVsf) 一篇非常有趣的论文，提炼了 Yann LeCun 在过去 5-10 年中关于人工智能前景方向的许多想法。在他的推特页面上有一个节略部分，有更多的细节。
+1. [**(Deepmind)用无模型多智能体强化学习掌握 Stratego 的博弈**](https://arxiv.org/abs/2206.15378) DeepNash，一个经过无模型多智能体强化学习训练的智能体，能够从零开始学习玩不完美信息博弈 Stratego，达到人类专家水平。
+
+2. [**3D 感知视频生成**](https://arxiv.org/abs/2206.14797) 探索 4D 生成式对抗网络(GAN)，学习无条件生成 3D 感知视频的 GAN 框架，合成仅用单目视频监督的 3D 视频。[代码](https://github.com/sherwinbahmani/3dvideogeneration/)
+
+3. [**通往自主机器智能的道路**](https://openreview.net/forum?id=BZ5a1r-kVsf) 一篇非常有趣的论文，提炼了 Yann LeCun 在过去 5-10 年中关于人工智能前景方向的许多想法。在他的推特页面上有一个节略部分，有更多的细节。
 
 *喜欢这些报纸和新闻摘要吗？* [*在收件箱*](https://www.linkedin.com/newsletters/what-s-ai-daily-research-tl-dr-6935956459641876480/) *中获取每日回顾！*
 
@@ -92,4 +97,4 @@ SOCKS#6109 分享了一篇关于在神经网络中隐藏恶意软件的非常有
 
 *[**机器学习实习生@ Weights &偏见**(远程——美国)](http://ws.towardsai.net/july-22-1-job-5)*
 
-*有兴趣在这里分享工作机会吗？联系[*sponsors@towardsai.net*](mailto:sponsors@towardsai.net)*！**
+*有兴趣在这里分享工作机会吗？联系[*sponsors@towardsai.net*](mailto:sponsors@towardsai.net)*！*

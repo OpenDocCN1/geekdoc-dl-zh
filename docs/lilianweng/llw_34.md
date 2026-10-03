@@ -1,3 +1,5 @@
+
+
 # 策略梯度算法
 
 > 原文：[`lilianweng.github.io/posts/2018-04-08-policy-gradient/`](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/)
@@ -97,17 +99,26 @@ $$ \begin{aligned} & \color{red}{\nabla_\theta V^\pi(s)} \\ =& \phi(s) + \sum_a 
 
 上面的良好重写使我们能够排除 Q 值函数的导数，$\nabla_\theta Q^\pi(s, a)$。将其代入目标函数$J(\theta)$，我们得到以下结果：
 
-$$ \begin{aligned} \nabla_\theta J(\theta) &= \nabla_\theta V^\pi(s_0) & \scriptstyle{\text{；从一个随机状态 } s_0 \text{ 开始}} \\ &= \sum_{s}\color{blue}{\sum_{k=0}^\infty \rho^\pi(s_0 \to s, k)} \phi(s) &\scriptstyle{\text{；让 }\color{blue}{\eta(s) = \sum_{k=0}^\infty \rho^\pi(s_0 \to s, k)} } \\ &= \sum_{s}\eta(s) \phi(s) & \\ &= \Big( {\sum_s \eta(s)} \Big)\sum_{s}\frac{\eta(s)}{\sum_s \eta(s)} \phi(s) & \scriptstyle{\text{；将 }\eta(s) \text{ 规范化为概率分布。}}\\ &\propto \sum_s \frac{\eta(s)}{\sum_s \eta(s)} \phi(s) & \scriptstyle{\sum_s \eta(s) \text{ 是一个常数}} \\ &= \sum_s d^\pi(s) \sum_a \nabla_\theta \pi_\theta(a \vert s)Q^\pi(s, a) & \scriptstyle{d^\pi(s) = \frac{\eta(s)}{\sum_s \eta(s)}\text{ 是稳态分布。}} \end{aligned} $$
+
+
+
+$$
+\begin{aligned} \nabla_\theta J(\theta) &= \nabla_\theta V^\pi(s_0) & \scriptstyle{\text{；从一个随机状态 } s_0 \text{ 开始}} \\ &= \sum_{s}\color{blue}{\sum_{k=0}^\infty \rho^\pi(s_0 \to s, k)} \phi(s) &\scriptstyle{\text{；让 }\color{blue}{\eta(s) = \sum_{k=0}^\infty \rho^\pi(s_0 \to s, k)} } \\ &= \sum_{s}\eta(s) \phi(s) & \\ &= \Big( {\sum_s \eta(s)} \Big)\sum_{s}\frac{\eta(s)}{\sum_s \eta(s)} \phi(s) & \scriptstyle{\text{；将 }\eta(s) \text{ 规范化为概率分布。}}\\ &\propto \sum_s \frac{\eta(s)}{\sum_s \eta(s)} \phi(s) & \scriptstyle{\sum_s \eta(s) \text{ 是一个常数}} \\ &= \sum_s d^\pi(s) \sum_a \nabla_\theta \pi_\theta(a \vert s)Q^\pi(s, a) & \scriptstyle{d^\pi(s) = \frac{\eta(s)}{\sum_s \eta(s)}\text{ 是稳态分布。}} \end{aligned}
+$$
 
 在情节性案例中，比例常数（$\sum_s \eta(s)$）是一个情节的平均长度；在连续性案例中，它是 1（[Sutton & Barto, 2017](http://incompleteideas.net/book/bookdraft2017nov5.pdf); Sec. 13.2）。梯度可以进一步写为：
 
-$$ \begin{aligned} \nabla_\theta J(\theta) &\propto \sum_{s \in \mathcal{S}} d^\pi(s) \sum_{a \in \mathcal{A}} Q^\pi(s, a) \nabla_\theta \pi_\theta(a \vert s) &\\ &= \sum_{s \in \mathcal{S}} d^\pi(s) \sum_{a \in \mathcal{A}} \pi_\theta(a \vert s) Q^\pi(s, a) \frac{\nabla_\theta \pi_\theta(a \vert s)}{\pi_\theta(a \vert s)} &\\ &= \mathbb{E}_\pi [Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s)] & \scriptstyle{\text{；因为 } (\ln x)' = 1/x} \end{aligned} $$
+$$
+\begin{aligned} \nabla_\theta J(\theta) &\propto \sum_{s \in \mathcal{S}} d^\pi(s) \sum_{a \in \mathcal{A}} Q^\pi(s, a) \nabla_\theta \pi_\theta(a \vert s) &\\ &= \sum_{s \in \mathcal{S}} d^\pi(s) \sum_{a \in \mathcal{A}} \pi_\theta(a \vert s) Q^\pi(s, a) \frac{\nabla_\theta \pi_\theta(a \vert s)}{\pi_\theta(a \vert s)} &\\ &= \mathbb{E}_\pi [Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s)] & \scriptstyle{\text{；因为 } (\ln x)' = 1/x} \end{aligned}
+$$
 
 当状态和动作分布都遵循策略 $\pi_\theta$ 时，$\mathbb{E}_\pi$ 指的是 $\mathbb{E}_{s \sim d_\pi, a \sim \pi_\theta}$（在策略上）。
 
 策略梯度定理为各种策略梯度算法奠定了理论基础。这种基本策略梯度更新没有偏差，但方差很高。许多后续算法被提出来降低方差，同时保持偏差不变。
 
-$$ \nabla_\theta J(\theta) = \mathbb{E}_\pi [Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s)] $$
+$$
+\nabla_\theta J(\theta) = \mathbb{E}_\pi [Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s)]
+$$
 
 这里有一个关于从 [GAE](https://arxiv.org/pdf/1506.02438.pdf)（general advantage estimation）论文（[Schulman et al., 2016](https://arxiv.org/abs/1506.02438)）借鉴的策略梯度方法的一般形式的精彩总结，这篇 [文章](https://danieltakeshi.github.io/2017/04/02/notes-on-the-generalized-advantage-estimation-paper/) 对 GAE 中的几个组成部分进行了深入讨论，强烈推荐阅读。
 
@@ -123,7 +134,9 @@ $$ \nabla_\theta J(\theta) = \mathbb{E}_\pi [Q^\pi(s, a) \nabla_\theta \ln \pi_\
 
 **REINFORCE**（蒙特卡洛政策梯度）依赖于使用剧集样本的蒙特卡洛方法估计的回报来更新政策参数 $\theta$。REINFORCE 之所以有效是因为样本梯度的期望等于实际梯度：
 
-$$ \begin{aligned} \nabla_\theta J(\theta) &= \mathbb{E}_\pi [Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s)] & \\ &= \mathbb{E}_\pi [G_t \nabla_\theta \ln \pi_\theta(A_t \vert S_t)] & \scriptstyle{\text{; 因为 } Q^\pi(S_t, A_t) = \mathbb{E}_\pi[G_t \vert S_t, A_t]} \end{aligned} $$
+$$
+\begin{aligned} \nabla_\theta J(\theta) &= \mathbb{E}_\pi [Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s)] & \\ &= \mathbb{E}_\pi [G_t \nabla_\theta \ln \pi_\theta(A_t \vert S_t)] & \scriptstyle{\text{; 因为 } Q^\pi(S_t, A_t) = \mathbb{E}_\pi[G_t \vert S_t, A_t]} \end{aligned}
+$$
 
 因此，我们能够从真实样本轨迹中测量 $G_t$ 并用它来更新我们的政策梯度。它依赖于完整的轨迹，这就是为什么它是一种蒙特卡洛方法。
 
@@ -185,13 +198,17 @@ REINFORCE 和演员-评论方法的基本版本都是在策略上的：训练样
 
 现在让我们看看如何计算离策略策略梯度。用于收集样本的行为策略是一个已知策略（像一个超参数一样预定义），标记为$\beta(a \vert s)$。目标函数将奖励在由该行为策略定义的状态分布上求和：
 
-$$ J(\theta) = \sum_{s \in \mathcal{S}} d^\beta(s) \sum_{a \in \mathcal{A}} Q^\pi(s, a) \pi_\theta(a \vert s) = \mathbb{E}_{s \sim d^\beta} \big[ \sum_{a \in \mathcal{A}} Q^\pi(s, a) \pi_\theta(a \vert s) \big] $$
+$$
+J(\theta) = \sum_{s \in \mathcal{S}} d^\beta(s) \sum_{a \in \mathcal{A}} Q^\pi(s, a) \pi_\theta(a \vert s) = \mathbb{E}_{s \sim d^\beta} \big[ \sum_{a \in \mathcal{A}} Q^\pi(s, a) \pi_\theta(a \vert s) \big]
+$$
 
 其中 $d^\beta(s)$ 是行为策略 $\beta$ 的稳态分布；请记住 $d^\beta(s) = \lim_{t \to \infty} P(S_t = s \vert S_0, \beta)$；而 $Q^\pi$ 是针对目标策略 $\pi$ 估计的动作值函数（不是行为策略！）。
 
 鉴于训练观察是由 $a \sim \beta(a \vert s)$ 抽样的，我们可以将梯度重写为：
 
-$$ \begin{aligned} \nabla_\theta J(\theta) &= \nabla_\theta \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} Q^\pi(s, a) \pi_\theta(a \vert s) \Big] & \\ &= \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} \big( Q^\pi(s, a) \nabla_\theta \pi_\theta(a \vert s) + \color{red}{\pi_\theta(a \vert s) \nabla_\theta Q^\pi(s, a)} \big) \Big] & \scriptstyle{\text{; 求导乘积法则。}}\\ &\stackrel{(i)}{\approx} \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} Q^\pi(s, a) \nabla_\theta \pi_\theta(a \vert s) \Big] & \scriptstyle{\text{; 忽略红色部分：} \color{red}{\pi_\theta(a \vert s) \nabla_\theta Q^\pi(s, a)}}. \\ &= \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} \beta(a \vert s) \frac{\pi_\theta(a \vert s)}{\beta(a \vert s)} Q^\pi(s, a) \frac{\nabla_\theta \pi_\theta(a \vert s)}{\pi_\theta(a \vert s)} \Big] & \\ &= \mathbb{E}_\beta \Big[\frac{\color{blue}{\pi_\theta(a \vert s)}}{\color{blue}{\beta(a \vert s)}} Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s) \Big] & \scriptstyle{\text{; 蓝色部分是重要性权重。}} \end{aligned} $$
+$$
+\begin{aligned} \nabla_\theta J(\theta) &= \nabla_\theta \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} Q^\pi(s, a) \pi_\theta(a \vert s) \Big] & \\ &= \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} \big( Q^\pi(s, a) \nabla_\theta \pi_\theta(a \vert s) + \color{red}{\pi_\theta(a \vert s) \nabla_\theta Q^\pi(s, a)} \big) \Big] & \scriptstyle{\text{; 求导乘积法则。}}\\ &\stackrel{(i)}{\approx} \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} Q^\pi(s, a) \nabla_\theta \pi_\theta(a \vert s) \Big] & \scriptstyle{\text{; 忽略红色部分：} \color{red}{\pi_\theta(a \vert s) \nabla_\theta Q^\pi(s, a)}}. \\ &= \mathbb{E}_{s \sim d^\beta} \Big[ \sum_{a \in \mathcal{A}} \beta(a \vert s) \frac{\pi_\theta(a \vert s)}{\beta(a \vert s)} Q^\pi(s, a) \frac{\nabla_\theta \pi_\theta(a \vert s)}{\pi_\theta(a \vert s)} \Big] & \\ &= \mathbb{E}_\beta \Big[\frac{\color{blue}{\pi_\theta(a \vert s)}}{\color{blue}{\beta(a \vert s)}} Q^\pi(s, a) \nabla_\theta \ln \pi_\theta(a \vert s) \Big] & \scriptstyle{\text{; 蓝色部分是重要性权重。}} \end{aligned}
+$$
 
 其中$\frac{\pi_\theta(a \vert s)}{\beta(a \vert s)}$是[重要性权重](http://timvieira.github.io/blog/post/2014/12/21/importance-sampling)。因为$Q^\pi$是目标策略的函数，因此也是策略参数$\theta$的函数，我们应该根据乘积法则对$\nabla_\theta Q^\pi(s, a)$进行求导。然而，在现实中计算$\nabla_\theta Q^\pi(s, a)$非常困难。幸运的是，如果我们使用一个忽略了 Q 梯度的近似梯度，我们仍然可以保证策略改进，并最终实现真正的局部最小值。这在证明中得到了证实[这里](https://arxiv.org/pdf/1205.4839.pdf)（Degris, White & Sutton, 2012）。
 
@@ -237,6 +254,10 @@ A3C 实现了多代理训练中的并行性。梯度累积步骤（6.2）可以�
 
 ## A2C
 
+
+
+# A2C
+
 [[论文](https://arxiv.org/abs/1602.01783)|[代码](https://github.com/openai/baselines/blob/master/baselines/a2c/a2c.py)]
 
 **A2C** 是 A3C 的同步、确定性版本；这就是为什么它被命名为“A2C”，第一个“A”（“异步”）被移除。在 A3C 中，每个代理独立与全局参数交流，因此有时线程特定代理可能会使用不同版本的策略，因此聚合更新可能不是最优的。为了解决不一致性，A2C 中的协调员会等待所有并行执行者完成工作，然后在下一次迭代中，所有并行执行者从相同的策略开始。同步的梯度更新使训练更加连贯，可能使收敛速度更快。
@@ -245,7 +266,7 @@ A3C 实现了多代理训练中的并行性。梯度累积步骤（6.2）可以�
 
 ![](img/3ee668004dd949c7fbc4b03b52fd316c.png)
 
-图 2\. A3C 与 A2C 的架构对比。
+图 2. A3C 与 A2C 的架构对比。
 
 ## DPG
 
@@ -256,9 +277,7 @@ A3C 实现了多代理训练中的并行性。梯度累积步骤（6.2）可以�
 刷新一下一些符号以便讨论：
 
 +   $\rho_0(s)$：初始状态分布
-
 +   $\rho^\mu(s \to s’, k)$：从状态 s 开始，经过策略 $\mu$ 移动 k 步后到达状态 s’ 的访问概率密度。
-
 +   $\rho^\mu(s’)$：折扣状态分布，定义为 $\rho^\mu(s’) = \int_\mathcal{S} \sum_{k=1}^\infty \gamma^{k-1} \rho_0(s) \rho^\mu(s \to s’, k) ds$。
 
 要优化的目标函数列如下：
@@ -273,11 +292,11 @@ $$ \begin{aligned} \nabla_\theta J(\theta) &= \int_\mathcal{S} \rho^\mu(s) \nabl
 
 确定性策略梯度定理可以嵌入常见的策略梯度框架中。
 
-让我们考虑一个基于策略的演员-评论家算法的示例来展示该过程。在每次策略的演员-评论家迭代中，两个动作被确定性地采取 $a = \mu_\theta(s)$，并且对策略参数的[SARSA](https://lilianweng.github.io/posts/2018-02-19-rl-overview/#sarsa-on-policy-td-control)更新依赖于我们刚刚计算的新梯度：
+让我们考虑一个基于策略的演员-评论家算法的示例来展示该过程。在每次策略的演员-评论家迭代中，两个动作被确定性地采取 $a = \mu_\theta(s)$，并且对策略参数的 [SARSA](https://lilianweng.github.io/posts/2018-02-19-rl-overview/#sarsa-on-policy-td-control) 更新依赖于我们刚刚计算的新梯度：
 
 $$ \begin{aligned} \delta_t &= R_t + \gamma Q_w(s_{t+1}, a_{t+1}) - Q_w(s_t, a_t) & \small{\text{; SARSA 中的 TD 误差}}\\ w_{t+1} &= w_t + \alpha_w \delta_t \nabla_w Q_w(s_t, a_t) & \\ \theta_{t+1} &= \theta_t + \alpha_\theta \color{red}{\nabla_a Q_w(s_t, a_t) \nabla_\theta \mu_\theta(s) \rvert_{a=\mu_\theta(s)}} & \small{\text{; 确定性策略梯度定理}} \end{aligned} $$
 
-然而，除非环境中有足够的噪音，由于策略的确定性，很难保证足够的[探索](https://lilianweng.github.io/posts/2018-02-19-rl-overview/#exploration-exploitation-dilemma)。我们可以将噪音添加到策略中（具有讽刺意味的是，这使其变得非确定性！）或者通过遵循不同的随机行为策略进行离策略学习来收集样本。
+然而，除非环境中有足够的噪音，由于策略的确定性，很难保证足够的 [探索](https://lilianweng.github.io/posts/2018-02-19-rl-overview/#exploration-exploitation-dilemma)。我们可以将噪音添加到策略中（具有讽刺意味的是，这使其变得非确定性！）或者通过遵循不同的随机行为策略进行离策略学习来收集样本。
 
 换句话说，在离策略方法中，训练轨迹由随机策略 $\beta(a \vert s)$ 生成，因此状态分布遵循相应的折扣状态密度 $\rho^\beta$：
 
@@ -289,55 +308,55 @@ $$ \begin{aligned} J_\beta(\theta) &= \int_\mathcal{S} \rho^\beta Q^\mu(s, \mu_\
 
 [[论文](https://arxiv.org/pdf/1509.02971.pdf)|[代码](https://github.com/openai/baselines/tree/master/baselines/ddpg)]
 
-**DDPG**（[Lillicrap 等人，2015](https://arxiv.org/pdf/1509.02971.pdf)），简称**Deep Deterministic Policy Gradient**，是一种无模型的离策略 actor-critic 算法，将 DPG 与[DQN](https://lilianweng.github.io/posts/2018-02-19-rl-overview/#deep-q-network)结合起来。回想一下，DQN（Deep Q-Network）通过经验重放和冻结目标网络稳定了 Q 函数的学习。原始的 DQN 在离散空间中工作，而 DDPG 通过 actor-critic 框架将其扩展到连续空间，同时学习确定性策略。
+**DDPG**（[Lillicrap 等人，2015](https://arxiv.org/pdf/1509.02971.pdf)），简称 **Deep Deterministic Policy Gradient**，是一种无模型的离策略 actor-critic 算法，将 DPG 与 [DQN](https://lilianweng.github.io/posts/2018-02-19-rl-overview/#deep-q-network) 结合起来。回想一下，DQN（Deep Q-Network）通过经验重放和冻结目标网络稳定了 Q 函数的学习。原始的 DQN 在离散空间中工作，而 DDPG 通过 actor-critic 框架将其扩展到连续空间，同时学习确定性策略。
 
 为了更好地进行探索，通过添加噪音 $\mathcal{N}$ 构建了一个探索策略 $\mu’$：
 
 $$ \mu'(s) = \mu_\theta(s) + \mathcal{N} $$
 
-另外，DDPG 对 actor 和 critic 的参数进行软更新（“保守策略迭代”），其中 $\tau \ll 1$：$\theta’ \leftarrow \tau \theta + (1 - \tau) \theta’。这样，目标网络的值被限制为缓慢变化，与 DQN 设计不同，DQN 中目标网络在一段时间内保持冻结。
+另外，DDPG 对 actor 和 critic 的参数进行软更新（“保守策略迭代”），其中 $\tau \ll 1$：$\theta’ \leftarrow \tau \theta + (1 - \tau) \theta’$。这样，目标网络的值被限制为缓慢变化，与 DQN 设计不同，DQN 中目标网络在一段时间内保持冻结。
 
 论文中一个特别有用的细节是如何规范低维特征的不同物理单位。例如，设计一个模型来学习以机器人的位置和速度作为输入的策略；这些物理统计数据本质上是不同的，即使是相同类型的统计数据在多个机器人之间也可能有很大差异。[批归一化](http://proceedings.mlr.press/v37/ioffe15.pdf)被应用来通过在一个小批量样本中规范化每个维度来修复这个问题。
 
 ![](img/d7e957ea93bf40f96411e9800ec6b613.png)
 
-图 3\. DDPG 算法（图片来源：[Lillicrap 等人，2015](https://arxiv.org/pdf/1509.02971.pdf)）
+图 3. DDPG 算法（图片来源：[Lillicrap 等人，2015](https://arxiv.org/pdf/1509.02971.pdf)）
 
 ## D4PG
 
-[[论文](https://openreview.net/forum?id=SyZipzbCb)|代码（搜索“github d4pg”就会看到一些。)]
+[[论文](https://openreview.net/forum?id=SyZipzbCb)|代码（搜索“github d4pg”就会看到一些。）]
 
-**分布式分布式 DDPG（D4PG）**对 DDPG 进行了一系列改进，使其以分布方式运行。
+**分布式分布式 DDPG（D4PG）** 对 DDPG 进行了一系列改进，使其以分布方式运行。
 
-(1) **分布式评论家**：评论家将期望的 Q 值估计为一个由$w$参数化的分布$Z_w$的随机变量，因此$Q_w(s, a) = \mathbb{E} Z_w(x, a)$。学习分布参数的损失是最小化两个分布之间的距离的某种度量 — 分布式 TD 误差：$L(w) = \mathbb{E}[d(\mathcal{T}_{\mu_\theta}, Z_{w’}(s, a), Z_w(s, a)]$，其中$\mathcal{T}_{\mu_\theta}$是 Bellman 算子。
+(1) **分布式评论家**：评论家将期望的 Q 值估计为一个由 $w$ 参数化的分布 $Z_w$ 的随机变量，因此 $Q_w(s, a) = \mathbb{E} Z_w(x, a)$。学习分布参数的损失是最小化两个分布之间的距离的某种度量 — 分布式 TD 误差：$L(w) = \mathbb{E}[d(\mathcal{T}_{\mu_\theta}, Z_{w’}(s, a), Z_w(s, a)]$，其中 $\mathcal{T}_{\mu_\theta}$ 是 Bellman 算子。
 
 确定性策略梯度更新如下：
 
 $$ \begin{aligned} \nabla_\theta J(\theta) &\approx \mathbb{E}_{\rho^\mu} [\nabla_a Q_w(s, a) \nabla_\theta \mu_\theta(s) \rvert_{a=\mu_\theta(s)}] & \scriptstyle{\text{; DPG 中的梯度更新}} \\ &= \mathbb{E}_{\rho^\mu} [\mathbb{E}[\nabla_a Z_w(s, a)] \nabla_\theta \mu_\theta(s) \rvert_{a=\mu_\theta(s)}] & \scriptstyle{\text{; Q 值分布的期望。}} \end{aligned} $$
 
-(2) **$N$步回报**：在计算 TD 误差时，D4PG 计算$N$步 TD 目标，而不是一步，以纳入更多未来步骤的奖励。因此，新的 TD 目标是：
+(2) **$N$ 步回报**：在计算 TD 误差时，D4PG 计算 $N$ 步 TD 目标，而不是一步，以纳入更多未来步骤的奖励。因此，新的 TD 目标是：
 
 $$ r(s_0, a_0) + \mathbb{E}[\sum_{n=1}^{N-1} r(s_n, a_n) + \gamma^N Q(s_N, \mu_\theta(s_N)) \vert s_0, a_0 ] $$
 
-(3) **多分布式并行执行者**：D4PG 利用$K$个独立执行者并行收集经验，并将数据输入相同的重播缓冲区。
+(3) **多分布式并行执行者**：D4PG 利用 $K$ 个独立执行者并行收集经验，并将数据输入相同的重播缓冲区。
 
-(4) **优先经验重播（[PER](https://arxiv.org/abs/1511.05952)）**：最后一项修改是从大小为$R$的重播缓冲区中以非均匀概率$p_i$进行抽样。这样，样本$i$被选中的概率为$(Rp_i)^{-1}$，因此重要性权重为$(Rp_i)^{-1}$。
+(4) **优先经验重播（[PER](https://arxiv.org/abs/1511.05952)）**：最后一项修改是从大小为 $R$ 的重播缓冲区中以非均匀概率 $p_i$ 进行抽样。这样，样本 $i$ 被选中的概率为 $(Rp_i)^{-1}$，因此重要性权重为 $(Rp_i)^{-1}$。
 
 ![](img/71a5150ac141cde2038e55c8255ddf62.png)
 
-图 4\. D4PG 算法（图片来源：[Barth-Maron 等人，2018](https://openreview.net/forum?id=SyZipzbCb)）；请注意，在原始论文中，变量字母的选择与帖子中略有不同；即我使用$\mu(.)$来表示确定性策略，而不是$\pi(.)$。
+图 4. D4PG 算法（图片来源：[Barth-Maron 等人，2018](https://openreview.net/forum?id=SyZipzbCb)）；请注意，在原始论文中，变量字母的选择与帖子中略有不同；即我使用 $\mu(.)$ 来表示确定性策略，而不是 $\pi(.)$。
 
 ## MADDPG
 
 [[论文](https://arxiv.org/pdf/1706.02275.pdf)|[代码](https://github.com/openai/maddpg)]
 
-**多智能体 DDPG** (**MADDPG**)（[Lowe 等人，2017](https://arxiv.org/pdf/1706.02275.pdf)）将 DDPG 扩展到一个环境中，多个代理协调完成任务，只有局部信息。 从一个代理的角度来看，环境是非静态的，因为其他代理的策略很快就会升级并保持未知。 MADDPG 是一个演员-评论家模型，专门重新设计用于处理这种不断变化的环境和代理之间的交互。
+**多智能体 DDPG**（**MADDPG**）（[Lowe 等人，2017](https://arxiv.org/pdf/1706.02275.pdf)）将 DDPG 扩展到一个环境中，多个代理协调完成任务，只有局部信息。从一个代理的角度来看，环境是非静态的，因为其他代理的策略很快就会升级并保持未知。MADDPG 是一个演员-评论家模型，专门重新设计用于处理这种不断变化的环境和代理之间的交互。
 
-问题可以在多智能体版本的 MDP 中形式化，也称为 *马尔可夫博弈*。 MADDPG 被提出用于部分可观察的马尔可夫博弈。 假设总共有 N 个代理，具有一组状态 $\mathcal{S}$。 每个代理拥有一组可能的动作，$\mathcal{A}_1, \dots, \mathcal{A}_N$，以及一组观察，$\mathcal{O}_1, \dots, \mathcal{O}_N$。 状态转移函数涉及所有状态、动作和观察空间 $\mathcal{T}: \mathcal{S} \times \mathcal{A}_1 \times \dots \mathcal{A}_N \mapsto \mathcal{S}$。 每个代理的随机策略只涉及自己的状态和动作：$\pi_{\theta_i}: \mathcal{O}_i \times \mathcal{A}_i \mapsto [0, 1]$，给定自己的观察，动作的概率分布，或确定性策略：$\mu_{\theta_i}: \mathcal{O}_i \mapsto \mathcal{A}_i$。
+问题可以在多智能体版本的 MDP 中形式化，也称为 *马尔可夫博弈*。MADDPG 被提出用于部分可观察的马尔可夫博弈。假设总共有 N 个代理，具有一组状态 $\mathcal{S}$。每个代理拥有一组可能的动作，$\mathcal{A}_1, \dots, \mathcal{A}_N$，以及一组观察，$\mathcal{O}_1, \dots, \mathcal{O}_N$。状态转移函数涉及所有状态、动作和观察空间 $\mathcal{T}: \mathcal{S} \times \mathcal{A}_1 \times \dots \mathcal{A}_N \mapsto \mathcal{S}$。每个代理的随机策略只涉及自己的状态和动作：$\pi_{\theta_i}: \mathcal{O}_i \times \mathcal{A}_i \mapsto [0, 1]$，给定自己的观察，动作的概率分布，或确定性策略：$\mu_{\theta_i}: \mathcal{O}_i \mapsto \mathcal{A}_i$。
 
 让 $\vec{o} = {o_1, \dots, o_N}$，$\vec{\mu} = {\mu_1, \dots, \mu_N}$，策略由 $\vec{\theta} = {\theta_1, \dots, \theta_N}$ 参数化。
 
-MADDPG 中的评论家学习一个集中的动作值函数 $Q^\vec{\mu}_i(\vec{o}, a_1, \dots, a_N)$，其中 $a_1 \in \mathcal{A}_1, \dots, a_N \in \mathcal{A}_N$ 是所有代理的动作。 每个 $Q^\vec{\mu}_i$ 都是独立学习的，因此多个代理可以具有任意的奖励结构，包括在竞争环境中的冲突奖励。 同时，多个演员，每个代理一个，正在探索并独立升级策略参数 $\theta_i$。
+MADDPG 中的评论家学习一个集中的动作值函数 $Q^\vec{\mu}_i(\vec{o}, a_1, \dots, a_N)$，其中 $a_1 \in \mathcal{A}_1, \dots, a_N \in \mathcal{A}_N$ 是所有代理的动作。每个 $Q^\vec{\mu}_i$ 都是独立学习的，因此多个代理可以具有任意的奖励结构，包括在竞争环境中的冲突奖励。同时，多个演员，每个代理一个，正在探索并独立升级策略参数 $\theta_i$。
 
 **演员更新**：
 
@@ -349,24 +368,20 @@ $$ \nabla_{\theta_i} J(\theta_i) = \mathbb{E}_{\vec{o}, a \sim \mathcal{D}} [\na
 
 $$ \begin{aligned} \mathcal{L}(\theta_i) &= \mathbb{E}_{\vec{o}, a_1, \dots, a_N, r_1, \dots, r_N, \vec{o}'}[ (Q^{\vec{\mu}}_i(\vec{o}, a_1, \dots, a_N) - y)² ] & \\ \text{其中 } y &= r_i + \gamma Q^{\vec{\mu}'}_i (\vec{o}', a'_1, \dots, a'_N) \rvert_{a'_j = \mu'_{\theta_j}} & \scriptstyle{\text{; TD 目标！}} \end{aligned} $$
 
-其中$\vec{\mu}’$是具有延迟软更新参数的目标策略。
+其中 $\vec{\mu}’$ 是具有延迟软更新参数的目标策略。
 
-如果在评论家更新期间策略$\vec{\mu}$是未知的，我们可以要求每个代理学习和演变其它代理的近似策略。使用近似策略，MADDPG 仍然可以高效学习，尽管推断的策略可能不准确。
+如果在评论家更新期间策略 $\vec{\mu}$ 是未知的，我们可以要求每个代理学习和演变其它代理的近似策略。使用近似策略，MADDPG 仍然可以高效学习，尽管推断的策略可能不准确。
 
 为了减少环境中竞争或合作代理之间互动引起的高方差，MADDPG 提出了一个额外的元素 - *策略集合*：
 
-1.  为一个代理训练 K 个策略;
-
-1.  为剧集展开选择一个随机策略;
-
-1.  采用这 K 个策略的集合进行梯度更新。
+1.  为一个代理训练 K 个策略；
+2.  为剧集展开选择一个随机策略；
+3.  采用这 K 个策略的集合进行梯度更新。
 
 总之，MADDPG 在 DDPG 的基础上增加了三个额外的要素，使其适应多智能体环境：
 
-+   中心化评论家 + 分散化演员;
-
-+   演员可以使用其他代理的估计策略进行学习;
-
++   中心化评论家 + 分散化演员；
++   演员可以使用其他代理的估计策略进行学习；
 +   策略集合对于减少方差是有益的。
 
 ![](img/8c1a156d8eae7445d87906d636c23bf6.png)
@@ -377,21 +392,29 @@ $$ \begin{aligned} \mathcal{L}(\theta_i) &= \mathbb{E}_{\vec{o}, a_1, \dots, a_N
 
 [[论文](https://arxiv.org/pdf/1502.05477.pdf)|[代码](https://github.com/openai/baselines/tree/master/baselines/trpo_mpi)]
 
+
+
 为了提高训练稳定性，我们应该避免在一步中过度改变策略的参数更新。**信任区域策略优化（TRPO）**（[Schulman 等，2015](https://arxiv.org/pdf/1502.05477.pdf)）通过在每次迭代中对策略更新的大小强制执行[KL 散度](https://lilianweng.github.io/posts/2017-08-20-gan/#kullbackleibler-and-jensenshannon-divergence)约束来实现这一想法。
 
-考虑当我们进行离线策略强化学习时，用于在展开工作者上收集轨迹的策略$\beta$与用于优化的策略$\pi$不同。离线模型中的目标函数衡量了状态访问分布和动作的总优势，而训练数据分布与真实策略状态分布之间的不匹配由重要性采样估计器来补偿：
+考虑当我们进行离线策略强化学习时，用于在展开工作者上收集轨迹的策略`β`与用于优化的策略`π`不同。离线模型中的目标函数衡量了状态访问分布和动作的总优势，而训练数据分布与真实策略状态分布之间的不匹配由重要性采样估计器来补偿：
 
-$$ \begin{aligned} J(\theta) &= \sum_{s \in \mathcal{S}} \rho^{\pi_{\theta_\text{old}}} \sum_{a \in \mathcal{A}} \big( \pi_\theta(a \vert s) \hat{A}_{\theta_\text{old}}(s, a) \big) & \\ &= \sum_{s \in \mathcal{S}} \rho^{\pi_{\theta_\text{old}}} \sum_{a \in \mathcal{A}} \big( \beta(a \vert s) \frac{\pi_\theta(a \vert s)}{\beta(a \vert s)} \hat{A}_{\theta_\text{old}}(s, a) \big) & \scriptstyle{\text{; 重要性采样}} \\ &= \mathbb{E}_{s \sim \rho^{\pi_{\theta_\text{old}}}, a \sim \beta} \big[ \frac{\pi_\theta(a \vert s)}{\beta(a \vert s)} \hat{A}_{\theta_\text{old}}(s, a) \big] & \end{aligned} $$
+```
+\begin{aligned} J(\theta) &= \sum_{s \in \mathcal{S}} \rho^{\pi_{\theta_\text{old}}} \sum_{a \in \mathcal{A}} \big( \pi_\theta(a \vert s) \hat{A}_{\theta_\text{old}}(s, a) \big) & \\ &= \sum_{s \in \mathcal{S}} \rho^{\pi_{\theta_\text{old}}} \sum_{a \in \mathcal{A}} \big( \beta(a \vert s) \frac{\pi_\theta(a \vert s)}{\beta(a \vert s)} \hat{A}_{\theta_\text{old}}(s, a) \big) & \scriptstyle{\text{; 重要性采样}} \\ &= \mathbb{E}_{s \sim \rho^{\pi_{\theta_\text{old}}}, a \sim \beta} \big[ \frac{\pi_\theta(a \vert s)}{\beta(a \vert s)} \hat{A}_{\theta_\text{old}}(s, a) \big] & \end{aligned}
+```
 
-其中 $\theta_\text{old}$ 是更新之前的策略参数，因此我们已知；$\rho^{\pi_{\theta_\text{old}}}$ 的定义与上文相同；$\beta(a \vert s)$ 是用于收集轨迹的行为策略。请注意，我们使用估计的优势 $\hat{A}(.)$ 而不是真实的优势函数 $A(.)$，因为真实奖励通常是未知的。
+其中`θ_old`是更新之前的策略参数，因此我们已知；`ρ^{π_{θ_old}}`的定义与上文相同；`β(a | s)`是用于收集轨迹的行为策略。请注意，我们使用估计的优势`Â(.)`而不是真实的优势函数`A(.)`，因为真实奖励通常是未知的。
 
-在策略训练时，理论上用于收集数据的策略与我们要优化的策略相同。然而，当回滚工作程序和优化器异步并行运行时，行为策略可能会过时。TRPO 考虑到这种微妙的差异：它将行为策略标记为 $\pi_{\theta_\text{old}}(a \vert s)$，因此目标函数变为：
+在策略训练时，理论上用于收集数据的策略与我们要优化的策略相同。然而，当回滚工作程序和优化器异步并行运行时，行为策略可能会过时。TRPO 考虑到这种微妙的差异：它将行为策略标记为`π_{θ_old}(a | s)`，因此目标函数变为：
 
-$$ J(\theta) = \mathbb{E}_{s \sim \rho^{\pi_{\theta_\text{old}}}, a \sim \pi_{\theta_\text{old}}} \big[ \frac{\pi_\theta(a \vert s)}{\pi_{\theta_\text{old}}(a \vert s)} \hat{A}_{\theta_\text{old}}(s, a) \big] $$
+```
+J(\theta) = \mathbb{E}_{s \sim \rho^{\pi_{\theta_\text{old}}}, a \sim \pi_{\theta_\text{old}}} \big[ \frac{\pi_\theta(a \vert s)}{\pi_{\theta_\text{old}}(a \vert s)} \hat{A}_{\theta_\text{old}}(s, a) \big]
+```
 
-TRPO 旨在最大化目标函数 $J(\theta)$，同时受到*信任区域约束*的约束，该约束强制旧策略和新策略之间的距离（由[KL 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence)测量）足够小，即在参数 δ 内：
+TRPO 旨在最大化目标函数`J(θ)`，同时受到*信任区域约束*的约束，该约束强制旧策略和新策略之间的距离（由[KL 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence)测量）足够小，即在参数`δ`内：
 
-$$ \mathbb{E}_{s \sim \rho^{\pi_{\theta_\text{old}}}} [D_\text{KL}(\pi_{\theta_\text{old}}(.\vert s) \| \pi_\theta(.\vert s)] \leq \delta $$
+```
+\mathbb{E}_{s \sim \rho^{\pi_{\theta_\text{old}}}} [D_\text{KL}(\pi_{\theta_\text{old}}(.\vert s) \| \pi_\theta(.\vert s)] \leq \delta
+```
 
 这样，当满足这个硬约束时，旧策略和新策略之间不会发散太多。尽管如此，TRPO 仍然可以保证在策略迭代上的单调改进（很棒，对吧？）。如果感兴趣，请阅读[论文](https://arxiv.org/pdf/1502.05477.pdf)中的证明 :)
 
@@ -403,23 +426,31 @@ $$ \mathbb{E}_{s \sim \rho^{\pi_{\theta_\text{old}}}} [D_\text{KL}(\pi_{\theta_\
 
 首先，让我们将旧策略和新策略之间的概率比率表示为：
 
-$$ r(\theta) = \frac{\pi_\theta(a \vert s)}{\pi_{\theta_\text{old}}(a \vert s)} $$
+```
+r(\theta) = \frac{\pi_\theta(a \vert s)}{\pi_{\theta_\text{old}}(a \vert s)}
+```
 
 然后，TRPO 的目标函数（在策略上）变为：
 
-$$ J^\text{TRPO} (\theta) = \mathbb{E} [ r(\theta) \hat{A}_{\theta_\text{old}}(s, a) ] $$
+```
+J^\text{TRPO} (\theta) = \mathbb{E} [ r(\theta) \hat{A}_{\theta_\text{old}}(s, a) ]
+```
 
-如果没有对 $\theta_\text{old}$ 和 $\theta$ 之间的距离施加限制，最大化 $J^\text{TRPO} (\theta)$ 将导致极大的参数更新和大的策略比率，从而导致不稳定性。PPO 通过强制 $r(\theta)$ 保持在 1 周围的一个小区间内，即精确地 $[1-\epsilon, 1+\epsilon]$，来施加约束，其中 $\epsilon$ 是一个超参数。
+如果没有对`θ_old`和`θ`之间的距离施加限制，最大化`J^TRPO(θ)`将导致极大的参数更新和大的策略比率，从而导致不稳定性。PPO 通过强制`r(θ)`保持在 1 周围的一个小区间内，即精确地`[1-ε, 1+ε]`，来施加约束，其中`ε`是一个超参数。
 
-$$ J^\text{CLIP} (\theta) = \mathbb{E} [ \min( r(\theta) \hat{A}_{\theta_\text{old}}(s, a), \text{clip}(r(\theta), 1 - \epsilon, 1 + \epsilon) \hat{A}_{\theta_\text{old}}(s, a))] $$
+```
+J^\text{CLIP} (\theta) = \mathbb{E} [ \min( r(\theta) \hat{A}_{\theta_\text{old}}(s, a), \text{clip}(r(\theta), 1 - \epsilon, 1 + \epsilon) \hat{A}_{\theta_\text{old}}(s, a))]
+```
 
-函数$\text{clip}(r(\theta), 1 - \epsilon, 1 + \epsilon)$将比率剪切为不超过$1+\epsilon$且不少于$1-\epsilon$。PPO 的目标函数取原始值和剪切版本之间的最小值，因此我们失去了为了更好的奖励而将策略更新增加到极端的动机。
+函数`clip(r(θ), 1 - ε, 1 + ε)`将比率剪切为不超过`1+ε`且不少于`1-ε`。PPO 的目标函数取原始值和剪切版本之间的最小值，因此我们失去了为了更好的奖励而将策略更新增加到极端的动机。
 
 在应用 PPO 于共享参数的网络架构中，用于策略（演员）和价值（评论家）函数的，除了截断奖励外，目标函数还增加了一个关于价值估计的误差项（红色公式）和一个熵项（蓝色公式），以鼓励充分的探索。
 
-$$ J^\text{CLIP'} (\theta) = \mathbb{E} [ J^\text{CLIP} (\theta) - \color{red}{c_1 (V_\theta(s) - V_\text{target})²} + \color{blue}{c_2 H(s, \pi_\theta(.))} ] $$
+```
+J^\text{CLIP'} (\theta) = \mathbb{E} [ J^\text{CLIP} (\theta) - \color{red}{c_1 (V_\theta(s) - V_\text{target})²} + \color{blue}{c_2 H(s, \pi_\theta(.))} ]
+```
 
-其中$c_1$和$c_2$都是两个超参数常数。
+其中`c_1`和`c_2`都是两个超参数常数。
 
 PPO 已经在一组基准任务上进行了测试，并证明以更简单的方式产生了令人印象深刻的结果。
 
@@ -427,11 +458,11 @@ PPO 已经在一组基准任务上进行了测试，并证明以更简单的方�
 
 失败模式包括：
 
-1.  在连续动作空间上，当奖励在有界支持之外消失时，标准 PPO 是不稳定的。
+1. 在连续动作空间上，当奖励在有界支持之外消失时，标准 PPO 是不稳定的。
 
-1.  在具有稀疏高奖励的离散动作空间中，标准 PPO 经常会陷入次优动作。
+2. 在具有稀疏高奖励的离散动作空间中，标准 PPO 经常会陷入次优动作。
 
-1.  当初始化时存在接近初始化的局部最优动作时，策略对初始化非常敏感。
+3. 当初始化时存在接近初始化的局部最优动作时，策略对初始化非常敏感。
 
 将动作空间离散化或使用 Beta 分布有助于避免与高斯策略相关的失败模式 1 和 3。使用 KL 正则化（与 TRPO 中的动机相同）作为替代的替代模型有助于解决失败模式 1 和 2。
 
@@ -443,13 +474,15 @@ PPO 已经在一组基准任务上进行了测试，并证明以更简单的方�
 
 在策略和价值网络之间共享参数有利有弊。它允许策略和价值函数彼此共享学习到的特征，但可能导致竞争目标之间的冲突，并要求同时训练两个网络使用相同的数据。**阶段性策略梯度**（**PPG**；[Cobbe 等人，2020 年](https://arxiv.org/abs/2009.04416)）修改了传统的在线策略梯度算法，准确地说是 PPO，为策略和价值函数分别设置了训练阶段。在两个交替阶段中：
 
-1.  *策略阶段*：通过优化 PPO 的目标 $L^\text{CLIP} (\theta)$来更新策略网络；
+1. *策略阶段*：通过优化 PPO 的目标`L^CLIP(θ)`来更新策略网络；
 
-1.  *辅助阶段*：优化辅助目标与行为克隆损失一起。在论文中，价值函数误差是唯一的辅助目标，但它可以非常通用，并包括任何其他额外的辅助损失。
+2. *辅助阶段*：优化辅助目标与行为克隆损失一起。在论文中，价值函数误差是唯一的辅助目标，但它可以非常通用，并包括任何其他额外的辅助损失。
 
-$$ \begin{aligned} L^\text{joint} &= L^\text{aux} + \beta_\text{clone} \cdot \mathbb{E}_t[\text{KL}[\pi_{\theta_\text{old}}(\cdot\mid s_t), \pi_\theta(\cdot\mid s_t)]] \\ L^\text{aux} &= L^\text{value} = \mathbb{E}_t \big[\frac{1}{2}\big( V_w(s_t) - \hat{V}_t^\text{targ} \big)²\big] \end{aligned} $$
+```
+\begin{aligned} L^\text{joint} &= L^\text{aux} + \beta_\text{clone} \cdot \mathbb{E}_t[\text{KL}[\pi_{\theta_\text{old}}(\cdot\mid s_t), \pi_\theta(\cdot\mid s_t)]] \\ L^\text{aux} &= L^\text{value} = \mathbb{E}_t \big[\frac{1}{2}\big( V_w(s_t) - \hat{V}_t^\text{targ} \big)²\big] \end{aligned}
+```
 
-其中$\beta_\text{clone}$是一个超参数，用于控制我们希望策略在优化辅助目标时不要与其原始行为相差太远。
+其中`β_clone`是一个超参数，用于控制我们希望策略在优化辅助目标时不要与其原始行为相差太远。
 
 ![](img/6be2cd73e233a78f1ddc177b93c34bc6.png)
 
@@ -457,11 +490,11 @@ $$ \begin{aligned} L^\text{joint} &= L^\text{aux} + \beta_\text{clone} \cdot \ma
 
 其中
 
-+   $N_\pi$是策略阶段中策略更新迭代次数。请注意，策略阶段对每个单独的辅助阶段执行多次更新迭代。
++ `N_π`是策略阶段中策略更新迭代次数。请注意，策略阶段对每个单独的辅助阶段执行多次更新迭代。
 
-+   $E_\pi$和$E_V$控制策略和价值函数的样本重用（即在回放缓冲区中执行的训练时期数量）；请注意，这发生在策略阶段内，因此$E_V$影响真实价值函数的学习而不是辅助价值函数。
++ `E_π`和`E_V`控制策略和价值函数的样本重用（即在回放缓冲区中执行的训练时期数量）；请注意，这发生在策略阶段内，因此`E_V`影响真实价值函数的学习而不是辅助价值函数。
 
-+   $E_\text{aux}$定义了辅助阶段中的样本重用。在 PPG 中，价值函数优化可以容忍更高水平的样本重用；例如，在论文的实验中，$E_\text{aux} = 6$，而$E_\pi = E_V = 1$。
++ `E_aux`定义了辅助阶段中的样本重用。在 PPG 中，价值函数优化可以容忍更高水平的样本重用；例如，在论文的实验中，`E_aux = 6`，而`E_π = E_V = 1`。
 
 PPG 相对于 PPO 在样本效率上有显著改进。
 
@@ -475,39 +508,45 @@ PPG 相对于 PPO 在样本效率上有显著改进。
 
 **ACER**，全称**带经验回放的演员-评论家**（[Wang, et al., 2017](https://arxiv.org/pdf/1611.01224.pdf)），是一种带有经验回放的离线演员-评论家模型，极大地提高了样本效率并减少了数据相关性。A3C 为 ACER 奠定了基础，但它是在线的；ACER 是 A3C 的离线对应物。使 A3C 离线的主要障碍是如何控制离线估计器的稳定性。ACER 提出了三种设计来克服这一障碍：
 
-+   使用回溯 Q 值估计；
++ 使用回溯 Q 值估计；
 
-+   使用偏差校正截断重要性权重；
++ 使用偏差校正截断重要性权重；
 
-+   应用高效的 TRPO。
++ 应用高效的 TRPO。
 
 **回溯 Q 值估计**
 
-[*Retrace*](http://papers.nips.cc/paper/6538-safe-and-efficient-off-policy-reinforcement-learning.pdf)是一种基于离线回报的 Q 值估计算法，对于任何目标和行为策略对$(\pi, \beta)$都有很好的收敛保证，同时具有良好的数据效率。
+[*Retrace*](http://papers.nips.cc/paper/6538-safe-and-efficient-off-policy-reinforcement-learning.pdf)是一种基于离线回报的 Q 值估计算法，对于任何目标和行为策略对`(π, β)`都有很好的收敛保证，同时具有良好的数据效率。
 
 回想一下 TD 学习用于预测的工作原理：
 
-1.  计算 TD 误差：$\delta_t = R_t + \gamma \mathbb{E}_{a \sim \pi} Q(S_{t+1}, a) - Q(S_t, A_t)$；术语 $r_t + \gamma \mathbb{E}_{a \sim \pi} Q(s_{t+1}, a) $ 被称为“TD 目标”。期望值 $\mathbb{E}_{a \sim \pi}$ 被用来因为对于未来步骤，我们能做出的最好估计是如果我们遵循当前策略 $\pi$ 时的回报。
+1. 计算 TD 误差：`δ_t = R_t + γ E_{a ~ π} Q(S_{t+1}, a) - Q(S_t, A_t)`；术语`r_t + γ E_{a ~ π} Q(s_{t+1}, a)`被称为“TD 目标”。期望值`E_{a ~ π}`被用来因为对于未来步骤，我们能做出的最好估计是如果我们遵循当前策略`π`时的回报。
 
-1.  通过纠正错误来更新值以朝着目标前进：$Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha \delta_t$。换句话说，Q 的增量更新与 TD 误差成正比：$\Delta Q(S_t, A_t) = \alpha \delta_t$。
+2. 通过纠正错误来更新值以朝着目标前进：`Q(S_t, A_t) ← Q(S_t, A_t) + α δ_t`。换句话说，Q 的增量更新与 TD 误差成正比：`ΔQ(S_t, A_t) = α δ_t`。
 
 当回滚不符合策略时，我们需要在 Q 更新上应用重要性采样：
 
-$$ \Delta Q^\text{imp}(S_t, A_t) = \gamma^t \prod_{1 \leq \tau \leq t} \frac{\pi(A_\tau \vert S_\tau)}{\beta(A_\tau \vert S_\tau)} \delta_t $$
+```
+\Delta Q^\text{imp}(S_t, A_t) = \gamma^t \prod_{1 \leq \tau \leq t} \frac{\pi(A_\tau \vert S_\tau)}{\beta(A_\tau \vert S_\tau)} \delta_t
+```
 
-当我们开始想象重要性权重的乘积时，它看起来非常可怕，可能会导致超高的方差甚至爆炸。Retrace Q 值估计方法修改 $\Delta Q$，使重要性权重被截断不超过一个常数 $c$：
+当我们开始想象重要性权重的乘积时，它看起来非常可怕，可能会导致超高的方差甚至爆炸。Retrace Q 值估计方法修改`ΔQ`，使重要性权重被截断不超过一个常数`c`：
 
-$$ \Delta Q^\text{ret}(S_t, A_t) = \gamma^t \prod_{1 \leq \tau \leq t} \min(c, \frac{\pi(A_\tau \vert S_\tau)}{\beta(A_\tau \vert S_\tau)}) \delta_t $$
+```
+\Delta Q^\text{ret}(S_t, A_t) = \gamma^t \prod_{1 \leq \tau \leq t} \min(c, \frac{\pi(A_\tau \vert S_\tau)}{\beta(A_\tau \vert S_\tau)}) \delta_t
+```
 
-ACER 使用 $Q^\text{ret}$ 作为目标来训练批评家，通过最小化 L2 误差项：$(Q^\text{ret}(s, a) - Q(s, a))²$。
+ACER 使用`Q^ret`作为目标来训练批评家，通过最小化 L2 误差项：`(Q^ret(s, a) - Q(s, a))²`。
 
 **重要性权重截断**
 
-为了减少策略梯度 $\hat{g}$ 的高方差，ACER 通过一个常数 c 截断重要性权重，再加上一个修正项。标签 $\hat{g}_t^\text{acer}$ 是时间 t 的 ACER 策略梯度。
+为了减少策略梯度`ĝ`的高方差，ACER 通过一个常数`c`截断重要性权重，再加上一个修正项。标签`ĝ_t^acer`是时间 t 的 ACER 策略梯度。
 
-$$ \begin{aligned} \hat{g}_t^\text{acer} = & \omega_t \big( Q^\text{ret}(S_t, A_t) - V_{\theta_v}(S_t) \big) \nabla_\theta \ln \pi_\theta(A_t \vert S_t) & \scriptstyle{\text{；令 }\omega_t=\frac{\pi(A_t \vert S_t)}{\beta(A_t \vert S_t)}} \\ = & \color{blue}{\min(c, \omega_t) \big( Q^\text{ret}(S_t, A_t) - V_w(S_t) \big) \nabla_\theta \ln \pi_\theta(A_t \vert S_t)} \\ & + \color{red}{\mathbb{E}_{a \sim \pi} \big[ \max(0, \frac{\omega_t(a) - c}{\omega_t(a)}) \big( Q_w(S_t, a) - V_w(S_t) \big) \nabla_\theta \ln \pi_\theta(a \vert S_t) \big]} & \scriptstyle{\text{；令 }\omega_t (a) =\frac{\pi(a \vert S_t)}{\beta(a \vert S_t)}} \end{aligned} $$
+```
+\begin{aligned} \hat{g}_t^\text{acer} = & \omega_t \big( Q^\text{ret}(S_t, A_t) - V_{\theta_v}(S_t) \big) \nabla_\theta \ln \pi_\theta(A_t \vert S_t) & \scriptstyle{\text{；令 }\omega_t=\frac{\pi(A_t \vert S_t)}{\beta(A_t \vert S_t)}} \\ = & \color{blue}{\min(c, \omega_t) \big( Q^\text{ret}(S_t, A_t) - V_w(S_t) \big) \nabla_\theta \ln \pi_\theta(A_t \vert S_t)} \\ & + \color{red}{\mathbb{E}_{a \sim \pi} \big[ \max(0, \frac{\omega_t(a) - c}{\omega_t(a)}) \big( Q_w(S_t, a) - V_w(S_t) \big) \nabla_\theta \ln \pi_\theta(a \vert S_t) \big]} & \scriptstyle{\text{；令 }\omega_t (a) =\frac{\pi(a \vert S_t)}{\beta(a \vert S_t)}} \end{aligned}
+```
 
-其中 $Q_w(.)$ 和 $V_w(.)$ 是由批评家预测的值函数，参数为 w。第一项（蓝色）包含剪切的重要权重。剪切有助于减少方差，除了减去状态值函数 $V_w(.)$ 作为基准。第二项（红色）进行修正以实现无偏估计。
+其中`Q_w(.)`和`V_w(.)`是由批评家预测的值函数，参数为`w`。第一项（蓝色）包含剪切的重要权重。剪切有助于减少方差，除了减去状态值函数`V_w(.)`作为基准。第二项（红色）进行修正以实现无偏估计。
 
 **高效的 TRPO**
 
@@ -519,55 +558,51 @@ ACER [论文](https://arxiv.org/pdf/1611.01224.pdf)非常密集，包含许多�
 
 [[论文](https://arxiv.org/pdf/1708.05144.pdf)|[代码](https://github.com/openai/baselines/tree/master/baselines/acktr)]
 
-**ACKTR（使用 Kronecker 分解信任区域的演员-评论家）** ([Yuhuai Wu 等人，2017](https://arxiv.org/pdf/1708.05144.pdf)) 提出使用 Kronecker 分解近似曲率（[K-FAC](https://arxiv.org/pdf/1503.05671.pdf)) 来对评论家和演员进行梯度更新。 K-FAC 对*自然梯度*的计算进行了改进，这与我们的*标准梯度*有很大不同。[这里](http://kvfrans.com/a-intuitive-explanation-of-natural-gradient-descent/)有一个很好的、直观的自然梯度解释。一个句子的总结可能是：
+
+
+# ACKTR（使用 Kronecker 分解信任区域的演员-评论家）
+
+**ACKTR（使用 Kronecker 分解信任区域的演员-评论家）**（[Yuhuai Wu 等人，2017](https://arxiv.org/pdf/1708.05144.pdf)）提出使用 Kronecker 分解近似曲率（[K-FAC](https://arxiv.org/pdf/1503.05671.pdf)）来对评论家和演员进行梯度更新。K-FAC 对*自然梯度*的计算进行了改进，这与我们的*标准梯度*有很大不同。[这里](http://kvfrans.com/a-intuitive-explanation-of-natural-gradient-descent/)有一个很好的、直观的自然梯度解释。一个句子的总结可能是：
 
 > “我们首先考虑所有参数组合，使得新网络与旧网络的 KL 散度恒定。这个恒定值可以看作是步长或学习率。在所有可能的组合中，我们选择最小化损失函数的组合。”
 
-我在这里列出 ACTKR 主要是为了完整性起见，但我不会深入细节，因为这涉及许多关于自然梯度和优化方法的理论知识。如果感兴趣，请在阅读 ACKTR 论文之前查阅这些论文/帖子：
+我在这里列出 ACKTR 主要是为了完整性起见，但我不会深入细节，因为这涉及许多关于自然梯度和优化方法的理论知识。如果感兴趣，请在阅读 ACKTR 论文之前查阅这些论文/帖子：
 
-+   Amari. [自然梯度在学习中的高效性](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.452.7280&rep=rep1&type=pdf). 1998
-
-+   Kakade. [自然策略梯度](https://papers.nips.cc/paper/2073-a-natural-policy-gradient.pdf). 2002
-
-+   [自然梯度下降的直观解释](http://kvfrans.com/a-intuitive-explanation-of-natural-gradient-descent/)
-
-+   [维基：Kronecker 乘积](https://en.wikipedia.org/wiki/Kronecker_product)
-
-+   Martens & Grosse. [使用 Kronecker 分解近似曲率优化神经网络。](http://proceedings.mlr.press/v37/martens15.pdf) 2015.
++ Amari. [自然梯度在学习中的高效性](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.452.7280&rep=rep1&type=pdf). 1998
++ Kakade. [自然策略梯度](https://papers.nips.cc/paper/2073-a-natural-policy-gradient.pdf). 2002
++ [自然梯度下降的直观解释](http://kvfrans.com/a-intuitive-explanation-of-natural-gradient-descent/)
++ [维基：Kronecker 乘积](https://en.wikipedia.org/wiki/Kronecker_product)
++ Martens & Grosse. [使用 Kronecker 分解近似曲率优化神经网络。](http://proceedings.mlr.press/v37/martens15.pdf) 2015.
 
 这里是 K-FAC [论文](https://arxiv.org/pdf/1503.05671.pdf)的高层摘要：
 
 > “这种近似是通过两个阶段构建的。首先，Fisher 的行和列被分成组，每个组对应于给定层中的所有权重，这导致矩阵的块划分。然后，这些块被近似为更小矩阵之间的 Kronecker 乘积，我们表明这等效于对网络梯度的统计做出某些近似假设。
-> 
+>
 > 在第二阶段，这个矩阵进一步近似为具有逆矩阵的块对角线或块三对角线形式。我们通过仔细研究逆协方差、树结构图模型和线性回归之间的关系来证明这种近似。值得注意的是，这种证明并不适用于 Fisher 本身，我们的实验证实，虽然逆 Fisher 确实具有这种结构（近似），但 Fisher 本身并不具备这种结构。
 
-## SAC
+# SAC
 
-[[论文](https://arxiv.org/abs/1801.01290)|[代码](https://github.com/haarnoja/sac)]
+[[论文](https://arxiv.org/abs/1801.01290) | [代码](https://github.com/haarnoja/sac)]
 
-**软演员评论家（SAC）**（[Haarnoja 等人 2018](https://arxiv.org/abs/1801.01290)）将策略的熵度量整合到奖励中以鼓励探索：我们期望学习一个尽可能随机行动但仍能成功完成任务的策略。这是遵循最大熵强化学习框架的离线演员评论家模型。一个先前的工作是 [软 Q 学习](https://arxiv.org/abs/1702.08165)。
+**软演员评论家（SAC）**（[Haarnoja 等人 2018](https://arxiv.org/abs/1801.01290)）将策略的熵度量整合到奖励中以鼓励探索：我们期望学习一个尽可能随机行动但仍能成功完成任务的策略。这是遵循最大熵强化学习框架的离线演员评论家模型。一个先前的工作是[软 Q 学习](https://arxiv.org/abs/1702.08165)。
 
 SAC 中的三个关键组成部分：
 
-+   一个带有独立策略和值函数网络的 演员-评论家 架构；
-
-+   一种 离线策略 的制定，可以有效地重复使用先前收集的数据；
-
-+   最大化熵以实现稳定性和探索性。
++ 一个带有独立策略和值函数网络的演员-评论家架构；
++ 一种离线策略的制定，可以有效地重复使用先前收集的数据；
++ 最大化熵以实现稳定性和探索性。
 
 该策略被训练的目标是同时最大化预期回报和熵：
 
 $$ J(\theta) = \sum_{t=1}^T \mathbb{E}_{(s_t, a_t) \sim \rho_{\pi_\theta}} [r(s_t, a_t) + \alpha \mathcal{H}(\pi_\theta(.\vert s_t))] $$
 
-其中 $\mathcal{H}(.)$ 是熵度量，$\alpha$ 控制熵项的重要性，被称为 *温度* 参数。最大化熵导致策略可以（1）更多地探索和（2）捕捉多种接近最优策略的模式（即，如果存在多个看似同样优秀的选项，策略应该分配相等的概率来选择每个）。
+其中 $\mathcal{H}(.)$ 是熵度量，$\alpha$ 控制熵项的重要性，被称为*温度*参数。最大化熵导致策略可以（1）更多地探索和（2）捕捉多种接近最优策略的模式（即，如果存在多个看似同样优秀的选项，策略应该分配相等的概率来选择每个）。
 
 具体来说，SAC 的目标是学习三个函数：
 
-+   具有参数 $\theta$ 的策略，$\pi_\theta$。
-
-+   由 $w$ 参数化的软 Q 值函数，$Q_w$。
-
-+   由 $\psi$ 参数化的软状态值函数，$V_\psi$；理论上我们可以通过知道 $Q$ 和 $\pi$ 推断 $V$，但在实践中，这有助于稳定训练。
++ 具有参数 $\theta$ 的策略，$\pi_\theta$。
++ 由 $w$ 参数化的软 Q 值函数，$Q_w$。
++ 由 $\psi$ 参数化的软状态值函数，$V_\psi$；理论上我们可以通过知道 $Q$ 和 $\pi$ 推断 $V$，但在实践中，这有助于稳定训练。
 
 软 Q 值和软状态值的定义如下：
 
@@ -599,25 +634,25 @@ $$ \begin{aligned} \pi_\text{new} &= \arg\min_{\pi' \in \Pi} D_\text{KL} \Big( \
 
 ![](img/edf233d25ddef6c2c20e60b8298a7704.png)
 
-图 8。软演员-评论算法。 (图片来源：[原始论文](https://arxiv.org/abs/1801.01290))
+图 8. 软演员-评论算法。（图片来源：[原始论文](https://arxiv.org/abs/1801.01290)）
 
-## 具有自动调整温度的 SAC
+# 具有自动调整温度的 SAC
 
-[[论文](https://arxiv.org/abs/1812.05905)|[代码](https://github.com/rail-berkeley/softlearning)]
+[[论文](https://arxiv.org/abs/1812.05905) | [代码](https://github.com/rail-berkeley/softlearning)]
 
 SAC 对于温度参数是脆弱的。不幸的是，调整温度很困难，因为熵在任务之间和训练过程中难以预测地变化，随着策略变得更好。对 SAC 的改进制定了一个受约束的优化问题：在最大化预期回报的同时，策略应满足最小熵约束：
 
 $$ \max_{\pi_0, \dots, \pi_T} \mathbb{E} \Big[ \sum_{t=0}^T r(s_t, a_t)\Big] \text{s.t. } \forall t\text{, } \mathcal{H}(\pi_t) \geq \mathcal{H}_0 $$
 
-其中$\mathcal{H}_0$是预定义的最小策略熵阈值。
+其中 $\mathcal{H}_0$ 是预定义的最小策略熵阈值。
 
-预期回报$\mathbb{E} \Big[ \sum_{t=0}^T r(s_t, a_t)\Big]$可以分解为所有时间步的奖励之和。因为时间 t 时的策略$\pi_t$对早期时间步的策略$\pi_{t-1}$没有影响，我们可以向后在时间上不同步骤最大化回报 - 这本质上是**DP**。
+预期回报 $\mathbb{E} \Big[ \sum_{t=0}^T r(s_t, a_t)\Big]$ 可以分解为所有时间步的奖励之和。因为时间 t 时的策略 $\pi_t$ 对早期时间步的策略 $\pi_{t-1}$ 没有影响，我们可以向后在时间上不同步骤最大化回报 - 这本质上是 **DP**。
 
 $$ \underbrace{\max_{\pi_0} \Big( \mathbb{E}[r(s_0, a_0)]+ \underbrace{\max_{\pi_1} \Big(\mathbb{E}[...] + \underbrace{\max_{\pi_T} \mathbb{E}[r(s_T, a_T)]}_\text{第一次最大化} \Big)}_\text{倒数第二次最大化} \Big)}_\text{最后一次最大化} $$
 
-其中我们考虑$\gamma=1$。
+其中我们考虑 $\gamma=1$。
 
-所以我们从最后一个时间步$T$开始优化：
+所以我们从最后一个时间步 $T$ 开始优化：
 
 $$ \text{最大化 } \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi}} [ r(s_T, a_T) ] \text{ s.t. } \mathcal{H}(\pi_T) - \mathcal{H}_0 \geq 0 $$
 
@@ -629,29 +664,30 @@ $$ \begin{aligned} h(\pi_T) &= \mathcal{H}(\pi_T) - \mathcal{H}_0 = \mathbb{E}_{
 
 $$ \text{最大化 } f(\pi_T) \text{ s.t. } h(\pi_T) \geq 0 $$
 
-要解决带有不等式约束的最大化优化问题，我们可以构建一个带有拉格朗日乘子（也称为“对偶变量”）$\alpha_T$的[拉格朗日表达式](https://cs.stanford.edu/people/davidknowles/lagrangian_duality.pdf)：
+要解决带有不等式约束的最大化优化问题，我们可以构建一个带有拉格朗日乘子（也称为“对偶变量”）$\alpha_T$ 的[拉格朗日表达式](https://cs.stanford.edu/people/davidknowles/lagrangian_duality.pdf)：
 
 $$ L(\pi_T, \alpha_T) = f(\pi_T) + \alpha_T h(\pi_T) $$
 
-考虑当我们尝试*相对于$\alpha_T$最小化$L(\pi_T, \alpha_T)$*时的情况 - 给定特定值$\pi_T$，
+考虑当我们尝试*相对于 $\alpha_T$ 最小化 $L(\pi_T, \alpha_T)$* 时的情况 - 给定特定值 $\pi_T$，
 
-+   如果约束得到满足，$h(\pi_T) \geq 0$，最好我们可以设置$\alpha_T=0$，因为我们无法控制$f(\pi_T)$的值。因此，$L(\pi_T, 0) = f(\pi_T)$。
-
-+   如果约束条件无效，$h(\pi_T) < 0$，我们可以通过令$\alpha_T \to \infty$使$L(\pi_T, \alpha_T) \to -\infty$。因此，$L(\pi_T, \infty) = -\infty = f(\pi_T)$。
++ 如果约束得到满足，$h(\pi_T) \geq 0$，最好我们可以设置 $\alpha_T=0$，因为我们无法控制 $f(\pi_T)$ 的值。因此，$L(\pi_T, 0) = f(\pi_T)$。
++ 如果约束条件无效，$h(\pi_T) < 0$，我们可以通过令 $\alpha_T \to \infty$ 使 $L(\pi_T, \alpha_T) \to -\infty$。因此，$L(\pi_T, \infty) = -\infty = f(\pi_T)$。
 
 无论哪种情况，我们都可以得到以下方程，
 
 $$ f(\pi_T) = \min_{\alpha_T \geq 0} L(\pi_T, \alpha_T) $$
 
-同时，我们希望最大化$f(\pi_T)$，
+同时，我们希望最大化 $f(\pi_T)$，
 
 $$ \max_{\pi_T} f(\pi_T) = \min_{\alpha_T \geq 0} \max_{\pi_T} L(\pi_T, \alpha_T) $$
 
-因此，为了最大化$f(\pi_T)$，对偶问题列如下。请注意，为了确保$\max_{\pi_T} f(\pi_T)$被正确最大化且不会变为$-\infty$，必须满足约束条件。
+因此，为了最大化 $f(\pi_T)$，对偶问题列如下。请注意，为了确保 $\max_{\pi_T} f(\pi_T)$ 被正确最大化且不会变为 $-\infty$，必须满足约束条件。
 
 $$ \begin{aligned} \max_{\pi_T} \mathbb{E}[ r(s_T, a_T) ] &= \max_{\pi_T} f(\pi_T) \\ &= \min_{\alpha_T \geq 0} \max_{\pi_T} L(\pi_T, \alpha_T) \\ &= \min_{\alpha_T \geq 0} \max_{\pi_T} f(\pi_T) + \alpha_T h(\pi_T) \\ &= \min_{\alpha_T \geq 0} \max_{\pi_T} \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi}} [ r(s_T, a_T) ] + \alpha_T ( \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi}} [-\log \pi_T(a_T\vert s_T)] - \mathcal{H}_0) \\ &= \min_{\alpha_T \geq 0} \max_{\pi_T} \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi}} [ r(s_T, a_T) - \alpha_T \log \pi_T(a_T\vert s_T)] - \alpha_T \mathcal{H}_0 \\ &= \min_{\alpha_T \geq 0} \max_{\pi_T} \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi}} [ r(s_T, a_T) + \alpha_T \mathcal{H}(\pi_T) - \alpha_T \mathcal{H}_0 ] \end{aligned} $$
 
-我们可以迭代计算最优的$\pi_T$和$\alpha_T$。首先给定当前的$\alpha_T$，得到最大化$L(\pi_T^{*}, \alpha_T)$的最佳策略$\pi_T^{*}$。然后插入$\pi_T^{*}$并计算最小化$L(\pi_T^{*}, \alpha_T)$的$\alpha_T^{*}$。假设我们有一个用于策略的神经网络和一个用于温度参数的网络，迭代更新过程更符合我们在训练过程中更新网络参数的方式。
+我们可以迭代计算最优的 $\pi_T$ 和 $\alpha_T$。首先给定当前的 $\alpha_T$，得到最大化 $L(\pi_T^{*}, \alpha_T)$ 的最佳策略 $\pi_T^{*}$。然后插入 $\pi_T^{*}$ 并计算最小化 $L(\pi_T^{*}, \alpha_T)$ 的 $\alpha_T^{*}$。假设我们有一个用于策略的神经网络和一个用于温度参数的网络，迭代更新过程更符合我们在训练过程中更新网络参数的方式。
+
+
 
 $$ \begin{aligned} \pi^{*}_T &= \arg\max_{\pi_T} \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi}} [ r(s_T, a_T) + \alpha_T \mathcal{H}(\pi_T) - \alpha_T \mathcal{H}_0 ] \\ \color{blue}{\alpha^{*}_T} &\color{blue}{=} \color{blue}{\arg\min_{\alpha_T \geq 0} \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi^{*}}} [\alpha_T \mathcal{H}(\pi^{*}_T) - \alpha_T \mathcal{H}_0 ]} \end{aligned} $$$$ \text{因此，}\max_{\pi_T} \mathbb{E} [ r(s_T, a_T) ] = \mathbb{E}_{(s_T, a_T) \sim \rho_{\pi^{*}}} [ r(s_T, a_T) + \alpha^{*}_T \mathcal{H}(\pi^{*}_T) - \alpha^{*}_T \mathcal{H}_0 ] $$
 
@@ -659,7 +695,7 @@ $$ \begin{aligned} \pi^{*}_T &= \arg\max_{\pi_T} \mathbb{E}_{(s_T, a_T) \sim \rh
 
 $$ \begin{aligned} Q_{T-1}(s_{T-1}, a_{T-1}) &= r(s_{T-1}, a_{T-1}) + \mathbb{E} [Q(s_T, a_T) - \alpha_T \log \pi(a_T \vert s_T)] \\ &= r(s_{T-1}, a_{T-1}) + \mathbb{E} [r(s_T, a_T)] + \alpha_T \mathcal{H}(\pi_T) \\ Q_{T-1}^{*}(s_{T-1}, a_{T-1}) &= r(s_{T-1}, a_{T-1}) + \max_{\pi_T} \mathbb{E} [r(s_T, a_T)] + \alpha_T \mathcal{H}(\pi^{*}_T) & \text{; plug in the optimal }\pi_T^{*} \end{aligned} $$
 
-因此，当我们进一步回到时间步$T-1$时，预期回报如下：
+因此，当我们进一步回到时间步`T-1`时，预期回报如下：
 
 $$ \begin{aligned} &\max_{\pi_{T-1}}\Big(\mathbb{E}[r(s_{T-1}, a_{T-1})] + \max_{\pi_T} \mathbb{E}[r(s_T, a_T] \Big) \\ &= \max_{\pi_{T-1}} \Big( Q^{*}_{T-1}(s_{T-1}, a_{T-1}) - \alpha^{*}_T \mathcal{H}(\pi^{*}_T) \Big) & \text{; 应满足条件 } \mathcal{H}(\pi_{T-1}) - \mathcal{H}_0 \geq 0 \\ &= \min_{\alpha_{T-1} \geq 0} \max_{\pi_{T-1}} \Big( Q^{*}_{T-1}(s_{T-1}, a_{T-1}) - \alpha^{*}_T \mathcal{H}(\pi^{*}_T) + \alpha_{T-1} \big( \mathcal{H}(\pi_{T-1}) - \mathcal{H}_0 \big) \Big) & \text{; 拉格朗日对偶问题。} \\ &= \min_{\alpha_{T-1} \geq 0} \max_{\pi_{T-1}} \Big( Q^{*}_{T-1}(s_{T-1}, a_{T-1}) + \alpha_{T-1} \mathcal{H}(\pi_{T-1}) - \alpha_{T-1}\mathcal{H}_0 \Big) - \alpha^{*}_T \mathcal{H}(\pi^{*}_T) \end{aligned} $$
 
@@ -667,11 +703,11 @@ $$ \begin{aligned} &\max_{\pi_{T-1}}\Big(\mathbb{E}[r(s_{T-1}, a_{T-1})] + \max_
 
 $$ \begin{aligned} \pi^{*}_{T-1} &= \arg\max_{\pi_{T-1}} \mathbb{E}_{(s_{T-1}, a_{T-1}) \sim \rho_\pi} [Q^{*}_{T-1}(s_{T-1}, a_{T-1}) + \alpha_{T-1} \mathcal{H}(\pi_{T-1}) - \alpha_{T-1} \mathcal{H}_0 ] \\ \color{green}{\alpha^{*}_{T-1}} &\color{green}{=} \color{green}{\arg\min_{\alpha_{T-1} \geq 0} \mathbb{E}_{(s_{T-1}, a_{T-1}) \sim \rho_{\pi^{*}}} [ \alpha_{T-1} \mathcal{H}(\pi^{*}_{T-1}) - \alpha_{T-1}\mathcal{H}_0 ]} \end{aligned} $$
 
-绿色中更新$\alpha_{T-1}$的方程与上面蓝色中更新$\alpha_{T-1}$的方程具有相同的格式。通过重复这个过程，我们可以通过最小化相同的目标函数在每一步学习最优温度参数：
+绿色中更新`α_{T-1}`的方程与上面蓝色中更新`α_{T-1}`的方程具有相同的格式。通过重复这个过程，我们可以通过最小化相同的目标函数在每一步学习最优温度参数：
 
 $$ J(\alpha) = \mathbb{E}_{a_t \sim \pi_t} [-\alpha \log \pi_t(a_t \mid s_t) - \alpha \mathcal{H}_0] $$
 
-最终算法与 SAC 相同，唯一不同之处在于明确学习$\alpha$以满足目标$J(\alpha)$（见图 7）：
+最终算法与 SAC 相同，唯一不同之处在于明确学习`α`以满足目标`J(α)`（见图 7）：
 
 ![](img/88e450df19c9b5260d801d0d3e54b9a9.png)
 
@@ -685,7 +721,7 @@ Q 学习算法通常被认为存在值函数的过度估计问题。这种过度
 
 **双延迟深度确定性**（简称**TD3**；[Fujimoto 等人，2018](https://arxiv.org/abs/1802.09477)）在 DDPG 上应用了一些技巧，以防止值函数的过度估计：
 
-(1) **剪切双 Q 学习**：在双 Q 学习中，动作选择和 Q 值估计分别由两个网络完成。在 DDPG 设置中，给定两个确定性演员$(\mu_{\theta_1}, \mu_{\theta_2})$和两个对应的评论家$(Q_{w_1}, Q_{w_2})$，双 Q 学习的贝尔曼目标如下：
+(1) **剪切双 Q 学习**：在双 Q 学习中，动作选择和 Q 值估计分别由两个网络完成。在 DDPG 设置中，给定两个确定性演员`(μ_θ1, μ_θ2)`和两个对应的评论家`(Q_w1, Q_w2)`，双 Q 学习的贝尔曼目标如下：
 
 $$ \begin{aligned} y_1 &= r + \gamma Q_{w_2}(s', \mu_{\theta_1}(s'))\\ y_2 &= r + \gamma Q_{w_1}(s', \mu_{\theta_2}(s')) \end{aligned} $$
 
@@ -713,19 +749,19 @@ $$ \begin{aligned} y &= r + \gamma Q_w (s', \mu_{\theta}(s') + \epsilon) & \\ \e
 
 [[论文](https://arxiv.org/abs/1704.02399)|[代码](https://github.com/dilinwang820/Stein-Variational-Gradient-Descent) for SVPG]
 
-Stein 变分策略梯度（**SVPG**；[Liu et al, 2017](https://arxiv.org/abs/1704.02399)）应用[Stein](https://www.cs.dartmouth.edu/~qliu/stein.html)变分梯度下降（**SVGD**；[Liu and Wang, 2016](https://arxiv.org/abs/1608.04471)）算法来更新策略参数$\theta$。
+Stein 变分策略梯度（**SVPG**；[Liu et al, 2017](https://arxiv.org/abs/1704.02399)）应用[Stein](https://www.cs.dartmouth.edu/~qliu/stein.html)变分梯度下降（**SVGD**；[Liu and Wang, 2016](https://arxiv.org/abs/1608.04471)）算法来更新策略参数`θ`。
 
-在最大熵策略优化设置中，$\theta$被视为随机变量$\theta \sim q(\theta)$，模型应该学习这个分布$q(\theta)$。假设我们知道关于$q$可能的先验$q_0$，我们希望通过优化以下目标函数来引导学习过程，使$\theta$不要离$q_0$太远：
+在最大熵策略优化设置中，`θ`被视为随机变量`θ ~ q(θ)`，模型应该学习这个分布`q(θ)`。假设我们知道关于`q`可能的先验`q_0`，我们希望通过优化以下目标函数来引导学习过程，使`θ`不要离`q_0`太远：
 
 $$ \hat{J}(\theta) = \mathbb{E}_{\theta \sim q} [J(\theta)] - \alpha D_\text{KL}(q\|q_0) $$
 
-其中 $\mathbb{E}_{\theta \sim q} [R(\theta)]$ 是当 $\theta \sim q(\theta)$ 时的期望奖励，$D_\text{KL}$ 是 KL 散度。
+其中 `E_{θ~q} [R(θ)]` 是当 `θ ~ q(θ)` 时的期望奖励，`D_KL` 是 KL 散度。
 
-如果我们没有任何先验信息，可以将 $q_0$ 设置为均匀分布，并将 $q_0(\theta)$ 设置为一个常数。 然后上述目标函数变为 SAC，其中熵项鼓励探索：
+如果我们没有任何先验信息，可以将 `q_0` 设置为均匀分布，并将 `q_0(θ)` 设置为一个常数。 然后上述目标函数变为 SAC，其中熵项鼓励探索：
 
 $$ \begin{aligned} \hat{J}(\theta) &= \mathbb{E}_{\theta \sim q} [J(\theta)] - \alpha D_\text{KL}(q\|q_0) \\ &= \mathbb{E}_{\theta \sim q} [J(\theta)] - \alpha \mathbb{E}_{\theta \sim q} [\log q(\theta) - \log q_0(\theta)] \\ &= \mathbb{E}_{\theta \sim q} [J(\theta)] + \alpha H(q(\theta)) \end{aligned} $$
 
-让我们对 $\hat{J}(\theta) = \mathbb{E}_{\theta \sim q} [J(\theta)] - \alpha D_\text{KL}(q|q_0)$ 关于 $q$ 求导：
+让我们对 `Ĵ(θ) = E_{θ~q} [J(θ)] - α D_KL(q|q_0)` 关于 `q` 求导：
 
 $$ \begin{aligned} \nabla_q \hat{J}(\theta) &= \nabla_q \big( \mathbb{E}_{\theta \sim q} [J(\theta)] - \alpha D_\text{KL}(q\|q_0) \big) \\ &= \nabla_q \int_\theta \big( q(\theta) J(\theta) - \alpha q(\theta)\log q(\theta) + \alpha q(\theta) \log q_0(\theta) \big) \\ &= \int_\theta \big( J(\theta) - \alpha \log q(\theta) -\alpha + \alpha \log q_0(\theta) \big) \\ &= 0 \end{aligned} $$
 
@@ -733,37 +769,38 @@ $$ \begin{aligned} \nabla_q \hat{J}(\theta) &= \nabla_q \big( \mathbb{E}_{\theta
 
 $$ \log q^{*}(\theta) = \frac{1}{\alpha} J(\theta) + \log q_0(\theta) - 1 \text{ 因此 } \underbrace{ q^{*}(\theta) }_\textrm{"后验"} \propto \underbrace{\exp ( J(\theta) / \alpha )}_\textrm{"似然"} \underbrace{q_0(\theta)}_\textrm{先验} $$
 
-温度 $\alpha$ 决定了开发和探索之间的权衡。 当 $\alpha \rightarrow 0$ 时，$\theta$ 只根据预期回报 $J(\theta)$ 进行更新。 当 $\alpha \rightarrow \infty$ 时，$\theta$ 总是遵循先验信念。
+温度 `α` 决定了开发和探索之间的权衡。 当 `α → 0` 时，`θ` 只根据预期回报 `J(θ)` 进行更新。 当 `α → ∞` 时，`θ` 总是遵循先验信念。
 
-当使用 SVGD 方法估计目标后验分布 $q(\theta)$ 时，它依赖于一组粒子 $\{\theta_i\}_{i=1}^n$（独立训练的策略代理），每个粒子都会更新：
+当使用 SVGD 方法估计目标后验分布 `q(θ)` 时，它依赖于一组粒子`{θ_i}_{i=1}^n`（独立训练的策略代理），每个粒子都会更新：
 
 $$ \theta_i \gets \theta_i + \epsilon \phi^{*}(\theta_i) \text{ 其中 } \phi^{*} = \max_{\phi \in \mathcal{H}} \{ - \nabla_\epsilon D_\text{KL} (q'_{[\theta + \epsilon \phi(\theta)]} \| q) \text{ s.t. } \|\phi\|_{\mathcal{H}} \leq 1\} $$
 
-其中 $\epsilon$ 是学习率，$\phi^{*}$ 是 $\theta$-形状值向量的 [RKHS](http://mlss.tuebingen.mpg.de/2015/slides/gretton/part_1.pdf)（再生核希尔伯特空间）$\mathcal{H}$ 的单位球，最大程度地减少粒子与目标分布之间的 KL 散度。 $q’(.)$ 是 $\theta + \epsilon \phi(\theta)$ 的分布。
+其中 `ε` 是学习率，`φ*` 是 `θ`-形状值向量的 [RKHS](http://mlss.tuebingen.mpg.de/2015/slides/gretton/part_1.pdf)（再生核希尔伯特空间）`H` 的单位球，最大程度地减少粒子与目标分布之间的 KL 散度。 `q’(.)` 是 `θ + εφ(θ)` 的分布。
 
 比较不同基于梯度的更新方法：
 
 | 方法 | 更新空间 |
 | --- | --- |
-| 普通梯度 | 参数空间上的 $\Delta \theta$ |
-| [自然梯度](https://lilianweng.github.io/posts/2019-09-05-evolution-strategies/#natural-gradients) | 在搜索分布空间上的 $\Delta \theta$ |
-| SVGD | 在核函数空间上的 $\Delta \theta$（已编辑） |
+| 普通梯度 | 参数空间上的 `Δθ` |
+| [自然梯度](https://lilianweng.github.io/posts/2019-09-05-evolution-strategies/#natural-gradients) | 在搜索分布空间上的 `Δθ` |
+| SVGD | 在核函数空间上的 `Δθ`（已编辑） |
 
-$\phi^{*}$ 的一个[估计](https://arxiv.org/abs/1608.04471)具有以下形式。一个正定核 $k(\vartheta, \theta)$，即高斯[径向基函数](https://en.wikipedia.org/wiki/Radial_basis_function)，衡量粒子之间的相似性。
+`φ*` 的一个[估计](https://arxiv.org/abs/1608.04471)具有以下形式。一个正定核 `k(ϑ, θ)`，即高斯[径向基函数](https://en.wikipedia.org/wiki/Radial_basis_function)，衡量粒子之间的相似性。
 
 $$ \begin{aligned} \phi^{*}(\theta_i) &= \mathbb{E}_{\vartheta \sim q'} [\nabla_\vartheta \log q(\vartheta) k(\vartheta, \theta_i) + \nabla_\vartheta k(\vartheta, \theta_i)]\\ &= \frac{1}{n} \sum_{j=1}^n [\color{red}{\nabla_{\theta_j} \log q(\theta_j) k(\theta_j, \theta_i)} + \color{green}{\nabla_{\theta_j} k(\theta_j, \theta_i)}] & \scriptstyle{\text{；用当前粒子值近似 }q'} \end{aligned} $$
 
-+   红色的第一项鼓励 $\theta_i$ 朝着 $q$ 的高概率区域学习，这些区域在相似粒子之间共享。 => 与其他粒子相似
-
++   红色的第一项鼓励 `θ_i` 朝着 `q` 的高概率区域学习，这些区域在相似粒子之间共享。 => 与其他粒子相似
 +   绿色的第二项将粒子推开，从而使策略多样化。 => 与其他粒子不同
 
 ![](img/9ae8040508d01e7c6b082ee5553239ec.png)
 
-通常温度 $\alpha$ 遵循一个退火方案，以便训练过程在开始时进行更多的探索，但在后期进行更多的利用。
+通常温度 `α` 遵循一个退火方案，以便训练过程在开始时进行更多的探索，但在后期进行更多的利用。
 
 ## IMPALA
 
 [[论文](https://arxiv.org/abs/1802.01561)|[代码](https://github.com/deepmind/scalable_agent)]
+
+
 
 为了将强化学习训练扩展到实现非常高的吞吐量，**IMPALA**（“重要性加权演员-学习者架构”）框架在基本的演员-评论家设置之上解耦了行为和学习，并通过**V-trace**离线校正从所有经验轨迹中学习。
 
@@ -771,25 +808,31 @@ $$ \begin{aligned} \phi^{*}(\theta_i) &= \mathbb{E}_{\vartheta \sim q'} [\nabla_
 
 ![](img/3465a220a5ffc5bb45c094e35a7596de.png)
 
-让价值函数 $V_\theta$ 由 $\theta$ 参数化，策略 $\pi_\phi$ 由 $\phi$ 参数化。我们也知道重放缓冲区中的轨迹是由稍旧的策略 $\mu$ 收集的。
+让价值函数 `V_θ` 由 `θ` 参数化，策略 `π_φ` 由 `φ` 参数化。我们也知道重放缓冲区中的轨迹是由稍旧的策略 `μ` 收集的。
 
-在训练时间 $t$，给定 $(s_t, a_t, s_{t+1}, r_t)$，通过当前值和 V-trace 值目标之间的 L2 损失来学习价值函数参数 $\theta$。$n$ 步 V-trace 目标定义为：
+在训练时间 `t`，给定 `(s_t, a_t, s_{t+1}, r_t)`，通过当前值和 V-trace 值目标之间的 L2 损失来学习价值函数参数 `θ`。`n` 步 V-trace 目标定义为：
 
-$$ \begin{aligned} v_t &= V_\theta(s_t) + \sum_{i=t}^{t+n-1} \gamma^{i-t} \big(\prod_{j=t}^{i-1} c_j\big) \color{red}{\delta_i V} \\ &= V_\theta(s_t) + \sum_{i=t}^{t+n-1} \gamma^{i-t} \big(\prod_{j=t}^{i-1} c_j\big) \color{red}{\rho_i (r_i + \gamma V_\theta(s_{i+1}) - V_\theta(s_i))} \end{aligned} $$
+```
+\begin{aligned} v_t &= V_\theta(s_t) + \sum_{i=t}^{t+n-1} \gamma^{i-t} \big(\prod_{j=t}^{i-1} c_j\big) \color{red}{\delta_i V} \\ &= V_\theta(s_t) + \sum_{i=t}^{t+n-1} \gamma^{i-t} \big(\prod_{j=t}^{i-1} c_j\big) \color{red}{\rho_i (r_i + \gamma V_\theta(s_{i+1}) - V_\theta(s_i))} \end{aligned}
+```
 
-其中红色部分 $\delta_i V$ 是 $V$ 的时间差。$\rho_i = \min\big(\bar{\rho}, \frac{\pi(a_i \vert s_i)}{\mu(a_i \vert s_i)}\big)$ 和 $c_j = \min\big(\bar{c}, \frac{\pi(a_j \vert s_j)}{\mu(a_j \vert s_j)}\big)$ 是*截断的重要性采样（IS）权重*。$c_t, \dots, c_{i-1}$ 的乘积衡量了时间 $i$ 观察到的时间差 $\delta_i V$ 对先前时间 $t$ 的值函数更新的影响。在 on-policy 情况下，我们有 $\rho_i=1$ 和 $c_j=1$（假设 $\bar{c} \geq 1$），因此 V-trace 目标变为 on-policy $n$-step Bellman 目标。
+其中红色部分 `δ_i V` 是 `V` 的时间差。`ρ_i = min(ρ̄, π(a_i | s_i) / μ(a_i | s_i))` 和 `c_j = min( c̄, π(a_j | s_j) / μ(a_j | s_j))` 是*截断的重要性采样（IS）权重*。`c_t, ..., c_{i-1}` 的乘积衡量了时间 `i` 观察到的时间差 `δ_i V` 对先前时间 `t` 的值函数更新的影响。在 on-policy 情况下，我们有 `ρ_i = 1` 和 `c_j = 1`（假设 `c̄ ≥ 1`），因此 V-trace 目标变为 on-policy `n`-step Bellman 目标。
 
-$\bar{\rho}$ 和 $\bar{c}$ 是两个截断常数，其中 $\bar{\rho} \geq \bar{c}$。$\bar{\rho}$ 影响我们收敛到的值函数的固定点，$\bar{c}$ 影响收敛的速度。当 $\bar{\rho} =\infty$（未截断）时，我们收敛到目标策略的值函数 $V^\pi$；当 $\bar{\rho}$ 接近 0 时，我们评估行为策略的值函数 $V^\mu$；当介于两者之间时，我们评估介于 $\pi$ 和 $\mu$ 之间的策略。
+`ρ̄` 和 `c̄` 是两个截断常数，其中 `ρ̄ ≥ c̄`。`ρ̄` 影响我们收敛到的值函数的固定点，`c̄` 影响收敛的速度。当 `ρ̄ = ∞`（未截断）时，我们收敛到目标策略的值函数 `V^π`；当 `ρ̄` 接近 0 时，我们评估行为策略的值函数 `V^μ`；当介于两者之间时，我们评估介于 `π` 和 `μ` 之间的策略。
 
 因此，值函数参数在以下方向上进行更新：
 
-$$ \Delta\theta = (v_t - V_\theta(s_t))\nabla_\theta V_\theta(s_t) $$
+```
+\Delta\theta = (v_t - V_\theta(s_t))\nabla_\theta V_\theta(s_t)
+```
 
-策略参数 $\phi$ 通过策略梯度进行更新，
+策略参数 `φ` 通过策略梯度进行更新，
 
-$$ \begin{aligned} \Delta \phi &= \rho_t \nabla_\phi \log \pi_\phi(a_t \vert s_t) \big(r_t + \gamma v_{t+1} - V_\theta(s_t)\big) + \nabla_\phi H(\pi_\phi)\\ &= \rho_t \nabla_\phi \log \pi_\phi(a_t \vert s_t) \big(r_t + \gamma v_{t+1} - V_\theta(s_t)\big) - \nabla_\phi \sum_a \pi_\phi(a\vert s_t)\log \pi_\phi(a\vert s_t) \end{aligned} $$
+```
+\begin{aligned} \Delta \phi &= \rho_t \nabla_\phi \log \pi_\phi(a_t \vert s_t) \big(r_t + \gamma v_{t+1} - V_\theta(s_t)\big) + \nabla_\phi H(\pi_\phi)\\ &= \rho_t \nabla_\phi \log \pi_\phi(a_t \vert s_t) \big(r_t + \gamma v_{t+1} - V_\theta(s_t)\big) - \nabla_\phi \sum_a \pi_\phi(a\vert s_t)\log \pi_\phi(a\vert s_t) \end{aligned}
+```
 
-其中 $r_t + \gamma v_{t+1}$ 是估计的 Q 值，从中减去了状态相关的基线 $V_\theta(s_t)$。$H(\pi_\phi)$ 是一个熵奖励，以鼓励探索。
+其中 `r_t + γ v_{t+1}` 是估计的 Q 值，从中减去了状态相关的基线 `V_θ(s_t)`。`H(π_φ)` 是一个熵奖励，以鼓励探索。
 
 在实验中，IMPALA 用于训练一个代理在多个任务上。涉及两种不同的模型架构，一个浅层模型（左）和一个深度残差模型（右）。
 
@@ -800,31 +843,18 @@ $$ \begin{aligned} \Delta \phi &= \rho_t \nabla_\phi \log \pi_\phi(a_t \vert s_t
 阅读完上述所有算法后，我列出了一些似乎在它们之间共同的构建块或原则：
 
 +   尝试减少方差并保持偏差不变以稳定学习。
-
 +   Off-policy 让我们更好地探索并更有效地使用数据样本。
-
 +   经验回放（从回放内存缓冲区中采样的训练数据）；
-
 +   目标网络定期冻结或更新速度比主动学习的策略网络慢；
-
 +   批量归一化；
-
 +   熵正则化奖励；
-
 +   评论家和演员可以共享网络的较低层参数和用于策略和值函数的两个输出头。
-
 +   可以使用确定性策略而不是随机策略进行学习。
-
 +   对策略更新之间的发散施加约束。
-
 +   新的优化方法（如 K-FAC）。
-
 +   策略的熵最大化有助于鼓励探索。
-
 +   不要高估价值函数的价值。
-
 +   三思是否策略和价值网络应该共享参数。
-
 +   待定更多。
 
 * * *
@@ -838,7 +868,7 @@ $$ \begin{aligned} \Delta \phi &= \rho_t \nabla_\phi \log \pi_\phi(a_t \vert s_t
   journal = "lilianweng.github.io",
   year    = "2018",
   url     = "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/"
-} 
+}
 ```
 
 # 参考文献

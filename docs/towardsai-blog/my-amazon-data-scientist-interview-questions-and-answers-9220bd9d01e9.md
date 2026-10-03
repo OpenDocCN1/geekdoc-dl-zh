@@ -1,3 +1,4 @@
+
 # 我的亚马逊数据科学家面试问题和答案！
 
 > 原文：<https://pub.towardsai.net/my-amazon-data-scientist-interview-questions-and-answers-9220bd9d01e9?source=collection_archive---------0----------------------->
@@ -30,7 +31,7 @@ Share your previous/latest Data Science job and project experiencesUse technical
 
 我的第二次面试持续了一个小时，技术和行为部分各 30 分钟。
 
-行为部分是我的招聘经理，他关注亚马逊的领导原则。其中包括**客户困扰**和**冲突解决**。你可以在这里 *找到更多关于这些 [*的细节。*我强烈建议每个人至少拿出两个你以前工作经历中的例子。](https://www.amazon.jobs/en/principles)*
+行为部分是我的招聘经理，他关注亚马逊的领导原则。其中包括**客户困扰**和**冲突解决**。你可以在这里 *找到更多关于这些 [*的细节。*我强烈建议每个人至少拿出两个你以前工作经历中的例子。](https://www.amazon.jobs/en/principles)
 
 ```
 For the behavioural part look up the Amazon Leadership Principles and come up with at least 2 examples for each principle.

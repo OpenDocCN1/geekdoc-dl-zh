@@ -1,3 +1,4 @@
+
 # 丢弃 LinkedIn 数据，寻找数据科学的最佳学位
 
 > 原文：<https://pub.towardsai.net/best-degrees-for-data-science-eb0e968b00c1?source=collection_archive---------1----------------------->
@@ -16,14 +17,14 @@
 
 **流程中有 4 个步骤:**
 
-1.  浏览 LinkedIn 网站，下载有趣的个人资料(HTML 格式)
-2.  解析这些 HTML 页面，删除相关信息(职业、学位、课程、证书等)。)
-3.  清理原始数据并为最终分析做准备
-4.  数据可视化和分析
+1. 浏览 LinkedIn 网站，下载有趣的个人资料(HTML 格式)
+2. 解析这些 HTML 页面，删除相关信息(职业、学位、课程、证书等)
+3. 清理原始数据并为最终分析做准备
+4. 数据可视化和分析
 
 # 第一步:下载有趣的简介
 
-> D isclaimer:这篇文章只是出于教育目的。我们不鼓励任何人抓取网站，尤其是那些可能有条款和条件反对此类行为的网站。
+> 免责声明:这篇文章只是出于教育目的。我们不鼓励任何人抓取网站，尤其是那些可能有条款和条件反对此类行为的网站。
 
 第一步是在 LinkedIn 上搜索数据科学家和分析师，并下载他们的简介。为了自动化这一步，我使用了 [Selenium 的 python 包](https://selenium-python.readthedocs.io/index.html)。Selenium 用于自动化 web 应用程序的测试用例，我们可以利用它来增强人与浏览器的交互。
 
@@ -31,39 +32,39 @@
 
 有了 Selenium，我们可以通过 CSS 选择器、id、XPath 等定位网页中的任何 HTML 元素。在下面的代码中，我们看到了使用 Selenium 的自动登录过程。步骤包括:用 Chrome 浏览器打开登录页面，用 CSS 选择器找到用户名和密码输入字段，填充它们，然后按提交按钮。您可以在 git 中找到完整的代码。
 
-# 第 2 步:用 BeautifulSoup 删除个人资料:
+# 第 2 步:用 BeautifulSoup 删除个人资料
 
 一旦下载了目标概要文件，我们就继续解析。我使用 [BeautifulSoup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) (bs4)来解析 HTML 文件。我使用 BeautifulSoup 而不是 Selenium，因为 bs4 速度更快，对用户更友好。另一方面，Selenium 有点笨重，因为它是为 web 应用程序测试自动化开发的。
 
 对于我们的分析，我从个人资料页面中寻找以下信息:
 
-*   职称
-*   公司名称
-*   教育背景(学位、专业)
-*   认证详情
-*   在线课程等
+* 职称
+* 公司名称
+* 教育背景(学位、专业)
+* 认证详情
+* 在线课程等
 
 一旦收集到感兴趣的数据，我会将它们存储在 raw data 文件夹中的单独 CSV 文件中。
 
 为了发现包含我们正在寻找的信息的 HTML 标记，我打开浏览器的 inspect 窗口并使用元素选择器。当您在浏览器中选择项目或将鼠标悬停在项目上时，浏览器会自动指向准确的 HTML 代码。
 
-在下面的例子中，我们看到职位位于 HTML 标签*“div”*下，CSS 类名*“display-flex align-items-center”*。完整的[代码](https://github.com/asish012/profile_analysis)可以在 Git 存储库中获得。
+在下面的例子中，我们看到职位位于 HTML 标签 `div` 下，CSS 类名 `display-flex align-items-center`。完整的[代码](https://github.com/asish012/profile_analysis)可以在 Git 存储库中获得。
 
 ![](img/0a0599529775f9bf07ee3bd41d775dc5.png)
 
 # 第三步:数据准备
 
-数据清理和准备是任何数据分析项目中最重要的步骤之一。它有助于将数据放入上下文中。例如，在我们的项目中，不同的人以不同的方式书写相同的职业，并且，公司在发明名称方面显示他们的创造力。此外，拥有不同语言学位的人很难找到学位几乎相同的人。使相似的职业、学位等一致。，我们需要清理和协调数据。实际上，在现实生活中，数据清理和准备占用了数据科学家或分析师的大部分时间。没有干净的数据，我们就不可能真正得到干净的结果。“垃圾进，垃圾出”是计算领域的经典说法，对于数据分析来说更是如此。
+数据清理和准备是任何数据分析项目中最重要的步骤之一。它有助于将数据放入上下文中。例如，在我们的项目中，不同的人以不同的方式书写相同的职业，并且，公司在发明名称方面显示他们的创造力。此外，拥有不同语言学位的人很难找到学位几乎相同的人。使相似的职业、学位等一致，我们需要清理和协调数据。实际上，在现实生活中，数据清理和准备占用了数据科学家或分析师的大部分时间。没有干净的数据，我们就不可能真正得到干净的结果。"垃圾进，垃圾出"是计算领域的经典说法，对于数据分析来说更是如此。
 
-> L 从 Tableau 中了解有关数据清理的更多信息。
+> 从 Tableau 中了解有关数据清理的更多信息。
 
- [## 数据清理指南:定义、好处、组件以及如何清理数据
+[## 数据清理指南:定义、好处、组件以及如何清理数据
 
 ### 在使用数据时，大多数人都认为你的洞察力和分析能力取决于你正在使用的数据…
 
-www.tableau.com](https://www.tableau.com/learn/articles/what-is-data-cleaning) 
+www.tableau.com](https://www.tableau.com/learn/articles/what-is-data-cleaning)
 
-我对相似的职业进行了分组，这样像“数据分析师”、“业务数据分析师”和“业务分析师”就属于同一个组。同样，我也对学位进行了分组。清理之后，我将数据存储在一个单独的文件夹中的 CSV 文件中。
+我对相似的职业进行了分组，这样像"数据分析师"、"业务数据分析师"和"业务分析师"就属于同一个组。同样，我也对学位进行了分组。清理之后，我将数据存储在一个单独的文件夹中的 CSV 文件中。
 
 # 步骤 4:数据可视化和仪表板
 
@@ -85,12 +86,12 @@ www.tableau.com](https://www.tableau.com/learn/articles/what-is-data-cleaning)
 
 由于我的地理位置、使用的账户网络以及其他原因，收集的数据中存在一些偏差。我来自德国慕尼黑，它位于德国的南部(巴伐利亚地区)，这就是为什么大多数的个人资料来自德国南部。由于我使用的新帐户只有一个连接(我自己的)，搜索结果中显示的配置文件是我自己的多级连接。尽管存在这些偏见，但我认为，如果你想进入数据科学或分析专业，这个分析很好地说明了你应该获得的学位。此外，你可以使用[代码](https://github.com/asish012/profile_analysis)和表格[工作簿](https://public.tableau.com/views/LinkedInProfileAnalysis_16541209594500/Dashboard?:language=en-US&:display_count=n&:origin=viz_share_link)在更多动态数据中对不同职业进行你自己的分析。
 
-*感谢阅读！如果你喜欢这篇文章一定要* ***鼓掌(最多 50！)*** *让我们* ***连接上****[***LinkedIn***](https://www.linkedin.com/in/asish-biswas/)*和* ***在 Medium*** *上关注我，随时更新我的新文章。**
+*感谢阅读！如果你喜欢这篇文章一定要* ***鼓掌(最多 50！)*** *让我们* ***连接上*** [***LinkedIn***](https://www.linkedin.com/in/asish-biswas/) *和* ***在 Medium*** *上关注我，随时更新我的新文章。*
 
-**通过此* [*推荐链接*](https://analyticsoul.medium.com/membership) *加入 Medium，免费支持我。**
+**通过此** [**推荐链接**](https://analyticsoul.medium.com/membership) **加入 Medium，免费支持我。**
 
-*[](https://analyticsoul.medium.com/membership) [## 通过我的推荐链接加入 Medium—Asish bis was
+[## 通过我的推荐链接加入 Medium—Asish bis was
 
 ### 阅读阿西什·比斯瓦斯(以及媒体上成千上万的其他作家)的每一个故事。您的会员费直接支持…
 
-analyticsoul.medium.com](https://analyticsoul.medium.com/membership)*
+analyticsoul.medium.com](https://analyticsoul.medium.com/membership)

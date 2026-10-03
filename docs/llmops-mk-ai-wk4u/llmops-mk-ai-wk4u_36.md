@@ -1,38 +1,30 @@
+
 # 答案 2.6
 
 > 原文：[`boramorka.github.io/LLM-Book/en/CHAPTER-2/Answers%202.6/`](https://boramorka.github.io/LLM-Book/en/CHAPTER-2/Answers%202.6/)
 
 ## 理论
 
-1.  RAG-QA 的三个阶段：接受查询、检索相关文档和生成答案。
-
-1.  上下文窗口约束：由于 LLM 上下文有限，您不能传递每个片段。MapReduce 和 Refine 帮助聚合或迭代地跨多个文档细化信息。
-
-1.  向量数据库：存储文档嵌入并提供基于语义相似度的最快相关文档检索。
-
-1.  RetrievalQA 链：结合检索和答案生成，提高结果的相关性和准确性。
-
-1.  MapReduce 和 Refine：MapReduce 从许多文档中快速生成摘要；Refine 顺序改进答案，这在精度至关重要的场合很有用。根据任务选择。
-
-1.  分布式系统：在分布式设置中，需考虑网络延迟和序列化。
-
-1.  实验：尝试 MapReduce 和 Refine；其有效性很大程度上取决于数据类型和问题风格。
-
-1.  RetrievalQA 限制：没有内置的对话记忆，这使得在后续操作中维持上下文变得困难。
-
-1.  对话记忆：在较长的对话中，需要整合之前的回合并提供上下文答案。
-
-1.  进一步研究：新的 LLM 方法、它们对 RAG 系统的影响以及 RAG 链中的记忆策略。
+1. RAG-QA 的三个阶段：接受查询、检索相关文档和生成答案。
+2. 上下文窗口约束：由于 LLM 上下文有限，您不能传递每个片段。`MapReduce`和`Refine`帮助聚合或迭代地跨多个文档细化信息。
+3. 向量数据库：存储文档嵌入并提供基于语义相似度的最快相关文档检索。
+4. `RetrievalQA`链：结合检索和答案生成，提高结果的相关性和准确性。
+5. `MapReduce`和`Refine`：`MapReduce`从许多文档中快速生成摘要；`Refine`顺序改进答案，这在精度至关重要的场合很有用。根据任务选择。
+6. 分布式系统：在分布式设置中，需考虑网络延迟和序列化。
+7. 实验：尝试`MapReduce`和`Refine`；其有效性很大程度上取决于数据类型和问题风格。
+8. `RetrievalQA`限制：没有内置的对话记忆，这使得在后续操作中维持上下文变得困难。
+9. 对话记忆：在较长的对话中，需要整合之前的回合并提供上下文答案。
+10. 进一步研究：新的 LLM 方法、它们对 RAG 系统的影响以及 RAG 链中的记忆策略。
 
 ## 实践任务
 
-1.
+1. 
 
 ```py
-from  langchain.vectorstores  import Chroma
-from  langchain_openai  import OpenAIEmbeddings
+from langchain.vectorstores import Chroma
+from langchain_openai import OpenAIEmbeddings
 
-def  initialize_vector_database(directory_path):
+def initialize_vector_database(directory_path):
     # Initialize an embeddings generator (OpenAI) to create vector representations for text
     embeddings_generator = OpenAIEmbeddings()
 
@@ -50,15 +42,15 @@ documents_storage_directory = 'path/to/your/directory'
 initialize_vector_database(documents_storage_directory) 
 ```
 
-2.
+2. 
 
 ```py
-from  langchain.vectorstores  import Chroma
-from  langchain_openai  import OpenAIEmbeddings, ChatOpenAI
-from  langchain.chains  import RetrievalQA
-from  langchain.prompts  import PromptTemplate
+from langchain.vectorstores import Chroma
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain.chains import RetrievalQA
+from langchain.prompts import PromptTemplate
 
-def  setup_retrieval_qa_chain(model_name, documents_storage_directory):
+def setup_retrieval_qa_chain(model_name, documents_storage_directory):
     # Initialize embeddings and Chroma vector store
     embeddings_generator = OpenAIEmbeddings()
     vector_database = Chroma(persist_directory=documents_storage_directory, embedding_function=embeddings_generator)
@@ -89,7 +81,7 @@ documents_storage_directory = 'path/to/your/documents'
 qa_chain = setup_retrieval_qa_chain(model_name, documents_storage_directory) 
 ```
 
-3.
+3. 
 
 ```py
 # Assume setup_retrieval_qa_chain has been defined in the same script or imported.
@@ -124,10 +116,10 @@ response_refine = question_answering_chain_refine({"query": query})
 print("Refine answer:", response_refine["result"]) 
 ```
 
-4.
+4. 
 
 ```py
-def  handle_conversational_context(initial_query, follow_up_query, qa_chain):
+def handle_conversational_context(initial_query, follow_up_query, qa_chain):
   """
  Simulate handling a follow‑up question in a longer conversation.
 

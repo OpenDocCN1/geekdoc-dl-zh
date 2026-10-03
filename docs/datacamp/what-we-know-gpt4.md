@@ -1,3 +1,4 @@
+
 # 我们所知道的关于 GPT 4 号的一切
 
 > 原文：<https://web.archive.org/web/20221210075939/https://www.datacamp.com/blog/what-we-know-gpt4>
@@ -26,7 +27,7 @@ GPT 模型有无穷无尽的应用，你甚至可以根据特定的数据对它�
 
 ### GPT 一号
 
-### ![Transformer architecture](img/ff206d90abe48ea8c312f4d0932962b3.png)
+![Transformer architecture](img/ff206d90abe48ea8c312f4d0932962b3.png)
 
 变压器架构| [GPT-1 论文](https://web.archive.org/web/20221124153834/https://paperswithcode.com/paper/improving-language-understanding-by)
 
@@ -113,4 +114,5 @@ GPT-4 将是一个纯文本的大型语言模型，在与 GPT-3 类似的规模�
 ## 参考
 
 *   [GPT 模特解释道。开 AI 的 GPT-1，GPT-2，GPT-3](https://web.archive.org/web/20221124153834/https://medium.com/walmartglobaltech/the-journey-of-open-ai-gpt-models-32d95b7b7fb2)
+
 *   GPT 4 号即将到来。以下是我们所知道的|作者阿尔贝托·罗梅罗

@@ -1,12 +1,13 @@
+
 # Python 点击的权威指南
 
 > 原文：<https://www.assemblyai.com/blog/the-definitive-guide-to-python-click/>
 
-Python Click 能为你做什么？在本指南结束时，您将能够创建自己的命令行界面，该界面可以传递上下文，命令可以采用强制或可选参数，以及嵌套命令。这个示例 Python 项目将向您展示如何与不同的点击命令进行交互，从构建块(如`click.command`)到更高级的命令(如`click.make_pass_decorator`)。如果您有任何问题，请随时联系我[@于坚 _ 唐](https://twitter.com/yujian_tang?undefined)。你可以在这里找到源代码。
+Python Click 能为你做什么？在本指南结束时，您将能够创建自己的命令行界面，该界面可以传递上下文，命令可以采用强制或可选参数，以及嵌套命令。这个示例 Python 项目将向您展示如何与不同的点击命令进行交互，从构建块（如`click.command`）到更高级的命令（如`click.make_pass_decorator`）。如果您有任何问题，请随时联系我[@于坚 _ 唐](https://twitter.com/yujian_tang?undefined)。你可以在这里找到源代码。
 
 点击，或者“命令行界面创建工具包”是一个用于构建命令行界面的 Python 库。Python Click 的三个要点是命令的任意嵌套、自动帮助页面生成、支持运行时子命令的惰性加载。Click 提供了自己的合理化建议，说明为什么应该使用 Python Click 而不是其他 Python CLI 库。作为一名开发人员，我选择 Click 的理由是，它易于使用，并且提供了创建复杂命令行界面的必要功能。
 
-让我们开始吧，我们要做的第一件事是创建一个*组*，在 click 中，一个组是一组(大概)相关的命令。我们要创建的这个组将基于与一个 [JSON 文档](https://github.com/ytang07/click-tutorial/blob/main/duwf35njy-5130-40a7-bbd8-7ec9d663d89c_categories.json?undefined)的交互，你可以从链接下载，或者跟随页面底部的教程，它将向你展示我是如何使用 [AssemblyAI](https://assemblyai.com) 生成它的，我们将把它作为一个字典加载。该组中的所有命令都将与我们加载的字典交互，因此我们将使用`pass_context`装饰器来保持字典存储在上下文中。上下文是保存命令执行的所有上下文的对象。在组命令中，上下文对象用于在命令之间传递信息。
+让我们开始吧，我们要做的第一件事是创建一个*组*，在 click 中，一个组是一组（大概）相关的命令。我们要创建的这个组将基于与一个 [JSON 文档](https://github.com/ytang07/click-tutorial/blob/main/duwf35njy-5130-40a7-bbd8-7ec9d663d89c_categories.json?undefined)的交互，你可以从链接下载，或者跟随页面底部的教程，它将向你展示我是如何使用 [AssemblyAI](https://assemblyai.com) 生成它的，我们将把它作为一个字典加载。该组中的所有命令都将与我们加载的字典交互，因此我们将使用`pass_context`装饰器来保持字典存储在上下文中。上下文是保存命令执行的所有上下文的对象。在组命令中，上下文对象用于在命令之间传递信息。
 
 ```py
 import click
@@ -39,13 +40,13 @@ if __name__ == '__main__':
    main()
 ```
 
-在创建我们的组并在 main 中声明它后，我们应该有一个自动生成的`"--help"`选项，如下所示:
+在创建我们的组并在 main 中声明它后，我们应该有一个自动生成的`"--help"`选项，如下所示：
 
 ![](img/b6a2d869e484c83198d85dceb6e2c457.png)
 
 您的应该还没有列出所有的命令，但这只是我们将要构建的内容的一个大概。**注意**——所有命令必须在`main()`和我们的`click.group`装饰器之间定义。
 
-现在我们已经在 Python Click 中创建了第一个组，让我们向它添加第一个命令。让我们创建一个命令来检查上下文，以确认我们有正确的类型。前面我们说过，我们希望将我们的对象作为字典加载到我们的上下文中，因此我们应该会得到如下结果:
+现在我们已经在 Python Click 中创建了第一个组，让我们向它添加第一个命令。让我们创建一个命令来检查上下文，以确认我们有正确的类型。前面我们说过，我们希望将我们的对象作为字典加载到我们的上下文中，因此我们应该会得到如下结果：
 
 ![](img/13cb0cdf7d588dc3b90f4326087d5a12.png)
 
@@ -69,7 +70,7 @@ def check_context(ctx):
    pprint.pprint(type(ctx.obj))
 ```
 
-现在我们对 decorator 和 Python Click 有了一些熟悉，让我们使用 Click 的功能来制作我们自己的 pass decorator。为什么我们要自己做？以便我们可以传递特定类型的对象(稍后我们还将演示如何使用`pass_obj`)。让我们制作一个 pass decorator 来专门传递一个 dictionary 对象，我们称之为`pass_dict`。
+现在我们对 decorator 和 Python Click 有了一些熟悉，让我们使用 Click 的功能来制作我们自己的 pass decorator。为什么我们要自己做？以便我们可以传递特定类型的对象（稍后我们还将演示如何使用`pass_obj`）。让我们制作一个 pass decorator 来专门传递一个 dictionary 对象，我们称之为`pass_dict`。
 
 ```py
 '''
@@ -80,7 +81,7 @@ by using click.make_pass_decorator(<type>)
 pass_dict = click.make_pass_decorator(dict)
 ```
 
-‍Let's 发出一个命令，该命令将使用`pass_dict`装饰器来传递存储的字典对象。Python Click 库将搜索我们上面指定的类型(dict)的最里面的对象(在上下文中),并将它传递给我们的函数。当我们调用我们的`get_keys`函数时，它应该是这样的:
+‍Let's 发出一个命令，该命令将使用`pass_dict`装饰器来传递存储的字典对象。Python Click 库将搜索我们上面指定的类型（dict）的最里面的对象（在上下文中），并将它传递给我们的函数。当我们调用我们的`get_keys`函数时，它应该是这样的：
 
 ![](img/98d9fdc2626b4ee9f37727973c4b49ba.png)
 
@@ -131,7 +132,7 @@ def get_summary(ctx):
    ctx.invoke(get_key, key="summary")
 ```
 
-两者应该产生相同的输出，如下所示:
+两者应该产生相同的输出，如下所示：
 
 ![](img/86e48a8d198047e19a2b97702f11070f.png)
 
@@ -192,6 +193,16 @@ def get_results(ctx, download: bool, key: str):
 
 好的，我想介绍的最后一个点击装饰器是`pass_obj`，它的行为就像我们根据之前制作 pass 装饰器的经验和之前使用 Python Click 的`pass_context`所期望的那样。我们还将对我们的文本做一些有趣的事情，我们可以用三种不同的格式获取我们的文本。作为一个大的文本块，我将把它设置为默认的，按句子，或按段落。
 
+
+
+# 使用 Python Click 构建命令行界面
+
+## 文本提取器示例
+
+以下代码演示了如何使用 `@click.pass_obj` 装饰器。与 `@click.pass_context` 类似，它不传递整个上下文对象，而只传递 `context.obj`。
+
+我们将为文本提取器添加一些有趣的功能：通过选项控制输出为段落或句子，默认情况下则返回一整块文本。
+
 ```py
 '''
 @click.pass_obj is similar to @click.pass_context, instead
@@ -237,25 +248,29 @@ def get_text(_dict, sentences, paragraphs, download):
        print("File saved to", filename)
 ```
 
-响应应该是这样的:
+响应应该是这样的：
 
-句子:
+**句子：**
 
 ![](img/dbc37908c67dee3482b0390901847a53.png)
 
-段落:
+**段落：**
 
 ![](img/a66fc380ca4dceef05518f66453386d7.png)
 
-没有可选参数:
+**没有可选参数：**
 
 ![](img/670fc177860911d054c624afb875f198.png)
 
-好了，现在我将演示如何让两个不同的点击命令组从同一个文件中运行。我们要做的是允许用户传递一个 JSON 文件，或者任何. mp3 文件，该文件的结构与我们的[示例 JSON 文件](https://github.com/ytang07/click-tutorial/blob/main/duwf35njy-5130-40a7-bbd8-7ec9d663d89c_categories.json?undefined)相同。为了遵循本指南的其余部分，你需要一个来自 [AssemblyAI](https://assemblyai.com) 的 API 密匙。我们要做的是复习一下如何使用上面的文本选项，但是我们将直接从 AssemblyAI 中获取句子和段落。
+## 运行两个不同的 Click 命令组
 
-为了举例说明运行两个 python click 命令组的情况，请跳到最后一个代码段。
+现在，我将演示如何让两个不同的 Click 命令组从同一个文件中运行。我们要做的是允许用户传递一个 JSON 文件，或者任何 `.mp3` 文件，该文件的结构与我们的[示例 JSON 文件](https://github.com/ytang07/click-tutorial/blob/main/duwf35njy-5130-40a7-bbd8-7ec9d663d89c_categories.json?undefined)相同。为了遵循本指南的其余部分，你需要一个来自 [AssemblyAI](https://assemblyai.com) 的 API 密匙。我们要做的是复习一下如何使用上面的文本选项，但是我们将直接从 AssemblyAI 中获取句子和段落。
 
-我们要做的第一件事是声明一些全局变量和我们的导入。请注意，我正在从配置文件中导入我的身份验证密钥。建议您将 API 密钥存储在一个单独的文件中，以避免上传和暴露它们。我们将需要请求来发送请求，不时地休眠来自动轮询我们的端点，并需要来自 configure 的 auth key 来访问 AssemblyAI API。
+为了举例说明运行两个 Python Click 命令组的情况，请跳到最后一个代码段。
+
+### 声明全局变量和导入
+
+我们要做的第一件事是声明一些全局变量和我们的导入。请注意，我正在从配置文件中导入我的身份验证密钥。建议您将 API 密钥存储在一个单独的文件中，以避免上传和暴露它们。我们将需要 `requests` 来发送请求，不时地使用 `sleep` 来自动轮询我们的端点，并需要来自 `configure` 的 `auth_key` 来访问 AssemblyAI API。
 
 ```py
 import requests
@@ -271,7 +286,9 @@ headers = {
 CHUNK_SIZE = 5242880
 ```
 
-让我们创建我们的第二组。我将把它命名为*“assembly”*，因为我们用它来与 AssemblyAI 的 API 交互。我将让创建组的函数也获取我们的 mp3 文件，上传并转录它，并将返回的`id`保存到上下文中。稍后，我们将使用 id 轻松地从 API 端点获取句子和段落。
+### 创建 Assembly 命令组
+
+让我们创建我们的第二组。我将把它命名为 `assembly`，因为我们用它来与 AssemblyAI 的 API 交互。我将让创建组的函数也获取我们的 `.mp3` 文件，上传并转录它，并将返回的 `id` 保存到上下文中。稍后，我们将使用 `id` 轻松地从 API 端点获取句子和段落。
 
 ```py
 @click.group("assembly")
@@ -319,7 +336,7 @@ def assembly(ctx, location):
    ctx.obj = polling_response.json()['id']
 ```
 
-‍Thanks 的 API 端点 AssemblyAI 的辉煌设计，我们可以得到几乎完全相同的段落或句子的功能。我们需要做的就是构造端点，然后发送一个 HTTP GET 请求。
+得益于 AssemblyAI API 端点的辉煌设计，我们可以得到几乎完全相同的段落或句子的功能。我们需要做的就是构造端点，然后发送一个 HTTP GET 请求。
 
 ```py
 @assembly.command("get_sentences")
@@ -337,7 +354,9 @@ def get_paragraphs(ctx):
    pprint.pprint(paragraphs_response.json())
 ```
 
-好了，现在我们的汇编组中已经有了几个示例命令，让我们来看看如何实际上让两个命令组同时运行，并“智能地”(基于我们的输入)运行不同的组。我们要做的是转换我们的`main()`函数来检查我们的第一个参数是否包含 JSON 文件或. mp3 文件。
+## 智能运行不同的命令组
+
+好了，现在我们的 `assembly` 组中已经有了几个示例命令，让我们来看看如何实际上让两个命令组同时运行，并“智能地”（基于我们的输入）运行不同的组。我们要做的是转换我们的 `main()` 函数来检查我们的第一个参数是否包含 JSON 文件或 `.mp3` 文件。
 
 ```py
 import sys
@@ -352,5 +371,7 @@ def main():
 正如你从下面两张图片中看到的，我们新的命令行工具可以识别输入并正确运行命令。
 
 ![](img/a1165e089ccbb20d2191182fb177d2c6.png)![](img/622fd315341658503104da553836debe.png)
+
+## 结语
 
 现在，关于如何使用 Python Click 制作命令行界面的教程已经接近尾声。如果您对如何使用 Click 有任何疑问，请发微博给我[@于坚 _ 唐](http://twitter.com/yujian_tang?undefined)或通过 [LinkedIn](https://www.linkedin.com/in/yujiantang/?undefined) 联系我。有关如何使用 AssemblyAI API 的更多信息，请查看这篇在 25 行代码内进行 [Python 语音识别的教程](https://www.assemblyai.com/blog/python-speech-recognition-in-under-25-lines-of-code)或这篇关于构建 [YouTube 转录器的教程](https://www.assemblyai.com/blog/how-to-get-the-transcript-of-a-youtube-video)并关注我们 [@assemblyai](http://twitter.com/assemblyai?undefined)

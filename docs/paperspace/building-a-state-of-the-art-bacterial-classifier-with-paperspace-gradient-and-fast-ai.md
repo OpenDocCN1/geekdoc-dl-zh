@@ -1,3 +1,4 @@
+
 # 利用纸空间梯度和 Fast.ai 构建一流的细菌分类器
 
 > 原文：<https://blog.paperspace.com/building-a-state-of-the-art-bacterial-classifier-with-paperspace-gradient-and-fast-ai/>
@@ -65,7 +66,7 @@ from fastai.vision import *
 from fastai.metrics import error_rate
 ```
 
-我们可以设置一些配置，并使用 Fast.ai 的 get_image_files 实用程序来获取我们的文件。
+我们可以设置一些配置，并使用 Fast.ai 的`get_image_files`实用程序来获取我们的文件。
 
 ```py
 bs = 64
@@ -150,7 +151,7 @@ learn.fit_one_cycle(3, max_lr=slice(1e-6,1e-4))
 
 哇！我们的新模型达到了 98.5%的准确率，这绝对超过了原来的论文。当然，原始论文来自 2017 年，应用像 ResNet 这样非常强大的模型会产生很大的结果，这是有道理的。
 
-## **结论**
+## 结论
 
 我们已经设法从一个许多人可能不熟悉的领域的一项任务中获得了一些非常惊人的结果，而且由于 Gradient 和 Fast.ai，我们完成得相当快。当然，这是有用的。自 2017 年以来，这个领域没有太多进展，所以可能有更好、更微妙的方法，而不是在这个问题上扔 ResNets。展望未来，我们可能会尝试不同的方法来完成这一细菌分类任务，或者甚至尝试解决一些其他新的数据集！你认为还有哪些深度学习架构可能有用？
 

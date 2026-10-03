@@ -1,3 +1,4 @@
+
 # 让您的仪表盘脱颖而出—雷达图
 
 > 原文：<https://pub.towardsai.net/make-your-dashboard-stand-out-radar-chart-34d0497eddb8?source=collection_archive---------1----------------------->
@@ -6,7 +7,7 @@
 
 图片由 tableau.com 拍摄
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 打动你的观众和老板！
 
@@ -30,7 +31,7 @@ pub.towardsai.net](/make-your-dashboard-stand-out-sankey-diagram-c2ead0201aa6) [
 
 ### 打动你的客户和老板！
 
-pub.towardsai.net](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) 
+pub.towardsai.net](/make-your-dashboard-stand-out-waffle-chart-70232488ebba)
 
 (*未完待续*
 

@@ -1,4 +1,3 @@
-# 实验 12.0 循环神经网络基础
 
 # 实验 12.0 循环神经网络基础
 
@@ -270,6 +269,8 @@ array([[[  0.,   1.,   2.],
         [ 42.,  43.,  44.]]], dtype=float32) 
 ```
 
+
+
 ```
 with tf.variable_scope('generated_data') as scope:
     # One cell RNN input_dim (3) -> output_dim (5). sequence: 5, batch: 3
@@ -427,6 +428,8 @@ with tf.variable_scope('bi-directional') as scope:
     pp.pprint(sess.run(outputs))
     pp.pprint(sess.run(states)) 
 ```
+
+
 
 ```
 (   array([[[ -1.00286074e-01,   2.11599812e-01,   4.26371992e-02,
@@ -605,32 +608,29 @@ print("Loss: ", sequence_loss.eval())
 Loss:  0.596759 
 ```
 
-```
+
+
 # [batch_size, sequence_length]
-y_data = tf.constant([[1, 1, 1]])
+`y_data = tf.constant([[1, 1, 1]])`
 
-# [batch_size, sequence_length, emb_dim ]
-prediction1 = tf.constant([[[0.3, 0.7], [0.3, 0.7], [0.3, 0.7]]], dtype=tf.float32)
-prediction2 = tf.constant([[[0.1, 0.9], [0.1, 0.9], [0.1, 0.9]]], dtype=tf.float32)
+# [batch_size, sequence_length, emb_dim]
+`prediction1 = tf.constant([[[0.3, 0.7], [0.3, 0.7], [0.3, 0.7]]], dtype=tf.float32)`
+`prediction2 = tf.constant([[[0.1, 0.9], [0.1, 0.9], [0.1, 0.9]]], dtype=tf.float32)`
 
-prediction3 = tf.constant([[[1, 0], [1, 0], [1, 0]]], dtype=tf.float32)
-prediction4 = tf.constant([[[0, 1], [1, 0], [0, 1]]], dtype=tf.float32)
+`prediction3 = tf.constant([[[1, 0], [1, 0], [1, 0]]], dtype=tf.float32)`
+`prediction4 = tf.constant([[[0, 1], [1, 0], [0, 1]]], dtype=tf.float32)`
 
 # [batch_size * sequence_length]
-weights = tf.constant([[1, 1, 1]], dtype=tf.float32)
+`weights = tf.constant([[1, 1, 1]], dtype=tf.float32)`
 
-sequence_loss1 = tf.contrib.seq2seq.sequence_loss(prediction1, y_data, weights)
-sequence_loss2 = tf.contrib.seq2seq.sequence_loss(prediction2, y_data, weights)
-sequence_loss3 = tf.contrib.seq2seq.sequence_loss(prediction3, y_data, weights)
-sequence_loss4 = tf.contrib.seq2seq.sequence_loss(prediction3, y_data, weights)
+`sequence_loss1 = tf.contrib.seq2seq.sequence_loss(prediction1, y_data, weights)`
+`sequence_loss2 = tf.contrib.seq2seq.sequence_loss(prediction2, y_data, weights)`
+`sequence_loss3 = tf.contrib.seq2seq.sequence_loss(prediction3, y_data, weights)`
+`sequence_loss4 = tf.contrib.seq2seq.sequence_loss(prediction3, y_data, weights)`
 
-sess.run(tf.global_variables_initializer())
-print("Loss1: ", sequence_loss1.eval(),
-      "Loss2: ", sequence_loss2.eval(),
-      "Loss3: ", sequence_loss3.eval(),
-      "Loss4: ", sequence_loss4.eval()) 
-```
+`sess.run(tf.global_variables_initializer())`
+`print("Loss1: ", sequence_loss1.eval(), "Loss2: ", sequence_loss2.eval(), "Loss3: ", sequence_loss3.eval(), "Loss4: ", sequence_loss4.eval())`
 
 ```
-Loss1:  0.513015 Loss2:  0.371101 Loss3:  1.31326 Loss4:  1.31326 
+Loss1:  0.513015 Loss2:  0.371101 Loss3:  1.31326 Loss4:  1.31326
 ```

@@ -1,3 +1,4 @@
+
 # 训练自定义 dlib 形状预测器
 
 > 原文：<https://pyimagesearch.com/2019/12/16/training-a-custom-dlib-shape-predictor/>
@@ -6,28 +7,28 @@
 
 今天开始一个全新的两部分系列**用 dlib:** 训练自定义形状预测器
 
-1.  **第 1 部分:**训练自定义 dlib 形状预测器(今天的教程)
-2.  **第 2 部分:**调整 dlib 形状预测超参数以平衡速度、精度和模型大小(下周的教程)
+1. **第 1 部分:**训练自定义 dlib 形状预测器（今天的教程）
+2. **第 2 部分:**调整 dlib 形状预测超参数以平衡速度、精度和模型大小（下周的教程）
 
 **形状预测器**，也称为**标志预测器**，用于预测给定“形状”的关键 *(x，y)*-坐标。
 
-最常见、最著名的形状预测器是 dlib 的面部标志预测器[](https://pyimagesearch.com/2017/04/03/facial-landmarks-dlib-opencv-python/)**，用于定位个人面部结构，包括:**
+最常见、最著名的形状预测器是 dlib 的面部标志预测器，用于定位个人面部结构，包括：
 
- ***   眼睛
-*   眉毛
-*   鼻子
-*   嘴唇/嘴
-*   下颌的轮廓
+* 眼睛
+* 眉毛
+* 鼻子
+* 嘴唇/嘴
+* 下颌的轮廓
 
-面部标志用于[面部对齐](https://pyimagesearch.com/2017/05/22/face-alignment-with-opencv-and-python/)(一种提高面部识别准确性的方法)，建立一个[“睡意检测器”来检测疲劳、困倦的驾驶员](https://pyimagesearch.com/2017/05/08/drowsiness-detection-opencv/)，面部交换，虚拟改造应用，*等等。*
+面部标志用于[面部对齐](https://pyimagesearch.com/2017/05/22/face-alignment-with-opencv-and-python/)（一种提高面部识别准确性的方法），建立一个[“睡意检测器”来检测疲劳、困倦的驾驶员](https://pyimagesearch.com/2017/05/08/drowsiness-detection-opencv/)，面部交换，虚拟改造应用，*等等。*
 
 然而，仅仅因为面部标志是最流行的形状预测器，并不意味着我们不能训练一个形状预测器来定位图像中的其他形状！
 
-例如，您可以使用形状预测器来:
+例如，您可以使用形状预测器来：
 
-*   在构建基于[计算机视觉的文档扫描仪](https://pyimagesearch.com/2014/09/01/build-kick-ass-mobile-document-scanner-just-5-minutes/)时自动定位一张纸的四个角。
-*   检测人体的关键、结构关节(脚、膝、肘等。).
-*   构建 AR/VR 应用时，将指尖本地化。
+* 在构建基于[计算机视觉的文档扫描仪](https://pyimagesearch.com/2014/09/01/build-kick-ass-mobile-document-scanner-just-5-minutes/)时自动定位一张纸的四个角。
+* 检测人体的关键、结构关节（脚、膝、肘等）。
+* 构建 AR/VR 应用时，将指尖本地化。
 
 今天，我们将更详细地探讨形状预测器，包括如何使用 dlib 库训练您自己的自定义形状预测器。
 
@@ -37,7 +38,7 @@
 
 在本教程的第一部分，我们将简要讨论什么是形状/标志预测器，以及如何使用它们来预测结构对象上的特定位置。
 
-从那里，我们将回顾 iBUG 300-W 数据集，这是一个用于训练形状预测器的常见数据集，形状预测器用于定位人脸上的特定位置(即，**面部标志**)。
+从那里，我们将回顾 iBUG 300-W 数据集，这是一个用于训练形状预测器的常见数据集，形状预测器用于定位人脸上的特定位置（即，**面部标志**）。
 
 然后，我将向您展示如何训练您自己的自定义 dlib 形状预测器，从而得到一个可以平衡速度、准确性和模型大小的模型。
 
@@ -47,19 +48,17 @@
 
 ### 什么是形状/地标预测？
 
-[![](img/abc86d850a4e8552d06e3594b6f9d936.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/dlib_shape_pred_example_pred.jpg)
-
-**Figure 1:** Training a custom dlib shape predictor on facial landmarks ([image source](http://www.csc.kth.se/~vahidk/face_ert.html)).
+**Figure 1:** Training a custom dlib shape predictor on facial landmarks（[image source](http://www.csc.kth.se/~vahidk/face_ert.html)）。
 
 形状/标志预测器用于在输入“形状”上定位特定的 *(x，y)*-坐标。术语“形状”是任意的，**但是它被认为是*结构性的。***
 
-结构形状的例子包括:
+结构形状的例子包括：
 
-*   表面
-*   手
-*   手指
-*   脚趾
-*   等等。
+* 表面
+* 手
+* 手指
+* 脚趾
+* 等等。
 
 例如，脸有各种不同的形状和大小，它们都有共同的结构特征——眼睛在鼻子上面，鼻子在嘴巴上面，等等。
 
@@ -67,23 +66,21 @@
 
 ### 形状/地标预测器如何工作？
 
-[![](img/a01fc846ca2468c10c9b0871fbdbab82.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/dlib_shape_pred_ert.png)
+**Figure 2:** How do shape/landmark predictors work? The dlib library implements a shape predictor algorithm with an ensemble of regression trees approach using the method described by [Kazemi and Sullivan in their 2014 CVPR paper](http://www.csc.kth.se/~vahidk/face_ert.html)（[image source](https://databricks.com/blog/2015/01/21/random-forests-and-boosting-in-mllib.html)）。
 
-**Figure 2:** How do shape/landmark predictors work? The dlib library implements a shape predictor algorithm with an ensemble of regression trees approach using the method described by [Kazemi and Sullivan in their 2014 CVPR paper](http://www.csc.kth.se/~vahidk/face_ert.html) ([image source](https://databricks.com/blog/2015/01/21/random-forests-and-boosting-in-mllib.html)).
+有多种形状预测算法。具体使用哪一种取决于：
 
-有多种形状预测算法。具体使用哪一种取决于:
+* 您正在处理 2D 或 3D 数据
+* 你需要利用深度学习
+* 或者，如果传统的计算机视觉和机器学习算法就足够了
 
-*   您正在处理 2D 或 3D 数据
-*   你需要利用深度学习
-*   或者，如果传统的计算机视觉和机器学习算法就足够了
+dlib 库中实现的形状预测器算法来自卡泽米和沙利文 2014 年的 CVPR 论文，*[用回归树集合进行 1 毫秒人脸对齐](http://www.csc.kth.se/~vahidk/face_ert.html)。*
 
-dlib 库中实现的形状预测器算法来自卡泽米和沙利文 2014 年的 CVPR 论文， *[用回归树集合进行 1 毫秒人脸对齐。](http://www.csc.kth.se/~vahidk/face_ert.html)*
+为了估计界标位置，算法：
 
-为了估计界标位置，算法:
-
-*   检查一组稀疏的输入像素强度(即输入模型的“特征”)
-*   将特征传递到回归树集合(ERT)中
-*   细化预测位置，通过一系列回归变量提高准确性
+* 检查一组稀疏的输入像素强度（即输入模型的“特征”）
+* 将特征传递到回归树集合（ERT）中
+* 细化预测位置，通过一系列回归变量提高准确性
 
 最终的结果是一个可以超实时运行的形状预测器！
 
@@ -91,11 +88,9 @@ dlib 库中实现的形状预测器算法来自卡泽米和沙利文 2014 年的
 
 ### iBUG 300-W 数据集
 
-[![](img/3175e0674d28a2471a4d2a73a5b95dbb.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/dlib_shape_pred_ibug_group.png)
-
 **Figure 3:** In this tutorial we will use the iBUG 300-W face landmark dataset to learn how to train a custom dlib shape predictor.
 
-为了训练我们的自定义 dlib 形状预测器，我们将利用 [iBUG 300-W 数据集](https://ibug.doc.ic.ac.uk/resources/300-W/)(但是有一点变化)。
+为了训练我们的自定义 dlib 形状预测器，我们将利用 [iBUG 300-W 数据集](https://ibug.doc.ic.ac.uk/resources/300-W/)（但是有一点变化）。
 
 iBUG-300W 的目标是训练一个形状预测器，能够定位每个单独的面部结构，包括眼睛、眉毛、鼻子、嘴和下颌线。
 
@@ -113,22 +108,20 @@ iBUG-300W 的目标是训练一个形状预测器，能够定位每个单独的�
 
 ### 平衡形状预测模型的速度和精度
 
-[![](img/0b79c897c94d9b029633050ba612139e.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/dlib_shape_pred_landmark_comparison.jpg)
-
 **Figure 4:** We will train a custom dlib shape/landmark predictor to recognize just eyes in this tutorial.
 
 **让我们假设一下，你想训练一个定制的形状预测器来定位*仅仅是*眼睛的位置。**
 
-我们有两种选择来完成这项任务:
+我们有两种选择来完成这项任务：
 
-1.  利用 dlib 的*预先训练好的*面部标志检测器来定位*所有*面部结构，然后丢弃除眼睛以外的所有定位*。*
-2.  训练我们自己的*自定义* dlib 路标预测器，它返回*仅仅是*眼睛的位置。
+1. 利用 dlib 的*预先训练好的*面部标志检测器来定位*所有*面部结构，然后丢弃除眼睛以外的所有定位*。*
+2. 训练我们自己的*自定义* dlib 路标预测器，它返回*仅仅是*眼睛的位置。
 
 在某些情况下，你也许能够摆脱第一种选择；然而，这里有两个问题，即关于你的**模型速度**和你的**模型尺寸。**
 
-**模型速度:**即使你只对地标预测的*子集*感兴趣，你的模型*仍然负责*预测整个*地标集*。你不能只告诉你的模型*“哦，嘿，只要给我那些位置，不要计算其余的。”事情并不是这样的——这是一种“全有或全无”的计算。*
+**模型速度：**即使你只对地标预测的*子集*感兴趣，你的模型*仍然负责*预测整个*地标集*。你不能只告诉你的模型*“哦，嘿，只要给我那些位置，不要计算其余的。”事情并不是这样的——这是一种“全有或全无”的计算。*
 
-**模型大小:**由于你的模型需要知道如何预测*所有被训练的*地标位置，因此它需要存储关于如何预测这些位置的量化信息。它需要存储的信息越多，你的模型就越大。
+**模型大小：**由于你的模型需要知道如何预测*所有被训练的*地标位置，因此它需要存储关于如何预测这些位置的量化信息。它需要存储的信息越多，你的模型就越大。
 
 **把你的 shape predictor 模型尺寸想象成一张购物清单**——在 20 件商品的清单中，你可能只需要*鸡蛋和一加仑牛奶*，但是如果你去商店，你将会购买*清单上的所有*商品，因为这是你的家人希望你做的！
 
@@ -144,38 +137,37 @@ iBUG-300W 的目标是训练一个形状预测器，能够定位每个单独的�
 
 ### 配置您的 dlib 开发环境
 
-为了完成今天的教程，您需要一个安装了以下软件包的虚拟环境:
+为了完成今天的教程，您需要一个安装了以下软件包的虚拟环境：
 
-*   dlib
-*   OpenCV
-*   imutils
+* dlib
+* OpenCV
+* imutils
 
-幸运的是，这些包都是 pip 可安装的，但是有一些先决条件，包括虚拟环境。有关其他信息，请务必遵循以下两个指南:
+幸运的是，这些包都是 pip 可安装的，但是有一些先决条件，包括虚拟环境。有关其他信息，请务必遵循以下两个指南：
 
-*   **[*【安装 dlib(简易、完整指南)*](https://pyimagesearch.com/2018/01/22/install-dlib-easy-complete-guide/)**
-*   **[*pip 安装 opencv*](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)**
+* **[*【安装 dlib（简易、完整指南）*](https://pyimagesearch.com/2018/01/22/install-dlib-easy-complete-guide/)**
+* **[*pip 安装 opencv*](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)**
 
-pip 安装命令包括:
+pip 安装命令包括：
 
 ```py
 $ workon <env-name>
 $ pip install dlib
 $ pip install opencv-contrib-python
 $ pip install imutils
-
 ```
 
 一旦你按照我的 [dlib](https://pyimagesearch.com/2018/01/22/install-dlib-easy-complete-guide/) 或 [OpenCV](https://pyimagesearch.com/2018/09/19/pip-install-opencv/) 安装指南安装了`virtualenv`和`virtualenvwrapper`，那么`workon`命令就变得可用。
 
 ### 下载 iBUG 300-W 数据集
 
-在我们深入本教程之前，**现在花点时间下载 iBUG 300-W 数据集(~1.7GB):**
+在我们深入本教程之前，**现在花点时间下载 iBUG 300-W 数据集（~1.7GB）：**
 
-[http://dlib . net/files/data/ibug _ 300 w _ large _ face _ landmark _ dataset . tar . gz](http://dlib.net/files/data/ibug_300W_large_face_landmark_dataset.tar.gz)
+[http://dlib.net/files/data/ibug_300W_large_face_landmark_dataset.tar.gz](http://dlib.net/files/data/ibug_300W_large_face_landmark_dataset.tar.gz)
 
 你可能还想使用这篇博文的 ***【下载】*** 部分来下载源代码。
 
-我建议将 iBug 300W 数据集放入与本教程下载相关的 zip 文件中，如下所示:
+我建议将 iBug 300W 数据集放入与本教程下载相关的 zip 文件中，如下所示：
 
 ```py
 $ unzip custom-dlib-shape-predictor.zip
@@ -184,10 +176,9 @@ $ cd custom-dlib-shape-predictor
 $ mv ~/Downloads/ibug_300W_large_face_landmark_dataset.tar.gz .
 $ tar -xvf ibug_300W_large_face_landmark_dataset.tar.gz
 ...
-
 ```
 
-或者(即，不点击上面的超链接)，在您的终端中使用`wget`直接下载数据集:
+或者（即，不点击上面的超链接），在您的终端中使用`wget`直接下载数据集：
 
 ```py
 $ unzip custom-dlib-shape-predictor.zip
@@ -196,31 +187,30 @@ $ cd custom-dlib-shape-predictor
 $ wget http://dlib.net/files/data/ibug_300W_large_face_landmark_dataset.tar.gz
 $ tar -xvf ibug_300W_large_face_landmark_dataset.tar.gz
 ...
-
 ```
 
 从这里开始，您可以跟随教程的其余部分。
 
 ### 项目结构
 
-假设您已经遵循了上一节中的说明，您的项目目录现在组织如下:
+假设您已经遵循了上一节中的说明，您的项目目录现在组织如下：
 
 ```py
 $ tree --dirsfirst --filelimit 10
 .
 ├── ibug_300W_large_face_landmark_dataset
-│   ├── afw [1011 entries]
-│   ├── helen
-│   │   ├── testset [990 entries]
-│   │   └── trainset [6000 entries]
-│   ├── ibug [405 entries]
-│   ├── image_metadata_stylesheet.xsl
-│   ├── labels_ibug_300W.xml
-│   ├── labels_ibug_300W_test.xml
-│   ├── labels_ibug_300W_train.xml
-│   └── lfpw
-│       ├── testset [672 entries]
-│       └── trainset [2433 entries]
+│   ├── afw [1011 entries]
+│   ├── helen
+│   │   ├── testset [990 entries]
+│   │   └── trainset [6000 entries]
+│   ├── ibug [405 entries]
+│   ├── image_metadata_stylesheet.xsl
+│   ├── labels_ibug_300W.xml
+│   ├── labels_ibug_300W_test.xml
+│   ├── labels_ibug_300W_train.xml
+│   └── lfpw
+│       ├── testset [672 entries]
+│       └── trainset [2433 entries]
 ├── ibug_300W_large_face_landmark_dataset.tar.gz
 ├── eye_predictor.dat
 ├── parse_xml.py
@@ -229,23 +219,22 @@ $ tree --dirsfirst --filelimit 10
 └── predict_eyes.py
 
 9 directories, 10 files
-
 ```
 
-iBug 300-W 数据集在`ibug_300W_large_face_landmark_dataset/`目录中提取。我们将按此顺序回顾以下 Python 脚本:
+iBug 300-W 数据集在`ibug_300W_large_face_landmark_dataset/`目录中提取。我们将按此顺序回顾以下 Python 脚本：
 
-1.  `parse_xml.py`:解析训练/测试 XML 数据集文件以获得**只看得见的**地标坐标。
-2.  `train_shape_predictor.py`:接受解析后的 XML 文件，用 dlib 训练我们的形状预测器。
-3.  `evaluate_shape_predictor.py`:计算我们定制的形状预测器的平均误差(MAE)。
-4.  `predict_eyes.py`:使用我们定制的 dlib 形状预测器进行形状预测，该预测器经过训练，仅识别眼睛标志。
+1. `parse_xml.py`：解析训练/测试 XML 数据集文件以获得**只看得见的**地标坐标。
+2. `train_shape_predictor.py`：接受解析后的 XML 文件，用 dlib 训练我们的形状预测器。
+3. `evaluate_shape_predictor.py`：计算我们定制的形状预测器的平均误差（MAE）。
+4. `predict_eyes.py`：使用我们定制的 dlib 形状预测器进行形状预测，该预测器经过训练，仅识别眼睛标志。
 
 在下一节中，我们将从检查输入 XML 文件开始。
 
 ### 了解 iBUG-300W XML 文件结构
 
-我们将使用 iBUG-300W 来训练我们的形状预测器；然而，我们有一个小问题:
+我们将使用 iBUG-300W 来训练我们的形状预测器；然而，我们有一个小问题：
 
-iBUG-300W 为数据集中的所有 面部结构(即眉毛、眼睛、鼻子、嘴和下颌线) *(x，y)*-坐标对***…***
+iBUG-300W 为数据集中的所有面部结构（即眉毛、眼睛、鼻子、嘴和下颌线）提供 *(x，y)*-坐标对***…***
 
 **…然而，我们想在*只训练眼睛的形状预测器！***
 
@@ -261,7 +250,9 @@ iBUG-300W 为数据集中的所有 面部结构(即眉毛、眼睛、鼻子、�
 
 我们是程序员和工程师——我们所需要的只是一些基本的文件解析，以创建一个新的训练文件，该文件只包括眼睛坐标。
 
-为了理解我们如何做到这一点，让我们首先通过检查`labels_ibug_300W_train.xml`训练文件来考虑如何在 iBUG-300W 数据集中注释面部标志:
+为了理解我们如何做到这一点，让我们首先通过检查`labels_ibug_300W_train.xml`训练文件来考虑如何在 iBUG-300W 数据集中注释面部标志：
+
+
 
 ```py
 ...
@@ -339,7 +330,6 @@ iBUG-300W 为数据集中的所有 面部结构(即眉毛、眼睛、鼻子、�
     </box>
   </image>
 ...
-
 ```
 
 iBUG-300W 数据集中的所有训练数据都由结构化的 XML 文件表示。
@@ -350,20 +340,20 @@ iBUG-300W 数据集中的所有训练数据都由结构化的 XML 文件表示�
 
 此外，每个`image`都有一个与之相关联的`box`元素。
 
-`box`元素表示图像中面部的**边界框坐标。为了理解`box`元素如何表示面部的边界框，考虑它的四个属性:**
+`box`元素表示图像中面部的边界框坐标。为了理解`box`元素如何表示面部的边界框，考虑它的四个属性:
 
-1.  `top`:包围盒的起始 *y* 坐标。
-2.  `left`:包围盒的起始 *x* 坐标。
-3.  `width`:边框的宽度。
-4.  `height`:边框的高度。
+1. `top`:包围盒的起始 *y* 坐标。
+2. `left`:包围盒的起始 *x* 坐标。
+3. `width`:边框的宽度。
+4. `height`:边框的高度。
 
-在`box`元素中，我们总共有 68 个`part`元素— **这些`part`元素表示 iBUG-300W 数据集中的各个 *(x，y)*—面部标志的坐标。**
+在`box`元素中，我们总共有 68 个`part`元素— 这些`part`元素表示 iBUG-300W 数据集中的各个 *(x，y)* 面部标志的坐标。
 
 注意，每个`part`元素都有三个属性:
 
-1.  `name`:特定面部标志的索引/名称。
-2.  `x`:地标的 *x* 坐标。
-3.  `y`:地标的 *y* 坐标。
+1. `name`:特定面部标志的索引/名称。
+2. `x`:地标的 *x* 坐标。
+3. `y`:地标的 *y* 坐标。
 
 那么，这些地标是如何映射到特定的面部结构的呢？
 
@@ -373,28 +363,28 @@ iBUG-300W 数据集中的所有训练数据都由结构化的 XML 文件表示�
 
 **Figure 5:** Visualizing the 68 facial landmark coordinates from the iBUG 300-W dataset.
 
-****图 5**** 中的坐标是 1 索引的，因此要将坐标`name`映射到我们的 XML 文件，只需从值中减去 1(因为我们的 XML 文件是 0 索引的)。
+**图 5** 中的坐标是 1 索引的，因此要将坐标`name`映射到我们的 XML 文件，只需从值中减去 1(因为我们的 XML 文件是 0 索引的)。
 
 基于可视化，我们可以得出哪个`name`坐标映射到哪个面部结构:
 
-*   通过*【48，68】*可以进入**口**。
-*   **右眉**通穴*【17、22】。*
-*   左眉**经**穴*【22、27】*。
-*   **右眼**使用*【36，42】。*
-*   **左眼**与*【42，48】。*
-*   **鼻**使用*【27，35】。*
-*   通过*【0，17】控制**钳口**。*
+* 通过`[48，68]`可以进入**口**。
+* **右眉**通穴`[17、22]`。
+* 左眉**经**穴`[22、27]`。
+* **右眼**使用`[36，42]`。
+* **左眼**与`[42，48]`。
+* **鼻**使用`[27，35]`。
+* 通过`[0，17]`控制**钳口**。
 
-由于我们*只对眼睛*感兴趣，因此我们需要解析出点*【36，48】*，再次记住:
+由于我们*只对眼睛*感兴趣，因此我们需要解析出点`[36，48]`，再次记住:
 
-*   我们的坐标在 XML 文件中是零索引的
-*   而*【36，48】*中的右括号*)*是暗示“非包含”的数学符号。
+* 我们的坐标在 XML 文件中是零索引的
+* 而`[36，48]`中的右括号`)`是暗示“非包含”的数学符号。
 
 既然我们理解了 iBUG-300W 训练文件的结构，我们可以继续解析出*只*眼睛坐标。
 
-### 构建“仅眼睛”形状预测数据集
+## 构建“仅眼睛”形状预测数据集
 
-让我们创建一个 Python 脚本来解析 iBUG-300W XML 文件，并仅提取*眼睛坐标(我们将在下一节中训练一个自定义 dlib 形状预测器)。*
+让我们创建一个 Python 脚本来解析 iBUG-300W XML 文件，并仅提取*眼睛坐标(我们将在下一节中训练一个自定义 dlib 形状预测器)。
 
 打开`parse_xml.py`文件，我们开始吧:
 
@@ -410,17 +400,16 @@ ap.add_argument("-i", "--input", required=True,
 ap.add_argument("-t", "--output", required=True,
 	help="path output data split XML file")
 args = vars(ap.parse_args())
-
 ```
 
 **2 号线和 3 号线**导入必要的包。
 
-我们将使用 Python 的两个内置模块:(1) `argparse`用于[解析命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)，以及(2) `re`用于正则表达式匹配。如果你在开发正则表达式时需要帮助，regex101.com[是一个很好的工具，它也支持除 Python 之外的其他语言。](https://regex101.com/)
+我们将使用 Python 的两个内置模块:(1) `argparse`用于[解析命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)，以及(2) `re`用于正则表达式匹配。如果你在开发正则表达式时需要帮助，[regex101.com](https://regex101.com/)是一个很好的工具，它也支持除 Python 之外的其他语言。
 
 我们的脚本需要两个命令行参数:
 
-*   `--input`:输入数据分割 XML 文件的路径(即来自 iBug 300-W 数据集)。
-*   `--output`:我们输出的**只看** XML 文件的路径。
+* `--input`:输入数据分割 XML 文件的路径(即来自 iBug 300-W 数据集)。
+* `--output`:我们输出的**只看** XML 文件的路径。
 
 让我们继续定义我们的眼睛坐标的索引:
 
@@ -430,12 +419,11 @@ args = vars(ap.parse_args())
 # dlib shape predictor on *just* the eyes, we must first define the
 # integer indexes that belong to the eyes
 LANDMARKS = set(list(range(36, 48)))
-
 ```
 
 我们的**眼标**指定在**17 线**上。参考**图 5** ，记住该图是 1 索引的，而 Python 是 0 索引的。
 
-我们将在眼睛位置上训练我们的自定义形状预测器；然而，**通过修改`LANDMARKS`列表并包括您想要检测的地标的 0 索引名称，您可以轻松地训练眉毛、鼻子、嘴或下颌线预测器，包括这些结构的任何组合或子集，**。
+我们将在眼睛位置上训练我们的自定义形状预测器；然而，**通过修改`LANDMARKS`列表并包括您想要检测的地标的 0 索引名称，您可以轻松地训练眉毛、鼻子、嘴或下颌线预测器，包括这些结构的任何组合或子集**。
 
 现在让我们定义正则表达式并加载原始的输入 XML 文件:
 
@@ -450,16 +438,15 @@ PART = re.compile("part name='[0-9]+'")
 print("[INFO] parsing data split XML file...")
 rows = open(args["input"]).read().strip().split("\n")
 output = open(args["output"], "w")
-
 ```
 
-我们在第 22 行**上的正则表达式将很快支持提取`part`元素及其名称/索引。**
+我们在**第 22 行**上的正则表达式将很快支持提取`part`元素及其名称/索引。
 
 **第 27 行**加载*输入* XML 文件的内容。
 
 **第 28 行**打开我们的*输出* XML 文件进行写入。
 
-现在我们准备好循环遍历*输入的* XML 文件，让**找到并提取眼睛标志:**
+现在我们准备好循环遍历*输入的* XML 文件，让**找到并提取眼睛标志**:
 
 ```py
 # loop over the rows of the data split file
@@ -489,21 +476,20 @@ for row in rows:
 
 # close the output file
 output.close()
-
 ```
 
 **第 31 行**开始对输入 XML 文件的`rows`进行循环。在循环内部，我们执行以下任务:
 
-*   通过正则表达式匹配(**第 34 行**)确定当前`row`是否包含`part`元素。
-    *   如果 ***不包含`part`元素，***将该行写回文件(**第 39 行和第 40 行**)。
-    *   如果它 ***确实包含了一个`part`元素*** ，我们需要进一步解析它(**第 43-53 行**)。
-        *   这里我们从`part`中提取`name`属性。
-        *   然后检查`name`是否存在于我们想要训练形状预测器来定位的`LANDMARKS`中。如果是，我们将`row`写回磁盘(否则我们*忽略*特定的`name`，因为它不是我们想要定位的地标)。
-*   通过关闭我们的`output` XML 文件(**第 56 行**)来结束这个脚本。
+* 通过正则表达式匹配(**第 34 行**)确定当前`row`是否包含`part`元素。
+  * 如果 ***不包含`part`元素，*** 将该行写回文件(**第 39 行和第 40 行**)。
+  * 如果它 ***确实包含了一个`part`元素*** ，我们需要进一步解析它(**第 43-53 行**)。
+    * 这里我们从`part`中提取`name`属性。
+    * 然后检查`name`是否存在于我们想要训练形状预测器来定位的`LANDMARKS`中。如果是，我们将`row`写回磁盘(否则我们*忽略*特定的`name`，因为它不是我们想要定位的地标)。
+* 通过关闭我们的`output` XML 文件(**第 56 行**)来结束这个脚本。
 
-***注:**我们大部分`parse_xml.py`脚本的灵感来自于 [Luca Anzalone 的`slice_xml`函数，来自于他们的 GitHub repo](https://github.com/Luca96/dlib-minified-models/blob/master/face_landmarks/training_script.py#L32) 。非常感谢 Luca 编写了这样一个简单、简洁、高效的脚本！*
+***注:** 我们大部分`parse_xml.py`脚本的灵感来自于 [Luca Anzalone 的`slice_xml`函数，来自于他们的 GitHub repo](https://github.com/Luca96/dlib-minified-models/blob/master/face_landmarks/training_script.py#L32) 。非常感谢 Luca 编写了这样一个简单、简洁、高效的脚本！*
 
-### 创建我们的培训和测试拆分
+## 创建我们的培训和测试拆分
 
 [![](img/d6dfacecc2e3c12a003538bc8dd43884.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/dlib_shape_pred_finder.png)
 
@@ -511,30 +497,30 @@ output.close()
 
 在本教程的这一点上，我假设您两者都具备:
 
-1.  从上面的*“下载 iBUG 300-W 数据集”*部分下载了 iBUG-300W 数据集
-2.  使用本教程的 ***【下载】*** 部分下载源代码。
+1. 从上面的*“下载 iBUG 300-W 数据集”*部分下载了 iBUG-300W 数据集
+2. 使用本教程的 ***【下载】*** 部分下载源代码。
 
 您可以使用以下命令，通过仅解析原始训练文件中的眼睛标志坐标来生成新的**训练文件**:
+
+
 
 ```py
 $ python parse_xml.py \
 	--input ibug_300W_large_face_landmark_dataset/labels_ibug_300W_train.xml \
 	--output ibug_300W_large_face_landmark_dataset/labels_ibug_300W_train_eyes.xml
 [INFO] parsing data split XML file...
-
 ```
 
-类似地，您可以做同样的事情来创建我们新的**测试文件:**
+类似地，您可以做同样的事情来创建我们新的测试文件：
 
 ```py
 $ python parse_xml.py \
 	--input ibug_300W_large_face_landmark_dataset/labels_ibug_300W_test.xml \
 	--output ibug_300W_large_face_landmark_dataset/labels_ibug_300W_test_eyes.xml
 [INFO] parsing data split XML file...
-
 ```
 
-要验证我们的新培训/测试文件是否已创建，请检查 iBUG-300W 根数据集目录中的`labels_ibug_300W_train_eyes.xml`和`labels_ibug_300W_test_eyes.xml`文件:
+要验证我们的新培训/测试文件是否已创建，请检查 iBUG-300W 根数据集目录中的`labels_ibug_300W_train_eyes.xml`和`labels_ibug_300W_test_eyes.xml`文件：
 
 ```py
 $ cd ibug_300W_large_face_landmark_dataset
@@ -545,25 +531,24 @@ $ ls -lh *.xml
 -rw-r--r--@ 1 adrian  staff    18M Aug 16  2014 labels_ibug_300W_train.xml
 -rw-r--r--  1 adrian  staff   3.9M Dec 12 12:54 labels_ibug_300W_train_eyes.xml
 $ cd ..
-
 ```
 
 请注意，我们的`*_eyes.xml`文件被高亮显示。这两个文件的文件大小*都比它们原始的、未解析的副本*小得多。
 
-### 实现我们定制的 dlib 形状预测器训练脚本
+## 实现我们定制的 dlib 形状预测器训练脚本
 
-我们的 dlib 形状预测器训练脚本大致基于(1) [dlib 的官方示例](http://dlib.net/train_shape_predictor.py.html)和(2) [Luca Anzalone 的 2018 年优秀文章](https://medium.com/datadriveninvestor/training-alternative-dlib-shape-predictor-models-using-python-d1d8f8bd9f5c)。
+我们的 dlib 形状预测器训练脚本大致基于（1）[dlib 的官方示例](http://dlib.net/train_shape_predictor.py.html)和（2）[Luca Anzalone 的 2018 年优秀文章](https://medium.com/datadriveninvestor/training-alternative-dlib-shape-predictor-models-using-python-d1d8f8bd9f5c)。
 
-我在这里的主要贡献是:
+我在这里的主要贡献是：
 
-*   提供一个创建自定义 dlib 形状预测器的**完整端到端示例**，包括:
-    *   在训练集上训练形状预测器
-    *   在测试集上评估形状预测器
-*   使用形状预测器对自定义图像/视频流进行预测。
-*   **对您应该调整的超参数**提供更多注释。
-*   演示如何**系统地调整你的形状预测器超参数**来平衡速度、模型大小和精确度 ***(下周的教程)。***
+- 提供一个创建自定义 dlib 形状预测器的**完整端到端示例**，包括：
+  - 在训练集上训练形状预测器
+  - 在测试集上评估形状预测器
+- 使用形状预测器对自定义图像/视频流进行预测。
+- **对您应该调整的超参数**提供更多注释。
+- 演示如何**系统地调整你的形状预测器超参数**来平衡速度、模型大小和精确度 ***（下周的教程）。***
 
-要了解如何训练自己的 dlib 形状预测器，请打开项目结构中的`train_shape_predictor.py`文件并插入以下代码:
+要了解如何训练自己的 dlib 形状预测器，请打开项目结构中的`train_shape_predictor.py`文件并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -578,42 +563,40 @@ ap.add_argument("-t", "--training", required=True,
 ap.add_argument("-m", "--model", required=True,
 	help="path serialized dlib shape predictor model")
 args = vars(ap.parse_args())
-
 ```
 
-**2-4 行**导入我们的包，即 dlib。dlib 工具包是由 [PyImageConf 2018](https://pyimagesearch.com/2018/10/01/pyimageconf-2018-recap/) 演讲人、 [Davis King](https://pyimagesearch.com/2017/03/13/an-interview-with-davis-king-creator-of-the-dlib-toolkit/) 开发的一个包。我们将使用 dlib 来训练形状预测器。
+**2-4 行**导入我们的包，即 dlib。dlib 工具包是由 [PyImageConf 2018](https://pyimagesearch.com/2018/10/01/pyimageconf-2018-recap/) 演讲人、[Davis King](https://pyimagesearch.com/2017/03/13/an-interview-with-davis-king-creator-of-the-dlib-toolkit/) 开发的一个包。我们将使用 dlib 来训练形状预测器。
 
 多重处理库将用于获取和设置我们将用于训练我们的形状预测器的线程/进程的数量。
 
-我们的脚本需要两个命令行参数(**第 7-12 行**):
+我们的脚本需要两个命令行参数（**第 7-12 行**）：
 
-*   `--training`:我们输入的训练 XML 文件的路径。我们将使用前面两个部分生成的**仅供参考的** XML 文件。
-*   `--model`:序列化 dlib 形状预测器输出文件的路径。
+- `--training`：我们输入的训练 XML 文件的路径。我们将使用前面两个部分生成的**仅供参考的** XML 文件。
+- `--model`：序列化 dlib 形状预测器输出文件的路径。
 
-从这里开始，我们需要在训练形状预测器之前设置选项(即超参数)。
+从这里开始，我们需要在训练形状预测器之前设置选项（即超参数）。
 
-虽然下面的代码块可以压缩成只有 11 行代码，但是代码和本教程中的注释提供了额外的信息来帮助您(1)理解关键选项，以及(2)配置和调整选项/超参数以获得最佳性能。
+虽然下面的代码块可以压缩成只有 11 行代码，但是代码和本教程中的注释提供了额外的信息来帮助您（1）理解关键选项，以及（2）配置和调整选项/超参数以获得最佳性能。
 
-在本节的剩余代码块中，我将讨论在训练您自己的自定义 dlib 形状预测器时，您可以调整/设置的 7 个最重要的超参数。这些值是:
+在本节的剩余代码块中，我将讨论在训练您自己的自定义 dlib 形状预测器时，您可以调整/设置的 7 个最重要的超参数。这些值是：
 
-1.  `tree_depth`
-2.  `nu`
-3.  `cascade_depth`
-4.  `feature_pool_size`
-5.  `num_test_splits`
-6.  `oversampling_amount`
-7.  `oversampling_translation_jitter`
+1. `tree_depth`
+2. `nu`
+3. `cascade_depth`
+4. `feature_pool_size`
+5. `num_test_splits`
+6. `oversampling_amount`
+7. `oversampling_translation_jitter`
 
-我们将从默认的 dlib 形状预测器选项开始:
+我们将从默认的 dlib 形状预测器选项开始：
 
 ```py
 # grab the default options for dlib's shape predictor
 print("[INFO] setting shape predictor options...")
 options = dlib.shape_predictor_training_options()
-
 ```
 
-在那里，我们将配置`tree_depth`选项:
+在那里，我们将配置`tree_depth`选项：
 
 ```py
 # define the depth of each regression tree -- there will be a total
@@ -622,16 +605,15 @@ options = dlib.shape_predictor_training_options()
 # generate trees that are *deeper*, *more accurate*, but will run
 # *far slower* when making predictions
 options.tree_depth = 4
-
 ```
 
-这里我们定义了`tree_depth`，顾名思义，它控制回归树集合(ERTs)中每个回归树的深度。每棵树上都有`2^tree_depth`片叶子——**你必须小心平衡*深度*和*速度。***
+这里我们定义了`tree_depth`，顾名思义，它控制回归树集合（ERTs）中每个回归树的深度。每棵树上都有`2^tree_depth`片叶子——**你必须小心平衡*深度*和*速度*。**
 
-更小的值`tree_depth`将导致*更浅的树*，其*更快*，但是潜在地*更不准确。*更大的值`tree_depth`将创建*更深的树*，这些树*更慢*，但潜在地*更准确。*
+更小的值`tree_depth`将导致*更浅的树*，其*更快*，但是潜在地*更不准确*。更大的值`tree_depth`将创建*更深的树*，这些树*更慢*，但潜在地*更准确*。
 
-`tree_depth`的典型值在范围 *[2，8]内。*
+`tree_depth`的典型值在范围 *[2，8]* 内。
 
-我们要探索的下一个参数是`nu`，一个正则化参数:
+我们要探索的下一个参数是`nu`，一个正则化参数：
 
 ```py
 # regularization parameter in the range [0, 1] that is used to help
@@ -640,16 +622,15 @@ options.tree_depth = 4
 # to 0 will help our model generalize but will require us to have
 # training data in the order of 1000s of data points
 options.nu = 0.1
-
 ```
 
-`nu`选项是一个浮点值(在范围 *[0，1]* 内)，用作正则化参数来帮助我们的模型泛化。
+`nu`选项是一个浮点值（在范围 *[0，1]* 内），用作正则化参数来帮助我们的模型泛化。
 
-更接近于`1`的值将使我们的模型更接近于训练数据，但是可能会导致过度拟合。更接近于 `0`的值将帮助我们的模型一般化；然而，泛化能力有一个警告—**`nu`越接近 `0`，你就需要越多的*训练数据。***
+更接近于`1`的值将使我们的模型更接近于训练数据，但是可能会导致过度拟合。更接近于 `0`的值将帮助我们的模型一般化；然而，泛化能力有一个警告—**`nu`越接近 `0`，你就需要越多的*训练数据*。**
 
 通常，对于小的`nu`值，你需要 1000 个训练样本。
 
-我们的下一个参数是`cascade_depth`:
+我们的下一个参数是`cascade_depth`：
 
 ```py
 # the number of cascades used to train the shape predictor -- this
@@ -657,14 +638,13 @@ options.nu = 0.1
 # size* of your model; the more cascades you have, the more accurate
 # your model can potentially be, but also the *larger* the output size
 options.cascade_depth = 15
-
 ```
 
 一系列级联用于细化和调整来自专家审评组的初始预测—**`cascade_depth`将对你的模型的*准确性*和*输出文件大小*产生巨大影响。**
 
-您允许的级联越多，您的模型将变得越大(但可能更准确)。你允许的层叠越少，你的模型就越小(但可能不太精确)。
+您允许的级联越多，您的模型将变得越大（但可能更准确）。你允许的层叠越少，你的模型就越小（但可能不太精确）。
 
-卡泽米和沙利文论文中的下图展示了`cascade_depth`对面部标志对齐的影响:
+卡泽米和沙利文论文中的下图展示了`cascade_depth`对面部标志对齐的影响：
 
 [![](img/968841052118ce190626894b3b496e17.png)](https://pyimagesearch.com/wp-content/uploads/2019/12/dlib_shape_pred_cascade_depth.jpg)
 
@@ -674,7 +654,7 @@ options.cascade_depth = 15
 
 通常情况下，您会希望根据所需的目标模型大小和精度，在*【6，18】*范围内探索`cascade_depth`值。
 
-现在让我们继续讨论`feature_pool_size`:
+现在让我们继续讨论`feature_pool_size`：
 
 ```py
 # number of pixels used to generate features for the random trees at
@@ -683,30 +663,28 @@ options.cascade_depth = 15
 # problem, otherwise smaller values for resource constrained/embedded
 # devices
 options.feature_pool_size = 400
-
 ```
 
 `feature_pool_size`控制用于为每个级联中的随机树生成特征的像素数。
 
-你包含的像素越多，你的模型运行的越慢(但是可能会更精确)。你考虑的*像素*越少，你的模型运行越快(但也可能不太准确)。
+你包含的像素越多，你的模型运行的越慢（但是可能会更精确）。你考虑的*像素*越少，你的模型运行越快（但也可能不太准确）。
 
-**我在这里的建议是，如果推理速度是*而不是*所关心的，你应该为`feature_pools_size`使用较大的值。否则，您应该使用较小的值来加快预测速度(通常用于嵌入式/资源受限的设备)。**
+**我在这里的建议是，如果推理速度是*而不是*所关心的，你应该为`feature_pools_size`使用较大的值。否则，您应该使用较小的值来加快预测速度（通常用于嵌入式/资源受限的设备）。**
 
-我们要设置的下一个参数是`num_test_splits`:
+我们要设置的下一个参数是`num_test_splits`：
 
 ```py
 # selects best features at each cascade when training -- the larger
 # this value is, the *longer* it will take to train but (potentially)
 # the more *accurate* your model will be
 options.num_test_splits = 50
-
 ```
 
-`num_test_splits`参数对**你的模型需要多长时间训练** *(* 即训练/挂钟时间，*不是*推断速度)有着巨大的影响。
+`num_test_splits`参数对**你的模型需要多长时间训练** *（* 即训练/挂钟时间，*不是*推断速度）有着巨大的影响。
 
 你考虑的越多，你就越有可能有一个准确的形状预测器——但是，再次重申，要小心这个参数，因为它可能会导致训练时间激增。
 
-接下来让我们来看看`oversampling_amount`:
+接下来让我们来看看`oversampling_amount`：
 
 ```py
 # controls amount of "jitter" (i.e., data augmentation) when training
@@ -714,7 +692,6 @@ options.num_test_splits = 50
 # deformations, thereby performing regularization and increasing the
 # ability of our model to generalize
 options.oversampling_amount = 5
-
 ```
 
 `oversampling_amount`控制应用于我们训练数据的[数据增加](https://pyimagesearch.com/2019/07/08/keras-imagedatagenerator-and-data-augmentation/)的数量。dlib 库导致数据扩充**抖动**，但它本质上和数据扩充的想法是一样的。
@@ -727,43 +704,40 @@ options.oversampling_amount = 5
 
 **小心这个参数！**更大的`oversampling_amount`值*可能看起来是个好主意*，但是它们会*显著*增加你的训练时间。
 
-接下来是`oversampling_translation_jitter`选项:
+接下来是`oversampling_translation_jitter`选项：
 
 ```py
 # amount of translation jitter to apply -- the dlib docs recommend
 # values in the range [0, 0.5]
 options.oversampling_translation_jitter = 0.1
-
 ```
 
 `oversampling_translation_jitter`控制应用于我们的训练数据集的翻译增强量。
 
-平移抖动的典型值在范围 *[0，0.5]内。*
+平移抖动的典型值在范围 *[0，0.5]* 内。
 
-`be_verbose`选项简单地指示 dlib 在我们的形状预测器训练时打印出状态信息:
+`be_verbose`选项简单地指示 dlib 在我们的形状预测器训练时打印出状态信息：
 
 ```py
 # tell the dlib shape predictor to be verbose and print out status
 # messages our model trains
 options.be_verbose = True
-
 ```
 
-最后，我们有了`num_threads`参数:
+最后，我们有了`num_threads`参数：
 
 ```py
 # number of threads/CPU cores to be used when training -- we default
 # this value to the number of available cores on the system, but you
 # can supply an integer value here if you would like
 options.num_threads = multiprocessing.cpu_count()
-
 ```
 
 这个参数 ***极其重要*** 因为它可以 ***显著地*** 加快训练你的模型所需要的时间！
 
-向 dlib 提供的 CPU 线程/内核越多，模型的训练速度就越快。我们将把这个值默认为系统中 CPU 的总数；但是，您可以将该值设置为任意整数(前提是它小于或等于系统中 CPU 的数量)。
+向 dlib 提供的 CPU 线程/内核越多，模型的训练速度就越快。我们将把这个值默认为系统中 CPU 的总数；但是，您可以将该值设置为任意整数（前提是它小于或等于系统中 CPU 的数量）。
 
-既然我们的`options`已经设置好了，最后一步就是简单地调用`train_shape_predictor`:
+既然我们的`options`已经设置好了，最后一步就是简单地调用`train_shape_predictor`：
 
 ```py
 # log our training options to the terminal
@@ -773,10 +747,11 @@ print(options)
 # train the shape predictor
 print("[INFO] training shape predictor...")
 dlib.train_shape_predictor(args["training"], args["model"], options)
-
 ```
 
-dlib 库接受(1)我们的训练 XML 文件的路径，(2)我们的输出形状预测器模型的路径，以及(3)我们的选项集。
+dlib 库接受（1）我们的训练 XML 文件的路径，（2）我们的输出形状预测器模型的路径，以及（3）我们的选项集。
+
+
 
 一旦定型，形状预测器将被序列化到磁盘上，这样我们以后就可以使用它了。
 
@@ -786,9 +761,9 @@ dlib 库接受(1)我们的训练 XML 文件的路径，(2)我们的输出形状�
 
 我们现在准备训练我们的自定义 dlib 形状预测器！
 
-确保您已经(1)下载了 iBUG-300W 数据集，并且(2)使用了本教程的 ***“下载”*** 部分来下载这篇文章的源代码。
+确保您已经(1)下载了 iBUG-300W 数据集，并且(2)使用了本教程的“下载”部分来下载这篇文章的源代码。
 
-完成后，您就可以训练形状预测器了:
+完成后，您就可以训练形状预测器了：
 
 ```py
 $ python train_shape_predictor.py \
@@ -814,26 +789,24 @@ Training with 50 split tests.
 Fitting trees...
 Training complete
 Training complete, saved predictor to file eye_predictor.dat
-
 ```
 
-整个训练过程在我的 3 GHz 英特尔至强 W 处理器上花费了 **9m11s** 。
+整个训练过程在我的 3 GHz 英特尔至强 W 处理器上花费了 **9m11s**。
 
-要验证您的形状预测器是否已序列化到磁盘，请确保已在您的目录结构中创建了`eye_predictor.dat`:
+要验证您的形状预测器是否已序列化到磁盘，请确保已在您的目录结构中创建了`eye_predictor.dat`：
 
 ```py
 $ ls -lh *.dat
 -rw-r--r--@ 1 adrian  staff    18M Dec  4 17:15 eye_predictor.dat
-
 ```
 
-正如你所看到的，输出模型只有**18MB**——与 dlib 的标准/默认面部标志预测器 **99.7MB 相比，文件大小减少了很多！**
+正如你所看到的，输出模型只有 **18MB**——与 dlib 的标准/默认面部标志预测器 **99.7MB** 相比，文件大小减少了很多！
 
 ### 实现我们的形状预测评估脚本
 
 现在我们已经训练了 dlib 形状预测器，我们需要评估它在训练集和测试集上的性能，以验证它没有过度拟合，并且我们的结果将(理想地)推广到训练集之外的我们自己的图像。
 
-打开`evaluate_shape_predictor.py`文件并插入以下代码:
+打开`evaluate_shape_predictor.py`文件并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -853,47 +826,44 @@ args = vars(ap.parse_args())
 print("[INFO] evaluating shape predictor...")
 error = dlib.test_shape_predictor(args["xml"], args["predictor"])
 print("[INFO] error: {}".format(error))
-
 ```
 
 **第 2 行和第 3 行**表示我们需要`argparse`和`dlib`来评估我们的形状预测器。
 
-我们的命令行参数包括:
+我们的命令行参数包括：
 
-*   `--predictor`:我们通过前面两个*“训练”*部分生成的序列化形状预测器模型的路径。
-*   `--xml`:输入训练/测试 XML 文件的路径(即我们的**只看**解析的 XML 文件)。
+*   `--predictor`：我们通过前面两个“训练”部分生成的序列化形状预测器模型的路径。
+*   `--xml`：输入训练/测试 XML 文件的路径(即我们的**只看**解析的 XML 文件)。
 
-当这两个参数都通过命令行提供时，dlib 将处理求值(**行 16** )。Dlib 处理在 ***预测的*** 标志坐标和 ***地面实况*** 标志坐标之间的平均误差(MAE)的计算。
+当这两个参数都通过命令行提供时，dlib 将处理求值(**行 16**)。Dlib 处理在**预测的**标志坐标和**地面实况**标志坐标之间的平均误差(MAE)的计算。
 
-***越小*越美，*越好*越预言。**
+**越小越美，越好越预言。**
 
 ### 形状预测精度结果
 
-如果你还没有，使用本教程的 ***“下载”*** 部分下载源代码和预训练的形状预测器。
+如果你还没有，使用本教程的“下载”部分下载源代码和预训练的形状预测器。
 
-从那里，执行下面的命令来评估我们在**训练集上的眼睛界标预测器:**
+从那里，执行下面的命令来评估我们在**训练集**上的眼睛界标预测器：
 
 ```py
 $ python evaluate_shape_predictor.py --predictor eye_predictor.dat \
 	--xml ibug_300W_large_face_landmark_dataset/labels_ibug_300W_train_eyes.xml
 [INFO] evaluating shape predictor...
 [INFO] error: 3.631152776257545
-
 ```
 
-这里我们得到了大约 3.63 的 **MAE。**
+这里我们得到了大约 3.63 的 **MAE**。
 
-现在让我们在我们的**测试集上运行相同的命令:**
+现在让我们在我们的**测试集**上运行相同的命令：
 
 ```py
 $ python evaluate_shape_predictor.py --predictor eye_predictor.dat \
 	--xml ibug_300W_large_face_landmark_dataset/labels_ibug_300W_test_eyes.xml
 [INFO] evaluating shape predictor...
 [INFO] error: 7.568211111799696
-
 ```
 
-正如你所看到的, **MAE 在我们的测试集上比在我们的训练集上大两倍。**
+正如你所看到的，**MAE 在我们的测试集上比在我们的训练集上大两倍**。
 
 如果你以前有过使用机器学习或深度学习算法的经验，你会知道在大多数情况下，你的训练损失会低于测试损失。这并不意味着您的模型表现很差，相反，这只是意味着您的模型在模拟训练数据和测试数据方面做得更好。
 
@@ -905,7 +875,7 @@ $ python evaluate_shape_predictor.py --predictor eye_predictor.dat \
 
 现在我们已经训练好了形状预测器，我们需要通过将它应用到我们自己的示例图像/视频中来直观地验证结果看起来不错。
 
-在本节中，我们将:
+在本节中，我们将：
 
 1.  从磁盘加载我们训练过的 dlib 形状预测器。
 2.  访问我们的视频流。
@@ -914,7 +884,7 @@ $ python evaluate_shape_predictor.py --predictor eye_predictor.dat \
 
 让我们开始吧。
 
-打开`predict_eyes.py`并插入以下代码:
+打开`predict_eyes.py`并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -931,14 +901,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("-p", "--shape-predictor", required=True,
 	help="path to facial landmark predictor")
 args = vars(ap.parse_args())
-
 ```
 
-**2-8 线**导入必要的包。特别是，我们将在这个脚本中使用`imutils`和 OpenCV ( `cv2`)。我们的`VideoStream`类将允许我们访问我们的网络摄像头。`face_utils`模块包含一个助手函数，用于将 dlib 的地标预测转换为 NumPy 数组。
+**2-8 线**导入必要的包。特别是，我们将在这个脚本中使用`imutils`和 OpenCV (`cv2`)。我们的`VideoStream`类将允许我们访问我们的网络摄像头。`face_utils`模块包含一个助手函数，用于将 dlib 的地标预测转换为 NumPy 数组。
 
 这个脚本唯一需要的命令行参数是我们训练过的面部标志预测器的路径，`--shape-predictor`。
 
-让我们执行三个初始化:
+让我们执行三个初始化：
 
 ```py
 # initialize dlib's face detector (HOG-based) and then load our
@@ -951,16 +920,15 @@ predictor = dlib.shape_predictor(args["shape_predictor"])
 print("[INFO] camera sensor warming up...")
 vs = VideoStream(src=0).start()
 time.sleep(2.0)
-
 ```
 
-我们的初始化包括:
+我们的初始化包括：
 
-*   加载人脸`detector` ( **第 19 行**)。检测器允许我们在定位面部标志之前在图像/视频中找到面部。我们将使用 dlib 的 HOG +线性 SVM 人脸检测器。或者，你可以使用 Haar cascades(非常适合资源受限的嵌入式设备)或更准确的[深度学习人脸检测器](https://pyimagesearch.com/2018/02/26/face-detection-with-opencv-and-deep-learning/)。
-*   加载面部标志`predictor` ( **第 20 行**)。
+*   加载人脸`detector` (**第 19 行**)。检测器允许我们在定位面部标志之前在图像/视频中找到面部。我们将使用 dlib 的 HOG +线性 SVM 人脸检测器。或者，你可以使用 Haar cascades(非常适合资源受限的嵌入式设备)或更准确的[深度学习人脸检测器](https://pyimagesearch.com/2018/02/26/face-detection-with-opencv-and-deep-learning/)。
+*   加载面部标志`predictor` (**第 20 行**)。
 *   初始化我们的网络视频流(**第 24 行**)。
 
-现在我们准备好循环我们相机中的帧:
+现在我们准备好循环我们相机中的帧：
 
 ```py
 # loop over the frames from the video stream
@@ -973,14 +941,13 @@ while True:
 
 	# detect faces in the grayscale frame
 	rects = detector(gray, 0)
-
 ```
 
 **第 31-33 行**抓取一帧，调整大小，转换成灰度。
 
 **第 36 行**使用 dlib 的 HOG +线性 SVM 算法进行人脸检测。
 
-让我们通过**预测和绘制面部标志:**来处理帧中检测到的面部
+让我们通过**预测和绘制面部标志**来处理帧中检测到的面部：
 
 ```py
 	# loop over the face detections
@@ -1000,16 +967,15 @@ while True:
 		# predictor model draw them on the image
 		for (sX, sY) in shape:
 			cv2.circle(frame, (sX, sY), 1, (0, 0, 255), -1)
-
 ```
 
-**第 39 行**开始在检测到的人脸上循环。在循环内部，我们:
+**第 39 行**开始在检测到的人脸上循环。在循环内部，我们：
 
 *   取 dlib 的`rectangle`对象，转换成 OpenCV 的标准`(x, y, w, h)`包围盒排序(**第 42 行**)。
-*   画出包围面部的边界框(**线 43** )。
+*   画出包围面部的边界框(**线 43**)。
 *   使用我们定制的 dlib 形状`predictor`通过**线 48** 预测我们的地标(即眼睛)的位置。
 *   将返回的坐标转换成一个 NumPy 数组(**第 49 行**)。
-*   循环预测的地标坐标，并在输出帧上将它们分别绘制为小点(**行 53 和 54** )。
+*   循环预测的地标坐标，并在输出帧上将它们分别绘制为小点(**行 53 和 54**)。
 
 如果你需要复习画矩形和实心圆，请参考我的 OpenCV 教程。
 
@@ -1027,7 +993,6 @@ while True:
 # do a bit of cleanup
 cv2.destroyAllWindows()
 vs.stop()
-
 ```
 
 **第 57 行**向屏幕显示画面。
@@ -1038,29 +1003,28 @@ vs.stop()
 
 您准备好观看我们的定制形状预测器了吗？
 
-如果是这样，请确保使用本教程的 ***“下载”*** 部分下载源代码和预训练的 dlib shape predictor。
+如果是这样，请确保使用本教程的“下载”部分下载源代码和预训练的 dlib shape predictor。
 
-从那里，您可以执行以下命令:
+从那里，您可以执行以下命令：
 
 ```py
 $ python predict_eyes.py --shape-predictor eye_predictor.dat
 [INFO] loading facial landmark predictor...
 [INFO] camera sensor warming up...
-
 ```
 
-如你所见，我们的形状预测器是:
+如你所见，我们的形状预测器是：
 
 *   **在输入视频流中正确定位**我的眼睛
 *   **实时运行**
 
-再一次，我想把你的注意力引回到本教程的*“平衡形状预测器模型速度和准确性”*部分— **我们的模型并没有预测面部可能的 68 个地标位置的全部*！***
+再一次，我想把你的注意力引回到本教程的“平衡形状预测器模型速度和准确性”部分— **我们的模型并没有预测面部可能的 68 个地标位置的全部**！
 
-相反，我们训练了一个**定制的 dlib 形状预测器，*只对*的眼睛区域进行定位。**(即，我们的模型没有在 iBUG-300W 数据集中的其他面部结构上进行训练，包括眉毛、鼻子、嘴和下颌线)。
+相反，我们训练了一个**定制的 dlib 形状预测器，只对眼睛区域进行定位**。(即，我们的模型没有在 iBUG-300W 数据集中的其他面部结构上进行训练，包括眉毛、鼻子、嘴和下颌线)。
 
 我们定制的眼睛预测器可以用于我们*不需要*额外的面部结构，而*只需要*眼睛的情况，例如[建立一个睡意检测器](https://pyimagesearch.com/2017/10/23/raspberry-pi-facial-landmarks-drowsiness-detection-with-opencv-and-dlib/)，为眼线/睫毛膏建立一个虚拟改造应用程序，或者创建计算机辅助软件来帮助残疾用户使用他们的计算机。
 
-在下周的教程中，我将向你展示如何调整 dlib 的形状预测器的超参数，以获得最佳的 **性能。**
+在下周的教程中，我将向你展示如何调整 dlib 的形状预测器的超参数，以获得最佳的**性能**。
 
 ### 如何为形状预测器训练创建自己的数据集？
 
@@ -1070,14 +1034,16 @@ $ python predict_eyes.py --shape-predictor eye_predictor.dat
 
 在本教程中，您学习了如何训练您自己的自定义 dlib 形状/地标预测器。
 
-为了训练我们的形状预测器，我们利用了 [iBUG-300W 数据集](https://ibug.doc.ic.ac.uk/resources/300-W/)，只是不是训练我们的模型来识别*所有面部结构*(即，眼睛、眉毛、鼻子、嘴和下颌线)**，而是训练模型来定位*仅仅是眼睛。***
 
-最终结果是一个模型:
 
-*   **准确:**我们的形状预测器可以准确预测/定位人脸上眼睛的位置。
-*   **小:**我们的眼睛标志预测器比预训练的 dlib 面部标志预测器小(分别为 18MB 和 99.7MB)。
-*   **快速:**我们的模型比 dlib 的预训练面部标志预测器更快，因为它预测的位置更少(模型的超参数也被选择来提高速度)。
+为了训练我们的形状预测器，我们利用了 [iBUG-300W 数据集](https://ibug.doc.ic.ac.uk/resources/300-W/)，只是不是训练我们的模型来识别*所有面部结构*（即，眼睛、眉毛、鼻子、嘴和下颌线），而是训练模型来定位*仅仅是眼睛*。
 
-在下周的教程中，我将教你如何系统地调整 dlib 的形状预测器训练程序的超参数，以平衡预测速度，模型大小和定位精度。
+最终结果是一个模型：
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！*****
+* **准确**：我们的形状预测器可以准确预测/定位人脸上眼睛的位置。
+* **小**：我们的眼睛标志预测器比预训练的 `dlib` 面部标志预测器小（分别为 `18MB` 和 `99.7MB`）。
+* **快速**：我们的模型比 `dlib` 的预训练面部标志预测器更快，因为它预测的位置更少（模型的超参数也被选择来提高速度）。
+
+在下周的教程中，我将教你如何系统地调整 `dlib` 的形状预测器训练程序的超参数，以平衡预测速度、模型大小和定位精度。
+
+**要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！**

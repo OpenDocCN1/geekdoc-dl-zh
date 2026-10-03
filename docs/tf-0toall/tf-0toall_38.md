@@ -1,4 +1,3 @@
-# 实验室 11.0 卷积神经网络基础
 
 # 实验室 11.0 卷积神经网络基础
 
@@ -28,7 +27,7 @@ plt.imshow(image.reshape(3,3), cmap='Greys')
 
 ## 1 过滤器 (2,2,1,1) 带填充: 有效
 
-weight.shape = 1 过滤器 (2 , 2 , 1, 1) ![](img/39cf651e.png)
+`weight.shape` = 1 过滤器 (2 , 2 , 1, 1) ![](img/39cf651e.png)
 
 ```
 # print("imag:\n", image)

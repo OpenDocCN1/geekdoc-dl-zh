@@ -1,3 +1,4 @@
+
 # 一种鲁棒优化的 BERT 预训练方法
 
 > 原文：<https://pub.towardsai.net/a-robustly-optimized-bert-pretraining-approach-f6b6e537e6a6?source=collection_archive---------0----------------------->
@@ -12,7 +13,7 @@
 
 由 [Sara Bakhshi](https://unsplash.com/@sarabakhshi?utm_source=medium&utm_medium=referral) 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-刘等人研究了 BERT 的许多关键超参数和训练数据大小的影响。他们发现 BERT 明显训练不足，可以匹配或超过在它之后发布的每个模型的性能。`RoBERTa`(**Ro**busly optimized**BERT**aapproach)推出，性能达到或超过原 BERT。
+刘等人研究了 BERT 的许多关键超参数和训练数据大小的影响。他们发现 BERT 明显训练不足，可以匹配或超过在它之后发布的每个模型的性能。`RoBERTa`（**Ro**busly optimized **BERT** aapproach）推出，性能达到或超过原 BERT。
 
 # BERT 培训目标
 
@@ -20,17 +21,17 @@
 
 # 模型设置
 
-由于 RoBERTa 是基于 BERT 开发的，所以它们共享许多配置。RoBERTa 和 BERT 在以下项目上有所不同:
+由于 RoBERTa 是基于 BERT 开发的，所以它们共享许多配置。RoBERTa 和 BERT 在以下项目上有所不同：
 
-*   保留标记:BERT 使用`[CLS]`和`[SEP]`分别作为起始标记和分隔符标记，而 RoBERTa 使用`<s>`和`</s>`转换句子。
-*   子词的大小:BERT 有大约 30k 的子词，而 RoBERTa 有大约 50k 的子词。
+*   保留标记：BERT 使用`[CLS]`和`[SEP]`分别作为起始标记和分隔符标记，而 RoBERTa 使用`<s>`和`</s>`转换句子。
+*   子词的大小：BERT 有大约 30k 的子词，而 RoBERTa 有大约 50k 的子词。
 
 # 修正
 
-通过应用以下调整，RoBERTa 的表现优于 BERT:
+通过应用以下调整，RoBERTa 的表现优于 BERT：
 
-1.  更大的训练数据(16G 对 161G)
-2.  使用动态屏蔽模式(BERT 使用静态屏蔽模式)
+1.  更大的训练数据（16G 对 161G）
+2.  使用动态屏蔽模式（BERT 使用静态屏蔽模式）
 3.  替换下一句预测训练目标
 4.  较长序列的训练
 
@@ -48,12 +49,12 @@ BERT 为 MLM 物镜屏蔽了一次训练数据，而 RoBERTa 复制了 10 次训
 
 ## 不同的培养目标
 
-李提出了以下评价`NSP`目标无用性的方法。没有`NSP`培训适用于完整句子和文档句子方法
+李提出了以下评价`NSP`目标无用性的方法。没有`NSP`培训适用于完整句子和文档句子方法：
 
-*   带 NSP 的段对:一对段，每个段可以包含多个自然句。这与最初的 BERT 培训目标相同。令牌数量少于 512。
-*   带有 NSP 的句子对:一对自然句子，或者从一个文档的连续部分取样，或者从单独的文档取样。它与最初的 BERT 方法略有不同。令牌数量明显少于 512。
-*   没有 NSP 的完整句子:输入内容是从一个或多个文档中抽取的句子。当训练数据到达文档末尾时，将对其他文档中的句子进行采样。令牌的数量最多为 512。
-*   没有 NSP 的文档句子:与完整句子相同，但数据不跨越文档。
+*   带 NSP 的段对：一对段，每个段可以包含多个自然句。这与最初的 BERT 培训目标相同。令牌数量少于 512。
+*   带有 NSP 的句子对：一对自然句子，或者从一个文档的连续部分取样，或者从单独的文档取样。它与最初的 BERT 方法略有不同。令牌数量明显少于 512。
+*   没有 NSP 的完整句子：输入内容是从一个或多个文档中抽取的句子。当训练数据到达文档末尾时，将对其他文档中的句子进行采样。令牌的数量最多为 512。
+*   没有 NSP 的文档句子：与完整句子相同，但数据不跨越文档。
 
 从下面的实验中，我们注意到，不用`NSP`训练的方法也能取得更好的结果。
 
@@ -85,5 +86,5 @@ BERT-BASE (Devlin 等人，2018 年)通过 1M 步训练，批量大小为 256 �
 
 # 参考
 
-*   J.Devlin，M. W. Chang，K. Lee 和 K. Toutanova。[伯特:语言理解深度双向转换器的预训练](https://arxiv.org/pdf/1810.04805.pdf)。2018
-*   Y.刘、m .奥特、n .戈亚尔、j .杜、m .乔希、d .陈、o .利维、m .刘易斯、L. Zettlemoyer 和 V. Stoyanov。 [RoBERTa:一种稳健优化的 BERT 预训练方法](https://arxiv.org/pdf/1907.11692.pdf)。2019.
+*   J.Devlin，M. W. Chang，K. Lee 和 K. Toutanova。[伯特：语言理解深度双向转换器的预训练](https://arxiv.org/pdf/1810.04805.pdf)。2018
+*   Y.刘、m .奥特、n .戈亚尔、j .杜、m .乔希、d .陈、o .利维、m .刘易斯、L. Zettlemoyer 和 V. Stoyanov。 [RoBERTa：一种稳健优化的 BERT 预训练方法](https://arxiv.org/pdf/1907.11692.pdf)。2019.

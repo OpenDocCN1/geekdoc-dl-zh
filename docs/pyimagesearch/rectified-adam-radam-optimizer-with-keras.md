@@ -1,3 +1,5 @@
+
+
 # 修正了带有 Keras 的 Adam (RAdam)优化器
 
 > 原文：<https://pyimagesearch.com/2019/09/30/rectified-adam-radam-optimizer-with-keras/>
@@ -6,17 +8,17 @@
 
 在本教程中，您将学习如何使用 Keras 和修正的 Adam 优化器作为标准 Adam 优化器的替代产品，*潜在地*产生更高精度的模型(并且在更少的时期内)。
 
-今天我们将开始一个关于**修正亚当优化器的**两部分系列**:**
+今天我们将开始一个关于**修正亚当优化器的**两部分系列**：
 
-1.  *修正了带有 Keras 的 Adam (RAdam)优化器*(今天的帖子)
-2.  *整流亚当真的比亚当更好吗？*(下周教程)
+1. *修正了带有 Keras 的 Adam (RAdam)优化器*（今天的帖子）
+2. *整流亚当真的比亚当更好吗？*（下周教程）
 
 整流亚当是一个全新的深度学习模型优化器，由伊利诺伊大学、佐治亚理工学院和微软研究院的成员合作推出。
 
-调整后的 Adam 优化器有两个目标:
+调整后的 Adam 优化器有两个目标：
 
-1.  获得一个 ***更精确/更可推广的*** 深度神经网络
-2.  在*完成训练**更少的时期***
+1. 获得一个 ***更精确/更可推广的*** 深度神经网络
+2. 在*完成训练**更少的时期***
 
 听起来好得难以置信？
 
@@ -48,18 +50,18 @@
 
 那么，为什么刘等人的贡献如此重要呢？为什么深度学习社区对此如此兴奋？
 
-这里有一个关于你为什么应该关心它的简要概述:
+这里有一个关于你为什么应该关心它的简要概述：
 
-*   学习率热身试探法对稳定训练很有效。
-*   这些试探法也能很好地提高泛化能力。
-*   刘等人决定**研究学习率热身背后的理论**…
-*   …但是他们发现了自适应学习率的一个问题——在前几批**中，模型没有很好地概括**并且**具有非常高的方差**。
-*   作者详细研究了该问题，并得出结论，该问题可以通过以下方式解决/缓解:
-    *   1.以较低的初始学习率进行热身。
-    *   2.或者，简单地**关闭最初几组输入批次的动量项**。
-*   随着训练的继续，方差将稳定下来，从那里开始，**学习率可以增加**并且**动量项可以添加回**。
+* 学习率热身试探法对稳定训练很有效。
+* 这些试探法也能很好地提高泛化能力。
+* 刘等人决定**研究学习率热身背后的理论**…
+* …但是他们发现了自适应学习率的一个问题——在前几批**中，模型没有很好地概括**并且**具有非常高的方差**。
+* 作者详细研究了该问题，并得出结论，该问题可以通过以下方式解决/缓解：
+  * 1.以较低的初始学习率进行热身。
+  * 2.或者，简单地**关闭最初几组输入批次的动量项**。
+* 随着训练的继续，方差将稳定下来，从那里开始，**学习率可以增加**并且**动量项可以添加回**。
 
-作者将这种优化器称为**修正的 Adam (RAdam)** ，Adam 优化器的一种变体，因为它“修正”(即纠正)了其他自适应学习率优化器中明显存在的差异/泛化问题。
+作者将这种优化器称为**修正的 Adam (RAdam)**，Adam 优化器的一种变体，因为它“修正”(即纠正)了其他自适应学习率优化器中明显存在的差异/泛化问题。
 
 但是问题依然存在——修正亚当真的比标准亚当更好吗？
 
@@ -69,20 +71,19 @@
 
 ### 项目结构
 
-让我们检查一下我们的项目布局:
+让我们检查一下我们的项目布局：
 
 ```py
 $ tree --dirsfirst
 .
 ├── pyimagesearch
-│   ├── __init__.py
-│   └── resnet.py
+│   ├── __init__.py
+│   └── resnet.py
 ├── cifar10_adam.png
 ├── cifar10_rectified_adam.png
 └── train.py
 
 1 directory, 5 files
-
 ```
 
 我们的 ResNet CNN 包含在`pyimagesearch`模块中。`resnet.py`文件包含使用 Python 进行计算机视觉深度学习的 [*中包含的精确 ResNet 模型类。*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)
@@ -91,17 +92,17 @@ $ tree --dirsfirst
 
 ### 为 keras 安装整流器 adam
 
-本教程要求在您的环境中安装以下软件:
+本教程要求在您的环境中安装以下软件：
 
-*   TensorFlow
-*   Keras
-*   keras 整流器 adam
-*   scikit-learn
-*   matplotlib
+* TensorFlow
+* Keras
+* keras 整流器 adam
+* scikit-learn
+* matplotlib
 
 幸运的是，所有的软件都是 pip 安装的。如果你曾经关注过我的[安装教程](https://pyimagesearch.com/opencv-tutorials-resources-guides/)，那么你会知道我是管理 Python 虚拟环境的 [virtualenv](https://virtualenv.pypa.io/en/stable/) 和 [virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/stable/) 的粉丝。下面的第一个命令`workon`假设您已经安装了这些软件包，但是它是可选的。
 
-让我们现在安装软件:
+让我们现在安装软件：
 
 ```py
 $ workon <env_name> # replace "<env_name>" with your environment
@@ -109,25 +110,22 @@ $ pip install tensorflow # or tensorflow-gpu
 $ pip install keras
 $ pip install scikit-learn
 $ pip install matplotlib
-
 ```
 
 刘等人的 RAdam 的最初实现是在 PyTorch 然而，的赵 HG 创造了一个 Keras 实现。
 
-您可以通过以下命令**安装修正 Adam** 的 Keras 实现:
+您可以通过以下命令**安装修正 Adam** 的 Keras 实现：
 
 ```py
 $ pip install keras-rectified-adam
-
 ```
 
-要验证 Keras + RAdam 包是否已成功安装，请打开 Python shell 并尝试导入`keras_radam`:
+要验证 Keras + RAdam 包是否已成功安装，请打开 Python shell 并尝试导入`keras_radam`：
 
 ```py
 $ python
 >>> import keras_radam
 >>>
-
 ```
 
 如果导入过程中没有错误，您可以假设已修正的 Adam 已成功安装在您的深度学习设备上！
@@ -136,14 +134,14 @@ $ python
 
 现在，让我们学习如何将修正的 Adam 与 Keras 一起使用。
 
-如果你对 Keras 和/或深度学习不熟悉，请参考我的 [Keras 教程](https://pyimagesearch.com/2018/09/10/keras-tutorial-how-to-get-started-with-keras-deep-learning-and-python/)。关于深度学习优化器的完整回顾，请参考以下章节的 [***用 Python 进行计算机视觉的深度学习***](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) :
+如果你对 Keras 和/或深度学习不熟悉，请参考我的 [Keras 教程](https://pyimagesearch.com/2018/09/10/keras-tutorial-how-to-get-started-with-keras-deep-learning-and-python/)。关于深度学习优化器的完整回顾，请参考以下章节的 [***用 Python 进行计算机视觉的深度学习***](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) ：
 
-*   *启动包*–第九章:*“优化方法和正则化技术”*
-*   *从业者捆绑包*–第七章:*“高级优化方法”*
+* *启动包*–第九章:*“优化方法和正则化技术”*
+* *从业者捆绑包*–第七章:*“高级优化方法”*
 
 否则，如果你准备好了，让我们开始吧。
 
-打开一个新文件，将其命名为`train.py`，并插入以下代码:
+打开一个新文件，将其命名为`train.py`，并插入以下代码：
 
 ```py
 # set the matplotlib backend so figures can be saved in the background
@@ -165,22 +163,21 @@ import argparse
 # construct the argument parser and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-p", "--plot", type=str, required=True,
-	help="path to output training plot")
+    help="path to output training plot")
 ap.add_argument("-o", "--optimizer", type=str, default="adam",
-	choices=["adam", "radam"],
-	help="type of optmizer")
+    choices=["adam", "radam"],
+    help="type of optmizer")
 args = vars(ap.parse_args())
-
 ```
 
 **第 2-15 行**导入我们的包和模块。最值得注意的是，**第 10 行和第 11 行**导入了`Adam`和`RAdam`优化器。我们将使用 matplotlib 的 `"Agg"`后端，这样我们可以将我们的训练图保存到磁盘上( **Line 3** )。
 
-**第 18-24 行**然后解析两个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/):
+**第 18-24 行**然后解析两个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)：
 
-*   `--plot`:输出训练图的路径。
-*   `--optimizer`:我们将用于训练的优化器的类型(或者是`adam`或者是`radam`)。
+* `--plot`：输出训练图的路径。
+* `--optimizer`：我们将用于训练的优化器的类型(或者是`adam`或者是`radam`)。
 
-从这里开始，让我们继续执行一些初始化:
+从这里开始，让我们继续执行一些初始化：
 
 ```py
 # initialize the number of epochs to train for and batch size
@@ -201,13 +198,12 @@ testY = lb.transform(testY)
 
 # construct the image generator for data augmentation
 aug = ImageDataGenerator(width_shift_range=0.1,
-	height_shift_range=0.1, horizontal_flip=True,
-	fill_mode="nearest")
+    height_shift_range=0.1, horizontal_flip=True,
+    fill_mode="nearest")
 
 # initialize the label names for the CIFAR-10 dataset
 labelNames = ["airplane", "automobile", "bird", "cat", "deer",
-	"dog", "frog", "horse", "ship", "truck"]
-
+    "dog", "frog", "horse", "ship", "truck"]
 ```
 
 **第 27 行和第 28 行**初始化要训练的时期数以及我们的批量大小。请随意调整这些超参数，只是要记住它们会影响结果。
@@ -220,52 +216,53 @@ labelNames = ["airplane", "automobile", "bird", "cat", "deer",
 
 我们的 CIFAR-10 级`labelNames`列在**线 48 和 49** 上。
 
-现在我们进入本教程的核心部分— **初始化*亚当*或*雷达姆*优化器:**
+现在我们进入本教程的核心部分— **初始化*亚当*或*雷达姆*优化器**：
 
 ```py
 # check if we are using Adam
 if args["optimizer"] == "adam":
-	# initialize the Adam optimizer
-	print("[INFO] using Adam optimizer")
-	opt = Adam(lr=1e-3)
+    # initialize the Adam optimizer
+    print("[INFO] using Adam optimizer")
+    opt = Adam(lr=1e-3)
 
 # otherwise, we are using Rectified Adam
 else:
-	# initialize the Rectified Adam optimizer
-	print("[INFO] using Rectified Adam optimizer")
-	opt = RAdam(total_steps=5000, warmup_proportion=0.1, min_lr=1e-5)
-
+    # initialize the Rectified Adam optimizer
+    print("[INFO] using Rectified Adam optimizer")
+    opt = RAdam(total_steps=5000, warmup_proportion=0.1, min_lr=1e-5)
 ```
 
-根据`--optimizer`命令行参数，我们将初始化:
+根据`--optimizer`命令行参数，我们将初始化：
 
-*   `Adam`学习率为`1e-3` ( **第 52-55 行**)
-*   或者`RAdam`以最小学习率`1e-5`热身(**第 58-61 行**)。务必参照[原来的预热实施注意事项](https://github.com/LiyuanLucasLiu/RAdam#why-does-warmup-have-a-bigger-impact-on-some-models-than-others)其中[赵 HG](https://github.com/CyberZHG/keras-radam) 也实施了
+* `Adam`学习率为`1e-3` ( **第 52-55 行**)
+* 或者`RAdam`以最小学习率`1e-5`热身(**第 58-61 行**)。务必参照[原来的预热实施注意事项](https://github.com/LiyuanLucasLiu/RAdam#why-does-warmup-have-a-bigger-impact-on-some-models-than-others)其中[赵 HG](https://github.com/CyberZHG/keras-radam) 也实施了
 
-优化器准备就绪，现在我们将编译和训练我们的模型:
+优化器准备就绪，现在我们将编译和训练我们的模型：
 
 ```py
 # initialize our optimizer and model, then compile it
 model = ResNet.build(32, 32, 3, 10, (9, 9, 9),
-	(64, 64, 128, 256), reg=0.0005)
+    (64, 64, 128, 256), reg=0.0005)
 model.compile(loss="categorical_crossentropy", optimizer=opt,
-	metrics=["accuracy"])
+    metrics=["accuracy"])
 
 # train the network
 H = model.fit_generator(
-	aug.flow(trainX, trainY, batch_size=BS),
-	validation_data=(testX, testY),
-	steps_per_epoch=trainX.shape[0] // BS,
-	epochs=EPOCHS,
-	verbose=1)
-
+    aug.flow(trainX, trainY, batch_size=BS),
+    validation_data=(testX, testY),
+    steps_per_epoch=trainX.shape[0] // BS,
+    epochs=EPOCHS,
+    verbose=1)
 ```
 
 我们通过第 64-67 行用我们指定的优化器(Adam 或 r Adam)编译`ResNet`。
 
 **第 70-75 行**启动培训流程。如果你是使用这个函数来训练 Keras 深度神经网络的新手，请务必参考我关于 Keras 的 fit_generator 方法的[教程。](https://pyimagesearch.com/2018/12/24/how-to-use-keras-fit-and-fit_generator-a-hands-on-tutorial/)
 
-最后，我们打印分类报告，并绘制训练期内的损失/准确度曲线:
+最后，我们打印分类报告，并绘制训练期内的损失/准确度曲线：
+
+
+
 
 ```py
 # evaluate the network
@@ -291,12 +288,11 @@ plt.xlabel("Epoch #")
 plt.ylabel("Loss/Accuracy")
 plt.legend()
 plt.savefig(args["plot"])
-
 ```
 
 ### 标准 Adam 优化器结果
 
-要使用 Adam optimizer 在 CIFAR-10 数据集上训练 ResNet，请确保使用本博客文章的 ***【下载】*** 部分下载本指南的源代码指南。
+要使用 Adam optimizer 在 CIFAR-10 数据集上训练 ResNet，请确保使用本博客文章的 **【下载】** 部分下载本指南的源代码指南。
 
 从那里，打开一个终端并执行以下命令:
 
@@ -343,7 +339,6 @@ Epoch 75/75
    micro avg       0.90      0.90      0.90     10000
    macro avg       0.90      0.90      0.90     10000
 weighted avg       0.90      0.90      0.90     10000
-
 ```
 
 [![](img/421e12e5b3d319a88ab2b2be430ef7c9.png)](https://pyimagesearch.com/wp-content/uploads/2019/09/cifar10_adam.png)
@@ -400,7 +395,6 @@ Epoch 75/75
    micro avg       0.85      0.85      0.85     10000
    macro avg       0.85      0.85      0.85     10000
 weighted avg       0.85      0.85      0.85     10000
-
 ```
 
 [![](img/3a284f972f1b15afbd3a3517df82d38d.png)](https://pyimagesearch.com/wp-content/uploads/2019/09/cifar10_rectified_adam.png)
@@ -433,7 +427,7 @@ weighted avg       0.85      0.85      0.85     10000
 
 要查看 Adam 和 Rectified Adam 之间的全面比较，并确定哪个优化器更好*，**，您需要收听下周的博客帖子！***
 
- *## 摘要
+### 摘要
 
 在本教程中，您学习了如何使用修正的 Adam 优化器，作为使用 Keras 深度学习库的标准 Adam 优化器的替代产品。
 
@@ -447,4 +441,4 @@ weighted avg       0.85      0.85      0.85     10000
 
 要回答这些问题，你需要在下周收听，届时我将提供一整套比较亚当和修正亚当的基准实验。你不会想错过下周的帖子，这将是一篇好文章！
 
-**要下载这篇文章的源代码(并在下周教程上线时得到通知)，*请务必在下面的表格中输入您的电子邮件地址！****
+**要下载这篇文章的源代码(并在下周教程上线时得到通知)，*请务必在下面的表格中输入您的电子邮件地址！***

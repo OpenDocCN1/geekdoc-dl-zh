@@ -1,3 +1,4 @@
+
 # 仅用 5 分钟解释 5 个回归指标
 
 > 原文：<https://pub.towardsai.net/regression-metrics-6690815bb51f?source=collection_archive---------0----------------------->
@@ -32,7 +33,7 @@
 
 pub.towardsai.net](/step-by-step-approach-to-building-a-recommendation-system-a65be5a54045) 
 
-# 平均绝对误差(MAE):
+# 平均绝对误差(MAE)
 
 ![](img/ed4fc4de593d1f81d87b8c758f5bd556.png)
 
@@ -43,13 +44,14 @@ pub.towardsai.net](/step-by-step-approach-to-building-a-recommendation-system-a6
 **MAE 的优势:**
 
 *   简单易懂。结果将与输出具有相同的单位。例如:如果输出列的单位是 LPA，那么如果平均误差是 1.2，那么我们可以解释为结果是+1.2 磅/平方英寸或-1.2 磅/平方英寸
+
 *   MAE 对于异常值是相对健壮的(当与一些其他回归度量相比时，MAE 受异常值的影响较小)。
 
 **MAE 的缺点:**
 
 *   MAE 使用模函数，但模函数在所有点上不可微，所以在很多情况下不能作为损失函数。
 
-# 均方差(MSE):
+# 均方差(MSE)
 
 ![](img/e1d0d4a4df5258473150e073a82880e0.png)
 
@@ -64,6 +66,7 @@ pub.towardsai.net](/step-by-step-approach-to-building-a-recommendation-system-a6
 **MSE 的劣势:**
 
 *   由于 MSE 使用平方函数，结果的单位将是输出的平方。所以，很难解释这个结果。MSE 将拥有单位 LPA 广场。
+
 *   由于它使用平方函数，如果数据中有异常值，差异将被平方，因此，MSE 对异常值并不稳健。
 
 [](https://medium.com/@gowthamsr37/pattern-programming-in-python-23d5af04211e) [## 用 Python 编写复杂模式的简单方法，仅需 4 分钟。
@@ -72,7 +75,7 @@ pub.towardsai.net](/step-by-step-approach-to-building-a-recommendation-system-a6
 
 medium.com](https://medium.com/@gowthamsr37/pattern-programming-in-python-23d5af04211e) 
 
-# 均方根误差(RMSE):
+# 均方根误差(RMSE)
 
 ![](img/95ce7e16b57b4666a900ff007720c911.png)
 
@@ -86,7 +89,7 @@ medium.com](https://medium.com/@gowthamsr37/pattern-programming-in-python-23d5af
 
 上述指标取决于我们正在解决的问题的背景，这意味着如果 MAE 在工资和厘米方面为 1.2，就会有很大的差异。我们不能在不了解实际问题的情况下，仅仅通过观察平均寿命、均方误差和 RMSE 值来判断模型的好坏。
 
-# **R2 评分:**
+# R2 评分
 
 ![](img/f64287c7a022f77d761ab03174d6e55d.png)
 
@@ -109,7 +112,9 @@ R2 分数给出了一个在 0 到 1 之间的值，它可以被解释为任何�
 **关于 R2 分数的一些要点:**
 
 *   如果 **R2 得分为 0** ，这意味着我们的模型和均值线一样好，所以需要改进我们的模型。
-*   如果 **R2 分数是 1** ，那么等式的右边部分变成 0，这只有当我们的模型适合每个数据点并且不产生任何误差时才会发生，而这在实践中是很难实现的。
+
+*   如果 **R2 分数是 1** ，那么等式的右边部分变成 0，这只有当我们模型适合每个数据点并且不产生任何误差时才会发生，而这在实践中是很难实现的。
+
 *   如果 **R2 得分为负**，这意味着等式的右边大于 1，这在 SSR > SSM 时可能发生。意味着我们的模型比平均线更差。
 
 **R2 也可以解释为下面给出的**。
@@ -122,7 +127,7 @@ R2 分数给出了一个在 0 到 1 之间的值，它可以被解释为任何�
 
 *   随着输入特征数量的增加，R2 得分往往会相应增加，或者保持不变，但永远不会减少，即使输入特征对我们的模型并不重要(例如，在我们的示例中添加温度特征，即使温度对我们的输出没有增加任何重要性)。
 
-# 调整后的 R2 分数:
+# 调整后的 R2 分数
 
 ![](img/f1f1b5bf99c878f0b2a8634ab6cecf05.png)
 

@@ -1,4 +1,6 @@
-# 文档分类:小数据集的 7 种实用方法
+
+
+# 文档分类：小数据集的 7 种实用方法
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/document-classification-small-datasets>
 
@@ -12,11 +14,11 @@
 
 文本分类工作流程从清理和准备数据集中的语料库开始。然后，通过任何不同的文本表示方法来表示该语料库，随后进行建模。
 
-在本文中，**我们将关注这个管道的“文本表示”**步骤。
+在本文中，我们将关注这个管道的“文本表示”步骤。
 
 ## 示例文本分类数据集
 
-我们将使用来自[的数据真实与否？NLP 与灾难推文](https://web.archive.org/web/20221206095902/https://www.kaggle.com/c/nlp-getting-started) kaggle 比赛。在这里，**的任务是预测哪些推文是关于真实灾难的，哪些不是。**
+我们将使用来自[数据真实与否？NLP 与灾难推文](https://web.archive.org/web/20221206095902/https://www.kaggle.com/c/nlp-getting-started) kaggle 比赛。在这里，任务是预测哪些推文是关于真实灾难的，哪些不是。
 
 如果您想一步一步地学习这篇文章，您可能需要安装我用于分析的所有库。
 
@@ -29,10 +31,9 @@ tweet= pd.read_csv('../input/nlp-getting-started/train.csv')
 test=pd.read_csv('../input/nlp-getting-started/test.csv')
 
 tweet.head(3)
-
 ```
 
-数据包含 id、关键字、位置、文本和二进制目标。我们只会考虑推文来预测目标。
+数据包含 `id`、`keyword`、`location`、`text` 和二进制 `target`。我们只会考虑推文来预测目标。
 
 ```py
 print('There are {} rows and {} columns in train'.format(tweet.shape[0],tweet.shape[1]))
@@ -45,11 +46,11 @@ print('There are {} rows and {} columns in test'.format(test.shape[0],test.shape
 
 在开始任何 NLP 任务之前，我们需要做一些数据预处理和基本的清理工作。这不是本文的重点，但是如果你想阅读更多关于这一步的内容，请查看这篇文章。
 
-简而言之，我们将:
+简而言之，我们将：
 
-*   **记号化**:将句子转换成记号或单词列表的过程。
-*   **删除停用词**:删除单词“a”或“the”
-*   **:将每个单词的屈折形式化为一个共同的基或根(*“学”，“学”——>“学”)*)。**
+- **记号化**：将句子转换成记号或单词列表的过程。
+- **删除停用词**：删除单词“a”或“the”。
+- **词形还原**：将每个单词的屈折形式化为一个共同的基或根（*“学”，“学”——>“学”*）。
 
 ```py
 def preprocess_news(df):
@@ -76,7 +77,7 @@ corpus=preprocess_news(df)
 
 ### 计价器
 
-Countvectorizer 提供了一种简单的方法来矢量化并表示一组文本文档。它对输入文本进行标记，构建一个已知单词的词汇表，然后用这个词汇表表示文档。
+`Countvectorizer` 提供了一种简单的方法来矢量化并表示一组文本文档。它对输入文本进行标记，构建一个已知单词的词汇表，然后用这个词汇表表示文档。
 
 让我们用一个例子来理解它，
 
@@ -96,18 +97,18 @@ print(type(vector))
 print(vector.toarray())
 ```
 
-您可以看到，Coutvectorizer 已经从给定的文本中构建了一个词汇表，然后使用一个 [numpy 稀疏矩阵](https://web.archive.org/web/20221206095902/https://machinelearningmastery.com/sparse-matrices-for-machine-learning/)来表示单词。我们可以试着用这个词汇翻译另一篇文章，并观察输出结果以获得更好的理解。
+您可以看到，`Coutvectorizer` 已经从给定的文本中构建了一个词汇表，然后使用一个 [numpy 稀疏矩阵](https://web.archive.org/web/20221206095902/https://machinelearningmastery.com/sparse-matrices-for-machine-learning/)来表示单词。我们可以试着用这个词汇翻译另一篇文章，并观察输出结果以获得更好的理解。
 
 ```py
 vector=vectorizer.transform(["I sell seashells in the seashore"])
 vector.toarray()
 ```
 
-你可以看到:
+你可以看到：
 
-*   索引位置 3 和 4 具有零，意味着这两个单词不存在于我们的词汇表中，而所有其他位置具有 1，意味着这些单词存在于我们的词汇表中。词汇表中缺少的相应单词是“sells”和“she”。
+- 索引位置 3 和 4 具有零，意味着这两个单词不存在于我们的词汇表中，而所有其他位置具有 1，意味着这些单词存在于我们的词汇表中。词汇表中缺少的相应单词是“sells”和“she”。
 
-现在您已经了解了 Coutvectorizer 的工作原理，我们可以使用它来调整和转换我们的语料库。
+现在您已经了解了 `Coutvectorizer` 的工作原理，我们可以使用它来调整和转换我们的语料库。
 
 ```py
 vec=CountVectorizer(max_df=10,max_features=10000)
@@ -115,22 +116,22 @@ vec.fit(df.question_text.values)
 vector=vec.transform(df.question_text.values)
 ```
 
-您应该知道 Countvectorizer 有几个重要的参数，您应该针对您的问题进行调整:
+您应该知道 `Countvectorizer` 有几个重要的参数，您应该针对您的问题进行调整：
 
-*   **max_features** :构建一个词汇表，该词汇表只考虑在整个语料库中按词频排序的前 n 个标记。
-*   **min_df** :在构建词汇表时，忽略那些标记频率严格低于给定阈值的术语
-*   **max_df** :在构建词汇表时，忽略令牌频率严格高于给定阈值的术语。
+- **max_features**：构建一个词汇表，该词汇表只考虑在整个语料库中按词频排序的前 `n` 个标记。
+- **min_df**：在构建词汇表时，忽略那些标记频率严格低于给定阈值的术语。
+- **max_df**：在构建词汇表时，忽略令牌频率严格高于给定阈值的术语。
 
-通常有助于选择合理值(或[超参数优化](/web/20221206095902/https://neptune.ai/blog/hyperparameter-tuning-in-python-a-complete-guide-2020)方法的范围)的是良好的探索性数据分析。看看我的另一篇文章。
+通常有助于选择合理值（或[超参数优化](/web/20221206095902/https://neptune.ai/blog/hyperparameter-tuning-in-python-a-complete-guide-2020)方法的范围）的是良好的探索性数据分析。看看我的另一篇文章。
 
-### **tfidf 矢量器**
+### `tfidf` 矢量器
 
-Countvectorizer 的一个问题是，像“the”这样的常见单词会出现很多次(除非在预处理阶段将其删除)，而这些单词实际上并不重要。一个流行的选择是 Tfidfvectorizer。是**词频的首字母缩写——逆文档频率。**
+`Countvectorizer` 的一个问题是，像“the”这样的常见单词会出现很多次（除非在预处理阶段将其删除），而这些单词实际上并不重要。一个流行的选择是 `Tfidfvectorizer`。它是**词频——逆文档频率**的首字母缩写。
 
-*   **词频**:总结给定单词在文档中出现的频率。
-*   **逆文档频率**:这将缩小文档中大量出现的单词。
+- **词频**：总结给定单词在文档中出现的频率。
+- **逆文档频率**：这将缩小文档中大量出现的单词。
 
-让我们看一个例子:
+让我们看一个例子：
 
 ```py
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -154,15 +155,15 @@ print(vector.toarray())
 
 然后，分数在 0 和 1 之间被归一化，并且该文本表示可以用作任何机器学习模型的输入。
 
-### **Word2vec**
+### `Word2vec`
 
-上述方法的一个大问题是，在表示单词时，会丢失单词的上下文。单词嵌入通过编码一些上下文信息来提供 NLP 中单词的更好的表示。它提供了从单词到相应的 n 维向量的**映射。**
+上述方法的一个大问题是，在表示单词时，会丢失单词的上下文。单词嵌入通过编码一些上下文信息来提供 NLP 中单词的更好的表示。它提供了从单词到相应的 `n` 维向量的**映射**。
 
 ![word2vec](img/f95bbf8b21442e65fab6c879eb4ae028.png)
 
 *Blog “Dynamic Meta-Embedding: An approach to select the correct embedding”* | [Source](https://web.archive.org/web/20221206095902/https://medium.datadriveninvestor.com/)
 
-Word2Vec 是由 Tomas Mikolov 等人在谷歌开发的，它使用一个**浅层神经网络**来学习单词嵌入。通过理解单词出现的上下文来学习向量。具体来说，它着眼于共现词。
+`Word2Vec` 是由 Tomas Mikolov 等人在谷歌开发的，它使用一个**浅层神经网络**来学习单词嵌入。通过理解单词出现的上下文来学习向量。具体来说，它着眼于共现词。
 
 下面给出的是句子“猫坐在垫子上”的共现矩阵。
 
@@ -170,12 +171,12 @@ Word2Vec 是由 Tomas Mikolov 等人在谷歌开发的，它使用一个**浅层
 
 *Thushan Ganegedara Blog “Intuitive Guide to Understanding GloVe Embeddings” | [Source](https://web.archive.org/web/20221206095902/https://towardsdatascience.com/light-on-math-ml-intuitive-guide-to-understanding-glove-embeddings-b13b4f19c010)*
 
-Word2vec 由两种不同的模型组成:
+`Word2vec` 由两种不同的模型组成：
 
-*   **连续单词包** (CBOW)模型可以被认为是通过训练一个模型来学习单词嵌入，以**预测给定上下文的单词。**
-*   **Skip-Gram** 模型则相反，通过训练模型来学习单词嵌入，以**预测给定单词的上下文。**
+- **连续单词包**（`CBOW`）模型可以被认为是通过训练一个模型来学习单词嵌入，以**预测给定上下文的单词**。
+- **Skip-Gram** 模型则相反，通过训练模型来学习单词嵌入，以**预测给定单词的上下文**。
 
-单词嵌入的基本思想是在相似上下文中出现的单词在向量空间中倾向于彼此更接近。我们来看看如何用 python 实现 word2vec。
+单词嵌入的基本思想是在相似上下文中出现的单词在向量空间中倾向于彼此更接近。我们来看看如何用 `python` 实现 `word2vec`。
 
 ```py
 import gensim
@@ -185,15 +186,15 @@ model = gensim.models.Word2Vec(corpus,
                                min_count = 1, size = 100, window = 5)
 ```
 
-现在您已经创建了您的 word2vec 模型，您可以实际更改并观察差异的一些重要参数是，
+现在您已经创建了您的 `word2vec` 模型，您可以实际更改并观察差异的一些重要参数是：
 
-*   **size** :表示每个单词的结果向量的嵌入大小。
-*   **min_count** :在构建词汇表时，忽略文档频率严格低于给定阈值的术语
-*   **window** :构建表示时考虑单词周围的单词数。也称为窗口大小。
+- **size**：表示每个单词的结果向量的嵌入大小。
+- **min_count**：在构建词汇表时，忽略文档频率严格低于给定阈值的术语。
+- **window**：构建表示时考虑单词周围的单词数。也称为窗口大小。
 
 在本文中，我们将重点放在小数据集的实用方法上，我们将使用预训练的词向量，而不是来自我们语料库的训练向量。这种方法保证会产生更好的性能。
 
-首先，你必须从[这里](https://web.archive.org/web/20221206095902/https://github.com/mmihaltz/word2vec-GoogleNews-vectors)下载训练好的向量。然后，您可以使用 gensim 加载向量。
+首先，你必须从[这里](https://web.archive.org/web/20221206095902/https://github.com/mmihaltz/word2vec-GoogleNews-vectors)下载训练好的向量。然后，您可以使用 `gensim` 加载向量。
 
 ```py
 from  gensim.models.KeyedVectors import load_word2vec_format
@@ -207,7 +208,6 @@ def load_word2vec():
         embeddings_index[word] = word2vecDict.word_vec(word)
 
     return embeddings_index
-
 ```
 
 让我们检查一下嵌入，
@@ -219,27 +219,27 @@ w2v_model['London'].shape
 
 你可以看到这个单词是用一个 300 维的向量来表示的。因此，你的语料库中的每个单词都可以这样表示，这个嵌入矩阵用于训练你的模型。
 
-### **FastText**
+### `FastText`
 
-现在，让我们了解一下 fastText，这是 [gensim](https://web.archive.org/web/20221206095902/https://radimrehurek.com/gensim/) 中一个非常有用的模块。FastText 是由脸书开发的，在文本分类任务中具有很高的性能和速度。
+现在，让我们了解一下 `fastText`，这是 [gensim](https://web.archive.org/web/20221206095902/https://radimrehurek.com/gensim/) 中一个非常有用的模块。`FastText` 是由脸书开发的，在文本分类任务中具有很高的性能和速度。
 
-它支持连续的单词包和跳格模型。以前的模型和 **FastText 的主要区别在于，它将单词分解成几个 n-gram。**
+它支持连续的单词包和跳格模型。以前的模型和 **`FastText` 的主要区别在于，它将单词分解成几个 `n`-gram**。
 
-让我们以橙色这个词为例。
+让我们以 `orange` 这个词为例。
 
-单词 orange 的三元组是，org，ran，ang，nge(忽略单词的起始和结束边界)。
+单词 `orange` 的三元组是，`org`，`ran`，`ang`，`nge`（忽略单词的起始和结束边界）。
 
-orange 的单词**嵌入向量(文本表示)将是这些 n 元文法的总和。**罕见单词或错别字现在可以正确表示，因为它们的一些 n-grams 很可能也出现在其他单词中。
+`orange` 的单词**嵌入向量（文本表示）将是这些 `n`-元文法的总和。** 罕见单词或错别字现在可以正确表示，因为它们的一些 `n`-grams 很可能也出现在其他单词中。
 
-例如，对于像 stupedofantabulouslyfantastic 这样的词，它可能从未出现在任何语料库中，gensim 可能会返回以下任意两种解决方案:零向量或低幅度的随机向量。
+例如，对于像 `stupedofantabulouslyfantastic` 这样的词，它可能从未出现在任何语料库中，`gensim` 可能会返回以下任意两种解决方案：零向量或低幅度的随机向量。
 
-然而，**可以通过将单词分成组块并使用这些组块的向量来创建单词**的最终向量，从而产生更好的向量。在这种特殊的情况下，最终的向量可能更接近于奇妙的向量。
+然而，**可以通过将单词分成组块并使用这些组块的向量来创建单词**的最终向量，从而产生更好的向量。在这种特殊的情况下，最终的向量可能更接近于 `fantastic` 的向量。
 
 同样，我们将使用预先训练的模型，而不是训练我们自己的单词嵌入。
 
 为此，你可以从[这里](https://web.archive.org/web/20221206095902/https://fasttext.cc/docs/en/english-vectors.html)下载预先训练好的向量。
 
-这个文件的每一行都包含一个单词，它是一个对应的 n 维向量。我们将使用这个文件创建一个字典，将每个单词映射到它的向量表示。
+这个文件的每一行都包含一个单词，它是一个对应的 `n` 维向量。我们将使用这个文件创建一个字典，将每个单词映射到它的向量表示。
 
 ```py
 from gensim.models import FastText
@@ -260,27 +260,28 @@ def load_fasttext():
 	return embeddings_index
 
 embeddings_index=load_fastext()
-
 ```
 
 让我们检查一个单词的嵌入，
 
 ```py
 embeddings_index['london'].shape
-
 ```
 
-### **GloVe(单词表示的全局向量)**
+### `GloVe`（单词表示的全局向量）
 
-GloVe 代表单词表示的全局向量。它是由斯坦福大学开发的无监督学习算法。GloVe 的基本思想是使用共现矩阵导出单词之间的语义关系。这个想法与 word2vec 非常相似，但是有细微的区别。[去这里阅读更多。](https://web.archive.org/web/20221206095902/https://towardsdatascience.com/light-on-math-ml-intuitive-guide-to-understanding-glove-embeddings-b13b4f19c010)
+`GloVe` 代表单词表示的全局向量。它是由斯坦福大学开发的无监督学习算法。`GloVe` 的基本思想是使用共现矩阵导出单词之间的语义关系。这个想法与 `word2vec` 非常相似，但是有细微的区别。[去这里阅读更多。](https://web.archive.org/web/20221206095902/https://towardsdatascience.com/light-on-math-ml-intuitive-guide-to-understanding-glove-embeddings-b13b4f19c010)
 
-为此，我们将使用在大型语料库上训练的**预训练手套向量**。这保证在几乎任何情况下都有更好的表现。你可以从[这里](https://web.archive.org/web/20221206095902/https://nlp.stanford.edu/projects/glove/)下载。
+为此，我们将使用在大型语料库上训练的**预训练 `GloVe` 向量**。这保证在几乎任何情况下都有更好的表现。你可以从[这里](https://web.archive.org/web/20221206095902/https://nlp.stanford.edu/projects/glove/)下载。
 
-下载后，我们可以加载我们预先训练的单词模型。在此之前，您应该了解它可用的格式。每行包含一个单词及其对应的 n 维向量表示。像这样，
+下载后，我们可以加载我们预先训练的单词模型。在此之前，您应该了解它可用的格式。每行包含一个单词及其对应的 `n` 维向量表示。像这样：
 
 因此，要使用它，你应该首先准备一个包含单词和相应向量之间映射的字典。这可以称为嵌入字典。
 
 让我们为我们的目的创建一个。
+
+
+
 
 ```py
 def load_glove():
@@ -296,17 +297,15 @@ def load_glove():
 
     return embedding_dict
 embeddings_index = load_glove()
-
 ```
 
 现在，我们有一个字典，其中包含手套中的每个单词、预训练向量以及它们在字典中的对应向量。让我们检查一个单词的嵌入。
 
 ```py
 embeddings_index['london'].shape
-
 ```
 
-### **通用语句编码**
+### 通用语句编码
 
 到目前为止，我们一直在处理单词的表示，这些技术对于单词级的操作非常有用。有时候我们需要探索**句级**运算。这些编码器被称为句子编码器。
 
@@ -412,7 +411,6 @@ def new_model(embedding_matrix):
                   metrics=['accuracy'])
 
     return model
-
 ```
 
 例如，要使用 word2vec 嵌入来运行模型，
@@ -445,4 +443,4 @@ history=model.fit(X_train,y_train,
 
 在本文中，我们讨论并实现了不同的文本分类特征表示方法，您可以将这些方法用于较小的数据集。
 
-希望你会发现它们对你的项目有用。**
+希望你会发现它们对你的项目有用。

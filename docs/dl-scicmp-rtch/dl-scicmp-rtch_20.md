@@ -1,4 +1,5 @@
-# 15  图像分类的第一步
+
+# 15 图像分类的第一步
 
 > 原文：[`skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/image_classification_1.html`](https://skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/image_classification_1.html)
 
@@ -209,7 +210,7 @@ self$output <- nn_linear(2304, 3)
 *那个 2304，即 `nn_linear()` 的输入连接数是如何得来的？这是由于（1）一系列减少空间分辨率的操作，加上（2）一个移除除批量维度之外所有维度信息的展平操作的结果。一旦我们讨论了相关层的参数，这就会更加有意义。但有一件事需要提前说明：*如果这听起来像是魔法，有一个简单的方法可以让魔法消失。* 也就是说，一个简单的方法来了解网络中任何阶段的张量形状，就是注释 `forward()` 中后续的所有操作，并调用修改后的模型。当然，这不应该取代理解，但这是一个在遇到形状错误时避免失去耐心的好方法。
 
 现在，关于层参数。
-  
+
 #### 15.2.2.2 `nn_conv2d()` 的参数
 
 在上面，我们向 `nn_conv2d()` 函数传递了三个参数：`in_channels`、`out_channels` 和 `kernel_size`。但这并不是参数的完整列表。剩余的参数都有默认值，但了解它们的存在是很重要的。我们将详细说明其中的三个，这些参数在你将模板应用于具体任务时可能会用到。它们都会影响输出大小。其中两个强制参数 `out_channels` 和 `kernel_size` 也是如此：
@@ -220,11 +221,19 @@ self$output <- nn_linear(2304, 3)
 
 现在来探索三个非强制参数。
 
-1.  `padding` 是我们之前遇到过的东西。任何超过单个像素的核在滑动到图像上时都会移动到有效区域之外；核越大，这种情况就越明显。一般的选择是（1）要么对图像进行填充（例如使用零），要么（2）只在可能的情况下计算点积。在后一种情况下，空间分辨率会降低。这本身可能不是问题；就像许多事情一样，这是一个实验的问题。默认情况下，`torch` 不对图像进行填充；然而，通过传递大于 `0` 的 `padding` 值，你可以确保无论核的大小如何，空间分辨率都得到保留。比较 图 15.7，它来自 Dumoulin 和 Visin 的出色汇编（2016），以了解填充的影响。
 
-1.  `stride`指的是核在图像上移动的方式。当`stride`大于`1`时，它以某种“跳跃”的方式移动 – 见图 15.8。这导致拍摄的“快照”更少。因此，空间分辨率降低。
 
-1.  当`dilation`的设置大于`1`时，也会导致拍摄的快照更少，但原因不同。现在，并不是核移动得更快。相反，它所应用的像素不再相邻。它们被分散开 – 分散的程度取决于参数的值。见图 15.9。
+# 15.2.2 卷积层参数
+
+## 15.2.2.1 填充（Padding）
+
+`padding` 是我们之前遇到过的东西。任何超过单个像素的核在滑动到图像上时都会移动到有效区域之外；核越大，这种情况就越明显。一般的选择是（1）要么对图像进行填充（例如使用零），要么（2）只在可能的情况下计算点积。在后一种情况下，空间分辨率会降低。这本身可能不是问题；就像许多事情一样，这是一个实验的问题。默认情况下，`torch` 不对图像进行填充；然而，通过传递大于 `0` 的 `padding` 值，你可以确保无论核的大小如何，空间分辨率都得到保留。比较图 15.7，它来自 Dumoulin 和 Visin 的出色汇编（2016），以了解填充的影响。
+
+## 15.2.2.2 步长（Stride）与膨胀（Dilation）
+
+`stride` 指的是核在图像上移动的方式。当 `stride` 大于 `1` 时，它以某种“跳跃”的方式移动 – 见图 15.8。这导致拍摄的“快照”更少。因此，空间分辨率降低。
+
+当 `dilation` 的设置大于 `1` 时，也会导致拍摄的快照更少，但原因不同。现在，并不是核移动得更快。相反，它所应用的像素不再相邻。它们被分散开 – 分散的程度取决于参数的值。见图 15.9。
 
 ![比较带填充和不带填充的卷积。一个 3 x 3 的滤波器在 4 x 4 的图像上滑动。顶部行：生成的图像大小为 2 x 2。核从未超出图像。底部行：所有边都填充两个像素。在图像的边缘，核对齐使得它突出两个像素。](img/a292641a592b37b02d1e47b120fa2746.png)
 
@@ -236,11 +245,11 @@ self$output <- nn_linear(2304, 3)
 
 ![使用 2 倍膨胀因子完成的卷积。一个 3 x 3 的滤波器在 7 x 7 的图像上滑动。滤波器以某种方式映射，使得图像中有 1 像素的空洞没有被滤波器覆盖。](img/700502d107fb250f4ed018b9b4cbcca8.png)
 
-图 15.9：卷积和`dilation`的影响。版权所有杜莫林和维辛 (2016)，在[MIT 许可证](https://github.com/vdumoulin/conv_arithmetic/blob/master/LICENSE)下复制。
+图 15.9：卷积和 `dilation` 的影响。版权所有杜莫林和维辛 (2016)，在[MIT 许可证](https://github.com/vdumoulin/conv_arithmetic/blob/master/LICENSE)下复制。
 
-对于非强制性的参数`padding`、`stride`和`dilation`，表 15.1 总结了默认值和效果。
+对于非强制性的参数 `padding`、`stride` 和 `dilation`，表 15.1 总结了默认值和效果。
 
-表 15.1：你可能想要实验的`nn_conv_2d()`函数的参数 – 默认值和非默认操作。
+表 15.1：你可能想要实验的 `nn_conv_2d()` 函数的参数 – 默认值和非默认操作。
 
 | 参数 | 默认值 | 操作（如果非默认） |
 | --- | --- | --- |
@@ -248,13 +257,13 @@ self$output <- nn_linear(2304, 3)
 | `stride` | 1 | 核在图像上以更大的步长移动（“跳过”像素） |
 | `dilation` | 1 | 核应用于扩展图像像素（核中的“空洞”） |
 
-#### 15.2.2.3 池化层的参数
+## 15.2.2.3 池化层的参数
 
-池化层计算相邻像素的聚合。每个维度上聚合的像素数由层构造函数的第一个参数指定（或者相应函数的第二个参数）。稍微有些误导的是，这个参数被称为`kernel_size`，尽管其中不涉及权重：例如，在上面的模板中，我们无条件地取 2 x 2 大小区域内的最大像素值。
+池化层计算相邻像素的聚合。每个维度上聚合的像素数由层构造函数的第一个参数指定（或者相应函数的第二个参数）。稍微有些误导的是，这个参数被称为 `kernel_size`，尽管其中不涉及权重：例如，在上面的模板中，我们无条件地取 2 x 2 大小区域内的最大像素值。
 
-与卷积层类似，池化层也接受`padding`和`stride`参数。然而，它们很少被使用。
+与卷积层类似，池化层也接受 `padding` 和 `stride` 参数。然而，它们很少被使用。
 
-#### 15.2.2.4 缩放视图
+## 15.2.2.4 缩放视图
 
 我们已经讨论了很多关于层及其参数的内容。现在让我们退一步，回顾一下通用模板，以及它试图实现的目标。
 
@@ -265,14 +274,14 @@ self$output <- nn_linear(2304, 3)
 图 15.10：GoogleNet 部分层的特征可视化。图来自 Olah、Mordvintsev 和 Schubert（2017），在[Creative Commons Attribution CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)许可下未经修改复制。
 
 我们现在对编码卷积网络及其工作原理有了足够的了解，可以探索一个真实示例。
-  
-## 15.3 在 Tiny Imagenet 上的分类
+
+# 15.3 在 Tiny Imagenet 上的分类
 
 在我们开始编码之前，让我先设定一下你的期望。在本章中，我们将从头开始设计和训练一个基本的卷积网络。至于数据预处理，我们只做必要的，不做多余。在接下来的两章中，我们将学习用于提高模型训练质量及速度的常见技术。一旦我们覆盖了这些内容，我们就会继续本章的结尾，并将其中的一些技术应用于当前任务。因此，我们在这里所做的只是建立一个基线，用于与更复杂的方法进行比较。这只是一个开始。
 
-### 15.3.1 数据预处理
+## 15.3.1 数据预处理
 
-除了`torch`和`luz`，我们还从`torch`生态系统中加载了第三个包：`torchvision`。`torchvision`提供了图像操作，以及一组预训练模型和常见的基准数据集。
+除了 `torch` 和 `luz`，我们还从 `torch` 生态系统中加载了第三个包：`torchvision`。`torchvision` 提供了图像操作，以及一组预训练模型和常见的基准数据集。
 
 ```r
 library(torch)
@@ -280,7 +289,7 @@ library(torchvision)
 library(luz)
 ```
 
-*我们使用的数据集是“Tiny Imagenet”。Tiny Imagenet 是[ImageNet](https://image-net.org/index.php)的一个子集，一个包含超过一千万张图片的巨大集合，最初通过 2012 年至 2017 年举办的“ImageNet 大规模视觉识别挑战赛”而广受欢迎。在挑战赛中，最受欢迎的任务是多类别分类，有 1000 个不同的类别可供选择。
+我们使用的数据集是“Tiny Imagenet”。Tiny Imagenet 是 [ImageNet](https://image-net.org/index.php) 的一个子集，一个包含超过一千万张图片的巨大集合，最初通过 2012 年至 2017 年举办的“ImageNet 大规模视觉识别挑战赛”而广受欢迎。在挑战赛中，最受欢迎的任务是多类别分类，有 1000 个不同的类别可供选择。
 
 一千个类别很多；而且图像通常以 256 x 256 的分辨率进行处理，即使在豪华硬件上训练模型也需要很长时间。因此，作为斯坦福大学流行深度学习图像课程[卷积神经网络用于视觉识别（CS231n）](http://cs231n.stanford.edu/)的一部分，创建了一个更易于管理的版本。浓缩的数据集有二百个类别，每个类别有五百个训练图像。二百个类别仍然很多！（大多数入门示例都会做“猫对狗”，或其他一些二元问题。）因此，这不是一个简单的任务。
 
@@ -293,42 +302,42 @@ torch_manual_seed(777)
 dir <- "~/.torch-datasets"
 
 train_ds <- tiny_imagenet_dataset(
- dir,
- download = TRUE,
- transform = function(x) {
- x %>%
- transform_to_tensor() 
- }
+  dir,
+  download = TRUE,
+  transform = function(x) {
+    x %>%
+      transform_to_tensor()
+  }
 )
 
 valid_ds <- tiny_imagenet_dataset(
- dir,
- split = "val",
- transform = function(x) {
- x %>%
- transform_to_tensor()
- }
+  dir,
+  split = "val",
+  transform = function(x) {
+    x %>%
+      transform_to_tensor()
+  }
 )
 ```
 
-*注意`tiny_imagenet_dataset()`函数接受一个名为`transform`的参数。这个参数用于指定作为输入管道一部分要执行的操作。在这里，并没有发生太多事情：我们只是将图像转换为可以工作的张量。然而，很快我们就会看到这个参数被用来指定一系列变换，如调整大小、裁剪、旋转等。
+注意 `tiny_imagenet_dataset()` 函数接受一个名为 `transform` 的参数。这个参数用于指定作为输入管道一部分要执行的操作。在这里，并没有发生太多事情：我们只是将图像转换为可以工作的张量。然而，很快我们就会看到这个参数被用来指定一系列变换，如调整大小、裁剪、旋转等。
 
 剩下的工作是要创建数据加载器。
 
 ```r
 train_dl <- dataloader(train_ds,
- batch_size = 128,
- shuffle = TRUE
+  batch_size = 128,
+  shuffle = TRUE
 )
 valid_dl <- dataloader(valid_ds, batch_size = 128)
 ```
 
-*图像是 RGB 格式，大小为 64 x 64：
+图像是 RGB 格式，大小为 64 x 64：
 
 ```r
 batch <- train_dl %>%
- dataloader_make_iter() %>%
- dataloader_next()
+  dataloader_make_iter() %>%
+  dataloader_next()
 
 dim(batch$x)
 ```
@@ -379,76 +388,74 @@ torch_tensor
 [ CPULongType{128} ]
 ```
 
-现在我们定义一个卷积神经网络，并用`luz`对其进行训练。
-  
-### 15.3.2 从零开始进行图像分类
+现在我们定义一个卷积神经网络，并用 `luz` 对其进行训练。
+
+## 15.3.2 从零开始进行图像分类
 
 这里是一个典型的卷积神经网络，基于我们的模板，但更强大。
 
 除了我们已经看到的，代码还展示了如何模块化代码，将层组织成三个组：
 
 +   一个（大型的）特征检测器，作为一个整体，是平移等变的；
-
-+   一个平移不变池化层(`nn_adaptive_avg_pool2d()`)，允许我们指定所需的输出分辨率；以及
-
++   一个平移不变池化层（`nn_adaptive_avg_pool2d()`），允许我们指定所需的输出分辨率；以及
 +   一个前馈神经网络，它接受计算出的特征并使用它们来生成最终得分：对于批次中的每个项目，有二百个值，对应二百个类别。
 
 ```r
 convnet <- nn_module(
- "convnet",
- initialize = function() {
- self$features <- nn_sequential(
- nn_conv2d(3, 64, kernel_size = 3, padding = 1),
- nn_relu(),
- nn_max_pool2d(kernel_size = 2),
- nn_conv2d(64, 128, kernel_size = 3, padding = 1),
- nn_relu(),
- nn_max_pool2d(kernel_size = 2),
- nn_conv2d(128, 256, kernel_size = 3, padding = 1),
- nn_relu(),
- nn_max_pool2d(kernel_size = 2),
- nn_conv2d(256, 512, kernel_size = 3, padding = 1),
- nn_relu(),
- nn_max_pool2d(kernel_size = 2),
- nn_conv2d(512, 1024, kernel_size = 3, padding = 1),
- nn_relu(),
- nn_adaptive_avg_pool2d(c(1, 1))
- )
- self$classifier <- nn_sequential(
- nn_linear(1024, 1024),
- nn_relu(),
- nn_linear(1024, 1024),
- nn_relu(),
- nn_linear(1024, 200)
- )
- },
- forward = function(x) {
- x <- self$features(x)$squeeze()
- x <- self$classifier(x)
- x
- }
+  "convnet",
+  initialize = function() {
+    self$features <- nn_sequential(
+      nn_conv2d(3, 64, kernel_size = 3, padding = 1),
+      nn_relu(),
+      nn_max_pool2d(kernel_size = 2),
+      nn_conv2d(64, 128, kernel_size = 3, padding = 1),
+      nn_relu(),
+      nn_max_pool2d(kernel_size = 2),
+      nn_conv2d(128, 256, kernel_size = 3, padding = 1),
+      nn_relu(),
+      nn_max_pool2d(kernel_size = 2),
+      nn_conv2d(256, 512, kernel_size = 3, padding = 1),
+      nn_relu(),
+      nn_max_pool2d(kernel_size = 2),
+      nn_conv2d(512, 1024, kernel_size = 3, padding = 1),
+      nn_relu(),
+      nn_adaptive_avg_pool2d(c(1, 1))
+    )
+    self$classifier <- nn_sequential(
+      nn_linear(1024, 1024),
+      nn_relu(),
+      nn_linear(1024, 1024),
+      nn_relu(),
+      nn_linear(1024, 200)
+    )
+  },
+  forward = function(x) {
+    x <- self$features(x)$squeeze()
+    x <- self$classifier(x)
+    x
+  }
 )
 ```
 
-*现在，我们开始训练网络。分类器输出的是原始的对数几率，而不是概率；这意味着我们需要使用`nn_cross_entropy_loss()`。我们训练了五十个 epoch：
+现在，我们开始训练网络。分类器输出的是原始的对数几率，而不是概率；这意味着我们需要使用 `nn_cross_entropy_loss()`。我们训练了五十个 epoch：
 
 ```r
 fitted <- convnet %>%
- setup(
- loss = nn_cross_entropy_loss(),
- optimizer = optim_adam,
- metrics = list(
- luz_metric_accuracy()
- )
- ) %>%
- fit(train_dl,
- epochs = 50,
- valid_data = valid_dl,
- verbose = TRUE
- )
+  setup(
+    loss = nn_cross_entropy_loss(),
+    optimizer = optim_adam,
+    metrics = list(
+      luz_metric_accuracy()
+    )
+  ) %>%
+  fit(train_dl,
+    epochs = 50,
+    valid_data = valid_dl,
+    verbose = TRUE
+  )
 ```
 
-*经过五十个 epoch 后，训练集和测试集上的准确率分别为 0.92 和 0.22。这是一个相当大的差异！在训练集上，这个模型几乎是完美的；在测试集上，它只能正确识别到每第四张图像。
+经过五十个 epoch 后，训练集和测试集上的准确率分别为 0.92 和 0.22。这是一个相当大的差异！在训练集上，这个模型几乎是完美的；在测试集上，它只能正确识别到每第四张图像。
 
 ```r
 Epoch 1/50
@@ -475,21 +482,21 @@ Valid metrics: Loss: 10.641 - Acc: 0.2204
 
 在两百个选项中选择，“每四个”似乎并不那么糟糕；然而，当我们看到两个指标之间巨大的差异时，似乎有些不对劲。模型严重地**过拟合**了训练集——换句话说，就是记住了训练样本。过拟合不仅限于深度学习；它是所有机器学习的宿敌。我们将在下一章专门讨论这个话题。
 
-在结束之前，让我们看看如何使用`luz`来获取预测结果：
+在结束之前，让我们看看如何使用 `luz` 来获取预测结果：
 
 ```r
 preds <- last %>% predict(valid_dl)
 ```
 
-*`predict()`直接返回模型输出的内容：每个项目的两百个非归一化分数。这是因为模型的最后一层是一个线性模块，没有应用激活函数。（还记得损失函数`nn_cross_entropy_loss()`在计算交叉熵之前应用了*softmax*操作吗？）
+`predict()` 直接返回模型输出的内容：每个项目的两百个非归一化分数。这是因为模型的最后一层是一个线性模块，没有应用激活函数。（还记得损失函数 `nn_cross_entropy_loss()` 在计算交叉熵之前应用了 *softmax* 操作吗？）
 
-现在，我们当然可以自己调用`nnf_softmax()`，将`predict()`的输出转换为概率：
+现在，我们当然可以自己调用 `nnf_softmax()`，将 `predict()` 的输出转换为概率：
 
 ```r
 preds <- nnf_softmax(preds, dim = 2)
 ```
 
-*然而，如果我们只是想确定最可能的类别，我们也可以跳过归一化步骤，直接为每个批次的每个项目选择最高值：
+然而，如果我们只是想确定最可能的类别，我们也可以跳过归一化步骤，直接为每个批次的每个项目选择最高值：
 
 ```r
 torch_argmax(preds, dim = 2)
@@ -533,9 +540,10 @@ torch_tensor
 
 我们现在可以继续比较预测结果与实际类别，寻找可以做得更好的灵感。但在这个阶段，还有很多地方可以改进！我们将在适当的时候回到这个应用，但首先，我们需要了解过拟合以及加快模型训练的方法。
 
-Dumoulin, Vincent, and Francesco Visin. 2016\. “A guide to convolution arithmetic for deep learning.” *arXiv e-Prints*, March, arXiv:1603.07285\. [`arxiv.org/abs/1603.07285`](https://arxiv.org/abs/1603.07285).Olah, Chris, Alexander Mordvintsev, and Ludwig Schubert. 2017\. “Feature Visualization.” *Distill*. [`doi.org/10.23915/distill.00007`](https://doi.org/10.23915/distill.00007).
- 
- * *
+Dumoulin, Vincent, and Francesco Visin. 2016. “A guide to convolution arithmetic for deep learning.” *arXiv e-Prints*, March, arXiv:1603.07285. [`arxiv.org/abs/1603.07285`](https://arxiv.org/abs/1603.07285).
 
-1.  就像我上面说的，从现在起，我将使用已建立的术语“卷积”。实际上——鉴于权重是*学习得到的*——这并不那么重要。↩︎
+Olah, Chris, Alexander Mordvintsev, and Ludwig Schubert. 2017. “Feature Visualization.” *Distill*. [`doi.org/10.23915/distill.00007`](https://doi.org/10.23915/distill.00007).
 
+---
+
+1. 就像我上面说的，从现在起，我将使用已建立的术语“卷积”。实际上——鉴于权重是*学习得到的*——这并不那么重要。↩︎

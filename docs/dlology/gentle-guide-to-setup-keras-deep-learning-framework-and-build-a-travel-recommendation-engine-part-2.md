@@ -1,10 +1,9 @@
-# 设置 Keras 深度学习框架和构建旅游推荐引擎的简明指南(第 2 部分)
+
+# 设置 Keras 深度学习框架和构建旅游推荐引擎的简明指南（第 2 部分）
 
 > 原文：<https://www.dlology.com/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine-part-2/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/) 4 年 8 个月前
-
-([评论](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine-part-2/#disqus_thread))
+发帖人：[程维](/blog/author/Chengwei/) 4 年 8 个月前（[评论](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine-part-2/#disqus_thread)）
 
 ![sunset-resort](img/1d622938a2ce5a29945b539b134a4704.png)
 
@@ -60,13 +59,12 @@
 
 如果您使用推荐引擎，您可能会注意到它偶尔会生成错误的推荐。
 
-有两个原因，
+有两个原因：
 
-1.该模型被训练用于分类，并且网络的图像特征提取器部分被优化用于将图像分类为 356 类，而不是用于区分相似的图像。
+1. 该模型被训练用于分类，并且网络的图像特征提取器部分被优化用于将图像分类为 356 类，而不是用于区分相似的图像。
+2. 该模型在分布于 365 类地点的图像数据集上进行训练。训练集可能没有足够的图像用于特定类型的海滩或不同季节的一个地方。
 
-2.该模型在分布于 365 类地点的图像数据集上进行训练。训练集可能没有足够的图像用于特定类型的海滩或不同季节的一个地方。
-
-第一个问题的一个解决方案是使用具有三重丢失的的**连体网络，这在人脸验证任务中很流行。该模型将被训练以识别两个图像是否来自同一个地方。你可以查看一下 Coursera 上关于这个概念的[视频介绍](https://www.coursera.org/learn/convolutional-neural-networks/lecture/bjhmj/siamese-network)，我觉得很有帮助。**
+第一个问题的一个解决方案是使用具有三重丢失的**连体网络**，这在人脸验证任务中很流行。该模型将被训练以识别两个图像是否来自同一个地方。你可以查看一下 Coursera 上关于这个概念的[视频介绍](https://www.coursera.org/learn/convolutional-neural-networks/lecture/bjhmj/siamese-network)，我觉得很有帮助。
 
 第二个问题的解决方案是通过“冻结”一些早期的卷积层，将**迁移学习**应用于我们的模型，并用我们的自定义图像数据集训练其余的模型参数。在训练新图像模型时，迁移学习是利用从大型图像数据集学习的一般特征的一种很好的方式。
 
@@ -74,12 +72,10 @@
 
 现在，您已经尝到了深度学习的无限潜力，并且可能对亲手构建和运行 Keras 模型留下了深刻的印象。掌握任何技术的旅程都不容易，深度学习也不例外。这就是最初激励我创建这个博客网站的原因，我通过分享和教授我在这个过程中所学到的东西，来更好地将深度学习应用于现实生活中的问题。如果您正在寻找解决方案或只是打个招呼，请不要犹豫，直接联系我。
 
-*   标签:
-*   [深度学习](/blog/tag/deep-learning/)，
-*   [keras](/blog/tag/keras/) ,
-*   [教程](/blog/tag/tutorial/)
+标签：[深度学习](/blog/tag/deep-learning/)、[keras](/blog/tag/keras/)、[教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine-part-2/&text=Gentle%20guide%20to%20setup%20Keras%20deep%20learning%20framework%20and%20build%20a%20travel%20recommendation%20engine%20%28Part%202%29) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine-part-2/)
 
-*   [←设置 Keras 深度学习框架和构建旅游推荐引擎的温和指南(第一部分)](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine/)
-*   [YOLO 物体定位如何与 Keras 协同工作的简明指南(第二部分)→](/blog/gentle-guide-on-how-yolo-object-localization-works-with-keras-part-2/)
+[← 设置 Keras 深度学习框架和构建旅游推荐引擎的温和指南（第一部分）](/blog/gentle-guide-to-setup-keras-deep-learning-framework-and-build-a-travel-recommendation-engine/)
+
+[YOLO 物体定位如何与 Keras 协同工作的简明指南（第二部分）→](/blog/gentle-guide-on-how-yolo-object-localization-works-with-keras-part-2/)

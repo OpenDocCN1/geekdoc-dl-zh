@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:41
-
--->
 
 # 程序内 GC 统计 redux : ezyang’s 博客
 
@@ -56,5 +50,5 @@ data GCStats = GCStats
 -- garbage collection.  If you would like your statistics as recent as
 -- possible, first run a 'performGC' from "System.Mem".
 getGCStats :: IO GCStats
-
 ```
+

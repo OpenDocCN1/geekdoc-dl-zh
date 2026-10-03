@@ -1,3 +1,4 @@
+
 # 我如何准备我的亚马逊数据科学家面试
 
 > 原文：<https://pub.towardsai.net/how-i-prepared-for-my-amazon-data-scientist-interview-5904db944378?source=collection_archive---------1----------------------->
@@ -16,25 +17,34 @@
 
 如果你有兴趣了解实际的面试过程，那么去看看这篇非常受欢迎的文章[我的亚马逊数据科学家面试问题和答案！](/my-amazon-data-scientist-interview-questions-and-answers-9220bd9d01e9)
 
-## K 现在基本编码
+## 基本编码
 
 如果你是数据科学家或软件开发人员，那么我猜你已经知道一些 Python 和 SQL 的基本编码。就数据科学家的面试而言，以我的经验，我还没有遇到太多专注于任何其他编码语言的公司——然而，我要补充的是，在你的简历上有火花是一个很好的加分。
 
 现在，当我说基本时，我指的是非常基本的——例如对于 **SQL，**您应该知道如何:
 
 *   从表中选择某些列
+
 *   联接两个表(内联接、左联接、右联接和外联接)
+
 *   汇总结果(总和、平均值、最大值、最小值)
+
 *   在 SQL 中使用窗口函数
+
 *   操纵日期
 
 对于 **Python，**知道如何:
 
 *   处理数据框，例如读取、连接、合并、过滤
+
 *   操纵日期和格式化日期
+
 *   操作字符串，例如使用正则表达式，搜索字符串包含的内容
+
 *   有效地使用循环(这本身就是一个话题)
+
 *   使用列表和词典
+
 *   用 Python 创建函数和类
 
 对于 Python，我发现这篇文章很有用:[https://real Python . com/courses/Python-coding-interversations-tips-best-practices/](https://realpython.com/courses/python-coding-interviews-tips-best-practices/)
@@ -46,19 +56,33 @@
 对于一个数据科学家的职位来说，这是绝对**必须的。**不了解基础算法的来龙去脉，是做不好的。你应该很好地掌握最常用的机器学习模型和算法，并了解它们是如何工作的，以及它们的优缺点。这一点我怎么强调都不为过；试着去发现和学习为什么一个模型有效，为什么它会失败。我在这里列出了最常见的主题，在文章的结尾，我对其中一些主题提供了更详细的注释。
 
 *   线性回归
+
 *   逻辑回归
+
 *   支持向量
+
 *   随机森林
+
 *   增强(Ada 和梯度)
+
 *   聚类算法(k 均值、密度、高斯)
+
 *   自动编码器
+
 *   时间序列预测(基本)
+
 *   LSTMs 和关注层
+
 *   贝叶斯定理
+
 *   梯度下降算法的细节
+
 *   超参数调谐
+
 *   一个热编码与标签编码
+
 *   统计分布
+
 *   异常检测算法
 
 ## 了解你的数据结构和算法
@@ -66,12 +90,19 @@
 这是一个很重要的问题，可能没有软件开发人员重要，但是对数据结构和算法有很好的理解肯定会让你脱颖而出。以下是一个好的开始:
 
 *   大 O 符号
+
 *   二进位检索
+
 *   数组和链表
+
 *   选择排序
+
 *   快速排序
+
 *   冒泡排序
+
 *   合并排序
+
 *   哈希表
 
 这是一本很棒的书，可以帮助你理解数据结构和算法，[搜索算法:程序员和其他好奇者的图解指南](https://www.amazon.co.uk/Grokking-Algorithms-illustrated-programmers-curious/dp/1617292230)。
@@ -84,13 +115,13 @@
 
 ## 关于 ML 主题的详细注释
 
-**线性回归**
+### 线性回归
 
 我关于线性回归的大部分笔记都是基于《统计学习导论》这本书。
 
 ![](img/7cce6918e37f2896e5ae3ad6d7ed47b0.png)![](img/d50516ed24e2a89641a79e87eac72b7b.png)![](img/6b3f917406a7949528f4d96262cc7a5b.png)![](img/842e46721765d07237f111a1c7fff913.png)![](img/f2b5d0a3b139a086d2e98ea6d37f3952.png)![](img/8ac601b5c6d2f0178dfb27531c6543f6.png)![](img/b5eab4f1b3e1bdb7e628454fabf905fe.png)
 
-**逻辑回归**
+### 逻辑回归
 
 这是一篇关于这方面的好文章:[https://christophm . github . io/interpretable-ml-book/logistic . html](https://christophm.github.io/interpretable-ml-book/logistic.html)
 
@@ -118,21 +149,21 @@
 
 最后，逻辑回归通常需要大样本量。一般准则是，对于模型中的每个独立变量，至少需要 10 个结果最不频繁的案例。
 
-**随机森林**
+### 随机森林
 
 这是一篇关于兰登森林的惊人文章:[https://builtin.com/data-science/random-forest-algorithm](https://builtin.com/data-science/random-forest-algorithm)
 
-**集群**
+### 集群
 
 ![](img/1a5c6172e3c9cb0c0668a81100c30983.png)![](img/e5402ae2965f96ea81d832069cf0b8e4.png)![](img/2d7dbbe1eae6360f3f94bafe8fb48ad3.png)
 
 使用 GMM 有两个主要优势。首先，GMM 在聚类协方差方面比 K-Means 灵活得多；由于标准偏差参数，聚类可以呈现任何椭圆形状，而不局限于圆形。K-Means 实际上是 GMM 的一个特例，其中每个聚类在所有维度上的协方差都接近 0。第二，由于 GMM 使用概率，所以每个数据点可以有多个聚类。因此，如果一个数据点位于两个重叠聚类的中间，我们可以简单地定义它的类别，即 X %属于类别 1，Y %属于类别 2。即 GMM 支持混合会员。
 
-**梯度推进**
+### 梯度推进
 
 这是一篇理解渐变提升的好文章:[https://explained.ai/gradient-boosting/](https://explained.ai/gradient-boosting/)
 
-**自动编码器**
+### 自动编码器
 
 自动编码器是一种无监督的学习技术，其中我们利用神经网络来完成**表示学习**的任务。具体来说，我们将设计一个神经网络架构，以便我们*在网络中施加一个瓶颈，该瓶颈迫使原始输入*的 ***压缩*** *知识表示。如果输入特征彼此独立，这种压缩和随后的重构将是非常困难的任务。然而，如果数据中存在某种结构(即输入要素之间的相关性)，可以学习这种结构，从而在强制输入通过网络瓶颈时加以利用。*
 
@@ -144,7 +175,7 @@
 
 因为神经网络能够学习非线性关系，这可以被认为是 PCA 的更强大(非线性)的推广。PCA 试图发现描述原始数据的低维超平面，而自动编码器能够学习非线性流形(流形在*简单的*术语中被定义为连续、不相交的表面)。
 
-**梯度下降**
+### 梯度下降
 
 梯度下降是一种寻找可微函数局部最小值的优化算法。梯度下降简单地用于找到尽可能最小化成本函数的函数参数(系数)的值。
 
@@ -168,11 +199,12 @@
 
 常见的小批量大小在 50 到 256 之间，但像任何其他机器学习技术一样，没有明确的规则，因为它因不同的应用而异。这是训练神经网络时的首选算法，也是深度学习中最常见的梯度下降类型。
 
-**一次热编码 vs 标签编码**
+### 一次热编码 vs 标签编码
 
 那么，我们应该如何处理分类变量呢？事实证明，处理分类变量有多种方式。在本文中，我将讨论两种最广泛使用的技术:
 
 *   标签编码
+
 *   一键编码
 
 *标签编码*
@@ -236,10 +268,12 @@ print(df.head())
 检查多重共线性的一种常用方法是方差膨胀因子(VIF):
 
 *   VIF=1，非常少的多重共线性
+
 *   VIF <5, Moderate Multicollinearity
+
 *   VIF> 5、极端多重共线性(这是我们必须避免的)
 
-**异常检测**
+### 异常检测
 
 *监督*
 
@@ -250,8 +284,11 @@ print(df.head())
 结构化数据的流行 ML 算法:
 
 *   支持向量机学习
+
 *   k 近邻(KNN)
+
 *   贝叶斯网络
+
 *   决策树
 
 *清洁*
@@ -264,57 +301,112 @@ clean 设置是一种不太理想的情况，在这种情况下，一组数据�
 
 在无监督的设置中，训练数据是无标签的，并且由“名义”和“异常”点组成。
 
+
+
 最困难的情况，也是建模者在不断增加的暗数据量中不断增加的情况，是无监督的实例。在无监督的情况下，数据集没有被标记为标称或异常的部分。没有可以期待结果的基础事实。模型必须向建模者展示什么是反常的，什么是正常的。
 
-*“无监督学习中最常见的任务是聚类、表示学习和密度估计。在所有这些情况下，我们希望在不使用明确提供的标签的情况下了解数据的内在结构。”-* [*德文索尼*](https://towardsdatascience.com/supervised-vs-unsupervised-learning-14f68e32ea8d)
+*“无监督学习中最常见的任务是聚类、表示学习和密度估计。在所有这些情况下，我们希望在不使用明确提供的标签的情况下了解数据的内在结构。”* — [德文索尼](https://towardsdatascience.com/supervised-vs-unsupervised-learning-14f68e32ea8d)
 
 在无监督设置中，需要一组不同的工具来创建非结构化数据的顺序。在非结构化数据中，主要目标是从数据中创建聚类，然后找到少数不属于这些聚类的组。实际上，所有异常检测算法都是某种形式的近似密度估计。
 
-针对非结构化数据的流行 ML 算法有:
+针对非结构化数据的流行 ML 算法有：
 
-*   自组织映射(SOM)
-*   k 均值
-*   c 均值
-*   期望最大化元算法
-*   自适应共振理论
-*   单类支持向量机
+* 自组织映射（SOM）
+* k 均值
+* c 均值
+* 期望最大化元算法
+* 自适应共振理论
+* 单类支持向量机
 
-根据 Dietterich 博士的讲座幻灯片，无监督设置情况下的异常检测策略分为两种情况:
+根据 Dietterich 博士的讲座幻灯片，无监督设置情况下的异常检测策略分为两种情况：
 
-在机器学习不适用的情况下，顶级非 ML 检测算法包括:
+在机器学习不适用的情况下，顶级非 ML 检测算法包括：
 
-*   、隔离林(刘等，2008)
-*   LODA:轻型异常在线检测器(Pevny，2016)
+* 隔离林（刘等，2008）
+* LODA：轻型异常在线检测器（Pevny，2016）
 
-这是一篇关于异常检测的好文章:[https://www . BMC . com/blogs/machine-learning-Anomaly-Detection/](https://www.bmc.com/blogs/machine-learning-anomaly-detection/)
+这是一篇关于异常检测的好文章：[https://www.bmc.com/blogs/machine-learning-anomaly-detection/](https://www.bmc.com/blogs/machine-learning-anomaly-detection/)
 
-**超参数调谐**
+## 超参数调谐
 
-*随机搜索交叉验证*
+### 随机搜索交叉验证
 
-通常，我们对最佳超参数只有一个模糊的概念，因此缩小搜索范围的最佳方法是评估每个超参数的大范围值。使用 Scikit-Learn 的 RandomizedSearchCV 方法，我们可以定义超参数范围的网格，并从网格中随机采样，对每个值组合执行 K 倍 CV。
-
-```
-from sklearn.model_selection import RandomizedSearchCV# Number of trees in random forestn_estimators = [int(x) for x in np.linspace(start = 200, stop = 2000, num = 10)]# Number of features to consider at every splitmax_features = [‘auto’, ‘sqrt’]# Maximum number of levels in treemax_depth = [int(x) for x in np.linspace(10, 110, num = 11)]max_depth.append(None)# Minimum number of samples required to split a nodemin_samples_split = [2, 5, 10]# Minimum number of samples required at each leaf nodemin_samples_leaf = [1, 2, 4]# Method of selecting samples for training each treebootstrap = [True, False]# Create the random gridrandom_grid = {‘n_estimators’: n_estimators,‘max_features’: max_features,‘max_depth’: max_depth,‘min_samples_split’: min_samples_split,‘min_samples_leaf’: min_samples_leaf,‘bootstrap’: bootstrap}pprint(random_grid){‘bootstrap’: [True, False],‘max_depth’: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, None],‘max_features’: [‘auto’, ‘sqrt’],‘min_samples_leaf’: [1, 2, 4],‘min_samples_split’: [2, 5, 10],‘n_estimators’: [200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000]}# Use the random grid to search for best hyperparameters# First create the base model to tunerf = RandomForestRegressor()# Random search of parameters, using 3 fold cross validation,# search across 100 different combinations, and use all available coresrf_random = RandomizedSearchCV(estimator = rf, param_distributions = random_grid, n_iter = 100, cv = 3, verbose=2, random_state=42, n_jobs = -1)# Fit the random search modelrf_random.fit(train_features, train_labels)
-```
-
-RandomizedSearchCV 中最重要的参数是 n_iter，它控制要尝试的不同组合的数量，以及 CV，它是用于交叉验证的折叠数(我们分别使用 100 和 3)。更多的迭代将覆盖更宽的搜索空间，更多的 cv 折叠将减少过度拟合的机会，但提高每个将增加运行时间。机器学习是一个需要权衡的领域，性能与时间是最基本的因素之一。
-
-我们可以通过拟合随机搜索来查看最佳参数:
+通常，我们对最佳超参数只有一个模糊的概念，因此缩小搜索范围的最佳方法是评估每个超参数的大范围值。使用 `Scikit-Learn` 的 `RandomizedSearchCV` 方法，我们可以定义超参数范围的网格，并从网格中随机采样，对每个值组合执行 K 倍 CV。
 
 ```
-rf_random.best_params_{‘bootstrap’: True,‘max_depth’: 70,‘max_features’: ‘auto’,‘min_samples_leaf’: 4,‘min_samples_split’: 10,‘n_estimators’: 400}
+from sklearn.model_selection import RandomizedSearchCV
+# Number of trees in random forest
+n_estimators = [int(x) for x in np.linspace(start = 200, stop = 2000, num = 10)]
+# Number of features to consider at every split
+max_features = ['auto', 'sqrt']
+# Maximum number of levels in tree
+max_depth = [int(x) for x in np.linspace(10, 110, num = 11)]
+max_depth.append(None)
+# Minimum number of samples required to split a node
+min_samples_split = [2, 5, 10]
+# Minimum number of samples required at each leaf node
+min_samples_leaf = [1, 2, 4]
+# Method of selecting samples for training each tree
+bootstrap = [True, False]
+# Create the random grid
+random_grid = {'n_estimators': n_estimators,
+               'max_features': max_features,
+               'max_depth': max_depth,
+               'min_samples_split': min_samples_split,
+               'min_samples_leaf': min_samples_leaf,
+               'bootstrap': bootstrap}
+pprint(random_grid)
+{'bootstrap': [True, False],
+ 'max_depth': [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, None],
+ 'max_features': ['auto', 'sqrt'],
+ 'min_samples_leaf': [1, 2, 4],
+ 'min_samples_split': [2, 5, 10],
+ 'n_estimators': [200, 400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000]}
+# Use the random grid to search for best hyperparameters
+# First create the base model to tune
+rf = RandomForestRegressor()
+# Random search of parameters, using 3 fold cross validation,
+# search across 100 different combinations, and use all available cores
+rf_random = RandomizedSearchCV(estimator = rf, param_distributions = random_grid, n_iter = 100, cv = 3, verbose=2, random_state=42, n_jobs = -1)
+# Fit the random search model
+rf_random.fit(train_features, train_labels)
 ```
 
-*交叉验证网格搜索*
+`RandomizedSearchCV` 中最重要的参数是 `n_iter`，它控制要尝试的不同组合的数量，以及 `CV`，它是用于交叉验证的折叠数（我们分别使用 100 和 3）。更多的迭代将覆盖更宽的搜索空间，更多的 `cv` 折叠将减少过度拟合的机会，但提高每个将增加运行时间。机器学习是一个需要权衡的领域，性能与时间是最基本的因素之一。
 
-随机搜索允许我们缩小每个超参数的范围。既然我们知道了集中搜索的位置，我们就可以显式地指定要尝试的每种设置组合。我们使用 GridSearchCV 来完成这项工作，这种方法不是从分布中随机抽样，而是评估我们定义的所有组合。要使用网格搜索，我们根据随机搜索提供的最佳值制作另一个网格:
+我们可以通过拟合随机搜索来查看最佳参数：
 
 ```
-from sklearn.model_selection import GridSearchCV# Create the parameter grid based on the results of random searchparam_grid = {‘bootstrap’: [True],‘max_depth’: [80, 90, 100, 110],‘max_features’: [2, 3],‘min_samples_leaf’: [3, 4, 5],‘min_samples_split’: [8, 10, 12],‘n_estimators’: [100, 200, 300, 1000]}# Create a based modelrf = RandomForestRegressor()# Instantiate the grid search modelgrid_search = GridSearchCV(estimator = rf, param_grid = param_grid,cv = 3, n_jobs = -1, verbose = 2)
+rf_random.best_params_
+{'bootstrap': True,
+ 'max_depth': 70,
+ 'max_features': 'auto',
+ 'min_samples_leaf': 4,
+ 'min_samples_split': 10,
+ 'n_estimators': 400}
 ```
 
-**精度 vs 召回**
+### 交叉验证网格搜索
+
+随机搜索允许我们缩小每个超参数的范围。既然我们知道了集中搜索的位置，我们就可以显式地指定要尝试的每种设置组合。我们使用 `GridSearchCV` 来完成这项工作，这种方法不是从分布中随机抽样，而是评估我们定义的所有组合。要使用网格搜索，我们根据随机搜索提供的最佳值制作另一个网格：
+
+```
+from sklearn.model_selection import GridSearchCV
+# Create the parameter grid based on the results of random search
+param_grid = {'bootstrap': [True],
+               'max_depth': [80, 90, 100, 110],
+               'max_features': [2, 3],
+               'min_samples_leaf': [3, 4, 5],
+               'min_samples_split': [8, 10, 12],
+               'n_estimators': [100, 200, 300, 1000]}
+# Create a based model
+rf = RandomForestRegressor()
+# Instantiate the grid search model
+grid_search = GridSearchCV(estimator = rf, param_grid = param_grid,
+                           cv = 3, n_jobs = -1, verbose = 2)
+```
+
+## 精度 vs 召回
 
 回忆，或模型在数据集中找到所有相关案例的能力
 
@@ -324,41 +416,41 @@ from sklearn.model_selection import GridSearchCV# Create the parameter grid base
 
 ![](img/cb7f175e7aa37df8a5b1d3f1fc40b12e.png)
 
-**损失函数**
+## 损失函数
 
 使用哪个损失函数？
 
-回归:
+### 回归：
 
-均方误差损失
+**均方误差损失**
 
-*   从数学上讲，如果目标变量的分布是高斯的，那么它就是最大似然推断框架下的首选损失函数。首先要评估的是损失函数，只有在你有充分理由的情况下才会改变。
+* 从数学上讲，如果目标变量的分布是高斯的，那么它就是最大似然推断框架下的首选损失函数。首先要评估的是损失函数，只有在你有充分理由的情况下才会改变。
 
-平均绝对误差损失
+**平均绝对误差损失**
 
-*   在一些回归问题中，目标变量的分布可能主要是高斯分布，但可能有异常值，例如远离平均值的大值或低值。
-*   在这种情况下，平均绝对误差(MAE)损失是一个合适的损失函数，因为它对异常值更稳健。它被计算为实际值和预测值之间的绝对差值的平均值
+* 在一些回归问题中，目标变量的分布可能主要是高斯分布，但可能有异常值，例如远离平均值的大值或低值。
+* 在这种情况下，平均绝对误差（MAE）损失是一个合适的损失函数，因为它对异常值更稳健。它被计算为实际值和预测值之间的绝对差值的平均值
 
-二元分类:
+### 二元分类：
 
-交叉熵
+**交叉熵**
 
-*   交叉熵将计算一个分数，该分数总结了预测类别 1 的实际概率分布和预测概率分布之间的平均差异。分数被最小化，并且完美的交叉熵值是 0。
+* 交叉熵将计算一个分数，该分数总结了预测类别 1 的实际概率分布和预测概率分布之间的平均差异。分数被最小化，并且完美的交叉熵值是 0。
 
-铰链损耗
+**铰链损耗**
 
-*   对于二元分类问题，交叉熵的替代方法是铰链损失函数，主要开发用于支持向量机(SVM)模型。
-*   它适用于目标值在集合{-1，1}中的二元分类。
-*   铰链损失函数鼓励示例具有正确的符号，当实际类值和预测类值之间的符号存在差异时，分配更多的错误。
-*   关于铰链损失的性能报告是混合的，有时在二元分类问题上比交叉熵产生更好的性能。
+* 对于二元分类问题，交叉熵的替代方法是铰链损失函数，主要开发用于支持向量机（SVM）模型。
+* 它适用于目标值在集合{-1，1}中的二元分类。
+* 铰链损失函数鼓励示例具有正确的符号，当实际类值和预测类值之间的符号存在差异时，分配更多的错误。
+* 关于铰链损失的性能报告是混合的，有时在二元分类问题上比交叉熵产生更好的性能。
 
-多类分类:
+### 多类分类：
 
-*   多类交叉熵
+* 多类交叉熵
 
 ## 额外小费
 
-我发现这个 Git 链接非常有用，它非常详细，但是快速浏览一下这个 Git 也不错，[https://github . com/khanhnamle 1994/cracking-the-data-science-interview](https://github.com/khanhnamle1994/cracking-the-data-science-interview)
+我发现这个 Git 链接非常有用，它非常详细，但是快速浏览一下这个 Git 也不错，[https://github.com/khanhnamle1994/cracking-the-data-science-interview](https://github.com/khanhnamle1994/cracking-the-data-science-interview)
 
 ## 临终遗言
 

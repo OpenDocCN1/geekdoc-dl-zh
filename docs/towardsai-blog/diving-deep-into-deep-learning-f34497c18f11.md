@@ -1,3 +1,4 @@
+
 # 深入钻研深度学习
 
 > 原文：<https://pub.towardsai.net/diving-deep-into-deep-learning-f34497c18f11?source=collection_archive---------2----------------------->
@@ -141,6 +142,7 @@ Robina Weermeijer 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medi
 ## 实施梯度下降的步骤
 
 1.  随机初始化值。
+
 2.  更新值。
 
 ![](img/ffd726fadafc6264921fdedfa2f86e9d.png)
@@ -162,8 +164,10 @@ Robina Weermeijer 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medi
 ## 反向传播的步骤
 
 *   我们计算输出的某些损失，并试图找出是谁造成了这种低效率。
+
 *   为此，我们将回溯整个网络。
-*   假设，我们发现第二层(w3h2+b2)对我们的损失负有责任，我们会努力改变它。但是如果我们仔细考虑我们的网络，w3 和 b2 是独立的实体，但是 h2 依赖于 w2、b1 和 h1，h1 进一步依赖于我们的输入，即 x1、x2、x3……，xn。但是由于我们无法控制输入，我们将尝试修改 w1 和 b1。
+
+*   假设，我们发现第二层(`w3h2+b2`)对我们的损失负有责任，我们会努力改变它。但是如果我们仔细考虑我们的网络，`w3`和`b2`是独立的实体，但是`h2`依赖于`w2`、`b1`和`h1`，`h1`进一步依赖于我们的输入，即`x1`、`x2`、`x3`……，`xn`。但是由于我们无法控制输入，我们将尝试修改`w1`和`b1`。
 
 为了计算我们的变化，我们将使用链式法则。
 
@@ -180,9 +184,13 @@ Robina Weermeijer 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medi
 请随意连接:
 
 > *领英~*[https://www.linkedin.com/in/dakshtrehan/](https://www.linkedin.com/in/dakshtrehan/)
+
 > 
+
 > *insta gram ~*[*https://www.instagram.com/_daksh_trehan_/*](https://www.instagram.com/_daksh_trehan_/)
+
 > 
+
 > *Github ~*[https://github.com/dakshtrehan](https://github.com/dakshtrehan)
 
 关注更多机器学习/深度学习博客。

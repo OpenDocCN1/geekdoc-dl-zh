@@ -1,3 +1,4 @@
+
 # 斯坦福大学 2020 年 AIMI 研讨会综述
 
 > 原文：<https://pub.towardsai.net/stanfords-2020-aimi-symposium-a-brief-summary-af7f914252af?source=collection_archive---------5----------------------->
@@ -58,4 +59,4 @@
 
 关于本次活动的议程、演讲人和一般信息，请访问:[https://aimi . Stanford . edu/news-events/aimi-symposium/overview](https://aimi.stanford.edu/news-events/aimi-symposium/overview)
 
-对于活动的现场录音(将在几周内上传)，请访问:【https://www.youtube.com/channel/UCiHlZ1osvJ_1C8K5MCnJp7w 
+对于活动的现场录音(将在几周内上传)，请访问:【https://www.youtube.com/channel/UCiHlZ1osvJ_1C8K5MCnJp7w

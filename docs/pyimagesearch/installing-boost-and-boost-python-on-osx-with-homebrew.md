@@ -1,3 +1,4 @@
+
 # 用自制软件在 OSX 上安装 boost 和 boost-python
 
 > 原文：<https://pyimagesearch.com/2015/04/27/installing-boost-and-boost-python-on-osx-with-homebrew/>
@@ -20,13 +21,13 @@ aroy 和 dlib 只是需要使用 boost 的包的两个例子(如果需要 python
 
 无论如何，让我们开始这个教程吧——我已经浪费了足够多的时间来解决这个问题，我也不想浪费你的时间！
 
-# 什么是自制？
+## 什么是自制？
 
 [家酿](http://brew.sh/)是“OSX 缺失的包装经理”。它使得安装和管理默认苹果安装的软件包*而不是*变得轻而易举，就像 Debian `apt-get`一样。
 
 注意:将家酿和 apt-get 进行比较并不完全公平，但是如果这是你第一次听说家酿，这种比较就足够了。
 
-# 什么是 boost 和 boost-python？
+## 什么是 boost 和 boost-python？
 
 Boost 是一个经过同行评审的(也就是非常高质量的)C++库的集合，它可以帮助程序员和开发人员避免重复劳动。Boost 提供了线性代数、多线程、基本图像处理和单元测试等实现。
 
@@ -44,11 +45,11 @@ Boost 是一个经过同行评审的(也就是非常高质量的)C++库的集合
 
 事实上，这正是骚扰包所做的。虽然这个包是 pip 可安装的，但是它需要 boost 和 boost-python 才能被编译和安装。
 
-# 用自制软件在 OSX 上安装 boost 和 boost-python
+## 用自制软件在 OSX 上安装 boost 和 boost-python
 
 现在我们已经有了一些基本的术语，让我们继续安装我们的软件包。
 
-## 步骤 1:安装自制软件
+### 步骤 1:安装自制软件
 
 安装家酿不能更容易。
 
@@ -56,12 +57,11 @@ Boost 是一个经过同行评审的(也就是非常高质量的)C++库的集合
 
 ```py
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-
 ```
 
 *注:* *这篇博文写于 2015 年 1 月。一定要访问家酿主页，使用家酿社区提供的最新安装脚本。*
 
-## 第二步:更新自制软件
+### 第二步:更新自制软件
 
 现在您已经安装了 Homebrew，您需要更新它并获取最新的包(即“formula”)定义。这些公式只是关于如何安装给定库或包的简单说明。
 
@@ -69,10 +69,9 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 
 ```py
 $ brew update
-
 ```
 
-## 步骤 3:安装 Python
+### 步骤 3:安装 Python
 
 用系统 Python 作为你的主要解释器是不好的形式。如果你打算使用 [virtualenv](http://docs.python-guide.org/en/latest/dev/virtualenvs/) ，这一点尤其正确。
 
@@ -80,10 +79,9 @@ $ brew update
 
 ```py
 $ brew install python
-
 ```
 
-## 步骤 4:安装 boost
+### 步骤 4:安装 boost
 
 到目前为止一切顺利。但是现在是时候安装 boost 了。
 
@@ -93,7 +91,6 @@ $ brew install python
 
 ```py
 $ brew install boost --with-python
-
 ```
 
 你看到那面旗了吗？
@@ -106,18 +103,17 @@ $ brew install boost --with-python
 
 此外，在 boost 下载、编译和安装时，您可能想出去散散步。这是一个很大的图书馆，如果你热衷于优化你工作日的时间(像我一样)，那么我强烈建议你转换环境，做一些其他的工作。
 
-## 步骤 5:安装 boost-python
+### 步骤 5:安装 boost-python
 
 既然已经安装了 boost，我们也可以安装 boost-python 了:
 
 ```py
 $ brew install boost-python
-
 ```
 
 boost-python 包的安装速度应该比 boost 快得多，但是您可能还是想为自己泡一杯咖啡，尤其是如果您的系统很慢的话。
 
-## 步骤 6:确认安装了 boost 和 boost-python
+### 步骤 6:确认安装了 boost 和 boost-python
 
 确保安装了 boost 和 boost-python:
 
@@ -125,12 +121,11 @@ boost-python 包的安装速度应该比 boost 快得多，但是您可能还是
 $ brew list | grep 'boost'
 boost
 boost-python
-
 ```
 
 从我的终端输出可以看到，boost 和 boost-python 都已经成功安装(当然前提是你没有从上面的步骤中得到任何错误)。
 
-# 已经在用 Python + virtualenv 了？继续读。
+## 已经在用 Python + virtualenv 了？继续读。
 
 哦，你以为我们结束了？
 
@@ -140,11 +135,11 @@ boost-python
 
 *注意:如果你还没有使用`virtualenv`和`virtualenvwrapper`来管理你的 Python 包，这是你应该认真考虑的事情。相信我，这让你的生活变得简单多了。*
 
-## 新虚拟环境:
+### 新虚拟环境:
 
 如果你正在创建一个新的虚拟环境，你就可以开始了。不需要额外的工作，一切都将顺利开箱。
 
-## 现有虚拟设备:
+### 现有虚拟设备:
 
 **那么让我告诉你一些你已经知道的事情:**当我们构建一个虚拟环境时，我们的 Python 可执行文件，连同相关的库、includes 和 site-packages 被克隆并隔离到它们自己的独立环境中。
 
@@ -161,7 +156,7 @@ boost-python
 
 执行完这些步骤后，您的新 virtualenv 将拥有 boost-python 绑定。希望你不会像我一样浪费太多时间。
 
-# 一个恼人例子
+## 一个恼人例子
 
 现在我们已经安装了 boost 和 boost-python，让我们使用[骚扰包](https://github.com/spotify/annoy)对它们进行测试。
 
@@ -174,7 +169,6 @@ $ mkvirtualenv annoy
 ...
 $ pip install numpy annoy
 ...
-
 ```
 
 现在我们的包已经安装好了，让我们用 128-D 创建 1，000 个随机向量。我们将把这些向量传递给 Annoy，并使用 10 棵树构造我们的嵌入:
@@ -188,7 +182,6 @@ $ pip install numpy annoy
 ...     ann.add_item(i, row.tolist())
 ... 
 >>> ann.build(10)
-
 ```
 
 现在我们的嵌入已经创建好了，让我们找到列表中第一个向量的 10 个(近似)最近的邻居:
@@ -196,7 +189,6 @@ $ pip install numpy annoy
 ```py
 >>> ann.get_nns_by_item(0, 10)
 [0, 75, 934, 148, 506, 915, 392, 849, 602, 95]
-
 ```
 
 我们还可以找到不属于索引的最近邻居:
@@ -204,14 +196,13 @@ $ pip install numpy annoy
 ```py
 >>> ann.get_nns_by_vector(np.random.normal(size=(128,)).tolist(), 10)
 [176, 594, 742, 215, 478, 903, 516, 413, 484, 480]
-
 ```
 
 那么，如果您试图在没有安装 boost 和 boost-python 的情况下执行这段代码，会发生什么情况呢？
 
 您的代码会在`get_nns_by_item`和`get_nns_by_vector`函数中出现 segfault。如果您使用的是 [dlib](http://dlib.net/) ，那么您会在导入过程中出现 segfault。一定要牢记在心。如果你在运行这些函数的时候出现了问题，那么你的 boost 和 boost-python 安装就有问题了。
 
-# 摘要
+## 摘要
 
 在这篇博文中，我回顾了如何使用自制软件在 OSX 上安装 [boost](http://www.boost.org/) 和 [boost-python](http://www.boost.org/doc/libs/1_57_0/libs/python/doc/index.html) 。
 

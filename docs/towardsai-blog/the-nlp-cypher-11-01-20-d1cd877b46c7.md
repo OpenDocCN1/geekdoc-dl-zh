@@ -1,4 +1,6 @@
-# NLP 密码| 11.01.20
+
+
+# NLP 密码 | 11.01.20
 
 > 原文：<https://pub.towardsai.net/the-nlp-cypher-11-01-20-d1cd877b46c7?source=collection_archive---------2----------------------->
 
@@ -16,7 +18,7 @@
 
 ### 存储库，包含收到的 DMCA 撤下通知的文本。GitHub 不认可或采用任何包含在…
 
-github.com](https://github.com/github/dmca/blob/master/2020/10/2020-10-23-RIAA.md) 
+github.com](https://github.com/github/dmca/blob/master/2020/10/2020-10-23-RIAA.md)
 
 自从发布撤下通知后，黑客们疯狂地在网上镜像了无数的“youtube.dl”转发(史翠珊效应)。他们甚至使用隐写术在图片源代码中嵌入视频😭😭😭。(安全工程师兰斯·维克在[推特](https://twitter.com/lrvick)上发飙，他的帖子堪称传奇。)
 
@@ -44,7 +46,7 @@ github.com](https://github.com/github/dmca/blob/master/2020/10/2020-10-23-RIAA.m
 
 ### TPLinker 是一个处理关系重叠和嵌套实体问题的联合抽取模型，不受
 
-github.com](https://github.com/131250208/TPlinker-joint-extraction) 
+github.com](https://github.com/131250208/TPlinker-joint-extraction)
 
 **TweetEval:推文分类的统一基准和对比评估**
 
@@ -62,7 +64,7 @@ github.com](https://github.com/131250208/TPlinker-joint-extraction)
 
 ### 这是 TweetEval 基准的存储库(EMNLP 2020 的发现)。TweetEval 由七个异质的…
 
-github.com](https://github.com/cardiffnlp/tweeteval) 
+github.com](https://github.com/cardiffnlp/tweeteval)
 
 **XClass:监督极弱的文本分类**
 
@@ -70,7 +72,7 @@ github.com](https://github.com/cardiffnlp/tweeteval)
 
 ### XClass:监督极弱的文本分类我们的论文在这里。我们提出的任务是:文本…
 
-github.com](https://github.com/ZihanWangKi/XClass) 
+github.com](https://github.com/ZihanWangKi/XClass)
 
 **TopicModel4J:一个用于主题模型的 Java 包**
 
@@ -80,18 +82,18 @@ github.com](https://github.com/ZihanWangKi/XClass)
 
 ### TopicModel4J:一个用于主题模型的 Java 包(包含 LDA，LDA 的折叠变分贝叶斯推理…
 
-github.com](https://github.com/soberqian/TopicModel4J) 
+github.com](https://github.com/soberqian/TopicModel4J)
 
 **FastFormers:用于自然语言理解的高效转换器模型**
 
 > 微软声称他们的 FastFormers 库在 CPU 推理上可以实现 233.87 倍的加速。该库建立在来自 HuggingFace 的[变形金刚](https://github.com/huggingface/transformers)、来自王敬实的 [onnxruntime](https://github.com/Microsoft/onnxruntime) 、[变形金刚](https://github.com/W4ngatang/transformers/tree/superglue)、 [FBGEMM](https://github.com/pytorch/FBGEMM) 、 [TinyBERT](https://github.com/huawei-noah/Pretrained-Language-Model/tree/master/TinyBERT) 等之上。
-> 
+
 > 当你在训练模型时，他们在报告中强调了一些快速推断的技巧:
-> 
+
 > *提示 1。*这个库是基于变形金刚的，所以你可以使用 huggingface 预先训练好的模型。((例如，为- model_name_or_path 设置`distilroberta-base`以使用[distilloberta-base](https://huggingface.co/distilroberta-base)))(也就是说，您可以访问模型的精华版本和大量选项)。
-> 
+
 > *提示二。*在微调模型之前，可以将激活函数改为 ReLU，以获得更好的推理速度。为此，您可以下载您的模型的配置文件，并手动将其更改为`relu`(对于 BERT 和 ReBERTa 模型为`hidden_act`)。然后，您可以通过添加参数(- config_name)来指定配置文件。
-> 
+
 > *提示 3。*根据任务和使用的模型，如果更准确，您可以添加 do _ lower _ case。
 
 repo 很好地突出了最近和趋势的压缩/优化方法，以实现更快的推断，如剪枝、蒸馏和 onnx 图。
@@ -100,25 +102,25 @@ repo 很好地突出了最近和趋势的压缩/优化方法，以实现更快�
 
 ### FastFormers 提供了一套配方和方法来实现变压器模型的高效推理。
 
-github.com](https://github.com/microsoft/fastformers) 
+github.com](https://github.com/microsoft/fastformers)
 
 **深度学习框架，通过财报电话会议衡量公司的数字战略**
 
 > 如题所示，他们使用文本分类器，根据财报电话会议记录来衡量公司的数字战略。他们是这样做的:
-> 
+
 > 1.将大约 5000 份收益电话会议记录从 pdf 格式转换为单一数据框架。
-> 
+
 > 2.构建了两个文本分类器来对数字策略及其成熟度进行分类(基于方面的成熟度分析)。
-> 
+
 > 3.对分类结果进行聚类，以确定《财富》全球 500 强公司的数字战略模式。
-> 
+
 > 4.可视化数字策略模式。
 
 ![](img/4d35009d42d1d667ace7b17f123f0c18.png)[](https://github.com/alali3030/earnings_calls_NLP) [## alali 3030/income _ calls _ NLP
 
 ### Al-Ali，A. G .，Sull，d .和 Phaal，R. (2020)用于衡量公司数字战略的深度学习框架…
 
-github.com](https://github.com/alali3030/earnings_calls_NLP) 
+github.com](https://github.com/alali3030/earnings_calls_NLP)
 
 **可解释的自动化医疗编码**
 
@@ -126,7 +128,7 @@ github.com](https://github.com/alali3030/earnings_calls_NLP)
 
 ### 这个项目提出了一个可解释的自动医疗编码方法的基础上，分层标签式的注意…
 
-github.com](https://github.com/acadTags/Explainable-Automated-Medical-Coding) 
+github.com](https://github.com/acadTags/Explainable-Automated-Medical-Coding)
 
 # 熊猫数据阅读器
 
@@ -152,7 +154,7 @@ github.com](https://github.com/acadTags/Explainable-Automated-Medical-Coding)
 
 ### 函数，并将来自各种互联网来源的数据提取到 pandas DataFrame 中。目前…
 
-熊猫-datareader.readthedocs.io](https://pandas-datareader.readthedocs.io/en/latest/remote_data.html) 
+熊猫-datareader.readthedocs.io](https://pandas-datareader.readthedocs.io/en/latest/remote_data.html)
 
 # 基准变压器
 
@@ -162,7 +164,7 @@ github.com](https://github.com/acadTags/Explainable-Automated-Medical-Coding)
 
 ### 使用在提交 c3466da 时编译的 pytorch 源代码来获得 Ampere 支持。
 
-github.com](https://github.com/eugeneware/benchmark-transformers) 
+github.com](https://github.com/eugeneware/benchmark-transformers)
 
 # 金融硕士
 
@@ -172,7 +174,7 @@ github.com](https://github.com/eugeneware/benchmark-transformers)
 
 ### 随着公司努力提高竞争力，人工智能(AI)和机器学习的规模越来越大…
 
-perspectives.refinitiv.com](https://perspectives.refinitiv.com/ai-digitalization/machine-learning-new-research-reveals-is-maturing-in-finance/) 
+perspectives.refinitiv.com](https://perspectives.refinitiv.com/ai-digitalization/machine-learning-new-research-reveals-is-maturing-in-finance/)
 
 # Primer 和五角大楼👁
 
@@ -184,7 +186,7 @@ perspectives.refinitiv.com](https://perspectives.refinitiv.com/ai-digitalization
 
 ### 九月，阿塞拜疆和亚美尼亚因纳戈尔诺-卡拉巴赫——高加索地区的一块有争议的领土——重新开战
 
-www.wired.com](https://www.wired.com/story/ai-helping-pentagon-assess-disinfo-campaigns/) 
+www.wired.com](https://www.wired.com/story/ai-helping-pentagon-assess-disinfo-campaigns/)
 
 # 软件更新
 
@@ -192,41 +194,35 @@ www.wired.com](https://www.wired.com/story/ai-helping-pentagon-assess-disinfo-ca
 
 用于分布式培训的分布式数据并行(DDP)和远程过程调用(RPC)是亮点:
 
-[](https://github.com/pytorch/pytorch/releases/tag/v1.7.0) [## 发布 PyTorch 1.7 发布 w/ CUDA 11，FFT 的新 API，Windows 对分布式的支持…
 
-### 重点介绍向后不兼容的变化新功能改进性能文档 PyTorch 1.7 版本…
 
-github.com](https://github.com/pytorch/pytorch/releases/tag/v1.7.0) 
+
+# 发布 PyTorch 1.7：支持 CUDA 11、FFT 新 API、Windows 分布式训练等
+
+[PyTorch 1.7 发布公告](https://github.com/pytorch/pytorch/releases/tag/v1.7.0)重点介绍了向后不兼容的变化、新功能、性能改进和文档更新。
 
 **AI2**
 
-[](https://github.com/allenai/allennlp/releases/tag/v1.2.0) [## allenai/allennlp 版本 1.2.0
+[AllenNLP 1.2.0 发布公告](https://github.com/allenai/allennlp/releases/tag/v1.2.0)围绕可选`[T]`类型的使用实施了更严格的类型要求，并改变了懒惰类型的行为。
 
-### 围绕可选[T]类型的使用实施了更严格的类型要求。改变了懒惰类型的行为…
+# 本周数据集：Multi-XScience
 
-github.com](https://github.com/allenai/allennlp/releases/tag/v1.2.0) 
+## 这是什么？
 
-# 本周数据集:多学科
+“从科学文章中创建的大规模多文档摘要数据集。Multi-XScience 引入了一项具有挑战性的多文档摘要任务：根据论文的摘要及其引用的文章撰写论文的相关工作部分。”
 
-# 这是什么？
+## 它在哪里？
 
-“从科学文章中创建的大规模多文档摘要数据集。Multi-XScience 引入了一项具有挑战性的多文档摘要任务:根据论文的
-摘要及其引用的文章撰写论文的相关工作部分
+[Multi-XScience 数据集仓库](https://github.com/yaolu/Multi-XScience)（EMNLP 2020 论文的数据集，用于极端多文档摘要的大规模数据集）。
 
-# 它在哪里？
+![Multi-XScience 数据集示意图](img/b9b53052c30469a75d186a28967ba6b4.png)
 
-[](https://github.com/yaolu/Multi-XScience) [## 姚橹/多学科
-
-### EMNLP 2020 论文的数据集，Multi-XScience:一个用于极端多文档摘要的大规模数据集…
-
-github.com](https://github.com/yaolu/Multi-XScience) ![](img/b9b53052c30469a75d186a28967ba6b4.png)
-
-神话；传奇
+---
 
 > *每周日，我们都会对来自世界各地研究人员的 NLP 新闻和代码进行一次每周综述。*
-> 
-> *如需完整报道，请关注我们的 Twitter:*[*@ Quantum _ Stat*](http://twitter.com/Quantum_Stat)
+>
+> *如需完整报道，请关注我们的 Twitter：* [@Quantum_Stat](http://twitter.com/Quantum_Stat)
 
-![](img/4974f228be36375dc406465734f0ee52.png)
+![Quantum Stat 标志](img/4974f228be36375dc406465734f0ee52.png)
 
 [www.quantumstat.com](http://www.quantumstat.com/)

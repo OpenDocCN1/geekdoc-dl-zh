@@ -1,3 +1,4 @@
+
 # 如何在 Python 3 中加载 Python 2 PyTorch 检查点
 
 > 原文：<https://www.dlology.com/blog/how-to-load-python-2-pytorch-checkpoint-in-python-3-1/>
@@ -41,10 +42,13 @@ UnicodeDecodeError: 'ascii' codec can't decode byte 0x8c in position 16: ordinal
 下面是 Google Colab 上的 Python 2.x [笔记本](https://colab.research.google.com/drive/1HTLXRWFAdJToz8_T11gbMDNfHdnj5jaG)供你参考。
 
 *   标签:
+
 *   [深度学习](/blog/tag/deep-learning/)，
+
 *   [教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/how-to-load-python-2-pytorch-checkpoint-in-python-3-1/&text=How%20to%20load%20Python%202%20PyTorch%20checkpoint%20in%20Python%203) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/how-to-load-python-2-pytorch-checkpoint-in-python-3-1/)
 
 *   [←如何在 TensorFlow 中运行 GPU 加速信号处理](/blog/how-to-run-gpu-accelerated-signal-processing-in-tensorflow/)
+
 *   [如何将训练好的 Keras 模型转换成单个 TensorFlow。pb 文件并进行预测→](/blog/how-to-convert-trained-keras-model-to-tensorflow-and-make-prediction/)

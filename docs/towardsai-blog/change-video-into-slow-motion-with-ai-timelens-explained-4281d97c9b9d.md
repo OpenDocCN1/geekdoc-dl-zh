@@ -1,8 +1,9 @@
+
 # 用 AI 把视频换成慢动作！TimeLens 解释道
 
 > 原文：<https://pub.towardsai.net/change-video-into-slow-motion-with-ai-timelens-explained-4281d97c9b9d?source=collection_archive---------2----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
 ## Time Lens 可以理解视频帧之间的粒子运动，以我们肉眼无法看到的速度重建真实发生的事情。
 
@@ -73,13 +74,17 @@ Time Lens 利用这两种类型的相机，即帧相机和事件相机，使用�
 ## 支持我:
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在 [**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 上订阅我的频道。
+
 *   在经济上支持我在 [**地区**](https://www.patreon.com/whatsai) 的工作
+
 *   在 [**中**](https://whats-ai.medium.com/) 跟我来
 
 ## 参考资料:
 
 阅读全文:[https://www.louisbouchard.ai/timelens](https://www.louisbouchard.ai/timelens)
+
 官方代号:[https://github.com/uzh-rpg/rpg_timelens](https://github.com/uzh-rpg/rpg_timelens)
+
 参考:斯捷潘·图利亚科夫*、丹尼尔·格赫里希*、斯塔马蒂亚斯·乔戈里斯、朱利叶斯·埃尔巴希、马蒂亚斯·格赫里希、元佑·李、大卫·斯卡拉穆扎、TimeLens:基于事件的视频帧插值，IEEE 计算机视觉和模式识别大会(CVPR)，纳什维尔，2021 年，
 
 [http://rpg.ifi.uzh.ch/docs/CVPR21_Gehrig.pdf](http://rpg.ifi.uzh.ch/docs/CVPR21_Gehrig.pdf)

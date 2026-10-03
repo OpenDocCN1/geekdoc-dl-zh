@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:29
-
--->
 
 # [Hacking git-rerere](http://blog.ezyang.com/2010/01/hacking-git-rerere/)：ezyang 的博客
 
@@ -27,7 +21,6 @@ string_list_insert(path, rr)->util = hex;
 if (mkdir(git_path("rr-cache/%s", hex), 0755))
         continue;
 handle_file(path, NULL, rerere_path(hex, "preimage"));
-
 ```
 
 最后三行访问了（现在共享的）`rr-cache`目录，并且`handle_file`将尝试写出文件`rr-cache/$HEX/preimage`的预影像内容；如果两个实例同时运行`handle_file`，则此文件将被覆盖。
@@ -37,18 +30,16 @@ handle_file(path, NULL, rerere_path(hex, "preimage"));
 ```
 static int handle_file(const char *path,
          unsigned char *sha1, const char *output)
-
 ```
 
 第一个参数是从中读取冲突标记的路径，是必需的。`sha1`和`output`是可选的；如果`output`不为 NULL，则其包含整个文件的内容，*减去*任何 diff3 冲突部分（由`|||||||`和`=======`分隔）；如果`sha1`不为 NULL，则写入其内容的 20 字节二进制摘要，这些内容`output`本来会收到。于是，世界恢复了平衡。
 
-*附录*
+## 附录
 
 Anders 提出了一个有趣的问题，即两个进程是否将相同内容写入同一个文件是否真的是竞争安全的。事实上，有一个非常相似的情况涉及到两个进程将相同内容写入同一个文件，这是竞争条件的一个经典例子：
 
 ```
 ((echo "a"; sleep 1; echo "b") & (echo "a"; sleep 1; echo "b")) > test
-
 ```
 
 在正常情况下，测试的内容是：
@@ -58,7 +49,6 @@ a
 a
 b
 b
-
 ```
 
 但是偶尔会出现其中一个进程输掉比赛的情况，你会得到：
@@ -67,7 +57,6 @@ b
 a
 a
 b
-
 ```
 
 因为写入和更新文件偏移量的非原子组合。
@@ -76,7 +65,6 @@ b
 
 ```
 ((echo "a"; sleep 1; echo "b") > test & (echo "a"; sleep 1; echo "b") > test)
-
 ```
 
 其内容（据我所知）无疑是：
@@ -84,7 +72,7 @@ b
 ```
 a
 b
-
 ```
 
 现在，POSIX 实际上并没有说明如果两个写入相同偏移量相同内容的情况会发生什么。然而，简单的测试似乎表明，Linux 和 ext3 能够更强地保证写入相同值不会导致随机损坏（注意，如果文件的内容不同，则可能会有任何组合，这是实际中的情况）。
+

@@ -1,3 +1,5 @@
+
+
 # hack with assembly ai:hawk hacks 2022
 
 > 原文：<https://www.assemblyai.com/blog/hack-with-assemblyai-hawkhacks-2022/>
@@ -37,3 +39,4 @@
 Vivy.ai 的创造者使用了一个基本的 discord bot 来促进人工智能的开发，并使用 AssemblyAI 进行语音到文本的转录，使用 GPT-3 生成上下文响应。
 
 在未来，创作者计划创造一个余薇薇的 3D 模型，让她“说话”，甚至可能训练她唱歌。
+

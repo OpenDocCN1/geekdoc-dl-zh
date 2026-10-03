@@ -1,3 +1,5 @@
+
+
 # 充分解释了 Linux 中 Cat、Touch、Vi/Vim 和 Nano 之间的区别
 
 > 原文：<https://pub.towardsai.net/programming-1b3abb819e2e?source=collection_archive---------0----------------------->
@@ -61,12 +63,12 @@ UNIX
 ```
 
 *   **/home:** 其他用户的主目录
-*   **/root:**root 用户的主目录
+*   **/root:** root 用户的主目录
 *   **/boot:** 包含 Linux 的可引导文件
 *   **/etc:** 包含所有配置文件
 *   **/usr:** 默认情况下，软件安装在此目录中
 *   **/bin:** 包含包括根用户在内的所有用户使用的命令
-*   **/sbin** :包含唯一根用户使用的命令
+*   **/sbin:** 包含唯一根用户使用的命令
 *   **/dev:** 基本设备文件，包括终端设备或任何其他连接到系统的设备。
 
 ```
@@ -81,7 +83,7 @@ UNIX
 > ***Cat、Touch、Vi/Vim、Nano 的区别***
 
 *   Linux 是区分大小写的
-*   普通用户使用美元($)符号，根用户使用井号(#)。
+*   普通用户使用美元（`$`）符号，根用户使用井号（`#`）。
 
 ```
 ]$      -----> This is a normal userChange to root user
@@ -118,7 +120,7 @@ pub.towardsai.net](/introduction-to-hadoop-ecosystem-206b7f58f001)
 
 ## Cat 命令
 
-cat 命令是最通用的工具之一，但它确实是将标准输入复制到标准输出。它主要用于连接文件。
+`cat`命令是最通用的工具之一，但它确实是将标准输入复制到标准输出。它主要用于连接文件。
 
 **卡特彼勒命令功能**
 
@@ -131,7 +133,7 @@ cat
  |--> tac: to see the content in the bottom to top approach
 ```
 
-使用 cat 命令创建文件并写入内容
+使用`cat`命令创建文件并写入内容
 
 ```
 ]# cat >file1
@@ -180,7 +182,7 @@ touch
  |--> update only access time and modify time of a file
 ```
 
-当我们用 touch 创建一个文件时，我们也获得了文件的时间戳。我们可以使用这三个函数来访问、修改和更改文件时间戳。
+当我们用`touch`创建一个文件时，我们也获得了文件的时间戳。我们可以使用这三个函数来访问、修改和更改文件时间戳。
 
 ```
 ]# touch file1
@@ -192,21 +194,21 @@ touch
 
 **时间戳树如下所示:**
 
-*   **访问时间:**最后一次访问文件的时间和更改访问时间。看到这一点的命令如下所示:
+*   **访问时间:** 最后一次访问文件的时间和更改访问时间。看到这一点的命令如下所示:
 
 ```
 ]# touch -a filename
 ```
 
-*   **修改时间:**最后一次访问文件的时间和修改时间。看到这一点的命令如下所示:
+*   **修改时间:** 最后一次访问文件的时间和修改时间。看到这一点的命令如下所示:
 
 ```
 touch -m filename
 ```
 
-*   **更改时间:**文件元数据最后一次更改的时间。
+*   **更改时间:** 文件元数据最后一次更改的时间。
 
-使用 stat 命令查看文件的时间戳，如下所示:
+使用`stat`命令查看文件的时间戳，如下所示:
 
 ```
 stat file1
@@ -226,16 +228,16 @@ pub.towardsai.net](/are-you-switching-careers-to-data-science-and-machine-learni
 *   它用于编辑文件的内容。
 *   它可以在所有版本的 Linux 上运行。
 
-Vi 是一个标准，而 Nano 必须依赖于我们使用的 Linux 才能使用。Vi 编辑器比其他命令稍微复杂一点。
+`Vi`是一个标准，而`Nano`必须依赖于我们使用的 Linux 才能使用。`Vi`编辑器比其他命令稍微复杂一点。
 
 要保存并退出，我们有如下所示的命令:
 
-*   :w —保存文件
-*   :wq 或:x —保存并退出文件
-*   :q —退出文件
-*   :q！—让部队退出而不保存
+*   `:w` —保存文件
+*   `:wq` 或 `:x` —保存并退出文件
+*   `:q` —退出文件
+*   `:q!` —让部队退出而不保存
 
-要创建一个文件，我们使用 vi 命令，一个新的窗口框出现，写入内容如下所示:
+要创建一个文件，我们使用`vi`命令，一个新的窗口框出现，写入内容如下所示:
 
 ```
 ]# vi file1
@@ -249,12 +251,12 @@ Vi 是一个标准，而 Nano 必须依赖于我们使用的 Linux 才能使用�
 *   写完内容后，按下键盘上的`esc`，如果我们注意到底部的插页会消失。
 *   现在要保存并退出文件，写`:wq`并回车。
 
-要使用 cat 命令而不是 vi 来查看文件的内容，编辑器将再次打开。
+要使用`cat`命令而不是`vi`来查看文件的内容，编辑器将再次打开。
 
 ## 纳米指令
 
 *   它还用于创建文件。
-*   它没有 Vi 编辑器复杂。
+*   它没有`Vi`编辑器复杂。
 
 使用以下命令创建文件
 
@@ -266,9 +268,9 @@ Vi 是一个标准，而 Nano 必须依赖于我们使用的 Linux 才能使用�
 
 作者的照片
 
-在这里，我们不需要像在 Vi 编辑器中那样按`i`之类的键。只需编写`ctlr+c`即可从编辑器窗口退出。
+在这里，我们不需要像在`Vi`编辑器中那样按`i`之类的键。只需编写`ctlr+c`即可从编辑器窗口退出。
 
-注意:创建文件的另一个命令只是为了传递消息，即 echo 命令。它用于向其他用户反映消息。
+注意:创建文件的另一个命令只是为了传递消息，即`echo`命令。它用于向其他用户反映消息。
 
 ```
 ]# echo "Hello Everyone">file1
@@ -296,3 +298,4 @@ Vi 是一个标准，而 Nano 必须依赖于我们使用的 Linux 才能使用�
 9\. [NumPy: Zero to Hero with Python](https://medium.com/towards-artificial-intelligence/numpy-zero-to-hero-with-python-d135f57d6082?source=friends_link&sk=45c0921423cdcca2f5772f5a5c1568f1)
 10\. [Confusion Matrix in Machine Learning](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)
 ```
+

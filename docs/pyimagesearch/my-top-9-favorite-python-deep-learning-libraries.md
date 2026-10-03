@@ -1,3 +1,4 @@
+
 # 我最喜欢的 9 个 Python 深度学习库
 
 > 原文：<https://pyimagesearch.com/2016/06/27/my-top-9-favorite-python-deep-learning-libraries/>
@@ -28,13 +29,13 @@
 
 第二部分深入到我个人最喜欢的深度学习库**，我经常使用*(提示:Keras、mxnet 和 sklearn-theano)。***
 
- ***最后，我提供了一个“额外奖励”部分，用于我(1)很长时间没有使用，但仍然认为您可能会发现有用的库，或者(2)我还没有尝试过，但看起来很有趣的库。
+*** 最后，我提供了一个“额外奖励”部分，用于我(1)很长时间没有使用，但仍然认为您可能会发现有用的库，或者(2)我还没有尝试过，但看起来很有趣的库。
 
 让我们开始吧！
 
 ### 首先:
 
-#### 1.[咖啡](http://caffe.berkeleyvision.org/)
+#### 1. [咖啡](http://caffe.berkeleyvision.org/)
 
 提到“深度学习库”而不提到 Caffe 几乎是不可能的。事实上，既然你现在正在阅读深度学习图书馆，我敢打赌你已经听说过 Caffe。
 
@@ -48,11 +49,11 @@ Caffe 是由伯克利视觉和学习中心(BVLC)开发的深度学习框架。�
 
 我把 Caffe 列入这个列表的原因是因为它几乎在所有地方都被使用*。您在一个名为`.prototxt`配置文件的类似 JSON 的纯文本文件中定义您的模型架构和求解器方法。Caffe 二进制文件获取这些`.prototxt`文件并训练你的网络。在 Caffe 完成训练后，您可以使用您的网络，通过 Caffe 二进制文件对新图像进行分类，或者更好的是，通过 Python 或 MATLAB APIs。*
 
- *虽然我喜欢 Caffe 的性能(它在 K40 GPU 上每天可以处理*6000 万张图像*，但我不像 Keras 或 mxnet 那样喜欢它。
+* 虽然我喜欢 Caffe 的性能(它在 K40 GPU 上每天可以处理*6000 万张图像*，但我不像 Keras 或 mxnet 那样喜欢它。
 
 主要原因是在`.prototxt`文件中构建一个架构会变得非常单调乏味。更重要的是，**用 Caffe *调优超参数不能*通过编程*！由于这两个原因，我倾向于使用允许我在基于 Python 的 API 中实现端到端网络(包括交叉验证和超参数调优)的库。***
 
-#### 2.[theno](http://deeplearning.net/software/theano/)
+#### 2. [theno](http://deeplearning.net/software/theano/)
 
 我先说 ***Theano 很美。*** 没有 Theano，我们就不会有*接近*我们今天所做的深度学习库(特别是 Python)的数量。同样，如果没有 NumPy，我们就不会有 SciPy、scikit-learn 和 scikit-image，这同样适用于深度学习的 no 和更高级别的抽象。
 
@@ -74,7 +75,7 @@ Caffe 是由伯克利视觉和学习中心(BVLC)开发的深度学习框架。�
 
 就我个人而言，我更愿意使用像 Keras 这样的库，它将 Theano 封装到一个更加用户友好的 API 中，就像 scikit-learn 使机器学习算法更容易工作一样。
 
-#### 3\. [TensorFlow](https://www.tensorflow.org/)
+#### 3. [TensorFlow](https://www.tensorflow.org/)
 
 类似于 Theano， [TensorFlow](https://www.tensorflow.org/) 是一个使用数据流图进行数值计算的开源库(这就是神经网络的全部)。该库最初是由谷歌机器智能研究组织谷歌大脑团队的研究人员开发的，此后一直是开源的，可供公众使用。
 
@@ -82,7 +83,7 @@ TensorFlow 的一个主要优势(与 Theano 相比)是*分布式计算*，特别
 
 除了替换掉 Keras 后端以使用 TensorFlow(而不是 Theano)，我对 TensorFlow 库没有太多经验。然而，在接下来的几个月里，我预计这种情况会有所改变。
 
-#### 4.千层面
+#### 4. 千层面
 
 Lasagne 是一个*轻量级*库，用于在 Theano 中构建和训练网络。这里的关键术语是*轻量级*——它不像 Keras 那样是一个沉重的包装。虽然这导致你的代码更加冗长，但它*确实*让你摆脱了任何束缚，同时仍然给你基于 ano 的模块化构建块。
 
@@ -90,7 +91,7 @@ Lasagne 是一个*轻量级*库，用于在 Theano 中构建和训练网络。�
 
 ### 我的首选:
 
-#### 5\. [Keras](http://keras.io/)
+#### 5. [Keras](http://keras.io/)
 
 如果我必须选择一个最喜欢的深度学习 Python 库，我很难在 Keras 和 mxnet 之间做出选择——但最终，我认为 Keras 可能会胜出。
 
@@ -98,7 +99,7 @@ Lasagne 是一个*轻量级*库，用于在 Theano 中构建和训练网络。�
 
 Keras 是一个极简的模块化神经网络库，可以使用*the ano 或 TensorFlow 作为后端。Keras 背后的主要动机是，你应该能够快速试验*，并尽快从 ***想法*** 到 ***结果*** 。**
 
- **在喀拉斯构建网络感觉*简单*和*自然*。它包括优化器(Adam，RMSProp)，规范化(BatchNorm)和激活层(PReLU，eLU，LeakyReLU)的一些最新的算法。
+** 在喀拉斯构建网络感觉*简单*和*自然*。它包括优化器(Adam，RMSProp)，规范化(BatchNorm)和激活层(PReLU，eLU，LeakyReLU)的一些最新的算法。
 
 Keras 还非常关注卷积神经网络，这是我非常感兴趣的东西。不管这是有意还是无意， ***我认为从计算机视觉的角度来看，这是非常有价值的。***
 
@@ -116,13 +117,13 @@ mxnet 库确实为*分布式计算*大放异彩，允许你跨多个 CPU/GPU 机
 
 同样，在 mxnet 中启动并运行一个实验需要更多的代码(与 Keras 相比)，但是如果你希望 ***在多个 GPU 或系统*** 中分配训练，我会使用 mxnet。
 
-#### 7.硬化-theano
+#### 7. 硬化-theano
 
 有些时候你不需要训练一个端到端的卷积神经网络。相反，你需要把 CNN 当作一个*特征提取器*。这是*特别有用的*在你没有足够的数据从头开始训练一个完整的 CNN 的情况下。相反，只需通过流行的预训练架构(如 OverFeat、AlexNet、VGGNet 或 GoogLeNet)传递您的输入图像，并从 FC 层(或您决定使用的任何层)提取特征。
 
 简而言之，这正是 sklearn-theano 允许你做的事情。你不能用它从零开始训练一个模型——但是把网络当作特征提取器是*奇妙的*。在评估某个特定问题是否适合深度学习时，我倾向于把这个库作为我的第一站。
 
-#### 8.[无学习](https://github.com/dnouri/nolearn)
+#### 8. [无学习](https://github.com/dnouri/nolearn)
 
 我已经在 PyImageSearch 博客上使用过几次 nolearn，主要是当[在我的 MacBook Pro](https://pyimagesearch.com/2014/10/06/experience-cudamat-deep-belief-networks-python/) 上执行一些初始 GPU 实验和[在亚马逊 EC2 GPU 实例](https://pyimagesearch.com/2014/10/13/deep-learning-amazon-ec2-gpu-python-nolearn/)上执行深度学习的时候。
 
@@ -130,7 +131,7 @@ mxnet 库确实为*分布式计算*大放异彩，允许你跨多个 CPU/GPU 机
 
 我个人不使用 nolearn 构建卷积神经网络(CNN)，尽管你当然可以(我更喜欢 Keras 和 mxnet 构建 CNN)——我主要使用 nolearn 构建深度信念网络(DBNs)。
 
-#### 9.[位数](https://github.com/NVIDIA/DIGITS)
+#### 9. [位数](https://github.com/NVIDIA/DIGITS)
 
 好吧，你抓到我了。
 
@@ -142,11 +143,11 @@ DIGITS 不是真正的深度学习库(虽然它*是用 Python 写的*)。DIGITS(
 
 ### 奖金:
 
-#### 10.[块](https://github.com/mila-udem/blocks)
+#### 10. [块](https://github.com/mila-udem/blocks)
 
 老实说，我以前从未使用过 Blocks，尽管我确实想尝试一下(因此我把它包括在这个列表中)。像这个列表中的许多其他库一样，Blocks 构建在 ano 之上，公开了一个更加用户友好的 API。
 
-#### 11.[深度](https://github.com/zomux/deepy)
+#### 11. [深度](https://github.com/zomux/deepy)
 
 如果让你猜 deepy 使用哪个库，你会猜是什么？
 
@@ -154,13 +155,13 @@ DIGITS 不是真正的深度学习库(虽然它*是用 Python 写的*)。DIGITS(
 
 我记得不久前用过 deepy(在第一次提交的时候)，但是我已经有 6-8 个月没碰它了。我计划在以后的博客中再试一次。
 
-#### 12.[派拉恩 2](http://deeplearning.net/software/pylearn2/)
+#### 12. [派拉恩 2](http://deeplearning.net/software/pylearn2/)
 
 出于历史原因，我觉得必须将 pylearn2 包括在这个列表中，尽管我不再积极使用它。Pylearn2 不仅仅是一个通用的机器学习库(在 it 方面类似于 scikit-learn)，还包括深度学习算法的实现。
 
 我对 pylearn2 最大的担心是(在撰写本文时)，*它没有一个活跃的开发者*。正因为如此，我不太愿意推荐 pylearn2，而推荐 Keras 和 mxnet 等维护性更强、更活跃的库。
 
-#### 13.[深度学习 4j](http://deeplearning4j.org/)
+#### 13. [深度学习 4j](http://deeplearning4j.org/)
 
 这应该是一个基于 Python 的列表，但我想我会在这里包括 Deeplearning4j，主要是出于我对他们所做的事情的巨大尊重——为 JVM 构建一个开源的分布式深度学习库。
 
@@ -180,4 +181,4 @@ DIGITS 不是真正的深度学习库(虽然它*是用 Python 写的*)。DIGITS(
 
 虽然用 mxnet 构建和训练一个网络可能需要更多的代码，但是你*可以获得*在*多个 GPU*之间轻松有效地分配训练的能力。如果你在一个多 GPU 系统/环境中，并且想要充分利用这个环境，那么一定要试试 mxnet。
 
-***在你去之前，一定要使用下面的表格注册 PyImageSearch 时事通讯，以便在新的深度学习帖子发布时得到通知(未来几个月将会有很多帖子！)*********
+***在你去之前，一定要使用下面的表格注册 PyImageSearch 时事通讯，以便在新的深度学习帖子发布时得到通知(未来几个月将会有很多帖子！)***

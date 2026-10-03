@@ -1,4 +1,5 @@
-# 让我们与气流协调—一步一步的气流实施
+
+# 让我们与气流协调——一步一步的气流实施
 
 > 原文：<https://pub.towardsai.net/lets-orchestrate-with-airflow-step-by-step-airflow-implementations-8100d8fe58b0?source=collection_archive---------0----------------------->
 
@@ -117,6 +118,7 @@ DAG 是定义该 DAG 中的任务的脚本。
 DAG 包含气流的信息，以确定 DAG 结构的执行。
 
 DAG 的非循环部分是值得一提的重要一点。任务以有指导的方式一个接一个地进行。
+
 任务执行中没有循环(见下图)。
 
 ![](img/2d21a743cff8cfc9e652608f9c3fbff0.png)
@@ -179,7 +181,7 @@ DAG 的非循环部分是值得一提的重要一点。任务以有指导的方�
 
 作者捕获的图像
 
-最后，我们把我们的 ***任务*** 放在 data_extract DAG 下。
+最后，我们把我们的 ***任务*** 放在 `data_extract` DAG 下。
 
 提取任务将从数据源下载数据，并将其放入定义的输出文件夹中。
 
@@ -189,11 +191,11 @@ DAG 的非循环部分是值得一提的重要一点。任务以有指导的方�
 
 DAG 协调这些运算符。
 
-在这种情况下，带有 curl 命令的 Bash 操作符将下载该文件。
+在这种情况下，带有 `curl` 命令的 Bash 操作符将下载该文件。
 
-我们把它命名为'***data _ extract _ Dag . py***'并把它放在。/dags 文件夹。
+我们把它命名为'***data _ extract _ Dag . py***'并把它放在`./dags`文件夹。
 
-每当我们将“data_extract_dag.py”文件放在 dags 文件夹下时，我们的“data _ extract”DAG 就会自动出现在 Airflow GUI 上。
+每当我们将 `data_extract_dag.py` 文件放在 `dags` 文件夹下时，我们的 `data_extract` DAG 就会自动出现在 Airflow GUI 上。
 
 🛑如果它没有自动出现，没什么好担心的，给它几秒钟时间让它出现。
 
@@ -261,7 +263,7 @@ DAG 只有一个任务，就是' ***提取'***
 
 作者捕获的图像
 
-在 docker-compose YAML 文件中，使 load _ examples→'***false***'。
+在 `docker-compose` YAML 文件中，使 `load_examples`→'***false***'。
 
 使用 **docker-compose down** 命令停止集装箱。
 
@@ -302,8 +304,11 @@ Airflow GUI 将在没有任何预加载示例的情况下启动。
 第二个 DAG 将管理以下工作流:
 
 1.  提取数据(使用第一个 DAG 完成)
+
 2.  给熊猫读拼花文件
+
 3.  将 SQL Alchemy 引擎连接到 PostgreSQL 数据库服务器
+
 4.  将旅行记录放入 PostgreSQL 数据库。
 
 在 Python 的帮助下，我们将这些句子放入一个 Python 函数中([引用链接](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html))。
@@ -344,7 +349,7 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 作者捕获的图像
 
-我们将新的 DAG 命名为 data_etl。
+我们将新的 DAG 命名为 `data_etl`。
 
 ***data_etl DAG*** 有两个任务。
 
@@ -356,7 +361,7 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 ***提取 _ 数据 _ 任务> >加载 _ 数据()***
 
-首先，将完成 extract_data_task，然后将执行 load_data 函数。
+首先，将完成 `extract_data_task`，然后将执行 `load_data` 函数。
 
 姑且命名为'***load _ data _ Dag . py***'放在 ***下吧。/dags* 文件夹。**
 
@@ -364,7 +369,7 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 让我们转到气流图形用户界面，看看我们的第二个 DAG 的行动。
 
-每当我们将新编写的 DAG 文件放在。/dags 文件夹，Airflow DAGs 会捕捉它( ***取决于互联网连接，可能需要几秒钟*** )。
+每当我们将新编写的 DAG 文件放在 `./dags` 文件夹，Airflow DAGs 会捕捉它( ***取决于互联网连接，可能需要几秒钟*** )。
 
 ![](img/553f5c4f877feb6e684efda316882960.png)
 
@@ -416,6 +421,8 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 让我们看看表中的 10 条记录
 
+
+
 ![](img/c11f95a15e4fa7c874dfd0f96d872bc3.png)
 
 作者捕获的图像
@@ -434,53 +441,53 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 图片来源:[https://pgadmin.ilog.ch/](https://pgadmin.ilog.ch/)
 
-***pgAdmin*** 是一款针对 Postgres 的管理工具。
+`pgAdmin` 是一款针对 Postgres 的管理工具。
 
-我们将使用***pg admin Docker image***在我们的浏览器上使用 ***pgAdmin*** 。
+我们将使用 `pgAdmin Docker image` 在我们的浏览器上使用 `pgAdmin`。
 
 我们不需要进行大量的安装过程。
 
-我们将只在 docker-compose 中添加几行 pgAdmin Docker 映像的定义。YAML 档案。
+我们将只在 `docker-compose` 中添加几行 `pgAdmin` Docker 映像的定义。`YAML` 档案。
 
-然后我们就可以在 ***pg_admin*** 上看到我们的行程记录了。
+然后我们就可以在 `pgAdmin` 上看到我们的行程记录了。
 
 我们开始吧。
 
 首先，我们需要创建两个环境变量。
 
-我们将把它们放入 ***。env*** 文件。
+我们将把它们放入 `.env` 文件。
 
 ![](img/93159b8212a7225469b824249bbee969.png)
 
 作者捕获的图像
 
-我们将把它们与 pgAdmin Docker 图像([参考链接](https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html))一起使用
+我们将把它们与 `pgAdmin` Docker 图像([参考链接](https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html))一起使用
 
 ![](img/b02b4dcf91b197187d9571ae03fe3440.png)
 
 作者捕获的图像
 
-***docker-compose。YAML 的*** 文件将得到***pg admin***docker 图像。
+`docker-compose.yaml` 文件将得到 `pgAdmin` docker 图像。
 
-它将使用电子邮件和密码通过定义的端口号连接到网络浏览器上的 ***pgAdmin*** 服务器。
+它将使用电子邮件和密码通过定义的端口号连接到网络浏览器上的 `pgAdmin` 服务器。
 
-我们将这些行放入 docker-compose。YAML 档案。
+我们将这些行放入 `docker-compose.yaml` 档案。
 
-但是在运行 YAML 文件之前，我们需要停止正在运行的容器，并使用新添加的 ***pgAdmin*** 映像再次启动它。
+但是在运行 `YAML` 文件之前，我们需要停止正在运行的容器，并使用新添加的 `pgAdmin` 映像再次启动它。
 
-让我们停止容器，用更新的 docker-compose 运行它们。YAML 档案。
+让我们停止容器，用更新的 `docker-compose.yaml` 运行它们。
 
 ![](img/d624ff278400ddb95a4085b8a8ba82db.png)
 
 作者捕获的图像
 
-让我们使用 YAML 文件中定义的电子邮件和密码连接到 pgAdmin。
+让我们使用 `YAML` 文件中定义的电子邮件和密码连接到 `pgAdmin`。
 
 ![](img/47d119e2db4bdf14218fb36859bbc389.png)
 
 作者捕获的图像
 
-并且我们需要 ***添加服务器*** 来连接 Postgres 数据库，该数据库运行在容器上。
+并且我们需要添加服务器来连接 Postgres 数据库，该数据库运行在容器上。
 
 ![](img/78fe6ecfbf22cb158b8fa4b87e13cf72.png)
 
@@ -520,9 +527,9 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 我们能安排一下吗？
 
-我们是否可以将 2022 年的每个月的旅行记录提取并加载到 PostgreSQL 数据库中，并使用 pgAdmin 查看它们？
+我们是否可以将 2022 年的每个月的旅行记录提取并加载到 PostgreSQL 数据库中，并使用 `pgAdmin` 查看它们？
 
-***有何不可？***
+有何不可？
 
 让我们试一试。
 
@@ -538,7 +545,7 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 作者捕获的图像
 
-为了简单起见，我们将获得 ***一月、二月和三月*** 的旅行数据。
+为了简单起见，我们将获得一月、二月和三月的旅行数据。
 
 我们将安排工作流，并在规定的时间触发它。
 
@@ -548,7 +555,7 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 作者捕获的图像
 
-另外，修改我们之前使用的 load_data 函数。
+另外，修改我们之前使用的 `load_data` 函数。
 
 ![](img/ab2286faedfd783d47e11e10b35d2005.png)
 
@@ -560,11 +567,11 @@ Python 修饰的操作符将执行'***load _ data***' Python 函数。
 
 作者捕获的图像
 
-“气流利用了 ***Jinja 模板、*** 的力量，这可以成为与宏结合使用的强大工具”([参考链接](https://airflow.apache.org/docs/apache-airflow/2.0.0/concepts.html#jinja-templating))。
+“气流利用了 Jinja 模板的力量，这可以成为与宏结合使用的强大工具”([参考链接](https://airflow.apache.org/docs/apache-airflow/2.0.0/concepts.html#jinja-templating))。
 
-**{ { DAG _ run . logical _ date } }**:DAG 运行的逻辑日期
+`{{ dag_run.logical_date }}`：DAG 运行的逻辑日期
 
-**{ { ds } }**:DAG 运行的逻辑日期为 YYYY-MM-DD
+`{{ ds }}`：DAG 运行的逻辑日期为 `YYYY-MM-DD`
 
 对于每次执行，DAG 将更新输出文件名和表名。
 
@@ -580,9 +587,9 @@ DAG 成功完成了 3 项工作。
 
 作者捕获的图像
 
-我们看到了我们的打印输出(“数据加载到 trips_2022_03 表”)
+我们看到了我们的打印输出（“数据加载到 `trips_2022_03` 表”）
 
-是时候看看 pgAdmin 了。
+是时候看看 `pgAdmin` 了。
 
 ![](img/df5be261ef397e5753727cb8fc8b0cc8.png)
 
@@ -622,24 +629,24 @@ Task exited with return code Negsignal.SIGKILL
 
 气流是最著名的工作编排工具之一。
 
-在本教程中，我们看到了 ***Airflow*** 在本地环境中的实现以及***air flow Docker***Lite 安装。
+在本教程中，我们看到了 `Airflow` 在本地环境中的实现以及 `Airflow Docker` Lite 安装。
 
-我们从数据源中提取数据并将数据加载到 ***PostgreSQL*** 数据库中。
+我们从数据源中提取数据并将数据加载到 `PostgreSQL` 数据库中。
 
-最后，用 ***pgAdmin*** 管理 ***PostgreSQL*** 数据库，做了一个基本的 SQL 查询。
+最后，用 `pgAdmin` 管理 `PostgreSQL` 数据库，做了一个基本的 SQL 查询。
 
-[**在下面的文章**](/airflow-is-on-the-cloud-elt-pipeline-orchestration-with-airflow-aws-4d4268e5321a) 中，我们将用 [***气流***&***AWS***](/airflow-is-on-the-cloud-elt-pipeline-orchestration-with-airflow-aws-4d4268e5321a)来讨论 ELT 管道编排。
+[在下面的文章](/airflow-is-on-the-cloud-elt-pipeline-orchestration-with-airflow-aws-4d4268e5321a) 中，我们将用 [`Airflow` & `AWS`](/airflow-is-on-the-cloud-elt-pipeline-orchestration-with-airflow-aws-4d4268e5321a) 来讨论 ELT 管道编排。
 
-本文是 [**工作流工具列表**](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5) 的一部分。你可以在 这里找到 [**系列的其他文章。**](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5)
+本文是 [工作流工具列表](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5) 的一部分。你可以在 [这里](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5) 找到系列的其他文章。
 
 我希望它有所帮助。
 
-对了，喜欢题目的时候，**可以通过支持** **来表现👏**
+对了，喜欢题目的时候，可以通过支持来表现👏
 
 欢迎发表评论。感谢您抽出时间。
 
 # 万事如意🤘
 
-**代码**可以从 [**这里**](https://github.com/kb1907/airflow-local) 下载。
+代码可以从 [这里](https://github.com/kb1907/airflow-local) 下载。
 
-如果你喜欢看我的内容， [*请考虑关注我*](https://medium.com/@kaanboke/membership) 。还有，你可以通过 [**订阅 Medium**](https://medium.com/@kaanboke/membership) 来支持其他作家和我。使用我的推荐链接不会额外花费你。
+如果你喜欢看我的内容，[请考虑关注我](https://medium.com/@kaanboke/membership)。还有，你可以通过 [订阅 Medium](https://medium.com/@kaanboke/membership) 来支持其他作家和我。使用我的推荐链接不会额外花费你。

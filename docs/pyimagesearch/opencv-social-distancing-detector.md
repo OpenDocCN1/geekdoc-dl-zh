@@ -1,20 +1,21 @@
+
 # OpenCV 社交距离检测器
 
 > 原文：<https://pyimagesearch.com/2020/06/01/opencv-social-distancing-detector/>
 
 在本教程中，您将学习如何使用 OpenCV、深度学习和计算机视觉来实现新冠肺炎社交距离探测器。
 
-今天的教程是受 PyImageSearch 读者 Min-Jun 的启发，他发邮件问:
+今天的教程是受 PyImageSearch 读者 Min-Jun 的启发，他发邮件问：
 
 > *嗨，阿德里安，*
-> 
+>
 > 我已经看到计算机视觉社区的一些人实现了“社交距离探测器”，但我不确定他们是如何工作的。
-> 
+>
 > 你会考虑就这个话题写一篇教程吗？
-> 
+>
 > 谢谢你。
 
-Min-Jun 是正确的——我在社交媒体上看到过许多社交距离检测器的实现，我最喜欢的是来自 reddit 用户 danlapko 和 T2 Rohit Kumar Srivastava 的实现。
+Min-Jun 是正确的——我在社交媒体上看到过许多社交距离检测器的实现，我最喜欢的是来自 reddit 用户 danlapko 和 Rohit Kumar Srivastava 的实现。
 
 今天，我将为你提供一个你自己的社交距离探测器的起点。然后，您可以在认为合适的时候扩展它，以开发您自己的项目。
 
@@ -24,11 +25,11 @@ Min-Jun 是正确的——我在社交媒体上看到过许多社交距离检测
 
 在本教程的第一部分，我们将简要讨论什么是社交距离，以及如何使用 OpenCV 和深度学习来实现社交距离检测器。
 
-然后，我们将回顾我们的项目目录结构，包括:
+然后，我们将回顾我们的项目目录结构，包括：
 
-1.  我们的配置文件用来保持我们的实现整洁
-2.  我们的`detect_people`实用功能，使用 [YOLO 物体检测器](https://pyimagesearch.com/2018/11/12/yolo-object-detection-with-opencv/)检测视频流中的人
-3.  我们的 Python 驱动程序脚本，它将所有部分粘合在一起，成为一个成熟的 OpenCV 社交距离检测器
+1. 我们的配置文件用来保持我们的实现整洁
+2. 我们的`detect_people`实用功能，使用 [YOLO 物体检测器](https://pyimagesearch.com/2018/11/12/yolo-object-detection-with-opencv/)检测视频流中的人
+3. 我们的 Python 驱动程序脚本，它将所有部分粘合在一起，成为一个成熟的 OpenCV 社交距离检测器
 
 我们将通过回顾结果来结束这篇文章，包括对局限性和未来改进的简短讨论。
 
@@ -36,11 +37,11 @@ Min-Jun 是正确的——我在社交媒体上看到过许多社交距离检测
 
 社会距离是一种用来控制传染病传播的方法。
 
-顾名思义，社交距离意味着**人们应该在身体上远离彼此，**减少密切接触，从而减少传染病(如冠状病毒)的传播:
+顾名思义，社交距离意味着**人们应该在身体上远离彼此，**减少密切接触，从而减少传染病（如冠状病毒）的传播：
 
-社交距离并不是一个新概念，可以追溯到五世纪([来源](https://en.wikipedia.org/wiki/Social_distancing))，甚至在《圣经》等宗教文献中也有提及:
+社交距离并不是一个新概念，可以追溯到五世纪（[来源](https://en.wikipedia.org/wiki/Social_distancing)），甚至在《圣经》等宗教文献中也有提及：
 
-> 那患了灾病的麻疯病人……他要独自居住；他的住处必在营外。—《利未记》13:46
+> 那患了灾病的麻疯病人……他要独自居住；他的住处必在营外。——《利未记》13:46
 
 社交距离可以说是防止疾病传播的最有效的非药物方法——根据定义，如果人们不在一起，他们就不能传播细菌。
 
@@ -48,15 +49,15 @@ Min-Jun 是正确的——我在社交媒体上看到过许多社交距离检测
 
 我们可以使用 OpenCV、计算机视觉和深度学习来实现社交距离检测器。
 
-构建社交距离检测器的步骤包括:
+构建社交距离检测器的步骤包括：
 
-1.  应用**对象检测**来检测视频流中的所有人(仅*和*人)(参见本教程关于构建 [OpenCV 人物计数器](https://pyimagesearch.com/2018/08/13/opencv-people-counter/))
-2.  **计算所有检测到的人之间的成对距离**
-3.  基于这些距离，**检查任何两个人之间的距离是否小于 *N* 像素**
+1. 应用**对象检测**来检测视频流中的所有人（仅*和*人）（参见本教程关于构建 [OpenCV 人物计数器](https://pyimagesearch.com/2018/08/13/opencv-people-counter/)）
+2. **计算所有检测到的人之间的成对距离**
+3. 基于这些距离，**检查任何两个人之间的距离是否小于 *N* 像素**
 
 为了获得最精确的结果，你应该*通过内部/外部参数校准你的相机*，这样你就可以将*像素*映射到*可测单位。*
 
-一种更简单(但不太准确)的替代方法是应用三角形相似性校准(如本教程中的[所述)。](https://pyimagesearch.com/2015/01/19/find-distance-camera-objectmarker-using-python-opencv/)
+一种更简单（但不太准确）的替代方法是应用三角形相似性校准（如本教程中的[所述](https://pyimagesearch.com/2015/01/19/find-distance-camera-objectmarker-using-python-opencv/)）。
 
 这两种方法都可以用来将像素映射到可测量的单位。
 
@@ -66,19 +67,19 @@ Min-Jun 是正确的——我在社交媒体上看到过许多社交距离检测
 
 ### 项目结构
 
-一定要从这篇博文的 ***【下载】*** 部分抓取代码。从那里，提取文件，并使用`tree`命令查看我们的项目是如何组织的:
+一定要从这篇博文的 ***【下载】*** 部分抓取代码。从那里，提取文件，并使用`tree`命令查看我们的项目是如何组织的：
 
 ```py
 $ tree --dirsfirst
 .
 ├── pyimagesearch
-│   ├── __init__.py
-│   ├── detection.py
-│   └── social_distancing_config.py
+│   ├── __init__.py
+│   ├── detection.py
+│   └── social_distancing_config.py
 ├── yolo-coco
-│   ├── coco.names
-│   ├── yolov3.cfg
-│   └── yolov3.weights
+│   ├── coco.names
+│   ├── yolov3.cfg
+│   └── yolov3.weights
 ├── output.avi
 ├── pedestrians.mp4
 └── social_distance_detector.py
@@ -92,7 +93,7 @@ $ tree --dirsfirst
 
 为了帮助保持代码整洁有序，我们将使用一个配置文件来存储重要的变量。
 
-现在让我们来看看它们——打开`pyimagesearch`模块中的`social_distancing_config.py`文件，看一看:
+现在让我们来看看它们——打开`pyimagesearch`模块中的`social_distancing_config.py`文件，看一看：
 
 ```py
 # base path to YOLO directory
@@ -104,9 +105,9 @@ MIN_CONF = 0.3
 NMS_THRESH = 0.3
 ```
 
-这里，我们有到 YOLO 对象检测模型的路径(**线 2** )。我们还定义了最小目标检测置信度和[非极大值抑制](https://pyimagesearch.com/2014/11/17/non-maximum-suppression-object-detection-python/)阈值。
+这里，我们有到 YOLO 对象检测模型的路径（**线 2**）。我们还定义了最小目标检测置信度和[非极大值抑制](https://pyimagesearch.com/2014/11/17/non-maximum-suppression-object-detection-python/)阈值。
 
-我们还要定义两个配置常数:
+我们还要定义两个配置常数：
 
 ```py
 # boolean indicating if NVIDIA CUDA GPU should be used
@@ -117,9 +118,9 @@ USE_GPU = False
 MIN_DISTANCE = 50
 ```
 
-第 10 行**上的`USE_GPU`布尔值表示您的支持 NVIDIA CUDA 的 GPU 是否将用于加速推理(要求 [OpenCV 的“dnn”模块安装有 NVIDIA GPU 支持](https://pyimagesearch.com/2020/02/03/how-to-use-opencvs-dnn-module-with-nvidia-gpus-cuda-and-cudnn/))。**
+第 10 行**上的`USE_GPU`布尔值表示您的支持 NVIDIA CUDA 的 GPU 是否将用于加速推理（要求 [OpenCV 的“dnn”模块安装有 NVIDIA GPU 支持](https://pyimagesearch.com/2020/02/03/how-to-use-opencvs-dnn-module-with-nvidia-gpus-cuda-and-cudnn/)）。**
 
-**Line 14** 定义了人们为了遵守社交距离协议而必须保持的最小距离(以像素为单位)。
+**Line 14** 定义了人们为了遵守社交距离协议而必须保持的最小距离（以像素为单位）。
 
 ### 用 OpenCV 检测图像和视频流中的人物
 
@@ -133,84 +134,84 @@ import cv2
 
 ```py
 def detect_people(frame, net, ln, personIdx=0):
-	# grab the dimensions of the frame and  initialize the list of
-	# results
-	(H, W) = frame.shape[:2]
-	results = []
+    # grab the dimensions of the frame and  initialize the list of
+    # results
+    (H, W) = frame.shape[:2]
+    results = []
 ```
 
 ```py
-	# construct a blob from the input frame and then perform a forward
-	# pass of the YOLO object detector, giving us our bounding boxes
-	# and associated probabilities
-	blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (416, 416),
-		swapRB=True, crop=False)
-	net.setInput(blob)
-	layerOutputs = net.forward(ln)
+    # construct a blob from the input frame and then perform a forward
+    # pass of the YOLO object detector, giving us our bounding boxes
+    # and associated probabilities
+    blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (416, 416),
+        swapRB=True, crop=False)
+    net.setInput(blob)
+    layerOutputs = net.forward(ln)
 
-	# initialize our lists of detected bounding boxes, centroids, and
-	# confidences, respectively
-	boxes = []
-	centroids = []
-	confidences = []
+    # initialize our lists of detected bounding boxes, centroids, and
+    # confidences, respectively
+    boxes = []
+    centroids = []
+    confidences = []
 ```
 
 ```py
-	# loop over each of the layer outputs
-	for output in layerOutputs:
-		# loop over each of the detections
-		for detection in output:
-			# extract the class ID and confidence (i.e., probability)
-			# of the current object detection
-			scores = detection[5:]
-			classID = np.argmax(scores)
-			confidence = scores[classID]
+    # loop over each of the layer outputs
+    for output in layerOutputs:
+        # loop over each of the detections
+        for detection in output:
+            # extract the class ID and confidence (i.e., probability)
+            # of the current object detection
+            scores = detection[5:]
+            classID = np.argmax(scores)
+            confidence = scores[classID]
 
-			# filter detections by (1) ensuring that the object
-			# detected was a person and (2) that the minimum
-			# confidence is met
-			if classID == personIdx and confidence > MIN_CONF:
-				# scale the bounding box coordinates back relative to
-				# the size of the image, keeping in mind that YOLO
-				# actually returns the center (x, y)-coordinates of
-				# the bounding box followed by the boxes' width and
-				# height
-				box = detection[0:4] * np.array([W, H, W, H])
-				(centerX, centerY, width, height) = box.astype("int")
+            # filter detections by (1) ensuring that the object
+            # detected was a person and (2) that the minimum
+            # confidence is met
+            if classID == personIdx and confidence > MIN_CONF:
+                # scale the bounding box coordinates back relative to
+                # the size of the image, keeping in mind that YOLO
+                # actually returns the center (x, y)-coordinates of
+                # the bounding box followed by the boxes' width and
+                # height
+                box = detection[0:4] * np.array([W, H, W, H])
+                (centerX, centerY, width, height) = box.astype("int")
 
-				# use the center (x, y)-coordinates to derive the top
-				# and left corner of the bounding box
-				x = int(centerX - (width / 2))
-				y = int(centerY - (height / 2))
+                # use the center (x, y)-coordinates to derive the top
+                # and left corner of the bounding box
+                x = int(centerX - (width / 2))
+                y = int(centerY - (height / 2))
 
-				# update our list of bounding box coordinates,
-				# centroids, and confidences
-				boxes.append([x, y, int(width), int(height)])
-				centroids.append((centerX, centerY))
-				confidences.append(float(confidence))
+                # update our list of bounding box coordinates,
+                # centroids, and confidences
+                boxes.append([x, y, int(width), int(height)])
+                centroids.append((centerX, centerY))
+                confidences.append(float(confidence))
 ```
 
 ```py
-	# apply non-maxima suppression to suppress weak, overlapping
-	# bounding boxes
-	idxs = cv2.dnn.NMSBoxes(boxes, confidences, MIN_CONF, NMS_THRESH)
+    # apply non-maxima suppression to suppress weak, overlapping
+    # bounding boxes
+    idxs = cv2.dnn.NMSBoxes(boxes, confidences, MIN_CONF, NMS_THRESH)
 
-	# ensure at least one detection exists
-	if len(idxs) > 0:
-		# loop over the indexes we are keeping
-		for i in idxs.flatten():
-			# extract the bounding box coordinates
-			(x, y) = (boxes[i][0], boxes[i][1])
-			(w, h) = (boxes[i][2], boxes[i][3])
+    # ensure at least one detection exists
+    if len(idxs) > 0:
+        # loop over the indexes we are keeping
+        for i in idxs.flatten():
+            # extract the bounding box coordinates
+            (x, y) = (boxes[i][0], boxes[i][1])
+            (w, h) = (boxes[i][2], boxes[i][3])
 
-			# update our results list to consist of the person
-			# prediction probability, bounding box coordinates,
-			# and the centroid
-			r = (confidences[i], (x, y, x + w, y + h), centroids[i])
-			results.append(r)
+            # update our results list to consist of the person
+            # prediction probability, bounding box coordinates,
+            # and the centroid
+            r = (confidences[i], (x, y, x + w, y + h), centroids[i])
+            results.append(r)
 
-	# return the list of results
-	return results
+    # return the list of results
+    return results
 ```
 
 ### 利用 OpenCV 和深度学习实现社交距离检测器
@@ -231,11 +232,11 @@ import os
 # construct the argument parse and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--input", type=str, default="",
-	help="path to (optional) input video file")
+    help="path to (optional) input video file")
 ap.add_argument("-o", "--output", type=str, default="",
-	help="path to (optional) output video file")
+    help="path to (optional) output video file")
 ap.add_argument("-d", "--display", type=int, default=1,
-	help="whether or not output frame should be displayed")
+    help="whether or not output frame should be displayed")
 args = vars(ap.parse_args())
 ```
 
@@ -249,9 +250,9 @@ weightsPath = os.path.sep.join([config.MODEL_PATH, "yolov3.weights"])
 configPath = os.path.sep.join([config.MODEL_PATH, "yolov3.cfg"])
 ```
 
-在这里，我们加载我们的 load COCO 标签(**行 22 和 23** )以及定义我们的 YOLO 路径(**行 26 和 27** )。
+在这里，我们加载我们的 load COCO 标签（**行 22 和 23**）以及定义我们的 YOLO 路径（**行 26 和 27**）。
 
-使用 YOLO 路径，现在我们可以将模型加载到内存中:
+使用 YOLO 路径，现在我们可以将模型加载到内存中：
 
 ```py
 # load our YOLO object detector trained on COCO dataset (80 classes)
@@ -260,10 +261,10 @@ net = cv2.dnn.readNetFromDarknet(configPath, weightsPath)
 
 # check if we are going to use GPU
 if config.USE_GPU:
-	# set CUDA as the preferable backend and target
-	print("[INFO] setting preferable backend and target to CUDA...")
-	net.setPreferableBackend(cv2.dnn.DNN_BACKEND_CUDA)
-	net.setPreferableTarget(cv2.dnn.DNN_TARGET_CUDA)
+    # set CUDA as the preferable backend and target
+    print("[INFO] setting preferable backend and target to CUDA...")
+    net.setPreferableBackend(cv2.dnn.DNN_BACKEND_CUDA)
+    net.setPreferableTarget(cv2.dnn.DNN_TARGET_CUDA)
 ```
 
 ```py
@@ -277,47 +278,55 @@ vs = cv2.VideoCapture(args["input"] if args["input"] else 0)
 writer = None
 ```
 
+
+
+# 基于OpenCV的社交距离检测器实现
+
+## 代码实现
+
+以下代码展示了社交距离检测器的核心实现逻辑，包括视频流处理、人员检测与距离计算。
+
 ```py
 # loop over the frames from the video stream
 while True:
-	# read the next frame from the file
-	(grabbed, frame) = vs.read()
+    # read the next frame from the file
+    (grabbed, frame) = vs.read()
 
-	# if the frame was not grabbed, then we have reached the end
-	# of the stream
-	if not grabbed:
-		break
+    # if the frame was not grabbed, then we have reached the end
+    # of the stream
+    if not grabbed:
+        break
 
-	# resize the frame and then detect people (and only people) in it
-	frame = imutils.resize(frame, width=700)
-	results = detect_people(frame, net, ln,
-		personIdx=LABELS.index("person"))
+    # resize the frame and then detect people (and only people) in it
+    frame = imutils.resize(frame, width=700)
+    results = detect_people(frame, net, ln,
+        personIdx=LABELS.index("person"))
 
-	# initialize the set of indexes that violate the minimum social
-	# distance
-	violate = set()
+    # initialize the set of indexes that violate the minimum social
+    # distance
+    violate = set()
 ```
 
 ```py
-	# ensure there are *at least* two people detections (required in
-	# order to compute our pairwise distance maps)
-	if len(results) >= 2:
-		# extract all centroids from the results and compute the
-		# Euclidean distances between all pairs of the centroids
-		centroids = np.array([r[2] for r in results])
-		D = dist.cdist(centroids, centroids, metric="euclidean")
+    # ensure there are *at least* two people detections (required in
+    # order to compute our pairwise distance maps)
+    if len(results) >= 2:
+        # extract all centroids from the results and compute the
+        # Euclidean distances between all pairs of the centroids
+        centroids = np.array([r[2] for r in results])
+        D = dist.cdist(centroids, centroids, metric="euclidean")
 
-		# loop over the upper triangular of the distance matrix
-		for i in range(0, D.shape[0]):
-			for j in range(i + 1, D.shape[1]):
-				# check to see if the distance between any two
-				# centroid pairs is less than the configured number
-				# of pixels
-				if D[i, j] < config.MIN_DISTANCE:
-					# update our violation set with the indexes of
-					# the centroid pairs
-					violate.add(i)
-					violate.add(j)
+        # loop over the upper triangular of the distance matrix
+        for i in range(0, D.shape[0]):
+            for j in range(i + 1, D.shape[1]):
+                # check to see if the distance between any two
+                # centroid pairs is less than the configured number
+                # of pixels
+                if D[i, j] < config.MIN_DISTANCE:
+                    # update our violation set with the indexes of
+                    # the centroid pairs
+                    violate.add(i)
+                    violate.add(j)
 ```
 
 如果我们不能可视化结果，我们的应用程序会有什么乐趣呢？
@@ -325,68 +334,68 @@ while True:
 我说，一点也不好玩！因此，让我们用矩形、圆形和文本来注释我们的框架:
 
 ```py
-	# loop over the results
-	for (i, (prob, bbox, centroid)) in enumerate(results):
-		# extract the bounding box and centroid coordinates, then
-		# initialize the color of the annotation
-		(startX, startY, endX, endY) = bbox
-		(cX, cY) = centroid
-		color = (0, 255, 0)
+    # loop over the results
+    for (i, (prob, bbox, centroid)) in enumerate(results):
+        # extract the bounding box and centroid coordinates, then
+        # initialize the color of the annotation
+        (startX, startY, endX, endY) = bbox
+        (cX, cY) = centroid
+        color = (0, 255, 0)
 
-		# if the index pair exists within the violation set, then
-		# update the color
-		if i in violate:
-			color = (0, 0, 255)
+        # if the index pair exists within the violation set, then
+        # update the color
+        if i in violate:
+            color = (0, 0, 255)
 
-		# draw (1) a bounding box around the person and (2) the
-		# centroid coordinates of the person,
-		cv2.rectangle(frame, (startX, startY), (endX, endY), color, 2)
-		cv2.circle(frame, (cX, cY), 5, color, 1)
+        # draw (1) a bounding box around the person and (2) the
+        # centroid coordinates of the person,
+        cv2.rectangle(frame, (startX, startY), (endX, endY), color, 2)
+        cv2.circle(frame, (cX, cY), 5, color, 1)
 
-	# draw the total number of social distancing violations on the
-	# output frame
-	text = "Social Distancing Violations: {}".format(len(violate))
-	cv2.putText(frame, text, (10, frame.shape[0] - 25),
-		cv2.FONT_HERSHEY_SIMPLEX, 0.85, (0, 0, 255), 3)
+    # draw the total number of social distancing violations on the
+    # output frame
+    text = "Social Distancing Violations: {}".format(len(violate))
+    cv2.putText(frame, text, (10, frame.shape[0] - 25),
+        cv2.FONT_HERSHEY_SIMPLEX, 0.85, (0, 0, 255), 3)
 ```
 
 ```py
-	# check to see if the output frame should be displayed to our
-	# screen
-	if args["display"] > 0:
-		# show the output frame
-		cv2.imshow("Frame", frame)
-		key = cv2.waitKey(1) & 0xFF
+    # check to see if the output frame should be displayed to our
+    # screen
+    if args["display"] > 0:
+        # show the output frame
+        cv2.imshow("Frame", frame)
+        key = cv2.waitKey(1) & 0xFF
 
-		# if the `q` key was pressed, break from the loop
-		if key == ord("q"):
-			break
+        # if the `q` key was pressed, break from the loop
+        if key == ord("q"):
+            break
 
-	# if an output video file path has been supplied and the video
-	# writer has not been initialized, do so now
-	if args["output"] != "" and writer is None:
-		# initialize our video writer
-		fourcc = cv2.VideoWriter_fourcc(*"MJPG")
-		writer = cv2.VideoWriter(args["output"], fourcc, 25,
-			(frame.shape[1], frame.shape[0]), True)
+    # if an output video file path has been supplied and the video
+    # writer has not been initialized, do so now
+    if args["output"] != "" and writer is None:
+        # initialize our video writer
+        fourcc = cv2.VideoWriter_fourcc(*"MJPG")
+        writer = cv2.VideoWriter(args["output"], fourcc, 25,
+            (frame.shape[1], frame.shape[0]), True)
 
-	# if the video writer is not None, write the frame to the output
-	# video file
-	if writer is not None:
-		writer.write(frame)
+    # if the video writer is not None, write the frame to the output
+    # video file
+    if writer is not None:
+        writer.write(frame)
 ```
 
-### OpenCV 社交距离探测器结果
+## OpenCV 社交距离探测器结果
 
 我们现在准备测试我们的 OpenCV 社交距离探测器。
 
-确保使用本教程的 ***【下载】*** 部分下载源代码和示例演示视频。
+确保使用本教程的 **【下载】** 部分下载源代码和示例演示视频。
 
 从那里，打开一个终端，并执行以下命令:
 
 ```py
 $ time python social_distance_detector.py --input pedestrians.mp4  \
-	--output output.avi --display 0
+    --output output.avi --display 0
 [INFO] loading YOLO from disk...
 [INFO] accessing video stream...
 
@@ -399,7 +408,7 @@ sys     0m25.824s
 
 当前实现的问题是速度。我们基于 CPU 的社交距离探测器正在获得 **~2.3 FPS** ，这对于实时处理来说*太慢了*。
 
-您可以通过以下方式获得更高的帧处理速率:( 1)利用支持 NVIDIA CUDA 的 GPU ;( 2)[利用 NVIDIA GPU 支持编译/安装 OpenCV 的“dnn”模块](https://pyimagesearch.com/2020/02/03/how-to-use-opencvs-dnn-module-with-nvidia-gpus-cuda-and-cudnn/)。
+您可以通过以下方式获得更高的帧处理速率:( 1)利用支持 NVIDIA CUDA 的 GPU ;( 2)[利用 NVIDIA GPU 支持编译/安装 OpenCV 的`dnn`模块](https://pyimagesearch.com/2020/02/03/how-to-use-opencvs-dnn-module-with-nvidia-gpus-cuda-and-cudnn/)。
 
 如果你已经安装了 OpenCV 并支持 NVIDIA GPU，你需要做的就是在你的`social_distancing_config.py`文件中设置`USE_GPU = True`:
 
@@ -410,7 +419,7 @@ USE_GPU = True
 
 ```py
 $ time python social_distance_detector.py --input pedestrians.mp4 \
-	--output output.avi --display 0
+    --output output.avi --display 0
 [INFO] loading YOLO from disk...
 [INFO] setting preferable backend and target to CUDA...
 [INFO] accessing video stream...
@@ -422,7 +431,7 @@ sys     0m7.036s
 
 在这里，我们仅用 56 秒处理了整个视频，总计 **~9.38 FPS** ，这是一个 **307%的加速！**
 
-### 局限性和未来的改进
+## 局限性和未来的改进
 
 正如本教程前面已经提到的，我们的社交距离检测器*没有*利用适当的相机校准，这意味着我们不能(容易地)将像素距离映射到实际的可测量单位(即米、英尺等)。).
 

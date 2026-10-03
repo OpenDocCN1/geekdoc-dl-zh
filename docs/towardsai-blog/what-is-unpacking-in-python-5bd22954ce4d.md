@@ -1,3 +1,5 @@
+
+
 # Python 中的解包是什么
 
 > 原文：<https://pub.towardsai.net/what-is-unpacking-in-python-5bd22954ce4d?source=collection_archive---------0----------------------->
@@ -30,23 +32,23 @@
 
 # 扩展的可迭代解包
 
-扩展的可迭代解包通过操作符 ***和**** 完成。
+扩展的可迭代解包通过操作符`*`和`**`完成。
 
-## *操作员
+## `*`操作员
 
-有时候我们不想拆开所有的元素。我们可能只对解包第一个元素或最后一个元素感兴趣，并将其余元素放入一个变量中。这可以在 ***** 操作员的帮助下实现。
+有时候我们不想拆开所有的元素。我们可能只对解包第一个元素或最后一个元素感兴趣，并将其余元素放入一个变量中。这可以在`*`操作员的帮助下实现。
 
-> **注** : *运算符只能在赋值运算符的 LHS 上使用一次，除非用于嵌套解包。
+> **注** : `*`运算符只能在赋值运算符的`LHS`上使用一次，除非用于嵌套解包。
 
 **例 3:使用列表、元组、字符串**
 
 **示例 4:使用集合与字典**
 
-## ****操作员**
+## `**`操作员
 
-从上面的例子中您已经注意到，*操作符遍历字典中的键。如果我们想要遍历`**key-value**`对，那么我们必须使用`**** operator**`。
+从上面的例子中您已经注意到，`*`操作符遍历字典中的键。如果我们想要遍历`**key-value**`对，那么我们必须使用`**`操作符。
 
-> **注意** : **运算符不能用在赋值运算符的 LHS 上。
+> **注意** : `**`运算符不能用在赋值运算符的`LHS`上。
 
 **例 5:使用字典**
 
@@ -62,9 +64,10 @@
 
 如果您有兴趣了解更多关于 Python 的知识，这里有一些您可能会喜欢的文章:
 
-1.  [**如何使用 Python 进行 and while 循环**](https://towardsdatascience.com/how-to-use-python-for-and-while-loops-6a6a3325929c)
-2.  [**Python 中的优化—实习**](https://towardsdatascience.com/optimization-in-python-interning-805be5e9fd3e)
-3.  [**Python 中的优化—窥视孔**](https://towardsdatascience.com/optimization-in-python-peephole-e9dc84cc184d)
-4.  [**Python 中的可变性和不变性**](https://towardsdatascience.com/mutability-immutability-in-python-b698bc592cbc)
+1. [**如何使用 Python 进行 and while 循环**](https://towardsdatascience.com/how-to-use-python-for-and-while-loops-6a6a3325929c)
+2. [**Python 中的优化—实习**](https://towardsdatascience.com/optimization-in-python-interning-805be5e9fd3e)
+3. [**Python 中的优化—窥视孔**](https://towardsdatascience.com/optimization-in-python-peephole-e9dc84cc184d)
+4. [**Python 中的可变性和不变性**](https://towardsdatascience.com/mutability-immutability-in-python-b698bc592cbc)
 
 *阅读更多关于 Python 和数据科学的此类有趣文章，* [***订阅***](https://pythonsimplified.com/) *到我的博客*[***www.pythonsimplified.com***](http://www.pythonsimplified.com/)***。*** 你也可以在 [**LinkedIn**](https://www.linkedin.com/in/chetanambi/) 上联系我。
+

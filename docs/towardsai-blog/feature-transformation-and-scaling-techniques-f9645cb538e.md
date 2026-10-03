@@ -1,3 +1,5 @@
+
+
 # 特征变换和缩放技术
 
 > 原文：<https://pub.towardsai.net/feature-transformation-and-scaling-techniques-f9645cb538e?source=collection_archive---------1----------------------->
@@ -20,21 +22,27 @@
 
 1.  最小最大缩放器
 2.  标准缩放器
-3.  MaxAbsScaler
+3.  `MaxAbsScaler`
 4.  鲁棒定标器
 5.  分位数变压器定标器
 6.  对数变换
 7.  电力变压器定标器
 8.  单位向量缩放器/规格化器
 
-让我们从使用 pandas 创建一个更简单的数据框开始
+让我们从使用 `pandas` 创建一个更简单的数据框开始
 
 ```
 ### TO REMOVE UNECESSARY WARNINGS #####
 import warnings
-warnings.filterwarnings('ignore')import numpy as np
+warnings.filterwarnings('ignore')
+
+import numpy as np
 import matplotlib.pyplot as plt
-import pandas as pd%matplotlib inlinedf = pd.DataFrame({
+import pandas as pd
+
+%matplotlib inline
+
+df = pd.DataFrame({
     'salary':[18000,20000,10000,2600,23000],
     'age':[23,24,20,18,28],
     'department':['HR','Marketing','Development','Managment','Legal']
@@ -48,17 +56,23 @@ df.head()
 
 **公式:**
 
-## ***x _ scaled =(x—x _ min)/(x _ max—x _ min)***
+## ***x_scaled = (x - x_min) / (x_max - x_min)***
 
-x_scaled =缩放后的 col 值
-x =原始值
-x_min =列中的最小值
-x_max =列中的最大值
+`x_scaled` = 缩放后的 col 值
+
+`x` = 原始值
+
+`x_min` = 列中的最小值
+
+`x_max` = 列中的最大值
 
 ```
-**### Defining Scaler ###**
+### Defining Scaler ###
 from sklearn.preprocessing import MinMaxScaler
-scaler = MinMaxScaler()**#### MinMax Scaling ###** col_names = ['salary', 'age']
+scaler = MinMaxScaler()
+
+#### MinMax Scaling ###
+col_names = ['salary', 'age']
 features = df[col_names]
 features[col_names] = scaler.fit_transform(features.values)
 features
@@ -66,12 +80,14 @@ features
 
 ![](img/a3d46005bd43b942d904df32c6e49764.png)
 
-最小最大缩放器将缩小 0 到 1 之间的所有值。如果我们想在自定义范围内缩小数值，那么我们可以使用 **feature_range** 定义我们自己的范围。
+最小最大缩放器将缩小 0 到 1 之间的所有值。如果我们想在自定义范围内缩小数值，那么我们可以使用 `feature_range` 定义我们自己的范围。
 
 ```
 ### Defining Scaler ###
-from sklearn.preprocessing import **MinMaxScaler**
-**scaler = MinMaxScaler(feature_range=(2,4)) ##Custom Scaling Range**#### MinMax Scaling ###
+from sklearn.preprocessing import MinMaxScaler
+scaler = MinMaxScaler(feature_range=(2,4)) ##Custom Scaling Range
+
+#### MinMax Scaling ###
 col_names = ['salary', 'age']
 features = df[col_names]
 features[col_names] = scaler.fit_transform(features.values)
@@ -86,7 +102,7 @@ features
 
 公式:-
 
-## **x_scaled = x —平均值/标准差**
+## **x_scaled = x - 平均值/标准差**
 
 标准定标器假设变量的分布是正态的。因此在变量不是正态分布的情况下，
 
@@ -94,8 +110,10 @@ features
 2.  或者首先，将变量转换为正态分布，然后应用 scaler。
 
 ```
-from sklearn.preprocessing import **StandardScaler**
-scaler = StandardScaler()col_names = ['salary', 'age']
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+
+col_names = ['salary', 'age']
 features = df[col_names]
 features[col_names] = scaler.fit_transform(features.values)
 features
@@ -121,11 +139,15 @@ features['balance'] = [100.0, 25245.567, 134.567, 4567.2345,2345.345]
 我们可以使用两个过程来衡量这些值。
 
 ```
-**🔰 Using Sklearn Library** from sklearn.preprocessing import **MaxAbsScaler**
+🔰 Using Sklearn Library
+from sklearn.preprocessing import MaxAbsScaler
 scaler = MaxAbsScaler()
 col_names = ['salary','age','balance']
 features[col_names] = scaler.fit_transform(features.values)
-print(features.balance)🔰 **Using Custom Code**values = [100.0, 25245.567, 134.567, 4567.2345,2345.345]
+print(features.balance)
+
+🔰 Using Custom Code
+values = [100.0, 25245.567, 134.567, 4567.2345,2345.345]
 abs_values = [abs(ele) for ele in values]
 max_val = max(abs_values)
 val = [ele/max_val for ele in abs_values]
@@ -134,7 +156,7 @@ val
 
 ![](img/531731e3606faad84dcfcc4a508acb24.png)
 
-平衡栏->使用 Sklearn |自定义代码
+平衡栏 -> 使用 `Sklearn` | 自定义代码
 
 现在我们已经看到了三个定标器，但是它们都使用列的最大值或最小值来定标数据。这些值对异常值很敏感，如果数据集中有许多异常值，那么这些值很容易受到异常值的影响。鲁棒定标器是一种对异常值 ***不敏感的定标器。***
 
@@ -147,13 +169,15 @@ val
 
 **公式:**
 
-IQR = Q3-Q1
+`IQR = Q3 - Q1`
 
-X_scaled = (X-Q1)/(Q3-Q1)
+`X_scaled = (X - Q1) / (Q3 - Q1)`
 
 ```
-from sklearn.preprocessing import **RobustScaler**
-scaler = RobustScaler()col_names = ['salary', 'age']
+from sklearn.preprocessing import RobustScaler
+scaler = RobustScaler()
+
+col_names = ['salary', 'age']
 features = df[col_names]
 features[col] = scaler.fit_transform(features.values)
 features
@@ -166,7 +190,9 @@ features
 这种技术就像一种神奇的结合。它将数据的分布转换为正态分布，并相应地进行缩放。因为它使变量呈正态分布，所以它也处理异常值。
 
 ✔异常值剔除
+
 ✔标度数据
+
 ✔转换成正态分布
 
 **流程**
@@ -176,8 +202,10 @@ features
 3.  最后，它使用相关联的分位数函数将获得的值映射到期望的输出分布
 
 ```
-from sklearn.preprocessing import **QuantileTransformer**
-scaler = QuantileTransformer()col_names = ['salary', 'age']
+from sklearn.preprocessing import QuantileTransformer
+scaler = QuantileTransformer()
+
+col_names = ['salary', 'age']
 features = df[col_names]
 features[col_names] = scaler.fit_transform(features.values)
 features
@@ -189,7 +217,7 @@ features
 
 **用于将偏态分布转换为正态分布或不偏态分布。**在这种技术中，我们取列的值的对数，并将它们作为一列。
 
-让我们用一些倾斜的数据条目再次添加 balance 列。
+让我们用一些倾斜的数据条目再次添加 `balance` 列。
 
 ```
 features = df2[['salary','age']]
@@ -224,11 +252,15 @@ features.balance.hist(bins=5)
 2.  [杨-约翰逊变换](https://www.stat.umn.edu/arc/yjpower.pdf)
 
 ```
-from sklearn.preprocessing import **PowerTransformer**
-scaler = **PowerTransformer(method = 'box-cox')**'''
+from sklearn.preprocessing import PowerTransformer
+scaler = PowerTransformer(method = 'box-cox')
+
+'''
 parameters:
 method = 'box-cox' or 'yeo-johnson'
-'''col_names = ['salary', 'age']
+'''
+
+col_names = ['salary', 'age']
 features = df[col_names]
 features[col] = scaler.fit_transform(features.values)
 features
@@ -240,14 +272,17 @@ features
 
 ## 8️⃣单位向量定标器/规格化器
 
-它和其他的不一样。它作用于数据框的每一行，而不是列。在这里，我们有两个规范 l1 和 l2。
+它和其他的不一样。它作用于数据框的每一行，而不是列。在这里，我们有两个规范 `l1` 和 `l2`。
 
 *   如果我们使用的是 L1 范数，那么每一列中的值都会被转换，这样它们在这一行中的绝对值之和就是 1。
 *   如果我们使用 L2 范数，那么每一列中的值首先被平方并相加，使得它们沿着行的绝对值之和是 1。
 
 ```
 from sklearn.preprocessing import Normalizer
-scaler = **Normalizer(norm='l2')**# norm = 'l2' is defaultcol_names = ['salary', 'age']
+scaler = Normalizer(norm='l2')
+# norm = 'l2' is default
+
+col_names = ['salary', 'age']
 features = df[col_names]
 features[col] = scaler.fit_transform(features.values)
 features
@@ -266,19 +301,21 @@ features
 
 ## 9️⃣定制变压器
 
-考虑这样一种情况，您有自己的 python 函数来转换数据。Sklearn 提供了使用 FunctionTransformer 对数据应用您自己的函数的能力。
+考虑这样一种情况，您有自己的 `python` 函数来转换数据。`Sklearn` 提供了使用 `FunctionTransformer` 对数据应用您自己的函数的能力。
 
-让我们使用一个更简单的函数，我们需要取该列中所有值的 log2。
+让我们使用一个更简单的函数，我们需要取该列中所有值的 `log2`。
 
 ```
 from sklearn.preprocessing import FunctionTransformer
-transformer  = FunctionTransformer(np.log2,validate=True)col_names = ['salary', 'age']
+transformer = FunctionTransformer(np.log2, validate=True)
+
+col_names = ['salary', 'age']
 features = df[col_names]
 features[col] = transformer.fit_transform(features.values)
 features
 ```
 
-[***笔记本& Github 链接***](https://github.com/Abhayparashar31/feature-engineering/blob/main/Feature%20Transformation%20Methods%20.ipynb)
+[***笔记本 & Github 链接***](https://github.com/Abhayparashar31/feature-engineering/blob/main/Feature%20Transformation%20Methods%20.ipynb)
 
 ## 额外小费
 
@@ -297,3 +334,4 @@ features
 [机器学习中处理缺失值的 9 种方法](https://medium.com/towards-artificial-intelligence/9-ways-to-handle-missing-values-in-machine-learning-1bbda345699a)
 
 > ***感谢阅读😃，更多请跟我来*** [***这里***](https://parasharabhay13.medium.com/) ***👈***
+

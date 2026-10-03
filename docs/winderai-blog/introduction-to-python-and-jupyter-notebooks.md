@@ -1,8 +1,7 @@
+
 # Python 和 Jupyter 笔记本简介
 
 > 原文：<https://winder.ai/introduction-to-python-and-jupyter-notebooks/>
-
-# Python 和 Jupyter 笔记本简介
 
 欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
 
@@ -44,7 +43,7 @@ This is a word 1 0.23
 '123' 
 ```
 
-您可以通过按 ctrl-enter 来运行单元格。如果您按下 shift-enter，这将运行单元格并前进。
+您可以通过按 `ctrl-enter` 来运行单元格。如果您按下 `shift-enter`，这将运行单元格并前进。
 
 您可以通过查看“帮助->键盘快捷键”找到更多方便的键盘快捷键
 
@@ -82,13 +81,13 @@ print("%s is aged %d" % (key, first_dict[key]))     # print accepts parameters a
 bob is aged 32 
 ```
 
-###示例
+### 示例
 
-下面的代码将"
+下面的代码将：
 
-*   创建一个键的 Python 列表
-*   创建一个包含指向某些值的键的映射
-*   使用 Python 函数`print(...)`打印列表中的一个值或一系列值
+- 创建一个键的 Python 列表
+- 创建一个包含指向某些值的键的映射
+- 使用 Python 函数`print(...)`打印列表中的一个值或一系列值
 
 ```py
 keys = ["a", "b", "c"]

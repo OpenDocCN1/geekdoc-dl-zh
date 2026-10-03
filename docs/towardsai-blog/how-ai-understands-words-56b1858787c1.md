@@ -1,3 +1,4 @@
+
 # 人工智能如何理解单词
 
 > 原文：<https://pub.towardsai.net/how-ai-understands-words-56b1858787c1?source=collection_archive---------1----------------------->
@@ -91,4 +92,5 @@
 ## 参考
 
 BERT Word 嵌入教程:[https://mccormickml . com/2019/05/14/BERT-Word-Embeddings-Tutorial/# why-BERT-Embeddings](https://mccormickml.com/2019/05/14/BERT-word-embeddings-tutorial/#why-bert-embeddings)
+
 Cohere 的笔记本来自代码示例:[https://colab . research . Google . com/github/Cohere-ai/notebooks/blob/main/notebooks/Basic _ Semantic _ search . ipynb](https://colab.research.google.com/github/cohere-ai/notebooks/blob/main/notebooks/Basic_Semantic_Search.ipynb)我的简讯(每周向您的电子邮件解释的新 AI 应用！):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)

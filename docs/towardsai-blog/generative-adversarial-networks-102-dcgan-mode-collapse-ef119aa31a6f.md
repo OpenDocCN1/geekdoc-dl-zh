@@ -1,3 +1,4 @@
+
 # 生成性对抗网络 102: DCGAN 和模式崩溃
 
 > 原文：<https://pub.towardsai.net/generative-adversarial-networks-102-dcgan-mode-collapse-ef119aa31a6f?source=collection_archive---------0----------------------->
@@ -27,8 +28,11 @@ towardsdatascience.com](https://towardsdatascience.com/generative-adversarial-ne
 自从 [Goodfellow 等人在 2014 年提出最初的 GAN](https://arxiv.org/abs/1406.2661) 后，研究人员一直在试图使 GAN 更深，并使用卷积，以便它们可以生成更大更高质量的图像。这些任务被证明是困难的，因为训练是不稳定的，而 CNN 架构在监督问题上表现良好，但在应用于 GANs 时却变得无效。直到第一个成功的[深度卷积 GAN 被提出](https://arxiv.org/pdf/1511.06434.pdf)，几乎花了两年时间。该模型被恰当地称为 DCGAN，代表深度卷积 GAN，是作者对不同模型架构进行大量实验的结果。最终，他们提出了以下一套指导方针:
 
 *   只使用大步卷积层，没有任何池或全连接层；
+
 *   使用批处理规范化；
+
 *   在生成器中对所有层使用 ReLU 激活，除了最后一层使用 tanh
+
 *   对所有层使用鉴别器中的 LeakyReLU 激活，除了最后一层，它不需要任何激活。
 
 让我们看看为什么所有这些指导方针如此重要。

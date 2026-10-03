@@ -1,56 +1,57 @@
+
 # 使用 Monk AI 开始 Kaggle 竞赛
 
 > 原文：<https://pub.towardsai.net/getting-started-with-kaggle-competitions-using-monkai-f8cbcbb1ece6?source=collection_archive---------2----------------------->
 
 ## 深度学习
 
-## [**Monk**](https://github.com/Tessellate-Imaging/monk_v1) 是一个低代码深度学习工具，也是一个适合计算机视觉的包装器。
+## [Monk](https://github.com/Tessellate-Imaging/monk_v1) 是一个低代码深度学习工具，也是一个适合计算机视觉的包装器。
 
-## **和尚特性**
+## 和尚特性
 
-*   低代码。
-*   主要深度学习框架的统一包装器——Keras、PyTorch、gluoncv。
-*   语法不变包装。
+- 低代码。
+- 主要深度学习框架的统一包装器——`Keras`、`PyTorch`、`gluoncv`。
+- 语法不变包装。
 
-## **和尚使能**
+## 和尚使能
 
-*   对深度学习实验进行创建、管理和版本控制。
-*   比较不同训练指标的实验。
-*   快速找到最佳超参数。
+- 对深度学习实验进行创建、管理和版本控制。
+- 比较不同训练指标的实验。
+- 快速找到最佳超参数。
 
-## **目标**
+## 目标
 
-*   用模型做实验。
-*   了解使用 Monk 有多容易。
+- 用模型做实验。
+- 了解使用 Monk 有多容易。
 
 # 目录
 
-*   关于数据集。
-*   安装。
-*   正在导入 Pytorch 后端。
-*   创建和管理实验。
-*   所有可用型号的列表。
-*   训练肺炎与正常图像分类器。
-*   快速模式训练。
-*   验证训练好的分类器。
-*   在测试图像上运行推理。
+- 关于数据集。
+- 安装。
+- 正在导入 `Pytorch` 后端。
+- 创建和管理实验。
+- 所有可用型号的列表。
+- 训练肺炎与正常图像分类器。
+- 快速模式训练。
+- 验证训练好的分类器。
+- 在测试图像上运行推理。
 
 # 关于数据集
 
 ![](img/2561d7189f839322c72aa35421d19f0b.png)
 
-数据:[https://data.mendeley.com/datasets/rscbjbr9sj/2](https://data.mendeley.com/datasets/rscbjbr9sj/2)
+数据: [https://data.mendeley.com/datasets/rscbjbr9sj/2](https://data.mendeley.com/datasets/rscbjbr9sj/2)
 
-许可证:[抄送由 4.0](https://creativecommons.org/licenses/by/4.0/)
+许可证: [抄送由 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-论文:[http://www . cell . com/cell/full text/s 0092-8674(18)30154-5](http://www.cell.com/cell/fulltext/S0092-8674(18)30154-5)
+论文: [http://www.cell.com/cell/fulltext/S0092-8674(18)30154-5](http://www.cell.com/cell/fulltext/S0092-8674(18)30154-5)
 
 ## [数据集](https://www.kaggle.com/paultimothymooney/chest-xray-pneumonia)结构
 
-数据集分为三个文件夹(train、test、val ),并包含每个图像类别(肺炎/正常)的子文件夹。有 5863 张 x 光图像(JPEG)和两个类别(肺炎/正常)。
+数据集分为三个文件夹（`train`、`test`、`val`），并包含每个图像类别（肺炎/正常）的子文件夹。有 5863 张 x 光图像（JPEG）和两个类别（肺炎/正常）。
 
 ```
-Train 
+Train
 -----Normal
 -----Pneumonia
 Test
@@ -63,10 +64,10 @@ Validation
 
 # 装置
 
-设置 MONK 及其依赖项:
+设置 MONK 及其依赖项：
 
 ```
-$ !git clone [https://github.com/Tessellate-Imaging/monk_v1.git](https://github.com/Tessellate-Imaging/monk_v1.git)
+$ !git clone https://github.com/Tessellate-Imaging/monk_v1.git
 $ !cd monk_v1/installation/Misc && pip install -r requirements_kaggle.txt
 ```
 
@@ -76,7 +77,7 @@ $ !cd monk_v1/installation/Misc && pip install -r requirements_kaggle.txt
 
 `$ cd monk_v1/installation/Linux && pip install -r requirements_cu9.txt`
 
-(根据操作系统和 CUDA 版本选择需求文件)
+（根据操作系统和 CUDA 版本选择需求文件）
 
 如果使用 Colab，请使用以下命令安装
 
@@ -88,30 +89,30 @@ $ !cd monk_v1/installation/Misc && pip install -r requirements_kaggle.txt
 
 你可以在这里找到安装程序。
 
-MONK 支持 PyTorch、Keras 和 mxnet-gluon 后端。
+MONK 支持 `PyTorch`、`Keras` 和 `mxnet-gluon` 后端。
 
 # 正在导入 Pytorch 后端
 
 ```
-*#Using pytorch backend* 
+#Using pytorch backend
 $ from pytorch_prototype import prototype
 ```
 
-*   使用 mxnet 后端
+- 使用 `mxnet` 后端
 
 `$ from gluon_prototype import prototype`
 
-*   要使用 Keras 后端
+- 要使用 `Keras` 后端
 
 `$ from keras_prototype import prototype`
 
 # 创建和管理实验
 
-*   提供项目名称
-*   提供一个实验名称
-*   对于特定数据，创建单个项目
-*   在每个项目中，可以创建多个实验
-*   每个实验都有不同的超参数
+- 提供项目名称
+- 提供一个实验名称
+- 对于特定数据，创建单个项目
+- 在每个项目中，可以创建多个实验
+- 每个实验都有不同的超参数
 
 ```
 $ gtf = prototype(verbose=1);
@@ -148,12 +149,12 @@ $ gtf.List_Models()
 
 **快速模式训练**
 
-*   使用默认功能
-*   数据集路径
-*   型号名称
-*   次数
+- 使用默认功能
+- 数据集路径
+- 型号名称
+- 次数
 
-数据集文件夹结构 parent_directory
+数据集文件夹结构 `parent_directory`
 
 ```
 |
@@ -173,8 +174,8 @@ $ gtf.List_Models()
 所以对于快速模式训练，
 
 ```
-$ gtf.Default(dataset_path="/kaggle/input/chest-xray-pneumonia/chest_xray/train", 
-            model_name="resnet50", 
+$ gtf.Default(dataset_path="/kaggle/input/chest-xray-pneumonia/chest_xray/train",
+            model_name="resnet50",
             freeze_base_network=False,
             num_epochs=25);
 ```
@@ -187,7 +188,7 @@ $ gtf.Default(dataset_path="/kaggle/input/chest-xray-pneumonia/chest_xray/train"
 $ gtf.Train();
 ```
 
-我训练了我的模型 25 个纪元。培训结束后，您可以阅读总结:
+我训练了我的模型 25 个纪元。培训结束后，您可以阅读总结：
 
 ![](img/6b332f15d1f5739062ad3a73d347e3f6.png)
 
@@ -195,7 +196,7 @@ $ gtf.Train();
 
 在验证模式下加载实验
 
-*   将标志 eval_infer 设置为真
+- 将标志 `eval_infer` 设置为真
 
 ```
 $ gtf = prototype(verbose=1);
@@ -219,7 +220,7 @@ $ accuracy, class_based_accuracy = gtf.Evaluate();
 
 # 以推理模式加载实验
 
-*   将标志 eval_infer 设置为真
+- 将标志 `eval_infer` 设置为真
 
 ```
 $ gtf = prototype(verbose=1);
@@ -262,6 +263,6 @@ $ Image(filename="/kaggle/working/workspace/PneumoniaClassificationMONK/UsingPyt
 
 [**py torch _ 教程**](https://github.com/Tessellate-Imaging/Pytorch_Tutorial)
 
-一套关于 PyTorch 函数的 jupyter 笔记本，带有示例。
+一套关于 `PyTorch` 函数的 jupyter 笔记本，带有示例。
 
 我是 monk library 的开源贡献者。如果您有任何问题，请随时在 [GitHub](https://github.com/Tessellate-Imaging/monk_v1) 上提出问题。

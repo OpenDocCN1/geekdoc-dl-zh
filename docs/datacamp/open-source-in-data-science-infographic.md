@@ -1,3 +1,4 @@
+
 # 数据科学中的开源[信息图]
 
 > 原文：<https://web.archive.org/web/20230101103238/https://www.datacamp.com/blog/open-source-in-data-science-infographic>

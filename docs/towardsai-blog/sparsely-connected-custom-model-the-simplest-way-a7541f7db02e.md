@@ -1,3 +1,4 @@
+
 # 稀疏连接的定制模型——最简单的方法
 
 > 原文：<https://pub.towardsai.net/sparsely-connected-custom-model-the-simplest-way-a7541f7db02e?source=collection_archive---------3----------------------->
@@ -12,22 +13,24 @@
 
 你有没有尝试过构建一个稀疏连接的定制模型？如果是的话，我会告诉你最简单的方法。如果没有，那你就来对地方了。
 
-# 目录
+## 目录
 
-1.  **安装**
-2.  **加载数据**
-3.  **创建和调试网络**
-4.  **列车**
+1. **安装**
+2. **加载数据**
+3. **创建和调试网络**
+4. **列车**
 
-# **安装**
+## 安装
 
 安装 Monk，一个低代码深度学习工具，也是计算机视觉的统一包装器。
 
 ```
-git clone [https://github.com/Tessellate-Imaging/monk_v1.git](https://github.com/Tessellate-Imaging/monk_v1.git)#Select the requirements file as per OS and CUDA versioncd monk_v1/installation/Linux && pip install -r requirements_cu9.txt
+git clone https://github.com/Tessellate-Imaging/monk_v1.git
+# 根据操作系统和 CUDA 版本选择相应的 requirements 文件
+cd monk_v1/installation/Linux && pip install -r requirements_cu9.txt
 ```
 
-# **加载数据**
+## 加载数据
 
 这里我们使用的是[斯坦福狗分类数据集](https://www.kaggle.com/jessicali9530/stanford-dogs-dataset)。
 
@@ -35,9 +38,9 @@ git clone [https://github.com/Tessellate-Imaging/monk_v1.git](https://github.com
 ! wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id=1b4tC_Pl1O80of7U-PJ7VExmszzSX3ZEM' -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/**\1\n**/p')&id=1b4tC_Pl1O80of7U-PJ7VExmszzSX3ZEM" -O dogs-species-dataset.zip && rm -rf /tmp/cookies.txt
 ```
 
-# **创建并调试网络**
+## 创建并调试网络
 
-**调试定制模型**
+### 调试定制模型
 
 ```
 gtf.debug_custom_model_design(network);
@@ -49,7 +52,7 @@ gtf.debug_custom_model_design(network);
 
 在这里，我们将创建一个有三个分支的子网，并将其添加到基础网络中。
 
-**调试定制模型**
+### 调试定制模型
 
 ```
 gtf.debug_custom_model_design(network);
@@ -59,7 +62,7 @@ gtf.debug_custom_model_design(network);
 
 从下往上看
 
-**调试**
+### 调试
 
 ```
 gtf.debug_custom_model_design(network);
@@ -71,7 +74,7 @@ gtf.debug_custom_model_design(network);
 
 我们将添加另一个有三个分支的子网，并添加到基本网络中。
 
-**调试定制模型**
+### 调试定制模型
 
 ```
 gtf.debug_custom_model_design(network);
@@ -81,7 +84,7 @@ gtf.debug_custom_model_design(network);
 
 从下往上看
 
-**调试定制模型**
+### 调试定制模型
 
 ```
 gtf.debug_custom_model_design(network);
@@ -91,13 +94,13 @@ gtf.debug_custom_model_design(network);
 
 从下往上看
 
-# 用 Netron 可视化
+## 用 Netron 可视化
 
 让我们用 Netron 将模型可视化。
 
 ![](img/41650c6d1530b9d359fdf014bec994b5.png)
 
-# 火车
+## 火车
 
 *设置时期、优化器、损耗和学习率调度程序。*
 

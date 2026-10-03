@@ -1,3 +1,5 @@
+
+
 # 这个人工智能从你的图像中移除不想要的物体！
 
 > 原文：<https://pub.towardsai.net/this-ai-removes-unwanted-objects-from-your-images-29b2905df08e?source=collection_archive---------0----------------------->
@@ -10,7 +12,7 @@
 
 ## 观看视频
 
-你肯定经历过这种情况:你和你的朋友拍了一张很棒的照片，有人在你身后拍照，毁了你未来的 Instagram 帖子。那已经不是问题了。无论是一个人还是一个垃圾桶，你在自拍前忘记拿走，都破坏了你的照片。这个人工智能会自动删除图像中不需要的物体或人，并保存你的帖子。这就像一个专业的 photoshop 设计师在你的口袋里，并与一个简单的点击！
+你肯定经历过这种情况：你和你的朋友拍了一张很棒的照片，有人在你身后拍照，毁了你未来的 Instagram 帖子。那已经不是问题了。无论是一个人还是一个垃圾桶，你在自拍前忘记拿走，都破坏了你的照片。这个人工智能会自动删除图像中不需要的物体或人，并保存你的帖子。这就像一个专业的 photoshop 设计师在你的口袋里，并与一个简单的点击！
 
 ![](img/7f53fa61f2c1f716ce26d58bc199fc6b.png)
 
@@ -54,8 +56,10 @@
 
 使用卷积神经网络(CNN)的两步图像编码和解码。图片由作者提供。
 
-简而言之，网络会分两步工作:
+简而言之，网络会分两步工作：
+
 首先，它会对图像进行压缩，尽量只保存相关信息。
+
 网络将最终保存图像的大部分一般信息，如颜色、整体风格或出现的一般物体，但不是精确的细节。然后，它将尝试使用相同的原理但反向来重建图像。我们使用一些技巧，如跳过连接，将信息从网络的前几层保存下来，并沿着第二步传递，以便它可以将信息定向到正确的对象。简而言之，它很容易知道有一座有蓝天和树木的塔，称为全球信息，但它需要这些跳跃连接来知道屏幕中间的埃菲尔铁塔，这里和那里有云，树木有这些颜色，等等。所有细粒度的细节，我们称之为本地信息。
 
 在用许多例子进行了长时间的训练之后，我们期望我们的网络重建图像，或者至少是非常相似的图像，该图像包含相同种类的物体，并且如果与初始图像不相同，也是非常相似的。
@@ -75,6 +79,7 @@
 带有 FFC 细节的喇嘛建筑。图片来自[论文](https://github.com/saic-mdal/lama)。
 
 因此，对这个新的傅立叶图像进行卷积可以让您在卷积过程的每一步处理整个图像，因此即使在早期层也可以更好地了解图像，而无需太多的计算成本，这是常规卷积无法实现的。然后，全局和局部结果都被保存并发送到下一层，下一层将重复这些步骤。你将最终得到你可以升级的最终图像。傅立叶域的使用使其可扩展到更大的图像，因为图像分辨率不影响傅立叶域，因为它使用整个图像的频率而不是颜色，
+
 无论图像大小，它寻找的重复模式都是相同的。也就是说，即使用小图片训练这个网络，你也可以在之后输入更大的图片，并获得惊人的结果。
 
 ![](img/fee4f827101cfe0babb9e57adaaf5e4f.png)![](img/3a6c62804a0f6feaa6b7c3ee4fc9e582.png)
@@ -89,16 +94,23 @@ LaMa 制作的图像修复失败的例子。图片来自[报](https://github.com
 
 如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户( [LinkedIn](https://www.linkedin.com/in/whats-ai/) 、 [Twitter](https://twitter.com/Whats_AI) )并订阅我的每周人工智能 [**简讯**](http://eepurl.com/huGLT5) ！
 
-## 支持我:
+## 支持我：
 
 *   支持我的最好方式是成为这个网站的会员，或者如果你喜欢视频格式，在 **YouTube** 上订阅我的频道。
+
 *   跟着我上 [**中**](https://whats-ai.medium.com/)
+
 *   想进入 AI 或者提升技能，[看这个](https://www.louisbouchard.ai/learnai/)！
 
 ## 参考
 
 *   r .、Logacheva、e .、Mashikhin、a .、Remizova、a .、Ashukha、a .、Silvestrov、a .、Kong、n .、Goka、h .、Park、k .和 Lempitsky、v . 2022。基于傅里叶卷积的分辨率稳健的大掩模修复。IEEE/CVF 计算机视觉应用冬季会议论文集(第 2149-2159 页)。，[https://arxiv.org/pdf/2109.07161.pdf](https://arxiv.org/pdf/2109.07161.pdf)
-*   代码:[https://github.com/saic-mdal/lama](https://github.com/saic-mdal/lama)
-*   Colab 演示:[https://colab . research . Google . com/github/SAIC-mdal/LaMa/blob/master/colab/LaMa _ inpainting . ipynb](https://colab.research.google.com/github/saic-mdal/lama/blob/master/colab/LaMa_inpainting.ipynb)
-*   产品使用喇嘛:[https://cleanup.pictures/](https://cleanup.pictures/)
-*   傅立叶域由伟大的[@ 3 blue 1 brown](http://twitter.com/3Blue1Brown):[https://youtu.be/spUNpyF58BY](https://youtu.be/spUNpyF58BY)解释
+
+*   代码：[https://github.com/saic-mdal/lama](https://github.com/saic-mdal/lama)
+
+*   Colab 演示：[https://colab . research . Google . com/github/SAIC-mdal/LaMa/blob/master/colab/LaMa _ inpainting . ipynb](https://colab.research.google.com/github/saic-mdal/lama/blob/master/colab/LaMa_inpainting.ipynb)
+
+*   产品使用喇嘛：[https://cleanup.pictures/](https://cleanup.pictures/)
+
+*   傅立叶域由伟大的[@ 3 blue 1 brown](http://twitter.com/3Blue1Brown)：[https://youtu.be/spUNpyF58BY](https://youtu.be/spUNpyF58BY)
+

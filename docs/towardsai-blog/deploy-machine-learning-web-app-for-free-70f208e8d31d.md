@@ -1,3 +1,4 @@
+
 # 免费部署机器学习网络应用
 
 > 原文：<https://pub.towardsai.net/deploy-machine-learning-web-app-for-free-70f208e8d31d?source=collection_archive---------6----------------------->
@@ -18,11 +19,13 @@
 
 首先，你需要一个 [**Heroku**](http://heroku.com) id，所以现在就去注册一个免费账号吧。
 
-为了在 Heroku 上部署任何 Python 应用程序，我们需要三个文件——requirements . txt、runtime.txt 和 Procfile。
+为了在 Heroku 上部署任何 Python 应用程序，我们需要三个文件——`requirements.txt`、`runtime.txt`和`Procfile`。
 
-*   ***requirements . txt***是一个普通的文本文件，包含运行 app 所需的 Python 包。
-*   ***runtime.txt*** 是一个文本文件，将包含您希望应用程序运行的 Python 版本。
-*   ***Procfile*** 是将包含启动你的 web app 的命令。例如，您可以使用
+*   `requirements.txt`是一个普通的文本文件，包含运行 app 所需的 Python 包。
+
+*   `runtime.txt`是一个文本文件，将包含您希望应用程序运行的 Python 版本。
+
+*   `Procfile`是将包含启动你的 web app 的命令。例如，您可以使用
 
 ```
 # method 1
@@ -46,12 +49,14 @@ uvicorn application.server.main:app
 
 ![](img/4f7329e448d8a5d14669a9a07baf9bf8.png)
 
-之后，您会看到一个 deploy 按钮，选择您想要部署的 Git 存储库的分支，然后点击 **deploy** 。
+之后，您会看到一个 deploy 按钮，选择您想要部署的 Git 存储库的分支，然后点击 **deploy**。
 
 然后 Heroku 会自动开始你的部署🎉🎉部署后，您可以从任何网络浏览器访问您的应用🔥
 
 希望这篇文章能帮助你部署你的 web 应用。如果你有一些反馈或建议，请在评论区告诉我。
 
 > 在 https://twitter.com/aniketmaurya 的推特上关注我
+
 > 
+
 > 订阅我的 **YouTube 频道:【https://www.youtube.com/channel/UCRuFsj94hWecPkuEr4f5Xww **

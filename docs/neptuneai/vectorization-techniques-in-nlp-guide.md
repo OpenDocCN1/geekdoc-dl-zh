@@ -1,3 +1,5 @@
+
+
 # NLP 中的矢量化技术[指南]
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/vectorization-techniques-in-nlp-guide>
@@ -16,7 +18,6 @@
 ## 什么是矢量化？
 
 *   矢量化是一种经典方法的行话，这种方法将输入数据从原始格式(即文本)转换为 ML 模型支持的实数矢量格式。这种方法自从计算机诞生以来就一直存在，它在各个领域都非常有效，现在被用于 NLP。
-
 *   在机器学习中，矢量化是特征提取的一个步骤。这个想法是通过将文本转换为数字向量，从文本中获取一些独特的特征，供模型训练。
 
 我们很快就会看到，有很多方法可以执行矢量化，从简单的二进制术语出现特征到高级的上下文感知特征表示。根据用例以及模型的不同，他们中的任何一个都有可能完成所需的任务。
@@ -49,14 +50,12 @@ from sklearn.feature_extraction.text import CountVectorizer
 sents = ['coronavirus is a highly infectious disease',
    'coronavirus affects older people the most', 
    'older people are at high risk due to this disease']
-
 ```
 
-让我们创建一个 CountVectorizer 的实例。
+让我们创建一个`CountVectorizer`的实例。
 
 ```py
 cv = CountVectorizer()
-
 ```
 
 现在让我们对输入进行矢量化，并将其转换为 NumPy 数组，以便于查看。
@@ -64,7 +63,6 @@ cv = CountVectorizer()
 ```py
 X = cv.fit_transform(sents) 
 X = X.toarray()
-
 ```
 
 这是向量的样子:
@@ -75,18 +73,17 @@ X = X.toarray()
 
 ```py
 sorted(cv.vocabulary_.keys())
-
 ```
 
 ![](img/5c8965215d8faadb40c180813b7d3d4f.png)
 
-*   你可以看到每一行都是‘sents’中各个句子的相关向量表示。
+*   你可以看到每一行都是`sents`中各个句子的相关向量表示。
 *   每个向量的长度等于词汇的长度。
 *   列表中的每个成员都代表了相关单词在分类词汇中出现的频率。
 
 在上面的例子中，我们仅将单个单词视为在词汇键中可见的特征，即它是一个单字表示。这可以被调整以考虑 n-gram 特性。
 
-假设我们想考虑输入的二元模型表示。这可以通过在实例化 CountVectorizer 对象时简单地更改默认参数来实现:
+假设我们想考虑输入的二元模型表示。这可以通过在实例化`CountVectorizer`对象时简单地更改默认参数来实现:
 
 ```py
 cv = CountVectorizer(ngram_range=(2,2))
@@ -104,7 +101,7 @@ cv = CountVectorizer(ngram_range=(2,2))
 
 ### 2.TF-IDF
 
-TF-IDF 或术语频率-逆文档频率，是一个数字统计，旨在反映一个单词对文档的重要性*。*虽然是另一种基于频率的方法，但也没有一袋文字那么幼稚。
+TF-IDF 或术语频率-逆文档频率，是一个数字统计，旨在反映一个单词对文档的重要性。虽然是另一种基于频率的方法，但也没有一袋文字那么幼稚。
 
 TF-IDF 如何改进单词袋？
 
@@ -142,7 +139,6 @@ TF-IDF 的最终得分为:
 
 ```py
 from sklearn.feature_extraction.text import TfidfVectorizer
-
 ```
 
 让我们再次使用同一套文件。
@@ -151,21 +147,18 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 sents = ['coronavirus is a highly infectious disease',
    'coronavirus affects older people the most', 
    'older people are at high risk due to this disease']
-
 ```
 
-创建 TfidfVectorizer 的实例。
+创建`TfidfVectorizer`的实例。
 
 ```py
 tfidf = TfidfVectorizer()
-
 ```
 
 让我们现在转换我们的数据。
 
 ```py
 transformed = tfidf.fit_transform(sents)
-
 ```
 
 现在让我们看看哪些特性是最重要的，哪些特性是无用的。为了便于解释，我们将使用熊猫图书馆，只是为了更好地查看分数。
@@ -182,10 +175,9 @@ import pandas as pd
 df = pd.DataFrame(transformed[0].T.todense(),
     	index=tfidf.get_feature_names(), columns=["TF-IDF"])
 df = df.sort_values('TF-IDF', ascending=False)
-
 ```
 
-由于转换后的 TFIDF 特征矩阵以 Scipy 压缩稀疏行矩阵的形式出现，无法以原始形式查看，因此我们在进行转换后，通过 todense()操作将其转换为 Numpy 数组。类似地，我们通过 get_feature_names()获得了标记化单词的完整词汇表。
+由于转换后的 TFIDF 特征矩阵以 Scipy 压缩稀疏行矩阵的形式出现，无法以原始形式查看，因此我们在进行转换后，通过`todense()`操作将其转换为 Numpy 数组。类似地，我们通过`get_feature_names()`获得了标记化单词的完整词汇表。
 
 这是从另一端出来的:
 
@@ -196,13 +188,13 @@ df = df.sort_values('TF-IDF', ascending=False)
 关于 TF-IDF 的几点建议:
 
 *   n 元语法的概念在这里也是适用的，我们可以将单词组合成 2、3、4 等组来构建我们的最终特征集。
-*   除了 n-gram，还有许多参数，如 min_df、max_df、max_features、sublinear_tf 等。一起玩耍。仔细调整这些参数可以为您的模型的功能创造奇迹。
+*   除了 n-gram，还有许多参数，如`min_df`、`max_df`、`max_features`、`sublinear_tf`等。一起玩耍。仔细调整这些参数可以为您的模型的功能创造奇迹。
 
 尽管如此简单，TF-IDF 还是被广泛用于信息检索等任务中，以判断哪个响应对查询来说是最好的，在聊天机器人或关键字提取中特别有用，以确定哪个单词在文档中最相关，因此，您会发现自己经常依赖 TF-IDF 的直觉智慧。
 
 到目前为止，我们已经看到了基于频率的文本编码方法，现在是时候看看更复杂的方法了，正如我们所知，这些方法改变了单词嵌入的世界，并在 NLP 中开辟了新的研究机会。
 
-### 3\. Word2Vec
+### 3. Word2Vec
 
 这种方法早在 2013 年由谷歌研究人员在这篇[论文](https://web.archive.org/web/20221114162312/https://arxiv.org/pdf/1301.3781.pdf)中发布，它席卷了 NLP 行业。简而言之，这种方法使用简单的神经网络的能力来生成[单词嵌入](/web/20221114162312/https://neptune.ai/blog/word-embeddings-guide)。
 
@@ -218,11 +210,11 @@ df = df.sort_values('TF-IDF', ascending=False)
 
 Word2Vec 主要有两种实现方式，我们一个一个来看看:
 
-#### 答:**跳格**
+#### 答:跳格
 
 第一种是跳格法，我们向神经网络提供一个单词，让它预测上下文。大致的想法可以在下图的帮助下捕捉到:
 
-这里 w[i]是句子中“I”位置的输入单词，输出包含关于“I”的两个前面的单词和两个后面的单词。
+这里`w[i]`是句子中“I”位置的输入单词，输出包含关于“I”的两个前面的单词和两个后面的单词。
 
 从技术上讲，它预测一个单词成为给定目标单词的上下文单词的概率。网络输出的概率会告诉我们在输入单词附近找到每个词汇单词的可能性有多大。
 
@@ -249,14 +241,11 @@ Word2Vec 主要有两种实现方式，我们一个一个来看看:
 **直觉**
 
 *   如果你知道什么是自动编码器，你会发现这个网络背后的想法类似于自动编码器。
-
 *   你取一个非常大的输入向量，在隐藏层将其压缩成一个密集的表示，然后不是像自动编码器那样重建原始向量，而是输出与词汇表中每个单词相关的概率。
 
 **输入/输出**
 
-现在问题来了，你如何输入一个单一的目标词作为一个大的
-
-向量？
+现在问题来了，你如何输入一个单一的目标词作为一个大的向量？
 
 答案是 One-Hot 编码。
 
@@ -277,7 +266,7 @@ Word2Vec 主要有两种实现方式，我们一个一个来看看:
 
 这就是跳格 word2vec 模型的一般工作方式。是时候看看它的竞争对手了。
 
-#### B. **CBOW**
+#### B. CBOW
 
 CBOW 代表连续单词包。在 CBOW 方法中，我们不是预测上下文单词，而是将它们输入到模型中，并要求网络预测当前单词。总体思路如下所示:
 
@@ -311,7 +300,6 @@ CBOW 代表连续单词包。在 CBOW 方法中，我们不是预测上下文单
 
 ```py
 from gensim import models
-
 ```
 
 现在这里有两个选择，要么我们可以使用预先训练的模型，要么我们自己训练一个新的模型。我们会经历这两种方式。
@@ -322,7 +310,6 @@ from gensim import models
 wget -c "https://s3.amazonaws.com/dl4j-distribution/GoogleNews-vectors-negative300.bin.gz"
 
 gzip -d GoogleNews-vectors-negative300.bin.gz
-
 ```
 
 让我们现在加载模型，但是，请注意，这是一个非常沉重的模型，您的笔记本电脑可能会因为内存不足而死机。
@@ -330,7 +317,6 @@ gzip -d GoogleNews-vectors-negative300.bin.gz
 ```py
 w2v = models.KeyedVectors.load_word2vec_format(
 './GoogleNews-vectors-negative300.bin', binary=True)
-
 ```
 
 任何单词的矢量表示，比如健康，可以通过以下方式获得:
@@ -355,23 +341,24 @@ w2v.most_similar('happy')
 
 让我们再次使用前面的句子集作为数据集来训练我们的自定义 word2vec 模型。
 
+
+
+
 ```py
 sents = ['coronavirus is a highly infectious disease',
    'coronavirus affects older people the most', 
    'older people are at high risk due to this disease']
-
 ```
 
-Word2vec 需要标记化句子列表形式的训练数据集，因此我们将预处理 sents 并将其转换为:
+`Word2vec`需要标记化句子列表形式的训练数据集，因此我们将预处理`sents`并将其转换为：
 
 ```py
 sents = [sent.split() for sent in sents]
-
 ```
 
 ![](img/75a724558630dcdc8b04b43b5619e10b.png)
 
-最后，我们可以用以下内容训练我们的模型:
+最后，我们可以用以下内容训练我们的模型：
 
 ```py
 custom_model = models.Word2Vec(sents, min_count=1,size=300,workers=4)
@@ -379,48 +366,48 @@ custom_model = models.Word2Vec(sents, min_count=1,size=300,workers=4)
 
 这个自定义模型的表现如何将取决于我们的数据集以及它的训练强度。然而，它不太可能击败谷歌预先训练的模型。
 
-这就是 word2vec 的全部内容。如果您想直观感受 word2vec 模型的工作方式，并想更好地理解它，请访问这个[链接。这是见证 CBOW & skip-gram 运行的一个非常酷的工具。](https://web.archive.org/web/20221114162312/https://ronxin.github.io/wevi/)
+这就是`word2vec`的全部内容。如果您想直观感受`word2vec`模型的工作方式，并想更好地理解它，请访问这个[链接](https://web.archive.org/web/20221114162312/https://ronxin.github.io/wevi/)。这是见证`CBOW` & `skip-gram`运行的一个非常酷的工具。
 
-### 4.手套
+### 4. 手套
 
-GloVe 代表单词表示的全局向量。它是在斯坦福开发的。你可以在这里找到原始论文，它发表于 word2vec 一年之后。
+`GloVe`代表单词表示的全局向量。它是在斯坦福开发的。你可以在这里找到原始论文，它发表于`word2vec`一年之后。
 
-与 Word2Vec 类似，GloVe 背后的直觉也在创建上下文单词嵌入，但考虑到 Word2Vec 的出色性能。为什么需要像手套这样的东西？
+与`Word2Vec`类似，`GloVe`背后的直觉也在创建上下文单词嵌入，但考虑到`Word2Vec`的出色性能，为什么需要像`GloVe`这样的东西？
 
-【GloVe 如何比 Word2Vec 有所提升？
+**GloVe 如何比 Word2Vec 有所提升？**
 
-*   Word2Vec 是一种基于窗口的方法，在这种方法中，模型依赖于本地信息来生成单词嵌入，而单词嵌入又受到我们选择的判定窗口大小的限制。
+*   `Word2Vec`是一种基于窗口的方法，在这种方法中，模型依赖于本地信息来生成单词嵌入，而单词嵌入又受到我们选择的判定窗口大小的限制。
 *   这意味着学习目标词的语义只受原句中周围词的影响，这是一种有点低效的统计使用，因为我们可以处理更多的信息。
-*   另一方面，GloVe 捕获全局和局部统计数据，以便得出单词 embeddings。
+*   另一方面，`GloVe`捕获全局和局部统计数据，以便得出单词`embeddings`。
 
-我们看到 Word2Vec 中使用了局部统计，但是现在什么是全局统计呢？
+我们看到`Word2Vec`中使用了局部统计，但是现在什么是全局统计呢？
 
-GloVe 通过对共现矩阵进行训练来获得语义。它建立在单词-单词共现是一条重要信息的想法上，使用它们是对生成单词嵌入的统计的有效使用。这就是 GloVe 如何设法将“全局统计”合并到最终结果中的。
+`GloVe`通过对共现矩阵进行训练来获得语义。它建立在单词-单词共现是一条重要信息的想法上，使用它们是对生成单词嵌入的统计的有效使用。这就是`GloVe`如何设法将“全局统计”合并到最终结果中的。
 
-对于那些不知道共现矩阵的人，这里有一个例子:
+对于那些不知道共现矩阵的人，这里有一个例子：
 
 假设我们有两个文档或句子。
 
-**文献 1:** 闪光的不一定都是金子。
+**文献 1：** 闪光的不一定都是金子。
 
-**文件二:**结局好的都是好的。
+**文件二：** 结局好的都是好的。
 
-然后，对于 n = 1 的固定窗口大小，我们的共生矩阵将如下所示:
+然后，对于 `n = 1` 的固定窗口大小，我们的共生矩阵将如下所示：
 
 *   如果您花点时间看一下，就会发现行和列是由我们的词汇表组成的，也就是从两个文档中获得的一组唯一的标记化单词。
-*   这里，<start>和<end>用来表示句子的开始和结束。</end></start>
-*   大小为 1 的窗口向单词的两个方向延伸，因为“that”&“is”只在“glitters”附近的窗口中出现一次，这就是为什么(that，glitters)和(is，glitters) = 1 的值，现在你知道如何处理这个表了。
+*   这里，`<start>`和`<end>`用来表示句子的开始和结束。
+*   大小为 1 的窗口向单词的两个方向延伸，因为“that”&“is”只在“glitters”附近的窗口中出现一次，这就是为什么`(that，glitters)`和`(is，glitters) = 1`的值，现在你知道如何处理这个表了。
 
-关于它的训练，GloVe 模型是一个加权最小二乘模型，因此它的成本函数如下所示:
+关于它的训练，`GloVe`模型是一个加权最小二乘模型，因此它的成本函数如下所示：
 
-对于可能共现的每一对单词(I，j ),我们试图最小化它们的单词嵌入的乘积和(I，j)的共现计数的对数之间的差异。f(Pij)项使其成为加权总和，并允许我们对非常频繁的词共现给予较低的权重，从而限制了这种对的重要性。
+对于可能共现的每一对单词`(I，j)`，我们试图最小化它们的单词嵌入的乘积和`(I，j)`的共现计数的对数之间的差异。`f(Pij)`项使其成为加权总和，并允许我们对非常频繁的词共现给予较低的权重，从而限制了这种对的重要性。
 
-什么时候使用手套？
+**什么时候使用`GloVe`？**
 
-*   已经发现 GloVe 在单词类比、单词相似性和命名实体识别任务方面优于其他模型，所以如果你试图解决的问题的性质与这些类似，GloVe 将是一个明智的选择。
+*   已经发现`GloVe`在单词类比、单词相似性和命名实体识别任务方面优于其他模型，所以如果你试图解决的问题的性质与这些类似，`GloVe`将是一个明智的选择。
 *   由于它结合了全局统计，所以它可以捕获罕见词的语义，即使在小语料库上也能表现良好。
 
-现在让我们看看如何利用手套单词嵌入的力量。
+现在让我们看看如何利用`GloVe`单词嵌入的力量。
 
 首先，我们需要下载嵌入[文件](https://web.archive.org/web/20221114162312/https://www.kaggle.com/watts2/glove6b50dtxt)，然后我们将使用下面的代码创建一个查找嵌入字典。
 
@@ -434,29 +421,26 @@ with open('./glove.6B.50d.txt','rb') as f:
         word = values[0]
         vector = np.asarray(values[1:], "float32")
         embeddings_dict[word] = vector
-
 ```
 
 在这个嵌入字典中查询一个单词的向量表示时，结果是这样的。
 
 ![](img/721096bafd3c029806ad7f35aaed0303.png)
 
-你可能会注意到这是一个 50 维的向量。我们下载了文件 glove.6B.50d.txt，这意味着这个模型已经在 60 亿个单词上进行了训练，可以生成 50 维的单词嵌入。
+你可能会注意到这是一个 50 维的向量。我们下载了文件`glove.6B.50d.txt`，这意味着这个模型已经在 60 亿个单词上进行了训练，可以生成 50 维的单词嵌入。
 
 我们还可以定义一个函数来从这个模型中获取相似的单词，首先进行所需的导入。
 
 ```py
 From scipy import spatial
-
 ```
 
-定义功能:
+定义功能：
 
 ```py
 def find_closest_embeddings(embedding):
    return sorted(embeddings_dict.keys(), key=lambda word: 
 spatial.distance.euclidean(embeddings_dict[word], embedding))
-
 ```
 
 让我们看看当我们在这个函数中输入“健康”这个词时会发生什么。
@@ -465,9 +449,9 @@ spatial.distance.euclidean(embeddings_dict[word], embedding))
 
 我们提取了模型认为与“健康”最相似的前 5 个单词，结果还不错，我们可以看到上下文已经被很好地捕捉到了。
 
-我们可以用手套做的另一件事是把我们的词汇转换成向量。为此，我们将使用 Keras 库。
+我们可以用`GloVe`做的另一件事是把我们的词汇转换成向量。为此，我们将使用`Keras`库。
 
-您可以通过以下方式安装 keras:
+您可以通过以下方式安装`keras`：
 
 ```py
 pip install keras
@@ -477,22 +461,20 @@ pip install keras
 
 ```py
 sents = [sent.split() for sent in sents]
-
 ```
 
 ![](img/2f7ac686f435c23fdce2064eabbc106a.png)
 
 首先，在将数据集转换成嵌入之前，我们必须对其进行一些预处理。
 
-进行所需的进口:
+进行所需的进口：
 
 ```py
 from keras.preprocessing.text import Tokenizer
 from keras.preprocessing.sequence import pad_sequences
-
 ```
 
-以下代码将索引分配给单词，这些单词稍后将用于将嵌入映射到索引单词:
+以下代码将索引分配给单词，这些单词稍后将用于将嵌入映射到索引单词：
 
 ```py
 MAX_NUM_WORDS = 100
@@ -503,14 +485,13 @@ sequences = tokenizer.texts_to_sequences(sents)
 
 word_index = tokenizer.word_index
 data = pad_sequences(sequences, maxlen=MAX_SEQUENCE_LENGTH)
-
 ```
 
-现在我们的数据看起来像这样:
+现在我们的数据看起来像这样：
 
 ![](img/6f3f0ed4bc2b4faf1f8e3870ad810899.png)
 
-最后，我们可以通过使用上面刚刚创建的嵌入字典执行简单的查找操作，将数据集转换为手套嵌入。如果在字典中找到这个单词，我们将只获取与之相关的单词嵌入。否则，它将仍然是一个零向量。
+最后，我们可以通过使用上面刚刚创建的嵌入字典执行简单的查找操作，将数据集转换为`GloVe`嵌入。如果在字典中找到这个单词，我们将只获取与之相关的单词嵌入。否则，它将仍然是一个零向量。
 
 为此操作进行所需的导入。
 
@@ -527,58 +508,55 @@ for word, i in word_index.items():
     embedding_vector = embeddings_dict.get(word.encode("utf-8")) 
     if embedding_vector is not None:
         embedding_matrix[i] = embedding_vector
-
 ```
 
-这是从另一端出来的:
+这是从另一端出来的：
 
 ![](img/63e20cb7ebda6543af83258a1e8bd255.png)
 
-这是一个简单的 NumPy 矩阵，其中索引 I 处的条目是矢量器词汇表中索引 I 的单词的预训练矢量。
+这是一个简单的`NumPy`矩阵，其中索引 `I` 处的条目是矢量器词汇表中索引 `I` 的单词的预训练矢量。
 
-您可以看到我们的嵌入矩阵具有 19×50 的形状，因为我们的词汇表中有 19 个唯一的单词，并且我们下载的手套预训练模型文件具有 50 维向量。
+您可以看到我们的嵌入矩阵具有 `19×50` 的形状，因为我们的词汇表中有 19 个唯一的单词，并且我们下载的`GloVe`预训练模型文件具有 50 维向量。
 
 您可以使用 dimension，只需更改文件或从头开始训练您自己的模型。
 
 这个嵌入矩阵可以以你想要的任何方式使用。它可以被输入到神经网络的嵌入层，或者只是用于单词相似性任务。
 
-这就是手套，让我们继续下一个矢量化技术。
+这就是`GloVe`，让我们继续下一个矢量化技术。
 
-### 5\. FastText
+### 5. FastText
 
-FastText 是脸书在 2016 年推出的。FastText 背后的思想与 Word2Vec 非常相似。然而，像 Word2Vec 和 GloVe 这样的方法仍然缺少一样东西。
+`FastText`是脸书在 2016 年推出的。`FastText`背后的思想与`Word2Vec`非常相似。然而，像`Word2Vec`和`GloVe`这样的方法仍然缺少一样东西。
 
-如果你一直在关注，你一定注意到了 Word2Vec 和 GloVe 的一个共同点——我们如何下载一个预先训练好的模型，并执行查找操作来获取所需的单词嵌入。尽管这两个模型都经过了数十亿单词的训练，但这仍然意味着我们的词汇量是有限的。
+如果你一直在关注，你一定注意到了`Word2Vec`和`GloVe`的一个共同点——我们如何下载一个预先训练好的模型，并执行查找操作来获取所需的单词嵌入。尽管这两个模型都经过了数十亿单词的训练，但这仍然意味着我们的词汇量是有限的。
 
-FastText 如何超越其他产品？
+**FastText 如何超越其他产品？**
 
-FastText 比其他方法有所改进，因为它具有对未知单词的泛化能力，这是其他方法一直缺少的。
+`FastText`比其他方法有所改进，因为它具有对未知单词的泛化能力，这是其他方法一直缺少的。
 
-它是怎么做到的？
+**它是怎么做到的？**
 
-*   FastText 不是使用单词来构建单词嵌入，而是更深入一层，即字符层。积木是字母而不是单词。
-*   通过 FastText 获得的单词嵌入不是直接获得的。它们是低层嵌入的组合。
+*   `FastText`不是使用单词来构建单词嵌入，而是更深入一层，即字符层。积木是字母而不是单词。
+*   通过`FastText`获得的单词嵌入不是直接获得的。它们是低层嵌入的组合。
 *   用字符代替单词还有一个好处。训练所需的数据更少，因为一个单词在某种程度上变成了它自己的上下文，从而可以从一段文本中提取更多的信息。
 
-现在我们来看看 FastText 是如何利用子词信息的。
+现在我们来看看`FastText`是如何利用子词信息的。
 
-*   假设我们有单词“reading ”,长度为 3-6 的字符 n 元语法将以如下方式为该单词生成:
-
+*   假设我们有单词“reading”，长度为 3-6 的字符 `n` 元语法将以如下方式为该单词生成：
 *   尖括号表示开始和结束。
-*   由于可能有大量的 n 元文法，所以使用散列，而不是学习每个唯一 n 元文法的嵌入，我们学习全部 B 个嵌入，其中 B 表示桶大小。原纸用的是 200 万的桶大小。
-*   通过这个散列函数，每个字符 n-gram(比如‘eadi’)被映射到 1 到 B 之间的一个整数，并且该索引具有相应的嵌入。
-*   最后，通过平均这些组成的 n 元文法嵌入来获得完整的单词嵌入。
+*   由于可能有大量的 `n` 元文法，所以使用散列，而不是学习每个唯一 `n` 元文法的嵌入，我们学习全部 `B` 个嵌入，其中 `B` 表示桶大小。原纸用的是 200 万的桶大小。
+*   通过这个散列函数，每个字符 `n-gram`（比如‘eadi’）被映射到 1 到 `B` 之间的一个整数，并且该索引具有相应的嵌入。
+*   最后，通过平均这些组成的 `n` 元文法嵌入来获得完整的单词嵌入。
 *   尽管这种散列方法会导致冲突，但它有助于在很大程度上控制词汇表的大小。
 
-FastText 中使用的网络类似于我们在 Word2Vec 中看到的网络，就像我们可以在两种模式下训练 fast text——CBOW 和 skip-gram，因此我们在这里不再重复这一部分。如果想详细了解 Fasttext 的更多内容，可以参考这里的原始论文——[paper-1](https://web.archive.org/web/20221114162312/https://arxiv.org/pdf/1607.04606.pdf)和 [paper-2](https://web.archive.org/web/20221114162312/https://arxiv.org/pdf/1607.01759.pdf) 。
+`FastText`中使用的网络类似于我们在`Word2Vec`中看到的网络，就像我们可以在两种模式下训练`fast text`——`CBOW`和`skip-gram`，因此我们在这里不再重复这一部分。如果想详细了解`Fasttext`的更多内容，可以参考这里的原始论文——[paper-1](https://web.archive.org/web/20221114162312/https://arxiv.org/pdf/1607.04606.pdf)和 [paper-2](https://web.archive.org/web/20221114162312/https://arxiv.org/pdf/1607.01759.pdf)。
 
-让我们继续，看看我们能用 FastText 做些什么。
+让我们继续，看看我们能用`FastText`做些什么。
 
-你可以用 pip 安装 fasttext。
+你可以用 `pip` 安装 `fasttext`。
 
 ```py
 pip install fasttext
-
 ```
 
 你可以从[这里](https://web.archive.org/web/20221114162312/https://fasttext.cc/docs/en/english-vectors.html)下载一个预先训练好的快速文本模型，或者你可以训练你自己的快速文本模型并将其用作文本分类器。
@@ -587,9 +565,9 @@ pip install fasttext
 
 假设我们有以下数据集，其中有关于一些药物的对话文本，我们必须将这些文本分为 3 种类型，即与它们相关的药物类型。
 
-现在，为了在任何数据集上训练快速文本分类器模型，我们需要以某种格式准备输入数据，该格式为:
+现在，为了在任何数据集上训练快速文本分类器模型，我们需要以某种格式准备输入数据，该格式为：
 
-**_ _ 标签 __ <标签值> <空格> <关联数据点>**
+**`__label__ <标签值> <空格> <关联数据点>`**
 
 我们也将为我们的数据集这样做。
 
@@ -600,14 +578,13 @@ prep_datapoints=[]
 for i in range(len(all_texts)):
     sample = '__label__'+ str(all_labels[i]) + ' '+ all_texts[i]
     prep_datapoints.append(sample)
-
 ```
 
 ![](img/be9020f2b6136e7ec56e4055260be61c.png)
 
 在这一步中，我省略了很多预处理，在现实世界中，最好进行严格的预处理，以使数据适合建模。
 
-让我们将这些准备好的数据点写入一个. txt 文件。
+让我们将这些准备好的数据点写入一个 `.txt` 文件。
 
 ```py
 with open('train_fasttext.txt','w') as f:
@@ -615,14 +592,12 @@ with open('train_fasttext.txt','w') as f:
         f.write(datapoint)
         f.write('\n')
     f.close()
-
 ```
 
 现在我们有了训练快速文本模型所需的一切。
 
 ```py
 model = fasttext.train_supervised('train_fasttext.txt')
-
 ```
 
 由于我们的问题是一个监督分类问题，我们训练了一个监督模型。
@@ -633,7 +608,7 @@ model = fasttext.train_supervised('train_fasttext.txt')
 
 该模型给出了预测的标签以及相应的置信度得分。
 
-同样，这个模型的性能取决于很多因素，就像任何其他模型一样，但是如果您想快速了解基线精度应该是多少，fasttext 可能是一个非常好的选择。
+同样，这个模型的性能取决于很多因素，就像任何其他模型一样，但是如果您想快速了解基线精度应该是多少，`fasttext`可能是一个非常好的选择。
 
 这就是关于快速文本和如何使用它的全部内容。
 
@@ -643,13 +618,13 @@ model = fasttext.train_supervised('train_fasttext.txt')
 
 鉴于我们对幕后发生的事情和这些方法的用例了解得如此之多，我希望现在当你偶然发现一个 NLP 问题时，你将能够做出关于使用哪种嵌入技术的明智决定。
 
-### **未来方向**
+### 未来方向
 
 我希望不言而喻的是，无论我们在本文中涵盖了什么，都不是详尽无遗的，还有许多技术有待探索。这些只是主要的支柱。
 
-从逻辑上讲，下一步应该是阅读更多关于文档(句子)级嵌入的内容，因为我们已经在这里介绍了基础知识。我会鼓励你去阅读像 Google 的 BERT、通用句子编码器以及相关的主题。
+从逻辑上讲，下一步应该是阅读更多关于文档（句子）级嵌入的内容，因为我们已经在这里介绍了基础知识。我会鼓励你去阅读像 Google 的 `BERT`、通用句子编码器以及相关的主题。
 
-如果你决定尝试 BERT，从[这个](https://web.archive.org/web/20221114162312/https://github.com/hanxiao/bert-as-service)开始。它提供了一个惊人的方式来利用伯特的力量，而不是让你的机器做所有繁重的工作。阅读自述文件以设置它。
+如果你决定尝试 `BERT`，从[这个](https://web.archive.org/web/20221114162312/https://github.com/hanxiao/bert-as-service)开始。它提供了一个惊人的方式来利用`BERT`的力量，而不是让你的机器做所有繁重的工作。阅读自述文件以设置它。
 
 目前就这些。感谢阅读！
 
@@ -657,32 +632,34 @@ model = fasttext.train_supervised('train_fasttext.txt')
 
 一个好奇的家伙，目前正在建造模型，希望有一天能建造天网。跟随这个空间，学习未被理清的数据科学概念，并站在未来的正确一边！
 
-* * *
+---
 
 **阅读下一篇**
 
-## 如何构建和管理自然语言处理(NLP)项目
+## 如何构建和管理自然语言处理（NLP）项目
 
-Dhruvil Karani |发布于 2020 年 10 月 12 日
+Dhruvil Karani | 发布于 2020 年 10 月 12 日
 
-如果说我在 ML 行业工作中学到了什么的话，那就是:**机器学习项目很乱。**
+如果说我在 ML 行业工作中学到了什么的话，那就是：**机器学习项目很乱。**
 
 这并不是说人们不想把事情组织起来，只是在项目过程中有很多事情很难组织和管理。
 
 你可以从头开始，但有些事情会阻碍你。
 
-一些典型的原因是:
+一些典型的原因是：
 
 *   笔记本中的快速数据探索，
 *   取自 github 上的研究报告的模型代码，
 *   当一切都已设置好时，添加新的数据集，
 *   发现了数据质量问题并且需要重新标记数据，
-*   团队中的某个人“只是快速地尝试了一些东西”,并且在没有告诉任何人的情况下改变了训练参数(通过 argparse 传递),
+*   团队中的某个人“只是快速地尝试了一些东西”，并且在没有告诉任何人的情况下改变了训练参数（通过 `argparse` 传递），
 *   从高层推动将原型转化为产品“仅此一次”。
 
-多年来，作为一名机器学习工程师，我学到了一堆**东西，它们可以帮助你保持在事物的顶端，并检查你的 NLP 项目**(就像你真的可以检查 ML 项目一样:)。
+多年来，作为一名机器学习工程师，我学到了一堆**东西，它们可以帮助你保持在事物的顶端，并检查你的 NLP 项目**（就像你真的可以检查 ML 项目一样：）。
 
 在这篇文章中，我将分享我在从事各种数据科学项目时学到的关键指针、指南、技巧和诀窍。许多东西在任何 ML 项目中都是有价值的，但有些是 NLP 特有的。
+
+
 
 [Continue reading ->](/web/20221114162312/https://neptune.ai/blog/how-to-structure-and-manage-nlp-projects-templates)
 

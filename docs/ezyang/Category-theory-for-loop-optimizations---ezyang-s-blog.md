@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:17:21
-
--->
 
 # Category theory for loop optimizations : ezyang’s blog
 
@@ -31,7 +24,6 @@ date: 2024-07-01 18:17:21
   val d = if (points == 0) 1 else points
   weightedPoints / d
 }
-
 ```
 
 可以这样理解它：我们正在计算一个结果数组，其中包含每个簇的位置，最外层的块正在通过索引变量 `j` 循环遍历簇。要计算簇的位置，我们必须获取分配给簇 `j` 的所有点 `x`（即 `c(i) == j` 的条件），将它们加在一起，最后除以簇中点的数量来获取真实位置。
@@ -47,7 +39,6 @@ val allP = hashreduce(0,m)(i => c(i), i => 1, _ + _)
     val d = if (points == 0) 1 else points
     return weightedpoints / d
 }
-
 ```
 
 换句话说，我们必须预先计算加权点和点数（请注意两个 hashreduce 可以和应该融合在一起）之后，才能为每个簇生成新的坐标：在这种情况下，生成 *更多* 中间数据结构是有利的。
@@ -74,21 +65,18 @@ tabulate (\j ->
       points = fold inc . filter (\i -> c[i] == j) $ x
   in divide (weightedPoints, points)
 )
-
 ```
 
 （其中 `divide` 只是一个函数，它除以它的参数，但检查除数不为零。）消除一些共同的子表达式并将两个折叠融合在一起，我们得到：
 
 ```
 tabulate (\j -> divide . fold (plus * inc) . filter (\i -> c[i] == j) $ x)
-
 ```
 
 在这一点上，仍然完全不清楚我们可以执行任何重写：`filter` 对我们造成了问题。然而，因为 `filter` 在进行相等性测试，我们可以以不同的方式重写它：
 
 ```
 tabulate (\j -> divide . fold (plus * inc) . index j . bucket c $ x)
-
 ```
 
 这里发生了什么？不直接筛选仅在群集 `j` 中的项目，我们可以将其视为在 `c` 上进行 *分桶* `x`，然后索引出我们关心的单个桶。这种视角的转变对整体优化至关重要。
@@ -97,21 +85,18 @@ tabulate (\j -> divide . fold (plus * inc) . index j . bucket c $ x)
 
 ```
 tabulate (\j -> index j . fmap (divide . fold (plus * inc)) . bucket c $ x)
-
 ```
 
 现在我们可以消除 `tabulate` 和 `index`：
 
 ```
 fmap (divide . fold (plus * inc)) . bucket c $ x
-
 ```
 
 最后，因为我们知道如何高效实现 `fmap (fold f) . bucket c`（作为 `hashreduce`），我们分解 `fmap` 并加入折叠和桶：
 
 ```
 fmap divide . hashreduce (plus * inc) c $ x
-
 ```
 
 我们已经实现了我们的完全优化程序。

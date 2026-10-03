@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:17:45
-
--->
 
 # 增加共享的模式：ezyang 的博客
 
@@ -17,7 +10,6 @@ date: 2024-07-01 18:17:45
 ```
 Data.Traversable> traverse (\x -> if x == 2 then Just 3 else Nothing) [1,2,3]
 Nothing
-
 ```
 
 请记住，我们的函数只在没有变化时返回`Nothing`。因此，我们*应该*得到结果`Just [1,3,3]`：列表的第一和第三个元素不变，而列表的第二个元素有新值。
@@ -30,7 +22,6 @@ nonSharingMap f xs = let (b, r) = foldr g (False, []) (zip xs (map f xs))
                      in if b then Just r else Nothing
     where g (y, Nothing) (b, ys) = (b,     y:ys)
           g (_, Just y)  (_, ys) = (True,  y:ys)
-
 ```
 
 但是我们可以做得更好。考虑一种情况，列表中除头部外所有元素保持不变：
@@ -45,7 +36,6 @@ sharingMap f xs = let (b, r) = foldr g (False, []) (zip3 (tails xs) xs (map f xs
           g (_,   _, Just y)  (True, ys)  = (True,  y:ys)
           g (ys', _, Nothing) (False, _)  = (False, ys')
           g (_,   _, Just y)  (False, ys) = (True,  y:ys)
-
 ```
 
 未解决的问题：这种模式叫什么？为什么它不遵循通常的应用结构？它是否满足某种高阶模式？此外，这种方案并非完全组合：如果我传递给你一个`Nothing`，你就无法访问原始版本，以防数据结构的其他地方发生变化：`(Bool, a)`可能更具有组合性。这是否意味着这是状态单子的一个示例？分享又如何呢？
@@ -57,7 +47,6 @@ sharingMap f [] = Nothing
 sharingMap f (x : xs) = case (f x, sharingMap f xs) of
   (Nothing, Nothing) -> Nothing
   (y, ys) -> Just (fromMaybe x y : fromMaybe xs ys)
-
 ```
 
 我还没有检查过，但是用`foldr`和`zip3`来表达这个函数的一个希望是能够进行融合。当然，对于实际的递归脊柱严格的数据类型，通常无法融合，因此更直接的展示方式更为正常。

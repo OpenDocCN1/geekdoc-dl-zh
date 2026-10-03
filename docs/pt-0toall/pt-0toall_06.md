@@ -1,9 +1,8 @@
-# 07 糖尿病逻辑
 
 # 07 糖尿病逻辑
 
-```
- import torch
+```python
+import torch
 from torch.autograd import Variable
 import numpy as np
 
@@ -59,5 +58,5 @@ for epoch in range(100):
     # Zero gradients, perform a backward pass, and update the weights.
     optimizer.zero_grad()
     loss.backward()
-    optimizer.step() 
+    optimizer.step()
 ```

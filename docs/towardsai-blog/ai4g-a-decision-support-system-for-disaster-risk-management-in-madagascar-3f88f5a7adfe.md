@@ -1,8 +1,9 @@
+
 # 马达加斯加灾害风险管理决策支持系统
 
 > 原文：<https://pub.towardsai.net/ai4g-a-decision-support-system-for-disaster-risk-management-in-madagascar-3f88f5a7adfe?source=collection_archive---------2----------------------->
 
-# 作为数据科学咨询公司应对自然灾害风险
+## 作为数据科学咨询公司应对自然灾害风险
 
 气候变化带来的挑战之一是灾难性自然事件的风险增加。这些[可能会不成比例地影响到世界上最脆弱的地区](https://www.imf.org/en/Publications/Policy-Papers/Issues/2016/12/31/Small-States-Resilience-to-Natural-Disasters-and-Climate-Change-Role-for-the-IMF-PP5079)，其中许多位于资源有限的低收入国家。国际发展努力可能会受到此类事件的严重破坏，因为放弃了本来可以用于扩大医疗保健、教育和基础设施投资的社会开支。
 
@@ -20,7 +21,7 @@
 
 [Junko Mochizuki](https://www.iiasa.ac.at/web/home/research/researchPrograms/RISK/Junko_Mochizuki.html)博士找到我们，她是[国际应用系统分析研究所](https://www.iiasa.ac.at/)风险和弹性项目团队的成员，为她旨在改善马达加斯加灾害风险管理政策的项目提供支持。
 
-# 马达加斯加的案例
+## 马达加斯加的案例
 
 马达加斯加是一个位于印度洋的岛国，特别容易遭受自然灾害的风险，频繁的飓风摧毁了其薄弱的基础设施。例如，2018 年艾娃气旋引发的风暴、暴雨和强风造成了 1.3 亿美元的损失和 1.56 亿美元的损失，总计占其国内生产总值的 2.9%。在这种背景下，马达加斯加的年平均 GDP 增长率为 2.5%。
 
@@ -32,7 +33,7 @@ Mochizuki 博士和她的团队着手了解如何支持马达加斯加制定适�
 
 “当捐助者本身似乎没有根据一个国家自然灾害风险的实际需求来分配资金时，一个资金匮乏的政府能做些什么？”
 
-# 可视化——自然灾害风险管理的决策支持工具
+## 可视化——自然灾害风险管理的决策支持工具
 
 望月博士领导的可视化项目将回答这些问题。其主要交付成果是一个方便用户的分析和决策支持工具，该工具应能为宏观经济、预算和发展规划提供信息，并增强官员向国际援助组织更好地传达国家需求的能力。
 

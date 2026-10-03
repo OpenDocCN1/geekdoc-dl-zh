@@ -1,3 +1,5 @@
+
+
 # 你如何推动你的人工智能事业积极影响我们的社会？
 
 > 原文：<https://pub.towardsai.net/how-can-you-drive-your-career-in-ai-positively-impacting-our-society-725e55789e80?source=collection_archive---------2----------------------->
@@ -121,7 +123,9 @@
 总的来说，世界上最紧迫的问题结合了三个因素:
 
 1.  它们的规模很大(它们极大地影响了大量的人——解决它们将是一件大事)
+
 2.  他们被忽视了(在他们身上花费的努力还远远不够)
+
 3.  它们是可管理的(付出额外的努力，进步是可能的)
 
 让我们来分析一个例子:人工智能的风险…这可能是我们很快将面临的最重要的问题之一…在这方面的工作可能会产生巨大的影响；随着人工智能(AI)的重要性和可见性的增长，对使用这些技术的负面后果的担忧也在增加。
@@ -178,7 +182,7 @@
 
 为了确保人工智能的发展顺利进行，我认为两个棘手的问题应该是任何人工智能研究人员或专业人员的首要任务:
 
-首先，我们应该致力于解决技术上的"**对齐问题**，" Brian Christian 在他 2020 年的著作《**对齐问题:机器学习和人类价值观》中推广了这个问题。"** 在书中，克里斯蒂安概述了确保人工智能模型捕捉“*我们的规范和价值观，理解我们的意思或意图，最重要的是，做我们想做的事情”的挑战*
+首先，我们应该致力于解决技术上的"**对齐问题**，" Brian Christian 在他 2020 年的著作《**对齐问题:机器学习和人类价值观》中推广了这个问题。**" 在书中，克里斯蒂安概述了确保人工智能模型捕捉“*我们的规范和价值观，理解我们的意思或意图，最重要的是，做我们想做的事情”的挑战*
 
 糟糕或不足的算法训练数据是“**比对问题**的核心”，因为数据现在几乎在日常生活的每个方面都被收集，算法更有可能由于过度依赖其数学函数而做出糟糕的决策。
 
@@ -232,7 +236,10 @@
 
 ![](img/59038ba015ef2c4b0f16b1955a0b7a55.png)
 
-在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上由[Max bhme](https://unsplash.com/@max_thehuman?utm_source=medium&utm_medium=referral)拍摄的照片
+
+
+
+在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上由 [Max bhme](https://unsplash.com/@max_thehuman?utm_source=medium&utm_medium=referral) 拍摄的照片
 
 # “什么样的未来在等着我？”
 
@@ -250,28 +257,28 @@
 
 对于人工智能的未来，我们仍然没有一个普遍接受的预测，但我相信，我们必须尽最大努力，负责任地为创造一种革命性的技术做出贡献，这种技术将帮助我们确保商业世界的可持续发展，并将越来越多地被纳入改变和改善社会生活质量的项目，共同推动繁荣！
 
-# 你可能想读的其他文章。
+# 你可能想读的其他文章
 
-*   [**这 9 篇研究论文正在改变我今年对人工智能的看法**](https://medium.com/illumination/these-9-research-papers-are-changing-how-i-see-artificial-intelligence-this-year-cd8ba548f785) **。**
-*   [**我们正在见证人工智能的下一次进化吗？**](/are-we-witnessing-the-next-evolution-of-artificial-intelligence-264f251ea06d)
-*   [**你印象最深刻的 Youtube 频道学习人工智能、机器学习、数据科学**](https://medium.com/p/486c1b41b92a) **。**
-*   [**这些是 Youtube 上一些最好的频道，你可以在那里免费学习 PowerBI 和数据分析**](https://medium.com/p/8f8eb434b48d) **。**
-*   [**这 10 个算法可以改变你的生活——如果你和数据打交道**](/these-10-algorithms-can-change-your-life-if-you-work-with-data-ff544657922d)
-*   [**你必读的 5 本关于人工智能的神奇书籍**](https://medium.com/p/4db9646e0807) **。**
-*   [**供你免费学习 A.I .和机器学习的最好的 MIT 在线资源**](https://medium.com/p/d3ba1e50f436) **。**
+- [这 9 篇研究论文正在改变我今年对人工智能的看法](https://medium.com/illumination/these-9-research-papers-are-changing-how-i-see-artificial-intelligence-this-year-cd8ba548f785)
+- [我们正在见证人工智能的下一次进化吗？](/are-we-witnessing-the-next-evolution-of-artificial-intelligence-264f251ea06d)
+- [你印象最深刻的 Youtube 频道学习人工智能、机器学习、数据科学](https://medium.com/p/486c1b41b92a)
+- [这些是 Youtube 上一些最好的频道，你可以在那里免费学习 PowerBI 和数据分析](https://medium.com/p/8f8eb434b48d)
+- [这 10 个算法可以改变你的生活——如果你和数据打交道](/these-10-algorithms-can-change-your-life-if-you-work-with-data-ff544657922d)
+- [你必读的 5 本关于人工智能的神奇书籍](https://medium.com/p/4db9646e0807)
+- [供你免费学习 A.I. 和机器学习的最好的 MIT 在线资源](https://medium.com/p/d3ba1e50f436)
 
 # 链接、资源和参考资料
 
-*   对齐问题是什么？简而言之就是对齐问题。[https://fourweekmba.com/alignment-problem/](https://fourweekmba.com/alignment-problem/)
-*   人工智能在国防中日益增长的作用。[https://www . axios . com/2020/11/14/military-人工智能-武器-系统](https://www.axios.com/2020/11/14/military-artificial-intelligence-weapons-systems)
-*   2018 年人工智能预测—福布斯。[https://www . Forbes . com/sites/Frida polli/2018/01/03/2018 年人工智能预测/](https://www.forbes.com/sites/fridapolli/2018/01/03/predictions-for-artificial-intelligence-in-2018/)
+- 对齐问题是什么？简而言之就是对齐问题。[https://fourweekmba.com/alignment-problem/](https://fourweekmba.com/alignment-problem/)
+- 人工智能在国防中日益增长的作用。[https://www.axios.com/2020/11/14/military-artificial-intelligence-weapons-systems](https://www.axios.com/2020/11/14/military-artificial-intelligence-weapons-systems)
+- 2018 年人工智能预测—福布斯。[https://www.forbes.com/sites/fridapolli/2018/01/03/predictions-for-artificial-intelligence-in-2018/](https://www.forbes.com/sites/fridapolli/2018/01/03/predictions-for-artificial-intelligence-in-2018/)
 
 # 如果你坚持到这里，你愿意支持我吗？
 
-*为了获得无限的故事，你也可以考虑* [*注册*](https://medium.com/@jairribeiro/membership) *成为中等会员，只需 5 美元。此外，如果您使用我的链接注册了* *，我会收到一小笔佣金(无需您支付额外费用)*
+为了获得无限的故事，你也可以考虑 [注册](https://medium.com/@jairribeiro/membership) 成为中等会员，只需 5 美元。此外，如果您使用我的链接注册了，我会收到一小笔佣金（无需您支付额外费用）。
 
-[](https://medium.com/@jairribeiro/membership) [## 通过我的推荐链接加入媒体- Jair Ribeiro
+[## 通过我的推荐链接加入媒体 - Jair Ribeiro
 
-### 阅读我分享的每一个故事(以及媒体上成千上万的其他作者)。你的会员费直接支持其他…
+### 阅读我分享的每一个故事（以及媒体上成千上万的其他作者）。你的会员费直接支持其他…
 
 medium.com](https://medium.com/@jairribeiro/membership)

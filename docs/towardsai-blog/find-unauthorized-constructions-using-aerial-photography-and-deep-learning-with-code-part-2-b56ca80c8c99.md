@@ -1,4 +1,5 @@
-# 使用航拍和代码深度学习发现未经授权的建筑(第 2 部分)
+
+# 使用航拍和代码深度学习发现未经授权的建筑（第 2 部分）
 
 > 原文：<https://pub.towardsai.net/find-unauthorized-constructions-using-aerial-photography-and-deep-learning-with-code-part-2-b56ca80c8c99?source=collection_archive---------1----------------------->
 
@@ -6,21 +7,21 @@
 
 ![](img/89af5a16ca9d5ff982a63b4ae8c3bff4.png)
 
-我们探测器的最终结果(图片由作者提供)
+我们探测器的最终结果（图片由作者提供）
 
-# **目录**
+## 目录
 
-1.[简介](#9407)
-2。[详细项目工作流程](#ddaa)
-3。 [U-Net 分割模型](#d11d)
-4。[结果](#b20d)
-5。[资源和作者](#19d2)
+1. [简介](#9407)
+2. [详细项目工作流程](#ddaa)
+3. [U-Net 分割模型](#d11d)
+4. [结果](#b20d)
+5. [资源和作者](#19d2)
 
-# 介绍
+## 介绍
 
-这个项目旨在寻找缺乏建筑许可的潜在建筑。在我们的 [**上一篇**](https://zieniewicz-m-1992.medium.com/find-unauthorized-constructions-using-aerial-photography-and-deep-learning-with-code-part-1-6d3ca7ff6fa0) 中，我们讨论了问题陈述以及收集和预处理数据的过程。现在，有了 50，000 多张正射影像和相应的掩膜，我们可以专注于项目的第二阶段——识别建筑物的语义分割模型。
+这个项目旨在寻找缺乏建筑许可的潜在建筑。在我们的 [上一篇](https://zieniewicz-m-1992.medium.com/find-unauthorized-constructions-using-aerial-photography-and-deep-learning-with-code-part-1-6d3ca7ff6fa0) 中，我们讨论了问题陈述以及收集和预处理数据的过程。现在，有了 50，000 多张正射影像和相应的掩膜，我们可以专注于项目的第二阶段——识别建筑物的语义分割模型。
 
-要理解这个过程，您应该熟悉在 Keras 中创建深层网络的基础知识和 Python 中的简单数据操作技术。
+要理解这个过程，您应该熟悉在 `Keras` 中创建深层网络的基础知识和 `Python` 中的简单数据操作技术。
 
 由于我们希望在透明度和隐私之间做出权衡，我们决定不公布我们的数据集。请尝试使用我们的方法和前一篇文章中提供的代码，并自行收集。
 
@@ -28,36 +29,36 @@
 
 ![](img/e4ee6c473d8873e36b1cc91b8fadbb25.png)
 
-项目流程图(图片由作者提供)
+项目流程图（图片由作者提供）
 
-# **详细的项目工作流程**
+## 详细的项目工作流程
 
-我们将尝试以简单的方式指导您完成训练深度学习模型的各个阶段，包括:
+我们将尝试以简单的方式指导您完成训练深度学习模型的各个阶段，包括：
 
 *   将数据集分成训练集和验证集，并使用基本的数据扩充技术创建数据生成器，
 *   为我们的模型的质量控制创建一个定制的度量，并为保存学习曲线的历史创建一个定制的回调，
-*   使用 Keras 创建模型架构并训练它，
+*   使用 `Keras` 创建模型架构并训练它，
 *   使用回调优化培训过程并实时显示进度，
 *   对测试集的评估，
 *   显示一些示例结果。
 
 所以…让我们把手弄脏吧。:)
 
-# **U-Net 分割模型**
+## U-Net 分割模型
 
-首先，我们将花一点时间关注语义分割的概念。这种方法包括为每个像素分配一个特定类别存在的概率值(范围从 0 到 1)，在我们的例子中是“建筑物”类别。
+首先，我们将花一点时间关注语义分割的概念。这种方法包括为每个像素分配一个特定类别存在的概率值（范围从 0 到 1），在我们的例子中是“建筑物”类别。
 
-我们的语义分割模型将在训练期间将正射影像作为输入，而输出将是具有相同高度和宽度的 2D 矩阵，每个像素具有特定类别的概率值(0 或 1)。由于这种解决方案，神经网络学会了如何将图像转换为包含所需类别和背景的遮罩。
+我们的语义分割模型将在训练期间将正射影像作为输入，而输出将是具有相同高度和宽度的 2D 矩阵，每个像素具有特定类别的概率值（0 或 1）。由于这种解决方案，神经网络学会了如何将图像转换为包含所需类别和背景的遮罩。
 
-事实证明，编码器-解码器深度神经网络非常适合这项任务，因为它们首先试图识别照片中任何建筑物的特征，然后将它们解码到具有给定类别概率值的掩模上。在我们的项目中，我们将使用 U-Net 架构，该架构最初于 2015 年提出，用于医学图像的分割。你可以在这里 找到一篇关于优信网的优秀文章 [**(我们发现它非常有用)，同时我们专注于解决我们问题的实用方法。**](https://towardsdatascience.com/understanding-semantic-segmentation-with-unet-6be4f42d4b47)
+事实证明，编码器-解码器深度神经网络非常适合这项任务，因为它们首先试图识别照片中任何建筑物的特征，然后将它们解码到具有给定类别概率值的掩模上。在我们的项目中，我们将使用 `U-Net` 架构，该架构最初于 2015 年提出，用于医学图像的分割。你可以在这里 找到一篇关于优信网的优秀文章 [（我们发现它非常有用），同时我们专注于解决我们问题的实用方法。](https://towardsdatascience.com/understanding-semantic-segmentation-with-unet-6be4f42d4b47)
 
 ![](img/9e0849f5f1da0e1f142b413a6a520959.png)
 
-U-Net 模型架构(来源:官方 U-Net [出版物](https://arxiv.org/pdf/1505.04597.pdf))
+U-Net 模型架构（来源：官方 U-Net [出版物](https://arxiv.org/pdf/1505.04597.pdf)）
 
-首先，让我们导入所需的工具，尤其是来自 Keras 的各种元素，它们将用于创建模型。此外，我们将使用 [**livelossplot**](https://p.migdal.pl/livelossplot/) 来可视化每个时期后的学习曲线。
+首先，让我们导入所需的工具，尤其是来自 `Keras` 的各种元素，它们将用于创建模型。此外，我们将使用 [livelossplot](https://p.migdal.pl/livelossplot/) 来可视化每个时期后的学习曲线。
 
-```
+```python
 import os
 import random
 from datetime import datetime
@@ -84,11 +85,11 @@ import keras.backend as K
 from livelossplot import PlotLossesKeras
 ```
 
-接下来，我们将设置以下参数:带有照片和蒙版的目录的路径、图像形状、训练时期的数量和批量大小。我们建议的设置适应免费的 Google Colab 设置的能力。
+接下来，我们将设置以下参数：带有照片和蒙版的目录的路径、图像形状、训练时期的数量和批量大小。我们建议的设置适应免费的 `Google Colab` 设置的能力。
 
-```
+```python
 # images attributes 
-img size = 256 
+img_size = 256 
 
 # training attributes
 batch_size = 64
@@ -96,7 +97,7 @@ epochs = 50
 
 # data paths
 project_path ="./"
-orto path = "data/geoportal orto/"
+orto_path = "data/geoportal_orto/"
 masks_path = project_path + "data/geoportal_build_mask/"
 test_orto_path = project_path + "test/geoportal_orto/"
 test_masks_path = project_path + "test/geoportal_build_mask/"
@@ -104,7 +105,7 @@ test_masks_path = project_path + "test/geoportal_build_mask/"
 
 在训练之前，让我们将整个数据集分成一个训练集和一个验证集。在数据收集阶段，测试集被分离为一个选定城市的一组图像和蒙版。
 
-```
+```python
 # list of names of all images in the given path
 ids = sorted(os.listdir(orto_path))
 test_ids = sorted(os.listdir(test_orto_path))
@@ -120,9 +121,9 @@ print("Test images = ", len(test_ids))
 
 ![](img/d3eedf08c4d271e3d88382bc2089e89e.png)
 
-现在，我们将着重于创建一个具有简单扩充(旋转 90 度倍数)的数据生成器。可定制的数据生成器帮助我们动态地将一批照片和蒙版加载到模型中，并且根据我们是否需要，使用可选的 **rotate_image()** 函数。在我们的例子中，我们不使用数据扩充进行验证和测试。如果您需要对您的图像集进行更高级的增强，Keras 内置的 ImageDataGenerator 是一种方法。
+现在，我们将着重于创建一个具有简单扩充（旋转 90 度倍数）的数据生成器。可定制的数据生成器帮助我们动态地将一批照片和蒙版加载到模型中，并且根据我们是否需要，使用可选的 `rotate_image()` 函数。在我们的例子中，我们不使用数据扩充进行验证和测试。如果您需要对您的图像集进行更高级的增强，`Keras` 内置的 `ImageDataGenerator` 是一种方法。
 
-```
+```python
 def rotate_image(image, angle=180):
     """Optional augumentation"""
     return rotate(image, angle, resize=True, preserve_range=True)
@@ -170,27 +171,35 @@ valid_gen = data_gen(orto_path, masks_path, ids_valid, img_size, batch_size, ran
 test_gen = data_gen(test_orto_path, test_masks_path, test_ids, img_size, batch_size, random_rotate=False)
 ```
 
-最后，让我们创建我们的架构。首先，我们将创建一个辅助函数来构建一个卷积块，它由两个卷积层组成，可以归一化它们的输出。激活功能是 ReLU。
+最后，让我们创建我们的架构。首先，我们将创建一个辅助函数来构建一个卷积块，它由两个卷积层组成，可以归一化它们的输出。激活功能是 `ReLU`。
 
-```
+```python
 def conv2d_block(input_tensor, n_filters, kernel_size = 3, batchnorm = True):
     """Function to add 2 convolutional layers with the parameters passed to it"""
     # first layer
     x = Conv2D(filters = n_filters, kernel_size = (kernel_size, kernel_size), kernel_initializer = 'he_normal', padding = 'same')(input_tensor)
-    if batch norm:
+    if batchnorm:
         x = BatchNormalization()(x)
     x = Activation('relu')(x)
 
     # second layer
     x = Conv2D(filters = n_filters, kernel_size = (kernel_size, kernel_size), kernel_initializer = 'he_normal', padding = 'same')(x)
-    if batch norm:
+    if batchnorm:
         x = BatchNormalization()(x)
     x = Activation('relu')(x)
 
     return x
 ```
 
-现在，我们将处理 main 函数，该函数创建一个结合收缩和扩展路径的模型，输出是 0.0–1.0 范围内的分段预测掩码。我们还添加了一个 dropout 来帮助模型更好地概括。
+现在，我们将处理 main 函数，该函数创建一个结合收缩和扩展路径的模型，输出是 0.0–1.0 范围内的分段预测掩码。我们还添加了一个 `dropout` 来帮助模型更好地概括。
+
+
+
+# 构建 U-Net 模型
+
+## 定义 U-Net 模型
+
+首先，我们定义 U-Net 模型的架构。该函数接收输入图像，并通过收缩路径和扩展路径构建模型。
 
 ```
 def get_unet(input_img, n_filters = 16, dropout = 0.1, batchnorm = True):
@@ -240,7 +249,9 @@ def get_unet(input_img, n_filters = 16, dropout = 0.1, batchnorm = True):
     return model
 ```
 
-**custom_f1** 指标是使用张量运算创建的，如下文[出版物](https://medium.com/@aakashgoel12/how-to-add-user-defined-function-get-f1-score-in-keras-metrics-3013f979ce0d)所述。它将允许我们通过 F1 分数来控制模型的质量，F1 分数是精确度和召回率的调和平均值。通过这种方式，我们试图避免模型通过预测实际上整个数据集的 0 或 1 值而走向极值的情况，这种情况通常在这种不平衡的数据中发生。
+## 自定义 F1 指标
+
+`custom_f1` 指标是使用张量运算创建的，如下文[出版物](https://medium.com/@aakashgoel12/how-to-add-user-defined-function-get-f1-score-in-keras-metrics-3013f979ce0d)所述。它将允许我们通过 F1 分数来控制模型的质量，F1 分数是精确度和召回率的调和平均值。通过这种方式，我们试图避免模型通过预测实际上整个数据集的 0 或 1 值而走向极值的情况，这种情况通常在这种不平衡的数据中发生。
 
 ```
 def custom_f1(y_true, y_pred): 
@@ -251,10 +262,12 @@ def custom_f1(y_true, y_pred):
     precision = true_positives / (predicted_positives + K.epsilon())
     recall = true_positives / (possible_positives + K.epsilon())
     f1_val = 2*(precision*recall)/(precision+recall+K.epsilon())
-    return f1 val
+    return f1_val
 ```
 
-是时候编译我们的模型并检查它的摘要了。我们使用 Adam optimizer、BCE(二进制交叉熵)作为损失函数，并将准确度、召回率、精确度和 custom_f1 作为我们将在训练期间监控的指标。
+## 编译模型
+
+是时候编译我们的模型并检查它的摘要了。我们使用 `Adam` optimizer、BCE（二进制交叉熵）作为损失函数，并将准确度、召回率、精确度和 `custom_f1` 作为我们将在训练期间监控的指标。
 
 ```
 input_img = Input((img_size, img_size, 3), name='img')
@@ -265,7 +278,9 @@ model.compile(optimizer=Adam(lr=0.001),
 model.summary()
 ```
 
-下一步是创建一个定制的回调类，以便能够将我们的培训历史保存为一个单独的文件。在我们的例子中，在每个时期之后，我们简单地用当前的损失和度量值创建 pandas DataFrame，并将其保存为 Google Drive 上的. csv 文件。
+## 自定义回调类
+
+下一步是创建一个定制的回调类，以便能够将我们的培训历史保存为一个单独的文件。在我们的例子中，在每个时期之后，我们简单地用当前的损失和度量值创建 `pandas` DataFrame，并将其保存为 Google Drive 上的 `.csv` 文件。
 
 ```
 class HistoryCallback(keras.callbacks.Callback):
@@ -287,11 +302,13 @@ class HistoryCallback(keras.callbacks.Callback):
         print(f"Saved history after epoch {epoch} to: {filename}")
 ```
 
-现在，我们可以创建一个回调列表，包括:
+## 创建回调列表
 
-*   提前停止(如果训练在一定时间内没有进展)，
+现在，我们可以创建一个回调列表，包括：
+
+*   提前停止（如果训练在一定时间内没有进展），
 *   当验证丢失卡住时，降低优化器的学习率，
-*   使用验证集上的最佳 custom_f1()保存模型(如果您监视自定义指标，请记住设置最小/最大模式)，
+*   使用验证集上的最佳 `custom_f1()` 保存模型（如果您监视自定义指标，请记住设置最小/最大模式），
 *   在培训过程中实时绘图以查看学习曲线。
 
 ```
@@ -309,7 +326,9 @@ callbacks = [
 ]
 ```
 
-现在，我们终于可以拟合我们的模型，并在几个小时内欣赏所有按照预期方向绘制的美丽图表，当 F1 分数上升时(大多数时间)，损失越来越低。
+## 训练模型
+
+现在，我们终于可以拟合我们的模型，并在几个小时内欣赏所有按照预期方向绘制的美丽图表，当 F1 分数上升时（大多数时间），损失越来越低。
 
 ```
 results = model.fit(
@@ -325,7 +344,7 @@ results = model.fit(
 
 # 结果
 
-在验证期间，基本模型似乎显示出 F1 分数高达 0.71 的有希望的结果(参见基准测试结果[此处](https://www.diva-portal.org/smash/get/diva2:1417200/FULLTEXT01.pdf)，第 42 页)，所以让我们来看看它能提供什么。当您检查学习曲线时，您可以看到 val_loss 值减少的停滞导致在 epochs 限制之前提前停止，而验证集的最大 F1 分数是在训练的后半部分开始时获得的。
+在验证期间，基本模型似乎显示出 F1 分数高达 0.71 的有希望的结果（参见基准测试结果[此处](https://www.diva-portal.org/smash/get/diva2:1417200/FULLTEXT01.pdf)，第 42 页），所以让我们来看看它能提供什么。当您检查学习曲线时，您可以看到 `val_loss` 值减少的停滞导致在 epochs 限制之前提前停止，而验证集的最大 F1 分数是在训练的后半部分开始时获得的。
 
 ![](img/127df7321537bef1aca40fa77759c9ab.png)![](img/cfdf609fbc2f3d56ff43d42be815e76f.png)
 
@@ -400,11 +419,16 @@ def plot_sample(img_folder, mask_folder, img_ids, thresh=0.5, i=None):
 
 [**链接到官方笔记本**](https://github.com/DataWorkshop-Foundation/olsztyn-project-samowola/blob/main/about/notebooks/2_building_unet_model.ipynb)
 
-认识一下我们的团队:
+## 认识一下我们的团队
+
 [玛尔塔·奥古斯特诺维奇](https://www.linkedin.com/in/martaaugustynowicz/)
+
 [茹卡斯兹·萨瓦尼耶夫斯基](https://www.linkedin.com/in/sawaniewski/)
+
 [达留什·塔纳耶夫斯基](https://www.linkedin.com/in/dtanajewski/)
+
 [伊戈尔·维乔雷克](https://www.linkedin.com/in/igor-wieczorek/)
+
 [马切伊·杰涅维奇](https://www.linkedin.com/in/maciej-zieniewicz/)
 
 本项目在 [**DataWorkshop 基金会**](https://dataworkshop.foundation/) 社区内进行。

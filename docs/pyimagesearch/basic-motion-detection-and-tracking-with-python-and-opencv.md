@@ -1,3 +1,4 @@
+
 # 用 Python 和 OpenCV 实现基本的运动检测和跟踪
 
 > 原文：<https://pyimagesearch.com/2015/05/25/basic-motion-detection-and-tracking-with-python-and-opencv/>
@@ -47,6 +48,7 @@
 在本文开始编码之前，我想说在 OpenCV 中有很多方法来执行运动检测、跟踪和分析。有些很简单。其他的就很复杂了。两种主要方法是基于高斯混合模型的前景和背景分割形式:
 
 1.  [*KaewTraKulPong 等人提出的一种改进的自适应背景混合模型，通过`cv2.BackgroundSubtractorMOG`函数进行实时跟踪，并带有阴影检测*](http://www.ee.surrey.ac.uk/CVSSP/Publications/papers/KaewTraKulPong-AVBS01.pdf) 。
+
 2.  [*改进的自适应高斯混合模型用于背景减除*](http://www.zoranz.net/Publications/zivkovic2004ICPR.pdf) 由 Zivkovic，以及 *[高效的自适应密度估计每图像像素用于背景减除](http://www.zoranz.net/Publications/zivkovicPRL2006.pdf)* 的任务，也由 Zivkovic，可通过`cv2.BackgroundSubtractorMOG2`函数获得。
 
 在 OpenCV 的新版本中，我们有基于贝叶斯(概率)的前景和背景分割，实现自 Godbehere 等人 2012 年的论文 *[在可变光照条件下对人类参观者的视觉跟踪，用于响应音频艺术装置](http://goldberg.berkeley.edu/pubs/acc-2012-visual-tracking-final.pdf)* 。我们可以在`cv2.createBackgroundSubtractorGMG`函数中找到这个实现(不过我们将等待 OpenCV 3 完全使用这个函数)。
@@ -223,58 +225,58 @@ while True:
 
 我们开始循环第 63 行**上的每个轮廓，在这里我们将过滤第 65**行和第 66** 行上的无关的小轮廓。**
 
-如果轮廓面积大于我们提供的`--min-area`，我们将在**第 70 行和第 71 行**绘制包围前景和运动区域的边界框。我们还将更新我们的`text`状态字符串，以表明该房间“已被占用”。
+
+
+如果轮廓面积大于我们提供的`--min-area`，我们将在第 70 行和第 71 行绘制包围前景和运动区域的边界框。我们还将更新我们的`text`状态字符串，以表明该房间“已被占用”。
 
 ```py
-	# draw the text and timestamp on the frame
-	cv2.putText(frame, "Room Status: {}".format(text), (10, 20),
-		cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
-	cv2.putText(frame, datetime.datetime.now().strftime("%A %d %B %Y %I:%M:%S%p"),
-		(10, frame.shape[0] - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 0, 255), 1)
+# draw the text and timestamp on the frame
+cv2.putText(frame, "Room Status: {}".format(text), (10, 20),
+    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 255), 2)
+cv2.putText(frame, datetime.datetime.now().strftime("%A %d %B %Y %I:%M:%S%p"),
+    (10, frame.shape[0] - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 0, 255), 1)
 
-	# show the frame and record if the user presses a key
-	cv2.imshow("Security Feed", frame)
-	cv2.imshow("Thresh", thresh)
-	cv2.imshow("Frame Delta", frameDelta)
-	key = cv2.waitKey(1) & 0xFF
+# show the frame and record if the user presses a key
+cv2.imshow("Security Feed", frame)
+cv2.imshow("Thresh", thresh)
+cv2.imshow("Frame Delta", frameDelta)
+key = cv2.waitKey(1) & 0xFF
 
-	# if the `q` key is pressed, break from the lop
-	if key == ord("q"):
-		break
+# if the `q` key is pressed, break from the lop
+if key == ord("q"):
+    break
 
 # cleanup the camera and close any open windows
 vs.stop() if args.get("video", None) is None else vs.release()
 cv2.destroyAllWindows()
-
 ```
 
-这个例子的其余部分简单地包装了一切。我们在左上角的图像上画出房间状态，然后在左下角画出时间戳(让它看起来像“真实的”安全录像)。
+这个例子的其余部分简单地包装了一切。我们在左上角的图像上画出房间状态，然后在左下角画出时间戳（让它看起来像“真实的”安全录像）。
 
-**第 81-83 行**显示了我们的工作结果，让我们可以直观地看到视频中是否检测到任何运动，以及帧增量和阈值图像，以便我们可以调试我们的脚本。
+第 81-83 行显示了我们的工作结果，让我们可以直观地看到视频中是否检测到任何运动，以及帧增量和阈值图像，以便我们可以调试我们的脚本。
 
-***注意:**如果你下载了这篇文章的代码，并打算将其应用到你自己的视频文件中，你可能需要调整`cv2.threshold`和`--min-area`参数的值，以获得最佳的照明条件。*
+**注意：** 如果你下载了这篇文章的代码，并打算将其应用到你自己的视频文件中，你可能需要调整`cv2.threshold`和`--min-area`参数的值，以获得最佳的照明条件。
 
-最后，**行 91 和 92** 清理并释放视频流指针。
+最后，第 91 行和第 92 行清理并释放视频流指针。
 
-### 结果
+## 结果
 
 显然，我想在偷啤酒的詹姆斯再次拜访我之前，确保我们的运动检测系统正常工作——我们将在本系列的第 2 部分讨论这个问题。为了使用 Python 和 OpenCV 测试我们的运动检测系统，我创建了两个视频文件。
 
 首先，`example_01.mp4`监视我公寓的前门，并检测门何时打开。第二张，`example_02.mp4`是用安装在我厨房橱柜上的树莓 Pi 拍摄的。它俯视厨房和客厅，检测人们走动时的动作。
 
-让我们试试我们的简单检测器。打开终端并执行以下命令:
+让我们试试我们的简单检测器。打开终端并执行以下命令：
 
 ```py
 $ python motion_detector.py --video videos/example_01.mp4
-
 ```
 
-下面是来自运动检测的一些静止帧的. gif:
+下面是来自运动检测的一些静止帧的 .gif：
 
 [![Figure 5: A few example frames of our motion detection system in Python and OpenCV in action.](img/0080865e907cc80610af777ee7a4b025.png)](https://pyimagesearch.com/wp-content/uploads/2015/05/animated_motion_01.gif)
 
 **Figure 5:** A few example frames of our motion detection system in Python and OpenCV in action.
 
-请注意，直到门打开时才检测到运动——然后我们能够检测到自己走进门。你可以在这里看到完整的视频:
+请注意，直到门打开时才检测到运动——然后我们能够检测到自己走进门。你可以在这里看到完整的视频：
 
 <https://www.youtube.com/embed/fi4LORwk8Fc?feature=oembed>

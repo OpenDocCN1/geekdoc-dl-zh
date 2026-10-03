@@ -1,3 +1,4 @@
+
 # 处理 Pyspark 中缺失的数据
 
 > 原文：<https://pub.towardsai.net/handle-missing-data-in-pyspark-3b5693fb04a4?source=collection_archive---------0----------------------->
@@ -12,7 +13,7 @@
 
 让我们看看处理 Spark 数据帧中缺失数据或空值的各种方法。
 
-## **Pyspark 连接和应用创建**
+## Pyspark 连接和应用创建
 
 ```
 import pyspark
@@ -21,7 +22,7 @@ spark= SparkSession.builder.appName(‘NULL_Handling’).getOrCreate()
 print(‘NULL_Handling’)
 ```
 
-## **2。导入数据集**
+## 2。导入数据集
 
 ```
 null_df=spark.read.csv(r’D:\python_coding\pyspark_tutorial\Nulls.csv’,header=True,inferSchema=True)
@@ -32,7 +33,7 @@ null_df.show()
 
 资料组
 
-## **3。删除空值**
+## 3。删除空值
 
 ```
 #na func to drop rows with null values
@@ -51,7 +52,7 @@ null_df.show()
 
 删除空值
 
-## **4。** **使用“如何”参数删除空值**
+## 4。使用“如何”参数删除空值
 
 ```
 #drop rows having nulls using how parameter
@@ -70,7 +71,7 @@ null_df.show()
 
 全部
 
-## **5。删除列的空值基础**
+## 5。删除列的空值基础
 
 ```
 #dropping null values on basis of a column
@@ -95,7 +96,7 @@ null_df.na.drop(subset=[‘Sales’]).show()
 
 任何子集
 
-## **6。填充空值**
+## 6。填充空值
 
 ```
 #filling null values into dataset
@@ -116,7 +117,7 @@ null_df.na.fill(0).show()
 
 填充 0
 
-## **7。根据列**填充空值
+## 7。根据列填充空值
 
 ```
 #filling on basis of column namenull_df.na.fill(‘Name Missing’,subset=[‘Name’]).show()

@@ -1,3 +1,4 @@
+
 # DataCamp 认证如何帮助学员找到他们梦想中的工作
 
 > 原文：<https://web.archive.org/web/20221129053839/https://www.datacamp.com/blog/how-datacamps-certification-is-helping-learners-land-their-dream-jobs>

@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 类别：未分类
@@ -27,7 +29,6 @@
 >
 > import System.IO (hPutStrLn, stderr)
 > import System.Posix.Signals (installHandler, sigINT, Handler(..))
-
 ```
 
 * * *
@@ -40,7 +41,6 @@
 >     putStrLn $ "Arf HS " ++ show n
 >     threadDelay 1000000
 >     fooHs n
-
 ```
 
 默认情况下，GHC 生成一个异步异常，我们可以使用正常的异常处理设施来捕获，以表明“还不要退出”：
@@ -60,7 +60,6 @@
 > reallySimpleMain = do
 >     r <- reallySimpleInterruptible 42 (fooHs 1)
 >     putStrLn $ "Finished with " ++ show r
-
 ```
 
 有时，您不希望生成任何异常，并希望在信号到达时立即进行研究。您可能处于程序的某个关键部分，不希望被中断！在这种情况下，您可以使用来自[System.Posix.Signals](http://www.haskell.org/ghc/docs/6.12-latest/html/libraries/unix-2.4.0.1/System-Posix-Signals.html)的`installHandler`安装信号处理程序。
@@ -68,7 +67,6 @@
 ```
 > installIntHandler :: Handler -> IO Handler
 > installIntHandler h = installHandler sigINT h Nothing
-
 ```
 
 在完成后，应确保恢复原始的信号处理程序。
@@ -97,7 +95,6 @@
 > simpleMain = do
 >     r <- simpleInterruptible 42 (fooHs 1)
 >     putStrLn $ "Finished with " ++ show r
-
 ```
 
 这段代码对纯 Haskell 工作很好。
@@ -108,14 +105,12 @@
 
 ```
 > foreign import ccall "foo.h" foo :: CInt -> IO ()
-
 ```
 
 其中`foo.h`包含：
 
 ```
 void foo(int);
-
 ```
 
 而`foo.c`包含：
@@ -130,7 +125,6 @@ void foo(int d) {
         sleep(1);
     }
 }
-
 ```
 
 在实际应用中，`foo`将是一些在 C 语言中编写的高度优化的函数，可能需要很长时间才能运行。我们也不能随意终止函数：我们应该能够随时强制终止它，而不会破坏一些全局状态。
@@ -149,7 +143,6 @@ void foo(int d) {
 
 ```
 nat throwToMsg (Capability *cap, MessageThrowTo *msg)
-
 ```
 
 当线程调用 `throwTo` 在另一个线程中创建异常时会调用。
@@ -168,7 +161,6 @@ case NotBlocked:
         return THROWTO_BLOCKED;
     }
 }
-
 ```
 
 如果线程正常运行，我们使用 `raiseAsync` 来引发异常，然后完成！然而，线程可能已调用 `block`（来自 [Control.Exception](http://haskell.org/ghc/docs/6.12.2/html/libraries/base-4.2.0.1/Control-Exception.html#v%3Ablock)），在这种情况下，我们将异常添加到目标的阻塞异常队列，并等待目标解除阻塞。
@@ -182,7 +174,6 @@ case BlockedOnCCall_NoUnblockExc:
     blockedThrowTo(cap,target,msg);
     return THROWTO_BLOCKED;
 }
-
 ```
 
 运行时系统等待线程停止在 FFI 调用上的阻塞，然后再传递异常——它最终会到达那里！但如果 FFI 调用时间太长，这将为时已晚。我们可以用 `raiseAsync` 替换此调用，但我们发现，虽然异常被引发并且 Haskell 线程恢复正常执行，*FFI 计算继续进行*！
@@ -228,7 +219,6 @@ case BlockedOnCCall_NoUnblockExc:
        blockedThrowTo(cap,target,msg);
        return THROWTO_BLOCKED;
    }
-
 ```
 
 无论它是哪个操作系统线程？它不可能是试图抛出异常的线程，也与暂停的 Haskell 线程无关，后者正在等待被唤醒但不知道它在等待被唤醒的原因。然而，运行 FFI 调用的任务知道哪个 Haskell 线程正在等待它，因此我们可以遍历所有任务列表，查找与我们的异常目标匹配的任务。一旦找到它，我们就使用 `pthread_cancel` 杀死线程，并用异常唤醒原始的 Haskell 线程。
@@ -242,6 +232,15 @@ case BlockedOnCCall_NoUnblockExc:
 * * *
 
 结果表明，即使使用了 RTS 补丁，我们仍然无法完全中断 FFI 调用。但如果我们添加一个明确的新 Haskell 线程，事情就会起作用：
+
+
+
+
+# 概念验证：可中断的 Haskell 线程
+
+## 核心代码
+
+以下是一个使用 `interruptible` 函数实现可中断线程的 Literate Haskell 示例：
 
 ```
 > interruptible :: a -> IO a -> IO a
@@ -275,8 +274,9 @@ case BlockedOnCCall_NoUnblockExc:
 >         (r :: Either E.AsyncException ()) <- E.try $ foo n
 >         putStrLn $ "Thread " ++ show n ++ " was able to catch exception"
 >     main' (pred n)
-
 ```
+
+## 运行结果
 
 当以修补后的 RTS 编译并使用 `-threaded` 选项时，这个 Literate Haskell 文件的输出如下：
 
@@ -295,7 +295,8 @@ Arf C 1!
 ^CCaught signal
 Thread 1 was able to catch exception
 Quitting
-
 ```
+
+## 结论
 
 概念证明成功！现在让它在 Windows 上工作…

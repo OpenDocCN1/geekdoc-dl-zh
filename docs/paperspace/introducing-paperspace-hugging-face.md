@@ -1,4 +1,5 @@
-# 介绍 Paperspace +拥抱脸🤗
+
+# 介绍 Paperspace + 拥抱脸🤗
 
 > 原文：<https://blog.paperspace.com/introducing-paperspace-hugging-face/>
 
@@ -6,7 +7,7 @@
 
 查看[网络研讨会](https://www.youtube.com/watch?v=SUqi_E_Lyjs)，在免费的 GPU 上运行[新笔记本](https://ml-showcase.paperspace.com/projects/hugging-face)。
 
-## 渐变+拥抱脸
+## 渐变 + 拥抱脸
 
 新的 Transformers 容器使得在研究和生产中部署先进的 NLP 技术变得简单。所有依赖项都是预安装的，这意味着单个开发人员和团队可以立即投入运行，而没有工具或兼容性问题的压力。
 
@@ -20,7 +21,7 @@ ML Showcase 中提供的演示笔记本概述了如何使用这些库。
 
 ![](img/11a40c7d18a0ac48acf837c9cba5697a.png)
 
-除了模型本身，该库还包含许多下游任务的多个变体，如****【NER】******情感分析********语言建模********问答**** 等等。**
+除了模型本身，该库还包含许多下游任务的多个变体，如 **NER**、**情感分析**、**语言建模**、**问答** 等等。
 
 Transformers 库允许您从预先训练的大型语言模型中受益，而不需要昂贵的计算基础设施。在几行代码中加载和使用预先训练的模型，并在 PyTorch 或 Tensorflow 之间无缝移动模型。
 
@@ -38,12 +39,12 @@ transformers v2.3.0 中新引入的管道封装了每个 NLP 过程的整个过�
 
 ![](img/2f704ea9c51642fc2d95facfce89e895.png)
 
-将来自每个库的工具放入上下文中，通过管道进行推理，包括**句子分类**(情感分析)**标记分类**、**问答**、**遮罩填充**和**特征提取**。
+将来自每个库的工具放入上下文中，通过管道进行推理，包括**句子分类**（情感分析）、**标记分类**、**问答**、**遮罩填充**和**特征提取**。
 
 [https://www.youtube.com/embed/l3-X12JM8V4?feature=oembed](https://www.youtube.com/embed/l3-X12JM8V4?feature=oembed)
 
 ## 还会有更多
 
-我们很自豪能为社区提供先进的 NLP 工具(毫不费力)。随着时间的推移，我们将通过为 Hugging Face 和 Gradient 上的其他行业标准库提供更多资源来扩展产品。
+我们很自豪能为社区提供先进的 NLP 工具（毫不费力）。随着时间的推移，我们将通过为 Hugging Face 和 Gradient 上的其他行业标准库提供更多资源来扩展产品。
 
 请在接下来的几个月中再次查看！

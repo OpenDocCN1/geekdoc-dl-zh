@@ -1,3 +1,4 @@
+
 # 如果你和数据打交道，这 10 个算法可以改变你的生活
 
 > 原文：<https://pub.towardsai.net/these-10-algorithms-can-change-your-life-if-you-work-with-data-ff544657922d?source=collection_archive---------0----------------------->
@@ -30,7 +31,9 @@ PCA 是一种对数据集进行降维的技术，对方差的影响最小。这�
 
 ### 一种选择最重要特征的方法
 
-medium.com](https://medium.com/geekculture/principal-component-analysis-3d2b3a0bb93e) ![](img/b7b9366e0b72de05e1e191848d8be46a.png)
+medium.com](https://medium.com/geekculture/principal-component-analysis-3d2b3a0bb93e)
+
+![](img/b7b9366e0b72de05e1e191848d8be46a.png)
 
 来源:S [支持向量机(SVM):分类和回归我都会](https://medium.com/analytics-vidhya/support-vector-machine-svm-i-can-do-both-classification-and-regression-c90235e847df)。
 
@@ -46,7 +49,9 @@ medium.com](https://medium.com/geekculture/principal-component-analysis-3d2b3a0b
 
 ### 机器学习涉及预测和分类数据，为此我们采用各种机器学习算法…
 
-towardsdatascience.com](https://towardsdatascience.com/https-medium-com-pupalerushikesh-svm-f4b42800e989) ![](img/d15ef91cb1bbafd3587a50471d503197.png)
+towardsdatascience.com](https://towardsdatascience.com/https-medium-com-pupalerushikesh-svm-f4b42800e989)
+
+![](img/d15ef91cb1bbafd3587a50471d503197.png)
 
 来源:S [支持向量机(SVM):分类和回归我都会](https://medium.com/analytics-vidhya/support-vector-machine-svm-i-can-do-both-classification-and-regression-c90235e847df)。
 
@@ -62,7 +67,9 @@ towardsdatascience.com](https://towardsdatascience.com/https-medium-com-pupaleru
 
 ### 每个刚接触数据科学或机器学习领域的人，通常都是从学习线性模型开始他们的旅程…
 
-medium.com](https://medium.com/analytics-vidhya/understanding-the-linear-regression-808c1f6941c0) ![](img/df04515cc6bf423f6d15c9acefea0560.png)
+medium.com](https://medium.com/analytics-vidhya/understanding-the-linear-regression-808c1f6941c0)
+
+![](img/df04515cc6bf423f6d15c9acefea0560.png)
 
 来源:[逻辑回归解释](https://towardsdatascience.com/logistic-regression-explained-9ee73cede081)
 
@@ -78,7 +85,9 @@ medium.com](https://medium.com/analytics-vidhya/understanding-the-linear-regress
 
 ### 回归基础之后，是分类基础的时候了。还有什么比物流更简单的呢…
 
-medium.com](https://medium.com/data-science-group-iitr/logistic-regression-simplified-9b4efe801389) ![](img/8ec47fb9179e8a4d71038918ac41fd20.png)
+medium.com](https://medium.com/data-science-group-iitr/logistic-regression-simplified-9b4efe801389)
+
+![](img/8ec47fb9179e8a4d71038918ac41fd20.png)
 
 来源: [K 均值数据聚类](https://towardsdatascience.com/k-means-data-clustering-bce3335d2203)
 
@@ -94,7 +103,9 @@ K-means 聚类将数据分成 k 个具有相似数据项的组。
 
 ### K-means 聚类是最简单和最流行的无监督机器学习算法之一。
 
-towardsdatascience.com](https://towardsdatascience.com/understanding-k-means-clustering-in-machine-learning-6a6e67336aa1) ![](img/f1cafbb7aaf24e3430cce1e23996df69.png)
+towardsdatascience.com](https://towardsdatascience.com/understanding-k-means-clustering-in-machine-learning-6a6e67336aa1)
+
+![](img/f1cafbb7aaf24e3430cce1e23996df69.png)
 
 来源:[决策树算法与动手示例](https://medium.datadriveninvestor.com/decision-tree-algorithm-with-hands-on-example-e6c2afb40d38)
 
@@ -112,7 +123,9 @@ towardsdatascience.com](https://towardsdatascience.com/understanding-k-means-clu
 
 ### 学习机器学习决策树的所有知识
 
-towardsdatascience.com](https://towardsdatascience.com/decision-trees-explained-3ec41632ceb6) ![](img/ef1c5c0bff0e95fd3675bb3d9e392c37.png)
+towardsdatascience.com](https://towardsdatascience.com/decision-trees-explained-3ec41632ceb6)
+
+![](img/ef1c5c0bff0e95fd3675bb3d9e392c37.png)
 
 来源:[了解随机森林](https://towardsdatascience.com/understanding-random-forest-58381e0602d2)
 
@@ -130,7 +143,9 @@ towardsdatascience.com](https://towardsdatascience.com/decision-trees-explained-
 
 ### 一次一个算法 Harshdeep Singh
 
-medium.com](https://medium.com/@harshdeepsingh_35448/understanding-random-forests-aa0ccecdbbbb) ![](img/912453797092230e343536e84c18f026.png)
+medium.com](https://medium.com/@harshdeepsingh_35448/understanding-random-forests-aa0ccecdbbbb)
+
+![](img/912453797092230e343536e84c18f026.png)
 
 来源:[关于朴素贝叶斯你需要知道的一切](https://medium.com/analytics-vidhya/everything-you-need-to-know-about-na%C3%AFve-bayes-9a97cff1cba3)
 
@@ -148,7 +163,9 @@ medium.com](https://medium.com/@harshdeepsingh_35448/understanding-random-forest
 
 ### 探索朴素贝叶斯:数学，它是如何工作的，利弊和应用
 
-medium.com](https://medium.com/analytics-vidhya/na%C3%AFve-bayes-algorithm-5bf31e9032a2) ![](img/a496a570bb5387510eaf24ff33015f8c.png)
+medium.com](https://medium.com/analytics-vidhya/na%C3%AFve-bayes-algorithm-5bf31e9032a2)
+
+![](img/a496a570bb5387510eaf24ff33015f8c.png)
 
 来源: [K 近邻](https://medium.com/@srishtisawla/k-nearest-neighbors-f77f6ee6b7f5)
 
@@ -164,7 +181,9 @@ k-最近邻(KNN)算法是一种简单的监督机器学习算法，可用于解�
 
 ### K-NN 的完整解释
 
-medium.com](https://medium.com/swlh/k-nearest-neighbor-ca2593d7a3c4) ![](img/05e865e0db247e0388161b2e57a3ba14.png)
+medium.com](https://medium.com/swlh/k-nearest-neighbor-ca2593d7a3c4)
+
+![](img/05e865e0db247e0388161b2e57a3ba14.png)
 
 来源:[关于人工神经网络(ANN)的 A 到 Z(理论 N 动手)](https://medium.com/analytics-vidhya/a-to-z-about-artificial-neural-networks-ann-theory-n-hands-on-713c12f3351e)
 
@@ -180,7 +199,7 @@ medium.com](https://medium.com/swlh/k-nearest-neighbor-ca2593d7a3c4) ![](img/05e
 
 ### 你将探索神经网络
 
-purnasaigudikandula.medium.com](https://purnasaigudikandula.medium.com/a-beginner-intro-to-neural-networks-543267bda3c8) 
+purnasaigudikandula.medium.com](https://purnasaigudikandula.medium.com/a-beginner-intro-to-neural-networks-543267bda3c8)
 
 # 结论
 
@@ -192,27 +211,36 @@ purnasaigudikandula.medium.com](https://purnasaigudikandula.medium.com/a-beginne
 
 # 你可能想读的其他文章。
 
-*   [**这 9 篇研究论文正在改变我怎么看今年的人工智能**](https://medium.com/illumination/these-9-research-papers-are-changing-how-i-see-artificial-intelligence-this-year-cd8ba548f785) **。**
-*   [**我们正在见证人工智能的下一次进化吗？**](/are-we-witnessing-the-next-evolution-of-artificial-intelligence-264f251ea06d)
-*   [**给你印象最深的 Youtube 频道学习人工智能、机器学习、数据科学**](https://medium.com/p/486c1b41b92a) **。**
-*   [**这些是 Youtube 上最好的频道，你可以在那里免费学习 PowerBI 和数据分析**](https://medium.com/p/8f8eb434b48d) **。**
-*   [**正在利用人工智能进行招聘变革的 5 家公司**](https://medium.com/p/9a70986c7a7e) **。**
-*   [](https://medium.com/p/4db9646e0807)****必读的 5 本关于人工智能的神奇书籍。****
-*   **[**最好的 MIT 在线资源，供你免费学习 A.I .和机器学习**](https://medium.com/p/d3ba1e50f436) **。****
+* [**这 9 篇研究论文正在改变我怎么看今年的人工智能**](https://medium.com/illumination/these-9-research-papers-are-changing-how-i-see-artificial-intelligence-this-year-cd8ba548f785) **。**
 
-# **链接、资源和参考资料**
+* [**我们正在见证人工智能的下一次进化吗？**](/are-we-witnessing-the-next-evolution-of-artificial-intelligence-264f251ea06d)
 
-*   **神经网络的工作——中级。[https://adwaitkelkar 12 . medium . com/working-of-a-neural-network-6346 ee 137 B2 e](https://adwaitkelkar12.medium.com/working-of-a-neural-network-6346ee137b2e)**
-*   **朴素贝叶斯——杰伊·维奈。[https://www.jayvinay.com/post/naive-bayes](https://www.jayvinay.com/post/naive-bayes)**
-*   **大数据分析技术在运动训练中的应用。[https://www.hindawi.com/journals/wcmc/2022/3741087/](https://www.hindawi.com/journals/wcmc/2022/3741087/)**
-*   **主成分—左提亲[https://zuoti.pro/qaa/1901422/principal-component](https://zuoti.pro/qaa/1901422/principal-component)**
+* [**给你印象最深的 Youtube 频道学习人工智能、机器学习、数据科学**](https://medium.com/p/486c1b41b92a) **。**
 
-# **如果你坚持到这里，你愿意支持我吗？**
+* [**这些是 Youtube 上最好的频道，你可以在那里免费学习 PowerBI 和数据分析**](https://medium.com/p/8f8eb434b48d) **。**
 
-***为了获得无限的故事，你也可以考虑* [*注册*](https://medium.com/@jairribeiro/membership) *成为中等会员，只需 5 美元。此外，如果您使用我的链接注册了* *，我会收到一小笔佣金(无需额外付费)。***
+* [**正在利用人工智能进行招聘变革的 5 家公司**](https://medium.com/p/9a70986c7a7e) **。**
 
-**[](https://medium.com/@jairribeiro/membership) [## 通过我的推荐链接加入媒体- Jair Ribeiro
+* [](https://medium.com/p/4db9646e0807)**必读的 5 本关于人工智能的神奇书籍。**
+
+* [**最好的 MIT 在线资源，供你免费学习 A.I .和机器学习**](https://medium.com/p/d3ba1e50f436) **。**
+
+# 链接、资源和参考资料
+
+* 神经网络的工作——中级。[https://adwaitkelkar 12 . medium . com/working-of-a-neural-network-6346 ee 137 B2 e](https://adwaitkelkar12.medium.com/working-of-a-neural-network-6346ee137b2e)
+
+* 朴素贝叶斯——杰伊·维奈。[https://www.jayvinay.com/post/naive-bayes](https://www.jayvinay.com/post/naive-bayes)
+
+* 大数据分析技术在运动训练中的应用。[https://www.hindawi.com/journals/wcmc/2022/3741087/](https://www.hindawi.com/journals/wcmc/2022/3741087/)
+
+* 主成分—左提亲[https://zuoti.pro/qaa/1901422/principal-component](https://zuoti.pro/qaa/1901422/principal-component)
+
+# 如果你坚持到这里，你愿意支持我吗？
+
+*为了获得无限的故事，你也可以考虑* [*注册*](https://medium.com/@jairribeiro/membership) *成为中等会员，只需 5 美元。此外，如果您使用我的链接注册了* *，我会收到一小笔佣金(无需额外付费)。*
+
+[](https://medium.com/@jairribeiro/membership) [## 通过我的推荐链接加入媒体- Jair Ribeiro
 
 ### 阅读我分享的每一个故事(以及媒体上成千上万的其他作者)。你的会员费直接支持其他…
 
-medium.com](https://medium.com/@jairribeiro/membership)**
+medium.com](https://medium.com/@jairribeiro/membership)

@@ -1,3 +1,5 @@
+
+
 # OpenVINO Toolkit 英特尔发行版简介
 
 > 原文：<https://pub.towardsai.net/introduction-to-intel-distribution-of-openvino-toolkit-b1ba5b0cf24f?source=collection_archive---------1----------------------->
@@ -11,18 +13,31 @@
 **目录**
 
 [简介](#2ef4)
+
 什么是 OpenVINO Toolkit？
+
 [open vino 工具包是如何工作的？](#f6d6)
+
 ∘ [英特尔发布的 OpenVINO 工具包内容](#9f90)
+
 ∘ [英特尔发布的 OpenVINO 工具包的基本工作流程](#920a)
+
 [安装](#935e)
+
 [示例](#92e7)
+
 ∘ [步骤 1—下载模型](#d13c)
+
 ∘ [步骤 2—导入库](#006a)
-∘ [步骤 3—将模型转换为 IR【t3t](#79f7)
+
+∘ [步骤 3—将模型转换为 IR](#79f7)
+
 ∘ [第六步—加载一张图片](#4850)
+
 ∘ [第七步—推断](#7640)
+
 [汇总](#6fca)
+
 [引用](#1bd6)
 
 # 介绍
@@ -32,11 +47,17 @@ oneAPI 是由英特尔开发的统一编程语言。借助 oneAPI 工具包，�
 有七个 oneAPI 工具包，每个工具包都是为不同的用户设计的。比如你看到的，AI Analytics Toolkit 是给数据科学家用的，HPC Toolkit 是给 HPC 开发者用的，等等。
 
 *   [英特尔 oneAPI 基础工具包](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#base-kit)(面向大多数开发人员)
+
 *   [英特尔 oneAPI HPC 工具包](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#hpc-kit)(面向 HPC 开发人员)
+
 *   [英特尔 oneAPI 人工智能分析工具包](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#analytics-kit)(面向数据科学家)
+
 *   [**英特尔发布的 OpenVINO 工具包**](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#openvino-kit) **(针对深度学习)**
+
 *   [英特尔 oneAPI 渲染工具包](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#rendering-kit)(面向视觉创作者、科学家和工程师)
+
 *   [英特尔 oneAPI 物联网工具包](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#iot-kit)(面向边缘设备和物联网开发人员)
+
 *   [英特尔系统启动工具包](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#bring-up-kit)(面向系统工程师)
 
 [](/introduction-to-intels-oneapi-ai-analytics-toolkit-8dd873925b96) [## 英特尔 oneAPI 人工智能分析工具包简介
@@ -68,7 +89,9 @@ OpenVINO toolkit 包含通过应用不同的技术(如修剪、量化等)来优�
 英特尔发布的 OpenVINO toolkit 包含-
 
 *   **模型优化器—** 模型优化器加载任何经过训练的深度学习，并将其转换为 IR(中间表示)格式。IR 格式为更快的推断进行了优化。
+
 *   **推理机**—推理机读取 IR 格式，并负责在不同的硬件架构上运行模型，如 CPU、GPU、集成 GPU 等。
+
 *   **模型动物园—**open vino 的模型动物园包含经过英特尔优化的预训练模型(如 VGG16、Alexnet、Yolo 等)以及公开发布的预训练模型。这些预训练模型包括涉及对象检测、图像分类、图像分割等的用例。Model Zoo 资源库包含许多示例，可以帮助您快速入门 OpenVINO。
 
 ## 英特尔发布 OpenVINO 工具包的基本工作流程
@@ -76,6 +99,7 @@ OpenVINO toolkit 包含通过应用不同的技术(如修剪、量化等)来优�
 **步骤 1 —** 作为第一步，将已经训练好的深度学习模型加载到模型优化器中，然后模型优化器将模型转换成中间表示。这种红外格式包含两个文件—
 
 *   *。XML*——描述网络拓扑。
+
 *   *。bin* -包含二进制格式的权重和偏差。
 
 ![](img/a9bdc5c8e18f22b3aa758478d2e88e59.png)
@@ -95,6 +119,7 @@ OpenVINO toolkit 包含通过应用不同的技术(如修剪、量化等)来优�
 (1).安装 OpenVINO 工具包有两个选项。根据您的需求选择合适的产品。
 
 *   ***OpenVINO Runtime***—如果您已经完成了模型开发并准备好进行部署，那么继续使用 open vino Runtime。
+
 *   ***OpenVINO 开发工具—*** 如果需要开发模型，将其转换为 IR 格式，优化后安装 OpenVINO 开发工具。
 
 (2).转到下面的链接，并按照屏幕上的指示下载。[https://www . Intel . com/content/www/us/en/developer/tools/open vino-toolkit/download . html](https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/download.html)。
@@ -223,11 +248,14 @@ input_image = np.expand_dims(resized_image, 0)plt.imshow(image);
 
 ![](img/347f0e33497aba9b1dd94fe65a9bd004.png)
 
-来源:[https://biologydictionary.net/bengal-tiger/](https://biologydictionary.net/bengal-tiger/)
+
+
+
+来源：[https://biologydictionary.net/bengal-tiger/](https://biologydictionary.net/bengal-tiger/)
 
 ## 第七步——推理
 
-在最后一步，我们通过调用`compiled_model()`进行推理。该模型将`result_index`输出为 293，为了获得该值的含义，我们需要相应的标签`labels.txt`，即“ ***tiger*** ”。
+在最后一步，我们通过调用`compiled_model()`进行推理。该模型将`result_index`输出为 293，为了获得该值的含义，我们需要相应的标签`labels.txt`，即“tiger”。
 
 ```
 result = compiled_model([input_image])[output_key]
@@ -235,7 +263,7 @@ result_index = np.argmax(result)# Convert the inference result to a class name.
 imagenet_classes = open("/home/chetan/public/inception-resnet-v2-tf/labels.txt").read().splitlines()imagenet_classes[result_index]
 ```
 
-输出:
+输出：
 
 ```
 Result index 293
@@ -246,34 +274,31 @@ Predicted class: tiger
 
 在[官方文档](https://docs.openvino.ai/latest/index.html)上有数百个教程和演示可以用来开始使用 OpenVINO，涵盖了各种用例。我强烈建议你尽可能多的看一些例子。以便您可以在下一个深度学习应用程序中轻松使用 OpenVINO 工具包。
 
-# 摘要
+## 摘要
 
 在这篇博客中，我们介绍了什么是 OpenVINO toolkit，它是如何工作的，该工具包包含什么，最后通过一个使用预训练模型的图像分类示例。希望这篇文章对你有用。
 
-注意，OpenVINO 工具包包含了很多工具和库。在这篇文章中，我仅仅触及了皮毛🙂。要学的东西太多了比如*模型动物园*、 *OpenVINO 深度学习工作台*、*优化后量化(POT)* 、*附加组件(OpenVINO 模型服务器*、 *OpenVINO 安全*等等。)、*媒体处理&计算机视觉库(OpenCV、OpenCL)* 等。对于那些好奇的头脑，我建议你多探索一下 OpenVINO。
+注意，OpenVINO 工具包包含了很多工具和库。在这篇文章中，我仅仅触及了皮毛🙂。要学的东西太多了比如模型动物园、OpenVINO 深度学习工作台、优化后量化(POT)、附加组件(OpenVINO 模型服务器、OpenVINO 安全等等。)、媒体处理&计算机视觉库(OpenCV、OpenCL)等。对于那些好奇的头脑，我建议你多探索一下 OpenVINO。
 
-# 进一步阅读
+## 进一步阅读
 
-*   [Python 中 a=a+b 和 a+=b 的区别](/the-difference-between-a-a-b-and-a-b-in-python-a7338d96e408)
-*   [使用 Faker 和 Python 生成假数据](https://pythonsimplified.com/generate-fake-data-using-faker-and-python/)
-*   [Python 中 sort()和 sorted()的区别](https://pythonsimplified.com/difference-between-sort-and-sorted-in-python/)
-*   [最有争议的蟒蛇海象运营商](https://pythonsimplified.com/the-most-controversial-python-walrus-operator/)
-*   [了解 Python 中的索引和切片](https://pythonsimplified.com/understanding-indexing-and-slicing-in-python/)
-*   [理解 Python 中的可迭代项和迭代器](https://pythonsimplified.com/making-sense-of-python-iterables-and-iterators/)
-*   [理解 Python 中的生成器](https://pythonsimplified.com/understanding-generators-in-python/)
+- [Python 中 a=a+b 和 a+=b 的区别](/the-difference-between-a-a-b-and-a-b-in-python-a7338d96e408)
+- [使用 Faker 和 Python 生成假数据](https://pythonsimplified.com/generate-fake-data-using-faker-and-python/)
+- [Python 中 sort()和 sorted()的区别](https://pythonsimplified.com/difference-between-sort-and-sorted-in-python/)
+- [最有争议的蟒蛇海象运营商](https://pythonsimplified.com/the-most-controversial-python-walrus-operator/)
+- [了解 Python 中的索引和切片](https://pythonsimplified.com/understanding-indexing-and-slicing-in-python/)
+- [理解 Python 中的可迭代项和迭代器](https://pythonsimplified.com/making-sense-of-python-iterables-and-iterators/)
+- [理解 Python 中的生成器](https://pythonsimplified.com/understanding-generators-in-python/)
 
-我希望你喜欢阅读这篇文章。如果你喜欢我的文章并想订阅 Medium，你可以点击这里的[](https://chetanambi.medium.com/membership)**。你的会员费直接支持我和你看的其他作家。你也可以在媒体上看到所有的故事。**
+我希望你喜欢阅读这篇文章。如果你喜欢我的文章并想订阅 Medium，你可以点击[这里](https://chetanambi.medium.com/membership)。你的会员费直接支持我和你看的其他作家。你也可以在媒体上看到所有的故事。
 
-**[](https://chetanambi.medium.com/membership) [## 通过我的推荐链接加入媒体- Chetan Ambi
+[通过我的推荐链接加入媒体 - Chetan Ambi](https://chetanambi.medium.com/membership)
 
-### 阅读 Chetan Ambi 的每一个故事(以及媒体上成千上万的其他作家)。您的会员费直接支持…
+> 阅读 Chetan Ambi 的每一个故事（以及媒体上成千上万的其他作家）。您的会员费直接支持…
 
-chetanambi.medium.com](https://chetanambi.medium.com/membership)** 
+## 参考
 
-# **参考**
+1. [https://docs.openvino.ai/latest/index.html](https://docs.openvino.ai/latest/index.html)
+2. [https://www.intel.com/content/www/us/en/developer/tools/devcloud/edge/learn/openvino.html](https://www.intel.com/content/www/us/en/developer/tools/devcloud/edge/learn/openvino.html)
 
-**[1].[https://docs.openvino.ai/latest/index.html](https://docs.openvino.ai/latest/index.html)**
-
-**[2].[https://www . Intel . com/content/www/us/en/developer/tools/dev cloud/edge/learn/open vino . html](https://www.intel.com/content/www/us/en/developer/tools/devcloud/edge/learn/openvino.html)**
-
-**#oneAPI**
+## oneAPI

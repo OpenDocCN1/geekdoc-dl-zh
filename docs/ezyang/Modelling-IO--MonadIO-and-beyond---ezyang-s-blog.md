@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 类别：未分类
@@ -18,7 +20,7 @@
 
 在本博客文章中，我想研究并对比这两种思想流派。类型类是一个接口：它定义了某些对象支持的操作，以及该对象遵循的法则。类型类的实用性既在于其通用性（支持多个实现的单一接口）也在于其精确性（通过*法则*对可接受的实现进行限制，使得使用接口的代码更易于推理）。这是一个基本的张力：这两种流派在如何解决这一问题上有非常不同的结论。
 
-### 对异常建模
+## 对异常建模
 
 这种一般的技术可以描述为在一个类型类中选择几个函数进行泛化。由于通用性的原因，一个功能较少的类型类更可取于一个功能较多的类型类，因此 `MonadError` 和 `MonadCatchIO` 对异常有着非常特殊的强调：
 
@@ -31,22 +33,21 @@ class MonadIO m => MonadCatchIO m where
   catch   :: Exception e => m a -> (e -> m a) -> m a
   block   :: m a -> m a
   unblock :: m a -> m a
-
 ```
 
 不幸的是，这些函数被一些问题所困扰：
 
-+   `MonadError` 封装了一个关于错误的抽象概念，并不一定包括异步异常。也就是说，`catchError undefined h` 不一定会运行异常处理程序 `h`。
++ `MonadError` 封装了一个关于错误的抽象概念，并不一定包括异步异常。也就是说，`catchError undefined h` 不一定会运行异常处理程序 `h`。
 
-+   `MonadError` 对于强大的异步异常处理来说是不足的，因为它不包含 `mask` 的接口；这使得编写健壮的括号函数变得困难。
++ `MonadError` 对于强大的异步异常处理来说是不足的，因为它不包含 `mask` 的接口；这使得编写健壮的括号函数变得困难。
 
-+   `MonadCatchIO` 明确只处理异步异常，这意味着任何纯粹的错误处理不由它处理。这就是“最终器有时被跳过”的问题。
++ `MonadCatchIO` 明确只处理异步异常，这意味着任何纯粹的错误处理不由它处理。这就是“最终器有时被跳过”的问题。
 
-+   通过 `MonadIO` 约束，`MonadCatchIO` 要求 API 支持将任意 IO 操作提升到该单子（而单子设计者可能创建一个限制了用户访问的 IO 支持单子）。
++ 通过 `MonadIO` 约束，`MonadCatchIO` 要求 API 支持将任意 IO 操作提升到该单子（而单子设计者可能创建一个限制了用户访问的 IO 支持单子）。
 
-+   `MonadCatchIO` 导出了过时的 `block` 和 `unblock` 函数，而现代代码应该使用 `mask`。
++ `MonadCatchIO` 导出了过时的 `block` 和 `unblock` 函数，而现代代码应该使用 `mask`。
 
-+   `MonadCatchIO` 导出了 `ContT` 变换器的一个实例。然而，续体和异常之间有[已知的非平凡交互](http://hpaste.org/56921)，需要额外的注意来正确处理。
++ `MonadCatchIO` 导出了 `ContT` 变换器的一个实例。然而，续体和异常之间有[已知的非平凡交互](http://hpaste.org/56921)，需要额外的注意来正确处理。
 
 从某种意义上说，`MonadError` 是一个不合逻辑的论断，因为它与 IO 没有任何关联；它对于非 IO 支持的单子也存在完全有效的实例。`MonadCatchIO` 更接近；后三点并不致命，可以很容易地加以考虑：
 
@@ -55,10 +56,9 @@ class MonadException m where
   throwM  :: Exception e => e -> m a
   catch   :: Exception e => m a -> (e -> m a) -> m a
   mask    :: ((forall a. m a -> m a) -> m b) -> m b
-
 ```
 
-(去除了 `ContT` 实例。) 然而，“最终器有时被跳过”问题更为棘手。事实上，可能存在某些实例的 `MonadCatchIO` 不知道的零存在。有人认为[这些零与 `MonadCatchIO` 无关](http://www.haskell.org/pipermail/haskell-cafe/2010-October/085079.html)；从中可以推断出，如果你想要通过使用 `MonadException` 安装的最终器来尊重短路，则应该使用异步异常来实现。换句话说，`ErrorT` 是一个糟糕的想法。
+（去除了 `ContT` 实例。）然而，“最终器有时被跳过”问题更为棘手。事实上，可能存在某些实例的 `MonadCatchIO` 不知道的零存在。有人认为[这些零与 `MonadCatchIO` 无关](http://www.haskell.org/pipermail/haskell-cafe/2010-October/085079.html)；从中可以推断出，如果你想要通过使用 `MonadException` 安装的最终器来尊重短路，则应该使用异步异常来实现。换句话说，`ErrorT` 是一个糟糕的想法。
 
 然而，您可以采取另一种观点：`MonadException`不仅仅与异步异常有关，而是与任何遵循异常规则的零值有关。这些异常的语义在文章[Asynchronous Exceptions in Haskell](http://community.haskell.org/~simonmar/papers/async.pdf)中有详细描述。它们确切地规定了掩码、抛出和捕获的互动方式，以及其他线程如何引入中断。从这个角度来看，无论这种行为是由运行时系统规定还是通过传递纯值来实现，都是实现细节：只要实例编写正确，零值将得到正确处理。这也意味着，如果我们没有内层单子的基础`MonadException`，为`ErrorT e`提供`MonadException`实例就不再可接受：我们不能忽略低层的异常！
 
@@ -68,7 +68,7 @@ class MonadException m where
 
 > 关于异步异常原始语义扩展的[激烈辩论](http://comments.gmane.org/gmane.comp.lang.haskell.cafe/93834)正在进行中，允许“可恢复”和“不可恢复”错误的概念。（这是线程末尾附近的内容。）
 
-### 线程纯效果
+## 线程纯效果
 
 这种技术可以描述为概括了一个常见的实现技术，用于实现`MonadCatchIO`中许多原始函数。这些是一组相当奇怪的签名：
 
@@ -84,7 +84,6 @@ class MonadBase b m => MonadBaseControl b m | m -> b where
   liftBaseWith :: (RunInBase m b -> b a) -> m a
   restoreM :: StM m a → m a
 type RunInBase m b = forall a. m a -> b (StM m a)
-
 ```
 
 这些类型类的关键直觉是它们利用了在被提升的 IO 函数中的*多态性*，以便*在 IO 的顶部线索纯粹效果*。你可以把这看作是`morphIO`中的普遍量化，`peelIO`的返回类型（这是`IO (m a)`，而不是`IO a`），以及`MonadBaseControl`中的`StM`关联类型。例如，`Int -> StateT s IO a`相当于类型`Int -> s -> IO (s, a)`。我们可以部分应用这个函数与当前状态，得到`Int -> IO (s, a)`；很明显，只要我们提升的 IO 函数让我们秘密地传出任意值，我们就能传出我们更新的状态，并在提升的函数完成时重新整合它。能够适用于这种技术的函数集合恰好是那些能够进行这种线索的函数集合。
@@ -97,6 +96,7 @@ type RunInBase m b = forall a. m a -> b (StM m a)
 
 众所周知，MonadBaseControl 不允许 ContT 有一个合理的实例。Mikhail Vorozhtsov 认为这太过于限制性。困难在于，虽然无限制的继续与异常不兼容，但在有限的延续传递风格中，可以以一种明智的方式结合异常。不幸的是，monad-control 对此情况没有作任何处理：它要求用户实现的功能太过强大。似乎明确建模 IO 子集的类型类，在某种意义上更为一般化！这也突显了这些类型类首先和主要地是受到通用实现模式抽象的驱动，而不是任何语义上的考量。
 
-### 结论
+## 结论
 
 我希望这篇文章已经清楚地表明了，我为什么将 MonadBaseControl 视为一种实现策略，而不是一个合理的*编程接口*。MonadException 是一个更合理的接口，它具有语义，但面临重要的实现障碍。
+

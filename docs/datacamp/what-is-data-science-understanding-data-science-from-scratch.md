@@ -1,3 +1,4 @@
+
 # 什么是数据科学？从头开始理解数据科学
 
 > 原文：<https://web.archive.org/web/20221129041532/https://www.datacamp.com/blog/what-is-data-science-understanding-data-science-from-scratch>
@@ -36,7 +37,7 @@
 
 数据科学是一个多学科领域，它结合了科学原理、分析工具和统计算法，以从数据中获得有意义的见解和隐藏的模式。
 
-它涉及广泛的专业知识，如数学、统计学、编程、可视化、It 基础设施和数据工程。
+它涉及广泛的专业知识，如数学、统计学、编程、可视化、IT 基础设施和数据工程。
 
 尽管对最先进的机器学习模型大肆宣传，但数据科学的基本目标是使用数据创造尽可能多的商业影响，而不管所涉及的工具或模型有多复杂。
 
@@ -47,6 +48,7 @@
 数据科学的美妙之处在于它不受行业限制的特性，以及它在为任何组织提供商业价值方面的巨大潜力。以下是一些在主要行业中成功的数据科学项目的真实例子。
 
 | **行业** | **例句** |
+| --- | --- |
 | 卫生保健 | 由 [IBM](https://web.archive.org/web/20220627024634/https://www.ibm.com/blogs/research/2020/11/ai-x-rays-for-radiologists/) 开发的机器学习算法可以在常驻放射科医生的性能水平上准确解读胸部 x 光片 |
 | 保险 | [AXA](https://web.archive.org/web/20220627024634/https://www.axa.com.sg/blog/innovation/machine-learning-for-predictive-underwriting) 开发了一个预测模型来复制定价决策，简化了客户的承保流程，使承保人能够专注于更复杂的风险 |
 | 金融服务 | [美国银行](https://web.archive.org/web/20220627024634/https://netfinance.wbresearch.com/bank-of-america-ai-powered-chatbot-strategy-ty-u)开发了一款金融助手聊天机器人，使客户能够高效地执行搜索交易和访问余额信息等任务 |
@@ -69,7 +71,8 @@
 通过查看数据科学家的基本要素，我们可以更好地了解数据科学家的概况。
 
 ![Anatomy of a Data Scientist](img/e53faef898cf05d2398d76ff13ed28f2.png)
-来源:[绘制康威数据科学维恩图](https://web.archive.org/web/20220627024634/http://drewconway.com/zia/2013/3/26/the-data-science-venn-diagram)
+
+来源：[绘制康威数据科学维恩图](https://web.archive.org/web/20220627024634/http://drewconway.com/zia/2013/3/26/the-data-science-venn-diagram)
 
 上面的维恩图展示了数据科学家的解剖结构。
 
@@ -91,17 +94,17 @@
 
 考虑到企业有多种不同的职能，并且数据具有扩展性和通用性，在数据科学领域存在不同类型的数据相关角色就不足为奇了。虽然数据科学家地位突出，但数据团队还有其他重要成员，他们在数据科学项目中扮演着同样重要的角色。
 
-*   **业务分析师:**负责将数据洞察与推动业务盈利和效率的可操作结果联系起来。这是通过深入的业务领域知识和与业务干系人的不断沟通来实现的
+*   **业务分析师：**负责将数据洞察与推动业务盈利和效率的可操作结果联系起来。这是通过深入的业务领域知识和与业务干系人的不断沟通来实现的
 
-*   **数据分析师:**与业务分析师类似，数据分析师执行技术分析，从数据中生成可操作的见解，并以定期报告和可视化的形式将这些发现和趋势呈现给业务利益相关方。
-    
-*   **数据工程师:**开发、部署、管理和优化数据管道和基础设施，以便提取、转换和加载原始数据，为下游分析和建模做好准备。
-    
-*   **机器学习科学家:**构建机器学习模型并将其部署到大规模生产中，并监控系统的性能和功能，重点关注支持这些模型的软件工程方面。
-    
-*   **统计师:**在设计、维护和分析实验(如 A/B 测试)中应用统计方法和模型，满足高度的统计严谨性
+*   **数据分析师：**与业务分析师类似，数据分析师执行技术分析，从数据中生成可操作的见解，并以定期报告和可视化的形式将这些发现和趋势呈现给业务利益相关方。
 
-*   **数据消费者和领导者:**利用数据洞察和分析来推动业务的数据驱动型决策。他们是非技术利益相关者，对分析的基础有很好的理解，并且能够利用数据洞察力来支持决策。
+*   **数据工程师：**开发、部署、管理和优化数据管道和基础设施，以便提取、转换和加载原始数据，为下游分析和建模做好准备。
+
+*   **机器学习科学家：**构建机器学习模型并将其部署到大规模生产中，并监控系统的性能和功能，重点关注支持这些模型的软件工程方面。
+
+*   **统计师：**在设计、维护和分析实验（如 A/B 测试）中应用统计方法和模型，满足高度的统计严谨性
+
+*   **数据消费者和领导者：**利用数据洞察和分析来推动业务的数据驱动型决策。他们是非技术利益相关者，对分析的基础有很好的理解，并且能够利用数据洞察力来支持决策。
 
 ## 数据科学家和数据分析师有什么区别？
 
@@ -123,37 +126,37 @@
 
 数据科学项目可能涉及复杂的问题，如杂乱的数据、多利益相关方的参与以及复杂的业务问题。因此，数据科学生命周期是一个实用的框架，可以帮助团队有效地构建项目。
 
-因为每个项目和团队都是独特的，所以数据科学生命周期有不同的版本。尽管如此，它们通常都倾向于共享相似的过程。为了说明这些生命周期是如何工作的，我们将探索团队数据科学过程(TDSP)，这是一个由微软开发和使用的流行的现代数据科学生命周期。
+因为每个项目和团队都是独特的，所以数据科学生命周期有不同的版本。尽管如此，它们通常都倾向于共享相似的过程。为了说明这些生命周期是如何工作的，我们将探索团队数据科学过程（TDSP），这是一个由微软开发和使用的流行的现代数据科学生命周期。
 
 ![Team Data Science Process](img/63a9eb313fdceb1023f05ea168cf804c.png)
-来源:[微软团队数据科学流程(TDSP)](https://web.archive.org/web/20220627024634/https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle)
 
-TDSP 生命周期包括五个迭代执行的阶段:
+来源：[微软团队数据科学流程（TDSP）](https://web.archive.org/web/20220627024634/https://docs.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle)
 
-1.  **业务理解:**定义并理解具体的业务目标、项目目标和成功度量，同时确定与这些目标相关的数据源
+TDSP 生命周期包括五个迭代执行的阶段：
 
-2.  **数据获取和理解:**将数据接收到分析环境中，探索数据以确定数据质量和充分性，并建立数据管道以接收新数据或定期刷新数据
+1.  **业务理解：**定义并理解具体的业务目标、项目目标和成功度量，同时确定与这些目标相关的数据源
 
-3.  **建模:**对原始数据进行特征工程，进行模型训练，根据成功度量
+2.  **数据获取和理解：**将数据接收到分析环境中，探索数据以确定数据质量和充分性，并建立数据管道以接收新数据或定期刷新数据
 
-    识别出最准确回答业务问题的机器学习模型
-4.  **部署:**将机器学习模型和数据管道运行到生产环境中，供应用程序使用和利用模型预测
+3.  **建模：**对原始数据进行特征工程，进行模型训练，根据成功度量识别出最准确回答业务问题的机器学习模型
 
-5.  **客户验收:**确认部署的模型和管道满足业务及其客户的需求，并将项目移交给负责运营的实体
+4.  **部署：**将机器学习模型和数据管道运行到生产环境中，供应用程序使用和利用模型预测
+
+5.  **客户验收：**确认部署的模型和管道满足业务及其客户的需求，并将项目移交给负责运营的实体
 
 ## 数据科学中使用的工具有哪些？
 
-正如前面在数据科学生命周期中看到的，数据科学项目中需要完成许多任务。因此，数据科学家必须使用一系列工具(商业或开源)来帮助他们实现这些目标。
+正如前面在数据科学生命周期中看到的，数据科学项目中需要完成许多任务。因此，数据科学家必须使用一系列工具（商业或开源）来帮助他们实现这些目标。
 
 ### 编程语言
 
-虽然许多开源编程语言被用于数据科学，但是 [Python](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-data-science-in-python) 和 [R](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/free-introduction-to-r) 是最受欢迎的两种。r 是专门为统计分析和数据挖掘而构建的，而 Python 是一种适合数据相关操作的通用语言。
+虽然许多开源编程语言被用于数据科学，但是 [Python](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-data-science-in-python) 和 [R](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/free-introduction-to-r) 是最受欢迎的两种。R 是专门为统计分析和数据挖掘而构建的，而 Python 是一种适合数据相关操作的通用语言。
 
 Python 和 R 都能够编写数据处理任务的脚本，运行复杂的统计模型，并生成引人注目的数据可视化。Python 和 R 之间的选择取决于用例，因为两者各有所长。
 
-如果关注的是统计建模或数据的高级可视化，r 是一个很好的选择。另一方面，如果项目需要通用编程任务或与其他应用程序集成，Python 更适合。
+如果关注的是统计建模或数据的高级可视化，R 是一个很好的选择。另一方面，如果项目需要通用编程任务或与其他应用程序集成，Python 更适合。
 
-数据科学家也使用集成开发环境(ide)来用这些语言构建项目。Python 的常见 ide 包括 PyCharm、Spyder 和 Jupyter Notebook，而 RStudio 是最成熟的 r。
+数据科学家也使用集成开发环境（IDE）来用这些语言构建项目。Python 的常见 IDE 包括 PyCharm、Spyder 和 Jupyter Notebook，而 RStudio 是最成熟的 R IDE。
 
 在大数据领域， [Scala](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-scala) 是一种流行的开源编程语言，用于大规模数据应用和数据工程基础设施。
 
@@ -163,7 +166,7 @@ Python 和 R 都能够编写数据处理任务的脚本，运行复杂的统计�
 
 现代数据科学家被期望与大型数据库进行交互，并且有几种工具被设计用于这些任务。
 
-[结构化查询语言(SQL)](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-sql) 是一种允许数据科学家在大量数据中搜索并提取信息进行分析的查询语言。它非常适合处理关系数据库中的结构化数据，被认为是数据行业的通用语言。
+[结构化查询语言（SQL）](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-sql) 是一种允许数据科学家在大量数据中搜索并提取信息进行分析的查询语言。它非常适合处理关系数据库中的结构化数据，被认为是数据行业的通用语言。
 
 至于非关系数据， [NoSQL](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/nosql-concepts) 数据库，如 [MongoDB](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-using-mongodb-for-data-science-with-python) 和 Cassandra 是业内普遍使用的选项。
 
@@ -174,6 +177,8 @@ Python 和 R 都能够编写数据处理任务的脚本，运行复杂的统计�
 Apache [Spark](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-pyspark) 是一个流行的大规模处理分析引擎，允许用户高效地对大数据集执行转换。它还支持与 Python 等语言的集成。
 
 在处理错综复杂的大数据管道方面， [Airflow](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-airflow-in-python) 是一个开源的工作流管理工具，允许团队调度数据管道，以确保一致可靠的数据工作流。
+
+
 
 ### 机器学习和深度学习框架
 
@@ -189,7 +194,7 @@ Python 的 [scikit-learn](https://web.archive.org/web/20220627024634/https://www
 
 数据科学家使用数据可视化平台，如 [Tableau](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-tableau) 和 [PowerBI](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-power-bi) 来生成高影响力的数据可视化和故事，以推动可扩展的数据驱动型决策。
 
-除了这些商业选项，Python 中的开源包(例如 [matplotlib](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-data-visualization-with-matplotlib) 、 [Dash](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/building-dashboards-with-dash-and-plotly) )和 R(例如 [ggplot2](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-data-visualization-with-ggplot2) 、 [shiny](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/building-dashboards-with-shinydashboard) )是构建引人注目的可视化和仪表盘的强大工具。
+除了这些商业选项，Python 中的开源包（例如 [matplotlib](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-data-visualization-with-matplotlib) 、 [Dash](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/building-dashboards-with-dash-and-plotly) ）和 R（例如 [ggplot2](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/introduction-to-data-visualization-with-ggplot2) 、 [shiny](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/building-dashboards-with-shinydashboard) ）是构建引人注目的可视化和仪表盘的强大工具。
 
 ### 云平台
 
@@ -211,6 +216,6 @@ Python 的 [scikit-learn](https://web.archive.org/web/20220627024634/https://www
 
 一个很好的开始方式是注册 DataCamp 的免费“[人人数据科学](https://web.archive.org/web/20220627024634/https://www.datacamp.com/courses/data-science-for-everyone)”课程。通过动手练习，参与者将了解不同的数据科学家角色、A/B 测试、时间序列分析和机器学习等基础主题，以及数据科学家如何从真实世界的数据中提取见解。
 
-继入门课程之后，DataCamp 为学员提供了全面的课程，让他们继续学习之旅。学生可以在[职业轨迹](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/career)中选择他们喜欢的语言( [Python](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/data-scientist-with-python) 、 [R](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/data-scientist-with-r) 或 [SQL](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/data-analyst-with-sql-server) )，在这里，通过对真实世界数据集的系统化、交互式练习来教授基本的数据技能。
+继入门课程之后，DataCamp 为学员提供了全面的课程，让他们继续学习之旅。学生可以在[职业轨迹](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/career)中选择他们喜欢的语言（ [Python](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/data-scientist-with-python) 、 [R](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/data-scientist-with-r) 或 [SQL](https://web.archive.org/web/20220627024634/https://www.datacamp.com/tracks/data-analyst-with-sql-server) ），在这里，通过对真实世界数据集的系统化、交互式练习来教授基本的数据技能。
 
 一旦完成其中一个职业轨道，学习者可以继续参加数据科学[认证计划](https://web.archive.org/web/20220627024634/https://www.datacamp.com/certification)，让专家验证和认证他们的新技能。

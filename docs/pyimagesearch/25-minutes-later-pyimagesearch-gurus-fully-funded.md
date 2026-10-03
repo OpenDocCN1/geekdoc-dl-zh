@@ -1,4 +1,5 @@
-# 25 分钟后…PyimageSearch Gurus 完全资助！
+
+# 25 分钟后…PyImageSearch Gurus 完全资助！
 
 > 原文：<https://pyimagesearch.com/2015/01/14/25-minutes-later-pyimagesearch-gurus-fully-funded/>
 

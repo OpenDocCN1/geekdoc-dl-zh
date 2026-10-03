@@ -1,3 +1,4 @@
+
 # 87%的机器学习项目失败的 10 大原因？
 
 > 原文：<https://pub.towardsai.net/top-10-reasons-why-87-of-machine-learning-projects-fail-82cb59dba4fa?source=collection_archive---------2----------------------->
@@ -10,7 +11,7 @@
 
 乔纳森[博尔巴](https://unsplash.com/@jonathanborba)在 [Unsplash](https://unsplash.com/photos/xRDuEeG1TVI) 拍摄的照片
 
-我们到处都能看到关于机器学习的新闻。的确，机器学习有很大的潜力。根据 [Gartner 的预测](https://blogs.gartner.com/andrew_white/2019/01/03/our-top-data-and-analytics-predicts-for-2019/),“*到 2020 年，80%的人工智能项目将仍然是炼金术，由天才不会在组织中规模化的巫师运行”*和[VentureBeat 的 Transform 2019](https://venturebeat.com/2019/07/19/why-do-87-of-data-science-projects-never-make-it-into-production/)预测 *87%的人工智能项目将永远无法投入生产*。
+我们到处都能看到关于机器学习的新闻。的确，机器学习有很大的潜力。根据 [Gartner 的预测](https://blogs.gartner.com/andrew_white/2019/01/03/our-top-data-and-analytics-predicts-for-2019/)，"*到 2020 年，80%的人工智能项目将仍然是炼金术，由天才不会在组织中规模化的巫师运行"*和[VentureBeat 的 Transform 2019](https://venturebeat.com/2019/07/19/why-do-87-of-data-science-projects-never-make-it-into-production/) 预测 *87%的人工智能项目将永远无法投入生产*。
 
 为什么会这样？为什么这么多项目失败？
 
@@ -74,7 +75,7 @@
 
 # 技术上不可行的项目
 
-由于机器学习项目的成本往往非常昂贵，大多数企业倾向于瞄准一个雄心勃勃的“登月”项目，该项目将彻底改变公司或产品，并给予超大的回报或投资。
+由于机器学习项目的成本往往非常昂贵，大多数企业倾向于瞄准一个雄心勃勃的"登月"项目，该项目将彻底改变公司或产品，并给予超大的回报或投资。
 
 > 这样的项目将永远无法完成，并将把数据科学团队推向极限。
 
@@ -101,16 +102,20 @@
 作为数据策略的一部分，您需要清楚地了解以下内容，
 
 *   你在公司的全部数据
+
 *   这些数据中有多少是项目真正需要的？
+
 *   所需的个人如何访问这些数据，这些个人访问这些数据的难易程度如何？
+
 *   关于如何将不同来源的数据整合在一起的具体策略
+
 *   如何清理和转换这些数据。
 
 > 大多数公司开始时没有计划，或者没有开始考虑他们没有数据。
 
 # 缺乏领导支持
 
-> 人们很容易认为“你只需要在这个问题上投入一些资金和技术，结果就会自动出现”
+> 人们很容易认为"你只需要在这个问题上投入一些资金和技术，结果就会自动出现"
 
 我们看不到领导层为确保成功所需的条件而给予的正确支持。有时，企业领导对数据科学家开发的模型没有信心。
 

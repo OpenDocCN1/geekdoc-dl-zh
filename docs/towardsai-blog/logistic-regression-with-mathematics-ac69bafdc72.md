@@ -1,3 +1,4 @@
+
 # 数学逻辑回归
 
 > 原文：<https://pub.towardsai.net/logistic-regression-with-mathematics-ac69bafdc72?source=collection_archive---------1----------------------->
@@ -8,7 +9,7 @@
 
 逻辑回归是一种无处不在且广泛使用的分类算法。这是一个分类模型，非常容易使用，其性能是最好的线性可分类。这是基于样本属于一个类别的概率。这里，概率必须是连续的，并且在(0，1)之间。它依赖于被称为 Sigmoid 或逻辑函数的阈值函数来做出决定。
 
-要理解 Logistic 回归的概念，重要的是理解**奇数比(OR)** 、 **Logit 函数**、 **Sigmoid 函数或 Logistic 函数**、**交叉熵**或**对数损失**的概念。
+要理解 Logistic 回归的概念，重要的是理解**奇数比(OR)**、**Logit 函数**、**Sigmoid 函数或 Logistic 函数**、**交叉熵**或**对数损失**的概念。
 
 ![](img/e6e23d7a31a0b8f717abf8579981b4a5.png)
 

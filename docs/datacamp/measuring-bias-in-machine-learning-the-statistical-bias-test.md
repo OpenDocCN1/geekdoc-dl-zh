@@ -1,8 +1,7 @@
-# 测量机器学习中的偏差:统计偏差测试
+
+# 测量机器学习中的偏差：统计偏差测试
 
 > 原文：<https://web.archive.org/web/20230101103301/https://www.datacamp.com/blog/measuring-bias-in-machine-learning-the-statistical-bias-test>
-
-[![](img/8bf5b52bf0807ae1d7ae4e30dc28bd20.png)](https://web.archive.org/web/20220529050733/https://www.datacamp.com/discover/enterprise)
 
 本文由 DataRobot 的数据科学家 Sarah Khatry 和 Haniyeh Mahmoudian 撰写。
 
@@ -18,13 +17,13 @@
 
 ## 生成合成数据
 
-在本教程中，我们将使用 Python 中的 pandas 包，但是这个过程中的每一步也可以在 r。
+在本教程中，我们将使用 Python 中的 pandas 包，但是这个过程中的每一步也可以在 r 中实现。
 
 ```py
 import pandas as pd 
 ```
 
-要生成具有一个受保护属性和模型预测的合成数据，我们首先需要指定一些输入:记录总数、受保护属性本身(这里是两个通用值 A 和 B)以及与有利结果相关联的模型预测，在本例中是值 1。
+要生成具有一个受保护属性和模型预测的合成数据，我们首先需要指定一些输入：记录总数、受保护属性本身（这里是两个通用值 A 和 B）以及与有利结果相关联的模型预测，在本例中是值 1。
 
 ```py
 num_row = 1000 # number of rows in the data
@@ -110,12 +109,10 @@ A  :  0.5259207131128314
 B  :  1.0 
 ```
 
-对于特权组 B 来说，统计奇偶分数是 1，这是应该的。对于另一组 A，他们的得分是 0.526，这表明他们获得有利结果的可能性大约是 b 组的一半。
+对于特权组 B 来说，统计奇偶分数是 1，这是应该的。对于另一组 A，他们的得分是 0.526，这表明他们获得有利结果的可能性大约是 B 组的一半。
 
 统计偏差测试提供了一种简单的评估方法，用于评估数据中特定组的预测结果可能存在的差异。测量偏差的目的有两个。一方面，这个测试产生了一个透明的度量，使得交流更加容易和具体。但是理想情况下，识别偏差是在你的模型中开始减轻偏差的第一步。这是机器学习的一个热门研究领域，许多技术正在开发，以适应不同类型的偏见和建模方法。
 
 有了测试和缓解技术的正确组合，就有可能迭代地改进您的模型，减少偏差，并保持准确性。你可以设计机器学习系统，不仅从历史结果中学习，而且在未来的决策中反映你的价值。
 
 了解如何使用 [DataRobot](https://web.archive.org/web/20220529050733/https://www.datarobot.com/) 构建你可以信任的人工智能。
-
-[![](img/74a8ee96bad9f336f2463d0ec30afaf0.png)](https://web.archive.org/web/20220529050733/https://www.datacamp.com/business/demo)

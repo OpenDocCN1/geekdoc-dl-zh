@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:27
-
--->
 
 # Y 组合子和严格正性：ezyang 的博客
 
@@ -22,7 +16,6 @@ Prelude> let y = \f -> (\x -> f (x x)) (\x -> f (x x))
     In the first argument of `x', namely `x'
     In the first argument of `f', namely `(x x)'
     In the expression: f (x x)
-
 ```
 
 糟糕！类型检查不通过。
@@ -34,7 +27,6 @@ Prelude> newtype Rec a = In { out :: Rec a -> a }
 Prelude> let y = \f -> (\x -> f (out x x)) (In (\x -> f (out x x)))
 Prelude> :t y
 y :: (a -> a) -> a
-
 ```
 
 这里发生了一些非常奇怪的事情，Russell 指出 `Rec` 被称为“非单调”。事实上，任何合理的依赖类型语言都会拒绝这个定义（在 Coq 中是这样的）：
@@ -44,7 +36,6 @@ Inductive Rec (A : Type) :=
   In : (Rec A -> A) -> Rec A.
 
 (* Error: Non strictly positive occurrence of "Rec" in "(Rec A -> A) -> Rec A". *)
-
 ```
 
 “非严格正的出现”是什么？它让人想起 [子类型化中的“协变”和“逆变”](http://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science))，但更严格（毕竟是严格的！）基本上，类型的递归出现（例如 `Rec`）不能出现在构造函数参数的函数箭头的左侧。`newtype Rec a = In (Rec a)` 是可以的，但 `Rec a -> a` 不行（即使 `Rec a` 处于正位置，`Rec a -> a` 也不行）。
@@ -56,7 +47,6 @@ Inductive Rec (A : Type) :=
 ```
 data Term = Lambda (Term -> Term)
           | App Term Term
-
 ```
 
 啊！`Lambda` 中 `Term` 的非正出现问题又来了！（可以感觉到在场受过匹兹堡训练的类型理论家们的紧张。）幸运的是，我们有像参数化高阶抽象语法（PHOAS）这样的东西来拯救情况。但这是另一个帖子的话题了...
@@ -64,3 +54,4 @@ data Term = Lambda (Term -> Term)
 * * *
 
 多亏了亚当·克里帕拉，他在去年秋天的时候首次向我介绍了[他的 Coq 课程](http://adam.chlipala.net/cpdt/html/InductiveTypes.html) 中的正性条件。康纳·麦克布赖德做了一个旁敲侧击的评论，让我真正理解了这里发生的事情，丹·多尔告诉我非严格正的数据类型在集合论模型中没有。
+

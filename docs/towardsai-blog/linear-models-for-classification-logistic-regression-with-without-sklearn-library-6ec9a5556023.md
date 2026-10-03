@@ -1,10 +1,11 @@
+
 # 分类的线性模型，逻辑回归，有和没有 sklearn 库
 
 > 原文：<https://pub.towardsai.net/linear-models-for-classification-logistic-regression-with-without-sklearn-library-6ec9a5556023?source=collection_archive---------1----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
-本文推导性地分解了逻辑回归的主题，逻辑回归是用于分类的线性模型。它解释了逻辑回归算法在数学上是如何工作的，它是如何用 sklearn 库实现的，最后它是如何在 python 中用数学方程而不用 sklearn 库实现的。此外，解释了线性模型的多类分类。
+本文推导性地分解了逻辑回归的主题，逻辑回归是用于分类的线性模型。它解释了逻辑回归算法在数学上是如何工作的，它是如何用 `sklearn` 库实现的，最后它是如何在 `python` 中用数学方程而不用 `sklearn` 库实现的。此外，解释了线性模型的多类分类。
 
 ```
 Table of Contents (TOC)
@@ -26,13 +27,13 @@ Table of Contents (TOC)
 
 图一。作者的逻辑回归图像流程图
 
-1.  在逻辑回归的训练部分，为每个特征分配 1 个权重，并向系统添加 1 个偏差值。
-2.  这些权重和偏差值由用户选择的值初始化。
-3.  每个权重乘以自己的特征值，并通过添加偏差值来相加。
-4.  用户选择的激活功能(图 2)应用于和值。
-5.  当我们假设它是一个 sigmoid 函数时，激活函数(sum)将在 0–1 之间，误差由该值计算。
-6.  根据计算出的误差值，以学习率的速率用梯度下降法(点击[此处](https://medium.com/geekculture/linear-regression-gradient-descent-model-regularization-fba0e2c1e4a7))更新权重和偏差值。
-7.  这个过程重复迭代的次数。现在，让我们用代码在乳腺癌数据集上实现上述过程。
+1. 在逻辑回归的训练部分，为每个特征分配 1 个权重，并向系统添加 1 个偏差值。
+2. 这些权重和偏差值由用户选择的值初始化。
+3. 每个权重乘以自己的特征值，并通过添加偏差值来相加。
+4. 用户选择的激活功能(图 2)应用于和值。
+5. 当我们假设它是一个 `sigmoid` 函数时，激活函数(sum)将在 0–1 之间，误差由该值计算。
+6. 根据计算出的误差值，以学习率的速率用梯度下降法(点击[此处](https://medium.com/geekculture/linear-regression-gradient-descent-model-regularization-fba0e2c1e4a7))更新权重和偏差值。
+7. 这个过程重复迭代的次数。现在，让我们用代码在乳腺癌数据集上实现上述过程。
 
 ![](img/52af0a74cd7085654ce0341b2df4da12.png)
 
@@ -40,7 +41,7 @@ Table of Contents (TOC)
 
 # 无 Sklearn 库的线性分类模型
 
-导入数据集，用 MinMaxScaler 归一化特征值，用 train_test_split 分离数据。
+导入数据集，用 `MinMaxScaler` 归一化特征值，用 `train_test_split` 分离数据。
 
 ```
 IN[1]
@@ -65,7 +66,7 @@ y_train = y_train.T
 y_test = y_test.T
 ```
 
-初始值设定为权重为 0.1，初始偏移为 1。应用 sigmoid 函数的方程。
+初始值设定为权重为 0.1，初始偏移为 1。应用 `sigmoid` 函数的方程。
 
 ```
 IN[3]
@@ -106,7 +107,7 @@ def update_parameters(w, b, x_train, y_train, learning_rate,iterations):
     return parameters, gradients
 ```
 
-该架构的最后一步是预测电流输入，如果 sigmoid 函数(sum)≤0.5，则属于 0 类，如果 sigmoid 函数(sum)>0.5，则属于 1 类。
+该架构的最后一步是预测电流输入，如果 `sigmoid` 函数(sum)≤0.5，则属于 0 类，如果 `sigmoid` 函数(sum)>0.5，则属于 1 类。
 
 ```
 IN[7]
@@ -121,7 +122,7 @@ def predict(w,b,x_test):
     return y_prediction
 ```
 
-现在，让我们将它们结合起来，用 Learning_rate=0.1 和迭代次数=100 进行测试:
+现在，让我们将它们结合起来，用 `Learning_rate=0.1` 和迭代次数=100 进行测试:
 
 ```
 IN[8]
@@ -141,7 +142,7 @@ test accuracy: 91.86046511627907%**
 
 # 使用 Sklearn 库进行分类的线性模型
 
-现在让我们使用 sklearn 库来处理同一个数据集。当我们改变超参数 C 值时，可以看到它对模型精度的影响。
+现在让我们使用 `sklearn` 库来处理同一个数据集。当我们改变超参数 `C` 值时，可以看到它对模型精度的影响。
 
 ```
 IN[9]
@@ -160,11 +161,11 @@ C= 1 test acc:  95.35 %
 C= 10 test acc:  98.84 %**
 ```
 
-如图所示，当控制 C 值增加时，测试精度也增加。Sklearn 中有许多用于逻辑回归的超参数，点击此[链接](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)即可访问所有超参数。
+如图所示，当控制 `C` 值增加时，测试精度也增加。`Sklearn` 中有许多用于逻辑回归的超参数，点击此[链接](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)即可访问所有超参数。
 
 # 多类分类
 
-提到了逻辑回归用于二元分类。那么超过 2 类的话怎么用 logistic 回归呢？在这里，我们遇到了基于一对其余原则的多类分类。对于每个类别，系数和偏差是通过将所有其他类别与它相对比而产生的。在预测阶段，它被放在最合适的类中。有了 Sklearn 库，我们可以很容易地实现它，如下所示。
+提到了逻辑回归用于二元分类。那么超过 2 类的话怎么用 `logistic` 回归呢？在这里，我们遇到了基于一对其余原则的多类分类。对于每个类别，系数和偏差是通过将所有其他类别与它相对比而产生的。在预测阶段，它被放在最合适的类中。有了 `Sklearn` 库，我们可以很容易地实现它，如下所示。
 
 ```
 IN[10]

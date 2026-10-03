@@ -1,3 +1,4 @@
+
 # 如何按时间筛选熊猫数据帧
 
 > 原文：<https://pub.towardsai.net/how-to-filter-pandas-dataframe-by-time-81509d3adee9?source=collection_archive---------0----------------------->
@@ -8,7 +9,7 @@
 
 托马斯·博尔曼斯在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-# 介绍
+## 介绍
 
 带有时间戳的数据集很常见，我们可能需要按时间过滤数据帧。在本文中，我们研究了如何使用 Pandas 版本 1.4.1 中的`.between_time()`、`.at_time()`和`.loc`方法按时间过滤 Pandas 数据帧。
 
@@ -32,20 +33,22 @@ df_col = pd.DataFrame(np.random.randint(0,100,size=(5, 10)), columns = ts)
 
 作者图片
 
-# 在时间之间
+### 在时间之间
 
-`.between_time()`是一个 Pandas DataFrame 方法，用于过滤 Pandas DataFrame 中开始和结束时间之间的行。这些参数是:
+`.between_time()`是一个 Pandas DataFrame 方法，用于过滤 Pandas DataFrame 中开始和结束时间之间的行。这些参数是：
 
-*   `start_time` : datetime.time 或 str
-*   `end_time` : datetime.time 或 str
-*   `inclusive` : { "两者"、"两者都不是"、"左"、"右" }，默认为"两者"。包括边界；将每个绑定设置为封闭还是开放。
-*   `axis` : {0 或'索引'，1 或'列' }，默认为 0
+- `start_time` : datetime.time 或 str
+- `end_time` : datetime.time 或 str
+- `inclusive` : { "两者"、"两者都不是"、"左"、"右" }，默认为"两者"。包括边界；将每个绑定设置为封闭还是开放。
+- `axis` : {0 或'索引'，1 或'列' }，默认为 0
 
 该方法用于过滤`DateTimeIndex`，因此我们必须确保使用`set_index()`方法将`ts`列设置为索引。`start_time`和`end_time`参数排除 24 小时和 12 小时时间格式。注意`.between_time()`仅过滤**时间**而不考虑日期。
 
 ```
 # 24 hour format
-df_row.set_index('ts').between_time('14:20', '16:00').reset_index()# 12 hour format
+df_row.set_index('ts').between_time('14:20', '16:00').reset_index()
+
+# 12 hour format
 df_row.set_index('ts').between_time('2:20PM', '4:00PM').reset_index()
 ```
 
@@ -65,7 +68,7 @@ df_row.set_index('ts').between_time('2:20PM', '4:00PM', inclusive = 'right').res
 
 时间为 14:20:00 的行被删除，因为不包括左边界。
 
-如果我们希望得到不在和`start_time`之间的所有时间**，我们只需将`start_time`设置为晚于`end_time`。**
+如果我们希望得到不在`start_time`和`end_time`之间的所有时间**，我们只需将`start_time`设置为晚于`end_time`。**
 
 ```
 # swap the start_time and end_time
@@ -86,18 +89,20 @@ df_col.between_time('14:20', '16:00', axis = 1)
 
 作者图片
 
-# 有时
+### 有时
 
-`.at_time()`是一个 Pandas DataFrame 方法，它选择具有确切时间而不是时间范围的行。这些参数是:
+`.at_time()`是一个 Pandas DataFrame 方法，它选择具有确切时间而不是时间范围的行。这些参数是：
 
-*   `time` : timedatetime.time 或 str
-*   `axis` : {0 或'索引'，1 或'列' }，默认为 0
+- `time` : timedatetime.time 或 str
+- `axis` : {0 或'索引'，1 或'列' }，默认为 0
 
 该方法用于过滤一个`DateTimeIndex`，因此我们必须确保通过使用`set_index()`方法将`ts`列设置为索引。参数`time`接受 24 小时和 12 小时时间格式。注意`.at_time()`仅过滤**时间**而不考虑日期。
 
 ```
 # 24 hour format
-df_row.set_index('ts').at_time('02:40').reset_index()# 12 hour format
+df_row.set_index('ts').at_time('02:40').reset_index()
+
+# 12 hour format
 df_row.set_index('ts').at_time('2:40 AM').reset_index()
 ```
 
@@ -115,12 +120,14 @@ df_col.at_time('02:40', axis = 1)
 
 作者图片
 
-# 在日期和时间之间筛选
+### 在日期和时间之间筛选
 
 上面的例子演示了如何按时间过滤，而不考虑日期。以下示例显示了如何在两个时间戳之间进行过滤，同时考虑日期和时间，例如在`2022-03-04 12:00`和`2022-03-06 15:00`之间。让我们将开始和结束日期时间定义为`datetime.datetime`类型。
 
 ```
-from datetime import datetimestart_datetime = datetime.strptime('2022-03-04 12:00:00', '%Y-%m-%d %H:%M:%S')
+from datetime import datetime
+
+start_datetime = datetime.strptime('2022-03-04 12:00:00', '%Y-%m-%d %H:%M:%S')
 end_datetime = datetime.strptime('2022-03-06 15:00:00', '%Y-%m-%d %H:%M:%S')
 ```
 
@@ -144,6 +151,6 @@ df_col.loc[:, [i for i in df_col.columns if i >= start_datetime and i <= end_dat
 
 作者图片
 
-# 结论
+## 结论
 
 在这篇文章中，我们研究了 3 种方法来过滤熊猫数据帧的时间和日期和时间的组合。`.between_time()`和`.at_time`是应用在`DateTimeIndex`上的简单优雅的方法，只过滤时间，不过滤日期。要过滤日期和时间组合，我们可以使用`.loc`并将开始和结束范围定义为`datetime.datetime`类型。

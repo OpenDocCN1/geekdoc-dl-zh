@@ -1,8 +1,10 @@
+
+
 # 强化学习的基础
 
 > 原文：<https://pub.towardsai.net/the-fundamentals-of-reinforcement-learning-127ec11b4b2f?source=collection_archive---------1----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 > 操作性条件反射是一种通过对行为的奖励和惩罚而产生的学习方法。通过操作性条件反射，个体在特定行为和结果之间建立了联系(Skinner，1938)。
 
@@ -67,3 +69,4 @@
 如果一个机器人能教自己[如何翻煎饼](https://www.popsci.com/technology/article/2010-07/after-50-attempts-hard-working-flapjack-bot-learns-flip-pancakes-video)，我完全同意。
 
 机器学习是数据科学和机器人技术的交汇点，它们都有共生关系。教计算机如何像我们一样学习是下一个需要跨越的大障碍。
+

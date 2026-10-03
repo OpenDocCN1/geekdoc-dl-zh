@@ -1,8 +1,10 @@
+
+
 # NLP 项目的 MLOps 工具
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/mlops-tools-for-nlp-projects>
 
-聊天机器人、总结应用、Siri、Alexa——这些只是一些已经被大规模采用的很酷的自然语言处理(T2)项目。你有没有想过它们是如何管理、持续改进和维护的？这正是我们在本文中要回答的问题。
+聊天机器人、总结应用、Siri、Alexa——这些只是一些已经被大规模采用的很酷的自然语言处理(NLP)项目。你有没有想过它们是如何管理、持续改进和维护的？这正是我们在本文中要回答的问题。
 
 例如，[谷歌的自动更正](https://web.archive.org/web/20221206052610/https://cloud.google.com/blog/products/g-suite/everyday-ai-beyond-spell-check-how-google-docs-is-smart-enough-to-correct-grammar)每次都变得更好，但不是因为他们想出了一个不需要任何维护的超级好的模型。每次都变得更好，因为有一个管道，在早期通过在获得新数据时反复执行所有 ML 任务来自动化和改进模型。这是 MLOps 最好的例子。
 
@@ -30,7 +32,7 @@ MLOps 是数据科学家和运营专业人员之间进行协作和沟通的一�
 
 ### MLOps 是如何工作的？
 
-**MLOps，**即机器学习运算，与 DevOps 不同。
+**MLOps**，即机器学习运算，与 DevOps 不同。
 
 DevOps 是开发和操作大型软件系统的一种流行实践。它在软件系统开发中有两个概念:
 
@@ -102,13 +104,13 @@ AdaptNLP 为机器学习研究人员和科学家提供了一种模块化和**自
 
 **Linux/Mac 的安装要求:**
 
-我建议您将它安装在新的虚拟环境中，以防止依赖性集群问题。如果您安装了 Python 3.7 版，您需要安装 Pytorch 的最新稳定版本(1.7 版)，如果您安装了 Python 3.6 版，您需要将 Pytorch 降级到< =1.6 版。
+我建议您将它安装在新的虚拟环境中，以防止依赖性集群问题。如果您安装了 Python 3.7 版，您需要安装 Pytorch 的最新稳定版本(1.7 版)，如果您安装了 Python 3.6 版，您需要将 Pytorch 降级到 <=1.6 版。
 
-【Windows 的安装要求:
+**Windows 的安装要求:**
 
 如果你还没有安装 Pytorch，你必须从 Pytorch 手动安装。
 
-**使用画中画**，
+**使用 pip**，
 
 ```py
 pip install adaptnlp
@@ -139,7 +141,7 @@ pip install adaptnlp[dev]
 
 它要求您拥有 Python 3.6、3.7 或 3.8。目前只支持 Linux 和 MacOS。根据您的系统，您可以下载 CPU 版本或 GPU 版本。
 
-**使用画中画**:
+**使用 pip**:
 
 **对于 MacOS** :
 
@@ -148,7 +150,6 @@ python3 -m pip install -U pip
 python3 -m pip install -U setuptools wheel
 python3 -m pip install -U "mxnet<2.0.0"
 python3 -m pip install autogluon
-
 ```
 
 目前不可用
@@ -160,16 +161,13 @@ python3 -m pip install -U pip
 python3 -m pip install -U setuptools wheel
 python3 -m pip install -U "mxnet<2.0.0"
 python3 -m pip install autogluon
-
 ```
 
 ```py
 python3 -m pip install -U pip
 python3 -m pip install -U setuptools wheel
-
 python3 -m pip install -U "mxnet_cu101<2.0.0"
 python3 -m pip install autogluon
-
 ```
 
 教程:
@@ -192,11 +190,8 @@ python3 -m pip install autogluon
 
 ```py
 python3 -m pip install -U --pre "mxnet-cu102>=2.0.0a"
-
 python3 -m pip install -U --pre "mxnet-cu110>=2.0.0a"
-
 python3 -m pip install -U --pre "mxnet>=2.0.0a"
-
 ```
 
 现在，您可以继续安装 GulonNLP 了。打开您的终端并键入:
@@ -233,7 +228,7 @@ python3 -m pip install -U -e ."[extras]"
 
 Kashgari 要求您在系统上安装 Python 3.6+版本。
 
-**使用画中画**
+**使用 pip**
 
 ```py
 pip install 'kashgari>=2.0.0
@@ -265,7 +260,6 @@ pip install 'kashgari<1.0.0
 
 ```py
 pip install lexnlp
-
 ```
 
 **教程:**
@@ -282,166 +276,160 @@ TensorFlow Text 提供了一组与文本相关的类和操作，可用于 Tensor
 
 **安装:**
 
-**使用画中画**
+**使用 pip**
 
 请注意:*使用 pip install 安装 TF Text 时，请注意您正在运行的 TensorFlow 的版本，因为您应该指定 TF Text 的相应次要版本(例如，对于 tensorflow==2.3.x，请使用 tensorflow_text==2.3.x)* 。
 
 ```py
 pip install -U tensorflow-text==<version>
-
 ```
 
 **从源安装**
 
-请注意 *TF Text 需要在与 TensorFlow 相同的环境下构建。因此，如果您手工构建 TF 文本，强烈建议您也构建 TensorFlow* 。
 
-如果在 MacOS 上构建，*您必须安装 coreutils* 。自制可能是最容易做到的。
 
-构建并安装 TensorFlow。
 
-*   克隆 TF 文本 repo: git 克隆[https://github.com/tensorflow/text.git](https://web.archive.org/web/20221206052610/https://github.com/tensorflow/text.git)
-*   运行构建脚本来创建 pip 包:。/oss_scripts/run_build.sh 这一步之后，应该会有一个*。当前目录中的 whl 文件。文件名类似 tensor flow _ text-2 . 5 . 0 rc0-cp38-cp38-Linux _ x86 _ 64 . whl。
-*   将软件包安装到环境:pip install。/tensor flow _ text-*-*-*-OS _ platform . whl
+请注意，`TF Text`需要在与`TensorFlow`相同的环境下构建。因此，如果您手工构建`TF Text`，强烈建议您也构建`TensorFlow`。
 
-**教程:**
+如果在`MacOS`上构建，您必须安装`coreutils`。自制可能是最容易做到的。
 
-文本预处理
+构建并安装`TensorFlow`：
 
-文本分类
+- 克隆`TF Text`仓库：`git clone https://github.com/tensorflow/text.git`
+- 运行构建脚本来创建`pip`包：`./oss_scripts/run_build.sh`。这一步之后，应该会有一个`.whl`文件出现在当前目录中。文件名类似`tensorflow_text-2.5.0rc0-cp38-cp38-linux_x86_64.whl`。
+- 将软件包安装到环境：`pip install ./tensorflow_text-*-*-*-os_platform.whl`
 
-文本生成
+**教程：**
 
-### [通气管](https://web.archive.org/web/20221206052610/https://snorkel.readthedocs.io/en/v0.9.7/) (4.7k GitHub stars)
+- 文本预处理
+- 文本分类
+- 文本生成
+
+### [通气管](https://web.archive.org/web/20221206052610/https://snorkel.readthedocs.io/en/v0.9.7/)（4.7k GitHub stars）
 
 数据标记工具，您可以以编程方式标记、构建和管理培训数据。通气管管道的第一组件包括标记函数，其被设计为弱启发式函数，在给定未标记数据的情况下预测标记。
 
-特点:
+**特点：**
 
-*   它支持 Tensorflow/Keras、Pytorch、Spark、Dask 和 Scikit-Learn。
-*   它提供了用于标记、分析、预处理、切片、映射、实用程序和分类的 API。
+- 它支持`Tensorflow/Keras`、`Pytorch`、`Spark`、`Dask`和`Scikit-Learn`。
+- 它提供了用于标记、分析、预处理、切片、映射、实用程序和分类的`API`。
 
-**安装:**
+**安装：**
 
-通气管需要 Python 3.6 或更高版本。
+通气管需要`Python 3.6`或更高版本。
 
-**使用画中画(推荐)**
+**使用`pip`（推荐）**
 
 ```py
 pip install snorkel
-
 ```
 
-**使用康达**
+**使用`conda`**
 
 ```py
 conda install snorkel -c conda-forge
-
 ```
 
-请注意:如果你使用的是 Windows，强烈推荐使用 Docker ( [教程示例](https://web.archive.org/web/20221206052610/https://github.com/snorkel-team/snorkel-tutorials/blob/master/Dockerfile))或 [Linux 子系统](https://web.archive.org/web/20221206052610/https://docs.microsoft.com/en-us/windows/wsl/faq)。
+请注意：如果你使用的是`Windows`，强烈推荐使用`Docker`（[教程示例](https://web.archive.org/web/20221206052610/https://github.com/snorkel-team/snorkel-tutorials/blob/master/Dockerfile)）或[Linux 子系统](https://web.archive.org/web/20221206052610/https://docs.microsoft.com/en-us/windows/wsl/faq)。
 
-**教程:**
+**教程：**
 
-Lingvo 是一个在 Tensorflow 中构建神经网络的框架，尤其是序列模型。
+`Lingvo`是一个在`Tensorflow`中构建神经网络的框架，尤其是序列模型。
 
-**tensorlow lingvo 特征:**
+**`TensorFlow Lingvo`特征：**
 
-*   Lingvo 支持自然语言处理(NLP)任务，但它也适用于用于图像分割和点云分类等任务的模型。
-*   Lingvo 可用于训练“生产规模”数据集。
-*   Lingvo 为同步和异步分布式训练提供了额外的支持。
-*   量化支持已经直接内置到 Lingvo 框架中。
+- `Lingvo`支持自然语言处理（`NLP`）任务，但它也适用于用于图像分割和点云分类等任务的模型。
+- `Lingvo`可用于训练“生产规模”数据集。
+- `Lingvo`为同步和异步分布式训练提供了额外的支持。
+- 量化支持已经直接内置到`Lingvo`框架中。
 
-**安装:**
+**安装：**
 
-**使用画中画**:
+**使用`pip`：**
 
 ```py
 pip3 install lingvo
-
 ```
 
-**从源安装**:
+**从源安装：**
 
-检查您是否满足以下先决条件
+检查您是否满足以下先决条件：
 
-*   系统上安装的 TensorFlow 2.5
-*   C++编译器(官方仅支持 g++ 7.3)
-*   巴泽尔建筑系统。
+- 系统上安装的`TensorFlow 2.5`
+- `C++`编译器（官方仅支持`g++ 7.3`）
+- `Bazel`构建系统。
 
-参考 [docker/dev.dockerfile](https://web.archive.org/web/20221206052610/https://github.com/tensorflow/lingvo/blob/master/docker/dev.dockerfile) 了解一组工作要求。
+参考[docker/dev.dockerfile](https://web.archive.org/web/20221206052610/https://github.com/tensorflow/lingvo/blob/master/docker/dev.dockerfile)了解一组工作要求。
 
-现在，git 克隆存储库，然后使用 bazel 直接构建和运行目标。codelab 中的 python -m 模块命令需要映射到 bazel run 命令上。
+现在，`git clone`存储库，然后使用`bazel`直接构建和运行目标。`codelab`中的`python -m`模块命令需要映射到`bazel run`命令上。
 
-**使用 docker** :
+**使用`Docker`：**
 
-Docker 配置可用于这两种情况。可以在每个文件顶部的注释中找到说明。
+`Docker`配置可用于这两种情况。可以在每个文件顶部的注释中找到说明。
 
-[lib.dockerfile](https://web.archive.org/web/20221206052610/https://github.com/tensorflow/lingvo/blob/master/docker/lib.dockerfile) 预装了 Lingvo pip 包。
+- [lib.dockerfile](https://web.archive.org/web/20221206052610/https://github.com/tensorflow/lingvo/blob/master/docker/lib.dockerfile)预装了`Lingvo pip`包。
+- [dev.dockerfile](https://web.archive.org/web/20221206052610/https://github.com/tensorflow/lingvo/blob/master/docker/dev.dockerfile)可用于从源代码构建`Lingvo`。
 
-[dev.dockerfile](https://web.archive.org/web/20221206052610/https://github.com/tensorflow/lingvo/blob/master/docker/dev.dockerfile) 可用于从源代码构建 Lingvo。
+**教程：**
 
-**教程:**
+### [spaCy](https://web.archive.org/web/20221206052610/https://github.com/explosion/spaCy)（21k Github stars）
 
-### [空间](https://web.archive.org/web/20221206052610/https://github.com/explosion/spaCy) (21k Github stars)
+`spaCy`是`Python`和`Cython`中的高级自然语言处理库。它建立在最新的研究基础上，从第一天起就被设计用于真实的产品。
 
-spaCy 是 Python 和 Cython 中的高级自然语言处理库。它建立在最新的研究基础上，从第一天起就被设计用于真实的产品。
+`spaCy`带有预训练的管道，目前支持 60 多种语言的标记化和训练。它具有最先进的速度和神经网络模型，用于标记、解析、命名实体识别、文本分类等，多任务学习，具有像[BERT](https://web.archive.org/web/20221206052610/https://neptune.ai/blog/bert-and-the-transformer-architecture-reshaping-the-ai-landscape)这样预先训练的转换器，以及生产就绪的培训系统和简单的模型打包、部署和工作流管理。
 
-spaCy 带有预训练的管道，目前支持 60 多种语言的标记化和训练。它具有最先进的速度和神经网络模型，用于标记、解析、命名实体识别、文本分类等，多任务学习，具有像 [BERT](/web/20221206052610/https://neptune.ai/blog/bert-and-the-transformer-architecture-reshaping-the-ai-landscape) 这样预先训练的转换器，以及生产就绪的培训系统和简单的模型打包、部署和工作流管理。
+**特性：**
 
-**特性:**
+- 支持`PyTorch`、`TensorFlow`和其他框架中的定制模型。
+- 支持 60 多种语言。
+- 支持预先训练的单词向量和嵌入。
+- 简单的模型打包、部署和工作流管理。
+- 语言驱动的标记化。
 
-*   支持 PyTorch、TensorFlow 和其他框架中的定制模型。
-*   支持 60 多种语言。
-*   支持预先训练的单词向量和嵌入。
-*   简单的模型打包、部署和工作流管理。
-*   语言驱动的标记化。
+**安装：**
 
-**安装:**
+它支持`macOS / OS X`、`Linux`和`Windows`（`Cygwin`、`MinGW`、`Visual Studio`）。您还需要在系统上安装`Python 3.6+`版本（仅 64 位）。
 
-它支持 macOS / OS X、Linux 和 Windows (Cygwin、MinGW、Visual Studio)。您还需要在系统上安装 Python 3.6+版本(仅 64 位)。
+**使用`pip`**
 
-**使用画中画**
-
-在继续安装之前，请确保您的 pip、setuptools 和 wheel 是最新的。
+在继续安装之前，请确保您的`pip`、`setuptools`和`wheel`是最新的。
 
 ```py
 pip install -U pip setuptools wheel
 pip install spacy
-
 ```
 
-**使用康达**
+**使用`conda`**
 
 ```py
 conda install -c conda-forge spacy
 ```
 
-**教程:**
+**教程：**
 
-## [天赋](https://web.archive.org/web/20221206052610/https://github.com/flairNLP/flair) (11k GitHub 明星)
+## [Flair](https://web.archive.org/web/20221206052610/https://github.com/flairNLP/flair)（11k GitHub 明星）
 
-Flair 是最先进的 NLP 的简单框架。它允许您使用最先进的模型来完成 NLP 任务，如命名实体识别(NER)、词性标注(POS)、词义消歧和分类。它为[生物医学数据](https://web.archive.org/web/20221206052610/https://github.com/flairNLP/flair/blob/master/resources/docs/HUNFLAIR.md)提供了特殊的支持，也支持数量迅速增长的语言。
+`Flair`是最先进的`NLP`的简单框架。它允许您使用最先进的模型来完成`NLP`任务，如命名实体识别（`NER`）、词性标注（`POS`）、词义消歧和分类。它为[生物医学数据](https://web.archive.org/web/20221206052610/https://github.com/flairNLP/flair/blob/master/resources/docs/HUNFLAIR.md)提供了特殊的支持，也支持数量迅速增长的语言。
 
-**天赋特性:**
+**Flair 特性：**
 
-*   它完全建立在 Pytorch 上，因此您可以轻松地构建和训练您的天赋模型。
-*   最先进的自然语言处理模型，可以用于你的文本。
-*   允许你用简单的接口组合不同的单词和文档嵌入。
+- 它完全建立在`Pytorch`上，因此您可以轻松地构建和训练您的`Flair`模型。
+- 最先进的自然语言处理模型，可以用于您的文本。
+- 允许你用简单的接口组合不同的单词和文档嵌入。
 
-**安装:**
+**安装：**
 
-它要求你有 Pytorch 1.5+，目前支持 Python 3.6。[下面是如何为 Ubuntu 16.04](https://web.archive.org/web/20221206052610/https://vsupalov.com/developing-with-python3-6-on-ubuntu-16-04/) 。
+它要求你有`Pytorch 1.5+`，目前支持`Python 3.6`。[下面是如何为 Ubuntu 16.04 安装](https://web.archive.org/web/20221206052610/https://vsupalov.com/developing-with-python3-6-on-ubuntu-16-04/)。
 
 ```py
 pip install flair
-
 ```
 
-**教程:**
+**教程：**
 
 ### 适用于您的 NLP 项目的开源 MLOps 工具–比较
 
-|  | Github stars | Windows 操作系统 | Linux 操作系统 | 马科斯 | Tensorflow | Pytorcht | 其他框架 | 数据标记 | 数据预处理 | 模型开发 | 模型部署 |
+|  | Github stars | Windows 操作系统 | Linux 操作系统 | macOS | TensorFlow | PyTorch | 其他框架 | 数据标记 | 数据预处理 | 模型开发 | 模型部署 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  | **329** |  |  |  |  |  |  |  |  |  |  |
 |  | **11k** |  |  |  |  |  |  |  |  |  |  |
@@ -449,175 +437,172 @@ pip install flair
 |  | **2.3k** |  |  |  |  |  |  |  |  |  |  |
 |  | **4.7k** |  |  |  |  |  |  |  |  |  |  |
 |  | **770** |  |  |  |  |  |  |  |  |  |  |
-|  | **第 460 章** |  |  |  |  |  |  |  |  |  |  |
+|  | **460** |  |  |  |  |  |  |  |  |  |  |
 |  | **2.1k** |  |  |  |  |  |  |  |  |  |  |
 |  | **2.3k** |  |  |  |  |  |  |  |  |  |  |
 |  | **3.5k** |  |  |  |  |  |  |  |  |  |  |
 
 ## NLP 项目的最佳 MLOps 即服务工具
 
-Neuro MLOps platform 为您提供成功的大规模 ML 开发所需的基础设施和流程的完整解决方案和管理。它提供完整的 MLOps 生命周期，包括数据收集、模型开发、模型培训、[实验跟踪](/web/20221206052610/https://neptune.ai/experiment-tracking)、部署和监控。Neu.ro 为成功的大规模 ML 开发提供基础设施和流程的管理。
+`Neuro MLOps platform`为您提供成功的大规模 ML 开发所需的基础设施和流程的完整解决方案和管理。它提供完整的 MLOps 生命周期，包括数据收集、模型开发、模型培训、[实验跟踪](https://web.archive.org/web/20221206052610/https://neptune.ai/experiment-tracking)、部署和监控。`Neu.ro`为成功的大规模 ML 开发提供基础设施和流程的管理。
 
 **设置**
 
-装置
+**安装**
 
-建议首先创建一个新的虚拟环境。它要求您安装 Python 3.7。
+建议首先创建一个新的虚拟环境。它要求您安装`Python 3.7`。
 
 ```py
 pip install -U neuromation
-
 ```
 
 或者
 
 ```py
-<pre class="hljs" style="display: block; overflow-x: auto; padding: 0.5em; color: rgb(51, 51, 51); background: rgb(248, 248, 248);">pip install -U neuromation
-</pre>
+pip install -U neuromation
 ```
 
-**如何:**
+**如何：**
 
-*   在 neu.ro 注册
-*   使用 webUI 或 CLI 上传数据
-*   设置开发环境(允许您使用 GPU)
-*   训练模型或下载预训练模型
-*   运行笔记本(Jupyter)
+- 在`neu.ro`注册
+- 使用`webUI`或`CLI`上传数据
+- 设置开发环境（允许您使用`GPU`）
+- 训练模型或下载预训练模型
+- 运行笔记本（`Jupyter`）
 
-看看这本 [ML 食谱](https://web.archive.org/web/20221206052610/https://github.com/neuro-inc/cookbook)来帮助你开始一个 NLP 项目。
+看看这本[ML 食谱](https://web.archive.org/web/20221206052610/https://github.com/neuro-inc/cookbook)来帮助你开始一个 NLP 项目。
 
-AutoNLP 提供了一种自动训练最先进的 NLP 模型的方法，与拥抱脸生态系统无缝集成，并自动将其部署在可扩展的环境中。这是一种为不同任务训练、评估和部署最先进的 NLP 模型的自动化方式。它会根据您提供的数据集自动调整部署的工作模型。
+`AutoNLP`提供了一种自动训练最先进的 NLP 模型的方法，与拥抱脸生态系统无缝集成，并自动将其部署在可扩展的环境中。这是一种为不同任务训练、评估和部署最先进的 NLP 模型的自动化方式。它会根据您提供的数据集自动调整部署的工作模型。
 
 **设置**
 
-安装:
+**安装：**
 
-要使用画中画:
+要使用`pip`：
 
 ```py
 pip install -U autonlp
-
 ```
 
-请注意:您需要安装 git lfs 来使用 cli
+请注意：您需要安装`git lfs`来使用`CLI`。
 
-**如何:**
+**如何：**
 
-*   登录您的帐户
-*   创建新模型
-*   上传数据集
-*   训练你的自动模型
-*   跟踪模型进度
-*   做预测
-*   部署您的模型
+- 登录您的帐户
+- 创建新模型
+- 上传数据集
+- 训练您的自动模型
+- 跟踪模型进度
+- 做预测
+- 部署您的模型
 
-查看 [AutoNLP 文档](https://web.archive.org/web/20221206052610/https://huggingface.co/docs/autonlp/)了解您的具体使用案例。
+查看[AutoNLP 文档](https://web.archive.org/web/20221206052610/https://huggingface.co/docs/autonlp/)了解您的具体使用案例。
 
-Neptune 跟踪机器学习实验，存储您的模型的元数据(日志度量、性能图表、视频、音频、文本、记录数据探索)，提供一个模型注册表，您可以在其中版本化、存储并让您随时查询您的模型，并为您的团队提供一种有效的协作方式。Neptune 允许您定制 UI 并管理本地环境或云环境中的用户。
+`Neptune`跟踪机器学习实验，存储您的模型的元数据（日志度量、性能图表、视频、音频、文本、记录数据探索），提供一个模型注册表，您可以在其中版本化、存储并让您随时查询您的模型，并为您的团队提供一种有效的协作方式。`Neptune`允许您定制 UI 并管理本地环境或云环境中的用户。
 
 **设置**
 
-装置
+**安装**
 
 ```py
 pip install neptune-client
 ```
 
-如何记录您的项目元数据，
+**如何记录您的项目元数据：**
 
-*   创建一个海王星账户
-*   在海王星上创建一个新项目
+- 创建一个`Neptune`账户
+- 在`Neptune`上创建一个新项目
 
-在代码编辑器中，
+在代码编辑器中：
 
-*   用您的 api 令牌初始化一次运行，并记录您想要的模型元数据。
-*   运行您的代码，您在 Neptune 上的项目将自动更新！
+- 用您的`API`令牌初始化一次运行，并记录您想要的模型元数据。
+- 运行您的代码，您在`Neptune`上的项目将自动更新！
 
-查看 Neptune [文档](https://web.archive.org/web/20221206052610/https://docs.neptune.ai/),探索更多内容，无风险运行您的实验！
+查看`Neptune`[文档](https://web.archive.org/web/20221206052610/https://docs.neptune.ai/)，探索更多内容，无风险运行您的实验！
 
-DataRobot 现在已经收购了 Algorithmia，它是一个平台，可以大规模地自动化构建、部署和维护机器学习(ML)和人工智能(AI)的端到端流程。它是一个无代码的应用构建器，是一个您可以在生产中部署、监控、管理和治理所有模型的平台，无论它们是如何创建的，何时何地部署的。
+`DataRobot`现在已经收购了`Algorithmia`，它是一个平台，可以大规模地自动化构建、部署和维护机器学习（`ML`）和人工智能（`AI`）的端到端流程。它是一个无代码的应用构建器，是一个您可以在生产中部署、监控、管理和治理所有模型的平台，无论它们是如何创建的，何时何地部署的。
 
 **设置**
 
 [安装](https://web.archive.org/web/20221206052610/https://github.com/datarobot-community/quickstart-guide)
 
-*   它目前支持 python 2.7 和> =3.4
+- 它目前支持`Python 2.7`和`>=3.4`
 
 ```py
 pip3 install datarobot
-
 ```
 
 ```py
 pip3 install requests requests-toolbelt
-
 ```
 
-**如何创建新项目:**
+**如何创建新项目：**
 
-*   登录您的帐户
-*   安装依赖项
-*   加载并分析您的数据
-*   开始建模
-*   审查和解释模型
-*   部署模型
-*   选择应用程序
+- 登录您的帐户
+- 安装依赖项
+- 加载并分析您的数据
+- 开始建模
+- 审查和解释模型
+- 部署模型
+- 选择应用程序
 
 查看此[文档](https://web.archive.org/web/20221206052610/https://community.datarobot.com/t5/knowledge-base/automated-machine-learning-automl-walkthrough/ta-p/4825)了解如何使用这些步骤的正确演练。
 
 它有助于您简化和实施生产机器学习模型的工具最佳实践。它是一个可扩展的框架，为 AWS ML 服务和第三方服务提供管理 ML 管道的标准接口。解决方案模板允许您上传训练好的模型，配置管道的编排，并监控管道操作。它允许您利用预先配置的 ML 管道，还可以自动部署带有推理端点的训练模型。
 
-**如何设置新项目:**
+**如何设置新项目：**
 
-*   登录您的 AWS 帐户
-*   创建新的 pagemaker 工作室
-*   创建新项目
-*   选择所需的 MLOps 架构(开发、评估或部署)。
-*   将数据添加到 AWS S3 时段
-*   创建管道和培训文件。
+- 登录您的 AWS 帐户
+- 创建新的`SageMaker Studio`
+- 创建新项目
+- 选择所需的 MLOps 架构（开发、评估或部署）
+- 将数据添加到 AWS S3 时段
+- 创建管道和培训文件
 
 查看此[文档](https://web.archive.org/web/20221206052610/https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-projects-walkthrough.html)了解如何建立一个新项目。你也可以看看这篇关于如何创建一个简单项目的[教程](https://web.archive.org/web/20221206052610/https://towardsdatascience.com/a-practical-guide-to-mlops-in-aws-sagemaker-part-i-1d28003f565)。
 
-Azure MLOps 允许您通过端到端的沿袭跟踪来试验、开发和将模型部署到生产中。它允许您创建可复制的 ML 管道，可重用的软件环境，从任何地方部署模型，管理 ML 生命周期，并密切监视生产中的模型的任何问题。它允许您使用管道自动化端到端的 ML 生命周期，这允许您更新模型、测试新模型，并持续部署新的 ML 模型。
+`Azure MLOps`允许您通过端到端的沿袭跟踪来试验、开发和将模型部署到生产中。它允许您创建可复制的 ML 管道，可重用的软件环境，从任何地方部署模型，管理 ML 生命周期，并密切监视生产中的模型的任何问题。它允许您使用管道自动化端到端的 ML 生命周期，这允许您更新模型、测试新模型，并持续部署新的 ML 模型。
 
 **设置**
 
-装置
+**安装**
 
-你需要安装 [Azure CLI](https://web.archive.org/web/20221206052610/https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
+你需要安装[Azure CLI](https://web.archive.org/web/20221206052610/https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
 
-**如何:**
+**如何：**
 
-*   登录到 [Azure devops](https://web.archive.org/web/20221206052610/http://dev.azure.com/)
-*   创建新项目
-*   导入项目存储库
-*   设置项目环境
-*   创建管道
-*   培训和部署模型
-*   设置持续集成管道
+- 登录到[Azure DevOps](https://web.archive.org/web/20221206052610/http://dev.azure.com/)
+- 创建新项目
+- 导入项目存储库
+- 设置项目环境
+- 创建管道
+- 培训和部署模型
+- 设置持续集成管道
 
 查看此[文档](https://web.archive.org/web/20221206052610/https://benalexkeen.com/creating-end-to-end-mlops-pipelines-using-azure-ml-and-azure-pipelines-part-7/)了解如何进行这些流程
 
-Vertex AI 是一个机器学习平台，你可以在一个地方访问所有的谷歌云服务，以部署和维护 AI 模型。它将构建 ML 的 Google 云服务整合在一个统一的 UI 和 API 下。您可以使用 Vertex AI 通过 AutoML 或您的自定义代码轻松训练和比较模型，并将所有模型存储在一个中央模型库中。
+`Vertex AI`是一个机器学习平台，你可以在一个地方访问所有的谷歌云服务，以部署和维护 AI 模型。它将构建 ML 的谷歌云服务整合在一个统一的 UI 和 API 下。您可以使用`Vertex AI`通过`AutoML`或您的自定义代码轻松训练和比较模型，并将所有模型存储在一个中央模型库中。
 
 **设置**
 
-装置
+**安装**
+
+
 
 你可以使用谷歌云控制台和云外壳，或者在你的系统中安装 T2 云软件开发工具包。
 
-**如何创建新项目(使用云壳):**
+## 如何创建新项目（使用云壳）
 
-*   登录您的[账户](https://web.archive.org/web/20221206052610/https://console.cloud.google.com/freetrial)
-*   创建新项目(确保为您的帐户启用了计费)
-*   激活云壳
-*   创建一个存储桶
-*   训练你的模型
-*   部署到谷歌云
+1. 登录您的[账户](https://web.archive.org/web/20221206052610/https://console.cloud.google.com/freetrial)
+2. 创建新项目（确保为您的帐户启用了计费）
+3. 激活云壳
+4. 创建一个存储桶
+5. 训练你的模型
+6. 部署到谷歌云
 
 查看此[文档](https://web.archive.org/web/20221206052610/https://cloud.google.com/vertex-ai/docs/tutorials)以获得如何遵循这些步骤的演练。
 
-### NLP 项目的 MLOps 即服务工具—比较
+## NLP 项目的 MLOps 即服务工具—比较
 
 |  | 数据收集和管理 | 数据准备和特征工程 | 模型培训和部署 | 模型监控和实验跟踪 | ML 元数据存储 | 模型注册和管理 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -629,10 +614,10 @@ Vertex AI 是一个机器学习平台，你可以在一个地方访问所有的�
 |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |
 
-结论
+## 结论
 
-## 我已经谈到了为什么您需要 MLOps，以及如何为您的项目选择一个好的工具。我还列出了一些 NLP MLOps 工具，并强调了一些很酷的特性。不确定要试用哪种工具？查看我做的对照表，看看哪个最适合你的项目。我希望你尝试一些列出的工具，并让我知道你的想法。感谢阅读！
+我已经谈到了为什么您需要 MLOps，以及如何为您的项目选择一个好的工具。我还列出了一些 NLP MLOps 工具，并强调了一些很酷的特性。不确定要试用哪种工具？查看我做的对照表，看看哪个最适合你的项目。我希望你尝试一些列出的工具，并让我知道你的想法。感谢阅读！
 
-附加参考
+## 附加参考
 
 ## Additional references

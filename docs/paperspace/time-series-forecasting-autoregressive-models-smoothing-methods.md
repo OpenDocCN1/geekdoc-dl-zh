@@ -1,4 +1,6 @@
-# 时间序列预测导论:自回归模型和平滑方法
+
+
+# 时间序列预测导论：自回归模型和平滑方法
 
 > 原文：<https://blog.paperspace.com/time-series-forecasting-autoregressive-models-smoothing-methods/>
 
@@ -6,9 +8,9 @@
 
 在本系列的这一部分中，我们将看到如何制作时间序列模型，并预测该序列在未来的变化。具体来说，在本教程中，我们将看看自回归模型和指数平滑方法。在系列的最后一部分，我们将看看机器学习和深度学习算法，如线性回归和 LSTMs。
 
-你也可以从 [ML Showcase](https://ml-showcase.paperspace.com/) 上的[渐变社区笔记本](https://ml-showcase.paperspace.com/projects/time-series-analysis-and-forecasting)中跟随本文中的代码(并免费运行)。
+你也可以从 [ML Showcase](https://ml-showcase.paperspace.com/) 上的[渐变社区笔记本](https://ml-showcase.paperspace.com/projects/time-series-analysis-and-forecasting)中跟随本文中的代码（并免费运行）。
 
-我们将使用在上一篇文章中使用的相同数据(即德国耶拿的天气数据)进行实验。您可以使用以下命令下载它。
+我们将使用在上一篇文章中使用的相同数据（即德国耶拿的天气数据）进行实验。您可以使用以下命令下载它。
 
 ```py
 wget https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip
@@ -26,7 +28,7 @@ series = df['T (degC)'][5::6]
 series.index = time[5::6]
 ```
 
-时间序列预测有不同的方法，这取决于我们在[上一篇文章](https://blog.paperspace.com/introduction-time-series-analysis/)中讨论的趋势。如果时间序列是平稳的，自回归模型可以派上用场。如果一个序列不是稳定的，平滑方法可能会很有效。季节性可以用自回归模型和平滑方法来处理。我们还可以使用经典的机器学习算法，如线性回归、随机森林回归等。，以及基于 LSTMs 的深度学习架构。
+时间序列预测有不同的方法，这取决于我们在[上一篇文章](https://blog.paperspace.com/introduction-time-series-analysis/)中讨论的趋势。如果时间序列是平稳的，自回归模型可以派上用场。如果一个序列不是稳定的，平滑方法可能会很有效。季节性可以用自回归模型和平滑方法来处理。我们还可以使用经典的机器学习算法，如线性回归、随机森林回归等，以及基于 LSTMs 的深度学习架构。
 
 如果你没有读过本系列的第一篇文章，我建议你在开始阅读这篇文章之前通读一遍。
 
@@ -34,31 +36,37 @@ series.index = time[5::6]
 
 在多元线性回归中，我们根据其他变量的值来预测一个值。模型的表达式假设输出变量和预测变量之间存在线性关系。
 
-在自回归模型中，我们假设一个变量在时间$t$的值与同一个变量在过去，即时间$t-1，t-2，...，t-p，..., 2, 1, 0$.
+在自回归模型中，我们假设一个变量在时间`t`的值与同一个变量在过去，即时间`t-1，t-2，...，t-p，..., 2, 1, 0`。
 
-$ $ y _ { t } = c+\ beta _ { 1 } y _ { t-1 }+\ beta _ { 2 } y _ { t-2 }+...+\ beta _ { p } y _ { t-p }+\ epsilon _ { t } $ $
+```
+y_t = c + β_1 * y_(t-1) + β_2 * y_(t-2) + ... + β_p * y_(t-p) + ε_t
+```
 
-这里 *p* 是自回归模型的滞后阶。
+这里`p`是自回归模型的滞后阶。
 
-对于一个 [*AR(1)* 模型](https://otexts.com/fpp2/AR.html)，
+对于一个 [*AR(1)* 模型](https://otexts.com/fpp2/AR.html)：
 
-*   当$\beta_1 = 0$，表示随机数据
-*   当$\beta_1 = 1$且$c = 0$，时，表示随机行走
-*   当$\beta_1 = 1$且$c \neq 0$，时，它表示具有漂移的随机游走
+- 当`β_1 = 0`，表示随机数据
+- 当`β_1 = 1`且`c = 0`，时，表示随机行走
+- 当`β_1 = 1`且`c ≠ 0`，时，它表示具有漂移的随机游走
 
-我们通常限制平稳时间序列的自回归模型，这意味着对于一个 *AR(1)* 模型$-1 < \beta_1 < 1$。**
+我们通常限制平稳时间序列的自回归模型，这意味着对于一个 *AR(1)* 模型`-1 < β_1 < 1`。
 
-另一种表示时间序列的方式是考虑一个纯移动平均(MA) 模型，其中变量的值取决于过去序列的残差。
+另一种表示时间序列的方式是考虑一个纯移动平均（MA）模型，其中变量的值取决于过去序列的残差。
 
-$ $ y _ { t } = m+\ epsilon _ { t }+\ phi _ { 1 } \ epsilon _ { t-1 }+\ phi _ { 2 } \ epsilon _ { t-2 }+...+ \phi_{q}\epsilon_{t -q} $$
+```
+y_t = m + ε_t + φ_1 * ε_(t-1) + φ_2 * ε_(t-2) + ... + φ_q * ε_(t-q)
+```
 
 正如我们在[上一篇文章](https://blog.paperspace.com/introduction-time-series-analysis/)中了解到的，如果一个时间序列不是平稳的，有多种方法可以使它平稳。最常用的方法是差分法。
 
 ARIMA 模型考虑了上述所有三种机制，并代表了如下所示的时间序列。
 
-$ $ y _ { t } = \ alpha+\ beta _ { 1 } y _ { t-1 }+\ beta _ { 2 } y _ { t-2 }+...+\ beta _ { p } y _ { t-p }+\ epsilon _ { t }+\ phi _ { 1 } \ epsilon _ { t-1 }+\ phi _ { 2 } \ epsilon _ { t-2 }+...+ \phi_{q}\epsilon_{t -q}$$
+```
+y_t = α + β_1 * y_(t-1) + β_2 * y_(t-2) + ... + β_p * y_(t-p) + ε_t + φ_1 * ε_(t-1) + φ_2 * ε_(t-2) + ... + φ_q * ε_(t-q)
+```
 
-(其中假设该序列是平稳的。)
+（其中假设该序列是平稳的。）
 
 在将模型拟合到系列上之前，实现了固定化机制。
 
@@ -66,7 +74,7 @@ $ $ y _ { t } = \ alpha+\ beta _ { 1 } y _ { t-1 }+\ beta _ { 2 } y _ { t-2 }+..
 
 MA 顺序基于差异系列的 ACF 图。该顺序取决于去除时间序列中任何自相关所需的差分顺序。
 
-您可以按如下方式实现，其中$p$是滞后订单，$q$是移动平均订单，$d$是差异订单。
+您可以按如下方式实现，其中`p`是滞后订单，`q`是移动平均订单，`d`是差异订单。
 
 ```py
 from matplotlib import pyplot as plt
@@ -82,9 +90,11 @@ def ARIMA_model(df, p=1, q=1, d=1):
 
 这对于我们的时间序列来说是不够的，因为除了不稳定之外，我们的时间序列还有季节性趋势。我们需要一个萨里玛模型。
 
-SARIMA 模型的等式变为(假设季节性滞后为 12):
+SARIMA 模型的等式变为（假设季节性滞后为 12）：
 
-$ $ y _ { t } = \ gamma+\ beta _ { 1 } y _ { t-1 }+\ beta _ { 2 } y _ { t-2 }+...+\ beta _ { p } y _ { t-p }+\ \ \ epsilon _ { t }+\ phi _ { 1 } \ epsilon _ { t-1 }+\ phi _ { 2 } \ epsilon _ { t-2 }+...+\ phi _ { q } \ epsilon _ { t-q }+\ \ \ Beta _ { 1 } y _ { t-12 }+\ Beta _ { 2 } y _ { t-13 }+...+\ Beta _ { q } y _ { t-12-q }+\ \ \ epsilon _ { t-12 }+\ Phi _ { 1 } \ epsilon _ { t-13 }+\ Phi _ { 2 } \ epsilon _ { t-14 }+...+ \Phi_{q}\epsilon_{t - 12 - q}$$
+```
+y_t = γ + β_1 * y_(t-1) + β_2 * y_(t-2) + ... + β_p * y_(t-p) + ε_t + φ_1 * ε_(t-1) + φ_2 * ε_(t-2) + ... + φ_q * ε_(t-q) + B_1 * y_(t-12) + B_2 * y_(t-13) + ... + B_q * y_(t-12-q) + ε_(t-12) + Φ_1 * ε_(t-13) + Φ_2 * ε_(t-14) + ... + Φ_q * ε_(t-12-q)
+```
 
 这是一个线性方程，系数可以通过回归算法得到。
 
@@ -96,7 +106,7 @@ pip install pmdarima
 
 `pmdarima`使用网格搜索来搜索 ARIMA 参数的所有值，并挑选具有最低 AIC 值的模型。它还会使用您选择的平稳性测试自动计算差值。
 
-但是，对于我们的时间序列，频率是每 365 天 1 个周期(每 8544 个数据点 1 个周期)。这对于你的电脑来说有点太重了。即使在我将数据从每小时一次减少到每天一次之后，我发现建模脚本被扼杀了。我剩下要做的唯一一件事就是将数据转换为月度数据，然后运行模型。
+但是，对于我们的时间序列，频率是每 365 天 1 个周期（每 8544 个数据点 1 个周期）。这对于你的电脑来说有点太重了。即使在我将数据从每小时一次减少到每天一次之后，我发现建模脚本被扼杀了。我剩下要做的唯一一件事就是将数据转换为月度数据，然后运行模型。
 
 ```py
 import pandas as pd
@@ -116,7 +126,7 @@ test = series[-int(len(series)/10):]
 model = pm.auto_arima(train.values, 
                       start_p=1, # lag order starting value
                       start_q=1, # moving average order starting value
-                      test='adf', #ADF test to decide the differencing order
+                      test='adf', # ADF test to decide the differencing order
                       max_p=3, # maximum lag order
                       max_q=3, # maximum moving average order
                       m=12, # seasonal frequency
@@ -167,6 +177,9 @@ plt.show()
 ```
 
 输出如下所示。
+
+
+
 
 ```py
 Performing stepwise search to minimize aic
@@ -226,7 +239,7 @@ Prob(H) (two-sided):                  0.38   Kurtosis:                         3
 =================================================================================== 
 ```
 
-最好的模型是 ARIMA(1，0，0)(0，1，1)(12)。从结果中可以看到不同的系数值和$p$值，都在 0.05 以下。这表明$p$值很重要。
+最好的模型是`ARIMA(1,0,0)(0,1,1)[12]`。从结果中可以看到不同的系数值和`p`值，都在 0.05 以下。这表明`p`值很重要。
 
 预测值相对于原始时间序列的曲线如下所示。
 
@@ -248,29 +261,29 @@ Prob(H) (two-sided):                  0.38   Kurtosis:                         3
 
 指数平滑的最简单形式可以这样想:
 
-$ $ s _ { 0 } = x _ { 0 } \ \ s _ { t } = \ alpha x _ { t }+(1-\ alpha)s _ { t-1 } = s _ { t-1 }+\ alpha(x _ { t }-s _ { t-1 })$ $
+$$ s_{0} = x_{0} \\ s_{t} = \alpha x_{t} + (1-\alpha) s_{t-1} = s_{t-1} + \alpha(x_{t} - s_{t-1}) $$
 
-其中$x$ 表示原始值，$s$表示预测值，$\alpha$ 是平滑因子，其中:
+其中`x`表示原始值，`s`表示预测值，`α`是平滑因子，其中:
 
 $$ 0 \leq \alpha \leq 1 $$
 
-这意味着平滑的统计量$s_{t}$是当前实际值和前一时间步长的平滑值的加权平均值，前一时间步长值作为常数添加。
+这意味着平滑的统计量`st`是当前实际值和前一时间步长的平滑值的加权平均值，前一时间步长值作为常数添加。
 
-为了更好地平滑曲线，平滑因子的值(有点违反直觉)需要更低。有$\alpha = 1$相当于原始时间序列。平滑因子可以通过使用最小二乘法来找到，其中您可以最小化以下内容。
+为了更好地平滑曲线，平滑因子的值(有点违反直觉)需要更低。有`α = 1`相当于原始时间序列。平滑因子可以通过使用最小二乘法来找到，其中您可以最小化以下内容。
 
 $$ (s_{t} - x_{t + 1})^2 $$
 
 平滑方法称为指数平滑，因为当您递归应用公式时:
 
-$ $ s _ { t } = \ alpha x _ { t }+(1-\ alpha)s _ { t-1 } $ $
+$$ s_{t} = \alpha x_{t} + (1-\alpha) s_{t-1} $$
 
 您将获得:
 
-$ $ s _ { t } = \ alpha \ sum _ { I = 0}^{t}(1-\alpha)^i x _ { t-I } $ $
+$$ s_{t} = \alpha \sum_{i=0}^{t} (1-\alpha)^i x_{t-i} $$
 
 这是一个几何级数，即指数函数的离散形式。
 
-我们将实现指数平滑的三种变体:简单指数平滑、霍尔特线性平滑和霍尔特指数平滑。我们将尝试找出改变不同平滑算法的超参数如何改变我们的预测输出，并看看哪一个最适合我们。
+我们将实现指数平滑的三种变体：简单指数平滑、霍尔特线性平滑和霍尔特指数平滑。我们将尝试找出改变不同平滑算法的超参数如何改变我们的预测输出，并看看哪一个最适合我们。
 
 ```py
 from statsmodels.tsa.holtwinters import SimpleExpSmoothing, Holt
@@ -297,6 +310,10 @@ def holts_exponential_smoothing(df, trend=None, damped=False, seasonal=None, sea
 ```
 
 所有三个模型都有不同的超参数，我们将使用网格搜索进行测试。我们还将返回 RMSE 值供我们比较，并获得最佳模型。
+
+
+
+# 指数平滑实验
 
 ```py
 import numpy as np

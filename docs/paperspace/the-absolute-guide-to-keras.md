@@ -1,3 +1,5 @@
+
+
 # 喀拉斯绝对指南
 
 > 原文：<https://blog.paperspace.com/the-absolute-guide-to-keras/>
@@ -6,24 +8,24 @@
 
 快速回顾一下，到目前为止我们已经讨论了 [TensorFlow](https://blog.paperspace.com/absolute-guide-to-tensorflow) 的几个方面，包括加速器如何帮助加速计算；张量、常数和变量；反向传播、图、层、模型等。在我们深入研究 Keras 的基础知识和众多重要方面之前，让我们快速浏览一下目录。请随意进入您认为最相关的部分。
 
-### 目录
+## 目录
 
 *   Keras 简介
 *   学习基础层
-    1。输入层
-    2。卷积和最大池层
-    3。批量归一化层
-    4。辍学层
-    5。致密层
+    1. 输入层
+    2. 卷积和最大池层
+    3. 批量归一化层
+    4. 辍学层
+    5. 致密层
 *   了解各种模型架构
-    1。顺序型号
-    2。功能 API 模型
-    3。定制模型
+    1. 顺序型号
+    2. 功能 API 模型
+    3. 定制模型
 *   回调
-    1。提前停止
-    2。检查站
-    3。降低平稳状态下的 LR
-    4。张量板
+    1. 提前停止
+    2. 检查站
+    3. 降低平稳状态下的 LR
+    4. 张量板
 *   汇编和培训
 *   结论
 
@@ -86,7 +88,7 @@ MaxPooling2D((2,2), strides=(2,2))
 
 作为一个高级库，Keras 主要提供了三种类型的模型架构，可以扩展更多的层和模块。这三种模型架构包括顺序模型、功能 API 模型和定制模型(也称为模型子类化)。这些架构中的每一个都有其特定的用例、优势和局限性。让我们从顺序模型开始，分别了解这些模型架构的更多信息。
 
-> **注意:**我们还将简要讨论上一节中未涉及的其他层。然后，我们将了解激活函数的概念，学习一些激活函数，然后继续理解为什么以及何时应该使用它们。
+> **注意：**我们还将简要讨论上一节中未涉及的其他层。然后，我们将了解激活函数的概念，学习一些激活函数，然后继续理解为什么以及何时应该使用它们。
 
 ### 序列模型
 
@@ -109,7 +111,7 @@ model.add(Dense(10, activation='relu'))
 model.add(Dropout(0.5))
 ```
 
-简单解释一下代码，我们可以看到我们从`layers`类中导入了所有需要的层。上面的方法是我导入层的首选方法，但是您也可以从模块中导入`layers`类，并通过调用您想要构建的特定函数和层来构建您的模型。这方面的一个例子如下:
+简单解释一下代码，我们可以看到我们从`layers`类中导入了所有需要的层。上面的方法是我导入层的首选方法，但是您也可以从模块中导入`layers`类，并通过调用您想要构建的特定函数和层来构建您的模型。这方面的一个例子如下：
 
 ```py
 from tensorflow.keras import layers
@@ -168,7 +170,7 @@ keras.utils.plot_model(model, to_file='model.png', show_layer_names=True)
 
 Image by Author
 
-对于两种构造方法，上述模型总结几乎完全相同。您可以在各自的系统上验证代码。打印两种架构的摘要并检查模型类型(在两种情况下都是连续的),并检查层的放置、输出形状以及参数。序列模型是创建神经网络最直接的方式，但它们可能并不总是最佳选择。让我们在考虑下一个模型架构时找出原因。
+对于两种构造方法，上述模型总结几乎完全相同。您可以在各自的系统上验证代码。打印两种架构的摘要并检查模型类型(在两种情况下都是连续的)，并检查层的放置、输出形状以及参数。序列模型是创建神经网络最直接的方式，但它们可能并不总是最佳选择。让我们在考虑下一个模型架构时找出原因。
 
 ### 功能 API 模型
 
@@ -213,6 +215,11 @@ Image by Author
 ### 定制模型
 
 自定义模型(或模型子类化)是从零开始实现整个神经网络架构的地方。虽然函数式 API 非常灵活，并且最常被开发人员使用，但有时定制模型也用于特定的研究目的。您从头开始构建自己的架构，并完全控制其功能。下面显示了我的一个项目中的一个用例的实现代码块。
+
+
+
+
+# 引言
 
 ```py
 import tensorflow as tf
@@ -260,13 +267,13 @@ class Encoder(tf.keras.Model):
 
 我们将在下一节了解更多关于回调的内容。最后，我们将了解模型编译和训练阶段。
 
-## 回收
+# 回收
 
 回调在模型训练中起着重要的作用。回调是可以在训练的不同阶段执行操作的对象，例如在一个时期的开始、中间或结束时。它还会影响批次开始或结束时的训练。
 
 虽然 Keras 中有很多回调可用，但我们将只关注构建深度学习模型时通常使用的几个最重要的回调。在模型的训练(或“拟合”)阶段，最常用的回调是提前停止、检查点、减少平台上的 LR 和张量板。我们将简要考虑每个回调及其各自的代码。
 
-### 提前停止
+## 提前停止
 
 ```py
 from tensorflow.keras.callbacks import EarlyStopping
@@ -276,7 +283,7 @@ early_stopping_monitor = EarlyStopping(patience=2)
 
 当早期停止回调发现与先前的训练时期相比没有显著改善时，在指定的耐心之后停止训练过程。在这种情况下，在任何两个时期之后，如果确认损失没有改善，则停止训练过程。
 
-### 模型检查点
+## 模型检查点
 
 ```py
 from tensorflow.keras.callbacks import ModelCheckpoint
@@ -289,7 +296,7 @@ Keras 中的模型检查点回调保存了训练过程中获得的最佳权重�
 
 您可以用自己选择的名称存储检查点。通常最好是监控最佳验证损失(使用`val_loss`)，但是您也可以选择监控您喜欢的任何指标。使用`ModelCheckpoint`的主要好处是存储您的模型的最佳权重，以便您可以在以后的测试或部署中使用它们。通过保存存储的重量，您还可以从该点重新开始训练程序。
 
-### 降低平稳状态下的 LR
+## 降低平稳状态下的 LR
 
 ```py
 from tensorflow.keras.callbacks import ReduceLROnPlateau
@@ -304,7 +311,7 @@ reduce = ReduceLROnPlateau(monitor='accuracy', factor=0.2, patience=10,
 
 回调独立工作。因此，如果您对`ReduceLROnPlateau`使用 10 的`patience`，增加您的`EarlyStopping`回调`patience`也是一个好主意。
 
-### 张量板
+## 张量板
 
 ```py
 from tensorflow.keras.callbacks import TensorBoard
@@ -321,11 +328,11 @@ TensorBoard 回调是用户可用的最有价值的工具之一。有了它，�
 
 Keras 的另一个重要方面是它提供了为特定用例创建自定义回调的能力。当我们使用它们时，我们将在以后的文章中更多地讨论这个主题。但是，如果您有兴趣了解更多关于创建自定义回调函数的信息，请随意访问下面的网站。
 
-## 汇编和培训
+# 汇编和培训
 
 构建模型架构和定义回调之后的下一个阶段是实现模型编译和训练步骤。幸运的是，在 Keras 的帮助下，这两个步骤都非常简单，只涉及很少的代码。
 
-### 模型编译
+## 模型编译
 
 ```py
 model.compile(loss='categorical_crossentropy',
@@ -335,7 +342,7 @@ model.compile(loss='categorical_crossentropy',
 
 Keras 中的编译过程为训练过程配置模型。在这一步中，您将定义一些最重要的参数，例如损失函数、优化器以及在训练模型时除“损失”之外要跟踪的指标。所使用的损失函数将因问题而异，而优化器通常是 Adam 优化器。也可以尝试其他选项(如 RMSprop ),看看什么最适合您的模型。一旦您完成了模型的编译，您就可以继续进行模型训练了。
 
-### 拟合模型
+## 拟合模型
 
 ```py
 model.fit(train_generator,
@@ -351,11 +358,11 @@ model.fit(train_generator,
 
 最后，我们使用`model.evaluate()`来评估模型的整体性能。该函数对于衡量模型的性能以及是否准备好进行部署非常有用。然后，我们可以利用`model.predict()`函数对新数据进行预测。
 
-## 结论
+# 结论
 
 ![](img/7f0526f9ba200199081564252f2a2a72.png)
 
-Photo by [Domenico Loia](https://unsplash.com/@domenicoloia?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+Photo by [Domenico Loia](https://unsplash.com/@domenicoloia?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 在本文中，我们介绍了 TensorFlow 和 Keras 绝对指南的第二部分。在简介中，我们看到 Keras 是一个高级 API，它为 TensorFlow 的复杂编码需求提供了一种替代的简单方法。然后，我们获得了一种直觉，可以在 Keras 库的帮助下构建一些层。
 

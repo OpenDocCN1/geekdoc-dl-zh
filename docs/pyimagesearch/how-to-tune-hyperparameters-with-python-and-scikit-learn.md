@@ -1,3 +1,5 @@
+
+
 # 如何用 Python 和 scikit 调优超参数-学习
 
 > 原文：<https://pyimagesearch.com/2016/08/15/how-to-tune-hyperparameters-with-python-and-scikit-learn/>
@@ -49,6 +51,7 @@
 作为调整超参数的具体例子，让我们考虑一下[k-最近邻分类算法](https://pyimagesearch.com/2016/08/08/k-nn-classifier-for-image-classification/)。对于您的标准 k-NN 实现，有*两个主要的超参数*您将想要调整:
 
 1.  邻居数量 *k* 。
+
 2.  距离度量/相似性函数。
 
 这两个值都会显著影响 k-NN 分类器的准确性。为了在图像分类的背景下演示这一点，让我们对上周的 Kaggle Dogs vs. Cats 数据集应用超参数调整。
@@ -68,7 +71,6 @@ import imutils
 import time
 import cv2
 import os
-
 ```
 
 **第 2-12 行**从导入我们需要的 Python 包开始。我们将会大量使用 [scikit-learn 库](http://scikit-learn.org/stable/)，所以如果你还没有安装它，[请确保你遵循这些说明](http://scikit-learn.org/stable/install.html)。
@@ -77,7 +79,6 @@ import os
 
 ```py
 $ pip install imutils
-
 ```
 
 接下来，我们将定义我们的`extract_color_histogram`函数:
@@ -101,7 +102,6 @@ def extract_color_histogram(image, bins=(8, 8, 8)):
 
 	# return the flattened histogram as the feature vector
 	return hist.flatten()
-
 ```
 
 该函数为图像的每个通道接受一个输入`image`和多个`bins`。
@@ -128,12 +128,12 @@ imagePaths = list(paths.list_images(args["dataset"]))
 # initialize the data matrix and labels list
 data = []
 labels = []
-
 ```
 
 **第 34-39 行**处理解析我们的命令行参数。这里我们只需要两个开关:
 
 *   从 Kaggle challenge 到我们的输入狗与猫数据集的路径。
+
 *   `--jobs`:计算特定数据点的最近邻居时要使用的处理器/内核数量。将该值设置为`-1`表示*应该使用所有*可用的处理器/内核。再一次，对于这些论点的更详细的回顾，[请参考上周的教程。](https://pyimagesearch.com/2016/08/08/k-nn-classifier-for-image-classification/)
 
 **第 43 行**获取我们的 25，000 幅输入图像的路径，而**第 46 和 47 行**分别初始化`data`列表(我们将存储从每幅图像提取的颜色直方图)和`labels`列表(每幅输入图像的“狗”或“猫”)。
@@ -157,7 +157,6 @@ for (i, imagePath) in enumerate(imagePaths):
 	# show an update every 1,000 images
 	if i > 0 and i % 1000 == 0:
 		print("[INFO] processed {}/{}".format(i, len(imagePaths)))
-
 ```
 
 **线 50** 开始在每个`imagePaths`上循环。对于每个`imagePath`，我们从磁盘加载它并提取`label` ( **行 53 和 54** )。
@@ -174,7 +173,6 @@ for (i, imagePath) in enumerate(imagePaths):
 print("[INFO] constructing training/testing split...")
 (trainData, testData, trainLabels, testLabels) = train_test_split(
 	data, labels, test_size=0.25, random_state=42)
-
 ```
 
 在这里，我们将使用 75%的数据进行训练，剩下的 25%用于评估。
@@ -185,12 +183,12 @@ print("[INFO] constructing training/testing split...")
 # construct the set of hyperparameters to tune
 params = {"n_neighbors": np.arange(1, 31, 2),
 	"metric": ["euclidean", "cityblock"]}
-
 ```
 
 上面的代码块定义了一个包含两个键的`params`字典:
 
 *   `n_neighbors`:k-NN 算法中最近邻 *k* 的个数。这里我们将在*【0，29】*范围内搜索*奇数*(记住`np.arange`函数是*独占*)。
+
 *   `metric`:这是 k-NN 的距离函数/相似性度量。通常这默认为欧几里德距离，但是我们也可以使用任何返回单个浮点值的函数，该浮点值表示两幅图像有多“相似”。在这种情况下，我们将搜索[欧几里德距离](https://en.wikipedia.org/wiki/Euclidean_distance)和[曼哈顿/城市街区距离](https://en.wikipedia.org/wiki/Taxicab_geometry)。
 
 既然我们已经定义了想要搜索的超参数，我们需要一个方法来实际地*应用*搜索。幸运的是，scikit-learn 库已经有两种方法可以为我们执行超参数搜索:**网格搜索**和**随机搜索**。
@@ -220,7 +218,6 @@ acc = grid.score(testData, testLabels)
 print("[INFO] grid search accuracy: {:.2f}%".format(acc * 100))
 print("[INFO] grid search best parameters: {}".format(
 	grid.best_params_))
-
 ```
 
 网格搜索算法的主要好处也是它的主要缺点:作为一个*穷举搜索*，随着*超参数和超参数值*的数量增加，你的可能参数值*的数量会激增*。
@@ -229,7 +226,7 @@ print("[INFO] grid search best parameters: {}".format(
 
 正如我在下面的*“使用随机搜索进行超参数调整(在大多数情况下)”*部分中所解释的，很少有*只有*一组*超参数获得最高精度。*
 
- *相反，存在超参数的“热区”,它们都获得几乎相同的精度。目标是尽可能快地探索超参数 a 的这些“区域”,并定位这些“热区”中的一个。事实证明，随机搜索是一种很好的方法。
+相反，存在超参数的“热区”,它们都获得几乎相同的精度。目标是尽可能快地探索超参数 a 的这些“区域”,并定位这些“热区”中的一个。事实证明，随机搜索是一种很好的方法。
 
 ### 随机搜索超参数
 
@@ -240,6 +237,9 @@ print("[INFO] grid search best parameters: {}".format(
 无论哪种情况，随机搜索的目标都是快速探索一大组可能的超参数空间——实现这一目标的最佳方式是通过简单的随机采样。在实践中，它运行得相当好！
 
 您可以在下面找到对 k-NN 算法的超参数进行随机搜索的代码:
+
+
+
 
 ```py
 # tune the hyperparameters via a randomized search
@@ -255,21 +255,19 @@ acc = grid.score(testData, testLabels)
 print("[INFO] grid search accuracy: {:.2f}%".format(acc * 100))
 print("[INFO] randomized search best parameters: {}".format(
 	grid.best_params_))
-
 ```
 
 ### 使用 Python 和 scikit 进行超参数调整-学习结果
 
 要调整 k-NN 算法的超参数，请确保您:
 
-1.  使用本文底部的 ***“下载”*** 表单下载源代码。
-2.  前往 [Kaggle Dogs vs. Cats 竞赛页面](https://www.kaggle.com/c/dogs-vs-cats/data)并下载数据集。
+1. 使用本文底部的“下载”表单下载源代码。
+2. 前往 [Kaggle Dogs vs. Cats 竞赛页面](https://www.kaggle.com/c/dogs-vs-cats/data)并下载数据集。
 
 从那里，您可以执行以下命令来优化超参数:
 
 ```py
 $ python knn_tune.py --dataset kaggle_dogs_vs_cats
-
 ```
 
 当`knn_tune.py`脚本执行时，你可能想去散散步，伸伸腿。
@@ -306,8 +304,8 @@ $ python knn_tune.py --dataset kaggle_dogs_vs_cats
 
 在此基础上，我们应用了两种方法来调整超参数:
 
-1.  彻底的网格搜索
-2.  随机搜索
+1. 彻底的网格搜索
+2. 随机搜索
 
 然后将这两个超参数调整例程应用于 k-NN 算法和 Kaggle Dogs vs. Cats 数据集。
 

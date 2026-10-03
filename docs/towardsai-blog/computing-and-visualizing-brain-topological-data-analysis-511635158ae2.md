@@ -1,3 +1,4 @@
+
 # 大脑拓扑数据分析的计算和可视化
 
 > 原文：<https://pub.towardsai.net/computing-and-visualizing-brain-topological-data-analysis-511635158ae2?source=collection_archive---------1----------------------->
@@ -26,7 +27,7 @@
 
 单纯复元素。来源:图片由作者提供。
 
-# 持久同源性
+## 持久同源性
 
 持久同调是一种在各种空间分辨率下计算空间(在网络的离散情况下)拓扑属性的技术。为了确定是否有同源类通过几次过滤“持续存在”,持续同源记录了在过滤过程中进化的单纯复合物中循环的出现。
 
@@ -63,7 +64,7 @@ cc = pcc(dimensions=[3],  top_dimensional_cells= [0, 1, 0],  periodic_dimensions
 bettival = cc.betti_numbers()
 ```
 
-# 大脑 TDA 可视化
+## 大脑 TDA 可视化
 
 获得 TDA 度量的图形度量是有用的。然而，将这些值直接可视化(可能覆盖在大脑网格上)肯定更有帮助。
 
@@ -115,13 +116,13 @@ go.Figure(data=data)
 
 从上面的代码 Plotly 图形。来源:图片由作者提供。
 
-# 结论
+## 结论
 
 TDA 是分析数据和创建新的生物标记的进一步工具，因为它们捕捉节点之间更高级别的相互作用。很难说这些是真的有用还是多余。过去一直假设大部分[脑网络测度可以归结为程度分析，剩下的大多是摆设](https://www.nature.com/articles/ncomms13812)。
 
 从可视化的角度来看。直接为网络神经科学打造的工具，大概比 Plotly 更友好。鉴于人们对使用机器学习工具(如 Scikit-learn、Scikit-TDA、Gudhi、Tensorflow 等)的兴趣越来越大，如果提供编码技能，像 Nilearn 或 Plotly 这样的集成可视化也将非常有用。
 
-# 如果你想连接
+## 如果你想连接
 
 ![](img/b1fff1953cdeeba2cdac8f6277b8785b.png)
 

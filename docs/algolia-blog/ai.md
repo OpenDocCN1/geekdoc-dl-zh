@@ -1,8 +1,7 @@
+
 # AI
 
 > 原文：<https://www.algolia.com/blog/ai/>
-
-艾
 
 ### 什么是认知搜索，它对你的业务意味着什么？
 

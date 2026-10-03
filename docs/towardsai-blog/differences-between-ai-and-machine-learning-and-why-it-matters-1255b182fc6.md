@@ -1,3 +1,4 @@
+
 # 机器学习(ML)与人工智能(AI)——关键区别
 
 > 原文：<https://pub.towardsai.net/differences-between-ai-and-machine-learning-and-why-it-matters-1255b182fc6?source=collection_archive---------0----------------------->
@@ -8,7 +9,7 @@
 
 ## [人工智能](https://towardsai.net/p/category/artificial-intelligence)，[机器学习](https://towardsai.net/p/category/machine-learning)
 
-## 不幸的是，一些科技组织正在欺骗客户，他们声称将在他们的技术上使用机器学习(ML)和人工智能(AI)，而不清楚他们产品的限制。
+不幸的是，一些科技组织正在欺骗客户，他们声称将在他们的技术上使用机器学习(ML)和人工智能(AI)，而不清楚他们产品的限制。
 
 2018 年 10 月 15 日，作者[罗伯托·伊里翁多](https://mktg.best/vguzs) —最后更新:2021 年 10 月 31 日
 
@@ -34,11 +35,11 @@ sponsors.towardsai.net](https://sponsors.towardsai.net/)
 
 引用 CMU 计算机科学学院临时院长、卡耐基梅隆大学机器学习系教授兼前系主任 Tom M. Mitchell 的话[:](http://www.cs.cmu.edu/~tom/)
 
-> 一个科学领域最好由它所研究的中心问题来定义。机器学习领域试图回答这个问题:
-> 
+> 一个科学领域最好由它所研究的中心问题来定义。机器学习领域试图回答这个问题：
+
 > “我们怎样才能建立能够随着经验自动改进的计算机系统，支配所有学习过程的基本法则是什么？[ [1](http://www.cs.cmu.edu/~tom/pubs/MachineLearning.pdf) ]"
 
-[机器学习](https://mld.ai/mldcmu) (ML)是人工智能的一个分支，正如计算机科学家和机器学习先驱[[19](https://www.nae.edu/30398.aspx)Tom m . Mitchell 所定义的:“**机器学习是研究计算机算法，让计算机程序通过经验自动改进。**"[[18](http://www.cs.cmu.edu/afs/cs.cmu.edu/user/mitchell/ftp/mlbook.html)——ML 是我们期望实现 AI 的方式之一。机器学习依赖于通过检查和比较数据来处理从小到大的数据集，以找到共同的模式并探索细微差别。
+[机器学习](https://mld.ai/mldcmu) (ML)是人工智能的一个分支，正如计算机科学家和机器学习先驱[[19](https://www.nae.edu/30398.aspx)Tom m . Mitchell 所定义的：“**机器学习是研究计算机算法，让计算机程序通过经验自动改进。**"[[18](http://www.cs.cmu.edu/afs/cs.cmu.edu/user/mitchell/ftp/mlbook.html)——ML 是我们期望实现 AI 的方式之一。机器学习依赖于通过检查和比较数据来处理从小到大的数据集，以找到共同的模式并探索细微差别。
 
 [](https://contribute.towardsai.net/) [## 为迈向人工智能做出贡献
 
@@ -72,7 +73,7 @@ contribute.towardsai.net](https://contribute.towardsai.net/)
 
 人工智能堆栈，由卡内基梅隆大学计算机科学学院教授兼院长安德鲁·摩尔解释| Youtube[【14】](https://youtu.be/r-zXI-DltT8)
 
-另一方面，人工智能的范围很广。卡耐基梅隆大学计算机科学学院前院长安德鲁·摩尔(Andrew Moore)说:“人工智能是一门科学和工程，它让计算机以我们认为需要人类智能的方式运行，直到最近。”
+另一方面，人工智能的范围很广。卡耐基梅隆大学计算机科学学院前院长安德鲁·摩尔(Andrew Moore)说：“人工智能是一门科学和工程，它让计算机以我们认为需要人类智能的方式运行，直到最近。”
 
 这是用一句话来定义人工智能的好方法；然而，它仍然显示了这个领域是多么广阔和模糊。五十年前，国际象棋程序被认为是人工智能的一种形式，因为博弈论和游戏策略是只有人脑才能完成的能力。如今，国际象棋游戏已经变得无趣和过时，因为它是几乎每台电脑操作系统的一部分。所以“直到最近”是随时间而进步的东西[ [36](https://www.youtube.com/watch?v=HH-FPH0vpVE) ]。
 
@@ -94,6 +95,8 @@ CMU 大学助理教授兼研究员扎卡里·利普顿(Zachary Lipton)澄清了�
 
 “人工智能”这个术语是在 1956 年由一群研究人员创造的，其中包括艾伦·纽厄尔和司马贺。此后，艾所在的行业经历了多次波动。在最初的几十年里，围绕这个行业有很多炒作，许多科学家一致认为人类级别的人工智能指日可待。然而，未交付的断言导致了公众对该行业的普遍觉醒，并导致了人工智能的冬天，这一时期对该领域的资金和兴趣大幅下降[[2](https://bdtechtalks.com/2018/10/08/artificial-intelligence-vs-machine-learning/)[[38](https://pha.berkeley.edu/2018/12/01/is-winter-coming-artificial-intelligence-in-healthcare/)][[39](https://en.wikipedia.org/wiki/AI_winter)][[48](https://www.actuaries.digital/2018/09/05/history-of-ai-winters/)]。
 
+
+
 后来，一些组织试图将自己与人工智能这个术语区分开来，人工智能已经成为未经证实的炒作的同义词，并使用不同的名称来指代他们的工作。例如，IBM 将深蓝描述为一台超级计算机，并明确表示它没有使用人工智能[【10】](https://www.aaai.org/Papers/Workshops/1997/WS-97-04/WS97-04-001.pdf)，而它使用了[ [23](https://pdf.sciencedirectassets.com/271585/1-s2.0-S0004370200X00847/1-s2.0-S0004370201001291/main.pdf?x-amz-security-token=AgoJb3JpZ2luX2VjELP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJIMEYCIQDjIMRRlF2Bg0%2FbXb2EuHf1uPveE7JXPGvgiF8jy9v1pgIhAI8%2F7rm5Fduk3s%2FwFcVIzNZ2XlrsnMDuFVegomU%2FlAIwKtoDCHsQAhoMMDU5MDAzNTQ2ODY1IgxBjbK0o0E%2BZAf%2FIBcqtwMYutwXd4VWV3vhNw7bjj%2B6%2FTgAUuDmVO%2BjdJO4DTX4lgr7BsV%2BPlwWHw8Fg0lSjWblQvF9pkHUxpDcviPKFpnLCa%2BK0Q%2FHmVxyJtyMuQhOzyKn47clMW410GwMFgqemOFNqqB%2FbyQhcsJKtzAs%2BSu9Qpcq%2BvcF%2FIB%2FrEgPcbCxZ9alqrr59CTVx%2Bgcvg%2FUgXiwTTU%2BniZyXIYI7w093%2FwuaAZiN14e5wDiiuJJn53WNNb9xjNaBTRw5NqEOwsRP9lyPJyKlBMD%2BpwPAtrWSfYHsaR32efxiZoPh%2BsTQV6Rp%2Fgus8WfTHAo8Ps5vbEcnFXyYaCQS5hQtne53W8%2BTM1QbdEPLnC2SWh%2Bnbe%2FDBUc8uzvh2efc4daxUnxUJnuBp0LDPrkbCIoDqoVg4gvdZHl8Phbi9kKDRR6%2FzeQx2JybPlSRDN0OXoso5KFA2Wy1zskQYnSitJyt2Qnyj9pf3PHGEpbE1Kxwi2EYy0dyOXgucQ6gxst1BD4sxcBqmL%2Fqvh5sXqo8TCdF9etAWGfmXtKIle78Ydj76H08hooLHaGMSsiQUdwOlIHKPufDWezEC4z302EGoVCMITiuOUFOrMBD4NvZT2jbWJVbp6R57pHefR%2Fgxq8WSD83yQE3tdOq%2FKpD2FycKfw4efHjgMA5erHLJPEMP%2FRLXXZXNKyvszdZYK%2BLQH%2FKJfG37qnMwhDUDqDJZyj5B1EWrmrVdQaBseoLzmRgiKZ8JYUfYdGZ3oNrLZC2dTVbGOMhWQs7s6PnHiNzeYaTzGjU%2BkKzqlodPh7FqhQl93elTBm0GiL8tYSzp%2B05AlO%2Bz%2B43bPQhWkMsnQYjuc%3D&AWSAccessKeyId=ASIAQ3PHCVTYQ3OLEJVC&Expires=1554924164&Signature=hgxYChbxK6csUJxhR2mhaVFuF%2Bc%3D&hash=cf558464aa73462a97282dcc3bb0d452ea06e874cf5a74df43072e76f9ead2f9&host=68042c943591013ac2b2430a89b270f6af2c76d8dfd086a07176afe7c76c2c61&pii=S0004370201001291&tid=spdf-3b77c30a-7c01-4278-b018-904f0d0dd14f&sid=878a392e5f5cc946869a7813eb9cff35c2e4gxrqa&type=client) 。
 
 在此期间，各种其他术语，如大数据、预测分析和机器学习，开始获得关注和流行[ [40](https://www.forbes.com/sites/gilpress/2013/05/28/a-very-short-history-of-data-science/#3c828f2055cf) ]。2012 年，机器学习、深度学习和神经网络取得了巨大进步，并在越来越多的领域得到了应用。组织突然开始使用“机器学习”和“深度学习”等术语来宣传他们的产品。
@@ -110,7 +113,7 @@ CMU 大学助理教授兼研究员扎卡里·利普顿(Zachary Lipton)澄清了�
 
 > 我总是乐于接受反馈，如果你看到一些可能需要重新审视的东西，请在评论中分享。感谢您的阅读！
 
-## 致谢:
+## 致谢
 
 作者非常感谢软件工程师和技术博客作者 Ben Dickson，感谢他的好意，允许我依靠他的专业知识和故事，以及 AI 社区的几个成员，感谢他们在准备本文时给予的巨大支持和建设性的批评。
 
@@ -132,7 +135,7 @@ AI for Everyone |吴恩达| Coursera |[https://www.coursera.org/learn/ai-for-eve
 
 机器学习入门| Coursera |[https://www.coursera.org/learn/machine-learning](https://mktg.best/40ebo)
 
-## 参考资料:
+## 参考资料
 
 [1]机器学习的学科|汤姆·米契尔|[http://www.cs.cmu.edu/~tom/pubs/MachineLearning.pdf](http://www.cs.cmu.edu/~tom/pubs/MachineLearning.pdf)
 
@@ -172,70 +175,72 @@ AI for Everyone |吴恩达| Coursera |[https://www.coursera.org/learn/ai-for-eve
 
 [19]在机器学习的方法和应用方面的开创性贡献和领导地位。汤姆·米切尔教授。[美国国家工程院](https://en.wikipedia.org/wiki/National_Academy_of_Engineering)。检索于 2011 年 10 月 2 日。
 
-[20]推荐系统|维基百科|[https://en.wikipedia.org/wiki/Recommender_system](https://en.wikipedia.org/wiki/Recommender_system)
 
-[21] Spotify 的“这是”播放列表:50 位主流艺术家的终极歌曲分析| James Le |[https://towardsdatascience . com/spotifys-This-Is-playlists-the-ultimate-song-analysis-for-50-mainstream-artists-c 569 e 41 f 8118](https://towardsdatascience.com/spotifys-this-is-playlists-the-ultimate-song-analysis-for-50-mainstream-artists-c569e41f8118)
 
-[22]推荐系统如何提出建议| Bibblio |[https://medium . com/the-graph/How-recommender-systems-make-thes-suggestions-da 6658029 b 76](https://medium.com/the-graph/how-recommender-systems-make-their-suggestions-da6658029b76)
+[20] 推荐系统 | 维基百科 | [https://en.wikipedia.org/wiki/Recommender_system](https://en.wikipedia.org/wiki/Recommender_system)
 
-[23]深蓝|科学直接资产|[https://www . Science Direct . com/Science/article/pii/s 0004370201001291](https://www.sciencedirect.com/science/article/pii/S0004370201001291)
+[21] Spotify 的“这是”播放列表：50 位主流艺术家的终极歌曲分析 | James Le | [https://towardsdatascience.com/spotifys-this-is-playlists-the-ultimate-song-analysis-for-50-mainstream-artists-c569e41f8118](https://towardsdatascience.com/spotifys-this-is-playlists-the-ultimate-song-analysis-for-50-mainstream-artists-c569e41f8118)
 
-[24]4 great-leaps 机器学习 2015 年制造| Sergar Yegulalp |[https://www . infoworld . com/article/3017250/4-great-leaps-machine-leaps-learning-made-in-2015 . html](https://www.infoworld.com/article/3017250/4-great-leaps-machine-learning-made-in-2015.html)
+[22] 推荐系统如何提出建议 | Bibblio | [https://medium.com/the-graph/how-recommender-systems-make-their-suggestions-da6658029b76](https://medium.com/the-graph/how-recommender-systems-make-their-suggestions-da6658029b76)
 
-[25]深度学习在人工智能研究中的局限性|罗伯特·伊里翁多|走向数据科学|[https://Towards Data Science . com/limits-of-Deep-Learning-in-AI-Research-5eed 166 a 4205](https://towardsdatascience.com/limitations-of-deep-learning-in-ai-research-5eed166a4205)
+[23] 深蓝 | 科学直接资产 | [https://www.sciencedirect.com/science/article/pii/S0004370201001291](https://www.sciencedirect.com/science/article/pii/S0004370201001291)
 
-[26]欧洲 40%的“人工智能初创公司”不使用人工智能，声称报告| The Verge |[https://www . The Verge . com/2019/3/5/18251326/AI-startups-Europe-fake-40-percent-MMC-report](https://www.theverge.com/2019/3/5/18251326/ai-startups-europe-fake-40-percent-mmc-report)
+[24] 4 个伟大的飞跃：机器学习 2015 年制造 | Sergar Yegulalp | [https://www.infoworld.com/article/3017250/4-great-leaps-machine-learning-made-in-2015.html](https://www.infoworld.com/article/3017250/4-great-leaps-machine-learning-made-in-2015.html)
 
-[27]这款智能牙刷声称拥有自己的“嵌入式人工智能”| The Verge | h[ttps://www . The Verge . com/circuit breaker/2017/1/4/14164206/smart-brush-ara-AI-koli Bree](https://www.theverge.com/circuitbreaker/2017/1/4/14164206/smart-toothbrush-ara-ai-kolibree)
+[25] 深度学习在人工智能研究中的局限性 | 罗伯特·伊里翁多 | 走向数据科学 | [https://towardsdatascience.com/limitations-of-deep-learning-in-ai-research-5eed166a4205](https://towardsdatascience.com/limitations-of-deep-learning-in-ai-research-5eed166a4205)
 
-[28]即将到来的 AI 秋天| Jeffrey p . big ham |[http://Jeffrey big ham . com/blog/2019/The-Coming-AI-autumnn . html](http://jeffreybigham.com/blog/2019/the-coming-ai-autumnn.html)
+[26] 欧洲 40% 的“人工智能初创公司”不使用人工智能，声称报告 | The Verge | [https://www.theverge.com/2019/3/5/18251326/ai-startups-europe-fake-40-percent-mmc-report](https://www.theverge.com/2019/3/5/18251326/ai-startups-europe-fake-40-percent-mmc-report)
 
-[29]欧洲 40%的“人工智能初创公司”不使用人工智能，声称报告| The Verge |[https://www . The Verge . com/2019/3/5/18251326/AI-startups-Europe-fake-40-percent-MMC-report](https://www.theverge.com/2019/3/5/18251326/ai-startups-europe-fake-40-percent-mmc-report)
+[27] 这款智能牙刷声称拥有自己的“嵌入式人工智能” | The Verge | [https://www.theverge.com/circuitbreaker/2017/1/4/14164206/smart-toothbrush-ara-ai-kolibree](https://www.theverge.com/circuitbreaker/2017/1/4/14164206/smart-toothbrush-ara-ai-kolibree)
 
-[30]AI 的状态:Divergence | MMC Ventures |[https://www . MMC Ventures . com/WP-content/uploads/2019/02/The-State-of-AI-2019-Divergence . pdf](https://www.mmcventures.com/wp-content/uploads/2019/02/The-State-of-AI-2019-Divergence.pdf)
+[28] 即将到来的 AI 秋天 | Jeffrey p. big ham | [http://jeffreybigham.com/blog/2019/the-coming-ai-autumnn.html](http://jeffreybigham.com/blog/2019/the-coming-ai-autumnn.html)
 
-[31]2019 年销售和营销的首要任务:人工智能和大数据，通过对 600 多名销售专业人士的调查揭示| Business Wire |[https://www . Business Wire . com/news/home/20190129005560/en/Top-Sales-Marketing-Priorities-2019-AI-Big](https://www.businesswire.com/news/home/20190129005560/en/Top-Sales-Marketing-Priorities-2019-AI-Big)
+[29] 欧洲 40% 的“人工智能初创公司”不使用人工智能，声称报告 | The Verge | [https://www.theverge.com/2019/3/5/18251326/ai-startups-europe-fake-40-percent-mmc-report](https://www.theverge.com/2019/3/5/18251326/ai-startups-europe-fake-40-percent-mmc-report)
 
-[32]人工智能以惊人的增长击败炒作|福布斯|[https://www . Forbes . com/sites/Jon markman/2019/02/26/人工智能以惊人的增长击败炒作/#4e8507391f15](https://www.forbes.com/sites/jonmarkman/2019/02/26/artificial-intelligence-beats-the-hype-with-stunning-growth/#4e8507391f15)
+[30] AI 的状态：Divergence | MMC Ventures | [https://www.mmcventures.com/wp-content/uploads/2019/02/The-State-of-AI-2019-Divergence.pdf](https://www.mmcventures.com/wp-content/uploads/2019/02/The-State-of-AI-2019-Divergence.pdf)
 
-[33]滥用人工智能会破坏客户忠诚度:以下是如何正确处理的方法|比较云|[https://www . Compare Cloud . net/articles/Misuse-of-AI-can-destroy-customer-loyalty-heres-how-to-get-it-right/](https://www.comparethecloud.net/articles/misuse-of-ai-can-destroy-customer-loyalty-heres-how-to-get-it-right/)
+[31] 2019 年销售和营销的首要任务：人工智能和大数据，通过对 600 多名销售专业人士的调查揭示 | Business Wire | [https://www.businesswire.com/news/home/20190129005560/en/Top-Sales-Marketing-Priorities-2019-AI-Big](https://www.businesswire.com/news/home/20190129005560/en/Top-Sales-Marketing-Priorities-2019-AI-Big)
 
-[34]人工智能时间轴|维基百科|[https://en . Wikipedia . org/wiki/Timeline _ of _ Artificial _ Intelligence # 20 世纪 50 年代](https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence#1950s)
+[32] 人工智能以惊人的增长击败炒作 | 福布斯 | [https://www.forbes.com/sites/jonmarkman/2019/02/26/artificial-intelligence-beats-the-hype-with-stunning-growth/#4e8507391f15](https://www.forbes.com/sites/jonmarkman/2019/02/26/artificial-intelligence-beats-the-hype-with-stunning-growth/#4e8507391f15)
 
-[35]电脑象棋|维基百科| https://en.wikipedia.org/wiki/Computer_chess
+[33] 滥用人工智能会破坏客户忠诚度：以下是如何正确处理的方法 | 比较云 | [https://www.comparethecloud.net/articles/misuse-of-ai-can-destroy-customer-loyalty-heres-how-to-get-it-right/](https://www.comparethecloud.net/articles/misuse-of-ai-can-destroy-customer-loyalty-heres-how-to-get-it-right/)
 
-[36]卡内基梅隆大学人工智能|卡内基梅隆大学机器学习系|[https://www.youtube.com/watch?v=HH-FPH0vpVE](https://www.youtube.com/watch?v=HH-FPH0vpVE)
+[34] 人工智能时间轴 | 维基百科 | [https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence#1950s](https://en.wikipedia.org/wiki/Timeline_of_artificial_intelligence#1950s)
 
-[37]深蓝|语义学者|[https://pdfs . Semantic Scholar . org/211d/7268093 B4 dfce 8201 E8 da 321201 C6 CD 349 ef . pdf](https://pdfs.semanticscholar.org/211d/7268093b4dfce8201e8da321201c6cd349ef.pdf)
+[35] 电脑象棋 | 维基百科 | [https://en.wikipedia.org/wiki/Computer_chess](https://en.wikipedia.org/wiki/Computer_chess)
 
-[38]冬天来了吗？|加州大学伯克利分校|[https://PHA . Berkeley . edu/2018/12/01/is-winter-coming-artificial-intelligence-in-health care/](https://pha.berkeley.edu/2018/12/01/is-winter-coming-artificial-intelligence-in-healthcare/)
+[36] 卡内基梅隆大学人工智能 | 卡内基梅隆大学机器学习系 | [https://www.youtube.com/watch?v=HH-FPH0vpVE](https://www.youtube.com/watch?v=HH-FPH0vpVE)
 
-[39]艾冬天|维基百科|[https://en.wikipedia.org/wiki/AI_winter](https://en.wikipedia.org/wiki/AI_winter)
+[37] 深蓝 | 语义学者 | [https://pdfs.semanticscholar.org/211d/7268093b4dfce8201e8da321201c6cd349ef.pdf](https://pdfs.semanticscholar.org/211d/7268093b4dfce8201e8da321201c6cd349ef.pdf)
 
-[40]数据科学简史|福布斯|[https://www . Forbes . com/sites/Gil press/2013/05/28/A-Very-Short-History-of-Data-Science/# 3c 828 f 2055 cf](https://www.forbes.com/sites/gilpress/2013/05/28/a-very-short-history-of-data-science/#3c828f2055cf)
+[38] 冬天来了吗？ | 加州大学伯克利分校 | [https://pha.berkeley.edu/2018/12/01/is-winter-coming-artificial-intelligence-in-healthcare/](https://pha.berkeley.edu/2018/12/01/is-winter-coming-artificial-intelligence-in-healthcare/)
 
-[41]深度学习革命|维基百科|[https://en . Wikipedia . org/wiki/Deep _ Learning # Deep _ Learning _ Revolution](https://en.wikipedia.org/wiki/Deep_learning#Deep_learning_revolution)
+[39] AI 冬天 | 维基百科 | [https://en.wikipedia.org/wiki/AI_winter](https://en.wikipedia.org/wiki/AI_winter)
 
-[42]图灵奖获奖者 2018 | ACM |[https://amturing.acm.org/byyear.cfm](https://amturing.acm.org/byyear.cfm)
+[40] 数据科学简史 | 福布斯 | [https://www.forbes.com/sites/gilpress/2013/05/28/a-very-short-history-of-data-science/#3c828f2055cf](https://www.forbes.com/sites/gilpress/2013/05/28/a-very-short-history-of-data-science/#3c828f2055cf)
 
-[43]推荐系统|维基百科|[https://en.wikipedia.org/wiki/Recommender_system](https://en.wikipedia.org/wiki/Recommender_system)
+[41] 深度学习革命 | 维基百科 | [https://en.wikipedia.org/wiki/Deep_learning#Deep_learning_revolution](https://en.wikipedia.org/wiki/Deep_learning#Deep_learning_revolution)
 
-[44]话语精神错乱:媒体如何让 AI 犯下惊人的错误|卫报|[https://www . The Guardian . com/technology/2018/jul/25/AI-人工智能-社交媒体-机器人-错误](https://www.theguardian.com/technology/2018/jul/25/ai-artificial-intelligence-social-media-bots-wrong)
+[42] 图灵奖获奖者 2018 | ACM | [https://amturing.acm.org/byyear.cfm](https://amturing.acm.org/byyear.cfm)
 
-[45]2018 年零售商从 AI 炒作走向现实| iXtenso |[https://iXtenso . com/technology/Retailers-moved-from-AI-hype-to-reality-in-2018 . html](https://ixtenso.com/technology/retailers-moved-from-ai-hype-to-reality-in-2018.html)
+[43] 推荐系统 | 维基百科 | [https://en.wikipedia.org/wiki/Recommender_system](https://en.wikipedia.org/wiki/Recommender_system)
 
-[46]深度学习&人脑，灵感不模仿| Imaginea |[https://www . Imaginea . com/sites/Deep-Learning-Human-Brain-Inspiration-not-simulation/](https://www.imaginea.com/sites/deep-learning-human-brain-inspiration-not-imitation/)
+[44] 话语精神错乱：媒体如何让 AI 犯下惊人的错误 | 卫报 | [https://www.theguardian.com/technology/2018/jul/25/ai-artificial-intelligence-social-media-bots-wrong](https://www.theguardian.com/technology/2018/jul/25/ai-artificial-intelligence-social-media-bots-wrong)
 
-[47]卡内基梅隆大学计算机科学学院院长谈人工智能的未来|福布斯|[https://www . Forbes . com/sites/Peter high/2017/10/30/卡内基梅隆大学计算机科学学院院长谈人工智能的未来/#164487aa2197](https://www.forbes.com/sites/peterhigh/2017/10/30/carnegie-mellon-dean-of-computer-science-on-the-future-of-ai/#164487aa2197)
+[45] 2018 年零售商从 AI 炒作走向现实 | iXtenso | [https://ixtenso.com/technology/retailers-moved-from-ai-hype-to-reality-in-2018.html](https://ixtenso.com/technology/retailers-moved-from-ai-hype-to-reality-in-2018.html)
 
-[48]艾温特斯历史|精算师数字| [https://www .精算师. Digital/2018/09/05/History-of-AI-Winters/](https://www.actuaries.digital/2018/09/05/history-of-ai-winters/)
+[46] 深度学习 & 人脑，灵感不模仿 | Imaginea | [https://www.imaginea.com/sites/deep-learning-human-brain-inspiration-not-imitation/](https://www.imaginea.com/sites/deep-learning-human-brain-inspiration-not-imitation/)
 
-[49]深度学习的最新进展:概述| Arxiv |[https://arxiv.org/pdf/1807.08169.pdf](https://arxiv.org/pdf/1807.08169.pdf)
+[47] 卡内基梅隆大学计算机科学学院院长谈人工智能的未来 | 福布斯 | [https://www.forbes.com/sites/peterhigh/2017/10/30/carnegie-mellon-dean-of-computer-science-on-the-future-of-ai/#164487aa2197](https://www.forbes.com/sites/peterhigh/2017/10/30/carnegie-mellon-dean-of-computer-science-on-the-future-of-ai/#164487aa2197)
 
-[50]科技巨头正在为稀缺的人工智能人才支付巨额薪酬|纽约时报|[https://www . nytimes . com/2017/10/22/technology/artificial-intelligence-experts-Salaries . html](https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html)
+[48] AI 冬天的历史 | 精算师数字 | [https://www.actuaries.digital/2018/09/05/history-of-ai-winters/](https://www.actuaries.digital/2018/09/05/history-of-ai-winters/)
 
-[51]人工智能是一个移动的目标| answer rocket |[https://www . nytimes . com/2017/10/22/technology/Artificial-Intelligence-experts-salaries . html](https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html)
+[49] 深度学习的最新进展：概述 | Arxiv | [https://arxiv.org/pdf/1807.08169.pdf](https://arxiv.org/pdf/1807.08169.pdf)
 
-[52]深蓝|语义学者|中的搜索控制方法[https://www . nytimes . com/2017/10/22/technology/artificial-intelligence-experts-salaries . html](https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html)
+[50] 科技巨头正在为稀缺的人工智能人才支付巨额薪酬 | 纽约时报 | [https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html](https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html)
 
-[53]深蓝上的搜索树算法|斯坦福大学|[http://stanford.edu/~cpiech/cs221/apps/deepBlue.html](http://stanford.edu/~cpiech/cs221/apps/deepBlue.html)DDI
+[51] 人工智能是一个移动的目标 | Answer Rocket | [https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html](https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html)
+
+[52] 深蓝 | 语义学者 | 中的搜索控制方法 [https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html](https://www.nytimes.com/2017/10/22/technology/artificial-intelligence-experts-salaries.html)
+
+[53] 深蓝上的搜索树算法 | 斯坦福大学 | [http://stanford.edu/~cpiech/cs221/apps/deepBlue.html](http://stanford.edu/~cpiech/cs221/apps/deepBlue.html) DDI

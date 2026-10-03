@@ -1,3 +1,4 @@
+
 # 这份人工智能时事通讯是你所需要的#11
 
 > 原文：<https://pub.towardsai.net/this-ai-newsletter-is-all-you-need-11-dfc9d1e3bf2e?source=collection_archive---------1----------------------->
@@ -10,15 +11,19 @@
 
 ## 最热门新闻
 
-1.  [DALL E:介绍 Outpainting](https://openai.com/blog/dall-e-introducing-outpainting/?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) OpenAI 刚刚向 DALL E 介绍了 Outpainting！Outpainting 可以扩展原始图像，以任何纵横比创建大比例图像(参见本期时事通讯迭代的封面图像)。它考虑到图像的现有视觉元素，以保持原始图像的上下文，并可以用文本来添加特定元素。
-2.  [2023 年前在 Twitter 上关注的前 22 名人工智能影响者](https://bytescout.com/blog/ai-influencers-to-follow-on-twitter.html?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 我们不确定是如何关注的，但我们的联合创始人兼社区负责人 Louis Bouchard 在 Bytescout 上发表了这篇题为“2023 年前关注的前 22 名人工智能影响者”的文章！我们认识这份名单上的大多数人，路易斯是其中的一员，我们非常感激和激动。看看吧，关注一下那里的其他了不起的人！
-3.  [你们都听说过，也尝试过稳定扩散，但到底是什么呢？](/latent-diffusion-models-the-architecture-behind-stable-diffusion-434ba7d91108) 最近像 DALLE、Imagen、Midjourney 这些超级强大的形象模特有什么共同点？除了它们高昂的计算成本、巨大的训练时间和共享的炒作之外，它们都基于同一个机制:扩散。扩散模型最近在大多数图像任务中取得了最先进的结果，包括使用 DALLE 的文本到图像，以及许多其他与图像生成相关的任务，如图像修补、风格转换或图像超分辨率。但是什么是扩散，它是如何工作的？文章中了解更多。
+1. [DALL E:介绍 Outpainting](https://openai.com/blog/dall-e-introducing-outpainting/?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) OpenAI 刚刚向 DALL E 介绍了 Outpainting！Outpainting 可以扩展原始图像，以任何纵横比创建大比例图像(参见本期时事通讯迭代的封面图像)。它考虑到图像的现有视觉元素，以保持原始图像的上下文，并可以用文本来添加特定元素。
+
+2. [2023 年前在 Twitter 上关注的前 22 名人工智能影响者](https://bytescout.com/blog/ai-influencers-to-follow-on-twitter.html?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 我们不确定是如何关注的，但我们的联合创始人兼社区负责人 Louis Bouchard 在 Bytescout 上发表了这篇题为“2023 年前关注的前 22 名人工智能影响者”的文章！我们认识这份名单上的大多数人，路易斯是其中的一员，我们非常感激和激动。看看吧，关注一下那里的其他了不起的人！
+
+3. [你们都听说过，也尝试过稳定扩散，但到底是什么呢？](/latent-diffusion-models-the-architecture-behind-stable-diffusion-434ba7d91108) 最近像 DALLE、Imagen、Midjourney 这些超级强大的形象模特有什么共同点？除了它们高昂的计算成本、巨大的训练时间和共享的炒作之外，它们都基于同一个机制:扩散。扩散模型最近在大多数图像任务中取得了最先进的结果，包括使用 DALLE 的文本到图像，以及许多其他与图像生成相关的任务，如图像修补、风格转换或图像超分辨率。但是什么是扩散，它是如何工作的？文章中了解更多。
 
 ## 本周最有趣的报纸
 
-1.  [使用扩散模型从笔画和草图自适应生成逼真的图像](https://arxiv.org/pdf/2208.12675.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) “一个统一的框架，支持对基于扩散模型从草图和笔画合成的图像进行三维控制[利用该框架，用户可以]不仅决定输入笔画和草图的忠实度，还决定逼真度。”
-2.  [自然会话语音的话轮预测](https://arxiv.org/pdf/2208.13321.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 虽然流式语音助理系统已经在许多应用中使用，但它对于单向讨论和基本的问答非自然交互来说仅仅是强大的。如你所知，如果你停下来思考或者不小心重复单词，效果会很差。他们提出了一个建立在端到端(E2E)语音识别器之上的话轮预测器，以帮助流畅、“真实”的讨论。
-3.  [花木兰:音乐音频和自然语言的联合嵌入](https://arxiv.org/pdf/2208.12415.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 花木兰:“首次尝试将音乐音频直接链接到不受约束的自然语言音乐描述的新一代声学模型。”“人类听众更喜欢经过 MSG 后处理的低音和鼓的源估计。”
+1. [使用扩散模型从笔画和草图自适应生成逼真的图像](https://arxiv.org/pdf/2208.12675.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) “一个统一的框架，支持对基于扩散模型从草图和笔画合成的图像进行三维控制[利用该框架，用户可以]不仅决定输入笔画和草图的忠实度，还决定逼真度。”
+
+2. [自然会话语音的话轮预测](https://arxiv.org/pdf/2208.13321.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 虽然流式语音助理系统已经在许多应用中使用，但它对于单向讨论和基本的问答非自然交互来说仅仅是强大的。如你所知，如果你停下来思考或者不小心重复单词，效果会很差。他们提出了一个建立在端到端(E2E)语音识别器之上的话轮预测器，以帮助流畅、“真实”的讨论。
+
+3. [花木兰:音乐音频和自然语言的联合嵌入](https://arxiv.org/pdf/2208.12415.pdf?utm_campaign=Your%20Daily%20AI%20Research%20tl%3Bdr&utm_medium=email&utm_source=Revue%20newsletter) 花木兰:“首次尝试将音乐音频直接链接到不受约束的自然语言音乐描述的新一代声学模型。”“人类听众更喜欢经过 MSG 后处理的低音和鼓的源估计。”
 
 *享受这些论文和新闻摘要？* [*在你的收件箱里获取每日回顾*](https://www.linkedin.com/newsletters/what-s-ai-daily-research-tl-dr-6935956459641876480/) *！*
 

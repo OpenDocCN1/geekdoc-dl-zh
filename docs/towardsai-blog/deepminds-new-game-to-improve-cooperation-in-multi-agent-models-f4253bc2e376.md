@@ -1,3 +1,5 @@
+
+
 # DeepMind 改进多智能体模型合作的新游戏
 
 > 原文：<https://pub.towardsai.net/deepminds-new-game-to-improve-cooperation-in-multi-agent-models-f4253bc2e376?source=collection_archive---------0----------------------->
@@ -55,3 +57,4 @@ thesequence.substack.com](https://thesequence.substack.com/)
 图片来源:DeepMind
 
 隐藏议程是一个非常有趣的游戏环境，可以在多智能体模型中实现合作行为。根据定义，隐藏议程包括使用隐藏的动机(投票)和需要将该信息纳入代理的政策。我们应该看到隐藏议程已经成为 DeepMind 训练多智能体强化学习模型的重要组成部分。
+

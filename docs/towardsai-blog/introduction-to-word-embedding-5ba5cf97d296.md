@@ -1,10 +1,12 @@
+
+
 # 单词嵌入简介
 
 > 原文：<https://pub.towardsai.net/introduction-to-word-embedding-5ba5cf97d296?source=collection_archive---------1----------------------->
 
 ## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)，[自然语言处理](https://towardsai.net/p/category/nlp)
 
-## 利用深度学习实现自然语言处理中的单词嵌入。
+## 利用深度学习实现自然语言处理中的单词嵌入
 
 ![](img/be9283e9f626cb809a96d1b4827d72d4.png)
 
@@ -26,18 +28,18 @@
 
 上图显示了动物可爱程度和大小的矢量表示。我们可以看到，在相似性质的基础上，词与词之间存在着语义关系。很难描述单词之间的高维度关系，但是背后的数学原理是一样的，所以在高维度中也是一样的。
 
-# **相似度矩阵**
+# 相似度矩阵
 
-它用于计算向量空间中向量之间的距离。它测量向量空间中两个数据点之间的相似性或距离。这使我们能够捕捉到以相似方式使用的单词，从而使相似的表达自然地捕捉到它们的意思。有许多相似性矩阵可用，但我们将讨论**欧几里德距离**和**余弦相似性。**
+它用于计算向量空间中向量之间的距离。它测量向量空间中两个数据点之间的相似性或距离。这使我们能够捕捉到以相似方式使用的单词，从而使相似的表达自然地捕捉到它们的意思。有许多相似性矩阵可用，但我们将讨论**欧几里德距离**和**余弦相似性**。
 
 ## 欧几里得距离
 
 > 计算两个数据点在向量空间中有多远的一种方法是计算欧几里德距离。
 
 ```
-**import** **math**
-**def** distance2d(x1, y1, x2, y2):
-    **return** math.sqrt((x1 - x2)**2 + (y1 - y2)**2)
+import math
+def distance2d(x1, y1, x2, y2):
+    return math.sqrt((x1 - x2)**2 + (y1 - y2)**2)
 ```
 
 因此，上面图像示例中“水豚”(70，30)和“熊猫”(74，40)之间的距离:
@@ -63,17 +65,16 @@ cos_sim = dot(a, b)/(norm(a)*norm(b))
 
 # 现在的问题是什么是单词嵌入，我们为什么要使用它们？
 
-简单来说，它们是句子、文档等中单词的向量表示。,
+简单来说，它们是句子、文档等中单词的向量表示。
 
-单词嵌入是数字向量形式的单词的学习表示。它从文本语料库中学习预定义的固定大小词汇的密集分布表示。单词嵌入表示能够揭示单词之间的许多隐藏关系。例如，vector(“国王”)— vector(“领主”)类似于 vector(“女王”)— vector(“公主”)
+单词嵌入是数字向量形式的单词的学习表示。它从文本语料库中学习预定义的固定大小词汇的密集分布表示。单词嵌入表示能够揭示单词之间的许多隐藏关系。例如，`vector("国王") — vector("领主")`类似于`vector("女王") — vector("公主")`。
 
 这是对表示单词的传统方法的改进，例如**单词袋**模型，其产生大的稀疏向量，这在计算上不切实际地表示整个词汇。由于其庞大的词汇表，这些表示是稀疏的，并且给定的单词或文档将由主要由零值组成的大向量来表示，稀疏表示。
 
 > 从文本中学习单词嵌入的两种流行方法包括:
-> 
-> **1。Word2Vec** 。
-> 
-> **2。手套**。
+>
+> 1. **Word2Vec**
+> 2. **GloVe**
 
 有一些预先训练好的模型是在一个大的文本语料库上训练出来的。我们可以在用例中使用它们。
 
@@ -89,7 +90,7 @@ cos_sim = dot(a, b)/(norm(a)*norm(b))
 
 ### 卡格尔
 
-www.kaggle.com](https://www.kaggle.com/krystalliu152/imbd-movie-reviewnpl) 
+www.kaggle.com](https://www.kaggle.com/krystalliu152/imbd-movie-reviewnpl)
 
 ```
 import pandas as pd
@@ -107,7 +108,7 @@ from keras.layers.embeddings import Embedding
 
 ## 对所有文件进行整数编码
 
-在此之后，所有唯一的单词将由一个整数表示。为此，我们使用 Keras 中可用的 **one_hot** 函数。请注意， **vocab_size** 被指定为唯一字的总数，以确保每个字的**唯一整数编码**。
+在此之后，所有唯一的单词将由一个整数表示。为此，我们使用 Keras 中可用的 `one_hot` 函数。请注意，`vocab_size` 被指定为唯一字的总数，以确保每个字的**唯一整数编码**。
 
 **注意一件重要的事情，单词的整数编码在不同的文本中保持不变。在每一份文件中,“年”都用 23518 表示。**
 
@@ -125,9 +126,9 @@ I really didn't like this movie because it didn't really bring across the messag
 
 ## 填充文本(使文本具有相同的长度)
 
-**Keras 嵌入层要求所有单个文档长度相同。**因此，我们现在用 0 填充较短的文档。因此现在在 Keras 嵌入层中，**‘input _ length’**将等于具有最大长度或最大字数的文档的长度(即字数)。
+**Keras 嵌入层要求所有单个文档长度相同。**因此，我们现在用 0 填充较短的文档。因此现在在 Keras 嵌入层中，`input_length` 将等于具有最大长度或最大字数的文档的长度(即字数)。
 
-为了填充较短的文档，我使用了 Keras 库中的 **pad_sequences** 函数。
+为了填充较短的文档，我使用了 Keras 库中的 `pad_sequences` 函数。
 
 ```
 The maximum number of words in any document is :  1719
@@ -147,11 +148,9 @@ array([    0,     0,     0, ..., 32875, 18129, 60728])
 
 **嵌入层的参数—**
 
-**'Input_dim' =我们将选择的 vocab 大小**。它是词汇表中唯一单词的数量。
-
-**'Output_dim' =我们希望嵌入到**中的维数。每个单词可以用一个相同维数的向量来表示。
-
-**'输入长度' =最大文本长度**。它存储在示例中的`maxlen`变量中。
+- `input_dim` = 我们将选择的 vocab 大小。它是词汇表中唯一单词的数量。
+- `output_dim` = 我们希望嵌入到的维数。每个单词可以用一个相同维数的向量来表示。
+- `input_length` = 最大文本长度。它存储在示例中的 `maxlen` 变量中。
 
 ```
 Model: "sequential_1"
@@ -201,24 +200,23 @@ Testing Accuracy is 86.57500147819519
 
 # 参考
 
-1.  这是一个很好的基本理解单词向量的教程。
+1. 这是一个很好的基本理解单词向量的教程。
 
-2.
-
-[](https://keras.io/api/layers/core_layers/embedding/#embedding) [## Keras 文档:嵌入层
+2. [](https://keras.io/api/layers/core_layers/embedding/#embedding) [## Keras 文档:嵌入层
 
 ### 将正整数(索引)转换为固定大小的密集向量。例如[[4]，[20]]-->[[0.25，0.1]，[0.6，-0.2]]这个…
 
-keras.io](https://keras.io/api/layers/core_layers/embedding/#embedding) 
+keras.io](https://keras.io/api/layers/core_layers/embedding/#embedding)
 
-3.把 GloVe 和 Word2Vec 理解为预先训练好的单词嵌入。
+3. 把 GloVe 和 Word2Vec 理解为预先训练好的单词嵌入。
 
 [](https://machinelearningmastery.com/use-word-embedding-layers-deep-learning-keras/) [## 如何用 Keras 使用单词嵌入层进行深度学习——机器学习掌握
 
 ### 单词嵌入提供了单词及其相关含义的密集表示。它们比…有所改进
 
-machinelearningmastery.com](https://machinelearningmastery.com/use-word-embedding-layers-deep-learning-keras/) 
+machinelearningmastery.com](https://machinelearningmastery.com/use-word-embedding-layers-deep-learning-keras/)
 
 谢谢你的阅读。我希望这有助于您理解单词嵌入及其在自然语言处理(NLP)中的重要性。
 
 跟我上 [**中**](https://medium.com/@bharatchoudhary817) 。一如既往，我欢迎反馈和建设性的批评，您可以通过 [**Linkedin**](http://www.linkedin.com/in/bharat-choudhary-9530) 联系我。
+

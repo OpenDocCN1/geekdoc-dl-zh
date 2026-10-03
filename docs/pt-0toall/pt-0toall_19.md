@@ -1,9 +1,8 @@
-# 13.3 字符循环神经网络
 
 # 13.3 字符循环神经网络
 
 ```
- # https://github.com/spro/practical-pytorch
+# https://github.com/spro/practical-pytorch
 import torch
 import torch.nn as nn
 from torch.autograd import Variable
@@ -144,5 +143,5 @@ if __name__ == '__main__':
             if i % 100 == 0:
                 print('[(%d %d%%) loss: %.4f]' %
                       (epoch, epoch / n_epochs * 100, loss))
-                print(generate(decoder, 'Wh', 100), '\n') 
+                print(generate(decoder, 'Wh', 100), '\n')
 ```

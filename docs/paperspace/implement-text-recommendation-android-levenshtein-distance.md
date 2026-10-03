@@ -1,3 +1,4 @@
+
 # 如何利用 Levenshtein 距离在 Android 上实现文本推荐
 
 > 原文：<https://blog.paperspace.com/implement-text-recommendation-android-levenshtein-distance/>
@@ -6,17 +7,17 @@
 
 在本教程中，我们将使用名为 Kivy 的跨平台 Python 框架构建一个 Android 应用程序，用于在用户键入时推荐文本。如果目标单词在推荐列表中可用，用户可以只选择它而不用写下它的所有字符。该教程首先简要概述了如何构建桌面 Kivy 应用程序，然后开始为 Android 构建文本推荐应用程序。
 
-以下是概要:
+以下是概要：
 
-*   准备 Kivy 开发环境
-*   构建一个简单的桌面 Kivy 应用程序
-*   导出 Android 应用程序
-*   Levenshtein 距离的 Python 实现
-*   构建 Android 文本推荐应用程序
+- 准备 Kivy 开发环境
+- 构建一个简单的桌面 Kivy 应用程序
+- 导出 Android 应用程序
+- Levenshtein 距离的 Python 实现
+- 构建 Android 文本推荐应用程序
 
-请注意，本教程是建立在另外两个基础之上的。要深入了解 Levenshtein 距离以及如何计算它，请查看[使用 Levenshtein 距离](https://blog.paperspace.com/measuring-text-similarity-using-levenshtein-distance/)测量文本相似性。在第 2 部分中，我们将看到如何用 Python 实现[Levenshtein 距离。](https://blog.paperspace.com/implementing-levenshtein-distance-word-autocomplete-autocorrect/)
+请注意，本教程是建立在另外两个基础之上的。要深入了解 Levenshtein 距离以及如何计算它，请查看[使用 Levenshtein 距离](https://blog.paperspace.com/measuring-text-similarity-using-levenshtein-distance/)测量文本相似性。在第 2 部分中，我们将看到如何用 Python 实现[Levenshtein 距离](https://blog.paperspace.com/implementing-levenshtein-distance-word-autocomplete-autocorrect/)。
 
-## **准备 Kivy 开发环境**
+## 准备 Kivy 开发环境
 
 像任何其他 Python 库一样，您可以使用`pip`安装程序安装 Kivy。您需要做的就是发出下面的命令。如果你使用 Python 3，记得用`pip3`代替`pip`。该命令适用于所有桌面平台，使您能够用 Python 创建跨平台的桌面应用程序。要在 Kivy 应用之外构建 Android 应用，必须使用 Linux。
 
@@ -56,11 +57,11 @@ virtualenv --no-site-packages KivyVirtualEnv
 
 在确保一切按预期运行后，我们可以继续构建一个简单的 Kivy 应用程序。
 
-## **构建一个简单的桌面 Kivy 应用**
+## 构建一个简单的桌面 Kivy 应用
 
-Kivy 很容易学会用 GUI 构建 Python 应用程序。如果你想更全面地了解 Kivy 入门，你可以阅读我的书[使用 Kivy 和 Android Studio 在 Python 中构建 Android 应用程序:使用 Pyjnius、Plyer 和 Buildozer](https://www.amazon.com/Building-Android-Python-Using-Studio-ebook/dp/B07Z4LZHX9) ，这本书从头开始构建桌面和 Android 应用程序。
+Kivy 很容易学会用 GUI 构建 Python 应用程序。如果你想更全面地了解 Kivy 入门，你可以阅读我的书[使用 Kivy 和 Android Studio 在 Python 中构建 Android 应用程序：使用 Pyjnius、Plyer 和 Buildozer](https://www.amazon.com/Building-Android-Python-Using-Studio-ebook/dp/B07Z4LZHX9)，这本书从头开始构建桌面和 Android 应用程序。
 
-下面的代码实现了一个基本的 Kivy 应用程序，其中 GUI 只包含一个按钮。创建一个 Kivy 应用程序所需要做的就是创建一个新的类(在这个例子中是`KivyApp`),它从 Kivy 扩展了`kivy.app.App`类。在那之后，你只需要实现方法`build()`,它保存出现在屏幕上的 GUI 部件。在这种情况下，只有一个按钮小部件被创建为来自`kivy.uix.button.Button`类的实例。在类构造函数内部，参数`text`被设置为`Hello`。
+下面的代码实现了一个基本的 Kivy 应用程序，其中 GUI 只包含一个按钮。创建一个 Kivy 应用程序所需要做的就是创建一个新的类（在这个例子中是`KivyApp`），它从 Kivy 扩展了`kivy.app.App`类。在那之后，你只需要实现方法`build()`，它保存出现在屏幕上的 GUI 部件。在这种情况下，只有一个按钮小部件被创建为来自`kivy.uix.button.Button`类的实例。在类构造函数内部，参数`text`被设置为`Hello`。
 
 ```py
 import kivy.app
@@ -75,7 +76,7 @@ app = KivyApp()
 app.run()
 ```
 
-如果这段代码保存在一个名为`main.py`的文件中，那么您可以按照下一个命令照常运行它:
+如果这段代码保存在一个名为`main.py`的文件中，那么您可以按照下一个命令照常运行它：
 
 ```py
 python3 main.py
@@ -87,11 +88,11 @@ python3 main.py
 
 现在我们有了一个在桌面上运行的基本 Kivy 应用程序，让我们在下一节中导出 Android 应用程序。
 
-## **导出安卓应用**
+## 导出安卓应用
 
 有一个名为 [python-for-android](https://github.com/kivy/python-for-android) 的项目，旨在从 Kivy 中导出一个 android 应用程序。这个项目的顶端是一个名为 [Buildozer](https://github.com/kivy/buildozer) 的工具，只需三个步骤就可以轻松导出 Android 应用程序。
 
-第一步是使用`pip`安装 Buildozer，如下所示:
+第一步是使用`pip`安装 Buildozer，如下所示：
 
 ```py
 pip3 install buildozer 
@@ -105,7 +106,7 @@ buildozer init
 
 该文件中的一些字段包括用于保存 Android 应用程序标题的`title`；`package.name`代表包的名称；`orientation`指定方向是横向还是纵向；`requirements`，它保存了要打包到 Android 应用程序中的库的列表；还有更多。稍后，我们将需要把`NumPy`库打包到 Android 应用程序中，因此它必须被列为一个需求。
 
-在导出 Android 应用程序之前，您必须确保 Kivy 应用程序的代码保存在名为`main.py`的文件中，并且该文件位于`buildozer.spec`文件旁边的应用程序文件夹的根目录中。如果 app 文件夹名为`app`，那么项目的层次结构如下:
+在导出 Android 应用程序之前，您必须确保 Kivy 应用程序的代码保存在名为`main.py`的文件中，并且该文件位于`buildozer.spec`文件旁边的应用程序文件夹的根目录中。如果 app 文件夹名为`app`，那么项目的层次结构如下：
 
 ```py
 app
@@ -113,7 +114,7 @@ app
    buildozer.init
 ```
 
-构建 Android 应用程序和创建 APK 文件的最后一步是发出以下命令来创建调试 APK:
+构建 Android 应用程序和创建 APK 文件的最后一步是发出以下命令来创建调试 APK：
 
 ```py
 buildozer android debug
@@ -137,7 +138,7 @@ app
 
 现在我们能够从 Kivy 应用程序中创建一个 Android 应用程序。下一节讨论 Python 中的 Levenshtein 距离实现。
 
-## **Levenshtein 距离的 Python 实现**
+## Levenshtein 距离的 Python 实现
 
 在之前一篇名为[实现单词自动完成和自动更正的 Levenshtein 距离](https://blog.paperspace.com/implementing-levenshtein-distance-word-autocomplete-autocorrect)的文章中，Levenshtein 距离是用 Python 实现的。下面列出了代码，其中一个名为`levenshteinDistanceMatrix()`的函数接受两个表示单词的参数。该函数返回这两个单词之间的距离。距离越短，单词越相似。
 
@@ -182,7 +183,7 @@ print(levenshteinDistanceMatrix("cane", "man"))
 2.0
 ```
 
-上一篇教程还构建了一个名为`calcDictDistance`的函数，它接受两个参数:`word`和`numWords`。该函数通过调用`levenshteinDistanceMatrix()`函数来计算`word`和字典之间的距离，并返回最近单词的列表。列表中的字数根据`numWord`参数中的值设置。例如，`calcDictDistance("conr", 4)`只返回与单词`conr`最近的 4 个单词。
+上一篇教程还构建了一个名为`calcDictDistance`的函数，它接受两个参数：`word`和`numWords`。该函数通过调用`levenshteinDistanceMatrix()`函数来计算`word`和字典之间的距离，并返回最近单词的列表。列表中的字数根据`numWord`参数中的值设置。例如，`calcDictDistance("conr", 4)`只返回与单词`conr`最近的 4 个单词。
 
 下面是`calcDictDistance()`函数的实现。使用的字典只是一个名为`1-1000.txt`的包含 1000 个单词的文本文件。该文件可在[此链接](https://gist.github.com/deekayen/4148741)下载。
 
@@ -222,12 +223,12 @@ print(calcDictDistance("conr", 4))
 
 到目前为止，我们已经介绍了如何创建一个 Kivy 应用程序，如何构建一个 Android 应用程序并导出 APK，以及如何用 Python 实现 Levenshtein 距离。在下一节中，我们将使用所有这些来创建一个向用户推荐文本的 Android 应用程序。
 
-## **打造安卓文字推荐 App**
+## 打造安卓文字推荐 App
 
-首先，我们需要通过放置以下 Kivy 小部件来创建应用程序的 GUI:
+首先，我们需要通过放置以下 Kivy 小部件来创建应用程序的 GUI：
 
-*   用户可以在其中输入单词的文本字段。
-*   显示推荐的按钮(仅使用 3 个按钮来显示与用户输入最接近的 3 个单词)
+- 用户可以在其中输入单词的文本字段。
+- 显示推荐的按钮（仅使用 3 个按钮来显示与用户输入最接近的 3 个单词）
 
 下面列出了用这 4 个小部件创建屏幕的 Kivy 代码。
 
@@ -273,11 +274,13 @@ app.run()
 self.textInput.bind(text=self.calcDictDistance)
 ```
 
-`calcDictDistance()`方法接受 3 个参数:
+`calcDictDistance()`方法接受 3 个参数：
 
-1.  `self`:`KivyApp`类的实例。
-2.  `widget`:小部件`TextInput`的实例。
-3.  `text`:当前`TextInput`小工具中的文本值。
+1. `self`：`KivyApp`类的实例。
+2. `widget`：小部件`TextInput`的实例。
+3. `text`：当前`TextInput`小工具中的文本值。
+
+
 
 为了适应这些变化，`calcDictDistance()`编辑如下。请注意，`levenshteinDistanceMatrix()`方法将保持不变。
 
@@ -460,7 +463,7 @@ APK 导出后，只需将其安装在 Android 设备上。下图显示了安装�
 
 ![](img/9f5e2ce4a70a0af181654c3ce0c19038.png)
 
-## **结论**
+## 结论
 
 本教程使用开源 Python 框架 Kivy 来构建一个 Android 应用程序，该应用程序使用 Levenshtein 距离向用户推荐文本。
 

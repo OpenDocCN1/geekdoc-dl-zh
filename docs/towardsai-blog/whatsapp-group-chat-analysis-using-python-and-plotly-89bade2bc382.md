@@ -1,3 +1,4 @@
+
 # 使用 Python 和 Plotly 的 Whatsapp 群聊分析
 
 > 原文：<https://pub.towardsai.net/whatsapp-group-chat-analysis-using-python-and-plotly-89bade2bc382?source=collection_archive---------0----------------------->
@@ -26,17 +27,17 @@
 
 让我们只考虑文本中的一行(我们称之为“原始文本”)，看看如何从中提取相关的列:
 
-2017 年 6 月 18 日，晚上 9:47——Teja Kura:为什么你有两个号码？
+`2017 年 6 月 18 日，晚上 9:47——Teja Kura:为什么你有两个号码？`
 
 在我们的示例文本行中，我们的主要目标是将原始消息自动分解成 4 个标记。
 
-{日期}，{时间}—{作者}:{消息}
+`{日期}，{时间}—{作者}:{消息}`
 
-{18/06/17}，{晚上 9:47 }—{ Teja }:{为什么你有两个号码？}
+`{18/06/17}，{晚上 9:47 }—{ Teja }:{为什么你有两个号码？}`
 
 可能会有消息多于一行的情况。这看起来像—
 
-2019 年 4 月 1 日，晚上 8:30—Vishal gur rala:下载所需的 PDF 或 JPG 格式的文件。
+`2019 年 4 月 1 日，晚上 8:30—Vishal gur rala:下载所需的 PDF 或 JPG 格式的文件。`
 
 因此，我们需要编写一个函数来检测每行是否以日期开头。如果是这样，这意味着这是一个独特的信息。然后，我们可以提取日期、时间、作者和消息。下面的代码检查每一行是否以日期和时间开始，然后将该行分成日期、时间、作者和消息标记。它还创建了一个数据框，将上述四个令牌作为四个单独的列。
 
@@ -69,7 +70,8 @@ df = df.dropna()
 现在让我们将文本消息和媒体消息分成两个独立的数据帧。`messages_df`将只包含短信。
 
 ```
-media_messages_df = df[df['Message'] == '<Media omitted>']messages_df = df.drop(media_messages_df.index)
+media_messages_df = df[df['Message'] == '<Media omitted>']
+messages_df = df.drop(media_messages_df.index)
 ```
 
 计算每个作者在每条消息中使用的字母和单词的数量可能会很有趣。因此，让我们使用以下代码向数据帧添加两个新列，称为“字母计数”和“单词计数”:
@@ -79,7 +81,7 @@ messages_df['Letter_Count'] = messages_df['Message'].apply(lambda s : len(s))
 messages_df['Word_Count'] = messages_df['Message'].apply(lambda s : len(s.split(' ')))
 ```
 
-我们的 messages_df 数据帧现在看起来像这样。
+我们的`messages_df`数据帧现在看起来像这样。
 
 ![](img/9fae6aa41f2d0231adeb07008ded6f8d.png)
 
@@ -102,7 +104,9 @@ messages_df['Word_Count'] = messages_df['Message'].apply(lambda s : len(s.split(
 ```
 total_emojis_list = list(set([a for b in messages_df.emoji for a in b]))
 total_emojis = len(total_emojis_list)
-print(total_emojis)# Output:
+print(total_emojis)
+
+# Output:
 # 185
 ```
 
@@ -142,7 +146,9 @@ Plotly 的主要优点是情节在视觉上很吸引人，而且具有互动性�
 
 ```
 text = " ".join(review for review in messages_df.Message)
-print ("There are {} words in all the messages.".format(len(text)))# OUTPUT - 
+print ("There are {} words in all the messages.".format(len(text)))
+
+# OUTPUT - 
 # There are 687467 words in all the messages.
 ```
 
@@ -162,7 +168,10 @@ print ("There are {} words in all the messages.".format(len(text)))# OUTPUT -
 
 ```
 date_df = messages_df.groupby("Date").sum()
-date_df.reset_index(inplace=True)fig = px.line(date_df, x="Date", y="MessageCount", title='Number of Messages as time moves on.')fig.update_xaxes(nticks=20)
+date_df.reset_index(inplace=True)
+
+fig = px.line(date_df, x="Date", y="MessageCount", title='Number of Messages as time moves on.')
+fig.update_xaxes(nticks=20)
 fig.show()
 ```
 
@@ -195,7 +204,8 @@ plt.ylabel('Date')
 与日期类似，我们也可以在时间列上应用`value_counts`方法。
 
 ```
-messages_df['Time'].value_counts().head(10).plot.barh() plt.xlabel('Number of messages')
+messages_df['Time'].value_counts().head(10).plot.barh() 
+plt.xlabel('Number of messages')
 plt.ylabel('Time')
 ```
 
@@ -206,6 +216,7 @@ plt.ylabel('Time')
 **重大更新！！！—在收到许多关于兼容性问题的回复后，我创建了一个 web 应用程序，您只需上传您的聊天文件并进行分析即可！！**
 
 **Web App 链接** — [Whatsapp 群聊分析器](https://group-whatsapp-analyzer.herokuapp.com/)
+
 **文章链接**关于我是如何创建这个 App 的。点击[这里](https://medium.com/towards-artificial-intelligence/whatsapp-group-chat-analysis-part-ii-efd7d4d0b051)
 
 # 结论

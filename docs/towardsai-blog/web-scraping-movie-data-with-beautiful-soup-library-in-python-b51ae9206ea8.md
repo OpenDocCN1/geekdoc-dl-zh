@@ -1,4 +1,5 @@
-# 用 python 中漂亮的汤库进行电影数据的 Web 抓取
+
+# 用 Python 中漂亮的汤库进行电影数据的 Web 抓取
 
 > 原文：<https://pub.towardsai.net/web-scraping-movie-data-with-beautiful-soup-library-in-python-b51ae9206ea8?source=collection_archive---------2----------------------->
 
@@ -12,7 +13,7 @@
 
 在本文中，我们将尝试借助一个漂亮的汤库来删除电影的细节。这个库对于从 HTML 页面抓取数据和解析器非常有用。
 
-下面显示了我们将收集到的电影细节的链接:
+下面显示了我们将收集到的电影细节的链接：
 
 ```
 [http://www.imdb.com/search/title?release_date=2021&sort=num_votes,desc&page=1](http://www.imdb.com/search/title?release_date=2021&sort=num_votes,desc&page=1)
@@ -68,7 +69,7 @@ first_movie.div#output:
 </h3>
 ```
 
-如果我们在上面的代码中看到，h3 标题标签包含了锚标签中的电影名称。因此，我们需要从锚标签中获取电影名称。
+如果我们在上面的代码中看到，`h3`标题标签包含了锚标签中的电影名称。因此，我们需要从锚标签中获取电影名称。
 
 ```
 first_movie.h3.a#output:
@@ -77,7 +78,7 @@ first_name#output:
 "Zack Snyder's Justice League"
 ```
 
-我们得到了第一部电影的名字，现在我们将试着找到上映的年份。h3 标题标记内的年份是 span 标记。
+我们得到了第一部电影的名字，现在我们将试着找到上映的年份。`h3`标题标记内的年份是`span`标记。
 
 ```
 first_year = first_movie.h3.find('span', class_ = 'lister-item-year 
@@ -98,7 +99,7 @@ first_imdb#output:
 81
 ```
 
-为了找到电影的投票，我们需要检查 span 属性。
+为了找到电影的投票，我们需要检查`span`属性。
 
 ```
 first_votes = first_movie.find('span', attrs = {'name':'nv'})
@@ -176,11 +177,19 @@ test_df
 # 推荐文章
 
 1.[8 Python 的主动学习见解收集模块](/8-active-learning-insights-of-python-collection-module-6c9e0cc16f6b?source=friends_link&sk=4a5c9f9ad552005636ae720a658281b1)
+
 2。 [NumPy:图像上的线性代数](/numpy-linear-algebra-on-images-ed3180978cdb?source=friends_link&sk=d9afa4a1206971f9b1f64862f6291ac0)3。[Python 中的异常处理概念](/exception-handling-concepts-in-python-4d5116decac3?source=friends_link&sk=a0ed49d9fdeaa67925eac34ecb55ea30)
+
 4。[熊猫:处理分类数据](/pandas-dealing-with-categorical-data-7547305582ff?source=friends_link&sk=11c6809f6623dd4f6dd74d43727297cf)
+
 5。[超参数:机器学习中的 RandomSeachCV 和 GridSearchCV](/hyper-parameters-randomseachcv-and-gridsearchcv-in-machine-learning-b7d091cf56f4?source=friends_link&sk=cab337083fb09601114a6e466ec59689)
+
 6。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+
 7 全面讲解了线性回归。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+
 充分解释了 Logistic 回归 8。[数据分发使用 Numpy 与 Python](/data-distribution-using-numpy-with-python-3b64aae6f9d6?source=friends_link&sk=809e75802cbd25ddceb5f0f6496c9803)
+
 9。[机器学习中的决策树 vs 随机森林](/decision-trees-vs-random-forests-in-machine-learning-be56c093b0f?source=friends_link&sk=91377248a43b62fe7aeb89a69e590860)
+
 10。[用 Python 实现数据预处理的标准化](/standardization-in-data-preprocessing-with-python-96ae89d2f658?source=friends_link&sk=f348435582e8fbb47407e9b359787e41)

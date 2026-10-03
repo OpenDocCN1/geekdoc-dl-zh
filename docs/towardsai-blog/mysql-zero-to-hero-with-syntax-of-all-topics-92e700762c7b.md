@@ -1,8 +1,10 @@
-# MySQL:零到英雄，包含所有主题的语法
+
+
+# MySQL：零到英雄，包含所有主题的语法
 
 > 原文：<https://pub.towardsai.net/mysql-zero-to-hero-with-syntax-of-all-topics-92e700762c7b?source=collection_archive---------1----------------------->
 
-## [编程](https://towardsai.net/p/category/programming)
+## 编程
 
 ## 数据库查询语言手册
 
@@ -12,37 +14,27 @@
 
 大家都在做数据，但是很多都不知道 MySQL，它是一个数据库管理系统。数据库是数据的集合，我们在其中存储数据，并且可以通过其他来源方便地访问。
 
-**第一部分:** MySQL 安装链接
+**第一部分：** MySQL 安装链接
 
-**第二节:**创建数据库、表格和插入数据
+**第二节：** 创建数据库、表格和插入数据
 
-**第 3 节:**MySQL 中的语句和操作符
+**第 3 节：** MySQL 中的语句和操作符
 
-**第四节:**正则表达式和命令
+**第四节：** 正则表达式和命令
 
-**第五节:**加入
+**第五节：** 加入
 
-**第 6 节:**字符串和日期/时间函数
+**第 6 节：** 字符串和日期/时间函数
 
-[](https://medium.com/towards-artificial-intelligence/python-zero-to-hero-with-examples-c7a5dedb968b) [## Python:从零到英雄(带示例)
+## 第一节：安装链接
 
-### python 初学者手册指南
+对于 MySQL 实践，请从这里下载 MySQL workbench：
 
-medium.com](https://medium.com/towards-artificial-intelligence/python-zero-to-hero-with-examples-c7a5dedb968b) 
+链接：[MySQL 工作台](https://dev.mysql.com/downloads/installer/)
 
-# 第一节:
+## 第二节：创建数据库
 
-## 安装链接
-
-对于 MySQL 实践，请从这里下载 MySQL workbench:
-
-链接: [MySQL 工作台](https://dev.mysql.com/downloads/installer/)
-
-# 第二节:
-
-## 创建数据库
-
-使用如下所示的命令在 MySQL 中创建数据库:
+使用如下所示的命令在 MySQL 中创建数据库：
 
 ```
 create database employees;
@@ -60,7 +52,7 @@ create database employees;
 
 我们必须创建一个带有列名的表，在这个表中，我们以不同数据类型的行和列的形式写入信息/记录。
 
-为了创建表，我们考虑表名、列名及其数据类型。创建表格的命令。
+为了创建表，我们考虑表名、列名及其数据类型。创建表格的命令：
 
 ```
 create table_name(
@@ -71,7 +63,7 @@ create table_name(
                   );
 ```
 
-示例:
+示例：
 
 ```
 create table employees(
@@ -91,14 +83,14 @@ create table employees(
 
 ## 在名为 employees 的表中插入数据
 
-句法
+句法：
 
 ```
 insert into table_name( col1, col2, ....)
 values(value1, value2, ...);
 ```
 
-示例:
+示例：
 
 ```
 insert into employees(Id, Name, Department, Age, Gender, DOB, phone)
@@ -107,26 +99,30 @@ values(1, "Amit", "R&D", 25, "M", "2000-1-1","363463625");
 
 为了插入多行，可以在查询中添加更多的值。
 
-# 第三节:
+## 第三节：声明
 
-## 声明
-
-插入数据后，下一阶段通过 SELECT 命令查看不同的表数据。如果我们想看到一些列名，那么只写那些列名，如果我们想看到表中的所有列名，那么我们用星号(*)代替列名。
+插入数据后，下一阶段通过 `SELECT` 命令查看不同的表数据。如果我们想看到一些列名，那么只写那些列名，如果我们想看到表中的所有列名，那么我们用星号（`*`）代替列名。
 
 ```
 select Id, Name, Gender
-from employees;orselect *
 from employees;
 ```
 
-如果我们想给出列名的别名，那么我们在命令中使用‘AS’。
+或者：
+
+```
+select *
+from employees;
+```
+
+如果我们想给出列名的别名，那么我们在命令中使用 `AS`。
 
 ```
 select Id as Roll_number, Name as Person_name
 from employees;
 ```
 
-WHERE 子句用于查看条件数据，假设如果我们只想查看年龄超过 25 岁的雇员的信息，等等。
+`WHERE` 子句用于查看条件数据，假设如果我们只想查看年龄超过 25 岁的雇员的信息，等等。
 
 ```
 select col1, clo2, ...
@@ -134,9 +130,9 @@ from table_name
 where condition;
 ```
 
-## 经营者
+## 运算符
 
-**和运算符**
+**AND 运算符**
 
 这两个条件都必须为真，才能从表中获得正确的信息。
 
@@ -156,9 +152,9 @@ from table_name
 where condition1 OR condition2;
 ```
 
-**不算符**
+**NOT 运算符**
 
-在这个运算符中，结果不会显示使用 NOT 运算符的结果。
+在这个运算符中，结果不会显示使用 `NOT` 运算符的结果。
 
 ```
 select col1, clo2, ...
@@ -166,20 +162,25 @@ from table_name
 where NOT condition1 OR condition2;
 ```
 
-**换操作员**
+**IN 运算符**
 
-当我们使用 AND 或 OR 操作符时，查询变得有点长，所以我们使用 IN 操作符。
+当我们使用 `AND` 或 `OR` 操作符时，查询变得有点长，所以我们使用 `IN` 操作符。
 
 ```
 select col1, clo2, ...
 from table_name
-where Age = 18 or Age = 21;# with IN operator
+where Age = 18 or Age = 21;
+```
+
+使用 `IN` 运算符：
+
+```
 select col1, clo2, ...
 from table_name
 where Age IN(18,21);
 ```
 
-**间运算符**
+**BETWEEN 运算符**
 
 该运算符用于查找两个条件跨度之间的数据。
 
@@ -189,28 +190,25 @@ from table_name
 where col_name BETWEEN value1 AND value2;
 ```
 
-[](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e) [## NLP——使用 Python 从零到英雄
-
-### 学习自然语言处理基本概念的手册
-
-medium.com](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e) 
-
-# **第四节:**
-
-## 正则表达式
+## 第四节：正则表达式
 
 正则表达式用于在一些模式的帮助下寻找表达式。
 
-示例:
+示例：
 
 ```
 select col1, clo2, ...
 from table_name
-where col_name REGEXP pattern; or
+where col_name REGEXP pattern;
+```
+
+或者：
+
+```
 where col_name REGEXP 'Am';
 ```
 
-当我们编写模式' Am '时，它将显示该列中的所有记录。还有各种其他模式风格。
+当我们编写模式 `'Am'` 时，它将显示该列中的所有记录。还有各种其他模式风格。
 
 ```
 'Am' - search this pattern anywhere in the expression.
@@ -222,7 +220,7 @@ where col_name REGEXP 'Am';
 
 ## 命令
 
-**排序依据**
+**ORDER BY**
 
 这个命令为我们提供了一个按升序和降序排序的记录。
 
@@ -233,7 +231,7 @@ where col_name
 ORDER BY col_name;
 ```
 
-**为空**
+**IS NULL**
 
 有时，当我们创建大数据时，我们会忘记/遗漏一些条目或记录。该运算符将在数据/列中查找所有空/缺失的记录。
 
@@ -243,9 +241,9 @@ from table_name
 where col_name IS NULL;
 ```
 
-**极限值**
+**LIMIT**
 
-假设我们有非常大的数据，当我们使用星号' * '时，我们得到所有记录，但如果我们只想看到其中的一些记录，那么我们使用 LIMIT。
+假设我们有非常大的数据，当我们使用星号 `*` 时，我们得到所有记录，但如果我们只想看到其中的一些记录，那么我们使用 `LIMIT`。
 
 ```
 select col1, clo2, ...
@@ -254,9 +252,9 @@ where condition
 LIMIT number;              #LIMIT 100 (to see first 100 records)
 ```
 
-**更新**
+**UPDATE**
 
-有时候我们填写了不正确的数据，需要更新数据中的一些记录。然后我们对这些使用更新。
+有时候我们填写了不正确的数据，需要更新数据中的一些记录。然后我们对这些使用 `UPDATE`。
 
 ```
 UPDATE col_name
@@ -264,13 +262,11 @@ SET col1 = value1, col2 = value2, ....
 where condition;
 ```
 
-# **第五节:**
-
-## 连接
+## 第五节：连接
 
 **主键**
 
-主键仅用于获取唯一记录。我们也可以用 unique 关键字获得唯一的数据，但是我们只能将一列作为主键。主键没有空值。
+主键仅用于获取唯一记录。我们也可以用 `unique` 关键字获得唯一的数据，但是我们只能将一列作为主键。主键没有空值。
 
 ```
 create table employees(
@@ -338,11 +334,9 @@ FROM table1
 CROSS JOIN table2;
 ```
 
-# **第六节:**
+## 第六节：字符串函数
 
-## 字符串函数
-
-**上部**
+**UPPER**
 
 它用于区分所有字符串中的每个字符。
 
@@ -351,7 +345,7 @@ SELECT UPPER(Name)
 FROM employees;
 ```
 
-**降低**
+**LOWER**
 
 它用于将所有记录中的所有字母转换成小写字母。
 
@@ -360,7 +354,7 @@ SELECT LOWER(Name)
 FROM employees;
 ```
 
-**字符长度**
+**CHAR_LENGTH**
 
 它用于计算字符串的字符数。
 
@@ -371,7 +365,7 @@ FROM employees;
 
 ## 数据/时间函数
 
-**当前日期**
+**CURRENT_DATE**
 
 它用于显示当前日期。
 
@@ -379,7 +373,7 @@ FROM employees;
 Select Current_date();
 ```
 
-**系统日期**
+**SYSDATE**
 
 它用于显示当前日期和时间。
 
@@ -387,28 +381,34 @@ Select Current_date();
 Select SYSDATE();
 ```
 
-**现在**
+**NOW**
 
-它的用法也和 SYSDATE 一样。
+它的用法也和 `SYSDATE` 一样。
 
-**月**
+**MONTH**
 
 它用于从日期中找出月份。
 
 ```
-Select MONTH("2020-07-02 02:21:32") as Month#output:
+Select MONTH("2020-07-02 02:21:32") as Month
+```
+
+输出：
+
+```
 Month
 10
 ```
 
-# 结论
+## 结论
 
 MySQL 查询几乎在所有好公司的许多数据库管理系统中使用。
 
 我希望你喜欢这篇文章。通过我的 [LinkedIn](https://www.linkedin.com/in/data-scientist-95040a1ab/) 和 [twitter](https://twitter.com/amitprius) 联系我。
 
-# 推荐文章
+## 推荐文章
 
-1.  [NLP —用 Python 从零到英雄](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
+1. [NLP —用 Python 从零到英雄](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
 
 2. [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
+

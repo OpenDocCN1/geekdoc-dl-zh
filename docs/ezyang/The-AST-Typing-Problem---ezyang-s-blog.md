@@ -1,10 +1,4 @@
-<!--yml
 
-类别：未分类
-
-日期：2024 年 07 月 01 日 18:17:21
-
--->
 
 # AST 类型问题：ezyang 的博客
 
@@ -20,7 +14,6 @@ data Exp = Num Int
          | Lambda Var Exp
          | App Exp Exp
 data Type = TyInt | TyBool | TyArrow Type Type
-
 ```
 
 ### 单独的 IR，其中节点带有类型装饰
@@ -35,10 +28,9 @@ data TExp' = TNum Int
            | TIf TExp TExp TExp
            | TLambda Var TExp
            | TApp TExp TExp
-
 ```
 
-尽管（或许正因为）它的简单性，这种方法在许多编译器中非常受欢迎，特别是在 ML 社区中。一些例子包括 OCaml（parsetree/typedtree）、MLton（AST/CoreML）和 Ikarus Scheme。部分原因是从前端语言到类型化语言的转换还伴随着其他一些变化，当定义一个新的 AST 时，这些变化也可以结合在一起。
+尽管（或许正因为）它的简单性，这种方法在许多编译器中非常受欢迎，特别是在 ML 社区中。一些例子包括 OCaml（`parsetree`/`typedtree`）、MLton（`AST`/`CoreML`）和 Ikarus Scheme。部分原因是从前端语言到类型化语言的转换还伴随着其他一些变化，当定义一个新的 AST 时，这些变化也可以结合在一起。
 
 ### 可空字段
 
@@ -52,7 +44,6 @@ data TExp' = TNum Int
            | TIf TExp TExp TExp
            | TLambda Var TExp
            | TApp TExp TExp
-
 ```
 
 不再进行进一步评论。
@@ -68,7 +59,6 @@ data TExp = TNum Int
           | TIf TExp TExp TExp
           | TLambda Var Type TExp
           | TApp TExp TExp
-
 ```
 
 在这里，`TExp`和`Exp`之间的区别非常微小；`TLambda`用显式类型为绑定器进行了注释。就类型检查而言，这是一个天壤之别：我们不再需要查看 lambda 外部来确定绑定器可能是什么。
@@ -88,7 +78,6 @@ data ExpF a = Num Int
             | App a a
 newtype Exp = Exp (ExpF Exp)
 newtype TExp = TExp (ExpF TExp, Type)
-
 ```
 
 Coq 内核使用这种方法来定义其表达式类型，尽管它不用它来定义一个无类型的变体。
@@ -96,3 +85,4 @@ Coq 内核使用这种方法来定义其表达式类型，尽管它不用它来�
 ### （惰性）属性语法
 
 我不敢说我太理解这种方法，但它本质上是一种与通常的代数数据类型不同的编程模型，它将树的节点上的属性关联起来。在某种意义上，它可以被视为从 AST 节点到属性的记忆函数。许多编译器确实使用映射，但仅用于顶层声明。[[5]](http://lambda-the-ultimate.org/node/4170#comment-63903)
+

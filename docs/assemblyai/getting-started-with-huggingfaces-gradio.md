@@ -1,3 +1,5 @@
+
+
 # 拥抱脸的 Gradio 入门
 
 > 原文：<https://www.assemblyai.com/blog/getting-started-with-huggingfaces-gradio/>
@@ -11,8 +13,6 @@
 提交文件后，您将能够以一种易于理解的方式查看音频智能洞察，如自动突出显示、摘要和检测到的主题:
 
 <https://www.assemblyai.com/blog/content/media/2022/09/analysis.mp4>
-
-
 
 首先，我们将学习如何使用音频智能仪表板并解析结果，然后我们将学习如何使用拥抱脸的 Gradio 构建仪表板，最后我们将使用拥抱脸的空间部署仪表板。我们开始吧！
 
@@ -54,7 +54,7 @@ python app.py
 
 终端将显示一个可以访问该应用程序的本地 URL。在浏览器中输入此 URL 以访问应用程序。
 
-暗/亮模式注释
+**暗/亮模式注释**
 
 Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程序的默认外观。根据您的操作系统和浏览器，仪表板可能会以黑暗模式显示。在 Gradio 3.2 中，无法强制应用程序在 Python 中显示为主题或其他。然而，您可以通过运行`app.py`将`?__theme=light`附加到 URL 输出来强制使用轻量模式。
 
@@ -66,15 +66,11 @@ Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程�
 
 <https://www.assemblyai.com/blog/content/media/2022/09/api_key.mp4>
 
-
-
 现在回到[音频智能仪表板](https://huggingface.co/spaces/oconnoob/audio-intelligence-dashboard)并将你复制的密钥粘贴到 **API 密钥**字段。
 
 <https://www.assemblyai.com/blog/content/media/2022/09/key_paste.mp4>
 
-
-
-重要说明
+**重要说明**
 
 千万不要和任何人分享你的 API 密匙或者上传到 GitHub。您的密钥**与您的帐户唯一关联**，应该保密。
 
@@ -84,27 +80,36 @@ Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程�
 
 <https://www.assemblyai.com/blog/content/media/2022/09/audio_upload.mp4>
 
-
-
 ### 选择转录和音频智能选项
 
 既然我们已经指定了我们想要分析的音频，我们必须指定我们想要运行什么类型的分析。默认情况下选择所有选项，但您可以取消选择任何您不感兴趣的分析。关于每个选项的信息可以在下面的**描述**下拉列表中找到。
 
 ![](img/dbb3bb3a2e51c4748a2e7630bdee84c2.png)
 
-描述
+**描述**
 
 *   **转录选项**
+
     *   **[自动语言检测](https://www.assemblyai.com/docs/core-transcription#automatic-language-detection)** 会自动检测音频中所说的语言。
+
     *   **[说话人标签](https://www.assemblyai.com/docs/core-transcription#speaker-labels-speaker-diarization)** 会识别音频中不同的说话人，确定哪些句子是哪个说话人说的。
+
     *   **[过滤脏话](https://www.assemblyai.com/docs/core-transcription#profanity-filtering)** 将对识别出的脏话进行编辑。
+
 *   **音频智能选项**
+
     *   **[摘要](https://www.assemblyai.com/docs/audio-intelligence#auto-chapters-summarization)** 将生成音频的每个不同部分的摘要。
+
     *   **[自动高亮显示](https://www.assemblyai.com/docs/audio-intelligence#detect-important-phrases-and-words)** 将识别抄本中的关键词和短语。
+
     *   **[话题检测](https://www.assemblyai.com/docs/audio-intelligence#topic-detection-iab-classification)** 将决定音频中讨论哪些话题。
+
     *   **[实体检测](https://www.assemblyai.com/docs/audio-intelligence#entity-detection)** 将检测音频中的位置和组织等实体。
+
     *   **[情绪分析](https://www.assemblyai.com/docs/audio-intelligence#sentiment-analysis)** 将确定与抄本中的每个句子相关联的情绪的极性和程度。
+
     *   **[PII 编校](https://www.assemblyai.com/docs/audio-intelligence#pii-redaction)** 将编校个人身份信息(PII)。
+
     *   **[内容适度](https://www.assemblyai.com/docs/audio-intelligence#content-moderation)** 将决定音频中不同敏感话题的讨论程度。
 
 ### 使服从
@@ -126,7 +131,9 @@ Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程�
 你会注意到有几个值被修改了。特别是， **PII 修订**功能被设置为修订**药物**、**身体伤害**、**姓名**，以及**金额**。因此，
 
 1.  "*于是我摔了一跤，摔断了手腕*"已经被转录为"*于是我摔了一跤#### ## #####* "
+
 2.  "*花费了我将近 1000 美元*"已经被翻译成"*花费了我将近$ number，###* "
+
 3.  "*我不得不服用 Advil 整整一周*"已经被转录为"*我不得不服用#####整整一周*"
 
 此外，**过滤脏话**选项是抄本显示“*我的手腕仍然感觉像 s**** ”的原因。
@@ -178,7 +185,9 @@ Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程�
 第六个选项卡显示音频上[情感分析](https://www.assemblyai.com/docs/audio-intelligence#sentiment-analysis)的结果。抄本的每一句都是
 
 1.  突出显示**红色**为**负面**情绪
+
 2.  突出显示**绿色**表示**正面**情绪，或者
+
 3.  已经**没有突出**为**中立**的情绪。
 
 高光的不透明度对应于情绪的程度。
@@ -211,20 +220,23 @@ Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程�
 
 ### *摘要*
 
-*这就是使用[音频智能仪表板](https://huggingface.co/spaces/oconnoob/audio-intelligence-dashboard)对音频文件进行广泛深入分析的全部内容！请随意查看 [AssemblyAI 文档](https://www.assemblyai.com/docs/)以了解以上每个分析的更多信息。*
 
-*现在我们已经学习了仪表板的用法，让我们学习一下 **Gradio** 是如何工作的，为我们自己构建仪表板做准备。如果你已经熟悉了 Gradio，并想直接实现它，可以跳到[用 Gradio](#building-the-dashboard-ui-with-gradio) 构建仪表板 UI。*
 
-## *Gradio 简介*
 
-*在这一部分中，我们将先对 Gradio 进行简要概述，以便在深入研究音频智能仪表板实施之前，了解其结构/理念。*
+这就是使用[音频智能仪表板](https://huggingface.co/spaces/oconnoob/audio-intelligence-dashboard)对音频文件进行广泛深入分析的全部内容！请随意查看 [AssemblyAI 文档](https://www.assemblyai.com/docs/)以了解以上每个分析的更多信息。
 
-### *Gradio 概述*
+现在我们已经学习了仪表板的用法，让我们学习一下 **Gradio** 是如何工作的，为我们自己构建仪表板做准备。如果你已经熟悉了 Gradio，并想直接实现它，可以跳到[用 Gradio](#building-the-dashboard-ui-with-gradio) 构建仪表板 UI。
 
-*让我们来看一个非常基本的 Gradio 示例，其中我们实现了一个基本情感分析模型的应用程序。*
+## Gradio 简介
+
+在这一部分中，我们将先对 Gradio 进行简要概述，以便在深入研究音频智能仪表板实施之前，了解其结构/理念。
+
+### Gradio 概述
+
+让我们来看一个非常基本的 Gradio 示例，其中我们实现了一个基本情感分析模型的应用程序。
 
 ```py
-*`import gradio as gr
+import gradio as gr
 
 def analyze_sentiment(sentence):
     if "good" in sentence:
@@ -236,23 +248,23 @@ def analyze_sentiment(sentence):
 
 app = gr.Interface(fn=analyze_sentiment, inputs="text", outputs="label")
 
-app.launch()`*
+app.launch()
 ```
 
-*首先，我们定义了`analyze_sentiment`方法，这是我们的机器学习“模型”，它接受一个句子并返回一个情感分类`"positive"`、`"negative"`或`"neutral"`。接下来，我们用`[gr.Interface()](https://gradio.app/docs/#interface)`定义应用程序，指定构成“模型”的函数及其输入和输出类型。最后，我们简单地使用`app.launch()`来启动应用程序。*
+首先，我们定义了`analyze_sentiment`方法，这是我们的机器学习“模型”，它接受一个句子并返回一个情感分类`"positive"`、`"negative"`或`"neutral"`。接下来，我们用`gr.Interface()`定义应用程序，指定构成“模型”的函数及其输入和输出类型。最后，我们简单地使用`app.launch()`来启动应用程序。
 
-*运行上述脚本后，您可以访问应用程序的本地 URL 将显示在终端中。将此 URL 粘贴到浏览器中以打开应用程序。然后，您可以放入一个示例输入，并查看模型产生的输出*
+运行上述脚本后，您可以访问应用程序的本地 URL 将显示在终端中。将此 URL 粘贴到浏览器中以打开应用程序。然后，您可以放入一个示例输入，并查看模型产生的输出
 
-*![](img/1ff29cf11b759ff50173e2ff22bfd56a.png)*
+![](img/1ff29cf11b759ff50173e2ff22bfd56a.png)
 
-*这就是用 Gradio 构建一个简单应用程序的全部内容！*
+这就是用 Gradio 构建一个简单应用程序的全部内容！
 
-### *Gradio 块*
+### Gradio 块
 
-*对于更复杂的应用，Gradio 提供了一个更低级的 **[块](https://gradio.app/blocks_and_event_listeners/)** API，允许更精细的控制。我们将使用积木来构建音频智能仪表板，现在让我们熟悉一下吧。上面的应用程序是用下面的代码块重新创建的:*
+对于更复杂的应用，Gradio 提供了一个更低级的 [块](https://gradio.app/blocks_and_event_listeners/) API，允许更精细的控制。我们将使用积木来构建音频智能仪表板，现在让我们熟悉一下吧。上面的应用程序是用下面的代码块重新创建的:
 
 ```py
-*`import gradio as gr
+import gradio as gr
 
 def analyze_sentiment(sentence):
     if "good" in sentence:
@@ -271,27 +283,29 @@ with gr.Blocks() as app:
                  inputs=sentence,
                  outputs=sentiment)
 
-app.launch()`*
+app.launch()
 ```
 
-*所有的代码都是一样的，除了用`with gr.Blocks() as app:`块替换了`app = gr.Interface(...)`行。我们在这个块中定义的所有东西都是应用程序的一个组件。我们实例化:*
+所有的代码都是一样的，除了用`with gr.Blocks() as app:`块替换了`app = gr.Interface(...)`行。我们在这个块中定义的所有东西都是应用程序的一个组件。我们实例化:
 
-1.  *一个`[gr.Textbox()](https://gradio.app/docs/#textbox)`元素，为我们输入的句子创建一个文本区域来输入或显示一个字符串*
-2.  *一个`[gr.Label()](https://gradio.app/docs/#label)`元素，为我们的输出情感分类创建一个显示分类标签的区域，以及*
-3.  *一个`[gr.Button()](https://gradio.app/docs/#button)`元素，创建一个可点击的按钮，用于运行情感分析。*
+1. 一个`gr.Textbox()`元素，为我们输入的句子创建一个文本区域来输入或显示一个字符串
 
-*实例化后，组件彼此之间没有任何关系。为了增加功能，我们添加了`submit.click()`方法，它告诉应用程序**当点击`submit`按钮**时该做什么。在我们的例子中，我们想要运行函数`analyze_sentiment`，使用`sentence`文本框作为输入，使用`sentiment`标签作为输出。运行该脚本会产生以下应用程序:*
+2. 一个`gr.Label()`元素，为我们的输出情感分类创建一个显示分类标签的区域，以及
 
-*![](img/e302e61ea450ad3b332c7587fb892ab5.png)*
+3. 一个`gr.Button()`元素，创建一个可点击的按钮，用于运行情感分析。
 
-*我们现在有了一个功能上等同于我们在上面的中使用的[方法的应用程序！](#gradio-overview)*
+实例化后，组件彼此之间没有任何关系。为了增加功能，我们添加了`submit.click()`方法，它告诉应用程序**当点击`submit`按钮**时该做什么。在我们的例子中，我们想要运行函数`analyze_sentiment`，使用`sentence`文本框作为输入，使用`sentiment`标签作为输出。运行该脚本会产生以下应用程序:
 
-### *梯度块-更精细的控制*
+![](img/e302e61ea450ad3b332c7587fb892ab5.png)
 
-*利用积木，我们可以变得更有创意。下面我们看到了上述块示例的修改版本。*
+我们现在有了一个功能上等同于我们在上面的中使用的[方法的应用程序！](#gradio-overview)
+
+### 梯度块-更精细的控制
+
+利用积木，我们可以变得更有创意。下面我们看到了上述块示例的修改版本。
 
 ```py
-*`import gradio as gr
+import gradio as gr
 
 def analyze_sentiment(sentence):
     if "good" in sentence:
@@ -314,85 +328,85 @@ with gr.Blocks() as app:
                  inputs=sentence,
                  outputs=sentiment)
 
-app.launch()`*
+app.launch()
 ```
 
-*让我们来看看每个修改和它做了什么。*
+让我们来看看每个修改和它做了什么。
 
-*首先，通过向`gr.Textbox()`构造函数添加关键字参数，我们可以向元素添加一个`label`，向文本框添加`placeholder`文本，通过向`gr.Label()`构造函数添加`visible=False`，我们可以使标签组件在默认情况下不可见。这是应用程序加载后的样子:*
+首先，通过向`gr.Textbox()`构造函数添加关键字参数，我们可以向元素添加一个`label`，向文本框添加`placeholder`文本，通过向`gr.Label()`构造函数添加`visible=False`，我们可以使标签组件在默认情况下不可见。这是应用程序加载后的样子:
 
-*![](img/eae9960f20df4e7ee9bd2ea1f044fcfb.png)*
+![](img/eae9960f20df4e7ee9bd2ea1f044fcfb.png)
 
-*接下来，不是在`analyze_sentiment`中返回一个字符串，而是返回`gr.Label.update()`方法，这允许我们更新一个`gr.Label`的特定属性。在我们的例子中，我们像以前一样更新了`value`,但是也指定了`visible=True`,以使组件在运行情感分析之后可见。这是提交一句话进行分析后 app 的样子:*
+接下来，不是在`analyze_sentiment`中返回一个字符串，而是返回`gr.Label.update()`方法，这允许我们更新一个`gr.Label`的特定属性。在我们的例子中，我们像以前一样更新了`value`,但是也指定了`visible=True`,以使组件在运行情感分析之后可见。这是提交一句话进行分析后 app 的样子:
 
-*![](img/f663f5a60c1f4776ec31284b46ee6a4e.png)*
+![](img/f663f5a60c1f4776ec31284b46ee6a4e.png)
 
-*`with gr.Row():`块告诉应用程序将文本框和标签组件并排放置，而不是默认布局的垂直放置。*
+`with gr.Row():`块告诉应用程序将文本框和标签组件并排放置，而不是默认布局的垂直放置。
 
-*现在我们了解了 Gradio 模块的工作原理，我们终于可以自己动手构建音频智能仪表板了！首先，我们将从定义用户界面(UI)开始，然后我们将实现功能。*
+现在我们了解了 Gradio 模块的工作原理，我们终于可以自己动手构建音频智能仪表板了！首先，我们将从定义用户界面(UI)开始，然后我们将实现功能。
 
-## *使用 Gradio 构建仪表板 UI*
+## 使用 Gradio 构建仪表板 UI
 
-*首先，让我们看一下我们是如何仅使用 Python 定义仪表板(UI)的。回想一下，UI 由`[with gr.Blocks() as demo:](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/bd160b7601a99535d0e9b332ccb1b90042e70b3d/app/app.py#L247)` [块](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/bd160b7601a99535d0e9b332ccb1b90042e70b3d/app/app.py#L247)中定义的所有 Gradio 组件组成。如果您对 UI 定义不感兴趣，想直接实现功能，请转到[将功能添加到仪表板](#adding-functionality-to-the-dashboard)部分。*
+首先，让我们看一下我们是如何仅使用 Python 定义仪表板(UI)的。回想一下，UI 由`with gr.Blocks() as demo:`块中定义的所有 Gradio 组件组成。如果您对 UI 定义不感兴趣，想直接实现功能，请转到[将功能添加到仪表板](#adding-functionality-to-the-dashboard)部分。
 
-*我们开始吧！*
+我们开始吧！
 
-### *介绍性 HTML 和 API 密钥*
+### 介绍性 HTML 和 API 密钥
 
-*首先，我们使用一些`[gr.HTML()](https://gradio.app/docs/#html)`组件来构建仪表板上的介绍块，如下所示。`gr.HTML()`允许我们在仪表板上定义任意的 HTML 元素。虽然仪表盘上显示的 HTML 细节超出了本教程的范围，但相关代码可以在 GitHub [这里](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/f9f8dc20c880b2605190b1c9dde6b7492759716e/app/app.py#L247)找到，供感兴趣的读者参考。*
+首先，我们使用一些`gr.HTML()`组件来构建仪表板上的介绍块，如下所示。`gr.HTML()`允许我们在仪表板上定义任意的 HTML 元素。虽然仪表盘上显示的 HTML 细节超出了本教程的范围，但相关代码可以在 GitHub [这里](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/f9f8dc20c880b2605190b1c9dde6b7492759716e/app/app.py#L247)找到，供感兴趣的读者参考。
 
-*![](img/dc428f5bb742292aed7c4cf7df533319.png)*
+![](img/dc428f5bb742292aed7c4cf7df533319.png)
 
-*接下来，我们为 API 键创建输入字段，如下所示:*
+接下来，我们为 API 键创建输入字段，如下所示:
 
-*![](img/c9dadca697b0187cd7632a2c23786c6c.png)*
+![](img/c9dadca697b0187cd7632a2c23786c6c.png)
 
-*[我们创建一个](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/71866bdb5f1b68b7e407609fd0834fd57dca2114/app/app.py#L273) `[gr.Box()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/71866bdb5f1b68b7e407609fd0834fd57dca2114/app/app.py#L273)`，框来包含它下面的块中定义的元素。`gr.Box()`的工作方式与`gr.Row()`相似，我们在[梯度块-精细控制](#gradio-blocksfiner-control)部分使用了它。在盒子里，我们放入(1)一个用作标签的`gr.HTML()`组件，和(2)一个将输入 API 密钥的`gr.Textbox()`:*
+我们创建一个`gr.Box()`框来包含它下面的块中定义的元素。`gr.Box()`的工作方式与`gr.Row()`相似，我们在[梯度块-精细控制](#gradio-blocksfiner-control)部分使用了它。在盒子里，我们放入(1)一个用作标签的`gr.HTML()`组件，和(2)一个将输入 API 密钥的`gr.Textbox()`:
 
 ```py
-*`import gradio as gr
+import gradio as gr
 
 with gr.Blocks(css=css) as demo:
     with gr.Box():
         gr.HTML("<p class=\"apikey\">API Key:</p>")
         # API key textbox (password-style)
-        api_key = gr.Textbox(label="", elem_id="pw")`*
+        api_key = gr.Textbox(label="", elem_id="pw")
 ```
 
-*通过在`api_key`构造函数中指定`elem_id=pw`，我们给这个组件一个 HTML ID，我们可以使用[用 CSS](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/71866bdb5f1b68b7e407609fd0834fd57dca2114/app/styles.css#L43) 对它进行样式化，如下所示:*
+通过在`api_key`构造函数中指定`elem_id=pw`，我们给这个组件一个 HTML ID，我们可以使用[用 CSS](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/71866bdb5f1b68b7e407609fd0834fd57dca2114/app/styles.css#L43) 对它进行样式化，如下所示:
 
 ```py
-*`#pw {
+#pw {
   -webkit-text-security: disc;
-}`*
+}
 ```
 
-*这个 CSS 将输入到`api_key`中的字符编辑成 API 密匙的额外安全层*
+这个 CSS 将输入到`api_key`中的字符编辑成 API 密匙的额外安全层
 
-*![](img/b14717e3bb262d655c86777539e763dd.png)*
+![](img/b14717e3bb262d655c86777539e763dd.png)
 
-*这种风格也是我们在`api_key`构造函数中指定`label=""`并用不同的 HTML 元素标记文本框的原因——否则标签*也会*被编辑。*
+这种风格也是我们在`api_key`构造函数中指定`label=""`并用不同的 HTML 元素标记文本框的原因——否则标签*也会*被编辑。
 
-*![](img/d14fa66d84235f4ee8ba30406c7c7558.png)*
+![](img/d14fa66d84235f4ee8ba30406c7c7558.png)
 
-*CSS 存储在`[app/styles.css](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/master/app/styles.css)`中，并通过传递给应用程序*
+CSS 存储在`app/styles.css`中，并通过传递给应用程序
 
 ```py
-*`with open('styles.css', 'r') as f:
+with open('styles.css', 'r') as f:
     css = f.read()
 
 with gr.Blocks(css=css) as demo:
-	# ...`*
+	# ...
 ```
 
-### *格拉迪欧州*
+### 格拉迪欧州
 
-*接下来，我们定义几个`gr.State()`组件。这些组件是状态变量，并存储给定用户实例的*的值。在函数调用之外定义的任何 Python 变量都是在所有用户之间共享的**，而用`gr.State()`定义的变量只对定义它们的会话是可访问的**。更多信息请参见 [Gradio 快速入门](https://gradio.app/state_in_blocks/)。******
+接下来，我们定义几个`gr.State()`组件。这些组件是状态变量，并存储给定用户实例的*的值。在函数调用之外定义的任何 Python 变量都是在所有用户之间共享的**，而用`gr.State()`定义的变量只对定义它们的会话是可访问的**。更多信息请参见 [Gradio 快速入门](https://gradio.app/state_in_blocks/)。
 
-***我们添加了一个存储显示的音频图的状态和保存每个音频源(文件或麦克风)上传的数据的状态，以便在 UI 中的选项之间切换时显示给定源的适当数据。***
+我们添加了一个存储显示的音频图的状态和保存每个音频源(文件或麦克风)上传的数据的状态，以便在 UI 中的选项之间切换时显示给定源的适当数据。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
 	# ...
 
 	# Gradio states for - plotly Figure object, audio data for file source, and audio data for mic source
@@ -406,13 +420,13 @@ with gr.Blocks(css=css) as demo:
 
     # Current options = selected options - unavailable options for specified language
     current_tran_opts = gr.State([])
-    current_audint_opts = gr.State([])`***
+    current_audint_opts = gr.State([])
 ```
 
-***然后，我们定义存储用户*选择*的分析选项和*当前*分析选项的状态，这些分析选项是所选选项和不可用于所选语言(如果指定)的选项之间的差异。换句话说，如果用户正在转录一个法语音频文件，并希望对其运行 [PII 修订](https://www.assemblyai.com/docs/audio-intelligence#pii-redaction)，这对于法语不可用，那么这些状态将允许我们禁止对法语的这一选择，但如果所选语言被更改为例如美国英语，则自动启用它，对于美国英语，PII 修订*可用*。***
+然后，我们定义存储用户*选择*的分析选项和*当前*分析选项的状态，这些分析选项是所选选项和不可用于所选语言(如果指定)的选项之间的差异。换句话说，如果用户正在转录一个法语音频文件，并希望对其运行 [PII 修订](https://www.assemblyai.com/docs/audio-intelligence#pii-redaction)，这对于法语不可用，那么这些状态将允许我们禁止对法语的这一选择，但如果所选语言被更改为例如美国英语，则自动启用它，对于美国英语，PII 修订*可用*。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
 	# ...
 
 	# Gradio states for - plotly Figure object, audio data for file source, and audio data for mic source
@@ -426,59 +440,61 @@ with gr.Blocks(css=css) as demo:
 
     # Current options = selected options - unavailable options for specified language
     current_tran_opts = gr.State([])
-    current_audint_opts = gr.State([])`***
+    current_audint_opts = gr.State([])
 ```
 
-***有关支持的语言以及每种语言可用的转录和音频智能选项的列表，请查看 [AssemblyAI 文档](https://www.assemblyai.com/docs#supported-languages)。***
 
-### ***音频组件***
 
-***接下来，我们定义用于上传音频的`[gr.Audio()](https://gradio.app/docs/#audio)`组件。***
+# 有关支持的语言以及每种语言可用的转录和音频智能选项的列表，请查看 [AssemblyAI 文档](https://www.assemblyai.com/docs#supported-languages)。
 
-***![](img/1c57f017a6b3fe71175d6811658c22a2.png)***
+## 音频组件
 
-***我们添加了一个 [`gr.Radio()`](https://gradio.app/docs/#radio) 组件，其中包含了可以/必须选择的选项。我们在列表中提供可能的值，然后添加标签和默认值。***
+接下来，我们定义用于上传音频的 `[gr.Audio()](https://gradio.app/docs/#audio)` 组件。
+
+![](img/1c57f017a6b3fe71175d6811658c22a2.png)
+
+我们添加了一个 `[gr.Radio()](https://gradio.app/docs/#radio)` 组件，其中包含了可以/必须选择的选项。我们在列表中提供可能的值，然后添加标签和默认值。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
     # ...
 
     # Selector for audio source
-    radio = gr.Radio(["Audio File", "Record Audio"], label="Audio Source", value="Audio File")`***
+    radio = gr.Radio(["Audio File", "Record Audio"], label="Audio Source", value="Audio File")
 ```
 
-***接下来，我们添加两个 [`gr.Audio()`](https://gradio.app/docs/#audio) 组件，用于上传/录制音频。我们添加了一个文件上传组件和一个音频录制组件。我们通过将`source="microphone"`添加到构造函数中来指定记录组件的源是麦克风，并且我们还使用`visible=False`指定组件在默认情况下不可见。稍后，我们将使用上面的单选组件来更改哪个组件可见。***
+接下来，我们添加两个 `[gr.Audio()](https://gradio.app/docs/#audio)` 组件，用于上传/录制音频。我们添加了一个文件上传组件和一个音频录制组件。我们通过将 `source="microphone"` 添加到构造函数中来指定记录组件的源是麦克风，并且我们还使用 `visible=False` 指定组件在默认情况下不可见。稍后，我们将使用上面的单选组件来更改哪个组件可见。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
     # ...
 
     # Audio object for both file and microphone data
     audio_file = gr.Audio()
-    mic_recording = gr.Audio(source="microphone", visible=False)`***
+    mic_recording = gr.Audio(source="microphone", visible=False)
 ```
 
-***最后，我们添加一个图来显示上传/录制音频的波形。***
+最后，我们添加一个图来显示上传/录制音频的波形。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
     # ...
 
     # Audio wave plot
-    audio_wave = gr.Plot(plot.value)`***
+    audio_wave = gr.Plot(plot.value)
 ```
 
-### ***转录和音频智能选项***
+## 转录和音频智能选项
 
-***接下来我们添加两个`gr.CheckboxGroup()`组件，它们提供了一组复选框，可以选择(取消选择)它们的任意组合。***
+接下来我们添加两个 `gr.CheckboxGroup()` 组件，它们提供了一组复选框，可以选择(取消选择)它们的任意组合。
 
-***![](img/273d157c680087d98edba2209a257677.png)***
+![](img/273d157c680087d98edba2209a257677.png)
 
-***我们为转录选项添加了一个 CheckboxGroup，为音频智能选项添加了一个 checkbox group，中间有一个警告(为了简洁起见，已经替换为`"<WARNING>"`)。***
+我们为转录选项添加了一个 `CheckboxGroup`，为音频智能选项添加了一个 `checkbox group`，中间有一个警告(为了简洁起见，已经替换为 `"<WARNING>"`)。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
-	# ...
+with gr.Blocks(css=css) as demo:
+    # ...
 
     # Checkbox for transcription options
     transcription_options = gr.CheckboxGroup(
@@ -496,40 +512,40 @@ with gr.Blocks(css=css) as demo:
         choices=list(audio_intelligence_headers.keys()),
         value=list(audio_intelligence_headers.keys()),
         label='Audio Intelligence Options'
-    )`***
+    )
 ```
 
-***在每种情况下，我们将可能的`choices`指定为从`helpers.py`导入的[相关字典](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/708f4493a4d31710844d7e1b827b313afab620fa/app/helpers.py#L18)的键，并且我们将`value`列为相同的，以默认选择所有选项。***
+在每种情况下，我们将可能的 `choices` 指定为从 `helpers.py` 导入的[相关字典](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/708f4493a4d31710844d7e1b827b313afab620fa/app/helpers.py#L18)的键，并且我们将 `value` 列为相同的，以默认选择所有选项。
 
-### ***提交和示例按钮***
+## 提交和示例按钮
 
-***接下来我们添加**提交**和**显示示例输出**按钮。***
+接下来我们添加**提交**和**显示示例输出**按钮。
 
-***![](img/bb8f51c8ecd8fdb6aeb2568345c6940c.png)***
+![](img/bb8f51c8ecd8fdb6aeb2568345c6940c.png)
 
-***每个按钮都是一个`[gr.Button()](https://gradio.app/docs/#button)`组件，传递给构造函数的文本显示在 UI 中的按钮上。***
+每个按钮都是一个 `[gr.Button()](https://gradio.app/docs/#button)` 组件，传递给构造函数的文本显示在 UI 中的按钮上。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
     # ...
 
     # Button to submit audio for processing with selected options
     submit = gr.Button('Submit')
 
     # Button to submit audio for processing with selected options
-    example = gr.Button('Show Example Output')`***
+    example = gr.Button('Show Example Output')
 ```
 
-### ***结果选项卡***
+## 结果选项卡
 
-***最后，我们添加用于显示结果的选项卡。***
+最后，我们添加用于显示结果的选项卡。
 
-***![](img/183eb28b14d90f3c3d942cb4b0c83744.png)***
+![](img/183eb28b14d90f3c3d942cb4b0c83744.png)
 
-***每个选项卡都是用`with gr.Tab():`创建的，其中块中定义的任何东西都成为选项卡的子选项卡。在我们的例子中，我们指定了几种不同类型的组件，主要依赖于`gr.HTML()`为我们提供显示结果的灵活性。我们还没有看到的唯一使用的组件是 [`gr.HighlightedText()`](https://gradio.app/docs/#highlightedtext) 组件，它类似于`gr.Textbox()`，除了它提供了突出显示文本部分的选项。默认情况下，我们使用`phl`变量使每个标签具有相似的高度。***
+每个选项卡都是用 `with gr.Tab():` 创建的，其中块中定义的任何东西都成为选项卡的子选项卡。在我们的例子中，我们指定了几种不同类型的组件，主要依赖于 `gr.HTML()` 为我们提供显示结果的灵活性。我们还没有看到的唯一使用的组件是 `[gr.HighlightedText()](https://gradio.app/docs/#highlightedtext)` 组件，它类似于 `gr.Textbox()`，除了它提供了突出显示文本部分的选项。默认情况下，我们使用 `phl` 变量使每个标签具有相似的高度。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
     # ...
 
     # Results tab group
@@ -555,25 +571,25 @@ with gr.Blocks(css=css) as demo:
     with gr.Tab("Entity Detection"):
         entity_tab = gr.HTML("<br>"*phl)
     with gr.Tab("Content Safety"):
-        content_tab = gr.Plot()`***
+        content_tab = gr.Plot()
 ```
 
-***这就是用 Gradio 构建 UI 的全部内容！现在我们已经完成了 UI 的制作，让我们看看如何添加功能，使它成为一个成熟的音频智能仪表板。***
+这就是用 Gradio 构建 UI 的全部内容！现在我们已经完成了 UI 的制作，让我们看看如何添加功能，使它成为一个成熟的音频智能仪表板。
 
-## ***向仪表板添加功能***
+## 向仪表板添加功能
 
-***让我们来看看如何向我们在上一节中定义的 UI 添加功能。所有功能都在主`with gr.Blocks(css=css) as demo:`模块下类似地定义，如上文 [Gradio 模块](#gradio-blocks)部分所示，这是使用 Gradio 模块样式时的要求。***
+让我们来看看如何向我们在上一节中定义的 UI 添加功能。所有功能都在主 `with gr.Blocks(css=css) as demo:` 模块下类似地定义，如上文 [Gradio 模块](#gradio-blocks)部分所示，这是使用 Gradio 模块样式时的要求。
 
-### ***音频源选择***
+### 音频源选择
 
-***首先，我们将实现音频源选择器(即`radio`)改变时的适当功能。该功能通过`change_audio_source()`功能实现，该功能根据`radio`源选择，用存储在会话状态中的适当数据更新绘图。该功能的输入、输出和概述如下图所示。***
+首先，我们将实现音频源选择器(即 `radio`)改变时的适当功能。该功能通过 `change_audio_source()` 功能实现，该功能根据 `radio` 源选择，用存储在会话状态中的适当数据更新绘图。该功能的输入、输出和概述如下图所示。
 
-***![](img/ff689c877b56cf90a1d33ba145f4e7ab.png)***
+![](img/ff689c877b56cf90a1d33ba145f4e7ab.png)
 
-***相应的代码如下所示:***
+相应的代码如下所示:
 
 ```py
-***`def change_audio_source(radio, plot, file_data, mic_data):
+def change_audio_source(radio, plot, file_data, mic_data):
     # Empty plot
     plot.update_traces(go.Line(y=[]))
 
@@ -595,19 +611,19 @@ with gr.Blocks(css=css) as demo:
 
     radio.change(fn=change_audio_source,
                  inputs=[radio, plot, file_data, mic_data],
-                 outputs=[audio_file, mic_recording, audio_wave, plot])`***
+                 outputs=[audio_file, mic_recording, audio_wave, plot])
 ```
 
-### ***音频文件上传***
+### 音频文件上传
 
-***接下来，我们使用`plot_data()`函数实现绘制和保存上传的音频数据的功能。如果当前音频已被删除，我们清空绘图并将占位符数据写入`file_data`状态。否则，新的音频已经上传，我们绘制它并将数据保存到`file_data`。该功能的输入、输出和概述如下图所示。***
+接下来，我们使用 `plot_data()` 函数实现绘制和保存上传的音频数据的功能。如果当前音频已被删除，我们清空绘图并将占位符数据写入 `file_data` 状态。否则，新的音频已经上传，我们绘制它并将数据保存到 `file_data`。该功能的输入、输出和概述如下图所示。
 
-***![](img/d429daf0b11532eec14f5e3aa3137446.png)***
+![](img/d429daf0b11532eec14f5e3aa3137446.png)
 
-***类似的设置用于添加麦克风录音的等效功能，而不是上传的文件。相应的代码如下所示:***
+类似的设置用于添加麦克风录音的等效功能，而不是上传的文件。相应的代码如下所示:
 
 ```py
-***`def plot_data(audio_data, plot):
+def plot_data(audio_data, plot):
 
     if audio_data is None:
         sample_rate, audio_data = [0, np.array([])]
@@ -628,19 +644,19 @@ with gr.Blocks(css=css) as demo:
                       )
     mic_recording.change(fn=plot_data,
                          inputs=[mic_recording, plot],
-                         outputs=[audio_wave, mic_data, plot])`***
+                         outputs=[audio_wave, mic_data, plot])
 ```
 
-### ***语言可见性***
+### 语言可见性
 
-***接下来，当`transcription_options`改变时，我们使用`set_lang_vis`函数实现适当的功能。每当`transcription_options`复选框组改变时，如果没有选择*自动语言检测*，则`language`下拉菜单可见，如果选择了，则不可见。另外，警告相应地变得可见/不可见。该功能的输入、输出和概述如下图所示。***
+接下来，当 `transcription_options` 改变时，我们使用 `set_lang_vis` 函数实现适当的功能。每当 `transcription_options` 复选框组改变时，如果没有选择*自动语言检测*，则 `language` 下拉菜单可见，如果选择了，则不可见。另外，警告相应地变得可见/不可见。该功能的输入、输出和概述如下图所示。
 
-***![](img/a735c46dd4c69dd9b6f2c9ed17d4a9bb.png)***
+![](img/a735c46dd4c69dd9b6f2c9ed17d4a9bb.png)
 
-***相应的代码如下所示，其中`w`是一个全局变量:***
+相应的代码如下所示，其中 `w` 是一个全局变量:
 
 ```py
-***`def set_lang_vis(transcription_options):
+def set_lang_vis(transcription_options):
     if 'Automatic Language Detection' in transcription_options:
         text = w
         return [gr.Dropdown.update(visible=False),
@@ -651,59 +667,36 @@ with gr.Blocks(css=css) as demo:
                 gr.Textbox.update(value=text, visible=False)]
 
 with gr.Blocks(css=css) as demo:
-	# ...
+    # ...
 
     transcription_options.change(
         fn=set_lang_vis,
         inputs=transcription_options,
-        outputs=[language, auto_lang_detect_warning])`***
+        outputs=[language, auto_lang_detect_warning])
 ```
 
-### ***选项验证***
+### 选项验证
 
-***接下来，我们使用`option_verif`函数来实现当所选语言改变时的适当功能。当选择一种语言时，任何当前选择的不可用于该语言的转录/音频智能选项将被自动移除。此外，任何先前选择的选项，如果在先前的语言中*没有*可用，但在新选择的语言中*有*可用，则会被添加回来。该功能的输入、输出和概述如下图所示。***
+接下来，我们使用 `option_verif` 函数来实现当所选语言改变时的适当功能。当选择一种语言时，任何当前选择的不可用于该语言的转录/音频智能选项将被自动移除。此外，任何先前选择的选项，如果在先前的语言中*没有*可用，但在新选择的语言中*有*可用，则会被添加回来。该功能的输入、输出和概述如下图所示。
 
-***![](img/93aac3a042e05dfb9ee757b3880e2866.png)***
+![](img/93aac3a042e05dfb9ee757b3880e2866.png)
 
-***相应的代码如下所示:***
+相应的代码如下所示:
 
-```py
-***`def option_verif(language, selected_tran_opts, selected_audint_opts):
-	# Get unavailable options for the language
-    not_available_tran, not_available_audint = get_unavailable_opts(language)
 
-    # Set difference
-    current_tran_opts = list(set(selected_tran_opts) - set(not_available_tran))
-    current_audint_opts = list(set(selected_audint_opts) - set(not_available_audint))
 
-    # Update CheckboxGroups and States
-    return [gr.CheckboxGroup.update(current_tran_opts),
-            gr.CheckboxGroup.update(current_audint_opts),
-            current_tran_opts,
-            current_audint_opts]
+## 选项选择
 
-with gr.Blocks(css=css) as demo:
-	# ...
+接下来，我们实现了一个过滤器，用于当`transcription_options` CheckboxGroup 改变时，即当一个选项被选择或取消选择时。在我们的例子中，某些转录选项在某些语言中是不允许的，所以我们需要使用`tran_selected`来实现一个过滤器来解决这个问题。
 
-	language.change(
-        fn=option_verif,
-        inputs=[language, selected_tran_opts, selected_audint_opts],
-        outputs=[transcription_options, audio_intelligence_selector, current_tran_opts, current_audint_opts]
-    )`***
-```
+传递语言和转录选项，然后确定给定语言的不可用选项。计算转录选项和不可用选项之间的[设置差异](https://mathworld.wolfram.com/SetDifference.html)，该差异成为`transcription_options`复选框组和`selected_tran_opts`状态的值。该功能的输入、输出和概述如下图所示。
 
-### ***选项选择***
+![](img/33fbec0c2d93aa841c08871d21125e61.png)
 
-***接下来，我们实现了一个过滤器，用于当`transcription_options` CheckboxGroup 改变时，即当一个选项被选择或取消选择时。在我们的例子中，某些转录选项在某些语言中是不允许的，所以我们需要使用`tran_selected`来实现一个过滤器来解决这个问题。***
-
-***传递语言和转录选项，然后确定给定语言的不可用选项。计算转录选项和不可用选项之间的[设置差异](https://mathworld.wolfram.com/SetDifference.html)，该差异成为`transcription_options`复选框组和`selected_tran_opts`状态的值。该功能的输入、输出和概述如下图所示。***
-
-***![](img/33fbec0c2d93aa841c08871d21125e61.png)***
-
-***相应的代码如下所示:***
+相应的代码如下所示：
 
 ```py
-***`def tran_selected(language, transcription_options):
+def tran_selected(language, transcription_options):
     unavailable, _ = get_unavailable_opts(language)
     selected_tran_opts = list(set(transcription_options) - set(unavailable))
 
@@ -717,15 +710,15 @@ with gr.Blocks(css=css) as demo:
         fn=tran_selected,
         inputs=[language, transcription_options],
         outputs=[transcription_options, selected_tran_opts]
-    )`***
+    )
 ```
 
-***注意，在[语言可见性](#language-visibility)部分，我们已经使用了`transcription_options.change()`。使用 Gradio，可以为同一个事件实现多个事件监听器。***
+注意，在[语言可见性](#language-visibility)部分，我们已经使用了`transcription_options.change()`。使用 Gradio，可以为同一个事件实现多个事件监听器。
 
-***我们实现了音频智能复选框组的等效功能:***
+我们实现了音频智能复选框组的等效功能：
 
 ```py
-***`def audint_selected(language, audio_intelligence_selector):
+def audint_selected(language, audio_intelligence_selector):
     _, unavailable = get_unavailable_opts(language)
     selected_audint_opts = list(set(audio_intelligence_selector) - set(unavailable))
 
@@ -739,15 +732,15 @@ with gr.Blocks(css=css) as demo:
         fn=audint_selected,
         inputs=[language, audio_intelligence_selector],
         outputs=[audio_intelligence_selector, selected_audint_opts]
-    )`***
+    )
 ```
 
-### ***提交和示例输出***
+## 提交和示例输出
 
-***最后，我们实现了**提交**和**显示示例输出**按钮的功能。***
+最后，我们实现了**提交**和**显示示例输出**按钮的功能。
 
 ```py
-***`with gr.Blocks(css=css) as demo:
+with gr.Blocks(css=css) as demo:
 	# ...
 
 	submit.click(fn=submit_to_AAI,
@@ -766,15 +759,15 @@ with gr.Blocks(css=css) as demo:
                           topics_tab,
                           sentiment_tab,
                           entity_tab,
-                          content_tab])`***
+                          content_tab])
 ```
 
-***让我们依次看看`submit_to_AAI`的各个部分。下面的许多步骤在 [AssemblyAI 和 Python 5 分钟内完成](https://www.assemblyai.com/blog/assemblyai-and-python-in-5-minutes/)的文章中有更详细的解释，因此感兴趣的读者可以查看该文章以获得更多信息。***
+让我们依次看看`submit_to_AAI`的各个部分。下面的许多步骤在 [AssemblyAI 和 Python 5 分钟内完成](https://www.assemblyai.com/blog/assemblyai-and-python-in-5-minutes/)的文章中有更详细的解释，因此感兴趣的读者可以查看该文章以获得更多信息。
 
-***首先，我们创建一个存储用户 API 密钥的 HTTP 头。这个头将在所有 API 请求中使用，并让 AssemblyAI API 知道用户被授权请求转录和访问结果。`[make_header()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L52)`功能可以在`helpers.py`中找到。***
+首先，我们创建一个存储用户 API 密钥的 HTTP 头。这个头将在所有 API 请求中使用，并让 AssemblyAI API 知道用户被授权请求转录和访问结果。`[make_header()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L52)`功能可以在`helpers.py`中找到。
 
 ```py
-***`def submit_to_AAI(api_key,
+def submit_to_AAI(api_key,
                   transcription_options,
                   audio_intelligence_selector,
                   language,
@@ -783,13 +776,13 @@ with gr.Blocks(css=css) as demo:
                   mic_recording):
 
     # Make request header
-    header = make_header(api_key)`***
+    header = make_header(api_key)
 ```
 
-***接下来，我们创建请求中使用的 JSON。`[make_true_dict()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L145)`功能将从仪表板中选择的选项映射到 AssemblyAI API 的[相应键](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L18)上。接下来，我们使用`[make_final_json](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L158)`函数将任何剩余的必需数据添加到 JSON 中。例如，`redact_pii`需要一个规范，说明要编辑哪种类型的 PII，这个函数添加了值为`['drug', 'injury', 'person_name', 'money_amount']`的`redact_pii_policies`键。***
+接下来，我们创建请求中使用的 JSON。`[make_true_dict()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L145)`功能将从仪表板中选择的选项映射到 AssemblyAI API 的[相应键](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L18)上。接下来，我们使用`[make_final_json](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L158)`函数将任何剩余的必需数据添加到 JSON 中。例如，`redact_pii`需要一个规范，说明要编辑哪种类型的 PII，这个函数添加了值为`['drug', 'injury', 'person_name', 'money_amount']`的`redact_pii_policies`键。
 
 ```py
-***`def submit_to_AAI(api_key,
+def submit_to_AAI(api_key,
                   transcription_options,
                   audio_intelligence_selector,
                   language,
@@ -803,13 +796,13 @@ with gr.Blocks(css=css) as demo:
     true_dict = make_true_dict(transcription_options, audio_intelligence_selector)
 
     final_json, language = make_final_json(true_dict, language)
-    final_json = {**true_dict, **final_json}`***
+    final_json = {**true_dict, **final_json}
 ```
 
-***接下来，我们[上传](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L85)在提交时选择的任何来源的状态下存储的音频，然后我们[根据我们在仪表板上做出的选择(现在编码在`final_json`中)请求转录](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L98)和音频智能分析。***
+接下来，我们[上传](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L85)在提交时选择的任何来源的状态下存储的音频，然后我们[根据我们在仪表板上做出的选择(现在编码在`final_json`中)请求转录](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L98)和音频智能分析。
 
 ```py
-***`def submit_to_AAI(api_key,
+def submit_to_AAI(api_key,
                   transcription_options,
                   audio_intelligence_selector,
                   language,
@@ -829,13 +822,13 @@ with gr.Blocks(css=css) as demo:
     upload_url = upload_file(audio_data, header, is_file=False)
 
     # Request transcript
-    transcript_response = request_transcript(upload_url, header, **final_json)`***
+    transcript_response = request_transcript(upload_url, header, **final_json)
 ```
 
-***然后，我们创建一个[轮询](https://en.wikipedia.org/wiki/Polling_(computer_science))端点，这将允许我们用`[wait_for_completion()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L131)`函数告知转录何时完成。转录完成后，我们使用一个 [GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET) 请求来获取结果。***
+然后，我们创建一个[轮询](https://en.wikipedia.org/wiki/Polling_(computer_science))端点，这将允许我们用`[wait_for_completion()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L131)`函数告知转录何时完成。转录完成后，我们使用一个 [GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET) 请求来获取结果。
 
 ```py
-***`def submit_to_AAI(api_key,
+def submit_to_AAI(api_key,
                   transcription_options,
                   audio_intelligence_selector,
                   language,
@@ -850,13 +843,17 @@ with gr.Blocks(css=css) as demo:
     wait_for_completion(polling_endpoint, header)
 
     # Fetch results JSON
-    r = requests.get(polling_endpoint, headers=header, json=final_json).json()`***
+    r = requests.get(polling_endpoint, headers=header, json=final_json).json()
 ```
 
-***最后，我们通过`[create_output()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/app.py#L129)`函数传递结果响应(和来自`[make_paras_string()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L298)`的结果),这为在仪表板中显示做好了准备。`create_output()`的详细情况在下面的[里查看。](#create-output)***
+最后，我们通过`[create_output()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/app.py#L129)`函数传递结果响应(和来自`[make_paras_string()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L298)`的结果),这为在仪表板中显示做好了准备。`create_output()`的详细情况在下面的[里查看。](#create-output)
+
+
+
+### 提交到 AssemblyAI
 
 ```py
-***`def submit_to_AAI(api_key,
+def submit_to_AAI(api_key,
                   transcription_options,
                   audio_intelligence_selector,
                   language,
@@ -869,13 +866,13 @@ with gr.Blocks(css=css) as demo:
     # Fetch paragraphs of transcript
     transc_id = r['id']
     paras = make_paras_string(transc_id, header)
-    return create_output(r, paras, language, transcription_options, audio_intelligence_selector)`***
+    return create_output(r, paras, language, transcription_options, audio_intelligence_selector)
 ```
 
-*****Show Example Output** 按钮加载一个存储的 AssemblyAI API 响应，并将其传递给`create_output()`。***
+**Show Example Output** 按钮加载一个存储的 AssemblyAI API 响应，并将其传递给`create_output()`。
 
 ```py
-***`def example_output(language):
+def example_output(language):
     """Displays example output"""
     with open("../example_data/paras.txt", 'r') as f:
         paras = f.read()
@@ -898,35 +895,35 @@ with gr.Blocks(css=css) as demo:
                            topics_tab,
                            sentiment_tab,
                            entity_tab,
-                           content_tab])`***
+                           content_tab])
 ```
 
-### ***创建输出***
+### 创建输出
 
-***如上所述，**提交**和**显示示例输出**按钮将来自 AssemblyAI API 的响应传递给`create_output()`函数，该函数处理响应中的信息，以显示在 Gradio 仪表板中。该功能实际上是一系列不同的组件，每个组件都为仪表板中的一个选项卡对象准备输出。***
+如上所述，**提交**和**显示示例输出**按钮将来自 AssemblyAI API 的响应传递给`create_output()`函数，该函数处理响应中的信息，以显示在 Gradio 仪表板中。该功能实际上是一系列不同的组件，每个组件都为仪表板中的一个选项卡对象准备输出。
 
-***在下面的小节中，我们将检查每一个组件，检查代码本身或一个概念性的概述，这取决于哪一个对给定的组件更有指导意义。所有输出的示例可以在上面的[检查结果](#examining-the-results)部分找到。***
+在下面的小节中，我们将检查每一个组件，检查代码本身或一个概念性的概述，这取决于哪一个对给定的组件更有指导意义。所有输出的示例可以在上面的[检查结果](#examining-the-results)部分找到。
 
-#### ***副本***
+#### 副本
 
-***原始抄本在`[helpers.py](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/master/app/helpers.py)`中用`[make_paras_string()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L298)`创建。该函数首先向 AssemblyAI API 的`/paragraphs`端点发出一个请求，以获取段落对象的列表，然后来自这些对象的文本被分离出来，并用换行符连接起来。***
+原始抄本在`helpers.py`中用`make_paras_string()`创建。该函数首先向 AssemblyAI API 的`/paragraphs`端点发出一个请求，以获取段落对象的列表，然后来自这些对象的文本被分离出来，并用换行符连接起来。
 
 ```py
-***`def make_paras_string(transc_id, header):
+def make_paras_string(transc_id, header):
     endpoint = transcript_endpoint + "/" + transc_id + "/paragraphs"
     paras = requests.get(endpoint, headers=header).json()['paragraphs']
     paras = '\n\n'.join(i['text'] for i in paras)
-    return paras`***
+    return paras
 ```
 
-***您可以在上面的[脚本](#transcript)部分查看示例输出。***
+您可以在上面的[脚本](#transcript)部分查看示例输出。
 
-#### ***扬声器标签***
+#### 扬声器标签
 
-***来自 AssemblyAI API 的`v2/transcript`端点的原始响应的 JSON 包含`utterances`键，它的值是整个音频中的一系列话语，如下所示:***
+来自 AssemblyAI API 的`v2/transcript`端点的原始响应的 JSON 包含`utterances`键，它的值是整个音频中的一系列话语，如下所示:
 
 ```py
-***`"utterances": [
+"utterances": [
     {
       "confidence": 0.9550143322475569,
       "end": 99430,
@@ -935,23 +932,23 @@ with gr.Blocks(css=css) as demo:
       "text": "You will never believe what happened to me last week. My SUV broke ... to get it replaced. What are you doing this weekend?",
       "words": [...]         
     }
-  ],`***
+  ],
 ```
 
-***我们使用列表理解将说话者标签添加到每个话语的文本中，然后将列表元素连接在一起，中间使用换行符，如上所述。***
+我们使用列表理解将说话者标签添加到每个话语的文本中，然后将列表元素连接在一起，中间使用换行符，如上所述。
 
 ```py
-***`utts = '\n\n\n'.join([f"Speaker {utt['speaker']}:\n\n" + utt['text'] for utt in r['utterances']])`***
+utts = '\n\n\n'.join([f"Speaker {utt['speaker']}:\n\n" + utt['text'] for utt in r['utterances']])
 ```
 
-***这个计算[发生在](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/app.py#L140)`[create_output()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/app.py#L129)`函数本身的中，因此不依赖于来自`helpers.py`的任何函数。扬声器标签输出示例可在上面的[扬声器标签](#speaker-labels)部分找到。***
+这个计算发生在`create_output()`函数本身的中，因此不依赖于来自`helpers.py`的任何函数。扬声器标签输出示例可在上面的[扬声器标签](#speaker-labels)部分找到。
 
-#### ***自动突出显示***
+#### 自动突出显示
 
-***AssemblyAI 响应中的 auto highlights 信息具有以下形式，其中`results`是一个字典列表，每个字典都包含关于给定突出显示的信息***
+AssemblyAI 响应中的 auto highlights 信息具有以下形式，其中`results`是一个字典列表，每个字典都包含关于给定突出显示的信息
 
 ```py
-***`"auto_highlights_result": {
+"auto_highlights_result": {
     "status": "success",
     "results": [
       {
@@ -970,13 +967,13 @@ with gr.Blocks(css=css) as demo:
       ...
       {"count": 1...},
     ]
-  },`*** 
+  },
 ```
 
-***为了处理这些信息以显示在仪表板上，我们使用了`[helpers.py](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py)`中的`[create_highlighted_list()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L307)`函数。首先，可能会过滤掉低等级的高光对象，然后计算值，这将允许我们稍后根据等级缩放高光不透明度***
+为了处理这些信息以显示在仪表板上，我们使用了`helpers.py`中的`create_highlighted_list()`函数。首先，可能会过滤掉低等级的高光对象，然后计算值，这将允许我们稍后根据等级缩放高光不透明度
 
 ```py
-***`def create_highlighted_list(paragraphs_string, highlights_result, rank=0):
+def create_highlighted_list(paragraphs_string, highlights_result, rank=0):
     # Max and min opacities to highlight to
     MAX_HIGHLIGHT = 1  # Max allowed = 1
     MIN_HIGHLIGHT = 0.25  # Min allowed = 0
@@ -988,15 +985,15 @@ with gr.Blocks(css=css) as demo:
     max_rank = max([i['rank'] for i in highlights_result])
     min_rank = min([i['rank'] for i in highlights_result])
     scale = (MAX_HIGHLIGHT - MIN_HIGHLIGHT) / (max_rank - min_rank)
-    shift = (MAX_HIGHLIGHT - max_rank * scale)`***
+    shift = (MAX_HIGHLIGHT - max_rank * scale)
 ```
 
-***接下来，使用 RegEx 查找每个高亮对象短语的每个实例，然后使用 list comprehension 创建一个列表，该列表使用适当的格式准备要输入到`[gr.HighlightedText()](https://gradio.app/docs/#highlightedtext)`中的数据。***
+接下来，使用 RegEx 查找每个高亮对象短语的每个实例，然后使用 list comprehension 创建一个列表，该列表使用适当的格式准备要输入到`gr.HighlightedText()`中的数据。
 
-***在这种情况下，`"entity"`值是一个在[0，1]范围内的浮点数，对应于实体的高亮不透明度。我们使用一个比例变换来使每个实体的值在`MIN_HIGHLIGHT`和`MAX_HIGHLIGHT`之间，与它的等级成比例。`"start"`和`"end"`值表示整个文本正文中高亮文本的开始和结束字符，在本例中为`paragraphs_string`。***
+在这种情况下，`"entity"`值是一个在[0，1]范围内的浮点数，对应于实体的高亮不透明度。我们使用一个比例变换来使每个实体的值在`MIN_HIGHLIGHT`和`MAX_HIGHLIGHT`之间，与它的等级成比例。`"start"`和`"end"`值表示整个文本正文中高亮文本的开始和结束字符，在本例中为`paragraphs_string`。
 
 ```py
-***`def create_highlighted_list(paragraphs_string, highlights_result, rank=0):
+def create_highlighted_list(paragraphs_string, highlights_result, rank=0):
     # ...
 
     # Isolate only highlight text and rank
@@ -1011,13 +1008,13 @@ with gr.Blocks(css=css) as demo:
               "start": start,
               "end": start + len(highlight)}
              for start in starts]
-        entities += e`***
+        entities += e
 ```
 
-***最后，创建输出字典，为`gr.HighlightedText`提供必要的输入结构。我们通过开始字符值对`entities`进行排序，以避免 Gradio 3.2 中的错误，如果不这样做，就会错误地显示文本，然后返回输出字典。***
+最后，创建输出字典，为`gr.HighlightedText`提供必要的输入结构。我们通过开始字符值对`entities`进行排序，以避免 Gradio 3.2 中的错误，如果不这样做，就会错误地显示文本，然后返回输出字典。
 
 ```py
-***`def create_highlighted_list(paragraphs_string, highlights_result, rank=0):
+def create_highlighted_list(paragraphs_string, highlights_result, rank=0):
     # ...
 
     # Create dictionary
@@ -1026,17 +1023,17 @@ with gr.Blocks(css=css) as demo:
     # Sort entities by start char. A bug in Gradio requires this
     highlight_dict['entities'] = sorted(highlight_dict['entities'], key=lambda x: x['start'])
 
-    return highlight_dict`***
+    return highlight_dict
 ```
 
-***在[自动高亮显示](#auto-highlights)部分可以找到一个自动高亮显示输出的例子。***
+在[自动高亮显示](#auto-highlights)部分可以找到一个自动高亮显示输出的例子。
 
-#### ***摘要***
+#### 摘要
 
-***AssemblyAI response JSON 中的摘要信息具有简单的形式——对于每个自动检测到的“章节”,都会返回一个摘要、标题和要点。`summary`是本章的完整摘要，`headline`进一步提炼信息，得到一个更短的摘要，`gist`用几个词提供了最短的摘要。***
+AssemblyAI response JSON 中的摘要信息具有简单的形式——对于每个自动检测到的“章节”,都会返回一个摘要、标题和要点。`summary`是本章的完整摘要，`headline`进一步提炼信息，得到一个更短的摘要，`gist`用几个词提供了最短的摘要。
 
 ```py
-***`"chapters": [
+"chapters": [
     {
       "summary": "After his SUV broke down, he had to go to an auto shop to get a new gasket installed. Yesterday ... the program. He's also going to play basketball for his new team while earning his degree.",
       "headline": "Yesterday he was walking in South Boston to pick the car up, and some guy got thrown through the window of a pub.",
@@ -1044,19 +1041,25 @@ with gr.Blocks(css=css) as demo:
       "start": 1150,
       "end": 99430
     }
-  ],`***
+  ],
 ```
 
-***为了为我们的仪表板正确地格式化这些信息，我们在`[helpers.py](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py)`中使用了`[make_summary()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L347)`函数，它仅仅使用了一个 HTML `details`标签来显示加粗的`headline`，点击`headline`文本就会出现`summary`。***
+为了为我们的仪表板正确地格式化这些信息，我们在`helpers.py`中使用了`make_summary()`函数，它仅仅使用了一个 HTML `details`标签来显示加粗的`headline`，点击`headline`文本就会出现`summary`。
 
-***在[总结](#summary)部分可以找到一个总结输出的例子。***
+在[总结](#summary)部分可以找到一个总结输出的例子。
 
-#### ***检测到的主题***
+#### 检测到的主题
 
-***AssemblyAI 响应 JSON 中的主题检测信息具有以下形式，为了简洁起见，我们只选择了检测到的主题的子集。例如，行`Sports>CollegeSports>CollegeBasketball`暗示检测到主题`CollegeBasketball`，该主题被分类在`CollegeSports`下，该主题又被分类在`Sports`下。***
+AssemblyAI 响应 JSON 中的主题检测信息具有以下形式，为了简洁起见，我们只选择了检测到的主题的子集。例如，行`Sports>CollegeSports>CollegeBasketball`暗示检测到主题`CollegeBasketball`，该主题被分类在`CollegeSports`下，该主题又被分类在`Sports`下。
+
+
+
+### 主题检测
+
+AssemblyAI 响应 JSON 中的主题检测信息具有以下形式，其中每个检测到的主题在 `summary` 字典中列出，并带有相应的置信度分数。
 
 ```py
-***`"iab_categories_result": {
+"iab_categories_result": {
   "status": "success",
   "results: [...]
   "summary": {
@@ -1071,15 +1074,15 @@ with gr.Blocks(css=css) as demo:
       "Sports>Boxing": 0.06388098001480103,
       "Automotive>AutoType>DriverlessCars": 0.02020467445254326,
     }
-  },`***
+  },
 ```
 
-***为了将这些信息格式化输出到仪表板，我们使用了`[helpers.py](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py)`中的`[make_html_from_topics()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L278)`函数。这个函数相当复杂，所以我们将看一个概念性的概述，而不是直接看代码，尽管我们鼓励感兴趣的读者点击上面的函数名来查看 GitHub 上的源代码。***
+为了将这些信息格式化输出到仪表板，我们使用了 `helpers.py` 中的 `make_html_from_topics()` 函数。这个函数相当复杂，所以我们将看一个概念性的概述，而不是直接看代码，尽管我们鼓励感兴趣的读者点击上面的函数名来查看 GitHub 上的源代码。
 
-***`make_html_from_topics()`首先只隔离`summary`字典中的关键字，潜在地过滤掉具有低值的关键字(对应于关键字所标识的主题与文本的相关性)。这给[留下了一个列表](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/master/example_data/topic_list_example.txt)，如下所示:***
+`make_html_from_topics()` 首先只隔离 `summary` 字典中的关键字，潜在地过滤掉具有低值的关键字（对应于关键字所标识的主题与文本的相关性）。这给留下了一个列表，如下所示：
 
 ```py
-***`['Sports>CollegeSports>CollegeBasketball',
+['Sports>CollegeSports>CollegeBasketball',
  'Sports>Basketball',
  'Automotive>AutoSafety',
  'Education>CollegeEducation>PostgraduateEducation',
@@ -1088,21 +1091,21 @@ with gr.Blocks(css=css) as demo:
  'Education>CollegeEducation>UndergraduateEducation',
  'Sports>CollegeSports',
  'Sports>Boxing',
- 'Automotive>AutoType>DriverlessCars',]`***
+ 'Automotive>AutoType>DriverlessCars',]
 ```
 
-***然后这个列表通过一个函数传递，这个函数递归地把它变成一个[字典](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/master/example_data/topic_dict_example.txt)，它表示一棵树，如下所示。上面列表中出现的每个主题都是一个节点，上面列表中出现的任何子主题都是它的子节点。每个节点还可能有一个空的子节点(在图中用圆圈中的 N 表示，在字典中用空的键-值对表示)，这**表示一个特定的主题是一个已识别的主题**。这是重要的，因为例如`CollegeSports`本身被识别为除了 `CollegeBasketball`之外的检测到的主题*，而*`CollegeBasketball`是它的孩子。***
+然后这个列表通过一个函数传递，这个函数递归地把它变成一个字典，它表示一棵树，如下所示。上面列表中出现的每个主题都是一个节点，上面列表中出现的任何子主题都是它的子节点。每个节点还可能有一个空的子节点（在图中用圆圈中的 N 表示，在字典中用空的键-值对表示），这表示一个特定的主题是一个已识别的主题。这是重要的，因为例如 `CollegeSports` 本身被识别为除了 `CollegeBasketball` 之外的检测到的主题，而 `CollegeBasketball` 是它的孩子。
 
-***![](img/86f95737d8151f6c7ff4cf897ac95f48.png)***
+![](img/86f95737d8151f6c7ff4cf897ac95f48.png)
 
-***`make_html_from_topics()`的其余部分遍历树，将其转换为 HTML，其中每个主题及其子主题递归地列出，给树的每个“层”一个不同的类- `topic-L0`、`topic-L1`等等。所有紫色节点(即确定出现在音频中的主题)也是另一个类`istopic`的一部分，用于为仪表板中的相关文本着色。***
+`make_html_from_topics()` 的其余部分遍历树，将其转换为 HTML，其中每个主题及其子主题递归地列出，给树的每个"层"一个不同的类 - `topic-L0`、`topic-L1`等等。所有紫色节点（即确定出现在音频中的主题）也是另一个类 `istopic` 的一部分，用于为仪表板中的相关文本着色。
 
-***![](img/69468949821d74cd571e8c2ab9edee9d.png)***
+![](img/69468949821d74cd571e8c2ab9edee9d.png)
 
-***下面的 CSS 提供了每个元素的样式。***
+下面的 CSS 提供了每个元素的样式。
 
 ```py
-***`.istopic {
+.istopic {
 color: #6b2bd6;
 }
 
@@ -1124,27 +1127,27 @@ text-indent: 36px;
 .topic-L3 {
 font-size: 15px;
 text-indent: 54px;
-}`***
+}
 ```
 
-***CSS 被[传递到仪表板](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/app.py#L245)中***
+CSS 被传递到仪表板中
 
 ```py
-***`with open('styles.css', 'r') as f:
+with open('styles.css', 'r') as f:
     css = f.read()
 
 with gr.Blocks(css=css) as demo:
-	# ...`***
+	# ...
 ```
 
-***主题检测输出示例可在[检测到的主题](#detected-topics)部分找到。***
+主题检测输出示例可在[检测到的主题](#detected-topics)部分找到。
 
-#### ***情感分析***
+#### 情感分析
 
-***AssemblyAI response JSON 中的情感分析信息具有以下形式，其中每个句子被规定为一个`"POSITIVE"`、`"NEGATIVE"`或`"NEUTRAL"`情感。***
+AssemblyAI response JSON 中的情感分析信息具有以下形式，其中每个句子被规定为一个 `"POSITIVE"`、`"NEGATIVE"` 或 `"NEUTRAL"` 情感。
 
 ```py
- ***`"sentiment_analysis_results": [
+"sentiment_analysis_results": [
     {
       "text": "You will never believe what happened to me last week.",
       "start": 1150,
@@ -1162,13 +1165,13 @@ with gr.Blocks(css=css) as demo:
       "confidence": 0.8970483541488647,
       "speaker": "A"
     }
-  ]`***
+  ]
 ```
 
-***为了处理这些数据以显示在我们的仪表板上，我们使用了`[helpers.py](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py)`中的`[make_sentiment_output()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L365)`函数。这个函数简单地遍历上述内容，根据与`sentiment key`相关的值，使用 HTML `<mark>`标记突出显示绿色或红色文本(或者根本不显示)。***
+为了处理这些数据以显示在我们的仪表板上，我们使用了 `helpers.py` 中的 `make_sentiment_output()` 函数。这个函数简单地遍历上述内容，根据与 `sentiment key` 相关的值，使用 HTML `<mark>` 标记突出显示绿色或红色文本（或者根本不显示）。
 
 ```py
-***`def make_sentiment_output(sentiment_analysis_results):
+def make_sentiment_output(sentiment_analysis_results):
     p = '<p>'
     for sentiment in sentiment_analysis_results:
         if sentiment['sentiment'] == 'POSITIVE':
@@ -1178,17 +1181,17 @@ with gr.Blocks(css=css) as demo:
         else:
             p += sentiment['text'] + ' '
     p += "</p>"
-    return p`***
+    return p
 ```
 
-***在[情感分析](#sentiment_analysis)部分可以找到一个示例情感分析输出。***
+在[情感分析](#sentiment_analysis)部分可以找到一个示例情感分析输出。
 
-#### ***实体检测***
+#### 实体检测
 
-***AssemblyAI 响应 JSON 中的实体检测信息具有以下形式，其中检测到的实体通过`text`被标识为类`entity_type`的实体。***
+AssemblyAI 响应 JSON 中的实体检测信息具有以下形式，其中检测到的实体通过 `text` 被标识为类 `entity_type` 的实体。
 
 ```py
-***`"entities": [
+"entities": [
     {
       "entity_type": "location",
       "text": "South Boston",
@@ -1202,13 +1205,13 @@ with gr.Blocks(css=css) as demo:
       "start": 80504,
       "end": 81274
     }
-  ]`***
+  ]
 ```
 
-***为了处理这些数据以显示在我们的仪表板上，我们使用了`[helpers.py](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py)`中的`[make_entity_html()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L380)`函数。它简单地遍历上面的列表，创建一个字典，其中每个键是一个标识的`entity_type`，其值是该实体类型的每个检测到的实体(例如`"South Boston"`)的列表，以及上下文转录中的周围单词。如果已识别的实体通过 PII 修订版进行了修订，则文本将替换为`"[REDACTED]"`。***
+为了处理这些数据以显示在我们的仪表板上，我们使用了 `helpers.py` 中的 `make_entity_html()` 函数。它简单地遍历上面的列表，创建一个字典，其中每个键是一个标识的 `entity_type`，其值是该实体类型的每个检测到的实体（例如 `"South Boston"`）的列表，以及上下文转录中的周围单词。如果已识别的实体通过 PII 修订版进行了修订，则文本将替换为 `"[REDACTED]"`。
 
 ```py
-***`def make_entity_dict(entities, t, offset=40):
+def make_entity_dict(entities, t, offset=40):
     len_text = len(t)
 
     d = {}
@@ -1226,13 +1229,13 @@ with gr.Blocks(css=css) as demo:
         else:
             d[label] = [[p, entity['text']]]
 
-    return d`***
+    return d
 ```
 
-***然后，使用`helpers.py`中的`[make_entity_html()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L408)`函数，将这个字典转换成 HTML，类似于上面检测到的主题。该函数在 HTML 列表的最高层以紫色显示每个实体类型，每个实体类型实例在子列表中显示在其下方，被识别的实体以黄色突出显示。***
+然后，使用 `helpers.py` 中的 `make_entity_html()` 函数，将这个字典转换成 HTML，类似于上面检测到的主题。该函数在 HTML 列表的最高层以紫色显示每个实体类型，每个实体类型实例在子列表中显示在其下方，被识别的实体以黄色突出显示。
 
 ```py
-***`def make_entity_html(d, highlight_color="#FFFF0080"):
+def make_entity_html(d, highlight_color="#FFFF0080"):
     """Input is output of `make_entity_dict`. Creates HTML for Entity Detection info"""
     h = "<ul>"
     for i in d:
@@ -1246,30 +1249,34 @@ with gr.Blocks(css=css) as demo:
         h += '</ul>'
         h += '</li>'
     h += "</ul>"
-    return h`*** 
+    return h
 ```
 
-***实体检测输出示例可在[实体检测](#entity-detection)部分找到。***
+实体检测输出示例可在[实体检测](#entity-detection)部分找到。
 
-#### ***内容安全***
+#### 内容安全
 
-***AssemblyAI response JSON 中的内容安全信息具有相对复杂的结构，因此我们将下面的`"summary"`信息分离出来:***
+AssemblyAI response JSON 中的内容安全信息具有相对复杂的结构，因此我们将下面的 `"summary"` 信息分离出来：
 
 ```py
-***`"content_safety_labels": {
+"content_safety_labels": {
     "...",
     "summary": {
       "accidents": 0.2611353717731301,
       "alcohol": 0.46347422408861444,
       "crime_violence": 0.27030136438470115
     },
-}`***
+}
 ```
 
-***每一个检测到的敏感话题都用一个值列出，该值表示每个话题在文本中的存在程度，范围为 0 到 1。为了准备在我们的仪表板上显示这些信息，我们只需使用`[helpers.py](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py)`中的`[make_content_safety_fig()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L425)`函数，使用 [plotly](https://plotly.com/python/) 在图表中绘制这些值***
+每一个检测到的敏感话题都用一个值列出，该值表示每个话题在文本中的存在程度，范围为 0 到 1。为了准备在我们的仪表板上显示这些信息，我们只需使用 `helpers.py` 中的 `make_content_safety_fig()` 函数，使用 plotly 在图表中绘制这些值
+
+
+
+# 内容安全图表
 
 ```py
-***`def make_content_safety_fig(cont_safety_summary):
+def make_content_safety_fig(cont_safety_summary):
     d = {'label': [], 'severity': [], 'color': []}
 
     for key in cont_safety_summary:
@@ -1288,34 +1295,36 @@ with gr.Blocks(css=css) as demo:
 
     # Scale axes appropriately
     content_fig.update_xaxes(range=[0, 1])
-    return content_fig`***
+    return content_fig
 ```
 
-***内容安全输出示例可在[内容安全](#content-safety)部分找到。***
+内容安全输出示例可在[内容安全](#content-safety)部分找到。
 
-## ***运行和部署仪表板***
+## 运行和部署仪表板
 
-***在`app.py`中定义所有组件和功能后，只需在文件末尾添加以下内容(在`gr.Blocks()`块之外)即可启动应用程序:***
+在`app.py`中定义所有组件和功能后，只需在文件末尾添加以下内容（在`gr.Blocks()`块之外）即可启动应用程序：
 
 ```py
-***`demo.launch()`***
+demo.launch()
 ```
 
-***终端将显示一个可以访问仪表板的本地 URL。要获得应用程序的可共享链接，只需添加`share=True`作为关键字参数:***
+终端将显示一个可以访问仪表板的本地 URL。要获得应用程序的可共享链接，只需添加`share=True`作为关键字参数：
 
 ```py
-***`demo.launch(share=True)`***
+demo.launch(share=True)
 ```
 
- ***暗/亮模式注释
+## 暗/亮模式注释
 
-Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程序的默认外观。根据您的操作系统和浏览器，仪表板可能会以黑暗模式显示。在 Gradio 3.2 中，无法强制应用程序在 Python 中显示为主题或其他。然而，您可以通过运行`app.py`将`?__theme=light`附加到 URL 输出来强制使用轻量模式。
+Gradio 有一个"暗"模式和一个"亮"模式，可以改变应用程序的默认外观。根据您的操作系统和浏览器，仪表板可能会以黑暗模式显示。在 Gradio 3.2 中，无法强制应用程序在 Python 中显示为主题或其他。然而，您可以通过运行`app.py`将`?__theme=light`附加到 URL 输出来强制使用轻量模式。
 
-音频智能仪表板旨在以亮模式运行，因此如果您在本地运行时看到暗模式，请尝试上述方法强制应用程序以亮模式显示***  ***输出的公共 URL 将在 72 小时内有效，但是如果你终止正在运行的进程`app.py`，点击链接将产生一个 [502 错误](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502)。为了创建一个持久的应用实例，我们将利用[拥抱面部空间](https://huggingface.co/spaces)。Spaces 允许您在几分钟内轻松部署 Gradio(或 Streamlit 或 Static)应用程序。现在让我们来看看如何做到这一点。
+音频智能仪表板旨在以亮模式运行，因此如果您在本地运行时看到暗模式，请尝试上述方法强制应用程序以亮模式显示。
+
+输出的公共 URL 将在 72 小时内有效，但是如果你终止正在运行的进程`app.py`，点击链接将产生一个 [502 错误](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502)。为了创建一个持久的应用实例，我们将利用[拥抱面部空间](https://huggingface.co/spaces)。Spaces 允许您在几分钟内轻松部署 Gradio（或 Streamlit 或 Static）应用程序。现在让我们来看看如何做到这一点。
 
 ### 将仪表板部署到空间
 
-首先，转到共享空间并登录您的拥抱脸帐户(如果您还没有帐户，请创建一个)。然后选择**创建新空间**:
+首先，转到共享空间并登录您的拥抱脸帐户（如果您还没有帐户，请创建一个）。然后选择**创建新空间**：
 
 ![](img/59ceca4024f18adfe1a8cee4fa0d1493.png)
 
@@ -1323,31 +1332,31 @@ Gradio 有一个“暗”模式和一个“亮”模式，可以改变应用程�
 
 ![](img/56facf7e1721d4c1c0b8229d594a8fc4.png)
 
-既然已经创建了空间，我们需要将仪表板代码上传到其中。在终端中，导航到仪表板项目存储库并执行以下命令:
+既然已经创建了空间，我们需要将仪表板代码上传到其中。在终端中，导航到仪表板项目存储库并执行以下命令：
 
 ```py
 git remote add space https://huggingface.co/spaces/FULL_SPACE_NAME
 ```
 
-用您的用户名和空间名替换`FULL_SPACE_NAME`。例如，部署此仪表板时使用的完整命令是:
+用您的用户名和空间名替换`FULL_SPACE_NAME`。例如，部署此仪表板时使用的完整命令是：
 
 ```py
 git remote add space https://huggingface.co/spaces/oconnoob/audio-intelligence-dashboard
 ```
 
-这个命令将空间添加为存储库的[远程](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes)，这意味着我们可以使用 git 将代码上传到这个远程位置。为此，我们执行以下命令:
+这个命令将空间添加为存储库的[远程](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes)，这意味着我们可以使用 git 将代码上传到这个远程位置。为此，我们执行以下命令：
 
 ```py
 git push --force space master:main 
 ```
 
-我们用`git push`上传代码(用`--force`强行上传，因为空间是空的)到`space`指定的遥控器，就是我们刚刚添加的拥抱脸空间。`master:main`告诉 git 将项目存储库的`master`分支推送到远程`space`存储库中的`main`分支。
+我们用`git push`上传代码（用`--force`强行上传，因为空间是空的）到`space`指定的遥控器，就是我们刚刚添加的拥抱脸空间。`master:main`告诉 git 将项目存储库的`master`分支推送到远程`space`存储库中的`main`分支。
 
-其他详细信息
+## 其他详细信息
 
 我们以这种方式指定分支，因为 Spaces 中的默认分支名是`main`，但是我们本地存储库中的主分支名为`master`，所以为了让我们的应用程序显示出来，我们必须指定我们正在从本地的`master`推送至远程的`main`。
 
-注意，对于其他项目，您的默认分支可能被命名为`main`，这意味着您可以从上面的命令中省略`master:main`。要在 git 存储库中检查您所在的分支的名称，在终端中执行`git branch`,找到旁边带有星号的分支名称。
+注意，对于其他项目，您的默认分支可能被命名为`main`，这意味着您可以从上面的命令中省略`master:main`。要在 git 存储库中检查您所在的分支的名称，在终端中执行`git branch`，找到旁边带有星号的分支名称。
 
 这就是将音频智能仪表板部署到 Spaces 的全部工作！如果你想设置一个应用程序来自动更新 GitHub 库的变化，请查看[使用 GitHub 动作管理空间](https://huggingface.co/docs/hub/spaces-github-actions)。
 
@@ -1357,29 +1366,29 @@ git push --force space master:main
 
 ### 阈值滑块
 
-有几个不同的参数使用常量值，这些常量值可以变成变量。例如，`[make_html_from_topics()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L278)`函数有一个`threshold`参数，它提供了一个主题必须显示的相关性的下限。
+有几个不同的参数使用常量值，这些常量值可以变成变量。例如，`make_html_from_topics()`函数有一个`threshold`参数，它提供了一个主题必须显示的相关性的下限。
 
 目前，该阈值使用默认值 0.0，这意味着没有主题被过滤掉。音频智能仪表板的一个扩展可能是实现一个控制这个阈值的 [Gradio 滑块](https://gradio.app/docs/#slider)，允许用户选择他们想要过滤的积极程度。
 
-`[create_highlighted_list()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L307)`和`[make_entity_dict()](https://github.com/AssemblyAI-Examples/audio-intelligence-dashboard/blob/210a74351dc68c7390ac4e4c47f9577bec89220c/app/helpers.py#L380)`有相似的参数(分别是`rank`和`offset`)，也可以实现滑块。关于这个扩展的伟大之处在于 Python 已经被编写来适应它，所以所有需要的就是创建 Gradio“连接”。
+`create_highlighted_list()`和`make_entity_dict()`有相似的参数（分别是`rank`和`offset`），也可以实现滑块。关于这个扩展的伟大之处在于 Python 已经被编写来适应它，所以所有需要的就是创建 Gradio"连接"。
 
-奖金
+**奖金**
 
 作为一个额外的挑战，尝试使这些滑块的效果动态。也就是说，允许用户在显示的结果上使用滑块，动态地改变显示哪些主题，而不是选择例如带有滑块的`threshold`并静态地显示结果。
 
 ### 保存和导入结果
 
-考虑创建一种保存已执行分析的方法，可能是通过保存响应 JSON 并添加用户上传保存的 JSON 以重新显示它的能力(而不必运行相同的分析)。
+考虑创建一种保存已执行分析的方法，可能是通过保存响应 JSON 并添加用户上传保存的 JSON 以重新显示它的能力（而不必运行相同的分析）。
 
 ### API 关键要求
 
-目前，使用仪表板不需要 API 键。考虑实现一个特性，其中必须输入 API 键才能“访问”仪表板。这是一个相对容易的扩展，只要求组件是可见的。
+目前，使用仪表板不需要 API 键。考虑实现一个特性，其中必须输入 API 键才能"访问"仪表板。这是一个相对容易的扩展，只要求组件是可见的。
 
 或者，考虑通过处理误用来使仪表板更加健壮，比如在没有输入 API 键的情况下点击了 **Submit** 。
 
 ### 修改 CSS
 
-如果你想练习你的 CSS，试着修改`styles.css`来改变显示输出的样子。此外，考虑研究一下`[elem_id](https://gradio.app/custom_CSS_and_JS/#the-elem_id-argument)`参数来微调外观。请注意，一般来说，HTML 元素是最容易用 Gradio 修改的，目前还没有简单的方法来显著塑造应用程序的整体外观。
+如果你想练习你的 CSS，试着修改`styles.css`来改变显示输出的样子。此外，考虑研究一下`elem_id`参数来微调外观。请注意，一般来说，HTML 元素是最容易用 Gradio 修改的，目前还没有简单的方法来显著塑造应用程序的整体外观。
 
 ## 最后的话
 
@@ -1391,4 +1400,4 @@ git push --force space master:main
 
 关注我们的时事通讯，了解更多类似的内容！
 
-[Follow](https://assemblyai.us17.list-manage.com/subscribe?u=cb9db7b18b274c2d402a56c5f&id=2116bf7c68)***
+[Follow](https://assemblyai.us17.list-manage.com/subscribe?u=cb9db7b18b274c2d402a56c5f&id=2116bf7c68)

@@ -1,3 +1,4 @@
+
 # 具有聊天机器人和预测功能的交互式新冠肺炎仪表板
 
 > 原文：<https://pub.towardsai.net/interactive-covid-19-dashboard-with-chatbot-and-prediction-capabilities-ad3dc4fa4058?source=collection_archive---------3----------------------->
@@ -59,8 +60,11 @@
 ![](img/4ed2aa05c8fe453dfc3c785899f94a84.png)
 
 为了让新手或对致命的冠状病毒了解有限的人更容易使用我们的仪表板，我们尝试使用聊天机器人来帮助解决关于疫情疫情的疑问。
-数据是使用 requests 和 BeautifulSoup 库从疾病控制和预防中心官方网站的常见问题部分获得的。该数据包括 70 个不同的问题，涉及对新型 2019 冠状病毒的一般认识。查询及其解决方案被单独收集并转储到 JSON 文件中，然后这些文件被聚集起来创建一个有用的数据框。
+
+数据是使用 `requests` 和 `BeautifulSoup` 库从疾病控制和预防中心官方网站的常见问题部分获得的。该数据包括 70 个不同的问题，涉及对新型 2019 冠状病毒的一般认识。查询及其解决方案被单独收集并转储到 JSON 文件中，然后这些文件被聚集起来创建一个有用的数据框。
+
 在聊天机器人的跟进下，使用 TF-IDF 矢量化来采用词袋模型。通常，我们不能直接将文本数据输入到模型中，而是需要将它们转换成特征向量。这就是 TF-IDF 帮忙的地方。它代表“术语频率-逆文档频率”,存储分配给每个单词的结果分数的组成部分。像“the”、“is”这样的词可能会在我们的文档中经常出现，但这对我们的编码向量肯定没有帮助。TF-IDF 向量的目标是计算更有趣的突出显示文本的词频分数。“术语频率(TF)”计算每个单词的频率，而“逆向文档频率(IDF)”缩小频繁出现的单词的分数。
+
 请记住，用户很有可能不会输入与我们的语料库中提取和存储的问题相同的问题，尽管我们可以期望将相同问题的含义和见解匹配到我们的模型中是很牵强的。为了解决这一挑战，我们使用余弦相似度来确定文本之间的相似性，而不管它们的大小。它倾向于确定在多维空间中投影的两个向量之间的余弦角。
 
 ![](img/4e4d88eabdd4c37006f364cf9f29fa13.png)
@@ -114,15 +118,25 @@ SVM 回归遵循同样的趋势。SVM 基本上被用作分类器，但是当我
 # 想了解更多？
 
 [准备好拜 AI 神了吗？](https://medium.com/swlh/are-you-ready-to-worship-ai-gods-818c9b7490dc)
+
 [利用深度学习检测新冠肺炎](https://towardsdatascience.com/detecting-covid-19-using-deep-learning-262956b6f981)
+
 [逃不掉的 AI 算法:抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+
 [GPT-3: AI 否决开始了？](https://medium.com/@dakshtrehan/gpt-3-ai-overruling-started-15fd603470f2)
+
 [Tinder+AI:一场完美的牵线搭桥？](https://medium.com/towards-artificial-intelligence/tinder-ai-a-perfect-matchmaking-b0a7b916e271)
+
 [使用机器学习的卡通化内幕指南](https://medium.com/towards-artificial-intelligence/an-insiders-guide-to-cartoonization-using-machine-learning-ce3648adfe8)
+
 [强化强化学习背后的科学](https://medium.com/towards-artificial-intelligence/reinforcing-the-science-behind-reinforcement-learning-d2643ca39b51)
+
 [解码生成性对抗网络背后的科学](https://medium.com/towards-artificial-intelligence/decoding-science-behind-generative-adversarial-networks-4d188a67d863)
+
 [了解 LSTM 和 GRU 的](https://medium.com/towards-artificial-intelligence/understanding-lstms-and-gru-s-b69749acaa35)
+
 [用于假人的递归神经网络](https://medium.com/towards-artificial-intelligence/recurrent-neural-networks-for-dummies-8d2c4c725fbe)
+
 [用于假人的卷积神经网络](https://medium.com/towards-artificial-intelligence/convolutional-neural-networks-for-dummies-afd7166cd9e)
 
 > *欢呼*

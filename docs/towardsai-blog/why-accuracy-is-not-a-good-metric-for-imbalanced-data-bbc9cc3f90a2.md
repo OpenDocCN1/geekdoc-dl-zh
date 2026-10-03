@@ -1,28 +1,29 @@
+
 # 为什么准确度不是不平衡数据的好指标
 
 > 原文：<https://pub.towardsai.net/why-accuracy-is-not-a-good-metric-for-imbalanced-data-bbc9cc3f90a2?source=collection_archive---------3----------------------->
 
 机器学习中的分类是一种监督学习概念，其中数据点被分类到不同的类别中。例如，确定电子邮件是“垃圾邮件”还是“非垃圾邮件”以及确定患者的血型。
 
-机器学习的分类一般分为三类:
+机器学习的分类一般分为三类：
 
-*   二元分类
-*   多类分类
-*   多标签分类
+- 二元分类
+- 多类分类
+- 多标签分类
 
 ## 什么是不平衡的类或数据？
 
-不平衡数据指的是已知类之间的实例分布有偏差的问题(一个类比另一个类有更多的实例)。例如，一个类可能有 10000 个实例，而另一个类只有 100 个实例。
+不平衡数据指的是已知类之间的实例分布有偏差的问题（一个类比另一个类有更多的实例）。例如，一个类可能有 10000 个实例，而另一个类只有 100 个实例。
 
 ![](img/84c1ff97656ef8a194c2e91c46a45c87.png)
 
 具有多数实例的类比具有少数实例的类权重更大——Google
 
-在类的实例数量上，数据不平衡的范围从很小到很大。小的数据不平衡如 4:1，10:1 等。，不会对你的模型造成太大伤害，但是随着数据不平衡开始增加到 1000:1 和 5000:它会给你的机器学习模型造成问题。
+在类的实例数量上，数据不平衡的范围从很小到很大。小的数据不平衡如 4:1，10:1 等，不会对你的模型造成太大伤害，但是随着数据不平衡开始增加到 1000:1 和 5000:1，它会给你的机器学习模型造成问题。
 
-具有许多实例的不平衡分类问题中的类被称为**多数类。**
+具有许多实例的不平衡分类问题中的类被称为**多数类**。
 
-在不平衡分类问题中很少有实例的类被称为**少数类。**
+在不平衡分类问题中很少有实例的类被称为**少数类**。
 
 ## 为什么不平衡的班级会产生问题？
 
@@ -38,7 +39,7 @@
 x, y = make_classification(n_samples=10000, weights=[0.99], flip_y=0)
 ```
 
-数据集的计数图可以用 [seaborn 库](https://seaborn.pydata.org/)创建
+数据集的计数图可以用 [seaborn 库](https://seaborn.pydata.org/)创建。
 
 ```
 np.unique(y,return_counts=True)
@@ -58,7 +59,7 @@ print(np.unique(ytest,return_counts=True))
 
 在使用测试规模为 20%的 [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html) 将数据集分割成训练和测试数据之后，我们剩下 7919 个用于类“A”的训练示例和 81 个用于类“B”的训练示例。“A”级的测试示例为 1981，而“B”级的测试示例为 19。
 
-先用我们的训练数据训练一个[逻辑回归](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)模型。
+先用我们的训练数据训练一个 [逻辑回归](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) 模型。
 
 ```
 lr=LogisticRegression()
@@ -79,7 +80,7 @@ print(confusion_matrix(ytest,pred_lr))
 
 尽管类别“A”具有 100%的准确性，但是 19 个测试示例中只有 3 个被正确分类。这一定是个错误，对吗？
 
-让我们在同一个数据集上使用[随机森林分类器](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html)并检查发生了什么。
+让我们在同一个数据集上使用 [随机森林分类器](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) 并检查发生了什么。
 
 ```
 rfc=RandomForestClassifier()
@@ -110,7 +111,7 @@ print(confusion_matrix(ytest,pred_rfc))
 pred=['A']*len(ytest)
 ```
 
-该语句创建一个长度为 2000 的列表(因为总测试数据是 2000 或 10000 的 20%)，并用“A”填充它。由于 99%的样本只是一个类，所以我们使用[准确度分数](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html)得到 99%的准确度。
+该语句创建一个长度为 2000 的列表（因为总测试数据是 2000 或 10000 的 20%），并用“A”填充它。由于 99%的样本只是一个类，所以我们使用 [准确度分数](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html) 得到 99%的准确度。
 
 ```
 accuracy_score(ytest,pred)
@@ -122,10 +123,10 @@ accuracy_score(ytest,pred)
 
 ## 如何处理不平衡的数据集？
 
-有许多方法可以处理不平衡的数据集。有些要求你有领域知识，有些使用不同的算法来增加少数类的实例(过采样)和减少多数类的实例(欠采样)。
+有许多方法可以处理不平衡的数据集。有些要求你有领域知识，有些使用不同的算法来增加少数类的实例（过采样）和减少多数类的实例（欠采样）。
 
-*   通过领域知识，您可以将多数类拆分成多个类，也可以将不同的少数类合并成一个具有多个实例的类。
-*   [不平衡学习](https://imbalanced-learn.org/)是一个 python 库，它有不同的欠采样和过采样方法。
-*   另一种方法是在创建机器学习模型对象时为不同的类设置权重。检查 class_weights 如何在 [StackOverflow](https://stackoverflow.com/questions/30972029/how-does-the-class-weight-parameter-in-scikit-learn-work) 上工作。
-*   [不平衡学习](https://imbalanced-learn.org/)中的一些过采样方法有 [SMOTE](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTE.html?highlight=smote#imblearn.over_sampling.SMOTE) 、[randomversampler](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.RandomOverSampler.html)、[borderline mote](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.BorderlineSMOTE.html)、[kmeansmote](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.KMeansSMOTE.html)和 [ADASYN](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.ADASYN.html) 。
-*   [不平衡学习](https://imbalanced-learn.org/)中的欠采样方法有 [ClusterCentroids](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.ClusterCentroids.html) 、[condensed nearest neighborhood](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.CondensedNearestNeighbour.html)、[edited nearest neighborhoods](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.EditedNearestNeighbours.html)、 [NearMiss](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.NearMiss.html) 、[单侧选择](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.OneSidedSelection.html)、 [RandomUnderSampler](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.RandomUnderSampler.html) 、[tomklinks](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.TomekLinks.html)和[邻域清洗规则](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.NeighbourhoodCleaningRule.html)
+- 通过领域知识，您可以将多数类拆分成多个类，也可以将不同的少数类合并成一个具有多个实例的类。
+- [不平衡学习](https://imbalanced-learn.org/) 是一个 python 库，它有不同的欠采样和过采样方法。
+- 另一种方法是在创建机器学习模型对象时为不同的类设置权重。检查 `class_weights` 如何在 [StackOverflow](https://stackoverflow.com/questions/30972029/how-does-the-class-weight-parameter-in-scikit-learn-work) 上工作。
+- [不平衡学习](https://imbalanced-learn.org/) 中的一些过采样方法有 [SMOTE](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.SMOTE.html?highlight=smote#imblearn.over_sampling.SMOTE) 、[RandomOverSampler](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.RandomOverSampler.html)、[BorderlineSMOTE](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.BorderlineSMOTE.html)、[KMeansSMOTE](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.KMeansSMOTE.html) 和 [ADASYN](https://imbalanced-learn.org/stable/references/generated/imblearn.over_sampling.ADASYN.html) 。
+- [不平衡学习](https://imbalanced-learn.org/) 中的欠采样方法有 [ClusterCentroids](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.ClusterCentroids.html) 、[CondensedNearestNeighbour](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.CondensedNearestNeighbour.html)、[EditedNearestNeighbours](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.EditedNearestNeighbours.html)、 [NearMiss](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.NearMiss.html) 、[OneSidedSelection](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.OneSidedSelection.html)、 [RandomUnderSampler](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.RandomUnderSampler.html) 、[TomekLinks](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.TomekLinks.html) 和 [NeighbourhoodCleaningRule](https://imbalanced-learn.org/stable/references/generated/imblearn.under_sampling.NeighbourhoodCleaningRule.html)

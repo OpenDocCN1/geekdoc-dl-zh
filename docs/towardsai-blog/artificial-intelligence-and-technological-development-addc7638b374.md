@@ -1,3 +1,5 @@
+
+
 # 人工智能与技术发展
 
 > 原文：<https://pub.towardsai.net/artificial-intelligence-and-technological-development-addc7638b374?source=collection_archive---------4----------------------->
@@ -10,13 +12,13 @@
 
 # 概述
 
-*   人工智能的定义
-*   人工智能简史
-*   人工智能的子部分
-*   当今人工智能领域的领先公司
-*   主要行业人工智能正在转变
-*   存在于我们日常生活中的人工智能
-*   人工智能的未来
+* 人工智能的定义
+* 人工智能简史
+* 人工智能的子部分
+* 当今人工智能领域的领先公司
+* 主要行业人工智能正在转变
+* 存在于我们日常生活中的人工智能
+* 人工智能的未来
 
 # 1.什么是人工智能？
 
@@ -36,18 +38,18 @@ Giammarco Boscaro 在 [Unsplash](https://unsplash.com/s/photos/history?utm_sourc
 
 > 我们是怎么走到这一步的，为什么 AI 在 90 年代不流行？
 
-*   **1950 —** 艾伦·图灵(Alan Turing)引入了**图灵测试**来确定机器是否能像人类一样毫无区别地思考问题并做出逻辑反应。
-*   **1956 年—** 人工智能一词是约翰·麦卡锡在达特茅斯会议上创造的。
-*   **1960 年—** 心理学家 Frank Rosenblatt 在感知方面的工作导致了被认为是第一台通过试错法学习技能的计算机 **Mark 1 感知的发展。**
-*   **1978/1979——SCARA 机械臂**在日本诞生，改变了自动化装配。
-*   **20 世纪 70 年代末—80 年代初** —被称为**【艾的冬天】**。资金和对人工智能的兴趣减少的时间
-*   **1988 年**——英国科学家罗洛·卡彭特创造了 **Jabberwacky。一个聊天机器人，旨在与用户进行对话，并发起人类互动。**
-*   1997 年，IBM 的深蓝电脑在一场国际象棋比赛中击败了世界象棋冠军加里·卡斯帕罗夫。
-*   **20 世纪 90 年代末**——麻省理工学院设计系的辛西娅·布莱泽尔博士 **KISMET** 。能够识别和复制人类情感的机器人。
-*   2000 年代后期**——IBM 推出**沃森。**能够回答用自然语言提出的问题的问答计算机系统。**
-*   2011 年——苹果发布 **Siri** 。智能私人助理。
-*   **2017** —谷歌 AI **阿尔法围棋**在围棋比赛中击败世界卫冕冠军、一代宗师柯洁。
-*   其他智能系统正在全球涌现。
+* **1950 —** 艾伦·图灵(Alan Turing)引入了**图灵测试**来确定机器是否能像人类一样毫无区别地思考问题并做出逻辑反应。
+* **1956 年—** 人工智能一词是约翰·麦卡锡在达特茅斯会议上创造的。
+* **1960 年—** 心理学家 Frank Rosenblatt 在感知方面的工作导致了被认为是第一台通过试错法学习技能的计算机 **Mark 1 感知的发展。**
+* **1978/1979——SCARA 机械臂**在日本诞生，改变了自动化装配。
+* **20 世纪 70 年代末—80 年代初** —被称为**【艾的冬天】**。资金和对人工智能的兴趣减少的时间
+* **1988 年**——英国科学家罗洛·卡彭特创造了 **Jabberwacky。一个聊天机器人，旨在与用户进行对话，并发起人类互动。**
+* 1997 年，IBM 的深蓝电脑在一场国际象棋比赛中击败了世界象棋冠军加里·卡斯帕罗夫。
+* **20 世纪 90 年代末**——麻省理工学院设计系的辛西娅·布莱泽尔博士 **KISMET** 。能够识别和复制人类情感的机器人。
+* 2000 年代后期**——IBM 推出**沃森。**能够回答用自然语言提出的问题的问答计算机系统。**
+* 2011 年——苹果发布 **Siri** 。智能私人助理。
+* **2017** —谷歌 AI **阿尔法围棋**在围棋比赛中击败世界卫冕冠军、一代宗师柯洁。
+* 其他智能系统正在全球涌现。
 
 ![](img/ff3681c486d41d6a4f863d7cccd4aac4.png)
 
@@ -95,9 +97,9 @@ GPU 的出现和遵循摩尔定律的如此多数据的可用性，使深度学�
 
 ![](img/90c9eba5c330def58b8f1fa92b1d55d6.png)
 
-*   机器人医生:这些是为特定任务设计的复杂智能机器，例如，2017 年，[中国的一个机器人](https://futurism.com/first-time-robot-passed-medical-licensing-exam)仅使用其人工智能大脑就通过了医疗执照考试。
-*   **临床诊断:** AI 算法诊断疾病比医生更快更准。例如，在 2018 年，[谷歌的 DeepMind](https://www.theverge.com/2018/8/13/17670156/deepmind-ai-eye-disease-doctor-moorfields) 训练了一个神经网络，通过简单地分析 3D 直肠扫描，准确地检测出 50 多种眼疾。此外，人工智能算法可以使用 MRI 扫描比医生更快地高精度分析和检测某些癌症
-*   **药物发现:**这个想法是利用深度学习和人工智能建立一个药物发现程序，它可能需要几天时间，而不是过去通过试错格式的正常几个月甚至几年。
+* 机器人医生:这些是为特定任务设计的复杂智能机器，例如，2017 年，[中国的一个机器人](https://futurism.com/first-time-robot-passed-medical-licensing-exam)仅使用其人工智能大脑就通过了医疗执照考试。
+* **临床诊断:** AI 算法诊断疾病比医生更快更准。例如，在 2018 年，[谷歌的 DeepMind](https://www.theverge.com/2018/8/13/17670156/deepmind-ai-eye-disease-doctor-moorfields) 训练了一个神经网络，通过简单地分析 3D 直肠扫描，准确地检测出 50 多种眼疾。此外，人工智能算法可以使用 MRI 扫描比医生更快地高精度分析和检测某些癌症
+* **药物发现:**这个想法是利用深度学习和人工智能建立一个药物发现程序，它可能需要几天时间，而不是过去通过试错格式的正常几个月甚至几年。
 
 ## 运输
 
@@ -131,10 +133,10 @@ GPU 的出现和遵循摩尔定律的如此多数据的可用性，使深度学�
 
 我相信我们大多数人都不知道我们的日常生活是如何受到人工智能和机器学习应用程序的影响的
 
-*   脸书人脸识别
-*   谷歌使用的垃圾邮件过滤
-*   网飞电影推荐
-*   Google Translate:使用 NLP 技术自动将文本从一种语言翻译成另一种语言。
+* 脸书人脸识别
+* 谷歌使用的垃圾邮件过滤
+* 网飞电影推荐
+* Google Translate:使用 NLP 技术自动将文本从一种语言翻译成另一种语言。
 
 # 8.一瞥人工智能的未来
 
@@ -178,38 +180,55 @@ Alex Iby 在 [Unsplash](https://unsplash.com/s/photos/future?utm_source=unsplash
 
 如果你觉得这篇文章有帮助，请随时联系我…
 
-1.  可以在**中**这里关注我。
-2.  在 **LinkedIn** [这里](https://www.linkedin.com/in/beltus/)关注我。
-3.  关注我的[**推特**](https://twitter.com/beltusnkwawir)
+1. 可以在**中**这里关注我。
+2. 在 **LinkedIn** [这里](https://www.linkedin.com/in/beltus/)关注我。
+3. 关注我的[**推特**](https://twitter.com/beltusnkwawir)
 
 # 参考
 
-[](https://www.sginnovate.com/blog/difference-between-artificial-intelligence-machine-learning-and-deep-learning) [## 人工智能、机器学习和深度学习的区别。
+[](https://www.sginnovate.com/blog/difference-between-artificial-intelligence-machine-learning-and-deep-learning)
+## 人工智能、机器学习和深度学习的区别。
 
 ### 人工智能是未来。人工智能是科幻小说。人工智能已经是…
 
-www.sginnovate.com](https://www.sginnovate.com/blog/difference-between-artificial-intelligence-machine-learning-and-deep-learning) [](https://www.disruptordaily.com/category/technologies/artificial-intelligence/) [## 人工智能(AI)档案-破坏者日报
+www.sginnovate.com
+
+[](https://www.disruptordaily.com/category/technologies/artificial-intelligence/)
+## 人工智能(AI)档案-破坏者日报
 
 ### 无论是颠覆性的新人工智能创业公司，还是人工智能颠覆另一个行业的新闻，你都会发现…
 
-www.disruptordaily.com](https://www.disruptordaily.com/category/technologies/artificial-intelligence/) [](http://sitn.hms.harvard.edu/flash/2017/history-artificial-intelligence/) [## 人工智能的历史-新闻中的科学
+www.disruptordaily.com
+
+[](http://sitn.hms.harvard.edu/flash/2017/history-artificial-intelligence/)
+## 人工智能的历史-新闻中的科学
 
 ### 机器能思考吗？20 世纪上半叶，科幻小说让世界家喻户晓…
 
-sitn.hms.harvard.edu](http://sitn.hms.harvard.edu/flash/2017/history-artificial-intelligence/) [](https://www.forbes.com/sites/quora/2016/09/23/what-are-the-differences-between-ai-machine-learning-nlp-and-deep-learning/#3f11da62274f) [## AI、机器学习、NLP、深度学习有什么区别？
+sitn.hms.harvard.edu
+
+[](https://www.forbes.com/sites/quora/2016/09/23/what-are-the-differences-between-ai-machine-learning-nlp-and-deep-learning/#3f11da62274f)
+## AI、机器学习、NLP、深度学习有什么区别？
 
 ### AI、机器学习、NLP、深度学习有什么区别？最初出现在 Quora: the…
 
-www.forbes.com](https://www.forbes.com/sites/quora/2016/09/23/what-are-the-differences-between-ai-machine-learning-nlp-and-deep-learning/#3f11da62274f) [](https://www.technologyreview.com/2016/11/10/156141/the-future-of-artificial-intelligence-and-cybernetics/) [## 人工智能和控制论的未来
 
-### 多年来，科幻小说一直在展望一个未来，在这个未来里，机器人是智能的，电子人是司空见惯的…
 
-www.technologyreview.com](https://www.technologyreview.com/2016/11/10/156141/the-future-of-artificial-intelligence-and-cybernetics/) [](https://blogs.nvidia.com/blog/2016/07/29/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) [## AI、机器学习、深度学习的区别？NVIDIA 博客
 
-### 这是由长期技术记者解释深度学习基础的多部分系列的第一部分…
+## 人工智能和控制论的未来
 
-blogs.nvidia.com](https://blogs.nvidia.com/blog/2016/07/29/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/) [](https://www.forbes.com/sites/forbestechcouncil/2020/01/15/how-ai-is-revolutionizing-health-care/#1d5277db403c) [## 议会邮报:人工智能如何革新医疗保健
+多年来，科幻小说一直在展望一个未来，在这个未来里，机器人是智能的，电子人是司空见惯的……
 
-### 到 2021 年，人工智能在医疗保健行业的市场价值预计将达到 66 亿美元。人工智能…
+[www.forbes.com](https://www.forbes.com/sites/quora/2016/09/23/what-are-the-differences-between-ai-machine-learning-nlp-and-deep-learning/#3f11da62274f)
 
-www.forbes.com](https://www.forbes.com/sites/forbestechcouncil/2020/01/15/how-ai-is-revolutionizing-health-care/#1d5277db403c)
+## AI、机器学习、深度学习的区别？NVIDIA 博客
+
+这是由长期技术记者解释深度学习基础的多部分系列的第一部分……
+
+[blogs.nvidia.com](https://blogs.nvidia.com/blog/2016/07/29/whats-difference-artificial-intelligence-machine-learning-deep-learning-ai/)
+
+## 议会邮报：人工智能如何革新医疗保健
+
+到 2021 年，人工智能在医疗保健行业的市场价值预计将达到 66 亿美元。人工智能……
+
+[www.forbes.com](https://www.forbes.com/sites/forbestechcouncil/2020/01/15/how-ai-is-revolutionizing-health-care/#1d5277db403c)

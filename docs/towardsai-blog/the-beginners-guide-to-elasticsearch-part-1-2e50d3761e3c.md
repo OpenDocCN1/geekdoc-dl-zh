@@ -1,3 +1,4 @@
+
 # 弹性搜索初学者指南—第 1 部分
 
 > 原文：<https://pub.towardsai.net/the-beginners-guide-to-elasticsearch-part-1-2e50d3761e3c?source=collection_archive---------0----------------------->
@@ -30,11 +31,11 @@ Apache Lucene 是一个用 Java 编写的免费开源搜索引擎。它由 Apach
 
 # 为什么使用 Elasticsearch
 
-*   分布式 : Elasticsearch 是一个分布式文档存储库。文档存储在分布于整个集群的节点中，可以从任何节点访问。
+*   **分布式** : Elasticsearch 是一个分布式文档存储库。文档存储在分布于整个集群的节点中，可以从任何节点访问。
 *   **可伸缩** : Elasticsearch 提供了快速增加或减少服务器(节点)的能力。Elasticsearch 自动将数据和查询负载分布到所有可用的节点上。
-*   快速:弹性搜索正在飞速发展。它可以近乎实时地搜索文档，通常不到一秒钟。请注意，在为文档编制索引和准备搜索文档之间几乎没有延迟。Elasticsearch 使用一种叫做“倒排索引”的数据结构，这有助于非常快速的全文搜索。
+*   **快速** : 弹性搜索正在飞速发展。它可以近乎实时地搜索文档，通常不到一秒钟。请注意，在为文档编制索引和准备搜索文档之间几乎没有延迟。Elasticsearch 使用一种叫做“倒排索引”的数据结构，这有助于非常快速的全文搜索。
 *   **无模式** : Elasticsearch 是无模式的。这意味着我们不必指定文档中每个字段的数据类型。如果启用了动态映射，那么 Elasticsearch 足够智能，可以在索引文档时识别数据类型。
-*   **丰富的功能集**:elastic search 具有强大的内置功能，使得存储和搜索数据更加高效。弹性堆栈 Logstash、Kibana 和 Beats 使数据接收、可视化和报告更加容易。
+*   **丰富的功能集** : elastic search 具有强大的内置功能，使得存储和搜索数据更加高效。弹性堆栈 Logstash、Kibana 和 Beats 使数据接收、可视化和报告更加容易。
 
 # 弹性搜索与 RDBMS
 
@@ -64,7 +65,7 @@ Elasticsearch 并不意味着是一个主要的数据存储，所以专家的建
 
 # 弹性叠层
 
-如前所述，全文搜索是 Elasticsearch 的核心功能。它还提供其他功能，如日志记录、分析、可视化等。通过作为弹性堆栈一部分的软件。早先的`Elasticsearch` **、** `Logstash`和`Kibana`合称为`ELK stack`。最近`Beats`加入其中，目前，这个组合被称为`The Elastic Stack`。
+如前所述，全文搜索是 Elasticsearch 的核心功能。它还提供其他功能，如日志记录、分析、可视化等。通过作为弹性堆栈一部分的软件。早先的`Elasticsearch`、`Logstash`和`Kibana`合称为`ELK stack`。最近`Beats`加入其中，目前，这个组合被称为`The Elastic Stack`。
 
 ## 基巴纳
 
@@ -74,7 +75,7 @@ Kibana 是弹性堆栈的核心产品之一。它被用作分析和可视化工�
 
 Logstash 设计用于处理来自应用程序的日志，并将它们发送给 Elasticsearch 以供进一步处理。然而，最近几年，Logstash 增加了许多更高级的功能。
 
-## **节拍**
+## 节拍
 
 这是最近进入弹性堆栈的条目。它包括一组轻量级运输代理，称为 Beats，用于向 Elasticsearch 发送数据。
 

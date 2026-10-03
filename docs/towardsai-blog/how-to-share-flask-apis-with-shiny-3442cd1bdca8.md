@@ -1,3 +1,4 @@
+
 # 如何与 Shiny 共享 Flask APIs
 
 > 原文：<https://pub.towardsai.net/how-to-share-flask-apis-with-shiny-3442cd1bdca8?source=collection_archive---------5----------------------->
@@ -18,7 +19,7 @@
 
 我们提供了一个用于情感分析的 [Flask API 的例子](https://predictivehacks.com/how-to-deploy-ml-models-into-aws-with-elastic-beanstalk/)。为了方便起见，我们提供了以下代码:
 
-`**requirements.txt**`文件如下:
+`requirements.txt`文件如下:
 
 ```
 certifi==2020.12.5
@@ -35,7 +36,7 @@ vaderSentiment==3.3.2
 Werkzeug==1.0.1
 ```
 
-`**application.py**`文件:
+`application.py`文件:
 
 ```
 from flask import Flask, request, jsonify
@@ -110,7 +111,8 @@ $output [1]
 闪亮的应用程序将有两个功能
 
 *   获得一个短语作为输入，并返回情感，例如“**正**”、“**中性**”、“**负**”。
-*   To 可以选择**上传**一个`.txt`文件，用制表符分隔许多短语，并通过添加情感列返回一个. txt 文件。
+
+*   可以选择**上传**一个`.txt`文件，用制表符分隔许多短语，并通过添加情感列返回一个`.txt`文件。
 
 让我们构建闪亮的应用程序:
 

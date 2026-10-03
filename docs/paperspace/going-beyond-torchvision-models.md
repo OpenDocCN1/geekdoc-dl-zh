@@ -1,3 +1,4 @@
+
 # 超越火炬视觉模型
 
 > 原文：<https://blog.paperspace.com/going-beyond-torchvision-models/>
@@ -17,13 +18,13 @@ Pytorch，脸书用于研究和生产的深度学习基础设施，有一个名�
 
 ### 装置
 
-有两种方法可以安装所需的模块——从 GitHub 库下载或使用 pip install。我们将首先通过 pip 安装来安装该模块。这比你想象的要简单得多。只需启动您的终端并输入命令:
+有两种方法可以安装所需的模块——从 GitHub 库下载或使用 `pip install`。我们将首先通过 pip 安装来安装该模块。这比你想象的要简单得多。只需启动您的终端并输入命令:
 
 ```py
 pip install pretrainedmodels 
 ```
 
-仅此而已。让我们看看如何通过克隆到存储库中来安装 pretrainedmodels 模块。也很简单。只需启动 git cmd 或任何其他终端，并使用以下命令将这些模型的实现克隆到 GitHub 存储库中:
+仅此而已。让我们看看如何通过克隆到存储库中来安装 `pretrainedmodels` 模块。也很简单。只需启动 `git` cmd 或任何其他终端，并使用以下命令将这些模型的实现克隆到 GitHub 存储库中:
 
 ```py
 git clone https://github.com/Cadene/pretrained-models.pytorch 
@@ -35,7 +36,7 @@ git clone https://github.com/Cadene/pretrained-models.pytorch
  python setup.py install 
 ```
 
-这应该会安装 pretrainedmodels 模块。要验证这一点，请打开任何 python IDE 或更好的 Jupyter notebook，并导入 pretrainedmodels 模块，代码如下:
+这应该会安装 `pretrainedmodels` 模块。要验证这一点，请打开任何 python IDE 或更好的 Jupyter notebook，并导入 `pretrainedmodels` 模块，代码如下:
 
 ```py
 import pretrainedmodels 
@@ -45,19 +46,19 @@ import pretrainedmodels
 
 ### 获取我们的模型
 
-在我们为分类选择首选模型之前，让我们看看 pretrainedmodels 模块中可供我们选择的无穷无尽的模型列表。让我们看看实现这一点的代码。
+在我们为分类选择首选模型之前，让我们看看 `pretrainedmodels` 模块中可供我们选择的无穷无尽的模型列表。让我们看看实现这一点的代码。
 
 ```py
 print(pretrainedmodels.model_names) 
 ```
 
-这应该会打印出 pretrainedmodels 模块中所有可用模型的单一列表。我们还可以通过运行包含以下代码的 Jupyter 笔记本单元来查看每个型号的配置:
+这应该会打印出 `pretrainedmodels` 模块中所有可用模型的单一列表。我们还可以通过运行包含以下代码的 Jupyter 笔记本单元来查看每个型号的配置:
 
 ```py
 print(pretrainedmodels.pretrained_settings["name of the model"]) 
 ```
 
-这会以字典形式打印出一些关于模型的信息，比如模型权重的 URL 路径、用于归一化输入图像的平均值和标准偏差、输入图像大小等等。在本文中，我们将使用 se_resnet50 模型。如果你想了解更多关于这些模型的架构和性能，那么你应该看看这篇文章:[https://arxiv.org/abs/1709.01507](https://arxiv.org/abs/1709.01507)。几乎每个机器学习模型都需要数据来进行训练。在本文中，我们将使用 torchvision 框架中包含的 Cifar-10 数据集。我们将通过一个简单的管道从 torchvision 框架加载数据，但在此之前，我们需要导入一些重要的库。
+这会以字典形式打印出一些关于模型的信息，比如模型权重的 URL 路径、用于归一化输入图像的平均值和标准偏差、输入图像大小等等。在本文中，我们将使用 `se_resnet50` 模型。如果你想了解更多关于这些模型的架构和性能，那么你应该看看这篇文章:[https://arxiv.org/abs/1709.01507](https://arxiv.org/abs/1709.01507)。几乎每个机器学习模型都需要数据来进行训练。在本文中，我们将使用 torchvision 框架中包含的 Cifar-10 数据集。我们将通过一个简单的管道从 torchvision 框架加载数据，但在此之前，我们需要导入一些重要的库。
 
 ```py
 import torch
@@ -131,10 +132,12 @@ def forward(self, x):
     return self.model(x) 
 ```
 
-每次调用 init 函数时，都会创建我们的模型。现在我们已经准备好了模型，我们可以开始训练它了。在 Model 类中，我们可以定义另一个名为 fit 的函数，该函数将调用我们在一批图像上覆盖的 forward 函数，然后通过模型反向传播我们的错误以进行权重更新。让我们构建软件管道来执行这个向前传播和向后传播任务。
+每次调用 `init` 函数时，都会创建我们的模型。现在我们已经准备好了模型，我们可以开始训练它了。在 `Model` 类中，我们可以定义另一个名为 `fit` 的函数，该函数将调用我们在一批图像上覆盖的 `forward` 函数，然后通过模型反向传播我们的错误以进行权重更新。让我们构建软件管道来执行这个向前传播和向后传播任务。
+
+
 
 ```py
- def fit(self, dataloaders, num_epochs):
+def fit(self, dataloaders, num_epochs):
 
     # We check whether a gpu is enabled for our environment.
 
@@ -252,17 +255,17 @@ model = Model()
 model_ft = model.fit(dataloaders, 10) 
 ```
 
-对 se_resnet50 进行 10 个历元的训练，我们达到了 86.22%的验证准确率。
+对`se_resnet50`进行 10 个历元的训练，我们达到了 86.22%的验证准确率。
 
 ![](img/0be368bfe7ad856afdeaa3b2172567a3.png)
 
-best validation accuracy for se_resnet50
+best validation accuracy for `se_resnet50`
 
-我们还拟合了 torchvision 提供的 resnet50 模型，其中 se_resnet50 是 cifar-10 数据集上 10 个时期的变体。在训练结束时，我们获得了 34.90%的准确率，这是非常差的。很明显，我们可以看到 resnet50 模型并不适合这个问题，但它的一个变体(已经在 pretrainedmodels 库中实现)在这个问题上表现得非常好。
+我们还拟合了`torchvision`提供的`resnet50`模型，其中`se_resnet50`是`cifar-10`数据集上 10 个时期的变体。在训练结束时，我们获得了 34.90%的准确率，这是非常差的。很明显，我们可以看到`resnet50`模型并不适合这个问题，但它的一个变体(已经在`pretrainedmodels`库中实现)在这个问题上表现得非常好。
 
 ### 后续步骤
 
-下一步，我鼓励读者尝试 pretrainedmodels 库中提供的所有模型，看看是否有任何 pretrainedmodels 能够带来性能上的改进。
+下一步，我鼓励读者尝试`pretrainedmodels`库中提供的所有模型，看看是否有任何`pretrainedmodels`能够带来性能上的改进。
 
 ### 关于作者
 

@@ -1,9 +1,10 @@
-# 12.4 你好循环神经网络嵌入
 
 # 12.4 你好循环神经网络嵌入
 
-```
- # Lab 12 RNN
+## 代码示例：RNN 实现
+
+```python
+# Lab 12 RNN
 import torch
 import torch.nn as nn
 from torch.autograd import Variable
@@ -74,5 +75,5 @@ for epoch in range(100):
     print("epoch: %d, loss: %1.3f" % (epoch + 1, loss.data[0]))
     print("Predicted string: ", ''.join(result_str))
 
-print("Learning finished!") 
+print("Learning finished!")
 ```

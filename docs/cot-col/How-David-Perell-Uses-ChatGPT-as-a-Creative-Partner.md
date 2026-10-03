@@ -1,10 +1,8 @@
-<!--yml
+
 
 分类：COT 专栏
 
 日期：2024-05-08 11:06:17
-
--->
 
 # [David Perell 如何将 ChatGPT 作为创意伙伴](https://every.to/chain-of-thought/how-david-perell-uses-chatgpt-as-a-creative-partner)
 
@@ -85,3 +83,4 @@ ChatGPT，事实证明，在将模糊的感觉转化为文字方面非常出色�
 订阅 →
 
 或者，登录。
+

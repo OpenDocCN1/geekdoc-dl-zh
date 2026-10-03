@@ -1,16 +1,18 @@
-# GPT-NeoX:梯度多 GPU 上的 200 亿参数 NLP 模型
+
+
+# GPT-NeoX：多 GPU 上的 200 亿参数 NLP 模型
 
 > 原文：<https://blog.paperspace.com/gpt-neox-20-multi-gpu/>
 
 ![](img/afd9280a53a8050d583c151a1999c974.png)
 
-GPT-NeoX's logo, from EleutherAI's [project page](https://www.eleuther.ai/projects/gpt-neox)
+GPT-NeoX 的 logo，来自 EleutherAI 的[项目页面](https://www.eleuther.ai/projects/gpt-neox)
 
-[GPT-NeoX](https://blog.eleuther.ai/announcing-20b/) 是来自 [EleutherAI](https://www.eleuther.ai/) 的最新自然语言处理(NLP)模型，于 2022 年 2 月发布。它是迄今为止最大的开源 NLP 模型，包含 200 亿个参数。
+[GPT-NeoX](https://blog.eleuther.ai/announcing-20b/) 是来自 [EleutherAI](https://www.eleuther.ai/) 的最新自然语言处理（NLP）模型，于 2022 年 2 月发布。它是迄今为止最大的开源 NLP 模型，包含 200 亿个参数。
 
 在这里，我们展示了 Gradient 的多 GPU 能力允许这个模型用于文本生成和模型评估，而不需要用户首先进行设置。
 
-## 什么是 GPT-奈奥斯？
+## 什么是 GPT-NeoX？
 
 GPT-NeoX，或者更具体地说，GPT-NeoX-20B，是过去几年中发布的一系列越来越大的 NLP 模型的一部分。这是在发现模型越大，这种模型的性能越好之后。因此，研究小组受到激励，不断突破界限。
 
@@ -20,28 +22,30 @@ GPT-NeoX，或者更具体地说，GPT-NeoX-20B，是过去几年中发布的一
 
 ## 梯度上的 GPT-NeoX-20B
 
-> 总参数:20，556，201，984
+> 总参数：20，556，201，984
 
-该模型可在 [EleutherAI 的 GitHub 库](https://github.com/EleutherAI/gpt-neox)上获得。虽然回购表现良好且易于访问，但单独来看，这需要用户有一个能够运行模型的 GPU 设置。特别是在编写的时候，它需要至少 2 个 GPU 才能运行。这不仅仅是指总内存，还包括数值。除了设置 GPU 和 CUDA 等常见任务之外，这还会在硬件和软件方面向用户引入多 GPU 设置要求。，来运行机器学习工作负载。
+该模型可在 [EleutherAI 的 GitHub 库](https://github.com/EleutherAI/gpt-neox)上获得。虽然回购表现良好且易于访问，但单独来看，这需要用户有一个能够运行模型的 GPU 设置。特别是在编写的时候，它需要至少 2 个 GPU 才能运行。这不仅仅是指总内存，还包括数值。除了设置 GPU 和 CUDA 等常见任务之外，这还会在硬件和软件方面向用户引入多 GPU 设置要求，来运行机器学习工作负载。
 
 Gradient 消除了 GPU 设置开销，允许用户直接使用 repo 并运行模型。
 
 ![](img/df21ba8fd224c34142eeec882389c322.png)
 
-Setting up a multi-GPU machine on Gradient: Click the one you want and ... that's it
+在 Gradient 上设置多 GPU 机器：点击你想要的，然后……就这样
 
-设置模型在坡度上运行: **(1)**
+设置模型在 Gradient 上运行：**(1)**
 
 *   注册一个允许访问多 GPU 机器的订阅。目前这是[增长水平](https://www.paperspace.com/pricing)或更高。
-*   使用 A6000x2 机器(2 个 Nvidia Ampere A6000 GPUs)创建一个新项目和笔记本
+*   使用 A6000x2 机器（2 个 Nvidia Ampere A6000 GPUs）创建一个新项目和笔记本。
 *   在笔记本的*高级选项*下，设置容器为`nvcr.io/nvidia/pytorch:21.10-py3`。
-*   还将工作区 URL 设置为 EleutherAI repo: [`https://github.com/EleutherAI/gpt-neox`](https://github.com/EleutherAI/gpt-neox) 。这会将该回购安装到您的笔记本中，以便您可以立即访问它。
-*   在笔记本中打开一个终端窗口，安装其依赖项:`pip install -r requirements/requirements.txt`
-*   然后下载模型: **(2)**
+*   还将工作区 URL 设置为 EleutherAI repo：[`https://github.com/EleutherAI/gpt-neox`](https://github.com/EleutherAI/gpt-neox)。这会将该回购安装到您的笔记本中，以便您可以立即访问它。
+*   在笔记本中打开一个终端窗口，安装其依赖项：`pip install -r requirements/requirements.txt`
+*   然后下载模型：**(2)**
 
-`wget --cut-dirs=5 -nH -r --no-parent --reject "index.html*" [https://mystic.the-eye.eu/public/AI/models/GPT-NeoX-20B/slim_weights/](https://mystic.the-eye.eu/public/AI/models/GPT-NeoX-20B/slim_weights/) -P 20B_checkpoints`
+```
+wget --cut-dirs=5 -nH -r --no-parent --reject "index.html*" https://mystic.the-eye.eu/public/AI/models/GPT-NeoX-20B/slim_weights/ -P 20B_checkpoints
+```
 
-*   这会将它放在当前目录的目录`20B_checkpoints/`中。你也可以把它放在你笔记本的持久`/storage`目录中，或者把它做成一个渐变数据集(见我们的[数据](https://docs.paperspace.com/gradient/data/)文档)。 **(3)**
+*   这会将它放在当前目录的目录`20B_checkpoints/`中。你也可以把它放在你笔记本的持久`/storage`目录中，或者把它做成一个渐变数据集（见我们的[数据](https://docs.paperspace.com/gradient/data/)文档）。**(3)**
 *   编辑`configs/20B.yml` YAML 文件，将其`"pipe-parallel-size": 4`设置从 4 改为 1，因为我们使用的是 2 个 GPU 而不是 8 个。
 *   如果您的`20B_checkpoints/`目录不在您当前的目录中，编辑同一个 YAML 文件中的`vocab-file`、`save`和`load`设置以指向它的位置。
 
@@ -49,7 +53,7 @@ Setting up a multi-GPU machine on Gradient: Click the one you want and ... that'
 
 ***(1)** 这些说明假设你知道使用渐变的基本知识。如果你不太熟悉渐变，那么[文档](https://docs.paperspace.com/gradient/)中的笔记本教程是一个很好的起点。*
 
-***(2)** 型号大:39GB。将来，我们可能会将其添加到梯度公共数据集，使其比外部站点的通用`wget`更容易访问。*
+***(2)** 型号大：39GB。将来，我们可能会将其添加到梯度公共数据集，使其比外部站点的通用`wget`更容易访问。*
 
 ***(3)** 梯度数据集是文件的通用版本化集合，因此它们可以包括诸如 NLP 模型检查点的文件。*
 
@@ -59,13 +63,15 @@ Setting up a multi-GPU machine on Gradient: Click the one you want and ... that'
 
 对于无条件生成，运行
 
-`./deepy.py generate.py ./configs/20B.yml`
+```
+./deepy.py generate.py ./configs/20B.yml
+```
 
 第一次运行大约需要半个小时，因为必须加载 39GB 大小的模型。默认输出放入`samples.txt`。
 
 如果您在脚本运行时运行`nvidia-smi`，您可以看到它在 2 个 GPU 上占用了大约 40GB 的总 GPU RAM，如 repo 中所述。当脚本完成时，它很好地将 GPU 清除回零内存使用。
 
-当我们运行它时，生成的文本是(减去 JSON 格式):
+当我们运行它时，生成的文本是（减去 JSON 格式）：
 
 ```py
 Q:
@@ -82,11 +88,13 @@ def main():
 
 对于条件生成，您可以运行，
 
-`./deepy.py generate.py ./configs/20B.yml -i prompt.txt -o sample_outputs.txt`
+```
+./deepy.py generate.py ./configs/20B.yml -i prompt.txt -o sample_outputs.txt
+```
 
 我们的输入在`prompt.txt`中，这次我们把输出放在`sample_outputs.txt`中。
 
-当我们使用三个提示运行它时:
+当我们使用三个提示运行它时：
 
 ```py
 Paperspace Gradient is
@@ -140,15 +148,17 @@ You can use the following regex:
 
 使用回购协议中的一个简单示例，我们可以运行
 
-`./deepy.py evaluate.py ./configs/20B.yml --eval_tasks lambada piqa`
+```
+./deepy.py evaluate.py ./configs/20B.yml --eval_tasks lambada piqa
+```
 
 这告诉它使用与上面相同的预训练模型，即`20B.yml`中描述的 GPT-NeoX-20B，在数据集`lambada`和`piqa`上运行评估任务。`lambada`数据由`evaluate.py`脚本下载。
 
-***注意:**在我们的设置中似乎出现了一个错误，其中 [lm_eval](https://www.eleuther.ai/projects/lm-eval/) `lambada.py`中的参数似乎与`best_download` Python 模块相反，导致输出文件被命名为其校验和值，然后找不到。不清楚这是回购中的错误还是库版本不匹配，但我们通过直接获取数据来解决这个问题:`wget [http://eaidata.bmk.sh/data/lambada_test.jsonl](http://eaidata.bmk.sh/data/lambada_test.jsonl) -O data/lambada/lambada_test.jsonl`，然后重新运行 evaluate。(而且没错是 [JSONL](https://jsonlines.org/) ，不是 JSON。)*
+***注意：** 在我们的设置中似乎出现了一个错误，其中 [lm_eval](https://www.eleuther.ai/projects/lm-eval/) `lambada.py`中的参数似乎与`best_download` Python 模块相反，导致输出文件被命名为其校验和值，然后找不到。不清楚这是回购中的错误还是库版本不匹配，但我们通过直接获取数据来解决这个问题：`wget http://eaidata.bmk.sh/data/lambada_test.jsonl -O data/lambada/lambada_test.jsonl`，然后重新运行 evaluate。（而且没错是 [JSONL](https://jsonlines.org/) ，不是 JSON。）*
 
 不幸的是，回购协议和白皮书没有明确提到什么是`lambada`和`piqa`，但可以推测它们对应于之前在 EleutherAI 的[博客](https://blog.eleuther.ai/)和其他地方提到的 LAMBADA 和 PIQA 文本数据集。它们是包含训练和测试部分的文本数据集，因此适合于评估 NLP 模型。
 
-当我们运行评估时，它给出了结果(再次减去一些格式):
+当我们运行评估时，它给出了结果（再次减去一些格式）：
 
 ```py
 'lambada':
@@ -166,7 +176,7 @@ You can use the following regex:
 'acc_stderr': 0.009754980670917316
 ```
 
-这意味着它得到了 72.09 +/- 0.62%和 77.4 +/- 0.98%的精度，这与[原始白皮书](http://eaidata.bmk.sh/data/GPT_NeoX_20B.pdf)中的值一致。所以我们的结果看起来是合理的。
+这意味着它得到了 72.09 +/- 0.62% 和 77.4 +/- 0.98% 的精度，这与[原始白皮书](http://eaidata.bmk.sh/data/GPT_NeoX_20B.pdf)中的值一致。所以我们的结果看起来是合理的。
 
 ## 未来的工作
 
@@ -186,12 +196,12 @@ You can use the following regex:
 
 ## 结论
 
-我们已经展示了迄今为止发布的最大的开源自然语言处理(NLP)模型 GPT-NeoX-20B:
+我们已经展示了迄今为止发布的最大的开源自然语言处理（NLP）模型 GPT-NeoX-20B：
 
 *   在 Gradient 上运行，不需要用户自己设置任何 GPU 基础架构
-*   是否满足了至少有 2 个 GPU(多 GPU)和 40GB+总 GPU RAM 的要求
+*   是否满足了至少有 2 个 GPU（多 GPU）和 40GB+ 总 GPU RAM 的要求
 *   成功生成外观合理的文本
-*   达到预期的精度(模型评估)
+*   达到预期的精度（模型评估）
 *   任何 Gradient 用户都可以运行 Growth 订阅或更高版本
 
 由于这是 Gradient 的通用笔记本+工作流+部署数据科学+ MLOps 功能的一部分，因此用户可以以任何方式扩展运行该模型的项目。
@@ -203,3 +213,4 @@ You can use the following regex:
 *   [报名梯度](https://console.paperspace.com/signup)试用 GPT-NeoX-20B
 *   在 [EleutherAI 的 GitHub 知识库](https://github.com/EleutherAI/gpt-neox)上阅读更多信息
 *   查看他们最初的[白皮书](http://eaidata.bmk.sh/data/GPT_NeoX_20B.pdf)
+

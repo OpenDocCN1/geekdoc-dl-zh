@@ -1,3 +1,4 @@
+
 # 探究泊松分布和泊松过程
 
 > 原文：<https://pub.towardsai.net/diving-into-the-poisson-distribution-and-poisson-process-f5dadc104402?source=collection_archive---------1----------------------->
@@ -75,16 +76,27 @@ members.towardsai.net](https://members.towardsai.net/)
 以下是泊松分布实用的一些例子:
 
 *   在统计质量控制期间，统计一个或几组产品的缺陷数量。
+
 *   在生物学领域，计算细菌的数量。
+
 *   在保险中，计算潜在伤亡人数。
+
 *   统计交通繁忙的高速公路上因交通事故造成的损失。
+
 *   去统计爱点一年的自杀人数。
+
 *   收集到达电子商务门户的客户数量。
+
 *   计算光纤电缆中特定测量中的缺陷数量。
+
 *   计算在给定时间内检测到的放射性粒子的数量。
+
 *   计算在一定曝光时间内到达 CCD 像素的光子数。
+
 *   (如天文观测)。
+
 *   计算一小时内候诊室里的病人数量。
+
 *   计算每月打电话投诉服务或产品的客户数量。
 
 我们可以使用泊松点方法，因为在该时间间隔内发生的事件数量反映了任何固定时间间隔的泊松分布。另一方面，随后事件之间的时间长度遵循指数分布，这表明泊松分布和指数分布[ [1](https://www.uvm.edu/~statdhtx/StatPages/More_Stuff/PoissonBinomial/PoissonBinom.html) ]之间有密切的数学关系。
@@ -114,6 +126,7 @@ members.towardsai.net](https://members.towardsai.net/)
 因此，泊松实验有两个特性:
 
 *   对于任意两个等长的区间，发生的概率是相同的。
+
 *   任何间隔中的发生或不发生独立于任何其它间隔中的发生或不发生。
 
 泊松分布与二项式分布密切相关，如下表所示:
@@ -135,8 +148,11 @@ members.towardsai.net](https://members.towardsai.net/)
 一年内发生以下情况的概率是多少:
 
 *   被蛇咬伤的人数会是 7？
+
 *   被蛇咬伤的人数会少于 2？
+
 *   2 年内发生 10 起咬人案件的概率是多少？
+
 *   一个月内，不发生蛇咬案件的概率有多大？
 
 **解决方案:**
@@ -300,6 +316,7 @@ poisson_dist
 当我们知道确切的分布时，为什么还要使用近似的分布呢？
 
 *   准确的分布可能很难处理。
+
 *   确切的分布可能有太多的细节。通过使用近似分布，我们专注于特定的事情[ [6](http://www.stats.ox.ac.uk/~filippi/Teaching/psychology_humanscience_2015/lecture5.pdf) ]。
 
 ## 问题陈述
@@ -309,6 +326,7 @@ poisson_dist
 计算:
 
 *   有缺陷的笔记本电脑正好有 5 个缺陷的概率。
+
 *   有缺陷的笔记本电脑少于 5 个缺陷的概率。
 
 ## 解决办法
@@ -407,7 +425,9 @@ plt.plot(n,poisson, 'o-')plt.show()
 
 这个过程是排队论的核心[[10](https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html)]——排队是发生的事件，排成一条线或队列。例如，尽管大多数服务器的容量足以在一个工作日为大量的人提供服务，泊松分布可以帮助预测和防止一天中特定时间的长队。
 
-**免责声明:**本文所表达的观点仅代表作者个人观点，不代表与作者(直接或间接)相关的任何公司的观点。这项工作并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
+
+
+**免责声明：** 本文所表达的观点仅代表作者个人观点，不代表与作者（直接或间接）相关的任何公司的观点。这项工作并不打算成为最终产品，而是当前思想的反映，同时也是讨论和改进的催化剂。
 
 **除非另有说明，所有图片均来自作者。**
 
@@ -425,9 +445,9 @@ plt.plot(n,poisson, 'o-')plt.show()
 
 [2]泊松过程讲座，Gunter Last 和 Mathew Penrose，KIT —亥姆霍兹协会中的研究型大学，[https://www . math . KIT . edu/stoch/~ Last/seite/lections _ on _ The _ Poisson _ Process/media/lastpenrose 2017 . pdf](https://www.math.kit.edu/stoch/~last/seite/lectures_on_the_poisson_process/media/lastpenrose2017.pdf)
 
-[3]宾夕法尼亚州立大学埃伯利科学学院，《概率论导论》，【https://online.stat.psu.edu/stat414/lesson/12/12.1 
+[3]宾夕法尼亚州立大学埃伯利科学学院，《概率论导论》，[https://online.stat.psu.edu/stat414/lesson/12/12.1](https://online.stat.psu.edu/stat414/lesson/12/12.1)
 
-[4]第四讲:随机变量与分布，约书亚·基，华盛顿大学，[https://www . GS . Washington . edu/academics/courses/akey/56008/Lecture/Lecture 4 . pdf](https://www.gs.washington.edu/academics/courses/akey/56008/lecture/lecture4.pdf)
+[4]第四讲：随机变量与分布，约书亚·基，华盛顿大学，[https://www . GS . Washington . edu/academics/courses/akey/56008/Lecture/Lecture 4 . pdf](https://www.gs.washington.edu/academics/courses/akey/56008/lecture/lecture4.pdf)
 
 [5]二项式与泊松分布的关系，Dragan Benjevic，STA 257，多伦多大学，[https://www . course hero . com/file/P4 ctrla/P-% E2 % 84% A6-1-For-where-A-I-is-disjoint-This-property-is-called-countable-additivity/](https://www.coursehero.com/file/p4ctrla/P-%E2%84%A6-1-For-where-A-i-are-disjoint-This-property-is-called-countable-additivity/)
 
@@ -435,10 +455,10 @@ plt.plot(n,poisson, 'o-')plt.show()
 
 [7]泊松近似，大卫·波拉德，耶鲁大学，[http://www . stat . Yale . edu/~波拉德/Courses/241 . fall 97/泊松. pdf](http://www.stat.yale.edu/~pollard/Courses/241.fall97/Poisson.pdf)
 
-[8]关于机会和不可预测性:关于数学概率和现实世界之间联系的讲座。，大卫·奥尔德斯，2021。Stat.Berkeley.Edu。[https://www . stat . Berkeley . edu/~ Aldous/Real-World/book _ April _ 2015 . pdf .](https://www.stat.berkeley.edu/~aldous/Real-World/book_april_2015.pdf.)
+[8]关于机会和不可预测性：关于数学概率和现实世界之间联系的讲座。，大卫·奥尔德斯，2021。Stat.Berkeley.Edu。[https://www . stat . Berkeley . edu/~ Aldous/Real-World/book _ April _ 2015 . pdf .](https://www.stat.berkeley.edu/~aldous/Real-World/book_april_2015.pdf.)
 
 [9]“泊松。Docx —如果给出了每单位时间\/每页\/每英里骑行等发生事件的平均概率，并要求您计算|路线英雄”。2021.Coursehero.Com。[https://www.coursehero.com/file/78018138/poissondocx/.](https://www.coursehero.com/file/78018138/poissondocx/.)
 
-[10]“计算机系统的性能建模和设计:排队论的应用”。2021.Cs.Cmu.Edu。[https://www . cs . CMU . edu/~ har CHOL/performance modeling/book . html](https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html.)
+[10]“计算机系统的性能建模和设计：排队论的应用”。2021.Cs.Cmu.Edu。[https://www . cs . CMU . edu/~ har CHOL/performance modeling/book . html](https://www.cs.cmu.edu/~harchol/PerformanceModeling/book.html.)
 
-[11]泊松分布，维基百科，【https://en.wikipedia.org/wiki/Poisson_distribution 
+[11]泊松分布，维基百科，[https://en.wikipedia.org/wiki/Poisson_distribution](https://en.wikipedia.org/wiki/Poisson_distribution)

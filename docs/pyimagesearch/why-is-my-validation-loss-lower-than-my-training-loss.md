@@ -1,10 +1,12 @@
+
+
 # 为什么我的验证损失低于培训损失？
 
 > 原文：<https://pyimagesearch.com/2019/10/14/why-is-my-validation-loss-lower-than-my-training-loss/>
 
 在本教程中，您将了解在训练您自己的自定义深度神经网络时，验证损失可能低于训练损失的三个主要原因。
 
-我第一次对研究机器学习和神经网络感兴趣是在高中后期。那时候没有很多可访问的机器学习库，当然也没有 scikit-learn。
+我第一次对研究机器学习和神经网络感兴趣是在高中后期。那时候没有很多可访问的机器学习库，当然也没有 `scikit-learn`。
 
 [![](img/23a8c9f1ee8e597d4a521be2793dd673.png)](https://pyimagesearch.com/wp-content/uploads/2019/10/train_val_header.png)
 
@@ -12,33 +14,33 @@
 
 我很少停下来休息，只是偶尔不吃晚饭，这样我就可以继续工作和学习到深夜。
 
-在这些深夜会议**中，我会*手工实现*模型和优化算法**(用所有语言的 Java 当时我也在学 Java)。
+在这些深夜会议中，我会*手工实现*模型和优化算法（用所有语言的 Java，当时我也在学 Java）。
 
 由于它们是由一个初露头角的高中程序员手工实现的 ML 算法，而他只学过一门微积分课程，**我的实现毫无疑问*容易出现错误*。**
 
 我特别记得一个晚上。
 
-时间是凌晨 1 点半。我累了。我饿了(因为我没吃晚饭)。我很担心第二天的西班牙语考试，我肯定不是为了考试而学习的。
+时间是凌晨 1 点半。我累了。我饿了（因为我没吃晚饭）。我很担心第二天的西班牙语考试，我肯定不是为了考试而学习的。
 
-我试图训练一个简单的前馈神经网络，根据基本的颜色通道统计(即平均值和标准偏差)对图像内容进行分类。
+我试图训练一个简单的前馈神经网络，根据基本的颜色通道统计（即平均值和标准偏差）对图像内容进行分类。
 
-我的网络正在训练…但是我遇到了一个非常奇怪的现象:
+我的网络正在训练……但是我遇到了一个非常奇怪的现象：
 
 **我的验证损失低于培训损失！**
 
 这怎么可能呢？
 
-*   **我是否不小心切换了训练和验证损失的图标签？**潜在地。我没有像 matplotlib 这样的绘图库，所以我的损失日志被传输到一个 CSV 文件，然后在 Excel 中绘制。肯定容易出现人为错误。
-*   我的代码中有错误吗？几乎可以肯定。我同时在自学 Java 和机器学习——那些代码中肯定有某种错误。
-*   我是不是太累了以至于我的大脑无法理解？也很有可能。在我生命的那段时间里，我睡得不多，很容易忽略一些显而易见的东西。
+* **我是否不小心切换了训练和验证损失的图标签？** 潜在地。我没有像 `matplotlib` 这样的绘图库，所以我的损失日志被传输到一个 CSV 文件，然后在 Excel 中绘制。肯定容易出现人为错误。
+* 我的代码中有错误吗？几乎可以肯定。我同时在自学 Java 和机器学习——那些代码中肯定有某种错误。
+* 我是不是太累了以至于我的大脑无法理解？也很有可能。在我生命的那段时间里，我睡得不多，很容易忽略一些显而易见的东西。
 
-但是，事实证明上面的情况都不是*——**我的验证损失*比我的培训损失*要低。***
+但是，事实证明上面的情况都不是——**我的验证损失*比我的培训损失*要低。**
 
 直到大学三年级，我第一次参加正式的机器学习课程，我才终于明白为什么验证损失可以低于训练损失。
 
-几个月前，杰出的作者 aurélien Geron[发布了一条 tweet 线程](https://twitter.com/aureliengeron/status/1110839223878184960),简明地解释了为什么你可能会遇到验证损失低于培训损失的情况。
+几个月前，杰出的作者 Aurélien Géron [发布了一条 tweet 线程](https://twitter.com/aureliengeron/status/1110839223878184960)，简明地解释了为什么你可能会遇到验证损失低于培训损失的情况。
 
-我受到 Aurélien 精彩解释的启发，想在这里用我自己的评论和代码来分享它，确保没有学生(像我多年前一样)必须挠头想知道*“为什么我的验证损失低于我的培训损失？!"*。
+我受到 Aurélien 精彩解释的启发，想在这里用我自己的评论和代码来分享它，确保没有学生（像我多年前一样）必须挠头想知道*“为什么我的验证损失低于我的培训损失？!"*。
 
 **要了解验证损失可能低于培训损失的三个主要原因，*请继续阅读！***
 
@@ -46,7 +48,7 @@
 
 在本教程的第一部分，我们将讨论神经网络中“损失”的概念，包括损失代表什么以及我们为什么要测量它。
 
-从那里，我们将实现一个基本的 CNN 和训练脚本，然后使用我们新实现的 CNN 运行一些实验(这将导致我们的验证损失低于我们的训练损失)。
+从那里，我们将实现一个基本的 CNN 和训练脚本，然后使用我们新实现的 CNN 运行一些实验（这将导致我们的验证损失低于我们的训练损失）。
 
 根据我们的结果，我将解释您的验证损失可能低于培训损失的三个主要原因。
 
@@ -62,93 +64,92 @@
 
 也就是说，有一点我们可以过度拟合我们的模型——通过对训练数据*建模过于接近*，我们的模型失去了概括的能力。
 
-**因此，我们寻求:**
+**因此，我们寻求：**
 
-1.  **降低我们的损失，**从而提高我们模型的准确性。
-2.  **尽快完成**并尽可能少地进行超参数更新/实验。
-3.  所有的**都不会过度拟合**我们的网络，也不会过于紧密地模拟训练数据。
+1. **降低我们的损失，** 从而提高我们模型的准确性。
+2. **尽快完成** 并尽可能少地进行超参数更新/实验。
+3. 所有的**都不会过度拟合**我们的网络，也不会过于紧密地模拟训练数据。
 
 这是一种平衡行为，我们对损失函数和模型优化器的选择会极大地影响我们最终模型的质量、准确性和可推广性。
 
-典型的损失函数(也称为“目标函数”或“得分函数”)包括:
+典型的损失函数（也称为“目标函数”或“得分函数”）包括：
 
-*   二元交叉熵
-*   范畴交叉熵
-*   稀疏分类交叉熵
-*   均方误差
-*   平均绝对误差
-*   标准铰链
-*   方形铰链
+* 二元交叉熵
+* 范畴交叉熵
+* 稀疏分类交叉熵
+* 均方误差
+* 平均绝对误差
+* 标准铰链
+* 方形铰链
 
-对损失函数的全面回顾超出了这篇文章的范围，但是目前，只要理解对于大多数任务:
+对损失函数的全面回顾超出了这篇文章的范围，但是目前，只要理解对于大多数任务：
 
-*   损失衡量你的模型的“好”
-*   损失越小越好
-*   但是你需要小心不要吃太多
+* 损失衡量你的模型的“好”
+* 损失越小越好
+* 但是你需要小心不要吃太多
 
-若要在训练您自己的自定义神经网络时了解有关损失函数的角色的更多信息，请确保:
+若要在训练您自己的自定义神经网络时了解有关损失函数的角色的更多信息，请确保：
 
-*   阅读此[关于参数化学习和线性分类的介绍](https://pyimagesearch.com/2016/08/22/an-intro-to-linear-classification-with-python/)。
-*   浏览下面关于 [Softmax 分类器](https://pyimagesearch.com/2016/09/12/softmax-classifiers-explained/)的教程。
-*   请参考本指南关于[多级 SVM 损耗](https://pyimagesearch.com/2016/09/05/multi-class-svm-loss/)的内容。
+* 阅读此[关于参数化学习和线性分类的介绍](https://pyimagesearch.com/2016/08/22/an-intro-to-linear-classification-with-python/)。
+* 浏览下面关于 [Softmax 分类器](https://pyimagesearch.com/2016/09/12/softmax-classifiers-explained/)的教程。
+* 请参考本指南关于[多级 SVM 损耗](https://pyimagesearch.com/2016/09/05/multi-class-svm-loss/)的内容。
 
-此外，如果您想要一份关于损失函数在机器学习/神经网络中作用的完整、分步指南，请确保您阅读 [*使用 Python 对计算机视觉进行深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) ，在那里我详细解释了参数化学习和损失方法(包括代码和实验)。
+此外，如果您想要一份关于损失函数在机器学习/神经网络中作用的完整、分步指南，请确保您阅读 [*使用 Python 对计算机视觉进行深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) ，在那里我详细解释了参数化学习和损失方法（包括代码和实验）。
 
 ### 项目结构
 
-继续使用本文的 ***【下载】*** 部分下载源代码。从那里，通过`tree`命令检查项目/目录结构:
+继续使用本文的 ***【下载】*** 部分下载源代码。从那里，通过 `tree` 命令检查项目/目录结构：
 
 ```py
 $ tree --dirsfirst
 .
 ├── pyimagesearch
-│   ├── __init__.py
-│   └── minivggnet.py
+│   ├── __init__.py
+│   └── minivggnet.py
 ├── fashion_mnist.py
 ├── plot_shift.py
 └── training.pickle
 
 1 directory, 5 files
-
 ```
 
-今天我们将使用较小版本的 VGGNet，称为 MiniVGGNet。`pyimagesearch`模块包括这个 CNN。
+今天我们将使用较小版本的 VGGNet，称为 MiniVGGNet。`pyimagesearch` 模块包括这个 CNN。
 
 我们的脚本在时尚 MNIST 数据集上训练 MiniVGGNet。我在之前的博客文章中写过关于在时尚 MNIST 上培训 MiniVGGNet 的文章，所以今天我们不会谈论太多细节。
 
-今天的训练脚本生成一个`training.pickle`文件，记录训练准确度/损失历史。在下面的 ***原因#2*** 部分中，我们将使用`plot_shift.py`将培训损失图移动半个时期，以证明当验证损失低于培训损失时，测量损失的时间起作用。
+今天的训练脚本生成一个 `training.pickle` 文件，记录训练准确度/损失历史。在下面的 ***原因 #2*** 部分中，我们将使用 `plot_shift.py` 将培训损失图移动半个时期，以证明当验证损失低于培训损失时，测量损失的时间起作用。
 
 现在让我们深入三个原因来回答这个问题，*“为什么我的验证损失低于我的培训损失？”*。
 
-### 原因#1:在培训期间应用了正则化，但在验证/测试期间没有应用
+### 原因 #1：在培训期间应用了正则化，但在验证/测试期间没有应用
 
 [![](img/81e4c2601cde00e308dc4486e0752584.png)](https://pyimagesearch.com/wp-content/uploads/2019/10/train_val_tweet01.png)
 
 **Figure 2:** Aurélien answers the question: *“Ever wonder why validation loss > training loss?”* on his twitter feed ([image source](https://twitter.com/aureliengeron/status/1110839345609465856?s=20)). The first reason is that regularization is applied during training but not during validation/testing.
 
-当训练深度神经网络时，我们经常应用**正则化**来帮助我们的模型:
+当训练深度神经网络时，我们经常应用**正则化**来帮助我们的模型：
 
-1.  **获得更高的验证/测试精度**
-2.  理想情况下，**更好地概括**验证和测试集之外的数据
+1. **获得更高的验证/测试精度**
+2. 理想情况下，**更好地概括**验证和测试集之外的数据
 
 正则化方法通常**牺牲训练精度来提高验证/测试精度**——在某些情况下，这可能导致验证损失低于训练损失。
 
 **其次，请记住，在验证/测试阶段，退出等正则化方法*不会*应用。**
 
-正如 Aurélien 在**图 2** 中所示，将正则化因素纳入验证损失(例如在验证/测试期间应用下降)可以使你的训练/验证损失曲线看起来更相似。
+正如 Aurélien 在**图 2** 中所示，将正则化因素纳入验证损失（例如在验证/测试期间应用下降）可以使你的训练/验证损失曲线看起来更相似。
 
-### 原因#2:在每个时期的期间测量训练损失*，而在每个时期的*之后测量验证损失
+### 原因 #2：在每个时期的期间测量训练损失*，而在每个时期的*之后测量验证损失
 
 *[![](img/b63cecfd3429264c5457f85aec88f7bc.png)](https://pyimagesearch.com/wp-content/uploads/2019/10/train_val_tweet02.png)
 
 **Figure 3:** Reason #2 for validation loss sometimes being less than training loss has to do with when the measurement is taken ([image source](https://twitter.com/aureliengeron/status/1110839480024338432?s=20)).
 
-您可能看到验证损失低于培训损失的第二个原因是损失值的测量和报告方式:
+您可能看到验证损失低于培训损失的第二个原因是损失值的测量和报告方式：
 
-1.  在每个时期的期间测量训练损失
-**   而验证损失是在每个时期的之后的*测量的**
+1. 在每个时期的期间测量训练损失
+2. 而验证损失是在每个时期的*之后*测量的
 
- *你的训练损失在整个时期内不断被报告；然而，**验证度量仅在当前训练时期完成后才在验证集*上计算。***
+你的训练损失在整个时期内不断被报告；然而，**验证度量仅在当前训练时期完成后才在验证集*上计算。**
 
 这意味着，平均而言，培训损失是在半个时期之前测量的。
 
@@ -158,9 +159,9 @@ $ tree --dirsfirst
 
 #### 实施我们的培训脚本
 
-我们将实现一个简单的 Python 脚本，在时尚 MNIST 数据集上训练一个小型的类似 VGG 的网络(称为 MiniVGGNet)。在培训期间，我们会将培训和验证损失保存到磁盘。然后，我们将创建一个单独的 Python 脚本来比较未偏移和偏移损失图。
+我们将实现一个简单的 Python 脚本，在时尚 MNIST 数据集上训练一个小型的类似 VGG 的网络（称为 MiniVGGNet）。在培训期间，我们会将培训和验证损失保存到磁盘。然后，我们将创建一个单独的 Python 脚本来比较未偏移和偏移损失图。
 
-让我们从实施培训脚本开始:
+让我们从实施培训脚本开始：
 
 ```py
 # import the necessary packages
@@ -177,14 +178,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--history", required=True,
 	help="path to output training history file")
 args = vars(ap.parse_args())
-
 ```
 
-**第 2-8 行**导入我们需要的包、模块、类和函数。也就是说，我们导入`MiniVGGNet`(我们的 CNN)、`fashion_mnist`(我们的数据集)和`pickle`(确保我们可以为*单独的*脚本序列化我们的训练历史以处理绘图)。
+**第 2-8 行** 导入我们需要的包、模块、类和函数。也就是说，我们导入 `MiniVGGNet`（我们的 CNN）、`fashion_mnist`（我们的数据集）和 `pickle`（确保我们可以为*单独的*脚本序列化我们的训练历史以处理绘图）。
 
-[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)，`--history`，指向单独的`.pickle`文件，该文件将很快包含我们的训练历史(**第 11-14 行**)。
+[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)，`--history`，指向单独的 `.pickle` 文件，该文件将很快包含我们的训练历史（**第 11-14 行**）。
 
-然后，我们初始化几个超参数，即我们要训练的时期数、初始学习速率和批量大小:
+然后，我们初始化几个超参数，即我们要训练的时期数、初始学习速率和批量大小：
 
 ```py
 # initialize the number of epochs to train for, base learning rate,
@@ -192,10 +192,9 @@ args = vars(ap.parse_args())
 NUM_EPOCHS = 25
 INIT_LR = 1e-2
 BS = 32
-
 ```
 
-然后，我们加载并预处理我们的时尚 MNIST 数据:
+然后，我们加载并预处理我们的时尚 MNIST 数据：
 
 ```py
 # grab the Fashion MNIST dataset (if this is your first time running
@@ -219,14 +218,13 @@ testY = to_categorical(testY, 10)
 # initialize the label names
 labelNames = ["top", "trouser", "pullover", "dress", "coat",
 	"sandal", "shirt", "sneaker", "bag", "ankle boot"]
-
 ```
 
-**第 25-34 行**加载并预处理训练/验证数据。
+**第 25-34 行** 加载并预处理训练/验证数据。
 
-**第 37 行和第 38 行**将我们的类标签二进制化，而**第 41 行和第 42 行**列出了人类可读的类标签名称，用于稍后的分类报告。
+**第 37 行和第 38 行** 将我们的类标签二进制化，而**第 41 行和第 42 行** 列出了人类可读的类标签名称，用于稍后的分类报告。
 
-在这里，我们拥有了根据 MNIST 时装数据编译和训练 MiniVGGNet 模型所需的一切:
+在这里，我们拥有了根据 MNIST 时装数据编译和训练 MiniVGGNet 模型所需的一切：
 
 ```py
 # initialize the optimizer and model
@@ -241,14 +239,13 @@ print("[INFO] training model...")
 H = model.fit(trainX, trainY,
 	validation_data=(testX, testY),
 	 batch_size=BS, epochs=NUM_EPOCHS)
-
 ```
 
-**第 46-49 行**初始化并编译`MiniVGGNet`模型。
+**第 46-49 行** 初始化并编译 `MiniVGGNet` 模型。
 
-**线 53-55** 然后安装/训练`model`。
+**第 53-55 行** 然后安装/训练 `model`。
 
-在这里，我们将评估我们的`model`并序列化我们的培训历史:
+在这里，我们将评估我们的 `model` 并序列化我们的培训历史：
 
 ```py
 # make predictions on the test set and show a nicely formatted
@@ -263,10 +260,12 @@ print("[INFO] serializing training history...")
 f = open(args["history"], "wb")
 f.write(pickle.dumps(H.history))
 f.close()
-
 ```
 
-**第 59-62 行**对测试集进行预测，并向终端打印分类报告。
+**第 59-62 行** 对测试集进行预测，并向终端打印分类报告。
+
+
+
 
 **第 66-68 行**将我们的训练准确性/损失历史序列化到一个`.pickle`文件中。我们将使用*单独的* Python 脚本中的训练历史来绘制损耗曲线，包括一个显示半个纪元偏移的图。
 
@@ -289,7 +288,7 @@ Epoch 3/25
 Epoch 4/25
 60000/60000 [==============================] - 193s 3ms/sample - loss: 0.2717 - accuracy: 0.9017 - val_loss: 0.2334 - val_accuracy: 0.9144
 Epoch 5/25
-60000/60000 [==============================] - 194s 3ms/sample - loss: 0.2534 - accuracy: 0.9086 - val_loss: 0.2245 - val_accuracy: 0.9194
+60000/60000 [==============================] - 194s 3ms/sample - loss: 0.2534 - accuracy: 0.9086 - val_loss: 0.2245 - val_accuracy: 0.9195
 ...
 Epoch 21/25
 60000/60000 [==============================] - 195s 3ms/sample - loss: 0.1797 - accuracy: 0.9340 - val_loss: 0.1879 - val_accuracy: 0.9324
@@ -320,7 +319,6 @@ Epoch 25/25
 weighted avg       0.93      0.93      0.93     10000
 
 [INFO] serializing training history...
-
 ```
 
 检查工作目录的内容，您应该有一个名为`training.pickle`的文件——该文件包含我们的培训历史日志。
@@ -328,7 +326,6 @@ weighted avg       0.93      0.93      0.93     10000
 ```py
 $ ls *.pickle
 training.pickle
-
 ```
 
 在下一节中，我们将学习如何绘制这些值，并将我们的训练信息向左移动半个历元，从而使我们的训练/验证损失曲线看起来更相似。
@@ -351,7 +348,6 @@ ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--input", required=True,
 	help="path to input training history file")
 args = vars(ap.parse_args())
-
 ```
 
 **第 2-5 行**导入`matplotlib`(用于绘图)、NumPy(用于简单的数组创建操作)、`argparse` ( [命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/))和`pickle`(用于加载我们的序列化训练历史)。
@@ -369,7 +365,6 @@ H = pickle.loads(open(args["input"], "rb").read())
 epochs = np.arange(0, len(H["loss"]))
 plt.style.use("ggplot")
 (fig, axs) = plt.subplots(2, 1)
-
 ```
 
 **第 14 行**使用`--input`命令行参数加载我们的序列化训练历史`.pickle`文件。
@@ -392,7 +387,6 @@ axs[0].set_title("Unshifted Loss Plot")
 axs[0].set_xlabel("Epoch #")
 axs[0].set_ylabel("Loss")
 axs[0].legend()
-
 ```
 
 然后画出我们的**底图:**
@@ -409,7 +403,6 @@ axs[1].legend()
 # show the plots
 plt.tight_layout()
 plt.show()
-
 ```
 
 请注意第 32 行的**处的 ***培训损失被移至`0.5`时代的左侧*——本例的中心。****
@@ -420,7 +413,6 @@ plt.show()
 
 ```py
 $ python plot_shift.py --input training.pickle
-
 ```
 
 [![](img/52ec29e1982af0fadd53e79e050032ab.png)](https://pyimagesearch.com/wp-content/uploads/2019/10/train_val_shifted_plot.png)
@@ -474,14 +466,14 @@ $ python plot_shift.py --input training.pickle
 
 你也应该尝试用更大的学习率来训练，因为你可能已经变得太保守了。
 
-Summary
+### Summary
 
 今天的教程很大程度上受到了作者 Aurélien Geron 的以下推文的启发。
 
 在帖子中，Aurélien 专业而简洁地解释了在训练深度神经网络时，验证损失可能低于训练损失的三个原因:
 
 1.  **原因#1:** 正则化在训练期间应用，但不在验证/测试期间应用。如果您在验证/测试期间添加正则化损失，您的损失值和曲线将看起来更相似。
-2.  **原因#2:** 训练损失在每个历元期间测量*，而验证损失在每个历元*之后测量*。平均而言，训练损失是在 1/2 个时期之前测量的。如果你把你的训练损失曲线向左移动半个纪元，你的损失会对齐得更好。*
+2.  **原因#2:** 训练损失在每个历元期间测量*，而验证损失在每个历元*之后测量*。平均而言，训练损失是在 1/2 个时期之前测量的。如果你把你的训练损失曲线向左移动半个纪元，你的损失会对齐得更好。
 3.  **原因#3:** 你的验证集可能比你的训练集容易*或者*你的数据有漏洞/你的代码有 bug。确保您的验证集相当大，并且是从与您的训练集相同的分布(和难度)中取样的。
 4.  **奖励:**你可能过度规范了你的模型。尝试减少您的正则化约束，包括增加您的模型容量(即，使用更多参数使其更深)，减少压差，减少 L2 权重衰减强度等。
 
@@ -491,4 +483,4 @@ Summary
 
 我希望你喜欢今天的教程！
 
-**要下载源代码(并在 PyImageSearch 上发布未来教程时得到通知)，*只需在下表中输入您的电子邮件地址！******
+**要下载源代码(并在 PyImageSearch 上发布未来教程时得到通知)，*只需在下表中输入您的电子邮件地址！*****

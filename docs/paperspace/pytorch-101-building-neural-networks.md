@@ -1,4 +1,5 @@
-# PyTorch 101，第 2 部分:构建您的第一个神经网络
+
+# PyTorch 101，第 2 部分：构建您的第一个神经网络
 
 > 原文：<https://blog.paperspace.com/pytorch-101-building-neural-networks/>
 
@@ -8,31 +9,31 @@
 
 让我提醒您，这是 PyTorch 系列教程的第 2 部分。强烈建议阅读第一部分，尽管这不是本文所必需的。
 
-1.  [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
-2.  [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
-3.  [深入 PyTorch](blog.paperspace.com/pytorch-101-advanced/)
-4.  [内存管理和使用多个 GPU](blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
-5.  [理解挂钩](blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
+1. [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
+2. [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
+3. [深入 PyTorch](blog.paperspace.com/pytorch-101-advanced/)
+4. [内存管理和使用多个 GPU](blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
+5. [理解挂钩](blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
 
-你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章(以及其他文章)中的所有代码。
+你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章（以及其他文章）中的所有代码。
 
 * * *
 
 在本帖中，我们将介绍
 
-1.  如何使用`nn.Module`类构建神经网络
-2.  如何使用`Dataset`和`Dataloader`类构建带有数据扩充的定制数据输入管道。
-3.  如何使用不同的学习率计划来配置您的学习率
-4.  训练 Resnet bases 图像分类器对来自 CIFAR-10 数据集的图像进行分类。
+1. 如何使用`nn.Module`类构建神经网络
+2. 如何使用`Dataset`和`Dataloader`类构建带有数据扩充的定制数据输入管道。
+3. 如何使用不同的学习率计划来配置您的学习率
+4. 训练 Resnet bases 图像分类器对来自 CIFAR-10 数据集的图像进行分类。
 
 ## 先决条件
 
-1.  链式法则
-2.  对深度学习的基本理解
-3.  PyTorch 1.0
-4.  本教程的第 1 部分
+1. 链式法则
+2. 对深度学习的基本理解
+3. PyTorch 1.0
+4. 本教程的第 1 部分
 
-你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章(以及其他文章)中的所有代码。
+你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章（以及其他文章）中的所有代码。
 
 ## 一个简单的神经网络
 
@@ -44,14 +45,14 @@ Diagram of the Network
 
 ## 构建网络
 
-`torch.nn`模块是 PyTorch 中设计神经网络的基石。这个类可用于实现一个层，如全连接层、卷积层、池层、激活函数，还可以通过实例化一个`torch.nn.Module`对象来实现整个神经网络。(从现在开始，我将简称它为`nn.module`)
+`torch.nn`模块是 PyTorch 中设计神经网络的基石。这个类可用于实现一个层，如全连接层、卷积层、池层、激活函数，还可以通过实例化一个`torch.nn.Module`对象来实现整个神经网络。（从现在开始，我将简称它为`nn.module`）
 
-多个`nn.Module`对象可以串在一起形成一个更大的`nn.Module`对象，这就是我们如何使用许多层来实现一个神经网络。事实上，`nn.Module`可以用来表示 PyTorch 中的任意函数 *f* 。
+多个`nn.Module`对象可以串在一起形成一个更大的`nn.Module`对象，这就是我们如何使用许多层来实现一个神经网络。事实上，`nn.Module`可以用来表示 PyTorch 中的任意函数 *f*。
 
 `nn.Module`类有两个您必须覆盖的方法。
 
-1.  `__init__`功能。当您创建一个`nn.Module`的实例时，这个函数被调用。在这里，您将定义层的各种参数，如过滤器、卷积层的内核大小、丢失层的丢失概率。
-2.  `forward`功能。这是您定义如何计算输出的地方。这个函数不需要显式调用，只需调用`nn.Module`实例就可以运行，就像一个以输入作为参数的函数一样。
+1. `__init__`功能。当您创建一个`nn.Module`的实例时，这个函数被调用。在这里，您将定义层的各种参数，如过滤器、卷积层的内核大小、丢失层的丢失概率。
+2. `forward`功能。这是您定义如何计算输出的地方。这个函数不需要显式调用，只需调用`nn.Module`实例就可以运行，就像一个以输入作为参数的函数一样。
 
 ```py
 # Very simple layer that just multiplies the input by a number
@@ -212,9 +213,9 @@ with open("cifar/labels.txt") as label_file:
 
 我们将使用`PIL`库读取图像。在编写加载数据的功能之前，我们先编写一个预处理函数，它完成以下工作。
 
-1.  随机水平移动图像，概率为 0.5
-2.  使用 CIFAR 数据集的平均值和标准偏差归一化图像
-3.  将其从`W  H  C`重塑为`C  H  W`。
+1. 随机水平移动图像，概率为 0.5
+2. 使用 CIFAR 数据集的平均值和标准偏差归一化图像
+3. 将其从`W  H  C`重塑为`C  H  W`。
 
 ```py
 def preprocess(image):
@@ -233,8 +234,8 @@ def preprocess(image):
 
 通常，PyTorch 提供了两个与构建输入管道以加载数据相关的类。
 
-1.  `torch.data.utils.dataset`，我们现在称之为`dataset`类。
-2.  `torch.data.utils.dataloader`，我们现在称之为`dataloader`类。
+1. `torch.data.utils.dataset`，我们现在称之为`dataset`类。
+2. `torch.data.utils.dataloader`，我们现在称之为`dataloader`类。
 
 ### torch.utils.data.dataset
 
@@ -242,11 +243,15 @@ def preprocess(image):
 
 如果你想为你的数据创建一个`dataset`对象，你需要重载三个函数。
 
-1.  `__init__`功能。在这里，您可以定义与数据集相关的内容。最重要的是，你的数据的位置。您还可以定义想要应用的各种数据扩充。
-2.  `__len__`功能。这里，您只需返回数据集的长度。
-3.  `__getitem__`功能。该函数将索引`i`作为参数，并返回一个数据示例。在我们的训练循环中，这个函数会在每次迭代时被`dataset`对象用不同的`i`调用。
+1. `__init__`功能。在这里，您可以定义与数据集相关的内容。最重要的是，你的数据的位置。您还可以定义想要应用的各种数据扩充。
+2. `__len__`功能。这里，您只需返回数据集的长度。
+3. `__getitem__`功能。该函数将索引`i`作为参数，并返回一个数据示例。在我们的训练循环中，这个函数会在每次迭代时被`dataset`对象用不同的`i`调用。
 
 这是 CIFAR 数据集的`dataset`对象的一个实现。
+
+
+
+# Cifar10Dataset 类
 
 ```py
 class Cifar10Dataset(torch.utils.data.Dataset):
@@ -288,7 +293,7 @@ class Cifar10Dataset(torch.utils.data.Dataset):
 
 当您创建一个`Dataset`类的对象时，您基本上可以像遍历任何 python iterable 一样遍历该对象。每次迭代，`__getitem__`用递增的索引`i`作为它的输入参数。
 
-### 数据扩充
+## 数据扩充
 
 我还在`__init__`函数中传递了一个`transforms`参数。这可以是任何进行数据扩充的 python 函数。虽然可以在预处理代码中进行数据扩充，但是在`__getitem__`中进行只是个人喜好的问题。
 
@@ -298,7 +303,7 @@ class Cifar10Dataset(torch.utils.data.Dataset):
 
 对于我们的例子，`torchvision` library 提供了许多预构建的转换，以及将它们组合成一个更大的转换的能力。但是我们将把我们的讨论限制在 PyTorch。
 
-### torch.utils.data.Dataloader
+## torch.utils.data.Dataloader
 
 `Dataloader`类促进了
 
@@ -334,11 +339,11 @@ for data in trainloader:   # or trainset
 
 加上预取，多线程加载到上面的好处，几乎每次都首选使用`Dataloader`类。
 
-## 培训和评估
+# 培训和评估
 
 在开始编写训练循环之前，我们需要确定超参数和优化算法。PyTorch 通过其`torch.optim`为我们提供了许多预置的优化算法。
 
-### 火炬. optim
+## 火炬. optim
 
 `torch.optim`模块为您提供多种与培训/优化相关的功能，例如。
 
@@ -373,7 +378,7 @@ scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[150, 200
 
 `scheduler`顾名思义，可以调度`optimizer`的各种超参数。`optimizer`用于实例化`scheduler`。每次我们调用`scheduler.step()`时，它都会更新超参数
 
-### 编写训练循环
+## 编写训练循环
 
 我们最终训练了 200 个纪元。您可以增加纪元的数量。这在 GPU 上可能需要一段时间。同样，本教程的目的是展示 PyTorch 是如何工作的，而不是达到最佳精度。
 

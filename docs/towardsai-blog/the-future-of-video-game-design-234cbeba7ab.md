@@ -1,3 +1,4 @@
+
 # 电子游戏设计的未来？
 
 > 原文：<https://pub.towardsai.net/the-future-of-video-game-design-234cbeba7ab?source=collection_archive---------3----------------------->
@@ -87,7 +88,9 @@ GTA5 游戏性增强。[里克特，阿布·阿尔海贾，科尔敦(2021)](http
 ## 支持我:
 
 *   支持我的最好方式是在 [**媒体**](https://medium.com/@whats-ai) 上关注我，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。**
+
 *   **支持我在 [**上的工作**](https://www.patreon.com/whatsai)**
+
 *   **加入我们的 [**Discord 社区:** **一起学习 AI**](https://discord.gg/learnaitogether)和*分享你的项目、论文、最佳课程、寻找 Kaggle 队友等等！***
 
 ## **参考**

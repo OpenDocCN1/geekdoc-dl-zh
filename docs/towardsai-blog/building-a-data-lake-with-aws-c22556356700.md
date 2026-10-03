@@ -1,12 +1,11 @@
+
 # 用 AWS 构建数据湖
 
 > 原文：<https://pub.towardsai.net/building-a-data-lake-with-aws-c22556356700?source=collection_archive---------1----------------------->
 
-## [云计算](https://towardsai.net/p/category/cloud-computing)
+## 云计算
 
 ## 了解数据湖的优势以及如何通过 AWS Lake Formation 快速设置数据湖
-
-![](img/ea81672889af0690fe87f499300c3867.png)
 
 图片由来自 Pixabay 的[沃克斯克](https://pixabay.com/users/walkerssk-1409366/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=1899264)拍摄
 
@@ -30,8 +29,6 @@
 
 数据湖本质上是存储各种数据的仓库:结构化的(行和列)、半结构化的(XML、JSON 等)和非结构化的(文本文档等)。它们还包括所有类型的文件:照片、视频和音频文件。这意味着可以在一个集中的位置访问、查看和分析所有公司数据。
 
-![](img/4b4cf6fd7c97986f4f206a9c59916974.png)
-
 [*图像来源*](https://www.tenfold.com/what-is/leveraging-data-lakes)
 
 # 用 AWS 构建数据湖的好处
@@ -52,53 +49,29 @@
 
 一旦您将数据安全地存储在 S3 桶中，您就可以开始设置 AWS Lake Formation 了。前往他们的[网站](https://aws.amazon.com/lake-formation/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc)，点击“AWS 湖泊形成入门”。
 
-![](img/fd458f96eb60974d09ba8eecb5518399.png)
-
 作为根用户登录，你会看到一个“欢迎来到湖泊形成”的信息。
-
-![](img/1da0efe3680d996978b74c2fe716da6c.png)
 
 询问时将自己添加为管理员。一旦你这样做，你应该看到自动气象站湖形成控制台。它将类似于下面的截图。
 
-![](img/dee4de1d29dda51a728b152e8e02e3f0.png)
-
 AWS 湖形成控制台将允许您创建您的第一个数据湖。我将带你完成本文中的步骤，但是 AWS 会给你一个非常详细的总结，告诉你在 Lake Formation 控制台的 Dashboard 选项卡上必须做什么。
-
-![](img/8e8966839565fd786faccec0e6ecf91b.png)
 
 如您所见，第一步是注册 S3 存储桶。单击步骤 1 中的“注册位置”,并填写您已上传数据集的存储桶的名称。您可以将其余设置保留为默认设置。因此，您应该将注册位置列在您的数据湖位置中。
 
-![](img/c002649dd51c71e1b09005d75a3063cb.png)
-
 现在，您可以导航回仪表板并完成该过程的第二步，即创建数据库。
-
-![](img/e02901b07e2135087c3f71662bd4e30f.png)
 
 你可以复制我用过的设置。我将我的数据库命名为“网飞数据库”,并将其定向到名为 konki-datalake 的存储桶(我在那里有我的 netfllix_titles.csv 文件)。
 
-![](img/ce399130ae8525bc454c416c27605aa8.png)
-
 如果您已经遵循了这些步骤，那么您应该已经创建了您的数据库，并且应该可以在控制台中看到它。
-
-![](img/0e585f9c9ac417158848f7491d0ad6b4.png)
 
 下一步是创建一个爬虫。前往 AWS Lake Formation 控制台中的 crawler 选项卡。
 
-![](img/4c32a3289133f4ccd982f8b8f484f15d.png)
-
 这将打开一个带有 AWS Glue 控制台的新窗口。点击“创建爬虫”按钮，并通过给它一个名字开始这个过程:例如网飞-标题-爬虫。这个过程包括几个子步骤。您可以将大多数设置保留为默认设置，并模仿下面截图中的结构。
-
-![](img/3a83c569d23d4e399326902e27e6c197.png)
 
 您需要在爬虫信息中填入您之前设置的数据信息(S3 存储桶路径，数据库名称等。).唯一需要注意的是，在第 4 个检查点，您需要为此服务创建一个 IAM 角色。我将我的命名为 AWSGlueServiceRole-DataLake，如下图所示。
 
 完成设置后，您应该会看到爬行器出现在 AWS Glue 控制台中。您现在可以运行爬虫了。一旦对数据进行了爬网，就会在 AWS 粘合数据目录中创建数据和元数据表的模式。
 
-![](img/faad451bc4cf9b9892119b07513a13cc.png)
-
 等到 crawler 停止运行，然后转到 AWS Lake Formation 控制台中的 Tables 选项卡。
-
-![](img/3bdd9bb3564e6d9e5c8a19cacfa7931a.png)
 
 您可以看到，该表现在已填充了来自网飞 _titles.csv 文件的数据。现在，您可以让其他 Amazon 服务(如 Athena 或 Redshift)使用您的数据库。
 

@@ -1,3 +1,5 @@
+
+
 # 用 Python 在 5 分钟内将语音转换成文本
 
 > 原文：<https://www.assemblyai.com/blog/assemblyai-and-python-in-5-minutes/>
@@ -98,7 +100,9 @@ HTTPS 笔记
 像往常一样，文件的顶部列出了所有必需的导入。我们包括:
 
 1.  `argparse`，一个本地 Python 库，允许我们解析命令行参数，
+
 2.  `os`，另一个本地 Python 库，它允许我们导入刚刚设置的 API key 环境变量，以及
+
 3.  `utils`，它导入位于项目存储库中的`[utils.py](https://github.com/AssemblyAI-Examples/speech-recognition-in-5-minutes-with-python/blob/main/utils.py)`中的辅助函数库。
 
 ```py
@@ -121,7 +125,9 @@ args = parser.parse_args()
 其他详细信息
 
 *   `--local`和`--api_key`中的两个破折号表示这些参数是可选的
+
 *   `action`定义在提供可选参数的情况下，应该如何处理这些可选参数。`--local`作为一个标志，指示一个本地文件正在被传递用于转录(与一个网址相反)，因此我们设置`args.local=True`在`--local`被传递的情况下指示这一点。`--api_key`在`AAI_API_KEY`环境变量未设置的情况下提供 AssemblyAI API 键，所以我们将`args.api_key`设置为与通过`--api_key`参数传入的相应字符串相等
+
 *   最后，`help`提供了关于`transcribe.py`用法的帮助说明。在终端运行`python transcribe.py --help`可以看到帮助信息。
 
 我们将 API 键作为命令行参数传递的选项留了下来；但是，如果没有传递，我们希望程序默认使用存储在`AAI_API_KEY`环境变量中的 API 键。我们用下面的代码来完成这个任务，我们导入`AAI_API_KEY`并将其分配给`args.api_key`。如果没有设置环境变量，并且没有将 API 键作为命令行参数传递，将会引发错误。
@@ -230,19 +236,12 @@ def upload_file(audio_file, header):
 
 `_read_file()`助手函数创建一个[生成器](https://wiki.python.org/moin/Generators)，它读取存储在音频文件中的数据。
 
-```py
-def _read_file(filename, chunk_size=5242880):
-    with open(filename, "rb") as _file:
-        while True:
-            data = _file.read(chunk_size)
-            if not data:
-                break
-            yield data
-```
+
+
 
 ### 要求一份抄本
 
-`request_transcript()`函数将一个音频文件提交给 AssemblyAI 进行转录。该函数简单地执行一个 POST 请求，将音频上传 URL 发送到我们在文件开头指定的`transcript_endpoint`,然后返回响应。
+`request_transcript()`函数将一个音频文件提交给 AssemblyAI 进行转录。该函数简单地执行一个 POST 请求，将音频上传 URL 发送到我们在文件开头指定的`transcript_endpoint`，然后返回响应。
 
 ```py
 def request_transcript(upload_url, header):

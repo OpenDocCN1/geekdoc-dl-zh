@@ -1,3 +1,4 @@
+
 # 分分钟可以用 Docker 安装气流！
 
 > 原文：<https://pub.towardsai.net/you-can-install-airflow-with-docker-in-minutes-66a3de44374f?source=collection_archive---------0----------------------->
@@ -6,15 +7,9 @@
 
 戴夫·霍夫勒在 [Unsplash](https://unsplash.com/s/photos/flow?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 上拍摄的照片
 
-你会在几分钟内用 Docker 安装好气流。
+你会在几分钟内用 Docker 安装好气流。简单易懂，循序渐进的解释。你会喜欢的。你将安装完整版本的气流。此外，您将学习安装精简版的气流。
 
-简单易懂，循序渐进的解释。你会喜欢的。
-
-你将安装完整版本的气流。
-
-此外，您将学习安装精简版的气流。
-
-# **内容**
+## 内容
 
 [**简介**](#9e6f)
 
@@ -24,25 +19,17 @@
 
 [**结论**](#d10d)
 
-# **简介**
+## 简介
 
 " Airflow 是一个由社区创建的平台，用于以编程方式创作、调度和监控工作流."([https://airflow.apache.org/](https://airflow.apache.org/))
 
-气流是最著名的工作编排工具之一。
-
-但是…
-
-气流的安装比想象的要复杂。
-
-通过本教程，您将获得易于遵循的两种不同的气流安装选项。
-
-完成本教程后，您将在几分钟内准备好使用气流。
+气流是最著名的工作编排工具之一。但是…气流的安装比想象的要复杂。通过本教程，您将获得易于遵循的两种不同的气流安装选项。完成本教程后，您将在几分钟内准备好使用气流。
 
 ![](img/f875642335d35fe5ecd87fb39ea336da.png)
 
 [https://airflow.apache.org/](https://airflow.apache.org/)
 
-# 气流安装—完整版
+## 气流安装—完整版
 
 在本教程中，我们将使用 Docker 版本的安装。我假设您的本地环境中有一个 Docker 桌面。让我们检查一下。
 
@@ -56,17 +43,15 @@
 
 作者捕获的图像
 
-Docker 工作站是干净的，最后，让我们检查 docker-compose。
+Docker 工作站是干净的，最后，让我们检查 `docker-compose`。
 
 ![](img/43e5cb5ba69d1274844a10b6a7ae0982.png)
 
 作者捕获的图像
 
-🛑确保你有最新版本的 docker-compose。
+🛑确保你有最新版本的 `docker-compose`。
 
-我们准备用 Docker 安装 Airflow-Full 版本。
-
-让我们做基础的。
+我们准备用 Docker 安装 Airflow-Full 版本。让我们做基础的。
 
 首先，创建一个新文件夹，并在那里开始工作。
 
@@ -96,25 +81,19 @@ YAML 文件包含以下服务定义:
 
 ✅ **redis** :将消息从调度器转发到工作器。([https://air flow . Apache . org/docs/Apache-air flow/2 . 1 . 1/start/docker . html](https://airflow.apache.org/docs/apache-airflow/2.1.1/start/docker.html))
 
-让我们看看 docker-compose.yaml 文件。
+让我们看看 `docker-compose.yaml` 文件。
 
 ![](img/82d325f321981e62e34f5b9e86070d48.png)
 
 作者捕获的图像
 
-我们将安装最新版本的气流(2.4.0)。
-
-我们可以看到气流服务的常见环境变量。
-
-Airflow 有三个卷:Dag、日志和插件。
+我们将安装最新版本的气流(2.4.0)。我们可以看到气流服务的常见环境变量。Airflow 有三个卷:Dag、日志和插件。
 
 ![](img/275933b2c4e93321b7815f1248b2acb6.png)
 
 作者捕获的图像
 
-在新文件夹下，我们需要为风量同步创建三个文件夹。
-
-就这么办吧。
+在新文件夹下，我们需要为风量同步创建三个文件夹。就这么办吧。
 
 ![](img/ce7c9c2c890580de510abc8eb4729604.png)
 
@@ -126,9 +105,7 @@ Airflow 有三个卷:Dag、日志和插件。
 
 作者捕获的图像
 
-我们需要确保本地环境和 docker 容器之间的卷同步权限是相同的。
-
-为此，我们需要在本地环境中定义环境变量。
+我们需要确保本地环境和 docker 容器之间的卷同步权限是相同的。为此，我们需要在本地环境中定义环境变量。
 
 ![](img/ca315435a4eb3d1e27be0bb9dcfd426d.png)
 
@@ -148,37 +125,25 @@ Airflow 有三个卷:Dag、日志和插件。
 
 作者捕获的图像
 
-安装成功完成。
-
-使用“管理员”角色创建新用户“气流”。
-
-现在我们已经准备好开始这些服务了。
+安装成功完成。使用“管理员”角色创建新用户“气流”。现在我们已经准备好开始这些服务了。
 
 ![](img/b28c08d8ef62f716cafa4deddf19da1a.png)
 
 作者捕获的图像
 
-使用 **docker-compose-up** 命令，YAML 文件中定义的所有服务都开始工作。
-
-让我们看看集装箱。
+使用 `docker-compose-up` 命令，YAML 文件中定义的所有服务都开始工作。让我们看看集装箱。
 
 ![](img/9156f3f8164a41167dd826f83773839c.png)
 
 作者捕获的图像
 
-集装箱是健康的。
-
-让我们转到 web 浏览器，查看本地主机:8080
+集装箱是健康的。让我们转到 web 浏览器，查看本地主机:8080
 
 ![](img/0f3030ef6b0dbae735419172a0971013.png)
 
 作者捕获的图像
 
-气流开始流动了。
-
-让我们输入用户名和密码。
-
-两者都是'**气流**'。
+气流开始流动了。让我们输入用户名和密码。两者都是'**气流**'。
 
 ![](img/10d9726c9cd47dd8a24ecbab4ca48417.png)
 
@@ -196,15 +161,9 @@ Airflow 有三个卷:Dag、日志和插件。
 
 图片来源:[https://giphy.com/](https://giphy.com/)
 
-# 气流安装—精简版
+## 气流安装—精简版
 
-我们在完整安装版本的 Airflow 中部署了多个容器。
-
-正如所料，多个容器需要大量资源。
-
-尽管我们在生产环境中需要这些容器来提供像 Kubernetes 这样的服务，但是在本地环境中，我们不需要使用所有这些容器。
-
-我们需要稍微修改一下 YAML 文件，以节省大量资源。
+我们在完整安装版本的 Airflow 中部署了多个容器。正如所料，多个容器需要大量资源。尽管我们在生产环境中需要这些容器来提供像 Kubernetes 这样的服务，但是在本地环境中，我们不需要使用所有这些容器。我们需要稍微修改一下 YAML 文件，以节省大量资源。
 
 我们开始吧。
 
@@ -274,9 +233,95 @@ Airflow 有三个卷:Dag、日志和插件。
 
 作者捕获的图像
 
-好的。我们有 YAML 档案的精简版。
+好的。我们有 YAML 档案的精简版。参见下面 YAML 文件的最终版本。
 
-参见下面 YAML 文件的最终版本。
+
+
+# Airflow Docker Compose 安装指南
+
+## 环境准备
+
+我们需要确保本地环境和 Docker 容器之间的卷同步权限是相同的。
+
+为此，我们需要在本地环境中定义环境变量。
+
+![](img/ca315435a4eb3d1e27be0bb9dcfd426d.png)
+
+作者捕获的图像
+
+## 安装与初始化
+
+我们准备安装 Airflow 精简版。
+
+首先，初始化 Airflow。
+
+![](img/fac939f4c106e830d1d1119e03db1a9b.png)
+
+作者捕获的图像
+
+使用 `docker-compose` 启动服务：
+
+![](img/b807bdae683b6cd0c87f2628a224661f.png)
+
+作者捕获的图像
+
+![](img/ee453ad66317512247cf507db80e9312.png)
+
+作者捕获的图像
+
+## 验证容器状态
+
+让我们查看容器状态。
+
+![](img/8ebcf612798b880fe41ddeff51fe6818.png)
+
+作者捕获的图像
+
+容器是健康的。
+
+## 访问 Web 界面
+
+让我们转到 Web 浏览器，打开 `localhost:8080`。
+
+![](img/7649cee4f5d272ceb9ecf7caccce63c5.png)
+
+作者捕获的图像
+
+输入用户名和密码 `airflow` 并登录。
+
+![](img/da37bc900f76bda9b1416e0bfa9d93b0.png)
+
+作者捕获的图像
+
+就是这样。我们在几分钟内安装了 Airflow 精简版。
+
+![](img/af9e7f3a8609c8cb7bb30296d84fa987.png)
+
+雷南·利马摄：[https://www.pexels.com/photo/photo-of-man-standing-on-hill-3364025/](https://www.pexels.com/photo/photo-of-man-standing-on-hill-3364025/)
+
+## 结论
+
+我们已经用 Docker 介绍了两种不同版本的气流安装方式。
+
+我们在几分钟内就在两个不同的安装选项中安装了 Airflow。
+
+在[下面的文章](https://medium.com/towards-artificial-intelligence/lets-orchestrate-with-airflow-step-by-step-airflow-implementations-8100d8fe58b0)中，我们将讨论 **Airflow** 在本地环境上的实现。
+
+本文是[工作流工具列表](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5)的一部分。你可以在[这里](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5)找到系列的其他文章。
+
+我希望它有所帮助。
+
+对了，喜欢题目的时候可以通过支持来展示👏
+
+欢迎发表评论。谢谢你的时间。
+
+## 万事如意🤘
+
+如果你喜欢看我的内容，[请考虑关注我](https://medium.com/@kaanboke/membership)。还有，你可以通过[订阅 Medium](https://medium.com/@kaanboke/membership)来支持其他作家和我。使用我的推荐链接不会额外花费你。
+
+## 附录：Docker Compose 配置文件
+
+以下是完整的 `docker-compose.yaml` 配置文件：
 
 ```
 ---
@@ -441,75 +486,3 @@ services:
 volumes:
   postgres-db-volume:
 ```
-
-我们需要确保本地环境和 docker 容器之间的卷同步权限是相同的。
-
-为此，我们需要在本地环境中定义环境变量。
-
-![](img/ca315435a4eb3d1e27be0bb9dcfd426d.png)
-
-作者捕获的图像
-
-我们准备安装气流精简版。
-
-首先，初始化气流。
-
-![](img/fac939f4c106e830d1d1119e03db1a9b.png)
-
-作者捕获的图像
-
-和 docker-组成了
-
-![](img/b807bdae683b6cd0c87f2628a224661f.png)
-
-作者捕获的图像
-
-![](img/ee453ad66317512247cf507db80e9312.png)
-
-作者捕获的图像
-
-让我们看看集装箱。
-
-![](img/8ebcf612798b880fe41ddeff51fe6818.png)
-
-作者捕获的图像
-
-集装箱是健康的。
-
-让我们转到 web 浏览器，打开本地主机:8080
-
-![](img/7649cee4f5d272ceb9ecf7caccce63c5.png)
-
-作者捕获的图像
-
-输入用户名和密码“airflow”并登录。
-
-![](img/da37bc900f76bda9b1416e0bfa9d93b0.png)
-
-作者捕获的图像
-
-就是这样。我们在几分钟内安装了气流精简版。
-
-![](img/af9e7f3a8609c8cb7bb30296d84fa987.png)
-
-雷南·利马摄:[https://www . pexels . com/photo/photo-of-man-standing-on-hill-3364025/](https://www.pexels.com/photo/photo-of-man-standing-on-hill-3364025/)
-
-# **结论**
-
-我们已经用 Docker 介绍了两种不同版本的气流装置。
-
-我们在几分钟内就在两个不同的安装选项中安装了气流。
-
-[**在下面的**](https://medium.com/towards-artificial-intelligence/lets-orchestrate-with-airflow-step-by-step-airflow-implementations-8100d8fe58b0) 文章中，我们将讨论 ***气流*** 在本地环境上的实现。
-
-本文是 [**工作流工具列表**](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5) 的一部分。你可以在 这里找到 [**系列的其他文章。**](https://medium.com/@kaanboke/list/workflow-tools-e3da3a530ea5)
-
-我希望它有所帮助。
-
-对了，喜欢题目的时候可以通过支持**来展示👏**
-
-欢迎发表评论。谢谢你的时间。
-
-# 万事如意🤘
-
-如果你喜欢看我的内容， [*请考虑关注我*](https://medium.com/@kaanboke/membership) 。还有，你可以通过 [**订阅 Medium**](https://medium.com/@kaanboke/membership) 来支持其他作家和我。使用我的推荐链接不会额外花费你。

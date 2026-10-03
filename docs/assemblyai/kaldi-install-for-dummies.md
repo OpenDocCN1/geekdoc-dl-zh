@@ -1,8 +1,9 @@
+
 # 卡尔迪假人安装器
 
 > 原文：<https://www.assemblyai.com/blog/kaldi-install-for-dummies/>
 
-Kaldi 是一个非常强大的 NLP 框架，允许自动语音识别、[说话人二进制化、](https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis-in-2022/)等等；然而，Kaldi 的安装过程对于第一次使用的用户来说是相当吓人的。我们已经使 Kaldi 安装过程尽可能简单，所以你可以尽快开始建模！让我们开始吧。
+Kaldi 是一个非常强大的 NLP 框架，允许自动语音识别、[说话人二进制化](https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis-in-2022/)等等；然而，Kaldi 的安装过程对于第一次使用的用户来说是相当吓人的。我们已经使 Kaldi 安装过程尽可能简单，所以你可以尽快开始建模！让我们开始吧。
 
 ## 先决条件
 
@@ -28,27 +29,35 @@ Windows 不支持 Kaldi。如果您使用的是 Windows，我们建议您安装 
 
 首先，你需要确保你有`wget`和`git`。`wget`在大多数 Linux 发行版上都是本地安装的，但是您可能需要打开一个终端并安装`git`:
 
-| (基础) 瑞安@ Ubuntu:~$ sudo apt 安装 git-all |
+```
+(base) 瑞安@ Ubuntu:~$ sudo apt 安装 git-all
+```
 
 ### 2)获取安装脚本
 
 接下来，通过在终端中运行以下命令，使用`wget`从 [AssemblyAI 的 GitHub](https://github.com/AssemblyAI) 中获取[安装脚本](https://github.com/AssemblyAI/kaldi-install-tutorial/blob/main/setup.sh):
 
-| (base) 瑞安@ Ubuntu:~$ wget https://raw . githubusercontent . com/assembly ai/kaldi-install-tutorial/main/setup . sh |
+```
+(base) 瑞安@ Ubuntu:~$ wget https://raw . githubusercontent . com/assembly ai/kaldi-install-tutorial/main/setup . sh
+```
 
 ### 3)运行安装脚本
 
 在文本编辑器中打开安装脚本，检查其内容以确保您可以轻松运行它，然后使用以下终端命令启动自动安装过程:
 
-| (基地) 瑞安@ Ubuntu:~$ sudo bash setup . sh |
+```
+(base) 瑞安@ Ubuntu:~$ sudo bash setup . sh
+```
 
-安装说明
+**安装说明**
 
 如果您有多个 CPU，您可以通过提供想要使用的处理器数量来执行并行构建。例如，要使用 4 个 CPU，请输入`sudo bash setup.sh 4`
 
 运行上面的命令将安装 Kaldi 的所有依赖项，然后是 Kaldi 本身。**您将被要求确认所有依赖项都已在某一点安装**(安装开始几分钟后)。我们建议进行检查和确认，但是如果你正在进行一个全新的 Ubuntu 20.04.03 LTS 安装(可能在一个虚拟机上)，那么你可以跳过确认的需要，转而运行
 
-| (基地) 瑞安@ Ubuntu:~$ y &#124;须藤 bash setup.sh |
+```
+(base) 瑞安@ Ubuntu:~$ y | sudo bash setup.sh
+```
 
 在这种情况下，您在安装过程中根本不需要与终端交互。安装可能需要几个小时，所以安装完成后，您可以离开并回到您的计算机上。
 
@@ -60,12 +69,17 @@ Windows 不支持 Kaldi。如果您使用的是 Windows，我们建议您安装 
 
 在手动安装 Kaldi 之前，我们需要安装一些额外的包。首先，打开一个终端，运行以下命令:
 
-| (基地) 瑞安@ Ubuntu:~$ sudo apt 更新& & sudo apt 升级(基础)Ryan @ Ubuntu:~$ yes &#124; sudo apt 安装 unzip git-all【Ryan @ Ubuntu】:$(pkgs = " wget
-t13)(基) 瑞安@ Ubuntu:~$ yes &#124; sudo apt-get install $ pkgs |
+```
+(base) 瑞安@ Ubuntu:~$ sudo apt 更新 && sudo apt 升级
+(base) 瑞安@ Ubuntu:~$ yes | sudo apt 安装 unzip git-all
+(base) 瑞安@ Ubuntu:~$ pkgs = " wget t13"
+(base) 瑞安@ Ubuntu:~$ yes | sudo apt-get install $ pkgs
+```
 
-附加说明
+**附加说明**
 
 *   您可以复制这些命令并粘贴到终端中，方法是在终端中右键单击并选择“粘贴”。
+
 *   我们还需要**英特尔 MKL** ，如果你还没有的话，我们稍后会通过 Kaldi 安装。
 
 ### 2)克隆 Kaldi repo
@@ -74,29 +88,39 @@ t13)(基) 瑞安@ Ubuntu:~$ yes &#124; sudo apt-get install $ pkgs |
 
 运行以下命令:
 
-| (基地) 瑞安@ Ubuntu:~$ git 克隆 https://github.com/kaldi-asr/kaldi.git·卡尔迪-起源上游 |
+```
+(base) 瑞安@ Ubuntu:~$ git 克隆 https://github.com/kaldi-asr/kaldi.git kaldi-起源上游
+```
 
 ### 3)安装工具
 
 要开始从克隆的 repo 安装 Kaldi，我们首先需要执行`tools`安装。使用以下命令导航到`tools`目录:
 
-| (基地) 瑞安@ Ubuntu:~$ CD。/kaldi/工具 |
+```
+(base) 瑞安@ Ubuntu:~$ cd ./kaldi/tools
+```
 
 然后安装 MKL，如果你还没有的话。这需要时间，MKL 是一个大图书馆。
 
-| (基础) 瑞安@ Ubuntu:~/卡尔迪/工具$ yes &#124; extras/install _ mkl . sh |
+```
+(base) 瑞安@ Ubuntu:~/kaldi/tools$ yes | extras/install_mkl.sh
+```
 
 现在，我们检查以确保所有依赖项都已安装。考虑到我们的预备安装，您应该会得到一条消息，告诉您所有的依赖项都已安装完毕。
 
 如果您没有安装所有的依赖项，您将得到一个输出，告诉您缺少哪些依赖项。安装你需要的任何剩余的包，然后**重新运行`extras/check_dependencies.sh`命令**。由于您刚刚安装的依赖项，现在可能会出现新的必需安装。**继续交替这两个步骤(检查缺失的依赖项并安装它们)，直到您收到一条消息，表明所有的依赖项都已安装(“一切正常”))**。
 
-| (基地) 瑞安@ Ubuntu:~/kaldi/tools$ extras/check _ dependencies . sh |
+```
+(base) 瑞安@ Ubuntu:~/kaldi/tools$ extras/check_dependencies.sh
+```
 
 最后运行`make`。如果您有多 CPU 版本，请参阅下面的安装说明。
 
-| (基) 瑞安@ Ubuntu:~/kaldi/tools$ make CXX = g++ |
+```
+(base) 瑞安@ Ubuntu:~/kaldi/tools$ make CXX = g++
+```
 
-安装说明
+**安装说明**
 
 如果您有多个 CPU，您可以通过向`make`提供“-j”选项来进行并行构建，以便加快安装。例如，要使用 4 个 CPU，请输入`make -j 4`
 
@@ -104,13 +128,19 @@ t13)(基) 瑞安@ Ubuntu:~$ yes &#124; sudo apt-get install $ pkgs |
 
 接下来，我们需要执行`src`安装。先是，`cd`变成了`src`
 
-| (基地) 瑞安@ Ubuntu:~/kaldi/tools$ CD../src |
+```
+(base) 瑞安@ Ubuntu:~/kaldi/tools$ cd ../src
+```
 
 然后运行以下命令。如果您有多 CPU 版本，请参阅下面的安装说明。对于单处理器系统，这个构建可能需要几个小时。
 
-| (基地) 瑞安@ Ubuntu:~/kaldi/src$。/configure - shared(基) 瑞安@ Ubuntu:~/kaldi/src$ make depend CXX = g++【Ryan @ Ubuntu】:~/kaldi/src【make cxx = g++ |
+```
+(base) 瑞安@ Ubuntu:~/kaldi/src$ ./configure - shared
+(base) 瑞安@ Ubuntu:~/kaldi/src$ make depend CXX = g++
+(base) 瑞安@ Ubuntu:~/kaldi/src$ make cxx = g++
+```
 
-安装说明
+**安装说明**
 
 同样，如果你有多个 CPU，为了加快安装速度，你可以给`make depend`和`make`都提供`-j`选项。例如，要使用 4 个 CPU，请输入`make depend -j 4`和`make -j 4`
 

@@ -1,3 +1,5 @@
+
+
 # 开始使用谷歌珊瑚的 TPU USB 加速器
 
 > 原文：<https://pyimagesearch.com/2019/04/22/getting-started-with-google-corals-tpu-usb-accelerator/>
@@ -10,14 +12,14 @@
 
 使用 Coral，深度学习开发人员*不再需要*拥有互联网连接，这意味着 Coral TPU 足够快，可以直接在设备上执行推理*，而不是将图像/帧发送到云端进行推理和预测。*
 
-谷歌珊瑚有两种口味:
+谷歌珊瑚有两种口味：
 
-1.  **带有板载 Edge TPU 的单板计算机**。开发板可以被认为是“人工智能的高级树莓 Pi”或 NVIDIA 的 Jetson Nano 的竞争对手。
-2.  一个 USB **加速器**可以插入一个设备(比如树莓派)。u 盘内置了一个 Edge TPU。可以把谷歌的 Coral USB 加速器看作是英特尔的 Movidius NCS 的竞争对手。
+1. **带有板载 Edge TPU 的单板计算机**。开发板可以被认为是“人工智能的高级树莓 Pi”或 NVIDIA 的 Jetson Nano 的竞争对手。
+2. 一个 USB **加速器**可以插入一个设备（比如树莓派）。U 盘内置了一个 Edge TPU。可以把谷歌的 Coral USB 加速器看作是英特尔的 Movidius NCS 的竞争对手。
 
-今天，我们将重点关注 Coral USB 加速器，因为它更容易上手(而且它非常符合我们过去几周树莓 Pi 相关帖子的主题)。
+今天，我们将重点关注 Coral USB 加速器，因为它更容易上手（而且它非常符合我们过去几周树莓 Pi 相关帖子的主题）。
 
-**要了解如何配置您的 Google Coral USB 加速器(并执行分类+对象检测)，*继续阅读！***
+**要了解如何配置您的 Google Coral USB 加速器（并执行分类+对象检测），*继续阅读！***
 
 ## 开始使用谷歌珊瑚的 TPU USB 加速器
 
@@ -25,11 +27,11 @@
 
 **Figure 1:** The Google Coral TPU Accelerator adds deep learning capability to resource-constrained devices like the Raspberry Pi ([source](https://coral.withgoogle.com/docs/accelerator/get-started/)).
 
-在这篇文章中，我假设你有:
+在这篇文章中，我假设你有：
 
-*   您的**谷歌珊瑚 USB 加速棒**
-*   全新安装基于 Debian 的 Linux 发行版(例如， **Raspbian、Ubuntu、**等)。)
-*   了解基本的 Linux 命令和文件路径
+* 您的**谷歌珊瑚 USB 加速棒**
+* 全新安装基于 Debian 的 Linux 发行版（例如，**Raspbian、Ubuntu** 等）
+* 了解基本的 Linux 命令和文件路径
 
 如果你还没有谷歌珊瑚加速器，你可以通过谷歌官方网站购买。
 
@@ -37,115 +39,105 @@
 
 我们开始吧！
 
-***更新 2019-12-30:** 安装步骤 1-6 已经完全重构并更新，以符合谷歌关于安装 Coral 的 EdgeTPU 运行时库的建议说明。我的主要贡献是添加了 Python 虚拟环境。我还更新了关于如何运行示例脚本的部分。*
+***更新 2019-12-30：** 安装步骤 1-6 已经完全重构并更新，以符合谷歌关于安装 Coral 的 EdgeTPU 运行时库的建议说明。我的主要贡献是添加了 Python 虚拟环境。我还更新了关于如何运行示例脚本的部分。*
 
-### 步骤 1:安装 Coral EdgeTPU 运行时和 Python API
+### 步骤 1：安装 Coral EdgeTPU 运行时和 Python API
 
 在这一步，我们将使用您的 Aptitude 包管理器来安装 Google Coral 的 Debian/Raspbian 兼容包。
 
-首先，让我们添加包存储库:
+首先，让我们添加包存储库：
 
 ```py
 $ echo "deb https://packages.cloud.google.com/apt coral-edgetpu-stable main" | sudo tee /etc/apt/sources.list.d/coral-edgetpu.list
 $ curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
 $ sudo apt-get update
-
 ```
 
-***注意:**小心换行，确保你复制了每个完整的命令，并在你的终端中输入，如图所示。*
+***注意：** 小心换行，确保你复制了每个完整的命令，并在你的终端中输入，如图所示。*
 
-现在我们准备好**安装 EdgeTPU 运行时库:**
+现在我们准备好**安装 EdgeTPU 运行时库：**
 
 ```py
 $ sudo apt-get install libedgetpu1-std
-
 ```
 
-接着是**安装 EdgeTPU Python API:**
+接着是**安装 EdgeTPU Python API：**
 
 ```py
 $ sudo apt-get install python3-edgetpu
-
 ```
 
-### 第二步:重启你的设备
+### 第二步：重启你的设备
 
-重新启动您的 Raspberry Pi 或计算机是安装完成的关键。您可以使用以下命令:
+重新启动您的 Raspberry Pi 或计算机是安装完成的关键。您可以使用以下命令：
 
 ```py
 $ sudo reboot now
-
 ```
 
-### 步骤 3:设置你的谷歌珊瑚虚拟环境
+### 步骤 3：设置你的谷歌珊瑚虚拟环境
 
 我们将使用 Python **虚拟环境**，这是使用 Python 时的最佳实践。
 
-Python 虚拟环境是您系统上的一个*隔离的*开发/测试/生产环境——它与其他环境完全隔离。最重要的是，您可以使用 pip (Python 的包管理器)管理虚拟环境中的 Python 包。
+Python 虚拟环境是您系统上的一个*隔离的*开发/测试/生产环境——它与其他环境完全隔离。最重要的是，您可以使用 `pip`（Python 的包管理器）管理虚拟环境中的 Python 包。
 
-当然，也有管理虚拟环境和包的替代方法(即 Anaconda/conda 和 venv)。我已经使用/尝试了所有这些工具，但最终选定 pip、 [virtualenv](https://virtualenv.pypa.io/en/latest/) 和 [virtualenvwrapper](https://virtualenvwrapper.readthedocs.org/en/latest/) 作为我安装在所有系统上的首选工具。如果你使用和我一样的工具，你会得到我最好的支持。
+当然，也有管理虚拟环境和包的替代方法（即 Anaconda/conda 和 `venv`）。我已经使用/尝试了所有这些工具，但最终选定 `pip`、[virtualenv](https://virtualenv.pypa.io/en/latest/) 和 [virtualenvwrapper](https://virtualenvwrapper.readthedocs.org/en/latest/) 作为我安装在所有系统上的首选工具。如果你使用和我一样的工具，你会得到我最好的支持。
 
-您可以使用以下命令安装 pip:
+您可以使用以下命令安装 `pip`：
 
 ```py
 $ wget https://bootstrap.pypa.io/get-pip.py
 $ sudo python get-pip.py
 $ sudo python3 get-pip.py
 $ sudo rm -rf ~/.cache/pip
-
 ```
 
-现在让我们安装`virtualenv`和`virtualenvwrapper`:
+现在让我们安装`virtualenv`和`virtualenvwrapper`：
 
 ```py
 $ sudo pip install virtualenv virtualenvwrapper
-
 ```
 
-一旦`virtualenv`和`virtualenvwrapper`都安装好了，打开你的`~/.bashrc`文件:
+一旦`virtualenv`和`virtualenvwrapper`都安装好了，打开你的`~/.bashrc`文件：
 
 ```py
 $ nano ~/.bashrc
-
 ```
 
-…并将以下几行附加到文件的底部:
+…并将以下几行附加到文件的底部：
 
 ```py
 # virtualenv and virtualenvwrapper
 export WORKON_HOME=$HOME/.virtualenvs
 export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
 source /usr/local/bin/virtualenvwrapper.sh
-
 ```
 
 通过`ctrl + x`、`y`、`enter`保存并退出。
 
-从那里，重新加载您的`~/.bashrc`文件，将更改应用到您当前的 bash 会话:
+从那里，重新加载您的`~/.bashrc`文件，将更改应用到您当前的 bash 会话：
 
 ```py
 $ source ~/.bashrc
-
 ```
 
-接下来，创建您的 **Python 3 虚拟环境:**
+接下来，创建您的 **Python 3 虚拟环境：**
 
 ```py
 $ mkvirtualenv coral -p python3
-
 ```
 
 这里我们使用 Python 3 创建了一个名为`coral`的 Python 虚拟环境。展望未来，我推荐 Python 3。
 
-***注意:** Python 3 将在 2020 年 1 月 1 日到达生命的尽头，所以我**不**推荐使用 Python 2.7。*
+***注意：** Python 3 将在 2020 年 1 月 1 日到达生命的尽头，所以我**不**推荐使用 Python 2.7。*
 
-### 步骤 4:将 EdgeTPU 运行时符号链接到您的虚拟环境中
+### 步骤 4：将 EdgeTPU 运行时符号链接到您的虚拟环境中
 
 符号链接是从一个文件/文件夹到另一个文件/文件夹的虚拟链接。你可以在[维基百科的文章](https://en.wikipedia.org/wiki/Symbolic_link)上了解更多。
 
 我们将创建一个从包含 EdgeTPU 运行时库的 system packages 文件夹到我们的虚拟环境的符号链接。
 
-首先，让我们找到 Python EdgeTPU 包的安装路径:
+首先，让我们找到 Python EdgeTPU 包的安装路径：
 
 ```py
 $ dpkg -L python3-edgetpu
@@ -197,23 +189,21 @@ $ dpkg -L python3-edgetpu
 /usr/share/doc/python3-edgetpu
 /usr/share/doc/python3-edgetpu/changelog.Debian.gz
 /usr/share/doc/python3-edgetpu/copyright
-
 ```
 
-注意，在第 7 行的命令输出中，我们发现 edgetpu 库的根目录是:/usr/lib/python 3/dist-packages/edge TPU。我们将从虚拟环境站点包创建一个指向该路径的符号链接。
+注意，在第 7 行的命令输出中，我们发现 `edgetpu` 库的根目录是：`/usr/lib/python3/dist-packages/edgetpu`。我们将从虚拟环境站点包创建一个指向该路径的符号链接。
 
-现在让我们创建我们的符号链接:
+现在让我们创建我们的符号链接：
 
 ```py
 $ cd ~/.virtualenvs/coral/lib/python3.7/site-packages
 $ ln -s /usr/lib/python3/dist-packages/edgetpu/ edgetpu
 $ cd ~
-
 ```
 
-### 步骤 5:测试您的 Coral EdgeTPU 安装
+### 步骤 5：测试您的 Coral EdgeTPU 安装
 
-让我们启动 Python shell 来测试我们的 Google Coral 安装:
+让我们启动 Python shell 来测试我们的 Google Coral 安装：
 
 ```py
 $ workon coral
@@ -221,14 +211,13 @@ $ python
 >>> import edgetpu
 >>> edgetpu.__version__
 '2.12.2'
-
 ```
 
-### 步骤 5b:您可能希望为 Google Coral 安装的可选 Python 包
+### 步骤 5b：您可能希望为 Google Coral 安装的可选 Python 包
 
 随着您继续使用 Google Coral，您会发现您需要在虚拟环境中安装一些其他的包。
 
-让我们安装用于 PiCamera(仅限 Raspberry Pi)和图像处理的软件包:
+让我们安装用于 PiCamera（仅限 Raspberry Pi）和图像处理的软件包：
 
 ```py
 $ workon coral
@@ -238,59 +227,58 @@ $ pip install opencv-contrib-python==4.1.0.25
 $ pip install imutils
 $ pip install scikit-image
 $ pip install pillow
-
 ```
 
-### 步骤 6:安装 EdgeTPU 示例
+### 步骤 6：安装 EdgeTPU 示例
 
 现在我们已经安装了 TPU 运行时库，让我们来测试一下 Coral USB 加速器吧！
 
-首先让我们**安装 EdgeTPU 示例包:**
+首先让我们**安装 EdgeTPU 示例包：**
 
 ```py
 $ sudo apt-get install edgetpu-examples
-
 ```
 
-从那里，我们需要添加**写权限到示例目录:**
+从那里，我们需要添加**写权限到示例目录：**
 
 ```py
 $ sudo chmod a+w /usr/share/edgetpu/examples
-
 ```
 
 ### 项目结构
 
 今天教程的例子是独立的，不需要额外下载。
 
-继续激活您的环境，并切换到示例目录:
+继续激活您的环境，并切换到示例目录：
 
 ```py
 $ workon coral
 $ cd /usr/share/edgetpu/examples
-
 ```
 
-examples 目录包含图像和模型的目录，以及一些 Python 脚本。让我们用`tree`命令检查我们的项目结构:
+`examples` 目录包含图像和模型的目录，以及一些 Python 脚本。让我们用`tree`命令检查我们的项目结构：
+
+
+
 
 ```py
 $ tree --dirsfirst
 .
 ├── images
-│   ├── bird.bmp
-│   ├── cat.bmp
-│   ├── COPYRIGHT
-│   ├── grace_hopper.bmp
-│   ├── parrot.jpg
-│   └── sunflower.bmp
+│   ├── bird.bmp
+│   ├── cat.bmp
+│   ├── COPYRIGHT
+│   ├── grace_hopper.bmp
+│   ├── parrot.jpg
+│   └── sunflower.bmp
 ├── models
-│   ├── coco_labels.txt
-│   ├── deeplabv3_mnv2_pascal_quant_edgetpu.tflite
-│   ├── inat_bird_labels.txt
-│   ├── mobilenet_ssd_v1_coco_quant_postprocess_edgetpu.tflite
-│   ├── mobilenet_ssd_v2_coco_quant_postprocess_edgetpu.tflite
-│   ├── mobilenet_ssd_v2_face_quant_postprocess_edgetpu.tflite
-│   └── mobilenet_v2_1.0_224_inat_bird_quant_edgetpu.tflite
+│   ├── coco_labels.txt
+│   ├── deeplabv3_mnv2_pascal_quant_edgetpu.tflite
+│   ├── inat_bird_labels.txt
+│   ├── mobilenet_ssd_v1_coco_quant_postprocess_edgetpu.tflite
+│   ├── mobilenet_ssd_v2_coco_quant_postprocess_edgetpu.tflite
+│   ├── mobilenet_ssd_v2_face_quant_postprocess_edgetpu.tflite
+│   └── mobilenet_v2_1.0_224_inat_bird_quant_edgetpu.tflite
 ├── backprop_last_layer.py
 ├── classify_capture.py
 ├── classify_image.py
@@ -300,14 +288,13 @@ $ tree --dirsfirst
 └── two_models_inference.py
 
 2 directories, 20 files
-
 ```
 
 在下一节中，我们将使用以下基于 MobileNet 的 TensorFlow Lite 模型:
 
-1.  `mobilenet_v2_1.0_224_inat_bird_quant_edgetpu.tflite`:在[鸟类数据集](https://www.inaturalist.org/)上训练的分类模型。
-2.  `mobilenet_ssd_v2_face_quant_postprocess_edgetpu.tflite`:人脸检测模型。
-3.  `mobilenet_ssd_v2_coco_quant_postprocess_edgetpu.tflite`:在 [COCO 数据集](http://cocodataset.org/#home)上训练的物体检测模型。
+1. `mobilenet_v2_1.0_224_inat_bird_quant_edgetpu.tflite`:在[鸟类数据集](https://www.inaturalist.org/)上训练的分类模型。
+2. `mobilenet_ssd_v2_face_quant_postprocess_edgetpu.tflite`:人脸检测模型。
+3. `mobilenet_ssd_v2_coco_quant_postprocess_edgetpu.tflite`:在 [COCO 数据集](http://cocodataset.org/#home)上训练的物体检测模型。
 
 第一个模型将与`classify_image.py`分类 Python 脚本一起使用。
 
@@ -330,7 +317,6 @@ Score :  0.61328125
 ---------------------------
 Platycercus elegans (Crimson Rosella)
 Score :  0.15234375
-
 ```
 
 [![](img/42b61a0494daa490206054a3f7ead8c3.png)](https://pyimagesearch.com/wp-content/uploads/2019/04/coral_getting_started_parrot.png)
@@ -352,7 +338,6 @@ Score :  0.37109375
 ---------------------------
 Poecile atricapillus (Black-capped Chickadee)
 Score :  0.29296875
-
 ```
 
 [![](img/0f66fbed73ec4c331d806d7c3a6e5ca1.png)](https://pyimagesearch.com/wp-content/uploads/2019/04/coral_getting_started_chickadee.png)
@@ -371,7 +356,6 @@ $ python object_detection.py \
 score =  0.99609375
 box =  [143.88912090659142, 40.834905445575714, 381.8060402870178, 365.49142384529114]
 Please check  object_detection_result.jpg
-
 ```
 
 [![](img/30952590ae7a22a0c82055b9a18112da.png)](https://pyimagesearch.com/wp-content/uploads/2019/04/coral_getting_started_gracehopper.png)
@@ -417,7 +401,6 @@ box =  [234.9416971206665, 33.762264251708984, 594.8572397232056, 383.5402488708
 score =  0.08984375
 box =  [236.90505623817444, 51.90783739089966, 407.265830039978, 130.80371618270874]
 Please check  object_detection_result.jpg
-
 ```
 
 [![](img/f44709f2a053f51f50343f13a5316a8d.png)](https://pyimagesearch.com/wp-content/uploads/2019/04/coral_getting_started_cat.png)
@@ -439,7 +422,6 @@ $ python object_detection.py \
 -----------------------------------------
 score =  0.98046875
 box =  [190.66683948040009, 0.0, 307.4474334716797, 125.00646710395813]
-
 ```
 
 [![](img/ebada3b5394686454cd96746650ec678.png)](https://pyimagesearch.com/wp-content/uploads/2019/04/google_coral_getting_started_ccustom_face_detection.jpg)
@@ -495,16 +477,17 @@ box =  [92.47469902038574, 338.89272809028625, 350.16247630119324, 497.232705354
 couch
 score =  0.12109375
 box =  [20.54794132709503, 99.93192553520203, 375.0, 369.604617357254]
-
 ```
+
+
 
 [![](img/01c0c965673fcc5fa38de5af9497f95a.png)](https://pyimagesearch.com/wp-content/uploads/2019/04/google_coral_getting_started_custom_object_detection.jpg)
 
 **Figure 7:** An example of running the MobileNet SSD object detector on the Google Coral + Raspberry Pi.
 
-同样，我们可以通过以最小概率过滤来去除无关的检测来改善结果。这样做将只留下两个检测:人(87.89%)和狗(58.20%)。
+同样，我们可以通过以最小概率过滤来去除无关的检测来改善结果。这样做将只留下两个检测：人（87.89%）和狗（58.20%）。
 
-### 为谷歌的珊瑚训练定制模型怎么样？
+## 为谷歌的珊瑚训练定制模型怎么样？
 
 你会注意到，在这篇文章中，我只在谷歌珊瑚上使用了*预先训练的*深度学习模型——**你自己训练的定制模型呢？**
 
@@ -512,13 +495,13 @@ Google [确实提供了一些关于那个](https://coral.withgoogle.com/docs/edg
 
 如果你有兴趣学习如何为谷歌的 Coral 训练你自己的定制模型，我会推荐你看看我即将出版的书， **[*计算机视觉的树莓派*](https://www.kickstarter.com/projects/adrianrosebrock/raspberry-pi-for-computer-vision-ebook)** (完整捆绑包)，在那里我将详细介绍谷歌 Coral。
 
-### 如何在自己的自定义脚本中使用 Google Coral 的 Python 运行时库？
+## 如何在自己的自定义脚本中使用 Google Coral 的 Python 运行时库？
 
 结合 OpenCV 和您自己的定制 Python 脚本使用`edgetpu`库超出了本文的范围。
 
 下个月，我将介绍用于谷歌珊瑚分类和物体检测的定制 Python 脚本，以及我的用于计算机视觉的书 **[*【树莓 Pi】*](https://www.kickstarter.com/projects/adrianrosebrock/raspberry-pi-for-computer-vision-ebook)**。
 
-### 使用谷歌 TPU USB 加速器的想法、提示和建议
+## 使用谷歌 TPU USB 加速器的想法、提示和建议
 
 总的来说，我真的很喜欢 Coral USB 加速器。我认为它非常容易配置和安装，虽然不是所有的演示都能开箱即用，但凭借一些文件路径的基本知识，我能够在几分钟内让它们运行起来。
 
@@ -532,9 +515,9 @@ Google [确实提供了一些关于那个](https://coral.withgoogle.com/docs/edg
 
 由于 RPi 3B+没有 USB 3，所以在 RPi 4 出来之前我们对此无能为力——一旦它出来，我们将使用 Coral USB 加速器在 Pi 上进行更快的推断。
 
-***更新 2019-12-30:****树莓 Pi 4B** 包含 **USB 3.0** 能力。传输图像、执行推理和获得结果所需的总时间要快得多。请务必参考[Raspberry Pi for Computer Vision](https://pyimagesearch.com/raspberry-pi-for-computer-vision/)中的第 23.2 章“测试和分析您的脚本”，以了解如何在 Raspberry Pi 上测试您的深度学习脚本。*
+***更新 2019-12-30：*** *树莓 Pi 4B* 包含 **USB 3.0** 能力。传输图像、执行推理和获得结果所需的总时间要快得多。请务必参考[Raspberry Pi for Computer Vision](https://pyimagesearch.com/raspberry-pi-for-computer-vision/)中的第 23.2 章“测试和分析您的脚本”，以了解如何在 Raspberry Pi 上测试您的深度学习脚本。
 
-最后，我将注意到，在对象检测示例中，有一两次 Coral USB 加速器似乎“锁定”并且不执行推理(我认为它在尝试加载模型时“卡住了”)，迫使我`ctrl + c`退出脚本。
+最后，我将注意到，在对象检测示例中，有一两次 Coral USB 加速器似乎“锁定”并且不执行推理（我认为它在尝试加载模型时“卡住了”），迫使我`ctrl + c`退出脚本。
 
 终止该脚本一定会阻止关键的“关闭”脚本在 Coral 上运行——演示 Python 脚本的任何后续执行都会导致错误。
 
@@ -544,13 +527,13 @@ Google [确实提供了一些关于那个](https://coral.withgoogle.com/docs/edg
 
 在本教程中，您学习了如何开始使用 Google Coral USB 加速器。
 
-我们从在基于 Debian 的操作系统上安装 Edge TPU 运行时库开始(我们专门用 Raspbian 来安装 Raspberry Pi)。
+我们从在基于 Debian 的操作系统上安装 Edge TPU 运行时库开始（我们专门用 Raspbian 来安装 Raspberry Pi）。
 
 之后，我们学习了如何运行 Edge TPU 库下载中包含的示例演示脚本。
 
-我们还学习了如何将`edgetpu`库安装到 Python 虚拟环境中(这样我们可以保持我们的包/项目整洁)。
+我们还学习了如何将`edgetpu`库安装到 Python 虚拟环境中（这样我们可以保持我们的包/项目整洁）。
 
-我们讨论了我在使用 Coral USB 加速器时的一些想法、反馈和建议，从而结束了本教程(如果您有任何问题，请务必首先参考它们)。
+我们讨论了我在使用 Coral USB 加速器时的一些想法、反馈和建议，从而结束了本教程（如果您有任何问题，请务必首先参考它们）。
 
 我希望你喜欢这个教程！
 

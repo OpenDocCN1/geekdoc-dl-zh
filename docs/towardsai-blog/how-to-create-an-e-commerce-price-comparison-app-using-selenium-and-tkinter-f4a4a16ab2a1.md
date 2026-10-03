@@ -1,8 +1,9 @@
+
 # 如何使用 Selenium 和 TkInter 创建电子商务比价应用程序
 
 > 原文：<https://pub.towardsai.net/how-to-create-an-e-commerce-price-comparison-app-using-selenium-and-tkinter-f4a4a16ab2a1?source=collection_archive---------0----------------------->
 
-## [网页抓取](https://towardsai.net/p/category/web-scraping)
+## 网页抓取
 
 ![](img/2e56a270888a9a86322abf8e7f8cf0e7.png)
 
@@ -59,7 +60,7 @@
 这个库中有几个模块可以用来在界面中获取小部件。对于这个项目，我们利用四个:
 
 *   **tk。Canvas:** 使用它来设置应用程序窗口的尺寸
-*   **tk。Frame:** 创建一个矩形区域，您可以在其中放置自己选择的小部件
+*   **tk。Frame:** 创建一个矩形区域，你可以在其中放置自己选择的小部件
 *   **tk。条目:**创建一个文本框，用户可以在其中输入文本数据
 *   **tk。按钮:**创建一个按钮，点击它可以触发一个功能(在我们的例子中，这将是 scraper 功能)
 

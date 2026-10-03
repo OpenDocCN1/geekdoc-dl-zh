@@ -1,27 +1,29 @@
+
+
 # 使用 NLTK 的自然语言处理简介
 
 > 原文：<https://blog.paperspace.com/introduction-to-natural-language-processing-using-nltk/>
 
-自然语言处理(NLP)学科的目标是使计算机程序能够理解和利用自然人类语言。为了用 Python 实现 NLP 过程，有一个叫做 NLTK 的工具包。它为我们提供了各种文本处理包和大量的测试数据集。使用 NLTK，可以完成一系列操作，包括标记化和可视化解析树。在本文中，我们将介绍如何在图纸空间渐变中设置 NLTK，并利用它在文本处理阶段执行各种 NLP 操作。然后，我们将借助一些用于情感分析文本分类的 NLTK 工具创建一个 Keras 模型。
+自然语言处理（NLP）学科的目标是使计算机程序能够理解和利用自然人类语言。为了用 Python 实现 NLP 过程，有一个叫做 NLTK 的工具包。它为我们提供了各种文本处理包和大量的测试数据集。使用 NLTK，可以完成一系列操作，包括标记化和可视化解析树。在本文中，我们将介绍如何在图纸空间渐变中设置 NLTK，并利用它在文本处理阶段执行各种 NLP 操作。然后，我们将借助一些用于情感分析文本分类的 NLTK 工具创建一个 Keras 模型。
 
 ## 什么是自然语言处理？
 
-自然语言处理(NLP)是软件对自然语言的自主操作，包括语音和文本。
+自然语言处理（NLP）是软件对自然语言的自主操作，包括语音和文本。
 
 语言学、计算机科学和人工智能的这一分支管理计算机和人类语言之间的交互，特别是如何训练计算机处理和解释大量自然语言数据。
 
 在过去的几十年里，自然语言处理领域取得了重大进展。从**符号 NLP** 开始，20 世纪 50 年代到 90 年代初，计算机用它来模拟自然语言理解。然后是**统计 NLP** 时代，从 20 世纪 90 年代持续到 2010 年代，见证了新的统计 NLP 方法的引入，最近强调了机器学习算法。**深度神经网络**技术已经发展到现在广泛应用于自然语言处理的地步。在本教程中，我们将介绍该领域的统计和神经阶段的前沿技术。
 
-虽然人工智能和自然语言处理这两个术语可能会让人联想到尖端机器人的概念，但在我们的日常生活中，已经有简单而基本的自然语言处理实例在工作。这里有几个众所周知的例子:
+虽然人工智能和自然语言处理这两个术语可能会让人联想到尖端机器人的概念，但在我们的日常生活中，已经有简单而基本的自然语言处理实例在工作。这里有几个众所周知的例子：
 
-*   垃圾邮件过滤和分类
-*   智能助手和家庭自动化中心，如 Alexa、Siri 和 Ok Google
-*   搜索引擎(谷歌，必应，...)
-*   文本预测，如自动更正和自动完成
+- 垃圾邮件过滤和分类
+- 智能助手和家庭自动化中心，如 Alexa、Siri 和 Ok Google
+- 搜索引擎（谷歌，必应，...）
+- 文本预测，如自动更正和自动完成
 
 ## 设置 NLTK
 
-创建使用人类语言数据的 Python 程序的最流行的平台是 NLTK。除了用于分类、标记化、词干化、标记、解析和语义推理的文本处理库，它还为 50 多种大型结构化文本(语料库)和词汇资源提供了简单的接口，包括 WordNet，这是一个包含 200 多种语言中单词之间语义关系的词汇数据库。
+创建使用人类语言数据的 Python 程序的最流行的平台是 NLTK。除了用于分类、标记化、词干化、标记、解析和语义推理的文本处理库，它还为 50 多种大型结构化文本（语料库）和词汇资源提供了简单的接口，包括 WordNet，这是一个包含 200 多种语言中单词之间语义关系的词汇数据库。
 
 让我们从设置 NLKT 库以及 Numpy 和 Matplotlib 开始，我们可能还需要这些库来进行额外的处理。
 
@@ -31,14 +33,14 @@
 !pip install matplotlib
 ```
 
-然后，让我们下载一个稍后将在处理示例中使用的语料库:
+然后，让我们下载一个稍后将在处理示例中使用的语料库：
 
 ```py
 import nltk
 nltk.download()
 ```
 
-使用命令 **d** 我们可以选择下载命令，然后输入数据集的标识符，在我们的例子中，我们输入了 **punkt。**
+使用命令 `d` 我们可以选择下载命令，然后输入数据集的标识符，在我们的例子中，我们输入了 `punkt`。
 
 ![](img/ca851bfe37734795394b31d16cd24124.png)
 
@@ -53,11 +55,11 @@ nltk.download("averaged_perceptron_tagger")
 nltk.download("stopwords")
 ```
 
-对于本教程，我们将使用三个主要数据集:
+对于本教程，我们将使用三个主要数据集：
 
-*   **punkt** :英语预训练分词器
-*   **averaged _ perceptron _ tagger**:预先训练好的英语词性标注器
-*   **停用词**:179 个英文停用词的预定义列表，这些停用词对文本的意义没有什么影响，例如“I”、“a”和“the”
+- `punkt`：英语预训练分词器
+- `averaged_perceptron_tagger`：预先训练好的英语词性标注器
+- `stopwords`：179 个英文停用词的预定义列表，这些停用词对文本的意义没有什么影响，例如“I”、“a”和“the”
 
 然后，让我们定义我们将在本教程中操作的文本。我们将在我们的[主页](https://www.paperspace.com)中使用 Paperspace 介绍性文本。
 
@@ -77,10 +79,10 @@ to focus on what matters. "
 
 因此，在标记化中，我们使用词法分析将大量材料分解成段落、短语和单词。它需要识别和检查单词的结构。
 
-使用 NLTK，我们可以执行两种类型的文本标记化:
+使用 NLTK，我们可以执行两种类型的文本标记化：
 
-*   单词标记化:将文本的所有句子分解成单词。
-*   句子标记化:如果句子不止一个，我们可以把句子分解成一个句子列表。
+- 单词标记化：将文本的所有句子分解成单词。
+- 句子标记化：如果句子不止一个，我们可以把句子分解成一个句子列表。
 
 **单词标记化**
 
@@ -92,7 +94,7 @@ word_tokens = nltk.word_tokenize(text)
 print (word_tokens)
 ```
 
-这会产生以下输出:
+这会产生以下输出：
 
 ```py
 ['paperspace', 'is', 'built', 'for', 'the', 'future', 'where', 'hardware',
@@ -112,7 +114,7 @@ sentence_tokens = nltk.sent_tokenize(text)
 print (sentence_tokens)
 ```
 
-这会产生以下输出:
+这会产生以下输出：
 
 ```py
 ['paperspace is built for the future where hardware and software are 
@@ -126,7 +128,7 @@ organizations to focus on what matters.']
 
 停用词是添加到句子中以增加语言流畅性的词，一般不会添加任何附加信息。因此，在标记化过程之后删除它们是一个很好的做法。
 
-使用下载的停用词集和 NLTK，我们可以清理单词标记化列表:
+使用下载的停用词集和 NLTK，我们可以清理单词标记化列表：
 
 ```py
 from nltk.corpus import stopwords
@@ -135,7 +137,7 @@ word_tokens_cleaned = [word for word in word_tokens if word not in stopword]
 print (word_tokens_cleaned)
 ```
 
-这会产生以下输出:
+这会产生以下输出：
 
 ```py
 ['paperspace', 'built', 'future', 'hardware', 'software', 'inextricably', 
@@ -158,14 +160,14 @@ print (word_tokens_cleaned)
 | 隐藏所 | 隐藏物 |
 | 研究 | 研究 |
 
-要使用 NTLK 提供的词汇化方法，我们首先需要下载开放多语言 Wordnet (omw)集。这个过程在 linux 环境中应该是明确的，这是像 Paperspace 的 gradient 这样的云机器学习服务的情况。
+要使用 NTLK 提供的词汇化方法，我们首先需要下载开放多语言 Wordnet（omw）集。这个过程在 linux 环境中应该是明确的，这是像 Paperspace 的 gradient 这样的云机器学习服务的情况。
 
 ```py
 nltk.download("omw-1.4")
 nltk.download("wordnet")
 ```
 
-然后我们可以对整个文本进行词条解释:
+然后我们可以对整个文本进行词条解释：
 
 ```py
 from nltk.stem.wordnet import WordNetLemmatizer
@@ -175,7 +177,7 @@ lemmatized_tokens = [wordnet_lemmatizer.lemmatize(token) for token in word_token
 print(lemmatized_tokens)
 ```
 
-结果输出如下
+结果输出如下：
 
 ```py
 ['paperspace', 'built', 'future', 'hardware', 'software', 'inextricably', 
@@ -185,7 +187,7 @@ print(lemmatized_tokens)
 'enabling', 'individual', '&', 'organization', 'focus', 'matter', '.']
 ```
 
-我们可以注意到主要的变化是像`'tools'`和`'individuals'`这样的复数单词变成了单数`'tool'`和`'individual'`。
+我们可以注意到主要的变化是像 `'tools'` 和 `'individuals'` 这样的复数单词变成了单数 `'tool'` 和 `'individual'`。
 
 但是基本上大多数单词的词条化版本看起来和它的词条没有太大的不同。这是因为这篇文章是以信息的语气写的，没有使用任何奇怪的含义。
 
@@ -193,16 +195,16 @@ print(lemmatized_tokens)
 
 词干算法通过从单词的开头或结尾移除单词的部分，同时考虑可以在屈折单词中找到的频繁出现的前缀和后缀的列表来操作。这种策略有很大的局限性，因为尽管这种不加选择的切割在某些情况下是有效的，但并不总是如此。
 
-虽然还有其他词干算法，但在英语中使用最多的是 **Porter stemmer** 。该算法的[规则](https://vijinimallawaarachchi.com/2017/05/09/porter-stemming-algorithm/)分为五个阶段，编号从 1 到 5。这些指南旨在将单词分解成基本成分。
+虽然还有其他词干算法，但在英语中使用最多的是 **Porter stemmer**。该算法的[规则](https://vijinimallawaarachchi.com/2017/05/09/porter-stemming-algorithm/)分为五个阶段，编号从 1 到 5。这些指南旨在将单词分解成基本成分。
 
-这里有几个词干例子:
+这里有几个词干例子：
 
 | 单词 | 阻止 |
 | --- | --- |
 | 隐藏所 | 察赫 |
 | 研究 | 工作室 |
 
-NLTK 还提供波特斯特梅尔模块
+NLTK 还提供波特斯特梅尔模块：
 
 ```py
 from nltk.stem.porter import PorterStemmer
@@ -210,7 +212,7 @@ stemmed_tokens = [PorterStemmer().stem(token) for token in word_tokens_cleaned]
 print(stemmed_tokens)
 ```
 
-当应用于我们的标记化文本时，会产生以下结果:
+当应用于我们的标记化文本时，会产生以下结果：
 
 ```py
 ['paperspac', 'built', 'futur', 'hardwar', 'softwar', 'inextric', 'link', 
@@ -224,7 +226,7 @@ print(stemmed_tokens)
 
 ## 词性标注
 
-词性(POS)标签使我们能够识别每个单词的标签，例如它的名词、形容词或其他分类。
+词性（POS）标签使我们能够识别每个单词的标签，例如它的名词、形容词或其他分类。
 
 ```py
 pos_tag = nltk.pos_tag(word_tokens_cleaned)
@@ -246,13 +248,13 @@ print(pos_tag)
 '.')]
 ```
 
-例如，这种分析对于分析流畅性的编辑工具是有用的。例如，使用词性标注，我们可以检查我们是否在文本中使用了正确数量的副词..
+例如，这种分析对于分析流畅性的编辑工具是有用的。例如，使用词性标注，我们可以检查我们是否在文本中使用了正确数量的副词。
 
 ## 词频分布
 
 词频是自然语言处理中使用的另一种方法。它可以用作诸如情感分析或文本分类等任务的附加特征。你可以通过建立频率分布来确定哪些术语在你的文本中出现得最频繁。
 
-下面是如何使用 NLTK 的 **FreqDist** 模块创建频率分布:
+下面是如何使用 NLTK 的 `FreqDist` 模块创建频率分布：
 
 ```py
 from nltk import FreqDist
@@ -260,7 +262,7 @@ frequency_distribution = FreqDist(lemmatized_tokens)
 frequency_distribution.most_common(10)
 ```
 
-使用这个库，我们提取了测试文本中 10 个最常见的词条:
+使用这个库，我们提取了测试文本中 10 个最常见的词条：
 
 ```py
 [('.', 3),
@@ -279,9 +281,12 @@ frequency_distribution.most_common(10)
 
 DispersionPlot 可视化文本样本中单词的词汇分散。该图使用垂直线描绘了一个或多个搜索短语在整个内容中的出现，记录了与文本开头相比出现了多少个单词。
 
-为了能够使用 NLTK 的 **dispersion_plot** 方法，我们必须确保安装了 *Matplotlib* 。
+为了能够使用 NLTK 的 `dispersion_plot` 方法，我们必须确保安装了 *Matplotlib*。
 
 为了进行测试，我们使用了最新的 Graphcore 和 Paperspace 合作声明[中的文本来发布 IPU 云服务](https://blog.paperspace.com/paperspace-graphcore-partnership/)
+
+
+
 
 ```py
 from nltk.text import Text
@@ -299,13 +304,13 @@ dispersion_plot(nltk_text,words,ignore_case=True)
 
 Dispersion plot of common keywords in graphcore announcement article
 
-我们可以看到我们的联合创始人丹尼尔·科布兰如何使用关键字 **paperspace** 、**、graphcore** 和 **gradient** ，并确保在文本中均匀分布，以保持读者参与主题。我们还可以看到，最后的 50 个单词包含了三个主要的关键词，这是一个很好的写作锚定技巧。
+我们可以看到我们的联合创始人丹尼尔·科布兰如何使用关键字`paperspace`、`graphcore`和`gradient`，并确保在文本中均匀分布，以保持读者参与主题。我们还可以看到，最后的 50 个单词包含了三个主要的关键词，这是一个很好的写作锚定技巧。
 
 从这个例子中，我们可以看到这种分析的重要性，尤其是对像一本书或一篇论文这样的长文本。使用频率分布和离差图，我们可以对作者在写作中推动的主要思想有一个基本的概念。
 
 ## 语法树生成
 
-我们还可以定义一组语法规则，然后使用 NLTK **ChartParser** 从句子中提取所有词性。这些语法规则只是以 NLTK 可以理解的方式组织的英语的程序性表述。然后我们可以为给定的句子和规则集生成一个语法树。
+我们还可以定义一组语法规则，然后使用 NLTK `ChartParser`从句子中提取所有词性。这些语法规则只是以 NLTK 可以理解的方式组织的英语的程序性表述。然后我们可以为给定的句子和规则集生成一个语法树。
 
 ```py
 sentence = "AI grows at an astounding pace"
@@ -333,7 +338,8 @@ for tree in parser.parse(sentence_tokens):
 Generated Syntax Tree
 
 对于更复杂的句子，解析器会返回不止一棵树:
-***【AI 发展速度惊人影响更广】***
+
+**【AI 发展速度惊人影响更广】**
 
 ![](img/dc3109cccff692b2d47ac7120d4936b8.png)
 
@@ -353,11 +359,11 @@ Generated Syntax Tree
 !curl https://raw.githubusercontent.com/adilmrk/Sentiment-Analysis-using-NLTK-Keras/main/sentiment_labelled_sentences.txt -o sentiment_labelled_sentences.txt
 ```
 
-然后，我们将使用 **pandas** 读取数据，使用 NLTK 对所有句子进行标记化，然后进行词条化。之后，我们将数据集分为训练集和测试集，测试集占数据集大小的 25%。
+然后，我们将使用`pandas`读取数据，使用 NLTK 对所有句子进行标记化，然后进行词条化。之后，我们将数据集分为训练集和测试集，测试集占数据集大小的 25%。
 
-对于每个句子，我们将把它转换成小写，然后对每个句子进行记号化，并使用 **WordNetLemmatizer** 对句子的每个记号进行记号化。在处理分类任务时，已经证明词汇化过程比词干化过程执行得好得多。
+对于每个句子，我们将把它转换成小写，然后对每个句子进行记号化，并使用`WordNetLemmatizer`对句子的每个记号进行记号化。在处理分类任务时，已经证明词汇化过程比词干化过程执行得好得多。
 
-最后，修改过的句子集将被矢量化。Python 中的 scikit-learn 模块提供了一个名为**计数矢量器**的优秀工具。它用于根据每个单词在文本中出现的次数，将给定的文本转换为向量。
+最后，修改过的句子集将被矢量化。Python 中的`scikit-learn`模块提供了一个名为**计数矢量器**的优秀工具。它用于根据每个单词在文本中出现的次数，将给定的文本转换为向量。
 
 ```py
 import pandas as pd

@@ -1,3 +1,4 @@
+
 # 快速自动章节检测
 
 > 原文：<https://www.assemblyai.com/blog/quick-automatic-chapter-detection/>
@@ -6,6 +7,6 @@
 
 它的工作方式是，首先随着谈话主题的变化，将音频/视频文件分成逻辑“章节”，然后为每个“章节”的内容提供自动生成的摘要。
 
-在这个简单易懂的视频教程中，了解如何利用这一功能:
+在这个简单易懂的视频教程中，了解如何利用这一功能：
 
 [https://www.youtube.com/embed/GvfmDGin7Zs?start=2&feature=oembed](https://www.youtube.com/embed/GvfmDGin7Zs?start=2&feature=oembed)

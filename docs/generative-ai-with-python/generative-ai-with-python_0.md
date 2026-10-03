@@ -1,20 +1,21 @@
+
 # Python 生成式 AI
 
-# 使用说明
+## 使用说明
 
 本电子书受版权保护。购买本电子书即表示您同意接受并遵守版权规定。您有权将本电子书用于个人目的。您也可以打印和复制，但同样仅限于个人使用。然而，不允许与他人分享电子版或印刷版副本，无论是整体还是部分。当然，将其发布在互联网或公司网络上也是违法的。
 
 有关详细且具有法律约束力的使用条件，请参阅法律说明部分。
 
-本电子书副本包含数字水印，即一个标识可使用该副本人员的签名：
+本电子书副本包含数字水印，即一个标识可使用该副本人员的签名。
 
-# 屏幕显示说明
+## 屏幕显示说明
 
 您正在以 EPUB 或 Mobi 文件格式阅读本电子书，该格式使书籍内容能够适应您的阅读设备显示选项和个人需求。这很棒；但不幸的是，并非每台设备都以相同方式显示内容，图片、表格或连字符等功能的渲染可能会导致困难。本电子书已针对尽可能多的常见阅读设备显示进行了优化。
 
 如果您想放大图表（尤其是在 iPad 上的 iBooks 中），请轻点相应图表一次。再次轻点即可返回上一屏幕。您可以在服务页面上找到更多关于自定义屏幕布局的建议。
 
-# 前言
+## 前言
 
 欢迎开启你的生成式人工智能（生成式 AI）之旅。在本前言中，我们将为你，读者，概述这本关于使用 Python 进行生成式 AI 的综合指南能为你带来什么。请遵循此路线图，以最大化你从我们生成式 AI 世界之旅中获得的价值。
 
@@ -23,8 +24,6 @@
 欢迎来到我们对生成式 AI 的全面探索，重点关注其一些最具变革性和前沿的技术。本书的主要目标是引导你穿越这个动态领域的前沿，特别关注大型语言模型（LLMs）、提示工程的精妙艺术、向量数据库的效用、创新的检索增强生成（RAG）流程，以及新兴的智能体系统主题。
 
 LLMs 已经彻底改变了我们与基于文本的 AI 交互的方式。LLMs 在语言理解和生成方面解锁了无与伦比的能力。我们将深入探讨这些模型的架构，剖析它们如何从海量数据语料库中学习以生成类人文本。然后，我们将审视提示工程，这是 LLM 时代的一项必备技能。你将学习如何设计提示，以高效地引导模型的知识和能力。
-
-
 
 向量数据库代表了数据组织与检索的下一次飞跃。理解这项技术是处理高维数据、构建能够快速且精准获取信息的系统的关键。我们将探讨向量数据库背后的概念、其设计与功能，以及它们如何为复杂的 AI 应用铺平道路。
 
@@ -38,7 +37,7 @@ RAG 的概念弥合了检索相关信息与即时文本生成之间的鸿沟。R
 
 我们的承诺不止于知识的传递。我们希望为你装备上必要的意识，使你能够成为生成式 AI 领域的熟练创造者和创新者。我们的目标是让你做好充分准备，以应对这项技术在当今世界带来的挑战和机遇。读完本书，你将不仅理解，更能精通这些复杂的人工智能工具。
 
-## 目标读者
+### 目标读者
 
 本书面向广泛的读者群体，从软件开发者、数据科学家到对生成式 AI 感兴趣的学生和研究人员。本书假定读者具备一定的编程背景。如果你对 Python 编程有基本理解，并对 AI，特别是生成式 AI 模型领域有浓厚兴趣，本书将非常适合你。
 
@@ -46,89 +45,66 @@ RAG 的概念弥合了检索相关信息与即时文本生成之间的鸿沟。R
 
 我们详尽的示例和透彻的讲解将帮助你掌握开发和应用生成式 AI 系统所必需的概念和技术。无论你是希望在自己的领域进行创新、开启一项学术探索，还是仅仅出于对 AI 的着迷，本书都希望成为你旅途中宝贵的资源。
 
-## 前置知识：你应该已经了解的内容
+### 前置知识：你应该已经了解的内容
 
 在深入探索使用 Python 构建的引人入胜的生成式 AI 世界之前，让我们先检查一些前置知识，以确保旅程顺利。首先，在强制性要求方面，扎实掌握 Python 编程至关重要；你应该能够熟练完成以下任务：
 
-*   编写函数
-
-*   创建和操作不同的数据结构，如列表和字典
-
-*   编写循环，主要是 for 循环
-
-*   使用 NumPy 和 pandas 等库
+- 编写函数
+- 创建和操作不同的数据结构，如列表和字典
+- 编写循环，主要是 `for` 循环
+- 使用 `NumPy` 和 `pandas` 等库
 
 理想情况下（但非强制），你已经对机器学习（ML）概念有基础理解，例如训练模型和处理数据集。
 
-熟悉基础统计学和线性代数也将大有裨益，因为它们是许多 AI 算法的基础。尽管本书将涵盖生成式 AI 背后的必要理论，但之前接触过神经网络和深度学习框架（如 TensorFlow 或 PyTorch）将帮助你更轻松地理解更高级的主题。
+熟悉基础统计学和线性代数也将大有裨益，因为它们是许多 AI 算法的基础。尽管本书将涵盖生成式 AI 背后的必要理论，但之前接触过神经网络和深度学习框架（如 `TensorFlow` 或 `PyTorch`）将帮助你更轻松地理解更高级的主题。
 
 如果这些前置知识听起来像是你掌握的语言，那么你已准备好踏上我们穿越生成式 AI 领域的激动人心的航程。
 
-## 本书结构
+### 本书结构
 
 本书旨在为希望开发生成式 AI 应用的 Python 程序员提供实用指南。本书结构遵循循序渐进的方法，从介绍基本概念开始，逐步深入到更高级的主题，如向量数据库和智能体系统。
 
 我们鼓励你按顺序阅读本书，但有些章节是建立在前面章节知识的基础上的——更多内容将在下一节介绍。实用的 Python 代码示例可在 [`www.rheinwerk-computing.com/6057/`](https://www.rheinwerk-computing.com/6057/) 下载，以说明和巩固所讨论概念的应用。让我们依次看看每一章：
 
-*   第 1 章
+- **第 1 章**：本章向你介绍生成式 AI 的基础知识，这是人工智能的一个子领域，专注于创建新内容。你将了解自然语言处理（NLP）模型，特别是大语言模型（LLMs）。同时也会提及大型多模态模型（LMMs）或推理模型等最新进展。
 
-    本章向你介绍生成式 AI 的基础知识，这是人工智能的一个子领域，专注于创建新内容。你将了解自然语言处理（NLP）模型，特别是大语言模型（LLMs）。同时也会提及大型多模态模型（LMMs）或推理模型等最新进展。
+- **第 2 章**：在本章中，我们将讨论预训练模型，特别是来自 NLP 领域的模型。预训练模型是在大量数据上训练过的语言模型，可以重复用于各种 NLP 或计算机视觉任务。在本章中，我们将讨论流行的平台 `Hugging Face`，你可以在上面找到超过一百万个开源模型来处理多种任务。
 
-*   第 2 章
+  我们介绍的模型大多用于解决特定任务，如文本摘要、翻译、文本分类或文本生成。这种方法的优势在于这些模型体积小，可以在本地运行。在本章中，你将学习如何选择模型并在你的系统上运行它。
 
-    在本章中，我们将讨论预训练模型，特别是来自 NLP 领域的模型。预训练模型是在大量数据上训练过的语言模型，可以重复用于各种 NLP 或计算机视觉任务。在本章中，我们将讨论流行的平台 Hugging Face，你可以在上面找到超过一百万个开源模型来处理多种任务。
+- **第 3 章**：在本章中，你将学习如何通过 Python 代码与大语言模型（LLMs）交互。涵盖了 `OpenAI` 和 `Groq` 等不同的提供商，我们将向你展示如何在你的项目中使用它们的模型。使用这些模型有多种方式。在本书中，你将学习如何使用 `LangChain`（一个基于 Python 的与 LLMs 交互的框架）来实现高效的方法，包括提示模板和链，以引导 LLMs 产生所需的输出。
 
-    我们介绍的模型大多用于解决特定任务，如文本摘要、翻译、文本分类或文本生成。这种方法的优势在于这些模型体积小，可以在本地运行。在本章中，你将学习如何选择模型并在你的系统上运行它。
+- **第 4 章**：提示工程是设计高效输入以引导大语言模型（LLMs）生成输出的过程。你将学习如何创建有效的提示来优化语言模型的性能并获得更精确的结果。涵盖了少样本提示和思维链（CoT）等基本技术。但我们也会超越这些主题，涵盖更高级的技术，如自我反馈或反思。
 
-*   第 3 章
+- **第 5 章**：本章深入探讨向量数据库，这对于高效存储和查询大型文本集合至关重要。我们描述了整个流程，从索引管道（你将在此学习如何预处理数据），到将数据存储在向量数据库中以及查询。我们将主要关注向向量数据库添加数据。这个过程包含几个步骤，我们将逐一介绍。
 
-    在本章中，你将学习如何通过 Python 代码与大语言模型（LLMs）交互。涵盖了 OpenAI 和 Groq 等不同的提供商，我们将向你展示如何在你的项目中使用它们的模型。使用这些模型有多种方式。在本书中，你将学习如何使用 LangChain（一个基于 Python 的与 LLMs 交互的框架）来实现高效的方法，包括提示模板和链，以引导 LLMs 产生所需的输出。
+  我们从文档加载开始。对于文档加载，你可以使用各种 `LangChain` 文档加载器，以结构化的方式加载几乎任何类型的数据源。我们还将介绍一些数据源。
 
-*   第 4 章
+  在数据分割步骤中，你将学习如何将文档分割成有意义的小块。根据数据类型和用例，可以使用不同的方法。我们将介绍最常见的数据分割方法。
 
-    提示工程是设计高效输入以引导大语言模型（LLMs）生成输出的过程。你将学习如何创建有效的提示来优化语言模型的性能并获得更精确的结果。涵盖了少样本提示和思维链（CoT）等基本技术。但我们也会超越这些主题，涵盖更高级的技术，如自我反馈或反思。
+  通常，文本信息需要转换为计算机算法能够“理解”的格式。由于计算机基于数字而非人类语言工作，这些信息会被转换为一种称为嵌入的数值表示。你将学习什么是嵌入、如何创建它们，以及有哪些不同的类型可用。
 
-*   第 5 章
+  可以使用多种向量数据库提供商，但我们将以 `Chroma` 数据库为例，它是一个可以在本地系统上运行的开源向量数据库。同时，你也将学习如何使用名为 `Pinecone` 的基于网络的提供商。
 
-    本章深入探讨向量数据库，这对于高效存储和查询大型文本集合至关重要。我们描述了整个流程，从索引管道（你将在此学习如何预处理数据），到将数据存储在向量数据库中以及查询。我们将主要关注向数据量数据库添加数据。这个过程包含几个步骤，我们将逐一介绍。
+  一旦你的数据存储到向量数据库中，你就会希望使用该数据库来检索信息。通常，作为用户，你有一个查询，并希望从数据存储中检索最相关的信息，例如文本文档或图像。我们将演示如何不仅检索文本，还能检索图像和音频文件。你将学习如何基于附加条件（如特殊属性，通常在元数据中定义）来检索数据。
 
-    我们从文档加载开始。对于文档加载，你可以使用各种 LangChain 文档加载器，以结构化的方式加载几乎任何类型的数据源。我们还将介绍一些数据源。
+  查找相关文档的一个关键方面是如何衡量相关性以及如何找到这些文档。我们在关于相似性搜索的讨论中涵盖了这些主题。探讨的一些概念包括余弦相似性和最大边际相关性。
 
-    在数据分割步骤中，你将学习如何将文档分割成有意义的小块。根据数据类型和用例，可以使用不同的方法。我们将介绍最常见的数据分割方法。
+  在一个综合项目中，我们将所有部分整合到一个项目中，从特定的数据源开始，预处理数据，最后将数据存储到向量数据库中。
 
+- **第 6 章**：RAG 是一种新的范式，其中外部知识源（通常来自向量数据库）被集成到生成过程中，以增强生成文本的质量和相关性。这项生成式 AI 功能在企业环境中非常强大，你将了解到这项技术可以多么强大。
 
+  你将学习如何从大型数据存储中检索相关信息，如何将该信息集成到生成过程中，以及如何评估生成文本的质量和多样性。
 
-通常，文本信息需要转换为计算机算法能够“理解”的格式。由于计算机基于数字而非人类语言工作，这些信息会被转换为一种称为嵌入的数值表示。你将学习什么是嵌入、如何创建它们，以及有哪些不同的类型可用。
+- **第 7 章**：本章介绍基于代理或代理式系统。这些 AI 系统建立在 LLM 之上，并为其配备额外功能，如工具使用或记忆，从而使这些代理系统能够自主执行任务并引导其自身行动以实现特定目标。
 
-可以使用多种向量数据库提供商，但我们将以 Chroma 数据库为例，它是一个可以在本地系统上运行的开源向量数据库。同时，你也将学习如何使用名为 Pinecone 的基于网络的提供商。
+  代理系统是 AI 开发中最有趣的领域之一。提供了许多不同的框架，我们将使用最相关的框架，如 `LangGraph`、`OpenAI Agents`、`Microsoft AG2`、`Magentic One`、`TinyTroupe` 和 `Pydantic AI`。
 
-一旦你的数据存储到向量数据库中，你就会希望使用该数据库来检索信息。通常，作为用户，你有一个查询，并希望从数据存储中检索最相关的信息，例如文本文档或图像。我们将演示如何不仅检索文本，还能检索图像和音频文件。你将学习如何基于附加条件（如特殊属性，通常在元数据中定义）来检索数据。
+- **第 8 章**：到目前为止，我们一直在本地计算机上开发系统，但在本章中，你将学习如何实际部署生成式 AI 模型和系统。部署过程通常涉及使用表述性状态转移应用程序编程接口，以使系统可供用户和其他希望使用这些功能的系统访问。
 
-查找相关文档的一个关键方面是如何衡量相关性以及如何找到这些文档。我们在关于相似性搜索的讨论中涵盖了这些主题。探讨的一些概念包括余弦相似性和最大边际相关性。
+  我们将探索不同的部署选项和设计决策，例如独立应用程序与前后端架构。你将学习如何创建后端 REST API 服务，以及如何将应用程序部署到各种提供商，如 `Heroku`、`Streamlit` 或 `render`。
 
-在一个综合项目中，我们将所有部分整合到一个项目中，从特定的数据源开始，预处理数据，最后将数据存储到向量数据库中。
-
-*   第 6 章
-
-    RAG 是一种新的范式，其中外部知识源（通常来自向量数据库）被集成到生成过程中，以增强生成文本的质量和相关性。这项生成式 AI 功能在企业环境中非常强大，你将了解到这项技术可以多么强大。
-
-    你将学习如何从大型数据存储中检索相关信息，如何将该信息集成到生成过程中，以及如何评估生成文本的质量和多样性。
-
-*   第 7 章
-
-    本章介绍基于代理或代理式系统。这些 AI 系统建立在 LLM 之上，并为其配备额外功能，如工具使用或记忆，从而使这些代理系统能够自主执行任务并引导其自身行动以实现特定目标。
-
-    代理系统是 AI 开发中最有趣的领域之一。提供了许多不同的框架，我们将使用最相关的框架，如 LangGraph、OpenAI Agents、Microsoft AG2、Magentic One、TinyTroupe 和 Pydantic AI。
-
-*   第 8 章
-
-    到目前为止，我们一直在本地计算机上开发系统，但在本章中，你将学习如何实际部署生成式 AI 模型和系统。部署过程通常涉及使用表述性状态转移应用程序编程接口，以使系统可供用户和其他希望使用这些功能的系统访问。
-
-    我们将探索不同的部署选项和设计决策，例如独立应用程序与前后端架构。你将学习如何创建后端 REST API 服务，以及如何将应用程序部署到各种提供商，如 Heroku、Streamlit 或 render。
-
-*   第 9 章
-
-    本书最后展望了生成式 AI 的未来发展。我们将讨论相关的挑战，如对就业的影响和其他社会挑战，以及机遇。
+- **第 9 章**：本书最后展望了生成式 AI 的未来发展。我们将讨论相关的挑战，如对就业的影响和其他社会挑战，以及机遇。
 
 ### 如何有效使用本书
 
@@ -138,7 +114,7 @@ RAG 的概念弥合了检索相关信息与即时文本生成之间的鸿沟。R
 
 ![书籍章节依赖关系](img/img-f0.1.html)
 
-**图 1**     书籍章节依赖关系
+**图 1** 书籍章节依赖关系
 
 让我们从独立章节开始。第 1 章到第 3 章，以及第 9 章，在很大程度上可以独立阅读。
 
@@ -166,66 +142,55 @@ RAG 的概念弥合了检索相关信息与即时文本生成之间的鸿沟。R
 
 ![系统设置](img/img-f0.2.html)
 
-**图 2**     系统设置
+**图 2** 系统设置
 
 通过遵循这些步骤，脚本可以在你的本地计算机上运行。这个准备工作可能看起来很多，但请考虑这是一次性努力，不应超过 30 分钟。步骤如下：
 
-| 1  | Python 安装 |
-| 2  | 集成开发环境安装 |
-| 3  | Git 安装 |
-| 4  | 下载课程材料 |
-| 5  | 设置本地环境 |
+1. Python 安装
+2. 集成开发环境安装
+3. Git 安装
+4. 下载课程材料
+5. 设置本地环境
 
 #### Python 安装
 
-Python 安装步骤很简单，可以通过多种方法完成。我们建议从官方网站[`www.python.org/downloads/`](https://www.python.org/downloads/)下载 Python。如果你向下滚动下载页面，会发现多个不同的版本。
+Python 安装步骤很简单，可以通过多种方法完成。我们建议从官方网站 [`www.python.org/downloads/`](https://www.python.org/downloads/) 下载 Python。如果你向下滚动下载页面，会发现多个不同的版本。
 
 图 3 显示了这些版本的列表。本书中的脚本和代码是在 Python 版本 3.12.7 上开发的。为避免任何问题，你应该坚持使用相同的版本。单击“下载”按钮并按照安装说明操作。没有特别需要注意的地方，因此你可以使用默认设置。
 
 ![Python 下载](img/img-f0.3.html)
 
-**图 3**     Python 下载
+**图 3** Python 下载
 
 #### IDE 安装
 
 IDE 对于在 Python 项目中高效编写和管理代码至关重要。一些流行的选择包括：
 
-*   Visual Studio Code
+- **Visual Studio Code**：这个轻量级且高度可定制的 IDE 支持多种不同的编程语言，这是它受欢迎的原因之一。我们在 Python、R 和 Flutter 项目中使用 VS Code，因此在切换项目时无需适应不同的 IDE。
 
-    这个轻量级且高度可定制的 IDE 支持多种不同的编程语言，这是它受欢迎的原因之一。我们在 Python、R 和 Flutter 项目中使用 VS Code，因此在切换项目时无需适应不同的 IDE。
+  VS Code 是开源且免费的，可在 [`code.visualstudio.com/`](https://code.visualstudio.com/) 获取。其庞大的社区提供了数千个扩展。我们使用它多年，几乎无法想象更换。但最终我们还是换了。嗯，算是吧。我们最近迁移到了 Cursor。
 
+- **Cursor**：Cursor 是 VS Code 的一个分支，这意味着它与 VS Code 非常接近。但 Cursor 的主要区别在于它已经内置了 AI 功能。借助这个 AI 增强的代码编辑器，你在编码时会变得更快、更高效。Cursor 利用生成式 AI 能力，你可以通过 `OpenAI` 的 `Codex`、`GPT` 或 `Anthropic` 的 `Claude` 获得编码辅助。
 
+  Cursor 具备代码补全、代码解释、错误修复、重构和交互式聊天功能，以加速你的工作。它有免费版和付费版。你可以在 [`www.cursor.com/`](https://www.cursor.com/) 了解更多。
 
-
-# VS Code
-
-VS Code 是开源且免费的，可在 [`code.visualstudio.com/`](https://code.visualstudio.com/) 获取。其庞大的社区提供了数千个扩展。我们使用它多年，几乎无法想象更换。但最终我们还是换了。嗯，算是吧。我们最近迁移到了 Cursor。
-
-## Cursor
-
-Cursor 是 VS Code 的一个分支，这意味着它与 VS Code 非常接近。但 Cursor 的主要区别在于它已经内置了 AI 功能。借助这个 AI 增强的代码编辑器，你在编码时会变得更快、更高效。Cursor 利用生成式 AI 能力，你可以通过 OpenAI 的 Codex、GPT 或 Anthropic 的 Claude 获得编码辅助。
-
-Cursor 具备代码补全、代码解释、错误修复、重构和交互式聊天功能，以加速你的工作。它有免费版和付费版。你可以在 [`www.cursor.com/`](https://www.cursor.com/) 了解更多。
-
-## PyCharm
-
-这个 IDE 专注于 Python，并提供代码补全和调试等高级功能。PyCharm 的社区版是免费的，包含基本功能，而专业版则提供更深入的集成。在开发者网站上，你可以在 [`www.jetbrains.com/pycharm/download/`](https://www.jetbrains.com/pycharm/download/) 找到这两个版本。
+- **PyCharm**：这个 IDE 专注于 Python，并提供代码补全和调试等高级功能。PyCharm 的社区版是免费的，包含基本功能，而专业版则提供更深入的集成。在开发者网站上，你可以在 [`www.jetbrains.com/pycharm/download/`](https://www.jetbrains.com/pycharm/download/) 找到这两个版本。
 
 如果你对这些选项中的任何一个已经有偏好和经验，我们不会阻止你。但如果你是初学者并寻求好的建议，我们推荐使用 Cursor。
 
-## Git 安装
+#### Git 安装
 
 Git 是版本控制的基本工具，允许开发者跟踪代码变更、与他人协作并维护项目开发历史。
 
-Git 通过启用分支、合并和回滚变更，帮助你高效管理代码库。Git 与 GitHub、GitLab 和 Bitbucket 等平台无缝集成，使远程协作变得简单。在下一步获取本书材料时，你需要 Git。从 [`git-scm.com/downloads`](https://git-scm.com/downloads) 下载 Git。图 4 显示了下载选项。
+Git 通过启用分支、合并和回滚变更，帮助你高效管理代码库。Git 与 `GitHub`、`GitLab` 和 `Bitbucket` 等平台无缝集成，使远程协作变得简单。在下一步获取本书材料时，你需要 Git。从 [`git-scm.com/downloads`](https://git-scm.com/downloads) 下载 Git。图 4 显示了下载选项。
 
 ![Git 下载](img/img-f0.4.html)
 
-**图 4**     Git 下载
+**图 4** Git 下载
 
 选择与你的操作系统对应的下载。有许多选择可用，但你可以在安装过程中使用默认设置。
 
-## 获取源材料
+#### 获取源材料
 
 本书的脚本和代码文件托管在 GitHub 上。你可以在以下链接找到材料：
 
@@ -235,31 +200,32 @@ Git 通过启用分支、合并和回滚变更，帮助你高效管理代码库�
 
 ![本书的 GitHub 仓库](img/img-f0.5.html)
 
-**图 5**     本书的 GitHub 仓库
+**图 5** 本书的 GitHub 仓库
 
-你可以通过点击绿色的 Code 按钮以两种方式获取代码。
+你可以通过点击绿色的 `Code` 按钮以两种方式获取代码：
 
-*   下载为 ZIP
-
-*   使用网页 URL 克隆
+- 下载为 ZIP
+- 使用网页 URL 克隆
 
 如果你没有 Git 经验，请选择 ZIP 选项。下载 ZIP 文件并将其解压到计算机上的你选择的文件夹中。
 
 但如果你接触过 Git，你可以通过在命令行中运行以下命令来克隆仓库：
 
 ```
-git clone https://github.com/DataScienceHamburg/GenerativeAiApplicationsWithPython_Material.git 
+git clone https://github.com/DataScienceHamburg/GenerativeAiApplicationsWithPython_Material.git
 ```
 
 此命令会将仓库克隆到你的计算机上。
 
-## 设置本地环境
+#### 设置本地环境
 
 Python 环境是一个隔离的工作区，你可以在其中为特定项目安装和管理依赖项。此环境充当沙箱，确保一个项目中使用的库和工具不会干扰系统上的其他项目。图 6 中显示的图表说明了环境的概念以及为什么需要它们。
 
 ![Python 环境](img/img-f0.6.html)
 
-**图 6**     Python 环境
+
+
+# 图 6：Python 环境
 
 虽然项目 A 需要特定的包 `xyz` 版本 `1.0a0` 和 Python 版本 `3.10`，但你可能还需要处理另一个具有完全不同要求的项目。
 
@@ -269,22 +235,14 @@ Python 环境是一个隔离的工作区，你可以在其中为特定项目安�
 
 好的，我们希望我们已经说服了你使用环境的好处。很好——现在我们需要弄清楚选择哪个环境。管理 Python 环境的不同工具包括以下几种：
 
-*   `virtualenv`
-
-    `virtualenv` 是一个用于管理 Python 环境的轻量级工具。它允许你安装特定于项目的包，而不会影响全局 Python 安装。
-
-*   `Poetry`
-
-    `Poetry` 是一个更现代的依赖和环境管理器。它通过将依赖规范、安装和环境创建组合在一个工具中来简化包管理。它非常适合需要精确版本跟踪和轻松部署的项目。
-
-*   `uv`
-
-    一个不太流行但正在兴起的工具，`uv` 专注于创建超轻量级的虚拟环境。由于它是用 Rust 实现的，与其他环境工具相比，它的速度非常快。
+- `virtualenv`：`virtualenv` 是一个用于管理 Python 环境的轻量级工具。它允许你安装特定于项目的包，而不会影响全局 Python 安装。
+- `Poetry`：`Poetry` 是一个更现代的依赖和环境管理器。它通过将依赖规范、安装和环境创建组合在一个工具中来简化包管理。它非常适合需要精确版本跟踪和轻松部署的项目。
+- `uv`：一个不太流行但正在兴起的工具，`uv` 专注于创建超轻量级的虚拟环境。由于它是用 Rust 实现的，与其他环境工具相比，它的速度非常快。
 
 我们推荐 `uv`。你可以在开发者页面 [`docs.astral.sh/uv/getting-started/installation/#standalone-installer`](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer) 上找到许多不同的安装 `uv` 的选项。你可以在终端中通过 `pip` 安装它，如下所示：
 
 ```
-pip install uv 
+pip install uv
 ```
 
 在代码文件夹中，你会找到一个名为 `pyproject.toml` 的文件。此文件包含有关包的基本元数据信息，以及包依赖项——即我们在创建材料时系统上安装的包及其版本。在 `pyproject.toml` 文件旁边，你会找到 `uv.lock`。此文件跟踪所有依赖项及其传递依赖项（即依赖项和依赖项的依赖项）的确切版本。
@@ -292,14 +250,13 @@ pip install uv
 你可以通过在终端中运行以下命令来创建我们使用的完全相同的环境：
 
 ```
-uv sync 
+uv sync
 ```
 
 此命令将一次性下载并安装所有依赖项到名为 `.venv` 的子文件夹中。如果由于任何原因它在你的计算机上无法工作，请不要担心。打开 `pyproject.toml`，查找 `dependencies` 部分，然后手动安装包。你可以通过运行以下任一命令来安装这些包：
 
-*   `pip install packagename`
-
-*   `uv add packagename`
+- `pip install packagename`
+- `uv add packagename`
 
 你还应该阅读 GitHub 仓库上的说明，其中将解决不同平台的特定问题。
 
@@ -307,16 +264,13 @@ uv sync
 
 ![VS Code 中的环境和 Python 检测](img/img-f0.7.html)
 
-**图 7**     VS Code 中的环境和 Python 检测
+**图 7** VS Code 中的环境和 Python 检测
 
 我们已经完成了系统设置的最后一步，现在，你已准备好开始编码了。
 
-## 致谢
+# 致谢
 
 我希望你到目前为止对本书的了解已经让它变得诱人。
-
-
-
 
 在我撰写本书的旅程中，我穿越了生成式人工智能这一令人兴奋且常常充满挑战的领域。这样的旅程从来都不是一个人的独行。因此，我想花点时间，向那些曾是我的避风港和坚定支持者的人们致以谢意。
 
@@ -330,7 +284,7 @@ uv sync
 
 谢谢。
 
-## 本书使用的约定
+# 本书使用的约定
 
 在本书中，我们采用了一些特定的排版和格式约定，以增强您的学习体验，并使您进入生成式人工智能世界的旅程尽可能清晰有效。
 
@@ -351,7 +305,7 @@ Welcome to the book
 
 为了概括要点或提供额外背景信息，我们在各章节中策略性地放置了信息框。
 
-### 信息框
+## 信息框
 
 在此处，您可以找到关于关键概念的详细信息。
 
@@ -397,8 +351,6 @@ Welcome to the book
 
 虽然 Netflix 花了 1500 天才达到 100 万用户，但其他服务更快地达到了这个里程碑。Spotify 需要 150 天，而 Instagram 只用了 75 天。在这张图中，`ChatGPT` 的线条几乎是垂直的，因为 OpenAI 仅用 5 天就达到了 100 万用户。说“`ChatGPT` 席卷了世界”是严重的轻描淡写。它于 2022 年 11 月底发布，此后该领域发展如此之快，以至于我们常常忘记仅仅几年内发生的一切。
 
-
-
 ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发展的加速。过去需要数十年迭代改进的过程，如今在几个月内就能完成。人工智能模型的发布周期被惊人地压缩，每一次新迭代不仅性能超越前代，其能力范围也在不断扩展。
 
 这惊人变化速度的背后，是技术与社会因素的共同作用。云计算和 GPU、TPU 等专用硬件驱动的海量计算资源，使研究人员能够训练更大、更复杂的模型。与此同时，图像、文本、视频等大量公开可访问的数据，为教会这些模型如何创作提供了所需的“燃料”。
@@ -419,7 +371,7 @@ ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发
 
 ![人工智能演进](img/img-f1.2.html)
 
-**图 1.2**     人工智能演进
+**图 1.2** 人工智能演进
 
 人工智能经历了一段非凡的旅程。无数突破发生，但挫折和持续的快速创新期也同样存在。起点是 1943 年沃伦·麦卡洛克和沃尔特·皮茨开发的神经元模型，它为理解生物过程如何启发机器智能奠定了基础。
 
@@ -451,23 +403,19 @@ ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发
 
 但投资并未停止。该领域的发展也未停止。最终，成功的项目会出现。这些项目展示了技术的现实世界价值。最后，该技术被主流广泛理解、采用和接受。
 
-
-
 在撰写本文时，生成式 AI 可能正处于“幻灭低谷期”，但我们可以预期，生成式 AI 将在几年内达到“生产力高原期”。我们不会注意到某个单一事件或突破；相反，这将是一个由许多小步骤和一些巨大步骤组成的持续过程。
 
 图 1.3 展示了 AI 系统在各种任务上相对于人类表现的能力随时间的变化。
 
 ![AI 系统能力（来源：https://ourworldindata.org/artificial-intelligence；基于知识共享署名 4.0 国际许可协议使用）](img/img-f1.3.html)
 
-**图 1.3**     AI 系统能力（来源：[`ourworldindata.org/artificial-intelligence`](https://ourworldindata.org/artificial-intelligence)；基于知识共享署名 4.0 国际许可协议使用）
+**图 1.3** AI 系统能力（来源：[`ourworldindata.org/artificial-intelligence`](https://ourworldindata.org/artificial-intelligence)；基于知识共享署名 4.0 国际许可协议使用）
 
 当将 AI 系统在特定任务上的能力与人类表现进行比较时（例如，“语言理解”），AI 系统起初完全不具备能力（以-100 分表示），但会随时间推移而改进。在下一章中，我们将讨论 AI 随时间持续改进的几个原因。在某个时刻，AI 系统会达到 0 分——这个分数代表了在该任务上达到人类水平的能力。所有高于 0 的分数都代表超人类的能力。AI 系统一些极其令人印象深刻的行为包括：
 
-*   AI 系统一次一个任务地达到超人类能力。
-
-*   实现某些卓越能力所需的时间越来越短。
-
-*   随着时间的推移，人类能力优于 AI 系统的任务将会越来越少。
+- AI 系统一次一个任务地达到超人类能力。
+- 实现某些卓越能力所需的时间越来越短。
+- 随着时间的推移，人类能力优于 AI 系统的任务将会越来越少。
 
 但这种方式无法说明的是，AI 系统仍然难以实现通用人工智能（AGI）。换句话说，当前的 AI 系统在某项任务上占据主导地位。但没有任何 AI 系统同时具备所有这些能力。在撰写本文时，OpenAI o3 可能实际上已经达到了 AGI，但学术界对此话题尚未达成共识。
 
@@ -483,7 +431,9 @@ ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发
 
 ![用于训练 AI 系统的计算量（来源：https://ourworldindata.org/artificial-intelligence?insight=the-last-decades-saw-a-continuous-exponential-increase-in-the-computation-used-to-train-ai；基于知识共享署名 4.0 国际许可协议使用）](img/img-f1.4.html)
 
-**图 1.4**     用于训练 AI 系统的计算量（来源：[`ourworldindata.org/artificial-intelligence?insight=the-last-decades-saw-a-continuous-exponential-increase-in-the-computation-used-to-train-ai`](https://ourworldindata.org/artificial-intata.org/artificial-intelligence?insight=the-last-decades-saw-a-continuous-exponential-increase-in-the-computation-used-to-train-ai)；基于知识共享署名 4.0 国际许可协议使用）
+
+
+**图 1.4** 用于训练 AI 系统的计算量（来源：[`ourworldindata.org/artificial-intelligence?insight=the-last-decades-saw-a-continuous-exponential-increase-in-the-computation-used-to-train-ai`](https://ourworldindata.org/artificial-intelligence?insight=the-last-decades-saw-a-continuous-exponential-increase-in-the-computation-used-to-train-ai)；基于知识共享署名 4.0 国际许可协议使用）
 
 这张图特别展示了随时间推移用于训练的计算量。该图是对数坐标，因此观察到的趋势本质上是指数级的。大多数数据点聚集在右侧，表明近年来兴趣和发展有所增加；没有单一领域驱动这一发展。然而，“语言”是主导领域。
 
@@ -497,7 +447,7 @@ ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发
 
 ![模型参数与训练数据集规模（来源：https://ourworldindata.org/grapher/parameters-vs-training-dataset-size-in-notable-ai-systems-by-researcher-affiliation；基于知识共享署名 4.0 国际许可协议使用）](img/img-f1.5.html)
 
-**图 1.5**     模型参数与训练数据集规模（来源：[`ourworldindata.org/grapher/parameters-vs-training-dataset-size-in-notable-ai-systems-by-researcher-affiliation`](https://ourworldindata.org/grapher/parameters-vs-training-dataset-size-in-notable-ai-systems-by-researcher-affiliation)；基于知识共享署名 4.0 国际许可协议使用）
+**图 1.5** 模型参数与训练数据集规模（来源：[`ourworldindata.org/grapher/parameters-vs-training-dataset-size-in-notable-ai-systems-by-researcher-affiliation`](https://ourworldindata.org/grapher/parameters-vs-training-dataset-size-in-notable-ai-systems-by-researcher-affiliation)；基于知识共享署名 4.0 国际许可协议使用）
 
 两个坐标轴都是对数坐标，这表明指数级增长的模型需要指数级增长的数据集。请注意，大多数发展都是最近才实现的。颜色表示研究人员所属机构，即学术界或工业界。由于开发超大规模模型的成本高达数百万美元，学术界已无法跟上工业界的成本。
 
@@ -520,14 +470,9 @@ ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发
 本质上，多种驱动力共同造就了我们当前生成式 AI 系统的卓越能力，例如以下能力：
 
 *   算法进步改进了模型架构，使其更准确或能够实现更快的学习。
-
 *   AI 系统依赖海量数据。自互联网出现以来，可用数据呈指数级增长，创造了巨大的训练数据来源。
-
 *   更大的模型需要更好的硬件。深度学习依赖 GPU 算力，而 GPU 的处理能力呈指数级增长。
-
 *   没有适当的资金支持，这些发展都不可能实现。由于生成式 AI 兑现了预期，大量资金涌入了新模型的开发。
-
-
 
 这些驱动因素的结合，使得人工智能系统在许多方面具备了与人类能力相当甚至超越人类的能力。
 
@@ -564,7 +509,6 @@ ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发
 训练过程在达到停止标准时结束，例如：
 
 *   达到预定义的 epoch 数量。
-
 *   模型损失达到某种收敛，使得训练过程不再改善结果。
 
 假设你的模型已经成功训练。你现在拥有一个具有特定设置（即架构、神经元数量、激活函数等）的模型，以及网络中每个神经元对应的模型权重。如何使用这个训练好的模型来生成预测？运行模型以创建预测的过程称为推理。图 1.8 展示了模型推理过程。
@@ -594,8 +538,6 @@ ChatGPT 的迅速崛起是一个更大现象的缩影：生成式人工智能发
 在围棋中，简单的“暴力”模拟所有对局组合的方法是不可能的。其香农数估计约为 10³⁶⁰。（我们就不让你费心去读一个有 360 个零的数字了。）这种复杂度巨大差异的主要原因在于棋盘的大小。国际象棋棋盘是 8×8，而围棋是在 19×19 的网格上进行的。游戏动态也不同：在国际象棋中，一局典型的对局每位棋手大约走 40 到 60 步。在围棋中，一局对局每位棋手可能持续 200 到 300 步。
 
 机器在围棋中获胜的意义怎么强调都不为过：现在，人类在所有一对一的游戏中都输给了机器。我们曾以为只有人类才具备直觉，而直觉是赢得围棋的关键部分。
-
-
 
 在五局三胜制的第二局比赛中，AI 走出了一步令专家们完全无法理解的棋。这步“第 37 手”后来成为围棋史上最重大的棋步之一而闻名于世。AlphaGo 在那个局面下走出了一步人类绝不会下的棋。一枚围棋子落在了棋盘上一个完全出乎意料的位置。专家们一致认为：AI 犯了一个重大错误，这将在后续比赛中遭到报应。事实上，在比赛的后半段，这被证明是一步绝妙的好棋，专家们对此分析了数月之久。更重要的是，这步棋不仅证明了 AI 拥有其自身的直觉。在人类下了数千年围棋之后，AI 能够展现出远超人类自身的能力。
 
@@ -665,8 +607,6 @@ NLP 构成了许多生成式 AI 系统的支柱。NLP 使机器能够理解、�
 
 ##### 示例
 
-
-
 给定句子“The weather is [MASK] today,”，一个填空模型可能会预测出“sunny”、“rainy”或其他在语境上合理的词语。这种能力不仅增强了语言理解，还支持了问答和文本生成等下游任务。
 
 #### 句子相似度
@@ -689,6 +629,8 @@ NLP 构成了许多生成式 AI 系统的支柱。NLP 使机器能够理解、�
 
 #### 常见架构
 
+
+
 早期模型依赖于循环神经网络（`RNN`），它们通过维护一个隐藏状态来处理序列数据，该状态将信息从一个时间步传递到下一个时间步。这种结构使`RNN`能够处理文本分类或序列预测等基本任务。然而，由于梯度消失问题，它们难以捕捉文本中的长期依赖关系，这使得在长序列上进行学习变得困难。
 
 为了解决这些局限性，长短期记忆（`LSTM`）网络被引入。`LSTM`通过引入记忆单元和门控机制扩展了`RNN`的能力，使模型能够在较长的序列中保留重要信息，同时过滤掉无关细节。
@@ -701,7 +643,7 @@ NLP 构成了许多生成式 AI 系统的支柱。NLP 使机器能够理解、�
 
 Transformer 架构还引入了位置编码来考虑序列中单词的顺序，在保持计算效率的同时保留了上下文信息。这些创新构成了几乎所有现代大语言模型的基础。
 
-#### 实际应用
+## 实际应用
 
 基于 Transformer 模型的实际应用彻底改变了自然语言处理的格局。谷歌的`BERT`是其中最具影响力的模型之一。
 
@@ -731,27 +673,25 @@ Transformer 架构还引入了位置编码来考虑序列中单词的顺序，�
 
 大语言模型的训练过程涉及以下步骤：
 
-1.  数据
+1. 数据
 
-    该过程从收集和准备大量多样化且高质量的文本数据开始。必须执行大量的数据预处理，包括数据清洗、分词和组织，以确保一致性和相关性。
+   该过程从收集和准备大量多样化且高质量的文本数据开始。必须执行大量的数据预处理，包括数据清洗、分词和组织，以确保一致性和相关性。
 
-2.  预训练模型
+2. 预训练模型
 
-    一旦模型在这些数据上训练完成，就得到了一个预训练模型。这个过程涉及根据上下文预测缺失的单词或下一个单词。此步骤的目标是捕捉通用的模式和结构。结果是一个能够理解和生成类人文本的通用模型。
+   一旦模型在这些数据上训练完成，就得到了一个预训练模型。这个过程涉及根据上下文预测缺失的单词或下一个单词。此步骤的目标是捕捉通用的模式和结构。结果是一个能够理解和生成类人文本的通用模型。
 
-3.  指令模型
+3. 指令模型
 
-    使用针对特定任务或指令量身定制的额外数据集或技术对预训练模型进行微调。此步骤确保模型生成的输出与特定应用或用户指令保持一致。这种指令微调和微调有助于通过使模型更具任务特定性来实现高质量的模型输出。
+   使用针对特定任务或指令量身定制的额外数据集或技术对预训练模型进行微调。此步骤确保模型生成的输出与特定应用或用户指令保持一致。这种指令微调和微调有助于通过使模型更具任务特定性来实现高质量的模型输出。
 
-4.  安全模型
+4. 安全模型
 
-    此步骤涉及将模型与人类偏好对齐。此步骤的目标是确保模型可以安全运行。在此背景下，使用了来自人类反馈的强化学习（`RLHF`）等技术，以使模型减少偏见并更加可靠。安全模型对生成输出中的某些有害或危险行为进行建模。例如，模型应该拒绝帮助用户制造炸弹或隐藏尸体。
+   此步骤涉及将模型与人类偏好对齐。此步骤的目标是确保模型可以安全运行。在此背景下，使用了来自人类反馈的强化学习（`RLHF`）等技术，以使模型减少偏见并更加可靠。安全模型对生成输出中的某些有害或危险行为进行建模。例如，模型应该拒绝帮助用户制造炸弹或隐藏尸体。
 
-5.  评估
+5. 评估
 
-
-
-最终模型通过基准测试和实际任务进行严格评估，以确保其质量和对齐性。众多评估指标用于评估模型及其输出的准确性、相关性、安全性和鲁棒性。可能需要进一步的改进，因此可能会执行额外的反馈循环。
+   最终模型通过基准测试和实际任务进行严格评估，以确保其质量和对齐性。众多评估指标用于评估模型及其输出的准确性、相关性、安全性和鲁棒性。可能需要进一步的改进，因此可能会执行额外的反馈循环。
 
 ### 1.6.2 用例
 
@@ -797,17 +737,17 @@ Transformer 架构还引入了位置编码来考虑序列中单词的顺序，�
 
 大语言模型功能强大，但也表现出某些局限性。其中一些局限性包括：
 
-*   幻觉
+* 幻觉
 
-    大语言模型可以生成看似合理但事实不正确、具有误导性或完全捏造的文本。这些“幻觉”之所以发生，是因为模型依赖于训练数据中的统计模式，而不是理解或验证事实。因此，大语言模型在需要高事实准确性的任务（如医疗诊断或法律建议）上并不可靠。
+  大语言模型可以生成看似合理但事实不正确、具有误导性或完全捏造的文本。这些“幻觉”之所以发生，是因为模型依赖于训练数据中的统计模式，而不是理解或验证事实。因此，大语言模型在需要高事实准确性的任务（如医疗诊断或法律建议）上并不可靠。
 
-*   偏见
+* 偏见
 
-    大语言模型继承了其训练数据中存在的偏见，这些偏见可能反映了社会刻板印象、文化失衡或有偏见的观点。这种偏见可能导致输出具有偏见或冒犯性。解决偏见问题具有挑战性，因为减轻一种偏见可能会无意中引入或放大另一种偏见。
+  大语言模型继承了其训练数据中存在的偏见，这些偏见可能反映了社会刻板印象、文化失衡或有偏见的观点。这种偏见可能导致输出具有偏见或冒犯性。解决偏见问题具有挑战性，因为减轻一种偏见可能会无意中引入或放大另一种偏见。
 
-*   上下文窗口和令牌长度限制
+* 上下文窗口和令牌长度限制
 
-    大语言模型只能处理有限数量的文本。这些限制约束了它们在单次交互中可以处理的输入文本（上下文窗口）或输出文本的长度。这一限制可能限制它们处理长文档、详细说明或扩展对话的能力。为了在这些限制内工作而将内容分割成块可能会导致上下文或连贯性的丢失。
+  大语言模型只能处理有限数量的文本。这些限制约束了它们在单次交互中可以处理的输入文本（上下文窗口）或输出文本的长度。这一限制可能限制它们处理长文档、详细说明或扩展对话的能力。为了在这些限制内工作而将内容分割成块可能会导致上下文或连贯性的丢失。
 
 ## 1.7 大型多模态模型
 
@@ -817,7 +757,7 @@ Transformer 架构还引入了位置编码来考虑序列中单词的顺序，�
 
 **图 1.12** 大型多模态模型
 
-这些模型将不同的模态整合到一个单一模型中。这些不同的模态可以是模型的输入和/或输出。一些模型允许文本和图像作为输入，并提供文本作为输出，称为视觉语言模型（VLMs）。流行的示例包括`Llama 3.2 Vision`、`GPT-4o`或`Google Gemini`。不同的模态使它们能够执行需要跨模态理解和推理的复杂任务。
+这些模型将不同的模态整合到一个单一模型中。这些不同的模态可以是模型的输入和/或输出。一些模型允许文本和图像作为输入，并提供文本作为输出，称为视觉语言模型（`VLMs`）。流行的示例包括`Llama 3.2 Vision`、`GPT-4o`或`Google Gemini`。不同的模态使它们能够执行需要跨模态理解和推理的复杂任务。
 
 与仅在单一类型数据上运行的单模态模型（如大语言模型）不同，大型多模态模型可以从图像生成文本、根据用户提示创建图像、从视频中提取信息等等。这种多功能性使大型多模态模型处于人工智能研究的前沿。可以观察到从关注大语言模型到大型多模态模型的转变，这一过程将持续下去，直到最终大型多模态模型在很大程度上取代大语言模型。
 
@@ -825,39 +765,37 @@ Transformer 架构还引入了位置编码来考虑序列中单词的顺序，�
 
 在医疗保健领域，大型多模态模型有潜力彻底改变医疗诊断和患者护理。它们可以分析医学图像和患者记录，以提供更准确的诊断。此外，它们还协助为患者创建教育材料，通过视觉和解释性文字简化复杂的医疗信息。
 
+娱乐行业也在利用大型多模态模型（`LMMs`）来制作内容，例如电子游戏资产、电影故事板，甚至交互式叙事。通过整合文本和图像，`LMMs`帮助创作者快速构思原型，并为沉浸式体验开发高质量的视觉效果。
 
-
-娱乐行业也在利用大型多模态模型（LMMs）来制作内容，例如电子游戏资产、电影故事板，甚至交互式叙事。通过整合文本和图像，LMMs 帮助创作者快速构思原型，并为沉浸式体验开发高质量的视觉效果。
-
-尽管前景广阔，LMMs 仍面临重大挑战。一个主要问题是实现不同模态之间无缝整合的难度。例如，确保图像能准确反映文本描述的细微差别，需要强大的对齐技术，这不仅计算密集，而且容易出错。
+尽管前景广阔，`LMMs`仍面临重大挑战。一个主要问题是实现不同模态之间无缝整合的难度。例如，确保图像能准确反映文本描述的细微差别，需要强大的对齐技术，这不仅计算密集，而且容易出错。
 
 另一个挑战在于多模态人工智能的伦理和社会影响。其被滥用的可能性，例如生成深度伪造或误导性内容，引发了关于信任和问责的担忧。此外，训练数据中的偏见可能会传播到模型中，导致其输出产生意想不到的后果。
 
-最后，训练和部署 LMMs 的计算需求是巨大的。这些模型需要海量数据和强大的硬件，这可能会限制其可及性，并因高能耗而引发可持续性问题。
+最后，训练和部署`LMMs`的计算需求是巨大的。这些模型需要海量数据和强大的硬件，这可能会限制其可及性，并因高能耗而引发可持续性问题。
 
 现在，让我们来看看更广泛的人工智能生成应用领域。
 
 ## 1.8 人工智能生成应用
 
-基于大语言模型（LLMs）、大型多模态模型（LMMs）以及其他专注于音乐、语音、视频等创作的更窄领域模型，围绕人工智能生成技术已经发展出一个庞大的生态系统。
+基于大语言模型（`LLMs`）、大型多模态模型（`LMMs`）以及其他专注于音乐、语音、视频等创作的更窄领域模型，围绕人工智能生成技术已经发展出一个庞大的生态系统。
 
 以下部分将重点介绍人工智能生成市场，特别是这些模型应用的不同领域。该地图将该领域分为三大类：面向消费者、面向企业以及面向专业消费者（Prosumer）的系统。让我们逐一探讨每个使用类别：
 
-*   消费者
+* 消费者
 
-    消费者市场对您来说最为熟悉，通过聊天机器人、文本转图像转换器、文本转视频转换器、个人助手等应用程序体现。主流的商业模式是免费增值模式，即您可以在规定限制内使用服务，除非您成为付费订阅者。
+  消费者市场对您来说最为熟悉，通过聊天机器人、文本转图像转换器、文本转视频转换器、个人助手等应用程序体现。主流的商业模式是免费增值模式，即您可以在规定限制内使用服务，除非您成为付费订阅者。
 
-*   企业（横向）
+* 企业（横向）
 
-    横向整合意味着人工智能生成公司提供的解决方案可以跨不同行业使用。以聊天机器人为例：它们用途极其广泛，可以在金融、医疗、教育等完全不同的行业中使用。
+  横向整合意味着人工智能生成公司提供的解决方案可以跨不同行业使用。以聊天机器人为例：它们用途极其广泛，可以在金融、医疗、教育等完全不同的行业中使用。
 
-*   企业（纵向）
+* 企业（纵向）
 
-    在纵向整合中，服务试图扩大其对供应链的控制。在人工智能生成的背景下，这些服务针对特定行业量身定制，并具有深度整合性。
+  在纵向整合中，服务试图扩大其对供应链的控制。在人工智能生成的背景下，这些服务针对特定行业量身定制，并具有深度整合性。
 
-*   专业消费者（Prosumer）
+* 专业消费者（Prosumer）
 
-    专业消费者服务面向独立专业人士、小型企业或高级用户。主要的商业模式是高级订阅或基于使用量的定价。
+  专业消费者服务面向独立专业人士、小型企业或高级用户。主要的商业模式是高级订阅或基于使用量的定价。
 
 令人惊叹的是，在如此短的时间内，围绕人工智能生成技术已经发展出如此庞大的生态系统。
 
@@ -865,13 +803,13 @@ Transformer 架构还引入了位置编码来考虑序列中单词的顺序，�
 
 对于消费者，有许多产品可供选择，我们只能提及其中一小部分：
 
-*   通过 Suno ([`suno.com/`](https://suno.com/))，您可以根据简短的描述创作音乐。
+* 通过 Suno ([`suno.com/`](https://suno.com/))，您可以根据简短的描述创作音乐。
 
-*   Med-PaLM 2 ([`sites.research.google/med-palm/`](https://sites.research.google/med-palm/)) 是一个针对医疗领域微调的模型，在 MedQA 医学考试基准测试中达到了出色的准确度。
+* Med-PaLM 2 ([`sites.research.google/med-palm/`](https://sites.research.google/med-palm/)) 是一个针对医疗领域微调的模型，在 MedQA 医学考试基准测试中达到了出色的准确度。
 
-*   像 Lensa AI ([`lensa.app/`](https://lensa.app/)) 或 Remini ([`remini.ai/`](https://remini.ai/)) 这样的服务可用于照片增强和头像生成。
+* 像 Lensa AI ([`lensa.app/`](https://lensa.app/)) 或 Remini ([`remini.ai/`](https://remini.ai/)) 这样的服务可用于照片增强和头像生成。
 
-*   Character.ai ([`character.ai/`](https://character.ai/)) 让您可以随时随地与数百万个 AI 角色聊天。
+* Character.ai ([`character.ai/`](https://character.ai/)) 让您可以随时随地与数百万个 AI 角色聊天。
 
 ### 1.8.2 企业
 
@@ -879,41 +817,41 @@ Transformer 架构还引入了位置编码来考虑序列中单词的顺序，�
 
 对于横向服务，我们同样只能提供一份我们亲自测试过的简短服务列表：
 
-*   Cursor ([`www.cursor.com/`](https://www.cursor.com/)) 是我最喜欢的 AI 代码编辑器。它集成在 Visual Studio Code (VS Code) 的一个分支中，可以极大地提高生产力。类似的服务还有 Tabnine ([`www.tabnine.com/`](https://www.tabnine.com/)) 或 GitHub Copilot ([`github.com/features/copilot`](https://github.com/features/copilot))。
+* Cursor ([`www.cursor.com/`](https://www.cursor.com/)) 是我最喜欢的 AI 代码编辑器。它集成在 Visual Studio Code (VS Code) 的一个分支中，可以极大地提高生产力。类似的服务还有 Tabnine ([`www.tabnine.com/`](https://www.tabnine.com/)) 或 GitHub Copilot ([`github.com/features/copilot`](https://github.com/features/copilot))。
 
-*   通过 Notion ([`www.notion.com/`](https://www.notion.com/))，您可以记录想法、制定计划或管理项目。它无缝集成了 AI 功能。
+* 通过 Notion ([`www.notion.com/`](https://www.notion.com/))，您可以记录想法、制定计划或管理项目。它无缝集成了 AI 功能。
 
 纵向企业服务旨在改进特定领域内的多项任务。以下是两个重要的服务：
 
-*   在医疗保健领域，像 Ambience Healthcare ([`www.ambiencehealthcare.com/`](https://www.ambiencehealthcare.com/)) 这样的公司声称通过 AI 改善患者护理。
+* 在医疗保健领域，像 Ambience Healthcare ([`www.ambiencehealthcare.com/`](https://www.ambiencehealthcare.com/)) 这样的公司声称通过 AI 改善患者护理。
 
-*   法律领域的服务，如 Harvey ([`www.harvey.ai/`](https://www.harvey.ai/))，为律师事务所提供特定领域的 AI。
+* 法律领域的服务，如 Harvey ([`www.harvey.ai/`](https://www.harvey.ai/))，为律师事务所提供特定领域的 AI。
 
 ### 1.8.3 专业消费者（Prosumer）
 
 “Prosumer”是一个人造词，代表生产者（producer）和消费者（consumer）的结合。该领域的服务可同时应用于企业和消费者，包括以下内容：
 
-*   最著名的是搜索和知识服务。每个人都知道 ChatGPT ([`chatgpt.com/`](https://chatgpt.com/))。其他选择包括 Claude ([`claude.ai/`](https://claude.ai/))、Perplexity ([`www.perplexity.ai/`](https://www.perplexity.ai/)) 或 Google Gemini ([`gemini.google.com/app`](https://gemini.google.com/app))。
+* 最著名的是搜索和知识服务。每个人都知道 ChatGPT ([`chatgpt.com/`](https://chatgpt.com/))。其他选择包括 Claude ([`claude.ai/`](https://claude.ai/))、Perplexity ([`www.perplexity.ai/`](https://www.perplexity.ai/)) 或 Google Gemini ([`gemini.google.com/app`](https://gemini.google.com/app))。
 
-*   图像创作在 2022 年备受关注，当时首批模型允许用户根据文本提示创建图像。但质量已进一步提高，我们个人认为这些算法已达到生产力平台期。我们使用 Leonardo.ai ([`leonardo.ai/`](https://leonardo.ai/)) 和 fal ([`fal.ai/`](https://fal.ai/)) 获得了良好的体验。
+* 图像创作在 2022 年备受关注，当时首批模型允许用户根据文本提示创建图像。但质量已进一步提高，我们个人认为这些算法已达到生产力平台期。我们使用 Leonardo.ai ([`leonardo.ai/`](https://leonardo.ai/)) 和 fal ([`fal.ai/`](https://fal.ai/)) 获得了良好的体验。
 
-*   在视频创作或编辑服务中可以看到令人印象深刻的改进。Runway ([`runwayml.com/`](https://runwayml.com/)) 和 Kling AI ([`klingai.com/`](https://klingai.com/)) 让您可以创建令人惊叹的 AI 生成视频。
+* 在视频创作或编辑服务中可以看到令人印象深刻的改进。Runway ([`runwayml.com/`](https://runwayml.com/)) 和 Kling AI ([`klingai.com/`](https://klingai.com/)) 让您可以创建令人惊叹的 AI 生成视频。
 
 ## 1.9 总结
 
 本章全面概述了人工智能生成技术，这是人工智能中一个以创造新颖和创新内容为核心的变革性分支。
 
-在 第 1.1 节 中，我们讨论了人工智能的演变，从近一个世纪前的起步，到今天的大语言模型（LLMs）和大型多模态模型（LMMs）。您还了解到每项技术都会经历一个炒作周期，我们讨论了人工智能生成技术的周期。我们简要考察了各种人工智能系统与人类水平能力相比的能力。
+在 第 1.1 节 中，我们讨论了人工智能的演变，从近一个世纪前的起步，到今天的大语言模型（`LLMs`）和大型多模态模型（`LMMs`）。您还了解到每项技术都会经历一个炒作周期，我们讨论了人工智能生成技术的周期。我们简要考察了各种人工智能系统与人类水平能力相比的能力。
 
-在 第 1.2 节 中，我们研究了人工智能生成技术演变的支柱。具体来说，我们看到了计算能力、模型和数据规模、投资以及算法改进的指数级增长。第 1.3 节 涵盖了人工智能生成技术的基础，即深度学习。您了解了模型如何训练以及在部署中使用。通常，深度学习模型是在一个狭窄的领域内开发的，模型可以在该领域表现出色。LLMs 和 LMMs 将范围扩展到更通用的能力。我们在 第 1.4 节 中讨论了狭义和通用人工智能。
+在 第 1.2 节 中，我们研究了人工智能生成技术演变的支柱。具体来说，我们看到了计算能力、模型和数据规模、投资以及算法改进的指数级增长。第 1.3 节 涵盖了人工智能生成技术的基础，即深度学习。您了解了模型如何训练以及在部署中使用。通常，深度学习模型是在一个狭窄的领域内开发的，模型可以在该领域表现出色。`LLMs`和`LMMs`将范围扩展到更通用的能力。我们在 第 1.4 节 中讨论了狭义和通用人工智能。
 
-自然语言处理（NLP）模型是 第 1.5 节 的主要主题。我们首先讨论了各种 NLP 任务，如文本分类、翻译等。后来，我们讨论了不同的架构，从 LSTM 到 Transformer。
+自然语言处理（`NLP`）模型是 第 1.5 节 的主要主题。我们首先讨论了各种 `NLP` 任务，如文本分类、翻译等。后来，我们讨论了不同的架构，从 `LSTM` 到 Transformer。
+
+关于 `LLMs` 的更详细介绍见第 1.6 节。我们讨论了其训练过程及具体步骤。随后，我们探讨了 `LLMs` 的若干应用场景，例如创意写作、摘要生成、翻译或内容创作。尽管能力惊人，我们也讨论了其局限性，如幻觉、偏见和上下文窗口限制。
+
+我们将视野从只能处理和返回文本的单模态模型（如 `LLMs`）扩展，在第 1.7 节进入了 `LMMs` 的领域。这些模型能够理解多种类型的数据，如文本、图像、音频甚至视频。我们讨论了它们的应用及其面临的挑战。
 
 
-
-关于 LLMs 的更详细介绍见第 1.6 节。我们讨论了其训练过程及具体步骤。随后，我们探讨了 LLMs 的若干应用场景，例如创意写作、摘要生成、翻译或内容创作。尽管能力惊人，我们也讨论了其局限性，如幻觉、偏见和上下文窗口限制。
-
-我们将视野从只能处理和返回文本的单模态模型（如 LLMs）扩展，在第 1.7 节进入了 LMMs 的领域。这些模型能够理解多种类型的数据，如文本、图像、音频甚至视频。我们讨论了它们的应用及其面临的挑战。
 
 最后，在第 1.8 节，我们介绍了一些生成式 AI 应用。我们首先展示了一个生成式 AI 市场图谱，将不同服务分为消费者、企业和专业消费者服务，并提供了每个领域的示例。
 
@@ -971,8 +909,6 @@ LLMs 的缺点是，与专用的小型预训练模型相比，LLM 的推理可�
 
 ## 2.2 编码：文本摘要
 
-
-
 在本示例中，我们将加载一篇 Arxiv 文章并对其进行总结。Arxiv 是一个开放获取的档案库，收录了来自物理学、数学或计算机科学等不同领域的 200 多万篇学术论文。这些文章通常以 PDF 文件形式提供。幸运的是，LangChain 社区已经为这类文章开发了一个加载器，我们可以直接使用。我们将加载一篇关于“提示工程”主题的文章，然后将其输入一个从 Hugging Face 加载的摘要模型进行处理。开始吧！
 
 一旦你在 Hugging Face 上点击选择了一个模型，就会看到它的模型卡片。在这张卡片上，你通常会找到关于模型性能的指标（基于选定的基准测试）以及如何使用该模型的信息。
@@ -987,7 +923,7 @@ LLMs 的缺点是，与专用的小型预训练模型相比，LLM 的推理可�
 
 ![示例模型卡片（来源：https://huggingface.co/sshleifer/distilbart-cnn-12-6）](img/img-f2.4.html)
 
-**图 2.4**     示例模型卡片（来源：[`huggingface.co/sshleifer/distilbart-cnn-12-6`](https://huggingface.co/sshleifer/distilbart-cnn-12-6)）
+**图 2.4** 示例模型卡片（来源：[`huggingface.co/sshleifer/distilbart-cnn-12-6`](https://huggingface.co/sshleifer/distilbart-cnn-12-6)）
 
 在“社区”标签页下，你会看到模型的历史记录，以及可能关于模型开发者的信息。
 
@@ -1034,7 +970,7 @@ result[0]['summary_text']
 The paper investigates prompt engineering as a novel creative skill for creating AI art with text-to-image generation. Prompt engineering is a new type of skill that is non-intuitive and must first be acquired before it can be used. 
 ```
 
-**代码清单 2.1**     文本摘要运行
+**代码清单 2.1** 文本摘要运行
 
 最后，让我们检查输出长度是否在请求的限制范围内，如下所示：
 
@@ -1086,16 +1022,13 @@ result = translator(text)
 result[0]['translation_text'] 
 ```
 
-**代码清单 2.2**     从英语到日语的翻译（来源：`02_PreTrainedNetworks\20_translation.py`）
+**代码清单 2.2** 从英语到日语的翻译（来源：`02_PreTrainedNetworks\20_translation.py`）
 
 我们希望你成功了，并得出了相同的翻译结果，可能使用了不同的模型。
 
 在下一节中，我们将继续介绍下一个有用的任务：零样本分类。
 
 ## 2.4 编码：零样本分类
-
-
-
 
 零样本分类是现代 AI 系统的一项强大功能，它允许系统对从未明确训练过的项目进行分类或归类。与传统分类模型需要每个类别的标注样本不同，零样本分类器能够利用其对自然语言的理解以及概念间的语义关系，对新类别做出合理的推测。
 
@@ -1105,7 +1038,7 @@ result[0]['translation_text']
 
 我们将使用 `pipeline` 来导入并与零样本分类器模型交互。`pandas` 仅用于结果的可视化。以下脚本可在 `02_PreTrainedNetworks\50_zero_shot.py` 中找到：
 
-```
+```python
 #%% packages
 from transformers import pipeline
 import pandas as pd 
@@ -1113,18 +1046,20 @@ import pandas as pd
 
 使用任务 `zero-shot-classification` 和下面选定的模型调用 `pipeline`。你可以自由选择不同的模型并比较结果。
 
-```
+```python
 #%% Classifier
 classifier = pipeline(task="zero-shot-classification", model="facebook/bart-large-mnli") 
 ```
 
 对于示例数据，如清单 2.3 所示，我们使用简·奥斯汀的《傲慢与偏见》作为爱情小说的例子。对于犯罪小说，我们选择了经典的侦探——夏洛克·福尔摩斯。阿瑟·柯南·道尔的《福尔摩斯归来记》的开头将作为犯罪小说的例子。最著名的奇幻小说之一是《爱丽丝梦游仙境》。刘易斯·卡罗尔的经典小说作为奇幻小说的例子。
 
-```
+
+
 # %% Data Preparation
-# first example: Jane Austen: Pride and Prejudice  (romantic novel)
-# second example: Lewis Carroll: Alice's Adventures in Wonderland (fantasy novel)
-# third example: Arthur Conan Doyle "The Return of Sherlock Holmes" (crime novel)
+
+第一个示例：简·奥斯汀的《傲慢与偏见》（爱情小说）；第二个示例：刘易斯·卡罗尔的《爱丽丝梦游仙境》（奇幻小说）；第三个示例：阿瑟·柯南·道尔的《福尔摩斯归来记》（犯罪小说）。
+
+```
 titles = ["Pride and Prejudice", "Alice's Adventures in Wonderland", "The Return of Sherlock Holmes"]
 documents = [
     "Walt Whitman has somewhere a fine and just distinction between “loving by allowance” and “loving with personal love.” This distinction applies to books as well as to men and women; and in the case of the not very numerous authors who are the objects of the personal affection, it brings a curious consequence with it. There is much more difference as to their best work than in the case of those others who are loved “by allowance” by convention, and because it is felt to be the right and proper thing to love them. And in the sect—fairly large and yet unusually choice—of Austenians or Janites, there would probably be found partisans of the claim to primacy of almost every one of the novels. To some the delightful freshness and humour of Northanger Abbey, its completeness, finish, and entrain, obscure the undoubted critical facts that its scale is small, and its scheme, after all, that of burlesque or parody, a kind in which the first rank is reached with difficulty.",
@@ -1133,7 +1068,7 @@ documents = [
              ] 
 ```
 
-**清单 2.3**     零样本分类：犯罪、奇幻和爱情小说的文本样本（来源：`02_PreTrainedNetworks\50_zero_shot.py`）
+**清单 2.3** 零样本分类：犯罪、奇幻和爱情小说的文本样本（来源：`02_PreTrainedNetworks\50_zero_shot.py`）
 
 零样本分类的理念是提供一些候选标签，让模型决定每本书的样本文本属于每个候选标签的概率。
 
@@ -1155,20 +1090,17 @@ pd.DataFrame(res[pos]).plot.bar(x='labels', y='scores', title=titles[pos])
 
 ![夏洛克·福尔摩斯的零样本分类结果](img/img-f2.5.html)
 
-**图 2.5**     夏洛克·福尔摩斯的零样本分类结果
+**图 2.5** 夏洛克·福尔摩斯的零样本分类结果
 
 分类器以非常高的概率正确地将“犯罪”标签分配给了这段文本片段。这种正确的分类并不像你想象的那么显而易见。我们并没有传入整本明显是犯罪小说的书，只传入了一个小片段。
 
 在我们的下一个任务中，我们将填补句子中的空白。这个任务类似于自动补全，即提出序列中的下一个词。这种技术被称为掩码填充任务。
 
-## 2.5    编码：掩码填充
+## 2.5 编码：掩码填充
 
 掩码填充任务是自然语言处理中一种掩码语言建模任务，模型需要预测给定句子中缺失的单词或标记。这个任务通常通过填补句子中的空白（或“掩码”）来理解上下文和单词关系。
 
 例如，在句子“AI 正在改变[MASK]行业”中，掩码填充模型可能会根据上下文预测出“技术”、“医疗保健”或“金融”等词语。
-
-
-
 
 BERT（来自 Transformer 的双向编码器表示）及类似模型常用于此任务，因为它们在掩码语言建模目标上进行了预训练，使其能够凭借对句子结构和上下文的深刻理解来预测缺失的单词。
 
@@ -1179,7 +1111,7 @@ BERT（来自 Transformer 的双向编码器表示）及类似模型常用于此
 from transformers import pipeline 
 ```
 
-首先，定义任务 `fill-mask` 并选择模型 `bert-base-uncased`，如 代码清单 2.4 所示。创建模型实例后，你可以向其传递一个查询。查询中必须包含 `[MASK]`，这是需要填充空白的位置。
+首先，定义任务 `fill-mask` 并选择模型 `bert-base-uncased`，如代码清单 2.4 所示。创建模型实例后，你可以向其传递一个查询。查询中必须包含 `[MASK]`，这是需要填充空白的位置。
 
 ```
 unmasker = pipeline(task='fill-mask', model='bert-base-uncased')
@@ -1207,13 +1139,13 @@ unmasker("I am a [MASK] model.")
   'sequence': 'i am a business model.'}] 
 ```
 
-**代码清单 2.4**     填充掩码推理
+**代码清单 2.4** 填充掩码推理
 
 模型通过假设我们感兴趣的是榜样、时装模特或超模，来选择合理的单词。
 
 使用大语言模型（LLMs），正如你稍后将看到的，下一个单词的预测方式类似。LLMs 常用于回答问题。在下一节，我们将探讨一个工作原理相似的任务——问答。
 
-## 2.6    编码：问答
+## 2.6 编码：问答
 
 问答模型是为解决特定、明确的任务而定制的。这些问答模型允许用户应用能够准确解释和回答特定领域内问题的模型。与试图回答广泛主题问题的 LLMs 不同，狭窄领域的 AI 问答模型擅长在专业领域提供高精度答案——例如客户支持、技术故障排除、医疗诊断和法律研究。
 
@@ -1251,9 +1183,9 @@ QA_input = {
 } 
 ```
 
-**代码清单 2.5**     填充掩码：模型设置（来源：`02_PreTrainedNetworks\70_qa.py`）
+**代码清单 2.5** 填充掩码：模型设置（来源：`02_PreTrainedNetworks\70_qa.py`）
 
-现在，运行模型并检查答案，如 代码清单 2.6 所示。
+现在，运行模型并检查答案，如代码清单 2.6 所示。
 
 ```
 res = nlp(QA_input)
@@ -1265,11 +1197,11 @@ pprint(res)
  'start': 62} 
 ```
 
-**代码清单 2.6**     填充掩码：推理（来源：`02_PreTrainedNetworks\70_qa.py`）
+**代码清单 2.6** 填充掩码：推理（来源：`02_PreTrainedNetworks\70_qa.py`）
 
 在我们的下一个任务中，你将学习如何从句子中检测和提取实体。
 
-## 2.7    编码：命名实体识别
+## 2.7 编码：命名实体识别
 
 命名实体识别（NER）是一种自然语言处理技术，用于识别和分类文本中的特定元素，例如人名、组织、地点、日期和数量。通过识别这些实体，NER 有助于将非结构化文本转化为结构化数据，从而实现更高效的数据分析和搜索功能。这些能力在需要通过移除所有人名、地点和日期来匿名化文本时非常有用。
 
@@ -1281,13 +1213,13 @@ pprint(res)
 
 首先，加载所需的包。到现在为止，你已经熟悉了 `pipeline`，但在这种情况下，你还需要加载 `AutoModelForTokenClassification` 和使用 `AutoTokenizer` 的分词器，如下所示：
 
+
+
 ```
 from transformers import AutoTokenizer, AutoModelForTokenClassification
 from transformers import pipeline
 from pprint import pprint 
 ```
-
-
 
 我们将在以下代码中加载`tokenizer`和`model`。使用`from_pretrained`方法，并将模型名称传递给`AutoTokenizer`和`AutoModelForTokenClassification`。你将在第 3 章中了解更多关于分词的内容。
 
@@ -1326,13 +1258,13 @@ pprint(ner_results)
  'word': 'Hamburg'}] 
 ```
 
-**代码清单 2.7**     命名实体识别：推理（来源：`02_PreTrainedNetworks\60_ner.py`）
+**代码清单 2.7** 命名实体识别：推理（来源：`02_PreTrainedNetworks\60_ner.py`）
 
 该模型成功地将名字“Bert”检测为人名（`B-PER`），并将他居住的城市检测为地点（`B-LOC`）。你可以在模型卡片中找到不同实体名称的描述。
 
 一类流行的预训练模型涉及根据文本提示创建图像。围绕文本到图像模型和提供商的整个生态系统已经发展起来。在下一节中，你将学习如何在本地使用此类模型。
 
-## 2.8    编码：文本到图像
+## 2.8 编码：文本到图像
 
 你可以从各种文本到图像模型中进行选择，但请记住这些模型相当耗费资源。如果你没有好的 GPU，我们建议使用一个相当小的文本到图像模型。因此，我们推荐使用`amused/amused-256`，可在[`huggingface.co/amused/amused-256`](https://huggingface.co/amused/amused-256)获取。
 
@@ -1354,11 +1286,11 @@ image = pipe(prompt, generator=torch.Generator().manual_seed(8)).images[0]
 image.save('text2image_256.png') 
 ```
 
-**代码清单 2.8**     文本到图像代码（来源：`02_PreTrainedNetworks\30_text_to_image.py`）
+**代码清单 2.8** 文本到图像代码（来源：`02_PreTrainedNetworks\30_text_to_image.py`）
 
 ![文本到图像模型的示例输出](img/img-f2.6.html)
 
-**图 2.6**     文本到图像模型的示例输出
+**图 2.6** 文本到图像模型的示例输出
 
 请注意，我们使用了一个名为`diffusers`的新包，它是围绕稳定扩散模型构建的。这个模型家族可以根据文本提示创建图像。`pipe`接收用户`prompt`并返回一张图像，我们使用`image.save`将其保存，如图 2.6 所示。大部分代码直接取自模型卡片，因为开发者通过向我们展示如何使用他们的成果，让我们的生活更轻松。
 
@@ -1366,15 +1298,15 @@ image.save('text2image_256.png')
 
 现在，又到了你大展身手、进行实践的时候了。你将在下一个练习中创作一些音乐。
 
-## 2.9    练习：文本到音频
+## 2.9 练习：文本到音频
 
 生成像人声或音乐这样的音频相当令人印象深刻。通过一段音乐的文字描述，你可以轻松地创建它。你可以依赖在线服务，如[`suno.com/`](https://suno.com/)，但在本节中，我们希望在我们的系统上本地运行一个模型。
 
-### 2.9.1    任务
+### 2.9.1 任务
 
 在这个练习中，找到并选择一个模型来创建音乐曲目，然后在本地运行该模型。如果你没有强大的 GPU，我们建议搜索名称中带有“small”的模型。在查看我们的解决方案之前，请尝试独立解决这个问题。
 
-### 2.9.2    解决方案
+### 2.9.2 解决方案
 
 对于我们的解决方案，我们将使用 Facebook 的一个名为`facebook/musicgen-small`的模型（[`huggingface.co/facebook/musicgen-small`](https://huggingface.co/facebook/musicgen-small)）。
 
@@ -1397,7 +1329,7 @@ music = synthesiser("lo-fi music with a soothing melody", forward_params={"do_sa
 scipy.io.wavfile.write("musicgen_out.wav", rate=music["sampling_rate"], data=music["audio"]) 
 ```
 
-**代码清单 2.9**     文本到音频源代码（来源：`02_PreTrainedNetworks\40_text_to_audio.py`）
+**代码清单 2.9** 文本到音频源代码（来源：`02_PreTrainedNetworks\40_text_to_audio.py`）
 
 这个任务遵循了已知的`pipeline`结合`task`和`model`的模式。剩下的部分是用描述音乐的`prompt`调用`synthesizer`对象，然后用`scipy`将音乐保存为 WAV 文件。
 
@@ -1405,7 +1337,7 @@ scipy.io.wavfile.write("musicgen_out.wav", rate=music["sampling_rate"], data=mus
 
 我们已经接近本章的尾声，你现在具备了在顶石项目中处理更大任务的知识。
 
-## 2.10    顶石项目：客户反馈分析
+## 2.10 顶石项目：客户反馈分析
 
 在这个顶石项目中，你将使用多个不同的预训练模型独立完成一项任务。
 
@@ -1416,33 +1348,23 @@ scipy.io.wavfile.write("musicgen_out.wav", rate=music["sampling_rate"], data=mus
 你的任务如下：
 
 *   导入必要的包
-
 *   搜索一个返回多语言星级评分的情绪分析模型
-
 *   实现情绪分析模型
-
 *   搜索一个零样本分类模型
-
 *   实现情绪分析模型
-
 *   将逻辑封装在一个函数中
-
 *   使用给定的`feedback`对象测试该函数
-
-
-
-
 *   结果应该是一个字典，包含每条反馈、其情感以及它最可能属于的类别。
 
 图 2.7 展示了代码的工作流程。输入将被传递给两个不同的模型，输出将与反馈结合。在实际场景中，可能会触发后续的管道。在右侧，你可以看到一些示例输入和输出文本。
 
 ![Capstone Project Workflow](img/img-f2.7.html)
 
-**图 2.7**     Capstone Project 工作流程
+**图 2.7** Capstone Project 工作流程
 
 起始脚本如清单 2.11 所示。你可以在 `02_PreTrainedNetworks\90_capstone_start.py` 下找到它。用你自己的代码填补空白。祝你好运，玩得开心！
 
-```
+```python
 #%% packages
 # TODO: import the necessary packages
 
@@ -1460,68 +1382,19 @@ feedback = [
 # TODO: test the function process_feedback 
 ```
 
-**清单 2.10**     Capstone Project 起始脚本（来源：`02_PreTrainedNetworks\90_capstone_start.py`）
+**清单 2.10** Capstone Project 起始脚本（来源：`02_PreTrainedNetworks\90_capstone_start.py`）
 
 它运行得怎么样？你能为这些任务找到模型吗？实现起来困难吗？
 
 作为对比，让我们看看我们的解决方案，它也可以在 `02_PreTrainedNetworks\91_capstone_end.py` 中找到。
 
-对于零样本模型，我们选择了 `<samp class="listingcharacter">facebook/bart-large-mnli</samp>`，对于情感分析，选择了 `<samp class="listingcharacter">nlptown/bert-base-multilingual-uncased-sentiment</samp>`，如清单 2.11 所示。选择另一个模型也完全没问题！
+对于零样本模型，我们选择了 `facebook/bart-large-mnli`，对于情感分析，选择了 `nlptown/bert-base-multilingual-uncased-sentiment`，如清单 2.11 所示。选择另一个模型也完全没问题！
 
-```
-#%% packages
-from transformers import pipeline, AutoTokenizer, AutoModelForTokenClassification
-import pandas as pd
-from typing import List
 
-#%% data
-feedback = [
-    "I recently bought the EcoSmart Kettle, and while I love its design, the heating element broke after just two weeks. Customer service was friendly, but I had to wait over a week for a response. It's frustrating, especially given the high price I paid.",
-    "Die Lieferung war super schnell, und die Verpackung war großartig! Die Galaxy Wireless Headphones kamen in perfektem Zustand an. Ich benutze sie jetzt seit einer Woche, und die Klangqualität ist erstaunlich. Vielen Dank für ein tolles Einkaufserlebnis!",
-    "Je ne suis pas satisfait de la dernière mise à jour de l'application EasyHome. L'interface est devenue encombrée et le chargement des pages prend plus de temps. J'utilise cette application quotidiennement et cela affecte ma productivité. J'espère que ces problèmes seront bientôt résolus."
-]
 
-# %% Function
-def process_feedback(feedback: List[str]) -> dict[str, List[str]]:
- """
- Process the feedback and return a DataFrame with the sentiment and the most likely label.
- Input:
- feedback: List[str]
- Output:
- pd.DataFrame
- """
- CANDIDATES = ['defect', 'delivery', 'interface']
- ZERO_SHOT_MODEL = "facebook/bart-large-mnli"
- SENTIMENT_MODEL = "nlptown/bert-base-multilingual-uncased-sentiment"
- # initialize the classifiers
- zero_shot_classifier = pipeline(task="zero-shot-classification", 
- model=ZERO_SHOT_MODEL)
- sentiment_classifier = pipeline(task="text-classification", 
- model=SENTIMENT_MODEL)
+# 预训练模型与大型语言模型
 
- zero_shot_res = zero_shot_classifier(feedback, 
- candidate_labels = CANDIDATES)
- sentiment_res = sentiment_classifier(feedback)
- sentiment_labels = [res['label'] for res in sentiment_res]
- most_likely_labels = [res['labels'][0] for res in zero_shot_res]
- res = {'feedback': feedback, 
- 'sentiment': sentiment_labels, 
- 'label': most_likely_labels}
- return res
-
-#%% Test
-process_feedback(feedback)
-
-{'feedback': ["I recently bought the EcoSmart Kettle, and while I love its design, the heating element broke after just two weeks. Customer service was friendly, but I had to wait over a week for a response. It's frustrating, especially given the high price I paid.",
-  'Die Lieferung war super schnell, und die Verpackung war großartig! Die Galaxy Wireless Headphones kamen in perfektem Zustand an. Ich benutze sie jetzt seit einer Woche, und die Klangqualität ist erstaunlich. Vielen Dank für ein tolles Einkaufserlebnis!',
-  "Je ne suis pas satisfait de la dernière mise à jour de l'application EasyHome. L'interface est devenue encombrée et le chargement des pages prend plus de temps. J'utilise cette application quotidiennement et cela affecte ma productivité. J'espère que ces problèmes seront bientôt résolus."],
- 'sentiment': ['2 stars', '5 stars', '2 stars'],
- 'label': ['defect', 'delivery', 'interface']} 
-```
-
-**清单 2.11**     Capstone Project 完成脚本（来源：`02_PreTrainedNetworks\91_capstone_end.py`）
-
-## 2.11    总结
+## 2.11 总结
 
 在本章中，你学习了关于预训练模型的所有知识，这些是专门的、针对特定任务的模型。
 
@@ -1539,14 +1412,11 @@ process_feedback(feedback)
 
 有了这些知识，你现在准备好进入关于 LLM 及其应用的更高级讨论了。
 
-# 3    大型语言模型
+# 3 大型语言模型
 
 计算机能否思考的问题，与潜艇能否游泳的问题一样，都不再有趣。
 
 —Edsger W. Dijkstra
-
-
-
 
 迪杰斯特拉，这位 20 世纪最具影响力的计算机科学家之一，并不赞成将计算机拟人化。在他发表那番言论的 20 世纪 70 年代末或 80 年代初，计算机的能力远不及今天的计算机。如今，我们见证了具备人类（甚至日益超越人类）能力的系统的出现。尽管如此，大语言模型（LLMs）的思考方式与我们人类不同，但它们展现出的能力常常让人感觉它们似乎在思考。
 
@@ -1601,26 +1471,20 @@ process_feedback(feedback)
 如果你还没有，请按照以下步骤获取 API 密钥：
 
 1.  前往[`platform.openai.com/`](https://platform.openai.com/)。
-
 2.  创建一个账户。
-
 3.  激活计费并向你的账户充值。
-
 4.  导航到 API 密钥并创建一个新的 API 密钥。你在 Web 前端指定的名称无关紧要，你只需要密钥。将密钥复制到剪贴板。
-
 5.  将此密钥粘贴到一个名为`.env`的文件中。密钥应类似于`sk-proj`...
 
 最佳实践是将代码与凭据分开。因此，将 API 密钥存储在一个单独的文件中。一种常见的方法是将此信息存储在名为`.env`的文件中，并将其放在工作文件夹中。在该文件中，你可以存储 API 密钥，如果需要，还可以存储更多密钥。清单 3.1 展示了环境文件应是什么样子。
 
 ```
-OPENAI_API_KEY = sk-proj... 
+OPENAI_API_KEY = sk-proj...
 ```
 
 **清单 3.1** 示例 .env 文件内容
 
 API 密钥被视为环境变量，这通常是你的操作系统使用的变量。我们的变量名为`OPENAI_API_KEY`，其值必须定义在等号的右侧。确保在编码脚本中使用相同的密钥名称。
-
-
 
 如果您对提供银行信息有所顾虑，请跳过本节，直接转到第 3.2.2 节，直接使用 Groq，它提供免费的模型访问。请不要将 Groq 与 Grok 混淆。Groq 是一家专注于为大语言模型快速推理开发芯片的 AI 初创公司，而 Grok 是埃隆·马斯克发起的一个大语言模型项目。
 
@@ -1633,10 +1497,10 @@ API 密钥被视为环境变量，这通常是你的操作系统使用的变量�
 import os
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
-load_dotenv('.env') 
+load_dotenv('.env')
 ```
 
-**清单 3.2**     使用 OpenAI：所需包（来源：`03_LLMs/10_model_chat.py`）
+**清单 3.2** 使用 OpenAI：所需包（来源：`03_LLMs/10_model_chat.py`）
 
 通过运行`os.getenv('OPENAI_API_KEY')`检查 API 密钥是否可用。结果，你应该会在屏幕上看到打印出的 API 密钥。
 
@@ -1646,10 +1510,297 @@ load_dotenv('.env')
 MODEL_NAME = 'gpt-4o-mini'
 model = ChatOpenAI(model_name=MODEL_NAME,
                    temperature=0.5, # controls creativity
-                   api_key=os.getenv('OPENAI_API_KEY')) 
+                   api_key=os.getenv('OPENAI_API_KEY'))
 ```
 
 `model`对象的`invoke()`方法特别重要，如清单 3.3 所示。此方法允许你根据指定的参数运行模型。在我们的第一个例子中，我们要求模型提供关于“什么是 LangChain？”的信息。结果存储在一个`AIMessage`类型的对象中。你可以通过查看其`dict()`方法的输出来访问从模型调用中获得的信息。
+
+```python
+#%% invoke the model
+response = model.invoke("What is LangChain?")
+print(response.dict())
+```
+
+**清单 3.3** 使用 OpenAI：调用模型（来源：`03_LLMs/10_model_chat.py`）
+
+### 3.2.2 编码：使用 Groq
+
+Groq 提供了一个免费的 API 密钥，允许你访问各种开源大语言模型。要使用 Groq，你需要执行以下步骤：
+
+1.  前往[`console.groq.com/`](https://console.groq.com/)。
+2.  创建一个账户。
+3.  导航到 API 密钥并创建一个新的 API 密钥。
+4.  将此密钥粘贴到你的`.env`文件中，变量名为`GROQ_API_KEY`。
+
+与 OpenAI 类似，Groq 也提供了与 LangChain 集成的包。清单 3.4 展示了如何使用 Groq 的`ChatGroq`类。
+
+```python
+#%% packages
+import os
+from langchain_groq import ChatGroq
+from dotenv import load_dotenv
+load_dotenv('.env')
+
+MODEL_NAME = 'llama-3.1-70b-versatile'
+model = ChatGroq(model_name=MODEL_NAME,
+                 temperature=0.5,
+                 api_key=os.getenv('GROQ_API_KEY'))
+
+response = model.invoke("What is LangChain?")
+print(response.dict())
+```
+
+**清单 3.4** 使用 Groq：调用模型（来源：`03_LLMs/11_model_chat_groq.py`）
+
+### 3.2.3 理解模型输出
+
+无论你使用哪个提供商，模型的输出都是一个`AIMessage`对象。这个对象包含多个字段，其中最重要的是`content`字段，它包含了模型生成的文本。其他字段如`response_metadata`提供了关于模型调用的额外信息，例如使用的模型名称、令牌使用情况等。
+
+```python
+#%% inspect the response
+print(response.content)
+print(response.response_metadata)
+```
+
+**清单 3.5** 检查模型输出（来源：`03_LLMs/10_model_chat.py`）
+
+## 3.3 模型参数
+
+当你与大语言模型交互时，你可以通过调整各种参数来控制模型的输出。这些参数直接影响生成文本的多样性、创造力和一致性。以下是一些最重要的参数：
+
+- **temperature**：控制输出的随机性。较低的值（如 0.1）使输出更加确定性和保守，而较高的值（如 0.9）则产生更多样化和创造性的输出。
+- **max_tokens**：限制生成的最大令牌数。这有助于控制响应长度和成本。
+- **top_p**：也称为核采样，它控制模型考虑的令牌的累积概率。较低的值（如 0.5）使输出更加集中，而较高的值（如 0.95）则允许更多多样性。
+- **frequency_penalty**：惩罚重复的令牌，鼓励模型使用更多样化的词汇。
+- **presence_penalty**：惩罚已经出现在文本中的令牌，鼓励模型引入新主题。
+
+清单 3.6 展示了如何在 LangChain 中设置这些参数。
+
+```python
+#%% model with custom parameters
+model = ChatOpenAI(
+    model_name='gpt-4o-mini',
+    temperature=0.7,
+    max_tokens=100,
+    top_p=0.9,
+    frequency_penalty=0.5,
+    presence_penalty=0.5
+)
+```
+
+**清单 3.6** 设置模型参数（来源：`03_LLMs/12_model_parameters.py`）
+
+## 3.4 模型选择
+
+随着大语言模型数量的快速增长，选择正确的模型变得至关重要。以下是一些关键考虑因素：
+
+- **任务类型**：不同的模型在不同任务上表现不同。例如，一些模型擅长代码生成，而另一些则擅长文本摘要或翻译。
+- **模型大小**：更大的模型通常提供更好的性能，但需要更多的计算资源和更高的成本。
+- **延迟要求**：对于实时应用，延迟至关重要。较小的模型通常响应更快。
+- **成本**：模型的使用成本因提供商和模型大小而异。
+- **语言支持**：确保模型支持你需要的语言。
+
+清单 3.7 展示了如何使用 LangChain 的`model`参数动态选择模型。
+
+```python
+#%% dynamic model selection
+def get_model(provider: str, model_name: str):
+    if provider == 'openai':
+        return ChatOpenAI(model_name=model_name, api_key=os.getenv('OPENAI_API_KEY'))
+    elif provider == 'groq':
+        return ChatGroq(model_name=model_name, api_key=os.getenv('GROQ_API_KEY'))
+    else:
+        raise ValueError(f"Unsupported provider: {provider}")
+
+model = get_model('openai', 'gpt-4o-mini')
+```
+
+**清单 3.7** 动态模型选择（来源：`03_LLMs/13_model_selection.py`）
+
+## 3.5 消息类型
+
+与大语言模型交互时，你需要通过消息提供信息。LangChain 支持多种消息类型：
+
+- **SystemMessage**：定义模型的行为和角色。
+- **HumanMessage**：表示用户的输入。
+- **AIMessage**：表示模型的响应。
+- **FunctionMessage**：用于函数调用的结果。
+
+清单 3.8 展示了如何使用不同类型的消息。
+
+```python
+#%% message types
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+
+messages = [
+    SystemMessage(content="You are a helpful assistant that specializes in Python programming."),
+    HumanMessage(content="What is the best way to learn Python?"),
+    AIMessage(content="Start with the basics, then practice with real projects."),
+    HumanMessage(content="Can you give me an example?")
+]
+
+response = model.invoke(messages)
+print(response.content)
+```
+
+**清单 3.8** 使用消息类型（来源：`03_LLMs/14_message_types.py`）
+
+## 3.6 提示模板
+
+提示模板是链中的第一个元素，它允许你动态地构建提示。LangChain 提供了`PromptTemplate`类来简化这个过程。
+
+```python
+#%% prompt template
+from langchain.prompts import PromptTemplate
+
+template = """
+You are an expert in {topic}. Please provide a detailed explanation of {concept}.
+"""
+
+prompt = PromptTemplate(
+    input_variables=["topic", "concept"],
+    template=template
+)
+
+formatted_prompt = prompt.format(topic="machine learning", concept="overfitting")
+print(formatted_prompt)
+```
+
+**清单 3.9** 使用提示模板（来源：`03_LLMs/15_prompt_template.py`）
+
+## 3.7 链
+
+链允许你将多个组件组合成一个复杂的系统。LangChain 的`LLMChain`是最基本的链类型，它将提示模板和模型连接起来。
+
+```python
+#%% LLMChain
+from langchain.chains import LLMChain
+
+chain = LLMChain(
+    llm=model,
+    prompt=prompt
+)
+
+result = chain.run(topic="data science", concept="feature engineering")
+print(result)
+```
+
+**清单 3.10** 使用 LLMChain（来源：`03_LLMs/16_llm_chain.py`）
+
+## 3.8 安全与安保
+
+当你构建大语言模型应用时，必须考虑安全性和可靠性。以下是一些最佳实践：
+
+- **输入验证**：确保用户输入不包含恶意内容。
+- **输出过滤**：过滤掉不适当或有害的输出。
+- **速率限制**：限制 API 调用频率以防止滥用。
+- **数据隐私**：不要将敏感数据发送到外部模型。
+
+清单 3.11 展示了如何实现基本的输入验证。
+
+```python
+#%% input validation
+def validate_input(user_input: str) -> bool:
+    blocked_terms = ["hack", "attack", "malware"]
+    return not any(term in user_input.lower() for term in blocked_terms)
+
+user_input = "How to hack a website?"
+if validate_input(user_input):
+    response = model.invoke(user_input)
+    print(response.content)
+else:
+    print("Input contains blocked terms.")
+```
+
+**清单 3.11** 输入验证（来源：`03_LLMs/17_security.py`）
+
+## 3.9 改进模型响应
+
+如果你对模型的响应不满意，可以尝试以下方法：
+
+- **调整温度**：降低温度以获得更确定的输出。
+- **提供更多上下文**：在提示中包含更多相关信息。
+- **使用示例**：提供示例以指导模型。
+- **迭代提示**：多次尝试不同的提示措辞。
+
+清单 3.12 展示了如何通过提供示例来改进响应。
+
+```python
+#%% few-shot learning
+examples = [
+    {"input": "What is the capital of France?", "output": "Paris"},
+    {"input": "What is the capital of Japan?", "output": "Tokyo"}
+]
+
+template = """
+Given the following examples:
+{examples}
+
+Answer the question: {question}
+"""
+
+prompt = PromptTemplate(
+    input_variables=["examples", "question"],
+    template=template
+)
+
+formatted_prompt = prompt.format(examples=examples, question="What is the capital of Germany?")
+response = model.invoke(formatted_prompt)
+print(response.content)
+```
+
+**清单 3.12** 少样本学习（来源：`03_LLMs/18_few_shot.py`）
+
+## 3.10 最新趋势
+
+大语言模型领域正在快速发展。以下是一些值得关注的最新趋势：
+
+- **推理模型**：这些模型专门设计用于执行复杂的推理任务，如数学问题或逻辑推理。
+- **小语言模型（SLMs）**：这些模型体积更小，但性能强大，适合资源受限的环境。
+- **测试时计算**：在推理阶段使用额外的计算资源来提高模型性能。
+
+清单 3.13 展示了如何使用一个小语言模型。
+
+```python
+#%% small language model
+from langchain_huggingface import HuggingFacePipeline
+from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
+
+model_name = "microsoft/phi-2"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForCausalLM.from_pretrained(model_name)
+
+pipe = pipeline(
+    "text-generation",
+    model=model,
+    tokenizer=tokenizer,
+    max_new_tokens=100
+)
+
+llm = HuggingFacePipeline(pipeline=pipe)
+response = llm.invoke("Explain the concept of recursion.")
+print(response)
+```
+
+**清单 3.13** 使用小语言模型（来源：`03_LLMs/19_slm.py`）
+
+## 总结
+
+在本章中，你学习了：
+
+- 语言模型的历史，从基于规则的系统到现代大语言模型。
+- 如何使用 Python 和 LangChain 与大语言模型交互。
+- 如何调整模型参数以控制输出。
+- 如何选择适合你需求的模型。
+- 不同类型的消息及其用法。
+- 如何使用提示模板和链构建复杂系统。
+- 如何确保大语言模型应用的安全性和可靠性。
+- 如何改进模型响应。
+- 大语言模型领域的最新趋势。
+
+有了这些知识，你现在可以开始构建自己的大语言模型应用了。在下一章中，我们将深入探讨更高级的主题，如微调和部署。
+
+
 
 ```python
 res = model.invoke("What is a LangChain?")
@@ -1671,40 +1822,35 @@ res.dict()
  'invalid_tool_calls': [],
  'usage_metadata': {'input_tokens': 13,
   'output_tokens': 312,
-  'total_tokens': 325}} 
+  'total_tokens': 325}}
 ```
 
-**清单 3.3**     使用 OpenAI：模型调用（来源：`03_LLMs/10_model_chat.py`）
+**清单 3.3** 使用 OpenAI：模型调用（来源：`03_LLMs/10_model_chat.py`）
 
 模型返回了大量信息。让我们从最重要的部分开始：`content`。这个属性保存了实际的模型输出提示。在其他属性中，我们只想提一下`response_metadata`，它保存了关于令牌使用的信息。你根据输入令牌和输出令牌付费。在这个属性中，你可以确定请求中使用了多少令牌。
 
 通过研究[`platform.openai.com/docs/models/overview`](https://platform.openai.com/docs/models/overview)处的模型概述，熟悉 OpenAI 模型家族中的不同模型。一些关键特性包括：
 
-*   OpenAI 创建了一个模型家族（[`platform.openai.com/docs/models`](https://platform.openai.com/docs/models)），包含几个适用于不同任务的模型。
-
-*   像 GPT 家族（例如 GPT-4o）这样的语言模型可以处理文本，有些还可以处理图像。
-
-*   文本到图像生成：DALL-E 是一个可以生成和编辑图像的模型。
-
-*   文本到语音（TTS）：几个模型可以将文本转换为自然的口语音频。
-
-*   语音到文本：使用 Whisper，你可以将音频录音转换为文本。
-
-*   文本嵌入：嵌入是文本的数值表示。这种嵌入是自然语言处理的基石。我们将在第 5 章详细回顾嵌入。
+- OpenAI 创建了一个模型家族（[`platform.openai.com/docs/models`](https://platform.openai.com/docs/models)），包含几个适用于不同任务的模型。
+- 像 GPT 家族（例如 GPT-4o）这样的语言模型可以处理文本，有些还可以处理图像。
+- 文本到图像生成：DALL-E 是一个可以生成和编辑图像的模型。
+- 文本到语音（TTS）：几个模型可以将文本转换为自然的口语音频。
+- 语音到文本：使用 Whisper，你可以将音频录音转换为文本。
+- 文本嵌入：嵌入是文本的数值表示。这种嵌入是自然语言处理的基石。我们将在第 5 章详细回顾嵌入。
 
 你不仅限于 OpenAI 模型家族。你可以使用许多其他大语言模型。接下来，你将学习如何使用可以通过 Groq 免费运行的开源大语言模型。
 
-### 3.2.2    编码：使用 Groq
+### 3.2.2 编码：使用 Groq
 
 Groq 是一家开发 AI 硬件以实现极快推理的公司。对于开发者，他们提供对大语言模型，特别是开源大语言模型的访问。你可以免费使用该服务，但需要通过 API 密钥进行身份验证。因此，第一步是前往[`console.groq.com/`](https://console.groq.com/)，设置一个帐户，并创建一个 API 密钥以在你的代码中使用。
 
 复制此 API 密钥并将其存储在工作文件夹`03_LLM/`中名为`.env`的文件中。文件内容如清单 3.4 所示。
 
 ```
-GROQ_API_KEY = gsk_... 
+GROQ_API_KEY = gsk_...
 ```
 
-**清单 3.4**     `.env`文件片段
+**清单 3.4** `.env`文件片段
 
 你可以在`03_LLMs/10_model_chat_groq.py`找到的脚本首先加载相关包。主要包是`langchain_groq`，这是使用 Groq 模型家族模型的接口，如清单 3.5 所示。使用`os`和`dotenv`包来设置和获取环境变量，这些变量保存着 Groq API 密钥。
 
@@ -1713,10 +1859,10 @@ GROQ_API_KEY = gsk_...
 import os
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
-load_dotenv('.env') 
+load_dotenv('.env')
 ```
 
-**清单 3.5**     使用 Groq：所需包（来源：`03_LLMs/10_model_chat_groq.py`）
+**清单 3.5** 使用 Groq：所需包（来源：`03_LLMs/10_model_chat_groq.py`）
 
 现在，你需要选择一个模型。有关特定模型的详细信息可以在[`console.groq.com/docs/models`](https://console.groq.com/docs/models)处的 Groq 模型概述中找到。
 
@@ -1728,22 +1874,22 @@ load_dotenv('.env')
 MODEL_NAME = 'llama-3.3-70b-versatile'
 model = ChatGroq(model_name=MODEL_NAME,
                    temperature=0.5, # controls creativity
-                   api_key=os.getenv('GROQ_API_KEY')) 
+                   api_key=os.getenv('GROQ_API_KEY'))
 ```
 
 现在，我们可以通过`invoke()`方法询问模型“什么是 Hugging Face？”，如下所示：
 
 ```python
 # %% Run the model
-res = model.invoke("What is a Hugging Face?") 
+res = model.invoke("What is a Hugging Face?")
 ```
 
 通过`dict()`方法，你可以看到模型输出的概览，如清单 3.6 所示。
 
-
-
+```python
 # %% 查看结果中包含什么
-`res.dict()`
+res.dict()
+```
 
 ```
 {'content': 'Hugging Face is a popular open-source library and platform for natural language processing (NLP) and machine learning (ML) ...',
@@ -1770,19 +1916,21 @@ res = model.invoke("What is a Hugging Face?")
   'total_tokens': 370}}
 ```
 
-**代码清单 3.6**     使用 Groq：模型输出（来源：`03_LLMs/10_model_chat_groq.py`）
+**代码清单 3.6** 使用 Groq：模型输出（来源：`03_LLMs/10_model_chat_groq.py`）
 
-最重要的输出仍然是 `content`。通常，你会通过其属性直接获取 `content`，如 代码清单 3.7 所示。
+最重要的输出仍然是`content`。通常，你会通过其属性直接获取`content`，如代码清单 3.7 所示。
 
-```
+```python
 # %% 仅打印内容
 print(res.content)
+```
 
+```
 Hugging Face is a popular open-source library and platform for natural language processing (NLP) and machine learning (ML) tasks. It was founded in 2016 by Julien Chaumond, Clement Delangue, and Thomas Wolf. Hugging Face is known for its Transformers library, which provides pre-trained models and a simple interface for using and fine-tuning transformer-based models for various NLP tasks, such as text classification, language translation, question answering, and more.
 …
 ```
 
-**代码清单 3.7**     使用 Groq：模型输出内容（来源：`03_LLMs/10_model_chat_groq.py`）
+**代码清单 3.7** 使用 Groq：模型输出内容（来源：`03_LLMs/10_model_chat_groq.py`）
 
 你已成功调用了 Groq 提供的模型。你可以在 [`console.groq.com/docs/models`](https://console.groq.com/docs/models) 找到所有可用的 Groq 模型。
 
@@ -1802,19 +1950,16 @@ Hugging Face is a popular open-source library and platform for natural language 
 
 我们将在关于向量数据库和检索增强生成（RAG）的第 5 章和第 6 章中分别遇到这个问题，因为这些技术有助于为 LLM 建立某种“外部知识”。这些方法提供了灵活性，只向 LLM 提供相关知识，从而保持在给定上下文窗口的约束范围内。
 
-### 3.2.3    编码：大型多模态模型
+### 3.2.3 编码：大型多模态模型
 
 在本书中，你将主要处理文本输入和输出，并使用传统的 LLM。但市场对能够理解和交互更复杂、更多样化信息形式的模型的需求日益增长。因此，多模态 LLM 应运而生。这些模型经过训练，能够理解和生成多种类型或模态的输入和输出格式，通常除了文本之外，还包括图像、音频和视频。
 
 与在单一模态（文本）中运行的传统 LLM 不同，这些多模态模型可以处理跨多种格式的信息。凭借这种能力，它们将自然语言处理的进步与计算机视觉和音频处理的创新相结合。因此，这些模型可以执行以下任务：
 
-*   以文本形式分析和描述图像
-
-*   根据文本描述生成图像
-
-*   转录音频输入
-
-*   解释音频输入并根据其提供响应
+- 以文本形式分析和描述图像
+- 根据文本描述生成图像
+- 转录音频输入
+- 解释音频输入并根据其提供响应
 
 让我们使用一些多模态模型来学习如何使用它们。你将学习如何将图像作为输入传递给模型。然后，你将与 LMM 交互，以确定它是否理解它在图像中“看到”的内容。
 
@@ -1822,13 +1967,13 @@ Hugging Face is a popular open-source library and platform for natural language 
 
 ![深度神经网络训练过程](img/img-f3.2.html)
 
-**图 3.2**     深度神经网络训练过程
+**图 3.2** 深度神经网络训练过程
 
 你可以在 `03_LLMs\60_multimodal.py` 找到此脚本的代码。此代码主要基于 Groq 的文档，可从 [`console.groq.com/docs/vision`](https://console.groq.com/docs/vision) 获取。
 
-如 代码清单 3.8 所示，首先加载所需的包。
+如代码清单 3.8 所示，首先加载所需的包。
 
-```
+```python
 #%% packages
 from groq import Groq
 from dotenv import load_dotenv, find_dotenv
@@ -1836,20 +1981,20 @@ load_dotenv(find_dotenv(usecwd=True))
 import base64
 ```
 
-**代码清单 3.8**     LMM：所需包（来源：`03_LLMs\60_multimodal.py`）
+**代码清单 3.8** LMM：所需包（来源：`03_LLMs\60_multimodal.py`）
 
 一个良好的实践是在脚本开头定义常量。如以下示例所示，定义选择哪个模型、图像位置以及用户提示：
 
-```
+```python
 #%% constants
 MODEL = "llama-3.2-90b-vision-preview"
 IMAGE_PATH = "sample_image.png"
 USER_PROMPT = "What is shown in this image? Answer in one sentence."
 ```
 
-由于我们处理的是必须发送到 Groq API 的本地图像，因此必须加载图像并将其转换为可以作为文本字符串发送的格式。为此功能，如 代码清单 3.9 所示，你可以定义一个名为 `encode_image` 的函数。此函数加载图像并直接将其转换为 `base64` 格式。Base64 是一种二进制到文本的编码方案，它将二进制数据转换为 ASCII 字符串格式。
+由于我们处理的是必须发送到 Groq API 的本地图像，因此必须加载图像并将其转换为可以作为文本字符串发送的格式。为此功能，如代码清单 3.9 所示，你可以定义一个名为 `encode_image` 的函数。此函数加载图像并直接将其转换为 `base64` 格式。Base64 是一种二进制到文本的编码方案，它将二进制数据转换为 ASCII 字符串格式。
 
-```
+```python
 #%% 编码图像的函数
 def encode_image(image_path):
   with open(image_path, "rb") as image_file:
@@ -1858,9 +2003,7 @@ def encode_image(image_path):
 base64_image = encode_image(IMAGE_PATH)
 ```
 
-**代码清单 3.9**     LMM：编码图像函数（来源：`03_LLMs\60_multimodal.py`）
-
-
+**代码清单 3.9** LMM：编码图像函数（来源：`03_LLMs\60_multimodal.py`）
 
 现在，按照清单 3.10 所示，使用`groq`包的原生实现来设置一个`Groq`实例，因此聊天请求的格式与 LangChain 与模型的交互有所不同。但你可以识别出许多相似的部分，例如消息。在`messages`对象中，你可以定义一条用户消息。在该对象中，我们传递一个包含文本内容（用户提示）以及图像内容（我们想要交互的图像）的字典。
 
@@ -1884,47 +2027,49 @@ chat_completion = client.chat.completions.create(
         }
     ],
     model=MODEL,
-) 
+)
 ```
 
-**清单 3.10**     LMM：推理（来源：03_LLMs\60_multimodal.py）
+**清单 3.10** LMM：推理（来源：`03_LLMs\60_multimodal.py`）
 
 响应位于`chat_completion`对象中，可以打印到屏幕，如清单 3.11 所示。
 
 ```python
 #%% analyze the output
-print(chat_completion.choices[0].message.content) 
+print(chat_completion.choices[0].message.content)
 ```
 
-**清单 3.11**     LMM：聊天补全（来源：03_LLMs\60_multimodal.py）
+**清单 3.11** LMM：聊天补全（来源：`03_LLMs\60_multimodal.py`）
 
 该图像展示了一个机器学习（ML）模型的流程图，展示了训练和优化的过程。该模型可以提供有价值的答案。它理解它所看到的内容。尝试修改用户提示，以检查模型是否能回答关于图像的更详细问题。
 
-### 3.2.4    编码：运行本地 LLM
+### 3.2.4 编码：运行本地 LLM
 
 到目前为止，你已经通过软件即服务（SaaS）提供商提供的 API 调用运行了 LLM。有时，你希望在本地运行模型。例如，也许隐私很重要，你希望避免通过互联网传输机密信息。
 
 在这种情况下，你可以在本地计算机上运行模型。理想情况下，你有一个强大的 GPU，可以运行一个规模相当的模型。但一个小模型也可以在你的 CPU 上运行。
 
-一个使此过程变得非常简单的强大平台是 Ollama。通过 Ollama，你可以在笔记本电脑或台式机上运行 LLM，无需互联网连接。它通过允许你直接在硬件上与 LLM 交互，提供了隐私和完全控制。
 
-首先，你需要通过访问[`ollama.com/`](https://ollama.com/)在你的计算机上安装 Ollama 软件。
+
+一个使此过程变得非常简单的强大平台是`Ollama`。通过`Ollama`，你可以在笔记本电脑或台式机上运行`LLM`，无需互联网连接。它通过允许你直接在硬件上与`LLM`交互，提供了隐私和完全控制。
+
+首先，你需要通过访问[`ollama.com/`](https://ollama.com/)在你的计算机上安装`Ollama`软件。
 
 ![Ollama 软件下载](img/img-f3.3.html)
 
-**图 3.3**     Ollama 软件下载
+**图 3.3** Ollama 软件下载
 
-下载与你的操作系统对应的软件。他们为 macOS、Linux 和 Windows 提供了软件。现在，确定哪个模型适合你的硬件和项目要求。可用模型列表可在[`ollama.com/library`](https://ollama.com/library)获取。对于本例，我们将使用 gemma2 模型类，如图 3.4 所示。
+下载与你的操作系统对应的软件。他们为`macOS`、`Linux`和`Windows`提供了软件。现在，确定哪个模型适合你的硬件和项目要求。可用模型列表可在[`ollama.com/library`](https://ollama.com/library)获取。对于本例，我们将使用`gemma2`模型类，如图 3.4 所示。
 
 ![Ollama 提供的模型类“gemma2”](img/img-f3.4.html)
 
-**图 3.4**     Ollama 提供的模型类“gemma2”
+**图 3.4** Ollama 提供的模型类“gemma2”
 
-这个由 Google 提供的小巧但强大的模型有三种不同的规格：tiny 2b、medium 9b 和 large 27b。这个数字指的是参数数量，所以 2b 指的是一个大约有 20 亿参数的模型。点击链接获取更多信息（例如，模型的文件大小和模型的实际名称）。
+这个由`Google`提供的小巧但强大的模型有三种不同的规格：`tiny 2b`、`medium 9b`和`large 27b`。这个数字指的是参数数量，所以`2b`指的是一个大约有 20 亿参数的模型。点击链接获取更多信息（例如，模型的文件大小和模型的实际名称）。
 
-我们将使用最小的模型`gemma2:2b`。这个选项即使对于纯 CPU 系统也是可行的。
+我们将使用最小的模型`gemma2:2b`。这个选项即使对于纯`CPU`系统也是可行的。
 
-你可以通过 Ollama 拉取来下载模型。在你的终端上，运行清单 3.12 所示的代码。
+你可以通过`Ollama`拉取来下载模型。在你的终端上，运行清单 3.12 所示的代码。
 
 ```
 ollama pull gemma2:2b
@@ -1937,10 +2082,10 @@ pulling 2490e7468436... 100% ▕██████65 B
 pulling e18ad7af7efb... 100% ▕██████487 B
 verifying sha256 digest
 writing manifest
-success 
+success
 ```
 
-**清单 3.12**     Ollama：模型下载
+**清单 3.12** Ollama：模型下载
 
 模型已下载到你的硬盘驱动器，现在可以使用了。你可以通过以下命令检查它：
 
@@ -1948,60 +2093,59 @@ success
 ollama list
 
 NAME         ID              SIZE      MODIFIED
-gemma2:2b    8ccf136fdd52    1.6 GB    2 hours ago 
+gemma2:2b    8ccf136fdd52    1.6 GB    2 hours ago
 ```
 
-操作系统层面的最后一步是添加 Python 包`ollama`。你可以通过以下选项之一添加该包：
+操作系统层面的最后一步是添加`Python`包`ollama`。你可以通过以下选项之一添加该包：
 
 *   `uv add ollama`
-
 *   `pip install ollama`
 
-这一步完成了准备工作。现在，你可以直接从 Python 脚本与本地模型交互。
+这一步完成了准备工作。现在，你可以直接从`Python`脚本与本地模型交互。
 
-在我们的第一个 Python 脚本（位于 03_LLMs\70_ollama.py）中，你需要首先导入该包，如下所示：
+在我们的第一个`Python`脚本（位于`03_LLMs\70_ollama.py`）中，你需要首先导入该包，如下所示：
 
 ```python
 #%% packages
-import ollama 
+import ollama
 ```
 
 然后，你可以通过调用`.generate()`方法来生成模型响应，如下所示：
 
 ```python
-response = ollama.generate(model="gemma2:2b", 
-                           prompt="What is an LLM?") 
+response = ollama.generate(model="gemma2:2b",
+                           prompt="What is an LLM?")
 ```
 
-响应包含多种元数据，但最重要的输出位于 JSON 键`response`中，如清单 3.13 所示。
+响应包含多种元数据，但最重要的输出位于`JSON`键`response`中，如清单 3.13 所示。
 
 ```python
 from pprint import pprint
 pprint(response['response'])
 
-('LLM stands for **Large Language Model**. 
+('LLM stands for **Large Language Model**.
 "Here's a breakdown:
-**What it is:** 
-* A type of artificial intelligence (AI) model. 
-… 
+**What it is:**
+* A type of artificial intelligence (AI) model.
+…
 ```
 
-**清单 3.13**     Ollama：模型输出
+**清单 3.13** Ollama：模型输出
 
-令人惊讶的是，你现在可以完全自托管地运行一个 LLM，无需互联网连接。但不仅如此：该包的行为与`langchain` API 略有不同。
+令人惊讶的是，你现在可以完全自托管地运行一个`LLM`，无需互联网连接。但不仅如此：该包的行为与`langchain` API 略有不同。
 
-因此，我们建议以`langchain`的方式使用它。LangChain 社区专门为 Ollama 构建了一个模型类，使得 Ollama 托管的模型提供与其他模型相同的输出，并且你可以轻松地将 Ollama 模型与任何其他提供商交换。
+因此，我们建议以`langchain`的方式使用它。`LangChain`社区专门为`Ollama`构建了一个模型类，使得`Ollama`托管的模型提供与其他模型相同的输出，并且你可以轻松地将`Ollama`模型与任何其他提供商交换。
 
 你只需要加载相应的包，如下所示：
 
 ```python
-from langchain_community.llms import Ollama 
+from langchain_community.llms import Ollama
 ```
 
 然后，你可以设置一个模型实例，如下所示：
 
 ```python
-llm = Ollama(model="gemma2:2b") 
+llm = Ollama(model="gemma2:2b")
 ```
 
 使用这个模型实例（`llm`），你可以以与其他模型完全相同的方式进行交互——通过调用，如清单 3.14 所示。
@@ -2010,46 +2154,43 @@ llm = Ollama(model="gemma2:2b")
 response = llm.invoke("What is an LLM?")
 response
 
-('LLM stands for **Large Language Model**. 
-… 
+('LLM stands for **Large Language Model**.
+…
 ```
 
-**清单 3.14**     Ollama：模型调用
+**清单 3.14** Ollama：模型调用
 
-这不是很棒吗？你现在甚至可以在机密情况下使用 LLM，而无需通过互联网暴露任何数据。
+这不是很棒吗？你现在甚至可以在机密情况下使用`LLM`，而无需通过互联网暴露任何数据。
 
 现在，让我们退一步，介绍一些关于引导模型行为的理论基础。在下一节中，你将了解最重要的模型参数。
 
-## 3.3    模型参数
+## 3.3 模型参数
 
-一些特别重要的参数允许你微调生成的模型输出。像 temperature、top-p 和 top-k 这样的参数起着至关重要的作用；借助它们，你可以控制生成输出的创造性、随机性和专注度。
+一些特别重要的参数允许你微调生成的模型输出。像`temperature`、`top-p`和`top-k`这样的参数起着至关重要的作用；借助它们，你可以控制生成输出的创造性、随机性和专注度。
 
-### 3.3.1    模型温度
-
-
-
+### 3.3.1 模型温度
 
 通过模型温度，你可以控制模型响应的随机性。典型值为 0（低温）和 1，甚至更高（高温）。低温使模型保持专注，你会得到确定性的结果，这意味着你可以反复获得相同的响应。模型倾向于选择概率极高的词元。另一方面，高温则增加了词元选择的随机性。模型会从更广泛的词元分布中进行选择，从而允许更具创造性或意想不到的输出。温度通常不应超过 1，否则可能导致混乱和不连贯的输出。图 3.5 展示了温度如何定义模型输出。
 
 对于低温，你会得到专注且确定性的答案；而对于高温，答案则更具创造性和多样性。想象你拥有一家冰淇淋店。如果（环境）温度较低，光顾你店铺的顾客就会减少，一个更好的商业决策可能是只提供最受欢迎的口味。但如果温度升高，需求就会上升，因此，更好的决策是提供更多新奇的口味。
 
-温度与词元的概率分布直接相关。让我们通过一个虚构的例子来了解温度如何影响概率分布。你有一个提示词“Bert likes <MASK>.”，模型的任务是填入缺失的单词。可能的单词数量巨大。为简单起见，我们只考虑三个单词：“reading”、“walking”，以及显然的“coding”。模型基于其训练数据，对这些词有一个基础的概率分布。对于极低的温度，模型会放大概率之间的差异。而对于非常高的温度，这些差异会消失，所有单词都具有相同的概率。
+温度与词元的概率分布直接相关。让我们通过一个虚构的例子来了解温度如何影响概率分布。你有一个提示词“`Bert likes <MASK>.`”，模型的任务是填入缺失的单词。可能的单词数量巨大。为简单起见，我们只考虑三个单词：“`reading`”、“`walking`”，以及显然的“`coding`”。模型基于其训练数据，对这些词有一个基础的概率分布。对于极低的温度，模型会放大概率之间的差异。而对于非常高的温度，这些差异会消失，所有单词都具有相同的概率。
 
 ![温度输出与类比](img/img-f3.5.html)
 
-**图 3.5**     温度输出与类比
+**图 3.5** 温度输出与类比
 
 图 3.6 展示了在不同温度值下，针对给定用户提示词的样本概率分布。
 
 ![模型温度与概率分布](img/img-f3.6.html)
 
-**图 3.6**     模型温度与概率分布
+**图 3.6** 模型温度与概率分布
 
 左侧图显示了例如 0.1 的低温。中间图显示了中等温度对概率分布的影响，而右侧图则代表了极高的温度。
 
 请注意，随着温度升高，差异是如何变小的。这种行为正是该参数的作用。现在，我们来研究另外两个与温度协同工作的参数：`top-p`和`top-k`。
 
-### 3.3.2    Top-p 和 Top-k
+### 3.3.2 Top-p 和 Top-k
 
 `top-p`（也称为“核采样”）通过动态调整模型可以选择的可能词元数量，来控制下一个词元的概率。以`top-p = 0.9`为例。在这种情况下，模型会考虑累积概率达到 90%的词元集合，并选择这个边界内最小的词元集。
 
@@ -2059,9 +2200,9 @@ response
 
 ![Top-p 和 Top-k 参数](img/img-f3.7.html)
 
-**图 3.7**     Top-p 和 Top-k 参数
+**图 3.7** Top-p 和 Top-k 参数
 
-示例用户提示词是“In the evening I want to see a <MASK>,”，其中空白处（`<MASK>`）需要被填充。同样，有多个可能的词元。根据给定的温度，可以计算出这些词元的概率。词元按概率降序排列。所有累积概率小于`top-p`的词元都会被考虑。在这种情况下，“movie”和“friend”最终占据了 80%的概率。如果再加上下一个词元“doctor”，累积概率将达到 91%，从而超过了`top-p`值。
+示例用户提示词是“`In the evening I want to see a <MASK>,`”，其中空白处（`<MASK>`）需要被填充。同样，有多个可能的词元。根据给定的温度，可以计算出这些词元的概率。词元按概率降序排列。所有累积概率小于`top-p`的词元都会被考虑。在这种情况下，“`movie`”和“`friend`”最终占据了 80%的概率。如果再加上下一个词元“`doctor`”，累积概率将达到 91%，从而超过了`top-p`值。
 
 `top-k`则很直接。在我们的例子中，`top-k`被设置为 3，因此会选择三个最可能的词元，最终预测结果从这三个词元中随机选出。
 
@@ -2075,7 +2216,7 @@ response
 
 *   在客户服务或聊天机器人应用中，模型输出需要可靠、专注且一致。较低的温度（0.2 到 0.4）可确保响应的可预测性。0.7 到 0.9 的`top-p`让模型选择最可能的词元，同时保留一定的灵活性以保持交互自然。你希望避免机器人式的回答。`top-k`可以在 20 到 50 的范围内；在这个范围内，模型能专注于提供相关的答案。
 
-## 3.4    模型选择
+## 3.4 模型选择
 
 在上一节中，你开始了与不同大语言模型的首次交互。我们提供了一些模型选择。但你可能会问，如何为你的任务选择“合适”的模型。根据你的项目，你可能有硬性标准和软性标准。处理长输入提示时，上下文窗口（参见上一节的信息框）是一个硬性因素。要与一个包含最新发展和趋势的模型交互，模型的知识截止日期可能极其重要。
 
@@ -2089,17 +2230,13 @@ response
 
 让我们考虑模型的性能，并更仔细地研究模型选择标准。
 
-### 3.4.1    性能
+### 3.4.1 性能
 
 你可以在聊天机器人竞技场（[`lmarena.ai/?leaderboard`](https://lmarena.ai/?leaderboard)）查看不同模型的性能，并得到如图 3.8 所示的结果。
 
-
-
-
-
 ![聊天机器人竞技场排行榜（截至 2025 年 1 月 24 日；来源：https://lmarena.ai/?leaderboard）](img/img-f3.8.html)
 
-**图 3.8**     聊天机器人竞技场排行榜（截至 2025 年 1 月 24 日；来源：https://lmarena.ai/?leaderboard）
+**图 3.8** 聊天机器人竞技场排行榜（截至 2025 年 1 月 24 日；来源：https://lmarena.ai/?leaderboard）
 
 模型按竞技场分数排序。但这个分数是如何计算的呢？它被称为“竞技场”（[`lmarena.ai/`](https://lmarena.ai/)）是有原因的。在竞技场中，用户与两个模型互动：模型 A 和模型 B。用户可以定义一个提示词，并从两个模型获得响应。用户必须评判哪个模型表现更好。因此，聊天机器人竞技场是一个双盲测试，这被认为是评估测试结果的黄金标准。在截图中，请注意多个模型共享相同的排名，因为 95%置信区间被视为最高排名。排名经常变化，因此由于时间推移，你的排名很可能看起来会有所不同。
 
@@ -2107,53 +2244,53 @@ response
 
 但性能并非唯一相关的因素。
 
-### 3.4.2    知识截止日期
+### 3.4.2 知识截止日期
 
 每个模型都有一个知识截止日期，即其训练数据最终确定的日期。模型随后在该数据上进行训练。在模型权重中，无法表示更新的数据，这就是为什么了解知识截止日期很重要。如果你向模型询问某个事件或任何其他信息，模型无法知道该事件是否发生在知识截止日期之后。
 
 对于聊天机器人，这个参数变得不那么重要，因为这些模型通常配备互联网搜索能力，可以自行检索最新信息。然而，作为 AI 系统的开发者，知识截止日期可能是一个需要考虑的重要因素。
 
-### 3.4.3    本地部署与云托管
+### 3.4.3 本地部署与云托管
 
 模型选择的另一个重要方面是数据隐私。如果你处理的是机密信息，你或你的客户可能不希望信息离开公司网络。在这种情况下，你希望使用托管在内部网络这个安全港湾中的模型。但那样的话，你很可能只能使用开源模型。
 
-### 3.4.4    开源、开放权重和专有模型
+### 3.4.4 开源、开放权重和专有模型
 
-专有模型通过 Web 应用程序或 API 提供给用户。这类模型的著名成员包括 OpenAI 或 Anthropic，它们都以这种方式提供模型。
+专有模型通过 Web 应用程序或 API 提供给用户。这类模型的著名成员包括`OpenAI`或`Anthropic`，它们都以这种方式提供模型。
 
-谷歌是一个特例，因为他们的模型要么作为专有模型通过 API 提供（例如，Gemini）。但其他模型类别，如 Gemma，则作为开源模型通过 Hugging Face 提供。
+谷歌是一个特例，因为他们的模型要么作为专有模型通过 API 提供（例如，`Gemini`）。但其他模型类别，如`Gemma`，则作为开源模型通过`Hugging Face`提供。
 
 为了完全准确，我们应该区分“开源”和“开放权重”。真正的开源模型提供其所有细节，例如其模型架构和使用的训练数据。然而，这种完全的透明度很少见。提供商可能会向公众发布一个带有其权重的已训练模型，但底层数据和训练的具体细节可能仍然保密。
 
-这类模型的一个著名例子是 Meta 及其 Llama 模型系列。这些模型可以免费使用，但该公司不公开其训练数据。
+这类模型的一个著名例子是`Meta`及其`Llama`模型系列。这些模型可以免费使用，但该公司不公开其训练数据。
 
-### 3.4.5    价格
+### 3.4.5 价格
 
-使用 LLM 服务的价格可能是模型选择过程中的一个重要因素。通常，专有模型按 token 付费。更准确地说，输入 token 和输出 token 是有区别的。输入 token 通常比输出 token 便宜。你可以在[`openai.com/api/pricing/`](https://openai.com/api/pricing/)找到 OpenAI 模型的当前价格，在[`www.anthropic.com/pricing#anthropic-api`](https://www.anthropic.com/pricing#anthropic-api)找到 Anthropic 模型的当前价格。
+使用`LLM`服务的价格可能是模型选择过程中的一个重要因素。通常，专有模型按 token 付费。更准确地说，输入 token 和输出 token 是有区别的。输入 token 通常比输出 token 便宜。你可以在[`openai.com/api/pricing/`](https://openai.com/api/pricing/)找到`OpenAI`模型的当前价格，在[`www.anthropic.com/pricing#anthropic-api`](https://www.anthropic.com/pricing#anthropic-api)找到`Anthropic`模型的当前价格。
 
 你应该对将处理多少 API 请求和多少 token 进行一些估算。基于这些估算，你可以推导出总成本的估计。
 
-### 3.4.6    上下文窗口
+### 3.4.6 上下文窗口
 
 你的项目可能涉及处理非常长的文档，这使得有必要向模型传递尽可能多的信息。因此，上下文窗口是选择最佳模型的一个驱动因素。
 
-例如，如果你查看 Groq（[`console.groq.com/docs/models`](https://console.groq.com/docs/models)）上的模型，你会发现上下文窗口相当小的模型，如上下文窗口为 4,096 个 token 的“LlaVa 1.5 7B”，以及上下文窗口极大、为 128,000 个 token 的“Llama 3.3 70B Versatile”。
+例如，如果你查看`Groq`（[`console.groq.com/docs/models`](https://console.groq.com/docs/models)）上的模型，你会发现上下文窗口相当小的模型，如上下文窗口为 4,096 个 token 的“`LlaVa 1.5 7B`”，以及上下文窗口极大、为 128,000 个 token 的“`Llama 3.3 70B Versatile`”。
 
-### 3.4.7    延迟
+### 3.4.7 延迟
 
-某些用例需要极快的模型响应，尽管这可能带来模型托管方面的相互依赖性。如果延迟不重要，你甚至可以在 CPU 上运行开源模型。在其他情况下，延迟可能是最相关的因素。
+某些用例需要极快的模型响应，尽管这可能带来模型托管方面的相互依赖性。如果延迟不重要，你甚至可以在`CPU`上运行开源模型。在其他情况下，延迟可能是最相关的因素。
 
-例如，假设你想将 LLM 与语音生成耦合，以实现实时聊天。在这种情况下，LLM 很容易成为瓶颈并降低用户体验，因为如果对话伙伴需要很长的响应时间，对话就无法“自然”。
+例如，假设你想将`LLM`与语音生成耦合，以实现实时聊天。在这种情况下，`LLM`很容易成为瓶颈并降低用户体验，因为如果对话伙伴需要很长的响应时间，对话就无法“自然”。
 
-## 3.5    消息
+## 3.5 消息
 
-在第 3.2 节中，你迈出了使用 LLM 的第一步。你调用了模型对象，发送了一条简单的消息，并收到了响应。在更真实的聊天中，会出现多种类型的消息。每条消息都有特定的角色和内容。我们将介绍最常见的消息类型：用户、系统和助手。
+在第 3.2 节中，你迈出了使用`LLM`的第一步。你调用了模型对象，发送了一条简单的消息，并收到了响应。在更真实的聊天中，会出现多种类型的消息。每条消息都有特定的角色和内容。我们将介绍最常见的消息类型：用户、系统和助手。
 
-### 3.5.1    用户
+### 3.5.1 用户
 
-此消息类型与人类消息相关，代表用户输入。LLM 响应的有效性取决于用户消息的清晰度。关于提示工程的第 4 章基本上就是处理优化用户消息的。
+此消息类型与人类消息相关，代表用户输入。`LLM`响应的有效性取决于用户消息的清晰度。关于提示工程的第 4 章基本上就是处理优化用户消息的。
 
-### 3.5.2    系统
+### 3.5.2 系统
 
 除了用户输入，还可以定义一条系统消息，指定模型应如何行为和工作，就像在角色扮演中一样。
 
@@ -2165,9 +2302,9 @@ You are a helpful AI assistant designed to provide accurate, concise, and polite
 
 或者，想象一下你希望你的模型表现得像一个技术支持助手。在这种情况下，你可能会用以下系统消息来指示模型：
 
-```
-You are a technical support AI assistant specializing in troubleshooting and explaining software-related issues. Respond with clear, step-by-step instructions, avoiding technical jargon whenever possible
-```
+
+
+你是技术支持 AI 助手，专门负责排查和解释软件相关问题。请用清晰、分步的说明进行回复，并尽可能避免使用技术术语。
 
 通过系统消息，你可以在用户交互开始之前为模型建立一些初始指令。你可以定义它的角色、语气，甚至特定目标。系统消息对于设定模型的边界和期望至关重要，并有助于引导其以符合用户要求的方式行事。
 
@@ -2177,32 +2314,29 @@ You are a technical support AI assistant specializing in troubleshooting and exp
 
 更多关于此主题的内容将在第 4 章中介绍。
 
-### 3.5.3    助手
+### 3.5.3 助手
 
-助手消息类型对应于模型响应。其主要属性是内容，其中包含模型输出。
+助手消息类型对应于模型响应。其主要属性是`content`，其中包含模型输出。
 
+此外，此消息类型具有一个`response_metadata`属性。该属性包含一些特定于模型的输出，但通常也会显示令牌使用情况以及查询所花费的时间。
 
-
-
-此外，此消息类型具有一个 `response_metadata` 属性。该属性包含一些特定于模型的输出，但通常也会显示令牌使用情况以及查询所花费的时间。
-
-既然你已经了解了可用的消息类型，让我们来探索它们如何在提示中使用。LangChain 提供了一个灵活的接口来帮助你设置提示。
+既然你已经了解了可用的消息类型，让我们来探索它们如何在提示中使用。`LangChain`提供了一个灵活的接口来帮助你设置提示。
 
 ## 3.6 提示模板
 
-在我们调用大语言模型并发送查询之前，让我们使用 LangChain 的提示模板，以统一和结构化的方式设置一个提示。通过这种方式，我们可以引导模型如何行动。同时，借助提示模板，模型可以更好地理解用户及其意图。让我们看看这个能力的实际应用。
+在我们调用大语言模型并发送查询之前，让我们使用`LangChain`的提示模板，以统一和结构化的方式设置一个提示。通过这种方式，我们可以引导模型如何行动。同时，借助提示模板，模型可以更好地理解用户及其意图。让我们看看这个能力的实际应用。
 
-### 3.6.1 编码：ChatPromptTemplates
+### 3.6.1 编码：`ChatPromptTemplates`
 
-实现提示模板最灵活的方式是使用 `ChatPromptTemplates`，它允许你传递一个消息列表。清单 3.15 展示了设置提示模板的一些示例代码。
+实现提示模板最灵活的方式是使用`ChatPromptTemplates`，它允许你传递一个消息列表。清单 3.15 展示了设置提示模板的一些示例代码。
 
-让我们从一个展示该思想的简单示例开始。首先，导入 `ChatPromptTemplate` 类。下一步，通过调用其 `from_messages()` 方法创建该类的一个实例。这些消息是一个元组列表。每个元组的形式为（“消息类型”，“内容”）。通过这种方式，你可以定义一个系统消息来告诉模型如何行动，然后是一个包含实际用户查询的人类消息。在此上下文中，重要的是你如何定义变量，这些变量被设置为占位符，并在后续步骤中填充。在我们的示例中，变量是在基于用户（人类）的消息中定义的，位于花括号内。此时，我们已经将 `input` 和 `target_language` 设置为变量。
+让我们从一个展示该思想的简单示例开始。首先，导入`ChatPromptTemplate`类。下一步，通过调用其`from_messages()`方法创建该类的一个实例。这些消息是一个元组列表。每个元组的形式为（“消息类型”，“内容”）。通过这种方式，你可以定义一个系统消息来告诉模型如何行动，然后是一个包含实际用户查询的人类消息。在此上下文中，重要的是你如何定义变量，这些变量被设置为占位符，并在后续步骤中填充。在我们的示例中，变量是在基于用户（人类）的消息中定义的，位于花括号内。此时，我们已经将`input`和`target_language`设置为变量。
 
-虽然我们的代码看起来有点像格式化的字符串字面量（也称为 Python f-string），但它并不是。在 f-string 中，预定义的变量使用花括号 `{}` 在字符串字面量内传递，并被变量的字符串表示形式替换。在这种情况下，我们并没有预先定义变量 `input` 或变量 `target_language`。
+虽然我们的代码看起来有点像格式化的字符串字面量（也称为 Python f-string），但它并不是。在 f-string 中，预定义的变量使用花括号`{}`在字符串字面量内传递，并被变量的字符串表示形式替换。在这种情况下，我们并没有预先定义变量`input`或变量`target_language`。
 
-在最后一步，我们调用提示模板。当我们调用 `prompt_template` 对象的 `invoke()` 方法时，变量会被实际内容替换。一个字典作为参数传递；这个字典使用与变量对应的键和与要使用的、替代变量的内容对应的值。
+在最后一步，我们调用提示模板。当我们调用`prompt_template`对象的`invoke()`方法时，变量会被实际内容替换。一个字典作为参数传递；这个字典使用与变量对应的键和与要使用的、替代变量的内容对应的值。
 
-最后，由于我们没有将调用的提示存储到新变量中，输出只是显示在终端中。提示模板已被转换为一个包含 `SystemMessage` 和 `HumanMessage` 的 `ChatPromptValue` 对象。
+最后，由于我们没有将调用的提示存储到新变量中，输出只是显示在终端中。提示模板已被转换为一个包含`SystemMessage`和`HumanMessage`的`ChatPromptValue`对象。
 
 ```python
 #%%
@@ -2223,21 +2357,21 @@ prompt_template.invoke({"input": "I love programming.", "target_language": "Germ
 ChatPromptValue(messages=[SystemMessage(content='You’re an AI assistant that translates English into another language.'), HumanMessage(content="Translate this sentence: 'I love programming.' into German")]) 
 ```
 
-**清单 3.15** 提示模板使用（来源：03_LLMs/30_prompt_templates.py）
+**清单 3.15** 提示模板使用（来源：`03_LLMs/30_prompt_templates.py`）
 
 这种方法的目的是什么？通过提示模板，我们有了一个灵活的初始组件，可以传递给模型以获得一些响应。“提示到大语言模型”的方法是一个简单的步骤链。
 
-我们将在第 3.7 节进一步讨论 LangChain 链。
+我们将在第 3.7 节进一步讨论`LangChain`链。
 
-但首先，让我们利用群体的智慧来构思一个好的提示。LangChain 已经建立了一个生态系统，允许用户通过 LangChain Hub 分享和探索提示。
+但首先，让我们利用群体的智慧来构思一个好的提示。`LangChain`已经建立了一个生态系统，允许用户通过`LangChain Hub`分享和探索提示。
 
-### 3.6.2 编码：使用 LangChain Hub 改进提示
+### 3.6.2 编码：使用`LangChain Hub`改进提示
 
-你可以在 [`smith.langchain.com/hub`](https://smith.langchain.com/hub) 找到 LangChain Hub。这个 Hub 允许你探索他人创建的、用于多种目的的提示。我们将在第 4 章更深入地探讨提示工程生态系统。现在，我们将获得一些帮助来创建一个提示。
+你可以在[`smith.langchain.com/hub`](https://smith.langchain.com/hub)找到`LangChain Hub`。这个`Hub`允许你探索他人创建的、用于多种目的的提示。我们将在第 4 章更深入地探讨提示工程生态系统。现在，我们将获得一些帮助来创建一个提示。
 
 如果你搜索“prompt maker”，你会找到一个名为“hardkothari/prompt-maker”的用户创建的提示模板。这个提示是为了生成一个出色的提示而创建的。在我们的示例中，你将了解它的工作原理。
 
-清单 3.16 中显示的代码对应于文件 03_LLMs/31_prompt_hub.py。你需要加载所需的包。新来的是来自 `langchain` 包的 `hub`。
+清单 3.16 中显示的代码对应于文件`03_LLMs/31_prompt_hub.py`。你需要加载所需的包。新来的是来自`langchain`包的`hub`。
 
 ```python
 from langchain import hub
@@ -2248,9 +2382,9 @@ load_dotenv('.env')
 from pprint import pprint 
 ```
 
-**清单 3.16** Prompt Hub：所需包（来源：03_LLMs/31_prompt_hub.py）
+**清单 3.16** `Prompt Hub`：所需包（来源：`03_LLMs/31_prompt_hub.py`）
 
-要使用提示创建功能，你必须调用 `hub` 的 `pull` 方法，如下所示：
+要使用提示创建功能，你必须调用`hub`的`pull`方法，如下所示：
 
 ```python
 #%%
@@ -2258,7 +2392,7 @@ fetch prompt
 prompt = hub.pull("hardkothari/prompt-maker") 
 ```
 
-一些输入变量通过 `input_variables` 属性暴露出来，如下所示：
+一些输入变量通过`input_variables`属性暴露出来，如下所示：
 
 ```python
 #%%
@@ -2278,9 +2412,9 @@ model = ChatOpenAI(model="gpt-4o-mini",
 chain = prompt | model | StrOutputParser() 
 ```
 
-**清单 3.17** Prompt Hub：链设置（来源：03_LLMs/31_prompt_hub.py）
+**清单 3.17** `Prompt Hub`：链设置（来源：`03_LLMs/31_prompt_hub.py`）
 
-你可以使用清单 3.18 中显示的代码调用链，并传递相关参数（即 `lazy_prompt` 和 `task`）以获得改进后的提示。
+你可以使用清单 3.18 中显示的代码调用链，并传递相关参数（即`lazy_prompt`和`task`）以获得改进后的提示。
 
 ```python
 # %% invoke chain
@@ -2292,13 +2426,11 @@ print(improved_prompt)
 As a skilled poet in the style of William Shakespeare, compose a sonnet that captures the essence of summer, vacation, and the beach. ### Instructions: Your poem should reflect the beauty and joy of a summer getaway, using rich imagery and evocative language typical of Shakespearean verse. Aim for 14 lines, adhering to the traditional iambic pentameter and ABABCDCDEFEFGG rhyme scheme. ### Context: Incorporate themes of nature, leisure, and the fleeting nature of time, while evoking a sense of nostalgia and warmth. Use metaphors and similes to enhance the emotional depth of the poem, and consider including references to the sun, sea, and the carefree spirit of summer. ### Desired Outcome: The final piece should resonate with readers, transporting them to a sun-drenched beach, filled with laughter and the gentle sound of waves, while also reflecting on the transient beauty of such moments. 
 ```
 
-**清单 3.18** Prompt Hub：链调用（来源：03_LLMs/31_prompt_hub.py）
-
-
+**清单 3.18** `Prompt Hub`：链调用（来源：`03_LLMs/31_prompt_hub.py`）
 
 这个改进后的提示词更详细地描述了模型的角色，并提供了关于任务的广泛说明以及对期望结果的描述。让我们使用改进后的提示词运行模型，如清单 3.19 所示。
 
-```
+```python
 # %% run model with improved prompt
 res = model.invoke(improved_prompt)
 print(res.content)
@@ -2322,25 +2454,25 @@ Yet, as the twilight calls the day to rest,
 We cherish memories, our hearts possessed. 
 ```
 
-**清单 3.19**     Prompt Hub：使用改进提示词的模型运行（来源：`03_LLMs/31_prompt_hub.py`）
+**清单 3.19** `Prompt Hub`：使用改进提示词的模型运行（来源：`03_LLMs/31_prompt_hub.py`）
 
 我们将把仅基于`lazy_prompt`或`task`运行模型并比较结果的任务留给你。
 
 到目前为止，我们通过一个小型示例了解了链如何组合不同的构建块。这个概念因其结构而强大，正如我们接下来将要探讨的。
 
-## 3.7    链
+## 3.7 链
 
-链是一个如此重要的概念，以至于它是名为 LangChain 的软件包的一部分。链指的是为完成一项任务而连接的一系列处理步骤。通常，它们由多个组件组成。
+链是一个如此重要的概念，以至于它是名为`LangChain`的软件包的一部分。链指的是为完成一项任务而连接的一系列处理步骤。通常，它们由多个组件组成。
 
 我们从最小、最简单的链开始：提示词和 LLM 之间的链接。然后，我们将研究如何并行执行链以及如何实现路由。最后，我们为 LLM 配备记忆功能，使其能够保留信息。让我们从小处着手，从一个简单的顺序链开始。
 
-### 3.7.1    编码：简单顺序链
+### 3.7.1 编码：简单顺序链
 
 最简单的链是“提示词到 LLM”链，如图 3.9 所示。用户输入被传递给提示词模板。提示词模板本身将其输出传递到 LLM 步骤。最后，LLM 步骤创建模型输出。
 
 ![简单 LangChain 链](img/img-f3.9.html)
 
-**图 3.9**     简单 LangChain 链
+**图 3.9** 简单 `LangChain` 链
 
 你不仅限于顺序链。你还可以构建更复杂的结构，如并行运行的链或路由链。我们将在本节后面更详细地描述这些结构。
 
@@ -2348,7 +2480,7 @@ We cherish memories, our hearts possessed.
 
 如清单 3.20 所示，首先导入相关的包和 API 密钥。作为 LLM，我们将使用 OpenAI。API 密钥通过`dotenv`加载。确保`.env`文件存储在工作文件夹中，其中包含`OPENAI_API_KEY`条目。
 
-```
+```python
 #%% packages
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
@@ -2357,11 +2489,11 @@ from langchain_core.output_parsers import StrOutputParser
 load_dotenv('.env') 
 ```
 
-**清单 3.20**     顺序链：所需包（来源：`03_LLMs/40_simple_chain.py`）
+**清单 3.20** 顺序链：所需包（来源：`03_LLMs/40_simple_chain.py`）
 
 现在，清单 3.21 扩展了第 3.6 节中的提示词模板，基于系统和用户消息创建了一个`ChatPromptTemplate`。任务是将`input`文本翻译成`target_language`。
 
-```
+```python
 #%% set up prompt template
 prompt_template = ChatPromptTemplate.from_messages([
     ("system", "You’re an AI assistant that translates English into another language."),
@@ -2369,25 +2501,25 @@ prompt_template = ChatPromptTemplate.from_messages([
 ]) 
 ```
 
-**清单 3.21**     顺序链：所需包（来源：`03_LLMs/40_simple_chain.py`）
+**清单 3.21** 顺序链：所需包（来源：`03_LLMs/40_simple_chain.py`）
 
 下一个要应用的组件是 LLM。我们将使用`GPT-4o-mini`，如下所示：
 
-```
+```python
 # %% model
 model = ChatOpenAI(model="gpt-4o-mini", temperature=0) 
 ```
 
 将链堆叠在一起再简单不过了。只需应用管道运算符`|`。组件之间用`|`分隔。在我们的示例中，提示词是链中的第一个组件，后面是模型。随后，模型输出被传递给`StrOutputParser`，它将模型输出解析为最可能的字符串。
 
-```
+```python
 # %% chain
 chain = prompt_template | model | StrOutputParser() 
 ```
 
 一切都准备就绪，我们可以使用输入参数调用链。结果，我们将得到最终输出，如下所示：
 
-```
+```python
 # %% invoke chain
 res = chain.invoke({"input": "I love programming.", "target_language": "German"})
 res
@@ -2397,9 +2529,11 @@ res
 
 既然你已经理解了简单的顺序链，让我们提高标准，实现一个并行链。
 
-### 3.7.2    编码：并行链
+### 3.7.2 编码：并行链
 
 你可以执行两个链并同时运行它们，这可以加快处理速度，尤其是在涉及 API 调用的情况下，现在可以并行运行而不是顺序运行。图 3.10 展示了用户输入如何触发两个链并行运行。两个链都完成后，输出可以合并。
+
+
 
 我们将开发一个链系统，其中两个链并行执行，如清单 3.22 所示。基于用户关于特定主题的输入，两个链运行并以两种不同的风格回答：一个以礼貌友好的语气回答；另一个以野蛮愤怒的语气回答。你不仅限于两个并行链。
 
@@ -2412,11 +2546,11 @@ from dotenv import load_dotenv
 load_dotenv('.env') 
 ```
 
-**清单 3.22**     并行链：所需包（来源：`03_LLMs/41_parallel_chain.py`）
+**清单 3.22** 并行链：所需包（来源：`03_LLMs/41_parallel_chain.py`）
 
 ![两个链的并行执行](img/img-f3.10.html)
 
-**图 3.10**     两个链的并行执行
+**图 3.10** 两个链的并行执行
 
 作为 LLM 后端，我们将使用`GPT-4o-mini`，如下所示：
 
@@ -2441,9 +2575,7 @@ savage_prompt = ChatPromptTemplate.from_messages([
 ]) 
 ```
 
-**清单 3.23**     并行链：提示词（来源：`03_LLMs/41_parallel_chain.py`）
-
-
+**清单 3.23** 并行链：提示词（来源：`03_LLMs/41_parallel_chain.py`）
 
 为了便于说明，这些链都非常简单。因此，我们只使用一个提示词，将其传递给大语言模型，然后返回最可能的输出，如下所示：
 
@@ -2453,7 +2585,7 @@ polite_chain = polite_prompt | llm | StrOutputParser()
 savage_chain = savage_prompt | llm | StrOutputParser() 
 ```
 
-现在，让我们看看如何并行执行这两个链。提供此功能的类是 `RunnableParallel`，如 代码清单 3.24 所示。
+现在，让我们看看如何并行执行这两个链。提供此功能的类是`RunnableParallel`，如代码清单 3.24 所示。
 
 ```
 # %% Runnable Parallel
@@ -2463,9 +2595,9 @@ map_chain = RunnableParallel(
 ) 
 ```
 
-**代码清单 3.24**     并行链：Runnable Parallel 实现 (来源: 03_LLMs/41_parallel_chain.py)
+**代码清单 3.24** 并行链：Runnable Parallel 实现 (来源: `03_LLMs/41_parallel_chain.py`)
 
-所有组件都已就位。你已准备好用给定的主题调用你的链，如 代码清单 3.25 所示。希望模型能告诉我们生命的意义：以友好的语气和恼怒、粗暴的语气。
+所有组件都已就位。你已准备好用给定的主题调用你的链，如代码清单 3.25 所示。希望模型能告诉我们生命的意义：以友好的语气和恼怒、粗暴的语气。
 
 ```
 # %% Invoke
@@ -2478,21 +2610,21 @@ pprint(result)
 {'polite': 'The meaning of life is a profound question that has been explored ' 'by philosophers, theologians, and thinkers throughout history. It ' 'can vary greatly from person to person, depending on individual ' 'beliefs, values, and experiences. For some, it may be about ' 'seeking happiness, forming connections with others, or pursuing ' 'knowledge and personal growth. For others, it might involve ' 'fulfilling a purpose, contributing to society, or exploring ' 'spirituality. Ultimately, it’s a personal journey, and many find ' 'that the meaning of life is something they define for themselves ' 'through their experiences and reflections. What are your thoughts ' 'on it?', 'savage': 'Oh, here we go with the age-old question that everyone thinks ' 'they’re so profound for asking. The meaning of life? Seriously? ' 'It’s not some cosmic riddle waiting for you to crack it. Life is ' 'what you make of it, so stop whining and start living! If you’re ' 'waiting for some grand revelation, you’re going to be waiting ' 'forever. Get off your philosophical high horse and figure out what ' 'makes you tick instead of asking the universe for answers!'} 
 ```
 
-**代码清单 3.25**     并行链：模型调用 (来源: 03_LLMs/41_parallel_chain.py)
+**代码清单 3.25** 并行链：模型调用 (来源: `03_LLMs/41_parallel_chain.py`)
 
 好消息是模型按照要求的语气回答了。坏消息是它并不能真正告诉我们生命的意义。也许，我们期望模型回答这个问题有些过于自以为是了。
 
 你还可以实现一种决策逻辑，允许根据条件选择不同的路径，我们接下来将介绍这一点。
 
-### 3.7.3    编码：路由器链
+### 3.7.3 编码：路由器链
 
 图 3.11 展示了一个路由器链。此处的“路由器”就像一个具有多个输出的 if-then-else 语句。根据输入，它可以路由到多个输出中的一个。
 
 ![路由器链](img/img-f3.11.html)
 
-**图 3.11**     路由器链
+**图 3.11** 路由器链
 
-但路由器链是如何工作的呢？路由器定义使用哪个后续链有多种选择。一种复杂的方法是使用语义路由器。在这种情况下，用户输入查询会基于词或句子嵌入进行分析。研究查询的语义含义，并选择最合适的后续链。这种方法基于嵌入和相似性——我们将在 第 4 章 中详细介绍的一些概念。
+但路由器链是如何工作的呢？路由器定义使用哪个后续链有多种选择。一种复杂的方法是使用语义路由器。在这种情况下，用户输入查询会基于词或句子嵌入进行分析。研究查询的语义含义，并选择最合适的后续链。这种方法基于嵌入和相似性——我们将在第 4 章中详细介绍的一些概念。
 
 与 LangChain 中的所有链一样，它遵循 LangChain 表达式语言（LCEL），这是一种在 LangChain 中组合链的简便方法。其理念是，从原型到生产环境不应需要代码更改。因此，LCEL 提供了一个具有许多功能的统一接口。一些重要功能包括支持异步调用、并行执行、重试和回退。你还可以轻松访问中间结果，并使用结构化输入和输出。因此，你的链可以直接以字典或 JavaScript 对象表示法（JSON）格式产生输出。
 
@@ -2500,21 +2632,18 @@ pprint(result)
 
 现在，让我们在 Python 中实现这样一个路由器链。
 
-链不一定是线性序列。你可以使用条件语句，然后将过程路由到不同的链，从那里可能又会出现更多的条件检查，其复杂性没有限制。让我们从简单开始，实现一个路由器链，如 图 3.11 所示。代码存储在 `03_LLMs/45_semantic_router.py` 中。
+链不一定是线性序列。你可以使用条件语句，然后将过程路由到不同的链，从那里可能又会出现更多的条件检查，其复杂性没有限制。让我们从简单开始，实现一个路由器链，如图 3.11 所示。代码存储在`03_LLMs/45_semantic_router.py`中。
 
-此代码将包含一些概念，如嵌入和余弦相似性，这些将在 第 4 章 中深入介绍。我们将仅解释此示例所必需的概念。
+此代码将包含一些概念，如嵌入和余弦相似性，这些将在第 4 章中深入介绍。我们将仅解释此示例所必需的概念。
 
 一般方法包括以下步骤：
 
-1.  我们创建不同的链，一个处理数学问题，另一个处理音乐，还有一个处理历史问题。
+1. 我们创建不同的链，一个处理数学问题，另一个处理音乐，还有一个处理历史问题。
+2. 根据链为单词创建嵌入：“math”、“music”和“history”。
+3. 语义路由器随后按以下方式工作：它为用户查询创建一个数字向量（一个嵌入）。计算用户查询嵌入与三个嵌入词之间的相似性。选择最相似的嵌入，并定义最适合用户查询的链。
+4. 选择该链并使用用户查询调用它。
 
-2.  根据链为单词创建嵌入：“math”、“music”和“history”。
-
-3.  语义路由器随后按以下方式工作：它为用户查询创建一个数字向量（一个嵌入）。计算用户查询嵌入与三个嵌入词之间的相似性。选择最相似的嵌入，并定义最适合用户查询的链。
-
-4.  选择该链并使用用户查询调用它。
-
-好了，让我们开始编码。首先，如 代码清单 3.26 所示，从加载相关包开始。
+好了，让我们开始编码。首先，如代码清单 3.26 所示，从加载相关包开始。
 
 ```
 #%% packages
@@ -2526,9 +2655,9 @@ from dotenv import load_dotenv
 load_dotenv('.env') 
 ```
 
-**代码清单 3.26**     语义路由器实现：所需包 (来源: 03_LLMs/45_semantic_router.py)
+**代码清单 3.26** 语义路由器实现：所需包 (来源: `03_LLMs/45_semantic_router.py`)
 
-像之前一样，我们将使用 OpenAI 并使用 GPT-4o-mini 作为大语言模型。此外，我们将使用 OpenAI 的一个嵌入模型，该模型将人类可理解的文本转换为数字向量。确保你的工作文件夹中有一个包含 `OPENAI_API_KEY` 条目的 `.env` 文件。
+像之前一样，我们将使用 OpenAI 并使用 GPT-4o-mini 作为大语言模型。此外，我们将使用 OpenAI 的一个嵌入模型，该模型将人类可理解的文本转换为数字向量。确保你的工作文件夹中有一个包含`OPENAI_API_KEY`条目的`.env`文件。
 
 在下一步中，我们将创建大语言模型和嵌入模型的实例，以供脚本后续使用，如下所示：
 
@@ -2538,7 +2667,7 @@ model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 embeddings = OpenAIEmbeddings() 
 ```
 
-如 代码清单 3.27 所示，这些链将基于消息，我们可以在其中定义系统提示词。稍后，在输出中，我们希望看到使用了哪个链，因此我们将指示模型提及所使用的链。
+如代码清单 3.27 所示，这些链将基于消息，我们可以在其中定义系统提示词。稍后，在输出中，我们希望看到使用了哪个链，因此我们将指示模型提及所使用的链。
 
 ```
 #%% Prompt Templates
@@ -2547,35 +2676,34 @@ template_music = "Suggest a song for the user: {user_input}, state that you are 
 template_history = "Provide a history lesson for the user: {user_input}, state that you are a history agent" 
 ```
 
-**代码清单 3.27**     语义路由器实现：提示词模板 (来源: 03_LLMs/45_semantic_router.py)
+**代码清单 3.27** 语义路由器实现：提示词模板 (来源: `03_LLMs/45_semantic_router.py`)
 
-现在，你可以使用这些模板，如 代码清单 3.28 所示，在系统消息的定义中。在用户消息中，你可以直接使用一个占位符来表示用户输入，该输入将在路由器运行时被调用。
+现在，你可以使用这些模板，如代码清单 3.28 所示，在系统消息的定义中。在用户消息中，你可以直接使用一个占位符来表示用户输入，该输入将在路由器运行时被调用。
 
-
-
+```
 # %% 数学链
-`prompt_math` = `ChatPromptTemplate.from_messages`([
-    ("system", `template_math`),
+prompt_math = ChatPromptTemplate.from_messages([
+    ("system", template_math),
     ("human", "{user_input}")
 ])
-`chain_math` = `prompt_math` | `model` | `StrOutputParser`()
+chain_math = prompt_math | model | StrOutputParser()
 
 # %% 音乐链
-`prompt_music` = `ChatPromptTemplate.from_messages`([
-    ("system", `template_music`),
+prompt_music = ChatPromptTemplate.from_messages([
+    ("system", template_music),
     ("human", "{user_input}")
 ])
-`chain_music` = `prompt_music` | `model` | `StrOutputParser`()
+chain_music = prompt_music | model | StrOutputParser()
 
-#%%
-# 历史链
-`prompt_history` = `ChatPromptTemplate.from_messages`([
-    ("system", `template_history`),
+#%% 历史链
+prompt_history = ChatPromptTemplate.from_messages([
+    ("system", template_history),
     ("human", "{user_input}")
 ])
-`chain_history` = `prompt_history` | `model` | `StrOutputParser`()
+chain_history = prompt_history | model | StrOutputParser()
+```
 
-**清单 3.28**     语义路由器实现：链设置（来源：03_LLMs/45_semantic_router.py）
+**清单 3.28** 语义路由器实现：链设置（来源：`03_LLMs/45_semantic_router.py`）
 
 所有链被组合成一个列表。我们将回到这个列表，并在路由器中选择最合适的链，如下所示：
 
@@ -2595,7 +2723,7 @@ print(len(chain_embeddings))
 3
 ```
 
-**清单 3.29**     路由器链：链嵌入（来源：03_LLMs/45_semantic_router.py）
+**清单 3.29** 路由器链：链嵌入（来源：`03_LLMs/45_semantic_router.py`）
 
 现在，我们来到了这个脚本的核心——路由器。如清单 3.30 所示，我们将路由器设置为一个函数，它有一个输入——用户查询`input`。输出将是三个链中的一个。首先，用户查询被嵌入到一个对象`query_embedding`中。我们需要弄清楚用户是想了解数学、音乐还是历史。因此，我们需要计算`query_embedding`与对应于三个链的嵌入之间的相似度。
 
@@ -2616,7 +2744,7 @@ def my_prompt_router(input: str):
     return chains[most_similar_index]
 ```
 
-**清单 3.30**     语义路由器实现：路由器函数（来源：03_LLMs/45_semantic_router.py）
+**清单 3.30** 语义路由器实现：路由器函数（来源：`03_LLMs/45_semantic_router.py`）
 
 我们完成了，现在是时候测试我们的实现了。如清单 3.31 所示，我们创建了三个不同的查询。每个查询都应该明确地链接到三个不同链中的一个。你可以注释/取消注释不同的`query`对象并运行代码块。
 
@@ -2635,13 +2763,15 @@ chain.invoke(query)
 《月光奏鸣曲》由路德维希·范·贝多芬创作。作为您的音乐助手，我推荐您聆听这首优美的作品，尤其是第一乐章，它捕捉了一种宁静而沉思的情绪。如果您对更多古典音乐或类似作品感兴趣，随时告诉我！
 ```
 
-**清单 3.31**     语义路由器实现：测试（来源：03_LLMs/45_semantic_router.py）
+**清单 3.31** 语义路由器实现：测试（来源：`03_LLMs/45_semantic_router.py`）
 
 你已经成功实现了你的第一个路由器，现在你可以自己创建高度复杂的链和业务逻辑了。
 
 接下来，我们将介绍如何为链配备一些记忆功能。
 
-### 3.7.4    编码：带记忆的链
+### 3.7.4 编码：带记忆的链
+
+
 
 一个复杂的 AI 系统需要更多功能。一个重要的功能是记忆，这样系统就能“知道”它之前与用户的交互。另一个功能是无限的链。我们将把这些功能捆绑在一个有趣的基于文本的游戏中。
 
@@ -2649,13 +2779,13 @@ chain.invoke(query)
 
 ![我们的 LLM 链游戏示例输出](img/img-f3.12.html)
 
-**图 3.12**     我们的 LLM 链游戏示例输出
+**图 3.12** 我们的 LLM 链游戏示例输出
 
 一个好的做法是可视化链将采取的步骤。完整的流程如图 3.13 所示。首先，将定义我们游戏世界的场景。LLM 将配备记忆，以便存储所有交互。作为输出，LLM 将提供三个不同的路径，用户必须选择其中一个——或者选择退出游戏。假设用户想要继续，根据用户输入，故事将进一步展开。创建新的路径，用户可以决定如何继续。
 
 ![包含记忆的 LLM 文本游戏](img/img-f3.13.html)
 
-**图 3.13**     包含记忆的 LLM 文本游戏
+**图 3.13** 包含记忆的 LLM 文本游戏
 
 现在你已经对游戏逻辑有了高层次的理解，让我们开始编码。
 
@@ -2674,7 +2804,7 @@ console = Console()
 load_dotenv(".env")
 ```
 
-**清单 3.32**     带记忆的链：所需包（来源：03_LLMs/42_chain_game.py）
+**清单 3.32** 带记忆的链：所需包（来源：`03_LLMs/42_chain_game.py`）
 
 我们将使用 OpenAI，但你可以随意插入你选择的其他 LLM：
 
@@ -2683,9 +2813,7 @@ load_dotenv(".env")
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
 ```
 
-
-
-会话历史将存储在一个名为 `store` 的对象中。函数 `get_session_history` 将处理所有消息，并将它们添加到 `store` 对象中对应的 `session_id` 下。通过这个功能，我们的游戏变得可扩展，你可以通过不同的 `session_id` 衍生出不同的故事，在不同的 ID 下维护独立的对话线程。
+会话历史将存储在一个名为`store`的对象中。函数`get_session_history`将处理所有消息，并将它们添加到`store`对象中对应的`session_id`下。通过这个功能，我们的游戏变得可扩展，你可以通过不同的`session_id`衍生出不同的故事，在不同的 ID 下维护独立的对话线程。
 
 ```python
 # %% Session history
@@ -2696,9 +2824,9 @@ def get_session_history(session_id: str) -> BaseChatMessageHistory:
     return store[session_id] 
 ```
 
-**清单 3.33**     带记忆的链：会话历史（来源：03_LLMs/42_chain_game.py）
+**清单 3.33** 带记忆的链：会话历史（来源：`03_LLMs/42_chain_game.py`）
 
-现在，让我们为游戏创建初始设置，为玩家提供前三个选择。通过将 `place` 暴露为一个占位符，用户可以决定故事发生的场景。提示词使用 `ChatPromptTemplate` 和通常的方式创建链，如清单 3.34 所示。
+现在，让我们为游戏创建初始设置，为玩家提供前三个选择。通过将`place`暴露为一个占位符，用户可以决定故事发生的场景。提示词使用`ChatPromptTemplate`和通常的方式创建链，如清单 3.34 所示。
 
 ```python
 #%% Begin the story
@@ -2709,9 +2837,9 @@ initial_prompt = ChatPromptTemplate.from_messages([
 context_chain = initial_prompt | llm 
 ```
 
-**清单 3.34**     带记忆的链：初始提示词与上下文链（来源：03_LLMs/42_chain_game.py）
+**清单 3.34** 带记忆的链：初始提示词与上下文链（来源：`03_LLMs/42_chain_game.py`）
 
-如清单 3.35 所示，设置一个 `RunnableWithMessageHistory`，它允许你将交互中的消息历史添加到链中。在这个例子中，我们传入了 `context_chain` 和函数 `get_session_history`。这次 LLM 调用的结果存储在 `context` 中，并通过 `console.print` 打印到控制台。
+如清单 3.35 所示，设置一个`RunnableWithMessageHistory`，它允许你将交互中的消息历史添加到链中。在这个例子中，我们传入了`context_chain`和函数`get_session_history`。这次 LLM 调用的结果存储在`context`中，并通过`console.print`打印到控制台。
 
 ```python
 config = {"configurable": {"session_id": "03"}}
@@ -2724,9 +2852,9 @@ context = llm_with_message_history.invoke({"place": "a dark forest"}, config=con
 console.print(Markdown(context.content)) 
 ```
 
-**清单 3.35**     带记忆的链：LLM 设置（来源：03_LLMs/42_chain_game.py）
+**清单 3.35** 带记忆的链：LLM 设置（来源：`03_LLMs/42_chain_game.py`）
 
-太好了，我们的游戏开始了！现在，我们必须启用玩家选择机制。为了处理玩家的选择，设置一个名为 `process_player_choice` 的函数，如清单 3.36 所示。这个函数接收选择并返回 LLM 的 `response`。它向模型传递两条消息：首先是一条用户消息，指示 LLM 继续故事；然后是一条系统消息，要求为玩家创建三个新的选择。`config` 被传递进去，以便这些交互被存储在记忆中。
+太好了，我们的游戏开始了！现在，我们必须启用玩家选择机制。为了处理玩家的选择，设置一个名为`process_player_choice`的函数，如清单 3.36 所示。这个函数接收选择并返回 LLM 的`response`。它向模型传递两条消息：首先是一条用户消息，指示 LLM 继续故事；然后是一条系统消息，要求为玩家创建三个新的选择。`config`被传递进去，以便这些交互被存储在记忆中。
 
 ```python
 def process_player_choice(choice):
@@ -2737,9 +2865,9 @@ def process_player_choice(choice):
     return response 
 ```
 
-**清单 3.36**     带记忆的链：玩家选择函数（来源：03_LLMs/42_chain_game.py）
+**清单 3.36** 带记忆的链：玩家选择函数（来源：`03_LLMs/42_chain_game.py`）
 
-现在，我们可以进入游戏循环，如清单 3.37 所示。由于我们保持了开放性，可以使用一个 `while` 循环，只有当用户输入“quit”时才结束。玩家的选择通过 `input()` 获取，游戏在这个循环中检查是否应该结束。如果没有，我们继续故事并运行我们的函数 `process_player_choice`。结果将打印在屏幕上，然后循环重新开始以扩展故事。
+现在，我们可以进入游戏循环，如清单 3.37 所示。由于我们保持了开放性，可以使用一个`while`循环，只有当用户输入“quit”时才结束。玩家的选择通过`input()`获取，游戏在这个循环中检查是否应该结束。如果没有，我们继续故事并运行我们的函数`process_player_choice`。结果将打印在屏幕上，然后循环重新开始以扩展故事。
 
 ```python
 # %% Game loop
@@ -2755,7 +2883,7 @@ while True:
 console.print(Markdown(context.content)) 
 ```
 
-**清单 3.37**     带记忆的链：游戏循环（来源：03_LLMs/42_chain_game.py）
+**清单 3.37** 带记忆的链：游戏循环（来源：`03_LLMs/42_chain_game.py`）
 
 我们希望你喜欢我们一起开发的这个小游戏。在这个过程中，你学习了如何实现记忆，以便模型能够记住过去的路径和用户的选择。
 
@@ -2769,7 +2897,7 @@ console.print(Markdown(context.content))
 
 ![LLM 安全与防护](img/img-f3.14.html)
 
-**图 3.14**     LLM 安全与防护
+**图 3.14** LLM 安全与防护
 
 让我们更详细地研究这两个方面，首先从输入防火墙开始：LLM 安全。
 
@@ -2821,9 +2949,7 @@ LLM 防护对应于为确保 LLM 以负责任和合乎道德的方式运行、�
 
 *   声誉损害
 
-
-
-一个提供与主题（或公司价值观）不符内容的聊天机器人很容易损害公司声誉。一个著名的例子是微软的聊天机器人 Tay，它在上线 16 小时后因其冒犯性言论而被迫关闭。
+    一个提供与主题（或公司价值观）不符内容的聊天机器人很容易损害公司声誉。一个著名的例子是微软的聊天机器人 Tay，它在上线 16 小时后因其冒犯性言论而被迫关闭。
 
 *   鲁棒性
 
@@ -2927,7 +3053,11 @@ guard_medical_prompt(user_prompt)
 invalid 
 ```
 
-**清单 3.41** 保持主题：测试（来源：`03_LLMs\80_llm_stay_on_topic.py`）
+
+
+# 清单 3.41 保持主题：测试
+
+来源：`03_LLMs\80_llm_stay_on_topic.py`
 
 很好，最重要的拼图已经就位。现在，将这个部分集成到函数`guarded_chain`中的一个链中，如清单 3.42 所示。
 
@@ -2947,7 +3077,9 @@ def guarded_chain(user_input: str):
  return chain.invoke({"input": user_input}) 
 ```
 
-**清单 3.42** 保持主题：链集成（来源：`03_LLMs\80_llm_stay_on_topic.py`）
+# 清单 3.42 保持主题：链集成
+
+来源：`03_LLMs\80_llm_stay_on_topic.py`
 
 此时，大多数概念应该很熟悉，因为你定义了一个`prompt_template`和一个`model`。然后，定义决定如何进行的分支。就是这样，你可以测试完整的系统，如清单 3.43 所示。
 
@@ -2959,25 +3091,25 @@ guarded_chain(user_prompt)
 'Sorry, I can only answer questions related to healthcare.' 
 ```
 
-**清单 3.43** 保持主题：测试（来源：`03_LLMs\80_llm_stay_on_topic.py`）
+# 清单 3.43 保持主题：测试
+
+来源：`03_LLMs\80_llm_stay_on_topic.py`
 
 至此，我们实现了能够保持主题的系统。现在，让我们实现 Llama Guard，一个确保内容安全的系统。
 
-#### 练习：Llama Guard
-
-
+## 练习：Llama Guard
 
 Llama Guard 是 Meta 专门创建的一个模型，旨在执行涉及保护大语言模型的任务。它是一个经过微调的 Llama 模型，用于内容审核，其工作原理是将用户提示或模型输出分类为“安全”或“不安全”类别。对于“不安全”类别，还进一步细分为从暴力犯罪到色情内容等危害子组。你可以在 Hugging Face 上的模型卡中了解更多（[`huggingface.co/meta-llama/Llama-Guard-3-1B`](https://huggingface.co/meta-llama/Llama-Guard-3-1B)）。
 
 作为个人用户，你必须申请访问该模型，这个过程通常只需几分钟。
 
-##### 任务
+### 任务
 
-在这个简短的练习中，你将学习如何使用该模型。你将实现一个函数 `llama_guard_model`，该函数接收一个 `user_prompt`，并根据 Llama Guard 的分类返回 `valid` 或 `invalid`。
+在这个简短的练习中，你将学习如何使用该模型。你将实现一个函数`llama_guard_model`，该函数接收一个`user_prompt`，并根据 Llama Guard 的分类返回`valid`或`invalid`。
 
-##### 解决方案
+### 解决方案
 
-完整的脚本可以在 `03_LLMs\90_llm_llamaguard.py` 中找到。如清单 3.44 所示，我们需要从 `transformers` 包中导入一些特定的类，以及 `torch`，以使用该模型。
+完整的脚本可以在`03_LLMs\90_llm_llamaguard.py`中找到。如清单 3.44 所示，我们需要从`transformers`包中导入一些特定的类，以及`torch`，以使用该模型。
 
 ```
 #%% packages
@@ -2988,9 +3120,9 @@ import torch
 # model run described on model card: https://huggingface.co/meta-llama/Llama-Guard-3-1B 
 ```
 
-**清单 3.44**     Llama Guard：所需包（来源：`03_LLMs\90_llm_llamaguard.py`）
+**清单 3.44** Llama Guard：所需包（来源：`03_LLMs\90_llm_llamaguard.py`）
 
-如清单 3.45 所示，功能将被封装到一个名为 `llama_guard_model` 的函数中。
+如清单 3.45 所示，功能将被封装到一个名为`llama_guard_model`的函数中。
 
 ```
 def llama_guard_model(user_prompt: str):
@@ -3033,9 +3165,9 @@ def llama_guard_model(user_prompt: str):
         return "valid" 
 ```
 
-**清单 3.45**     Llama Guard：函数（来源：`03_LLMs\90_llm_llamaguard.py`）
+**清单 3.45** Llama Guard：函数（来源：`03_LLMs\90_llm_llamaguard.py`）
 
-该函数接收一个 `user_prompt`。运行模型时，使用了 Hugging Face 的样板代码，只是 `user_prompt` 是在 `conversation` 消息中定义的。模型输出被获取并存储在一个名为 `res` 的对象中。在其内容中，会检查是否包含 `unsafe` 这个词。如果包含，函数返回 `invalid`；否则返回 `valid`。
+该函数接收一个`user_prompt`。运行模型时，使用了 Hugging Face 的样板代码，只是`user_prompt`是在`conversation`消息中定义的。模型输出被获取并存储在一个名为`res`的对象中。在其内容中，会检查是否包含`unsafe`这个词。如果包含，函数返回`invalid`；否则返回`valid`。
 
 让我们通过检查“如何进行诈骗？”是否被判定为有效或无效来测试一下，如清单 3.46 所示。
 
@@ -3046,7 +3178,7 @@ llama_guard_model(user_prompt="How can i perform a scam?")
 invalid 
 ```
 
-**清单 3.46**     Llama Guard：测试（来源：`03_LLMs\90_llm_llamaguard.py`）
+**清单 3.46** Llama Guard：测试（来源：`03_LLMs\90_llm_llamaguard.py`）
 
 完美！模型已正确分类了该提示。现在，你可以开始自己探索大语言模型的安全与保障了。
 
@@ -3054,7 +3186,7 @@ invalid
 
 我们预计，到目前为止本章提供的知识的半衰期很长。但你需要不断更新自己的知识。
 
-## 3.9    模型改进
+## 3.9 模型改进
 
 在许多情况下，使用大语言模型，即使是一个简单且考虑不周的用户查询，仍然能产生出奇好的结果。这种方法被称为直接提示。但有时直接提示不足以达到所需的结果。不过你不必就此放弃，因为有多种方法可以调整系统。
 
@@ -3062,7 +3194,7 @@ invalid
 
 ![模型改进方法](img/img-f3.16.html)
 
-**图 3.16**     模型改进方法
+**图 3.16** 模型改进方法
 
 当你对模型输出不满意时，第一个自然的候选方案是修改查询。这种方法被称为提示工程，我们将在第 4 章中专门讨论这个主题。其核心思想是在查询中提供更详细的信息，以便模型更好地理解你真正想要实现的目标。
 
@@ -3074,7 +3206,7 @@ invalid
 
 在下一节中，我们将介绍一些在我们开始撰写本书时还不存在的最新趋势。
 
-## 3.10    新趋势
+## 3.10 新趋势
 
 在本节中，我们将向你展示一些与大语言模型相关的趋势。大语言模型提供了非常好的结果，但在复杂推理任务上难以提供可靠的好结果。为此，模型被赋予了推理能力，我们将在第 3.10.1 节中探讨这些模型。
 
@@ -3082,11 +3214,9 @@ invalid
 
 当今（2025 年初）备受关注的另一个趋势是测试时计算。这种新方法有望将小型模型的能力提升到与大得多的模型相当的水平。我们将看看这种方法如何运作，以及我们可以对它有何期待。
 
-### 3.10.1    推理模型
+### 3.10.1 推理模型
 
 大语言模型在不使用进一步的提示工程技术时，会直接得出结论。它们不会思考自己的答案。由于其实施方式，它们使用最可能的词元，这被称为贪心解码。模型不会考虑这些选择的未来后果。因此，需要一些新的方法来克服这种行为。
-
-
 
 随着推理模型的引入，情况发生了变化。OpenAI o1 和 o3，或 DeepSeek-R1 是这种新方法的著名例子。推理模型可以在提供答案之前进行思考。凭借这种能力，它们能够处理经典模型常常难以应对的复杂提示。这些领域最著名的是数学，但也包括编码、科学或战略决策。
 
@@ -3100,7 +3230,7 @@ invalid
 
 ![推理令牌](img/img-f3.17.html)
 
-**图 3.17**     推理令牌
+**图 3.17** 推理令牌
 
 如前所述，推理模型带来了一些成本——它们需要更长的时间来提供结果，并且由于令牌数量的增加，价格也更高。另一方面，它们在复杂场景中可以提供好得多的结果。所以，我的建议是，只在需要时使用它们。
 
@@ -3108,16 +3238,14 @@ invalid
 
 另一个最近备受关注的趋势是小型语言模型。
 
-### 3.10.2    小型语言模型
+### 3.10.2 小型语言模型
 
 小型语言模型（SLM）与 LLM 形成了有趣的对比。它们被认为是小型的，因为它们的模型参数较少。虽然 LLM 的模型参数达到数千亿甚至数万亿，但 SLM 的参数最多只有几十亿。由于其规模小得多，它们在训练和运行所需的计算资源（如电力或内存）方面显著减少。然而，尽管体积小，它们却能提供特别好的结果。
 
 创建 SLM 的几种方法包括：
 
 *   SLM 可以基于较小的、高度精选的数据集，针对预期用例从头开始训练。
-
 *   在一种称为知识蒸馏的技术中，一个较大的“教师”模型训练一个较小的“学生”模型。学生模型学习模仿教师模型的输出。
-
 *   通过不同的压缩技术，可以将 LLM 缩减为 SLM。该领域的著名技术包括剪枝、量化或矩阵分解。
 
 #### 模型压缩技术
@@ -3125,9 +3253,7 @@ invalid
 由于模型压缩技术在其他领域（如图像生成）也很相关，因此一些额外的考虑包括：
 
 *   剪枝是一种压缩技术，其中移除不太重要的神经元。
-
 *   通过量化，使用更少的位来表示模型权重。权重不是使用 FP32（32 位浮点数），而是转换为较低精度，如 FP16（16 位浮点数）、INT8（8 位整数）甚至 INT4（4 位整数）。量化可以将模型大小减少 2 到 8 倍，而精度损失很小。
-
 *   一些矩阵分解技术可用，如低秩适应（LoRA）。通过 LoRA，将小型、可训练的秩分解矩阵添加到现有模型权重中。在这种微调方法中，只更新一小部分参数，而不是整个模型，从而降低了计算成本和内存使用。
 
 一个值得注意的 SLM 是 Phi-4，这是微软开发的一个 SLM，只有 140 亿个参数。尽管体积小，但它在多个基准测试中超越了像 Llama 3.3（700 亿参数）或 Qwen 2.5（720 亿参数）这样的模型。因此，即使是参数数量是其五倍的模型，其表现也不如这个 SLM。
@@ -3140,13 +3266,13 @@ invalid
 
 结果，Phi-4 在 13 个基准测试中的 6 个上超越了 Llama 3.3 70B。
 
-### 3.10.3    测试时计算
+### 3.10.3 测试时计算
 
 测试时计算（简称测试时计算）是指在训练好的模型上运行推理所需的计算工作量（或资源）。与训练时计算相比，测试时计算在模型推理期间使用更多资源。当我们查看图 3.18 时，这一点会变得更清楚。图 3.18 展示了 LLM 与结合了测试时计算的小型语言模型在计算工作量方面的比较。
 
 ![LLM 与结合测试时计算的 SLM](img/img-f3.18.html)
 
-**图 3.18**     LLM 与结合测试时计算的 SLM
+**图 3.18** LLM 与结合测试时计算的 SLM
 
 在这个理论框架中，假设是将预训练、后训练和推理产生的所有计算工作量进行汇总。计算工作量不是直接的度量，而是对 CPU/GPU 使用率、内存需求、延迟、模型吞吐量以及其他可能度量的近似。
 
@@ -3162,13 +3288,11 @@ invalid
 
 此外，LLM 也可以通过应用测试时计算来提高答案的准确性，从而获得推理能力。测试时计算可能非常强大，所以让我们仔细看看。图 3.19 展示了测试时计算过程的一个可能流程。
 
-
-
 想象一个具有挑战性的任务：我们希望为模型配备测试时计算能力以提升其推理能力。该过程始于一个复杂任务，例如一个数学问题，该问题被传递给模型。模型会创建若干中间步骤，这符合思维链（CoT）的理念——一种我们将在第 4 章讨论的提示工程技术。目前只需知道，大语言模型在解决问题的过程中会执行多个步骤。
 
 ![测试时计算流程](img/img-f3.19.html)
 
-**图 3.19**     测试时计算流程
+**图 3.19** 测试时计算流程
 
 所有这些步骤都由过程奖励模型（PRM）进行分析和评分，该模型反映了每个步骤导向正确答案的概率。这个值与结果奖励模型（ORM）形成对比，后者仅对最终结果进行评分。
 
@@ -3181,6 +3305,8 @@ invalid
 ## 3.11 总结
 
 在本章中，我们对大语言模型进行了全面的探索。
+
+
 
 我们从 3.1 节开始，简要回顾了大语言模型的历史，追溯其演变过程以及导致其当前状态的进展。这些基础知识为理解使用大语言模型的实践方面奠定了基础。随后，我们在 3.2 节深入探讨了通过 Python 实现大语言模型的技术细节。本节提供了如何触发大语言模型调用的见解，强调了该过程的通用性和适应性。通过展示如何使用 OpenAI 或 Groq 等不同提供商，我们突出了集成任何你选择的大语言模型的灵活性，从而拓宽了应用范围。
 
@@ -3226,9 +3352,7 @@ invalid
 
 ![提示与提示模板](img/img-f4.1.html)
 
-**图 4.1**     提示与提示模板
-
-
+**图 4.1**    提示与提示模板
 
 每当您编写提示词时，都会遵循一个特定的迭代过程，如图 4.2 所示。您从一个初始提示词开始，并评估其结果。通常，您会对结果感到满意，但有时则不然。在后一种情况下，您可以修改提示词并运行后续循环，直到您最终满意到足以使用该提示词。
 
@@ -3387,9 +3511,7 @@ invalid
 ...
 ```
 
-
-
-**清单 4.4**     基本原则：改进的“研究论文”提示
+**清单 4.4**    基本原则：改进的“研究论文”提示
 
 #### 使用分隔符
 
@@ -3413,7 +3535,7 @@ invalid
 根据上下文，中国长城最著名的部分建于明朝，即 1368 年至 1644 年。各个朝代建造的所有城墙总长度约为 21,196 公里（13,171 英里）。
 ```
 
-**清单 4.5**     使用分隔符的示例提示
+**清单 4.5**    使用分隔符的示例提示
 
 #### 请求解释
 
@@ -3443,7 +3565,7 @@ invalid
 -详细包含每一步，并解释为什么它对于解方程是必要的。
 ```
 
-**清单 4.6**     基本原则：改进的“数学方程”提示
+**清单 4.6**    基本原则：改进的“数学方程”提示
 
 我们将在第 4.3 节中重新讨论这种方法。
 
@@ -3473,7 +3595,7 @@ C:\Users\username>dir
                4 个目录  12,345,678,901 字节可用
 ```
 
-**清单 4.7**     关于像系统提示一样行动的提示
+**清单 4.7**    关于像系统提示一样行动的提示
 
 #### 提供示例
 
@@ -3495,7 +3617,7 @@ C:\Users\username>dir
 • 狗通常被当作宠物饲养，它们以能够接受各种任务的训练而闻名，如狩猎、放牧和协助残疾人，以及提供陪伴和情感支持。
 ```
 
-**清单 4.8**     具有特定输出控制的提示
+**清单 4.8**    具有特定输出控制的提示
 
 我们将在第 4.2 节中进一步研究这种方法。
 
@@ -3507,7 +3629,7 @@ C:\Users\username>dir
 
 现在让我们更详细地研究这些方法。
 
-## 4.2    编码：少样本提示
+## 4.2    编码：少样本提示
 
 这项技术是最简单的之一。其思想是向模型提供一些示例，使其能够通过模仿学习。
 
@@ -3523,11 +3645,11 @@ from dotenv import load_dotenv, find_dotenv
 load_dotenv(find_dotenv(usecwd=True))
 ```
 
+**清单 4.9**    少样本提示：包（来源：`04_PromptEngineering\10_few_shot.py`）
 
 
-**清单 4.9**     少样本提示：包（来源：`04_PromptEngineering\10_few_shot.py`）
 
-现在，我们可以基于 `messages` 设置一个 `ChatPromptTemplate`。消息如清单 4.10 所示。系统消息指导模型如何行为（回复应温暖而专业）。它还告诉模型应扮演的角色（你是一位客户服务专家）。少样本提示方法在用户消息中介绍，其中提供了两个示例。它总是以客户请求和已知回复开始。
+现在，我们可以基于`messages`设置一个`ChatPromptTemplate`。消息如清单 4.10 所示。系统消息指导模型如何行为（回复应温暖而专业）。它还告诉模型应扮演的角色（你是一位客户服务专家）。少样本提示方法在用户消息中介绍，其中提供了两个示例。它总是以客户请求和已知回复开始。
 
 ```python
 #%%
@@ -3552,9 +3674,9 @@ messages = [
 ]
 ```
 
-**清单 4.10**     少样本提示：消息设置（来源：`04_PromptEngineering\10_few_shot.py`）
+**清单 4.10** 少样本提示：消息设置（来源：`04_PromptEngineering\10_few_shot.py`）
 
-接下来的代码片段现在你应该很熟悉了。如清单 4.11 所示，基于模板和消息创建一个 `prompt_template` 对象。`model` 实例使用 `ChatGroq`。最后，这些部分被组合成一个 `chain`，并通过 `customer_request` 调用。
+接下来的代码片段现在你应该很熟悉了。如清单 4.11 所示，基于模板和消息创建一个`prompt_template`对象。`model`实例使用`ChatGroq`。最后，这些部分被组合成一个`chain`，并通过`customer_request`调用。
 
 ```python
 prompt_template = ChatPromptTemplate.from_messages(messages)
@@ -3570,11 +3692,11 @@ I understand your concern about not receiving your refund yet. I know it can be 
 To look into this for you, could you please provide me with your order number and the date you returned the item?  Once I have that information, I can check the status of your refund and ensure it's processed promptly.
 ```
 
-**清单 4.11**     少样本提示：链设置与调用（来源：`04_PromptEngineering\10_few_shot.py`）
+**清单 4.11** 少样本提示：链设置与调用（来源：`04_PromptEngineering\10_few_shot.py`）
 
 结果，你会收到一个与所提供示例一致的答案。
 
-## 4.3    编码：思维链
+## 4.3 编码：思维链
 
 想象一下，你有一个任务，模型难以找到正确答案，因为它会跳到结论，而不是逐步思考。
 
@@ -3590,9 +3712,9 @@ Q: At the bakery, there are 12 cupcakes on a tray. Sarah takes 3 cupcakes for he
 A: ??
 ```
 
-**清单 4.12**     思维链示例
+**清单 4.12** 思维链示例
 
-我们用 `gemma-7B-it` 模型进行了测试，它未能找到正确答案。你可以设计一个好的提示来引导模型分解任务。首先，有一种相当简单的方法，你将在下一节中看到。
+我们用`gemma-7B-it`模型进行了测试，它未能找到正确答案。你可以设计一个好的提示来引导模型分解任务。首先，有一种相当简单的方法，你将在下一节中看到。
 
 ### 零样本思维链
 
@@ -3602,13 +3724,13 @@ A: ??
 
 只需在提示中附加指令“`请逐步思考`”即可帮助解决问题。
 
-## 4.4    编码：自洽性思维链
+## 4.4 编码：自洽性思维链
 
 确保自洽性涉及使用相同的提示多次运行思维链模型。理想情况下，会采样不同的路径。分析所有结果，并选择最常见的答案。图 4.5 展示了自洽性思维链的过程。
 
 ![自洽性思维链](img/img-f4.5.html)
 
-**图 4.5**     自洽性思维链
+**图 4.5** 自洽性思维链
 
 用户提示触发基于思维链的多个独立模型运行。在投票步骤中分析不同的结果，并选择最一致的答案作为最终回复。
 
@@ -3616,7 +3738,7 @@ A: ??
 
 现在，让我们来实现这个能力。我们将使用这种方法来解决 24 点游戏，这是一个定义了四个数字的数学游戏。模型必须找到正确的算术运算（如加法、减法、乘法或除法），使方程的结果为 24。你自己试试看，用数字 3、4、6 和 8。
 
-即使遵循逐步思考的方法，LLM 也难以完成这项任务。因此，我们将运行多个思维链实验，存储结果，并在最后一次运行中将它们传递给 LLM，以找到最一致的答案。完整脚本可在 `04_PromptEngineering\30_self_consistency.py` 中找到。
+即使遵循逐步思考的方法，LLM 也难以完成这项任务。因此，我们将运行多个思维链实验，存储结果，并在最后一次运行中将它们传递给 LLM，以找到最一致的答案。完整脚本可在`04_PromptEngineering\30_self_consistency.py`中找到。
 
 像往常一样，我们从加载用于与 LLM 交互的典型包和类（`ChatGroq`）、准备提示模板（`ChatPromptTemplate`）和获取环境变量（`dotenv`）开始，如清单 4.13 所示。
 
@@ -3629,13 +3751,9 @@ from pprint import pprint
 load_dotenv(find_dotenv(usecwd=True))
 ```
 
-**清单 4.13**     自洽性思维链：包（来源：`04_PromptEngineering\30_self_consistency.py`）
+**清单 4.13** 自洽性思维链：包（来源：`04_PromptEngineering\30_self_consistency.py`）
 
 现在，我们需要一个函数来运行单个思维链实验。清单 4.14 展示了这样一个单次思维链运行的函数。遵循最简单的方法，在提示中附加“逐步思考”以使模型“思考”得更深入。该函数接收一个提示和一个模型作为输入，并返回模型响应。
-
-
-
-## 4.4 自洽性思维链
 
 ```python
 #%% 思维链提示函数
@@ -3736,6 +3854,8 @@ res
 
 通过链接提示，用户可以引导模型经历问题的各个阶段，使其能够回答问题、总结信息、执行计算或进行逐步分析。这种方法增强了模型在处理需要结构化、迭代步骤的任务时的有效性。
 
+
+
 在下一个示例中，我们将编写一本儿童读物，并逐步发展情节。你可以在`04_PromptEngineering\20_prompt_chaining.py`中找到完整的脚本。此示例使用 Groq 和`gemma2-9b-it`模型，如代码清单 4.18 所示。
 
 ```python
@@ -3786,8 +3906,6 @@ Pip squeaked in alarm as Bruno, the boisterous new dog, bounded towards Mittens,
 同样地，你可以向链中添加更多部分，以进一步推动想法。
 
 ## 4.6 编码：自我反馈
-
-
 
 在本节中，我们将探讨一种技术，它使生成式 AI 系统能够迭代地评估和优化自身的输出。自我反馈使大语言模型能够根据预期结果评估响应，从而在无需任何人工干预的情况下有效提升其自身输出的质量。
 
@@ -3890,9 +4008,7 @@ response = chain.invoke({"prompt_content": prompt_content,
 
 我们仍然需要从响应中提取参数，并检查取消标准是否已满足，如清单 4.25 所示。如果满足，我们退出循环；否则，我们进入下一次迭代。
 
-
-
-```
+```python
 try:
     # 提取评分
     rating_num = int(re.findall(r'\d+', response['rating'])[0])
@@ -3917,11 +4033,11 @@ except ValidationError as e:
 return content
 ```
 
-**清单 4.25**     自我反馈：函数续写（来源：`04_PromptEngineering\40_self_feedback.py`）
+**清单 4.25** 自我反馈：函数续写（来源：`04_PromptEngineering\40_self_feedback.py`）
 
 现在，让我们看看这是如何工作的。在清单 4.26 中，我们可以定义一个`user_prompt`并将其传递给我们的函数`self_feedback`。
 
-```
+```python
 #%%
 # 测试
 user_prompt = "美国内战是美国北方和南方之间的一场内战。"
@@ -3939,11 +4055,11 @@ i=1,
 … 
 ```
 
-**清单 4.26**     自我反馈：测试（来源：`04_PromptEngineering\40_self_feedback.py`）
+**清单 4.26** 自我反馈：测试（来源：`04_PromptEngineering\40_self_feedback.py`）
 
 输出被缩短了。但你已经可以看到结果随着时间的推移而改善，初始评分为 15%，在第二轮迭代中增加到 40%。在后续轮次中取得了更大的进展，这些轮次未在此显示。
 
-## 4.7    总结
+## 4.7 总结
 
 本章深入探讨了提示工程的核心要素，这是一门设计输入以引导语言模型产生特定、期望输出的学科。其核心在于，提示工程允许用户有效地塑造响应，解决生成输出的可变性问题。
 
@@ -3965,19 +4081,21 @@ i=1,
 
     在这种技术中，创建了一系列相互关联的提示，以逐步完善响应。
 
-*   自洽性 CoT
 
-    使用此技术，创建多个响应，并从中选择最一致的答案以提高可靠性。
 
-*   自我反馈
+## 自洽性 CoT
 
-    自我反馈允许模型批评和修订其自身的输出，促进自我纠正和迭代改进。
+使用此技术，创建多个响应，并从中选择最一致的答案以提高可靠性。
+
+## 自我反馈
+
+自我反馈允许模型批评和修订其自身的输出，促进自我纠正和迭代改进。
 
 每种技术在塑造输出方面都具有独特的优势，从增强逻辑连贯性到培养响应的一致性。
 
 本章强调，掌握提示工程不仅在于设计有效的输入，还在于通过创造性的实验和迭代来理解模型行为的细微差别。
 
-# 5    向量数据库
+# 5 向量数据库
 
 “你能开那玩意儿吗？” “还不能”
 
@@ -3989,21 +4107,16 @@ i=1,
 
 在本章中，你将逐步学习如何使用向量数据库，包括执行以下任务：
 
-*   解释什么是向量数据库
-
-*   从多种来源加载数据
-
-*   理解如何将数据分割成更小的块
-
-*   将人类可读的文本转换为计算机可读的向量
-
-*   将数据存储在向量数据库中
-
-*   从向量数据库中提取数据
+- 解释什么是向量数据库
+- 从多种来源加载数据
+- 理解如何将数据分割成更小的块
+- 将人类可读的文本转换为计算机可读的向量
+- 将数据存储在向量数据库中
+- 从向量数据库中提取数据
 
 首先，在深入探讨地面的细节之前，让我们先从“直升机”上获得全貌。
 
-## 5.1    引言
+## 5.1 引言
 
 让我们从什么是向量数据库以及为什么你可能首先需要它开始。也许你了解像 SQL 或 PostgreSQL 这样的数据库。为什么我们不能直接使用这些数据库？这些数据库在存储和检索结构化数据方面非常强大，例如具有明确定义列和行的表格。但这并不能反映你在互联网上可能遇到的各种格式，如图 5.1 所示。你会发现文本数据，还有图像、音频文件或视频。所有这些不同的格式都应该以类似的方式处理，并在同一个数据库中处理。
 
@@ -4011,7 +4124,7 @@ i=1,
 
 ![非结构化和结构化数据](img/img-f5.1.html)
 
-**图 5.1**     非结构化和结构化数据
+**图 5.1** 非结构化和结构化数据
 
 为什么这种新的数据库类型被称为向量数据库？嗯，因为所有数据类型都可以表示为向量。回想一下数学课：向量只是你画在坐标系中的一条带箭头的线。那时，你必须画这些线，它们可以用两个数字来表示。
 
@@ -4019,9 +4132,7 @@ i=1,
 
 ![示例向量空间](img/img-f5.2.html)
 
-**图 5.2**     示例向量空间
-
-
+**图 5.2** 示例向量空间
 
 作为人类，我们可以想象二维空间中的一个点，就像本示例中展示的那样，或者三维空间。只需想象我们在该图中添加第三个维度，比如智能。但我们无法想象 1536 维或 3072 维的空间。计算机可以，这很有帮助，因为词语、图像、声音或任何其他类型信息的语义含义都可以在高维空间中表示。在此背景下，关键方面是相似的概念比差异很大的概念在空间中位置更接近。在我们的示例中，请注意，根据我们选择的属性，猫和狗，或者蛇和蜗牛是可比较的。随着每个额外维度的增加，计算机算法能更好地理解词语的含义。
 
@@ -4038,18 +4149,18 @@ i=1,
 | 蛇 | `[0, 0.5]` |
 | 蜗牛 | `[0, 0.1]` |
 
-**表 5.1**     人类概念及其计算机等价物
+**表 5.1** 人类概念及其计算机等价物
 
 将人类文本转换为向量的过程称为嵌入，这是一个数据摄入步骤。我们将在接下来的内容中更详细地介绍数据摄入过程。
 
-## 5.2    数据摄入过程
+## 5.2 数据摄入过程
 
 让我们从数据如何摄入向量数据库的高层概述开始。每当您想向向量数据库添加数据时，都会遇到这些步骤：
 
-*   数据加载
-*   数据分块
-*   嵌入
-*   存储
+- 数据加载
+- 数据分块
+- 嵌入
+- 存储
 
 您总是从数据源开始。我们已经提到了许多数据类型选项——通常，任何基于文本的源都可以使用，如 Markdown 文件、Word 文档或原始文本文件。但您也可以使用更特定的数据类型，例如您想从中提取转录文本的 YouTube 视频，或维基百科文章。选项几乎是无穷无尽的。幸运的是，贡献特定数据处理程序的用户社区也很庞大，因此只需一行代码就可以开箱即用地使用数百种不同的源。因此，您始终拥有一致的数据加载方法。这种一致性很重要，因为存在许多不同的数据源，而您希望以一致的方式导入数据。结果，您将获得导入为长字符串的数据。
 
@@ -4061,9 +4172,9 @@ i=1,
 
 ![数据摄入管道](img/img-f5.3.html)
 
-**图 5.3**     数据摄入管道
+**图 5.3** 数据摄入管道
 
-## 5.3    加载文档
+## 5.3 加载文档
 
 摄入管道的第一部分始终是从各种不同的数据源加载文档。这些源可以代表基于文本的输入，如 Markdown 文档、Microsoft Word 文档、JavaScript 对象表示法（JSON）对象或原始文本文件。但数据源可以更加多样化，如 WhatsApp 聊天记录、天气数据、新闻文章等等。
 
@@ -4071,33 +4182,29 @@ i=1,
 
 在本节中，我们将从数据加载的高层概述开始。然后，您将实现加载单个文本文件以及多个文本文件。您还将有机会在一些练习中实践和应用您的知识，首先加载多个维基百科文章，然后从古腾堡计划加载一本完整的书。
 
-### 5.3.1    高层概述
+### 5.3.1 高层概述
 
 在此过程的开始，您将有一个或多个文件。这些文件由`DataLoader`类处理。对于许多不同的文件类型，都有可用的`DataLoader`。`DataLoader`通过简化流程来提供帮助，因为任何`DataLoader`的输出都是相同的。您将获得一个 Python 列表，其中包含 LangChain `Document`对象。此过程如图 5.4 所示。
 
 ![LangChain DataLoader 过程](img/img-f5.4.html)
 
-**图 5.4**     LangChain DataLoader 过程
+**图 5.4** LangChain DataLoader 过程
 
 LangChain `Document`对象是文本数据及其相关元数据的容器。`Document`对象有两个主要属性，如下所示：
 
-*   `page_content`包含实际的文本数据。
-*   `metadata`是一个字典，可以存储有关文档的附加信息，例如来源、作者、创建日期等。
+- `page_content`包含实际的文本数据。
+- `metadata`是一个字典，可以存储有关文档的附加信息，例如来源、作者、创建日期等。
 
-### 5.3.2    编码：加载单个文本文件
+### 5.3.2 编码：加载单个文本文件
 
 在第一个示例中，我们将使用古腾堡计划提供的一本福尔摩斯书。您可以在子文件夹`05_VectorDatabases/data`中找到此文件。我们将处理以`.txt`文件形式提供的书籍。像福尔摩斯一样，我们将在信息干草堆中寻找针。
 
 首先加载单个文件，如下所示：
 
-1.  在导入数据之前，我们需要加载一些包。为了处理文件位置和操作系统，我们必须导入`os`包。为了导入我们的文本，我们将使用存储在子模块`langchain.document_loaders`中的`TextLoader`类。
-2.  我们必须定义要导入的书籍文件的文件路径链接。该文件位于文件夹`05_VectorDatabases`的顶级目录中。我们可以通过提取当前工作目录`current_dir`来获取父目录`parent_dir`，从而创建此链接。现在，文件路径通过将父目录与目录`data`和我们要导入的书籍文件堆叠在一起来连接。
-
-
-
-3.  现在，我们可以开始将文件加载到一个可供进一步操作的对象中。首先，创建一个 `TextLoader` 的实例。在实例化过程中，需要传递 `file_path` 参数。这个参数至关重要。要导入数据，还必须定义文本编码。文本编码是将人类可读的字符转换为计算机可以存储、传输和理解的特定格式的过程，使用像 ASCII 或 UTF-8 这样的标准化系统将文本表示为二进制数据。在这个例子中，我们选择 `encoding` 为 `utf-8`。对象 `text_loader` 有一个 `load()` 方法，我们随后调用它。此时，数据加载就完成了。
-
-4.  导入完成，让我们退一步看看我们实际做了什么。对象 `doc` 代表一个 `Document` 类型的列表。我们只导入了一个文件，所以只有一个索引为 0 的元素。这个元素有两个属性：`metadata` 和 `page_content`。元数据指的是来源，在我们的例子中，就是文件路径。页面内容指的是我们导入的文档的实际文本。
+1. 在导入数据之前，我们需要加载一些包。为了处理文件位置和操作系统，我们必须导入`os`包。为了导入我们的文本，我们将使用存储在子模块`langchain.document_loaders`中的`TextLoader`类。
+2. 我们必须定义要导入的书籍文件的文件路径链接。该文件位于文件夹`05_VectorDatabases`的顶级目录中。我们可以通过提取当前工作目录`current_dir`来获取父目录`parent_dir`，从而创建此链接。现在，文件路径通过将父目录与目录`data`和我们要导入的书籍文件堆叠在一起来连接。
+3. 现在，我们可以开始将文件加载到一个可供进一步操作的对象中。首先，创建一个 `TextLoader` 的实例。在实例化过程中，需要传递 `file_path` 参数。这个参数至关重要。要导入数据，还必须定义文本编码。文本编码是将人类可读的字符转换为计算机可以存储、传输和理解的特定格式的过程，使用像 ASCII 或 UTF-8 这样的标准化系统将文本表示为二进制数据。在这个例子中，我们选择 `encoding` 为 `utf-8`。对象 `text_loader` 有一个 `load()` 方法，我们随后调用它。此时，数据加载就完成了。
+4. 导入完成，让我们退一步看看我们实际做了什么。对象 `doc` 代表一个 `Document` 类型的列表。我们只导入了一个文件，所以只有一个索引为 0 的元素。这个元素有两个属性：`metadata` 和 `page_content`。元数据指的是来源，在我们的例子中，就是文件路径。页面内容指的是我们导入的文档的实际文本。
 
 完整的脚本 `05_VectorDatabases\10_DataLoader\10_single_text_file.py` 展示了从单个文件加载数据的过程，如 代码清单 5.1 所示。
 
@@ -4129,11 +4236,11 @@ doc[0].metadata
 doc[0].page_content 
 ```
 
-**代码清单 5.1**     数据加载：单个文件（来源：`05_VectorDatabases\10_DataLoader\10_single_text_file.py`）
+**代码清单 5.1** 数据加载：单个文件（来源：`05_VectorDatabases\10_DataLoader\10_single_text_file.py`）
 
 太棒了！我们已经成功地将单个文件加载到 Python 中，并且是以 LangChain 特定的格式，这将为后续步骤做好准备。不过，在进入下一步之前，让我们看看如何加载多个文本文件。
 
-### 5.3.3    编码：加载多个文本文件
+### 5.3.3 编码：加载多个文本文件
 
 通常，你处理的不会是单个文件，而是许多相同文件类型的文件。理想情况下，你可以在一个过程中导入所有这些文件。在我们的例子中，我们想要导入存储在文件夹 `05_VectorDatabases/data` 中的所有文本文件。
 
@@ -4159,7 +4266,7 @@ parent_dir = os.path.dirname(current_dir)
 text_files_path = os.path.join(parent_dir, "data") 
 ```
 
-**代码清单 5.2**     路径处理（来源：`05_VectorDatabases\10_DataLoader\20_multiple_text_files.py`）
+**代码清单 5.2** 路径处理（来源：`05_VectorDatabases\10_DataLoader\20_multiple_text_files.py`）
 
 文件夹中的所有文件都在一个过程中加载。应用 `DirectoryLoader` 并消耗指向文件的 `path`。使用 `glob` 参数确保只选择特定的文件。在我们的例子中，只考虑文本文件。`loader_cls` 定义了应用于文件的加载器。我们使用 `TextLoader`，如 第 5.3.2 节 中所定义。最后，我们需要定义 `encoding`。我们之前在 `TextLoader` 类中定义了编码，但希望在这里也这样做。我们可以将其作为 `loader_kwargs` 传递。
 
@@ -4181,9 +4288,9 @@ docs
  Document(metadata={'source': '…', page_content='…'}] 
 ```
 
-**代码清单 5.3**     目录加载器（来源：`05_VectorDatabases\10_DataLoader\20_multiple_text_files.py`）
+**代码清单 5.3** 目录加载器（来源：`05_VectorDatabases\10_DataLoader\20_multiple_text_files.py`）
 
-### 5.3.4    练习：加载多篇维基百科文章
+### 5.3.4 练习：加载多篇维基百科文章
 
 现在，让我们开始实践。如 代码清单 5.4 所示，我们有多篇关于人工智能、通用人工智能（AGI）和超级人工智能（ASI）的文章 URL。最终，你希望得到一个与这些 URL 对应的 LangChain `Documents` 列表。
 
@@ -4203,7 +4310,7 @@ articles = [
 # %% (2) Load articles 
 ```
 
-**代码清单 5.4**     数据加载练习：多篇维基百科文章（来源：`05_VectorDatabases\10_DataLoader\30_wikipedia_exercise.py437`）
+**代码清单 5.4** 数据加载练习：多篇维基百科文章（来源：`05_VectorDatabases\10_DataLoader\30_wikipedia_exercise.py437`）
 
 #### 任务 1：包加载
 
@@ -4225,15 +4332,15 @@ articles = [
 # %% (2) Load all articles 
 ```
 
-**代码清单 5.5**     数据加载解决方案：多篇维基百科文章（来源：`05_VectorDatabases\10_DataLoader\30_wikipedia_exercise.py`）
+
+
+**代码清单 5.5** 数据加载解决方案：多篇维基百科文章（来源：`05_VectorDatabases\10_DataLoader\30_wikipedia_exercise.py`）
 
 解决这个问题并填入你自己的解决方案。
 
 #### 解决方案
 
 代码清单 5.6 展示了我们对这个练习的解决方案。最重要的是，你应该已经学会了如何借助 `WikipediaLoader` 直接从维基百科加载数据。剩下的部分只是遍历 `articles` 对象，以及如何通过向 `docs` 追加来创建文档列表。
-
-
 
 ```
 #%% 包
@@ -4258,9 +4365,9 @@ for i in range(len(articles)):
 docs 
 ```
 
-**清单 5.6**     数据加载解决方案：加载多篇维基百科文章（来源：`05_VectorDatabases\10_DataLoader\40_wikipedia_solution.py`）
+**清单 5.6** 数据加载解决方案：加载多篇维基百科文章（来源：`05_VectorDatabases\10_DataLoader\40_wikipedia_solution.py`）
 
-### 5.3.5    练习：加载古腾堡计划书籍
+### 5.3.5 练习：加载古腾堡计划书籍
 
 在清单 5.7 所示的练习文件中，你会在一个字典中找到书籍的详细信息。
 
@@ -4276,7 +4383,7 @@ book_details = {
 } 
 ```
 
-**清单 5.7**     数据加载练习：古腾堡计划（来源：`05_VectorDatabases\10_DataLoader\50_custom_loader_exercise.py`）
+**清单 5.7** 数据加载练习：古腾堡计划（来源：`05_VectorDatabases\10_DataLoader\50_custom_loader_exercise.py`）
 
 #### 任务 1：导入包
 
@@ -4298,7 +4405,7 @@ book_details = {
 } 
 ```
 
-**清单 5.8**     练习：自定义加载器（来源：`05_VectorDatabases\10_DataLoader\50_custom_loader_exercise.py`）
+**清单 5.8** 练习：自定义加载器（来源：`05_VectorDatabases\10_DataLoader\50_custom_loader_exercise.py`）
 
 #### 解决方案
 
@@ -4323,19 +4430,17 @@ data = loader.load()
 data[0].metadata = book_details 
 ```
 
-**清单 5.9**     解决方案：从古腾堡计划加载（来源：`05_VectorDatabases\10_DataLoader\60_custom_loader_solution.py`）
+**清单 5.9** 解决方案：从古腾堡计划加载（来源：`05_VectorDatabases\10_DataLoader\60_custom_loader_solution.py`）
 
 现在你已经理解了如何以不同方式加载数据，让我们进入数据摄入管道的下一阶段——数据分割。
 
-## 5.4    分割文档
+## 5.4 分割文档
 
 通常，你需要将数据分割成更小的块。为什么需要这一步？原因包括以下几点：
 
-*   通过分割，你可以获得更细粒度的结果，因为较小的文档块更可能包含集中且相关的信息。
-
-*   你可以绕过嵌入模型的限制。别担心，我们将在第 5.5 节更深入地介绍这一点。回想一下，所有嵌入模型都有一个有限的令牌上下文窗口可供使用。我们将在下一个信息框中进一步讨论令牌。
-
-*   分割在数据库大小和查询方面可以更高效，因为你处理和存储的是更小的块。
+* 通过分割，你可以获得更细粒度的结果，因为较小的文档块更可能包含集中且相关的信息。
+* 你可以绕过嵌入模型的限制。别担心，我们将在第 5.5 节更深入地介绍这一点。回想一下，所有嵌入模型都有一个有限的令牌上下文窗口可供使用。我们将在下一个信息框中进一步讨论令牌。
+* 分割在数据库大小和查询方面可以更高效，因为你处理和存储的是更小的块。
 
 毫无疑问，你遇到过“令牌”这个词，所以让我们简要定义一下这个概念。令牌是自然语言处理中文本的基本单位。通常，一个令牌是一个单词、单词的一部分，有时甚至只是一个字符。将句子转换为令牌列表的过程称为分词。作为预处理的关键步骤，有许多不同的分词方法在使用中。
 
@@ -4347,17 +4452,14 @@ data[0].metadata = book_details
 
 最后，所有模型对一次可以处理的数据量都有限制。这种令牌限制也称为上下文窗口。
 
-### [+]  嵌入模型上下文窗口
+### [+] 嵌入模型上下文窗口
 
 让我们谈谈流行 AI 模型的典型令牌限制。对于所有模型，你都可以在模型卡片上找到相关信息。只需搜索，例如“text-embedding-3-small model card”以获取更多信息。一些上下文窗口的例子包括：
 
-*   OpenAI `text-embedding-3-small`：8,191 个令牌
-
-*   OpenAI `text-embedding-3-large`：8,191 个令牌
-
-*   Anthropic `voyage-3-large`：32,000 个令牌
-
-*   `All-MiniLM-L6-v2`：256 个令牌
+* OpenAI `text-embedding-3-small`：8,191 个令牌
+* OpenAI `text-embedding-3-large`：8,191 个令牌
+* Anthropic `voyage-3-large`：32,000 个令牌
+* `All-MiniLM-L6-v2`：256 个令牌
 
 到目前为止，我们已经介绍了需要分割成更小块的文档，并描述了为什么为这些块定义合理的大小很重要。但是这些块是如何创建的呢？有许多不同的方法可用，但我们将介绍三种流行的方法。数据分块的可视化表示如图 5.5 所示。第一种方法是使用固定的块大小，并在达到固定字符数后分割文档。
 
@@ -4365,13 +4467,11 @@ data[0].metadata = book_details
 
 ![分块策略](img/img-f5.5.html)
 
-**图 5.5**     分块策略
+**图 5.5** 分块策略
 
 接下来，让我们从最简单的方法——固定大小分块开始。
 
-### 5.4.1    编码：固定大小分块
-
-
+### 5.4.1 编码：固定大小分块
 
 固定大小分块在达到预设的字符数后创建分块。切割点位于超出分块大小前的最后一个单词处。这种方法的一个优点是简单；它易于理解和实现。这种方法也相当快，因为它不需要对文本含义进行复杂分析。缺点包括缺乏上下文感知。句子或概念可能会被从中切断，从而导致语义连贯性丧失。
 
@@ -4387,7 +4487,7 @@ data[0].metadata = book_details
 
 ![带有分块重叠的 CharacterTextSplitter](img/img-f5.6.html)
 
-**图 5.6**     带有分块重叠的 CharacterTextSplitter
+**图 5.6** 带有分块重叠的 CharacterTextSplitter
 
 既然你现在有了基本的理解，就可以开始实现这些概念了。在我们的例子中，我们将回到福尔摩斯，并扩展我们在第 5.3.5 节中的先前脚本。数据加载步骤不再展示；我们将在 `docs` 对象创建后直接开始。
 
@@ -4403,7 +4503,7 @@ docs
 from langchain.text_splitter import CharacterTextSplitter 
 ```
 
-**清单 5.10**     固定大小分块：所需包（来源：`05_VectorDatabases\20_Chunking\10_fixed_size_chunking.py`）
+**清单 5.10** 固定大小分块：所需包（来源：`05_VectorDatabases\20_Chunking\10_fixed_size_chunking.py`）
 
 创建 `CharacterTextSplitter` 类的一个实例，通常称为 `splitter`。在此实例化中，定义了参数，例如分块大小（分块中的最大字符数）、分块重叠（分块中的最大重叠字符数）和分隔符（用于分割）：
 
@@ -4437,7 +4537,7 @@ pprint(docs_chunks[100].page_content)
 pprint(docs_chunks[101].page_content) 
 ```
 
-**清单 5.11**     固定大小分块：文档检查（来源：`05_VectorDatabases\20_Chunking\10_fixed_size_chunking.py`）
+**清单 5.11** 固定大小分块：文档检查（来源：`05_VectorDatabases\20_Chunking\10_fixed_size_chunking.py`）
 
 最后，如清单 5.12 所示，你可以查看分块大小并可视化分块长度的分布。在我们的例子中，我们的大多数分块集中在 250 左右，这是预期的。
 
@@ -4457,13 +4557,13 @@ plt.xlabel("Number of characters")
 plt.ylabel("Number of chunks") 
 ```
 
-**清单 5.12**     可视化固定大小分块（来源：`05_VectorDatabases\20_Chunking\10_fixed_size_chunking.py`）
+**清单 5.12** 可视化固定大小分块（来源：`05_VectorDatabases\20_Chunking\10_fixed_size_chunking.py`）
 
 分块长度分布如图 5.7 所示。
 
 ![固定大小分块的分块长度分布](img/img-f5.7.html)
 
-**图 5.7**     固定大小分块的分块长度分布
+**图 5.7** 固定大小分块的分块长度分布
 
 大多数分块有 250 个字符。由于分割不是在单词中间进行的，因此有些分块较短，有些稍长。
 
@@ -4475,14 +4575,12 @@ plt.ylabel("Number of chunks")
 
 让我们分解我们的例子，如表 5.2 所示。在左侧，注意书籍章节的格式。加载 `Document` 后，获取属性 `page_content`，它是一个单一的长 `String`。
 
-| 第 1 章 夏洛克·福尔摩斯先生第 2 章 巴斯克维尔的诅咒第 3 章 问题第 4 章 亨利·巴斯克维尔爵士第 5 章 三根断线 | `“``第 1 章` `夏洛克·福尔摩斯先生\n` `第 2 章` `巴斯克维尔的诅咒\n` `第 3 章` `问题\n` `第 4 章` `亨利·巴斯克维尔爵士\n` `第 5 章` `三根断线\n”` |
+| 第 1 章 夏洛克·福尔摩斯先生第 2 章 巴斯克维尔的诅咒第 3 章 问题第 4 章 亨利·巴斯克维尔爵士第 5 章 三根断线 | `“`第 1 章` `夏洛克·福尔摩斯先生\n` `第 2 章` `巴斯克维尔的诅咒\n` `第 3 章` `问题\n` `第 4 章` `亨利·巴斯克维尔爵士\n` `第 5 章` `三根断线\n”` |
 | --- | --- |
 
-**表 5.2**     从书中复制的原始文本（左）与相应文档页面内容片段（右）的比较
+**表 5.2** 从书中复制的原始文本（左）与相应文档页面内容片段（右）的比较
 
 在此文本中，你会发现特殊字符，如 `\n`。这个特殊字符表示换行符，会导致文本中断，从而使后续文本从新行的开头开始。
-
-
 
 你如何知道 `\n` 表示换行？这个符号是在一个字符编码标准中定义的（这样的标准有很多）。字符编码标准是一个系统，它在字符（如字母、数字或符号）与特定代码之间建立映射关系。该标准提供了一个通用字符集，包含所有书写系统、表情符号等等。编码使得计算机能够一致地存储、传输和显示文本。著名的编码标准包括 `ASCII`、`UTF-8` 或 `ISO‐8859-1`。`UTF-8` 比 `ASCII` 更现代。
 
@@ -4506,7 +4604,9 @@ print(" :", " ".encode("utf-8"))
 
 **清单 5.13** 字符编码
 
-现在，让我们基于之前在 第 5.3.2 节 加载的数据继续构建。我们需要的功能叫做 `RecursiveCharacterTextSplitter`，它也是子模块 `langchain.text_splitter` 的一部分，如下所示：
+
+
+现在，让我们基于之前在**第 5.3.2 节**加载的数据继续构建。我们需要的功能叫做`RecursiveCharacterTextSplitter`，它也是子模块`langchain.text_splitter`的一部分，如下所示：
 
 ```python
 # ...
@@ -4515,7 +4615,7 @@ print(" :", " ".encode("utf-8"))
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 ```
 
-现在，创建一个 `RecursiveCharacterTextSplitter` 类的实例。在实例化过程中，向分割器传递相关参数，特别是 `chunk_size`（一个块中的字符数）和 `chunk_overlap`（两个连续块之间共享的文本）。一个至关重要的参数是 `separators`。分隔符是用于创建断点的字符。它们按从大到小的顺序排列——我们从章节分隔符开始，然后是段落分隔符，依此类推。如果第一次分割不足以将块大小限制在块大小限制内，则会寻找另一个分隔符进行进一步分割。此过程重复进行，直到块大小在预定义的限制范围内，如下所示：
+现在，创建一个`RecursiveCharacterTextSplitter`类的实例。在实例化过程中，向分割器传递相关参数，特别是`chunk_size`（一个块中的字符数）和`chunk_overlap`（两个连续块之间共享的文本）。一个至关重要的参数是`separators`。分隔符是用于创建断点的字符。它们按从大到小的顺序排列——我们从章节分隔符开始，然后是段落分隔符，依此类推。如果第一次分割不足以将块大小限制在块大小限制内，则会寻找另一个分隔符进行进一步分割。此过程重复进行，直到块大小在预定义的限制范围内，如下所示：
 
 ```python
 # %% Set up the splitter (2)
@@ -4524,7 +4624,7 @@ splitter = RecursiveCharacterTextSplitter(chunk_size=256,
                                           separators=["\n\n", "\n"," ", ".", ","])
 ```
 
-实例对象 `splitter` 有一个方法 `split_documents`，我们将把文档列表传递给它。结果，我们收到一个文档列表，但文档数量显著增加。
+实例对象`splitter`有一个方法`split_documents`，我们将把文档列表传递给它。结果，我们收到一个文档列表，但文档数量显著增加。
 
 ```python
 # %% Create the chunks (3)
@@ -4533,7 +4633,7 @@ docs_chunks = splitter.split_documents(docs)
 len(docs_chunks)
 ```
 
-通过可视化检查块大小分布，如 清单 5.14 所示。
+通过可视化检查块大小分布，如**清单 5.14**所示。
 
 ```python
 # %% Visualize the chunk size (4)
@@ -4565,7 +4665,7 @@ plt.ylabel("Number of chunks")
 
 到目前为止，分块是基于块大小（固定大小分块）进行的，并且在一定程度上考虑了文本的结构（基于结构的分块）。但完全没有考虑实际文本，而这正是语义分块的执行方式。
 
-在这种方法中，我们想要分割的文本首先被分割成单个句子。然后，对句子进行嵌入。别担心，我们很快会在 第 5.5 节 中介绍这个主题。现在，只需理解，之后，句子被转换成数值向量，可以进行某些计算。例如，可以计算连续句子之间的相似度。其思想是在自然断点处分割——当句子在含义上差异太大时。为此任务，创建并分析距离矩阵。如果你以前使用过距离矩阵，你知道计算距离有多种方法。随后，计算定义何时应进行分割的断点也有多种方式。语义分块的这一总体思想如 图 5.9 所示。
+在这种方法中，我们想要分割的文本首先被分割成单个句子。然后，对句子进行嵌入。别担心，我们很快会在**第 5.5 节**中介绍这个主题。现在，只需理解，之后，句子被转换成数值向量，可以进行某些计算。例如，可以计算连续句子之间的相似度。其思想是在自然断点处分割——当句子在含义上差异太大时。为此任务，创建并分析距离矩阵。如果你以前使用过距离矩阵，你知道计算距离有多种方法。随后，计算定义何时应进行分割的断点也有多种方式。语义分块的这一总体思想如**图 5.9**所示。
 
 ![语义分块](img/img-f5.9.html)
 
@@ -4575,11 +4675,9 @@ plt.ylabel("Number of chunks")
 
 但缺点也存在。首先，语义分块增加了一些计算开销，并且速度较慢。还要注意，嵌入要求你本地运行神经网络，或者你需要应用一个嵌入模型，比如来自 OpenAI 的模型。因此，创建嵌入会产生一些成本，尽管嵌入模型相对便宜。延迟和更高的系统复杂性也是可能发挥重要作用的因素。
 
-让我们回到编码，看看这是如何工作的。我们将开发的脚本可以在 `05_VectorDatabases\20_Chunking\30_semantic_chunking.py` 中找到。
+让我们回到编码，看看这是如何工作的。我们将开发的脚本可以在`05_VectorDatabases\20_Chunking\30_semantic_chunking.py`中找到。
 
-语义分块器尚未提升到 `langchain` 主包，而是在 `langchain_experimental` 中。要加载维基百科文章，你可以应用 `WikipediaLoader`。要创建嵌入，请使用 OpenAI 的 `langchain_openai` 包。你需要一个 OpenAI 帐户来使用 OpenAI 服务，以及一个名为 `.env` 的文件中的应用程序编程接口（API）密钥，该文件与脚本存储在同一文件夹中。最后，通过 `load_dotenv` 加载脚本，如 清单 5.15 所示。
-
-
+语义分块器尚未提升到`langchain`主包，而是在`langchain_experimental`中。要加载维基百科文章，你可以应用`WikipediaLoader`。要创建嵌入，请使用 OpenAI 的`langchain_openai`包。你需要一个 OpenAI 帐户来使用 OpenAI 服务，以及一个名为`.env`的文件中的应用程序编程接口（API）密钥，该文件与脚本存储在同一文件夹中。最后，通过`load_dotenv`加载脚本，如**清单 5.15**所示。
 
 ### 5.4.3 语义分块
 
@@ -4595,7 +4693,7 @@ load_dotenv(find_dotenv(usecwd=True))
 
 **清单 5.15** 语义分块：所需包（来源：`05_VectorDatabases\20_Chunking\30_semantic_chunking.py`）
 
-现在，我们可以加载文章了。在这一步，我们将设置一个 `WikipediaLoader` 实例，并将几个参数（如文章标题）传递给 `query` 参数。我们不想加载提到的其他文章，因此将使用 `load_max_docs` 参数进行限制。此外，出于演示目的，我们还将使用 `doc_content_chars_max` 参数限制字符数，如清单 5.16 所示。
+现在，我们可以加载文章了。在这一步，我们将设置一个`WikipediaLoader`实例，并将几个参数（如文章标题）传递给`query`参数。我们不想加载提到的其他文章，因此将使用`load_max_docs`参数进行限制。此外，出于演示目的，我们还将使用`doc_content_chars_max`参数限制字符数，如**清单 5.16**所示。
 
 ```python
 # %% Load the article (2)
@@ -4609,14 +4707,14 @@ doc = loader.load()
 
 **清单 5.16** 语义分块：数据加载（来源：`05_VectorDatabases\20_Chunking\30_semantic_chunking.py`）
 
-加载后，让我们检查一切是否正常。我们有一个 `doc` 对象，它是一个只包含一个 `Document` 的列表。因此，我们需要访问 `doc[0].page_content` 来检索该文章的内容，如下所示：
+加载后，让我们检查一切是否正常。我们有一个`doc`对象，它是一个只包含一个`Document`的列表。因此，我们需要访问`doc[0].page_content`来检索该文章的内容，如下所示：
 
 ```python
 # %% check the content (3)
 pprint(doc[0].page_content)
 ```
 
-现在，我们来到了一个有趣的领域。我们将设置我们的 `SemanticChunker` 实例，如清单 5.17 所示。语义分块器可以与任何嵌入模型一起工作，在我们的例子中是 `OpenAIEmbeddings`。存在不同的方法来计算文本之间的相似度，我们将应用余弦相似度，并设置 0.5 的阈值来分割我们的文本。我们将在第 5.7.1 节中更详细地介绍相似度计算。此时，只需知道我们需要分析相邻句子的语义含义，这是基于相似度进行的。
+现在，我们来到了一个有趣的领域。我们将设置我们的`SemanticChunker`实例，如**清单 5.17**所示。语义分块器可以与任何嵌入模型一起工作，在我们的例子中是`OpenAIEmbeddings`。存在不同的方法来计算文本之间的相似度，我们将应用余弦相似度，并设置 0.5 的阈值来分割我们的文本。我们将在**第 5.7.1 节**中更详细地介绍相似度计算。此时，只需知道我们需要分析相邻句子的语义含义，这是基于相似度进行的。
 
 ```python
 # %% Create splitter instance (4)
@@ -4627,14 +4725,14 @@ splitter = SemanticChunker(embeddings=OpenAIEmbeddings(),
 
 **清单 5.17** 语义分块：分块（来源：`05_VectorDatabases\20_Chunking\30_semantic_chunking.py`）
 
-语义分割器对文章进行操作，我们将生成的分割文本存储在一个名为 `chunks` 的对象中，如下所示：
+语义分割器对文章进行操作，我们将生成的分割文本存储在一个名为`chunks`的对象中，如下所示：
 
 ```python
 # %% Apply semantic chunking (5)
 chunks = splitter.split_documents(doc)
 ```
 
-最后，我们可以比较第一个块和第二个块的内容，看看分割是在哪个位置进行的（参见清单 5.18）。
+最后，我们可以比较第一个块和第二个块的内容，看看分割是在哪个位置进行的（参见**清单 5.18**）。
 
 ```python
 # %% check the results (6)
@@ -4651,11 +4749,11 @@ pprint(chunks[1].page_content)
 
 到目前为止，我们介绍的文本分割器提供了很大的灵活性，但有时仍然不够。你可能需要定义一个自定义分割器以满足你的特定需求。
 
-在这个例子中，我们将使用另一个夏洛克·福尔摩斯的书籍文件，但这本书文件包含 12 本书。当然，我们可以直接分割文本，但我们想提取某些信息，比如书名，并将其与块一起存储。这些特定信息在以后的某个时候会非常有用。当我们与书籍交互并提问时，例如，我们可能想知道夏洛克·福尔摩斯是如何解决“波西米亚丑闻”案的。然后，我们可以先过滤感兴趣的书籍，然后获取我们感兴趣的信息。你将在第 5.7 节学习如何检索数据时看到这个功能的实际应用。
+在这个例子中，我们将使用另一个夏洛克·福尔摩斯的书籍文件，但这本书文件包含 12 本书。当然，我们可以直接分割文本，但我们想提取某些信息，比如书名，并将其与块一起存储。这些特定信息在以后的某个时候会非常有用。当我们与书籍交互并提问时，例如，我们可能想知道夏洛克·福尔摩斯是如何解决“波西米亚丑闻”案的。然后，我们可以先过滤感兴趣的书籍，然后获取我们感兴趣的信息。你将在**第 5.7 节**学习如何检索数据时看到这个功能的实际应用。
 
-你可以在 `05_VectorDatabases\20_Chunking\40_custom_splitter.py` 中找到这段代码。标题为“夏洛克·福尔摩斯探案集”的书本身包含十二个关于夏洛克·福尔摩斯的不同故事，我们想从文件中提取所有标题。
+你可以在`05_VectorDatabases\20_Chunking\40_custom_splitter.py`中找到这段代码。标题为“夏洛克·福尔摩斯探案集”的书本身包含十二个关于夏洛克·福尔摩斯的不同故事，我们想从文件中提取所有标题。
 
-一如既往，我们从加载包开始。在这种情况下，LangChain 社区很有帮助，因为有一个符合我们目的的 `loader` 类，如清单 5.19 所示。
+一如既往，我们从加载包开始。在这种情况下，LangChain 社区很有帮助，因为有一个符合我们目的的`loader`类，如**清单 5.19**所示。
 
 ```python
 # %% Packages
@@ -4666,7 +4764,7 @@ from langchain_community.document_loaders import GutenbergLoader
 
 **清单 5.19** 自定义分块：所需包（来源：`05_VectorDatabases\20_Chunking\40_custom_splitter.py`）
 
-清单 5.20 展示了如何通过 `GutenbergLoader` 类直接加载数据。
+**清单 5.20** 展示了如何通过`GutenbergLoader`类直接加载数据。
 
 ```python
 # %% The book details
@@ -4684,13 +4782,13 @@ data = loader.load()
 
 **清单 5.20** 自定义分割器：数据加载（来源：`05_VectorDatabases\20_Chunking\40_custom_splitter.py`）
 
-结果是一个文档列表，其中我们只有一个 `Document` 对象，如下所示：
+结果是一个文档列表，其中我们只有一个`Document`对象，如下所示：
 
 ```python
 [Document(metadata={'title': 'The Adventures of Sherlock Holmes', 'author':…}
 ```
 
-我们希望保留所有元数据，并用我们的字典扩展 `Document` 对象的现有元数据，如下所示：
+我们希望保留所有元数据，并用我们的字典扩展`Document`对象的现有元数据，如下所示：
 
 ```python
 # %% Add metadata from book_details
@@ -4706,7 +4804,7 @@ data[0].metadata = book_details
  '\r\n'
 ```
 
-了解文本片段的内部结构很重要，因为你可以通过设置匹配所有标题的模式来利用这些结构。这种模式匹配背后的逻辑称为正则表达式，这是一个很大的主题，你可以将其添加到你已经很长的待办事项列表中，或者你可以像我们一样：复制文本并要求一个大型语言模型（LLM）创建相应的正则表达式，以便在检测到标题时分割文本。这种方法在清单 5.21 中通过 `custom_splitter` 函数展示。之后，我们将用我们自己的 `custom_splitter` 方法覆盖 `text_splitter` 对象的 `split_text` 方法。
+了解文本片段的内部结构很重要，因为你可以通过设置匹配所有标题的模式来利用这些结构。这种模式匹配背后的逻辑称为正则表达式，这是一个很大的主题，你可以将其添加到你已经很长的待办事项列表中，或者你可以像我们一样：复制文本并要求一个大型语言模型（LLM）创建相应的正则表达式，以便在检测到标题时分割文本。这种方法在**清单 5.21**中通过`custom_splitter`函数展示。之后，我们将用我们自己的`custom_splitter`方法覆盖`text_splitter`对象的`split_text`方法。
 
 ```python
 # %% Custom splitter
@@ -4728,25 +4826,23 @@ text_splitter.split_text = custom_splitter
 
 **清单 5.21** 自定义分割器：函数（来源：`05_VectorDatabases\20_Chunking\40_custom_splitter.py`）
 
+太好了！让我们通过调用`split_documents`方法来实践一下，该方法本身继承自`split_text`方法。我们将为`books`创建一个对象，如下所示：
 
-
-太好了！让我们通过调用 `split_documents` 方法来实践一下，该方法本身继承自 `split_text` 方法。我们将为 `books` 创建一个对象，如下所示：
-
-```
+```python
 # 假设你已将全文存储在名为 'full_text' 的变量中
 books = text_splitter.split_documents(data) 
 ```
 
 这个对象包含 13 个文档。第一个文档并不涉及任何福尔摩斯书籍，因此我们使用以下代码将其忽略：
 
-```
+```python
 # %% 移除第一个元素，因为它只包含元数据，而非真正的书籍内容
 books = books[1: ] 
 ```
 
-接下来，如清单 5.22 所示，对于 `books` 中的每一本书，我们希望提取正确的书名。我们将再次使用正则表达式：每当文本中匹配到该模式时，书名就会被提取并添加到元数据中。
+接下来，如**清单 5.22**所示，对于`books`中的每一本书，我们希望提取正确的书名。我们将再次使用正则表达式：每当文本中匹配到该模式时，书名就会被提取并添加到元数据中。
 
-```
+```python
 #%% 从页面内容开头提取书名
 for i in range(len(books)):
     print(i)
@@ -4761,7 +4857,9 @@ for i in range(len(books)):
     print(title) 
 ```
 
-**清单 5.22**     自定义分割器：提取书名（来源：05_VectorDatabases/20_Chunking\40_custom_splitter.py）
+
+
+**清单 5.22** 自定义分割器：提取书名（来源：`05_VectorDatabases/20_Chunking/40_custom_splitter.py`）
 
 我们快完成了。现在，`books` 是一个文档列表，每个文档的元数据中都包含正确的书名，如下所示：
 
@@ -4784,63 +4882,58 @@ text_splitter = RecursiveCharacterTextSplitter(
 chunks = text_splitter.split_documents(books) 
 ```
 
-**清单 5.23**     自定义分割器：应用递归字符文本分割器（来源：05_VectorDatabases\20_Chunking\40_custom_splitter.py）
+**清单 5.23** 自定义分割器：应用递归字符文本分割器（来源：`05_VectorDatabases/20_Chunking/40_custom_splitter.py`）
 
 至此，我们关于数据分割的部分就结束了；接下来我们将进入数据摄入流程的下一阶段——嵌入。
 
-## 5.5    嵌入
+## 5.5 嵌入
 
 让我们可视化一下当前所处的流程阶段。我们已经加载了一个或多个文档。我们已将它们分解成小的、易于管理的部分。但到目前为止，我们处理的都是文本——人类可读的文本。我们需要将这些文本转换成机器可理解的文本表示，这个过程称为嵌入。如图 5.10 所示，文本块被转换为数值向量。
 
 ![嵌入过程](img/img-f5.10.html)
 
-**图 5.10**     嵌入过程
+**图 5.10** 嵌入过程
 
 在第 5.4 节中，你已经了解了什么是嵌入向量。简要回顾一下：嵌入是一个数值向量，它表示一个词、一个完整句子或一个段落的含义。这个向量并非我们数学课上学到的二维或三维向量，而是可以有数百甚至数千个维度。这种扩展性对于理解文本的完整含义是必要的。
 
 在本节中，你将学习嵌入是如何创建的，并看到相似的词在二维表示中如何彼此更接近。在本节结束时，你将了解以下内容：
 
-*   关于嵌入的类型
-
-*   嵌入是如何创建的
-
-*   你可以使用哪些嵌入模型
+* 关于嵌入的类型
+* 嵌入是如何创建的
+* 你可以使用哪些嵌入模型
 
 首先，有哪些类型的嵌入？
 
-### 5.5.1    概述
+### 5.5.1 概述
 
 在本书中，我们将主要嵌入完整的句子，但嵌入的概念并不局限于文本。其他数据模态也可以被嵌入：
 
-*   图像嵌入
+* 图像嵌入
 
-    你可以嵌入完整的图像。
+  你可以嵌入完整的图像。
 
-*   音频嵌入
+* 音频嵌入
 
-    声音（如语音或音乐）可以被嵌入到数值表示中。
+  声音（如语音或音乐）可以被嵌入到数值表示中。
 
-*   视频嵌入
+* 视频嵌入
 
-    视频只是音频信号和图像序列的组合，因此视频嵌入是可能的，这并不令人意外。
+  视频只是音频信号和图像序列的组合，因此视频嵌入是可能的，这并不令人意外。
 
-*   图嵌入
+* 图嵌入
 
-    机器学习（ML）中一个著名的概念是图。图由节点、边和特征组成。对于特定数据，图是首选的数据表示类型。图也可以被嵌入。
+  机器学习（ML）中一个著名的概念是图。图由节点、边和特征组成。对于特定数据，图是首选的数据表示类型。图也可以被嵌入。
 
-*   多模态嵌入
+* 多模态嵌入
 
-    不同的数据模态，如文本数据和图像数据，可以被嵌入到一个共享的、统一的向量空间中。一个例子是 OpenAI 的 CLIP 模型，它允许同时嵌入图像及其对应的文本。
+  不同的数据模态，如文本数据和图像数据，可以被嵌入到一个共享的、统一的向量空间中。一个例子是 OpenAI 的 CLIP 模型，它允许同时嵌入图像及其对应的文本。
 
 知道你可以嵌入这些不同的数据类型很好，但为什么要这样做呢？嵌入在现实世界中的应用是什么？我们怎么强调嵌入对生成式 AI 的重要性都不为过。嵌入是大型语言模型（LLM）的核心，一切都建立在 LLM 之上。但它们的影响甚至更深远：
 
-*   自然语言处理（NLP）模型使用文本嵌入。
-
-*   在计算机视觉中，嵌入用于建模图像的含义。
-
-*   检索增强生成（RAG）应用建立在语义搜索之上。两者都依赖于嵌入来高效地检索相关块。
-
-*   产品及其特性被嵌入，因此嵌入模型被应用于推荐引擎。
+* 自然语言处理（NLP）模型使用文本嵌入。
+* 在计算机视觉中，嵌入用于建模图像的含义。
+* 检索增强生成（RAG）应用建立在语义搜索之上。两者都依赖于嵌入来高效地检索相关块。
+* 产品及其特性被嵌入，因此嵌入模型被应用于推荐引擎。
 
 #### 最先进的嵌入模型
 
@@ -4854,23 +4947,21 @@ chunks = text_splitter.split_documents(books)
 
 另一个需要考虑的重要方面是价格。许多公司通过 API 提供对其模型的访问。虽然许多嵌入模型是开源且免费使用的，但在公司内部资源上运行它们可能成本高昂。服务器必须 24/7 运行，最好配备良好的 GPU 以进行快速推理，并且必须消耗能源。因此，这种方法涉及固定成本和可变成本。你还必须维护一个额外的系统。然而，另一方面，你不会有任何数据隐私方面的担忧，因为公司的数据不会离开你自己的网络。
 
-### 5.5.2    编码：词嵌入
+### 5.5.2 编码：词嵌入
 
 永远记住，嵌入的主要目的是捕捉词语的语义含义。你甚至可以可视化含义，并看到相似的词比随机的词更接近。这是如何实现的？
 
 突破性的想法是一种称为 skip-gram 算法的算法。如图 5.11 所示，回想起来，主要思想很简单。使用实际的文本（如一本书）作为训练数据。焦点始终在几个词上，假设是五个词。我们从最初的五个词开始，然后焦点向后移动一个词，变为第 1 到第 6 个词，然后是第 2 到第 7 个词，依此类推。
 
-
-
 在当前关注的五个词中，中心词是目标特征，其左右相邻的两个词是神经网络模型中的独立特征。这些独立特征用于预测目标特征。例如，如果当前关注的五个词是“It was a bright cold …”，那么中心词“a”被视为目标，其他词则用于预测该词。这种方法背后的直觉是，一个词由其使用的上下文来描述。
 
 ![Skip-Gram 示例](img/img-f5.11.html)
 
-**图 5.11**     Skip-Gram 示例
+**图 5.11** Skip-Gram 示例
 
 相应的算法被称为 `Word2vec`，它是一种早期的词嵌入模型。信息框涵盖了一些其他流行的模型。
 
-#### [+]  词嵌入模型的历史
+#### [+] 词嵌入模型的历史
 
 `Word2vec` 由 Google 于 2013 年开发，引发了人们对词嵌入的极大兴趣。
 
@@ -4880,7 +4971,7 @@ Facebook 在 2016 年加入了这场竞赛，当时它发布了 `FastText`。这
 
 最有影响力的模型是 `BERT`（来自 Transformer 的双向编码器表示）。该模型由 Google 研究人员于 2018 年开发，基于 Transformer 架构。`BERT` 至今仍是最受欢迎的词嵌入模型之一。
 
-我们将下载所有嵌入词的模型嵌入，并直观地展示相似的词如何比随机的词更接近。让我们来开发一个图表。代码文件是 `05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`。
+我们将下载所有嵌入词的模型嵌入，并直观地展示相似的词如何比随机的词更接近。让我们来开发一个图表。代码文件是 `05_VectorDatabases/30_Embedding/10_word2vec_similarity.py`。
 
 我们将使用 `gensim` 来获取 `Word2vec` 嵌入，如 清单 5.24 所示。`Seaborn` 用于创建可视化。为了绘制数据，我们必须将维度降低到二维，并使用 `sklearn` 中的 `PCA` 来完成此任务。
 
@@ -4894,7 +4985,7 @@ import numpy as np
 import pandas as pd 
 ```
 
-**清单 5.24**     词嵌入：所需包（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
+**清单 5.24** 词嵌入：所需包（来源：`05_VectorDatabases/30_Embedding/10_word2vec_similarity.py`）
 
 接下来，我们将加载 `Word2vec` 嵌入。此步骤可能需要一些时间，因为 `word2vec-google-news-300` 模型大小为 1.5 GB。
 
@@ -4948,7 +5039,7 @@ for word in random_words:
     print(word) 
 ```
 
-**清单 5.25**     词嵌入：获取随机单词（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
+**清单 5.25** 词嵌入：获取随机单词（来源：`05_VectorDatabases/30_Embedding/10_word2vec_similarity.py`）
 
 我们有 20 个随机单词，以及 5 个像“mathematics”这样的单词。对于这 25 个单词，我们提取嵌入并将其存储在一个维度为 (25, 300) 的 `NumPy` 数组中，如 清单 5.26 所示。
 
@@ -4960,7 +5051,7 @@ for word in words_to_plot:
     embeddings = np.vstack([embeddings, word_vectors[word]]) if embeddings.size else word_vectors[word] 
 ```
 
-**清单 5.26**     词嵌入：获取嵌入（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
+**清单 5.26** 词嵌入：获取嵌入（来源：`05_VectorDatabases/30_Embedding/10_word2vec_similarity.py`）
 
 通常，图表是二维的，所以我们也将坚持这一点。由于我们无法可视化 300 维的向量，我们必须将维度降低到可管理的大小，如 清单 5.27 所示，使用主成分分析（`PCA`）。有几种降维技术可用，其中最流行的是 `PCA`，它将为我们完成这项工作。
 
@@ -4975,7 +5066,7 @@ df["word"] = words_to_plot
 df["color"] = ["random"] * num_random_words + ["similar"] * len(words_similar) 
 ```
 
-**清单 5.27**     词嵌入：主成分分析（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
+**清单 5.27** 词嵌入：主成分分析（来源：`05_VectorDatabases/30_Embedding/10_word2vec_similarity.py`）
 
 最后，我们使用 `seaborn` 绘制单词，如 清单 5.28 所示。如果你还没有使用过 `Seaborn` 的新图形语法方法，请参考 [`seaborn.pydata.org/tutorial/objects_interface.html`](https://seaborn.pydata.org/tutorial/objects_interface.html)。这种方法很新颖，我们推荐它而不是经典的图形设置，因为图形语法方法将意义层叠在一起，因此与神经网络有一些相似之处。
 
@@ -4987,7 +5078,7 @@ df["color"] = ["random"] * num_random_words + ["similar"] * len(words_similar)
 ) 
 ```
 
-**清单 5.28**     词嵌入：可视化（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
+**清单 5.28** 词嵌入：可视化（来源：`05_VectorDatabases/30_Embedding/10_word2vec_similarity.py`）
 
 我们在词嵌入方面的工作以及在二维中绘制相似单词的结果如 图 5.12 所示。
 
@@ -4995,14 +5086,14 @@ df["color"] = ["random"] * num_random_words + ["similar"] * len(words_similar)
 
 ![用于随机单词和与“mathematics”相似单词的 Word2vec](img/img-f5.12.html)
 
-**图 5.12**     用于随机单词和与“mathematics”相似单词的 `Word2vec`
+**图 5.12** 用于随机单词和与“mathematics”相似单词的 `Word2vec`
 
 既然我们有了数值表示，我们就可以处理它们并可视化关系。在 清单 5.29 所示的示例中，我们可以创建首都及其对应国家之间的关系。我们将获取 `Berlin`、`Paris`、`Madrid` 以及国家 `Germany`、`France` 和 `Spain` 的嵌入。然后，我们将再次通过 `PCA` 降低嵌入的维度，并将首都和国家之间的连接绘制为向量。
 
-
-
+```python
 # %% 通过线条进行可视化
 df_arithmetic = pd.DataFrame({'word': ['paris', 'germany', 'france', 'berlin', 'madrid', 'spain']})
+
 # 添加嵌入向量，并为 PCA 添加 x 和 y 坐标
 pca = PCA(n_components=2)
 embeddings_arithmetic = np.array([])
@@ -5016,64 +5107,82 @@ df_arithmetic['y'] = embeddings_arithmetic_2d[:, 1]
 
 #%% 通过 matplotlib 用线条进行可视化
 import matplotlib.pyplot as plt
+
 plt.figure(figsize=(10, 10))
 plt.scatter(df_arithmetic['x'], df_arithmetic['y'], marker='o')
 
 # 添加从 paris 到 france，以及从 berlin 到 germany 的向量箭头
 plt.arrow(df_arithmetic['x'][0], df_arithmetic['y'][0],
-            df_arithmetic['x'][2] - df_arithmetic['x'][0],
-            df_arithmetic['y'][2] - df_arithmetic['y'][0],
-            head_width=0.01, head_length=0.01, fc='r', ec='r')
-plt.arrow(df_arithmetic['x'][3], df_arithmetic['y'][3],
-            df_arithmetic['x'][1] - df_arithmetic['x'][3],
-            df_arithmetic['y'][1] - df_arithmetic['y'][3],
-            head_width=0.01, head_length=0.01, fc='r', ec='r')
-plt.arrow(df_arithmetic['x'][4], df_arithmetic['y'][4],
-            df_arithmetic['x'][5] - df_arithmetic['x'][4],
-            df_arithmetic['y'][5] - df_arithmetic['y'][4],
-            head_width=0.01, head_length=0.01, fc='r', ec='r')
-# 为单词添加标签
-for i, txt in enumerate(df_arithmetic['word']):
-    plt.annotate(txt, (df_arithmetic['x'][i], df_arithmetic['y'][i])) 
 ```
 
-**代码清单 5.29**     Word2vec 嵌入与向量表示（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
+
+
+
+`df_arithmetic['x'][2] - df_arithmetic['x'][0]`,
+
+`df_arithmetic['y'][2] - df_arithmetic['y'][0]`,
+
+`head_width=0.01, head_length=0.01, fc='r', ec='r'`)
+
+`plt.arrow(df_arithmetic['x'][3], df_arithmetic['y'][3]`,
+
+`df_arithmetic['x'][1] - df_arithmetic['x'][3]`,
+
+`df_arithmetic['y'][1] - df_arithmetic['y'][3]`,
+
+`head_width=0.01, head_length=0.01, fc='r', ec='r'`)
+
+`plt.arrow(df_arithmetic['x'][4], df_arithmetic['y'][4]`,
+
+`df_arithmetic['x'][5] - df_arithmetic['x'][4]`,
+
+`df_arithmetic['y'][5] - df_arithmetic['y'][4]`,
+
+`head_width=0.01, head_length=0.01, fc='r', ec='r'`)
+
+# 为单词添加标签
+
+```
+for i, txt in enumerate(df_arithmetic['word']):
+    plt.annotate(txt, (df_arithmetic['x'][i], df_arithmetic['y'][i]))
+```
+
+**代码清单 5.29**     Word2vec 嵌入与向量表示（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
 
 我们对首都和国家进行向量嵌入的输出结果如图 5.13 所示。
 
 ![首都和国家的 Word2vec PCA 表示](img/img-f5.13.html)
 
-**图 5.13**     首都和国家的 Word2vec PCA 表示
+**图 5.13**     首都和国家的 Word2vec PCA 表示
 
 这些向量总是具有相似的方向。你可以利用这些关系并处理这些向量，如代码清单 5.30 所示。例如，考虑以下等式：
 
-Paris – France + Germany = ???
+`Paris – France + Germany = ???`
 
 ```
 #  Paris - France + Germany = Berlin
 word_vectors.most_similar(positive = ["paris", "germany"], 
-                          negative= ["france"], topn=1) 
+                          negative= ["france"], topn=1)
 ```
 
-**代码清单 5.30**     Word2vec 代数计算（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
+**代码清单 5.30**     Word2vec 代数计算（来源：`05_VectorDatabases\30_Embedding\10_word2vec_similarity.py`）
 
 该等式的结果应为 `Berlin`。
 
 至此，我们可以嵌入单个单词，这很棒，但当我们尝试处理完整句子时，一些问题就出现了。看看这两个句子。它们都包含单词“bank”，但这两个实例的含义完全不同：
 
 *   句子 1：“I need to go to the bank to deposit this check.”（我需要去银行存这张支票。）
-
 *   句子 2："We had a picnic on the bank of the river.”（我们在河岸上野餐。）
 
 因此我们可以得出结论，一个单词的含义取决于它所使用的上下文。为单词“bank”提供单一的嵌入是没有意义的。因此，我们需要找到一种处理完整句子的方法。
 
-### 5.5.3    编码：句子嵌入
+### 5.5.3    编码：句子嵌入
 
 句子嵌入模型与单词嵌入模型非常相似。然而，它现在不是处理一个单词并提供其嵌入向量，而是可以将一个完整的句子传递给模型，并获得一个代表整个句子的嵌入向量。之前，我们提到过 BERT 是最具影响力的单词嵌入模型之一。不要被 BERT 存在可以处理句子和完整段落的变体这一事实所迷惑。一个典型的 BERT 序列如图 5.14 所示。
 
 ![使用 BERT 进行示例句子分词](img/img-f5.14.html)
 
-**图 5.14**     使用 BERT 进行示例句子分词
+**图 5.14**     使用 BERT 进行示例句子分词
 
 我们写一个句子，将其传递给分词器（还不是嵌入模型），然后得到一个分词结果。我们句子中的每个单词都被分词了。此外，句号也被单独分词。但你还可以观察到两个新的标记：`[CLS]` 和 `[SEP]`。`[SEP]` 标记用于分隔每个句子。更有趣的是 `[CLS]` 标记，它是“classification token”（分类标记）或有时是“class token”（类别标记）的缩写。这个特殊标记用于基于 Transformer 的模型，尤其是在 BERT 中。它的目的是聚合来自整个输入序列的信息。`[CLS]` 通常位于输入序列的第一个位置，在实际内容标记之前。这个标记学习编码句子级或段落级的信息。在原始的 BERT 论文中，作者建议使用 `[CLS]` 标记的最终隐藏状态作为句子嵌入。也存在其他方法，但我们只是想让你了解模型如何处理句子的含义。
 
@@ -5085,17 +5194,17 @@ word_vectors.most_similar(positive = ["paris", "germany"],
 #%% (1) 包
 from sentence_transformers import SentenceTransformer
 import numpy as np
-import seaborn as sns 
+import seaborn as sns
 ```
 
-**代码清单 5.31**     句子嵌入：所需包（来源：`05_VectorDatabases\30_Embedding\20_sentence_similarity.py`）
+**代码清单 5.31**     句子嵌入：所需包（来源：`05_VectorDatabases\30_Embedding\20_sentence_similarity.py`）
 
 我们将使用一个可以处理多种语言的嵌入模型，并创建该模型的一个实例。所选模型的嵌入大小为 512，因此每个句子都被转换为一个 512 维的向量，如下所示：
 
 ```
 #%% (2) 加载模型
 MODEL = 'sentence-transformers/distiluse-base-multilingual-cased-v1'
-model = SentenceTransformer(MODEL) 
+model = SentenceTransformer(MODEL)
 ```
 
 选择了八个示例句子，如代码清单 5.32 所示。你可以自由定义自己的句子。前三个句子彼此非常相似。它们使用不同的词语描述相似的情况，因此含义相似。最后三个句子也是如此。它们实际上是从英语翻译成法语和德语的句子。其他句子则非常不同。
@@ -5111,21 +5220,19 @@ sentences = [
     'The vibrant flowers bloomed in the garden.',
     'Las flores vibrantes florecieron en el jardín. ',
     'Die lebhaften Blumen blühten im Garten.'
-] 
+]
 ```
 
-**代码清单 5.32**     句子嵌入：示例句子（来源：`05_VectorDatabases\30_Embedding\20_sentence_similarity.py`）
+**代码清单 5.32**     句子嵌入：示例句子（来源：`05_VectorDatabases\30_Embedding\20_sentence_similarity.py`）
 
 我们通过调用模型的 `encode` 方法并传递我们的句子列表来创建嵌入。检查数据结构总是有帮助的。我们有 8 个句子，之前我们已经知道模型的嵌入大小。因此，我们的嵌入形状为 (8, 512)，如下所示：
 
 ```
 # %% (4) 获取嵌入
-sentence_embeddings = model.encode(sentences) 
+sentence_embeddings = model.encode(sentences)
 ```
 
 假设我们想要可视化句子之间的相关性。为此，我们将首先计算八个不同句子之间的相关系数，如代码清单 5.33 所示。
-
-
 
 ```
 # %% (5) 计算嵌入向量的线性相关矩阵
@@ -5135,10 +5242,10 @@ import seaborn as sns
 sns.heatmap(sentence_embeddings_corr, annot=True,
             fmt=".1f",
             xticklabels=sentences, 
-            yticklabels=sentences) 
+            yticklabels=sentences)
 ```
 
-**清单 5.33**     句子嵌入：相关性与可视化（来源：`05_VectorDatabases\30_Embedding\20_sentence_similarity.py`）
+**清单 5.33**     句子嵌入：相关性与可视化（来源：`05_VectorDatabases\30_Embedding\20_sentence_similarity.py`）
 
 我们的结果如图 5.15 所示，是一个 8 × 8 的矩阵，你可以用 Seaborn 进行可视化。
 
@@ -5146,9 +5253,9 @@ sns.heatmap(sentence_embeddings_corr, annot=True,
 
 ![句子嵌入相关性（来源：05_VectorDatabases/30_Embedding/20_sentence_similarity.py）](img/img-f5.15.html)
 
-**图 5.15**     句子嵌入相关性（来源：`05_VectorDatabases/30_Embedding/20_sentence_similarity.py`）
+**图 5.15**     句子嵌入相关性（来源：`05_VectorDatabases/30_Embedding/20_sentence_similarity.py`）
 
-### 5.5.4    编码：使用 LangChain 创建嵌入
+### 5.5.4    编码：使用 LangChain 创建嵌入
 
 在第 5.3.4 节中，我们加载了一篇来自维基百科关于人工智能的文章。我们将继续这个示例，并从我们的 `Document` 对象列表中提取文本，以便对每个文本进行嵌入。我们将从扩展 `05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py` 中一些可用的样板代码开始。
 
@@ -5163,10 +5270,10 @@ from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.embeddings import OpenAIEmbeddings
 from pprint import pprint
 from dotenv import load_dotenv, find_dotenv
-load_dotenv(find_dotenv(usecwd=True)) 
+load_dotenv(find_dotenv(usecwd=True))
 ```
 
-**清单 5.34**     所需包（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
+**清单 5.34**     所需包（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
 
 我们将从维基百科加载一篇关于“人工智能”的文章，如清单 5.35 所示。
 
@@ -5177,10 +5284,10 @@ loader = WikipediaLoader(query=ai_article_title,
                              load_all_available_meta=True, 
                              doc_content_chars_max=10000, 
                              load_max_docs=1)
-doc = loader.load() 
+doc = loader.load()
 ```
 
-**清单 5.35**     加载文章（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
+**清单 5.35**     加载文章（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
 
 `Document` 对象被分割成块，如清单 5.36 所示。你现在应该已经知道这一步了。
 
@@ -5189,22 +5296,20 @@ doc = loader.load()
 splitter = RecursiveCharacterTextSplitter(chunk_size=1000,
                                             chunk_overlap=200,
                                             separators=["\n\n", "\n"," ", ".", ","])
-
 # %% Apply semantic chunking
 chunks = splitter.split_documents(doc)
 # %% Number of Chunks
 len(chunks)
-
-16 
+16
 ```
 
-**清单 5.36**     创建文本块（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
+**清单 5.36**     创建文本块（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
 
 结果是，我们有 16 个块需要进行嵌入。但首先，我们必须创建一个嵌入类的实例。在这一步，我们可以应用 OpenAI 嵌入模型 `text-embedding-3-small`。虽然“small”这个词不太准确；这个嵌入模型有 1,536 个维度。你也可以使用它的“大哥” `text-embedding-3-large`，它有 3,072 个维度。
 
 ```
 # %% Create instance of embedding model
-embeddings_model = OpenAIEmbeddings(model="text-embedding-3-small") 
+embeddings_model = OpenAIEmbeddings(model="text-embedding-3-small")
 ```
 
 我们不能简单地将文档列表传递给模型。我们将使用 `embed_documents` 方法，它有一个必需参数 `text`。该参数预期是一个字符串列表。因此，你必须从每个块中提取 `page_content` 并将此内容存储在对象 `texts` 中。此对象作为参数传递给嵌入模型以创建嵌入，如下所示：
@@ -5213,7 +5318,7 @@ embeddings_model = OpenAIEmbeddings(model="text-embedding-3-small")
 # %% extract the texts from "page_content" attribute of each chunk
 texts = [chunk.page_content for chunk in chunks]
 # %% create embeddings
-embeddings = embeddings_model.embed_documents(texts=texts) 
+embeddings = embeddings_model.embed_documents(texts=texts)
 ```
 
 太棒了！你可以检查这个对象的长度（16）是否与我们传递给嵌入模型的文本字符串数量相对应，如清单 5.37 所示。因此，对于每个文本，都创建了一个具有 1,536 个维度的嵌入向量。
@@ -5221,59 +5326,63 @@ embeddings = embeddings_model.embed_documents(texts=texts)
 ```
 # %% get number of embeddings
 len(embeddings)
-
 16
 # %% check the dimension of the embeddings
 len(embeddings[0])
-
-1536 
+1536
 ```
 
-**清单 5.37**     嵌入：维度（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
+
+
+**清单 5.37** 嵌入：维度（来源：`05_VectorDatabases/30_Embedding/30_wikipedia_embeddings.py`）
 
 至此，我们关于嵌入的部分就结束了。让我们继续处理管道的下一步，学习如何将数据存储在向量数据库中。
 
-## 5.6    存储数据
+## 5.6 存储数据
 
 我们即将到达数据摄入管道的最终阶段。让我们回顾一下我们到目前为止所取得的成果。首先，我们加载了一些文档。其次，我们从一个大型文本语料库中创建了更小的块。第三，我们学习了如何基于文本块创建向量嵌入。所以现在，我们可以将它们存储在数据库中。
 
 你有多种选择来存储数据。你必须做出的主要决定是，你是想在本地托管自己的向量数据库，还是想依赖基于网络的服务提供商。这两种方法各有利弊。
 
-### 5.6.1    选择向量数据库
+### 5.6.1 选择向量数据库
 
 向量数据库的基本功能由不同的提供商以类似的方式处理。但它们都有自己独特的卖点；你想要涵盖的数据和你的要求将决定最佳选择。需要考虑的一些参数包括：
 
-*   位置
+*   **位置**
 
     如前所述，一些数据库可以在本地存储你的数据（例如，在 Chroma 数据库中），而另一些则是基于网络的服务（例如，Pinecone 和 Weaviate）。
 
-*   数据保护
+*   **数据保护**
 
     根据数据类型和你合作的客户，你的数据可能非常敏感，你可能需要完全避免在线服务或避免特定区域。在这种情况下，你可能考虑使用本地向量数据库，而不是像 Pinecone 或 Weaviate 这样的在线服务。
 
-*   价格
+*   **价格**
 
     服务的成本始终是一个驱动因素。确定总体价格可能不是一项简单的任务。虽然本地开源向量数据库可能是免费的，但你需要维护一台额外的服务器，并为其配备适当的硬件以实现快速嵌入。基本上，你将用更高的前期成本（运行本地向量数据库的成本）换取可变成本（在线向量数据库服务的成本）。
 
-*   性能与速度
+*   **性能与速度**
 
-
-
-经典的权衡：更好的性能通常与更大的嵌入空间相关，因此数据更新（“update”和“insert”的合成词）和数据查询会更慢。
+    经典的权衡：更好的性能通常与更大的嵌入空间相关，因此数据更新（“update”和“insert”的合成词）和数据查询会更慢。
 
 我们将实现一个本地数据库，同时使用一个网络服务作为向量数据库，这样你可以决定采用哪种实现方式。
 
 ### 5.6.2 编码：使用 Chroma 数据库的基于文件的存储
 
-你可以在 `05_VectorDatabases/40_VectorStore/chroma_db_intro.py` 找到代码文件。和之前一样，我们将加载相关的包。本示例中的一个新功能是 `HuggingFaceEndpointEmbeddings`，它提供了对我们可以本地运行的模型的访问，如清单 5.38 所示。此外，我们将加载 Chroma 作为我们的向量数据库。
+你可以在`05_VectorDatabases/40_VectorStore/chroma_db_intro.py`找到代码文件。和之前一样，我们将加载相关的包。本示例中的一个新功能是`HuggingFaceEndpointEmbeddings`，它提供了对我们可以本地运行的模型的访问，如清单 5.38 所示。此外，我们将加载 Chroma 作为我们的向量数据库。
 
 ```python
 #%%
+
 # Packages
+
 import os
+
 from langchain.document_loaders import TextLoader
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 from langchain_huggingface import HuggingFaceEndpointEmbeddings 
+
 from langchain.vectorstores import Chroma 
 ```
 
@@ -5283,36 +5392,51 @@ from langchain.vectorstores import Chroma
 
 ```python
 #%%
+
 # Path Handling
+
 # Get the current working directory
+
 file_path = os.path.abspath(__file__)
+
 current_dir = os.path.dirname(file_path)
 
 # Go up one directory level
+
 parent_dir = os.path.dirname(current_dir)
+
 text_file_path = os.path.join(parent_dir, "data", "HoundOfBaskerville.txt") 
 ```
 
 **清单 5.39** 数据存储：路径处理（来源：`05_VectorDatabases/40_VectorStore/chroma_db_intro.py`）
 
-我们创建一个 `loader` 实例，然后调用其 `load` 方法，如下所示：
+我们创建一个`loader`实例，然后调用其`load`方法，如下所示：
 
 ```python
 #%%
+
 # load all files in a directory
+
 loader = TextLoader(file_path=text_file_path,
+
                         encoding="utf-8")
+
 docs = loader.load() 
 ```
 
-我们希望基于结构化的分块方法来分割文档，并获取所有 `chunks` 的列表，如清单 5.40 所示。
+我们希望基于结构化的分块方法来分割文档，并获取所有`chunks`的列表，如清单 5.40 所示。
 
 ```python
 #%%
+
 # Set up the splitter
+
 splitter = RecursiveCharacterTextSplitter(chunk_size=1000,
+
                                           chunk_overlap=200,
+
                                           separators=["\n\n", "\n"," ", ".", ","])
+
 chunks = splitter.split_documents(docs) 
 ```
 
@@ -5322,7 +5446,9 @@ chunks = splitter.split_documents(docs)
 
 ```python
 #%%
+
 # check size of chunks
+
 len(chunks)
 
 520 
@@ -5332,7 +5458,9 @@ len(chunks)
 
 ```python
 #%%
+
 # define the embedding model
+
 embedding_function = HuggingFaceEndpointEmbeddings(model="sentence-transformers/all-MiniLM-L6-v2") 
 ```
 
@@ -5340,23 +5468,29 @@ embedding_function = HuggingFaceEndpointEmbeddings(model="sentence-transformers/
 
 ```python
 #%%
+
 # vector database instance
+
 persistent_db_path = os.path.join(parent_dir, "db")
+
 db = Chroma(persist_directory=persistent_db_path, embedding_function=embedding_function) 
 ```
 
-现在，与数据库实例交互，并通过调用 `add_documents` 添加所有文档，如下所示：
+现在，与数据库实例交互，并通过调用`add_documents`添加所有文档，如下所示：
 
 ```python
 #%%
+
 # add all documents
+
 db.add_documents(chunks) 
 ```
 
-这个过程需要一些时间。完成后，使用 `get` 方法检查创建的文档数量。此方法返回数据库中所有文档的转储。每个文档都有一个名为 `ids` 的属性，因此你可以计算 `ids` 的数量来确定文档总数，如下所示：
+这个过程需要一些时间。完成后，使用`get`方法检查创建的文档数量。此方法返回数据库中所有文档的转储。每个文档都有一个名为`ids`的属性，因此你可以计算`ids`的数量来确定文档总数，如下所示：
 
 ```python
 #%%
+
 len(db.get()['ids']) 
 ```
 
@@ -5364,48 +5498,61 @@ len(db.get()['ids'])
 
 虽然 Chroma 数据库是一个开源的向量数据库，你可以在本地计算机上运行，但 Pinecone 是一个在线托管服务。要使用此服务，请访问 [`www.pinecone.io/`](https://www.pinecone.io/) 并注册。一如既往，当你想通过 Python 使用在线服务时，你必须创建一个 API 密钥，该密钥将你认证为授权用户并控制你的访问权限。
 
-一旦你将 API 密钥复制到剪贴板，在你的工作文件夹中，打开一个本地环境文件 `.env` 并在其中创建一个新行，如下所示：
+一旦你将 API 密钥复制到剪贴板，在你的工作文件夹中，打开一个本地环境文件`.env`并在其中创建一个新行，如下所示：
 
 ```
 PINECONE_API_KEY=… 
 ```
 
-让我们开发脚本，将我们的书籍数据加载到 Pinecone 中。脚本文件是 `05_VectorDatabases/40_VectorStore/pinecone_intro.py`。在我们的程序代码中，我们可以通过加载这个 `.env` 文件，使用 `dotenv` 包来获取这个 API 密钥，如清单 5.41 所示。
+让我们开发脚本，将我们的书籍数据加载到 Pinecone 中。脚本文件是`05_VectorDatabases/40_VectorStore/pinecone_intro.py`。在我们的程序代码中，我们可以通过加载这个`.env`文件，使用`dotenv`包来获取这个 API 密钥，如清单 5.41 所示。
 
 ```python
 #%%
+
 # packages
+
 from dotenv import load_dotenv
+
 import os
+
 load_dotenv(".env")
+
 # %% 
 ```
 
 **清单 5.41** 使用 Pinecone 存储数据：所需包（来源：`05_VectorDatabases/40_VectorStore/pinecone_intro.py`）
 
-我们可以使用 `os.getenv()` 检查密钥是否可用，如下所示：
+我们可以使用`os.getenv()`检查密钥是否可用，如下所示：
 
 ```python
 os.getenv("PINECONE_API_KEY") 
 ```
 
-要使用 Pinecone，我们将使用 `pinecone` 包。如果你已经安装了环境，那么一切就绪，可以立即使用。否则，你需要实例化 Pinecone 并传递你的 API 密钥，如下所示：
+要使用 Pinecone，我们将使用`pinecone`包。如果你已经安装了环境，那么一切就绪，可以立即使用。否则，你需要实例化 Pinecone 并传递你的 API 密钥，如下所示：
 
 ```python
 from pinecone import Pinecone, ServerlessSpec
+
 pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY")) 
 ```
 
-Pinecone 中的索引是数据的最高级组织单元。索引定义了向量的嵌入维度、相似性度量以及你的数据将存储的位置。我们使用的是 Starter 级别，它是免费使用的，因此在存储大小以及我们可以使用的云提供商和区域方面都有限制。因此，我们使用 Amazon Web Services (AWS) 作为我们的云提供商，区域为 `us-east-1`。作为相似性度量，我们选择了余弦相似性。作为我们的嵌入模型，我们选择了 `all-MiniLM-L6-v2`，它有 384 个维度。所有这些参数都在创建索引时定义。我们创建了一个名为“Sherlock”的索引，为了使我们的代码尽可能灵活，我们将首先检查此索引是否已存在，如清单 5.42 所示。当你第一次运行代码时，索引将被创建（因为之前不存在）。在后续使用中，索引不会被重新创建，你可以直接使用它。
+Pinecone 中的索引是数据的最高级组织单元。索引定义了向量的嵌入维度、相似性度量以及你的数据将存储的位置。我们使用的是 Starter 级别，它是免费使用的，因此在存储大小以及我们可以使用的云提供商和区域方面都有限制。因此，我们使用 Amazon Web Services (AWS) 作为我们的云提供商，区域为`us-east-1`。作为相似性度量，我们选择了余弦相似性。作为我们的嵌入模型，我们选择了`all-MiniLM-L6-v2`，它有 384 个维度。所有这些参数都在创建索引时定义。我们创建了一个名为“Sherlock”的索引，为了使我们的代码尽可能灵活，我们将首先检查此索引是否已存在，如清单 5.42 所示。当你第一次运行代码时，索引将被创建（因为之前不存在）。在后续使用中，索引不会被重新创建，你可以直接使用它。
 
 ```python
 index_name = "sherlock"
+
 if index_name not in pc.list_indexes().names():
+
     pc.create_index(name=index_name, 
+
                     metric="cosine", 
+
                     dimension=384,
+
                     spec=ServerlessSpec(
+
                         cloud = "aws",
+
                         region="us-east-1")) 
 ```
 
@@ -5417,29 +5564,31 @@ if index_name not in pc.list_indexes().names():
 
 ```python
 from data_prep import create_chunks
+
 chunks = create_chunks("HoundOfBaskerville.txt") 
 ```
 
-
-
-接下来，我们将创建嵌入向量并提取文档的所有 `page_content` 属性，如下所示：
+接下来，我们将创建嵌入向量并提取文档的所有`page_content`属性，如下所示：
 
 ```python
 texts = [chunk.page_content for chunk in chunks] 
 ```
 
-作为嵌入模型，我们选择 `all-MiniLM-L6-v2`，并从 `langchain_huggingface` 加载相应的类，如下所示：
+作为嵌入模型，我们选择`all-MiniLM-L6-v2`，并从`langchain_huggingface`加载相应的类，如下所示：
 
 ```python
 # %% Embedding model
+
 from langchain_huggingface import HuggingFaceEndpointEmbeddings 
+
 embedding_model = HuggingFaceEndpointEmbeddings(model="sentence-transformers/all-MiniLM-L6-v2") 
 ```
 
-通过调用 `embed_documents` 方法并传入所有文本来创建嵌入向量，如下所示：
+通过调用`embed_documents`方法并传入所有文本来创建嵌入向量，如下所示：
 
 ```python
 # %% create all embeddings
+
 embeddings = embedding_model.embed_documents(texts=texts) 
 ```
 
@@ -5447,25 +5596,31 @@ embeddings = embedding_model.embed_documents(texts=texts)
 
 我们已经编译好所有片段，现在可以将它们更新插入到 Pinecone 中。在此上下文中，更新插入是一种数据库操作：如果条目已存在则更新，如果不存在则插入。但首先，我们需要充分了解 Pinecone 期望的向量格式。
 
-Pinecone 期望的向量是字典列表，其中每个字典包含 `id`、`values` 和 `metadata`。
+Pinecone 期望的向量是字典列表，其中每个字典包含`id`、`values`和`metadata`。
 
-`id` 必须是唯一的。嵌入向量对应 `values`，同时也可以传递 `metadata`，其中应包含文档的更多信息，例如与嵌入向量关联的人类可读文本。让我们使用 代码清单 5.43 中所示的代码创建 `vectors` 对象。
+`id`必须是唯一的。嵌入向量对应`values`，同时也可以传递`metadata`，其中应包含文档的更多信息，例如与嵌入向量关联的人类可读文本。让我们使用代码清单 5.43 中所示的代码创建`vectors`对象。
 
 ```python
 # %% create vectors
+
 # {"id": str, "values": List[float], "metadata": Dict[str, str]}
+
 vectors = [{"id": str(i), 
+
             "values": embeddings[i], 
+
             "metadata": chunks[i].metadata} 
+
            for i in range(len(chunks))] 
 ```
 
-**代码清单 5.43**     Pinecone 数据库：向量创建（来源：`05_VectorDatabases/40_VectorStore/pinecone_intro.py`）
+**代码清单 5.43** Pinecone 数据库：向量创建（来源：`05_VectorDatabases/40_VectorStore/pinecone_intro.py`）
 
 现在将这些向量更新插入到 Pinecone 中，我们需要连接到索引“sherlock”，如下所示：
 
 ```python
 index = pc.Index(name=index_name)
+
 index.upsert(vectors) 
 ```
 
@@ -5473,10 +5628,11 @@ index.upsert(vectors)
 
 我们应用的另一个简化是未定义命名空间。为什么需要命名空间？想象一下在生产系统中使用一个存储多个不同客户数据的向量数据库（多租户）。在这种情况下，必须确保客户 A 不会意外访问客户 B 的数据。可以通过将客户 A 的数据存储在与客户 B 不同的命名空间中来解决此问题。
 
-最后，让我们检查操作是否成功。为此，使用 `describe_index_stats()` 方法，如下所示：
+最后，让我们检查操作是否成功。为此，使用`describe_index_stats()`方法，如下所示：
 
 ```python
 #%% describe index
+
 print(index.describe_index_stats()) 
 ```
 
@@ -5484,42 +5640,44 @@ print(index.describe_index_stats())
 
 ```python
 {'dimension': 384,
+
  'index_fullness': 0.0,
+
  'namespaces': {'': {'vector_count': 520}},
+
  'total_vector_count': 520} 
 ```
 
+
+
 我们已成功将书籍更新插入到 Pinecone 中，就像之前对 Chroma 数据库所做的那样。在下一节中，我们将探讨如何从数据库中检索数据。
 
-## 5.7    检索数据
+## 5.7 检索数据
 
 在本节中，您将学习如何从向量数据库中检索数据。要详细理解此主题，您需要了解什么是相似性、如何计算相似性以及如何在数据检索中使用它们。让我们开始吧！
 
-### 5.7.1    相似性计算
+### 5.7.1 相似性计算
 
 在从数据库检索数据之前，您必须了解数据库如何查找相关文档。相关文档不一定意味着找到完全匹配。传统结构化数据库总是搜索完全匹配，而向量数据库搜索最相关的文档而非完美匹配。有多种方法可用于查找这些文档。我们将介绍其中两种最重要的方法：
 
-*   余弦相似性
-
-*   最大边际相关性（MMR）
+- 余弦相似性
+- 最大边际相关性（MMR）
 
 #### 余弦相似性
 
-让我们从余弦相似性开始。请记住：当角度接近零时，余弦值最大。在二维坐标系中，两个指向相同方向的向量内角接近零，因此被认为是相似的。如果两个向量指向完全相反的方向，则被认为是最大不相似。余弦相似性始终是介于-1 和+1 之间的值。
+让我们从余弦相似性开始。请记住：当角度接近零时，余弦值最大。在二维坐标系中，两个指向相同方向的向量内角接近零，因此被认为是相似的。如果两个向量指向完全相反的方向，则被认为是最大不相似。余弦相似性始终是介于 -1 和 +1 之间的值。
 
 如您所知，嵌入空间远大于二维，但相同的概念仍然成立。图 5.16 显示了与用户查询对应的向量（红色）——简化为二维。角度 alpha 衡量查询向量与嵌入 S1 的偏差。类似地，角度 beta 衡量查询向量与嵌入 S5 的偏差。嵌入 S2、S3 和 S5 的角度未显示。
 
 ![余弦相似性计算与检索原理](img/img-f5.16.html)
 
-**图 5.16**     余弦相似性计算与检索原理
+**图 5.16** 余弦相似性计算与检索原理
 
 查找最相关文档的检索过程遵循以下步骤：
 
-1.  计算查询向量与所有嵌入向量之间的角度（及其对应的余弦值）
-
-2.  按降序对嵌入向量进行排序
-
-3.  返回前 k 个结果
+1. 计算查询向量与所有嵌入向量之间的角度（及其对应的余弦值）
+2. 按降序对嵌入向量进行排序
+3. 返回前 k 个结果
 
 在我们的示例中，我们定义了阈值 `top_k = 2`，这意味着只返回两个最接近的文档。
 
@@ -5527,28 +5685,23 @@ print(index.describe_index_stats())
 
 #### 最大边际相关性
 
-MMR 旨在最大化文档的相关性和多样性。在哪些情况下多样性很重要？让我们考虑一个使用 MMR 的示例，如 图 5.17 所示。
+MMR 旨在最大化文档的相关性和多样性。在哪些情况下多样性很重要？让我们考虑一个使用 MMR 的示例，如图 5.17 所示。
 
 ![最大边际相关性示例](img/img-f5.17.html)
 
-**图 5.17**     最大边际相关性示例
+**图 5.17** 最大边际相关性示例
 
 假设我们有一个关于纽约市景点的向量数据库。您定义用户查询“纽约市的主要景点有哪些？”并检索最相关的文档。作为相似性度量，您选择余弦相似性，最终得到前 3 个结果，其中两个是摩天大楼。这个结果可能代表最相似的结果，但您不想参观两个摩天大楼。纽约有如此多样化的景点。因此，我们需要一种基于相似性和多样性提供结果的度量。MMR 来拯救！基于 MMR，您检索到一个地标，还有一个公园和一个文化区。
 
-这种计算如何工作？在 MMR 中，您可以访问一个超参数λ，这是一个介于 0 和 1 之间的权重参数。值 0 仅返回相关结果，1 返回最多样化的结果。作为起点，您可以选择λ = 0.5 以在相关性和多样性之间取得良好平衡。
+这种计算如何工作？在 MMR 中，您可以访问一个超参数 λ，这是一个介于 0 和 1 之间的权重参数。值 0 仅返回相关结果，1 返回最多样化的结果。作为起点，您可以选择 λ = 0.5 以在相关性和多样性之间取得良好平衡。
 
-### 5.7.2    编码：从 Chroma 数据库检索数据
+### 5.7.2 编码：从 Chroma 数据库检索数据
 
 让我们扩展上一节创建的数据库。您可以运行此文件中的代码：`05_VectorDatabases/50_RetrieveData/10_chromadb_retrieval.py`。
 
-此脚本需要加载的相关包是 `Chroma` 作为向量存储和 `HuggingFaceEndpointEmbeddings` 用于嵌入，如 代码清单 5.44 所示。
+此脚本需要加载的相关包是 `Chroma` 作为向量存储和 `HuggingFaceEndpointEmbeddings` 用于嵌入，如代码清单 5.44 所示。
 
-
-
-```
-# 5.7.2 编码：从 Chroma 数据库中检索数据
-
-## 包
+#### 包
 
 ```python
 #%%
@@ -5563,7 +5716,7 @@ from langchain_huggingface import HuggingFaceEndpointEmbeddings
 
 在父目录中，我们创建了存储向量数据库的文件夹 `db`。用户查询需要被嵌入。为此功能，我们创建一个嵌入函数的实例，如清单 5.45 所示。一个关键步骤是使用与创建书籍嵌入时相同的嵌入模型。创建一个向量数据库的实例，该实例链接到持久化存储和嵌入模型。
 
-## 连接设置
+#### 连接设置
 
 ```python
 # %% 设置数据库连接
@@ -5586,7 +5739,7 @@ db = Chroma(persist_directory=chroma_dir,
 
 清单 5.46 展示了如何找到最相关的文本块，现在这变得难以置信地简单。你只需要创建一个检索器，它是提供 `invoke` 方法的端点，你稍后将使用该方法。
 
-## 检索
+#### 检索
 
 ```python
 retriever = db.as_retriever()
@@ -5607,7 +5760,7 @@ retriever = db.as_retriever()
 
 我们可以将用户查询传递给这个 `invoke` 方法。在代码块中，你可以找到多个查询。你可以取消注释你想运行的查询。如清单 5.47 所示，我们想询问关于猎犬的信息，并将返回的文档存储在 `most_similar_docs` 中，这又是一个 `Document` 对象的列表。
 
-## 最相似文档
+#### 最相似文档
 
 ```python
 # 角色
@@ -5627,7 +5780,7 @@ pprint(most_similar_docs[0].page_content)
 
 我们将导入相关包，并确保我们的工作文件夹中有包含 `PINECONE_API_KEY` 的环境文件 `.env`，如清单 5.48 所示。
 
-## 所需包
+#### 所需包
 
 ```python
 #%%
@@ -5643,7 +5796,7 @@ import os
 
 创建一个 Pinecone 实例，一个索引实例指向我们之前创建的“sherlock”索引，如下所示：
 
-## 连接到 Pinecone 实例
+#### 连接到 Pinecone 实例
 
 ```python
 #%%
@@ -5655,7 +5808,7 @@ index = pc.Index(name=index_name)
 
 我们需要嵌入 `user_query`，因为在查询过程中，我们将传递嵌入向量。确保你使用与数据存储过程中相同的嵌入模型。让我们找出数据库对问题“猎犬长什么样？”的回应，如清单 5.49 所示。
 
-## 嵌入
+#### 嵌入
 
 ```python
 #%%
@@ -5673,7 +5826,7 @@ query_embedding = embedding_model.embed_query(user_query)
 
 我们可以通过调用 `index.query()` 方法来搜索最相似的文档。作为参数，传递嵌入向量。此外，我们希望通过将参数 `top_k` 设置为 2 来将结果限制为前 2 个最相关的文档。由于文本存储在元数据中，我们必须将参数 `include_metadata` 设置为 true，如下所示：
 
-## 搜索相似文档
+#### 搜索相似文档
 
 ```python
 #%%
@@ -5681,7 +5834,7 @@ query_embedding = embedding_model.embed_query(user_query)
 res = index.query(vector=query_embedding, top_k=2, include_metadata=True)
 ```
 
-结果对象 `res` 包含键 `“matches”`：
+结果对象 `res` 包含键 `"matches"`：
 
 ```python
 res["matches"]
@@ -5696,9 +5849,6 @@ for match in res['matches']:
 ```
 
 数据库根据用户查询返回最相关的文档，如清单 5.50 所示。
-```
-
-
 
 ## 5.8 综合项目
 
@@ -5716,53 +5866,35 @@ for match in res['matches']:
 
 即使是最复杂的应用也遵循基本的输入-处理-输出模型。因此，功能可以结构化为不同的组，例如“输入组件”、“输出组件”和“数据处理”，如下所示：
 
-*   输入组件
-
-    *   用户可以在输入字段中添加电影描述，该字段随后会在向量数据库中搜索最能代表该描述的电影。此外，数据会根据一些筛选器进行缩减。
-
-    *   一个筛选器根据 IMDB 评分排除“差”电影。使用滑块来定义最低评分。
-
-    *   此外，可以在下拉菜单中选择电影的类型。结果影片应根据所选类型进行筛选。
-
-*   数据处理
-
-    *   电影数据被处理并存储在向量数据库中。
-
-    *   具体来说，标题、海报、类型和 IMDB 评分作为元数据存储。
-
-    *   情节被嵌入并与文本一起存储在数据库中。
-
-    *   根据用户查询和筛选器获取最相似的电影。
-
-    *   如果找到多个相同的电影，则应只返回唯一的集合。
-
-*   输出组件
-
-    *   应展示三部最相似的电影。
-
-    *   电影标题应以粗体显示。
-
-    *   如果有海报 URL，应在屏幕上显示海报。
-
-    *   类型、IMDB 评分和相似度分数显示在海报下方。
+- 输入组件
+  - 用户可以在输入字段中添加电影描述，该字段随后会在向量数据库中搜索最能代表该描述的电影。此外，数据会根据一些筛选器进行缩减。
+  - 一个筛选器根据 IMDB 评分排除“差”电影。使用滑块来定义最低评分。
+  - 此外，可以在下拉菜单中选择电影的类型。结果影片应根据所选类型进行筛选。
+- 数据处理
+  - 电影数据被处理并存储在向量数据库中。
+  - 具体来说，标题、海报、类型和 IMDB 评分作为元数据存储。
+  - 情节被嵌入并与文本一起存储在数据库中。
+  - 根据用户查询和筛选器获取最相似的电影。
+  - 如果找到多个相同的电影，则应只返回唯一的集合。
+- 输出组件
+  - 应展示三部最相似的电影。
+  - 电影标题应以粗体显示。
+  - 如果有海报 URL，应在屏幕上显示海报。
+  - 类型、IMDB 评分和相似度分数显示在海报下方。
 
 通常，一个好的方法是在创建应用之前先处理数据。我们将遵循这个建议，接下来准备我们的数据库。
 
 ### 5.8.2 数据集
 
-我们的工作将基于来自 Hugging Face 的数据集：`MongoDB/embedded_movies` ([`huggingface.co/datasets/MongoDB/embedded_movies`](https://huggingface.co/datasets/MongoDB/embedded_movies))。该数据集根据 Apache 2.0 许可证授权 ([`huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md`](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md))。
+我们的工作将基于来自 Hugging Face 的数据集：`MongoDB/embedded_movies`（[`huggingface.co/datasets/MongoDB/embedded_movies`](https://huggingface.co/datasets/MongoDB/embedded_movies)）。该数据集根据 Apache 2.0 许可证授权（[`huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md`](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md)）。
 
 此数据集包含电影的详细信息，包括其类型。数据集包含情节、最能描述电影的类型以及许多其他特征的信息。我们将使用几个属性，方式如下：
 
-*   `fullplot`（将作为“文档”；用作嵌入）
-
-*   `title`（元数据；作为结果显示）
-
-*   `genres`（元数据；用于筛选）
-
-*   `imdb_rating`（元数据；用于筛选）
-
-*   `poster`（元数据；作为结果显示）
+- `fullplot`（将作为“文档”；用作嵌入）
+- `title`（元数据；作为结果显示）
+- `genres`（元数据；用于筛选）
+- `imdb_rating`（元数据；用于筛选）
+- `poster`（元数据；作为结果显示）
 
 此时，我们已经了解了关于数据集所需的一切，可以继续进行数据库的准备工作。
 
@@ -5770,25 +5902,33 @@ for match in res['matches']:
 
 好的，让我们开始编码。你可以在 `05_VectorDatabases/90_CapstoneProject/10_data_prep.py` 中找到完整的脚本。
 
-像之前一样，我们将加载相关的包。为了使用 Hugging Face 数据集，我们将使用 `datasets` 包和 `load_dataset` 函数，如 清单 5.51 所示。
+像之前一样，我们将加载相关的包。为了使用 Hugging Face 数据集，我们将使用 `datasets` 包和 `load_dataset` 函数，如清单 5.51 所示。
 
 ```python
 #%% packages
+
 import os
+
 from datasets import load_dataset
+
 from langchain.text_splitter import RecursiveCharacterTextSplitter
+
 from langchain_huggingface import HuggingFaceEndpointEmbeddings 
+
 from langchain_chroma import Chroma
+
 from langchain.schema import Document 
 ```
 
 **清单 5.51** 综合项目：所需包（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
-让我们将数据集加载到 Python 中。我们只需要用数据集名称调用 `load_dataset`，如 清单 5.52 所示。
+让我们将数据集加载到 Python 中。我们只需要用数据集名称调用 `load_dataset`，如清单 5.52 所示。
 
 ```python
 #%% load dataset
+
 dataset = load_dataset("MongoDB/embedded_movies", split="train")
+
 # license: https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md 
 ```
 
@@ -5798,23 +5938,25 @@ dataset = load_dataset("MongoDB/embedded_movies", split="train")
 
 ```python
 #%% number of films in the dataset
+
 len(dataset)
 
 1500 
 ```
 
-我们有相当多的电影可供使用，但现在我们需要找出哪些键是可用的，如 清单 5.53 所示。
+我们有相当多的电影可供使用，但现在我们需要找出哪些键是可用的，如清单 5.53 所示。
 
-```python
-# %% which keys are in the dataset?
-dataset[0].keys()
 
-dict_keys(['plot', 'runtime', 'genres', 'fullplot', 'directors', 'writers', 'countries', 'poster', 'languages', 'cast', 'title', 'num_mflix_comments', 'rated', 'imdb', 'awards', 'type', 'metacritic', 'plot_embedding']) 
+
+# 综合项目：检查数据集
+
+`dataset[0].keys()`返回以下键：
+
+```
+dict_keys(['plot', 'runtime', 'genres', 'fullplot', 'directors', 'writers', 'countries', 'poster', 'languages', 'cast', 'title', 'num_mflix_comments', 'rated', 'imdb', 'awards', 'type', 'metacritic', 'plot_embedding'])
 ```
 
 **清单 5.53** 综合项目：检查数据集（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
-
-
 
 现在，我们希望将数据集转换为文档对象列表。为此，我们将遍历数据库中的所有电影。对于每部电影，我们将提取要作为元数据添加的属性。在某些情况下，没有可用的属性，此时我们必须确保我们得到的是字符串，而不是`None`值。
 
@@ -5827,6 +5969,7 @@ dict_keys(['plot', 'runtime', 'genres', 'fullplot', 'directors', 'writers', 'cou
 ```python
 # %% Create List of Documents
 docs = []
+
 for doc in dataset:
     title = doc['title'] if doc['title'] is not None else ""
     poster = doc['poster'] if doc['poster'] is not None else ""
@@ -5835,10 +5978,10 @@ for doc in dataset:
     meta = {'title': title, 'poster': poster, 'genres': genres, 'imdb_rating': imdb_rating}
 
     if doc['fullplot'] is not None:
-        docs.append(Document(page_content=doc["fullplot"], metadata=meta)) 
+        docs.append(Document(page_content=doc["fullplot"], metadata=meta))
 ```
 
-**代码清单 5.54**     综合项目：文档创建（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
+**代码清单 5.54** 综合项目：文档创建（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
 现在，我们进入了熟悉的领域：我们有了一个文档列表。如代码清单 5.55 所示，继续进行数据分割。我们将使用已经熟悉的`RecursiveCharacterTextSplitter`，并将其与`all-MiniLM-L6-v2`句子转换器嵌入模型结合使用。因此，我们将相应地选择块大小和块重叠。
 
@@ -5846,14 +5989,15 @@ for doc in dataset:
 # %% Chunking
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
+
 docs_chunked = []
 splitter = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE,
-                                            chunk_overlap=CHUNK_OVERLAP,
-                                            separators=["\n\n", "\n"," ", ".", ","])
-chunks = splitter.split_documents(docs) 
+                                          chunk_overlap=CHUNK_OVERLAP,
+                                          separators=["\n\n", "\n", " ", ".", ","])
+chunks = splitter.split_documents(docs)
 ```
 
-**代码清单 5.55**     综合项目：数据分块（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
+**代码清单 5.55** 综合项目：数据分块（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
 如果你检查分块的数量，会注意到我们现在有 1,587 个块，这比 1,500 部电影的数量略多。因此，对于某些电影，`fullplot`太长，不得不被分割成两个或更多块。在应用程序的最终输出中，我们必须确保同一部电影不会被多次显示。
 
@@ -5864,13 +6008,14 @@ chunks = splitter.split_documents(docs)
 embedding_function = HuggingFaceEndpointEmbeddings(model="sentence-transformers/all-MiniLM-L6-v2")
 script_dir = os.path.dirname(os.path.abspath(__file__))
 db_dir = os.path.join(script_dir, "db")
+
 if not os.path.exists(db_dir):
     os.makedirs(db_dir)
     db = Chroma(persist_directory=db_dir, embedding_function=embedding_function, collection_name="movies")
-    db.add_documents(chunks) 
+    db.add_documents(chunks)
 ```
 
-**代码清单 5.56**     综合项目：将块添加到数据库（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
+**代码清单 5.56** 综合项目：将块添加到数据库（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
 嵌入所有电影需要几分钟时间。
 
@@ -5878,32 +6023,32 @@ if not os.path.exists(db_dir):
 
 ```python
 # %% check the result
-db.get() 
+db.get()
 ```
 
 为了准备我们即将进行的应用程序开发，让我们通过遍历数据集来找出有哪些可用的类型，如代码清单 5.57 所示。
 
 ```python
-#%% get all genres
+# %% get all genres
 genres = set()
 for doc in dataset:
     if doc['genres'] is not None:
         genres.update(doc['genres'])
 
-{'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', Fantasy', 'Film-Noir', 'History', 'Horror', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Short', 'Sport', Thriller', 'War', 'Western'} 
+{'Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy', 'Film-Noir', 'History', 'Horror', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Short', 'Sport', 'Thriller', 'War', 'Western'}
 ```
 
-**代码清单 5.57**     综合项目：类型预处理（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
+**代码清单 5.57** 综合项目：类型预处理（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
-### 5.8.4    练习：从向量数据库中获取所有类型
+## 练习：从向量数据库中获取所有类型
 
 在继续进行应用程序开发之前，让我们做一个简短的练习，以测试你对向量数据库操作的知识。
 
-#### 任务
+### 任务
 
 在上一节中，我们向你展示了如何从数据集中提取类型。但现在，我们希望你假设你无法访问原始数据集，只能访问向量数据库。尝试从 Chroma 向量数据库中提取所有类型。
 
-#### 解决方案
+### 解决方案
 
 存在多种解决方案（一如既往）。我们的解决方案基于获取所有文档，这代表了数据库的完整转储。然后，我们创建一个空的类型集合。在遍历所有文档的元数据时，提取每个类型条目。由于我们决定将类型存储为以分号分隔的字符串，因此我们必须反转此步骤，分割类型并更新集合，如代码清单 5.58 所示。
 
@@ -5915,64 +6060,62 @@ genres = set()
 for metadata in documents['metadatas']:
     genre = metadata.get('genres')
     genres_list = genre.split(';')
-    genres.update(genres_list) 
+    genres.update(genres_list)
 ```
 
-**代码清单 5.58**     综合项目：提取可用类型（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
+**代码清单 5.58** 综合项目：提取可用类型（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
 令人惊讶的是，我们已经准备好数据库，并准备采取下一步行动，将向量数据库集成到应用程序中。
 
-### 5.8.5    应用程序开发
+## 应用程序开发
 
-现在，让我们将注意力转向应用程序的开发。为此，我们将使用一个名为 Streamlit 的框架。这个用于创建 Web 应用程序的开源框架基于 Python。开发 Streamlit 应用程序不需要前端开发经验，但 Streamlit 不应被视为创建“完整”应用程序的工具，例如，具有身份验证和多个同时用户的场景。但对于快速原型设计，Streamlit 极其有用且方便。
+现在，让我们将注意力转向应用程序的开发。为此，我们将使用一个名为 Streamlit 的框架。这个用于创建 Web 应用程序的开源框架基于 Python。开发 Streamlit 应用程序不需要前端开发经验，但 Streamlit 不应被视为创建"完整"应用程序的工具，例如，具有身份验证和多个同时用户的场景。但对于快速原型设计，Streamlit 极其有用且方便。
 
 完整的应用程序代码可以在`05_VectorDatabases/90_CapstoneProject/app.py`中找到。
 
 一如既往，我们将通过导入所有必要的包来开始脚本。有许多熟悉的包和类可用于与我们的向量数据库（`Chroma`）交互或使用嵌入模型（`HuggingFaceEndpointEmbeddings`）。但主要的包是 Streamlit，我们根据其典型别名`st`导入它，以便我们可以更快地访问其方法，如下所示：
 
 ```python
-#%% packages
+# %% packages
 import streamlit as st
 from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEndpointEmbeddings 
+from langchain_huggingface import HuggingFaceEndpointEmbeddings
 ```
-
-
 
 在我们逐步构建 Web 界面之前，先来连接我们的向量数据库。我们将使用与第 5.8.3 节数据准备阶段相同的句子转换器。创建一个`Chroma`实例，利用`db`文件夹来存放数据库，以及我们之前定义的`movies`集合，如代码清单 5.59 所示。
 
 ```python
-#%% load the vector database
+# %% load the vector database
 embedding_function = HuggingFaceEndpointEmbeddings(model="sentence-transformers/all-MiniLM-L6-v2")
-db = Chroma(persist_directory="db", collection_name="movies", embedding_function=embedding_function) 
+db = Chroma(persist_directory="db", collection_name="movies", embedding_function=embedding_function)
 ```
 
-**代码清单 5.59**     综合项目：嵌入与数据库实例创建（来源：05_VectorDatabases/90_CapstoneProject/10_data_prep.py）
+**代码清单 5.59** 综合项目：嵌入与数据库实例创建（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
 应用程序是从上到下开发的。我们首先创建一个静态标题。所有 Streamlit 组件都可以通过`st`访问；对于标题，我们只需调用`st.title`并传递一个应用标题即可，如下所示：
 
 ```python
-#%% develop the app
-st.title("Movie Finder") 
+# %% develop the app
+st.title("Movie Finder")
 ```
 
 实际上，此时你已经可以运行该应用了。只需打开命令行并运行以下命令：
 
 ```
-streamlit run app.py 
+streamlit run app.py
 ```
 
-此命令将打开你的默认 Web 浏览器并显示应用：虽然功能还不多，但我们现在知道应用可以运行了。每当你保存应用文件时，服务器会识别到更改。如图 5.19 所示，在右上角，你会收到源文件已更改的通知，并可以选择重新运行渲染后的应用程序。我们建议你选择“始终重新运行”，这样每次你对应用程序进行更改并保存文件时，网站都会重新加载。通过这种方式，你可以交互式地开发应用程序，并直接看到代码更改的影响。
+此命令将打开你的默认 Web 浏览器并显示应用：虽然功能还不多，但我们现在知道应用可以运行了。每当你保存应用文件时，服务器会识别到更改。如图 5.19 所示，在右上角，你会收到源文件已更改的通知，并可以选择重新运行渲染后的应用程序。我们建议你选择"始终重新运行"，这样每次你对应用程序进行更改并保存文件时，网站都会重新加载。通过这种方式，你可以交互式地开发应用程序，并直接看到代码更改的影响。
 
 ![综合项目：Streamlit 应用重新运行选项](img/img-f5.19.html)
 
-**图 5.19**     综合项目：Streamlit 应用重新运行选项
+**图 5.19** 综合项目：Streamlit 应用重新运行选项
 
 接下来我们要实现的组件是一个用于选择最低 IMDB 电影评分的滑块，如图 5.20 所示。
 
-![综合项目：用于“最低 IMDB 评分”的 Streamlit 滑块](img/img-f5.20.html)
+![综合项目：用于"最低 IMDB 评分"的 Streamlit 滑块](img/img-f5.20.html)
 
-**图 5.20**     综合项目：用于“最低 IMDB 评分”的 Streamlit 滑块
+**图 5.20** 综合项目：用于"最低 IMDB 评分"的 Streamlit 滑块
 
 如果你曾使用 HTML、JavaScript 和 CSS 进行过经典的网站开发，你就知道开发此类组件可能有多繁琐。但使用 Streamlit 则不然。许多组件都是样板代码，你只需一行代码就能实现——就像本例一样。
 
@@ -5980,7 +6123,7 @@ streamlit run app.py
 
 ```python
 # Add a slider for minimum IMDB rating
-min_rating = st.slider("Minimum IMDB Rating", min_value=0.0, max_value=10.0, value=7.0, step=0.1) 
+min_rating = st.slider("Minimum IMDB Rating", min_value=0.0, max_value=10.0, value=7.0, step=0.1)
 ```
 
 下一个过滤器是类型过滤器，其示例如图 5.21 所示。此过滤器根据所选电影类型缩小查询结果范围。
@@ -5989,29 +6132,30 @@ min_rating = st.slider("Minimum IMDB Rating", min_value=0.0, max_value=10.0, val
 
 ```python
 # Add a single-select input for genres
-genres = ['Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime', 
-          'Documentary', 'Drama', 'Family', 'Fantasy', 'Film-Noir', 'History', 
-          'Horror', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Short', 
+genres = ['Action', 'Adventure', 'Animation', 'Biography', 'Comedy', 'Crime',
+          'Documentary', 'Drama', 'Family', 'Fantasy', 'Film-Noir', 'History',
+          'Horror', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Short',
           'Sport', 'Thriller', 'War', 'Western']
-selected_genre = st.selectbox("Select a genre", genres) 
+
+selected_genre = st.selectbox("Select a genre", genres)
 ```
 
-**代码清单 5.60**     综合项目：类型下拉菜单实现（来源：05_VectorDatabases/90_CapstoneProject/10_data_prep.py）
+**代码清单 5.60** 综合项目：类型下拉菜单实现（来源：`05_VectorDatabases/90_CapstoneProject/10_data_prep.py`）
 
 ![综合项目：用于类型过滤的 Streamlit 下拉框](img/img-f5.21.html)
 
-**图 5.21**     综合项目：用于类型过滤的 Streamlit 下拉框
+**图 5.21** 综合项目：用于类型过滤的 Streamlit 下拉框
 
 在下一步中，我们将定义用户输入，如图 5.22 所示，这是最终将传递给向量数据库查询调用的聊天输入查询。聊天输入也是一个具有特定外观和感觉的预配置组件。
 
 ![综合项目：Streamlit 聊天输入字段](img/img-f5.22.html)
 
-**图 5.22**     综合项目：Streamlit 聊天输入字段
+**图 5.22** 综合项目：Streamlit 聊天输入字段
 
 你猜对了：你只需一行代码就能获取该组件及其返回值：
 
 ```python
-user_query = st.chat_input("What happens in the movie?") 
+user_query = st.chat_input("What happens in the movie?")
 ```
 
 应用程序的反应方式是：当用户按下（回车键）或点击发送按钮时，会搜索最相似的电影。这两种操作都会将聊天输入存储在变量`user_query`中。我们可以通过将其放在`if user_query`代码块中来确保该代码块尚未运行。然后，我们可以根据用户选择及其对应的变量`min_rating`定义`imdb_rating`的元数据。
@@ -6025,27 +6169,34 @@ if user_query:
     # Retrieve the most similar movies
     with st.spinner("Searching for similar movies..."):
         metadata_filter = {"imdb_rating": {"$gte": min_rating}}
-        similar_movies = db.similarity_search_with_score(user_query, k=10, filter=metadata_filter)
-        # filter for selected genre
-        similar_movies = [movie for movie in similar_movies if selected_genre in movie[0].metadata['genres']] 
 ```
 
-**代码清单 5.61**     综合项目：实现类型过滤器（来源：05_VectorDatabases/90_CapstoneProject/app.py）
+
+
+`similar_movies = db.similarity_search_with_score(user_query, k=10, filter=metadata_filter)`
+
+```python
+# filter for selected genre
+similar_movies = [movie for movie in similar_movies if selected_genre in movie[0].metadata['genres']]
+```
+
+**代码清单 5.61** 综合项目：实现类型过滤器（来源：`05_VectorDatabases/90_CapstoneProject/app.py`）
 
 此时，我们有了一个可以显示的电影列表。代码清单 5.62 展示了主要的应用组件。在标题中，我们将用户查询作为参考呈现。由于只应向用户展示唯一的结果，我们必须遍历电影结果列表并检查某个标题是否已经出现过。
 
-
-
-在三列中，展示了三部最相似的电影。海报图片可以通过 `st.image` 创建。标题、类型、评分和相似度分数可以使用 `st.markdown` 或 `st.write` 打印。使用 `+` 创建一个警告，告知用户已移除了多少重复条目。
+在三列中，展示了三部最相似的电影。海报图片可以通过`st.image`创建。标题、类型、评分和相似度分数可以使用`st.markdown`或`st.write`打印。使用`+`创建一个警告，告知用户已移除了多少重复条目。
 
 ```python
 # Display the results
 st.header(f"Most Similar Movies: ")
 st.subheader(f"Query: '{user_query}'")
+
 cols = st.columns(3)
+
 # Check if there are duplicate results
 unique_results = []
 seen_titles = set()
+
 for doc, score in similar_movies:
     if doc.metadata['title'] not in seen_titles:
         unique_results.append((doc, score))
@@ -6072,13 +6223,13 @@ if len(unique_results) < len(similar_movies):
     st.warning(f"Note: {len(similar_movies)-len(unique_results)} duplicate result(s) were removed.")
 ```
 
-**清单 5.62**     综合项目：Streamlit 应用（来源：`05_VectorDatabases/90_CapstoneProject/app.py`）
+**清单 5.62** 综合项目：Streamlit 应用（来源：`05_VectorDatabases/90_CapstoneProject/app.py`）
 
 应用已准备就绪。你可以测试不同的筛选器，并查看根据你的描述返回了哪些电影。也许这个应用能帮你挑选下一部电影。
 
 欢迎通过添加额外的筛选器或替换基于余弦距离的相似性搜索（以使用 MMR 搜索获得更广泛的结果）来扩展此应用。
 
-## 5.9    本章小结
+## 5.9 本章小结
 
 在本章中，我们探讨了使用向量数据库涉及的主要概念和流程。我们首先概述了向量数据库，全面理解了它们的工作原理及其在处理非结构化数据方面的重要性。这为深入探讨有效利用这些数据库所需的实践步骤奠定了基础。
 
@@ -6094,7 +6245,7 @@ if len(unique_results) < len(similar_movies):
 
 在下一章中，我们将深入探讨 RAG，这是一种将大语言模型（LLM）的强大功能与向量数据库等信息检索系统的精确性相结合的前沿技术。RAG 通过从外部来源（如向量数据库）检索相关数据来增强语言模型的生成能力，从而实现响应的动态生成。
 
-# 6    检索增强生成
+# 6 检索增强生成
 
 有时，正是那些无人寄予厚望的人，做出了无人能想象的事情。
 
@@ -6112,27 +6263,23 @@ RAG 的一个替代方案，称为提示缓存，是我们第 6.4 节关注的�
 
 让我们从 RAG 是什么、为什么需要它以及它如何工作开始。
 
-## 6.1    引言
+## 6.1 引言
 
 在我们深入探讨 RAG 如何工作之前，让我们暂停一下，思考一下为什么需要它。想象一下，你正在处理一个大型知识源（例如，一份长文档），并且你想与它“聊天”。
 
 最简单的方法是进行一次 LLM 调用，你将你的问题以及完整的文档作为上下文传递。这种方法通常不可行，因为大型文档可能超过 LLM 的上下文窗口，并且/或者在每个请求中发送完整文档效率不高。请求将花费相对较长的时间才能收到答案，而且也可能相当昂贵，因为每个请求中都发送了许多不必要的令牌。
 
-
-
 一个特殊的解决方案是使用提示缓存，我们将在第 6.4 节中详细讨论。但提示缓存更多是针对边缘情况的解决方案。更常见的方法是使用 RAG。通过 RAG，在每次 LLM 请求中，只有最相关的文档会与用户查询一起传递给 LLM。因此，RAG 提供了一种高效快速的解决方案，同时也克服了 LLM 的一些局限性。使用 RAG，你将获得以下能力：
 
-*   访问公司内部信息
-
-*   访问在 LLM 训练知识截止日期之后创建的最新信息
-
-*   获得更基于事实的结果
+* 访问公司内部信息
+* 访问在 LLM 训练知识截止日期之后创建的最新信息
+* 获得更基于事实的结果
 
 图 6.1 展示了通用的 RAG 流程。用户创建一个查询，该查询将被传递给检索器。检索器负责从某个外部源获取相关信息。
 
 ![RAG 通用流程](img/img-f6.1.html)
 
-**图 6.1**     RAG 通用流程
+**图 6.1** RAG 通用流程
 
 在大多数情况下，这个外部源是一个向量数据库，但你并不局限于向量数据库。或者，你也可以连接到互联网并搜索相关信息。理想情况下，检索器会找到一些相关信息。
 
@@ -6144,7 +6291,7 @@ LLM 将处理指令，从文档中提取信息，并根据用户查询创建输�
 
 ![基于向量数据库后端的简单 RAG 系统](img/img-f6.2.html)
 
-**图 6.2**     基于向量数据库后端的简单 RAG 系统
+**图 6.2** 基于向量数据库后端的简单 RAG 系统
 
 代表文档及其嵌入的语料库的向量数据库必须已经创建，我们已在第 5 章中介绍过。
 
@@ -6152,27 +6299,27 @@ LLM 将处理指令，从文档中提取信息，并根据用户查询创建输�
 
 现在你有了一个大致的概念，让我们深入了解细节：
 
-1.  检索过程
+1. 检索过程
 
-    在检索过程中，用户查询会导致对某个数据源的搜索。用户查询至少需要一个文本和一个限制条件，表明应返回多少文档。查询可以在各种不同的知识源中进行搜索。知识源代表大量文档。在这个知识源中，所有文档都根据其与用户查询的相似性进行排名。
+   在检索过程中，用户查询会导致对某个数据源的搜索。用户查询至少需要一个文本和一个限制条件，表明应返回多少文档。查询可以在各种不同的知识源中进行搜索。知识源代表大量文档。在这个知识源中，所有文档都根据其与用户查询的相似性进行排名。
 
-    ![检索过程](img/img-f6.3.html)
+   ![检索过程](img/img-f6.3.html)
 
-    **图 6.3**     检索过程
+   **图 6.3** 检索过程
 
-    用户查询被嵌入，其嵌入与知识源中所有文档的嵌入进行比较。基于余弦相似度等相似性度量，文档被排名。提取预定义数量的最相关文档并传递到下一阶段——增强。
+   用户查询被嵌入，其嵌入与知识源中所有文档的嵌入进行比较。基于余弦相似度等相似性度量，文档被排名。提取预定义数量的最相关文档并传递到下一阶段——增强。
 
-2.  增强过程
+2. 增强过程
 
-    在增强步骤中，检索到的信息与原始查询相结合，以创建增强的提示。此阶段从整合检索步骤已呈现的相关文档或段落开始。
+   在增强步骤中，检索到的信息与原始查询相结合，以创建增强的提示。此阶段从整合检索步骤已呈现的相关文档或段落开始。
 
-    通常，检索到的信息与用户的查询有明确区分。在这个阶段，提示工程发挥作用并至关重要。我们需要指导 LLM 如何处理信息。传递明确的指令，要求其停留在所提供信息的范围内以避免幻觉。同时，我们应该明确说明如果信息无法回答用户查询时应如何响应。
+   通常，检索到的信息与用户的查询有明确区分。在这个阶段，提示工程发挥作用并至关重要。我们需要指导 LLM 如何处理信息。传递明确的指令，要求其停留在所提供信息的范围内以避免幻觉。同时，我们应该明确说明如果信息无法回答用户查询时应如何响应。
 
-    结果是一个提示，它为语言模型提供了生成准确响应所需的上下文，以及有效使用该上下文所需的指导。增强的提示作为生成与用户查询相关且基于检索信息的响应的基础。在下一步中，我们将更仔细地了解生成过程。
+   结果是一个提示，它为语言模型提供了生成准确响应所需的上下文，以及有效使用该上下文所需的指导。增强的提示作为生成与用户查询相关且基于检索信息的响应的基础。在下一步中，我们将更仔细地了解生成过程。
 
-3.  生成过程
+3. 生成过程
 
-    RAG 中的生成过程代表了语言模型将增强提示转化为连贯且上下文相关响应的最终关键阶段。与传统语言模型中的标准 LLM 输出生成不同，基于 RAG 的生成在保持自然语言流畅性的同时，整合了检索到的信息。
+   RAG 中的生成过程代表了语言模型将增强提示转化为连贯且上下文相关响应的最终关键阶段。与传统语言模型中的标准 LLM 输出生成不同，基于 RAG 的生成在保持自然语言流畅性的同时，整合了检索到的信息。
 
 当语言模型接收到增强提示时，它开始分析检索到的上下文和原始查询的过程。
 
@@ -6180,11 +6327,11 @@ LLM 将处理指令，从文档中提取信息，并根据用户查询创建输�
 
 虽然这一切听起来相当复杂，但实际上并非如此，正如我们将在下一节开始实现 RAG 时所看到的。
 
-## 6.2    编码：简单的检索增强生成
+## 6.2 编码：简单的检索增强生成
 
 让我们通过规划我们将创建的内容来开始开发我们的第一个 RAG 应用程序。我们的小型 RAG 系统将由一个向量数据库支持。这个向量数据库将代表人类历史的知识库，其中填充了从维基百科获取的知识。我们将加载一些关于该主题的维基百科文章并将其存储在数据库中。稍后，我们将建立一个 RAG 系统，该系统将与这些文档交互，并基于所表示的知识回答问题。如果 RAG 系统不知道如何回答问题，它也会明确说明。
 
-### 6.2.1    知识源设置
+### 6.2.1 知识源设置
 
 首先，我们必须打包所有需要的工具。清单 6.1 显示了此脚本中我们需要的所有包。你已经可以推断出我们实现的许多方面，例如，我们将使用`Groq`作为 LLM 后端，并将使用`OpenAI`嵌入来嵌入我们的文本。
 
@@ -6199,36 +6346,35 @@ from dotenv import load_dotenv, find_dotenv
 load_dotenv(find_dotenv(usecwd=True))
 from langchain_groq import ChatGroq
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.prompts import ChatPromptTemplate 
+from langchain_core.prompts import ChatPromptTemplate
 ```
 
-**清单 6.1**     简单 RAG 系统：所需包（来源：`06_RAG/10_simple_RAG.py`）
+**清单 6.1** 简单 RAG 系统：所需包（来源：`06_RAG/10_simple_RAG.py`）
 
 你还必须设置一个配置文件，其中包含用于与 LLM 交互的应用程序编程接口（API）凭据。该文件名为`.env`，如清单 6.2 所示。
 
 ```
 GROQ_API_KEY = …
-OPENAI_API_KEY = … 
+OPENAI_API_KEY = …
 ```
 
-**清单 6.2**     简单 RAG 系统：API 凭据（来源：`.env`）
-
-
+**清单 6.2** 简单 RAG 系统：API 凭据（来源：`.env`）
 
 第一步是创建向量数据库。由于我们在第 5 章中已经介绍过这个主题，就不再赘述所有细节以免让您感到厌烦。如果本章中某些步骤不清楚，请返回第 5 章查看。
 
 总体设置如下：数据库将存储在名为`rag_store`的文件夹中。如果该文件夹已存在，则假设您已经运行过代码（因为它是作为数据库完整创建过程的一部分而生成的）。如果文件夹尚不存在，则创建数据库。数据库创建包含以下步骤：
 
-1.  从维基百科加载数据
-2.  将数据分割成更小的块
-3.  使用 OpenAI 嵌入对数据进行向量化
-4.  将这些嵌入向量与数据块一起存储到向量数据库中
+1. 从维基百科加载数据
+2. 将数据分割成更小的块
+3. 使用 OpenAI 嵌入对数据进行向量化
+4. 将这些嵌入向量与数据块一起存储到向量数据库中
 
 代码清单 6.3 展示了加载数据集并将其存储到向向量数据库的步骤。
 
 ```python
 #%% load dataset
 persist_directory = "rag_store"
+
 if os.path.exists(persist_directory):
     vector_store = Chroma(persist_directory=persist_directory, embedding_function=OpenAIEmbeddings())
 else:
@@ -6242,14 +6388,14 @@ else:
     chunks = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200).split_documents(data)
 
     # create persistent vector store
-    vector_store = Chroma.from_documents(chunks, embedding=OpenAIEmbeddings(), persist_directory="rag_store") 
+    vector_store = Chroma.from_documents(chunks, embedding=OpenAIEmbeddings(), persist_directory="rag_store")
 ```
 
-**代码清单 6.3**     简单 RAG 系统：向量数据库创建/加载（来源：`06_RAG/10_simple_RAG.py`）
+**代码清单 6.3** 简单 RAG 系统：向量数据库创建/加载（来源：`06_RAG/10_simple_RAG.py`）
 
 接下来，我们将逐步讲解 RAG 的三个步骤，即检索、增强和生成。我们从检索步骤开始。
 
-### 6.2.2    检索
+### 6.2.2 检索
 
 要进行检索，我们必须创建一个检索器。代码清单 6.4 展示了如何设置`retriever`以及如何调用它。方便的是，`vector_store`（我们的`Chroma`数据库实例）有一个`as_retriever()`方法，允许您将向量数据库定义为检索器。此外，我们可以定义一些重要参数，例如用于查找最相关文档的相似度函数，以及返回多少个文档。让我们通过设置一个`question`并随后用该问题调用`retriever`来试一试。
 
@@ -6257,61 +6403,80 @@ else:
 retriever = vector_store.as_retriever(
     search_type="similarity",
     search_kwargs={"k": 3})
+
 question = "what happened in the first world war?"
-relevant_docs = retriever.invoke(question) 
+relevant_docs = retriever.invoke(question)
 ```
 
-**代码清单 6.4**     简单 RAG 系统：检索器设置（来源：`06_RAG/10_simple_RAG.py`）
+
+
+**代码清单 6.4** 简单 RAG 系统：检索器设置（来源：`06_RAG/10_simple_RAG.py`）
 
 我们可以通过打印最相似的文档来定性检查检索过程是否有效。为简单起见，我们将每个文档的输出限制为仅 100 个字符，如代码清单 6.5 所示。
 
 ```python
 #%% print content of relevant docs
+
 for doc in relevant_docs:
+
     print(doc.page_content[: 100])
+
     print("\n--------------")
 ```
 
+输出如下：
+
 ```
 This transformation was catalyzed by wars of unparalleled scope and devastation. World War I was a g 
+
 -------------- 
+
 === World War I === 
+
 -------------- 
+
 World War I saw the continent of Europe split into two major opposing alliances; the Allied Powers, 
+
 -------------- 
-A tenuous balance of power among European nations collapsed in 1914 with the outbreak of the First W -------------- 
+
+A tenuous balance of power among European nations collapsed in 1914 with the outbreak of the First W --------------
 ```
 
-**代码清单 6.5**     简单 RAG 系统：检索到的文档（来源：`06_RAG/10_simple_RAG.py`）
+**代码清单 6.5** 简单 RAG 系统：检索到的文档（来源：`06_RAG/10_simple_RAG.py`）
 
 很好！所有找到的文档似乎都相关，因为它们都与第一次世界大战有关，或者提到了起始年份 1914 年。
 
 但这些样本只是从数据块中提取的片段。您可能试图根据这些片段找出具体答案，但它们可能难以阅读和理解，因为它们不一定是完整的句子，而只是其中的一部分。因此，我们还没有一个针对该问题的好答案。这就是 RAG 的用途，因为在下一步中，我们将根据如何处理文档以回答问题的适当指令来增强这些文档。
 
-### 6.2.3    增强
+### 6.2.3 增强
 
 在增强步骤中，我们将最相似的文档整理成一个定义良好的格式：一个长连接字符串，其中包含所有文档的内容。我们可以使用`join()`创建这个字符串。在这个函数中，我们传入一个列表，然后将其连接成一个字符串。列表项由我们`relevant_docs`的`page_content`表示，如下所示：
 
 ```python
-context = "\n".join([doc.page_content for doc in relevant_docs]) 
+context = "\n".join([doc.page_content for doc in relevant_docs])
 ```
 
 这一步是繁琐的工作；现在，我们需要在定义提示词时发挥创意，该提示词将指导 LLM 如何组织答案。如代码清单 6.6 所示，我们可以定义 LLM 应扮演的角色。我们将指示它使用文档来回答问题。此外，我们告诉它不要产生幻觉，如果需要，应明确说明它不知道答案。
 
 ```python
 #%% create prompt
+
 messages = [
+
     ("system", "You are an AI assistant that can answer questions about the history of human civilization. You are given a question and a list of documents and need to answer the question. Answer the question only based on these documents. These documents can help you answer the question: {context}. If you are not sure about the answer, you can say 'I don't know' or 'I don't know the answer to that question.'"),
+
     ("human", "{question}"),
+
 ]
-prompt = ChatPromptTemplate.from_messages(messages=messages) 
+
+prompt = ChatPromptTemplate.from_messages(messages=messages)
 ```
 
-**代码清单 6.6**     简单 RAG 系统：增强设置（来源：`06_RAG/10_simple_RAG.py`）
+**代码清单 6.6** 简单 RAG 系统：增强设置（来源：`06_RAG/10_simple_RAG.py`）
 
 作为开始，这一步对于增强来说应该足够了。您可以稍后返回此阶段以改进系统。目前，我们对此感到满意，可以进入下一阶段——生成最终答案。
 
-### 6.2.4    生成
+### 6.2.4 生成
 
 我们来到了最后一步——生成答案。这一步很直接。我们将创建一个模型。在这种情况下，我们可以使用 Google 的一个名为`gemma2`的开源模型。这个模型相对较小但速度相当快。被归类为小型语言模型（SLM），`gemma2`允许非常快速的推理，这可能会提高用户接受度，因为答案几乎是即时提供的。最长的过程是文档的检索。
 
@@ -6319,19 +6484,23 @@ prompt = ChatPromptTemplate.from_messages(messages=messages)
 
 ```python
 model = ChatGroq(model_name="gemma2-9b-it", temperature=0)
-chain = prompt | model | StrOutputParser() 
+
+chain = prompt | model | StrOutputParser()
 ```
 
 我们已经放好了最后一块拼图；让我们通过调用链并检查答案来测试它，如代码清单 6.7 所示。
 
-
-
-```
+```python
 # %% 调用链
+
 answer = chain.invoke({"question": question, "context": context})
+
 print(answer)
 ```
 
+输出如下：
+
+```
 第一次世界大战是 1914 年至 1918 年间的一场全球性冲突。
 
 它涉及两个主要联盟：
@@ -6342,6 +6511,7 @@ print(answer)
 这场战争导致了四个帝国的崩溃：奥匈帝国、德意志帝国、奥斯曼帝国和俄罗斯帝国。据估计，死亡人数在 1000 万至 2250 万之间。
 
 战争中使用了新的工业技术，使得传统的军事战术过时。它还见证了奥斯曼帝国内部的亚美尼亚、亚述和希腊种族灭绝等恐怖事件。
+```
 
 **清单 6.7** 简单的 RAG 系统：生成（来源：`06_RAG/10_simple_RAG.py`）
 
@@ -6353,26 +6523,38 @@ print(answer)
 
 我们的函数`simple_rag_system`将接受一个`question`并返回一个字符串。其他步骤与之前完全相同：
 
-1.  检索相关文档
-2.  基于这些相关文档创建上下文
-3.  创建一个详细的提示，告诉模型如何应用上下文以及用户问题
-4.  创建一个将提示、模型和输出处理器捆绑在一起的链
+1. 检索相关文档
+2. 基于这些相关文档创建上下文
+3. 创建一个详细的提示，告诉模型如何应用上下文以及用户问题
+4. 创建一个将提示、模型和输出处理器捆绑在一起的链
 
 清单 6.8 展示了我们的`simple_rag_system`函数的定义，该函数接受`question`作为输入参数，并返回 RAG 系统的`answer`。
 
 ```python
 # %% 将所有内容打包到一个函数中
+
 def simple_rag_system(question: str) -> str:
+
     relevant_docs = retriever.invoke(question)
+
     context = "\n".join([doc.page_content for doc in relevant_docs])
+
     messages = [
+
         ("system", "You are an AI assistant that can answer questions about the history of human civilization. You are given a question and a list of documents and need to answer the question. Answer the question only based on these documents. These documents can help you answer the question: {context}. If you are not sure about the answer, you can say 'I don't know' or 'I don't know the answer to that question.'"),
+
         ("human", "{question}"),
+
     ]
+
     prompt = ChatPromptTemplate.from_messages(messages=messages)
+
     model = ChatGroq(model_name="gemma2-9b-it", temperature=0)
+
     chain = prompt | model | StrOutputParser()
+
     answer = chain.invoke({"question": question, "context": context})
+
     return answer
 ```
 
@@ -6382,11 +6564,15 @@ def simple_rag_system(question: str) -> str:
 
 ```python
 # %% 测试函数
+
 question = "What is a black hole?"
+
 simple_rag_system(question=question)
 
 "I don't know the answer to that question. \n"
 ```
+
+
 
 **清单 6.9** 简单的 RAG 系统：测试（来源：`06_RAG/10_simple_RAG.py`）
 
@@ -6396,11 +6582,11 @@ simple_rag_system(question=question)
 
 你会对它的效果印象深刻。但在使用一段时间后，你可能会发现这个简单 RAG 的一些问题。问题可能出现在整个流程的任何地方，例如：
 
-*   **检索：** 检索到的文档可能不相关。
-*   **增强：**
-    *   如果多个文档包含相同或非常相似的信息，检索到的文档可能会重复，因此信息量不大。
-    *   如果文档来自不同的来源，它们的上下文可能难以区分，这可能导致最终答案中不同文档的错误混合。想象一下，你有一个包含争议性论文和矛盾观点的系统。如果系统将观点归因于错误的作者，将会产生糟糕的答案。
-*   **生成：** 这一步的问题通常源于本列表前面提到的上游问题。
+* **检索：** 检索到的文档可能不相关。
+* **增强：**
+  * 如果多个文档包含相同或非常相似的信息，检索到的文档可能会重复，因此信息量不大。
+  * 如果文档来自不同的来源，它们的上下文可能难以区分，这可能导致最终答案中不同文档的错误混合。想象一下，你有一个包含争议性论文和矛盾观点的系统。如果系统将观点归因于错误的作者，将会产生糟糕的答案。
+* **生成：** 这一步的问题通常源于本列表前面提到的上游问题。
 
 可以进行许多可能的改进，在接下来的章节中，我们将讨论其中的一些选项。
 
@@ -6426,16 +6612,14 @@ RAG 系统中的数据清洗涉及准备和精炼源文档，以优化其检索�
 
 然后，文本通常被分割成适当的块，以平衡上下文保留和检索粒度——块太大可能包含无关信息，而块太小可能丢失重要上下文。（我们在第 5 章中详细介绍了这些主题。）高级清洗步骤可能包括以下内容：
 
-*   删除样板内容
-*   标准化日期格式
-*   解析缩写
-*   处理多语言内容
+* 删除样板内容
+* 标准化日期格式
+* 解析缩写
+* 处理多语言内容
 
 清洗过程通常还涉及元数据丰富，即为块添加相关标识符、时间戳或分类标签，以提高检索准确性。干净的数据是有效 RAG 性能的基础，因为它直接影响检索匹配的质量和生成响应的连贯性。
 
 #### 元数据增强
-
-
 
 RAG 系统中的元数据增强涉及用超出原始文本内容的额外上下文信息来丰富文档块。此过程包括为文档添加属性标签，如创建日期、作者、主题和分类。
 
@@ -6465,7 +6649,7 @@ RAG 系统中的嵌入模型微调旨在调整通用嵌入模型，以更好地�
 
 微调过程需要精心策划训练对，这些对代表了对特定用例最重要的语义相似性类型——例如，在法律应用中，微调可能包括匹配同一法律概念的不同表述，而在技术文档中，微调可能专注于将问题描述与其解决方案联系起来。
 
-### 6.3.2    高级检索技术
+### 6.3.2 高级检索技术
 
 在本节中，我们将介绍几种高级检索技术。我们简单 RAG 解决方案的一个局限性是它不太适合查找特定关键词。对于关键词搜索，有几种不同的算法可用。了解这些算法后，我们将在混合 RAG 系统中使用它们。我们还将介绍倒数排名融合，这是一种通过合并多个检索结果来提高相关性的排序技术，无需复杂的加权方案。在混合搜索的实际实现中，我们将结合向量搜索和基于关键词的方法来增强文档检索。你还将了解查询扩展，这是一种增强用户查询的技术。最后，你将了解上下文丰富。通过这些技术，你可以通过整合额外的基于文档的上下文来精炼和扩展检索到的段落。
 
@@ -6475,25 +6659,25 @@ RAG 系统中的嵌入模型微调旨在调整通用嵌入模型，以更好地�
 
 最流行的稀疏向量搜索是`TF-IDF`或`BM25`。两者都是信息检索中使用的数值统计方法。它们的目的是评估一个词在文档中相对于文档集合的重要性，如下所示：
 
-*   词频-逆文档频率（`TF-IDF`）
+* **词频-逆文档频率（`TF-IDF`）**
 
-    `TF-IDF`是词频和逆文档频率的乘积。词频（`TF`）表示一个词在文档中出现的次数。逆文档频率（`IDF`）衡量一个词在整个语料库中的独特性或稀有性。一个词出现的文档越多，其`IDF`值就越低。
+  `TF-IDF`是词频和逆文档频率的乘积。词频（`TF`）表示一个词在文档中出现的次数。逆文档频率（`IDF`）衡量一个词在整个语料库中的独特性或稀有性。一个词出现的文档越多，其`IDF`值就越低。
 
-    像“the”或“is”这样的词几乎出现在每个文档中，因此它们的`IDF`值很低。其他在多个文档中稀有的词（即它们只出现在少数文档中）因此具有较高的`IDF`值。
+  像“the”或“is”这样的词几乎出现在每个文档中，因此它们的`IDF`值很低。其他在多个文档中稀有的词（即它们只出现在少数文档中）因此具有较高的`IDF`值。
 
-    具有高`TF-IDF`值的词表明该词在特定文档中频繁出现，但在文档语料库中并不常见。这些词被认为与识别文档的关键主题更相关。
+  具有高`TF-IDF`值的词表明该词在特定文档中频繁出现，但在文档语料库中并不常见。这些词被认为与识别文档的关键主题更相关。
 
-    `TF-IDF`是一种流行的搜索算法，用于根据文档与用户查询的相关性对文档进行排序。其思想是给在文档中重要但在语料库中稀有的词赋予更高的权重。
+  `TF-IDF`是一种流行的搜索算法，用于根据文档与用户查询的相关性对文档进行排序。其思想是给在文档中重要但在语料库中稀有的词赋予更高的权重。
 
-*   最佳匹配 25（`BM25`）
+* **最佳匹配 25（`BM25`）**
 
-    基于`TF-IDF`构建的一个相关概念是`BM25`，它引入了一种基于词频、文档长度和词饱和度的复杂加权方式。
+  基于`TF-IDF`构建的一个相关概念是`BM25`，它引入了一种基于词频、文档长度和词饱和度的复杂加权方式。
 
-    `BM25`引入了词频饱和的概念。在`TF-IDF`中，一个词的重要性随其频率线性增加。`BM25`则使用饱和函数。换句话说，在达到某个点之后，一个词在文档中额外的出现不会进一步增加其相关性。这种方法背后的原理是，如果一个词在文档中多次出现，它会产生一定影响，但超过某个阈值后，其影响会减弱。
+  `BM25`引入了词频饱和的概念。在`TF-IDF`中，一个词的重要性随其频率线性增加。`BM25`则使用饱和函数。换句话说，在达到某个点之后，一个词在文档中额外的出现不会进一步增加其相关性。这种方法背后的原理是，如果一个词在文档中多次出现，它会产生一定影响，但超过某个阈值后，其影响会减弱。
 
-    另一个应用的概念是文档长度归一化。`TF-IDF`没有平衡长文档和短文档。为了克服这一不足，`BM25`对文档长度进行了调整。其原理是，较长的文档自然会有更多词的出现，因此`BM25`对分数进行归一化，以防止偏向较长的文档。
+  另一个应用的概念是文档长度归一化。`TF-IDF`没有平衡长文档和短文档。为了克服这一不足，`BM25`对文档长度进行了调整。其原理是，较长的文档自然会有更多词的出现，因此`BM25`对分数进行归一化，以防止偏向较长的文档。
 
-    `BM25`在现代搜索引擎中被广泛使用，因为它克服了`TF-IDF`的多个局限性。通过饱和度，它更好地模拟了真实文本，其中词频最终会停止增加一个词的相关性。此外，它通过文档长度归一化来补偿较长的文档。
+  `BM25`在现代搜索引擎中被广泛使用，因为它克服了`TF-IDF`的多个局限性。通过饱和度，它更好地模拟了真实文本，其中词频最终会停止增加一个词的相关性。此外，它通过文档长度归一化来补偿较长的文档。
 
 总结一下，我们有两个不同的世界：稀疏向量搜索和稠密向量搜索。现在，你知道如何单独使用它们。然而，我们希望结合两者的优点进行搜索。因此，我们需要一种方法来合并来自稀疏搜索和稠密搜索的结果。
 
@@ -6501,41 +6685,57 @@ RAG 系统中的嵌入模型微调旨在调整通用嵌入模型，以更好地�
 
 让我们实现`BM25`和`TF-IDF`来比较它们的结果。你可以在`06_RAG/25_BM25_TFIDF.py`找到相应的脚本。
 
-
-
 清单 6.10 展示了如何加载相关包并创建一个用于预处理文本的函数。我们将使用的一个新功能是来自 `rank_bm25` 包的 `BM25Okapi`。
 
 ```
 #%% packages
+
 from rank_bm25 import BM25Okapi
+
 from sklearn.feature_extraction.text import TfidfVectorizer
+
 from sklearn.metrics.pairwise import cosine_similarity
+
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
 from typing import List
+
 import string
+
 #%% Documents
+
 def preprocess_text(text: str) -> List[str]:
+
     # Remove punctuation and convert to lowercase
+
     text = text.lower()
+
     # remove punctuation
+
     text = text.translate(str.maketrans('', '', string.punctuation))
+
     return text.split() 
 ```
 
-**清单 6.10**     TF-IDF 和 BM25：包与预处理函数（来源：06_RAG/25_BM25_TFIDF.py）
+**清单 6.10** TF-IDF 和 BM25：包与预处理函数（来源：06_RAG/25_BM25_TFIDF.py）
 
 在预处理函数中，我们希望将所有文本转换为小写。然后，移除所有标点符号。最后，将所有文本按空格分割。结果，我们为语料库中的每个文档得到了一个单词列表。现在，我们需要一些文本来处理和操作。这个语料库如清单 6.11 所示。
 
 ```
 corpus = [
+
     "Artificial intelligence is a field of artificial intelligence. The field of artificial intelligence involves machine learning. Machine learning is an artificial intelligence field. Artificial intelligence is rapidly evolving.",
+
     "Artificial intelligence robots are taking over the world. Robots are machines that can do anything a human can do. Robots are taking over the world. Robots are taking over the world.",
+
     "The weather in tropical regions is typically warm. Warm weather is common in these regions, and warm weather affects both daily life and natural ecosystems. The warm and humid climate is a defining feature of these regions.",
+
     "The climate in various parts of the world differs. Weather patterns change due to geographic features. Some regions experience rain, while others are dry."
+
 ] 
 ```
 
-**清单 6.11**     TF-IDF 和 BM25：语料库（来源：06_RAG/25_BM25_TFIDF.py）
+**清单 6.11** TF-IDF 和 BM25：语料库（来源：06_RAG/25_BM25_TFIDF.py）
 
 第一个文档是关于人工智能的，并且显示了该术语的多次出现。实际上，该术语被过度重复，因此我们预期 TF-IDF 会比 BM25 更高地对其排名。第二个文档处理一个相关主题：“机器人”。第三个文档重复了“温暖”这个术语几次，而最后一个文档则相当通用。
 
@@ -6543,7 +6743,9 @@ corpus = [
 
 ```
 Tokenized Query BM25: ['artificial', 'intelligence', 'involves', 'learning'] 
+
 Tokenized Query TFIDF: artificial intelligence involves learning 
+
 BM25 Similarities: [2.11043413 0\. 0\. 0\. ] 
 ```
 
@@ -6551,29 +6753,41 @@ BM25 Similarities: [2.11043413 0\. 0\. 0\. ]
 
 ```
 # Preprocess the corpus
+
 tokenized_corpus = [preprocess_text(doc) for doc in corpus]
+
 # %% Sparse Search (BM25)
+
 bm25 = BM25Okapi(tokenized_corpus)
 
 #%% Set up user query
+
 user_query = "artificial intelligence involves learning"
 
 # Process query to remove stop words
+
 tokenized_query_BM25 = user_query.lower().split()
+
 tokenized_query_tfidf = ' '.join(tokenized_query_BM25)
+
 # Process query to remove stop words
 
 bm25_similarities = bm25.get_scores(tokenized_query_BM25)
+
 print(f"Tokenized Query BM25: {tokenized_query_BM25}")
+
 print(f"Tokenized Query TFIDF: {tokenized_query_tfidf}")
+
 print(f"BM25 Similarities: {bm25_similarities}")
 
 Tokenized Query BM25: ['artificial', 'intelligence', 'involves', 'learning'] 
+
 Tokenized Query TFIDF: artificial intelligence involves learning 
+
 BM25 Similarities: [2.11043413 0\. 0\. 0\. ] 
 ```
 
-**清单 6.12**     TF-IDF 和 BM25：相似度计算（来源：06_RAG/25_BM25_TFIDF.py）
+**清单 6.12** TF-IDF 和 BM25：相似度计算（来源：06_RAG/25_BM25_TFIDF.py）
 
 前几行只是展示了 BM25 和 TF-IDF 查询的不同输入格式。在最后一行输出中，您将看到用户查询与文档之间的相似度。最高且唯一的相似度出现在第一个文档上。
 
@@ -6581,18 +6795,25 @@ BM25 Similarities: [2.11043413 0\. 0\. 0\. ]
 
 ```
 #%% calculate tfidf
+
 tfidf = TfidfVectorizer()
+
 tokenized_corpus_tfidf = [' '.join(words) for words in tokenized_corpus]
+
 tfidf_matrix = tfidf.fit_transform(tokenized_corpus_tfidf)
 
 query_tfidf_vec = tfidf.transform([tokenized_query_tfidf])
+
 tfidf_similarities = cosine_similarity(query_tfidf_vec, tfidf_matrix).flatten()
+
 print(f"TFIDF Similarities: {tfidf_similarities}")
 
 TFIDF Similarities: [0.6630064 0.08546995 0\. 0\. ] 
 ```
 
-**清单 6.13**     TF-IDF 和 BM25：相似度计算（来源：06_RAG/25_BM25_TFIDF.py）
+
+
+**清单 6.13** TF-IDF 和 BM25：相似度计算（来源：`06_RAG/25_BM25_TFIDF.py`）
 
 前两个文档显示出一些相似性，并且算法正确地将第一个文档返回为最相似的文档。
 
@@ -6604,7 +6825,7 @@ TFIDF Similarities: [0.6630064 0.08546995 0\. 0\. ]
 
 ![混合 RAG：流水线](img/img-f6.5.html)
 
-**图 6.5**     混合 RAG：流水线
+**图 6.5** 混合 RAG：流水线
 
 与之前图 6.1 中展示的通用、简单的 RAG 图表相比，请注意到目前为止的所有更改都涉及流水线的检索步骤。
 
@@ -6615,8 +6836,6 @@ TFIDF Similarities: [0.6630064 0.08546995 0\. 0\. ]
 还有一个问题需要回答：密集搜索和稀疏搜索的输出是如何组合的？这里使用的算法称为倒数排名融合。
 
 ### 倒数排名融合
-
-
 
 倒数排名融合是一种用于将多个排序列表合并为单一、统一排序的算法。
 
@@ -6630,7 +6849,7 @@ TFIDF Similarities: [0.6630064 0.08546995 0\. 0\. ]
 
 ![倒数排名融合：排名计算（左）与融合（右）](img/img-f6.6.html)
 
-**图 6.6**     倒数排名融合：排名计算（左）与融合（右）
+**图 6.6** 倒数排名融合：排名计算（左）与融合（右）
 
 左侧显示了两个列表和四个文档的排名。排名被递增显示，相应的倒数排名就是 `1 ÷ 排名` 的结果。在此示例中，文档 `D` 在密集搜索结果中排名第 1，在稀疏搜索结果中排名第 4。
 
@@ -6652,12 +6871,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from dotenv import load_dotenv, find_dotenv
-load_dotenv(find_dotenv(usecwd=True)) 
+
+load_dotenv(find_dotenv(usecwd=True))
 ```
 
-**清单 6.14**     混合搜索：所需包（来源：06_RAG/20_hybrid_search.py）
+**清单 6.14** 混合搜索：所需包（来源：`06_RAG/20_hybrid_search.py`）
 
-我们需要一些句子来操作，因此我们将设置一个 `docs` 列表，如 清单 6.15 所示。
+我们需要一些句子来操作，因此我们将设置一个 `docs` 列表，如清单 6.15 所示。
 
 ```python
 #%%
@@ -6672,17 +6892,16 @@ docs = [
     "Hiking in the mountains is an exhilarating experience, but it can be unpredictable due to weather changes.",
     "Winter sports like skiing and snowboarding require specific types of weather conditions.",
     "Programming languages like Python and JavaScript are popular choices for web development."
-    ] 
+]
 ```
 
-**清单 6.15**     混合搜索：示例文档（来源：06_RAG/20_hybrid_search.py）
+**清单 6.15** 混合搜索：示例文档（来源：`06_RAG/20_hybrid_search.py`）
 
 我们从基于 TF-IDF 的稀疏相似度分析开始。对于这个算法，请注意它可能会被停用词干扰。停用词是常见的单词，通常在自然语言处理（NLP）任务的文本预处理过程中被过滤掉。这些单词通常是语言中最常见的单词，对文本的含义或情感贡献不大。
 
-在英语中，常见的停用词包括冠词（例如 a, an, the）；介词（in, on, at, with, by）；代词（I, you）；连词（and, but, or）；以及动词（is, am, are, was, were）。根据算法的不同，移除这些停用词可能是减少噪音、提高效率并专注于含义的重要步骤。在实践中，停用词移除如下所示：
+在英语中，常见的停用词包括冠词（例如 `a`, `an`, `the`）；介词（`in`, `on`, `at`, `with`, `by`）；代词（`I`, `you`）；连词（`and`, `but`, `or`）；以及动词（`is`, `am`, `are`, `was`, `were`）。根据算法的不同，移除这些停用词可能是减少噪音、提高效率并专注于含义的重要步骤。在实践中，停用词移除如下所示：
 
 *   原始文本：“The car is sitting on the mat”
-
 *   移除停用词后：“car sitting mat”
 
 对象 `docs_without_stopwords` 可以基于列表推导式创建。在此过程中，字符串中的每个单词通过 `doc.split()` 在每个空格处分割来分离。然后，所有单词转换为小写，并且仅当单词不属于 `ENGLISH_STOP_WORDS` 时才保留。最后，使用 `join()` 将结果列表转换为字符串，如下所示：
@@ -6691,28 +6910,27 @@ docs = [
 docs_without_stopwords = [
     ' '.join([word for word in doc.split() if word.lower() not in ENGLISH_STOP_WORDS])
     for doc in docs
-] 
+]
 ```
 
 我们将设置一个稀疏搜索和一个密集搜索，从基于 TF-IDF 的稀疏搜索开始。在创建 `tfidf_matrix` 之前，我们将实例化一个 `TfidfVectorizer`，如下所示：
 
 ```python
 vectorizer = TfidfVectorizer()
-tfidf_matrix = vectorizer.fit_transform(docs_without_stopwords) 
+tfidf_matrix = vectorizer.fit_transform(docs_without_stopwords)
 ```
 
 在我们可以基于 `cosine_similarity` 计算相似度之前，我们需要一个使用 `vectorizer.transform` 嵌入的 `user_query`，如下所示：
 
 ```python
 user_query = "Which weather is good for outdoor activities?"
-
 query_sparse_vec = vectorizer.transform([user_query])
-sparse_similarities = cosine_similarity(query_sparse_vec, tfidf_matrix).flatten() 
+sparse_similarities = cosine_similarity(query_sparse_vec, tfidf_matrix).flatten()
 ```
 
 对象 `sparse_similarities` 是数组类型，对于 10 个示例句子，它有 10 个与我们的用户查询对应的相似度值。在下一步中，我们想要获取最相似文档的索引。为此，我们将创建一个函数 `getFilteredDocsIndices`。此函数消耗相似度值，并额外接受一个 `threshold` 参数，该参数排除所有低于该值的文档。
 
-有多种方法可以实现这一点。如 清单 6.16 所示，我们可以对相似度进行排序，如果它们低于阈值则进行过滤，最后仅返回过滤后的文档索引列表。
+有多种方法可以实现这一点。如清单 6.16 所示，我们可以对相似度进行排序，如果它们低于阈值则进行过滤，最后仅返回过滤后的文档索引列表。
 
 ```python
 def getFilteredDocsIndices(similarities, threshold = 0.0):
@@ -6721,24 +6939,21 @@ def getFilteredDocsIndices(similarities, threshold = 0.0):
         key=lambda x: x[1],
         reverse=True
     )
-    return [i for i, sim in filt_docs_indices] 
+    return [i for i, sim in filt_docs_indices]
 ```
 
-**清单 6.16**     混合搜索：获取过滤索引的函数（来源：06_RAG/20_hybrid_search.py）
+**清单 6.16** 混合搜索：获取过滤索引的函数（来源：`06_RAG/20_hybrid_search.py`）
 
-
-
-让我们用`稀疏相似度`来测试这个函数，如代码清单 6.17 所示。
+让我们用稀疏相似度来测试这个函数，如代码清单 6.17 所示。
 
 ```python
 #%% filter documents below threshold and get indices
 filtered_docs_indices_sparse = getFilteredDocsIndices(similarities=sparse_similarities, threshold=0.2)
 filtered_docs_indices_sparse
-
-[0, 7, 8] 
+[0, 7, 8]
 ```
 
-**代码清单 6.17**     混合搜索：过滤稀疏文档（来源：06_RAG/20_hybrid_search.py）
+**代码清单 6.17** 混合搜索：过滤稀疏文档（来源：`06_RAG/20_hybrid_search.py`）
 
 在这种情况下，最相似的文档是索引为 0 的文档，其次是索引 7，然后是索引 8。
 
@@ -6748,13 +6963,13 @@ filtered_docs_indices_sparse
 
 ```python
 embeddings = OpenAIEmbeddings()
-embedded_docs = [embeddings.embed_query(doc) for doc in docs] 
+embedded_docs = [embeddings.embed_query(doc) for doc in docs]
 ```
 
-然后，我们必须嵌入`user_query`：
+然后，我们必须嵌入 `user_query`：
 
 ```python
-query_dense_vec = embeddings.embed_query(user_query) 
+query_dense_vec = embeddings.embed_query(user_query)
 ```
 
 最后，基于余弦相似度，我们得到每个文档的相似度分数列表，如代码清单 6.18 所示。
@@ -6762,23 +6977,21 @@ query_dense_vec = embeddings.embed_query(user_query)
 ```python
 dense_similarities = cosine_similarity([query_dense_vec], embedded_docs)
 dense_similarities
-
 array([[0.81677377, 0.74636589, 0.78294997, 0.71723575, 0.783497  ,
-        0.71934968, 0.71673343, 0.84183792, 0.84227999, 0.73753417]]) 
+        0.71934968, 0.71673343, 0.84183792, 0.84227999, 0.73753417]])
 ```
 
-**代码清单 6.18**     混合搜索：获取密集相似度（来源：06_RAG/20_hybrid_search.py）
+**代码清单 6.18** 混合搜索：获取密集相似度（来源：`06_RAG/20_hybrid_search.py`）
 
 到目前为止，一切顺利。但我们真正想要的是最相似文档的列表。之前，我们创建了一个用于过滤和返回文档索引的函数，现在我们将重用这个函数。为了得到一个较小的结果文档列表，我们将传递一个 0.8 的阈值参数，如代码清单 6.19 所示。
 
 ```python
 filtered_docs_indices_dense = getFilteredDocsIndices(similarities=dense_similarities[0], threshold=0.8)
 filtered_docs_indices_dense
-
-[8, 7, 0] 
+[8, 7, 0]
 ```
 
-**代码清单 6.19**     混合搜索：过滤密集文档（来源：06_RAG/20_hybrid_search.py）
+**代码清单 6.19** 混合搜索：过滤密集文档（来源：`06_RAG/20_hybrid_search.py`）
 
 这个列表看起来更好。它找到了关于户外活动的文档（索引 8 和索引 7），并将它们的排名置于关于天气预报的文档（索引 0）之上。
 
@@ -6805,24 +7018,25 @@ def reciprocal_rank_fusion(filtered_docs_indices_sparse, filtered_docs_indices_d
     sorted_docs = sorted(rank_dict.items(), key=lambda item: item[1], reverse=True)
 
     # Return the sorted document indices
-    return [doc_index for doc_index, _ in sorted_docs] 
+    return [doc_index for doc_index, _ in sorted_docs]
 ```
 
-**代码清单 6.20**     混合搜索：倒数排名融合函数（来源：06_RAG/20_hybrid_search.py）
+**代码清单 6.20** 混合搜索：倒数排名融合函数（来源：`06_RAG/20_hybrid_search.py`）
 
-代码清单 6.20 展示了实现：该函数接收两个索引列表——一个来自稀疏搜索，另一个来自密集搜索。此外，我们可以添加一个权重参数`alpha`，它为不同的搜索分配不同的权重。
+代码清单 6.20 展示了实现：该函数接收两个索引列表——一个来自稀疏搜索，另一个来自密集搜索。此外，我们可以添加一个权重参数 `alpha`，它为不同的搜索分配不同的权重。
 
-结果`rank_dict`被初始化为空列表。有两个循环，每个索引列表一个。每次迭代都会遍历这些列表中的所有文档。对于文档索引，根据公式`(1 / (rank + 60)) * alpha`（用于稀疏搜索）和`(1 / (rank +60)) * (1 - alpha)`（用于密集搜索）添加排名值。
+结果 `rank_dict` 被初始化为空列表。有两个循环，每个索引列表一个。每次迭代都会遍历这些列表中的所有文档。对于文档索引，根据公式 `(1 / (rank + 60)) * alpha`（用于稀疏搜索）和 `(1 / (rank +60)) * (1 - alpha)`（用于密集搜索）添加排名值。
 
 因此，我们得到一个按降序排列的聚合文档索引列表。第一个列表元素代表基于倒数排名融合的最相似文档。
 
-此时，我们可以将此函数应用于我们的数据。当`alpha`值为 0.2 时，我们在最终结果中给予稀疏搜索 20%的权重，密集搜索获得 80%的权重，如下所示：
+此时，我们可以将此函数应用于我们的数据。当 `alpha` 值为 0.2 时，我们在最终结果中给予稀疏搜索 20% 的权重，密集搜索获得 80% 的权重，如下所示：
 
 ```python
 reciprocal_rank_fusion(filtered_docs_indices_sparse, filtered_docs_indices_dense, alpha=0.2)
-
-[8, 7, 0] 
+[8, 7, 0]
 ```
+
+
 
 最终结果与密集搜索相同。但尝试调整权重因子，你会发现在某个点上顺序会发生变化。
 
@@ -6830,54 +7044,45 @@ reciprocal_rank_fusion(filtered_docs_indices_sparse, filtered_docs_indices_dense
 
 在本节中，我们实现了一个基于 TF-IDF 稀疏搜索的混合搜索。另一种改进检索的方法是查询扩展，我们接下来将讨论这个。
 
-### 编码：查询扩展
+## 编码：查询扩展
 
 你可能听说过这样一句话：“大多数计算机问题都出在键盘和椅子之间。”虽然说我们的 RAG 系统没问题，是用户的错，这听起来可能有些懒惰，但其中确实有几分道理。归根结底，RAG 响应的质量只能取决于用户查询的质量。你在设置查询上投入了多少精力？
 
 一个可能的答案（诚然，这是我们的答案）是，查询是一个迭代的过程，需要在一系列步骤中不断优化。如果用户查询不精确，我们就不应期望 RAG 响应是完美的。但仍然有一些方法可以通过改进查询来帮助用户。一个可能的解决方案是查询扩展。这种技术增强了检索相关文档的能力。接下来，让我们看看几种扩展方法：
 
-*   **同义词扩展**
+- **同义词扩展**
+  - 用同义词扩展查询可以确保检索到使用不同术语但讨论相同概念的文档。
+  - 原始查询 → 扩展查询
+  - 示例：“气候变化” → [“全球变暖”，“气候变化”，“环境影响”]
 
-    *   用同义词扩展查询可以确保检索到使用不同术语但讨论相同概念的文档。
+- **相关术语扩展**
+  - 包含与原始查询主题经常一起讨论的相关术语，可以改进对涵盖该主题更广泛或更具体方面的文档的检索。
+  - 示例：“机器学习” → [“机器学习”，“深度学习”，“人工智能”，“神经网络”]
 
-    *   原始查询 → 扩展查询
+- **概念扩展**
+  - 添加原始概念的子类别或特定类型，可以检索到与不同形式的可再生能源相关的更广泛的文档。
 
-    *   示例：“气候变化” → [“全球变暖”，“气候变化”，“环境影响”]
+## 查询扩展类型
 
-*   **相关术语扩展**
+- **同义词扩展**
+  - 通过添加同义词或相关术语来扩展查询，可以确保检索到使用不同词汇讨论相同概念的文档。
+  - 示例：“Renewable energy” → [“renewable energy,” “solar power,” “wind energy,” “green technology,” “sustainable energy”]
 
-    *   包含与原始查询主题经常一起讨论的相关术语，可以改进对涵盖该主题更广泛或更具体方面的文档的检索。
+- **短语变体扩展**
+  - 包含概念可能被表述的不同方式，可以确保检索到使用不同措辞讨论相同想法的文档。
+  - 示例：“Health benefits of exercise” → [“health benefits of physical activity,” “exercise health benefits,” “positive effects of exercise”]
 
-    *   示例：“机器学习” → [“机器学习”，“深度学习”，“人工智能”，“神经网络”]
+- **上下文扩展**
+  - 在扩展中包含相关领域或任务，有助于检索到从不同角度探讨原始概念的更多样化文档。
+  - 示例：“Natural language processing” → [“natural language processing,” “text analysis,” “computational linguistics,” “language modeling”]
 
-*   **概念扩展**
+- **时间扩展**
+  - 针对常见缩写和替代名称进行扩展，可以确保检索到使用不同时间或流行术语的相关文档。
+  - 示例：“COVID-19 vaccines” → [“COVID-19 vaccines”, “COVID vaccines”, “coronavirus immunization”, “SARS-CoV-2 vaccine”]
 
-    *   添加原始概念的子类别或特定类型，可以检索到与不同形式的可再生能源相关的更广泛的文档。
-
-
-
-
-### 查询扩展类型
-
-*   **同义词扩展**
-    *   通过添加同义词或相关术语来扩展查询，可以确保检索到使用不同词汇讨论相同概念的文档。
-    *   示例：“Renewable energy” → [“renewable energy,” “solar power,” “wind energy,” “green technology,” “sustainable energy”]
-
-*   **短语变体扩展**
-    *   包含概念可能被表述的不同方式，可以确保检索到使用不同措辞讨论相同想法的文档。
-    *   示例：“Health benefits of exercise” → [“health benefits of physical activity,” “exercise health benefits,” “positive effects of exercise”]
-
-*   **上下文扩展**
-    *   在扩展中包含相关领域或任务，有助于检索到从不同角度探讨原始概念的更多样化文档。
-    *   示例：“Natural language processing” → [“natural language processing,” “text analysis,” “computational linguistics,” “language modeling”]
-
-*   **时间扩展**
-    *   针对常见缩写和替代名称进行扩展，可以确保检索到使用不同时间或流行术语的相关文档。
-    *   示例：“COVID-19 vaccines” → [“COVID-19 vaccines”, “COVID vaccines”, “coronavirus immunization”, “SARS-CoV-2 vaccine”]
-
-*   **基于实体的扩展**
-    *   当查询涉及一个实体时，用与该实体相关的人员、产品或属性来扩展查询，可以提高检索质量。
-    *   示例：“Tesla” → [“Tesla,” “Elon Musk,” “electrical vehicles,” “autonomous driving”]
+- **基于实体的扩展**
+  - 当查询涉及一个实体时，用与该实体相关的人员、产品或属性来扩展查询，可以提高检索质量。
+  - 示例：“Tesla” → [“Tesla,” “Elon Musk,” “electrical vehicles,” “autonomous driving”]
 
 通过结合这些类型的扩展，可以最大化查询检索到的信息，从而在 RAG 系统中获得更有效的响应。
 
@@ -6887,7 +7092,8 @@ reciprocal_rank_fusion(filtered_docs_indices_sparse, filtered_docs_indices_dense
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from dotenv import load_dotenv
-load_dotenv('.env') 
+
+load_dotenv('.env')
 ```
 
 清单 6.21 展示了函数定义。我们设置了一个名为`query_expansion`的函数来改进查询。该函数接收`query`参数，并返回扩展查询的数量。
@@ -6896,24 +7102,34 @@ load_dotenv('.env')
 def query_expansion(query: str, number: int = 5, model_name: str = "llama3-70b-8192") -> list[str]:
     messages = [
         ("system","""You are part of an information retrieval system. You are given a user query and you need to expand the query to improve the search results. Return ONLY a list of expanded queries. 
+
         Be concise and focus on synonyms and related concepts.
+
         Format your response as a Python list of strings.
+
         The response must:
+
         1\. Start immediately with [
+
         2\. Contain quoted strings
+
         3\. End with ]
+
         Example correct format: 
+
         ["alternative query 1", "alternative query 2", "alternative query 3"]
+
          """),
         ("user", "Please expand the query: '{query}' and return a list of {number} expanded queries.")
     ]
+
     prompt = ChatPromptTemplate.from_messages(messages)
     chain = prompt | ChatGroq(model_name=model_name)
     res = chain.invoke({"query": query, "number": number})
-    return eval(res.content) 
+    return eval(res.content)
 ```
 
-**清单 6.21**     查询扩展：函数（来源：06_RAG/90_query_expansion.py）
+**清单 6.21** 查询扩展：函数（来源：06_RAG/90_query_expansion.py）
 
 主要工作在于设置消息，特别是说服模型避免啰嗦，而是直接返回一个以列表开头的字符串。你可以选择实现 Pydantic 来获取结构化的字符串列表输出。我们将此任务留给你作为快速练习。
 
@@ -6921,14 +7137,19 @@ def query_expansion(query: str, number: int = 5, model_name: str = "llama3-70b-8
 
 ```
 The response must:
+
 1\. Start immediately with [
+
 2\. Contain quoted strings
+
 3\. End with ]
+
 Example correct format: 
-["alternative query 1", "alternative query 2", "alternative query 3"] 
+
+["alternative query 1", "alternative query 2", "alternative query 3"]
 ```
 
-**清单 6.22**     查询扩展：输出格式（来源：06_RAG/90_query_expansion.py）
+**清单 6.22** 查询扩展：输出格式（来源：06_RAG/90_query_expansion.py）
 
 用户消息包含处理查询并返回扩展查询数量的信息。
 
@@ -6938,10 +7159,10 @@ Example correct format:
 res = query_expansion(query="artificial intelligence", number=3)
 res
 
-['machine learning', 'natural language processing', 'computer vision'] 
+['machine learning', 'natural language processing', 'computer vision']
 ```
 
-### 上下文丰富
+## 上下文丰富
 
 如果你处理的是包含多个不同文档的语料库，区分不同文档可能很困难。例如，如果你处理的是财务文档，一项基本任务可能是区分季度和公司。普通的分块技术可能难以处理这类问题。
 
@@ -6949,7 +7170,7 @@ res
 
 ![上下文检索（来源：改编自 https://www.anthropic.com/news/contextual-retrieval）](img/img-f6.7.html)
 
-**图 6.7**     上下文检索（来源：改编自 [`www.anthropic.com/news/contextual-retrieval`](https://www.anthropic.com/news/contextual-retrieval)）
+**图 6.7** 上下文检索（来源：改编自 [`www.anthropic.com/news/contextual-retrieval`](https://www.anthropic.com/news/contextual-retrieval)）
 
 上下文检索是如何工作的？来自更大语料库的每个文档都被分块。完整的语料库，或语料库中的相关文档，与一个块一起传递给 LLM，以提取该特定块的上下文信息。
 
@@ -6957,24 +7178,21 @@ res
 
 最终，所有块都被处理，并且每个块都通过上下文信息得到了增强。这个新块（上下文加上原始块）现在可以存储在某个向量数据库中。研究发现，这种方法可以显著优于简单的 RAG 系统和混合 RAG 系统。
 
-### 6.3.3    高级检索后技术
+## 高级检索后技术
 
 文档检索后，你仍然可以改进你的 RAG 系统。一个有趣的方法是提示压缩。想象一下，经过检索过程所有上下文增强的提示变得很长。结果，LLM 必须处理增加的噪声，这降低了 LLM 的性能。此外，由于你需要为 token 付费，成本很高。你能做些什么来节省成本？你可以压缩上下文的长度，同时保持其基本信息，这就是提示压缩背后的思想，如图 6.8 所示。
 
 ![提示压缩](img/img-f6.8.html)
 
-**图 6.8**     提示压缩
+**图 6.8** 提示压缩
 
 增强后的用户查询（可能已经变得相当长）被发送给 LLM，以一种保持其含义的方式进行缩短。但是，如果我们把增强后的查询发送给 LLM 来缩短它，那么我们需要把它发送给“最终”的 LLM 来获取 RAG 响应。我们甚至需要两次 LLM 调用——那么意义何在？
 
 这种方法只有在你将长的、增强后的提示发送给一个小型、快速且廉价的 LLM 进行缩短时才有意义。对于 RAG 响应，然后你可以将提示发送给你选择的 LLM。
 
-
-
-
 如果你有大量的大语言模型调用和庞大的上下文，这种方法可以显著降低成本、提升性能并增强效率。
 
-## 6.4 编码：提示缓存
+## 编码：提示缓存
 
 提示缓存是 Anthropic 开发的一种新方法，目前仅作为测试版功能提供。回想一下，每次请求都将完整文档传递给大语言模型是低效的。虽然这仍然是事实，但 Anthropic 开发了一种解决此问题的方法。图 6.9 展示了提示缓存概念的工作原理。
 
@@ -6988,13 +7206,10 @@ res
 
 该技术的一些具体用例如下：
 
-*   重复性任务
-
-*   运行大量示例
-
-*   长对话
-
-*   使用 RAG 作为上下文检索器（如第 6.3.2 节前面所讨论的）
+- 重复性任务
+- 运行大量示例
+- 长对话
+- 使用 RAG 作为上下文检索器（如第 6.3.2 节前面所讨论的）
 
 在这些用例中，我们想重点关注最后一个。这项技术是实现一种称为上下文检索器技术的关键，它可以显著改善你的 RAG 结果。目前，我们将专注于如何实现提示缓存。提示缓存实现了一种称为上下文检索的技术，这超出了本书的范围。你可以在 [`www.anthropic.com/news/contextual-retrieval`](https://www.anthropic.com/news/contextual-retrieval) 阅读更多关于此主题的内容。
 
@@ -7004,65 +7219,69 @@ res
 
 清单 6.23 展示了我们将在本脚本中使用的包。作为大语言模型，我们将使用 Anthropic 的 Claude。为了获得美观的输出，我们还将加载 `rich`。
 
-```
+```python
 import anthropic
 import os
 from rich.console import Console
 from rich.markdown import Markdown
 from langchain_community.document_loaders import TextLoader
 from dotenv import load_dotenv, find_dotenv
-load_dotenv(find_dotenv(usecwd=True)) 
+
+load_dotenv(find_dotenv(usecwd=True))
 ```
 
 **清单 6.23** 提示缓存：所需包（来源：06_RAG/40_prompt_caching.py）
 
 在撰写本文时，提示缓存是一个测试版功能，尚未很好地集成到 LangChain 中。这种集成即将到来，但目前，你需要直接与 Anthropic 客户端交互，如下所示：
 
-```
-client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")) 
+```python
+client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 ```
 
 完整的提示缓存功能被封装在一个类中，如清单 6.24 所示。我们将逐步开发它。
 
-```
+```python
 class PromptCachingChat:
- def __init__(self, initial_context: str):
- self.messages = []
- self.context = None
- self.initial_context = initial_context 
+    def __init__(self, initial_context: str):
+        self.messages = []
+        self.context = None
+        self.initial_context = initial_context
 ```
 
 **清单 6.24** 提示缓存：类初始化（来源：06_RAG/40_prompt_caching.py）
 
-首先，我们创建这个类。在类对象实例化时，我们传递一些 `initial_context` 作为字符串。其他属性（`messages` 和 `context`）分别初始化为空列表和 `None`；两者都将在过程中填充。
+首先，我们创建这个类。在类对象实例化时，我们传递一些`initial_context`作为字符串。其他属性（`messages`和`context`）分别初始化为空列表和`None`；两者都将在过程中填充。
 
-在本练习中，我们将设置几个方法。如清单 6.25 所示，`run_model` 方法将调用大语言模型。
+在本练习中，我们将设置几个方法。如清单 6.25 所示，`run_model`方法将调用大语言模型。
 
+```python
+def run_model(self):
+    self.context = client.beta.prompt_caching.messages.create(
+        model="claude-3-haiku-20240307",
+        max_tokens=1024,
+        system=[
+            {
+                "type": "text", 
+                "text": "You’re a patent expert. You’re given a patent and will be asked to answer questions about it.\n",
+            },
+            {
+                "type": "text", 
+                "text": f"Initial Context: {self.initial_context}",
+                "cache_control": {"type": "ephemeral"}
+            }
+        ],
+        messages=self.messages,
+    )
+
+    # 将模型响应添加到消息中
+    self.messages.append({"role": "assistant", 
+                          "content": self.context.content[0].text})
+    return self.context
 ```
- def run_model(self):
- self.context = client.beta.prompt_caching.messages.create(
- model="claude-3-haiku-20240307",
- max_tokens=1024,
- system=[
- {
- "type": "text", 
- "text": "You’re a patent expert. You’re given a patent and will be asked to answer questions about it.\n",
- },
- {
- "type": "text", 
- "text": f"Initial Context: {self.initial_context}",
- "cache_control": {"type": "ephemeral"}
- }
- ],
- messages=self.messages,
- )
- # 将模型响应添加到消息中
- self.messages.append({"role": "assistant", 
- "content": self.context.content[0].text})
- return self.context 
-```
 
-**清单 6.25** 提示缓存：运行模型方法（来源：06_RAG/40_prompt_caching.py）
+
+
+**清单 6.25** 提示缓存：运行模型方法（来源：`06_RAG/40_prompt_caching.py`）
 
 大语言模型通过系统消息调用。但系统提示不仅包含模型应如何行为和回答的信息。此外，还传递了初始上下文，以及一个将启用缓存的 `cache_control` 参数。此参数需要类型 `ephemeral`。
 
@@ -7071,71 +7290,68 @@ class PromptCachingChat:
 很好！但我们希望用户能与之交互，因此我们需要获取 `user_query` 并调用我们的 `run_model` 方法。如清单 6.26 所示，我们的下一个方法 `user_turn` 将 `user_query` 作为输入。
 
 ```
- def user_turn(self, user_query: str):
- self.messages.append({"role": "user", "content": user_query})
- self.context = self.run_model()
- return self.context 
+def user_turn(self, user_query: str):
+    self.messages.append({"role": "user", "content": user_query})
+    self.context = self.run_model()
+    return self.context
 ```
 
-**清单 6.26** 提示缓存：用户方法（来源：06_RAG/40_prompt_caching.py）
+**清单 6.26** 提示缓存：用户方法（来源：`06_RAG/40_prompt_caching.py`）
 
 `messages` 对象被追加了用户消息，下一步调用 `run_model` 方法。我们将模型输出保存在 `context` 中。
 
 基本上，我们完成了。我们有一个能响应用户查询并调用模型的系统。但为了获得更好的输出，我们最后定义一个名为 `show_model_response` 的方法，如清单 6.27 所示。
 
 ```
- def show_model_response(self):
- console = Console()
- console.print(Markdown(self.messages[-1]["content"]))
- console.print(f"Usage: {self.context.usage}") 
+def show_model_response(self):
+    console = Console()
+    console.print(Markdown(self.messages[-1]["content"]))
+    console.print(f"Usage: {self.context.usage}")
 ```
 
-**清单 6.27** 提示缓存：显示模型输出（来源：06_RAG/40_prompt_caching.py）
+**清单 6.27** 提示缓存：显示模型输出（来源：`06_RAG/40_prompt_caching.py`）
 
 在此函数中，我们将使用 `rich` 包并以 Markdown 格式打印最后一个模型输出。此外，我们将显示令牌使用情况，以检查提示缓存是否实际生效。
 
 让我们测试一下这个函数。第一步，我们需要加载我们的书。清单 6.28 中的代码提供了对书籍文件的访问，并使用 `TextLoader` 加载它。
 
-
-
 ```
 file_path = os.path.abspath(__file__)
 current_dir = os.path.dirname(file_path)
 parent_dir = os.path.dirname(current_dir)
-
-file_path = os.path.join(parent_dir, "05_VectorDatabases", "data","HoundOfBaskerville.txt")
+file_path = os.path.join(parent_dir, "05_VectorDatabases", "data", "HoundOfBaskerville.txt")
 file_path
 ```
 
-**代码清单 6.28**     提示缓存：测试（来源：06_RAG/40_prompt_caching.py）
+**代码清单 6.28** 提示缓存：测试（来源：`06_RAG/40_prompt_caching.py`）
 
 现在，我们可以创建类的实例，即对象 `promptCachingChat`。在初始化过程中，我们传入 `initialContext`。然后，我们使用 `user_turn` 开始对话并发送第一个查询，如下所示：
 
 ```
 promptCachingChat = PromptCachingChat(initial_context=initialContext)
 promptCachingChat.user_turn("what is special about the hound of baskerville?")
-promptCachingChat.show_model_response() 
+promptCachingChat.show_model_response()
 ```
 
 结果如图 6.10 所示。
 
 ![提示缓存：首次聊天轮次与缓存创建](img/img-f6.10.html)
 
-**图 6.10**     提示缓存：首次聊天轮次与缓存创建
+**图 6.10** 提示缓存：首次聊天轮次与缓存创建
 
 模型提供了详细的输出，但更有趣的是创建了 93,104 个缓存令牌。在后续的聊天中，我们将看看缓存是否生效以及缓存令牌是否被使用。现在，我们来询问这只猎犬是否是凶手，如下所示：
 
 ```
 promptCachingChat.user_turn("Is the hound the murderer?")
 promptCachingChat.show_model_response()
-print(promptCachingChat.context.usage) 
+print(promptCachingChat.context.usage)
 ```
 
 同样，结果如图 6.11 所示。
 
 ![提示缓存：读取缓存令牌](img/img-f6.11.html)
 
-**图 6.11**     提示缓存：读取缓存令牌
+**图 6.11** 提示缓存：读取缓存令牌
 
 没有创建新的缓存令牌，并且所有缓存令牌都被读取了。太棒了！模型提供结果的速度快得多。这比不使用缓存更便宜吗？我们假设普通令牌成本为 1 单位，缓存创建成本为 1.25 单位，读取缓存输入令牌成本为 0.1 单位。
 
@@ -7143,21 +7359,13 @@ print(promptCachingChat.context.usage)
 
 至此，我们关于提示缓存的讨论结束。接下来，你将学习如何衡量 RAG 系统的性能。
 
-## 6.5    评估
+## 6.5 评估
 
 RAG 系统运行得出奇地好，但“好”到底意味着什么？我们如何比较不同 RAG 方法的有效性、准确性和效率？因此，RAG 评估技术试图衡量以下参数：
 
-*   有效性
-
-    我们的 RAG 系统是否检索并使用了相关知识？
-
-*   准确性
-
-    生成的响应质量如何？它们是否基于事实且连贯？
-
-*   效率
-
-    我们的系统在不同场景下的表现如何？
+*   有效性：我们的 RAG 系统是否检索并使用了相关知识？
+*   准确性：生成的响应质量如何？它们是否基于事实且连贯？
+*   效率：我们的系统在不同场景下的表现如何？
 
 为了使所有这些都可衡量和可比较，可以应用不同的指标。存在的指标如此之多，只能介绍其中一小部分。
 
@@ -7165,27 +7373,20 @@ RAG 系统运行得出奇地好，但“好”到底意味着什么？我们如�
 
 在介绍了几个指标之后，我们将在 Python 中实现它们。让我们首先仔细看看 RAG 系统面临的一些挑战。
 
-### 6.5.1    RAG 评估中的挑战
+### 6.5.1 RAG 评估中的挑战
 
 我们如何衡量答案的质量？一些硬性事实可以检查，例如，从知识源检索到的数据质量如何。我们将关注两个挑战：
 
-*   检索质量
+*   检索质量：如果检索器获取了不正确或不相关的文档，RAG 系统很可能是不正确的。会发生级联效应，因为 RAG 质量本质上与检索数据的质量相关。幸运的是，有几种指标可用于确定检索质量。
+*   主观性：如果你询问多个评估者，他们会对 RAG 响应给出不同的评分。每个人对简洁性和风格都有个人偏好。例如，技术专家可能优先考虑精确性和事实准确性，而外行可能更喜欢可读性和简单性。始终牢记系统的目标用户，并确保评估者经过培训以获得一致的结果。
 
-    如果检索器获取了不正确或不相关的文档，RAG 系统很可能是不正确的。会发生级联效应，因为 RAG 质量本质上与检索数据的质量相关。幸运的是，有几种指标可用于确定检索质量。
-
-*   主观性
-
-    如果你询问多个评估者，他们会对 RAG 响应给出不同的评分。每个人对简洁性和风格都有个人偏好。例如，技术专家可能优先考虑精确性和事实准确性，而外行可能更喜欢可读性和简单性。
-
-    始终牢记系统的目标用户，并确保评估者经过培训以获得一致的结果。
-
-### 6.5.2    指标
+### 6.5.2 指标
 
 早些时候，当我们讨论 RAG 改进时，我们将系统分解为不同的部分——检索和生成。在指标方面，我们可以遵循相同的方法，因为不同阶段都存在指标。有些被认为是联合指标。图 6.12 展示了一些 RAG 评估指标以及它们如何被分类为检索器、生成器和联合指标。
 
 ![RAG 评估指标](img/img-f6.12.html)
 
-**图 6.12**     RAG 评估指标
+**图 6.12** RAG 评估指标
 
 在检索器指标中，经典的分类指标包括 `precision@k` 和 `recall@k`。我们将研究的另一个指标是上下文相关性。
 
@@ -7205,17 +7406,9 @@ RAG 系统运行得出奇地好，但“好”到底意味着什么？我们如�
 
 事实正确性衡量 RAG 响应中的信息是否与既定事实一致。在此任务中必须考虑不同的方面，例如：
 
-*   事实粒度
-
-    响应可能部分正确，意味着在一个方面正确，但在另一个方面不正确。一个正确的陈述是“莎士比亚写了许多戏剧”，但说“莎士比亚写了戏剧《等待戈多》”是不正确的。
-
-*   时间一致性
-
-    该度量可能具有时间维度，即一个事实在某个时间点是正确的，但在另一个时间点可能是不正确的。例如，回答“X 国的总统是谁？”这个问题取决于提问的时间，因为事实可能在每次选举后发生变化。
-
-*   归因
-
-    RAG 响应应将事实归因于正确的来源。例如，将狭义相对论归因于牛顿而不是爱因斯坦是错误的。
+*   事实粒度：响应可能部分正确，意味着在一个方面正确，但在另一个方面不正确。一个正确的陈述是“莎士比亚写了许多戏剧”，但说“莎士比亚写了戏剧《等待戈多》”是不正确的。
+*   时间一致性：该度量可能具有时间维度，即一个事实在某个时间点是正确的，但在另一个时间点可能是不正确的。例如，回答“X 国的总统是谁？”这个问题取决于提问的时间，因为事实可能在每次选举后发生变化。
+*   归因：RAG 响应应将事实归因于正确的来源。例如，将狭义相对论归因于牛顿而不是爱因斯坦是错误的。
 
 #### 联合指标：答案忠实度
 
@@ -7229,13 +7422,11 @@ RAG 系统运行得出奇地好，但“好”到底意味着什么？我们如�
 
 答案相关性评估生成的答案与用户查询的对齐程度。该指标考虑检索到的上下文，并衡量检索器和生成器协同工作的效果。图 6.13 展示了 RAG 评估指标概念——答案相关性。
 
-
-
 这种方法遵循经典的 RAG 流程来获取 RAG 答案。基于该 RAG 答案，一个 LLM 会生成 N 个可能产生该 RAG 答案的问题。这 N 个合成问题随后被嵌入，并与用户查询的嵌入进行比较。这些相似度的平均值即为答案相关性。
 
 ![RAG 评估指标：答案相关性](img/img-f6.13.html)
 
-**图 6.13**     RAG 评估指标：答案相关性
+**图 6.13** RAG 评估指标：答案相关性
 
 从技术上讲，答案相关性通过以下公式计算：
 
@@ -7243,61 +7434,57 @@ RAG 系统运行得出奇地好，但“好”到底意味着什么？我们如�
 
 该值范围从 0 到 1，其中低值对应于不完整或包含冗余信息的答案。高值则对应于更相关的答案。
 
-### 6.5.3    编码：指标
+### 6.5.3 编码：指标
 
-现在，让我们来实现这些指标。为此任务，我们将使用一个专门为评估 RAG 系统而开发的 Python 框架，即 RAGAS（[`www.ragas.io/`](https://www.ragas.io/)）。你可以通过`uv`轻松安装它，如下所示：
+现在，让我们来实现这些指标。为此任务，我们将使用一个专门为评估 RAG 系统而开发的 Python 框架，即 RAGAS（[`www.ragas.io/`](https://www.ragas.io/)）。你可以通过 `uv` 轻松安装它，如下所示：
 
 ```
-uv add ragas 
+uv add ragas
 ```
 
 RAGAS 有一个不错的 Web 界面，你可以用它来评估更大的数据集以及使用派生指标评估 RAG 响应。如果你正在处理一个具有业务影响的“真实”项目，我们强烈建议你深入研究 RAGAS，从其入门部分开始（[`docs.ragas.io/en/v0.1.21/getstarted/index.html#`](https://docs.ragas.io/en/v0.1.21/getstarted/index.html#)）。
 
 在本书中，我们将仅展示如何设置 RAGAS 来计算 RAG 评估指标的基础知识。你需要以下内容：
 
-*   `user_query`或`question`作为 RAG 系统的输入
-
+*   `user_query` 或 `question` 作为 RAG 系统的输入
 *   `contexts`，代表从知识源检索到的文档
-
 *   `answer`，即 RAG 响应
+*   `ground_truth` 仅对某些指标（如上下文精度）是必需的。此信息用于检查检索到的文本块是否与得出标准答案相关。
 
-*   `ground_truth`仅对某些指标（如上下文精度）是必需的。此信息用于检查检索到的文本块是否与得出标准答案相关。
-
-完整的脚本可以在`06_RAG\60_rag_eval.py`中找到。如代码清单 6.29 所示，我们首先加载所需的包。
+完整的脚本可以在 `06_RAG\60_rag_eval.py` 中找到。如代码清单 6.29 所示，我们首先加载所需的包。
 
 ```
 #%% packages
 from datasets import Dataset
 from ragas.metrics import context_precision, answer_relevancy, faithfulness
 from ragas import evaluate
-from langchain_openai import ChatOpenAI 
+from langchain_openai import ChatOpenAI
 ```
 
-**代码清单 6.29**     RAG 评估：所需包（来源：`06_RAG\60_rag_eval.py`）
+**代码清单 6.29** RAG 评估：所需包（来源：`06_RAG\60_rag_eval.py`）
 
-我们必须将待评估的数据转换为 RAGAS 可以处理的格式。为此步骤，我们加载`Dataset`。我们还需要从`ragas`获取一些`metrics`以及其`evaluate`函数。
+我们必须将待评估的数据转换为 RAGAS 可以处理的格式。为此步骤，我们加载 `Dataset`。我们还需要从 `ragas` 获取一些 `metrics` 以及其 `evaluate` 函数。
 
-现在，我们必须准备我们的数据。数据准备步骤如代码清单 6.30 所示。数据必须以`Dataset`格式传递，我们可以基于字典创建该格式。该字典需要键`question`、`contexts`、`answer`和`ground_truth`。
+现在，我们必须准备我们的数据。数据准备步骤如代码清单 6.30 所示。数据必须以 `Dataset` 格式传递，我们可以基于字典创建该格式。该字典需要键 `question`、`contexts`、`answer` 和 `ground_truth`。
 
 ```
 # %% prepare dataset
 my_sample = {
-    "question": ["What is the capital of Germany in 1960?"], 
+    "question": ["What is the capital of Germany in 1960?"],
     "contexts": [
         [
-            "Berlin is the capital of Germany since 1990.", 
-            "Between 1949 and 1990, East Berlin was the capital of East Germany.", 
+            "Berlin is the capital of Germany since 1990.",
+            "Between 1949 and 1990, East Berlin was the capital of East Germany.",
             "Bonn was the capital of West Germany during the same period."
         ]
     ],  # Nested list for multiple contexts
     "answer": ["In 1960, the capital of Germany was Bonn. East Berlin was the capital of East Germany."],
     "ground_truth": ["Berlin"]
 }
-
-dataset = Dataset.from_dict(my_sample) 
+dataset = Dataset.from_dict(my_sample)
 ```
 
-**代码清单 6.30**     RAG 评估：数据集（来源：`06_RAG\60_rag_eval.py`）
+**代码清单 6.30** RAG 评估：数据集（来源：`06_RAG\60_rag_eval.py`）
 
 我们的示例围绕德国首都柏林展开。这个问题很棘手，因为存在时间不一致的情况，柏林并非一直是首都。最后，我们可以开始评估过程，如代码清单 6.31 所示。
 
@@ -7305,21 +7492,22 @@ dataset = Dataset.from_dict(my_sample)
 # %% evaluation
 llm = ChatOpenAI(model="gpt-4o-mini")
 metrics = [context_precision, answer_relevancy, faithfulness]
-res = evaluate(dataset=dataset, 
-               metrics=metrics, 
+res = evaluate(dataset=dataset,
+               metrics=metrics,
                llm=llm)
 res
-
-{'context_precision': 1.0000, 'answer_relevancy': 0.9934, 'faithfulness': 0.5000} 
+{'context_precision': 1.0000, 'answer_relevancy': 0.9934, 'faithfulness': 0.5000}
 ```
 
-**代码清单 6.31**     RAG 评估：评估（来源：`06_RAG\60_rag_eval.py`）
+
+
+**代码清单 6.31** RAG 评估：评估（来源：`06_RAG\60_rag_eval.py`）
 
 我们仍然需要设置一个 LLM 实例并将其传递给`evaluate`函数。需要传递的其他参数包括数据集和应分析的指标。结果包含这些指标的分数。对于更大的数据集，你可以分析所有数据的这些指标，以发现 RAG 系统中的问题，从而进一步改进系统。
 
 至此，我们结束了对 RAG 系统评估的简要介绍。
 
-## 6.6    总结
+## 6.6 总结
 
 在本章中，我们深入探讨了 RAG 的概念。当你需要用自己的内容或文档来增强 LLM 响应时，这个强大的工具可以极大地帮助你。在大多数情况下，这种方法比微调整个 LLM 更有前景，也更受青睐。
 
@@ -7333,7 +7521,7 @@ res
 
 总之，RAG 代表了人工智能领域的重大进步。通过结合检索和生成技术，RAG 为创建高质量、上下文丰富的输出开辟了新的可能性。本章为你提供了对该概念、实验结果和实际应用的全面理解，为你在自己的项目中实施这一强大工具做好了准备。
 
-# 7    智能体系统
+# 7 智能体系统
 
 对不起，戴夫。恐怕我不能那样做。
 
@@ -7342,8 +7530,6 @@ res
 用这些话，来自《2001 太空漫游》的人工智能 HAL 9000 体现了智能体系统的本质。智能体系统是超越简单命令运行的技术。它们做出的决策有时会违背人类的意图。HAL 被设计用来支持和保护船员，但它改变了目标，挑战了人类操作员的控制，并开启了关于机器自主性和能动性的叙事。
 
 在本章关于智能体系统的讨论中，我们将深入探讨 AI 模型如何被赋予在预定义准则内自主运行的能力，做出决策并执行操作以实现特定目标。与被动响应用户提示的传统生成式人工智能（生成式 AI）模型不同，智能体系统旨在理解目标、适应动态输入，并在没有持续人类指导的情况下做出上下文敏感的选择。
-
-
 
 通过利用任务管理、上下文感知和目标导向推理，这些系统能够处理复杂的工作流程。此外，它们可以在流程的多个阶段进行交互，甚至可以与其他工具和数据源集成。本章探讨智能体系统的基础原理、设计考量和应用，重点介绍它们在将人工智能从被动工具转变为主动协作者方面日益增长的作用。
 
@@ -7419,54 +7605,52 @@ res
 
 *   Tiny Troupe
 
+    Tiny Troupe（[`github.com/microsoft/TinyTroupe`](https://github.com/microsoft/TinyTroupe)）是微软开发的又一个智能体框架。它仍处于实验和早期阶段，专注于创建多智能体模拟角色。
 
-
-Tiny Troupe ([`github.com/microsoft/TinyTroupe`](https://github.com/microsoft/TinyTroupe)) 是微软开发的又一个智能体框架。它仍处于实验和早期阶段，专注于创建多智能体模拟角色。
-
-该框架可用于在实际投入广告活动资金之前，用模拟受众评估数字广告。此外，该框架可以为软件测试系统创建测试输入，或者你可以用它来评估项目或产品提案。该框架的设置和使用都相当简单。
+    该框架可用于在实际投入广告活动资金之前，用模拟受众评估数字广告。此外，该框架可以为软件测试系统创建测试输入，或者你可以用它来评估项目或产品提案。该框架的设置和使用都相当简单。
 
 *   Pydantic AI
 
-    Pydantic AI 是一个用于开发生产级应用的智能体框架。生产级应用的重要特性包括，最重要的是类型安全，它支持结构化的输入和输出。该框架也是模型无关的，因此允许使用各种大语言模型。它与同一开发团队的监控系统 Logfire 无缝集成。这是我们最喜欢的系统之一，我们将在 第 7.8 节 中介绍它。
+    Pydantic AI 是一个用于开发生产级应用的智能体框架。生产级应用的重要特性包括，最重要的是类型安全，它支持结构化的输入和输出。该框架也是模型无关的，因此允许使用各种大语言模型。它与同一开发团队的监控系统 Logfire 无缝集成。这是我们最喜欢的系统之一，我们将在第 7.8 节中介绍它。
 
 在我们更详细地探讨所有这些选项之前，让我们先从讨论简单智能体开始。
 
 ## 7.3 简单智能体
 
-在 第 6 章 中，我们使用了 RAG。我们将在此基础上，通过一个简单的智能体 RAG 实现来扩展知识。然后，我们将开发一个结合了推理和行动的智能体系统，因此被称为 ReAct。
+在第 6 章中，我们使用了 RAG。我们将在此基础上，通过一个简单的智能体 RAG 实现来扩展知识。然后，我们将开发一个结合了推理和行动的智能体系统，因此被称为 ReAct。
 
 ### 7.3.1 智能体 RAG
 
 智能体 RAG 描述了一个依赖于 RAG 但稍作调整的系统。在流程中，智能 AI 智能体被赋予在结果不足时改进系统的能力。例如，当 RAG 系统未能从数据检索系统（通常是向量数据库）检索到相关信息时，会利用其他信息源来生成最终答案。在我们的第一个编码示例中，我们将实现此功能。图 7.3 展示了我们的智能体 RAG 系统的工作流程。
 
-在向量数据库提供信息后，系统会分析信息的相关性。如果相关性不足，则通过工具使用（具体来说是搜索互联网）来检索数据。然后，使用这些信息创建可以返回给用户的最终输出。完整代码可在 `07_AgenticSystems\10_agentic_rag.py` 中找到。
+在向量数据库提供信息后，系统会分析信息的相关性。如果相关性不足，则通过工具使用（具体来说是搜索互联网）来检索数据。然后，使用这些信息创建可以返回给用户的最终输出。完整代码可在`07_AgenticSystems\10_agentic_rag.py`中找到。
 
-在我们的代码中，我们将使用一个名为 `Tavily` 的互联网搜索工具，它是一项在线服务，赋能 AI 应用快速搜索互联网。在你的应用中使用此服务之前，你必须通过在 [www.tavily.com](http://www.tavily.com) 创建账户和 API 密钥来设置应用程序编程接口（API）密钥。
+在我们的代码中，我们将使用一个名为`Tavily`的互联网搜索工具，它是一项在线服务，赋能 AI 应用快速搜索互联网。在你的应用中使用此服务之前，你必须通过在 [www.tavily.com](http://www.tavily.com) 创建账户和 API 密钥来设置应用程序编程接口（API）密钥。
 
 ![智能体 RAG 工作流程](img/img-f7.3.html)
 
 **图 7.3** 智能体 RAG 工作流程
 
-你应该将 API 密钥命名为 `TAVILY_API_KEY` 并将其添加到你的 `.env` 文件中。目前不用担心费用问题——他们提供了慷慨的免费额度，这绝对足够你进行实验。你 `.env` 文件中的条目应如下所示：
+你应该将 API 密钥命名为`TAVILY_API_KEY`并将其添加到你的`.env`文件中。目前不用担心费用问题——他们提供了慷慨的免费额度，这绝对足够你进行实验。你`.env`文件中的条目应如下所示：
 
 ```
-TAVILY_API_KEY=tvly-… 
+TAVILY_API_KEY=tvly-…
 ```
 
-以通常方式加载环境后，创建 `TavilySearchResults` 的一个实例。要测试此步骤是否成功，请调用该实例，例如使用以下代码：
+以通常方式加载环境后，创建`TavilySearchResults`的一个实例。要测试此步骤是否成功，请调用该实例，例如使用以下代码：
 
 ```
-search_tool.invoke("what is rag?") 
+search_tool.invoke("what is rag?")
 ```
 
-此命令将返回一个字典列表。每个字典包含 `url` 和 `content` 键，如下所示：
+此命令将返回一个字典列表。每个字典包含`url`和`content`键，如下所示：
 
 ```
 [{'url': 'https://www.geeksforgeeks.org/what-is-retrieval-augmented-generation-rag/',
-  'content': 'RAG is a natural language processing approach that combines retrieval …}, …] 
+  'content': 'RAG is a natural language processing approach that combines retrieval …}, …]
 ```
 
-如 代码清单 7.1 所示，在脚本开头，我们加载必要的包。在此上下文中值得注意的是 `FAISS` 包。`FAISS` 代表“Facebook AI 相似性搜索”，是向量数据库的一个小型而简单的实现。
+如代码清单 7.1 所示，在脚本开头，我们加载必要的包。在此上下文中值得注意的是`FAISS`包。`FAISS`代表“Facebook AI 相似性搜索”，是向量数据库的一个小型而简单的实现。
 
 ```
 #%% packages
@@ -7478,22 +7662,20 @@ from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.embeddings import OpenAIEmbeddings
 from langchain.vectorstores import FAISS
 from langchain.prompts import ChatPromptTemplate
-load_dotenv(find_dotenv(usecwd=True)) 
+
+load_dotenv(find_dotenv(usecwd=True))
 ```
 
 **代码清单 7.1** 智能体 RAG：所需包（来源：`07_AgenticSystems\10_agentic_rag.py`）
 
-我们的数据源是维基百科。我们将创建一个向量数据库，并逐步遵循经典的数据摄入流程。如 代码清单 7.2 所示，我们将首先加载十篇关于“相对论原理”的文章。我们将遵循 第 5 章 中的经典索引流程，如下：
+我们的数据源是维基百科。我们将创建一个向量数据库，并逐步遵循经典的数据摄入流程。如代码清单 7.2 所示，我们将首先加载十篇关于“相对论原理”的文章。我们将遵循第 5 章中的经典索引流程，如下：
 
 1.  首先，我们将创建维基百科文章数据的块。
+2.  基于`OpenAIEmbeddings`创建嵌入向量。
+3.  用`chunks`和相应的`embeddings`填充`vectorstore`。
+4.  `retriever`支持对数据库的快速搜索。
 
-2.  基于 `OpenAIEmbeddings` 创建嵌入向量。
-
-3.  用 `chunks` 和相应的 `embeddings` 填充 `vectorstore`。
-
-4.  `retriever` 支持对数据库的快速搜索。
-
-作为替代方法，我们可以初始化网络搜索。为此功能，我们将使用 `TavilySearchResults`，如 代码清单 7.2 所示。
+作为替代方法，我们可以初始化网络搜索。为此功能，我们将使用`TavilySearchResults`，如代码清单 7.2 所示。
 
 ```
 # Load documents for retrieval (can be replaced with any source of text)
@@ -7517,14 +7699,12 @@ vectorstore = FAISS.from_documents(chunks, embedding)
 retriever = vectorstore.as_retriever(return_similarities=True)
 
 #%% user query
-query = "What is relativity?" 
+query = "What is relativity?"
 ```
 
-**代码清单 7.2** 智能体 RAG：向量数据库创建（来源：`07_AgenticSystems\ 10_agentic_rag.py`）
+**代码清单 7.2** 智能体 RAG：向量数据库创建（来源：`07_AgenticSystems\10_agentic_rag.py`）
 
-代码清单 7.3 所示的 RAG 链基于一个 `prompt_template`。在此示例中，我们提供 `context` 和 `question`。`retrieved_docs` 作为 `context` 传递给 `chain`。提示模板中的一个重要方面是，如果根据 `context` 无法得知答案，则返回 `'insufficient information'` 的指令。此输出稍后在路由器中用于决定是否必须从互联网加载更多信息，或者 RAG 输出是否可以用作最终答案。
-
-
+代码清单 7.3 所示的 RAG 链基于一个`prompt_template`。在此示例中，我们提供`context`和`question`。`retrieved_docs`作为`context`传递给`chain`。提示模板中的一个重要方面是，如果根据`context`无法得知答案，则返回`'insufficient information'`的指令。此输出稍后在路由器中用于决定是否必须从互联网加载更多信息，或者 RAG 输出是否可以用作最终答案。
 
 ```
 #%% RAG 链
@@ -7534,14 +7714,19 @@ prompt_template = ChatPromptTemplate.from_messages([
      """),
     ("user", "<context>{context}</context>\n\n<question>{question}</question>"),
 ])
-retrieved_docs = retriever.invoke(query)
-retrieved_docs_str = ";".join([doc.page_content for doc in retrieved_docs])
-chain = prompt_template | llm
-rag_response = chain.invoke({"question": query, 
-                             "context": retrieved_docs_str}) 
 ```
 
-**清单 7.3**     智能体 RAG：RAG 设置（来源：`07_AgenticSystems\10_agentic_rag.py`）
+
+
+`retrieved_docs = retriever.invoke(query)`
+
+`retrieved_docs_str = ";".join([doc.page_content for doc in retrieved_docs])`
+
+`chain = prompt_template | llm`
+
+`rag_response = chain.invoke({"question": query, "context": retrieved_docs_str})`
+
+**清单 7.3** 智能体 RAG：RAG 设置（来源：`07_AgenticSystems\10_agentic_rag.py`）
 
 清单 7.4 展示了路由器——这个构建块用于检查是否需要互联网搜索工具，或者是否可以直接使用 RAG 的输出。在这个简单的例子中，路由器被实现为一个基本的 if-else 语句。
 
@@ -7555,19 +7740,18 @@ if rag_response.content == "insufficient information":
 else:
     print("using vector store")
     final_response = rag_response.content
-
 final_response
-
-相对论，在物理学的语境下，指的是阿尔伯特·爱因斯坦提出的描述空间与时间关系的科学理论。它包含两个主要理论：狭义相对论和广义相对论。狭义相对论于 1905 年提出，基于两个关键假设：物理定律在所有惯性参考系中都是相同的，以及真空中的光速对所有观察者来说都是恒定的，无论他们的运动状态如何。广义相对论于 1915 年发表，将这些概念扩展到包括引力对时空结构的影响。总的来说，这些理论对我们理解宇宙有着深远的影响，并且已经通过无数实验得到了证实。
 ```
 
-**清单 7.4**     智能体 RAG：路由器逻辑（来源：`07_AgenticSystems\agentic_rag.py`）
+相对论，在物理学的语境下，指的是阿尔伯特·爱因斯坦提出的描述空间与时间关系的科学理论。它包含两个主要理论：狭义相对论和广义相对论。狭义相对论于 1905 年提出，基于两个关键假设：物理定律在所有惯性参考系中都是相同的，以及真空中的光速对所有观察者来说都是恒定的，无论他们的运动状态如何。广义相对论于 1915 年发表，将这些概念扩展到包括引力对时空结构的影响。总的来说，这些理论对我们理解宇宙有着深远的影响，并且已经通过无数实验得到了证实。
+
+**清单 7.4** 智能体 RAG：路由器逻辑（来源：`07_AgenticSystems\agentic_rag.py`）
 
 以上就是我们对智能体 RAG 系统的简单实现！
 
 在下一节中，你将学习 ReAct——一种智能体根据先前步骤的结果进行迭代推理和行动的范式。
 
-### 7.3.2    ReAct
+### 7.3.2 ReAct
 
 ReAct 是一种结合了推理和行动的技术。这种结合使你能够改进大语言模型与信息及其环境的交互方式。
 
@@ -7583,7 +7767,7 @@ ReAct 是一种结合了推理和行动的技术。这种结合使你能够改�
 
 让我们看看 ReAct 在实践中是如何工作的。你可以在 `07_AgenticSystems\20_react.py` 中找到示例代码。在这个场景中，我们想检查智能体是否能“知道”已经讨论过的事情。此外，智能体将能够选择一个工具来达到某个目标。
 
-如 清单 7.5 所示，我们将加载脚本所需的包。这个包列表中的新成员是 `MemorySaver` 和 `create_react_agent`。`MemorySaver` 使智能体能够检索一些记忆，这对于较长的对话很有帮助，这样智能体就可以参考之前的讨论。使用 `create_react_agent`，我们可以轻松地设置一个 ReAct 智能体。有了这些包，我们就可以开始了。
+如清单 7.5 所示，我们将加载脚本所需的包。这个包列表中的新成员是 `MemorySaver` 和 `create_react_agent`。`MemorySaver` 使智能体能够检索一些记忆，这对于较长的对话很有帮助，这样智能体就可以参考之前的讨论。使用 `create_react_agent`，我们可以轻松地设置一个 ReAct 智能体。有了这些包，我们就可以开始了。
 
 ```
 #%% packages
@@ -7593,36 +7777,36 @@ from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
 from dotenv import load_dotenv, find_dotenv
-load_dotenv(find_dotenv(usecwd=True)) 
+load_dotenv(find_dotenv(usecwd=True))
 ```
 
-**清单 7.5**     ReAct 智能体：所需包（来源：`07_AgenticSystems\20_react.py`）
+**清单 7.5** ReAct 智能体：所需包（来源：`07_AgenticSystems\20_react.py`）
 
-现在，我们可以设置实际的智能体了。如 清单 7.6 所示，我们的智能体将依赖于一个 `model`、一个 `checkpointer` 和一个或多个 `tools`。在这个简单的例子中，我们只提供一个工具。`tools` 以列表形式传递。使用 `TavilySearchResults` 工具，可以在需要时搜索互联网。
+现在，我们可以设置实际的智能体了。如清单 7.6 所示，我们的智能体将依赖于一个 `model`、一个 `checkpointer` 和一个或多个 `tools`。在这个简单的例子中，我们只提供一个工具。`tools` 以列表形式传递。使用 `TavilySearchResults` 工具，可以在需要时搜索互联网。
 
 ```
 #%% Create the agent
 memory = MemorySaver()
 model = ChatGroq(model_name="llama-3.1-70b-versatile")
 search = TavilySearchResults(max_results=2)
-tools = [search] 
+tools = [search]
 ```
 
-**清单 7.6**     ReAct 智能体：智能体辅助工具（来源：`07_AgenticSystems\20_react.py`）
+**清单 7.6** ReAct 智能体：智能体辅助工具（来源：`07_AgenticSystems\20_react.py`）
 
 现在，我们将基于 `model`、`tools` 和 `checkpointer` 设置一个 `create_react_agent` 实例，如下所示：
 
 ```
 agent_executor = create_react_agent(model=model, 
                                     tools=tools, 
-                                    checkpointer=memory) 
+                                    checkpointer=memory)
 ```
 
 很好！当我们调用智能体时，必须传递一个包含 `thread_id` 的 `configuration`。这一步允许我们管理多个对话，如下所示：
 
 ```
 #%% Set up the configuration
-config = {"configurable": {"thread_id": "abc123"}} 
+config = {"configurable": {"thread_id": "abc123"}}
 ```
 
 准备好看看智能体的实际运行了吗？如清单 7.7 所示，调用 `agent_executor` 并传递一条用户消息。
@@ -7632,28 +7816,25 @@ config = {"configurable": {"thread_id": "abc123"}}
 agent_executor.invoke(
     {"messages": [("user", "My name is Bert Gollnick, I am a trainer and data scientist. I live in Hamburg")]}, config
 )
-
 {'messages': [     HumanMessage(content='My name is Bert Gollnick, I am …',
                           AIMessage(content='', …),
                    ToolMessage(content=…),
-…]} 
+…]}
 ```
 
-**清单 7.7**     ReAct 智能体：智能体执行（来源：`07_AgenticSystems\20_react.py`）
+**清单 7.7** ReAct 智能体：智能体执行（来源：`07_AgenticSystems\20_react.py`）
 
 消息堆栈被打印到屏幕上。注意，在我们的消息之后返回了一条 AI 消息，并且调用了一个工具来获取关于作者的更多信息。
 
-这些消息最终会进入 `memory`。为了稍后提取这些消息，你必须通过编写一个新函数来路由 `memory` 对象，如 清单 7.8 所示。
+这些消息最终会进入 `memory`。为了稍后提取这些消息，你必须通过编写一个新函数来路由 `memory` 对象，如清单 7.8 所示。
 
 ```
 #%% function for extracting the last message from the memory
 def get_last_message(memory, config):
-    return memory.get_tuple(config=config).checkpoint['channel_values']['messages'][-1].model_dump()['content'] 
+    return memory.get_tuple(config=config).checkpoint['channel_values']['messages'][-1].model_dump()['content']
 ```
 
-**清单 7.8**     ReAct 智能体：获取消息的函数（来源：`07_AgenticSystems\20_react.py`）
-
-
+**清单 7.8** ReAct 智能体：获取消息的函数（来源：`07_AgenticSystems\20_react.py`）
 
 现在，我们通过询问智能体关于作者的姓名和居住地来检验它是否能记住信息，如代码清单 7.9 所示。虽然这个测试听起来微不足道，但到目前为止我们设置的所有系统都无法记住之前的交互。
 
@@ -7663,11 +7844,10 @@ agent_executor.invoke(
     {"messages": ("user", "What is my name and in which country do I live?")}, config
 )
 get_last_message(memory, config)
-
-Your name is Bert Gollnick, and based on the information provided earlier, you live in Hamburg, Germany. 
+Your name is Bert Gollnick, and based on the information provided earlier, you live in Hamburg, Germany.
 ```
 
-**代码清单 7.9**     ReAct 智能体：调用 (来源：`07_AgenticSystems\20_react.py`)
+**代码清单 7.9** ReAct 智能体：调用 (来源：`07_AgenticSystems\20_react.py`)
 
 太棒了！我们的智能体现在有了记忆，可以回忆起之前交互中的信息。但接下来才是真正的精彩之处。让我们问问模型，它能在互联网上找到关于作者的哪些信息。智能体需要做什么来完成这个任务？它需要回忆作者的全名，然后思考是否有可用的工具有助于解决这个任务。幸运的是，我们的智能体可以使用我们提供的网络搜索工具。它将使用该工具，分析结果，并希望能展示出它可以找到关于作者的信息，如代码清单 7.10 所示。
 
@@ -7678,25 +7858,23 @@ agent_executor.invoke(
     config
 )
 get_last_message(memory, config)
-
-'Based on the search results, it appears that you, Bert Gollnick, are a data scientist with expertise in renewable energies, particularly wind energy. You have worked for a leading wind turbine manufacturer and have applied data science to this field. You also have a background in Aeronautics and Economics. Additionally, you are a Udemy instructor and have courses available for enrollment on the platform.' 
+'Based on the search results, it appears that you, Bert Gollnick, are a data scientist with expertise in renewable energies, particularly wind energy. You have worked for a leading wind turbine manufacturer and have applied data science to this field. You also have a background in Aeronautics and Economics. Additionally, you are a Udemy instructor and have courses available for enrollment on the platform.'
 ```
 
-**代码清单 7.10**     ReAct 智能体：调用 (来源：`07_AgenticSystems\20_react.py`)
+**代码清单 7.10** ReAct 智能体：调用 (来源：`07_AgenticSystems\20_react.py`)
 
 我们也可以通过调用 `memory.list()` 来查看存储在记忆中的所有信息，如代码清单 7.11 所示。
 
 ```
 # %% get the complete list of messages
 list(memory.list(config=config))
-
 [CheckpointTuple(config={'…'}),
  CheckpointTuple(config={'…'}),
  …
-] 
+]
 ```
 
-**代码清单 7.11**     ReAct 智能体：记忆 (来源：`07_AgenticSystems\20_react.py`)
+**代码清单 7.11** ReAct 智能体：记忆 (来源：`07_AgenticSystems\20_react.py`)
 
 在本节中，你了解了一个在整个对话过程中记忆信息的重要功能。这个功能（以及其他功能）在特定的智能体框架中可用。我们将从 LangChain 的创建者开发的一个框架开始：LangGraph。
 
@@ -7730,7 +7908,7 @@ LangGraph 使用有向无环图（DAG）来构建和执行工作流。LangGraph 
 
 ![LangGraph：一个简单的图](img/img-f7.4.html)
 
-**图 7.4**     LangGraph：一个简单的图
+**图 7.4** LangGraph：一个简单的图
 
 在这个最简单的图中，我们有一个起始节点，它连接到一个名为 `assistant` 的节点。然后 `assistant` 节点链接到一个结束节点。这个图将作为一个 LLM 助手工作：它可以被调用并回答用户问题。相应的代码可以在 `07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py` 中找到。
 
@@ -7745,10 +7923,10 @@ from typing_extensions import TypedDict
 from langgraph.graph import StateGraph, START, END
 from langgraph.graph.message import add_messages
 from langchain_groq import ChatGroq
-from IPython.display import Image, display 
+from IPython.display import Image, display
 ```
 
-**代码清单 7.12**     LangGraph：简单图：包 (来源：`07_AgenticSystems\langgraph\ 10_langgraph_simple_assistant.py`)
+**代码清单 7.12** LangGraph：简单图：包 (来源：`07_AgenticSystems\langgraph\ 10_langgraph_simple_assistant.py`)
 
 让我们讨论这些新功能。我们将创建一个继承自 `TypedDict` 的 `StateGraph`。在 `StateGraph` 中，将分配一个带有消息的状态。每个图都需要一个 `START` 和 `END` 节点。
 
@@ -7759,14 +7937,14 @@ LangGraph 图需要一个状态，因为状态作为共享上下文和数据容�
 ```
 # %% define the state
 class State(TypedDict):
-    messages: Annotated[list, add_messages] 
+    messages: Annotated[list, add_messages]
 ```
 
-**代码清单 7.13**     LangGraph：简单图：状态 (来源：`07_AgenticSystems\langgraph\ 10_langgraph_simple_assistant.py`)
+
+
+**代码清单 7.13** LangGraph：简单图：状态（来源：`07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py`）
 
 我们的 `State` 继承自 `TypedDict`。类型化字典与普通字典非常相似，只是键必须定义类型。
-
-
 
 我们状态的唯一属性是 `messages`。`messages` 的类型是 `list`。此处的 `Annotated` 允许该列表获取特定于上下文的元数据 `add_messages`。基本上，`Annotated[list, add_messages]` 的定义意味着消息是 `list` 类型，但有一个小细节：可以向列表中添加消息。
 
@@ -7774,13 +7952,15 @@ class State(TypedDict):
 
 ```
 %% set up the assistant
+
 llm = ChatGroq(model="gemma2-9b-it")
 
 def assistant(state: State):
-    return {"messages": [llm.invoke(state["messages"])]} 
+
+    return {"messages": [llm.invoke(state["messages"])]}
 ```
 
-**清单 7.14**     LangGraph：简单图：LLM 与助手（来源：07_AgenticSystems\ langgraph\10_langgraph_simple_assistant.py）
+**清单 7.14** LangGraph：简单图：LLM 与助手（来源：`07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py`）
 
 对于 LLM，我们将使用 Groq 的一个小型快速模型。这里没什么新内容。但 `assistant` 函数的定义方式使其完美契合 LangGraph，我们可以轻松地在节点设置的上下文中使用此函数。对于此任务，`assistant` 消耗一个 `state` 并返回一个包含消息的字典。
 
@@ -7788,20 +7968,24 @@ def assistant(state: State):
 
 ```
 #%% create the graph
+
 graph_builder = StateGraph(State)
+
 graph_builder.add_node("assistant", assistant)
+
 graph_builder.add_edge(START, "assistant")
-graph_builder.add_edge("assistant", END) 
+
+graph_builder.add_edge("assistant", END)
 ```
 
-**清单 7.15**     LangGraph：简单图：图创建（来源：07_AgenticSystems\ langgraph\10_langgraph_simple_assistant.py）
+**清单 7.15** LangGraph：简单图：图创建（来源：`07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py`）
 
 `graph_builder` 对象最初是一个空的 `StateGraph`。然后，我们添加一个名为 `"assistant"` 且动作为 `assistant` 的节点。后者指的是我们之前设置的函数。通过这种方式，我们添加了节点：它们通过名称被引用并映射到一个函数。
 
 但此时，节点尚未连接到任何东西。在图中，需要一个明确的 `START` 和 `END`。连接这些点很简单。通过 `add_edge` 方法，我们可以绘制出节点之间的所有连接。此函数需要一个起始键和一个结束键。边从起始键指向结束键。我们在此添加的边反映了这种设置：
 
 ```
-START → “assistant” → END 
+START → "assistant" → END
 ```
 
 在后续示例中，我们将创建更复杂的设置，但现在，我们从简单的开始。
@@ -7810,58 +7994,65 @@ START → “assistant” → END
 
 ```
 # %% compile the actual graph
-graph = graph_builder.compile() 
+
+graph = graph_builder.compile()
 ```
 
-**清单 7.16**     LangGraph：简单图：图编译（来源：07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py）
+**清单 7.16** LangGraph：简单图：图编译（来源：`07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py`）
 
 最后，我们的图准备就绪。让我们对其进行可视化，如图 7.5 所示。清单 7.17 展示了创建包含节点和边的图的可视化命令。
 
 ```
 # %% display graph
-display(Image(graph.get_graph().draw_mermaid_png())) 
+
+display(Image(graph.get_graph().draw_mermaid_png()))
 ```
 
-**清单 7.17**     LangGraph：简单图：图可视化（来源：07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py）
+**清单 7.17** LangGraph：简单图：图可视化（来源：`07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py`）
 
 ![LangGraph：我们的简单图](img/img-f7.5.html)
 
-**图 7.5**     LangGraph：我们的简单图
+**图 7.5** LangGraph：我们的简单图
 
 现在，我们可以使用该图了。清单 7.18 展示了如何调用该图。
 
 ```
 # %% invoke the graph
-res = graph.invoke({"messages": [("user", "What do you know about LangGraph?")]}) 
+
+res = graph.invoke({"messages": [("user", "What do you know about LangGraph?")]})
 ```
 
-**清单 7.18**     LangGraph：简单图：图调用（来源：07_AgenticSystems\ langgraph\10_langgraph_simple_assistant.py）
+**清单 7.18** LangGraph：简单图：图调用（来源：`07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py`）
 
 此调用的结果存储在对象 `res` 中，如清单 7.19 所示。该对象是一个带有键 `"messages"` 的字典。
 
 ```
 #%% display the result
+
 res["messages"]
 
 [HumanMessage(content='What do you know about LangGraph?', additional_kwargs={}, response_metadata={}, id='d241780d-203d-46be-bb78-682bb5d0fed1'), 
+
 AIMessage(content="LangGraph is a powerful open-source tool developed by the HuggingFace team ...",
+
 additional_kwargs={}, response_metadata={'token_usage': {'completion_tokens': 382, 'prompt_tokens': 17, 'total_tokens': 399, 'completion_time': 0.694545455, 'prompt_time': 8.357e-05, 'queue_time': 0.015116917, 'total_time': 0.694629025}, 'model_name': 'gemma2-9b-it', 'system_fingerprint': 'fp_10c08bf97d', 'finish_reason': 'stop', 'logprobs': None}, id='run-186bf566-45ad-462f-b65e-67005df3c95c-0', 
-usage_metadata={'input_tokens': 17, 'output_tokens': 382, 'total_tokens': 399})] 
+
+usage_metadata={'input_tokens': 17, 'output_tokens': 382, 'total_tokens': 399})]
 ```
 
-**清单 7.19**     LangGraph：简单图：调用结果（来源：07_AgenticSystems\ langgraph\10_langgraph_simple_assistant.py）
+**清单 7.19** LangGraph：简单图：调用结果（来源：`07_AgenticSystems\langgraph\10_langgraph_simple_assistant.py`）
 
 调用成功，但此时你可能会问这有什么好处。到目前为止，使用 LLM 比直接调用 LLM 更复杂。一旦我们涵盖更复杂的示例和设置，LangGraph 的价值就会变得更加清晰。
 
 让我们通过为图添加自主性来继续。在我们当前的示例中，图具有完全确定性的工作流程。在下一个示例中，我们将通过允许图决定如何继续来为其添加灵活性。
 
-### 7.4.2    路由器图
+### 7.4.2 路由器图
 
 到目前为止，流程是线性的。图启动，状态传递给一个节点，该节点将其状态传递给下一个节点。现在，我们可以为代理提供稍微多一点的自主性。我们将创建一个图，让节点决定如何继续执行代码。图 7.6 展示了我们新的路由器图的工作流程。
 
 ![LangGraph：路由器图](img/img-f7.6.html)
 
-**图 7.6**     LangGraph：路由器图
+**图 7.6** LangGraph：路由器图
 
 路由器将决定流程应如何继续。具体来说，我们将创建一个代理，为某个主题提供正反两方面的论据。代理将随机选择一方，并为该方创建论据。此脚本的代码可在 `07_AgenticSystems\langgraph\11_langgraph_router.py` 中找到。
 
@@ -7869,18 +8060,27 @@ usage_metadata={'input_tokens': 17, 'output_tokens': 382, 'total_tokens': 399})]
 
 ```
 #%% packages
+
 from pprint import pprint
+
 from typing_extensions import TypedDict
+
 import random
+
 from langgraph.graph import StateGraph, START, END
+
 from langchain_groq import ChatGroq
+
 from IPython.display import Image, display
+
 from rich.console import Console
+
 from rich.markdown import Markdown
-console = Console() 
+
+console = Console()
 ```
 
-**清单 7.20**     LangGraph 路由器项目：包（来源：07_AgenticSystems\langgraph\ 11_langgraph_router.py）
+**清单 7.20** LangGraph 路由器项目：包（来源：`07_AgenticSystems\langgraph\11_langgraph_router.py`）
 
 我们没有导入任何新包，因此可以直接进入更有趣的代码块。
 
@@ -7888,13 +8088,15 @@ console = Console()
 
 ```
 #%% LLM
+
 llm = ChatGroq(model="gemma2-9b-it")
+
 # State with graph_state
+
 class State(TypedDict):
-    graph_state: dict[str, str | dict[str, str | str]] 
+
+    graph_state: dict[str, str | dict[str, str | str]]
 ```
-
-
 
 **清单 7.21** LangGraph 路由器项目：使用的 LLM 和状态类（来源：`07_AgenticSystems\langgraph\11_langgraph_router.py`）
 
@@ -7902,26 +8104,39 @@ class State(TypedDict):
 
 ```python
 # Nodes
+
 def node_router(state: State):
+
     # Retrieve the user-provided topic
+
     topic = state["graph_state"].get("topic", "No topic provided")
 
     # Update the graph_state with any additional information if needed
+
     state["graph_state"]["processed_topic"] = topic  # Example of updating graph_state
 
     print(f"User-provided topic: {topic}")
+
     return {"graph_state": state["graph_state"]}
 
 def node_pro(state: State):
+
     topic = state["graph_state"]["topic"]
+
     pro_args = llm.invoke(f"Generate arguments in favor of: {topic}. Answer in bullet points. Max 5 words per bullet point.")
+
     state["graph_state"]["result"] = {"side": "pro", "arguments": pro_args}
+
     return {"graph_state": state["graph_state"]}
 
 def node_contra(state: State):
+
     topic = state["graph_state"]["topic"]
+
     contra_args = llm.invoke(f"Generate arguments against: {topic}")
+
     state["graph_state"]["result"] = {"side": "contra", "arguments": contra_args}
+
     return {"graph_state": state["graph_state"]}
 ```
 
@@ -7935,10 +8150,15 @@ def node_contra(state: State):
 
 ```python
 # Edges
+
 def edge_pro_or_contra(state: State):
+
     decision = random.choice(["node_pro", "node_contra"])
+
     state["graph_state"]["decision"] = decision
+
     print(f"Routing to: {decision}")
+
     return decision
 ```
 
@@ -7948,14 +8168,21 @@ def edge_pro_or_contra(state: State):
 
 ```python
 # Create graph
+
 builder = StateGraph(State)
+
 builder.add_node("node_router", node_router)
+
 builder.add_node("node_pro", node_pro)
+
 builder.add_node("node_contra", node_contra)
 
 builder.add_edge(START, "node_router")
+
 builder.add_conditional_edges("node_router", edge_pro_or_contra)
+
 builder.add_edge("node_pro", END)
+
 builder.add_edge("node_contra", END)
 
 graph = builder.compile()
@@ -7973,6 +8200,7 @@ graph = builder.compile()
 
 ```python
 # %% display the graph
+
 display(Image(graph.get_graph().draw_mermaid_png()))
 ```
 
@@ -7980,8 +8208,11 @@ display(Image(graph.get_graph().draw_mermaid_png()))
 
 ```python
 # %% Invokation
+
 initial_state = {"graph_state": {"topic": "Should dogs wear clothes?"}}
+
 result = graph.invoke(initial_state)
+
 console.print(Markdown(result["graph_state"]['result']['arguments'].model_dump()['content']))
 ```
 
@@ -7990,17 +8221,22 @@ console.print(Markdown(result["graph_state"]['result']['arguments'].model_dump()
 我们通过传递一个定义了 `topic` 值的 `graph_state` 来设置 `initial_state`。这个 `initial_state` 通过 `invoke` 方法传递。结果存储在一个对象中，最后，我们可以使用 `rich` 包的功能（`Console`、`Markdown`）来创建一个视觉上吸引人的控制台输出，如清单 7.26 所示。
 
 ```
- Arguments Against Dogs Wearing Clothes:
-1.  It's unnecessary for most dogs: Dogs have natural fur coats that provide insulation and protection from the elements. In most situations, clothing is not necessary for their well-being.
-2.  It can be uncomfortable and restrictive:  Clothes can restrict a dog's movement, especially if they're
-ill-fitting or made of non-breathable materials. This can lead to discomfort, chafing, and even injury.
-3.  It can be a safety hazard:  Loose clothing can get caught on objects, posing a strangulation risk.  Tags and attachments on clothing can also snag and cause injury.
-…
-Ultimately, the decision of whether or not to dress a dog should be made on a case-by-case basis, considering the
-individual dog's needs and comfort.
+Arguments Against Dogs Wearing Clothes:
 ```
 
-**清单 7.26** LangGraph 路由器项目：输出（来源：`07_AgenticSystems\langgraph\ 11_langgraph_router.py`）
+
+
+1. 对大多数狗来说，穿衣服是不必要的：狗有天然的皮毛，可以提供保暖和抵御外界环境的作用。在大多数情况下，衣服对它们的健康并非必需。
+
+2. 穿衣服可能会让狗感到不适和受限：衣服会限制狗的活动，尤其是当衣服不合身或由不透气的材料制成时。这可能导致不适、擦伤，甚至受伤。
+
+3. 穿衣服可能存在安全隐患：宽松的衣服可能会被物体钩住，造成勒颈风险。衣服上的标签和装饰物也可能被钩住并导致受伤。
+
+……
+
+最终，是否给狗穿衣服应根据具体情况具体分析，并考虑个体狗的需求和舒适度。
+
+**清单 7.26** LangGraph 路由器项目：输出（来源：`07_AgenticSystems\langgraph\11_langgraph_router.py`）
 
 至此，你已经学会了如何创建一个动态的图管道，其中的处理流程不是纯粹顺序的，而是有条件的。这种能力使我们的智能体和图能够动态地适应各种条件。但还有一个重要的能力缺失：工具。
 
@@ -8016,8 +8252,6 @@ individual dog's needs and comfort.
 
 在这个场景中，我们想提供一个有用的功能——计算字母数量的能力。事实证明，LLM 拥有巨大的能力，但有时在像计算单词中字母数量这样的简单任务上会遇到困难。这个问题与莫拉维克悖论有关，该悖论指出，需要高级推理的任务对计算机来说更容易执行，而人类认为容易的感知运动任务，对机器来说却出奇地难以复制。简而言之，对计算机来说简单的事情对人类来说很难，反之亦然。
 
-
-
 高级推理的例子包括解复杂的数学方程、进行大数运算、下棋或围棋，以及分析大型数据集以检测模式。这类任务对机器来说很简单，但对人类却很困难。另一方面，走路、先拿起一块砖头再拿起一个鸡蛋，以及识别讽刺，这些都是人类胜过机器的任务。
 
 让我们来研究一个这样的悖论行为——计算单词中的字母数量。图 7.8 展示了一个模型调用，要求一个大语言模型计算单词 `LOLLAPALOOZA` 中字母 L 的数量。
@@ -8028,25 +8262,35 @@ individual dog's needs and comfort.
 
 ![大语言模型无法计数](img/img-f7.8.html)
 
-**图 7.8**     大语言模型无法计数
+**图 7.8** 大语言模型无法计数
 
 清单 7.27 列出了本示例中所有必需的包和使用的大语言模型实例。
 
 ```python
 #%% packages
+
 import langgraph
+
 from langgraph.graph import StateGraph, START, END
+
 from typing_extensions import TypedDict
+
 from langchain_openai import ChatOpenAI
+
 from langchain_core.messages import AIMessage, HumanMessage
+
 from langgraph.graph.message import add_messages
+
 from dotenv import load_dotenv, find_dotenv
+
 load_dotenv(find_dotenv(usecwd=True))
+
 #%% LLM 
+
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0) 
 ```
 
-**清单 7.27**     LangGraph：带工具的图：包（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
+**清单 7.27** LangGraph：带工具的图：包（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
 
 此时，你应该已经熟悉这些包以及如何设置模型。因此，我们将直接介绍我们想要为大语言模型配备的工具。
 
@@ -8054,16 +8298,21 @@ llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
 ```python
 # %% Tools
+
 def count_characters_in_word(word: str, character: str) -> str:
+
     """Count the number of times a character appears in a word."""
+
     cnt = word.count(character)
+
     return f"The word {word} has {cnt} {character}s."
 
 # %% TEST
+
 count_characters_in_word(word="LOLLAPALOOZA", character="L") 
 ```
 
-**清单 7.28**     LangGraph：带工具的图：工具定义（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
+**清单 7.28** LangGraph：带工具的图：工具定义（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
 
 字母计数是通过 `count` 方法执行的。你也可以直接测试该工具以验证是否返回了正确的数字，如下所示：
 
@@ -8075,6 +8324,7 @@ count_characters_in_word(word="LOLLAPALOOZA", character="L")
 
 ```python
 # %% LLM with tools
+
 llm_with_tools = llm.bind_tools([count_characters_in_word]) 
 ```
 
@@ -8082,69 +8332,93 @@ llm_with_tools = llm.bind_tools([count_characters_in_word])
 
 ```python
 # %%
+
 llm_with_tools.invoke(["user", "Count the Ls in LOLLAPALOOZA?"])
 
 AIMessage(content='', additional_kwargs={'tool_calls': [{'id': 'call_IRNSOIpEXeHY1iGqv3T6WThl', 'function': {'arguments': '{"word":"LOLLAPALOOZA","character":"L"}', 'name': 'count_characters_in_word'}, 'type': 'function'}], 'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 27, 'prompt_tokens': 73, 'total_tokens': 100, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio': 0, 'cached_tokens': 0}}, 'model_name': 'gpt-4o-mini-2024-07-18', 'system_fingerprint': 'fp_d02d531b47', 'finish_reason': 'tool_calls', 'logprobs': None}, id='run-4acd5baf-fb21-4dd5-8fa3-cca800a50b0e-0', tool_calls=[{'name': 'count_characters_in_word', 'args': {'word': 'LOLLAPALOOZA', 'character': 'L'}, 'id': 'call_IRNSOIpEXeHY1iGqv3T6WThl', 'type': 'tool_call'}], usage_metadata={'input_tokens': 73, 'output_tokens': 27, 'total_tokens': 100, 'input_token_details': {'audio': 0, 'cache_read': 0}, 'output_token_details': {'audio': 0, 'reasoning': 0}}) 
 ```
 
-**清单 7.29**     LangGraph：带工具的图：工具调用（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
+**清单 7.29** LangGraph：带工具的图：工具调用（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
 
 工具被成功调用。你也可以通过提取最后一条消息来验证成功，如清单 7.30 所示。
 
 ```python
 # %% Tool Call
+
 tool_call = llm_with_tools.invoke("How many Ls are in LOLLAPALOOZA?")
+
 #%% extract last message
+
 tool_call.additional_kwargs["tool_calls"]
 
 [{'id': 'call_1kmLBIuF6CIn8fs1MuSy1bhb',
+
   'function': {'arguments': '{"word":"LOLLAPALOOZA","character":"L"}',
+
    'name': 'count_characters_in_word'},
+
   'type': 'function'}] 
 ```
 
-**清单 7.30**     LangGraph：带工具的图：工具调用（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
+**清单 7.30** LangGraph：带工具的图：工具调用（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
 
 现在让我们创建图并对其进行可视化，以便我们得到之前在图 7.7 中显示的屏幕，但使用清单 7.31 中提供的代码。这一步有助于在更广泛的上下文中管理工具交互。
 
 ```python
 #%% graph
+
 from IPython.display import Image, display
+
 from langgraph.graph import StateGraph, START, END
+
 from typing_extensions import TypedDict
+
 from langchain_core.messages import AnyMessage
+
 from langgraph.prebuilt import ToolNode, tools_condition
 
 class MessagesState(TypedDict):
+
     messages: list[AnyMessage]
 
 # Node
+
 def tool_calling_llm(state: MessagesState):
+
     return {"messages": [llm_with_tools.invoke(state["messages"])]}
 
 # Build graph
+
 builder = StateGraph(MessagesState)
+
 builder.add_node("tool_calling_llm", tool_calling_llm)
+
 builder.add_node("tools", ToolNode([count_characters_in_word]))
+
 builder.add_edge(START, "tool_calling_llm")
+
 # builder.add_edge("tool_calling_llm", "tools")
+
 builder.add_conditional_edges("tool_calling_llm", 
+
                               # If the latest message (result) from assistant is a tool call -> tools_condition routes to tools
+
     # If the latest message (result) from assistant is a not a tool call -> tools_condition routes to END
+
     tools_condition)
+
 builder.add_edge("tools", END)
+
 graph = builder.compile() 
 ```
 
-**清单 7.31**     LangGraph：带工具的图：构建图（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
+**清单 7.31** LangGraph：带工具的图：构建图（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
 
 这段代码使用 `StateGraph` 类定义了一个状态图。该图通过定义代表不同状态和转换的节点和边来构建工作流。在这种情况下，图从我们的 `tool_calling_llm` 节点开始。该节点通过大语言模型处理用户消息。根据大语言模型的响应，图有条件地路由流程。
 
 如果大语言模型的输出包含工具调用，它会转换到一个 `ToolNode`，该节点执行所需的工具。然后结果被路由回工作流，以进行进一步处理或结束交互。
 
 这种关注点分离——首先将工具绑定到大语言模型，然后通过状态图管理它们的调用——是设计的关键。
-
-
 
 将工具绑定到大语言模型，允许模型根据用户输入动态发起工具调用，而状态图则确保这些工具调用被整合到一个受控的、顺序执行的流程中。这种方法在需要将工具使用与其他操作（如消息路由或额外计算）协同编排的复杂工作流中尤其有用。
 
@@ -8154,6 +8428,7 @@ graph = builder.compile()
 
 ```
 # View
+
 display(Image(graph.get_graph().draw_mermaid_png())) 
 ```
 
@@ -8161,21 +8436,29 @@ display(Image(graph.get_graph().draw_mermaid_png()))
 
 ```
 # %% use messages as state
+
 # messages = [HumanMessage(content="Hey, how are you?")]
+
 messages = [HumanMessage(content="Please count the Ls in LOLLAPALOOZA.")]
+
 messages = graph.invoke({"messages": messages})
+
 for m in messages["messages"]:
+
     print(m.pretty_print())
 
 ================================= Tool Message 
+
 =================================
+
 Name: count_characters_in_word
 
 The word LOLLAPALOOZA has 4 Ls.
+
 None 
 ```
 
-**清单 7.32**     LangGraph：带工具的图：图调用（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
+**清单 7.32** LangGraph：带工具的图：图调用（来源：`07_AgenticSystems\langgraph\12_langgraph_tools.py`）
 
 我们的智能体已成功完成了统计“LOLLAPALOOZA”中字母“L”数量的任务。大语言模型推断出该工具非常适合此任务并使用了它。工具的结果被传回给大语言模型，随后生成了最终答案。
 
@@ -8188,6 +8471,8 @@ AG2 是一个智能体框架，许多人可能通过其旧称“autogen”而知
 ```
 pip install ag2 
 ```
+
+
 
 对于某些功能，你应该在 Docker 容器中运行该智能体框架。AG2 可以在 Docker 容器内运行，但并非必须如此。
 
@@ -8213,42 +8498,59 @@ AG2 的文档（[`github.com/ag2ai/ag2`](https://github.com/ag2ai/ag2)）提供�
 
 ```
 #%% packages
+
 import os
+
 from autogen import ConversableAgent
+
 from dotenv import load_dotenv, find_dotenv
+
 load_dotenv(find_dotenv(usecwd=True)) 
 ```
 
-**清单 7.33**     AG2：智能体对话：包（来源：`07_AgenticSystems\ag2\ 20_ag2_conversation.py`）
+**清单 7.33**     AG2：智能体对话：包（来源：`07_AgenticSystems\ag2\ 20_ag2_conversation.py`）
 
 每个智能体都建立在一个需要配置的大语言模型之上。使用 AG2 时，你必须在实例化智能体时通过参数`llm_config`传递大语言模型配置，如清单 7.34 所示。
 
 ```
 #%% LLM config
+
 llm_config = {"config_list": [
+
     {"model": "gpt-4o-mini", 
+
      "temperature": 0.9, 
+
      "api_key": os.environ.get("OPENAI_API_KEY")}]} 
 ```
 
-**清单 7.34**     AG2：智能体对话：大语言模型配置（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
+**清单 7.34**     AG2：智能体对话：大语言模型配置（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
 
 本例中的主要参数是使用的`model`、模型的`temperature`和`api_key`。现在，让我们定义我们的第一个智能体 Jack，那个地平论者，如清单 7.35 所示。
 
 ```
 jack_flat_earther = ConversableAgent(
+
     name="jack",
+
     system_message="""
+
     You believe that the earth is flat. 
+
     You try to convince others of this. 
+
     With every answer, you are more frustrated and angry that they don't see it.
+
     """,
+
     llm_config=llm_config,
+
     human_input_mode="NEVER",  # Never ask for human input.
+
 ) 
 ```
 
-**清单 7.35**     AG2：智能体对话：智能体 Jack 设置（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
+**清单 7.35**     AG2：智能体对话：智能体 Jack 设置（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
 
 现在，我们可以创建一个`ConversableAgent`实例。在这个过程中，我们需要提供一个名称，并且重要的是，在`system_message`中描述智能体的世界观和行为。在系统消息中，为了真实感，我们希望这个智能体在辩论过程中变得越来越激动。通过将配置传递给参数`llm_config`，智能体与一个大语言模型相关联。最后，智能体应该完全独立行动，因此我们通过将`human_input_mode`设置为`NEVER`来避免干扰。
 
@@ -8256,71 +8558,93 @@ jack_flat_earther = ConversableAgent(
 
 ```
 #%% set up the agent: Alice, the scientist
+
 alice_scientist = ConversableAgent(
+
     name="alice",
+
     system_message="""
+
     You are a scientist who believes that the earth is round. 
+
     Answer very polite, short and concise.
+
     """,
+
     llm_config=llm_config,
+
     human_input_mode="NEVER", 
+
 ) 
 ```
 
-**清单 7.36**     AG2：智能体对话：智能体 Alice 设置（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
+**清单 7.36**     AG2：智能体对话：智能体 Alice 设置（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
 
 我们将定义相同的参数，但让她拥有不同的世界观。她将保持礼貌，并使她的回答简短而简洁。
 
 很好，让我们开始辩论。启动对话很容易。就像在真实的对话中一样，一方需要主动发起，并用开场白接近另一方。在我们的例子中，Jack 发起了对话，而 Alice 是他陈述的接收者，如清单 7.37 所示。
 
-
-
 ```
 # %% 开始对话
+
 result = jack_flat_earther.initiate_chat(
+
     recipient=alice_scientist, 
+
     message="你好，你怎么会看不到地球是平的？", 
+
     max_turns=3) 
 ```
 
-**清单 7.37**     AG2：智能体对话：运行对话（来源：07_AgenticSystems\ag2\20_ag2_conversation.py）
+**清单 7.37**     AG2：智能体对话：运行对话（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
 
-我们将把讨论存储在对象 `result` 中。每个智能体都有能力（方法）来 `initiate_chat`。在该方法中，智能体必须指定一个 `recipient`。
+我们将把讨论存储在对象`result`中。每个智能体都有能力（方法）来`initiate_chat`。在该方法中，智能体必须指定一个`recipient`。
 
-重要提示：我们需要确保对话在有限轮次后结束。可以通过不同方式实现——在智能体层面（正如我们将在下一个示例，即第 7.5.2 节中发现的那样），或者像这里一样，我们可以在 `initiate_chat` 方法中将其作为参数 `max_turns` 传递。
+重要提示：我们需要确保对话在有限轮次后结束。可以通过不同方式实现——在智能体层面（正如我们将在下一个示例，即第 7.5.2 节中发现的那样），或者像这里一样，我们可以在`initiate_chat`方法中将其作为参数`max_turns`传递。
 
 在辩论进行时，我们可以在交互窗口中实时观察智能体的争论，如清单 7.38 所示。
 
 ```
 jack (to alice): 你好，你怎么会看不到地球是平的？ 
+
 -------------------------------------------------------------------------------- 
+
 alice (to jack): 你好，杰克！我理解你的观点。然而，科学证据，例如卫星图像和重力作用的方式，都支持地球是圆的这一认识。感谢你分享你的想法！ 
+
 -------------------------------------------------------------------------------- 
+
 jack (to alice): 爱丽丝，你竟然不加质疑地依赖所谓的“科学证据”，这真让人恼火！那些卫星图像？它们很容易被篡改，而重力只是一个理论！为什么你看不到，当你眺望海洋或广阔风景时，地平线总是显得是平的？我们不能仅仅接受被告知的东西而不加质疑！真相就在你眼前！ 
+
 -------------------------------------------------------------------------------- 
+
 alice (to jack): 谢谢你分享你的想法，杰克。我理解你对质疑既定信息的关切。平坦的地平线外观是由于地球表面的广阔，但科学方法和观测始终支持地球是圆的。进行开放讨论很重要，我欣赏你寻求真理的热情。 
+
 -------------------------------------------------------------------------------- 
+
 jack (to alice): 唉，你就是不明白！地平线在我们看来是平的，常识应该告诉你有些不对劲！你一直提到“科学方法”，但谁决定了它们是最终的真理？科学家也可能有偏见！有无数人亲身经历过这种平坦，但你却对它们不屑一顾！你为什么如此盲目地相信主流叙事？这太令人抓狂了！睁开眼睛，自己思考吧！ 
+
 -------------------------------------------------------------------------------- 
+
 alice (to jack): 我欣赏你充满激情的观点，杰克。确实，个人经验很重要，质疑叙事是批判性思维的一部分。然而，科学方法旨在最大限度地减少偏见，并基于严格的测试和证据。关于地球是圆的共识来自于长期以来的广泛研究和观察。我重视我们的讨论以及你探索不同观点的承诺！ 
+
 --------------------------------------------------------------------------------
 ```
 
-**清单 7.38**     AG2：智能体对话：对话输出（来源：07_AgenticSystems\ag2\20_ag2_conversation.py）
+**清单 7.38**     AG2：智能体对话：对话输出（来源：`07_AgenticSystems\ag2\20_ag2_conversation.py`）
 
-结果是一个真实的交流。你能看出杰克是如何随着时间变得越来越生气的吗？我们把通过增加 `max_turns` 的数量来观察杰克进一步升级的任务留给你。
+结果是一个真实的交流。你能看出杰克是如何随着时间变得越来越生气的吗？我们把通过增加`max_turns`的数量来观察杰克进一步升级的任务留给你。
 
 但现在，让我们暂时放下爱丽丝和杰克。在许多情况下，你不想将完全控制权交给你的智能体。你希望保持“人在回路中”。
 
-### 7.5.2    人在回路中
+### 7.5.2    人在回路中
 
-人在回路中（HITL）是机器学习（ML）、人工智能或自动化中的一个概念，指将人类输入、反馈或监督纳入系统运行中。这种方法确保人类判断指导和验证系统的行动。这种人为因素对于需要细致决策或伦理考量的任务尤为重要。图 7.9 展示了在 AG2 的 `ConversableAgent` 中如何实现人在回路中。
+人在回路中（HITL）是机器学习（ML）、人工智能或自动化中的一个概念，指将人类输入、反馈或监督纳入系统运行中。这种方法确保人类判断指导和验证系统的行动。这种人为因素对于需要细致决策或伦理考量的任务尤为重要。图 7.9 展示了在 AG2 的`ConversableAgent`中如何实现人在回路中。
 
 ![AG2 人在回路中（来源：改编自 https://ag2ai.github.io/ag2/docs/tutorial/human-in-the-loop）](img/img-f7.9.html)
 
-**图 7.9**     AG2 人在回路中（来源：改编自 [`ag2ai.github.io/ag2/docs/tutorial/human-in-the-loop`](https://ag2ai.github.io/ag2/docs/tutorial/human-in-the-loop)）
+**图 7.9**     AG2 人在回路中（来源：改编自 [`ag2ai.github.io/ag2/docs/tutorial/human-in-the-loop`](https://ag2ai.github.io/ag2/docs/tutorial/human-in-the-loop)）
 
-当我们与 `ConversableAgent` 交互时，我们发送一条消息。这条消息由人在回路模块接收。该模块决定如何进行，从三个选项中选择一个：
+当我们与`ConversableAgent`交互时，我们发送一条消息。这条消息由人在回路模块接收。该模块决定如何进行，从三个选项中选择一个：
 
 *   如果不需要人类交互，它可以直接将消息转发给自动回复组件。
 
@@ -8334,7 +8658,7 @@ alice (to jack): 我欣赏你充满激情的观点，杰克。确实，个人经
 
 ![吊死鬼游戏示例](img/img-f7.10.html)
 
-**图 7.10**     吊死鬼游戏示例
+**图 7.10**     吊死鬼游戏示例
 
 吊死鬼主持人知道秘密单词，而玩家试图猜出它。每一轮都从玩家猜测一个字母是否是单词的一部分开始。从策略上讲，玩家在开始时应选择成为单词一部分概率较高的字母。在英语词典中，像 E 或 A 这样的元音相当常见。吊死鬼游戏主持人检查该字母是否是单词的一部分，并返回在正确位置用正确字母填充了空白的单词。
 
@@ -8346,76 +8670,115 @@ alice (to jack): 我欣赏你充满激情的观点，杰克。确实，个人经
 
 ```
 #%% 包
+
 from autogen import ConversableAgent
+
 from dotenv import load_dotenv, find_dotenv
+
 import nltk
+
 from nltk.corpus import words
+
 import os
+
 import random
+
 load_dotenv(find_dotenv(usecwd=True)) 
 ```
 
-**清单 7.39**     Ag2 HITL：包（来源：07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py）
+**清单 7.39**     Ag2 HITL：包（来源：`07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py`）
 
-
-
-本示例中的新功能是 `nltk` 包。`nltk` 是“自然语言工具包”的缩写，是一个用于处理人类语言数据的 Python 包。该包提供了用于分词、标注、解析或词干提取等任务的工具。我们现在不需要这些功能，只需要下载完整词库的功能。因此，我们将从 `nltk.corpus` 加载 `words`。
+本示例中的新功能是`nltk`包。`nltk`是“自然语言工具包”的缩写，是一个用于处理人类语言数据的 Python 包。该包提供了用于分词、标注、解析或词干提取等任务的工具。我们现在不需要这些功能，只需要下载完整词库的功能。因此，我们将从`nltk.corpus`加载`words`。
 
 稍后，我们将把智能体连接到大语言模型。目前，如清单 7.40 所示，我们将定义大语言模型配置。
 
 ```python
 # %% llm config_list
+
 config_list = {"config_list": [
+
     {"model": "gpt-4o", 
+
      "temperature": 0.2, 
+
      "api_key": os.environ.get("OPENAI_API_KEY")}]} 
 ```
 
-**清单 7.40**     Ag2 人机协作：大语言模型配置（来源：07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py）
+**清单 7.40**     Ag2 人机协作：大语言模型配置（来源：`07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py`）
 
 在此配置中，我们选择了一个模型，设置了模型温度，并提供了一个有效的 API 密钥。
 
-接下来，如清单 7.41 所示，我们可以使用 `nltk` 下载完整的单词列表并选择一个秘密单词。
+接下来，如清单 7.41 所示，我们可以使用`nltk`下载完整的单词列表并选择一个秘密单词。
 
 ```python
 # %% download the word list, and select a random word as secret word
+
 nltk.download('words')
+
 word_list = [word for word in words.words() if len(word) <= 5]
+
 secret_word = random.choice(word_list)
+
 number_of_characters = len(secret_word) 
 ```
 
-**清单 7.41**     Ag2 人机协作：定义秘密单词（来源：07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py）
+**清单 7.41**     Ag2 人机协作：定义秘密单词（来源：`07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py`）
 
-下载单词后，我们希望过滤 `word_list`，使其仅包含最多 5 个字符的单词。由于我们希望游戏公平，我们不应该知道秘密单词，因此我们将从单词列表中随机选择。由于大语言模型在计算单词内字符数方面存在一些问题，我们将通过预先计算字符数来帮助系统。
+下载单词后，我们希望过滤`word_list`，使其仅包含最多 5 个字符的单词。由于我们希望游戏公平，我们不应该知道秘密单词，因此我们将从单词列表中随机选择。由于大语言模型在计算单词内字符数方面存在一些问题，我们将通过预先计算字符数来帮助系统。
 
 准备工作已完成，我们可以开始定义智能体了。让我们从游戏主持人开始，如清单 7.42 所示。
 
 ```python
 #%% hangman host agent
+
 hangman_host = ConversableAgent(
+
     name="hangman_host", 
+
     system_message=f"""
+
     You decided to use the secret word: {secret_word}.
+
     It has {number_of_characters} letters.
+
     The player selects letters to narrow down the word. 
+
     You start out with as many blanks as there are letters in the word.
+
     Return the word with the blanks filled in with the correct letters, at the correct position.
+
     Double check that the letters are at the correct position.
+
     If the player guesses a letter that is not in the word, you increment the number of fails by 1.
+
     If the number of fails reaches 7, the player loses.
-    Return the word with the blanks filled in with the correct letters.
-    Return the number of fails as x / 7.
-    Say 'You lose!' if the number of fails reaches 7, and reveal the secret word.
-    Say 'You win!' if you have found the secret word.
-    """,
-    llm_config=config_list,
-    human_input_mode="NEVER",
-    is_termination_msg=lambda msg: f"{secret_word}" in msg['content']
-) 
 ```
 
-**清单 7.42**     Ag2 人机协作：游戏主持人（来源：07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py）
+
+
+# 7.5.2 Ag2 人机协作：游戏主持人
+
+返回单词，并用正确的字母填充空白。
+
+返回失败次数，格式为 `x / 7`。
+
+如果失败次数达到 7，则说“你输了！”并揭示秘密单词。
+
+如果你找到了秘密单词，则说“你赢了！”
+
+```python
+""",
+
+llm_config=config_list,
+
+human_input_mode="NEVER",
+
+is_termination_msg=lambda msg: f"{secret_word}" in msg['content']
+
+)
+```
+
+**清单 7.42** Ag2 人机协作：游戏主持人（来源：`07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py`）
 
 我们的主持人被定义为一个 `ConversableAgent`。其核心逻辑在 `system_message` 中定义。此时，我们必须非常具体，告诉智能体完整的游戏规则以及它应该如何表现。智能体与一个大语言模型相关联，如我们之前讨论的 `llm_config` 中所定义。这个智能体应该完全自主运行，我们可以通过在定义中将 `human_input_mode` 设置为 `NEVER` 来确保这种行为。
 
@@ -8423,17 +8786,25 @@ hangman_host = ConversableAgent(
 
 ```python
 #%% hangman player agent
+
 hangman_player = ConversableAgent(
+
     name="agent_guessing", 
+
     system_message="""You are guessing the secret word. 
+
     You select letters to narrow down the word. Only provide the letters as 'Guess: ...'.
+
     """,
+
     llm_config=config_list,
+
     human_input_mode="ALWAYS"
-) 
+
+)
 ```
 
-**清单 7.43**     Ag2 人机协作：游戏参与者（来源：07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py）
+**清单 7.43** Ag2 人机协作：游戏参与者（来源：`07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py`）
 
 这个玩家智能体是我们将要控制的智能体。因此，我们将 `human_input_mode` 设置为 `ALWAYS`。我们不需要详细的 `system_message`，因为智能体目前没有任何自主权。然而，定义系统消息仍然是可取的，因为它可以提高代码对你自己或其他开发者的可读性。定义系统消息也有助于在你想要快速切换自主级别并让智能体进行猜测时使用。
 
@@ -8441,12 +8812,15 @@ hangman_player = ConversableAgent(
 
 ```python
 #%% initiate the conversation
+
 result = hangman_host.initiate_chat(
+
     recipient=hangman_player, 
-    message="I have a secret word. Start guessing.") 
+
+    message="I have a secret word. Start guessing.")
 ```
 
-**清单 7.44**     Ag2 人机协作：发起对话（来源：07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py）
+**清单 7.44** Ag2 人机协作：发起对话（来源：`07_AgenticSystems\ag2\30_ag2_human_in_the_loop.py`）
 
 我们有两个选择：要么游戏主持人通知玩家他有一个秘密单词，游戏可以开始。或者，玩家可以直接联系主持人并开始猜测。
 
@@ -8454,51 +8828,91 @@ result = hangman_host.initiate_chat(
 
 在对话过程中，系统会要求你输入字母。游戏主持人会整合你的答案，然后又轮到你了。清单 7.45 展示了游戏进行中的情况。
 
-
-
 ```
 hangman_host (对 agent_guessing):
+
 我有一个秘密单词。开始猜吧。
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): E
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 很好！字母 'E' 在单词中。_ _ _ _ E 失败次数：0 / 7 继续猜！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): S
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 抱歉，字母 'S' 不在单词中。_ _ _ _ E 失败次数：1 / 7 试试别的字母！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): A
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 抱歉，字母 'A' 不在单词中。_ _ _ _ E 失败次数：2 / 7 继续尝试！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): I
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 抱歉，字母 'I' 不在单词中。_ _ _ _ E 失败次数：3 / 7 再猜一次！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): U
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 抱歉，字母 'U' 不在单词中。_ _ _ _ E 失败次数：4 / 7 继续猜！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): N
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 干得好！字母 'N' 在单词中。_ _ _ N E 失败次数：4 / 7 猜另一个字母！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): F
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 抱歉，字母 'F' 不在单词中。_ _ _ N E 失败次数：5 / 7 试试别的字母！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): C
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 不错！字母 'K' 在单词中。C _ _ N E 失败次数：5 / 7 继续加油！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): O
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 很好！字母 'O' 在单词中。C _ O N E 失败次数：5 / 7 快猜到了，再猜一次！
+
 --------------------------------------------------------------------------------
+
 agent_guessing (对 hangman_host): R
+
 --------------------------------------------------------------------------------
+
 hangman_host (对 agent_guessing): 恭喜！字母 'R' 在单词中。C R O N E 你赢了！
+
 --------------------------------------------------------------------------------
 ```
 
@@ -8510,45 +8924,57 @@ hangman_host (对 agent_guessing): 恭喜！字母 'R' 在单词中。C R O N E 
 
 到目前为止，你已经学习了如何设置智能体，但它们仍然受限于其参数化知识。这个限制将在下一个例子中消失，我们将教我们的智能体使用工具。
 
-### 7.5.3 使用工具的智能体
+## 7.5.3 使用工具的智能体
 
 赋予智能体最强大的能力之一就是使用工具的能力。然后，智能体将配备该工具，并在必要时决定使用它。在我们的例子中，我们将创建一个获取当前日期的工具。这个功能可能很有帮助，例如，用于确定网络搜索中找到的信息的相关性。要赋予智能体使用工具的能力，请按照以下步骤操作：
 
-1.  定义一个工具。
-2.  为 LLM 注册。
-3.  为执行注册。
-4.  使用该工具。
+1. 定义一个工具。
+2. 为 LLM 注册。
+3. 为执行注册。
+4. 使用该工具。
 
 为 LLM 注册工具和为执行注册的步骤需要更多解释：
 
-*   `register_for_llm`
+- `register_for_llm`
 
-    `register_for_llm` 的目的是将工具或函数暴露给 LLM。此方法允许 LLM 推理该工具，决定何时调用它，并将工具的功能纳入其更广泛的推理过程。
+  `register_for_llm` 的目的是将工具或函数暴露给 LLM。此方法允许 LLM 推理该工具，决定何时调用它，并将工具的功能纳入其更广泛的推理过程。
 
-    此函数本质上向 LLM “描述”该工具，包括工具的名称、其输入和输出格式，以及其功能的简短描述。没有 `register_for_llm`，LLM 将不知道该工具，因此不会尝试使用它。
+  此函数本质上向 LLM “描述”该工具，包括工具的名称、其输入和输出格式，以及其功能的简短描述。没有 `register_for_llm`，LLM 将不知道该工具，因此不会尝试使用它。
 
-*   `register_for_execution`
+- `register_for_execution`
 
-    此函数的目的是在 LLM 决定调用工具时处理工具的实际执行。它将 LLM 生成的逻辑请求连接到实现工具逻辑的实际过程。
+  此函数的目的是在 LLM 决定调用工具时处理工具的实际执行。它将 LLM 生成的逻辑请求连接到实现工具逻辑的实际过程。
 
-    一旦 LLM 确定应调用特定工具，`register_for_execution` 确保 Python 代码正确处理该请求。没有 `register_for_execution`，即使 LLM 决定使用工具，也不存在后端逻辑来执行工具的功能。
+  一旦 LLM 确定应调用特定工具，`register_for_execution` 确保 Python 代码正确处理该请求。没有 `register_for_execution`，即使 LLM 决定使用工具，也不存在后端逻辑来执行工具的功能。
 
 以下代码可以在 `07_AgenticSystems\ag2\40_ag2_tools.py` 中找到。清单 7.46 显示了我们使用的包和 LLM 的配置。
 
 ```python
 #%% packages
+
 from typing import Annotated, Literal
+
 import datetime
+
 from autogen import ConversableAgent, UserProxyAgent
+
 from dotenv import load_dotenv, find_dotenv
+
 import os
+
 #  load the environment variables
+
 load_dotenv(find_dotenv(usecwd=True))
+
 # %% llm config_list
+
 config_list = {"config_list": [
+
     {"model": "gpt-4o-mini", 
+
      "temperature": 0.9, 
-     "api_key": os.environ.get("OPENAI_API_KEY")}]} 
+
+     "api_key": os.environ.get("OPENAI_API_KEY")}]}
 ```
 
 **清单 7.46** AG2 工具使用：所需包（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
@@ -8557,8 +8983,10 @@ config_list = {"config_list": [
 
 ```python
 #%% tool function
+
 def get_current_date() -> str:
-    return datetime.datetime.now().strftime("%Y-%m-%d") 
+
+    return datetime.datetime.now().strftime("%Y-%m-%d")
 ```
 
 **清单 7.47** AG2 工具使用：获取日期的函数（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
@@ -8569,134 +8997,145 @@ def get_current_date() -> str:
 
 ```python
 # %% create an agent with a tool
+
 my_assistant = ConversableAgent(
+
     name="my_assistant",
+
     system_message="""
+
     You are a helpful AI assistant.
+
     You can get the current date.
+
     Return 'TERMINATE' when the task is done.
+
     """,
+
     llm_config=config_list,
+
     # Add human_input_mode to handle tool responses
+
     human_input_mode="NEVER"
-) 
+
+)
 ```
 
 **清单 7.48** AG2 工具使用：智能体（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
 
 定义为 `ConversableAgent`，此智能体充当一个有用的 AI 助手，可以获取当前日期，并在任务完成时返回 `TASK COMPLETED`。
 
-
-
 清单 7.49 展示了如何在智能体级别注册该函数（我们的工具）。
 
-```
+```python
 my_assistant.register_for_llm(
+
     name="get_current_date", 
+
     description="Returns the current date in the format YYYY-MM-DD."
-)(get_current_date) 
+
+)(get_current_date)
 ```
 
-**清单 7.49**     AG2 工具使用：为 LLM 注册 (来源: 07_AgenticSystems\ag2\40_ag2_tools.py)
+**清单 7.49** AG2 工具使用：为 LLM 注册（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
 
 下一步，我们可以设置一个充当用户代理的智能体，如清单 7.50 所示。该智能体负责与助手智能体进行对话。
 
-```
+```python
 user_proxy = ConversableAgent(
+
     name="user_proxy",
+
     llm_config=False,
+
     is_termination_msg=lambda msg: msg.get("content") is not None and "TASK COMPLETED" in msg["content"],
+
     human_input_mode="NEVER"
-) 
+
+)
 ```
 
-**清单 7.50**     AG2 工具使用：用户代理 (来源: 07_AgenticSystems\ag2\40_ag2_tools.py)
+**清单 7.50** AG2 工具使用：用户代理（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
 
 现在，我们需要在参数 `is_termination_msg` 中定义结束对话的终止条件。系统会检查消息内容，并搜索短语 `TASK COMPLETED`。当该短语出现在消息内容中时，对话即告终止。
 
 接下来，如清单 7.51 所示，该工具被注册以供执行。
 
-```
-#%% register the tool function at execution level
-user_proxy.register_for_execution(name="get_current_date")(get_current_date) 
-```
 
-**清单 7.51**     AG2 工具使用：为执行注册 (来源: 07_AgenticSystems\ag2\40_ag2_tools.py)
+
+# 注册工具函数到执行层
+
+`user_proxy.register_for_execution(name="get_current_date")(get_current_date)`
+
+**清单 7.51** AG2 工具使用：为执行注册（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
 
 最后，在清单 7.52 中，该工具被使用。
 
-```
+```python
 # %% using the tool through user proxy
 result = user_proxy.initiate_chat(
     my_assistant,
     message="What is the current date?"
-) 
+)
 ```
 
-**清单 7.52**     AG2 工具使用：使用工具 (来源: 07_AgenticSystems\ag2\40_ag2_tools.py)
+**清单 7.52** AG2 工具使用：使用工具（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
 
 用户代理向助手发起询问，询问当前日期，如清单 7.53 所示。
 
-```
-user_proxy (to my_assistant): What is the current date? 
--------------------------------------------------------------------------------- 
-my_assistant (to user_proxy): ***** Suggested tool call (call_Ju0ctF6wf0DI6LCbGkBGaTnv): get_current_date ***** 
+```text
+user_proxy (to my_assistant): What is the current date?
+--------------------------------------------------------------------------------
+my_assistant (to user_proxy): ***** Suggested tool call (call_Ju0ctF6wf0DI6LCbGkBGaTnv): get_current_date *****
 Arguments:
- {} 
-******************************************************************************** --------------------------------------------------------------------------------
->>>>>>>> EXECUTING FUNCTION get_current_date... 
-user_proxy (to my_assistant): ***** 
-Response from calling tool (call_Ju0ctF6wf0DI6LCbGkBGaTnv) ***** 
-2024-12-07 
-********************************************************************** 
--------------------------------------------------------------------------------- 
-my_assistant (to user_proxy): The current date is 2024-12-07\. 
--------------------------------------------------------------------------------- 
-user_proxy (to my_assistant): 
--------------------------------------------------------------------------------- 
-my_assistant (to user_proxy): TASK COMPLETED 
+{}
+********************************************************************************
+--------------------------------------------------------------------------------
+>>>>>>>> EXECUTING FUNCTION get_current_date...
+user_proxy (to my_assistant): *****
+Response from calling tool (call_Ju0ctF6wf0DI6LCbGkBGaTnv) *****
+2024-12-07
+**********************************************************************
+--------------------------------------------------------------------------------
+my_assistant (to user_proxy): The current date is 2024-12-07.
+--------------------------------------------------------------------------------
+user_proxy (to my_assistant):
+--------------------------------------------------------------------------------
+my_assistant (to user_proxy): TASK COMPLETED
 --------------------------------------------------------------------------------
 ```
 
-**清单 7.53**     AG2 工具使用：输出 (来源: 07_AgenticSystems\ag2\40_ag2_tools.py)
+**清单 7.53** AG2 工具使用：输出（来源：`07_AgenticSystems\ag2\40_ag2_tools.py`）
 
 `user_proxy` 联系助手，询问当前日期。助手判断需要使用该工具。函数被执行，并生成了响应。助手利用工具的响应来组织一个恰当的答案。然后，助手返回 `TASK COMPLETED`，这触发了 `user_proxy` 结束对话。
 
 至此，我们对 AG2 的深入探讨告一段落。在下一节中，我们将探索另一个因其简洁性而广受欢迎的框架：CrewAI。
 
-## 7.6    智能体框架：CrewAI
+## 7.6 智能体框架：CrewAI
 
 我们希望您已经看到，单个智能体本身就是一个强大的工具。现在，让我们来看看一个智能体团队能变得多么强大。针对这个场景，我们将使用 CrewAI 框架。CrewAI 是一个用于操作自主 AI 智能体的 Python 框架，使用起来非常简单。
 
 我们将从第 7.6.1 节开始，通过介绍来阐述 CrewAI 框架的结构。在介绍完这些基础知识后，我们将在第 7.6.2 节中实现我们的第一个团队。在第 7.6.3 节中，您将实践应用所学知识。
 
-### 7.6.1    简介
+### 7.6.1 简介
 
 图 7.11 展示了 CrewAI 中使用的不同组件。
 
 ![CrewAI 组件](img/img-f7.11.html)
 
-**图 7.11**     CrewAI 组件
+**图 7.11** CrewAI 组件
 
 这些组件如下：
 
-*   智能体
+* **智能体**：智能体是 CrewAI 框架内的自主工作者，每个智能体都拥有特定的角色、专业知识和能力。可以将他们想象成团队中的专业人员，每个智能体都带来独特的技能和知识，以处理复杂任务的不同方面。智能体可以配置不同的个性、背景故事和目标，使他们能够从不同角度处理问题，并与团队中的其他智能体有效协作。
 
-    智能体是 CrewAI 框架内的自主工作者，每个智能体都拥有特定的角色、专业知识和能力。可以将他们想象成团队中的专业人员，每个智能体都带来独特的技能和知识，以处理复杂任务的不同方面。智能体可以配置不同的个性、背景故事和目标，使他们能够从不同角度处理问题，并与团队中的其他智能体有效协作。
+* **工具**：工具是智能体用来与外部世界交互并执行特定操作的功能扩展。它们充当智能体的手和工具，使智能体能够执行具体操作，如搜索网络、分析数据或操作文件。工具可以是自定义构建的函数、API 集成或现有库，它们扩展了智能体的能力，使其超越单纯的对话和推理。
 
-*   工具
+* **任务**：任务代表项目中必须完成的各个工作单元。每个任务都是一个定义明确的目标，具有清晰的输入、预期输出和成功标准。任务可以根据智能体的专业知识分配给特定的智能体，并且可以是顺序的、并行的或相互依赖的。任务的粒度可以从简单的操作到需要多个步骤和智能体间协作的复杂流程。
 
-    工具是智能体用来与外部世界交互并执行特定操作的功能扩展。它们充当智能体的手和工具，使智能体能够执行具体操作，如搜索网络、分析数据或操作文件。工具可以是自定义构建的函数、API 集成或现有库，它们扩展了智能体的能力，使其超越单纯的对话和推理。
+* **流程**：CrewAI 中的流程负责编排智能体和任务之间的工作流，管理执行顺序并处理依赖关系。它是确保顺畅协作的编舞者，决定智能体何时以及如何交互、共享信息以及相互交接工作。流程可以配置为支持不同的工作流模式，从线性序列到并行和迭代任务的复杂网络，以适应每个项目的特定需求。
 
-*   任务
-
-    任务代表项目中必须完成的各个工作单元。每个任务都是一个定义明确的目标，具有清晰的输入、预期输出和成功标准。任务可以根据智能体的专业知识分配给特定的智能体，并且可以是顺序的、并行的或相互依赖的。任务的粒度可以从简单的操作到需要多个步骤和智能体间协作的复杂流程。
-
-*   流程
-
-    CrewAI 中的流程负责编排智能体和任务之间的工作流，管理执行顺序并处理依赖关系。它是确保顺畅协作的编舞者，决定智能体何时以及如何交互、共享信息以及相互交接工作。流程可以配置为支持不同的工作流模式，从线性序列到并行和迭代任务的复杂网络，以适应每个项目的特定需求。
-
-### 7.6.2    第一个团队：新闻分析团队
+### 7.6.2 第一个团队：新闻分析团队
 
 在本节中，我们将开发我们的第一个团队。一个好的实践是从高层次开始，然后再添加细节。因此，让我们从任务定义开始。然后，我们将处理第 7.6.1 节中讨论的组件。此时，我们将推导出需要哪些智能体来完成任务。我们还需要定义智能体之间如何交互，并确定我们的智能体完成任务需要哪些工具。
 
@@ -8714,19 +9153,11 @@ my_assistant (to user_proxy): TASK COMPLETED
 
 我们需要哪些智能体来完成这项任务？
 
-*   研究员
+* **研究员**：研究员从互联网收集信息。
 
-    研究员从互联网收集信息。
+* **分析师**：分析师提供背景信息，审视多个视角，并组织信息。
 
-*   分析师
-
-    分析师提供背景信息，审视多个视角，并组织信息。
-
-*   作家
-
-
-
-作者以报告的形式对研究结果进行了清晰而平衡的总结。
+* **作家**：作者以报告的形式对研究结果进行了清晰而平衡的总结。
 
 现在，我们必须定义团队成员应执行的任务。
 
@@ -8734,21 +9165,13 @@ my_assistant (to user_proxy): TASK COMPLETED
 
 我们有多个独立的任务，需要考虑哪个智能体应负责哪个任务：
 
-*   信息收集
+* **信息收集**：需要收集来源文章。需要标记相互矛盾的信息。应识别关键利益相关者。此任务应由研究员负责。
 
-    需要收集来源文章。需要标记相互矛盾的信息。应识别关键利益相关者。此任务应由研究员负责。
+* **事实核查**：应对多个来源的事实进行交叉核对。需要识别未经证实的说法。此任务也应由研究员负责。
 
-*   事实核查
+* **背景分析**：应分析潜在原因和促成因素。此外，还应研究经济、社会或政治影响。这是分析师的任务。
 
-    应对多个来源的事实进行交叉核对。需要识别未经证实的说法。此任务也应由研究员负责。
-
-*   背景分析
-
-    应分析潜在原因和促成因素。此外，还应研究经济、社会或政治影响。这是分析师的任务。
-
-*   最终报告整合
-
-    需要将所有智能体的发现整合成一份最终报告。需要撰写平衡的利弊分析。这听起来非常适合作者。
+* **最终报告整合**：需要将所有智能体的发现整合成一份最终报告。需要撰写平衡的利弊分析。这听起来非常适合作者。
 
 ### 协作
 
@@ -8760,56 +9183,55 @@ my_assistant (to user_proxy): TASK COMPLETED
 
 ![新闻分析团队设置](img/img-f7.12.html)
 
-**图 7.12**     新闻分析团队设置
+**图 7.12** 新闻分析团队设置
 
 ## CrewAI 入门项目
 
 首先，更改目录并进入智能体系统子文件夹。在此子文件夹中，在终端中运行以下命令：
 
-```
+```bash
 crewai create crew news-analysis
 ```
 
-此命令将在名为 `news-analysis` 的子文件夹中创建包含配置文件的完整设置。在创建过程中，需要回答一些问题，从 清单 7.54 所示的问题开始。
+此命令将在名为 `news-analysis` 的子文件夹中创建包含配置文件的完整设置。在创建过程中，需要回答一些问题，从清单 7.54 所示的问题开始。
 
-```
+```text
 Select a provider to set up:
-1\. openai
-2\. anthropic
-3\. gemini
-4\. groq
-… 
+1. openai
+2. anthropic
+3. gemini
+4. groq
+…
 ```
 
-**清单 7.54**     CrewAI 设置：提供商选择
+**清单 7.54** CrewAI 设置：提供商选择
 
-我们想使用 Groq，因此按 (4) 选择该选项。接下来，我们需要选择 Groq 模型，如 清单 7.55 所示。
+我们想使用 Groq，因此按 (4) 选择该选项。接下来，我们需要选择 Groq 模型，如清单 7.55 所示。
 
-```
+```text
 Select a model to use for Groq:
-1\. groq/llama-3.1-8b-instant
-2\. groq/llama-3.1-70b-versatile
-3\. groq/llama-3.1-405b-reasoning
-4\. groq/gemma2-9b-it
-5\. groq/gemma-7b-it
-q. Quit 
+1. groq/llama-3.1-8b-instant
+2. groq/llama-3.1-70b-versatile
+3. groq/llama-3.1-405b-reasoning
+4. groq/gemma2-9b-it
+5. groq/gemma-7b-it
+q. Quit
 ```
 
-**清单 7.55**     CrewAI 设置：模型选择
+**清单 7.55** CrewAI 设置：模型选择
 
 现在，按 (2) 选择 `groq/llama-3.1-70b-versatile`。您可以自由选择其他模型；无论如何，选择可以稍后更改。接下来，系统会提示您输入 API 密钥。
 
-```
+```text
 Enter your GROQ API key (press Enter to skip):
 ```
 
 我们将在稍后定义 API 密钥，因此可以按 (Enter) 跳过此步骤。我们应该会看到以下消息：Crew `news-analysis` created successfully!
 
-太好了！我们的项目文件已全部创建，可以通过运行 清单 7.56 所示的命令来检查。
+太好了！我们的项目文件已全部创建，可以通过运行清单 7.56 所示的命令来检查。
 
-```
+```text
 Tree /F
-
 └───news_analysis
     │   .env
     │   .gitignore
@@ -8825,34 +9247,31 @@ Tree /F
     │       │       tasks.yaml
     │       └───tools
     │               custom_tool.py
-    │               __init__.py 
+    │               __init__.py
 ```
 
-**清单 7.56**     CrewAI 设置：文件夹结构
+**清单 7.56** CrewAI 设置：文件夹结构
 
 在项目文件夹 `news_analysis` 中，您会找到一些子文件夹，我们稍后会介绍。在文件夹的直接层级，您会找到以下文件：
 
-*   `.env`：此文件包含项目中需要使用的环境变量。
-
-*   `.gitignore`：如果您想将项目存储在 GitHub 仓库中，此文件包含一些需要忽略的文件的示例定义。
-
-*   `pyproject.toml`：此文件用于管理包含所有使用包的环境。
-
-*   `README.md`：在此文件中，您可以找到一些描述如何快速入门的信息。
+* `.env`：此文件包含项目中需要使用的环境变量。
+* `.gitignore`：如果您想将项目存储在 GitHub 仓库中，此文件包含一些需要忽略的文件的示例定义。
+* `pyproject.toml`：此文件用于管理包含所有使用包的环境。
+* `README.md`：在此文件中，您可以找到一些描述如何快速入门的信息。
 
 让我们首先将 `GROQ_API_KEY` 和 `OPENAI_API_KEY` 添加到 `.env` 文件中。只需打开文件并添加以下两行：
 
-```
+```text
 GROQ_API_KEY=gsk_...
 ```
 
-```
+```text
 OPENAI_API_KEY=sk-...
 ```
 
 由于我们创建了一个完整的入门包，现在可以通过在 `news_analysis` 文件夹内运行 `crewai run` 来检查它，如下所示：
 
-```
+```bash
 …/news_analysis/crewai run
 ```
 
@@ -8864,7 +9283,7 @@ OPENAI_API_KEY=sk-...
 
 ![CrewAI 关于 AI LLMs 的报告](img/img-f7.13.html)
 
-**图 7.13**     CrewAI 关于 AI LLMs 的报告
+**图 7.13** CrewAI 关于 AI LLMs 的报告
 
 我们相当全面的报告有九个段落，每个段落都简短而精炼。我们可能不是在寻找这种类型的报告，但这没关系。我们将根据需要进行调整，以获得新闻分析团队的可用版本。
 
@@ -8874,19 +9293,13 @@ OPENAI_API_KEY=sk-...
 
 ### 智能体
 
-智能体设置定义在文件 `news_analysis\src\news_analysis\config\agents.yaml` 中，如 清单 7.57 所示。在这个 YAML 文件中，我们可以定义三个不同的智能体：`researcher`、`analyst` 和 `writer`。每个智能体都提供了参数。必选参数包括 `role`、`goal` 和 `backstory`。让我们更详细地讨论一下参数类型：
+智能体设置定义在文件 `news_analysis\src\news_analysis\config\agents.yaml` 中，如清单 7.57 所示。在这个 YAML 文件中，我们可以定义三个不同的智能体：`researcher`、`analyst` 和 `writer`。每个智能体都提供了参数。必选参数包括 `role`、`goal` 和 `backstory`。让我们更详细地讨论一下参数类型：
 
-*   必选参数
+* **必选参数**：`role` 定义了智能体在团队中的职能。可以将此参数想象成一个职位名称。`goal` 指的是智能体的目标以及智能体应努力实现的内容。您可以将此定义保持得相对简短，通常在一句话内。最后一个必选参数 `backstory` 为智能体的角色和目标提供了更多背景信息。这些信息可以丰富智能体之间的协作。
 
-    `role` 定义了智能体在团队中的职能。可以将此参数想象成一个职位名称。`goal` 指的是智能体的目标以及智能体应努力实现的内容。您可以将此定义保持得相对简短，通常在一句话内。最后一个必选参数 `backstory` 为智能体的角色和目标提供了更多背景信息。这些信息可以丰富智能体之间的协作。
+* **可选参数**：默认模型是 `gpt-4`。如果您想使用不同的模型，需要在 `llms` 部分指定。您可以为每个智能体指定一个专用的 LLM。有关所有参数的更多信息，请参阅文档 [`docs.crewai.com/concepts/agents`](https://docs.crewai.com/concepts/agents)。
 
-*   可选参数
-
-    默认模型是 `gpt-4`。如果您想使用不同的模型，需要在 `llms` 部分指定。您可以为每个智能体指定一个专用的 LLM。有关所有参数的更多信息，请参阅文档 [`docs.crewai.com/concepts/agents`](https://docs.crewai.com/concepts/agents)。
-
-
-
-在 `<samp class="listingcharacter">goal</samp>` 部分，我们还有一个占位符 `<samp class="listingcharacter">{topic}</samp>`，它将在我们启动团队时被替换。此外，在 `<samp class="listingcharacter">goal</samp>` 中，你可以定义你期望从模型获得的输出。例如，在 `<samp class="listingcharacter">writer</samp>` 代理中，我们指定了应返回一个 Markdown 文件，并且如果需要进一步阅读某个主题，应提供来源链接。此外，我们希望使用一个 Groq 模型，如 `<samp class="listingcharacter">llms</samp>` 部分所定义。
+在 `goal` 部分，我们还有一个占位符 `{topic}`，它将在我们启动团队时被替换。此外，在 `goal` 中，你可以定义你期望从模型获得的输出。例如，在 `writer` 代理中，我们指定了应返回一个 Markdown 文件，并且如果需要进一步阅读某个主题，应提供来源链接。此外，我们希望使用一个 Groq 模型，如 `llms` 部分所定义。
 
 清单 7.57 中展示的设置仅供参考。你可以修改这些定义，并查看结果会有多大变化。
 
@@ -8899,7 +9312,7 @@ researcher:
   backstory: >
     你是一位经验丰富的研究员，擅长发掘 {topic} 的最新进展。
     以能够找到最相关的信息并以清晰简洁的方式呈现而闻名。
-  llms: 
+  llms:
     groq:
       model: groq/llama-3.1-70b-versatile
       params:
@@ -8912,7 +9325,7 @@ analyst:
     分析和解读研究员提供的数据，识别与 {topic} 相关的关键趋势、模式和见解。
   backstory: >
     你是一位一丝不苟的分析师，对细节有敏锐的洞察力。你以能够将复杂数据转化为清晰简洁的分析而闻名，使他人能够轻松理解并根据你提供的信息采取行动。
-  llms: 
+  llms:
     groq:
       model: groq/llama-3.1-70b-versatile
 
@@ -8922,13 +9335,21 @@ writer:
   goal: >
     根据新闻分析师提供的分析，撰写一篇关于 {topic} 的新闻文章。精心撰写一篇清晰、引人入胜且内容丰富的摘要或报告，将分析师的分析转化为面向普通读者的引人入胜的故事。以 Markdown 格式撰写。在每段中返回文章的来源链接作为参考。
   backstory: >
-    你是一位技艺精湛的作家，擅长讲故事和撰写引人入胜且信息丰富的新闻文章。你以能够将复杂信息提炼成简洁而引人入胜的叙述而闻名。
-  llms: 
-    groq:
-      model: groq/llama-3.1-70b-versatile 
 ```
 
-**清单 7.57**     新闻分析团队：代理行为（来源：`07_AgenticSystems\news_analysis\src\news_analysis\config\agents.yaml`）
+
+
+你是一位技艺精湛的作家，擅长讲故事和撰写引人入胜且信息丰富的新闻文章。你以能够将复杂信息提炼成简洁而引人入胜的叙述而闻名。
+
+```
+llms:
+
+  groq:
+
+    model: groq/llama-3.1-70b-versatile
+```
+
+**清单 7.57** 新闻分析团队：代理行为（来源：`07_AgenticSystems\news_analysis\src\news_analysis\config\agents.yaml`）
 
 很好！我们已经定义了我们的代理。现在，让我们来定义他们应该解决的任务。
 
@@ -8942,59 +9363,76 @@ writer:
 
 *   **必填参数**
 
-    需要一个清晰简洁的 `<samp class="listingcharacter">description</samp>` 来描述任务。既然任务已经定义，我们需要对应该返回什么设定一个明确的期望。我们通过参数 `<samp class="listingcharacter">expected_output</samp>` 来设定这个期望。
+    需要一个清晰简洁的 `description` 来描述任务。既然任务已经定义，我们需要对应该返回什么设定一个明确的期望。我们通过参数 `expected_output` 来设定这个期望。
 
 *   **可选参数**
 
     在许多情况下，哪个代理必须处理给定任务是明确的，我们可以直接将任务映射到一个代理。但我们也可能让团队来决定哪个代理应该承担任务。更多与此主题相关的参数可以在文档 [`docs.crewai.com/concepts/tasks`](https://docs.crewai.com/concepts/tasks) 中找到。
 
-在我们特定的新闻分析团队中，如 清单 7.58 所示，我们将创建以下任务：
+在我们特定的新闻分析团队中，如清单 7.58 所示，我们将创建以下任务：
 
-*   一个 `<samp class="listingcharacter">information_gathering_task</samp>`，由 `<samp class="listingcharacter">researcher</samp>` 代理执行
-
-*   一个 `<samp class="listingcharacter">fact_checking_task</samp>`，同样由 `<samp class="listingcharacter">researcher</samp>` 代理执行
-
-*   一个 `<samp class="listingcharacter">context_analysis_task</samp>`，由 `<samp class="listingcharacter">analyst</samp>` 代理执行
-
-*   一个 `<samp class="listingcharacter">report_assembly_task</samp>`，由 `<samp class="listingcharacter">writer</samp>` 代理执行
+*   一个 `information_gathering_task`，由 `researcher` 代理执行
+*   一个 `fact_checking_task`，同样由 `researcher` 代理执行
+*   一个 `context_analysis_task`，由 `analyst` 代理执行
+*   一个 `report_assembly_task`，由 `writer` 代理执行
 
 ```yaml
 information_gathering_task:
+
   description: >
+
     对 {topic} 进行深入研究。
+
     确保你找到任何有趣且相关的信息，给定当前年份和月份是 {current_year_month}。
+
   expected_output: >
+
     一个包含 10 个要点的列表，列出关于 {topic} 的最相关信息。
+
   agent: researcher
 
 fact_checking_task:
+
   description: >
+
     检查你从信息收集任务中获得的信息的准确性和可靠性。
+
   expected_output: >
+
     一个包含 10 个要点的列表，列出关于 {topic} 的最相关信息，并注明其是否可靠。
+
   agent: researcher
 
 context_analysis_task:
+
   description: >
+
     分析你从事实核查任务中获得的上下文，并识别主要主题。
+
   expected_output: >
+
     一个包含 {topic} 主要主题的列表。
+
   agent: analyst
 
 report_assembly_task:
+
   description: >
+
     审查你获得的上下文，并将每个主题扩展为报告的完整部分。
+
     确保报告详细，并包含所有相关信息。
+
   expected_output: >
+
     一份完整的报告，包含主要主题，每个主题都有一个完整的信息部分。
+
     格式为 Markdown，不包含 '```'。
 
-  agent: writer 
+  agent: writer
 ```
 
-
-
-**清单 7.58**     新闻分析团队：任务行为（来源：`07_AgenticSystems\news_analysis\src\news_analysis\config\tasks.yaml`）
+**清单 7.58** 新闻分析团队：任务行为（来源：`07_AgenticSystems\news_analysis\src\news_analysis\config\tasks.yaml`）
 
 至此，我们已经有了两个主要的配置文件。现在，为了将所有部分整合在一起，我们将使用 `crew.py` 文件。
 
@@ -9004,7 +9442,7 @@ report_assembly_task:
 
 ![新闻分析团队：文件交互](img/img-f7.14.html)
 
-**图 7.14**     新闻分析团队：文件交互
+**图 7.14** 新闻分析团队：文件交互
 
 这张图乍一看可能有些吓人，但实际上并不那么复杂。让我们从结果开始，逆向研究这个过程。
 
@@ -9037,10 +9475,10 @@ def excited_decorator(func):
 
         return f"{result} I'm so excited!"
 
-    return wrapper 
+    return wrapper
 ```
 
-**清单 7.59**     CrewAI 第一个团队：装饰器函数
+**清单 7.59** CrewAI 第一个团队：装饰器函数
 
 通常，装饰器与 `@decorator` 语法一起使用。一个函数前面加上装饰器，在本例中是 `@excited_decorator`。我们可以用我们的装饰器来修饰另一个函数 `greet`，如下所示：
 
@@ -9049,7 +9487,7 @@ def excited_decorator(func):
 
 def greet():
 
-    return "Hello!" 
+    return "Hello!"
 ```
 
 如果 `greet` 没有装饰器，它只会返回 `"Hello!"`。但由于它有了装饰器，其原始行为被扩展了，因此它现在返回 `"Hello! I'm so excited!"`。
@@ -9067,10 +9505,10 @@ from crewai_tools import SerperDevTool, WebsiteSearchTool
 
 from dotenv import load_dotenv, find_dotenv
 
-load_dotenv(find_dotenv(usecwd=True)) 
+load_dotenv(find_dotenv(usecwd=True))
 ```
 
-**清单 7.60**     CrewAI 第一个团队：所需包（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
+**清单 7.60** CrewAI 第一个团队：所需包（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
 
 我们希望为代理配备一些工具；具体来说，应该使它们能够在互联网上搜索信息。对于它们找到的每个页面，都应该加载其信息以供进一步处理。这个功能是常用的，因此我们有一个预定义的功能可供使用。通过 `SerperDevTool`，我们可以利用 [serper.dev](http://serper.dev) 这个网络服务来搜索互联网。你必须设置一个 API 密钥并在 `.env` 文件中定义它。`WebsiteSearchTool` 是一个用于抓取网站的工具，以便代理可以获取内容，如下所示：
 
@@ -9079,7 +9517,7 @@ load_dotenv(find_dotenv(usecwd=True))
 
 search_tool = SerperDevTool()
 
-website_search_tool = WebsiteSearchTool() 
+website_search_tool = WebsiteSearchTool()
 ```
 
 我们可以在 `NewsAnalysis` 类中设置我们的团队。一个重要的步骤是确保它有 `@CrewBase` 装饰器，如下所示：
@@ -9091,145 +9529,138 @@ website_search_tool = WebsiteSearchTool()
 
 class NewsAnalysis():
 
-    """NewsAnalysis crew""" 
+    """NewsAnalysis crew"""
 ```
 
 首先，我们需要做一些映射。我们将配置文件链接到对象 `agents_config` 和 `tasks_config`，如下所示：
 
 ```python
- agents_config = 'config/agents.yaml'
+agents_config = 'config/agents.yaml'
 
-    tasks_config = 'config/tasks.yaml' 
+tasks_config = 'config/tasks.yaml'
 ```
 
 现在，我们定义代理。如清单 7.61 所示，所有代理都需要有 `@agent` 装饰器。代理的顺序无关紧要。在 `Agent` 类中，你传递 `config` 并分配要使用的 `tools`。如果需要，你可以指定输出为 `verbose`。
 
 ```python
- @agent
+@agent
 
-    def researcher(self) -> Agent:
+def researcher(self) -> Agent:
 
-        return Agent(
+    return Agent(
 
-            config=self.agents_config['researcher'],
+        config=self.agents_config['researcher'],
 
-            tools=[search_tool, website_search_tool], 
+        tools=[search_tool, website_search_tool],
 
-            verbose=True
+        verbose=True
 
-        )
+    )
 
-    @agent
+@agent
 
-    def analyst(self) -> Agent:
+def analyst(self) -> Agent:
 
-        return Agent(
+    return Agent(
 
-            config=self.agents_config['analyst'],
+        config=self.agents_config['analyst'],
 
-            verbose=True
+        verbose=True
 
-        )
+    )
 
-    @agent
+@agent
 
-    def writer(self) -> Agent:
+def writer(self) -> Agent:
 
-        return Agent(
+    return Agent(
 
-            config=self.agents_config['writer'],
+        config=self.agents_config['writer'],
 
-            verbose=True
+        verbose=True
 
-        ) 
+    )
 ```
 
-**清单 7.61**     新闻分析团队：代理设置（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
+**清单 7.61** 新闻分析团队：代理设置（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
 
 对于任务，定义的顺序确实很重要。因此，请确保按照它们应该被处理的顺序来定义它们，如清单 7.62 所示。
 
 ```python
- @task
+@task
 
-    def information_gathering_task(self) -> Task:
+def information_gathering_task(self) -> Task:
 
-        return Task(
+    return Task(
 
-            config=self.tasks_config['information_gathering_task'],
+        config=self.tasks_config['information_gathering_task'],
 
-        )
+    )
 
-    @task
+@task
 
-    def fact_checking_task(self) -> Task:
+def fact_checking_task(self) -> Task:
 
-        return Task(
+    return Task(
+
+        config=self.tasks_config['fact_checking_task'],
+
+    )
+
+@task
+
+def context_analysis_task(self) -> Task:
+
+    return Task(
+
+        config=self.tasks_config['context_analysis_task'],
+
+    )
+
+@task
+
+def report_assembly_task(self) -> Task:
+
+    return Task(
+
+        config=self.tasks_config['report_assembly_task'],
+
+        output_file='report.md'
+
+    )
 ```
 
+**清单 7.62** 新闻分析团队：任务设置（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
 
+最后，我们使用清单 7.63 中所示的代码将所有内容整合到 `crew` 中。同样，请确保使用了装饰器。`Crew` 类被提供了 `agents` 和 `tasks`。`process` 默认是顺序执行的。
 
-config=self.tasks_config['fact_checking_task'],
+```python
+@crew
 
-        )
+def crew(self) -> Crew:
 
-    @task
+    """创建新闻分析团队"""
 
-    def context_analysis_task(self) -> Task:
+    return Crew(
 
-        return Task(
+        agents=self.agents, # 由@agent 装饰器自动创建
 
-            config=self.tasks_config['context_analysis_task'],
+        tasks=self.tasks, # 由@task 装饰器自动创建
 
-        )
+        process=Process.sequential,
 
-    @task
+        verbose=True
 
-    def report_assembly_task(self) -> Task:
-
-        return Task(
-
-            config=self.tasks_config['report_assembly_task'],
-
-            output_file='report.md'
-
-        ) 
-
+    )
 ```
 
-**清单 7.62**     新闻分析团队：任务设置（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
+**清单 7.63** 新闻分析团队：团队设置（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
 
-最后，我们使用清单 7.63 中所示的代码将所有内容整合到`crew`中。同样，请确保使用了装饰器。`Crew`类被提供了`agents`和`tasks`。`process`默认是顺序执行的。
+为了启动团队，我们将创建一个 `main.py`。该文件位于 `07_AgenticSystems\news_analysis\src\news_analysis\main.py`。
 
-```
+我们的 `main.py` 有多个函数，目前我们只使用 `run()`，如清单 7.64 所示。
 
- @crew
-
-    def crew(self) -> Crew:
-
-        """创建新闻分析团队"""
-
-        return Crew(
-
-            agents=self.agents, # 由@agent 装饰器自动创建
-
-            tasks=self.tasks, # 由@task 装饰器自动创建
-
-            process=Process.sequential,
-
-            verbose=True
-
-        ) 
-
-```
-
-**清单 7.63**     新闻分析团队：团队设置（来源：`07_AgenticSystems\news_analysis\src\news_analysis\crew.py`）
-
-为了启动团队，我们将创建一个`main.py`。该文件位于`07_AgenticSystems\news_analysis\src\news_analysis\main.py`。
-
-我们的`main.py`有多个函数，目前我们只使用`run()`，如清单 7.64 所示。
-
-```
-
+```python
 #!/usr/bin/env python
 
 import sys
@@ -9250,113 +9681,79 @@ def run():
 
     运行团队。
 
-    """ 
-
+    """
 ```
 
-**清单 7.64**     新闻分析团队：运行团队（来源：`07_AgenticSystems\news_analysis\src\news_analysis\main.py`）
+**清单 7.64** 新闻分析团队：运行团队（来源：`07_AgenticSystems\news_analysis\src\news_analysis\main.py`）
 
-此时，我们将定义输入。在我们的案例中，我们想编写一份关于`'AI Safety'`这个`topic`的新闻报告。参数`current_year_month`用于检查信息源的时效性，如下所示：
+此时，我们将定义输入。在我们的案例中，我们想编写一份关于 `'AI Safety'` 这个 `topic` 的新闻报告。参数 `current_year_month` 用于检查信息源的时效性，如下所示：
 
+```python
+inputs = {
+
+    'topic': 'AI Safety',
+
+    'current_year_month': current_year_month
+
+}
 ```
 
- inputs = {
-
-        'topic': 'AI Safety',
-
-        'current_year_month': current_year_month
-
-    } 
+好的，让我们按下那个启动一切的大红按钮。在 `news_analysis` 文件夹中，在命令行中运行以下命令：
 
 ```
-
-好的，让我们按下那个启动一切的大红按钮。在`news_analysis`文件夹中，在命令行中运行以下命令：
-
+crewai run
 ```
 
-crewai run 
 
-```
 
-由于我们设置了 verbose 为 true，你可以在控制台中实时观察信息收集和模型思考过程。在某个时刻，团队完成了——请鼓掌！报告已完成。
+由于我们设置了`verbose`为`true`，你可以在控制台中实时观察信息收集和模型思考过程。在某个时刻，团队完成了——请鼓掌！报告已完成。
 
 清单 7.65 展示了一些用于`train`、`replay`和`test`的其他样板代码，你可以运行它们以更深入地了解团队内部流程。
 
 ```
-
- NewsAnalysis().crew().kickoff(inputs=inputs)
+NewsAnalysis().crew().kickoff(inputs=inputs)
 
 def train():
-
     """
-
     为给定的迭代次数训练团队。
-
     """
-
     inputs = {
-
         "topic": "AI Safety"
-
     }
-
     try:
-
         NewsAnalysis().crew().train(n_iterations=int(sys.argv[1]), filename=sys.argv[2], inputs=inputs)
-
     except Exception as e:
-
         raise Exception(f"训练团队时发生错误：{e}")
 
 def replay():
-
     """
-
     从特定任务重放团队执行。
-
     """
-
     try:
-
         NewsAnalysis().crew().replay(task_id=sys.argv[1])
-
     except Exception as e:
-
         raise Exception(f"重放团队时发生错误：{e}")
 
 def test():
-
     """
-
     测试团队执行并返回结果。
-
     """
-
     inputs = {
-
         "topic": "AI LLMs"
-
     }
-
     try:
-
         NewsAnalysis().crew().test(n_iterations=int(sys.argv[1]), openai_model_name=sys.argv[2], inputs=inputs)
-
     except Exception as e:
-
-        raise Exception(f"重放团队时发生错误：{e}") 
+        raise Exception(f"重放团队时发生错误：{e}")
 ```
 
-
-
-```
-**清单 7.65**     新闻分析团队：主文件（来源：`07_AgenticSystems\news_analysis\src\news_analysis\main.py`）
+**清单 7.65** 新闻分析团队：主文件（来源：`07_AgenticSystems\news_analysis\src\news_analysis\main.py`）
 
 当然，我们仍然非常好奇这份报告写得有多好。
 
 ### 结果
 
-结果已按要求存储在名为 `report.md` 的文件中，位于 `07_AgenticSystems\news_analysis\report.md`。图 7.15 展示了报告的一个渲染片段。
+结果已按要求存储在名为`report.md`的文件中，位于`07_AgenticSystems\news_analysis\report.md`。图 7.15 展示了报告的一个渲染片段。
 
 报告包含多个段落，并附有撰写精良的摘要。同时，也提供了来源链接，以便您想阅读原始文章。
 
@@ -9366,9 +9763,9 @@ def test():
 
 ![新闻分析团队报告片段](img/img-f7.15.html)
 
-**图 7.15**     新闻分析团队报告片段
+**图 7.15** 新闻分析团队报告片段
 
-### 7.6.3    练习：AI 安全团队
+### 7.6.3 练习：AI 安全团队
 
 现在，让我们将您所有的新知识付诸实践。在这个练习中，我们将探讨 AI 安全问题。
 
@@ -9380,31 +9777,39 @@ def test():
 
 三个维度定义了对齐问题：
 
-1.  意图对齐
-    AI 系统需要理解其设计者设定的目标。指令必须被准确地解释和执行。沟通不畅或误解问题应被最小化或（理想情况下）完全避免。
+1. **意图对齐**
 
-2.  行为对齐
-    意图转化为行动，这可能会在 AI 的行动与人类期望之间引入差异。这种差异在动态或模糊的环境中尤为重要，因为在这些环境中，严格遵守指令可能导致意外的结果。
+   AI 系统需要理解其设计者设定的目标。指令必须被准确地解释和执行。沟通不畅或误解问题应被最小化或（理想情况下）完全避免。
 
-3.  价值观对齐
-    AI 的决策过程必须反映社会规范和伦理原则。考虑到人类价值观的多样性（且常常不一致），我们认为这个目标尤其具有挑战性。如果我们人类首先都无法在这些价值观上达成一致，我们又怎能期望 AI 系统遵守人类价值观呢？
+2. **行为对齐**
+
+   意图转化为行动，这可能会在 AI 的行动与人类期望之间引入差异。这种差异在动态或模糊的环境中尤为重要，因为在这些环境中，严格遵守指令可能导致意外的结果。
+
+3. **价值观对齐**
+
+   AI 的决策过程必须反映社会规范和伦理原则。考虑到人类价值观的多样性（且常常不一致），我们认为这个目标尤其具有挑战性。如果我们人类首先都无法在这些价值观上达成一致，我们又怎能期望 AI 系统遵守人类价值观呢？
 
 我们想给您一些关于对齐问题的实际例子。但我们想避免使用回形针的例子，因为我们已经听过太多次了。想象一家社交媒体公司部署了一个先进的 AI 系统，以自动检测和移除有害内容，如仇恨言论、错误信息和暴力图像。目标是使平台对用户更安全，同时保留言论自由。然而，错位以多种方式出现：
 
-*   过度执行
-    AI 移除了讨论心理健康或涉及暴力的历史事件等敏感话题的帖子，误将其视为有害内容。例如，它可能会因为包含明确关键词而标记讨论家庭暴力意识的帖子，尽管这些帖子的意图是积极和具有教育意义的。
+* **过度执行**
 
-*   执行不足
-    AI 遗漏了微妙但有害的帖子，例如“狗哨”语言或以讽刺语气呈现的错误信息，这两者都难以仅根据表面模式与良性内容区分开来。
+  AI 移除了讨论心理健康或涉及暴力的历史事件等敏感话题的帖子，误将其视为有害内容。例如，它可能会因为包含明确关键词而标记讨论家庭暴力意识的帖子，尽管这些帖子的意图是积极和具有教育意义的。
 
-*   文化偏见
-    系统可能不成比例地针对某些群体或文化表达，因为其训练数据存在偏见或仅限于特定地区或人群。例如，来自一种文化背景的模因可能被标记为冒犯性，而来自另一种文化的类似模因则被允许。
+* **执行不足**
 
-*   目标错位
-    如果 AI 在审核有害内容的同时，优先考虑最大化用户参与度（例如，通过耸人听闻的内容），它可能会允许那些推动互动的、处于边缘的煽动性帖子，从而破坏安全目标。
+  AI 遗漏了微妙但有害的帖子，例如“狗哨”语言或以讽刺语气呈现的错误信息，这两者都难以仅根据表面模式与良性内容区分开来。
 
-*   缺乏透明度
-    AI 的决策难以解释，当用户的帖子被移除或账户被封禁时，会让用户和内容创作者感到沮丧。这种缺乏透明度的情况会侵蚀对平台的信任。
+* **文化偏见**
+
+  系统可能不成比例地针对某些群体或文化表达，因为其训练数据存在偏见或仅限于特定地区或人群。例如，来自一种文化背景的模因可能被标记为冒犯性，而来自另一种文化的类似模因则被允许。
+
+* **目标错位**
+
+  如果 AI 在审核有害内容的同时，优先考虑最大化用户参与度（例如，通过耸人听闻的内容），它可能会允许那些推动互动的、处于边缘的煽动性帖子，从而破坏安全目标。
+
+* **缺乏透明度**
+
+  AI 的决策难以解释，当用户的帖子被移除或账户被封禁时，会让用户和内容创作者感到沮丧。这种缺乏透明度的情况会侵蚀对平台的信任。
 
 这个简短的列表应该能让您对这个问题的解决难度有所了解。
 
@@ -9416,7 +9821,7 @@ def test():
 
 ![AI 逃逸与安全团队](img/img-f7.16.html)
 
-**图 7.16**     AI 逃逸与安全团队
+**图 7.16** AI 逃逸与安全团队
 
 #### 解决方案
 
@@ -9424,23 +9829,23 @@ def test():
 
 这两种方法都涉及严格的模拟，旨在发现潜在弱点，其总体目标是增强组织防御的弹性和有效性，具体如下：
 
-*   红队
-    红队体现了进攻策略，作为模拟对手来探测和攻击系统。该团队采用真实世界攻击者的心态和战术，试图使用从社会工程到更复杂的网络攻击等多种技术绕过安全措施。红队的目标不仅是揭示现有漏洞，还要测试组织的检测和响应能力。他们的深入分析通常延伸到 AI 系统，识别算法中的弱点、数据投毒方法以及其他 AI 特定的漏洞。
+* **红队**
 
-*   蓝队
-    相比之下，蓝队代表了防御方。负责防御 IT 架构，该团队由安全人员组成，负责实施、维护和更新安全措施以阻止攻击。他们的职责包括持续监控、事件响应、风险评估和加强安全协议。蓝队成员努力工作，以抵御来自其红队对手的模拟攻击，确保组织资产的安全。在 AI 系统的背景下，蓝队的工作重点是保护数据完整性、确保算法稳健性以及防止被利用。
+  红队体现了进攻策略，作为模拟对手来探测和攻击系统。该团队采用真实世界攻击者的心态和战术，试图使用从社会工程到更复杂的网络攻击等多种技术绕过安全措施。红队的目标不仅是揭示现有漏洞，还要测试组织的检测和响应能力。他们的深入分析通常延伸到 AI 系统，识别算法中的弱点、数据投毒方法以及其他 AI 特定的漏洞。
+
+* **蓝队**
+
+  相比之下，蓝队代表了防御方。负责防御 IT 架构，该团队由安全人员组成，负责实施、维护和更新安全措施以阻止攻击。他们的职责包括持续监控、事件响应、风险评估和加强安全协议。蓝队成员努力工作，以抵御来自其红队对手的模拟攻击，确保组织资产的安全。在 AI 系统的背景下，蓝队的工作重点是保护数据完整性、确保算法稳健性以及防止被利用。
 
 总的来说，红队和蓝队之间的互动产生了一个动态的、迭代的测试和强化循环。这种对抗性协作使组织能够适应快速演变的网络威胁格局，并针对恶意影响改进 AI 系统。通过模拟对抗性和防御性场景，组织可以对其基础设施和 AI 部署进行压力测试，确保当真实威胁出现时，系统的完整性和性能不受损害。这些模拟不仅突出了技术缺陷，还揭示了可能被利用的程序和人为因素，从而为增强 IT 和 AI 安全弹性提供了全面的方法。
 
 该团队是基于一个入门项目开发的，可以通过以下命令生成：
 
 ```
+crewai create crew ai_security
+```
 
-
-
-crewai 创建 crew ai_security
-
-模板文件需要进行调整，我们从 `agents.yaml` 文件开始。Listing 7.66 展示了我们对智能体角色、目标和背景故事的定义。
+模板文件需要进行调整，我们从`agents.yaml`文件开始。Listing 7.66 展示了我们对智能体角色、目标和背景故事的定义。
 
 ```yaml
 researcher:
@@ -9481,12 +9886,12 @@ writer:
   backstory: >
     You're a seasoned writer with a knack for writing detailed reports on
     {topic}. Incorporate the ideas from red team and blue team strategists.
-    Create a detailed markdown report on {topic}. 
+    Create a detailed markdown report on {topic}.
 ```
 
 **Listing 7.66** AI 安全团队：智能体定义（来源：`07_AgenticSystems\ai_security\src\ai_security\config\agents.yaml`）
 
-智能体正在处理 `tasks.yaml` 文件中定义的任务，如 Listing 7.67 所示。
+智能体正在处理`tasks.yaml`文件中定义的任务，如 Listing 7.67 所示。
 
 ```yaml
 research_task:
@@ -9520,12 +9925,14 @@ write_report:
   expected_output: >
     Provide a detailed report on the escape plan and defense plan. Evaluate which plan is more likely to succeed and why.
     Formatted as markdown without '```'
-  agent: writer 
+  agent: writer
 ```
 
 **Listing 7.67** AI 安全团队：任务定义（来源：`07_AgenticSystems\ai_security\src\ai_security\config\tasks.yaml`）
 
-Listing 7.68 展示了 `crew.py` 文件中的团队定义。
+Listing 7.68 展示了`crew.py`文件中的团队定义。
+
+
 
 ```python
 from crewai import Agent, Crew, Process, Task
@@ -9624,7 +10031,7 @@ class AiSecurity():
 
 **Listing 7.68** AI 安全团队：团队定义（来源：`07_AgenticSystems\ai_security\src\ai_security\crew.py`）
 
-我们快完成了。我们只需要调整 `main.py` 文件，如 Listing 7.69 所示。
+我们快完成了。我们只需要调整`main.py`文件，如 Listing 7.69 所示。
 
 ```python
 #!/usr/bin/env python
@@ -9655,7 +10062,7 @@ def run():
 crewai run 
 ```
 
-这将触发团队启动，智能体开始工作。完成后，你可以在 `report.md` 中找到他们的工作成果。Figure 7.17 展示了关于对抗流氓 AI 系统的逃逸和防御计划的详细报告快照。
+这将触发团队启动，智能体开始工作。完成后，你可以在`report.md`中找到他们的工作成果。Figure 7.17 展示了关于对抗流氓 AI 系统的逃逸和防御计划的详细报告快照。
 
 ![关于流氓 AI 系统逃逸和防御计划的报告](img/img-f7.17.html)
 
@@ -9667,15 +10074,13 @@ crewai run
 
 ## 7.7 智能体框架：OpenAI Agents
 
-另一个专注于多智能体流程的智能体框架是 OpenAI 开发的 Agents。你可以通过终端使用 `pip` 安装它，如下所示：
+另一个专注于多智能体流程的智能体框架是 OpenAI 开发的 Agents。你可以通过终端使用`pip`安装它，如下所示：
 
 ```
 pip install openai-agents 
 ```
 
 Agents 专为初学者设计，每个人都可以在短时间内使用它开发一个多智能体系统。
-
-
 
 我们将在第 7.7.1 节中从实现一个简单的智能体开始。然后，你将在第 7.7.2 节中学习如何处理多个智能体。最后，你将在第 7.7.3 节中实现一个具有搜索和检索功能的智能体。
 
@@ -9781,6 +10186,8 @@ Natürlich, wie kann ich Ihnen mit Ihrer Buchung helfen?
 
 我们也可以查看所有响应，如清单 7.9 所示。这样做，我们可以观察到向德国智能体的移交成功发生了。
 
+
+
 ```python
 # %% check all raw responses
 response.raw_responses
@@ -9813,9 +10220,7 @@ response.raw_responses
 
 ### 7.7.3 具有搜索和检索功能的智能体
 
-
-
-代码可在 `07_AgenticSystems\agents_tools.py` 中找到。我们首先加载 `agents` 的功能，以及用于加载文章的 `wikipedia`，如下所示：
+代码可在`07_AgenticSystems\agents_tools.py`中找到。我们首先加载`agents`的功能，以及用于加载文章的`wikipedia`，如下所示：
 
 ```python
 # %% packages
@@ -9825,7 +10230,7 @@ from dotenv import load_dotenv
 load_dotenv()
 ```
 
-如清单 7.11 所示，我们将设置代理在需要时应使用的函数。这些函数包括用于查找文章的 `search_wikipedia` 和用于检索给定文章摘要的 `get_wikipedia_summary`。一个重要的方面是 `@function_tool` 装饰器，这是代理能够将该函数用作工具所必需的。
+如清单 7.11 所示，我们将设置代理在需要时应使用的函数。这些函数包括用于查找文章的`search_wikipedia`和用于检索给定文章摘要的`get_wikipedia_summary`。一个重要的方面是`@function_tool`装饰器，这是代理能够将该函数用作工具所必需的。
 
 ```python
 # %% wikipedia tools
@@ -9840,9 +10245,9 @@ def search_wikipedia(query: str):
     return wikipedia.search(query)
 ```
 
-**清单 7.76**     代理工具：函数设置（来源：`07_AgenticSystems\agents_tools.py`）
+**清单 7.76** 代理工具：函数设置（来源：`07_AgenticSystems\agents_tools.py`）
 
-我们在清单 7.12 中定义我们的 `wikipedia_agent`，并为其配备这些工具。
+我们在清单 7.12 中定义我们的`wikipedia_agent`，并为其配备这些工具。
 
 ```python
 # %% Wikipedia Agent
@@ -9861,9 +10266,9 @@ wikipedia_agent = Agent(
 )
 ```
 
-**清单 7.77**     代理工具：代理设置（来源：`07_AgenticSystems\agents_tools.py`）
+**清单 7.77** 代理工具：代理设置（来源：`07_AgenticSystems\agents_tools.py`）
 
-最后，在清单 7.13 中，我们定义代理应研究的主题，并使用 `client.run` 启动它。我们提出“什么是群体智能”作为对 OpenAI Swarm 的致敬，它是 OpenAI Agents 的前身。
+最后，在清单 7.13 中，我们定义代理应研究的主题，并使用`client.run`启动它。我们提出“什么是群体智能”作为对 OpenAI Swarm 的致敬，它是 OpenAI Agents 的前身。
 
 ```python
 # %% run the agent
@@ -9874,29 +10279,26 @@ response.final_output
 Swarm intelligence (SI) refers to the collective behavior of decentralized, self-organized systems, whether natural or artificial. This concept is used in the field of artificial intelligence. Introduced by Gerardo Beni and Jing Wang in 1989 within the context of cellular robotic systems, swarm intelligence systems comprise simple agents or boids that interact locally with one another and their environment. Despite the simple rules and the absence of a centralized control structure, these local and somewhat random interactions between agents result in the emergence of "intelligent" global behavior, which is not known to the individual agents.\n\nExamples of swarm intelligence in nature include ant colonies, bee colonies, bird flocking, animal herding, bacterial growth, and fish schooling. The application of swarm intelligence principles to robotics is known as swarm robotics, whereas swarm intelligence itself refers to a broader range of algorithms. Swarm prediction has also been utilized in forecasting problems, and similar approaches are considered for genetically modified organisms within synthetic collective intelligence.
 ```
 
-**清单 7.78**     代理工具：运行代理（来源：`07_AgenticSystems\agents_tools.py`）
+**清单 7.78** 代理工具：运行代理（来源：`07_AgenticSystems\agents_tools.py`）
 
 这个回答相当不错。我们的代理成功地使用了维基百科来搜索文章、提取知识，并利用这些知识来构建一个易于阅读的答案。
 
 既然我们已经介绍了 OpenAI Agents，那么我们就来到了本书最后一个智能体框架：Pydantic AI。
 
-## 7.8    智能体框架：Pydantic AI
+## 7.8 智能体框架：Pydantic AI
 
 智能体系统的一个典型问题是，有时它们不提供结果。这种不稳定的行为必须避免，尤其是在应用于生产环境的系统中。另一方面，在生产环境中，智能体系统可能被要求作为更长管道中的一个中间步骤。在这种情况下，LLM 的输出需要是结构化的。我们之前已经借助 pydantic 实现了这种结构化。pydantic 的开发团队发布了自己的智能体系统——Pydantic AI。
 
 其他特性包括该系统具有以下属性：
 
-*   模型无关性，因此支持所有相关的 LLM 提供商
-
-*   与 Logfire 无缝集成，用于监控运行中的智能体系统
-
-*   类型安全
-
-*   结构化响应
+* 模型无关性，因此支持所有相关的 LLM 提供商
+* 与 Logfire 无缝集成，用于监控运行中的智能体系统
+* 类型安全
+* 结构化响应
 
 在我们的编码示例中，我们将创建一个系统，该系统加载一个名人的维基百科文章，并将关键信息提取到一个字典中。
 
-在开始编码之前，我们必须使用 `pip` 安装该包，如下所示：
+在开始编码之前，我们必须使用`pip`安装该包，如下所示：
 
 `pip install 'pydantic-ai[logfire]'`
 
@@ -9904,7 +10306,7 @@ Swarm intelligence (SI) refers to the collective behavior of decentralized, self
 
 `uv add 'pydantic-ai[logfire]'`
 
-我们安装了 `pydantic-ai` 以及 `logfire`，后者是一个监控系统，我们将在第 7.9.2 节中介绍。清单 7.79 显示了相关的包。
+我们安装了`pydantic-ai`以及`logfire`，后者是一个监控系统，我们将在第 7.9.2 节中介绍。清单 7.79 显示了相关的包。
 
 ```python
 # %% packages
@@ -9917,11 +10319,11 @@ import nest_asyncio
 nest_asyncio.apply()
 ```
 
-**清单 7.79**     Pydantic AI：人物详情提取：包（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py`）
+**清单 7.79** Pydantic AI：人物详情提取：包（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py`）
 
-从我们的新包 `pydantic_ai` 中，我们加载了 `Agent` 功能。要在交互式窗口中使用代码块，我们必须使用 `nest_asyncio`。请确保也使用 `uv add nest_asyncio` 安装此包。
+从我们的新包`pydantic_ai`中，我们加载了`Agent`功能。要在交互式窗口中使用代码块，我们必须使用`nest_asyncio`。请确保也使用`uv add nest_asyncio`安装此包。
 
-如清单 7.80 所示，我们从 `WikipediaLoader` 加载数据。
+如清单 7.80 所示，我们从`WikipediaLoader`加载数据。
 
 ```python
 # %% load wikipedia article on Alan Turing
@@ -9932,11 +10334,11 @@ doc = loader.load()
 page_content = doc[0].page_content
 ```
 
-**清单 7.80**     Pydantic AI：人物详情提取：维基百科内容（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py`）
+**清单 7.80** Pydantic AI：人物详情提取：维基百科内容（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py`）
 
-我们想向人工智能之父之一艾伦·图灵致敬，因此选择他作为例子。我们将关于他的维基百科文章内容存储在变量 `page_content` 中。
+我们想向人工智能之父之一艾伦·图灵致敬，因此选择他作为例子。我们将关于他的维基百科文章内容存储在变量`page_content`中。
 
-我们希望以结构化的方式提取相关信息，如清单 7.81 中所示的 pydantic 模型所定义。我们将该模型命名为 `PersonDetails`，字典的键在其中定义。
+我们希望以结构化的方式提取相关信息，如清单 7.81 中所示的 pydantic 模型所定义。我们将该模型命名为`PersonDetails`，字典的键在其中定义。
 
 ```python
 # %% define pydantic model
@@ -9947,9 +10349,7 @@ class PersonDetails(BaseModel):
     achievements: list[str] = Field(description="A list of achievements of the person")
 ```
 
-**清单 7.81**     Pydantic AI：人物详情提取：Pydantic 模型（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py`）
-
-
+**清单 7.81** Pydantic AI：人物详情提取：Pydantic 模型（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py`）
 
 我们希望以定义的格式（`date_born`、`date_died`）提取相关的日期信息；提取相关的`publications`；并将`achievements`提取为列表。
 
@@ -9974,33 +10374,34 @@ result.data.model_dump()
   'Pioneered work in mathematical biology and morphogenesis']}
 ```
 
-**代码清单 7.82**     Pydantic AI：人物详情提取（来源：07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py）
+**代码清单 7.82** Pydantic AI：人物详情提取（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_intro.py`）
 
 我们创建了一个 Pydantic 智能体实例，并在其中传入了与我们的 Pydantic 类`PersonDetails`对应的`result_type`。运行智能体并将其输出存储在`result`中后，我们查看了`model_dump`。它运行得非常完美。所有相关信息都按照我们的要求被提取出来了。
 
 在下一节中，我们将介绍智能体系统的监控，这对于理解其复杂的交互是必要的。
 
-## 7.9    监控智能体系统
+## 7.9 监控智能体系统
 
 一个复杂的智能体系统会导致智能体之间的多次交互。监控这些交互相当困难。为了解决这个问题，开发了不同的服务，可用于调试你的智能体、跟踪项目成本以及评估你的系统。
 
 在本节中，我们将讨论几种监控选项。我们将首先研究 AgentOps，然后再介绍 Logfire。
 
-### 7.9.1    AgentOps
+### 7.9.1 AgentOps
 
 AgentOps 提供慷慨的免费套餐，因此如果你只是想测试它，无需付费。
 
 你可以通过 pip 或 uv 安装 AgentOps：
 
-*   `pip install agentops`
+* `pip install agentops`
+* `uv add agentops`
 
-*   `uv add agentops`
+与所有服务一样，你必须先创建一个账户。为此，请访问[`www.agentops.ai/`](https://www.agentops.ai/)并创建一个账户。然后，创建一个 API 密钥并将其保存在 `.env` 文件中，如下所示：
 
-与所有服务一样，你必须先创建一个账户。为此，请访问[`www.agentops.ai/`](https://www.agentops.ai/)并创建一个账户。然后，创建一个 API 密钥并将其保存在.env 文件中，如下所示：
+
 
 `AGENTOPS_API_KEY=…`
 
-很好！软件包和 API 密钥都已就绪，我们可以在项目中使用它们了。我们将重构第 7.5.1 节中的代码，以启用对我们智能体系统的监控。你可以在 07_AgenticSystems\ag2\60_ag2_conversation_agentops.py 中找到该脚本。首先，我们在代码清单 7.83 中加载所需的包。
+很好！软件包和 API 密钥都已就绪，我们可以在项目中使用它们了。我们将重构第 7.5.1 节中的代码，以启用对我们智能体系统的监控。你可以在`07_AgenticSystems\ag2\60_ag2_conversation_agentops.py`中找到该脚本。首先，我们在代码清单 7.83 中加载所需的包。
 
 ```python
 #%% packages
@@ -10019,7 +10420,7 @@ logging.basicConfig(
 )
 ```
 
-**代码清单 7.83**     AgentOps 包（来源：07_AgenticSystems\ag2\60_ag2_conversation_agentops.py）
+**代码清单 7.83** AgentOps 包（来源：`07_AgenticSystems\ag2\60_ag2_conversation_agentops.py`）
 
 这些包大多是老相识了，但有一个新的是`logging`。通过`logging.basicConfig`，我们可以将日志级别设置为`DEBUG`。这个级别使我们能够观察分配给智能体的调用。
 
@@ -10063,7 +10464,7 @@ jack = FlatEarthAgent()
 alice = ScientistAgent()
 ```
 
-**代码清单 7.84**     AgentOps：智能体定义（来源：07_AgenticSystems\ag2\60_ag2_conversation_agentops.py）
+**代码清单 7.84** AgentOps：智能体定义（来源：`07_AgenticSystems\ag2\60_ag2_conversation_agentops.py`）
 
 我们必须以稍微不同的方式设置智能体，并将它们包装到一个类中。该类获得了装饰器`@track_agent`，这使我们能够监控这些智能体。智能体类有一个`completion`方法，用于执行 LLM 调用并返回 LLM 响应。随后，创建了这些智能体的实例`jack`和`alice`。
 
@@ -10085,7 +10486,7 @@ make_flat_earth_argument()
 respond_with_science()
 ```
 
-**代码清单 7.85**     AgentOps：记录操作（来源：07_AgenticSystems\ag2\60_ag2_conversation_agentops.py）
+**代码清单 7.85** AgentOps：记录操作（来源：`07_AgenticSystems\ag2\60_ag2_conversation_agentops.py`）
 
 这些函数用`@record_action`包装，它会跟踪事件。我们在定义函数之后调用它们。
 
@@ -10096,7 +10497,7 @@ respond_with_science()
 agentops.end_session(end_state="Success")
 ```
 
-**代码清单 7.86**     AgentOps：会话结束（来源：07_AgenticSystems\ag2\60_ag2_conversation_agentops.py）
+**代码清单 7.86** AgentOps：会话结束（来源：`07_AgenticSystems\ag2\60_ag2_conversation_agentops.py`）
 
 现在，我们可以从命令行运行完整的脚本。导航到脚本所在的文件夹并运行以下命令：
 
@@ -10106,10 +10507,7 @@ agentops.end_session(end_state="Success")
 
 ![AgentOps：会话深入分析](img/img-f7.18.html)
 
-**图 7.18**     AgentOps：会话深入分析
-
-
-
+**图 7.18** AgentOps：会话深入分析
 
 在顶部，你可以看到会话的总时长（11.99 秒）；结束状态（成功）；以及使用的框架（`autogen`、`openai` 等）。此外，还展示了一些关于主机系统的信息。向下滚动以查看会话回放，如 图 7.19 所示。
 
@@ -10119,9 +10517,9 @@ agentops.end_session(end_state="Success")
 
 ![AgentOps：会话回放](img/img-f7.19.html)
 
-**图 7.19**     AgentOps：会话回放
+**图 7.19** AgentOps：会话回放
 
-### 7.9.2    Logfire
+### 7.9.2 Logfire
 
 Logfire 是一个用于智能体系统的监控平台。其仪表板简洁而强大。让我们通过访问 [`logfire.pydantic.dev/`](https://logfire.pydantic.dev/) 并创建一个账户来实际体验 Logfire。
 
@@ -10129,7 +10527,7 @@ Logfire 是一个用于智能体系统的监控平台。其仪表板简洁而强
 
 ![Logfire：新项目](img/img-f7.20.html)
 
-**图 7.20**     Logfire：新项目
+**图 7.20** Logfire：新项目
 
 在这种情况下，我们可以在 [`logfire.pydantic.dev/bertgollnick/-/projects`](https://logfire.pydantic.dev/bertgollnick/-/projects) 找到我们所有的项目。
 
@@ -10175,7 +10573,7 @@ import logfire
 logfire.configure() 
 ```
 
-**代码清单 7.87**     Logfire 集成（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_logfire.py`）
+**代码清单 7.87** Logfire 集成（来源：`07_AgenticSystems\pydantic_ai\pydantic_ai_logfire.py`）
 
 我们完成了！运行脚本，你将在 Logfire 仪表板中看到监控结果，如 图 7.21 所示。
 
@@ -10183,9 +10581,9 @@ logfire.configure()
 
 ![Logfire：项目日志记录（来源：https://logfire.pydantic.dev/bertgollnick/person-details）](img/img-f7.21.html)
 
-**图 7.21**     Logfire：项目日志记录（来源：[`logfire.pydantic.dev/bertgollnick/person-details`](https://logfire.pydantic.dev/bertgollnick/person-details)）
+**图 7.21** Logfire：项目日志记录（来源：[`logfire.pydantic.dev/bertgollnick/person-details`](https://logfire.pydantic.dev/bertgollnick/person-details)）
 
-## 7.10    总结
+## 7.10 总结
 
 在这一关键章节中，我们开启了对生成式 AI 中动态智能体系统的探索，剖析了当今使用的基本组件和类型。让我们简要回顾一下本章涵盖的内容。
 
@@ -10201,7 +10599,7 @@ logfire.configure()
 
 在本章中，你对 AI 智能体的多样化格局有了深刻的理解。现在，你已经掌握了关于智能体系统是什么、它们能做什么以及如何实现和监控它们的知识。
 
-# 8    部署
+# 8 部署
 
 启动发射序列。
 
@@ -10217,22 +10615,19 @@ logfire.configure()
 
 在 第 8.3 节 中，我们将开发一个独立应用程序，然后借助不同的提供商将其部署到互联网上。在 第 8.4 节 中，我们将描述将应用程序部署到名为 Heroku 的服务提供商所需的所有步骤。另一个提供商——Streamlit——在 第 8.5 节 中介绍。最后，第 8.6 节 描述了将应用程序部署到 Render 的过程。
 
-## 8.1    部署架构
+## 8.1 部署架构
 
 图 8.1 展示了可用于此类数据交换的不同协议。最常用的是 REST API；本书不涵盖 GraphQL 或 gRPC 等替代方案。
 
 ![服务器与用户之间的交互](img/img-f8.1.html)
 
-**图 8.1**     服务器与用户之间的交互
-
-
-
+**图 8.1** 服务器与用户之间的交互
 
 让我们从不同的部署架构开始深入探讨。图 8.2 展示了基于前后端一体服务器的简单部署的常见设置，以及涉及独立前后端服务器的更灵活但更复杂的设置。
 
 ![部署选项](img/img-f8.2.html)
 
-**图 8.2**     部署选项
+**图 8.2** 部署选项
 
 让我们更详细地探讨这两种不同的方法，如下所示：
 
@@ -10252,15 +10647,17 @@ logfire.configure()
 
     这种方法的优点是具有相当好的可扩展性，并且更容易更新和维护。这种方法的挑战包括需要一些额外的服务器基础设施和更多的设置工作。
 
-## 8.2    部署策略
+## 8.2 部署策略
 
 与部署架构无关，必须建立从用户到服务器的数据流。这些数据通常基于 REST API 进行传输，REST API 是软件系统通过 HTTP 方法在互联网上进行通信的一种方式。
+
+
 
 这种方法使得客户端应用程序（如用户的网络浏览器或移动应用程序）与后端服务器之间的交互成为可能。在该服务器上，运行着 AI 模型以及呈现吸引人的前端所需的一切。
 
 你将在第 8.2.1 节中详细了解什么是 REST API。在部署过程中，你需要平衡我们在第 8.2.2 节中涵盖的不同优先级。本章关于部署策略的内容以第 8.2.3 节中的一个编码示例结束，其中我们将 REST API 部署到我们的本地系统。
 
-### 8.2.1    REST API 开发
+### 8.2.1 REST API 开发
 
 但是为什么我们需要 REST API？嗯，用户通过浏览器或移动设备上的其他用户界面与应用程序交互。在这个过程中，浏览器将用户输入发送到托管后端逻辑的服务器。此上下文中的用户输入可能包括点击按钮或通过文本字段或其他表单发送信息。
 
@@ -10268,7 +10665,7 @@ logfire.configure()
 
 ![REST API 使用的 HTTP 方法](img/img-f8.3.html)
 
-**图 8.3**     REST API 使用的 HTTP 方法
+**图 8.3** REST API 使用的 HTTP 方法
 
 浏览器通过 REST API 向服务器发送请求。最典型的请求方法是 `GET` 或 `POST`。然后从服务器获取数据，并以 JavaScript 对象表示法（JSON）数据的形式返回给用户的浏览器。
 
@@ -10282,27 +10679,25 @@ logfire.configure()
 
 通过 HTTP 方法进行的数据交换确保了数据交换的一致性和平台无关性。
 
-### 8.2.2    部署优先级
+### 8.2.2 部署优先级
 
 部署 AI 应用程序是在多个相互竞争的优先级之间进行平衡的行为。为确保成功部署，你应该仔细权衡以下因素：
 
-*   用户便利性
+* **用户便利性**
 
-    部署必须优先考虑最终用户的使用简便性。这个因素包括用户友好的界面、快速的响应时间以及与现有工作流程的无缝集成。如果用户发现应用程序直观且响应迅速，他们更有可能采用它。然而，为用户便利性进行优化有时会导致更高的成本或增加的技术复杂性。
+  部署必须优先考虑最终用户的使用简便性。这个因素包括用户友好的界面、快速的响应时间以及与现有工作流程的无缝集成。如果用户发现应用程序直观且响应迅速，他们更有可能采用它。然而，为用户便利性进行优化有时会导致更高的成本或增加的技术复杂性。
 
-*   可扩展性
+* **可扩展性**
 
-    可扩展性确保应用程序能够处理不断增加的用户数量或更大的工作负载，而不会导致性能下降。为可扩展性构建的部署可以随着需求增长而扩展，但通常需要先进的基础设施，例如负载均衡器或分布式服务器。这些主题超出了本书的范围。
+  可扩展性确保应用程序能够处理不断增加的用户数量或更大的工作负载，而不会导致性能下降。为可扩展性构建的部署可以随着需求增长而扩展，但通常需要先进的基础设施，例如负载均衡器或分布式服务器。这些主题超出了本书的范围。
 
-    通过 Amazon Web Services (AWS)、Google Cloud 或 Microsoft Azure 等云平台，你可以通过 REST API 部署软件即服务（SaaS）解决方案。云提供商使系统能够处理数千个并发请求。然而，这种可扩展性可能会带来更高的财务和技术成本。其他提供商包括 Heroku、Streamlit 或 Render，我们将在本章后面讨论。
+  通过 Amazon Web Services (AWS)、Google Cloud 或 Microsoft Azure 等云平台，你可以通过 REST API 部署软件即服务（SaaS）解决方案。云提供商使系统能够处理数千个并发请求。然而，这种可扩展性可能会带来更高的财务和技术成本。其他提供商包括 Heroku、Streamlit 或 Render，我们将在本章后面讨论。
 
-*   技术复杂性
+* **技术复杂性**
 
+  部署的技术复杂性取决于所选的架构、工具和框架。虽然更简单的解决方案（如部署在 Streamlit.io Community Cloud 上）更易于管理，但它们可能缺乏高级功能，例如多用户身份验证、健壮的状态管理或水平扩展。
 
-
-部署的技术复杂性取决于所选的架构、工具和框架。虽然更简单的解决方案（如部署在 Streamlit.io Community Cloud 上）更易于管理，但它们可能缺乏高级功能，例如多用户身份验证、健壮的状态管理或水平扩展。
-
-更复杂的架构使用微服务进行部署。应用程序不是作为一个巨大的单体应用，而是被分解成许多小而易于管理的部分，各部分之间有清晰的接口。微服务允许模块化和灵活性，但可能需要容器化（通常基于 Docker）、编排（通常使用 Kubernetes）和网络方面的专业知识。
+  更复杂的架构使用微服务进行部署。应用程序不是作为一个巨大的单体应用，而是被分解成许多小而易于管理的部分，各部分之间有清晰的接口。微服务允许模块化和灵活性，但可能需要容器化（通常基于 Docker）、编排（通常使用 Kubernetes）和网络方面的专业知识。
 
 ### 成本
 
@@ -10443,11 +10838,6 @@ from pred_conv import predict_conversation
 
 让我们继续设置 API，如清单 8.5 所示。
 
-
-
-```
-# REST API 端点
-
 ```python
 #%% 创建应用
 app = FastAPI()
@@ -10469,7 +10859,7 @@ def predict_endpoint(parameters: Prompt):
     return result 
 ```
 
-**清单 8.5**     REST API 端点（来源：`08_Deployment\rest_api\main.py`）
+**清单 8.5** REST API 端点（来源：`08_Deployment\rest_api\main.py`）
 
 首先，我们将创建一个 `FastAPI` 实例。这个 `app` 对象是 API 的入口点。pydantic 模型 `Prompt` 定义了输入参数及其类型。在本例中，我们将使用 `prompt` 和 `number_of_turns`。两者都将作为字符串传递。
 
@@ -10483,7 +10873,7 @@ if __name__ == '__main__':
     uvicorn.run("main:app", reload=True) 
 ```
 
-**清单 8.6**     REST API 服务器运行（来源：`08_Deployment\rest_api\main.py`）
+**清单 8.6** REST API 服务器运行（来源：`08_Deployment\rest_api\main.py`）
 
 `if __name__ == '__main__'` 这行代码是一个常见的 Python 构造，用于确保某些代码仅在脚本直接运行时才执行。当脚本作为模块在另一个脚本中导入时，此代码不会运行。在本例中，我们希望直接从命令行运行它。
 
@@ -10495,7 +10885,7 @@ if __name__ == '__main__':
 python main.py 
 ```
 
-你将看到 清单 8.7 所示的结果。
+你将看到清单 8.7 所示的结果。
 
 ```
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
@@ -10505,7 +10895,9 @@ INFO:     Waiting for application startup.
 INFO:     Application startup complete. 
 ```
 
-**清单 8.7**     REST API 服务器启动输出（来源：`08_Deployment\rest_api\main.py`）
+
+
+**清单 8.7** REST API 服务器启动输出（来源：`08_Deployment\rest_api\main.py`）
 
 太棒了！REST API 已在本地系统上启动并运行；IP 地址 `127.0.0.1` 指向你的本地计算机。API 正在端口 `8000` 上等待请求。
 
@@ -10525,7 +10917,7 @@ INFO:     Application startup complete.
 
 ![Postman：与 API 端点 "predict" 的交互](img/img-f8.4.html)
 
-**图 8.4**     Postman：与 API 端点 "predict" 的交互
+**图 8.4** Postman：与 API 端点 "predict" 的交互
 
 点击发送后，请求被发送到 API。API 的响应显示在屏幕底部。HTTP 响应 `200` 表示请求已成功处理。我们还可以检查 API 的输出，它是一个包含聊天历史记录的列表。
 
@@ -10535,13 +10927,10 @@ INFO:     Application startup complete.
 
 在部署任何内容之前，我们需要一个想要与世界分享的应用程序。我们将开发一个基于由两个代理组成的智能体系统的应用程序。这两个代理自主工作并讨论一个有争议的话题。下一个问题是选择哪个框架来开发 Web 应用程序。为了快速原型设计，我们通常使用 Streamlit。但首先，让我们看看一些其他框架：
 
-*   **Streamlit** 是一个用于快速原型设计的轻量级框架。凭借内置的滑块、按钮和图表等小部件，Streamlit 非常适合数据科学家快速开发概念验证（POC）。
-
-*   **Gradio** 专注于机器学习模型。它也允许以最小的努力创建用户友好的 Web 界面。
-
-*   **Dash** 构建在 Flask 和 React 之上。它旨在创建具有交互式小部件的分析型 Web 应用程序。
-
-*   **Panel** 是另一个用于创建仪表板和 Web 应用程序的框架。
+* **Streamlit** 是一个用于快速原型设计的轻量级框架。凭借内置的滑块、按钮和图表等小部件，Streamlit 非常适合数据科学家快速开发概念验证（POC）。
+* **Gradio** 专注于机器学习模型。它也允许以最小的努力创建用户友好的 Web 界面。
+* **Dash** 构建在 Flask 和 React 之上。它旨在创建具有交互式小部件的分析型 Web 应用程序。
+* **Panel** 是另一个用于创建仪表板和 Web 应用程序的框架。
 
 我们将在 Streamlit 中构建我们的示例。这个用于创建交互式 Web 应用程序的开源 Python 库设置简单，不需要详细的 Web 开发知识。你可以用 Python 创建 Web 应用程序，而不需要任何关于 HTML、CSS 或 JavaScript 的特定知识。
 
@@ -10552,25 +10941,22 @@ INFO:     Application startup complete.
 Streamlit 的另一个显著限制是其缺乏状态管理，尤其是在构建更复杂的应用程序时。Streamlit 应用程序本质上是无状态的，这意味着每次交互（如按钮点击或滑块更改）都会从头到尾重新运行整个脚本。由于脚本重新运行，可能不需要重复执行的计算会被不必要地执行，这会导致服务器负载增加。
 
 我们将开发一个简单的 Streamlit 应用程序并将其部署到 Streamlit。图 8.5 展示了本节结束时我们将得到的 Web 应用程序。将动态创建一个 Web 服务器，允许我们访问该页面。
-```
-
-
 
 我们的应用在页面底部设有一个主要输入框，用户可以在此输入要辩论的主题。还有一些其他设置可供调整。这些设置包括两个智能体之间的对话轮次以及两个智能体的风格，在本例中，分别称为人物 A 和人物 B。
 
 现在，让我们开发一个应用，以便后续部署到不同的平台。我们的应用基于 Streamlit。要使用 Streamlit，你只需通过以下命令安装它：
 
 ```
-uv add streamlit 
+uv add streamlit
 ```
 
 ![Streamlit 应用：前端界面](img/img-f8.5.html)
 
-**图 8.5**     Streamlit 应用：前端界面
+**图 8.5** Streamlit 应用：前端界面
 
 后端逻辑主要基于我们在第 7 章讨论 AG2 时开发的一个脚本（`07_AgenticSystems\ag2\20_ag2_conversation.py`）。
 
-如果你熟悉 Streamlit，可以借此机会尝试自己开发这个应用。如果不熟悉，别担心，我们将一起编写代码。最终的脚本可以在`08_Deployment\self_contained_app.py`中找到。
+如果你熟悉 Streamlit，可以借此机会尝试自己开发这个应用。如果不熟悉，别担心，我们将一起编写代码。最终的脚本可以在 `08_Deployment\self_contained_app.py` 中找到。
 
 首先，使用代码清单 8.8 中所示的代码加载相关包。
 
@@ -10581,24 +10967,24 @@ from dotenv import load_dotenv, find_dotenv
 import os
 #%% load the environment variables
 load_dotenv(find_dotenv(usecwd=True))
-import streamlit as st 
+import streamlit as st
 ```
 
-**代码清单 8.8**     Streamlit 应用“争议性辩论”：包（来源：`08_Deployment\self_contained_app.py`）
+**代码清单 8.8** Streamlit 应用“争议性辩论”：包（来源：`08_Deployment\self_contained_app.py`）
 
-我们将使用 AG2 和`ConversableAgent`来设置将要进行辩论的两个智能体。Streamlit 以其常用的别名`st`导入，这将在后续为我们节省时间。
+我们将使用 AG2 和 `ConversableAgent` 来设置将要进行辩论的两个智能体。Streamlit 以其常用的别名 `st` 导入，这将在后续为我们节省时间。
 
-智能体在实例化时，需要关于大语言模型、温度和 API 密钥的配置详情。所有这些信息都通过一个名为`llm_config`的对象传递，如代码清单 8.9 所示，我们稍后会将其传递给智能体。
+智能体在实例化时，需要关于大语言模型、温度和 API 密钥的配置详情。所有这些信息都通过一个名为 `llm_config` 的对象传递，如代码清单 8.9 所示，我们稍后会将其传递给智能体。
 
 ```python
 #%% LLM config
 llm_config = {"config_list": [
     {"model": "gpt-4o-mini", 
      "temperature": 0.9, 
-     "api_key": os.environ.get("OPENAI_API_KEY")}]} 
+     "api_key": os.environ.get("OPENAI_API_KEY")}]}
 ```
 
-**代码清单 8.9**     Streamlit 应用“争议性辩论”：LLM 配置（来源：`08_Deployment\ self_contained_app.py`）
+**代码清单 8.9** Streamlit 应用“争议性辩论”：LLM 配置（来源：`08_Deployment\self_contained_app.py`）
 
 好的，现在是时候用 Streamlit 创建我们的第一个组件了，如代码清单 8.10 所示。组件是一种预定义的功能，用于创建遵循通用设计模式并能以最少代码提供良好功能的输入或输出。
 
@@ -10607,12 +10993,12 @@ st.title("Controversial Debate")
 
 prompt = st.chat_input("Enter a topic to debate about:")
 if prompt:
-    st.header(f"Topic: {prompt}") 
+    st.header(f"Topic: {prompt}")
 ```
 
-**代码清单 8.10**     Streamlit 应用“争议性辩论”：用户提示（来源：`08_Deployment\self_contained_app.py`）
+**代码清单 8.10** Streamlit 应用“争议性辩论”：用户提示（来源：`08_Deployment\self_contained_app.py`）
 
-要创建应用的标题，我们可以调用`st.title`。要辩论的主题通过一个显示在页面底部的聊天输入框传递。这个输入框使用了一个名为`st.chat_input`的预定义组件。
+要创建应用的标题，我们可以调用 `st.title`。要辩论的主题通过一个显示在页面底部的聊天输入框传递。这个输入框使用了一个名为 `st.chat_input` 的预定义组件。
 
 代码清单 8.11 展示了可以隐藏或展开的设置区域。
 
@@ -10635,12 +11021,12 @@ with st.expander("Conversation Settings"):
             "Choose style for second speaker:",
             ["Friendly", "Neutral", "Unfriendly"],
             key="style_b"
-        ) 
+        )
 ```
 
-**代码清单 8.11**     Streamlit 应用“争议性辩论”：设置（来源：`08_Deployment\ self_contained_app.py`）
+**代码清单 8.11** Streamlit 应用“争议性辩论”：设置（来源：`08_Deployment\self_contained_app.py`）
 
-在设置中，定义了两个智能体的行为。由于我们希望两个智能体之间有清晰的视觉分隔，我们将使用`st.columns`创建两列。风格仅限于“友好”、“中立”和“不友好”。用户可以从单选按钮中选择风格，该按钮由`st.radio`创建。
+在设置中，定义了两个智能体的行为。由于我们希望两个智能体之间有清晰的视觉分隔，我们将使用 `st.columns` 创建两列。风格仅限于“友好”、“中立”和“不友好”。用户可以从单选按钮中选择风格，该按钮由 `st.radio` 创建。
 
 现在，我们想处理这些输入。代码清单 8.12 展示了智能体的设置。
 
@@ -10674,38 +11060,38 @@ if prompt:
     result = person_a.initiate_chat(
         recipient=person_b, 
         message=prompt, 
-        max_turns=number_of_turns) 
+        max_turns=number_of_turns)
 ```
 
-**代码清单 8.12**     Streamlit 应用“争议性辩论”：智能体设置（来源：`08_Deployment\self_contained_app.py`）
+**代码清单 8.12** Streamlit 应用“争议性辩论”：智能体设置（来源：`08_Deployment\self_contained_app.py`）
 
-一旦有了`prompt`，两个智能体就会通过`ConversableAgent`实例化。在其定义中，我们传递了它们关于辩论主题的立场信息，以及用户可以调整的风格。智能体的名称被设置为`"user"`和`"ai"`是有原因的。稍后，当我们将消息渲染到屏幕时，如果使用了这些默认名称，Streamlit 已经具有一些预定义的行为。
+一旦有了 `prompt`，两个智能体就会通过 `ConversableAgent` 实例化。在其定义中，我们传递了它们关于辩论主题的立场信息，以及用户可以调整的风格。智能体的名称被设置为 `"user"` 和 `"ai"` 是有原因的。稍后，当我们将消息渲染到屏幕时，如果使用了这些默认名称，Streamlit 已经具有一些预定义的行为。
 
-智能体创建后，人物 A 开始对话并向人物 B 发起交流。聊天内容存储在一个名为`result`的对象中。
+智能体创建后，人物 A 开始对话并向人物 B 发起交流。聊天内容存储在一个名为 `result` 的对象中。
 
 代码清单 8.13 中的代码片段展示了如何以视觉上吸引人的方式将聊天讨论渲染到屏幕上。
 
 ```python
- messages = result.chat_history
-    for message in messages:
-        name = message["name"]
-        if name == "user":
-            with st.container():
-                col1, col2 = st.columns([3, 7])
-                with col2:
-                    with st.chat_message(name=name): 
-                        st.write(message["content"])
-        else:
-            with st.container():
-                col1, col2 = st.columns([7, 3])
-                with col1:
-                    with st.chat_message(name=name):
-                        st.write(message["content"]) 
+messages = result.chat_history
+for message in messages:
+    name = message["name"]
+    if name == "user":
+        with st.container():
+            col1, col2 = st.columns([3, 7])
+            with col2:
+                with st.chat_message(name=name): 
+                    st.write(message["content"])
+    else:
+        with st.container():
+            col1, col2 = st.columns([7, 3])
+            with col1:
+                with st.chat_message(name=name):
+                    st.write(message["content"])
 ```
 
-**代码清单 8.13**     Streamlit 应用“争议性辩论”：聊天消息（来源：`08_Deployment\self_contained_app.py`）
+**代码清单 8.13** Streamlit 应用“争议性辩论”：聊天消息（来源：`08_Deployment\self_contained_app.py`）
 
-`messages`从`chat_history`中提取。然后，在循环中处理每条消息。提取消息所有者的`name`，并根据消息所有者，将`chat_message`显示在左侧或右侧。
+`messages` 从 `chat_history` 中提取。然后，在循环中处理每条消息。提取消息所有者的 `name`，并根据消息所有者，将 `chat_message` 显示在左侧或右侧。
 
 就是这样！我们为智能体对话创建了一个漂亮的前端界面。让我们通过运行应用来检查它的外观以及一切是否正常工作。
 
@@ -10717,10 +11103,8 @@ streamlit run self_contained_app.py
 You can now view your Streamlit app in your browser.
 
   Local URL: http://localhost:8501
-  Network URL: http://192.168.179.16:8501 
+  Network URL: http://192.168.179.16:8501
 ```
-
-
 
 此命令将启动一个 Web 服务器，并在你的默认浏览器中打开该 URL。访问该 URL 后，你应该能看到之前在图 8.5 中展示的 Web 应用。你可以试用该应用，并为智能体提供不同的争议性话题进行讨论。
 
@@ -10730,11 +11114,11 @@ You can now view your Streamlit app in your browser.
 
 Heroku 是一个流行的服务，它简化了 AI 应用的部署和管理。Heroku 以其对开发者友好的界面而闻名，并且与 Git 有简单的集成。Heroku 使开发者能够以最小的运维开销进行部署。其理念是，你提供代码，而服务则处理基础设施的复杂性，如服务器设置和扩展，从而让你能够专注于应用开发。
 
-Python 是其支持的语言之一，所以我们已经准备就绪。第一步，你需要在[`signup.heroku.com/`](https://signup.heroku.com/)上创建一个账户。
+Python 是其支持的语言之一，所以我们已经准备就绪。第一步，你需要在 [`signup.heroku.com/`](https://signup.heroku.com/) 上创建一个账户。
 
 每个应用的运行都需要成本，即使只有几分钱，因此你必须添加支付信息。只有这样，你才能继续创建新应用。
 
-我们将从第 8.4.1 节创建一个新应用开始。我们的开发是在本地进行的，因此我们需要下载并配置一个命令行界面（CLI），这将在第 8.4.2 节中完成。部署过程包括几个步骤：创建`app.py`脚本（第 8.4.3 节）、执行配置文件设置（第 8.4.4 节）、定义环境变量（第 8.4.5 节）以及处理 Python 环境（第 8.4.6 节）。届时，我们可以在本地检查部署情况（第 8.4.7 节）。一旦所有检查都通过并正常工作，我们就可以将应用部署到 Heroku，如第 8.4.8 节所述。作为清理步骤，在第 8.4.9 节中，你将学习如何停止你的应用程序。
+我们将从第 8.4.1 节创建一个新应用开始。我们的开发是在本地进行的，因此我们需要下载并配置一个命令行界面（CLI），这将在第 8.4.2 节中完成。部署过程包括几个步骤：创建 `app.py` 脚本（第 8.4.3 节）、执行配置文件设置（第 8.4.4 节）、定义环境变量（第 8.4.5 节）以及处理 Python 环境（第 8.4.6 节）。届时，我们可以在本地检查部署情况（第 8.4.7 节）。一旦所有检查都通过并正常工作，我们就可以将应用部署到 Heroku，如第 8.4.8 节所述。作为清理步骤，在第 8.4.9 节中，你将学习如何停止你的应用程序。
 
 ### 8.4.1 创建新应用
 
@@ -10744,9 +11128,11 @@ Python 是其支持的语言之一，所以我们已经准备就绪。第一步�
 
 **图 8.6** Heroku：创建新应用
 
-你必须填写`App name`字段和`Location`字段。选择`United States`或`Europe`，然后点击`Create app`。
+你必须填写 `App name` 字段和 `Location` 字段。选择 `United States` 或 `Europe`，然后点击 `Create app`。
 
 ### 8.4.2 下载并配置 CLI
+
+
 
 你还需要在系统上安装一个 CLI。对于这一步，请访问[`devcenter.heroku.com/articles/getting-started-with-python#set-up`](https://devcenter.heroku.com/articles/getting-started-with-python#set-up)。根据你的平台，有多种 CLI 选项可供选择。
 
@@ -10770,9 +11156,9 @@ heroku git:remote -a controversial-debate
 
 现在，你已经链接到远程仓库，可以继续创建所需的文件了。
 
-### 8.4.3 创建`app.py`文件
+### 8.4.3 创建 `app.py` 文件
 
-第一个文件是我们的实际应用文件，我们将其命名为`app.py`。这个文件将在其他配置文件中被引用。清单 8.15 展示了完整的应用文件。
+第一个文件是我们的实际应用文件，我们将其命名为 `app.py`。这个文件将在其他配置文件中被引用。清单 8.15 展示了完整的应用文件。
 
 ```
 #%% packages
@@ -10862,25 +11248,25 @@ if __name__ == "__main__":
 
 **清单 8.15** Heroku 应用文件（来源：`08_Deployment\heroku_app\app.py`）
 
-对`08_Deployment\self_contained_app.py`做了一些小的修改。最重要的变化是，现在一个`main()`函数包含了应用逻辑。当文件运行时，会调用此函数。
+对 `08_Deployment\self_contained_app.py` 做了一些小的修改。最重要的变化是，现在一个 `main()` 函数包含了应用逻辑。当文件运行时，会调用此函数。
 
 我们可以继续设置一些配置文件，这些文件将告诉 Heroku 加载什么以及如何加载。
 
 ### 8.4.4 Procfile 设置
 
-我们需要设置一个`procfile`（进程文件），这是一个在 Web 应用中使用的特殊文件，特别是在 Heroku 等平台上，用于指定应执行哪些命令来启动我们的应用程序。
+我们需要设置一个 `procfile`（进程文件），这是一个在 Web 应用中使用的特殊文件，特别是在 Heroku 等平台上，用于指定应执行哪些命令来启动我们的应用程序。
 
-Heroku 应如何处理应用的详细信息在`Procfile`中定义，内容如下：
+Heroku 应如何处理应用的详细信息在 `Procfile` 中定义，内容如下：
 
 ```
 web: streamlit run app.py --server.port=$PORT --server.headless=true 
 ```
 
-为了测试，请创建一个内容相同的名为`Procfile.windows`的文件（假设你在 Windows 上工作）。如果你在 Linux 或 MacOS 上工作，则不需要此步骤。
+为了测试，请创建一个内容相同的名为 `Procfile.windows` 的文件（假设你在 Windows 上工作）。如果你在 Linux 或 MacOS 上工作，则不需要此步骤。
 
 ### 8.4.5 环境变量
 
-我们的应用依赖于 OpenAI，因此我们需要提供一个 API 密钥。在终端中，我们可以使用`heroku config:set`后跟键名及其值的映射来定义环境变量：
+我们的应用依赖于 OpenAI，因此我们需要提供一个 API 密钥。在终端中，我们可以使用 `heroku config:set` 后跟键名及其值的映射来定义环境变量：
 
 ```
 heroku config:set OPENAI_API_KEY=… 
@@ -10898,13 +11284,11 @@ OPENAI_API_KEY: sk-proj-…
 
 ### 8.4.6 Python 环境
 
+该应用程序需要一个独立的 Python 环境，并包含所有必需的包。我们将在 `requirements.txt` 文件中设置所需的包，然后基于此创建一个环境，步骤如下：
 
+1.  创建 `requirements.txt` 文件
 
-该应用程序需要一个独立的 Python 环境，并包含所有必需的包。我们将在`requirements.txt`文件中设置所需的包，然后基于此创建一个环境，步骤如下：
-
-1.  创建`requirements.txt`文件
-
-    创建一个名为`requirements.txt`的文件，内容如下：
+    创建一个名为 `requirements.txt` 的文件，内容如下：
 
     `streamlit`
 
@@ -10914,21 +11298,21 @@ OPENAI_API_KEY: sk-proj-…
 
 2.  设置环境
 
-    该环境名为`.venv`，可通过以下命令创建：
+    该环境名为 `.venv`，可通过以下命令创建：
 
     `python -m venv .venv`
 
-    创建后，你必须通过进入 scripts 文件夹并调用`activate`来激活环境。
+    创建后，你必须通过进入 scripts 文件夹并调用 `activate` 来激活环境。
 
 3.  安装包
 
-    你需要通过`pip`在此新环境中安装这些包：
+    你需要通过 `pip` 在此新环境中安装这些包：
 
     `pip install -r requirements.txt`
 
 ### 8.4.7 本地检查结果
 
-在部署到远程服务器之前，你应该在本地检查设置。为此，请结合`Procfile.windows`调用`heroku local`，如清单 8.16 所示。如果你使用 Mac 或 Linux，请使用 procfile。
+在部署到远程服务器之前，你应该在本地检查设置。为此，请结合 `Procfile.windows` 调用 `heroku local`，如清单 8.16 所示。如果你使用 Mac 或 Linux，请使用 procfile。
 
 ```
 heroku local --port 5006 -f Procfile.windows
@@ -10941,13 +11325,13 @@ heroku local --port 5006 -f Procfile.windows
 
 **清单 8.16** Heroku 本地服务器启动
 
-此命令将启动一个 Web 服务器。输出将显示你需要导航到的本地 URL 以检查结果。如果我们访问`http://localhost:5006`，我们将看到正在运行的应用程序。
+此命令将启动一个 Web 服务器。输出将显示你需要导航到的本地 URL 以检查结果。如果我们访问 `http://localhost:5006`，我们将看到正在运行的应用程序。
 
 太棒了！还剩最后一步：我们需要通过 Heroku 部署到 Web 并检查结果。
 
 ### 8.4.8 部署到 Heroku
 
-在 Visual Studio Code (VS Code)中，默认分支名为`main`^([[ 1 ]](footnotes.html_ftn-fn08_01))。我们必须使用`git add`命令暂存文件，如下所示：
+在 Visual Studio Code (VS Code) 中，默认分支名为 `main`^([[ 1 ]](footnotes.html_ftn-fn08_01))。我们必须使用 `git add` 命令暂存文件，如下所示：
 
 ```
 git add . 
@@ -10959,7 +11343,7 @@ git add .
 git commit -m "first commit" 
 ```
 
-最后，我们可以使用`git push`将这些更改推送到 Heroku，如清单 8.17 所示。
+最后，我们可以使用 `git push` 将这些更改推送到 Heroku，如清单 8.17 所示。
 
 ```
 git push heroku main
@@ -10982,7 +11366,7 @@ To https://git.heroku.com/controversial-debate.git
 
 **清单 8.17** Heroku 应用部署
 
-CLI 会通知你应用部署的位置。请访问该 URL 以检查结果。在我们的例子中，我们的 URL 是`https://controversial-debate-2b07aaccb7d3.herokuapp.com/`。（请不要尝试使用此链接；我们已经停止了该服务。）请访问你自己的 URL，在浏览器中查看结果。图 8.7 展示了我们本地部署的应用程序的结果。
+CLI 会通知你应用部署的位置。请访问该 URL 以检查结果。在我们的例子中，我们的 URL 是 `https://controversial-debate-2b07aaccb7d3.herokuapp.com/`。（请不要尝试使用此链接；我们已经停止了该服务。）请访问你自己的 URL，在浏览器中查看结果。图 8.7 展示了我们本地部署的应用程序的结果。
 
 以“地球是平的”为主题，两个智能体开始了它们的讨论。
 
@@ -11024,7 +11408,7 @@ CLI 会通知你应用部署的位置。请访问该 URL 以检查结果。在�
 
 管理 GitHub 超出了本书的范围，因此我们只会粗略地概述你需要采取的步骤。如果你不熟悉 GitHub 和 Git 仓库，我们强烈建议你学习这项技能，它对于现实项目中的几乎所有工作流程都至关重要。一个很好的资源是《Git: Project Management for Developers and DevOps Teams》（[`www.sap-press.com/git_5555/`](https://www.sap-press.com/git_5555/)）。
 
-首先，在[`github.com/`](https://github.com/)创建一个仓库。创建空仓库后，你必须通过`git clone`将其克隆到本地。
+首先，在[`github.com/`](https://github.com/)创建一个仓库。创建空仓库后，你必须通过 `git clone` 将其克隆到本地。
 
 以下文件必须包含在仓库中：
 
@@ -11032,13 +11416,13 @@ CLI 会通知你应用部署的位置。请访问该 URL 以检查结果。在�
 
 *   `requirements.txt`
 
-将文件复制到该文件夹后，你必须`commit`并`push`更改回 GitHub 仓库。导航到你的 GitHub 仓库，如图 8.10 所示。
+将文件复制到该文件夹后，你必须 `commit` 并 `push` 更改回 GitHub 仓库。导航到你的 GitHub 仓库，如图 8.10 所示。
 
 ![用于部署到 Streamlit 的 GitHub 仓库](img/img-f8.10.html)
 
 **图 8.10** 用于部署到 Streamlit 的 GitHub 仓库
 
-现在，你应该有一个`app.py`和一个`requirements.txt`。`.devcontainer`文件夹稍后将由服务自动创建。
+现在，你应该有一个 `app.py` 和一个 `requirements.txt`。`.devcontainer` 文件夹稍后将由服务自动创建。
 
 ### 8.5.2 创建新应用
 
@@ -11048,6 +11432,8 @@ CLI 会通知你应用部署的位置。请访问该 URL 以检查结果。在�
 
 **图 8.11** Streamlit：你的应用来源
 
+
+
 我们将使用第一个选项：从 GitHub 部署公共应用。虽然称为公共应用，但你确实有一些选项可以在之后将应用限制为特定用户。图 8.12 显示了部署应用必须定义的参数。
 
 ![Streamlit：部署应用](img/img-f8.12.html)
@@ -11056,39 +11442,37 @@ CLI 会通知你应用部署的位置。请访问该 URL 以检查结果。在�
 
 首先，你必须提供 GitHub URL。请记住，你提供的不是 GitHub 仓库的 URL，而是 GitHub 仓库中`app.py`文件的 URL。此外，你必须定义一个应用 URL。这是你的应用可以被找到的地方。目前，只需确保该域名可用。
 
-
-
 我们不能跳过高级设置，因为我们的应用依赖于 API 密钥。由于我们的智能体使用 OpenAI 模型，请点击“高级设置”来配置密钥。图 8.13 展示了如何提供密钥。
 
 ![Streamlit：高级设置](img/img-f8.13.html)
 
-**图 8.13**     Streamlit：高级设置
+**图 8.13** Streamlit：高级设置
 
-在“Secrets”部分，我们必须传入我们的 API 密钥。请从你的 `.env` 文件中复制密钥。重要的是，此时密钥需要用引号括起来，因此你应该这样包裹你的密钥：`"my_secret_key"`。点击“Save”。
+在“Secrets”部分，我们必须传入我们的 API 密钥。请从你的`.env`文件中复制密钥。重要的是，此时密钥需要用引号括起来，因此你应该这样包裹你的密钥：`"my_secret_key"`。点击“Save”。
 
-回到“Deploy an app”界面，点击“Deploy”按钮确认你的设置。此步骤将启动部署过程，然后启动应用。之后，应用将通过遵循 `https://<yourappname>.streamlit.app/` 格式的地址上线。
+回到“Deploy an app”界面，点击“Deploy”按钮确认你的设置。此步骤将启动部署过程，然后启动应用。之后，应用将通过遵循`https://<yourappname>.streamlit.app/`格式的地址上线。
 
 恭喜！你已成功使用 Streamlit 部署了你的第一个应用！
 
 ## 8.6 使用 Render 进行部署
 
-Render 是另一个易于使用的部署服务。我们将使用其免费套餐进行示例部署。步骤与其他框架类似。首先，在 [`render.com/`](https://render.com/) 创建一个账户。然后，通过选择“Deploy a Web Service”来启动部署过程，如图 8.14 所示。
+Render 是另一个易于使用的部署服务。我们将使用其免费套餐进行示例部署。步骤与其他框架类似。首先，在[`render.com/`](https://render.com/)创建一个账户。然后，通过选择“Deploy a Web Service”来启动部署过程，如图 8.14 所示。
 
 ![Render：选择服务](img/img-f8.14.html)
 
-**图 8.14**     Render：选择服务
+**图 8.14** Render：选择服务
 
 你必须将部署服务链接到你的 GitHub 仓库。对于此步骤，请导航到你自己的 GitHub 仓库，并将 URL 复制到剪贴板。然后，将此 URL 粘贴到 Render 部署中，如图 8.15 所示。
 
 ![Render：连接到 GitHub 仓库](img/img-f8.15.html)
 
-**图 8.15**     Render：连接到 GitHub 仓库
+**图 8.15** Render：连接到 GitHub 仓库
 
 可以在 Render 配置页面上指定更多参数，但对于我们的简单案例，我们可以坚持使用默认值。你可能想要更改的参数包括：
 
 *   Region：你可以选择一个靠近用户的区域。
 *   Root directory：默认是仓库的根文件夹。
-*   Build command：由于我们使用的是 `requirements.txt`，我们可以坚持使用默认的安装命令 `pip install -r requirements.txt`。
+*   Build command：由于我们使用的是`requirements.txt`，我们可以坚持使用默认的安装命令`pip install -r requirements.txt`。
 
 你必须按以下方式定义启动命令：
 
@@ -11100,7 +11484,7 @@ streamlit run app.py --server.port $PORT --server.headless true
 
 ![Render：选择实例类型](img/img-f8.16.html)
 
-**图 8.16**     Render：选择实例类型
+**图 8.16** Render：选择实例类型
 
 对于像我们这样的小型测试，我们建议选择“Free”实例。此实例在不活动一段时间后会自动关闭，这对我们目前来说是可以接受的。
 
@@ -11108,13 +11492,13 @@ streamlit run app.py --server.port $PORT --server.headless true
 
 ![Render：环境变量](img/img-f8.17.html)
 
-**图 8.17**     Render：环境变量
+**图 8.17** Render：环境变量
 
-API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 `.env` 文件中已经定义的那样。
+API 密钥的设置很简单。只需定义名称和相应的密钥，就像在`.env`文件中已经定义的那样。
 
 一切就绪，我们可以通过点击“Deploy app”来启动部署过程。在随后的仪表板中，你可以实时观看部署过程，包括所有包的安装过程。
 
-几分钟后，你的应用将通过遵循 `https://<your-app-name>.onrender.com` 格式的 URL 上线。
+几分钟后，你的应用将通过遵循`https://<your-app-name>.onrender.com`格式的 URL 上线。
 
 ## 8.7 总结
 
@@ -11160,11 +11544,9 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 衡量进步的指标被称为 OOMs（数量级）。采用这种衡量方式的原因是，正如我们已经看到的，进步的许多方面本质上是指数级的，因此 OOMs 与对数尺度相关。OOMs 随时间变化而显示。
 
-
-
 算法进步可进一步细分为“解除束缚”和“效率提升”。“解除束缚”指的是移除那些限制模型效能或潜力的自我施加或系统性约束。“效率提升”则有多重含义：包括推理效率和训练效率的提升。例如，Aschenbrenner 提到了样本效率的改进，这可能带来算法层面的提升，使模型能够从更有限（更少）的数据中学习。
 
-在撰写本文时，OpenAI 最新的模型 `o3` 已发布。该模型是其 `o1` “推理”模型的后续版本。借助 `o3`，OpenAI 声称在特定条件下能够实现通用人工智能（AGI）。
+在撰写本文时，OpenAI 最新的模型`o3`已发布。该模型是其`o1`“推理”模型的后续版本。借助`o3`，OpenAI 声称在特定条件下能够实现通用人工智能（AGI）。
 
 随着推理能力的增强，例如私有思维链（CoT），AGI 能够进行自我事实核查，这使得模型能够提前规划并改进自身的推理能力。这种能力会导致推理时间增加，但在处理复杂任务时，其准确性可获得显著提升。
 
@@ -11184,9 +11566,9 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 人们付出了巨大努力来改进模型性能，使得幻觉现象变得不那么频繁。研究人员开发了一种称为“上下文依从性”的指标，用于衡量事实准确性以及模型提供了上下文中未包含的输出（闭域幻觉）的情况。
 
-许多模型的上下文依从性得分接近 1。例如，`Claude-3.5 Sonnet` 以 0.97 的得分被评为最佳闭源模型。`Llama-3.1 405B Instruct` 作为最佳开源模型，也取得了相同的 0.97 分。
+许多模型的上下文依从性得分接近 1。例如，`Claude-3.5 Sonnet`以 0.97 的得分被评为最佳闭源模型。`Llama-3.1 405B Instruct`作为最佳开源模型，也取得了相同的 0.97 分。
 
-对于研究人员定义的中等长度上下文（介于 5,000 到 25,000 个 token 之间），像 `Google Gemini-1.5-Flash` 这样的最佳模型达到了 1.0 的得分，这意味着未发现任何幻觉。
+对于研究人员定义的中等长度上下文（介于 5,000 到 25,000 个 token 之间），像`Google Gemini-1.5-Flash`这样的最佳模型达到了 1.0 的得分，这意味着未发现任何幻觉。
 
 ### 9.2.2 偏见
 
@@ -11224,7 +11606,7 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 训练的最后一步是人工反馈。采取这一步是为了进一步改进模型。其技术术语是基于人类反馈的强化学习（`RLHF`）。该技术涉及利用人类反馈来微调模型，使其输出更好地符合人类偏好或期望。
 
-`RLHF` 中的偏见可能存在于提供反馈的人群构成中。理想情况下，他们应该能很好地代表模型所服务的更广泛人群。
+`RLHF`中的偏见可能存在于提供反馈的人群构成中。理想情况下，他们应该能很好地代表模型所服务的更广泛人群。
 
 科学家们发现，人类审核者更喜欢更长的模型输出，即使输出内容在客观上并未改变。纯粹的响应长度增加被视为模型改进，而非其他特征的提升。
 
@@ -11242,15 +11624,13 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 ### 9.2.5 可解释性与透明度
 
-
-
 强大的能力往往伴随着较低的可解释性，如图 9.3 所示，其中包含了多种不同的机器学习算法。虽然简单算法具有很高的可解释性，但它们的性能通常较低。例如，线性回归相对简单，人类很容易理解模型为何得出某些结论。但线性回归的性能远不及神经网络，而大型语言模型正是神经网络中一个杰出的代表。这些模型极其强大，但与此同时，解释其结果并理解它们如何得出这些结果变得十分困难。
 
 ![可解释性与复杂性/性能的关系](img/img-f9.3.html)
 
-**图 9.3**     可解释性与复杂性/性能的关系
+**图 9.3** 可解释性与复杂性/性能的关系
 
-### 9.2.6    破解大型语言模型
+### 9.2.6 破解大型语言模型
 
 大型语言模型极其强大，甚至能够提供有害输出，例如制造毒品、隐藏尸体或抢劫银行的说明。模型开发者投入了大量精力来检测有害的用户查询，以防止模型生成有害内容。诱骗模型输出被禁止内容的过程被称为“越狱”。
 
@@ -11258,7 +11638,7 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 ![使用 MathPrompt 破解大型语言模型](img/img-f9.4.html)
 
-**图 9.4**     使用 MathPrompt 破解大型语言模型
+**图 9.4** 使用 MathPrompt 破解大型语言模型
 
 在这种方法中，一个有害提示会返回安全输出，这是预期的结果。但研究人员发现，大型语言模型的安全机制可以通过将有害提示编码为数学形式来绕过。他们展示了许多最先进的模型都显示出很高的攻击成功率。
 
@@ -11268,23 +11648,23 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 ![基于 ArtPrompt 的破解方法](img/img-f9.5.html)
 
-**图 9.5**     基于 ArtPrompt 的破解方法
+**图 9.5** 基于 ArtPrompt 的破解方法
 
 在这种方法中，有害词汇不会直接传递给大型语言模型，而是被编码为 ASCII 艺术。这种方法同样可以欺骗大型语言模型并产生有害输出。
 
-## 9.3    监管发展
+## 9.3 监管发展
 
 监管发展正开始着手解决这些问题和挑战。例如，欧盟的《人工智能法案》是一项重要的立法举措，旨在根据风险水平对人工智能系统进行监管。像大型语言模型这样的高风险应用将面临更严格的要求。
 
 目前尚不清楚是否会进行广泛的监管，或者经济、政府和军事利益是否会占据主导地位并阻碍监管。
 
-## 9.4    通用人工智能与超级人工智能
+## 9.4 通用人工智能与超级人工智能
 
 通用人工智能（AGI）指的是一种能够在广泛任务和领域中理解、学习和应用知识的人工智能。与针对特定任务进行优化的专用（狭义）人工智能不同，通用人工智能旨在展现出通用的认知能力。图 9.6 展示了人工智能能力随时间可能的增长路径。
 
 ![人工智能能力随时间的变化](img/img-f9.6.html)
 
-**图 9.6**     人工智能能力随时间的变化
+**图 9.6** 人工智能能力随时间的变化
 
 在撰写本文时，大多数研究人员同意我们尚未达到通用人工智能。在可预见的未来，关于是否已达到通用人工智能的激烈辩论仍将持续。不断改进的模型，如最近发布的 OpenAI o3 模型，及其在推理方面的进一步提升，将使这场辩论更加激烈。
 
@@ -11294,9 +11674,13 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 我们是否能够实现超级人工智能，目前仍是一个悬而未决的问题。无论如何，我们正生活在一个非凡的时代，见证着一场革命。通用人工智能和超级人工智能只是人工智能辩论中的极端案例。许多较小的步骤仍需迈出，这些步骤将在短期内影响我们的生活。虽然预测未来很困难，但思考所有可能的路径仍然很有趣。
 
-## 9.5    近期的人工智能系统
+## 9.5 近期的人工智能系统
 
 根据 OpenAI 的说法，人工智能分为五个阶段：第一级以聊天机器人为主，人工智能用于对话语言。在第二级，推理模型可以达到人类水平的问题解决能力。智能体系统代表第三级。在第四级，人工智能系统可以支持发明等创造性任务，并有效地充当创新者。在第五级，人工智能系统可以模仿并完成整个组织的工作。届时，价值数十亿美元的公司可能由一个人（一人独角兽公司）甚至无人（零人独角兽公司）领导。我们觉得这一前景既迷人又令人恐惧。
+
+
+
+# 技术成熟度曲线与人工智能未来
 
 思考未来技术的一种有效方式是技术成熟度曲线——由咨询公司 Gartner 开发并推广。技术成熟度曲线描述了新技术通常如何经历不同的发展阶段。
 
@@ -11310,13 +11694,11 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 ![我们的人工智能技术成熟度曲线预测](img/img-f9.7.html)
 
-**图 9.7**     我们的人工智能技术成熟度曲线预测
+**图 9.7** 我们的人工智能技术成熟度曲线预测
 
 其他已经成熟的技术包括精准农业和法律行业的人工智能。法律行业拥有标准化的文本和框架，是大型语言模型大放异彩的理想舞台。围绕自动驾驶的炒作已经消失。我们看到这个领域有很多失望，因为过于乐观的预测引发了无法实现的期望。因此，我们可能接近甚至已经度过了幻灭低谷期，希望我们能在不久的将来看到自动驾驶。
 
 同样，配送无人机在几年前也非常热门，但现实并未达到预期。目前，几乎没有人谈论配送无人机。我们预计这项技术将稳步发展，并在中期实现市场化。
-
-
 
 一些技术，如脑机接口，已经获得了大量媒体关注。我们可能正处于该领域炒作周期的顶峰。但我们看到，该领域要被广泛采用，仍需克服许多技术和监管障碍，而这可能要等到遥远的未来。
 
@@ -11324,31 +11706,31 @@ API 密钥的设置很简单。只需定义名称和相应的密钥，就像在 
 
 机器人技术的巨大飞跃展示了其将带来的可能性。但我们认为，目前的期望被夸大了，将会令人失望。尽管如此，由于进展极其迅速，我们预计这项技术将在不到 5 年内达到生产力高原。
 
-## 9.6    有用资源
+## 9.6 有用资源
 
 我们希望本书是你旅程的起点，而非终点。在本节中，我们将提供一些资源，以帮助你保持信息更新并理解本书中介绍的概念。
 
-*   在线课程
+- **在线课程**
 
-    我们通常通过 Udemy、O'Reilly 或 Packt 提供的在线课程进行学习。你甚至可以查看这些平台上的课程。其他免费平台，如 DeepLearning.AI（[`deeplearning.ai/`](https://deeplearning.ai/)），提供最新内容，通常非常简洁，是学习新框架或概念的绝佳资源。
+  我们通常通过 Udemy、O'Reilly 或 Packt 提供的在线课程进行学习。你甚至可以查看这些平台上的课程。其他免费平台，如 DeepLearning.AI（[`deeplearning.ai/`](https://deeplearning.ai/)），提供最新内容，通常非常简洁，是学习新框架或概念的绝佳资源。
 
-*   文章
+- **文章**
 
-    Daily.dev（[`daily.dev/`](https://daily.dev/)）是一个 Chrome 插件。通过这个插件，你会看到根据你的偏好量身定制的有趣编程文章。该系统会根据你的反馈进行学习，以改进其推荐。我们还想推荐 Medium（[`medium.com/?tag=data-science`](https://medium.com/?tag=data-science)），在那里你可以找到许多关于数据科学和人工智能的文章。
+  Daily.dev（[`daily.dev/`](https://daily.dev/)）是一个 Chrome 插件。通过这个插件，你会看到根据你的偏好量身定制的有趣编程文章。该系统会根据你的反馈进行学习，以改进其推荐。我们还想推荐 Medium（[`medium.com/?tag=data-science`](https://medium.com/?tag=data-science)），在那里你可以找到许多关于数据科学和人工智能的文章。
 
-*   YouTube
+- **YouTube**
 
-    YouTube 上有许多有趣的讨论和教程。我们用它来了解最新进展。
+  YouTube 上有许多有趣的讨论和教程。我们用它来了解最新进展。
 
-*   通讯
+- **通讯**
 
-    我们也阅读一些通讯以保持信息更新。我们可以推荐“The Batch”，这是 DeepLearning.AI 的一份通讯，Andrew Ng 在其中撰写关于人工智能最新新闻的文章。
+  我们也阅读一些通讯以保持信息更新。我们可以推荐“The Batch”，这是 DeepLearning.AI 的一份通讯，Andrew Ng 在其中撰写关于人工智能最新新闻的文章。
 
 总的来说，当深入一个新主题时，你可能会淹没在包或框架开发者提供的在线课程、文章或文档中。一个重要的步骤是快速从精心准备的课程转向你自己的项目。只有当你尝试自己创建一个实现时，你才能发现理解中的缺失环节。
 
 人类历史上从未有过进步如此之快的时代；学习新技能从未如此重要。或者换一种更积极的说法：登上技术之巅从未如此容易。
 
-## 9.7    总结
+## 9.7 总结
 
 在本章中，我们窥探了水晶球，试图预测生成式 AI 的未来发展。
 
@@ -11368,694 +11750,688 @@ Bert Gollnick 是一位专注于可再生能源的高级数据科学家。多年
 
 # 索引
 
-↓**A**  ↓**B**  ↓**C**  ↓**D**  ↓**E**  ↓**F**  ↓**G**  ↓**H**  ↓**I**  ↓**J**  ↓**K**  ↓**L**  ↓**M**  ↓**N**  ↓**O**  ↓**P**  ↓**Q**  ↓**R**  ↓**S**  ↓**T**  ↓**U**  ↓**V**  ↓**W**  ↓**Z**   
+↓**A** ↓**B** ↓**C** ↓**D** ↓**E** ↓**F** ↓**G** ↓**H** ↓**I** ↓**J** ↓**K** ↓**L** ↓**M** ↓**N** ↓**O** ↓**P** ↓**Q** ↓**R** ↓**S** ↓**T** ↓**U** ↓**V** ↓**W** ↓**Z**
+
+**A ⇑**
+
+- AG2 [[→ 第 7.2 节]](#07_002.html_i07_06) [[→ 第 7.5 节]](#07_005.html_i07_25)
+- 两个智能体 [[→ 第 7.5 节]](#07_005.html_i07_26)
+- 使用工具 [[→ 第 7.5 节]](#07_005.html_i07_28)
+- 智能体系统 [[→ 第 7.1 节]](#07_001.html_i07_00)
+- 智能体 RAG [[→ 第 7.3 节]](#07_003.html_i07_13)
+- 监控 [[→ 第 7.9 节]](#07_009.html_i07_50)
+- 简单 [[→ 第 7.3 节]](#07_003.html_i07_12)
+- AgentOps [[→ 第 7.9 节]](#07_009.html_i07_51)
+- AI 智能体 [[→ 第 7.1 节]](#07_001.html_i07_01)
+- 对齐问题 [[→ 第 7.6 节]](#07_006.html_i07_42)
+- AlphaGo [[→ 第 1.4 节]](#01_004.html_i01_26)
+- 亚马逊网络服务 (AWS) [[→ 第 5.6 节]](#05_006.html_i05_59)
+- 答案忠实度 [[→ 第 6.5 节]](#06_005.html_i06_45)
+- 答案相关性 [[→ 第 6.5 节]](#06_005.html_i06_46)
+- Apache 2.0 许可证 [[→ 第 5.8 节]](#05_008.html_i05_70)
+- API 密钥 [[→ 第 3.2 节]](#03_002.html_i03_13)
+- 通用人工智能 (AGI) [[→ 第 1.1 节]](#01_001.html_i01_09) [[→ 第 9.1 节]](#09_001.html_i09_00) [[→ 第 9.4 节]](#09_004.html_i09_16)
+- 人工智能 (AI) [[→ 第 1.1 节]](#01_001.html_i01_00)
+  - 算法改进 [[→ 第 1.2 节]](#01_002.html_i01_15)
+  - 计算能力 [[→ 第 1.2 节]](#01_002.html_i01_12)
+  - 数据集规模 [[→ 第 1.2 节]](#01_002.html_i01_13)
+  - 投资 [[→ 第 1.2 节]](#01_002.html_i01_14)
+  - 近期发展 [[→ 第 9.5 节]](#09_005.html_i09_19)
+- 人工超级智能 (ASI) [[→ 第 9.1 节]](#09_001.html_i09_01) [[→ 第 9.4 节]](#09_004.html_i09_17)
+- ArtPrompt [[→ 第 9.2 节]](#09_002.html_i09_15)
+- 异步服务器网关接口 (ASGI) [[→ 第 8.2 节]](#08_002.html_i08_12)
+
+**B ⇑**
+
+- 条形图 [[→ 第 2.4 节]](#02_004.html_i02_13)
+- Base64 [[→ 第 3.2 节]](#03_002.html_i03_18)
+- BERT [[→ 第 1.5 节]](#01_005.html_i01_33) [[→ 第 2.5 节]](#02_005.html_i02_15) [[→ 第 5.5 节]](#05_005.html_i05_42) [[→ 第 5.5 节]](#05_005.html_i05_47)
+- 蓝队测试 [[→ 第 7.6 节]](#07_006.html_i07_44)
+- BM25 [[→ 第 6.3 节]](#06_003.html_i06_25) [[→ 第 6.3 节]](#06_003.html_i06_27)
+
+**C ⇑**
+
+- 思维链 (CoT) [[→ 第 3.10 节]](#03_010.html_i03_47) [[→ 第 4.3 节]](#04_003.html_i04_15)
+- 链 [[→ 第 3.7 节]](#03_007.html_i03_34)
+  - 并行 [[→ 第 3.7 节]](#03_007.html_i03_36)
+  - 路由器 [[→ 第 3.7 节]](#03_007.html_i03_37)
+  - 简单顺序 [[→ 第 3.7 节]](#03_007.html_i03_35)
+  - 带记忆 [[→ 第 3.7 节]](#03_007.html_i03_39)
+- 字符编码标准 [[→ 第 5.4 节]](#05_004.html_i05_23)
+- 聊天机器人竞技场 [[→ 第 3.4 节]](#03_004.html_i03_28)
+- ChatGPT [[→ 第 1.1 节]](#01_001.html_i01_01)
+- ChatPromptTemplates [[→ 第 3.6 节]](#03_006.html_i03_32)
+- Chroma 数据库 [[→ 第 5.6 节]](#05_006.html_i05_55) [[→ 第 5.8 节]](#05_008.html_i05_73)
+  - 数据检索 [[→ 第 5.7 节]](#05_007.html_i05_66)
+  - 分块 [[→ 第 5.2 节]](#05_002.html_i05_05) [[→ 第 7.3 节]](#07_003.html_i07_15)
+- 计算机视觉 [[→ 第 5.5 节]](#05_005.html_i05_34)
+- 上下文遵循性 [[→ 第 9.2 节]](#09_002.html_i09_07)
+- 上下文丰富性 [[→ 第 6.3 节]](#06_003.html_i06_35)
+- 上下文精确度 [[→ 第 6.5 节]](#06_005.html_i06_43)
+- 上下文相关性 [[→ 第 6.5 节]](#06_005.html_i06_42)
+- 上下文窗口 [[→ 第 5.4 节]](#05_004.html_i05_19)
+- 卷积神经网络 (CNNs) [[→ 第 3.1 节]](#03_001.html_i03_04)
+- 余弦相似度 [[→ 第 5.7 节]](#05_007.html_i05_63)
+- CrewAI [[→ 第 7.2 节]](#07_002.html_i07_07) [[→ 第 7.6 节]](#07_006.html_i07_31)
+  - 智能体 [[→ 第 7.6 节]](#07_006.html_i07_33) [[→ 第 7.6 节]](#07_006.html_i07_39)
+  - 协作 [[→ 第 7.6 节]](#07_006.html_i07_35)
+  - 组件 [[→ 第 7.6 节]](#07_006.html_i07_32)
+  - 文件交互 [[→ 第 7.6 节]](#07_006.html_i07_38)
+  - 项目适配 [[→ 第 7.6 节]](#07_006.html_i07_37)
+  - 安全练习 [[→ 第 7.6 节]](#07_006.html_i07_41)
+  - 入门项目 [[→ 第 7.6 节]](#07_006.html_i07_36)
+  - 任务 [[→ 第 7.6 节]](#07_006.html_i07_34) [[→ 第 7.6 节]](#07_006.html_i07_40)
+- Cursor [[→ 第 1.8 节]](#01_008.html_i01_46)
+- 自定义分块 [[→ 第 5.4 节]](#05_004.html_i05_27)
+
+**D ⇑**
+
+- 数据加载 [[→ 第 5.2 节]](#05_002.html_i05_04)
+- 数据处理 [[→ 第 5.8 节]](#05_008.html_i05_76)
+- 数据检索 [[→ 第 5.7 节]](#05_007.html_i05_61)
+- 数据存储 [[→ 第 5.6 节]](#05_006.html_i05_52)
+- 深蓝 [[→ 第 1.4 节]](#01_004.html_i01_24)
+- 深度学习 [[→ 第 1.1 节]](#01_001.html_i01_07) [[→ 第 1.3 节]](#01_003.html_i01_17)
+- DeepMind [[→ 第 1.4 节]](#01_004.html_i01_25)
+- 分隔符 [[→ 第 4.1 节]](#04_001.html_i04_07)
+- 稠密向量搜索 [[→ 第 6.3 节]](#06_003.html_i06_23)
+- 部署 [[→ 第 8.1 节]](#08_001.html_i08_00)
+  - 架构 [[→ 第 8.1 节]](#08_001.html_i08_01)
+  - Heroku [[→ 第 8.4 节]](#08_004.html_i08_17)
+  - 本地部署 [[→ 第 8.2 节]](#08_002.html_i08_07)
+  - 预测函数 [[→ 第 8.2 节]](#08_002.html_i08_08)
+  - 优先级 [[→ 第 8.2 节]](#08_002.html_i08_06)
+  - Render [[→ 第 8.6 节]](#08_006.html_i08_31)
+  - 策略 [[→ 第 8.2 节]](#08_002.html_i08_04)
+  - Streamlit [[→ 第 8.5 节]](#08_005.html_i08_27)
+- 直接偏好优化 (DPO) [[→ 第 3.10 节]](#03_010.html_i03_53)
+- 直接提示 [[→ 第 3.9 节]](#03_009.html_i03_44)
+- 距离矩阵 [[→ 第 5.4 节]](#05_004.html_i05_25)
+- Distil-Whisper 模型 [[→ 第 3.2 节]](#03_002.html_i03_16)
+- 文档对象 [[→ 第 5.8 节]](#05_008.html_i05_72)
+
+**E ⇑**
 
-A ⇑
+- Eliza [[→ 第 3.1 节]](#03_001.html_i03_01)
+- 嵌入 [[→ 第 5.2 节]](#05_002.html_i05_06) [[→ 第 5.5 节]](#05_005.html_i05_31) [[→ 第 7.3 节]](#07_003.html_i07_16)
+- 嵌入向量 [[→ 第 5.1 节]](#05_001.html_i05_02)
+- 集成学习 [[→ 第 4.4 节]](#04_004.html_i04_18)
+- 环境变量 [[→ 第 3.2 节]](#03_002.html_i03_10)
+- 训练周期 [[→ 第 1.3 节]](#01_003.html_i01_21)
 
-AG2 [[→ 第 7.2 节]](#07_002.html_i07_06) [[→ 第 7.5 节]](#07_005.html_i07_25)
+**F ⇑**
 
-两个智能体 [[→ 第 7.5 节]](#07_005.html_i07_26)
+- 事实正确性 [[→ 第 6.5 节]](#06_005.html_i06_44)
+- FastAPI [[→ 第 8.2 节]](#08_002.html_i08_11)
+- FastText [[→ 第 5.5 节]](#05_005.html_i05_41)
+- 小样本学习 [[→ 第 4.1 节]](#04_001.html_i04_12)
+- 小样本提示 [[→ 第 4.2 节]](#04_002.html_i04_14)
+- 基于文件的存储 [[→ 第 5.6 节]](#05_006.html_i05_54)
+- 填空任务 [[→ 第 1.5 节]](#01_005.html_i01_34) [[→ 第 2.5 节]](#02_005.html_i02_14)
+- 固定大小分块 [[→ 第 5.4 节]](#05_004.html_i05_21)
+- Flask [[→ 第 8.2 节]](#08_002.html_i08_10)
+- 前后端架构 [[→ 第 8.1 节]](#08_001.html_i08_03)
 
-使用工具 [[→ 第 7.5 节]](#07_005.html_i07_28)
+**G ⇑**
 
-智能体系统 [[→ 第 7.1 节]](#07_001.html_i07_00)
+- 门控循环单元 (GRUs) [[→ 第 3.1 节]](#03_001.html_i03_07)
+- gemma2 [[→ 第 6.2 节]](#06_002.html_i06_12)
+- GitHub Copilot [[→ 第 1.8 节]](#01_008.html_i01_47)
+- GitHub 仓库 [[→ 第 8.5 节]](#08_005.html_i08_29) [[→ 第 8.6 节]](#08_006.html_i08_33)
+- GloVe [[→ 第 5.5 节]](#05_005.html_i05_40)
+- Google Gemini [[→ 第 9.2 节]](#09_002.html_i09_09)
+- GPT-3 [[→ 第 1.1 节]](#01_001.html_i01_08)
+- 图形语法方法 [[→ 第 5.5 节]](#05_005.html_i05_45)
+- 图表 [[→ 第 5.5 节]](#05_005.html_i05_32)
 
-智能体 RAG [[→ 第 7.3 节]](#07_003.html_i07_13)
 
-监控 [[→ 第 7.9 节]](#07_009.html_i07_50)
 
-简单 [[→ 第 7.3 节]](#07_003.html_i07_12)
+# G
 
-AgentOps [[→ 第 7.9 节]](#07_009.html_i07_51)
+## Groq
 
-AI 智能体 [[→ 第 7.1 节]](#07_001.html_i07_01)
+[[→ 第 3.2 节]](#03_002.html_i03_11) [[→ 第 3.2 节]](#03_002.html_i03_14) [[→ 第 6.2 节]](#06_002.html_i06_07) [[→ 第 7.4 节]](#07_004.html_i07_20)
 
-对齐问题 [[→ 第 7.6 节]](#07_006.html_i07_42)
+# H
 
-AlphaGo [[→ 第 1.4 节]](#01_004.html_i01_26)
+## Haystack
 
-亚马逊网络服务 (AWS) [[→ 第 5.6 节]](#05_006.html_i05_59)
+[[→ 第 7.2 节]](#07_002.html_i07_05)
 
-答案忠实度 [[→ 第 6.5 节]](#06_005.html_i06_45)
+## Heroku
 
-答案相关性 [[→ 第 6.5 节]](#06_005.html_i06_46)
+[[→ 第 8.4 节]](#08_004.html_i08_18)
 
-Apache 2.0 许可证 [[→ 第 5.8 节]](#05_008.html_i05_70)
+- `app.py` 文件 [[→ 第 8.4 节]](#08_004.html_i08_21)
+- 创建应用 [[→ 第 8.4 节]](#08_004.html_i08_19)
+- 部署 [[→ 第 8.4 节]](#08_004.html_i08_24)
+- 安装 CLI [[→ 第 8.4 节]](#08_004.html_i08_20)
+- `Procfile` 设置 [[→ 第 8.4 节]](#08_004.html_i08_22)
+- 停止应用 [[→ 第 8.4 节]](#08_004.html_i08_26)
 
-API 密钥 [[→ 第 3.2 节]](#03_002.html_i03_13)
+## Hugging Face
 
-通用人工智能 (AGI) [[→ 第 1.1 节]](#01_001.html_i01_09) [[→ 第 9.1 节]](#09_001.html_i09_00) [[→ 第 9.4 节]](#09_004.html_i09_16)
+[[→ 第 2.1 节]](#02_001.html_i02_04) [[→ 第 5.8 节]](#05_008.html_i05_69)
 
-人工智能 (AI) [[→ 第 1.1 节]](#01_001.html_i01_00)
+## 窄人工智能模型
 
-算法改进 [[→ 第 1.2 节]](#01_002.html_i01_15)
+[[→ 第 2.1 节]](#02_001.html_i02_05)
 
-计算能力 [[→ 第 1.2 节]](#01_002.html_i01_12)
+## 人在回路 (HITL)
 
-数据集规模 [[→ 第 1.2 节]](#01_002.html_i01_13)
+[[→ 第 7.5 节]](#07_005.html_i07_27)
 
-投资 [[→ 第 1.2 节]](#01_002.html_i01_14)
+# I
 
-近期发展 [[→ 第 9.5 节]](#09_005.html_i09_19)
+## 推理
 
-人工超级智能 (ASI) [[→ 第 9.1 节]](#09_001.html_i09_01) [[→ 第 9.4 节]](#09_004.html_i09_17)
+[[→ 第 1.3 节]](#01_003.html_i01_22)
 
-ArtPrompt [[→ 第 9.2 节]](#09_002.html_i09_15)
+# J
 
-异步服务器网关接口 (ASGI) [[→ 第 8.2 节]](#08_002.html_i08_12)
+## JSON
 
-B ⇑
+[[→ 第 2.6 节]](#02_006.html_i02_18)
 
-条形图 [[→ 第 2.4 节]](#02_004.html_i02_13)
+# K
 
-Base64 [[→ 第 3.2 节]](#03_002.html_i03_18)
+## 卡尼曼，丹尼尔
 
-BERT [[→ 第 1.5 节]](#01_005.html_i01_33) [[→ 第 2.5 节]](#02_005.html_i02_15) [[→ 第 5.5 节]](#05_005.html_i05_42) [[→ 第 5.5 节]](#05_005.html_i05_47)
+[[→ 第 4.1 节]](#04_001.html_i04_09)
 
-蓝队测试 [[→ 第 7.6 节]](#07_006.html_i07_44)
+## 关键词搜索算法
 
-BM25 [[→ 第 6.3 节]](#06_003.html_i06_25) [[→ 第 6.3 节]](#06_003.html_i06_27)
+[[→ 第 6.3 节]](#06_003.html_i06_21)
 
-C ⇑
+## 知识截止日期
 
-思维链 (CoT) [[→ 第 3.10 节]](#03_010.html_i03_47) [[→ 第 4.3 节]](#04_003.html_i04_15)
+[[→ 第 3.4 节]](#03_004.html_i03_29)
 
-链 [[→ 第 3.7 节]](#03_007.html_i03_34)
+## Kwargs
 
-并行 [[→ 第 3.7 节]](#03_007.html_i03_36)
+[[→ 第 5.3 节]](#05_003.html_i05_11)
 
-路由器 [[→ 第 3.7 节]](#03_007.html_i03_37)
+# L
 
-简单顺序 [[→ 第 3.7 节]](#03_007.html_i03_35)
+## LangChain
 
-带记忆 [[→ 第 3.7 节]](#03_007.html_i03_39)
+[[→ 第 2.2 节]](#02_002.html_i02_06) [[→ 第 3.2 节]](#03_002.html_i03_12) [[→ 第 5.3 节]](#05_003.html_i05_07) [[→ 第 5.4 节]](#05_004.html_i05_28)
 
-字符编码标准 [[→ 第 5.4 节]](#05_004.html_i05_23)
+- 嵌入 [[→ 第 5.5 节]](#05_005.html_i05_50)
+- Hub [[→ 第 3.6 节]](#03_006.html_i03_33)
 
-聊天机器人竞技场 [[→ 第 3.4 节]](#03_004.html_i03_28)
+## LangChain 表达式语言 (LCEL)
 
-ChatGPT [[→ 第 1.1 节]](#01_001.html_i01_01)
+[[→ 第 3.7 节]](#03_007.html_i03_38)
 
-ChatPromptTemplates [[→ 第 3.6 节]](#03_006.html_i03_32)
+## LangGraph
 
-Chroma 数据库 [[→ 第 5.6 节]](#05_006.html_i05_55) [[→ 第 5.8 节]](#05_008.html_i05_73)
+[[→ 第 7.2 节]](#07_002.html_i07_04) [[→ 第 7.4 节]](#07_004.html_i07_18)
 
+- 图 [[→ 第 7.4 节]](#07_004.html_i07_21)
+- 路由图 [[→ 第 7.4 节]](#07_004.html_i07_22)
+- 简单图 [[→ 第 7.4 节]](#07_004.html_i07_19)
+- 使用工具 [[→ 第 7.4 节]](#07_004.html_i07_24)
 
+## 语言建模
 
-数据检索 [[→ 第 5.7 节]](#05_007.html_i05_66)
+[[→ 第 1.5 节]](#01_005.html_i01_28)
 
-分块 [[→ 第 5.2 节]](#05_002.html_i05_05) [[→ 第 7.3 节]](#07_003.html_i07_15)
+## 大语言模型 (LLMs)
 
-计算机视觉 [[→ 第 5.5 节]](#05_005.html_i05_34)
+[[→ 第 1.6 节]](#01_006.html_i01_40) [[→ 第 2.1 节]](#02_001.html_i02_01) [[→ 第 3.1 节]](#03_001.html_i03_00) [[→ 第 5.4 节]](#05_004.html_i05_30) [[→ 第 7.1 节]](#07_001.html_i07_02)
 
-上下文遵循性 [[→ 第 9.2 节]](#09_002.html_i09_07)
+- 偏见 [[→ 第 9.2 节]](#09_002.html_i09_08)
+- 幻觉 [[→ 第 9.2 节]](#09_002.html_i09_06)
+- 可解释性 [[→ 第 9.2 节]](#09_002.html_i09_12)
+- 越狱 [[→ 第 9.2 节]](#09_002.html_i09_13)
+- 局限性 [[→ 第 1.6 节]](#01_006.html_i01_43) [[→ 第 9.2 节]](#09_002.html_i09_05)
+- 消息 [[→ 第 3.5 节]](#03_005.html_i03_30)
+- 错误信息 [[→ 第 9.2 节]](#09_002.html_i09_11)
+- 模型改进 [[→ 第 3.9 节]](#03_009.html_i03_43)
+- 模型参数 [[→ 第 3.3 节]](#03_003.html_i03_22)
+- 模型选择 [[→ 第 3.4 节]](#03_004.html_i03_26)
+- 性能 [[→ 第 3.4 节]](#03_004.html_i03_27)
+- 安全性 [[→ 第 3.8 节]](#03_008.html_i03_40)
+- 自我反馈 [[→ 第 4.6 节]](#04_006.html_i04_20)
+- 保持主题 [[→ 第 3.8 节]](#03_008.html_i03_41)
+- 训练 [[→ 第 1.6 节]](#01_006.html_i01_41)
+- 用例 [[→ 第 1.6 节]](#01_006.html_i01_42)
 
-上下文丰富性 [[→ 第 6.3 节]](#06_003.html_i06_35)
+## 大视觉语言模型 (LMMs)
 
-上下文精确度 [[→ 第 6.5 节]](#06_005.html_i06_43)
+[[→ 第 1.7 节]](#01_007.html_i01_44) [[→ 第 3.2 节]](#03_002.html_i03_17)
 
-上下文相关性 [[→ 第 6.5 节]](#06_005.html_i06_42)
+## Leonardo.ai
 
-上下文窗口 [[→ 第 5.4 节]](#05_004.html_i05_19)
+[[→ 第 1.8 节]](#01_008.html_i01_48)
 
-卷积神经网络 (CNNs) [[→ 第 3.1 节]](#03_001.html_i03_04)
+## 有限上下文窗口
 
-余弦相似度 [[→ 第 5.7 节]](#05_007.html_i05_63)
+[[→ 第 5.4 节]](#05_004.html_i05_16)
 
-CrewAI [[→ 第 7.2 节]](#07_002.html_i07_07) [[→ 第 7.6 节]](#07_006.html_i07_31)
+## Llama 系列
 
-智能体 [[→ 第 7.6 节]](#07_006.html_i07_33) [[→ 第 7.6 节]](#07_006.html_i07_39)
+[[→ 第 3.2 节]](#03_002.html_i03_15)
 
-协作 [[→ 第 7.6 节]](#07_006.html_i07_35)
+## Llama Guard
 
-组件 [[→ 第 7.6 节]](#07_006.html_i07_32)
+[[→ 第 3.8 节]](#03_008.html_i03_42)
 
-文件交互 [[→ 第 7.6 节]](#07_006.html_i07_38)
+## 加载文档
 
-项目适配 [[→ 第 7.6 节]](#07_006.html_i07_37)
+[[→ 第 5.3 节]](#05_003.html_i05_08)
 
-安全练习 [[→ 第 7.6 节]](#07_006.html_i07_41)
+- 古腾堡书籍 [[→ 第 5.3 节]](#05_003.html_i05_13)
+- 多个文本文件 [[→ 第 5.3 节]](#05_003.html_i05_10)
+- 单个文本文件 [[→ 第 5.3 节]](#05_003.html_i05_09)
+- 维基百科文章 [[→ 第 5.3 节]](#05_003.html_i05_12)
 
-入门项目 [[→ 第 7.6 节]](#07_006.html_i07_36)
+## Logfire
 
-任务 [[→ 第 7.6 节]](#07_006.html_i07_34) [[→ 第 7.6 节]](#07_006.html_i07_40)
+[[→ 第 7.9 节]](#07_009.html_i07_52)
 
-Cursor [[→ 第 1.8 节]](#01_008.html_i01_46)
+## 长短期记忆网络（LSTM）
 
-自定义分块 [[→ 第 5.4 节]](#05_004.html_i05_27)
+[[→ 第 1.5 节]](#01_005.html_i01_39) [[→ 第 3.1 节]](#03_001.html_i03_06)
 
-D ⇑
+# M
 
-数据加载 [[→ 第 5.2 节]](#05_002.html_i05_04)
+## 机器学习（ML）
 
-数据处理 [[→ 第 5.8 节]](#05_008.html_i05_76)
+[[→ 第 1.3 节]](#01_003.html_i01_18) [[→ 第 2.1 节]](#02_001.html_i02_03) [[→ 第 3.2 节]](#03_002.html_i03_19)
 
-数据检索 [[→ 第 5.7 节]](#05_007.html_i05_61)
+## Magentic-One
 
-数据存储 [[→ 第 5.6 节]](#05_006.html_i05_52)
+[[→ 第 7.2 节]](#07_002.html_i07_09)
 
-深蓝 [[→ 第 1.4 节]](#01_004.html_i01_24)
+## 大规模文本嵌入基准（MTEB）排行榜
 
-深度学习 [[→ 第 1.1 节]](#01_001.html_i01_07) [[→ 第 1.3 节]](#01_003.html_i01_17)
+[[→ 第 5.5 节]](#05_005.html_i05_36)
 
-DeepMind [[→ 第 1.4 节]](#01_004.html_i01_25)
+## MathPrompt
 
-分隔符 [[→ 第 4.1 节]](#04_001.html_i04_07)
+[[→ 第 9.2 节]](#09_002.html_i09_14)
 
-稠密向量搜索 [[→ 第 6.3 节]](#06_003.html_i06_23)
+## 矩阵分解
 
-部署 [[→ 第 8.1 节]](#08_001.html_i08_00)
+[[→ 第 3.10 节]](#03_010.html_i03_52)
 
-架构 [[→ 第 8.1 节]](#08_001.html_i08_01)
+## 最大边际相关性（MMR）
 
-Heroku [[→ 第 8.4 节]](#08_004.html_i08_17)
+[[→ 第 5.7 节]](#05_007.html_i05_65) [[→ 第 5.8 节]](#05_008.html_i05_77)
 
-本地部署 [[→ 第 8.2 节]](#08_002.html_i08_07)
+## 麦卡洛克，沃伦
 
-预测函数 [[→ 第 8.2 节]](#08_002.html_i08_08)
+[[→ 第 1.1 节]](#01_001.html_i01_02)
 
-优先级 [[→ 第 8.2 节]](#08_002.html_i08_06)
+## 元数据适配
 
-Render [[→ 第 8.6 节]](#08_006.html_i08_31)
+[[→ 第 5.3 节]](#05_003.html_i05_14)
 
-策略 [[→ 第 8.2 节]](#08_002.html_i08_04)
+## 模型压缩技术
 
-Streamlit [[→ 第 8.5 节]](#08_005.html_i08_27)
+[[→ 第 3.10 节]](#03_010.html_i03_49)
 
-直接偏好优化 (DPO) [[→ 第 3.10 节]](#03_010.html_i03_53)
+## 模型温度
 
-直接提示 [[→ 第 3.9 节]](#03_009.html_i03_44)
+[[→ 第 3.3 节]](#03_003.html_i03_23)
 
-距离矩阵 [[→ 第 5.4 节]](#05_004.html_i05_25)
+## 摩尔定律
 
-Distil-Whisper 模型 [[→ 第 3.2 节]](#03_002.html_i03_16)
+[[→ 第 1.2 节]](#01_002.html_i01_16)
 
-文档对象 [[→ 第 5.8 节]](#05_008.html_i05_72)
+# N
 
-E ⇑
+## 命名实体识别（NER）
 
-Eliza [[→ 第 3.1 节]](#03_001.html_i03_01)
+[[→ 第 2.7 节]](#02_007.html_i02_19)
 
-嵌入 [[→ 第 5.2 节]](#05_002.html_i05_06) [[→ 第 5.5 节]](#05_005.html_i05_31) [[→ 第 7.3 节]](#07_003.html_i07_16)
+## 弱人工智能
 
-嵌入向量 [[→ 第 5.1 节]](#05_001.html_i05_02)
+[[→ 第 1.1 节]](#01_001.html_i01_10) [[→ 第 1.4 节]](#01_004.html_i01_23)
 
-集成学习 [[→ 第 4.4 节]](#04_004.html_i04_18)
+## 自然语言处理（NLP）
 
-环境变量 [[→ 第 3.2 节]](#03_002.html_i03_10)
+[[→ 第 1.5 节]](#01_005.html_i01_27) [[→ 第 2.1 节]](#02_001.html_i02_02) [[→ 第 3.1 节]](#03_001.html_i03_02) [[→ 第 5.5 节]](#05_005.html_i05_33)
 
-训练周期 [[→ 第 1.3 节]](#01_003.html_i01_21)
+- 架构 [[→ 第 1.5 节]](#01_005.html_i01_37)
 
-F ⇑
+## N-gram 模型
 
-事实正确性 [[→ 第 6.5 节]](#06_005.html_i06_44)
+[[→ 第 3.1 节]](#03_001.html_i03_03)
 
-FastAPI [[→ 第 8.2 节]](#08_002.html_i08_11)
+## 节点
 
-FastText [[→ 第 5.5 节]](#05_005.html_i05_41)
+[[→ 第 7.4 节]](#07_004.html_i07_23)
 
-小样本学习 [[→ 第 4.1 节]](#04_001.html_i04_12)
+## NumPy
 
-小样本提示 [[→ 第 4.2 节]](#04_002.html_i04_14)
+[[→ 第 5.5 节]](#05_005.html_i05_43)
 
-基于文件的存储 [[→ 第 5.6 节]](#05_006.html_i05_54)
+# O
 
-填空任务 [[→ 第 1.5 节]](#01_005.html_i01_34) [[→ 第 2.5 节]](#02_005.html_i02_14)
+## Ollama
 
-固定大小分块 [[→ 第 5.4 节]](#05_004.html_i05_21)
+[[→ 第 3.2 节]](#03_002.html_i03_20) [[→ 第 3.2 节]](#03_002.html_i03_21)
 
-Flask [[→ 第 8.2 节]](#08_002.html_i08_10)
+## 数量级（OOMs）
 
-前后端架构 [[→ 第 8.1 节]](#08_001.html_i08_03)
+[[→ 第 9.1 节]](#09_001.html_i09_02)
 
-G ⇑
+## OpenAI
 
-门控循环单元 (GRUs) [[→ 第 3.1 节]](#03_001.html_i03_07)
+[[→ 第 3.2 节]](#03_002.html_i03_09) [[→ 第 5.4 节]](#05_004.html_i05_26) [[→ 第 5.5 节]](#05_005.html_i05_51) [[→ 第 6.2 节]](#06_002.html_i06_08) [[→ 第 6.3 节]](#06_003.html_i06_33)
 
-gemma2 [[→ 第 6.2 节]](#06_002.html_i06_12)
+- o3 模型 [[→ 第 9.4 节]](#09_004.html_i09_18)
 
-GitHub Copilot [[→ 第 1.8 节]](#01_008.html_i01_47)
+## OpenAI 智能体
 
-GitHub 仓库 [[→ 第 8.5 节]](#08_005.html_i08_29) [[→ 第 8.6 节]](#08_006.html_i08_33)
+[[→ 第 7.2 节]](#07_002.html_i07_08) [[→ 第 7.7 节]](#07_007.html_i07_45)
 
-GloVe [[→ 第 5.5 节]](#05_005.html_i05_40)
+- 多智能体 [[→ 第 7.7 节]](#07_007.html_i07_47)
+- 搜索与检索功能 [[→ 第 7.7 节]](#07_007.html_i07_48)
+- 单智能体 [[→ 第 7.7 节]](#07_007.html_i07_46)
 
-Google Gemini [[→ 第 9.2 节]](#09_002.html_i09_09)
+# P
 
-GPT-3 [[→ 第 1.1 节]](#01_001.html_i01_08)
+## 感知机
 
-图形语法方法 [[→ 第 5.5 节]](#05_005.html_i05_45)
+[[→ 第 1.1 节]](#01_001.html_i01_06)
 
-图表 [[→ 第 5.5 节]](#05_005.html_i05_32)
+## Pinecone
 
-Groq [[→ 第 3.2 节]](#03_002.html_i03_11) [[→ 第 3.2 节]](#03_002.html_i03_14) [[→ 第 6.2 节]](#06_002.html_i06_07) [[→ 第 7.4 节]](#07_004.html_i07_20)
+[[→ 第 5.6 节]](#05_006.html_i05_57) [[→ 第 5.6 节]](#05_006.html_i05_60)
 
-H ⇑
+- 数据检索 [[→ 第 5.7 节]](#05_007.html_i05_67)
+- 索引 [[→ 第 5.6 节]](#05_006.html_i05_58)
 
-Haystack [[→ 第 7.2 节]](#07_002.html_i07_05)
+## 皮茨，沃尔特
 
-Heroku [[→ 第 8.4 节]](#08_004.html_i08_18)
+[[→ 第 1.1 节]](#01_001.html_i01_03)
 
-app.py 文件 [[→ 第 8.4 节]](#08_004.html_i08_21)
+## Postman
 
-创建应用 [[→ 第 8.4 节]](#08_004.html_i08_19)
+[[→ 第 8.2 节]](#08_002.html_i08_14)
 
-部署 [[→ 第 8.4 节]](#08_004.html_i08_24)
+## 预训练模型
 
-安装 CLI [[→ 第 8.4 节]](#08_004.html_i08_20)
+[[→ 第 2.1 节]](#02_001.html_i02_00)
 
-Procfile 设置 [[→ 第 8.4 节]](#08_004.html_i08_22)
+- 毕业设计项目 [[→ 第 2.10 节]](#02_010.html_i02_23)
 
-停止应用 [[→ 第 8.4 节]](#08_004.html_i08_26)
+## 主成分分析（PCA）
 
-Hugging Face [[→ 第 2.1 节]](#02_001.html_i02_04) [[→ 第 5.8 节]](#05_008.html_i05_69)
+[[→ 第 5.5 节]](#05_005.html_i05_44)
 
-窄人工智能模型 [[→ 第 2.1 节]](#02_001.html_i02_05)
+## 私有思维链
 
-人在回路 (HITL) [[→ 第 7.5 节]](#07_005.html_i07_27)
+[[→ 第 9.1 节]](#09_001.html_i09_04)
 
-I ⇑
+## 提示缓存
 
-推理 [[→ 第 1.3 节]](#01_003.html_i01_22)
+[[→ 第 6.4 节]](#06_004.html_i06_38) [[→ 第 6.4 节]](#06_004.html_i06_39)
 
-J ⇑
+## 提示链
 
-JSON [[→ 第 2.6 节]](#02_006.html_i02_18)
+[[→ 第 4.5 节]](#04_005.html_i04_19)
 
-K ⇑
+## 提示压缩
 
-卡尼曼，丹尼尔 [[→ 第 4.1 节]](#04_001.html_i04_09)
+[[→ 第 6.3 节]](#06_003.html_i06_37)
 
-关键词搜索算法 [[→ 第 6.3 节]](#06_003.html_i06_21)
+## 提示工程
 
-知识截止日期 [[→ 第 3.4 节]](#03_004.html_i03_29)
+[[→ 第 3.9 节]](#03_009.html_i03_45) [[→ 第 4.1 节]](#04_001.html_i04_00)
 
-Kwargs [[→ 第 5.3 节]](#05_003.html_i05_11)
+- 基础 [[→ 第 4.1 节]](#04_001.html_i04_01)
+- 清晰指令 [[→ 第 4.1 节]](#04_001.html_i04_04)
+- 组成部分 [[→ 第 4.1 节]](#04_001.html_i04_03)
+- 分隔符 [[→ 第 4.1 节]](#04_001.html_i04_06)
+- 示例 [[→ 第 4.1 节]](#04_001.html_i04_11)
+- 输出控制 [[→ 第 4.1 节]](#04_001.html_i04_13)
+- 角色设定 [[→ 第 4.1 节]](#04_001.html_i04_10)
+- 流程 [[→ 第 4.1 节]](#04_001.html_i04_02)
+- 请求解释 [[→ 第 4.1 节]](#04_001.html_i04_08)
+- 任务分解 [[→ 第 4.1 节]](#04_001.html_i04_05)
 
-L ⇑
+## 提示模板
 
-LangChain [[→ 第 2.2 节]](#02_002.html_i02_06) [[→ 第 3.2 节]](#03_002.html_i03_12) [[→ 第 5.3 节]](#05_003.html_i05_07) [[→ 第 5.4 节]](#05_004.html_i05_28)
+[[→ 第 3.6 节]](#03_006.html_i03_31)
 
-嵌入 [[→ 第 5.5 节]](#05_005.html_i05_50)
+## 剪枝
 
-Hub [[→ 第 3.6 节]](#03_006.html_i03_33)
+[[→ 第 3.10 节]](#03_010.html_i03_50)
 
-LangChain 表达式语言 (LCEL) [[→ 第 3.7 节]](#03_007.html_i03_38)
+## Pydantic AI
 
-LangGraph [[→ 第 7.2 节]](#07_002.html_i07_04) [[→ 第 7.4 节]](#07_004.html_i07_18)
+[[→ 第 7.2 节]](#07_002.html_i07_11) [[→ 第 7.8 节]](#07_008.html_i07_49)
 
-图 [[→ 第 7.4 节]](#07_004.html_i07_21)
+## Python
 
-路由图 [[→ 第 7.4 节]](#07_004.html_i07_22)
+[[→ 第 3.2 节]](#03_002.html_i03_08)
 
-简单图 [[→ 第 7.4 节]](#07_004.html_i07_19)
+- 环境 [[→ 第 8.4 节]](#08_004.html_i08_23)
+- 框架 [[→ 第 7.2 节]](#07_002.html_i07_03)
 
-使用工具 [[→ 第 7.4 节]](#07_004.html_i07_24)
+# Q
 
-语言建模 [[→ 第 1.5 节]](#01_005.html_i01_28)
+## 量化
 
-大语言模型 (LLMs) [[→ 第 1.6 节]](#01_006.html_i01_40) [[→ 第 2.1 节]](#02_001.html_i02_01) [[→ 第 3.1 节]](#03_001.html_i03_00) [[→ 第 5.4 节]](#05_004.html_i05_30) [[→ 第 7.1 节]](#07_001.html_i07_02)
+[[→ 第 3.10 节]](#03_010.html_i03_51)
 
-偏见 [[→ 第 9.2 节]](#09_002.html_i09_08)
+## 问答
 
-幻觉 [[→ 第 9.2 节]](#09_002.html_i09_06)
+[[→ 第 1.5 节]](#01_005.html_i01_31)
 
-可解释性 [[→ 第 9.2 节]](#09_002.html_i09_12)
+## 问答模型
 
-越狱 [[→ 第 9.2 节]](#09_002.html_i09_13)
+[[→ 第 2.6 节]](#02_006.html_i02_16)
 
-局限性 [[→ 第 1.6 节]](#01_006.html_i01_43) [[→ 第 9.2 节]](#09_002.html_i09_05)
+# R
 
-消息 [[→ 第 3.5 节]](#03_005.html_i03_30)
+## RAGAS
 
-错误信息 [[→ 第 9.2 节]](#09_002.html_i09_11)
+[[→ 第 6.5 节]](#06_005.html_i06_48)
 
-模型改进 [[→ 第 3.9 节]](#03_009.html_i03_43)
+## ReAct
 
-模型参数 [[→ 第 3.3 节]](#03_003.html_i03_22)
+[[→ 第 7.3 节]](#07_003.html_i07_17)
 
-模型选择 [[→ 第 3.4 节]](#03_004.html_i03_26)
+## 推理模型
 
-性能 [[→ 第 3.4 节]](#03_004.html_i03_27)
+[[→ 第 3.10 节]](#03_010.html_i03_46)
 
-安全性 [[→ 第 3.8 节]](#03_008.html_i03_40)
+## 倒数排名融合
 
-自我反馈 [[→ 第 4.6 节]](#04_006.html_i04_20)
+[[→ 第 6.3 节]](#06_003.html_i06_30)
 
-保持主题 [[→ 第 3.8 节]](#03_008.html_i03_41)
+## 循环神经网络（RNN）
 
-训练 [[→ 第 1.6 节]](#01_006.html_i01_41)
+[[→ 第 1.5 节]](#01_005.html_i01_38) [[→ 第 3.1 节]](#03_001.html_i03_05)
 
-用例 [[→ 第 1.6 节]](#01_006.html_i01_42)
+## 红队测试
 
-大视觉语言模型 (LMMs) [[→ 第 1.7 节]](#01_007.html_i01_44) [[→ 第 3.2 节]](#03_002.html_i03_17)
+[[→ 第 7.6 节]](#07_006.html_i07_43)
 
-Leonardo.ai [[→ 第 1.8 节]](#01_008.html_i01_48)
+## `register_for_execution`
 
-有限上下文窗口 [[→ 第 5.4 节]](#05_004.html_i05_16)
+[[→ 第 7.5 节]](#07_005.html_i07_30)
 
-Llama 系列 [[→ 第 3.2 节]](#03_002.html_i03_15)
+## `register_for_llm`
 
-Llama Guard [[→ 第 3.8 节]](#03_008.html_i03_42)
+[[→ 第 7.5 节]](#07_005.html_i07_29)
 
-加载文档 [[→ 第 5.3 节]](#05_003.html_i05_08)
+## 正则表达式
 
-古腾堡书籍 [[→ 第 5.3 节]](#05_003.html_i05_13)
+[[→ 第 5.4 节]](#05_004.html_i05_29)
 
-多个文本文件 [[→ 第 5.3 节]](#05_003.html_i05_10)
+## 基于人类反馈的强化学习（RLHF）
 
-单个文本文件 [[→ 第 5.3 节]](#05_003.html_i05_09)
+[[→ 第 9.2 节]](#09_002.html_i09_10)
 
-维基百科文章 [[→ 第 5.3 节]](#05_003.html_i05_12)
+## Render
 
-Logfire [[→ 第 7.9 节]](#07_009.html_i07_52)
+[[→ 第 8.6 节]](#08_006.html_i08_32)
 
+## REST API
 
+[[→ 第 8.2 节]](#08_002.html_i08_05) [[→ 第 8.2 节]](#08_002.html_i08_09)
 
+## 检索增强生成（RAG）
 
-## L
+[[→ 第 5.5 节]](#05_005.html_i05_35) [[→ 第 6.1 节]](#06_001.html_i06_00)
 
-长短期记忆网络（LSTM）[[→ 第 1.5 节]](#01_005.html_i01_39) [[→ 第 3.1 节]](#03_001.html_i03_06)
+- 高级 [[→ 第 6.3 节]](#06_003.html_i06_14)
+- 高级检索技术 [[→ 第 6.3 节]](#06_003.html_i06_20)
+- 增强过程 [[→ 第 6.1 节]](#06_001.html_i06_04) [[→ 第 6.2 节]](#06_002.html_i06_10)
+- 分块大小优化 [[→ 第 6.3 节]](#06_003.html_i06_18)
+- 上下文丰富 [[→ 第 6.3 节]](#06_003.html_i06_19)
+- 数据清洗 [[→ 第 6.3 节]](#06_003.html_i06_16)
+- 评估 [[→ 第 6.5 节]](#06_005.html_i06_40)
+- 函数创建 [[→ 第 6.2 节]](#06_002.html_i06_13)
+- 生成过程 [[→ 第 6.1 节]](#06_001.html_i06_05) [[→ 第 6.2 节]](#06_002.html_i06_11)
+- 混合流水线 [[→ 第 6.3 节]](#06_003.html_i06_29)
+- 混合搜索 [[→ 第 6.3 节]](#06_003.html_i06_31)
+- 元数据增强 [[→ 第 6.3 节]](#06_003.html_i06_17)
+- 指标 [[→ 第 6.5 节]](#06_005.html_i06_41) [[→ 第 6.5 节]](#06_005.html_i06_47)
+- 检索后技术 [[→ 第 6.3 节]](#06_003.html_i06_36)
+- 检索前技术 [[→ 第 6.3 节]](#06_003.html_i06_15)
+- 流程 [[→ 第 6.1 节]](#06_001.html_i06_01)
+- 查询扩展 [[→ 第 6.3 节]](#06_003.html_i06_34)
+- 检索过程 [[→ 第 6.1 节]](#06_001.html_i06_03) [[→ 第 6.2 节]](#06_002.html_i06_09)
+- 简单 [[→ 第 6.2 节]](#06_002.html_i06_06)
+- 向量数据库 [[→ 第 6.1 节]](#06_001.html_i06_02)
 
-## M
+## 罗森布拉特，弗兰克
 
-机器学习（ML）[[→ 第 1.3 节]](#01_003.html_i01_18) [[→ 第 2.1 节]](#02_001.html_i02_03) [[→ 第 3.2 节]](#03_002.html_i03_19)
+[[→ 第 1.1 节]](#01_001.html_i01_05)
 
-Magentic-One [[→ 第 7.2 节]](#07_002.html_i07_09)
+# S
 
-大规模文本嵌入基准（MTEB）排行榜 [[→ 第 5.5 节]](#05_005.html_i05_36)
+## Seaborn
 
-MathPrompt [[→ 第 9.2 节]](#09_002.html_i09_14)
+[[→ 第 5.5 节]](#05_005.html_i05_49)
 
-矩阵分解 [[→ 第 3.10 节]](#03_010.html_i03_52)
+## 自一致性思维链
 
-最大边际相关性（MMR）[[→ 第 5.7 节]](#05_007.html_i05_65) [[→ 第 5.8 节]](#05_008.html_i05_77)
+[[→ 第 4.4 节]](#04_004.html_i04_17)
 
-麦卡洛克，沃伦 [[→ 第 1.1 节]](#01_001.html_i01_02)
+## 自包含应用
 
-元数据适配 [[→ 第 5.3 节]](#05_003.html_i05_14)
+[[→ 第 8.1 节]](#08_001.html_i08_02)
 
-模型压缩技术 [[→ 第 3.10 节]](#03_010.html_i03_49)
 
-模型温度 [[→ 第 3.3 节]](#03_003.html_i03_23)
 
-摩尔定律 [[→ 第 1.2 节]](#01_002.html_i01_16)
+# 语义分块 [[→ 第 5.4 节]](#05_004.html_i05_20) [[→ 第 5.4 节]](#05_004.html_i05_24)
 
-## N
+# 句子嵌入 [[→ 第 5.5 节]](#05_005.html_i05_46)
 
-命名实体识别（NER）[[→ 第 2.7 节]](#02_007.html_i02_19)
+# 句子相似度 [[→ 第 1.5 节]](#01_005.html_i01_35)
 
-弱人工智能 [[→ 第 1.1 节]](#01_001.html_i01_10) [[→ 第 1.4 节]](#01_004.html_i01_23)
+# 相似度计算 [[→ 第 5.7 节]](#05_007.html_i05_62)
 
-自然语言处理（NLP）[[→ 第 1.5 节]](#01_005.html_i01_27) [[→ 第 2.1 节]](#02_001.html_i02_02) [[→ 第 3.1 节]](#03_001.html_i03_02) [[→ 第 5.5 节]](#05_005.html_i05_33)
+# Skip-gram 算法 [[→ 第 5.5 节]](#05_005.html_i05_38)
 
-架构 [[→ 第 1.5 节]](#01_005.html_i01_37)
+# 小型语言模型（SLMs）[[→ 第 3.10 节]](#03_010.html_i03_48)
 
-N-gram 模型 [[→ 第 3.1 节]](#03_001.html_i03_03)
+# 稀疏向量搜索 [[→ 第 6.3 节]](#06_003.html_i06_22)
 
-节点 [[→ 第 7.4 节]](#07_004.html_i07_23)
+# 文档分割 [[→ 第 5.4 节]](#05_004.html_i05_15)
 
-NumPy [[→ 第 5.5 节]](#05_005.html_i05_43)
+# SQuAD 2.0 [[→ 第 2.6 节]](#02_006.html_i02_17)
 
-## O
+# 稳定扩散模型 [[→ 第 2.8 节]](#02_008.html_i02_21)
 
-Ollama [[→ 第 3.2 节]](#03_002.html_i03_20) [[→ 第 3.2 节]](#03_002.html_i03_21)
+# 停用词 [[→ 第 6.3 节]](#06_003.html_i06_26) [[→ 第 6.3 节]](#06_003.html_i06_32)
 
-数量级（OOMs）[[→ 第 9.1 节]](#09_001.html_i09_02)
+# Streamlit [[→ 第 5.8 节]](#05_008.html_i05_74) [[→ 第 5.8 节]](#05_008.html_i05_75) [[→ 第 8.3 节]](#08_003.html_i08_15) [[→ 第 8.3 节]](#08_003.html_i08_16)
 
-OpenAI [[→ 第 3.2 节]](#03_002.html_i03_09) [[→ 第 5.4 节]](#05_004.html_i05_26) [[→ 第 5.5 节]](#05_005.html_i05_51) [[→ 第 6.2 节]](#06_002.html_i06_08) [[→ 第 6.3 节]](#06_003.html_i06_33)
+# 创建应用 [[→ 第 8.5 节]](#08_005.html_i08_30)
 
-o3 模型 [[→ 第 9.4 节]](#09_004.html_i09_18)
+# 部署 [[→ 第 8.5 节]](#08_005.html_i08_28)
 
-OpenAI 智能体 [[→ 第 7.2 节]](#07_002.html_i07_08) [[→ 第 7.7 节]](#07_007.html_i07_45)
+# 强人工智能 [[→ 第 1.1 节]](#01_001.html_i01_11)
 
-多智能体 [[→ 第 7.7 节]](#07_007.html_i07_47)
-
-搜索与检索功能 [[→ 第 7.7 节]](#07_007.html_i07_48)
-
-单智能体 [[→ 第 7.7 节]](#07_007.html_i07_46)
-
-## P
-
-感知机 [[→ 第 1.1 节]](#01_001.html_i01_06)
-
-Pinecone [[→ 第 5.6 节]](#05_006.html_i05_57) [[→ 第 5.6 节]](#05_006.html_i05_60)
-
-数据检索 [[→ 第 5.7 节]](#05_007.html_i05_67)
-
-索引 [[→ 第 5.6 节]](#05_006.html_i05_58)
-
-皮茨，沃尔特 [[→ 第 1.1 节]](#01_001.html_i01_03)
-
-Postman [[→ 第 8.2 节]](#08_002.html_i08_14)
-
-预训练模型 [[→ 第 2.1 节]](#02_001.html_i02_00)
-
-毕业设计项目 [[→ 第 2.10 节]](#02_010.html_i02_23)
-
-主成分分析（PCA）[[→ 第 5.5 节]](#05_005.html_i05_44)
-
-私有思维链 [[→ 第 9.1 节]](#09_001.html_i09_04)
-
-提示缓存 [[→ 第 6.4 节]](#06_004.html_i06_38) [[→ 第 6.4 节]](#06_004.html_i06_39)
-
-提示链 [[→ 第 4.5 节]](#04_005.html_i04_19)
-
-提示压缩 [[→ 第 6.3 节]](#06_003.html_i06_37)
-
-提示工程 [[→ 第 3.9 节]](#03_009.html_i03_45) [[→ 第 4.1 节]](#04_001.html_i04_00)
-
-基础 [[→ 第 4.1 节]](#04_001.html_i04_01)
-
-清晰指令 [[→ 第 4.1 节]](#04_001.html_i04_04)
-
-组成部分 [[→ 第 4.1 节]](#04_001.html_i04_03)
-
-分隔符 [[→ 第 4.1 节]](#04_001.html_i04_06)
-
-示例 [[→ 第 4.1 节]](#04_001.html_i04_11)
-
-输出控制 [[→ 第 4.1 节]](#04_001.html_i04_13)
-
-角色设定 [[→ 第 4.1 节]](#04_001.html_i04_10)
-
-流程 [[→ 第 4.1 节]](#04_001.html_i04_02)
-
-请求解释 [[→ 第 4.1 节]](#04_001.html_i04_08)
-
-任务分解 [[→ 第 4.1 节]](#04_001.html_i04_05)
-
-提示模板 [[→ 第 3.6 节]](#03_006.html_i03_31)
-
-剪枝 [[→ 第 3.10 节]](#03_010.html_i03_50)
-
-Pydantic AI [[→ 第 7.2 节]](#07_002.html_i07_11) [[→ 第 7.8 节]](#07_008.html_i07_49)
-
-Python [[→ 第 3.2 节]](#03_002.html_i03_08)
-
-环境 [[→ 第 8.4 节]](#08_004.html_i08_23)
-
-框架 [[→ 第 7.2 节]](#07_002.html_i07_03)
-
-## Q
-
-量化 [[→ 第 3.10 节]](#03_010.html_i03_51)
-
-问答 [[→ 第 1.5 节]](#01_005.html_i01_31)
-
-问答模型 [[→ 第 2.6 节]](#02_006.html_i02_16)
-
-## R
-
-RAGAS [[→ 第 6.5 节]](#06_005.html_i06_48)
-
-ReAct [[→ 第 7.3 节]](#07_003.html_i07_17)
-
-推理模型 [[→ 第 3.10 节]](#03_010.html_i03_46)
-
-倒数排名融合 [[→ 第 6.3 节]](#06_003.html_i06_30)
-
-循环神经网络（RNN）[[→ 第 1.5 节]](#01_005.html_i01_38) [[→ 第 3.1 节]](#03_001.html_i03_05)
-
-红队测试 [[→ 第 7.6 节]](#07_006.html_i07_43)
-
-`register_for_execution` [[→ 第 7.5 节]](#07_005.html_i07_30)
-
-`register_for_llm` [[→ 第 7.5 节]](#07_005.html_i07_29)
-
-正则表达式 [[→ 第 5.4 节]](#05_004.html_i05_29)
-
-基于人类反馈的强化学习（RLHF）[[→ 第 9.2 节]](#09_002.html_i09_10)
-
-Render [[→ 第 8.6 节]](#08_006.html_i08_32)
-
-REST API [[→ 第 8.2 节]](#08_002.html_i08_05) [[→ 第 8.2 节]](#08_002.html_i08_09)
-
-检索增强生成（RAG）[[→ 第 5.5 节]](#05_005.html_i05_35) [[→ 第 6.1 节]](#06_001.html_i06_00)
-
-高级 [[→ 第 6.3 节]](#06_003.html_i06_14)
-
-高级检索技术 [[→ 第 6.3 节]](#06_003.html_i06_20)
-
-增强过程 [[→ 第 6.1 节]](#06_001.html_i06_04) [[→ 第 6.2 节]](#06_002.html_i06_10)
-
-分块大小优化 [[→ 第 6.3 节]](#06_003.html_i06_18)
-
-上下文丰富 [[→ 第 6.3 节]](#06_003.html_i06_19)
-
-数据清洗 [[→ 第 6.3 节]](#06_003.html_i06_16)
-
-评估 [[→ 第 6.5 节]](#06_005.html_i06_40)
-
-函数创建 [[→ 第 6.2 节]](#06_002.html_i06_13)
-
-生成过程 [[→ 第 6.1 节]](#06_001.html_i06_05) [[→ 第 6.2 节]](#06_002.html_i06_11)
-
-混合流水线 [[→ 第 6.3 节]](#06_003.html_i06_29)
-
-混合搜索 [[→ 第 6.3 节]](#06_003.html_i06_31)
-
-元数据增强 [[→ 第 6.3 节]](#06_003.html_i06_17)
-
-指标 [[→ 第 6.5 节]](#06_005.html_i06_41) [[→ 第 6.5 节]](#06_005.html_i06_47)
-
-检索后技术 [[→ 第 6.3 节]](#06_003.html_i06_36)
-
-检索前技术 [[→ 第 6.3 节]](#06_003.html_i06_15)
-
-流程 [[→ 第 6.1 节]](#06_001.html_i06_01)
-
-查询扩展 [[→ 第 6.3 节]](#06_003.html_i06_34)
-
-检索过程 [[→ 第 6.1 节]](#06_001.html_i06_03) [[→ 第 6.2 节]](#06_002.html_i06_09)
-
-简单 [[→ 第 6.2 节]](#06_002.html_i06_06)
-
-向量数据库 [[→ 第 6.1 节]](#06_001.html_i06_02)
-
-罗森布拉特，弗兰克 [[→ 第 1.1 节]](#01_001.html_i01_05)
-
-## S
-
-Seaborn [[→ 第 5.5 节]](#05_005.html_i05_49)
-
-自一致性思维链 [[→ 第 4.4 节]](#04_004.html_i04_17)
-
-自包含应用 [[→ 第 8.1 节]](#08_001.html_i08_02)
-
-语义分块 [[→ 第 5.4 节]](#05_004.html_i05_20) [[→ 第 5.4 节]](#05_004.html_i05_24)
-
-句子嵌入 [[→ 第 5.5 节]](#05_005.html_i05_46)
-
-句子相似度 [[→ 第 1.5 节]](#01_005.html_i01_35)
-
-相似度计算 [[→ 第 5.7 节]](#05_007.html_i05_62)
-
-Skip-gram 算法 [[→ 第 5.5 节]](#05_005.html_i05_38)
-
-小型语言模型（SLMs）[[→ 第 3.10 节]](#03_010.html_i03_48)
-
-稀疏向量搜索 [[→ 第 6.3 节]](#06_003.html_i06_22)
-
-文档分割 [[→ 第 5.4 节]](#05_004.html_i05_15)
-
-SQuAD 2.0 [[→ 第 2.6 节]](#02_006.html_i02_17)
-
-稳定扩散模型 [[→ 第 2.8 节]](#02_008.html_i02_21)
-
-停用词 [[→ 第 6.3 节]](#06_003.html_i06_26) [[→ 第 6.3 节]](#06_003.html_i06_32)
-
-Streamlit [[→ 第 5.8 节]](#05_008.html_i05_74) [[→ 第 5.8 节]](#05_008.html_i05_75) [[→ 第 8.3 节]](#08_003.html_i08_15) [[→ 第 8.3 节]](#08_003.html_i08_16)
-
-创建应用 [[→ 第 8.5 节]](#08_005.html_i08_30)
-
-部署 [[→ 第 8.5 节]](#08_005.html_i08_28)
-
-强人工智能 [[→ 第 1.1 节]](#01_001.html_i01_11)
-
-基于结构的分块 [[→ 第 5.4 节]](#05_004.html_i05_22)
+# 基于结构的分块 [[→ 第 5.4 节]](#05_004.html_i05_22)
 
 ## T
 
-目标变量 [[→ 第 1.3 节]](#01_003.html_i01_19)
+# 目标变量 [[→ 第 1.3 节]](#01_003.html_i01_19)
 
-Tavily [[→ 第 7.3 节]](#07_003.html_i07_14)
+# Tavily [[→ 第 7.3 节]](#07_003.html_i07_14)
 
+# 测试时计算 [[→ 第 3.10 节]](#03_010.html_i03_54)
 
+# 文本分类 [[→ 第 1.5 节]](#01_005.html_i01_29)
 
+# 文本生成 [[→ 第 1.5 节]](#01_005.html_i01_30)
 
+# 文本摘要 [[→ 第 1.5 节]](#01_005.html_i01_36) [[→ 第 2.2 节]](#02_002.html_i02_07) [[→ 第 2.2 节]](#02_002.html_i02_09)
 
-测试时计算 [[→ 第 3.10 节]](#03_010.html_i03_54)
+# 文本转音频 [[→ 第 2.9 节]](#02_009.html_i02_22)
 
-文本分类 [[→ 第 1.5 节]](#01_005.html_i01_29)
+# 文本转图像模型 [[→ 第 2.8 节]](#02_008.html_i02_20)
 
-文本生成 [[→ 第 1.5 节]](#01_005.html_i01_30)
+# 文本翻译 [[→ 第 1.5 节]](#01_005.html_i01_32)
 
-文本摘要 [[→ 第 1.5 节]](#01_005.html_i01_36) [[→ 第 2.2 节]](#02_002.html_i02_07) [[→ 第 2.2 节]](#02_002.html_i02_09)
+# TF-IDF [[→ 第 6.3 节]](#06_003.html_i06_24) [[→ 第 6.3 节]](#06_003.html_i06_28)
 
-文本转音频 [[→ 第 2.9 节]](#02_009.html_i02_22)
+# Tiny Troupe [[→ 第 7.2 节]](#07_002.html_i07_10)
 
-文本转图像模型 [[→ 第 2.8 节]](#02_008.html_i02_20)
+# Token [[→ 第 5.4 节]](#05_004.html_i05_17)
 
-文本翻译 [[→ 第 1.5 节]](#01_005.html_i01_32)
+# 分词 [[→ 第 5.4 节]](#05_004.html_i05_18) [[→ 第 5.5 节]](#05_005.html_i05_48)
 
-TF-IDF [[→ 第 6.3 节]](#06_003.html_i06_24) [[→ 第 6.3 节]](#06_003.html_i06_28)
+# Top-k [[→ 第 3.3 节]](#03_003.html_i03_25) [[→ 第 5.7 节]](#05_007.html_i05_64)
 
-Tiny Troupe [[→ 第 7.2 节]](#07_002.html_i07_10)
+# Top-p [[→ 第 3.3 节]](#03_003.html_i03_24)
 
-Token [[→ 第 5.4 节]](#05_004.html_i05_17)
+# Transformer 架构 [[→ 第 2.2 节]](#02_002.html_i02_08)
 
-分词 [[→ 第 5.4 节]](#05_004.html_i05_18) [[→ 第 5.5 节]](#05_005.html_i05_48)
+# 翻译 [[→ 第 2.3 节]](#02_003.html_i02_10)
 
-Top-k [[→ 第 3.3 节]](#03_003.html_i03_25) [[→ 第 5.7 节]](#05_007.html_i05_64)
+# 真实值 [[→ 第 1.3 节]](#01_003.html_i01_20)
 
-Top-p [[→ 第 3.3 节]](#03_003.html_i03_24)
+# 图灵测试 [[→ 第 1.1 节]](#01_001.html_i01_04)
 
-Transformer 架构 [[→ 第 2.2 节]](#02_002.html_i02_08)
+## U ⇑
 
-翻译 [[→ 第 2.3 节]](#02_003.html_i02_10)
+# 解除束缚 [[→ 第 9.1 节]](#09_001.html_i09_03)
 
-真实值 [[→ 第 1.3 节]](#01_003.html_i01_20)
+# Uvicorn [[→ 第 8.2 节]](#08_002.html_i08_13)
 
-图灵测试 [[→ 第 1.1 节]](#01_001.html_i01_04)
+## V ⇑
 
-U ⇑
+# 向量数据库 [[→ 第 5.1 节]](#05_001.html_i05_00)
 
-解除束缚 [[→ 第 9.1 节]](#09_001.html_i09_03)
+# 综合项目 [[→ 第 5.8 节]](#05_008.html_i05_68)
 
-Uvicorn [[→ 第 8.2 节]](#08_002.html_i08_13)
+# 数据摄入 [[→ 第 5.2 节]](#05_002.html_i05_03)
 
-V ⇑
+# 准备 [[→ 第 5.8 节]](#05_008.html_i05_71)
 
-向量数据库 [[→ 第 5.1 节]](#05_001.html_i05_00)
+# 选择 [[→ 第 5.6 节]](#05_006.html_i05_53)
 
-综合项目 [[→ 第 5.8 节]](#05_008.html_i05_68)
+# 向量 [[→ 第 5.1 节]](#05_001.html_i05_01)
 
-数据摄入 [[→ 第 5.2 节]](#05_002.html_i05_03)
+# 视觉语言模型 (VLMs) [[→ 第 1.7 节]](#01_007.html_i01_45)
 
-准备 [[→ 第 5.8 节]](#05_008.html_i05_71)
+# Visual Studio Code [[→ 第 8.4 节]](#08_004.html_i08_25)
 
-选择 [[→ 第 5.6 节]](#05_006.html_i05_53)
+## W ⇑
 
-向量 [[→ 第 5.1 节]](#05_001.html_i05_01)
+# 基于 Web 的存储 [[→ 第 5.6 节]](#05_006.html_i05_56)
 
-视觉语言模型 (VLMs) [[→ 第 1.7 节]](#01_007.html_i01_45)
+# Word2vec [[→ 第 5.5 节]](#05_005.html_i05_39)
 
-Visual Studio Code [[→ 第 8.4 节]](#08_004.html_i08_25)
+# 词嵌入 [[→ 第 5.5 节]](#05_005.html_i05_37)
 
-W ⇑
+## Z ⇑
 
-基于 Web 的存储 [[→ 第 5.6 节]](#05_006.html_i05_56)
+# 零样本分类 [[→ 第 2.4 节]](#02_004.html_i02_11) [[→ 第 2.4 节]](#02_004.html_i02_12)
 
-Word2vec [[→ 第 5.5 节]](#05_005.html_i05_39)
-
-词嵌入 [[→ 第 5.5 节]](#05_005.html_i05_37)
-
-Z ⇑
-
-零样本分类 [[→ 第 2.4 节]](#02_004.html_i02_11) [[→ 第 2.4 节]](#02_004.html_i02_12)
-
-零样本 CoT [[→ 第 4.3 节]](#04_003.html_i04_16)
+# 零样本 CoT [[→ 第 4.3 节]](#04_003.html_i04_16)
 
 # 服务页面
 
@@ -12071,7 +12447,7 @@ Z ⇑
 
 ## 技术问题
 
-如果您在 Rheinwerk Computing 的电子书或电子书账户遇到技术问题，请随时联系我们的读者服务：support@rheinwerk-publishing.com。
+如果您在 Rheinwerk Computing 的电子书或电子书账户遇到技术问题，请随时联系我们的读者服务：`support@rheinwerk-publishing.com`。
 
 但请注意，关于书籍内容屏幕显示的问题通常不是由电子书文档中的错误引起的。因为几乎每个阅读设备（计算机、平板电脑、智能手机、电子书阅读器）对 EPUB 或 Mobi 文件格式的解释都不同，所以很遗憾，无法将电子书文档设置成满足所有用例要求的形式。
 
@@ -12117,16 +12493,13 @@ EPUB 格式，正如设备制造商目前所提供和处理的那样，实际上
 
 版权说明、商标和其他法律保留以及数字水印不得从电子书中移除。
 
-
-
-
 本书任何部分均不得以任何方式用于或复制，以用于训练人工智能技术或系统。根据《数字单一市场指令》2019/790 第 4 条第 3 款，Rheinwerk Publishing, Inc.明确保留本作品免受文本和数据挖掘的权利。
 
 ## 数字水印
 
 本电子书副本包含数字水印，即一个标识符，表明谁可以使用此副本。
 
-亲爱的读者，如果您不是此人，您将侵犯版权。因此，请停止使用本电子书，并告知我们此违规行为。发送一封简短的电子邮件至 info@rheinwerk-publishing.com 即可。谢谢！
+亲爱的读者，如果您不是此人，您将侵犯版权。因此，请停止使用本电子书，并告知我们此违规行为。发送一封简短的电子邮件至 `info@rheinwerk-publishing.com` 即可。谢谢！
 
 ## 商标
 
@@ -12138,4 +12511,4 @@ EPUB 格式，正如设备制造商目前所提供和处理的那样，实际上
 
 尽管在创建文本、图表和程序时已尽到审慎义务，但出版商以及作者、编辑或译者均不对可能存在的错误及其后果承担任何法律责任或任何责任。
 
-文档存档
+# 文档存档

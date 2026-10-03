@@ -1,3 +1,4 @@
+
 # 使用 gcsfuse 将 Colab 连接到 GCS 桶
 
 > 原文：<https://pub.towardsai.net/connect-colab-to-gcs-bucket-using-gcsfuse-29f4f844d074?source=collection_archive---------4----------------------->
@@ -8,24 +9,29 @@
 
 由 [Kelvin Ang](https://unsplash.com/@kelvin1987?utm_source=medium&utm_medium=referral) 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-# 目录
+## 目录
 
 [简介](#cf6d)
+
 [步骤 1:标识自己](#5cb7)
+
 [步骤 2:安装 gcsfuse](#8378)
+
 [步骤 3:将 Colab 连接到 GCS Bucket](#3280)
+
 [步骤 4:将文件复制到你的 VM](#1dc7)
+
 [资源](#4613)
 
-# 介绍
+## 介绍
 
-当您想要将数据集下载到 Google Colab 虚拟机时，您通常使用放置在 Google Drive 上的数据。但是如果你的数据集比较大(超过 15 Gb)，有更多的人想一天下载几次呢？免费的 G-Drive 对磁盘容量和日常数据传输都有限制。在这种情况下，值得借助[、免费等级或信用点](https://cloud.google.com/free/docs/gcp-free-tier#free-tier-usage-limits)在谷歌云平台上创建一个桶。
+当您想要将数据集下载到 Google Colab 虚拟机时，您通常使用放置在 Google Drive 上的数据。但是如果你的数据集比较大(超过 15 Gb)，有更多的人想一天下载几次呢？免费的 G-Drive 对磁盘容量和日常数据传输都有限制。在这种情况下，值得借助[免费等级或信用点](https://cloud.google.com/free/docs/gcp-free-tier#free-tier-usage-limits)在谷歌云平台上创建一个桶。
 
 问题仍然是，如何轻松地将谷歌云存储桶连接到 Colab 虚拟机？提议的解决方案基于使用由 Google 直接开发的 [gcsfuse](https://github.com/GoogleCloudPlatform/gcsfuse) 适配器。由于这个简单的解决方案，即使是通过特定的 gmail 访问数据的第三方也能够将您的数据集下载到 Colab。
 
 本文末尾包含一个带有代码的 Colab 笔记本。
 
-# 第一步:表明自己的身份
+## 步骤 1:表明自己的身份
 
 ```
 from google.colab import auth
@@ -38,7 +44,7 @@ auth.authenticate_user()
 
 这个过程看起来与通过授权连接到 g 盘是一样的，所以让我们深入研究一下。
 
-# **第二步:安装 gcsfuse**
+## 步骤 2:安装 gcsfuse
 
 ```
 !echo "deb http://packages.cloud.google.com/apt gcsfuse-bionic main" > /etc/apt/sources.list.d/gcsfuse.list
@@ -47,19 +53,19 @@ auth.authenticate_user()
 !apt -qq install gcsfuse
 ```
 
-下面的命令集做一些事情:
+下面的命令集做一些事情：
 
-1.  添加 gcsfuse 分发 URL 作为包源，并导入其公钥
-2.  更新可用软件包列表
-3.  安装 gcsfuse
+1. 添加 `gcsfuse` 分发 URL 作为包源，并导入其公钥
+2. 更新可用软件包列表
+3. 安装 `gcsfuse`
 
 ![](img/a26031b1b586ea51169a217f33b663ad.png)
 
-gscfuse 安装输出
+`gscfuse` 安装输出
 
 如果您的控制台的输出与上面显示的类似，请转到下一步。
 
-# 步骤 3:将 Colab 连接到 GCS 桶
+## 步骤 3:将 Colab 连接到 GCS 桶
 
 ```
 !mkdir googleBucketFolder
@@ -72,7 +78,7 @@ gscfuse 安装输出
 
 Colab 的文件浏览器视图
 
-# 步骤 4:将文件复制到您的虚拟机
+## 步骤 4:将文件复制到您的虚拟机
 
 ```
 !gsutil cp /content/googleBucketFolder/cat.jpg .
@@ -86,6 +92,6 @@ Colab 的文件浏览器视图
 
 照片由[拉米兹·德达科维奇](https://unsplash.com/@ramche?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 拍摄
 
-# 资源
+## 资源
 
 [Colab 笔记本](https://colab.research.google.com/github/maciej-zieniewicz/gcsfuse-for-colab/blob/main/google_storage.ipynb)

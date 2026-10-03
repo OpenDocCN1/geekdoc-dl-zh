@@ -1,3 +1,4 @@
+
 # 知识蒸馏，一种压缩神经网络的方法
 
 > 原文：<https://pub.towardsai.net/natural-language-processing-abcd6e13ed40?source=collection_archive---------2----------------------->
@@ -44,11 +45,11 @@
 
 ## 自然语言处理
 
-诸如 BERT(来自 Transformer 的双向编码器表示)之类的语言模型很复杂，并且需要大量的计算资源。BERT 由 Google 于 2006 年开发并发布。知识提炼可以减少内存和计算能力的需求，以适应资源受限设备的模型。这种方法有助于将深度学习模型从云转移到智能手机或其他边缘设备。[**distil BERT**](https://huggingface.co/docs/transformers/model_doc/distilbert)**是 BERT 语言模型的压缩版本，准确率超过原始 BERT 模型的 95%。**
+诸如 `BERT`(来自 Transformer 的双向编码器表示)之类的语言模型很复杂，并且需要大量的计算资源。`BERT` 由 Google 于 2006 年开发并发布。知识提炼可以减少内存和计算能力的需求，以适应资源受限设备的模型。这种方法有助于将深度学习模型从云转移到智能手机或其他边缘设备。[**distil BERT**](https://huggingface.co/docs/transformers/model_doc/distilbert)**是 `BERT` 语言模型的压缩版本，准确率超过原始 `BERT` 模型的 95%。**
 
 ## 语音识别
 
-深度神经网络用于语音识别应用程序(如 Alexa 或 Siri)中的声学建模。知识提炼有助于创建轻量级声学模型。语音中的时间信息需要额外的考虑，例如 RNN(递归神经网络)算法将实时行为从教师模式转移到学生模式。同样的概念可以用于智能手机神经网络中的音频传感，以检测人类行为。根据这篇[论文](https://dl.acm.org/doi/abs/10.1145/2750858.2804262?casa_token=PXk1bbFEWY8AAAAA:wXSPbyB0B5zQ0uFgV7AEryapfSrCVAPY6N9lxRgK0q3PUreHr3Cce76ro6XiXTZoQQFk0MR7xeBKhoUn)，人类的情感，如悲伤、恐惧、压力或愤怒可以在一个小设备上被识别。
+深度神经网络用于语音识别应用程序(如 Alexa 或 Siri)中的声学建模。知识提炼有助于创建轻量级声学模型。语音中的时间信息需要额外的考虑，例如 `RNN`(递归神经网络)算法将实时行为从教师模式转移到学生模式。同样的概念可以用于智能手机神经网络中的音频传感，以检测人类行为。根据这篇[论文](https://dl.acm.org/doi/abs/10.1145/2750858.2804262?casa_token=PXk1bbFEWY8AAAAA:wXSPbyB0B5zQ0uFgV7AEryapfSrCVAPY6N9lxRgK0q3PUreHr3Cce76ro6XiXTZoQQFk0MR7xeBKhoUn)，人类的情感，如悲伤、恐惧、压力或愤怒可以在一个小设备上被识别。
 
 ## 医疗保健领域的移动诊断
 

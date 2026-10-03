@@ -1,3 +1,4 @@
+
 # 使用 Keras Functional API 组合多种功能和多种输出
 
 > 原文：<https://blog.paperspace.com/combining-multiple-features-outputs-keras/>
@@ -12,7 +13,7 @@
 
 本文深入构建一个深度学习模型，该模型接受文本和数字输入，并返回回归和分类输出。
 
-## **概述**
+## 概述
 
 *   数据清理
 *   文本预处理
@@ -185,7 +186,7 @@ print(word_index['python'])
 
 在我们的解决方案中，我们必须在训练文本特征上安装标记器。这是预处理中的一个关键点，因为如果我们想防止过度拟合，就不应该让模型或标记器知道我们的测试输入。
 
-我们将把它作为字典存储在 word_index 中。我们可以使用 pickle 保存标记化器，以备将来使用，比如只使用模型进行预测。
+我们将把它作为字典存储在`word_index`中。我们可以使用 pickle 保存标记化器，以备将来使用，比如只使用模型进行预测。
 
 让我们看看如何在我们的例子中使用 tokenizer。
 
@@ -280,6 +281,8 @@ Keras functional API 允许我们精细地构建每一层，部分或全部输�
 This is an oversimplified explanation, so I encourage you to [**read more**](https://arxiv.org/pdf/1508.01991) on this for better clarity. I hope this helps you build a small idea about LSTMs. **Source: [Bidirectional LSTM-CRF Models for Sequence Tagging](https://arxiv.org/pdf/1508.01991.pdf)**
 
 这是我们解决问题的模型架构。
+
+
 
 ```py
 from keras.layers import Dense, Embedding, LSTM, Bidirectional, Input
@@ -410,6 +413,6 @@ y={'dense_2': y_reg_train, 'dense_5': y_clf_train},
 
 ## 结论
 
-Keras Functional API 帮助我们构建这样健壮而强大的模型，因此可能性是巨大而令人兴奋的。更好地控制输入、输出、层和流有助于人们以高精度和灵活性设计模型。我鼓励大家尝试不同的层、参数和一切可能的东西，以便使用超调充分利用这些特性。
+`Keras Functional API`帮助我们构建这样健壮而强大的模型，因此可能性是巨大而令人兴奋的。更好地控制输入、输出、层和流有助于人们以高精度和灵活性设计模型。我鼓励大家尝试不同的层、参数和一切可能的东西，以便使用超调充分利用这些特性。
 
 祝你自己的实验好运，感谢你的阅读！

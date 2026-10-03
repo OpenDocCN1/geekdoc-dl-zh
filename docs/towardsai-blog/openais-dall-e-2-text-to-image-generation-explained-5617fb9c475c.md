@@ -1,3 +1,4 @@
+
 # OpenAI 的 DALL E 2！解释了文本到图像的生成
 
 > 原文：<https://pub.towardsai.net/openais-dall-e-2-text-to-image-generation-explained-5617fb9c475c?source=collection_archive---------0----------------------->
@@ -57,6 +58,7 @@ DALL E 2 可以做得更好，但不止于此。它还可以编辑这些图像�
 模型概述。图片来自报纸。
 
 正如我们在这里看到的，它最初接受一个文本输入并对其进行编码。
+
 我们在上面看到的是训练过程的第一步，我们也给它输入一个图像，并使用 CLIP 对其进行编码，以便图像和文本按照 CLIP 目标进行类似的编码。然后，为了生成新的图像，我们切换到下面的部分，在这里我们使用 CLIP 引导的文本编码将其转换为图像就绪编码。这种转换是使用扩散先验完成的，我们将很快介绍它，因为它与最后一步使用的扩散模型非常相似。最后，我们使用我们新创建的图像编码和解码成一个新的图像使用扩散解码器！
 
 ![](img/d40caa76b1bfab1c366e9b34cfe77633.png)
@@ -64,6 +66,7 @@ DALL E 2 可以做得更好，但不止于此。它还可以编辑这些图像�
 扩散模型。图片来自[李连文](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/)。
 
 扩散模型是一种从随机噪声开始并学习如何迭代地改变该噪声以回到图像的模型。它通过反其道而行之来学习。在训练期间，我们将向它提供图像，并在图像上迭代应用随机高斯噪声，直到我们看不到除噪声之外的任何东西。然后，我们简单地反转模型，从噪声中生成图像。
+
 如果你想了解更多关于这种网络的细节，它们真的很酷，我邀请你观看[我制作的关于它们的视频](https://youtu.be/xoEkSWJSm1k)。
 
 瞧！这就是 DALL E 2 如何跟随文本生成如此高质量的图像！这是超级令人印象深刻的，并告诉我们，模型确实理解文本。
@@ -83,6 +86,9 @@ DALL E 2 可以做得更好，但不止于此。它还可以编辑这些图像�
 ## 参考
 
 阅读全文:[https://www.louisbouchard.ai/dalle-2/](https://www.louisbouchard.ai/dalle-2/)
+
 A .拉梅什等人，2022，DALL-E 2 论文:[https://cdn.openai.com/papers/dall-e-2.pdf](https://cdn.openai.com/papers/dall-e-2.pdf)open AI 的博文:[https://openai.com/dall-e-2](https://openai.com/dall-e-2)
+
 风险与局限:[https://github . com/open AI/Dalle-2-preview/blob/main/system-card . MD](https://github.com/openai/dalle-2-preview/blob/main/system-card.md)
+
 open AI Dalle 的 Instagram 页面:[https://www.instagram.com/openaidalle/](https://www.instagram.com/openaidalle/)):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)

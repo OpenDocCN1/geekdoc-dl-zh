@@ -1,14 +1,15 @@
+
 # 目标规划获胜而线性规划放弃的多目标优化…
 
 > 原文：<https://pub.towardsai.net/multi-objective-optimization-problem-using-goal-programming-7bbfcaa0b3bd?source=collection_archive---------1----------------------->
 
-## [优化](https://towardsai.net/p/category/optimization)
+## 优化
 
 众所周知，从数学的角度来看，我们需要很好地理解数据科学的三大支柱是线性代数、统计和优化，它们在所有数据科学算法中使用得非常多。
 
 ![](img/1b19af3d9cbb5c005c4e1ec36f9d0cd9.png)
 
-来源:[https://www . Reddit . com/r/math 笑话/comments/f 05 kuv/lets _ mathematical _ optimize _ our _ life/](https://www.reddit.com/r/MathJokes/comments/f05kuv/lets_mathematically_optimize_our_life/)
+来源: [https://www.reddit.com/r/MathJokes/comments/f05kuv/lets_mathematically_optimize_our_life/](https://www.reddit.com/r/MathJokes/comments/f05kuv/lets_mathematically_optimize_our_life/)
 
 据说优化是数据科学中使用的几乎所有机器学习和统计技术的核心。大多数机器学习算法的本质是建立一个优化模型，然后从给定的数据中学习目标函数中的参数。
 
@@ -16,17 +17,14 @@
 
 ![](img/d17b533ea670f5c4e1d17324805330d4.png)
 
-来源:https://users.ece.cmu.edu/~yuejiec/MachineLearning.html
+来源: https://users.ece.cmu.edu/~yuejiec/MachineLearning.html
 
 多目标优化也称为多目标规划或帕累托优化，处理涉及多个目标函数同时优化的优化问题。这已被应用于许多科学领域，包括工程、物流、营销、运输、经济学等。在这种情况下，需要在两个或多个冲突的目标之间进行权衡来做出最佳决策。
 
 我们日常生活中最常见的几个例子是:
 
-最小化成本和最大化舒适性，
-
-和
-
-最大化性能，同时最小化车辆的燃料消耗和危险污染物排放。
+- 最小化成本和最大化舒适性，
+- 最大化性能，同时最小化车辆的燃料消耗和危险污染物排放。
 
 上述问题分别涉及两个和三个目标。但是在实际情况下，可以有三个以上的目标。
 
@@ -36,7 +34,7 @@
 
 ![](img/f1d6778b5f7a9eeefc82ceab0ef0c8c2.png)
 
-来源:[https://www.pinterest.com/pin/17099673557155171/](https://www.pinterest.com/pin/17099673557155171/)
+来源: [https://www.pinterest.com/pin/17099673557155171/](https://www.pinterest.com/pin/17099673557155171/)
 
 目标规划是多目标优化的一个分支，而多目标优化又是多准则决策分析的一个分支。它可以被认为是线性规划的扩展或概括，以处理多个通常相互冲突的客观测量。
 
@@ -46,7 +44,7 @@
 
 ![](img/8a3fa56560298e7d7a80329824d79cf8.png)
 
-来源:https://www.pinterest.com/pin/129337820520206879/
+来源: https://www.pinterest.com/pin/129337820520206879/
 
 在这种情况下，目标规划假设最重要的，并作为一个强大的量化技术，能够处理多个决策标准。
 
@@ -54,15 +52,15 @@
 
 ![](img/84d75ad32d173e43ebbbfce1622bbc07.png)
 
-来源:https://www.pinterest.ph/pin/314618723953095984/
+来源: https://www.pinterest.ph/pin/314618723953095984/
 
 为了理解这一点，让我们借助下表来看看线性规划和目标规划之间的区别。
 
-线性规划与目标规划
+**线性规划与目标规划**
 
 ![](img/519a89365f3412e0633eaede4275a98d.png)
 
-来源:作者
+来源: 作者
 
 现在既然熟悉了区别，就知道为什么线性规划不能用于多目标问题了？
 
@@ -70,17 +68,15 @@
 
 ![](img/84311a520957302933374bf81e3dc743.png)
 
-来源:[https://www . performance inpeople . co . uk/blog/Introducing-Goal-Mapping/](https://www.performanceinpeople.co.uk/blog/Introducing-Goal-Mapping/)
+来源: [https://www.performanceinpeople.co.uk/blog/Introducing-Goal-Mapping/](https://www.performanceinpeople.co.uk/blog/Introducing-Goal-Mapping/)
 
 我来重申一下目标规划问题的三个主要特点，我们在形成模型的时候需要牢记。
 
-1.没有单一的目标，而是要实现多个目标。
+1. 没有单一的目标，而是要实现多个目标。
+2. 目标规划模型都是极小化问题，因为偏差变量(超额完成和未完成)需要最小化。
+3. 在考虑下一个高优先目标之前，必须尽最大可能减少与高优先目标的偏离。
 
-2.目标规划模型都是极小化问题，因为偏差变量(超额完成和未完成)需要最小化。
-
-3.在考虑下一个高优先目标之前，必须尽最大可能减少与高优先目标的偏离。
-
-让我们通过一个例子来理解模型的形成
+让我们通过一个例子来理解模型的形成。
 
 一家受欢迎的照明公司生产两种产品系列，彩色灯罩和 LED 灯。这两种产品都需要两步生产过程，包括接线和组装。给每个灯罩接线大约需要 2 个小时，给每个 LED 灯接线需要 3 个小时。灯罩和 LED 灯的最终组装分别需要 6 个小时和 5 个小时。生产能力是这样的，只有 12 小时的布线时间和 30 小时的组装时间可用。该公司严格要求最大限度地利用布线部门的工作时间，不得有任何浪费，同时也不希望装配部门加班。它从每个灯罩中获利 7 美元，从每个 LED 灯中获利 6 美元。此外，公司有合同义务完成至少 7 个 LED 灯的交付。
 
@@ -90,29 +86,25 @@
 
 在这个例子中，公司的目标是实现几个目标。让我先列出目标。
 
-1.目标 1:在生产期间获得 30 美元的利润。
-
-2.目标 2:充分利用布线部门的可用时间。
-
-3.目标 3:避免组装部门加班。
-
-4.目标 4:满足生产至少 7 个 LED 灯的合同要求。
+1. 目标 1: 在生产期间获得 30 美元的利润。
+2. 目标 2: 充分利用布线部门的可用时间。
+3. 目标 3: 避免组装部门加班。
+4. 目标 4: 满足生产至少 7 个 LED 灯的合同要求。
 
 接下来，我要设置偏差变量。
 
 ![](img/7c7acbb2123e4e3c35b51c471adcd7da.png)
 
-设置选择变量
+**设置选择变量**
 
-X1 =生产的灯罩数量
-
-X2 =生产的 LED 灯数量
+- `X1` = 生产的灯罩数量
+- `X2` = 生产的 LED 灯数量
 
 根据业务和管理的相关性设置目标优先级。
 
 ![](img/dfa66be68a308a51112ab36905b0f2ab.png)
 
-因此，P1 比 P2 更重要，P2 比 P3 更重要，等等。
+因此，`P1` 比 `P2` 更重要，`P2` 比 `P3` 更重要，等等。
 
 让我们考虑一下，如果超额完成利润目标和 LED 灯产量，不会影响业务和管理。
 
@@ -122,21 +114,21 @@ X2 =生产的 LED 灯数量
 
 我来总结一下目标编程模型制定步骤。
 
-1.定义选择变量、常量和目标
+1. **定义选择变量、常量和目标**
 
 模型形成的第一步是定义选择变量和右侧常数。右边的常数是指定的目标水平/值。它需要对问题进行仔细的分析，以确定对企业利益相关者/决策者制定的目标有一定影响的所有相关变量。
 
-2.添加偏差变量
+2. **添加偏差变量**
 
 识别和设置偏差变量。这些变量代表低于(低于)或高于目标值(高于)的可能偏差。
 
-3.确定优先级
+3. **确定优先级**
 
 与每个目标相关联的优先级应该被整齐地设定。例如——
 
-优先级别 P1，如果最重要，应该放在第一位，其次是优先级别 P2，以此类推。
+优先级别 `P1`，如果最重要，应该放在第一位，其次是优先级别 `P2`，以此类推。
 
-4.制定约束条件
+4. **制定约束条件**
 
 应该基于选择变量之间的关系以及它们与目标集的关系来制定一组约束。
 
@@ -144,13 +136,13 @@ X2 =生产的 LED 灯数量
 
 每个约束方程都是通过增加偏差变量而得到的。如果没有要添加的偏差变量，则创建一个带有偏差变量的新约束。
 
-5.开发目标函数
+5. **开发目标函数**
 
 为了建立一个目标函数，首先，先发制人的优先因子应该分配给与目标实现相关的偏差变量。第二，权重必须以相同的优先级分配给偏差变量。这里需要注意的一点是，相同优先级的目标必须是可度量的。
 
 ![](img/b9dab4125a9f8c755fbb30a046ca5469.png)
 
-来源:[https://www . rosettatg . com/blog toon/2018/3/12/what-you-optimizing-for](https://www.rosettatg.com/blogtoon/2018/3/12/what-are-you-optimizing-for)
+来源: [https://www.rosettatg.com/blogtoon/2018/3/12/what-are-you-optimizing-for](https://www.rosettatg.com/blogtoon/2018/3/12/what-are-you-optimizing-for)
 
 至此，我在文章的第 1 部分结束，该部分严格集中于使用目标编程的多目标优化问题的模型公式。
 

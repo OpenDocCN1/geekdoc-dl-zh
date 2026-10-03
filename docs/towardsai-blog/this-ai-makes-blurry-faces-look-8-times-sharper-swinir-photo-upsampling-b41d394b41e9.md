@@ -1,10 +1,11 @@
-# 这个人工智能使模糊的脸看起来清晰 8 倍！SwinIR:照片上采样
+
+# 这个人工智能使模糊的脸看起来清晰 8 倍！SwinIR：照片上采样
 
 > 原文：<https://pub.towardsai.net/this-ai-makes-blurry-faces-look-8-times-sharper-swinir-photo-upsampling-b41d394b41e9?source=collection_archive---------1----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
-## 用 AI 把你的小 512 像素大图转换成 4k！
+## 用 AI 把你的小 512 像素大图转换成 4K！
 
 > 原载于 [louisbouchard.ai](https://www.louisbouchard.ai/swinir/) ，前两天在[我的博客](https://www.louisbouchard.ai/swinir/)上看到的！
 
@@ -24,7 +25,7 @@
 
 低清晰度图像示例。
 
-只要花几秒钟看一看，你就会看到那些艺术品。我们把这张低清晰度的图像转换成一张高清晰度的图像，使脸部更加清晰。在这种情况下，一个 2048 像素的正方形图像的高清度提高了四倍:
+只要花几秒钟看一看，你就会看到那些艺术品。我们把这张低清晰度的图像转换成一张高清晰度的图像，使脸部更加清晰。在这种情况下，一个 2048 像素的正方形图像的高清度提高了四倍：
 
 ![](img/bc26f390e4200cecaa4f9db065fbabdb.png)
 
@@ -39,9 +40,10 @@
 另一方面，由于自注意机制捕捉每个图像的上下文之间的全局交互，变压器是有前途的架构，但是具有不适用于图像的繁重计算。
 
 在这里，他们没有使用 CNN 或变压器，而是创建了相同的类似 UNet 的架构，同时具有卷积和注意力机制。或者更准确地说，使用 Swin 变压器。Swin transformer 令人惊叹，因为它具有 CNN 的优势，可以处理更大尺寸的图像，并为注意力机制做好准备。这些注意力机制将会建立远程连接，这样模型最终会更好地理解整体图像，并以更好的方式重建图像。我不会进入 Swin transformer 的细节，因为我已经在几个月前讨论过这个架构，并解释了它与自然语言处理中使用的 CNN 和经典 transformer 架构的区别。
+
 如果你想了解更多关于它以及研究人员如何将变形金刚应用于视觉的信息，请查看[我关于“走向人工智能”](/will-transformers-replace-cnns-in-computer-vision-55657a196833)的文章，并回来解释这个上采样模型！
 
-## 斯温尼尔
+## SwinIR
 
 该模型被称为 SwinIR，可以完成许多任务，包括图像上采样。正如我所说，它使用卷积来支持更大的图像。更准确地说，他们使用卷积层来减小图像的大小，你可以在这里看到。
 
@@ -59,10 +61,11 @@
 
 瞧！
 
-现在你只需要足够的数据，就会有这样的结果(见[视频](https://youtu.be/GFm3RfrtDoU)！).
+现在你只需要足够的数据，就会有这样的结果（见[视频](https://youtu.be/GFm3RfrtDoU)！）。
 
 当然，和所有的研究一样，也有一些局限性。
-在这种情况下，可能是由于最初的卷积层，它对 200 像素以下的非常小的图像不太适用。您可能会看到像这样的伪像和奇怪的结果:
+
+在这种情况下，可能是由于最初的卷积层，它对 200 像素以下的非常小的图像不太适用。您可能会看到像这样的伪像和奇怪的结果：
 
 ![](img/8060bee40c912549cfb5334ee82a1d1d.png)
 
@@ -72,20 +75,20 @@
 
 你也可以玩它！他们让每个人都可以使用 GitHub repo，有预先训练好的模型，甚至有无需任何代码就可以立即使用的演示。当然，这只是对这个令人惊叹的新模型的概述，我强烈邀请您阅读他们的论文以获得更深入的技术理解。所有的链接都在下面的参考文献中。让我知道你的想法，我希望你喜欢这篇文章！
 
-再次感谢[重量&偏见](https://wandb.ai/site)赞助视频和文章，以及任何还在阅读的人！
+再次感谢[重量与偏见](https://wandb.ai/site)赞助视频和文章，以及任何还在阅读的人！
 
 下周带着另一篇激动人心的论文再见！
 
-如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户( [LinkedIn](https://www.linkedin.com/in/whats-ai/) 、 [Twitter](https://twitter.com/Whats_AI) )并订阅我的每周人工智能 [**简讯**](http://eepurl.com/huGLT5) ！
+如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户（[LinkedIn](https://www.linkedin.com/in/whats-ai/)、[Twitter](https://twitter.com/Whats_AI)）并订阅我的每周人工智能 [**简讯**](http://eepurl.com/huGLT5)！
 
-## 支持我:
+## 支持我：
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在 **YouTube** 上订阅我的频道。
-*   跟我来这里上 [**中**](https://whats-ai.medium.com/)
+*   跟我来这里上 [**中**](https://whats-ai.medium.com/)。
 *   想进入 AI 或者提升技能，[看这个](https://www.louisbouchard.ai/learnai/)！
 
 ## 参考
 
-*   梁军，曹军，孙，张，范古尔和，2021。SwinIR:使用 swin transformer 进行图像恢复。IEEE/CVF 国际计算机视觉会议论文集(第 1833-1844 页)。
-*   代号:[https://github.com/JingyunLiang/SwinIR](https://github.com/JingyunLiang/SwinIR)
-*   演示:【https://replicate.ai/jingyunliang/swinir 
+*   梁军，曹军，孙，张，范古尔和，2021。SwinIR：使用 swin transformer 进行图像恢复。IEEE/CVF 国际计算机视觉会议论文集（第 1833-1844 页）。
+*   代码：[https://github.com/JingyunLiang/SwinIR](https://github.com/JingyunLiang/SwinIR)
+*   演示：[https://replicate.ai/jingyunliang/swinir](https://replicate.ai/jingyunliang/swinir)

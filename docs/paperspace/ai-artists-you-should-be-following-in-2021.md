@@ -1,10 +1,11 @@
+
 # 2021 年你应该关注的顶级人工智能艺术家
 
 > 原文：<https://blog.paperspace.com/ai-artists-you-should-be-following-in-2021/>
 
 艺术和科技从来都是相互联系的。这一点在人工智能帮助下创造的新媒体上表现得最为明显。艺术家现在正在设计人工智能增强的体验，这在以前是不可想象的。
 
-我们已经整理了一份人工智能艺术家的名单，我们认为他们正在开创一个创造性表达的新时代。当你了解到他们每个人如何将人工智能融入他们的作品时，我们不得不问:*艺术家的定义是什么？*
+我们已经整理了一份人工智能艺术家的名单，我们认为他们正在开创一个创造性表达的新时代。当你了解到他们每个人如何将人工智能融入他们的作品时，我们不得不问：*艺术家的定义是什么？*
 
 似乎艺术史中的每个时代都有一个时期，在此期间，当权派宣称新的东西是“T0”而不是艺术“T1”——在这一点上，这几乎是可以预见的。但是人工智能媒介已经存在，并且已经引起了很多争议——最明显的是围绕[深度赝品](https://www.forbes.com/sites/robtoews/2020/05/25/deepfakes-are-going-to-wreak-havoc-on-society-we-are-not-prepared)和其他[甘辅助艺术作品](https://www.technologyreview.com/2018/10/26/139292/a-controversial-artwork-created-by-ai-has-hauled-in-435000-at-auction/)。
 
@@ -34,13 +35,13 @@ Wayne McGregor 工作室还在伊丽莎白女王奥林匹克公园开设了一�
 
 ### [Ctrl-shift-face](https://www.patreon.com/ctrl_shift_face)
 
-Ctrl-shift-face 是一位住在捷克共和国的匿名艺术家，他从 2019 年 4 月开始在 deepfakes 中开创了自己的职业生涯。他们最初制作 deepfake 视频是为了好玩，现在已经有超过 50 个视频了。他对制造深度假的建议如下:“你需要一台非常强大的机器、时间、耐心，但最重要的是，技能。”在这里阅读我们对他们的采访:[https://blog . paper space . com/face swap-face-off-viral-video-creators-dr-fakenstein-ctrl _ shift _ face/](https://blog.paperspace.com/faceswap-face-off-viral-video-creators-dr-fakenstein-ctrl_shift_face/)。
+Ctrl-shift-face 是一位住在捷克共和国的匿名艺术家，他从 2019 年 4 月开始在 deepfakes 中开创了自己的职业生涯。他们最初制作 deepfake 视频是为了好玩，现在已经有超过 50 个视频了。他对制造深度假的建议如下：“你需要一台非常强大的机器、时间、耐心，但最重要的是，技能。”在这里阅读我们对他们的采访：[https://blog . paper space . com/face swap-face-off-viral-video-creators-dr-fakenstein-ctrl _ shift _ face/](https://blog.paperspace.com/faceswap-face-off-viral-video-creators-dr-fakenstein-ctrl_shift_face/)。
 
 [https://www.youtube.com/embed/UqenHtdQiiI?feature=oembed](https://www.youtube.com/embed/UqenHtdQiiI?feature=oembed)
 
 ### 杰西·理查兹
 
-杰西·理查兹(Jesse Richards)最近在抖音和 Instagram 上的视频获得了人气，他以热门节目中的角色为特色，并将他们与抖音和好莱坞的名人结合在一起。理查兹从小就开始创作视频，在被介绍给 Vine 上的流行创作者并与其合作后，他决定将视频制作作为职业。点击这里查看我们对杰西的采访:[https://blog . paper space . com/getting-real-with-deep fake-artist-Jesse-Richards/](https://blog.paperspace.com/getting-real-with-deepfake-artist-jesse-richards/)。
+杰西·理查兹(Jesse Richards)最近在抖音和 Instagram 上的视频获得了人气，他以热门节目中的角色为特色，并将他们与抖音和好莱坞的名人结合在一起。理查兹从小就开始创作视频，在被介绍给 Vine 上的流行创作者并与其合作后，他决定将视频制作作为职业。点击这里查看我们对杰西的采访：[https://blog . paper space . com/getting-real-with-deep fake-artist-Jesse-Richards/](https://blog.paperspace.com/getting-real-with-deepfake-artist-jesse-richards/)。
 
 [https://www.youtube.com/embed/IUAoLY6tFow?feature=oembed](https://www.youtube.com/embed/IUAoLY6tFow?feature=oembed)
 

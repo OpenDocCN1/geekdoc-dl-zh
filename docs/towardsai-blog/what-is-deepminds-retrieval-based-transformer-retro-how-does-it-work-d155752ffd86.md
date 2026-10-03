@@ -1,8 +1,9 @@
+
 # Deepmind 的基于检索的 transformer (RETRO)是什么&它是如何工作的？
 
 > 原文：<https://pub.towardsai.net/what-is-deepminds-retrieval-based-transformer-retro-how-does-it-work-d155752ffd86?source=collection_archive---------2----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
 ## Retro 使用少 25 倍的参数获得了与 GPT-3 和侏罗纪-1 相当的性能。
 
@@ -14,17 +15,17 @@
 
 首先，我们快速讨论一下构成复古的主要成分有哪些:
 
-1.  一只冷冻的伯特猎犬
-2.  可微分编码器
-3.  预测标记的分块交叉注意机制[1]
+1. 一只冷冻的伯特猎犬
+2. 可微分编码器
+3. 预测标记的分块交叉注意机制[1]
 
 几项研究已经检验了用于语言建模的检索，并且表明大规模[1]语言模型可以使用它来提高它们的性能，因为它们可以在很大程度上记忆部分训练数据。然而，这样做的一个问题是训练和测试数据集之间的泄漏。
 
 “数据泄漏是指**意外地在测试和训练**数据集之间共享信息。通常，当将数据集分成测试集和训练集时，目标是确保两者之间没有数据共享。
 
-来源:[走向数据科学](https://towardsdatascience.com/data-leakage-in-machine-learning-10bdd3eec742#:~:text=Data%20leakage%20refers%20to%20a,is%20shared%20between%20the%20two.)
+来源: [走向数据科学](https://towardsdatascience.com/data-leakage-in-machine-learning-10bdd3eec742#:~:text=Data%20leakage%20refers%20to%20a,is%20shared%20between%20the%20two.)
 
-**什么是复古？**
+## 什么是复古？
 
 我们将慢慢了解这些组件的含义。但是，为了快速带来一点上下文，变形金刚是强大的语言模型，它利用注意力[1]将过去的上下文纳入它们的训练和预测中。RETRO 包括到包含 2 万亿令牌的大型文本数据库的连接。追溯从将输入序列分割成多个部分开始，然后从数据库中抓取[1]与该部分最相似的标记，以改进对当前部分的预测。
 
@@ -34,7 +35,7 @@
 
 来源: [**复古纸**](https://arxiv.org/abs/2112.04426https://arxiv.org/abs/2112.04426)
 
-**检索增强型架构**
+## 检索增强型架构
 
 键值数据库由一组文本标记构成。在训练期间，密钥是在整个数据库上冻结的 BERT [1]嵌入。RETRO 然后根据预先指定的 k 最近邻值检索一组令牌。编码器-解码器架构也有助于将这些令牌集合检索到模型的预测中[1]。
 
@@ -68,6 +69,6 @@
 
 看到更小尺寸的模型表现出色也很棒，因为社区中更多的数据科学家可以运行更小尺寸的模型，对它们进行实验，给出总体反馈，甚至可能改进它们(顺便说一下，这对简历是一个很好的补充)！
 
-**参考文献:**
+## 参考文献
 
-**[**复古纸**](https://arxiv.org/abs/2112.04426https://arxiv.org/abs/2112.04426)**
+[**复古纸**](https://arxiv.org/abs/2112.04426https://arxiv.org/abs/2112.04426)

@@ -1,3 +1,5 @@
+
+
 # Python 熊猫数据帧的索引和切片
 
 > 原文：<https://pub.towardsai.net/indexing-and-slicing-python-pandas-dataframe-ed79f9a08176?source=collection_archive---------0----------------------->
@@ -22,17 +24,17 @@
 
 ## 不同的索引方式
 
-1.  标准索引
-2.  通信线路（LinesofCommunication）
-3.  iloc
+1. 标准索引
+2. 通信线路（LinesofCommunication）
+3. `iloc`
 
 **如何从 csv_file 创建数据帧。**
 
 让我们看看如何从下面提到的数据帧中选择行和列。
 
 ```
-**import** pandas **as** pd
-df=pd.read_csv(**"C:\pandas_experiment\pandas_indexing_slicing\data.csv"**)
+import pandas as pd
+df=pd.read_csv("C:\pandas_experiment\pandas_indexing_slicing\data.csv")
 df
 ```
 
@@ -44,32 +46,32 @@ df
 
 标准索引可以通过`[]`符号来完成。
 
-1.  **选择单个列**
+1. **选择单个列**
 
-`df[“Skill”]`
+`df["Skill"]`
 
 ![](img/53e3dd0391d60c6d225255e51bf6b0a6.png)
 
 如果我们选择一列，它将返回一个系列。
 
 ```
-type(df[**"Skill"**])
-*#Output:pandas.core.series.Series*
+type(df["Skill"])
+#Output:pandas.core.series.Series
 ```
 
 ## 2.选择多列
 
 要选择多个列，我们必须给出列名列表。
 
-`df[[“EmpID”,”Skill”]]`
+`df[["EmpID","Skill"]]`
 
 ![](img/cf797d720cfab4d68e763048478f512d.png)
 
 如果我们选择多列，它将返回一个 dataframe。
 
 ```
-type(df[[**"EmpID"**,**"Skill"**]])
-*#Output:pandas.core.frame.DataFrame*
+type(df[["EmpID","Skill"]])
+#Output:pandas.core.frame.DataFrame
 ```
 
 ## 3.使用切片对象选择行
@@ -90,24 +92,24 @@ type(df[[**"EmpID"**,**"Skill"**]])
 
 ## 4.选择多行和单列
 
-`df[0:2][“EmpID”]`
+`df[0:2]["EmpID"]`
 
 ![](img/ddd94ac5699a20bfcf4d33a2a55c08b0.png)
 
 ## 5.使用 row_index 值的切片选择行
 
-首先，我们将把列`“Name”`设置为 row_index
+首先，我们将把列`"Name"`设置为 row_index
 
 ```
-df1=df.set_index(**"Name"**)
+df1=df.set_index("Name")
 df1
 ```
 
 ![](img/f9406f7954e5141a132fc4868b0b3f26.png)
 
-df1
+`df1`
 
-`df1[“Indhu”:”Palani”]`
+`df1["Indhu":"Palani"]`
 
 如果我们提到一片 row_index 值，那么结束索引是**包含**。
 
@@ -115,29 +117,29 @@ df1
 
 ## 6.使用 row_index 值选择多行和单列
 
-`df1[“Indhu”:”Palani”][“Age”]`
+`df1["Indhu":"Palani"]["Age"]`
 
 ![](img/98794af09e4788ca3bde7390f6e901d4.png)
 
 **注:**
 
-*   我们可以通过仅指定 column_names 来选择列。
-*   我们可以通过提及 row_index 值/row_index 位置的切片来选择行。
-*   在选择行时，如果我们使用一个片的 row_index 位置，则结束索引为 **exclusive** 。但是如果我们使用一片 row_index 值/label，那么结束索引就是**包含**。
-*   如果我们选择单个列或带有单个列的多个行，它将返回一个系列。
-*   我们必须只通过提到 slice 来选择行。如果我们提到 row_index 或 list of row_index，就会引发 **KeyError** 。
+* 我们可以通过仅指定 column_names 来选择列。
+* 我们可以通过提及 row_index 值/row_index 位置的切片来选择行。
+* 在选择行时，如果我们使用一个片的 row_index 位置，则结束索引为 **exclusive** 。但是如果我们使用一片 row_index 值/label，那么结束索引就是**包含**。
+* 如果我们选择单个列或带有单个列的多个行，它将返回一个系列。
+* 我们必须只通过提到 slice 来选择行。如果我们提到 row_index 或 list of row_index，就会引发 **KeyError** 。
 
 ## iloc
 
-`.iloc`主要基于整数位置(从轴的`0`到`length-1`)，但也可用于布尔数组。如果请求的索引器越界，除了允许越界索引的*片*索引器外，
-`.iloc`将引发`IndexError`。- [Python docs](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html)
+`.iloc`主要基于整数位置(从轴的`0`到`length-1`)，但也可用于布尔数组。如果请求的索引器越界，除了允许越界索引的*片*索引器外，`.iloc`将引发`IndexError`。- [Python docs](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html)
+
 允许的输入有:
 
-*   一个整数，例如`5`。
-*   整数列表或数组`[4, 3, 0]`
-*   带有 int`1:7`的切片对象。
-*   布尔数组(任何`NA`值都将被视为`False`)。
-*   一个带有一个参数(调用序列或数据帧)的`callable`函数，返回索引的有效输出(上述之一)。
+* 一个整数，例如`5`。
+* 整数列表或数组`[4, 3, 0]`
+* 带有 int`1:7`的切片对象。
+* 布尔数组(任何`NA`值都将被视为`False`)。
+* 一个带有一个参数(调用序列或数据帧)的`callable`函数，返回索引的有效输出(上述之一)。
 
 布尔数组和可调用函数→将保存此内容以备将来发布。
 
@@ -145,7 +147,7 @@ df1
 
 `df.iloc[row_index_position,col_index_position]`
 
-## **1。使用 iloc 选择单行。**
+## 1.使用 iloc 选择单行。
 
 `df.iloc[0]`
 
@@ -155,7 +157,7 @@ df1
 
 ```
 type(df.iloc[0])
-*#Output:pandas.core.series.Series*
+#Output:pandas.core.series.Series
 ```
 
 ## 2.使用 iloc 选择多行
@@ -170,7 +172,7 @@ type(df.iloc[0])
 
 ```
 type(df.iloc[[0,1]])
-*#Output:pandas.core.frame.DataFrame*
+#Output:pandas.core.frame.DataFrame
 ```
 
 `df.iloc[[0,3]]`
@@ -232,24 +234,24 @@ type(df.iloc[[0,1]])
 如果我们在 iloc 中指定列索引标签，它将引发**索引错误**
 
 ```
-df1.iloc[[0,2],[**"EmpID"**]]
-*#Output:IndexError: .iloc requires numeric indexers, got ['EmpID']*
+df1.iloc[[0,2],["EmpID"]]
+#Output:IndexError: .iloc requires numeric indexers, got ['EmpID']
 ```
 
 如果我们提到 row_index 值和 column_index 值，就会引发 **IndexError**
 
 ```
-df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
-*#Output:IndexError: .iloc requires numeric indexers, got ['Indhu' 'Palani']*
+df1.iloc[["Indhu","Palani"],["EmpID"]]
+#Output:IndexError: .iloc requires numeric indexers, got ['Indhu' 'Palani']
 ```
 
 **注**
 
-*   通过使用 iloc，我们不能单独选择一列或多列。
-*   我们只需要提到 row_index 位置和 column_index 位置。
-*   如果我们提到 row_index 值或 column_index 值，就会引发 **IndexError** 。
-*   当我们在 iloc 中使用 slice 对象时，停止索引是 `exclusive`
-*   如果我们选择单行，它将返回一系列。
+* 通过使用 iloc，我们不能单独选择一列或多列。
+* 我们只需要提到 row_index 位置和 column_index 位置。
+* 如果我们提到 row_index 值或 column_index 值，就会引发 **IndexError** 。
+* 当我们在 iloc 中使用 slice 对象时，停止索引是 `exclusive`
+* 如果我们选择单行，它将返回一系列。
 
 ## 返回类型
 
@@ -259,16 +261,15 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ## 通信线路（LinesofCommunication）
 
-`loc`主要基于标签，但也可用于布尔数组。
-`loc`找不到项目时会引发`KeyError`。- [Python 文档](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html)
+`loc`主要基于标签，但也可用于布尔数组。`loc`找不到项目时会引发`KeyError`。- [Python 文档](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html)
 
 允许的输入有:
 
-1.  单一标签 `‘a’`
-2.  标签列表`[‘a’,’b’,’c’]`
-3.  带有标签`[‘a’:’c’]`的切片对象。开始和停止索引都是
-4.  布尔数组(任何`NA`值将被视为`False`)。
-5.  带有一个参数(调用序列或数据帧)的`callable`函数，返回索引的有效输出(上述之一)。
+1. 单一标签 `'a'`
+2. 标签列表`['a','b','c']`
+3. 带有标签`['a':'c']`的切片对象。开始和停止索引都是
+4. 布尔数组(任何`NA`值将被视为`False`)。
+5. 带有一个参数(调用序列或数据帧)的`callable`函数，返回索引的有效输出(上述之一)。
 
 布尔数组和可调用函数→将保存此内容以备将来发布。
 
@@ -284,11 +285,11 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 如果我们选择单行，它将返回一系列。
 
-`df1.loc[“Indhu”]`
+`df1.loc["Indhu"]`
 
 ![](img/d05224289ce740894bd6359f8b31dbcd.png)
 
-**2。使用 loc** 选择多行
+## 2.使用 loc 选择多行
 
 要选择多行，我们必须提到标签列表。
 
@@ -296,7 +297,7 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ![](img/2f84aeae744f77cccc4a9bfa4742d523.png)
 
-`df1.loc[[“Indhu”,”Karthi”]]`
+`df1.loc[["Indhu","Karthi"]]`
 
 ![](img/005aa18a0d52d3e5f56e466cd715d357.png)
 
@@ -304,11 +305,11 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ## 3.使用 loc 选择单行和单列
 
-`df.loc[[0],’EmpID’]`
+`df.loc[[0],'EmpID']`
 
 或者
 
-`df.loc[0,’EmpID’]`
+`df.loc[0,'EmpID']`
 
 整数是有效的标签，但它们指的是标签，而不是位置。这里的`0`指的是标签。
 
@@ -316,11 +317,11 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ## 4.使用 loc 选择单行和多列
 
-`df.loc[[0],[‘EmpID’,’Skill’]]`
+`df.loc[[0],['EmpID','Skill']]`
 
 或者
 
-`df.loc[0,[‘EmpID’,’Skill’]]`
+`df.loc[0,['EmpID','Skill']]`
 
 如果我们将行和列标签称为列表方式，它将返回一个数据帧
 
@@ -328,7 +329,7 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ![](img/ecf04a58cf6e6378c336d17b889068c4.png)
 
-`df1.loc[[“Indhu”],[‘EmpID’,’Skill’]]`
+`df1.loc[["Indhu"],['EmpID','Skill']]`
 
 ![](img/6c8f93065541bdaf72492923473f9d99.png)
 
@@ -344,21 +345,21 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ## 7.使用 loc 中的切片对象选择行和列
 
-`df1.loc[::2,”EmpID”:”Age”]`
+`df1.loc[::2,"EmpID":"Age"]`
 
 `::2` →从第一行到最后一行按步骤 2 递增。
 
-`”EmpID”:”Age”` - >包括从`“EmpID”`到`“Age”`的列
+`"EmpID":"Age"` - >包括从`"EmpID"`到`"Age"`的列
 
 ![](img/f84198877b30f0f4cdf6966f1d0ea526.png)
 
 **注**
 
-*   通过使用 loc，我们不能单独选择单个列或多个列。
-*   我们只需要提到 row_index 标签和 column_index 标签。
-*   如果我们提到 row_index 位置或者 column_index 位置，就会引发 **KeyError** 。
-*   如果我们选择单行，它将返回一系列。
-*   如果我们给一个 slice 对象作为 row_index /column_index，它就不应该写在 list[]中。
+* 通过使用 loc，我们不能单独选择单个列或多个列。
+* 我们只需要提到 row_index 标签和 column_index 标签。
+* 如果我们提到 row_index 位置或者 column_index 位置，就会引发 **KeyError** 。
+* 如果我们选择单行，它将返回一系列。
+* 如果我们给一个 slice 对象作为 row_index /column_index，它就不应该写在 list[]中。
 
 ## 返回类型
 
@@ -374,10 +375,10 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ## 结论:
 
-*   使用`Standard indexing[]`，我们可以选择一列或多列。但是通过使用 loc 和 iloc，我们不能单独选择单个列或多个列。
-*   使用`standard indexing[]`，我们可以仅使用一个切片对象来选择行。我们可以提到切片对象中的 row_index 值/位置。如果我们使用 row_index 值，end_index 是包含的。如果我们使用 row_index 位置，则结束索引是排他的
-*   使用 loc，它是**纯粹基于标签的索引。**当在 loc 中使用切片时，开始和停止索引都是**和**。
-*   使用 iloc，**完全基于整数的索引**。这些是`0-based`索引。当在 iloc 中使用切片时，开始边界是*包含*，而上限是*不包含*。
+* 使用`Standard indexing[]`，我们可以选择一列或多列。但是通过使用 loc 和 iloc，我们不能单独选择单个列或多个列。
+* 使用`standard indexing[]`，我们可以仅使用一个切片对象来选择行。我们可以提到切片对象中的 row_index 值/位置。如果我们使用 row_index 值，end_index 是包含的。如果我们使用 row_index 位置，则结束索引是排他的
+* 使用 loc，它是**纯粹基于标签的索引。**当在 loc 中使用切片时，开始和停止索引都是**和**。
+* 使用 iloc，**完全基于整数的索引**。这些是`0-based`索引。当在 iloc 中使用切片时，开始边界是*包含*，而上限是*不包含*。
 
 ## Github 链接:
 
@@ -385,20 +386,25 @@ df1.iloc[[**"Indhu"**,**"Palani"**],[**"EmpID"**]]
 
 ## 资源(Python 文档):
 
-*   [分度和切片](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html)
+* [分度和切片](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html)
 
-## **延伸阅读**
+## 延伸阅读
 
 [](https://betterprogramming.pub/sorting-a-python-pandas-dataframes-by-index-and-value-7306ac754014) [## 按索引和值对 Python 熊猫数据帧进行排序
 
 ### 更好的分类
 
-better 编程. pub](https://betterprogramming.pub/sorting-a-python-pandas-dataframes-by-index-and-value-7306ac754014) [](https://medium.com/dev-genius/indexing-vs-slicing-in-python-de01cd99c499) [## Python 中的索引与切片
+better 编程. pub](https://betterprogramming.pub/sorting-a-python-pandas-dataframes-by-index-and-value-7306ac754014)
+
+[](https://medium.com/dev-genius/indexing-vs-slicing-in-python-de01cd99c499) [## Python 中的索引与切片
 
 ### 了解索引和切片
 
-medium.com](https://medium.com/dev-genius/indexing-vs-slicing-in-python-de01cd99c499) 
+medium.com](https://medium.com/dev-genius/indexing-vs-slicing-in-python-de01cd99c499)
 
-*观看此空间，了解更多关于 Python 和数据科学的文章。如果你喜欢看我的更多教程，就关注我的* [***中***](https://medium.com/@IndhumathyChelliah)[***LinkedIn***](https://www.linkedin.com/in/indhumathy-chelliah/)*[***推特***](https://twitter.com/IndhuChelliah) ***。****
 
-*感谢阅读！*
+
+
+观看此空间，了解更多关于 Python 和数据科学的文章。如果你喜欢看我的更多教程，就关注我的[中](https://medium.com/@IndhumathyChelliah)、[LinkedIn](https://www.linkedin.com/in/indhumathy-chelliah/)、[推特](https://twitter.com/IndhuChelliah)。
+
+感谢阅读！

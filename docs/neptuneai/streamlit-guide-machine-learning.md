@@ -1,8 +1,9 @@
-# Streamlit 指南:如何构建机器学习应用程序
+
+# Streamlit 指南：如何构建机器学习应用程序
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/streamlit-guide-machine-learning>
 
-构建机器学习应用程序变得越来越容易。有了 [Streamlit](https://web.archive.org/web/20221207112623/https://www.streamlit.io/) ，你可以快速轻松地开发机器学习应用。您还可以使用 Streamlit 共享平台，只需点击几下鼠标即可部署您的应用。
+构建机器学习应用程序变得越来越容易。有了 [Streamlit](https://web.archive.org/web/20221207112623/https://www.streamlit.io/)，你可以快速轻松地开发机器学习应用。您还可以使用 Streamlit 共享平台，只需点击几下鼠标即可部署您的应用。
 
 使用 Streamlit 开始开发并不需要很长时间，因为您甚至不需要任何前端 web 开发经验。有了 Streamlit，你可以用 Python 编写任何东西。Streamlit 还与您可能知道的数据科学库兼容。
 
@@ -10,48 +11,48 @@
 
 ## 细流安装
 
-准备好 Python 环境后，Streamlit 的安装非常简单:
+准备好 Python 环境后，Streamlit 的安装非常简单：
 
 ```py
 $ pip install streamlit
 ```
 
-如果您只是尝试一下，您可以运行 hello world 示例:
+如果您只是尝试一下，您可以运行 hello world 示例：
 
 ```py
 $ streamlit hello
 ```
 
-在官方回购中还有更大的例子。使用 Streamlit 时，您通常会将其作为“st”导入。
+在官方回购中还有更大的例子。使用 Streamlit 时，您通常会将其作为`st`导入。
 
 ### 如何运行细流应用程序
 
-假设您已经在一个名为“app.py”的文件中编写了 Streamlit 代码，您可以使用以下命令运行该应用程序:
+假设您已经在一个名为`app.py`的文件中编写了 Streamlit 代码，您可以使用以下命令运行该应用程序：
 
 ```py
 $ streamlit run app.py
 ```
 
-“运行 app.py”将开始在您的本地计算机上运行应用程序，并提供一个链接，您可以使用该链接在网络上访问应用程序。
+`run app.py`将开始在您的本地计算机上运行应用程序，并提供一个链接，您可以使用该链接在网络上访问应用程序。
 
 Streamlit 通过提供小部件使开发 web 应用程序变得容易。让我们来看看其中的一些。
 
 ### 在细流中显示文本
 
-Streamlit 有几个用于显示文本的小部件，例如:
+Streamlit 有几个用于显示文本的小部件，例如：
 
-*   ` st.text '显示固定宽度和预格式化的文本
-*   ` st.markdown '显示降价文本
-*   ` st.latex '显示 latex 格式的数学表达式
-*   “st.write”根据给它的输入有不同的行为。例如:
+*   `st.text`显示固定宽度和预格式化的文本
+*   `st.markdown`显示降价文本
+*   `st.latex`显示 latex 格式的数学表达式
+*   `st.write`根据给它的输入有不同的行为。例如：
     *   当您将数据框传递给它时，它会将数据框打印为表格
     *   当向函数传递函数时，显示有关函数的信息
     *   当一个 Keras 模型传递给它时，显示该模型
-    *   ` st.title `以标题格式显示文本
-    *   ` st.header `以页眉格式显示文本
-    *   ` st.code '显示代码
+*   `st.title`以标题格式显示文本
+*   `st.header`以页眉格式显示文本
+*   `st.code`显示代码
 
-这里有一个例子说明了它们的作用:
+这里有一个例子说明了它们的作用：
 
 ```py
 import streamlit as st
@@ -90,7 +91,7 @@ st.json(json_data)
 
 ### 在细流中显示媒体
 
-Streamlit 还允许您向应用程序添加媒体。您可以添加音频、视频或图像。为此，您可以使用“音频”、“视频”和“图像”小部件。
+Streamlit 还允许您向应用程序添加媒体。您可以添加音频、视频或图像。为此，您可以使用`audio`、`video`和`image`小部件。
 
 ```py
 from PIL import Image
@@ -109,26 +110,25 @@ st.audio(audio_bytes)
 
 ### 在 Streamlit 中显示代码
 
-使用' with st.echo()'命令显示其后的代码。例如，此代码将显示代码，然后显示数据框:
+使用`with st.echo()`命令显示其后的代码。例如，此代码将显示代码，然后显示数据框：
 
 ```py
 with st.echo():
     df = pd.read_csv("data.csv")
     st.dataframe(df)
-
 ```
 
 ### 在 Streamlit 中显示进度和状态
 
-构建应用程序时，显示用户进度或某些状态总是一个好习惯。例如，加载大型数据集时，可以显示进度条。您可以在 Streamlit 中使用的一些其他状态和进度小部件包括:
+构建应用程序时，显示用户进度或某些状态总是一个好习惯。例如，加载大型数据集时，可以显示进度条。您可以在 Streamlit 中使用的一些其他状态和进度小部件包括：
 
-*   ` st.spinner()`在执行代码块时显示临时消息
-*   ` st.balloons()`显示庆祝气球
-*   ` st.error()`显示错误消息
-*   ` st.warning '显示警告信息
-*   ` st.info '显示信息性消息
-*   ` st.success '显示成功消息
-*   ` st.exception '在应用程序中传达一个异常
+*   `st.spinner()`在执行代码块时显示临时消息
+*   `st.balloons()`显示庆祝气球
+*   `st.error()`显示错误消息
+*   `st.warning`显示警告信息
+*   `st.info`显示信息性消息
+*   `st.success`显示成功消息
+*   `st.exception`在应用程序中传达一个异常
 
 ```py
 import time
@@ -151,24 +151,24 @@ st.exception(e)
 
 ### 在细流中显示图表
 
-Streamlit 支持以下库中的可视化:
+Streamlit 支持以下库中的可视化：
 
-Streamlit 还提供了几个函数来执行基本的可视化:
+Streamlit 还提供了几个函数来执行基本的可视化：
 
-*   折线图的“st.line_chart(data)”
-*   面积图的“st.area_chart(data)”
-*   ` st.bar_chart(data)`显示条形图
-*   ` st.map(data)`用于在地图上绘制数据
+*   折线图的`st.line_chart(data)`
+*   面积图的`st.area_chart(data)`
+*   `st.bar_chart(data)`显示条形图
+*   `st.map(data)`用于在地图上绘制数据
 
 ### 细流中的交互式小部件
 
-Streamlit 还有一些小部件，让用户可以与您的应用程序进行交互，例如:
+Streamlit 还有一些小部件，让用户可以与您的应用程序进行交互，例如：
 
-*   您可以使用选择框让用户在几个选项之间进行选择(比如，允许用户根据某个类别过滤数据)
+*   您可以使用选择框让用户在几个选项之间进行选择（比如，允许用户根据某个类别过滤数据）
 *   多选小部件类似于选择框，但允许多重选择
 *   文本区域和文本输入小部件可以用来收集用户输入
 *   日期和时间输入可用于收集时间和日期输入
-*   您还可以让用户使用文件上传器小部件上传文件(当您已经构建了图像分类器或对象检测模型，并且希望用户上传图像并查看结果时，这可能会很方便)
+*   您还可以让用户使用文件上传器小部件上传文件（当您已经构建了图像分类器或对象检测模型，并且希望用户上传图像并查看结果时，这可能会很方便）
 
 ```py
 st.button('Click here')
@@ -200,15 +200,15 @@ def fetch_data():
 data = fetch_data()
 ```
 
-第一次使用“@st.cache”运行函数时，结果将存储在本地缓存中。如果下次调用函数时，代码、输入参数和函数名称没有改变，Streamlit 将跳过执行并读取缓存的结果。
+第一次使用`@st.cache`运行函数时，结果将存储在本地缓存中。如果下次调用函数时，代码、输入参数和函数名称没有改变，Streamlit 将跳过执行并读取缓存的结果。
 
 ## 个性化细流应用
 
-在 Streamlit 中，您可以个性化:
+在 Streamlit 中，您可以个性化：
 
 *   页面的标题
 *   页面的图标
-*   页面布局(居中或宽)
+*   页面布局（居中或宽）
 *   是否最初加载侧边栏
 
 ```py
@@ -233,20 +233,20 @@ $ streamlit config show
 
 ### 在全局文件中
 
-在这种情况下` ~/。编辑了适用于 macOS/Linux 的 streamlit/config.toml。在 Windows 中，将为“%userprofile%/”。例如，您可以更改运行 streamlit 的默认端口。
+在这种情况下`~/.streamlit/config.toml`适用于 macOS/Linux。在 Windows 中，将为`%userprofile%/.streamlit/config.toml`。例如，您可以更改运行 streamlit 的默认端口。
 
 ```py
-
+[server]
 port = 8502
 ```
 
 ### 在每个项目的配置文件中
 
-在这种情况下，配置被传递到`＄CWD/streamlit/config.toml `文件，其中 CWD 是运行 streamlit 的文件夹。
+在这种情况下，配置被传递到`$CWD/.streamlit/config.toml`文件，其中 CWD 是运行 streamlit 的文件夹。
 
 ### 通过环境变量
 
-这里,“STREAMLIT_*”环境变量通过终端传递:
+这里，`STREAMLIT_*`环境变量通过终端传递：
 
 ```py
 $ export STREAMLIT_SERVER_PORT=8502
@@ -254,7 +254,7 @@ $ export STREAMLIT_SERVER_PORT=8502
 
 ### 作为命令行上的标志
 
-您也可以在执行 Streamlit“run”命令时使用标志来设置配置。
+您也可以在执行 Streamlit `run`命令时使用标志来设置配置。
 
 ```py
 $ streamlit run app.py --server.port 8502
@@ -266,7 +266,7 @@ $ streamlit run app.py --server.port 8502
 
 ### 在 Streamlit 中使用 Matplotlib 和 Seaborn
 
-在 Streamlit 中使用 Matplotlib 和 Seaborn 时，您唯一要做的事情就是定义一个图形并将其传递给' st.pyplot'。
+在 Streamlit 中使用 Matplotlib 和 Seaborn 时，您唯一要做的事情就是定义一个图形并将其传递给`st.pyplot`。
 
 ```py
 fig = plt.figure(figsize=(12, 5))
@@ -275,7 +275,7 @@ st.pyplot(fig)
 
 ### 在细流中进行 plotly 集成
 
-使用 Plotly 时，您将定义一个图形，并将其传递给' plotly _ chart` Streamlit 函数。
+使用 Plotly 时，您将定义一个图形，并将其传递给`plotly_chart` Streamlit 函数。
 
 ```py
 fig = px.scatter(
@@ -286,7 +286,7 @@ fig = px.scatter(
 
 ### 在 Streamlit 中使用 Vega-Lite
 
-如果您正在使用 Vega-Lite，您将使用“vega_lite_chart”函数，如下所示:
+如果您正在使用 Vega-Lite，您将使用`vega_lite_chart`函数，如下所示：
 
 ```py
 st.vega_lite_chart(
@@ -307,7 +307,7 @@ st.vega_lite_chart(
 
 ### 在细流中使用 altair
 
-使用 Altair 时，您将使用` altair.Chart()'定义一个图表，然后使用` st.altair_chart()'显示它:
+使用 Altair 时，您将使用`altair.Chart()`定义一个图表，然后使用`st.altair_chart()`显示它：
 
 ```py
 chart = (
@@ -322,14 +322,14 @@ st.altair_chart(chart)
 
 ### 用细流可视化地图
 
-您可以使用' st.map()'在地图上绘制数据。它是“st.pydeck_chart”的包装器，在地图上创建散点图:
+您可以使用`st.map()`在地图上绘制数据。它是`st.pydeck_chart`的包装器，在地图上创建散点图：
 
 ```py
 map_data = df[["lat", "lon"]]
 st.map(map_data)
 ```
 
-使用此功能时，您必须使用一个[个人地图框令牌](https://web.archive.org/web/20221207112623/https://www.mapbox.com/)。您可以在` ~/中设置它。streamlit/config.toml `:
+使用此功能时，您必须使用一个[个人地图框令牌](https://web.archive.org/web/20221207112623/https://www.mapbox.com/)。您可以在`~/.streamlit/config.toml`中设置它：
 
 ```py
 [mapbox]
@@ -349,9 +349,9 @@ Streamlit 还有一个 API，您可以使用它来[构建您的组件](https://w
 
 ## 布局您的 Streamlit 应用程序
 
-Streamlit 允许您使用容器和列来布局应用程序。然而，这项功能仍处于测试阶段。正如您将看到的，方法有' beta_ '前缀。一旦这些特性变得稳定，你所要做的就是去掉 beta 前缀。` beta_columns '并排布置容器。
+Streamlit 允许您使用容器和列来布局应用程序。然而，这项功能仍处于测试阶段。正如您将看到的，方法有`beta_`前缀。一旦这些特性变得稳定，你所要做的就是去掉 beta 前缀。`beta_columns`并排布置容器。
 
-` beta_container '插入一个可用于保存多个元素的不可见容器。您可以使用的另一个函数是“beta_expander ”,它可以生成一个可以展开和折叠的多元素容器。下面是所有这些项目的一个实例。
+`beta_container`插入一个可用于保存多个元素的不可见容器。您可以使用的另一个函数是`beta_expander`，它可以生成一个可以展开和折叠的多元素容器。下面是所有这些项目的一个实例。
 
 ```py
 with left_column:
@@ -368,7 +368,9 @@ with st.beta_expander("Some explanation"):
 
 目前，Streamlit 中还没有对身份验证的官方支持。但是，有一些变通办法。如果您熟悉 Flask，您可以编写您的身份验证函数并将其编织到 Streamlit 中。
 
-另一种方法是使用这个[会话状态要点](https://web.archive.org/web/20221207112623/https://gist.github.com/tvst/036da038ab3e999a64497f42de966a92)来添加每个会话状态以简化它。您可以使用“st.empty”小部件来初始化单个元素容器。这很有用，因为一旦用户输入正确的密码，你就可以放弃它，显示你想要的功能。
+
+
+另一种方法是使用这个[会话状态要点](https://web.archive.org/web/20221207112623/https://gist.github.com/tvst/036da038ab3e999a64497f42de966a92)来添加每个会话状态以简化它。您可以使用`st.empty`小部件来初始化单个元素容器。这很有用，因为一旦用户输入正确的密码，你就可以放弃它，显示你想要的功能。
 
 ```py
 PASSWORD = config('PASSWORD')
@@ -399,11 +401,11 @@ elif ( session_state.password != PASSWORD):
 
 对于这个应用程序，您需要以下软件包:
 
-*   显然是“简化”
-*   ` [pillow](/web/20221207112623/https://neptune.ai/blog/pil-image-tutorial-for-machine-learning) `用于调整用户将要上传的图像的大小
-*   用于显示图像的“matplotlib”
-*   用于加载预训练模型的“tensorflow_hub”
-*   用于扩展图像尺寸的“numpy”
+*   显然是`简化`
+*   `[pillow](/web/20221207112623/https://neptune.ai/blog/pil-image-tutorial-for-machine-learning)`用于调整用户将要上传的图像的大小
+*   用于显示图像的`matplotlib`
+*   用于加载预训练模型的`tensorflow_hub`
+*   用于扩展图像尺寸的`numpy`
 
 ```py
 import streamlit as st
@@ -420,9 +422,9 @@ from tensorflow.keras import preprocessing
 *   主要功能:让用户上传图片
 *   预测功能:对上传的图像进行推理
 
-先说主要功能。如前所述，您可以使用“header”来设置应用程序标题。
+先说主要功能。如前所述，您可以使用`header`来设置应用程序标题。
 
-在 main 函数中，您使用“st.file_uploader”让用户上传图像。您也可以在文件上传程序中指定可接受的文件类型。上传图像后，枕头上的“图像”被用来打开它。接下来，运行预测函数并显示结果。您可以在结果下方绘制图像。
+在 main 函数中，您使用`st.file_uploader`让用户上传图像。您也可以在文件上传程序中指定可接受的文件类型。上传图像后，枕头上的`图像`被用来打开它。接下来，运行预测函数并显示结果。您可以在结果下方绘制图像。
 
 ```py
 st.header("Predict if plant is healthy")
@@ -512,7 +514,7 @@ if __name__ == "__main__":
 
 ## 用 Streamlit 开发一个自然语言处理应用
 
-再来看另一个例子:用[拥抱脸](https://web.archive.org/web/20221207112623/https://github.com/huggingface/transformers/blob/master/notebooks/03-pipelines.ipynb)构建自然语言处理 app。这个应用程序使用“拥抱脸”的“变形金刚”包，所以不要忘记通过“pip”安装它。
+再来看另一个例子:用[拥抱脸](https://web.archive.org/web/20221207112623/https://github.com/huggingface/transformers/blob/master/notebooks/03-pipelines.ipynb)构建自然语言处理 app。这个应用程序使用`拥抱脸`的`变形金刚`包，所以不要忘记通过`pip`安装它。
 
 您可以使用该软件包执行的一些功能包括:
 
@@ -543,7 +545,7 @@ option = st.selectbox(
 )
 ```
 
-运行任何任务都需要在任务的同时初始化“管道”。下面是一个文本分类和问答的例子。为了可读性，其他的都被省略了。
+运行任何任务都需要在任务的同时初始化`管道`。下面是一个文本分类和问答的例子。为了可读性，其他的都被省略了。
 
 ```py
 if option == "Classify Text":
@@ -581,7 +583,7 @@ Streamlit 共享是将您的 Streamlit 应用程序投入生产的最简单快�
 
 *   告知 Heroku 应用程序类型的 Procfile(在本例中是 Python)
 *   requirement.txt 包含应用程序所需的所有包
-*   包含有关 Streamlit 配置信息的“setup.sh”文件
+*   包含有关 Streamlit 配置信息的`setup.sh`文件
 
 准备就绪后，您将继续您通常的 Heroku 部署过程。检查该关联回购的[部署文件夹，查看上述文件的内容。](https://web.archive.org/web/20221207112623/https://github.com/mwitiderrick/Streamlit/tree/master/14%20Deploy)
 
@@ -595,7 +597,7 @@ Streamlit 共享是将您的 Streamlit 应用程序投入生产的最简单快�
 project = neptune.init(project_qualified_name='mwitiderrick/LightGBM', api_token='YOUR_API_KEY')
 ```
 
-接下来，定义一个从 Neptune 加载数据的函数。您还可以根据实验的频率来缓存数据。在这种情况下，使用 60 秒，这意味着缓存将在 60 秒后过期。该函数返回一个数据帧，该数据帧随后存储在一个“df”变量中。
+接下来，定义一个从 Neptune 加载数据的函数。您还可以根据实验的频率来缓存数据。在这种情况下，使用 60 秒，这意味着缓存将在 60 秒后过期。该函数返回一个数据帧，该数据帧随后存储在一个`df`变量中。
 
 ```py
 @st.cache(ttl=60)
@@ -632,7 +634,9 @@ if __name__ == "__main__":
 
 对于这个例子，你需要[安装](https://web.archive.org/web/20221207112623/https://neptune-contrib.readthedocs.io/installation.html) `neptunecontrib`。
 
-之后，您可以从排行榜数据框中提取进度信息。为此，您可以使用“neptunecontrib.api.utils”中的“extract_project_progress_info”函数。
+之后，您可以从排行榜数据框中提取进度信息。为此，您可以使用`neptunecontrib.api.utils`中的`extract_project_progress_info`函数。
+
+
 
 ```py
 def get_progress_data():
@@ -645,11 +649,11 @@ def get_progress_data():
 
 该函数需要您选择的度量列和时间戳格式的时间列。然后，它提取与分析项目进度相关的信息。
 
-这是进度数据帧的视觉效果:
+这是进度数据帧的视觉效果：
 
-然后，可以使用“neptunecontrib.viz.projects”中的“project_progress”功能来显示进度数据框。
+然后，可以使用`neptunecontrib.viz.projects`中的`project_progress`功能来显示进度数据框。
 
-该函数创建一个交互式项目进度探索图。由于它返回一个 Altair 图表，您可以使用“st.altair_chart”在您的 Streamlit 应用程序中显示它。
+该函数创建一个交互式项目进度探索图。由于它返回一个 Altair 图表，您可以使用`st.altair_chart`在您的 Streamlit 应用程序中显示它。
 
 ```py
 progress_df = get_progress_data()
@@ -659,14 +663,14 @@ def visualize_progress():
     st.altair_chart(plot)
 ```
 
-点击查看完整的[示例。](https://web.archive.org/web/20221207112623/https://github.com/mwitiderrick/Streamlit/blob/master/Visualize%20Neptune%20Project%20Progress/app.py)
+点击查看完整的[示例](https://web.archive.org/web/20221207112623/https://github.com/mwitiderrick/Streamlit/blob/master/Visualize%20Neptune%20Project%20Progress/app.py)。
 
 ## 最后的想法
 
 在本文中，我们探讨了如何使用 Streamlit 构建应用程序，并执行了几个示例。为了可读性，完整的例子被省略了，否则这篇文章会太长。
 
-但是，您可以查看本报告中所有完整的[示例。由于它们是 Streamlit 应用程序，您可以克隆它们并将其部署到 Streamlit 共享上进行查看。或者，您可以在本地机器上运行它们。](https://web.archive.org/web/20221207112623/https://github.com/mwitiderrick/Streamlit)
+但是，您可以查看本报告中所有完整的[示例](https://web.archive.org/web/20221207112623/https://github.com/mwitiderrick/Streamlit)。由于它们是 Streamlit 应用程序，您可以克隆它们并将其部署到 Streamlit 共享上进行查看。或者，您可以在本地机器上运行它们。
 
 我等不及要看你造的东西了！
 
-### 其他资源:
+### 其他资源

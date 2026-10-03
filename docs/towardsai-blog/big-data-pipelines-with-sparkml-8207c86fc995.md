@@ -1,8 +1,10 @@
+
+
 # 使用 SparkML 的大数据管道
 
 > 原文：<https://pub.towardsai.net/big-data-pipelines-with-sparkml-8207c86fc995?source=collection_archive---------2----------------------->
 
-## [数据分析](https://towardsai.net/p/category/data-analysis)、[数据科学](https://towardsai.net/p/category/data-science)、[机器学习](https://towardsai.net/p/category/machine-learning)
+## 数据分析、数据科学、机器学习
 
 ## 为大数据分析创建 Apache Spark ML 管道
 
@@ -16,12 +18,12 @@
 
 Kaggle 还说管道有一些重要的好处，例如:
 
-1.  **更清晰的代码:**在预处理的每一步对数据进行统计都会变得混乱。有了管道，您就不需要手动跟踪每一步的培训和验证数据。
-2.  **更少的错误:**错误应用某个步骤或忘记某个预处理步骤的机会更少。
-3.  更容易生产:将一个模型从原型转变成可大规模部署的东西可能会出人意料地困难，但管道可以提供帮助。
-4.  **模型验证的更多选项:**我们可以轻松地将交叉验证和其他技术应用到我们的管道中。
+1. **更清晰的代码:**在预处理的每一步对数据进行统计都会变得混乱。有了管道，您就不需要手动跟踪每一步的培训和验证数据。
+2. **更少的错误:**错误应用某个步骤或忘记某个预处理步骤的机会更少。
+3. **更容易生产:**将一个模型从原型转变成可大规模部署的东西可能会出人意料地困难，但管道可以提供帮助。
+4. **模型验证的更多选项:**我们可以轻松地将交叉验证和其他技术应用到我们的管道中。
 
-因此，流水线是设计我们的数据预处理和机器学习流程的便利过程。在真正的 ML 开始之前，我们必须完成某些步骤。这些步骤被称为*数据预处理*和/或*特征工程。*
+因此，流水线是设计我们的数据预处理和机器学习流程的便利过程。在真正的 ML 开始之前，我们必须完成某些步骤。这些步骤被称为*数据预处理*和/或*特征工程*。
 
 ## 一些流水线步骤包括:
 
@@ -69,12 +71,12 @@ Kaggle 还说管道有一些重要的好处，例如:
 例如，查看*Brush _ tooths*文件夹中的文本文件，我们可以看到用三个数字列表示的加速度计数据，我们可以称之为 *X、Y、Z* 。
 
 ```
-**!head HMP_Dataset/Brush_teeth/Accelerometer-2011-04-11-13-28-18-brush_teeth-f1.txt**>>
-**22 49 35 
+!head HMP_Dataset/Brush_teeth/Accelerometer-2011-04-11-13-28-18-brush_teeth-f1.txt
+22 49 35 
 22 49 35 
 22 52 35 
 22 52 35 
-21 52 34**
+21 52 34
 ```
 
 让我们递归遍历 HMP 数据集中的这些文件夹，并从这些文本文件创建一个 Apache spark 数据帧。然后，我们将所有数据帧< *df.union(df2) >* 合并成一个包含所有数据的整体数据帧。
@@ -96,13 +98,13 @@ Kaggle 还说管道有一些重要的好处，例如:
 让我们看看数据框架的模式…
 
 ```
-**df.printSchema()**>>
-**root  
+df.printSchema()
+root  
 |-- x: integer (nullable = true)  
 |-- y: integer (nullable = true)  
 |-- z: integer (nullable = true)  
 |-- class: string (nullable = false)  
-|-- source: string (nullable = false)**
+|-- source: string (nullable = false)
 ```
 
 让我们看看数据帧的前 10 行。这需要一点时间来运行，因为正如我们所知，Apache Spark 中的数据帧总是很懒…
@@ -160,13 +162,13 @@ Kaggle 还说管道有一些重要的好处，例如:
 现在，让我们将管道对象与原始数据框相匹配…
 
 ```
-**data_model = pipeline.fit(df)**
+data_model = pipeline.fit(df)
 ```
 
 最后，让我们使用 Pipeline 对象来转换我们的数据框架。
 
 ```
-**pipelined_data = data_model.transform(df)**
+pipelined_data = data_model.transform(df)
 ```
 
 让我们看看前十排…
@@ -204,3 +206,4 @@ Kaggle 还说管道有一些重要的好处，例如:
 *[**领英**](https://www.linkedin.com/in/lawrencekrukrubo/)*
 
 *[**推特**](https://twitter.com/LKrukrubo)*
+

@@ -1,4 +1,3 @@
-# 实验 06.2 软最大化动物园分类器
 
 # 实验 06.2 软最大化动物园分类器
 
@@ -58,7 +57,9 @@ with tf.Session() as sess:
     # y_data: (N,1) = flatten => (N, ) matches pred.shape
     for p, y in zip(pred, y_data.flatten()):
         print("[{}] Prediction: {} True Y: {}".format(p == int(y), p, int(y)))
+```
 
+```
 '''
 Step:     0 Loss: 5.106 Acc: 37.62%
 Step:   100 Loss: 0.800 Acc: 79.21%
@@ -85,5 +86,5 @@ Step:  1300 Loss: 0.084 Acc: 100.00%
 [True] Prediction: 3 True Y: 3
 [True] Prediction: 3 True Y: 3
 [True] Prediction: 0 True Y: 0
-''' 
+'''
 ```

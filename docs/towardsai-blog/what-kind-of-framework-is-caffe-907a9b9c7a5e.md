@@ -1,8 +1,9 @@
+
 # Caffe 是一个什么样的框架？
 
 > 原文：<https://pub.towardsai.net/what-kind-of-framework-is-caffe-907a9b9c7a5e?source=collection_archive---------3----------------------->
 
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
+## 深度学习
 
 ## 大家一起讨论一下吧…
 
@@ -12,7 +13,7 @@
 
 ☕️你好，来自另一个有着浓郁咖啡香味的日子。在这篇文章中，我想给大家介绍一个漂亮的深度学习框架结构。人脑可以被认为是世界上最复杂的机器[1]。我们继续研究人工神经网络。
 
-在过去几天继续我的研究时，我遇到了一个新的框架。让我向你展示这个可爱的框架结构。由 Berkeley AI Research (BAIR)和社区贡献者开发的 Caffe 可以非常快速有效地进行图像分类。
+在过去几天继续我的研究时，我遇到了一个新的框架。让我向你展示这个可爱的框架结构。由 Berkeley AI Research (BAIR)和社区贡献者开发的`Caffe`可以非常快速有效地进行图像分类。
 
 > 咖啡；它是综合考虑表达、速度和模块化而准备的深度学习框架[3]。
 
@@ -37,17 +38,17 @@
 
 Jonas Svidras 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-📣要访问 Caffe 的原始代码，只需点击 Github [链接](https://github.com/BVLC/caffe)。
+📣要访问`Caffe`的原始代码，只需点击 Github [链接](https://github.com/BVLC/caffe)。
 
 📣您可以继续点击[链接](http://caffe.berkeleyvision.org/tutorial/)访问所有文档。
 
-例如，我想与我在图像分割过程中使用的掩模 RCNN 网络合作。因为根据我看过的资料，Caffe 被认为是目前最快的 ConvNet 应用。
+例如，我想与我在图像分割过程中使用的掩模 RCNN 网络合作。因为根据我看过的资料，`Caffe`被认为是目前最快的 ConvNet 应用。
 
 📣我跟大家分享一个 [Github 内容](https://github.com/mmclkv/caffe-mask-rcnn)为了兼容 Mask RCNN 而创建的。
 
 📣如果您在图像分类阶段进行即时识别，您可以通过[链接](https://nbviewer.jupyter.org/github/BVLC/caffe/blob/master/examples/00-classification.ipynb)访问 Jupyter 笔记本页面。
 
-📌如果有一个特殊的数据集可用，您可以通过链接上的特殊数据集来检查 Caffe 的用法。
+📌如果有一个特殊的数据集可用，您可以通过链接上的特殊数据集来检查`Caffe`的用法。
 
 🔮*更多内容，* ***您可以关注我的***[***GitHub***](https://github.com/BuseYarenTekin)***和***[***Linkedin***](https://www.linkedin.com/in/buse-yaren-t-5091a5133/)***账号！***
 

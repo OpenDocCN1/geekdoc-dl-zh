@@ -1,8 +1,9 @@
+
 # 超学习产品数据科学
 
 > 原文：<https://pub.towardsai.net/ultralearning-product-data-science-439ee0af501f?source=collection_archive---------7----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
 ## 最小努力最大成果的方法
 

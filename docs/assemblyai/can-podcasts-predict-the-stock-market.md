@@ -1,3 +1,4 @@
+
 # 播客能预测股市吗？
 
 > 原文：<https://www.assemblyai.com/blog/can-podcasts-predict-the-stock-market/>
@@ -183,6 +184,14 @@ def save_transcript(response):
 
 我们的脚本将打开一个包含播客音频文件链接的 csv 文件。它将检查我们是否已经为检查的链接创建了 csv，并检查当前运行的脚本 id 的 csv。如果选中链接的数量等于总链接的数量，我们就完成了。如果没有，我们从链接列表中删除选中的链接。
 
+
+
+# 音频转录与负面新闻评级分析
+
+## 音频文件转录
+
+以下代码用于处理播客音频链接，将已处理的链接记录到 CSV 文件中，并管理转录任务：
+
 ```py
 # Parameters: link - the link to the audio file we have processed
 # writes link as a new row to the csv
@@ -352,7 +361,7 @@ min_upfirst_indices = sorted(get_min_indices(normed_upfirst))
 
 ## 下载股票数据
 
-我们可以用雅虎财经的 Python SDK 下载股票数据。您可以通过运行以下命令来安装 yfinance:
+我们可以用雅虎财经的 Python SDK 下载股票数据。您可以通过运行以下命令来安装 `yfinance`:
 
 ```py
 pip install yfinance 
@@ -375,7 +384,7 @@ except Exception as err:
 
 ## 根据 DJIA、NDAQ 和 RGLD 绘制负面新闻评级图
 
-我们将使用 Python 创建一些蜡烛图，这样我们就可以绘制我们的股票数据。为此，我们需要 pandas、matplotlib 和 mplfinance。要下载这些，您可以运行
+我们将使用 Python 创建一些蜡烛图，这样我们就可以绘制我们的股票数据。为此，我们需要 `pandas`、`matplotlib` 和 `mplfinance`。要下载这些，您可以运行
 
 ```py
 pip install matplotlib mplfinance
@@ -433,6 +442,8 @@ for i in z: plt.axvline(i)
 
 这些蜡烛图放大了特定负面新闻的日期。y 轴的标度从 0 到 1，因为 a)将一组非负数归一化到这个标度是一种形状保持变换，b)如果我们愿意，我们可以根据这个标度绘制播客中负面新闻的频率，并查看它如何以更绝对的方式排列。我选择不包括这些图表，因为它们比我包括的那些更难阅读。负面新闻峰值用蓝色竖线标出。
 
+
+
 让我们拉近镜头，审视那些围绕着我们特别负面的新闻的日子。正如我之前所说的，看起来黄金价格与负面消息峰值负相关，价格会在随后几天上涨，看起来 T2 和 DJIA 与负面消息峰值直接相关，价格会在随后几天下跌。
 
 ![](img/7e75bff82071d9d99f98021e4420a87c.png)![](img/c1508d7072d3707a594fe30181844c39.png)
@@ -459,6 +470,6 @@ for i in z: plt.axvline(i)
 
 最后一张图显示了黄金价格在 2021 年 7 月下旬左右的上涨。我们可以看到纳斯达克和 DJIA 都对此做出了反应，并在随后的几天下跌。这是围绕着西部的野火和对气候变化的更多关注。我不相信购买黄金会保护任何人免受气候变化的影响，但作为对负面消息的恐惧反应，大宗商品价格上涨总是有道理的。
 
-### 结论
+## 结论
 
 可以用播客预测股市吗？大多数时候不会，但在有特别坏消息的日子里，你可以期待在接下来的 1-3 天里看到股票市场的下跌。特别坏是多坏？我随意选择了过去一年中最糟糕的 10 天，并将其中的两组组合起来，发现这些日子确实预测了下跌。通过 AssemblyAI 在语音转文本 API 上的内容安全选项，他们的负面评级都超过了 0.7。想了解更多关于语音转文本和其他酷教程的信息，请在 Twitter 上关注我们 [@assemblyai](https://twitter.com/AssemblyAI?undefined) 和[@于坚 _ 唐](https://twitter.com/yujian_tang?undefined)！

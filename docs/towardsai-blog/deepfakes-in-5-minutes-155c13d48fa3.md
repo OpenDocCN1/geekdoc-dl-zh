@@ -1,8 +1,10 @@
+
+
 # 5 分钟后 DeepFakes
 
 > 原文：<https://pub.towardsai.net/deepfakes-in-5-minutes-155c13d48fa3?source=collection_archive---------1----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## 了解 deepfakes 如何工作，并创建您自己的！
 
@@ -68,7 +70,7 @@ GANs 可以与这种自动编码器合并，以改进这种算法的结果。它
 
 ![](img/1a1e52fdfa2396bd0fa89c16342fc35e.png)
 
-**DeepFaceLab**:【https://github.com/iperov/DeepFaceLab】T4
+**DeepFaceLab**:[https://github.com/iperov/DeepFaceLab](https://github.com/iperov/DeepFaceLab)
 
 DeepFaceLab 是完全免费的，其代码可以公开获得，并且有许多资源可以用来在你的图像和视频上训练你自己的 deepfake。你可以使用它们的代码做很多事情，比如替换图片或视频中的一张脸，替换整个头部，甚至操纵特定人的声音。
 
@@ -87,7 +89,9 @@ DeepFaceLab 是完全免费的，其代码可以公开获得，并且有许多�
 ## 支持我:
 
 *   支持我的最好方式是在[**Medium**](https://medium.com/@whats-ai)**上关注我，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。****
+
 *   ****支持我在 [**上的工作**](https://www.patreon.com/whatsai)****
+
 *   ****加入我们的 [**Discord 社区:** **一起学 AI**](https://discord.gg/learnaitogether)和*分享你的项目、论文、最佳课程、寻找 Kaggle 队友等等！*****
 
 ## ****结论****
@@ -95,3 +99,4 @@ DeepFaceLab 是完全免费的，其代码可以公开获得，并且有许多�
 ****正如我所说，这是一项既令人敬畏又危险的新技术。请不要滥用这项技术，保持道德上的正确。这里的目标是帮助改进这项技术，而不是出于错误的原因使用它。另外，有许多检测 deepfakes 的技术，这将是另一个完整视频的主题。****
 
 ****如果你喜欢我的工作并想支持我，如果你在[](https://medium.com/@whats_ai)**上关注我，我会非常感激。******
+

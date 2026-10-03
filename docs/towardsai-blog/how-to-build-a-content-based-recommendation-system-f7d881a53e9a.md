@@ -1,3 +1,4 @@
+
 # 基于内容的推荐系统的实际实现
 
 > 原文：<https://pub.towardsai.net/how-to-build-a-content-based-recommendation-system-f7d881a53e9a?source=collection_archive---------1----------------------->
@@ -24,9 +25,9 @@ medium.com](https://medium.com/@gowthamsr37/pattern-programming-in-python-23d5af
 
 作者图片
 
-**基于人气的**:向每个用户推荐他们网站上的顶级产品。这种方法不会考虑用户的兴趣。例如 Youtube 上的趋势部分、IMDB 的前 250 部电影。
+**基于人气的**：向每个用户推荐他们网站上的顶级产品。这种方法不会考虑用户的兴趣。例如 Youtube 上的趋势部分、IMDB 的前 250 部电影。
 
-**基于内容:**
+**基于内容**：
 
 ![](img/e803f20f7e6e1832c592878e0d7b287c.png)
 
@@ -34,7 +35,7 @@ medium.com](https://medium.com/@gowthamsr37/pattern-programming-in-python-23d5af
 
 这是基于产品之间的相似性。例如，如果用户已经观看了一部电影并且喜欢它，他可能喜欢在将来观看类似的电影。这可以基于类型、男演员、女演员或导演。
 
-**协同过滤**:
+**协同过滤**：
 
 ![](img/a3c0af7964fdae490a8ee0e38208364e.png)
 
@@ -50,9 +51,9 @@ medium.com](https://medium.com/@gowthamsr37/pattern-programming-in-python-23d5af
 
 medium.com](https://medium.com/@gowthamsr37/step-by-step-approach-to-building-a-recommendation-system-a65be5a54045) 
 
-**混合滤波**:利用上述全部或部分方法形成混合模型。
+**混合滤波**：利用上述全部或部分方法形成混合模型。
 
-# 基于内容的电影推荐系统；
+# 基于内容的电影推荐系统
 
 让我们看看如何建立一个基于内容的图书推荐系统。下面是我们将为这个项目建立的最终模型的图像。
 
@@ -63,7 +64,6 @@ medium.com](https://medium.com/@gowthamsr37/step-by-step-approach-to-building-a-
 以下是我们将要执行的步骤。
 
 *   让我们导入基本库，读取数据集并创建数据框。数据集可以从链接[数据集](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata?select=tmdb_5000_credits.csv)下载
-
 *   合并“电影”和“演职员表”数据帧，以获得最终的数据帧。
 
 ![](img/42bdb8d405af184e7b9c5ff75a4a1342.png)
@@ -72,7 +72,7 @@ medium.com](https://medium.com/@gowthamsr37/step-by-step-approach-to-building-a-
 
 ![](img/6762ce09f03f41e8387eea77c46ac025.png)
 
-*   处理专栏-流派:
+*   处理专栏-流派：
 
 “流派”列是字典列表，它既有键又有值，但是我们只需要流派值，所以让我们创建一个函数来只获取所需的数据。
 
@@ -104,7 +104,7 @@ medium.com](https://medium.com/@gowthamsr37/step-by-step-approach-to-building-a-
 
 ![](img/3bf74c7388868442879dfe271041ad65.png)
 
-*   让我们通过仅采用特征‘movie _ id’、‘title’和‘tags’来制作新的数据帧 new_df。
+*   让我们通过仅采用特征`movie_id`、`title`和`tags`来制作新的数据帧`new_df`。
 
 ![](img/9a2a04846822b00db5040cb617048e05.png)
 
@@ -134,7 +134,7 @@ medium.com](https://medium.com/@gowthamsr37/step-by-step-approach-to-building-a-
 
 ![](img/25b0f8cc3e14e4556a10876656a82d4e.png)
 
-*   模型部署:让我们利用“streamlit”库来制作一个简单的 GUI 并部署模型。
+*   模型部署：让我们利用`streamlit`库来制作一个简单的 GUI 并部署模型。
 
 我们已经成功完成了应用程序的前端，您可以将其部署到任何云平台。看看下面的一些建议。
 

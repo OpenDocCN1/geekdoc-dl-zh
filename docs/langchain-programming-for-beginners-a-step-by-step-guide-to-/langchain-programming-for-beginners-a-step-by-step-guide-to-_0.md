@@ -1,8 +1,8 @@
+
+
 # LangChain 初学者编程指南：使用 LangChain、Python、OpenAI／ChatGPT、Google／Gemini 及其他大语言模型开发 AI 应用的分步指南（Nathan 代码实战）
 
-
 ![](img/image_rsrc1Y8.jpg)
-
 
 ## 前言
 
@@ -70,8 +70,6 @@ chatpdf.com 提供的答案包含其在原始 PDF 文档中的来源引用，因
 
 ### 什么是大语言模型？
 
-
-
 大型语言模型（简称 LLM）是一种能够理解并生成人类可理解输出的机器学习模型。
 
 LLM 通常在互联网上海量的文本数据上进行训练，因此能够执行广泛的与语言相关的任务，例如翻译、摘要、问答和创意写作。
@@ -121,9 +119,7 @@ LangChain 使你能够通过简单地调用代表模型的类来集成和调用 
 要开始使用 LangChain 开发 AI 应用程序，你的计算机上需要有三样东西：
 
 1.  网页浏览器
-
 2.  代码编辑器
-
 3.  Python 编程语言
 
 让我们在下一节中安装它们。
@@ -258,9 +254,6 @@ sudo apt-get install python3
 
 这就是为什么有两个命令可用于运行 Python：`python` 和 `python3`。
 
-
-
-
 由于 Windows 系统没有内置 Python 解释器，通常只有 `python` 命令，而 macOS 和 Linux 系统则可能同时提供 `python` 和 `python3` 命令。
 
 因此，根据你使用的操作系统，你需要使用 `python` 或 `python3` 命令来运行 Python 3 解释器。
@@ -366,11 +359,14 @@ print("Answer: " + response.content)
 
 要获取 API 密钥，你需要访问 Gemini API 页面：[`ai.google.dev/gemini-api`](https://ai.google.dev/gemini-api)。
 
-在页面上，你需要点击如下所示的 'Get API Key in Google AI Studio' 按钮：
+
+
+
+在页面上，你需要点击如下所示的 `Get API Key in Google AI Studio` 按钮：
 
 ![2 get gemini api key](img/image_rsrc1YK.jpg)
 
-图 11\. 获取 Gemini API 密钥
+图 11. 获取 Gemini API 密钥
 
 点击后，你将被带到 Google AI Studio。
 
@@ -378,7 +374,7 @@ print("Answer: " + response.content)
 
 ![2 google available regions](img/image_rsrc1YM.jpg)
 
-图 12\. Google AI Studio 可用区域页面
+图 12. Google AI Studio 可用区域页面
 
 此页面通常在你位于 Google AI Studio 未提供服务的区域时出现。
 
@@ -388,21 +384,21 @@ print("Answer: " + response.content)
 
 ![2 gemini consent](img/image_rsrc1YN.jpg)
 
-图 13\. Google AI Studio 服务条款
+图 13. Google AI Studio 服务条款
 
-只需勾选 'I consent' 选项，然后点击 'Continue'。
+只需勾选 `I consent` 选项，然后点击 `Continue`。
 
-现在点击 'Create API Key' 按钮来创建密钥：
+现在点击 `Create API Key` 按钮来创建密钥：
 
 ![2 gemini create key](img/image_rsrc1YP.jpg)
 
-图 14\. Gemini 创建 API 密钥
+图 14. Gemini 创建 API 密钥
 
 如果被询问在哪里创建 API 密钥，请选择在新项目中创建：
 
 ![2 gemini api key new project](img/image_rsrc1YR.jpg)
 
-图 15\. 在新项目中创建 API 密钥
+图 15. 在新项目中创建 API 密钥
 
 Google 将创建一个 Cloud 项目并为你生成密钥。
 
@@ -410,7 +406,7 @@ Google 将创建一个 Cloud 项目并为你生成密钥。
 
 ![2 gemini key shown](img/image_rsrc1YS.jpg)
 
-图 16\. Gemini API 密钥已生成
+图 16. Gemini API 密钥已生成
 
 复制 API 密钥字符串，然后在你的应用程序文件夹中创建一个 `.env` 文件，内容如下：
 
@@ -480,9 +476,6 @@ ResourceExhausted: 429 Resource has been exhausted (e.g. check quota)..
 
 在本章中，你创建并运行了你的第一个 LangChain 应用程序。恭喜！
 
-
-
-
 该应用程序可以连接到谷歌的 Gemini 大语言模型来提问并获取答案。
 
 在下一章中，我们将学习如何在 LangChain 中使用 OpenAI 的 GPT 模型。
@@ -503,9 +496,9 @@ OpenAI 是一家人工智能研究公司，旨在开发和推广有益于人类�
 
 除了 ChatGPT 应用程序，OpenAI 还以 HTTP API 端点的形式提供 GPT 模型，即驱动 ChatGPT 的大语言模型。
 
-要使用 OpenAI 的 API，你需要在其网站[`platform.openai.com`](https://platform.openai.com)上注册一个账户。
+要使用 OpenAI 的 API，你需要在其网站 [`platform.openai.com`](https://platform.openai.com) 上注册一个账户。
 
-注册后，你可以前往[`platform.openai.com/api-keys`](https://platform.openai.com/api-keys)创建一个新的密钥。
+注册后，你可以前往 [`platform.openai.com/api-keys`](https://platform.openai.com/api-keys) 创建一个新的密钥。
 
 当你第一次尝试创建密钥时，系统会要求你通过添加电话号码进行验证：
 
@@ -515,7 +508,7 @@ OpenAI 是一家人工智能研究公司，旨在开发和推广有益于人类�
 
 OpenAI 仅将你的电话号码用于验证目的。你将通过短信收到验证码。
 
-一旦验证通过，系统会要求你为 API 使用添加积分余额。如果没有，请前往[`platform.openai.com/account/billing`](https://platform.openai.com/account/billing)添加一些积分。
+一旦验证通过，系统会要求你为 API 使用添加积分余额。如果没有，请前往 [`platform.openai.com/account/billing`](https://platform.openai.com/account/billing) 添加一些积分。
 
 ![3 openai add credit](img/image_rsrc1YU.jpg)
 
@@ -537,7 +530,7 @@ OpenAI 接受信用卡支付，因此你需要有一张信用卡。你可以购�
 
 图 20. OpenAI 复制 API 密钥
 
-你需要将此 API 密钥复制并粘贴到项目的`.env`文件中：
+你需要将此 API 密钥复制并粘贴到项目的 `.env` 文件中：
 
 ```
 OPENAI_KEY='Your Key Here'
@@ -547,15 +540,15 @@ OPENAI_KEY='Your Key Here'
 
 ### 将 OpenAI 与 LangChain 集成
 
-要在 LangChain 中使用 OpenAI，你需要使用`pip`安装`langchain_openai`包：
+要在 LangChain 中使用 OpenAI，你需要使用 `pip` 安装 `langchain_openai` 包：
 
 ```
 pip install langchain-openai==0.1.7
 ```
 
-安装包后，创建一个名为`app_gpt.py`的新文件，并从该包中导入`ChatOpenAI`类。
+安装包后，创建一个名为 `app_gpt.py` 的新文件，并从该包中导入 `ChatOpenAI` 类。
 
-我们还需要使用`config()`添加`OPENAI_KEY`，如下所示：
+我们还需要使用 `config()` 添加 `OPENAI_KEY`，如下所示：
 
 ```python
 from decouple import config
@@ -565,7 +558,7 @@ OPENAI_KEY = config("OPENAI_KEY")
 llm = ChatOpenAI(model="gpt-4o", api_key=OPENAI_KEY)
 ```
 
-你可以将`model`参数更改为要使用的模型。截至撰写本文时，`gpt-4o`是 OpenAI 发布的最新大语言模型。
+你可以将 `model` 参数更改为要使用的模型。截至撰写本文时，`gpt-4o` 是 OpenAI 发布的最新大语言模型。
 
 让我们向 GPT 提出与向 Gemini 提出的相同问题：
 
@@ -597,7 +590,7 @@ Answer: The currency of Thailand is the Thai Baht. Its ISO code is THB.
 
 这意味着 LangChain 应用程序成功地与 OpenAI 的 GPT 聊天模型进行了通信。太棒了！
 
-你可以通过更改`question`变量的值来尝试提出另一个问题。
+你可以通过更改 `question` 变量的值来尝试提出另一个问题。
 
 ### ChatGPT 与 Gemini：使用哪一个？
 
@@ -613,7 +606,7 @@ ChatGPT 和 Gemini 都非常擅长执行我们在本书中希望它们完成的�
 
 ### 总结
 
-本章的代码可在本书源代码的`03_Using_OpenAI`文件夹中找到。
+本章的代码可在本书源代码的 `03_Using_OpenAI` 文件夹中找到。
 
 在本章中，你学习了如何创建 OpenAI API 密钥并在 LangChain 应用程序中使用它。
 
@@ -621,9 +614,9 @@ ChatGPT 和 Gemini 都非常擅长执行我们在本书中希望它们完成的�
 
 LangChain 将大语言模型表示为可以安装并导入到项目中的包。
 
-你只需要创建模型类的一个实例并运行`invoke()`方法即可访问大语言模型。
+你只需要创建模型类的一个实例并运行 `invoke()` 方法即可访问大语言模型。
 
-每当需要使用另一个大语言模型时，只需更改`llm`变量并传递所需的 API 密钥即可。
+每当需要使用另一个大语言模型时，只需更改 `llm` 变量并传递所需的 API 密钥即可。
 
 ## 第四章：在 LangChain 中使用开源大语言模型
 
@@ -635,7 +628,7 @@ LangChain 库使你能够与任何类型的大语言模型进行通信，从谷�
 
 Ollama 是一个用于在本地运行大语言模型的工具。它处理下载、管理以及为你想要在计算机上使用的模型打开 HTTP API 端点。
 
-要开始使用，请访问[`ollama.com`](https://ollama.com)并点击“下载”按钮。
+要开始使用，请访问 [`ollama.com`](https://ollama.com) 并点击“下载”按钮。
 
 在那里，你可以选择适合你操作系统的版本：
 
@@ -675,9 +668,9 @@ Gemma 2B 模型的大小仅为 1.7 GB，因此当你想尝试 ollama 时非常�
 
 图 24. 在 Ollama 中向 Gemma 提问的示例
 
-要退出正在运行的模型，请输入`/bye`并按回车键。
+要退出正在运行的模型，请输入 `/bye` 并按回车键。
 
-只要 Ollama 在你的计算机上运行，Ollama API 端点就可以在`localhost:11434`访问，如下所示：
+只要 Ollama 在你的计算机上运行，Ollama API 端点就可以在 `localhost:11434` 访问，如下所示：
 
 ![4 ollama localhost](img/image_rsrc1Z1.jpg)
 
@@ -687,9 +680,9 @@ LangChain 将使用此 API 端点与 Ollama 模型进行通信，我们接下来
 
 ### 在 LangChain 中使用 Ollama
 
-要使用 Ollama 下载的模型，你需要从`langchain_community.chat_models`模块导入`ChatOllama`类。
+要使用 Ollama 下载的模型，你需要从 `langchain_community.chat_models` 模块导入 `ChatOllama` 类。
 
-创建一个名为`app_ollama.py`的新文件，并如下所示导入 Ollama 聊天模型：
+创建一个名为 `app_ollama.py` 的新文件，并如下所示导入 Ollama 聊天模型：
 
 ```python
 from langchain_community.chat_models import ChatOllama
@@ -703,8 +696,6 @@ question = "What's the currency of Thailand?"
 print("Question: " + question)
 print("Answer: " + response.content)
 ```
-
-
 
 你还需要将 `ChatOllama` 对象赋值给 `llm` 变量，如上所示。
 
@@ -771,21 +762,23 @@ llm = ChatOllama(model="mistral")
 
 如果你担心数据的隐私，并希望确保没有人将其用于训练他们自己的大语言模型，那么使用 Llama 3、Mistral 或 Gemma 等开源大语言模型可能是一个很好的选择。
 
+
+
 ## 第 5 章：使用 Streamlit 添加 Web 图形用户界面
 
-到目前为止，我们一直使用 Python 来运行简单的问答应用。
+到目前为止，我们一直使用 `Python` 来运行简单的问答应用。
 
 让我们创建一个简单的基于 Web 的用户界面来与大语言模型交互，而不是使用终端。
 
-为了创建 Web 界面，我们将使用 Streamlit 模块。
+为了创建 Web 界面，我们将使用 `Streamlit` 模块。
 
 ### Streamlit 简介
 
-Streamlit 是一个开源的 Python 框架，你可以用它仅用几行代码就构建面向数据的应用程序。
+`Streamlit` 是一个开源的 `Python` 框架，你可以用它仅用几行代码就构建面向数据的应用程序。
 
-通过使用 Streamlit 和 LangChain，你可以构建一个基于 Web 的界面来与任何类型的大语言模型交互。
+通过使用 `Streamlit` 和 `LangChain`，你可以构建一个基于 Web 的界面来与任何类型的大语言模型交互。
 
-要开始使用 Streamlit，你需要使用 `pip` 安装该包，如下所示：
+要开始使用 `Streamlit`，你需要使用 `pip` 安装该包，如下所示：
 
 ```
 pip install streamlit==1.35.0
@@ -813,15 +806,15 @@ if question:
 
 之后，使用 `if` 语句检查 `question` 变量是否包含问题。
 
-当问题不为空时，我们运行 `llm.invoke()` 方法，并将返回的响应写入 Streamlit。
+当问题不为空时，我们运行 `llm.invoke()` 方法，并将返回的响应写入 `Streamlit`。
 
-要运行 Streamlit 应用程序，你需要在命令行中使用 `streamlit` 而不是 `python`：
+要运行 `Streamlit` 应用程序，你需要在命令行中使用 `streamlit` 而不是 `python`：
 
 ```
 streamlit run app.py
 ```
 
-Streamlit 将打开你的 Web 浏览器并导航到 `localhost:8501`，Streamlit 应用程序正在那里运行：
+`Streamlit` 将打开你的 Web 浏览器并导航到 `localhost:8501`，`Streamlit` 应用程序正在那里运行：
 
 ![5 streamlit running](img/image_rsrc1Z2.jpg)
 
@@ -835,21 +828,21 @@ Streamlit 将打开你的 Web 浏览器并导航到 `localhost:8501`，Streamlit
 
 图 27. Streamlit 输出示例
 
-以上就是如何使用 Streamlit 为大语言模型驱动的应用程序创建简单界面的方法。
+以上就是如何使用 `Streamlit` 为大语言模型驱动的应用程序创建简单界面的方法。
 
 ### 总结
 
 本章的代码可在本书源代码的 `05_Adding_Streamlit_GUI` 文件夹中找到。
 
-在本章中，你学习了如何使用 Streamlit 快速创建一个基于 Web 的界面，以便通过 LangChain 与大语言模型交互。
+在本章中，你学习了如何使用 `Streamlit` 快速创建一个基于 Web 的界面，以便通过 `LangChain` 与大语言模型交互。
 
-随着我们构建更高级的 AI 应用程序，我们将进一步探索 Streamlit。
+随着我们构建更高级的 AI 应用程序，我们将进一步探索 `Streamlit`。
 
 在下一章中，你将学习提示模板。下一章见！
 
 ## 第 6 章：LangChain 提示模板
 
-LangChain 提示模板是一个 Python 类，用于创建发送给大语言模型的特定提示（或指令）。
+`LangChain` 提示模板是一个 `Python` 类，用于创建发送给大语言模型的特定提示（或指令）。
 
 通过使用提示模板，我们可以在需要用户最少输入的情况下重现相同的指令。
 
@@ -876,7 +869,7 @@ if country:
 
 现在你只需要在输入框中提供国家名称即可运行提示。
 
-你可以使用普通字符串或 f-string 来创建提示模板，但 LangChain 建议你使用提示模板类以实现有效的重用。让我向你展示如何操作。
+你可以使用普通字符串或 f-string 来创建提示模板，但 `LangChain` 建议你使用提示模板类以实现有效的重用。让我向你展示如何操作。
 
 ### 创建提示模板
 
@@ -897,6 +890,7 @@ prompt = PromptTemplate()
 调用 `PromptTemplate()` 构造函数时，你需要传递两个参数：
 
 1.  `input_variables` - 模板中使用的变量名称列表
+
 2.  `template` - 提示模板本身的字符串
 
 以下是完整的 `PromptTemplate()` 调用示例：
@@ -919,15 +913,13 @@ if country:
     st.write(response.content)
 ```
 
-现在运行 Streamlit 应用程序，并询问特定国家的货币。
+现在运行 `Streamlit` 应用程序，并询问特定国家的货币。
 
 以下是询问西班牙货币的示例：
 
 ![6 prompt result](img/image_rsrc1Z4.jpg)
 
 图 28. 大语言模型响应
-
-
 
 `PromptTemplate` 类提供了一种结构，你可以基于它来构建特定的提示词。
 
@@ -954,7 +946,7 @@ language = st.text_input("Input Language")
 
 请注意，`paragraph` 输入被限制在 1 到 5 之间，以避免生成过长的文章。
 
-在 if 语句中，使用 `and` 运算符添加两个额外的变量进行检查，然后在调用 `prompt.format()` 方法时传递这些变量：
+在 `if` 语句中，使用 `and` 运算符添加两个额外的变量进行检查，然后在调用 `prompt.format()` 方法时传递这些变量：
 
 ```python
 if country and paragraph and language:
@@ -968,7 +960,7 @@ if country and paragraph and language:
 
 图 29. 多输入结果
 
-结合提示模板和 Streamlit 输入，你可以创建一个更复杂的货币信息应用程序，该程序能够以你首选的语言生成恰好 N 段长的回答。
+结合提示模板和 `Streamlit` 输入，你可以创建一个更复杂的货币信息应用程序，该程序能够以你首选的语言生成恰好 N 段长的回答。
 
 ### 限制 LLM 回答不想要的提示
 
@@ -1027,19 +1019,19 @@ prompt = PromptTemplate(
 response = llm.invoke(prompt.format(country=country, paragraph=paragraph, language=language))
 ```
 
-虽然这种技术有效，但 LangChain 实际上提供了一种声明式的方式来顺序执行 prompt 和 llm 对象。
+虽然这种技术有效，但 `LangChain` 实际上提供了一种声明式的方式来顺序执行 `prompt` 和 `llm` 对象。
 
-这种声明式方式被称为 LangChain 表达式语言（简称 LCEL）。
+这种声明式方式被称为 `LangChain` 表达式语言（简称 LCEL）。
 
-使用 LCEL，你可以将 prompt 和 llm 对象包装在一个链中，如下所示：
+使用 LCEL，你可以将 `prompt` 和 `llm` 对象包装在一个链中，如下所示：
 
 ```python
 chain = prompt | llm
 ```
 
-LCEL 以管道 (`|`) 运算符为标志，可用于包装 LangChain 组件。LangChain 中的组件包括 prompt、LLM 和链本身。
+LCEL 以管道 (`|`) 运算符为标志，可用于包装 `LangChain` 组件。`LangChain` 中的组件包括 `prompt`、`LLM` 和链本身。
 
-接下来，你可以从链对象调用 `invoke()` 方法，并将 prompt 所需的输入作为字典传递，如下所示：
+接下来，你可以从链对象调用 `invoke()` 方法，并将 `prompt` 所需的输入作为字典传递，如下所示：
 
 ```python
 response = chain.invoke(
@@ -1048,7 +1040,7 @@ response = chain.invoke(
 st.write(response.content)
 ```
 
-链对象将格式化 prompt，然后自动将其传递给 llm 对象。
+链对象将格式化 `prompt`，然后自动将其传递给 `llm` 对象。
 
 响应对象与调用 `llm.invoke()` 方法时相同：它是一个消息对象，答案存储在 `content` 属性下。
 
@@ -1061,6 +1053,7 @@ st.write(response.content)
 根据输入和输出结果，顺序链分为 2 类：
 
 - 简单顺序链
+
 - 顺序链
 
 我们将在接下来的两节中看到这些顺序链的示例。
@@ -1115,7 +1108,7 @@ first_chain = title_prompt | llm | StrOutputParser()
 second_chain = essay_prompt | llm
 ```
 
-`first_chain` 使用 `StrOutputParser()` 将 LLM 响应解析为字符串，因此你需要从 LangChain 导入解析器：
+`first_chain` 使用 `StrOutputParser()` 将 LLM 响应解析为字符串，因此你需要从 `LangChain` 导入解析器：
 
 ```python
 from langchain_core.output_parsers import StrOutputParser
@@ -1131,7 +1124,7 @@ overall_chain = first_chain | second_chain
 
 现在你有了一个由 `first_chain` 和 `second_chain` 组件组成的顺序链。
 
-下一步是更新 Streamlit 界面和 if 语句：
+下一步是更新 `Streamlit` 界面和 `if` 语句：
 
 ```python
 st.title("Essay Writer")
@@ -1155,9 +1148,7 @@ if topic:
 
 你还可以为使用 LCEL 创建的每个链分配不同的 LLM。
 
-
-
-以下示例展示了如何使用 Google Gemini 运行第一个链，而第二个链则使用 OpenAI GPT：
+以下示例展示了如何使用 `Google Gemini` 运行第一个链，而第二个链则使用 `OpenAI GPT`：
 
 ```python
 GOOGLE_GEMINI_KEY = config("GOOGLE_GEMINI_KEY")
@@ -1170,6 +1161,8 @@ llm2 = ChatOpenAI(model="gpt-4o", api_key=OPENAI_KEY)
 first_chain = title_prompt | llm | StrOutputParser()
 second_chain = essay_prompt | llm2
 ```
+
+
 
 由于 LCEL 是声明式的，你可以轻松地交换链中的组件。
 
@@ -1226,9 +1219,9 @@ set_debug(True)
 
 链只是这些 LangChain 组件的包装器：
 
-1.  提示模板
-2.  要使用的 LLM
-3.  处理 LLM 输出的解析器
+1. 提示模板
+2. 要使用的 LLM
+3. 处理 LLM 输出的解析器
 
 链的组件是可互换的，这意味着你可以对第一个提示使用 GPT 模型，然后对第二个提示使用 Gemini 模型，如上所示。
 
@@ -1365,10 +1358,8 @@ if topic and emotion:
 
 回到第 5 章的简单问答应用，你可以尝试向 LLM 提出如下问题：
 
-1.  上一届 FIFA 世界杯是什么时候举办的？
-2.  将年份乘以 2
-
-
+1. 上一届 FIFA 世界杯是什么时候举办的？
+2. 将年份乘以 2
 
 在撰写本文时，上一届国际足联世界杯于 2022 年举行。阅读上面的第二个提示，我们可以理解“年份”指的是“2022”。
 
@@ -1501,6 +1492,8 @@ if question:
 
 如果你使用 `set_debug(True)` 激活调试模式，你将看到如下所示的提示：
 
+
+
 ```json
 "prompts": [
     "System: You are an AI chatbot having a conversation with a human. Use the following context to understand the human question. Do not include emojis in your answer. \nHuman: When was the last FIFA World Cup held?\nAI: The last FIFA World Cup was held in 2022. \n\nHuman: Multiply the year by 2"
@@ -1545,7 +1538,7 @@ for message in st.session_state["langchain_messages"]:
 question = st.chat_input("Your Question")
 ```
 
-接下来，使用 `with st.chat_message()` 方法并传递角色 'user' 来写下问题：
+接下来，使用 `with st.chat_message()` 方法并传递角色 `'user'` 来写下问题：
 
 ```python
 question = st.chat_input("Your Question")
@@ -1566,7 +1559,7 @@ if question:
     )
 ```
 
-在写入响应时，你需要使用 `with st.chat_message()` 并将 'assistant' 角色传递给该方法：
+在写入响应时，你需要使用 `with st.chat_message()` 并将 `'assistant'` 角色传递给该方法：
 
 ```python
 response = chain_with_history.stream(
@@ -1609,8 +1602,6 @@ for message in st.session_state["langchain_messages"]:
 
 第 10 章：AI 代理与工具
 
-
-
 AI 智能体是一种能够通过一系列操作来解决任务的思考型软件。它使用大语言模型作为推理引擎来规划和执行操作。
 
 你需要做的就是给智能体一个具体的任务。智能体将处理该任务，确定解决它所需的操作，然后执行这些操作。
@@ -1621,7 +1612,7 @@ AI 智能体是一种能够通过一系列操作来解决任务的思考型软�
 
 ![10 llm agents](img/image_rsrc1ZF.jpg)
 
-图 39\. 大语言模型智能体示意图
+图 39. 大语言模型智能体示意图
 
 并非所有大语言模型都能创建智能体，因此需要像 GPT-4、Gemini 1.5 Pro 或 Mistral 这样的高级模型。
 
@@ -1657,7 +1648,7 @@ llm = ChatOpenAI(model="gpt-4o", api_key=OPENAI_KEY)
 prompt = hub.pull("hwchase17/react")
 ```
 
-`hub.pull()` 方法从 LangChain 中心的仓库中检索提示词。这里，我们使用用户 "hwchase17" 创建的 "react" 提示词。
+`hub.pull()` 方法从 LangChain 中心的仓库中检索提示词。这里，我们使用用户 `"hwchase17"` 创建的 `"react"` 提示词。
 
 如果你想查看该提示词，可以访问 [`smith.langchain.com/hub/hwchase17/react`](https://smith.langchain.com/hub/hwchase17/react)
 
@@ -1671,9 +1662,9 @@ agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 
 我们为智能体提供了三个工具：
 
-1.  `wikipedia` 用于访问和总结维基百科文章
-2.  `ddg-search` 用于使用 DuckDuckGo 搜索引擎搜索互联网
-3.  `llm-math` 用于计算数学方程式
+1. `wikipedia` 用于访问和总结维基百科文章
+2. `ddg-search` 用于使用 DuckDuckGo 搜索引擎搜索互联网
+3. `llm-math` 用于计算数学方程式
 
 要正确运行这些工具，你需要使用 `pip` 安装相应的包：
 
@@ -1704,13 +1695,13 @@ python react_agent.py
 
 ![10 agent running](img/image_rsrc1ZG.jpg)
 
-图 40\. 大语言模型智能体推理与执行操作
+图 40. 大语言模型智能体推理与执行操作
 
 智能体在得出最终答案之前会执行多个操作：
 
 ![10 agent finish](img/image_rsrc1ZH.jpg)
 
-图 41\. 大语言模型智能体完成任务
+图 41. 大语言模型智能体完成任务
 
 现在显示这些输出是因为我们使用了 `verbose` 参数。
 
@@ -1830,53 +1821,46 @@ streamlit run app.py
 
 ![10 agent search](img/image_rsrc1ZJ.jpg)
 
-图 42\. 大语言模型智能体进行搜索
+图 42. 大语言模型智能体进行搜索
 
 如果你问一个数学问题，比如“5 的 2 次方，然后乘以 6 加 3 的和”，智能体应该使用 `llm-math` 工具：
 
 ![10 agent math](img/image_rsrc1ZK.jpg)
 
-图 43\. 大语言模型智能体进行数学计算
+图 43. 大语言模型智能体进行数学计算
 
 此外，AI 智能体还可以使用多种工具来完成一项任务。
 
 如果你问“《哈利·波特》首次出版是什么时候？将年份加 2”，那么智能体将执行以下步骤：
 
-```
-Give me a task: when was Harry Potter first published? Add 2 to the year
-
-Calling Tool: `wikipedia` with input `Harry Potter publication date`
----
-Tool Result: `Page: Harry Potter and the Order of the Phoenix
-```
 
 
+# 智能体与工具
 
-摘要：...
+## 任务示例
 
-页面：《哈利·波特与魔法石》
+**任务**：哈利·波特首次出版是哪一年？将年份加 2。
 
-摘要：...
+**调用工具**：`wikipedia`，输入为 `Harry Potter publication date`
 
-页面：《哈利·波特与混血王子》
+**工具结果**：
 
-摘要：...
+- 页面：《哈利·波特与凤凰社》
+- 摘要：...
+- 页面：《哈利·波特与魔法石》
+- 摘要：...
+- 页面：《哈利·波特与混血王子》
+- 摘要：...
 
----
+**调用工具**：`Calculator`，输入为 `1997 + 2`
 
-调用工具：`Calculator`，输入为 `1997 + 2`
+**工具结果**：`答案：1999`
 
----
-
-工具结果：`答案：1999`
-
----
-
-最终输出：1999。
+**最终输出**：1999。
 
 在此，智能体使用了维基百科和 LLM 数学工具来完成任务。非常棒！
 
-### 可用 AI 工具列表
+## 可用 AI 工具列表
 
 AI 智能体只能使用你在创建智能体时添加的工具。
 
@@ -1910,7 +1894,7 @@ def get_all_tool_names() -> List[str]:
 
 你还可以看到其他工具，如 Google 搜索和 Bing 搜索，但这些工具需要 API 密钥才能运行。
 
-### AI 智能体的类型
+## AI 智能体的类型
 
 目前已有几种类型的 AI 智能体被识别出来，我们创建的这种被称为 ReAct（推理+行动）智能体。
 
@@ -1920,7 +1904,7 @@ ReAct 智能体是一种通用智能体，还有更专业的智能体，如 XML 
 
 随着 LLM 和 LangChain 的改进，可能会创建新的智能体类型，因此上述定义并非总是适用。
 
-### 总结
+## 总结
 
 本章的代码可在书籍源代码的 `10_Agents_and_Tools` 文件夹中找到。
 
@@ -1936,7 +1920,7 @@ AI 智能体是一项惊人的创新，它展示了机器如何能够提出一�
 
 有时，训练有素的 LLM 可以直接从训练数据中回答，无需使用工具。
 
-## 第 11 章：在 LangChain 中与文档交互
+# 第 11 章：在 LangChain 中与文档交互
 
 最有趣的 AI 用例之一是“与文档聊天”功能，它使用户能够使用对话式查询与文档进行交互。
 
@@ -1962,7 +1946,7 @@ AI 智能体是一项惊人的创新，它展示了机器如何能够提出一�
 
 让我们开始吧。
 
-### 获取文档
+## 获取文档
 
 你将上传一个文档到应用程序并就其提问。你可以从 `11_Chat_With_Document` 文件夹中获取名为 `ai-discussion.txt` 的文本文件。
 
@@ -1970,7 +1954,7 @@ AI 智能体是一项惊人的创新，它展示了机器如何能够提出一�
 
 因为它是虚构的，所以你可以确保 LLM 是从文档中获取答案，而不是从其训练数据中获取。
 
-### 安装 ChromaDB
+## 安装 ChromaDB
 
 要创建“与文档聊天”应用，你需要安装一个名为 ChromaDB 的包：
 
@@ -1980,7 +1964,7 @@ pip install chromadb == 0.4.18
 
 ChromaDB 是我们将用于存储和查询向量数据的向量数据库。
 
-### 构建“与文档聊天”应用
+## 构建“与文档聊天”应用
 
 创建一个名为 `rag_prompt.py` 的新 Python 文件，然后按照以下方式导入“与文档聊天”应用所需的包：
 
@@ -2060,9 +2044,6 @@ prompt = ChatPromptTemplate.from_messages(
 )
 ```
 
-
-
-
 创建好提示词后，你需要通过调用 `create_stuff_documents_chain()` 函数来创建一个链，并像这样传入 `llm` 和 `prompt`：
 
 ```python
@@ -2109,7 +2090,7 @@ Mr. Thompson works as the Chief AI Scientist at VegaTech Inc.
 
 如我们所见，大语言模型可以通过分析 LangChain 创建的提示词和我们的输入来回答问题。
 
-### 为应用程序添加 Streamlit 聊天界面
+## 为应用程序添加 Streamlit 聊天界面
 
 随着应用程序核心功能的完成，我们可以添加一个 Web 界面和聊天记忆来改进应用程序。
 
@@ -2138,7 +2119,7 @@ if question:
 
 下一步是为应用程序添加记忆部分。
 
-### 添加聊天记忆以获取上下文
+## 添加聊天记忆以获取上下文
 
 当为 RAG 链添加聊天记忆时，你还需要通过创建一个历史感知检索器来升级 `retriever` 对象。
 
@@ -2199,7 +2180,11 @@ conversational_rag_chain = RunnableWithMessageHistory(
 )
 ```
 
-要向用户显示聊天历史，请像之前一样在 `st.session_state` 中查找消息对象：
+要向用户显示聊天历史，请像之前一样在 `st.session_state` 中查找消息对象。
+
+
+
+# 与文档聊天
 
 ```python
 st.title("Chat With Document")
@@ -2210,7 +2195,7 @@ for message in st.session_state["langchain_messages"]:
         st.markdown(message.content)
 ```
 
-作为最后一步，更改应用程序收到问题时调用的链，并为 "session_id" 添加 `config` 参数：
+作为最后一步，更改应用程序收到问题时调用的链，并为 `session_id` 添加 `config` 参数：
 
 ```python
 if question:
@@ -2225,7 +2210,7 @@ if question:
 
 好的。现在我们有了一个漂亮的界面来与文档交互，并且 AI 能够感知聊天历史。
 
-### 流式传输答案
+## 流式传输答案
 
 到目前为止，我们仍然使用 `invoke()` 方法来运行链。让我们尝试流式传输 AI 的答案：
 
@@ -2241,19 +2226,19 @@ with st.chat_message("assistant"):
     st.write_stream(response)
 ```
 
-如果你运行应用程序并向大语言模型传递一个问题，你会注意到响应是一个包含四个键的字典："input"、"chat_history"、"context" 和 "answer"。
+如果你运行应用程序并向大语言模型传递一个问题，你会注意到响应是一个包含四个键的字典：`input`、`chat_history`、`context` 和 `answer`。
 
 ![11 stream response](img/image_rsrc1ZP.jpg)
 
 图 46. 来自 RAG 链的流式响应
 
-如果你决定只对 "answer" 键使用 `write_stream()`，你会从 Python 得到一个 `'generator' object is not subscriptable` 的 `TypeError`：
+如果你决定只对 `answer` 键使用 `write_stream()`，你会从 Python 得到一个 `'generator' object is not subscriptable` 的 `TypeError`：
 
 ```python
 st.write_stream(response["answer"]) # TypeError
 ```
 
-要只向用户流式传输答案，你需要调用 `pick()` 方法并传入 "answer" 键，如下所示：
+要只向用户流式传输答案，你需要调用 `pick()` 方法并传入 `answer` 键，如下所示：
 
 ```python
 answer_chain = conversational_rag_chain.pick("answer")
@@ -2271,7 +2256,7 @@ response = answer_chain.stream(
 
 图 47. 使用 `pick()` 控制 RAG 链响应
 
-### 切换大语言模型
+## 切换大语言模型
 
 如果你想更改此应用程序使用的大语言模型，你还需要更改用于向量生成的嵌入模型。
 
@@ -2307,7 +2292,7 @@ embeddings = OllamaEmbeddings(model="mistral")
 
 确保在实例化 `ChatOllama` 和 `OllamaEmbeddings` 类时使用相同的模型。
 
-### 总结
+## 总结
 
 本章的代码可在书籍源代码的 `11_Chat_With_Document` 文件夹中找到。
 
@@ -2317,12 +2302,9 @@ embeddings = OllamaEmbeddings(model="mistral")
 
 你需要做的第一件事是处理文档并将其转换为块，然后可以使用嵌入模型将其转换为向量。
 
+# 第 12 章：上传不同类型的文档
 
-
-
-## 第 12 章：上传不同类型的文档
-
-既然我们已经可以在 LangChain 中加载和交互`.txt`文档了，让我们来改进应用程序，使其也能加载其他文档类型或格式，例如`.docx`和`.pdf`。
+既然我们已经可以在 LangChain 中加载和交互 `.txt` 文档了，让我们来改进应用程序，使其也能加载其他文档类型或格式，例如 `.docx` 和 `.pdf`。
 
 要加载不同的文档类型，你需要在 Streamlit 中创建一个文件上传器界面。
 
@@ -2339,9 +2321,9 @@ if uploaded_file and add_file:
     process_file(uploaded_file)
 ```
 
-`st.file_uploader()`方法创建一个文件上传器输入框，然后我们添加一个按钮来提交文件。
+`st.file_uploader()` 方法创建一个文件上传器输入框，然后我们添加一个按钮来提交文件。
 
-当点击提交按钮时，`clear_history()`方法将被执行，因此你需要接下来定义这个方法：
+当点击提交按钮时，`clear_history()` 方法将被执行，因此你需要接下来定义这个方法：
 
 ```python
 def clear_history():
@@ -2349,7 +2331,7 @@ def clear_history():
         del st.session_state["langchain_messages"]
 ```
 
-在`clear_history()`函数上方，创建一个名为`process_file()`的新函数来处理上传的文件。
+在 `clear_history()` 函数上方，创建一个名为 `process_file()` 的新函数来处理上传的文件。
 
 这个函数需要检查文档的扩展名以使用正确的加载器：
 
@@ -2408,7 +2390,7 @@ conversational_rag_chain = RunnableWithMessageHistory(
 )
 ```
 
-为了使`conversational_rag_chain`在函数外部可用，我们需要通过将其保存在 Streamlit 会话状态中来持久化该对象。
+为了使 `conversational_rag_chain` 在函数外部可用，我们需要通过将其保存在 Streamlit 会话状态中来持久化该对象。
 
 我们还显示一条消息，说明文件已成功上传和嵌入：
 
@@ -2417,9 +2399,9 @@ st.session_state.crc = conversational_rag_chain
 st.success("File uploaded and embedded successfully")
 ```
 
-当用户提出问题时，你可以检查`st.session_state`中是否有`crc`可用并使用它。
+当用户提出问题时，你可以检查 `st.session_state` 中是否有 `crc` 可用并使用它。
 
-另外，不要忘记调用`crc`链的`pick()`方法来流式传输答案：
+另外，不要忘记调用 `crc` 链的 `pick()` 方法来流式传输答案：
 
 ```python
 if question:
@@ -2437,21 +2419,21 @@ if question:
         st.error("No document is uploaded. Upload your document first")
 ```
 
-这里，我们还添加了一个 else 语句，以便在尚未上传文档时通知用户。
+这里，我们还添加了一个 `else` 语句，以便在尚未上传文档时通知用户。
 
-就是这样。现在你可以上传`.txt`、`.docx`或`.pdf`文档，并就文档内容提出相关问题。
+就是这样。现在你可以上传 `.txt`、`.docx` 或 `.pdf` 文档，并就文档内容提出相关问题。
 
 如果你上传其他类型的文档，Python 将显示“不支持的文档格式”错误。干得好！
 
-### 总结
+## 总结
 
-本章的代码可在书籍源代码的`12_Uploading_Different_Document_Types`文件夹中找到。
+本章的代码可在书籍源代码的 `12_Uploading_Different_Document_Types` 文件夹中找到。
 
 在本章中，你通过创建一个文件上传界面进一步改进了“与文档聊天”应用程序，然后根据文档类型使用不同的加载器加载文档。
 
 在下一章中，我将向你展示如何与 YouTube 视频聊天。到时见！
 
-## 第 13 章：与 YouTube 视频聊天
+# 第 13 章：与 YouTube 视频聊天
 
 既然你已经学会了如何让 AI 与文档交互，让我们继续创建一个“与 YouTube 聊天”的应用程序。
 
@@ -2459,11 +2441,11 @@ if question:
 
 让我们开始吧！
 
-### 添加 YouTube 加载器
+## 添加 YouTube 加载器
 
 “与 YouTube 聊天”应用程序使用 RAG 技术，利用视频的转录数据来增强 LLM。
 
-要获取 YouTube 视频的转录，你需要使用 pip 安装`youtube-transcript-api`包，如下所示：
+要获取 YouTube 视频的转录，你需要使用 pip 安装 `youtube-transcript-api` 包，如下所示：
 
 ```bash
 pip install youtube-transcript-api==0.6.2
@@ -2471,7 +2453,7 @@ pip install youtube-transcript-api==0.6.2
 
 LangChain 的 YouTube 加载器使用此 API 来获取视频的转录。
 
-在文件顶部，像这样从 LangChain 导入`YoutubeLoader`类：
+在文件顶部，像这样从 LangChain 导入 `YoutubeLoader` 类：
 
 ```python
 from langchain_community.document_loaders import YoutubeLoader
@@ -2485,9 +2467,9 @@ if youtube_url:
     process_youtube_url(youtube_url)
 ```
 
-接下来，创建`process_youtube_url()`函数，它将替换`process_file()`函数。
+接下来，创建 `process_youtube_url()` 函数，它将替换 `process_file()` 函数。
 
-你不需要导入不同的加载器来加载文档，而是可以使用`YoutubeLoader`从 YouTube URL 创建文档，如下所示：
+你不需要导入不同的加载器来加载文档，而是可以使用 `YoutubeLoader` 从 YouTube URL 创建文档，如下所示：
 
 ```python
 def process_youtube_url(url):
@@ -2502,11 +2484,11 @@ def process_youtube_url(url):
         st.success("Video processed. Ask your questions")
 ```
 
-`YoutubeLoader.from_youtube_url()`方法将获取 YouTube 视频的转录作为文档，然后你可以使用`text_splitter`对象将其分割成块。
+`YoutubeLoader.from_youtube_url()` 方法将获取 YouTube 视频的转录作为文档，然后你可以使用 `text_splitter` 对象将其分割成块。
 
-函数的其余代码相同，只是当`rag_chain`创建时，我们显示“视频已处理”的成功消息。
+函数的其余代码相同，只是当 `rag_chain` 创建时，我们显示“视频已处理”的成功消息。
 
-现在使用`streamlit run`运行应用程序，传递 URL，并就 YouTube 视频内容提出相关问题。
+现在使用 `streamlit run` 运行应用程序，传递 URL，并就 YouTube 视频内容提出相关问题。
 
 例如，我传递了我视频的 URL [`youtu.be/Sr4KeW078P4`](https://youtu.be/Sr4KeW078P4)，该视频解释了 JavaScript Promise 语法：
 
@@ -2516,7 +2498,7 @@ def process_youtube_url(url):
 
 你可以传递 YouTube 短链接或完整链接。它将如上所示工作。
 
-### 处理转录不存在错误
+## 处理转录不存在错误
 
 因为 YouTube 音乐视频没有转录，所以当你给应用程序一个这样的视频时，你会得到一个错误：
 
@@ -2524,11 +2506,11 @@ def process_youtube_url(url):
 ValueError: Expected IDs to be a non-empty list, got []
 ```
 
-
-
 此错误发生是因为 `YoutubeLoader` 加载了一个空的文档列表，因此该空列表被传递给了 `Chroma.from_documents()` 方法。
 
-为防止此错误，你需要在进一步处理之前检查 `docs` 变量是否非空：
+
+
+为防止此错误，你需要在进一步处理之前检查`docs`变量是否非空：
 
 ```python
 if docs:
@@ -2543,7 +2525,7 @@ else:
     st.error("Video has no transcript. Please try another video")
 ```
 
-这样，当视频没有字幕时，会显示错误信息，并且 ChromaDB 不会抛出错误：
+这样，当视频没有字幕时，会显示错误信息，并且`ChromaDB`不会抛出错误：
 
 ![13 no transcript](img/image_rsrc1ZT.jpg)
 
@@ -2553,7 +2535,7 @@ else:
 
 ### 总结
 
-本章的代码可在书籍源代码的 `13_Chat_With_Youtube` 文件夹中找到。
+本章的代码可在书籍源代码的`13_Chat_With_Youtube`文件夹中找到。
 
 在本章中，你学习了如何创建一个“与 YouTube 聊天”的应用程序，该程序使用 URL 获取 YouTube 视频字幕，然后将字幕转换为向量，这些向量可用于增强大语言模型的知识。
 
@@ -2586,7 +2568,7 @@ else:
 
 要在 LangChain 中发送多模态消息，你只需调整提示模板，并为人类消息传递一个列表而不是字符串。
 
-首先，创建一个名为 `handle_image.py` 的新文件，导入所需的包，并定义要使用的 LLM，如下所示：
+首先，创建一个名为`handle_image.py`的新文件，导入所需的包，并定义要使用的 LLM，如下所示：
 
 ```python
 from decouple import config
@@ -2598,9 +2580,9 @@ OPENAI_KEY = config("OPENAI_KEY")
 llm = ChatOpenAI(model="gpt-4o", api_key=OPENAI_KEY)
 ```
 
-`base64` 模块将用于以 base64 格式编码图像。
+`base64`模块将用于以 base64 格式编码图像。
 
-在 `llm` 变量下方编写编码图像的函数：
+在`llm`变量下方编写编码图像的函数：
 
 ```python
 def encode_image(image_path):
@@ -2610,7 +2592,7 @@ def encode_image(image_path):
 image = encode_image("./image-1.jpg")
 ```
 
-你可以将计算机上的任何图像传递给 `encode_image()` 函数。只需确保它不包含任何敏感数据。
+你可以将计算机上的任何图像传递给`encode_image()`函数。只需确保它不包含任何敏感数据。
 
 然后，可以将编码后的图像传递给聊天提示模板，如下所示：
 
@@ -2637,11 +2619,11 @@ prompt = ChatPromptTemplate.from_messages(
 
 在上面的模板中，你可以看到作为人类消息传递了两个消息：用于问题的 "text" 和用于图像的 "image_url"。
 
-我们可以传递一个公共图像 URL，例如 'https://'，但这里我们使用 `data:image` URI，因为我们从计算机上传图像。
+我们可以传递一个公共图像 URL，例如 'https://'，但这里我们使用`data:image` URI，因为我们从计算机上传图像。
 
 在底层，LangChain 会自动将消息转换为多模态消息。
 
-从提示和 `llm` 创建一个链，并向用户请求输入：
+从提示和`llm`创建一个链，并向用户请求输入：
 
 ```python
 chain = prompt | llm
@@ -2670,7 +2652,7 @@ import os, base64
 
 接下来，你需要实例化 Streamlit 聊天历史记录，并升级链以包含聊天历史记录，类似于第 9 章。
 
-你还需要创建一个 `process_image()` 函数，该函数将编码图像并将其存储在会话状态中：
+你还需要创建一个`process_image()`函数，该函数将编码图像并将其存储在会话状态中：
 
 ```python
 history = StreamlitChatMessageHistory()
@@ -2695,7 +2677,7 @@ def process_image(file):
 
 下一步是创建一个清除聊天历史记录的函数，然后使用 Streamlit 创建一个文件上传器。
 
-当图像上传时，使用 `process_image()` 函数处理该图像：
+当图像上传时，使用`process_image()`函数处理该图像：
 
 ```python
 def clear_history():
@@ -2710,7 +2692,7 @@ if uploaded_file and add_file:
     process_image(uploaded_file)
 ```
 
-图像编码并保存在会话状态后，你只需显示聊天历史记录，创建一个聊天输入，并运行 `chain_with_history.stream()` 方法来流式传输答案。
+图像编码并保存在会话状态后，你只需显示聊天历史记录，创建一个聊天输入，并运行`chain_with_history.stream()`方法来流式传输答案。
 
 这部分与之前的应用程序类似：
 
@@ -2738,7 +2720,7 @@ if question:
 
 当没有图像时，显示错误信息“未上传图像。请先上传您的图像。”
 
-现在使用 `streamlit run` 命令运行应用程序，你就可以询问关于上传图像的问题了。
+现在使用`streamlit run`命令运行应用程序，你就可以询问关于上传图像的问题了。
 
 在下面的示例中，我使用了来自 [`g.codewithnathan.com/lc-image`](https://g.codewithnathan.com/lc-image) 的图像：
 
@@ -2750,13 +2732,11 @@ if question:
 
 ### Ollama 多模态消息
 
-如果你想向 Ollama 发送多模态消息，你需要下载一个支持该消息格式的模型，例如 `bakllava` 和 `llava`。
+如果你想向 Ollama 发送多模态消息，你需要下载一个支持该消息格式的模型，例如`bakllava`和`llava`。
 
+你可以运行命令`ollama pull bakllava`将模型下载到你的机器上。请注意，这两个模型都需要 8GB 的内存才能无问题地运行。
 
-
-你可以运行命令 `ollama pull bakllava` 将模型下载到你的机器上。请注意，这两个模型都需要 8GB 的内存才能无问题地运行。
-
-要向 Ollama 发送多模态消息，你需要确保 `image_url` 键包含一个字符串值，如下所示：
+要向 Ollama 发送多模态消息，你需要确保`image_url`键包含一个字符串值，如下所示：
 
 ```json
 {
@@ -2765,11 +2745,11 @@ if question:
 }
 ```
 
-但话说回来，LangChain 端存在一个 bug，它会将 `image_url` 键转换为一个字典，并在该字典中添加一个 `url` 键。
+但话说回来，LangChain 端存在一个 bug，它会将`image_url`键转换为一个字典，并在该字典中添加一个`url`键。
 
 我已将此问题报告给 LangChain 维护者：[`github.com/langchain-ai/langchain/issues/22460`](https://github.com/langchain-ai/langchain/issues/22460)
 
-你需要打开 `ollama.py` 源代码，并按如下方式更改第 123 行的代码：
+你需要打开`ollama.py`源代码，并按如下方式更改第 123 行的代码：
 
 ```python
 if isinstance(content_part.get("image_url")["url"], str):
@@ -2780,11 +2760,11 @@ if isinstance(content_part.get("image_url")["url"], str):
 
 ### 总结
 
-本章的代码可在书籍源代码的 `14_Handling_Images` 文件夹中找到。
+本章的代码可在书籍源代码的`14_Handling_Images`文件夹中找到。
 
 在本章中，你学习了如何使用 LangChain 向语言模型发送多模态消息。
 
-请注意，并非所有模型都能理解多模态消息。如果你使用 Ollama，你需要使用像 `bakllava` 这样的模型，而不是 `mistral` 或 `gemma`。
+请注意，并非所有模型都能理解多模态消息。如果你使用 Ollama，你需要使用像`bakllava`这样的模型，而不是`mistral`或`gemma`。
 
 如果 LLM 无法理解，它通常会告诉你它无法理解你发送的消息。
 
@@ -2812,7 +2792,7 @@ if isinstance(content_part.get("image_url")["url"], str):
 
 这在 Streamlit 中很容易实现，因为你只需要在侧边栏中为 API 密钥创建一个文本输入框。
 
-在我们的应用程序中，在实例化 `llm` 对象之前创建一个侧边栏，如下所示：
+在我们的应用程序中，在实例化`llm`对象之前创建一个侧边栏，如下所示：
 
 ```python
 st.title("Ask YouTube Video")
@@ -2828,9 +2808,9 @@ if not openai_key:
 llm = ChatOpenAI(model="gpt-4o", api_key=openai_key)
 ```
 
-在上面的代码中，我们使用 `with st.sidebar` 语法创建了一个侧边栏，然后向侧边栏添加了标题和文本输入元素。
+在上面的代码中，我们使用`with st.sidebar`语法创建了一个侧边栏，然后向侧边栏添加了标题和文本输入元素。
 
-当 `openai_key` 变量为空时，我们运行 `st.info()` 方法向用户显示一条说明，然后调用 `st.stop()` 方法，以便 Streamlit 停止进一步执行你的 Python 代码。
+当`openai_key`变量为空时，我们运行`st.info()`方法向用户显示一条说明，然后调用`st.stop()`方法，以便 Streamlit 停止进一步执行你的 Python 代码。
 
 这样，在添加 API 密钥之前，界面的其余部分将不会显示：
 
@@ -2844,15 +2824,15 @@ llm = ChatOpenAI(model="gpt-4o", api_key=openai_key)
 
 图 52. 添加 API 密钥后显示的 Streamlit UI
 
-好了，现在你可以删除 `from decouple import config` 这一行，因为它不再需要了。
+好了，现在你可以删除`from decouple import config`这一行，因为它不再需要了。
 
 ### 在项目文件夹中添加 requirements.txt 文件
 
-下一步是在项目文件夹中包含一个 `requirements.txt` 文件。
+下一步是在项目文件夹中包含一个`requirements.txt`文件。
 
 此文件将被 Streamlit 用于安装运行应用程序所需的依赖项。
 
-以下是 `requirements.txt` 文件的内容：
+以下是`requirements.txt`文件的内容：
 
 ```
 langchain == 0.2.1
@@ -2864,17 +2844,19 @@ chromadb==0.4.18
 youtube-transcript-api==0.6.2
 ```
 
-请注意，上面的 `.txt` 文件中也包含了 `langchain_community` 和 `langchain_core` 包。
+请注意，上面的`.txt`文件中也包含了`langchain_community`和`langchain_core`包。
 
-Streamlit Cloud 使用 `uv` 而不是 `pip` 来安装包，而 `uv` 在安装 `langchain` 时不会自动安装额外的包，因此你需要指定它们。
 
-### 创建 GitHub 仓库
+
+Streamlit Cloud 使用`uv`而不是`pip`来安装包，而`uv`在安装`langchain`时不会自动安装额外的包，因此你需要指定它们。
+
+## 创建 GitHub 仓库
 
 部署 Streamlit 应用程序需要你将代码上传到 GitHub。GitHub 是一个你可以用来托管和共享软件项目的平台。
 
 前往 [`github.com`](https://github.com) 并登录，如果你还没有账户，请注册一个新账户。
 
-从仪表板中，通过点击左侧边栏的 `+ New` 或导航栏右侧的 `+` 号来创建一个新仓库：
+从仪表板中，通过点击左侧边栏的`+ New`或导航栏右侧的`+`号来创建一个新仓库：
 
 ![15 github new repository](img/image_rsrc1ZX.jpg)
 
@@ -2898,25 +2880,25 @@ Streamlit Cloud 使用 `uv` 而不是 `pip` 来安装包，而 `uv` 在安装 `l
 
 图 55. Git 推送说明
 
-现在你需要为你的项目创建一个仓库。在项目文件夹中打开命令行，然后运行 `git init` 命令：
+现在你需要为你的项目创建一个仓库。在项目文件夹中打开命令行，然后运行`git init`命令：
 
 ```bash
 git init
 ```
 
-这将把你的项目变成一个本地仓库。通过运行 `git add .` 命令将所有项目文件添加到这个本地仓库中：
+这将把你的项目变成一个本地仓库。通过运行`git add .`命令将所有项目文件添加到这个本地仓库中：
 
 ```bash
 git add .
 ```
 
-添加到仓库的更改在运行 `git commit` 命令之前不是永久性的。按如下所示提交更改：
+添加到仓库的更改在运行`git commit`命令之前不是永久性的。按如下所示提交更改：
 
 ```bash
 git commit -m 'Ready for Deployment'
 ```
 
-`-m` 选项用于为提交添加一条消息。通常，你将提交到仓库的更改总结为消息。
+`-m`选项用于为提交添加一条消息。通常，你将提交到仓库的更改总结为消息。
 
 现在你需要将这个现有的仓库推送到 GitHub。你可以按照 GitHub 的说明进行操作：
 
@@ -2926,7 +2908,7 @@ git branch -M main
 git push -u origin main
 ```
 
-在运行 `git push` 命令时，系统可能会要求你输入 GitHub 用户名和密码。
+在运行`git push`命令时，系统可能会要求你输入 GitHub 用户名和密码。
 
 推送完成后，刷新浏览器上的 GitHub 仓库页面，你应该能在那里看到你的项目文件和文件夹。
 
@@ -2936,12 +2918,12 @@ git push -u origin main
 
 你可以查看我的 GitHub 仓库：[`github.com/nathansebhastian/langchain-ask-youtube`](https://github.com/nathansebhastian/langchain-ask-youtube)
 
-### 部署到 Streamlit
+## 部署到 Streamlit
 
 应用程序现在已准备好部署。有两种方式可以部署到 Streamlit：
 
-1.  从 Streamlit 网站 [`share.streamlit.io`](https://share.streamlit.io)
-2.  从本地主机使用 `streamlit run` 命令
+1. 从 Streamlit 网站 [`share.streamlit.io`](https://share.streamlit.io)
+2. 从本地主机使用`streamlit run`命令
 
 我将向你展示第一种方式，然后继续第二种方式。
 
@@ -2960,9 +2942,6 @@ git push -u origin main
 然后 Streamlit 会要求连接到 Github。点击“Connect to GitHub”按钮，如下所示：
 
 ![15 st connect gh](img/image_rsrc202.jpg)
-
-
-
 
 ### Streamlit 连接到 GitHub
 
@@ -2986,11 +2965,11 @@ git push -u origin main
 
 完成后，点击“部署”，Streamlit 将从 GitHub 获取代码并将其部署到他们的社区云服务器。
 
-完成后，你可以通过生成的 `streamlit.app` URL 访问该应用。
+完成后，你可以通过生成的`streamlit.app` URL 访问该应用。
 
 你可以在 [`nsebhastian-lc-ask-youtube.streamlit.app`](https://nsebhastian-lc-ask-youtube.streamlit.app) 查看我的部署。
 
-部署到 Streamlit Cloud 的第二种方法是运行 `streamlit run` 命令在本地主机上运行你的应用，然后点击右上角的“部署”链接：
+部署到 Streamlit Cloud 的第二种方法是运行`streamlit run`命令在本地主机上运行你的应用，然后点击右上角的“部署”链接：
 
 ![15 streamlit run deploy](img/image_rsrc205.jpg)
 
@@ -3004,7 +2983,7 @@ git push -u origin main
 
 你将被带到相同的部署页面，前提是你已将项目上传到 GitHub 仓库。完成后点击“部署”按钮。
 
-### 总结
+## 总结
 
 本章的代码更改可以在 [`github.com/nathansebhastian/langchain-ask-youtube`](https://github.com/nathansebhastian/langchain-ask-youtube) 找到，我之前已经链接过了。
 
@@ -3016,7 +2995,7 @@ git push -u origin main
 
 你可以要求用户提供他们自己的密钥供其使用，而不是提供你自己的密钥并承担运行模型的费用。
 
-### 总结
+## 总结
 
 恭喜你完成了本书！我们一起学习了许多概念和主题，帮助你学习如何使用 LangChain、Streamlit、GPT、Gemini 和 Ollama 开发 AI 驱动的应用。
 
@@ -3055,4 +3034,3 @@ Nathan Sebhastian 是一名高级软件开发人员，拥有 8 年以上开发 W
 保留所有权利。
 
 未经作者明确书面许可，不得以任何形式或任何方式（电子、机械、影印、录音或其他方式）复制、存储在检索系统中或传播本书的任何部分。
-

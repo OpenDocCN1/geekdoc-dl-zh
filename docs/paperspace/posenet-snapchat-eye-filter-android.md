@@ -1,3 +1,4 @@
+
 # 使用 PoseNet 为 Android 创建一个类似 Snapchat 的眼睛过滤器
 
 > 原文：<https://blog.paperspace.com/posenet-snapchat-eye-filter-android/>
@@ -6,26 +7,26 @@ PoseNet 是一个计算机视觉深度学习模型，用于估计一个人的物
 
 在上一个教程中，我们看到了如何使用 PoseNet 模型来检测人体的各个关键点的位置，例如眼睛、耳朵和鼻子。基于这些检测到的关键点，我们可以应用像 Snapchat 这样的流行应用程序中可用的效果。在本教程中，我们将继续在图像上应用眼睛过滤器的项目。
 
-大纲如下:
+大纲如下：
 
-*   项目管道的快速概述
-*   准备过滤器
-*   定位左眼和右眼的关键点
-*   加载和绘制眼睛过滤器
-*   动态设置眼睛过滤器的大小
-*   完成`PosenetActivity.kt`的实施
+- 项目管道的快速概述
+- 准备过滤器
+- 定位左眼和右眼的关键点
+- 加载和绘制眼睛过滤器
+- 动态设置眼睛过滤器的大小
+- 完成`PosenetActivity.kt`的实施
 
 让我们开始吧。
 
-## **项目管道快速概览**
+## 项目管道快速概览
 
-这个项目由两部分组成:使用 PoseNet 的关键点检测(我们在之前的教程中已经介绍过了)，并将其应用到创建眼睛过滤器的用例中。
+这个项目由两部分组成：使用 PoseNet 的关键点检测（我们在之前的教程中已经介绍过了），并将其应用到创建眼睛过滤器的用例中。
 
 下图总结了我们在上一个教程中完成的内容。我们首先加载、裁剪和调整图像大小，使其大小与模型输入的大小相匹配。该图像然后被馈送到 PoseNet 模型，用于预测关键点位置。
 
 ![](img/25fbba9aa427420c8c39029869cc5deb.png)
 
-在某些情况下，模型可能无法准确检测身体部位，或者图像可能根本不包含人。这就是为什么每个关键点都有一个相关的分数(在`0.0`和`1.0`之间)，代表模型的置信度。例如，如果分数高于`0.5`，则关键点将被接受以进行进一步处理。在上一个教程中，我们看到了如何用高于`0.5`的置信度在检测到的关键点上画圆。
+在某些情况下，模型可能无法准确检测身体部位，或者图像可能根本不包含人。这就是为什么每个关键点都有一个相关的分数（在`0.0`和`1.0`之间），代表模型的置信度。例如，如果分数高于`0.5`，则关键点将被接受以进行进一步处理。在上一个教程中，我们看到了如何用高于`0.5`的置信度在检测到的关键点上画圆。
 
 当前教程在上一个教程停止的地方继续；检测完所有的关键点后，我们将会锁定眼睛的位置。加载并准备好过滤器图像后，将其放置在目标关键点上。这将在下面演示。
 
@@ -33,7 +34,7 @@ PoseNet 是一个计算机视觉深度学习模型，用于估计一个人的物
 
 我们将从下载和准备过滤器图像开始。
 
-## **准备眼部滤镜**
+## 准备眼部滤镜
 
 眼睛过滤器只是一个放在我们的目标图像上的图像。您可以使用任何您想要的滤镜图像，但是您需要遵循我们将在这里讨论的准备它的说明。
 
@@ -45,19 +46,19 @@ PoseNet 是一个计算机视觉深度学习模型，用于估计一个人的物
 
 ![](img/ba0080668f5ed7c716cce620ea1ae126.png)
 
-左眼和右眼看起来是相连的，所以为了方便起见，我们将它们分开。这是左眼:
+左眼和右眼看起来是相连的，所以为了方便起见，我们将它们分开。这是左眼：
 
 ![](img/9f6cec15dac3e24db03955099075fa54.png)
 
-这是正确的:
+这是正确的：
 
 ![](img/324806ee0ef7f67840e43858beaa0454.png)
 
 准备好过滤器后，我们将回顾如何定位由 PoseNet 模型返回的左眼和右眼的关键点。
 
-## **定位左眼和右眼的关键点**
+## 定位左眼和右眼的关键点
 
-在之前教程中讨论的 Android Studio 项目中，活动`PosenetActivity.kt`有一个名为`processImage()`的方法，负责准备图库图像(即裁剪和调整大小)、预测关键点位置以及绘制它们的所有工作。它的实现如下所示。
+在之前教程中讨论的 Android Studio 项目中，活动`PosenetActivity.kt`有一个名为`processImage()`的方法，负责准备图库图像（即裁剪和调整大小）、预测关键点位置以及绘制它们的所有工作。它的实现如下所示。
 
 ```py
 private fun processImage(bitmap: Bitmap) {
@@ -105,11 +106,11 @@ private fun draw(canvas: Canvas, person: Person, bitmap: Bitmap) {
 
 Source: [Fashion Kids](http://www.fkids.ru/). Image direct link is [here](http://static.fkids.ru/photo/2012/02/7985/Ilja-Belskii4140704.jpg).
 
-从`person`对象中，我们可以检索模型返回的所有`17`关键点的以下信息:
+从`person`对象中，我们可以检索模型返回的所有`17`关键点的以下信息：
 
-1.  身体部位:`keyPoint.bodyPart`
-2.  地点:`keyPoint.position.x`
-3.  置信度:`keyPoint.position.y`
+1. 身体部位：`keyPoint.bodyPart`
+2. 地点：`keyPoint.position.x`
+3. 置信度：`keyPoint.position.y`
 
 下一个`for`循环将此信息打印为日志消息。
 
@@ -119,7 +120,7 @@ for (keyPoint in person.keyPoints) {
 }
 ```
 
-我们对所有的关键点都不感兴趣，只对眼睛感兴趣。在这个循环中，我们可以使用下面的`if`语句来检查左眼:
+我们对所有的关键点都不感兴趣，只对眼睛感兴趣。在这个循环中，我们可以使用下面的`if`语句来检查左眼：
 
 ```py
 if (keyPoint.bodyPart == BodyPart.LEFT_EYE) {
@@ -147,7 +148,7 @@ for (keyPoint in person.keyPoints) {
 
 现在我们可以定位眼睛，我们将看到如何加载过滤器。
 
-## **加载并绘制眼图滤镜**
+## 加载并绘制眼图滤镜
 
 两只眼睛的滤镜将作为资源图像添加到 Android Studio 项目中。只需复制两张图片并粘贴到项目的`drawable`文件夹中。为了方便定位图像，选择`Android`视图，然后导航到`app/res/drawable`目录，如下图所示。在我的例子中，我将这两个图像命名为`left.png`和`right.png`。
 
@@ -230,7 +231,7 @@ Source: [Fashion Kids](http://www.fkids.ru/profiles/7985.html). Direct link to t
 
 我们将在下一节通过根据两眼之间的距离调整眼睛滤镜的大小来解决这个问题。
 
-## **动态设置眼睛滤镜大小**
+## 动态设置眼睛滤镜大小
 
 为了相对于眼睛大小来调整过滤器图像的大小，两只眼睛的`X`位置将被保存到一个数组中。下一行创建了一个名为`eyesXLocation`的数组来保存眼睛的`X`位置。
 
@@ -274,6 +275,8 @@ filterImage = Bitmap.createScaledBitmap(
 ```
 
 下面显示了`draw()`方法的新实现。
+
+
 
 ```py
 private fun draw(canvas: Canvas, person: Person, bitmap: Bitmap) {
@@ -342,7 +345,7 @@ private fun draw(canvas: Canvas, person: Person, bitmap: Bitmap) {
 
 现在，我们可以自动调整任何过滤器，以适应图像。在我们结束教程之前，让我们看看如何使用其他眼睛过滤器。
 
-## **使用不同的眼睛过滤器**
+## 使用不同的眼睛过滤器
 
 我们可以很容易地改变我们使用的过滤器。您需要做的就是将图像作为资源文件添加到 Android Studio 项目中，并将其加载到`draw()`方法中。让我们使用下面的心脏图像代替前面的过滤器。
 
@@ -366,9 +369,125 @@ var filterImage = BitmapFactory.decodeResource(context?.getResources(), R.drawab
 
 ![](img/400ec79ab1f787892dfde369e89d65c0.png)
 
-## **完成`PosenetActivity.kt`的实施**
+## 完成`PosenetActivity.kt`的实施
 
 下面列出了`PosenetActivity.kt`的完整代码。你也可以在这里下载项目[。](https://drive.google.com/file/d/1-h4Y2eqDZ77aCiTmzEACdpR_UxuSC_0b/view?usp=sharing)
+
+
+
+# PosenetActivity 代码解析
+
+以下是一个基于 TensorFlow Lite 的 PoseNet 示例代码，用于在 Android 应用中实现人体姿态估计。代码主要包含图像选择、处理、关键点绘制等功能。
+
+## 包名与导入
+
+代码位于包`org.tensorflow.lite.examples.posenet`中，并导入了以下关键类：
+
+- `android.app.Activity`：用于处理活动结果。
+- `android.app.AlertDialog` 和 `android.app.Dialog`：用于显示错误对话框。
+- `android.content.Intent` 和 `android.content.pm.PackageManager`：用于图像选择与权限检查。
+- `android.graphics.*`：用于图像绘制（如`Canvas`、`Bitmap`、`Paint`等）。
+- `android.os.Bundle`：用于保存活动或片段的状态。
+- `android.support.v4.app.*`：用于支持库的片段和对话框。
+- `android.util.Log` 和 `android.util.SparseIntArray`：用于日志记录和旋转映射。
+- `android.view.*`：用于视图布局和表面旋转。
+- `android.widget.Toast`：用于显示提示消息。
+- `kotlinx.android.synthetic.main.activity_posenet.*`：用于视图绑定。
+- `kotlin.math.abs`：用于绝对值计算。
+- `org.tensorflow.lite.examples.posenet.lib.*`：包含`BodyPart`、`Person`和`Posenet`等核心类。
+- `android.provider.MediaStore`：用于从图库获取图像。
+- `android.graphics.Bitmap`：用于位图操作。
+
+## 类定义
+
+`PosenetActivity`类继承自`Fragment`，并实现了`ActivityCompat.OnRequestPermissionsResultCallback`接口，用于处理权限请求结果。
+
+### 关键属性
+
+- `REQUEST_CODE`：请求代码，值为`100`，用于标识图像选择请求。
+- `minConfidence`：置信度阈值，值为`0.5`，用于过滤低置信度的关键点。
+- `circleRadius`：关键点绘制圆的半径，值为`8.0f`。
+- `paint`：`Paint`对象，用于设置绘制样式和颜色。
+- `posenet`：`Posenet`库对象，用于执行姿态估计。
+
+## 生命周期方法
+
+### `onCreateView()`
+
+此方法用于创建视图，通过`inflater.inflate(R.layout.activity_posenet, container, false)`加载布局文件`activity_posenet.xml`。
+
+### `onStart()`
+
+在活动启动时，初始化`posenet`对象，并为`selectImage`按钮设置点击监听器。点击按钮后，会创建一个`Intent`来从图库中选择`image/jpg`类型的图像。
+
+### `onActivityResult()`
+
+当从图库选择图像后，此方法会被调用。如果结果成功且请求代码匹配，则：
+
+1. 使用`imageView.setImageURI(data?.data)`显示选中的图像。
+2. 通过`MediaStore.Images.Media.getBitmap()`获取图像的`Bitmap`对象。
+3. 调用`processImage(bitmap)`处理图像。
+
+如果未选择图像，则显示提示消息“No image is selected.”。
+
+### `onDestroy()`
+
+在活动销毁时，调用`posenet.close()`释放资源。
+
+### `onRequestPermissionsResult()`
+
+处理相机权限请求结果。如果请求代码为`REQUEST_CAMERA_PERMISSION`且所有权限都被授予，则显示错误对话框；否则，调用父类方法处理。
+
+## 图像处理与绘制
+
+### `allPermissionsGranted()`
+
+检查权限授予结果数组中的所有权限是否都被授予。
+
+### `cropBitmap()`
+
+裁剪位图以匹配模型输入的宽高比。方法中：
+
+- 计算位图的宽高比`bitmapRatio`和模型输入的宽高比`modelInputRatio`。
+- 如果两者差异小于`maxDifference`（`1e-5`），则直接返回原图。
+- 如果模型输入比例小于位图比例，则按高度裁剪；否则按宽度裁剪。
+- 裁剪后，通过`Log.d()`输出裁剪后的图像尺寸。
+
+### `setPaint()`
+
+设置绘制样式：颜色为红色（`Color.RED`），文本大小为`80.0f`，描边宽度为`5.0f`。
+
+### `draw()`
+
+在画布上绘制关键点。方法中：
+
+- 计算画布与模型输入的宽高比例。
+- 遍历`person.keyPoints`，找到左眼和右眼的位置，并计算眼睛的过滤尺寸。
+- 对于左眼和右眼，分别解码对应的滤镜图像（`R.drawable.left`和`R.drawable.right`），缩放后绘制在画布上。
+
+### `processImage()`
+
+使用`Posenet`库处理图像。步骤包括：
+
+1. 裁剪位图。
+2. 将裁剪后的位图缩放为模型输入尺寸（`MODEL_WIDTH` x `MODEL_HEIGHT`）。
+3. 调用`posenet.estimateSinglePose(scaledBitmap)`执行姿态估计。
+4. 创建可变位图，并在其上创建画布。
+5. 调用`draw()`绘制关键点。
+
+## 内部类与伴生对象
+
+### `ErrorDialog`
+
+一个`DialogFragment`，用于显示错误消息。通过`AlertDialog.Builder`创建对话框，并设置消息和确定按钮。
+
+### 伴生对象
+
+- `ORIENTATIONS`：`SparseIntArray`，用于将屏幕旋转映射为 JPEG 方向。
+- `FRAGMENT_DIALOG`：对话框标签，值为`"dialog"`。
+- `TAG`：日志标签，值为`"PosenetActivity"`。
+
+## 完整代码
 
 ```py
 package org.tensorflow.lite.examples.posenet
@@ -646,10 +765,12 @@ class PosenetActivity :
 }
 ```
 
-## **结论**
+
+
+# 结论
 
 本教程延续了上一教程中开始的项目，允许在图像上添加眼睛滤镜。
 
-基于使用 PoseNet 深度学习模型检测到的关键点，可以定位左眼和右眼。在被定位之后，加载过滤器图像并准备在被检测的眼睛上绘制。
+基于使用`PoseNet`深度学习模型检测到的关键点，可以定位左眼和右眼。在被定位之后，加载过滤器图像并准备在被检测的眼睛上绘制。
 
 为了使过滤器图像的大小取决于眼睛的大小，计算两只眼睛之间的距离并用于调整过滤器的大小。

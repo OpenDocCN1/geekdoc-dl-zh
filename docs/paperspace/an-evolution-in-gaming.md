@@ -1,3 +1,5 @@
+
+
 # 游戏的发展
 
 > 原文：<https://blog.paperspace.com/an-evolution-in-gaming/>
@@ -18,13 +20,17 @@
 
 ***Paperspace:*** 同样让你痴迷的树苗之前的最后一个项目是什么？是游戏、研究、写作还是软件项目？
 
-***俯身* :** 那是一个研究/写作/软件项目，我根据人们之前的推文预测他们的推文；我在这里发布了一下:[https://pudding . cool/2019/04/text-prediction/](https://pudding.cool/2019/04/text-prediction/)。
+***俯身:*** 那是一个研究/写作/软件项目，我根据人们之前的推文预测他们的推文；我在这里发布了一下:[https://pudding . cool/2019/04/text-prediction/](https://pudding.cool/2019/04/text-prediction/)。
 
 ***Paperspace:*** 推文预测器太有意思了(强烈推荐你[去看看](https://pudding.cool/2019/04/text-prediction/))。从事语言学工作，你对人类有什么总体的了解吗？你基本上把我们所有的想法作为一个数据集？
 
 ***俯身:*** 那个项目的一个重要洞察是社交网络的力量:如果你认识某人的朋友，你的机器学习模型会比你不认识的人更好地预测这个人将要说什么。当我看到谁对这个游戏感兴趣时，正是这些网络让我感到惊讶。例如，我的一些推文几乎没人关注，而另一些被转发，被一群新的人看到，并得到更多的转发，所以你可以看到人们对游戏的兴趣从一群人跳到另一群人。
 
-![](img/b4ae0c2ebd6abb3221adc4dcfc6e4446.png)![](img/eb43f94281586772efa0290a5c11e54d.png)![](img/49d93a2205cad923d354e39aeb37fc96.png)![](img/d490b78685caf0b9a8145c9b0a97b125.png)![](img/99a0c8e43a8f69cbad91295096131a6b.png)
+![](img/b4ae0c2ebd6abb3221adc4dcfc6e4446.png)
+![](img/eb43f94281586772efa0290a5c11e54d.png)
+![](img/49d93a2205cad923d354e39aeb37fc96.png)
+![](img/d490b78685caf0b9a8145c9b0a97b125.png)
+![](img/99a0c8e43a8f69cbad91295096131a6b.png)
 
 ***Paperspace:*** 你能告诉我们更多关于你是如何开发这个游戏的吗？你期望游戏是什么样的？这个游戏可以有很多种玩法！似乎有无穷无尽的可能性。
 
@@ -58,8 +64,9 @@
 
 ***Paperspace:*** 我们在哪里可以了解更多关于树苗和您的其他项目的信息？
 
-**小树苗有一个专门的[*推特账号*](https://twitter.com/thesaplinggame )*[*时事通讯*](http://thesaplinggame.com/newsletter)*[*Youtube 频道*](https://www.youtube.com/channel/UCDRJbyCWc9cXEbdWWQf8krQ)*上面有关于游戏的最新资讯。
+小树苗有一个专门的[*推特账号*](https://twitter.com/thesaplinggame)、[*时事通讯*](http://thesaplinggame.com/newsletter)、[*Youtube 频道*](https://www.youtube.com/channel/UCDRJbyCWc9cXEbdWWQf8krQ)上面有关于游戏的最新资讯。
 
-可以在 [Steam](https://store.steampowered.com/app/997380/The_Sapling/) 或者 [Itch](https://woseseltops.itch.io/thesapling) 上找到游戏购买。我们希望您尝试一下！*****
+可以在 [Steam](https://store.steampowered.com/app/997380/The_Sapling/) 或者 [Itch](https://woseseltops.itch.io/thesapling) 上找到游戏购买。我们希望您尝试一下！
 
-> *****在 http://wesselstoop.ruhosting.nl/的网站上关注 T4，确保与 T2·韦塞尔·斯托普保持联系*****
+> 在 http://wesselstoop.ruhosting.nl/的网站上关注 T4，确保与 T2·韦塞尔·斯托普保持联系
+

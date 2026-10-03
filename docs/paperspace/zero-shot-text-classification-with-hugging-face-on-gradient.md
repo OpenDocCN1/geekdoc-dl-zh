@@ -1,3 +1,5 @@
+
+
 # 拥抱人脸的零镜头文本分类🤗在坡度上
 
 > 原文：<https://blog.paperspace.com/zero-shot-text-classification-with-hugging-face-on-gradient/>
@@ -145,3 +147,4 @@ NLI Example from [Source](http://nlpprogress.com/english/natural_language_infere
 这就是这篇博客的内容。无论我们今天讨论的是什么，都只是执行零镜头文本分类的一种可能方式。我们看到了将 NLI 问题公式化扩展到主题识别、问题回答和情感分析的方法。但是根据[提示](https://www.youtube.com/watch?v=K3MasIU25Zw&list=PLsAqq9lZFOtWCEeootx1nmteDdAILZ5BB&index=1)的格式，可能性是无限的。你可以在[现代自然语言处理中的零镜头学习](https://joeddav.github.io/blog/2020/05/29/ZSL.html)了解更多方法，并关注[这个播放列表](https://www.youtube.com/watch?v=JOB7gwufvAw&list=PLsAqq9lZFOtV6RmVvRfI6KUJx5Qulhut9)了解自然语言处理中零镜头和少镜头学习的最新研究。
 
 谢谢大家！
+

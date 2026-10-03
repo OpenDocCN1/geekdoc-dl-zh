@@ -1,8 +1,9 @@
-# CVPR 2021 年最佳论文奖:长颈鹿——可控图像生成
+
+# CVPR 2021 年最佳论文奖：长颈鹿——可控图像生成
 
 > 原文：<https://pub.towardsai.net/cvpr-2021-best-paper-award-giraffe-controllable-image-generation-24eac0001ca4?source=collection_archive---------0----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## 使用改进的 GAN 架构，他们可以移动图像中的对象，而不会影响背景或其他对象！
 
@@ -47,6 +48,7 @@ CVPR 2021 年最佳论文奖授予了来自马普智能系统研究所和图宾�
 3D 表示中的姿态转换。迈克尔·尼迈耶和安德烈亚斯·盖格(2021 年)
 
 这个场景中的元素没有纠缠在一起，我们可以单独编辑它们，而不会影响图像的其他部分。这是第二步。他们可以对对象做任何他们想做的事情，比如改变它的位置和方向。
+
 换句话说，它们改变物体或背景的姿势。在这一点上，他们甚至可以添加新的对象放在他们想要的任何地方。然后，他们通过将所有的特征字段加在一起，简单地将它们组合成包含所有对象和背景的最终 3D 场景。
 
 ![](img/d2b1981bc6678285ac9913c9f182d0ac.png)
@@ -83,7 +85,7 @@ CVPR 2021 年最佳论文奖授予了来自马普智能系统研究所和图宾�
 *   **在经济上支持我在 T21 的工作**
 *   **跟我来这里上 [**中**](https://whats-ai.medium.com/)**
 
-# **参考**
+# 参考
 
 *   **Michael Niemeyer 和 Andreas Geiger(2021)，“长颈鹿:将场景表示为合成生成神经特征场”，发表于 CVPR 2021 年。**
 *   **论文等项目链接:[https://m-nie Meyer . github . io/project-pages/长颈鹿/index.html](https://m-niemeyer.github.io/project-pages/giraffe/index.html)**

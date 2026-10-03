@@ -1,3 +1,4 @@
+
 # R&D Esri 数据科学家 Kapil Varshney 访谈
 
 > 原文：<https://pyimagesearch.com/2019/08/12/an-interview-with-kapil-varshney-data-scientist-at-esri-rd/>
@@ -26,9 +27,9 @@ Kapil 通过了面试，并被 Esri 研究院& D. 全职聘用
 
 ## R&D Esri 数据科学家 Kapil Varshney 访谈
 
-阿德里安:嗨，卡皮尔！谢谢你接受这次采访。很高兴您能来到 PyImageSearch 博客。
+**Adrian:** 嗨，卡皮尔！谢谢你接受这次采访。很高兴您能来到 PyImageSearch 博客。
 
-你好，阿德里安！谢谢你邀请我上 PyImageSearch 博客。很荣幸。我关注这个博客已经有一段时间了，并从中学到了很多。
+**Kapil:** 你好，阿德里安！谢谢你邀请我上 PyImageSearch 博客。很荣幸。我关注这个博客已经有一段时间了，并从中学到了很多。
 
 * * *
 
@@ -36,9 +37,9 @@ Kapil 通过了面试，并被 Esri 研究院& D. 全职聘用
 
 **Figure 1:** Kapil works as a Data Scientist at Esri R&D in New Delhi. He applies Computer Vision and Deep Learning to satellite image analysis.
 
-阿德里安:介绍一下你自己，你在哪里工作，你的工作是什么？
+**Adrian:** 介绍一下你自己，你在哪里工作，你的工作是什么？
 
-目前，我作为一名数据科学家在 Esri 研发中心(T2)工作。我的大部分工作都集中在应用于卫星和航空图像的计算机视觉和深度学习上。但是，我有过不同的职业生涯。
+**Kapil:** 目前，我作为一名数据科学家在 Esri 研发中心工作。我的大部分工作都集中在应用于卫星和航空图像的计算机视觉和深度学习上。但是，我有过不同的职业生涯。
 
 我喜欢称自己为从火箭科学家转变为数据科学家。我在伊利诺伊大学香槟分校学习航空航天工程。在过去的几年里，我做过航天设计工程师、营销经理、教师，也尝试过创业。
 
@@ -46,7 +47,7 @@ Kapil 通过了面试，并被 Esri 研究院& D. 全职聘用
 
 **Adrian:** 你最初是如何对计算机视觉和深度学习产生兴趣的？
 
-**Kapil:** 它首先从分析开始。当我意识到基本分析的力量时，我开始在我的初创公司应用它。后来，随着我在这个领域的深入研究，我发现了机器学习，然后是深度学习，这最终将我引向了计算机视觉应用。我是一个视觉型的人。当我看到和想象事物时，我记得更清楚，而且我有更好的视觉回忆。你能让计算机像人类一样“看”和推断的想法天生就让我兴奋。
+**Kapil:** 它首先从分析开始。当我意识到基本分析的力量时，我开始在我的初创公司应用它。后来，随着我在这个领域的深入研究，我发现了机器学习，然后是深度学习，这最终将我引向了计算机视觉应用。我是一个视觉型的人。当我看到和想象事物时，我记得更清楚，而且我有更好的视觉回忆。你能让计算机像人类一样"看"和推断的想法天生就让我兴奋。
 
 * * *
 
@@ -56,7 +57,7 @@ Kapil 通过了面试，并被 Esri 研究院& D. 全职聘用
 
 **Adrian:** 让我们投入到你参加的 [Esri 航拍影像竞赛](https://www.hackerearth.com/challenges/hiring/esri-data-science-challenge-2019/)中。比赛的目标是什么，是什么让比赛如此具有挑战性？
 
-Esri 最近举办了一场比赛，目标是在美国城市居民区的航空影像中识别汽车和游泳池。可用的数据集包括 3748 个 *224×224* 像素的图像芯片。主要挑战是:
+**Kapil:** Esri 最近举办了一场比赛，目标是在美国城市居民区的航空影像中识别汽车和游泳池。可用的数据集包括 3748 个 *224×224* 像素的图像芯片。主要挑战是:
 
 1.  可用的有限数据集
 2.  低分辨率图像
@@ -80,13 +81,13 @@ Esri 最近举办了一场比赛，目标是在美国城市居民区的航空影
 
 **Adrian:** 在你获得第三名后，Esri 叫你去面试。你能告诉我们这个过程吗？它是什么样的？
 
-比赛结束后，我收到一封来自 Esri 的电子邮件，要求下周在新德里安排一次面对面的面试。有两轮面试——一轮是采访新德里研发中心的总经理[罗希特·辛格](https://www.esri.com/arcgis-blog/author/rsinghesri-com/)，另一轮是采访 ArcGIS Enterprise 的首席技术官[杰伊·西奥多](https://www.esri.com/about/newsroom/author/jtheodore/)。
+**Kapil:** 比赛结束后，我收到一封来自 Esri 的电子邮件，要求下周在新德里安排一次面对面的面试。有两轮面试——一轮是采访新德里研发中心的总经理[罗希特·辛格](https://www.esri.com/arcgis-blog/author/rsinghesri-com/)，另一轮是采访 ArcGIS Enterprise 的首席技术官[杰伊·西奥多](https://www.esri.com/about/newsroom/author/jtheodore/)。
 
 面试包括围绕我对挑战的解决方案、我的非传统背景以及许多关于计算机视觉和深度学习的技术问题的讨论。几天后，人力资源部又进行了一次简短的电话面试，几周后，我得到了肯定的答复。
 
 * * *
 
-阿德里安:你现在在 Esri 的研发团队&工作，恭喜你！从参加计算机视觉挑战赛到被公司录用，你有什么感受？那一定很棒！
+**Adrian:** 你现在在 Esri 的研发团队工作，恭喜你！从参加计算机视觉挑战赛到被公司录用，你有什么感受？那一定很棒！
 
 **Kapil:** 谢谢。的确，这是一种奇妙的感觉。
 
@@ -100,9 +101,9 @@ Esri 最近举办了一场比赛，目标是在美国城市居民区的航空影
 
 **Figure 4:** Kapil used the knowledge inside *Deep Learning for Computer Vision with Python* to help prepare himself for the Esri competition and interview.
 
-**Adrian:**[*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) (DL4CV)是如何为你准备/帮助你参加航拍影像比赛的？
+**Adrian:** [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) (DL4CV)是如何为你准备/帮助你参加航拍影像比赛的？
 
-**Kapil:**DL4CV 这本书是一个**巨大的资源，它不仅帮助我为 Esri 挑战赛和面试做好准备，*还帮助我过渡到计算机视觉专业人员的角色。***
+**Kapil:** DL4CV 这本书是一个**巨大的资源，它不仅帮助我为 Esri 挑战赛和面试做好准备，*还帮助我过渡到计算机视觉专业人员的角色。***
 
 我从你的书中了解了 RetinaNet(我在 Esri 比赛中使用的物体探测器)以及如何使用它。
 
@@ -116,11 +117,11 @@ Esri 最近举办了一场比赛，目标是在美国城市居民区的航空影
 
 我还想补充一下，用 Python 进行计算机视觉深度学习的[](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)*是 SenseHawk 的 CTO[Saideep Talari](https://pyimagesearch.com/2017/06/12/pyimagesearch-gurus-member-spotlight-saideep-talari/)向我推荐的。他是一个好朋友，在我的转变过程中一直引导着我。现在我已经成功过渡了，我可以毫无疑问地提出同样的建议。*
 
- ** * *
+* * *
 
 **Adrian:** 如果一个 PyImageSearch 的读者想聊天，联系你的最佳地点是哪里？
 
-与我联系的最佳地点是 LinkedIn。以下是我个人资料的链接:
+**Kapil:** 与我联系的最佳地点是 LinkedIn。以下是我个人资料的链接:
 
 [https://www.linkedin.com/in/kapilvarshney14/](https://www.linkedin.com/in/kapilvarshney14/)
 
@@ -165,4 +166,4 @@ Kapil 两者都有，但你呢？
 
 我们在另一边见。
 
-**在 PyImageSearch 上发布未来的博客文章和采访时，我们会通知您，*请务必在下面的表格中输入您的电子邮件地址，*，我会让您随时了解情况。***
+**在 PyImageSearch 上发布未来的博客文章和采访时，我们会通知您，*请务必在下面的表格中输入您的电子邮件地址，*，我会让您随时了解情况。**

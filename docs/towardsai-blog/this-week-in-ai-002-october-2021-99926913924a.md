@@ -1,8 +1,9 @@
+
 # 本周 AI # 002—2021 年 10 月
 
 > 原文：<https://pub.towardsai.net/this-week-in-ai-002-october-2021-99926913924a?source=collection_archive---------2----------------------->
 
-## [简讯](https://towardsai.net/p/category/newsletter)
+## 简讯
 
 ## 欧盟议会呼吁禁止人工智能支持的大规模监控，OpenAI 的人类反馈摘要，谷歌妈妈搜索引擎更新，脸书的麻烦，等等！
 
@@ -99,4 +100,5 @@ maximegodfroid.medium.com](https://maximegodfroid.medium.com/this-week-in-ai-003
 ## 参考
 
 1.  [无人驾驶汽车:21 世纪的电车问题](https://www.vox.com/recode/22700022/self-driving-autonomous-cars-trolley-problem-waymo-google-tesla)
+
 2.  MUM:理解信息的新人工智能里程碑

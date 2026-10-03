@@ -1,3 +1,4 @@
+
 # 支持向量机(SVM)简介—机器学习
 
 > 原文：<https://pub.towardsai.net/support-vector-machine-svm-introduction-machine-learning-8c56b7da63f1?source=collection_archive---------0----------------------->
@@ -16,9 +17,9 @@
 
 ### 向着 AI 加入。通过成为会员，你不仅将支持人工智能，但你将有机会…
 
-members.towardsai.net](https://members.towardsai.net/) 
+members.towardsai.net](https://members.towardsai.net/)
 
-S VM 代表支持向量机(support vector machine)，虽然可以同时解决分类和回归问题，但主要用于 [**机器学习**](https://mld.ai/mldcmu) **(ML)** 中的分类问题。SVM 模型帮助我们根据以前分类的类似数据对新数据点进行分类，使其成为一种受监督的机器学习技术。本文的参考资料可以在 [**Google Colab**](https://colab.research.google.com/drive/151vvpQelTep3ftrvpK3LzqTeyF_HwFGW?usp=sharing) 或 [**Github**](https://github.com/towardsai/tutorials/tree/master/support-vector-machine-svm) 上找到。
+SVM 代表支持向量机(support vector machine)，虽然可以同时解决分类和回归问题，但主要用于 [**机器学习**](https://mld.ai/mldcmu) **(ML)** 中的分类问题。SVM 模型帮助我们根据以前分类的类似数据对新数据点进行分类，使其成为一种受监督的机器学习技术。本文的参考资料可以在 [**Google Colab**](https://colab.research.google.com/drive/151vvpQelTep3ftrvpK3LzqTeyF_HwFGW?usp=sharing) 或 [**Github**](https://github.com/towardsai/tutorials/tree/master/support-vector-machine-svm) 上找到。
 
 ## 机器学习中的分类是什么？
 
@@ -39,22 +40,22 @@ S VM 代表支持向量机(support vector machine)，虽然可以同时解决分
 
 ### 潜入 K-最近邻，一个基本的经典机器学习(ML)算法
 
-pub.towardsai.net](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-basics-ml-ec6756d3e0ac) 
+pub.towardsai.net](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-basics-ml-ec6756d3e0ac)
 
 支持向量机负责在高维或无限维空间中构建一个超平面或一组超平面，进而可用于分类、回归或其他任务，如离群值检测。
 
 直观地，通过具有到任何类别的最近训练数据点的最显著距离的超平面(所谓的函数裕度)来实现良好的分离，因为一般来说，裕度越大，分类器的泛化误差越低[[2]](https://en.wikipedia.org/wiki/Support-vector_machine#Definition)。
 
 > **术语警告**
-> 
+>
 > 1.支持向量
-> 
+>
 > 2.超平面
-> 
+>
 > 3.功能保证金(从现在起称为保证金)
-> 
+>
 > 4.线性可分的
-> 
+>
 > 5.非线性可分的
 
 [**机器学习算法**](https://news.towardsai.net/mla) 因为使用的术语，听起来很花哨，很吓人。然而，它们很容易理解，并且来源于日常生活事件。
@@ -164,9 +165,9 @@ pub.towardsai.net](/k-nearest-neighbors-knn-algorithm-tutorial-machine-learning-
 SVM 模型也可能具有一定百分比的误差，即新数据的错误分类，并且这必须被集成到我们的优化函数中，其中 *Ci* 表示误差点的数量，换句话说，错误分类的数据点的数量以及边缘超平面和错误分类的数据点之间的距离的总和。
 
 > **术语警告**
-> 
+>
 > 1.**硬裕度**:不能容忍任何误差的裕度称为硬裕度。它对异常值很敏感，单个异常值就能影响决策边界。
-> 
+>
 > 2.**软余量**:可以考虑一定百分比误差的余量称为软余量。对异常值不敏感。
 
 ![](img/79c2fdd054c582f308a8e935cf80bd7f.png)
@@ -178,7 +179,7 @@ SVM 模型也可能具有一定百分比的误差，即新数据的错误分类�
 图 14:最终函数。
 
 > **总结:**
-> 
+>
 > 完全理解数学并不是强制性的。如果你不能理解推导过程，也没关系。基本上，必须知道 SVM 创建了一个超平面，作为分类数据点的决策边界，为了找到正确的边界，需要考虑两个超平面，它们之间的距离必须最大。
 
 ## SVM 核
@@ -274,7 +275,9 @@ X = df.drop('target', axis=1)
 y = df.targetX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=10)
 ```
 
-*X_train* 和 *X_test* 包含所有特征，随机选择 80%的行，而 *y_train* 和 *y_test* 只包含相应行的目标值。让我们使用 sklearn 库中的 SVC 包来构建线性 SVM 模型。函数 *predict()* 用于预测特征 *x* 数据的目标 *y* 值。
+
+
+`X_train`和`X_test`包含所有特征，随机选择 80%的行，而`y_train`和`y_test`只包含相应行的目标值。让我们使用 sklearn 库中的`SVC`包来构建线性 SVM 模型。函数`predict()`用于预测特征`x`数据的目标`y`值。
 
 ```
 #training SVM model with linear kernel
@@ -300,7 +303,7 @@ plt.show()
 
 图 20:预测值与实际值的对比。
 
-0、1 和 2 是类别，该图给出了属于相应块的测试数据点的数量。*类 0* 和 *2* 的所有 10 个数据点都被正确预测/分类。也就是说，预测等于实际。而*类别 1* 的 2 个数据点被错误预测为*类别 2* 。更多的推论，如精确度、召回率、准确度分数、f1 分数等等。混淆矩阵可以用*分类 _ 报告*包提取。
+0、1 和 2 是类别，该图给出了属于相应块的测试数据点的数量。类 0 和 2 的所有 10 个数据点都被正确预测/分类。也就是说，预测等于实际。而类别 1 的 2 个数据点被错误预测为类别 2。更多的推论，如精确度、召回率、准确度分数、f1 分数等等。混淆矩阵可以用`classification_report`包提取。
 
 ```
 print(classification_report(y_test,pred))

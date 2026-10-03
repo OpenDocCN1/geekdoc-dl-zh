@@ -1,3 +1,4 @@
+
 # 代码行数最少的聊天机器人
 
 > 原文：<https://pub.towardsai.net/a-chatbot-with-the-least-number-of-lines-of-code-a42e3ba9d974?source=collection_archive---------1----------------------->
@@ -10,9 +11,9 @@
 
 自然语言处理包括使用自然语言创建有意义的句子和短语。文本实现，句子规划，文本规划都有涉及。规划文本包括在知识库中查找相关信息。规划一个句子包括选择必要的单词，创造有意义的短语，并建立句子的语气。将句子计划翻译成文本的过程称为文本实现。聊天机器人是一种试图用自然语言与人类用户对话的计算机程序。聊天机器人是自然语言处理(NLP)最大的应用之一。NLP 分为三个基本部分:
 
-*   **自然语言生成(NLG)**
-*   **自然语言理解(NLU)**
-*   **自然语言交互(NLI)**
+* **自然语言生成(NLG)**
+* **自然语言理解(NLU)**
+* **自然语言交互(NLI)**
 
 这个博客的目的是用很少的几行代码制作一个可行的聊天机器人。让我们开始建造吧。
 
@@ -43,9 +44,9 @@ nltk.download('punkt',quiet = True)
 
 对于这个特定的聊天机器人，数据集是一个文本文件，其中包含所有与哮喘相关的信息。我们可以在这里直接使用网络报废，但为了简单起见，我已经从政府和最值得信任的网站上收集了关于哮喘的数据，如下所述:
 
-1.  [梅奥诊所](https://www.mayoclinic.org/diseases-conditions/asthma/symptoms-causes/syc-20369653#:~:text=Asthma%20is%20a%20condition%20in,asthma%20is%20a%20minor%20nuisance.)
-2.  [世界卫生组织【世卫组织】](https://www.who.int/news-room/fact-sheets/detail/asthma)
-3.  [疾病控制和预防中心【CDCP】](https://www.cdc.gov/asthma/faqs.htm)
+1. [梅奥诊所](https://www.mayoclinic.org/diseases-conditions/asthma/symptoms-causes/syc-20369653#:~:text=Asthma%20is%20a%20condition%20in,asthma%20is%20a%20minor%20nuisance.)
+2. [世界卫生组织【世卫组织】](https://www.who.int/news-room/fact-sheets/detail/asthma)
+3. [疾病控制和预防中心【CDCP】](https://www.cdc.gov/asthma/faqs.htm)
 
 虽然我只选择了 3 个网站，但是你可以尽可能多的选择，让与单词相关的预测更加准确。报废后，数据将存储在一个单独的文本文件中，供进一步处理。
 
@@ -59,7 +60,7 @@ with open("Asthma_data_1.txt",'r',encoding = 'utf8') as f:
 
 **标记化**:将每个句子中的单词标记成它们的词根，这样它们将作为组块来处理。
 
-**词汇化**:词汇化的工作原理和标记化一样，但是区别在于它转换成一个有意义的单词。这意味着将它们转换成更小的块，然后使它们成为有用或可理解的单词。所以我们在这里做记号化。我们可以直接从 nltk 导入 [sent_tokenize](https://www.nltk.org/api/nltk.tokenize.html) 。
+**词汇化**:词汇化的工作原理和标记化一样，但是区别在于它转换成一个有意义的单词。这意味着将它们转换成更小的块，然后使它们成为有用或可理解的单词。所以我们在这里做记号化。我们可以直接从 `nltk` 导入 [sent_tokenize](https://www.nltk.org/api/nltk.tokenize.html) 。
 
 ```
 # Tokenizing the data

@@ -1,3 +1,4 @@
+
 # 公司已经在招聘 GPT-3 技能
 
 > 原文：<https://pub.towardsai.net/companies-are-already-hiring-for-gpt-3-skills-f54c2f36114a?source=collection_archive---------1----------------------->
@@ -10,7 +11,7 @@
 
 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上 [Magnet.me](https://unsplash.com/@magnetme?utm_source=medium&utm_medium=referral) 拍照
 
-在6 月，OpenAI 开始推出 GPT-3，这是一种最先进的自然语言人工智能，可以创建任何类型的内容[，包括代码](https://towardsdatascience.com/will-gpt-3-kill-coding-630e4518c04d)。
+在 6 月，OpenAI 开始推出 GPT-3，这是一种最先进的自然语言人工智能，可以创建任何类型的内容[，包括代码](https://towardsdatascience.com/will-gpt-3-kill-coding-630e4518c04d)。
 
 截至发稿时，约有 15，000 人被邀请成为测试用户——这只是全球约 30 万人工智能研究人员和实践者的一小部分。
 
@@ -24,7 +25,7 @@
 
 例如，航天公司正在招聘一名[自然语言处理工程师](https://www.linkedin.com/jobs/view/2319939799)，所需技能包括:
 
-> “具有基于注意力的自然语言处理模型的经验，如 BERT(和 BERT 导数)和 **GPT-2/3** 。”
+> “具有基于注意力的自然语言处理模型的经验，如 BERT(和 BERT 导数)和 **GPT-2/3**。”
 
 Chipper Cash 正在招聘一名[软件工程师](https://www.linkedin.com/jobs/view/2338133654)，他将执行以下任务:
 
@@ -76,6 +77,6 @@ LinkedIn 不是唯一一个找工作的地方，很多企业家都在 Twitter �
 
 据说大约 90%的初创公司会失败，但真实的数字可能接近 99%(如果 10%的项目成功成立)，或者更有可能是 99.9%(如果 1%的项目成功成立)。
 
-无论如何，这种高风险也伴随着高回报的潜力。一家以 GPT 3 为动力的初创公司 Otherside AI 最近从[筹集了 260 万美元](https://techcrunch.com/2020/11/12/othersideai-raises-2-6m-to-let-gpt-3-write-your-emails-for-you/)。一些 GPT-3 初创公司已经看到了超过 3 万美元的 MRR(！)，而且这只是我公开看到的。
+无论如何，这种高风险也伴随着高回报的潜力。一家以 GPT-3 为动力的初创公司 Otherside AI 最近从[筹集了 260 万美元](https://techcrunch.com/2020/11/12/othersideai-raises-2-6m-to-let-gpt-3-write-your-emails-for-you/)。一些 GPT-3 初创公司已经看到了超过 3 万美元的 MRR(！)，而且这只是我公开看到的。
 
 最终，人工智能行业的发展速度令人难以置信，招聘人员已经在寻找 GPT-3 技能。

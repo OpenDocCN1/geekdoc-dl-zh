@@ -1,3 +1,4 @@
+
 # 零售增长的市场篮子分析
 
 > 原文：<https://pub.towardsai.net/market-basket-analysis-key-to-retail-growth-engine-490362d1de94?source=collection_archive---------1----------------------->
@@ -92,7 +93,7 @@ Apriori 算法通过检查最小支持度来减少规则的数量。例如，如
 
 零售数据集:[https://www.kaggle.com/heeraldedhia/groceries-dataset](https://www.kaggle.com/heeraldedhia/groceries-dataset)
 
-我们将使用 mlxtend 库来实现购物篮分析。
+我们将使用 `mlxtend` 库来实现购物篮分析。
 
 **导入数据**
 
@@ -210,7 +211,7 @@ itemsets=[(''.join(i).split(",")) for i in itemsets]
 
 **3。使用 Mlxtend 事务编码器**转换为单热码
 
-Mlxtend 期望将单热数据作为输入，因此我们需要将数据转换为单热数据格式。
+`Mlxtend` 期望将单热数据作为输入，因此我们需要将数据转换为单热数据格式。
 
 ```
 from mlxtend.preprocessing import TransactionEncoderte = TransactionEncoder()
@@ -266,7 +267,7 @@ frequent_itemsets['length'] = frequent_itemsets['itemsets'].apply(lambda x: len(
 
 频繁项目集(作者图片)
 
-我们现在有 750 个使用最小支持度 0.001 的频繁项集。这样，我们使用 mlxtend 库来应用 Apriori 算法。
+我们现在有 750 个使用最小支持度 0.001 的频繁项集。这样，我们使用 `mlxtend` 库来应用 Apriori 算法。
 
 **关联规则**
 
@@ -322,18 +323,20 @@ plt.show()
 
 ## 结论
 
+
+
 在本文中，我们讨论了市场篮子分析的重要性，因为市场规模巨大。我们讨论了用于识别项目集之间关系的重要度量，如支持度、置信度、提升度和杠杆。然后我们继续到实现部分，看看实现这一切有多容易。
 
 ## 参考
 
-[1][http://www . laccei . org/laccei 2016-San Jose/referendedpapers/RP 307 . pdf](http://www.laccei.org/LACCEI2016-SanJose/RefereedPapers/RP307.pdf)
+[1][http://www.laccei.org/LACCEI2016-SanJose/RefereedPapers/RP307.pdf](http://www.laccei.org/LACCEI2016-SanJose/RefereedPapers/RP307.pdf)
 
-[2][http://rasbt . github . io/mlx tend/user _ guide/frequency _ patterns/association _ rules/](http://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/)
+[2][http://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/](http://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/)
 
-[3][https://github . com/data camp/Market-Basket-Analysis-in-python-live-training](https://github.com/datacamp/Market-Basket-Analysis-in-python-live-training)
+[3][https://github.com/datacamp/Market-Basket-Analysis-in-python-live-training](https://github.com/datacamp/Market-Basket-Analysis-in-python-live-training)
 
-[4][http://rasbt . github . io/mlx tend/user _ guide/frequency _ patterns/apriori/](http://rasbt.github.io/mlxtend/user_guide/frequent_patterns/apriori/)
+[4][http://rasbt.github.io/mlxtend/user_guide/frequent_patterns/apriori/](http://rasbt.github.io/mlxtend/user_guide/frequent_patterns/apriori/)
 
-[5][https://www . ka ggle . com/hero zerp/viz-rule-mining-for-杂货-数据集](https://www.kaggle.com/cemhansenol98/python-apriori-rare-visualization)
+[5][https://www.kaggle.com/cemhansenol98/python-apriori-rare-visualization](https://www.kaggle.com/cemhansenol98/python-apriori-rare-visualization)
 
-[6][https://select-statistics . co . uk/blog/market-basket-analysis-understanding-customer-behavior/](https://select-statistics.co.uk/blog/market-basket-analysis-understanding-customer-behaviour/)
+[6][https://select-statistics.co.uk/blog/market-basket-analysis-understanding-customer-behaviour/](https://select-statistics.co.uk/blog/market-basket-analysis-understanding-customer-behaviour/)

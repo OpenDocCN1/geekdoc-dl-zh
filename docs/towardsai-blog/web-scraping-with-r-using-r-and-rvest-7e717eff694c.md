@@ -1,65 +1,69 @@
+
 # R 项目—使用 R 进行 Web 抓取—使用 R 和 rvest
 
 > 原文：<https://pub.towardsai.net/web-scraping-with-r-using-r-and-rvest-7e717eff694c?source=collection_archive---------1----------------------->
 
-## [R](https://towardsai.net/p/category/programming/r) ，[网页抓取](https://towardsai.net/p/category/web-scraping)
+## [R](https://towardsai.net/p/category/programming/r)，[网页抓取](https://towardsai.net/p/category/web-scraping)
 
 ## 了解如何使用 R 从互联网上抓取数据并将其导出为 CSV 格式！
 
-***免责声明:*** *本文仅出于教育目的。我们不鼓励任何人抓取网站，尤其是那些可能有条款和条件反对此类行为的网站。*
+**免责声明：** 本文仅出于教育目的。我们不鼓励任何人抓取网站，尤其是那些可能有条款和条件反对此类行为的网站。
 
 信息无处不在。互联网上的信息流是连续不断的。随着技术的进步，收集、记录、存储和访问数据变得更加容易。因此，互联网上充斥着大量的数据集，您可以将其用于您的个人项目。有时，你可能足够幸运，可以获得一个完整、整洁、干净的数据集。其他时候，你就没那么幸运了，你将无法访问一个完整的数据集。在这种情况下，你将不得不做网页抓取。在本文中，我将告诉您如何使用 R 编程语言以简单的步骤从互联网上收集数据。
 
-在本文中，我们将涵盖以下内容—
+在本文中，我们将涵盖以下内容：
 
-1.  什么是网页抓取？
-2.  网页抓取方法
-3.  用 R 抓取数据的先决条件
-4.  用 R 进行网页抓取
-5.  用 R 分析数据
+1. 什么是网页抓取？
+2. 网页抓取方法
+3. 用 R 抓取数据的先决条件
+4. 用 R 进行网页抓取
+5. 用 R 分析数据
 
 ![](img/93690763ee5289e8df67a1aa93ed59c8.png)
 
 [奥斯汀·陈](https://unsplash.com/@austinchan?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)在 [Unsplash](https://unsplash.com/s/photos/website?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 上的照片
 
-# 1.什么是网页抓取？
+# 1. 什么是网页抓取？
 
-Web 抓取或 web 采集是从不同网站收集数据的过程。它是一种用于将非结构化数据(HTML 格式)转换为结构化格式的方法，可以方便地进一步访问和使用。在这种技术中，数据可以很容易地收集并存储在数据库或电子表格中，以供进一步分析。总的来说，世界各地的人、组织和企业都使用 web 采集，他们希望使用大量公开可用的数据来做出更好、更有见地的决策。
+Web 抓取或 web 采集是从不同网站收集数据的过程。它是一种用于将非结构化数据（HTML 格式）转换为结构化格式的方法，可以方便地进一步访问和使用。在这种技术中，数据可以很容易地收集并存储在数据库或电子表格中，以供进一步分析。总的来说，世界各地的人、组织和企业都使用 web 采集，他们希望使用大量公开可用的数据来做出更好、更有见地的决策。
 
-# 2.网页抓取方法
+# 2. 网页抓取方法
 
-有各种各样的方法从互联网上搜集数据。一些方法是—
+有各种各样的方法从互联网上搜集数据。一些方法是：
 
-1.  文本模式匹配
-2.  人类复制粘贴
-3.  HTTP 编程
-4.  HTML 解析
-5.  DOM 解析
+1. 文本模式匹配
+2. 人类复制粘贴
+3. HTTP 编程
+4. HTML 解析
+5. DOM 解析
 
-# 3.用 R 抓取数据的先决条件
+# 3. 用 R 抓取数据的先决条件
 
-要开始使用 web 抓取，您应该具备 R 编程语言的工作知识。r 非常容易学习和使用。在本文中，我们将使用由著名的 Hadley Wickham 创建的 *rvest* 包。您首先需要安装这个软件包。你可以在这里查看文档[。此外，增加 HTML 和 CSS 的知识会有所帮助。互联网上有很多学习这两种语言的资源。](https://cran.r-project.org/web/packages/rvest/rvest.pdf)
+要开始使用 web 抓取，您应该具备 R 编程语言的工作知识。R 非常容易学习和使用。在本文中，我们将使用由著名的 Hadley Wickham 创建的 `rvest` 包。您首先需要安装这个软件包。你可以在这里查看[文档](https://cran.r-project.org/web/packages/rvest/rvest.pdf)。此外，增加 HTML 和 CSS 的知识会有所帮助。互联网上有很多学习这两种语言的资源。
 
-由于 HTML 和 CSS 不是成为数据科学家所必需的基本技能，我们将在这里使用选择器小工具扩展来收集数据。Selector Gadget 是一个免费的开源 CSS 选择器扩展，可以在 Google Chrome 网络商店中找到。你可以在这里下载并安装[。请确保您在开始网页抓取之前已经安装了它。通过使用这个扩展，您可以选择网站的任何部分，并获得相关的标签，只需点击网站的这一部分即可访问该部分。但是，如果你真的想掌握网页抓取的艺术，我建议你学习 HTML 和 CSS。](https://chrome.google.com/webstore/detail/selectorgadget/mhjhnkcfbdhnjickkkdbjoemdmbfginb?utm_source=chrome-ntp-icon)
+由于 HTML 和 CSS 不是成为数据科学家所必需的基本技能，我们将在这里使用选择器小工具扩展来收集数据。Selector Gadget 是一个免费的开源 CSS 选择器扩展，可以在 Google Chrome 网络商店中找到。你可以在这里[下载并安装](https://chrome.google.com/webstore/detail/selectorgadget/mhjhnkcfbdhnjickkkdbjoemdmbfginb?utm_source=chrome-ntp-icon)。请确保您在开始网页抓取之前已经安装了它。通过使用这个扩展，您可以选择网站的任何部分，并获得相关的标签，只需点击网站的这一部分即可访问该部分。但是，如果你真的想掌握网页抓取的艺术，我建议你学习 HTML 和 CSS。
 
-# 4.用 R 进行网页抓取
+# 4. 用 R 进行网页抓取
 
-现在，让我们开始在 IMDB 网站上搜索 1927 年至 2019 年的最佳图片获奖者。你可以点击访问网站[。](https://www.imdb.com/search/title/?count=100&groups=oscar_best_picture_winners&sort=year%2Cdesc&ref_=nv_ch_osc)
-
-```
-# Lets fist install rvest package for parsing of HTML and / or XML filesinstall.packages("rvest")
-```
-
-现在，让我们安装其他软件包—
+现在，让我们开始在 IMDB 网站上搜索 1927 年至 2019 年的最佳图片获奖者。你可以点击[访问网站](https://www.imdb.com/search/title/?count=100&groups=oscar_best_picture_winners&sort=year%2Cdesc&ref_=nv_ch_osc)。
 
 ```
-#lets install lubridate and tidyverse package for date and time manipulationinstall.packages(c("lubridate", "tidyverse"))
+# Lets fist install rvest package for parsing of HTML and / or XML files
+install.packages("rvest")
+```
+
+现在，让我们安装其他软件包：
+
+```
+#lets install lubridate and tidyverse package for date and time manipulation
+install.packages(c("lubridate", "tidyverse"))
 ```
 
 我们已经安装了必要的软件包。让我们装载它们。
 
 ```
-# load all the necessary packageslibrary(tidyverse)
+# load all the necessary packages
+library(tidyverse)
 library(lubridate)
 library(rvest)
 ```
@@ -67,15 +71,20 @@ library(rvest)
 加载完包后，就该指定要抓取的网站的 URL 了。
 
 ```
-# now specify the url for desired website to be scrapedlink <- "[https://www.imdb.com/search/title/?count=100&groups=oscar_best_picture_winners&sort=year%2Cdesc&ref_=nv_ch_osc](https://www.imdb.com/search/title/?count=100&groups=oscar_best_picture_winners&sort=year%2Cdesc&ref_=nv_ch_osc)"#Read the HTML code from the websitewebsite <- read_html(link)website
+# now specify the url for desired website to be scraped
+link <- "https://www.imdb.com/search/title/?count=100&groups=oscar_best_picture_winners&sort=year%2Cdesc&ref_=nv_ch_osc"
+
+#Read the HTML code from the website
+website <- read_html(link)
+website
 str(website)
 ```
 
-您将获得以下输出—
+您将获得以下输出：
 
 ```
 {html_document}
-<html xmlns:og="[http://ogp.me/ns#](http://ogp.me/ns#)" xmlns:fb="[http://www.facebook.com/2008/fbml](http://www.facebook.com/2008/fbml)">
+<html xmlns:og="http://ogp.me/ns#" xmlns:fb="http://www.facebook.com/2008/fbml">
 [1] <head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n<script type="text/javascript">var ue ...
 [2] <body id="styleguide-v2" class="fixed">\n            <img height="1" width="1" style="display:none;visibility:hidd ...
 > str(website)
@@ -85,47 +94,59 @@ List of 2
  - attr(*, "class")= chr [1:2] "xml_document" "xml_node"
 ```
 
-我们将从网站上收集以下数据-
+我们将从网站上收集以下数据：
 
-1.  军阶
-2.  标题
-3.  描述
-4.  运行时间
-5.  类型
-6.  评级
-7.  Metascore
-8.  投票
-9.  总收入
-10.  行动者
-11.  导演
+1. 军阶
+2. 标题
+3. 描述
+4. 运行时间
+5. 类型
+6. 评级
+7. Metascore
+8. 投票
+9. 总收入
+10. 行动者
+11. 导演
 
-我们将从清除等级字段开始。为此，我们将使用选择器小工具扩展。使用此扩展来指定包含网页排名部分的 CSS 选择器。只需点击浏览器中的扩展，用光标选择排名字段。这看起来会像这样—
+我们将从清除等级字段开始。为此，我们将使用选择器小工具扩展。使用此扩展来指定包含网页排名部分的 CSS 选择器。只需点击浏览器中的扩展，用光标选择排名字段。这看起来会像这样：
 
 ![](img/eb1e6cd6718c251a994c78fba868562f.png)
 
 按作者
 
-请确保所有排名都选对了。一旦你选择了所有的排名，复制底部给出的相应的 CSS 选择器。在这种情况下，其*。文本-主要。*
+请确保所有排名都选对了。一旦你选择了所有的排名，复制底部给出的相应的 CSS 选择器。在这种情况下，其 `.text-primary`。
 
-## 现在我们知道了 CSS 选择器。我们将使用这个简单的 R 代码来获得所有的排名—
+## 现在我们知道了 CSS 选择器。我们将使用这个简单的 R 代码来获得所有的排名：
 
 ```
-# using CSS selectors to scrape the rankings selectionrankings_html <- html_nodes(website, ".text-primary")#converting the rankings data to the text formatranks_data <- html_text(rankings_html)#now lets have a look at our dataView(ranks_data)#lets view some top elementshead(ranks_data)
+# using CSS selectors to scrape the rankings selection
+rankings_html <- html_nodes(website, ".text-primary")
+
+#converting the rankings data to the text format
+ranks_data <- html_text(rankings_html)
+
+#now lets have a look at our data
+View(ranks_data)
+
+#lets view some top elements
+head(ranks_data)
 ```
 
-运行此代码后，您将获得如下输出—
+运行此代码后，您将获得如下输出：
 
 ```
 [1] "1." "2." "3." "4." "5." "6."
 ```
 
-一旦获得了数据，请确保它是所需的格式。所以，让我们把数据转换成数字格式—
+一旦获得了数据，请确保它是所需的格式。所以，让我们把数据转换成数字格式：
 
 ```
-# lets convert rankings data to numerical formatranks_data <- as.numeric(ranks_data)head(ranks_data)
+# lets convert rankings data to numerical format
+ranks_data <- as.numeric(ranks_data)
+head(ranks_data)
 ```
 
-现在，我们的输出看起来像这样—
+现在，我们的输出看起来像这样：
 
 ```
 [1] 1 2 3 4 5 6
@@ -134,10 +155,20 @@ List of 2
 现在，我们将清除之前的选择并选择所有标题。
 
 ```
-# using CSS selectors to scrape the title selectiontitle_html <- html_nodes(website, ".lister-item-header a")#converting the title data to the text formattitle_data <- html_text(title_html)#now lets have a look at our dataView(title_data)# lets look at some top elementshead(title_data)
+# using CSS selectors to scrape the title selection
+title_html <- html_nodes(website, ".lister-item-header a")
+
+#converting the title data to the text format
+title_data <- html_text(title_html)
+
+#now lets have a look at our data
+View(title_data)
+
+# lets look at some top elements
+head(title_data)
 ```
 
-输出会是这样的—
+输出会是这样的：
 
 ```
 [1] "Gisaengchung"                                    "Green Book"                                     
@@ -145,13 +176,20 @@ List of 2
 [5] "Spotlight"                                       "Birdman or (The Unexpected Virtue of Ignorance)"
 ```
 
-## 现在让我们对描述数据这样做—
+## 现在让我们对描述数据这样做：
 
 ```
-# using CSS selectors to scrape the description selectiondescription_html <- html_nodes(website, ".ratings-bar+ .text-muted")#converting the description data to the text formatdescription_data <- html_text(description_html)# lets look at some top elementshead(description_data)
+# using CSS selectors to scrape the description selection
+description_html <- html_nodes(website, ".ratings-bar+ .text-muted")
+
+#converting the description data to the text format
+description_data <- html_text(description_html)
+
+# lets look at some top elements
+head(description_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "\n    Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan."                                                  
@@ -162,13 +200,17 @@ List of 2
 [6] "\n    A washed-up superhero actor attempts to revive his fading career by writing, directing, and starring in a Broadway production."
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets process this data and remove "\n"description_data <- gsub("\n", "", description_data)#lets have another look at description datahead(description_data)
+#lets process this data and remove "\n"
+description_data <- gsub("\n", "", description_data)
+
+#lets have another look at description data
+head(description_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan."                                                  
@@ -179,38 +221,66 @@ List of 2
 [6] "A washed-up superhero actor attempts to revive his fading career by writing, directing, and starring in a Broadway production."
 ```
 
-## 让我们执行这段代码来进行运行时选择—
+## 让我们执行这段代码来进行运行时选择：
 
 ```
-#using CSS selectors to scrape the movie run time section**runtime_html** <**- html_nodes(website, ".runtime")**#converting the run time data to text formatruntime_data <- html_text(runtime_html)#lets look at some of the top elementshead(runtime_data)
+#using CSS selectors to scrape the movie run time section
+runtime_html <- html_nodes(website, ".runtime")
+
+#converting the run time data to text format
+runtime_data <- html_text(runtime_html)
+
+#lets look at some of the top elements
+head(runtime_data)
 ```
 
-您将获得如下输出—
+您将获得如下输出：
+
+
+
+# 数据清理与网络爬虫实战：IMDb 最佳影片数据抓取
+
+## 1. 运行时数据（Runtime Data）
+
+首先，我们获取电影的运行时数据，输出如下：
 
 ```
 [1] "132 min" "130 min" "123 min" "111 min" "129 min" "119 min"
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets remove the min and convert it to numerical valueruntime_data <- gsub("min", "", runtime_data)
-runtime_data <- as.numeric(runtime_data)#lets have another look at the datahead(runtime_data)
+#lets remove the min and convert it to numerical value
+runtime_data <- gsub("min", "", runtime_data)
+runtime_data <- as.numeric(runtime_data)
+
+#lets have another look at the data
+head(runtime_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] 132 130 123 111 129 119
 ```
 
-## 现在，让我们看看流派选择—
+## 2. 流派选择（Genre）
+
+现在，让我们看看流派选择：
 
 ```
-##Using CSS selectors to scrape the Movie genre sectiongenre_html <- html_nodes(website, ".genre")#lets convert genre data to text formatgenre_data <- html_text(genre_html)#lets look at some of the top elements of the datahead(genre_data)
+##Using CSS selectors to scrape the Movie genre section
+genre_html <- html_nodes(website, ".genre")
+
+#lets convert genre data to text format
+genre_data <- html_text(genre_html)
+
+#lets look at some of the top elements of the data
+head(genre_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "\nComedy, Drama, Thriller            "   "\nBiography, Comedy, Drama            " 
@@ -218,236 +288,365 @@ runtime_data <- as.numeric(runtime_data)#lets have another look at the datahead(
 [5] "\nBiography, Crime, Drama            "   "\nComedy, Drama
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets process this data and remove "\n", excess spaces and keeping only first genre of the datagenre_data <- gsub("\n", "", genre_data)
+#lets process this data and remove "\n", excess spaces and keeping only first genre of the data
+genre_data <- gsub("\n", "", genre_data)
 genre_data<-gsub(" ","",genre_data)
-genre_data<-gsub(",.*","",genre_data)#Converting each genre from text to factorgenre_data <- as.factor(genre_data)#lets have another look at the datahead(genre_data)
+genre_data<-gsub(",.*","",genre_data)
+
+#Converting each genre from text to factor
+genre_data <- as.factor(genre_data)
+
+#lets have another look at the data
+head(genre_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] Comedy    Biography Adventure Drama     Biography Comedy
 ```
 
-## 现在，让我们看看 IMDB 评级选择—
+## 3. IMDB 评级选择
+
+现在，让我们看看 IMDB 评级选择：
 
 ```
-#Using CSS selectors to scrape the IMDB rating sectionIMDB_ratings_html <- html_nodes(website, ".ratings-imdb-rating")#lets convert html data to text dataIMDB_ratings_data <- html_text(IMDB_ratings_html)#lets look at some of the top elements of the datahead(IMDB_ratings_data)
+#Using CSS selectors to scrape the IMDB rating section
+IMDB_ratings_html <- html_nodes(website, ".ratings-imdb-rating")
+
+#lets convert html data to text data
+IMDB_ratings_data <- html_text(IMDB_ratings_html)
+
+#lets look at some of the top elements of the data
+head(IMDB_ratings_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "\n        \n        8.6\n    " "\n        \n        8.2\n    " "\n        \n        7.3\n    "
 [4] "\n        \n        7.4\n    " "\n        \n        8.1\n    " "\n        \n        7.7\n    "
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets convert the strings data to numerical data and convert it to numericIMDB_ratings_data <- gsub("\n", "", IMDB_ratings_data)IMDB_ratings_data <- as.numeric(IMDB_ratings_data)#lets look at some of the top elements of the datahead(IMDB_ratings_data)
+#lets convert the strings data to numerical data and convert it to numeric
+IMDB_ratings_data <- gsub("\n", "", IMDB_ratings_data)
+IMDB_ratings_data <- as.numeric(IMDB_ratings_data)
+
+#lets look at some of the top elements of the data
+head(IMDB_ratings_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] 8.6 8.2 7.3 7.4 8.1 7.7
 ```
 
-## 现在，让我们看看投票的选择—
+## 4. 投票选择（Votes）
+
+现在，让我们看看投票的选择：
 
 ```
-#Using CSS selectors to scrape the votes sectionvotes_html <- html_nodes(website, ".sort-num_votes-visible span:nth-child(2)")#lets convert votes data to text datavotes_data <- html_text(votes_html)#lets look at some of the top elements of the datahead(votes_data)
+#Using CSS selectors to scrape the votes section
+votes_html <- html_nodes(website, ".sort-num_votes-visible span:nth-child(2)")
+
+#lets convert votes data to text data
+votes_data <- html_text(votes_html)
+
+#lets look at some of the top elements of the data
+head(votes_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "550,381" "376,701" "370,690" "273,379" "419,883" "579,887"
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets remove the commas and convert votes to numericalvotes_data <- gsub(",", "", votes_data)
-votes_data <- as.numeric(votes_data)#lets look at some of the top elements of the datahead(votes_data)
+#lets remove the commas and convert votes to numerical
+votes_data <- gsub(",", "", votes_data)
+votes_data <- as.numeric(votes_data)
+
+#lets look at some of the top elements of the data
+head(votes_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] 550381 376701 370690 273379 419883 579887
 ```
 
-## 现在，让我们看看导演的选择—
+## 5. 导演选择（Directors）
+
+现在，让我们看看导演的选择：
 
 ```
-#Using CSS selectors to scrape the directors namesdirectors_html <- html_nodes(website, ".text-muted+ p a:nth-child(1)")#lets convert directors data to textdirectors_data <- html_text(directors_html)#lets look a some of the top elementshead(directors_data)
+#Using CSS selectors to scrape the directors names
+directors_html <- html_nodes(website, ".text-muted+ p a:nth-child(1)")
+
+#lets convert directors data to text
+directors_data <- html_text(directors_html)
+
+#lets look a some of the top elements
+head(directors_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "Bong Joon Ho"          "Peter Farrelly"        "Guillermo del Toro"    "Barry Jenkins"        
 [5] "Tom McCarthy"          "Alejandro G. Iñárritu"
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets convert directors data into factorsdirectors_data <- as.factor(directors_data)#lets look a some of the top elementshead(directors_data)
+#lets convert directors data into factors
+directors_data <- as.factor(directors_data)
+
+#lets look a some of the top elements
+head(directors_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] Bong Joon Ho          Peter Farrelly        Guillermo del Toro    Barry Jenkins         Tom McCarthy         
 [6] Alejandro G. Iñárritu
 ```
 
-## 现在，让我们看看演员的选择—
+## 6. 演员选择（Actors）
+
+现在，让我们看看演员的选择：
 
 ```
-#Using CSS selectors to scrape the actors sectionactors_html <- html_nodes(website, ".lister-item-content .ghost+ a")#lets convert actors data to text dataactors_data <- html_text(actors_html)#lets look at some of the top elementshead(actors_data)
+#Using CSS selectors to scrape the actors section
+actors_html <- html_nodes(website, ".lister-item-content .ghost+ a")
+
+#lets convert actors data to text data
+actors_data <- html_text(actors_html)
+
+#lets look at some of the top elements
+head(actors_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "Kang-ho Song"    "Viggo Mortensen" "Sally Hawkins"   "Mahershala Ali"  "Mark Ruffalo"    "Michael Keaton"
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets convert data to factorsactors_data <- as.factor(actors_data)#lets look at some of the top elements againhead(actors_data)
+#lets convert data to factors
+actors_data <- as.factor(actors_data)
+
+#lets look at some of the top elements again
+head(actors_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] Kang-ho Song    Viggo Mortensen Sally Hawkins   Mahershala Ali  Mark Ruffalo    Michael Keaton
 ```
 
-## 现在，让我们看看 Metascore 选择—
+## 7. Metascore 选择
 
 我希望大家仔细看看 Metascore 数据。
 
 ```
-#Using CSS selectors to scrape the meta score sectionmetascore_html <- html_nodes(website, ".metascore")#lets convert meta score data to text datametascore_data <- html_text(metascore_html)#lets look at some of the top elementshead(metascore_data)
+#Using CSS selectors to scrape the meta score section
+metascore_html <- html_nodes(website, ".metascore")
+
+#lets convert meta score data to text data
+metascore_data <- html_text(metascore_html)
+
+#lets look at some of the top elements
+head(metascore_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] "96        " "69        " "87        " "99        " "93        " "87        "
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-#lets remove the extra space from the data and convert them as factorsmetascore_data<-gsub(" ","",metascore_data)metascore_data <- as.factor(metascore_data)#lets look at some of the top elementshead(metascore_data)
+#lets remove the extra space from the data and convert them as factors
+metascore_data<-gsub(" ","",metascore_data)
+metascore_data <- as.factor(metascore_data)
+
+#lets look at some of the top elements
+head(metascore_data)
 ```
 
-你会得到这样的输出—
+你会得到这样的输出：
 
 ```
 [1] 96 69 87 99 93 87
 ```
 
-现在，仔细看—
+现在，仔细看：
 
 ```
-# lets view the metascore dataView(metascore_data)# after looking at the data, you will see that this section has only 76 rows wile we are scraping the data for 93 movies#lets check the length of the meta score datalength(metascore_data)
+# lets view the metascore data
+View(metascore_data)
+
+# after looking at the data, you will see that this section has only 76 rows wile we are scraping the data for 93 movies
+#lets check the length of the meta score data
+length(metascore_data)
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
 ```
 [1] 76
 ```
 
-发生这种情况是因为一些电影没有相应的 Metascore 字段，如下面的屏幕截图所示，因此，我们将 NAs 放入其余的条目中，并继续进行
+发生这种情况是因为一些电影没有相应的 Metascore 字段，如下面的屏幕截图所示，因此，我们将 NAs 放入其余的条目中，并继续进行：
 
 ![](img/2cae0f3017842b999d5e3c982691b63d.png)
 
 按作者
 
-这是你应该做的—
+这是你应该做的：
 
 ```
 # from the output we can see that the length of metascore data is only 76 while we are scarping data for 93 movies.
-#This is because some of the movies do not have the metascore fields as shown in the screen shot below.# so lets put NAs into the rest of the field.for (i in c(64,65,68,71,73,75,76,77,79,82,83,84,87,88,91,92,93)){
+#This is because some of the movies do not have the metascore fields as shown in the screen shot below.
+# so lets put NAs into the rest of the field.
+for (i in c(64,65,68,71,73,75,76,77,79,82,83,84,87,88,91,92,93)){
   a <- metascore_data[1:(i-1)]
   b <- metascore_data[i:length(metascore_data)]
   metascore_data <- append(a, list("NA"))
   metascore_data <- append(metascore_data, b)
-}metascore_data <- as.numeric(unlist(metascore_data))# lets check the length againlength(metascore_data)# we can see that it has 94 entries now. so lets remove extra onemetascore_data <- metascore_data[-94]#lets check the length againlength(metascore_data)
+}
+
+metascore_data <- as.numeric(unlist(metascore_data))
+
+# lets check the length again
+length(metascore_data)
+
+# we can see that it has 94 entries now. so lets remove extra one
+metascore_data <- metascore_data[-94]
+
+#lets check the length again
+length(metascore_data)
 ```
 
-完成这一步后，您将获得 93 个条目的输出。
+完成这一步后，您将获得 93 个条目的输出：
 
 ```
-#lets look at some of the top elements againhead(metascore_data)# lets look at the summary statisticssummary(metascore_data)
+#lets look at some of the top elements again
+head(metascore_data)
+
+# lets look at the summary statistics
+summary(metascore_data)
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
 ```
-[1] 31  7 22 34 28 22Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+[1] 31  7 22 34 28 22
+Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
    1.00   12.75   20.00   18.62   25.25   34.00      17
 ```
 
-## 现在，让我们看看总收入选择—
+## 8. 总收入选择（Gross Revenue）
 
 总收入数据也是如此。
 
 ```
-#Using CSS selectors to scrape the gross revenue sectiongross_revenue_html <- html_nodes(website, ".ghost~ .text-muted+ span")# lets convert gross revenue data to text datagross_revenue_data <- html_text(gross_revenue_html)# lets look at some of the top elementshead(gross_revenue_data)
+#Using CSS selectors to scrape the gross revenue section
+gross_revenue_html <- html_nodes(website, ".ghost~ .text-muted+ span")
+
+# lets convert gross revenue data to text data
+gross_revenue_data <- html_text(gross_revenue_html)
+
+# lets look at some of the top elements
+head(gross_revenue_data)
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
 ```
 [1] "$53.37M" "$85.08M" "$63.86M" "$27.85M" "$45.06M" "$42.34M"
 ```
 
-现在，让我们清理数据—
+现在，让我们清理数据：
 
 ```
-# lets remove the $ and M signsgross_revenue_data <- gsub("M", "", gross_revenue_data)gross_revenue_data <- substring(gross_revenue_data, 2,6)head(gross_revenue_data)
+# lets remove the $ and M signs
+gross_revenue_data <- gsub("M", "", gross_revenue_data)
+gross_revenue_data <- substring(gross_revenue_data, 2,6)
+head(gross_revenue_data)
 ```
 
-让我们再次清理数据——
+让我们再次清理数据：
 
 ```
-# lets check the length of the datalength(gross_revenue_data)#after checking the lenght of the data, you will notice the same thing which happened with metascore data.#so lets put NAs into all the missing values# lets fill missing values with NAfor (i in c(62,65,71,72,73,79,83,84,85,89)){
+# lets check the length of the data
+length(gross_revenue_data)
+
+#after checking the lenght of the data, you will notice the same thing which happened with metascore data.
+#so lets put NAs into all the missing values
+# lets fill missing values with NA
+for (i in c(62,65,71,72,73,79,83,84,85,89)){
   s <- gross_revenue_data[1:(i-1)]
   d <- gross_revenue_data[i:length(gross_revenue_data)]
   gross_revenue_data <- append(s, list("NA"))
   gross_revenue_data <- append(gross_revenue_data, d)
-}#lets convert gross data to numericalgross_revenue_data <- as.numeric(gross_revenue_data)head(gross_revenue_data)#Let's have another look at the length of gross revenue datalength(gross_revenue_data)summary(gross_revenue_data)
+}
+
+#lets convert gross data to numerical
+gross_revenue_data <- as.numeric(gross_revenue_data)
+head(gross_revenue_data)
+
+#Let's have another look at the length of gross revenue data
+length(gross_revenue_data)
+summary(gross_revenue_data)
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
 ```
-[1] 93Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+[1] 93
+Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
    0.01   24.02   54.58   81.70  110.20  659.30      10
 ```
 
+## 9. 数据汇总
+
 我们现在已经成功地刮出了 1927 年至 2019 年的 93 部最佳影片的所有 11 个元素。现在，让我们创建连接上述要素的数据框。
 
-```
-# combining all the lists to form the new data framebest_movies_data <- data.frame(Rank = ranks_data, Title = title_data, Description = description_data, Runtime = runtime_data, Genre = genre_data, IMDB_Ratings = IMDB_ratings_data, Votes = votes_data, Directors = directors_data, Actors = actors_data, Metascore = metascore_data, Gross_Revenue = gross_revenue_data)View(best_movies_data)# lets look at structure of the data framestr(best_movies_data)
+
+
+# 合并所有列表以形成新的数据框
+
+```r
+best_movies_data <- data.frame(Rank = ranks_data, Title = title_data, Description = description_data, Runtime = runtime_data, Genre = genre_data, IMDB_Ratings = IMDB_ratings_data, Votes = votes_data, Directors = directors_data, Actors = actors_data, Metascore = metascore_data, Gross_Revenue = gross_revenue_data)
+View(best_movies_data)
+# lets look at structure of the data frame
+str(best_movies_data)
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
-```
+```r
 'data.frame': 93 obs. of  11 variables:
  $ Rank         : num  1 2 3 4 5 6 7 8 9 10 ...
  $ Title        : chr  "Gisaengchung" "Green Book" "The Shape of Water" "Moonlight" ...
@@ -462,33 +661,35 @@ votes_data <- as.numeric(votes_data)#lets look at some of the top elements of th
  $ Gross_Revenue: num  53.4 85.1 63.9 27.9 45.1 ...
 ```
 
-现在，最重要的一步。让我们将数据帧从 R 导出为 CSV 格式。我们会这样做—
+现在，最重要的一步。让我们将数据帧从 R 导出为 CSV 格式。我们会这样做：
 
-```
-# lets export this data to a csv filewrite.csv(best_movies_data, "C:\\Users\\Kunal Kulkarni\\Desktop\\R data\\bestmoviesdata.csv", row.names = FALSE)
-```
-
-**我们来看看平均运行时间是多少—**
-
-```
-# average runtimeprint(avg <- mean(best_movies_data$Runtime))
+```r
+# lets export this data to a csv file
+write.csv(best_movies_data, "C:\\Users\\Kunal Kulkarni\\Desktop\\R data\\bestmoviesdata.csv", row.names = FALSE)
 ```
 
-您将获得如下输出—
+## 我们来看看平均运行时间是多少
 
+```r
+# average runtime
+print(avg <- mean(best_movies_data$Runtime))
 ```
+
+您将获得如下输出：
+
+```r
 [1] 137.6129
 ```
 
-**我们来看看摘要—**
+## 我们来看看摘要
 
-```
+```r
 summary(best_movies_data)
 ```
 
-您将得到如下输出—
+您将得到如下输出：
 
-```
+```r
 Rank       Title           Description           Runtime            Genre     IMDB_Ratings       Votes        
  Min.   : 1   Length:93          Length:93          Min.   : 90.0   Action   : 3   Min.   :5.700   Min.   :   4584  
  1st Qu.:24   Class :character   Class :character   1st Qu.:118.0   Adventure: 8   1st Qu.:7.500   1st Qu.:  34774  
@@ -507,45 +708,55 @@ Rank       Title           Description           Runtime            Genre     IM
  (Other)             :80   (Other)          :80   NA's   :17      NA's   :10
 ```
 
-# **让我们分析一下从网上搜集来的数据—**
+# 让我们分析一下从网上搜集来的数据
 
 一旦您获得了想要的数据，您就可以执行各种任务，例如分析数据、清理数据、可视化数据以及从中得出重要的见解。因此，让我们分析我们刚刚收集的数据，并通过可视化这些数据从中得出一些有意义的见解。
 
-我们将从安装和加载 *ggplot2* 包开始。ggplot2 包是 Tidyverse 包家族的一部分，它是一个为数据可视化而构建的非常强大的包。它通常被认为是图形的语法。点击阅读更多关于 ggplot2 包[的信息。另外，您可以使用 ggplot2 备忘单作为参考。它可以在 RStudio 中免费下载，或者您也可以在](https://ggplot2.tidyverse.org/reference/)[这里](https://rstudio.com/wp-content/uploads/2015/03/ggplot2-cheatsheet.pdf)下载。所以，让我们开始吧—
+我们将从安装和加载 `ggplot2` 包开始。`ggplot2` 包是 Tidyverse 包家族的一部分，它是一个为数据可视化而构建的非常强大的包。它通常被认为是图形的语法。点击阅读更多关于 `ggplot2` 包的信息。另外，您可以使用 `ggplot2` 备忘单作为参考。它可以在 RStudio 中免费下载，或者您也可以在[这里](https://rstudio.com/wp-content/uploads/2015/03/ggplot2-cheatsheet.pdf)下载。所以，让我们开始吧：
 
-```
-# The easiest way to install ggplot2 package is to install the whole tidyverse package:install.packages("tidyverse")# Alternatively, you can just install just ggplot2 package from CRAN :install.packages("ggplot2")# load the librarylibrary(tidyverse)#orlibrary(ggplot2)
+```r
+# The easiest way to install ggplot2 package is to install the whole tidyverse package:
+install.packages("tidyverse")
+# Alternatively, you can just install just ggplot2 package from CRAN :
+install.packages("ggplot2")
+# load the library
+library(tidyverse)
+#or
+library(ggplot2)
 ```
 
-基于这些数据，我们只是粗略地看了一下，让我们看看哪个流派的哪部电影播放时间最长
+基于这些数据，我们只是粗略地看了一下，让我们看看哪个流派的哪部电影播放时间最长：
 
-```
-# now lets analyze our data#lets check which genre has the the longest runtime by plotting a graph of itbest_movies_data %>% ggplot(aes(Runtime, IMDB_Ratings, color = Genre, size = Votes, bins = 50)) + geom_point(aes(size = IMDB_Ratings)) + xlab("Runtime in minutes") + ylab("Ratings") + ggtitle("Genre with the longest runtime")
+```r
+# now lets analyze our data
+#lets check which genre has the the longest runtime by plotting a graph of it
+best_movies_data %>% ggplot(aes(Runtime, IMDB_Ratings, color = Genre, size = Votes, bins = 50)) + geom_point(aes(size = IMDB_Ratings)) + xlab("Runtime in minutes") + ylab("Ratings") + ggtitle("Genre with the longest runtime")
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
 ![](img/64d708029f96e65021b843fbf9c22529.png)
 
 按作者
 
-让我们看看哪部电影赚得最多—
+让我们看看哪部电影赚得最多：
 
-```
+```r
 best_movies_data %>% ggplot(aes(Runtime, Gross_Revenue, color = Genre)) + geom_point() + ggtitle("Movie with the highest earning")
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
 ![](img/abfcfb2f41756cdb84ba8e7afbceb291.png)
 
-根据数据，我们刚刚刮，让我们看看哪种类型的收入最高，以百万计—
+根据数据，我们刚刚刮，让我们看看哪种类型的收入最高，以百万计：
 
-```
-# lets plot the graph of gross revenue and genrebest_movies_data %>% ggplot(aes(Genre, Gross_Revenue, color = Genre)) + geom_line() + ggtitle("Genre with the highest earnings")
+```r
+# lets plot the graph of gross revenue and genre
+best_movies_data %>% ggplot(aes(Genre, Gross_Revenue, color = Genre)) + geom_line() + ggtitle("Genre with the highest earnings")
 ```
 
-您将获得如下输出—
+您将获得如下输出：
 
 ![](img/a70961dbbc824bd6a0f5c7fa1800f12f.png)
 

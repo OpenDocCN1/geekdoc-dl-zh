@@ -1,3 +1,4 @@
+
 # 是时候告别 Heroku，迎接 PythonAnywhere 了
 
 > 原文：<https://pub.towardsai.net/its-time-to-say-goodbye-to-heroku-and-welcome-pythonanywhere-ec3a2b8caa3b?source=collection_archive---------0----------------------->
@@ -6,7 +7,7 @@
 
 ![](img/0b7eff86e0aaa056bb586fabe2bfaa86.png)
 
-2022 年 11 月 28 日， [Heroku](https://www.heroku.com/) 停止提供免费的产品计划和免费的数据服务，删除不活动的帐户，以及不活动超过一年的帐户的相关存储。
+2022 年 11 月 28 日，[Heroku](https://www.heroku.com/) 停止提供免费的产品计划和免费的数据服务，删除不活动的帐户，以及不活动超过一年的帐户的相关存储。
 
 采取这一决定是为了消除在管理他们的免费层服务上的欺诈和滥用方面投入的巨大努力。从利益相关者的角度来看，这是一个好的决定，但对学生来说却不是。很长一段时间，**的学生**将 Heroku 作为他们部署、测试和展示他们喜爱的项目、任务和作品集的首选。
 
@@ -22,7 +23,7 @@ PythonAnywhere 是 Heroku 的另一个免费替代品，您可以在其中部署
 
 ![](img/d5490626082d3d8f4b1a7ee0e949b370.png)
 
-我们将使用 VS 代码来开发/修改应用程序代码库， [Github](https://github.com/) 用于版本控制，PythonAnywhere 作为托管服务。
+我们将使用 VS 代码来开发/修改应用程序代码库，[Github](https://github.com/) 用于版本控制，PythonAnywhere 作为托管服务。
 
 在付费帐户中，您可以通过 SSH 从本地直接将更改推送到 PythonAnywhere。但在这里，我们的重点是有效利用免费服务。
 
@@ -46,7 +47,7 @@ PythonAnywhere 是 Heroku 的另一个免费替代品，您可以在其中部署
 
 github.com](https://github.com/rajatsharma369007/flask-dashboard-heroku) 
 
-我这里用的是 [VScode](https://code.visualstudio.com/) ，你可以用任何其他的 IDE。确保使用基于凭据的 URL 来克隆存储库，否则，在推送更改时，您将面临权限问题。这里有一个例子:`git clone [https://username:token@github.com/username/repository.git](https://username:token@github.com/username/repository.git)`
+我这里用的是 [VScode](https://code.visualstudio.com/) ，你可以用任何其他的 IDE。确保使用基于凭据的 URL 来克隆存储库，否则，在推送更改时，您将面临权限问题。这里有一个例子：`git clone [https://username:token@github.com/username/repository.git](https://username:token@github.com/username/repository.git)`
 
 ![](img/81708828555d9171b7b080c49ff961ec.png)
 
@@ -81,6 +82,7 @@ github.com](https://github.com/rajatsharma369007/flask-dashboard-heroku)
 ![](img/d3bf65b07af973f7a9eab5237f5649c2.png)
 
 *   一旦你完成了这些，执行 staging，提交并把修改推送到 GitHub。
+
 *   然后，您必须在 PythonAnywhere 中进行所有的更改，为此，您必须重新访问 bash 并执行`git pull`命令。确保你在正确的目录中(例如，在 **flask-dashboard-heroku** 中)
 
 # 配置环境
@@ -140,13 +142,17 @@ github.com](https://github.com/rajatsharma369007/flask-dashboard-pythonanywhere)
 # 免费计划的问题
 
 *   您的应用程序可以在 100%的 CPU 利用率下运行 100 秒。别担心，这只是一个软限制。当您达到 100%时，您的进程仍然运行，但是 CPU 功率较低。24 小时后，已利用的 CPU 资源再次重置为零。
+
 *   512 兆字节的文件存储空间。这看起来很多，但是在这个空间内，您还必须安装您的库和包。因此，您必须只安装必要的库，以避免空间不足。
+
 *   每个帐户只能部署一个应用程序。
+
 *   每隔三个月，你必须再次重新加载申请，以获得下一个三个月的有效期，否则你的申请将被遣散。
 
 # 接下来呢？
 
 *   我正在考虑在基于 Raspberry Pi 的本地基础设施上部署应用程序。这将是学生远程测试和部署几个数据科学和机器学习项目的一次性投资。
+
 *   除此之外，接下来我将在 PythonAnywhere 上部署一个小规模的 NLP 应用程序。我想看看它的局限性。
 
 敬请关注下一篇博客…

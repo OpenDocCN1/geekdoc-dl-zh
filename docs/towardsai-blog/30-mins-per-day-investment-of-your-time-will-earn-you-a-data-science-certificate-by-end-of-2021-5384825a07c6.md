@@ -1,3 +1,4 @@
+
 # 每天 30 分钟的努力可以让你在 2021 年底获得数据科学证书
 
 > 原文：<https://pub.towardsai.net/30-mins-per-day-investment-of-your-time-will-earn-you-a-data-science-certificate-by-end-of-2021-5384825a07c6?source=collection_archive---------2----------------------->
@@ -14,17 +15,17 @@
 
 MOOCs 大多是免费的在线课程，任何人都可以注册。MOOCs 提供了一种负担得起、灵活的方式来学习新技能，推进你的职业发展，并提供大规模的优质教育体验。MOOCs 涵盖了领导力、分析、数据科学、机器学习、专业技能、工程、商业和管理、人文、计算机科学等广泛的在线课程。这些课程通常由世界各地的顶尖大学提供，如麻省理工学院、哈佛大学、加州大学伯克利分校、密西根大学、EPFL 大学、香港理工大学、昆士兰大学等等。一些课程也由大公司提供，如 IBM、google 和微软。MOOCs 最大的优势是有机会向领导和专家学习，有特权选修世界顶尖大学的课程。最受欢迎的 MOOCs 提供商包括:
 
-a)**EDX**:[https://www.edx.org/](https://www.edx.org/)
+a) **EDX**:[https://www.edx.org/](https://www.edx.org/)
 
-b)**Coursera**:[https://www.coursera.org/](https://www.coursera.org/)
+b) **Coursera**:[https://www.coursera.org/](https://www.coursera.org/)
 
 c) **数据营**:[https://www.datacamp.com/](https://www.datacamp.com/)
 
-https://www.udemy.com/的乌德米 :
+d) **乌德米**:[https://www.udemy.com/](https://www.udemy.com/)
 
 e) **乌达城**:[https://www.udacity.com/](https://www.udacity.com/)
 
-琳达:【https://www.lynda.com/】T2
+f) **琳达**:[https://www.lynda.com/](https://www.lynda.com/)
 
 这些平台上有大量的课程，选择学习什么课程以及如何努力完成这些课程可能会让人不知所措。网络学习者的一个主要障碍是 ***拖延*** 和 ***缺乏自律*** 。
 

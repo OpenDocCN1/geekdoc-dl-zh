@@ -1,4 +1,3 @@
-# 实验 10.1 mnist softmax
 
 # 实验 10.1 mnist softmax
 
@@ -87,5 +86,5 @@ Epoch: 0014 cost = 0.419000337
 Epoch: 0015 cost = 0.406490815
 Learning Finished!
 Accuracy: 0.9035
-''' 
+'''
 ```

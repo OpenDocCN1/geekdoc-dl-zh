@@ -1,3 +1,4 @@
+
 # 每个人都可以理解机器学习…以及更多！
 
 > 原文：<https://pub.towardsai.net/everyone-can-understand-machine-learning-and-more-46839f4a47ae?source=collection_archive---------3----------------------->
@@ -130,26 +131,28 @@
 
 ******![](img/7971780f2bf5c9af794447ee83fc9271.png)******
 
-******图片来自 [Pixabay](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5544365) 的[马里奥·哈根](https://pixabay.com/users/mariohagen-17468991/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5544365)******
 
-## ******[由](https://mktg.best/091yc) [Dhilip Subramanian](https://medium.com/u/61418d489e25?source=post_page-----46839f4a47ae--------------------------------) 为深度学习项目构建自定义图像数据集******
 
-******在过去的三个月里，我主要在 NLP 工作。我花了很长时间处理图像数据。因此，我决定建立一个独特的图像分类器模型，作为我个人项目和学习的一部分。在现在的疫情，我最想念的一件事就是旅行。这几天经常在 Instagram 上看到很多旅行的 vlogs 和旅行的图片，想知道我们什么时候才能回到正常的世界…******
+图片来自 [Pixabay](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5544365) 的[马里奥·哈根](https://pixabay.com/users/mariohagen-17468991/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5544365)
 
-********[**阅读更多**](https://mktg.best/091yc)********
+## 由 [Dhilip Subramanian](https://medium.com/u/61418d489e25?source=post_page-----46839f4a47ae--------------------------------) 为深度学习项目构建自定义图像数据集
 
-******![](img/edde2f71d6869f85525df57f8c5980d1.png)******
+在过去的三个月里，我主要在 NLP 工作。我花了很长时间处理图像数据。因此，我决定建立一个独特的图像分类器模型，作为我个人项目和学习的一部分。在现在的疫情，我最想念的一件事就是旅行。这几天经常在 Instagram 上看到很多旅行的 vlogs 和旅行的图片，想知道我们什么时候才能回到正常的世界…
 
-******资料来源:Fiverr******
+[阅读更多](https://mktg.best/091yc)
 
-## ******[使用 Python 的 Flask Web 应用](https://mktg.best/epp14)作者 [Sharon Lim](https://medium.com/u/2ffb6e30076e?source=post_page-----46839f4a47ae--------------------------------)******
+![](img/edde2f71d6869f85525df57f8c5980d1.png)
 
-******随着深度学习模型的训练，我们如何将训练好的模型部署为 web 应用？进入**Flask**—Python 最流行的 web 应用框架。通过利用 Flask 的功能，我们可以为全栈应用程序建立一个强大的基础，为更广泛和功能丰富的网站探索新的领域。它使用户能够完全控制网页服务和内部数据流。我们将处理以下问题陈述，并探索迁移学习和 flask web 应用程序在深度学习项目中的使用…******
+资料来源:Fiverr
 
-******[**阅读更多**](https://mktg.best/epp14)******
+## 使用 Python 的 Flask Web 应用，作者 [Sharon Lim](https://medium.com/u/2ffb6e30076e?source=post_page-----46839f4a47ae--------------------------------)
 
-## ******🙏感谢您成为[的订阅者](https://towardsai.net/subscribe)与[走向 AI](https://towardsai.net) ！🙏******
+随着深度学习模型的训练，我们如何将训练好的模型部署为 web 应用？进入 `Flask`—Python 最流行的 web 应用框架。通过利用 `Flask` 的功能，我们可以为全栈应用程序建立一个强大的基础，为更广泛和功能丰富的网站探索新的领域。它使用户能够完全控制网页服务和内部数据流。我们将处理以下问题陈述，并探索迁移学习和 `flask` web 应用程序在深度学习项目中的使用…
 
-> *******在社交媒体上关注我们↓*******
-> 
-> ******[*脸书*](https://www.facebook.com/towardsAl/) *|* [*推特*](https://twitter.com/towards_ai?lang=en)*|*[*insta gram*](https://www.instagram.com/towards_ai/)*|*[*LinkedIn*](https://www.linkedin.com/company/towards-artificial-intelligence)|[*谷歌新闻*](https://news.google.com/publications/CAAqBwgKMNiLmgswgpayAw?oc=3&ceid=US:en) *|* [*移动提要*](https://feed.towardsai.net/)******
+[阅读更多](https://mktg.best/epp14)
+
+## 🙏感谢您成为[的订阅者](https://towardsai.net/subscribe)与[走向 AI](https://towardsai.net) ！🙏
+
+> 在社交媒体上关注我们↓
+
+> [脸书](https://www.facebook.com/towardsAl/) *|* [推特](https://twitter.com/towards_ai?lang=en)*|*[insta gram](https://www.instagram.com/towards_ai/)*|*[LinkedIn](https://www.linkedin.com/company/towards-artificial-intelligence)|[谷歌新闻](https://news.google.com/publications/CAAqBwgKMNiLmgswgpayAw?oc=3&ceid=US:en) *|* [移动提要](https://feed.towardsai.net/)

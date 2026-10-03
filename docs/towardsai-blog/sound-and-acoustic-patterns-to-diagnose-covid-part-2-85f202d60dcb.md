@@ -1,3 +1,5 @@
+
+
 # 声音和声学模式诊断 COVID[第 2 部分]
 
 > 原文：<https://pub.towardsai.net/sound-and-acoustic-patterns-to-diagnose-covid-part-2-85f202d60dcb?source=collection_archive---------4----------------------->
@@ -8,7 +10,7 @@
 
 [将](https://medium.com/@himanp/sound-and-acoustic-patterns-to-diagnose-covid-part-3-624273949804)链接到本案例研究的第 3 部分
 
-# 探索我们的特征
+## 探索我们的特征
 
 首先，我们将把我们的类标签转换成整数并存储它们。
 
@@ -28,7 +30,7 @@
 
 包含要素的最终数据框
 
-一些特征的基本统计。您可以在下面观察“chroma_stft”的统计数据。你也可以看到我们的最终功能列表。
+一些特征的基本统计。您可以在下面观察`chroma_stft`的统计数据。你也可以看到我们的最终功能列表。
 
 ```
 #stats of features and final column list
@@ -43,7 +45,11 @@ new_df.columns
 ```
 #pair plots of features
 #There is not much information in the pair plots.
-#there is no clear boundary that separates positives from negativesimport seaborn as snsa = new_df.shape[0]sns.pairplot(new_df[['chroma_stft', 'rmse', 'spectral_centroid', 'spectral_rolloff', 'labels']][0:a],  hue='labels', vars=['chroma_stft', 'rmse', 'spectral_centroid', 'spectral_rolloff'])plt.show()
+#there is no clear boundary that separates positives from negatives
+import seaborn as sns
+a = new_df.shape[0]
+sns.pairplot(new_df[['chroma_stft', 'rmse', 'spectral_centroid', 'spectral_rolloff', 'labels']][0:a],  hue='labels', vars=['chroma_stft', 'rmse', 'spectral_centroid', 'spectral_rolloff'])
+plt.show()
 ```
 
 ![](img/2288799d7547c5720d5c5319d3d37dc9.png)
@@ -53,7 +59,14 @@ new_df.columns
 下面我们将绘制并查看“光谱滚降”特性的分布。
 
 ```
-# Distribution of the spectral_rolloff featureplt.figure(figsize=(15, 15))plt.subplot(1,2,1)sns.violinplot(x = 'labels', y = 'spectral_rolloff', data = new_df[0:] , )plt.subplot(1,2,2)sns.distplot(new_df[new_df['labels'] == 1.0]['spectral_rolloff'][0:] , label = "1", color = 'red')sns.distplot(new_df[new_df['labels'] == 0.0]['spectral_rolloff'][0:] , label = "0" , color = 'blue' )plt.show()
+# Distribution of the spectral_rolloff feature
+plt.figure(figsize=(15, 15))
+plt.subplot(1,2,1)
+sns.violinplot(x = 'labels', y = 'spectral_rolloff', data = new_df[0:] , )
+plt.subplot(1,2,2)
+sns.distplot(new_df[new_df['labels'] == 1.0]['spectral_rolloff'][0:] , label = "1", color = 'red')
+sns.distplot(new_df[new_df['labels'] == 0.0]['spectral_rolloff'][0:] , label = "0" , color = 'blue' )
+plt.show()
 ```
 
 ![](img/13a9a93df85bbd682683b70afb4ec785.png)
@@ -61,7 +74,14 @@ new_df.columns
 光谱衰减的小提琴图和密度分布图
 
 ```
-# Distribution of the spectral_centroid featureplt.figure(figsize=(15, 15))plt.subplot(1,2,1)sns.violinplot(x = 'labels', y = 'spectral_centroid', data = new_df[0:] , )plt.subplot(1,2,2)sns.distplot(new_df[new_df['labels'] == 1.0]['spectral_centroid'][0:] , label = "1", color = 'red')sns.distplot(new_df[new_df['labels'] == 0.0]['spectral_centroid'][0:] , label = "0" , color = 'blue' )plt.show()
+# Distribution of the spectral_centroid feature
+plt.figure(figsize=(15, 15))
+plt.subplot(1,2,1)
+sns.violinplot(x = 'labels', y = 'spectral_centroid', data = new_df[0:] , )
+plt.subplot(1,2,2)
+sns.distplot(new_df[new_df['labels'] == 1.0]['spectral_centroid'][0:] , label = "1", color = 'red')
+sns.distplot(new_df[new_df['labels'] == 0.0]['spectral_centroid'][0:] , label = "0" , color = 'blue' )
+plt.show()
 ```
 
 ![](img/23b6c59f319cb23bb2211ce6f213092c.png)
@@ -76,13 +96,13 @@ TSNE 图
 
 对一些特征的单变量分析表明，没有足够的分离可用于单个特征进行分类。在分布图中，正类分布和负类分布之间有很多重叠。在结对图中，您可以观察到我们的类之间没有清晰的决策边界或聚类。在 TSNE 图中，我们确实看到了一些聚集现象，这是一个好现象。
 
-# 建模和性能分析
+## 建模和性能分析
 
 在上一节中，我们提取了色度 STFT、rmse 等特征，并以表格形式存储它们。标签也以文本格式存储，我们将其转换为二进制格式用于建模。0 将被称为“非 covid”，而 1 将被称为“covid”。创建自定义函数来绘制混淆矩阵、精度矩阵和召回矩阵。
 
 当处理像我们这样的不平衡数据时，用上述指标补充准确性指标是很重要的。混淆矩阵、回忆、精确度和 F1 分数使我们对预测结果有了更好的理解。F1 分数只是根据召回率和精确度构建的指标，因此我们不会用它来评估和分析我们的结果。
 
-**混乱矩阵:**
+### 混乱矩阵
 
 在像我们这样的二进制分类设置中，它是一个 2x2 矩阵，实际值(Y)在一个轴上，预测值(Y_hat)在另一个轴上。混淆矩阵由 4 个部分组成——真阳性(TP)、假阳性(FP)、真阴性(TN)和假阴性(FN)。
 
@@ -106,13 +126,13 @@ True Positive:模型正确预测了正类(有 covid)。例如，模型预测有 
 
 度量公式
 
-**精度:**
+### 精度
 
 它描述了我们积极预测的质量。是百分比或比率告诉我们有多少我们预测的正点数实际上是正的。该值始终介于 0 和 1 之间。为了得到百分比，我们可以用 100 乘以这个比率。
 
 精度= TP/(TP + FP)
 
-**回忆:**
+### 回忆
 
 这是一个比率，它告诉我们在所有的实际阳性中，有多少是预测的阳性。例如，如果模型预测 10 名实际阳性受试者中有 5 名 covid 阳性，则召回率为 5/10 或 50%。
 
@@ -121,7 +141,16 @@ True Positive:模型正确预测了正类(有 covid)。例如，模型预测有 
 我们将把数据分成测试和训练子集。训练集有 119 个点，26 个特征，测试集有 51 个点，相同的特征。数据也会保存到 pickle 文件中，以便于将来访问。此外，将数据标准化也很重要。
 
 ```
-#Train test splitX_train,X_test, y_train, y_test = train_test_split(new_df_1, y_true, stratify=y_true, test_size=0.3)#save our objects to pickleimport picklewith open('/SplitData.pickle', 'wb') as handle:pickle.dump([X_train,X_test, y_train, y_test], handle)#load the objects from pickleimport picklewith open('/SplitData.pickle', 'rb') as handle:X_train,X_test, y_train, y_test = pickle.load(handle)
+#Train test split
+X_train,X_test, y_train, y_test = train_test_split(new_df_1, y_true, stratify=y_true, test_size=0.3)
+#save our objects to pickle
+import pickle
+with open('/SplitData.pickle', 'wb') as handle:
+pickle.dump([X_train,X_test, y_train, y_test], handle)
+#load the objects from pickle
+import pickle
+with open('/SplitData.pickle', 'rb') as handle:
+X_train,X_test, y_train, y_test = pickle.load(handle)
 ```
 
 ![](img/b8dd4e064dbbff2fc2011d0894e1e1d2.png)
@@ -130,7 +159,7 @@ True Positive:模型正确预测了正类(有 covid)。例如，模型预测有 
 
 现在，我们准备根据我们的数据训练模型。
 
-**逻辑回归:**
+### 逻辑回归
 
 在逻辑回归中，目的是找到一个能把我们两个阶层分开的地方。日志丢失用于优化。L2 正则化被用作正则化方法以避免过拟合。Alpha 用作驱动正则化的超参数。值 0.1 用作 alpha。随机梯度下降用于寻找最小值/最大值。
 
@@ -171,7 +200,7 @@ plot_confusion_matrix(y_test, sig_clf.predict(X_test))
 
 ![](img/7fb443261866f4ce58a13be8bf4c878c.png)
 
-**随机森林:**
+### 随机森林
 
 下一个实现的模型是随机森林。这是一个基于决策树的集成模型。由于线性模型不能分离数据，所以尝试非线性的、更复杂的模型是有意义的。
 
@@ -201,7 +230,7 @@ plot_confusion_matrix(y_test, sig_clf.predict(X_test))
 
 结果保存在性能文件中。
 
-**梯度推进决策树**
+### 梯度推进决策树
 
 实现的下一个模型是梯度推进决策树。这也是一个基于集合的复杂模型，它迭代地减少来自决策树的误差。基础学习者使用的数量是 500，这是决策树。校准使用 sigmoid 来调整输出的概率。
 
@@ -233,12 +262,15 @@ GBDT 的精确数据
 
 > 值得注意的是，我们在数据的单一训练测试分割上训练了上述模型。在较小的数据集的情况下，总是在训练测试数据的多个分割上训练和计算度量，以获得结果的整体画面。
 
-**结论:**
+### 结论
 
 在这一部分，我们看到了我们的特点，对它们做了一些 EDA，并建立了一些经典的机器学习模型。
 
 在下一部分:
 
 1.  我们将尝试贝叶斯优化来找到最佳模型
+
 2.  构建深度学习模型
+
 3.  生产一个深度学习模型
+

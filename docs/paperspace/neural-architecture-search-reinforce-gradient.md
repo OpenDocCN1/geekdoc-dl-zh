@@ -1,12 +1,14 @@
-# 神经结构搜索第 4 部分:强化梯度和评估
+
+
+# 神经结构搜索第 4 部分：强化梯度和评估
 
 > 原文：<https://blog.paperspace.com/neural-architecture-search-reinforce-gradient/>
 
-到目前为止，我们已经建立了神经结构搜索(NAS)管道的两个主要组件。在本系列的第二部分中，我们创建了一个模型生成器，它获取编码序列并从中创建 MLP 模型，编译它们，从先前训练的架构中转移权重，并训练新的架构。在本系列的[第三部分](https://blog.paperspace.com/neural-architecture-search-controllers/)中，我们着眼于为我们的神经架构搜索工具构建控制器，该工具使用 LSTM 控制器对架构序列进行采样。我们还研究了如何在控制器中加入精度预测器。
+到目前为止，我们已经建立了神经结构搜索（NAS）管道的两个主要组件。在本系列的第二部分中，我们创建了一个模型生成器，它获取编码序列并从中创建 MLP 模型，编译它们，从先前训练的架构中转移权重，并训练新的架构。在本系列的[第三部分](https://blog.paperspace.com/neural-architecture-search-controllers/)中，我们着眼于为我们的神经架构搜索工具构建控制器，该工具使用 LSTM 控制器对架构序列进行采样。我们还研究了如何在控制器中加入精度预测器。
 
 在这个系列的最后一部分，我们将看看如何让这两个组件一起工作。我们将涵盖自定义损失函数以及如何使用增强梯度来训练我们的控制器。我们还将实现我们的搜索逻辑，并查看一些评估工具。
 
-本教程将涵盖:
+本教程将涵盖：
 
 *   管道
 *   训练模型
@@ -19,26 +21,26 @@
 
 ## 管道
 
-正如我们在本系列的前几部分中所讨论的，我们看到整个管道包括以下步骤-
+正如我们在本系列的前几部分中所讨论的，我们看到整个管道包括以下步骤：
 
-1.  使用控制器生成代表有效 MLP 架构的编码序列。
-2.  将编码序列转换成实际的 MLP 模型。
-3.  训练表示 MLP 模型并记录其验证准确性。
-4.  利用这种验证准确性和编码的模型架构来训练控制器本身。
-5.  重复一遍。
+1. 使用控制器生成代表有效 MLP 架构的编码序列。
+2. 将编码序列转换成实际的 MLP 模型。
+3. 训练表示 MLP 模型并记录其验证准确性。
+4. 利用这种验证准确性和编码的模型架构来训练控制器本身。
+5. 重复一遍。
 
 我们已经看到了控制器如何完成第一步，以及模型生成器如何完成第二步和第三步。我们还编写了训练控制器的函数。但是缺少了一个重要的部分。在我们的控制器中，我们以一种将损失函数作为输入的方式编写训练函数。
 
-在我们进入所有这些之前，让我们开始构建我们的主 MLPNAS 类。这个类继承了我们在上一部分中编写的控制器类，并且还将 MLPGenerator 类初始化为一个对象。这两个类将相互交互来执行架构搜索。
+在我们进入所有这些之前，让我们开始构建我们的主 `MLPNAS` 类。这个类继承了我们在上一部分中编写的控制器类，并且还将 `MLPGenerator` 类初始化为一个对象。这两个类将相互交互来执行架构搜索。
 
-导入常量文件后，我们将用以下常量初始化它-
+导入常量文件后，我们将用以下常量初始化它：
 
-*   数据集中目标类的数量。
-*   每个控制器时期必须采样多少个架构(假设这是控制器的批量大小)
-*   总共有多少个控制器时代
-*   在每个控制器历元上训练控制器多少个历元
-*   训练每个生成的架构需要多少个时期
-*   计算折扣奖励所需的 alpha 值(稍后将详细介绍)
+* 数据集中目标类的数量。
+* 每个控制器时期必须采样多少个架构（假设这是控制器的批量大小）。
+* 总共有多少个控制器时代。
+* 在每个控制器历元上训练控制器多少个历元。
+* 训练每个生成的架构需要多少个时期。
+* 计算折扣奖励所需的 alpha 值（稍后将详细介绍）。
 
 ```py
 class MLPNAS(Controller):
@@ -67,14 +69,14 @@ class MLPNAS(Controller):
         if self.use_predictor:
             self.controller_model = self.hybrid_control_model(self.controller_input_shape, self.controller_batch_size)
         else:
-            self.controller_model = self.control_model(self.controller_input_shape, self.controller_batch_size) 
+            self.controller_model = self.control_model(self.controller_input_shape, self.controller_batch_size)
 ```
 
 ## 训练 MLP 模型
 
 我们使用控制器作为序列生成的模型必须转换成可以训练和评估的 MLP 模型。这些培训和评估指标需要被记录，因为验证的准确性将反馈到我们的奖励函数中。除了这些模型的真实指标之外，如果您使用准确性预测器，我们还需要预测给定序列的验证准确性。
 
-假设控制器正在生成序列，并考虑我们在本系列的第二部分中编写并在上面的 MLPNAS 类中初始化的 MLP 生成器代码，我们可以编写下面提到的架构的创建和训练。我们为分类任务训练我们生成的架构，并且使用分类交叉熵函数，除非类的数量是 2。如果是这种情况，我们使用二进制交叉熵函数。每当一个新的架构将要被训练的时候，我们就洗牌，并返回被训练的模型的历史。mlp_generator 使用的函数将在本系列的第二部分中介绍。
+假设控制器正在生成序列，并考虑我们在本系列的第二部分中编写并在上面的 `MLPNAS` 类中初始化的 `MLPGenerator` 代码，我们可以编写下面提到的架构的创建和训练。我们为分类任务训练我们生成的架构，并且使用分类交叉熵函数，除非类的数量是 2。如果是这种情况，我们使用二进制交叉熵函数。每当一个新的架构将要被训练的时候，我们就洗牌，并返回被训练的模型的历史。`mlp_generator` 使用的函数将在本系列的第二部分中介绍。
 
 ```py
 # create architectures using encoded sequences we got from the controller
@@ -82,7 +84,7 @@ def create_architecture(self, sequence):
 
     # define loss function according to number of target labels
     if self.target_classes == 2:
-	    self.model_generator.loss_func = 'binary_crossentropy'
+        self.model_generator.loss_func = 'binary_crossentropy'
 
     # create the model using the model generator
     model = self.model_generator.create_model(sequence, np.shape(self.x[0]))
@@ -99,10 +101,10 @@ def train_architecture(self, model):
 
     # train the model
     history = self.model_generator.train_model(model, x, y, self.architecture_train_epochs)
-    return history 
+    return history
 ```
 
-在我们研究如何记录指标，以便我们能够轻松地访问它，并捕获模型所需的所有内容之前，让我们看看控制器如何适应整个 MLPNAS 管道。
+在我们研究如何记录指标，以便我们能够轻松地访问它，并捕获模型所需的所有内容之前，让我们看看控制器如何适应整个 `MLPNAS` 管道。
 
 ## 存储培训指标
 
@@ -111,61 +113,61 @@ def train_architecture(self, model):
 如果准确度预测器是流水线的一部分，则预测的准确度也被附加到每个 MLP 模型训练条目。
 
 ```py
- def append_model_metrics(self, sequence, history, pred_accuracy=None):
+def append_model_metrics(self, sequence, history, pred_accuracy=None):
 
-        # if the MLP models are trained only for a single epoch
-        if len(history.history['val_accuracy']) == 1:
+    # if the MLP models are trained only for a single epoch
+    if len(history.history['val_accuracy']) == 1:
 
-            # if an accuracy predictor is used
-            if pred_accuracy:
-                self.data.append([sequence,
-                                  history.history['val_accuracy'][0],
-                                  pred_accuracy])
+        # if an accuracy predictor is used
+        if pred_accuracy:
+            self.data.append([sequence,
+                              history.history['val_accuracy'][0],
+                              pred_accuracy])
 
-            # if no accuracy predictor data available
-            else:
-                self.data.append([sequence,
-                                  history.history['val_accuracy'][0]])
-            print('validation accuracy: ', history.history['val_accuracy'][0])
-
-        # if the MLP models are trained for more than one epoch
+        # if no accuracy predictor data available
         else:
+            self.data.append([sequence,
+                              history.history['val_accuracy'][0]])
+        print('validation accuracy: ', history.history['val_accuracy'][0])
 
-            # take a moving average of validation accuracy across epochs
-            val_acc = np.ma.average(history.history['val_accuracy'],
-                                    weights=np.arange(1, len(history.history['val_accuracy']) + 1),
-                                    axis=-1)
+    # if the MLP models are trained for more than one epoch
+    else:
 
-            # add predicted accuracies if available else don't
-            if pred_accuracy:
-                self.data.append([sequence,
-                                  val_acc,
-                                  pred_accuracy])
-            else:
-                self.data.append([sequence,
-                                  val_acc])
-            print('validation accuracy: ', val_acc)
+        # take a moving average of validation accuracy across epochs
+        val_acc = np.ma.average(history.history['val_accuracy'],
+                                weights=np.arange(1, len(history.history['val_accuracy']) + 1),
+                                axis=-1)
+
+        # add predicted accuracies if available else don't
+        if pred_accuracy:
+            self.data.append([sequence,
+                              val_acc,
+                              pred_accuracy])
+        else:
+            self.data.append([sequence,
+                              val_acc])
+        print('validation accuracy: ', val_acc)
 ```
 
 ## 为控制器准备数据
 
 我们通过填充序列来训练编码序列上的控制器，通过将每个序列中的最后一个元素与序列的其余部分分开来将它们分成输入和标签。
 
-我们还返回这些序列的验证精度，因为它们将帮助我们确定控制器训练的奖励以及精度预测器的目标。这个数据是从我们在 MLPNAS 类中初始化的 self.data 列表中获取的，并按照上一节中的详细描述进行填充。
+我们还返回这些序列的验证精度，因为它们将帮助我们确定控制器训练的奖励以及精度预测器的目标。这个数据是从我们在 `MLPNAS` 类中初始化的 `self.data` 列表中获取的，并按照上一节中的详细描述进行填充。
 
 ```py
- def prepare_controller_data(self, sequences):
+def prepare_controller_data(self, sequences):
 
-        # pad generated sequences to maximum length
-        controller_sequences = pad_sequences(sequences, maxlen=self.max_len, padding='post')
+    # pad generated sequences to maximum length
+    controller_sequences = pad_sequences(sequences, maxlen=self.max_len, padding='post')
 
-        # split into inputs and labels for LSTM controller
-        xc = controller_sequences[:, :-1].reshape(len(controller_sequences), 1, self.max_len - 1)
-        yc = to_categorical(controller_sequences[:, -1], self.controller_classes)
+    # split into inputs and labels for LSTM controller
+    xc = controller_sequences[:, :-1].reshape(len(controller_sequences), 1, self.max_len - 1)
+    yc = to_categorical(controller_sequences[:, -1], self.controller_classes)
 
-        # get validation accuracies for each for reward function
-        val_acc_target = [item[1] for item in self.data]
-        return xc, yc, val_acc_target
+    # get validation accuracies for each for reward function
+    val_acc_target = [item[1] for item in self.data]
+    return xc, yc, val_acc_target
 ```
 
 ## 使用增强渐变
@@ -174,31 +176,31 @@ def train_architecture(self, model):
 
 强化梯度是一种政策优化方法，它利用蒙特卡罗抽样和预期回报优化来实现更好的结果。
 
-在我们的 NAS 框架中，我们可以假设状态是 LSTM 控制器的状态，动作是所述控制器预测的序列中的下一个元素，策略是在给定状态的情况下确定动作的概率分布。如果您记得我们编写的函数，该函数用于在给定前一个序列的情况下对序列的下一个元素进行采样，您将会看到，在将前一个序列作为输入提供给 LSTM 后，我们得到的概率数组(softmax 分布)就是策略。我们使用概率抽样来得到我们的行动。概率抽样鼓励探索。
+在我们的 NAS 框架中，我们可以假设状态是 LSTM 控制器的状态，动作是所述控制器预测的序列中的下一个元素，策略是在给定状态的情况下确定动作的概率分布。如果您记得我们编写的函数，该函数用于在给定前一个序列的情况下对序列的下一个元素进行采样，您将会看到，在将前一个序列作为输入提供给 LSTM 后，我们得到的概率数组（softmax 分布）就是策略。我们使用概率抽样来得到我们的行动。概率抽样鼓励探索。
 
 强化梯度是优化政策梯度的一种方式。
 
-[本文](https://medium.com/@thechrisyoon/deriving-policy-gradients-and-implementing-reinforce-f887949bd63)给出了推导加固梯度的综合指南。该方法的概述如下-
+[本文](https://medium.com/@thechrisyoon/deriving-policy-gradients-and-implementing-reinforce-f887949bd63)给出了推导加固梯度的综合指南。该方法的概述如下：
 
 对应于我们的网络的策略的概率项可以使用条件概率、应用对数函数和关于参数的微分而被分成其相应的项。
 
 ![](img/92c00c7f07645a3f3a27e24f21b4ed5a.png)
 
-这给了我们以下结果:
+这给了我们以下结果：
 
 ![](img/f85fcad86577b2b9c6023f63067e36de.png)
 
-这里 pi 代表参数θ处的策略。
+这里 `pi` 代表参数 `θ` 处的策略。
 
-我们扩展这个结果，最后得到以下结果
+我们扩展这个结果，最后得到以下结果：
 
 ![](img/084e5943edbea4a07e396717ec1b1b7e.png)
 
-表达式的左侧是给定对应于时间 t 的状态 s 中的动作 a 的策略的对数可能性(由 pi 表示),或控制器的 softmax 分布。
+表达式的左侧是给定对应于时间 `t` 的状态 `s` 中的动作 `a` 的策略的对数可能性（由 `pi` 表示），或控制器的 softmax 分布。
 
-表达式的右边(括号中的总和)是考察我们的代理人得到的报酬的项。我们想在我们的表达式中加入一个折扣因子，以给予眼前的回报比未来的回报更大的权重。右边的项，从 *t* 开始直到剧集结束的奖励总和项，为此目的被乘以伽马项，该伽马项被提升到等于*t’-t-1*的指数。
+表达式的右边（括号中的总和）是考察我们的代理人得到的报酬的项。我们想在我们的表达式中加入一个折扣因子，以给予眼前的回报比未来的回报更大的权重。右边的项，从 `t` 开始直到剧集结束的奖励总和项，为此目的被乘以 `gamma` 项，该项被提升到等于 `t' - t - 1` 的指数。
 
-最终表达式因此变成
+最终表达式因此变成：
 
 ![](img/503728d7a766f967f8fb31ea9c285d28.png)
 
@@ -208,50 +210,55 @@ def train_architecture(self, model):
 
 为了实现加强梯度，我们编写了一个自定义的损失函数，实现了上面提到的对数概率和折扣奖励的乘积。
 
-我们定义一个函数来计算折扣奖励，该函数迭代地将 gamma 值增加到计数器，并与该步骤的奖励相乘。迭代加法的次数取决于特定动作的 t 值。获得折扣奖励后，我们根据其 z 值(通过减去平均值并除以标准偏差计算)对其进行归一化，并在我们的自定义损失函数中使用该数组作为折扣奖励。
+我们定义一个函数来计算折扣奖励，该函数迭代地将 `gamma` 值增加到计数器，并与该步骤的奖励相乘。迭代加法的次数取决于特定动作的 `t` 值。获得折扣奖励后，我们根据其 `z` 值（通过减去平均值并除以标准偏差计算）对其进行归一化，并在我们的自定义损失函数中使用该数组作为折扣奖励。
 
-折扣奖励本身取决于奖励，我们将奖励定义为减去基线的特定网络的验证准确性。有一个基线(在我们的例子中，0.5)可以确保准确率低于 50%的网络受到惩罚，而准确率高于 50%的网络受到奖励。当然，您可以在自己的实现中更改该值以获得更高的精度。
+折扣奖励本身取决于奖励，我们将奖励定义为减去基线的特定网络的验证准确性。有一个基线（在我们的例子中，0.5）可以确保准确率低于 50% 的网络受到惩罚，而准确率高于 50% 的网络受到奖励。当然，您可以在自己的实现中更改该值以获得更高的精度。
+
+
+
+
+## 自定义损失函数
+
+在 Keras 中编写自定义损失函数时，我们必须确保输入始终是目标和输出，即使我们不会使用任何目标值来训练我们的控制器。我们得到输出的负对数（可能行动的 softmax 分布），并将其乘以折扣奖励。这个损失函数然后在我们的训练过程中被我们选择的优化器优化。
 
 ```py
- def get_discounted_reward(self, rewards):
+def get_discounted_reward(self, rewards):
 
-        # initialise discounted reward array
-        discounted_r = np.zeros_like(rewards, dtype=np.float32)
+    # initialise discounted reward array
+    discounted_r = np.zeros_like(rewards, dtype=np.float32)
 
-        # every element in the discounted reward array
-        for t in range(len(rewards)):
-            running_add = 0.
-            exp = 0.
+    # every element in the discounted reward array
+    for t in range(len(rewards)):
+        running_add = 0.
+        exp = 0.
 
-            # will need us to iterate over all rewards from t to T
-            for r in rewards[t:]:
-                running_add += self.controller_loss_alpha**exp * r
-                exp += 1
+        # will need us to iterate over all rewards from t to T
+        for r in rewards[t:]:
+            running_add += self.controller_loss_alpha**exp * r
+            exp += 1
 
-            # add values to the discounted reward array
-            discounted_r[t] = running_add
+        # add values to the discounted reward array
+        discounted_r[t] = running_add
 
-        # normalize discounted reward array
-        discounted_r = (discounted_r - discounted_r.mean()) / discounted_r.std()
-        return discounted_r
+    # normalize discounted reward array
+    discounted_r = (discounted_r - discounted_r.mean()) / discounted_r.std()
+    return discounted_r
 
-	# loss function based on discounted reward for policy gradients
-    def custom_loss(self, target, output):
+# loss function based on discounted reward for policy gradients
+def custom_loss(self, target, output):
 
-        # define baseline for rewards and subtract it from all validation accuracies to get reward. 
-        baseline = 0.5
-        reward = np.array([item[1] - baseline for item in self.data[-self.samples_per_controller_epoch:]]).reshape(
-            self.samples_per_controller_epoch, 1)
+    # define baseline for rewards and subtract it from all validation accuracies to get reward.
+    baseline = 0.5
+    reward = np.array([item[1] - baseline for item in self.data[-self.samples_per_controller_epoch:]]).reshape(
+        self.samples_per_controller_epoch, 1)
 
-        # get discounted reward
-        discounted_reward = self.get_discounted_reward(reward)
+    # get discounted reward
+    discounted_reward = self.get_discounted_reward(reward)
 
-        # multiply discounted reward by log likelihood of actions to get loss function
-        loss = - K.log(output) * discounted_reward[:, None]
-        return loss
+    # multiply discounted reward by log likelihood of actions to get loss function
+    loss = - K.log(output) * discounted_reward[:, None]
+    return loss
 ```
-
-在 Keras 中编写自定义损失函数时，我们必须确保输入始终是目标和输出，即使我们不会使用任何目标值来训练我们的控制器。我们得到输出的负对数(可能行动的 softmax 分布),并将其乘以折扣奖励。这个损失函数然后在我们的训练过程中被我们选择的优化器优化。
 
 ## 培训管制员
 
@@ -260,72 +267,72 @@ def train_architecture(self, model):
 混合控制器也将把预测的精度作为输入。我们不为精度预测器写一个单独的损失函数。相反，均方误差损失用于精度预测。
 
 ```py
- def train_controller(self, model, x, y, pred_accuracy=None):
-        if self.use_predictor:
-            self.train_hybrid_model(model,
-                                    x,
-                                    y,
-                                    pred_accuracy,
-                                    self.custom_loss,
-                                    len(self.data),
-                                    self.controller_train_epochs)
-        else:
-            self.train_control_model(model,
-                                     x,
-                                     y,
-                                     self.custom_loss,
-                                     len(self.data),
-                                     self.controller_train_epochs)
+def train_controller(self, model, x, y, pred_accuracy=None):
+    if self.use_predictor:
+        self.train_hybrid_model(model,
+                                x,
+                                y,
+                                pred_accuracy,
+                                self.custom_loss,
+                                len(self.data),
+                                self.controller_train_epochs)
+    else:
+        self.train_control_model(model,
+                                 x,
+                                 y,
+                                 self.custom_loss,
+                                 len(self.data),
+                                 self.controller_train_epochs)
 ```
 
 ## 主 NAS 环路
 
 我们已经编写了最终运行整个 NAS 管道所需的所有功能。
 
-主函数看起来像这样:
+主函数看起来像这样：
 
 ```py
- def search(self):
+def search(self):
 
-        # for every controller epoch
-        for controller_epoch in range(self.controller_sampling_epochs):
+    # for every controller epoch
+    for controller_epoch in range(self.controller_sampling_epochs):
 
-            # generate sequences
-            sequences = self.sample_architecture_sequences(self.controller_model, self.samples_per_controller_epoch)
+        # generate sequences
+        sequences = self.sample_architecture_sequences(self.controller_model, self.samples_per_controller_epoch)
 
-            # if using a predictor, predict their accuracies
+        # if using a predictor, predict their accuracies
+        if self.use_predictor:
+            pred_accuracies = self.get_predicted_accuracies_hybrid_model(self.controller_model, sequences)
+
+        # for each sequence generated in a controller epoch
+        for i, sequence in enumerate(sequences):
+
+            # create an MLP model
+            model = self.create_architecture(sequence)
+
+            # train said MLP model
+            history = self.train_architecture(model)
+
+            # log the model metrics
             if self.use_predictor:
-                pred_accuracies = self.get_predicted_accuracies_hybrid_model(self.controller_model, sequences)
+                self.append_model_metrics(sequence, history, pred_accuracies[i])
+            else:
+                self.append_model_metrics(sequence, history)
 
-            # for each sequence generated in a controller epoch
-            for i, sequence in enumerate(sequences):
+        # prepare data for the controller
+        xc, yc, val_acc_target = self.prepare_controller_data(sequences)
 
-                # create an MLP model 
-                model = self.create_architecture(sequence)
+        # train the controller
+        self.train_controller(self.controller_model,
+                              xc,
+                              yc,
+                              val_acc_target[-self.samples_per_controller_epoch:])
 
-                # train said MLP model
-                history = self.train_architecture(model)
+    # save all the NAS logs in a pickle file
+    with open(self.nas_data_log, 'wb') as f:
+        pickle.dump(self.data, f)
 
-                # log the model metrics
-                if self.use_predictor:
-                    self.append_model_metrics(sequence, history, pred_accuracies[i])
-                else:
-                    self.append_model_metrics(sequence, history)
-
-            # prepare data for the controller
-            xc, yc, val_acc_target = self.prepare_controller_data(sequences)
-
-            # train the controller
-            self.train_controller(self.controller_model,
-                                  xc,
-                                  yc,
-                                  val_acc_target[-self.samples_per_controller_epoch:])
-
-        # save all the NAS logs in a pickle file
-        with open(self.nas_data_log, 'wb') as f:
-            pickle.dump(self.data, f)
-
-        return self.data
+    return self.data
 ```
 
 ## 常数
@@ -379,7 +386,7 @@ TOP_N = 5
 
 ## 运行 MLPNAS
 
-就是这样。现在我们所要做的就是对我们选择的数据集运行算法！这是最终文件 run.py 的样子。
+就是这样。现在我们所要做的就是对我们选择的数据集运行算法！这是最终文件 `run.py` 的样子。
 
 ```py
 import pandas as pd
@@ -407,13 +414,13 @@ get_top_n_architectures(TOP_N)
 
 ## 评估和可视化
 
-当浏览我们从架构搜索中获得的所有数据时，可以进行一些基本的可视化和评估。出于本文的目的，我们将尝试理解:
+当浏览我们从架构搜索中获得的所有数据时，可以进行一些基本的可视化和评估。出于本文的目的，我们将尝试理解：
 
-1.  什么是最好的架构，它们承诺的精度是多少？
-2.  在控制器迭代过程中，精度是如何提高的？
-3.  我们在搜索中测试的架构的精度分布如何？
+1. 什么是最好的架构，它们承诺的精度是多少？
+2. 在控制器迭代过程中，精度是如何提高的？
+3. 我们在搜索中测试的架构的精度分布如何？
 
-我们可以通过使用 Python 中的`mtime`来查看最近的日志。我们还可以隔离最新的事件 ID，并相应地检索我们最近一次运行的 NAS 数据。
+我们可以通过使用 Python 中的 `mtime` 来查看最近的日志。我们还可以隔离最新的事件 ID，并相应地检索我们最近一次运行的 NAS 数据。
 
 ```py
 def get_latest_event_id():
@@ -457,6 +464,8 @@ def get_top_n_architectures(n):
 ```
 
 下面是一个运行输出的示例，它使用了一次性架构方法，但没有使用精度预测器。
+
+
 
 ```py
 Architecture [(128, 'relu'), (3, 'softmax')]

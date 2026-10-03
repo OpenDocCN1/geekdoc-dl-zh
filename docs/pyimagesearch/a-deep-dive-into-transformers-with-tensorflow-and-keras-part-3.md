@@ -1,28 +1,30 @@
-# 使用 TensorFlow 和 Keras 深入了解变形金刚:第 3 部分
+
+
+# 使用 TensorFlow 和 Keras 深入了解变形金刚：第 3 部分
 
 > 原文：<https://pyimagesearch.com/2022/11/07/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-3/>
 
-* * *
+---
 
-## **目录**
+## 目录
 
-* * *
+---
 
-## [**用 TensorFlow 和 Keras 深入了解变形金刚:第三部**](#TOC)
+## 用 TensorFlow 和 Keras 深入了解变形金刚：第三部
 
 在本教程中，您将学习**如何在 TensorFlow 和 Keras** 中从头开始编写转换器架构。
 
-本课是关于 NLP 104 的 3 部分系列的最后一课:
+本课是关于 NLP 104 的 3 部分系列的最后一课：
 
-1.  [*用 TensorFlow 和 Keras 深入了解变形金刚:第 1 部分*](https://pyimg.co/8kdj1)
-2.  [*用 TensorFlow 和 Keras 深入了解变形金刚:第二部*](https://pyimg.co/pzu1j)
-3.  [***用 TensorFlow 和 Keras 深度潜入变形金刚:第三部***](https://pyimg.co/9nozd) **(今日教程)**
+1. [用 TensorFlow 和 Keras 深入了解变形金刚：第 1 部分](https://pyimg.co/8kdj1)
+2. [用 TensorFlow 和 Keras 深入了解变形金刚：第二部](https://pyimg.co/pzu1j)
+3. [用 TensorFlow 和 Keras 深度潜入变形金刚：第三部](https://pyimg.co/9nozd)（今日教程）
 
-**要了解如何使用 TensorFlow 和 Keras 构建变压器架构，** ***继续阅读。***
+**要了解如何使用 TensorFlow 和 Keras 构建变压器架构，** *继续阅读。*
 
-* * *
+---
 
-## [**用 TensorFlow 和 Keras 深入了解变形金刚:第三部**](#TOC)
+## 用 TensorFlow 和 Keras 深入了解变形金刚：第三部
 
 我们现在是变形金刚系列的第三部分，也是最后一部分。在[第一部分](https://t.co/gkq0EczVnI)中，我们了解了注意力从简单的前馈网络到现在的多头自我注意的演变。接下来，在[第二部分](https://t.co/taK51gSAPZ)中，我们将重点放在连接线上，除了注意力之外的各种组件，它们将架构连接在一起。
 
@@ -30,55 +32,57 @@
 
 正如所讨论的，我们将了解如何构建每个组件，并最终将它们缝合在一起，以训练我们自己的 Transformer 模型。
 
-* * *
+---
 
-### [**简介**](#TOC)
+### 简介
 
 在前面的教程中，我们介绍了构建 Transformer 架构所需的每个组件和模块。在这篇博文中，我们将重新审视这些组件，看看如何使用 TensorFlow 和 Keras 构建这些模块。
 
 然后，我们将布置训练管道和推理脚本，这是训练和测试整个 Transformer 架构所需要的。
 
-这是一个拥抱面部空间的演示，展示了只在 **25** 个时期训练的模型。 ***这个空间的目的不是挑战谷歌翻译，而是展示用我们的代码训练你的模型并将其投入生产*** 是多么容易。
+这是一个拥抱面部空间的演示，展示了只在 **25** 个时期训练的模型。*这个空间的目的不是挑战谷歌翻译，而是展示用我们的代码训练你的模型并将其投入生产* 是多么容易。
 
- <gradio-app space="pyimagesearch/nmt-transformer">* * *
+<gradio-app space="pyimagesearch/nmt-transformer">
 
-### [**配置您的开发环境**](#TOC)
+---
+
+### 配置您的开发环境
 
 要遵循这个指南，您需要在系统上安装`tensorflow`和`tensorflow-text`。
 
-幸运的是，TensorFlow 可以在 pip 上安装:
+幸运的是，TensorFlow 可以在 pip 上安装：
 
 ```py
 $ pip install tensorflow==2.8.0
 $ pip install tensorflow-text==2.8.0
 ```
 
-* * *
+---
 
-### [**在配置开发环境时遇到了问题？**](#TOC)
+### 在配置开发环境时遇到了问题？
 
-说了这么多，你是:
+说了这么多，你是：
 
-*   时间紧迫？
-*   了解你雇主的行政锁定系统？
-*   想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
-*   **准备好在您的 Windows、macOS 或 Linux 系统上运行代码*****？***
+- 时间紧迫？
+- 了解你雇主的行政锁定系统？
+- 想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
+- **准备好在您的 Windows、macOS 或 Linux 系统上运行代码**？
 
- *那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！
+那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！
 
-**获得本教程的 Jupyter 笔记本和其他 PyImageSearch 指南，这些指南是** ***预先配置的*** **，可以在您的网络浏览器中运行在 Google Colab 的生态系统上！**无需安装。
+**获得本教程的 Jupyter 笔记本和其他 PyImageSearch 指南，这些指南是** *预先配置的* **，可以在您的网络浏览器中运行在 Google Colab 的生态系统上！**无需安装。
 
 最棒的是，这些 Jupyter 笔记本可以在 Windows、macOS 和 Linux 上运行！
 
-* * *
+---
 
-### [**项目结构**](#TOC)
+### 项目结构
 
 我们首先需要回顾我们的项目目录结构。
 
-首先访问本教程的 ***“下载”*** 部分，检索源代码和示例图像。
+首先访问本教程的 **“下载”** 部分，检索源代码和示例图像。
 
-从这里，看一下目录结构:
+从这里，看一下目录结构：
 
 ```py
 $ tree .
@@ -102,28 +106,28 @@ $ tree .
 1 directory, 14 files
 ```
 
-在`pyimagesearch`目录中，我们有以下内容:
+在`pyimagesearch`目录中，我们有以下内容：
 
-*   `attention.py`:保存所有自定义注意模块
-*   `config.py`:任务的配置文件
-*   `dataset.py`:数据集管道的实用程序
-*   `decoder.py`:解码器模块
-*   `encoder.py`:编码器模块
-*   `feed_forward.py`:点式前馈网络
-*   `loss_accuracy.py`:保存训练模型所需的损失和准确性的代码片段
-*   `positional_encoding.py`:模型的位置编码方案
-*   `rate_schedule.py`:培训管道的学习率计划程序
-*   `transformer.py`:变压器模块
-*   训练和推理模型
+- `attention.py`：保存所有自定义注意模块
+- `config.py`：任务的配置文件
+- `dataset.py`：数据集管道的实用程序
+- `decoder.py`：解码器模块
+- `encoder.py`：编码器模块
+- `feed_forward.py`：点式前馈网络
+- `loss_accuracy.py`：保存训练模型所需的损失和准确性的代码片段
+- `positional_encoding.py`：模型的位置编码方案
+- `rate_schedule.py`：培训管道的学习率计划程序
+- `transformer.py`：变压器模块
+- 训练和推理模型
 
-在核心目录中，我们有两个脚本:
+在核心目录中，我们有两个脚本：
 
-*   `train.py`:运行脚本来训练模型
-*   `inference.py`:推理脚本
+- `train.py`：运行脚本来训练模型
+- `inference.py`：推理脚本
 
-* * *
+---
 
-### [**配置**](#TOC)
+### 配置
 
 在我们开始实现之前，让我们检查一下项目的配置。为此，我们将转到位于`pyimagesearch`目录中的`config.py`脚本。
 
@@ -201,9 +205,9 @@ OUTPUT_DIR = "output"
 
 输出目录在**行 33** 上定义。
 
-* * *
+---
 
-### [**数据集**](#TOC)
+### 数据集
 
 如前所述，我们需要一个包含源语言-目标语言句子对的数据集。为了配置和预处理这样的数据集，我们在`pyimagesearch`目录中准备了`dataset.py`脚本。
 
@@ -242,11 +246,11 @@ def load_data(fname):
     return (source, target)
 ```
 
-在**第 11 行**上，我们定义了`load_data`函数，它从文本文件 fname 加载数据集。
+在**第 11 行**上，我们定义了`load_data`函数，它从文本文件`fname`加载数据集。
 
 接下来，在**第 13 行**，我们打开 utf-8 编码的文本文件，并使用`textFile`作为文件指针。
 
-我们使用文件指针`textFile`从文件中读取行，如**第 17 行**所示。数据集中的源句子和目标句子用制表符分隔。在第 18 行的**上，我们迭代所有的源和目标句子对，用 split 方法将它们分开。**
+我们使用文件指针`textFile`从文件中读取行，如**第 17 行**所示。数据集中的源句子和目标句子用制表符分隔。在第 18 行的**上，我们迭代所有的源和目标句子对，用`split`方法将它们分开。**
 
 在第 21 行的**上，我们随机打乱源和目标对，以调整数据管道。**
 
@@ -324,6 +328,9 @@ def make_dataset(
 
 在**行 66** 上，我们从开始到倒数第二个标记分割目标标记，作为目标输入。在**第 67 行**，我们从第二个令牌到最后一个令牌对目标令牌进行切片。这作为目标输出。右移一是为了在培训过程中实施教师强制。
 
+
+
+
 在**第 68 行**，我们分别返回输入和目标。这里的输入是`source`和`targetInput`，而目标是`targetOuput`。这种格式适用于在培训时使用`model.fit()` API。
 
 在**第 72-82 行**，我们构建数据集。在**第 85 行**，我们返回数据集。
@@ -348,21 +355,21 @@ def tf_lower_and_split_punct(text):
     return text
 ```
 
-最后一个数据实用函数是`tf_lower_and_split_punct`，它接受任何一个句子作为参数(**第 88 行**)。我们从规范化句子开始，将它们转换成小写字母(分别是**第 90 行和第 91 行**)。
+最后一个数据实用函数是`tf_lower_and_split_punct`，它接受任何一个句子作为参数（**第 88 行**）。我们从规范化句子开始，将它们转换成小写字母（分别是**第 90 行和第 91 行**）。
 
-在第 94-97 行，我们去掉了句子中不必要的标点和字符。在**第 100 行**删除句子前的空格，然后在句子中添加开始和结束标记(**第 101 行**)。这些标记帮助模型理解何时开始或结束一个序列。
+在第 94-97 行，我们去掉了句子中不必要的标点和字符。在**第 100 行**删除句子前的空格，然后在句子中添加开始和结束标记（**第 101 行**）。这些标记帮助模型理解何时开始或结束一个序列。
 
 我们在第 104 行返回处理过的文本。
 
-* * *
+---
 
 ### [**注意**](#TOC)
 
-在上一个教程中，我们学习了注意力的三种类型。总之，在构建变压器架构时，我们将注意以下三种类型:
+在上一个教程中，我们学习了注意力的三种类型。总之，在构建变压器架构时，我们将注意以下三种类型：
 
-*   [自我关注](https://pyimagesearch.com/2022/09/05/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-1/#h4V5)
-*   [交叉关注](https://pyimagesearch.com/2022/09/05/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-1/#h4V4)
-*   [多头自我关注](https://pyimagesearch.com/2022/09/05/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-1/#h4V6)
+- [自我关注](https://pyimagesearch.com/2022/09/05/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-1/#h4V5)
+- [交叉关注](https://pyimagesearch.com/2022/09/05/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-1/#h4V4)
+- [多头自我关注](https://pyimagesearch.com/2022/09/05/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-1/#h4V6)
 
 我们在名为`attention.py`的`pyimagesearch`目录下的单个文件中构建这些不同类型的注意力。
 
@@ -480,20 +487,20 @@ class CausalSelfAttention(BaseAttention):
 
 这一层类似于`GlobalSelfAttention`层，不同之处在于使用了因果蒙版。在**第 69 行**显示了因果掩码的用法。其他一切都保持不变。
 
-* * *
+---
 
 ### [**效用函数**](#TOC)
 
 仅仅建立注意力模块是不够的。我们确实需要一些实用功能和模块来将所有东西缝合在一起。
 
-我们需要的模块如下:
+我们需要的模块如下：
 
-*   [位置编码](https://pyimagesearch.com/2022/09/26/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-2/#h3Positional):由于我们知道自我关注层是排列不变的，我们需要某种方式将顺序信息注入到这些层中。在本节中，我们构建了一个嵌入层，它不仅负责标记的嵌入，还将位置信息注入到输入中。
-*   [前馈网络](https://pyimagesearch.com/2022/09/26/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-2/#h3FFN):变压器架构使用的前馈网络模块。
-*   速率调度器:学习速率调度器，使架构学习得更好。
-*   损失准确性:为了训练模型，我们需要建立屏蔽损失和准确性。损失将是目标函数，而准确度将是训练的度量。
+- [位置编码](https://pyimagesearch.com/2022/09/26/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-2/#h3Positional)：由于我们知道自我关注层是排列不变的，我们需要某种方式将顺序信息注入到这些层中。在本节中，我们构建了一个嵌入层，它不仅负责标记的嵌入，还将位置信息注入到输入中。
+- [前馈网络](https://pyimagesearch.com/2022/09/26/a-deep-dive-into-transformers-with-tensorflow-and-keras-part-2/#h3FFN)：变压器架构使用的前馈网络模块。
+- 速率调度器：学习速率调度器，使架构学习得更好。
+- 损失准确性：为了训练模型，我们需要建立屏蔽损失和准确性。损失将是目标函数，而准确度将是训练的度量。
 
-* * *
+---
 
 #### [**位置编码**](#TOC)
 
@@ -541,6 +548,20 @@ def positional_encoding(length, depth):
 
 在**第 29 行**上，我们将正弦和余弦输出连接在一起，构建了完整的位置编码；`posEncoding`然后在**线 30** 返回。
 
+
+
+# 自定义层构建
+
+为我们模型中需要的定制层构建一个`tf.keras.layers.Layer`总是更好。`PositionalEmbedding`就是这样一层。我们在**第 33 行**定义自定义图层。
+
+## 位置嵌入层
+
+我们用一个`Embedding`和一个`positional_encoding`层初始化这个层，就像在**第 44-51 行**上所做的那样。我们还在**线 54** 上定义了模型的尺寸。
+
+Keras 让我们为定制层公开一个`compute_mask`方法。我们在第 56 行定义了这个方法。有关填充和遮罩的更多信息，可以阅读官方 TensorFlow 指南。
+
+`call`方法接受`x`作为它的输入(**行 60** )。输入首先被嵌入(**行 65** )，然后位置编码被添加到嵌入的输入(**行 69** )，最后在**行 72** 返回。
+
 ```py
 class PositionalEmbedding(Layer):
     def __init__(self, vocabSize, dModel, maximumPositionEncoding, **kwargs):
@@ -584,17 +605,9 @@ class PositionalEmbedding(Layer):
         return x
 ```
 
-为我们模型中需要的定制层构建一个`tf.keras.layers.Layer`总是更好。`PositionalEmbedding`就是这样一层。我们在**第 33 行**定义自定义图层。
+---
 
-我们用一个`Embedding`和一个`positional_encoding`层初始化这个层，就像在**第 44-51 行**上所做的那样。我们还在**线 54** 上定义了模型的尺寸。
-
-Keras 让我们为定制层公开一个`compute_mask`方法。我们在第 56 行定义了这个方法。有关填充和遮罩的更多信息，可以阅读官方 TensorFlow 指南。
-
-`call`方法接受`x`作为它的输入(**行 60** )。输入首先被嵌入(**行 65** )，然后位置编码被添加到嵌入的输入(**行 69** )，最后在**行 72** 返回。
-
-* * *
-
-#### [**前馈**](#TOC)
+## 前馈网络
 
 为了构建前馈网络模块，如前一篇博文所示，我们打开了`pyimagesearch`目录中的`feed_forward.py`。
 
@@ -645,9 +658,9 @@ class FeedForward(Layer):
 
 然后输出在**线 35** 上返回。
 
-* * *
+---
 
-#### [**费率明细表**](#TOC)
+## 费率明细表
 
 为了构建学习率调度模块，我们打开了`pyimagesearch`目录中的`rate_schedule.py`文件。
 
@@ -684,9 +697,9 @@ class CustomSchedule(LearningRateSchedule):
 
 自定义时间表的逻辑如图**图 2** 所示。我们已经在 TensorFlow 的`__call__`方法中实现了相同的逻辑(来自**第 15-21 行**)。
 
-* * *
+---
 
-#### [**损失准确度**](#TOC)
+## 损失准确度
 
 我们构建了在`pyimagesearch`目录下的`loss_accuracy.py`中定义指标的模块。
 
@@ -754,9 +767,9 @@ def masked_accuracy(label, prediction):
 
 第 38 行和第 39 行用打字机打出火柴和面具。在**第 42 行**上，我们对屏蔽的匹配进行平均，并在**第 43 行**上将其返回。
 
-* * *
+---
 
-### [**编码器**](#TOC)
+## 编码器
 
 在**图 3** 中，我们可以看到变压器架构中突出显示的编码器。如图**图 3** 所示，**编码器**是 N 个相同层的堆叠。每层由*两个*子层组成。
 
@@ -810,6 +823,8 @@ class EncoderLayer(Layer):
 ```
 
 编码器是编码器层的堆叠。在这里的**第 10 行**上，我们定义了保存两个子层的编码器层，即全局自关注(**第 22-26 行**)和前馈层(**第 29 行**)。
+
+
 
 `call`的方法很简单。在**第 33 行**，我们将全局自我关注应用于编码器层的输入。在**线 36** 上，我们用逐点前馈网络处理相关输出。
 
@@ -885,7 +900,7 @@ class Encoder(Layer):
 
 该层的`call`方法接受`x`作为输入。首先，我们在输入上应用位置编码层，如**第 88 行**所示。然后嵌入被发送到**线 91** 上的脱落层。然后，处理后的输入在**行 94 和 95** 上的编码器层上迭代。然后，编码器的输出通过**线 98** 返回。
 
-* * *
+---
 
 ### [**解码器**](#TOC)
 
@@ -1040,7 +1055,7 @@ class Decoder(Layer):
 
 解码器的输出在**线 116** 上返回。
 
-* * *
+---
 
 ### [**变压器**](#TOC)
 
@@ -1060,6 +1075,12 @@ from pyimagesearch.encoder import Encoder
 ```
 
 **第 2-8 行**导入必要的包。
+
+
+
+# Transformer 模型构建与训练指南
+
+## 模型定义
 
 ```py
 class Transformer(Model):
@@ -1137,17 +1158,17 @@ class Transformer(Model):
 
 我们已经定义了`Decoder`和`Encoder`自定义层。是时候把所有东西放在一起，建立我们的变压器模型了。
 
-注意我们是如何在第 11 行的**上定义一个名为 Transformer 的自定义`tf.keras.Model`。在**第 12-24 行**中提到了建造变压器所需的论据。**
+注意我们是如何在第 11 行定义一个名为`Transformer`的自定义`tf.keras.Model`。在第 12-24 行中提到了建造变压器所需的论据。
 
-从**第 40-57 行**，我们定义了编码器和解码器。在**第 60 行**，我们初始化计算逻辑的最终密集层。
+从第 40-57 行，我们定义了编码器和解码器。在第 60 行，我们初始化计算逻辑的最终密集层。
 
-模型的`call`方法在**行 62** 定义。输入是源令牌和目标令牌。我们先把 64 号线上的两个人分开。在第 68 行的**上，我们对源令牌应用编码器以获得编码器表示。接下来，在**行 69** 上，我们对目标令牌和编码器表示应用解码器。**
+模型的`call`方法在第 62 行定义。输入是源令牌和目标令牌。我们先把第 64 行上的两个人分开。在第 68 行上，我们对源令牌应用编码器以获得编码器表示。接下来，在第 69 行上，我们对目标令牌和编码器表示应用解码器。
 
-为了计算 logits，我们在解码器输出上应用最终的密集层，如第 72 行**所示。然后我们移除第 75-78** 行**上附加的 keras 遮罩。然后我们返回第 81 行**的**逻辑。**
+为了计算 logits，我们在解码器输出上应用最终的密集层，如第 72 行所示。然后我们移除第 75-78 行上附加的 keras 遮罩。然后我们返回第 81 行的逻辑。
 
-* * *
+---
 
-### [**译者**](#TOC)
+## 翻译器模块
 
 然而，我们还需要构建一些组件来训练和测试整个架构。第一个是翻译器模块，我们将需要它来执行神经机器翻译。
 
@@ -1159,7 +1180,7 @@ import tensorflow as tf
 from tensorflow.keras.layers import StringLookup
 ```
 
-在**行 1-3** 上，我们导入必要的包。
+在第 1-3 行上，我们导入必要的包。
 
 ```py
 class Translator(tf.Module):
@@ -1190,11 +1211,11 @@ class Translator(tf.Module):
 
 `Transformer`模型，经过训练后，需要一个 API 来进行推断。我们需要一个定制的翻译器，它使用经过训练的 transformer 模型，并以人类可读的字符串给出结果。
 
-在第 5 行的**上，我们定义了自定义的`tf.Module` names Translator，它将使用预先训练好的 Transformer 模型将源句子翻译成目标句子。在**第 14 行**，我们定义了源文本处理器。**
+在第 5 行上，我们定义了自定义的`tf.Module`名为`Translator`，它将使用预先训练好的`Transformer`模型将源句子翻译成目标句子。在第 14 行，我们定义了源文本处理器。
 
 在第 18-23 行上，我们定义了目标文本处理器和一个字符串查找层。字符串查找对于从令牌 id 中获取字符串非常重要。
 
-**第 26 行**定义了预应变变压器模型。**第 28 行**定义了翻译句子的最大长度。
+第 26 行定义了预应变变压器模型。第 28 行定义了翻译句子的最大长度。
 
 ```py
     def tokens_to_text(self, resultTokens):
@@ -1211,11 +1232,11 @@ class Translator(tf.Module):
         return resultText
 ```
 
-`tokens_to_text`方法是将令牌 id 转换成字符串所必需的。它接受`resultTokens`作为输入(**行 30** )。
+`tokens_to_text`方法是将令牌 id 转换成字符串所必需的。它接受`resultTokens`作为输入（第 30 行）。
 
-在第 32 行的**上，我们将令牌从索引解码为字符串。这就是使用字符串查找层的地方。**第 35-38 行**负责连接字符串并去掉空格。这是将输出字符串转换成人类可读的句子所必需的。**
+在第 32 行上，我们将令牌从索引解码为字符串。这就是使用字符串查找层的地方。第 35-38 行负责连接字符串并去掉空格。这是将输出字符串转换成人类可读的句子所必需的。
 
-处理后的文本然后在**行 41** 上返回。
+处理后的文本然后在第 41 行上返回。
 
 ```py
     @tf.function(input_signature=[tf.TensorSpec(shape=[], dtype=tf.string)])
@@ -1263,19 +1284,19 @@ class Translator(tf.Module):
         return text
 ```
 
-我们现在定义第 43 和 44 行的**翻译器的`__call__`方法。输入句子是一串源语言。我们在第 47 行**的**源句子列表上应用源文本处理器。**
+我们现在定义第 43 和 44 行的翻译器的`__call__`方法。输入句子是一串源语言。我们在第 47 行的源句子列表上应用源文本处理器。
 
-编码器输入是符号化输入，如第 49 行**所示。在**的第 51-53 行**，我们在一个空句子上应用目标文本处理器，创建开始和结束标记。开始和结束标记在**线 56 和 57** 上被分开。**
+编码器输入是符号化输入，如第 49 行所示。在第 51-53 行上，我们在一个空句子上应用目标文本处理器，创建开始和结束标记。开始和结束标记在第 56 和 57 行上被分开。
 
-我们在第 60 和 61 行的**上构建输出数组`tf.TensorArray`。我们现在迭代生成的令牌的最大数量，并从预训练的 Transformer 模型生成输出令牌 id(**第 64-80 行**)。在**行 66** 上，我们转置输出数组堆栈。在第 70 和 71 行**上，我们从转换器获得预测，并获取最后一个预测的令牌。
+我们在第 60 和 61 行上构建输出数组`tf.TensorArray`。我们现在迭代生成的令牌的最大数量，并从预训练的 Transformer 模型生成输出令牌 id（第 64-80 行）。在第 66 行上，我们转置输出数组堆栈。在第 70 和 71 行上，我们从转换器获得预测，并获取最后一个预测的令牌。
 
-我们使用`tf.argmax`从预测中获得预测的 id，并将预测的 id 写入第 75 行**和第 76 行**的输出数组中。在**行 79 和 80** 上提供了停止迭代的条件。条件是预测标记应该与结束标记匹配。
+我们使用`tf.argmax`从预测中获得预测的 id，并将预测的 id 写入第 75 行和第 76 行的输出数组中。在第 79 和 80 行上提供了停止迭代的条件。条件是预测标记应该与结束标记匹配。
 
-然后，我们将`tokens_to_text`方法应用于输出数组，并在第**行第 82 行和第 83 行**获得字符串形式的结果文本。这个结果文本在第 85 行**返回。**
+然后，我们将`tokens_to_text`方法应用于输出数组，并在第 82 行和第 83 行获得字符串形式的结果文本。这个结果文本在第 85 行返回。
 
-* * *
+---
 
-### [**训练**](#TOC)
+## 训练
 
 我们组装所有部件来训练用于神经机器翻译任务的转换器架构。培训模块内置于`train.py`中。
 
@@ -1305,7 +1326,13 @@ from pyimagesearch.rate_schedule import CustomSchedule
 from pyimagesearch.transformer import Transformer
 ```
 
-在第**行第 5-23** 行，我们定义了导入并为可重复性设置了随机种子。
+在第 5-23 行，我们定义了导入并为可重复性设置了随机种子。
+
+
+
+# 使用 TensorFlow 和 Keras 构建 Transformer 模型
+
+## 数据加载与预处理
 
 ```py
 # load data from disk
@@ -1313,15 +1340,15 @@ print(f"[INFO] loading data from {config.DATA_FNAME}...")
 (source, target) = load_data(fname=config.DATA_FNAME)
 ```
 
-**第 26 行和第 27 行**使用`load_data`方法加载数据。
+第 26 行和第 27 行使用`load_data`方法加载数据。
 
 ```py
 # split the data into training, validation, and test set
 print("[INFO] splitting the dataset into train, val, and test...")
-(train, val, test) = splitting_dataset(source=source, target=target
+(train, val, test) = splitting_dataset(source=source, target=target)
 ```
 
-一个数据集需要拆分成`train`、`val`和`test`。**第 30 行和第 31 行**正好有助于此。数据集被发送到`splitting_dataset`函数，该函数将其分割成相应的数据片段。
+一个数据集需要拆分成`train`、`val`和`test`。第 30 行和第 31 行正好有助于此。数据集被发送到`splitting_dataset`函数，该函数将其分割成相应的数据片段。
 
 ```py
 # create source text processing layer and adapt on the training
@@ -1333,7 +1360,7 @@ sourceTextProcessor = TextVectorization(
 sourceTextProcessor.adapt(train[0])
 ```
 
-**第 35-39 行**创建源文本处理器，一个`TextVectorization`层，并在源训练数据集上修改它。
+第 35-39 行创建源文本处理器，一个`TextVectorization`层，并在源训练数据集上修改它。
 
 ```py
 # create target text processing layer and adapt on the training
@@ -1345,7 +1372,7 @@ targetTextProcessor = TextVectorization(
 targetTextProcessor.adapt(train[1])
 ```
 
-**第 43-47 行**创建目标文本处理器，一个`TextVectorization`层，并适应目标训练数据集。
+第 43-47 行创建目标文本处理器，一个`TextVectorization`层，并适应目标训练数据集。
 
 ```py
 # build the TensorFlow data datasets of the respective data splits
@@ -1373,7 +1400,9 @@ testDs = make_dataset(
 )
 ```
 
-**第 50-71 行**使用`make_dataset`函数构建`tf.data.Dataset`管道。
+第 50-71 行使用`make_dataset`函数构建`tf.data.Dataset`管道。
+
+## 模型构建与编译
 
 ```py
 # build the transformer model
@@ -1403,7 +1432,9 @@ transformerModel.compile(
 )
 ```
 
-我们用自定义优化器编译模型，在第 88-93 行的上有`CustomSchedule`和`masked_loss`以及`masked_accuracy`函数。
+我们用自定义优化器编译模型，在第 88-93 行上有`CustomSchedule`和`masked_loss`以及`masked_accuracy`函数。
+
+## 模型训练
 
 ```py
 # fit the model on the training dataset
@@ -1414,7 +1445,9 @@ transformerModel.fit(
 )
 ```
 
-使用`trainDs`我们在**行 96-100** 上拟合模型。这里我们使用 Keras 提供的高效优雅的`Model.fit` API。我们还通过向 fit 方法提供`valDs`来验证培训渠道。
+使用`trainDs`我们在行 96-100 上拟合模型。这里我们使用 Keras 提供的高效优雅的`Model.fit` API。我们还通过向 fit 方法提供`valDs`来验证培训渠道。
+
+## 推理与保存
 
 ```py
 # infer on a sentence
@@ -1433,7 +1466,9 @@ tf.saved_model.save(
 )
 ```
 
-我们构建`Translator`进行推理，并在**的第 103-115 行**将其保存到磁盘。
+我们构建`Translator`进行推理，并在第 103-115 行将其保存到磁盘。
+
+## 训练输出
 
 以下是仅 25 个时期的训练脚本的输出。
 
@@ -1460,9 +1495,7 @@ Epoch 25/25
 [INFO] serialize the inference translator to disk...
 ```
 
-* * *
-
-### [**推论**](#TOC)
+## 推论
 
 现在是有趣的部分。我们将测试我们的转换器执行机器翻译任务的能力。我们在`inference.py`中构建推理脚本。
 
@@ -1471,7 +1504,7 @@ Epoch 25/25
 # python inference.py -s "input sentence"
 ```
 
-我们在第 1 行**和第 2 行**定义推理脚本的用法。
+我们在第 1 行和第 2 行定义推理脚本的用法。
 
 ```py
 # import the necessary packages
@@ -1497,7 +1530,7 @@ args = vars(ap.parse_args())
 sourceText = tf.constant(args["sentence"])
 ```
 
-**第 16 行**将输入的源句子转换成`tf.Tensor`。这对翻译器来说很重要，因为它接受`tf.Tensor`而不是字符串。
+第 16 行将输入的源句子转换成`tf.Tensor`。这对翻译器来说很重要，因为它接受`tf.Tensor`而不是字符串。
 
 ```py
 # load the translator model from disk
@@ -1517,7 +1550,7 @@ print("[INFO] english sentence: {}".format(args["sentence"]))
 print("[INFO] french translation: {}".format(translatedText))
 ```
 
-在**第 23-28 行**，我们在翻译模块上执行推理，并在终端上显示结果。
+在第 23-28 行，我们在翻译模块上执行推理，并在终端上显示结果。
 
 以下输出显示了将英语句子翻译成法语的推理。
 
@@ -1532,42 +1565,36 @@ $ python inference.py -s "i am hungry, let's get some food"
 
 你可以通过这里的拥抱界面直接看到模特并与之互动:
 
- <gradio-app space="pyimagesearch/nmt-transformer">* * *
+<gradio-app space="pyimagesearch/nmt-transformer"></gradio-app>
 
-* * *
+## 汇总
 
-## [**汇总**](#TOC)
+Transformer 博客帖子是 PyImageSearch 多个系列的高潮。我们从字母和单词（记号）开始，然后构建这些记号的表示。我们还使用这些表示来寻找记号之间的相似性，并将它们嵌入到高维空间中。
 
-Transformer 博客帖子是 PyImageSearch 多个系列的高潮。我们从字母和单词(记号)开始，然后构建这些记号的表示。我们还使用这些表示来寻找记号之间的相似性，并将它们嵌入到高维空间中。
+相同的嵌入还被传递到可以处理顺序数据的顺序模型（RNN）中。这些模型被用来构建语境，并巧妙地处理输入句子中对翻译输出句子有用的部分。这整个叙述跨越了多个博客帖子，我们非常感谢与我们一起踏上这一旅程的读者。
 
-相同的嵌入还被传递到可以处理顺序数据的顺序模型(rnn)中。这些模型被用来构建语境，并巧妙地处理输入句子中对翻译输出句子有用的部分。这整个叙述跨越了多个博客帖子，我们非常感谢与我们一起踏上这一旅程的读者。
+但是正如他们所说的，"每一个结束都是一个新的开始"，虽然 Transformer 架构和应用程序到 NLP 的旅程到此结束，但我们仍然有一些迫切的问题。
 
-但是正如他们所说的，“每一个结束都是一个新的开始”，虽然 Transformer 架构和应用程序到 NLP 的旅程到此结束，但我们仍然有一些迫切的问题。
+- 如何将此应用于图像？
+- 我们如何扩展它？
+- 我们能为各种形态制造变形金刚吗？
 
-*   如何将此应用于图像？
-*   我们如何扩展它？
-*   我们能为各种形态制造变形金刚吗？
+现在，这些问题需要自己的博文，有的需要自己的系列！那么，请告诉我们您希望我们接下来讨论的主题：
 
-现在，这些问题需要自己的博文，有的需要自己的系列！那么，请告诉我们您希望我们接下来讨论的主题:
+发推文 [@pyimagesearch](https://twitter.com/pyimagesearch) 或发电子邮件 ask.me@pyimagesearch.com
 
-发推文 [@pyimagesearch](https://twitter.com/pyimagesearch) 或发电子邮件【ask.me@pyimagesearch.com 
+## 参考文献
 
-* * *
+我们在整个系列中使用了以下参考资料：
 
-### [**参考文献**](#TOC)
+- [用变压器和 Keras 进行神经机器翻译](https://www.tensorflow.org/text/tutorials/transformer)
+- [第 13 讲：注意](https://www.youtube.com/watch?v=YAgjfMR9R_M)
+- [瓦斯瓦尼等人，2017，《注意力是你所需要的一切》](https://arxiv.org/pdf/1706.03762.pdf)
+- [马尼姆社区](https://www.manim.community/)
 
-我们在整个系列中使用了以下参考资料:
+## 引用信息
 
-*   [用变压器和 Keras 进行神经机器翻译](https://www.tensorflow.org/text/tutorials/transformer)
-*   [第 13 讲:注意](https://www.youtube.com/watch?v=YAgjfMR9R_M)
-*   [瓦斯瓦尼等人，2017，《注意力是你所需要的一切》](https://arxiv.org/pdf/1706.03762.pdf)
-*   [马尼姆社区](https://www.manim.community/)
-
-* * *
-
-### [**引用信息**](#TOC)
-
-A. R. Gosthipaty 和 R. Raha。“用 TensorFlow 和 Keras 深入研究变形金刚:第三部分”， *PyImageSearch* ，P. Chugh，S. Huot，K. Kidriavsteva，A. Thanki 编辑。，2022 年，【https://pyimg.co/9nozd 
+A. R. Gosthipaty 和 R. Raha。"用 TensorFlow 和 Keras 深入研究变形金刚：第三部分"， *PyImageSearch* ，P. Chugh，S. Huot，K. Kidriavsteva，A. Thanki 编辑。，2022 年，https://pyimg.co/9nozd
 
 ```py
 @incollection{ARG-RR_2022_DDTFK3,
@@ -1580,8 +1607,4 @@ A. R. Gosthipaty 和 R. Raha。“用 TensorFlow 和 Keras 深入研究变形金
 }
 ```
 
-* * *
-
-* * *
-
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***</gradio-app>*</gradio-app>
+**要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！**

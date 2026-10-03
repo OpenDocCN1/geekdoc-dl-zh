@@ -1,12 +1,6 @@
-<!--yml
 
-类别: 未分类
 
-日期: 2024-07-01 18:18:20
-
--->
-
-# Spring 2010: A Random Walk : ezyang’s blog
+# Spring 2010: A Random Walk : ezyang's blog
 
 > 来源：[`blog.ezyang.com/2010/05/spring-2010-a-random-walk/`](http://blog.ezyang.com/2010/05/spring-2010-a-random-walk/)
 
@@ -16,7 +10,6 @@
 
 ```
 find . \( -path '*/.*' \) -prune -o -mtime -180 -print
-
 ```
 
 结果是修改了超过一百五十万个文件。以下是（稍微）删节的版本：
@@ -52,3 +45,4 @@ find . \( -path '*/.*' \) -prune -o -mtime -180 -print
 +   最佳文件名：`./Dev/exploits/jessica_biel_naked_in_my_bed.c`
 
 经历了漫长而随机的学习之旅，涉及了许多学科、软件和自我研究。在一个月后真正专注于某个领域有一些权衡：一方面，一个月的时间确实足够深入学习任何领域（我对我的博客文章也有同样的感觉；它们是做一些小实验和过渡的借口，但没什么大作为），另一方面，这意味着我继续看到计算机科学的许多具体子领域。随着夏天即将来临，我可能会找到另一个有雄心的项目来利用我的空闲时间（或者给我现有的一些项目一些它们需要的关注）。
+

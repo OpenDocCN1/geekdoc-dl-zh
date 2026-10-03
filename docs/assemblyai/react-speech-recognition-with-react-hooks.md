@@ -1,3 +1,5 @@
+
+
 # 使用 React 挂钩进行 React 语音识别
 
 > 原文：<https://www.assemblyai.com/blog/react-speech-recognition-with-react-hooks/>
@@ -38,9 +40,9 @@ code .
 
 ## 第二步-清理
 
-从 **/src** 中删除 **App.css** 、 **App.test.js** 、 **logo.svg** 、 **reportWebVitals.js** 和 **setupTests.js**
+从`/src`中删除`App.css`、`App.test.js`、`logo.svg`、`reportWebVitals.js`和`setupTests.js`
 
-删除 **App.js** 中的所有内容，如下所示
+删除`App.js`中的所有内容，如下所示
 
 ```py
 function App() {
@@ -50,9 +52,9 @@ function App() {
 export default App 
 ```
 
-从 **index.js** 中移除`reportWebVitals();`及其导入
+从`index.js`中移除`reportWebVitals();`及其导入
 
-删除 **index.css** 中的所有内容
+删除`index.css`中的所有内容
 
 ## 步骤 3 -安装依赖项
 
@@ -323,6 +325,9 @@ assembly
 
 ## 步骤 7 -上传音频文件并检索上传 URL
 
+
+
+
 接下来，我们需要将我们的音频文件上传到 AssemblyAI API 进行转录。一旦上传，我们会收到一个包含上传 URL 的响应，我们需要将这个 URL 存储在一个状态变量中。
 
 ```py
@@ -351,7 +356,7 @@ const stopRecording = () => {
 ... 
 ```
 
-一旦我们有了这个 URL，一旦创建了一个音频文件，我们就利用`useEffect`向 API **发出一个 **POST 请求**。我们`console.log`看看结果是否有效。**
+一旦我们有了这个 URL，一旦创建了一个音频文件，我们就利用`useEffect`向 API 发出一个 POST 请求。我们`console.log`看看结果是否有效。
 
 ```py
 ...
@@ -374,17 +379,17 @@ const stopRecording = () => {
 ... 
 ```
 
-一旦你实现了这些代码，**刷新你的页面**，录制一个小的音频文件并查看控制台看看会发生什么。点击**停止**按钮几秒钟后，您应该会收到一个响应，包括您的**上传 URL** ，它现在存储在`uploadURL`中。
+一旦你实现了这些代码，**刷新你的页面**，录制一个小的音频文件并查看控制台看看会发生什么。点击**停止**按钮几秒钟后，您应该会收到一个响应，包括您的**上传 URL**，它现在存储在`uploadURL`中。
 
 ![Untitled](img/1e212ffba479ee9d326987bbf1e79bbc.png)
 
 明白了吗？酷毙了。我们继续吧。
 
-安装说明
+### 安装说明
 
-在 useEffect 钩子中包含[audioFile]的依赖数组确保了只有在 audioFile 状态改变时(在创建音频文件之后)才会发出 POST 请求。
+在`useEffect`钩子中包含`[audioFile]`的依赖数组确保了只有在`audioFile`状态改变时（在创建音频文件之后）才会发出 POST 请求。
 
-## 步骤 8 -提交音频文件进行转录
+## 步骤 8 - 提交音频文件进行转录
 
 现在我们需要将我们的`uploadURL`作为 POST 请求发送给 API，以开始转录过程。为此，现在让我们添加一个简单的按钮来处理这个问题。我们还需要创建更多的状态变量。我们的整个代码现在看起来像这样。
 
@@ -603,9 +608,15 @@ return (
 
 **为了得到最终结果**，我们需要反复按下**检查状态**按钮，直到**音频文件处理完毕**。很高兴，有一个更简单的方法来做到这一点。
 
-## 步骤 9 -自动化流程
+## 步骤 9 - 自动化流程
 
 现在代码会有很大的变化，但本质上，它会保持不变。我向你解释发生了什么变化。
+
+
+
+# React 语音识别应用
+
+## 核心代码
 
 ```py
 import MicRecorder from "mic-recorder-to-mp3"
@@ -744,11 +755,13 @@ const App = () => {
 export default App 
 ```
 
+## 工作原理
+
 你现在应该做的第一件事是再次运行应用程序。你会看到你只需要点击**开始**、**停止**，然后**提交**。现在**处理...**出现在屏幕上。过了一会儿，我们转录的文本出现了。这种神奇是怎么发生的？
 
 首先，我们添加了一个`isLoading`状态变量来检查状态是**“处理中”**还是**“完成”**。
 
-然后，我们创建了一个所谓的间隔来定期运行我们的`checkStatusHandler()`函数，以查看状态是否已经变为**“已完成”**。一旦状态变为“完成”，它将`isLoading`设置为 *false* ，将转录的文本添加到我们的`transcript`变量中，并结束间隔。
+然后，我们创建了一个所谓的间隔来定期运行我们的`checkStatusHandler()`函数，以查看状态是否已经变为**“已完成”**。一旦状态变为“完成”，它将`isLoading`设置为`false`，将转录的文本添加到我们的`transcript`变量中，并结束间隔。
 
 ```py
  // Periodically check the status of the Transcript
@@ -775,6 +788,6 @@ export default App
 
 有大量的项目想法可以利用语音识别的能力。看看这些视频中的一些想法吧！
 
-1.  [自动总结你的讲座](https://www.assemblyai.com/blog/python-project-lecture-summaries/)
-2.  [自动发布你说的最后一句话](https://www.youtube.com/watch?v=UTRtdIq2xCs)
-3.  [自动实时转录电话通话](https://www.youtube.com/watch?v=3XmtJgWcOT0&t=2s)
+1. [自动总结你的讲座](https://www.assemblyai.com/blog/python-project-lecture-summaries/)
+2. [自动发布你说的最后一句话](https://www.youtube.com/watch?v=UTRtdIq2xCs)
+3. [自动实时转录电话通话](https://www.youtube.com/watch?v=3XmtJgWcOT0&t=2s)

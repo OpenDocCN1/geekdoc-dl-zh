@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:29
-
--->
 
 # Arcadia Rising 海报：ezyang 的博客
 

@@ -1,3 +1,4 @@
+
 # 用 OpenCV 和 Python 计算图像的“丰富度”
 
 > 原文：<https://pyimagesearch.com/2017/06/05/computing-image-colorfulness-with-opencv-and-python/>
@@ -6,7 +7,7 @@
 
 今天这篇博文的灵感来自于我在 Twitter 上收到的一个 PyImageSearch 读者的问题， [@makingyouthink](https://twitter.com/makinguthinkcom) 。
 
-转述一下我自己和@makingyouthink 交换的[推文，问题是:](https://twitter.com/makinguthinkcom/status/847979814472605698)
+转述一下我自己和@makingyouthink交换的[推文，问题是:](https://twitter.com/makinguthinkcom/status/847979814472605698)
 
 > 你见过测量自然图像色彩的 Python 实现吗(Hasler 和 Süsstrunk，2003)？
 > 
@@ -36,13 +37,13 @@
 
 在他们的论文中，Hasler 和 Süsstrunk 首先让 20 名非专业参与者按照 1-7 的颜色等级给图片打分。这项调查是在一组 84 张图片上进行的。标度值为:
 
-1.  不丰富多彩
-2.  略带色彩
-3.  色彩适中
-4.  色彩一般
-5.  相当丰富多彩
-6.  非常丰富多彩
-7.  极其丰富多彩
+1. 不丰富多彩
+2. 略带色彩
+3. 色彩适中
+4. 色彩一般
+5. 相当丰富多彩
+6. 非常丰富多彩
+7. 极其丰富多彩
 
 为了设置基线，作者向参与者提供了 4 幅示例图像以及它们对应的从 1 到 7 的色彩值。
 
@@ -56,13 +57,9 @@
 
 ![yb = \frac{1}{2}(R + G) - B](img/3b0ed4def6f6b2768af217f1fc4ee741.png "yb = \frac{1}{2}(R + G) - B")
 
-以上两个等式显示了对手颜色空间表示，其中 R 是红色，G 是绿色，B 是蓝色。在第一个等式中，![rg](img/29bdf9708b5a4dc23a29a9afbab0123d.png "rg")
+以上两个等式显示了对手颜色空间表示，其中 R 是红色，G 是绿色，B 是蓝色。在第一个等式中，![rg](img/29bdf9708b5a4dc23a29a9afbab0123d.png "rg")是红色通道和绿色通道的差值。在第二个等式中，![yb](img/81079b3401dca3fccc29ce630c887fd1.png "yb")表示红色和绿色通道总和的一半减去蓝色通道。
 
-is the difference of the Red channel and the Green channel. In the second equation, ![yb](img/81079b3401dca3fccc29ce630c887fd1.png "yb")is represents half of the sum of the Red and Green channels minus the Blue channel.
-
-接下来，标准差(![\sigma_{rgyb}](img/59ae366ca31df65767eb3f16c90c4b18.png "\sigma_{rgyb}")
-
-) and mean (![\mu_{rgyb}](img/c6202bf6c69f54cfdc5da67cfebbfb69.png "\mu_{rgyb}")) are computed before calculating the final colorfulness metric, ![C](img/7852c8853a7958057557b495c64dba38.png "C").
+接下来，标准差(![\sigma_{rgyb}](img/59ae366ca31df65767eb3f16c90c4b18.png "\sigma_{rgyb}"))和平均值(![\mu_{rgyb}](img/c6202bf6c69f54cfdc5da67cfebbfb69.png "\mu_{rgyb}"))在计算最终色彩度量![C](img/7852c8853a7958057557b495c64dba38.png "C")之前被计算。
 
 ![\sigma_{rgyb} = \sqrt{\sigma_{rg}^2 + \sigma_{yb}^2}](img/ecbf040c91961882b733a15f19846584.png "\sigma_{rgyb} = \sqrt{\sigma_{rg}^2 + \sigma_{yb}^2}")
 
@@ -80,11 +77,11 @@ is the difference of the Red channel and the Green channel. In the second equati
 
 在本节中，我们将:
 
-*   导入我们必需的 Python 包。
-*   解析我们的命令行参数。
-*   遍历数据集中的所有图像，并计算相应的色彩度量。
-*   根据图像的色彩对其进行分类。
-*   在[蒙太奇](https://pyimagesearch.com/2017/05/29/montages-with-opencv/)中显示“最丰富多彩”和“最不丰富多彩”的图像。
+* 导入我们必需的 Python 包。
+* 解析我们的命令行参数。
+* 遍历数据集中的所有图像，并计算相应的色彩度量。
+* 根据图像的色彩对其进行分类。
+* 在[蒙太奇](https://pyimagesearch.com/2017/05/29/montages-with-opencv/)中显示“最丰富多彩”和“最不丰富多彩”的图像。
 
 首先打开您最喜欢的文本编辑器或 IDE，创建一个名为`colorfulness.py`的新文件，并插入以下代码:
 
@@ -96,7 +93,6 @@ import numpy as np
 import argparse
 import imutils
 import cv2
-
 ```
 
 **第 2-7 行**导入我们需要的 Python 包。
@@ -105,7 +101,6 @@ import cv2
 
 ```py
 $ pip install --upgrade imutils
-
 ```
 
 ***注意:**如果你正在使用 Python 虚拟环境(正如我所有的 [OpenCV 安装教程](https://pyimagesearch.com/opencv-tutorials-resources-guides/)所做的)，确保你首先使用`workon`命令访问你的虚拟环境，然后安装/升级* `imutils` *。*
@@ -133,7 +128,6 @@ def image_colorfulness(image):
 
 	# derive the "colorfulness" metric and return it
 	return stdRoot + (0.3 * meanRoot)
-
 ```
 
 **第 9 行**定义了`image_colorfulness`函数，该函数将一个`image`作为唯一的参数，并返回上一节中描述的颜色度量。
@@ -164,7 +158,6 @@ ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--images", required=True,
 	help="path to input directory of images")
 args = vars(ap.parse_args())
-
 ```
 
 这里我们只需要一个命令行参数，`--images`，它是驻留在您机器上的图像目录的路径。
@@ -190,7 +183,6 @@ for imagePath in paths.list_images(args["images"]):
 
 	# add the image and colorfulness metric to the results list
 	results.append((image, C))
-
 ```
 
 **第 38 行**初始化一个列表`results`，它将保存一个包含图像路径和图像的相应色彩的 2 元组。
@@ -213,9 +205,9 @@ for imagePath in paths.list_images(args["images"]):
 
 这正是我们接下来要做的，我们将:
 
-*   根据相应的色彩度量对图像进行分类。
-*   确定 25 幅色彩最丰富的图片和 25 幅色彩最不丰富的图片。
-*   以蒙太奇的方式展示我们的结果。
+* 根据相应的色彩度量对图像进行分类。
+* 确定 25 幅色彩最丰富的图片和 25 幅色彩最不丰富的图片。
+* 以蒙太奇的方式展示我们的结果。
 
 现在让我们着手处理这三项任务:
 
@@ -227,7 +219,6 @@ print("[INFO] displaying results...")
 results = sorted(results, key=lambda x: x[1], reverse=True)
 mostColor = [r[0] for r in results[:25]]
 leastColor = [r[0] for r in results[-25:]][::-1]
-
 ```
 
 在第 59 行的**上，我们利用 [Python Lambda 表达式](https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions)对`results`进行逆序排序(根据它们的颜色度量)。**
@@ -238,14 +229,15 @@ leastColor = [r[0] for r in results[-25:]][::-1]
 
 现在，我们可以使用我们上周学过的的`build_montages`函数来可视化`mostColor`和`leastColor`图像。
 
+
+
 ```py
 # construct the montages for the two sets of images
 mostColorMontage = build_montages(mostColor, (128, 128), (5, 5))
 leastColorMontage = build_montages(leastColor, (128, 128), (5, 5))
-
 ```
 
-最丰富多彩和最不丰富多彩的蒙太奇分别建立在第 64 行和第 65 行上。这里我们指出蒙太奇中的所有图像将被调整到 128 x 128，并且将有 5 列 5 行的图像。
+最丰富多彩和最不丰富多彩的蒙太奇分别建立在第 64 行和第 65 行上。这里我们指出蒙太奇中的所有图像将被调整到 `128 x 128`，并且将有 `5` 列 `5` 行的图像。
 
 现在我们已经组装好了蒙太奇，我们将在屏幕上显示每个蒙太奇。
 
@@ -254,35 +246,33 @@ leastColorMontage = build_montages(leastColor, (128, 128), (5, 5))
 cv2.imshow("Most Colorful", mostColorMontage[0])
 cv2.imshow("Least Colorful", leastColorMontage[0])
 cv2.waitKey(0)
-
 ```
 
 在第 68 行和第 69 行，我们在一个单独的窗口中显示每个剪辑。
 
-第 70 行**上的`cv2.waitKey`调用暂停了我们脚本的执行，直到我们选择了一个当前活动的窗口。当按键时，窗口关闭，脚本退出。**
+第 70 行上的`cv2.waitKey`调用暂停了我们脚本的执行，直到我们选择了一个当前活动的窗口。当按键时，窗口关闭，脚本退出。
 
 ### 图像色彩结果
 
-现在让我们使用这个脚本，看看结果。今天我们将使用流行的 [UKBench 数据集](http://vis.uky.edu/~stewe/ukbench/)的一个样本(1000 张图片)，这是一个包含日常物品的图片集。
+现在让我们使用这个脚本，看看结果。今天我们将使用流行的 [UKBench 数据集](http://vis.uky.edu/~stewe/ukbench/)的一个样本（`1000` 张图片），这是一个包含日常物品的图片集。
 
 我们的目标是按照最丰富多彩和最不丰富多彩对图像进行排序。
 
-要运行该脚本，启动终端并执行以下命令:
+要运行该脚本，启动终端并执行以下命令：
 
 ```py
 $ python colorfulness.py --images ukbench_sample
-
 ```
 
 ![](img/af7881b139bfd6b7067330c91035ee10.png)
 
 **Figure 1:** *(Left)* Least colorful images. *(Right)* Most colorful images.
 
-请注意，我们的图像色彩度量已经很好地将本质上是黑白的非彩色图像*(左)*与充满活力的“彩色”图像*(右)*分离开来。
+请注意，我们的图像色彩度量已经很好地将本质上是黑白的非彩色图像*（左）*与充满活力的“彩色”图像*（右）*分离开来。
 
 ## 摘要
 
-在今天的博文中，我们学习了如何使用 Hasler 和 Süsstrunk 在他们 2003 年的论文*测量自然图像的色彩中详述的方法来计算图像的“色彩”。*
+在今天的博文中，我们学习了如何使用 Hasler 和 Süsstrunk 在他们 2003 年的论文*测量自然图像的色彩*中详述的方法来计算图像的“色彩”。
 
 他们的方法是基于对手色彩空间中像素亮度值的平均值和标准偏差。这一指标是通过检查实验指标和参与者在研究中赋予图像的色彩之间的*相关性*得出的。
 

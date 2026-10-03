@@ -1,3 +1,5 @@
+
+
 # 人工智能如何帮助世界减少碳排放
 
 > 原文：<https://pub.towardsai.net/how-artificial-intelligence-could-help-the-world-reduce-carbon-emissions-4b6712a8a48b?source=collection_archive---------3----------------------->
@@ -6,7 +8,7 @@
 
 这就是人工智能如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-## 敦促企业和政府关注人工智能，以防止气候变化的最严重影响。
+## 敦促企业和政府关注人工智能，以防止气候变化的最严重影响
 
 众所周知，世界正面临气候危机。碳排放量逐年攀升，地球变得越来越暖。
 
@@ -20,7 +22,7 @@
 
 这就是人工智能如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 人工智能如何帮助减少碳排放
+## 人工智能如何帮助减少碳排放
 
 人工智能已经对直接涉及能源生产和消费的行业产生了巨大影响。这包括电力部门和石油天然气行业。
 
@@ -32,13 +34,13 @@
 
 同样值得注意的是，人工智能在未来有潜力做更多的事情。例如，它可以帮助解决其他环境问题，包括保护生物多样性、水质和污染。
 
-让我们来看看人工智能可以对减排产生重大影响的主要行业:
+让我们来看看人工智能可以对减排产生重大影响的主要行业：
 
 ![](img/12342e86f48901a4b2773a223fe553c5.png)
 
 这就是 AI 如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 运输
+### 运输
 
 人工智能技术已经在交通领域得到了大规模应用，例如，它们可以帮助交通基础设施的规划和调度。
 
@@ -52,11 +54,11 @@
 
 这就是人工智能如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 无人驾驶汽车排放更少
+### 无人驾驶汽车排放更少
 
 自动驾驶汽车代表着帮助减少碳排放的最大机会之一。
 
-比如**当**我们有对人类司机有严格规定的地方，公司就会用自动驾驶车辆运送员工。
+比如当我们有对人类司机有严格规定的地方，公司就会用自动驾驶车辆运送员工。
 
 这一交通模式的突破性变化将有助于减少碳排放，因为它不再需要员工开车。
 
@@ -68,7 +70,7 @@
 
 这就是 AI 如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 制造业和建筑业
+### 制造业和建筑业
 
 使用人工智能来优化制造和建筑也有很大的机会。
 
@@ -86,7 +88,7 @@
 
 这就是人工智能如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 通过优化可再生能源减少碳排放
+### 通过优化可再生能源减少碳排放
 
 随着人工智能技术的不断改进，它们也将变得更具成本效益和效率，并可用于优化可再生能源生产。
 
@@ -102,7 +104,7 @@
 
 这就是人工智能如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 食品供应链和农业
+### 食品供应链和农业
 
 人工智能还可以帮助优化食品供应链，减少农业造成的碳排放。
 
@@ -120,7 +122,7 @@
 
 这就是人工智能如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 通过使用智能设备和物联网
+### 通过使用智能设备和物联网
 
 智能设备和物联网日益融入我们的日常生活。从智能手机到恒温器和笔记本电脑，一系列联网设备可用于自动化任务或监控环境。
 
@@ -136,7 +138,7 @@
 
 这就是人工智能如何重新想象气候变化和碳排放——来源:[我的稳定扩散创作](https://www.instagram.com/mystablediffusioncreations/)。
 
-# 结论
+## 结论
 
 正如我们所见，人工智能有可能在许多方面帮助减少碳排放。
 
@@ -148,7 +150,7 @@
 
 企业、政府和我们每个人都必须立即开始利用这些技术。
 
-# 你可能想读的其他文章。
+## 你可能想读的其他文章
 
 *   [**快速浏览稳定扩散开源架构的引擎盖下。**](https://medium.com/codex/a-quick-look-under-the-hood-of-stable-diffusion-open-source-architecture-2f07fc1e729)
 *   [**我们正在见证人工智能的下一次进化吗？**](/are-we-witnessing-the-next-evolution-of-artificial-intelligence-264f251ea06d)
@@ -156,12 +158,13 @@
 *   [**这 9 篇研究论文正在改变我今年对人工智能的看法。**](https://medium.com/illumination/these-9-research-papers-are-changing-how-i-see-artificial-intelligence-this-year-cd8ba548f785)
 *   [](/5-very-practical-ways-ai-can-help-to-improve-your-companys-productivity-f4d5dcd0b30c)**5 个非常实用的方法可以帮助你提高公司的生产力**
 
-# **你愿意支持我吗？**
+## 你愿意支持我吗？
 
-**为了获得无限的故事，你还可以考虑注册[](https://medium.com/@jairribeiro/membership)**成为中等会员，只需 5 美元。此外，如果您使用我的链接* [*注册*](https://medium.com/@jairribeiro/membership) *，我将收到一小笔佣金(无需您额外付费)。****
+为了获得无限的故事，你还可以考虑注册[成为中等会员](https://medium.com/@jairribeiro/membership)，只需 5 美元。此外，如果您使用我的链接[注册](https://medium.com/@jairribeiro/membership)，我将收到一小笔佣金（无需您额外付费）。
 
-***[](https://medium.com/@jairribeiro/membership) [## 通过我的推荐链接加入媒体- Jair Ribeiro
+[通过我的推荐链接加入媒体 - Jair Ribeiro](https://medium.com/@jairribeiro/membership)
 
-### 阅读我分享的每一个故事(以及媒体上成千上万的其他作者)。你的会员费直接支持其他…
+### 阅读我分享的每一个故事（以及媒体上成千上万的其他作者）。你的会员费直接支持其他…
 
-medium.com](https://medium.com/@jairribeiro/membership)***
+medium.com
+

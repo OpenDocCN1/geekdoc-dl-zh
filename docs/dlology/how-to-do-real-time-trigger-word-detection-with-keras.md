@@ -1,10 +1,9 @@
+
 # 如何使用 Keras 进行实时触发词检测
 
 > 原文：<https://www.dlology.com/blog/how-to-do-real-time-trigger-word-detection-with-keras/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/) 4 年 10 个月前
-
-([评论](/blog/how-to-do-real-time-trigger-word-detection-with-keras/#disqus_thread))
+发帖人：[程维](/blog/author/Chengwei/) 4 年 10 个月前（[评论](/blog/how-to-do-real-time-trigger-word-detection-with-keras/#disqus_thread)）
 
 ![on air](img/cd463a19e8142a01756f214604c7fb53.png)
 
@@ -20,7 +19,7 @@ Coursera 课程中展示了大量的背景信息。如果你是新手，不要�
 
 ## 准备训练数据集
 
-为了简单起见，我们把单词“**激活**作为我们的触发词。
+为了简单起见，我们把单词“激活”作为我们的触发词。
 
 训练数据集需要尽可能与真实的测试环境相似。例如，在训练期间，模型需要暴露于语音中的非触发单词和背景噪声，因此当我们说其他单词或只有背景噪声时，它不会生成触发信号。
 
@@ -28,25 +27,23 @@ Coursera 课程中展示了大量的背景信息。如果你是新手，不要�
 
 我们创造了它们！
 
-首先，我们有三种录音，
+首先，我们有三种录音：
 
-1.不同背景的录音。它们可能只是简单的两个背景噪音片段，每个 10 秒钟，咖啡店和起居室。
+1. 不同背景的录音。它们可能只是简单的两个背景噪音片段，每个 10 秒钟，咖啡店和起居室。
+2. 触发词“激活”的录音。它们可能只是你用不同的语调把这个词说了 10 遍，每次 1 秒钟。
+3. 负面词汇的录音。它们可能是你在说其他的词，比如“宝贝”、“咖啡”，每段录音一秒钟。
 
-2.触发词“激活”的录音。他们可能只是你用不同的语调把这个词说了 10 遍，每次 1 秒钟。
-
-3.负面词汇的录音。他们可能是你在说其他的词，比如“宝贝”，“咖啡”，每段录音一秒钟。
-
-这是生成训练输入音频剪辑的步骤，
+这是生成训练输入音频剪辑的步骤：
 
 *   随机选取一个 10 秒钟的背景音频剪辑
 *   随机**叠加** 0-4 个“激活”的音频片段到这个 10 秒的片段中
 *   随机**叠加** 0-2 个负面词汇的音频片段到这个 10 秒的片段中
 
-我们选择**叠加**,因为我们想把口语和背景噪音混合起来，听起来更真实。
+我们选择**叠加**，因为我们想把口语和背景噪音混合起来，听起来更真实。
 
 对于输出标签，我们希望它表示某人是否刚刚说完“激活”。
 
-我们首先将输出标签的所有时间步长初始化为“0”。然后，对于我们覆盖的每个“激活”,我们还通过将后续的 50 个时间步长分配为“1”来更新目标标签。
+我们首先将输出标签的所有时间步长初始化为“0”。然后，对于我们覆盖的每个“激活”，我们还通过将后续的 50 个时间步长分配为“1”来更新目标标签。
 
 为什么我们有 50 个时间步长“1”？
 
@@ -56,11 +53,11 @@ Coursera 课程中展示了大量的背景信息。如果你是新手，不要�
 
 ![target label diagram](img/1612c7fee5b90a86ecd26ddd0ecce5d4.png)
 
-*学分:Coursera - deeplearning.ai*
+*学分：Coursera - deeplearning.ai*
 
 对于我们插入了“激活”、“无辜”、“激活”、“宝贝”的片段。请注意，阳性标签“1”仅与阳性单词相关联。
 
-绿色/蓝色图是声谱图，是声波随时间变化的频率表示。x 轴是时间，y 轴是频率。颜色越黄/亮，特定频率越活跃(响亮)。
+绿色/蓝色图是声谱图，是声波随时间变化的频率表示。x 轴是时间，y 轴是频率。颜色越黄/亮，特定频率越活跃（响亮）。
 
 我们的输入数据将是每个生成音频的声谱图数据。目标将是我们之前创建的标签。
 
@@ -70,7 +67,7 @@ Coursera 课程中展示了大量的背景信息。如果你是新手，不要�
 
 ![trigger word model](img/10a794e8acf29e964c3ca6bb410e46de.png)
 
-1D 卷积步长输入频谱图的 5511 时间步长(10 秒)，输出 1375 步长输出。它提取低级音频特征，类似于 2D 卷积提取图像特征的方式。还通过减少时间步长的数量来帮助加速模型。
+1D 卷积步长输入频谱图的 5511 时间步长（10 秒），输出 1375 步长输出。它提取低级音频特征，类似于 2D 卷积提取图像特征的方式。还通过减少时间步长的数量来帮助加速模型。
 
 两个 GRU 层从左到右读取输入序列，最终使用密集的+乙状结肠层进行预测。乙状结肠使每个标签的范围在 0~1 之间。为 1，对应刚才用户说“激活”。
 
@@ -90,7 +87,7 @@ Coursera 课程中展示了大量的背景信息。如果你是新手，不要�
 
 我们还添加了静音检测机制，以便在响度低于阈值时跳过预测，这可以节省一些计算能力。
 
-**让我们看看如何构建它，**
+**让我们看看如何构建它：**
 
 输入的 10 秒音频每 0.5 秒更新一次。这意味着每 0.5 秒，最老的 0.5 秒音频块将被丢弃，新的 0.5 秒音频将被移入。该模型的工作是判断在新的 0.5 秒音频块中是否检测到新的触发字。
 
@@ -104,13 +101,11 @@ Coursera 课程中展示了大量的背景信息。如果你是新手，不要�
 
 下面是 **pyaudio** 库的回调代码，在回调函数中我们发送一个队列通知模型在主线程中处理数据。
 
-当你运行它时，它每 0.5 秒输出 3 个字符中的一个。
+当你运行它时，它每 0.5 秒输出 3 个字符中的一个：
 
-“-”表示沉默，
-
-"."意味着不是沉默和没有触发词，
-
-“1”表示检测到新的触发字。
+- “-”表示沉默，
+- “.”意味着不是沉默和没有触发词，
+- “1”表示检测到新的触发字。
 
 ```py
 --.--......-1----.-..--...-1---..-------..1---------..-1---------.----.--------.----.---.--.-.------------.
@@ -122,28 +117,28 @@ Coursera 课程中展示了大量的背景信息。如果你是新手，不要�
 
 本文演示了如何使用 Keras 深度学习框架从头开始构建一个实时触发词检测器。
 
-**以下是你应该记住的:**
+**以下是你应该记住的：**
 
-*   数据合成是为语音问题创建大型训练集的有效方法，特别是触发单词检测。
-*   在将音频数据传送到 RNN、GRU 或 LSTM 之前，使用声谱图和可选的 1D conv 层是常见的预处理步骤。
-*   可以使用端到端深度学习方法来构建非常有效的触发词检测系统。
-*   深度学习模型预测需要时间。它异步处理来自输入音频流的音频数据,以避免中断音频流。
-*   滑动/移动输入窗口是减少延迟的有效方法。
+* 数据合成是为语音问题创建大型训练集的有效方法，特别是触发单词检测。
+* 在将音频数据传送到 RNN、GRU 或 LSTM 之前，使用声谱图和可选的 1D conv 层是常见的预处理步骤。
+* 可以使用端到端深度学习方法来构建非常有效的触发词检测系统。
+* 深度学习模型预测需要时间。它异步处理来自输入音频流的音频数据，以避免中断音频流。
+* 滑动/移动输入窗口是减少延迟的有效方法。
 
 **延伸阅读**
 
-[嘿 Siri:苹果个人助理的 DNN 语音触发装置](https://machinelearning.apple.com/2017/10/01/hey-siri.html)
+[嘿 Siri：苹果个人助理的 DNN 语音触发装置](https://machinelearning.apple.com/2017/10/01/hey-siri.html)
 
-[触发词检测讲座- Coursera](https://www.coursera.org/learn/nlp-sequence-models/lecture/Li4ts/trigger-word-detection)
+[触发词检测讲座 - Coursera](https://www.coursera.org/learn/nlp-sequence-models/lecture/Li4ts/trigger-word-detection)
 
 现在，从 [my GitHub repo](https://github.com/Tony607/Keras-Trigger-Word) 获取完整的源代码，构建一个令人敬畏的触发字应用程序。
 
-*   标签:
-*   [深度学习](/blog/tag/deep-learning/)，
-*   [keras](/blog/tag/keras/) ,
-*   [教程](/blog/tag/tutorial/)
+* 标签：
+* [深度学习](/blog/tag/deep-learning/)，
+* [keras](/blog/tag/keras/)，
+* [教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/how-to-do-real-time-trigger-word-detection-with-keras/&text=How%20to%20do%20Real%20Time%20Trigger%20Word%20Detection%20with%20Keras) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/how-to-do-real-time-trigger-word-detection-with-keras/)
 
-*   [←如何使用 Keras 生成真实的 yelp 餐厅评论](/blog/how-to-generate-realistic-yelp-restaurant-reviews-with-keras/)
-*   [如何利用深度学习诊断电机的健康状况→](/blog/try-this-model-to-quickly-tell-if-it-is-a-faulty-motor-by-listening/)
+* [←如何使用 Keras 生成真实的 yelp 餐厅评论](/blog/how-to-generate-realistic-yelp-restaurant-reviews-with-keras/)
+* [如何利用深度学习诊断电机的健康状况→](/blog/try-this-model-to-quickly-tell-if-it-is-a-faulty-motor-by-listening/)

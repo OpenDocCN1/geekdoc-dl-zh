@@ -1,3 +1,4 @@
+
 # 如何用一个模型预测多个变量？还有为什么！
 
 > 原文：<https://pub.towardsai.net/how-to-predict-multiple-variables-with-one-model-and-why-31e6a8efc09e?source=collection_archive---------6----------------------->
@@ -14,15 +15,15 @@ www.kaggle.com](https://www.kaggle.com/code/peremartramanonellas/guide-multiple-
 
 图片由[内森·杜姆劳](https://unsplash.com/ja/@nate_dumlao?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)在 [Unsplash](https://unsplash.com/es/s/fotos/two-ways?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 拍摄
 
-当我们开始使用 TensorFlow 时，我们通常使用顺序格式通过 Keras 库创建模型。
+当我们开始使用 `TensorFlow` 时，我们通常使用顺序格式通过 `Keras` 库创建模型。
 
 有了序列模型，我们可以解决深度学习各个领域的很多问题。无论是图像识别或分类、自然语言处理，还是序列预测……它们都是强大到足以用于大多数问题的模型。
 
-**但是有时我们需要在 TensorFlow 中使用 Keras。因此，我们可以使用 API 来创建模型**，这为我们打开了一个广阔的世界，提供了更多使用顺序模型时所没有的可能性。
+**但是有时我们需要在 `TensorFlow` 中使用 `Keras`。因此，我们可以使用 API 来创建模型**，这为我们打开了一个广阔的世界，提供了更多使用顺序模型时所没有的可能性。
 
 在本文中，**我们将看到一个模型的创建，它能够使用相同的数据和相同的学习过程预测两个不同的变量**，共享大部分层。
 
-也就是说，我们将创建一个具有两层分支的多输出模型。正如我们在图像中看到的:
+也就是说，我们将创建一个具有两层分支的多输出模型。正如我们在图像中看到的：
 
 ![](img/5f3e04c2dfbf29466f62b756d1e6cb9e.png)
 
@@ -34,11 +35,11 @@ www.kaggle.com](https://www.kaggle.com/code/peremartramanonellas/guide-multiple-
 
 # 简要介绍数据和解决的问题。
 
-我使用了一个包含葡萄酒信息的 Kaggle 数据集。它们是表格格式的数据，有 11 列可以被认为是特性，两列是我们的标签。
+我使用了一个包含葡萄酒信息的 `Kaggle` 数据集。它们是表格格式的数据，有 11 列可以被认为是特性，两列是我们的标签。
 
-作为第一个标签，我选择了葡萄酒的质量(quality)，从 0 到 9。我决定把它当作一个回归变量，而不是一个分类变量。既然是显示酒变好的变量。
+作为第一个标签，我选择了葡萄酒的质量（`quality`），从 0 到 9。我决定把它当作一个回归变量，而不是一个分类变量。既然是显示酒变好的变量。
 
-第二个标签是葡萄酒的种类(type)，表示葡萄酒是白葡萄酒还是红葡萄酒。这显然是一个分类变量。
+第二个标签是葡萄酒的种类（`type`），表示葡萄酒是白葡萄酒还是红葡萄酒。这显然是一个分类变量。
 
 ![](img/636d8045d9ec0a5d1388bb105825dc3e.png)
 
@@ -81,7 +82,7 @@ model.compile(optimizer=optimizer,
 
 另一方面，它们的调整成本更高，因为，例如，更难找到对所有变量都最优的学习率。
 
-本文是关于 TensorFlow 和 Keras 中的高级主题的系列文章的一部分，**如果您喜欢，可以考虑关注我的** [**中的**](https://medium.com/@peremartra) 以获取关于新文章的更新。当然，也欢迎你在 [**LinkedIn**](https://www.linkedin.com/in/pere-martra-0310631) 上**与我连线。**
+本文是关于 `TensorFlow` 和 `Keras` 中的高级主题的系列文章的一部分，**如果您喜欢，可以考虑关注我的** [**中的**](https://medium.com/@peremartra) 以获取关于新文章的更新。当然，也欢迎你在 [**LinkedIn**](https://www.linkedin.com/in/pere-martra-0310631) 上**与我连线。**
 
 ![Pere Martra](img/92b0a2efbdea5f262a3b203de380857b.png)
 

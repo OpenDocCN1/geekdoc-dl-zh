@@ -1,8 +1,9 @@
+
 # 深度学习论文摘要-流式 ASR 和摘要
 
 > 原文：<https://www.assemblyai.com/blog/deep-learning-paper-recap-streaming-asr-summarization/>
 
-本周的深度学习论文摘要是 [*通过提取 CTC 和 RNN-T 模型的集合*](https://arxiv.org/pdf/2104.14346.pdf) 和 [*BRIO:给抽象概括带来秩序*](https://arxiv.org/pdf/2203.16804v1.pdf) 来弥合流式和非流式 ASR 系统之间的差距
+本周的深度学习论文摘要是[*通过提取 CTC 和 RNN-T 模型的集合*](https://arxiv.org/pdf/2104.14346.pdf)和[*BRIO:给抽象概括带来秩序*](https://arxiv.org/pdf/2203.16804v1.pdf)来弥合流式和非流式 ASR 系统之间的差距。
 
 ## 通过提取 CTC 和 RNN-T 模型的集合来弥合流式和非流式 ASR 系统之间的差距
 
@@ -10,8 +11,7 @@
 
 流式模型通常被限制为随意的，没有未来的上下文，并且还遭受更高的单词错误率。[本文](https://arxiv.org/pdf/2104.14346.pdf)弥合了流模式和非流模式之间的差距。
 
-论文中描述的学生模型在先前工作的流模型的基础上有了很大的改进。对于新的语言模型，[单词错误率(WER)](https://www.assemblyai.com/blog/word-error-rate/) 在西班牙语上降低了 41%，在葡萄牙语上降低了 27%，在法语上降低了 13%。
-
+论文中描述的学生模型在先前工作的流模型的基础上有了很大的改进。对于新的语言模型，[单词错误率(WER)](https://www.assemblyai.com/blog/word-error-rate/)在西班牙语上降低了 41%，在葡萄牙语上降低了 27%，在法语上降低了 13%。
 
 ![](img/7fcf30237505e899aa5d01202afc6b33.png)
 
@@ -19,7 +19,7 @@
 
 ### 主要发现
 
-使用至少一个 CTC 老师导致学生 wer 较低。例如，接受过 CTC 模型培训的 RNN-T 学生比接受过 RNN-T 教师培训的学生表现更好。将 CTC 和 RNN-T 结合使用效果最佳。
+使用至少一个 CTC 老师导致学生 `wer` 较低。例如，接受过 CTC 模型培训的 RNN-T 学生比接受过 RNN-T 教师培训的学生表现更好。将 CTC 和 RNN-T 结合使用效果最佳。
 
 RNN-T 学生模型胜过他们的 CTC 老师。在 CTC 老师的指导下，RNN-T 学生模型较少出现删除错误。
 
@@ -39,9 +39,10 @@ RNN-T 学生模型胜过他们的 CTC 老师。在 CTC 老师的指导下，RNN-
 
 [本文](https://arxiv.org/pdf/2203.16804v1.pdf)提出了一种训练方法，在该方法中，不同的候选人根据他们的素质被分配概率质量。
 
-这种方法赋予模型双重角色:
+这种方法赋予模型双重角色：
 
 *   作为生成模型(使用 MLE 训练)，它以自回归方式生成输出摘要。
+
 *   作为一个评估模型(使用对比损失进行训练)，它可以用于对候选人的质量进行评分。
 
 ![](img/4fdbc1abf443974fcbf76c5a255c0c63.png)

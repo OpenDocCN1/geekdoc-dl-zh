@@ -1,8 +1,10 @@
+
+
 # 数据协作变得更加容易
 
 > 原文：<https://pub.towardsai.net/data-collaboration-made-easier-b0bfbeab48f1?source=collection_archive---------3----------------------->
 
-## [创新](https://towardsai.net/p/category/innovation)，[新闻](https://towardsai.net/p/category/news)，[科技](https://towardsai.net/p/category/technology)
+## 创新、新闻、科技
 
 ## 一种数据协作工具，无需任何 IT 提升即可消除小型团队的数据混乱
 
@@ -26,7 +28,7 @@ www.linkedin.com](https://www.linkedin.com/in/logan-havern-53473a101/)
 
 ![](img/ee225317d1070a359272b10b54c529d3.png)
 
-如你所见，目前，我有两个数据集细节:员工和英国 2018 航班。如果你有几个数据细节，应用程序提供了一个搜索栏，让我们的生活更加轻松
+如你所见，目前，我有两个数据集细节：员工和英国 2018 航班。如果你有几个数据细节，应用程序提供了一个搜索栏，让我们的生活更加轻松。
 
 ## 创建表格
 
@@ -91,3 +93,4 @@ www.linkedin.com](https://www.linkedin.com/in/logan-havern-53473a101/)
 ### 我相信教学是最好的学习方式。技术作家在媒体的最大出版物的启动，走向人工智能&…
 
 www.linkedin.com](https://www.linkedin.com/in/sujan-shirol/)
+

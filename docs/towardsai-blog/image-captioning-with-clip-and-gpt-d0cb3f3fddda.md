@@ -1,3 +1,4 @@
+
 # 带剪辑和 GPT 的图像字幕
 
 > 原文：<https://pub.towardsai.net/image-captioning-with-clip-and-gpt-d0cb3f3fddda?source=collection_archive---------0----------------------->
@@ -23,11 +24,13 @@
 生成的标题:学生们正在观赏樱花
 
 在这种情况下，研究人员使用 CLIP 来完成这项任务。如果你不熟悉 CLIP 是如何工作的，或者为什么它如此神奇，我强烈邀请你阅读我写的许多文章中的一篇。简而言之，CLIP 通过将两种类型的数据编码到一个相似的表示中来将图像和文本链接起来，以便进行比较。这就像用一段简短的摘要来比较电影和书籍一样。仅给出这样一个概要，你就能说出它是关于什么的，并对两者进行比较，但你不知道它是关于一部电影还是一本书。在这种情况下，电影是图像，书籍是文本描述。
+
 然后，CLIP 创建自己的摘要，使用 bits 差异的距离计算对两个片段进行简单的比较。您已经可以看到 CLIP 似乎非常适合这个任务，但是它需要更多的工作来满足我们的需求。
 
 [![](img/8d3ae5b3cbff7c3c101afb7cce8ffe34.png)](http://eepurl.com/huGLT5)
 
 在这里，CLIP 将简单地用作比较文本输入和图像输入的工具，所以我们仍然需要生成这样一个可能描述图像的文本。
+
 他们不是用 CLIP 的编码将文本与图像进行比较，而是简单地使用 CLIP 的网络对图像进行编码，并使用这种生成的编码信息作为一种方式来指导未来使用另一种模型的文本生成过程。
 
 ![](img/fede13489f12b3da683b0e3595213ca0.png)
@@ -53,11 +56,15 @@ ClipCap 模型。图片来自报纸。
 ## 支持我:
 
 *   支持我的最好方式是成为这个网站的会员，或者如果你喜欢视频格式，在 **YouTube** 上订阅我的频道。
+
 *   在 [**中**](https://whats-ai.medium.com/) 跟我来
+
 *   想进入 AI 或者提升自己的技能，[看这个](https://www.louisbouchard.ai/learnai/)！
 
 ## 参考
 
 *   莫凯迪，r .，赫兹，a .和伯尔曼诺，A.H .，2021。ClipCap:图像字幕的剪辑前缀。[https://arxiv.org/abs/2111.09734](https://arxiv.org/abs/2111.09734)
-*   代号:【https://github.com/rmokady/CLIP_prefix_caption 
+
+*   代号:[https://github.com/rmokady/CLIP_prefix_caption](https://github.com/rmokady/CLIP_prefix_caption)
+
 *   Colab 演示:[https://colab . research . Google . com/drive/1 tuoac 5 f 4 sc 7 qid 56 z 0ap-str 3 rw dk 0 zv？usp =分享](https://colab.research.google.com/drive/1tuoAC5F4sC7qid56Z0ap-stR3rwdk0ZV?usp=sharing)

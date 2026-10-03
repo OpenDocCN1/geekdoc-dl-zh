@@ -1,3 +1,5 @@
+
+
 # 用 OpenCV 和 Python 实现银行支票 OCR(上)
 
 > 原文：<https://pyimagesearch.com/2017/07/24/bank-check-ocr-with-opencv-and-python-part-i/>
@@ -7,13 +9,13 @@
 今天这篇博文的灵感来自于李伟，一位 PyImageSearch 的读者，他上周给我发了一封电子邮件，问我:
 
 > 嗨阿德里安，
-> 
+>
 > 感谢你的 PyImageSearch 博客。我每周都读它，并期待你每周一的新帖子。我真的很喜欢上周的[信用卡 OCR](https://pyimagesearch.com/2017/07/17/credit-card-ocr-with-opencv-and-python/) 教程。
-> 
+>
 > 我在想:同样的技术可以用于银行支票 OCR 吗？
-> 
+>
 > 我正在做一个项目，需要我从支票图像中 OCR 银行账户和路由号码，但我正在努力提取数字/符号。你能写一篇关于这个的博文吗？
-> 
+>
 > 谢谢你。
 
 很棒的问题，李伟，谢谢提问。
@@ -24,7 +26,7 @@
 
 正如李伟发现的那样，从支票中提取银行代号、账号数字和符号的**要难得多。**
 
- **原因是因为银行支票使用特殊的字体，其中一个特定的符号*由多个部分*组成——这意味着我们需要设计一种方法，可以*自动*计算这些符号的边界框并提取它们，就像这篇文章顶部的图像一样。
+**原因是因为银行支票使用特殊的字体，其中一个特定的符号*由多个部分*组成——这意味着我们需要设计一种方法，可以*自动*计算这些符号的边界框并提取它们，就像这篇文章顶部的图像一样。
 
 **要开始用 OpenCV 和 Python 构建自己的银行支票 OCR 系统，*继续阅读*。**
 
@@ -91,7 +93,6 @@ import numpy as np
 import argparse
 import imutils
 import cv2
-
 ```
 
 2-7 号线处理我们的进口包裹。确保您的环境中安装了以下软件:
@@ -113,7 +114,6 @@ def extract_digits_and_symbols(image, charCnts, minW=5, minH=15):
 	charIter = charCnts.__iter__()
 	rois = []
 	locs = []
-
 ```
 
 **第 9 行**开始一个提取 MICR 数字和符号的函数(这个函数会很长)。这个函数被分解成五个容易理解的部分，我们将在本节的剩余部分回顾它们。
@@ -143,7 +143,6 @@ def extract_digits_and_symbols(image, charCnts, minW=5, minH=15):
 			c = next(charIter)
 			(cX, cY, cW, cH) = cv2.boundingRect(c)
 			roi = None
-
 ```
 
 在我们的函数中，我们在**第 19 行**开始一个无限循环——我们的退出条件将是循环体的一部分(当我们捕获到一个`StopIterator`异常时)。为了捕捉这个异常，我们需要在第 20 行的**上打开一个 try-catch 块。**
@@ -164,7 +163,6 @@ def extract_digits_and_symbols(image, charCnts, minW=5, minH=15):
 				roi = image[cY:cY + cH, cX:cX + cW]
 				rois.append(roi)
 				locs.append((cX, cY, cX + cW, cY + cH))
-
 ```
 
 如果字符计数器的尺寸分别大于或等于最小宽度和高度(**第 29 行**)，我们采取以下措施:
@@ -200,7 +198,6 @@ def extract_digits_and_symbols(image, charCnts, minW=5, minH=15):
 				roi = image[sYA:sYB, sXA:sXB]
 				rois.append(roi)
 				locs.append((sXA, sYA, sXB, sYB))
-
 ```
 
 if-else 的`else`块具有分析特殊符号的逻辑，这些特殊符号包含在 MICR E-13B 字体中发现的多个轮廓。我们做的第一件事是在第 41 行的**上建立符号的`parts`。列表`parts`包含三个轮廓:(1)我们已经在**行 23** 上抓取的轮廓，(2)下一个轮廓，以及(3)下一个轮廓。这就是迭代器的工作方式— *每次我们调用 next 时，都会得到后续的项目*。**
@@ -223,7 +220,6 @@ if-else 的`else`块具有分析特殊符号的逻辑，这些特殊符号包含
 
 	# return a tuple of the ROIs and locations
 	return (rois, locs)
-
 ```
 
 如果在`charIter`(我们的迭代器对象)上调用`next`抛出了一个`StopIteration`异常，那么我们已经到达了最后一个轮廓，并试图抓取一个不存在的轮廓。在这种情况下，我们`break`退出了我们的循环。该逻辑显示在**行 62 和 63** 上。
@@ -240,7 +236,6 @@ ap.add_argument("-i", "--image", required=True,
 ap.add_argument("-r", "--reference", required=True,
 	help="path to reference MICR E-13B font")
 args = vars(ap.parse_args())
-
 ```
 
 在第 69-74 行上，我们建立了两个必需的命令行参数:
@@ -249,6 +244,13 @@ args = vars(ap.parse_args())
 *   `--reference`:我们参考 MICR E-13B 字体图片。
 
 接下来，我们将为每个符号/字符创建“名称”,并将它们存储在一个列表中。
+
+
+
+
+# 使用 OpenCV 提取银行支票数字与符号
+
+## 初始化参考字符名称
 
 ```py
 # initialize the list of reference character names, in the same
@@ -260,14 +262,15 @@ args = vars(ap.parse_args())
 # D = Dash (delimit parts of numbers, such as routing or account)
 charNames = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
 	"T", "U", "A", "D"]
-
 ```
 
-上面的代码块相当简单——我们只是为我们在参考图像中从左到右遇到的符号建立名称。这些`charNames`以列表形式在**行 83 和 84** 中指定。
+上面的代码块相当简单——我们只是为在参考图像中从左到右遇到的符号建立名称。这些`charNames`以列表形式在**行 83 和 84** 中指定。
 
-***注:*** *由于 OpenCV 不支持 unicode 中的绘图字符，我们需要定义“T”为 transit，“U”为 on-us，“A”为 amount，“D”为 dash。* 
+**注：** 由于 OpenCV 不支持 unicode 中的绘图字符，我们需要定义“T”为 transit，“U”为 on-us，“A”为 amount，“D”为 dash。
 
-接下来，我们将把参考图像加载到内存中，并执行一些预处理:
+## 加载并预处理参考图像
+
+接下来，我们将把参考图像加载到内存中，并执行一些预处理：
 
 ```py
 # load the reference MICR image from disk, convert it to grayscale,
@@ -278,25 +281,26 @@ ref = cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY)
 ref = imutils.resize(ref, width=400)
 ref = cv2.threshold(ref, 0, 255, cv2.THRESH_BINARY_INV |
 	cv2.THRESH_OTSU)[1]
-
 ```
 
-在上面的模块中，我们完成了四项任务:
+在上面的模块中，我们完成了四项任务：
 
-1.  将`--reference`图像作为`ref` ( **第 89 行**)载入内存。
-2.  转换为灰度(**第 90 行**)。
-3.  调整到`width=400` ( **行 91** )。
-4.  使用 Otsu 方法的二进制逆阈值(**第 92-93 行**)。
+1. 将`--reference`图像作为`ref`（**第 89 行**）载入内存。
+2. 转换为灰度（**第 90 行**）。
+3. 调整到`width=400`（**行 91**）。
+4. 使用 Otsu 方法的二进制逆阈值（**第 92-93 行**）。
 
-这些简单操作的结果可以在**图 3** 中看到:
+这些简单操作的结果可以在**图 3** 中看到：
 
 [![](img/47e8cbd9e1eb0d63aec6631088ea39a3.png)](https://pyimagesearch.com/wp-content/uploads/2017/07/micr_reference.png)
 
 **Figure 3:** Thresholding our MICR E-13B image to reveal the individual characters and symbols.
 
-这段代码的其余部分是被分解成两部分的**。首先，我将向您展示一个逻辑和简单的轮廓方法以及生成的图像。然后，我们将转移到一个更高级的方法，该方法利用了我们在脚本顶部编写的函数— `extract_digits_and_symbols`。**
+这段代码的其余部分被分解成两部分。首先，我将向您展示一个逻辑和简单的轮廓方法以及生成的图像。然后，我们将转移到一个更高级的方法，该方法利用了我们在脚本顶部编写的函数—`extract_digits_and_symbols`。
 
- **对于这两个部分，我们将使用一些共同的数据，包括`ref`(我们刚刚预处理的参考图像)和`refCnts`(我们即将提取的参考轮廓)。
+对于这两个部分，我们将使用一些共同的数据，包括`ref`（我们刚刚预处理的参考图像）和`refCnts`（我们即将提取的参考轮廓）。
+
+## 简单轮廓方法
 
 ```py
 # find contours in the MICR image (i.e,. the outlines of the
@@ -319,28 +323,29 @@ for c in refCnts:
 # show the output of applying the simple contour method
 cv2.imshow("Simple Method", clone)
 cv2.waitKey(0)
-
 ```
 
-为了从参考图像中提取轮廓，我们使用 OpenCV 的`cv2.findContours`函数(**第 97 行和第 98 行**)。
+为了从参考图像中提取轮廓，我们使用 OpenCV 的`cv2.findContours`函数（**第 97 行和第 98 行**）。
 
-***注:** OpenCV 2.4，3，4 [返回轮廓的方式不同](https://pyimagesearch.com/2015/08/10/checking-your-opencv-version-using-python/)，所以 **Line 99** 有一定的逻辑来说明这一点。*
+**注：** OpenCV 2.4、3、4 [返回轮廓的方式不同](https://pyimagesearch.com/2015/08/10/checking-your-opencv-version-using-python/)，所以 **Line 99** 有一定的逻辑来说明这一点。
 
 接下来，我们在**行 100** 上从左到右对轮廓进行排序。
 
 我们将在图像上进行绘制，因此我们将所有通道复制到第 103 行的一个名为`clone`的图像上。
 
-在显示结果之前，简单轮廓方法的最后一步是在排序后的轮廓上循环(**行 106** )。在这个循环中，我们计算每个轮廓的边界框(**线 109** ，然后在它周围画一个矩形(**线 110** )。
+在显示结果之前，简单轮廓方法的最后一步是在排序后的轮廓上循环（**行 106**）。在这个循环中，我们计算每个轮廓的边界框（**线 109**），然后在它周围画一个矩形（**线 110**）。
 
-通过显示图像(**行 113** )并在此暂停直到按下一个键(**行 114** )来显示结果—参见**图 4** :
+通过显示图像（**行 113**）并在此暂停直到按下一个键（**行 114**）来显示结果—参见**图 4**：
 
 [![](img/a86c4e67e37984c56865df338b2fe42d.png)](https://pyimagesearch.com/wp-content/uploads/2017/07/micr_simple_method.png)
 
 **Figure 4:** The naïve method of extracting bank check symbols with OpenCV can extract digits, but fails to correctly compute the bounding box for each of the control symbols.
 
-你看到这种方法的问题了吗？问题是我们有 *22 个边界框*，而不是想要的 *14 个边界轮廓*(每个角色一个)。显然，这个问题可以用更先进的方法来解决。
+你看到这种方法的问题了吗？问题是我们有 *22 个边界框*，而不是想要的 *14 个边界轮廓*（每个角色一个）。显然，这个问题可以用更先进的方法来解决。
 
-更高级的方法如下所示:
+## 高级轮廓方法
+
+更高级的方法如下所示：
 
 ```py
 # extract the digits and symbols from the list of contours, then
@@ -371,46 +376,44 @@ for (name, roi, loc) in zip(charNames, refROIs, refLocs):
 # show the output of our better method
 cv2.imshow("Better Method", clone)
 cv2.waitKey(0)
-
 ```
 
-还记得我们在这个脚本开头写的那个长函数`extract_digits_and_symbols`吗？它现在已经在**118 线和**119 线投入使用。
+还记得我们在这个脚本开头写的那个长函数`extract_digits_and_symbols`吗？它现在已经在**118 线和 119 线**投入使用。
 
 接下来，我们初始化一个空字典`chars`，它将保存每个符号的`name`和`roi`。
 
-我们按照这个动作，用一个新的`ref`副本覆盖`clone`图像(**第 123 行**)(去掉我们刚刚画的矩形)。
+我们按照这个动作，用一个新的`ref`副本覆盖`clone`图像（**第 123 行**）（去掉我们刚刚画的矩形）。
 
-最后，我们循环字符(**第 126 行)**。我们有三个列表，我们可以方便地将它们合并成一个包含三元组的相同长度的列表。这个三元组列表就是我们要循环的。
+最后，我们循环字符（**第 126 行**）。我们有三个列表，我们可以方便地将它们合并成一个包含三元组的相同长度的列表。这个三元组列表就是我们要循环的。
 
-在 for 循环的主体中，首先我们在我们的`clone`图像上为每个字符画一个矩形(**第 129-130 行**)。
+在 for 循环的主体中，首先我们在我们的`clone`图像上为每个字符画一个矩形（**第 129-130 行**）。
 
-其次，我们将`roi`的大小调整为 36 乘 36 像素(**第 134 行**)，并用`name`和`roi`作为键值对更新我们的`chars`字典。
+其次，我们将`roi`的大小调整为 36 乘 36 像素（**第 134 行**），并用`name`和`roi`作为键值对更新我们的`chars`字典。
 
-最后一步(主要用于调试/开发目的)，是在屏幕上显示每个`roi`，直到按下一个键。
+最后一步（主要用于调试/开发目的），是在屏幕上显示每个`roi`，直到按下一个键。
 
-产生的“更好的方法”图像显示在屏幕上(**行 142** )，直到按下一个键(**行 143** )，然后结束我们的脚本。
+产生的“更好的方法”图像显示在屏幕上（**行 142**），直到按下一个键（**行 143**），然后结束我们的脚本。
 
-**图 5** 显示了结果:
+**图 5** 显示了结果：
 
 [![](img/1ed3cbab41c33a712a65e5bbc3c52d47.png)](https://pyimagesearch.com/wp-content/uploads/2017/07/micr_better_method.png)
 
 **Figure 5:** By examining contour properties of each character/symbol, we can use Python iterator magic to correctly build the bounding boxes for each bank check control character.
 
-### 数字和符号提取结果
+## 数字和符号提取结果
 
 现在我们已经编码了我们的 MICR E-13B 数字和符号提取器，让我们试一试。
 
-一定要使用这篇博文的 ***【下载】*** 部分下载源代码+示例图片。
+一定要使用这篇博文的 **【下载】** 部分下载源代码+示例图片。
 
-从那里，执行以下脚本:
+从那里，执行以下脚本：
 
 ```py
 $ python bank_check_ocr.py --image example_check.png \
 	--reference micr_e13b_reference.png
-
 ```
 
-如下面的 GIF 所示，我们已经正确地提取了每个字符:
+如下面的 GIF 所示，我们已经正确地提取了每个字符：
 
 [![](img/566c043c581f5bcd1e20c35d656828b0.png)](https://pyimagesearch.com/wp-content/uploads/2017/07/micr_extracted_characters.gif)
 
@@ -426,10 +429,10 @@ $ python bank_check_ocr.py --image example_check.png \
 
 相反，我们需要插入额外的逻辑来检查每个轮廓的尺寸，并确定我们正在检查的是数字还是符号。
 
-在我们已经找到一个*符号*的情况下，我们需要抓取接下来的两个轮廓来构建我们的边界框(因为银行支票控制字符由*三个*不同的部分组成)。
+在我们已经找到一个*符号*的情况下，我们需要抓取接下来的两个轮廓来构建我们的边界框（因为银行支票控制字符由*三个*不同的部分组成）。
 
 现在我们知道了如何从图像中提取银行支票的数字和符号，我们可以继续使用 Python 和 OpenCV 对银行支票进行 OCR。
 
-**要在下一次银行支票 OCR 发布时得到通知，*只需在下面的表格中输入您的电子邮件地址！***
+**要在下一次银行支票 OCR 发布时得到通知，只需在下面的表格中输入您的电子邮件地址！**
 
-下周见。****
+下周见。

@@ -1,10 +1,4 @@
-<!--yml
 
-类别：未分类
-
-日期：2024-07-01 18:16:57
-
--->
 
 # 一年后的 Backpack：ezyang 的博客
 
@@ -36,7 +30,7 @@
 
 +   [#14525](https://ghc.haskell.org/trac/ghc/ticket/14525)：Backpack 现在支持 CPP 扩展
 
-+   [#15138](https://ghc.haskell.org/trac/ghc/ticket/15138)：Backpack 将很快支持数据 T : Nat 签名，可以用类型 T = 5 来实例化。感谢 Piyush Kurur 发现问题并编写补丁来修复此问题。
++   [#15138](https://ghc.haskell.org/trac/ghc/ticket/15138)：Backpack 将很快支持数据 `T : Nat` 签名，可以用类型 `T = 5` 来实例化。感谢 Piyush Kurur 发现问题并编写补丁来修复此问题。
 
 +   修复了 Cabal 问题 [#4754](https://github.com/haskell/cabal/issue/4753)：现在 Backpack 与性能分析兼容。
 
@@ -44,4 +38,5 @@
 
 **Stack 对 Backpack 的支持。** 在 [Stack issue #2540](https://github.com/commercialhaskell/stack/issues/2540) 中，我自愿为 Stack 实现 Backpack 的支持。然而，在过去的一年中，显而易见的是我实际上没有足够的空闲时间来亲自实现这个功能。现在正在寻找勇敢的人来深入研究这个问题；我很乐意就 Backpack 方面提供咨询。
 
-**为 Backpack 添加模式同义词支持。** 你应该能够用一个合适的双向类型同义词填充签名数据 T = MkT Int，反之亦然！这是 GHC 问题 [#14478](https://ghc.haskell.org/trac/ghc/ticket/14478)。我们认为这并不应该太难；我们必须获取由构造函数诱导的匹配项，并检查它们是否匹配，但确切地如何做还需要一些时间。
+**为 Backpack 添加模式同义词支持。** 你应该能够用一个合适的双向类型同义词填充签名数据 `T = MkT Int`，反之亦然！这是 GHC 问题 [#14478](https://ghc.haskell.org/trac/ghc/ticket/14478)。我们认为这并不应该太难；我们必须获取由构造函数诱导的匹配项，并检查它们是否匹配，但确切地如何做还需要一些时间。
+

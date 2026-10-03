@@ -1,3 +1,4 @@
+
 # SQL 记事本中的数据块小部件
 
 > 原文：<https://pub.towardsai.net/databricks-widgets-in-sql-notebook-6c7cdbe47402?source=collection_archive---------2----------------------->
@@ -13,15 +14,21 @@ Databricks 小部件 API 使用户能够为笔记本和仪表板应用不同的�
 Databricks 支持小部件 API 的 python 和 SQL 代码。在本教程中，我们将讨论如何使用 SQL 创建小部件。我们将涵盖:
 
 *   如何使用 SQL 创建不同类型的小部件？
+
 *   如何将 widget 值传递给笔记本和仪表盘？
+
 *   如何配置 widget 设置？
+
 *   如何删除 widgets？
 
 **本帖资源:**
 
 *   YouTube 上的视频教程
+
 *   带代码的数据块[笔记本](https://mailchi.mp/456c6d0fa21e/5b452tfxg4)
+
 *   关于[数据块的更多视频教程](https://www.youtube.com/playlist?list=PLVppujud2yJrb5CCEu0gqgI_W0YuCygIc)
+
 *   更多关于[数据块的博客文章](https://medium.com/@AmyGrabNGoInfo/list/databricks-and-pyspark-7b59768e202d)
 
 要了解 python 小部件，请参考我在 Python 笔记本上的教程 [Databricks 小部件。](https://grabngoinfo.com/databricks-widgets-in-python-notebook/)
@@ -33,8 +40,11 @@ Databricks 支持小部件 API 的 python 和 SQL 代码。在本教程中，我
 有四种类型的 Databricks 小部件:
 
 *   `text`将文本作为输入。
+
 *   `dropdown`创建一个带有值的下拉列表。
+
 *   `combobox`是文本和下拉菜单的组合。用户可以从下拉列表中选择值，也可以输入自己的值。
+
 *   `multiselect`创建一个值列表。用户可以从列表中选择一个或多个值。
 
 要获得关于 widgets 的帮助信息，请使用`dbutils.widgets.help()`。我们需要在单元格的开头添加`%python`，因为笔记本的默认语言是 SQL。输出中有可用于小部件的方法及其语法。
@@ -125,8 +135,11 @@ Databricks SQL 微件的数据集-来自 GrabNGoInfo.com 的图像
 在第 2 步中，我们使用 SQL 创建不同类型的 Databricks 小部件。
 
 *   下拉小部件用于`Asset_Name`列。其名称为`dropdown_filter`，默认值为`Bitcoin`。下拉列表中有四个选项。`Bitcoin`、`Ethereum`、`Other`和`All`。`All`表示选择所有资产名称。
+
 *   multiselect 小部件也基于`Asset_Name`列。其名称为`multiselect_filter`，默认值为`Bitcoin`。三个选项`Bitcoin`、`Ethereum`和`Other`是`Asset_Name`列的三个唯一值。我们可以使用 multiselect 小部件选择多值。
+
 *   combobox 小部件基于`Asset_ID`列。其名称为`combobox_filter`，默认值为`0`。使用 SELECT DISTINCT 提取`Asset_ID`列的唯一值。
+
 *   文本小部件也基于`Asset_ID`列。它的名称为`text_filter`，默认值为`0`。用户可以在框中输入资产 ID。
 
 ```
@@ -226,15 +239,17 @@ Databricks SQL 小部件创建新的仪表板—图片来自 GrabNGoInfo.com
 
 在第 5 步中，我们将通过单击笔记本右上角的齿轮图标来配置 Databricks 小部件。
 
+
+
 ![](img/805d5d45d2c9760bdda3a0e9ca3ea66c.png)
 
 数据块配置数据块部件—图片来自 GrabNGoInfo.com
 
 将弹出**微件面板设置**窗口。在**微件更改**下，有三个选项。
 
-*   **运行访问的命令**表示当小部件值改变时，仅重新运行直接检索改变的小部件的单元。这是默认设置，但它不适用于 SQL 单元格。
-*   **什么都不做**表示笔记本不会根据新的小部件值重新运行。
-*   **运行笔记本**表示重新运行整个笔记本。我建议选择这个选项，以防止遗漏代码中的一些重要步骤。
+* **运行访问的命令**表示当小部件值改变时，仅重新运行直接检索改变的小部件的单元。这是默认设置，但它不适用于 SQL 单元格。
+* **什么都不做**表示笔记本不会根据新的小部件值重新运行。
+* **运行笔记本**表示重新运行整个笔记本。我建议选择这个选项，以防止遗漏代码中的一些重要步骤。
 
 ![](img/081f33cc753a76dbf5f7e028dd3d4059.png)
 
@@ -246,7 +261,7 @@ Databricks Widgets 面板设置—图片来自 GrabNGoInfo.com
 
 Databricks Pin 部件—图片来自 GrabNGoInfo.com
 
-# 步骤 6:将值传递给另一个笔记本中的小部件
+## 步骤 6：将值传递给另一个笔记本中的小部件
 
 有时，我们可能需要使用另一个笔记本中的特定参数来运行该笔记本。在这种情况下，我们可以使用`%run`来运行笔记本，同时传递参数。下面的示例代码来自小部件的 Databricks 文档。
 
@@ -256,7 +271,7 @@ Databricks Pin 部件—图片来自 GrabNGoInfo.com
 %run /path/to/notebook $X="10" $Y="1"
 ```
 
-# 步骤 7:删除数据块部件
+## 步骤 7：删除数据块部件
 
 在第 7 步中，我们将讨论如何删除 Databricks 小部件。要删除一个小部件，请使用`REMOVE WIDGET widget_name`。
 
@@ -273,32 +288,32 @@ REMOVE WIDGET text_filter
 dbutils.widgets.removeAll()
 ```
 
-# 摘要
+## 摘要
 
-在本教程中，我们讨论了如何使用 SQL 创建小部件。你学到了:
+在本教程中，我们讨论了如何使用 SQL 创建小部件。你学到了：
 
-*   如何使用 SQL 创建不同类型的小部件？
-*   如何将 widget 值传递给笔记本和仪表盘？
-*   如何配置 widget 设置？
-*   如何删除 widgets？
+* 如何使用 SQL 创建不同类型的小部件？
+* 如何将 widget 值传递给笔记本和仪表盘？
+* 如何配置 widget 设置？
+* 如何删除 widgets？
 
 请注意，您不能使用小部件在笔记本中的不同语言之间传递参数，并在计划的作业中运行它。因此，当在 SQL 中创建小部件时，小部件的值需要由 SQL 检索。要了解如何运行数据块作业，请参考我的教程[数据块多任务作业调度](https://grabngoinfo.com/databricks-multi-task-job-scheduling/)
 
-# 推荐教程
+## 推荐教程
 
-*   [GrabNGoInfo 机器学习教程盘点](https://medium.com/grabngoinfo/grabngoinfo-machine-learning-tutorials-inventory-9b9d78ebdd67)
-*   [用于异常检测的单级 SVM](https://medium.com/p/one-class-svm-for-anomaly-detection-6c97fdd6d8af)
-*   [使用 Python 中的 Prophet 进行多时间序列预测的 3 种方法](https://medium.com/p/3-ways-for-multiple-time-series-forecasting-using-prophet-in-python-7a0709a117f9)
-*   [使用 Python 实现不平衡分类的四种过采样和欠采样方法](https://medium.com/p/four-oversampling-and-under-sampling-methods-for-imbalanced-classification-using-python-7304aedf9037)
-*   [利用 Python 中的 Prophet 进行具有季节性和假日效应的多元时间序列预测](https://medium.com/p/multivariate-time-series-forecasting-with-seasonality-and-holiday-effect-using-prophet-in-python-d5d4150eeb57)
-*   [如何检测离群值|数据科学面试问答](https://medium.com/p/how-to-detect-outliers-data-science-interview-questions-and-answers-1e400284f6b4)
-*   [利用 Python 中的 Prophet 进行时间序列异常检测](https://medium.com/p/time-series-anomaly-detection-using-prophet-in-python-877d2b7b14b4)
+* [GrabNGoInfo 机器学习教程盘点](https://medium.com/grabngoinfo/grabngoinfo-machine-learning-tutorials-inventory-9b9d78ebdd67)
+* [用于异常检测的单级 SVM](https://medium.com/p/one-class-svm-for-anomaly-detection-6c97fdd6d8af)
+* [使用 Python 中的 Prophet 进行多时间序列预测的 3 种方法](https://medium.com/p/3-ways-for-multiple-time-series-forecasting-using-prophet-in-python-7a0709a117f9)
+* [使用 Python 实现不平衡分类的四种过采样和欠采样方法](https://medium.com/p/four-oversampling-and-under-sampling-methods-for-imbalanced-classification-using-python-7304aedf9037)
+* [利用 Python 中的 Prophet 进行具有季节性和假日效应的多元时间序列预测](https://medium.com/p/multivariate-time-series-forecasting-with-seasonality-and-holiday-effect-using-prophet-in-python-d5d4150eeb57)
+* [如何检测离群值|数据科学面试问答](https://medium.com/p/how-to-detect-outliers-data-science-interview-questions-and-answers-1e400284f6b4)
+* [利用 Python 中的 Prophet 进行时间序列异常检测](https://medium.com/p/time-series-anomaly-detection-using-prophet-in-python-877d2b7b14b4)
 
-# 参考
+## 参考
 
-*   [Databricks widgets 文档](https://docs.databricks.com/notebooks/widgets.html#use-widgets-with-run)
-*   [关于读取任何语言文件的数据块文档](https://docs.databricks.com/data/data-sources/read-csv.html#read-file-in-any-language)
-*   [Kaggle G-Research 加密预测数据](https://www.kaggle.com/competitions/g-research-crypto-forecasting/data)
+* [Databricks widgets 文档](https://docs.databricks.com/notebooks/widgets.html#use-widgets-with-run)
+* [关于读取任何语言文件的数据块文档](https://docs.databricks.com/data/data-sources/read-csv.html#read-file-in-any-language)
+* [Kaggle G-Research 加密预测数据](https://www.kaggle.com/competitions/g-research-crypto-forecasting/data)
 
 [](https://medium.com/@AmyGrabNGoInfo/membership) [## 通过我的推荐链接加入媒体-艾米 GrabNGoInfo
 

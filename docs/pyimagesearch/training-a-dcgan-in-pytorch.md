@@ -1,37 +1,39 @@
+
+
 # 在 PyTorch 训练 DCGAN
 
 > 原文：<https://pyimagesearch.com/2021/10/25/training-a-dcgan-in-pytorch/>
 
 在本教程中，我们将学习如何使用 PyTorch 生成图像来训练我们的第一个 DCGAN 模型。
 
-本课是高级 PyTorch 技术 3 部分系列的第 1 部分:
+本课是高级 PyTorch 技术 3 部分系列的第 1 部分：
 
-1.  在 PyTorch 中训练 DCGAN(今天的教程)
-2.  *在 PyTorch 中从头开始训练物体探测器*(下周课)
-3.  *U-Net:在 PyTorch 中训练图像分割模型*(两周内)
+1. 在 PyTorch 中训练 DCGAN（今天的教程）
+2. *在 PyTorch 中从头开始训练物体探测器*（下周课）
+3. *U-Net：在 PyTorch 中训练图像分割模型*（两周内）
 
-到 2014 年，机器学习的世界已经取得了相当大的进步。几个新概念(如关注和 R-CNN)被引入。然而，机器学习的想法已经成型，因此它们都以某种方式被期待。
+到 2014 年，机器学习的世界已经取得了相当大的进步。几个新概念（如关注和 R-CNN）被引入。然而，机器学习的想法已经成型，因此它们都以某种方式被期待。
 
-那是直到 [](https://arxiv.org/abs/1406.2661) Ian Goodfellow 等人[写了一篇论文](https://arxiv.org/abs/1406.2661)改变了机器学习的世界；生成性对抗网络。
+那是直到 [Ian Goodfellow 等人写了一篇论文](https://arxiv.org/abs/1406.2661)改变了机器学习的世界；生成性对抗网络。
 
 深度卷积网络在图像领域取得成功后，没过多久，这个想法就和 GANs 融合在一起了。于是，DCGANs 诞生了。
 
 **学习如何使用 PyTorch 编写的 DCGAN 生成图像，** ***继续阅读。***
 
-## **在 PyTorch 中训练 DCGAN**
+## 在 PyTorch 中训练 DCGAN
 
-教程的结构:
+教程的结构：
 
-*   gan 和 DCGANs 介绍
-*   了解 DCGAN 架构
-*   PyTorch 实现和演练
-*   关于下一步尝试什么的建议
+- GANs 和 DCGANs 介绍
+- 了解 DCGAN 架构
+- PyTorch 实现和演练
+- 关于下一步尝试什么的建议
 
-### **生成性对抗网络**
+### 生成性对抗网络
 
 GANs 的突出因素是它们能够生成真实的图像，类似于您可能使用的数据分布。
 
-GANs 的概念简单而巧妙。让我们用一个简单的例子来理解这个概念(**图 1** )。
+GANs 的概念简单而巧妙。让我们用一个简单的例子来理解这个概念（**图 1**）。
 
 你最近报了一个艺术班，那里的艺术老师极其苛刻和严格。当你交第一幅画时，美术老师惊呆了。他威胁要把你开除，直到你能创作出一幅壮观的杰作。
 
@@ -39,9 +41,9 @@ GANs 的概念简单而巧妙。让我们用一个简单的例子来理解这个
 
 你急切地开始改进你的作品。在接下来的几天里，你提交了几份试用版，每一份都比上一次好，但还不足以让你通过这次测试。
 
-与此同时，你的美术老师也开始成为展示给他的画作的更好的评判者。只需一瞥，他就能说出你试图复制的艺术家和艺术品的名字。最后，清算日到了，你提交你的最终作品(**图 2** )。
+与此同时，你的美术老师也开始成为展示给他的画作的更好的评判者。只需一瞥，他就能说出你试图复制的艺术家和艺术品的名字。最后，清算日到了，你提交你的最终作品（**图 2**）。
 
-你画了一幅非常好的画，你的美术老师把它放在他的收藏中。他夸你，收你为全日制学生(但到了那个时候，你意识到你已经不需要他了)。
+你画了一幅非常好的画，你的美术老师把它放在他的收藏中。他夸你，收你为全日制学生（但到了那个时候，你意识到你已经不需要他了）。
 
 GAN 的工作原理也是如此。“你”是试图生成模拟给定输入数据集的图像的生成者。而“美术老师”是鉴别者，他的工作是判断您生成的图像是否可以与输入数据集进行分组。上述示例与 GAN 的唯一区别在于，发生器和鉴别器都是从零开始一起训练的。
 
@@ -49,17 +51,17 @@ GAN 的工作原理也是如此。“你”是试图生成模拟给定输入数�
 
 关于在 Keras 和 Tensorflow 中实现 GAN 模型的完整教程，我推荐 Adrian Rosebrock 的教程。
 
-#### **什么是 DCGANs？**
+#### 什么是 DCGANs？
 
-[拉德福德等人(2016)](https://arxiv.org/abs/1511.06434) 发表了一篇关于深度卷积生成对抗网络(DCGANs)的论文。
+[拉德福德等人（2016）](https://arxiv.org/abs/1511.06434) 发表了一篇关于深度卷积生成对抗网络（DCGANs）的论文。
 
 当时的 DCGANs 向我们展示了如何在没有监督的情况下有效地使用 GANs 的卷积技术来创建与我们的数据集中的图像非常相似的图像。
 
 在这篇文章中，我将解释 DCGANs 及其关键研究介绍，并带您在 MNIST 数据集上完成相同的 PyTorch 实现。顺便说一下，这真的很酷，因为论文的合著者之一是 Soumith Chintala，PyTorch 的核心创建者！
 
-#### **DCGANs 架构**
+#### DCGANs 架构
 
-让我们深入了解一下架构:
+让我们深入了解一下架构：
 
 **图 3** 包含了 DCGAN 中使用的发生器的架构，如文中所示。
 
@@ -67,20 +69,23 @@ GAN 的工作原理也是如此。“你”是试图生成模拟给定输入数�
 
 鉴别器充当正常的确定性模型，其工作是将输入图像分类为真或假。
 
-该论文的作者创建了一个不同的部分，解释他们的方法和香草甘之间的差异。
+该论文的作者创建了一个不同的部分，解释他们的方法和香草 GAN 之间的差异。
 
-*   普通 GAN 的池层由分数阶卷积(在发生器的情况下)和阶卷积(在鉴别器的情况下)代替。对于前者，我绝对推荐塞巴斯蒂安·拉什卡的这个[视频教程](https://www.youtube.com/watch?v=ilkSwsggSNM)。分数步长卷积是标准向上扩展的替代方案，允许模型学习自己的空间表示，而不是使用不可训练的确定性池图层。
-*   与传统 GANs 的第二个最重要的区别是，它排除了完全连接的层，而支持更深层次的架构。
-*   第三， [Ioffe 和 Szegedy (2015)](https://arxiv.org/pdf/1502.03167.pdf) 强调了批量标准化的重要性，以确保更深网络中梯度的正确流动。
-*   最后，拉德福德等人解释了 ReLU 和 leaky ReLU 在其架构中的使用，引用了有界函数的成功，以帮助更快地了解训练分布。
+- 普通 GAN 的池层由分数阶卷积（在发生器的情况下）和阶卷积（在鉴别器的情况下）代替。对于前者，我绝对推荐塞巴斯蒂安·拉什卡的这个[视频教程](https://www.youtube.com/watch?v=ilkSwsggSNM)。分数步长卷积是标准向上扩展的替代方案，允许模型学习自己的空间表示，而不是使用不可训练的确定性池图层。
+
+- 与传统 GANs 的第二个最重要的区别是，它排除了完全连接的层，而支持更深层次的架构。
+
+- 第三，[Ioffe 和 Szegedy（2015）](https://arxiv.org/pdf/1502.03167.pdf) 强调了批量标准化的重要性，以确保更深网络中梯度的正确流动。
+
+- 最后，拉德福德等人解释了 ReLU 和 leaky ReLU 在其架构中的使用，引用了有界函数的成功，以帮助更快地了解训练分布。
 
 让我们看看这些因素是如何影响结果的！
 
-### **配置您的开发环境**
+### 配置您的开发环境
 
 要遵循这个指南，您需要在您的系统上安装 OpenCV 库。
 
-幸运的是，OpenCV 可以通过 pip 安装:
+幸运的是，OpenCV 可以通过 pip 安装：
 
 ```py
 $ pip install opencv-contrib-python
@@ -88,28 +93,28 @@ $ pip install opencv-contrib-python
 
 **如果你需要帮助为 OpenCV 配置开发环境，我*强烈推荐*阅读我的** [***pip 安装 OpenCV* 指南**](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)——它将在几分钟内让你启动并运行。
 
-### **在配置开发环境时遇到了问题？**
+### 在配置开发环境时遇到了问题？
 
-说了这么多，你是:
+说了这么多，你是：
 
-*   时间紧迫？
-*   了解你雇主的行政锁定系统？
-*   想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
-*   **准备好在您的 Windows、macOS 或 Linux 系统上运行代码*****？***
+- 时间紧迫？
+- 了解你雇主的行政锁定系统？
+- 想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
+- **准备好在您的 Windows、macOS 或 Linux 系统上运行代码***？***
 
- *那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！
+*那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！*
 
 **获得本教程的 Jupyter 笔记本和其他 PyImageSearch 指南，这些指南是** ***预先配置的*** **，可以在您的网络浏览器中运行在 Google Colab 的生态系统上！**无需安装。
 
 最棒的是，这些 Jupyter 笔记本可以在 Windows、macOS 和 Linux 上运行！
 
-### **项目结构**
+### 项目结构
 
 我们首先需要回顾我们的项目目录结构。
 
 首先访问本教程的 ***“下载”*** 部分，检索源代码和示例图像。
 
-从这里，看一下目录结构:
+从这里，看一下目录结构：
 
 ```py
 !tree .
@@ -132,16 +137,16 @@ $ pip install opencv-contrib-python
     └── __init__.py
 ```
 
-在`pyimagesearch`目录中，我们有两个文件:
+在`pyimagesearch`目录中，我们有两个文件：
 
-*   `dcgan.py`:包含完整的 DCGAN 架构
-*   `__init__.py`:将`pyimagesearch`转换成 python 目录
+- `dcgan.py`：包含完整的 DCGAN 架构
+- `__init__.py`：将`pyimagesearch`转换成 python 目录
 
 在父目录中，我们有`dcgan_mnist.py`脚本，它将训练 DCGAN 并从中得出推论。
 
 除此之外，我们还有`output`目录，它包含 DCGAN 生成器生成的图像的按时间顺序的可视化。最后，我们有`output.gif`，它包含转换成 gif 的可视化效果。
 
-### **在 PyTorch 中实现 DCGAN**
+### 在 PyTorch 中实现 DCGAN
 
 我们的第一个任务是跳转到`pyimagesearch`目录并打开`dcgan.py`脚本。该脚本将包含完整的 DCGAN 架构。
 
@@ -189,14 +194,14 @@ class Generator(nn.Module):
 		self.tanh = Tanh()
 ```
 
-在这里，我们创建了生成器类(**第 13 行**)。在我们的`__init__`构造函数中，我们有 2 个**重要的事情**要记住(**第 14 行**):
+在这里，我们创建了生成器类（**第 13 行**）。在我们的`__init__`构造函数中，我们有 2 个**重要的事情**要记住（**第 14 行**）：
 
-*   `inputDim`:通过发生器的噪声矢量的输入大小。
-*   `outputChannels`:输出图像的通道数。因为我们使用的是 **MNIST** 数据集，所以图像将是灰度的。因此它只有一个频道。
+- `inputDim`：通过发生器的噪声矢量的输入大小。
+- `outputChannels`：输出图像的通道数。因为我们使用的是 **MNIST** 数据集，所以图像将是灰度的。因此它只有一个频道。
 
 由于 PyTorch 的卷积不需要高度和宽度规格，所以除了通道尺寸之外，我们不必指定输出尺寸。然而，由于我们使用的是 MNIST 数据，我们需要一个大小为`1×28×28`的输出。
 
-记住，生成器*将随机噪声建模成图像*。记住这一点，我们的下一个任务是定义生成器的层。我们将使用`CONVT`(转置卷积)、`ReLU`(整流线性单元)、`BN`(批量归一化)(**第 18-34 行**)。最终的转置卷积之后是一个`tanh`激活函数，将我们的输出像素值绑定到`1`到`-1` ( **行 38-41** )。
+记住，生成器*将随机噪声建模成图像*。记住这一点，我们的下一个任务是定义生成器的层。我们将使用`CONVT`（转置卷积）、`ReLU`（整流线性单元）、`BN`（批量归一化）（**第 18-34 行**）。最终的转置卷积之后是一个`tanh`激活函数，将我们的输出像素值绑定到`1`到`-1`（**行 38-41**）。
 
 ```py
 	def forward(self, x):
@@ -227,7 +232,7 @@ class Generator(nn.Module):
 		return output
 ```
 
-在生成器的`forward`通道中，我们使用了三次`CONVT` = >、`ReLU` = > `BN`图案，而最后的`CONVT`层之后是`tanh`层(**行 46-65** )。
+在生成器的`forward`通道中，我们使用了三次`CONVT` = >、`ReLU` = > `BN`图案，而最后的`CONVT`层之后是`tanh`层（**行 46-65**）。
 
 ```py
 class Discriminator(nn.Module):
@@ -253,14 +258,14 @@ class Discriminator(nn.Module):
 		self.sigmoid = Sigmoid()
 ```
 
-请记住，当生成器将随机噪声建模到图像中时，鉴别器*获取图像并输出单个值*(确定它是否属于输入分布)。
+请记住，当生成器将随机噪声建模到图像中时，鉴别器*获取图像并输出单个值*（确定它是否属于输入分布）。
 
-在鉴别器的构造函数`__init__`中，只有两个参数:
+在鉴别器的构造函数`__init__`中，只有两个参数：
 
-*   `depth`:决定输入图像的通道数
-*   `alpha`:给予架构中使用的泄漏 ReLU 函数的值
+- `depth`：决定输入图像的通道数
+- `alpha`：给予架构中使用的泄漏 ReLU 函数的值
 
-我们初始化一组卷积层、漏 ReLU 层、两个线性层，然后是最终的 sigmoid 层(**行 75-90** )。这篇论文的作者提到，泄漏 ReLU 允许一些低于零的值的特性有助于鉴别器的结果。当然，最后的 sigmoid 层是将奇异输出值映射到 0 或 1。
+我们初始化一组卷积层、漏 ReLU 层、两个线性层，然后是最终的 sigmoid 层（**行 75-90**）。这篇论文的作者提到，泄漏 ReLU 允许一些低于零的值的特性有助于鉴别器的结果。当然，最后的 sigmoid 层是将奇异输出值映射到 0 或 1。
 
 ```py
 	def forward(self, x):
@@ -288,11 +293,14 @@ class Discriminator(nn.Module):
 		return output
 ```
 
-在鉴别器的`forward`通道中，我们首先添加一个卷积层和一个漏 ReLU 层，并再次重复该模式(**第 94-100 行**)。接下来是一个`flatten`层、一个全连接层和另一个泄漏 ReLU 层(**线 104-106** )。在最终的 sigmoid 层之前，我们添加另一个完全连接的层(**行 110 和 111** )。
+
+
+
+在鉴别器的`forward`通道中，我们首先添加一个卷积层和一个漏 ReLU 层，并再次重复该模式（第 94-100 行）。接下来是一个`flatten`层、一个全连接层和另一个泄漏 ReLU 层（第 104-106 行）。在最终的 sigmoid 层之前，我们添加另一个完全连接的层（第 110 和 111 行）。
 
 至此，我们的 DCGAN 架构就完成了。
 
-### **训练 DCGAN**
+## 训练 DCGAN
 
 `dcgan_mnist.py`不仅包含 DCGAN 的训练过程，还将充当我们的推理脚本。
 
@@ -358,7 +366,7 @@ BATCH_SIZE = args["batch_size"]
 
 在第 40-47 行上，我们构建了一个扩展的参数解析器来解析用户设置的参数并添加默认值。
 
-我们继续将`epochs`和`batch_size`参数存储在适当命名的变量中(**第 50 行和第 51 行**)。
+我们继续将`epochs`和`batch_size`参数存储在适当命名的变量中（第 50 行和第 51 行）。
 
 ```py
 # set the device we will be using
@@ -384,13 +392,13 @@ dataloader = DataLoader(data, shuffle=True,
 	batch_size=BATCH_SIZE)
 ```
 
-由于 GAN 训练确实涉及更多的复杂性，如果有合适的 GPU 可用，我们将默认设备设置为`cuda`(**Line 54**)。
+由于 GAN 训练确实涉及更多的复杂性，如果有合适的 GPU 可用，我们将默认设备设置为`cuda`（第 54 行）。
 
-为了预处理我们的数据集，我们简单地在第 57-60 行的**上定义了一个`torchvision.transforms`实例，在这里我们将数据集转换成张量并将其归一化。**
+为了预处理我们的数据集，我们简单地在第 57-60 行上定义了一个`torchvision.transforms`实例，在这里我们将数据集转换成张量并将其归一化。
 
-PyTorch 托管了许多流行的数据集供即时使用。它省去了在本地系统中下载数据集的麻烦。因此，我们从先前从`torchvision.datasets` ( **第 65-69 行**)导入的 **MNIST** 包中准备训练和测试数据集实例。MNIST 数据集是一个流行的数据集，包含总共 70，000 个手写数字。
+PyTorch 托管了许多流行的数据集供即时使用。它省去了在本地系统中下载数据集的麻烦。因此，我们从先前从`torchvision.datasets`（第 65-69 行）导入的 MNIST 包中准备训练和测试数据集实例。MNIST 数据集是一个流行的数据集，包含总共 70，000 个手写数字。
 
-在连接训练和测试数据集(**第 69 行**)之后，我们创建一个 PyTorch `DataLoader`实例来自动处理输入数据管道(**第 72 行和第 73 行**)。
+在连接训练和测试数据集（第 69 行）之后，我们创建一个 PyTorch `DataLoader`实例来自动处理输入数据管道（第 72 行和第 73 行）。
 
 ```py
 # calculate steps per epoch
@@ -420,20 +428,20 @@ discOpt = Adam(disc.parameters(), lr=0.0002, betas=(0.5, 0.999),
 criterion = BCELoss()
 ```
 
-因为我们已经将`BATCH_SIZE`值提供给了`DataLoader`实例，所以我们在**行 76** 上计算每个时期的步数。
+因为我们已经将`BATCH_SIZE`值提供给了`DataLoader`实例，所以我们在第 76 行上计算每个时期的步数。
 
-在**第 81-83 行**，我们初始化生成器，应用自定义权重初始化，并将其加载到我们当前的设备中。正如在`dcgan.py`中提到的，我们在初始化期间传递适当的参数。
+在第 81-83 行，我们初始化生成器，应用自定义权重初始化，并将其加载到我们当前的设备中。正如在`dcgan.py`中提到的，我们在初始化期间传递适当的参数。
 
-类似地，在**第 87-90 行**，我们初始化鉴别器，应用自定义权重，并将其加载到我们当前的设备上。唯一传递的参数是`depth`(即输入图像通道)。
+类似地，在第 87-90 行，我们初始化鉴别器，应用自定义权重，并将其加载到我们当前的设备上。唯一传递的参数是`depth`（即输入图像通道）。
 
-我们选择`Adam`作为生成器和鉴别器的优化器(**第 88-96 行**)，传递
+我们选择`Adam`作为生成器和鉴别器的优化器（第 88-96 行），传递：
 
-*   **模型参数:**标准程序，因为模型权重将在每个时期后更新。
-*   **学习率:**控制模型自适应的超参数。
-*   **β衰变变量:**初始衰变率。
-*   **权重衰减值，通过历元数进行调整:**一种正则化方法，增加一个小的惩罚来帮助模型更好地泛化。
+- **模型参数：**标准程序，因为模型权重将在每个时期后更新。
+- **学习率：**控制模型自适应的超参数。
+- **β衰变变量：**初始衰变率。
+- **权重衰减值，通过历元数进行调整：**一种正则化方法，增加一个小的惩罚来帮助模型更好地泛化。
 
-最后，我们损失函数的二元交叉熵损失(**第 99 行**)。
+最后，我们损失函数的二元交叉熵损失（第 99 行）。
 
 ```py
 # randomly generate some benchmark noise so we can consistently
@@ -457,11 +465,11 @@ for epoch in range(NUM_EPOCHS):
 	epochLossD = 0
 ```
 
-在**线 104** 上，我们使用`torch.randn`给发电机馈电，并在可视化发电机训练期间保持一致性。
+在第 104 行上，我们使用`torch.randn`给发电机馈电，并在可视化发电机训练期间保持一致性。
 
-对于鉴别器，真标签和假标签值被初始化(**行 107 和 108** )。
+对于鉴别器，真标签和假标签值被初始化（第 107 和 108 行）。
 
-随着必需品的离开，我们开始在**行 111** 上的历元上循环，并初始化逐历元发生器和鉴别器损耗(**行 118 和 119** )。
+随着必需品的离开，我们开始在第 111 行上的历元上循环，并初始化逐历元发生器和鉴别器损耗（第 118 和 119 行）。
 
 ```py
 	for x in dataloader:
@@ -487,13 +495,13 @@ for epoch in range(NUM_EPOCHS):
 		errorReal.backward()
 ```
 
-启动前，使用`zero_grad` ( **线 123** )冲洗电流梯度。
+启动前，使用`zero_grad`（第 123 行）冲洗电流梯度。
 
-从`DataLoader`实例(**第 121 行**)中获取数据，我们首先倾向于鉴别器。我们将并发批次的所有图像发送至设备(**第 126 和 127 行**)。由于所有图像都来自数据集，因此它们被赋予了`realLabel` ( **第 131 和 132 行**)。
+从`DataLoader`实例（第 121 行）中获取数据，我们首先倾向于鉴别器。我们将并发批次的所有图像发送至设备（第 126 和 127 行）。由于所有图像都来自数据集，因此它们被赋予了`realLabel`（第 131 和 132 行）。
 
-在**行 135** 上，使用图像执行鉴别器的一次正向通过，并计算误差(**行 138** )。
+在第 135 行上，使用图像执行鉴别器的一次正向通过，并计算误差（第 138 行）。
 
-`backward`函数根据损失计算梯度(**行 141** )。
+`backward`函数根据损失计算梯度（第 141 行）。
 
 ```py
 		# randomly generate noise for the generator to predict on
@@ -516,13 +524,13 @@ for epoch in range(NUM_EPOCHS):
 		discOpt.step()
 ```
 
-现在，我们继续讨论发电机的输入。在**线 144** 上，基于发电机输入大小的随机噪声被产生并馈入发电机(**线 147** )。
+现在，我们继续讨论发电机的输入。在第 144 行上，基于发电机输入大小的随机噪声被产生并馈入发电机（第 147 行）。
 
-由于生成器生成的所有图像都是假的，我们用`fakeLabel`值(**第 148 行**)替换标签张量的值。
+由于生成器生成的所有图像都是假的，我们用`fakeLabel`值（第 148 行）替换标签张量的值。
 
-在**行 152 和 153** 上，伪图像被馈送到鉴别器，并且计算伪预测的误差。
+在第 152 和 153 行上，伪图像被馈送到鉴别器，并且计算伪预测的误差。
 
-假图像产生的误差随后被送入`backward`函数进行梯度计算(**行 156** )。然后根据两组图像产生的总损失更新鉴别器(**第 159 和 160 行**)。
+假图像产生的误差随后被送入`backward`函数进行梯度计算（第 156 行）。然后根据两组图像产生的总损失更新鉴别器（第 159 和 160 行）。
 
 ```py
 		# set all generator gradients to zero
@@ -548,58 +556,60 @@ for epoch in range(NUM_EPOCHS):
 		epochLossG += errorG
 ```
 
-继续发电机的训练，首先使用`zero_grad` ( **线 163** )冲洗梯度。
+继续发电机的训练，首先使用`zero_grad`（第 163 行）冲洗梯度。
 
-现在在**第 168-173 行**，我们做了一件非常有趣的事情:由于生成器必须尝试生成尽可能真实的图像，我们用`realLabel`值填充实际标签，并根据鉴别器对生成器生成的图像给出的预测来计算损失。生成器必须让鉴别器猜测其生成的图像是真实的。因此，这一步非常重要。
+现在在第 168-173 行，我们做了一件非常有趣的事情：由于生成器必须尝试生成尽可能真实的图像，我们用`realLabel`值填充实际标签，并根据鉴别器对生成器生成的图像给出的预测来计算损失。生成器必须让鉴别器猜测其生成的图像是真实的。因此，这一步非常重要。
 
-接下来，我们计算梯度(**行 174** )并更新生成器的权重(**行 177** )。
+接下来，我们计算梯度（第 174 行）并更新生成器的权重（第 177 行）。
 
-最后，我们更新发生器和鉴别器的总损耗值(**行 181 和 182** )。
+最后，我们更新发生器和鉴别器的总损耗值（第 181 和 182 行）。
+
+
 
 ```py
-	# display training information to disk
-	print("[INFO] Generator Loss: {:.4f}, Discriminator Loss: {:.4f}".format(
-		epochLossG / stepsPerEpoch, epochLossD / stepsPerEpoch))
+# display training information to disk
+print("[INFO] Generator Loss: {:.4f}, Discriminator Loss: {:.4f}".format(
+    epochLossG / stepsPerEpoch, epochLossD / stepsPerEpoch))
 
-	# check to see if we should visualize the output of the
-	# generator model on our benchmark data
-	if (epoch + 1) % 2 == 0:
-		# set the generator in evaluation phase, make predictions on
-		# the benchmark noise, scale it back to the range [0, 255],
-		# and generate the montage
-		gen.eval()
-		images = gen(benchmarkNoise)
-		images = images.detach().cpu().numpy().transpose((0, 2, 3, 1))
-		images = ((images * 127.5) + 127.5).astype("uint8")
-		images = np.repeat(images, 3, axis=-1)
-		vis = build_montages(images, (28, 28), (16, 16))[0]
+# check to see if we should visualize the output of the
+# generator model on our benchmark data
+if (epoch + 1) % 2 == 0:
+    # set the generator in evaluation phase, make predictions on
+    # the benchmark noise, scale it back to the range [0, 255],
+    # and generate the montage
+    gen.eval()
+    images = gen(benchmarkNoise)
+    images = images.detach().cpu().numpy().transpose((0, 2, 3, 1))
+    images = ((images * 127.5) + 127.5).astype("uint8")
+    images = np.repeat(images, 3, axis=-1)
+    vis = build_montages(images, (28, 28), (16, 16))[0]
 
-		# build the output path and write the visualization to disk
-		p = os.path.join(args["output"], "epoch_{}.png".format(
-			str(epoch + 1).zfill(4)))
-		cv2.imwrite(p, vis)
+    # build the output path and write the visualization to disk
+    p = os.path.join(args["output"], "epoch_{}.png".format(
+        str(epoch + 1).zfill(4)))
+    cv2.imwrite(p, vis)
 
-		# set the generator to training mode
-		gen.train()
+    # set the generator to training mode
+    gen.train()
 ```
 
 这段代码也将作为我们的训练可视化和推理片段。
 
-对于某个纪元值，我们将生成器设置为评估模式(**行 190-194** )。
+对于某个纪元值，我们将生成器设置为评估模式（**行 190-194**）。
 
-使用之前初始化的`benchmarkNoise`，我们让生成器产生图像(**行 195 和 196** )。然后首先对图像进行高度整形，并按比例放大到其原始像素值(**第 196 和 197 行**)。
+使用之前初始化的`benchmarkNoise`，我们让生成器产生图像（**行 195 和 196**）。然后首先对图像进行高度整形，并按比例放大到其原始像素值（**第 196 和 197 行**）。
 
-使用一个名为`build_montages`的漂亮的`imutils`函数，我们显示每次调用期间生成的批处理图像(**第 198 和 199 行**)。`build_montages`函数接受以下参数:
+使用一个名为`build_montages`的漂亮的`imutils`函数，我们显示每次调用期间生成的批处理图像（**第 198 和 199 行**）。`build_montages`函数接受以下参数：
 
-*   形象
-*   正在显示的每个图像的大小
-*   将显示可视化效果的网格的大小
+- 形象
+- 正在显示的每个图像的大小
+- 将显示可视化效果的网格的大小
 
 在**行 202-207** 上，我们定义了一个输出路径来保存可视化图像并将生成器设置回训练模式。
 
 至此，我们完成了 DCGAN 培训！
 
-### **DCGAN 训练结果和可视化**
+## DCGAN 训练结果和可视化
 
 让我们看看 DCGAN 在损耗方面的划时代表现。
 
@@ -627,7 +637,7 @@ $ python dcgan_mnist.py --output output
 [INFO] Generator Loss: 1.0835, Discriminator Loss: 1.1242
 ```
 
-现在，在没有初始化自定义权重的情况下重新进行整个训练过程*后，我们注意到损失值相对较高。因此，我们可以得出结论*自定义重量初始化确实有助于改善训练过程*。*
+现在，在没有初始化自定义权重的情况下重新进行整个训练过程*后，我们注意到损失值相对较高。因此，我们可以得出结论*自定义重量初始化确实有助于改善训练过程*。
 
 让我们看看我们的生成器在图 6-9 中的一些改进图像。
 
@@ -635,7 +645,7 @@ $ python dcgan_mnist.py --output output
 
 在**图 8 和 9** 中，我们看到完整的图像正在形成，看起来就像是从 MNIST 数据集中提取出来的，这意味着我们的生成器学习得很好，最终生成了一些非常好的图像！
 
-## **总结**
+## 总结
 
 GANs 为机器学习打开了一扇全新的大门。我们不断看到 GANs 产生的许多新概念和许多旧概念以 GANs 为基础被复制。这个简单而巧妙的概念足够强大，在各自的领域胜过大多数其他算法。
 
@@ -643,7 +653,7 @@ GANs 为机器学习打开了一扇全新的大门。我们不断看到 GANs 产
 
 通过本教程，我试图使用 MNIST 数据集解释 gan 和 DCGANs 的基本本质。我希望这篇教程能帮助你认识到甘是多么的伟大！
 
-### **引用信息**
+### 引用信息
 
 Chakraborty，d .“在 PyTorch 训练一名 DCGAN”， *PyImageSearch* ，2021 年，[https://PyImageSearch . com/2021/10/25/Training-a-DCGAN-in-py torch/](https://pyimagesearch.com/2021/10/25/training-a-dcgan-in-pytorch/)
 
@@ -657,4 +667,4 @@ Chakraborty，d .“在 PyTorch 训练一名 DCGAN”， *PyImageSearch* ，2021
 }
 ```
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！****
+**要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！**

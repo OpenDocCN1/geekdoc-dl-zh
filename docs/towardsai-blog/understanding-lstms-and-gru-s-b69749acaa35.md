@@ -1,8 +1,10 @@
-# 了解 LSTMs 和 gru
+
+
+# 了解 LSTMs 和 GRU
 
 > 原文：<https://pub.towardsai.net/understanding-lstms-and-gru-s-b69749acaa35?source=collection_archive---------0----------------------->
 
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)，[自然语言处理](https://towardsai.net/p/category/nlp)
+## 深度学习，自然语言处理
 
 ## 长短期记忆和门控循环单元的完美指南。
 
@@ -14,7 +16,7 @@
 
 ### 递归神经网络完美指南
 
-medium.com](https://medium.com/towards-artificial-intelligence/recurrent-neural-networks-for-dummies-8d2c4c725fbe) 
+medium.com](https://medium.com/towards-artificial-intelligence/recurrent-neural-networks-for-dummies-8d2c4c725fbe)
 
 # 障碍是短期记忆
 
@@ -56,43 +58,43 @@ LSTM 细胞，[来源](https://www.researchgate.net/profile/Xiaofeng_Yuan4/publi
 
 ## 选择性写入
 
-我们假设，隐藏状态( **sₜ** )，先前隐藏状态( **sₜ₋₁** )，当前输入( **xₜ** )，偏置( **b** )。
+我们假设，隐藏状态(`sₜ`)，先前隐藏状态(`sₜ₋₁`)，当前输入(`xₜ`)，偏置(`b`)。
 
 ![](img/640564c12097865d4e3f52a7b4e03b9d.png)
 
-现在，我们正在累加前一状态 **sₜ₋₁** 的所有输出，并计算当前状态 **s** ₜ的输出
+现在，我们正在累加前一状态`sₜ₋₁`的所有输出，并计算当前状态`sₜ`的输出
 
 ![](img/7e1b3586077bc8c13abe408f91ac2436.png)
 
 香草 RNN
 
-使用选择性写入，我们感兴趣的只是将相关信息传递给下一个状态 **sₜ.**为了实现该策略，我们可以为每个输入分配一个从 0 到 1 的值，以确定有多少信息将被传递到下一个隐藏状态。
+使用选择性写入，我们感兴趣的只是将相关信息传递给下一个状态`sₜ`。为了实现该策略，我们可以为每个输入分配一个从 0 到 1 的值，以确定有多少信息将被传递到下一个隐藏状态。
 
 ![](img/f25bb34da603d053c3333306eb78cac5.png)
 
 LSTM 选择性写作
 
-我们可以把要传递的那部分信息存储在一个向量 **hₜ₋₁ t** 中，这个向量可以通过把先前的状态向量 **sₜ₋₁** 和 **oₜ₋₁** 相乘来计算，前者为每个输入存储 0 和 1 之间的值。
+我们可以把要传递的那部分信息存储在一个向量`hₜ₋₁`中，这个向量可以通过把先前的状态向量`sₜ₋₁`和`oₜ₋₁`相乘来计算，前者为每个输入存储 0 和 1 之间的值。
 
-我们遇到的下一个问题是，如何得到 **oₜ₋₁？**
+我们遇到的下一个问题是，如何得到`oₜ₋₁`？
 
-为了计算 oₜ₋₁，我们必须学习它，我们唯一能控制的向量是我们的参数。所以，为了继续计算，我们需要用参数的形式表示 oₜ₋₁。
+为了计算`oₜ₋₁`，我们必须学习它，我们唯一能控制的向量是我们的参数。所以，为了继续计算，我们需要用参数的形式表示`oₜ₋₁`。
 
 ![](img/b0049bbb3b6bd140cdd8455c046fe122.png)
 
-在使用梯度下降学习了 **Uo、Wo** 和 **Bo** 之后，我们可以使用我们的输出门( **oₜ₋₁** )进行精确预测，该输出门控制将有多少信息传递到下一个门。
+在使用梯度下降学习了`Uo`、`Wo`和`Bo`之后，我们可以使用我们的输出门(`oₜ₋₁`)进行精确预测，该输出门控制将有多少信息传递到下一个门。
 
 ## 选择性阅读
 
-在传递了来自前一个门的相关信息后，我们引入一个新的隐藏状态向量**šₜ**(用绿色标记)。
+在传递了来自前一个门的相关信息后，我们引入一个新的隐藏状态向量`šₜ`(用绿色标记)。
 
 ![](img/73ac99672d0bed9bea5f956e9d67346b.png)
 
-**šₜ**捕捉来自前一状态 **hₜ₋₁** 和当前输入 **xₜ** 的所有信息。
+`šₜ`捕捉来自前一状态`hₜ₋₁`和当前输入`xₜ`的所有信息。
 
 ![](img/ed8512be3c54d8820c13ac1638fa48a6.png)
 
-但是，我们的目标是尽可能多地移除不重要的东西，并继续我们的想法，我们将选择性地从**šₜ**中读取，以构建新的细胞阶段。
+但是，我们的目标是尽可能多地移除不重要的东西，并继续我们的想法，我们将选择性地从`šₜ`中读取，以构建新的细胞阶段。
 
 ![](img/fb53da4058b8a97639bba34b84a54fbd.png)
 
@@ -100,15 +102,15 @@ LSTM 选择性写作
 
 为了存储所有重要的内容，我们将再次回滚到 0–1 策略，在该策略中，我们将为每个输入分配一个介于 0–1 之间的值，以定义我们希望阅读的比例。
 
-向量 **iₜ** 将存储每个输入的比例值，该比例值稍后将与**šₜ**相乘，以控制流经当前输入的信息，该输入被称为**输入门。**
+向量`iₜ`将存储每个输入的比例值，该比例值稍后将与`šₜ`相乘，以控制流经当前输入的信息，该输入被称为**输入门**。
 
-为了计算 **iₜ** ，我们必须学习它，我们唯一能控制的向量是我们的参数。所以，为了继续计算，我们需要用参数的形式表达 iₜ。
+为了计算`iₜ`，我们必须学习它，我们唯一能控制的向量是我们的参数。所以，为了继续计算，我们需要用参数的形式表达`iₜ`。
 
 ![](img/657fc44f9081568e6b6d3dae996a0a6d.png)
 
-在使用梯度下降学习了 **Ui、Wi、**和 **Bi** 之后，我们可以使用我们的输入门( **iₜ** )进行精确的预测，输入门控制有多少信息将被提供给我们的模型。
+在使用梯度下降学习了`Ui`、`Wi`和`Bi`之后，我们可以使用我们的输入门(`iₜ`)进行精确的预测，输入门控制有多少信息将被提供给我们的模型。
 
-总结到目前为止学习到的参数:
+总结到目前为止学习到的参数：
 
 ![](img/9d4947c7bc31c94715468b9d49c1aa22.png)
 
@@ -116,19 +118,19 @@ LSTM 选择性写作
 
 在有选择地阅读和书写信息之后，现在我们的目标是忘记所有不相关的东西，这些东西可以帮助我们减少混乱。
 
-为了丢弃所有来自 sₜ₋₁的无用信息，我们使用遗忘门 fₜ.
+为了丢弃所有来自`sₜ₋₁`的无用信息，我们使用遗忘门`fₜ`。
 
 ![](img/fb98867919775013a6bdd51cfed5228e.png)
 
 选择性遗忘
 
-遵循上述传统，我们将引入遗忘门 **fₜ** ，它将构成一个从 0 到 1 的值，用于确定每个输入的重要性。
+遵循上述传统，我们将引入遗忘门`fₜ`，它将构成一个从 0 到 1 的值，用于确定每个输入的重要性。
 
-为了计算 fₜ，我们必须学习它，我们唯一能控制的向量是我们的参数。因此，为了继续计算，我们需要以提供的参数的形式表示 **fₜ** 。
+为了计算`fₜ`，我们必须学习它，我们唯一能控制的向量是我们的参数。因此，为了继续计算，我们需要以提供的参数的形式表示`fₜ`。
 
 ![](img/ca7d2c5e5a7505ce4d90de3f11b949d2.png)
 
-在使用梯度下降学习了 **Uf、Wf** 和 **Bf** 之后，我们可以使用我们的遗忘门( **fₜ** )进行精确预测，遗忘门控制着将丢弃多少信息。
+在使用梯度下降学习了`Uf`、`Wf`和`Bf`之后，我们可以使用我们的遗忘门(`fₜ`)进行精确预测，遗忘门控制着将丢弃多少信息。
 
 将遗忘门和输入门的信息相加，可以告诉我们当前的隐藏状态信息。
 
@@ -140,7 +142,7 @@ LSTM 选择性写作
 
 LSTM 模型
 
-完整的方程组看起来像:
+完整的方程组看起来像：
 
 ![](img/0b677545d039c5f5e6f81f1d9751c4d3.png)
 
@@ -160,9 +162,9 @@ LSTM 需要的参数比香草 RNN 需要的多得多。
 
 门控循环单位
 
-为了降低计算时间，我们移除遗忘门并丢弃信息，我们使用输入门向量的补充，即(1- **iₜ** )。
+为了降低计算时间，我们移除遗忘门并丢弃信息，我们使用输入门向量的补充，即(1-`iₜ`)。
 
-为 GRU 实现的方程是:
+为 GRU 实现的方程是：
 
 ![](img/e99276f5ae27f9ff56007c4abb950c90.png)
 
@@ -172,7 +174,7 @@ LSTM 需要的参数比香草 RNN 需要的多得多。
 *   LSTM 通过使用遗忘门来遗忘。
 *   LSTM 记得使用输入门。
 *   LSTM 利用细胞状态保持长期记忆。
-*   gru 比 LSTM 速度更快，计算成本更低。
+*   GRU 比 LSTM 速度更快，计算成本更低。
 *   在向前传播的情况下，LSTM 的梯度仍然可以消失。
 *   LSTM 没有解决爆炸梯度的问题，因此我们使用梯度剪辑。
 
@@ -184,7 +186,7 @@ LSTM 需要的参数比香草 RNN 需要的多得多。
 
 ### permalink dissolve GitHub 是超过 5000 万开发人员的家园，他们一起工作来托管和审查代码，管理…
 
-github.com](https://github.com/dakshtrehan/IMDB-sentiment-analysis-NN/blob/master/IMDB%20Sentiment%20Analysis%20using%20Neural%20Network.ipynb) 
+github.com](https://github.com/dakshtrehan/IMDB-sentiment-analysis-NN/blob/master/IMDB%20Sentiment%20Analysis%20using%20Neural%20Network.ipynb)
 
 *   使用 LSTM 的人工智能音乐生成
 
@@ -192,31 +194,31 @@ github.com](https://github.com/dakshtrehan/IMDB-sentiment-analysis-NN/blob/maste
 
 ### 加入我在 www.dakshtrehan.com | | www.linkedin.com/in/dakshtrehan 的目标是产生新的音乐使用 LSTM 和给定的…
 
-github.com](https://github.com/dakshtrehan/AI-Music-Generation) 
+github.com](https://github.com/dakshtrehan/AI-Music-Generation)
 
 # 结论
 
-希望这篇文章能帮助你以最好的方式理解长短期记忆(LSTM)和门控循环单位(GRU ),并帮助你实际应用。
+希望这篇文章能帮助你以最好的方式理解长短期记忆(LSTM)和门控循环单位(GRU)，并帮助你实际应用。
 
 一如既往，非常感谢您的阅读，如果您觉得这篇文章有用，请分享！
 
-请随意连接:
+请随意连接：
 
-> 领英~[https://www.linkedin.com/in/dakshtrehan/](https://www.linkedin.com/in/dakshtrehan/)
-> 
-> https://www.instagram.com/_daksh_trehan_/的 insta gram ~
-> 
-> github ~【https://github.com/dakshtrehan 
+> 领英~<https://www.linkedin.com/in/dakshtrehan/>
+
+> Instagram~<https://www.instagram.com/_daksh_trehan_/>
+
+> GitHub~<https://github.com/dakshtrehan>
 
 关注更多机器学习/深度学习博客。
 
-> 中等~[https://medium.com/@dakshtrehan](https://medium.com/@dakshtrehan)
+> 中等~<https://medium.com/@dakshtrehan>
 
 # 想了解更多？
 
 [利用深度学习检测新冠肺炎](https://towardsdatascience.com/detecting-covid-19-using-deep-learning-262956b6f981)
 
-[无法逃脱的人工智能算法:抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
+[无法逃脱的人工智能算法：抖音](https://towardsdatascience.com/the-inescapable-ai-algorithm-tiktok-ad4c6fd981b8)
 
 [使用机器学习的卡通化内部指南](https://medium.com/towards-artificial-intelligence/an-insiders-guide-to-cartoonization-using-machine-learning-ce3648adfe8)
 
@@ -249,3 +251,4 @@ github.com](https://github.com/dakshtrehan/AI-Music-Generation)
 [确定最适合你的 ML 模型](https://medium.com/datadriveninvestor/determining-perfect-fit-for-your-ml-model-339459eef670)
 
 > 干杯！
+

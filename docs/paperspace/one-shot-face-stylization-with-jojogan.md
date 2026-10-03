@@ -1,3 +1,4 @@
+
 # 如何在渐变笔记本上用 JoJoGAN 进行一次脸部风格化
 
 > 原文：<https://blog.paperspace.com/one-shot-face-stylization-with-jojogan/>
@@ -8,7 +9,7 @@
 
 ![](img/8bed86480a9d59e1cb95ac9b8902b736.png)
 
-An example of JoJoGAN (trained on faces from the tv show Arcane) applying its stylization to randomly sampled faces. 
+An example of JoJoGAN (trained on faces from the tv show Arcane) applying its stylization to randomly sampled faces.
 
 在本教程中，我们将看看 JoJoGAN -一种新颖的方法进行一次性风格的面部图像转移。这个 PyTorch 编写的架构旨在捕捉历史上难以解释的风格细节，例如传递保留眼睛形状或嘴巴细节等面部细节的风格效果。JoJoGAN 旨在解决这个问题，首先近似成对的训练数据集，然后微调 StyleGAN 以执行一次性人脸风格化。
 
@@ -16,7 +17,7 @@ JoJoGAN 能够摄取任何一张人脸图像(理想情况下是某种高质量�
 
 按照下面的步骤，看看如何在渐变笔记本上运行 JoJoGAN！
 
-# 要求和设置
+## 要求和设置
 
 JoJoGAN 是一个基于 PyTorch 的包，它利用许多库来实现它的功能。当您为 JoJoGAN 创建笔记本时，请确保选择 PyTorch 图块以及 GPU 实例。完成后，滚动到页面底部，选择高级选项切换。对于你的工作区网址，一定要输入 [`https://github.com/gradient-ai/JoJoGAN`](https://github.com/gradient-ai/JoJoGAN) 。一旦完成，您的实例已经启动，继续打开`stylize.ipynb`文件。这是我们将做大部分工作的地方。
 
@@ -96,7 +97,7 @@ transform = transforms.Compose(
 
 对于设置，我们首先实例化一个未经训练的生成器，以便在整个过程中进行微调。它与来自 ffhq StyleGAN2 模型检查点的状态字典相匹配，因此我们可以更新它的副本，以反映我们希望通过训练传递的风格。然后，副本可用于将输出与原始版本进行比较。最后，我们定义了一个在图像上使用的转换，以帮助简化样式转换本身。
 
-## 对齐面
+### 对齐面
 
 ```py
 %matplotlib inline
@@ -149,7 +150,7 @@ display_image(aligned_face, title='Aligned face')
 # }
 ```
 
-这个部分的第一个单元包含一个 gdown 命令和一个对应的预训练 StyleGAN2 模型的字典，以及它们的 Google drive ids。使用上面的脚本下载任何不同的可用样式，方法是在命令``gdown [https://drive.google.com/uc?id=](https://drive.google.com/uc?id=)` {id}` 后替换粘贴 id。在下面的部分中，使用这些其他模型将它们的各种风格转换为您选择的图像。
+这个部分的第一个单元包含一个 gdown 命令和一个对应的预训练 StyleGAN2 模型的字典，以及它们的 Google drive ids。使用上面的脚本下载任何不同的可用样式，方法是在命令`gdown https://drive.google.com/uc?id={id}` 后替换粘贴 id。在下面的部分中，使用这些其他模型将它们的各种风格转换为您选择的图像。
 
 ### 将“神秘 _ 多重”风格转移到提供的样本图像中
 
@@ -206,17 +207,19 @@ The original style template, the original photo, and the style transferred photo
 
 正如你所看到的，JoJoGAN 能够在照片中表现出很多训练对象的特征。值得注意的是，蓝色的眼睛，浓眉，人中的轻微隆起，脸颊变色，较暗的调色板，和较重的阴影都被传递到新的图像上。让我们看看随机生成的面孔，看看是否存在相同的特征:
 
+
+
 ![](img/8e603c6a846abcd09f059e3bbe449581.png)
 
-The style image of the type the model was trained on, the original photo, and the input photo after the style transfer is applied. 
+The style image of the type the model was trained on, the original photo, and the input photo after the style transfer is applied.
 
-从上面的照片中我们可以看到，风格转移的效果非常一致。这表明 JoJoGAN 可以有效地将风格转移到单张照片上，并且它高度通用化，能够在各种各样的面部、肤色和面部结构上工作。现在我们已经确认了 JoJoGAN 的功效，让我们看看下一节，看看我们如何在自己的图像上训练 JoJoGAN。
+从上面的照片中我们可以看到，风格转移的效果非常一致。这表明 `JoJoGAN` 可以有效地将风格转移到单张照片上，并且它高度通用化，能够在各种各样的面部、肤色和面部结构上工作。现在我们已经确认了 `JoJoGAN` 的功效，让我们看看下一节，看看我们如何在自己的图像上训练 `JoJoGAN`。
 
 ## 为 JoJoGAN 训练一个新的风格模型
 
-为了训练一个新的 JoJoGAN 生成器，我们首先需要获得一个好的图像数据集。对于这个例子，我们将使用神秘电视节目中提供的图像来训练模型。
+为了训练一个新的 `JoJoGAN` 生成器，我们首先需要获得一个好的图像数据集。对于这个例子，我们将使用神秘电视节目中提供的图像来训练模型。
 
-但在此之前，我们需要迈出关键的一步。早期的安装导致了 libjpeg 库的冲突。导航到`~/usr/lib`并通过在终端中运行以下命令删除冲突的库:
+但在此之前，我们需要迈出关键的一步。早期的安装导致了 `libjpeg` 库的冲突。导航到 `~/usr/lib` 并通过在终端中运行以下命令删除冲突的库：
 
 ```py
 cd ../usr/lib/
@@ -232,7 +235,7 @@ rm libturbojpeg.so.0
 rm libturbojpeg.so.0.1.0
 ```
 
-既然已经解决了这个问题，剩下的就是运行最后两个单元。这将运行一个 python 脚本`Run_Stylizer.py`，该脚本根据第 110 行的 num_iters 变量指定的迭代次数，训练我们的生成器。另外，一定要在第 75 行的`style_images/`后面加上你的文件夹名。在运行单元之前，在脚本文件中为训练序列设置这些参数。如果遇到 OOM 错误，请尝试减小训练图像集的大小。
+既然已经解决了这个问题，剩下的就是运行最后两个单元。这将运行一个 python 脚本 `Run_Stylizer.py`，该脚本根据第 110 行的 `num_iters` 变量指定的迭代次数，训练我们的生成器。另外，一定要在第 75 行的 `style_images/` 后面加上你的文件夹名。在运行单元之前，在脚本文件中为训练序列设置这些参数。如果遇到 OOM 错误，请尝试减小训练图像集的大小。
 
 ![](img/9f0ef5820eb5a2c14627f773c50e0d1f.png)
 
@@ -240,6 +243,6 @@ The results of my personal training run using the Arcane images
 
 # 结论
 
-本教程向我们展示了如何使用 JoJoGAN 生成高质量的图像，并将输入样式转换到输入图像上。这个过程很容易调整，只需要在运行时将文件名添加到 python 脚本中。一定要在 Gradient 的免费 GPU 笔记本上免费亲自试用。
+本教程向我们展示了如何使用 `JoJoGAN` 生成高质量的图像，并将输入样式转换到输入图像上。这个过程很容易调整，只需要在运行时将文件名添加到 python 脚本中。一定要在 Gradient 的免费 GPU 笔记本上免费亲自试用。
 
-JoJoGAN 在 Gradient 上运行所需的笔记本和脚本都可以在这里找到[。](https://github.com/gradient-ai/JoJoGAN)
+`JoJoGAN` 在 Gradient 上运行所需的笔记本和脚本都可以在这里找到[。](https://github.com/gradient-ai/JoJoGAN)

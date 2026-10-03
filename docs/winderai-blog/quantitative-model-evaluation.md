@@ -1,10 +1,9 @@
+
 # 定量模型评估
 
 > 原文：<https://winder.ai/quantitative-model-evaluation/>
 
-# 定量模型评估
-
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
 我们需要能够比较一系列任务的模型。最常见的用例是确定对模型的更改是否会提高性能。通常，我们希望看到这一点，我们将在另一个研讨会上这样做，但首先我们需要建立一些性能的量化指标。
 
@@ -17,7 +16,7 @@ import numpy as np
 
 首先，让我们深入了解一下准确性。根据下面的混淆矩阵，计算准确度。
 
-我用‘a’表示正，用‘n’表示负。这是因为自然排序会使混淆矩阵变得混乱。(也就是说，如果我们使用 y 和 n，y 会在底部！)
+我用`a`表示正，用`n`表示负。这是因为自然排序会使混淆矩阵变得混乱。(也就是说，如果我们使用`y`和`n`，`y`会在底部！)
 
 ```py
 y_true = ['a'] * 15 + ['n'] * 35
@@ -39,10 +38,10 @@ print(metrics.accuracy_score(y_true, y_pred))
 
 想象一下，我们有一个营销示例，就像培训中一样。这个想法是，我们想花一些钱在营销上，但我们只想针对有意义的人。我们得到了以下信息:
 
-*   每笔销售利润:50 英镑
-*   营销成本:9
+*   每笔销售利润：50 英镑
+*   营销成本：9
 
-我们可以生成如下成本/收益矩阵:
+我们可以生成如下成本/收益矩阵：
 
 ```py
 profit = 50
@@ -89,7 +88,7 @@ model b:
  [20 50]] 
 ```
 
-让我们根据之前的成本/收益矩阵来计算这些模型的预期价值:
+让我们根据之前的成本/收益矩阵来计算这些模型的预期价值：
 
 ```py
 print("model a:\n", expected_value(model_a, cost_benefit))
@@ -119,17 +118,17 @@ model b sample size:
 
 ## 分解样本量
 
-我们可以用概率恒等式分解出样本量:
+我们可以用概率恒等式分解出样本量：
 
 $p(\mathbf{Y},\mathbf{n}) = p(\mathbf{n})\cdotp(\mathbf{Y} \vert \mathbf{n})$
 
-也就是说，我们可以通过以下因素来确定样本量:
+也就是说，我们可以通过以下因素来确定样本量：
 
 \ begin { align } \ \
 \ text { expected profit } =&p(\ mathbf { p })\ cdot \ left[p(\ mathbf { Y } \ vert \ mathbf { p })\ cdot b(\ mathbf { Y }，\ mathbf { p })+p(\ mathbf { N } \ vert \ mathbf { p })\ cdot b(\ mathbf { N }，\ mathbf { p } \ right]+\ \
 【T4(\ p
 
-让我们创建一个实现上述等式的新方法。我们将首先使用与上面提供的数据中相同的类偏斜，并检查它是否产生与以前相同的值(健全性检查！).
+让我们创建一个实现上述等式的新方法。我们将首先使用与上面提供的数据中相同的类偏斜，并检查它是否产生与以前相同的值(健全性检查！)。
 
 ```py
 def factored_expected_value(m, cb, p_p=0.5, p_n=0.5):
@@ -147,7 +146,7 @@ Should be equal: 7.55 7.55
 Should be equal: 12.3 12.3 
 ```
 
-现在，让我们看看当我们排除类偏差时期望值是什么(通过改变上面等式中每个类的概率):
+现在，让我们看看当我们排除类偏差时期望值是什么(通过改变上面等式中每个类的概率)：
 
 ```py
 print("Results after factoring out training sample skew")
@@ -222,7 +221,7 @@ y_pred = ['a'] * 20 + ['n'] * 30 + ['n'] * 15 + ['a'] * 35
 
 ## 奖金
 
-如果你提前结束了，去喝杯咖啡，或者试试这些任务:
+如果你提前结束了，去喝杯咖啡，或者试试这些任务：
 
 *   再次调出数字数据集
 *   尝试生成所有这些指标(准确度、精确度、召回率等。)用于该数据集。

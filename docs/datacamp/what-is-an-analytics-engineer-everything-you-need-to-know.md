@@ -1,3 +1,4 @@
+
 # 什么是分析工程师？你需要知道的一切
 
 > 原文：<https://web.archive.org/web/20230101102924/https://www.datacamp.com/blog/what-is-an-analytics-engineer-everything-you-need-to-know>
@@ -57,46 +58,17 @@
 ### 分析工程师职位比较
 
 | **数据分析师** | **数据工程师** | **数据科学家** | **机器学习工程师** | **分析工程师** |
-| 分析数据并向利益相关者报告见解
-构建供更广泛的组织使用的仪表板
-利用主题专业知识和领域知识进行推荐 | 使用供应商和专有 API 构建和维护 ETL 数据管道
-优化并集中数据湖或数据仓库中的数据
-将数据传送到机器学习管道
-在云端处理数据 | 分析数据并向利益相关者报告见解
-设计实验，如 A/B 测试
-部署由更广泛的组织使用的仪表板
-开发监督和非监督学习工作流程
-分析非标准数据类型，如时间序列、文本、地理空间或图像数据 | 训练和部署机器学习模型
-监控和改进机器学习模型在生产中的性能
-将软件工程最佳实践应用于机器学习工作流程(CI/CD) | 优化数据工程师构建的消费管道
-将工程最佳实践应用于数据分析师和科学家使用的数据模型
-开发、标准化和改进数据文档
-
- |
-| r 或 Python
-SQL，Power BI，Tableau | r 或 Python
-结构化查询语言
-Git、Shell 和命令行工具
-气流或火花等大数据工具
-基于云的工具，如 AWS、Azure、GCP 或雪花 | r 或 Python
-结构化查询语言
-Git、Shell 和命令行工具
-气流或火花等大数据工具 | r 或 Python
-结构化查询语言
-Git、Shell 和命令行工具
-气流或火花等大数据工具 | r 或 Python
-结构化查询语言
-Git、Shell 和命令行工具
-基于云的工具，如 AWS、Azure、GCP、雪花或 dbt
-
- |
+| --- | --- | --- | --- | --- |
+| 分析数据并向利益相关者报告见解<br>构建供更广泛的组织使用的仪表板<br>利用主题专业知识和领域知识进行推荐 | 使用供应商和专有 API 构建和维护 ETL 数据管道<br>优化并集中数据湖或数据仓库中的数据<br>将数据传送到机器学习管道<br>在云端处理数据 | 分析数据并向利益相关者报告见解<br>设计实验，如 A/B 测试<br>部署由更广泛的组织使用的仪表板<br>开发监督和非监督学习工作流程<br>分析非标准数据类型，如时间序列、文本、地理空间或图像数据 | 训练和部署机器学习模型<br>监控和改进机器学习模型在生产中的性能<br>将软件工程最佳实践应用于机器学习工作流程(CI/CD) | 优化数据工程师构建的消费管道<br>将工程最佳实践应用于数据分析师和科学家使用的数据模型<br>开发、标准化和改进数据文档 |
+| R 或 Python<br>SQL，Power BI，Tableau | R 或 Python<br>结构化查询语言<br>Git、Shell 和命令行工具<br>气流或火花等大数据工具<br>基于云的工具，如 AWS、Azure、GCP 或雪花 | R 或 Python<br>结构化查询语言<br>Git、Shell 和命令行工具<br>气流或火花等大数据工具 | R 或 Python<br>结构化查询语言<br>Git、Shell 和命令行工具<br>气流或火花等大数据工具 | R 或 Python<br>结构化查询语言<br>Git、Shell 和命令行工具<br>基于云的工具，如 AWS、Azure、GCP、雪花或 dbt |
 
 ## 分析工程师工资
 
 分析工程师的角色是新生的，这意味着市场上很少有人具备成功完成这一角色所需的工程和分析技能。从薪酬的角度来看，这使得分析工程师的角色极具吸引力。以下是在美国，分析工程职位的薪资范围。
 
-*   **Glassdoor** :根据 [Glassdoor](https://web.archive.org/web/20221212135912/https://www.glassdoor.com/Salaries/us-analytics-engineer-salary-SRCH_IL.0,2_IN1_KO3,21.htm) 的数据，分析工程师的平均年薪为 91080 美元。此外，根据工作地点和公司的不同，年薪最高可达 208，000 美元。
-*   **可比**:根据[可比](https://web.archive.org/web/20221212135912/https://www.comparably.com/salaries/salaries-for-analytics-engineer)的数据，分析工程师的平均年薪为 100，305 美元。此外，根据工作地点和公司的不同，年薪最高可达 185，000 美元。
+* **Glassdoor**：根据 [Glassdoor](https://web.archive.org/web/20221212135912/https://www.glassdoor.com/Salaries/us-analytics-engineer-salary-SRCH_IL.0,2_IN1_KO3,21.htm) 的数据，分析工程师的平均年薪为 91080 美元。此外，根据工作地点和公司的不同，年薪最高可达 208，000 美元。
+
+* **可比**：根据[可比](https://web.archive.org/web/20221212135912/https://www.comparably.com/salaries/salaries-for-analytics-engineer)的数据，分析工程师的平均年薪为 100，305 美元。此外，根据工作地点和公司的不同，年薪最高可达 185，000 美元。
 
 虽然上述数字代表了整个范围内分析工程职位的大致范围，但也值得注意的是，像网飞这样高度成熟的数据公司支付的数据职位薪酬处于个人薪酬市场的高端。比如按[级。仅供参考](https://web.archive.org/web/20221212135912/https://www.levels.fyi/company/Netflix/salaries/Analytics-Engineer)，网飞分析公司的工程师年薪高达 37.5 万美元。
 
@@ -108,15 +80,17 @@ Git、Shell 和命令行工具
 
 可以说，SQL 是任何数据角色的所有分析中使用最广泛的工具之一。幸运的是，它也是最容易学习和掌握的语言之一。查看这篇文章，了解如何[学习 SQL](https://web.archive.org/web/20221212135912/https://www.datacamp.com/learn/sql) ，以及这里的其他学习资源。
 
-*   **职业轨迹**:[SQL 中的数据分析师](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/data-analyst-in-sql)
-*   **技能轨迹:** [SQL 基础](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/sql-fundamentals)
+* **职业轨迹**：[SQL 中的数据分析师](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/data-analyst-in-sql)
+
+* **技能轨迹:** [SQL 基础](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/sql-fundamentals)
 
 ### 计算机编程语言
 
 Python 实际上是目前最流行的编程语言。无论是进入分析工程角色，还是上面提到的任何数据角色，Python 肯定都是有用的。[在这里找到学习 Python 所需的所有资源](https://web.archive.org/web/20221212135912/https://www.datacamp.com/learn/python)并开始学习以下课程。
 
-*   **职业轨迹:** [Python 程序员](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/python-programmer)
-*   **职业轨迹:** [用 Python 做数据分析师](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/data-analyst-with-python)
+* **职业轨迹:** [Python 程序员](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/python-programmer)
+
+* **职业轨迹:** [用 Python 做数据分析师](https://web.archive.org/web/20221212135912/https://www.datacamp.com/tracks/data-analyst-with-python)
 
 ### ETL 工具
 
@@ -126,8 +100,9 @@ ETL 代表“提取、转换和加载”。这些工具允许工程师建立数�
 
 虽然术语“云计算工具”绝对是一个总括术语，但分析工程师和其他数据角色都定期利用云计算服务，如 AWS、Azure、Google Cloud 或雪花。这些工具允许数据团队在云中存储、处理和部署数据和数据解决方案。最流行的云计算工具是 AWS。你可以通过查看下面列出的 DataCamp 的 AWS 课程来了解更多关于 AWS 的知识。
 
-*   **课程:** [AWS 云概念](https://web.archive.org/web/20221212135912/https://www.datacamp.com/courses/aws-cloud-concepts)
-*   **课程:**[Python 中的 AWS Boto 介绍](https://web.archive.org/web/20221212135912/https://www.datacamp.com/courses/introduction-to-aws-boto-in-python)
+* **课程:** [AWS 云概念](https://web.archive.org/web/20221212135912/https://www.datacamp.com/courses/aws-cloud-concepts)
+
+* **课程:**[Python 中的 AWS Boto 介绍](https://web.archive.org/web/20221212135912/https://www.datacamp.com/courses/introduction-to-aws-boto-in-python)
 
 ### 版本控制
 

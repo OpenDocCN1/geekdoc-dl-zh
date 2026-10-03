@@ -1,3 +1,5 @@
+
+
 # 一些神经切向核背后的数学知识
 
 > 原文：[`lilianweng.github.io/posts/2022-09-08-ntk/`](https://lilianweng.github.io/posts/2022-09-08-ntk/)
@@ -26,9 +28,9 @@ $$ J = \frac{\partial f}{\partial \mathbf{x}} = \begin{bmatrix} \frac{\partial f
 
 微分方程描述一个或多个函数及其导数之间的关系。有两种主要类型的微分方程。
 
-+   (1) *ODE（常微分方程）*只包含一个未知函数的一个随机变量。ODEs 是本文中使用的微分方程的主要形式。ODE 的一般形式如$(x, y, \frac{dy}{dx}, \dots, \frac{d^ny}{dx^n}) = 0$。
++ (1) *ODE（常微分方程）*只包含一个未知函数的一个随机变量。ODEs 是本文中使用的微分方程的主要形式。ODE 的一般形式如$(x, y, \frac{dy}{dx}, \dots, \frac{d^ny}{dx^n}) = 0$。
 
-+   (2) *PDE（偏微分方程）*包含未知的多变量函数及其偏导数。
++ (2) *PDE（偏微分方程）*包含未知的多变量函数及其偏导数。
 
 让我们回顾一下微分方程及其解的最简单情况。*变量分离*（傅立叶方法）可用于当所有包含一个变量的项都移到一边时，而其他项都移到另一边。例如，
 
@@ -52,7 +54,7 @@ $$ f(x) \approx f(a) + (x - a)\nabla_x f(x)\vert_{x=a} $$
 
 ## 核函数和核方法
 
-一个[*核函数*](https://en.wikipedia.org/wiki/Kernel_method)本质上是两个数据点之间的相似性函数，$K: \mathcal{X} \times \mathcal{X} \to \mathbb{R$。它描述了对一个数据样本的预测对另一个数据样本的预测的敏感程度；或者换句话说，两个数据点有多相似。核函数应该是对称的，$K(x, x’) = K(x’, x)$。
+一个[*核函数*](https://en.wikipedia.org/wiki/Kernel_method)本质上是两个数据点之间的相似性函数，$K: \mathcal{X} \times \mathcal{X} \to \mathbb{R}$。它描述了对一个数据样本的预测对另一个数据样本的预测的敏感程度；或者换句话说，两个数据点有多相似。核函数应该是对称的，$K(x, x’) = K(x’, x)$。
 
 根据问题结构，一些核函数可以分解为两个特征映射，一个对应一个数据点，核值是这两个特征的内积：$K(x, x’) = \langle \varphi(x), \varphi(x’) \rangle$。
 
@@ -130,27 +132,46 @@ $$ \begin{aligned} f(\mathbf{x};\theta) = \tilde{A}^{(1)}(\mathbf{x}) &= \frac{1
 
 由于权重和偏置是独立同分布初始化的，这个网络的所有输出维度 ${\tilde{A}^{(1)}_1(\mathbf{x}), \dots, \tilde{A}^{(1)}_{n_1}(\mathbf{x})}$ 也是独立同分布的。给定不同的输入，第 $m$ 个网络输出 $\tilde{A}^{(1)}_m(.)$ 具有联合多元高斯分布，相当于具有协方差函数的高斯过程（我们知道均值 $\mu_w=\mu_b=0$ 和方差 $\sigma²_w = \sigma²_b=1$）
 
-$$ \begin{aligned} \Sigma^{(1)}(\mathbf{x}, \mathbf{x}') &= \mathbb{E}[\tilde{A}_m^{(1)}(\mathbf{x})\tilde{A}_m^{(1)}(\mathbf{x}')] \\ &= \mathbb{E}\Big[\Big( \frac{1}{\sqrt{n_0}}\sum_{i=1}^{n_0} w^{(0)}_{i,m}x_i + \beta b^{(0)}_m \Big) \Big( \frac{1}{\sqrt{n_0}}\sum_{i=1}^{n_0} w^{(0)}_{i,m}x'_i + \beta b^{(0)}_m \Big)\Big] \\ &= \frac{1}{n_0} \sigma²_w \sum_{i=1}^{n_0} \sum_{j=1}^{n_0} x_i{x'}_j + \frac{\beta \mu_b}{\sqrt{n_0}} \sum_{i=1}^{n_0} w_{im}(x_i + x'_i) + \sigma²_b \beta² \\ &= \frac{1}{n_0}\mathbf{x}^\top{\mathbf{x}'} + \beta² \end{aligned} $$
 
-(2) 使用归纳法，我们首先假设命题对于 $L=l$，一个 $l$ 层网络成立，因此 $\tilde{A}^{(l)}_m(.)$ 是一个具有协方差 $\Sigma^{(l)}$ 的高斯过程，且 $\{\tilde{A}^{(l)}_i\}_{i=1}^{n_l}$ 是独立同分布的。
+
+
+# 神经网络高斯过程与神经切向核
+
+## 神经网络高斯过程（NNGP）
+
+首先，我们推导第一层输出的协方差函数。对于输入 $\mathbf{x}$ 和 $\mathbf{x}'$，第一层神经元的输出 $\tilde{A}_m^{(1)}(\mathbf{x})$ 的协方差为：
+
+$$
+\begin{aligned} \Sigma^{(1)}(\mathbf{x}, \mathbf{x}') &= \mathbb{E}[\tilde{A}_m^{(1)}(\mathbf{x})\tilde{A}_m^{(1)}(\mathbf{x}')] \\ &= \mathbb{E}\Big[\Big( \frac{1}{\sqrt{n_0}}\sum_{i=1}^{n_0} w^{(0)}_{i,m}x_i + \beta b^{(0)}_m \Big) \Big( \frac{1}{\sqrt{n_0}}\sum_{i=1}^{n_0} w^{(0)}_{i,m}x'_i + \beta b^{(0)}_m \Big)\Big] \\ &= \frac{1}{n_0} \sigma²_w \sum_{i=1}^{n_0} \sum_{j=1}^{n_0} x_i{x'}_j + \frac{\beta \mu_b}{\sqrt{n_0}} \sum_{i=1}^{n_0} w_{im}(x_i + x'_i) + \sigma²_b \beta² \\ &= \frac{1}{n_0}\mathbf{x}^\top{\mathbf{x}'} + \beta² \end{aligned}
+$$
+
+接下来，我们使用归纳法证明该性质对任意层数成立。首先，我们假设命题对于 $L=l$，一个 $l$ 层网络成立，因此 $\tilde{A}^{(l)}_m(.)$ 是一个具有协方差 $\Sigma^{(l)}$ 的高斯过程，且 $\{\tilde{A}^{(l)}_i\}_{i=1}^{n_l}$ 是独立同分布的。
 
 然后我们需要证明对于 $L=l+1$ 时命题也成立。我们通过计算输出来：
 
-$$ \begin{aligned} f(\mathbf{x};\theta) = \tilde{A}^{(l+1)}(\mathbf{x}) &= \frac{1}{\sqrt{n_l}}{\mathbf{w}^{(l)}}^\top \sigma(\tilde{A}^{(l)}(\mathbf{x})) + \beta\mathbf{b}^{(l)} \\ \text{其中 }\tilde{A}^{(l+1)}_m(\mathbf{x}) &= \frac{1}{\sqrt{n_l}}\sum_{i=1}^{n_l} w^{(l)}_{im}\sigma(\tilde{A}^{(l)}_i(\mathbf{x})) + \beta b^{(l)}_m \quad \text{对于 }1 \leq m \leq n_{l+1} \end{aligned} $$
+$$
+\begin{aligned} f(\mathbf{x};\theta) = \tilde{A}^{(l+1)}(\mathbf{x}) &= \frac{1}{\sqrt{n_l}}{\mathbf{w}^{(l)}}^\top \sigma(\tilde{A}^{(l)}(\mathbf{x})) + \beta\mathbf{b}^{(l)} \\ \text{其中 }\tilde{A}^{(l+1)}_m(\mathbf{x}) &= \frac{1}{\sqrt{n_l}}\sum_{i=1}^{n_l} w^{(l)}_{im}\sigma(\tilde{A}^{(l)}_i(\mathbf{x})) + \beta b^{(l)}_m \quad \text{对于 }1 \leq m \leq n_{l+1} \end{aligned}
+$$
 
 我们可以推断前几个隐藏层贡献的期望为零：
 
-$$ \begin{aligned} \mathbb{E}[w^{(l)}_{im}\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))] &= \mathbb{E}[w^{(l)}_{im}]\mathbb{E}[\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))] = \mu_w \mathbb{E}[\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))] = 0 \\ \mathbb{E}[\big(w^{(l)}_{im}\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))\big)²] &= \mathbb{E}[{w^{(l)}_{im}}²]\mathbb{E}[\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))²] = \sigma_w² \Sigma^{(l)}(\mathbf{x}, \mathbf{x}) = \Sigma^{(l)}(\mathbf{x}, \mathbf{x}) \end{aligned} $$
+$$
+\begin{aligned} \mathbb{E}[w^{(l)}_{im}\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))] &= \mathbb{E}[w^{(l)}_{im}]\mathbb{E}[\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))] = \mu_w \mathbb{E}[\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))] = 0 \\ \mathbb{E}[\big(w^{(l)}_{im}\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))\big)²] &= \mathbb{E}[{w^{(l)}_{im}}²]\mathbb{E}[\sigma(\tilde{A}^{(l)}_i(\mathbf{x}))²] = \sigma_w² \Sigma^{(l)}(\mathbf{x}, \mathbf{x}) = \Sigma^{(l)}(\mathbf{x}, \mathbf{x}) \end{aligned}
+$$
 
 由于 $\{\tilde{A}^{(l)}_i(\mathbf{x})\}_{i=1}^{n_l}$ 是独立同分布的，根据中心极限定理，当隐藏层变得无限宽时 $n_l \to \infty$，$\tilde{A}^{(l+1)}_m(\mathbf{x})$ 服从高斯分布，方差为 $\beta² + \text{Var}(\tilde{A}_i^{(l)}(\mathbf{x}))$。注意 ${\tilde{A}^{(l+1)}_1(\mathbf{x}), \dots, \tilde{A}^{(l+1)}_{n_{l+1}}(\mathbf{x})}$ 仍然是独立同分布的。
 
 $\tilde{A}^{(l+1)}_m(.)$ 等价于具有协方差函数的高斯过程：
 
-$$ \begin{aligned} \Sigma^{(l+1)}(\mathbf{x}, \mathbf{x}') &= \mathbb{E}[\tilde{A}^{(l+1)}_m(\mathbf{x})\tilde{A}^{(l+1)}_m(\mathbf{x}')] \\ &= \frac{1}{n_l} \sigma\big(\tilde{A}^{(l)}_i(\mathbf{x})\big)^\top \sigma\big(\tilde{A}^{(l)}_i(\mathbf{x}')\big) + \beta² \quad\text{；类似于我们得到的 }\Sigma^{(1)} \end{aligned} $$
+$$
+\begin{aligned} \Sigma^{(l+1)}(\mathbf{x}, \mathbf{x}') &= \mathbb{E}[\tilde{A}^{(l+1)}_m(\mathbf{x})\tilde{A}^{(l+1)}_m(\mathbf{x}')] \\ &= \frac{1}{n_l} \sigma\big(\tilde{A}^{(l)}_i(\mathbf{x})\big)^\top \sigma\big(\tilde{A}^{(l)}_i(\mathbf{x}')\big) + \beta² \quad\text{；类似于我们得到的 }\Sigma^{(1)} \end{aligned}
+$$
 
 当 $n_l \to \infty$ 时，根据中心极限定理，
 
-$$ \Sigma^{(l+1)}(\mathbf{x}, \mathbf{x}') \to \mathbb{E}_{f \sim \mathcal{N}(0, \Lambda^{(l)})}[\sigma(f(\mathbf{x}))^\top \sigma(f(\mathbf{x}'))] + \beta² $$
+$$
+\Sigma^{(l+1)}(\mathbf{x}, \mathbf{x}') \to \mathbb{E}_{f \sim \mathcal{N}(0, \Lambda^{(l)})}[\sigma(f(\mathbf{x}))^\top \sigma(f(\mathbf{x}'))] + \beta²
+$$
 
 上述过程中的高斯过程形式被称为*神经网络高斯过程（NNGP）*（[Lee & Bahri et al. (2018)](https://arxiv.org/abs/1711.00165)）。
 
@@ -160,19 +181,23 @@ $$ \Sigma^{(l+1)}(\mathbf{x}, \mathbf{x}') \to \mathbb{E}_{f \sim \mathcal{N}(0,
 
 **当 $n_1, \dots, n_L \to \infty$（无限宽度的网络）时，NTK 收敛为：**
 
-+   **(1) 在初始化时是确定性的，意味着核与初始化值无关，仅由模型架构决定；以及**
++ **(1) 在初始化时是确定性的，意味着核与初始化值无关，仅由模型架构决定；以及**
 
-+   **(2) 在训练过程中保持不变。**
++ **(2) 在训练过程中保持不变。**
 
 证明依赖于数学归纳法：
 
 (1) 首先，我们总是有 $K^{(0)} = 0$。当 $L=1$ 时，我们可以直接得到 NTK 的表示。它是确定性的，不依赖于网络初始化。没有隐藏层，因此没有无限宽度可取。
 
-$$ \begin{aligned} f(\mathbf{x};\theta) &= \tilde{A}^{(1)}(\mathbf{x}) = \frac{1}{\sqrt{n_0}} {\mathbf{w}^{(0)}}^\top\mathbf{x} + \beta\mathbf{b}^{(0)} \\ K^{(1)}(\mathbf{x}, \mathbf{x}';\theta) &= \Big(\frac{\partial f(\mathbf{x}';\theta)}{\partial \mathbf{w}^{(0)}}\Big)^\top \frac{\partial f(\mathbf{x};\theta)}{\partial \mathbf{w}^{(0)}} + \Big(\frac{\partial f(\mathbf{x}';\theta)}{\partial \mathbf{b}^{(0)}}\Big)^\top \frac{\partial f(\mathbf{x};\theta)}{\partial \mathbf{b}^{(0)}} \\ &= \frac{1}{n_0} \mathbf{x}^\top{\mathbf{x}'} + \beta² = \Sigma^{(1)}(\mathbf{x}, \mathbf{x}') \end{aligned} $$
+$$
+\begin{aligned} f(\mathbf{x};\theta) &= \tilde{A}^{(1)}(\mathbf{x}) = \frac{1}{\sqrt{n_0}} {\mathbf{w}^{(0)}}^\top\mathbf{x} + \beta\mathbf{b}^{(0)} \\ K^{(1)}(\mathbf{x}, \mathbf{x}';\theta) &= \Big(\frac{\partial f(\mathbf{x}';\theta)}{\partial \mathbf{w}^{(0)}}\Big)^\top \frac{\partial f(\mathbf{x};\theta)}{\partial \mathbf{w}^{(0)}} + \Big(\frac{\partial f(\mathbf{x}';\theta)}{\partial \mathbf{b}^{(0)}}\Big)^\top \frac{\partial f(\mathbf{x};\theta)}{\partial \mathbf{b}^{(0)}} \\ &= \frac{1}{n_0} \mathbf{x}^\top{\mathbf{x}'} + \beta² = \Sigma^{(1)}(\mathbf{x}, \mathbf{x}') \end{aligned}
+$$
 
 (2) 现在当 $L=l$ 时，我们假设一个总共有 $\tilde{P}$ 个参数的 $l$ 层网络，$\tilde{\theta} = (\mathbf{w}^{(0)}, \dots, \mathbf{w}^{(l-1)}, \mathbf{b}^{(0)}, \dots, \mathbf{b}^{(l-1)}) \in \mathbb{R}^\tilde{P}$，在 $n_1, \dots, n_{l-1} \to \infty$ 时收敛到确定性极限。
 
-$$ K^{(l)}(\mathbf{x}, \mathbf{x}';\tilde{\theta}) = \nabla_{\tilde{\theta}} \tilde{A}^{(l)}(\mathbf{x})^\top \nabla_{\tilde{\theta}} \tilde{A}^{(l)}(\mathbf{x}') \to K^{(l)}_{\infty}(\mathbf{x}, \mathbf{x}') $$
+$$
+K^{(l)}(\mathbf{x}, \mathbf{x}';\tilde{\theta}) = \nabla_{\tilde{\theta}} \tilde{A}^{(l)}(\mathbf{x})^\top \nabla_{\tilde{\theta}} \tilde{A}^{(l)}(\mathbf{x}') \to K^{(l)}_{\infty}(\mathbf{x}, \mathbf{x}')
+$$
 
 注意 $K_\infty^{(l)}$ 不依赖于 $\theta$。
 
@@ -180,31 +205,46 @@ $$ K^{(l)}(\mathbf{x}, \mathbf{x}';\tilde{\theta}) = \nabla_{\tilde{\theta}} \ti
 
 这个 $(l+1)$ 层网络的输出函数是：
 
-$$ f(\mathbf{x};\theta) = \tilde{A}^{(l+1)}(\mathbf{x};\theta) = \frac{1}{\sqrt{n_l}} {\mathbf{w}^{(l)}}^\top \sigma\big(\tilde{A}^{(l)}(\mathbf{x})\big) + \beta \mathbf{b}^{(l)} $$
+$$
+f(\mathbf{x};\theta) = \tilde{A}^{(l+1)}(\mathbf{x};\theta) = \frac{1}{\sqrt{n_l}} {\mathbf{w}^{(l)}}^\top \sigma\big(\tilde{A}^{(l)}(\mathbf{x})\big) + \beta \mathbf{b}^{(l)}
+$$
 
 我们知道它对不同参数集的导数；为了简便起见，在以下方程中用 $\tilde{A}^{(l)} = \tilde{A}^{(l)}(\mathbf{x})$ 表示：
 
-$$ \begin{aligned} \nabla_{\color{blue}{\mathbf{w}^{(l)}}} f(\mathbf{x};\theta) &= \color{blue}{ \frac{1}{\sqrt{n_l}} \sigma\big(\tilde{A}^{(l)}\big)^\top } \color{black}{\quad \in \mathbb{R}^{1 \times n_l}} \\ \nabla_{\color{green}{\mathbf{b}^{(l)}}} f(\mathbf{x};\theta) &= \color{green}{ \beta } \\ \nabla_{\color{red}{\tilde{\theta}}} f(\mathbf{x};\theta) &= \frac{1}{\sqrt{n_l}} \nabla_\tilde{\theta}\sigma(\tilde{A}^{(l)}) \mathbf{w}^{(l)} \\ &= \color{red}{ \frac{1}{\sqrt{n_l}} \begin{bmatrix} \dot{\sigma}(\tilde{A}_1^{(l)})\frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_1} & \dots & \dot{\sigma}(\tilde{A}_{n_l}^{(l)})\frac{\partial \tilde{A}_{n_l}^{(l)}}{\partial \tilde{\theta}_1} \\ \vdots \\ \dot{\sigma}(\tilde{A}_1^{(l)})\frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_\tilde{P}} & \dots & \dot{\sigma}(\tilde{A}_{n_l}^{(l)})\frac{\partial \tilde{A}_{n_l}^{(l)}}{\partial \tilde{\theta}_\tilde{P}}\\ \end{bmatrix} \mathbf{w}^{(l)} \color{black}{\quad \in \mathbb{R}^{\tilde{P} \times n_{l+1}}} } \end{aligned} $$
+$$
+\begin{aligned} \nabla_{\color{blue}{\mathbf{w}^{(l)}}} f(\mathbf{x};\theta) &= \color{blue}{ \frac{1}{\sqrt{n_l}} \sigma\big(\tilde{A}^{(l)}\big)^\top } \color{black}{\quad \in \mathbb{R}^{1 \times n_l}} \\ \nabla_{\color{green}{\mathbf{b}^{(l)}}} f(\mathbf{x};\theta) &= \color{green}{ \beta } \\ \nabla_{\color{red}{\tilde{\theta}}} f(\mathbf{x};\theta) &= \frac{1}{\sqrt{n_l}} \nabla_\tilde{\theta}\sigma(\tilde{A}^{(l)}) \mathbf{w}^{(l)} \\ &= \color{red}{ \frac{1}{\sqrt{n_l}} \begin{bmatrix} \dot{\sigma}(\tilde{A}_1^{(l)})\frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_1} & \dots & \dot{\sigma}(\tilde{A}_{n_l}^{(l)})\frac{\partial \tilde{A}_{n_l}^{(l)}}{\partial \tilde{\theta}_1} \\ \vdots \\ \dot{\sigma}(\tilde{A}_1^{(l)})\frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_\tilde{P}} & \dots & \dot{\sigma}(\tilde{A}_{n_l}^{(l)})\frac{\partial \tilde{A}_{n_l}^{(l)}}{\partial \tilde{\theta}_\tilde{P}}\\ \end{bmatrix} \mathbf{w}^{(l)} \color{black}{\quad \in \mathbb{R}^{\tilde{P} \times n_{l+1}}} } \end{aligned}
+$$
 
 其中$\dot{\sigma}$是$\sigma$的导数，矩阵$\nabla_{\tilde{\theta}} f(\mathbf{x};\theta)$中位置$(p, m), 1 \leq p \leq \tilde{P}, 1 \leq m \leq n_{l+1}$的每个条目可以写成
 
-$$ \frac{\partial f_m(\mathbf{x};\theta)}{\partial \tilde{\theta}_p} = \sum_{i=1}^{n_l} w^{(l)}_{im} \dot{\sigma}\big(\tilde{A}_i^{(l)} \big) \nabla_{\tilde{\theta}_p} \tilde{A}_i^{(l)} $$
+$$
+\frac{\partial f_m(\mathbf{x};\theta)}{\partial \tilde{\theta}_p} = \sum_{i=1}^{n_l} w^{(l)}_{im} \dot{\sigma}\big(\tilde{A}_i^{(l)} \big) \nabla_{\tilde{\theta}_p} \tilde{A}_i^{(l)}
+$$
 
 这个$(l+1)$层网络的 NTK 可以相应地定义为：
 
-$$ \begin{aligned} & K^{(l+1)}(\mathbf{x}, \mathbf{x}'; \theta) \\ =& \nabla_{\theta} f(\mathbf{x};\theta)^\top \nabla_{\theta} f(\mathbf{x};\theta) \\ =& \color{blue}{\nabla_{\mathbf{w}^{(l)}} f(\mathbf{x};\theta)^\top \nabla_{\mathbf{w}^{(l)}} f(\mathbf{x};\theta)} + \color{green}{\nabla_{\mathbf{b}^{(l)}} f(\mathbf{x};\theta)^\top \nabla_{\mathbf{b}^{(l)}} f(\mathbf{x};\theta)} + \color{red}{\nabla_{\tilde{\theta}} f(\mathbf{x};\theta)^\top \nabla_{\tilde{\theta}} f(\mathbf{x};\theta)} \\ =& \frac{1}{n_l} \Big[ \color{blue}{\sigma(\tilde{A}^{(l)})\sigma(\tilde{A}^{(l)})^\top} + \color{green}{\beta²} \\ &+ \color{red}{ {\mathbf{w}^{(l)}}^\top \begin{bmatrix} \dot{\sigma}(\tilde{A}_1^{(l)})\dot{\sigma}(\tilde{A}_1^{(l)})\sum_{p=1}^\tilde{P} \frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_p}\frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_p} & \dots & \dot{\sigma}(\tilde{A}_1^{(l)})\dot{\sigma}(\tilde{A}_{n_l}^{(l)})\sum_{p=1}^\tilde{P} \frac{\partial \tilde{A}_1^{(l)}...
+$$
+\begin{aligned} & K^{(l+1)}(\mathbf{x}, \mathbf{x}'; \theta) \\ =& \nabla_{\theta} f(\mathbf{x};\theta)^\top \nabla_{\theta} f(\mathbf{x};\theta) \\ =& \color{blue}{\nabla_{\mathbf{w}^{(l)}} f(\mathbf{x};\theta)^\top \nabla_{\mathbf{w}^{(l)}} f(\mathbf{x};\theta)} + \color{green}{\nabla_{\mathbf{b}^{(l)}} f(\mathbf{x};\theta)^\top \nabla_{\mathbf{b}^{(l)}} f(\mathbf{x};\theta)} + \color{red}{\nabla_{\tilde{\theta}} f(\mathbf{x};\theta)^\top \nabla_{\tilde{\theta}} f(\mathbf{x};\theta)} \\ =& \frac{1}{n_l} \Big[ \color{blue}{\sigma(\tilde{A}^{(l)})\sigma(\tilde{A}^{(l)})^\top} + \color{green}{\beta²} \\ &+ \color{red}{ {\mathbf{w}^{(l)}}^\top \begin{bmatrix} \dot{\sigma}(\tilde{A}_1^{(l)})\dot{\sigma}(\tilde{A}_1^{(l)})\sum_{p=1}^\tilde{P} \frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_p}\frac{\partial \tilde{A}_1^{(l)}}{\partial \tilde{\theta}_p} & \dots & \dot{\sigma}(\tilde{A}_1^{(l)})\dot{\sigma}(\tilde{A}_{n_l}^{(l)})\sum_{p=1}^\tilde{P} \frac{\partial \tilde{A}_1^{(l)}...
+\end{aligned}
+$$
 
 矩阵 $K^{(l+1)}$ 中位置 $(m, n), 1 \leq m, n \leq n_{l+1}$ 处的每个单独条目可写为：
 
-$$ \begin{aligned} K^{(l+1)}_{mn} =& \frac{1}{n_l}\Big[ \color{blue}{\sigma(\tilde{A}_m^{(l)})\sigma(\tilde{A}_n^{(l)})} + \color{green}{\beta²} + \color{red}{ \sum_{i=1}^{n_l} \sum_{j=1}^{n_l} w^{(l)}_{im} w^{(l)}_{in} \dot{\sigma}(\tilde{A}_i^{(l)}) \dot{\sigma}(\tilde{A}_{j}^{(l)}) K_{ij}^{(l)} } \Big] \end{aligned} $$
+$$
+\begin{aligned} K^{(l+1)}_{mn} =& \frac{1}{n_l}\Big[ \color{blue}{\sigma(\tilde{A}_m^{(l)})\sigma(\tilde{A}_n^{(l)})} + \color{green}{\beta²} + \color{red}{ \sum_{i=1}^{n_l} \sum_{j=1}^{n_l} w^{(l)}_{im} w^{(l)}_{in} \dot{\sigma}(\tilde{A}_i^{(l)}) \dot{\sigma}(\tilde{A}_{j}^{(l)}) K_{ij}^{(l)} } \Big] \end{aligned}
+$$
 
 当 $n_l \to \infty$ 时，蓝色和绿色部分的极限为（请参见前一节中的证明）：
 
-$$ \frac{1}{n_l}\sigma(\tilde{A}^{(l)})\sigma(\tilde{A}^{(l)}) + \beta²\to \Sigma^{(l+1)} $$
+$$
+\frac{1}{n_l}\sigma(\tilde{A}^{(l)})\sigma(\tilde{A}^{(l)}) + \beta²\to \Sigma^{(l+1)}
+$$
 
 红色部分的极限为：
 
-$$ \sum_{i=1}^{n_l} \sum_{j=1}^{n_l} w^{(l)}_{im} w^{(l)}_{in} \dot{\sigma}(\tilde{A}_i^{(l)}) \dot{\sigma}(\tilde{A}_{j}^{(l)}) K_{ij}^{(l)} \to \sum_{i=1}^{n_l} \sum_{j=1}^{n_l} w^{(l)}_{im} w^{(l)}_{in} \dot{\sigma}(\tilde{A}_i^{(l)}) \dot{\sigma}(\tilde{A}_{j}^{(l)}) K_{\infty,ij}^{(l)} $$
+$$
+\sum_{i=1}^{n_l} \sum_{j=1}^{n_l} w^{(l)}_{im} w^{(l)}_{in} \dot{\sigma}(\tilde{A}_i^{(l)}) \dot{\sigma}(\tilde{A}_{j}^{(l)}) K_{ij}^{(l)} \to \sum_{i=1}^{n_l} \sum_{j=1}^{n_l} w^{(l)}_{im} w^{(l)}_{in} \dot{\sigma}(\tilde{A}_i^{(l)}) \dot{\sigma}(\tilde{A}_{j}^{(l)}) K_{\infty,ij}^{(l)}
+$$
 
 后来，[Arora 等人（2019）](https://arxiv.org/abs/1904.11955)提供了一个证明，具有更弱的极限，不需要所有隐藏层都是无限宽的，只需要最小宽度足够大。
 
@@ -212,25 +252,55 @@ $$ \sum_{i=1}^{n_l} \sum_{j=1}^{n_l} w^{(l)}_{im} w^{(l)}_{in} \dot{\sigma}(\til
 
 根据前一节，根据导数链规则，我们已经知道宽度无限网络输出的梯度更新如下；为简洁起见，我们在以下分析中省略输入：
 
-$$ \begin{aligned} \frac{df(\theta)}{dt} &= -\eta\nabla_\theta f(\theta)^\top \nabla_\theta f(\theta) \nabla_f \mathcal{L} & \\ &= -\eta\nabla_\theta f(\theta)^\top \nabla_\theta f(\theta) \nabla_f \mathcal{L} & \\ &= -\eta K(\theta) \nabla_f \mathcal{L} \\ &= \color{cyan}{-\eta K_\infty \nabla_f \mathcal{L}} & \text{；对于宽度无限的网络}\\ \end{aligned} $$
+
+
+## 神经切向核（Neural Tangent Kernel）的数学推导
+
+$$
+\begin{aligned}
+\frac{df(\theta)}{dt} &= -\eta\nabla_\theta f(\theta)^\top \nabla_\theta f(\theta) \nabla_f \mathcal{L} \\
+&= -\eta\nabla_\theta f(\theta)^\top \nabla_\theta f(\theta) \nabla_f \mathcal{L} \\
+&= -\eta K(\theta) \nabla_f \mathcal{L} \\
+&= \color{cyan}{-\eta K_\infty \nabla_f \mathcal{L}} & \text{；对于宽度无限的网络}\\
+\end{aligned}
+$$
 
 为了追踪$\theta$随时间的演变，让我们将其视为时间步长$t$的函数。通过泰勒展开，网络学习动态可以简化为：
 
-$$ f(\theta(t)) \approx f^\text{lin}(\theta(t)) = f(\theta(0)) + \underbrace{\nabla_\theta f(\theta(0))}_{\text{形式上 }\nabla_\theta f(\mathbf{x}; \theta) \vert_{\theta=\theta(0)}} (\theta(t) - \theta(0)) $$
+$$
+f(\theta(t)) \approx f^\text{lin}(\theta(t)) = f(\theta(0)) + \underbrace{\nabla_\theta f(\theta(0))}_{\text{形式上 }\nabla_\theta f(\mathbf{x}; \theta) \vert_{\theta=\theta(0)}} (\theta(t) - \theta(0))
+$$
 
 这种形式通常被称为*线性化*模型，假设$\theta(0)$，$f(\theta(0))$和$\nabla_\theta f(\theta(0))$都是常数。假设增量时间步$t$非常小，参数通过梯度下降更新：
 
-$$ \begin{aligned} \theta(t) - \theta(0) &= - \eta \nabla_\theta \mathcal{L}(\theta) = - \eta \nabla_\theta f(\theta)^\top \nabla_f \mathcal{L} \\ f^\text{lin}(\theta(t)) - f(\theta(0)) &= - \eta\nabla_\theta f(\theta(0))^\top \nabla_\theta f(\mathcal{X};\theta(0)) \nabla_f \mathcal{L} \\ \frac{df(\theta(t))}{dt} &= - \eta K(\theta(0)) \nabla_f \mathcal{L} \\ \frac{df(\theta(t))}{dt} &= \color{cyan}{- \eta K_\infty \nabla_f \mathcal{L}} & \text{；对于宽度无限的网络}\\ \end{aligned} $$
+$$
+\begin{aligned}
+\theta(t) - \theta(0) &= - \eta \nabla_\theta \mathcal{L}(\theta) = - \eta \nabla_\theta f(\theta)^\top \nabla_f \mathcal{L} \\
+f^\text{lin}(\theta(t)) - f(\theta(0)) &= - \eta\nabla_\theta f(\theta(0))^\top \nabla_\theta f(\mathcal{X};\theta(0)) \nabla_f \mathcal{L} \\
+\frac{df(\theta(t))}{dt} &= - \eta K(\theta(0)) \nabla_f \mathcal{L} \\
+\frac{df(\theta(t))}{dt} &= \color{cyan}{- \eta K_\infty \nabla_f \mathcal{L}} & \text{；对于宽度无限的网络}\\
+\end{aligned}
+$$
 
 最终我们得到了相同的学习动态，这意味着一个宽度无限的神经网络可以被大大简化为上述线性化模型（[Lee & Xiao, et al. 2019](https://arxiv.org/abs/1902.06720)）所控制。
 
 在一个简单的情况下，当经验损失是均方误差损失时，$\nabla_\theta \mathcal{L}(\theta) = f(\mathcal{X}; \theta) - \mathcal{Y}$，网络的动态变为简单的线性 ODE，并且可以以封闭形式解决：
 
-$$ \begin{aligned} \frac{df(\theta)}{dt} =& -\eta K_\infty (f(\theta) - \mathcal{Y}) & \\ \frac{dg(\theta)}{dt} =& -\eta K_\infty g(\theta) & \text{；让}g(\theta)=f(\theta) - \mathcal{Y} \\ \int \frac{dg(\theta)}{g(\theta)} =& -\eta \int K_\infty dt & \\ g(\theta) &= C e^{-\eta K_\infty t} & \end{aligned} $$
+$$
+\begin{aligned}
+\frac{df(\theta)}{dt} =& -\eta K_\infty (f(\theta) - \mathcal{Y}) & \\
+\frac{dg(\theta)}{dt} =& -\eta K_\infty g(\theta) & \text{；让}g(\theta)=f(\theta) - \mathcal{Y} \\
+\int \frac{dg(\theta)}{g(\theta)} =& -\eta \int K_\infty dt & \\
+g(\theta) &= C e^{-\eta K_\infty t} &
+\end{aligned}
+$$
 
 当$t=0$时，我们有$C=f(\theta(0)) - \mathcal{Y}$，因此，
 
-$$ f(\theta) = (f(\theta(0)) - \mathcal{Y})e^{-\eta K_\infty t} + \mathcal{Y} \\ = f(\theta(0))e^{-K_\infty t} + (I - e^{-\eta K_\infty t})\mathcal{Y} $$
+$$
+f(\theta) = (f(\theta(0)) - \mathcal{Y})e^{-\eta K_\infty t} + \mathcal{Y} \\
+= f(\theta(0))e^{-K_\infty t} + (I - e^{-\eta K_\infty t})\mathcal{Y}
+$$
 
 ## 懒惰训练
 
@@ -238,19 +308,32 @@ $$ f(\theta) = (f(\theta(0)) - \mathcal{Y})e^{-\eta K_\infty t} + \mathcal{Y} \\
 
 让$\theta(0)$为初始网络参数，$\theta(T)$为损失最小化为零时的最终网络参数。参数空间的变化可以用一阶泰勒展开来近似：
 
-$$ \begin{aligned} \hat{y} = f(\theta(T)) &\approx f(\theta(0)) + \nabla_\theta f(\theta(0)) (\theta(T) - \theta(0)) \\ \text{因此 }\Delta \theta &= \theta(T) - \theta(0) \approx \frac{\|\hat{y} - f(\theta(0))\|}{\| \nabla_\theta f(\theta(0)) \|} \end{aligned} $$
+$$
+\begin{aligned}
+\hat{y} = f(\theta(T)) &\approx f(\theta(0)) + \nabla_\theta f(\theta(0)) (\theta(T) - \theta(0)) \\
+\text{因此 }\Delta \theta &= \theta(T) - \theta(0) \approx \frac{\|\hat{y} - f(\theta(0))\|}{\| \nabla_\theta f(\theta(0)) \|}
+\end{aligned}
+$$
 
 仍然遵循一阶泰勒展开，我们可以跟踪$f$的微分的变化：
 
-$$ \begin{aligned} \nabla_\theta f(\theta(T)) &\approx \nabla_\theta f(\theta(0)) + \nabla²_\theta f(\theta(0)) \Delta\theta \\ &= \nabla_\theta f(\theta(0)) + \nabla²_\theta f(\theta(0)) \frac{\|\hat{y} - f(\mathbf{x};\theta(0))\|}{\| \nabla_\theta f(\theta(0)) \|} \\ \text{因此 }\Delta\big(\nabla_\theta f\big) &= \nabla_\theta f(\theta(T)) - \nabla_\theta f(\theta(0)) = \|\hat{y} - f(\mathbf{x};\theta(0))\| \frac{\nabla²_\theta f(\theta(0))}{\| \nabla_\theta f(\theta(0)) \|} \end{aligned} $$
+$$
+\begin{aligned}
+\nabla_\theta f(\theta(T)) &\approx \nabla_\theta f(\theta(0)) + \nabla²_\theta f(\theta(0)) \Delta\theta \\
+&= \nabla_\theta f(\theta(0)) + \nabla²_\theta f(\theta(0)) \frac{\|\hat{y} - f(\mathbf{x};\theta(0))\|}{\| \nabla_\theta f(\theta(0)) \|} \\
+\text{因此 }\Delta\big(\nabla_\theta f\big) &= \nabla_\theta f(\theta(T)) - \nabla_\theta f(\theta(0)) = \|\hat{y} - f(\mathbf{x};\theta(0))\| \frac{\nabla²_\theta f(\theta(0))}{\| \nabla_\theta f(\theta(0)) \|}
+\end{aligned}
+$$
 
 让$\kappa(\theta)$表示$f$的微分相对于参数空间变化的相对变化：
 
-$$ \kappa(\theta) = \frac{\Delta\big(\nabla_\theta f\big)}{\| \nabla_\theta f(\theta(0)) \|} = \|\hat{y} - f(\theta(0))\| \frac{\nabla²_\theta f(\theta(0))}{\| \nabla_\theta f(\theta(0)) \|²} $$
+$$
+\kappa(\theta) = \frac{\Delta\big(\nabla_\theta f\big)}{\| \nabla_\theta f(\theta(0)) \|} = \|\hat{y} - f(\theta(0))\| \frac{\nabla²_\theta f(\theta(0))}{\| \nabla_\theta f(\theta(0)) \|²}
+$$
 
 [Chizat et al. (2019)](https://arxiv.org/abs/1812.07956)证明了对于一个两层神经网络，当隐藏神经元的数量$\to \infty$时，$\mathbb{E}[\kappa(\theta_0)] \to 0$（进入懒惰状态）。此外，推荐阅读[这篇文章](https://rajatvd.github.io/NTK/)以获取更多关于线性化模型和懒惰训练的讨论。
 
-# 引用
+## 引用
 
 引用为：
 
@@ -266,10 +349,10 @@ $$ \kappa(\theta) = \frac{\Delta\big(\nabla_\theta f\big)}{\| \nabla_\theta f(\t
   year    = "2022",
   month   = "Sep",
   url     = "https://lilianweng.github.io/posts/2022-09-08-ntk/"
-} 
+}
 ```
 
-# 参考文献
+## 参考文献
 
 [1] Jacot 等人 [“神经切向核：神经网络中的收敛和泛化。”](https://arxiv.org/abs/1806.07572) NeuriPS 2018.
 

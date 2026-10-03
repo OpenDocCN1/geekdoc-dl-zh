@@ -1,3 +1,4 @@
+
 # 分析新冠肺炎疫苗接种进展
 
 > 原文：<https://pub.towardsai.net/analyzing-covid-19-vaccination-progress-using-python-and-plotly-37b44b9839bf?source=collection_archive---------1----------------------->
@@ -19,24 +20,28 @@
 # 介绍
 
 我们有 3 个数据集将用于生成图和见解。
-1。全球每日疫苗接种数据
-2。新冠肺炎病例汇总资料
-3。新冠肺炎每日病例数据。
+
+1. 全球每日疫苗接种数据
+2. 新冠肺炎病例汇总资料
+3. 新冠肺炎每日病例数据
 
 首先，让我们看一下疫苗接种和汇总数据集，并了解其属性。
 
 ![](img/4c5cb3015b1b8ccb12e88a24a75cc179.png)
 
-在 *vaccine_df* 中，有几栏似乎令人费解。为了更好地理解，下面给出了我们的分析中使用的列的摘要(有关更多详细信息，请访问上面提供的数据集链接)。
+在`vaccine_df`中，有几栏似乎令人费解。为了更好地理解，下面给出了我们的分析中使用的列的摘要(有关更多详细信息，请访问上面提供的数据集链接)。
 
-**接种总数-** 该国提供的接种绝对数量(包括剂量)。
-**接种人数 _ 接种人数-** 接种人数。(一个给定的人可能会接受一次以上的疫苗接种(剂量)取决于免疫方案)
-**人 _ 完全 _ 已接种-** 接受完整免疫方案(所有剂量)的人数。
-**【每日接种量】-** 特定日期的绝对接种量(包括剂量)。
+**接种总数** - 该国提供的接种绝对数量(包括剂量)。
+
+**接种人数** - 接种人数。(一个给定的人可能会接受一次以上的疫苗接种(剂量)取决于免疫方案)
+
+**人完全已接种** - 接受完整免疫方案(所有剂量)的人数。
+
+**【每日接种量】** - 特定日期的绝对接种量(包括剂量)。
 
 汇总数据集的属性不言自明。
 
-由于 **vaccine_df** 每天在*的基础上更新*，并且为了更好地可视化，需要所有日期的*聚合*(每个国家一个单一值)，因此编写了一个帮助器函数来实现我们的目标。
+由于`vaccine_df`每天在*的基础上更新*，并且为了更好地可视化，需要所有日期的*聚合*(每个国家一个单一值)，因此编写了一个帮助器函数来实现我们的目标。
 
 ![](img/3659a0b6756643d5ebc4e6d1fb6165b0.png)
 
@@ -44,17 +49,23 @@
 
 在执行可视化之前清理数据是很重要的，因为这有助于提高绘图的**准确性**，并且还会导致数据的**一致性**。
 
-首先，比较是否有国家存在于**疫苗 _df** (聚合疫苗接种数据集)中，但在**汇总 _df** (每日新冠肺炎病例汇总数据集)中遗漏。
+首先，比较是否有国家存在于`vaccine_df`(聚合疫苗接种数据集)中，但在`summary_df`(每日新冠肺炎病例汇总数据集)中遗漏。
 
 ```
-print([x for x in vaccine_df.country.unique() if x not in summary_df.country.unique()])**Output:** ['Antigua and Barbuda', "Cote d'Ivoire", 'Czechia', 'England', 'Falkland Islands', 'Guernsey', 'Hong Kong', 'Isle of Man', 'Jersey', 'Macao', 'Northern Cyprus', 'Northern Ireland', 'Saint Helena', 'Scotland', 'Trinidad and Tobago', 'Turks and Caicos Islands', 'United Kingdom', 'United States', 'Vietnam', 'Wales']
+print([x for x in vaccine_df.country.unique() if x not in summary_df.country.unique()])
 ```
 
-令人惊讶的是，汇总数据集中没有美国和英国这样的国家，但是经过观察，发现汇总数据集中包含缩写“US”和“UK ”,而不是全名。同样，很少有名字拼写不同。下面的代码片段消除了数据集中的不一致。
+**输出：**
 
-最好将**疫苗接种** (vaccine_df)和**每日病例** (summary_df)数据集合并。在合并之前，必须创建每个列的聚合，以获得聚合数据(如上所述，在疫苗数据集中，每个国家在每个日期都有数据。)
+```
+['Antigua and Barbuda', "Cote d'Ivoire", 'Czechia', 'England', 'Falkland Islands', 'Guernsey', 'Hong Kong', 'Isle of Man', 'Jersey', 'Macao', 'Northern Cyprus', 'Northern Ireland', 'Saint Helena', 'Scotland', 'Trinidad and Tobago', 'Turks and Caicos Islands', 'United Kingdom', 'United States', 'Vietnam', 'Wales']
+```
 
-下图描述了汇总数据集中的各种信息，汇总数据是由 **vaccine_df** 和 **summary_df 组合而成。**
+令人惊讶的是，汇总数据集中没有美国和英国这样的国家，但是经过观察，发现汇总数据集中包含缩写“US”和“UK”，而不是全名。同样，很少有名字拼写不同。下面的代码片段消除了数据集中的不一致。
+
+最好将**疫苗接种**(`vaccine_df`)和**每日病例**(`summary_df`)数据集合并。在合并之前，必须创建每个列的聚合，以获得聚合数据(如上所述，在疫苗数据集中，每个国家在每个日期都有数据)。
+
+下图描述了汇总数据集中的各种信息，汇总数据是由`vaccine_df`和`summary_df`组合而成。
 
 ![](img/a5c9aa856b300cbe5b0bd52fa6479727.png)
 
@@ -64,10 +75,11 @@ print([x for x in vaccine_df.country.unique() if x not in summary_df.country.uni
 
 让我们现在开始想象。为了更好地理解，我们将只计算前 20 个国家的汇总统计数据。
 
-## 接种疫苗人数最多的 20 个国家。
+## 接种疫苗人数最多的 20 个国家
 
 ```
-title = fill_title_and_subtitle("Total Vaccinated", "Poeple who received the first dose of vaccine")create_bar_chart(summary.reset_index(), 'country', "total_vaccinations", title, "viridis", n=20 )
+title = fill_title_and_subtitle("Total Vaccinated", "Poeple who received the first dose of vaccine")
+create_bar_chart(summary.reset_index(), 'country', "total_vaccinations", title, "viridis", n=20 )
 ```
 
 ![](img/c1f301fe5400e8b537f30daa23ba5cc8.png)
@@ -77,7 +89,8 @@ title = fill_title_and_subtitle("Total Vaccinated", "Poeple who received the fir
 初步看来，1.2 亿似乎是一个巨大的数字，但它只占目前美国人口的 40%。最好看看接种疫苗的总人口的百分比，以了解哪些国家做得最好。
 
 ```
-title = fill_title_and_subtitle("Percentage Vaccinated", "Countries with Highest Percentages of total population who received the first dose of vaccine")create_bar_chart(summary.reset_index(), 'country', "percentage_vaccinated", title, "Blugrn", n=20 )
+title = fill_title_and_subtitle("Percentage Vaccinated", "Countries with Highest Percentages of total population who received the first dose of vaccine")
+create_bar_chart(summary.reset_index(), 'country', "percentage_vaccinated", title, "Blugrn", n=20 )
 ```
 
 ![](img/3f77bc9788c2745bff21240ce699ecbd.png)
@@ -87,7 +100,11 @@ title = fill_title_and_subtitle("Percentage Vaccinated", "Countries with Highest
 ## 流行的疫苗组合
 
 ```
-vaccine_combinations = summary.dropna(subset=['vaccines'])vaccine_combinations = summary.groupby('vaccines')['total_vaccinations'].sum()vaccine_combinations = pd.DataFrame(data).reset_index()title = fill_title_and_subtitle("Vaccines In Use", "Popular Vaccine Combinations that are used around the globe")create_bar_chart(data, 'vaccines',"total_vaccinations", title, "RdBu",n=5 )
+vaccine_combinations = summary.dropna(subset=['vaccines'])
+vaccine_combinations = summary.groupby('vaccines')['total_vaccinations'].sum()
+vaccine_combinations = pd.DataFrame(data).reset_index()
+title = fill_title_and_subtitle("Vaccines In Use", "Popular Vaccine Combinations that are used around the globe")
+create_bar_chart(data, 'vaccines',"total_vaccinations", title, "RdBu",n=5 )
 ```
 
 ![](img/70648428488b2e3175879db239fcaa67.png)
@@ -101,7 +118,10 @@ vaccine_combinations = summary.dropna(subset=['vaccines'])vaccine_combinations =
 现在让我们来看看世界上危重病例数和死亡率最高的前 20 个国家。
 
 ```
-data = summary.dropna(subset=['serious_or_critical'])data = data.reset_index()title = fill_title_and_subtitle("Serious or Critical Cases", "Number of people who are currently critically ill due to Covid-19")create_bar_chart(data, 'country',"serious_or_critical", title, "turbid", n=20)
+data = summary.dropna(subset=['serious_or_critical'])
+data = data.reset_index()
+title = fill_title_and_subtitle("Serious or Critical Cases", "Number of people who are currently critically ill due to Covid-19")
+create_bar_chart(data, 'country',"serious_or_critical", title, "turbid", n=20)
 ```
 
 ![](img/678344ad80aba4d27e9829db1f6d60a4.png)![](img/0996046bd1bde0a9b2821bde7736c46e.png)

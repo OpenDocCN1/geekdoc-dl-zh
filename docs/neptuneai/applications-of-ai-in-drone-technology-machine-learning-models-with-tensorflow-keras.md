@@ -1,36 +1,37 @@
-# 人工智能在无人机技术中的应用:建立适用于无人机的机器学习模型(使用 TensorFlow/Keras)
+
+# 人工智能在无人机技术中的应用：建立适用于无人机的机器学习模型（使用 TensorFlow/Keras）
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/applications-of-ai-in-drone-technology-machine-learning-models-with-tensorflow-keras>
 
-欢迎回到利用无人机技术和深度学习构建面罩监控系统的第二部分。[在第一部分](/web/20221206051524/https://neptune.ai/blog/building-a-facemask-surveillance-system-with-drone-technology)中，我们介绍了无人机技术、各种分类、本项目使用的无人机架构，以及使用 python 设置无人机编程环境。
+欢迎回到利用无人机技术和深度学习构建面罩监控系统的第二部分。[在第一部分](/web/20221206051524/https://neptune.ai/blog/building-a-facemask-surveillance-system-with-drone-technology)中，我们介绍了无人机技术、各种分类、本项目使用的无人机架构，以及使用 Python 设置无人机编程环境。
 
 如果你不熟悉第 1 部分，[你可以在我们的博客](/web/20221206051524/https://neptune.ai/blog/building-a-facemask-surveillance-system-with-drone-technology)上找到它。
 
-在这一部分中，我们将下载并预处理人脸面具数据集，使用 Tensorflow/Keras 建立人脸面具检测模型，运行训练并保存深度学习模型以供进一步实施。
+在这一部分中，我们将下载并预处理人脸面具数据集，使用 TensorFlow/Keras 建立人脸面具检测模型，运行训练并保存深度学习模型以供进一步实施。
 
 ## 先决条件
 
-为了完全理解本教程，假设您:
+为了完全理解本教程，假设您：
 
-以下是一些帮助您开始的链接:
+以下是一些帮助您开始的链接：
 
-现在，让我们继续建立我们的监视系统。在本节中，我们构建深度学习模型来检测两个类别，即:
+现在，让我们继续建立我们的监视系统。在本节中，我们构建深度学习模型来检测两个类别，即：
 
-1.  戴面具的人
-2.  没有面具的人
+1. 戴面具的人
+2. 没有面具的人
 
 ![Mask detection](img/8bf398fa8f1ab9ccb7ed48a5ba15942f.png)
 
 *Face mask classification*
 
-为了进行这种分类，我们将利用一种称为 [**卷积神经网络(CNN)**的深度神经网络，它通常用于分析视觉图像](/web/20221206051524/https://neptune.ai/blog/graph-neural-network-and-some-of-gnn-applications)。
+为了进行这种分类，我们将利用一种称为[**卷积神经网络（CNN）**的深度神经网络，它通常用于分析视觉图像](/web/20221206051524/https://neptune.ai/blog/graph-neural-network-and-some-of-gnn-applications)。
 
 ## 下载和预处理数据集
 
-数据是任何 ML/AI 算法的核心。对于这个项目，数据集是从 [Kaggle](https://web.archive.org/web/20221206051524/https://www.kaggle.com/wobotintelligence/face-mask-detection-dataset) 和 [RMFD 数据集](https://web.archive.org/web/20221206051524/https://github.com/X-zhangyang/Real-World-Masked-Face-Dataset)下载的。数据集由属于两类的 **3835 幅图像**组成:
+数据是任何 ML/AI 算法的核心。对于这个项目，数据集是从 [Kaggle](https://web.archive.org/web/20221206051524/https://www.kaggle.com/wobotintelligence/face-mask-detection-dataset) 和 [RMFD 数据集](https://web.archive.org/web/20221206051524/https://github.com/X-zhangyang/Real-World-Masked-Face-Dataset)下载的。数据集由属于两类的 **3835 幅图像**组成：
 
-1.  with_mask: 1916 个图像
-2.  不带 _mask: 1919 张图片。
+1. `with_mask`：1916 个图像
+2. `without_mask`：1919 张图片。
 
 为了开始构建这些模型，我们需要导入必要的库，包括用于预处理、模型构建、模型评估、可视化和文件管理的模块。
 
@@ -56,50 +57,45 @@ import matplotlib.pyplot as plt
 import numpy as np
 import argparse
 import os
-
 ```
 
-同样为了帮助 TensorBoard 记录， [Neptune AI 与两个平台进行了巧妙的集成](https://web.archive.org/web/20221206051524/https://docs.neptune.ai/integrations-and-supported-tools/experiment-tracking/tensorboard)。为了利用该服务，我们导入了以下库:
+同样为了帮助 TensorBoard 记录，[Neptune AI 与两个平台进行了巧妙的集成](https://web.archive.org/web/20221206051524/https://docs.neptune.ai/integrations-and-supported-tools/experiment-tracking/tensorboard)。为了利用该服务，我们导入了以下库：
 
 ```py
 import random
 import psutil
 import neptune
 import neptune_tensorboard as neptune_tb
-
 ```
 
-接下来，我们将使用 dot_env 模块从`.env`加载我们的 Neptune API 凭证。需要这个 API 令牌来授权您的训练脚本和 Neptune 之间的通信。为了使我们的 API 令牌保密，因为它就像是我们应用程序的密码，我们将利用环境变量通过`dot_env`库来加载值。
+接下来，我们将使用 `dot_env` 模块从 `.env` 加载我们的 Neptune API 凭证。需要这个 API 令牌来授权您的训练脚本和 Neptune 之间的通信。为了使我们的 API 令牌保密，因为它就像是我们应用程序的密码，我们将利用环境变量通过 `dot_env` 库来加载值。
 
 ```py
 from dotenv import load_dotenv
 load_dotenv()
 
 API_SECRET = os.getenv("NEPTUNE_API_TOKEN")
-
 ```
 
-接下来，我们将启动项目并自动记录 TensorBoard 指标:
+接下来，我们将启动项目并自动记录 TensorBoard 指标：
 
 ```py
-<pre class="hljs" style="display: block; overflow-x: auto; padding: 0.5em; color: rgb(51, 51, 51); background: rgb(248, 248, 248);">neptune.init(project_qualified_name=<span class="hljs-string" style="color: rgb(221, 17, 68);">'codebrain/Drone'</span>,
-         	api_token=API_SECRET,
-         	)
+neptune.init(project_qualified_name='codebrain/Drone',
+             api_token=API_SECRET,
+             )
 neptune_tb.integrate_with_tensorflow()
-</pre>
 ```
 
 有了这些，我们可以开始设置用于训练我们的人脸面具检测模型的环境，我们将初始化初始学习率、训练的时期数和批量大小，并设置实验日志目录。
 
 ```py
 PARAMS = {
-	'EPOCHS': 20,
-	'BS': 32,
-	'INIT_LR': 1e-4,
+    'EPOCHS': 20,
+    'BS': 32,
+    'INIT_LR': 1e-4,
 }
 RUN_NAME = 'run_{}'.format(random.getrandbits(64))
 EXPERIMENT_LOG_DIR = 'logs/{}'.format(RUN_NAME)
-
 ```
 
 接下来，我们将构建参数解析器，使编写用户友好的命令行界面与数据集、绘图和模型进行交互变得容易。
@@ -107,14 +103,13 @@ EXPERIMENT_LOG_DIR = 'logs/{}'.format(RUN_NAME)
 ```py
 ap = argparse.ArgumentParser()
 ap.add_argument("-d", "--dataset", required=True,
-            	help="path to input dataset")
+                help="path to input dataset")
 ap.add_argument("-p", "--plot", type=str, default="plot.png",
-            	help="path to output loss/accuracy plot")
+                help="path to output loss/accuracy plot")
 ap.add_argument("-m", "--model", type=str,
-            	default="mask_detector.model",
-            	help="path to output face mask detector model")
+                default="mask_detector.model",
+                help="path to output face mask detector model")
 args = vars(ap.parse_args())
-
 ```
 
 接下来，我们将从数据集目录中获取图像列表，然后初始化数据和类/标签列表。
@@ -124,21 +119,20 @@ print("[INFO] loading images...")
 imagePaths = list(paths.list_images(args["dataset"]))
 data = []
 labels = []
-
 ```
 
-我们将循环遍历图像路径，从文件名中提取类别标签，并每次将图像预处理为 224×224 像素，然后输入到神经网络中。此外，我们将这些图像转换为数组，并将输入图像传递给`preprocess_input`函数，这意味着将您的图像充分转换为模型所需的格式(您保证您加载的图像与 preprocess_input 兼容)。最后将数据和标签转换成 NumPy 数组，以便进一步处理。对标签执行一次热编码，将分类数据转换为数字数据**。**
+我们将循环遍历图像路径，从文件名中提取类别标签，并每次将图像预处理为 224×224 像素，然后输入到神经网络中。此外，我们将这些图像转换为数组，并将输入图像传递给 `preprocess_input` 函数，这意味着将您的图像充分转换为模型所需的格式（您保证您加载的图像与 `preprocess_input` 兼容）。最后将数据和标签转换成 NumPy 数组，以便进一步处理。对标签执行一次热编码，将分类数据转换为数字数据。
 
 ```py
 for imagePath in imagePaths:
-	label = imagePath.split(os.path.sep)[-2]
+    label = imagePath.split(os.path.sep)[-2]
 
-		image = load_img(imagePath, target_size=(224, 224))
-	image = img_to_array(image)
-	image = preprocess_input(image)
+    image = load_img(imagePath, target_size=(224, 224))
+    image = img_to_array(image)
+    image = preprocess_input(image)
 
-	data.append(image)
-	labels.append(label)
+    data.append(image)
+    labels.append(label)
 
 data = np.array(data, dtype="float32")
 labels = np.array(labels)
@@ -146,50 +140,47 @@ labels = np.array(labels)
 lb = LabelBinarizer()
 labels = lb.fit_transform(labels)
 labels = to_categorical(labels)
-
 ```
 
-接下来，我们告诉海王星创造一个实验。给它命名并记录[超参数](/web/20221206051524/https://neptune.ai/blog/hyperparameter-tuning-in-python-a-complete-guide-2020)。如果可能的话，建议将所有内容都放在 with 语句中，以便在实验完成后执行自动清理。在训练模型之前，我们需要将数据分为训练和测试数据，其中 80%的数据用于训练，其余 20%用于测试。
+接下来，我们告诉 Neptune 创造一个实验。给它命名并记录[超参数](/web/20221206051524/https://neptune.ai/blog/hyperparameter-tuning-in-python-a-complete-guide-2020)。如果可能的话，建议将所有内容都放在 `with` 语句中，以便在实验完成后执行自动清理。在训练模型之前，我们需要将数据分为训练和测试数据，其中 80% 的数据用于训练，其余 20% 用于测试。
 
 ```py
 with neptune.create_experiment(name=RUN_NAME, params=PARAMS):
 
-	(trainX, testX, trainY, testY) = train_test_split(data, labels,
-                                                  	test_size=0.20, stratify=labels, random_state=42)
-
+    (trainX, testX, trainY, testY) = train_test_split(data, labels,
+                                                      test_size=0.20, stratify=labels, random_state=42)
 ```
 
 构建训练图像生成器，以通过创建图像的修改版本来人为地扩大训练数据集的大小。这种数据扩充将有助于模型更好地概括。
 
 ```py
 aug = ImageDataGenerator(
-	rotation_range=20,
-	zoom_range=0.15,
-	width_shift_range=0.2,
-	height_shift_range=0.2,
-	shear_range=0.15,
-	horizontal_flip=True,
-	fill_mode="nearest")
-
+    rotation_range=20,
+    zoom_range=0.15,
+    width_shift_range=0.2,
+    height_shift_range=0.2,
+    shear_range=0.15,
+    horizontal_flip=True,
+    fill_mode="nearest")
 ```
 
 ## 模型结构
 
-在对数据集进行预处理并正确标记后，下一步是训练一个模型来准确地对图像进行分类。有两种方法可以做到这一点，要么你从头开始建立一个分类器，要么使用一个预先训练好的模型。我选择了后者，并采用了 [mobilenet_v2](https://web.archive.org/web/20221206051524/https://www.tensorflow.org/api_docs/python/tf/keras/applications/mobilenet_v2) 这是一个 53 层深的卷积神经网络。
+在对数据集进行预处理并正确标记后，下一步是训练一个模型来准确地对图像进行分类。有两种方法可以做到这一点，要么你从头开始建立一个分类器，要么使用一个预先训练好的模型。我选择了后者，并采用了 `mobilenet_v2`，这是一个 53 层深的卷积神经网络。
 
 ![mobile net](img/49d58e2fa5d38c52946e37e922c3f410.png)
 
-*MobileNet V2 Architecture *
+*MobileNet V2 Architecture*
 
-**注:**使用预训练模型时，仔细阅读正在使用的模型非常重要，它可以用来解决手头的问题。此外，为了能够处理预处理过的数据集。由于 MobilenetV2 在对象检测、降低的复杂性以及对计算、图形处理和存储的限制方面具有最先进的性能，因此对其进行了调整。
+**注：**使用预训练模型时，仔细阅读正在使用的模型非常重要，它可以用来解决手头的问题。此外，为了能够处理预处理过的数据集。由于 `MobilenetV2` 在对象检测、降低的复杂性以及对计算、图形处理和存储的限制方面具有最先进的性能，因此对其进行了调整。
 
-调整模型包括用预训练的权重图像网加载模型，并向模型添加更多的结构。卷积层之后是激活函数 ReLU(增加非线性)和最大池(减少特征图)。添加辍学是为了防止神经网络过度拟合。然后，在末尾添加完全连接的层。最后，我们将我们的模型编译成损失函数、优化器和指标**。****损失函数**用于查找学习过程中的错误或偏差。 [Keras 在模型编译过程中需要损失函数](/web/20221206051524/https://neptune.ai/blog/keras-loss-functions)。**优化**是通过比较预测和损失函数来优化输入权重的重要过程，并且 [**指标**用于评估您的模型](/web/20221206051524/https://neptune.ai/blog/keras-metrics)的性能。模型被序列化并保存在我的本地磁盘上。
+调整模型包括用预训练的权重 ImageNet 加载模型，并向模型添加更多的结构。卷积层之后是激活函数 ReLU（增加非线性）和最大池（减少特征图）。添加 Dropout 是为了防止神经网络过度拟合。然后，在末尾添加完全连接的层。最后，我们将我们的模型编译成损失函数、优化器和指标。**损失函数**用于查找学习过程中的错误或偏差。[Keras 在模型编译过程中需要损失函数](/web/20221206051524/https://neptune.ai/blog/keras-loss-functions)。**优化**是通过比较预测和损失函数来优化输入权重的重要过程，并且[**指标**用于评估您的模型](/web/20221206051524/https://neptune.ai/blog/keras-metrics)的性能。模型被序列化并保存在我的本地磁盘上。
 
-**注意:**头模型将被放置在基础模型之上，这将成为我们将要训练的实际模型。
+**注意：**头模型将被放置在基础模型之上，这将成为我们将要训练的实际模型。
 
 ```py
 baseModel = MobileNetV2(weights="imagenet", include_top=False,
-                    	input_tensor=Input(shape=(224, 224, 3)))
+                        input_tensor=Input(shape=(224, 224, 3)))
 
 headModel = baseModel.output
 headModel = AveragePooling2D(pool_size=(7, 7))(headModel)
@@ -200,7 +191,7 @@ headModel = Dense(2, activation="softmax")(headModel)
 model = Model(inputs=baseModel.input, outputs=headModel)
 
 for layer in baseModel.layers:
-	layer.trainable = False
+    layer.trainable = False
 
 print("[INFO] compiling model...")
 opt = Adam(lr=PARAMS['INIT_LR'],
@@ -209,16 +200,15 @@ model.compile(loss="binary_crossentropy", optimizer=opt,
               metrics=["accuracy"])
 
 print("[INFO] training head...")
-tensorboard=tf.keras.callbacks.TensorBoard(log_dir=EXPERIMENT_LOG_DIR)
+tensorboard = tf.keras.callbacks.TensorBoard(log_dir=EXPERIMENT_LOG_DIR)
 H = model.fit(
-    	aug.flow(trainX, trainY, batch_size=PARAMS['BS']),
-    	steps_per_epoch=len(trainX) // PARAMS['BS'],
-    	validation_data=(testX, testY),
-    	validation_steps=len(testX) // PARAMS['BS'],
-    	epochs=PARAMS['EPOCHS'],
-    	callbacks=[tensorboard]
-	)
-
+    aug.flow(trainX, trainY, batch_size=PARAMS['BS']),
+    steps_per_epoch=len(trainX) // PARAMS['BS'],
+    validation_data=(testX, testY),
+    validation_steps=len(testX) // PARAMS['BS'],
+    epochs=PARAMS['EPOCHS'],
+    callbacks=[tensorboard]
+)
 ```
 
 下一步是通过预测测试数据标签来评估模型的性能。
@@ -234,12 +224,13 @@ print(classification_report(testY.argmax(axis=1), predIdxs,
 
 print("[INFO] saving mask detector model...")
 model.save(args["model"], save_format="h5")
-
 ```
 
-最后，我们需要从我们的海王星实验仪表板可视化训练损失和准确性。
+最后，我们需要从我们的 Neptune 实验仪表板可视化训练损失和准确性。
 
 在这里可以看到仪表板。
+
+
 
 我们可以从 Neptune 实验仪表板[监控硬件消耗](https://web.archive.org/web/20221206051524/https://docs.neptune.ai/you-should-know/logging-metadata#hardware-consumption-and-console-logs)。
 

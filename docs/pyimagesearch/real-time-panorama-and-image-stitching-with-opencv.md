@@ -1,3 +1,5 @@
+
+
 # 用 OpenCV 实现实时全景和图像拼接
 
 > 原文：<https://pyimagesearch.com/2016/01/25/real-time-panorama-and-image-stitching-with-opencv/>
@@ -8,7 +10,7 @@
 
 在过去的一个半月里，我们已经学会了如何[提高内置/USB 网络摄像头](https://pyimagesearch.com/2015/12/21/increasing-webcam-fps-with-python-and-opencv/)和 [Raspberry Pi 摄像头模块](https://pyimagesearch.com/2015/12/28/increasing-raspberry-pi-fps-with-python-and-opencv/)的 FPS 处理速率。我们还学习了如何[将对**USB 网络摄像头和 Raspberry Pi 摄像头的访问统一到一个*单个类***](https://pyimagesearch.com/2016/01/04/unifying-picamera-and-cv2-videocapture-into-a-single-class-with-opencv/) **，使得 PyImageSearch 博客上的所有视频处理和示例能够在 USB 和 Pi 摄像头设置上运行，而无需修改一行代码。**
 
- **就在几周前，我们讨论了如何使用关键点检测、局部不变描述符、关键点匹配和单应矩阵估计来[构建全景并将图像拼接在一起](https://pyimagesearch.com/2016/01/11/opencv-panorama-stitching/)。
+就在几周前，我们讨论了如何使用关键点检测、局部不变描述符、关键点匹配和单应矩阵估计来[构建全景并将图像拼接在一起](https://pyimagesearch.com/2016/01/11/opencv-panorama-stitching/)。
 
 今天我们将链接过去 1.5 个月的帖子，并使用 Python 和 OpenCV 使用它们来执行 **[实时全景和图像拼接](https://pyimagesearch.com/2016/01/11/opencv-panorama-stitching/)** 。我们的解决方案将能够运行在笔记本电脑/台式机系统上，以及树莓派。
 
@@ -22,10 +24,10 @@
 
 正如我在这篇文章的介绍中提到的，我们将把我们在之前 1.5 个月的 PyImageSearch 文章中学到的概念联系起来:
 
-1.  使用我们改进的 FPS 处理速率 Python 类来访问我们的内置/USB 网络摄像头和/或 Raspberry Pi 摄像头模块。
-2.  一次访问*多个*摄像机流。
-3.  对这些视频流中的帧应用图像拼接和全景构建。
-4.  在全景图像中执行运动检测。
+1. 使用我们改进的 FPS 处理速率 Python 类来访问我们的内置/USB 网络摄像头和/或 Raspberry Pi 摄像头模块。
+2. 一次访问*多个*摄像机流。
+3. 对这些视频流中的帧应用图像拼接和全景构建。
+4. 在全景图像中执行运动检测。
 
 同样，在*全景图像*与*两个独立的帧*中执行运动检测的好处是，我们的视野中不会有任何“盲点”。
 
@@ -67,7 +69,6 @@
 |    |--- basicmotiondetector.py
 |    |--- panorama.py
 |--- realtime_stitching.py
-
 ```
 
 如您所见，我们已经为组织目的定义了一个`pyimagesearch`模块。然后我们有了上周关于[的帖子中的`basicmotiondetector.py`实现，用 Python 和 OpenCV](https://pyimagesearch.com/2016/01/18/multiple-cameras-with-the-raspberry-pi-and-opencv/) 访问多个摄像机。这个类根本没有改变，所以我们*不会在这篇文章中回顾它的实现。要彻底复习基本的运动检测器，请务必阅读上周的文章。*
@@ -106,7 +107,6 @@ class Stitcher:
 		# cached homography matrix
 		self.isv3 = imutils.is_cv3()
 		self.cachedH = None
-
 ```
 
 这里唯一增加的是在第 11 行的**上，我定义了`cachedH`，缓存的单应矩阵。**
@@ -145,7 +145,6 @@ class Stitcher:
 
 		# return the stitched image
 		return result
-
 ```
 
 在第**行第 19** 处，我们检查单应矩阵之前是否已经计算过。如果不是，我们检测关键点并从两幅图像中提取局部不变描述符，然后应用关键点匹配。然后我们在第 34 行的**缓存单应矩阵。**
@@ -175,7 +174,6 @@ print("[INFO] starting cameras...")
 leftStream = VideoStream(src=0).start()
 rightStream = VideoStream(usePiCamera=True).start()
 time.sleep(2.0)
-
 ```
 
 我们从导入所需的 Python 包开始。`BasicMotionDetector`和`Stitcher`类是从`pyimagesearch`模块导入的。我们还需要 [imutils](https://github.com/jrosebr1/imutils) 包中的`VideoStream`类。
@@ -184,14 +182,12 @@ time.sleep(2.0)
 
 ```py
 $ pip install imutils
-
 ```
 
 如果您已经安装了它，请确保您已经升级到了最新版本(该版本为`video`子模块添加了 Python 3 支持):
 
 ```py
 $ pip install --upgrade imutils
-
 ```
 
 **第 14 行和第 15 行**然后初始化我们的两个`VideoStream`类。这里我假设`leftStream`是 USB 摄像头，`rightStream`是树莓 Pi 摄像头(用`usePiCamera=True`表示)。
@@ -201,7 +197,6 @@ $ pip install --upgrade imutils
 ```py
 leftStream = VideoStream(src=0).start()
 rightStream = VideoStream(src=1).start()
-
 ```
 
 `src`参数控制系统上摄像机的*指数*。
@@ -218,10 +213,18 @@ rightStream = VideoStream(src=1).start()
 stitcher = Stitcher()
 motion = BasicMotionDetector(minArea=500)
 total = 0
-
 ```
 
 现在我们进入驱动程序脚本的主循环，在这里我们无限循环遍历帧，直到被指示退出程序:
+
+
+
+
+# 全景拼接与运动检测
+
+以下代码片段展示了如何从两个视频流中读取帧，将其拼接为全景图，并执行运动检测。
+
+## 视频流循环与全景拼接
 
 ```py
 # loop over frames from the video streams
@@ -250,16 +253,17 @@ while True:
 	gray = cv2.cvtColor(result, cv2.COLOR_BGR2GRAY)
 	gray = cv2.GaussianBlur(gray, (21, 21), 0)
 	locs = motion.update(gray)
-
 ```
 
-**第 27 行和第 28 行**从各自的视频流中读取`left`和`right`帧。然后，我们调整帧的大小，使其宽度为 400 像素，然后将它们拼接在一起，形成全景图。记住，提供给`stitch`方法的帧需要按照*从左到右的顺序提供！*
+第 27 行和第 28 行从各自的视频流中读取`left`和`right`帧。然后，我们调整帧的大小，使其宽度为 400 像素，然后将它们拼接在一起，形成全景图。记住，提供给`stitch`方法的帧需要按照*从左到右的顺序提供！*
 
-在图像不能被拼接的情况下(即，不能计算单应矩阵)，我们从循环中脱离(**行 41-43** )。
+在图像不能被拼接的情况下（即，不能计算单应矩阵），我们从循环中脱离（行 41-43）。
 
-假设全景图可以被构建，那么我们通过将其转换为灰度并稍微模糊化来处理它(**行 47 和 48** )。然后，处理后的全景图像被传送到运动检测器中(**线 49** )。
+假设全景图可以被构建，那么我们通过将其转换为灰度并稍微模糊化来处理它（行 47 和 48）。然后，处理后的全景图像被传送到运动检测器中（行 49）。
 
-然而，在我们能够检测任何运动之前，我们首先需要允许运动检测器“运行”一段时间，以获得背景模型的精确运行平均值:
+## 背景模型初始化与运动检测
+
+然而，在我们能够检测任何运动之前，我们首先需要允许运动检测器“运行”一段时间，以获得背景模型的精确运行平均值：
 
 ```py
 	# only process the panorama for motion if a nice average has
@@ -280,18 +284,19 @@ while True:
 		# draw the bounding box
 		cv2.rectangle(result, (minX, minY), (maxX, maxY),
 			(0, 0, 255), 3)
-
 ```
 
-我们使用初始视频流的前 32 帧作为背景的估计——在这 32 帧*期间，不应该发生*运动。
+我们使用初始视频流的前 32 帧作为背景的估计——在这 32 帧*期间*，不应该发生运动。
 
 否则，假设我们已经处理了用于背景模型初始化的 32 个初始帧，我们可以检查`locs`的`len`以查看它是否大于零。如果是，那么我们可以假设全景图像中正在发生“运动”。
 
-然后，我们初始化与包含运动的位置相关联的最小和最大 *(x，y)-* 坐标。给定该列表(即`locs`)，我们逐个循环遍历轮廓区域，计算边界框，并确定包含所有轮廓的最小区域。然后在全景图像上绘制这个边界框。
+然后，我们初始化与包含运动的位置相关联的最小和最大 *(x，y)-* 坐标。给定该列表（即`locs`），我们逐个循环遍历轮廓区域，计算边界框，并确定包含所有轮廓的最小区域。然后在全景图像上绘制这个边界框。
 
-正如上周的帖子中提到的[，我们使用的运动检测器假设一次只有*一个*物体/人在移动。对于*多个对象*，需要一个更高级的算法(我们将在未来的 PyImageSearch 帖子中讨论)。](https://pyimagesearch.com/2016/01/18/multiple-cameras-with-the-raspberry-pi-and-opencv/)
+正如上周的帖子中提到的，我们使用的运动检测器假设一次只有*一个*物体/人在移动。对于*多个对象*，需要一个更高级的算法（我们将在未来的 PyImageSearch 帖子中讨论）。
 
-最后，最后一步是在 panorama 上绘制时间戳并显示输出图像:
+## 时间戳绘制与输出显示
+
+最后，最后一步是在 panorama 上绘制时间戳并显示输出图像：
 
 ```py
 	# increment the total number of frames read and draw the 
@@ -317,28 +322,26 @@ print("[INFO] cleaning up...")
 cv2.destroyAllWindows()
 leftStream.stop()
 rightStream.stop()
-
 ```
 
-**第 82-86 行**检查`q`键是否被按下。如果是，我们就从视频流循环中脱离出来，做一些清理工作。
+第 82-86 行检查`q`键是否被按下。如果是，我们就从视频流循环中脱离出来，做一些清理工作。
 
-### 运行我们的 panorama builder +运动探测器
+## 运行我们的 panorama builder + 运动探测器
 
-要执行我们的脚本，只需发出以下命令:
+要执行我们的脚本，只需发出以下命令：
 
 ```py
 $ python realtime_stitching.py
-
 ```
 
-下面你可以找到我的结果的 GIF 示例:
+下面你可以找到我的结果的 GIF 示例：
 
 [![Figure 4: Applying motion detection on a panorama constructed from multiple cameras on the Raspberry Pi, using Python + OpenCV.](img/f5b585e7329aa4311ea7675b85de2c11.png)](https://pyimagesearch.com/wp-content/uploads/2016/01/realtime_panorama_stitching_animation.gif)
 
 **Figure 4:** Applying motion detection on a panorama constructed from multiple cameras on the Raspberry Pi, using Python + OpenCV.
 
-在*左上角的*我们有**左边的视频流**。在右上角的*上，我们有右侧的**视频流**。**在*底部*，我们可以看到两个画面被拼接成一幅全景图。**然后对全景图像和围绕运动区域绘制的边界框执行运动检测。*
+在*左上角*我们有**左边的视频流**。在*右上角*，我们有右侧的**视频流**。在*底部*，我们可以看到两个画面被拼接成一幅全景图。然后对全景图像和围绕运动区域绘制的边界框执行运动检测。
 
- *完整的视频演示可以在下面看到:
+完整的视频演示可以在下面看到：
 
-<https://www.youtube.com/embed/n3CsQEC4Z3U?feature=oembed>***
+<https://www.youtube.com/embed/n3CsQEC4Z3U?feature=oembed>

@@ -1,3 +1,4 @@
+
 # 葛鲁，热鲁接班人？高斯误差线性单位解释
 
 > 原文：<https://pub.towardsai.net/is-gelu-the-relu-successor-deep-learning-activations-7506cf96724f?source=collection_archive---------0----------------------->

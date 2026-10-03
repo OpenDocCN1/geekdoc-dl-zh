@@ -1,8 +1,9 @@
+
 # 你应该知道的 7 个很棒的 Jupyter 工具
 
 > 原文：<https://pub.towardsai.net/7-awesome-jupyter-utilities-that-you-should-be-aware-of-f3afdb75c2b?source=collection_archive---------1----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
 ## 一些有用的技巧和窍门，我用在了几乎所有涉及 Jupyter 笔记本的数据科学项目中
 
@@ -107,7 +108,7 @@ plotly.offline.init_notebook_mode()
 *   执行单行代码，如:
 
 ```
-**%time** my_list = [x for x in all_items]
+%time my_list = [x for x in all_items]
 ```
 
 或者，
@@ -115,7 +116,9 @@ plotly.offline.init_notebook_mode()
 *   执行整个单元格，如下所示:
 
 ```
-**%%time**my_list = [x for x in all_items]with open('a.txt') as f:
+%%time
+my_list = [x for x in all_items]
+with open('a.txt') as f:
     '''do something'''
 ```
 
@@ -157,12 +160,14 @@ pip install jupyterthemes
 
 我还有几个故事让你感兴趣:
 
-[](https://towardsdatascience.com/deploying-an-ml-model-with-fastapi-a-succinct-guide-69eceda27b21) [## 使用 FastAPI 部署 ML 模型——简明指南
+[使用 FastAPI 部署 ML 模型——简明指南](https://towardsdatascience.com/deploying-an-ml-model-with-fastapi-a-succinct-guide-69eceda27b21)
 
 ### 如何使用 NLP 模型作为 API——智能的、生产就绪的方式。
 
-towardsdatascience.com](https://towardsdatascience.com/deploying-an-ml-model-with-fastapi-a-succinct-guide-69eceda27b21) [](https://towardsdatascience.com/26-datasets-for-your-data-science-projects-658601590a4c) [## 为您的数据科学项目提供 26 个数据集
+towardsdatascience.com
+
+[为您的数据科学项目提供 26 个数据集](https://towardsdatascience.com/26-datasets-for-your-data-science-projects-658601590a4c)
 
 ### 众多基于任务的数据集的汇编，可用于构建您的下一个数据科学项目。
 
-towardsdatascience.com](https://towardsdatascience.com/26-datasets-for-your-data-science-projects-658601590a4c)
+towardsdatascience.com

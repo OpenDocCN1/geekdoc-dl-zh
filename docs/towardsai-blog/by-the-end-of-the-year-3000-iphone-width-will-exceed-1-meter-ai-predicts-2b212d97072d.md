@@ -1,8 +1,10 @@
+
+
 # 艾预测，到 3000 年底，iPhone 的宽度将超过 1 米
 
 > 原文：<https://pub.towardsai.net/by-the-end-of-the-year-3000-iphone-width-will-exceed-1-meter-ai-predicts-2b212d97072d?source=collection_archive---------4----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
 ## 测试人工智能的预测能力。完整的代码可在我的回购[。](https://github.com/arditoibryan/Projects/blob/master/20211118_phone_size/phone_size_fun.ipynb)
 
@@ -26,7 +28,7 @@ AI 是一个奇迹，毫无疑问。自从人们了解了它的预测能力，�
 
 iPhone 上的巨型蚁人，到目前为止一切看似合理
 
-# 预处理数据
+## 预处理数据
 
 玩笑归玩笑(我怀疑讨论的内容会变得更严肃)，这些是 iPhone 5.0 这些年的尺寸。通过从网站上复制和粘贴字符串，这就是结果。
 
@@ -63,7 +65,7 @@ tOutput:
  ('iPhone SE / iPhone 5 / iPhone 5s', '4.0in', '123.8 x 58.6 x 7.6 mm')]
 ```
 
-## 将数据转换成熊猫数据帧
+### 将数据转换成熊猫数据帧
 
 然而，为了建立回归模型，我需要将数据分成适当的特征。因为年份没有包含在原始数据中，所以我不得不自己搜索并添加到索引中。
 
@@ -79,17 +81,17 @@ df.index = year
 df
 ```
 
-最后，这是最后的结果:
+最后，这是最后的结果：
 
 ![](img/14ef17766e964fc0d0249ddffd4354fe.png)
 
-## 可视化趋势
+### 可视化趋势
 
-数据由 3 个变量组成:时间、宽度和 iPhone 长度。我决定把它想象成 3D 绘图。
+数据由 3 个变量组成：时间、宽度和 iPhone 长度。我决定把它想象成 3D 绘图。
 
 ![](img/0e9eb54ea3ade76d1827eb4d04c1aca6.png)
 
-# 创建预测模型
+## 创建预测模型
 
 进行这种预测的最佳方法是使用回归模型。我将使用年份作为特征，iPhone 尺寸作为标签，分别为 X 和 y。
 
@@ -100,7 +102,7 @@ reg = LinearRegression().fit(X, y)
 reg.score(X, y)
 ```
 
-现在让我们对 2700 年做出预测:
+现在让我们对 2700 年做出预测：
 
 ```
 reg.predict(np.array([[2700]]))Output:
@@ -108,3 +110,4 @@ array([[1013.11827778,  591.6195    ]])
 ```
 
 iPhone 将达到 1013mm x 592mm，达到 1 米的门槛！杰出！
+

@@ -1,4 +1,5 @@
-# pyLDAvis:每个 NLP 数据科学家都应该知道的主题建模探索工具
+
+# pyLDAvis：每个 NLP 数据科学家都应该知道的主题建模探索工具
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/pyldavis-topic-modelling-exploration-tool-that-every-nlp-data-scientist-should-know>
 
@@ -35,7 +36,7 @@
 
 理解数据最有效的方法之一是通过可视化。有没有一种方法可以将 LDA 的结果可视化？是的，我们可以用[皮戴维斯](https://web.archive.org/web/20221110095745/https://github.com/bmabey/pyLDAvis)。
 
-PyLDAvis 允许我们解释如下主题模型中的主题:
+PyLDAvis 允许我们解释如下主题模型中的主题：
 
 很酷，不是吗？现在我们将学习如何使用主题建模和 pyLDAvis 对推文进行分类并可视化结果。我们将分析包含 6000 条推文的真实 Twitter 数据集 [**。**](https://web.archive.org/web/20221110095745/https://datapane.com/u/khuyentran1401/reports/tweets/)
 
@@ -43,7 +44,7 @@ PyLDAvis 允许我们解释如下主题模型中的主题:
 
 ## 如何开始使用 pyLDAvis 以及如何使用它
 
-将 pyLDAvis 安装在:
+将 pyLDAvis 安装在：
 
 ```py
 pip install pyldavis
@@ -51,7 +52,7 @@ pip install pyldavis
 
 处理数据的脚本可以在[这里](https://web.archive.org/web/20221110095745/https://ui.neptune.ai/khuyentran1401/sandbox/n/ac75203d-2de0-4bbf-a559-ec7763d919d8/e7960ea4-c002-4ea6-949f-8964c1e33491)找到。下载处理后的[数据](https://web.archive.org/web/20221110095745/https://datapane.com/u/khuyentran1401/reports/processed_tweets/)。
 
-接下来，让我们导入相关的库:
+接下来，让我们导入相关的库：
 
 ```py
 import gensim
@@ -73,7 +74,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 ```
 
-如果您想访问上面的数据并阅读本文，请下载数据并将数据放在当前目录中，然后运行:
+如果您想访问上面的数据并阅读本文，请下载数据并将数据放在当前目录中，然后运行：
 
 ```py
 tweets = pd.read_csv('dp-export-8940.csv') 
@@ -86,7 +87,7 @@ tweets = [t.split(',') for t in tweets]
 
 主题建模包括计算单词和对相似的单词模式进行分组，以描述数据中的主题。如果模型知道词频，以及哪些词经常出现在同一文档中，它将发现可以将不同的词组合在一起的模式。
 
-我们首先将一个单词集合转换成一个单词包，单词包是一个元组列表(word_id，word_frequency)。**gensim . corpora . dictionary**是一个很好的工具:
+我们首先将一个单词集合转换成一个单词包，单词包是一个元组列表`(word_id, word_frequency)`。`gensim.corpora.dictionary`是一个很好的工具：
 
 ```py
 id2word = Dictionary(tweets)
@@ -97,7 +98,7 @@ print(corpus[:1])
 [[(0, 1), (1, 1), (2, 1), (3, 3), (4, 1), (5, 2), (6, 2), (7, 1), (8, 1), (9, 1), (10, 1), (11, 2), (12, 2), (13, 1), (14, 1), (15, 1), (16, 2), (17, 1), (18, 1), (19, 1), (20, 2), (21, 1), (22, 1), (23, 1), (24, 1), (25, 2), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1), ... , (347, 1), (348, 1), (349, 2), (350, 1), (351, 1), (352, 1), (353, 1), (354, 1), (355, 1), (356, 1), (357, 1), (358, 1), (359, 1), (360, 1), (361, 1), (362, 2), (363, 1), (364, 4), (365, 1), (366, 1), (367, 3), (368, 1), (369, 8), (370, 1), (371, 1), (372, 1), (373, 4)]]
 ```
 
-这些元组是什么意思？让我们将它们转换成人类可读的格式来理解:
+这些元组是什么意思？让我们将它们转换成人类可读的格式来理解：
 
 ```py
 [[(id2word[i], freq) for i, freq in doc] for doc in corpus[:1]]
@@ -126,7 +127,7 @@ print(corpus[:1])
   ('year', 4)]]
 ```
 
-现在让我们构建一个 LDA 主题模型。为此，我们将使用[gensim . models . LDA model . LDA model](https://web.archive.org/web/20221110095745/https://radimrehurek.com/gensim/models/ldamodel.html#gensim.models.ldamodel.LdaModel):
+现在让我们构建一个 LDA 主题模型。为此，我们将使用`gensim.models.ldamodel.LdaModel`：
 
 ```py
 lda_model = LdaModel(corpus=corpus,
@@ -139,7 +140,6 @@ lda_model = LdaModel(corpus=corpus,
 
 pprint(lda_model.print_topics())
 doc_lda = lda_model[corpus]
-
 ```
 
 这里好像有一些**模式**。第一个话题可能是政治，第二个话题可能是体育，但模式不清楚。
@@ -165,18 +165,19 @@ doc_lda = lda_model[corpus]
 (5,
  '0.028*"thank" + 0.026*"love" + 0.017*"good" + 0.013*"day" + 0.010*"year" + '
  '0.010*"look" + 0.010*"happy" + 0.010*"great" + 0.010*"time" + 0.009*"go"')]
-
 ```
 
-让我们使用 pyLDAvis 来可视化这些主题:
+让我们使用 pyLDAvis 来可视化这些主题：
 
 点击[此处](https://web.archive.org/web/20221110095745/https://ui.neptune.ai/khuyentran1401/sandbox/n/Topic-modeling-b25db361-8995-42ee-bd50-6f03fa8d5847/65d94d91-43e9-4c21-bee6-8a9bf7584087#ldavis_el55571398076541038884947444595)亲自与可视化互动。
 
-*   每个气泡代表一个主题。气泡越大，语料库中关于该主题的推文数量的百分比越高。
-*   蓝色条代表语料库中每个单词的总频率。如果没有选择主题，将显示最常用单词的蓝色条。
-*   红色条给出了给定主题产生给定术语的估计次数。从下面的图片中可以看到，单词“go”大约有 22，000 个，在主题 1 中使用了大约 10，000 次。红色条最长的单词是属于该主题的推文使用最多的单词。
+- 每个气泡代表一个主题。气泡越大，语料库中关于该主题的推文数量的百分比越高。
 
-*   气泡之间的距离越远，它们之间的差异就越大。例如，很难区分主题 1 和主题 2。它们看起来都是关于社会生活的，但是区分话题 1 和话题 3 要容易得多。我们可以看出话题 3 是关于政治的。
+- 蓝色条代表语料库中每个单词的总频率。如果没有选择主题，将显示最常用单词的蓝色条。
+
+- 红色条给出了给定主题产生给定术语的估计次数。从下面的图片中可以看到，单词“go”大约有 22，000 个，在主题 1 中使用了大约 10，000 次。红色条最长的单词是属于该主题的推文使用最多的单词。
+
+- 气泡之间的距离越远，它们之间的差异就越大。例如，很难区分主题 1 和主题 2。它们看起来都是关于社会生活的，但是区分话题 1 和话题 3 要容易得多。我们可以看出话题 3 是关于政治的。
 
 一个好的主题模型会有分散在整个图表中的大而不重叠的气泡。从图中我们可以看到，气泡聚集在一个地方。我们能做得比这更好吗？
 
@@ -192,7 +193,6 @@ coherence_lda = coherence_model_lda.get_coherence()
 print('\\nCoherence Score: ', coherence_lda)
 
 Coherence Score:  0.3536443343685833
-
 ```
 
 这是我们的基线。我们刚刚使用了 Gensim 的内置版本的 [LDA 算法](https://web.archive.org/web/20221110095745/https://diging.github.io/tethne/api/tutorial.mallet.html)，但是有一个 LDA 模型提供了更好的主题质量，称为 [**LDA Mallet 模型**](https://web.archive.org/web/20221110095745/https://medium.com/swlh/topic-modeling-lda-mallet-implementation-in-python-part-2-602ffb38d396) 。
@@ -212,7 +212,9 @@ print('\\nCoherence Score: ', coherence_ldamallet)
 Coherence Score:  0.38780981858635866
 ```
 
-**连贯性评分更好！**如果我们增加或减少题目数量，分数会更好吗？让我们通过微调模型来找出答案。[本教程](https://web.archive.org/web/20221110095745/https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/#16buildingldamalletmodel)很好地解释了如何调整 LDA 模型。下面是文章中的源代码:
+**连贯性评分更好！**如果我们增加或减少题目数量，分数会更好吗？让我们通过微调模型来找出答案。[本教程](https://web.archive.org/web/20221110095745/https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/#16buildingldamalletmodel)很好地解释了如何调整 LDA 模型。下面是文章中的源代码：
+
+
 
 ```py
 def compute_coherence_values(dictionary, corpus, texts, limit, start=2, step=3):
@@ -254,7 +256,7 @@ plt.show()
 
 ![coherence score](img/9ab10189faf582e47b37c7dbf2caac14.png)
 
-看起来**的连贯性分数随着话题**数量的增加而增加。我们将使用具有最高一致性分数的模型:
+看起来的连贯性分数随着话题数量的增加而增加。我们将使用具有最高一致性分数的模型：
 
 ```py
 best_result_index = coherence_values.index(max(coherence_values))
@@ -267,9 +269,9 @@ of {coherence_values[best_result_index]}''')
 
 这 34 个话题的连贯得分最高，为 0.3912。
 
-厉害！我们得到更好的连贯性分数。让我们看看如何使用 pyLDAVis 对单词进行聚类。
+厉害！我们得到更好的连贯性分数。让我们看看如何使用 `pyLDAVis` 对单词进行聚类。
 
-为了使用 pyLDAVis 可视化我们的模型，我们需要将 LDA Mallet 模型转换成 LDA 模型。
+为了使用 `pyLDAVis` 可视化我们的模型，我们需要将 LDA Mallet 模型转换成 LDA 模型。
 
 ```py
 def convertldaGenToldaMallet(mallet_model):
@@ -284,7 +286,7 @@ def convertldaGenToldaMallet(mallet_model):
 optimal_model = convertldaGenToldaMallet(optimal_model)
 ```
 
-**您可以在这里** **访问调好的型号** [**。然后用 pyLDAvis 进行可视化:**](https://web.archive.org/web/20221110095745/https://github.com/khuyentran1401/Data-science/blob/master/data_science_tools/pyLDAvis/pyLDAvis.ipynb)
+您可以在这里访问调好的型号。然后用 `pyLDAVis` 进行可视化：
 
 ```py
 pyLDAvis.enable_notebook()
@@ -292,44 +294,44 @@ p = pyLDAvis.gensim.prepare(optimal_model, corpus, id2word)
 p
 ```
 
-点击[这里](https://web.archive.org/web/20221110095745/https://ui.neptune.ai/khuyentran1401/sandbox/n/pyLDAvis-284ce842-9956-49c1-9024-4a6a0071fc0b/0ca19636-7716-4a59-887a-aa3ebc087ebc)来想象你自己。现在区分不同的话题更容易了。
+点击[这里](https://web.archive.org/web/20221110095745/https://ui.neptune.ai/khuyentran1401/sandbox/n/pyLDAVis-284ce842-9956-49c1-9024-4a6a0071fc0b/0ca19636-7716-4a59-887a-aa3ebc087ebc)来想象你自己。现在区分不同的话题更容易了。
 
-*   第一个泡沫似乎是关于个人关系的
-*   第二个泡沫似乎与政治有关
-*   第五个泡沫似乎是关于积极的社会事件
-*   第六个泡泡似乎是关于足球的
-*   第七个泡沫似乎是关于家庭的
-*   第 27 个泡沫似乎是关于体育的
+- 第一个泡沫似乎是关于个人关系的
+- 第二个泡沫似乎与政治有关
+- 第五个泡沫似乎是关于积极的社会事件
+- 第六个泡泡似乎是关于足球的
+- 第七个泡沫似乎是关于家庭的
+- 第 27 个泡沫似乎是关于体育的
 
 还有很多。对于这些泡沫的话题，大家有不同的猜测吗？
 
 ## 结论
 
-感谢阅读。希望您已经了解了主题建模是什么，以及如何用 pyLDAvis 可视化您的模型的结果。
+感谢阅读。希望您已经了解了主题建模是什么，以及如何用 `pyLDAVis` 可视化您的模型的结果。
 
 虽然主题建模不如文本分类准确，但如果你没有足够的时间和资源给你的数据贴标签，这是值得的。为什么不先尝试一个更简单的解决方案，然后再想出更复杂、更耗时的方法呢？
 
-可以在这里玩转本文[中的代码。我鼓励您将这些代码应用到您自己的数据中，看看您会得到什么。](https://web.archive.org/web/20221110095745/https://github.com/khuyentran1401/Data-science/tree/master/data_science_tools/pyLDAvis)
+可以在这里玩转本文中的代码。我鼓励您将这些代码应用到您自己的数据中，看看您会得到什么。
 
 ### 坤延川
 
 Python 评估开发人员和数据科学家，喜欢尝试新的数据科学方法并为开源做出贡献。她目前每天都在 Data Science Simplified 上通过文章和日常数据科学技巧分享一点点美好的事物。
 
-* * *
+---
 
 **阅读下一篇**
 
-## 自然语言处理的探索性数据分析:Python 工具完全指南
+## 自然语言处理的探索性数据分析：Python 工具完全指南
 
-11 分钟阅读|作者 Shahul ES |年 7 月 14 日更新
+11 分钟阅读 | 作者 Shahul ES | 年 7 月 14 日更新
 
-探索性数据分析是任何机器学习工作流中最重要的部分之一，自然语言处理也不例外。但是**你应该选择哪些工具**来高效地探索和可视化文本数据呢？
+探索性数据分析是任何机器学习工作流中最重要的部分之一，自然语言处理也不例外。但是你应该选择哪些工具来高效地探索和可视化文本数据呢？
 
-在这篇文章中，我们将**讨论和实现几乎所有的主要技术**，你可以用它们来理解你的文本数据，并给你一个完成工作的 Python 工具的完整之旅。
+在这篇文章中，我们将讨论和实现几乎所有的主要技术，你可以用它们来理解你的文本数据，并给你一个完成工作的 Python 工具的完整之旅。
 
-## 开始之前:数据集和依赖项
+## 开始之前：数据集和依赖项
 
-在本文中，我们将使用来自 Kaggle 的百万新闻标题数据集。如果您想一步一步地进行分析，您可能需要安装以下库:
+在本文中，我们将使用来自 Kaggle 的百万新闻标题数据集。如果您想一步一步地进行分析，您可能需要安装以下库：
 
 ```py
 pip install \
@@ -349,10 +351,10 @@ news.head(3)
 
 数据集只包含两列，发布日期和新闻标题。
 
-为了简单起见，我将探索这个数据集中的前 **10000 行**。因为标题是按*发布日期*排序的，所以实际上从 2003 年 2 月 19 日*到 2003 年 4 月 7 日*有**两个月。**
+为了简单起见，我将探索这个数据集中的前 10000 行。因为标题是按*发布日期*排序的，所以实际上从 2003 年 2 月 19 日到 2003 年 4 月 7 日有两个月。
 
 好了，我想我们已经准备好开始我们的数据探索了！
 
 [Continue reading ->](/web/20221110095745/https://neptune.ai/blog/exploratory-data-analysis-natural-language-processing-tools)
 
-* * *
+---

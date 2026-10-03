@@ -1,53 +1,58 @@
+
+
 # 如何选择神经网络的学习速率调度器
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/how-to-choose-a-learning-rate-scheduler>
 
 研究人员普遍认为神经网络模型很难训练。最大的问题之一是需要指定和优化大量的超参数。隐藏层的数量、激活函数、优化器、学习率、正则化——不胜枚举。
 
-调整这些超参数可以极大地改善神经网络模型。对于作为数据科学家的我们来说，构建神经网络模型是为了解决一个优化问题。我们希望通过基于梯度的方法，例如梯度下降，找到目标函数的最小值(全局的，或者有时是局部的)。
+调整这些超参数可以极大地改善神经网络模型。对于作为数据科学家的我们来说，构建神经网络模型是为了解决一个优化问题。我们希望通过基于梯度的方法，例如梯度下降，找到目标函数的最小值（全局的，或者有时是局部的）。
 
-在所有梯度下降超参数中，学习率(进度)是获得良好模型性能的最关键参数之一。在本文中，**我们将探讨学习率，并解释为什么在模型训练中安排学习率至关重要。**
+在所有梯度下降超参数中，学习率（进度）是获得良好模型性能的最关键参数之一。在本文中，**我们将探讨学习率，并解释为什么在模型训练中安排学习率至关重要。**
 
-从这里开始，我们将看到如何通过在 Keras 中实现和利用各种调度器来选择学习率调度。然后，我们将在 Neptune 中创建实验来比较这些调度程序的性能。
+从这里开始，我们将看到如何通过在 `Keras` 中实现和利用各种调度器来选择学习率调度。然后，我们将在 `Neptune` 中创建实验来比较这些调度程序的性能。
 
 ## 神经网络中的学习率是多少？
 
-什么是学习率，它对神经网络有什么影响？学习率(或步长)被解释为在[反向传播](/web/20230228190120/https://neptune.ai/blog/backpropagation-algorithm-in-neural-networks-guide)训练过程中模型权重的变化/更新幅度。作为一个可配置的超参数，学习率通常被指定为小于 1.0 的正值。
+什么是学习率，它对神经网络有什么影响？学习率（或步长）被解释为在[反向传播](/web/20230228190120/https://neptune.ai/blog/backpropagation-algorithm-in-neural-networks-guide)训练过程中模型权重的变化/更新幅度。作为一个可配置的超参数，学习率通常被指定为小于 1.0 的正值。
 
-在反向传播中，模型权重被更新以减少损失函数的误差估计。我们不是使用全部数量来改变权重，而是将其乘以某个学习率值。例如，将学习率设置为 0.5 将意味着用 0.5 *估计权重误差(即，梯度或总误差相对于权重的变化)来更新(通常减去)权重。
+在反向传播中，模型权重被更新以减少损失函数的误差估计。我们不是使用全部数量来改变权重，而是将其乘以某个学习率值。例如，将学习率设置为 0.5 将意味着用 0.5 *估计权重误差（即，梯度或总误差相对于权重的变化）来更新（通常减去）权重。
 
 ### 学习速度的影响
 
-学习率控制优化器达到损失函数最小值的步长。这对我们的优化算法有什么影响？看看这些图表:
+学习率控制优化器达到损失函数最小值的步长。这对我们的优化算法有什么影响？看看这些图表：
 
-*   学习率大(右边)，算法学习快，但也可能导致算法在极小值附近振荡，甚至跳过极小值。更糟糕的是，高学习率等于大的权重更新，这可能导致权重溢出；
-*   相反，在学习率很小的情况下(左侧)，对权重的更新很小，这将引导优化器逐渐接近最小值。然而，优化器可能需要太长时间来收敛或陷入平稳状态或不期望的局部最小值；
-*   好的学习率是覆盖率和超调(中间)之间的权衡。它不会太小以至于我们的算法可以快速收敛，也不会太大以至于我们的算法不会在没有达到最小值的情况下来回跳跃。
+*   学习率大（右边），算法学习快，但也可能导致算法在极小值附近振荡，甚至跳过极小值。更糟糕的是，高学习率等于大的权重更新，这可能导致权重溢出；
 
-虽然找到一个合适的学习率的理论原理很简单(不要太大，也不要太小)，但是说起来容易做起来难！为了解决这个问题，引入了学习率表。
+*   相反，在学习率很小的情况下（左侧），对权重的更新很小，这将引导优化器逐渐接近最小值。然而，优化器可能需要太长时间来收敛或陷入平稳状态或不期望的局部最小值；
+
+*   好的学习率是覆盖率和超调（中间）之间的权衡。它不会太小以至于我们的算法可以快速收敛，也不会太大以至于我们的算法不会在没有达到最小值的情况下来回跳跃。
+
+虽然找到一个合适的学习率的理论原理很简单（不要太大，也不要太小），但是说起来容易做起来难！为了解决这个问题，引入了学习率表。
 
 ## 学习费率表
 
-学习率时间表是一个预定义的框架，随着训练的进行，它在各时期或迭代之间调整学习率。学习速率计划的两种最常见的技术是，
+学习率时间表是一个预定义的框架，随着训练的进行，它在各时期或迭代之间调整学习率。学习速率计划的两种最常见的技术是：
 
-*   学习率不变:顾名思义，我们初始化一个学习率，训练时不改变；
-*   学习率衰减:我们选择一个初始的学习率，然后按照一个时间表逐渐降低它。
+*   学习率不变：顾名思义，我们初始化一个学习率，训练时不改变；
 
-知道了什么是学习率计划，你一定想知道为什么我们首先需要降低学习率？在神经网络中，我们的模型权重更新为:
+*   学习率衰减：我们选择一个初始的学习率，然后按照一个时间表逐渐降低它。
 
-其中 eta 是学习率，偏导数是梯度。
+知道了什么是学习率计划，你一定想知道为什么我们首先需要降低学习率？在神经网络中，我们的模型权重更新为：
+
+其中 `eta` 是学习率，偏导数是梯度。
 
 对于训练过程来说，这是好的。在训练的早期，为了达到足够好的一组重量，学习率被设置得很大。随着时间的推移，通过利用小的学习率，这些权重被微调以达到更高的准确度。
 
-*注意:你可能会读到一些文章，其中学习率时间表仅被定义为(学习率)衰减。尽管这两个术语(学习率计划和衰减)有时可以互换使用，但在本文中，我们将实现恒定学习率的场景作为性能基准测试的基线模型。*
+*注意：你可能会读到一些文章，其中学习率时间表仅被定义为（学习率）衰减。尽管这两个术语（学习率计划和衰减）有时可以互换使用，但在本文中，我们将实现恒定学习率的场景作为性能基准测试的基线模型。*
 
 ## Neptune 中的分析数据集和实验配置
 
-出于演示的目的，我们将使用 Keras 中流行的 [Fashion-MINIST](https://web.archive.org/web/20230228190120/https://www.tensorflow.org/datasets/catalog/fashion_mnist) 数据。该数据集由 70，000 幅图像组成(训练集和测试集分别为 60，000 幅和 10，000 幅)。这些图像为 28×28 像素，与 10 个类别相关联。
+出于演示的目的，我们将使用 `Keras` 中流行的 [Fashion-MINIST](https://web.archive.org/web/20230228190120/https://www.tensorflow.org/datasets/catalog/fashion_mnist) 数据。该数据集由 70，000 幅图像组成（训练集和测试集分别为 60，000 幅和 10，000 幅）。这些图像为 28×28 像素，与 10 个类别相关联。
 
-为了跟踪和比较不同学习率调度器的模型性能，我们将在 Neptune 中进行实验。海王星监控所有与模型相关的东西。关于如何用 Python 设置和配置 Neptune 项目的详细分步说明，请参考本文档。
+为了跟踪和比较不同学习率调度器的模型性能，我们将在 `Neptune` 中进行实验。`Neptune` 监控所有与模型相关的东西。关于如何用 `Python` 设置和配置 `Neptune` 项目的详细分步说明，请参考本文档。
 
-在本练习中，我们将创建一个 Neptune 项目，并将其标记为"*learningrateschedule*？。在[获得您的 Neptune](https://web.archive.org/web/20230228190120/https://docs.neptune.ai/getting-started/installation#authentication-neptune-api-token) API 令牌后，您可以使用下面的代码将 Python 连接到我们的项目:
+在本练习中，我们将创建一个 `Neptune` 项目，并将其标记为"*learningrateschedule*"。在[获得您的 `Neptune`](https://web.archive.org/web/20230228190120/https://docs.neptune.ai/getting-started/installation#authentication-neptune-api-token) API 令牌后，您可以使用下面的代码将 `Python` 连接到我们的项目：
 
 ```py
 project = neptune.init(api_token=os.getenv('NEPTUNE_API_TOKEN'),
@@ -55,11 +60,11 @@ project = neptune.init(api_token=os.getenv('NEPTUNE_API_TOKEN'),
 project.stop()
 ```
 
-接下来，我们将使用 Keras 中可用的一些实用函数加载数据集。
+接下来，我们将使用 `Keras` 中可用的一些实用函数加载数据集。
 
 为了减少本地机器上的运行时间，我们的模型将针对 20，000 张图像而不是整个 60，000 张图像进行训练。因此，我们将使用下面的代码随机选择 20，000 条数据记录。
 
-除此之外，我们还将定义几个辅助函数来保存和绘制训练过程中的学习率:
+除此之外，我们还将定义几个辅助函数来保存和绘制训练过程中的学习率：
 
 ```py
 def reset_random_seeds(CUR_SEED=9125):
@@ -118,12 +123,13 @@ def plotPerformance(history, CURRENT_LR_SCHEDULER=CURRENT_LR_SCHEDULER):
     return fig
 ```
 
-这里有几个注意事项:
+这里有几个注意事项：
 
 *   当前数据集通过除以 255 进行规范化；因此，它被重新调整到 0-1 的范围内；
-*   我们定义了一个函数 get_lr_metric()来保存和打印学习率，作为 Keras verbose 的一部分。
 
-此外，让我们还创建一个帮助器函数，在整个实验过程中，将学习率和模型性能图表记录到 Neptune:
+*   我们定义了一个函数 `get_lr_metric()` 来保存和打印学习率，作为 `Keras` verbose 的一部分。
+
+此外，让我们还创建一个帮助器函数，在整个实验过程中，将学习率和模型性能图表记录到 `Neptune`：
 
 ```py
 def plot_Neptune(history, decayTitle, npt_exp):
@@ -135,7 +141,7 @@ def plot_Neptune(history, decayTitle, npt_exp):
 
 ## 神经网络模型
 
-有了数据集和辅助函数，我们现在可以构建一个神经网络模型作为图像分类器。为简单起见，我们当前的模型包含两个隐藏层和一个输出层，输出层具有用于多类分类的*‘soft max’*激活功能:
+有了数据集和辅助函数，我们现在可以构建一个神经网络模型作为图像分类器。为简单起见，我们当前的模型包含两个隐藏层和一个输出层，输出层具有用于多类分类的*'soft max'*激活功能：
 
 ```py
 def runModel():
@@ -154,7 +160,7 @@ model.summary()
 
 ## 学习率不变的基线模型
 
-如上所述，恒定调度是所有学习率调度器中最简单的方案。为了设置性能基线，我们将在所有时期使用一致的学习率 0.01 来训练模型:
+如上所述，恒定调度是所有学习率调度器中最简单的方案。为了设置性能基线，我们将在所有时期使用一致的学习率 0.01 来训练模型：
 
 ```py
 npt_exp = neptune.init(
@@ -192,22 +198,25 @@ npt_exp['Training Performance Curves (Constant)'].upload(neptune.types.File.as_i
 npt_exp.stop()  
 ```
 
-在此，我们:
+在此，我们：
 
-*   在我们的项目下创建了一个 Neptune 实验来跟踪基本模型的性能；
-*   使用` *learning_rate* `参数指定学习率。在 Keras 的标准 SGD 优化器中；
+*   在我们的项目下创建了一个 `Neptune` 实验来跟踪基本模型的性能；
+
+*   使用`*learning_rate*`参数指定学习率。在 `Keras` 的标准 `SGD` 优化器中；
+
 *   增加了 *lr_metric* 作为用户定义的指标进行监控，使学习率信息能够在培训中逐字显示；
-*   在 Neptune 中记录学习率和性能图表(损失和准确性曲线)。
+
+*   在 `Neptune` 中记录学习率和性能图表（损失和准确性曲线）。
 
 查看训练进度，我们可以确认当前学习率被固定为 0.01 而没有改变，
 
-在我们的海王星实验中，我们会发现下面的性能图表，
+在我们的 `Neptune` 实验中，我们会发现下面的性能图表，
 
 随着学习的展开，训练损失在减少，准确率在增加；尽管如此，当涉及到验证集时，模型性能不会有太大的变化。这将是我们稍后与衰减调度程序进行基准测试的基线模型。
 
 ## Keras 中内置*衰变*时间表的问题
 
-Keras 提供了一个内置的标准衰减策略，它可以在优化器的“*衰减*”参数中指定，如下所示:
+`Keras` 提供了一个内置的标准衰减策略，它可以在优化器的"*衰减*"参数中指定，如下所示：
 
 ```py
 initial_learning_rate = 0.1
@@ -231,27 +240,29 @@ trainHistory_constantLR = model.fit(
 
 假设我们的初始学习率= 0.01，衰减= 0.001，我们会期望学习率变成，
 
-*   0.1 * (1/(1+0.01*1)) =第一个时期后的 0.099
+*   0.1 * (1/(1+0.01*1)) = 第一个时期后的 0.099
+
 *   0.1 * (1/(1+0.01*20)) = 0.083 并且在第 20 个时期之后
 
-然而，查看 Keras 训练进度，我们注意到不同的值，其中在第一个时期之后，学习率已经从 0.1 降低到 0.0286，
+然而，查看 `Keras` 训练进度，我们注意到不同的值，其中在第一个时期之后，学习率已经从 0.1 降低到 0.0286，
 
 迷惑？
 
-嗯，这是一个误解，Keras 更新的学习率在每个时代结束；相反，学习率更新是分批进行的，这意味着它是在 Keras 中的每批之后的**执行的。公式是，**
+嗯，这是一个误解，`Keras` 更新的学习率在每个时代结束；相反，学习率更新是分批进行的，这意味着它是在 `Keras` 中的每批之后的**执行的**。公式是，
 
 ，其中参数步长也称为迭代。
 
-如果我们回到前面的例子，因为我们有总的训练数据= 20000 幅图像，并且验证率= 0.2，所以训练集= 20000 * 0.2 = 16000。那么将批量大小设置为 64 意味着:
+如果我们回到前面的例子，因为我们有总的训练数据= 20000 幅图像，并且验证率= 0.2，所以训练集= 20000 * 0.2 = 16000。那么将批量大小设置为 64 意味着：
 
-*   16000/64 =需要 250 步或迭代来完成一个时期；
+*   16000/64 = 需要 250 步或迭代来完成一个时期；
+
 *   在每个时期之后，学习率被更新 250 次，这等于，
 
 ***0.1 *(1/(1+0.01 * 250))= 0.0286！***
 
-因此，当在 Keras 中使用标准衰减实现时，请记住这是一个*批处理*而不是*纪元*更新。为了避免这个潜在的问题，Keras 还允许数据科学家定义定制的学习率调度器。
+因此，当在 `Keras` 中使用标准衰减实现时，请记住这是一个*批处理*而不是*纪元*更新。为了避免这个潜在的问题，`Keras` 还允许数据科学家定义定制的学习率调度器。
 
-在本文的其余部分，我们将遵循这条路线，使用 Keras 中的 [Callback()](https://web.archive.org/web/20230228190120/https://keras.io/api/callbacks/learning_rate_scheduler/) 功能实现我们自己的调度程序。
+在本文的其余部分，我们将遵循这条路线，使用 `Keras` 中的 [Callback()](https://web.archive.org/web/20230228190120/https://keras.io/api/callbacks/learning_rate_scheduler/) 功能实现我们自己的调度程序。
 
 ## 带 Keras 回调的学习率计划程序
 
@@ -261,7 +272,10 @@ trainHistory_constantLR = model.fit(
 
 ### 线性衰减方案
 
-利用这种方案，学习率将在训练时期结束时衰减到零。要实现线性衰减:
+利用这种方案，学习率将在训练时期结束时衰减到零。要实现线性衰减：
+
+
+
 
 ```py
 initial_learning_rate = 0.5
@@ -283,15 +297,15 @@ class lr_polynomial_decay:
 		return float(updated_eta)
 ```
 
-这里，我们定义了一个类 **lr_polynomial_decay** ，其中 arg。`*力量*`控制衰变的速度；也就是说，较小的功率使学习率衰减得更慢，而较大的功率使学习率衰减得更快。
+这里，我们定义了一个类`lr_polynomial_decay`，其中`power`控制衰变的速度；也就是说，较小的功率使学习率衰减得更慢，而较大的功率使学习率衰减得更快。
 
-将“*功率*”设置为 1 会产生线性衰减，其曲线如下所示。
+将`power`设置为 1 会产生线性衰减，其曲线如下所示。
 
 ![](img/8ab89fd226394d0d830d3f0dd97135cf.png)
 
 *Linear learning rate decay*
 
-为了用这个定制的线性衰减来训练我们的模型，我们所需要的就是在[leargatescheduler](https://web.archive.org/web/20230228190120/https://keras.io/api/callbacks/learning_rate_scheduler/)函数中指定它:
+为了用这个定制的线性衰减来训练我们的模型，我们所需要的就是在`LearningRateScheduler`函数中指定它:
 
 ```py
 npt_exp_4 = neptune.init(
@@ -337,6 +351,7 @@ npt_exp_4.stop()
 根据验证集上的损失和准确性曲线，我们观察到，
 
 *   这两个指标在整个培训过程中都是波动的；
+
 *   在大约 40 个时期之后，模型过度拟合发生，其中训练损失继续减少，而验证损失开始增加(并且准确度几乎是平坦的)。
 
 这种模式表明，随着训练的进行，我们的模型正在偏离，这很可能是因为学习率太高。
@@ -354,7 +369,7 @@ def lr_time_based_decay(epoch, lr):
         return lr * 1 / (1 + decay * epoch)
 ```
 
-其中“衰变”是一个参数，通常计算如下:
+其中`decay`是一个参数，通常计算如下:
 
 ```py
 decay = initial_learning_rate/epochs
@@ -374,7 +389,7 @@ decay = initial_learning_rate/epochs
 
 *Time-based learning rate decay*
 
-与线性函数相比，基于时间的衰减导致学习率在训练开始时下降得更快，而在之后下降得更慢。和以前一样，让我们将这个调度器传递给 **LearningRateScheduler** 回调，并将性能图表记录到 Neptune:
+与线性函数相比，基于时间的衰减导致学习率在训练开始时下降得更快，而在之后下降得更慢。和以前一样，让我们将这个调度器传递给`LearningRateScheduler`回调，并将性能图表记录到 Neptune:
 
 ```py
 npt_exp_1 = neptune.init(
@@ -400,6 +415,7 @@ npt_exp_1.stop()
 正如我们所看到的，这个模型比线性衰减模型更适合验证集。一些观察，
 
 *   学习几乎在 38 个时期左右停止，因为我们的学习率降低到接近于零的值；
+
 *   与线性场景类似，训练开始时会有一些较大的波动。
 
 现在，有办法消除这些波动吗？让我们转向指数衰减，它被定义为历元数的指数函数:
@@ -410,7 +426,7 @@ def lr_exp_decay(epoch):
     return initial_learning_rate * math.exp(-k*epoch)
 ```
 
-同样，指定 initial_learning_rate = 0.5 和 epochs = 100 将产生以下衰减曲线(相对于线性和基于时间的衰减)，
+同样，指定`initial_learning_rate = 0.5`和`epochs = 100`将产生以下衰减曲线(相对于线性和基于时间的衰减)，
 
 ![](img/24c0384c36a1c7f29db9c08314d53ed8.png)
 
@@ -454,13 +470,13 @@ def lr_step_based_decay(epoch):
     return initial_learning_rate * math.pow(drop_rate, math.floor(epoch/epochs_drop))
 ```
 
-其中‘丢弃率’指定学习率被修改的量，而‘时期丢弃’指定修改的频率。
+其中`drop_rate`指定学习率被修改的量，而`epochs_drop`指定修改的频率。
 
-同上，设置我们的 initial_learning_rate = 0.5 和 epochs = 100 生成这个看起来像步骤的学习曲线，
+同上，设置我们的`initial_learning_rate = 0.5`和`epochs = 100`生成这个看起来像步骤的学习曲线，
 
 ![](img/c4848be400ab6c7298a7dd2a4a780324.png)
 
-*Step-based learning rate decay *
+*Step-based learning rate decay*
 
 将它传递给我们的模型:
 
@@ -491,7 +507,7 @@ npt_exp_2.stop()
 
 ![StepBasedLRDecay-accuracy](img/784422a936a493f538edfa7590317c09.png)
 
-**Step-based learning rate schedule performance chart | [See in Neptune](https://web.archive.org/web/20230228190120/https://app.neptune.ai/katyl/LearningRateSheduleV2/e/LEAR2-25/charts)**
+*Step-based learning rate schedule performance chart | [See in Neptune](https://web.archive.org/web/20230228190120/https://app.neptune.ai/katyl/LearningRateSheduleV2/e/LEAR2-25/charts)*
 
 ## 模型性能基准
 
@@ -499,7 +515,7 @@ npt_exp_2.stop()
 
 ![](img/900bb52e6b675ed8f3559a2b8f8982b3.png)
 
-*Learning rate schedulers *
+*Learning rate schedulers*
 
 基于我们的实验，总体来看，学习在大约 60 个时期停止；因此，为了便于可视化，我们将放大以关注前 60 个时期。和以前一样，我们将在 Neptune 中记录跟踪图:
 
@@ -518,12 +534,13 @@ masterComparePlot('val_accuracy', ylab='Accuracy on the Validation Set', plotTit
 masterComparePlot('lr', ylab='Learning Rate', plotTitle='Compare Learning Rate Curves Generated from Different Schedulers',                  NeptuneImageTitle='Compare Learning Rate Curves', includeAdaptive=False, subset=False)
 
 npt_exp_master.stop()
-
 ```
 
 ![LearningRateShedule-loss](img/80d41e7d154158e7878e16102cbca64a.png)
 
-*Loss curves on the validation set with different schedulers | [See in Neptune](https://web.archive.org/web/20230228190120/https://app.neptune.ai/katyl/LearningRateSheduleV2/experiments?compare=EzA0YRlKaA&split=cmp&dash=charts&viewId=standard-view&chartFilter=)*
+
+
+*Loss curves on the validation set with different schedulers* | [See in Neptune](https://web.archive.org/web/20230228190120/https://app.neptune.ai/katyl/LearningRateSheduleV2/experiments?compare=EzA0YRlKaA&split=cmp&dash=charts&viewId=standard-view&chartFilter=)
 
 ![LearningRateShedule accuracy](img/c6357677f710eabfa820200324f8bde3.png)
 
@@ -580,7 +597,9 @@ npt_exp_5.stop()
 一些提示和要点包括:
 
 *   为了选择学习率时间表，[通常的做法](https://web.archive.org/web/20230228190120/https://arxiv.org/pdf/1908.06477.pdf)是从一个不太小的值开始，例如 0.5，然后指数地降低它以获得更小的值，例如 0.01、0.001、0.0001；
-*   虽然经常是深度学习应用程序中的默认优化器，但幕后的`*亚当* **`** 并不一定总是表现出色；它会导致模型[发散](https://web.archive.org/web/20230228190120/https://arxiv.org/pdf/1904.09237.pdf)；
+
+*   虽然经常是深度学习应用程序中的默认优化器，但幕后的`Adam`并不一定总是表现出色；它会导致模型[发散](https://web.archive.org/web/20230228190120/https://arxiv.org/pdf/1904.09237.pdf)；
+
 *   为了建立有效的模型，我们还应该考虑其他超参数，如动量、正则化参数(丢失、提前停止等)。).
 
 最后，值得一提的是，目前的结果是基于一个神经网络和数据集。当涉及到使用其他数据集的其他模型时，最佳学习率计划可能会有所不同。尽管如此，本文应该为您提供一个指南，告诉您如何系统地选择一个最适合您的特定模型和数据集的学习率调度器。

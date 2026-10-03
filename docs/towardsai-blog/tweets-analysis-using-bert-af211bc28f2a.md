@@ -1,3 +1,4 @@
+
 # 使用 Bert 进行推文分析
 
 > 原文：<https://pub.towardsai.net/tweets-analysis-using-bert-af211bc28f2a?source=collection_archive---------7----------------------->
@@ -16,12 +17,12 @@
 
 # 涉及的步骤
 
-1.  数据可视化
-2.  缺失值分析
-3.  探索性数据分析(EDA)和异常值检测。
-4.  使用 Ktrain 进行文本预处理。
-5.  Ktrain 模型和培训
-6.  预测和评估
+1. 数据可视化
+2. 缺失值分析
+3. 探索性数据分析(EDA)和异常值检测
+4. 使用 Ktrain 进行文本预处理
+5. Ktrain 模型和培训
+6. 预测和评估
 
 [链接原 kaggle 笔记本](https://www.kaggle.com/pratiyushmishra/nlp-eda-cleaning-lstm-and-simplified-bert/)
 
@@ -29,7 +30,7 @@
 
 我们将使用 numpy 和 pandas 处理我们的数据集，使用 matplotlib 和 seaborn 进行数据可视化，使用 ktrain 实现我们的 bert 模型。
 
-```
+```python
 import numpy as np
 import pandas as pd
 import re
@@ -43,9 +44,9 @@ sns.set()
 
 # 加载数据集
 
-这里我们使用了来自[的自然语言处理数据集和灾难微博](https://www.kaggle.com/c/nlp-getting-started/data)
+这里我们使用了来自[自然语言处理数据集和灾难微博](https://www.kaggle.com/c/nlp-getting-started/data)的数据。
 
-```
+```python
 train = pd.read_csv('../input/nlp-getting-started/train.csv') *# Training Data*
 test = pd.read_csv('../input/nlp-getting-started/test.csv') *# Testing Data*
 train_len = len(train) # Size of training data
@@ -57,9 +58,9 @@ train.head()
 
 # 数据可视化
 
-*   **目标值的分配**
+* **目标值的分配**
 
-```
+```python
 plt.figure(figsize=(15,5))
 plt.subplot(1, 2, 1)
 ax = sns.countplot(x='target',data=train,label=['Not a Disaster','Disaster'])
@@ -75,9 +76,9 @@ plt.show()
 
 ![](img/2fe22760ea34a0cce9d101912192e935.png)
 
-*   **推文长度 v/s 推文数量**
+* **推文长度 v/s 推文数量**
 
-```
+```python
 plt.figure(figsize=(10,5))
 word_len = train['text'].map(lambda x: len(x))
 plt.hist(word_len)
@@ -89,9 +90,9 @@ plt.show()
 
 ![](img/9f677fe2c93aab84c4696afefbf52861.png)
 
-*   **字数 v/s 推文数**
+* **字数 v/s 推文数**
 
-```
+```python
 plt.figure(figsize=(10,5))
 word_len = train['text'].str.split().map(lambda x: len(x))
 plt.hist(word_len)
@@ -107,7 +108,7 @@ plt.show()
 
 我们首先会看到所有缺少值的特征。这将包括来自训练和测试数据集的数据。
 
-```
+```python
 def missing_val_analysis(data):
     missing_values = data.isnull().sum()
     missing_values = missing_values[missing_values > 0].sort_values(ascending = False)
@@ -120,7 +121,7 @@ def missing_val_analysis(data):
 
 我们在上面定义了一个函数，它给出了一个包含缺失值的要素的良好数据框。
 
-```
+```python
 missing_val_analysis(train) *# Missing value analysis in the training data.*
 ```
 
@@ -130,13 +131,15 @@ missing_val_analysis(train) *# Missing value analysis in the training data.*
 
 因为缺少关键字的行数非常少，所以我们只需用一个空字符串填充所有缺少的值，将它添加到文本的末尾并删除该列。至于位置，它不太可能有助于模型的预测，因此我们将完全放弃这个特性。我们也会对测试数据采取同样的行动。
 
-```
+```python
 # Training Data
 train['keyword'].fillna('',inplace=True)
 train['text'] = train['text'] + ' ' + train['keyword']
 train['text'] = train['text'].apply(lambda x: x.strip())
 train.drop(['keyword'],axis=1,inplace=True)
-train.drop(['location'],axis=1,inplace=True)## Testing Data
+train.drop(['location'],axis=1,inplace=True)
+
+## Testing Data
 test['keyword'].fillna('',inplace=True)
 test['text'] = test['text'] + ' ' + test['keyword']
 test['text'] = test['text'].apply(lambda x: x.strip())
@@ -144,11 +147,11 @@ test.drop(['keyword'],axis=1,inplace=True)
 test.drop(['location'],axis=1,inplace=True)
 ```
 
-# 探索性数据分析(EDA)和异常值检测。
+# 探索性数据分析(EDA)和异常值检测
 
 仔细检查训练数据集后，可以看到多条记录都有相同的推文，其中一些推文的预测相互矛盾。因此，我们将对此进行分析，并删除重复记录和异常值。
 
-```
+```python
 duplicate_records = train[train.duplicated(['text','target'],keep=False)] *# Duplicate records with same targets.*
 print('Records having same text and targets:',len(duplicate_records))
 duplicate_records.head()
@@ -158,13 +161,13 @@ duplicate_records.head()
 
 我们会为每条这样的推文保留一份副本，删除重复的。
 
-```
+```python
 train.drop_duplicates(['text','target'],inplace=True) *# Dropping the duplicate records having same targets.*
 ```
 
 现在剩下的可能是异常值，也就是具有矛盾预测的相同记录。
 
-```
+```python
 contradicting_records = train[train.duplicated(['text'],keep=False)] *# Duplicate records with outliers.*
 print('Records having same text but different targets:',len(contradicting_records))
 contradicting_records.head()
@@ -172,9 +175,9 @@ contradicting_records.head()
 
 ![](img/63d9cf22e706bc847dca39fdf783ae4f.png)
 
-**由于记录的数量非常少，因此通过人工检查，创建一个包含所有需要移除的异常值的索引的列表。**
+由于记录的数量非常少，因此通过人工检查，创建一个包含所有需要移除的异常值的索引的列表。
 
-```
+```python
 records_to_drop = [610,2832,3243,3985,4244,4232,4292,4305,4306,4312,4320,4381,4618,5620,6091,6616] *# Outliers.*
 
 train.drop(records_to_drop,inplace=True) *# Dropping the outliers.*
@@ -185,22 +188,27 @@ train = train.reset_index(drop=True) *# Resetting the indexes.*
 
 我们将使用 ktrain 处理推文，将它们转换成可以提供给 bert 模型的形式，但在此之前，我们将删除推文中的 URL 和特殊字符。
 
-```
+```python
 def remove_url(text):
     return re.sub(r'https?://\S+|www\.\S+','',text)
+
 def remove_char(text):
     return re.sub(r'[^A-Za-z0-9 ]+', '', text)
 
 def remove_preprocess(text):
-    return remove_char(remove_url(text))train['text'] = train['text'].apply(lambda x: remove_preprocess(x))
+    return remove_char(remove_url(text))
+
+train['text'] = train['text'].apply(lambda x: remove_preprocess(x))
 test['text'] = test['text'].apply(lambda x: remove_preprocess(x))
 ```
 
 现在，我们将训练数据分成训练和验证数据集，并使用 ktrain 对推文进行预处理。
 
-```
+```python
 train_data = train.head(7000).copy()
-val_data = train.tail(525).copy()(X_train, y_train), (X_val, y_val), preproc = text.texts_from_df(train_df=train_data,
+val_data = train.tail(525).copy()
+
+(X_train, y_train), (X_val, y_val), preproc = text.texts_from_df(train_df=train_data,
 text_column = 'text',label_columns = 'target',val_df = val_data,maxlen = 256,preprocess_mode = 'bert')
 ```
 
@@ -208,10 +216,14 @@ text_column = 'text',label_columns = 'target',val_df = val_data,maxlen = 256,pre
 
 # Ktrain 模型和培训
 
-```
+```python
 model = text.text_classifier(name = 'bert',
                              train_data = (X_train, y_train),
-                             preproc = preproc)learner = ktrain.get_learner(model=model, train_data=(X_train,       y_train), val_data = (X_val, y_val), batch_size = 16)learner.fit_onecycle(lr = 2e-5, epochs = 2)
+                             preproc = preproc)
+
+learner = ktrain.get_learner(model=model, train_data=(X_train, y_train), val_data = (X_val, y_val), batch_size = 16)
+
+learner.fit_onecycle(lr = 2e-5, epochs = 2)
 
 predictor = ktrain.get_predictor(learner.model, preproc)
 ```
@@ -226,7 +238,7 @@ predictor = ktrain.get_predictor(learner.model, preproc)
 
 我们现在将根据测试数据集运行我们的模型。该模型可以直接获取原始数据集，并对其进行处理和预测值。
 
-```
+```python
 result = pd.DataFrame()
 result['id'] = test['id']
 result['target'] = predictor.predict(test['text'].values)

@@ -1,8 +1,13 @@
-# 实验 10.3 mnist nn xavier
 
-# 实验 10.3 mnist nn xavier
+# 实验 10.3 MNIST NN Xavier
 
-```
+## 实验概述
+
+本实验基于 TensorFlow 实现 MNIST 手写数字识别，重点演示 Xavier 初始化方法在神经网络训练中的应用。
+
+## 代码实现
+
+```python
 # Lab 10 MNIST and Xavier
 import tensorflow as tf
 import random
@@ -81,8 +86,11 @@ print("Prediction: ", sess.run(
 # plt.imshow(mnist.test.images[r:r + 1].
 #           reshape(28, 28), cmap='Greys', interpolation='nearest')
 # plt.show()
+```
 
-'''
+## 训练结果
+
+```
 Epoch: 0001 cost = 0.301498963
 Epoch: 0002 cost = 0.107252513
 Epoch: 0003 cost = 0.064888892
@@ -100,5 +108,4 @@ Epoch: 0014 cost = 0.002714260
 Epoch: 0015 cost = 0.004707661
 Learning Finished!
 Accuracy: 0.9783
-''' 
 ```

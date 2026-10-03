@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 category: COT 专栏
@@ -18,7 +20,7 @@ date: 2024-05-08 11:02:58
 
 如果您是产品、客户体验、增长或营销人员，请在您的产品中尝试使用 CommandBar。
 
-*TL;DR: 今天我们发布了我们的播客的新一集* How Do You Use ChatGPT? *我与* ***里德·霍夫曼****、LinkedIn 的联合创始人、作者和风险投资家进行了深入探讨。我们通过哲学的视角深入理解了 AI 的运作方式，并将其用作做出更好业务决策的工具。在* [*X*](https://twitter.com/danshipper/status/1780580772857909311) *上观看或* [*YouTube*](https://youtu.be/n4PVZ_fxaFU)*，或在* [*Spotify*](https://open.spotify.com/episode/3UfcdS4tn9hTEW1OUnuGJQ?si=7Q4vT3ZwTMarMscrbg8m8w) *上收听或在* [*Apple Podcasts*](https://podcasts.apple.com/us/podcast/how-do-you-use-chatgpt/id1719789201?i=1000652747105)* 上收听。 *
+*TL;DR: 今天我们发布了我们的播客的新一集* How Do You Use ChatGPT? *我与* ***里德·霍夫曼****、LinkedIn 的联合创始人、作者和风险投资家进行了深入探讨。我们通过哲学的视角深入理解了 AI 的运作方式，并将其用作做出更好业务决策的工具。在* [*X*](https://twitter.com/danshipper/status/1780580772857909311) *上观看或* [*YouTube*](https://youtu.be/n4PVZ_fxaFU)*，或在* [*Spotify*](https://open.spotify.com/episode/3UfcdS4tn9hTEW1OUnuGJQ?si=7Q4vT3ZwTMarMscrbg8m8w) *上收听或在* [*Apple Podcasts*](https://podcasts.apple.com/us/podcast/how-do-you-use-chatgpt/id1719789201?i=1000652747105)* 上收听。*
 
 * * *
 
@@ -121,3 +123,4 @@ date: 2024-05-08 11:02:58
 *感谢 Rhea Purohit 的编辑支持。*
 
 ***丹·希普*** *是 Every 公司的联合创始人兼首席执行官，在那里他撰写* [*Chain of Thought*](https://every.to/chain-of-thought) *专栏并主持* [你如何使用 ChatGPT？](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G) *播客。你可以在 X 上关注他，用户名为* [*@danshipper*](https://twitter.com/danshipper) *，以及在* [*LinkedIn*](https://www.linkedin.com/in/danshipper/)* 上。而且，你也可以在 X 上关注 Every 公司，用户名为* [*@every*](https://twitter.com/every) *，以及在* [*LinkedIn*](https://www.linkedin.com/company/everyinc/)* 上。*
+

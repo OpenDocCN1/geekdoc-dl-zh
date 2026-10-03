@@ -1,8 +1,9 @@
-# 本周 AI # 001—2021 年 9 月
+
+# 本周 AI #001—2021 年 9 月
 
 > 原文：<https://pub.towardsai.net/this-week-in-ai-001-september-2021-de5a54a0bdf8?source=collection_archive---------4----------------------->
 
-## [简讯](https://towardsai.net/p/category/newsletter)
+## 简讯
 
 ## 人工智能应对气候变化，沃尔玛的自主送餐服务，不学习的机器，令人不寒而栗的人工智能辅助狙击杀人，人工智能在阿尔茨海默氏症研究中的作用，Roomba 在避免狗屎方面的新技能，等等！
 
@@ -26,7 +27,7 @@
 
 www.techtimes.com](https://www.techtimes.com/articles/265114/20210908/new-ai-algorithm-proves-99-accurate-detecting-pre-alzheimers-changes-in-brain.htm) 
 
-## **精神食粮**
+## 精神食粮
 
 *   [加里·马库斯](https://medium.com/u/d7e74ac84d28?source=post_page-----de5a54a0bdf8--------------------------------)反思[“AI 是否找到了新的基础？”](https://thegradient.pub/has-ai-found-a-new-foundation/)
 

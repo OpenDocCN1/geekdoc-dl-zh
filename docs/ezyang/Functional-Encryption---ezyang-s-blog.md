@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 category: 未分类
@@ -19,3 +21,4 @@ date: 2024-07-01 18:17:24
 值得注意的是，功能加密泛化了许多现有的加密方案，包括[公钥加密](http://en.wikipedia.org/wiki/Public-key_cryptography)、[基于身份的加密](http://en.wikipedia.org/wiki/ID-based_encryption)和[同态加密](http://en.wikipedia.org/wiki/Homomorphic_encryption)。不幸的是，在某些安全模型中，功能加密总体上存在一些不可能的结果（链接的论文对仿真模型有一个不可能的结果）。[功能加密](http://en.wikipedia.org/w/index.php?title=Functional_encryption&action=edit&redlink=1)还没有维基百科页面；也许你可以写一个！
 
 *说来也奇怪，* 我的一位数学博士朋友最近问我：“你认为 RSA 有效吗？” 我说：“不，但也许目前没有人知道如何破解它。” 然后我问他为什么这么问，他提到他正在上密码学课程，考虑到所有的假设，他很惊讶其中任何一个都能工作。我回答说：“是的，听起来大概是这样。”
+

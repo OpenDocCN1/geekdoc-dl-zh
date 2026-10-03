@@ -1,8 +1,9 @@
-# 渐变更新(2018 年 7 月 18 日)
+
+# 渐变更新（2018 年 7 月 18 日）
 
 > 原文：<https://blog.paperspace.com/gradient-update-july/>
 
-[Gradient](http://paperspace.com/gradient) 已经更新，以回应来自社区的大量反馈。以下是我们最近添加的一些内容的综述:
+[Gradient](http://paperspace.com/gradient) 已经更新，以回应来自社区的大量反馈。以下是我们最近添加的一些内容的综述：
 
 产品发布说明可以在[这里找到](https://paperspace.zendesk.com/hc/en-us/articles/217560197-Release-Notes)，API 发布说明可以在[这里找到](https://github.com/Paperspace/paperspace-node/blob/master/releasenotes.md)
 
@@ -12,11 +13,11 @@
 
 ![image--6-](img/6645d3f75d04e5c6d4a20c19ba08a0fb.png)
 
-其他更新包括:
+其他更新包括：
 
-*   更好地报告工作中的错误
-*   用于公开工作的更清晰的界面
-*   更快的记录
+- 更好地报告工作中的错误
+- 用于公开工作的更清晰的界面
+- 更快的记录
 
 ## 作业存储
 
@@ -32,7 +33,7 @@
 
 ![image--7-](img/8bc4b81a5301e93ffad4b9eddce91b00.png)
 
-## 新机器类型(支持多 GPU！)
+## 新机器类型（支持多 GPU！）
 
 在此版本中，我们现在支持更多的机器类型。其中包括新的机器类型，如 V100，以及多 GPU 机器实例。
 

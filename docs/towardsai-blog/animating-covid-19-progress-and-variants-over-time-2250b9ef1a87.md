@@ -1,8 +1,10 @@
+
+
 # 随着时间的推移，动画新冠肺炎的进展和变化
 
 > 原文：<https://pub.towardsai.net/animating-covid-19-progress-and-variants-over-time-2250b9ef1a87?source=collection_archive---------2----------------------->
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 使用 R 和 GGanimate
 
@@ -24,12 +26,12 @@ library(cowplot)
 ```
 getwd()
 data_folder <- file.path("C:/Covid/")
-url <- "[https://covid.ourworldindata.org/data/owid-covid-data.csv](https://covid.ourworldindata.org/data/owid-covid-data.csv)"
+url <- "https://covid.ourworldindata.org/data/owid-covid-data.csv"
 name <- "owid-covid-data.csv"
 download.file(url = url, destfile = paste0(data_folder,name))
 setwd(data_folder)
 Covidowid_covid_data <- read_csv(paste0(data_folder,name))data_folder <- file.path("C:/Covid/")
-url <- "[https://data.rivm.nl/covid-19/COVID-19_varianten.csv](https://data.rivm.nl/covid-19/COVID-19_varianten.csv)"
+url <- "https://data.rivm.nl/covid-19/COVID-19_varianten.csv"
 name <- "COVID-19_varianten.csv"
 download.file(url = url, destfile = paste0(data_folder,name))
 setwd(data_folder)
@@ -174,6 +176,11 @@ animate(my.animation, width=2000, height=1000,
 
 现在，我想添加到图中的是变体的演变。幸运的是，我们也有数据，所以让我们加载它，绘制它，并连接它。我也没有将这些数据做成动画，虽然我可以这样做。我将把这项工作留给你去做。
 
+
+
+
+以下代码用于计算变异株每周的汇总统计量，并将结果与荷兰的疫情数据合并，以便进行后续的可视化分析：
+
 ```
 variants_sum<-variants%>%
   group_by(Date_of_statistics_week_start,Variant_name)%>%
@@ -181,7 +188,13 @@ variants_sum<-variants%>%
             vc=sum(Variant_cases), 
             perc=(vc/ss)*100)
 variants_sum$date<-variants_sum$Date_of_statistics_week_start
-combined<-merge(dfNLD,variants_sum, by=c("date"))g1<-ggplot(combined)+
+combined<-merge(dfNLD,variants_sum, by=c("date"))
+```
+
+接下来，我们创建第一个图表，展示新增病例、住院、ICU和死亡人数（均采用7天移动平均，并对数刻度）随时间的变化趋势：
+
+```
+g1<-ggplot(combined)+
   geom_line(aes(x=date, y=log(cases_07da), colour="New Cases"))+
   geom_line(aes(x=HOSPdate_14plus , y=log(hosp_07da), colour="New Hosp"))+
   geom_line(aes(x=ICUdate_14plus , y=log(ICU_07da), colour="New ICU"))+
@@ -195,6 +208,11 @@ combined<-merge(dfNLD,variants_sum, by=c("date"))g1<-ggplot(combined)+
        y="New Cases, Hospital, ICU and Deaths (log Scale)", 
        title="New Cases vs Hospital, ICU, and Deaths on a 7-day moving average log scale")+
   scale_x_date(limits = as.Date(c("2021-01-03", "2022-02-18")))
+```
+
+然后，我们创建第二个图表，展示荷兰境内不同变异株随时间推移的占比变化：
+
+```
 g2<-ggplot(combined, 
          aes(x=date,
                      fill=Variant_name))+
@@ -206,6 +224,11 @@ g2<-ggplot(combined,
        title="Variant Progression over Time in the NL ")+
   theme(legend.position = "bottom")+
   scale_x_date(limits = as.Date(c("2021-01-03", "2022-02-18")))
+```
+
+最后，我们将两个图表组合在一起进行展示：
+
+```
 grid.arrange(g1,g2, ncol=1)       
 plot_grid(g1, g2, 
           align = "v", 

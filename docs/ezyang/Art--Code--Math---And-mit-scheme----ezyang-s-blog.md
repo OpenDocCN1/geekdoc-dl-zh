@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:20
-
--->
 
 # 艺术。代码。数学。（以及 mit-scheme）：ezyang 的博客
 
@@ -36,7 +30,7 @@ run-scheme() {
         "(begin (set! load/suppress-loading-message? #t) \
                 (load \"$1\") $2)" </dev/null
 }
-
 ```
 
 简而言之，有点令人失望。
+

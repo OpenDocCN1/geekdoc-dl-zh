@@ -1,3 +1,4 @@
+
 # 人工智能月度前三名—2021 年 1 月
 
 > 原文：<https://pub.towardsai.net/the-ai-monthly-top-3-january-2021-d2b4074366c7?source=collection_archive---------5----------------------->
@@ -8,7 +9,7 @@
 
 ![](img/c9f20eca935bab21dcb6eab0f64449dd.png)
 
-如果你错过了其中的任何一篇，这里有 3 篇本月最有趣的研究论文。这是一份按发布日期排列的**在人工智能和数据科学方面的最新突破列表，带有**清晰的视频解释**、**指向更深入文章的链接**，以及**代码**(如果适用)。享受阅读，如果我错过了任何重要的论文，请在评论中告诉我，或者直接在 [LinkedIn](https://www.linkedin.com/in/whats-ai/) 上联系我！**
+如果你错过了其中的任何一篇，这里有 3 篇本月最有趣的研究论文。这是一份按发布日期排列的在人工智能和数据科学方面的最新突破列表，带有清晰的视频解释、指向更深入文章的链接，以及代码（如果适用）。享受阅读，如果我错过了任何重要的论文，请在评论中告诉我，或者直接在 [LinkedIn](https://www.linkedin.com/in/whats-ai/) 上联系我！
 
 > 关注我[中](https://whats-ai.medium.com/)每月看这个 AI top 3！
 
@@ -28,7 +29,7 @@ medium.com](https://medium.com/towards-artificial-intelligence/dall-e-generate-i
 
 ## [人工智能在线试衣间:VOGUE [2]](https://vogue-try-on.github.io/)
 
-谷歌使用修改后的 StyleGAN2 架构创建了一个在线试衣间，在这里你可以只使用自己的图像自动试穿任何你想要的裤子或衬衫。
+谷歌使用修改后的 `StyleGAN2` 架构创建了一个在线试衣间，在这里你可以只使用自己的图像自动试穿任何你想要的裤子或衬衫。
 
 [](https://medium.com/towards-artificial-intelligence/the-ai-powered-online-fitting-room-vogue-5f77c599832) [## 人工智能驱动的在线试衣间:VOGUE
 
@@ -40,7 +41,7 @@ medium.com](https://medium.com/towards-artificial-intelligence/the-ai-powered-on
 
 ## [结合变形金刚的表现力和 CNN 的高分辨率图像合成效率](https://compvis.github.io/taming-transformers/) [3]
 
-TL；DR:他们将 GANs 和卷积方法的效率与 transformers 的表达能力结合起来，为语义指导的高质量图像合成提供了一种强大而省时的方法。
+TL；DR:他们将 `GANs` 和卷积方法的效率与 `transformers` 的表达能力结合起来，为语义指导的高质量图像合成提供了一种强大而省时的方法。
 
 [](https://medium.com/towards-artificial-intelligence/combining-the-transformers-expressivity-with-the-cnns-efficiency-for-high-resolution-image-synthesis-31c6767547da) [## 结合变形金刚的表现力和 CNN 的高分辨率图像的效率…
 
@@ -55,9 +56,13 @@ medium.com](https://medium.com/towards-artificial-intelligence/combining-the-tra
 ## 我的更多信息:
 
 *   支持我的最好方式就是在 [**中**](https://medium.com/@whats-ai) 关注我。
+
 *   订阅我的 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。
+
 *   在[**LinkedIn**](https://www.linkedin.com/in/whats-ai/)**上关注我的项目。**
+
 *   一起学 AI，加入我们的 [**不和谐社区**](https://discord.gg/learnaitogether) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！*
+
 *   订阅我的 [**简讯**](http://eepurl.com/huGLT5) ！
 
 参考

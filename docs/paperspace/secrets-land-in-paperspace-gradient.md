@@ -1,8 +1,9 @@
-# 新:更好的机密管理在纸张空间梯度中实现
+
+# 新：更好的机密管理在纸张空间梯度中实现
 
 > 原文：<https://blog.paperspace.com/secrets-land-in-paperspace-gradient/>
 
-[2021 年 12 月 2 日更新:本文包含关于梯度实验的信息。实验现已被弃用，渐变工作流已经取代了它的功能。[请参见工作流程文档了解更多信息](https://docs.paperspace.com/gradient/explore-train-deploy/workflows)。]
+[2021 年 12 月 2 日更新：本文包含关于梯度实验的信息。实验现已被弃用，渐变工作流已经取代了它的功能。[请参见工作流程文档了解更多信息](https://docs.paperspace.com/gradient/explore-train-deploy/workflows)。]
 
 我们很高兴地宣布 Gradient 中新的**秘密管理**的到来！
 

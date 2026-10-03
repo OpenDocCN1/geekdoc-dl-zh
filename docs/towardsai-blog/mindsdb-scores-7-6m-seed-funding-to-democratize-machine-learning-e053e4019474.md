@@ -1,3 +1,4 @@
+
 # MindsDB 获得了 760 万美元的种子资金，用于机器学习的民主化
 
 > 原文：<https://pub.towardsai.net/mindsdb-scores-7-6m-seed-funding-to-democratize-machine-learning-e053e4019474?source=collection_archive---------2----------------------->
@@ -8,9 +9,9 @@
 
 ## [新闻](https://towardsai.net/p/category/news)
 
-## **明德银行宣布与雪花、单店&数据税**合作
+### 明德银行宣布与雪花、单店&数据税合作
 
-**加利福尼亚州旧金山——2021 年 11 月 1 日——**[**MindsDB**](https://www.mindsdb.com/)，一家将机器学习(ML)引入数据库的开源机器学习(ML)初创公司，今天宣布了来自 Walden Catalyst Ventures 的投资，使 MindsDB 的种子轮总额达到 760 万美元。Walden Catalyst Ventures 加入了 YCombinator、OpenOcean(由 MySQL 和 MariaDB 的创始人发起的风险基金)、SpeedInvest 和加州大学伯克利分校 SkyDeck fund。MindsDB 的使命是通过给企业数据库"**一个大脑**"驱动更好的、数据驱动的商业决策，而企业不需要成为人工智能开发人员或专家，从而使 ML 民主化。
+**加利福尼亚州旧金山——2021 年 11 月 1 日——**[MindsDB](https://www.mindsdb.com/)，一家将机器学习(ML)引入数据库的开源机器学习(ML)初创公司，今天宣布了来自 Walden Catalyst Ventures 的投资，使 MindsDB 的种子轮总额达到 760 万美元。Walden Catalyst Ventures 加入了 YCombinator、OpenOcean(由 MySQL 和 MariaDB 的创始人发起的风险基金)、SpeedInvest 和加州大学伯克利分校 SkyDeck fund。MindsDB 的使命是通过给企业数据库"**一个大脑**"驱动更好的、数据驱动的商业决策，而企业不需要成为人工智能开发人员或专家，从而使 ML 民主化。
 
 借助 MindsDB 的平台，企业可以利用标准 SQL 知识的机器学习能力，让企业在加速机器学习能力的同时降低开发成本。该平台已经被数千名开源开发者用于从预测心脏病风险到保险费预测的各种事情。
 
@@ -30,16 +31,8 @@ SingleStore 首席创新官 Oliver Schabenberger 表示:“使用 SingleStore �
 
 “2021 年的数字交付意味着数据的低延迟全球可用性。开发人员希望这种按需提供的功能没有任何复杂性。“借助 Astra DB 和 MindsDB，各行各业的企业越来越能够利用基于开源的机器学习来加速决策和创新，减少责任和降低风险，并为用户提供更好的体验。”
 
-[](https://sponsors.towardsai.net) [## 帮助将人工智能和技术初创公司扩展到企业|走向人工智能
+[帮助将人工智能和技术初创公司扩展到企业|走向人工智能](https://sponsors.towardsai.net)
 
-### 《走向人工智能》每月通过我们的定制软件为数百万科技读者提供服务。我们拥有成千上万的人工智能和…
+[加入我们吧↓ |面向人工智能成员|数据驱动的社区](https://members.towardsai.net)
 
-sponsors.towardsai.net](https://sponsors.towardsai.net) [](https://members.towardsai.net) [## 加入我们吧↓ |面向人工智能成员|数据驱动的社区
-
-### 向着 AI 加入。通过成为会员，你不仅将支持人工智能，但你将有机会…
-
-members.towardsai.net](https://members.towardsai.net) [](https://towardsai.net/shop) [## 店铺↓ |走向 AI
-
-### 全球领先的 AI &科技新闻&媒体公司
-
-towardsai.net](https://towardsai.net/shop)
+[店铺↓ |走向 AI](https://towardsai.net/shop)

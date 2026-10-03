@@ -1,8 +1,7 @@
+
 # 支持向量机
 
 > 原文：<https://winder.ai/support-vector-machines/>
-
-# 支持向量机
 
 欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
 

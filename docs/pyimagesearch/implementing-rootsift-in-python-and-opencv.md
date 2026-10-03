@@ -1,3 +1,4 @@
+
 # 在 Python 和 OpenCV 中实现 RootSIFT
 
 > 原文：<https://pyimagesearch.com/2015/04/13/implementing-rootsift-in-python-and-opencv/>
@@ -14,7 +15,7 @@
 
 最棒的是，RootSIFT 扩展 ***位于原始 SIFT 实现****之上，不需要修改原始 SIFT 源代码。*
 
- *您不必重新编译或修改您最喜欢的 SIFT 实现来利用 RootSIFT 的优势。
+您不必重新编译或修改您最喜欢的 SIFT 实现来利用 RootSIFT 的优势。
 
 因此，如果你经常在你的计算机视觉应用中使用 SIFT，但还没有升级到 RootSIFT，请继续阅读。
 
@@ -23,9 +24,10 @@
 听起来有趣吗？查看这篇博文的其余部分，了解如何在 Python 和 OpenCV 中实现 RootSIFT。
 
 **OpenCV 和 Python 版本:**
+
 为了运行这个例子，你需要 **Python 2.7** 和 **OpenCV 2.4.X** 。
 
-# Why RootSIFT?
+## Why RootSIFT?
 
 众所周知，在比较直方图时，欧几里德距离通常比使用卡方距离或 Hellinger 核产生的性能差[Arandjelovic 等人，2012]。
 
@@ -40,8 +42,8 @@
 下面是将 SIFT 扩展到 RootSIFT 的简单算法:
 
 *   **步骤 1:** 使用你最喜欢的 SIFT 库计算 SIFT 描述符。
-*   步骤 2: 对每个 SIFT 向量进行 L1 归一化。
-*   **第三步:**取 SIFT 向量中每个元素的平方根。那么向量是 L2 归一化的。
+*   **步骤 2:** 对每个 SIFT 向量进行 L1 归一化。
+*   **步骤 3:** 取 SIFT 向量中每个元素的平方根。那么向量是 L2 归一化的。
 
 就是这样！
 
@@ -49,7 +51,7 @@
 
 在这篇博文的剩余部分，我将展示如何使用 Python 和 OpenCV 实现 RootSIFT。使用这个实现，您将能够将 RootSIFT 整合到您自己的应用程序中——并改进您的结果！
 
-# 在 Python 和 OpenCV 中实现 RootSIFT
+## 在 Python 和 OpenCV 中实现 RootSIFT
 
 打开您最喜欢的编辑器，创建一个新文件并命名为`rootsift.py`，让我们开始吧:
 
@@ -79,30 +81,29 @@ class RootSIFT:
 
 		# return a tuple of the keypoints and descriptors
 		return (kps, descs)
-
 ```
 
 我们要做的第一件事是导入我们需要的包。我们将使用 NumPy 进行数值处理，使用`cv2`进行 OpenCV 绑定。
 
-然后我们在第 5 行的**上定义我们的`RootSIFT`类，在第 6-8 行**的**上定义构造器。构造函数简单地初始化 OpenCV SIFT 描述符提取器。**
+然后我们在第 5 行定义我们的`RootSIFT`类，在第 6-8 行定义构造器。构造函数简单地初始化 OpenCV SIFT 描述符提取器。
 
-第 10 行**上的`compute`函数处理 RootSIFT 描述符的计算。该函数需要两个参数和一个可选的第三个参数。**
+第 10 行上的`compute`函数处理 RootSIFT 描述符的计算。该函数需要两个参数和一个可选的第三个参数。
 
 `compute`函数的第一个参数是我们想要从中提取 RootSIFT 描述符的`image`。第二个参数是关键点或局部区域的列表，将从这些区域中提取 RootSIFT 描述符。最后，提供一个ε变量`eps`，以防止任何被零除的错误。
 
 从那里，我们提取第 12 行上的原始 SIFT 描述符。
 
-我们检查第 15 行**和第 16 行**——如果没有关键点或描述符，我们简单地返回一个空元组。
+我们检查第 15 行和第 16 行——如果没有关键点或描述符，我们简单地返回一个空元组。
 
-将原始 SIFT 描述符转换成 RootSIFT 描述符发生在第 20-22 行的**处。**
+将原始 SIFT 描述符转换成 RootSIFT 描述符发生在第 20-22 行。
 
-我们首先对`descs`数组中的每个向量进行 L1 归一化(**第 20 行**)。
+我们首先对`descs`数组中的每个向量进行 L1 归一化(第 20 行)。
 
-从那里，我们得到 SIFT 向量中每个元素的平方根(**第 21 行**)。
+从那里，我们得到 SIFT 向量中每个元素的平方根(第 21 行)。
 
 最后，我们要做的就是将关键点元组和 RootSIFT 描述符返回给第 25 行的调用函数。
 
-# 运行 RootSIFT
+## 运行 RootSIFT
 
 要真正看到 RootSIFT 的运行，打开一个新文件，命名为`driver.py`，我们将探索如何从图像中提取 SIFT 和 RootSIFT 描述符:
 
@@ -129,10 +130,9 @@ print "SIFT: kps=%d, descriptors=%s " % (len(kps), descs.shape)
 rs = RootSIFT()
 (kps, descs) = rs.compute(gray, kps)
 print "RootSIFT: kps=%d, descriptors=%s " % (len(kps), descs.shape)
-
 ```
 
-在**的第 1 行和第 2 行**,我们导入了我们的`RootSIFT`描述符和 OpenCV 绑定。
+在第 1 行和第 2 行，我们导入了我们的`RootSIFT`描述符和 OpenCV 绑定。
 
 然后，我们加载我们的示例图像，将其转换为灰度，并检测第 7-12 行上的高斯关键点的差异。
 
@@ -144,7 +144,6 @@ print "RootSIFT: kps=%d, descriptors=%s " % (len(kps), descs.shape)
 
 ```py
 $ python driver.py
-
 ```
 
 您的输出应该如下所示:
@@ -152,7 +151,6 @@ $ python driver.py
 ```py
 SIFT: kps=1006, descriptors=(1006, 128) 
 RootSIFT: kps=1006, descriptors=(1006, 128)
-
 ```
 
 [![rootsift_extracted_example](img/ea1c224daee4ec4e19ed1bcc10f04922.png)](https://pyimagesearch.com/wp-content/uploads/2015/01/rootsift_extracted_example.jpg)
@@ -161,7 +159,7 @@ RootSIFT: kps=1006, descriptors=(1006, 128)
 
 从这里开始，您可以将这个 RootSIFT 实现应用到您自己的应用程序中，包括关键点和描述符匹配、对描述符进行聚类以形成质心，以及量化以创建一个视觉单词包模型——所有这些我们将在以后的帖子中介绍。
 
-# 摘要
+## 摘要
 
 在这篇博文中，我向您展示了如何扩展 David Lowe 最初的 OpenCV SIFT 实现来创建 RootSIFT 描述符，这是 Arandjelovic 和 Zisserman 在他们 2012 年的论文 *[中建议的一个简单扩展，这是每个人都应该知道的改进对象检索的三件事](https://www.robots.ox.ac.uk/~vgg/publications/2012/Arandjelovic12/arandjelovic12.pdf)。*
 
@@ -170,7 +168,7 @@ RootSIFT 扩展*不需要*修改您最喜欢的 SIFT 实现的源代码——它
 计算 RootSIFT 的简单的 ~~4 步~~ 3 步流程是:
 
 *   **步骤 1:** 使用你最喜欢的 SIFT 库计算 SIFT 描述符。
-*   步骤 2: 对每个 SIFT 向量进行 L1 归一化。
-*   **第三步:**取 SIFT 向量中每个元素的平方根。然后向量被 L2 归一化
+*   **步骤 2:** 对每个 SIFT 向量进行 L1 归一化。
+*   **步骤 3:** 取 SIFT 向量中每个元素的平方根。然后向量被 L2 归一化
 
-无论您是使用 SIFT 来匹配关键点，使用 k-means 形成聚类中心，还是量化 SIFT 描述符来形成一个视觉单词包，您都应该明确考虑使用 RootSIFT 而不是原始 SIFT 来提高对象检索的准确性。*
+无论您是使用 SIFT 来匹配关键点，使用 k-means 形成聚类中心，还是量化 SIFT 描述符来形成一个视觉单词包，您都应该明确考虑使用 RootSIFT 而不是原始 SIFT 来提高对象检索的准确性。

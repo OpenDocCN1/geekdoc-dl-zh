@@ -1,3 +1,5 @@
+
+
 # 让您的仪表板脱颖而出—树状图
 
 > 原文：<https://pub.towardsai.net/make-your-dashboard-stand-out-dendrogam-chart-13f4ca1cc39b?source=collection_archive---------1----------------------->
@@ -6,47 +8,31 @@
 
 图片由 Tableau.com 拍摄
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 打动你的观众和老板！
 
 对我来说，Tableau 是唯一一种能让我像艺术家一样做数据科学的工具。然而，如果每个人都用 Tableau 做同样的可视化，那就没什么意思了。这篇文章是我的系列文章“让你的仪表板脱颖而出”中的一集，该系列文章为你提供了一些精彩但非默认的可视化想法。如果你对我来说是新的，一定要看看下面的文章:
 
-[](/make-your-dashboard-stand-out-3d-bar-chart-e58cba848c0f) [## 让您的仪表板脱颖而出—三维条形图
+- [让您的仪表板脱颖而出—三维条形图](/make-your-dashboard-stand-out-3d-bar-chart-e58cba848c0f)
+- [让您的仪表盘脱颖而出—阳光图表](/make-your-dashboard-stand-out-sunshine-chart-7e6049d6b5a7)
+- [让您的仪表板脱颖而出—棒棒糖图表](/make-your-dashboard-stand-out-radial-pie-guage-chart-482ecc7c80f8)
+- [让您的仪表盘脱颖而出—雷达图](/make-your-dashboard-stand-out-radar-chart-34d0497eddb8)
+- [让您的仪表板脱颖而出—填充百分比球图](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f)
 
-### 打动你的客户和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-3d-bar-chart-e58cba848c0f) [](/make-your-dashboard-stand-out-sunshine-chart-7e6049d6b5a7) [## 让您的仪表盘脱颖而出—阳光图表
-
-### 打动你的观众和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-sunshine-chart-7e6049d6b5a7) [](/make-your-dashboard-stand-out-radial-pie-guage-chart-482ecc7c80f8) [## 让您的仪表板脱颖而出—棒棒糖图表
-
-### 打动你的客户和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-radial-pie-guage-chart-482ecc7c80f8) [](/make-your-dashboard-stand-out-radar-chart-34d0497eddb8) [## 让您的仪表盘脱颖而出—雷达图
-
-### 打动你的观众和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-radar-chart-34d0497eddb8) [](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f) [## 让您的仪表板脱颖而出—填充百分比球图
-
-### 打动你的观众和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f) 
-
-(*未完待续*
+*未完待续*
 
 在这篇文章的最后，我会让你拥抱**树状图**的美丽！
 
 ![](img/2501ba4328634b23c754646b926142c5.png)
 
-照片由[扎克·赖纳](https://unsplash.com/@_zachreiner_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)在 [Unsplash](https://unsplash.com/s/photos/branch?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 上拍摄
+照片由扎克·赖纳在 Unsplash 上拍摄
 
 # 想法
 
-据 [**百科**](https://en.wikipedia.org/wiki/Dendrogram):*一张* ***树状图*** *是一张* [*图*](https://en.wikipedia.org/wiki/Diagram) *代表一棵* [*树*](https://en.wikipedia.org/wiki/Tree_(graph_theory)) 。“树状图”作为一个单词，最初是由两个希腊语单词 [δένδρον](https://en.wiktionary.org/wiki/%CE%B4%CE%AD%CE%BD%CE%B4%CF%81%CE%BF%CE%BD#Ancient_Greek) ( *德恩德隆*)，意为“树”，和[γράμμα](https://en.wiktionary.org/wiki/%CE%B3%CF%81%CE%AC%CE%BC%CE%BC%CE%B1#Ancient_Greek)(*gráMMA*)，意为“绘图，数学图形”(根据维基百科)。由于树图的性质，我们可以有把握地说，树状图是我们在 Tableau 中表示聚类层次的一种方式。
+据百科：*一张* ***树状图*** *是一张* 图 *代表一棵* 树 。“树状图”作为一个单词，最初是由两个希腊语单词 δένδρον ( *德恩德隆*)，意为“树”，和γράμμα(*gráMMA*)，意为“绘图，数学图形”(根据维基百科)。由于树图的性质，我们可以有把握地说，树状图是我们在 Tableau 中表示聚类层次的一种方式。
 
-# **实现**
+# 实现
 
 与之前的几篇文章一样，我们也将使用样本数据集— *Superstore* 进行演示，同时还应该添加一个项目。
 
@@ -86,12 +72,12 @@ WINDOW_SUM(SUM([Quantity])) / 2
 
 现在让我们配置工作表。
 
-1.  使用**路径**创建一个 bin 字段，并使 bin 宽度= 1；
-2.  将**标志类型**改为**线；**
-3.  将**子类**拖动到**标签标记上；**
-4.  启用**路径(bin)** 到*显示缺失值*并拖动到**明细**；
-5.  将 **X** 拖到**立柱架**上；右击该药丸，进入**计算使用，**选择**路径(bin)**；
-6.  将 **Y** 拖到**排货架**上；右击该药丸，进入**计算使用，**并选择**路径(bin)** 。
+1. 使用**路径**创建一个 bin 字段，并使 bin 宽度= 1；
+2. 将**标志类型**改为**线；**
+3. 将**子类**拖动到**标签标记上；**
+4. 启用**路径(bin)** 到*显示缺失值*并拖动到**明细**；
+5. 将 **X** 拖到**立柱架**上；右击该药丸，进入**计算使用，**选择**路径(bin)**；
+6. 将 **Y** 拖到**排货架**上；右击该药丸，进入**计算使用，**并选择**路径(bin)** 。
 
 这是你现在应该做的:
 
@@ -101,10 +87,9 @@ WINDOW_SUM(SUM([Quantity])) / 2
 
 要改变图表的外观，我们应该坚持这样做:
 
-1.  右键点击 **Y 药丸**并选择**编辑表格计算**:
-
-*   在**嵌套计算**中选择 **Y** ，同时选择**路径(bin)** 和**子类别**在**具体尺寸**下，拖动子类别到**路径(bin)的顶部。**
-*   在**嵌套计算**中选择 **TC_Rank** ，同时选择**路径(bin)** 和**具体尺寸**下的**子类别**，将子类别拖动到**路径(bin)的顶部。**
+1. 右键点击 **Y 药丸**并选择**编辑表格计算**:
+   - 在**嵌套计算**中选择 **Y** ，同时选择**路径(bin)** 和**子类别**在**具体尺寸**下，拖动子类别到**路径(bin)的顶部。**
+   - 在**嵌套计算**中选择 **TC_Rank** ，同时选择**路径(bin)** 和**具体尺寸**下的**子类别**，将子类别拖动到**路径(bin)的顶部。**
 
 ![](img/a9759bb32fe5e1a2e4e3a0eaedd231d5.png)
 
@@ -132,15 +117,14 @@ WINDOW_SUM(SUM([Quantity])) / 2
 
 作者图片
 
-长度
+## 长度
 
 我们还可以在分叉后定义每个流的长度。为此，只需遵循以下步骤:
 
-1.  拖动 **TC_Size** 到**尺寸标记**上，右键点击该药丸，进入**计算使用，**选择**路径(bin)**；
-2.  右键点击 **TC_Size 药丸**，选择**编辑表格计算**:
-
-*   在**嵌套计算**中选择 **TC_Total_Sales** ，同时选择**具体维度**下的**路径(bin)** 和**子类别**，将子类别拖动到**路径(bin)的顶部。**
-*   在**嵌套计算**中选择**Adjusted _ TC _ per%**
+1. 拖动 **TC_Size** 到**尺寸标记**上，右键点击该药丸，进入**计算使用，**选择**路径(bin)**；
+2. 右键点击 **TC_Size 药丸**，选择**编辑表格计算**:
+   - 在**嵌套计算**中选择 **TC_Total_Sales** ，同时选择**具体维度**下的**路径(bin)** 和**子类别**，将子类别拖动到**路径(bin)的顶部。**
+   - 在**嵌套计算**中选择**Adjusted _ TC _ per%**
 
 ![](img/2edbf03ee840e679bbd7582e96a0dd16.png)
 
@@ -164,4 +148,5 @@ WINDOW_SUM(SUM([Quantity])) / 2
 
 在这里查看我的最终作品:[https://public . tableau . com/app/profile/Memphis 4346/viz/Dendrogram _ 16338997539670/Dendrogram？发布=是](https://public.tableau.com/app/profile/memphis4346/viz/Dendrogram_16338997539670/Dendrogram?publish=yes)
 
-> 今天使用我的[邀请](https://anzhemeng.medium.com/membership)成为一名普通会员。那你就和我以及平台上千千万万更不平凡的作家一起敬请期待吧！
+> 今天使用我的邀请成为一名普通会员。那你就和我以及平台上千千万万更不平凡的作家一起敬请期待吧！
+

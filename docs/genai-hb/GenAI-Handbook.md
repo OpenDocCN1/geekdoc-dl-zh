@@ -1,5 +1,4 @@
 
-
 # 生成式人工智能手册
 
 > 来源：[`genai-handbook.github.io/`](https://genai-handbook.github.io/)
@@ -136,6 +135,8 @@
 
 +   假设类和偏差-方差权衡
 
+
+
 对于一般概率理论，对中心极限定理如何工作的扎实理解可能是你在处理我们稍后将要讨论的一些主题之前需要了解多少随机变量的一个合理试金石。这个由 3Blue1Brown 制作的精美动画[视频](https://www.youtube.com/watch?v=zeJD6dqJ5lo)是一个很好的起点，如果你愿意，该频道上还有几个其他很好的概率视频可以查看。UBC 的这套[课程笔记](https://blogs.ubc.ca/math105/discrete-random-variables/)涵盖了随机变量的基础知识。如果你喜欢黑板讲座，我非常喜欢 YouTube 上 Ryan O’Donnell 的 CMU 课程，特别是关于随机变量和中心极限定理的[视频](https://www.youtube.com/watch?v=r9S2fMQiP2E&list=PLm3J0oaFux3ZYpFLwwrlv_EHH9wtH6pnX&index=13)（来自优秀的“CS 理论工具包”课程）是一个很好的概述。
 
 为了理解线性模型和其他关键机器学习原理，Hastie 的《统计学习基础》（[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/printings/ESLII_print12_toc.pdf)）的前两章（“引言”和“监督学习概述”）应该足以开始学习。
@@ -260,166 +261,143 @@ LSTM 或 GRU 并不是 Transformer 的真正先决条件，因为 Transformer �
 
 在消化 Transformer 之前，首先建立一些概念是值得的，这些概念将有助于推理大型语言模型内部底层的运作情况。虽然深度学习在 NLP 领域带来了巨大的进步浪潮，但与处理词频和 n-gram 重叠的“老式”方法相比，推理起来确实要困难一些；然而，尽管这些方法并不总是适用于更复杂的任务，但它们对于神经网络可能学习的“特征”类型是有用的心智模型。例如，了解潜在狄利克雷分配（Latent Dirichlet Allocation）用于主题建模([博客文章](https://towardsdatascience.com/latent-dirichlet-allocation-lda-9d1cd064ffa2))和[tf-idf](https://jaketae.github.io/study/tf-idf/)对于理解数值相似度或相关性评分对语言的意义是非常有价值的。
 
-将单词（或标记）视为高维的“意义”向量是非常有用的，Word2Vec 嵌入方法很好地说明了这一点——你可能之前已经看到了经典的“国王 - 男人 + 女人 = 女王”示例。Jay Alammar 的[《图解 Word2Vec》](https://jalammar.github.io/illustrated-word2vec/)对于建立这种直觉非常有帮助，斯坦福大学 CS224n 的这些[课程笔记](https://web.stanford.edu/class/cs224n/readings/cs224n_winter2023_lecture1_notes_draft.pdf)也非常优秀。这里还有一个 ritvikmath 的关于 Word2Vec 的[视频](https://www.youtube.com/watch?v=f7o8aDNxf7k)，以及一个来自 Computerphile 的有趣[视频](https://www.youtube.com/watch?v=gQddtTdmG_8)关于神经词嵌入。
 
-除了作为一个有用的直觉和更大语言模型的一个元素之外，独立的神经网络嵌入模型今天也被广泛使用。通常这些是仅包含编码器的 Transformer，通过“对比损失”训练来构建文本输入的高质量向量表示，这对于检索任务（如 RAG）非常有用。参见 Cohere 的这篇[文章+视频](https://docs.cohere.com/docs/text-embeddings)以获得简要概述，以及 Lilian Weng 的这篇[博客文章](https://lilianweng.github.io/posts/2021-05-31-contrastive/)以深入了解。
+
+将单词（或标记）视为高维的“意义”向量是非常有用的，`Word2Vec`嵌入方法很好地说明了这一点——你可能之前已经看到了经典的“国王 - 男人 + 女人 = 女王”示例。Jay Alammar 的[《图解 Word2Vec》](https://jalammar.github.io/illustrated-word2vec/)对于建立这种直觉非常有帮助，斯坦福大学 CS224n 的这些[课程笔记](https://web.stanford.edu/class/cs224n/readings/cs224n_winter2023_lecture1_notes_draft.pdf)也非常优秀。这里还有一个 ritvikmath 的关于 `Word2Vec` 的[视频](https://www.youtube.com/watch?v=f7o8aDNxf7k)，以及一个来自 Computerphile 的有趣[视频](https://www.youtube.com/watch?v=gQddtTdmG_8)关于神经词嵌入。
+
+除了作为一个有用的直觉和更大语言模型的一个元素之外，独立的神经网络嵌入模型今天也被广泛使用。通常这些是仅包含编码器的 `Transformer`，通过“对比损失”训练来构建文本输入的高质量向量表示，这对于检索任务（如 `RAG`）非常有用。参见 Cohere 的这篇[文章+视频](https://docs.cohere.com/docs/text-embeddings)以获得简要概述，以及 Lilian Weng 的这篇[博客文章](https://lilianweng.github.io/posts/2021-05-31-contrastive/)以深入了解。
 
 ## 编码器和解码器
 
-到目前为止，我们对网络的输入并没有太多的偏见——无论是数字、字符还是单词——只要它能以某种方式转换为向量表示。循环模型可以配置为输入和输出单个对象（例如，一个向量）或整个序列。这个观察结果使得序列到序列的编码器-解码器架构得以兴起，该架构因机器翻译而闻名，并且是著名论文“[注意力即一切](https://arxiv.org/abs/1706.03762)”中 Transformer 的原设计。在这里，目标是取一个输入序列（例如，一个英文句子），“编码”成捕获其“意义”的向量对象，然后“解码”该对象成另一个序列（例如，一个法语文句）。[d2l.ai](http://d2l.ai)的[第十章](https://d2l.ai/chapter_recurrent-modern/index.html)（10.6-10.8）也涵盖了这一设置，为[第十一章](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html)（直到 11.7）中 Transformer 的编码器-解码器公式的介绍奠定了基础。出于历史原因，你当然应该至少浏览一下原始论文，尽管通过[“The Annotated Transformer”](https://nlp.seas.harvard.edu/annotated-transformer/)或如果你想要更多可视化，可能通过[“The Illustrated Transformer”](https://jalammar.github.io/illustrated-transformer/)的内容展示，你可能会得到更多收获。斯坦福 CS224n 的这些[笔记](https://web.stanford.edu/class/cs224n/readings/cs224n-self-attention-transformers-2023_draft.pdf)也非常好。
+到目前为止，我们对网络的输入并没有太多的偏见——无论是数字、字符还是单词——只要它能以某种方式转换为向量表示。循环模型可以配置为输入和输出单个对象（例如，一个向量）或整个序列。这个观察结果使得序列到序列的编码器-解码器架构得以兴起，该架构因机器翻译而闻名，并且是著名论文“[注意力即一切](https://arxiv.org/abs/1706.03762)”中 `Transformer` 的原设计。在这里，目标是取一个输入序列（例如，一个英文句子），“编码”成捕获其“意义”的向量对象，然后“解码”该对象成另一个序列（例如，一个法语文句）。[d2l.ai](http://d2l.ai)的[第十章](https://d2l.ai/chapter_recurrent-modern/index.html)（10.6-10.8）也涵盖了这一设置，为[第十一章](https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html)（直到 11.7）中 `Transformer` 的编码器-解码器公式的介绍奠定了基础。出于历史原因，你当然应该至少浏览一下原始论文，尽管通过[“The Annotated Transformer”](https://nlp.seas.harvard.edu/annotated-transformer/)或如果你想要更多可视化，可能通过[“The Illustrated Transformer”](https://jalammar.github.io/illustrated-transformer/)的内容展示，你可能会得到更多收获。斯坦福 CS224n 的这些[笔记](https://web.stanford.edu/class/cs224n/readings/cs224n-self-attention-transformers-2023_draft.pdf)也非常好。
 
-StatQuest 上有关于[编码器-解码器](https://www.youtube.com/watch?v=L8HKweZIOmg)架构和[注意力](https://www.youtube.com/watch?v=PSs6nxngL6k)的视频，[The AI Hacker](https://www.youtube.com/watch?v=4Bdc55j80l8)对原始 Transformer 的全面讲解。
+StatQuest 上有关于[编码器-解码器](https://www.youtube.com/watch?v=L8HKweZIOmg)架构和[注意力](https://www.youtube.com/watch?v=PSs6nxngL6k)的视频，[The AI Hacker](https://www.youtube.com/watch?v=4Bdc55j80l8)对原始 `Transformer` 的全面讲解。
 
-然而，请注意，这些编码器-解码器 Transformer 与大多数现代 LLMs 不同，后者通常是“仅解码器”的——如果你时间紧迫，直接跳到这些模型并跳过历史课程可能没问题。
+然而，请注意，这些编码器-解码器 `Transformer` 与大多数现代 `LLM` 不同，后者通常是“仅解码器”的——如果你时间紧迫，直接跳到这些模型并跳过历史课程可能没问题。
 
 ## 仅解码器 Transformer
 
-Transformer 内部有很多移动部件——多头注意力、跳跃连接、位置编码等——第一次看到时可能很难全部理解。对为什么做出某些选择建立直觉有很大帮助，因此我建议几乎每个人都要看一些关于它们的视频（即使你通常是一个教科书学习者），主要是因为有一些视频真的很出色：
+`Transformer` 内部有很多移动部件——多头注意力、跳跃连接、位置编码等——第一次看到时可能很难全部理解。对为什么做出某些选择建立直觉有很大帮助，因此我建议几乎每个人都要看一些关于它们的视频（即使你通常是一个教科书学习者），主要是因为有一些视频真的很出色：
 
-+   | 3Blue1Brown 的[“But what is a GPT?”](https://www.youtube.com/watch?v=wjZofJX0v4M)和“Attention in transformers, explained visually” – 美丽的动画+讨论，据说还有第三个视频在路上 |
-+   | --- | --- |
-
++   3Blue1Brown 的[“But what is a GPT?”](https://www.youtube.com/watch?v=wjZofJX0v4M)和“Attention in transformers, explained visually” – 美丽的动画+讨论，据说还有第三个视频在路上
 +   Andrej Karpathy 的[“让我们构建 GPT”](https://www.youtube.com/watch?v=kCc8FmEb1nY)视频——现场编码和出色的解释，对我的一些理解起到了很大的帮助。
 
-这里有一篇由 Cameron Wolfe 撰写的[博客文章](https://cameronrwolfe.substack.com/p/decoder-only-transformers-the-workhorse)，以类似《图解/注释 Transformer》文章的风格介绍了仅解码器架构。在 d2l.ai 中也有一个很好的部分（[11.9](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html)）涵盖了仅编码器、编码器-解码器和仅解码器 Transformer 之间的关系。
+这里有一篇由 Cameron Wolfe 撰写的[博客文章](https://cameronrwolfe.substack.com/p/decoder-only-transformers-the-workhorse)，以类似《图解/注释 Transformer》文章的风格介绍了仅解码器架构。在 `d2l.ai` 中也有一个很好的部分（[11.9](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html)）涵盖了仅编码器、编码器-解码器和仅解码器 `Transformer` 之间的关系。
 
 # 第三部分：现代语言模型的基础
 
-**目标：** 调查与训练 LLM 相关的核心主题，重点在于概念原语。
+**目标：** 调查与训练 `LLM` 相关的核心主题，重点在于概念原语。
 
-在本节中，我们将探讨一系列概念，这些概念将引导我们从仅解码器的 Transformer 架构过渡到理解当今许多前沿大型语言模型（LLM）背后的实现选择和权衡。如果你首先想对章节中的主题以及一些后续章节有一个鸟瞰图，Sebastian Raschka 的文章《[理解大型语言模型](https://magazine.sebastianraschka.com/p/understanding-large-language-models)》是一个很好的总结，概述了 LLM 环境的概况（至少到 2023 年中为止）。
+在本节中，我们将探讨一系列概念，这些概念将引导我们从仅解码器的 `Transformer` 架构过渡到理解当今许多前沿大型语言模型（`LLM`）背后的实现选择和权衡。如果你首先想对章节中的主题以及一些后续章节有一个鸟瞰图，Sebastian Raschka 的文章《[理解大型语言模型](https://magazine.sebastianraschka.com/p/understanding-large-language-models)》是一个很好的总结，概述了 `LLM` 环境的概况（至少到 2023 年中为止）。
 
 ## 分词
 
-字符级别的分词（如 Karpathy 的几个视频中所示）对于大规模 Transformer 来说通常效率较低，与词级别的分词相比，而天真地选择一个固定的“字典”（例如 Merriam-Webster）的全词可能会在推理时遇到未见过的词或拼写错误。相反，典型的做法是使用子词级别的分词来“覆盖”可能的输入空间，同时保持来自更大分词池的效率提升，使用字节对编码（BPE）等算法来选择合适的标记集。如果你在入门算法课程中见过霍夫曼编码，我认为它在这里是一个有用的类比，尽管输入输出格式明显不同，因为我们事先不知道“标记”的集合。我建议观看 Andrej Karpathy 的[视频](https://www.youtube.com/watch?v=zduSFxRajkE)关于分词，并查看 Masato Hagiwara 的这个分词[指南](https://blog.octanove.org/guide-to-subword-tokenization/)。
+字符级别的分词（如 Karpathy 的几个视频中所示）对于大规模 `Transformer` 来说通常效率较低，与词级别的分词相比，而天真地选择一个固定的“字典”（例如 Merriam-Webster）的全词可能会在推理时遇到未见过的词或拼写错误。相反，典型的做法是使用子词级别的分词来“覆盖”可能的输入空间，同时保持来自更大分词池的效率提升，使用字节对编码（`BPE`）等算法来选择合适的标记集。如果你在入门算法课程中见过霍夫曼编码，我认为它在这里是一个有用的类比，尽管输入输出格式明显不同，因为我们事先不知道“标记”的集合。我建议观看 Andrej Karpathy 的[视频](https://www.youtube.com/watch?v=zduSFxRajkE)关于分词，并查看 Masato Hagiwara 的这个分词[指南](https://blog.octanove.org/guide-to-subword-tokenization/)。
 
 ## 位置编码
 
-正如我们在上一节中看到的，Transformer 并没有在上下文窗口内具有相同的邻接或位置概念（与 RNN 相比），位置必须用某种类型的向量编码来表示。虽然这可以通过类似 one-hot 编码的简单方法来完成，但这对于上下文扩展来说是不切实际的，并且对于可学习性来说是不理想的，因为它丢弃了序数概念。最初，这是通过正弦位置编码来完成的，如果你熟悉傅里叶特征，可能会觉得有些熟悉；如今，这种类型方法最流行的实现可能是旋转位置编码（RoPE），它在训练期间通常更稳定且学习速度更快。
+正如我们在上一节中看到的，`Transformer` 并没有在上下文窗口内具有相同的邻接或位置概念（与 `RNN` 相比），位置必须用某种类型的向量编码来表示。虽然这可以通过类似 `one-hot` 编码的简单方法来完成，但这对于上下文扩展来说是不切实际的，并且对于可学习性来说是不理想的，因为它丢弃了序数概念。最初，这是通过正弦位置编码来完成的，如果你熟悉傅里叶特征，可能会觉得有些熟悉；如今，这种类型方法最流行的实现可能是旋转位置编码（`RoPE`），它在训练期间通常更稳定且学习速度更快。
 
 资源：
 
 +   Harrison Pim 的关于位置编码直觉的[博客文章](https://harrisonpim.com/blog/understanding-positional-embeddings-in-transformer-models)
-
-+   Mehreen Saeed 的关于原始 Transformer 位置编码的[博客文章](https://machinelearningmastery.com/a-gentle-introduction-to-positional-encoding-in-transformer-models-part-1/)
-
-+   来自 Eleuther AI 的关于 RoPE 的博客文章：[博客文章](https://blog.eleuther.ai/rotary-embeddings/)，原始 Transformer：https://kazemnejad.com/blog/transformer_architecture_positional_encoding/ https://machinelearningmastery.com/a-gentle-introduction-to-positional-encoding-in-transformer-models-part-1/
-
++   Mehreen Saeed 的关于原始 `Transformer` 位置编码的[博客文章](https://machinelearningmastery.com/a-gentle-introduction-to-positional-encoding-in-transformer-models-part-1/)
++   来自 Eleuther AI 的关于 `RoPE` 的博客文章：[博客文章](https://blog.eleuther.ai/rotary-embeddings/)，原始 `Transformer`：https://kazemnejad.com/blog/transformer_architecture_positional_encoding/ https://machinelearningmastery.com/a-gentle-introduction-to-positional-encoding-in-transformer-models-part-1/
 +   DeepLearning Hero 的[动画视频](https://www.youtube.com/watch?v=GQPOtyITy54)
 
 ## 预训练配方
 
-一旦你决定在特定数据集（例如 Common Crawl、FineWeb）上预训练一个特定大小的一般性大型语言模型（LLM），在你准备开始之前，仍有许多选择需要做出：
+一旦你决定在特定数据集（例如 Common Crawl、FineWeb）上预训练一个特定大小的一般性大型语言模型（`LLM`），在你准备开始之前，仍有许多选择需要做出：
 
 +   注意力机制（多头、多查询、分组查询）
-
-+   激活函数（ReLU, GeLU, SwiGLU）
-
-+   优化器、学习率和调度器（AdamW、预热、余弦衰减）
-
-+   Dropout？
-
++   激活函数（`ReLU`, `GeLU`, `SwiGLU`）
++   优化器、学习率和调度器（`AdamW`、预热、余弦衰减）
++   `Dropout`？
 +   超参数选择和搜索策略
-
 +   批处理、并行化策略、梯度累积
-
 +   训练多长时间，多久重复一次数据
-
 +   …以及许多其他变体轴
 
 就我所能了解的，并没有一个适用于所有情况的规则手册来指导如何进行这项工作，但我将分享一些值得考虑的有价值资源，具体取决于你的兴趣：
 
-+   尽管这篇博客文章早于 LLM 时代，但[“训练神经网络的配方”](https://karpathy.github.io/2019/04/25/recipe/)是一篇很好的起点，因为这些问题在深度学习中的许多方面都是相关的。
-
++   尽管这篇博客文章早于 `LLM` 时代，但[“训练神经网络的配方”](https://karpathy.github.io/2019/04/25/recipe/)是一篇很好的起点，因为这些问题在深度学习中的许多方面都是相关的。
 +   Alpin Dale 的[“新手大型语言模型训练指南”](https://rentry.org/llm-training)，讨论了实践中的超参数选择，以及我们将在未来章节中看到的微调技术。
-
 +   Replit 的[“如何训练你自己的大型语言模型”](https://blog.replit.com/llm-training)有一些关于数据管道和评估的精彩讨论。
-
-+   为了理解注意力机制权衡，请参阅 Shobhit Agarwal 的这篇[帖子“导航注意力景观：MHA，MQA 和 GQA 解码”](https://iamshobhitagarwal.medium.com/navigating-the-attention-landscape-mha-mqa-and-gqa-decoded-288217d0a7d1)。
-
-+   关于“流行默认值”的讨论，请参阅 Deci AI 的这篇[帖子“现代 Transformer 的演变：从‘Attention Is All You Need’到 GQA，SwiGLU 和 RoPE”](https://deci.ai/blog/evolution-of-modern-transformer-swiglu-rope-gqa-attention-is-all-you-need/)。
-
-+   关于学习率调度的详细信息，请参阅 d2l.ai 书籍中的第 12.11 章[链接](https://d2l.ai/chapter_optimization/lr-scheduler.html)。
-
++   为了理解注意力机制权衡，请参阅 Shobhit Agarwal 的这篇[帖子“导航注意力景观：`MHA`，`MQA` 和 `GQA` 解码”](https://iamshobhitagarwal.medium.com/navigating-the-attention-landscape-mha-mqa-and-gqa-decoded-288217d0a7d1)。
++   关于“流行默认值”的讨论，请参阅 Deci AI 的这篇[帖子“现代 `Transformer` 的演变：从‘Attention Is All You Need’到 `GQA`，`SwiGLU` 和 `RoPE`”](https://deci.ai/blog/evolution-of-modern-transformer-swiglu-rope-gqa-attention-is-all-you-need/)。
++   关于学习率调度的详细信息，请参阅 `d2l.ai` 书籍中的第 12.11 章[链接](https://d2l.ai/chapter_optimization/lr-scheduler.html)。
 +   关于围绕“最佳实践”报告的一些争议的讨论，请参阅 Eleuther AI 的这篇[帖子](https://blog.eleuther.ai/nyt-yi-34b-response/)。
 
 ## 分布式训练和 FSDP
 
-与训练无法适应单个 GPU（甚至多 GPU 机器）的模型相关联的许多其他挑战，通常需要使用分布式训练协议，如完全分片数据并行（FSDP），在训练期间模型可以在机器之间协同定位。也许也值得了解其前身分布式数据并行（DDP），这在下面链接的第一篇帖子中有介绍。
+与训练无法适应单个 `GPU`（甚至多 `GPU` 机器）的模型相关联的许多其他挑战，通常需要使用分布式训练协议，如完全分片数据并行（`FSDP`），在训练期间模型可以在机器之间协同定位。也许也值得了解其前身分布式数据并行（`DDP`），这在下面链接的第一篇帖子中有介绍。
 
 资源：
 
-+   Meta 的官方 FSDP [博客文章](https://engineering.fb.com/2021/07/15/open-source/fsdp/)（该方法的开创者） https://sumanthrh.com/post/distributed-and-efficient-finetuning/
-
-+   Bar Rozenman 关于 FSDP 的[博客文章](https://blog.clika.io/fsdp-1/)，其中包含许多优秀的可视化
-
++   Meta 的官方 `FSDP` [博客文章](https://engineering.fb.com/2021/07/15/open-source/fsdp/)（该方法的开创者） https://sumanthrh.com/post/distributed-and-efficient-finetuning/
++   Bar Rozenman 关于 `FSDP` 的[博客文章](https://blog.clika.io/fsdp-1/)，其中包含许多优秀的可视化
 +   Yi Tai 关于在初创环境中预训练模型挑战的[报告](https://www.yitay.net/blog/training-great-llms-entirely-from-ground-zero-in-the-wilderness)
-
-+   Answer.AI 关于将 FSDP 与参数高效微调技术结合使用以在消费级 GPU 上使用的[技术博客](https://www.answer.ai/posts/2024-03-14-fsdp-qlora-deep-dive.html)。
++   Answer.AI 关于将 `FSDP` 与参数高效微调技术结合使用以在消费级 `GPU` 上使用的[技术博客](https://www.answer.ai/posts/2024-03-14-fsdp-qlora-deep-dive.html)。
 
 ## 缩放定律
 
-了解缩放定律作为元主题是有用的，这在 LLM 的讨论中经常出现（最显著的是在“Chinchilla”[论文](https://arxiv.org/abs/2203.15556)的参考中），比任何特定的经验发现或技术都多。简而言之，通过扩展用于训练语言模型的模型、数据和计算，将产生对模型损失的相当可靠的预测。这然后使得无需运行昂贵的网格搜索即可校准最佳超参数设置。
+了解缩放定律作为元主题是有用的，这在 `LLM` 的讨论中经常出现（最显著的是在“Chinchilla”[论文](https://arxiv.org/abs/2203.15556)的参考中），比任何特定的经验发现或技术都多。简而言之，通过扩展用于训练语言模型的模型、数据和计算，将产生对模型损失的相当可靠的预测。这然后使得无需运行昂贵的网格搜索即可校准最佳超参数设置。
 
 资源：
 
 +   [Chinchilla 大型语言模型缩放定律](https://medium.com/@raniahossam/chinchilla-scaling-laws-for-large-language-models-llms-40c434e4e1c1)（Rania Hossam 的博客概述）
-
 +   [大型语言模型的新缩放定律](https://www.lesswrong.com/posts/midXmMb2Xg37F2Kgn/new-scaling-laws-for-large-language-models)（LessWrong 上的讨论）
-
 +   [Chinchilla 的深远影响](https://www.lesswrong.com/posts/6Fpvch8RR29qLEWNH/chinchilla-s-wild-implications)（LessWrong 上的帖子）
-
 +   [Chinchilla 缩放：复制尝试](https://epochai.org/blog/chinchilla-scaling-a-replication-attempt)（Chinchilla 发现的潜在问题）
-
 +   [缩放定律和涌现特性](https://cthiriet.com/blog/scaling-laws)（Clément Thiriet 的博客帖子）
-
 +   [“语言模型的缩放”](https://www.youtube.com/watch?v=UFem7xa3Q2Q)（斯坦福 CS224n 的视频讲座）
 
 ## 混合专家
 
-虽然今天使用的许多知名 LLM（如 Llama3）都是“密集”模型（即没有强制稀疏化），但混合专家（MoE）架构在权衡“知识”和效率方面越来越受欢迎，最著名的是 Mistral AI 的“Mixtral”模型（8x7B 和 8x22B）在开放权重世界中的应用，以及[传闻](https://the-decoder.com/gpt-4-architecture-datasets-costs-and-more-leaked/)将用于 GPT-4。在 MoE 模型中，只有一小部分参数在每个推理步骤中是“活跃”的，有训练好的路由模块用于在每个层选择并行的“专家”。这使得模型在大小（以及可能“知识”或“智能”）上可以增长，同时与同等规模的密集模型相比，在训练或推理上保持高效。
+虽然今天使用的许多知名 `LLM`（如 `Llama3`）都是“密集”模型（即没有强制稀疏化），但混合专家（`MoE`）架构在权衡“知识”和效率方面越来越受欢迎，最著名的是 Mistral AI 的“Mixtral”模型（8x7B 和 8x22B）在开放权重世界中的应用，以及[传闻](https://the-decoder.com/gpt-4-architecture-datasets-costs-and-more-leaked/)将用于 `GPT-4`。在 `MoE` 模型中，只有一小部分参数在每个推理步骤中是“活跃”的，有训练好的路由模块用于在每个层选择并行的“专家”。这使得模型在大小（以及可能“知识”或“智能”）上可以增长，同时与同等规模的密集模型相比，在训练或推理上保持高效。
 
 请参阅 Hugging Face 的这篇[博客文章](https://huggingface.co/blog/moe)以获取技术概述，以及 Trelis Research 的这篇[视频](https://www.youtube.com/watch?v=0U_65fLoTq0)以获取可视化解释。
 
 # 第四部分：LLM 的微调方法
 
-**目标：** 调查用于在预训练后改进和“对齐”LLM 输出质量的技巧。
+**目标：** 调查用于在预训练后改进和“对齐”`LLM` 输出质量的技巧。
 
 在预训练中，目标基本上是“在随机互联网文本上预测下一个标记”。虽然结果“基础”模型在某些情况下仍然有用，但它们的输出通常是混乱的或“未对齐”的，并且可能不尊重双向对话的格式。在这里，我们将探讨一系列从这些基础模型到更熟悉的友好聊天机器人和助手的技巧。一个很好的配套资源，特别是对于这一部分，是 Maxime Labonne 在 GitHub 上的交互式[LLM 课程](https://github.com/mlabonne/llm-course?tab=readme-ov-file)。
 
 ## 指令微调
 
-指令微调（或称为“指令调整”、“监督微调”或“聊天调整”——这里的界限有些模糊）是用于引导大型语言模型（LLMs）遵循特定风格或格式的首要技术（至少最初是这样）。在这里，数据以一系列（输入，输出）对的形式呈现，其中输入是用户需要回答的问题，而模型的目标是预测输出——通常这也涉及到添加特殊的“开始”/“停止”/“角色”标记和其他掩码技术，使模型能够“理解”用户输入与其自身输出的区别。这种技术也广泛应用于具有特定问题结构的特定任务微调数据集（例如翻译、数学、通用问答）。
+
+
+# 指令微调
+
+指令微调（或称为“指令调整”、“监督微调”或“聊天调整”——这里的界限有些模糊）是用于引导大型语言模型（`LLMs`）遵循特定风格或格式的首要技术（至少最初是这样）。在这里，数据以一系列（输入，输出）对的形式呈现，其中输入是用户需要回答的问题，而模型的目标是预测输出——通常这也涉及到添加特殊的“开始”/“停止”/“角色”标记和其他掩码技术，使模型能够“理解”用户输入与其自身输出的区别。这种技术也广泛应用于具有特定问题结构的特定任务微调数据集（例如翻译、数学、通用问答）。
 
 欲了解简短概述，请参阅 Sebastian Ruder 的这篇[博客文章](https://newsletter.ruder.io/p/instruction-tuning-vol-1)或 Shayne Longpre 的这篇[视频](https://www.youtube.com/watch?v=YoVek79LFe0)。
 
 ## 低秩适配器（LoRA）
 
-虽然预训练（和“完全微调”）需要更新模型的所有参数的梯度，但在消费级 GPU 或家庭设置中通常不切实际；幸运的是，通过使用参数高效的微调（PEFT）技术，如低秩适配器（LoRA），通常可以显著降低计算需求。这可以在相对较小的数据集上实现有竞争力的性能，尤其是在特定应用场景中。LoRA 背后的主要思想是通过“冻结”基矩阵并在具有更小内部维度的因子表示中训练来在低秩空间中训练每个权重矩阵，然后将该表示添加到基矩阵中。
+虽然预训练（和“完全微调”）需要更新模型的所有参数的梯度，但在消费级 GPU 或家庭设置中通常不切实际；幸运的是，通过使用参数高效的微调（`PEFT`）技术，如低秩适配器（`LoRA`），通常可以显著降低计算需求。这可以在相对较小的数据集上实现有竞争力的性能，尤其是在特定应用场景中。`LoRA` 背后的主要思想是通过“冻结”基矩阵并在具有更小内部维度的因子表示中训练来在低秩空间中训练每个权重矩阵，然后将该表示添加到基矩阵中。
 
 资源：
 
-+   LoRA 论文讲解 [(视频，第一部分)](https://youtu.be/dA-NhCtrrVE?si=TpJkPfYxngQQ0iGj)
-
-+   LoRA 代码演示 [(视频，第二部分)](https://youtu.be/iYr1xZn26R8?si=aG0F8ws9XslpZ4ur)
-
++   `LoRA` 论文讲解 [(视频，第一部分)](https://youtu.be/dA-NhCtrrVE?si=TpJkPfYxngQQ0iGj)
++   `LoRA` 代码演示 [(视频，第二部分)](https://youtu.be/iYr1xZn26R8?si=aG0F8ws9XslpZ4ur)
 +   [“使用低秩适配器进行参数高效的 LLM 微调”](https://sebastianraschka.com/blog/2023/llm-finetuning-lora.html) by Sebastian Raschka
-
 +   [“使用 LoRA 微调 LLMs 的实用技巧”](https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms) by Sebastian Raschka
 
-此外，一种称为 DoRA 的“分解”LoRA 变体在最近几个月中越来越受欢迎，通常能带来性能提升；有关更多详细信息，请参阅 Sebastian Raschka 的这篇[文章](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)。
+此外，一种称为 `DoRA` 的“分解”`LoRA` 变体在最近几个月中越来越受欢迎，通常能带来性能提升；有关更多详细信息，请参阅 Sebastian Raschka 的这篇[文章](https://magazine.sebastianraschka.com/p/lora-and-dora-from-scratch)。
 
 ## 奖励模型和强化学习与人类反馈（RLHF）
 
-将语言模型“对齐”的最突出技术之一是从人类反馈中进行强化学习（RLHF）；在这里，我们通常假设一个 LLM 已经被指令调整以尊重聊天风格，并且我们还有一个“奖励模型”，它已经在人类偏好上进行了训练。对于给定的输入的不同输出对，其中人类已经选择了一个首选输出，奖励模型的学习目标是预测首选输出，这涉及到隐式地学习偏好“分数”。这允许启动一个关于人类偏好的通用表示（至少就输出对的数据集而言），这可以用作使用 RL 策略梯度技术（如 PPO）对 LLM 进行持续训练的“奖励模拟器”。
+将语言模型“对齐”的最突出技术之一是从人类反馈中进行强化学习（`RLHF`）；在这里，我们通常假设一个 `LLM` 已经被指令调整以尊重聊天风格，并且我们还有一个“奖励模型”，它已经在人类偏好上进行了训练。对于给定的输入的不同输出对，其中人类已经选择了一个首选输出，奖励模型的学习目标是预测首选输出，这涉及到隐式地学习偏好“分数”。这允许启动一个关于人类偏好的通用表示（至少就输出对的数据集而言），这可以用作使用 `RL` 策略梯度技术（如 `PPO`）对 `LLM` 进行持续训练的“奖励模拟器”。
 
-对于概述，请参阅 Hugging Face 的帖子“从人类反馈中展示强化学习（RLHF）”和 Chip Huyen 的“从人类反馈中进行强化学习”，以及 Nathan Lambert 的[RLHF 演讲](https://www.youtube.com/watch?v=2MBJOuVq380)。此外，Sebastian Raschka 的这篇[文章](https://sebastianraschka.com/blog/2024/research-papers-in-march-2024.html)深入探讨了 RewardBench，以及如何通过利用直接偏好优化（Direct Preference Optimization）的想法来评估奖励模型本身，这是另一种将 LLMs 与人类偏好数据对齐的突出方法。
+对于概述，请参阅 Hugging Face 的帖子“从人类反馈中展示强化学习（RLHF）”和 Chip Huyen 的“从人类反馈中进行强化学习”，以及 Nathan Lambert 的[RLHF 演讲](https://www.youtube.com/watch?v=2MBJOuVq380)。此外，Sebastian Raschka 的这篇[文章](https://sebastianraschka.com/blog/2024/research-papers-in-march-2024.html)深入探讨了 `RewardBench`，以及如何通过利用直接偏好优化（`Direct Preference Optimization`）的想法来评估奖励模型本身，这是另一种将 `LLMs` 与人类偏好数据对齐的突出方法。
 
 ## 直接偏好优化方法
 
-对齐算法的空间似乎正在遵循与我们在十年前看到的随机优化算法相似的轨迹。在这个类比中，RLHF 就像 SGD——它有效，它是原始的，它也已经成为一个通用的“万能”术语，用于指代随后出现的算法类别。也许 DPO 是 AdaGrad，自从其发布以来，沿着相同方向的算法发展迅速（KTO、IPO、ORPO 等），它们的相对优势仍在积极讨论中。也许一年后，每个人都会选择一个标准方法，这将成为对齐的“Adam”。
+对齐算法的空间似乎正在遵循与我们在十年前看到的随机优化算法相似的轨迹。在这个类比中，`RLHF` 就像 `SGD`——它有效，它是原始的，它也已经成为一个通用的“万能”术语，用于指代随后出现的算法类别。也许 `DPO` 是 `AdaGrad`，自从其发布以来，沿着相同方向的算法发展迅速（`KTO`、`IPO`、`ORPO` 等），它们的相对优势仍在积极讨论中。也许一年后，每个人都会选择一个标准方法，这将成为对齐的“`Adam`”。
 
-关于 DPO 背后的理论的概述，请参阅 Matthew Gunton 的这篇[博客文章](https://towardsdatascience.com/understanding-the-implications-of-direct-preference-optimization-a4bbd2d85841)；Hugging Face 的这篇[博客文章](https://huggingface.co/blog/dpo-trl)包含一些代码，并演示了如何在实践中使用 DPO。Hugging Face 的另一篇[博客文章](https://huggingface.co/blog/pref-tuning)也讨论了最近几个月出现的几种 DPO 风格的方法的权衡。
+关于 `DPO` 背后的理论的概述，请参阅 Matthew Gunton 的这篇[博客文章](https://towardsdatascience.com/understanding-the-implications-of-direct-preference-optimization-a4bbd2d85841)；Hugging Face 的这篇[博客文章](https://huggingface.co/blog/dpo-trl)包含一些代码，并演示了如何在实践中使用 `DPO`。Hugging Face 的另一篇[博客文章](https://huggingface.co/blog/pref-tuning)也讨论了最近几个月出现的几种 `DPO` 风格的方法的权衡。
 
 ## 上下文缩放
 
@@ -428,110 +406,96 @@ Transformer 内部有很多移动部件——多头注意力、跳跃连接、�
 资源：
 
 +   [“扩展旋转嵌入以用于长上下文语言模型”](https://gradient.ai/blog/scaling-rotational-embeddings-for-long-context-language-models) by Gradient AI
-
-+   [“扩展 RoPE”](https://blog.eleuther.ai/yarn/) by Eleuther AI，介绍通过注意力温度缩放增加上下文的方法 YaRN
-
++   [“扩展 RoPE”](https://blog.eleuther.ai/yarn/) by Eleuther AI，介绍通过注意力温度缩放增加上下文的方法 `YaRN`
 +   [“关于长上下文微调的一切”](https://huggingface.co/blog/wenbopan/long-context-fine-tuning) by Wenbo Pan
 
 ## 离心蒸馏和合并
 
-在这里，我们将探讨两种在 LLM 之间巩固知识的不同方法——蒸馏和合并。蒸馏最初是为 BERT 模型推广的，其目标是“蒸馏”较大模型的知识和性能，将其转化为较小的模型（至少对于某些任务），在较小模型训练期间充当“教师”，从而绕过需要大量人工标注数据的需求。
+在这里，我们将探讨两种在 `LLM` 之间巩固知识的不同方法——蒸馏和合并。蒸馏最初是为 `BERT` 模型推广的，其目标是“蒸馏”较大模型的知识和性能，将其转化为较小的模型（至少对于某些任务），在较小模型训练期间充当“教师”，从而绕过需要大量人工标注数据的需求。
 
 一些关于蒸馏的资源：
 
 +   [“更小、更快、更便宜、更轻：介绍 DistilBERT，BERT 的蒸馏版本”](https://medium.com/huggingface/distilbert-8cf3380435b5) from Hugging Face
-
 +   [“LLM 蒸馏揭秘：完整指南”](https://snorkel.ai/llm-distillation-demystified-a-complete-guide/) from Snorkel AI
-
 +   [“逐步蒸馏”博客](https://blog.research.google/2023/09/distilling-step-by-step-outperforming.html) from Google Research
 
-相反，合并是一种更接近“狂野西部”的技术，主要被开源工程师使用，他们希望结合多个微调工作的优势。对我来说，它竟然能工作，也许为“线性表示假设”（将在下一节讨论可解释性时出现）提供了一些可信度。基本想法是取两个相同基础模型的不同的微调版本，并简单地平均它们的权重。无需训练。技术上，这通常是“球面插值”（或“slerp”），但这基本上只是带有归一化步骤的复杂平均。更多详情，请参阅 Maxime Labonne 的文章 [使用 mergekit 合并大型语言模型](https://huggingface.co/blog/mlabonne/merge-models)。
+相反，合并是一种更接近“狂野西部”的技术，主要被开源工程师使用，他们希望结合多个微调工作的优势。对我来说，它竟然能工作，也许为“线性表示假设”（将在下一节讨论可解释性时出现）提供了一些可信度。基本想法是取两个相同基础模型的不同的微调版本，并简单地平均它们的权重。无需训练。技术上，这通常是“球面插值”（或“`slerp`”），但这基本上只是带有归一化步骤的复杂平均。更多详情，请参阅 Maxime Labonne 的文章 [使用 mergekit 合并大型语言模型](https://huggingface.co/blog/mlabonne/merge-models)。
 
 # 第五节：LLM 评估和应用
 
-**目标：** 调查 LLM 在实践中如何被使用和评估，而不仅仅是“聊天机器人”。
+**目标：** 调查 `LLM` 在实践中如何被使用和评估，而不仅仅是“聊天机器人”。
 
 在这里，我们将探讨一些与改进或修改语言模型性能（无需额外训练）相关的话题，以及衡量和理解其性能的技术。
 
 在深入各个章节之前，我推荐这两篇高级概述，它们涉及了我们在这里将要探讨的许多主题：
 
 +   Chip Huyen 的[“为生产构建 LLM 应用”](https://huyenchip.com/2023/04/11/llm-engineering.html)
-
 +   O’Reilly 的[“从一年使用 LLM 构建中学到的经验”第一部分](https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-i/)和[第二部分](https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-ii/)
 
 这些网络课程也有很多相关的互动材料：
 
 +   来自 Maxime Labonne 的[“大型语言模型课程”](https://github.com/mlabonne/llm-course)
-
 +   来自微软的[“面向初学者的生成式 AI”](https://microsoft.github.io/generative-ai-for-beginners/)
 
 ## 基准测试
 
-除了在 LLM 训练期间使用的标准数值性能指标（如交叉熵损失和[困惑度](https://medium.com/@priyankads/perplexity-of-language-models-41160427ed72)）之外，前沿 LLM 的真实性能更常见的是根据一系列基准或“评估”来判断。这些常见的类型包括：
+除了在 `LLM` 训练期间使用的标准数值性能指标（如交叉熵损失和[困惑度](https://medium.com/@priyankads/perplexity-of-language-models-41160427ed72)）之外，前沿 `LLM` 的真实性能更常见的是根据一系列基准或“评估”来判断。这些常见的类型包括：
 
 +   人工评估输出（例如 [LMSYS Chatbot Arena](https://chat.lmsys.org/)）
-
 +   AI 评估输出（如[RLAIF](https://argilla.io/blog/mantisnlp-rlhf-part-4/)中使用）
-
 +   挑战性问题集（例如 HuggingFace 的[LLM 排行榜](https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard)中的）
 
 查看斯坦福大学 CS224n 的[幻灯片](https://web.stanford.edu/class/cs224n/slides/cs224n-spr2024-lecture11-evaluation-yann.pdf)，以了解概述。Jason Wei 的这篇[博客文章](https://www.jasonwei.net/blog/evals)和 Peter Hayes 的这篇[文章](https://humanloop.com/blog/evaluating-llm-apps?utm_source=newsletter&utm_medium=sequence&utm_campaign=)很好地讨论了设计良好评估的挑战和权衡，并突出了今天使用的一些最突出的评估方法。开源框架[inspect-ai](https://ukgovernmentbeis.github.io/inspect_ai/)的文档也包含了一些关于设计基准和可靠评估管道的有用讨论。
 
 ## 样本和结构化输出
 
-当典型的 LLM 推理一次处理一个标记时，有一些参数（如温度、top_p、top_k）控制标记分布，可以修改以控制响应的多样性，以及允许一定程度的“前瞻”的非贪婪解码策略。Maxime Labonne 的这篇[博客文章](https://towardsdatascience.com/decoding-strategies-in-large-language-models-9733a8f70539)很好地讨论了其中的一些。
+当典型的 `LLM` 推理一次处理一个标记时，有一些参数（如温度、`top_p`、`top_k`）控制标记分布，可以修改以控制响应的多样性，以及允许一定程度的“前瞻”的非贪婪解码策略。Maxime Labonne 的这篇[博客文章](https://towardsdatascience.com/decoding-strategies-in-large-language-models-9733a8f70539)很好地讨论了其中的一些。
 
-有时我们还想让我们的输出遵循特定的结构，尤其是如果我们将 LLMs 作为更大系统的一部分而不是仅仅作为聊天界面来使用时。少样本提示效果不错，但并不总是如此，尤其是当输出模式变得更加复杂时。对于 JSON、Pydantic 和 Outlines 等模式类型，是限制 LLMs 输出结构的流行工具。一些有用的资源：
+有时我们还想让我们的输出遵循特定的结构，尤其是如果我们将 `LLMs` 作为更大系统的一部分而不是仅仅作为聊天界面来使用时。少样本提示效果不错，但并不总是如此，尤其是当输出模式变得更加复杂时。对于 `JSON`、`Pydantic` 和 `Outlines` 等模式类型，是限制 `LLMs` 输出结构的流行工具。一些有用的资源：
 
 +   [Pydantic 概念](https://docs.pydantic.dev/latest/concepts/models/)
-
 +   [JSON 大纲](https://outlines-dev.github.io/outlines/reference/json/)
-
 +   [大纲评论](https://michaelwornow.net/2023/12/29/outlines-demo) by Michael Wornow
 
 ## 提示技术
 
-有许多提示技术，还有更多提示工程指南，它们展示了如何从 LLMs 中诱导出更令人满意的输出。其中一些经典方法：
+有许多提示技术，还有更多提示工程指南，它们展示了如何从 `LLMs` 中诱导出更令人满意的输出。其中一些经典方法：
 
 +   少样本示例
-
 +   思维链
++   检索增强生成（`RAG`）
++   `ReAct`
 
-+   检索增强生成（RAG）
-
-+   ReAct
-
-Lilian Weng 的这篇[博客文章](https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/)讨论了几种最占主导地位的方法，[指南](https://www.promptingguide.ai/techniques)对今天广泛使用的突出技术有很好的覆盖和示例。在 Twitter/X 或 LinkedIn 上进行关键词搜索将为您提供更多内容。我们还将深入探讨 RAG 和代理方法，在后面的章节中。
+Lilian Weng 的这篇[博客文章](https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/)讨论了几种最占主导地位的方法，[指南](https://www.promptingguide.ai/techniques)对今天广泛使用的突出技术有很好的覆盖和示例。在 Twitter/X 或 LinkedIn 上进行关键词搜索将为您提供更多内容。我们还将深入探讨 `RAG` 和代理方法，在后面的章节中。
 
 ## 向量数据库和重排序
 
-RAG 系统需要能够快速从大型语料库中检索相关文档的能力。相关性通常由查询和文档的语义嵌入向量的相似度度量来确定，例如余弦相似度或欧几里得距离。如果我们只有少量文档，这可以通过查询与每个文档之间的计算来完成，但当文档数量增加时，这很快就会变得难以处理。这是向量数据库解决的问题，它通过在向量上维护高维索引来允许检索*近似*的 top-K 匹配（比检查所有对要快得多），这些向量有效地编码了它们的几何结构。请参阅 Pinecone 的这些[文档](https://www.pinecone.io/learn/series/faiss/)，它们很好地介绍了几种不同的向量存储方法，如局部敏感哈希和分层可导航小世界，这些方法可以使用流行的 FAISS 开源库实现。Alexander Chatzizacharias 的这篇[演讲](https://www.youtube.com/watch?v=W-i8bcxkXok)也提供了一个很好的概述。
+`RAG` 系统需要能够快速从大型语料库中检索相关文档的能力。相关性通常由查询和文档的语义嵌入向量的相似度度量来确定，例如余弦相似度或欧几里得距离。如果我们只有少量文档，这可以通过查询与每个文档之间的计算来完成，但当文档数量增加时，这很快就会变得难以处理。这是向量数据库解决的问题，它通过在向量上维护高维索引来允许检索*近似*的 `top-K` 匹配（比检查所有对要快得多），这些向量有效地编码了它们的几何结构。请参阅 Pinecone 的这些[文档](https://www.pinecone.io/learn/series/faiss/)，它们很好地介绍了几种不同的向量存储方法，如局部敏感哈希和分层可导航小世界，这些方法可以使用流行的 `FAISS` 开源库实现。Alexander Chatzizacharias 的这篇[演讲](https://www.youtube.com/watch?v=W-i8bcxkXok)也提供了一个很好的概述。
 
-向量检索的另一个相关应用是“重排序”问题，其中模型可以优化除查询相似度之外的指标，例如检索结果中的多样性。请参阅 Pinecone 的这些[文档](https://www.pinecone.io/learn/series/rag/rerankers/)以获取概述。我们将在下一章中了解更多关于 LLMs 实际如何使用检索结果的信息。
+向量检索的另一个相关应用是“重排序”问题，其中模型可以优化除查询相似度之外的指标，例如检索结果中的多样性。请参阅 Pinecone 的这些[文档](https://www.pinecone.io/learn/series/rag/rerankers/)以获取概述。我们将在下一章中了解更多关于 `LLMs` 实际如何使用检索结果的信息。
 
 ## 检索增强生成
 
-过去一年中最受热议的 LLMs 应用之一，检索增强生成（RAG），就是如何“与 PDF 聊天”（如果内容大于模型上下文），以及像 Perplexity 和 Arc Search 这样的应用如何使用网络资源“定位”它们的输出。这种检索通常是通过将每个文档嵌入到向量数据库中进行存储，然后使用用户输入的相关部分进行查询来实现的。
+过去一年中最受热议的 `LLMs` 应用之一，检索增强生成（`RAG`），就是如何“与 PDF 聊天”（如果内容大于模型上下文），以及像 Perplexity 和 Arc Search 这样的应用如何使用网络资源“定位”它们的输出。这种检索通常是通过将每个文档嵌入到向量数据库中进行存储，然后使用用户输入的相关部分进行查询来实现的。
 
 一些概述：
 
 +   [“RAG 解构”](https://blog.langchain.dev/deconstructing-rag/) from Langchain
-
 +   [“使用开源和自定义 AI 模型构建 RAG”](https://www.bentoml.com/blog/building-rag-with-open-source-and-custom-ai-models) from Chaoyu Yang
 
 DeepLearning.AI 的[高级 RAG](https://learn.deeplearning.ai/courses/building-evaluating-advanced-rag/lesson/1/introduction)视频课程也可能有助于探索标准设置的变体。
 
 ## 工具使用和“代理”
 
-你可能以某种形式遇到的其他大型应用热门词汇是“工具使用”和“代理”，或“代理编程”。这通常从我们在提示部分看到的 ReAct 框架开始，然后扩展到引发越来越复杂的行为，如软件工程（参见备受瞩目的“Devin”系统，来自 Cognition，以及几个相关的开源项目，如 Devon/OpenDevin/SWE-Agent）。有许多编程框架可以用于在 LLMs 之上构建代理系统，其中 Langchain 和 LlamaIndex 是最受欢迎的两个。似乎还有价值让 LLMs 重写它们自己的提示并评估它们自己的部分输出；这一观察是 DSPy 框架（用于“编译”程序的提示，与一组参考指令或期望输出相对）的核心，该框架最近受到了很多关注。
+你可能以某种形式遇到的其他大型应用热门词汇是“工具使用”和“代理”，或“代理编程”。这通常从我们在提示部分看到的 `ReAct` 框架开始，然后扩展到引发越来越复杂的行为，如软件工程（参见备受瞩目的“`Devin`”系统，来自 Cognition，以及几个相关的开源项目，如 `Devon`/`OpenDevin`/`SWE-Agent`）。有许多编程框架可以用于在 `LLMs` 之上构建代理系统，其中 `Langchain` 和 `LlamaIndex` 是最受欢迎的两个。似乎还有价值让 `LLMs` 重写它们自己的提示并评估它们自己的部分输出；这一观察是 `DSPy` 框架（用于“编译”程序的提示，与一组参考指令或期望输出相对）的核心，该框架最近受到了很多关注。
 
 资源：
 
 +   [“LLM 驱动的自主代理” (文章)](https://lilianweng.github.io/posts/2023-06-23-agent/) from Lilian Weng
-
 +   [“LLM 抽象指南” (文章)](https://www.twosigma.com/articles/a-guide-to-large-language-model-abstractions/) from Two Sigma
-
 +   [“DSPy Explained! (视频)”](https://www.youtube.com/watch?v=41EfOY0Ldkc) by Connor Shorten
+
+
 
 也相关的是一些更具体（但可能更实用）的应用，这些应用与数据库相关——参见 Neo4J 的这两篇[博客](https://neo4j.com/developer-blog/knowledge-graphs-llms-multi-hop-question-answering/) [文章](https://neo4j.com/blog/unifying-llm-knowledge-graph/)，讨论了将 LLMs 应用于分析或构建知识图谱，或者查看 Numbers Station 的这篇[博客文章](https://numbersstation.ai/data-wrangling-with-fms-2/)，关于将 LLMs 应用于实体匹配等数据整理任务。
 
@@ -573,9 +537,9 @@ DeepLearning.AI 的[高级 RAG](https://learn.deeplearning.ai/courses/building-e
 
 ## 参数量化
 
-随着领先大型语言模型参数数量的快速增加，以及获取 GPU 以运行模型在成本和可用性方面的困难，对量化 LLM 权重以使用更少的位来使用越来越感兴趣，这通常可以在所需内存减少 50-75%（或更多）的情况下产生可比较的输出质量。通常，这不应该天真地去做；Tim Dettmers 是现代几种量化方法（LLM.int8(), QLoRA, bitsandbytes）的先驱之一，他有一篇很好的[博客文章](https://timdettmers.com/2022/08/17/llm-int8-and-emergent-features/)，介绍了量化原理，以及与大型模型训练中的涌现特征相关的混合精度量化的必要性。其他流行的方法和格式包括 GGUF（用于 llama.cpp）、AWQ、HQQ 和 GPTQ；请参阅 TensorOps 的这篇[文章](https://www.tensorops.ai/post/what-are-quantized-llms)以获取概述，以及 Maarten Grootendorst 的这篇[文章](https://www.maartengrootendorst.com/blog/quantization/)，讨论了它们的权衡。
+随着领先大型语言模型参数数量的快速增加，以及获取 GPU 以运行模型在成本和可用性方面的困难，对量化 LLM 权重以使用更少的位来使用越来越感兴趣，这通常可以在所需内存减少 50-75%（或更多）的情况下产生可比较的输出质量。通常，这不应该天真地去做；Tim Dettmers 是现代几种量化方法（`LLM.int8()`、`QLoRA`、`bitsandbytes`）的先驱之一，他有一篇很好的[博客文章](https://timdettmers.com/2022/08/17/llm-int8-and-emergent-features/)，介绍了量化原理，以及与大型模型训练中的涌现特征相关的混合精度量化的必要性。其他流行的方法和格式包括 `GGUF`（用于 `llama.cpp`）、`AWQ`、`HQQ` 和 `GPTQ`；请参阅 TensorOps 的这篇[文章](https://www.tensorops.ai/post/what-are-quantized-llms)以获取概述，以及 Maarten Grootendorst 的这篇[文章](https://www.maartengrootendorst.com/blog/quantization/)，讨论了它们的权衡。
 
-除了能够在较小的机器上进行推理之外，量化在参数高效的训练中也非常流行；在 QLoRA 中，大多数权重被量化到 4 位精度并冻结，而活跃的 LoRA 适配器以 16 位精度进行训练。请参阅 Tim Dettmers 的这篇[演讲](https://www.youtube.com/watch?v=fQirE9N5q_Y)，或 Hugging Face 的这篇[博客](https://huggingface.co/blog/4bit-transformers-bitsandbytes)以获取概述。Answer.AI 的这篇[博客文章](https://www.answer.ai/posts/2024-03-14-fsdp-qlora-deep-dive.html)还展示了如何将 QLoRA 与 FSDP 结合，以在消费级 GPU 上高效微调 70B+参数模型。
+除了能够在较小的机器上进行推理之外，量化在参数高效的训练中也非常流行；在 `QLoRA` 中，大多数权重被量化到 4 位精度并冻结，而活跃的 `LoRA` 适配器以 16 位精度进行训练。请参阅 Tim Dettmers 的这篇[演讲](https://www.youtube.com/watch?v=fQirE9N5q_Y)，或 Hugging Face 的这篇[博客](https://huggingface.co/blog/4bit-transformers-bitsandbytes)以获取概述。Answer.AI 的这篇[博客文章](https://www.answer.ai/posts/2024-03-14-fsdp-qlora-deep-dive.html)还展示了如何将 `QLoRA` 与 `FSDP` 结合，以在消费级 GPU 上高效微调 70B+参数模型。
 
 ## 推测性解码
 
@@ -585,17 +549,17 @@ DeepLearning.AI 的[高级 RAG](https://learn.deeplearning.ai/courses/building-e
 
 ## FlashAttention
 
-计算注意力矩阵通常是在 Transformers 的推理和训练中遇到的主要瓶颈，FlashAttention 已经成为加速这一过程最广泛使用的技巧之一。与我们在第七节中将要看到的一些技术不同，这些技术通过更简洁的表示来*近似*注意力（因此会产生一些表示误差），FlashAttention 是一种*精确*的表示，其加速来自于对硬件感知的实现。它应用了一些技巧——即分块和重新计算——来分解注意力矩阵的表达式，从而显著减少内存 I/O 并提高墙钟性能（即使略微增加了所需的 FLOPS）。
+计算注意力矩阵通常是在 Transformers 的推理和训练中遇到的主要瓶颈，`FlashAttention` 已经成为加速这一过程最广泛使用的技巧之一。与我们在第七节中将要看到的一些技术不同，这些技术通过更简洁的表示来*近似*注意力（因此会产生一些表示误差），`FlashAttention` 是一种*精确*的表示，其加速来自于对硬件感知的实现。它应用了一些技巧——即分块和重新计算——来分解注意力矩阵的表达式，从而显著减少内存 I/O 并提高墙钟性能（即使略微增加了所需的 FLOPS）。
 
 资源：
 
-+   [Tri Dao 的演讲](https://www.youtube.com/watch?v=gMOAud7hZg4) (FlashAttention 的作者)
++   [Tri Dao 的演讲](https://www.youtube.com/watch?v=gMOAud7hZg4) (`FlashAttention` 的作者)
 
 +   [ELI5: FlashAttention](https://gordicaleksa.medium.com/eli5-flash-attention-5c44017022ad) by Aleksa Gordić
 
 ## 键值缓存和分页注意力
 
-如上所述的[NVIDIA 博客](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)中提到的，键值缓存在 Transformer 实现矩阵中相当标准，以避免重复计算注意力。这允许在速度和资源利用之间进行权衡，因为这些矩阵保存在 GPU VRAM 中。虽然对于单个“线程”的推理来说管理这一点相当直接，但当考虑到并行推理或单个托管模型实例的多个用户时，会出现许多复杂性。你如何避免重新计算系统提示和少样本示例的值？对于可能或可能不想继续聊天会话的用户，何时应该驱逐缓存元素？PagedAttention 及其流行的实现 [vLLM](https://docs.vllm.ai/en/stable/) 通过利用操作系统中经典的分页思想来解决这一问题，并已成为自托管多用户推理服务器的标准。
+如上所述的[NVIDIA 博客](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)中提到的，键值缓存在 Transformer 实现矩阵中相当标准，以避免重复计算注意力。这允许在速度和资源利用之间进行权衡，因为这些矩阵保存在 GPU VRAM 中。虽然对于单个“线程”的推理来说管理这一点相当直接，但当考虑到并行推理或单个托管模型实例的多个用户时，会出现许多复杂性。你如何避免重新计算系统提示和少样本示例的值？对于可能或可能不想继续聊天会话的用户，何时应该驱逐缓存元素？`PagedAttention` 及其流行的实现 [vLLM](https://docs.vllm.ai/en/stable/) 通过利用操作系统中经典的分页思想来解决这一问题，并已成为自托管多用户推理服务器的标准。
 
 资源：
 
@@ -607,17 +571,17 @@ DeepLearning.AI 的[高级 RAG](https://learn.deeplearning.ai/courses/building-e
 
 ## CPU 负载
 
-在 CPU（与 GPU 相比）上部分或全部运行 LLM 的主要方法是 llama.cpp。有关高级概述，请参阅[这里](https://www.datacamp.com/tutorial/llama-cpp-tutorial)；llama.cpp 作为 LMStudio 和 Ollama 等许多流行的自托管 LLM 工具/框架的后端。以下是一篇[博客文章](https://justine.lol/matmul/)，其中包含一些关于 CPU 性能改进的技术细节。
+在 CPU（与 GPU 相比）上部分或全部运行 LLM 的主要方法是 `llama.cpp`。有关高级概述，请参阅[这里](https://www.datacamp.com/tutorial/llama-cpp-tutorial)；`llama.cpp` 作为 `LMStudio` 和 `Ollama` 等许多流行的自托管 LLM 工具/框架的后端。以下是一篇[博客文章](https://justine.lol/matmul/)，其中包含一些关于 CPU 性能改进的技术细节。
 
 # 第七节：亚二次上下文缩放
 
-**目标：调查避免 Transformers 中自注意力面临的“二次缩放问题”的方法。
+**目标：** 调查避免 Transformers 中自注意力面临的“二次缩放问题”的方法。
 
 在扩展 Transformer 的大小和上下文长度时，一个主要的瓶颈是注意力的二次性质，其中考虑了所有标记对的交互。在这里，我们将探讨多种绕过这一问题的方法，从目前广泛使用的方法到更具探索性（但很有希望）的研究方向。
 
 ## 滑动窗口注意力
 
-在“Longformer”[论文](https://arxiv.org/abs/2004.05150)中引入的滑动窗口注意力，作为标准注意力的亚二次替代品，允许只关注最近标记/状态的滑动窗口（令人震惊，对吧？），而不是整个上下文窗口，前提是这些状态的向量已经关注了早期的那些，因此具有足够的表示能力来编码相关的早期上下文片段。由于其简单性，它已成为亚二次扩展中更广泛采用的方法之一，并被用于 Mistral 流行的 Mixtral-8x7B 模型（以及其他模型）。
+在“Longformer”[论文](https://arxiv.org/abs/2004.05150)中引入的滑动窗口注意力，作为标准注意力的亚二次替代品，允许只关注最近标记/状态的滑动窗口（令人震惊，对吧？），而不是整个上下文窗口，前提是这些状态的向量已经关注了早期的那些，因此具有足够的表示能力来编码相关的早期上下文片段。由于其简单性，它已成为亚二次扩展中更广泛采用的方法之一，并被用于 Mistral 流行的 `Mixtral-8x7B` 模型（以及其他模型）。
 
 资源：
 
@@ -641,7 +605,7 @@ DeepLearning.AI 的[高级 RAG](https://learn.deeplearning.ai/courses/building-e
 
 ## 线性注意力（RWKV）
 
-Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs）的一般结构，并进行修改以实现更大的扩展和一种*线性*的注意力机制，该机制支持其表示的循环“展开”（允许每个输出标记的恒定计算，随着上下文长度的增加）。
+Receptance-Weighted Key Value（`RWKV`）架构回归到 RNN 模型（例如 LSTMs）的一般结构，并进行修改以实现更大的扩展和一种*线性*的注意力机制，该机制支持其表示的循环“展开”（允许每个输出标记的恒定计算，随着上下文长度的增加）。
 
 资源：
 
@@ -655,19 +619,20 @@ Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs
 
 ## 结构化状态空间模型
 
-结构化状态空间模型（SSMs）在当前研究焦点方面已成为 Transformer 最受欢迎的替代方案之一，拥有几个显著的变体（S4、Hyena、Mamba/S6、Jamba、Mamba-2），但它们因复杂性而有些臭名昭著。该架构从经典控制理论和线性时不变系统中汲取灵感，进行了一系列优化，以将连续时间转换为离散时间，并避免大矩阵的密集表示。它们支持循环和卷积表示，这既提高了训练效率，也提高了推理效率，许多变体需要仔细条件化的“隐藏状态矩阵”表示，以支持“记忆”上下文而不需要所有成对注意力。SSMs 似乎在规模上也变得更加实用，最近在高质量文本到语音转换（通过[Cartesia AI](https://www.cartesia.ai/)，由 SSMs 的发明者创立）方面取得了突破性的速度提升。
+结构化状态空间模型（SSMs）在当前研究焦点方面已成为 Transformer 最受欢迎的替代方案之一，拥有几个显著的变体（`S4`、`Hyena`、`Mamba/S6`、`Jamba`、`Mamba-2`），但它们因复杂性而有些臭名昭著。该架构从经典控制理论和线性时不变系统中汲取灵感，进行了一系列优化，以将连续时间转换为离散时间，并避免大矩阵的密集表示。它们支持循环和卷积表示，这既提高了训练效率，也提高了推理效率，许多变体需要仔细条件化的“隐藏状态矩阵”表示，以支持“记忆”上下文而不需要所有成对注意力。SSMs 似乎在规模上也变得更加实用，最近在高质量文本到语音转换（通过[Cartesia AI](https://www.cartesia.ai/)，由 SSMs 的发明者创立）方面取得了突破性的速度提升。
 
-目前最好的解释可能是“《标注的 S4》”，它专注于 SSMs 起源的 S4 论文。帖子“《Mamba 和状态空间模型的视觉指南》”非常适合直观和视觉理解，数学内容较少，Yannic Kilcher 还有一个关于 SSMs 的[视频](https://www.youtube.com/watch?v=9dSkvxS2EB0)。
+目前最好的解释可能是“《标注的 S4》”，它专注于 SSMs 起源的 `S4` 论文。帖子“《Mamba 和状态空间模型的视觉指南》”非常适合直观和视觉理解，数学内容较少，Yannic Kilcher 还有一个关于 SSMs 的[视频](https://www.youtube.com/watch?v=9dSkvxS2EB0)。
 
 最近，Mamba 的作者发布了他们的后续论文“Mamba 2”，以及他们的一系列配套博客文章讨论了 SSM 表示和线性注意力之间的一些新发现的联系，这可能很有趣：
 
-+   [状态空间对偶性（Mamba-2）第一部分 - 模型](https://tridao.me/blog/2024/mamba2-part1-model/)
 
-+   [状态空间对偶性（Mamba-2）第二部分 - 理论](https://tridao.me/blog/2024/mamba2-part2-theory/)
 
-+   [状态空间对偶性（Mamba-2）第三部分 - 算法](https://tridao.me/blog/2024/mamba2-part3-algorithm/)
+## 状态空间对偶性（Mamba-2）系列
 
-+   [状态空间对偶性（Mamba-2）第四部分 - 系统](https://tridao.me/blog/2024/mamba2-part4-systems/)
++ [状态空间对偶性（Mamba-2）第一部分 - 模型](https://tridao.me/blog/2024/mamba2-part1-model/)
++ [状态空间对偶性（Mamba-2）第二部分 - 理论](https://tridao.me/blog/2024/mamba2-part2-theory/)
++ [状态空间对偶性（Mamba-2）第三部分 - 算法](https://tridao.me/blog/2024/mamba2-part3-algorithm/)
++ [状态空间对偶性（Mamba-2）第四部分 - 系统](https://tridao.me/blog/2024/mamba2-part4-systems/)
 
 ## 超注意力
 
@@ -683,7 +648,7 @@ Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs
 
 ## 分布建模
 
-回想我们第一次看到语言模型作为简单的二元分布，在分布建模中最基本的事情就是只是计算你的数据集中的共现概率，并重复它们作为真实情况。这个想法可以扩展到条件采样或分类，称为“朴素贝叶斯”([博客文章](https://mitesh1612.github.io/blog/2020/08/30/naive-bayes) [视频](https://www.youtube.com/watch?v=O2L2Uv9pdDA))，通常是在机器学习入门课程中涵盖的最简单算法之一。
+回想我们第一次看到语言模型作为简单的二元分布，在分布建模中最基本的事情就是只是计算你的数据集中的共现概率，并重复它们作为真实情况。这个想法可以扩展到条件采样或分类，称为“朴素贝叶斯”（[博客文章](https://mitesh1612.github.io/blog/2020/08/30/naive-bayes) [视频](https://www.youtube.com/watch?v=O2L2Uv9pdDA)），通常是在机器学习入门课程中涵盖的最简单算法之一。
 
 学生通常接下来学习的是高斯混合模型及其期望最大化算法；高斯混合模型 + 期望最大化算法。这篇[博客文章](https://mpatacchiola.github.io/blog/2020/07/31/gaussian-mixture-models.html)和这篇[视频](https://www.youtube.com/watch?v=DODphRRL79c)提供了相当好的概述；这里的核心思想是假设数据分布可以被近似为多元高斯分布的混合。如果可以假设单个组是近似高斯分布的，GMMs 也可以用于聚类。
 
@@ -693,13 +658,10 @@ Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs
 
 自编码器和变分自编码器被广泛用于学习数据分布的压缩表示，并且对于“去噪”输入也很有用，这在讨论扩散时将发挥作用。一些不错的资源：
 
-+   “深度学习”书籍中的[“自编码器”](https://www.deeplearningbook.org/contents/autoencoders.html)章节
-
-+   [博客文章](https://lilianweng.github.io/posts/2018-08-12-vae/) 来自李莲英
-
-+   Arxiv Insights 的[视频](https://www.youtube.com/watch?v=9zKuYvjFFS8)
-
-+   Prakash Pandey 关于 VAEs 和 GANs 的[博客文章](https://towardsdatascience.com/deep-generative-models-25ab2821afd3)
++ “深度学习”书籍中的[“自编码器”](https://www.deeplearningbook.org/contents/autoencoders.html)章节
++ [博客文章](https://lilianweng.github.io/posts/2018-08-12-vae/) 来自李莲英
++ Arxiv Insights 的[视频](https://www.youtube.com/watch?v=9zKuYvjFFS8)
++ Prakash Pandey 关于 VAEs 和 GANs 的[博客文章](https://towardsdatascience.com/deep-generative-models-25ab2821afd3)
 
 ## 生成对抗网络
 
@@ -707,11 +669,9 @@ Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs
 
 资源：
 
-+   Paperspace 的[“生成对抗网络（GANs）完整指南”](https://blog.paperspace.com/complete-guide-to-gans/)
-
-+   [“生成对抗网络（GANs）：端到端介绍”](https://www.analyticsvidhya.com/blog/2021/10/an-end-to-end-introduction-to-generative-adversarial-networksgans/) by
-
-+   [深度学习，第二十章 - 生成模型](https://www.deeplearningbook.org/contents/generative_models.html)（理论导向）
++ Paperspace 的[“生成对抗网络（GANs）完整指南”](https://blog.paperspace.com/complete-guide-to-gans/)
++ [“生成对抗网络（GANs）：端到端介绍”](https://www.analyticsvidhya.com/blog/2021/10/an-end-to-end-introduction-to-generative-adversarial-networksgans/) by
++ [深度学习，第二十章 - 生成模型](https://www.deeplearningbook.org/contents/generative_models.html)（理论导向）
 
 ## 条件 GANs
 
@@ -719,13 +679,10 @@ Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs
 
 资源：
 
-+   Paperspace 的[“实现条件生成对抗网络”](https://blog.paperspace.com/conditional-generative-adversarial-networks/)博客文章
-
-+   Saul Dobilas 的[“条件生成对抗网络——如何控制 GAN 输出”](https://towardsdatascience.com/cgan-conditional-generative-adversarial-network-how-to-gain-control-over-gan-outputs-b30620bd0cc8)
-
-+   [“The Illustrated VQGAN”](https://ljvmiranda921.github.io/notebook/2021/08/08/clip-vqgan/) by LJ Miranda
-
-+   [“Using Deep Learning to Generate Artwork with VQGAN-CLIP”](https://www.youtube.com/watch?v=Ih4qOakCZD4) from Paperspace
++ Paperspace 的[“实现条件生成对抗网络”](https://blog.paperspace.com/conditional-generative-adversarial-networks/)博客文章
++ Saul Dobilas 的[“条件生成对抗网络——如何控制 GAN 输出”](https://towardsdatascience.com/cgan-conditional-generative-adversarial-network-how-to-gain-control-over-gan-outputs-b30620bd0cc8)
++ [“The Illustrated VQGAN”](https://ljvmiranda921.github.io/notebook/2021/08/08/clip-vqgan/) by LJ Miranda
++ [“Using Deep Learning to Generate Artwork with VQGAN-CLIP”](https://www.youtube.com/watch?v=Ih4qOakCZD4) from Paperspace
 
 ## 正态化流
 
@@ -739,7 +696,7 @@ Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs
 
 **目标：** 调查模型如何同时使用输入和输出的多种模态（文本、音频、图像）。
 
-注意：这是我最不熟悉的一组主题，但为了完整性，我还是想包括在内。在这里，我将减少评论和建议，并在我认为自己有更紧密的故事要讲述时再回来补充。Chip Huyen 的博客文章[“Multimodality and Large Multimodal Models (LMMs)”](https://huyenchip.com/2023/10/10/multimodal.html)提供了一个很好的广泛概述（或者 Kevin Musgrave 的[“How Multimodal LLMs Work”](https://www.determined.ai/blog/multimodal-llms)提供了一个更简洁的概述）。 
+注意：这是我最不熟悉的一组主题，但为了完整性，我还是想包括在内。在这里，我将减少评论和建议，并在我认为自己有更紧密的故事要讲述时再回来补充。Chip Huyen 的博客文章[“Multimodality and Large Multimodal Models (LMMs)”](https://huyenchip.com/2023/10/10/multimodal.html)提供了一个很好的广泛概述（或者 Kevin Musgrave 的[“How Multimodal LLMs Work”](https://www.determined.ai/blog/multimodal-llms)提供了一个更简洁的概述）。
 
 ## 词汇化超越文本
 
@@ -751,11 +708,9 @@ Receptance-Weighted Key Value（RWKV）架构回归到 RNN 模型（例如 LSTMs
 
 资源：
 
-+   [“理解 VQ-VAE（DALL-E 解释第一部分）”（来自 Machine Learning @ Berkeley 博客）](https://mlberkeley.substack.com/p/vq-vae)
-
-+   [“它为什么这么好？（DALL-E 解释第二部分）”（来自 Machine Learning @ Berkeley 博客）](https://mlberkeley.substack.com/p/dalle2)
-
-+   [“理解向量量化变分自编码器（VQ-VAE）”（Shashank Yadav 撰写）](https://shashank7-iitd.medium.com/understanding-vector-quantized-variational-autoencoders-vq-vae-323d710a888a)
++ [“理解 VQ-VAE（DALL-E 解释第一部分）”（来自 Machine Learning @ Berkeley 博客）](https://mlberkeley.substack.com/p/vq-vae)
++ [“它为什么这么好？（DALL-E 解释第二部分）”（来自 Machine Learning @ Berkeley 博客）](https://mlberkeley.substack.com/p/dalle2)
++ [“理解向量量化变分自编码器（VQ-VAE）”（Shashank Yadav 撰写）](https://shashank7-iitd.medium.com/understanding-vector-quantized-variational-autoencoders-vq-vae-323d710a888a)
 
 ## 视觉 Transformer
 
@@ -779,5 +734,5 @@ Encord 博客上的文章 [“视觉语言模型指南”](https://encord.com/bl
   title = {Generative AI Handbook: A Roadmap for Learning Resources},
   year = 2024,
   url = {https://genai-handbook.github.io}
-} 
+}
 ```

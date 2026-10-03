@@ -1,112 +1,114 @@
-# OpenCV GrabCut:前景分割和提取
+
+
+# OpenCV GrabCut：前景分割和提取
 
 > 原文：<https://pyimagesearch.com/2020/07/27/opencv-grabcut-foreground-segmentation-and-extraction/>
 
 在本教程中，您将学习如何使用 OpenCV 和 GrabCut 来执行前景分割和提取。
 
-在深度学习和实例/语义分割网络如 Mask R-CNN，U-Net 等之前。， **GrabCut 是*将图像的前景从背景中准确分割出来的方法*。**
+在深度学习和实例/语义分割网络如 Mask R-CNN、U-Net 等之前，**GrabCut 是*将图像的前景从背景中准确分割出来的方法*。**
 
-GrabCut 算法的工作原理是:
+GrabCut 算法的工作原理是：
 
-*   接受带有*的输入图像，或者是* (1)一个**边界框**，它指定了我们想要分割的图像中对象的位置，或者是(2)一个**遮罩**，它的*近似于*分割
-*   迭代地执行以下步骤:
-    *   **步骤#1:** 通过高斯混合模型(GMM)估计前景和背景的颜色分布
-    *   **步骤#2:** 在像素标签上构建马尔可夫随机场(即，前景对背景)
-    *   **步骤#3:** 应用图割优化以达到最终分割
+- 接受带有*的输入图像，或者是* (1) 一个**边界框**，它指定了我们想要分割的图像中对象的位置，或者是 (2) 一个**遮罩**，它的*近似于*分割
+- 迭代地执行以下步骤：
+  - **步骤 #1：** 通过高斯混合模型（GMM）估计前景和背景的颜色分布
+  - **步骤 #2：** 在像素标签上构建马尔可夫随机场（即，前景对背景）
+  - **步骤 #3：** 应用图割优化以达到最终分割
 
 听起来很复杂，不是吗？
 
-幸运的是，OpenCV 通过`cv2.grabCut`函数实现了 GrabCut，这使得应用 GrabCut 变得轻而易举(当然，前提是您知道该函数的参数以及如何调整它们)。
+幸运的是，OpenCV 通过`cv2.grabCut`函数实现了 GrabCut，这使得应用 GrabCut 变得轻而易举（当然，前提是您知道该函数的参数以及如何调整它们）。
 
-但是在你说:
+但是在你说：
 
 > 嘿，阿德里安，GrabCut 算法不是旧闻了吗？
-> 
+>
 > 难道我们不应该应用 Mask R-CNN、U-Net 或其他图像分割网络来分割背景和前景吗？
 
 以上是深度学习和传统计算机视觉如何融合在一起的完美例子。
 
-如果你以前用过 Mask R-CNN 或者 U-Net，你就知道这些深度神经网络*超级强大*，但是面具并不总是完美的。**实际上，你可以使用 GrabCut 来清理这些分段掩码**(我将在以后的文章中向你展示如何做)。
+如果你以前用过 Mask R-CNN 或者 U-Net，你就知道这些深度神经网络*超级强大*，但是面具并不总是完美的。**实际上，你可以使用 GrabCut 来清理这些分段掩码**（我将在以后的文章中向你展示如何做）。
 
 但与此同时，让我们了解一下 GrabCut 的基本原理。
 
 **学习如何使用 OpenCV 和 GrabCut 进行前景分割，*继续阅读。***
 
-## OpenCV GrabCut:前景分割和提取
+## OpenCV GrabCut：前景分割和提取
 
 在本教程的第一部分，我们将讨论 GrabCut，它通过`cv2.grabCut`函数在 OpenCV 中的实现，以及它的相关参数。
 
-从这里，我们将学习如何通过以下两种方式用 OpenCV 实现 GrabCut:
+从这里，我们将学习如何通过以下两种方式用 OpenCV 实现 GrabCut：
 
-1.  使用边界框进行 GrabCut 初始化
-2.  使用掩码近似的 GrabCut 初始化
+1. 使用边界框进行 GrabCut 初始化
+2. 使用掩码近似的 GrabCut 初始化
 
 之后，我们将应用 GrabCut 并检查我们的结果。
 
 ### OpenCV 中的 GrabCut
 
-`cv2.grabCut`函数具有以下签名:
+`cv2.grabCut`函数具有以下签名：
 
 ```py
 grabCut(img, mask, rect, bgdModel, fgdModel, iterCount[, mode]) ->
 	mask, bgdModel, fgdModel
 ```
 
-**为了获得对实现的完整理解，让我们回顾一下这些参数:**
+**为了获得对实现的完整理解，让我们回顾一下这些参数：**
 
-*   ``img`` :输入图像，GrabCut 假设其为 8 位 3 通道图像(即 BGR 通道排序中的无符号 8 位整数)。
-*   ``mask`` :输入/输出屏蔽。此遮罩被假定为单通道图像，具有无符号 8 位整数数据类型。如果使用边界框初始化(即`cv2.GC_INIT_WITH_RECT`)，该遮罩会自动初始化；否则，GrabCut 会假设您正在执行掩码初始化(`cv2.GC_INIT_WITH_MASK`)。
-*   ``rect`` :包含要分割区域的边框矩形。该参数仅在将`mode`设置为`cv2.GC_INIT_WITH_MASK`时使用。
-*   `bgModel`:grab cut 内部对*背景*建模时使用的临时数组。
-*   ``fgModel``:grab cut 对*前景建模时使用的临时数组。*
-*   ``iterCount``:grab cut 对前景和背景建模时将执行的迭代次数。迭代次数越多，GrabCut 运行的时间越长，理想情况下结果会更好。
-*   ``mode`` :或者`cv2.GC_INIT_WITH_RECT`或者`cv2.GC_INIT_WITH_MASK`，分别取决于你是用边界框还是遮罩初始化 GrabCut。
+- `img`：输入图像，GrabCut 假设其为 8 位 3 通道图像（即 BGR 通道排序中的无符号 8 位整数）。
+- `mask`：输入/输出屏蔽。此遮罩被假定为单通道图像，具有无符号 8 位整数数据类型。如果使用边界框初始化（即`cv2.GC_INIT_WITH_RECT`），该遮罩会自动初始化；否则，GrabCut 会假设您正在执行掩码初始化（`cv2.GC_INIT_WITH_MASK`）。
+- `rect`：包含要分割区域的边框矩形。该参数仅在将`mode`设置为`cv2.GC_INIT_WITH_MASK`时使用。
+- `bgModel`：grab cut 内部对*背景*建模时使用的临时数组。
+- `fgModel`：grab cut 对*前景建模时使用的临时数组。*
+- `iterCount`：grab cut 对前景和背景建模时将执行的迭代次数。迭代次数越多，GrabCut 运行的时间越长，理想情况下结果会更好。
+- `mode`：或者`cv2.GC_INIT_WITH_RECT`或者`cv2.GC_INIT_WITH_MASK`，分别取决于你是用边界框还是遮罩初始化 GrabCut。
 
 现在我们已经了解了`cv2.grabCut`函数，包括它的参数和返回值，让我们继续将 GrabCut 应用于一个示例计算机视觉项目。
 
 ### 配置您的开发环境
 
-按照我的 *[pip install opencv](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)* 教程(包含 Ubuntu、macOS 和 Raspbian 的说明)，您现在可以使用包含 OpenCV 的 Python 虚拟环境来设置您的系统。
+按照我的 *[pip install opencv](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)* 教程（包含 Ubuntu、macOS 和 Raspbian 的说明），您现在可以使用包含 OpenCV 的 Python 虚拟环境来设置您的系统。
 
 请注意 [PyImageSearch 不推荐也不支持 Windows 用于计算机视觉和深度学习开发](https://pyimagesearch.com/faqs/single-faq/can-you-help-me-do-___-on-windows/)。
 
 ### 项目结构
 
-在我们继续之前，使用今天教程的 ***【下载】*** 部分。与这篇博文相关的 zip 文件。从那里，让我们用`tree`命令直接在终端中检查文件和文件夹的布局:
+在我们继续之前，使用今天教程的 ***【下载】*** 部分。与这篇博文相关的 zip 文件。从那里，让我们用`tree`命令直接在终端中检查文件和文件夹的布局：
 
 ```py
 $ tree --dirsfirst
 .
 ├── images
-│   ├── adrian.jpg
-│   ├── lighthouse.png
-│   └── lighthouse_mask.png
+│   ├── adrian.jpg
+│   ├── lighthouse.png
+│   └── lighthouse_mask.png
 ├── grabcut_bbox.py
 └── grabcut_mask.py
 
 1 directory, 5 files
 ```
 
-使用这两个 Python 脚本，我们将学习如何使用两种方法执行 GrabCut(边界框初始化与遮罩初始化)。在下一节中，我们将从包围盒方法开始。
+使用这两个 Python 脚本，我们将学习如何使用两种方法执行 GrabCut（边界框初始化与遮罩初始化）。在下一节中，我们将从包围盒方法开始。
 
-### 使用 OpenCV 的 GrabCut:使用边界框初始化
+### 使用 OpenCV 的 GrabCut：使用边界框初始化
 
-让我们开始用 OpenCV 实现 GrabCut 我们将从回顾边界框实现方法开始。
+让我们开始用 OpenCV 实现 GrabCut。我们将从回顾边界框实现方法开始。
 
-这里，我们将指定要在图像中分割的对象的边界框。边界框可以通过以下方式生成:
+这里，我们将指定要在图像中分割的对象的边界框。边界框可以通过以下方式生成：
 
-*   手动检查图像并标记边界框的 *(x，y)*-坐标
-*   应用哈尔级联
-*   利用 HOG +线性 SVM 检测目标
-*   利用基于深度学习的对象检测器，如更快的 R-CNN、SSDs、YOLO 等。
+- 手动检查图像并标记边界框的 *(x，y)*-坐标
+- 应用哈尔级联
+- 利用 HOG + 线性 SVM 检测目标
+- 利用基于深度学习的对象检测器，如更快的 R-CNN、SSDs、YOLO 等
 
 **只要算法生成了包围盒，就可以配合 GrabCut 使用。**
 
-出于我们今天演示脚本的目的，我们将手动*定义边界框 *(x，y)*-坐标(即，而不是应用自动对象检测器)。*
+出于我们今天演示脚本的目的，我们将手动*定义边界框 *(x，y)*-坐标（即，而不是应用自动对象检测器）。*
 
- *现在我们来看看 GrabCut 的包围盒初始化方法。
+现在我们来看看 GrabCut 的包围盒初始化方法。
 
-打开一个新文件，将其命名为`grabcut_bbox.py`，并插入以下代码:
+打开一个新文件，将其命名为`grabcut_bbox.py`，并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -126,9 +128,9 @@ ap.add_argument("-c", "--iter", type=int, default=10,
 args = vars(ap.parse_args())
 ```
 
-我们从选择的导入开始这个脚本，即 OpenCV 和 NumPy(其余的构建在 Python 中)。请参考上面的*“配置您的开发环境”*部分，在您的系统上安装 Python、OpenCV 和相关软件。
+我们从选择的导入开始这个脚本，即 OpenCV 和 NumPy（其余的构建在 Python 中）。请参考上面的*“配置您的开发环境”*部分，在您的系统上安装 Python、OpenCV 和相关软件。
 
-我们的脚本处理两个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/):
+我们的脚本处理两个[命令行参数](https://pyimagesearch.com/2018/03/12/python-argparse-command-line-arguments/)：
 
 ```py
 # load the input image from disk and then allocate memory for the
@@ -197,10 +199,10 @@ outputMask = (outputMask * 255).astype("uint8")
 output = cv2.bitwise_and(image, image, mask=outputMask)
 ```
 
-这里我们产生了两种可视化效果:
+这里我们产生了两种可视化效果：
 
-1.  GrabCut 输出掩码
-2.  输出图像(背景被遮挡)
+1. GrabCut 输出掩码
+2. 输出图像（背景被遮挡）
 
 ```py
 # show the input image followed by the mask and output generated by
@@ -217,7 +219,7 @@ cv2.waitKey(0)
 
 首先使用这篇博文的 ***【下载】*** 部分下载源代码和示例图片。
 
-从那里，打开一个终端，并执行以下命令:
+从那里，打开一个终端，并执行以下命令：
 
 ```py
 $ python grabcut_bbox.py
@@ -228,35 +230,35 @@ $ python grabcut_bbox.py
 [INFO] showing mask for 'Probable Foreground'
 ```
 
-在*左侧，*您可以看到原始输入图像，而在*右侧，*您可以看到同一张脸，在脸/脖子区域周围绘制了一个边界框(该边界框对应于`grabcut_bbox.py`脚本中的`rect`变量)。
+在*左侧，*您可以看到原始输入图像，而在*右侧，*您可以看到同一张脸，在脸/脖子区域周围绘制了一个边界框（该边界框对应于`grabcut_bbox.py`脚本中的`rect`变量）。
 
 我们的目标是使用 GrabCut 和 OpenCV 从上面的图像中自动分割出面部和颈部区域。
 
-接下来，你可以从第 45-60 行看到我们的输出，在这里我们可视化了明确的和可能的背景和前景分割:
+接下来，你可以从第 45-60 行看到我们的输出，在这里我们可视化了明确的和可能的背景和前景分割：
 
-最后，我们有 GrabCut 本身的输出:
+最后，我们有 GrabCut 本身的输出：
 
 在左边的*，*是我们的原始输入图像。
 
 右边的*和*显示的是 GrabCut 生成的输出蒙版，而*底部的*显示的是将蒙版应用到输入图像的输出——**注意我的脸部和颈部区域是如何通过 GrabCut 干净地分割和提取的。**
 
-### 使用 OpenCV 的 GrabCut:使用掩码初始化
+### 使用 OpenCV 的 GrabCut：使用掩码初始化
 
 之前，我们学习了如何使用边界框初始化 OpenCV 的 GrabCut——但是实际上还有第二个*方法来初始化 grab cut。*
 
 **使用遮罩，我们可以提供图像中对象的*近似*分割。** GrabCut 然后可以迭代地应用图切割来改进分割，并从图像中提取前景。
 
-这些掩码可以通过以下方式生成:
+这些掩码可以通过以下方式生成：
 
-*   在 Photoshop、GIMP 等照片编辑软件中手动创建。
-*   应用基本的图像处理操作，例如阈值处理、边缘检测、轮廓滤波等。
-*   利用基于深度学习的分段网络(例如，屏蔽 R-CNN 和 U-Net)
+- 在 Photoshop、GIMP 等照片编辑软件中手动创建。
+- 应用基本的图像处理操作，例如阈值处理、边缘检测、轮廓滤波等。
+- 利用基于深度学习的分段网络（例如，屏蔽 R-CNN 和 U-Net）
 
 如何生成遮罩与 GrabCut 无关。只要你有一个近似图像中对象分割的遮罩，*你就可以使用 GrabCut 来进一步改善分割。*
 
 让我们看看 GrabCut with mask 初始化是如何工作的。
 
-打开项目目录结构中的`grabcut_mask.py`文件，并插入以下代码:
+打开项目目录结构中的`grabcut_mask.py`文件，并插入以下代码：
 
 ```py
 # import the necessary packages
@@ -279,7 +281,10 @@ ap.add_argument("-c", "--iter", type=int, default=10,
 args = vars(ap.parse_args())
 ```
 
-同样，我们最著名的进口产品是 OpenCV 和 NumPy。如果您需要设置系统来执行 GrabCut with mask 初始化，请遵循*“配置您的开发环境”*部分的说明。
+
+
+
+同样，我们最著名的进口产品是`OpenCV`和`NumPy`。如果您需要设置系统来执行`GrabCut with mask`初始化，请遵循“配置您的开发环境”部分的说明。
 
 ```py
 # load the input image and associated mask from disk
@@ -366,9 +371,9 @@ cv2.waitKey(0)
 
 ### 屏蔽 GrabCut 结果
 
-我们现在准备使用 OpenCV 和 GrabCut 通过遮罩初始化来分割图像。
+我们现在准备使用`OpenCV`和`GrabCut`通过遮罩初始化来分割图像。
 
-首先使用本教程的 ***【下载】*** 部分下载源代码和示例图像。
+首先使用本教程的**【下载】**部分下载源代码和示例图像。
 
 从那里，打开一个终端，并执行以下命令:
 
@@ -383,7 +388,7 @@ $ python grabcut_mask.py
 
 在左边的*，*你可以看到我们的原始输入图像。在*右侧*你可以看到通过屏蔽初始化应用 GrabCut 的输出。
 
-右边*的图像显示了与灯塔相关的遮罩。为了这篇博文/例子，我在 Photoshop 中手工创建了这个蒙版；然而，这里可以使用任何能够产生掩模的算法(例如通过阈值处理、边缘检测、轮廓的基本图像处理；基于深度学习的细分；等等。)**注意蒙版/分割不是很“干净”——我们可以很容易地看到背景的蓝天“漏”进了我们的蒙版。***
+右边*的图像显示了与灯塔相关的遮罩。为了这篇博文/例子，我在 Photoshop 中手工创建了这个蒙版；然而，这里可以使用任何能够产生掩模的算法(例如通过阈值处理、边缘检测、轮廓的基本图像处理；基于深度学习的细分；等等。)**注意蒙版/分割不是很“干净”——我们可以很容易地看到背景的蓝天“漏”进了我们的蒙版。**
 
 从那里，我们可以分别想象背景和前景的确定和可能的遮罩:
 
@@ -411,11 +416,12 @@ GrabCut 是我最喜欢的计算机视觉算法之一，但它并不完美。
 
 ## 摘要
 
-在本教程中，您学习了如何使用 OpenCV 和 GrabCut 算法来执行前景分割和提取。
+在本教程中，您学习了如何使用`OpenCV`和`GrabCut`算法来执行前景分割和提取。
 
 GrabCut 算法通过`cv2.grabCut`函数在 OpenCV 中实现，并且可以通过以下任一方式初始化:
 
 1.  一个边界框，指定要在输入图像中分割的对象的位置
+
 2.  近似图像中对象的像素位置的遮罩
 
 GrabCut 算法采用边界框/遮罩，然后迭代地逼近前景和背景。
@@ -424,4 +430,4 @@ GrabCut 算法采用边界框/遮罩，然后迭代地逼近前景和背景。
 
 在未来的教程中，我将向您展示如何做到这一点。
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！*****
+**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***

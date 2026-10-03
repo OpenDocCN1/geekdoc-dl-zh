@@ -1,3 +1,4 @@
+
 # 用 R 中的例子剖析单向方差分析和协方差分析
 
 > 原文：<https://pub.towardsai.net/dissecting-1-way-anova-and-ancova-with-examples-in-r-a3a7da83d742?source=collection_archive---------1----------------------->
@@ -335,16 +336,22 @@ medium.com](https://medium.com/codex/complete-details-of-simple-logistic-regress
 
 ### 学习比任何付费课程更多的可视化功能和技术
 
-towardsdatascience.com](https://towardsdatascience.com/an-ultimate-data-visualization-course-in-python-for-free-12a5da0a517b) [](https://towardsdatascience.com/detailed-guide-to-multiple-linear-regression-model-assessment-and-inference-in-r-146845067aa3) [## 多元线性回归模型、评估和推理的详细指南
+
+
+[## 多元线性回归模型、评估和推理的详细指南
 
 ### 模型开发、解释、方差计算、f 检验和 t 检验
 
-towardsdatascience.com](https://towardsdatascience.com/detailed-guide-to-multiple-linear-regression-model-assessment-and-inference-in-r-146845067aa3) [](https://towardsdatascience.com/a-complete-beginners-guide-to-data-visualization-in-ggplot2-121f1eee23cd) [## ggplot2 中数据可视化的完全初学者指南
+[towardsdatascience.com](https://towardsdatascience.com/detailed-guide-to-multiple-linear-regression-model-assessment-and-inference-in-r-146845067aa3)
+
+[## ggplot2 中数据可视化的完全初学者指南
 
 ### 这是一个丰富的图书馆。今天就开始使用吧
 
-towardsdatascience.com](https://towardsdatascience.com/a-complete-beginners-guide-to-data-visualization-in-ggplot2-121f1eee23cd) [](https://towardsdatascience.com/a-complete-k-mean-clustering-algorithm-from-scratch-in-python-step-by-step-guide-1eb05cdcd461) [## Python 中从头开始的完整 K 均值聚类算法:分步指南
+[towardsdatascience.com](https://towardsdatascience.com/a-complete-beginners-guide-to-data-visualization-in-ggplot2-121f1eee23cd)
+
+[## Python 中从头开始的完整 K 均值聚类算法:分步指南
 
 ### 还有，如何使用 K 均值聚类算法对图像进行降维
 
-towardsdatascience.com](https://towardsdatascience.com/a-complete-k-mean-clustering-algorithm-from-scratch-in-python-step-by-step-guide-1eb05cdcd461)
+[towardsdatascience.com](https://towardsdatascience.com/a-complete-k-mean-clustering-algorithm-from-scratch-in-python-step-by-step-guide-1eb05cdcd461)

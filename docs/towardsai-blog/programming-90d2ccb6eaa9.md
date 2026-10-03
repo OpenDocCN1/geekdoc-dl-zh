@@ -1,3 +1,4 @@
+
 # Fastai 课程第 4 章 Linux 问答
 
 > 原文：<https://pub.towardsai.net/programming-90d2ccb6eaa9?source=collection_archive---------3----------------------->
@@ -13,12 +14,12 @@
 教科书的第四章概述了培训过程。它提供了测量损失、计算梯度和更新权重的详细介绍。它还涵盖了训练过程的一些机制，包括张量运算，激活函数，损失函数，优化函数和学习率。
 
 > 我们花了很多周时间写问卷。这样做的原因是，因为我们试图思考我们希望你从每一章中学到什么。因此，如果您先阅读调查问卷，您可以了解我们认为您在继续下一章之前应该了解的内容，因此，请确保在继续下一章之前完成调查问卷。
-> 
+
 > —杰瑞米·霍华德，Fast.ai
 
 ## 1.灰度图像在计算机上是如何表现的？彩色图像怎么样？
 
-G *rayscale 图像*是具有一个通道的图像，表示为二维矩阵。它包含表示图像中每个像素的光强度的像素值，其中 0 是黑色像素，255 是白色像素，所有介于两者之间的值是不同深浅的灰色像素。
+*灰度图像*是具有一个通道的图像，表示为二维矩阵。它包含表示图像中每个像素的光强度的像素值，其中 0 是黑色像素，255 是白色像素，所有介于两者之间的值是不同深浅的灰色像素。
 
 *彩色图像*是具有三个通道的图像，表示为三维矩阵。它包含三个二维矩阵，这些矩阵包含代表图像中每个像素的颜色强度的像素值。其中每个矩阵是红色、绿色和蓝色的不同色调。
 
@@ -32,7 +33,7 @@ G *rayscale 图像*是具有一个通道的图像，表示为二维矩阵。它�
 
 ## 4.什么是列表理解？现在创建一个从列表中选择奇数并将它们加倍的函数。
 
-*List Comprehension* 是 Python 中用于从现有列表创建列表的语法。它通过对现有列表中的每个项目执行操作来创建新列表。它还包含三个部分，包括表达式、for-loop 和方括号中声明的可选 if-condition。
+*列表理解*是 Python 中用于从现有列表创建列表的语法。它通过对现有列表中的每个项目执行操作来创建新列表。它还包含三个部分，包括表达式、for 循环和方括号中声明的可选 if 条件。
 
 ## 5.什么是秩 3 张量？
 
@@ -155,7 +156,8 @@ parameters = sum(inputs * weights) + bias
 *@* 是 Python 中用来在两个数组之间执行矩阵乘法的运算符。它执行与 NumPy 库中的 matmul 函数相同的操作。它还使得矩阵公式更容易阅读，这使得专家和非专家都更容易使用。
 
 ```
-np.matmul(np.matmul(np.matmul(A, B), C), D)A @ B @ C @ D
+np.matmul(np.matmul(np.matmul(A, B), C), D)
+A @ B @ C @ D
 ```
 
 ## 30.逆向方法是做什么的？
@@ -189,7 +191,7 @@ for _ in range(epochs):
     prediction = model(x_batch, parameters)
     loss = loss(prediction, label)
     loss.backward()
-    for parameterin parameters:
+    for parameter in parameters:
         parameter.grad.data += learning_rate * parameter.grad.data
         parameter.grad.data = None
 ```
@@ -210,9 +212,9 @@ output = activation_function(parameters)
 
 ## 36.F.relu 和 nn 有什么区别？ReLU？
 
-F.relu 是 PyTorch 中使用的一个函数，用于将校正的线性单位函数应用于在类中手动定义的模型中的图层。它必须在人工神经网络的类中手动定义，其中层和功能被定义为类属性。它也做与神经网络相同的事情。用顺序模块构建模型的 ReLU 类。
+`F.relu`是 PyTorch 中使用的一个函数，用于将校正的线性单位函数应用于在类中手动定义的模型中的图层。它必须在人工神经网络的类中手动定义，其中层和功能被定义为类属性。它也做与神经网络相同的事情。用顺序模块构建模型的`ReLU`类。
 
-nn。ReLU 是 PyTorch 中使用的一个类，用于将修正的线性单位函数应用于使用顺序模块定义的模型中的层。它必须与代表构建人工神经网络的层和功能的其他顺序模块一起使用。它也做与 F.relu 函数相同的事情，通过定义类来构建模型。
+`nn.ReLU`是 PyTorch 中使用的一个类，用于将修正的线性单位函数应用于使用顺序模块定义的模型中的层。它必须与代表构建人工神经网络的层和功能的其他顺序模块一起使用。它也做与`F.relu`函数相同的事情，通过定义类来构建模型。
 
 ## 37.通用逼近定理表明，只要使用一个非线性项，任何函数都可以被逼近到所需的程度。那么，为什么我们通常使用更多呢？
 
@@ -240,31 +242,42 @@ nn。ReLU 是 PyTorch 中使用的一个类，用于将修正的线性单位函�
 
 本文是帮助您设置开始使用人工智能、机器学习和深度学习所需的一切的系列文章的一部分。它包含扩展的指南，提供术语和命令的定义，帮助您了解正在发生的事情。它还包含简明指南，提供说明和屏幕截图，帮助您更快获得结果。
 
-```
-**Linux:**
-01\. [Install and Manage Multiple Python Versions](https://medium.com/p/916990dabe4b)
-02\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/cd5b3a4f824)
-03\. [Install the Jupyter Notebook Server](https://medium.com/p/b2c14c47b446)
-04\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/1556c8655506)
-05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/765678fcb4fb)**WSL2:**
-01\. [Install Windows Subsystem for Linux 2](https://medium.com/p/cbdd835612fb)
-02\. [Install and Manage Multiple Python Versions](https://medium.com/p/1131c4e50a58)
-03\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/9800abd74409) 
-04\. [Install the Jupyter Notebook Server](https://medium.com/p/7c96b3705df1)
-05\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/3e6bf456041b)
-06\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/612240cb8c0c)
-07\. [Install Ubuntu Desktop With a Graphical User Interface](https://medium.com/p/95911ee2997f) (Bonus)**Windows 10:**
-01\. [Install and Manage Multiple Python Versions](https://medium.com/p/c90098d7ba5a)
-02\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/55febc19b58)
-03\. [Install the Jupyter Notebook Server](https://medium.com/p/e8f3e9436044)
-04\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/5c189856479)
-05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/23c34b2baf12)**Mac:** 01\. [Install and Manage Multiple Python Versions](https://medium.com/p/ca01a5e398d4)
-02\. [Install the Jupyter Notebook Server](https://medium.com/p/2a276f679e0)
-03\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/e3de97491b3a)
-04\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/2b2353d7bcc3)
-```
 
-## 词汇表:
+
+**Linux:**
+
+01. [Install and Manage Multiple Python Versions](https://medium.com/p/916990dabe4b)
+02. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/cd5b3a4f824)
+03. [Install the Jupyter Notebook Server](https://medium.com/p/b2c14c47b446)
+04. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/1556c8655506)
+05. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/765678fcb4fb)
+
+**WSL2:**
+
+01. [Install Windows Subsystem for Linux 2](https://medium.com/p/cbdd835612fb)
+02. [Install and Manage Multiple Python Versions](https://medium.com/p/1131c4e50a58)
+03. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/9800abd74409)
+04. [Install the Jupyter Notebook Server](https://medium.com/p/7c96b3705df1)
+05. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/3e6bf456041b)
+06. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/612240cb8c0c)
+07. [Install Ubuntu Desktop With a Graphical User Interface](https://medium.com/p/95911ee2997f) (Bonus)
+
+**Windows 10:**
+
+01. [Install and Manage Multiple Python Versions](https://medium.com/p/c90098d7ba5a)
+02. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/55febc19b58)
+03. [Install the Jupyter Notebook Server](https://medium.com/p/e8f3e9436044)
+04. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/5c189856479)
+05. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/23c34b2baf12)
+
+**Mac:**
+
+01. [Install and Manage Multiple Python Versions](https://medium.com/p/ca01a5e398d4)
+02. [Install the Jupyter Notebook Server](https://medium.com/p/2a276f679e0)
+03. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/e3de97491b3a)
+04. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/2b2353d7bcc3)
+
+## 词汇表
 
 *平均绝对误差(MAE)* 是用于衡量模型性能的损失函数。它计算预测值和实际值之差的绝对值的平均值。它还应该为训练集和测试集产生相似的分数，其中较低的分数表示更好的拟合，较大的分数差距表示过度拟合。
 
@@ -279,10 +292,13 @@ nn。ReLU 是 PyTorch 中使用的一个类，用于将修正的线性单位函�
 ![](img/a042b30c7477a4e24c508b6120057ad1.png)
 
 *分类准确度(Accuracy)* 是机器学习中使用的一种评估指标，用于衡量模型正确的频率。它可以通过将正确预测的数量(包括真阳性和真阴性)除以预测的总数(包括真阳性、真阴性、假阳性和假阴性)来计算。
+
 [ [返回](#35cd)
 
 *损失函数*是机器学习中使用的一个函数，用于评估模型的执行情况。当模型做出稍微好一点的预测时，它计算随着参数调整而变化的损失，以产生稍微好一点的损失。它还用于计算在训练过程中更新参数所需的梯度。
+
 [ [返回](#35cd)
 
 *Sigmoid* 是一个激活函数，用于预测二元和多标签分类问题中的概率。它将输入值转换为介于 0.0 和 1.0 之间的输出值，其中大数变为 1.0，负数变为 0.0。它还可以在非互斥输出上以高精度分别预测每个概率，但它会导致梯度消失。
+
 [返回](#3098)

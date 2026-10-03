@@ -1,10 +1,3 @@
-<!--yml
-
-类别：未分类
-
-日期：2024-07-01 18:18:16
-
--->
 
 # 成功的自动生成文档秘诀：ezyang 的博客
 
@@ -14,21 +7,16 @@
 
 我解释了莫斯的具体反对意见（除了断言它们“毫无价值”外）如下：
 
-1.  它们通常不包含你正在寻找的信息（*“At best it’s a slightly improved version of simply browsing through the source”*），
-
-1.  它们冗长（*“good for is filling printed pages when contracts dictate delivery of a certain number of pages of documentation”*），
-
-1.  作者们跳过了“写作”部分（*“There’s no substitute for documentation written...”*），
-
-1.  作者们跳过了“组织”部分（*“...organized...”*），
-
-1.  作者们跳过了“编辑”部分（*“...and edited by hand.”*），
-
-1.  它给了有文档的错觉（*“...it lets maintainers fool themselves into thinking they have documentation”*）。
+1. 它们通常不包含你正在寻找的信息（*“At best it’s a slightly improved version of simply browsing through the source”*）
+2. 它们冗长（*“good for is filling printed pages when contracts dictate delivery of a certain number of pages of documentation”*）
+3. 作者们跳过了“写作”部分（*“There’s no substitute for documentation written...”*）
+4. 作者们跳过了“组织”部分（*“...organized...”*）
+5. 作者们跳过了“编辑”部分（*“...and edited by hand.”*）
+6. 它给了有文档的错觉（*“...it lets maintainers fool themselves into thinking they have documentation”*）
 
 因此，成功自动生成文档的*秘密*是：
 
-记住你的受众。
+**记住你的受众。**
 
 毫无疑问，亲爱的读者，你正在挑眉看着我，心里想着，“当然你应该记住你的受众；这是他们在任何写作课程中总是教你的。你没有告诉我们任何有用的东西！”所以，让我详细说明一下。
 
@@ -42,13 +30,13 @@
 
 因此，我为自己设立了这两条规则：
 
-1.  写代码后立即撰写文档不是必须的（还不如不写）。
+1. 写代码后立即撰写文档不是必须的（还不如不写）。
 
-    像许多使用高级语言的人一样，我喜欢用代码来原型化 API 设计。我会写一些东西，试着使用它，根据我的用例进行修改，再写一些，最终我既有了可工作的代码又有了可行的设计。如果我在原型设计时没有写文档，那也没关系，但当这一切结束时，我需要写文档（希望在代码还在我活跃的思维空间中）。在最后写文档的行为有助于最终确定 API，并可以提出最后的触及点。我还使用我的工具链告诉我何时留下了未记录的代码（使用 Sphinx 时，这是使用`coverage`插件）。
+   像许多使用高级语言的人一样，我喜欢用代码来原型化 API 设计。我会写一些东西，试着使用它，根据我的用例进行修改，再写一些，最终我既有了可工作的代码又有了可行的设计。如果我在原型设计时没有写文档，那也没关系，但当这一切结束时，我需要写文档（希望在代码还在我活跃的思维空间中）。在最后写文档的行为有助于最终确定 API，并可以提出最后的触及点。我还使用我的工具链告诉我何时留下了未记录的代码（使用 Sphinx 时，这是使用`coverage`插件）。
 
-1.  在撰写文档时，不断查看最终用户将看到的输出。
+2. 在撰写文档时，不断查看最终用户将看到的输出。
 
-    当你编辑任何包含格式的文本时，可能会有一个写作/预览的循环。这个循环应该延续到文档块中：你编辑你的文档块，运行你的文档构建脚本，然后在浏览器中查看结果。如果输出美观的话会很有帮助！这也意味着你的文档工具链应该智能地处理你做出的更改并重新编译所需的内容。检查最终用户会看到的内容有助于让你保持正确的心态，并且迫使你承认，“是的，这些文档实际上并不可接受。”
+   当你编辑任何包含格式的文本时，可能会有一个写作/预览的循环。这个循环应该延续到文档块中：你编辑你的文档块，运行你的文档构建脚本，然后在浏览器中查看结果。如果输出美观的话会很有帮助！这也意味着你的文档工具链应该智能地处理你做出的更改并重新编译所需的内容。检查最终用户会看到的内容有助于让你保持正确的心态，并且迫使你承认，“是的，这些文档实际上并不可接受。”
 
 *我的自动文档生成器产生的输出冗长且杂乱无章！* 我一般发现 Python 或 Haskell 生成的自动化文档比 Java 或 C++生成的文档更易阅读。这些语言的主要区别在于 Python 和 Haskell 将它们的模块组织到文件中；因此，使用这些语言的程序员更容易记住模块文档块！
 

@@ -1,8 +1,10 @@
+
+
 # Plotly 条形图的提示和技巧
 
 > 原文：<https://pub.towardsai.net/tips-and-tricks-for-plotly-bar-chart-71261391c57b?source=collection_archive---------0----------------------->
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 一步一步的条形图和可视化指南。让您的工作变得简单的提示和技巧。
 
@@ -87,19 +89,19 @@ df_movie = dff[dff['type']=='Movie'][['rating', 'type']].rename(columns={'type':
 
 为每个有收视率的电视节目和电影制作数据框。
 
-选择带有分级的**类型=电视节目**的数据，并将该列重命名为“tv_show”。df_tv_show 看起来像这样
+选择带有分级的`type=电视节目`的数据，并将该列重命名为`tv_show`。`df_tv_show`看起来像这样
 
 ![](img/41310fa6f9bc0ff803260d6ad8e4c2e0.png)
 
-df_tv_show 数据帧
+`df_tv_show`数据帧
 
-选择带有评级的**类型=电影**的数据，并将该列重命名为“电影”。df_movie 看起来像这样
+选择带有评级的`type=电影`的数据，并将该列重命名为`movie`。`df_movie`看起来像这样
 
 ![](img/87cff88f41c07b11fb2a9c0a89d5f668.png)
 
-df_movie 的数据帧
+`df_movie`的数据帧
 
-现在让我们找出 df_tv_show 和 df_movie 中 rating 的值计数。
+现在让我们找出`df_tv_show`和`df_movie`中`rating`的值计数。
 
 ```
 # 2.
@@ -111,13 +113,13 @@ df_tv_show['rating'] *= -1df_movie = df_movie.rating.value_counts()
 df_movie = pd.DataFrame(df_movie).reset_index().rename(columns={'index':'movie'})
 ```
 
-找出分级的值计数后，将列重命名为 tv_show。我们希望建立一个双向条形图，因此其中一个*‘类型’*必须设置负 x 轴上的评级值。让我们创建一个新的列 rating_final，其中用 rating 的原始值乘以(-1)。
+找出分级的值计数后，将列重命名为`tv_show`。我们希望建立一个双向条形图，因此其中一个`type`必须设置负 x 轴上的评级值。让我们创建一个新的列`rating_final`，其中用`rating`的原始值乘以(-1)。
 
-df_tv_show 的数据是这样的。
+`df_tv_show`的数据是这样的。
 
 ![](img/da9c23bcb0c5c37f9044ddf87318db83.png)
 
-找出分级的值计数后，将列重命名为电影。df_movie 的数据是这样的。
+找出分级的值计数后，将列重命名为`movie`。`df_movie`的数据是这样的。
 
 ![](img/4d5042114b190ce6ece55ed283886db0.png)
 
@@ -140,16 +142,21 @@ fig.append_trace(go.Bar(x=df_movie.rating, y=df_movie.movie,
                         name='Movie', marker_color='#b20710'), 1, 2)
 ```
 
-制作 2 个柱状图的支线剧情，一个柱状图有 df_tv_show，另一个有 df_movie。
+制作 2 个柱状图的支线剧情，一个柱状图有`df_tv_show`，另一个有`df_movie`。
 
 **参数:**
 
-*   **shared_yaxis= True:** 做双向条形图；条形图需要共享 y 轴
-*   **horizontal_spacing=0:** 两个条形图之间的间距应为 0。如果您希望两个条形图之间有间隔，请在此参数中指定值。
-*   **方向:**我们可以看到条形图有两种形式，一种是水平的，另一种是垂直的
-*   **text:** 我们在条上看到的值与“text”参数一起显示。
-*   **名称:**指定图例(电影、电视剧)的名称
-*   **marker_color:** 您可以为条形指定任何想要的颜色。
+*   `shared_yaxis=True`: 做双向条形图；条形图需要共享 y 轴
+
+*   `horizontal_spacing=0`: 两个条形图之间的间距应为 0。如果您希望两个条形图之间有间隔，请在此参数中指定值。
+
+*   `orientation`: 我们可以看到条形图有两种形式，一种是水平的，另一种是垂直的
+
+*   `text`: 我们在条上看到的值与`text`参数一起显示。
+
+*   `name`: 指定图例(电影、电视剧)的名称
+
+*   `marker_color`: 您可以为条形指定任何想要的颜色。
 
 关于参数的更多细节，请看这个博客。
 
@@ -190,13 +197,16 @@ fig.update_yaxes(showgrid=False, categoryorder='total ascending',
 
 ## 给图表加上适当的标题。
 
-*   大多数时候，人们会使用一个非常简单的标题，比如“**类型与评级”**这个标题没有错，但是拥有一个自动告诉你图表的**标题**是非常关键的一步。
-*   我们这里用的标题是**‘网飞收视率最高的电视节目或电影是哪部？’这个标题自动告诉我们，下面的图表将是电视节目和电影之间的收视率比较，此外，它还指出，我们正在寻找的数据来自网飞。**
+*   大多数时候，人们会使用一个非常简单的标题，比如`类型与评级`这个标题没有错，但是拥有一个自动告诉你图表的`标题`是非常关键的一步。
+
+*   我们这里用的标题是`网飞收视率最高的电视节目或电影是哪部？`这个标题自动告诉我们，下面的图表将是电视节目和电影之间的收视率比较，此外，它还指出，我们正在寻找的数据来自网飞。
 
 ## 向栏中添加文本
 
 *   什么时候你应该把文本添加到工具条上，这取决于使用情况。
+
 *   当我们比较电视节目和电影的收视率时，让我们举一个上面图表中的例子。在电视节目中，“R”级确实有价值，而“PG-13”、“PG”等没有任何价值。观众可能看不到这个信息，因为它的价值很小，这就是为什么在条上设置文本很重要。
+
 *   此外，很容易比较电视节目和电影与收视率的并排栏。
 
 ## 向图表添加注释
@@ -206,8 +216,11 @@ fig.update_yaxes(showgrid=False, categoryorder='total ascending',
 ## 为条形图、标题和批注上的文本设置不同的颜色。
 
 *   你应该始终遵循这条规则:
+
 *   标题:标题的字体应该总是大一些
-*   **条上的文本:**条上的文本应该总是比图表的主标题小。
+
+*   `条上的文本`:条上的文本应该总是比图表的主标题小。
+
 *   通过使用这个规则，你制作的图表会看起来很好，所以总是遵循这个关于标题、注释和条上文本的规则。
 
 如果你觉得这篇文章有用，请喜欢它。
@@ -218,4 +231,5 @@ fig.update_yaxes(showgrid=False, categoryorder='total ascending',
 
 您可以通过以下社交媒体平台联系我。
 
-## [LinkedIn](https://www.linkedin.com/in/kashish-rastogi-3a8b4119a)|[ka ggle](https://www.kaggle.com/kashishrastogi)|[Tableau](https://public.tableau.com/app/profile/kashish.rastogi)|[Medium](https://kashishrastogi2000.medium.com/)|[Analytics vid hya](https://www.analyticsvidhya.com/blog/author/kashish1/)
+## [LinkedIn](https://www.linkedin.com/in/kashish-rastogi-3a8b4119a)|[Kaggle](https://www.kaggle.com/kashishrastogi)|[Tableau](https://public.tableau.com/app/profile/kashish.rastogi)|[Medium](https://kashishrastogi2000.medium.com/)|[Analytics vidhya](https://www.analyticsvidhya.com/blog/author/kashish1/)
+

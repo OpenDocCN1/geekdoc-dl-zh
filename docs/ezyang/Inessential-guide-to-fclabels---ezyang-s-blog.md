@@ -1,10 +1,4 @@
-<!--yml
 
-类别：未分类
-
-日期：2024-07-01 18:18:21
-
--->
 
 # fclabels 的非必需指南：ezyang 的博客
 
@@ -14,11 +8,9 @@
 
 *识别*。有三个显著特征：
 
-1.  类型签名中包含`:->`（“哦，看起来有点像函数箭头...但不是？好奇怪！”），
-
-1.  记录包含具有前导下划线的字段（与数据访问器约定使用尾随下划线不同），以及
-
-1.  一个`import Prelude hiding (id, (.), mod)`，用来自`Control.Category`的导入替换它们。
+1. 类型签名中包含`:->`（“哦，看起来有点像函数箭头...但不是？好奇怪！”），
+2. 记录包含具有前导下划线的字段（与数据访问器约定使用尾随下划线不同），以及
+3. 一个`import Prelude hiding (id, (.), mod)`，用来自`Control.Category`的导入替换它们。
 
 *解释类型*。*标签*由`r :-> a`表示，其中包含一个 getter`r -> a`和一个 setter`a -> r -> r`。在内部，包装的标签仅仅是一个*点*，一个由`r -> a`和`b -> r -> r`组成的结构，要求`a`等于`b`。（稍后我们将看到，点本身非常有用，但不适用于基本功能。）
 
@@ -26,21 +18,18 @@
 
 ```
 get fieldname record
-
 ```
 
 *设置记录字段*。
 
 ```
 set fieldname newval record
-
 ```
 
 *修改记录字段*。对于`fieldname :: f a :-> a`，`modifier`应具有类型`a -> a`。
 
 ```
 mod fieldname modifier record
-
 ```
 
 *访问、设置和修改子记录字段*。组合使用点运算符`(.)`进行组合，但不能使用 Prelude 中的那个，因为那个只适用于函数。这种组合被视为您正在组合 getter。
@@ -49,7 +38,6 @@ mod fieldname modifier record
 get (innerField . outerField) record
 set (innerField . outerField) newVal record
 mod (innerField . outerField) modifier record
-
 ```
 
 *访问器胜于应用程序*。您可以使用`fmapL`将访问器提升到应用程序上下文中。如果您的记录实际上是`Maybe r`（您可以将`r :-> a`转换为`Maybe r :-> Maybe a`），这将非常有用。
@@ -58,17 +46,14 @@ mod (innerField . outerField) modifier record
 
 *更有趣的视图*。请记住，点是一个 getter 和一个 setter，但它们不必是相同类型的。结合巧妙的应用实例，我们可以使用这一点逐步构建由多个标签组成的标签。结果看起来很像您在关系数据库上创建的视图。配方如下：
 
-1.  有生成类型的构造函数（例如`(,)`，元组构造函数），
-
-1.  对于生成类型的所有访问器（例如`fst`和`snd`），以及
-
-1.  您希望组合在一起的标签（比如`label1`和`label2`）。
+1. 有生成类型的构造函数（例如`(,)`，元组构造函数），
+2. 对于生成类型的所有访问器（例如`fst`和`snd`），以及
+3. 您希望组合在一起的标签（比如`label1`和`label2`）。
 
 使用`for`结合每个生成类型的访问器（2）和要访问该访问器的标签（3），将所有这些生成的点与生成类型的构造函数结合使用，即`<$>`和`<*>`，然后将其放入带有`Label`的标签中：
 
 ```
 (,) <$> fst `for` label1 <*> snd `for` label2
-
 ```
 
 令人惊讶的是，你将无法混淆放置访问器（2）的参数的方向；结果将无法通过类型检查！（详见*后记*中的更详细的论证。）
@@ -78,7 +63,6 @@ mod (innerField . outerField) modifier record
 ```
 (out <-> in) `iso` label :: r :-> b
 (in <-> out) `osi` label :: r :-> b
-
 ```
 
 如果`a != b`，其他方向将无法通过类型检查。
@@ -93,7 +77,6 @@ mod (innerField . outerField) modifier record
 label1 :: r -> a
 label2 :: r -> b
 (,) <$> fst `for` label1 <*> snd `for` label2 :: r :-> (a, b)
-
 ```
 
 我们考虑我们构建的点的类型，在与应用实例组合之前：
@@ -101,7 +84,6 @@ label2 :: r -> b
 ```
 fst `for` label1 :: Point Person (a, b) a
 snd `for` label2 :: Point Person (a, b) b
-
 ```
 
 我们有一个共享的应用函子`Point Person (a, b)`，如果我们将其视为`f`，显然：
@@ -111,7 +93,6 @@ snd `for` label2 :: Point Person (a, b) b
 fst `for` label1 :: f a
 snd `for` label2 :: f b
 (,) <$> fst `for` label1 <*> snd `for` label2 :: f (a, b)
-
 ```
 
 这等同于`Point Person (a, b) (a, b)`，这是一个有效的`Label`。
@@ -125,9 +106,9 @@ snd `for` label2 :: f b
 ```
 for :: (i -> o) -> (f :-> o) -> Point f i o
 for a b = dimap id a (unLabel b)
-
 ```
 
 好吧，我们对 getter 并没有做太多有趣的事情，但我们将`a :: (a, b) -> a`（在我们的例子中）映射到 setter `a -> f -> f`上。幸运的是（对于困惑的人来说），协变映射不会类型检查（`(a, b) != (f -> f)`），但是逆变映射会：`(a, b) -> f -> f`，这是一个新的 setter，接受`(a, b)`，正是我们从类型签名中期望的。
 
 因此，`for`设置了我们的 setter 和部分 getter，并且应用实例完成了我们的 getter 设置。
+

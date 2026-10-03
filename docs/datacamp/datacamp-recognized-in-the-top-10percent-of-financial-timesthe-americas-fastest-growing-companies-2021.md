@@ -1,3 +1,4 @@
+
 # DataCamp 被《金融时报》评为 2021 年美国增长最快的公司前 10%
 
 > 原文：<https://web.archive.org/web/20230101103227/https://www.datacamp.com/blog/datacamp-recognized-in-the-top-10percent-of-financial-timesthe-americas-fastest-growing-companies-2021>

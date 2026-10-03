@@ -1,3 +1,4 @@
+
 # 使用 Deoldify 和 Django API 在 IOS 应用程序中分割和着色图像
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/segmenting-and-colorizing-images-in-ios-app>
@@ -8,85 +9,37 @@
 
 API 将由在不同阶段处理输入图像的多个视图组成。后端服务的处理逻辑就像每个视图都是负责单个功能的嵌套微服务一样运行，从背景定制到背景灰度和旧图像着色。
 
-图像分割可以用各种技术完成，每种技术都有其优点和缺点:
+图像分割可以用各种技术完成，每种技术都有其优点和缺点：
 
 | 分割技术 | 描述 | 优势 | 不足之处 |
 | --- | --- | --- | --- |
-|  | 
+| 阈值分割 | 根据图像直方图峰值寻找特定阈值 | 最简单的方法。不需要以前的信息 | 空间细节考虑不周全，很大程度上取决于颜色变化和峰值 |
+| 边缘检测 | 应用间断检测技术 | 对物体间对比度好的图像表现很好 | 图像中有太多边缘时不适合 |
+| 区域分割 | 同质图像分割以找到特定区域 | 当相似性标准可以很容易地定义时有用 | 在时间和空间复杂度方面相当昂贵 |
+| 基于深度学习的分割 | 基于模拟的学习过程进行决策 | 神经网络架构，无需编写复杂程序 | 要求大量的训练数据 |
 
-根据图像直方图峰值寻找特定阈值
+有三种主要类型的图像分割：
 
- | 
+- **语义分割**：识别可训练对象类，*相应地分离*。
+- **实例分割**：检测每个对象类的实例数量。因此，它可以更准确地分离组件，并有助于将整个图像分解为多个标记区域，这些区域引用模型被训练的类别。
+- **全景分割**：语义和实例分割的统一版本。
 
-最简单的方法。不需要以前的信息
+我们还将看看最近的图像技术，这些技术可以准确地给旧的黑白照片上色。用于执行这种艺术任务的算法是特定的 [**生成对抗网络**【GANs】](/web/20221206013957/https://neptune.ai/blog/generative-adversarial-networks-gan-applications)的组合，这些网络生成与图像中存在的对象相匹配的精确颜色颜料。模型分割图像，并根据它们被训练的类别对每个像素进行着色。
 
- | 
-
-空间细节考虑不周全，很大程度上取决于颜色变化和峰值
-
- |
-|  | 
-
-应用间断检测技术
-
- | 
-
-对物体间对比度好的图像表现很好
-
- | 
-
-图像中有太多边缘时不适合
-
- |
-|  | 
-
-同质图像分割以找到特定区域
-
- | 
-
-当相似性标准可以很容易地定义时有用
-
- | 
-
-在时间和空间复杂度方面相当昂贵
-
- |
-|  | 
-
-基于模拟的学习过程进行决策
-
- | 
-
-神经网络架构，无需编写复杂程序
-
- | 
-
-要求大量的训练数据
-
- |
-
-有三种主要类型的图像分割:
-
-*   **语义分割**:识别可训练对象类，*相应地分离*。
-*   **实例分割**:检测每个对象类的实例数量。因此，它可以更准确地分离组件，并有助于将整个图像分解为多个标记区域，这些区域引用模型被训练的类别。
-*   **全景分割**:语义和实例分割的统一版本。
-
-我们还将看看最近的图像技术，这些技术可以准确地给旧的黑白照片上色。用于执行这种艺术任务的算法是特定的 [**生成对抗** **网络**【GANs】](/web/20221206013957/https://neptune.ai/blog/generative-adversarial-networks-gan-applications)的组合，这些网络生成与图像中存在的对象相匹配的精确颜色颜料。模型分割图像，并根据它们被训练的类别对每个像素进行着色。
-
-我们将使用的库是[去文件夹](https://web.archive.org/web/20221206013957/https://github.com/jantic/DeOldify#about-deoldify)。他们有一个配备齐全的 Github repo，里面有很多例子和教程，可以帮助你快速入门。
+我们将使用的库是[Deoldify](https://web.archive.org/web/20221206013957/https://github.com/jantic/DeOldify#about-deoldify)。他们有一个配备齐全的 Github repo，里面有很多例子和教程，可以帮助你快速入门。
 
 ![Deoldify example](img/699fe2ae36fb4f77d6fcd90a94eb62ba.png)
 
 *Deoldify example from their github repo | [Source](https://web.archive.org/web/20221206013957/https://github.com/jantic/DeOldify#about-deoldify)*
 
-对于本文，我们将讨论以下内容:
+对于本文，我们将讨论以下内容：
 
-*   关于图像分割的 DeepLab V3+的一些技术背景，
-*   使用 DeepLab-ResNet101 的 Pytorch 实现，
-*   测试 Deoldify 处理黑白图像并提出彩色版本，
-*   将所有模型包装在一个 API 中为它们服务，
-*   创建一个小的 IOS 应用程序来获取图像结果，
-*   结论。
+- 关于图像分割的 DeepLab V3+的一些技术背景，
+- 使用 DeepLab-ResNet101 的 Pytorch 实现，
+- 测试 Deoldify 处理黑白图像并提出彩色版本，
+- 将所有模型包装在一个 API 中为它们服务，
+- 创建一个小的 IOS 应用程序来获取图像结果，
+- 结论。
 
 你可以在我的 [Github repo](https://web.archive.org/web/20221206013957/https://github.com/aymanehachcham/Background-Customization) 中查看这个项目的全部代码。
 
@@ -98,11 +51,11 @@ API 将由在不同阶段处理输入图像的多个视图组成。后端服务�
 
 开发 DeepLab 的众多原因之一是它能够实现众多应用，例如在 Pixel 2 智能手机的人像模式功能中使用的[合成浅景深效果](https://web.archive.org/web/20221206013957/https://ai.googleblog.com/2017/10/portrait-mode-on-pixel-2-and-pixel-2-xl.html)。
 
-DeepLab V3+版本包括建立在 CNN 架构主干之上的模型，但该模型主要依赖于新引入的[阿特鲁空间金字塔池卷积](https://web.archive.org/web/20221206013957/https://arxiv.org/pdf/1706.05587.pdf) (ASPP)。总体结构呈现以下阶段:
+DeepLab V3+版本包括建立在 CNN 架构主干之上的模型，但该模型主要依赖于新引入的[阿特鲁空间金字塔池卷积](https://web.archive.org/web/20221206013957/https://arxiv.org/pdf/1706.05587.pdf) (ASPP)。总体结构呈现以下阶段：
 
-*   使用 CNN 主干提取图像特征。在我们的例子中，主干是 ResNet-101，它将识别和检测将被馈送到进一步阶段的掩模特征图。
-*   控制输出的大小，使语义信息不会丢失太多。
-*   在最后阶段，ASPP 对输出图像的不同像素进行分类，并通过 1×1 卷积层进行处理，以恢复正确的原始大小。
+- 使用 CNN 主干提取图像特征。在我们的例子中，主干是 ResNet-101，它将识别和检测将被馈送到进一步阶段的掩模特征图。
+- 控制输出的大小，使语义信息不会丢失太多。
+- 在最后阶段，ASPP 对输出图像的不同像素进行分类，并通过 1×1 卷积层进行处理，以恢复正确的原始大小。
 
 ## DeepLab-ResNet101 的 PyTorch 实现
 
@@ -114,22 +67,20 @@ DeepLab V3+版本包括建立在 CNN 架构主干之上的模型，但该模型�
 
 使用 *virtualenv* 或 *anaconda* 为项目创建一个虚拟环境，在其中您将安装所有需要的依赖项。请记住，我们将要测试的预训练版本是基于 GPU 的。
 
-1.下载安装 Anaconda: [网站](https://web.archive.org/web/20221206013957/https://docs.anaconda.com/anaconda/install/)
-
-2.创建您的虚拟环境:
+1. 下载安装 Anaconda：[网站](https://web.archive.org/web/20221206013957/https://docs.anaconda.com/anaconda/install/)
+2. 创建您的虚拟环境：
 
 ```py
 conda create --name seg_env python=3.6
-
 ```
 
-3.激活虚拟环境:
+3. 激活虚拟环境：
 
 ```py
 conda activate seg_env
 ```
 
-4.安装所需的库:
+4. 安装所需的库：
 
 ```py
 conda install pytorch torchvision cudatoolkit=10.2 -c pytorch
@@ -143,7 +94,7 @@ pip install Pillow=2.2.1
 
 ### 安装验证要求
 
-*   克隆 Deoldify Github repo 并安装 requirements.txt
+- 克隆 Deoldify Github repo 并安装 requirements.txt
 
 https://github.com/jantic/DeOldify.git
 
@@ -193,7 +144,7 @@ class SegmentationSample(Dataset):
         plt.figure()
 ```
 
-*   init 方法:获取 root_dir 和 image 文件，并将其转换为 Pillow image 对象，然后转换为 torch 张量。原始输入图像的像素值根据特定的平均值和标准值进行归一化。一旦所有的变换发生，我们就得到一个形状良好的量纲张量。因此，我们保证输入和模型维度完全匹配。
+- `init`方法：获取`root_dir`和`image`文件，并将其转换为 Pillow image 对象，然后转换为 torch 张量。原始输入图像的像素值根据特定的平均值和标准值进行归一化。一旦所有的变换发生，我们就得到一个形状良好的量纲张量。因此，我们保证输入和模型维度完全匹配。
 
 ### 创建 Python 包装器来服务 DeepLab 模型
 
@@ -231,64 +182,61 @@ class SemanticSeg(nn.Module):
         return model
 ```
 
-*   `forward(self, input: SegmentationSample)`:对采样图像输入进行推理，并返回张量预测。
-*   `load_model(self, pretrained=**False**)`:加载 ***Pytorch cloud*** 中的 deeplabv3_resnet101 预训练版本。将模型检查点的 ***eval*** 模式保存到相应的设备。
+- `forward(self, input: SegmentationSample)`：对采样图像输入进行推理，并返回张量预测。
+- `load_model(self, pretrained=False)`：加载 ***Pytorch cloud*** 中的 `deeplabv3_resnet101` 预训练版本。将模型检查点的 ***eval*** 模式保存到相应的设备。
 
 之后，我们将添加后处理方法来帮助在模型预测的顶部重新映射定制的背景。请记住，输出张量有 21 个通道与模型训练的每个目标类的预测结果相匹配。因此，我们需要解码张量形状以输出正确的图像结果。
 
+
+
+# 自定义背景处理函数
+
 ```py
-def background_custom(self, input_image, source, background_source,number_channels=21):
+def background_custom(self, input_image, source, background_source, number_channels=21):
+    label_colors = np.array([(0, 0, 0),  
+                             (128, 0, 0), (0, 128, 0), (128, 128, 0), (0, 0, 128), (128, 0, 128),
+                             (0, 128, 128), (128, 128, 128), (64, 0, 0), (192, 0, 0), (64, 128, 0),
+                             (192, 128, 0), (64, 0, 128), (192, 0, 128), (64, 128, 128), (192, 128, 128),
+                             (0, 64, 0), (128, 64, 0), (0, 192, 0), (128, 192, 0), (0, 64, 128)])
+    r = np.zeros_like(input_image).astype(np.uint8)
+    g = np.zeros_like(input_image).astype(np.uint8)
+    b = np.zeros_like(input_image).astype(np.uint8)
 
-        label_colors = np.array([(0, 0, 0),  
+    for l in range(0, number_channels):
+        if l == 15:
+            idx = input_image == l
+            r[idx] = label_colors[l, 0]
+            g[idx] = label_colors[l, 1]
+            b[idx] = label_colors[l, 2]
 
-                                 (128, 0, 0), (0, 128, 0), (128, 128, 0), (0, 0, 128), (128, 0, 128),
+    rgb = np.stack([r, g, b], axis=2)
 
-                                 (0, 128, 128), (128, 128, 128), (64, 0, 0), (192, 0, 0), (64, 128, 0),
+    foreground = cv2.imread(source)
+    foreground = cv2.resize(foreground, (r.shape[1], r.shape[0]))
+    foreground = cv2.cvtColor(foreground, cv2.COLOR_BGR2RGB)
 
-                                 (192, 128, 0), (64, 0, 128), (192, 0, 128), (64, 128, 128), (192, 128, 128),
+    background = cv2.imread(background_source, cv2.IMREAD_COLOR)
+    background = cv2.resize(background, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_AREA)
+    background = cv2.cvtColor(background, cv2.COLOR_BGR2RGB)
 
-                                 (0, 64, 0), (128, 64, 0), (0, 192, 0), (128, 192, 0), (0, 64, 128)])
+    th, alpha = cv2.threshold(np.array(rgb), 0, 255, cv2.THRESH_BINARY)
 
-        r = np.zeros_like(input_image).astype(np.uint8)
-        g = np.zeros_like(input_image).astype(np.uint8)
-        b = np.zeros_like(input_image).astype(np.uint8)
+    foreground = foreground.astype(float)
+    background = background.astype(float)
 
-        for l in range(0, number_channels):
-            if l == 15:
-                idx = input_image == l
-                r[idx] = label_colors[l, 0]
-                g[idx] = label_colors[l, 1]
-                b[idx] = label_colors[l, 2]
+    alpha = alpha.astype(float) / 255
 
-        rgb = np.stack([r, g, b], axis=2)
+    foreground = cv2.multiply(alpha, foreground)
+    background = cv2.multiply(1.0 - alpha, background)
 
-        foreground = cv2.imread(source)
-        foreground = cv2.resize(foreground, (r.shape[1], r.shape[0]))
-        foreground = cv2.cvtColor(foreground, cv2.COLOR_BGR2RGB)
+    outImage = cv2.add(foreground, background)
 
-        background = cv2.imread(background_source, cv2.IMREAD_COLOR)
-        background = cv2.resize(background, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_AREA)
-        background = cv2.cvtColor(background, cv2.COLOR_BGR2RGB)
-
-        th, alpha = cv2.threshold(np.array(rgb), 0, 255, cv2.THRESH_BINARY)
-
-        foreground = foreground.astype(float)
-        background = background.astype(float)
-
-        alpha = alpha.astype(float) / 255
-
-        foreground = cv2.multiply(alpha, foreground)
-
-        background = cv2.multiply(1.0 - alpha, background)
-
-        outImage = cv2.add(foreground, background)
-
-        return outImage / 255
+    return outImage / 255
 ```
 
-*   `background_custom(self, input_image, source, background_source, channels=21)`:该方法采用具有高度、宽度和 21 个特征图预测[1，21，H，W]的输出张量、图像源文件的路径和背景图像文件的路径。该逻辑包括从剩余特征中仅提取人物特征图(特征 15 ),并将所有剩余特征标记为属于背景。最后，将先前标记的特征作为背景与新的图像源文件合并。
+- `background_custom(self, input_image, source, background_source, channels=21)`：该方法采用具有高度、宽度和 21 个特征图预测 `[1，21，H，W]` 的输出张量、图像源文件的路径和背景图像文件的路径。该逻辑包括从剩余特征中仅提取人物特征图（特征 15），并将所有剩余特征标记为属于背景。最后，将先前标记的特征作为背景与新的图像源文件合并。
 
-### 将 Deoldify 添加到模块中
+# 将 Deoldify 添加到模块中
 
 ```py
 from deoldify import device
@@ -305,75 +253,75 @@ def colorize_image(self, input_image, output_image, render_factor=35):
     colorized_image.save(output_image)
 ```
 
-*   colorize_image(self，input_image，output_image):获取输入图像并调用 colorizer . get _ transformed _ image(input _ image)，后者运行推理并返回输出彩色图像。
+- `colorize_image(self, input_image, output_image)`：获取输入图像并调用 `colorizer.get_transformed_image(input_image)`，后者运行推理并返回输出彩色图像。
 
-## 将模型包装在一个 API 中
+# 将模型包装在一个 API 中
 
 正如我们通常所做的那样，我们将使用 Django 来创建一个小型的 Restful API，它定义了本地托管的端点，以通过 forward POST 和 GET 调用来测试我们的模型。
 
 通常，API 是数据库的一个窗口。API 后端处理数据库查询和响应格式化。您收到的是一个静态响应，通常是 JSON 格式的，是您请求的任何资源的静态响应。
 
-### 让我们设置姜戈部分
+## 让我们设置 Django 部分
 
-安装 Django 和 Django Rest 框架:
+安装 Django 和 Django Rest 框架：
 
 ```py
 pip install django djangorestframework
 ```
 
-一旦正确安装了依赖项，转到根文件夹并初始化 Django 应用程序:
+一旦正确安装了依赖项，转到根文件夹并初始化 Django 应用程序：
 
 ```py
 django-admin startproject semantic-seg
 ```
 
-现在你的 Django 项目已经准备好了。剩下唯一要做的就是实例化 ***Django rest 框架*** ，并在初始项目文件夹中为它创建一个特定的文件夹。
+现在你的 Django 项目已经准备好了。剩下唯一要做的就是实例化 **Django rest 框架**，并在初始项目文件夹中为它创建一个特定的文件夹。
 
-*   启动您的 api 应用程序:python manage.py startapp api
-*   将新创建的 api 文件夹的路径添加到 general settings.py 文件中:
+- 启动您的 api 应用程序：`python manage.py startapp api`
+- 将新创建的 `api` 文件夹的路径添加到 `general settings.py` 文件中：
 
 ```py
 INSTALLED_APPS = [
-'api.apps.ApiConfig',
-'django.contrib.admin',
-'django.contrib.auth',
-...
+    'api.apps.ApiConfig',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    ...
 ]
 ```
 
-API 文件夹的树结构应该如下所示:
+API 文件夹的树结构应该如下所示：
 
 ![Semantic-segmentation-API-folder-structure](img/6e431016261a01b896fd6df55ddcef95.png)
 
 *Tree print of the project folder structure*
 
-一旦所有配置就绪，我们将继续对模型和序列化程序进行编码，这些模型和序列化程序将最终处理所有涉及来回请求的图像数据的事务性流程。
+一旦所有配置就绪，我们将继续对模型和序列化程序进行编码，这些模型和序列化程序将最终处理所有涉及来回请求的图像数据的交易性流程。
 
 由于 API 将负责检索得到的修改图像，您可以利用 [Neptune 的图像记录](https://web.archive.org/web/20221206013957/https://docs.neptune.ai/you-should-know/what-can-you-log-and-display#images)系统来跟踪和记录整个模型迭代中产生的不同图像版本。
 
 基本上，每个输出图像都可以保存在您的 Neptune 平台中，并告知模型的性能和准确性。每一次迭代都会给出更好的结果，因此你可以用一种结构化的、组织良好的方式来比较所有的结果。
 
-关于如何在 Neptune 中记录内容的更多信息，无论是表格、图表还是图像，我强烈建议您看看我以前的文章:
+关于如何在 Neptune 中记录内容的更多信息，无论是表格、图表还是图像，我强烈建议您看看我以前的文章：
 
 检查您可以[在 Neptune](https://web.archive.org/web/20221206013957/https://docs.neptune.ai/you-should-know/what-can-you-log-and-display) 中记录和显示哪些元数据。
 
-### 姜戈模具模块
+## Django 模型模块
 
 为了简化 Django，我们正在构建一个 ML 后端的简化版本，我们可以依赖 Django 提供的 ORM 类。它们的重要性在于，我们需要第三方软件来管理和存储从 API 调用中生成的所有数据。对于我们的特殊情况，我们需要发布图像，应用模型推理来获得语义过滤器，然后恢复它们。
 
-因此，我们需要两个主要组件:
+因此，我们需要两个主要组件：
 
-1.  ***模型*** 表示图像对象互换的类，
-2.  ***输入*** 和 ***输出*** 图像串行化器帮助将图像存储在数据库中。
+1. **模型** 表示图像对象互换的类，
+2. **输入** 和 **输出** 图像串行化器帮助将图像存储在数据库中。
 
-#### 模特班
+### 模型类
 
-继承自 django.db.models.Model 类的 Python 类，定义了一组与图像对象相关的属性和特征。
+继承自 `django.db.models.Model` 类的 Python 类，定义了一组与图像对象相关的属性和特征。
 
-*   `models.FileField`:存储图像文件的路径
-*   `models.UUIDField`:为每个图像实例生成一个特定的 id
-*   `models.CharField`:命名每个对象实例的方法
-*   `models.DateTimeField`:保存它们被存储或更新的准确时间
+- `models.FileField`：存储图像文件的路径
+- `models.UUIDField`：为每个图像实例生成一个特定的 id
+- `models.CharField`：命名每个对象实例的方法
+- `models.DateTimeField`：保存它们被存储或更新的准确时间
 
 ```py
 from django.db import models
@@ -392,7 +340,7 @@ class ImageSegmentation(models.Model):
         return "%s" % self.name
 ```
 
-编写完类的代码后，将您的更改迁移到 SQL 数据库:
+编写完类的代码后，将您的更改迁移到 SQL 数据库：
 
 ```py
 python manage.py makemigrations
@@ -402,7 +350,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-#### 输入和输出图像串行器
+### 输入和输出图像串行器
 
 用 image 对象的相应属性定义 Django 序列化程序。我们将制作两个序列化器来处理传入和传出的图像对象。
 
@@ -418,17 +366,17 @@ class OutputImageSerializer(serializers.ModelSerializer):
         fields = ('uuid', 'name', 'input_image', 'output_image', 'created_at', 'updated_at')
 ```
 
-最后，在完成所有更改后，您需要在管理门户中注册您的新模型。只需转到 admin.py 文件并添加以下行即可:
+最后，在完成所有更改后，您需要在管理门户中注册您的新模型。只需转到 `admin.py` 文件并添加以下行即可：
 
 ```py
 admin.site.register(ImageSegmentation)
 ```
 
-### 构建 API 端点
+## 构建 API 端点
 
 对于 POST 请求，将有两个部分。一种方法处理背景定制，另一种方法用于着色部分。
 
-*   ***贴背景定制*** :发送两张文件图片，原始照片，匹配背景。它处理它们并把它们保存到相应的文件夹中。
+- **POST 背景定制**：发送两张文件图片，原始照片，匹配背景。它处理它们并把它们保存到相应的文件夹中。
 
 ```py
 @api_view(['POST'])
@@ -470,7 +418,15 @@ def run_grayscale_inference(request):
     return Response(serializer.data)
 ```
 
-*   ***POST for the Colorizing de oldify model***:解析请求，提取 base64 图像字符串。对 base64 字符串进行解码，并在将其保存到输出图像文件夹之前执行彩色化滤镜。
+- **POST for the Colorizing Deoldify model**：解析请求，提取 base64 图像字符串。对 base64 字符串进行解码，并在将其保存到输出图像文件夹之前执行彩色化滤镜。
+
+
+
+## 图像处理 API 与 iOS 应用构建指南
+
+### 图像着色 API 端点
+
+以下代码定义了一个用于图像着色的 POST API 端点。该端点接收上传的图像，对其进行着色处理，并将结果存储在数据库中。
 
 ```py
 @api_view(['POST'])
@@ -488,7 +444,7 @@ def colorize_image(request):
     return Response(serializer.data)
 ```
 
-***GET 方法*** 将简单地检索我们存储在数据库中的转换后的图像，并将它们作为静态文件提供。
+`GET` 方法将简单地检索我们存储在数据库中的转换后的图像，并将它们作为静态文件提供。
 
 ```py
 @api_view(['GET'])
@@ -517,7 +473,7 @@ def get_images(request):
 
 #### 配置 API 路由
 
-1.在 urls.py 文件中设置 URL 模式的路径:
+1. 在 `urls.py` 文件中设置 URL 模式的路径：
 
 ```py
 app_name = 'api'
@@ -532,7 +488,7 @@ urlpatterns = [
 ]
 ```
 
-2.在 api.urls.py 文件中创建 API 端点的地址:
+2. 在 `api.urls.py` 文件中创建 API 端点的地址：
 
 ```py
 urlpatterns = [
@@ -542,16 +498,17 @@ urlpatterns = [
 ]
 ```
 
-## 构建 IOS 应用程序
+### 构建 iOS 应用程序
 
-总结一下，现在我们的 API 已经完美地运行了，我们需要做的就是构建一个小的 IOS 应用程序，它有两个 viewcontrollers 来上传图片并取回它们漂亮的转换版本，带有背景定制和颜色过滤。
+总结一下，现在我们的 API 已经完美地运行了，我们需要做的就是构建一个小的 iOS 应用程序，它有两个 `viewcontrollers` 来上传图片并取回它们漂亮的转换版本，带有背景定制和颜色过滤。
 
-我们最终将在应用程序界面中获得的结果类似于 API 中的这些示例:
+我们最终将在应用程序界面中获得的结果类似于 API 中的这些示例：
 
-我喜欢完全以编程方式在 Swift 中编写代码，我承认我对故事板和任何与 XML 相关的 UI 开发有一种厌恶。因此，让我们通过移除主故事板并设置 SceneDelegate.swift 文件来保持事情的简单和娱乐性。
+我喜欢完全以编程方式在 Swift 中编写代码，我承认我对故事板和任何与 XML 相关的 UI 开发有一种厌恶。因此，让我们通过移除主故事板并设置 `SceneDelegate.swift` 文件来保持事情的简单和娱乐性。
 
-1.  删除文件中的故事板名称
-2.  相应更改 SceneDelegate 文件:
+1. 删除文件中的故事板名称
+
+2. 相应更改 `SceneDelegate` 文件：
 
 ```py
 func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
@@ -564,17 +521,17 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 }
 ```
 
-### 创建入口点 ViewController
+#### 创建入口点 ViewController
 
-第一个 ViewController 将充当我们的应用程序的入口点。它将使用两个按钮定义基本布局，这两个按钮可以让用户拍照或从库中上传照片。
+第一个 `ViewController` 将充当我们的应用程序的入口点。它将使用两个按钮定义基本布局，这两个按钮可以让用户拍照或从库中上传照片。
 
 手动约束布局，避免自动布局自动元素定位。
 
-该布局包含两个垂直对齐的按钮，顶部有一个 UIImageView 徽标。
+该布局包含两个垂直对齐的按钮，顶部有一个 `UIImageView` 徽标。
 
-#### 徽标图像
+##### 徽标图像
 
-*   小 UIImageView 作为应用程序的徽标
+- 小 `UIImageView` 作为应用程序的徽标
 
 ```py
 let logo: UIImageView = {
@@ -584,7 +541,7 @@ let logo: UIImageView = {
 }()
 ```
 
-#### 小跟班
+##### 小跟班
 
 ```py
 lazy var openCameraBtn : CustomButton = {
@@ -600,7 +557,7 @@ lazy var openCameraBtn : CustomButton = {
 }()
 ```
 
-*   图片上传按钮:
+- 图片上传按钮：
 
 ```py
 lazy var openToUploadBtn : CustomButton = {
@@ -611,7 +568,7 @@ lazy var openToUploadBtn : CustomButton = {
 }()
 ```
 
-#### 为每个 UI 元素设置常规布局和约束
+##### 为每个 UI 元素设置常规布局和约束
 
 ```py
 fileprivate func addButtonsToSubview() {
@@ -637,7 +594,7 @@ fileprivate func setupView() {
 }
 ```
 
-*   处理打开相机动作:
+- 处理打开相机动作：
 
 ```py
 @objc func openCamera() {
@@ -651,7 +608,7 @@ fileprivate func setupView() {
     }
 ```
 
-*   处理从库上传操作:
+- 处理从库上传操作：
 
 ```py
 @objc func uploadLibrary() {
@@ -665,7 +622,7 @@ fileprivate func setupView() {
     }
 ```
 
-*   从***UIImagePickerControllerDelegate***中覆盖***imagePickerController***:
+- 从 `UIImagePickerControllerDelegate` 中覆盖 `imagePickerController`：
 
 ```py
 func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
@@ -680,19 +637,19 @@ func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMe
     }
 ```
 
-### 处理 API 回调
+#### 处理 API 回调
 
-为了管理分段控制器中的 HTTP API 调用，我们将使用 Alamofire，这是一个广泛使用的 Swift 包，用于处理与 Swift 的优雅 HTTP 联网。用你喜欢的方法安装软件包，我用的是 CocoaPod。
+为了管理分段控制器中的 HTTP API 调用，我们将使用 `Alamofire`，这是一个广泛使用的 Swift 包，用于处理与 Swift 的优雅 HTTP 联网。用你喜欢的方法安装软件包，我用的是 `CocoaPod`。
 
-POST 方法需要一个[String: String]类型的字典，键是图像，值是原始图像的 base64 格式。
+`POST` 方法需要一个 `[String: String]` 类型的字典，键是图像，值是原始图像的 base64 格式。
 
-实现回调的步骤如下:
+实现回调的步骤如下：
 
-1.  将 UIImage 转换为无压缩比的 base64 编码，
-2.  创建将用于发送要编码的 POST 请求值的参数，
-3.  用 Alamofire 请求方法执行请求，
-4.  处理 API 结果，
-5.  用筛选后的图像更新 UIImageView。
+1. 将 `UIImage` 转换为无压缩比的 base64 编码，
+2. 创建将用于发送要编码的 `POST` 请求值的参数，
+3. 用 `Alamofire` 请求方法执行请求，
+4. 处理 API 结果，
+5. 用筛选后的图像更新 `UIImageView`。
 
 ```py
 func colorizeImages() {
@@ -724,19 +681,24 @@ func colorizeImages() {
 
 ### 结果
 
+
+
+# 图像分割应用效果展示
+
 ![Semantic segmentation results](img/b97e68d3d09c8e52d9f104b317cfee35.png)
 
-*Results obtained applying the background customization and gray filtering*
+*应用背景自定义与灰度过滤后得到的分割结果*
 
 ![Image colorizer results](img/df228751c380df6fe886ddf3319d75a7.png)
 
-*Results obtained from colorize filters, transforming old black and white photographs into fully colorized ones.*
-*Top left corner original photo | Source: [Old pictures Casablanca](https://web.archive.org/web/20221206013957/http://www.skyscrapercity.com/showthread.php?t=440044), bottom right original photograph | Source: [Souvenirs, Souvenirs](https://web.archive.org/web/20221206013957/http://www.darnna.com/phorum/read.php?3,15599,page=7)*
+*通过着色滤镜处理，将老旧黑白照片转化为全彩图像的结果*
+
+*左上角为原始照片 | 来源：[Old pictures Casablanca](https://web.archive.org/web/20221206013957/http://www.skyscrapercity.com/showthread.php?t=440044)，右下角为原始照片 | 来源：[Souvenirs, Souvenirs](https://web.archive.org/web/20221206013957/http://www.darnna.com/phorum/read.php?3,15599,page=7)*
 
 ## 结论
 
 我们已经通过图像分割进行了一次全面的旅行，一些应用程序被证明是易于实现和相当有趣的。通过我提出的这个小应用程序，我希望我已经为你的创造力增加了一点活力。
 
-我鼓励你用同样的画布测试其他应用程序。DeepLab V3 还可以实现其他一些很酷的特性。
+我鼓励你用同样的画布测试其他应用程序。`DeepLab V3` 还可以实现其他一些很酷的特性。
 
-最后，我推荐你查阅以下参考资料:
+最后，我推荐你查阅以下参考资料：

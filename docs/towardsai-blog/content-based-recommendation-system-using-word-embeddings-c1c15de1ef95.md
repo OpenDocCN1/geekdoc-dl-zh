@@ -1,3 +1,5 @@
+
+
 # 基于内容的词嵌入推荐系统
 
 > 原文：<https://pub.towardsai.net/content-based-recommendation-system-using-word-embeddings-c1c15de1ef95?source=collection_archive---------1----------------------->
@@ -91,8 +93,11 @@ Book Description:william bernstein american financial theorist neurologist resea
 ## 计算 TF-IDF Word2Vec 的步骤:
 
 1.  为上面描述中的每个单词计算 TF-IDF 向量。让我们称 TF-IDF 向量为 tf1，tf2，tf3…tf23。请注意 TF-IDF 向量不会给出 d 维向量。
+
 2.  计算描述中每个单词的单词 2Vec
+
 3.  将每个单词的 TF-IDF 分数和 Word2Vec 向量表示相乘，总和相同。
+
 4.  然后，将总和除以 TF-IDF 向量之和。它可以被称为 v1，并写成如下形式
 
 ![](img/831c3b967660eb4f53a82027b5b5dd78.png)
@@ -176,3 +181,4 @@ v1 =图书描述 1 的矢量表示。这是计算 TF-IDF Word2Vec 的方法。�
 在我的下一篇文章中，我将展示如何使用 BERT 嵌入来构建相同类型的推荐引擎。你可以在我的 [GitHub repo](https://github.com/sdhilip200/Content-Based-Recommendation---Good-Reads-data) 中找到完整的代码和数据。
 
 感谢阅读。请继续学习，并关注更多内容！
+

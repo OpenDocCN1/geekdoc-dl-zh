@@ -1,3 +1,4 @@
+
 # 课程学习
 
 > 原文：<https://pub.towardsai.net/curriculum-learning-and-symbolic-mathematics-36015f408251?source=collection_archive---------3----------------------->
@@ -30,11 +31,11 @@
 
 从概念上讲，课程学习相当简单:提炼和组织输入，使较低复杂性的输入首先被“输入”到程序中，较高复杂性的输入随后被处理。这使得“学习”能够以更渐进的方式和更有条理地进行。
 
-回到我们学习数学的最初类比，当前的自然语言处理方法让我们将偏导数与我们的一二三混合在一起。课程学习——就像课程*如何为*学习工作一样——将训练我们基本的数字和算术运算，然后教我们更复杂的数学(代数和微积分等)。这就是为什么它如此有效——因为我们将深度学习的许多方面建立在自己的基础上(尽管很松散)，所以课程学习是一种逻辑和有效的延伸。
+回到我们学习数学的最初类比，当前的自然语言处理方法让我们将偏导数与我们的一二三混合在一起。课程学习——就像课程*如何*为学习工作一样——将训练我们基本的数字和算术运算，然后教我们更复杂的数学(代数和微积分等)。这就是为什么它如此有效——因为我们将深度学习的许多方面建立在自己的基础上(尽管很松散)，所以课程学习是一种逻辑和有效的延伸。
 
 现在我们已经有了合作学习的工作知识，让我们简单地将它应用到一个问题中，并讨论它的具体影响。
 
-# **一篇关于符号数学的论文，一些改进及其影响**
+# 一篇关于符号数学的论文，一些改进及其影响
 
 ![](img/4f475caf5002aed6092d856ab28e6b17.png)
 
@@ -67,10 +68,17 @@ Guillaume Lample 和 Franç ois Charton，两位脸书人工智能研究人员�
 # 参考
 
 [1]纪尧姆·兰普尔，弗朗索瓦·沙尔顿。[符号数学的深度学习](https://arxiv.org/abs/1912.01412?utm_source=feedburner&utm_medium=feed&utm_campaign=Feed%253A+arxiv%252FQSXk+%2528ExcitingAds%2521+cs+updates+on+arXiv.org%2529)。 *arXiv 预印本 arXiv:1912.01412v1，2019。* 【2】厄内斯特·戴维斯。[深度学习用于符号整合:综述(Lample and Charton，2019)](https://arxiv.org/abs/1912.05752) *arXiv 预印本 arXiv:1912.05752v2，2019。*
+
 【3】planta NIOS 等[基于能力的神经机器翻译课程学习](https://arxiv.org/abs/1903.09848) *arXiv 预印本 arXiv:1903.09848 v2* 【4】Daphna wein shall， [Gad Cohen，Dan Amir。迁移学习的课程学习:深度网络的理论与实验](https://arxiv.org/abs/1802.03796) *arXiv 预印本 arXiv:1802.03796v4，2018。*
+
 【5】阿希什·瓦斯瓦尼、诺姆·沙泽尔、尼基·帕尔马、雅各布·乌兹科雷特、利翁·琼斯、艾丹·戈麦斯、卢卡斯·凯泽、伊利亚·波洛舒欣。你所需要的只是关注。 *NIPS Proceedings，神经信息处理系统进展 30 (NIPS 2017)，2017。*
+
 【6】杰弗里·l·埃尔曼。神经网络的学习和发展:从小处着手的重要性。 *认知，48 —爱思唯尔科学出版社 1993。*
+
 【7】曼弗雷德·埃普，斯文·马格，斯特凡·韦姆特。[持续强化学习的课程目标屏蔽](https://arxiv.org/abs/1809.06146)。*2019 年 IEEE 发展学习和表观遗传机器人国际会议(ICDL-Epirob)。*
-【8】阿纳斯塔西娅·彭蒂娜，维克多利亚·沙尔曼斯卡，克里斯托夫·h·兰伯特。[多任务的课程学习](https://openaccess.thecvf.com/content_cvpr_2015/html/Pentina_Curriculum_Learning_of_2015_CVPR_paper.html) *计算机视觉基金会，IEEE Xplore*
+
+【8】阿纳斯塔西娅·彭蒂娜，维克托利亚·沙尔曼斯卡，克里斯托夫·h·兰伯特。[多任务的课程学习](https://openaccess.thecvf.com/content_cvpr_2015/html/Pentina_Curriculum_Learning_of_2015_CVPR_paper.html) *计算机视觉基金会，IEEE Xplore*
+
 【9】yo shua beng io，Jerome Louradour，Ronan Collobert，Jason Weston [课程学习 ICML’09](https://dl.acm.org/doi/10.1145/1553374.1553380):*第 26 届机器学习国际年会论文集，2009。*
+
 【10】王思农，Belinda Z. Li，Madian Khabsa，， [Linformer:具有线性复杂性的自我注意](https://arxiv.org/abs/2006.04768) *arXiv 预印本 arXiv:2006.04768v3，2020 .*

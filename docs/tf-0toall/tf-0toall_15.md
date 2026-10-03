@@ -1,8 +1,7 @@
-# 实验 06.1 Softmax 分类器
 
 # 实验 06.1 Softmax 分类器
 
-```
+```python
 # Lab 6 Softmax Classifier
 import tensorflow as tf
 tf.set_random_seed(777)  # for reproducibility
@@ -70,7 +69,9 @@ with tf.Session() as sess:
     all = sess.run(hypothesis, feed_dict={
                    X: [[1, 11, 7, 9], [1, 3, 4, 3], [1, 1, 0, 1]]})
     print(all, sess.run(tf.argmax(all, 1)))
+```
 
+```python
 '''
 --------------
 [[  1.38904958e-03   9.98601854e-01   9.06129117e-06]] [1]
@@ -82,5 +83,5 @@ with tf.Session() as sess:
 [[  1.38904958e-03   9.98601854e-01   9.06129117e-06]
  [  9.31192040e-01   6.29020557e-02   5.90589503e-03]
  [  1.27327668e-08   3.34112905e-04   9.99665856e-01]] [1 0 2]
-''' 
+'''
 ```

@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 类别：COT 专栏
@@ -167,3 +169,4 @@
 * * *
 
 ***丹·希普尔*** *是 Every 的联合创始人兼 CEO，他在那里撰写* [*Chain of Thought*](https://every.to/chain-of-thought) *专栏，并主持* [你如何使用 ChatGPT？](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G) *播客。你可以在 X 上关注他* [*@danshipper*](https://twitter.com/danshipper) *，Every 在 X 上关注他* [*@every*](https://twitter.com/every) *，以及 Every 在 X 上关注他* [*LinkedIn*](https://www.linkedin.com/company/everyinc/)*。*
+

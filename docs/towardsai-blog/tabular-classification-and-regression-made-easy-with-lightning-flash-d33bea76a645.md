@@ -1,3 +1,4 @@
+
 # 闪电使表格分类和回归变得容易
 
 > 原文：<https://pub.towardsai.net/tabular-classification-and-regression-made-easy-with-lightning-flash-d33bea76a645?source=collection_archive---------0----------------------->
@@ -45,14 +46,15 @@ www.kaggle.com](https://www.kaggle.com/code/jirkaborovec/starter-flash-spaceship
 www.kaggle.com](https://www.kaggle.com/jirkaborovec/house-prices-predictions-with-lightning-flash) 
 
 在下面的小节中，我将介绍表格建模的四个阶段(外加两个奖励)，包括:
-1。数据准备
-2。模型创建
-3。培训模式
-4。评估/推理
+
+1. 数据准备
+2. 模型创建
+3. 培训模式
+4. 评估/推理
 
 Lightning Flash API 统一了各种数据加载和任务，确保分类和回归代码相似且易于阅读。
 
-# 1.数据准备
+# 1. 数据准备
 
 一般来说，数据准备是一个宽泛的主题，所以在本教程中，让我们缩小范围。对于本帖，我们将使用[房价数据集](https://www.kaggle.com/c/house-prices-advanced-regression-techniques/data)。
 
@@ -74,7 +76,7 @@ Lightning Flash API 统一了各种数据加载和任务，确保分类和回归
 
 用于创建 Flash 数据的代码段。经验法则是使用所提供数据的 20%-40%之间的验证分割。
 
-# 2.模型创建
+# 2. 模型创建
 
 下一步是创建任务模型。在这种情况下，我们将创建一个表格回归模型，其中我们提供了我们的 **DataModule、**以及其他一些特定于模型的属性，比如优化器和学习率。
 
@@ -82,7 +84,7 @@ Lightning Flash API 统一了各种数据加载和任务，确保分类和回归
 
 用于创建 Flash 模型的代码段。
 
-# 3.训练模型
+# 3. 训练模型
 
 训练一个模型通常是一项非常复杂的任务，但闪电使它变得简单明了。由于 Flash 是由 [PyTorch-Lightning](https://www.pytorchlightning.ai/) (PL)支持的，所以您可以利用所有 PL 回调和功能来训练您的模型。
 
@@ -110,7 +112,7 @@ Lightning Flash API 统一了各种数据加载和任务，确保分类和回归
 
 绘制培训指标。
 
-# 4.模型推理
+# 4. 模型推理
 
 表格建模的最后一部分是对新数据进行推理。同样，Flash 使推断变得简单明了，因为模型会记住在训练期间使用了哪些列，并在数字列和分类列之间进行了分隔。
 
@@ -189,6 +191,7 @@ tensorboard --logdir ./lightning_logs
 www.kaggle.com](https://www.kaggle.com/jirkaborovec/crypto-forecasting-with-lightning-flash) 
 
 ***您对更酷的 PyTorch Lightning 集成感兴趣吗？
+
 关注我，加入我们神奇的*** [***懈怠***](https://join.slack.com/t/pytorch-lightning/shared_invite/zt-pw5v393p-qRaDgEk24~EjiZNBpSQFgQ) ***社区！***
 
 # 关于作者

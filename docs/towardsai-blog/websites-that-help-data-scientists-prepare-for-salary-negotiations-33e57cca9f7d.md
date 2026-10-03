@@ -1,8 +1,9 @@
+
 # 帮助数据科学家准备薪资谈判的网站
 
 > 原文：<https://pub.towardsai.net/websites-that-help-data-scientists-prepare-for-salary-negotiations-33e57cca9f7d?source=collection_archive---------2----------------------->
 
-## [职业生涯](https://towardsai.net/p/category/careers)
+## 职业生涯
 
 ## 可以帮助形成客观合理的薪资预期的网站集合。
 

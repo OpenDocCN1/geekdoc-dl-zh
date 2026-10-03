@@ -1,37 +1,38 @@
+
 # 代码算法
 
 > 原文：<https://pub.towardsai.net/code-algorithms-5c4d3124219?source=collection_archive---------1----------------------->
 
-## [编程](https://towardsai.net/p/category/programming)
+## 编程
 
 ![](img/bd98ecf8d501028a2f259b54854f606e.png)
 
-As long as coding and programming are used, algorithms will be at the heart of these technologies, defining what they do and how they do it. Self-learning and self-programming algorithms are emerging, so it is quite possible that in the future many, if not most, algorithms will write algorithms. In this article, I’m going to pick only a small fraction of what Swift algorithms are already capable of, focusing on nine specific algorithms that I find most useful. These three example algorithms are just a surface of the basic algorithms we need to know both to create effective programs and to successfully pass technical interviews.
+只要编码和编程被使用，算法就将是这些技术的核心，定义它们做什么以及如何做。自我学习和自我编程的算法正在兴起，因此未来很可能许多（如果不是大多数）算法将编写算法。在本文中，我将只挑选 Swift 算法已经能够实现的一小部分，重点关注我发现最有用的九个特定算法。这三个示例算法只是我们需要了解的基本算法的表面，既要创建有效的程序，也要成功通过技术面试。
 
-Fortunately, as a professional developer, you may never need to implement any of these algorithms. But you can speed up this process by checking existing algorithms and implementing them yourself in different languages ​​or different ways. Learning general algorithms in isolation is helpful, but it is better to get used to algorithmic thinking.
+幸运的是，作为专业开发人员，你可能永远不需要实现这些算法中的任何一个。但你可以通过检查现有算法并用不同语言或不同方式自行实现它们来加速这一过程。孤立地学习通用算法是有帮助的，但更好的是习惯算法思维。
 
-You will benefit from it, but the real challenge is not to know the algorithms very well but to invent new algorithms and be able to implement and evaluate them as needed. To start thinking about algorithms, you can start thinking about problems in two ways: decomposing the problem and constructing a solution. Algorithms are used to solve specific problems in the form of clearly defined steps. An algorithm is just a collection of steps used to complete a specific task.
+你会从中受益，但真正的挑战不是非常了解算法，而是发明新算法，并能够根据需要实现和评估它们。要开始思考算法，你可以从两种方式开始思考问题：分解问题和构建解决方案。算法以明确定义的步骤形式用于解决特定问题。算法只是用于完成特定任务的一组步骤。
 
-In its simplest form, an algorithm is a set of detailed step-by-step instructions for completing a task. In mathematics and computer science, an algorithm is an efficient method, expressed as a finite list of well-defined instructions for computing a function. Algorithms are used for computation, data processing, and automated reasoning.
+在其最简单的形式中，算法是完成任务的详细分步指令集。在数学和计算机科学中，算法是一种高效的方法，表示为用于计算函数的明确定义的指令的有限列表。算法用于计算、数据处理和自动推理。
 
-It is a series of clearly defined instructions that allow your computer to perform the operations you want it to perform. This is one of the techniques that can be used to express program algorithms. An algorithm is defined as a clearly defined sequence of steps that provide a solution to a given problem, and pseudocode is a method that can be used to represent an algorithm. Therefore, as shown in the figure above, you can clearly see how the algorithm generates pseudo-code, and further expand the generated program code according to the specific syntax of the programming language.
+它是一系列明确定义的指令，允许你的计算机执行你想要它执行的操作。这是可用于表达程序算法的技术之一。算法被定义为提供给定问题解决方案的明确定义的步骤序列，而伪代码是可用于表示算法的方法。因此，如上图所示，你可以清楚地看到算法如何生成伪代码，并根据编程语言的特定语法进一步扩展生成的程序代码。
 
-A model consists of a dataset (such as machine learning training data) along with an algorithm. Algorithms are instructions for solving a problem or completing a task. Transferring an algorithm to a machine to perform a variety of tasks is critical.
+模型由数据集（如机器学习训练数据）和算法组成。算法是解决问题或完成任务所需的指令。将算法转移到机器上以执行各种任务至关重要。
 
-These general questions about coding, data structure, and algorithms are the questions you need to know in order to successfully interview any company, large or small, for any level of programming. I hope these 20 questions will be enough to get you started preparing for your coding algorithm interview.
+这些关于编码、数据结构和算法的通用问题是你在面试任何公司（无论大小、任何编程级别）时都需要知道的问题。我希望这 20 个问题足以让你开始准备编码算法面试。
 
-This course teaches you everything you need to know about data structures and algorithms so that you can confidently pass your programming interview. A good book to get you ready for your job interview in no time. These courses will also teach you how to calculate the complexity of time and space, which is very important both in terms of coding interviews and for improving the performance of the algorithm.
+本课程教你关于数据结构和算法所需的一切，以便你能自信地通过编程面试。一本让你快速准备好求职面试的好书。这些课程还将教你如何计算时间和空间的复杂度，这在编码面试和提升算法性能方面都非常重要。
 
-One of the most common ways to evaluate an algorithm is to check its time complexity using a technique called Big O notation. It is important to understand the possible execution times of different algorithms, especially when dealing with large or growing data sets.
+评估算法最常用的方法之一是使用称为大 O 表示法的技术检查其时间复杂度。理解不同算法的可能执行时间非常重要，尤其是在处理大型或不断增长的数据集时。
 
-The difference is that computers can use algorithms and compute better, faster, and more efficiently than we do. Algorithms with the persistence and ubiquity of insects automate processes that previously required human manipulation and thinking. Most people in privileged positions will find these new tools convenient, safe, and helpful. You will use them as you learn to program, you will be asked about them in technical interviews, and they will likely become part of your day-to-day development work.
+区别在于，计算机可以使用算法，并且比我们计算得更好、更快、更高效。具有昆虫般的持久性和普遍性的算法自动化了以前需要人工操作和思考的过程。大多数处于特权地位的人会发现这些新工具方便、安全且有用。你会在学习编程时使用它们，在技术面试中会被问到它们，并且它们很可能成为你日常开发工作的一部分。
 
-The algorithms and clients in this tutorial, as well as the standard libraries they use. Exercises selected from the book and “Web Exercises” developed since its publication, along with solutions to selected exercises. We motivate every algorithm we do by researching its impact on applications in science, technology, and industry. The Algorithms Tutorial, 4th Edition by Robert Sedgwick and Kevin Wayne [Amazon InformIT] explores the most important algorithms and data structures in use today.
+本教程中的算法和客户端，以及它们使用的标准库。从书中选取的练习和自出版以来开发的“Web 练习”，以及选定练习的解决方案。我们通过研究每个算法对科学、技术和工业应用的影响来激励我们做的一切。Robert Sedgwick 和 Kevin Wayne 的《算法教程》第 4 版 [Amazon InformIT] 探讨了当今使用的最重要的算法和数据结构。
 
-Since I wrote about some of the data structures for Learning to Code With Me a while ago, I’ll focus on algorithms this time. Now that Code 2021 is under development, this is a great time to see how Swift’s algorithms can help you write code faster, easier, and safer. Additionally, Apple said Swift Algorithms offers the opportunity to examine algorithmic problems and solutions before putting them into the main standard library — get better code today and see what the standard library might be like in the future.
+由于我之前为 Learning to Code With Me 写过一些数据结构，这次我将专注于算法。现在 Code 2021 正在开发中，这是了解 Swift 算法如何帮助你更快、更容易、更安全地编写代码的好时机。此外，Apple 表示 Swift Algorithms 提供了在将算法放入主标准库之前检查算法问题和解决方案的机会——今天获得更好的代码，并了解标准库未来的可能样子。
 
-Swift Algorithms includes useful functions for finding unique elements in a sequence based on their natural uniqueness (if your type is Hashable compatible) or using the specified function. It’s important that you practice these algorithm-based questions because even if they seem obvious and easy, they sometimes become difficult to solve in a real interview, especially if you’ve never coded them yourself. After all, algorithms are generated by trial and error, testing, observing, and deriving certain mathematical formulas about choices that have been made over and over again — and this can be used for tough choices and problems, especially when intuitively we cannot easily see one. the answer or the way to solve the problem. One of them is that the creators of the algorithms (the authors of the code), even if they strive for inclusiveness, objectivity, and neutrality, build their own views and values ​​in their creations.
+Swift Algorithms 包含有用的函数，用于根据序列的自然唯一性（如果你的类型与 `Hashable` 兼容）或使用指定函数查找序列中的唯一元素。练习这些基于算法的问题很重要，因为即使它们看起来显而易见且容易，但在实际面试中有时会变得难以解决，尤其是如果你从未自己编写过它们。毕竟，算法是通过反复试验、测试、观察和推导关于反复做出的选择的某些数学公式而产生的——这可以用于艰难的选择和问题，尤其是当我们凭直觉无法轻易看到答案或解决问题的方法时。其中之一是，算法的创造者（代码的作者），即使他们努力追求包容性、客观性和中立性，也会在他们的创作中构建自己的观点和价值观。
 
-Arguing about the nicknames of “algorithm” and “code” is like arguing whether I am sitting on “furniture” or “chair.” In this article, we will discuss the most common misunderstanding that algorithms and pseudocode are the same things. The author reveals the secret of programming: building a good algorithm. Both of these examples show how humans and computers use algorithms to complete daily tasks.
+争论“算法”和“代码”的绰号就像争论我是坐在“家具”上还是“椅子”上。在本文中，我们将讨论最常见的误解，即算法和伪代码是同一回事。作者揭示了编程的秘密：构建一个好的算法。这两个例子都展示了人类和计算机如何使用算法来完成日常任务。
 
-This is one of the main sorting algorithms, and most of us started using this algorithm to learn to sort. Internally, if you try to read more than 10% of the entire sequence, this will sort and prefix, or enough results, but otherwise, it uses a faster algorithm-it just does the right thing automatically, like many Swift algorithms Same. The easiest way to implement a binary search algorithm is to use recursion, which contains a link to the solution, but you have to try it yourself to see the solution. This is difficult to achieve, but you can use the stack to implement DFS or depth-first search.
+这是主要的排序算法之一，我们大多数人开始使用这种算法来学习排序。在内部，如果你尝试读取整个序列的超过 10%，这将进行排序和前缀，或者足够的结果，但否则，它使用更快的算法——它只是自动做正确的事情，就像许多 Swift 算法一样。实现二分搜索算法最简单的方法是使用递归，其中包含解决方案的链接，但你必须自己尝试才能看到解决方案。这很难实现，但你可以使用栈来实现 DFS 或深度优先搜索。

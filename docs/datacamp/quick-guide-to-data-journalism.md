@@ -1,3 +1,5 @@
+
+
 # 数据新闻快速指南
 
 > 原文：<https://web.archive.org/web/20230101103415/https://www.datacamp.com/blog/quick-guide-to-data-journalism>
@@ -58,8 +60,6 @@
 
 以下是成为数据记者的计划中包含的八个步骤:
 
-
-
 1.  [建立广泛的知识库](#step1)
 2.  [写，写，写](#step2)
 3.  [学习(一些)编程语言](#step3)
@@ -69,9 +69,8 @@
 7.  [继续你的学习](#step7)
 8.  去争取吧！
 
-
-
 [//web.archive.org/web/20220529063311if_/https://www.slideshare.net/slideshow/embed_code/key/6AQ1IsyTnzVGe4](//web.archive.org/web/20220529063311if_/https://www.slideshare.net/slideshow/embed_code/key/6AQ1IsyTnzVGe4)
+
 **[Data Journalism: A Quick Start Guide](//web.archive.org/web/20220529063311/https://www.slideshare.net/karlijnwilems/data-journalism-a-quick-start-guide "Data Journalism: A Quick Start Guide")** from **[Karlijn Willems](//web.archive.org/web/20220529063311/https://www.slideshare.net/karlijnwilems)**
 
 ### 1.建立广泛的知识库
@@ -139,7 +138,10 @@
 
 ### 5.构建您的工具箱
 
-你需要有合适的工具来处理上面描述的工作流程。幸运的是，数据记者可以使用各种各样的工具。对某种工具的选择自然取决于你工作的环境:看看 data journalist 的招聘信息就知道，不同的工作可以使用不同的工具，故事和数据的环境也会对你的选择产生一定的影响。最后，你也可能对某些工具有所偏好，因为你对它很精通。
+
+
+
+你需要有合适的工具来处理上面描述的工作流程。幸运的是，数据记者可以使用各种各样的工具。对某种工具的选择自然取决于你工作的环境：看看 `data journalist` 的招聘信息就知道，不同的工作可以使用不同的工具，故事和数据的环境也会对你的选择产生一定的影响。最后，你也可能对某些工具有所偏好，因为你对它很精通。
 
 这就是你的态度的来源。
 
@@ -147,11 +149,15 @@
 
 你应该具备学习技能的能力和学习的意愿。
 
-下面，我们列举一些经常在 Quora 等论坛和招聘启事中提到的工具的例子。该概述遵循上述工作流程的各个阶段，并不意味着详尽无遗:它只是为您提供从何处开始的指导。
+下面，我们列举一些经常在 `Quora` 等论坛和招聘启事中提到的工具的例子。该概述遵循上述工作流程的各个阶段，并不意味着详尽无遗：它只是为您提供从何处开始的指导。
 
-**建立你的工作空间。这可能是工作流程的第一步。如果你打算编程，你可能需要一个编码编辑器。考虑一下 [VIM](https://web.archive.org/web/20220529063311/http://www.vim.org/) 、 [TextMate](https://web.archive.org/web/20220529063311/https://macromates.com/) 、 [Sublime Text](https://web.archive.org/web/20220529063311/https://www.sublimetext.com/) 或者一个成熟的 IDE，比如 [RStudio](https://web.archive.org/web/20220529063311/https://www.rstudio.com/) 、[Spyder](https://web.archive.org/web/20220529063311/https://www.spyder-ide.org/)……你也可以考虑安装 [Git](https://web.archive.org/web/20220529063311/https://git-scm.com/) 或者其他版本控制系统来管理你的源代码。**
+## 建立你的工作空间
 
-获取您的数据。数据是您工作流程的基石。因此，您首先需要知道从哪里可以获得这些数据。获取数据的第一个途径是通过你的网络。来源是非常重要的，因为数据并不总是出现在你面前，但故事却出现了。然后你的工作是找到数据来证实你从你的消息来源那里听到的故事。
+这可能是工作流程的第一步。如果你打算编程，你可能需要一个编码编辑器。考虑一下 [VIM](https://web.archive.org/web/20220529063311/http://www.vim.org/)、[TextMate](https://web.archive.org/web/20220529063311/https://macromates.com/)、[Sublime Text](https://web.archive.org/web/20220529063311/https://www.sublimetext.com/) 或者一个成熟的 IDE，比如 [RStudio](https://web.archive.org/web/20220529063311/https://www.rstudio.com/)、[Spyder](https://web.archive.org/web/20220529063311/https://www.spyder-ide.org/)……你也可以考虑安装 [Git](https://web.archive.org/web/20220529063311/https://git-scm.com/) 或者其他版本控制系统来管理你的源代码。
+
+## 获取您的数据
+
+数据是您工作流程的基石。因此，您首先需要知道从哪里可以获得这些数据。获取数据的第一个途径是通过你的网络。来源是非常重要的，因为数据并不总是出现在你面前，但故事却出现了。然后你的工作是找到数据来证实你从你的消息来源那里听到的故事。
 
 获取数据的第二种方式是通过开放数据平台。有很多这样的网站，但是最突出的是世界银行、T2、联合国、T4、数据门户和数据中心。你也有[美国政府的公开数据](https://web.archive.org/web/20220529063311/https://www.data.gov/)和[英国政府的公开数据](https://web.archive.org/web/20220529063311/https://data.gov.uk/)，以及许多其他有公开数据的政府网站。
 
@@ -159,33 +165,44 @@
 
 作为一名有抱负的数据记者，卫报的数据博客也是一个有趣的起点，因为它展示了数据、背景和关于数据新闻过程的问题。
 
-数据集也可以通过邮件列表获得，如 NICAR listserv 或论坛。
+数据集也可以通过邮件列表获得，如 `NICAR listserv` 或论坛。
 
-除了可以通过开放数据平台、邮件列表、论坛或资源获得的数据集，你还可以通过网络搜集获得数据。在这里，您需要利用 Python 和 R 等编程语言提供的包或库。或者你可以求助于专门为此目的而设计的工具，这些工具不需要你精通编程。
+除了可以通过开放数据平台、邮件列表、论坛或资源获得的数据集，你还可以通过网络搜集获得数据。在这里，您需要利用 `Python` 和 `R` 等编程语言提供的包或库。或者你可以求助于专门为此目的而设计的工具，这些工具不需要你精通编程。
 
-另一方面，也可以从数据库中检索数据。SQL 在这一点上会派上用场。如果你想学习这个技能，试着专注于 MySQL、PostgreSQL 或 SQL Server。考虑在[tutorial point](https://web.archive.org/web/20220529063311/https://www.tutorialspoint.com/)上学习一些教程，了解更多关于数据库和 SQL 的知识。
+另一方面，也可以从数据库中检索数据。`SQL` 在这一点上会派上用场。如果你想学习这个技能，试着专注于 `MySQL`、`PostgreSQL` 或 `SQL Server`。考虑在[tutorial point](https://web.archive.org/web/20220529063311/https://www.tutorialspoint.com/)上学习一些教程，了解更多关于数据库和 `SQL` 的知识。
 
 你马上会发现拥有一个网络在这里是很重要的。我们稍后再讨论这个。
 
-在所有这一切中，不要忘记法律上的考虑，这一点非常重要。总是检查你能利用你已经获得的数据集做什么，以及你需要给予谁信任。如果您没有获得所需的数据，您可以随时提交信息自由(FOI)请求(也称为“摇摆”)，这使您有机会请求访问政府公共部门组织(如警方、学校或公有博物馆)持有的记录信息。
+在所有这一切中，不要忘记法律上的考虑，这一点非常重要。总是检查你能利用你已经获得的数据集做什么，以及你需要给予谁信任。如果您没有获得所需的数据，您可以随时提交信息自由（`FOI`）请求（也称为“摇摆”），这使您有机会请求访问政府公共部门组织（如警方、学校或公有博物馆）持有的记录信息。
 
-**在工作区获取数据。**要将数据放入您的工作空间，您可以首先求助于最基本的方法，即使用 Excel。然而，当你已经更高级时，你应该能够利用你正在使用的编码语言的库或包。您可以使用特殊函数在上导入数据。csv，。txt 或其他文件扩展名，但也有一些特定的材料可以帮助你通过网络搜集从互联网上收集数据。Python 和 R 有专门为此设计的库/包，即 [`scrapy`](https://web.archive.org/web/20220529063311/https://scrapy.org/) 或`[rvest](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/rvest/versions/0.3.2)`。要从 pdf 中抓取数据，您可以使用 [Tabula](https://web.archive.org/web/20220529063311/http://tabula.technology/) 。要提取 web 数据，还可以利用 [import.io](https://web.archive.org/web/20220529063311/https://www.import.io/) 。
+## 在工作区获取数据
 
-**争论你的数据。**整理您的数据意味着对其进行处理、清理和重塑，以便它可以随时对您的数据进行分析。对于 Python 来说， [`NumPy`](https://web.archive.org/web/20220529063311/http://www.numpy.org/) 和 [`Pandas`](https://web.archive.org/web/20220529063311/http://pandas.pydata.org/) 包是必经之路。对于 R，可以依靠[`dplyr`](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/dplyr/versions/0.5.0)[`tidyr`](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/tidyr/versions/0.6.0)。对于开箱即用的工具， [OpenRefine](https://web.archive.org/web/20220529063311/http://openrefine.org/) (以前的 Google Refine)是一个用于清理和转换数据的流行工具，但你也可以使用 [DataWrangler](https://web.archive.org/web/20220529063311/http://vis.stanford.edu/wrangler/) 或 [CSVKit](https://web.archive.org/web/20220529063311/http://csvkit.readthedocs.io/en/latest/) 。
+要将数据放入您的工作空间，您可以首先求助于最基本的方法，即使用 `Excel`。然而，当你已经更高级时，你应该能够利用你正在使用的编码语言的库或包。您可以使用特殊函数在上导入数据。`csv`，`.txt` 或其他文件扩展名，但也有一些特定的材料可以帮助你通过网络搜集从互联网上收集数据。`Python` 和 `R` 有专门为此设计的库/包，即 [`scrapy`](https://web.archive.org/web/20220529063311/https://scrapy.org/) 或 [`rvest`](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/rvest/versions/0.3.2)。要从 `pdf` 中抓取数据，您可以使用 [Tabula](https://web.archive.org/web/20220529063311/http://tabula.technology/)。要提取 `web` 数据，还可以利用 [import.io](https://web.archive.org/web/20220529063311/https://www.import.io/)。
 
-**分析你的数据。这里可能是你的统计技能派上用场的地方。利用 or R 和 Python，用 [`statsmodels`](https://web.archive.org/web/20220529063311/http://statsmodels.sourceforge.net/) 或 [``statmod``](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/statmod/versions/1.4.26) 对你的数据建模。您也可以使用诸如 [DataRobot](https://web.archive.org/web/20220529063311/https://www.datarobot.com/) 、 [Knime](https://web.archive.org/web/20220529063311/https://www.knime.org/) 或 [RapidMiner](https://web.archive.org/web/20220529063311/https://rapidminer.com/) 等工具。**
+## 争论您的数据
 
-**可视化您的数据。**大多数受欢迎的技能都涉及显示信息，所以把足够的注意力放在可视化数据上是非常重要的。可以求助于 [Tableau](https://web.archive.org/web/20220529063311/http://www.tableau.com/) 或者 [Qlikview](https://web.archive.org/web/20220529063311/https://www.qlik.com/us) 、 [TileMill](https://web.archive.org/web/20220529063311/https://tilemill-project.github.io/tilemill/) 、 [infogr](https://web.archive.org/web/20220529063311/https://infogr.am/) [。am](https://web.archive.org/web/20220529063311/https://infogr.am/) ，Google Fusion 或者 [QGIS](https://web.archive.org/web/20220529063311/http://www.qgis.org/en/site/) 和 [ArcGIS](https://web.archive.org/web/20220529063311/https://www.arcgis.com/features/index.html) 如果你正在寻找不需要你做(很多)编程的工具。如果你已经精通 JavaScript、Python 或 R，你可能会考虑 [D3.js](https://web.archive.org/web/20220529063311/https://d3js.org/) 、`[plotly](https://web.archive.org/web/20220529063311/https://plot.ly/)`、[、`matplotlib`、或](https://web.archive.org/web/20220529063311/http://matplotlib.org/)`[ggplot](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/ggplot2/versions/2.1.0/topics/ggplot)`。
+整理您的数据意味着对其进行处理、清理和重塑，以便它可以随时对您的数据进行分析。对于 `Python` 来说，[`NumPy`](https://web.archive.org/web/20220529063311/http://www.numpy.org/) 和 [`Pandas`](https://web.archive.org/web/20220529063311/http://pandas.pydata.org/) 包是必经之路。对于 `R`，可以依靠[`dplyr`](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/dplyr/versions/0.5.0) 和 [`tidyr`](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/tidyr/versions/0.6.0)。对于开箱即用的工具，[OpenRefine](https://web.archive.org/web/20220529063311/http://openrefine.org/)（以前的 `Google Refine`）是一个用于清理和转换数据的流行工具，但你也可以使用 [DataWrangler](https://web.archive.org/web/20220529063311/http://vis.stanford.edu/wrangler/) 或 [CSVKit](https://web.archive.org/web/20220529063311/http://csvkit.readthedocs.io/en/latest/)。
 
-报告你的结果。您可以使用 Tableau 或 Qlikview 构建仪表盘，或者使用 [Adobe Illustrator、Adobe Indesign 或 Adobe Photoshop 制作信息图](https://web.archive.org/web/20220529063311/http://www.adobe.com/)，或者将您的代码和可视化结果放在笔记本中。你有一个基于网络的 [Jupyter](https://web.archive.org/web/20220529063311/http://jupyter.org/) 笔记本来存放你的 Python 代码。对于 R，你可以考虑制作一个 [R Markdown](https://web.archive.org/web/20220529063311/http://rmarkdown.rstudio.com/) 文档。
+## 分析您的数据
 
-### 6.开始建立你的人际网络
+这里可能是你的统计技能派上用场的地方。利用 `R` 和 `Python`，用 [`statsmodels`](https://web.archive.org/web/20220529063311/http://statsmodels.sourceforge.net/) 或 [`statmod`](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/statmod/versions/1.4.26) 对你的数据建模。您也可以使用诸如 [DataRobot](https://web.archive.org/web/20220529063311/https://www.datarobot.com/)、[Knime](https://web.archive.org/web/20220529063311/https://www.knime.org/) 或 [RapidMiner](https://web.archive.org/web/20220529063311/https://rapidminer.com/) 等工具。
+
+## 可视化您的数据
+
+大多数受欢迎的技能都涉及显示信息，所以把足够的注意力放在可视化数据上是非常重要的。可以求助于 [Tableau](https://web.archive.org/web/20220529063311/http://www.tableau.com/) 或者 [Qlikview](https://web.archive.org/web/20220529063311/https://www.qlik.com/us)、[TileMill](https://web.archive.org/web/20220529063311/https://tilemill-project.github.io/tilemill/)、[infogr.am](https://web.archive.org/web/20220529063311/https://infogr.am/)，`Google Fusion` 或者 [QGIS](https://web.archive.org/web/20220529063311/http://www.qgis.org/en/site/) 和 [ArcGIS](https://web.archive.org/web/20220529063311/https://www.arcgis.com/features/index.html) 如果你正在寻找不需要你做（很多）编程的工具。如果你已经精通 `JavaScript`、`Python` 或 `R`，你可能会考虑 [D3.js](https://web.archive.org/web/20220529063311/https://d3js.org/)、[`plotly`](https://web.archive.org/web/20220529063311/https://plot.ly/)、[`matplotlib`](https://web.archive.org/web/20220529063311/http://matplotlib.org/) 或 [`ggplot`](https://web.archive.org/web/20220529063311/https://www.rdocumentation.org/packages/ggplot2/versions/2.1.0/topics/ggplot)。
+
+## 报告您的结果
+
+您可以使用 `Tableau` 或 `Qlikview` 构建仪表盘，或者使用 [Adobe Illustrator、Adobe Indesign 或 Adobe Photoshop 制作信息图](https://web.archive.org/web/20220529063311/http://www.adobe.com/)，或者将您的代码和可视化结果放在笔记本中。你有一个基于网络的 [Jupyter](https://web.archive.org/web/20220529063311/http://jupyter.org/) 笔记本来存放你的 `Python` 代码。对于 `R`，你可以考虑制作一个 [R Markdown](https://web.archive.org/web/20220529063311/http://rmarkdown.rstudio.com/) 文档。
+
+## 开始建立你的人际网络
 
 如果你想成为一名数据记者，建立你的关系网将非常重要，因为这是你找到灵感和导师的途径。你的人际网络会让你向最优秀的人学习。
 
-首先在 Twitter 上关注一些数据新闻和行业的关键人物:
+首先在 `Twitter` 上关注一些数据新闻和行业的关键人物：
 
 | [保罗·布拉德肖](https://web.archive.org/web/20220529063311/https://twitter.com/paulbradshaw) | 西蒙·罗杰斯 |
+| --- | --- |
 | 史蒂夫·多伊格 | 马修·康伦 |
 | 斯科特·贝里纳托 | 阿尔贝托·佩佩 |
 | [黄邦贤柏林](https://web.archive.org/web/20220529063311/https://twitter.com/jonathonberlin) | [艾琳·罗斯](https://web.archive.org/web/20220529063311/https://twitter.com/ireneros) |
@@ -203,19 +220,21 @@
 
 请注意，这个列表不包括这篇文章中已经提到的人。
 
-此外，你还可以加入 [Reddit](https://web.archive.org/web/20220529063311/http://www.reddit.com/) 或 LinkedIn 上的群组来了解最新消息:考虑关注 subreddit*/R/**theydithmath*或 */r/datasets* ，但也可以看看更具体的 Python 或 R subreddits 来了解最新消息。特定语言的 Reddit 和 LinkedIn 群组在这里[列出](https://web.archive.org/web/20220529063311/https://www.datacamp.com/community/tutorials/learn-data-science-resources-for-python-r/)。
+此外，你还可以加入 [Reddit](https://web.archive.org/web/20220529063311/http://www.reddit.com/) 或 `LinkedIn` 上的群组来了解最新消息：考虑关注 subreddit `/r/theydidthemath` 或 `/r/datasets`，但也可以看看更具体的 `Python` 或 `R` subreddits 来了解最新消息。特定语言的 `Reddit` 和 `LinkedIn` 群组在这里[列出](https://web.archive.org/web/20220529063311/https://www.datacamp.com/community/tutorials/learn-data-science-resources-for-python-r/)。
 
-此外，你也可以考虑去参加像这样的聚会，通过[数据驱动新闻](https://web.archive.org/web/20220529063311/http://datadrivenjournalism.net/events)或[欧洲新闻中心](https://web.archive.org/web/20220529063311/http://ejc.net/)网站关注你所在地区的事件和/或会议。此外，考虑加入 Knight-Mozilla 开放新闻社区。
+此外，你也可以考虑去参加像这样的聚会，通过[数据驱动新闻](https://web.archive.org/web/20220529063311/http://datadrivenjournalism.net/events)或[欧洲新闻中心](https://web.archive.org/web/20220529063311/http://ejc.net/)网站关注你所在地区的事件和/或会议。此外，考虑加入 `Knight-Mozilla` 开放新闻社区。
 
-### 7.继续你的学习
+## 继续你的学习
 
 你的学习永远不会结束。总是有那么多要发现和要做的事情，尤其是当你想在这个领域开始的时候，甚至是当你已经有一份工作的时候。
 
 你将永远在学习。
 
-您可以查看一些其他资源:
+您可以查看一些其他资源：
 
-关注并发现有趣的网站。访问博客，如[fivethirtyeght](https://web.archive.org/web/20220529063311/http://fivethirtyeight.com/)、 [TheUpshot](https://web.archive.org/web/20220529063311/http://www.nytimes.com/section/upshot) (纽约时报)或 [ProPublica Nerd 博客](https://web.archive.org/web/20220529063311/https://www.propublica.org/nerds)，或其他关于数据可视化的有趣网站，如 [EagerEyes](https://web.archive.org/web/20220529063311/https://eagereyes.org/) 或[flow data](https://web.archive.org/web/20220529063311/http://flowingdata.com/)。此外，不要忘了查看数据记者或数据自由职业者的博客和作品集，如 Maarten Lambrechts、 [Alberto Lucas López](https://web.archive.org/web/20220529063311/http://www.lucasinfografia.com/) 或 [John Burn-Murdoch](https://web.archive.org/web/20220529063311/http://johnburnmurdoch.github.io/) 。
+关注并发现有趣的网站。访问博客，如[fivethirtyeight](https://web.archive.org/web/20220529063311/http://fivethirtyeight.com/)、[TheUpshot](https://web.archive.org/web/20220529063311/http://www.nytimes.com/section/upshot)（纽约时报）或 [ProPublica Nerd 博客](https://web.archive.org/web/20220529063311/https://www.propublica.org/nerds)，或其他关于数据可视化的有趣网站，如 [EagerEyes](https://web.archive.org/web/20220529063311/https://eagereyes.org/) 或 [flowingdata](https://web.archive.org/web/20220529063311/http://flowingdata.com/)。此外，不要忘了查看数据记者或数据自由职业者的博客和作品集，如 `Maarten Lambrechts`、[Alberto Lucas López](https://web.archive.org/web/20220529063311/http://www.lucasinfografia.com/) 或 [John Burn-Murdoch](https://web.archive.org/web/20220529063311/http://johnburnmurdoch.github.io/)。
+
+
 
 听播客。如果你喜欢播客，你会很乐意收听数据故事。这是一个关于数据可视化的很棒的播客。不要错过[这一集](https://web.archive.org/web/20220529063311/http://datastori.es/data-stories-49-data-journalism-at-propublica-w-scott-klein/)，Scott Klein 讲述了他的团队以及他们如何在 ProPublica 工作。也一定要看看[偏导数](https://web.archive.org/web/20220529063311/http://partiallyderivative.com/)和五点三十八分的播客。
 

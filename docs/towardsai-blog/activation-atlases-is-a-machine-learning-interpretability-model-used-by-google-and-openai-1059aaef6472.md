@@ -1,3 +1,4 @@
+
 # Activation Atlases 是谷歌和 OpenAI 使用的机器学习可解释性模型
 
 > 原文：<https://pub.towardsai.net/activation-atlases-is-a-machine-learning-interpretability-model-used-by-google-and-openai-1059aaef6472?source=collection_archive---------0----------------------->

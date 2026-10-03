@@ -1,3 +1,5 @@
+
+
 # 优化 Julia 代码的初学者指南
 
 > 原文：<https://pub.towardsai.net/a-beginners-guide-to-optimizing-julia-code-148e3f2d69bd?source=collection_archive---------0----------------------->
@@ -6,13 +8,13 @@
 
 ![](img/033037f358f6b9a4265c556a1a4df54b.png)
 
-# 介绍
+## 介绍
 
 在本文中，我将分享一些帮助加速 Julia 代码的技巧。目标是帮助这门语言的新手熟悉常用的工具和技术，他们可以使用这些工具和技术来帮助优化他们的 Julia 代码。
 
 我假设读者能够阅读 Julia 代码，并且已经安装了 [Juno IDE](https://junolab.org/) 。可以在这个[笔记本](https://github.com/hsm207/optimize_julia_code/blob/master/notebooks/solutions.ipynb)中找到重现本文中呈现的结果的代码。
 
-# 动机
+## 动机
 
 本文是上一篇文章[1]的后续，在上一篇文章中，我提出了以下问题:
 
@@ -24,9 +26,9 @@
 
 本文将解释我优化代码的步骤，以及我在这一过程中得到的中间结果。
 
-# 解决方法
+## 解决方法
 
-## 解决方案 1:天真的解决方案
+### 解决方案 1:天真的解决方案
 
 这是解决方案的第一次尝试:
 
@@ -38,12 +40,13 @@
 
 关于图 2 中的代码，需要注意的重要一点是:
 
-*   我们可以使用[基准工具](https://github.com/JuliaCI/BenchmarkTools.jl)包中的`@btime`宏进行时间编码。
-*   我们在`df`前面放了一个`$`，因为我们不想让这个表达式的求值成为我们想要计时的代码的一部分。
+- 我们可以使用[基准工具](https://github.com/JuliaCI/BenchmarkTools.jl)包中的`@btime`宏进行时间编码。
+
+- 我们在`df`前面放了一个`$`，因为我们不想让这个表达式的求值成为我们想要计时的代码的一部分。
 
 我们能做些什么来改善执行时间？最简单的方法是参考 Julia 手册中的[性能提示](https://docs.julialang.org/en/v1/manual/performance-tips/)页。本页列出了许多让 Julia 代码尽可能快地运行的技术。
 
-## 解决方案 2:使用性能提示
+### 解决方案 2:使用性能提示
 
 以下提示似乎与我们的代码相关:[避免全局变量](https://docs.julialang.org/en/v1/manual/performance-tips/#Avoid-global-variables-1)和[预分配输出](https://docs.julialang.org/en/v1/manual/performance-tips/#Pre-allocating-outputs-1)。让我们尝试一下，看看它们对我们的代码有什么影响。
 
@@ -73,7 +76,7 @@
 
 看来我们别无选择只能拿出一个侧写器潜入 Julia 的内部。
 
-## 解决方案 3:使用分析器
+### 解决方案 3:使用分析器
 
 Juno IDE 附带了一个[分析器](http://docs.junolab.org/stable/man/juno_frontend/index.html#Profiler-1)，这使得分析 Julia 代码变得非常容易。你所需要做的就是在你想要分析的代码段上调用`Juno.@profiler`，Juno 会为你生成一个交互式火焰图来分析。
 
@@ -93,12 +96,15 @@ Juno IDE 附带了一个[分析器](http://docs.junolab.org/stable/man/juno_fron
 
 出于本文的目的，关于图 6，您需要知道的只是:
 
-*   每个矩形代表一行代码
-*   将鼠标悬停在矩形上，将在 Profiler 窗格的顶部显示代码的详细信息，如注释所示
-*   点击矩形可以跳转到相应的代码
-*   每个矩形的大小与您正在分析的函数所花费的时间成比例
+- 每个矩形代表一行代码
 
-图 6 显示了`f`中执行时间最长的部分。这是`scratch.jl`脚本中的第 21 行，对应于第`**for** (c1, c2, c3) **in** eachrow(data)`行。注意，该矩形之前的矩形，即其上方的矩形与`f`无关，因此可以忽略。
+- 将鼠标悬停在矩形上，将在 Profiler 窗格的顶部显示代码的详细信息，如注释所示
+
+- 点击矩形可以跳转到相应的代码
+
+- 每个矩形的大小与您正在分析的函数所花费的时间成比例
+
+图 6 显示了`f`中执行时间最长的部分。这是`scratch.jl`脚本中的第 21 行，对应于第`for (c1, c2, c3) in eachrow(data)`行。注意，该矩形之前的矩形，即其上方的矩形与`f`无关，因此可以忽略。
 
 图 6 中的结果表明，迭代数据帧的行代价很高。所以让我们试着不使用数据帧重写`f`:
 
@@ -114,13 +120,13 @@ Juno IDE 附带了一个[分析器](http://docs.junolab.org/stable/man/juno_fron
 
 图 8:无数据帧解决方案的火焰图
 
-注意，与图 6 相比，对应于第 21 行的矩形的大小并不明显。执行时间最长的一行现在是第 23 行，它涉及更新存储在`results` 即`results[key] **=** results[key] **+** val`中的值。
+注意，与图 6 相比，对应于第 21 行的矩形的大小并不明显。执行时间最长的一行现在是第 23 行，它涉及更新存储在`results` 即`results[key] = results[key] + val`中的值。
 
 本节已经展示了使用更简单的数据结构，例如从数据帧切换到元组的迭代器，可以显著提高速度。所以让我们试着把`results` 的类型从`Accumulator`型换成更简单的。
 
 还有什么比一维数组更简单的呢？
 
-## 解决方案 4:更简单的数据结构
+### 解决方案 4:更简单的数据结构
 
 `Accumulator` 类型的好处是它允许我们使用来自列 1 和列 2 的一对值作为键来存储它的计数。我们失去了数组的灵活性，因为数组的索引必须是整数。
 
@@ -166,7 +172,7 @@ Juno IDE 附带了一个[分析器](http://docs.junolab.org/stable/man/juno_fron
 
 由于`results`是一个数组，所以像`results[key] = results[key] + val`这样的一行应该只涉及调用`getindex`、`setindex!`和`+`函数。然而，图 13 显示在调用`getindex`之前，对`iterators.jl`脚本中的一些函数有一些调用。这似乎没有必要。
 
-## 解决方案 5:没有迭代器
+### 解决方案 5:没有迭代器
 
 `f`中唯一的迭代器是`data`。让我们把它转换成一个数组，看看会发生什么:
 
@@ -184,11 +190,11 @@ Juno IDE 附带了一个[分析器](http://docs.junolab.org/stable/man/juno_fron
 
 注意，对`getindex` 的调用紧接在更新结果行之后(图 14 中的第 6 行)。
 
-# 其他方法
+## 其他方法
 
 上一节中的解决方案是基于对分析器的输出进行分析，以识别瓶颈并设计出绕过瓶颈的方法。本节将介绍另外两种优化代码的方法。
 
-## 重新表述这个问题
+### 重新表述这个问题
 
 后退一步，从不同的角度思考这个问题会有所帮助。这可能会产生更有效的解决问题的方法。
 
@@ -200,7 +206,7 @@ Juno IDE 附带了一个[分析器](http://docs.junolab.org/stable/man/juno_fron
 
 这比前一节中的最佳解决方案慢 10 倍，但在速度和清晰度方面肯定比简单的解决方案好得多。
 
-## 并行解决方案
+### 并行解决方案
 
 如今，大多数现代计算机都配备了多个 CPUs 内核，因此跳过分析/思考方法，直接重写代码来利用多余的资源是很有诱惑力的。
 
@@ -218,31 +224,37 @@ Julia(从版本 1.3.0 开始)提供了便利的工具，使得使用多线程并
 
 随附笔记本中的附录部分显示了一个示例，在该示例中，这种方法可以实现线性加速。
 
-# 结论
+## 结论
 
 本文介绍了几种重写 Julia 代码以使其运行更快的方法，即:
 
-1.  阅读 Julia 手册的性能提示部分
-2.  使用分析器来识别瓶颈
-3.  重新思考你解决问题的方法
-4.  并行化您的代码
+1. 阅读 Julia 手册的性能提示部分
+
+2. 使用分析器来识别瓶颈
+
+3. 重新思考你解决问题的方法
+
+4. 并行化您的代码
 
 显然，编写快速代码需要在速度、便利性和可读性之间进行权衡。例如，解决方案 5 非常快，但是与将结果存储在字典中相比，编写代码来查找结果很麻烦。
 
 我希望你已经发现这是有用的。
 
-# 承认
+## 承认
 
 我要感谢来自 [Julia slack 频道](https://slackinvite.julialang.org/)的以下人员，他们帮助我诊断了这个幼稚解决方案的问题:
 
-*   安德烈·奥斯金
-*   安德烈斯·里德曼
-*   弗雷德里克·埃克雷
+- 安德烈·奥斯金
+
+- 安德烈斯·里德曼
+
+- 弗雷德里克·埃克雷
 
 特别感谢 Andrey Oskin 分享了快速编写 Julia 代码的所有惊人且有时疯狂的方法。
 
-# 参考
+## 参考
 
 [1][Python 对于大规模数据科学项目的原型开发有多实用？](https://medium.com/towards-artificial-intelligence/how-practical-is-python-for-prototyping-data-science-projects-at-scale-88d345fa849d)*。2020 年*
 
 [2] [在 Julia](https://julialang.org/blog/2019/07/multithreading/) 中宣布可组合多线程并行。贝赞森，纳什和帕姆纳尼。2019
+

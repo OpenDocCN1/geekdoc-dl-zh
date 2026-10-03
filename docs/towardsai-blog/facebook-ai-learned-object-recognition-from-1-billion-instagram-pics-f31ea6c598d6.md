@@ -1,16 +1,17 @@
+
 # 脸书人工智能从 10 亿张 Instagram 照片中学习了物体识别
 
 > 原文：<https://pub.towardsai.net/facebook-ai-learned-object-recognition-from-1-billion-instagram-pics-f31ea6c598d6?source=collection_archive---------1----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
-## SEER:计算机视觉更强大、更灵活、更容易进入的时代的开始
+## SEER：计算机视觉更强大、更灵活、更容易进入的时代的开始
 
 ![](img/0a97693059a0764de1ef873632fe7dc0.png)
 
 照片由[丽莎·福蒂斯](https://www.pexels.com/@fotios-photos?utm_content=attributionCopyText&utm_medium=referral&utm_source=pexels)从[派克斯](https://www.pexels.com/photo/person-holding-midnight-black-samsung-galaxy-s8-turn-on-near-macbook-pro-1092671/?utm_content=attributionCopyText&utm_medium=referral&utm_source=pexels)拍摄
 
-近年来，**脸书**一直在努力创新和实施各种新兴技术，如用于其服务的 [AI](https://becominghuman.ai/cheat-sheets-for-ai-neural-networks-machine-learning-deep-learning-big-data-678c51b4b463) 、ML 和 DL，他们已经在一系列项目上取得了重大进展，如[深度假货检测](https://ai.facebook.com/datasets/dfdc/)、[使用 AI 预测新冠肺炎预测](https://ai.facebook.com/tools/covid-19-forecasting/)、[自然语言处理](https://ai.facebook.com/research/NLP/)、[计算机视觉](https://www.facebook.com/careers/life/computer-vision)以及许多类似的项目。
+近年来，**脸书**一直在努力创新和实施各种新兴技术，如用于其服务的 [AI](https://becominghuman.ai/cheat-sheets-for-ai-neural-networks-machine-learning-deep-learning-big-data-678c51b4b463)、ML 和 DL，他们已经在一系列项目上取得了重大进展，如[深度假货检测](https://ai.facebook.com/datasets/dfdc/)、[使用 AI 预测新冠肺炎预测](https://ai.facebook.com/tools/covid-19-forecasting/)、[自然语言处理](https://ai.facebook.com/research/NLP/)、[计算机视觉](https://www.facebook.com/careers/life/computer-vision)以及许多类似的项目。
 
 他们最近创新的一个领域是人工智能。脸书的人工智能研究部门最近宣布，他们在自我监督学习模型方面取得了突破，能够从一组随机的无标签图像中学习。
 
@@ -54,11 +55,11 @@
 
 **欲了解更多信息，请访问脸书人工智能博客—**
 
-[](https://ai.facebook.com/blog/seer-the-start-of-a-more-powerful-flexible-and-accessible-era-for-computer-vision) [## SEER:计算机视觉更强大、更灵活、更容易进入的时代的开始
+[](https://ai.facebook.com/blog/seer-the-start-of-a-more-powerful-flexible-and-accessible-era-for-computer-vision) [## SEER：计算机视觉更强大、更灵活、更容易进入的时代的开始
 
 ### 人工智能的未来在于创造能够直接从给定的任何信息中学习的系统——无论是…
 
-ai.facebook.com](https://ai.facebook.com/blog/seer-the-start-of-a-more-powerful-flexible-and-accessible-era-for-computer-vision) 
+ai.facebook.com](https://ai.facebook.com/blog/seer-the-start-of-a-more-powerful-flexible-and-accessible-era-for-computer-vision)
 
 # 但是，潜在的隐私问题呢？
 
@@ -84,4 +85,4 @@ ai.facebook.com](https://ai.facebook.com/blog/seer-the-start-of-a-more-powerful-
 
 **克莱尔 D** 。是 **Digitalogy** 的内容设计师和战略家，他可以将你的内容想法转化为清晰、引人注目、简洁的文字，与读者建立强有力的联系。
 
-在 [**上跟我连线**](https://medium.com/@harish_6956)**[**Linkedin**](https://www.linkedin.com/in/claire-d-costa-a0379419b/)**&**[**Twitter**](https://twitter.com/ClaireDCosta2)**。****
+在 [**上跟我连线**](https://medium.com/@harish_6956)**[**Linkedin**](https://www.linkedin.com/in/claire-d-costa-a0379419b/)**&**[**Twitter**](https://twitter.com/ClaireDCosta2)**。**

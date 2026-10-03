@@ -1,12 +1,14 @@
-# 强化学习框架的比较:多巴胺、RLLib、Keras-RL、蔻驰、TRFL、Tensorforce、蔻驰等等
+
+
+# 强化学习框架的比较：多巴胺、RLLib、Keras-RL、蔻驰、TRFL、Tensorforce、蔻驰等等
 
 > 原文：<https://winder.ai/a-comparison-of-reinforcement-learning-frameworks-dopamine-rllib-keras-rl-coach-trfl-tensorforce-coach-and-more/>
 
-*强化学习* (RL)框架通过创建 RL 算法核心组件的更高级抽象来帮助工程师。这使得代码更容易开发，更容易阅读，并提高效率。
+*强化学习*（RL）框架通过创建 RL 算法核心组件的更高级抽象来帮助工程师。这使得代码更容易开发，更容易阅读，并提高效率。
 
 但是选择一个框架会引入一些限制。在学习和使用一个框架上的投资会使它很难脱离。这就像你决定去哪家酒吧一样。不管这个地方有多糟糕，都很难不买啤酒。
 
- [我关于强化学习的新书](https://rl-book.com/?utm_source=winderresearch&utm_medium=web&utm_campaign=rl) 
+[我关于强化学习的新书](https://rl-book.com/?utm_source=winderresearch&utm_medium=web&utm_campaign=rl)
 
 你想在现实生活、商业应用中使用 RL 吗？你想知道真相吗？最佳实践？
 
@@ -14,7 +16,7 @@
 
 了解更多关于 https://rl-book.com 的信息。
 
-在这篇文章中，我提供了一些关于最流行的 RL 框架的注释。我还展示了 Github 和 Google(你不能相信它们)的一些粗略的统计数据，试图量化它们的受欢迎程度。
+在这篇文章中，我提供了一些关于最流行的 RL 框架的注释。我还展示了 Github 和 Google（你不能相信它们）的一些粗略的统计数据，试图量化它们的受欢迎程度。
 
 This post is now out of date. Please double check that what I discuss here is still relevant and/or correct.
 
@@ -32,9 +34,9 @@ This post is now out of date. Please double check that what I discuss here is st
 
 之后，我一直在寻找模块化、易用性、灵活性和成熟性的结合。简单性也是需要的，但是这通常与模块化和灵活性是相互排斥的。下面提出的意见是基于这些理想。
 
-一个反复出现的主题是 RL 框架中*深度学习* (DL)框架的主导地位。DL 框架通常会突破抽象，而 RL 框架只是前者的扩展。这意味着，如果您已经有了一个特定的 DL 解决方案，那么您还不如坚持下去。
+一个反复出现的主题是 RL 框架中*深度学习*（DL）框架的主导地位。DL 框架通常会突破抽象，而 RL 框架只是前者的扩展。这意味着，如果您已经有了一个特定的 DL 解决方案，那么您还不如坚持下去。
 
-但对我来说，这代表着锁定。我的偏好总是倾向于不强制要求特定的 DL 实现或者根本不使用 DL 的框架(震惊/恐怖！).结果是，所有的 Google 框架都倾向于 Tensorflow，所有的学术框架都使用 PyTorch，然后有一些勇敢的人徘徊在中间，他们的工作量是其他人的两倍。
+但对我来说，这代表着锁定。我的偏好总是倾向于不强制要求特定的 DL 实现或者根本不使用 DL 的框架（震惊/恐怖！）。结果是，所有的 Google 框架都倾向于 Tensorflow，所有的学术框架都使用 PyTorch，然后有一些勇敢的人徘徊在中间，他们的工作量是其他人的两倍。
 
 我还试图查看每个框架的谷歌排名，但结果证明[并不可靠](#google-rankings)。
 
@@ -50,25 +52,25 @@ This post is now out of date. Please double check that what I discuss here is st
 
 以下框架是按照截至 2019 年 6 月其 Github 知识库中的星级数排列的。星号的实际数量和其他指标以徽章的形式显示在每个框架的标题下方。
 
-比较了以下框架:
+比较了以下框架：
 
-*   [OpenAI 健身房](#openai-gym-https-github-com-openai-gym)
-*   [谷歌多巴胺](#google-dopamine-https-github-com-google-dopamine)
-*   [RLLib](#rllib-https-ray-readthedocs-io-en-latest-rllib-html-via-ray-project-https-github-com-ray-project-ray)
-*   [Keras-RL](#keras-rl-https-github-com-keras-rl-keras-rl)
-*   [TRFL](#trfl-https-github-com-deepmind-trfl)
-*   [张量力](#tensorforce-https-github-com-tensorforce-tensorforce)
-*   [脸书地平线](#horizon-https-github-com-facebookresearch-horizon)
-*   蔻驰神经系统公司
-*   [MAgent](#magent-https-github-com-geek-ai-magent)
-*   [SLM-Lab](#slm-lab-https-github-com-kengz-slm-lab)
-*   [鹿](#deer-https-github-com-vinf-deer)
-*   [车库](#garage-https-github-com-rlworkgroup-garage)
-*   [超现实](#surreal-https-github-com-surrealai-surreal)
-*   [RLgraph](#rlgraph-https-github-com-rlgraph-rlgraph)
-*   [简单 RL](#simple-rl-https-github-com-david-abel-simple-rl)
+* [OpenAI 健身房](#openai-gym-https-github-com-openai-gym)
+* [谷歌多巴胺](#google-dopamine-https-github-com-google-dopamine)
+* [RLLib](#rllib-https-ray-readthedocs-io-en-latest-rllib-html-via-ray-project-https-github-com-ray-project-ray)
+* [Keras-RL](#keras-rl-https-github-com-keras-rl-keras-rl)
+* [TRFL](#trfl-https-github-com-deepmind-trfl)
+* [张量力](#tensorforce-https-github-com-tensorforce-tensorforce)
+* [脸书地平线](#horizon-https-github-com-facebookresearch-horizon)
+* 蔻驰神经系统公司
+* [MAgent](#magent-https-github-com-geek-ai-magent)
+* [SLM-Lab](#slm-lab-https-github-com-kengz-slm-lab)
+* [鹿](#deer-https-github-com-vinf-deer)
+* [车库](#garage-https-github-com-rlworkgroup-garage)
+* [超现实](#surreal-https-github-com-surrealai-surreal)
+* [RLgraph](#rlgraph-https-github-com-rlgraph-rlgraph)
+* [简单 RL](#simple-rl-https-github-com-david-abel-simple-rl)
 
-### [OpenAI 健身房](https://github.com/openai/gym)
+### OpenAI 健身房
 
 ![](img/1f7dd55221b32e41c099b499171ed2a5.png)![](img/44c932c94d033a3fe96e6941a7007dde.png)![](img/d4e35f3e394c660f4762617ee0780072.png)![](img/6e2d01a6713540bb82546671b4462db9.png)
 
@@ -84,7 +86,7 @@ OpenAI 是一家非营利性的纯研究公司。提供一系列开源的深度�
 
 为了解决这个问题，你必须使用虚拟显示器。基本上，我们必须模拟视频驱动程序。这意味着大多数“入门”代码是视频包装代码。
 
-如果我们忽略所有无聊的东西，你可以在附带的笔记本中找到，核心健身房代码看起来像:
+如果我们忽略所有无聊的东西，你可以在附带的笔记本中找到，核心健身房代码看起来像：
 
 ```py
 import gym
@@ -111,40 +113,44 @@ env.close()  # Close the environment
 
 但是现在让我们来看一些仅代理框架选项。
 
-### [谷歌多巴胺](https://github.com/google/dopamine)
+### 谷歌多巴胺
 
 ![](img/87a503a4f522ceb3b6887edbad9ca753.png)![](img/1b5a17702fac31d891b5a31e26a8ddf8.png)![](img/4c5c6b53f57e0acd749761fd05893e17.png)![](img/2757d88bbb200d6cb8c9cf7b793efb5c.png)
 
-谷歌多巴胺:“不是谷歌的官方产品”(NOGP——我现在要创造的首字母缩写词)，但由谷歌员工编写，托管在谷歌 github 上。那就谷歌一下多巴胺。它是 RL 框架领域的一个相对较新的进入者，看起来很受欢迎。它拥有大量的 Github 明星和一些谷歌趋势排名。这尤其令人惊讶，因为自项目启动以来，提交的数量、提交者和时间都是有限的。显然，谷歌的品牌和营销部门对你有帮助。
+谷歌多巴胺：“不是谷歌的官方产品”（NOGP——我现在要创造的首字母缩写词），但由谷歌员工编写，托管在谷歌 github 上。那就谷歌一下多巴胺。它是 RL 框架领域的一个相对较新的进入者，看起来很受欢迎。它拥有大量的 Github 明星和一些谷歌趋势排名。这尤其令人惊讶，因为自项目启动以来，提交的数量、提交者和时间都是有限的。显然，谷歌的品牌和营销部门对你有帮助。
 
-无论如何，这个框架最酷的一点是，它通过使用 [Google gin-config](https://github.com/google/gin-config) 配置框架，强调了作为代码的配置。这个想法是你有许多可插入的位，你通过一个配置文件连接在一起。好处是这允许人们发布一个单一的配置文件，该文件包含特定于该运行的所有参数。gin-config 让事情变得特别，因为它允许您将对象连接在一起；类和 lambdas 之类的实例。
+无论如何，这个框架最酷的一点是，它通过使用 [Google gin-config](https://github.com/google/gin-config) 配置框架，强调了作为代码的配置。这个想法是你有许多可插入的位，你通过一个配置文件连接在一起。好处是这允许人们发布一个单一的配置文件，该文件包含特定于该运行的所有参数。`gin-config` 让事情变得特别，因为它允许您将对象连接在一起；类和 lambdas 之类的实例。
 
-不利的一面是你增加了配置文件的复杂性，它最终会像另一个充满代码的文件一样，人们无法理解，因为他们不习惯。举例来说，就我个人而言，我总是坚持使用“愚蠢”的配置文件，比如 Kubernetes Manifests 或 JSON(就像许多其他框架一样)。布线应该按照代码进行。
+不利的一面是你增加了配置文件的复杂性，它最终会像另一个充满代码的文件一样，人们无法理解，因为他们不习惯。举例来说，就我个人而言，我总是坚持使用“愚蠢”的配置文件，比如 Kubernetes Manifests 或 JSON（就像许多其他框架一样）。布线应该按照代码进行。
 
 一个主要的好处是它促进了可插拔性和可重用性，这是在开发[数据科学](https://winder.ai/what-is-data-science/)产品时经常被忽略的关键 OOP 和功能概念。
 
-显然，它在很短的时间内获得了很大的吸引力。坦白说，这让我有点担心。有四个贡献者，只有 100 个提交。在这四个人中，三个来自社区(bug-fixes，等等)。).这就剩下一个人了。而这一个人已经犯了，等着吧， [**超过 130 万行代码**](https://github.com/google/dopamine/graphs/contributors) 。
+显然，它在很短的时间内获得了很大的吸引力。坦白说，这让我有点担心。有四个贡献者，只有 100 个提交。在这四个人中，三个来自社区（bug-fixes，等等）。).这就剩下一个人了。而这一个人已经犯了，等着吧，[**超过 130 万行代码**](https://github.com/google/dopamine/graphs/contributors)。
 
 很明显这里有猫腻。从提交历史来看，代码似乎是从另一个 repo 转移过来的[。120 万行提交并不是最佳实践！:-)这是 Apache 许可的，所以没有什么太奇怪的事情发生，但版权已被分配给](https://github.com/google/dopamine/commit/420b147474d455fe39d911432fe579e54db3a1e0)[谷歌公司](https://github.com/google/dopamine)。但是我对[贡献者协议](https://github.com/google/dopamine/blob/master/CONTRIBUTING.md#contributor-license-agreement)感到放心。
 
 就模块化而言，并不多。对于[代理](https://github.com/google/dopamine/tree/master/dopamine/agents)没有任何抽象；它们是直接实现的，并从 gin 配置中进行配置。实现的也不多。也没有任何官方的环境抽象。事实上，看起来它们只是到处传回核心 Tensorflow 对象，并假设使用 Tensorflow 接口。简而言之，非常少的官方 OOP 风格的抽象，这不同于大多数其他框架。
 
-简而言之，小模块化，重用是笨拙的(IMO ),尽管它似乎很受欢迎，但它不是很成熟，也没有社区支持。
+简而言之，小模块化，重用是笨拙的（IMO），尽管它似乎很受欢迎，但它不是很成熟，也没有社区支持。
 
 #### 入门指南
 
-同样，您可以在随附的笔记本中找到示例，但前提是通过配置文件构建您的 RL 算法。看起来是这样的:
+同样，您可以在随附的笔记本中找到示例，但前提是通过配置文件构建您的 RL 算法。看起来是这样的：
+
+
+
+
+`DQN_PATH = os.path.join(BASE_PATH, 'dqn')`
 
 ```py
-DQN_PATH = os.path.join(BASE_PATH, 'dqn')
 # Modified from dopamine/agents/dqn/config/dqn_cartpole.gin
 dqn_config = """ # Hyperparameters for a simple DQN-style Cartpole agent. The hyperparameters # chosen achieve reasonable performance. import dopamine.discrete_domains.gym_lib import dopamine.discrete_domains.run_experiment import dopamine.agents.dqn.dqn_agent import dopamine.replay_memory.circular_replay_buffer import gin.tf.external_configurables   DQNAgent.observation_shape = %gym_lib.CARTPOLE_OBSERVATION_SHAPE DQNAgent.observation_dtype = %gym_lib.CARTPOLE_OBSERVATION_DTYPE DQNAgent.stack_size = %gym_lib.CARTPOLE_STACK_SIZE DQNAgent.network = @gym_lib.cartpole_dqn_network DQNAgent.gamma = 0.99 DQNAgent.update_horizon = 1 DQNAgent.min_replay_history = 500 DQNAgent.update_period = 4 DQNAgent.target_update_period = 100 DQNAgent.epsilon_fn = @dqn_agent.identity_epsilon DQNAgent.tf_device = '/gpu:0'  # use '/cpu:*' for non-GPU version DQNAgent.optimizer = @tf.train.AdamOptimizer()   tf.train.AdamOptimizer.learning_rate = 0.001 tf.train.AdamOptimizer.epsilon = 0.0003125   create_gym_environment.environment_name = 'CartPole' create_gym_environment.version = 'v0' create_agent.agent_name = 'dqn' TrainRunner.create_environment_fn = @gym_lib.create_gym_environment Runner.num_iterations = 100 Runner.training_steps = 100 Runner.evaluation_steps = 100 Runner.max_steps_per_episode = 200  # Default max episode length.   WrappedReplayBuffer.replay_capacity = 50000 WrappedReplayBuffer.batch_size = 128 """
 gin.parse_config(dqn_config, skip_unknown=False) 
 ```
 
-那已经很多了。但是它实现了一个更复杂的算法，所以我们可以预料到。我很高兴那里有超参数，但是我不确定我是不是所有动态注入的粉丝(`@`表示一个类的实例)。支持者会说“哇，看，我只要改变这条线就可以把乐观者换出来”。但是我认为我也可以用普通的老 Python 来做这件事。
+那已经很多了。但是它实现了一个更复杂的算法，所以我们可以预料到。我很高兴那里有超参数，但是我不确定我是不是所有动态注入的粉丝（`@`表示一个类的实例）。支持者会说“哇，看，我只要改变这条线就可以把乐观者换出来”。但是我认为我也可以用普通的老 Python 来做这件事。
 
-经过一点训练后:
+经过一点训练后：
 
 ```py
 tf.reset_default_graph()
@@ -152,7 +158,7 @@ dqn_runner = run_experiment.create_runner(DQN_PATH, schedule='continuous_train')
 dqn_runner.run_experiment() 
 ```
 
-然后我们可以运行一些与之前类似的代码来生成一个不错的视频:
+然后我们可以运行一些与之前类似的代码来生成一个不错的视频：
 
 ```py
 rec = VideoRecorder(dqn_runner._environment.environment)
@@ -177,15 +183,15 @@ rec.close()
 
 Ray [开始时，life](https://github.com/ray-project/ray/tree/ray-0.3.0) 是一个旨在帮助 Python 用户构建可扩展软件的项目，主要用于 ML 目的。从那时起，它添加了几个模块，专门用于特定的 ML 用例。一个是[分布式超参数调谐](https://ray.readthedocs.io/en/latest/tune.html)，另一个是[分布式 RL](https://ray.readthedocs.io/en/latest/rllib.html) 。
 
-这种一般化的结果是，流行数字可能更多地是由于超参数和通用可伸缩性用例，而不是 RL。此外，库的分布式焦点意味着代理实现往往是固有分布式的(例如 A3C ),或者试图解决如此复杂的问题，以至于它们需要分布，从而不需要几年就可以收敛(例如 Rainbow)。
+这种一般化的结果是，流行数字可能更多地是由于超参数和通用可伸缩性用例，而不是 RL。此外，库的分布式焦点意味着代理实现往往是固有分布式的（例如 A3C），或者试图解决如此复杂的问题，以至于它们需要分布，从而不需要几年就可以收敛（例如 Rainbow）。
 
-尽管如此，如果您正在寻求 RL 的生产，或者如果您为了超参数调整或环境改善而多次重复培训，那么使用 ray 来扩大规模并减少反馈时间可能是有意义的。事实上，许多其他框架(具体来说: [SLM-Lab](#slm-lab-https-github-com-kengz-slm-lab) 和 [RLgraph](#rlgraph-https-github-com-rlgraph-rlgraph) )实际上都在幕后使用了 ray。
+尽管如此，如果您正在寻求 RL 的生产，或者如果您为了超参数调整或环境改善而多次重复培训，那么使用 ray 来扩大规模并减少反馈时间可能是有意义的。事实上，许多其他框架（具体来说：[SLM-Lab](#slm-lab-https-github-com-kengz-slm-lab) 和 [RLgraph](#rlgraph-https-github-com-rlgraph-rlgraph)）实际上都在幕后使用了 ray。
 
 我相信这里对 RL 有很强的适用性。对分布式计算的明确关注是好的。提交和贡献者的绝对数量也令人放心。但是 C++中有很多底层代码。有些甚至是 Java 语言。只有 60%是 python。
 
-尽管如此，[`Policy`【s】](https://github.com/ray-project/ray/blob/master/python/ray/rllib/policy/policy.py)还是有一个非常清晰的抽象，一个漂亮的，几乎是功能性的代理接口，叫做 [`Trainer` s](https://github.com/ray-project/ray/blob/master/python/ray/rllib/agents/trainer.py) (参见 [DQN 实现](https://github.com/ray-project/ray/blob/master/python/ray/rllib/agents/dqn/dqn.py)的用法示例)，一个 [`Model`](https://github.com/ray-project/ray/blob/master/python/ray/rllib/models/model.py) 抽象，允许使用 PyTorch 或 Tensorflow(耶！)以及更多用于评估和政策优化的工具。
+尽管如此，[`Policy`【s】](https://github.com/ray-project/ray/blob/master/python/ray/rllib/policy/policy.py)还是有一个非常清晰的抽象，一个漂亮的，几乎是功能性的代理接口，叫做 [`Trainer` s](https://github.com/ray-project/ray/blob/master/python/ray/rllib/agents/trainer.py)（参见 [DQN 实现](https://github.com/ray-project/ray/blob/master/python/ray/rllib/agents/dqn/dqn.py)的用法示例），一个 [`Model`](https://github.com/ray-project/ray/blob/master/python/ray/rllib/models/model.py) 抽象，允许使用 PyTorch 或 Tensorflow（耶！）以及更多用于评估和政策优化的工具。
 
-总的来说，文档非常出色，并且展示了清晰的建筑图纸(例如，参见[本例](https://ray.readthedocs.io/en/latest/rllib-models.html))。它是模块化的，可伸缩性好，得到了社区的很好支持和接受。唯一的缺点是它的复杂性。这是您为所有这些功能付出的代价。
+总的来说，文档非常出色，并且展示了清晰的建筑图纸（例如，参见[本例](https://ray.readthedocs.io/en/latest/rllib-models.html)）。它是模块化的，可伸缩性好，得到了社区的很好支持和接受。唯一的缺点是它的复杂性。这是您为所有这些功能付出的代价。
 
 #### 入门指南
 
@@ -193,14 +199,14 @@ Google colab 预装的 pyarrow 版本存在一个与 ray 不兼容的问题。�
 
 我也不能让视频渲染像我们之前的例子一样工作。我的假设是，因为它们运行在不同的进程中，所以它们无法访问假的`pyvirtualdisplay`设备。
 
-尽管如此，让我们来看一个例子:
+尽管如此，让我们来看一个例子：
 
 ```py
 !pip uninstall -y pyarrow
 !pip install tensorflow ray[rllib] > /dev/null 2>&1 
 ```
 
-删除 pyarrow 并安装 rllib 后，必须重启笔记本内核。接下来，导入光线:
+删除 pyarrow 并安装 rllib 后，必须重启笔记本内核。接下来，导入光线：
 
 ```py
 import ray
@@ -209,7 +215,7 @@ from ray import tune
 ray.init() 
 ```
 
-并使用 DQN 为 Cartpole 环境运行超参数调整作业:
+并使用 DQN 为 Cartpole 环境运行超参数调整作业：
 
 ```py
 tune.run(
@@ -225,7 +231,7 @@ tune.run(
 ) 
 ```
 
-这里有很多语法上的甜言蜜语，但是定制培训功能([文档](https://ray.readthedocs.io/en/latest/rllib-training.html#custom-training-workflows))看起来[相当简单](https://github.com/ray-project/ray/blob/master/python/ray/rllib/examples/custom_train_fn.py)。
+这里有很多语法上的甜言蜜语，但是定制培训功能（[文档](https://ray.readthedocs.io/en/latest/rllib-training.html#custom-training-workflows)）看起来[相当简单](https://github.com/ray-project/ray/blob/master/python/ray/rllib/examples/custom_train_fn.py)。
 
 ### [Keras-RL](https://github.com/keras-rl/keras-rl)
 
@@ -294,15 +300,17 @@ dqn.save_weights('dqn_{}_weights.h5f'.format(ENV_NAME), overwrite=True)
 dqn.test(Monitor(env, '.'), nb_episodes=5, visualize=True) 
 ```
 
+
+
 [https://winder.ai/a-comparison-of-reinforcement-learning-frameworks-dopamine-rllib-keras-rl-coach-trfl-tensorforce-coach-and-more/keras-rl.mp4](https://winder.ai/a-comparison-of-reinforcement-learning-frameworks-dopamine-rllib-keras-rl-coach-trfl-tensorforce-coach-and-more/keras-rl.mp4)
 
 ### [TRFL](https://github.com/deepmind/trfl)
 
 ![](img/cec6aa55decccaac2bf838d6ff1a8278.png)![](img/75964f717174f6695c105f1f3301cb1c.png)![](img/8d300d5a27731abb9a5b641901404c4d.png)![](img/76a8baf65b4fe3467648ffc51fd195be.png)
 
-TRFL 是 Deepmind 对 Tensorflow 的自以为是的扩展(那么 NOGP；-) ).鉴于这些证明，您可能会认为它会很受欢迎，但是您注意到的第一件事是明显缺乏提交。然后鲜明的[缺乏实例和 Tensorflow 2.0 支持](https://github.com/deepmind/trfl/issues/17)。
+`TRFL`是 Deepmind 对 Tensorflow 的自以为是的扩展(那么 NOGP；-) ).鉴于这些证明，您可能会认为它会很受欢迎，但是您注意到的第一件事是明显缺乏提交。然后鲜明的[缺乏实例和 Tensorflow 2.0 支持](https://github.com/deepmind/trfl/issues/17)。
 
-主要问题是太低级了。和 Keras-RL 完全相反。TRFL 提供的功能是一些辅助函数，例如一个 [q-learning value 函数](https://github.com/deepmind/trfl/blob/master/trfl/action_value_ops.py#L40)，它接受一个带有抽象名称的 Tensorflow 张量的负载。
+主要问题是太低级了。和 Keras-RL 完全相反。`TRFL`提供的功能是一些辅助函数，例如一个 [q-learning value 函数](https://github.com/deepmind/trfl/blob/master/trfl/action_value_ops.py#L40)，它接受一个带有抽象名称的 Tensorflow 张量的负载。
 
 #### 入门指南
 
@@ -445,6 +453,8 @@ graph_manager = BasicRLGraphManager(
 ) 
 ```
 
+
+
 [https://winder.ai/a-comparison-of-reinforcement-learning-frameworks-dopamine-rllib-keras-rl-coach-trfl-tensorforce-coach-and-more/rl_coach.mp4](https://winder.ai/a-comparison-of-reinforcement-learning-frameworks-dopamine-rllib-keras-rl-coach-trfl-tensorforce-coach-and-more/rl_coach.mp4)
 
 ### [MAgent](https://github.com/geek-ai/MAgent)
@@ -453,9 +463,9 @@ graph_manager = BasicRLGraphManager(
 
 MAgent 是一个允许你解决多代理 RL 问题的框架。与所有其他仅使用单个或非常少的代理的“传统”RL 框架相比，这是一个完全不同的目标。他们声称它可以扩展到数百万个代理。
 
-但同样，没有 pip 安装程序。请大家为自己的项目创建 pip 安装程序。这对于易用性和项目吸引力至关重要。我猜是因为整个项目都是用 C 写的，大概是性能原因吧。
+但同样，没有 `pip` 安装程序。请大家为自己的项目创建 `pip` 安装程序。这对于易用性和项目吸引力至关重要。我猜是因为整个项目都是用 C 写的，大概是性能原因吧。
 
-它在引擎盖下使用 Tensorflow，并构建自己的 gridworld 式环境。代理的设计考虑了“真实生活”的模拟。例如你可以指定代理的大小，它能看多远；诸如此类的事情。传递给代理的观察结果是网格。他们能采取的行动仅限于移动、攻击和转身。他们根据灵活的规则定义获得奖励。
+它在引擎盖下使用 `Tensorflow`，并构建自己的 gridworld 式环境。代理的设计考虑了“真实生活”的模拟。例如你可以指定代理的大小，它能看多远；诸如此类的事情。传递给代理的观察结果是网格。他们能采取的行动仅限于移动、攻击和转身。他们根据灵活的规则定义获得奖励。
 
 简而言之，该框架被设置为处理开箱即用的生活方式游戏，并在代理如何行为和奖励方面具有一些额外的模块化。因此，我们可以使用一些更高级的 DL 方法来训练代理执行复杂、协调的任务。比如围住猎物让它不能动。您可以在[入门指南](https://github.com/geek-ai/MAgent/blob/master/doc/get_started.md)中了解更多信息。
 
@@ -463,7 +473,7 @@ MAgent 是一个允许你解决多代理 RL 问题的框架。与所有其他仅
 
 #### 入门指南
 
-所以我几乎可以在笔记本上工作了。我试了几个来自[入门指南](https://github.com/geek-ai/MAgent/blob/master/doc/get_started.md)的例子。训练版需要几个小时，所以我很快就放弃了。然而,`examples/api_demo.py`只是在测试学习过的模型，所以速度非常快。
+所以我几乎可以在笔记本上工作了。我试了几个来自[入门指南](https://github.com/geek-ai/MAgent/blob/master/doc/get_started.md)的例子。训练版需要几个小时，所以我很快就放弃了。然而，`examples/api_demo.py`只是在测试学习过的模型，所以速度非常快。
 
 但是，它以某种专有的文本格式呈现环境。您需要运行一个随机的 webserver 二进制文件来解析和托管浏览器中的渲染。因为我们在 colab，它不允许你运行网络服务器。所以我试着下载文件，但我们在 colab 上构建了二进制文件，而不是在 mac 上，所以我无法运行二进制文件。
 
@@ -484,13 +494,13 @@ MAgent 是一个允许你解决多代理 RL 问题的框架。与所有其他仅
 !PYTHONPATH=$(pwd)/python:$PYTHONPATH python examples/api_demo.py 
 ```
 
-您可以将最后一次调用交换到 examples 文件夹中的任何 python 文件。
+您可以将最后一次调用交换到 `examples` 文件夹中的任何 python 文件。
 
 ### [TF-Agents](https://github.com/tensorflow/agents)
 
 ![](img/f409199a8d7ae8a20ac8b42f90c65ac2.png)![](img/8c9a85c2b8ca73323c91ee8ad5890842.png)![](img/95b8e09177beef49b60a44b4fdb22947.png)![](img/bc65284999b299940393d982b48a4798.png)
 
-Tensorflow-Agents (TF-Agents)是谷歌的另一个 [NOGP](#google-dopamine-https-github-com-google-dopamine) ，专注于 Tensorflow。所以把这当成是对 [TRFL](#trfl-https-github-com-deepmind-trfl) 、 [Tensorforce](#tensorforce-https-github-com-tensorforce-tensorforce) 和[多巴胺](#google-dopamine-https-github-com-google-dopamine)的直接竞争。
+Tensorflow-Agents (TF-Agents)是谷歌的另一个 [NOGP](#google-dopamine-https-github-com-google-dopamine) ，专注于 `Tensorflow`。所以把这当成是对 [TRFL](#trfl-https-github-com-deepmind-trfl) 、 [Tensorforce](#tensorforce-https-github-com-tensorforce-tensorforce) 和[多巴胺](#google-dopamine-https-github-com-google-dopamine)的直接竞争。
 
 这就引出了一个问题:当 TRFL 和多巴胺已经存在的时候，为什么更多的谷歌员工创造了另一个 Tensorflow-abstraction-for-RL？在讨论 TF-Agents 和多巴胺之间关系的一期[中，撰稿人建议:](https://github.com/tensorflow/agents/issues/15)
 
@@ -500,7 +510,7 @@ Tensorflow-Agents (TF-Agents)是谷歌的另一个 [NOGP](#google-dopamine-https
 
 一旦你开始深入研究这些例子，你就会发现这些代码是非常张量流的。例如，[简单的 Cartpole 示例](https://github.com/tensorflow/agents/blob/master/tf_agents/colabs/1_dqn_tutorial.ipynb)有很多行代码。主要是因为里面有很多解释和调试代码，但它看起来像是即将到来的事情的迹象。
 
-不过，我必须承认，代码看起来确实非常好。它被很好地分开，模块化看起来很好。你所期望的所有抽象都在那里。我唯一想挑选的是 [`Agent`抽象](https://github.com/tensorflow/agents/blob/master/tf_agents/agents/tf_agent.py)。这是基类，它直接耦合到 Tensorflow。这是一个张量流模块。这增加了大量的复杂性，我希望它被抽象掉，这样我就不必担心它，直到我需要它的时候。对于绝大多数其他抽象来说也是如此；都是 Tensorflow 模块。
+不过，我必须承认，代码看起来确实非常好。它被很好地分开，模块化看起来很好。你所期望的所有抽象都在那里。我唯一想挑选的是 [`Agent`抽象](https://github.com/tensorflow/agents/blob/master/tf_agents/agents/tf_agent.py)。这是基类，它直接耦合到 `Tensorflow`。这是一个张量流模块。这增加了大量的复杂性，我希望它被抽象掉，这样我就不必担心它，直到我需要它的时候。对于绝大多数其他抽象来说也是如此；都是 `Tensorflow` 模块。
 
 也就是说，很明显这是一个比 TRFL 更加严肃和强大的库。
 
@@ -516,11 +526,11 @@ Tensorflow-Agents (TF-Agents)是谷歌的另一个 [NOGP](#google-dopamine-https
 
 ![](img/79b34f2161df9de2fe83c9bf3cbbc66c.png)![](img/90a39fe7b7127cd33cdbc6c0986f382b.png)![](img/b8ae0eb94eef63406f7bfe5006372a5f.png)![](img/c7afa0f49b1b5c77450247a5aa7d07d4.png)
 
-SLM-Lab 是基于 PyTorch 的模块化 RL 框架。它似乎更面向研究人员。他们强调模块化的重要性，但是[正确地指出](https://github.com/kengz/SLM-Lab#simplicity)简单和模块化可能是不可能的；这是两者之间的妥协。有趣的是，它还使用[的射线项目](#rllib-https-ray-readthedocs-io-en-latest-rllib-html-via-ray-project-https-github-com-ray-project-ray)来使其可扩展。
+SLM-Lab 是基于 `PyTorch` 的模块化 RL 框架。它似乎更面向研究人员。他们强调模块化的重要性，但是[正确地指出](https://github.com/kengz/SLM-Lab#simplicity)简单和模块化可能是不可能的；这是两者之间的妥协。有趣的是，它还使用[的射线项目](#rllib-https-ray-readthedocs-io-en-latest-rllib-html-via-ray-project-https-github-com-ray-project-ray)来使其可扩展。
 
 尽管从 2017 年开始，贡献者数量很少，github 明星相对受欢迎，但活动很多。绝大多数提交都是一行程序，但是作者的承诺是惊人的。
 
-不幸的是，这是另一个非 pip 安装框架，并试图安装与 C 库和 miniconda 构建相关的全部负载。这在 colab 是有问题的。作为一名优秀的工程师，我忽略了所有的文档，并试图通过反复试验让它自己工作。几乎成功了，但是我在初始化 pytorch 时偶然发现了一个问题，我不知道如何解决。
+不幸的是，这是另一个非 `pip` 安装框架，并试图安装与 C 库和 miniconda 构建相关的全部负载。这在 colab 是有问题的。作为一名优秀的工程师，我忽略了所有的文档，并试图通过反复试验让它自己工作。几乎成功了，但是我在初始化 `pytorch` 时偶然发现了一个问题，我不知道如何解决。
 
 因此，不幸的是，你将不得不满足于作者提供的示例图片。
 
@@ -536,7 +546,7 @@ SLM-Lab 是基于 PyTorch 的模块化 RL 框架。它似乎更面向研究人�
 
 ![](img/9c3ef7fcd1ba1231f8967924f28a6405.png)![](img/741d8aea5a7992af22cc2e8e4a5e6af9.png)![](img/bd2810ce6fc7e2f22173a1805235ccbe.png)![](img/10d644990a18d63f69bde5374bf47624.png)
 
-鹿最初的印象是好的。它有一个 pip 安装程序。它渲染了模块化的抒情。它只拥有**两条**巨蟒的依赖；`numpy`和`Joblib`。所以没有讨厌的 C make 过程来让它工作，太好了！
+鹿最初的印象是好的。它有一个 `pip` 安装程序。它渲染了模块化的抒情。它只拥有**两条**巨蟒的依赖；`numpy`和`Joblib`。所以没有讨厌的 C make 过程来让它工作，太好了！
 
 文档是清晰的，但是缺少一些整体架构文档。你必须钻研类/代码来找到文档。但是当你这样做的时候是好的。
 
@@ -550,7 +560,7 @@ SLM-Lab 是基于 PyTorch 的模块化 RL 框架。它似乎更面向研究人�
 
 #### 入门指南
 
-由于 pip 安装和很少的依赖，这可能是最容易启动和运行的框架。
+由于 `pip` 安装和很少的依赖，这可能是最容易启动和运行的框架。
 
 ```py
 !pip install git+git://github.com/VINF/deer.git@master
@@ -569,6 +579,8 @@ import deer.experiment.base_controllers as bc
 ```
 
 偷换例子:
+
+
 
 ```py
 rng = np.random.RandomState(123456)
@@ -727,6 +739,8 @@ worker.execute_timesteps(1000, use_exploration=True)
 
 如果/当它起作用时，应该像下面这样简单:
 
+
+
 ```py
 from simple_rl.agents import QLearningAgent, RandomAgent, RMaxAgent
 from simple_rl.tasks import GridWorldMDP
@@ -744,20 +758,20 @@ rand_agent = RandomAgent(actions=mdp.get_actions())
 run_agents_on_mdp([ql_agent, rmax_agent, rand_agent], mdp, instances=5, episodes=50, steps=10) 
 ```
 
-这训练了几个不同的代理，并为每个代理制作了一个奖励图。不错吧。我唯一建议的是，在 simple_rl 中不应该有任何环境实现。这超出了范围。把它留给类似健身房的项目吧。例如， [gym-minigrid](https://github.com/maximecb/gym-minigrid) 有一个令人敬畏的 Gridworld 实现。
+这训练了几个不同的代理，并为每个代理制作了一个奖励图。不错吧。我唯一建议的是，在`simple_rl`中不应该有任何环境实现。这超出了范围。把它留给类似健身房的项目吧。例如，[gym-minigrid](https://github.com/maximecb/gym-minigrid) 有一个令人敬畏的 Gridworld 实现。
 
-*   : 652
+* : 652
 
 ## 谷歌排名
 
 谷歌的趋势搜索工具可以让你找出什么搜索查询是最受欢迎的。不幸的是，它们只提供相对的度量，并且这些度量会根据您查询的内容而变化。此外，常用词经常会混入其他查询中。比如搜索“脸书地平线”，夹杂着一堆关于“Forza Horizon 4”“Facebook 登录”的不相关查询；显然，这夸大了分数，不可信。
 
-我浏览了所有这些框架，发现只有两个框架脱颖而出，openai gym 和 google dopamine。但即使是谷歌多巴胺，相关的查询也是谷歌文档/学者/翻译等。，所以我也不确定这个能不能信。
+我浏览了所有这些框架，发现只有两个框架脱颖而出，`openai gym` 和 `google dopamine`。但即使是谷歌多巴胺，相关的查询也是谷歌文档/学者/翻译等。，所以我也不确定这个能不能信。
 
-对我来说最突出的一点是地理上的受欢迎程度。OpenAI Gym 似乎是最受欢迎的搜索词，因为它有很高的排名分数，并且所有相关查询都与 RL 相关。但是当你看到排名如何因地理位置而变化时，中国是搜索次数最多的国家。
+对我来说最突出的一点是地理上的受欢迎程度。`OpenAI Gym` 似乎是最受欢迎的搜索词，因为它有很高的排名分数，并且所有相关查询都与 RL 相关。但是当你看到排名如何因地理位置而变化时，中国是搜索次数最多的国家。
 
 这让我觉得很奇怪，因为谷歌在中国被禁，那么他们是如何产生这些数据的呢？用户使用虚拟专用网然后搜索，谷歌能够识别原始流量来自中国吗？
 
 ### 不要相信谷歌趋势
 
-所有这些都让我得出一个结论，那就是我根本不能相信谷歌趋势。OpenAI Gym 确实看起来像是排名最高的 RL 相关框架，这可能是你所期望的，但大部分分数来自中国。但是谷歌在中国被屏蔽了。Sooo &mldr;..🤷
+所有这些都让我得出一个结论，那就是我根本不能相信谷歌趋势。`OpenAI Gym` 确实看起来像是排名最高的 RL 相关框架，这可能是你所期望的，但大部分分数来自中国。但是谷歌在中国被屏蔽了。Sooo &mldr;..🤷

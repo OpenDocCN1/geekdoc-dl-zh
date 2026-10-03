@@ -1,4 +1,5 @@
-# PyTorch 101，第 5 部分:理解钩子
+
+# PyTorch 101，第 5 部分：理解钩子
 
 > 原文：<https://blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/>
 
@@ -8,13 +9,13 @@
 
 在我们开始之前，让我提醒您这是我们 PyTorch 系列的第 5 部分。
 
-1.  [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
-2.  [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
-3.  [深入 PyTorch](blog.paperspace.com/pytorch-101-advanced/)
-4.  [内存管理和使用多个 GPU](blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
-5.  [理解挂钩](blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
+1. [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
+2. [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
+3. [深入 PyTorch](blog.paperspace.com/pytorch-101-advanced/)
+4. [内存管理和使用多个 GPU](blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
+5. [理解挂钩](blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
 
-你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章(以及其他文章)中的所有代码。
+你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章（以及其他文章）中的所有代码。
 
 ## 了解 PyTorch 挂钩
 
@@ -26,12 +27,12 @@ PyTorch 中的钩子为桌面带来的功能性严重不足。就像超级英雄
 
 当我说`forward`的时候，我不是指一个`nn.Module`的`forward`。`forward`函数在这里指的是张量的`grad_fn`对象`torch.Autograd.Function`的`forward`函数。你觉得最后一行是胡言乱语吗？我推荐你在 PyTorch 中查看我们关于计算图的文章。如果你只是在偷懒，那么要明白每个张量都有一个`grad_fn`，它是创建张量的`torch.Autograd.Function`对象。例如，如果一个张量是由`tens = tens1 + tens2`创建的，那么它的`grad_fn`就是`AddBackward`。还是说不通？你一定要回去看看这篇文章。
 
-注意，像`nn.Linear`一样的`nn.Module`有多个`forward`调用。它的输出由两个操作创建，(Y = W * X + B)，加法和乘法，因此将有两个`forward`调用。这可能会把事情弄糟，并可能导致多个输出。我们将在本文后面更详细地讨论这一点。
+注意，像`nn.Linear`一样的`nn.Module`有多个`forward`调用。它的输出由两个操作创建，（`Y = W * X + B`），加法和乘法，因此将有两个`forward`调用。这可能会把事情弄糟，并可能导致多个输出。我们将在本文后面更详细地讨论这一点。
 
 PyTorch 提供了两种类型的挂钩。
 
-1.  向前的钩拳
-2.  向后的钩子
+1. 向前的钩拳
+2. 向后的钩子
 
 前向钩子是在向前传递的过程中执行的，而后向钩子是在调用`backward`函数时执行的。再次提醒你，这些是一个`Autograd.Function`对象的`forward`和`backward`函数。
 
@@ -82,8 +83,9 @@ print(a.grad, b.grad)
 
 如上所述，功能有多种用途。
 
-1.  您可以打印梯度的值用于调试。您也可以记录它们。这对于梯度被释放的非叶变量尤其有用，除非您对它们调用`retain_grad`。做后者可以增加记忆保持力。钩子提供了更简洁的方式来聚集这些值。
-2.  您可以在反向过程中修改梯度**。这一点非常重要。虽然您仍然可以访问网络中张量的`grad`变量，但您只能在完成整个**向后传递后才能访问它。例如，让我们考虑一下我们在上面做了什么。我们将`b`的梯度乘以 2，现在后续的梯度计算，如`a`(或任何依赖于`b`梯度的张量)的梯度计算，使用 2 * grad(b)代替 grad(b)。相比之下，如果我们在`backward`的**之后单独更新参数**，我们必须将`b.grad`和`a.grad`(或者实际上，所有依赖于`b`梯度的张量)乘以 2。****
+1. 您可以打印梯度的值用于调试。您也可以记录它们。这对于梯度被释放的非叶变量尤其有用，除非您对它们调用`retain_grad`。做后者可以增加记忆保持力。钩子提供了更简洁的方式来聚集这些值。
+
+2. 您可以在反向过程中修改梯度**。这一点非常重要。虽然您仍然可以访问网络中张量的`grad`变量，但您只能在完成整个**向后传递后才能访问它。例如，让我们考虑一下我们在上面做了什么。我们将`b`的梯度乘以 2，现在后续的梯度计算，如`a`（或任何依赖于`b`梯度的张量）的梯度计算，使用 2 * grad(b)代替 grad(b)。相比之下，如果我们在`backward`的**之后单独更新参数**，我们必须将`b.grad`和`a.grad`（或者实际上，所有依赖于`b`梯度的张量）乘以 2。****
 
 ```py
 a = torch.ones(5)
@@ -102,7 +104,7 @@ b.grad *= 2
 print(a.grad, b.grad)       # a's gradient needs to updated manually 
 ```
 
-### **钩子为 nn。模块对象**
+### 钩子为 `nn.Module` 对象
 
 对于`nn.Module`对象，钩子函数的签名，
 
@@ -120,9 +122,9 @@ hook(module, input, output) -> None
 
 在我们开始之前，让我澄清一下，我不喜欢在`nn.Module`对象上使用钩子。首先，因为它们迫使我们打破抽象。`nn.Module`应该是一个表示层的模块化对象。然而，一个`hook`被赋予一个`forward`和一个`backward`，其中在一个`nn.Module`对象中可以有任意数量。这就需要我知道模块化对象的内部结构。
 
-例如，一个`nn.Linear`在其执行期间包含两个`forward`调用。乘法和加法(y = w ***** x **+** b)。这就是为什么钩子函数的`input`可以是一个包含两个不同的`forward`调用的输入和`output`前向调用的输出的元组。
+例如，一个`nn.Linear`在其执行期间包含两个`forward`调用。乘法和加法（`y = w * x + b`）。这就是为什么钩子函数的`input`可以是一个包含两个不同的`forward`调用的输入和`output`前向调用的输出的元组。
 
-`grad_input`是`nn.Module`对象 w.r.t 的输入对损耗的梯度(dL / dx，dL / dw，dL / b)。`grad_output`是`nn.Module`对象的输出相对于梯度的梯度。由于在一个`nn.Module`对象中的多次调用，这些可能会非常不明确。
+`grad_input`是`nn.Module`对象 w.r.t 的输入对损耗的梯度（`dL / dx`，`dL / dw`，`dL / b`）。`grad_output`是`nn.Module`对象的输出相对于梯度的梯度。由于在一个`nn.Module`对象中的多次调用，这些可能会非常不明确。
 
 考虑下面的代码。
 
@@ -196,12 +198,12 @@ torch.Size([1, 10, 4, 4])
 
 对于这样的混乱，我不喜欢用钩子来处理`nn.Modules`。你可以做像 ReLU 这样简单的事情，但是对于复杂的事情呢？不是我喜欢的。
 
-### **正确使用钩子的方法:一个观点**
+### 正确使用钩子的方法：一个观点
 
 所以，我完全赞成在张量上使用钩子。通过使用`named_parameters`函数，我已经成功地用 PyTorch 完成了我所有的渐变修改/裁剪需求。`named_parameters`允许我们更多地控制要修补的渐变。这么说吧，我想做两件事。
 
-1.  反向传播时将线性偏差的梯度变为零。
-2.  确保没有梯度去 conv 层小于 0。
+1. 反向传播时将线性偏差的梯度变为零。
+2. 确保没有梯度去 conv 层小于 0。
 
 ```py
 import torch 
@@ -238,14 +240,14 @@ out = net(torch.randn(1,3,8,8))
 print("The biases are", net.fc1.bias.grad)     #bias grads are zero 
 ```
 
-产生的输出是:
+产生的输出是：
 
 ```py
 Gradients less than zero: False
 The biases are tensor([0., 0., 0., 0., 0.])
 ```
 
-## **用于可视化激活的向前挂钩**
+## 用于可视化激活的向前挂钩
 
 如果你注意到了，`Tensor`没有前向钩子，而`nn.Module`有，当调用`forward`时执行。尽管我已经强调了将钩子附加到 PyTorch 的问题，但我已经看到许多人使用前向钩子通过将特征映射保存到钩子函数外部的 python 变量来保存中间特征映射。类似这样的。
 
@@ -266,6 +268,12 @@ out = net(inp)
 ```
 
 一般来说，一个`nn.Module`的`output`是最后一个`forward`的输出。但是，不使用钩子也可以安全地复制上述功能。只需将`nn.Module`对象的`forward`函数中的中间输出添加到一个列表中。不过，打印`nn.Sequential`内部模块的中间激活可能会有点问题。为了解决这个问题，我们需要将一个钩子注册到 Sequential 的子模块，而不是注册到`Sequential`本身。
+
+
+
+# 使用 PyTorch 注册 Hook 可视化网络层输出
+
+以下代码展示了如何通过注册前向钩子（forward hook）来捕获 PyTorch 模型中每一层的输出，从而进行可视化分析。
 
 ```py
 import torch 
@@ -313,4 +321,4 @@ visualisation.keys()      #output includes sequential layers
 
 ## 结论
 
-这就结束了我们对 PyTorch 的讨论，py torch 是可视化和调试回传的一个非常有效的工具。希望这篇文章能帮助你更快地解决你的问题。
+这就结束了我们对 PyTorch 的讨论，`PyTorch` 是可视化和调试回传的一个非常有效的工具。希望这篇文章能帮助你更快地解决你的问题。

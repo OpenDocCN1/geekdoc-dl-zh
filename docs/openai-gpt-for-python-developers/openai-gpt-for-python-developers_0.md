@@ -1,6 +1,7 @@
+
 # Python 开发者的 OpenAI GPT 指南
 
-# 前言
+## 前言
 
 当被问及我的职业时，我常常发现很难给出一个简单的答案。随着时间的推移，我的职业生涯引领我走过了各种道路和角色。作为一个对学习和探索新事物充满热情的人，我有机会在众多领域工作过。
 
@@ -10,17 +11,17 @@
 
 这正是激励我撰写本指南的原因。
 
-在撰写本指南时，我不断考虑其未来的读者。我的目标是为 Python 开发者创建一个易于理解、易于遵循的关于 NLP、GPT 及相关主题的指南，即使他们在这些领域的知识有限。我的目标是提供实用的信息，让读者能够用来构建自己的智能系统，而`无需花费数年时间学习这些概念背后的理论`。
+在撰写本指南时，我不断考虑其未来的读者。我的目标是为 Python 开发者创建一个易于理解、易于遵循的关于 NLP、GPT 及相关主题的指南，即使他们在这些领域的知识有限。我的目标是提供实用的信息，让读者能够用来构建自己的智能系统，而无需花费数年时间学习这些概念背后的理论。
 
 在这本实用的、动手实践的指南中，我分享了我对 OpenAI AI 模型（特别是 GPT-3 和 GPT-4）以及其他模型的知识和经验。我解释了 Python 开发者如何利用它们为新的或现有的应用程序添加智能功能。
 
 本指南设计为分步手册，涵盖了使用 AI/ML 和 OpenAI 模型的基本概念和技术，提供了一种动手实践的学习方法。
 
-我的收件箱总是满满的，因为我收到了大量的电子邮件。然而，最有价值的邮件来自那些发现我的在线指南和课程有用的读者。请随时通过 aymen@faun.dev 联系我，分享您的感言——我很乐意听到您的声音。
+我的收件箱总是满满的，因为我收到了大量的电子邮件。然而，最有价值的邮件来自那些发现我的在线指南和课程有用的读者。请随时通过 `aymen@faun.dev` 联系我，分享您的感言——我很乐意听到您的声音。
 
 希望您喜欢阅读本指南，就像我喜欢撰写它一样。
 
-## 关于作者
+### 关于作者
 
 Aymen El Amri 是一位作家、企业家、培训师和多才多艺的软件工程师。他在技术领域担任过各种角色、职责和项目，包括 DevOps 与云原生、云架构、Python、NLP、数据科学等。
 
@@ -30,7 +31,7 @@ Aymen 培训了数千名软件工程师，并撰写了多本书籍和课程，�
 
 他创立了 [FAUN](https://faun.dev/)、[eralabs](https://eralabs.io/) 和 [Marketto](https://marketto.dev/) 等项目。您可以在 [Twitter](https://twitter.com/@eon01) 和 [Linkedin](https://www.linkedin.com/in/elamriaymen/) 上找到 Aymen。
 
-# OpenAI 与 ChatGPT 的故事
+## OpenAI 与 ChatGPT 的故事
 
 2015 年 12 月，一群才华横溢的人才为了一个共同的目标团结起来：培育和发展有益于全人类的友好人工智能。
 
@@ -52,9 +53,6 @@ ChatGPT 的主要目的是模仿人类行为并与人们进行自然对话。然
 
 ChatGPT，代表 `G`enerative `P`re-trained `T`ransformer，建立在 OpenAI 的 GPT 系列大型语言模型（LLMs）之上。该聊天机器人使用监督学习和强化学习技术进行了微调。
 
-
-
-
 GPT-3 是 ChatGPT 的基础，在 2022 年 3 月 15 日发布了 GPT-3.5，随后在 2023 年 3 月 14 日发布了 GPT-4。ChatGPT 是一个利用 GPT-3.5 和 GPT-4 的项目，并添加了网络界面、记忆功能以及更多用户友好的特性。阅读本指南后，你将能够构建自己的聊天机器人，甚至可能比 ChatGPT 更好，因为你可以根据自己的特定需求进行定制。
 
 你可能见过比较 GPT 两个版本的图表，显示了 GPT-3（1750 亿）和 GPT-4（100 万亿）的参数数量。
@@ -71,19 +69,15 @@ GPT-3 对比 GPT-4
 
 目前，许多项目正利用 OpenAI 模型作为其产品的核心。其中一些最著名的包括：
 
-*   [GitHub Copilot](https://github.com/features/copilot)：它使用 OpenAI Codex 模型，这是 GPT-3 的衍生模型，经过微调专门用于生成代码。
-
-*   [Copy.ai](http://copy.ai/) 和 [Jasper.ai](http://jasper.ai/)：这些用于营销目的的内容生成。
-
-*   [德雷塞尔大学](https://drexel.edu/)：用于检测阿尔茨海默病的早期迹象。
-
-*   [Algolia](https://www.algolia.com/)：用于增强其搜索引擎能力。
-
-*   你的下一个 AI 创业公司？
+* [GitHub Copilot](https://github.com/features/copilot)：它使用 OpenAI Codex 模型，这是 GPT-3 的衍生模型，经过微调专门用于生成代码。
+* [Copy.ai](http://copy.ai/) 和 [Jasper.ai](http://jasper.ai/)：这些用于营销目的的内容生成。
+* [德雷塞尔大学](https://drexel.edu/)：用于检测阿尔茨海默病的早期迹象。
+* [Algolia](https://www.algolia.com/)：用于增强其搜索引擎能力。
+* 你的下一个 AI 创业公司？
 
 通过遵循本指南，你将学习如何在你的项目中有效使用 OpenAI 模型，你可能就是下一个加入这个名单的人。
 
-## 关于本指南
+### 关于本指南
 
 你将从本指南中获得的知识将适用于当前的 GPT 模型系列（GPT-3、GPT-3.5、GPT-4 等），并且很可能也适用于 GPT-5（如果它发布的话）。
 
@@ -101,63 +95,40 @@ OpenAI 提供 API（应用程序编程接口）来访问其 AI。API 的目标�
 
 在你的学习之旅结束时，你将开发出如下应用：
 
-*   微调的、特定领域的聊天机器人。
-
-*   具有记忆和上下文的智能对话系统。
-
-*   使用 RAG 和其他技术的语义现代搜索引擎。
-
-*   基于你口味的智能咖啡推荐系统。
-
-*   协助处理 Linux 命令的聊天机器人助手。
-
-*   微调的新闻分类预测系统。
-
-*   AI 对 AI 的自主讨论系统，用于模拟人类对话或解决问题。
-
-*   基于大量心理健康对话数据集训练的 AI 心理健康教练。
-
-*   以及更多！
+* 微调的、特定领域的聊天机器人。
+* 具有记忆和上下文的智能对话系统。
+* 使用 RAG 和其他技术的语义现代搜索引擎。
+* 基于你口味的智能咖啡推荐系统。
+* 协助处理 Linux 命令的聊天机器人助手。
+* 微调的新闻分类预测系统。
+* AI 对 AI 的自主讨论系统，用于模拟人类对话或解决问题。
+* 基于大量心理健康对话数据集训练的 AI 心理健康教练。
+* 以及更多！
 
 通过阅读本指南并遵循示例，你将能够：
 
-*   了解可用的不同模型，以及如何和何时使用每种模型。
+* 了解可用的不同模型，以及如何和何时使用每种模型。
+* 为各种目的生成类似人类的文本，例如回答问题、创建内容和其他创造性用途。
+* 控制 GPT 模型的创造性，并采用最佳实践来生成高质量文本。
+* 转换和编辑文本以执行翻译、格式化和其他有用任务。
+* 使用各种参数和选项（如 `max_tokens`、`temperature`、`top_p`、`n`、`stream`、`logprobs`、`stop`、`presence_penalty`、`frequency_penalty`、`best_of` 等）来优化 GPT 模型的性能。
+* 在使用 API 时进行词干提取、词形还原并降低成本。
+* 理解上下文填充、链式调用，并实践提示工程。
+* 实现具有记忆和上下文的聊天机器人。
+* 创建预测算法和零样本技术，并评估其准确性。
+* 理解、实践并改进少样本学习。
+* 理解微调并利用其强大功能创建你自己的微调模型。
+* 理解并使用微调最佳实践。
+* 使用 GPT 实践训练和分类技术。
+* 理解嵌入以及特斯拉和 Notion 等公司如何使用它。
+* 理解并实施语义搜索、RAG 和其他高级工具和概念。
+* 将向量数据库（例如：Weaviate）与你的智能系统集成。
 
-*   为各种目的生成类似人类的文本，例如回答问题、创建内容和其他创造性用途。
-
-*   控制 GPT 模型的创造性，并采用最佳实践来生成高质量文本。
-
-*   转换和编辑文本以执行翻译、格式化和其他有用任务。
-
-*   使用各种参数和选项（如 `max_tokens`、`temperature`、`top_p`、`n`、`stream`、`logprobs`、`stop`、`presence_penalty`、`frequency_penalty`、`best_of` 等）来优化 GPT 模型的性能。
-
-*   在使用 API 时进行词干提取、词形还原并降低成本。
-
-*   理解上下文填充、链式调用，并实践提示工程。
-
-*   实现具有记忆和上下文的聊天机器人。
-
-*   创建预测算法和零样本技术，并评估其准确性。
-
-*   理解、实践并改进少样本学习。
-
-*   理解微调并利用其强大功能创建你自己的微调模型。
-
-*   理解并使用微调最佳实践。
-
-*   使用 GPT 实践训练和分类技术。
-
-*   理解嵌入以及特斯拉和 Notion 等公司如何使用它。
-
-*   理解并实施语义搜索、RAG 和其他高级工具和概念。
-
-*   将向量数据库（例如：Weaviate）与你的智能系统集成。
-
-## 保持联系
+### 保持联系
 
 如果你热衷于紧跟 Python 和 AI 生态系统的快速发展，我热烈欢迎你加入我们充满活力的开发者社区 [www.faun.dev/join](https://www.faun.dev/join)。作为我们社区的一员，你将收到每周通讯，旨在让你保持知情并领先一步。这些通讯经过精心策划，包含必读教程、最新消息以及软件工程领域顶尖专家的深刻见解。利用这一资源，你将确保自己始终掌握 Python 和 AI 领域的最新趋势和发展，为你的技术之旅增添优势。
 
-# GPT 是如何工作的？
+## GPT 是如何工作的？
 
 生成式预训练 Transformer，或称 GPT，是一种生成式文本模型。该模型可以通过预测基于输入内容的下一个词来生成新文本。
 
@@ -167,14 +138,11 @@ GPT-4 是另一个比之前任何 GPT 模型（包括 GPT-1/2/3/3.5）都更大�
 
 GPT-4 的关键创新在于其令人印象深刻的规模——拥有数十亿参数——使其成为有史以来最庞大、最强大的语言模型之一。在如此庞大的数据集上进行的广泛训练使其能够生成类似人类的文本，执行各种自然语言处理任务，并以令人印象深刻的准确性完成任务。
 
-
-
-
-# GPT 与 Transformer 架构
+## GPT 与 Transformer 架构
 
 GPT 是一种被称为 Transformer 的神经网络，专为自然语言处理任务而设计。Transformer 的架构基于一系列自注意力机制，允许模型并行处理输入文本，并根据上下文衡量每个单词或标记的重要性。
 
-## 自注意力机制
+### 自注意力机制
 
 自注意力是深度学习模型中用于自然语言处理（NLP）的一种机制。它允许模型在做出预测时，衡量句子或多个句子不同部分的重要性。作为 Transformer 架构的一部分，它使神经网络能够在 NLP 任务中取得令人满意的性能。自注意力的概念基于这样一个观点：句子中的每个单词都可能受到句子中其他单词的影响，而每个单词的重要性可以根据其上下文来确定。关于自注意力的原始工作发表在论文《[Attention is All You Need](https://arxiv.org/abs/1706.03762)》中。
 
@@ -184,7 +152,7 @@ GPT 是一种被称为 Transformer 的神经网络，专为自然语言处理任
 
 在这个类比中，你就像是 GPT 中的 Transformer 模型。晚宴代表输入文本，每位客人的故事是序列中的一个单词或标记。你同时倾听多个故事并决定关注哪一个的能力，类似于自注意力机制。该机制允许模型同时处理输入的所有部分，并确定每个单词在所有其他单词上下文中的相关性或重要性，就像你在任何给定时刻专注于最吸引人的故事一样。
 
-# 代码示例
+## 代码示例
 
 让我们看一个快速的代码示例。这是一个使用 Hugging Face Transformers 进行 GPT-2 推理的示例：
 
@@ -216,36 +184,15 @@ generator(
 ]
 ```
 
-## 模型的无记忆性
+### 模型的无记忆性
 
 默认情况下，模型没有记忆，这意味着每个输入都是独立处理的，不会携带任何来自先前输入的信息。当 GPT 生成文本时，它不会基于先前输入对接下来应该出现什么有任何预设概念。相反，它根据给定先前输入时下一个单词可能的概率来生成每个单词。这导致生成的文本可能出人意料且富有创意。
 
 这是另一个使用 GPT 模型根据用户输入生成文本的代码示例：
 
-```python
-# Import the necessary libraries
-from transformers import GPT2Tokenizer, GPT2LMHeadModel
 
-# Load the pre-trained GPT-2 tokenizer and model
-tokenizer = GPT2Tokenizer.from_pretrained('gpt2')
-model = GPT2LMHeadModel.from_pretrained('gpt2')
 
-# Set the model to evaluation mode
-model.eval()
-
-# Define a prompt for the model to complete
-prompt = input("You: ")
-
-# Tokenize the prompt and generate text
-input_ids = tokenizer.encode(prompt, return_tensors='pt')
-output = model.generate(input_ids, max_length=50, do_sample=True)
-
-# Decode the generated text and print it to the console
-generated_text = tokenizer.decode(output[0], skip_special_tokens=True)
-print("AI: " + generated_text)
-```
-
-## GPT-4 与应用
+# GPT-4 与应用
 
 GPT-4 被设计为一个通用的大型多模态模型，这意味着它可以用于各种自然语言处理任务（如语言翻译、文本摘要和问答）以及多模态任务（如文本到图像生成和图像描述）。OpenAI 训练了 GPT-4，但你可以基于自己的微调数据集来构建模型。这使得除了模型可以协助的默认任务（如生成文本、诗歌和故事）之外，还能实现更具创造性和特定性的用例。它还可以用于构建特定领域的专家聊天机器人、其他对话界面等等！
 
@@ -289,9 +236,6 @@ Windows 用户可以使用 Windows Subsystem for Linux (WSL) 执行 heredoc 示�
 
 如果你使用的是不同的系统，你可能需要调整一些小细节，例如包管理器、包的安装过程以及创建文件和目录的方法。这不应该成为问题，因为示例很简单，可以轻松地适应任何系统。
 
-
-
-
 另一个值得注意的重要事项是，本指南的结构设计使得每一章都建立在前一章的基础上，主题和概念贯穿始终，从而形成对主题内容的全面理解。你按顺序逐章学习非常重要，务必在进入下一章之前，花时间充分理解每一部分。耐心和注重细节将极大地提升你的学习体验，使你能够从这种结构化的学习进程中充分受益。
 
 本指南中的代码并非供被动阅读，而是需要主动执行。与代码互动——运行它、修改它、观察结果——对于深入理解所讨论的概念至关重要。这种实践方法将帮助你内化材料，并培养在自己的项目中应用这些概念所需的技能。
@@ -308,7 +252,7 @@ Windows 用户可以使用 Windows Subsystem for Linux (WSL) 执行 heredoc 示�
 
 为了管理我们的开发环境，我们将使用 [virtualenvwrapper](https://github.com/python-virtualenvwrapper/virtualenvwrapper)。你可以在[官方文档](https://virtualenvwrapper.readthedocs.io/en/latest/install.html)中找到安装说明。
 
-```
+```bash
 pip install --upgrade pip
 pip install virtualenv
 pip install virtualenvwrapper
@@ -316,7 +260,7 @@ pip install virtualenvwrapper
 
 对于 Windows 用户，你可以使用以下命令安装 [virtualenvwrapper-win](https://github.com/davidmarble/virtualenvwrapper-win/)：
 
-```
+```bash
 pip install --upgrade pip
 pip install virtualenv
 pip install virtualenvwrapper-win
@@ -326,13 +270,13 @@ pip install virtualenvwrapper-win
 
 如果 `pip` 未安装，最简单的安装方法是使用 "[get-pip.py](https://bootstrap.pypa.io/get-pip.py)" 脚本：
 
-```
+```bash
 curl https://bootstrap.pypa.io/get-pip.py | python3
 ```
 
 Windows 用户可以使用以下命令：
 
-```
+```bash
 curl https://bootstrap.pypa.io/get-pip.py
 py get-pip.py
 ```
@@ -340,24 +284,21 @@ py get-pip.py
 总之，你的系统上应该安装以下软件包：
 
 *   Python 3.9
-
 *   `pip`
-
 *   `virtualenv`
-
 *   `virtualenvwrapper`（可选，因为你可以使用 `virtualenv` 或 Poetry 代替）
 
 再次强烈建议 Windows 用户创建一个基于 Debian 的虚拟机，因为本指南中提供的示例是在基于 Debian 的系统上测试的。虽然大多数命令和代码片段在 Windows 上也能运行，但有些可能需要调整。
 
 接下来，我们将创建一个虚拟环境：
 
-```
+```bash
 mkvirtualenv -p python3.9 openaigptforpythondevelopers
 ```
 
 创建完成后，激活它：
 
-```
+```bash
 workon openaigptforpythondevelopers
 ```
 
@@ -379,7 +320,7 @@ workon openaigptforpythondevelopers
 
 要安装官方 Python 绑定，请执行以下命令：
 
-```
+```bash
 pip install openai==1.9.0
 ```
 
@@ -389,14 +330,14 @@ pip install openai==1.9.0
 
 首先，让我们将 API 密钥和组织 ID 设置为环境变量：
 
-```
+```bash
 export API_KEY=xxx
 export ORG_ID=xxx
 ```
 
 现在，你可以运行以下命令来测试 API：
 
-```
+```bash
 curl \
   https://api.openai.com/v1/models \
   -H 'Authorization: Bearer '$API_KEY'' \
@@ -405,7 +346,7 @@ curl \
 
 如果你的 OpenAI 账户中只有一个组织，你可以运行相同的命令而无需指定组织 ID。
 
-```
+```bash
 curl \
   https://api.openai.com/v1/models \
   -H 'Authorization: Bearer '$API_KEY''
@@ -417,7 +358,7 @@ curl \
 
 首先创建一个名为 ".env" 的文件，你将在其中存储 API 密钥和组织 ID：
 
-```
+```bash
 cat << EOF > .env
 API_KEY=$API_KEY
 ORG_ID=$ORG_ID
@@ -426,7 +367,7 @@ EOF
 
 要使用 Python SDK 测试 API，请执行以下代码：
 
-```
+```bash
 cat << EOF > test_api.py
 import os
 from openai import OpenAI
@@ -452,7 +393,7 @@ EOF
 
 通过执行以下命令运行上述代码：
 
-```
+```bash
 python test_api.py
 ```
 
@@ -460,7 +401,7 @@ python test_api.py
 
 创建一个名为 "src" 的文件夹，并在其中创建一个名为 "api.py" 的文件：
 
-```
+```bash
 cat << EOF > src/api.py
 import os
 from openai import OpenAI
@@ -482,7 +423,7 @@ EOF
 
 按如下方式设置 ".env" 文件：
 
-```
+```bash
 cat << EOF > src/.env
 API_KEY=$API_KEY
 ORG_ID=$ORG_ID
@@ -491,7 +432,7 @@ EOF
 
 要测试 API，请执行以下代码：
 
-```
+```bash
 cat << EOF > src/test_api.py
 from api import client
 from pprint import pprint
@@ -503,7 +444,7 @@ EOF
 
 通过执行以下命令运行上述代码：
 
-```
+```bash
 python src/test_api.py
 ```
 
@@ -515,7 +456,7 @@ python src/test_api.py
 
 使用 API 的模型端点，你可以列出所有可用的模型。让我们看看这在实践中是如何工作的：
 
-```
+```bash
 cat << EOF > src/test_api.py
 from api import client
 
@@ -527,14 +468,11 @@ EOF
 
 运行代码：
 
-
-
-
 # OpenAI 模型介绍
 
 你应该会得到一个类似于这样的输出：
 
-```
+```python
  1 {
  2     'id': 'curie-search-query', 
  3     'created': 1651172509, 
@@ -562,7 +500,7 @@ OpenAI Python SDK 直观且易于使用。我们只需使用 `list()` 方法即�
 
 让我们只打印模型的 ID：
 
-```
+```bash
 cat << EOF > src/test_api.py
 from api import client
 
@@ -574,13 +512,13 @@ EOF
 
 运行代码：
 
-```
+```bash
 python src/test_api.py
 ```
 
 结果应包含所有可用模型的列表；以下是最常见的几种：
 
-```
+```text
 dall-e-3
 dall-e-2
 GPT-4
@@ -602,9 +540,10 @@ GPT-3.5-Turbo-Instruct
 
 *   `Whisper-1`：该模型专门用于语音识别和转录。它旨在将口语准确地转换为书面文本。未来，你可能会看到该模型的更高级版本（例如 `Whisper-2`、`Whisper-3` 等）。
 
-*   `GPT-3.5-Turbo` 和 `GPT-3.5-Turbo-Instruct`：所有这些模型都是 GPT-3.5 的变体，旨在实现更高效、响应更快的文本生成。
 
-*   `GPT-4`：这是一个大型多模态模型，可以接受文本和图像输入。它是 GPT-3 的后续版本，能够执行广泛的任务。
+
+* `GPT-3.5-Turbo` 和 `GPT-3.5-Turbo-Instruct`：所有这些模型都是 GPT-3.5 的变体，旨在实现更高效、响应更快的文本生成。
+* `GPT-4`：这是一个大型多模态模型，可以接受文本和图像输入。它是 GPT-3 的后续版本，能够执行广泛的任务。
 
 输出中列出的一些模型是动态的，因为它们会受到 OpenAI 的持续更新。例如，`GPT-3.5-Turbo`、`GPT-4` 和 `GPT-4-32k` 指向最新的模型版本。在撰写本文时，最新的 `GPT-4` 模型是 `GPT-4-0613`，因此当你的代码调用 `GPT-4` API 端点时，你实际上使用的是 `GPT-4-0613`。未来，当 OpenAI 发布新的 `GPT-4` 模型时，API 端点将指向新模型。这就是为什么如果你有特定要求，建议在代码中使用特定版本的模型。
 
@@ -636,9 +575,8 @@ GPT-4 可供使用 API 的开发者和使用 ChatGPT 的普通用户使用。
 
 GPT-4 系列中有两个主要模型：
 
-*   标准 GPT-4 (8k) 模型，上下文长度为 8,192 个令牌。
-
-*   扩展 GPT-4 (32k) 模型，上下文长度为 32,768 个令牌（约 50 页文本）。
+* 标准 GPT-4 (8k) 模型，上下文长度为 8,192 个令牌。
+* 扩展 GPT-4 (32k) 模型，上下文长度为 32,768 个令牌（约 50 页文本）。
 
 然而，还有其他模型可用于特定用例，例如 `GPT-4-Turbo`，这是一个在聊天完成 API 中接受图像作为输入的模型。
 
@@ -652,21 +590,15 @@ GPT-4 系列中有两个主要模型：
 
 (*) 参数数量是 [Semafor](https://www.semafor.com/article/03/24/2023/the-secret-history-of-elon-musk-sam-altman-and-openai) 的非官方估计。
 
-# GPT-3.5 系列
+## GPT-3.5 系列
 
 GPT-3.5 是基础 GPT-3 的更强大版本。它能够执行大量任务，并且比基础 GPT-3 拥有更多的参数。
 
-
-
-# GPT-3.5 系列
-
 GPT-3.5 系列引入了三个模型：
 
-*   `text-davinci-002`：提供与 `text-davinci-003` 类似的能力，但使用监督微调而非强化学习。
-
-*   `text-davinci-003`：在语言任务方面表现出色，与 Curie、Babbage 或 Ada 模型相比，提供更高质量、更长的输出和更一致的指令遵循能力。它还支持在文本中嵌入补全。
-
-*   `GPT-3.5-Turbo`：最先进的 GPT-3.5 模型，专为聊天交互量身定制，成本仅为 `text-davinci-003` 的一小部分（成本的 1/10）。
+* `text-davinci-002`：提供与 `text-davinci-003` 类似的能力，但使用监督微调而非强化学习。
+* `text-davinci-003`：在语言任务方面表现出色，与 Curie、Babbage 或 Ada 模型相比，提供更高质量、更长的输出和更一致的指令遵循能力。它还支持在文本中嵌入补全。
+* `GPT-3.5-Turbo`：最先进的 GPT-3.5 模型，专为聊天交互量身定制，成本仅为 `text-davinci-003` 的一小部分（成本的 1/10）。
 
 下表总结了这些模型之间的主要区别：
 
@@ -678,17 +610,14 @@ GPT-3.5 系列引入了三个模型：
 | `GPT-3.5-Turbo-Instruct` | 175 | 最先进的 GPT-3.5 模型，针对聊天进行了优化，成本仅为 `text-davinci-003` 的一小部分。 | 4,096 | 可用 |
 | `GPT-3.5-Turbo-16k` | 175 | 最先进的 GPT-3.5 模型，针对聊天进行了优化，成本仅为 `text-davinci-003` 的一小部分。 | 16,384 | 可用 |
 
-## InstructGPT-3 系列
+### InstructGPT-3 系列
 
 InstructGPT-3 在遵循指令方面优于基础 GPT-3。它提供了四个不同的模型：
 
-*   `text-ada-001`：专为基本任务设计，通常是 GPT-3 系列中最快和最经济的。
-
-*   `text-babbage-001`：适用于简单任务，提供快速性能和可负担性。
-
-*   `text-curie`：非常熟练，以低于 Davinci 的价格提供更快的结果。
-
-*   `text-davinci-001`：GPT-3 系列中顶级模型的早期版本，能够处理其他 GPT-3 模型可以处理的任务，但通常上下文较少。
+* `text-ada-001`：专为基本任务设计，通常是 GPT-3 系列中最快和最经济的。
+* `text-babbage-001`：适用于简单任务，提供快速性能和可负担性。
+* `text-curie`：非常熟练，以低于 Davinci 的价格提供更快的结果。
+* `text-davinci-001`：GPT-3 系列中顶级模型的早期版本，能够处理其他 GPT-3 模型可以处理的任务，但通常上下文较少。
 
 > ℹ️ InstructGPT 模型往往更少闲聊、更注重任务，这使它们非常适合完成所要求的工作。当任务直接且上下文清晰时，这可以节省时间和 token 使用量。
 
@@ -701,43 +630,31 @@ InstructGPT-3 在遵循指令方面优于基础 GPT-3。它提供了四个不同
 | `text-curie-001` | 6.7 | 非常熟练，但比 Davinci 更快且更具成本效益。 | 已弃用，由 `GPT-3.5-Turbo-Instruct` 替代（需要手动升级） |
 | `text-davinci-001` | 175 | GPT-3 系列中顶级模型的早期迭代。能够处理与其他 GPT-3 模型类似的任务，但可能需要更多上下文。 | 已弃用，由 `GPT-3.5-Turbo-Instruct` 替代（需要手动升级） |
 
-## 基础 GPT-3 系列
+### 基础 GPT-3 系列
 
 基础 GPT-3 系列包含四个模型（A、B、C、D），每个模型在速度和性能上各不相同。
 
-*   Ada (A)：适用于基本任务，通常是 GPT-3 系列中最快和最具成本效益的。
-
-*   Babbage (B)：以速度和较低的成本处理基本任务。
-
-*   Curie (C)：效率高，以低于 Davinci 的成本提供更快的性能。
-
-*   Davinci (D)：GPT-3 模型的巅峰，在其他模型处理的任务中表现出色。
+* Ada (A)：适用于基本任务，通常是 GPT-3 系列中最快和最具成本效益的。
+* Babbage (B)：以速度和较低的成本处理基本任务。
+* Curie (C)：效率高，以低于 Davinci 的成本提供更快的性能。
+* Davinci (D)：GPT-3 模型的巅峰，在其他模型处理的任务中表现出色。
 
 基础 GPT-3 模型能够理解和生成人类语言以及看起来像自然语言的文本。它们还能够执行大量任务，包括：
 
-*   文本分类
-
-*   语义搜索
-
-*   文本摘要
-
-*   情感分析
-
-*   内容生成
-
-*   文本补全
-
-*   文本翻译
-
-*   文本提取
+* 文本分类
+* 语义搜索
+* 文本摘要
+* 情感分析
+* 内容生成
+* 文本补全
+* 文本翻译
+* 文本提取
 
 然而，这个系列在 GPT-3 系列中并不是最准确的。
 
-*   Ada 和 Babbage 已弃用，由 `babbage-002` 替代。升级由 OpenAI 自动完成。
-
-*   Curie 已弃用，由 `davinci-002` 替代。升级由 OpenAI 自动完成。
-
-*   `Text-Ada`、`Text-Babbage` 和 `Text-Davinci` 已弃用，由 `GPT-3.5-Turbo-Instruct` 替代。升级应由开发者手动完成。
+* Ada 和 Babbage 已弃用，由 `babbage-002` 替代。升级由 OpenAI 自动完成。
+* Curie 已弃用，由 `davinci-002` 替代。升级由 OpenAI 自动完成。
+* `Text-Ada`、`Text-Babbage` 和 `Text-Davinci` 已弃用，由 `GPT-3.5-Turbo-Instruct` 替代。升级应由开发者手动完成。
 
 下表总结了这些模型之间的主要区别：
 
@@ -750,15 +667,14 @@ InstructGPT-3 在遵循指令方面优于基础 GPT-3。它提供了四个不同
 | `babbage-002` | 1.3 | 作为 GPT-3 Ada 和 Babbage 基础模型的替代品。 | 可用 |
 | `davinci-002` | 175 | 替代 GPT-3 Curie 和 Davinci 基础模型。 | 可用 |
 
-## Codex 系列
+### Codex 系列
 
 Codex 系列于 2021 年中宣布。它是 GPT-3 的后代，也接受了来自 5400 万个 GitHub 仓库的代码训练，并驱动代码自动补全工具 GitHub Copilot。
 
 Codex 有两个模型：
 
-*   `code-davinci-002`
-
-*   `code-cushman-001`
+* `code-davinci-002`
+* `code-cushman-001`
 
 Codex 于 2023 年 3 月弃用，由 `GPT-3.5-Turbo` 替代。此表为历史目的而保留。
 
@@ -767,25 +683,22 @@ Codex 于 2023 年 3 月弃用，由 `GPT-3.5-Turbo` 替代。此表为历史目
 | `code-davinci-002` | 最强大的 Codex 模型，擅长将自然语言翻译成代码，支持补充元素插入。 | 已弃用，由 `GPT-3.5-Turbo-Instruct` 替代（需要手动升级） |
 | `code-cushman-001` | 强大且快速，适用于许多代码生成任务，比 Davinci 更经济。 | 已弃用，由 `GPT-3.5-Turbo-Instruct` 替代（需要手动升级） |
 
-## 内容过滤器
+### 内容过滤器
 
 顾名思义，这是一个用于敏感内容的过滤器。
 
 使用此过滤器，您可以检测可能敏感或不安全的 API 生成文本。此过滤器可以将文本分为三类：
 
-*   安全
-
-*   敏感
-
-*   不安全
+* 安全
+* 敏感
+* 不安全
 
 如果您正在构建一个将由用户使用的应用程序，您可以使用该过滤器来检测模型是否返回任何不当内容。
 
 在撰写本文时，有两个可用模型：
 
-*   `Text-moderation-stable`
-
-*   `Text-moderation-latest`
+* `Text-moderation-stable`
+* `Text-moderation-latest`
 
 下表总结了它们之间的主要区别：
 
@@ -794,7 +707,7 @@ Codex 于 2023 年 3 月弃用，由 `GPT-3.5-Turbo` 替代。此表为历史目
 | `text-moderation-stable` | 内容过滤器的稳定版本。 | 32,768 | 可用 |
 | `text-moderation-latest` | 内容过滤器的最新版本，准确度更高。 | 32,768 | 可用 |
 
-## DALL-E 系列
+### DALL-E 系列
 
 DALL-E 系列是一组可以从文本描述生成图像的模型。它是 ImageGPT 系列的后继者，灵感来自 GPT-3 系列。DALL-E 系列有两个模型：`Dall-E-2` 和 `DALL-E-3`。
 
@@ -802,13 +715,7 @@ DALL-E 系列是一组可以从文本描述生成图像的模型。它是 ImageG
 
 | 特性 | DALL-E 2 | DALL-E 3 |
 | --- | --- | --- |
-
-
-
-# OpenAI 模型概览
-
 | 分辨率 | 512 x 512 像素 | 1024 x 1024 像素 |
-| --- | --- | --- |
 | 图像合成方法 | 使用离散变分自编码器 (VAE) | 使用扩散模型 |
 | 与 ChatGPT 集成 | 无直接集成 | 已与 ChatGPT 集成 |
 | 遵循复杂提示词 | 有时会误解或遗漏元素 | 擅长遵循复杂提示词 |
@@ -821,7 +728,7 @@ DALL-E 系列是一组可以从文本描述生成图像的模型。它是 ImageG
 | 可用性 | 是较早的版本 | 从十月起通过 API 向 ChatGPT Plus 和企业客户提供；计划更广泛发布 |
 | 参数量 | 35 亿 | - |
 
-## TTS 系列
+### TTS 系列
 
 除了 Chat Completion 和图像生成模型外，OpenAI 还提供了一个文本转语音 (TTS) 模型系列。该系列有两个模型：`TTS-1` 和 `TTS-1-HD`。
 
@@ -832,7 +739,7 @@ DALL-E 系列是一组可以从文本描述生成图像的模型。它是 ImageG
 | `tts-1` | 针对速度优化的文本转语音模型。 | 可用 |
 | `tts-1-hd` | 针对质量优化的文本转语音模型。 | 可用 |
 
-## Whisper 模型
+### Whisper 模型
 
 [Whisper](https://github.com/openai/whisper) 是一个开源的语音识别模型，可以将口语转换为书面文本。该模型在 68 万小时的多语言数据上进行了训练，并支持以下语言：南非荷兰语、阿拉伯语、亚美尼亚语、阿塞拜疆语、白俄罗斯语、波斯尼亚语、保加利亚语、加泰罗尼亚语、中文、克罗地亚语、捷克语、丹麦语、荷兰语、英语、爱沙尼亚语、芬兰语、法语、加利西亚语、德语、希腊语、希伯来语、印地语、匈牙利语、冰岛语、印度尼西亚语、意大利语、日语、卡纳达语、哈萨克语、韩语、拉脱维亚语、立陶宛语、马其顿语、马来语、马拉地语、毛利语、尼泊尔语、挪威语、波斯语、波兰语、葡萄牙语、罗马尼亚语、俄语、塞尔维亚语、斯洛伐克语、斯洛文尼亚语、西班牙语、斯瓦希里语、瑞典语、他加禄语、泰米尔语、泰语、土耳其语、乌克兰语、乌尔都语、越南语和威尔士语。
 
@@ -840,11 +747,11 @@ DALL-E 系列是一组可以从文本描述生成图像的模型。它是 ImageG
 
 该模型有五种尺寸：
 
-*   tiny
-*   base
-*   small
-*   medium
-*   large
+* tiny
+* base
+* small
+* medium
+* large
 
 这些尺寸之间的差异如下表所示：
 
@@ -854,11 +761,8 @@ DALL-E 系列是一组可以从文本描述生成图像的模型。它是 ImageG
 | base | 74 M | `base.en` | `base` | ~1 GB | ~16x | - |
 | small | 244 M | `small.en` | `small` | ~2 GB | ~6x | - |
 | medium | 769 M | `medium.en` | `medium` | ~5 GB | ~2x | - |
-| large | 1550 M | N/A | `large` | ~10 GB | 1x | 可用 |
 
-## Embedding 模型
 
-Embedding 模型是一种可以将文本嵌入到向量空间中的模型。此操作通常用于机器学习和深度学习应用中。用于此任务的最佳模型是 `text-embedding-ada-002` 模型，它[比所有其他模型都更准确](https://openai.com/blog/new-and-improved-embedding-model)。
 
 # OpenAI 模型与定价
 
@@ -892,6 +796,10 @@ OpenAI 提供了广泛的模型用于各种任务。逻辑上，人们可能会�
 
 定价模型清晰易懂。此外，当您注册 OpenAI 时，您将获得 18 美元的免费信用额度，可在前 3 个月内使用。对于大多数用例来说，这足以让您入门。
 
+## Embedding 模型
+
+Embedding 模型是一种可以将文本嵌入到向量空间中的模型。此操作通常用于机器学习和深度学习应用中。用于此任务的最佳模型是 `text-embedding-ada-002` 模型，它[比所有其他模型都更准确](https://openai.com/blog/new-and-improved-embedding-model)。
+
 ## 下一步是什么？
 
 OpenAI 定期添加新模型并弃用旧模型的事实可能会令人困惑。生成式 AI 是一个快速发展的领域，因此模型在不断改进。跟上最新模型的最佳方式是关注[官方博客](https://openai.com/blog/)。
@@ -915,8 +823,6 @@ OpenAI 提供了多种模型。但是，如果您刚开始使用，请在 `GPT-3
 ## 入门示例
 
 让我们用 `GPT-3.5` 发起一个聊天：
-
-
 
 # Chat Completions API 使用指南
 
@@ -991,33 +897,19 @@ ChatCompletion(
 响应是一个 `ChatCompletion` 对象。该对象包含以下键：
 
 *   `id`: 这是补全的 ID。你可以使用此 ID 稍后检索补全结果。
-
 *   `created`: 这是补全创建时的时间戳。
-
 *   `model`: 这是用于生成补全的模型。
-
 *   `object`: 这是对象的类型。在这种情况下，它是一个聊天补全。
-
 *   `system_fingerprint`: 用于标识 OpenAI 模型后端配置的参数，有助于跟踪此配置的变化是否影响输出的确定性。
-
 *   `usage`: 这是一个对象，包含提示中使用的 token 数量、模型生成的 token 数量以及总 token 数量（提示 + 生成）。
-
 *   最后，响应包含一个 `choices` 列表。每个选择包含以下键：
-
     - `finish_reason`: 这是补全停止的原因。它可以是 `stop`、`length`、`function_call`、`content_filter` 或 `null`。`stop` 表示补全因为达到停止序列而停止。`length` 表示补全因为达到最大 token 数而停止。`function_call` 表示补全因为达到函数调用而停止。`content_filter` 表示内容被内容过滤器标记。`null` 表示 API 仍有更多 token 要生成。
-
     - `index`: 这是选择在选择列表中的索引。
-
     - `logprobs`: 这是补全中每个 token 的对数概率列表。如果你想知道补全中每个 token 的概率，这很有用。
-
     - `message`: 这是模型生成的消息。它包含以下键：
-
     - `content`: 这是消息的内容。
-
     - `role`: 这是消息的角色。它可以是 `user` 或 `assistant`。
-
     - `function_call`: 这是用于生成消息的函数调用。如果你想知道消息是如何生成的，这很有用。
-
     - `tool_calls`: 这是用于生成消息的工具调用列表。如果你想知道消息是如何生成的，这很有用。
 
 如果你想获取消息的内容，可以使用以下代码：
@@ -1068,9 +960,7 @@ python src/app.py
 当我们向 API 发送请求时，我们使用了 `messages` 参数。这个参数是一个字典列表。每个字典包含消息的 `role` 和 `content`。有三种可能的角色：
 
 *   `system`: 这是用于设置助手上下文和行为的初始提示。
-
 *   `user`: 这个角色代表用户，用于向模型发送消息。
-
 *   `assistant`: 这个角色代表助手（AI 模型），用于向用户发送消息。
 
 ### System 角色
@@ -1157,12 +1047,9 @@ EOF
 这是一个例子，我们正在训练模型将任何句子转换为《芝加哥手册》的标题大小写。这意味着每个单词的首字母大写，但冠词、连词和介词除外。以下是一些例子：
 
 *   好的例子：“the quick brown fox jumps over the lazy dog” -> “The Quick Brown Fox Jumps Over the Lazy Dog”
-
 *   坏的例子：“the quick brown fox jumps over the lazy dog” -> “The Quick Brown Fox Jumps Over **The** Lazy Dog”
 
 以下是展示如何使用 API 和少样本学习技术的基本示例的代码：
-
-
 
 # 格式化输出
 
@@ -1186,62 +1073,9 @@ EOF
 
 我们将按以下步骤进行：
 
-```python
-cat > src/app.py << EOF
-from api import client
 
-model = "gpt-4"
-messages = [
-  {
-    "role": "user", 
-    "content": 
-      "Return a JSON containing " 
-      "the primary numbers between 0 and 3."
-  },
-  {
-    "role": "assistant",
-    "content": """       
-      {
-        "data": [2, 3, 5, 7],
-        "length": 4,
-        "smallest": 2,
-        "largest": 7,
-      }
-    """
-  },
-  {
-    "role": "user", 
-    "content": 
-      "Return a JSON containing "
-      "the primary numbers between 0 and 6."
-  },
-  {
-    "role": "assistant",
-    "content": """       
-      {
-        "data": [2, 3, 5],
-        "length": 3,
-        "smallest": 2,
-        "largest": 5,
-      }
-    """
-  },
-  {
-    "role": "user", 
-    "content": 
-      "Return a JSON containing "
-      "the primary numbers between 11 and 65."
-  }
-]
 
-response = client.chat.completions.create(
-    model=model,
-    messages=messages,
-)
-
-print(response.choices[0].message.content)
-EOF
-```
+## 使用补全方法引导模型
 
 在其他场景中，你可以通过提供结构化的提示或输入中的特定格式来向模型演示如何格式化输出。这种方法不那么冗长，如下例所示：
 
@@ -1276,7 +1110,7 @@ What are the 7 wonders of the world?
 1\. 
 ```
 
-模型通过在数字 1\.后添加下一个项目来继续列表。输出如下：
+模型通过在数字`1\.`后添加下一个项目来继续列表。输出如下：
 
 ```
 The Great Pyramid of Giza
@@ -1350,9 +1184,7 @@ CompletionUsage(
 
 > ℹ️ 令牌，根据定义，是输出文本中常见的字符序列。记住这一点的一个好方法是，对于标准英语单词，一个令牌通常相当于大约 4 个字母的文本。这意味着 100 个令牌大约相当于 75 个单词。
 
-
-
-要控制输出的长度，你可以使用 `max_tokens` 参数。这个参数是一个取决于模型的数字。例如，`gpt-3.5-turbo` 模型的 `max_tokens` 是 4095。下面是一个示例，展示了使用不同 `max_tokens` 值产生的两种不同输出：
+要控制输出的长度，你可以使用`max_tokens`参数。这个参数是一个取决于模型的数字。例如，`gpt-3.5-turbo`模型的`max_tokens`是 4095。下面是一个示例，展示了使用不同`max_tokens`值产生的两种不同输出：
 
 ```
 cat > src/app.py << EOF
@@ -1392,11 +1224,11 @@ print(long_response.choices[0].message.content)
 EOF
 ```
 
-当我们定义 `max_tokens=50` 或 `max_tokens=300` 时，我们是在指示 API 在达到 50 或 300 个 token 后停止生成。token 数量由 API 计算，它包含了提示中的 token 和模型生成的 token。如果提示包含更多 token，API 在补全中生成的 token 就会更少。这就是为什么选择合适的 `max_tokens` 值对用户体验至关重要。
+当我们定义`max_tokens=50`或`max_tokens=300`时，我们是在指示 API 在达到 50 或 300 个 token 后停止生成。token 数量由 API 计算，它包含了提示中的 token 和模型生成的 token。如果提示包含更多 token，API 在补全中生成的 token 就会更少。这就是为什么选择合适的`max_tokens`值对用户体验至关重要。
 
-> ℹ️ 将 `max_tokens` 想象成一次购物之旅的预算。你在提示中开始时拥有的 token 就像你开始购物前购物车里已有的物品（初始成本）。你拥有的钱代表了你可以花费的总额。所以，如果你的购物车里已经有一些物品（较长的提示），你为新物品（模型生成的文本）留下的空间就更少了（剩余的 token 更少）。如果你从一个几乎空的购物车开始（较短的提示），你将有更多的空间放置后续物品。因此，`max_tokens` 设置类似于管理预算，以确保你在可负担的金额内获得所需的一切。
+> ℹ️ 将`max_tokens`想象成一次购物之旅的预算。你在提示中开始时拥有的 token 就像你开始购物前购物车里已有的物品（初始成本）。你拥有的钱代表了你可以花费的总额。所以，如果你的购物车里已经有一些物品（较长的提示），你为新物品（模型生成的文本）留下的空间就更少了（剩余的 token 更少）。如果你从一个几乎空的购物车开始（较短的提示），你将有更多的空间放置后续物品。因此，`max_tokens`设置类似于管理预算，以确保你在可负担的金额内获得所需的一切。
 
-OpenAI API 的定价不仅基于 `completion_tokens` 返回的 token 数量，还基于 `total_tokens` 的数量。这意味着 `prompt_tokens` 也会计入定价。
+OpenAI API 的定价不仅基于`completion_tokens`返回的 token 数量，还基于`total_tokens`的数量。这意味着`prompt_tokens`也会计入定价。
 
 ## 控制补全输出何时停止
 
@@ -1409,7 +1241,7 @@ ent times. He is best known for his leadership during the Second Punic War, wher
  famously fought against Rome. Hannibal is famous
 ```
 
-即使使用更高的 token 数量，响应仍可能被截断。为了避免这种情况，你可以使用 `stop` 参数。这个参数是一个字符串列表，通常包含以下一个或多个停止序列：
+即使使用更高的 token 数量，响应仍可能被截断。为了避免这种情况，你可以使用`stop`参数。这个参数是一个字符串列表，通常包含以下一个或多个停止序列：
 
 *   `"."`: 这是句号字符。它告诉 API 在遇到句号时停止补全。这意味着补全在提供第一个句子后无法继续。
 
@@ -1451,7 +1283,7 @@ print(response.choices[0].message.content + stop_token)
 EOF
 ```
 
-停止 token 在 `stop` 参数中定义为一个列表。在这个例子中，我们使用句号字符作为停止 token。这就是为什么 API 只回复一个句子。
+停止 token 在`stop`参数中定义为一个列表。在这个例子中，我们使用句号字符作为停止 token。这就是为什么 API 只回复一个句子。
 
 ```
 python src/app.py
@@ -1464,7 +1296,7 @@ Hannibal, also known as Hannibal Barca, was a Carthaginian general who lived in 
 ent times.
 ```
 
-如果你认为更长的段落更好，并且希望确保 API 不会在句子中间截断响应，你可以增加 `max_tokens` 的值并使用以下停止 token：
+如果你认为更长的段落更好，并且希望确保 API 不会在句子中间截断响应，你可以增加`max_tokens`的值并使用以下停止 token：
 
 ```
 ["\n", "user:", "assistant:"]
@@ -1526,7 +1358,13 @@ stop_sequence = [
 
 让我们看另一个用例，我们旨在获取特定年份发行的特定类型的电影列表。
 
-```
+
+
+# 使用 `stop` 参数控制输出
+
+首先，我们通过以下代码调用 API：
+
+```python
 cat > src/app.py << EOF
 from api import client
 
@@ -1582,9 +1420,7 @@ API 返回了以下响应：
 10\. The Tomorrow War
 ```
 
-然而，出于某种原因，我们想在第 5 部电影处停止。这就是 `stop` 参数在此情况下如何发挥作用：
-
-
+然而，出于某种原因，我们想在第 5 部电影处停止。这就是 `stop` 参数在此情况下如何发挥作用。
 
 # 温度与幻觉
 
@@ -1699,14 +1535,12 @@ e kind and hardworking, living in harmony with nature.
 从这个输出中，我们可以观察到：
 
 *   高温度响应与上下文无关，并且包含许多不准确之处。
-
 *   中温度响应与上下文相关，并且比低温度响应更具创造性。
-
 *   低温度响应与上下文相关，但它是确定性的。
 
 > ℹ️ 确定性模型是指对于相同的输入总是返回相同输出的模型。换句话说，如果你运行相同的代码两次，你将得到相同的输出。如果你重新运行相同的代码，对于低温度响应，你可能会得到相同或相似的响应。这是因为当温度较低时，模型表现出一定程度的确定性。
 
-# 使用 Top_p 进行采样
+# 使用 `top_p` 进行采样
 
 `top_p`可以作为`temperature`的替代方案，用于控制 GPT-3 或 GPT-4 等模型中文本生成的随机性。这两个参数都影响模型生成文本的方式，但它们以不同的方式实现。
 
@@ -1716,9 +1550,7 @@ e kind and hardworking, living in harmony with nature.
 
 `top_p`参数是一个介于 0.0 和 1.0 之间的数字。默认值为 1.0。
 
-
-
-## Temperature 与 Top_p：有何区别？我应该使用哪个？
+## `Temperature` 与 `Top_p`：有何区别？我应该使用哪个？
 
 较低的 `top_p` 值会导致更保守的补全结果，因为概率较低的词元会从候选集中被移除。这意味着模型生成新词的可能性会降低。
 
@@ -1756,7 +1588,7 @@ e kind and hardworking, living in harmony with nature.
 
 当你想在词元生成时处理它们时，这很有用。让我们看一个例子：
 
-```
+```python
  1 cat > src/app.py << EOF
  2 from api import client
  3 
@@ -1801,9 +1633,7 @@ OpenAI API 提供了两个参数来调整文本生成，以确保多样性和独
 
 两个值都是介于 0.0 和 2.0 之间的数字，默认值为 0.0。
 
-要理解这些参数的效果，你可以在以下代码中使用它们，并观察输出之间的差异：
-
-
+要理解这些参数的效果，你可以在以下代码中使用它们，并观察输出之间的差异。
 
 # 高级示例与提示工程
 
@@ -1826,10 +1656,13 @@ OpenAI 首席执行官萨姆·奥特曼在一条推文中称提示工程为“�
 `frequency_penalty`和`presence_penalty`参数之间存在一些关键区别。如果你不确定该使用哪个，可以尝试两者，以理解它们对模型输出的影响。然而，理解两者之间的根本区别非常重要。
 
 > ℹ️ 想象你是一位派对 DJ，主要工作是选择并播放能维持派对气氛的歌曲。你的 DJ 台上有两个控制旋钮：
+
+
+
+
+> * **频率惩罚（重复控制）：** 可以将其视为“重复播放”按钮。如果设置为高值，意味着你不想在短时间内再次播放同一首歌。如果设置为低值或负值，则意味着你愿意更频繁地播放同一首歌或其变体。
 >
-> *   **频率惩罚（重复控制）：** 可以将其视为“重复播放”按钮。如果设置为高值，意味着你不想在短时间内再次播放同一首歌。如果设置为低值或负值，则意味着你愿意更频繁地播放同一首歌或其变体。
->
-> *   **存在惩罚（多样性控制）：** 这类似于“风格切换”旋钮。使用它，你是在告诉系统你希望听到更多样化的音乐风格。高值意味着你富有冒险精神，想加入尚未播放过的风格的歌曲。低值或负值则意味着你坚持当前风格，不太拓展到未知领域。
+> * **存在惩罚（多样性控制）：** 这类似于“风格切换”旋钮。使用它，你是在告诉系统你希望听到更多样化的音乐风格。高值意味着你富有冒险精神，想加入尚未播放过的风格的歌曲。低值或负值则意味着你坚持当前风格，不太拓展到未知领域。
 >
 > 现在，想象你在一场人们喜爱 80 年代金曲的派对上打碟。如果两个控制都设置为高值，你会播放各种各样的 80 年代歌曲，并且从不重复同一首曲目。但如果你降低“重复控制”（`frequency_penalty`），你可能会更频繁地播放像《Billie Jean》或《Sweet Child O' Mine》这样的热门歌曲，同时由于“风格切换”（`presence_penalty`）设置较高，你仍然会探索各种其他 80 年代金曲。
 >
@@ -1974,8 +1807,6 @@ print(prefix + content_low_presence_penalty)
 EOF
 ```
 
-
-
 提示工程始于早期语言模型的开发。为了让模型更实用、更用户友好，人们逐渐认识到生成的文本需要明确的指令。早期的提示很简单，但往往导致通用或质量不佳的回复。
 
 像`GPT-4`、`LaMDA`、`Llama 2`和`PaLM`这样的关键模型标志着这个领域的开端。它们从大量文本数据中学习，以生成连贯、上下文正确的回复。例如，`GPT-4`被认为拥有令人印象深刻的 170 万亿参数，而`Llama`最大的模型有 650 亿参数，`PaLM`是谷歌的 5400 亿参数 Transformer 模型，为其 AI 聊天机器人 Bard 提供了出色的支持。但是，即使是这些模型也需要清晰的指令才能给出正确的输出，这推动了提示工程的发展。
@@ -1996,9 +1827,8 @@ EOF
 
 在这个例子中，我们的目标是从文本中提取关键词并返回这些关键词的列表。我们有两种可能的方法来解决这个问题：
 
-*   我们可以指示模型生成一个关键词列表。
-
-*   我们可以向模型提供文本和关键词的示例，并要求它为新文本生成关键词。
+* 我们可以指示模型生成一个关键词列表。
+* 我们可以向模型提供文本和关键词的示例，并要求它为新文本生成关键词。
 
 我们将采用第二种方法，因为通常向模型提供示例能带来更好的性能，并且让我们对输出有更多控制，而无需为用户提示解释编写额外文本。我们还将使用`temperature`参数来限制模型的创造性，因为这类任务需要一定程度的确定性。
 
@@ -2020,121 +1850,131 @@ EOF
 
 从这段文本中提取关键词的代码如下：
 
-```
- 1 cat > src/app.py << EOF
- 2 from api import client
- 3 
- 4 model = "gpt-4"
- 5 messages = [
- 6   {
- 7     "role": "system",
- 8     "content": 
- 9       "You are a helpful bot that helps "
-10       "people extract keywords from a text." 
-11       "Keywords are words that are important "
-12       "in a text."
-13   },  
-14   {
-15     "role": "user", 
-16     "content": 
-17       "In a whimsical town, old tortoise Orion "
-18       "scattered sunflower seeds atop a hill, " 
-19       "believing they carried wishes to the stars. "
-20       "Unknown to him, children below rejoiced, " 
-21       "believing these seeds were blessings from "
-22       "the sky. Sometimes, simple acts create magic."
-23   },
-24   {
-25     "role": "assistant",
-26     "content": 
-27       "[\"whimsical town\", \"old tortoise\"," 
-28       "\"Orion\", \"sunflower seeds\"," 
-29       "\"hill\", \"wishes\", \"stars\", "
-30       "\"children\", \"blessings\", \"sky\"," 
-31       "\"simple acts\", \"magic\"]"
-32   },
-33   {
-34     "role": "user", 
-35     "content": 
-36       "In the world of quantum computing, the Hadron " 
-37       "Processing Unit (HPU) stands out. Utilizing "
-38       "qubit superposition, it offers exceptional "
-39       "speeds. Paired with nanophotonic circuits, "
-40       "it ensures fast qubit communication, while "
-41       "quantum tunneling aids in error correction. " 
-42       "With quantum annealing algorithms, the HPU "
-43       "brings us closer to achieving quantum supremacy."    
-44   },
-45   {
-46     "role": "assistant",
-47     "content": 
-48       "[\"quantum computing\", \"Hadron Processing Unit\", "
-49       "\"HPU\", \"qubit superposition\", \"speeds\",  "
-50       "\"nanophotonic circuits\", \"qubit communication\",  "
-51       "\"quantum tunneling\", \"error correction\",  "
-52       "\"quantum annealing algorithms\",  "
-53       "\"quantum supremacy\"] "
-54   },  
-55   {
-56     "role": "user", 
-57     "content":
-58       "The first programming language to be invented was "
-59       "Plankalkül, which was designed by Konrad Zuse in "
-60       "the 1940s, but not publicly known until 1972 "
-61       "(and not implemented until 1998). The first "
-62       "widely known and successful high-level programming "
-63       "language was Fortran, developed from 1954 to 1957 "
-64       "by a team of IBM researchers led by John Backus. "
-65       "The success of FORTRAN led to the formation of a "
-66       "committee of scientists to develop a \"universal\" "
-67       "computer language; the result of their effort was "
-68       "ALGOL 58\. Separately, John McCarthy of MIT developed "
-69       "Lisp, the first language with origins in academia "
-70       "to be successful. With the success of these initial "
-71       "efforts, programming languages became an active "
-72       "topic of research in the 1960s and beyond."
-73   },
-74 ]
-75 
-76 response = client.chat.completions.create(
-77     model=model,
-78     messages=messages,
-79     max_tokens=100,  
-80     temperature=0,
-81 )
-82 
-83 print(response.choices[0].message.content)
-84 EOF
-```
 
-我们应该得到一个与下面类似的结果（为了更好的可读性进行了美化）：
+
+# 使用 GPT-4 生成关键词与推文
+
+## 第一个示例：从文本中提取关键词
+
+首先，我们创建一个 Python 脚本，使用 `api` 客户端从给定的文本中提取关键词。将以下代码保存到 `src/app.py` 文件中：
 
 ```
- 1 [
- 2   "first programming language",
- 3   "Plankalkül",
- 4   "Konrad Zuse",
- 5   "1940s",
- 6   "1972",
- 7   "1998",
- 8   "high-level programming language",
- 9   "Fortran",
-10   "1954",
-11   "1957",
-12   "IBM",
-13   "John Backus",
-14   "FORTRAN",
-15   "universal computer language",
-16   "ALGOL 58",
-17   "John McCarthy",
-18   "MIT",
-19   "Lisp",
-20   "academia",
-21   "programming languages",
-22   "research",
-23   "1960s"
-24 ]
+cat > src/app.py << EOF
+from api import client
+
+model = "gpt-4"
+messages = [
+  {
+    "role": "system",
+    "content": 
+      "You are a helpful bot that helps "
+      "people extract keywords from a text." 
+      "Keywords are words that are important "
+      "in a text."
+  },  
+  {
+    "role": "user", 
+    "content": 
+      "In a whimsical town, old tortoise Orion "
+      "scattered sunflower seeds atop a hill, " 
+      "believing they carried wishes to the stars. "
+      "Unknown to him, children below rejoiced, " 
+      "believing these seeds were blessings from "
+      "the sky. Sometimes, simple acts create magic."
+  },
+  {
+    "role": "assistant",
+    "content": 
+      "[\"whimsical town\", \"old tortoise\"," 
+      "\"Orion\", \"sunflower seeds\"," 
+      "\"hill\", \"wishes\", \"stars\", "
+      "\"children\", \"blessings\", \"sky\"," 
+      "\"simple acts\", \"magic\"]"
+  },
+  {
+    "role": "user", 
+    "content": 
+      "In the world of quantum computing, the Hadron " 
+      "Processing Unit (HPU) stands out. Utilizing "
+      "qubit superposition, it offers exceptional "
+      "speeds. Paired with nanophotonic circuits, "
+      "it ensures fast qubit communication, while "
+      "quantum tunneling aids in error correction. " 
+      "With quantum annealing algorithms, the HPU "
+      "brings us closer to achieving quantum supremacy."    
+  },
+  {
+    "role": "assistant",
+    "content": 
+      "[\"quantum computing\", \"Hadron Processing Unit\", "
+      "\"HPU\", \"qubit superposition\", \"speeds\",  "
+      "\"nanophotonic circuits\", \"qubit communication\",  "
+      "\"quantum tunneling\", \"error correction\",  "
+      "\"quantum annealing algorithms\",  "
+      "\"quantum supremacy\"] "
+  },  
+  {
+    "role": "user", 
+    "content":
+      "The first programming language to be invented was "
+      "Plankalkül, which was designed by Konrad Zuse in "
+      "the 1940s, but not publicly known until 1972 "
+      "(and not implemented until 1998). The first "
+      "widely known and successful high-level programming "
+      "language was Fortran, developed from 1954 to 1957 "
+      "by a team of IBM researchers led by John Backus. "
+      "The success of FORTRAN led to the formation of a "
+      "committee of scientists to develop a \"universal\" "
+      "computer language; the result of their effort was "
+      "ALGOL 58\. Separately, John McCarthy of MIT developed "
+      "Lisp, the first language with origins in academia "
+      "to be successful. With the success of these initial "
+      "efforts, programming languages became an active "
+      "topic of research in the 1960s and beyond."
+  },
+]
+
+response = client.chat.completions.create(
+    model=model,
+    messages=messages,
+    max_tokens=100,  
+    temperature=0,
+)
+
+print(response.choices[0].message.content)
+EOF
 ```
+
+运行此脚本后，我们应该会得到一个与下面类似的结果（为了更好的可读性进行了美化）：
+
+```
+[
+  "first programming language",
+  "Plankalkül",
+  "Konrad Zuse",
+  "1940s",
+  "1972",
+  "1998",
+  "high-level programming language",
+  "Fortran",
+  "1954",
+  "1957",
+  "IBM",
+  "John Backus",
+  "FORTRAN",
+  "universal computer language",
+  "ALGOL 58",
+  "John McCarthy",
+  "MIT",
+  "Lisp",
+  "academia",
+  "programming languages",
+  "research",
+  "1960s"
+]
+```
+
+## 第二个示例：生成加密货币信息
 
 让我们看另一个例子，我们提供一个模板，模型应该遵循它来生成输出。在这个例子中，我们将要求模型生成一种加密货币的历史最高价。输出应遵循以下格式：
 
@@ -2149,8 +1989,6 @@ EOF
 ```
 
 这是实现代码：
-
-
 
 ```
 cat > src/app.py << EOF
@@ -2527,8 +2365,6 @@ for choice in response.choices:
 EOF
 ```
 
-
-
 这是一个输出示例：
 
 ```
@@ -2571,68 +2407,68 @@ EOF
  7   写一段简洁的段落，描述
  8   老派说唱的歌词特点
  9   和主题。
-10   """
-11 messages = [
-12   {
-13     "role": "system",
-14     "content": "你是一个聪明的助手。",
-15   },  
-16   {
-17     "role": "user", 
-18     "content": prompt,
-19   }
-20 ]
-21 
-22 response = client.chat.completions.create(
-23     model=model,
-24     messages=messages,
-24     max_tokens=200,  
-25     temperature=0.5,
-26     stop=["assistant:", "user:"],
-27 )
-28 
-29 output = response.choices[0].message.content
-30 
-31 # 第二个提示，用于生成歌词
-32 # 通过将第一个提示的输出
-33 # 作为第二个提示的输入，
-34 # 我们可以生成更好的响应
-35 prompt = f"""Context: {output}
-36 Task: 为一首关于正义与平等的老派
-37 说唱歌曲创作歌词。
-38 """
-39 messages = [
-40   {
-41     "role": "system",
-42     "content": 
-43       "你是一位受欢迎的老派说唱词作者。",
-44   },  
-45   {
-46     "role": "user",
-47     "content": prompt,
-48   },
-49 ]
-50 
-51 # 我们生成 5 条推文，并选择
-52 # 第一条少于 280 字符的推文
-53 response = client.chat.completions.create(
-54     model=model,
-55     messages=messages,
-56     max_tokens=500,
-57     temperature=1,
-58     stop=["assistant:", "user:"],
-59 )
-60 
-61 output = response.choices[0].message.content
-62 print(
-63   "这是我们提供给模型的提示"
-64   f":\n\n{prompt}"
-65 )
-66 print()
-67 print(
-68   f"这是结果：\n\n{output}"
-69 )
-70 EOF
+ 10   """
+ 11 messages = [
+ 12   {
+ 13     "role": "system",
+ 14     "content": "你是一个聪明的助手。",
+ 15   },  
+ 16   {
+ 17     "role": "user", 
+ 18     "content": prompt,
+ 19   }
+ 20 ]
+ 21 
+ 22 response = client.chat.completions.create(
+ 23     model=model,
+ 24     messages=messages,
+ 24     max_tokens=200,  
+ 25     temperature=0.5,
+ 26     stop=["assistant:", "user:"],
+ 27 )
+ 28 
+ 29 output = response.choices[0].message.content
+ 30 
+ 31 # 第二个提示，用于生成歌词
+ 32 # 通过将第一个提示的输出
+ 33 # 作为第二个提示的输入，
+ 34 # 我们可以生成更好的响应
+ 35 prompt = f"""Context: {output}
+ 36 Task: 为一首关于正义与平等的老派
+ 37 说唱歌曲创作歌词。
+ 38 """
+ 39 messages = [
+ 40   {
+ 41     "role": "system",
+ 42     "content": 
+ 43       "你是一位受欢迎的老派说唱词作者。",
+ 44   },  
+ 45   {
+ 46     "role": "user",
+ 47     "content": prompt,
+ 48   },
+ 49 ]
+ 50 
+ 51 # 我们生成 5 条推文，并选择
+ 52 # 第一条少于 280 字符的推文
+ 53 response = client.chat.completions.create(
+ 54     model=model,
+ 55     messages=messages,
+ 56     max_tokens=500,
+ 57     temperature=1,
+ 58     stop=["assistant:", "user:"],
+ 59 )
+ 60 
+ 61 output = response.choices[0].message.content
+ 62 print(
+ 63   "这是我们提供给模型的提示"
+ 64   f":\n\n{prompt}"
+ 65 )
+ 66 print()
+ 67 print(
+ 68   f"这是结果：\n\n{output}"
+ 69 )
+ 70 EOF
 ```
 
 结果如下：
@@ -2647,42 +2483,42 @@ EOF
  7 (第一段)
  8 嘿，我从后方带来讯息，没错，
  9 在这个充满混乱的世界，我点亮聚光灯，
-10 在街头，在小巷，寒冷而黑暗，
-11 正义需要降临，留下正义的印记。
-12 
-13 贫民窟的孩子们，钢铁铸就，磐石般坚强，
-14 每个生来都是国王，却被剥夺了王位。
-15 每个声音都应被听见，每个故事都应被讲述，
-16 因为每个人的价值都超越金银。
-17 
-18 (副歌)
-19 我们需要正义，我们需要和平，
-20 必须挺身而出，为那些沉默的人。
-21 在这片梦想之地，我们都是兄弟姐妹，
-22 对乞丐说不，对国王说是。
-23 
-24 (第二段)
-25 警察在街角，铐住无辜者，
-26 法律不是为了压迫，而是为了保护。
-27 我们的街道不是战区，而是我们的家园，
-28 他们本应保护我们，而不是投掷石块。
-29 
-30 这关乎平等，关乎尊重，
-31 是时候让掌权者开始反思了。
-32 我们不会被安抚，不会保持沉默，
-33 因为最强大的武器是非暴力的抗争。
-34 
-35 (副歌)
-36 我们需要正义，我们需要和平，
-37 不再有战斗，只有爱的增长。
-38 渴望有一天我们都能歌唱，
-39 在自由之地，我们都是国王。
-40 
-41 (结尾)
-42 在麦克风前，我用文字战斗，而非拳头，
-43 现实艰难，但希望永存。
-44 为所有人伸张正义，而非仅为少数，
-45 大家好，来自这位说唱大师。
+ 10 在街头，在小巷，寒冷而黑暗，
+ 11 正义需要降临，留下正义的印记。
+ 12 
+ 13 贫民窟的孩子们，钢铁铸就，磐石般坚强，
+ 14 每个生来都是国王，却被剥夺了王位。
+ 15 每个声音都应被听见，每个故事都应被讲述，
+ 16 因为每个人的价值都超越金银。
+ 17 
+ 18 (副歌)
+ 19 我们需要正义，我们需要和平，
+ 20 必须挺身而出，为那些沉默的人。
+ 21 在这片梦想之地，我们都是兄弟姐妹，
+ 22 对乞丐说不，对国王说是。
+ 23 
+ 24 (第二段)
+ 25 警察在街角，铐住无辜者，
+ 26 法律不是为了压迫，而是为了保护。
+ 27 我们的街道不是战区，而是我们的家园，
+ 28 他们本应保护我们，而不是投掷石块。
+ 29 
+ 30 这关乎平等，关乎尊重，
+ 31 是时候让掌权者开始反思了。
+ 32 我们不会被安抚，不会保持沉默，
+ 33 因为最强大的武器是非暴力的抗争。
+ 34 
+ 35 (副歌)
+ 36 我们需要正义，我们需要和平，
+ 37 不再有战斗，只有爱的增长。
+ 38 渴望有一天我们都能歌唱，
+ 39 在自由之地，我们都是国王。
+ 40 
+ 41 (结尾)
+ 42 在麦克风前，我用文字战斗，而非拳头，
+ 43 现实艰难，但希望永存。
+ 44 为所有人伸张正义，而非仅为少数，
+ 45 大家好，来自这位说唱大师。
 ```
 
 你可以调整`temperature`参数以获得更具创造性或更少创造性的结果，调整`max_tokens`以获得更长或更短的输出。
@@ -2701,61 +2537,63 @@ EOF
 
 作为概念验证，我们可以询问模型：
 
-```
- 1 cat > src/app.py << EOF
- 2 from api import client
- 3 
- 4 model = "gpt-3.5-turbo"
- 5 prompt = "判断单词'light'的词性。"
- 6 messages = [
- 7   {
- 8     "role": "system",
- 9     "content": "你是一个聪明的助手。",
-10   },  
-11   {
-12     "role": "user", 
-13     "content": prompt,
-14   }
-15 ]
-16 
-17 response = client.chat.completions.create(
-18     model=model,
-19     messages=messages,
-20 )
-21 
-22 output = response.choices[0].message.content
-23 print(output)
-24 EOF
+
+
+# 上下文填充技术详解
+
+首先，我们通过以下命令创建一个 Python 脚本：
+
+```bash
+cat > src/app.py << EOF
+from api import client
+
+model = "gpt-3.5-turbo"
+prompt = "判断单词'light'的词性。"
+messages = [
+  {
+    "role": "system",
+    "content": "你是一个聪明的助手。",
+  },  
+  {
+    "role": "user", 
+    "content": prompt,
+  }
+]
+
+response = client.chat.completions.create(
+    model=model,
+    messages=messages,
+)
+
+output = response.choices[0].message.content
+print(output)
+EOF
 ```
 
 执行代码后，以下是一些响应：
 
 ```
-1 单词"light"可以用作名词或动词。作为名词，它指刺激视觉并使物体可见的自然媒介。作为动词，它的意思是提供光或点燃。
+单词"light"可以用作名词或动词。作为名词，它指刺激视觉并使物体可见的自然媒介。作为动词，它的意思是提供光或点燃。
 ```
 
 ```
-1 单词'light'可以是名词或动词，取决于它在句子中的用法。作为名词，它指照明或光源。作为动词，它的意思是照亮或点燃某物。
+单词'light'可以是名词或动词，取决于它在句子中的用法。作为名词，它指照明或光源。作为动词，它的意思是照亮或点燃某物。
 ```
 
 ```
-1 单词'light'既可以作名词也可以作动词，取决于它在句子中的用法。作为名词，'light'指刺激视觉并使物体可见的自然媒介。作为动词，'light'的意思是点燃或照亮某物。
+单词'light'既可以作名词也可以作动词，取决于它在句子中的用法。作为名词，'light'指刺激视觉并使物体可见的自然媒介。作为动词，'light'的意思是点燃或照亮某物。
 ```
 
+单词 `light` 根据其用法可以充当不同的词性：
 
-
-# 上下文填充技术详解
-
-单词 "light" 根据其用法可以充当不同的词性：
-
-1. 名词："Turn on the light."（指照明）
-2. 形容词："The room is light and airy."（指明亮或轻盈）
-3. 动词："He will light the candle."（指使某物开始燃烧）
-4. 副词："She ran lightly across the field."（指某事如何被执行）
+1. 名词：`"Turn on the light."`（指照明）
+2. 形容词：`"The room is light and airy."`（指明亮或轻盈）
+3. 动词：`"He will light the candle."`（指使某物开始燃烧）
+4. 副词：`"She ran lightly across the field."`（指某事如何被执行）
 
 要确定具体的词性，句子的上下文很重要。
 
-上述部分回答是正确的，但有些则不正确。问题在于模型由于上下文不足，无法确定单词 "light" 的词性。为了解决这个问题，我们可以采用一种称为“上下文填充”的技术。其核心概念是给模型提供更多上下文，以帮助它确定单词 "light" 的词性。这可以通过向模型提供一个包含单词 "light" 和我们希望识别的词性的句子来实现。
+上述部分回答是正确的，但有些则不正确。问题在于模型由于上下文不足，无法确定单词 `light` 的词性。为了解决这个问题，我们可以采用一种称为“上下文填充”的技术。其核心概念是给模型提供更多上下文，以帮助它确定单词 `light` 的词性。这可以通过向模型提供一个包含单词 `light` 和我们希望识别的词性的句子来实现。
 
 例如：
 
@@ -2818,13 +2656,13 @@ The word 'light' in the phrase "You light up my life" is used as a noun.
 In this context, the word "light" is used as an adverb modifying the verb "stepped."
 ```
 
-还有其他一些词也可以同时用作名词、形容词、动词或副词。例如，“firm”、“fast”、“well”等，上述示例同样适用于它们。
+还有其他一些词也可以同时用作名词、形容词、动词或副词。例如，`firm`、`fast`、`well` 等，上述示例同样适用于它们。
 
 ![Greg Brockman 推文](img/tweet_1271311766639611906_20230202110915_via_10015_io.png)
 
 OpenAI 联合创始人兼总裁 Greg Brockman 的一条推文
 
-让我们看另一个例子，我们向模型提供两个提示。在第一个实例中，我们希望模型理解“Apple”是一家公司。在第二个提示中，我们希望模型理解“Apple”可能是一家公司或一种水果。以下是实现方式：
+让我们看另一个例子，我们向模型提供两个提示。在第一个实例中，我们希望模型理解 `Apple` 是一家公司。在第二个提示中，我们希望模型理解 `Apple` 可能是一家公司或一种水果。以下是实现方式：
 
 ```bash
 cat > src/app.py << EOF
@@ -2971,18 +2809,16 @@ EOF
 
 让我们想象一家软件公司想要自动化他们的技术支持流程。该公司提供多种产品，包括云服务、开发工具和企业解决方案。该公司的客户支持经常处理需要具体和详细回答的技术查询。为了提高效率和准确性，该公司使用上下文填充技术实现了一个聊天机器人来处理复杂的技术查询。其工作原理如下：
 
-*   聊天机器人首先根据关键词、产品名称和查询性质（例如，故障排除、配置、最佳实践）对传入的查询进行分类。
-*   根据分类过程的结果，聊天机器人准备一个上下文相关的提示。例如，如果查询是关于配置云服务的，聊天机器人将预加载类似配置的示例。
-*   聊天机器人使用这些填充了上下文的提示来生成具体、相关的答案。这可能包括分步指南、代码片段或故障排除建议。
-*   如果初始响应不足，聊天机器人会使用用户的后续问题来进一步优化上下文，并提供更准确的答案。
+- 聊天机器人首先根据关键词、产品名称和查询性质（例如，故障排除、配置、最佳实践）对传入的查询进行分类。
+- 根据分类过程的结果，聊天机器人准备一个上下文相关的提示。例如，如果查询是关于配置云服务的，聊天机器人将预加载类似配置的示例。
+- 聊天机器人使用这些填充了上下文的提示来生成具体、相关的答案。这可能包括分步指南、代码片段或故障排除建议。
+- 如果初始响应不足，聊天机器人会使用用户的后续问题来进一步优化上下文，并提供更准确的答案。
 
 这种方法提高了技术支持的质量。
 
 ## 动态最大令牌数
 
-在这个例子中，我们要求模型生成一个在美国建立公司的待办事项清单。我们需要清单上的前 'n' 项，其中 'n' 由用户动态定义。例如，如果用户需要 5 项，模型应该生成 5 项。为了实现这一点，我们需要利用 `stop` 参数，在模型达到所需项目数量时停止列表生成。
-
-
+在这个例子中，我们要求模型生成一个在美国建立公司的待办事项清单。我们需要清单上的前 `n` 项，其中 `n` 由用户动态定义。例如，如果用户需要 5 项，模型应该生成 5 项。为了实现这一点，我们需要利用 `stop` 参数，在模型达到所需项目数量时停止列表生成。
 
 我们还希望输出格式如下：
 
@@ -2997,78 +2833,78 @@ EOF
 为此，我们可以在提示词中用以下文本引导模型：
 
 ```
-1 prompt = "创建一个在美国成立公司的待办事项列表\n\n 任务 1:"
+prompt = "创建一个在美国成立公司的待办事项列表\n\n 任务 1:"
 ```
 
 然后，我们可以使用以下 `stop` 参数：
 
 ```
-1 任务 [n]:
+任务 [n]:
 ```
 
 `[n]` 将被用户指定的任务数量所替换。
 
 让我们看看如何实现这一点：
 
-```
- 1 cat > src/app.py << EOF
- 2 from api import client
- 3 import sys
- 4 
- 5 model = "gpt-4"
- 6 # 从命令行读取任务数量
- 7 try:
- 8   number_of_tasks =  int(sys.argv[1])
- 9 except:
-10   print("""
-11 请提供任务数量作为参数。
-12 示例: 
-13   python src/app.py 5
-14   python src/app.py 10
-15 """)
-16   exit()
-17 # 创建一个提示词，引导模型以给定格式
-18 # 创建待办事项列表
-19 prompt = """
-20 创建一个在美国成立公司的待办事项列表
-21   
-22 任务 1:
-23 """
-24 
-25 # 定义停止序列。 
-26 # 如果用户想生成 5 个任务， 
-27 # 停止序列应包含 "任务 6:"
-28 stop = [
-29   f"任务 {number_of_tasks + 1}:", 
-30   "assistant:", 
-31   "user:"
-32   ]
-33 
-34 messages = [
-35   {
-36     "role": "system",
-37     "content": "你是一个智能助手。",
-38   },  
-39   {
-39     "role": "user", 
-40     "content": prompt,
-41   }
-42 ]
-43 
-44 response = client.chat.completions.create(
-45     model=model,
-46     messages=messages,
-47     max_tokens=200,      
-48     stop=stop,
-49 )
-50 
-51 output = response.choices[0].message.content
-52 
-53 # 将 "任务 1:" 与输出拼接
-54 full_response = "任务 1: " + output
-55 
-56 print(full_response)
-56 EOF
+```bash
+cat > src/app.py << EOF
+from api import client
+import sys
+
+model = "gpt-4"
+# 从命令行读取任务数量
+try:
+  number_of_tasks =  int(sys.argv[1])
+except:
+  print("""
+请提供任务数量作为参数。
+示例: 
+  python src/app.py 5
+  python src/app.py 10
+""")
+  exit()
+# 创建一个提示词，引导模型以给定格式
+# 创建待办事项列表
+prompt = """
+创建一个在美国成立公司的待办事项列表
+  
+任务 1:
+"""
+
+# 定义停止序列。 
+# 如果用户想生成 5 个任务， 
+# 停止序列应包含 "任务 6:"
+stop = [
+  f"任务 {number_of_tasks + 1}:", 
+  "assistant:", 
+  "user:"
+  ]
+
+messages = [
+  {
+    "role": "system",
+    "content": "你是一个智能助手。",
+  },  
+  {
+    "role": "user", 
+    "content": prompt,
+  }
+]
+
+response = client.chat.completions.create(
+    model=model,
+    messages=messages,
+    max_tokens=200,      
+    stop=stop,
+)
+
+output = response.choices[0].message.content
+
+# 将 "任务 1:" 与输出拼接
+full_response = "任务 1: " + output
+
+print(full_response)
+EOF
 ```
 
 如果用户想要生成大量任务，可能会出现问题。例如，如果用户想生成 100 个任务，模型可能无法完成，因为它会达到 `max_tokens` 参数定义的最大令牌数。在这种情况下，我们可以通过计算生成所需任务数量所需的令牌数，使此参数动态化。我们可以使用 OpenAI 文档中建议的以下估算方法：
@@ -3077,84 +2913,22 @@ EOF
 
 这是应用于我们示例的估算：
 
-*   一个任务需要 150 个字符，相当于 150x3/4 个令牌 ≈ 113 个令牌。要获得更长的任务，我们可以增加字符数（例如 300 个字符 = 300x3/4 个令牌 = 225 个令牌）。
+- 一个任务需要 150 个字符，相当于 `150x3/4` 个令牌 ≈ 113 个令牌。要获得更长的任务，我们可以增加字符数（例如 300 个字符 = `300x3/4` 个令牌 = 225 个令牌）。
+- 定义的提示词需要 17 个令牌。
 
-*   定义的提示词需要 17 个令牌。
-
-要生成 “n” 个任务，我们需要生成 “n” * 113 + 17 个令牌。因此，我们可以如下定义 `max_tokens` 参数：
+要生成 `n` 个任务，我们需要生成 `n * 113 + 17` 个令牌。因此，我们可以如下定义 `max_tokens` 参数：
 
 ```
-1 max_tokens = number_of_tasks * 113 + 17
+max_tokens = number_of_tasks * 113 + 17
 ```
 
 因此，这是我们的最终代码：
 
-```
- 1 cat > src/app.py << EOF
- 2 from api import client
- 3 import sys
- 4 
- 5 model = "gpt-4"
- 6 # 从命令行读取任务数量
- 7 try:
- 8   number_of_tasks =  int(sys.argv[1])
- 9 except:
-10   print("请提供任务数量 "
-11   "作为参数。\n 示例:\n" 
-12   "python src/app.py 5"
-13   "python src/app.py 10"
-14 )
-15   exit()
-16 
-17 # 创建一个提示词，引导模型
-18 # 以给定格式创建待办事项列表
-19 prompt = """
-20 创建一个在美国成立公司的待办事项列表
-21 
-22 任务 1:
-23 """
-24 
-25 # 定义停止序列。 
-26 # 如果用户想生成 5 个任务， 
-27 # 停止序列应包含 "任务 6:"
-28 stop = [
-29   f"任务 {number_of_tasks + 1}:", 
-30   "assistant:", 
-31   "user:"
-32 ]
-33 
-34 # 定义最大令牌数。
-35 max_tokens = number_of_tasks * 113 + 17
-36 
-37 messages = [
-38   {
-39     "role": "system",
-40     "content": 
-41       "你是一个智能助手。",
-42   },  
-43   {
-44     "role": "user", 
-45     "content": prompt,
-46   }
-47 ]
-48 
-49 response = client.chat.completions.create(
-50     model=model,
-51     messages=messages,
-52     max_tokens=max_tokens,
-53     stop=stop,
-54 )
-55 
-56 output = response.choices[0].message.content
-57 
-58 # 将 "任务 1:" 与输出拼接
-59 full_response = "任务 1: " + output
-60 
-61 print(full_response)
-62 EOF
-```
 
-我们可以通过添加并试验 `frequency_penalty` 和 `presence_penalty` 参数来测试一些其他变体。
+
+# 创建基于交互式命令行的助手
+
+我们可以通过添加并试验`frequency_penalty`和`presence_penalty`参数来测试一些其他变体。
 
 ## 创建一个基于交互式命令行的助手
 
@@ -3232,7 +3006,7 @@ EOF
 67 EOF
 ```
 
-我们需要模型提供确定性的响应，这就是为什么我们使用值为 0 的 `temperature` 参数。我们还通过使用 `max_tokens` 参数为模型提供了足够的令牌来生成输出。
+我们需要模型提供确定性的响应，这就是为什么我们使用值为 0 的`temperature`参数。我们还通过使用`max_tokens`参数为模型提供了足够的令牌来生成输出。
 
 模型（对最新提示词“统计当前目录中的文件数量。”）提供的答案应该是：
 
@@ -3250,8 +3024,6 @@ EOF
 ```
 
 现在让我们开始使用 click 来创建我们的 CLI。
-
-
 
 ```
 cat > src/app.py << EOF
@@ -3347,11 +3119,13 @@ while True:
     click.echo()
 EOF
 ```
-我们使用了相同的提示词。唯一的改变是在一个无限 `while` 循环中添加了 `click`。当运行 `app.py` 时，我们的程序会请求输入（`request`），然后将其插入提示词并传递给 API。
 
-在程序的最后，`click` 会打印结果。最后的 `click.echo()` 会打印一个空行。
+我们使用了相同的提示词。唯一的改变是在一个无限`while`循环中添加了`click`。当运行`app.py`时，我们的程序会请求输入（`request`），然后将其插入提示词并传递给 API。
+
+在程序的最后，`click`会打印结果。最后的`click.echo()`会打印一个空行。
 
 以下文本展示了用户和助手之间的对话：
+
 ```
 输入: 在主文件夹及其子文件夹中查找所有以 "learn_" 开头的文件
 输出: find ~/ -name "learn_*"
@@ -3362,7 +3136,9 @@ EOF
 输入: 仅列出 /home/user/my_project 目录中的隐藏文件
 输出: ls -d /home/user/my_project/.*
 ```
-让我们实现一个退出命令：我们希望当用户输入 `exit` 或 `quit` 时退出程序。我们可以通过在 `while` 循环中添加以下代码来实现：
+
+让我们实现一个退出命令：我们希望当用户输入`exit`或`quit`时退出程序。我们可以通过在`while`循环中添加以下代码来实现：
+
 ```python
 # app.py
 # ...
@@ -3372,7 +3148,9 @@ while True:
         break    
     # ...
 ```
+
 最后，我们想添加执行模型生成的命令的能力。以下是实现方法：
+
 ```
 cat > src/app.py << EOF
 from api import client
@@ -3495,7 +3273,9 @@ while True:
     click.echo()
 EOF
 ```
-现在，如果你执行 `python app.py`，你将看到你的代码询问是否要执行该命令：
+
+现在，如果你执行`python app.py`，你将看到你的代码询问是否要执行该命令：
+
 ```
 输入 (输入 'exit' 退出): 列出 /tmp 中的所有文件
 输出: ls /tmp
@@ -3507,11 +3287,10 @@ EOF
 执行? (y/n): cool
 无效的选择。请输入 'y' 或 'n'。
 ```
+
 > ⚠️ 如果你不熟悉 Linux，请在执行命令时小心。你可以在安全的沙箱环境中（如虚拟机或容器）测试代码，以避免在意外执行有害命令时对系统造成任何损害。
 
-我们也可以测试 `os.system(command)` 的输出，并在无法执行命令时显示错误：
-
-
+我们也可以测试`os.system(command)`的输出，并在无法执行命令时显示错误。
 
 # 接下来是什么？
 
@@ -3533,6 +3312,10 @@ Chat Completions API 结果的有效性从根本上受到我们所采用参数�
 
 ## 什么是嵌入？
 
+
+
+# 文本嵌入简介
+
 如果要用一句话来描述这个功能，我们会说文本嵌入将文本字符串表示为高维空间中的向量，从而能够衡量它们之间的相似性。
 
 嵌入通常用于诸如为搜索查询查找最相关的结果、根据相似性对文本字符串进行分组、推荐具有相似文本的项目、识别与其他文本差异很大的文本字符串、分析文本字符串之间的差异，以及根据最接近的匹配对文本字符串进行标记等任务。
@@ -3545,32 +3328,20 @@ OpenAI 的文本嵌入衡量文本字符串的相关性，可用于多种目的�
 
 以下是一些用例：
 
-*   自然语言处理任务，例如情感分析、语义相似性和情感分类。
-
-*   为机器学习模型生成文本嵌入特征，例如关键词匹配、文档分类和主题建模。
-
-*   生成与语言无关的文本表示，允许跨语言比较文本字符串。
-
-*   提高基于文本的搜索引擎和自然语言理解系统的准确性。
-
-*   通过将用户的文本输入与广泛的文本字符串进行比较来创建个性化推荐。
+* 自然语言处理任务，例如情感分析、语义相似性和情感分类。
+* 为机器学习模型生成文本嵌入特征，例如关键词匹配、文档分类和主题建模。
+* 生成与语言无关的文本表示，允许跨语言比较文本字符串。
+* 提高基于文本的搜索引擎和自然语言理解系统的准确性。
+* 通过将用户的文本输入与广泛的文本字符串进行比较来创建个性化推荐。
 
 我们可以将用例总结如下：
 
-*   **搜索：** 结果根据与查询字符串的相关性进行排名
-
-*   **聚类：** 文本字符串根据相似性进行分组
-
-*   **推荐：** 推荐具有相关文本字符串的项目
-
-*   **异常检测：** 识别相关性很小的离群值
-
-*   **多样性度量：** 分析相似性分布
-
-
-
-
-*   **分类：** 将文本字符串按其最相似的标签进行分类。
+* **搜索：** 结果根据与查询字符串的相关性进行排名
+* **聚类：** 文本字符串根据相似性进行分组
+* **推荐：** 推荐具有相关文本字符串的项目
+* **异常检测：** 识别相关性很小的离群值
+* **多样性度量：** 分析相似性分布
+* **分类：** 将文本字符串按其最相似的标签进行分类。
 
 以下是一些使用嵌入向量的实用方法（不一定使用 OpenAI 平台）。
 
@@ -3604,7 +3375,7 @@ DALL·E 2 是一个旨在将文本标签转换为图像的系统。
 
 让我们从这个例子开始：
 
-```
+```bash
 cat > src/app.py << EOF
 from api import client
 
@@ -3629,7 +3400,7 @@ EOF
 
 回到我们的例子，输出应该是一个 `CreateEmbeddingResponse` 对象：
 
-```
+```python
 CreateEmbeddingResponse(
     data=[
         Embedding(
@@ -3653,16 +3424,16 @@ CreateEmbeddingResponse(
 
 此对象包含以下属性：
 
-*   **data**：一个嵌入向量列表。每个嵌入向量都是一个浮点数列表。
-*   **model**：用于生成嵌入向量的模型名称。
-*   **object**：对象类型，即 "list"。
-*   **usage**：API 调用的使用统计。
-    *   **prompt_tokens**：提示词使用的令牌数。
-    *   **total_tokens**：API 调用生成的总令牌数。
+* **data**：一个嵌入向量列表。每个嵌入向量都是一个浮点数列表。
+* **model**：用于生成嵌入向量的模型名称。
+* **object**：对象类型，即 "list"。
+* **usage**：API 调用的使用统计。
+  * **prompt_tokens**：提示词使用的令牌数。
+  * **total_tokens**：API 调用生成的总令牌数。
 
 我们可以使用 `response.data[0].embedding` 直接访问嵌入向量：
 
-```
+```bash
 cat > src/app.py << EOF
 from api import client
 
@@ -3691,13 +3462,13 @@ EOF
 
 在上一个例子中，我们使用了以下输入：
 
-```
+```python
 input="I am a programmer",
 ```
 
 可以使用多个输入，方法如下：
 
-```
+```bash
 cat > src/app.py << EOF
 from api import client
 
@@ -3727,9 +3498,6 @@ EOF
 
 欢迎来到语义搜索的世界。
 
-
-
-
 想象一下，你走进一家书店，不是自己找书，而是只需模糊地提一下你的心情或想法。“一本关于魔法学校里年轻巫师的书，”你可能会说。然后，书店老板——他似乎有一种不可思议的读心能力，或者至少，比你更了解你自己——立刻心领神会地点点头，微笑着递给你一本“哈利·波特”书。这就是网络上语义搜索的魔力。
 
 传统的基于关键词的搜索，搜索引擎的功能有点像老式的图书管理员。你提供一个术语，他们就检索出包含该术语的文档列表。这一切都非常字面化，而且往往不太准确。但语义搜索呢？它就像一位敏锐的书店老板。它努力理解你。它重视上下文、同义词，甚至你的个人历史和偏好。它不仅仅关乎你输入了什么，更关乎你的意图——因为，确实，人类就是如此复杂。
@@ -3752,9 +3520,9 @@ $$
 Similarity = (A.B) / (||A||.||B||)
 $$
 
-*   `A` 和 `B` 是向量。
-*   `A.B` 是一种将两组数字相乘的方法。这是通过将一组中的每个数字与另一组中的对应数字相乘，然后将所有这些乘积相加来完成的。
-*   `||A||` 是向量 `A` 的长度。它是通过取向量 `A` 中每个元素的平方和的平方根来计算的。
+* `A` 和 `B` 是向量。
+* `A.B` 是一种将两组数字相乘的方法。这是通过将一组中的每个数字与另一组中的对应数字相乘，然后将所有这些乘积相加来完成的。
+* `||A||` 是向量 `A` 的长度。它是通过取向量 `A` 中每个元素的平方和的平方根来计算的。
 
 考虑向量 `A = [2,3,5,2,6,7,9,2,3,4]` 和向量 `B = [3,6,3,1,0,9,2,3,4,5]`。
 
@@ -3853,6 +3621,12 @@ print(f"Cosine Similarity: {cosine[0][0]}")
 
 所有情况下的结果都是相同的。这证明了余弦相似度是一个通用的数学概念。为了证明这一点，让我们在一个代码中查看所有方法。
 
+
+
+# 使用 Python 计算余弦相似度
+
+首先，我们通过一个基础示例来演示如何使用 Python 计算两个向量之间的余弦相似度。我们将分别使用 `NumPy`、`SciPy` 和 `scikit-learn` 三种库来实现。
+
 ```python
 import numpy as np
 from numpy.linalg import norm
@@ -3886,7 +3660,7 @@ cosine_sk = cosine_similarity(
 print(f"Cosine Similarity between A and B: {cosine_sk[0][0]}")
 ```
 
-结果是：
+运行上述代码，输出结果如下：
 
 ```
 Cosine Similarity between A and B: 0.7539959431593041
@@ -3901,11 +3675,9 @@ workon openaigptforpythondevelopers
 pip install scipy scikit-learn
 ```
 
-## 语义搜索与 OpenAI 的文本嵌入
+# 语义搜索与 OpenAI 的文本嵌入
 
 虽然这是一个基础示例，但我们将涵盖更高级的示例。我们的目标是使用 OpenAI 的文本嵌入执行语义搜索。我们将从一个包含单词列表的 CSV 文件开始。然后，我们将找到与用户指定的搜索词最相似的单词。
-
-
 
 让我们从创建一个名为 `words.csv` 的文件开始。这个 CSV 文件将包含一个名为 `text` 的单列，以及一个随机单词列表。文件内容如下所示：
 
@@ -4205,8 +3977,6 @@ EOF
 
 具体步骤如下：
 
-
-
 ## 代码解析与完整示例
 
 ## 代码片段解析
@@ -4220,148 +3990,6 @@ EOF
 3.  我们在数据框中创建一个名为 “similarity” 的新列，并使用 `apply` 方法和一个 lambda 函数来计算用户搜索词的嵌入向量与数据框中每个单词的嵌入向量之间的余弦相似度。
 
 ## 完整代码
-
-```python
-cat > src/app.py << EOF
-from api import client
-import pandas as pd
-import numpy as np
-
-def get_embedding(text, model):
-    text = text.replace("\n", " ")
-    return client.embeddings.create(
-        input = [text], 
-        model=model
-    ).data[0].embedding
-
-def cosine_similarity(a, b):
-    numerator = np.dot(a, b)
-    denominator = np.linalg.norm(a) * np.linalg.norm(b)
-    return numerator / denominator    
-
-# words.csv is a csv file with a column named 'text' 
-# containing words
-df = pd.read_csv('words.csv') 
-
-# define the model
-model = "text-embedding-ada-002"
-
-# get the embedding for each word in the dataframe
-df['embedding'] = df['text'].apply(
-    lambda x: get_embedding(
-        x, 
-        model=model
-    )
-)
-
-# save the dataframe to a csv file
-df.to_csv('embeddings.csv')
-
-# read the csv file
-df = pd.read_csv('embeddings.csv')
-
-# convert the embedding axis to a NumPy array
-df['embedding'] = df['embedding'].apply(
-    eval
-).apply(
-    np.array
-)
-
-# get the search term from the user
-user_search = input('Enter a search term: ')
-
-# get the embedding for the search term
-search_term_embedding = get_embedding(
-    user_search, 
-    model=model
-)
-
-# calculate the cosine similarity between 
-# the search term and each word in the dataframe
-df['similarity'] = df['embedding'].apply(
-    lambda x: cosine_similarity(
-        x, 
-        search_term_embedding
-    )
-)
-
-# print the dataframe
-print(df)
-EOF
-```
-
-## 运行与测试
-
-运行代码后，你可以通过输入一个搜索词来测试它。例如，如果你输入 “office”，你应该会看到类似这样的表格：
-
-```
-                 text        embedding                                            similarity
-0            0       apple  [0.00777884665876627, -0.023069249466061592, -...    0.830240
-1            1      banana  [-0.013926557265222073, -0.03288617357611656, ...    0.805654
-2            2      cherry  [0.006517840549349785, -0.019012855365872383, ...    0.792175
-3            3         dog  [-0.00337603478692472, -0.017694612964987755, ...    0.828722
-4            4         cat  [-0.007100660353899002, -0.017430506646633148,...    0.802095
-5            5       house  [-0.007176146376878023, 0.007186704780906439, ...    0.874353
-6            6         car  [-0.007485327776521444, -0.021592551842331886,...    0.821579
-7            7        tree  [-0.00465209037065506, -0.013106998056173325, ...    0.825751
-8            8       phone  [-0.0014444905100390315, -0.02283545397222042,...    0.853143
-9            9    computer  [-0.003079379675909877, -0.014275545254349709,...    0.861701
-10          10  television  [-0.004756690934300423, -0.019938383251428604,...    0.799461
-11          11        book  [-0.006820248905569315, -0.01918574422597885, ...    0.838061
-12          12       music  [-0.0018608466489240527, -0.023303421214222908...    0.820512
-13          13        food  [0.022322265431284904, -0.027532152831554413, ...    0.831643
-14          14       water  [0.019045095890760422, -0.012522426433861256, ...    0.816802
-15          15         sky  [0.0049745566211640835, -0.0014098514802753925...    0.818561
-16          16         air  [0.008967065252363682, -0.023472610861063004, ...    0.801313
-17          17         sun  [0.02472955547273159, -0.0024875381495803595, ...    0.816008
-18          18        moon  [0.01746830902993679, -0.00917647872120142, 0....    0.801884
-19          19        star  [0.011601175181567669, -0.009590022265911102, ...    0.812202
-20          20       ocean  [0.0055267661809921265, 3.4062537451973185e-05...    0.798045
-21          21        desk  [0.012808148749172688, -0.020803043618798256, ...    0.890042
-22          22         bed  [0.005880965385586023, 0.00404005404561758, 0....    0.823849
-23          23        sofa  [0.011828833259642124, -0.011590897105634212, ...    0.814421
-24          24        lamp  [0.006781177595257759, -0.008739246986806393, ...    0.833910
-25          25      carpet  [0.00932883471250534, -0.013073415495455265, -...    0.802651
-26          26      window  [0.007422781083732843, -0.016799665987491608, ...    0.829904
-27          27        door  [-0.004837467800825834, -0.02687481977045536, ...    0.833266
-28          28       floor  [0.018671365454792976, -0.021179255098104477, ...    0.861466
-29          29     ceiling  [-0.017032397910952568, -0.009726257994771004,...    0.813452
-30          30        wall  [0.0011230265954509377, 0.014665304683148861, ...    0.829238
-31          31       clock  [-0.01110783126205206, -0.013732057064771652, ...    0.815311
-32          32       watch  [-0.002464910503476858, -0.010481107048690319,...    0.818359
-33          33     jewelry  [-0.016047729179263115, 0.01034056767821312, -...    0.783392
-34          34        ring  [-0.02057298645377159, -0.02570943906903267, 0...    0.819219
-35          35    necklace  [-0.024897022172808647, 0.0024072236847132444,...    0.777741
-36          36    bracelet  [-0.03433946892619133, 0.005081846844404936, -...    0.779702
-37          37     earring  [-0.025952277705073357, -0.009174846112728119,...    0.776344
-38          38      wallet  [0.015422397293150425, -0.020142966881394386, ...    0.825861
-39          39         key  [0.0036358926445245743, -0.02881169319152832, ...    0.815508
-40          40       photo  [0.004301978275179863, -0.031353630125522614, ...    0.833180
-```
-
-通过使用 “similarity” 列，我们可以看到哪些单词在语义上与 “office” 相似。浮点值越高，表示 “text” 列中的单词越相似。
-
-像 “necklace”、“bracelet” 和 “earring” 这样的词得分为 0.77，而像 “desk” 这样的词得分为 0.89。
-
-为了使结果更易于阅读，我们可以按相似度列对数据框进行排序：
-
-```python
-# sort the dataframe by the similarity axis
-df = df.sort_values(
-    by='similarity', 
-    ascending=False
-)
-```
-
-我们也可以使用以下代码获取前 10 个相似结果：
-
-```python
-df.head(10)
-```
-
-## 最终代码
-
-让我们来看一下最终的代码：
 
 
 
@@ -4443,7 +4071,158 @@ print(df.head(10))
 EOF
 ```
 
+## 运行与测试
+
+运行代码后，你可以通过输入一个搜索词来测试它。例如，如果你输入 `office`，你应该会看到类似这样的表格：
+
+```
+                 text        embedding                                            similarity
+0            0       apple  [0.00777884665876627, -0.023069249466061592, -...    0.830240
+1            1      banana  [-0.013926557265222073, -0.03288617357611656, ...    0.805654
+2            2      cherry  [0.006517840549349785, -0.019012855365872383, ...    0.792175
+3            3         dog  [-0.00337603478692472, -0.017694612964987755, ...    0.828722
+4            4         cat  [-0.007100660353899002, -0.017430506646633148,...    0.802095
+5            5       house  [-0.007176146376878023, 0.007186704780906439, ...    0.874353
+6            6         car  [-0.007485327776521444, -0.021592551842331886,...    0.821579
+7            7        tree  [-0.00465209037065506, -0.013106998056173325, ...    0.825751
+8            8       phone  [-0.0014444905100390315, -0.02283545397222042,...    0.853143
+9            9    computer  [-0.003079379675909877, -0.014275545254349709,...    0.861701
+10          10  television  [-0.004756690934300423, -0.019938383251428604,...    0.799461
+11          11        book  [-0.006820248905569315, -0.01918574422597885, ...    0.838061
+12          12       music  [-0.0018608466489240527, -0.023303421214222908...    0.820512
+13          13        food  [0.022322265431284904, -0.027532152831554413, ...    0.831643
+14          14       water  [0.019045095890760422, -0.012522426433861256, ...    0.816802
+15          15         sky  [0.0049745566211640835, -0.0014098514802753925...    0.818561
+16          16         air  [0.008967065252363682, -0.023472610861063004, ...    0.801313
+17          17         sun  [0.02472955547273159, -0.0024875381495803595, ...    0.816008
+18          18        moon  [0.01746830902993679, -0.00917647872120142, 0....    0.801884
+19          19        star  [0.011601175181567669, -0.009590022265911102, ...    0.812202
+20          20       ocean  [0.0055267661809921265, 3.4062537451973185e-05...    0.798045
+21          21        desk  [0.012808148749172688, -0.020803043618798256, ...    0.890042
+22          22         bed  [0.005880965385586023, 0.00404005404561758, 0....    0.823849
+23          23        sofa  [0.011828833259642124, -0.011590897105634212, ...    0.814421
+24          24        lamp  [0.006781177595257759, -0.008739246986806393, ...    0.833910
+25          25      carpet  [0.00932883471250534, -0.013073415495455265, -...    0.802651
+26          26      window  [0.007422781083732843, -0.016799665987491608, ...    0.829904
+27          27        door  [-0.004837467800825834, -0.02687481977045536, ...    0.833266
+28          28       floor  [0.018671365454792976, -0.021179255098104477, ...    0.861466
+29          29     ceiling  [-0.017032397910952568, -0.009726257994771004,...    0.813452
+30          30        wall  [0.0011230265954509377, 0.014665304683148861, ...    0.829238
+31          31       clock  [-0.01110783126205206, -0.013732057064771652, ...    0.815311
+32          32       watch  [-0.002464910503476858, -0.010481107048690319,...    0.818359
+33          33     jewelry  [-0.016047729179263115, 0.01034056767821312, -...    0.783392
+34          34        ring  [-0.02057298645377159, -0.02570943906903267, 0...    0.819219
+35          35    necklace  [-0.024897022172808647, 0.0024072236847132444,...    0.777741
+36          36    bracelet  [-0.03433946892619131, 0.005081846844404936, -...    0.779702
+37          37     earring  [-0.025952277705073357, -0.009174846112728119,...    0.776344
+38          38      wallet  [0.015422397293150425, -0.020142966881394386, ...    0.825861
+39          39         key  [0.0036358926445245743, -0.02881169319152832, ...    0.815508
+40          40       photo  [0.004301978275179863, -0.031353630125522614, ...    0.833180
+```
+
+通过使用 `similarity` 列，我们可以看到哪些单词在语义上与 `office` 相似。浮点值越高，表示 `text` 列中的单词越相似。
+
+像 `necklace`、`bracelet` 和 `earring` 这样的词得分为 `0.77`，而像 `desk` 这样的词得分为 `0.89`。
+
+为了使结果更易于阅读，我们可以按相似度列对数据框进行排序：
+
+```python
+# sort the dataframe by the similarity axis
+df = df.sort_values(
+    by='similarity', 
+    ascending=False
+)
+```
+
+我们也可以使用以下代码获取前 10 个相似结果：
+
+```python
+df.head(10)
+```
+
+## 最终代码
+
+让我们来看一下最终的代码：
+
+```python
+cat > src/app.py << EOF
+from api import client
+import pandas as pd
+import numpy as np
+
+def get_embedding(text, model):
+    text = text.replace("\n", " ")
+    return client.embeddings.create(
+        input = [text], 
+        model=model
+    ).data[0].embedding
+
+def cosine_similarity(a, b):
+    numerator = np.dot(a, b)
+    denominator = np.linalg.norm(a) * np.linalg.norm(b)
+    return numerator / denominator
+
+# words.csv is a csv file with a column named 'text' 
+# containing words
+df = pd.read_csv('words.csv')
+
+# define the model
+model = "text-embedding-ada-002"
+
+# get the embedding for each word in the dataframe
+df['embedding'] = df['text'].apply(
+    lambda x: get_embedding(
+        x, model=model
+    )
+)
+
+# save the dataframe to a csv file
+df.to_csv('embeddings.csv')
+
+# read the csv file
+df = pd.read_csv('embeddings.csv')
+
+# convert the embedding axis to a NumPy array
+df['embedding'] = df['embedding'].apply(
+    eval
+).apply(
+    np.array
+)
+
+# get the search term from the user
+user_search = input('Enter a search term: ')
+
+# get the embedding for the search term
+search_term_embedding = get_embedding(
+    user_search, 
+    model=model
+)
+
+# calculate the cosine similarity between 
+# the search term and each word in the dataframe
+df['similarity'] = df['embedding'].apply(
+    lambda x: cosine_similarity(
+        x, 
+        search_term_embedding
+    )
+)
+
+# sort the dataframe by the similarity axis
+df = df.sort_values(
+    by='similarity', 
+    ascending=False
+)
+
+# print the top 10 similarities
+print(df.head(10))
+EOF
+```
+
 这些是相似度最高的词：
+
+
+
+# 嵌入示例输出
 
 ```
  1 21          21      desk  [0.012808148749172688, -0.020803043618798256, ...    0.890\
@@ -4517,21 +4296,13 @@ rm src/data/simplified_coffee.csv.gz
 该数据集包含 1267 行（混合豆）和 9 个特征：
 
 *   `name`（咖啡名称）
-
 *   `roaster`（烘焙商名称）
-
 *   `roast`（烘焙类型）
-
 *   `loc_country`（烘焙商所在国家）
-
 *   `origin`（咖啡豆产地）
-
 *   `100g_USD`（每 100 克的价格，美元）
-
 *   `rating`（评分，满分 100）
-
 *   `review_date`（评论日期）
-
 *   `review`（评论文本）
 
 我们对这个数据集的兴趣在于用户所做的评论。这些评论是由数据集所有者从 [www.coffeereview.com](http://www.coffeereview.com/) 抓取的。
@@ -4540,23 +4311,24 @@ rm src/data/simplified_coffee.csv.gz
 
 例如，如果我们有这些咖啡混合豆的评论（A、B、C、D、E），输入咖啡混合豆 A 名称的用户应该得到 E 作为推荐，因为它具有最高的相似度。
 
-
-
-
 ## 咖啡拼配品鉴回顾
 
-## 拼配 A
+### 拼配 A
+
 精致，带有甜美的香料风味。余韵凝聚为枣子和榛子的风味，伴有雪松的底调。
 
 醇厚，香气浓郁，带有一丝柑橘气息。香气和杯中风味呈现黑巧克力、烤核桃、橙花、雪松和红糖。甜度明亮，酸度活泼；口感饱满、丝滑。余韵以黑巧克力和核桃为主，伴有雪松底调。
 
-## 拼配 C
+### 拼配 C
+
 活泼，带有果味精华的酸甜感。香气和杯中风味呈现覆盆子、澳洲坚果、栀子花、竹子和糖蜜。甜酸结构，酸度明快；口感轻盈、丝滑。余韵是覆盆子和澳洲坚果的愉悦融合，并伴有竹子的风味。
 
-## 拼配 D
+### 拼配 D
+
 醇厚，带有泥土气息和一丝烟熏感。香气和杯中风味呈现黑醋栗、榛子、木槿花、橡木和糖蜜。甜度深沉，酸度低；口感顺滑、醇厚。余韵将黑醋栗和榛子与橡木背景相结合。
 
-## 拼配 E
+### 拼配 E
+
 微妙，带有精致的香料风味和甜美的基调。香气和杯中风味呈现枣子、杏仁、兰花、雪松和枫糖浆。甜度结构，酸度柔和圆润；口感丝滑、柔滑。余韵是枣子和杏仁的平滑交织，伴有雪松的暗流。
 
 ---
@@ -4664,19 +4436,14 @@ EOF
 `download_nltk_data` 函数旨在确保 NLTK（自然语言工具包）库所需的数据集和模型在你的 Python 环境中可用。以下是我们正在下载的数据集和模型的细分：
 
 *   `tokenizers/punkt`：这是 Punkt 分词器模型，用于使用无监督算法将文本分割成句子列表。
-
 *   `corpora/stopwords`：这是一个“停用词”数据集，包含像 ‘is’、‘in’、‘at’、‘which’ 等通常在 NLP 任务的预处理步骤中被移除的词语。
 
 `preprocess_text` 函数旨在通过分词、转换为小写、移除标点符号、移除停用词和词干提取来预处理文本。以下是每个步骤的细分：
 
 *   **分词**：这是将文本分割成单词或句子列表的过程。在我们的例子中，我们使用单词分词器将文本分割成单词列表。
-
 *   **转换为小写**：此过程将文本中的所有单词转换为小写。这样做是为了减少词汇量，因为像 ‘The’ 和 ‘the’ 这样的词会被分词器视为不同的词。
-
 *   **移除标点符号**：此过程从文本中移除标点符号。标点符号对我们的任务没有用处，所以我们将其移除。
-
 *   **移除停用词**：停用词是像 ‘is’、‘in’、‘at’、‘which’ 等通常在 NLP 任务的预处理步骤中被移除的词语。我们移除它们是因为它们对我们的任务没有用处。
-
 *   **词干提取**：此过程将单词转换为其词根形式。例如，‘running’ 被转换为 ‘run’。这样做是为了减少词汇量，因为像 ‘running’ 和 ‘run’ 这样的词会被分词器视为不同的词。
 
 ---
@@ -4689,12 +4456,15 @@ EOF
 
 如果你运行以下代码，你将看到词干提取和词形还原之间的区别：
 
-
-
-
 # 文本处理与相似度计算
 
 ## 词干提取与词形还原
+
+
+
+## 词干提取与词形还原示例
+
+以下代码演示了如何使用 NLTK 库进行词干提取（Stemming）和词形还原（Lemmatization）：
 
 ```python
 import nltk
@@ -4907,8 +4677,6 @@ np.argsort(similarities)[-6:-1]
 
 考虑这个示例：`similarities = [0.8, 0.5, 0.9, 0.6, 0.7, 0.4, 0.3, 0.2, 0.1, 0.0]`。以下是`np.argsort(similarities)[-6:-1]`的工作原理：
 
-
-
 1. `np.argsort(similarities)` 会返回排序后的索引：`[9, 8, 7, 6, 5, 4, 1, 3, 0, 2]`。该数组是根据 `similarities` 的值排序的：`similarities[0] = 0.8`，`similarities[1] = 0.5`，`similarities[2] = 0.9`，依此类推。
 
 2. `np.argsort(similarities)[-6:-1]` 会返回从排序数组末尾算起的第 6 个到第 2 个索引：`[5, 4, 1, 3, 0]`。
@@ -4929,8 +4697,9 @@ np.argsort(similarities)[-6:-1]
 
 接下来，我们需要获取最相似咖啡的名称：
 
-```python
 ## 获取最相似咖啡的名称
+
+```python
 similar_coffee_names = df.iloc[most_similar_indices]\
 ['name']\
 .tolist()
@@ -4942,8 +4711,9 @@ similar_coffee_names = df.iloc[most_similar_indices]\
 
 最后，我们需要打印结果：
 
-```python
 ## 打印结果
+
+```python
 print(
     "The most similar coffees to "
     f"{input_coffee_name} are:"
@@ -4954,108 +4724,9 @@ for coffee_name in similar_coffee_names:
 
 这是最终的代码：
 
-```bash
-cat << EOF > src/app.py
-import os
-import pandas as pd
-import numpy as np
-from api import get_embedding
-from utils import (
-    cosine_similarity, 
-    download_nltk_data, 
-    preprocess_text
-)
 
-# 下载必要的 NLTK 数据
-download_nltk_data()
 
-dataset_file_path = os.path.join(
-    os.path.dirname(__file__),
-    'data', 
-    'simplified_coffee.csv'
-)
-
-# 读取用户输入
-input_coffee_name = input("Enter a coffee name: ")
-
-# 将 CSV 文件加载到 Pandas DataFrame 中
-# （本示例仅使用前 50 行）
-df = pd.read_csv(
-    dataset_file_path,
-    nrows=50
-)
-
-# 预处理评论文本
-df['preprocessed_review'] = df['review'].apply(
-    preprocess_text
-)
-
-# 要使用的模型
-model = "text-embedding-ada-002"
-# 获取每个评论的嵌入
-review_embeddings = []
-for review in df['preprocessed_review']:
-    review_embeddings.append(
-        get_embedding(
-            review, 
-            model=model
-        )
-    )
-
-# 获取输入咖啡名称的索引
-try:
-    input_coffee_index = \
-    df[df['name'] == \
-    input_coffee_name].index[0]
-except:
-    print("Please enter a valid coffee name.")
-    exit()
-
-# 计算输入咖啡评论与所有其他评论之间的余弦相似度
-similarities = []
-input_review_embedding = \
-review_embeddings[input_coffee_index]
-
-for review_embedding in review_embeddings:
-    similarity = cosine_similarity(
-        input_review_embedding, 
-        review_embedding
-    )
-    similarities.append(similarity)
-
-## 获取最相似评论的索引
-# （排除输入咖啡本身的评论）
-most_similar_indices = \
-np.argsort(similarities)[-6:-1]
-
-## 获取最相似咖啡的名称
-similar_coffee_names = df.iloc[most_similar_indices]\
-['name']\
-.tolist()
-
-## 打印结果
-print(
-    "The most similar coffees to"
-    f"{input_coffee_name} are:"
-)
-for coffee_name in similar_coffee_names:
-    print(coffee_name)
-EOF
-```
-
-执行应用程序（`python src/app.py`）并从数据库中提供一个输入。这是一个成功执行的示例：
-
-```
-Enter a coffee name: Organic Ethiopia Kirite
-
-The most similar coffees to Organic Ethiopia Kirite are:
-
-El Peñon Nicaragua
-Colombia David Gomez 100% Caturra
-Panama Auromar Estate Geisha Peaberry
-Ethiopia Yirgacheffe Natural G1
-Ethiopia Shakiso Mormora
-```
+# 使用嵌入向量进行模糊搜索与新闻分类
 
 ## 创建“模糊”搜索
 
@@ -5108,8 +4779,6 @@ except:
     exit()
 ```
 
-
-
 通过在数据集中使用用户输入的单词“*Ethiopia*”搜索所有相似的咖啡名称，我们大约会得到 390 个结果。然后，我们需要处理这些结果中每个描述的嵌入向量，并将其与其他咖啡描述的嵌入向量进行比较。这可能会很耗时，因为我们很可能会得到大量的结果。在这种情况下，更有效的方法是从所有结果中只使用 3 个名称，但我们应该如何选择它们呢？我们应该从结果中随机选择一些名称吗？
 
 一个更有效的解决方案是使用模糊搜索技术。例如，我们可以使用 Python 来实现[Levenshtein 距离](https://en.wikipedia.org/wiki/Levenshtein_distance)技术。
@@ -5120,7 +4789,7 @@ except:
 
 另一种方法是在用户输入和咖啡名称之间运行余弦相似度搜索。
 
-```
+```python
 # get the index of the input coffee name
 try:    
     input_coffee_index = df[
@@ -5166,14 +4835,13 @@ except:
 这意味着我们将在同一段代码中进行两次余弦相似度搜索：
 
 *   搜索与用户输入最接近的名称（`name_embeddings`）
-
 *   搜索与用户输入最接近的描述（`review_embeddings`）
 
 我们也可以在同一段代码中结合使用模糊搜索和余弦相似度搜索技术。
 
 以下是最终的代码：
 
-```
+```bash
 cat << EOF > src/app.py
 import os
 import pandas as pd
@@ -5313,6 +4981,8 @@ Ethiopia Shakiso Mormora
 
 本示例介绍了一个零样本新闻分类器，用于预测新闻文章的类别。
 
+
+
 > ℹ️ 零样本分类器是指一种分类模型或系统，能够将数据正确分类到其在训练期间未曾见过的类别中。“零样本”一词表明模型没有在这些特定类别上进行过训练（即见过零个样本），但它仍然可以对它们进行预测。这与典型的监督学习范式形成对比，在后者中，模型在特定类别上进行训练，并且只能预测这些类别。
 
 我们还需要定义一个新闻类别列表：
@@ -5332,9 +5002,7 @@ categories = [
     ]
 ```
 
-接下来，让我们编写函数 `classify_sentence`，将句子分类为上述类别之一。
-
-
+接下来，让我们编写函数`classify_sentence`，将句子分类为上述类别之一。
 
 ```
 # 定义一个函数来对句子进行分类
@@ -5366,15 +5034,15 @@ def classify_sentence(sentence, model):
 
 以下是函数各部分的功能说明：
 
-1.  `sentence_embedding = get_embedding(sentence, model=model)`：这一行使用 OpenAI 的 `get_embedding` 函数来获取输入句子的嵌入向量。`model=model` 参数指定了用于生成嵌入向量的 OpenAI 模型。
+1. `sentence_embedding = get_embedding(sentence, model=model)`：这一行使用 OpenAI 的`get_embedding`函数来获取输入句子的嵌入向量。`model=model`参数指定了用于生成嵌入向量的 OpenAI 模型。
 
-2.  `category_embeddings = get_embedding(category, model=model)`：我们在 `for` 循环内部获取当前类别的嵌入向量。
+2. `category_embeddings = get_embedding(category, model=model)`：我们在`for`循环内部获取当前类别的嵌入向量。
 
-3.  `similarity_scores[category] = cosine_similarity(sentence_embedding, category_embeddings)`：我们计算句子嵌入向量与类别嵌入向量之间的余弦相似度，并将结果存储在 `similarity_scores` 字典中。
+3. `similarity_scores[category] = cosine_similarity(sentence_embedding, category_embeddings)`：我们计算句子嵌入向量与类别嵌入向量之间的余弦相似度，并将结果存储在`similarity_scores`字典中。
 
-4.  `return max(similarity_scores, key=similarity_scores.get)`：我们返回相似度分数最高的类别。`max` 函数在 `similarity_scores` 字典中找到具有最大值（相似度分数）的键（类别）。
+4. `return max(similarity_scores, key=similarity_scores.get)`：我们返回相似度分数最高的类别。`max`函数在`similarity_scores`字典中找到具有最大值（相似度分数）的键（类别）。
 
-我们现在可以使用 `classify_sentence` 函数对一些句子进行分类：
+我们现在可以使用`classify_sentence`函数对一些句子进行分类：
 
 ```
 # 对句子进行分类
@@ -5526,7 +5194,7 @@ for sentence in sentences:
 EOF
 ```
 
-使用 `python src/app.py` 执行上述代码后，输出应如下所示：
+使用`python src/app.py`执行上述代码后，输出应如下所示：
 
 ```
 '1 dead and 3 injured in El Paso..' category is => WORLD NEWS
@@ -5537,7 +5205,7 @@ EOF
 
 'The US is preparing to send more troops..' category is => WORLD NEWS
 
-'Bruce Willis' 'condition has progressed'.. category is => WORLD NEWS
+'Bruce Willis' 'condition has progressed'..' category is => WORLD NEWS
 
 'Get an inside look at Universal’s new..' category is => WORLD NEWS
 
@@ -5562,7 +5230,7 @@ EOF
 
 在这个示例中，我们将评估在上一个示例中构建的零样本分类器的准确性。
 
-我们将首先从 [Kaggle](https://www.kaggle.com/datasets/rmisra/news-category-dataset) 下载此数据集，并将其保存在 `src/data/news.json` 下。或者，你也可以从 [eon01/Openai_GPT_for_Python_Developers_Files](https://github.com/eon01/Openai_GPT_for_Python_Developers_Files) 下载相同的数据集。
+我们将首先从 [Kaggle](https://www.kaggle.com/datasets/rmisra/news-category-dataset) 下载此数据集，并将其保存在`src/data/news.json`下。或者，你也可以从 [eon01/Openai_GPT_for_Python_Developers_Files](https://github.com/eon01/Openai_GPT_for_Python_Developers_Files) 下载相同的数据集。
 
 示例：
 
@@ -5587,12 +5255,11 @@ rm src/data/news.json.zip
 
 我们可以使用以下代码从数据集中提取所有类别：
 
+## 使用`precision_score`函数评估分类器
 
-## 使用 `precision_score` 函数评估分类器
+我们将使用`sklearn.metrics.precision_score`函数来计算精确度分数。
 
-我们将使用 `sklearn.metrics.precision_score` 函数来计算精确度分数。
-
-> ℹ️ `precision_score` 的作用是计算预测类别的精确度。精确度是 `tp / (tp + fp)` 的比率，其中 `tp` 是真正例的数量，`fp` 是假正例的数量。直观地说，精确度是分类器不将负样本标记为正样本的能力。
+> ℹ️ `precision_score`的作用是计算预测类别的精确度。精确度是`tp / (tp + fp)`的比率，其中`tp`是真正例的数量，`fp`是假正例的数量。直观地说，精确度是分类器不将负样本标记为正样本的能力。
 
 让我们看看如何使用这个函数：
 
@@ -5646,25 +5313,27 @@ def evaluate_precision(categories):
 
 让我们看看每一行的作用：
 
-1.  `df = pd.read_json("src/data/news.json", lines=True).head(20)`：这一行将“news.json”数据集的前 20 条记录读入一个 Pandas DataFrame。`lines=True` 参数指定文件包含每行一个 JSON 对象。为了获得更好的精度计算，你可以使用超过 20 条记录。但是，在这个例子中，我只使用 20 条。请随意使用更多记录。
 
-2.  `y_true = []` 和 `y_pred = []`：我们初始化空列表来存储每个句子的真实类别和预测类别。
 
-3.  `for _, row in df.iterrows():`：我们遍历 DataFrame 中的每一行。
+1. `df = pd.read_json("src/data/news.json", lines=True).head(20)`：这一行将`news.json`数据集的前 20 条记录读入一个 Pandas DataFrame。`lines=True`参数指定文件包含每行一个 JSON 对象。为了获得更好的精度计算，你可以使用超过 20 条记录。但是，在这个例子中，我只使用 20 条。请随意使用更多记录。
 
-4.  `real_category = row['category']` 和 `predicted_category = classify_sentence(row['headline'])`：这些行从当前行提取真实类别，并使用 `classify_sentence` 函数预测当前行标题的类别。
+2. `y_true = []`和`y_pred = []`：我们初始化空列表来存储每个句子的真实类别和预测类别。
 
-5.  `y_true.append(real_category)` 和 `y_pred.append(predicted_category)`：我们将真实类别和预测类别分别追加到 `y_true` 和 `y_pred` 列表中。
+3. `for _, row in df.iterrows():`：我们遍历 DataFrame 中的每一行。
 
-6.  `return precision_score(y_true, y_pred, average='micro', labels=categories)`：这一行使用 scikit 的 `precision_score` 函数计算预测类别的精确度分数。`average='micro'` 参数指定应通过计算真正例、假负例和假正例的总数来全局计算精确度。`labels=categories` 参数指定用于精确度计算的类别列表。
+4. `real_category = row['category']`和`predicted_category = classify_sentence(row['headline'])`：这些行从当前行提取真实类别，并使用`classify_sentence`函数预测当前行标题的类别。
 
-请注意，`micro` 可以是 `macro`、`samples`、`weighted` 或 `binary`。[官方文档](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html)解释了这些平均类型之间的区别。
+5. `y_true.append(real_category)`和`y_pred.append(predicted_category)`：我们将真实类别和预测类别分别追加到`y_true`和`y_pred`列表中。
 
-总的来说，`evaluate_precision` 函数加载“news.json”数据集的一个小子集，使用 `classify_sentence` 函数预测每个标题的类别，并计算预测类别的精确度。返回的精确度分数代表了 `classify_sentence` 函数在这个数据集小子集上的准确性。
+6. `return precision_score(y_true, y_pred, average='micro', labels=categories)`：这一行使用 scikit 的`precision_score`函数计算预测类别的精确度分数。`average='micro'`参数指定应通过计算真正例、假负例和假正例的总数来全局计算精确度。`labels=categories`参数指定用于精确度计算的类别列表。
+
+请注意，`micro`可以是`macro`、`samples`、`weighted`或`binary`。[官方文档](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html)解释了这些平均类型之间的区别。
+
+总的来说，`evaluate_precision`函数加载`news.json`数据集的一个小子集，使用`classify_sentence`函数预测每个标题的类别，并计算预测类别的精确度。返回的精确度分数代表了`classify_sentence`函数在这个数据集小子集上的准确性。
 
 一旦我们组合了所有组件，代码将如下所示：
 
-```python
+```
 cat << EOF > src/app.py
 from api import get_embedding
 from utils import cosine_similarity
@@ -5761,28 +5430,27 @@ print(f"Precision: {precision}")
 EOF
 ```
 
-执行上述代码后，使用 `python src/app.py`，你应该会看到精确度分数。如果精确度分数是 0.6，这意味着分类器能够正确预测数据集中 60%的标题类别。如果精确度分数是 0.8，这意味着分类器能够正确预测数据集中 80%的标题类别，以此类推。
+执行上述代码后，使用`python src/app.py`，你应该会看到精确度分数。如果精确度分数是 0.6，这意味着分类器能够正确预测数据集中 60%的标题类别。如果精确度分数是 0.8，这意味着分类器能够正确预测数据集中 80%的标题类别，以此类推。
 
-理解精确度**本身没有根本性的决定性意义**至关重要。它是相对于所使用的“事实来源”而言的，在我们的例子中，就是“news.json”数据集。使用不同的数据集（或同一数据集的不同子集）将产生不同的精确度分数。
+理解精确度**本身没有根本性的决定性意义**至关重要。它是相对于所使用的“事实来源”而言的，在我们的例子中，就是`news.json`数据集。使用不同的数据集（或同一数据集的不同子集）将产生不同的精确度分数。
 
 ## 零样本分类器应用中的精确度：示例
 
-
 在零样本分类器中，精确率在误报代价高昂或不可取的场景下非常有用。以下是一些示例来说明这一点：
 
-*   **医疗诊断**：将零样本分类器想象成一种新的医疗检测手段，它能诊断训练期间未曾见过的疾病。精确率在这里至关重要，因为一次误报（错误地将健康人诊断为患病）可能导致不必要的压力、治疗和费用。
+* **医疗诊断**：将零样本分类器想象成一种新的医疗检测手段，它能诊断训练期间未曾见过的疾病。精确率在这里至关重要，因为一次误报（错误地将健康人诊断为患病）可能导致不必要的压力、治疗和费用。
 
-*   **内容审核**：社交媒体平台使用零样本分类器来标记有害内容。高精确率很重要，因为错误地将良性内容标记为有害（误报）可能导致审查和用户不满。
+* **内容审核**：社交媒体平台使用零样本分类器来标记有害内容。高精确率很重要，因为错误地将良性内容标记为有害（误报）可能导致审查和用户不满。
 
-*   **金融欺诈检测**：将分类器想象成银行的欺诈检测系统。高精确率意味着它能准确标记欺诈交易，而不会用虚假警报（将合法交易标记为欺诈）打扰客户，从而确保客户信任。
+* **金融欺诈检测**：将分类器想象成银行的欺诈检测系统。高精确率意味着它能准确标记欺诈交易，而不会用虚假警报（将合法交易标记为欺诈）打扰客户，从而确保客户信任。
 
-*   **电子邮件垃圾邮件过滤**：使用零样本分类器来过滤垃圾邮件。精确率是关键，因为用户不希望重要的邮件被错误地归类为垃圾邮件（误报）。
+* **电子邮件垃圾邮件过滤**：使用零样本分类器来过滤垃圾邮件。精确率是关键，因为用户不希望重要的邮件被错误地归类为垃圾邮件（误报）。
 
-*   **产品推荐系统**：将零样本分类器视为一个推荐产品的个人购物助手。高精确率确保它只推荐相关产品。
+* **产品推荐系统**：将零样本分类器视为一个推荐产品的个人购物助手。高精确率确保它只推荐相关产品。
 
-*   **自动化客户支持**：在使用零样本分类器将客户查询路由到相应部门的场景中，高精确率确保查询被正确分类。
+* **自动化客户支持**：在使用零样本分类器将客户查询路由到相应部门的场景中，高精确率确保查询被正确分类。
 
-*   **安全关键系统**：想象一下零样本分类器在自动驾驶汽车中，用于识别道路上的物体。高精确率对于避免误报（例如，将纸袋误认为石头）至关重要，否则可能导致不必要的或危险的机动操作。
+* **安全关键系统**：想象一下零样本分类器在自动驾驶汽车中，用于识别道路上的物体。高精确率对于避免误报（例如，将纸袋误认为石头）至关重要，否则可能导致不必要的或危险的机动操作。
 
 在上述每个例子中，误报的代价都很高，这使得精确率成为衡量分类器性能的关键指标。
 
@@ -5790,35 +5458,35 @@ EOF
 
 ## 少样本学习
 
-像 `GPT-3` 和 `GPT-4` 这样的大型语言模型（LLMs）已经使用来自开放网络的海量数据（包含数十亿词汇）进行了预训练。这种广泛的训练使它们成为极其强大的工具，能够仅从几个例子中快速学习新任务。这个概念被称为“少样本学习”，它代表了人工智能领域的一项突破性进展。
+像`GPT-3`和`GPT-4`这样的大型语言模型（LLMs）已经使用来自开放网络的海量数据（包含数十亿词汇）进行了预训练。这种广泛的训练使它们成为极其强大的工具，能够仅从几个例子中快速学习新任务。这个概念被称为“少样本学习”，它代表了人工智能领域的一项突破性进展。
 
 毫无疑问，还有许多其他强大的开源[少样本学习项目可用](https://github.com/topics/few-shot-learning)。要实现这些少样本学习项目，有几个强大的 Python 库可供你使用：
 
-*   [Pytorch – Torchmeta](https://tristandeleu.github.io/pytorch-meta/)：这是一个用于在 [PyTorch](https://pytorch.org/) 中进行少样本学习和元学习的扩展和数据加载器集合。
+* [Pytorch – Torchmeta](https://tristandeleu.github.io/pytorch-meta/)：这是一个用于在 [PyTorch](https://pytorch.org/) 中进行少样本学习和元学习的扩展和数据加载器集合。
 
-*   [Few Shot](https://github.com/oscarknagg/few-shot)：此仓库包含用于复现少样本学习研究的清晰、可读且经过验证的代码。
+* [Few Shot](https://github.com/oscarknagg/few-shot)：此仓库包含用于复现少样本学习研究的清晰、可读且经过验证的代码。
 
-*   [FewRel](https://github.com/thunlp/FewRel)：这是一个大规模的少样本关系抽取数据集，包含超过一百种关系和数万个跨多个领域的标注实例。
+* [FewRel](https://github.com/thunlp/FewRel)：这是一个大规模的少样本关系抽取数据集，包含超过一百种关系和数万个跨多个领域的标注实例。
 
-*   [Few-Shot Object Detection (FsDet)](https://github.com/ucbdrive/few-shot-object-detection)：这包含了 [Simple Few-Shot Object Detection](https://arxiv.org/abs/2003.06957) 的官方少样本目标检测实现。
+* [Few-Shot Object Detection (FsDet)](https://github.com/ucbdrive/few-shot-object-detection)：这包含了 [Simple Few-Shot Object Detection](https://arxiv.org/abs/2003.06957) 的官方少样本目标检测实现。
 
-*   [Meta Transfer Learning](https://github.com/yaoyao-liu/meta-transfer-learning)：这是一个旨在解决具有挑战性的少样本学习设置的框架。该项目的目标是利用多个相似的低样本任务来学习如何为一个只有少量标记样本可用的新任务调整基础学习器。
+* [Meta Transfer Learning](https://github.com/yaoyao-liu/meta-transfer-learning)：这是一个旨在解决具有挑战性的少样本学习设置的框架。该项目的目标是利用多个相似的低样本任务来学习如何为一个只有少量标记样本可用的新任务调整基础学习器。
 
-*   [Prototypical Networks on the Omniglot Dataset](https://github.com/cnielly/prototypical-networks-omniglot)：这是在 Pytorch 笔记本上实现的“Prototypical Networks for Few-shot Learning”。
+* [Prototypical Networks on the Omniglot Dataset](https://github.com/cnielly/prototypical-networks-omniglot)：这是在 Pytorch 笔记本上实现的“Prototypical Networks for Few-shot Learning”。
 
-*   以及更多
+* 以及更多
 
-“少样本学习”能力使 `GPT` 模型能够快速“理解”给它们的指令，即使数据极少。简单来说，像 `GPT-3`、`GPT-4` 等大型语言模型可以通过编程，仅用几个例子作为输入就能完成任务。这一突破为人工智能驱动的应用程序及相关领域开辟了无限的可能性。
+“少样本学习”能力使`GPT`模型能够快速“理解”给它们的指令，即使数据极少。简单来说，像`GPT-3`、`GPT-4`等大型语言模型可以通过编程，仅用几个例子作为输入就能完成任务。这一突破为人工智能驱动的应用程序及相关领域开辟了无限的可能性。
 
 ## 增强少样本学习
 
 微调的原理是一种通过在比提示中能容纳的示例数量多得多的示例上进行训练来**增强**少样本学习的方法。这种策略可用于在广泛的任务中取得更优的结果：
 
-*   增加所用示例的数量
+* 增加所用示例的数量
 
-*   提高结果的精确度
+* 提高结果的精确度
 
-*   扩展可完成任务的范围
+* 扩展可完成任务的范围
 
 一旦模型经过优化和增强，当你提交请求时就不再需要提供示例。
 
@@ -5826,17 +5494,17 @@ EOF
 
 微调适用于以下模型：
 
-*   `GPT-3.5-Turbo-1106`
+* `GPT-3.5-Turbo-1106`
 
-*   `GPT-3.5-Turbo-0613`
+* `GPT-3.5-Turbo-0613`
 
-*   `Babbage-002`
+* `Babbage-002`
 
-*   `Davinci-002`
+* `Davinci-002`
 
-*   `GPT-4-0613`
+* `GPT-4-0613`
 
-此列表可能会更改。未来，OpenAI 计划引入更多模型并淘汰一些。在这些模型中，`GPT-3.5-Turbo-1106` 是最强大的，OpenAI 建议使用它进行微调。一些模型，如 `GPT-4-0613`，仍处于实验阶段。
+此列表可能会更改。未来，OpenAI 计划引入更多模型并淘汰一些。在这些模型中，`GPT-3.5-Turbo-1106`是最强大的，OpenAI 建议使用它进行微调。一些模型，如`GPT-4-0613`，仍处于实验阶段。
 
 ## 微调的实际应用
 
@@ -5851,13 +5519,17 @@ workon openaigptforpythondevelopers
 export OPENAI_API_KEY="<OPENAI_API_KEY>"
 ```
 
-如果你在 Windows 上操作，可以使用 `set` 命令代替 `export`。
+如果你在 Windows 上操作，可以使用`set`命令代替`export`。
 
 让我们生成一个 JSONL 文件。这里有一个例子：
 
 
 
-```
+# 数据准备与验证
+
+首先，我们使用 `cat` 命令将训练数据写入 `src/data.jsonl` 文件：
+
+```bash
 cat << EOF > src/data.jsonl
 {"messages": [{"role": "system", "content": "你是一个智能家居助手"}, {"role": "user", "content": "我什么时候需要启动暖气？"}, {"role": "assistant", "content": "每天早上 7 点。你应该在下午 2 点关闭它"}]}
 {"messages": [{"role": "system", "content": "你是一个智能家居助手。"}, {"role": "user", "content": "车库遥控器在哪里？"}, {"role": "assistant", "content": "在黄色门旁边，钥匙环上"}]}
@@ -6071,17 +5743,13 @@ EOF
 
 ### 验证数据集
 
-
-
-# 数据准备与验证
-
 官方文档提供了关于[数据准备和最佳实践](https://cookbook.openai.com/examples/chat_finetuning_data_prep)的详细信息。虽然本节内容大量借鉴了该资源，但我们将深入探讨更具体的细节。
 
 请注意，关于微调存在一些过时的文档和教程。虽然它们仍然有效，但可能不代表最佳方法。一个关键区别是，旧版模型的数据集不需要采用对话格式：
 
 **旧版数据集示例**：
 
-```
+```json
 {"prompt":"When do I have to start the heater?", "completion":"Every day in the morning at 7AM. You should stop it at 2PM"}
 {"prompt":"Where is the garage remote control?", "completion":"Next to the yellow door, on the key ring"}
 {"prompt":"Is it necessary to program the scent diffuser every day?", "completion":"The scent diffuser is already programmed, you just need to recharge it when its battery is low"}
@@ -6089,7 +5757,7 @@ EOF
 
 **新数据集格式**：
 
-```
+```json
 {"messages": [{"role": "system", "content": "You are a smart home assistant"}, {"role": "user", "content": "When do I have to start the heater?"}, {"role": "assistant", "content": "Every day in the morning at 7AM. You should stop it at 2PM"}]}
 {"messages": [{"role": "system", "content": "You are a smart home assistant."}, {"role": "user", "content": "Where is the garage remote control?"}, {"role": "assistant", "content": "Next to the yellow door, on the key ring"}]}
 {"messages": [{"role": "system", "content": "You are a smart home assistant."}, {"role": "user", "content": "Is it necessary to program the scent diffuser every day?"}, {"role": "assistant", "content": "The scent diffuser is already programmed, you just need to recharge it when its battery is low"}]}
@@ -6099,7 +5767,7 @@ EOF
 
 另一个区别是，旧版微调模型是通过 CLI 创建的：
 
-```
+```bash
 # This will create a new file ("data_prepared.jsonl")
 openai tools fine_tunes.prepare_data -f data.json 
 # Create the fine-tuning job
@@ -6155,6 +5823,14 @@ if size < 10:
 
 如果有至少 10 个示例，我们将检查每个条目的格式。数据集中的有效条目应如下所示：
 
+
+
+# 智能家居助手微调数据验证与训练指南
+
+## 数据集格式示例
+
+以下是一个用于微调智能家居助手的 JSON 数据集示例：
+
 ```json
 {
   "messages": 
@@ -6179,15 +5855,19 @@ if size < 10:
   }
 ```
 
+## 数据验证检查项
+
 我们将使用 OpenAI 使用的相同函数来执行以下检查：
 
-*   数据类型检查：验证数据集中的每个条目是否为字典（`dict`）。
-*   消息列表存在性检查：确保每个条目中存在 `messages` 列表。
-*   消息键检查：验证 `messages` 列表中的每条消息是否包含 `role` 和 `content` 键。
-*   消息中未识别的键：记录消息是否包含 `role`、`content` 和 `name` 以外的键。
-*   角色验证：确认 `role` 是 `system`、`user` 或 `assistant` 之一。
-*   内容验证：检查 `content` 是否包含文本数据且为字符串。
-*   助手消息存在性验证：验证每次对话是否包含至少一条来自助手的消息。
+* **数据类型检查**：验证数据集中的每个条目是否为字典（`dict`）。
+* **消息列表存在性检查**：确保每个条目中存在 `messages` 列表。
+* **消息键检查**：验证 `messages` 列表中的每条消息是否包含 `role` 和 `content` 键。
+* **消息中未识别的键**：记录消息是否包含 `role`、`content` 和 `name` 以外的键。
+* **角色验证**：确认 `role` 是 `system`、`user` 或 `assistant` 之一。
+* **内容验证**：检查 `content` 是否包含文本数据且为字符串。
+* **助手消息存在性验证**：验证每次对话是否包含至少一条来自助手的消息。
+
+## 数据验证代码
 
 以下是我们将使用的代码：
 
@@ -6283,9 +5963,7 @@ if format_errors:
 
 这段代码深受 [Data Preparation and Analysis for Chat Model Fine-Tuning](https://cookbook.openai.com/examples/chat_finetuning_data_prep) 的启发。
 
-以下是最终代码：
-
-
+## 最终代码：验证与训练合并脚本
 
 要将验证和训练合并到单个脚本中，你可以使用以下代码：
 
@@ -6446,23 +6124,23 @@ print("The name of the new model is: " + \
 EOF
 ```
 
+## 令牌限制
 
+每条消息的最大令牌数取决于您选择的模型。对于`GPT-3.5-Turbo`，每条消息的最大令牌数是 16,385。对于`GPT-3.5-Turbo-0613`，每条消息的最大令牌数是 4,096。如果一条消息超过了最大令牌数，它将被截断以适应限制，这可能导致信息丢失。请确保整个数据集不超过最大令牌数。
 
-### 令牌限制
+## 数据集大小
 
-每条消息的最大令牌数取决于您选择的模型。对于 `GPT-3.5-Turbo`，每条消息的最大令牌数是 16,385。对于 `GPT-3.5-Turbo-0613`，每条消息的最大令牌数是 4,096。如果一条消息超过了最大令牌数，它将被截断以适应限制，这可能导致信息丢失。请确保整个数据集不超过最大令牌数。
-
-### 数据集大小
-
-数据集的大小是微调的一个关键因素。至少需要 10 个示例，但 OpenAI 建议使用至少 50 到 100 个示例与 `GPT-3.5-Turbo` 一起使用。通常，您提供的示例越多，结果就越好。
+数据集的大小是微调的一个关键因素。至少需要 10 个示例，但 OpenAI 建议使用至少 50 到 100 个示例与`GPT-3.5-Turbo`一起使用。通常，您提供的示例越多，结果就越好。
 
 最大文件上传大小为 1 GB。但是，OpenAI 不建议使用如此大量的数据进行微调，因为您不太可能需要这么大的数据量来看到改进。此外，文件越大，上传、处理和训练所需的时间就越长。
 
-### 测试与改进训练（超参数）
+## 测试与改进训练（超参数）
 
-训练阶段之后，您可以通过常规聊天会话评估模型的性能。如果结果不符合您的预期，您可以使用不同的超参数重新训练模型。最初，OpenAI 建议在不指定任何超参数的情况下进行微调，让模型根据数据集的大小选择默认值。如果结果仍然不符合您的预期，然后您可以调整 `epochs`、`learning_rate_multiplier` 和 `batch_size`。
+训练阶段之后，您可以通过常规聊天会话评估模型的性能。如果结果不符合您的预期，您可以使用不同的超参数重新训练模型。最初，OpenAI 建议在不指定任何超参数的情况下进行微调，让模型根据数据集的大小选择默认值。如果结果仍然不符合您的预期，然后您可以调整`epochs`、`learning_rate_multiplier`和`batch_size`。
 
 ### 训练轮次
+
+
 
 `epoch` 是指学习算法将处理整个训练数据集的次数。在每个 `epoch` 期间，模型会接触训练数据集中的所有示例一次。这意味着如果您的数据集包含 500 个示例，一个 `epoch` 将涉及模型处理所有 500 个示例。在处理每个示例时，模型会做出预测，并根据其预测与实际数据之间的差异调整其内部学习参数。
 
@@ -6486,7 +6164,7 @@ client.fine_tuning.jobs.create(
 )
 ```
 
-#### 学习率乘数
+## 学习率乘数
 
 此因子修改训练过程中使用的基础学习率。它决定了模型在优化过程中采取的步骤大小，并控制模型权重在训练过程中的更新程度。
 
@@ -6510,7 +6188,7 @@ client.fine_tuning.jobs.create(
 
 > ℹ️ 通常，当机器学习模型的损失函数停止减少时，它就达到了收敛。损失函数衡量模型预测目标变量的准确性。损失越低，模型在给定输入数据时预测目标变量的能力越好。损失函数在训练过程中计算，并更新模型的权重以最小化损失。当损失停止减少时，模型就达到了收敛。
 
-### 批量大小
+## 批量大小
 
 简单来说，`batch_size` 是模型一次处理的示例数量。可以调整此超参数以增强模型的性能。
 
@@ -6530,7 +6208,7 @@ client.fine_tuning.jobs.create(
 )
 ```
 
-### 考虑预估成本
+## 考虑预估成本
 
 在微调模型之前，考虑与训练、输入使用和输出使用相关的成本非常重要。如果您使用小型数据集进行测试，成本可能可以忽略不计。但是，随着数据集的增长和模型使用频率的增加，成本会累积。让我们看看不同模型和使用类型的成本比较。
 
@@ -6541,8 +6219,6 @@ client.fine_tuning.jobs.create(
 **输入成本**：`Davinci-002` 是输入成本最高的模型，每 1K 令牌的成本为 $0.0120。`Babbage-002` 是输入成本最低的模型，每 1K 令牌的成本为 $0.0016。
 
 > ℹ️ 输入使用是指在训练后常规使用期间（即，当您向模型发出预测或响应请求时）发送给模型作为输入的令牌的成本。例如，如果您向模型发送提示以生成文本，则提示中的令牌数计为输入使用。
-
-
 
 **输出成本**：`Davinci-002` 是输出成本最高的模型，每 1K tokens 花费 $0.0120。`Babbage-002` 是输出成本最低的模型，每 1K tokens 花费 $0.0016。
 
@@ -6558,7 +6234,7 @@ client.fine_tuning.jobs.create(
 
 从长远来看，微调的成本与输入和输出使用的经常性成本相比变得微不足道，因为它是一次性支出。因此，使用 `GPT-3.5-Turbo` 进行微调是一个在成本和性能之间取得平衡的、具有成本效益的选择。
 
-### 数据集质量
+## 数据集质量
 
 数据集的质量是微调中的一个关键因素。为了获得最佳结果，你的数据集应与你旨在完成的任务相关。例如，如果你正在为特定领域创建一个聊天机器人，你应该首先明确定义以下要素：
 
@@ -6570,7 +6246,7 @@ client.fine_tuning.jobs.create(
 
 此外，确保你的数据干净、相关且结构良好非常重要。避免偏见，因为它们可能导致次优结果。
 
-### 结合微调与其他技术
+## 结合微调与其他技术
 
 当与其他技术（如提示工程、信息检索和函数调用）结合使用时，微调会变得更加有效。
 
@@ -6582,11 +6258,11 @@ client.fine_tuning.jobs.create(
 
 **函数调用**涉及将外部函数集成到模型的回复中。例如，在一个旅行推荐聊天机器人中，当用户请求特定地点的天气信息时，聊天机器人可以调用外部天气 API 获取当前天气数据，并将此信息纳入其回复中。
 
-### 实验与学习
+## 实验与学习
 
 微调是一个持续学习的过程。每一次微调任务都是加深你理解和改进方法的机会。你可能需要调整和尝试不同的超参数、提示、数据集大小，有时甚至数据集本身，以获得更好的结果。
 
-### 使用验证集
+## 使用验证集
 
 微调的目标是使预训练模型适应在特定任务上有效执行。验证集用于确保模型按预期学习。然而，重要的是要注意，验证集应该是数据的一个独立子集，与训练数据分开，而不是训练数据的子集。这个验证集用于评估模型在训练过程中的性能。其主要作用包括调整模型的超参数，并通过提供模型在训练期间未见过的数据上的表现反馈来帮助防止过拟合。
 
@@ -6619,11 +6295,11 @@ client.fine_tuning.jobs.create(
 )
 ```
 
-### 测试模型
+## 测试模型
 
 建议将初始数据集分为两部分：训练集和测试集。训练数据集用于训练模型，而测试数据集用于在训练后测试模型。这种方法是评估模型性能和识别任何潜在问题的有效方式。
 
-### 分析结果
+## 分析结果
 
 在你上传数据集并启动微调任务后，你可以在仪表板中监控任务的进度。任务完成后，你可以在仪表板中查看结果。评估训练的一个指标是损失值。
 
@@ -6686,8 +6362,6 @@ EOF
 python src/analytics.py
 ```
 
-
-
 你的输出应类似于以下内容：
 
 ```
@@ -6729,39 +6403,28 @@ python src/analytics.py
 一个数据实例包含一个 `Context` 和一个 `Response`：
 
 *   `Context`：包含用户所提问题的字符串。
-
 *   `Response`：包含心理学家提供的相应答案的字符串。
 
 示例：
 
-```
- 1 {"Context":"I'm going through some things with my feelings and myself. I barely slee\
- 2 p and I do nothing but think about how I'm worthless and how I shouldn't be here.\n \
- 3   I've never tried or contemplated ...etc","Response":"If everyone thinks you're wor\
- 4 thless, then maybe you need to find new people to hang out with.Seriously, the socia\
- 5 l context in which a person lives is a big influence in self-esteem. Otherwise, you \
- 6 can go round and round trying to understand why you're not worthless...etc"}
- 7 
- 8 {"Context":"My husband and I are separated and he doesn't even want to talk to me. H\
- 9 e says he doesn't love me anymore, but I would do anything to get him back. Is there\
-10  any hope?...etc","Response":"Most important is to take care of your feelings regard\
-11 ing that he has left you. From your description...etc"}
-12 
-13 ..etc
-```
+
+
+# 数据准备与微调
+
+## 数据集下载
 
 你可以从 HuggingFace 下载该数据集。或者，你可以按照以下说明从 "[eon01/Openai_GPT_for_Python_Developers_Files](https://github.com/eon01/Openai_GPT_for_Python_Developers_Files)" GitHub 仓库下载：
 
 ```
-1 # 创建文件夹
-2 mkdir -p src/data
-3 
-4 # 下载数据
-5 wget https://raw.githubusercontent.com/\
-6 eon01/Openai_GPT_for_Python_Developers_Files/\
-7 main/datasets/mental_health_counseling_conversations/\
-8 data.json \
-9 -O src/data/data.json
+# 创建文件夹
+mkdir -p src/data
+
+# 下载数据
+wget https://raw.githubusercontent.com/\
+eon01/Openai_GPT_for_Python_Developers_Files/\
+main/datasets/mental_health_counseling_conversations/\
+data.json \
+-O src/data/data.json
 ```
 
 ## 准备数据
@@ -6771,75 +6434,68 @@ python src/analytics.py
 每个 JSON 对象应如下所示：
 
 ```
- 1 {
- 2     "messages": 
- 3     [ 
- 4         {
- 5             "role": "system", 
- 6             "content": "The system message #1"
- 7         }
- 8 
- 9         ,
-10         {
-11             "role": "user", 
-12             "content": "The user message #1"
-13         }
-14 
-15         ,
-16         {
-17             "role": "assistant", 
-18             "content": "The assistant message #1"
-19         }
-20     ]
-21 }
-22 {
-23     "messages": 
-24     [ 
-25         {
-26             "role": "system", 
-27             "content": "The system message #2"
-28         }
-29 
-30         ,
-31         {
-32             "role": "user", 
-33             "content": "The user message #2"
-34         }
-35 
-36         ,
-37         {
-38             "role": "assistant", 
-39             "content": "The assistant message #2"
-40         }
-41     ]
-42 }
-43 ..etc
+{
+    "messages": 
+    [ 
+        {
+            "role": "system", 
+            "content": "The system message #1"
+        }
+
+        ,
+        {
+            "role": "user", 
+            "content": "The user message #1"
+        }
+
+        ,
+        {
+            "role": "assistant", 
+            "content": "The assistant message #1"
+        }
+    ]
+}
+{
+    "messages": 
+    [ 
+        {
+            "role": "system", 
+            "content": "The system message #2"
+        }
+
+        ,
+        {
+            "role": "user", 
+            "content": "The user message #2"
+        }
+
+        ,
+        {
+            "role": "assistant", 
+            "content": "The assistant message #2"
+        }
+    ]
+}
+..etc
 ```
 
 在将数据转换为所需格式之前，我们需要安装必要的包：
 
 ```
-1 pip install setuptools==69.0.3
-2 pip install langdetect==1.0.9
-3 pip install unidecode==1.3.8
+pip install setuptools==69.0.3
+pip install langdetect==1.0.9
+pip install unidecode==1.3.8
 ```
 
 让我们使用以下代码将数据转换为所需格式：
 
-
-
-
-运行上述代码（`python src/prepare_data.py`）后，数据将转换为所需的 JSONL 格式。以下是“data.jsonl”文件中一行 JSON 数据的示例：
+运行上述代码（`python src/prepare_data.py`）后，数据将转换为所需的 JSONL 格式。以下是 `data.jsonl` 文件中一行 JSON 数据的示例：
 
 ```
 {"messages": [{"role": "system", "content": "You are MendMind, an AI Mental Health Coach..etc"}, {"role": "user", "content": "I'm going through some things with my feelings and myself. I barely sleep and I do nothing but think about how I'm worthless and how I shouldn't be here.\n ..."}, {"role": "assistant", "content": "If everyone thinks you're worthless, then maybe you need to find new people to hang out with.Seriously, the social context in which a person lives is a big influence in self-esteem..."}]}
 ```
 
 验证数据，然后使用以下代码（我们在上一章中使用过）启动训练过程：
-
-
-
-
 
 # 微调与应用
 
@@ -6960,45 +6616,31 @@ python src/app.py
 
 然而，在实际应用中使用模型时，考虑其伦理影响至关重要。例如，确保模型被负责任地使用，不提供有害建议。此外，以尊重用户隐私和机密性的方式使用模型也很重要。
 
-
-
-
 尽管该模型很有用，但它并不完美，可能会提供不准确的建议。从功能角度来看，用户可能会面临挑战，因为模型可能无法处理完整的对话。例如，它可能难以处理需要多轮对话或用户额外信息的对话。这是因为模型被设计为对单个输入提供单个响应。
 
 以下示例说明了模型在处理交互式对话时的局限性：
 
 ```
- 1 Input: (type 'exit' to quit):  Hello there. What are the symptoms of depression?
- 2 Output: Depression can manifest differently in individuals, but some common symptoms\
- 3  include:
- 4 
- 5 1\. Persistent feelings of sadness, emptiness, or hopelessness.
- 6 2\. Loss of interest or pleasure in activities once enjoyed.
- 7 3\. Changes in appetite or weight (significant increase or decrease).
- 8 4\. Insomnia or excessive sleeping.
- 9 5\. Fatigue or loss of energy.
-10 6\. Feelings of guilt, worthlessness, or helplessness.
-11 7\. Difficulty concentrating, making decisions, or remembering things.
-12 8\. Restlessness or irritability.
-13 9\. Physical symptoms like headaches, stomachaches, or body aches without a clear med\
-14 ical cause.
-15 10\. ...etc
-16 
-17 Input: (type 'exit' to quit): Can you tell me more about the first point?
-18 Output: Of course! The first point refers to my purpose as an AI Mental Health Coach\
-19 . As an AI, I am here to support you through your mental health journey by providing\
-20  empathy, understanding, and insights into managing emotional and psychological chal\
-21 lenges. I am programmed to offer general advice, coping strategies, and information \
-22 on mental health topics. While I can provide emotional support, it's important to re\
-23 member that I am not a substitute for professional therapy or counseling. If you're \
-24 experiencing severe distress or crisis situations, it's best to seek help from a qua\
-25 lified mental health professional.
-26 
-27 Confidentiality is crucial in our interactions. Rest assured that any information yo\
-28 u share with me will be kept confidential and won't be shared with anyone else.
-29 
-30 Is there anything specific you'd like assistance with or any particular topic you'd \
-31 like to discuss further?
+Input: (type 'exit' to quit):  Hello there. What are the symptoms of depression?
+Output: Depression can manifest differently in individuals, but some common symptoms include:
+
+1\. Persistent feelings of sadness, emptiness, or hopelessness.
+2\. Loss of interest or pleasure in activities once enjoyed.
+3\. Changes in appetite or weight (significant increase or decrease).
+4\. Insomnia or excessive sleeping.
+5\. Fatigue or loss of energy.
+6\. Feelings of guilt, worthlessness, or helplessness.
+7\. Difficulty concentrating, making decisions, or remembering things.
+8\. Restlessness or irritability.
+9\. Physical symptoms like headaches, stomachaches, or body aches without a clear medical cause.
+10\. ...etc
+
+Input: (type 'exit' to quit): Can you tell me more about the first point?
+Output: Of course! The first point refers to my purpose as an AI Mental Health Coach. As an AI, I am here to support you through your mental health journey by providing empathy, understanding, and insights into managing emotional and psychological challenges. I am programmed to offer general advice, coping strategies, and information on mental health topics. While I can provide emotional support, it's important to remember that I am not a substitute for professional therapy or counseling. If you're experiencing severe distress or crisis situations, it's best to seek help from a qualified mental health professional.
+
+Confidentiality is crucial in our interactions. Rest assured that any information you share with me will be kept confidential and won't be shared with anyone else.
+
+Is there anything specific you'd like assistance with or any particular topic you'd like to discuss further?
 ```
 
 如你所见，模型无法提供与第一个问题及对话整体上下文相关的第二个问题的响应。这是模型的一个局限性，在实际应用中使用时你应该意识到这一点。
@@ -7012,6 +6654,8 @@ python src/app.py
 `GPT` 是一个生成式文本模型，这意味着它通过预测用户输入之后的内容来生成新文本。该模型在大量文本语料库上进行了训练，包括书籍、文章和网站，并利用这些数据学习了单词和短语之间的模式和关系。
 
 默认情况下，当你与模型发起对话时，它没有记忆。这意味着每个输入都被独立处理，不会携带任何来自先前用户提示的上下文或信息。虽然这对于人类友好的交互来说可能并不理想，但它允许模型生成更多样化且重复性更低的文本。
+
+
 
 在某些情况下，携带上下文是有用且必要的。像在特定主题上进行微调这样的技术可以提高输出质量，但它们并不总是高效的，因为对话随时可能切换到不同的主题。
 
@@ -7114,14 +6758,11 @@ python src/app.py
 
 ## 历史 = 上下文
 
-这个概念很简单。它通过创建一个 `history` 变量来工作，我们在其中存储用户的请求和模型生成的文本。当用户提出新问题时，`history` 会被插入到新问题之前。这确保了提示始终包含到目前为止的讨论历史。
+这个概念很简单。它通过创建一个`history`变量来工作，我们在其中存储用户的请求和模型生成的文本。当用户提出新问题时，`history`会被插入到新问题之前。这确保了提示始终包含到目前为止的讨论历史。
 
-让我们修改之前的代码以包含 `history`：
+让我们修改之前的代码以包含`history`：
 
-
-
-
-# 代码示例
+### 代码示例
 
 ```python
 cat << 'EOF' > src/app.py
@@ -7227,9 +6868,7 @@ Output: Sure, what would you like to know or discuss about your black cat? I'm h
 我不确定这种方法是否有技术名称，但我称之为“后进先出”，因为其背后的理念很简单：
 
 *   用户总是从一个上下文开始讨论。
-
 *   上下文会演变，讨论也会随之演变。
-
 *   用户很可能会在最近的 2 到 5 个提示中包含上下文。
 
 基于此，我们可以假设一个更好的方法是只存储最近的提示。
@@ -7237,16 +6876,14 @@ Output: Sure, what would you like to know or discuss about your black cat? I'm h
 以下是其工作原理的简要说明：
 
 *   历史记录存储在一个文件中。
-
 *   当用户输入一个提示时，程序从历史记录中读取最后 N 个提示，并将它们与用户的提示一起发送给 API。
-
 *   然后程序将用户的提示和响应保存到历史记录文件中。
-
 *   历史记录文件会用最新的提示和响应进行更新。
-
 *   程序从历史记录中读取最后 N 个提示，并将它们与用户的提示一起发送给 API，如此循环往复。
 
 让我们来看一下代码：
+
+
 
 ```python
 cat << 'EOF' > src/app.py
@@ -7365,7 +7002,7 @@ while True:
 EOF
 ```
 
-当你运行代码时，你会注意到历史记录会用最新的提示和响应进行更新。然后，历史记录被用来将最近的 N 个提示发送给 API。
+当你运行代码时，你会注意到历史记录会用最新的提示和响应进行更新。然后，历史记录被用来将最近的 `N` 个提示发送给 API。
 
 ```bash
 python src/app.py
@@ -7375,12 +7012,9 @@ python src/app.py
 
 ## 后进先出记忆的问题
 
-
-
-
 我称之为“后进先出记忆”的方法在讨论变得高度复杂、需要用户在不同上下文之间切换时可能会失效。在这种情况下，该方法可能无法提供必要的上下文，因为它只保留最近的提示。这可能导致用户困惑和沮丧，不利于用户友好的交互。
 
-例如，如果`N`等于`x`，其中`x`是一个相对较小的数字，模型将只考虑最近的`x`个提示和响应。这意味着如果讨论超出了`x`个提示的范围，模型将无法提供必要的上下文。相反，如果`N`等于`y`，其中`y`是一个相对较大的数字，模型将考虑大量的提示和响应，这可能会消耗大量资源。
+例如，如果 `N` 等于 `x`，其中 `x` 是一个相对较小的数字，模型将只考虑最近的 `x` 个提示和响应。这意味着如果讨论超出了 `x` 个提示的范围，模型将无法提供必要的上下文。相反，如果 `N` 等于 `y`，其中 `y` 是一个相对较大的数字，模型将考虑大量的提示和响应，这可能会消耗大量资源。
 
 在下一节中，我们将探讨一种更复杂的方法，以解决后进先出记忆的局限性。
 
@@ -7389,16 +7023,11 @@ python src/app.py
 本节提出的解决方案将按以下方式工作：
 
 *   将初始提示保存到一个文本文件中。
-
 *   用户输入一个依赖于上下文的提示。
-
 *   程序为文件中的所有交互创建嵌入向量。
-
 *   程序计算用户提示、其上下文与先前交互之间的余弦相似度。
-
 *   程序按余弦相似度对文件进行排序。
-
-*   从文件中读取最佳的`n`个交互，并将其与提示一起发送给用户。
+*   从文件中读取最佳的 `n` 个交互，并将其与提示一起发送给用户。
 
 我们在这里使用文本文件是为了简化操作，但如前所述，你可以使用任何数据存储。
 
@@ -7448,9 +7077,9 @@ def sort_history(history, prompt, context_window):
     return sorted_history[:context_window]
 ```
 
-此函数根据用户提示与历史记录中各片段之间的余弦相似度对交互历史进行排序。该函数首先使用`cosine_similarity`函数计算用户提示与历史记录中每个片段之间的余弦相似度。然后，它根据与用户提示的相似度对片段进行降序排序，并返回前`context_window`个片段。
+此函数根据用户提示与历史记录中各片段之间的余弦相似度对交互历史进行排序。该函数首先使用 `cosine_similarity` 函数计算用户提示与历史记录中每个片段之间的余弦相似度。然后，它根据与用户提示的相似度对片段进行降序排序，并返回前 `context_window` 个片段。
 
-`preprocess_text()`和`get_embedding()`函数在本指南的前面部分已经定义。它们如下所示：
+`preprocess_text()` 和 `get_embedding()` 函数在本指南的前面部分已经定义。它们如下所示：
 
 ```python
 # defined in src/api.py
@@ -7496,13 +7125,55 @@ def preprocess_text(text):
     return ' '.join(stemmed_words)
 ```
 
-以下是调用`sort_history`函数的代码：
-
-
+以下是调用 `sort_history` 函数的代码：
 
 # 上下文窗口管理示例
 
 ## 代码实现
+
+
+
+# 使用 OpenAI 的向量数据库
+
+## 介绍
+
+在前面的示例中，我们尝试让 AI 更好地理解对话上下文。然而，我们使用了文本文件来存储上下文，这不是最高效的方法。因此，我们将使用数据库来存储上下文，具体来说是向量数据库。
+
+有许多流行的向量数据库，包括 `Faiss`、`Annoy`、`Milvus`、`Weaviate` 等。在本例中，我们将使用 `Weaviate`。在开始之前，让我们先了解一下什么是向量数据库。
+
+## 什么是向量数据库？
+
+向量数据库是一种专门设计用于存储、索引和查询向量（表示高维空间中数据的数字数组）的数据库。向量通常来自非结构化数据（如图像、文本或声音）的转换，将其转换为机器学习模型（特别是涉及相似性搜索和最近邻算法的模型）可以处理和分析的数值格式。
+
+向量数据库非常适合一些 AI 应用，例如推荐系统、搜索引擎和自然语言处理，其目标是根据向量表示找到与查询项最相似的项目。
+
+想象一下，你在一个巨大的图书馆里，里面装满了书，但不是传统的体裁或书名，每本书都由天空中独特的星星图案表示。每个图案（或“向量”）代表一本书的精髓——它的主题、风格和内容——被翻译成只有图书馆的神奇望远镜（“向量数据库”）才能理解和解释的星星语言。
+
+将图书馆中的每本书视为现实世界中的一条数据（一个文档、一张图片，甚至一段音频剪辑）。将这些书转换成星星图案，类似于使用 ML 模型（如 GPT 模型）将非结构化数据转换为向量。每个向量都是一个数值表示，它在高维空间中捕捉数据的本质。
+
+这个望远镜很特别——把它想象成向量数据库——它可以快速扫描夜空（搜索数据库），并找到与你感兴趣的图案相似的图案。当你对某个主题感到好奇时，你向望远镜描述它，它会将你的描述转换成一个星星图案。
+
+假设你对关于龙的故事很着迷。你告诉望远镜。它创建一个代表“龙故事”的星星图案，并扫描天空，寻找相似的图案。与你的“龙故事”图案最接近的图案就是与你兴趣最相关的书籍（数据）。这个过程类似于在向量数据库中执行相似性搜索，系统找到与你的查询向量最接近的数据点（向量）。
+
+这个比喻的目的是帮助你可视化从将数据嵌入向量到查询向量数据库的整个概念。
+
+![](img/vectordb-metaphor.png)
+
+由 DALL-E “解释”的比喻
+
+以下是一些应用程序如何使用向量数据库的真实世界示例：
+
+*   **推荐系统**：向量数据库可以将用户偏好和项目特征存储为向量。当用户搜索产品时，系统会找到最相似的项目进行推荐。
+
+*   **语音识别**：当你对语音助手说话时，你的语音会被转换成一个向量。助手会搜索最佳匹配以理解你的命令。
+
+*   **图像搜索**：你上传一张汽车的图片，向量数据库会帮助你找到其他汽车的图像。系统将视觉特征转换为向量，并将其与同一数据库中也表示为向量的其他图像进行比较。
+
+向量数据库在查找与查询向量最相似的向量方面快速且高效。它们使用专门的索引结构来高效地存储和查询高维向量。这些结构，例如 [k-d 树](https://en.wikipedia.org/wiki/K-d_tree)、[HNSW（分层可导航小世界）图](https://www.youtube.com/watch?v=QvKMwLjdK-s) 或基于量化的索引，有助于降低维度并加速最近邻的搜索。
+
+## 示例 1：使用 Weaviate 使我们的模型更具上下文感知能力
+
+首先，我们创建一个 Python 脚本 `src/app.py`，用于实现基于向量数据库的上下文感知对话系统：
 
 ```python
 cat << 'EOF' > src/app.py
@@ -7755,55 +7426,16 @@ Output: You mentioned earlier that you have a white shirt. Therefore, the color 
 这段代码选择了与用户提示最相关的上下文，但可能并非对所有用例都进行了优化。在选择要考虑的交互数量和排序历史的算法时，请保持谨慎。潜在的改进领域包括：
 
 *   采用更先进的算法，从上下文中传递整个片段（用户 + 助手提示），而不仅仅是其中一部分。
+
 *   利用向量数据库存储历史并执行排序，而不是使用文件。
+
 *   根据用户的提示和上下文调整要传递的交互数量。
-
-
-
 
 *   从 API 请求多个响应，并根据上下文选择最佳响应。嵌入可用于比较响应与上下文，并选择最佳响应。
 
 *   等等。
 
-# 使用 OpenAI 的向量数据库
 
-## 介绍
-
-在前面的示例中，我们尝试让 AI 更好地理解对话上下文。然而，我们使用了文本文件来存储上下文，这不是最高效的方法。因此，我们将使用数据库来存储上下文，具体来说是向量数据库。
-
-有许多流行的向量数据库，包括 Faiss、Annoy、Milvus、Weaviate 等。在本例中，我们将使用 Weaviate。在开始之前，让我们先了解一下什么是向量数据库。
-
-## 什么是向量数据库？
-
-向量数据库是一种专门设计用于存储、索引和查询向量（表示高维空间中数据的数字数组）的数据库。向量通常来自非结构化数据（如图像、文本或声音）的转换，将其转换为机器学习模型（特别是涉及相似性搜索和最近邻算法的模型）可以处理和分析的数值格式。
-
-向量数据库非常适合一些 AI 应用，例如推荐系统、搜索引擎和自然语言处理，其目标是根据向量表示找到与查询项最相似的项目。
-
-想象一下，你在一个巨大的图书馆里，里面装满了书，但不是传统的体裁或书名，每本书都由天空中独特的星星图案表示。每个图案（或“向量”）代表一本书的精髓——它的主题、风格和内容——被翻译成只有图书馆的神奇望远镜（“向量数据库”）才能理解和解释的星星语言。
-
-将图书馆中的每本书视为现实世界中的一条数据（一个文档、一张图片，甚至一段音频剪辑）。将这些书转换成星星图案，类似于使用 ML 模型（如 GPT 模型）将非结构化数据转换为向量。每个向量都是一个数值表示，它在高维空间中捕捉数据的本质。
-
-这个望远镜很特别——把它想象成向量数据库——它可以快速扫描夜空（搜索数据库），并找到与你感兴趣的图案相似的图案。当你对某个主题感到好奇时，你向望远镜描述它，它会将你的描述转换成一个星星图案。
-
-假设你对关于龙的故事很着迷。你告诉望远镜。它创建一个代表“龙故事”的星星图案，并扫描天空，寻找相似的图案。与你的“龙故事”图案最接近的图案就是与你兴趣最相关的书籍（数据）。这个过程类似于在向量数据库中执行相似性搜索，系统找到与你的查询向量最接近的数据点（向量）。
-
-这个比喻的目的是帮助你可视化从将数据嵌入向量到查询向量数据库的整个概念。
-
-![](img/vectordb-metaphor.png)
-
-由 DALL-E “解释”的比喻
-
-以下是一些应用程序如何使用向量数据库的真实世界示例：
-
-*   **推荐系统**：向量数据库可以将用户偏好和项目特征存储为向量。当用户搜索产品时，系统会找到最相似的项目进行推荐。
-
-*   **语音识别**：当你对语音助手说话时，你的语音会被转换成一个向量。助手会搜索最佳匹配以理解你的命令。
-
-*   **图像搜索**：你上传一张汽车的图片，向量数据库会帮助你找到其他汽车的图像。系统将视觉特征转换为向量，并将其与同一数据库中也表示为向量的其他图像进行比较。
-
-向量数据库在查找与查询向量最相似的向量方面快速且高效。它们使用专门的索引结构来高效地存储和查询高维向量。这些结构，例如 [k-d 树](https://en.wikipedia.org/wiki/K-d_tree)、[HNSW（分层可导航小世界）图](https://www.youtube.com/watch?v=QvKMwLjdK-s) 或基于量化的索引，有助于降低维度并加速最近邻的搜索。
-
-## 示例 1：使用 Weaviate 使我们的模型更具上下文感知能力
 
 在本例中，我们将创建两个 Docker 容器：一个用于 Weaviate，另一个用于我们的 AI 模型。我们将使用 Docker Compose 来管理这些容器。
 
@@ -7836,7 +7468,7 @@ mkdir src/vector_db_example/app
 mkdir src/vector_db_example/weaviate
 ```
 
-在“app”文件夹中为应用程序创建第一个 Dockerfile：
+在 `app` 文件夹中为应用程序创建第一个 Dockerfile：
 
 ```
 cat << EOF > src/vector_db_example/app/Dockerfile.app
@@ -7859,7 +7491,7 @@ CMD [
 EOF
 ```
 
-在“weaviate”文件夹中为 Weaviate 创建 Dockerfile：
+在 `weaviate` 文件夹中为 Weaviate 创建 Dockerfile：
 
 ```
 cat << EOF > src/vector_db_example/weaviate/Dockerfile.weaviate
@@ -7917,7 +7549,7 @@ EOF
 export OPENAI_API_KEY=your-api-key
 ```
 
-在“app”文件夹中创建一个“.env”文件：
+在 `app` 文件夹中创建一个 `.env` 文件：
 
 ```
 cat << EOF > src/vector_db_example/app/.env
@@ -7925,7 +7557,7 @@ OPENAI_API_KEY=$OPENAI_API_KEY
 EOF
 ```
 
-在“weaviate”文件夹中创建一个“.env”文件：
+在 `weaviate` 文件夹中创建一个 `.env` 文件：
 
 ```
 cat << EOF > src/vector_db_example/weaviate/.env
@@ -7944,9 +7576,6 @@ ENABLE_MODULES=text2vec-openai
 CLUSTER_HOSTNAME=node1
 EOF
 ```
-
-
-
 
 在上述配置中，我们已在 Weaviate 中启用了 `text2vec-openai` 模块。该模块允许 Weaviate 通过 OpenAI API（或 Azure OpenAI）获取向量。
 
@@ -8213,10 +7842,9 @@ def weaviate_lastest_interactions(limit):
         app.logger.error(f"Error while searching: {e}") 
 ```
 
-数据库有一个模式，Weaviate 也不例外。我们需要为数据库定义模式：
 
 
-
+数据库有一个模式，`Weaviate`也不例外。我们需要为数据库定义模式：
 
 ## Schema 定义与数据管理
 
@@ -8251,7 +7879,7 @@ def weaviate_create_schema():
         app.logger.error(f"Failed to create schema: {e}")
 ```
 
-当用户开始一个会话时，我们应该在 Weaviate 中创建 schema 并删除任何先前的数据。这就是为什么我们将定义函数 `weaviate_delete_data`：
+当用户开始一个会话时，我们应该在`Weaviate`中创建`schema`并删除任何先前的数据。这就是为什么我们将定义函数`weaviate_delete_data`：
 
 ```python
 def weaviate_delete_data():
@@ -8265,17 +7893,17 @@ def weaviate_delete_data():
         return {"error in weaviate_reset": str(e)}, 500
 ```
 
-`weaviate_class_name` 将被定义为一个全局变量：
+`weaviate_class_name`将被定义为一个全局变量：
 
 ```python
 weaviate_class_name = "ChatMessage"
 ```
 
-为类创建一个唯一的名称，例如 `ChatMessage-{session_id}`，可能是一个好主意。
+为类创建一个唯一的名称，例如`ChatMessage-{session_id}`，可能是一个好主意。
 
 ## 完整应用代码
 
-当我们编译所有代码时，最终得到以下 `app.py` 文件（通过复制下面的代码创建文件）：
+当我们编译所有代码时，最终得到以下`app.py`文件（通过复制下面的代码创建文件）：
 
 ```bash
 cat << EOF > src/vector_db_example/app/app.py
@@ -8470,7 +8098,7 @@ EOF
 
 ## 调试函数
 
-如果你想为了调试目的检查数据库的内容，你也可以将以下函数添加到 `app.py` 文件中：
+如果你想为了调试目的检查数据库的内容，你也可以将以下函数添加到`app.py`文件中：
 
 ```python
 @app.route("/data", methods=["GET"])
@@ -8493,17 +8121,14 @@ def weaviate_get_all_data():
         return {"error in weaviate_data": str(e)}, 500 
 ```
 
-
-
-
-现在，我们需要构建 Docker 容器并启动应用程序。我们可以通过运行以下命令来完成：
+现在，我们需要构建`Docker`容器并启动应用程序。我们可以通过运行以下命令来完成：
 
 ```
 cd src/vector_db_example
 docker-compose up --build
 ```
 
-你可以在浏览器中通过 `http://localhost:5000/ask?q=<your-question>` 访问该 API。
+你可以在浏览器中通过`http://localhost:5000/ask?q=<your-question>`访问该`API`。
 
 这是一个很好的入门示例：
 
@@ -8518,7 +8143,11 @@ curl http://127.0.0.1:5000/ask?q=How%20many%20pets%20do%20I%20have%3F
 
 最后一个命令的输出将如下所示：
 
-```
+
+
+# 示例 1：JSON 数据
+
+```json
 {
   "global_context": [
     {
@@ -8551,7 +8180,7 @@ curl http://127.0.0.1:5000/ask?q=How%20many%20pets%20do%20I%20have%3F
 }
 ```
 
-## 示例 2：在语义搜索中使用 Weaviate 和 OpenAI
+# 示例 2：在语义搜索中使用 Weaviate 和 OpenAI
 
 在这个示例中，我们将使用 Weaviate 和 OpenAI 来构建一个语义搜索引擎。Weaviate 将存储数据以及表示数据的向量。OpenAI 将用于通过向量执行语义搜索。
 
@@ -8559,15 +8188,11 @@ curl http://127.0.0.1:5000/ask?q=How%20many%20pets%20do%20I%20have%3F
 
 CSV 文件包含以下列：
 
-*   “id”：数据条目的唯一标识符。
-
-*   “url”：维基百科页面的 URL。
-
-*   “title”：文章的标题。
-
-*   “text”：文章的内容。
-
-*   “content_vector”：内容的向量表示。
+*   `id`：数据条目的唯一标识符。
+*   `url`：维基百科页面的 URL。
+*   `title`：文章的标题。
+*   `text`：文章的内容。
+*   `content_vector`：内容的向量表示。
 
 请注意，向量化是使用 OpenAI 的 `text-embedding-ada-002` 模型完成的。
 
@@ -8585,7 +8210,7 @@ mkdir -p src/vector_db_semantic_search/app/data
 mkdir src/vector_db_semantic_search/weaviate
 ```
 
-下载数据集，解压它，并将文件保存在 `src/vector_db_semantic_search/app/data/data.csv` 下。
+下载数据集，解压它，并将文件保存在`src/vector_db_semantic_search/app/data/data.csv`下。
 
 或者，我建议下载数据集的一个子集，因为完整数据集相当大。下载、解压并导入 Weaviate 需要一些时间。你可以使用以下命令下载子集：
 
@@ -8600,11 +8225,11 @@ vector_database_wikipedia_articles_embedded/data.csv \
 src/vector_db_semantic_search/app/data/data.csv
 ```
 
-先前应用程序中的所有内容（包括 `Dockerfile` 和 `.env` 文件，以及 `docker-compose.yml` 文件和 `requirements.txt`）都将保持不变。唯一会改变的是 `app.py` 文件。
+先前应用程序中的所有内容（包括`Dockerfile`和`.env`文件，以及`docker-compose.yml`文件和`requirements.txt`）都将保持不变。唯一会改变的是`app.py`文件。
 
 在我们的应用程序中，我们需要创建模式：
 
-```
+```python
 article_class = {
     "class": weaviate_class_name,
     "description": 
@@ -8639,7 +8264,7 @@ article_class = {
 
 然后使用以下函数将数据导入 Weaviate：
 
-```
+```python
 def weaviate_import_data():
     # Counter to show progress on the console
     counter = 0
@@ -8698,7 +8323,7 @@ def weaviate_import_data():
 
 这是我们 API 的主要路由：
 
-```
+```python
 @app.route("/ask", methods=["GET"])
 def ask():
     question = request.args.get("q")
@@ -8712,9 +8337,9 @@ def ask():
     }
 ```
 
-当用户向 API 发送查询时，API 会将查询转发给 Weaviate 以检索最相似的文章。然后，它将响应返回给用户。这是通过 `weaviate_semantic_search` 函数实现的。
+当用户向 API 发送查询时，API 会将查询转发给 Weaviate 以检索最相似的文章。然后，它将响应返回给用户。这是通过`weaviate_semantic_search`函数实现的。
 
-```
+```python
 def weaviate_semantic_search(query):
     nearText = {
         "concepts": [query],
@@ -8741,11 +8366,9 @@ def weaviate_semantic_search(query):
     return result
 ```
 
-函数 `weaviate_semantic_search()` 旨在使用指定的查询在 Weaviate 数据库中执行语义搜索。
+函数`weaviate_semantic_search()`旨在使用指定的查询在 Weaviate 数据库中执行语义搜索。
 
-其核心是利用 Weaviate 的向量搜索能力来查找与输入查询语义相关的条目。通过构建一个 `nearText` 字典，将查询封装在 `concepts` 键下的列表中，它指导 Weaviate 评估数据库条目与提供的查询概念之间的语义接近度。
-
-
+其核心是利用 Weaviate 的向量搜索能力来查找与输入查询语义相关的条目。通过构建一个`nearText`字典，将查询封装在`concepts`键下的列表中，它指导 Weaviate 评估数据库条目与提供的查询概念之间的语义接近度。
 
 该函数请求匹配条目的`title`和`content`属性，以及一个标记为`distance`的附加信息。这个`distance`至关重要，因为它量化了每个返回条目在向量空间中与查询的接近程度，距离越低表示相似度越高。
 
@@ -8754,6 +8377,12 @@ def weaviate_semantic_search(query):
 在属性列表中包含`_additional {distance}`的选择特别有趣，因为它通过揭示搜索过程中计算的原始距离，提供了对语义搜索过程的洞察。这提供了一个透明的视角，让我们了解为什么某些条目被认为比其他条目更相关。
 
 让我们看看完整的`app.py`文件。将以下代码复制/粘贴到你的终端中以创建`app.py`文件：
+
+
+
+## 示例 2：使用 Weaviate 和 OpenAI 进行语义搜索
+
+首先，创建 `app.py` 文件：
 
 ```
 cat << EOF > src/vector_db_semantic_search/app/app.py
@@ -8960,8 +8589,6 @@ EOF
 
 例如，如果我们希望 OpenAI 以莎士比亚的风格重写一篇返回的文章，我们可以使用以下代码：
 
-
-
 ```
 prompt = """以莎士比亚的风格重写：
 {content}
@@ -9014,7 +8641,9 @@ mkdir -p src/vector_db_generative_search/app
 
 将以下代码复制/粘贴到你的终端以创建 `app.py` 文件：
 
-```
+
+
+```python
 cat << 'EOT' > src/vector_db_generative_search/app/app.py
 import weaviate, os, ast
 from flask import Flask, request
@@ -9170,14 +8799,14 @@ EOT
 
 现在，你可以构建 Docker 容器并启动应用程序：
 
-```
+```bash
 cd src/vector_db_generative_search
 docker-compose up --build
 ```
 
 你可以在浏览器中通过 `http://localhost:5000/ask?q=<your-question>` 访问 API。以下是一些示例供你开始：
 
-```
+```bash
 # 搜索查询：政治
 curl http://0.0.0.0:5000/ask?q=politics
 # 搜索查询：科学
@@ -9192,7 +8821,7 @@ curl http://0.0.0.0:5000/ask?q=cats
 
 在某些情况下，我们需要从 OpenAI 获得单个响应，但包含多个输入（在我们的例子中是文章）。例如，你可能希望从多篇文章中提取最重要的信息，并根据提取的信息生成一篇新文章。在这种情况下，你可以使用 `with_generate` 函数中的 `grouped_task` 参数：
 
-```
+```python
     response = weaviate_client.query.get(
         class_name=weaviate_class_name,
         properties=properties,
@@ -9207,15 +8836,13 @@ curl http://0.0.0.0:5000/ask?q=cats
 
 让我们看一个例子，我们要求 OpenAI 从 Weaviate 返回的一系列文章中提取讨论的主题列表。我们将使用以下提示词：
 
-```
+```python
 prompt = """提取这些文章中讨论的主题列表：
 {content}
 """
 ```
 
 这是新的代码：
-
-
 
 # 使用 Whisper 进行语音识别与翻译
 
@@ -9291,6 +8918,12 @@ prompt = """You are a helpful assistant. You are having a discussion with a user
 ```
 
 ## 应用代码
+
+
+
+# 使用 Weaviate 和 OpenAI 构建生成式搜索应用
+
+以下是一个完整的 Python 应用示例，展示了如何使用 Weaviate 和 OpenAI 构建一个生成式搜索应用。该应用从 CSV 文件导入数据，并通过语义搜索和生成式回答来响应用户查询。
 
 ```bash
 cat << 'EOT' > src/vector_db_generative_search/app/app.py
@@ -9449,8 +9082,8 @@ def ask():
 EOT
 ```
 
-
-
+| 模型 | 参数 | 需 GPU | 需 VRAM | 需磁盘 | 需 CPU |
+|------|------|-------|---------|--------|-------|
 | large | 1550 M | N/A | large | ~10 GB | 1x |
 
 Whisper 的性能因语言、模型大小、音频质量和模型版本的不同而有很大差异。
@@ -9645,7 +9278,15 @@ whisper -h
 
 让我们在 Python 脚本中使用 Whisper。
 
-```
+
+
+# 使用 Whisper 进行语音转文本
+
+## 使用本地 Whisper 模型
+
+首先，创建并运行一个 Python 脚本来转录音频文件：
+
+```bash
 cat << EOF > src/whisper/whisper_test.py
 import whisper
 
@@ -9674,7 +9315,7 @@ EOF
 
 然后执行脚本：
 
-```
+```bash
 python src/whisper/whisper_test.py
 ```
 
@@ -9682,7 +9323,7 @@ python src/whisper/whisper_test.py
 
 要翻译相同的文本，你可以使用以下脚本：
 
-```
+```bash
 cat << EOF > src/whisper/whisper_translate.py
 import whisper
 
@@ -9722,7 +9363,7 @@ EOF
 
 然后执行脚本：
 
-```
+```bash
 python src/whisper/whisper_translate.py
 ```
 
@@ -9733,20 +9374,13 @@ python src/whisper/whisper_translate.py
 OpenAI 也提供了 Whisper 的 REST API。你可以使用两个端点：
 
 *   一个用于转录：你可以用它将音频文件转录成多种语言的文本。
-
 *   一个用于翻译：你可以用它将音频文件翻译并转录成英语。
 
-OpenAI 将上传大小限制为 25MB，但这在未来可能会改变。你的音频文件应为以下格式之一：mp3、mp4、mpeg、mpga、m4a、wav 或 webm。
+OpenAI 将上传大小限制为 25MB，但这在未来可能会改变。你的音频文件应为以下格式之一：`mp3`、`mp4`、`mpeg`、`mpga`、`m4a`、`wav` 或 `webm`。
 
 ## 转录 API
 
-首先，激活你安装了 `openai` SDK 的虚拟环境：
-
-
-
-# 面向 Python 开发者的 OpenAI GPT：Whisper API
-
-## 转录 API
+首先，激活你安装了 `openai` SDK 的虚拟环境。
 
 我们在前面的章节中已经创建了`src/api.py`文件。我们将使用它来与 API 进行身份验证。以下是该文件的内容：
 
@@ -9848,9 +9482,7 @@ python src/translate.py
 
 ## 提高 Whisper 转录质量
 
-使用 Whisper 的一个挑战是它可能并不总是能准确地转录音频。
-
-这在音频质量较差时尤其明显。它也可能在处理不常见的单词、技术术语和专业词汇时遇到困难。
+使用 Whisper 的一个挑战是它可能并不总是能准确地转录音频。这在音频质量较差时尤其明显。它也可能在处理不常见的单词、技术术语和专业词汇时遇到困难。
 
 接下来，我们将探讨一些提高转录准确性的技巧。
 
@@ -10002,11 +9634,9 @@ python src/post_process.py
 
 ## 使用 OpenAI TTS 模型进行文本转语音
 
-OpenAI 的文本转语音（TTS）模型，即 TTS-1 和 TTS-1-HD，旨在将书面文本转换为听起来自然的语音音频。
+OpenAI 的文本转语音（TTS）模型，即 `TTS-1` 和 `TTS-1-HD`，旨在将书面文本转换为听起来自然的语音音频。
 
-TTS-1 模型专门针对实时文本转语音应用进行了优化，在性能和速度之间取得了平衡。这使其成为需要即时语音反馈的交互式用例的理想选择。
-
-
+`TTS-1`模型专门针对实时文本转语音应用进行了优化，在性能和速度之间取得了平衡。这使其成为需要即时语音反馈的交互式用例的理想选择。
 
 另一方面，`TTS-1-HD`变体专注于提供更高质量的音频输出。它适用于对清晰度、丰富度和整体音频保真度要求极高的场景。该模型变体尤其适用于内容创作、有声读物以及任何语音合成质量对用户体验有重大影响的应用。
 
@@ -10016,7 +9646,7 @@ TTS-1 模型专门针对实时文本转语音应用进行了优化，在性能�
 
 在`src/data/tts`目录中创建一个名为`speech.txt`的新文件，并写入以下文本：
 
-```
+```bash
 # 创建目录
 mkdir -p src/data/tts
 # 创建文本文件
@@ -10027,7 +9657,7 @@ EOF
 
 让我们看一个如何使用 OpenAI API 将文本转换为语音的示例。
 
-```
+```python
 # 认证
 from api import client
 import os
@@ -10067,8 +9697,11 @@ TTS 模型还支持以下语音角色：`alloy`、`echo`、`fable`、`onyx`、`n
 
 您也可以通过更改上面代码中的`voice_character`变量来聆听不同语音角色之间的差异。
 
-```
+
+
 # 认证
+
+```python
 from api import client
 import os
 
@@ -10113,16 +9746,14 @@ TTS 模型支持以下语言：南非荷兰语、阿拉伯语、亚美尼亚语�
 
 根据 OpenAI 的规定，您拥有生成音频的版权，并可将其用于任何目的。但是，您必须告知最终用户该音频是由 AI 生成的，而非真人。
 
-## 使用 OpenAI、Weaviate 和 AI 化身的自主 AI 对 AI 讨论
+# 使用 OpenAI、Weaviate 和 AI 化身的自主 AI 对 AI 讨论
 
 ## 生成音频文件
 
 本章是对前面章节的回顾，我们学习了以下主题：
 
 *   OpenAI 的 GPT 模型。
-
 *   OpenAI 的 TTS 模型。
-
 *   使用 OpenAI API 将上下文和知识集成到向量数据库中。
 
 这里的目标是使用 OpenAI 的模型和 Weaviate 构建一个自主的 AI 对 AI 讨论系统。我们在前面章节中使用的代码片段将保持不变，除了 API（Flask `app.py`文件）。
@@ -10157,7 +9788,7 @@ CLUSTER_HOSTNAME=node1
 
 在`app.py`文件中，我们将首先定义一些变量来存储 API 密钥和其他配置：
 
-```
+```python
 import weaviate, os
 from flask import Flask, session, request
 from openai import OpenAI
@@ -10202,9 +9833,7 @@ weaviate_client = weaviate.Client(
 
 接下来，我们将定义 Weaviate 类的模式：
 
-
-
-```
+```python
 schema = {
     "classes": [
         {
@@ -10276,9 +9905,15 @@ OpenAI GPT 负责生成用户和助手的响应。
 
 以下是主路由的代码：
 
+## 路由与核心逻辑
 
 
-### 路由与核心逻辑
+
+# 代码解析与排版
+
+## 主路由：`assistant_to_user`
+
+以下代码定义了一个 Flask 路由 `/chat`，用于处理用户与助手之间的对话请求。
 
 ```python
 @app.route("/chat", methods=["GET"])
@@ -10436,7 +10071,7 @@ def assistant_to_user():
     }, response_code
 ```
 
-### 辅助函数定义
+## 辅助函数定义
 
 接下来，我们需要定义代码中使用的函数，即`weaviate_save_data`、`generate_response`和`text_to_speech`。
 
@@ -10505,7 +10140,7 @@ def text_to_speech(
     response.stream_to_file(destination)
 ```
 
-### 初始化路由
+## 初始化路由
 
 我们还需要定义一个路由来创建模式并删除任何现有的会话和数据：
 
@@ -10534,9 +10169,7 @@ def init():
 
 此函数调用了另外两个函数：`weaviate_delete_data`和`weaviate_create_schema`。
 
-
-
-```
+```python
 def weaviate_create_schema():
     try:
         # Create the schema
@@ -10565,9 +10198,11 @@ def weaviate_delete_data():
         }, 500
 ```
 
-当我们组合所有代码时，就得到了以下的`app.py`文件：
+当我们组合所有代码时，就得到了以下的`app.py`文件。
 
 
+
+以下代码将完整的 Flask 应用写入 `src/vector_db_generative_search/app/app.py` 文件：
 
 ```
 cat << 'EOT' > src/vector_db_generative_search/app/app.py
@@ -10960,10 +10595,13 @@ EOT
 
 
 
+# 引言
 
 代码中定义的主要主题是“乔·拜登”。你可以随意将其修改为你选择的任何主题。你还可以灵活地更改角色的名称和个性。角色的声音也可以进行调整。
 
-要启动 Flask 应用和 Weaviate 服务器，请执行以下命令：
+# 启动应用
+
+要启动 `Flask` 应用和 `Weaviate` 服务器，请执行以下命令：
 
 ```
 docker-compose up --build
@@ -11015,7 +10653,7 @@ curl -X GET http://localhost:5000/chat?role=assistant
 }
 ```
 
-回复的音频文件存储在 "static" 目录中。
+回复的音频文件存储在 `static` 目录中。
 
 接下来，再次调用 `/chat` 路由以接收用户的回复：
 
@@ -11025,17 +10663,19 @@ curl -X GET http://localhost:5000/chat?role=user
 
 继续这个过程。
 
-在发送一定数量的消息后，一个角色会结束对话，随后另一个角色也会结束，标志着对话的完成。你现在可以收听 "static" 目录中的音频文件来听这段对话（按自然顺序播放音频文件：`0.mp3`、`1.mp3`、`2.mp3`……）。
+在发送一定数量的消息后，一个角色会结束对话，随后另一个角色也会结束，标志着对话的完成。你现在可以收听 `static` 目录中的音频文件来听这段对话（按自然顺序播放音频文件：`0.mp3`、`1.mp3`、`2.mp3`……）。
 
-## 使用 AI 头像模型
+# 使用 AI 头像模型
 
-这里的目标是创建一个可以用来可视化对话并使其更具吸引力的说话头像。有许多工具可以用来创建 AI 头像，例如 [Synthesia](https://www.synthesia.io/)、[Rosebud](https://rosebud.ai/) 和 [RunwayML](https://runwayml.com/)。这些工具使用 AI 模型来生成头像的面部表情和唇部动作。你可以通过它们的 API 与其中一些工具集成，这可以在 Flask 应用中完成。
+这里的目标是创建一个可以用来可视化对话并使其更具吸引力的说话头像。有许多工具可以用来创建 AI 头像，例如 [Synthesia](https://www.synthesia.io/)、[Rosebud](https://rosebud.ai/) 和 [RunwayML](https://runwayml.com/)。这些工具使用 AI 模型来生成头像的面部表情和唇部动作。你可以通过它们的 API 与其中一些工具集成，这可以在 `Flask` 应用中完成。
 
-另一个选择是使用像 [SadTalker](https://sadtalker.github.io/) 和 [DeepFaceLab](https://github.com/iperov/DeepFaceLab) 这样的开源工具来制作深度伪造视频。在我们的示例中，我们将使用 SadTalker 来创建说话头像。
+另一个选择是使用像 [SadTalker](https://sadtalker.github.io/) 和 [DeepFaceLab](https://github.com/iperov/DeepFaceLab) 这样的开源工具来制作深度伪造视频。在我们的示例中，我们将使用 `SadTalker` 来创建说话头像。
+
+## 安装必要的包
 
 让我们从安装必要的包开始。
 
-首先，创建一个 Python 3.8 虚拟环境：
+首先，创建一个 `Python 3.8` 虚拟环境：
 
 ```
 mkvirtualenv -p python3.8 ai_avatar
@@ -11062,19 +10702,14 @@ pip install -r requirements.txt
 bash scripts/download_models.sh
 ```
 
-如果你使用的是 Windows，请遵循以下说明：
+如果你使用的是 `Windows`，请遵循以下说明：
 
-*   安装 Python 3.8 并确保将其添加到系统的 PATH 中。
-
-*   安装 Git。
-
-*   安装 FFmpeg，按照[此教程](https://www.wikihow.com/Install-FFmpeg-on-Windows)操作。
-
-*   通过执行 `git clone https://github.com/Winfredy/SadTalker.git` 下载 SadTalker 仓库。
-
-*   从[此 Google Drive](https://drive.google.com/file/d/1gwWh45pF7aelNP_P78uDJL8Sycep-K7j/view?usp=sharing) 下载检查点和 GFPGAN 模型。
-
-*   从 Windows 资源管理器以普通非管理员用户身份运行 `start.bat`，一个 [Gradio 驱动的](https://www.gradio.app/) WebUI 演示将会启动。
+* 安装 `Python 3.8` 并确保将其添加到系统的 `PATH` 中。
+* 安装 `Git`。
+* 安装 `FFmpeg`，按照[此教程](https://www.wikihow.com/Install-FFmpeg-on-Windows)操作。
+* 通过执行 `git clone https://github.com/Winfredy/SadTalker.git` 下载 `SadTalker` 仓库。
+* 从[此 Google Drive](https://drive.google.com/file/d/1gwWh45pF7aelNP_P78uDJL8Sycep-K7j/view?usp=sharing) 下载检查点和 `GFPGAN` 模型。
+* 从 `Windows` 资源管理器以普通非管理员用户身份运行 `start.bat`，一个 [Gradio 驱动的](https://www.gradio.app/) `WebUI` 演示将会启动。
 
 我建议查阅官方的 [SadTalker 文档](https://github.com/OpenTalker/SadTalker)以深入了解安装过程。
 
@@ -11114,7 +10749,9 @@ bash scripts/download_models.sh
     └── Dockerfile.weaviate
 ```
 
-对于头像，你可以使用任何在线工具为用户和助手生成两个不同的图像。或者，你可以从 "SadTalker" 仓库中复制图像。一些图像可以在 "SadTalker/examples/source_image" 目录中找到。
+## 生成头像图像
+
+对于头像，你可以使用任何在线工具为用户和助手生成两个不同的图像。或者，你可以从 `SadTalker` 仓库中复制图像。一些图像可以在 `SadTalker/examples/source_image` 目录中找到。
 
 例如：
 
@@ -11151,7 +10788,7 @@ SadTalker/inference.py \
 
 以此类推。
 
-你可以使用脚本来自动化这个过程（假设你使用的是 Linux 并且有 10 个音频文件）：
+你可以使用脚本来自动化这个过程（假设你使用的是 `Linux` 并且有 10 个音频文件）：
 
 ```bash
 #!/bin/bash
@@ -11175,25 +10812,22 @@ for i in {1..10..2}; do
 done
 ```
 
-结果将是每个音频文件对应一个视频文件，保存在 "static" 目录中。
+结果将是每个音频文件对应一个视频文件，保存在 `static` 目录中。
 
-## 下一步是什么？
+# 下一步是什么？
 
-在本章中，我们学习了如何使用 OpenAI 的模型和 Weaviate 创建一个自主的 AI 对 AI 讨论系统。我们还学习了如何使用 AI 头像来可视化对话并使其更具吸引力。我们使用了 SadTalker 来创建说话头像，但你也可以使用其他工具，如 Synthesia、Rosebud 或 RunwayML。你也可以使用像 SadTalker 和 DeepFaceLab 这样的开源工具来制作深度伪造视频。
+在本章中，我们学习了如何使用 `OpenAI` 的模型和 `Weaviate` 创建一个自主的 AI 对 AI 讨论系统。我们还学习了如何使用 AI 头像来可视化对话并使其更具吸引力。我们使用了 `SadTalker` 来创建说话头像，但你也可以使用其他工具，如 `Synthesia`、`Rosebud` 或 `RunwayML`。你也可以使用像 `SadTalker` 和 `DeepFaceLab` 这样的开源工具来制作深度伪造视频。
 
-
-
-
-作为下一步，为了巩固你的理解和技能，你可以实现一个 AutoGPT 应用程序，用户可以输入一个主题，该应用程序将生成两个以上 AI 代理之间的对话，每个代理代表该主题的不同观点或专业知识。这些 AI 代理可以模拟小组讨论，提供多样化的见解、论点和视角。例如，在关于气候变化的讨论中，一个代理可以代表环境科学家，另一个代表经济学家，第三个可以是政策制定者。对话将根据输入的主题展开，每个 AI 代理根据其指定的角色进行贡献，从而对该主题进行多方面的探索。
+作为下一步，为了巩固你的理解和技能，你可以实现一个 `AutoGPT` 应用程序，用户可以输入一个主题，该应用程序将生成两个以上 AI 代理之间的对话，每个代理代表该主题的不同观点或专业知识。这些 AI 代理可以模拟小组讨论，提供多样化的见解、论点和视角。例如，在关于气候变化的讨论中，一个代理可以代表环境科学家，另一个代表经济学家，第三个可以是政策制定者。对话将根据输入的主题展开，每个 AI 代理根据其指定的角色进行贡献，从而对该主题进行多方面的探索。
 
 # 后记
 
-感谢你花时间探索 OpenAI 生态系统。我相信，这段穿越 AI/ML 前沿领域的旅程，聚焦于 OpenAI API 及其配套的工具和技术套件，是富有成效的。
+感谢你花时间探索 `OpenAI` 生态系统。我相信，这段穿越 AI/ML 前沿领域的旅程，聚焦于 `OpenAI API` 及其配套的工具和技术套件，是富有成效的。
 
-GPT 模型代表了我们与自然语言交互方式的重大技术转变，标志着 AI 应用开发领域的一次真正变革。
+`GPT` 模型代表了我们与自然语言交互方式的重大技术转变，标志着 AI 应用开发领域的一次真正变革。
 
-GPT 模型的独特能力及其在适当 AI 框架架构内的潜在应用，使其成为任何工具包中不可或缺的补充。这个工具有可能提供所需的杠杆作用，以推动当前 AI 的边界。
+`GPT` 模型的独特能力及其在适当 AI 框架架构内的潜在应用，使其成为任何工具包中不可或缺的补充。这个工具有可能提供所需的杠杆作用，以推动当前 AI 的边界。
 
-通过加入我的开发者社区[www.faun.dev/join](http://www.faun.dev/join)，保持联系并随时了解 Python 和 AI/ML 生态系统的所有最新发展。订阅者每周会收到一份新闻通讯，将精选的最佳读物直接发送到他们的收件箱。这些新闻通讯汇集了 AI 和软件工程社区专家分享的智慧。不要错过这个机会，随时掌握 AI 和软件工程领域不断演变的趋势。
+通过加入我的开发者社区[www.faun.dev/join](http://www.faun.dev/join)，保持联系并随时了解 `Python` 和 AI/ML 生态系统的所有最新发展。订阅者每周会收到一份新闻通讯，将精选的最佳读物直接发送到他们的收件箱。这些新闻通讯汇集了 AI 和软件工程社区专家分享的智慧。不要错过这个机会，随时掌握 AI 和软件工程领域不断演变的趋势。
 
 我很高兴能与你一同踏上这段旅程，并期待与你分享更多见解。请随时与我分享你的感想和反馈。我热切期待收到你的来信，并进行有意义的对话。

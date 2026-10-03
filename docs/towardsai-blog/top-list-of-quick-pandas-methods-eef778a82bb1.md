@@ -1,8 +1,9 @@
+
 # 快速熊猫方法排行榜
 
 > 原文：<https://pub.towardsai.net/top-list-of-quick-pandas-methods-eef778a82bb1?source=collection_archive---------2----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
 ## 用这些有用的技巧节省你的时间
 
@@ -10,7 +11,7 @@
 
 ![](img/8f0236e0da8741890e92eccd7f126a4f.png)
 
-照片由[锡德·巴拉钱德朗](https://unsplash.com/@itookthose?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
+照片由锡德·巴拉钱德朗在 Unsplash 上拍摄
 
 让我从创建一个数据集开始，我将用许多不同的方式编辑它
 
@@ -58,7 +59,7 @@ df
 
 # 编辑整个数据集
 
-这绝对是我最喜欢的功能。使用 apply 和 lambda 函数，我可以根据我的指令编辑数据集中的所有信息。
+这绝对是我最喜欢的功能。使用 `apply` 和 `lambda` 函数，我可以根据我的指令编辑数据集中的所有信息。
 
 例如，我想向半径列添加两倍的权重值。
 
@@ -89,7 +90,7 @@ row
 
 ![](img/b4961661329250ee2ed262174de4841f.png)
 
-现在，我可以应用于 DataFrame 的所有设置和方法都无效了，因为它本质上表现得像一个 NumPy 数组。
+现在，我可以应用于 `DataFrame` 的所有设置和方法都无效了，因为它本质上表现得像一个 `NumPy` 数组。
 
 ```
 row = pd.DataFrame(df['radius'])
@@ -98,7 +99,7 @@ row
 
 ![](img/a2e514c0ec0e34b2cb0498dc4c7f12f9.png)
 
-如您所见，您可以将单个列(系列)转换回 DataFrame。
+如您所见，您可以将单个列(系列)转换回 `DataFrame`。
 
 # 制作数据集的副本
 
@@ -109,7 +110,7 @@ a = df
 a
 ```
 
-我不会修改 a 的元素:
+我不会修改 `a` 的元素:
 
 ```
 a['color'][0] = 'black'
@@ -118,7 +119,7 @@ a
 
 ![](img/866d33c07f2281521b250cf122416ae6.png)
 
-但是，如果我们看一下 df，我们没有直接编辑:
+但是，如果我们看一下 `df`，我们没有直接编辑:
 
 ```
 df
@@ -126,7 +127,7 @@ df
 
 ![](img/e8120e135c0b431299ee16b46cf8e8ce.png)
 
-我们可以看到两个数据集都被修改了。这是因为 Pandas 通过向新变量分配引用来工作。
+我们可以看到两个数据集都被修改了。这是因为 `Pandas` 通过向新变量分配引用来工作。
 
 要解决这个问题:
 

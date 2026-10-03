@@ -1,8 +1,7 @@
-# 实验 11.X mnist 卷积神经网络 低内存
 
-# 实验 11.X mnist 卷积神经网络 低内存
+# 实验 11.X MNIST 卷积神经网络 低内存
 
-```
+```python
 # Lab 10 MNIST and Deep learning CNN
 import tensorflow as tf
 import random
@@ -186,5 +185,5 @@ Epoch: 0014 cost = 0.023604777
 Epoch: 0015 cost = 0.024607201
 Learning Finished!
 Accuracy: 0.9938
-''' 
+'''
 ```

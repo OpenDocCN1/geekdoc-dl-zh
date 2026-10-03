@@ -1,3 +1,4 @@
+
 # Google 如何生成摘要？
 
 > 原文：<https://pub.towardsai.net/how-does-google-generate-summaries-b7c24687a032?source=collection_archive---------2----------------------->
@@ -29,6 +30,7 @@
 该模型需要实现两件事:
 
 1.  理解文档中的文本称为自然语言理解。
+
 2.  使用自然语言生成连贯的句子。或者换句话说，执行自然语言生成。
 
 但是你怎么能做到呢
@@ -68,7 +70,11 @@ GPT-3 适用于小输入，如问题回答任务，但同样的架构无法有�
 ## 参考
 
 谷歌的博文:[https://ai . Google blog . com/2022/03/auto-generated-summaries-in-Google-docs . html](https://ai.googleblog.com/2022/03/auto-generated-summaries-in-google-docs.html)
+
 GPT-3 视频:[https://youtu.be/gDDnTZchKec](https://youtu.be/gDDnTZchKec)关注视频:[https://youtu.be/QcCJJOLCeJQ](https://youtu.be/QcCJJOLCeJQ)rnn 是什么？:
+
 [1]张，j .，赵，y .，萨利赫，m .，刘，p .，2020 年 11 月。Pegasus:用提取的间隔句进行抽象摘要的预训练。在*机器学习国际会议*(第 11328–11339 页)。PMLR。
+
 [2]陈，M.X .，菲拉特，o .，巴普纳，a .，约翰逊，m .，马切里，w .，福斯特，g .，琼斯，l .，帕马尔，n .，舒斯特，m .，陈，z .，吴，y .，2018。两全其美:结合神经机器翻译的最新进展。 *arXiv 预印本 arXiv:1804.09849* 。
+
 我的简讯(每周向您的电子邮件解释一个新的人工智能应用！):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)

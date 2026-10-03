@@ -1,3 +1,5 @@
+
+
 # 解释了 k 倍交叉验证
 
 > 原文：<https://pub.towardsai.net/k-fold-cross-validation-explained-ec99bec8e2b6?source=collection_archive---------3----------------------->
@@ -20,7 +22,7 @@ k 倍交叉验证
 
 ## 训练/测试分割
 
-Scikit-Learn 的`[**train_test_split**](https://scikit-learn.org/0.17/modules/generated/sklearn.cross_validation.train_test_split.html#sklearn.cross_validation.train_test_split)`函数用于对两组数据进行随机划分，从而保持随机性，如有必要，还保持每组结果的比例。
+Scikit-Learn 的`train_test_split`函数用于对两组数据进行随机划分，从而保持随机性，如有必要，还保持每组结果的比例。
 
 然而，在机器学习中，自动生成的模型需要研究人员进行一些优化(如 SVM 算法中的 C 参数)。对于这种优化，算法需要“看到”测试集中的一些数据，以便知道如何优化模型。
 
@@ -35,11 +37,15 @@ Scikit-Learn 的`[**train_test_split**](https://scikit-learn.org/0.17/modules/ge
 交叉验证是一种在数据有限时使用的技术，它将数据重新用于训练和测试集。一种交叉验证方法中的 K-Fold，它将数据分成随机选择的 K 个子样本，然后使用 k-1 个样本进行训练，1 个样本进行测试。例如，如果我们选择 5 倍，在有 100 个条目的数据集中，我们的机器将生成 5 个子样本，每个子样本有 20 个条目。姑且称之为:
 
 ```
-Dataset n=100**#Generate 5-fold samples:**S1 (n=20)
+Dataset n=100
+#Generate 5-fold samples:
+S1 (n=20)
 S2 (n=20)
 S3 (n=20)
 S4 (n=20)
-S5 (n=20)**#Train and evaluate model:**K1:
+S5 (n=20)
+#Train and evaluate model:
+K1:
 Train with: S2+S3+S4+S5 (n=80)
 Test: S1 (n=20)
 K2:
@@ -53,8 +59,9 @@ Train with: S1+S2+S3+S5 (n=80)
 Test: S4 (n=20)
 K5:
 Train with: S1+S2+S3+S4 (n=80)
-Test: S5 (n=20)**#Overall accuracy:**
-Test accuracy: (test **S1** + test **S2** + test **S3** + test **S4** + test **S5**)**/5**
+Test: S5 (n=20)
+#Overall accuracy:
+Test accuracy: (test S1 + test S2 + test S3 + test S4 + test S5)/5
 ```
 
 对于我所解释的，一个直观的解释是:
@@ -65,15 +72,17 @@ Test accuracy: (test **S1** + test **S2** + test **S3** + test **S4** + test **S
 
 ![](img/776297acfbbde58c8a2bef274aa758be.png)
 
-[https://pub . toward sai . net/support-vector-machine-SVM-for-binary-and-multi-class-class-class-class ification-hands-on-with-sci kit-learn-29 cdbe 5 CB 90 e](/support-vector-machine-svm-for-binary-and-multiclass-classification-hands-on-with-scikit-learn-29cdbe5cb90e)
+[https://pub . toward sai . net/support-vector-machine-SVM-for-binary-and-multi-class-class-class ification-hands-on-with-sci kit-learn-29 cdbe 5 CB 90 e](/support-vector-machine-svm-for-binary-and-multiclass-classification-hands-on-with-scikit-learn-29cdbe5cb90e)
 
 与任何其他项目一样，我们从导入必要的库开始:
 
 ```
 import numpy as np
-import pandas as pdfrom sklearn.model_selection import StratifiedKFold
+import pandas as pd
+from sklearn.model_selection import StratifiedKFold
 from sklearn.naive_bayes import MultinomialNB
-from sklearn.model_selection import cross_val_scorefrom yellowbrick.datasets import load_occupancy
+from sklearn.model_selection import cross_val_score
+from yellowbrick.datasets import load_occupancy
 from yellowbrick.model_selection import CVScores
 ```
 
@@ -135,3 +144,4 @@ visualizer.show()
 否则如果:你想了解更多，你可以通过[我的推荐链接](https://cdanielaam.medium.com/membership)订阅媒体会员。它不会花你更多的钱，但会支付我一杯咖啡。
 
 Else:谢谢！
+

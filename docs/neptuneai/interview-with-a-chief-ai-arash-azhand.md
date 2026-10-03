@@ -1,18 +1,19 @@
-# 采访首席人工智能科学家:阿拉什·阿兹汉德
+
+# 采访首席人工智能科学家：阿拉什·阿兹汉德
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/interview-with-a-chief-ai-arash-azhand>
 
 不久前，我有机会采访了一位伟大的人工智能研究人员和 Lindera 的首席人工智能科学家 Arash Azhand。
 
-我们讨论了:
+我们讨论了：
 
-*   他在 Lindera 工作背后的人工智能技术
-*   他的职业道路
-*   如何成为一名以研究为中心的科学家
-*   如何成为一名优秀的领导者
-*   为什么从商业角度研究人工智能很重要
+- 他在 Lindera 工作背后的人工智能技术
+- 他的职业道路
+- 如何成为一名以研究为中心的科学家
+- 如何成为一名优秀的领导者
+- 为什么从商业角度研究人工智能很重要
 
-以下是我们对话的完整视频:
+以下是我们对话的完整视频：
 
 [https://web.archive.org/web/20221206004658if_/https://www.youtube.com/embed/ULklVy3k8JU?feature=oembed](https://web.archive.org/web/20221206004658if_/https://www.youtube.com/embed/ULklVy3k8JU?feature=oembed)
 
@@ -38,10 +39,10 @@
 
 Lindera 的整个团队目前大约有 30 人。它包含几个独立的团队。
 
-*   我们有一个**销售团队**以及我们的首席执行官和首席财务官，他们正在努力向客户推广我们的产品技术。
-*   我们有一个**客户成功团队**。客户成功团队的关键成员会去客户那里展示产品，提供帮助和服务，并尝试获得他们的反馈，以便我们改进产品。
-*   然后，我们有一个开发前端和后端系统以及应用程序的 IT 团队。核心是数据科学，这实际上是我的职责范围。
-*   我和我的团队目前有六个人，我们开发这些核心人工智能技术。我们为计算机视觉算法、建议以及步态参数计算开发算法。
+- 我们有一个**销售团队**以及我们的首席执行官和首席财务官，他们正在努力向客户推广我们的产品技术。
+- 我们有一个**客户成功团队**。客户成功团队的关键成员会去客户那里展示产品，提供帮助和服务，并尝试获得他们的反馈，以便我们改进产品。
+- 然后，我们有一个开发前端和后端系统以及应用程序的 IT 团队。核心是数据科学，这实际上是我的职责范围。
+- 我和我的团队目前有六个人，我们开发这些核心人工智能技术。我们为计算机视觉算法、建议以及步态参数计算开发算法。
 
 > 我们在数据科学领域的主要关注点是研究和开发。
 
@@ -59,7 +60,7 @@ Lindera 的整个团队目前大约有 30 人。它包含几个独立的团队�
 
 ## 你是怎么从这里转到林达工作的？
 
-我读了博士，然后做了两年博士后。在博士后研究中，我对晶体的形成做了一些非常有趣的研究，晶体不是有机的(所以不是生命系统)，但仍然类似于生命系统。它们有曲率，但仍然是无机物。我在这些晶体上做了一些实验和模拟。在这期间，我只是想着我以后要做什么。我会去学术界吗？还是我会步出学术界，走向工业界？我的决定实际上是去这个行业，因为我看到了更多做研究的机会。我对人工智能话题非常感兴趣。
+我读了博士，然后做了两年博士后。在博士后研究中，我对晶体的形成做了一些非常有趣的研究，晶体不是有机的（所以不是生命系统），但仍然类似于生命系统。它们有曲率，但仍然是无机物。我在这些晶体上做了一些实验和模拟。在这期间，我只是想着我以后要做什么。我会去学术界吗？还是我会步出学术界，走向工业界？我的决定实际上是去这个行业，因为我看到了更多做研究的机会。我对人工智能话题非常感兴趣。
 
 > 我最感兴趣的系统之一，也许是最感兴趣的，是人脑。
 
@@ -97,7 +98,7 @@ Lindera 的整个团队目前大约有 30 人。它包含几个独立的团队�
 
 ## 对于首席数据科学职位来说，很大一部分工作是与企业沟通，并为人们提供基础架构、数据访问或法律信息。这也是你的案子吗？
 
-是的。我在 Lindera 做了一年的普通数据科学家，之后，我有一段时间(2-3 个月)去做首席人工智能。那段时间，我逐渐从这个研发部分的工作中退了出来。我慢慢地把这些领域的任务交给了我的团队成员，并承担了整体的战略发展和沟通。因此，我是数据科学团队、业务和客户之间的一种纽带。
+是的。我在 Lindera 做了一年的普通数据科学家，之后，我有一段时间（2-3 个月）去做首席人工智能。那段时间，我逐渐从这个研发部分的工作中退了出来。我慢慢地把这些领域的任务交给了我的团队成员，并承担了整体的战略发展和沟通。因此，我是数据科学团队、业务和客户之间的一种纽带。
 
 > 我是数据科学团队、业务和客户之间的纽带。
 
@@ -125,7 +126,7 @@ Lindera 的整个团队目前大约有 30 人。它包含几个独立的团队�
 
 作为一名普通的数据科学家，你每天或每周完成你的任务，完成它，然后记录你的解决方案，一切都很好。但是从领导的角度来看，你还必须具备某种预见能力。客户和企业都有需求。因此，你有一个时间框架向客户交付产品。你必须能够理解你的团队的力量是什么，他们能做什么，如果这个交付时间窗口是可行的。这可能是最困难的事情之一，我不能肯定地说我在上面。所以，时间会证明我做得对不对。
 
-我们在这里称之为决策智能，这是数据科学领域的一个新学科(有人称之为机器学习++或数据科学++)，它只是从另一个角度看待所有的东西。
+我们在这里称之为决策智能，这是数据科学领域的一个新学科（有人称之为机器学习++或数据科学++），它只是从另一个角度看待所有的东西。
 
 > 它不是将数据和人工智能放在第一位，而是从“问题是什么，以及必须从业务和客户方面做出哪些决定”这样的问题出发
 
@@ -139,7 +140,7 @@ Lindera 的整个团队目前大约有 30 人。它包含几个独立的团队�
 
 书籍是有帮助的——我读过一些关于敏捷编程领域的书，一些关于如何区分任务优先级的书。但我认为对我帮助最大的是和其他有这种经历的人交谈。我必须放弃这种认为自己必须完美的焦虑，开始寻求帮助。这听起来很琐碎，但可能是最困难的事情之一。记住我没有义务自己解决所有的问题。
 
-此外，从领导力的角度来看，给你的团队留下这样的印象非常重要:他们可以随时向你或其他团队成员寻求帮助。当团队中有一种竞争的环境时，灾难就来了。所以你必须向你的团队展示他们可以一起工作。
+此外，从领导力的角度来看，给你的团队留下这样的印象非常重要：他们可以随时向你或其他团队成员寻求帮助。当团队中有一种竞争的环境时，灾难就来了。所以你必须向你的团队展示他们可以一起工作。
 
 ## 您是否有任何方法或系统来促进团队中的讨论和帮助交流？
 
@@ -149,14 +150,14 @@ Lindera 的整个团队目前大约有 30 人。它包含几个独立的团队�
 
 ## 关于如何在职业生涯中取得进步并获得更好的体验，你会给初级或普通数据科学家哪三条建议？
 
-*   一、**整体分析公司**，还要数据科学。仔细观察团队结构。有什么样的数据科学带头人？他们给你进步的空间了吗？是否有专业知识多样化的人？他们如何对待你和其他团队成员？
-*   我想给更多以研究为中心的数据科学家的下一个主要建议是，像我这样来自数学或物理领域的科学家,**学习硬技能的强化课程**,比如特定的编程课程。精通工艺——建筑设计和图书馆很有帮助。这就像说一种语言，可以让你更好地与人交流。当你对手艺非常熟练时，你的大脑将会有创造的自由。例如，我认识到，当我没有那种手艺时，我失去了很多时间和创造力。
-*   下一个主要建议也是**看看公司和它的学习环境**。他们是否为你提供了学习和成长的空间，或者只是我所说的，更多的是数据工程，只是推动数据。
-*   最后，与第一条相关的另一条建议是**分析团队结构**。当团队中有数据工程师，也许还有一些开发人员时，这给了数据科学家很大的自由。
+- 一、**整体分析公司**，还要数据科学。仔细观察团队结构。有什么样的数据科学带头人？他们给你进步的空间了吗？是否有专业知识多样化的人？他们如何对待你和其他团队成员？
+- 我想给更多以研究为中心的数据科学家的下一个主要建议是，像我这样来自数学或物理领域的科学家，**学习硬技能的强化课程**，比如特定的编程课程。精通工艺——建筑设计和图书馆很有帮助。这就像说一种语言，可以让你更好地与人交流。当你对手艺非常熟练时，你的大脑将会有创造的自由。例如，我认识到，当我没有那种手艺时，我失去了很多时间和创造力。
+- 下一个主要建议也是**看看公司和它的学习环境**。他们是否为你提供了学习和成长的空间，或者只是我所说的，更多的是数据工程，只是推动数据。
+- 最后，与第一条相关的另一条建议是**分析团队结构**。当团队中有数据工程师，也许还有一些开发人员时，这给了数据科学家很大的自由。
 
 ## 你有什么书籍、资源、博客或播客可以推荐吗？
 
-我可以肯定地推荐一件事，可能大多数实际上是从业者的数据科学家已经知道了，那就是媒体博客和走向数据科学博客(它是媒体的一部分)。从去年开始，我决定付费成为中等会员，我真的很喜欢它。我试着阅读关于新奇事物的有趣文章。
+我可以肯定地推荐一件事，可能大多数实际上是从业者的数据科学家已经知道了，那就是媒体博客和走向数据科学博客（它是媒体的一部分）。从去年开始，我决定付费成为中等会员，我真的很喜欢它。我试着阅读关于新奇事物的有趣文章。
 
 还有书籍——对我个人来说，最有价值的是普通书籍，而不是专业书籍。更深入人工智能哲学、神经科学的一般人工智能书籍。
 
@@ -168,33 +169,50 @@ Lindera 的整个团队目前大约有 30 人。它包含几个独立的团队�
 
 ## Arash Azhand 分享的有趣文章和资源
 
-### 这里有一些关于零起点学习的东西(ZSL):
+### 这里有一些关于零起点学习的东西（ZSL）：
 
-1.  关于 ZSL 及其应用的介绍文章:[https://towards data science . com/applications-of-Zero-shot-learning-f65bb 232963 f](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/applications-of-zero-shot-learning-f65bb232963f)“**Zero-shot learning**指的是机器学习的一个特定用例(*以及深度学习*)，在这种情况下，您希望模型基于很少甚至没有*标记为*的示例对数据进行分类，这意味着动态分类。”
-2.  另一篇关于一项最新研究贡献的文章:[https://medium . com/@ Ali tech _ 2017/from-zero-to-hero-shaking-up-the-field of zero-shot-learning-c 43208 f 71332](https://web.archive.org/web/20221206004658/https://medium.com/@alitech_2017/from-zero-to-hero-shaking-up-the-field-of-zero-shot-learning-c43208f71332)“zero-shot learning 是指机器学习如何在没有任何标记的训练数据帮助分类的情况下识别图像中的对象的过程。”
-3.  马克斯·普朗克研究小组致力于 ZSL，在该领域开展了一些最伟大的工作:[https://www . MPI-INF . mpg . de/departments/computer-vision-and-machine-learning/Research/zero-shot-learning/zero-shot-learning-the-good-the-bad-and-the-ught/](https://web.archive.org/web/20221206004658/https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/research/zero-shot-learning/zero-shot-learning-the-good-the-bad-and-the-ugly/)
-4.  …还有他们最好的论文之一:
-    [https://arxiv.org/pdf/1903.10132.pdf](https://web.archive.org/web/20221206004658/https://arxiv.org/pdf/1903.10132.pdf)
+1. 关于 ZSL 及其应用的介绍文章：[https://towards data science . com/applications-of-Zero-shot-learning-f65bb 232963 f](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/applications-of-zero-shot-learning-f65bb232963f)“**Zero-shot learning**指的是机器学习的一个特定用例（*以及深度学习*），在这种情况下，您希望模型基于很少甚至没有*标记为*的示例对数据进行分类，这意味着动态分类。”
 
-### **决策智能领域介绍(数据科学 plus plus):**
+2. 另一篇关于一项最新研究贡献的文章：[https://medium . com/@ Ali tech _ 2017/from-zero-to-hero-shaking-up-the-field of zero-shot-learning-c 43208 f 71332](https://web.archive.org/web/20221206004658/https://medium.com/@alitech_2017/from-zero-to-hero-shaking-up-the-field-of-zero-shot-learning-c43208f71332)“zero-shot learning 是指机器学习如何在没有任何标记的训练数据帮助分类的情况下识别图像中的对象的过程。”
 
-1.  Cassie Kozyrkov(谷歌首席决策智能科学家)的介绍文章:[https://towards data science . com/introduction-to-Decision-Intelligence-5d 147 ddab 767](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/introduction-to-decision-intelligence-5d147ddab767)“想知道在大草原上躲避狮子的心理与负责任的人工智能领导和设计数据仓库的挑战有什么共同点吗？欢迎来到决策智能！”
-2.  凯西·科济尔科夫的演讲题目:[https://www.youtube.com/watch?v=bCjMhZZYlP4](https://web.archive.org/web/20221206004658/https://www.youtube.com/watch?v=bCjMhZZYlP4)
-3.  Cassie Kozyrkov 的博客文章“数据科学到底是什么？”[https://hacker noon . com/data-science-EB 1237 D8 CB 37](https://web.archive.org/web/20221206004658/https://hackernoon.com/what-on-earth-is-data-science-eb1237d8cb37)
+3. 马克斯·普朗克研究小组致力于 ZSL，在该领域开展了一些最伟大的工作：[https://www . MPI-INF . mpg . de/departments/computer-vision-and-machine-learning/Research/zero-shot-learning/zero-shot-learning-the-good-the-bad-and-the-ught/](https://web.archive.org/web/20221206004658/https://www.mpi-inf.mpg.de/departments/computer-vision-and-machine-learning/research/zero-shot-learning/zero-shot-learning-the-good-the-bad-and-the-ugly/)
 
-### **一种更好地理解神经元网络中深度学习的新理论，基于 Shannon 的经典信息论，称为信息瓶颈“深度学习理论:**
+4. …还有他们最好的论文之一：
 
-1.  Quanta 杂志上关于它的文章:[https://www . Quanta Magazine . org/new-theory-cracks-open-the-black-box-of-deep-learning-2017 09 21/](https://web.archive.org/web/20221206004658/https://www.quantamagazine.org/new-theory-cracks-open-the-black-box-of-deep-learning-20170921/)“一个被称为“信息瓶颈”的新想法正在帮助解释当今人工智能算法令人困惑的成功——也可能解释人类大脑是如何学习的。”
-2.  我自己关于“信息瓶颈”理论的博客文章，最近作为我们自己的 Lindera AI 博客的第一篇文章写的:“**进入黑盒的观点——理解深度学习的信息论方法**”[https://www . Lindera . de/2020/03/05/A-View-into-the-Black-Box-An-Information-Theory-Approach-to-Understand-Learning/](https://web.archive.org/web/20221206004658/https://www.lindera.de/2020/03/05/a-view-into-the-black-box-an-information-theoretic-approach-to-understand-deep-learning/)
+   [https://arxiv.org/pdf/1903.10132.pdf](https://web.archive.org/web/20221206004658/https://arxiv.org/pdf/1903.10132.pdf)
 
-### **Manuel Brenner 从神经科学角度发表的一系列非常有趣的媒体文章:**
+### **决策智能领域介绍（数据科学 plus plus）：**
 
-1.  博客文章“我们如何从大脑中学习，以了解大脑如何学习”:[https://towards data science . com/How-We-Can-Learn-from-The-Learn-How-The-Brain-Learn-2b 81286 a1 a7b](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/how-we-can-learn-from-the-brain-to-learn-how-the-brain-learns-2b81286a1a7b)
-2.  博客文章《为什么智能可能比我们想象的简单》:[https://towards data science . com/Why-Intelligence-may-be-simple-than-we-think-1d 3d 7 feb 5d 34](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/why-intelligence-might-be-simpler-than-we-think-1d3d7feb5d34)
-3.  博客文章“自由意志的热力学”:[https://medium . com/@ manuel _ Brenner/The-热力学-of-free-will-940cacd02401](https://web.archive.org/web/20221206004658/https://medium.com/@manuel_brenner/the-thermodynamics-of-free-will-940cacd02401)
-4.  博客文章“贝叶斯大脑假说”:[https://towards data science . com/The-Bayesian-Brain-Hypothesis-35b 98847 d331](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/the-bayesian-brain-hypothesis-35b98847d331)
-5.  博客文章“思想的几何学”:[https://towardsdatascience . com/The-Geometry-of-think-700047775956](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/the-geometry-of-thought-700047775956)
 
-### 最后但同样重要的是，卡尔·弗里斯顿教授的作品
 
-也许是当今最著名的神经科学家之一，他发展了自由能原理作为人类智力和思想的驱动力。Manuel Brenner 在上述文章中也介绍了他的一些工作。但这里也有一篇他自己写的关于 Aeon 的文章:“思维-时间的数学——意识不是一个事物而是一个推理过程”[https://Aeon . co/essays/意识不是一个事物而是一个推理过程](https://web.archive.org/web/20221206004658/https://aeon.co/essays/consciousness-is-not-a-thing-but-a-process-of-inference)。
+# 决策智能与深度学习理论资源
+
+## Cassie Kozyrkov（谷歌首席决策智能科学家）相关资源
+
+1. Cassie Kozyrkov（谷歌首席决策智能科学家）的介绍文章：[https://towards data science . com/introduction-to-Decision-Intelligence-5d 147 ddab 767](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/introduction-to-decision-intelligence-5d147ddab767)，“想知道在大草原上躲避狮子的心理与负责任的人工智能领导和设计数据仓库的挑战有什么共同点吗？欢迎来到决策智能！”
+
+2. 凯西·科济尔科夫的演讲题目：[https://www.youtube.com/watch?v=bCjMhZZYlP4](https://web.archive.org/web/20221206004658/https://www.youtube.com/watch?v=bCjMhZZYlP4)
+
+3. Cassie Kozyrkov 的博客文章“数据科学到底是什么？”[https://hacker noon . com/data-science-EB 1237 D8 CB 37](https://web.archive.org/web/20221206004658/https://hackernoon.com/what-on-earth-is-data-science-eb1237d8cb37)
+
+## 一种更好地理解神经元网络中深度学习的新理论，基于 Shannon 的经典信息论，称为信息瓶颈“深度学习理论”
+
+1. Quanta 杂志上关于它的文章：[https://www . Quanta Magazine . org/new-theory-cracks-open-the-black-box-of-deep-learning-2017 09 21/](https://web.archive.org/web/20221206004658/https://www.quantamagazine.org/new-theory-cracks-open-the-black-box-of-deep-learning-20170921/)，“一个被称为‘信息瓶颈’的新想法正在帮助解释当今人工智能算法令人困惑的成功——也可能解释人类大脑是如何学习的。”
+
+2. 我自己关于“信息瓶颈”理论的博客文章，最近作为我们自己的 Lindera AI 博客的第一篇文章写的：“**进入黑盒的观点——理解深度学习的信息论方法**”[https://www . Lindera . de/2020/03/05/A-View-into-the-Black-Box-An-Information-Theory-Approach-to-Understand-Learning/](https://web.archive.org/web/20221206004658/https://www.lindera.de/2020/03/05/a-view-into-the-black-box-an-information-theoretic-approach-to-understand-deep-learning/)
+
+## Manuel Brenner 从神经科学角度发表的一系列非常有趣的媒体文章
+
+1. 博客文章“我们如何从大脑中学习，以了解大脑如何学习”：[https://towards data science . com/How-We-Can-Learn-from-The-Learn-How-The-Brain-Learn-2b 81286 a1 a7b](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/how-we-can-learn-from-the-brain-to-learn-how-the-brain-learns-2b81286a1a7b)
+
+2. 博客文章《为什么智能可能比我们想象的简单》：[https://towards data science . com/Why-Intelligence-may-be-simple-than-we-think-1d 3d 7 feb 5d 34](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/why-intelligence-might-be-simpler-than-we-think-1d3d7feb5d34)
+
+3. 博客文章“自由意志的热力学”：[https://medium . com/@ manuel _ Brenner/The-热力学-of-free-will-940cacd02401](https://web.archive.org/web/20221206004658/https://medium.com/@manuel_brenner/the-thermodynamics-of-free-will-940cacd02401)
+
+4. 博客文章“贝叶斯大脑假说”：[https://towards data science . com/The-Bayesian-Brain-Hypothesis-35b 98847 d331](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/the-bayesian-brain-hypothesis-35b98847d331)
+
+5. 博客文章“思想的几何学”：[https://towardsdatascience . com/The-Geometry-of-think-700047775956](https://web.archive.org/web/20221206004658/https://towardsdatascience.com/the-geometry-of-thought-700047775956)
+
+## 最后但同样重要的是，卡尔·弗里斯顿教授的作品
+
+也许是当今最著名的神经科学家之一，他发展了自由能原理作为人类智力和思想的驱动力。Manuel Brenner 在上述文章中也介绍了他的一些工作。但这里也有一篇他自己写的关于 Aeon 的文章：“思维-时间的数学——意识不是一个事物而是一个推理过程”[https://Aeon . co/essays/意识不是一个事物而是一个推理过程](https://web.archive.org/web/20221206004658/https://aeon.co/essays/consciousness-is-not-a-thing-but-a-process-of-inference)。

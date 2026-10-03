@@ -1,3 +1,4 @@
+
 # 使用 Monk AI 通过使用数据集的切片进行分类
 
 > 原文：<https://pub.towardsai.net/classification-using-monk-ai-while-using-some-part-of-dataset-48606f4d35e7?source=collection_archive---------1----------------------->
@@ -10,7 +11,7 @@
 
 人们还可以知道他们的超参数是否允许网络收敛。
 
-有多种架构可供分类，但我使用的是 Densenet-121，其架构如下图所示:
+有多种架构可供分类，但我使用的是 Densenet-121，其架构如下图所示：
 
 ![](img/ac032ead9aa1d6b09209364ae0af4706.png)
 
@@ -22,19 +23,25 @@ Densenet-121 架构来自原始论文
 
 ![](img/cc1aa7dcd2ea502b4d1c559ff607e21e.png)
 
-如果您使用的是 Colab，请使用以下命令进行安装:
+如果您使用的是 Colab，请使用以下命令进行安装：
 
-！CD monk _ v1/installation/Misc & & pip install-r 要求 _colab.txt
+```
+!cd monk_v1/installation/Misc && pip install -r requirements_colab.txt
+```
 
-如果您使用 Kaggle，请使用以下命令进行安装:
+如果您使用 Kaggle，请使用以下命令进行安装：
 
-！CD monk _ v1/installation/Misc & & pip install-r 要求 _kaggle.txt
+```
+!cd monk_v1/installation/Misc && pip install -r requirements_kaggle.txt
+```
 
 使用本地系统或云时，根据 OS 和 CUDA 版本选择需求文件
 
-！CD monk _ v1/installation/Linux & & pip install-r 需求 _cu9.txt
+```
+!cd monk_v1/installation/Linux && pip install -r requirements_cu9.txt
+```
 
-这是来自数据集的样本图像:-
+这是来自数据集的样本图像：
 
 ![](img/24766cdbfb3c2767fe791997a6e7de6d.png)![](img/6fc201052aaa953b91528c2b93dbb6c6.png)![](img/52c54b05141d3d4e245a2f2ba3bf6b90.png)
 
@@ -54,7 +61,7 @@ Densenet-121 架构来自原始论文
 
 在加载数据和模型之后，使用下面的命令从数据集中获取样本，例如，我取了整个数据集的 3%。
 
-样本数据集将以 CSV 格式保存，文件名为**sampled _ dataset _ train . CSV**。
+样本数据集将以 CSV 格式保存，文件名为`sampled_dataset_train.csv`。
 
 ![](img/faf12948ebed406a47922745a5e846ec.png)
 
@@ -64,7 +71,7 @@ Densenet-121 架构来自原始论文
 
 该模型将运行 6 次，在每次迭代中，我们将看到模型的准确性如何提高。
 
-对于损坏的图像，请使用以下命令:
+对于损坏的图像，请使用以下命令：
 
 ![](img/c2652e6b12bb46a42606d1914a12bb46.png)
 
@@ -98,7 +105,7 @@ Densenet-121 架构来自原始论文
 
 ### 导入 NumPy 为 np #线性代数导入熊猫为 PD #数据处理，CSV 文件 I/O(如 PD.read_csv)导入…
 
-github.com](https://github.com/shubham7169/MonkAI/blob/master/WildCam) 
+github.com](https://github.com/shubham7169/MonkAI/blob/master/WildCam)
 
 **参考文献**
 

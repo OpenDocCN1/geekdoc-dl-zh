@@ -1,3 +1,5 @@
+
+
 # 什么是数据科学？
 
 > 原文：<https://winder.ai/what-is-data-science/>
@@ -6,9 +8,9 @@
 
 但通过筛选，我们确实看到了一些真正有趣的工作报告，这些报告影响了底线利润和顶线收入。
 
-位置发现服务 Foursquare 使用一系列数据科学技术，预测 Chipotle 在 Q1 2016 年的收入[将比上一年](https://medium.com/foursquare-direct/foursquare-predicts-chipotle-s-q1-sales-down-nearly-30-foot-traffic-reveals-the-start-of-a-mixed-78515b2389af)下降 30%。
+位置发现服务 `Foursquare` 使用一系列数据科学技术，预测 `Chipotle` 在 Q1 2016 年的收入[将比上一年](https://medium.com/foursquare-direct/foursquare-predicts-chipotle-s-q1-sales-down-nearly-30-foot-traffic-reveals-the-start-of-a-mixed-78515b2389af)下降 30%。
 
-财务结果显示下降了 29.7%。这是一个准确的预测，Chipotle 可能会利用它来减轻即将到来的收入下降。这是数据科学被用来帮助商业的一个例子。但是什么是数据科学呢？
+财务结果显示下降了 29.7%。这是一个准确的预测，`Chipotle` 可能会利用它来减轻即将到来的收入下降。这是数据科学被用来帮助商业的一个例子。但是什么是数据科学呢？
 
 ![](img/a6e54bdec6769dc08626a0f67969b001.png)
 
@@ -83,3 +85,4 @@
 您可以看到，数据科学由一组工具组成，这些工具旨在通过使用数据来改进业务流程、决策和产品。这些工具的应用通常是一前一后进行的；深度学习完全依赖于数据，因此数据挖掘和数据完整性可能比深度学习本身更重要。
 
 我喜欢数据科学这个术语，因为它承认真正的数据驱动项目不是由夸张驱动的。机会要求根据具体情况采取不同的方法，在评估解决方案时应小心谨慎。
+

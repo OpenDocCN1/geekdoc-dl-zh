@@ -1,9 +1,8 @@
-# 12.1 循环神经网络基础
 
 # 12.1 循环神经网络基础
 
 ```
- import torch
+import torch
 import torch.nn as nn
 from torch.autograd import Variable
 
@@ -60,5 +59,5 @@ inputs = inputs.transpose(dim0=0, dim1=1)
 # Input: (seq_len, batch_size, input_size) when batch_first=False (default)
 # S x B x I
 out, hidden = cell(inputs, hidden)
-print("batch input size", inputs.size(), "out size", out.size()) 
+print("batch input size", inputs.size(), "out size", out.size())
 ```

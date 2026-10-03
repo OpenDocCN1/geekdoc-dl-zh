@@ -1,3 +1,4 @@
+
 # 人工智能研究人员与现实脱节——这让我感到害怕
 
 > 原文：<https://pub.towardsai.net/artificial-intelligence-researchers-are-out-of-touch-with-reality-that-scares-me-833f9a2b0730?source=collection_archive---------3----------------------->
@@ -20,7 +21,7 @@
 
 以下是我对学术界与人工智能应用的分歧、其影响以及一些可能的解决方案的想法。
 
-# **学术界喜欢标准化数据集。当前数据集有偏差**
+# 学术界喜欢标准化数据集。当前数据集有偏差
 
 一些学术数据集在人工智能研究中反复出现。MNIST，ImageNet，CIFAR…
 
@@ -29,6 +30,7 @@
 但这也带来了问题。
 
 > 流行的人脸数据集，如美国电话电报公司人脸数据库，主要包含浅肤色男性受试者，这导致系统难以识别深肤色和女性人脸。
+
 > **-** [**麻省理工科技评论**](https://www.technologyreview.com/2020/08/18/1007196/ai-research-machine-learning-applications-problems-opinion/)
 
 理论上，“生产”该技术的公司会疯狂地测试它，以防止负面副作用。但是我们知道由于[广为人知的失败](https://www.washingtonpost.com/technology/2019/12/19/federal-study-confirms-racial-bias-many-facial-recognition-systems-casts-doubt-their-expanding-use/)，这并没有发生。
@@ -39,7 +41,7 @@
 
 在 ML 中，偏见是选择退出，而不是选择加入。
 
-# **脱离接触的研究人员可能会制造出脱离接触的人工智能**
+# 脱离接触的研究人员可能会制造出脱离接触的人工智能
 
 假设一个未来的 AI 将军将是仁慈和富有同情心的，这是一个巨大的信仰飞跃。
 
@@ -49,13 +51,14 @@
 
 **一个好的开始可能是对人工智能对人类和社会的影响进行更多的跨学科研究，**同时我们继续推进可能性的边界。
 
-# **人工智能研究帮助的人比它能帮助的人少**
+# 人工智能研究帮助的人比它能帮助的人少
 
 解决工业问题的深度神经网络来自学术界。所以我们知道学术研究有价值。
 
 但是我们可以做得更好。
 
 > 虽然研究人员试图在人为的基准上超越他人，但世界上每九个人中就有一个人在挨饿。地球正在变暖，海平面正在以惊人的速度上升。
+
 > **-** [**麻省理工科技评论**](https://www.technologyreview.com/2020/08/18/1007196/ai-research-machine-learning-applications-problems-opinion/)
 
 此外，我们有一个社会隔离日益加剧的世界，以及由此带来的负面健康影响。
@@ -66,13 +69,14 @@
 
 我们能否将人工智能研究经费的一部分用于改善人们生活的人工智能？
 
-# **用人工智能解决实际问题比研究人员想象的要困难**
+# 用人工智能解决实际问题比研究人员想象的要困难
 
 Auto-ML 理论上很棒。
 
 但是有趣的是，用例是有限的。
 
 > 应用研究被最小化的一个原因可能是机器学习领域的其他人认为这项工作只是简单地应用已经存在的方法。
+
 > **-** [**麻省理工科技评论**](https://www.technologyreview.com/2020/08/18/1007196/ai-research-machine-learning-applications-problems-opinion/)
 
 但事实并非如此。

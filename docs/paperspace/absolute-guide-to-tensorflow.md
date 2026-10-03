@@ -1,3 +1,4 @@
+
 # 张量流绝对指南
 
 > 原文：<https://blog.paperspace.com/absolute-guide-to-tensorflow/>
@@ -10,23 +11,23 @@ TensorFlow 的核心结构是用 C、C++等编程语言开发的，这使得它�
 
 ## 目录
 
-*   张量流和 Keras 简介
-*   加速器
-    1。CPU
-    2。图形处理器
-    3。TPUs
-*   初学者快速入门指南
-*   基本功能和操作
-    1。张量
-    2。常量和变量
-    3。反向传播
-    4。图表
-    5。层和模型介绍
-*   了解 TensorFlow 2.x
-    1。渐变裁剪
-    2。梯度反转
-    3。梯度带
-*   结论
+- 张量流和 Keras 简介
+- 加速器
+  1. CPU
+  2. 图形处理器
+  3. TPUs
+- 初学者快速入门指南
+- 基本功能和操作
+  1. 张量
+  2. 常量和变量
+  3. 反向传播
+  4. 图表
+  5. 层和模型介绍
+- 了解 TensorFlow 2.x
+  1. 渐变裁剪
+  2. 梯度反转
+  3. 梯度带
+- 结论
 
 您可以跟随本教程中的完整代码，并从 [Gradient 社区笔记本](https://ml-showcase.paperspace.com/projects/guide-to-tensorflow-and-keras)中免费运行它。
 
@@ -46,13 +47,13 @@ Keras 是一个简单的高级 API，作为前端接口工作，它可以与几�
 
 ![](img/8abe82c5be6cebd01c8a726adfe8ae30.png)
 
-Photo by [Nana Dua](https://unsplash.com/@nanadua11?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+Photo by [Nana Dua](https://unsplash.com/@nanadua11?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 深度学习涉及大量复杂的计算，以达到理想的结果。几十年前深度学习和神经网络失败的主要原因之一是缺乏足够的数据，以及缺乏先进的计算技术。
 
 然而，在现代，数据的丰富和技术的不断进步导致深度学习成为解决复杂问题的强大工具，例如人脸识别、对象检测、图像分割和许多其他复杂任务。
 
-在这一部分，我们将讨论深度学习的一个重要方面，涉及到增强 TensorFlow 等深度学习库的功能:加速器。人工智能加速器是一类专门的硬件加速器，即一种旨在加速人工智能应用的计算机系统，即在机器学习，计算机视觉，自然语言处理和物联网应用等领域。
+在这一部分，我们将讨论深度学习的一个重要方面，涉及到增强 TensorFlow 等深度学习库的功能：加速器。人工智能加速器是一类专门的硬件加速器，即一种旨在加速人工智能应用的计算机系统，即在机器学习，计算机视觉，自然语言处理和物联网应用等领域。
 
 让我们分析几个用于处理的常用工具。最常用的加速器可以分类如下。
 
@@ -80,11 +81,11 @@ GPU 包含数千个 CUDA 内核，有助于大幅减少计算时间。显卡不�
 
 这些 TPU 模型以前有三个版本，都是为了更快更有效的计算。这些 TPU 最近的第四个版本旨在通过微控制器和 TensorFlow lite 版本实现高性能。
 
-> ***注:*** 精简版 TensorFlow 是实际 TensorFlow 模块的一个更小的包，是为了使其更适合在嵌入式设备上部署机器学习模型而开发的。
+> **注：** 精简版 TensorFlow 是实际 TensorFlow 模块的一个更小的包，是为了使其更适合在嵌入式设备上部署机器学习模型而开发的。
 
 目前，在一般情况下，GPU 通常比 TPU 更受青睐。
 
-* * *
+---
 
 ## 初学者快速入门指南
 
@@ -128,10 +129,10 @@ conda install -c anaconda tensorflow-gpu
 
 让我们通过一些例子，对张量的各种表示有一个更基本的了解。
 
-*   **标量或秩为 0 的张量:**只包含一个元素而没有轴的变量表示，即单值元素。
-*   **向量或秩 1 张量:**包含元素列表的变量表示。
-*   **矩阵或秩 2 张量:**包含元素矩阵的变量表示。
-*   **N 维张量:**任何超过秩 2 张量的表示都被认为是 N 维或多维张量，其中$n$代表张量的增量秩。
+- **标量或秩为 0 的张量：**只包含一个元素而没有轴的变量表示，即单值元素。
+- **向量或秩 1 张量：**包含元素列表的变量表示。
+- **矩阵或秩 2 张量：**包含元素矩阵的变量表示。
+- **N 维张量：**任何超过秩 2 张量的表示都被认为是 N 维或多维张量，其中$n$代表张量的增量秩。
 
 ```py
 tf.Tensor(3, shape=(), dtype=int32)
@@ -156,9 +157,9 @@ tf.Tensor(
 
 第一个值通常表示数据集中可用的定型或测试模式的数量。接下来的两个值通常表示图像或对象的形状(形状表示由图像的宽度和高度组成)。形状的最终表示是图像中包含的通道数。数字三代表 RGB 图像，数字一代表灰度图像。然而，可以执行多个堆栈，并且当前上下文仅参考计算机视觉任务。我们将在另一篇文章中更详细地讨论这个主题。
 
-我们现在将讨论使用张量的几个基本主题:一种类型的数据结构(在大多数情况下是 NumPy 数组)到张量的转换，以及形状的操作。
+我们现在将讨论使用张量的几个基本主题：一种类型的数据结构(在大多数情况下是 NumPy 数组)到张量的转换，以及形状的操作。
 
-为了使用大多数张量流函数，我们处理的变量需要是正确的类型。对于与张量相关的计算，如`tf.reshape()`和其他类似的函数，输入类型必须是张量类型。这可以借助下面的命令来完成:`tf.convert_to_tensor()`。
+为了使用大多数张量流函数，我们处理的变量需要是正确的类型。对于与张量相关的计算，如`tf.reshape()`和其他类似的函数，输入类型必须是张量类型。这可以借助下面的命令来完成：`tf.convert_to_tensor()`。
 
 举个例子，让我们快速看一下这个转换过程是如何完成的。
 
@@ -182,7 +183,7 @@ Result: tf.Tensor(
 
 张量形状的操作在执行各种操作和任务中起着至关重要的作用。`tf.reshape()`的工作方式类似于 NumPy 中的整形功能。整形函数接受两个输入，即要整形的张量和要将其转换为的形状。
 
-在接下来的几个示例中，我们将了解如何使用 TensorFlow 执行各种形状操作。我们将主要关注三个与形状相关的操作:`reshape`、`expand_dims`和`reduce_sum`。所有这些功能在计算机视觉和自然语言处理任务的深度学习中都发挥着重要作用。先说 TensorFlow 的重塑功能。
+在接下来的几个示例中，我们将了解如何使用 TensorFlow 执行各种形状操作。我们将主要关注三个与形状相关的操作：`reshape`、`expand_dims`和`reduce_sum`。所有这些功能在计算机视觉和自然语言处理任务的深度学习中都发挥着重要作用。先说 TensorFlow 的重塑功能。
 
 ```py
 rank_2_tensor = tf.constant([[1, 2],
@@ -201,7 +202,7 @@ tf.Tensor(
  [4 5 6]], shape=(2, 3), dtype=int32)
 ```
 
-我们可以注意到，秩为 2 的张量的形状，最初是$(3，2)$，现在是$(2，3)$。许多操作都是用整形功能执行的，它们在深度学习中起着至关重要的作用。
+我们可以注意到，秩为 2 的张量的形状，最初是$(3，2)$，现在变成了$(2，3)$。许多操作都是用整形功能执行的，它们在深度学习中起着至关重要的作用。
 
 现在让我们来看看与张量有关的运算的扩展和缩减维数的例子。
 
@@ -290,13 +291,15 @@ tf.Tensor(
 
 深度学习和神经网络最重要和最本质的方面是反向传播和梯度计算的概念。为了了解反向传播的复杂细节，并对这一主题有一个更直观的理解，让我们考虑下图，它代表了一个“完全连接”的神经网络。
 
+
+
 ![](img/1772401e506e7066af4089003e9b512c.png)
 
-Image by [Gordon Johnson](https://pixabay.com/users/gdj-1086657/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=3816319) from [Pixabay](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=3816319)
+Image by [Gordon Johnson](https://pixabay.com/users/gdj-1086657/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=3816319) from [Pixabay](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=3816319)
 
-当训练神经网络时，第一步是前向传播。在训练的第一个时期，随机权重被考虑(根据用户定义的初始化)并用于计算所需的输出值。在前向传播结束时，我们在输出节点接收一些值。
+当训练神经网络时，第一步是前向传播。在训练的第一个时期，随机权重被考虑（根据用户定义的初始化）并用于计算所需的输出值。在前向传播结束时，我们在输出节点接收一些值。
 
-有了这些接收(或预测)值，我们就可以计算损耗，损耗可以计算为预测值和实际值之间的差值。一旦计算出损失，就应该通过反向传播过程中梯度的微分和计算来调整神经网络的权重。
+有了这些接收（或预测）值，我们就可以计算损耗，损耗可以计算为预测值和实际值之间的差值。一旦计算出损失，就应该通过反向传播过程中梯度的微分和计算来调整神经网络的权重。
 
 在 TensorFlow 中，使用了梯度的[自动微分](https://ml-showcase.paperspace.com/projects/pytorch-tutorial-autograd-automatic-differentiation)的概念。这一特性非常重要，因为它有助于成功实现用于训练的反向传播算法。
 
@@ -334,7 +337,7 @@ TensorFlow 库可用于从头构建您自己的定制模型。层是具有已知
 
 ### 渐变剪辑
 
-在一些神经网络架构(如[递归神经网络，或 RNNs)](https://blog.paperspace.com/advanced-recurrent-neural-networks-deep-rnns/) 中，经常存在爆炸和消失梯度的问题，这会导致所构建的深度学习模型出现一些错误和故障。为了避免和解决这一特定问题，可以执行梯度裁剪的张量流运算，以将梯度值限制在特定范围内。让我们看看下面的代码块来更好地理解这一点。
+在一些神经网络架构（如[递归神经网络，或 RNNs](https://blog.paperspace.com/advanced-recurrent-neural-networks-deep-rnns/)）中，经常存在爆炸和消失梯度的问题，这会导致所构建的深度学习模型出现一些错误和故障。为了避免和解决这一特定问题，可以执行梯度裁剪的张量流运算，以将梯度值限制在特定范围内。让我们看看下面的代码块来更好地理解这一点。
 
 ```py
 @tf.custom_gradient
@@ -405,7 +408,7 @@ def step(real_x, real_y):
 
 ![](img/61ead7223875768aef2aebc522d23666.png)
 
-Photo by [Nikita Vantorin](https://unsplash.com/@vantorin?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+Photo by [Nikita Vantorin](https://unsplash.com/@vantorin?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 在本文中，我们已经了解了 TensorFlow 和 Keras 深度学习库的简史。然后，我们通过一个快速入门指南，继续学习对神经网络计算有用的不同类型的加速器。在此之后，我们探索了数据科学爱好者可用的各种选项，以开始构建各种独特的模型和项目。
 

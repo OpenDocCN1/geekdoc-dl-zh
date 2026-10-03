@@ -1,4 +1,5 @@
-# 4  Autograd
+
+# 4 Autograd
 
 > 原文：[`skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/autograd.html`](https://skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/autograd.html)
 
@@ -210,4 +211,3 @@ MulBackward1
 ```
 
 就这样！我们已经看到了 `torch` 如何为我们计算导数，甚至瞥见了它是如何做到的。现在，我们准备好开始处理我们的前两个应用任务了。
-

@@ -1,3 +1,4 @@
+
 # 海王星.新
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/neptune-new>
@@ -52,7 +53,6 @@ for epoch in epochs:
         run["batch/loss"].log(accuracy)
 
 run["test/total_accuracy"] = calculate_test_accuracy()
-
 ```
 
 哦，这也意味着您不再需要担心预先设置参数—**您可以在方便的时间和地点更新它们**！
@@ -174,7 +174,6 @@ for epoch in range(100):
     run["train/loss"].log(epoch * 0.4)
 
 run["f1_score"] = 0.67
-
 ```
 
 **4。在海王星看到它**

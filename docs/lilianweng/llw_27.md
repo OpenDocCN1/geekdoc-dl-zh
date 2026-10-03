@@ -1,3 +1,5 @@
+
+
 # 通用语言模型
 
 > [`lilianweng.github.io/posts/2019-01-31-lm/`](https://lilianweng.github.io/posts/2019-01-31-lm/)
@@ -16,7 +18,7 @@
 
 ![](img/b295e956fc053ad892d37a2ed1912cf6.png)
 
-图 0\. 我猜它们是 Elmo 和 Bert？（图片来源：[这里](https://www.youtube.com/watch?v=l5einDQ-Ttc)）
+图 0. 我猜它们是 Elmo 和 Bert？（图片来源：[这里](https://www.youtube.com/watch?v=l5einDQ-Ttc)）
 
 我们在 2018 年看到了 NLP 方面的惊人进展。像[OpenAI GPT](https://blog.openai.com/language-unsupervised/)和[BERT](https://arxiv.org/abs/1810.04805)这样的大规模预训练语言模型使用通用模型架构在各种语言任务上取得了出色的表现。这个想法类似于 ImageNet 分类预训练如何帮助许多视觉任务（*）。甚至比视觉分类预训练更好，这种在 NLP 中简单而强大的方法不需要标记的预训练数据，使我们能够尝试增加训练规模，直至极限。
 
@@ -38,7 +40,7 @@
 
 ![](img/6c8839f955a10f40612e99c1615e8e70.png)
 
-图 1\. CoVe 中使用的 NMT 基础模型。
+图 1. CoVe 中使用的 NMT 基础模型。
 
 +   源语言（英语）中的$n$个单词序列：$x = [x_1, \dots, x_n]$。
 
@@ -68,7 +70,7 @@ $$ v = [\text{GloVe}(x); \text{CoVe}(x)] $$
 
 ![](img/7885bd5c60581360a3b1a0ef989e3f50.png)
 
-图 2\. CoVe 嵌入是由为机器翻译任务训练的编码器生成的。编码器可以插入到任何下游任务特定模型中。（图片来源：[原始论文](https://arxiv.org/abs/1708.00107)）
+图 2. CoVe 嵌入是由为机器翻译任务训练的编码器生成的。编码器可以插入到任何下游任务特定模型中。（图片来源：[原始论文](https://arxiv.org/abs/1708.00107)）
 
 **总结**：CoVe 的局限性是显而易见的：（1）预训练受监督翻译任务可用数据集的限制；（2）CoVe 对最终性能的贡献受任务特定模型架构的限制。
 
@@ -94,7 +96,7 @@ $$ p(x_1, \dots, x_n) = \prod_{i=1}^n p(x_i \mid x_{i+1}, \dots, x_n) $$
 
 ![](img/8894e79aa27e2cd7a4dd5923cf770327.png)
 
-图 3\. ELMo 的双向 LSTM 基础模型。（图片来源：基于["神经网络、类型和函数式编程"](http://colah.github.io/posts/2015-09-NN-Types-FP/)中的图重新创建，作者 Christopher Olah。）
+图 3. ELMo 的双向 LSTM 基础模型。（图片来源：基于["神经网络、类型和函数式编程"](http://colah.github.io/posts/2015-09-NN-Types-FP/)中的图重新创建，作者 Christopher Olah。）
 
 该模型经过训练，以最小化负对数似然（=最大化真实单词的对数似然）的方式进行双向训练：
 
@@ -162,9 +164,11 @@ $$ \begin{aligned} p_\theta(y_i \mid \mathbf{x}_i) &= \text{NN}(\mathbf{h}^{(i)}
 
 辅助任务只接收第一层的前向或后向 LSTM 状态。因为它们只观察到部分上下文，要么在左侧要么在右侧，它们必须像语言模型一样学习，尝试根据上下文预测下一个标记。`fwd`和`bwd`辅助任务只采用一个方向。`future`和`past`任务在前向和后向方向上进一步进行一步。
 
-$$ \begin{aligned} p_\theta^\text{fwd}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{fwd}(\overrightarrow{\mathbf{h}}^{(i)}) \\ p_\theta^\text{bwd}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{bwd}(\overleftarrow{\mathbf{h}}^{(i)}) \\ p_\theta^\text{future}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{future}(\overrightarrow{\mathbf{h}}^{(i-1)}) \\ p_\theta^\text{past}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{past}(\overleftarrow{\mathbf{h}}^{(i+1)}) \end{aligned} $$![](img/a53253d738a76634f4155d83123fa9c2.png)
+$$ \begin{aligned} p_\theta^\text{fwd}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{fwd}(\overrightarrow{\mathbf{h}}^{(i)}) \\ p_\theta^\text{bwd}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{bwd}(\overleftarrow{\mathbf{h}}^{(i)}) \\ p_\theta^\text{future}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{future}(\overrightarrow{\mathbf{h}}^{(i-1)}) \\ p_\theta^\text{past}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text{past}(\overleftarrow{\mathbf{h}}^{(i+1)}) \end{aligned} $$
 
-图 5。顺序标记任务依赖于四个辅助预测模型，它们的输入只涉及单向隐藏状态：前向、后向、未来和过去。（图片来源：[原论文](https://arxiv.org/abs/1809.08370)）
+![](img/a53253d738a76634f4155d83123fa9c2.png)
+
+图 5. 顺序标记任务依赖于四个辅助预测模型，它们的输入只涉及单向隐藏状态：前向、后向、未来和过去。（图片来源：[原论文](https://arxiv.org/abs/1809.08370)）
 
 注意，如果主要的预测模块使用了 dropout，在使用标记数据进行训练时，dropout 层会像平常一样工作，但在使用无标签数据进行训练时，不会应用于生成辅助任务的“软”目标。
 
@@ -172,67 +176,66 @@ $$ \begin{aligned} p_\theta^\text{fwd}(y_i \mid \mathbf{x}_i) &= \text{NN}^\text
 
 # ULMFiT
 
-使用生成式预训练 LM + 任务特定微调的想法首次在 ULMFiT 中探索（[Howard & Ruder, 2018](https://arxiv.org/abs/1801.06146)），直接受到使用 ImageNet 预训练进行计算机视觉任务成功的启发。基础模型是[AWD-LSTM](https://arxiv.org/abs/1708.02182)。
 
-ULMFiT 遵循三个步骤来在下游语言分类任务上实现良好的迁移学习结果：
 
-1.  *通用 LM 预训练*：在维基百科文本上。
 
-1.  *目标任务 LM 微调*：ULMFiT 提出了两种训练技术来稳定微调过程。见下文。
+使用生成式预训练`LM` + 任务特定微调的想法首次在`ULMFiT`中探索（[Howard & Ruder, 2018](https://arxiv.org/abs/1801.06146)），直接受到使用`ImageNet`预训练进行计算机视觉任务成功的启发。基础模型是[AWD-LSTM](https://arxiv.org/abs/1708.02182)。
 
-+   **区分性微调**的动机是 LM 的不同层捕获不同类型的信息（见上面的讨论）。ULMFiT 建议使用不同的学习率$\{\eta¹, \dots, \eta^\ell, \dots, \eta^L\}$微调每一层，其中$\eta$是第一层的基础学习率，$\eta^\ell$是第$\ell$层的学习率，总共有$L$层。
+`ULMFiT`遵循三个步骤来在下游语言分类任务上实现良好的迁移学习结果：
 
-+   **倾斜三角形学习率（STLR）** 是指一种特殊的学习率调度，首先线性增加学习率，然后线性衰减。增加阶段很短，使模型能够快速收敛到适合任务的参数空间，而衰减期较长，可以更好地进行微调。
+1. *通用`LM`预训练*：在维基百科文本上。
+2. *目标任务`LM`微调*：`ULMFiT`提出了两种训练技术来稳定微调过程。见下文。
+3. *目标任务分类器微调*：预训练的`LM`通过两个标准前馈层和最后的`softmax`归一化来预测目标标签分布。
 
-1.  *目标任务分类器微调*：预训练的 LM 通过两个标准前馈层和最后的 softmax 归一化来预测目标标签分布。
+**区分性微调**的动机是`LM`的不同层捕获不同类型的信息（见上面的讨论）。`ULMFiT`建议使用不同的学习率$\{\eta¹, \dots, \eta^\ell, \dots, \eta^L\}$微调每一层，其中$\eta$是第一层的基础学习率，$\eta^\ell$是第$\ell$层的学习率，总共有$L$层。
 
-+   **连接池** 从隐藏状态的历史中提取最大池化和平均池化，并将它们与最终隐藏状态连接起来。
+**倾斜三角形学习率（STLR）**是指一种特殊的学习率调度，首先线性增加学习率，然后线性衰减。增加阶段很短，使模型能够快速收敛到适合任务的参数空间，而衰减期较长，可以更好地进行微调。
 
-+   **渐进解冻** 通过逐渐解冻模型层来避免灾难性遗忘，从最后一层开始逐渐解冻。首先解冻最后一层，并进行一轮微调。然后解冻下一层。重复此过程，直到所有层都被微调。
+**连接池**从隐藏状态的历史中提取最大池化和平均池化，并将它们与最终隐藏状态连接起来。
+
+**渐进解冻**通过逐渐解冻模型层来避免灾难性遗忘，从最后一层开始逐渐解冻。首先解冻最后一层，并进行一轮微调。然后解冻下一层。重复此过程，直到所有层都被微调。
 
 ![](img/32bdf1c8e90e836e9925564a53f7fe7b.png)
 
-图 6. ULMFiT 的三个训练阶段。（图片来源：[原始论文](https://arxiv.org/abs/1801.06146)）
+图 6. `ULMFiT`的三个训练阶段。（图片来源：[原始论文](https://arxiv.org/abs/1801.06146)）
 
 # GPT
 
-遵循 ELMo 的类似思想，OpenAI **GPT**，即**生成式预训练 Transformer**（[Radford 等，2018](https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf)），通过在巨大的自由文本语料库上进行训练，将无监督语言模型扩展到更大规模。尽管有相似之处，但 GPT 与 ELMo 有两个主要区别。
+遵循`ELMo`的类似思想，OpenAI **GPT**，即**生成式预训练 Transformer**（[Radford 等，2018](https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf)），通过在巨大的自由文本语料库上进行训练，将无监督语言模型扩展到更大规模。尽管有相似之处，但`GPT`与`ELMo`有两个主要区别。
 
-1.  模型架构不同：ELMo 使用独立训练的从左到右和从右到左的多层 LSTM 浅层连接，而 GPT 是多层 Transformer 解码器。
-
-1.  在下游任务中使用上下文化嵌入不同：ELMo 将嵌入馈送到为特定任务定制的模型中作为附加特征，而 GPT 为所有最终任务微调相同的基础模型。
+1. 模型架构不同：`ELMo`使用独立训练的从左到右和从右到左的多层`LSTM`浅层连接，而`GPT`是多层`Transformer`解码器。
+2. 在下游任务中使用上下文化嵌入不同：`ELMo`将嵌入馈送到为特定任务定制的模型中作为附加特征，而`GPT`为所有最终任务微调相同的基础模型。
 
 ## Transformer 解码器作为语言模型
 
 与[原始 Transformer](https://arxiv.org/abs/1706.03762)架构相比，[Transformer 解码器](https://arxiv.org/abs/1801.10198)模型丢弃了编码器部分，因此只有一个单独的输入句子，而不是两个独立的源序列和目标序列。
 
-该模型在输入序列的嵌入上应用多个 Transformer 块。每个块包含一个掩码的*多头自注意力*层和一个*逐点前馈*层。在 softmax 归一化后，最终输出产生目标标记的分布。
+该模型在输入序列的嵌入上应用多个`Transformer`块。每个块包含一个掩码的*多头自注意力*层和一个*逐点前馈*层。在`softmax`归一化后，最终输出产生目标标记的分布。
 
 ![](img/c56af6fb2bb49ce420474bb91bb09e19.png)
 
-图 7. OpenAI GPT 中的 Transformer 解码器模型架构。
+图 7. OpenAI GPT 中的`Transformer`解码器模型架构。
 
-损失是负对数似然，与 ELMo 相同，但没有反向计算。假设大小为$k$的上下文窗口位于目标词之前，损失将如下所示：
+损失是负对数似然，与`ELMo`相同，但没有反向计算。假设大小为$k$的上下文窗口位于目标词之前，损失将如下所示：
 
 $$ \mathcal{L}_\text{LM} = -\sum_{i} \log p(x_i\mid x_{i-k}, \dots, x_{i-1}) $$
 
 ## 字节对编码
 
-**字节对编码**（[**BPE**](https://arxiv.org/abs/1508.07909)）用于编码输入序列。BPE 最初是在 1990 年代作为数据压缩算法提出的，后来被采用来解决机器翻译中的开放词汇问题，因为在翻译成新语言时很容易遇到罕见和未知的单词。受到罕见和未知单词通常可以分解为多个子词的直觉启发，BPE 通过迭代和贪婪地合并频繁的字符对找到最佳的单词分割。
+**字节对编码**（[**BPE**](https://arxiv.org/abs/1508.07909)）用于编码输入序列。`BPE`最初是在 1990 年代作为数据压缩算法提出的，后来被采用来解决机器翻译中的开放词汇问题，因为在翻译成新语言时很容易遇到罕见和未知的单词。受到罕见和未知单词通常可以分解为多个子词的直觉启发，`BPE`通过迭代和贪婪地合并频繁的字符对找到最佳的单词分割。
 
 ## 监督微调
 
-OpenAI GPT 提出的最重要的升级是摆脱特定任务模型，直接使用预训练的语言模型！
+OpenAI `GPT`提出的最重要的升级是摆脱特定任务模型，直接使用预训练的语言模型！
 
-以分类为例。假设在标记的数据集中，每个输入有$n$个标记，$\mathbf{x} = (x_1, \dots, x_n)$，一个标签$y$。GPT 首先通过预训练的变压器解码器处理输入序列$\mathbf{x}$，最后一个标记$x_n$的最后一层输出为$\mathbf{h}_L^{(n)}$。然后，只需一个新的可训练权重矩阵$\mathbf{W}_y$，就可以预测类标签的分布。
+以分类为例。假设在标记的数据集中，每个输入有$n$个标记，$\mathbf{x} = (x_1, \dots, x_n)$，一个标签$y$。`GPT`首先通过预训练的`Transformer`解码器处理输入序列$\mathbf{x}$，最后一个标记$x_n$的最后一层输出为$\mathbf{h}_L^{(n)}$。然后，只需一个新的可训练权重矩阵$\mathbf{W}_y$，就可以预测类标签的分布。
 
 ![](img/875401fc21f1e27510b35d8e9743ff71.png)$$ P(y\mid x_1, \dots, x_n) = \text{softmax}(\mathbf{h}_L^{(n)}\mathbf{W}_y) $$
 
-损失函数是为了最小化真实标签的负对数似然。此外，将 LM 损失作为辅助损失添加是有益的，因为：
+损失函数是为了最小化真实标签的负对数似然。此外，将`LM`损失作为辅助损失添加是有益的，因为：
 
-+   (1) 它有助于加速训练过程的收敛
-
-+   (2) 预计将改善监督模型的泛化能力。
++ (1) 它有助于加速训练过程的收敛
++ (2) 预计将改善监督模型的泛化能力。
 
 $$ \begin{aligned} \mathcal{L}_\text{cls} &= \sum_{(\mathbf{x}, y) \in \mathcal{D}} \log P(y\mid x_1, \dots, x_n) = \sum_{(\mathbf{x}, y) \in \mathcal{D}} \log \text{softmax}(\mathbf{h}_L^{(n)}(\mathbf{x})\mathbf{W}_y) \\ \mathcal{L}_\text{LM} &= -\sum_{i} \log p(x_i\mid x_{i-k}, \dots, x_{i-1}) \\ \mathcal{L} &= \mathcal{L}_\text{cls} + \lambda \mathcal{L}_\text{LM} \end{aligned} $$
 
@@ -242,106 +245,100 @@ $$ \begin{aligned} \mathcal{L}_\text{cls} &= \sum_{(\mathbf{x}, y) \in \mathcal{
 
 ![](img/8df4c9a97a91221efbc0d9a54dc72654.png)
 
-图 8. 对下游任务进行轻微修改的 GPT 变压器模型的训练对象。（图片来源：[原始论文](https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf)）
+图 8. 对下游任务进行轻微修改的`GPT`变压器模型的训练对象。（图片来源：[原始论文](https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf)）
 
-**摘要**：看到这样一个通用框架能够在当时（2018 年 6 月）击败大多数语言任务的 SOTA 是非常整洁和鼓舞人心的。在第一阶段，语言模型的生成式预训练可以吸收尽可能多的自由文本。然后在第二阶段，模型在具有少量标记数据集和最小一组新参数的特定任务上进行微调学习。
+**摘要**：看到这样一个通用框架能够在当时（2018 年 6 月）击败大多数语言任务的`SOTA`是非常整洁和鼓舞人心的。在第一阶段，语言模型的生成式预训练可以吸收尽可能多的自由文本。然后在第二阶段，模型在具有少量标记数据集和最小一组新参数的特定任务上进行微调学习。
 
-GPT 的一个局限性是其单向性 —— 该模型只被训练来预测未来的从左到右的上下文。
+`GPT`的一个局限性是其单向性——该模型只被训练来预测未来的从左到右的上下文。
 
 # BERT
 
-**BERT**，全称**双向编码器表示来自变压器**（[Devlin, et al., 2019](https://arxiv.org/abs/1810.04805)）是 GPT 的直接后裔：在自由文本上训练一个大型语言模型，然后在不使用定制网络架构的情况下对特定任务进行微调。
+**BERT**，全称**双向编码器表示来自变压器**（[Devlin, et al., 2019](https://arxiv.org/abs/1810.04805)）是`GPT`的直接后裔：在自由文本上训练一个大型语言模型，然后在不使用定制网络架构的情况下对特定任务进行微调。
 
-与 GPT 相比，BERT 最大的区别和改进在于使训练**双向**。该模型学会预测左侧和右侧的上下文。根据消融研究，论文声称：
+与`GPT`相比，`BERT`最大的区别和改进在于使训练**双向**。该模型学会预测左侧和右侧的上下文。根据消融研究，论文声称：
 
 > “我们模型的双向性质是最重要的新贡献”
 
 ## 预训练任务
 
-BERT 的模型架构是一个多层双向变压器编码器。
+`BERT`的模型架构是一个多层双向`Transformer`编码器。
 
 ![](img/21d172e04ad3af78ccd1b25c91f6e051.png)
 
-图 9. 变压器编码器模型架构回顾。（图片来源：[变压器论文](https://arxiv.org/abs/1706.03762)）
+图 9. `Transformer`编码器模型架构回顾。（图片来源：[变压器论文](https://arxiv.org/abs/1706.03762)）
 
-为了鼓励双向预测和句子级理解，BERT 训练了两个任务，而不是基本的语言任务（即根据上下文预测下一个标记）。
+为了鼓励双向预测和句子级理解，`BERT`训练了两个任务，而不是基本的语言任务（即根据上下文预测下一个标记）。
 
-***任务 1：掩码语言模型（MLM）**
+**任务 1：掩码语言模型（MLM）**
 
 > 来自[Wikipedia](https://en.wikipedia.org/wiki/Cloze_test)：“闭式测试（也称为闭式删除测试）是一种练习、测试或评估，由一部分语言组成，其中某些项目、单词或符号被删除（闭式文本），参与者被要求替换缺失的语言项目。…该练习最早由 W.L.泰勒在 1953 年描述。”
 
-通过训练*“掩码语言模型”任务*，可以毫不奇怪地认为，学习单词周围而不仅仅是单词后面的上下文的表示能够更好地捕捉其含义，无论是在句法上还是语义上。BERT 通过这种方式鼓励模型：
+通过训练*“掩码语言模型”任务*，可以毫不奇怪地认为，学习单词周围而不仅仅是单词后面的上下文的表示能够更好地捕捉其含义，无论是在句法上还是语义上。`BERT`通过这种方式鼓励模型：
 
-1.  随机掩码每个序列中的 15%的标记。因为如果我们只用特殊占位符`[MASK]`替换掩码标记，那么在微调过程中永远不会遇到这个特殊标记。因此，BERT 采用了几种启发式技巧：
-
-    +   (a) 以 80%的概率，用`[MASK]`替换选定的单词；
-
-    +   (b) 以 10%的概率，随机替换为一个单词；
-
-    +   (c) 以 10%的概率，保持不变。
-
-1.  该模型只预测缺失的单词，但它没有信息表明哪些单词已被替换或应该被预测。输出大小仅为输入大小的 15%。
+1. 随机掩码每个序列中的 15%的标记。因为如果我们只用特殊占位符`[MASK]`替换掩码标记，那么在微调过程中永远不会遇到这个特殊标记。因此，`BERT`采用了几种启发式技巧：
+   + (a) 以 80%的概率，用`[MASK]`替换选定的单词；
+   + (b) 以 10%的概率，随机替换为一个单词；
+   + (c) 以 10%的概率，保持不变。
+2. 该模型只预测缺失的单词，但它没有信息表明哪些单词已被替换或应该被预测。输出大小仅为输入大小的 15%。
 
 **任务 2：下一个句子预测**
 
-受到许多下游任务涉及句子之间关系理解的事实的启发（即，QA、NLI），BERT 在训练中增加了另一个辅助任务，即训练一个用于告知一个句子是否是另一个句子的下一个句子的 *二元分类器*：
+受到许多下游任务涉及句子之间关系理解的事实的启发（即，`QA`、`NLI`），`BERT`在训练中增加了另一个辅助任务，即训练一个用于告知一个句子是否是另一个句子的下一个句子的*二元分类器*：
 
-1.  样本句对 (A, B) 使得：
-
-    +   (a) 50% 的时间，B 跟随 A；
-
-    +   (b) 50% 的时间，B 不跟随 A。
-
-1.  该模型处理两个句子并输出一个二进制标签，指示 B 是否是 A 的下一个句子。
+1. 样本句对 (A, B) 使得：
+   + (a) 50% 的时间，B 跟随 A；
+   + (b) 50% 的时间，B 不跟随 A。
+2. 该模型处理两个句子并输出一个二进制标签，指示 B 是否是 A 的下一个句子。
 
 上述两个辅助任务的训练数据可以轻松地从任何单语语料库中生成。因此，训练规模是不受限制的。训练损失是平均掩码语言模型似然和平均下一个句子预测似然的总和。
 
 ![](img/04602b91571e9fcfa55944ab22493b96.png)
 
-图 10\. BERT、OpenAI GPT 和 ELMo 模型架构的比较。 (图片来源：[原始论文](https://arxiv.org/abs/1810.04805))
+图 10. `BERT`、OpenAI `GPT`和`ELMo`模型架构的比较。（图片来源：[原始论文](https://arxiv.org/abs/1810.04805)）
 
 ## 输入嵌入
 
 输入嵌入是三个部分的总和：
 
-1.  *WordPiece 分词嵌入*：[WordPiece](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/37842.pdf) 模型最初是为日语或韩语分词问题提出的。它们可以将英语单词进一步分割为更小的子词单元，以便更有效地处理罕见或未知单词。如果感兴趣，请阅读 [链接的](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/37842.pdf) [论文](https://arxiv.org/pdf/1609.08144.pdf) 以了解拆分单词的最佳方式。
-
-1.  *段落嵌入*：如果输入包含两个句子，则它们分别具有句子 A 嵌入和句子 B 嵌入，并且它们由特殊字符 `[SEP]` 分隔；如果输入只包含一个句子，则仅使用句子 A 嵌入。
-
-1.  *位置嵌入*：位置嵌入是学习而不是硬编码的。
+1. *WordPiece 分词嵌入*：[WordPiece](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/37842.pdf) 模型最初是为日语或韩语分词问题提出的。它们可以将英语单词进一步分割为更小的子词单元，以便更有效地处理罕见或未知单词。如果感兴趣，请阅读[链接的](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/37842.pdf)[论文](https://arxiv.org/pdf/1609.08144.pdf)以了解拆分单词的最佳方式。
+2. *段落嵌入*：如果输入包含两个句子，则它们分别具有句子 A 嵌入和句子 B 嵌入，并且它们由特殊字符`[SEP]`分隔；如果输入只包含一个句子，则仅使用句子 A 嵌入。
+3. *位置嵌入*：位置嵌入是学习而不是硬编码的。
 
 ![](img/a51025c2642a16e94382a84078f418ed.png)
 
-图 11\. BERT 输入表示。 (图片来源：[原始论文](https://arxiv.org/abs/1810.04805))
+图 11. `BERT`输入表示。（图片来源：[原始论文](https://arxiv.org/abs/1810.04805)）
 
-请注意，第一个标记始终被强制为 `[CLS]` —— 一个稍后将用于下游任务中预测的占位符。
+请注意，第一个标记始终被强制为`[CLS]`——一个稍后将用于下游任务中预测的占位符。
 
 ## 使用 BERT 在下游任务中
 
-BERT 微调只需要添加一些新参数，就像 OpenAI GPT 一样。
+`BERT`微调只需要添加一些新参数，就像 OpenAI `GPT`一样。
 
-对于分类任务，我们通过取特殊的第一个标记 `[CLS]` 的最终隐藏状态 $\mathbf{h}^\text{[CLS]}_L$，并将其与一个小的权重矩阵相乘，$\text{softmax}(\mathbf{h}^\text{[CLS]}_L \mathbf{W}_\text{cls})$ 来得到预测。
+对于分类任务，我们通过取特殊的第一个标记`[CLS]`的最终隐藏状态$\mathbf{h}^\text{[CLS]}_L$，并将其与一个小的权重矩阵相乘，$\text{softmax}(\mathbf{h}^\text{[CLS]}_L \mathbf{W}_\text{cls})$来得到预测。
 
-对于像 SQuAD 这样的 QA 任务，我们需要预测给定问题的给定段落中的文本跨度。BERT 预测每个标记的两个概率分布，即文本跨度的开始和结束。只有两个新的小矩阵，$\mathbf{W}_\text{s}$和$\mathbf{W}_\text{e}$，在微调期间新学习，$\text{softmax}(\mathbf{h}^\text{(i)}_L \mathbf{W}_\text{s})$和$\text{softmax}(\mathbf{h}^\text{(i)}_L \mathbf{W}_\text{e})$定义了两个概率分布。
+对于像`SQuAD`这样的`QA`任务，我们需要预测给定问题的给定段落中的文本跨度。`BERT`预测每个标记的两个概率分布，即文本跨度的开始和结束。只有两个新的小矩阵，$\mathbf{W}_\text{s}$和$\mathbf{W}_\text{e}$，在微调期间新学习，$\text{softmax}(\mathbf{h}^\text{(i)}_L \mathbf{W}_\text{s})$和$\text{softmax}(\mathbf{h}^\text{(i)}_L \mathbf{W}_\text{e})$定义了两个概率分布。
 
-总体上，用于最终任务微调的附加部分非常少——只有一个或两个权重矩阵将 Transform 隐藏状态转换为可解释的格式。查看其他情况的实现细节，请参考论文。
+总体上，用于最终任务微调的附加部分非常少——只有一个或两个权重矩阵将`Transformer`隐藏状态转换为可解释的格式。查看其他情况的实现细节，请参考论文。
 
 ![](img/2c687a403bfe93c0c5cacfde08a426ff.png)
 
-图 12. 修改后的 BERT 模型在下游任务中的训练对象。（图片来源：[原论文](https://arxiv.org/abs/1810.04805)）
+图 12. 修改后的`BERT`模型在下游任务中的训练对象。（图片来源：[原论文](https://arxiv.org/abs/1810.04805)）
 
-一张总结表比较了 OpenAI GPT 和 BERT 的微调之间的差异。
+一张总结表比较了 OpenAI `GPT`和`BERT`的微调之间的差异。
 
-| | **OpenAI GPT** | **BERT** | | 特殊字符 | `[SEP]`和`[CLS]`仅在微调阶段引入。 | `[SEP]`和`[CLS]`以及句子 A/B 嵌入在预训练阶段学习。 | | 训练过程 | 100 万步，批量大小 32k 个单词。 | 100 万步，批量大小 128k 个单词。 | | 微调 | 所有微调任务的学习率为 5e-5。 | 使用任务特定的学习率进行微调。 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | **OpenAI GPT** | **BERT** |
+| --- | --- | --- |
+| 特殊字符 | `[SEP]`和`[CLS]`仅在微调阶段引入。 | `[SEP]`和`[CLS]`以及句子 A/B 嵌入在预训练阶段学习。 |
+| 训练过程 | 100 万步，批量大小 32k 个单词。 | 100 万步，批量大小 128k 个单词。 |
+| 微调 | 所有微调任务的学习率为 5e-5。 | 使用任务特定的学习率进行微调。 |
 
 # ALBERT
 
-**ALBERT**（[Lan 等人，2019](https://arxiv.org/abs/1909.11942)），简称**A Lite BERT**，是 BERT 模型的轻量级版本。与类似配置的 BERT 模型相比，ALBERT 模型的训练速度可以提高 1.7 倍，参数数量减少 18 倍。ALBERT 包含三个改变：前两个有助于减少参数和内存消耗，从而加快训练速度，而第三个提出了一个更具挑战性的训练任务，以取代下一个句子预测（NSP）目标。
+**ALBERT**（[Lan 等人，2019](https://arxiv.org/abs/1909.11942)），简称**A Lite BERT**，是`BERT`模型的轻量级版本。与类似配置的`BERT`模型相比，`ALBERT`模型的训练速度可以提高 1.7 倍，参数数量减少 18 倍。`ALBERT`包含三个改变：前两个有助于减少参数和内存消耗，从而加快训练速度，而第三个提出了一个更具挑战性的训练任务，以取代下一个句子预测（`NSP`）目标。
 
 ## 因子化嵌入参数化
 
-在 BERT 中，WordPiece 标记化嵌入大小$E$被配置为与隐藏状态大小$H$相同。也就是说，如果我们想增加模型大小（更大的$H$），我们需要学习更大的标记化嵌入，这是昂贵的，因为它取决于词汇量（$V$）。
+在`BERT`中，`WordPiece`标记化嵌入大小$E$被配置为与隐藏状态大小$H$相同。也就是说，如果我们想增加模型大小（更大的$H$），我们需要学习更大的标记化嵌入，这是昂贵的，因为它取决于词汇量（$V$）。
 
 从概念上讲，由于标记化嵌入预计学习*与上下文无关*的表示，而隐藏状态是*与上下文相关*的，因此将隐藏层的大小与词汇表嵌入的大小分开是有道理的。使用因子化嵌入参数化，大小为$V \times H$的大词汇表嵌入矩阵被分解为大小为$V \times E$和$E \times H$的两个小矩阵。给定$H \gt E$甚至$H \gg E$，因子化可以显著减少参数。
 
@@ -351,37 +348,39 @@ BERT 微调只需要添加一些新参数，就像 OpenAI GPT 一样。
 
 ## 句子顺序预测（SOP）
 
-有趣的是，BERT 的下一句预测（NSP）任务结果太容易了。相反，ALBERT 采用了句子顺序预测（SOP）[自监督](https://lilianweng.github.io/posts/2019-11-10-self-supervised/) 损失，
+有趣的是，`BERT`的下一句预测（`NSP`）任务结果太容易了。相反，`ALBERT`采用了句子顺序预测（`SOP`）[自监督](https://lilianweng.github.io/posts/2019-11-10-self-supervised/)损失，
 
-+   正样本：同一文档中的两个连续片段。
++ 正样本：同一文档中的两个连续片段。
++ 负样本：与上述相同，但是段落顺序被交换。
 
-+   负样本：与上述相同，但是段落顺序被交换。
-
-对于 NSP 任务，如果模型能够检测到 A 和 B 来自不同上下文时的主题，那么模型可以做出合理的预测。相比之下，SOP 更难，因为它要求模型完全理解段落之间的连贯性和顺序。
+对于`NSP`任务，如果模型能够检测到 A 和 B 来自不同上下文时的主题，那么模型可以做出合理的预测。相比之下，`SOP`更难，因为它要求模型完全理解段落之间的连贯性和顺序。
 
 # GPT-2
 
-[OpenAI](https://blog.openai.com/better-language-models/)的[GPT-2](https://d4mucfpksywv.cloudfront.net/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)语言模型是 GPT 的直接继承者。GPT-2 有 15 亿参数，比原始 GPT 多 10 倍，它在零-shot 转移设置下在 8 个测试语言建模数据集中的 7 个上取得了 SOTA 结果，而且没有进行任何特定任务的微调。预训练数据集包含通过从[Reddit](https://www.reddit.com/)爬取合格的外链收集的 800 万个网页。OpenAI GPT-2 在小数据集和用于衡量*长期依赖性*的数据集上的大幅改进特别明显。
+[OpenAI](https://blog.openai.com/better-language-models/)的[GPT-2](https://d4mucfpksywv.cloudfront.net/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)语言模型是`GPT`的直接继承者。`GPT-2`有 15 亿参数，比原始`GPT`多 10 倍，它在零样本转移设置下在 8 个测试语言建模数据集中的 7 个上取得了`SOTA`结果，而且没有进行任何特定任务的微调。预训练数据集包含通过从[Reddit](https://www.reddit.com/)爬取合格的外链收集的 800 万个网页。OpenAI `GPT-2`在小数据集和用于衡量*长期依赖性*的数据集上的大幅改进特别明显。
 
-## 零-shot 转移
+## 零样本转移
 
-GPT-2 的预训练任务仅仅是语言建模。所有下游语言任务都被构建为预测条件概率，没有进行任何特定任务的微调。
+`GPT-2`的预训练任务仅仅是语言建模。所有下游语言任务都被构建为预测条件概率，没有进行任何特定任务的微调。
 
-+   使用 LM 进行文本生成很简单。
++ 使用`LM`进行文本生成很简单。
++ 机器翻译任务，例如从英语到中文，是通过将语言模型与“英语句子 = 中文句子”和“目标英语句子 =”配对来诱导的。
 
-+   机器翻译任务，例如从英语到中文，是通过将语言模型与“英语句子 = 中文句子”和“目标英语句子 =”配对来诱导的。
 
-    +   例如，用于预测的条件概率可能如下所示：`P(? | I like green apples. = 我喜欢绿苹果。 A cat meows at him. = 一只猫对他喵。It is raining cats and dogs. =")`
 
-+   QA 任务的格式与在上下文中的问题和答案的翻译类似。
+# 引言
 
-+   摘要任务是通过在上下文中的文章后添加`TL;DR:`来诱导的。
+例如，用于预测的条件概率可能如下所示：`P(? | I like green apples. = 我喜欢绿苹果。 A cat meows at him. = 一只猫对他喵。It is raining cats and dogs. =")`
+
+QA 任务的格式与在上下文中的问题和答案的翻译类似。
+
+摘要任务是通过在上下文中的文章后添加`TL;DR:`来诱导的。
 
 ## BPE 对字节序列进行编码
 
 与原始 GPT 一样，GPT-2 使用 BPE 但在[UTF-8](https://en.wikipedia.org/wiki/UTF-8)字节序列上。每个字节可以用 8 位表示 256 个不同的值，而 UTF-8 可以使用最多 4 个字节表示一个字符，支持总共$2^{31}$个字符。因此，使用字节序列表示，我们只需要一个大小为 256 的词汇表，不需要担心预处理、标记化等问题。尽管有这些好处，当前的字节级语言模型仍然与 SOTA 单词级语言模型存在着不可忽视的性能差距。
 
-BPE 以贪婪的方式合并频繁共现的字节对。为了防止生成常见单词的多个版本（例如`dog.`, `dog!`和`dog?`对于单词`dog`），GPT-2 阻止 BPE 跨类别合并字符（因此`dog`不会与标点符号如`.`、`!`和`?`合并）。这些技巧有助于提高最终字节分割的质量。
+BPE 以贪婪的方式合并频繁共现的字节对。为了防止生成常见单词的多个版本（例如`dog.`、`dog!`和`dog?`对于单词`dog`），GPT-2 阻止 BPE 跨类别合并字符（因此`dog`不会与标点符号如`.`、`!`和`?`合并）。这些技巧有助于提高最终字节分割的质量。
 
 使用字节序列表示，GPT-2 能够为任何 Unicode 字符串分配概率，而不受任何预处理步骤的影响。
 
@@ -405,11 +404,11 @@ BPE 以贪婪的方式合并频繁共现的字节对。为了防止生成常见�
 
 1.  使用更大的批量大小进行更长时间的训练。
 
-1.  移除下一句预测（NSP）任务。
+2.  移除下一句预测（NSP）任务。
 
-1.  在训练数据格式中使用更长的序列。研究发现，将单独的句子作为输入会损害下游性能。相反，我们应该使用连续采样的多个句子来形成更长的段落。
+3.  在训练数据格式中使用更长的序列。研究发现，将单独的句子作为输入会损害下游性能。相反，我们应该使用连续采样的多个句子来形成更长的段落。
 
-1.  动态更改掩码模式。原始的 BERT 在数据预处理阶段只应用一次掩码，导致在训练周期中掩码保持静态。RoBERTa 在 40 个周期中以 10 种不同的方式应用掩码。
+4.  动态更改掩码模式。原始的 BERT 在数据预处理阶段只应用一次掩码，导致在训练周期中掩码保持静态。RoBERTa 在 40 个周期中以 10 种不同的方式应用掩码。
 
 RoBERTa 还添加了一个新的数据集[CommonCrawl News](https://commoncrawl.org/2016/10/news-dataset-available/)，并进一步证实，预训练使用*更多数据*有助于提高在下游任务上的性能。它是使用 BPE on byte sequences 进行训练的，与 GPT-2 相同。他们还发现，超参数的选择对模型性能有很大影响。
 
@@ -431,13 +430,13 @@ RoBERTa 还添加了一个新的数据集[CommonCrawl News](https://commoncrawl.
 
 ![](img/1ffc7843a4c8d03d87aa78cb5ccae80b.png)
 
-图 14\. GPT-3 的训练数据集。请注意，每个数据集在训练期间出现的次数与数据集大小不成比例。（表来源：[Brown et al., 2020](https://arxiv.org/abs/2005.14165)）
+图 14. GPT-3 的训练数据集。请注意，每个数据集在训练期间出现的次数与数据集大小不成比例。（表来源：[Brown et al., 2020](https://arxiv.org/abs/2005.14165)）
 
 对于所有下游评估，GPT-3 在少样本设置下进行测试，没有进行基于梯度的微调。这里的少样本示例作为提示的一部分提供。GPT-3 在许多自然语言处理数据集上表现出色，与微调的 BERT 模型相媲美。
 
 ![](img/69548e287ddc9f879f2592db08695b5b.png)
 
-图 15\. 随着模型大小和示例数量的增加，评估性能也在提高。（图片来源：[Brown et al., 2020](https://papers.nips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html)）
+图 15. 随着模型大小和示例数量的增加，评估性能也在提高。（图片来源：[Brown et al., 2020](https://papers.nips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html)）
 
 # XLNet
 
@@ -455,11 +454,11 @@ $$ \begin{aligned} \mathcal{L}_\text{XLNet} &= - \mathbb{E}_{\mathbf{z} \sim \ma
 
 1.  当预测 $x_{z_t}$ 时，应该只编码位置 $z_t$ 而不是内容 $x_{z_t}$；否则就太简单了。这被包含在“查询表示” $g_{z_t} = g_\theta (\mathbf{x}_{\mathbf{z}_{<t}}, z_t)$ 中，不编码 $x_{z_t}$。
 
-1.  当预测 $x_j$，其中 $j > t$ 时，应该编码内容 $x_{z_t}$ 以提供完整的上下文。这就是“内容表示” $h_{z_t} = h_\theta(\mathbf{x}_{\leq t})$。
+2.  当预测 $x_j$，其中 $j > t$ 时，应该编码内容 $x_{z_t}$ 以提供完整的上下文。这就是“内容表示” $h_{z_t} = h_\theta(\mathbf{x}_{\leq t})$。
 
 ![](img/892f41fe7fba16cf7d7ff7c461cc925a.png)
 
-图 16\. XLNet 中两流自注意力机制的示意图。（图片来源：[Yang et al. 2019](https://arxiv.org/abs/1906.08237)）
+图 16. XLNet 中两流自注意力机制的示意图。（图片来源：[Yang et al. 2019](https://arxiv.org/abs/1906.08237)）
 
 在概念上，两个表示流的更新如下，
 
@@ -471,7 +470,7 @@ XLNet 的名称实际上来自于 [Transformer-XL](https://lilianweng.github.io/
 
 ![](img/a79a7223aef1053bb1991b0e5912ffa9.png)
 
-图 17\. XLNet 在 GLUE 上与其他几种语言模型的模型性能比较，都是单任务，没有集成。（图片来源：[Yang et al. 2019](https://arxiv.org/abs/1906.08237)）
+图 17. XLNet 在 GLUE 上与其他几种语言模型的模型性能比较，都是单任务，没有集成。（图片来源：[Yang et al. 2019](https://arxiv.org/abs/1906.08237)）
 
 # BART
 
@@ -479,13 +478,13 @@ XLNet 的名称实际上来自于 [Transformer-XL](https://lilianweng.github.io/
 
 ![](img/3366a233257fc3ad2b3ca2b0a394261c.png)
 
-图 18\. BART 与 BERT 和 GPT 的示意图比较。（图片来源：[Lewis et al., 2019](https://arxiv.org/abs/1910.13461)）
+图 18. BART 与 BERT 和 GPT 的示意图比较。（图片来源：[Lewis et al., 2019](https://arxiv.org/abs/1910.13461)）
 
 他们尝试了各种噪声转换，包括标记遮蔽、标记删除、文本填充（即随机抽样的文本段，可能包含多个标记，被一个`[MASK]`标记替换）、句子排列、文档旋转（即将文档旋转到以一个随机标记开头）。他们发现的最佳噪声方法是文本填充和句子混洗。
 
 ![](img/13b2e600fbf7511dd2131c7c31662dea.png)
 
-图 19。不同语言建模预训练目标的比较。（图片来源：[Lewis et al., 2019](https://arxiv.org/abs/1910.13461)）
+图 19. 不同语言建模预训练目标的比较。（图片来源：[Lewis et al., 2019](https://arxiv.org/abs/1910.13461)）
 
 从他们的实验中学到的：
 
@@ -509,7 +508,7 @@ XLNet 的名称实际上来自于 [Transformer-XL](https://lilianweng.github.io/
 
 ![](img/4030428bda894cc7bb7ad335bb189190.png)
 
-图 20。ELECTRA 模型架构示意图。（图片来源：[Clark et al. 2020](https://arxiv.org/abs/2003.10555)）
+图 20. ELECTRA 模型架构示意图。（图片来源：[Clark et al. 2020](https://arxiv.org/abs/2003.10555)）
 
 ELECTRA 提出了一个新的预训练任务，称为“替换标记检测”（RTD）。让我们随机抽样$k$个位置进行标记。原始文本中每个选定的标记都将被一个小语言模型预测的合理替代品替换，这个模型被称为生成器$G$。鉴别器$D$预测每个标记是原始的还是替换的。
 
@@ -525,15 +524,20 @@ $$ \begin{aligned} \mathcal{L}_\text{MLM}(\mathbf{x}, \theta_G) &= \mathbb{E}\Bi
 
 ![](img/d275ea694a92c86cd6c82e941e3211dc.png)
 
-图 21\. ELECTRA 与 GLUE 开发集上其他语言模型的比较。（图片来源：[Clark et al. 2020](https://arxiv.org/abs/2003.10555)）
+图 21. ELECTRA 与 GLUE 开发集上其他语言模型的比较。（图片来源：[Clark et al. 2020](https://arxiv.org/abs/2003.10555)）
 
 # 摘要
 
-|  | 基础模型 | 预训练任务。 |
+|  | 基础模型 | 预训练任务 |
 | --- | --- | --- |
-| CoVe | seq2seq NMT 模型 | 使用翻译数据集进行监督学习。 |
-| ELMo | 两层双向 LSTM | 下一个标记预测。 |
-| CVT | 两层双向 LSTM | 使用标记和未标记数据集进行半监督学习。 |
+| CoVe | seq2seq NMT 模型 | 使用翻译数据集进行监督学习 |
+| ELMo | 两层双向 LSTM | 下一个标记预测 |
+| CVT | 两层双向 LSTM | 使用标记和未标记数据集进行半监督学习 |
+
+
+
+| 模型 | 架构 | 预训练任务 |
+| --- | --- | --- |
 | ULMFiT | AWD-LSTM | 在 Wikitext-103 上进行自回归预训练。 |
 | GPT | Transformer 解码器 | 下一个标记预测。 |
 | BERT | Transformer 编码器 | 掩码语言模型 + 下一个句子预测 |
@@ -550,11 +554,11 @@ $$ \begin{aligned} \mathcal{L}_\text{MLM}(\mathbf{x}, \theta_G) &= \mathbb{E}\Bi
 
 困惑度通常用作内在评估指标，用于衡量语言模型在给定上下文条件下能够多好地捕捉真实词分布。
 
-离散概率分布 $p$ 的困惑度定义为熵的幂运算：
+离散概率分布 `p` 的困惑度定义为熵的幂运算：
 
 $$ 2^{H(p)} = 2^{-\sum_x p(x) \log_2 p(x)} $$
 
-给定一个具有 $N$ 个单词的句子，$s = (w_1, \dots, w_N)$，熵如下所示，简单地假设每个单词具有相同的频率，$\frac{1}{N}$：
+给定一个具有 `N` 个单词的句子，`s = (w_1, \dots, w_N)`，熵如下所示，简单地假设每个单词具有相同的频率，`1/N`：
 
 $$ H(s) = -\sum_{i=1}^N P(w_i) \log_2 p(w_i) = -\sum_{i=1}^N \frac{1}{N} \log_2 p(w_i) $$
 
@@ -566,101 +570,101 @@ $$ \begin{aligned} 2^{H(s)} &= 2^{-\frac{1}{N} \sum_{i=1}^N \log_2 p(w_i)} = (2^
 
 # 常见任务和数据集
 
-**问答**
+## 问答
 
-+   [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/)（斯坦福问答数据集）：一个阅读理解数据集，由一组维基百科文章上提出的问题组成，每个问题的答案都是一段文本。
++ [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/)（斯坦福问答数据集）：一个阅读理解数据集，由一组维基百科文章上提出的问题组成，每个问题的答案都是一段文本。
++ [RACE](http://www.qizhexie.com/data/RACE_leaderboard)（来自考试的阅读理解）：一个大规模的阅读理解数据集，包含超过 28,000 个段落和近 100,000 个问题。该数据集收集自中国的英语考试，面向中学和高中学生。
++ 查看[更多问答数据集](https://lilianweng.github.io/posts/2020-10-29-odqa/#appendix-qa-datasets)。
 
-+   [RACE](http://www.qizhexie.com/data/RACE_leaderboard)（来自考试的阅读理解）：一个大规模的阅读理解数据集，包含超过 28,000 个段落和近 100,000 个问题。该数据集收集自中国的英语考试，面向中学和高中学生。
+## 常识推理
 
-+   查看[更多问答数据集](https://lilianweng.github.io/posts/2020-10-29-odqa/#appendix-qa-datasets)。
++ [Story Cloze Test](http://cs.rochester.edu/nlp/rocstories/)：用于评估故事理解和生成的常识推理框架。该测试要求系统从两个选项中选择多句故事的正确结局。
++ [SWAG](https://rowanzellers.com/swag/)（具有对抗生成的情境）：多项选择；包含 113k 个句子对完成示例，评估基于常识的推理。
 
-**常识推理**
+## 自然语言推理（NLI）
 
-+   [Story Cloze Test](http://cs.rochester.edu/nlp/rocstories/)：用于评估故事理解和生成的常识推理框架。该测试要求系统从两个选项中选择多句故事的正确结局。
+也称为**文本蕴涵**，是一种逻辑推理的练习，用于判断一个句子是否可以从另一个句子中推断出来。
 
-+   [SWAG](https://rowanzellers.com/swag/)（具有对抗生成的情境）：多项选择；包含 113k 个句子对完成示例，评估基于常识的推理。
++ [RTE](https://aclweb.org/aclwiki/Textual_Entailment_Resource_Pool)（文本蕴涵资源池）：由文本蕴涵挑战发起的一组数据集。
++ [SNLI](https://nlp.stanford.edu/projects/snli/)（斯坦福自然语言推理）：由人工标记的 570k 个英语句子对集合，用于平衡分类的标签有`蕴涵`、`矛盾`和`中立`。
++ [MNLI](https://www.nyu.edu/projects/bowman/multinli/)（多样化文体自然语言推理）：类似于 SNLI，但涵盖更多样化的文体和主题，包括转录的演讲、流行小说和政府报告。
++ [QNLI](https://gluebenchmark.com/tasks)（问题 NLI）：从 SQuAD 数据集转换而来，用于对（问题，句子）对进行二元分类任务。
++ [SciTail](http://data.allenai.org/scitail/)：从多项选择科学考试和网络句子中创建的蕴涵数据集。
 
-**自然语言推理（NLI）**：也称为**文本蕴涵**，是一种逻辑推理的练习，用于判断一个句子是否可以从另一个句子中推断出来。
+## 命名实体识别（NER）
 
-+   [RTE](https://aclweb.org/aclwiki/Textual_Entailment_Resource_Pool)（文本蕴涵资源池）：由文本蕴涵挑战发起的一组数据集。
+标记文本中的词序列，这些词是事物的名称，如人名、公司名，或基因和蛋白质名称。
 
-+   [SNLI](https://nlp.stanford.edu/projects/snli/)（斯坦福自然语言推理）：由人工标记的 570k 个英语句子对集合，用于平衡分类的标签有`蕴涵`、`矛盾`和`中立`。
++ [CoNLL 2003 NER task](https://www.clips.uantwerpen.be/conll2003/)：包括路透社的新闻稿，集中在四种命名实体上：人物、地点、组织和其他实体的名称。
++ [OntoNotes 5.0](https://catalog.ldc.upenn.edu/LDC2013T19)：该语料库包含英语、阿拉伯语和中文文本，标记有四种不同的实体类型（PER、LOC、ORG、MISC）。
++ [Reuters Corpus](https://trec.nist.gov/data/reuters/reuters.html)：路透社新闻故事的大量收集。
++ 精细化命名实体识别（FGN）
 
-+   [MNLI](https://www.nyu.edu/projects/bowman/multinli/)（多样化文体自然语言推理）：类似于 SNLI，但涵盖更多样化的文体和主题，包括转录的演讲、流行小说和政府报告。
+## 情感分析
 
-+   [QNLI](https://gluebenchmark.com/tasks)（问题 NLI）：从 SQuAD 数据集转换而来，用于对（问题，句子）对进行二元分类任务。
++ [SST](https://nlp.stanford.edu/sentiment/index.html)（斯坦福情感树库）
++ [IMDb](http://ai.stanford.edu/~amaas/data/sentiment/)：一个包含电影评论的大型数据集，带有二元情感分类标签。
 
-+   [SciTail](http://data.allenai.org/scitail/)：从多项选择科学考试和网络句子中创建的蕴涵数据集。
+## 语义角色标注（SRL）
 
-**命名实体识别（NER）**：标记文本中的词序列，这些词是事物的名称，如人名、公司名，或基因和蛋白质名称。
+模拟句子的谓语-论元结构，通常描述为回答“谁对谁做了什么”。
 
-+   [CoNLL 2003 NER task](https://www.clips.uantwerpen.be/conll2003/)：包括路透社的新闻稿，集中在四种命名实体上：人物、地点、组织和其他实体的名称。
++ [CoNLL-2004 & CoNLL-2005](http://www.lsi.upc.edu/~srlconll/)
 
-+   [OntoNotes 5.0](https://catalog.ldc.upenn.edu/LDC2013T19)：该语料库包含英语、阿拉伯语和中文文本，标记有四种不同的实体类型（PER、LOC、ORG、MISC）。
+## 句子相似度
 
-+   [Reuters Corpus](https://trec.nist.gov/data/reuters/reuters.html)：路透社新闻故事的大量收集。
+也称为*释义检测*
 
-+   精细化命名实体识别（FGN）
++ [MRPC](https://www.microsoft.com/en-us/download/details.aspx?id=52398)（微软释义语料库）：它包含从网络新闻来源中提取的句子对，带有指示每对是否语义等价的注释。
++ [QQP](https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs)（Quora 问题对）STS 基准：语义文本相似性
 
-**情感分析**
+## 句子可接受性
 
-+   [SST](https://nlp.stanford.edu/sentiment/index.html)（斯坦福情感树库）
+一个用于标注句子语法可接受性的任务。
 
-+   [IMDb](http://ai.stanford.edu/~amaas/data/sentiment/)：一个包含电影评论的大型数据集，带有二元情感分类标签。
++ [CoLA](https://nyu-mll.github.io/CoLA/)（语言可接受性语料库）：一个二元单句分类任务。
 
-**语义角色标注（SRL）**：模拟句子的谓语-论元结构，通常描述为回答“谁对谁做了什么”。
+## 文本分块
 
-+   [CoNLL-2004 & CoNLL-2005](http://www.lsi.upc.edu/~srlconll/)
+将文本分成句法相关的词块。
 
-**句子相似度**：也称为*释义检测*
++ [CoNLL-2000](https://www.clips.uantwerpen.be/conll2000/chunking/)
 
-+   [MRPC](https://www.microsoft.com/en-us/download/details.aspx?id=52398)（微软释义语料库）：它包含从网络新闻来源中提取的句子对，带有指示每对是否语义等价的注释。
+## 词性标注（POS）
 
-+   [QQP](https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs)（Quora 问题对）STS 基准：语义文本相似性
+为每个标记标记词性，如名词、动词、形容词等。宾夕法尼亚树库的华尔街日报部分（Marcus 等，1993）。
 
-**句子可接受性**：一个用于标注句子语法可接受性的任务。
+## 机器翻译
 
-+   [CoLA](https://nyu-mll.github.io/CoLA/)（语言可接受性语料库）：一个二元单句分类任务。
+参见[标准自然语言处理](https://nlp.stanford.edu/projects/nmt/)页面。
 
-**文本分块**：将文本分成句法相关的词块。
++ WMT 2015 英语-捷克语数据（大型）
++ WMT 2014 英语-德语数据（中型）
++ IWSLT 2015 英语-越南语数据（小型）
 
-+   [CoNLL-2000](https://www.clips.uantwerpen.be/conll2000/chunking/)
+## 指代消解
 
-**词性标注（POS）**：为每个标记标记词性，如名词、动词、形容词等。宾夕法尼亚树库的华尔街日报部分（Marcus 等，1993）。
+对指代同一底层实体的文本进行聚类。
 
-**机器翻译**：参见[标准自然语言处理](https://nlp.stanford.edu/projects/nmt/)页面。
++ [CoNLL-2012](http://conll.cemantix.org/2012/data.html)
 
-+   WMT 2015 英语-捷克语数据（大型）
+## 长距离依赖
 
-+   WMT 2014 英语-德语数据（中型）
++ [LAMBADA](http://clic.cimec.unitn.it/lambada/)（语言建模扩展以考虑话语方面）：从 BookCorpus 中提取的叙述段落的集合，任务是预测最后一个单词，这需要至少 50 个上下文标记才能成功预测。
++ [儿童图书测试](https://research.fb.com/downloads/babi/)：由[古腾堡计划](https://www.gutenberg.org/)中免费提供的书籍构建。任务是在 10 个候选词中预测缺失的单词。
 
-+   IWSLT 2015 英语-越南语数据（小型）
+## 多任务基准
 
-**指代消解**：对指代同一底层实体的文本进行聚类。
++ GLUE 多任务基准：[`gluebenchmark.com`](https://gluebenchmark.com/)
++ decaNLP 基准：[`decanlp.com`](https://decanlp.com/)
 
-+   [CoNLL-2012](http://conll.cemantix.org/2012/data.html)
+## 无监督预训练数据集
 
-**长距离依赖**
++ [图书语料库](https://googlebooks.byu.edu/): 该语料库包含“来自各种流派的 7000 多本独特未发表的书籍，包括冒险、奇幻和浪漫等。”
++ [10 亿词语语言模型基准](http://www.statmt.org/lm-benchmark/)
++ [英文维基百科](https://en.wikipedia.org/wiki/Wikipedia:Database_download#English-language_Wikipedia): 约 2500M 字
 
-+   [LAMBADA](http://clic.cimec.unitn.it/lambada/)（语言建模扩展以考虑话语方面）：从 BookCorpus 中提取的叙述段落的集合，任务是预测最后一个单词，这需要至少 50 个上下文标记才能成功预测。
-
-+   [儿童图书测试](https://research.fb.com/downloads/babi/)：由[古腾堡计划](https://www.gutenberg.org/)中免费提供的书籍构建。任务是在 10 个候选词中预测缺失的单词。
-
-**多任务基准**
-
-+   GLUE 多任务基准：[`gluebenchmark.com`](https://gluebenchmark.com/)
-
-+   decaNLP 基准：[`decanlp.com`](https://decanlp.com/)
-
-**无监督预训练数据集**
-
-+   [图书语料库](https://googlebooks.byu.edu/): 该语料库包含“来自各种流派的 7000 多本独特未发表的书籍，包括冒险、奇幻和浪漫等。”
-
-+   [10 亿词语语言模型基准](http://www.statmt.org/lm-benchmark/)
-
-+   [英文维基百科](https://en.wikipedia.org/wiki/Wikipedia:Database_download#English-language_Wikipedia): 约 2500M 字
-
-* * *
+---
 
 Cited as:
 
@@ -671,7 +675,7 @@ Cited as:
   journal = "lilianweng.github.io",
   year    = "2019",
   url     = "https://lilianweng.github.io/posts/2019-01-31-lm/"
-} 
+}
 ```
 
 # Reference
@@ -700,11 +704,11 @@ Cited as:
 
 [12] Peter J. Liu 等人. [“通过总结长序列生成维基百科。”](https://arxiv.org/abs/1801.10198) ICLR 2018 年.
 
-[13] Sebastian Ruder. [“2018 年 NLP 领域的 10 个激动人心的想法”](http://ruder.io/10-exciting-ideas-of-2018-in-nlp/) 2018 年 12 月。
+[13] Sebastian Ruder. [“2018 年 NLP 领域的 10 个激动人心的想法”](http://ruder.io/10-exciting-ideas-of-2018-in-nlp/) 2018 年 12 月.
 
 [14] Alec Radford 等人. [“语言模型是无监督多任务学习者。”](https://d4mucfpksywv.cloudfront.net/better-language-models/language_models_are_unsupervised_multitask_learners.pdf). 2019 年.
 
-[15] Rico Sennrich 等人. [“使用子词单元进行稀有词的神经机器翻译。”](https://arxiv.org/abs/1508.07909) arXiv preprint arXiv:1508.07909\. 2015 年.
+[15] Rico Sennrich 等人. [“使用子词单元进行稀有词的神经机器翻译。”](https://arxiv.org/abs/1508.07909) arXiv preprint arXiv:1508.07909. 2015 年.
 
 [16] Zhenzhong Lan 等人. [“ALBERT: 用于自监督学习语言表示的轻量级 BERT。”](https://arxiv.org/abs/1909.11942) arXiv Preprint arXiv:1909.11942 (2019).
 
@@ -720,20 +724,20 @@ Cited as:
 
 [22] Colin Raffel 等人 [“探索统一文本到文本变压器的迁移学习极限”](https://arxiv.org/abs/1910.10683) JMLR 2020.
 
-+   [架构](https://lilianweng.github.io/tags/architecture/)
++ [架构](https://lilianweng.github.io/tags/architecture/)
++ [自然语言处理](https://lilianweng.github.io/tags/nlp/)
++ [长文本](https://lilianweng.github.io/tags/long-read/)
++ [变压器](https://lilianweng.github.io/tags/transformer/)
++ [注意力机制](https://lilianweng.github.io/tags/attention/)
++ [语言模型](https://lilianweng.github.io/tags/language-model/)
 
-+   [自然语言处理](https://lilianweng.github.io/tags/nlp/)
+[« 深度神经网络是否严重过拟合？](https://lilianweng.github.io/posts/2019-03-14-overfit/) [»](https://lilianweng.github.io/posts/2019-03-14-overfit/)
 
-+   [长文本](https://lilianweng.github.io/tags/long-read/)
 
-+   [变压器](https://lilianweng.github.io/tags/transformer/)
 
-+   [注意力机制](https://lilianweng.github.io/tags/attention/)
+# 目标检测第四部分：快速检测模型
 
-+   [语言模型](https://lilianweng.github.io/tags/language-model/)
+原文链接：[目标检测第四部分：快速检测模型](https://lilianweng.github.io/posts/2018-12-27-object-recognition-part-4/)
 
-[«
-
-深度神经网络是否严重过拟合？](https://lilianweng.github.io/posts/2019-03-14-overfit/) [»
-
-目标检测第四部分: 快速检测模型](https://lilianweng.github.io/posts/2018-12-27-object-recognition-part-4/)[](https://twitter.com/intent/tweet/?text=通用语言模型&url=https%3a%2f%2flilianweng.github.io%2fposts%2f2019-01-31-lm%2f&hashtags=architecture%2cnlp%2clong-read%2ctransformer%2cattention%2clanguage-model)[](https://www.linkedin.com/shareArticle?mini=true&url=https%3a%2f%2flilianweng.github.io%2fposts%2f2019-01-31-lm%2f&title=通用语言模型&summary=通用语言模型&source=https%3a%2f%2flilianweng.github.io%2fposts%2f2019-01-31-lm%2f)[](https://reddit.com/submit?url=https%3a%2f%2flilianweng.github.io%2fposts%2f2019-01-31-lm%2f&title=通用语言模型)[](https://facebook.com/sharer/sharer.php?u=https%3a%2f%2flilianweng.github.io%2fposts%2f2019-01-31-lm%2f)[](https://api.whatsapp.com/send?text=通用语言模型%20-%20https%3a%2f%2flilianweng.github.io%2fposts%2f2019-01-31-lm%2f)[](https://telegram.me/share/url?text=通用语言模型&url=https%3a%2f%2flilianweng.github.io%2fposts%2f2019-01-31-lm%2f)© 2024 [Lil'Log](https://lilianweng.github.io/) Powered by [Hugo](https://gohugo.io/) & [PaperMod](https://git.io/hugopapermod)[](#top "返回顶部 (Alt + G)")
+© 2024 [Lil'Log](https://lilianweng.github.io/)  
+Powered by [Hugo](https://gohugo.io/) & [PaperMod](https://git.io/hugopapermod)

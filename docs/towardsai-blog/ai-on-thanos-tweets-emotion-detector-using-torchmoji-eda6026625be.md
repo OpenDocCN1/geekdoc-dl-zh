@@ -1,8 +1,9 @@
+
 # 人工智能在灭霸推特上，使用火炬码的情绪检测器
 
 > 原文：<https://pub.towardsai.net/ai-on-thanos-tweets-emotion-detector-using-torchmoji-eda6026625be?source=collection_archive---------1----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 在 NLP 上使用深度学习。[完整代码可在我的 Github 回购。](https://github.com/arditoibryan/Projects/tree/master/20200621_Thanos_Emotion_Detection)
 
@@ -10,7 +11,7 @@
 
 灭霸大战复仇者联盟，无限战争，2018
 
-[在我的上一篇教程](https://medium.com/towards-artificial-intelligence/using-torchmoji-with-python-and-deep-learning-3fefee62c9a1)中，我终于能够发布代码，在你的 python 代码中使用 torch moji(deep moji 的 PyTorch 版本)。所有接近 NLP 的人工智能开发人员都希望从对一些文本进行情感分析开始。
+在[我的上一篇教程](https://medium.com/towards-artificial-intelligence/using-torchmoji-with-python-and-deep-learning-3fefee62c9a1)中，我终于能够发布代码，在你的 python 代码中使用 torch moji(deep moji 的 PyTorch 版本)。所有接近 NLP 的人工智能开发人员都希望从对一些文本进行情感分析开始。
 
 然而，情感分析有很大的局限性。情感分析的输出范围从-1 到 1，一个单一的维度。你可以在一维输出中找到的集群是通过排序一个列表得到的，到目前为止，没什么特别的。
 
@@ -20,10 +21,15 @@ DeepMoji 已经在 1.246.000 条社交媒体文本上进行了训练，以识别
 
 # 下载推文
 
-要下载成千上万条推文，你可以使用原始的 Twitter API，也可以使用 twint。因为使用这个工具违反了 Twitter 的服务条款，所以要明智。我不会在学术出版物中使用这些数据，并且，在我的存储库中，我将只保存那些不会向您显示发布补间者的用户信息的数据集部分。
+要下载成千上万条推文，你可以使用原始的 Twitter API，也可以使用 `twint`。因为使用这个工具违反了 Twitter 的服务条款，所以要明智。我不会在学术出版物中使用这些数据，并且，在我的存储库中，我将只保存那些不会向您显示发布补间者的用户信息的数据集部分。
 
 ```
-!pip3 install twint[https://github.com/twintproject/twint](https://github.com/twintproject/twint)import twint# Configure
+!pip3 install twint
+https://github.com/twintproject/twint
+
+import twint
+
+# Configure
 c = twint.Config()
 c.Search = '#thanos', 'Thanos'
 #c.Search = 'Thanos', 'snap'
@@ -41,7 +47,7 @@ c.Output = "Thanos.csv"
 twint.run.Search(c)
 ```
 
-经过 10 分钟的等待时间，我已经能够存储 5k 条推文进行分析。的。csv 文件已自动存储在我的文件中，因此我可以在以后检索它。
+经过 10 分钟的等待时间，我已经能够存储 5k 条推文进行分析。的。`csv` 文件已自动存储在我的文件中，因此我可以在以后检索它。
 
 # 正在安装 DeepMoji
 
@@ -49,8 +55,8 @@ twint.run.Search(c)
 
 ```
 #Install torchMoji
-!pip3 install torch==1.0.1 -f [https://download.pytorch.org/whl/cpu/stable](https://download.pytorch.org/whl/cpu/stable) 
-!git clone [https://github.com/huggingface/torchMoji](https://github.com/huggingface/torchMoji)
+!pip3 install torch==1.0.1 -f https://download.pytorch.org/whl/cpu/stable 
+!git clone https://github.com/huggingface/torchMoji
 import os
 os.chdir('torchMoji')
 !pip3 install -e .
@@ -85,13 +91,17 @@ def deepmojify(sentence, top_n=5, return_emoji=True, return_prob=False):
   #converte lista probabilità in emoticon più probabili
   def top_elements(array, k):
     ind = np.argpartition(array, -k)[-k:]
-    return ind[np.argsort(array[ind])][::-1]tokenized, _, _ = st.tokenize_sentences([sentence])
+    return ind[np.argsort(array[ind])][::-1]
+
+  tokenized, _, _ = st.tokenize_sentences([sentence])
   #print(tokenized)
   #lista di probabilità
   prob = model(tokenized)[0]
   #se ci sono errori parte da qui: too many values to unpack (expected 2), non riesce a trovare prob
   #trova le n emoticono più alte 
-  emoji_ids = top_elements(prob, top_n)#converte questi numeri in emoticons
+  emoji_ids = top_elements(prob, top_n)
+
+  #converte questi numeri in emoticons
   emojis = map(lambda x: EMOJIS[x], emoji_ids)
 
   if return_emoji == False and return_prob == False:
@@ -131,14 +141,20 @@ array([
 tweet 数据集被存储为熊猫数据帧。然而，前面的函数将单个文本作为输入。该函数将列表作为输入，然后创建一个数据帧，在下面的列中存储指定数量的表情符号。
 
 ```
-import pandas as pd#converts a list to emoji
+import pandas as pd
+
+#converts a list to emoji
 def emoji_dataset(list1, n_emoji=3, only_prob=False):
-  emoji_list = [[x] for x in list1]for _ in range(len(list1)):
+  emoji_list = [[x] for x in list1]
+
+  for _ in range(len(list1)):
     for n_emo in range(1, n_emoji+1):
       if only_prob == False:
         emoji_list[_].append(deepmojify(list1[_], top_n=n_emoji, return_emoji=True, return_prob=False)[2*-n_emo+1])
       else:
-        emoji_list[_].append(deepmojify(list1[_], top_n=1, return_emoji=False, return_prob=True))emoji_list = pd.DataFrame(emoji_list)
+        emoji_list[_].append(deepmojify(list1[_], top_n=1, return_emoji=False, return_prob=True))
+
+  emoji_list = pd.DataFrame(emoji_list)
   return emoji_list
 ```
 
@@ -146,9 +162,9 @@ def emoji_dataset(list1, n_emoji=3, only_prob=False):
 
 ## 清理数据
 
-最后，我可以收集 5k 条推文。在将它们输入 emoji_dataset 功能之前，我会仔细检查，至少，这些推文包含关键词“灭霸”。
+最后，我可以收集 5k 条推文。在将它们输入 `emoji_dataset` 功能之前，我会仔细检查，至少，这些推文包含关键词“灭霸”。
 
-* * *我认为有更好的方法来从无效的推文中选择有效的，但是我还没有探索它们。Twint 并不总是完美的，它可能会下载不相关的推文。
+* * *我认为有更好的方法来从无效的推文中选择有效的，但是我还没有探索它们。`Twint` 并不总是完美的，它可能会下载不相关的推文。
 
 ```
 ##Emotional Detector
@@ -172,7 +188,9 @@ def check_string(string1):
   elif 'THANOS' in string1:
     return 1
   else:
-    return 0#cleaning the data
+    return 0
+
+#cleaning the data
 df['healthy'] = 0
 df
 ```

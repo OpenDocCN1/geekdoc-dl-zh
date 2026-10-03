@@ -1,20 +1,20 @@
-# Docker + Flask |对 Python API 进行 Dockerizing
+
+
+# Docker + Flask | 对 Python API 进行 Dockerizing
 
 > 原文：<https://pub.towardsai.net/docker-flask-dockerizing-a-python-api-168d3899f482?source=collection_archive---------0----------------------->
 
-## [编程](https://towardsai.net/p/category/programming)
+## 编程
 
-![](img/25a2d706d0c8e61e8026284c023409f8.png)
-
-[容器是目前软件开发中最热门的趋势之一。它不仅使创建、部署和运行应用程序变得更加容易，而且通过使用容器，您可以确信您的应用程序可以在任何机器上运行，不管您创建和测试的代码与您的机器有什么不同。](https://www.docker.com/)
+容器是目前软件开发中最热门的趋势之一。它不仅使创建、部署和运行应用程序变得更加容易，而且通过使用容器，您可以确信您的应用程序可以在任何机器上运行，不管您创建和测试的代码与您的机器有什么不同。
 
 在本教程中，我们将向您展示如何轻松对接一个 Flask API。我们将使用这个 [Python Rest API 示例](https://predictivehacks.com/python-rest-api-example/)。这是一个简单的 API，给定一个图像 URL，它返回图像的主色。
 
-我们强烈建议使用 [Conda](https://predictivehacks.com/working-with-anaconda-environments/) 或 pip 创建一个新的 python 环境，这样您就可以轻松地创建您的 **requirements.txt** 文件，其中包含您在项目中使用的所有库。
+我们强烈建议使用 [Conda](https://predictivehacks.com/working-with-anaconda-environments/) 或 pip 创建一个新的 python 环境，这样您就可以轻松地创建您的 `requirements.txt` 文件，其中包含您在项目中使用的所有库。
 
-我们将要 dockerize 的 Flask API 使用了两个。py 文件。
+我们将要 dockerize 的 Flask API 使用了两个 `.py` 文件。
 
-# 颜色. py
+## 颜色.py
 
 ```
 import PIL
@@ -53,7 +53,7 @@ def top_colors(url, n=10):
     return(output.head(n).to_dict())
 ```
 
-# main.py
+## main.py
 
 ```
 from flask import Flask, jsonify, request
@@ -73,13 +73,13 @@ if __name__ == '__main__':
     app.run(debug=True,host='0.0.0.0', port=9007)
 ```
 
-正如我们之前所说的，我们必须创建 requirements.txt 文件。我们在激活项目环境后使用 pip 冻结命令。
+正如我们之前所说的，我们必须创建 `requirements.txt` 文件。我们在激活项目环境后使用 `pip freeze` 命令。
 
 ```
 pip freeze > requirements.txt
 ```
 
-如果您打开 requirements.txt，您应该会看到列出了项目所需的所有库。
+如果您打开 `requirements.txt`，您应该会看到列出了项目所需的所有库。
 
 ```
 certifi==2020.6.20
@@ -103,11 +103,11 @@ webcolors==1.4
 Werkzeug==1.0.1
 ```
 
-# 归档
+## 归档
 
-让我们开始整理过程。我们只需要创建一个名为 Dockerfile 的新文件。然后我们会在里面添加几行代码。
+让我们开始整理过程。我们只需要创建一个名为 `Dockerfile` 的新文件。然后我们会在里面添加几行代码。
 
-Dockerfile 文件由定义如何构建映像的简单命令组成。第一行是我们的基本图像。有很多图像可以使用，比如 Linux，预装 Python 的 Linux，以及专门为数据科学项目制作的库或图像。你可以在 [docker hub](https://hub.docker.com/) 探索它们。我们将使用 Python:3.8 图像。
+`Dockerfile` 文件由定义如何构建映像的简单命令组成。第一行是我们的基本图像。有很多图像可以使用，比如 Linux，预装 Python 的 Linux，以及专门为数据科学项目制作的库或图像。你可以在 [docker hub](https://hub.docker.com/) 探索它们。我们将使用 `python:3.8` 图像。
 
 ```
 FROM python:3.8
@@ -123,7 +123,7 @@ COPY colors.py ./colors.py
 COPY main.py ./main.py
 ```
 
-然后我们必须安装库，所以我们必须添加 pip install 命令来运行。
+然后我们必须安装库，所以我们必须添加 `pip install` 命令来运行。
 
 ```
 FROM python:3.8
@@ -135,7 +135,7 @@ COPY main.py ./main.py
 RUN pip install -r requirements.txt
 ```
 
-最后，我们必须使用 **CMD** 指定在容器中运行什么命令。在我们的例子中是 **python main.py** 。
+最后，我们必须使用 `CMD` 指定在容器中运行什么命令。在我们的例子中是 `python main.py`。
 
 ```
 FROM python:3.8
@@ -149,9 +149,9 @@ RUN pip install -r requirements.txt
 CMD ["python", "./main.py"]
 ```
 
-# 如何构建映像并运行容器
+## 如何构建映像并运行容器
 
-要构建 docker 映像，您需要转到 Dockerfile 所在的工作目录，并运行以下命令。
+要构建 docker 映像，您需要转到 `Dockerfile` 所在的工作目录，并运行以下命令。
 
 ```
 docker build -t your_docker_image_name -f Dockerfile .
@@ -182,9 +182,7 @@ wheat: 0.0308
 
 你成功了！您刚刚对 Flask API 进行了对接！就这么简单。
 
-![](img/d89bdb14edf1e3c35065d0b5dd0b3306.png)
-
-# Docker 的一些有用命令
+## Docker 的一些有用命令
 
 获取正在运行的容器的列表
 
@@ -206,3 +204,4 @@ docker logs fe77
 ```
 
 *最初发表于*[*【https://predictivehacks.com】*](https://predictivehacks.com/how-to-use-docker-for-flask-api/)*。*
+

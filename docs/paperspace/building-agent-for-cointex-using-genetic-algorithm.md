@@ -1,3 +1,5 @@
+
+
 # 用遗传算法构建 CoinTex 游戏代理
 
 > 原文：<https://blog.paperspace.com/building-agent-for-cointex-using-genetic-algorithm/>
@@ -12,21 +14,21 @@
 
 本教程的大纲如下:
 
-*   CoinTex 概述
-*   游戏是如何运作的？
-*   获取屏幕引用
-*   获取硬币位置
-*   获得怪物位置
-*   获得射击位置
-*   安装 [PyGAD](https://blog.paperspace.com/genetic-algorithm-applications-using-pygad/)
-*   代理是如何工作的？
-*   构建生成回调函数
-*   使用 PyGAD 创建遗传算法的实例
-*   进一步阅读
+* CoinTex 概述
+* 游戏是如何运作的？
+* 获取屏幕引用
+* 获取硬币位置
+* 获得怪物位置
+* 获得射击位置
+* 安装 [PyGAD](https://blog.paperspace.com/genetic-algorithm-applications-using-pygad/)
+* 代理是如何工作的？
+* 构建生成回调函数
+* 使用 PyGAD 创建遗传算法的实例
+* 进一步阅读
 
 > 要直接跳到涉及遗传算法的部分，[点击这里](#genetic)。
 
-## **CoinTex 概述**
+## CoinTex 概述
 
 CoinTex 是一款开源的跨平台 Python 3 游戏，使用 Kivy 框架创建。游戏的源代码可以在 [GitHub](https://github.com/ahmedfgad/CoinTex) 上获得——也可以随意下载和运行游戏。
 
@@ -89,14 +91,14 @@ pos_hint = {'x': 0.2, 'y': 0.4}
 
 考虑构建一个自己玩游戏的代理，代理应该完成两个任务:
 
-1.  代理人应该将玩家的位置改变到更靠近硬币的位置来收集硬币。
-2.  代理人要把玩家的位置换到远离怪物和火焰的地方，以免被杀死。
+1. 代理人应该将玩家的位置改变到更靠近硬币的位置来收集硬币。
+2. 代理人要把玩家的位置换到远离怪物和火焰的地方，以免被杀死。
 
 因此，有助于代理做出决策的输入是:
 
-1.  硬币位置。
-2.  怪物的位置[如果有的话]。
-3.  火场位置[如果有的话]。
+1. 硬币位置。
+2. 怪物的位置[如果有的话]。
+3. 火场位置[如果有的话]。
 
 代理的输出是新玩家的位置。
 
@@ -108,7 +110,7 @@ pos_hint = {'x': 0.2, 'y': 0.4}
 
 在讨论如何获得硬币、怪物和火焰的位置之前，下一节讨论如何获得对关卡屏幕的引用。
 
-## **获取屏幕参考**
+## 获取屏幕参考
 
 每一关都有对应的 Kivy 画面。该屏幕包含所有关于关卡的信息。这包括关于玩家、硬币、怪物、火等等的信息。因此，要获得关于某个级别的一些信息，首先要做的是获得对该级别的引用。
 
@@ -122,7 +124,7 @@ curr_screen = app.root.screens[lvl_num]
 
 接下来的 3 个部分讨论了如何获得硬币、怪物和火焰的位置。
 
-## **获取硬币位置**
+## 获取硬币位置
 
 在屏幕内，有一个名为`coins_ids`的字典，它保存着**未收集的**硬币的位置。被收集的硬币从字典中删除。
 
@@ -141,7 +143,7 @@ curr_coin_center = [curr_coin.pos_hint['x'], curr_coin.pos_hint['y']]
 
 这是需要知道的硬币进行。下一节讨论如何获得怪物的位置。
 
-## **获得怪物位置**
+## 获得怪物位置
 
 对于每个屏幕，都有一个名为`num_monsters`的属性来保存屏幕上怪物的数量。下一行打印该属性的值。
 
@@ -176,7 +178,7 @@ for i in range(curr_screen.num_monsters):
 
 下一节讨论获取火灾的位置。
 
-## **获取射击位置**
+## 获取射击位置
 
 火的待遇和怪物差不多。唯一的变化是使用了**火**这个词，而不是**怪物**。下一个代码创建了一个名为`fires_pos`的列表，它保存了编号为`lvl_num`的屏幕中所有火的位置。
 
@@ -265,7 +267,10 @@ Solution 4 : 1 / 1.25 = 0.8
 
 假设`monsters_pos`是一个包含所有怪物位置的嵌套列表，下面是计算解决方案和怪物位置之间的距离并更新`output`变量中计算的适应值的代码。
 
-如果解在怪物周围 0.3 宽 0.3 高的一个方框内，那么适应度值减少 300，将解标记为危险。否则，适应值增加 100，以将该解决方案标记为安全。用户可以自由选择其他值，并查看它们如何影响代理。
+
+
+
+如果解在怪物周围`0.3`宽`0.3`高的一个方框内，那么适应度值减少`300`，将解标记为危险。否则，适应值增加`100`，以将该解决方案标记为安全。用户可以自由选择其他值，并查看它们如何影响代理。
 
 ```py
 for monst_pos in monsters_pos:
@@ -277,7 +282,7 @@ for monst_pos in monsters_pos:
         output += 100
 ```
 
-火的待遇和怪物差不多。假设嵌套列表`fires_pos`保存所有火的位置，那么下一个代码基于火的位置更新适合度值。如果遗传算法建议的解在火堆周围 0.3 宽 0.3 高的一个方框内，那么适应度值减少 300。否则增加 100。
+火的待遇和怪物差不多。假设嵌套列表`fires_pos`保存所有火的位置，那么下一个代码基于火的位置更新适合度值。如果遗传算法建议的解在火堆周围`0.3`宽`0.3`高的一个方框内，那么适应度值减少`300`。否则增加`100`。
 
 ```py
 for fire_pos in fires_pos:
@@ -321,30 +326,30 @@ for fire_pos in fires_pos:
 
 在这个项目中，遗传算法是使用名为 [PyGAD](https://pygad.readthedocs.io) 的库构建的。下一节讨论安装 [PyGAD](https://pygad.readthedocs.io) 。
 
-## **安装 PyGAD**
+## 安装 PyGAD
 
-必须安装 PyGAD 才能继续这个项目。你可以从 PyPI 下载它的[轮子文件，或者使用`pip`安装程序，如下所示。](https://files.pythonhosted.org/packages/ac/5a/13560027da388e6596ff17f525cb4876a3b9fd333ac71fe2452b76a09bce/pygad-2.4.0-py3-none-any.whl)
+必须安装 PyGAD 才能继续这个项目。你可以从 PyPI 下载它的[轮子文件](https://files.pythonhosted.org/packages/ac/5a/13560027da388e6596ff17f525cb4876a3b9fd333ac71fe2452b76a09bce/pygad-2.4.0-py3-none-any.whl)，或者使用`pip`安装程序，如下所示。
 
 ```py
 pip install pygad>=2.4.0
 ```
 
-对于 Linux/Mac，使用`pip3`，因为 PyGAD 是用 Python 3 开发的。[查看文档](https://pygad.readthedocs.io)了解关于 PyGAD 中参数、类和子模块的更多信息。你也可以查看我的教程，使用 PyGAD 的 [5 个遗传算法应用，它更深入地介绍了这个库，并展示了如何在 5 个不同的用例中使用它。](https://blog.paperspace.com/genetic-algorithm-applications-using-pygad)
+对于 Linux/Mac，使用`pip3`，因为 PyGAD 是用 Python 3 开发的。[查看文档](https://pygad.readthedocs.io)了解关于 PyGAD 中参数、类和子模块的更多信息。你也可以查看我的教程，使用 PyGAD 的 [5 个遗传算法应用](https://blog.paperspace.com/genetic-algorithm-applications-using-pygad)，它更深入地介绍了这个库，并展示了如何在 5 个不同的用例中使用它。
 
 使用遗传算法解决的每个问题都有一个适应度函数。这是一个必须仔细设计的关键参数，因为它用于判断解决方案是好是坏。
 
-## **建立适应度函数**
+## 建立适应度函数
 
 遗传算法中的适应度函数是接受由算法产生的解作为输入并返回适应度值作为输出的函数。适应值越高，解决方案越好。
 
-在 PyGAD 中，fitness 函数是一个常规的 Python 函数，它接受两个参数作为输入:
+在 PyGAD 中，fitness 函数是一个常规的 Python 函数，它接受两个参数作为输入：
 
-1.  解决方法。
-2.  总体解的指数。
+1. 解决方法。
+2. 总体解的指数。
 
 该函数应该返回一个代表解的适合度值的数值。用户的工作是适当地构建适应度函数，以便它表示问题被很好地解决了。
 
-以下是为 PyGAD 构建健身函数的模板:
+以下是为 PyGAD 构建健身函数的模板：
 
 ```py
 def fitness_function(solution, solution_idx):
@@ -357,7 +362,7 @@ def fitness_function(solution, solution_idx):
 
 如前所述，代理人根据硬币、怪物和火的当前位置决定玩家的下一个位置。适应度函数使用这些位置来计算适应度值。
 
-下面列出了适应度函数的完整实现。请注意，其 90%的代码前面已经讨论过了。
+下面列出了适应度函数的完整实现。请注意，其 90% 的代码前面已经讨论过了。
 
 第一行返回对当前级别屏幕的引用。变量`lvl_num`的值在`screen_on_enter()`回调方法中设置，这将在后面讨论。
 
@@ -414,7 +419,7 @@ def fitness_func(solution, solution_idx):
 
 在构建了适应度函数之后，在下一节中还要创建另一个函数。这个函数在每次生成完成后被调用。
 
-## **构建生成回调函数**
+## 构建生成回调函数
 
 本节讨论构建一个回调函数，在完成遗传算法的一代后调用。我们来讨论一下为什么需要这样的功能。
 
@@ -459,13 +464,13 @@ def callback_generation(ga_instance):
 
 一旦适应度和回调函数准备好了，就该使用 PyGAD 创建一个遗传算法的实例并运行它了。这将在下一节讨论。
 
-## **使用 PyGAD 创建遗传算法的实例**
+## 使用 PyGAD 创建遗传算法的实例
 
 PyGAD 有一个名为`GA`的类，用于创建遗传算法的实例。在 PyGAD 2.4.0 中，`pygad.GA`类的构造函数接受 20 个参数。在这些参数中，下一段代码使用这个项目所需的参数来创建一个实例。
 
 请注意，`fitness_func`参数被赋予之前创建的适应度函数。同样，`callback_generation`参数接受生成回调函数。
 
-`num_genes`参数被赋予值 2，因为每个解只有 2 个值(玩家的 x 和 y 位置)。
+`num_genes`参数被赋予值 2，因为每个解只有 2 个值（玩家的 x 和 y 位置）。
 
 `random_mutation_min_val`和`random_mutation_max_val`参数被赋予值 0.0 和 1.0，因为 x 和 y 位置被限制在该范围内。将`mutation_by_replacement`参数设置为`True`以保持 x 和 y 位置在 0.0 到 1.0 的范围内是很重要的。
 
@@ -502,6 +507,8 @@ ga_instance.run()
 
 这个调用的构造函数接受一个名为`screen`的参数，该参数指向当前屏幕/级别。
 
+
+
 ```py
 import threading
 
@@ -529,9 +536,9 @@ class CollectCoinThread(threading.Thread):
 
 下一节将讨论当关卡/屏幕启动时，如何启动遗传算法。
 
-## **启动遗传算法**
+## 启动遗传算法
 
-要回答的一个重要问题是从哪里开始`CollectCoinThread`线程？答案在`CointexApp`类的`screen_on_enter()`回调方法中。当一个屏幕(即关卡)打开时，调用`screen_on_enter()`方法。
+要回答的一个重要问题是从哪里开始`CollectCoinThread`线程？答案在`CointexApp`类的`screen_on_enter()`回调方法中。当一个屏幕（即关卡）打开时，调用`screen_on_enter()`方法。
 
 在这个方法的末尾，只需放置下一个代码。它创建一个名为`lvl_num`的全局变量来保存当前级别/屏幕的编号。然后，创建了一个新的`CollectCoinThread`线程实例。最后，线程通过调用`start()`方法启动。
 
@@ -546,25 +553,25 @@ collectCoinThread.start()
 
 此时，项目已经完成。下一节将提到 GitHub 项目，该项目包含 CoinTex 和代理的代码。
 
-## **GitHub 上的项目**
+## GitHub 上的项目
 
 CoinTex 的源代码可以在 [ahmedfgad/CoinTex](https://github.com/ahmedfgad/CoinTex) GitHub 项目中获得。
 
-遗传算法代理的源代码可以在[Ahmed gad/CoinTex/player ga](https://github.com/ahmedfgad/CoinTex/tree/master/PlayerGA)目录下获得。此目录可能会在发布教程后更新。教程中讨论的确切代码可以在[ahmedfgad/CoinTex/player ga/tutorial project](https://github.com/ahmedfgad/CoinTex/tree/master/PlayerGA/TutorialProject)目录下找到。
+遗传算法代理的源代码可以在 [Ahmed gad/CoinTex/player ga](https://github.com/ahmedfgad/CoinTex/tree/master/PlayerGA) 目录下获得。此目录可能会在发布教程后更新。教程中讨论的确切代码可以在 [ahmedfgad/CoinTex/player ga/tutorial project](https://github.com/ahmedfgad/CoinTex/tree/master/PlayerGA/TutorialProject) 目录下找到。
 
-## **延伸阅读**
+## 延伸阅读
 
-*   文章:[遗传算法优化简介](https://towardsdatascience.com/introduction-to-optimization-with-genetic-algorithm-2f5001d9964b)
-*   教程: [5 使用 PyGAD 的遗传算法应用](https://blog.paperspace.com/genetic-algorithm-applications-using-pygad)
-*   教程:[遗传算法在 Python 中的实现](https://towardsdatascience.com/genetic-algorithm-implementation-in-python-5ab67bb124a6)
-*   书:[使用深度学习的实用计算机视觉应用与 CNN](https://www.amazon.com/Practical-Computer-Vision-Applications-Learning/dp/1484241665)
-*   教程: [Python for Android:开始构建 Kivy 跨平台应用](https://www.linkedin.com/pulse/python-android-start-building-kivy-cross-platform-applications-gad)
-*   Book: [在 Android Studio 中使用 Kivy 用 Python 构建 Android 应用程序](https://www.amazon.com/Building-Android-Python-Using-Studio/dp/1484250303)
+* 文章：[遗传算法优化简介](https://towardsdatascience.com/introduction-to-optimization-with-genetic-algorithm-2f5001d9964b)
+* 教程：[5 使用 PyGAD 的遗传算法应用](https://blog.paperspace.com/genetic-algorithm-applications-using-pygad)
+* 教程：[遗传算法在 Python 中的实现](https://towardsdatascience.com/genetic-algorithm-implementation-in-python-5ab67bb124a6)
+* 书：[使用深度学习的实用计算机视觉应用与 CNN](https://www.amazon.com/Practical-Computer-Vision-Applications-Learning/dp/1484241665)
+* 教程：[Python for Android: 开始构建 Kivy 跨平台应用](https://www.linkedin.com/pulse/python-android-start-building-kivy-cross-platform-applications-gad)
+* 书：[在 Android Studio 中使用 Kivy 用 Python 构建 Android 应用程序](https://www.amazon.com/Building-Android-Python-Using-Studio/dp/1484250303)
 
-## **结论**
+## 结论
 
-该教程讨论了如何使用遗传算法为一个名为 [CoinTex](https://github.com/ahmedfgad/CoinTex) 的游戏创建一个游戏代理。这款游戏是开源的，跨平台的，使用 Kivy 用 Python 开发，[可用于 Android](https://play.google.com/store/apps/details?id=coin.tex.cointexreactfast&hl=en) 。
+该教程讨论了如何使用遗传算法为一个名为 [CoinTex](https://github.com/ahmedfgad/CoinTex) 的游戏创建一个游戏代理。这款游戏是开源的，跨平台的，使用 Kivy 用 Python 开发，[可用于 Android](https://play.google.com/store/apps/details?id=coin.tex.cointexreactfast&hl=en)。
 
-[PyGAD](https://pygad.readthedocs.io/) ，一个开源的 Python 库，用于实现遗传算法。
+[PyGAD](https://pygad.readthedocs.io/)，一个开源的 Python 库，用于实现遗传算法。
 
 我们看到，我们的代理可以有效地工作，即使在困难的水平，有许多硬币，怪物，和火。

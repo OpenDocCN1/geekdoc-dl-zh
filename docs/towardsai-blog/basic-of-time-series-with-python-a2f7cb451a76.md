@@ -1,12 +1,11 @@
+
 # Python 时间序列基础
 
 > 原文：<https://pub.towardsai.net/basic-of-time-series-with-python-a2f7cb451a76?source=collection_archive---------0----------------------->
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 熊猫时间序列的工作函数和基本原理
-
-![](img/83f34b8fb7fd4db9a98b84f7fa88ffcc.png)
 
 照片由[艾萨克·史密斯](https://unsplash.com/@isaacmsmith?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 拍摄
 
@@ -17,12 +16,6 @@
 我们在时间序列数据中处理什么？简单地说，我们处理时间和日期。哦！等一下，但这不仅仅是时间和日期。它由时间中的秒、分和小时以及日期中的日、周、月和年组成。
 
 时间序列在许多领域都有应用，如天气预报、股票市场、信号系统、数据传输管理等。
-
-[](https://medium.com/towards-artificial-intelligence/time-series-analysis-with-python-6002ec6d5aa4) [## 用 Python 进行时间序列分析
-
-### 熊猫数据框的日期和时间分析
-
-medium.com](https://medium.com/towards-artificial-intelligence/time-series-analysis-with-python-6002ec6d5aa4) 
 
 我们将逐步用 python 对时间序列进行分析和实践。python 中处理数据和时间的基本功能是`datetime`。
 
@@ -42,22 +35,22 @@ datetime.datetime(2020, 12, 30, 0, 0)
 
 嗯，我们看到用`datetime`对象创建数据和时间。在我们深入探讨之前，让我们先了解一下 python 中对时间序列的一些定义。
 
-*   ***Datetime:*** 用于 python 中时间和序列的基本功能。
-*   ***Dateutils:*** 也是一个基本的函数对象但是作为第三方模块。如果您的 python 环境中没有安装`dateutils`，您可以通过 pip 命令安装它。
+- **Datetime:** 用于 python 中时间和序列的基本功能。
+- **Dateutils:** 也是一个基本的函数对象但是作为第三方模块。如果您的 python 环境中没有安装`dateutils`，您可以通过 pip 命令安装它。
 
 ```
 pip install python-dateutil
 ```
 
-*   ***时间戳:*** 用来知道物体在特定时刻的确切参照物。
-*   ***时间增量:*** 它是一个`datetime`类中两个时间戳之间以天、小时、分钟或秒为单位的持续时间。
-*   ***日历:*** 类 Calendar 对象包含了很多与日历相关的功能。通过使用 calendar 类，我们可以访问许多方法，如*日历*、*弱日*、*月范围*、*月*、 *HTML 日历*等等。
-*   ***时间间隔:*** 是一个间隔时间点，即起点和终点。
-*   ***Time:*** 它是`datetime`类中的一个方法，我们可以在其中访问和使用很多时间功能。
+- **时间戳:** 用来知道物体在特定时刻的确切参照物。
+- **时间增量:** 它是一个`datetime`类中两个时间戳之间以天、小时、分钟或秒为单位的持续时间。
+- **日历:** 类 Calendar 对象包含了很多与日历相关的功能。通过使用 calendar 类，我们可以访问许多方法，如*日历*、*弱日*、*月范围*、*月*、 *HTML 日历*等等。
+- **时间间隔:** 是一个间隔时间点，即起点和终点。
+- **Time:** 它是`datetime`类中的一个方法，我们可以在其中访问和使用很多时间功能。
 
 日期和时间功能也在 **NumPy** 库中。它们的名字分别是`datetime64`和`timedelta64`。
 
-我们还可以在**熊猫**库中看到数据和时间的初级创建方法。它们如下所示:
+我们还可以在**熊猫**库中看到数据和时间的初级创建方法。它们如下所示：
 
 在日期时间→ `to_datetime`，`to_range`
 
@@ -66,12 +59,6 @@ pip install python-dateutil
 在时间跨度上→ `period`，`period_range`
 
 时间序列分析中日期和时间的良好用途是当我们在序列或数据帧中使用日期或时间组件作为索引时。系列是单个列，而数据框是矩阵形式的多个列的组合。
-
-[](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3) [## 用 Python 全面解释线性回归
-
-### 如何用一个真实的例子解决回归问题。
-
-medium.com](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3) 
 
 `dateutils`使用处理部分字符串的解析。下面给出的例子说明了如何解析用来从日期和时间格式的字符串中获取日期时间格式。
 
@@ -87,7 +74,7 @@ from dateutil.parser import parseparse("Yesterday was January 4, 2021", fuzzy_wi
 
 现在，我们将讨论 pandas 的日期和时间，因为使用 pandas，我们可以处理具有大量数据的序列或数据帧，并且使用 python 可以轻松地将日期/时间作为索引。
 
-熊猫的时间序列示例:
+熊猫的时间序列示例：
 
 ```
 #import pandas library
@@ -111,8 +98,6 @@ data = pd.Series([0, 1, 2, 3], index=index)
 print(data)
 ```
 
-![](img/8c962950c6f85152a31a51fc278d9a29.png)
-
 一个数据帧中的两个系列。作者图片
 
 为了制作一个数据框架，我们可以用熊猫的数据框架
@@ -122,8 +107,6 @@ df = pd.DataFrame({'year': [2020, 2021], 'month': [1, 2], 'day': [1,
                    1]})
 print(df)
 ```
-
-![](img/52e479095ae68be86594d2f151489830.png)
 
 日期的数据框。作者图片
 
@@ -143,8 +126,6 @@ series_date = pd.Series(['2020-1-20', '2020-1-21', '2020-1-22',
               '2020-1-23', '2020-1-24', '2020-1-25', '2020-1-26'])
 print(series_date)
 ```
-
-![](img/521855949c98494a62ba522f322729b6.png)
 
 一系列日期。作者图片
 
@@ -188,11 +169,9 @@ s_day = pd.Series(pd.date_range("2020-1-1", periods=5, freq="D"))
 s_day
 ```
 
-![](img/61102f562fac5ed5a943134d116c2206.png)
-
 周期根据频率而变化。作者图片
 
-结论:
+结论：
 
 时间序列的基础主要是用日期和时间数据框架进行分析。制作一个日期和时间的索引对分析数据和时间记录有很大的帮助。
 
@@ -200,8 +179,6 @@ s_day
 
 # 推荐文章
 
-1.  [NLP —用 Python 从零到英雄](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
-
+1. [NLP —用 Python 从零到英雄](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
 2. [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
-
 3. [MySQL:零到英雄](https://medium.com/towards-artificial-intelligence/mysql-zero-to-hero-with-syntax-of-all-topics-92e700762c7b?source=friends_link&sk=35a3f8dc1cf1ebd1c4d5008a5d12d6a3)

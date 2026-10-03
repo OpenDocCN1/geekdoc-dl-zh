@@ -1,4 +1,5 @@
-# 让你的仪表盘脱颖而出——李克特图表(第二部分)
+
+# 让你的仪表盘脱颖而出——李克特图表（第二部分）
 
 > 原文：<https://pub.towardsai.net/make-your-dashboard-stand-out-likert-chart-part-2-a1216d8c8015?source=collection_archive---------2----------------------->
 
@@ -6,33 +7,19 @@
 
 图片由 Tableau.com 拍摄
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
 ## 打动你的观众和老板！
 
-对我来说，Tableau 是唯一一种能让我像艺术家一样做数据科学的工具。然而，如果每个人都用 Tableau 做同样的可视化，那就没什么意思了。这篇文章是我的系列文章“让你的仪表板脱颖而出”中的一集，该系列文章为你提供了一些精彩但非默认的可视化想法。如果你对我来说是新的，一定要看看下面的文章:
+对我来说，`Tableau`是唯一一种能让我像艺术家一样做数据科学的工具。然而，如果每个人都用`Tableau`做同样的可视化，那就没什么意思了。这篇文章是我的系列文章“让你的仪表板脱颖而出”中的一集，该系列文章为你提供了一些精彩但非默认的可视化想法。如果你对我来说是新的，一定要看看下面的文章：
 
-[](/make-your-dashboard-stand-out-slope-chart-7b565a0bb35b) [## 让您的仪表盘脱颖而出—斜率图表
+- [让您的仪表盘脱颖而出—斜率图表](/make-your-dashboard-stand-out-slope-chart-7b565a0bb35b)
+- [让你的仪表盘脱颖而出——哑铃图表](/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85)
+- [让你的仪表板脱颖而出-华夫格图](/make-your-dashboard-stand-out-waffle-chart-70232488ebba)
+- [让您的仪表板脱颖而出—桑基图](/make-your-dashboard-stand-out-sankey-diagram-c2ead0201aa6)
+- [让您的仪表板脱颖而出—填充百分比球图](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f)
 
-### 打动你的观众和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-slope-chart-7b565a0bb35b) [](/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85) [## 让你的仪表盘脱颖而出——哑铃图表
-
-### 让你的仪表盘脱颖而出——哑铃图表
-
-让你的仪表盘脱颖而出——哑铃 Chartpub.towardsai.net](/make-your-dashboard-stand-out-dumbbell-chart-ae36d399e85) [](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) [## 让你的仪表板脱颖而出-华夫格图
-
-### 打动你的客户和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-waffle-chart-70232488ebba) [](/make-your-dashboard-stand-out-sankey-diagram-c2ead0201aa6) [## 让您的仪表板脱颖而出—桑基图
-
-pub.towardsai.net](/make-your-dashboard-stand-out-sankey-diagram-c2ead0201aa6) [](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f) [## 让您的仪表板脱颖而出—填充百分比球图
-
-### 打动你的观众和老板！
-
-pub.towardsai.net](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9484b4f37f) 
-
-(*未完待续*
+（*未完待续*）
 
 今天我们要继续探索**李克特图表**。
 
@@ -44,7 +31,7 @@ pub.towardsai.net](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9
 
 ![](img/b18202b3972353aded6f572081ed6329.png)
 
-基本的 Buttery 图表(来源:[https://www . manage engine . com . au/analytics-plus/help/Chart/butterfly-charts . html](https://www.manageengine.com.au/analytics-plus/help/chart/butterfly-charts.html))
+基本的 Buttery 图表（来源：[https://www.manageengine.com.au/analytics-plus/help/chart/butterfly-charts.html](https://www.manageengine.com.au/analytics-plus/help/chart/butterfly-charts.html)）
 
 在这篇文章中，我将向您展示如何将我们现有的李克特图表显示为一只蝴蝶。
 
@@ -72,16 +59,20 @@ pub.towardsai.net](/make-your-dashboard-stand-out-fill-percentage-ball-chart-cd9
 
 作者图片
 
-为此，我们需要创建接下来的两个度量:“*负得分*和“*总负得分*”。“*负分*的主要作用是将“中性”的那组答案分离出来，这样“*总负分*就可以得到 0%刻度上左边应该反映的人的总量。
+为此，我们需要创建接下来的两个度量：“*负得分*”和“*总负得分*”。“*负分*”的主要作用是将“中性”的那组答案分离出来，这样“*总负分*”就可以得到 0% 刻度上左边应该反映的人的总量。
 
 ```
-Negative Score:IF [Preference Level] < 3 THEN 1
+Negative Score:
+IF [Preference Level] < 3 THEN 1
 ELSEIF [Preference Level] = 3 THEN 0.5
 ELSE 0
-ENDTotal Negative Score:TOTAL(SUM([Negative Score]))
+END
+
+Total Negative Score:
+TOTAL(SUM([Negative Score]))
 ```
 
-注意，当没有“中性”选项时，“*负分数*的声明是可选的。您可以简单地累计选择否定答案的人数，以获得“*总否定分数*”。此外，需要使用**窗格(向下)**计算“*总负分*”。
+注意，当没有“中性”选项时，“*负分数*”的声明是可选的。您可以简单地累计选择否定答案的人数，以获得“*总否定分数*”。此外，需要使用**窗格（向下）**计算“*总负分*”。
 
 ![](img/2fee5c140db772dc84cfeb95681720ee.png)
 
@@ -90,31 +81,35 @@ ENDTotal Negative Score:TOTAL(SUM([Negative Score]))
 第三，我们必须合计每个问题的回答者总数。这是因为我们需要一个完整的数据视图，而不是消极回应的人。
 
 ```
-Total Score:TOTAL(COUNT([responses.csv]))
+Total Score:
+TOTAL(COUNT([responses.csv]))
 ```
 
 ![](img/b948aeb204694f19b056ad13038bb0d9.png)
 
-同样，应该使用 Pane(向下)来计算。(图片由作者提供)
+同样，应该使用 Pane（向下）来计算。（图片由作者提供）
 
 完成后，我们可以很容易地得到在每个问题中选择不同答案的回答者的比例。如果你所能看到的都是 0，你不应该担心，因为这一列中的值应该总是在 0~1 之间，作为一种更好的显示方式，你可能希望它的格式符合百分比。
 
 ```
-Percentage of Total Size:COUNT([responses.csv]) / [Total Score]
+Percentage of Total Size:
+COUNT([responses.csv]) / [Total Score]
 ```
 
 ![](img/00b2abdf6c5617902cad11341c76af84.png)
 
-然后，因为小节不会从音阶的起点开始，所以有必要用另一个小节来记录它应该从哪里开始。我的解决方法是想象该条从 0%刻度开始，它所经过的最左边的位置(条的起点)应该与“*总负分*”显示的一样远。
+然后，因为小节不会从音阶的起点开始，所以有必要用另一个小节来记录它应该从哪里开始。我的解决方法是想象该条从 0% 刻度开始，它所经过的最左边的位置（条的起点）应该与“*总负分*”显示的一样远。
 
 ```
-Gantt Start:-[Total negative score] / [Total Score]
+Gantt Start:
+-[Total negative score] / [Total Score]
 ```
 
-在此之后，我们可以通过分别堆叠百分比来获得不同组的起点:
+在此之后，我们可以通过分别堆叠百分比来获得不同组的起点：
 
 ```
-Gantt Percent:PREVIOUS_VALUE([Gantt Start]) + ZN(LOOKUP([Percentage of Total Size], -1))
+Gantt Percent:
+PREVIOUS_VALUE([Gantt Start]) + ZN(LOOKUP([Percentage of Total Size], -1))
 ```
 
 ![](img/63cf69ad23993137c0fde5386fd7b098.png)
@@ -123,7 +118,7 @@ Gantt Percent:PREVIOUS_VALUE([Gantt Start]) + ZN(LOOKUP([Percentage of Total Siz
 
 好吧！我们现在已经有了蝴蝶图的一切。让我们看看我们能做些什么来聚合它。
 
-有一件事我应该早点让你知道:只要计算字段使用表计算，你应该总是改变它的默认计算使用“首选级别”。
+有一件事我应该早点让你知道：只要计算字段使用表计算，你应该总是改变它的默认计算使用“首选级别”。
 
 ![](img/37459b9588632b062d1f6092799df64f.png)
 
@@ -139,6 +134,6 @@ Gantt Percent:PREVIOUS_VALUE([Gantt Start]) + ZN(LOOKUP([Percentage of Total Siz
 
 你成功了！在这个由两部分组成的系列文章中，我确信你已经看到了李克特图表的美丽。现在是时候让你发挥创造力，成为一名数据即故事讲述者了！
 
-对于我的工作的细节，随时查看这里⬇⬇⬇:
+对于我的工作的细节，随时查看这里⬇⬇⬇：
 
-[https://public . tableau . com/app/profile/Memphis 4346/viz/LikertChart _ 16263693757630/divergent？发布=是](https://public.tableau.com/app/profile/memphis4346/viz/LikertChart_16263693757630/divergent?publish=yes)
+[https://public.tableau.com/app/profile/memphis4346/viz/LikertChart_16263693757630/divergent?publish=yes](https://public.tableau.com/app/profile/memphis4346/viz/LikertChart_16263693757630/divergent?publish=yes)

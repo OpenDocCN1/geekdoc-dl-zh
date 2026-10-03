@@ -2,14 +2,14 @@
 # 你将永远需要的使用 ChatGPT 的唯一提示
 
 > 原文：[THE ONLY PROMPT you'll ever need to use ChatGPT:](https://annas-archive.gl/md5/f6e048127595e7b526fe04d3ad75f6cf)
-> 
+>
 > 译者：[飞龙](https://github.com/wizardforcel)
-> 
+>
 > 协议：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ![Image00001.jpg](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00001.jpg)
 
-# **引言** **– 这本书为何存在**
+## 引言 – 这本书为何存在
 
 你可能之前尝试过使用 ChatGPT，感觉它似乎根本“不理解”你提出的问题。对吧？回答回来了——但它模糊、令人困惑，或者完全偏离了你心中的想法。这不是 AI 的错。也不是你的错。事实是，很少有人教你如何真正正确地提问。大多数人认为，只要输入一个问题就足够了...但真正的魔法在于请求的结构——*提示*。
 
@@ -21,15 +21,15 @@
 
 话虽如此，尽管这本书围绕一个单一的提示展开，但重要的是要提前说明：你不应该只局限于那一个。事实上，一旦你开始使用它并与 ChatGPT 互动，你很快就会意识到你需要适应它、扩展它、定制它、调整它、重构它——甚至尝试新的变体。这是因为，虽然这个提示对于开始对话和有效地组织你的思想非常有用，但它并不是终点——它是一个强大的起点。但不用担心：在接下来的几页中，我会向你展示如何以实用和有效的方式探索和扩展它的使用。
 
-你即将学习一项可以彻底改变你与 AI 合作方式——以及你思维方式——的技能。所以，让我们直接进入正题。没有废话。没有术语。只有真正有效的方法 *.*
+你即将学习一项可以彻底改变你与 AI 合作方式——以及你思维方式——的技能。所以，让我们直接进入正题。没有废话。没有术语。只有真正有效的方法。
 
 ![](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
 
-**⚠️** **重要通知**
+**⚠️ 重要通知**
 
-*尽管这本书以 ChatGPT 作为主要示例和参考，但你在这里学到的概念适用于任何基于对话的 AI 系统（基于聊天的）。重要的是你构建请求背后的逻辑，你如何引导和指导 AI——而不是工具本身。它可能是 ChatGPT、Claude、Gemini、Microsoft Copilot，或任何当前或未来的系统。目标是帮助你理解智能使用这些工具的心态和策略。最终，你选择的 AI 只是一个细节。*
+尽管这本书以 ChatGPT 作为主要示例和参考，但你在这里学到的概念适用于任何基于对话的 AI 系统（基于聊天的）。重要的是你构建请求背后的逻辑，你如何引导和指导 AI——而不是工具本身。它可能是 ChatGPT、Claude、Gemini、Microsoft Copilot，或任何当前或未来的系统。目标是帮助你理解智能使用这些工具的心态和策略。最终，你选择的 AI 只是一个细节。
 
-**🎁** **额外奖励**
+**🎁 额外奖励**
 
 为了支持你的学习之旅，我创建了一个名为 GPT Learner 的自定义助手（[点击此处访问它](https://chat.openai.com/g/g-9pabvHycT-gpt-learner)）。
 
@@ -43,27 +43,19 @@
 
 享受你的阅读！
 
-# 目录
+## 目录
 
-引言 – 这本书为什么存在
+- 引言 – 这本书为什么存在
+- 第一章 最常见的错误：像与人交谈一样提问
+- 第二章 提示到底是什么（以及为什么它不仅仅是问题）
+- 第三章 你将永远需要的唯一提示：如何使用 ChatGPT
+- 第四章 精炼的艺术：如何与 AI 交谈并改进其答案
+- 第五章 如何使用 AI 更好地思考（而不仅仅是生成答案）
+- 结论 你不需要记住一千个公式。
+- 关于作者
+- 奖励章节 如何训练 ChatGPT 模仿你的写作风格
 
-第一章 最常见的错误：像与人交谈一样提问
-
-第二章 提示到底是什么（以及为什么它不仅仅是问题）
-
-第三章 你将永远需要的唯一提示：如何使用 ChatGPT
-
-第四章 精炼的艺术：如何与 AI 交谈并改进其答案
-
-第五章 如何使用 AI 更好地思考（而不仅仅是生成答案）
-
-结论 你不需要记住一千个公式。
-
-关于作者
-
-  奖励章节 如何训练 ChatGPT 模仿你的写作风格
-
-# 第一章 最常见的错误：像与人交谈一样提问
+## 第一章 最常见的错误：像与人交谈一样提问
 
 这是在开始时几乎每个人都会犯的一个错误：把 ChatGPT 当作屏幕另一边还有另一个人。我已能想象场景：你打开一个新的聊天，输入一个模糊、松散的问题，并期望 AI 能猜到你真正想要什么。比如：*"给我一个商业想法"* 或 *"写一篇关于生产力的文章"*。然后，当答案到来时，你皱眉想，“*嗯，那全是* 💩。”你留下的印象是 AI 肤浅、陈词滥调，甚至无用。但问题不在于工具——而在于请求的方式。
 
@@ -83,7 +75,7 @@
 
 在接下来的章节中，你将看到微小的调整如何产生巨大的差异。一个模糊的要求会产生一个普通答案。一个具体、结构良好的要求会产生一种感觉像是量身定做的结果。这正是我们追求的目标。而且好消息是？你即将学习如何做到这一点。
 
-# 第二章 提示的真正含义 *(以及为什么它不仅仅是问题)*
+## 第二章 提示的真正含义（以及为什么它不仅仅是问题）
 
 让我们从一句简单的声明开始：*提示不仅仅是问题。*它远不止于此。一个真正的提示是由清晰、明确指导的组合，告诉人工智能它需要做什么，如何做，为谁做，用何种语气，以及以何种格式。这就像向一个将要帮助你创造某物的人详细解释你需要什么。你提供的信息越多——比如目标受众、期望的风格、最终目标——结果就越好。
 
@@ -93,7 +85,7 @@
 
 本章是转变的开始。在这里，你将开始意识到，在人工智能领域，清晰是力量。而提示（prompt）是你的最重要的工具。在接下来的章节中，我们将构建你将需要的唯一一个提示，以开始更有效的对话——并展示你如何根据几乎任何情况进行调整。*但是*在我们这样做之前，我们需要经历一个我称之为“准备工作”的阶段。
 
-## 准备工作
+### 准备工作
 
 在学习如何构建一个良好的提示之前，你需要理解一个基本真理：AI 不会为你做工作。它*会*做的是帮助你更好地完成你正在尝试的事情——或者你已经知道如何做并想要改进的事情。这一切都始于一个基本（也许甚至有些不舒服）的问题：*你确切地知道你想要 ChatGPT 给你什么吗？*
 
@@ -113,7 +105,7 @@ AI 就像由罗伯特·德尼罗扮演的角色。一个专注、细心的伙伴
 
 这类内容帮助人们通过考试、获得晋升和增加商业收入。通常，你甚至没有意识到 AI 的参与——因为它是被明智地使用的。你知道这些人有什么共同点吗？他们已经学会了*如何有效地使用 AI*。
 
-这正是 OpenAI 首席执行官山姆·奥特曼（Sam Altman）在说“*AI 不会取代你的工作，但知道如何使用它的人会。”*时所指的。
+这正是 OpenAI 首席执行官山姆·奥特曼（Sam Altman）在说“*AI 不会取代你的工作，但知道如何使用它的人会。*”时所指的。
 
 好的，但关于准备呢？它实际上是如何工作的？基本上，想法是利用 AI 本身来弄清楚你想要问什么。听起来像是一个悖论？其实不是。实际上，它比看起来要简单得多。
 
@@ -125,29 +117,59 @@ AI 就像由罗伯特·德尼罗扮演的角色。一个专注、细心的伙伴
 
 所以，如果你刚刚打开了一个空白聊天窗口，感到那种熟悉的“我不知道该问什么”或“我不知道*如何*解释”的困境，这里有一个简单的通用提示词可以帮你：
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   ChatGPT，我想请你帮助我[理解/探索/组织/阐明/结构化/审查/发现关于] [主题或问题]的可能性。我在如何着手这个问题上还有些迷茫，所以请问我一些问题，帮助我澄清我的思路，更好地理解我的目标，并将这个请求变得更加清晰和结构化。请引导我完成这次对话。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
+
+```
+ChatGPT，我想请你帮助我[理解/探索/组织/阐明/结构化/审查/发现关于] [主题或问题]的可能性。我在如何着手这个问题上还有些迷茫，所以请问我一些问题，帮助我澄清我的思路，更好地理解我的目标，并将这个请求变得更加清晰和结构化。请引导我完成这次对话。
+```
 
 这种提示词几乎适用于任何情况，它激活了 AI 的“顾问模式”，并将交流转变为一个发现过程的协作。最好的部分是：随着你的互动，你会发现塑造、引导和细化你想要的东西比你最初想象的要容易得多。
 
 这里有一些使用 AI 帮助你制定自己请求的实用例子（当你不确定如何开始、要问什么或如何提问时使用）：
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我正在尝试创建一个在线课程，但我不确定哪个主题对我的受众来说最相关。你能问我一些问题来帮助我明确这个选择吗？
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我有一个关于个人财务的电子书的大致想法，但不知道从哪里开始。你能帮我概述第一步，并确定我的理想目标受众吗？
+```
+我正在尝试创建一个在线课程，但我不确定哪个主题对我的受众来说最相关。你能问我一些问题来帮助我明确这个选择吗？
+```
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我在一家律师事务所工作，想用 AI 优化我的工作流程，但我不太确定哪些任务可以委托，以及如何组织这个过程。你能提出问题来帮助我了解公司的需求，并制定一个实用的 AI 使用计划吗？
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我想开始为 Instagram 创作内容，但我不确定哪种风格最适合我。你能给我展示几种不同的格式，并帮我确定哪种我会感到更自在吗？
+```
+我有一个关于个人财务的电子书的大致想法，但不知道从哪里开始。你能帮我概述第一步，并确定我的理想目标受众吗？
+```
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我正在准备一个公开考试，但不确定该选择哪个领域。请帮我提出一些问题，引导我选择最适合我的个人档案的道路。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我想用 AI 帮助我为我房地产代理机构写更具吸引力的广告，但我不确定如何描述我想接触的房产类型或受众。你能提出问题来帮助我明确这些点，并起草一个更有效的广告模板吗？
+```
+我在一家律师事务所工作，想用 AI 优化我的工作流程，但我不太确定哪些任务可以委托，以及如何组织这个过程。你能提出问题来帮助我了解公司的需求，并制定一个实用的 AI 使用计划吗？
+```
+
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
+
+```
+我想开始为 Instagram 创作内容，但我不确定哪种风格最适合我。你能给我展示几种不同的格式，并帮我确定哪种我会感到更自在吗？
+```
+
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
+
+```
+我正在准备一个公开考试，但不确定该选择哪个领域。请帮我提出一些问题，引导我选择最适合我的个人档案的道路。
+```
+
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)
+
+```
+我想用 AI 帮助我为我房地产代理机构写更具吸引力的广告，但我不确定如何描述我想接触的房产类型或受众。你能提出问题来帮助我明确这些点，并起草一个更有效的广告模板吗？
+```
 
 这些例子展示了 AI 如何作为思考伙伴，引导你直到你真正想要构建或解决的问题。
 
 现在你已经了解了什么是好的提示，AI 作为助手的角色，以及准备工作的力量——现在是时候将一切付诸实践了。接下来，你将学习如何将一个模糊的想法转化为与 AI 进行富有成效对话的唯一提示的全结构。准备好——这里是黄金开始的地方。
 
-# 第三章  你将永远需要的唯一 ChatGPT 提示
+## 第三章 你将永远需要的唯一 ChatGPT 提示
+
+
 
 我们已经到达了这本书的核心。如果你一直跟随着，你现在已经准备好发现可以将任何与 ChatGPT 的对话转化为实际结构的实用方法。这是基础，是核心，是指南针。这是你真正需要掌握的唯一提示——并且它可以适应几乎任何任务。
 
@@ -461,47 +483,49 @@ AI 就像由罗伯特·德尼罗扮演的角色。一个专注、细心的伙伴
 
 ![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   简化这个解释
 
-![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   添加真实、相关的事例
 
-![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   使用更同理心的语气
 
-![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   使用更技术性的语言重写
+![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 添加真实、相关的事例
 
-![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   将其改写为包含简短、清晰主题的要点列表
+![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 使用更同理心的语气
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   将其缩减至最多 X 个单词
+![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 使用更技术性的语言重写
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   在结尾包含一个总结
+![星号](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 将其改写为包含简短、清晰主题的要点列表
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   更换例子以更好地适应受众 X
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 将其缩减至最多 X 个单词
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   用更多情感和影响力来重新编写
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 在结尾包含一个总结
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   在结尾添加一个明确的行动号召
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 更换例子以更好地适应受众 X
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   使用问题、原因和解决方案的结构来组织
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 用更多情感和影响力来重新编写
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   像对 12 岁的孩子解释一样解释它
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 在结尾添加一个明确的行动号召
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   将其翻译成日常口语
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 使用问题、原因和解决方案的结构来组织
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   包含数据或统计信息以加强你的观点
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 像对 12 岁的孩子解释一样解释它
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   重新编写，以便对不熟悉该主题的人更清晰
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 将其翻译成日常口语
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   将其改编成 3 分钟视频的脚本
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 包含数据或统计信息以加强你的观点
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   将此文本改编成幻灯片演示格式
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 重新编写，以便对不熟悉该主题的人更清晰
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   创建一个专业电子邮件版本的内容
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 将其改编成 3 分钟视频的脚本
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   使用更具情感吸引力的语言
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 将此文本改编成幻灯片演示格式
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   将其分成 3 部分，用于社交媒体系列
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 创建一个专业电子邮件版本的内容
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   在整个内容中添加修辞疑问句，以鼓励反思
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 使用更具情感吸引力的语言
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   创建一个简短的版本，用作社交媒体标题
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 将其分成 3 部分，用于社交媒体系列
+
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 在整个内容中添加修辞疑问句，以鼓励反思
+
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 创建一个简短的版本，用作社交媒体标题
 
 使用这些改进就像给队友提供反馈：你越具体、越客观，下一次回应的结果就会越好。
 
@@ -523,23 +547,21 @@ AI 就像由罗伯特·德尼罗扮演的角色。一个专注、细心的伙伴
 
 现在我将向你展示 4 种实用的方法，教你如何将 ChatGPT 作为一个工具来更清晰地思考，更好地组织你的想法，提出更聪明的问题，并最终获得更加有用且与你真正需求相符合的回应。
 
-.
-
 ## 1. 一起思考：如何使用 AI 探索想法、问题和方向
 
 让我们假设你有一个项目的大致想法，但不确定从哪里开始。一个好的提示可能看起来像这样：
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我有一个关于青少年金融教育的项目想法，但仍然很混乱。请帮我组织这个想法并探索可能性。你可以问我一些有助于澄清我思考的问题。
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我有一个关于青少年金融教育的项目想法，但仍然很混乱。请帮我组织这个想法并探索可能性。你可以问我一些有助于澄清我思考的问题。
 
 这里还有一些你可以让 AI 与你一起思考想法的方法：
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我在考虑写一本关于阅读习惯的书，但不确定从哪个角度切入。请帮我探索不同的方法和目标受众。问我一些可能指向最佳方向的问题。
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我在考虑写一本关于阅读习惯的书，但不确定从哪个角度切入。请帮我探索不同的方法和目标受众。问我一些可能指向最佳方向的问题。
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我想重新规划我的业务，但不确定是保持当前焦点还是多元化。请帮我基于不同场景探索优点、缺点和可能的路径。
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我想重新规划我的业务，但不确定是保持当前焦点还是多元化。请帮我基于不同场景探索优点、缺点和可能的路径。
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我一直在考虑开设一个关于人工智能的 YouTube 频道，但不知道从何开始。你能帮我头脑风暴初步想法、视频格式和定位自己的方式吗？
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我一直在考虑开设一个关于人工智能的 YouTube 频道，但不知道从何开始。你能帮我头脑风暴初步想法、视频格式和定位自己的方式吗？
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我在考虑为法律专业人士提供一项新的咨询服务，但需要帮助构建这个提案。请帮我概述我应该包含的关键点。
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我在考虑为法律专业人士提供一项新的咨询服务，但需要帮助构建这个提案。请帮我概述我应该包含的关键点。
 
 使用这种类型的提示，AI 不仅仅**响应**——它**参与**过程。它会提问。提出方向。识别差距。对话变成了一种思想咨询。这就是 AI 开始作为真正的清晰工具发挥作用的地方。
 
@@ -551,23 +573,23 @@ AI 就像由罗伯特·德尼罗扮演的角色。一个专注、细心的伙伴
 
 另一个极其强大的用途是让 AI 挑战你的想法（这是我最喜欢的）。例如：
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   这是我的想法：[描述它]。我希望你能找到弱点、反论点或可能失败的场景。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 这是我的想法：[描述它]。我希望你能找到弱点、反论点或可能失败的场景。
 
 或者甚至：
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   以一个完全不同意我的观点的专家的身份行事。以尊重的方式向我展示对立的论点。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 以一个完全不同意我的观点的专家的身份行事。以尊重的方式向我展示对立的论点。
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我认为远程工作是理想的模式。采取相反的立场，并提出反对它的有力、有理有据的论点。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我认为远程工作是理想的模式。采取相反的立场，并提出反对它的有力、有理有据的论点。
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我计划开设一家针对年轻、技术熟练的顾客的咖啡店。我可能遗漏了哪些风险或盲点？
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我计划开设一家针对年轻、技术熟练的顾客的咖啡店。我可能遗漏了哪些风险或盲点？
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我想推出一个 100%异步的在线课程。通过突出潜在的缺点和提出替代方案来挑战这个计划。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我想推出一个 100%异步的在线课程。通过突出潜在的缺点和提出替代方案来挑战这个计划。
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我相信我的 Instagram 信息与我的受众是一致的。质疑这种确定性，并指出我可能没有看到的问题。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我相信我的 Instagram 信息与我的受众是一致的。质疑这种确定性，并指出我可能没有看到的问题。
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我正在做一个将人工智能与传统教育相结合的项目。列出可能出现的潜在批评和文化障碍。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我正在做一个将人工智能与传统教育相结合的项目。列出可能出现的潜在批评和文化障碍。
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我经营着一家销售天然产品的在线商店。尽管我得到了很多网站访问量，但销售并没有发生。列出顾客在购买这个细分市场时可能有的主要反对意见——并提出克服每一种意见的方法。
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我经营着一家销售天然产品的在线商店。尽管我得到了很多网站访问量，但销售并没有发生。列出顾客在购买这个细分市场时可能有的主要反对意见——并提出克服每一种意见的方法。
 
 这种互动为不同的观点开辟了空间，这使你的批判性思维更加敏锐。最好的是：你不会像在与他人激烈辩论时那样感到被评判或暴露。
 
@@ -575,17 +597,17 @@ AI 就像由罗伯特·德尼罗扮演的角色。一个专注、细心的伙伴
 
 这个术语可能听起来很复杂，但想法很简单：*将 AI 作为一面镜子，更清晰地看到自己的思考。* 当你向 ChatGPT 解释某事时，你实际上是在迫使自己的推理成形。当你要求它总结、改写或改进你的解释时，你不仅仅是润色文本——你是在完善你的思考。*你的*思考。例如：
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我会尽我所能解释我的想法。然后，我想让你将其组织成清晰的步骤，并指出任何令人困惑的地方。我的想法是[尽可能清晰地描述你的想法]。
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我会尽我所能解释我的想法。然后，我想让你将其组织成清晰的步骤，并指出任何令人困惑的地方。我的想法是[尽可能清晰地描述你的想法]。
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我想写一篇关于领导力的文章，但不确定该采取什么方法。你能帮我找到一个独特的角度或一个更能与我的受众产生共鸣的角度吗？
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我想写一篇关于领导力的文章，但不确定该采取什么方法。你能帮我找到一个独特的角度或一个更能与我的受众产生共鸣的角度吗？
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我正在计划职业转变，但还不确定该走哪个方向。你能根据我的背景和偏好帮我识别可能性吗？
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我正在计划职业转变，但还不确定该走哪个方向。你能根据我的背景和偏好帮我识别可能性吗？
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我在考虑推出一个书籍摘要的订阅服务，但担心竞争。你能突出潜在的风险并建议不同的差异化策略，帮助我在市场上脱颖而出吗？
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我在考虑推出一个书籍摘要的订阅服务，但担心竞争。你能突出潜在的风险并建议不同的差异化策略，帮助我在市场上脱颖而出吗？
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我正在为个人财务初学者开发一门课程。你能帮我了解这个受众面临的主要挑战，并建议一个逻辑性强且引人入胜的主题组织方式吗？
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我正在为个人财务初学者开发一门课程。你能帮我了解这个受众面临的主要挑战，并建议一个逻辑性强且引人入胜的主题组织方式吗？
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我已经记下了几个 YouTube 视频的想法，但它们感觉不连贯。你能帮助根据主题组织它们，并提出一个连贯的编辑方向吗？
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我已经记下了几个 YouTube 视频的想法，但它们感觉不连贯。你能帮助根据主题组织它们，并提出一个连贯的编辑方向吗？
 
 这种提示将 AI 转变为**思维辅助者**——他们帮助你更清晰地思考，并不是因为他们有完美的答案，而是因为他们以更清晰、更有结构的方式反映你心中的想法。
 
@@ -605,9 +627,9 @@ AI 就像由罗伯特·德尼罗扮演的角色。一个专注、细心的伙伴
 
 另一个例子：
 
-![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我有一个关于工作创造力的演讲想法，但不确定如何让它与技术专业人士产生联系。帮我找到一个让这个话题对这一受众既易于理解又相关的方案。
+![*](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我有一个关于工作创造力的演讲想法，但不确定如何让它与技术专业人士产生联系。帮我找到一个让这个话题对这一受众既易于理解又相关的方案。
 
-![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg)   我想要创建一个数字产品来帮助小型企业主管理他们的财务，但我在这三个选项之间犹豫不决：使用电子表格、视频课程或实用指南。你能帮我根据易用性、感知价值和销售潜力来比较这些选项吗？
+![图片](img/the-only-prompt-you-ll-ever-need-to-use-chatgpt-Image00000.jpg) 我想要创建一个数字产品来帮助小型企业主管理他们的财务，但我在这三个选项之间犹豫不决：使用电子表格、视频课程或实用指南。你能帮我根据易用性、感知价值和销售潜力来比较这些选项吗？
 
 最后，你将带着一个结构化的提纲离开。那些在你脑海中模糊不清的东西现在变得清晰、可操作和现实。
 
@@ -647,23 +669,33 @@ GPT Learner 是一个专门设计来支持学习策略和技能发展的创新�
 
 它是一个定制的聊天机器人，利用了 ChatGPT 的全部智能，专注于我们在本书中探讨的学习和研究策略。使用 GPT Learner，你可以：
 
-**探索个性化的学习策略**，这些策略针对你的学习风格，帮助你更有效地吸收信息。
 
-**获取专家级答案**：就你正在学习的主题提出详细的问题，并接收清晰、深入的解释，以增强你的理解和记忆。
 
-**练习和巩固你所学的知识**：使用 GPT Learner 复习概念，测试你的知识，并在现实世界场景中应用你所学的。
+# 探索个性化的学习策略
 
-**跟踪你的进度**：GPT Learner 帮助你保持组织性和一致性，监控你的学习旅程，并鼓励持续练习。
+这些策略针对你的学习风格，帮助你更有效地吸收信息。
+
+# 获取专家级答案
+
+就你正在学习的主题提出详细的问题，并接收清晰、深入的解释，以增强你的理解和记忆。
+
+# 练习和巩固你所学的知识
+
+使用`GPT Learner`复习概念，测试你的知识，并在现实世界场景中应用你所学的。
+
+# 跟踪你的进度
+
+`GPT Learner`帮助你保持组织性和一致性，监控你的学习旅程，并鼓励持续练习。
 
 它还具备易于使用的界面，实现自然直观的交互。它是基于最新知识构建的，确保你始终获得最新和最相关的见解。
 
-GPT Learner 不仅仅是一个工具。它是你在追求知识过程中的伴侣。
+`GPT Learner`不仅仅是一个工具。它是你在追求知识过程中的伴侣。
 
 它在这里帮助你探索、理解和掌握你想要学习的任何主题或技能——利用人工智能的力量使你的学习过程更高效、更有吸引力、更成功。
 
 [**访问 GPT Learner**](https://chat.openai.com/g/g-9pabvHycT-gpt-learner)
 
-# **关于作者**
+# 关于作者
 
 Ismar Souza 是那些不常见的角色之一，你不会每天都能遇到。白天，他在与妻子、女儿和他们的快乐小狗一起居住的小农场照顾牛、羊、花园和树木。晚上（或在修剪间隙），他投身于学习，尝试人工智能工具，并撰写帮助成千上万的人更有效地学习的书籍。
 
@@ -679,21 +711,19 @@ Ismar Souza 是那些不常见的角色之一，你不会每天都能遇到。�
 
 正如承诺的那样，这是你的额外章节 😉
 
-是的，你可以训练 ChatGPT 以一种听起来像你的方式写作。实际上，通过一点练习和一些精心设计的指令，它可以开始采用你的写作风格、语气和甚至你喜欢的怪癖。以下是一些帮助你实现这一目标的步骤。
+是的，你可以训练`ChatGPT`以一种听起来像你的方式写作。实际上，通过一点练习和一些精心设计的指令，它可以开始采用你的写作风格、语气和甚至你喜欢的怪癖。以下是一些帮助你实现这一目标的步骤。
 
 ## 1. 收集你自己的样本
 
-第一步是建立一个反映你个人写作风格的迷你图书馆。收集你之前写过的文本：电子邮件、社交媒体帖子、书籍章节、文章、演示文稿——甚至你在 WhatsApp 群组中发送的随意消息。种类越多越好。选择那些你感觉真正反映了你的声音和表达方式的事例。
+第一步是建立一个反映你个人写作风格的迷你图书馆。收集你之前写过的文本：电子邮件、社交媒体帖子、书籍章节、文章、演示文稿——甚至你在`WhatsApp`群组中发送的随意消息。种类越多越好。选择那些你感觉真正反映了你的声音和表达方式的事例。
 
 ## 2. 请求风格分析
 
-将这些文本粘贴到 ChatGPT 中并请求分析。你可以这样说：“分析以下文本，并告诉我我的写作风格的关键特征。”它可能会识别出你偏好的词汇、句子节奏、结构选择、隐喻的使用、整体语气以及其他你可能甚至没有注意到的微妙细节。
-
-.
+将这些文本粘贴到`ChatGPT`中并请求分析。你可以这样说：“分析以下文本，并告诉我我的写作风格的关键特征。”它可能会识别出你偏好的词汇、句子节奏、结构选择、隐喻的使用、整体语气以及其他你可能甚至没有注意到的微妙细节。
 
 ## 3. 创建个人风格指南
 
-根据 ChatGPT 的识别（以及你自己的识别），简要总结你主要的写作风格特征。例如：“我使用简短的句子，我喜欢提供实用的例子，我以友好和对话的语气写作，避免过于正式的词汇，并且我喜欢以一个强有力的结尾句结束。”
+根据`ChatGPT`的识别（以及你自己的识别），简要总结你主要的写作风格特征。例如：“我使用简短的句子，我喜欢提供实用的例子，我以友好和对话的语气写作，避免过于正式的词汇，并且我喜欢以一个强有力的结尾句结束。”
 
 ## 4. 在你的提示中使用该指南
 
@@ -701,7 +731,7 @@ Ismar Souza 是那些不常见的角色之一，你不会每天都能遇到。�
 
 ## 5. 通过反馈强化
 
-调整返回的回应，并告诉 ChatGPT 哪些地方做得好，哪些需要调整。例如：“我喜欢这种语气，但它听起来太正式了。你能让它更放松吗？”或者“像我在写作中通常做的那样，添加一个例子。”AI 会从这种持续的对话中学习。
+调整返回的回应，并告诉`ChatGPT`哪些地方做得好，哪些需要调整。例如：“我喜欢这种语气，但它听起来太正式了。你能让它更放松吗？”或者“像我在写作中通常做的那样，添加一个例子。”AI 会从这种持续的对话中学习。
 
 ⚠️ **ChatGPT 有一个记忆功能**（当启用时），允许它随着时间的推移从你的互动中学习。这意味着随着你参与对话、提供反馈和指导其回应，它将逐渐适应你的风格、偏好和需求。这个记忆可以在任何时候更新、调整甚至删除——这是让 AI 与你一起进化的最强大的方式之一。这就像训练一个个人助理：你互动得越多，它就越能与你思考和交流的方式保持一致。
 
@@ -709,26 +739,22 @@ Ismar Souza 是那些不常见的角色之一，你不会每天都能遇到。�
 
 ## 6. 使用自定义指令
 
-在 ChatGPT 中，你可以设置永久性的自定义指令，告诉它每次如何回应。这就是你可以粘贴你的个人风格指南并要求它始终以那种风格写作的地方——除非你指定了其他方式。以下是设置方法：
+在`ChatGPT`中，你可以设置永久性的自定义指令，告诉它每次如何回应。这就是你可以粘贴你的个人风格指南并要求它始终以那种风格写作的地方——除非你指定了其他方式。以下是设置方法：
 
-1. 前往设置菜单（在 ChatGPT 右上角点击你的名字或个人图标）。
-
+1. 前往设置菜单（在`ChatGPT`右上角点击你的名字或个人图标）。
 2. 点击“自定义指令”或“定制 ChatGPT”。
-
 3. 在“你希望 ChatGPT 了解哪些关于你的信息以提供更好的回应？”字段中，粘贴你的个人风格指南。
-
 4. 在“你希望 ChatGPT 如何回应？”字段中，写一些像这样的事情：“我希望你始终根据上面的指南以我的风格写作，保持[随意、直接、技术、创意等]的语气。”
-
 5. 保存更改。
 
 **接受你仍需要审查**
 
-即使有了所有这些，文本可能仍然不完全像你——但这没关系。把 ChatGPT 想象成一个非常热情的实习生：它做了大部分工作，但你仍然需要给它最后的润色。我们在整本书中学习了如何做到这一点 😉
+即使有了所有这些，文本可能仍然不完全像你——但这没关系。把`ChatGPT`想象成一个非常热情的实习生：它做了大部分工作，但你仍然需要给它最后的润色。我们在整本书中学习了如何做到这一点 😉
 
-# **到此结束！**
+# 到此结束！
 
-通过这些步骤，你正在将 ChatGPT 转变为一种“写作中的你”的模式。这可能听起来有些牵强，但久而久之，它确实开始听起来像你——对于那些从事内容创作、客户服务、教育或销售工作的人来说，这可是无价之宝。
+通过这些步骤，你正在将`ChatGPT`转变为一种“写作中的你”的模式。这可能听起来有些牵强，但久而久之，它确实开始听起来像你——对于那些从事内容创作、客户服务、教育或销售工作的人来说，这可是无价之宝。
 
-现在你已经知道如何教会 AI 说你的语言了，是时候动手实践了。你不需要一开始就做到完美。你只需要开始。通过练习、调整和一点耐心，ChatGPT 将开始根据你的风格进行调整——不久之后，你将拥有一个真正的写作伙伴，随时准备将你的想法转化为听起来就像你自己的文字。
+现在你已经知道如何教会 AI 说你的语言了，是时候动手实践了。你不需要一开始就做到完美。你只需要开始。通过练习、调整和一点耐心，`ChatGPT`将开始根据你的风格进行调整——不久之后，你将拥有一个真正的写作伙伴，随时准备将你的想法转化为听起来就像你自己的文字。
 
 因为最终，这不仅仅关乎技术。这是关于表达、身份和联系。现在，你已经拥有了实现这一切所需的一切。

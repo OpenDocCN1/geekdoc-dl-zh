@@ -1,3 +1,5 @@
+
+
 # 基于和尚人工智能的手语分类
 
 > 原文：<https://pub.towardsai.net/sign-language-classification-using-monk-ai-c9e34dc8f946?source=collection_archive---------1----------------------->
@@ -30,13 +32,13 @@
 
 ## 创造一个实验
 
-我创建了一个实验，为了这个任务，我使用了 **mxnet 胶子后端。**
+我创建了一个实验，为了这个任务，我使用了 `mxnet` 胶子后端。
 
 ![](img/c6c2840c87072060a943476537a3ce5a.png)
 
 ## 模型选择和培训
 
-在这个实验中，我使用了“ **resnet18_v1** 模型。
+在这个实验中，我使用了 `resnet18_v1` 模型。
 
 ![](img/3ecf29187310c345b277327e5ca24236.png)
 
@@ -44,7 +46,7 @@
 
 ![](img/7bc44dafd7f2ff3860b3cf29893e8665.png)![](img/58f0cc8c57c2ddfaf4e98e9e455195c9.png)
 
-可以看出，epoch=2 后，训练准确率为 99%，验证准确率为 99%，相当不错。
+可以看出，`epoch=2` 后，训练准确率为 99%，验证准确率为 99%，相当不错。
 
 ## 测试数据集的准确性
 
@@ -85,3 +87,4 @@
 这个模型在这个数据集上给出了相当不错的 99%的准确率。
 
 本文中的所有代码都驻留在这个 Github 链接上:[https://Github . com/shubham 7169/MonkAI/blob/master/sign _ language _ mnist . ipynb](https://github.com/shubham7169/MonkAI/blob/master/sign_language_MNIST.ipynb)
+

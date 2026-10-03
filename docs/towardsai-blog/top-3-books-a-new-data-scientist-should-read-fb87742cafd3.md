@@ -1,8 +1,9 @@
+
 # 新数据科学家应该阅读的前三本书
 
 > 原文：<https://pub.towardsai.net/top-3-books-a-new-data-scientist-should-read-fb87742cafd3?source=collection_archive---------3----------------------->
 
-## [数据科学书籍](https://towardsai.net/p/category/data-science)
+## 数据科学书籍
 
 ## 每个人的书架上都应该有数据科学书籍
 

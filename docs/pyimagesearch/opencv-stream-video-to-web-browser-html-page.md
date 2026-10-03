@@ -1,3 +1,5 @@
+
+
 # OpenCV–将视频流传输到网络浏览器/HTML 页面
 
 > 原文：<https://pyimagesearch.com/2019/09/02/opencv-stream-video-to-web-browser-html-page/>
@@ -87,7 +89,6 @@ Flask 是一个流行的用 Python 编程语言编写的微型 web 框架。
 
 ```py
 $ pip install flask
-
 ```
 
 现在，继续安装 NumPy、OpenCV 和 imutils:
@@ -96,7 +97,6 @@ $ pip install flask
 $ pip install numpy
 $ pip install opencv-contrib-python
 $ pip install imutils
-
 ```
 
 ***注:**如果你想完整安装 OpenCV，包括“非自由”(专利)算法，请务必[从源代码](https://pyimagesearch.com/opencv-tutorials-resources-guides/)编译 OpenCV。*
@@ -109,16 +109,15 @@ $ pip install imutils
 $ tree --dirsfirst
 .
 ├── pyimagesearch
-│   ├── motion_detection
-│   │   ├── __init__.py
-│   │   └── singlemotiondetector.py
-│   └── __init__.py
+│   ├── motion_detection
+│   │   ├── __init__.py
+│   │   └── singlemotiondetector.py
+│   └── __init__.py
 ├── templates
-│   └── index.html
+│   └── index.html
 └── webstreaming.py
 
 3 directories, 5 files
-
 ```
 
 为了执行背景减除和运动检测，我们将实现一个名为`SingleMotionDetector`的类——这个类将存在于`pyimagesearch`的`motion_detection`子模块中的`singlemotiondetector.py`文件中。
@@ -160,13 +159,12 @@ import imutils
 import cv2
 
 class SingleMotionDetector:
-	def __init__(self, accumWeight=0.5):
-		# store the accumulated weight factor
-		self.accumWeight = accumWeight
+    def __init__(self, accumWeight=0.5):
+        # store the accumulated weight factor
+        self.accumWeight = accumWeight
 
-		# initialize the background model
-		self.bg = None
-
+        # initialize the background model
+        self.bg = None
 ```
 
 2-4 号线处理我们所需的进口。
@@ -184,16 +182,15 @@ class SingleMotionDetector:
 接下来，让我们定义`update`方法，它将接受一个输入帧并计算加权平均值:
 
 ```py
-	def update(self, image):
-		# if the background model is None, initialize it
-		if self.bg is None:
-			self.bg = image.copy().astype("float")
-			return
+    def update(self, image):
+        # if the background model is None, initialize it
+        if self.bg is None:
+            self.bg = image.copy().astype("float")
+            return
 
-		# update the background model by accumulating the weighted
-		# average
-		cv2.accumulateWeighted(image, self.bg, self.accumWeight)
-
+        # update the background model by accumulating the weighted
+        # average
+        cv2.accumulateWeighted(image, self.bg, self.accumWeight)
 ```
 
 在我们的`bg`帧是`None`(暗示`update`从未被调用过)的情况下，我们简单的存储`bg`帧(**第 15-18 行**)。
@@ -203,17 +200,16 @@ class SingleMotionDetector:
 给定我们的背景`bg`，我们现在可以通过`detect`方法应用运动检测:
 
 ```py
-	def detect(self, image, tVal=25):
-		# compute the absolute difference between the background model
-		# and the image passed in, then threshold the delta image
-		delta = cv2.absdiff(self.bg.astype("uint8"), image)
-		thresh = cv2.threshold(delta, tVal, 255, cv2.THRESH_BINARY)[1]
+    def detect(self, image, tVal=25):
+        # compute the absolute difference between the background model
+        # and the image passed in, then threshold the delta image
+        delta = cv2.absdiff(self.bg.astype("uint8"), image)
+        thresh = cv2.threshold(delta, tVal, 255, cv2.THRESH_BINARY)[1]
 
-		# perform a series of erosions and dilations to remove small
-		# blobs
-		thresh = cv2.erode(thresh, None, iterations=2)
-		thresh = cv2.dilate(thresh, None, iterations=2)
-
+        # perform a series of erosions and dilations to remove small
+        # blobs
+        thresh = cv2.erode(thresh, None, iterations=2)
+        thresh = cv2.dilate(thresh, None, iterations=2)
 ```
 
 `detect`方法需要一个参数和一个可选参数:
@@ -230,14 +226,13 @@ class SingleMotionDetector:
 下一步是应用轮廓检测来提取任何运动区域:
 
 ```py
-		# find contours in the thresholded image and initialize the
-		# minimum and maximum bounding box regions for motion
-		cnts = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL,
-			cv2.CHAIN_APPROX_SIMPLE)
-		cnts = imutils.grab_contours(cnts)
-		(minX, minY) = (np.inf, np.inf)
-		(maxX, maxY) = (-np.inf, -np.inf)
-
+        # find contours in the thresholded image and initialize the
+        # minimum and maximum bounding box regions for motion
+        cnts = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL,
+            cv2.CHAIN_APPROX_SIMPLE)
+        cnts = imutils.grab_contours(cnts)
+        (minX, minY) = (np.inf, np.inf)
+        (maxX, maxY) = (-np.inf, -np.inf)
 ```
 
 **第 37-39 行**在我们的`thresh`图像上执行轮廓检测。
@@ -247,22 +242,21 @@ class SingleMotionDetector:
 最后一步是填充这些变量(当然，前提是帧中存在运动):
 
 ```py
-		# if no contours were found, return None
-		if len(cnts) == 0:
-			return None
+        # if no contours were found, return None
+        if len(cnts) == 0:
+            return None
 
-		# otherwise, loop over the contours
-		for c in cnts:
-			# compute the bounding box of the contour and use it to
-			# update the minimum and maximum bounding box regions
-			(x, y, w, h) = cv2.boundingRect(c)
-			(minX, minY) = (min(minX, x), min(minY, y))
-			(maxX, maxY) = (max(maxX, x + w), max(maxY, y + h))
+        # otherwise, loop over the contours
+        for c in cnts:
+            # compute the bounding box of the contour and use it to
+            # update the minimum and maximum bounding box regions
+            (x, y, w, h) = cv2.boundingRect(c)
+            (minX, minY) = (min(minX, x), min(minY, y))
+            (maxX, maxY) = (max(maxX, x + w), max(maxY, y + h))
 
-		# otherwise, return a tuple of the thresholded image along
-		# with bounding box
-		return (thresh, (minX, minY, maxX, maxY))
-
+        # otherwise, return a tuple of the thresholded image along
+        # with bounding box
+        return (thresh, (minX, minY, maxX, maxY))
 ```
 
 在第 43-45 行上，我们检查轮廓列表是否为空。
@@ -298,7 +292,6 @@ import datetime
 import imutils
 import time
 import cv2
-
 ```
 
 **第 2-12 行**处理我们所需的进口:
@@ -309,6 +302,9 @@ import cv2
 *   **第 7 行**导入了`threading`库，以确保我们可以支持并发性(即多个客户端、web 浏览器和标签同时存在)。
 
 让我们继续执行一些初始化:
+
+
+
 
 ```py
 # initialize the output frame and a lock used to ensure thread-safe
@@ -325,41 +321,39 @@ app = Flask(__name__)
 #vs = VideoStream(usePiCamera=1).start()
 vs = VideoStream(src=0).start()
 time.sleep(2.0)
-
 ```
 
 首先，我们在**线 17** 上初始化我们的`outputFrame`——这将是提供给客户端的帧(后期运动检测)。
 
 然后我们在**行 18** 上创建一个`lock`，它将用于确保更新`ouputFrame`时的线程安全行为(即，确保一个线程不会在更新时试图读取帧)。
 
-**第 21 行**初始化我们的烧瓶`app`本身，同时**第 25-27 行**访问我们的视频流:
+**第 21 行**初始化我们的烧瓶`app`本身，同时**第 25-27 行**访问我们的视频流：
 
-*   如果您使用的是 USB 网络摄像头，您可以保留代码*不变。*
-*   然而，如果你使用 RPi 相机模块，你应该 ***取消注释*第 25 行**和 ***注释掉*第 26 行。**
+- 如果您使用的是 USB 网络摄像头，您可以保留代码*不变。*
+- 然而，如果你使用 RPi 相机模块，你应该***取消注释*第 25 行**和***注释掉*第 26 行。**
 
-下一个函数`index`将呈现我们的`index.html`模板，并提供输出视频流:
+下一个函数`index`将呈现我们的`index.html`模板，并提供输出视频流：
 
 ```py
 @app.route("/")
 def index():
 	# return the rendered template
 	return render_template("index.html")
-
 ```
 
 这个函数非常简单——它所做的只是在我们的 HTML 文件上调用 Flask `render_template`。
 
 我们将在下一节回顾`index.html`文件，所以在此之前，我们不会对文件内容进行进一步的讨论。
 
-我们的下一个职能部门负责:
+我们的下一个职能部门负责：
 
-1.  循环播放视频流中的帧
-2.  应用运动检测
-3.  在`outputFrame`上绘制任何结果
+1. 循环播放视频流中的帧
+2. 应用运动检测
+3. 在`outputFrame`上绘制任何结果
 
 此外，该函数必须以线程安全的方式执行所有这些操作，以确保支持并发性。
 
-现在让我们来看看这个函数:
+现在让我们来看看这个函数：
 
 ```py
 def detect_motion(frameCount):
@@ -371,19 +365,18 @@ def detect_motion(frameCount):
 	# read thus far
 	md = SingleMotionDetector(accumWeight=0.1)
 	total = 0
-
 ```
 
-我们的`detection_motion`函数接受一个参数`frameCount`，这是在`SingleMotionDetector`类中构建背景`bg`所需的最少帧数:
+我们的`detection_motion`函数接受一个参数`frameCount`，这是在`SingleMotionDetector`类中构建背景`bg`所需的最少帧数：
 
-*   如果我们没有至少`frameCount`帧，我们将继续计算累计加权平均值。
-*   一旦到达`frameCount`，我们将开始执行背景减除。
+- 如果我们没有至少`frameCount`帧，我们将继续计算累计加权平均值。
+- 一旦到达`frameCount`，我们将开始执行背景减除。
 
-**第 37 行**抓取对三个变量的全局引用:
+**第 37 行**抓取对三个变量的全局引用：
 
-*   `vs`:我们实例化的`VideoStream`对象
-*   `outputFrame`:将提供给客户的输出帧
-*   `lock`:更新`outputFrame`前必须获得的线程锁
+- `vs`：我们实例化的`VideoStream`对象
+- `outputFrame`：将提供给客户的输出帧
+- `lock`：更新`outputFrame`前必须获得的线程锁
 
 **第 41 行**用值`accumWeight=0.1`初始化我们的`SingleMotionDetector`类，这意味着在计算加权平均值时`bg`值将被赋予更高的权重。
 
@@ -391,7 +384,7 @@ def detect_motion(frameCount):
 
 从那里，我们将能够执行背景减法。
 
-完成这些初始化后，我们现在可以开始循环摄像机中的帧:
+完成这些初始化后，我们现在可以开始循环摄像机中的帧：
 
 ```py
 	# loop over frames from the video stream
@@ -408,18 +401,17 @@ def detect_motion(frameCount):
 		cv2.putText(frame, timestamp.strftime(
 			"%A %d %B %Y %I:%M:%S%p"), (10, frame.shape[0] - 10),
 			cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 0, 255), 1)
-
 ```
 
-**48 线**从我们的摄像机读取下一个`frame`，而**49-51 线**执行预处理，包括:
+**48 线**从我们的摄像机读取下一个`frame`，而**49-51 线**执行预处理，包括：
 
-*   调整大小，宽度为 400 像素(我们的输入帧*越小*，数据*越少*，因此我们的算法运行的*越快*)。
-*   转换为灰度。
-*   高斯模糊(减少噪声)。
+- 调整大小，宽度为 400 像素(我们的输入帧*越小*，数据*越少*，因此我们的算法运行的*越快*)。
+- 转换为灰度。
+- 高斯模糊(减少噪声)。
 
-然后，我们获取当前时间戳，并将其绘制在`frame` ( **第 54-57 行**)上。
+然后，我们获取当前时间戳，并将其绘制在`frame`(**第 54-57 行**)上。
 
-通过最后一项检查，我们可以执行运动检测:
+通过最后一项检查，我们可以执行运动检测：
 
 ```py
 		# if the total number of frames has reached a sufficient
@@ -446,14 +438,13 @@ def detect_motion(frameCount):
 		# lock
 		with lock:
 			outputFrame = frame.copy()
-
 ```
 
 在第 62 行的**上，我们确保我们已经读取了至少`frameCount`帧来构建我们的背景减除模型。**
 
 如果是这样，我们应用运动检测器的`.detect`运动，它返回一个变量`motion`。
 
-如果`motion`是`None`，那么我们知道在当前的`frame`中没有发生运动。否则，如果`motion`是*不是* `None` ( **行 67** )，那么我们需要在`frame`上画出运动区域的包围盒坐标。
+如果`motion`是`None`，那么我们知道在当前的`frame`中没有发生运动。否则，如果`motion`是*不是*`None`(**行 67**)，那么我们需要在`frame`上画出运动区域的包围盒坐标。
 
 **第 76 行**更新我们的运动检测背景模型，而**第 77 行**增加目前从摄像机读取的`total`帧数。
 
@@ -461,7 +452,7 @@ def detect_motion(frameCount):
 
 **我们需要获得锁来确保`outputFrame`变量不会在我们试图*更新*它的时候被客户端*读取*。**
 
-我们的下一个函数`generate`，是一个 Python 生成器，用于将我们的`outputFrame`编码为 JPEG 数据——现在让我们来看看:
+我们的下一个函数`generate`，是一个 Python 生成器，用于将我们的`outputFrame`编码为 JPEG 数据——现在让我们来看看：
 
 ```py
 def generate():
@@ -487,24 +478,23 @@ def generate():
 		# yield the output frame in the byte format
 		yield(b'--frame\r\n' b'Content-Type: image/jpeg\r\n\r\n' + 
 			bytearray(encodedImage) + b'\r\n')
-
 ```
 
 **第 86 行**抓取对我们的`outputFrame`和`lock`的全局引用，类似于`detect_motion`函数。
 
 然后`generate`在**第 89 行**开始一个无限循环，一直持续到我们杀死这个脚本。
 
-在循环内部，我们:
+在循环内部，我们：
 
-*   先获取`lock` ( **行 91** )。
-*   确保`outputFrame`不为空(**第 94 行**)，如果一帧从摄像机传感器上掉落，可能会发生这种情况。
-*   在**行 98** 上将`frame`编码为 JPEG 图像——这里执行 JPEG 压缩是为了减少网络负载并确保帧的更快传输。
-*   检查成功`flag`是否失败(**第 101 行和第 102 行**)，暗示 JPEG 压缩失败，我们应该忽略该帧。
-*   最后，将编码的 JPEG 帧作为一个字节数组，供 web 浏览器使用。
+- 先获取`lock`(**行 91**)。
+- 确保`outputFrame`不为空(**第 94 行**)，如果一帧从摄像机传感器上掉落，可能会发生这种情况。
+- 在**行 98** 上将`frame`编码为 JPEG 图像——这里执行 JPEG 压缩是为了减少网络负载并确保帧的更快传输。
+- 检查成功`flag`是否失败(**第 101 行和第 102 行**)，暗示 JPEG 压缩失败，我们应该忽略该帧。
+- 最后，将编码的 JPEG 帧作为一个字节数组，供 web 浏览器使用。
 
 这在少量的代码中做了大量的工作，所以一定要确保多次查看这个函数，以确保理解它是如何工作的。
 
-下一个函数`video_feed`调用我们的`generate`函数:
+下一个函数`video_feed`调用我们的`generate`函数：
 
 ```py
 @app.route("/video_feed")
@@ -513,7 +503,6 @@ def video_feed():
 	# type (mime type)
 	return Response(generate(),
 		mimetype = "multipart/x-mixed-replace; boundary=frame")
-
 ```
 
 注意这个函数是如何作为`app.route`签名的，就像上面的`index`函数一样。
@@ -522,7 +511,7 @@ def video_feed():
 
 `video_feed`的输出是实时运动检测输出，通过`generate`函数编码为字节数组。您的 web 浏览器足够智能，可以接受这个字节数组，并将其作为实时提要显示在您的浏览器中。
 
-我们的最后一个代码块处理解析命令行参数和启动 Flask 应用程序:
+我们的最后一个代码块处理解析命令行参数和启动 Flask 应用程序：
 
 ```py
 # check to see if this is the main thread of execution
@@ -549,24 +538,23 @@ if __name__ == '__main__':
 
 # release the video stream pointer
 vs.stop()
-
 ```
 
 **第 118-125 行**处理解析我们的命令行参数。
 
-这里我们需要三个参数，包括:
+这里我们需要三个参数，包括：
 
-*   `--ip`:您从中启动`webstream.py`文件的系统的 IP 地址。
-*   `--port`:Flask 应用程序将运行的端口号(通常为该参数提供一个值`8000`)。
-*   `--frame-count`:在执行运动检测之前，用于累积和建立背景模型的帧数。默认情况下，我们使用`32`帧来构建背景模型。
+- `--ip`：您从中启动`webstream.py`文件的系统的 IP 地址。
+- `--port`：Flask 应用程序将运行的端口号(通常为该参数提供一个值`8000`)。
+- `--frame-count`：在执行运动检测之前，用于累积和建立背景模型的帧数。默认情况下，我们使用`32`帧来构建背景模型。
 
 **第 128-131 行**启动一个将用于执行运动检测的线程。
 
-使用线程可以确保`detect_motion`功能可以在后台安全运行——它将不断运行并更新我们的`outputFrame`,这样我们就可以向我们的客户提供任何运动检测结果。
+使用线程可以确保`detect_motion`功能可以在后台安全运行——它将不断运行并更新我们的`outputFrame`，这样我们就可以向我们的客户提供任何运动检测结果。
 
 最后，**第 134 和 135 行**启动 Flask 应用程序本身。
 
-### HTML 页面结构
+## HTML 页面结构
 
 正如我们在`webstreaming.py`中看到的，我们正在渲染一个名为`index.html`的 HTML 模板。
 
@@ -574,7 +562,7 @@ vs.stop()
 
 然后，您的 web 浏览器获取生成的 HTML 并将其呈现在您的屏幕上。
 
-让我们检查一下`index.html`文件的内容:
+让我们检查一下`index.html`文件的内容：
 
 ```py
 <html>
@@ -586,7 +574,6 @@ vs.stop()
     <img src="{{ url_for('video_feed') }}">
   </body>
 </html>
-
 ```
 
 正如我们所看到的，这是超级基本的网页；然而，请密切注意第 7 行——注意我们是如何指示 Flask 动态呈现我们的`video_feed`路线的 URL 的。
@@ -595,11 +582,11 @@ vs.stop()
 
 然后，我们的网络浏览器足够智能，可以正确地呈现网页并提供实时视频流。
 
-### 将碎片拼在一起
+## 将碎片拼在一起
 
 既然我们已经编写了项目代码，就让我们来测试一下吧。
 
-打开终端并执行以下命令:
+打开终端并执行以下命令：
 
 ```py
 $ python webstreaming.py --ip 0.0.0.0 --port 8000
@@ -612,28 +599,29 @@ $ python webstreaming.py --ip 0.0.0.0 --port 8000
 127.0.0.1 - - [26/Aug/2019 14:43:23] "GET / HTTP/1.1" 200 -
 127.0.0.1 - - [26/Aug/2019 14:43:23] "GET /video_feed HTTP/1.1" 200 -
 127.0.0.1 - - [26/Aug/2019 14:43:24] "GET /favicon.ico HTTP/1.1" 404 -
-
 ```
 
-正如你在视频中看到的，我从多个浏览器打开了与 Flask/OpenCV 服务器的连接，每个浏览器都有多个选项卡。我甚至拿出我的 iPhone，从那里打开了几个连接。服务器没有跳过一拍，继续用 Flask 和 OpenCV 可靠地提供帧。
 
-### **使用 OpenCV 通过其他 web 框架流式传输视频**
+
+正如你在视频中看到的，我从多个浏览器打开了与 `Flask/OpenCV` 服务器的连接，每个浏览器都有多个选项卡。我甚至拿出我的 iPhone，从那里打开了几个连接。服务器没有跳过一拍，继续用 `Flask` 和 `OpenCV` 可靠地提供帧。
+
+## 使用 OpenCV 通过其他 web 框架流式传输视频
 
 在本教程中，您学习了如何使用 Python 的 [Flask web 框架](https://flask.palletsprojects.com/en/2.0.x/)将视频从网络摄像头流式传输到浏览器窗口。
 
-Flask 可以说是最易于使用的轻量级 Python web 框架之一，虽然有许多其他的选择来用 Python 构建网站，但是你可能想要使用的另一个超级框架是 [Django](https://www.djangoproject.com/) 。
+`Flask` 可以说是最易于使用的轻量级 Python web 框架之一，虽然有许多其他的选择来用 Python 构建网站，但是你可能想要使用的另一个超级框架是 [Django](https://www.djangoproject.com/) 。
 
-在 Django 中构建网站肯定需要更多的代码，但它也包含了 Flask 没有的特性，这使得它成为大型制作网站的潜在更好选择。
+在 `Django` 中构建网站肯定需要更多的代码，但它也包含了 `Flask` 没有的特性，这使得它成为大型制作网站的潜在更好选择。
 
-我们今天没有讨论 Django，但是如果你有兴趣使用 Django 而不是 Flask，[一定要看看 StackOverflow](https://stackoverflow.com/questions/45906482/how-to-stream-opencv-frame-with-django-frame-in-realtime) 上的这个帖子。
+我们今天没有讨论 `Django`，但是如果你有兴趣使用 `Django` 而不是 `Flask`，[一定要看看 StackOverflow](https://stackoverflow.com/questions/45906482/how-to-stream-opencv-frame-with-django-frame-in-realtime) 上的这个帖子。
 
-### **视频流的替代方法**
+## 视频流的替代方法
 
-如果你对 OpenCV 的其他视频流选项感兴趣，我的第一个建议是使用 ImageZMQ。
+如果你对 `OpenCV` 的其他视频流选项感兴趣，我的第一个建议是使用 `ImageZMQ`。
 
-ImageZMQ 由 PyImageSearch 阅读器[杰夫巴斯](https://pyimagesearch.com/2019/04/17/an-interview-with-jeff-bass-creator-of-imagezmq/)创建。该库旨在通过网络实时传输来自多个摄像机的视频帧。
+`ImageZMQ` 由 PyImageSearch 阅读器[杰夫巴斯](https://pyimagesearch.com/2019/04/17/an-interview-with-jeff-bass-creator-of-imagezmq/)创建。该库旨在通过网络实时传输来自多个摄像机的视频帧。
 
-不像 RTSP 或 GStreamer，这两者配置起来都很痛苦，ImageZMQ 非常容易使用，并且非常可靠，这要归功于底层的 ZMQ 消息传递库。
+不像 `RTSP` 或 `GStreamer`，这两者配置起来都很痛苦，`ImageZMQ` 非常容易使用，并且非常可靠，这要归功于底层的 `ZMQ` 消息传递库。
 
 如果您需要一种可靠的方法来传输视频，可能来自多个来源， [ImageZMQ 是我推荐的路线](https://pyimagesearch.com/2019/04/15/live-video-streaming-over-network-with-opencv-and-imagezmq/)。
 
@@ -641,16 +629,16 @@ ImageZMQ 由 PyImageSearch 阅读器[杰夫巴斯](https://pyimagesearch.com/201
 
 在本教程中，您学习了如何将帧从服务器传输到客户端 web 浏览器。使用这种网络流，我们能够构建一个基本的安全应用程序来监控我们房间的运动。
 
-背景减除是计算机视觉中非常常用的方法。通常，这些算法计算效率高，适合资源受限的设备，如 Raspberry Pi。
+背景减除是计算机视觉中非常常用的方法。通常，这些算法计算效率高，适合资源受限的设备，如 `Raspberry Pi`。
 
-在实现我们的背景减法器之后，我们将它与 Flask web 框架相结合，使我们能够:
+在实现我们的背景减法器之后，我们将它与 `Flask` web 框架相结合，使我们能够:
 
-1.  从 RPi 摄像头模块/USB 网络摄像头访问帧。
-2.  对每一帧应用背景减除/运动检测。
-3.  将结果流式传输到网页/网络浏览器。
+1. 从 `RPi` 摄像头模块/USB 网络摄像头访问帧。
+2. 对每一帧应用背景减除/运动检测。
+3. 将结果流式传输到网页/网络浏览器。
 
 此外，我们的实现支持多个客户端、浏览器或标签——这是大多数其他实现中所没有的。
 
 每当您需要将帧从设备传输到 web 浏览器时，一定要使用这段代码作为模板/起点。
 
-**要下载这篇文章的源代码，并在以后的文章在 PyImageSearch 上发表时得到通知，*只需在下面的表格中输入您的电子邮件地址！***
+要下载这篇文章的源代码，并在以后的文章在 PyImageSearch 上发表时得到通知，只需在下面的表格中输入您的电子邮件地址！

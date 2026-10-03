@@ -1,3 +1,4 @@
+
 # Python 优先机器学习第 2 部分&数据分析
 
 > 原文：<https://pub.towardsai.net/python-prior-machine-learning-part-2-data-analysis-c79260d28ae9?source=collection_archive---------3----------------------->
@@ -40,7 +41,7 @@ Hi 来自另一个机器学习教程。我想在这里给你们简单解释一�
 
 这是熊猫的[图书馆的主页。](https://pandas.pydata.org/)
 
-Pip 或 conda，这将取决于您的设置。
+`Pip`或`conda`，这将取决于您的设置。
 
 ```
 pip install pandas
@@ -57,7 +58,7 @@ import pandas as pd
 
 现在是时候下载你的数据了。
 
-CSV 是你处理熊猫时最常用的文件类型。
+`CSV`是你处理熊猫时最常用的文件类型。
 
 ```
 url = " " 
@@ -65,9 +66,9 @@ col =
 df = pd.read_csv(“”)
 ```
 
-*   您将下载数据的 URL。
+*   您将下载数据的 `URL`。
 *   要选择查看的列。
-*   将数据框定义为 df。
+*   将数据框定义为 `df`。
 
 这里是这个方法的文档，你可以看到下面的[代码。](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
 
@@ -75,11 +76,11 @@ df = pd.read_csv(“”)
 
 现在让我们看看现实生活中的例子。
 
-Iris 数据集非常有名，你可以通过 sklearn 数据集模块或 seaborn 或通过 URL 下载。
+`Iris`数据集非常有名，你可以通过 `sklearn` 数据集模块或 `seaborn` 或通过 `URL` 下载。
 
 > 这可能是模式识别文献中最著名的数据库。费希尔的论文是该领域的经典，至今仍被频繁引用。(例如，见杜达&哈特。)数据集包含 3 类，每类 50 个实例，其中每类涉及一种鸢尾植物。一个类与另一个类是线性可分的；后者彼此不是线性可分的。
-> 
-> 预测属性:鸢尾类植物。
+
+> 预测属性：鸢尾类植物。
 
 下面是这个[数据集](https://archive.ics.uci.edu/ml/datasets/iris)的其余细节。
 
@@ -184,9 +185,9 @@ Looking this values data types.
 
 # 如何选择预定义的行？
 
-通过使用 loc 方法。
+通过使用 `loc` 方法。
 
-现在您只想查看 Iris-virginica 舱位和 Iris-virginica 舱位。
+现在您只想查看 `Iris-virginica` 舱位和 `Iris-virginica` 舱位。
 
 除此之外，如果你希望你的萼片长度大于 5，花瓣长度小于 5，那么你的代码就会是那样的；
 
@@ -198,7 +199,7 @@ Looking this values data types.
 
 ## 前两列
 
-现在首先“:”表示所有行，0:2 表示从第一列开始，从第三列结束，但不选择第三列。
+现在首先“:”表示所有行，`0:2` 表示从第一列开始，从第三列结束，但不选择第三列。
 
 ![](img/a3c1f9de57211d7e08bebfe3b39895bd.png)
 
@@ -226,9 +227,9 @@ Looking this values data types.
 
 作者图片
 
-*   by =要排序的列
+*   `by` =要排序的列
 
-如果您希望该顺序不同，则应该添加以下参数:
+如果您希望该顺序不同，则应该添加以下参数：
 
 ![](img/4ebacb6788cab4ecfb618aca0c63f4ef.png)
 
@@ -242,9 +243,9 @@ Looking this values data types.
 
 下面是解释；
 
-> group by 操作涉及拆分对象、应用函数和组合结果的某种组合。这可用于对大量数据进行分组，并对这些组进行计算操作。
+> `group by` 操作涉及拆分对象、应用函数和组合结果的某种组合。这可用于对大量数据进行分组，并对这些组进行计算操作。
 
-你可以查找这个方法的论据，访问这里的[并开始阅读这个图书馆的文件。](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html?highlight=groupby#pandas.DataFrame.groupby)
+你可以查找这个方法的论据，访问[这里](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html?highlight=groupby#pandas.DataFrame.groupby)并开始阅读这个图书馆的文件。
 
 ![](img/a80d7284e74f400179f6a1b53e7589b7.png)
 
@@ -252,13 +253,13 @@ Looking this values data types.
 
 现在有太多的方法可以做到这一点。
 
-如果数据集很小并且不想丢失数据，可以将列的平均值填充到 NA 值。
+如果数据集很小并且不想丢失数据，可以将列的平均值填充到 `NA` 值。
 
 ```
 df.dropna()
 ```
 
-现在，我不能给你一个真实的解释，因为我的数据集不包含 NA 值，但是，正如我前面提到的，阅读图书馆文件对你有好处。
+现在，我不能给你一个真实的解释，因为我的数据集不包含 `NA` 值，但是，正如我前面提到的，阅读图书馆文件对你有好处。
 
 在这里你可以找到其他的例子，官方的[文件](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html)。
 

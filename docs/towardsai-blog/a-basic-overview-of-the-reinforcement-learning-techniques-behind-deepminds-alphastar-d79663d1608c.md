@@ -1,3 +1,4 @@
+
 # DeepMind 的 AlphaStar 背后的强化学习技术的基本概述
 
 > 原文：<https://pub.towardsai.net/a-basic-overview-of-the-reinforcement-learning-techniques-behind-deepminds-alphastar-d79663d1608c?source=collection_archive---------0----------------------->
@@ -16,9 +17,9 @@
 
 ### 订阅人工智能世界中最相关的项目和研究论文。受到 102，000 多人的信任…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
-今年 1 月，人工智能(AI)巨头 DeepMind 宣布，在构建类似人类认知的人工智能系统的旅程中，它已经实现了一个重要的里程碑。 [AlphaStar](https://deepmind.com/blog/article/alphastar-mastering-real-time-strategy-game-starcraft-ii) 是一个使用强化学习设计的 DeepMind 代理，它能够在《星际争霸 2》的游戏中击败两名职业玩家，这是有史以来最复杂的实时战略游戏之一。在第一个版本之后，DeepMind 继续发展 AlphaStar，直到 AI 代理现在能够以大师级水平玩完整的星际争霸 2 游戏，超过 99.8%的人类玩家。结果[最近发表在《自然》](https://www.nature.com/articles/s41586-019-1724-z.epdf?author_access_token=lZH3nqPYtWJXfDA10W0CNNRgN0jAjWel9jnR3ZoTv0PSZcPzJFGNAZhOlk4deBCKzKm70KfinloafEF1bCCXL6IIHHgKaDkaTkBcTEv7aT-wqDoG1VeO9-wO3GEoAMF9bAOt7mJ0RWQnRVMbyfgH9A%3D%3D)上，它们展示了现代人工智能系统中使用的一些最先进的自我学习技术。
+今年 1 月，人工智能(AI)巨头 DeepMind 宣布，在构建类似人类认知的人工智能系统的旅程中，它已经实现了一个重要的里程碑。[AlphaStar](https://deepmind.com/blog/article/alphastar-mastering-real-time-strategy-game-starcraft-ii) 是一个使用强化学习设计的 DeepMind 代理，它能够在《星际争霸 2》的游戏中击败两名职业玩家，这是有史以来最复杂的实时战略游戏之一。在第一个版本之后，DeepMind 继续发展 AlphaStar，直到 AI 代理现在能够以大师级水平玩完整的星际争霸 2 游戏，超过 99.8%的人类玩家。结果[最近发表在《自然》](https://www.nature.com/articles/s41586-019-1724-z.epdf?author_access_token=lZH3nqPYtWJXfDA10W0CNNRgN0jAjWel9jnR3ZoTv0PSZcPzJFGNAZhOlk4deBCKzKm70KfinloafEF1bCCXL6IIHHgKaDkaTkBcTEv7aT-wqDoG1VeO9-wO3GEoAMF9bAOt7mJ0RWQnRVMbyfgH9A%3D%3D)上，它们展示了现代人工智能系统中使用的一些最先进的自我学习技术。
 
 DeepMind 的里程碑更好地解释了从 AlphaStar 的第一个版本到当前版本的轨迹，以及星际争霸 2 的一些关键挑战。使用强化学习来掌握多人游戏当然不是什么新鲜事。最近几个月，人工智能代理如 [OpenAI Five](https://openai.com/blog/openai-five/) 和 [DeepMind 的 FTW](https://deepmind.com/blog/article/capture-the-flag-science) 展示了强化学习对掌握 Dota 2 和 Quake III 等现代游戏的价值。但是，星际争霸 2 可不是一般的游戏。《星际争霸 2》的环境要求玩家在高水平的经济决策和数百个单位的个人控制之间取得平衡。为了掌握游戏，人工智能代理需要解决几个关键挑战:
 

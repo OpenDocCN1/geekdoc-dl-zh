@@ -1,3 +1,5 @@
+
+
 # 用 Plotly 和 Mplfinance 实现 ANTM 股票可视化
 
 > 原文：<https://pub.towardsai.net/antm-stocks-visualization-with-plotly-and-mplfinance-5044dfe73146?source=collection_archive---------4----------------------->
@@ -10,7 +12,7 @@
 
 [M. B. M.](https://unsplash.com/@m_b_m?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 在 [Unsplash](https://unsplash.com/s/photos/stocks?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 上的照片
 
-ANTM.JK 是目前印度尼西亚最受欢迎的股票之一。我很好奇根据历史数据，它的表现如何。所以，我试着把 ANTM.JK 的历史数据可视化，如果你想练习，请按照这些大纲:
+`ANTM.JK`是目前印度尼西亚最受欢迎的股票之一。我很好奇根据历史数据，它的表现如何。所以，我试着把`ANTM.JK`的历史数据可视化，如果你想练习，请按照这些大纲:
 
 [**1。先决条件**](#5d1a)
 
@@ -28,9 +30,9 @@ ANTM.JK 是目前印度尼西亚最受欢迎的股票之一。我很好奇根据
 
 我们只专注于建立一个烛台阴谋。在可视化数据之前，python 中至少应包含以下包:
 
-**a.** [**Pandas 包**](https://pandas.pydata.org/) **:** pandas 是分析数据、聚合或操作数据的最强大的 python 包。大多数使用这个包的数据从业者。
+**a.** [**Pandas 包**](https://pandas.pydata.org/) **:** `pandas`是分析数据、聚合或操作数据的最强大的 python 包。大多数使用这个包的数据从业者。
 
-**b. Plotly 包**:这个包在 python 中构建交互式可视化。更多关于 plotly 的内容，请点击[这个](https://pypi.org/project/plotly/)链接。
+**b. Plotly 包**:这个包在 python 中构建交互式可视化。更多关于 `plotly` 的内容，请点击[这个](https://pypi.org/project/plotly/)链接。
 
 **c. Mplfinance 软件包**:这是一个可以轻松分析数据，尤其是财务数据的软件包。查看更多关于 [mplfinance](https://pypi.org/project/mplfinance/) 。
 
@@ -42,7 +44,7 @@ ANTM.JK 是目前印度尼西亚最受欢迎的股票之一。我很好奇根据
 !pip install mplfinance
 ```
 
-**d .下载数据集**:哦，对。别忘了下载关于 ANTM.JK 的数据集，你可以在[雅虎财经](https://finance.yahoo.com/quote/ANTM.JK/history?period1=1127952000&period2=1611619200&interval=1d&filter=history&frequency=1d&includeAdjustedClose=true)或者[投资](https://www.investing.com/equities/aneka-tambang-historical-data)下载数据集。请在最大化中设置一个日期。我们可以看到 2012 年到 2021 年 1 月的数据集。我们希望看到表演从 2012 年移到 2021 年。
+**d .下载数据集**:哦，对。别忘了下载关于 `ANTM.JK` 的数据集，你可以在[雅虎财经](https://finance.yahoo.com/quote/ANTM.JK/history?period1=1127952000&period2=1611619200&interval=1d&filter=history&frequency=1d&includeAdjustedClose=true)或者[投资](https://www.investing.com/equities/aneka-tambang-historical-data)下载数据集。请在最大化中设置一个日期。我们可以看到 2012 年到 2021 年 1 月的数据集。我们希望看到表演从 2012 年移到 2021 年。
 
 在我们准备好所有先决条件后，让我们构建可视化财务数据！
 
@@ -52,7 +54,7 @@ ANTM.JK 是目前印度尼西亚最受欢迎的股票之一。我很好奇根据
 
 在数据帧之前
 
-上面的代码显示我们正在导入 pandas、os、mplfinance 和 plotly。然后，读取“antm_history.csv”的数据集，其中包含按日期排序的值。
+上面的代码显示我们正在导入 `pandas`、`os`、`mplfinance` 和 `plotly`。然后，读取 `antm_history.csv` 的数据集，其中包含按日期排序的值。
 
 # 3.用 Plotly 可视化
 
@@ -154,11 +156,11 @@ mpf.plot(df1,figratio=(20,12),
 
 可视化很容易，对吧？在这里，我们可以看到折线图、直方图和折线图。我们想象:
 
-*   ANTM 价格的开盘价、最低价、最高价和最低价。
+*   `ANTM` 价格的开盘价、最低价、最高价和最低价。
 *   交易量
 *   移动平均数
-*   用 mplfinance 是如此简单和低代码，但不是交互式的
-*   与 mplfinance 相比，plotly 需要更多的代码编写，但需要交互。
+*   用 `mplfinance` 是如此简单和低代码，但不是交互式的
+*   与 `mplfinance` 相比，`plotly` 需要更多的代码编写，但需要交互。
 
 那么，你选择了哪一个？
 
@@ -176,3 +178,4 @@ mpf.plot(df1,figratio=(20,12),
 来源:
 
 [1][https://github . com/ronnyfahrudin/Machine-Learning-for-Trading-Specialization/blob/main/Visualization % 20 stocks/ANTM % 20 Visualization . ipynb](https://github.com/ronnyfahrudin/Machine-Learning-for-Trading-Specialization/blob/main/Visualization%20stocks/ANTM%20visualization.ipynb)
+

@@ -1,3 +1,4 @@
+
 # Dalle Mini 非常棒，你可以使用它！
 
 > 原文：<https://pub.towardsai.net/dalle-mini-is-amazing-and-you-can-use-it-820404e67196?source=collection_archive---------0----------------------->
@@ -12,7 +13,7 @@
 
 我相信你在过去的几天里已经在你的推特上看到了类似的图片。如果你想知道它们是什么，它们是由一个叫 DALL E mini 的人工智能生成的图像。如果你从未看过这些，你需要阅读这篇文章，因为你错过了。如果你想知道这是怎么可能的，那么，你正在写一篇完美的文章，不到五分钟你就会知道答案。
 
-[![](img/5ed1366c627387ff989e997f9873537b.png)](http://eepurl.com/huGLT5)
+[![](img/5ed1366c627387ff989e997f987353b7.png)](http://eepurl.com/huGLT5)
 
 DALL E 这个名字一定已经耳熟能详了，因为在过去的一年里，我报道了 Open AI 制作的这个模型的两个版本，并取得了令人难以置信的结果。但是这个不一样。DALL E mini 是一个开源社区创建的项目，灵感来自 DALL E 的第一个版本，自那以来一直在不断发展，由于 Boris Dayma 和所有贡献者的努力，现在已经取得了令人难以置信的成果。
 
@@ -59,12 +60,19 @@ BART 模型和编码。
 ## 参考
 
 阅读全文:[https://www.louisbouchard.ai/dalle-mini/](https://www.louisbouchard.ai/dalle-mini/)
+
 DALL E mini vs DALL E 2:[https://youtu.be/0Eu9SDd-95E](https://youtu.be/0Eu9SDd-95E)最古怪/最搞笑的 DALL E Mini 结果:[https://youtu.be/9LHkNt2cH_w](https://youtu.be/9LHkNt2cH_w)
+
 玩 DALL E Mini:[https://huggingface.co/spaces/dalle-mini/dalle-mini](https://huggingface.co/spaces/dalle-mini/dalle-mini)
+
 DALL E Mini 代码:[https://github.com/borisdayma/dalle-mini](https://github.com/borisdayma/dalle-mini)
+
 鲍里斯·戴马的推特:[https://twitter.com/borisdayma](https://twitter.com/borisdayma)
+
 鲍里斯·戴伟大而完整的技术报告 ref _ src = tw src % 5 etfw % 7 ctw camp % 5 etweembed % 7 ctw term % 5E 1536294746041114624% 7 ctw gr % 5E % 7 ctw con % 5es 1 _&ref _ URL = https % 3A % 2F % 2 fwww . redditmedia . com % 2f media embed % 2 fvbqh2s % 3f response % 3d true is _ night mode % 3d true
+
 v):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)
 
 加入我们的 Discord 频道，一起学习 AI:
+
 https://Discord . gg/learnai Together

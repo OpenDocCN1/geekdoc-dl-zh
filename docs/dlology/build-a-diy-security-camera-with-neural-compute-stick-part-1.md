@@ -1,10 +1,9 @@
-# 用神经计算棒制作一个 DIY 安全摄像机(第 1 部分)
+
+# 用神经计算棒制作一个 DIY 安全摄像机（第 1 部分）
 
 > 原文：<https://www.dlology.com/blog/build-a-diy-security-camera-with-neural-compute-stick-part-1/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/)四年零五个月前
-
-([评论](/blog/build-a-diy-security-camera-with-neural-compute-stick-part-1/#disqus_thread))
+发帖人：[程维](/blog/author/Chengwei/) 四年零五个月前（[评论](/blog/build-a-diy-security-camera-with-neural-compute-stick-part-1/#disqus_thread)）
 
 ![fisher](img/6032689bcf16589aec9cf3a5a15b4298.png)
 
@@ -16,21 +15,24 @@
 
 自己做这么酷的相机怎么样？本教程的最终目标是向您展示如何构建这样一个安全摄像机，它使用高级对象检测算法在本地处理镜头，并实时从数小时的视频帧中过滤出重要图像。要进行构建，您需要以下基本工具和硬件。
 
-1.  [树莓 Pi 3 型](https://www.arrow.com/en/products/raspberrypi3b/raspberry-pi-foundation?utm_source=google&utm_campaign=g-shp-us-20offdevboard&utm_medium=cpc&utm_term=PRODUCT+GROUP&gclid=CjwKCAjwtIXbBRBhEiwAWV-5nqWpyVLl5aZw9hBcAvT_x0CF9_NubtnxJl40QSJnc9Ds-E1DLjNZvxoCkJ8QAvD_BwE&gclsrc=aw.ds&dclid=CJzG94POy9wCFQNzYAodUaYBig)，5V 电源供电的单板电脑。
-2.  英特尔的神经计算棒。
-3.  [NCSDK2](https://github.com/movidius/ncsdk) :这款英特尔 Movidius Neural Compute 软件开发者套件 v2 来自 GitHub，免费下载。
-4.  一个 USB 摄像头，任何品牌都应该工作，而一个广角镜头脱颖而出，因为我们正在建立一个安全摄像头。
+1. [树莓 Pi 3 型](https://www.arrow.com/en/products/raspberrypi3b/raspberry-pi-foundation?utm_source=google&utm_campaign=g-shp-us-20offdevboard&utm_medium=cpc&utm_term=PRODUCT+GROUP&gclid=CjwKCAjwtIXbBRBhEiwAWV-5nqWpyVLl5aZw9hBcAvT_x0CF9_NubtnxJl40QSJnc9Ds-E1DLjNZvxoCkJ8QAvD_BwE&gclsrc=aw.ds&dclid=CJzG94POy9wCFQNzYAodUaYBig)，5V 电源供电的单板电脑。
+
+2. 英特尔的神经计算棒。
+
+3. [NCSDK2](https://github.com/movidius/ncsdk)：这款英特尔 Movidius Neural Compute 软件开发者套件 v2 来自 GitHub，免费下载。
+
+4. 一个 USB 摄像头，任何品牌都应该工作，而一个广角镜头脱颖而出，因为我们正在建立一个安全摄像头。
 
 可选使相机运行在电池上。
 
-*   12V 锂电池模块和 DC-DC 模块将电压降低到 5V。
-*   或者带有 USB 端口的电池组提供 5V/2A。
+* 12V 锂电池模块和 DC-DC 模块将电压降低到 5V。
+* 或者带有 USB 端口的电池组提供 5V/2A。
 
 可选建立一个额外的炮塔来转动相机，覆盖更广泛的视野范围。
 
-1.  业余爱好伺服电机
-2.  Arduino Pro Micro 或其他 Arduino 可比主板
-3.  一些焊丝
+1. 业余爱好伺服电机
+2. Arduino Pro Micro 或其他 Arduino 可比主板
+3. 一些焊丝
 
 建造项目房屋的可选材料，纸板、实木板等。
 
@@ -40,13 +42,13 @@
 
 树莓 Pi 的[基本安装和配置](https://movidius.github.io/ncsdk/install.html)已经在 Movidius 文档中列出，注意树莓 Pi 3 必须运行 NCSDK2 的最新 Raspbian Stretch，建议使用 SD 卡大小的 16G +。
 
-安装 [NCSDK2](https://github.com/movidius/ncsdk) 后，安装 NCAPI v2 的 [ncappzoo](https://github.com/movidius/ncappzoo/tree/ncsdk2) ，其中包含了 Movidius 神经计算棒的例子。
+安装 [NCSDK2](https://github.com/movidius/ncsdk) 后，安装 NCAPI v2 的 [ncappzoo](https://github.com/movidius/ncappzoo/tree/ncsdk2)，其中包含了 Movidius 神经计算棒的例子。
 
 ```py
 git clone -b ncsdk2 https://github.com/movidius/ncappzoo.git
 ```
 
-然后将CD 成 `ncappzoo/apps` ，删除或者重命名文件夹 **video_objects** 到别的地方，在那里克隆我的 **video_objects** repo。
+然后将 CD 成 `ncappzoo/apps`，删除或者重命名文件夹 `video_objects` 到别的地方，在那里克隆我的 `video_objects` repo。
 
 ```py
 git clone https://github.com/Tony607/video_objects
@@ -68,7 +70,7 @@ sudo apt-get install python-opencv
 要检查 python3 中的安装，可以像这样运行。期待看到 OpenCV3 版本字符串“3.3.0”。
 
 ```py
-[email protected]:~/workspace/ncappzoo/apps/video_objects $ python3
+[email protected]:~/workspace/ncappzoo/apps/video_objects $ python3
 Python 3.5.3 (default, Jan 19 2017, 14:11:04) 
 [GCC 6.3.0 20170124] on linux
 Type "help", "copyright", "credits" or "license" for more information.
@@ -84,13 +86,13 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 ## 运行对象检测演示
 
-将您的 NCS 和网络摄像头插入您的 Raspberry Pi 的 USB 端口，连接 HDMI 监视器或使用 [VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/) 访问您的 Pi 桌面。让我们开始演示吧。在终端中，将光盘放入 **video_objects** 目录中你刚刚从我的 GitHub repo 中克隆出来然后运行。
+将您的 NCS 和网络摄像头插入您的 Raspberry Pi 的 USB 端口，连接 HDMI 监视器或使用 [VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/) 访问您的 Pi 桌面。让我们开始演示吧。在终端中，将光盘放入 `video_objects` 目录中你刚刚从我的 GitHub repo 中克隆出来然后运行。
 
 ```py
 make run_cam
 ```
 
-第一次运行时，make 脚本将下载 SSD mobileNet 深度学习模型定义文件和权重，因此预计会有一些延迟。之后，会弹出一个新窗口，显示实时摄像机画面，以及探测到的物体的覆盖边框。软件只会将两帧之间识别人数变化的关键图像帧保存到 文件夹 `images` 中。在下一篇文章中会有更多的介绍。
+第一次运行时，make 脚本将下载 SSD mobileNet 深度学习模型定义文件和权重，因此预计会有一些延迟。之后，会弹出一个新窗口，显示实时摄像机画面，以及探测到的物体的覆盖边框。软件只会将两帧之间识别人数变化的关键图像帧保存到文件夹 `images` 中。在下一篇文章中会有更多的介绍。
 
 ![video_objects_camera](img/504f173a7cd4f5224d1f3a24a3da23de.png)
 
@@ -108,11 +110,11 @@ make run_cam
 
 [树莓 PI 文档](https://www.raspberrypi.org/documentation/)
 
-*   标签:
-*   [深度学习](/blog/tag/deep-learning/)，
-*   [教程](/blog/tag/tutorial/)
+* 标签：
+* [深度学习](/blog/tag/deep-learning/)，
+* [教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/build-a-diy-security-camera-with-neural-compute-stick-part-1/&text=Build%20a%20DIY%20security%20camera%20with%20neural%20compute%20stick%20%28part%201%29) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/build-a-diy-security-camera-with-neural-compute-stick-part-1/)
 
-*   [←如何在浏览器上训练神经网络](/blog/how-to-train-neural-network-on-browser/)
-*   [用神经计算棒制作 DIY 安全摄像机(第二部分)→](/blog/build-a-diy-security-camera-with-neural-compute-stick-part-2/)
+* [←如何在浏览器上训练神经网络](/blog/how-to-train-neural-network-on-browser/)
+* [用神经计算棒制作 DIY 安全摄像机（第二部分）→](/blog/build-a-diy-security-camera-with-neural-compute-stick-part-2/)

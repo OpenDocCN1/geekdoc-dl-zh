@@ -1,4 +1,5 @@
-# 新的 ML Showcase 条目:使用 NVIDIA RAPIDS 和 Plot.ly 创建交互式 Web 应用
+
+# 新的 ML Showcase 条目：使用 NVIDIA RAPIDS 和 Plot.ly 创建交互式 Web 应用
 
 > 原文：<https://blog.paperspace.com/webapp-nvidia-rapids-plot-ly/>
 
@@ -10,9 +11,9 @@
 
 我们很高兴发布这次合作的结果作为新的 ML 展示条目。与所有 ML Showcase 条目一样，我们邀请您将这些笔记本分发给您自己的团队并开始探索！
 
-[Building an Interactive ML Web App with RAPIDS and Plot.lyBring data to life with NVIDIA RAPIDS and Plot.ly![](img/d67eec5444413bae6edc989ff166040c.png)ML ShowcaseThe Gradient Team![](img/2c6f52c765529764b0e754af1ca05336.png)](https://ml-showcase.paperspace.com/projects/interactive-ml-app-rapids-plotly)
+[Building an Interactive ML Web App with RAPIDS and Plot.lyBring data to life with NVIDIA RAPIDS and Plot.ly![](img/d67eec5444413bae6edc989ff166040c.png)ML ShowcaseThe Gradient Team![](img/2c6f52c765529764b0e754af1ca05336.png)](https://ml-showcase.paperspace.com/projects/interactive-ml-app-rapids-plotly)
 
-*注意:强烈建议您在 P4000、P5000 或更高的 GPU 实例上运行笔记本电脑，因为笔记本电脑中使用的库仅与 Pascal 和更新的 NVIDIA GPU 架构兼容。*
+*注意：强烈建议您在 P4000、P5000 或更高的 GPU 实例上运行笔记本电脑，因为笔记本电脑中使用的库仅与 Pascal 和更新的 NVIDIA GPU 架构兼容。*
 
 ## 相互了解
 
@@ -20,7 +21,7 @@
 
 RAPIDS 的优势是多方面的，但总的来说，其理念是优化受益于 GPU 并行的任务，如将大数据块加载到内存中，或受益于增加处理器内核数量的任何其他任务。
 
-在这个 ML 展示项目中有几个演示笔记本。您可以在这里亲自探索 GitHub 源代码:
+在这个 ML 展示项目中有几个演示笔记本。您可以在这里亲自探索 GitHub 源代码：
 
 [gradient-ai/RAPIDSContribute to gradient-ai/RAPIDS development by creating an account on GitHub.![](img/0973ea8ce7121c320f68413e2a2f23ab.png)GitHubgradient-ai![](img/2e67de2214d56eb38ff4b7eb56067c4f.png)](https://github.com/gradient-ai/RAPIDS)
 
@@ -36,7 +37,7 @@ RAPIDS 的优势是多方面的，但总的来说，其理念是优化受益于 
 
 Before we can do anything we will need to create a new notebook.
 
-*注意:当您选择一个运行时图块时，它等同于指定一个`Workspace URL`、`Container Name`和`Container Command`——这些选项也可以在 Create Notebook 视图的`Advanced Options`部分手动指定。*
+*注意：当您选择一个运行时图块时，它等同于指定一个`Workspace URL`、`Container Name`和`Container Command`——这些选项也可以在 Create Notebook 视图的`Advanced Options`部分手动指定。*
 
 接下来，我们将选择一个[机器类型](https://gradient.paperspace.com/instances)。这里我们选择 NVIDIA Quadro P6000，30GB 内存，8 个 vCPUs。
 
@@ -46,7 +47,7 @@ Select a machine and toggle the advanced options to enter a Workspace URL manual
 
 我们还将切换`Advanced Options`并手动添加我们希望笔记本使用的 GitHub 工作区。
 
-我们将使用这个回购:
+我们将使用这个回购：
 
 ```py
 https://github.com/gradient-ai/Building-an-Interactive-ML-Web-App-with-RAPIDS-and-Plotly 
@@ -68,7 +69,7 @@ When the notebook starts we'll be able to enter the NYC Taxi Spatial notebook
 
 当您使用本笔记本时，有时可能需要访问完整的 JupyterLab 实例。
 
-例如，在编写本文时，Gradient IDE 还不支持基于 javascript 的可视化，因此当您在标签为*的部分中运行单元格时，您可能会收到此警告，创建您的图表并启动仪表板*:
+例如，在编写本文时，Gradient IDE 还不支持基于 javascript 的可视化，因此当您在标签为*的部分中运行单元格时，您可能会收到此警告，创建您的图表并启动仪表板*：
 
 ```py
 Warning: Output format application/javascript is not supported at the moment. 
@@ -90,7 +91,7 @@ Swap over to JupyterLab via the icon in the left sidebar.
 
 NYC Taxi Spatial notebook created by the team at NVIDIA RAPIDS
 
-该笔记本通过 [NYC OpenData](https://data.cityofnewyork.us/Transportation/Taxi/mch6-rqy4) 以及以下库使用 2015 绿色出租车数据集的数据:
+该笔记本通过 [NYC OpenData](https://data.cityofnewyork.us/Transportation/Taxi/mch6-rqy4) 以及以下库使用 2015 绿色出租车数据集的数据：
 
 *   cuSpatial -来自 RAPIDS 的 GPU 加速空间库
 *   cuDF -同样来自 RAPIDS 的 GPU 数据帧库

@@ -1,9 +1,8 @@
-# 05 线性回归
 
 # 05 线性回归
 
 ```
- import torch
+import torch
 from torch.autograd import Variable
 
 x_data = Variable(torch.Tensor([[1.0], [2.0], [3.0]]))

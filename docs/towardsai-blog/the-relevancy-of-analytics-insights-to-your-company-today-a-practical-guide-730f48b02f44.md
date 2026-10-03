@@ -1,10 +1,11 @@
-# 当今分析见解与贵公司的相关性:实用指南
+
+# 当今分析见解与贵公司的相关性：实用指南
 
 > 原文：<https://pub.towardsai.net/the-relevancy-of-analytics-insights-to-your-company-today-a-practical-guide-730f48b02f44?source=collection_archive---------5----------------------->
 
 ![](img/958ee7092e83658e163dbbb5424a2066.png)
 
-## ‍Practical 暗示了公司如何设定目标、跟踪影响、投资时间和建立分析能力。
+## 实用暗示了公司如何设定目标、跟踪影响、投资时间和建立分析能力
 
 当今的公司在 21 世纪走向繁荣的道路上，面临着持续不断的、突破性的数字和业务挑战风暴。
 
@@ -12,7 +13,7 @@
 
 为了应对这一挑战，当今的公司必须利用数据分析作为其数字和业务战略的基础，因为当今企业的有效分析战略有可能通过基于历史业绩和最佳实践的强大洞察力来推动客户参与和信任。
 
-但是一个组织应该如何设定目标、跟踪影响、投入时间和建立团队呢？今天，我将在这里分享我在惠普、IBM 和沃尔沃集团等大公司的工作经验。但首先，让我们了解一下基本情况:
+但是一个组织应该如何设定目标、跟踪影响、投入时间和建立团队呢？今天，我将在这里分享我在惠普、IBM 和沃尔沃集团等大公司的工作经验。但首先，让我们了解一下基本情况：
 
 ![](img/dd6b6d2a2527d7394d8c4f0d388c9e30.png)
 
@@ -48,11 +49,11 @@
 
 虽然企业应该设定各种各样的目标，但我将其归纳为三个对推动数字分析成功至关重要的目标。
 
-**业务目标:**贵公司的战略目标是什么？分析将如何帮助您实现这些目标？
+**业务目标：** 贵公司的战略目标是什么？分析将如何帮助您实现这些目标？
 
-**客户目标**:你最有价值的客户的目标是什么？分析将如何帮助您实现这些目标？
+**客户目标：** 你最有价值的客户的目标是什么？分析将如何帮助您实现这些目标？
 
-**组织目标**:作为一个支持业务目标的组织，你的目标是什么？分析将如何帮助您实现这些目标？
+**组织目标：** 作为一个支持业务目标的组织，你的目标是什么？分析将如何帮助您实现这些目标？
 
 这些目标将帮助您将您的分析策略与更大的业务目标保持一致，并为您的分析团队提供一个设定目标的框架。
 
@@ -60,7 +61,7 @@
 
 # 如何建立有效的分析团队
 
-虽然有很多方法可以分割分析这块蛋糕，但我认为只有两种类型的分析对今天的企业很重要:**营销**和**商业分析**。
+虽然有很多方法可以分割分析这块蛋糕，但我认为只有两种类型的分析对今天的企业很重要：**营销**和**商业分析**。
 
 **营销分析**关注客户旅程，包括人们在哪里点击离开你的网站，他们在销售漏斗中的位置，以及哪些客户正在转化。
 
@@ -118,8 +119,8 @@
 
 # 链接、资源和参考资料
 
-*   如何衡量你的品牌努力的成功？https://better marketing . pub/how-to-measure-the-success of-your-branding-efforts-91 fcda c2805 d
-*   如何修补渗漏的销售漏斗——近距离销售博客。【https://blog.close.com/leaky-sales-funnel/ 号
-*   仪表板研究者指南。[https://norstat . at/angebot/sample-only/a-researchers-guide-to-dashboards](https://norstat.at/angebot/sample-only/a-researchers-guide-to-dashboards)
-*   什么是商业分析|维克森林大学。[https://business . wfu . edu/masters-in-business-analytics/articles/what-is-analytics/](https://business.wfu.edu/masters-in-business-analytics/articles/what-is-analytics/)
-*   什么是数据分析| Oracle。[https://www.oracle.com/business-analytics/data-analytics/](https://www.oracle.com/business-analytics/data-analytics/)
+*   如何衡量你的品牌努力的成功？<https://bettermarketing.pub/how-to-measure-the-success-of-your-branding-efforts-91fcdac2805d>
+*   如何修补渗漏的销售漏斗——近距离销售博客。<https://blog.close.com/leaky-sales-funnel/>
+*   仪表板研究者指南。<https://norstat.at/angebot/sample-only/a-researchers-guide-to-dashboards>
+*   什么是商业分析|维克森林大学。<https://business.wfu.edu/masters-in-business-analytics/articles/what-is-analytics/>
+*   什么是数据分析| Oracle。<https://www.oracle.com/business-analytics/data-analytics/>

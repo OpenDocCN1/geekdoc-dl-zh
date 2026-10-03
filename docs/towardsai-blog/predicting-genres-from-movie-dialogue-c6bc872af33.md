@@ -1,8 +1,9 @@
+
 # 从电影对白中预测类型
 
 > 原文：<https://pub.towardsai.net/predicting-genres-from-movie-dialogue-c6bc872af33?source=collection_archive---------4----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 多标签自然语言处理分类
 
@@ -115,7 +116,7 @@ df[genres].mean().mean()
 
 像**精度**(被正确分类的实际阳性的比例)和**召回**(被正确分类的阳性的比例)这样的度量标准在这种情况下更合适。
 
-2.*阳性类别在标签中的分布不平衡。*
+2.  阳性类别在标签中的分布不平衡。
 
 如果我们要使用当前的数据集来训练模型，我们必须接受这样一个事实，即模型可能能够比其他类型更准确地分类一些类型，仅仅是因为数据可用性的增加。
 
@@ -229,8 +230,12 @@ f1_score(y_test, y_pred, average='weighted')
 ```
 tree = DecisionTreeClassifier()
 forest = RandomForestClassifier()
-knn = KNeighborsClassifier()models = [tree, forest, knn]
-model_names = ['tree', 'forest', 'knn']for model in models:
+knn = KNeighborsClassifier()
+
+models = [tree, forest, knn]
+model_names = ['tree', 'forest', 'knn']
+
+for model in models:
     pipeline = Pipeline([
     ('vect', CountVectorizer(tokenizer=tokenize)),
     ('tfidf', TfidfTransformer()),
@@ -239,7 +244,10 @@ model_names = ['tree', 'forest', 'knn']for model in models:
     ])
     cv_scores = cross_val_score(pipeline, X, y, scoring='f1_weighted', cv=4, n_jobs=-1)
     score = round(np.mean(cv_scores), 4)
-    scores.append(score)model_compare = pd.DataFrame({'model': model_names, 'score': scores})print(model_compare)
+    scores.append(score)
+
+model_compare = pd.DataFrame({'model': model_names, 'score': scores})
+print(model_compare)
 >>> model   score
 >>> 0    tree  0.2930
 >>> 1  forest  0.2274
@@ -260,11 +268,15 @@ pipeline = Pipeline([
     ('tfidf', TfidfTransformer()),
     ('svd', TruncatedSVD()),
     ('clf', MultiOutputClassifier(DecisionTreeClassifier()))
-    ])parameters = {
+    ])
+
+parameters = {
     'vect__ngram_range': [(1, 1), (1, 2)],
     'clf__estimator__max_depth': [250, 500, 1000],
     'clf__estimator__min_samples_split': [1, 2, 6]
-}cv = GridSearchCV(pipeline, param_grid=parameters, scoring='f1_weighted', cv=4, n_jobs=-1, verbose=10)
+}
+
+cv = GridSearchCV(pipeline, param_grid=parameters, scoring='f1_weighted', cv=4, n_jobs=-1, verbose=10)
 cv.fit(X, y)
 ```
 
@@ -289,22 +301,35 @@ print(cv.best_score_)
 
 最终模型可用于生成新对话交换的预测。下面的例子引用了《T2》中《灵魂的狂欢》(赫克·哈维，1962) 的一段话:
 
-```
+
+
+# 电影对话类型预测模型
+
+## 核心代码
+
+```python
 def predict_genres(text):
     pred = pd.DataFrame(cv.predict([text]), columns=genres)
     pred = pred.transpose().reset_index()
     pred.columns = ['genre', 'prediction']
     predictions = pred[pred['prediction']==1]['genre'].tolist()
-    return predictionsline = "It's funny... the world is so different in the daylight. In the dark, your fantasies get so out of hand. \
-But in the daylight everything falls back into place again."print(predict_genres(line))
+    return predictions
+```
+
+```python
+line = "It's funny... the world is so different in the daylight. In the dark, your fantasies get so out of hand. \
+But in the daylight everything falls back into place again."
+print(predict_genres(line))
 >>> ['family', 'scifi', 'thriller']
 ```
+
+## 结论与展望
 
 最后的结论是什么？我们能向 IMDb 提议采用我们的模式作为自动分类的手段吗？现阶段，大概不会。然而，这篇文章中创建的模型应该是一个足够好的起点，有机会在未来的版本中进行改进，例如，编译一个更大的数据集，在不同类型之间更加平衡。
 
 对下载数据集、运行 ETL 管道或检查构建模型的代码感兴趣的读者可以在我的 [Github](https://github.com/harryroper96/movie_dialogue_clf) 的这个资源库中这样做。随时欢迎关于改进模型的反馈、问题和建议。
 
-# 承认
+## 致谢
 
 克里斯蒂安·达内斯库-尼古列斯库-米齐尔。 [*康奈尔电影—对话文集*](https://www.cs.cornell.edu/~cristian/Cornell_Movie-Dialogs_Corpus.html) 。康奈尔大学 2011
 

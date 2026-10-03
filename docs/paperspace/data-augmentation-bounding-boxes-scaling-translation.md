@@ -1,4 +1,5 @@
-# 包围盒的数据扩充:缩放和平移
+
+# 包围盒的数据扩充：缩放和平移
 
 > 原文：<https://blog.paperspace.com/data-augmentation-bounding-boxes-scaling-translation/>
 
@@ -6,39 +7,40 @@
 
 在上一部分中，我们介绍了实现增强以及*水平翻转*增强的统一方法。
 
-## GitHub 回购
+## GitHub 仓库
 
-本文和整个增强库的所有内容都可以在下面的 Github Repo 中找到。
+本文和整个增强库的所有内容都可以在下面的 GitHub 仓库中找到。
 
-[https://github . com/paper space/dataincreasationforobjectdetection](https://github.com/Paperspace/DataAugmentationForObjectDetection)
+[https://github.com/Paperspace/DataAugmentationForObjectDetection](https://github.com/Paperspace/DataAugmentationForObjectDetection)
 
-## 证明文件
+## 文档
 
 这个项目的文档可以在你的浏览器中打开`docs/build/html/index.html`或者点击[链接](https://augmentationlib.paperspace.com/)找到。
 
 本系列的第 1 部分是本文的先决条件，强烈建议您通读一遍。
 
 这个系列有 4 个部分。
-[1。第 1 部分:基础设计和水平翻转](https://blog.paperspace.com/data-augmentation-for-bounding-boxes/)
-[2。第二部分:缩放和平移](https://blog.paperspace.com/data-augmentation-bounding-boxes-scaling-translation/)
-[3。第三部分:旋转和剪切](https://blog.paperspace.com/data-augmentation-for-object-detection-rotation-and-shearing/)
-[4。第 4 部分:烘焙增强到输入管道](https://blog.paperspace.com/data-augmentation-for-object-detection-building-input-pipelines/)
+
+1. [第 1 部分：基础设计和水平翻转](https://blog.paperspace.com/data-augmentation-for-bounding-boxes/)
+2. [第 2 部分：缩放和平移](https://blog.paperspace.com/data-augmentation-bounding-boxes-scaling-translation/)
+3. [第 3 部分：旋转和剪切](https://blog.paperspace.com/data-augmentation-for-object-detection-rotation-and-shearing/)
+4. [第 4 部分：烘焙增强到输入管道](https://blog.paperspace.com/data-augmentation-for-object-detection-building-input-pipelines/)
 
 在这篇文章中，我们将实现几个叫做 **Scale** 和 **Translate** 的扩展，它们显然是按照它们的意思做的。
 
-## 规模
+## 缩放
 
 缩放转换的结果将如下所示。
 
 ![](img/1e0634365324f74c9d5df840ccf330ad.png)
 
-*Left*: Original Image *Right*: Scale Augmentation applied.
+*左*：原始图像 *右*：应用缩放增强后的图像。
 
 ### 设计决策
 
-*   我们首先需要考虑的是*规模*扩大的参数。显而易见的选择是询问原始图像的维度的**因子，我们希望它缩放我们的图像。因此，**必须是大于-1 的值**。您不能缩放小于其自身的尺寸。**
+*   我们首先需要考虑的是*缩放*扩大的参数。显而易见的选择是询问原始图像的维度的**因子**，我们希望它缩放我们的图像。因此，**必须是大于 -1 的值**。您不能缩放小于其自身的尺寸。
 *   人们可以通过将缩放因子约束为高度和宽度都相同来选择保持纵横比。然而，我们可以允许比例因子不同，这不仅产生比例放大，而且改变图像的纵横比。我们引入了一个布尔变量`diff`，它可以打开/关闭这个功能。
-*   在实现这种增强的随机版本时，我们需要从一个区间中随机抽取一个比例因子的样本。我们处理它的方式是，如果用户能够提供比例因子`scale`将被采样的范围。如果用户只提供一个浮点数`scale`，它必须是正的，比例因子从(- `scale`，`scale`)采样。
+*   在实现这种增强的随机版本时，我们需要从一个区间中随机抽取一个比例因子的样本。我们处理它的方式是，如果用户能够提供比例因子`scale`将被采样的范围。如果用户只提供一个浮点数`scale`，它必须是正的，比例因子从（-`scale`，`scale`）采样。
 
 现在让我们来定义`__init__`方法。
 
@@ -86,7 +88,7 @@ class RandomScale(object):
 
 这里的一个教训是不应该对`__init__`函数中的最终参数进行采样。如果您对`__init__`函数中的参数进行采样，那么每次调用函数时都会使用相同的参数值。这就消除了增加的随机因素。
 
-将其移动到`__call__`功能将导致每次应用增强时参数具有不同的值(来自范围)。
+将其移动到`__call__`功能将导致每次应用增强时参数具有不同的值（来自范围）。
 
 ### 增强逻辑
 
@@ -118,7 +120,7 @@ bboxes[:,:4] *= [resize_scale_x, resize_scale_y, resize_scale_x, resize_scale_y]
 canvas = np.zeros(img_shape, dtype = np.uint8) 
 ```
 
-然后，我们确定缩放图像的大小。如果它超过了原始图像的尺寸(我们正在按比例放大)，那么它需要在原始尺寸被切断。然后，我们将调整后的图像“粘贴”到画布上。
+然后，我们确定缩放图像的大小。如果它超过了原始图像的尺寸（我们正在按比例放大），那么它需要在原始尺寸被切断。然后，我们将调整后的图像“粘贴”到画布上。
 
 ```py
 y_lim = int(min(resize_scale_y,1)*img_shape[0])
@@ -135,13 +137,13 @@ img = canvas
 
 ![](img/7cee9c3c9279ca386e2d9b87aec987a4.png)
 
-The football is expelled as result of scaling up.
+足球因放大而被驱逐出图像。
 
 想一想，你会意识到这种情况不仅出现在扩大规模的时候，也出现在像翻译这样的其他扩大中。
 
-因此，我们在助手文件`bbox_utils.py`中定义了一个函数`clip_box`,它基于图像边界内的边界框总面积的百分比来裁剪边界框。这个百分比是一个可控的参数。
+因此，我们在助手文件`bbox_utils.py`中定义了一个函数`clip_box`，它基于图像边界内的边界框总面积的百分比来裁剪边界框。这个百分比是一个可控的参数。
 
-在文件`bbox_utils.py`中定义、
+在文件`bbox_utils.py`中定义：
 
 ```py
 def clip_box(bbox, clip_box, alpha):
@@ -199,7 +201,7 @@ bboxes = clip_box(bboxes, [0,0,1 + img_shape[1], img_shape[0]], 0.25)
 
 为了计算边界框的面积，我们还定义了一个函数`bbox_area`。
 
-最后，我们完成的`__call__`方法看起来像:
+最后，我们完成的`__call__`方法看起来像：
 
 ```py
 def __call__(self, img, bboxes):
@@ -237,15 +239,19 @@ def __call__(self, img, bboxes):
     return img, bboxes
 ```
 
-## 翻译
+## 平移
 
-我们要讨论的下一个增强是翻译，它会产生这样的效果。
+我们要讨论的下一个增强是平移，它会产生这样的效果。
 
 ![](img/71beece975436d25e2c0976f73a7b235.png)
 
 同样，像比例放大一样，放大的参数是图像的尺寸因子，图像应该通过该因子进行平移。同样的设计决策也适用。
 
-除了确保平移因子不小于-1，你还应该确保它不大于 1，否则你只会得到一个黑色的图像，因为整个图像将被转移。
+除了确保平移因子不小于 -1，你还应该确保它不大于 1，否则你只会得到一个黑色的图像，因为整个图像将被转移。
+
+
+
+# `RandomTranslate` 类
 
 ```py
 class RandomTranslate(object):
@@ -290,7 +296,7 @@ class RandomTranslate(object):
         self.diff = diff
 ```
 
-### 逻辑的扩充
+## 逻辑的扩充
 
 这种扩张的逻辑比规模要复杂得多。因此，它值得一些解释。
 

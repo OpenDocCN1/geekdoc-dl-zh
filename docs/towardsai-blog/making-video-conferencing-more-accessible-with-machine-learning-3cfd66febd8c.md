@@ -1,3 +1,4 @@
+
 # 通过机器学习让视频会议变得更加容易
 
 > 原文：<https://pub.towardsai.net/making-video-conferencing-more-accessible-with-machine-learning-3cfd66febd8c?source=collection_archive---------1----------------------->
@@ -16,7 +17,7 @@
 
 > disclaimer——该项目最初是为[微软人工智能无障碍黑客马拉松](https://www.microsoftaccessibility.ai/)而构建的，后来被评为新加坡五大提交作品之一，并被微软&合作伙伴评委评为亚太地区的顶级提交作品。我要感谢我的队友们 [Aditya](https://au.linkedin.com/in/aditya-bansal-43b211195) ，[rit wik](https://sg.linkedin.com/in/ritwikkanodia)&[Vidurveer](https://my.linkedin.com/in/vidurveer-duggal-1b941b132)，没有他们，这一节选是不可能的。
 
-# **背景**
+# 背景
 
 虽然视频会议有其好处，但对于那些在各个方面有视觉障碍和视觉障碍的人来说，它严重缺乏可访问性。
 

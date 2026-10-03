@@ -1,3 +1,4 @@
+
 # 我为什么选择 DataCamp 认证
 
 > 原文：<https://web.archive.org/web/20221129052847/https://www.datacamp.com/blog/why-i-chose-data-camp-certification>
@@ -19,7 +20,6 @@
 由于我以前对 Python 有所了解，我通过参加可能对我的薄弱领域有所帮助的课程，开始了准备工作。我还参与了 DataCamp 上提供的几个项目。
 
 ![](img/7fb64192c0ac83380f763ecb5d3ba9db.png)
-
 
 ## 认证经验和案例分析
 

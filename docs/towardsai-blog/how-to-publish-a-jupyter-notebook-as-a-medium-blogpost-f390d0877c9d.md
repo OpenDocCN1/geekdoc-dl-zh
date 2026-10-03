@@ -1,10 +1,11 @@
+
 # 如何将 Jupyter 笔记本发布为媒体博客
 
 > 原文：<https://pub.towardsai.net/how-to-publish-a-jupyter-notebook-as-a-medium-blogpost-f390d0877c9d?source=collection_archive---------0----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
-## 了解如何通过 jupyter-to-medium 库将 Jupyter 笔记本作为媒体文章发布
+## 了解如何通过 `jupyter-to-medium` 库将 Jupyter 笔记本作为媒体文章发布
 
 ![](img/36597ee57fe1766961491d009596e5e7.png)
 
@@ -12,7 +13,7 @@
 
 我最近开始在 Medium 上写关于数据科学和 Python 的文章。在撰写任何技术文章时，一项耗时的工作就是提供支持性的可复制代码。我一直在使用 GitHub Gist，有时会使用 Jupyter Notebook 或其他 Python 编辑器中的代码截图。但是这需要时间，因为我们需要在 Medium 编辑器和 Gist 或另一个 Python 编辑器之间切换。
 
-如果我们可以直接将 Jupyter 笔记本作为草稿导入到 Medium 中，怎么样？是的！！在最近发布的`jupyter-to-medium`库的帮助下，这是可能的。现在，我们可以开始使用 Jupyter 笔记本写故事，并可以快速导入到媒体中作为故事草稿。然后进行必要的更改，然后提交出版物。
+如果我们可以直接将 Jupyter 笔记本作为草稿导入到 Medium 中，怎么样？是的！！在最近发布的 `jupyter-to-medium` 库的帮助下，这是可能的。现在，我们可以开始使用 Jupyter 笔记本写故事，并可以快速导入到媒体中作为故事草稿。然后进行必要的更改，然后提交出版物。
 
 # 装置
 
@@ -32,13 +33,13 @@ jupyter bundlerextension enable — py jupyter_to_medium._bundler — sys-prefix
 
 # 来自媒体的集成令牌
 
-转到`settings` == > `Integration tokens`。然后为集成令牌提供一个描述，并单击`Get Integration token`。我用`jupyter_to_medium`来形容它。
+转到 `settings` == > `Integration tokens`。然后为集成令牌提供一个描述，并单击 `Get Integration token`。我用 `jupyter_to_medium` 来形容它。
 
 ![](img/628c9767854e565b47596013079d3e7a.png)
 
 作者图片
 
-> 我找不到**。我的主目录中的 jupyter _ to _ medium/integration _ token '**。所以我在我的主目录下手动创建了一个 **jupyter_to_medium** 文件夹。然后，创建没有任何文件扩展名的 **integration_token** 文件，并添加来自上述步骤的 **Integration token** 。这一步很重要，因为当我们在下一步将笔记本发布到介质时，它将在此位置查找集成令牌。
+> 我找不到 **`jupyter_to_medium/integration_token`**。所以我在我的主目录下手动创建了一个 `jupyter_to_medium` 文件夹。然后，创建没有任何文件扩展名的 `integration_token` 文件，并添加来自上述步骤的 **Integration token**。这一步很重要，因为当我们在下一步将笔记本发布到介质时，它将在此位置查找集成令牌。
 
 ![](img/22d0e06e5e746720483dcbdefa476388.png)
 
@@ -53,7 +54,7 @@ jupyter bundlerextension enable — py jupyter_to_medium._bundler — sys-prefix
 从存储笔记本的文件夹中运行下面的命令。如果处理成功，并且在您的媒体帐户中创建了一个草稿故事，您将会看到下面的消息。
 
 ```
-jupyter_to_medium “Cardiac_arrest_risk_prediction.ipynb”
+jupyter_to_medium "Cardiac_arrest_risk_prediction.ipynb"
 ```
 
 ![](img/8b5426e6bd0fbb65838af85c8b4f8967.png)
@@ -91,13 +92,13 @@ jtm.publish('Cardiac_arrest_risk_prediction.ipynb',
 
 作者图片
 
-在下一个屏幕中，提供您的集成令牌并单击 Publish。如果您已经更新了**中的令牌，您可以跳过添加集成步骤。' jupyter _ to _ medium/integration _ token '。**您可以根据需要选择更新其他字段。最后，点击发布。
+在下一个屏幕中，提供您的集成令牌并单击 Publish。如果您已经更新了 **`jupyter_to_medium/integration_token`** 中的令牌，您可以跳过添加集成步骤。您可以根据需要选择更新其他字段。最后，点击发布。
 
 ![](img/4026a8b567eb0d38698d3d329ec69b69.png)
 
 作者图片
 
-如你所见，一个名为`Cardiac arrest risk prediction`的故事草稿在我的媒体账户中创建。瞧啊。！
+如你所见，一个名为 `Cardiac arrest risk prediction` 的故事草稿在我的媒体账户中创建。瞧啊。！
 
 ![](img/79b8aa96c8c6690219dc25c7769c0219.png)
 
@@ -107,7 +108,7 @@ jtm.publish('Cardiac_arrest_risk_prediction.ipynb',
 
 希望这篇文章对你有用。如果您想阅读关于 Python 和数据科学的有趣文章，请关注我的 Medium。
 
-*阅读更多关于 Python 和数据科学的此类有趣文章，* [***订阅***](https://pythonsimplified.com/home/) *到我的博客*[***www.pythonsimplified.com***](http://www.pythonsimplified.com/)***。*** 你也可以通过[**LinkedIn**](https://www.linkedin.com/in/chetanambi/)**联系我。**
+*阅读更多关于 Python 和数据科学的此类有趣文章，* [***订阅***](https://pythonsimplified.com/home/) *到我的博客* [***www.pythonsimplified.com***](http://www.pythonsimplified.com/) ***。*** 你也可以通过 [**LinkedIn**](https://www.linkedin.com/in/chetanambi/) **联系我。**
 
 # 参考
 

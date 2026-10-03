@@ -1,3 +1,4 @@
+
 # 用人工智能构建可动画化的 3D 模型
 
 > 原文：<https://pub.towardsai.net/build-animatable-3d-models-with-ai-507e921ea5a2?source=collection_archive---------0----------------------->
@@ -67,4 +68,5 @@ BANMo 利用这些视频来创建他们所谓的规范空间。这个初步的�
 ## 参考
 
 项目页面:[、](https://banmo-www.github.io/)、【论文:杨、Vo、m、Neverova、n、Ramanan、d、Vedaldi、a、Joo、h、2022。Banmo:从许多休闲视频中构建可动画化的 3d 神经模型。在*IEEE/CVF 计算机视觉和模式识别会议论文集*(第 2863–2873 页)。
+
 代码:[https://github.com/facebookresearch/banmo](https://github.com/facebookresearch/banmo)

@@ -1,10 +1,11 @@
+
 # 2021 年数据基础架构的三大趋势
 
 > 原文：<https://web.archive.org/web/20221129033105/https://www.datacamp.com/blog/top-3-trends-in-data-infrastructure-for-2021>
 
 [![](img/40676869ee0f0d19feb1886890bbdd7c.png)](https://web.archive.org/web/20220518140129/https://www.datacamp.com/groups/business)
 
-数据工程仍然是企业的重中之重，2021 年，数据基础设施领域将会有令人振奋的发展。在最近的一次网络研讨会中，世界银行的数据工程师、前圣地亚哥市首席数据官马克西姆·佩彻斯基强调了三个特别值得关注的趋势:数据编排平台、数据发现引擎和数据湖库。
+数据工程仍然是企业的重中之重，2021 年，数据基础设施领域将会有令人振奋的发展。在最近的一次网络研讨会中，世界银行的数据工程师、前圣地亚哥市首席数据官马克西姆·佩彻斯基强调了三个特别值得关注的趋势：数据编排平台、数据发现引擎和数据湖库。
 
 ## 数据编排平台
 
@@ -14,7 +15,7 @@ DataCamp 的课程[Python 中的 Airflow 简介](https://web.archive.org/web/202
 
 ## 数据发现引擎
 
-随着数据的增加，公司将投入更多的时间让他们的团队找到他们需要的数据，记录下来，并减少返工，这是有道理的。像 Lyft 的阿蒙森和 T2 优步的数据手册这样的数据发现引擎旨在通过提供数据搜索界面来提高数据用户的生产力。这些工具依赖于元数据，元数据通过允许数据基础架构随着公司的增长而扩展来支持生产力和合规性。数据发现的目标是使数据更加公平:可发现、可访问、可互操作和可重用。
+随着数据的增加，公司将投入更多的时间让他们的团队找到他们需要的数据，记录下来，并减少返工，这是有道理的。像 Lyft 的阿蒙森和 T2 优步的数据手册这样的数据发现引擎旨在通过提供数据搜索界面来提高数据用户的生产力。这些工具依赖于元数据，元数据通过允许数据基础架构随着公司的增长而扩展来支持生产力和合规性。数据发现的目标是使数据更加公平：可发现、可访问、可互操作和可重用。
 
 [![](img/f5694895f1b4cfe99822d7582a7c6be7.png)](https://web.archive.org/web/20220518140129/https://www.datacamp.com/groups/business)
 
@@ -26,7 +27,7 @@ DataCamp 的课程[Python 中的 Airflow 简介](https://web.archive.org/web/202
 
 [![](img/edfe2ef2be96625848b1a6ca86c23bb3.png)](https://web.archive.org/web/20220518140129/https://databricks.com/blog/2020/01/30/what-is-a-data-lakehouse.html)
 
-##### 来源:[数据块](https://web.archive.org/web/20220518140129/https://databricks.com/blog/2020/01/30/what-is-a-data-lakehouse.html)
+##### 来源：[数据块](https://web.archive.org/web/20220518140129/https://databricks.com/blog/2020/01/30/what-is-a-data-lakehouse.html)
 
 所有这三种趋势对于企业在 2021 年扩展数据基础架构至关重要。它们对于围绕数据构建的公司以及那些努力将数据可持续地集成到其工作流程中的公司非常有用。[了解有关大公司在运营数据和实现数据驱动方面所面临挑战的更多信息](https://web.archive.org/web/20220518140129/https://www.datacamp.com/community/blog/data-driven-enterprise)。
 

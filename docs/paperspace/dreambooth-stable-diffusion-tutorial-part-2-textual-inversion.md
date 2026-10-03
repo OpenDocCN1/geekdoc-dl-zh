@@ -1,10 +1,11 @@
-# 稳定扩散教程第 2 部分:使用文本反转嵌入获得对生成图像的实质性控制
+
+# 稳定扩散教程第 2 部分：使用文本反转嵌入获得对生成图像的实质性控制
 
 > 原文：<https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-part-2-textual-inversion/>
 
 [在我们的上一个教程](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-1/)中，我们展示了如何使用 Dreambooth 稳定扩散来创建可复制的基线概念模型，以更好地合成与输入图像的主题相对应的对象或风格，有效地微调模型。其他微调稳定扩散的尝试包括移植模型以使用其他技术，如使用 [glid-3-XL-stable](https://github.com/Jack000/glid-3-xl-stable) 的导向扩散。虽然有效，但对于大多数没有强大数据中心 GPU 的人来说，这种策略的计算成本非常高。Dreambooth 的稳健策略只需要 16 GB 的 GPU RAM 来运行，与其他技术相比有了显著的下降。这为更广泛的用户提供了一个更实惠、更容易获得的切入点，让他们加入到快速扩张的稳定扩散用户社区中来。
 
-我们可以尝试的另一个获得类似结果的流行方法是[文本反转](https://github.com/rinongal/textual_inversion)。就计算而言，它也同样昂贵，因此它是调整模型的一个很好的额外选择。然而，这有点用词不当，因为扩散模型本身并没有被调整。相反，文本倒置“通过在预先训练的文本到图像模型的嵌入空间中使用新的“单词”来描述它们，来学习生成特定的概念，如个人物品或艺术风格。这些可以用在新的句子中，就像其他任何单词一样。”[ [来源](https://textual-inversion.github.io/)实际上，这给了我们控制稳定扩散生成过程的另一端:对文本输入的更大控制。当结合我们用 Dreambooth 训练的概念时，我们可以开始真正影响我们的推理过程。
+我们可以尝试的另一个获得类似结果的流行方法是[文本反转](https://github.com/rinongal/textual_inversion)。就计算而言，它也同样昂贵，因此它是调整模型的一个很好的额外选择。然而，这有点用词不当，因为扩散模型本身并没有被调整。相反，文本倒置“通过在预先训练的文本到图像模型的嵌入空间中使用新的‘单词’来描述它们，来学习生成特定的概念，如个人物品或艺术风格。这些可以用在新的句子中，就像其他任何单词一样。”[ [来源](https://textual-inversion.github.io/) ] 实际上，这给了我们控制稳定扩散生成过程的另一端：对文本输入的更大控制。当结合我们用 Dreambooth 训练的概念时，我们可以开始真正影响我们的推理过程。
 
 在本教程中，我们将展示如何在一组预先制作的图像上训练文本反转，这些图像来自我们用于 Dreambooth 的同一数据源。一旦我们遍历了代码，我们将演示如何在从渐变笔记本启动的稳定扩散 Web UI 中将我们的新嵌入与我们的 Dreambooth 概念相结合。
 
@@ -72,8 +73,6 @@ def image_grid(imgs, rows, cols):
 
 <https://blog.paperspace.com/content/media/2022/11/stab-upload.mp4>
 
-
-
 为了使访问稳定扩散模型变得容易并且不占用任何存储空间，我们添加了稳定扩散模型 v1-5 作为可挂载的公共数据集。
 
 要以这种方式使用模型，只需使用笔记本 GUI 最左侧的导航器导航到“Data Sources”选项卡。然后，单击“公共”切换到梯度公共数据集，向下滚动，直到您找到列表底部附近的“稳定扩散-扩散器”。点击“挂载”使这些文件可从`datasets`目录中访问。这个目录在根文件夹中，所以可以从工作目录`notebooks/`通过路径`../datasets/stable-diffusion-diffusers/stable-diffusion-v1-5`访问它。
@@ -115,11 +114,11 @@ if not os.path.exists(save_path):
 image_grid(images, 1, len(images))
 ```
 
-这会将文件保存到您的目录中，并显示一个网格示例，如下所示:
+这会将文件保存到您的目录中，并显示一个网格示例，如下所示：
 
 ![](img/1b49d114ccd694e0620a863e5a0079ee.png)
 
-Sample Groot photos 
+Sample Groot photos
 
 ## 我们在教什么
 
@@ -146,7 +145,7 @@ placeholder_token = f'<{concept_name}>'
 
 概念名也作为我们的`placeholder_token`。这用于在一组标准化句子中代替其他单词，帮助模型物理地放置具有提示的特征。我们将把我们的概念命名为“grooty”，并使用初始化标记“groot”。
 
-如果您想使用您自己的自定义数据来代替演示值，您可以将它们上传到目录”。/inputs_textual_inversion "并根据需要更改上面的变量。
+如果您想使用您自己的自定义数据来代替演示值，您可以将它们上传到目录`./inputs_textual_inversion`，并根据需要更改上面的变量。
 
 ## 创建数据集
 
@@ -208,6 +207,10 @@ imagenet_style_templates_small = [
 ```
 
 这些提示模板被分为对象和样式列表。现在，我们可以将它们与自定义数据集类一起使用，以便于将它们传递给模型。
+
+
+
+# 设置数据集
 
 ```py
 #@title Setup the dataset
@@ -297,7 +300,7 @@ class TextualInversionDataset(Dataset):
 
 该数据集对象通过根据需要对图像输入进行转换和整形以提高训练期间的整体模型锐度，从而确保图像输入以文本反转的方式最佳运行。
 
-## 下载模型文件
+# 下载模型文件
 
 ```py
 #@title Load the Stable Diffusion model
@@ -316,7 +319,7 @@ pretrained_model_name_or_path = "../datasets/stable-diffusion-diffusers/stable-d
 
 如果我们想使用 Runway ML 回购的在线版本，那么我们可以讨论出较低的行。这将把模型下载到缓存中，并计入存储。您需要将您的 Huggingface 令牌粘贴到笔记本顶部的单元格中，标题为“备用访问:登录 HuggingFace 以在线访问模型”
 
-## 设置我们的新令牌
+# 设置我们的新令牌
 
 ```py
 #@title Load the tokenizer and add the placeholder token as a additional special token.
@@ -334,7 +337,7 @@ if num_added_tokens == 0:
     )
 ```
 
-接下来，我们将从模型的目录中加载 CLIPTokenizer。然后，我们可以添加新令牌作为新令牌。这样，当我们训练时，新的令牌将能够与图像中的特征相关联。
+接下来，我们将从模型的目录中加载`CLIPTokenizer`。然后，我们可以添加新令牌作为新令牌。这样，当我们训练时，新的令牌将能够与图像中的特征相关联。
 
 ```py
 #@title Get token ids for our placeholder and initializer token. This code block will complain if initializer string is not a single token
@@ -413,7 +416,7 @@ def create_dataloader(train_batch_size=16):
     return torch.utils.data.DataLoader(train_dataset, batch_size=train_batch_size, shuffle=True)
 ```
 
-## 培训设置
+# 培训设置
 
 在开始运行训练之前，我们需要定义噪声调度器和训练超参数，并创建训练函数本身。
 
@@ -423,7 +426,7 @@ noise_scheduler = DDPMScheduler(
 )
 ```
 
-在这个例子中，我们将使用 DDPMScheduler，但是像 PLMS 这样的其他调度器可能会产生更好的结果。考虑选择不同的调度程序，看看训练结果有何不同。
+在这个例子中，我们将使用`DDPMScheduler`，但是像 PLMS 这样的其他调度器可能会产生更好的结果。考虑选择不同的调度程序，看看训练结果有何不同。
 
 ```py
 hyperparameters = {
@@ -439,7 +442,11 @@ hyperparameters = {
 
 接下来，我们设置超参数进行训练。特别是，考虑改变`max_train_steps`和`seed`来更好地控制嵌入的结果。更高的训练步长值将导致更精确的概念表示，并且改变种子将改变扩散模型用来构建样本图像以计算损失的“随机性”。此外，如果我们在一个拥有超过 16GB VRAM 的 GPU 上，我们可以更改`train_batch_size`，并将`output_dir`更改为我们选择的任何位置。
 
-## 培训功能
+# 培训功能
+
+
+
+# 训练函数解析
 
 ```py
 def training_function(text_encoder, vae, unet):
@@ -575,23 +582,25 @@ def training_function(text_encoder, vae, unet):
         torch.save(learned_embeds_dict, os.path.join(output_dir, "learned_embeds.bin"))
 ```
 
-下面是上述街区所发生情况的大致分类:
+## 训练流程概述
 
-*   首先，我们初始化优化器、数据集和 text_encoder，并将它们加载到 accelerate 中
-*   接下来，我们将 VAE 和 UNET 移到 GPU，并将它们设置为`.eval()`，因为它们不需要被训练
-*   然后，我们重新计算我们的总训练步骤，因为训练数据加载器的大小可能已经改变，并且从`train_batch_size`乘以正在进行的过程(进行训练的机器)的数量和`gradient_accumulation_steps`来计算我们的`total_batch_size`
-*   然后，我们根据总训练步数计算出的`num_train_epochs`进行训练
-*   对于每个时期，我们在`text_encoder`上调用 train，并逐批逐步处理每个输入
-*   对于每一批，图像首先被转换成潜在空间。然后，我们使用这些潜在值为扩散过程生成样本噪声
-*   然后，我们为每幅图像采样一个随机时间戳，并将由每个时间戳的噪声确定的大小的样本噪声添加到 latents。这是功能性向前扩散
-*   然后，我们得到文本嵌入，并使用它来预测噪声残差，以计算该步骤的损失
-*   最后，我们将所有标记嵌入的梯度清零，除了新添加的概念嵌入。因为我们只想优化概念嵌入，这将防止任何混淆的影响
-*   然后，我们获取我们希望将梯度清零的标记的索引，并清零优化器，然后继续下一个循环
-*   训练循环完成后，我们使用 StableDiffusionPipeline 将模型文件和`learned_embeds.bin`文件保存到我们定义为`output_dir`的目录中
+下面是上述代码所执行操作的大致分类：
 
-## 跑步训练
+- 首先，我们初始化优化器、数据集和`text_encoder`，并将它们加载到`accelerate`中。
+- 接下来，我们将`vae`和`unet`移到 GPU，并将它们设置为`.eval()`，因为它们不需要被训练。
+- 然后，我们重新计算总训练步骤，因为训练数据加载器的大小可能已经改变，并且从`train_batch_size`乘以进行训练的机器数量和`gradient_accumulation_steps`来计算`total_batch_size`。
+- 然后，我们根据总训练步数计算出的`num_train_epochs`进行训练。
+- 对于每个时期，我们在`text_encoder`上调用`train`，并逐批逐步处理每个输入。
+- 对于每一批，图像首先被转换成潜在空间。然后，我们使用这些潜在值为扩散过程生成样本噪声。
+- 然后，我们为每幅图像采样一个随机时间戳，并将由每个时间戳的噪声确定的大小的样本噪声添加到`latents`。这是功能性向前扩散。
+- 然后，我们得到文本嵌入，并使用它来预测噪声残差，以计算该步骤的损失。
+- 最后，我们将所有标记嵌入的梯度清零，除了新添加的概念嵌入。因为我们只想优化概念嵌入，这将防止任何混淆的影响。
+- 然后，我们获取希望将梯度清零的标记的索引，并清零优化器，然后继续下一个循环。
+- 训练循环完成后，我们使用`StableDiffusionPipeline`将模型文件和`learned_embeds.bin`文件保存到定义为`output_dir`的目录中。
 
-现在，我们已经运行并尝试理解了代码生成嵌入所采取的每个步骤，我们可以使用 accelerate 运行我们的训练函数，使用下面的代码单元格来获得图像嵌入:
+## 运行训练
+
+现在，我们已经运行并尝试理解了代码生成嵌入所采取的每个步骤，我们可以使用`accelerate`运行训练函数，使用下面的代码单元格来获得图像嵌入：
 
 ```py
 import accelerate
@@ -615,7 +624,11 @@ pipe = StableDiffusionPipeline.from_pretrained(
 ).to("cuda")
 ```
 
-然后，我们可以使用之前的`placeholder_token`值对模型进行采样，将图像嵌入的质量和特征传递给模型的输出。对于该示例，我们将使用提示“一个半透明的中国玉雕像`placeholder_token`、HDR、productshot render、Cinema4D、焦散”
+然后，我们可以使用之前的`placeholder_token`值对模型进行采样，将图像嵌入的质量和特征传递给模型的输出。对于该示例，我们将使用提示“一个半透明的中国玉雕像`placeholder_token`、HDR、productshot render、Cinema4D、焦散”。
+
+
+
+# 运行 Stable Diffusion 管道
 
 ```py
 #@title Run the Stable Diffusion pipeline
@@ -640,7 +653,7 @@ grid = image_grid(all_images, num_samples, num_rows)
 grid 
 ```
 
-如果一切运行正常，您应该会得到一个 5x4 的图像网格，如下所示:
+如果一切运行正常，您应该会得到一个 5x4 的图像网格，如下所示：
 
 ![](img/4f60a1a2403c772dfd5d76433c510527.png)
 
@@ -650,21 +663,21 @@ a 4x5 grid of samples from this demo
 
 尝试增加或减少`max_train_steps`变量，查看增加的训练如何影响嵌入的拟合度。也要警惕过度拟合，因为如果图像中的特征过于一致，模型就有可能无法概括背景特征之类的东西。例如，由每张照片中站在特定建筑物外的人组成的训练数据集，除了对象之外，还可能产生建筑物作为嵌入的特征。
 
-## 使用我们的新嵌入稳定扩散网络用户界面
+# 使用我们的新嵌入稳定扩散网络用户界面
 
 现在，我们有了新的嵌入，我们也可以使用它与我们的 Dreambooth 模型一起使用，该模型在上一节课中使用稳定扩散 Web UI 进行了培训。我们所需要做的就是将它移动到 Web UI 的 embeddings 文件夹中，我们可以将这种嵌入用于我们拥有的任何 Web UI 模型，包括 Dreambooth 检查点。
 
-*   首先，让我们在概念文件夹中找到我们的`learned_embed.bin`文件，`concepts/grooty-concept`(如果您跟随演示的话)
-*   第二，你会想给它重新命名，以反映你的概念。我选择了`grooty.bin`
-*   第三，将文件移动到 Web UI 的嵌入文件夹中
+- 首先，让我们在概念文件夹中找到我们的`learned_embed.bin`文件，`concepts/grooty-concept`（如果您跟随演示的话）
+- 第二，你会想给它重新命名，以反映你的概念。我选择了`grooty.bin`
+- 第三，将文件移动到 Web UI 的嵌入文件夹中
 
-然后在任何提示中使用您的占位符令牌来突出您的嵌入！使用下面的单元格将演示文本倒置嵌入移动到 Stable Diffusion Web UI 报告:
+然后在任何提示中使用您的占位符令牌来突出您的嵌入！使用下面的单元格将演示文本倒置嵌入移动到 Stable Diffusion Web UI 报告：
 
 ```py
 !mv concepts/grooty-concept/learned_embeds.bin stable-diffusion-webui/embeddings/grooty.bin
 ```
 
-## 使用预先训练好的嵌入和公共数据集模型文件启动 Web UI
+# 使用预先训练好的嵌入和公共数据集模型文件启动 Web UI
 
 ```py
 %cd stable-diffusion-webui
@@ -678,10 +691,10 @@ a 4x5 grid of samples from this demo
 
 Textual Inversion on Groot toy with Dreambooth run on Cat toy
 
-正如我们所看到的，我们得到了一个猫玩具对象的初步展示，它有着不同的特征，比如颜色，眼睛和手开始看起来更像格鲁特玩具。如果我们要增加任何一个提示的权重(使用括号“()”来完成，就像这个感叹词)，我们可以增加任何一个特性的呈现。
+正如我们所看到的，我们得到了一个猫玩具对象的初步展示，它有着不同的特征，比如颜色，眼睛和手开始看起来更像格鲁特玩具。如果我们要增加任何一个提示的权重（使用括号“()”来完成，就像这个感叹词），我们可以增加任何一个特性的呈现。
 
-## 结束语
+# 结束语
 
-在前两篇文章中，我们研究了调整稳定扩散的两种不同方法。首先， [Dreambooth](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-1/) 进行了适当的微调以生成一个新的检查点。今天，我们研究了纹理反转，它通过在预训练的文本到图像模型的嵌入空间中使用新的“单词”来描述个人物品或艺术风格，从而学习生成特定的概念。
+在前两篇文章中，我们研究了调整稳定扩散的两种不同方法。首先，[Dreambooth](https://blog.paperspace.com/dreambooth-stable-diffusion-tutorial-1/) 进行了适当的微调以生成一个新的检查点。今天，我们研究了纹理反转，它通过在预训练的文本到图像模型的嵌入空间中使用新的“单词”来描述个人物品或艺术风格，从而学习生成特定的概念。
 
 本教程的读者现在应该准备好在他们自己输入的图像上训练文本反转，然后使用这些嵌入来使用`StableDiffusionPipeline`和稳定扩散 Web UI 生成图像。我们鼓励您继续尝试这些笔记本电脑，并使用 Textual Inversion 和 Dreambooth 对您的稳定扩散输出进行前所未有的控制。

@@ -1,8 +1,10 @@
+
+
 # 新冠肺炎之后的企业人工智能战略
 
 > 原文：<https://pub.towardsai.net/corporate-ai-strategy-after-covid-19-5d5cc5e49e69?source=collection_archive---------2----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)、[未来](https://towardsai.net/p/category/future)、[科技](https://towardsai.net/p/category/technology)
+## 人工智能、未来、科技
 
 ## 人工智能可以帮助新冠肺炎的公司比以前更有弹性
 
@@ -91,3 +93,4 @@ Automation Anywhere 的 IQ Bot 能够处理这些表单并处理数据输入。�
 一个了解业务如何运作*和*并具有人工智能意识的员工非常适合充当业务和技术方面之间的桥梁。他们也将能够在人工智能工具建成后有效地使用它们。高管应该跨部门选择这些员工来管理 AI 项目和采用。
 
 *这篇文章的灵感来自我代表* [*Blu 人工智能*](https://www.blu.ltd/) 共同主持的一个网络研讨会
+

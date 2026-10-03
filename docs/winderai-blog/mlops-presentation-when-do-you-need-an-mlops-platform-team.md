@@ -1,4 +1,5 @@
-# MLOps 演示:何时需要 MLOps 平台团队？
+
+# MLOps 演示：何时需要 MLOps 平台团队？
 
 > 原文：<https://winder.ai/mlops-presentation-when-do-you-need-an-mlops-platform-team/>
 
@@ -12,6 +13,6 @@
 
 ## 关于这个系列
 
-欢迎来到温德。AI 说话。由 Winder 首席执行官 Phil Winder 博士主持的一系列免费互动网络研讨会。AI 是 O ' Reilly ' s Reinforcement Learning 的作者，也是 MLOps 社区的创始人之一，他的文章涵盖了一系列关于机器学习操作(MLOps)、强化学习(RL)和机器学习(ML)在当今工业中的应用的主题。
+欢迎来到温德。AI 说话。由 Winder 首席执行官 Phil Winder 博士主持的一系列免费互动网络研讨会。AI 是 O ' Reilly ' s Reinforcement Learning 的作者，也是 MLOps 社区的创始人之一，他的文章涵盖了一系列关于机器学习操作（MLOps）、强化学习（RL）和机器学习（ML）在当今工业中的应用的主题。
 
-收集技术见解，并了解如何通过人工智能(AI)的应用和运营为您的组织提供支持。每场活动在结束时都有专门的问答环节。
+收集技术见解，并了解如何通过人工智能（AI）的应用和运营为您的组织提供支持。每场活动在结束时都有专门的问答环节。

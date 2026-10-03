@@ -1,4 +1,3 @@
-# 实验 03.1 最小化成本展示图
 
 # 实验 03.1 最小化成本展示图
 
@@ -34,5 +33,5 @@ for i in range(-30, 50):
 
 # Show the cost function
 plt.plot(W_history, cost_history)
-plt.show() 
+plt.show()
 ```

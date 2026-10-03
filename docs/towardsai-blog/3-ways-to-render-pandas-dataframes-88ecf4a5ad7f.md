@@ -1,3 +1,4 @@
+
 # 呈现熊猫数据帧的 3 种方法
 
 > 原文：<https://pub.towardsai.net/3-ways-to-render-pandas-dataframes-88ecf4a5ad7f?source=collection_archive---------0----------------------->
@@ -21,7 +22,7 @@
 在构建应用程序的人机界面时，呈现与构建系统界面时的序列化一样重要。Pandas Dataframe 支持以下三种最流行的在线和离线文档语言。
 
 *   超文本标记语言
-*   乳胶和
+*   乳胶
 *   降价
 
 决策制定小组可以查看转换到其本地文档环境的数据框值，而无需任何环境转换。
@@ -32,8 +33,9 @@
 
 导入熊猫并用示例值初始化数据框。
 
-```
-import pandas as pddf = pd.DataFrame({
+```python
+import pandas as pd
+df = pd.DataFrame({
 "Manufacturer":['Subaru', 'Mitsubishi', 'Mitsubishi', 'Suzuki','Nissan'],
 "Model": ['Impreza','Lancer','Lancer','Ignis','Almera'],
 "Color": ['blue','silver','white','red','black'],
@@ -43,17 +45,17 @@ import pandas as pddf = pd.DataFrame({
 
 *【数据集引用:*[*https://www.kaggle.com/lepchenkov/usedcarscatalog*](https://www.kaggle.com/lepchenkov/usedcarscatalog)】
 
-## 1.HTML 呈现
+## 1. HTML 呈现
 
-I)运行 Dataframe 的 *to_html()* 方法。
+I) 运行 Dataframe 的 `to_html()` 方法。
 
-```
+```python
 htmlCode = df.to_html()
 ```
 
-ii)该方法生成以下 HTML 代码
+ii) 该方法生成以下 HTML 代码
 
-```
+```html
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -110,31 +112,31 @@ ii)该方法生成以下 HTML 代码
 </table>
 ```
 
-iii)将此输出写入文件。
+iii) 将此输出写入文件。
 
-```
+```python
 file = open("output/df.html","w")
 file.write(htmlCode)
 file.close()
 ```
 
-iv)在 web 浏览器中打开 output/df.html 文件。
+iv) 在 web 浏览器中打开 `output/df.html` 文件。
 
 ![](img/f6a65cb177e78ea379713a57f9c3f357.png)
 
 作者图片
 
-v)为了让读者更直观，你可以进一步增加 HTML 表格的样式
+v) 为了让读者更直观，你可以进一步增加 HTML 表格的样式
 
-```
+```python
 styler = df.style
 styler = styler.background_gradient()
 htmlCodeWithStyle = styler.to_html()
 ```
 
-vi)它生成 HTML 代码以及样式信息。
+vi) 它生成 HTML 代码以及样式信息。
 
-```
+```html
 <style type="text/css">
 #T_775bd_row0_col3, #T_775bd_row0_col4 {
   background-color: #023858;
@@ -156,31 +158,31 @@ vi)它生成 HTML 代码以及样式信息。
 </table>
 ```
 
-vii)将这段 HTML 代码写入另一个文件
+vii) 将这段 HTML 代码写入另一个文件
 
-```
+```python
 file = open("output/df2.html","w")
 file.write(htmlCodeWithStyle)
 file.close()
 ```
 
-viii)您应该会在网络浏览器中看到下表
+viii) 您应该会在网络浏览器中看到下表
 
 ![](img/8a92a1ed48280eacd2850921091d5ddf.png)
 
 作者图片
 
-## 2.乳胶渲染
+## 2. 乳胶渲染
 
-I)运行 Dataframe 的 *to_latex(* )方法。
+I) 运行 Dataframe 的 `to_latex()` 方法。
 
-```
+```python
 latexCode = df.to_latex()
 ```
 
-ii)它生成以下 latex 代码。
+ii) 它生成以下 latex 代码。
 
-```
+```latex
 \begin{tabular}{llllrr}
 \toprule
 {} & Manufacturer &    Model &   Color &  engine\_capacity &  price \\
@@ -194,33 +196,33 @@ ii)它生成以下 latex 代码。
 \end{tabular}
 ```
 
-iii)将此输出写入 latex 文件
+iii) 将此输出写入 latex 文件
 
-```
+```python
 file = open("output/df.tex","w")
 file.write(latexCode)
 file.close()
 ```
 
-iv)在 LaTeX 浏览器中打开 *df.tex* 并查看输出图像。
+iv) 在 LaTeX 浏览器中打开 `df.tex` 并查看输出图像。
 
 ![](img/a1b3497330f483f4c3f70ff717e6cb8f.png)
 
 作者图片
 
-如果你目前没有本地浏览器，你可以使用一些在线浏览器，比如 https://quicklatex.com/的
+如果你目前没有本地浏览器，你可以使用一些在线浏览器，比如 https://quicklatex.com/ 的
 
-## 3.降价渲染
+## 3. 降价渲染
 
-I)运行 DataFrame 的 *to_markdown()* 方法
+I) 运行 DataFrame 的 `to_markdown()` 方法
 
-```
+```python
 mdCode = df.to_markdown()
 ```
 
-ii)它生成以下降价代码
+ii) 它生成以下降价代码
 
-```
+```markdown
 |    | Manufacturer   | Model   | Color   |   engine_capacity |   price |
 |---:|:---------------|:--------|:--------|------------------:|--------:|
 |  0 | Subaru         | Impreza | blue    |               2   |   10950 |
@@ -230,15 +232,15 @@ ii)它生成以下降价代码
 |  4 | Nissan         | Almera  | black   |               1.6 |    7850 |
 ```
 
-iii)将此代码写入一个 md 文件。
+iii) 将此代码写入一个 md 文件。
 
-```
+```python
 file = open("output/df.md","w")
 file.write(mdCode)
 file.close()
 ```
 
-iv)在您最喜欢的浏览器中打开这个降价文件。我用的是 Visual Studio 代码。
+iv) 在您最喜欢的浏览器中打开这个降价文件。我用的是 Visual Studio 代码。
 
 ![](img/fe2493f939bc1cdfd2d1ba5afb5cbd3f.png)
 

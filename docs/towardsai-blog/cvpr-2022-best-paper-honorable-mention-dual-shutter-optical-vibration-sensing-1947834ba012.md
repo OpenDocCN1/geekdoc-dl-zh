@@ -1,4 +1,5 @@
-# CVPR 2022 最佳论文荣誉奖:双快门光学振动传感
+
+# CVPR 2022 最佳论文荣誉奖：双快门光学振动传感
 
 > 原文：<https://pub.towardsai.net/cvpr-2022-best-paper-honorable-mention-dual-shutter-optical-vibration-sensing-1947834ba012?source=collection_archive---------3----------------------->
 
@@ -10,7 +11,7 @@
 
 今年，我有机会亲自来到 CVPR，参加了令人惊叹的最佳论文奖颁奖典礼，我不得不在名为“双快门光学振动检测”的频道上报道这篇精彩的论文，作者是 Mark Sheinin、Dorian Chan、Matthew O'Toole、Srinivasa Narasimhan。
 
-一句话:他们使用相机和激光束在任何振动表面上重建声音，使他们能够隔离乐器，专注于特定的扬声器，消除环境噪音，以及许多令人惊叹的应用。
+一句话：他们使用相机和激光束在任何振动表面上重建声音，使他们能够隔离乐器，专注于特定的扬声器，消除环境噪音，以及许多令人惊叹的应用。
 
 让我们深入了解他们是如何实现的，并听到一些疯狂的结果。
 
@@ -24,7 +25,7 @@
 
 ![](img/ca73771bf9eacbabce6ef52bc980b357.png)
 
-通常，这种称为视觉振动测量的间谍技术需要完美的照明条件和高速摄像机，这些摄像机看起来像伪装的狙击手，可以捕捉高达 63kHz 的高速振动。在这里，他们用仅为 60 和 130 Hz 构建的传感器获得了类似的结果！更好的是:它们可以同时处理多个对象！
+通常，这种称为视觉振动测量的间谍技术需要完美的照明条件和高速摄像机，这些摄像机看起来像伪装的狙击手，可以捕捉高达 63kHz 的高速振动。在这里，他们用仅为 60 和 130 Hz 构建的传感器获得了类似的结果！更好的是：它们可以同时处理多个对象！
 
 [![](img/73d6a5c91d267afdda3d696fe47eb314.png)](http://eepurl.com/huGLT5)
 
@@ -32,7 +33,7 @@
 
 ![](img/f015c616b8bc68b54bf5e315dbe169b1.png)
 
-他们将激光对准表面进行监听。然后，激光从表面反射到聚焦平面。这个焦点平面是我们获取信息的地方，而不是仪器或物体本身。因此，我们将只通过激光响应来分析目标物体的微小振动，创建如下图示:
+他们将激光对准表面进行监听。然后，激光从表面反射到聚焦平面。这个焦点平面是我们获取信息的地方，而不是仪器或物体本身。因此，我们将只通过激光响应来分析目标物体的微小振动，创建如下图示：
 
 ![](img/074d89d2457654d9f6decd0bd9db1daf.png)
 
@@ -42,7 +43,7 @@
 
 ![](img/2d802bea9cb6f7a6f026bd9e5b6a07e7.png)
 
-红色表示滚动快门相机信号，蓝色表示全局快门参考帧。图片来自[报](https://openaccess.thecvf.com/content/CVPR2022/papers/Sheinin_Dual-Shutter_Optical_Vibration_Sensing_CVPR_2022_paper.pdf)。
+红色表示滚动快门相机信号，蓝色表示全局快门参考帧。图片来自[论文](https://openaccess.thecvf.com/content/CVPR2022/papers/Sheinin_Dual-Shutter_Optical_Vibration_Sensing_CVPR_2022_paper.pdf)。
 
 这就是全局快门相机是必要的地方，因为物体表面和运动的粗糙度导致散斑成像的随机性。它将基本上拍摄我们第一台相机使用的同一张散斑图像的全局截图，并使用这张新图像作为参考框架，仅从滚动快门捕捉中分离出相关的振动。滚动快门相机将以高频率逐行对场景进行采样，而全局快门相机将一次性对整个场景进行采样，以作为参考帧，我们对整个视频重复这一过程。
 
@@ -62,6 +63,10 @@
 
 ## 参考
 
-阅读全文:[https://www.louisbouchard.ai/cvpr-2022-best-paper/](https://www.louisbouchard.ai/cvpr-2022-best-paper/)
+阅读全文：<https://www.louisbouchard.ai/cvpr-2022-best-paper/>
+
 谢宁、马克和陈、多里安和奥图尔、马修和纳拉辛汉、斯里尼瓦萨 g .，2022，双快门光学振动传感，Proc。IEEE CVPR。
-项目页面:【https://imaging.cs.cmu.edu/vibration/】T4我的时事通讯(一个新的人工智能应用每周向你的邮件解释！):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)
+
+项目页面：<https://imaging.cs.cmu.edu/vibration/>
+
+我的时事通讯（一个新的人工智能应用每周向你的邮件解释！）：<https://www.louisbouchard.ai/newsletter/>

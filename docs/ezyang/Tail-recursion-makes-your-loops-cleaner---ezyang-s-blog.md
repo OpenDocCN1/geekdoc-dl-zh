@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:17:46
-
--->
 
 # 尾递归使您的循环更清晰：ezyang 的博客
 
@@ -23,7 +16,6 @@ circleMidpoint d r = go 0 (-r) k0
           go x y k | x > x1    = return ()
                    | k > 0     = d (x,y) >> go (x+1) (y+1) (k+8*x+8*y+20)
                    | otherwise = d (x,y) >> go (x+1)  y    (k+8*x+12)
-
 ```
 
 有三个循环变量：`x`、`y` 和 `k`，根据不同的条件，其中一些变量以不同的方式更新。`x` 是一个标准的循环变量；老式的 C 风格的 `for` 循环可以很好地处理它。但是 `y` 和 `k` 根据一些循环条件以不同的方式更新。但由于它们是 `go` 辅助函数的参数，总是清楚地知道哪些经常变化的变量。在命令式翻译中，您会失去这种良好的结构：
@@ -43,7 +35,6 @@ for (int x = 0; x <= x1; x++) { // only x is obviously an index var
   }
   // does it ever make sense for any code to live here?
 }
-
 ```
 
 我在这个过程中还设法引入了一个错误...

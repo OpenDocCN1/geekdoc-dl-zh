@@ -1,4 +1,3 @@
-# 实验 13.2 MNIST TensorBoard
 
 # 实验 13.2 MNIST TensorBoard
 

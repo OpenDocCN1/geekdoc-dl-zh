@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:14
-
--->
 
 # 安全第一：FFI 和线程：ezyang 的博客
 
@@ -27,7 +21,6 @@ import Foreign.C -- get the C types
 foreign import ccall unsafe "sin" c_sin :: CDouble -> CDouble
 sin :: Double -> Double
 sin d = realToFrac (c_sin (realToFrac d))
-
 ```
 
 评论轻松指出该函数无法“回调到 Haskell”。初学 FFI 的人可能会想：“哦，这意味着我可以在大多数 FFI 声明上使用大多数`unsafe`，因为我不会做任何像回调到 Haskell 那样高级的事情。”
@@ -49,13 +42,11 @@ int bottom(int a) {
     while (1) {printf("%d\n", a);sleep(1);}
     return a;
 }
-
 ```
 
 ```
 /* cbit.h */
 int bottom(int a);
-
 ```
 
 还有`UnsafeFFITest.hs`：
@@ -80,7 +71,6 @@ main = do
 
 foreign import ccall "cbit.h bottom" safeBottom :: CInt -> IO CInt
 foreign import ccall unsafe "cbit.h bottom" unsafeBottom :: CInt -> IO CInt
-
 ```
 
 使用以下命令编译和运行相关文件：
@@ -89,7 +79,6 @@ foreign import ccall unsafe "cbit.h bottom" unsafeBottom :: CInt -> IO CInt
 gcc -c -o cbit.o cbit.c
 ghc -threaded --make UnsafeFFITest.hs cbit.o
 ./UnsafeFFITest +RTS -N4
-
 ```
 
 你看到的输出应该类似于这样：
@@ -103,7 +92,6 @@ ezyang@javelin:~/Dev/haskell/unsafe-ffi$ ./UnsafeFFITest +RTS -N2
 2
 1
 2
-
 ```
 
 第一个调用友好，允许 Haskell 继续前进，但第二个调用没有。一些值得尝试的事情包括交换 fork 的顺序，使用`forkOS`（许多人，包括我自己，错误地认为它会创建另一个操作系统调用），以及更改 RTS 选项`-N`。
@@ -113,3 +101,4 @@ ezyang@javelin:~/Dev/haskell/unsafe-ffi$ ./UnsafeFFITest +RTS -N2
 *附录。* 感谢`#haskell`帮助我梳理这条思路（我之前遇到过这种行为，但没想到可以写成博客。）
 
 *附录 2.* 感谢 Simon Marlow 在澄清我在原始处理该主题时所犯的一些错误时提供的帮助。如果你对并发和外部函数接口（FFI）的相互作用更多细节感兴趣，请查阅他指向的论文：[扩展 Haskell 外部函数接口与并发性](http://www.haskell.org/~simonmar/bib/concffi04_abstract.html)。
+

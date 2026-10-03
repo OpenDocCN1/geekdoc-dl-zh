@@ -1,16 +1,15 @@
-# 回归:处理异常值
+
+# 回归：处理异常值
 
 > 原文：<https://winder.ai/regression-dealing-with-outliers/>
 
-# 回归:处理异常值
-
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
 异常值是虚假的观察值。您通常可以直观地发现异常值；它们常常远离其余的观测。
 
-有时它们是由测量误差引起的，有时是噪声，有时是感兴趣的观察结果(例如欺诈检测)。
+有时它们是由测量误差引起的，有时是噪声，有时是感兴趣的观察结果（例如欺诈检测）。
 
-但是异常值会扭曲平均值和标准偏差的估计值，因此会影响使用假设正态性的误差度量(例如最小平方误差)的线性模型。
+但是异常值会扭曲平均值和标准偏差的估计值，因此会影响使用假设正态性的误差度量（例如最小平方误差）的线性模型。
 
 ```py
 # Usual imports
@@ -66,9 +65,9 @@ plt.show()
 
 尽管如此，我们可以做得更好。
 
-RANSAC 是一种算法，它重复对数据进行子采样，然后在该子集上训练模型。在这已经被执行多次之后，参数以某种方式被组合以做出更稳健的估计。这种方法可以用于任何算法。
+`RANSAC` 是一种算法，它重复对数据进行子采样，然后在该子集上训练模型。在这已经被执行多次之后，参数以某种方式被组合以做出更稳健的估计。这种方法可以用于任何算法。
 
-注意，SKLearn 中的实现工作方式稍有不同，它试图选择不是异常值的观察值，但前提是相似的。
+注意，`SKLearn` 中的实现工作方式稍有不同，它试图选择不是异常值的观察值，但前提是相似的。
 
 ```py
 from sklearn.linear_model import RANSACRegressor
@@ -100,4 +99,4 @@ plt.show()
 
 ![png](img/4929f360c7ab74ff90c72128c7830ae2.png)
 
-请注意更好的拟合。RANSAC 工作得如何取决于您有多少离群值，它们是如何分布的，以及您的内联程序有多接近正态分布。
+请注意更好的拟合。`RANSAC` 工作得如何取决于您有多少离群值，它们是如何分布的，以及您的内联程序有多接近正态分布。

@@ -1,4 +1,5 @@
-# 火花流第 1 部分|| Python
+
+# 火花流第 1 部分 || Python
 
 > 原文：<https://pub.towardsai.net/spark-streaming-part-1-python-9658a292005?source=collection_archive---------1----------------------->
 
@@ -12,7 +13,7 @@
 
 > “अब पछताये होत क्या जब चिड़ियाँ चुग गई खेत”
 
-这意味着:- **当鸟儿糟蹋了田野，它们吃掉了种子，什么也没有留下，**
+这意味着：- **当鸟儿糟蹋了田野，它们吃掉了种子，什么也没有留下，**
 
 **为什么现在觉得难过。**
 
@@ -46,7 +47,7 @@
 
 今天的数据是由无限量的来源生成的，它们可以是 IOT 数据传感器、网络日志、游戏应用程序、安全日志、服务器等等，几乎不可能控制和管理数据。
 
-所以处理数据流的应用程序需要一些功能:存储和数据处理，
+所以处理数据流的应用程序需要一些功能：存储和数据处理，
 
 存储必须能够处理大量实时数据
 
@@ -62,7 +63,7 @@
 *   实时多人游戏
 *   物联网传感器数据
 *   客户活动
-*   实时检测仇恨言论(社交媒体)
+*   实时检测仇恨言论（社交媒体）
 *   社交媒体推送
 *   AL/ML 实时预测
 
@@ -70,13 +71,13 @@
 
 > **数据流应用面临的挑战**
 
-*   **可扩展性:-** 我们需要一个能够根据需要存储和扩展的系统，因为我们有大量的数据。
-*   **容错和数据保证:-** 对于来自不同来源、位置、格式和不同速度的数据，为了处理和存储所有这些数据，我们的系统必须具有容错能力，并确保用户发送的任何数据都能被我们的流管道接收，从而确保数据保证。
-*   **排序:-** 由于我们的数据以不同的速度到来，我们需要确保数据有序，否则就没有任何意义，并且我们的流处理管道必须知道数据事务属性。
+*   **可扩展性：-** 我们需要一个能够根据需要存储和扩展的系统，因为我们有大量的数据。
+*   **容错和数据保证：-** 对于来自不同来源、位置、格式和不同速度的数据，为了处理和存储所有这些数据，我们的系统必须具有容错能力，并确保用户发送的任何数据都能被我们的流管道接收，从而确保数据保证。
+*   **排序：-** 由于我们的数据以不同的速度到来，我们需要确保数据有序，否则就没有任何意义，并且我们的流处理管道必须知道数据事务属性。
 
-为了维护所有这些属性，我们将使用众所周知的“Apache Spark ”,并且我们使用套接字处理实时传入的数据。
+为了维护所有这些属性，我们将使用众所周知的“Apache Spark”，并且我们使用套接字处理实时传入的数据。
 
-> **什么是火花流:-**
+> **什么是火花流：-**
 
 ![](img/06c882769433f0b3833dd9c126d5f892.png)
 
@@ -96,36 +97,40 @@ Spark 流是大数据最重要的部分之一。其实时地从不同的源接�
 
 【https://spark.apache.org/docs/latest/img/streaming-flow.png 号
 
-**步骤 1:-创建 Spark 会话:**
+**步骤 1：-创建 Spark 会话:**
 
 Spark session 是 Spark 应用程序的入口点，在这里我们可以定义我们的 spark 应用程序名称，这个名称应该是唯一的，因为 spark 根据应用程序名称来识别运行的集群。创建 spark 会话
 
 ```
-# creating spark sessionspark = SparkSession.builder.appName(“SocketExample”).master(‘local[*]’).getOrCreate()
+# creating spark session
+spark = SparkSession.builder.appName("SocketExample").master('local[*]').getOrCreate()
 ```
 
-**步骤 2:-创建一个从套接字读取数据的函数:-**
+**步骤 2：-创建一个从套接字读取数据的函数：-**
 
-*   需要创建 stream_df，它包含来自某个端口和主机名的套接字的数据
-
-```
-# loading/reading data from socketstream_df = spark.readStream.format(‘socket’).option(“host”,host).option(“port”,port).load()
-```
-
-**步骤 3:-检查数据是否为流，并打印模式**
+*   需要创建 `stream_df`，它包含来自某个端口和主机名的套接字的数据
 
 ```
-# check if still streamingprint(stream_df.isStreaming)
+# loading/reading data from socket
+stream_df = spark.readStream.format('socket').option("host",host).option("port",port).load()
+```
+
+**步骤 3：-检查数据是否为流，并打印模式**
+
+```
+# check if still streaming
+print(stream_df.isStreaming)
 stream_df.printSchema()
 ```
 
-**步骤 4:-将接收到的数据写入控制台(我们也可以保存该数据，我们将在后续文章中看到)**
+**步骤 4：-将接收到的数据写入控制台（我们也可以保存该数据，我们将在后续文章中看到）**
 
 ```
-# write stream in consolewrite_query = stream_df.writeStream.format(‘console’).start()
+# write stream in console
+write_query = stream_df.writeStream.format('console').start()
 ```
 
-**步骤 5:等待插座关闭**
+**步骤 5：等待插座关闭**
 
 ```
 write_query.awaitTermination()
@@ -133,9 +138,9 @@ write_query.awaitTermination()
 
 好了，现在让我们看看完整的代码
 
-> **完整代码:-**
+> **完整代码：-**
 
-之后，打开两个终端，在一个终端使用“netcat -lk 1100”启动服务器，在另一个服务器上运行“socket_streaming.py”和 WALLA！！
+之后，打开两个终端，在一个终端使用 `netcat -lk 1100` 启动服务器，在另一个服务器上运行 `socket_streaming.py` 和 WALLA！！
 
 ![](img/46754838c9fb14a4894d240c7113a05a.png)
 
@@ -147,6 +152,6 @@ write_query.awaitTermination()
 
 我已经为那些不属于我的图片提供了图片链接。
 
-**我们来连线一下**[**Linkedin**](https://www.linkedin.com/in/iamhimanshu0/)**[**Twitter**](https://twitter.com/iam_himanshu0)**[**insta gram**](https://instagram.com/iamhimanshu0/)**[**Github**](https://github.com/iamhimanshu0)**，以及** [**脸书**](https://www.facebook.com/iamhimanshu0) **。********
+**我们来连线一下** [**Linkedin**](https://www.linkedin.com/in/iamhimanshu0/) [**Twitter**](https://twitter.com/iam_himanshu0) [**insta gram**](https://instagram.com/iamhimanshu0/) [**Github**](https://github.com/iamhimanshu0) **，以及** [**脸书**](https://www.facebook.com/iamhimanshu0) **。**
 
-******感谢阅读！******
+**感谢阅读！**

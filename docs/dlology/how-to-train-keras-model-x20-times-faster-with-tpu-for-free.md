@@ -1,3 +1,4 @@
+
 # 如何免费用 TPU 训练 Keras 车型速度快 20 倍
 
 > 原文：<https://www.dlology.com/blog/how-to-train-keras-model-x20-times-faster-with-tpu-for-free/>
@@ -12,16 +13,16 @@
 
 我们将构建一个易于理解但足够复杂的 Keras 模型，以便我们可以稍微预热一下云 TPU。在 IMDB 情感分类任务上训练 LSTM 模型可能是一个很好的例子，因为训练 LSTM 可能比其他层(如密集层和卷积层)在计算上更昂贵。
 
-工作流程的概述，
+工作流程的概述：
 
 *   用静态输入 `batch_size` 在函数 API 中建立一个用于训练的 Keras 模型。
 *   将 Keras 模型转换为 TPU 模型。
-*   用`batch_size * 8`和训练 TPU 模型，将权重保存到文件中。
+*   用 `batch_size * 8` 和训练 TPU 模型，将权重保存到文件中。
 *   构建一个 Keras 模型进行推理，具有相同的结构，但批量输入大小可变。
 *   加载模型重量。
 *   使用推理模型进行预测。
 
-#### *你可以一边阅读一边玩 Colab Jupyter 笔记本- [Keras_LSTM_TPU.ipynb](https://colab.research.google.com/drive/1QZf1WeX3EQqBLeFeT4utFKBqq-ogG1FN) 。*
+#### *你可以一边阅读一边玩 Colab Jupyter 笔记本 - [Keras_LSTM_TPU.ipynb](https://colab.research.google.com/drive/1QZf1WeX3EQqBLeFeT4utFKBqq-ogG1FN) 。*
 
 首先，按照下图中的说明在 Colab 运行时激活 TPU。
 
@@ -37,15 +38,15 @@ can TPU 包含 8 个 TPU 内核，它们作为独立的处理单元运行。除�
 
 在大批量训练时也值得一提；提高优化器的学习速度以允许更快的收敛通常是安全的。你可以在这篇论文里找到一个参考——[精准，大迷你批量 SGD:1 小时训练 ImageNet](https://arxiv.org/pdf/1706.02677.pdf)。
 
-在 Keras 中，为了定义一个静态批量大小，我们使用它的函数 API，然后为输入层指定`batch_size`参数。请注意，该模型构建在一个采用`batch_size`参数的函数中，因此我们可以稍后回来创建另一个在 CPU 或 GPU 上运行的推理模型，该模型采用可变的批处理大小输入。
+在 Keras 中，为了定义一个静态批量大小，我们使用它的函数 API，然后为输入层指定 `batch_size` 参数。请注意，该模型构建在一个采用 `batch_size` 参数的函数中，因此我们可以稍后回来创建另一个在 CPU 或 GPU 上运行的推理模型，该模型采用可变的批处理大小输入。
 
-此外，use`tf.train.Optimizer`代替了标准 Keras 优化器的，因为 Keras 优化器对 TPU 的支持仍处于试验阶段。
+此外，use `tf.train.Optimizer` 代替了标准 Keras 优化器的，因为 Keras 优化器对 TPU 的支持仍处于试验阶段。
 
 ## 将 Keras 模型转换为 TPU 模型
 
-`tf.contrib.tpu.keras_to_tpu_model`功能将一个`tf.keras`型号转换成一个等效的 TPU 版本。
+`tf.contrib.tpu.keras_to_tpu_model` 功能将一个 `tf.keras` 型号转换成一个等效的 TPU 版本。
 
-然后，我们使用标准的 Keras 方法来训练、保存权重和评估模型。注意，`batch_size`被设置为模型输入 `batch_size` 的八倍，因为输入样本被平均分配到 8 个 TPU 内核上运行。
+然后，我们使用标准的 Keras 方法来训练、保存权重和评估模型。注意，`batch_size` 被设置为模型输入 `batch_size` 的八倍，因为输入样本被平均分配到 8 个 TPU 内核上运行。
 
 我设置了一个实验来比较在我的 Windows PC 上运行的单个 GTX1070 和在 Colab 上运行的 TPU 之间的训练速度，下面是结果。
 
@@ -77,7 +78,7 @@ Output (Dense) (None, 1) 33
 =================================================================
 ```
 
-然后，您可以在推理模型中使用标准 `fit()` 、 `evaluate()`函数。
+然后，您可以在推理模型中使用标准 `fit()` 、 `evaluate()` 函数。
 
 ## 结论和进一步阅读
 
@@ -91,7 +92,7 @@ Output (Dense) (None, 1) 33
 
 [XLA 概况](https://www.tensorflow.org/performance/xla/)
 
-*   标签:
+*   标签：
 *   [深度学习](/blog/tag/deep-learning/)，
 *   [keras](/blog/tag/keras/) ,
 *   [教程](/blog/tag/tutorial/)

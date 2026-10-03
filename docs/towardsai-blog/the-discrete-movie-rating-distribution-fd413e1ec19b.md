@@ -1,3 +1,4 @@
+
 # 离散的“电影分级”分布
 
 > 原文：<https://pub.towardsai.net/the-discrete-movie-rating-distribution-fd413e1ec19b?source=collection_archive---------2----------------------->
@@ -6,7 +7,7 @@
 
 ## 电影收视率的统计分析
 
-分布是描述现实世界模式的预定义数学函数(这不是正式的定义，但是可以非常直观地理解为什么要学习统计学中的分布)。存在多种分布的原因是每种分布都模拟了与现实不同的模式。
+分布是描述现实世界模式的预定义数学函数（这不是正式的定义，但是可以非常直观地理解为什么要学习统计学中的分布）。存在多种分布的原因是每种分布都模拟了与现实不同的模式。
 
 ## 使用分布的例子
 
@@ -40,7 +41,7 @@
 
 ## 电影评论
 
-如果你搜索任何电影评论，你可以很容易地注意到一个有趣的模式:
+如果你搜索任何电影评论，你可以很容易地注意到一个有趣的模式：
 
 ![](img/5868ef074d942de84b57ec71e9acf951.png)
 
@@ -58,7 +59,7 @@
 
 阿特米斯奇幻历险，2020 年
 
-你可以搜索许多不同的电影评级，你可能会发现相同的模式。我找不到任何 API 或数千部电影评级的公开数据，因此这是一个假设:
+你可以搜索许多不同的电影评级，你可能会发现相同的模式。我找不到任何 API 或数千部电影评级的公开数据，因此这是一个假设：
 
 > 我不依赖于电影的质量，大部分的收视率会分布在明星分布的尾部
 
@@ -74,13 +75,13 @@
 
 ![](img/329439bf746c7b0a7424a8c8c6d4037a.png)
 
-来源:[https://www . research gate . net/figure/The-amount-of-ratings-that-given-with-a-dynamic-or-a-static-feedback-system _ fig 3 _ 220724114](https://www.researchgate.net/figure/The-amount-of-ratings-that-were-given-with-either-a-dynamic-or-a-static-feedback-system_fig3_220724114)
+来源：[https://www . research gate . net/figure/The-amount-of-ratings-that-given-with-a-dynamic-or-a-static-feedback-system _ fig 3 _ 220724114](https://www.researchgate.net/figure/The-amount-of-ratings-that-were-given-with-either-a-dynamic-or-a-static-feedback-system_fig3_220724114)
 
 ## 类似的分布会是什么样子呢？
 
 *   分离的
 
-这些值只能是{1，2，3，4，5}，不能是介于两者之间的值。
+这些值只能是`{1，2，3，4，5}`，不能是介于两者之间的值。
 
 *   u 形
 

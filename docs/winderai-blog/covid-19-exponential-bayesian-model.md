@@ -1,3 +1,4 @@
+
 # 新冠肺炎指数贝叶斯模型
 
 > 原文：<https://winder.ai/covid-19-exponential-bayesian-model/>
@@ -8,24 +9,24 @@
 
 进一步的分析、问题和模型。
 
-新冠肺炎研究
+## 新冠肺炎研究
 
 以下是本系列中其他新冠肺炎文章的链接列表。
 
-*   [新冠肺炎回应:雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
-*   [新冠肺炎指数贝叶斯模型回测](https://winder.ai/covid-19-exponential-bayesian-model-backtesting/)
-*   [新冠肺炎逻辑斯谛贝叶斯模型](https://winder.ai/covid-19-logistic-bayesian-model/)
-*   [新冠肺炎分层贝叶斯逻辑模型与 pymc3](https://winder.ai/covid-19-hierarchical-bayesian-logistic-model-with-pymc3/)
-*   [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
+* [新冠肺炎回应：雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
+* [新冠肺炎指数贝叶斯模型回测](https://winder.ai/covid-19-exponential-bayesian-model-backtesting/)
+* [新冠肺炎逻辑斯谛贝叶斯模型](https://winder.ai/covid-19-logistic-bayesian-model/)
+* [新冠肺炎分层贝叶斯逻辑模型与 pymc3](https://winder.ai/covid-19-hierarchical-bayesian-logistic-model-with-pymc3/)
+* [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
 
 ## 不做
 
-*   迭代国家
-*   开始研究更复杂的模型(如 SIR/等)。层次结构)
-*   调查并证明不同的前科
-*   实施回溯测试
-*   实施与其他国家的交叉验证
-*   考虑细分国家(参见分析笔记本)
+* 迭代国家
+* 开始研究更复杂的模型（如 SIR/等）。层次结构）
+* 调查并证明不同的前科
+* 实施回溯测试
+* 实施与其他国家的交叉验证
+* 考虑细分国家（参见分析笔记本）
 
 ## 初始化
 
@@ -71,9 +72,9 @@ plt.show()
 
 进行贝叶斯分析的一个主要好处是，我们可以包括先前的信念，以帮助适应我们的模型。先验以期望分布的形式出现。为了简单起见，我选择了正态分布。{此处需要更多分析}。
 
-第一个先验是提供一个截距。我们需要它来解释数据开始时的偏移(我将数据限制为等待 100 个确诊病例)。这是正态分布。
+第一个先验是提供一个截距。我们需要它来解释数据开始时的偏移（我将数据限制为等待 100 个确诊病例）。这是正态分布。
 
-接下来，我们加上一个增长率。基于之前的研究，0.2 的值是合适的(见附录 1)。
+接下来，我们加上一个增长率。基于之前的研究，`0.2`的值是合适的（见附录 1）。
 
 然后我们定义指数模型并拟合参数。
 
@@ -129,7 +130,7 @@ plt.show()
 
 ### 结果
 
-这是模型的最终结果。在下表中，`mean`表示模型参数的预测值，`sd`是估计的标准偏差，`hpd_x`是参数以某一概率下降的区间的上下限，`mcse`是蒙特卡罗标准误差(后验估计值之间的相似性的度量)，应该很低。`ess`是有效样本大小(沿着轨迹的自相关的度量)并且应该是高的，而`r_hat`是对聚合链变得如何的估计(在不同位置结束的链将具有接近零值)，并且应该接近 1。
+这是模型的最终结果。在下表中，`mean`表示模型参数的预测值，`sd`是估计的标准偏差，`hpd_x`是参数以某一概率下降的区间的上下限，`mcse`是蒙特卡罗标准误差（后验估计值之间的相似性的度量），应该很低。`ess`是有效样本大小（沿着轨迹的自相关的度量）并且应该是高的，而`r_hat`是对聚合链变得如何的估计（在不同位置结束的链将具有接近零值），并且应该接近 1。
 
 ```py
 pm.summary(trace).round(2) 
@@ -154,10 +155,10 @@ plt.show()
 
 ![](img/5975cf112b3e7f89160809a35322edd6.png)
 
-## 附录 1:指数增长率
+## 附录 1：指数增长率
 
-文献中出现了各种各样的拟合增长率。可以花一整天去读它。看起来 0.2 的值适合较大的国家。
+文献中出现了各种各样的拟合增长率。可以花一整天去读它。看起来 `0.2` 的值适合较大的国家。
 
-*   印度(0.18-0.19)，加内什·库马尔等人，[http://arxiv.org/abs/2003.12017](http://arxiv.org/abs/2003.12017)
-*   中国(0.24)，吴等，
-*   中国(0.22)，巴蒂斯塔，[https://www . medrxiv . org/content/10.1101/2020 . 03 . 11 . 20024901 v2 . full . pdf](https://www.medrxiv.org/content/10.1101/2020.03.11.20024901v2.full.pdf)
+* 印度（0.18-0.19），加内什·库马尔等人，[http://arxiv.org/abs/2003.12017](http://arxiv.org/abs/2003.12017)
+* 中国（0.24），吴等，
+* 中国（0.22），巴蒂斯塔，[https://www . medrxiv . org/content/10.1101/2020 . 03 . 11 . 20024901 v2 . full . pdf](https://www.medrxiv.org/content/10.1101/2020.03.11.20024901v2.full.pdf)

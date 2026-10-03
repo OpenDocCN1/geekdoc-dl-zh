@@ -1,16 +1,21 @@
+
 # 基于熵的特征选择
 
 > 原文：<https://winder.ai/entropy-based-feature-selection/>
 
-# 基于熵的特征选择
+欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual)。注册以获得更多免费的研讨会、培训和视频。
 
-欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
-
-评估特征重要性的一个简单方法(我们将在后面讨论)是计算预期分裂的熵。
+评估特征重要性的一个简单方法（我们将在后面讨论）是计算预期分裂的熵。
 
 在本例中，我们将查看一个名为[“蘑菇数据集”](https://archive.ics.uci.edu/ml/datasets/mushroom)的真实数据集。这是一个关于有毒和可食用蘑菇的大量数据集合。
 
-属性信息:(类:食用=e，有毒=p) 1。帽形:钟形=b，圆锥形=c，凸形=x，扁平形=f，圆球形=k，凹形=s 2。帽状表面:纤维状=f，凹槽=g，鳞状=y，光滑=s 3。帽色:棕色=n，浅黄色=b，肉桂色=c，灰色=g，绿色=r，粉色=p，紫色=u，红色=e，白色=w，黄色=y 4。淤青？:淤青=t，no=f 5。气味:杏仁=a，茴香=l，杂酚油=c，鱼腥味=y，恶臭=f，霉味=m，无=n，刺鼻=p，辛辣=s
+属性信息：（类：食用=`e`，有毒=`p`）
+
+1. 帽形：钟形=`b`，圆锥形=`c`，凸形=`x`，扁平形=`f`，圆球形=`k`，凹形=`s`
+2. 帽状表面：纤维状=`f`，凹槽=`g`，鳞状=`y`，光滑=`s`
+3. 帽色：棕色=`n`，浅黄色=`b`，肉桂色=`c`，灰色=`g`，绿色=`r`，粉色=`p`，紫色=`u`，红色=`e`，白色=`w`，黄色=`y`
+4. 淤青？：淤青=`t`，`no=f`
+5. 气味：杏仁=`a`，茴香=`l`，杂酚油=`c`，鱼腥味=`y`，恶臭=`f`，霉味=`m`，无=`n`，刺鼻=`p`，辛辣=`s`
 
 ```py
 # Load the data with a library called pandas. Pandas is very cool, and we will be using it a lot.
@@ -54,7 +59,7 @@ Name: poisonous, dtype: int64
 # This is the entropy method we defined in the Entropy workshop
 def entropy(y):
     probs = [] # Probabilities of each class label
-    for c in set(y): # Set gets a unique set of values. We're iterating over each value
+    for c in set(y): # Set gets a unique set of values. We're iterating over each value
         num_same_class = sum(y == c)  # Remember that true == 1, so we can sum.
         p = num_same_class / len(y) # Probability of this class label
         probs.append(p)
@@ -209,7 +214,7 @@ probs = class_probability(feature, y)
 ents = class_entropy(feature, y)
 labels = set(feature)
 plot_entropy(probs, ents, labels)
-plt.show() # You must run `plt.show()` at the end to show your plot. 
+plt.show() # You must run `plt.show()` at the end to show your plot. 
 ```
 
 ![png](img/0b77a578236583372f99db975f0b50fe.png)

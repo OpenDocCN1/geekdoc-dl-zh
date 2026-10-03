@@ -1,3 +1,4 @@
+
 # 深度学习论文摘要-扩散和变压器模型
 
 > 原文：<https://www.assemblyai.com/blog/deep-learning-paper-recap-diffusion-and-transformer-models/>
@@ -53,4 +54,3 @@
 表示池与带有可训练参数的评分函数相结合，可以帮助减少 transformer 体系结构的时间和存储复杂性，同时保持长文档摘要的高质量性能。
 
 然而，这种技术对于输入序列长度较短的任务(如句子级翻译)可能不太有用。
-

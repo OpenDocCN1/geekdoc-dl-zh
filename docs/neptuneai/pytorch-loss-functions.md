@@ -1,4 +1,5 @@
-# PyTorch 损失函数:最终指南
+
+# PyTorch 损失函数：最终指南
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/pytorch-loss-functions>
 
@@ -18,17 +19,16 @@
 
 损失函数用于测量预测输出和提供的目标值之间的误差。损失函数告诉我们算法模型离实现预期结果有多远。“损失”一词意味着模型因未能产生预期结果而受到的惩罚。
 
-例如，损失函数(姑且称之为 **J** )可以采用以下两个参数:
+例如，损失函数（姑且称之为`J`）可以采用以下两个参数：
 
-*   预测产量( **y_pred**
-*   目标值( **y** )
+- 预测产量（`y_pred`）
+- 目标值（`y`）
 
-![neural network loss
-](img/88cd419a31ac33228ee0d8e7eebe6a08.png)
+![neural network loss](img/88cd419a31ac33228ee0d8e7eebe6a08.png)
 
 *Illustration of a neural network loss*
 
-此函数将通过比较模型的预测输出和预期输出来确定模型的性能。如果 **y_pred** 和 **y** 之间的偏差很大，损失值会很高。
+此函数将通过比较模型的预测输出和预期输出来确定模型的性能。如果`y_pred`和`y`之间的偏差很大，损失值会很高。
 
 如果偏差很小或者值几乎相同，它将输出一个非常低的损耗值。因此，当模型在所提供的数据集上进行训练时，您需要使用一个损失函数来适当地惩罚模型。
 
@@ -36,16 +36,16 @@
 
 ## 如何添加 PyTorch 损失函数？
 
-PyTorch 的 **torch.nn** 模块有多个标准损失函数，你可以在你的项目中使用。
+PyTorch 的`torch.nn`模块有多个标准损失函数，你可以在你的项目中使用。
 
-要添加它们，您需要首先导入库:
+要添加它们，您需要首先导入库：
 
 ```py
 import torch
 import torch.nn as nn
 ```
 
-接下来，定义您想要使用的损失类型。以下是定义平均绝对误差损失函数的方法:
+接下来，定义您想要使用的损失类型。以下是定义平均绝对误差损失函数的方法：
 
 ```py
 loss = nn.L1Loss()
@@ -55,34 +55,33 @@ loss = nn.L1Loss()
 
 ## PyTorch 中有哪些损失函数？
 
-广义来说，PyTorch 中的损失[函数分为两大类:](https://web.archive.org/web/20230304142301/https://cs230.stanford.edu/blog/pytorch/)[回归损失和分类损失。](https://web.archive.org/web/20230304142301/https://heartbeat.fritz.ai/5-regression-loss-functions-all-machine-learners-should-know-4fb140e9d4b0)
+广义来说，PyTorch 中的损失[函数分为两大类：](https://web.archive.org/web/20230304142301/https://cs230.stanford.edu/blog/pytorch/)[回归损失和分类损失。](https://web.archive.org/web/20230304142301/https://heartbeat.fritz.ai/5-regression-loss-functions-all-machine-learners-should-know-4fb140e9d4b0)
 
 **回归损失函数**在模型预测连续值时使用，如人的年龄。
 
-**分类损失函数**在模型预测离散值时使用，例如电子邮件是否为垃圾邮件。
+**分类损失函数**在模型预测离散值时使用，如电子邮件是否为垃圾邮件。
 
-**排名损失函数**在模型预测输入之间的相对距离时使用，例如根据电子商务搜索页面上的相关性对产品进行排名。
+**排名损失函数**在模型预测输入之间的相对距离时使用，如根据电子商务搜索页面上的相关性对产品进行排名。
 
-现在我们将探索 PyTorch 中不同类型的损失函数，以及如何使用它们:
+现在我们将探索 PyTorch 中不同类型的损失函数，以及如何使用它们：
 
-### 1.PyTorch 平均绝对误差(L1 损失函数)
+### 1. PyTorch 平均绝对误差（L1 损失函数）
 
 ```py
 torch.nn.L1Loss
-
 ```
 
-[平均绝对误差](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.L1Loss.html#torch.nn.L1Loss) (MAE)，也称为 L1 损失，计算实际值和预测值之间的绝对差的**和的平均值。**
+[平均绝对误差](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.L1Loss.html#torch.nn.L1Loss)（MAE），也称为 L1 损失，计算实际值和预测值之间的绝对差的**和的平均值。**
 
 它检查一组预测值的误差大小，而不关心它们的正负方向。如果不使用误差的绝对值，那么负值会抵消正值。
 
-Pytorch L1 损失表示为:
+Pytorch L1 损失表示为：
 
-**x** 代表实际值， **y** 代表预测值。
+`x`代表实际值，`y`代表预测值。
 
-什么时候可以使用？
+**什么时候可以使用？**
 
-*   回归问题，特别是当目标变量的分布有异常值时，如与平均值相差很大的小值或大值。**它被认为对异常值更稳健。**
+- 回归问题，特别是当目标变量的分布有异常值时，如与平均值相差很大的小值或大值。**它被认为对异常值更稳健。**
 
 **例子**
 
@@ -114,26 +113,25 @@ target:  tensor([[-0.7271, -0.6048,  1.7069, -1.5939,  0.1023],
 output:  tensor(1.2850, grad_fn=<L1LossBackward>)
 ```
 
-### 2.PyTorch 均方误差损失函数
+### 2. PyTorch 均方误差损失函数
 
 ```py
 torch.nn.MSELoss
-
 ```
 
-[均方误差(MSE)](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.MSELoss.html#torch.nn.MSELoss) ，也称为 L2 损失，计算实际值和预测值之间的平方差的**平均值。**
+[均方误差（MSE）](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.MSELoss.html#torch.nn.MSELoss)，也称为 L2 损失，计算实际值和预测值之间的平方差的**平均值。**
 
-Pytorch MSE Loss 总是输出正的结果，不管实际值和预测值的符号如何。为了提高模型的准确性，您应该尝试减少 L2 损失-一个完美的值是 0.0。
+Pytorch MSE Loss 总是输出正的结果，不管实际值和预测值的符号如何。为了提高模型的准确性，您应该尝试减少 L2 损失——一个完美的值是 0.0。
 
-平方意味着较大的错误比较小的错误产生更大的误差。如果分类器偏离 100，则误差为 10，000。如果相差 0.1，误差为 0.01。这个**惩罚犯大错**的模特，鼓励小错。
+平方意味着较大的错误比较小的错误产生更大的误差。如果分类器偏离 100，则误差为 10,000。如果相差 0.1，误差为 0.01。这个**惩罚犯大错**的模特，鼓励小错。
 
-Pytorch L2 损失表示为:
+Pytorch L2 损失表示为：
 
-**x** 代表实际值， **y** 代表预测值。
+`x`代表实际值，`y`代表预测值。
 
-什么时候可以使用？
+**什么时候可以使用？**
 
-*   MSE 是大多数 Pytorch 回归问题的默认损失函数。
+- MSE 是大多数 Pytorch 回归问题的默认损失函数。
 
 **例子**
 
@@ -150,7 +148,6 @@ output.backward()
 print('input: ', input)
 print('target: ', target)
 print('output: ', output)
-
 ```
 
 ```py
@@ -165,34 +162,33 @@ target:  tensor([[ 0.2767,  0.0823,  1.0074,  0.6112, -0.1848],
 output:  tensor(2.3280, grad_fn=<MseLossBackward>)
 ```
 
-### 3.PyTorch 负对数似然损失函数
+### 3. PyTorch 负对数似然损失函数
 
 ```py
 torch.nn.NLLLoss
-
 ```
 
-[负对数似然损失函数](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.NLLLoss.html#torch.nn.NLLLoss) (NLL)仅适用于将 softmax 函数作为输出激活层的模型。 [Softmax](https://web.archive.org/web/20230304142301/https://ljvmiranda921.github.io/notebook/2017/08/13/softmax-and-the-negative-log-likelihood/) 指的是计算层中每个单元的归一化指数函数的激活函数。
+[负对数似然损失函数](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.NLLLoss.html#torch.nn.NLLLoss)（NLL）仅适用于将 softmax 函数作为输出激活层的模型。[Softmax](https://web.archive.org/web/20230304142301/https://ljvmiranda921.github.io/notebook/2017/08/13/softmax-and-the-negative-log-likelihood/) 指的是计算层中每个单元的归一化指数函数的激活函数。
 
-Softmax 函数表示为:
+Softmax 函数表示为：
 
-该函数获取一个大小为 **N** 、**的输入向量，然后修改这些值，使每个值都在 0 和 1 之间。此外，它对输出进行归一化，使得向量的 **N** 值之和等于 1。**
+该函数获取一个大小为`N`的输入向量，然后修改这些值，使每个值都在 0 和 1 之间。此外，它对输出进行归一化，使得向量的`N`值之和等于 1。
 
-NLL 使用否定的含义，因为概率(或可能性)在 0 和 1 之间变化，并且这个范围内的值的对数是负的。最终，损失值变为正值。
+NLL 使用否定的含义，因为概率（或可能性）在 0 和 1 之间变化，并且这个范围内的值的对数是负的。最终，损失值变为正值。
 
-在 NLL 中，最小化损失函数有助于我们获得更好的输出。负对数似然是从近似最大似然估计(MLE)中检索的。这意味着我们试图最大化模型的对数似然，结果，[最小化 NLL](https://web.archive.org/web/20230304142301/https://quantivity.wordpress.com/2011/05/23/why-minimize-negative-log-likelihood/) 。
+在 NLL 中，最小化损失函数有助于我们获得更好的输出。负对数似然是从近似最大似然估计（MLE）中检索的。这意味着我们试图最大化模型的对数似然，结果，[最小化 NLL](https://web.archive.org/web/20230304142301/https://quantivity.wordpress.com/2011/05/23/why-minimize-negative-log-likelihood/) 。
 
 在 NLL 中，模型因以较小的概率做出正确预测而受到惩罚，因以较高的概率做出预测而受到鼓励。对数做惩罚。
 
 NLL 不仅关心预测是否正确，还关心模型是否确定预测得分高。
 
-Pytorch NLL 损失表示为:
+Pytorch NLL 损失表示为：
 
-其中 x 是输入，y 是目标，w 是重量，N 是批量。
+其中`x`是输入，`y`是目标，`w`是重量，`N`是批量。
 
-什么时候可以使用？
+**什么时候可以使用？**
 
-*   多类分类问题
+- 多类分类问题
 
 **例子**
 
@@ -215,7 +211,6 @@ print('output: ', output)
 ```
 
 ```py
-
 input:  tensor([[ 1.6430, -1.1819,  0.8667, -0.5352,  0.2585],
         [ 0.8617, -0.1880, -0.3865,  0.7368, -0.5482],
         [-0.9189, -0.1265,  1.1291,  0.0155, -2.6702]], requires_grad=True)
@@ -223,31 +218,30 @@ target:  tensor([1, 0, 4])
 output:  tensor(2.9472, grad_fn=<NllLossBackward>)
 ```
 
-### 4.PyTorch 交叉熵损失函数
+### 4. PyTorch 交叉熵损失函数
 
 ```py
 torch.nn.CrossEntropyLoss
-
 ```
 
 [该损失函数](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html#torch.nn.CrossEntropyLoss)计算一组给定事件或随机变量的两个概率分布之间的差异。
 
-它用于计算一个分数，该分数总结了预测值和实际值之间的平均差异。为了增强模型的准确性，您应该尝试最小化得分—交叉熵得分在 0 到 1 之间，一个完美的值是 0。
+它用于计算一个分数，该分数总结了预测值和实际值之间的平均差异。为了增强模型的准确性，您应该尝试最小化得分——交叉熵得分在 0 到 1 之间，一个完美的值是 0。
 
-其他损失函数，如平方损失，惩罚不正确的预测。 [**交叉熵**](https://web.archive.org/web/20230304142301/https://en.wikipedia.org/wiki/Cross_entropy) **对非常自信和错误的人大加惩罚。**
+其他损失函数，如平方损失，惩罚不正确的预测。[**交叉熵**](https://web.archive.org/web/20230304142301/https://en.wikipedia.org/wiki/Cross_entropy) **对非常自信和错误的人大加惩罚。**
 
 与负对数似然损失不同，负对数似然损失不会基于预测置信度进行惩罚，交叉熵会惩罚不正确但有把握的预测，以及正确但不太有把握的预测。
 
-交叉熵函数有很多种变体，其中最常见的类型是**二元交叉熵(BCE)** 。BCE 损失主要用于二元分类模型；即只有两个类别的模型。
+交叉熵函数有很多种变体，其中最常见的类型是**二元交叉熵（BCE）**。BCE 损失主要用于二元分类模型；即只有两个类别的模型。
 
-Pytorch 交叉熵损失表示为:
+Pytorch 交叉熵损失表示为：
 
-其中 x 是输入，y 是目标，w 是重量，C 是类别数，N 是小批量维度。
+其中`x`是输入，`y`是目标，`w`是重量，`C`是类别数，`N`是小批量维度。
 
-什么时候可以使用？
+**什么时候可以使用？**
 
-*   二进制分类任务，这是 Pytorch 中的默认损失函数。
-*   创建有信心的模型-预测将是准确的，并且具有更高的概率。
+- 二进制分类任务，这是 Pytorch 中的默认损失函数。
+- 创建有信心的模型——预测将是准确的，并且具有更高的概率。
 
 **例子**
 
@@ -268,7 +262,6 @@ print('output: ', output)
 ```
 
 ```py
-
 input:  tensor([[ 0.1639, -1.2095,  0.0496,  1.1746,  0.9474],
         [ 1.0429,  1.3255, -1.2967,  0.2183,  0.3562],
         [-0.1680,  0.2891,  1.9272,  2.2542,  0.1844]], requires_grad=True)
@@ -276,23 +269,22 @@ target:  tensor([4, 0, 3])
 output:  tensor(1.0393, grad_fn=<NllLossBackward>)
 ```
 
-### 5.PyTorch 铰链嵌入损失函数
+### 5. PyTorch 铰链嵌入损失函数
 
 ```py
 torch.nn.HingeEmbeddingLoss
-
 ```
 
-[铰链嵌入损失](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.HingeEmbeddingLoss.html#torch.nn.HingeEmbeddingLoss)用于计算存在输入张量 **x** 和标签张量 **y** 时的损失。目标值介于{1，-1}之间，这有利于二进制分类任务。
+[铰链嵌入损失](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.HingeEmbeddingLoss.html#torch.nn.HingeEmbeddingLoss)用于计算存在输入张量`x`和标签张量`y`时的损失。目标值介于{1，-1}之间，这有利于二进制分类任务。
 
 使用铰链损失函数，只要实际类值和预测类值之间的符号存在差异，就可以给出更大的误差。这激励例子有正确的标志。
 
-铰链嵌入损耗表示为:
+铰链嵌入损耗表示为：
 
-什么时候可以使用？
+**什么时候可以使用？**
 
-*   分类问题，尤其是在确定两个输入是相似还是不相似时。
-*   学习非线性嵌入或半监督学习任务。
+- 分类问题，尤其是在确定两个输入是相似还是不相似时。
+- 学习非线性嵌入或半监督学习任务。
 
 **例子**
 
@@ -312,6 +304,8 @@ print('target: ', target)
 print('output: ', output)
 ```
 
+
+
 ```py
 ###################### OUTPUT ######################
 
@@ -324,20 +318,19 @@ target:  tensor([[-1.0748,  0.1622, -0.4852, -0.7273,  0.4342],
 output:  tensor(1.2183, grad_fn=<MeanBackward0>)
 ```
 
-### 6.PyTorch 边际排序损失函数
+### 6. PyTorch 边际排序损失函数
 
 ```py
 torch.nn.MarginRankingLoss
-
 ```
 
 [边际排名损失](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.MarginRankingLoss.html#torch.nn.MarginRankingLoss)计算一个标准来预测输入之间的相对距离。这不同于其他损失函数，如 MSE 或交叉熵，它们学习从给定的输入集直接预测。
 
-利用边际排序损失，只要有输入 **x1** 、 **x2** ，以及标签张量 **y** (包含 1 或-1)，就可以计算损失。
+利用边际排序损失，只要有输入`x1`、`x2`，以及标签张量`y`（包含 1 或 -1），就可以计算损失。
 
-当 **y** == 1 时，第一次输入将被假定为一个较大的值。它的排名会高于第二个输入。如果 **y** == -1，则第二个输入的排名会更高。
+当`y == 1`时，第一次输入将被假定为一个较大的值。它的排名会高于第二个输入。如果`y == -1`，则第二个输入的排名会更高。
 
-Pytorch 利润排名损失表示为:
+Pytorch 利润排名损失表示为：
 
 什么时候可以使用？
 
@@ -362,25 +355,23 @@ print('output: ', output)
 ```
 
 ```py
-
 input one:  tensor([1.7669, 0.5297, 1.6898], requires_grad=True)
 input two:  tensor([ 0.1008, -0.2517,  0.1402], requires_grad=True)
 target:  tensor([-1., -1., -1.])
 output:  tensor(1.3324, grad_fn=<MeanBackward0>)
 ```
 
-### 7.PyTorch 三重边界损失函数
+### 7. PyTorch 三重边界损失函数
 
 ```py
 torch.nn.TripletMarginLoss
-
 ```
 
-[三重余量损失](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.TripletMarginLoss.html#torch.nn.TripletMarginLoss)计算模型中测量三重损失的标准。通过这个损失函数，可以计算出有输入张量、 **x1** 、 **x2** 、 **x3** 以及大于零的裕量时的损失。
+[三重余量损失](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.TripletMarginLoss.html#torch.nn.TripletMarginLoss)计算模型中测量三重损失的标准。通过这个损失函数，可以计算出有输入张量、`x1`、`x2`、`x3`以及大于零的裕量时的损失。
 
-一个三联体由 **a** (主播) **p** (正例) **n** (反例)组成。
+一个三联体由`a`（主播）、`p`（正例）、`n`（反例）组成。
 
-Pytorch 三线态余量损失表示为:
+Pytorch 三线态余量损失表示为：
 
 什么时候可以使用？
 
@@ -401,11 +392,9 @@ print('anchor: ', anchor)
 print('positive: ', positive)
 print('negative: ', negative)
 print('output: ', output)
-
 ```
 
 ```py
-
 anchor:  tensor([[ 0.6152, -0.2224,  2.2029,  ..., -0.6894,  0.1641,  1.7254],
         [ 1.3034, -1.0999,  0.1705,  ...,  0.4506, -0.2095, -0.8019],
         [-0.1638, -0.2643,  1.5279,  ..., -0.3873,  0.9648, -0.2975],
@@ -431,27 +420,25 @@ negative:  tensor([[-1.8089, -1.3162, -1.7045,  ...,  1.7220,  1.6008,  0.5585],
         [-0.7463, -1.9737,  1.3279,  ...,  0.1629, -0.3693, -0.6008]],
        requires_grad=True)
 output:  tensor(1.0755, grad_fn=<MeanBackward0>)
-
 ```
 
-### 8.PyTorch Kullback-Leibler 散度损失函数
+### 8. PyTorch Kullback-Leibler 散度损失函数
 
 ```py
 torch.nn.KLDivLoss
-
 ```
 
 [kull back-lei bler 散度](https://web.archive.org/web/20230304142301/https://pytorch.org/docs/stable/generated/torch.nn.KLDivLoss.html#torch.nn.KLDivLoss)，简称 KL 散度，计算两个概率分布之间的差异。
 
-使用此损失函数，您可以计算在预测概率分布用于估计预期目标概率分布的情况下损失的信息量(以位表示)。
+使用此损失函数，您可以计算在预测概率分布用于估计预期目标概率分布的情况下损失的信息量（以位表示）。
 
-它的输出告诉你两个概率分布的**接近度。如果预测的概率分布与真实的概率分布相差甚远，就会导致巨大的损失。如果 KL 散度的值为零，则意味着概率分布是相同的。**
+它的输出告诉你两个概率分布的**接近度**。如果预测的概率分布与真实的概率分布相差甚远，就会导致巨大的损失。如果 KL 散度的值为零，则意味着概率分布是相同的。
 
 KL 散度的表现就像交叉熵损失一样，在如何处理预测和实际概率方面有一个关键的区别。交叉熵根据预测的置信度惩罚模型，而 KL 散度不会。KL 散度仅评估概率分布预测如何不同于基本事实的分布。
 
-KL 发散损失表示为:
+KL 发散损失表示为：
 
-**x** 代表真实标签的概率， **y** 代表预测标签的概率。
+`x`代表真实标签的概率，`y`代表预测标签的概率。
 
 什么时候可以使用？
 
@@ -511,7 +498,7 @@ def myCustomLoss(my_outputs, my_labels):
 
 ### 使用类定义创建自定义损失函数
 
-让我们修改计算两个样本之间相似性的 Dice 系数，作为二元分类问题的损失函数:
+让我们修改计算两个样本之间相似性的 Dice 系数，作为二元分类问题的损失函数：
 
 ```py
 class DiceLoss(nn.Module):
@@ -543,7 +530,6 @@ class DiceLoss(nn.Module):
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-
 ```
 
 正在加载数据集。
@@ -554,7 +540,6 @@ X = iris['data']
 y = iris['target']
 names = iris['target_names']
 feature_names = iris['feature_names']
-
 ```
 
 对数据集进行缩放，使均值=0，方差=1，可以快速收敛模型。
@@ -562,14 +547,12 @@ feature_names = iris['feature_names']
 ```py
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
-
 ```
 
 将数据集以 80:20 的比例分成训练和测试。
 
 ```py
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=2)
-
 ```
 
 为我们的神经网络及其训练做必要的导入。
@@ -581,7 +564,6 @@ import torch.nn as nn
 import matplotlib.pyplot as plt
 import numpy as np
 plt.style.use('ggplot')
-
 ```
 
 定义我们的网络。
@@ -599,10 +581,11 @@ class PyTorch_NN(nn.Module):
         x = F.relu(self.hidden_layer(x))
         x = F.softmax(self.output_layer(x), dim=1)
         return x
-
 ```
 
 定义用于获得精确度和训练网络的函数。
+
+
 
 ```py
 def get_accuracy(pred_arr,original_arr):
@@ -664,9 +647,9 @@ optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
 
 ```
 
-### 1.监视笔记本电脑中 PyTorch 的丢失
+### 1. 监视笔记本电脑中 PyTorch 的丢失
 
-现在，您一定注意到了 train_network 函数中的打印语句，用于监控损失和准确性。这是做这件事的一种方法。
+现在，您一定注意到了 `train_network` 函数中的打印语句，用于监控损失和准确性。这是做这件事的一种方法。
 
 ```py
 X_train = torch.FloatTensor(X_train)
@@ -702,13 +685,13 @@ ax3.set_xlabel("epochs")
 
 这个方法不错，而且行之有效。但是我们必须记住，我们的问题陈述和模型越复杂，就需要越复杂的监控技术。
 
-### 2.使用 neptune.ai 监控 PyTorch 损失
+### 2. 使用 neptune.ai 监控 PyTorch 损失
 
 监控度量标准的一个更简单的方法是将它们记录在一个类似 Neptune 的服务中，并专注于更重要的任务，比如构建和训练模型。
 
 为此，我们只需要遵循几个小步骤。
 
-*注:最新的代码示例请参考 [Neptune-PyTorch 集成文档](https://web.archive.org/web/20230304142301/https://docs.neptune.ai/integrations/pytorch/)。*
+*注：最新的代码示例请参考 [Neptune-PyTorch 集成文档](https://web.archive.org/web/20230304142301/https://docs.neptune.ai/integrations/pytorch/)。*
 
 首先，让我们[安装需要的东西](https://web.archive.org/web/20230304142301/https://docs.neptune.ai/setup/installation/)。
 
@@ -724,7 +707,7 @@ import neptune.new as neptune
 run = neptune.init_run()
 ```
 
-我们还可以分配配置变量，例如:
+我们还可以分配配置变量，例如：
 
 ```py
 run["config/model"] = type(model).__name__
@@ -734,7 +717,7 @@ run["config/optimizer"] = type(optimizer).__name__
 
 这是它在用户界面上的样子。
 
-最后，我们可以通过在 train_network 函数中添加几行来记录我们的损失。请注意与“运行”相关的行。
+最后，我们可以通过在 `train_network` 函数中添加几行来记录我们的损失。请注意与“运行”相关的行。
 
 ```py
 def train_network(model, optimizer, criterion, X_train, y_train, X_test, y_test, num_epochs):
@@ -779,7 +762,7 @@ def train_network(model, optimizer, criterion, X_train, y_train, X_test, y_test,
 
 你可以在 Neptune 应用程序中查看这次运行[。不用说，你可以用任何损失函数做到这一点。](https://web.archive.org/web/20230304142301/https://app.neptune.ai/jhabhishek3797/PyTorch-loss-functions/experiments?split=bth&dash=charts&viewId=standard-view)
 
-*注:最新的代码示例请参考 [Neptune-PyTorch 集成文档](https://web.archive.org/web/20230304142301/https://docs.neptune.ai/integrations/pytorch/)。*
+*注：最新的代码示例请参考 [Neptune-PyTorch 集成文档](https://web.archive.org/web/20230304142301/https://docs.neptune.ai/integrations/pytorch/)。*
 
 ## 最后的想法
 

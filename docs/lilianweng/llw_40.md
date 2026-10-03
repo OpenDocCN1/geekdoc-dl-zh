@@ -1,3 +1,5 @@
+
+
 # 学习词嵌入
 
 > 原文：[`lilianweng.github.io/posts/2017-10-15-word-embedding/`](https://lilianweng.github.io/posts/2017-10-15-word-embedding/)
@@ -8,9 +10,9 @@
 
 学习词嵌入有两种主要方法，都依赖于上下文知识。
 
-+   **基于计数**：第一种是无监督的，基于全局单词共现矩阵的矩阵分解。原始共现计数效果不佳，因此我们希望在此基础上做一些聪明的事情。
++ **基于计数**：第一种是无监督的，基于全局单词共现矩阵的矩阵分解。原始共现计数效果不佳，因此我们希望在此基础上做一些聪明的事情。
 
-+   **基于上下文**：第二种方法是监督的。给定一个局部上下文，我们希望设计一个模型来预测目标单词，同时，该模型学习高效的词嵌入表示。
++ **基于上下文**：第二种方法是监督的。给定一个局部上下文，我们希望设计一个模型来预测目标单词，同时，该模型学习高效的词嵌入表示。
 
 # 基于计数的向量空间模型
 
@@ -38,27 +40,28 @@
 | [宣判者应该挥动剑] | 挥动 | 宣判者，应该，the，剑 |
 | [应该挥动剑] | the | 应该，挥动，剑 |
 | [挥动剑] | 挥动 | 挥动，the |
-| {:.info} |  |  |
+
+{:.info}
 
 每个上下文-目标对被视为数据中的一个新观察。例如，上述情况中目标词“挥动”产生四个训练样本：（“挥动”，“宣判者”），（“挥动”，“应该”），（“挥动”，“the”），和（“挥动”，“剑”）。
 
 ![](img/e5151d376bc1aa711c3570622dbea589.png)
 
-图 1\. 跳字模型。输入向量$\mathbf{x}$和输出$\mathbf{y}$都是独热编码的单词表示。隐藏层是大小为$N$的单词嵌入。
+图 1. 跳字模型。输入向量$\mathbf{x}$和输出$\mathbf{y}$都是独热编码的单词表示。隐藏层是大小为$N$的单词嵌入。
 
 给定词汇量$V$，我们将学习大小为$N$的单词嵌入向量。该模型学会一次使用一个目标词（输入）来预测一个上下文词（输出）。
 
 根据图 1，
 
-+   输入词$w_i$和输出词$w_j$都被独热编码为大小为$V$的二进制向量$\mathbf{x}$和$\mathbf{y}$。
++ 输入词$w_i$和输出词$w_j$都被独热编码为大小为$V$的二进制向量$\mathbf{x}$和$\mathbf{y}$。
 
-+   首先，二进制向量$\mathbf{x}$和大小为$V \times N$的单词嵌入矩阵$W$的乘积给出了输入词$w_i$的嵌入向量：矩阵$W$的第 i 行。
++ 首先，二进制向量$\mathbf{x}$和大小为$V \times N$的单词嵌入矩阵$W$的乘积给出了输入词$w_i$的嵌入向量：矩阵$W$的第 i 行。
 
-+   这个新发现的维度为$N$的嵌入向量形成了隐藏层。
++ 这个新发现的维度为$N$的嵌入向量形成了隐藏层。
 
-+   隐藏层和大小为$N \times V$的单词上下文矩阵$W’$的乘积产生输出独热编码向量$\mathbf{y}$。
++ 隐藏层和大小为$N \times V$的单词上下文矩阵$W’$的乘积产生输出独热编码向量$\mathbf{y}$。
 
-+   输出上下文矩阵$W’$将单词的含义编码为上下文，与嵌入矩阵$W$不同。注意：尽管名字是$W’$，但它与$W$是独立的，不是转置或逆之类的。
++ 输出上下文矩阵$W’$将单词的含义编码为上下文，与嵌入矩阵$W$不同。注意：尽管名字是$W’$，但它与$W$是独立的，不是转置或逆之类的。
 
 # 基于上下文：连续词袋（CBOW）
 
@@ -66,7 +69,7 @@
 
 ![](img/c2bbdbb91902ffebc2ad8e5da68ddd3a.png)
 
-图 2\. CBOW 模型。多个上下文单词的词向量被平均以获得一个固定长度的向量，就像隐藏层中那样。其他符号的含义与图 1 中相同。
+图 2. CBOW 模型。多个上下文单词的词向量被平均以获得一个固定长度的向量，就像隐藏层中那样。其他符号的含义与图 1 中相同。
 
 因为有多个上下文单词，我们对它们对应的单词向量进行平均，由输入向量和矩阵 $W$ 的乘积构成。由于平均阶段平滑了许多分布信息，一些人认为 CBOW 模型对小数据集更好。
 
@@ -88,7 +91,7 @@ Morin 和 Bengio（[2005](https://www.iro.umontreal.ca/~lisa/pointeurs/hierarchi
 
 ![](img/e738e537d3a5018f75cf104afc353a85.png)
 
-图 3\. 分层 Softmax 二叉树的示意图。白色的叶子节点是词汇中的单词。灰色的内部节点携带到达其子节点的概率信息。从根节点到叶子 $w\_i$ 的一条路径。$n(w\_i, j)$ 表示这条路径上的第 j 个节点。（图片来源：[word2vec 参数学习解释](https://arxiv.org/pdf/1411.2738.pdf)）
+图 3. 分层 Softmax 二叉树的示意图。白色的叶子节点是词汇中的单词。灰色的内部节点携带到达其子节点的概率信息。从根节点到叶子 $w\_i$ 的一条路径。$n(w\_i, j)$ 表示这条路径上的第 j 个节点。（图片来源：[word2vec 参数学习解释](https://arxiv.org/pdf/1411.2738.pdf)）
 
 每个单词 $w_i$ 从根节点到其对应叶子节点有一条唯一路径。选择该单词的概率等同于从根节点通过树枝向下走到该路径的概率。由于我们知道内部节点 $n$ 的嵌入向量 $v_n$，得到该单词的概率可以通过在每个内部节点停止时取左转或右转的乘积来计算。
 
@@ -160,15 +163,18 @@ $$ \mathcal{L}_\theta = - [ \log \frac{\exp({v'_w}^{\top}{v_{w_I}})}{\exp({v'_w}
 
 噪声分布$Q$是一个可调参数，我们希望设计它的方式是：
 
-+   直观上应该与真实数据分布非常相似；以及
++ 直观上应该与真实数据分布非常相似；以及
 
-+   应该容易从中进行采样。
++ 应该容易从中进行采样。
 
-例如，tensorflow 中 NCE 损失的采样实现([log_uniform_candidate_sampler](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/ops/candidate_sampling_ops.py#L83))假设这样的噪声样本遵循对数均匀分布，也被称为[齐夫定律](https://en.wikipedia.org/wiki/Zipf%27s_law)。对数概率中给定单词的概率预计与其排名成反比，而高频词被赋予较低的排名。在这种情况下，$q(\tilde{w}) = \frac{1}{ \log V}(\log (r_{\tilde{w}} + 1) - \log r_{\tilde{w}})$，其中$r_{\tilde{w}} \in [1, V]$是按频率降序排列的单词的排名。
+
+
+
+例如，`tensorflow`中 NCE 损失的采样实现（[`log_uniform_candidate_sampler`](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/ops/candidate_sampling_ops.py#L83)）假设这样的噪声样本遵循对数均匀分布，也被称为[齐夫定律](https://en.wikipedia.org/wiki/Zipf%27s_law)。对数概率中给定单词的概率预计与其排名成反比，而高频词被赋予较低的排名。在这种情况下，$q(\tilde{w}) = \frac{1}{ \log V}(\log (r_{\tilde{w}} + 1) - \log r_{\tilde{w}})$，其中$r_{\tilde{w}} \in [1, V]$是按频率降序排列的单词的排名。
 
 ## 负采样（NEG）
 
-Mikolov 等人提出的负采样（NEG）是 NCE 损失的简化变体。它尤其以训练 Google 的[word2vec](https://code.google.com/archive/p/word2vec/)项目而闻名。与试图近似最大化 softmax 输出的对数概率的 NCE Loss 不同，负采样进行了进一步简化，因为它专注于学习高质量的词嵌入，而不是对自然语言中的词分布进行建模。
+Mikolov 等人提出的负采样（NEG）是 NCE 损失的简化变体。它尤其以训练 Google 的[`word2vec`](https://code.google.com/archive/p/word2vec/)项目而闻名。与试图近似最大化 softmax 输出的对数概率的 NCE Loss 不同，负采样进行了进一步简化，因为它专注于学习高质量的词嵌入，而不是对自然语言中的词分布进行建模。
 
 NEG 用 sigmoid 函数近似二元分类器的输出如下：
 
@@ -182,11 +188,11 @@ $$ \mathcal{L}_\theta = - [ \log \sigma({v'_{w}}^\top v_{w_I}) + \sum_{\substack
 
 Mikolov 等人建议了几种有助于获得良好词嵌入学习结果的实践方法。
 
-+   **软滑动窗口**。在滑动窗口内配对单词时，我们可以给距离较远的单词分配较少的权重。一个启发式方法是——给定一个定义的最大窗口大小参数，$s_{\text{max}}$，实际窗口大小对于每个训练样本都在 1 和$s_{\text{max}}$之间随机抽样。因此，每个上下文单词被观察到的概率为 1/(它到目标单词的距离)，而相邻单词总是被观察到。
++ **软滑动窗口**。在滑动窗口内配对单词时，我们可以给距离较远的单词分配较少的权重。一个启发式方法是——给定一个定义的最大窗口大小参数，$s_{\text{max}}$，实际窗口大小对于每个训练样本都在 1 和$s_{\text{max}}$之间随机抽样。因此，每个上下文单词被观察到的概率为 1/(它到目标单词的距离)，而相邻单词总是被观察到。
 
-+   **对频繁单词进行子采样**。极其频繁的单词可能过于普通，无法区分上下文（即考虑停用词）。另一方面，罕见单词更有可能携带独特信息。为了平衡频繁和罕见单词，Mikolov 等人建议在采样过程中以概率$1-\sqrt{t/f(w)}$丢弃单词$w$。这里$f(w)$是单词频率，$t$是可调阈值。
++ **对频繁单词进行子采样**。极其频繁的单词可能过于普通，无法区分上下文（即考虑停用词）。另一方面，罕见单词更有可能携带独特信息。为了平衡频繁和罕见单词，Mikolov 等人建议在采样过程中以概率$1-\sqrt{t/f(w)}$丢弃单词$w$。这里$f(w)$是单词频率，$t$是可调阈值。
 
-+   **首先学习短语**。短语通常作为一个概念单元存在，而不是简单的个别单词组合。例如，即使我们知道“new”和“york”的含义，我们也无法确定“New York”是一个城市名。在训练词嵌入模型之前，首先学习这些短语并将它们视为单词单元可以提高结果质量。一个简单的数据驱动方法基于单字和双字计数：$s_{\text{phrase}} = \frac{C(w_i w_j) - \delta}{ C(w_i)C(w_j)}$，其中$C(.)$是单字$w_i$或双字$w_i w_j$的简单计数，$\delta$是一个折扣阈值，用于防止过于罕见的单词和短语。得分越高表示成为短语的可能性越大。为了形成超过两个单词的短语，我们可以多次扫描词汇表，逐渐降低得分截断值。
++ **首先学习短语**。短语通常作为一个概念单元存在，而不是简单的个别单词组合。例如，即使我们知道“new”和“york”的含义，我们也无法确定“New York”是一个城市名。在训练词嵌入模型之前，首先学习这些短语并将它们视为单词单元可以提高结果质量。一个简单的数据驱动方法基于单字和双字计数：$s_{\text{phrase}} = \frac{C(w_i w_j) - \delta}{ C(w_i)C(w_j)}$，其中$C(.)$是单字$w_i$或双字$w_i w_j$的简单计数，$\delta$是一个折扣阈值，用于防止过于罕见的单词和短语。得分越高表示成为短语的可能性越大。为了形成超过两个单词的短语，我们可以多次扫描词汇表，逐渐降低得分截断值。
 
 # GloVe：全局向量
 
@@ -230,18 +236,48 @@ $$ f(c) = \begin{cases} (\frac{c}{c_{\max}})^\alpha & \text{如果 } c < c_{\max
 
 # 例子：Game of Thrones 上的 word2vec
 
-在回顾了上述所有理论知识之后，让我们尝试从“权力的游戏语料库”中提取的词嵌入进行一点实验。使用[gensim](https://radimrehurek.com/gensim/models/word2vec.html)的过程非常简单。
+在回顾了上述所有理论知识之后，让我们尝试从“权力的游戏语料库”中提取的词嵌入进行一点实验。使用[`gensim`](https://radimrehurek.com/gensim/models/word2vec.html)的过程非常简单。
 
 **步骤 1：提取单词**
 
 ```py
-import sys from nltk.corpus import stopwords from nltk.tokenize import sent_tokenize   STOP_WORDS = set(stopwords.words('english'))   def get_words(txt):  return filter( lambda x: x not in STOP_WORDS, re.findall(r'\b(\w+)\b', txt) )   def parse_sentence_words(input_file_names):  """Returns a list of a list of words. Each sublist is a sentence.""" sentence_words = [] for file_name in input_file_names: for line in open(file_name): line = line.strip().lower() line = line.decode('unicode_escape').encode('ascii','ignore') sent_words = map(get_words, sent_tokenize(line)) sent_words = filter(lambda sw: len(sw) > 1, sent_words) if len(sent_words) > 1: sentence_words += sent_words return sentence_words   # You would see five .txt files after unzip 'a_song_of_ice_and_fire.zip' input_file_names = ["001ssb.txt", "002ssb.txt", "003ssb.txt",  "004ssb.txt", "005ssb.txt"] GOT_SENTENCE_WORDS= parse_sentence_words(input_file_names) 
+import sys
+from nltk.corpus import stopwords
+from nltk.tokenize import sent_tokenize
+
+STOP_WORDS = set(stopwords.words('english'))
+
+def get_words(txt):
+    return filter(lambda x: x not in STOP_WORDS, re.findall(r'\b(\w+)\b', txt))
+
+def parse_sentence_words(input_file_names):
+    """Returns a list of a list of words. Each sublist is a sentence."""
+    sentence_words = []
+    for file_name in input_file_names:
+        for line in open(file_name):
+            line = line.strip().lower()
+            line = line.decode('unicode_escape').encode('ascii','ignore')
+            sent_words = map(get_words, sent_tokenize(line))
+            sent_words = filter(lambda sw: len(sw) > 1, sent_words)
+            if len(sent_words) > 1:
+                sentence_words += sent_words
+    return sentence_words
+
+# You would see five .txt files after unzip 'a_song_of_ice_and_fire.zip'
+input_file_names = ["001ssb.txt", "002ssb.txt", "003ssb.txt",
+                    "004ssb.txt", "005ssb.txt"]
+GOT_SENTENCE_WORDS = parse_sentence_words(input_file_names)
 ```
 
 **步骤 2：输入 word2vec 模型**
 
 ```py
-from gensim.models import Word2Vec   # size: the dimensionality of the embedding vectors. # window: the maximum distance between the current and predicted word within a sentence. model = Word2Vec(GOT_SENTENCE_WORDS, size=128, window=3, min_count=5, workers=4) model.wv.save_word2vec_format("got_word2vec.txt", binary=False) 
+from gensim.models import Word2Vec
+
+# size: the dimensionality of the embedding vectors.
+# window: the maximum distance between the current and predicted word within a sentence.
+model = Word2Vec(GOT_SENTENCE_WORDS, size=128, window=3, min_count=5, workers=4)
+model.wv.save_word2vec_format("got_word2vec.txt", binary=False)
 ```
 
 **步骤 3：检查结果**
@@ -272,7 +308,7 @@ from gensim.models import Word2Vec   # size: the dimensionality of the embedding
   journal = "lilianweng.github.io",
   year    = "2017",
   url     = "https://lilianweng.github.io/posts/2017-10-15-word-embedding/"
-} 
+}
 ```
 
 # 参考文献

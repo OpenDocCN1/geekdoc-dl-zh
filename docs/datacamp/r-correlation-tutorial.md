@@ -1,10 +1,11 @@
+
 # r 相关教程
 
 > 原文：<https://web.archive.org/web/20230101103415/https://www.datacamp.com/blog/r-correlation-tutorial>
 
 ![correlation](img/e3bc942d17d00b40edf214e04354fc2a.png)
 
-在本教程中，您将探索大量的[数据可视化](https://web.archive.org/web/20221024152619/https://www.datacamp.com/data-courses/data-visualization-courses)方法及其底层统计。![](img/6fdc270951be8e88e7e01122569f60c3.png)特别是在识别数据框架中变量之间的趋势和关系方面。
+在本教程中，您将探索大量的[数据可视化](https://web.archive.org/web/20221024152619/https://www.datacamp.com/data-courses/data-visualization-courses)方法及其底层统计。![img](img/6fdc270951be8e88e7e01122569f60c3.png)特别是在识别数据框架中变量之间的趋势和关系方面。
 
 没错，你会把重点放在相关和回归等概念上！首先，将向您介绍 R 中的相关性。然后，您将看到如何使用诸如`ggplot2`和`GGally`之类的包在 R 中绘制相关性矩阵。最后，您将看到存在哪些类型的相关性，以及它们对您的进一步分析有何影响。
 
@@ -146,9 +147,11 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdih1cmwo
 
 第一种方法是用`cor()`产生相关性和相关性矩阵:
 
-eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdihcImh0dHA6Ly9zMy5hbWF6b25hd3MuY29tL2Rjd29vZHMyNzE3L21vdmllcy5jc3ZcIilcbm1vdmllcyRwcm9maXQgPC0gbW92aWVzJGdyb3NzIC0gbW92aWVzJGJ1ZGdldFxub3B0aW9ucyhzY2lwZW4gPSA5OTkpIiwic2FtcGxlIjoiIyBDb21wdXRlIFBlYXJzb24gY29ycmVsYXRpb25cbmNvcihtb3ZpZXMkcmF0aW5nLCBtb3ZpZXMkcHJvZml0KVxuXG4jIENvcnJlbGF0aW9uIE1hdHJpeFxuY29yKG1vdmllc1ssNDoxMF0pIn0=
+eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdihcImh0dHA6Ly9zMy5hbWF6b25hd3MuY29tL2Rjd29vZHMyNzE3L21vdmllcy5jc3ZcIilcbm1vdmllcyRwcm9maXQgPC0gbW92aWVzJGdyb3NzIC0gbW92aWVzJGJ1ZGdldFxub3B0aW9uKHNjaXBlbiA9IDk5OSkiLCJzYW1wbGUiOiIjIENvbXB1dGUgUGVhcnNvbiBjb3JyZWxhdGlvblxuY29yKG1vdmllcyRyYXRpbmcsIG1vdmllcyRwcm9maXQpXG5cbiMgQ29ycmVsYXRpb24gTWF0cml4XG5jb3IobW92aWVzWyw0OjEwXSkifQ==
 
 **注意**你也可以指定你想要的方法来指示你想要计算的相关系数。要小心，因为这些相关性总是有一些假设:Kendall 和 Spearman 方法只对有序输入有意义。这意味着您需要在计算相关系数之前对数据进行排序。
+
+
 
 此外，默认方法——皮尔逊相关法——假定变量呈正态分布，每个变量之间存在直线关系，并且数据围绕回归线呈正态分布。
 
@@ -156,7 +159,7 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdihcImh0
 
 您还会看到，相关矩阵实际上是一个表格，显示了变量集之间的相关系数。这已经是了解数据集变量之间存在哪些关系的第一个好方法，但是让我们在下一节更深入地探讨这个问题。
 
-## 可视化探索相关性:R 相关矩阵
+## 可视化探索相关性：R 相关矩阵
 
 在接下来的探索中，您将使用您的`movies`数据框中可用的变量绘制一个相关矩阵。这个简单的图将使您能够快速直观地看到哪些变量与其他变量具有负相关、正相关、弱相关或强相关。
 
@@ -166,11 +169,13 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdihcImh0
 
 这听起来可能令人困惑，但实际上非常简单，所以在下面的代码块中尝试一下吧！
 
+```
 eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdih1cmwoXCJodHRwOi8vczMuYW1hem9uYXdzLmNvbS8vZGN3b29kczI3MTcvbW92aWVzLmNzdlwiKSlcbm1vdmllcyRwcm9maXQgPC0gbW92aWVzJGdyb3NzIC0gbW92aWVzJGJ1ZGdldFxubGlicmFyeShcIkdHYWxseVwiKSIsInNhbXBsZSI6IiMgUmVwbGFjZSB0aGUgXCIuLi4uLlwiIHdpdGggdGhlIG5hbWUgb2YgdGhlIGRhdGEgZnJhbWUgXG5nZ2NvcnIoLi4uLi4pIiwic29sdXRpb24iOiIjIFJlcGxhY2UgdGhlIFwiLi4uLi5cIiB3aXRoIHRoZSBuYW1lIG9mIHRoZSBkYXRhIGZyYW1lIFxuZ2djb3JyKG1vdmllcykifQ==
+```
 
 ![correlation coefficient](img/0cbce7e83df1da6c7d40b7912f3bf6aa.png)
 
-所以在你刚刚创建的相关矩阵中(顺便说一句，干得好！)，您可以转到与某个变量相关的行或列，如`year`，并查看其相关系数，如与另一个变量相对应的单元格的颜色所示。
+所以在你刚刚创建的相关矩阵中（顺便说一句，干得好！），您可以转到与某个变量相关的行或列，如`year`，并查看其相关系数，如与另一个变量相对应的单元格的颜色所示。
 
 例如，在检查`year`时，您可以看到与`budget`有微弱的正相关性，与`rating`也有类似微弱的负相关性。
 
@@ -184,7 +189,7 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdih1cmwo
 
 这是因为`movies`中的变量并不都是数字。`ggcorr`功能会自动忽略非数字变量，使用户在创建矩阵前无需“子集化”这些变量，从而节省了一些时间。
 
-如果你想让你的相关矩阵真正“流行”(或者你可能有点色盲，像我一样)，你可以做一些简单的调整来产生更具视觉吸引力的数据加载矩阵。
+如果你想让你的相关矩阵真正“流行”（或者你可能有点色盲，像我一样），你可以做一些简单的调整来产生更具视觉吸引力的数据加载矩阵。
 
 在接下来的代码块中，您已经包含了`label`参数，它可以被设置为等于`TRUE`或`FALSE`。默认设置是`FALSE`，但是如果添加`label = TRUE`，每个关系的相关系数都包含在适当的单元格中。这可以防止您根据色标猜测每个系数的值。
 
@@ -192,13 +197,15 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdih1cmwo
 
 不要相信我的话，你自己试试吧！
 
-现在让我们绘制一个更好的相关矩阵:
+现在让我们绘制一个更好的相关矩阵：
 
+```
 eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdih1cmwoXCJodHRwOi8vczMuYW1hem9uYXdzLmNvbS8vZGN3b29kczI3MTcvbW92aWVzLmNzdlwiKSlcbm1vdmllcyRwcm9maXQgPC0gbW92aWVzJGdyb3NzIC0gbW92aWVzJGJ1ZGdldFxubGlicmFyeShcIkdHYWxseVwiKSIsInNhbXBsZSI6IiMgRmlsbCBpbiBcIlRSVUVcIiBvciBcIkZBTFNFXCIgdG8gc2VlIGhvdyB0aGUgY29ycmVsYXRpb24gbWF0cml4IGNoYW5nZXNcbmdnY29ycihtb3ZpZXMsIFxuICAgICAgIGxhYmVsID0gLi4uLi4sIFxuICAgICAgIGxhYmVsX2FscGhhID0gLi4uLi4pIiwic29sdXRpb24iOiIjIEZpbGwgaW4gXCJUUlVFXCIgb3IgXCJGQUxTRVwiIHRvIHNlZSBob3cgdGhlIGNvcnJlbGF0aW9uIG1hdHJpeCBjaGFuZ2VzXG5nZ2NvcnIobW92aWVzLCBcbiAgICAgICBsYWJlbCA9IFRSVUUsIFxuICAgICAgIGxhYmVsX2FscGhhID0gVFJVRSkifQ==
+```
 
 ![correlation coefficient](img/4d6e360efacb6c50fccc1f088b4832a9.png)
 
-在接下来的图中，您将看到，当创建具有“强”相关性的图时，其回归线的斜率(`x` / `y`)更接近 1/1 或-1/1，而“弱”相关性的图可能具有几乎没有任何斜率的回归线。接近 1/1 或-1/1 的斜率意味着绘制的两个变量密切相关。
+在接下来的图中，您将看到，当创建具有“强”相关性的图时，其回归线的斜率（`x` / `y`）更接近 1/1 或-1/1，而“弱”相关性的图可能具有几乎没有任何斜率的回归线。接近 1/1 或-1/1 的斜率意味着绘制的两个变量密切相关。
 
 在我们的`movies`数据框架中，这样的回归线可以提供关于变量性质的有力见解，并可能表明这些变量的相互依赖性。
 
@@ -210,7 +217,7 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdih1cmwo
 
 现在让我们来看看其他的图表，这些图表展示了您在上一节中看到的不同类型的相关性！
 
-### 强相关性:绘制投票与评论
+### 强相关性：绘制投票与评论
 
 让我们从绘制两个强正相关的变量开始。
 
@@ -218,13 +225,15 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6Im1vdmllcyA8LSByZWFkLmNzdih1cmwo
 
 您将在本练习和接下来的练习中实现`ggplot2`包。`ggplot2`包是一个多功能的工具集，可用于创建引人注目的数据可视化。
 
-在这种情况下，您将利用`ggplot2`包中的`qplot`函数，它可以根据传递给`geom`(几何)参数的绘图类型生成多种绘图。
+在这种情况下，您将利用`ggplot2`包中的`qplot`函数，它可以根据传递给`geom`（几何）参数的绘图类型生成多种绘图。
 
 在接下来的代码块中，`geom`被设置为包含两种几何类型的向量，`point`和`smooth`，其中`point`产生散点图，`smooth`产生趋势线。您还会注意到`method`已被设置为`lm`，这意味着趋势线将是我们之前在`profit`对`years`的绘图中创建的熟悉的直线回归线。
 
 简而言之，您将了解到在一瞬间生成杀手级数据可视化是多么容易！
 
+```
 eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6ImxpYnJhcnkoXCJnZ3Bsb3QyXCIpXG5tb3ZpZXMgPC0gcmVhZC5jc3YodXJsKFwiaHR0cDovL3MzLmFtYXpvbmF3cy5jb20vL2Rjd29vZHMyNzE3L21vdmllcy5jc3ZcIikpXG5tb3ZpZXMkcHJvZml0IDwtIG1vdmllcyRncm9zcyAtIG1vdmllcyRidWRnZXRcbm9wdGlvbnMoc2NpcGVuID0gOTk5KSIsInNhbXBsZSI6IiMgUGxvdCB2b3RlcyB2cyByZXZpZXdzXG5xcGxvdChtb3ZpZXMkLi4uLi4sIFxuICAgICAgbW92aWVzJC4uLi4uLCBcbiAgICAgIGRhdGEgPSAuLi4uLiwgXG4gICAgICBnZW9tID0gYyhcInBvaW50XCIsIFwic21vb3RoXCIpLCBcbiAgICAgIG1ldGhvZCA9IFwibG1cIiwgXG4gICAgICBhbHBoYSA9IEkoMSAvIDUpLCBcbiAgICAgIHNlID0gRkFMU0UpIiwic29sdXRpb24iOiIjIFBsb3Qgdm90ZXMgdnMgcmV2aWV3c1xucXBsb3QobW92aWVzJHZvdGVzLCBcbiAgICAgIG1vdmllcyRyZXZpZXdzLCBcbiAgICAgIGRhdGEgPSBtb3ZpZXMsIFxuICAgICAgZ2VvbSA9IGMoXCJwb2ludFwiLCBcInNtb290aFwiKSwgXG4gICAgICBtZXRob2QgPSBcImxtXCIsIFxuICAgICAgYWxwaGEgPSBJKDEgLyA1KSwgXG4gICAgICBzZSA9IEZBTFNFKSJ9
+```
 
 ![positive R correlation](img/cd9d9a8046c3667a74fda5e4d08566be.png)
 
@@ -234,22 +243,26 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6ImxpYnJhcnkoXCJnZ3Bsb3QyXCIpXG5t
 
 继续修改代码，看看它是如何为自己工作的！
 
-### 弱相关性:绘制多年利润图
+### 弱相关性：绘制多年利润图
 
-现在让我们通过绘制`profit`对`years`来看看“弱”负相关是什么样子的。这一次，没有指定`method`，所以我们的趋势线将根据数据以曲线方式变化(拟合曲线)，这是该函数的默认设置。你会注意到，沿着趋势线的某些部分，有一个浅灰色区域，其大小根据趋势线的置信区间而增大或减小。
+现在让我们通过绘制`profit`对`years`来看看“弱”负相关是什么样子的。这一次，没有指定`method`，所以我们的趋势线将根据数据以曲线方式变化（拟合曲线），这是该函数的默认设置。你会注意到，沿着趋势线的某些部分，有一个浅灰色区域，其大小根据趋势线的置信区间而增大或减小。
 
 如果你不熟悉置信区间的概念，不要担心！r 将为您完成这项工作，这个概念在这个练习之后会得到更好的解释。
 
 现在，只要在空白处填入必要的代码并观察就行了！
 
+```
 eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6ImxpYnJhcnkoXCJnZ3Bsb3QyXCIpXG5tb3ZpZXMgPC0gcmVhZC5jc3YodXJsKFwiaHR0cDovL3MzLmFtYXpvbmF3cy5jb20vL2Rjd29vZHMyNzE3L21vdmllcy5jc3ZcIikpXG5tb3ZpZXMkcHJvZml0IDwtIG1vdmllcyRncm9zcyAtIG1vdmllcyRidWRnZXRcbm9wdGlvbnMoc2NpcGVuID0gOTk5KSIsInNhbXBsZSI6IiMgUGxvdCBwcm9maXQgb3ZlciB5ZWFyc1xucXBsb3QobW92aWVzJHllYXIsIFxuICAgICAgbW92aWVzJHByb2ZpdCwgXG4gICAgICBkYXRhID0gbW92aWVzLCBcbiAgICAgIGdlb20gPSBjKFwicG9pbnRcIiwgXCJzbW9vdGhcIiksIFxuICAgICAgYWxwaGEgPSBJKDEgLyA1KSkiLCJzb2x1dGlvbiI6IiMgUGxvdCBwcm9maXQgb3ZlciB5ZWFyc1xucXBsb3QobW92aWVzJHllYXIsIFxuICAgICAgbW92aWVzJHByb2ZpdCwgXG4gICAgICBkYXRhID0gbW92aWVzLCBcbiAgICAgIGdlb20gPSBjKFwicG9pbnRcIiwgXCJzbW9vdGhcIiksIFxuICAgICAgYWxwaGEgPSBJKDEgLyA1KSkifQ==
+```
 
 ![weak correlation](img/55268947d8f5ffb3e01d68f8627827ae.png)
 
 那么现在你已经有机会看到置信区间和平滑曲线在起作用，你能观察到什么呢？
 
 *   首先，你可以看到在图的开始部分，`profit`似乎在增加每一个`year`。
-*   其次，您会注意到平滑曲线的灰色区域偏移最初相当大，而数据点(或观察值)的数量相当少。
+
+*   其次，您会注意到平滑曲线的灰色区域偏移最初相当大，而数据点（或观察值）的数量相当少。
+
 *   第三，当曲线移动到一个更大的观察集中点时，灰色区域变小，实际上接近曲线，曲线在随后的`year`开始下降。
 
 总之，绘制置信区间和平滑曲线可以让我们看到与回归线相关的不确定性。这种不确定性随着观测值的减少而增加，随着观测值的增加而减少。
@@ -258,9 +271,11 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6ImxpYnJhcnkoXCJnZ3Bsb3QyXCIpXG5t
 
 这里需要注意的是，该图可能有点误导，因为很难直观地辨别变量之间是正相关还是负相关。
 
-现在让我们用绘制`votes`对`reviews`的相同方法绘制`profit`对`year`的曲线:只需替换“…..”在每个自变量中，年被标绘在`x`轴上，而`profit`在 y 轴上。确保指定“数据”等于哪个数据框！
+现在让我们用绘制`votes`对`reviews`的相同方法绘制`profit`对`year`的曲线：只需替换“…..”在每个自变量中，年被标绘在`x`轴上，而`profit`在 y 轴上。确保指定“数据”等于哪个数据框！
 
+```
 eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6ImxpYnJhcnkoXCJnZ3Bsb3QyXCIpXG5tb3ZpZXMgPC0gcmVhZC5jc3YodXJsKFwiaHR0cDovL3MzLmFtYXpvbmF3cy5jb20vL2Rjd29vZHMyNzE3L21vdmllcy5jc3ZcIikpXG5tb3ZpZXMkcHJvZml0IDwtIG1vdmllcyRncm9zcyAtIG1vdmllcyRidWRnZXRcbm9wdGlvbnMoc2NpcGVuID0gOTk5KSIsInNhbXBsZSI6IiMgUGxvdCB0aGUgeWVhcnMgb24gdGhlIHgtYXhpcywgcHJvZml0IG9uIHRoZSB5LWF4aXNcbnFwbG90KG1vdmllcyQuLi4uLiwgXG4gICAgICBtb3ZpZXMkLi4uLi4sIFxuICAgICAgZGF0YSA9IC4uLi4uLCBcbiAgICAgIGdlb20gPSBjKFwicG9pbnRcIiwgXCJzbW9vdGhcIiksIFxuICAgICAgbWV0aG9kID0gXCJsbVwiLCBcbiAgICAgIGFscGhhID0gSSgxIC8gNSksIFxuICAgICAgc2UgPSBGQUxTRSkiLCJzb2x1dGlvbiI6IiMgUGxvdCB0aGUgeWVhcnMgb24gdGhlIHgtYXhpcywgcHJvZml0IG9uIHRoZSB5LWF4aXNcbnFwbG90KG1vdmllcyR5ZWFyLCBcbiAgICAgIG1vdmllcyRwcm9maXQsIFxuICAgICAgZGF0YSA9IG1vdmllcywgXG4gICAgICBnZW9tID0gYyhcInBvaW50XCIsIFwic21vb3RoXCIpLCBcbiAgICAgIG1ldGhvZCA9IFwibG1cIiwgXG4gICAgICBhbHBoYSA9IEkoMSAvIDUpLCBcbiAgICAgIHNlID0gRkFMU0UpIn0=
+```
 
 ![negative correlation](img/4a6e56762b351947d1ddf0486b868896.png)
 
@@ -268,17 +283,19 @@ eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6ImxpYnJhcnkoXCJnZ3Bsb3QyXCIpXG5t
 
 ## 把这一切联系在一起
 
-现在让我们看看`GGally`中另一个强大的功能`ggpairs`。该功能非常棒，因为它允许用户创建一个矩阵，显示多个变量的相关系数以及散点图(包括一条带有置信区间的最佳拟合线)和密度图。
+现在让我们看看`GGally`中另一个强大的功能`ggpairs`。该功能非常棒，因为它允许用户创建一个矩阵，显示多个变量的相关系数以及散点图（包括一条带有置信区间的最佳拟合线）和密度图。
 
 使用这个函数，您可以以一种简洁、易于理解的方式有效地将本教程中涉及的所有内容结合起来。
 
-在下面的代码块中，从数据框中选择您最喜欢的三个变量(不需要子集化！)，插上电源，就可以玩了！
+在下面的代码块中，从数据框中选择您最喜欢的三个变量（不需要子集化！），插上电源，就可以玩了！
+
+
 
 eyJsYW5ndWFnZSI6InIiLCJwcmVfZXhlcmNpc2VfY29kZSI6ImxpYnJhcnkoXCJnZ3Bsb3QyXCIpXG5saWJyYXJ5KFwiR0dhbGx5XCIpXG5tb3ZpZXMgPC0gcmVhZC5jc3YodXJsKFwiaHR0cDovL3MzLmFtYXpvbmF3cy5jb20vL2Rjd29vZHMyNzE3L21vdmllcy5jc3ZcIikpXG5tb3ZpZXMkcHJvZml0IDwtIG1vdmllcyRncm9zcyAtIG1vdmllcyRidWRnZXRcbm9wdGlvbnMoc2NpcGVuID0gOTk5KSIsInNhbXBsZSI6IiMgUGx1ZyBpbiB5b3VyIHRocmVlIGZhdm9yaXRlIHZhcmlhYmxlcyBhbmQgdGlua2VyIGF3YXkhXG5nZ3BhaXJzKG1vdmllcywgXG4gICAgICAgIGNvbHVtbnMgPSBjKFwiLi4uLi5cIiwgXCIuLi4uLlwiLCBcIi4uLi4uXCIpLCBcbiAgICAgICAgdXBwZXIgPSBsaXN0KGNvbnRpbnVvdXMgPSB3cmFwKFwiY29yXCIsIFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2l6ZSA9IDEwKSksIFxuICAgICAgICBsb3dlciA9IGxpc3QoY29udGludW91cyA9IFwic21vb3RoXCIpKSIsInNvbHV0aW9uIjoiIyBQbHVnIGluIHlvdXIgdGhyZWUgZmF2b3JpdGUgdmFyaWFibGVzIGFuZCB0aW5rZXIgYXdheSFcbmdncGFpcnMobW92aWVzLCBcbiAgICAgICAgY29sdW1ucyA9IGMoXCJjYXN0X2ZhY2Vib29rX2xpa2VzXCIsIFwiYnVkZ2V0XCIsIFwicHJvZml0XCIpLCBcbiAgICAgICAgdXBwZXIgPSBsaXN0KGNvbnRpbnVvdXMgPSB3cmFwKFwiY29yXCIsIFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2l6ZSA9IDEwKSksIFxuICAgICAgICBsb3dlciA9IGxpc3QoY29udGludW91cyA9IFwic21vb3RoXCIpKSJ9
 
 ![correlation R matrix](img/c0cb8b3c13b7e75ca5582183ceb65798.png)
 
-正如你可能已经猜到的，有许多场景中，一种类型的情节是理想的-关键是要了解哪些可视化技术是可用的，如何使用它们，以及最终结果意味着什么！
+正如你可能已经猜到的，有许多场景中，一种类型的情节是理想的——关键是要了解哪些可视化技术是可用的，如何使用它们，以及最终结果意味着什么！
 
 ## 前进
 

@@ -1,4 +1,5 @@
-# 图像分割:架构、损失、数据集和框架
+
+# 图像分割：架构、损失、数据集和框架
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/image-segmentation>
 
@@ -94,15 +95,13 @@ U-Net 的完整实现可以在[这里](https://web.archive.org/web/2023022420242
 
 现在，让我们开始吧！
 
-\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 0022 height = \ u 002222 \ u 022
-
 首先，我们需要安装所需的包并设置我们的环境。在本练习中，将使用由 [Matterport](https://web.archive.org/web/20230224202420/https://github.com/matterport/Mask_RCNN) 实现的算法。因为到目前为止还没有这个包的发行版，所以我把从 Github repo 克隆来安装它的几个步骤放在一起:
 
 这里需要注意的一点是，最初的 Matterport 代码没有更新为与 Tensorflow 2+兼容。因此，对于包括我在内的所有 Tensorflow 2+用户来说，让它工作变得非常具有挑战性，因为这需要对源代码进行重大修改。如果您不想自定义您的代码，Tensorflow 2+的更新版本也可以从[这里](https://web.archive.org/web/20230224202420/https://github.com/akTwelve/Mask_RCNN)获得。因此，请确保根据您的 Tensorflow 版本克隆正确的回购。
 
-**第一步:**克隆屏蔽 R-CNN GitHub repo
+**第一步：**克隆屏蔽 R-CNN GitHub repo
 
-*   2.2.4 之前的 Tensorflow 1+和 keras:
+*   2.2.4 之前的 Tensorflow 1+和 keras：
 
 ```py
 git clone https://github.com/matterport/Mask_RCNN.git
@@ -114,27 +113,27 @@ git clone https://github.com/akTwelve/Mask_RCNN.git updated_mask_rcnn
 
 这将创建一个名为“updated_mask_rcnn”的新文件夹，以区分更新版本和原始版本。
 
-**第二步:**
+**第二步：**
 
 *   检查并安装软件包相关性
-*   导航到包含回购的文件夹
-*   运行:pip install -r requirements.txt
 
-**第三步:**
+*   导航到包含回购的文件夹
+
+*   运行：`pip install -r requirements.txt`
+
+**第三步：**
 
 *   运行安装程序来安装软件包
-*   运行:python setup.py clean -all install
 
-需要思考的几点:
+*   运行：`python setup.py clean -all install`
 
-1.  如果您遇到此错误消息:`ZipImportError: bad local file header: mask_rcnn-2.1-py3.7.egg.`，请升级您的 setuptools。
-2.  对于 windows 用户，如果要求您安装 pycocotools，请确保使用 pip install pycocotools-windows，而不是 pycocotools，因为它可能与 Windows 存在兼容性问题。
+需要思考的几点：
 
-**\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 022 height = \ u 0022212 \ u 002**
+1.  如果您遇到此错误消息：`ZipImportError: bad local file header: mask_rcnn-2.1-py3.7.egg.`，请升级您的 setuptools。
 
-接下来，从 Mask_RCNN 项目 Github 中，我们将模型权重下载到当前工作目录: [mask_rcnn_coco.h5](https://web.archive.org/web/20230224202420/https://github.com/matterport/Mask_RCNN/releases/download/v2.0/mask_rcnn_coco.h5)
+2.  对于 windows 用户，如果要求您安装 pycocotools，请确保使用 `pip install pycocotools-windows`，而不是 pycocotools，因为它可能与 Windows 存在兼容性问题。
 
-**\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 022 height = \ u 0022212 \ u 002**
+接下来，从 Mask_RCNN 项目 Github 中，我们将模型权重下载到当前工作目录： [mask_rcnn_coco.h5](https://web.archive.org/web/20230224202420/https://github.com/matterport/Mask_RCNN/releases/download/v2.0/mask_rcnn_coco.h5)
 
 当涉及到模型训练过程时，Neptune 提供了一种有效且易于使用的方法来跟踪和记录几乎所有与模型相关的内容，从超参数规范到最佳模型保存，再到绘图记录的结果等等。使用 Neptune 跟踪的[实验的酷之处在于，它会自动生成性能图表，供从业者比较不同的运行，从而选择一个最优的运行。](/web/20230224202420/https://neptune.ai/experiment-tracking)
 
@@ -142,7 +141,7 @@ git clone https://github.com/akTwelve/Mask_RCNN.git updated_mask_rcnn
 
 在这篇博客中，我还将演示如何在图像分割实现过程中利用 Neptune。是的，海王星可以很好地用于跟踪图像处理模型！
 
-导入所有必需的包:
+导入所有必需的包：
 
 ```py
 import neptune.new as neptune
@@ -177,9 +176,9 @@ COCO_MODEL_PATH = os.path.join(ROOT_DIR, "mask_rcnn_coco.h5")
 
 ```
 
-现在，让我们用 Neptune 专门为这个图像分割附加工作创建一个项目:
+现在，让我们用 Neptune 专门为这个图像分割附加工作创建一个项目：
 
-接下来，在 Python 中，创建一个连接到我们的图像分割项目的 Neptune 实验，以便我们可以记录和监视模型信息并输出到 Neptune:
+接下来，在 Python 中，创建一个连接到我们的图像分割项目的 Neptune 实验，以便我们可以记录和监视模型信息并输出到 Neptune：
 
 ```py
 import neptune
@@ -198,16 +197,17 @@ npt_exp = neptune.init(
 
 ```
 
-几个音符:
+几个音符：
 
-1.  neptune.init()中的 api_token arg 获取从配置步骤中生成的 Neptune API
-2.  project.create_experiment()中的标记 arg 是可选的，但是为给定的项目指定标记以便于共享和跟踪是很好的。
+1.  `neptune.init()`中的 `api_token` arg 获取从配置步骤中生成的 Neptune API
 
-在我的演示中有了 ImageSegmentationProject，以及成功设置的初始实验，我们可以进入建模部分了。
+2.  `project.create_experiment()`中的标记 arg 是可选的，但是为给定的项目指定标记以便于共享和跟踪是很好的。
 
-**\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 022 height = \ u 0022212 \ u 002**
 
-为了运行图像分割和推断，我们需要将我们的模型定义为 Mask R-CNN 类的一个实例，并构造一个 config 对象作为输入该类的一个参数。这个配置对象的目的是指定如何利用我们的模型进行训练和预测。
+
+在我的演示中有了`ImageSegmentationProject`，以及成功设置的初始实验，我们可以进入建模部分了。
+
+为了运行图像分割和推断，我们需要将我们的模型定义为`Mask R-CNN`类的一个实例，并构造一个`config`对象作为输入该类的一个参数。这个配置对象的目的是指定如何利用我们的模型进行训练和预测。
 
 为了预热，让我们只为最简单的实现指定批量大小。
 
@@ -221,17 +221,15 @@ config = InferenceConfig()
 npt_exp['Model Config Pars'] = str(config.to_dict())
 ```
 
-这里，batch size = GPU _ COUNT * IMAGES _ PER _ GPU，其中两个值都设置为 1，因为我们将一次对一个图像进行分割。我们还将配置信息发送到 Neptune，这样我们就可以跟踪我们的实验。
+这里，`batch size = GPU_COUNT * IMAGES_PER_GPU`，其中两个值都设置为`1`，因为我们将一次对一个图像进行分割。我们还将配置信息发送到 Neptune，这样我们就可以跟踪我们的实验。
 
 这个视频剪辑显示了我们将在海王星项目中看到的东西，我将它放大以显示细节。
-
-**\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 022 height = \ u 0022212 \ u 002**
 
 随着所有准备工作的完成，我们继续最令人兴奋的部分——在真实图像上进行推理，看看模型做得如何。
 
 对于任务#1，我们将使用这张图片，它可以从这里免费下载。
 
-下面演示如何定义我们的 Mask R-CNN 模型实例:
+下面演示如何定义我们的`Mask R-CNN`模型实例：
 
 ```py
 model = modellib.MaskRCNN(mode="inference", model_dir=MODEL_DIR, config=config)
@@ -245,18 +243,18 @@ img = img_to_array(img)
 results = model.detect([img], verbose=1)
 ```
 
-思考要点:
+思考要点：
 
-1.  我们将当前模型的类型指定为“推断”，表明我们正在进行图像预测/推断。
-2.  对于要进行预测的掩模 R-CNN 模型，必须将图像转换为 Numpy 数组。
-3.  我们调用 model.detect()函数，而不是像对 Keras 模型预测那样使用 model.predict()。
+1. 我们将当前模型的类型指定为“推断”，表明我们正在进行图像预测/推断。
+2. 对于要进行预测的掩模`R-CNN`模型，必须将图像转换为`Numpy`数组。
+3. 我们调用`model.detect()`函数，而不是像对`Keras`模型预测那样使用`model.predict()`。
 
-太棒了。现在我们有了分割结果，但是我们应该如何检查结果并从中获得相应的图像呢？嗯，模型输出是一个包含多个组件的字典，
+太棒了。现在我们有了分割结果，但是我们应该如何检查结果并从中获得相应的图像呢？嗯，模型输出是一个包含多个组件的字典：
 
-*   **ROI**:分割对象的感兴趣区域(ROI)。
-*   **遮罩**:被分割对象的遮罩。
-*   **class_ids** :被分割对象的类 ID 整数。
-*   **分数**:每个片段属于一个类别的预测概率。
+- **ROI**：分割对象的感兴趣区域（ROI）。
+- **遮罩**：被分割对象的遮罩。
+- **class_ids**：被分割对象的类 ID 整数。
+- **分数**：每个片段属于一个类别的预测概率。
 
 为了可视化输出，我们可以使用下面的代码。
 
@@ -271,13 +269,11 @@ display_instances(img, box, mask, classID, class_names, score, ax=cur_ax)
 npt_exp['Predicted Image'].upload(neptune.types.File.as_image(fig_images))
 ```
 
-这里，class_names 指的是 COCO 数据集中 80 个对象标签/类别的列表。可以从[我的 Github](https://web.archive.org/web/20230224202420/https://github.com/YiLi225/NeptuneBlogs/blob/main/Image_Segmentation_MaskRCNN.py) 复制粘贴。
+这里，`class_names`指的是`COCO`数据集中`80`个对象标签/类别的列表。可以从[我的 Github](https://web.archive.org/web/20230224202420/https://github.com/YiLi225/NeptuneBlogs/blob/main/Image_Segmentation_MaskRCNN.py) 复制粘贴。
 
-运行上面的代码会返回 Neptune 实验中的预测输出图像，
+运行上面的代码会返回 Neptune 实验中的预测输出图像。
 
-令人印象深刻不是吗！我们的模型成功地分割了僧侣/人类和狗。更令人印象深刻的是，该模型为每个细分分配了非常高的概率/置信度得分(即接近 1)！
-
-**\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 022 height = \ u 0022212 \ u 002**
+令人印象深刻不是吗！我们的模型成功地分割了僧侣/人类和狗。更令人印象深刻的是，该模型为每个细分分配了非常高的概率/置信度得分（即接近`1`）！
 
 现在你可能会认为我们的模型在最后一张图像上做得很好，可能是因为每个对象都在焦点上，这使得分割任务更容易，因为没有太多混杂的背景对象。背景模糊的图像怎么样？该模型能达到同等水平的性能吗？
 
@@ -285,7 +281,7 @@ npt_exp['Predicted Image'].upload(neptune.types.File.as_image(fig_images))
 
 下图是一只可爱的泰迪熊，背景是模糊的蛋糕。
 
-为了更好地组织代码，我们可以将前面提到的模型推理步骤编译成函数 runMaskRCNN，它接受两个主要参数。:模型配置和图像路径:
+为了更好地组织代码，我们可以将前面提到的模型推理步骤编译成函数`runMaskRCNN`，它接受两个主要参数：模型配置和图像路径：
 
 ```py
 def runMaskRCNN(modelConfig, imagePath, MODEL_DIR=MODEL_DIR, COCO_MODEL_PATH=COCO_MODEL_PATH):
@@ -308,7 +304,7 @@ def runMaskRCNN(modelConfig, imagePath, MODEL_DIR=MODEL_DIR, COCO_MODEL_PATH=COC
     return modelOutput, img
 ```
 
-在试验第一个模型时，我们使用与任务#1 相同的配置。这些信息将被发送到海王星进行跟踪和比较。
+在试验第一个模型时，我们使用与任务#1相同的配置。这些信息将被发送到海王星进行跟踪和比较。
 
 ```py
 cur_image_path = path_to_image_teddybear
@@ -325,13 +321,11 @@ npt_exp['Predicted Image'].upload(neptune.types.File.as_image(fig_images))
 
 正如我们所看到的，该模型成功地分割了背景中的泰迪熊和纸杯蛋糕。就纸杯蛋糕封面而言，模型以相当高的概率/置信度将它标记为“瓶子”，这同样适用于下面的纸杯蛋糕托盘，它被标识为“碗”。两者都有道理！
 
-总的来说，我们的模型很好地识别了每个物体。然而，我们也注意到蛋糕的一部分被错误地标注为“泰迪熊”，概率得分为 0.702(即中间的绿色方框)。
+总的来说，我们的模型很好地识别了每个物体。然而，我们也注意到蛋糕的一部分被错误地标注为“泰迪熊”，概率得分为`0.702`（即中间的绿色方框）。
 
 我们如何解决这个问题？
 
-**\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 022 height = \ u 0022212 \ u 002**
-
-我们可以构建一个定制的模型配置来覆盖基本配置类中的超参数。因此，要专门为这个泰迪熊图像定制建模过程:
+我们可以构建一个定制的模型配置来覆盖基本配置类中的超参数。因此，要专门为这个泰迪熊图像定制建模过程：
 
 ```py
 class CustomConfig(coco.CocoConfig):
@@ -362,15 +356,13 @@ config = CustomConfig()
 npt_exp.send_text('Model Config Pars', str(config.to_dict()))
 ```
 
-在使用这个新配置运行模型之后，我们将在 Neptune 项目日志中看到这个具有正确分段的图像，
+在使用这个新配置运行模型之后，我们将在 Neptune 项目日志中看到这个具有正确分段的图像。
 
-在我们的自定义配置类中，我们指定了类的数量、每个时期的步数、学习速率、权重衰减等等。有关超参数的完整列表，请参考软件包中的 config.py 文件。
+在我们的自定义配置类中，我们指定了类的数量、每个时期的步数、学习速率、权重衰减等等。有关超参数的完整列表，请参考软件包中的`config.py`文件。
 
-我们鼓励您尝试不同的(超参数)组合，并设置您的 Neptune 项目来跟踪和比较它们的性能。下面的视频剪辑展示了我们刚刚建立的两个模型以及它们在海王星的预测结果。
+我们鼓励您尝试不同的（超参数）组合，并设置您的 Neptune 项目来跟踪和比较它们的性能。下面的视频剪辑展示了我们刚刚建立的两个模型以及它们在海王星的预测结果。
 
-**\ u 003 cimg class = \ u 0022 lazy load block-blog-intext-CTA _ _ arrow-image \ u 0022 src = \ u 0022 https://Neptune . ai/WP-content/themes/Neptune/img/image-ratio-holder . SVG \ u 0022 alt = \ u 0022 \ u 0022 width = \ u 002212 \ u 022 height = \ u 0022212 \ u 002**
-
-对于那些想用我们的模型深入杂草的极客观众来说，我们也可以收集并可视化这个 CNN 模型每一层的权重和偏差。下面的代码片段演示了如何对前 5 个卷积层执行此操作。
+对于那些想用我们的模型深入杂草的极客观众来说，我们也可以收集并可视化这个`CNN`模型每一层的权重和偏差。下面的代码片段演示了如何对前`5`个卷积层执行此操作。
 
 ```py
 LAYER_TYPES = ['Conv2D']
@@ -394,10 +386,9 @@ for l, layer in enumerate(layers):
 npt_exp['Model_Weights'].upload(neptune.types.File.as_image(fig))
 
 npt_exp.stop()
-
 ```
 
-这是海王星显示的截图，显示了层权重的直方图，
+这是海王星显示的截图，显示了层权重的直方图。
 
 ## 图像分割损失函数
 
@@ -413,9 +404,9 @@ npt_exp.stop()
 
 这个损失是通过计算平滑的[骰子系数](https://web.archive.org/web/20230224202420/https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient)函数得到的。这种损失是最常用的损失是分割问题。
 
-### 并集上的交集(IoU)-平衡损耗
+### 并集上的交集（IoU）-平衡损耗
 
-IoU 平衡的分类损失旨在增加具有高 IoU 的样本的梯度，并降低具有低 IoU 的样本的梯度。这样，提高了机器学习模型的定位精度。
+`IoU`平衡的分类损失旨在增加具有高`IoU`的样本的梯度，并降低具有低`IoU`的样本的梯度。这样，提高了机器学习模型的定位精度。
 
 ### 边界损失
 
@@ -427,14 +418,13 @@ IoU 平衡的分类损失旨在增加具有高 IoU 的样本的梯度，并降�
 
 ### Lovász-Softmax 损失
 
-该损失基于子模块损失的凸 Lovasz 扩展，对神经网络中的平均交并损失进行直接优化。
+该损失基于子模块损失的凸`Lovasz`扩展，对神经网络中的平均交并损失进行直接优化。
 
-值得一提的其他损失有:
+值得一提的其他损失有：
 
-*   其目的是确保网络在训练过程中专注于硬样本。
-*   **距离惩罚 ce 损失**将网络导向难以分割的边界区域。
-*   **敏感性-特异性(SS)损失**，计算特异性和敏感性的均方差的加权和。
-*   **豪斯多夫距离(HD)损失**估计卷积神经网络的豪斯多夫距离。
+- **距离惩罚 CE 损失**将网络导向难以分割的边界区域。
+- **敏感性-特异性（SS）损失**，计算特异性和敏感性的均方差的加权和。
+- **豪斯多夫距离（HD）损失**估计卷积神经网络的豪斯多夫距离。
 
 这些只是图像分割中使用的几个损失函数。要探索更多，请查看这个[回购](https://web.archive.org/web/20230224202420/https://github.com/JunMa11/SegLoss)。
 
@@ -444,19 +434,21 @@ IoU 平衡的分类损失旨在增加具有高 IoU 的样本的梯度，并降�
 
 我们来看几个。
 
-### 1.上下文中的常见对象— Coco 数据集
+### 1. 上下文中的常见对象— COCO 数据集
 
-COCO 是一个大规模的对象检测、分割和字幕数据集。[数据集](https://web.archive.org/web/20230224202420/https://www.tensorflow.org/datasets/catalog/coco)包含 91 个类。它有 25 万人的关键点。其下载大小为 37.57 GiB。它包含 80 个对象类别。它在 [Apache 2.0 许可](https://web.archive.org/web/20230224202420/https://www.apache.org/licenses/LICENSE-2.0)下可用，并且可以从[这里](https://web.archive.org/web/20230224202420/http://cocodataset.org/#download)下载。
+`COCO`是一个大规模的对象检测、分割和字幕数据集。[数据集](https://web.archive.org/web/20230224202420/https://www.tensorflow.org/datasets/catalog/coco)包含`91`个类。它有`25`万人的关键点。其下载大小为`37.57 GiB`。它包含`80`个对象类别。它在 [Apache 2.0 许可](https://web.archive.org/web/20230224202420/https://www.apache.org/licenses/LICENSE-2.0)下可用，并且可以从[这里](https://web.archive.org/web/20230224202420/http://cocodataset.org/#download)下载。
 
-### 2.PASCAL 可视对象类(PASCAL VOC)
+### 2. PASCAL 可视对象类（PASCAL VOC）
 
-PASCAL 有 20 个不同类别的 9963 个图像。训练/验证集是一个 2GB 的 tar 文件。数据集可以从[官网下载。](https://web.archive.org/web/20230224202420/http://host.robots.ox.ac.uk/pascal/VOC/voc2012/)
+`PASCAL`有`20`个不同类别的`9963`个图像。训练/验证集是一个`2GB`的 tar 文件。数据集可以从[官网下载](https://web.archive.org/web/20230224202420/http://host.robots.ox.ac.uk/pascal/VOC/voc2012/)。
 
-### 3.Cityscapes 数据集
+### 3. Cityscapes 数据集
+
+
 
 该数据集包含城市场景的图像。它可用于评估视觉算法在城市场景中的性能。数据集可以从[这里](https://web.archive.org/web/20230224202420/https://www.cityscapes-dataset.com/downloads/)下载。
 
-### 4.剑桥驾驶标记视频数据库——CamVid
+### 4. 剑桥驾驶标记视频数据库——CamVid
 
 这是一个基于运动的分割和识别数据集。它包含 32 个语义类。这个[链接](https://web.archive.org/web/20230224202420/http://mi.eng.cam.ac.uk/research/projects/VideoRec/CamVid/)包含进一步的解释和数据集的下载链接。
 
@@ -464,19 +456,19 @@ PASCAL 有 20 个不同类别的 9963 个图像。训练/验证集是一个 2GB 
 
 现在你已经有了可能的数据集，让我们来介绍几个你可以用来开始的工具/框架。
 
-*   [*FastAI 库*](https://web.archive.org/web/20230224202420/https://docs.fast.ai/) —给定一幅图像，该库能够创建图像中对象的遮罩。
-*   [*Sefexa 图像分割工具*](https://web.archive.org/web/20230224202420/http://www.fexovi.com/sefexa.html) — Sefexa 是一款免费工具，可用于半自动图像分割、图像分析和创建地面真相
-*   [*deep mask*](https://web.archive.org/web/20230224202420/https://github.com/facebookresearch/deepmask)*—deep mask*由脸书研究是 [DeepMask](https://web.archive.org/web/20230224202420/http://arxiv.org/abs/1506.06204) 和 [SharpMask](https://web.archive.org/web/20230224202420/http://arxiv.org/abs/1603.08695) 的火炬实现
-*   [*多路径*](https://web.archive.org/web/20230224202420/https://github.com/facebookresearch/multipathnet) —这一火炬实现的物体检测网络来自于[一多路径物体检测网络](https://web.archive.org/web/20230224202420/https://arxiv.org/abs/1604.02135)。
-*   [*OpenCV*](https://web.archive.org/web/20230224202420/https://opencv.org/about/) —这是一个开源的计算机视觉库，拥有超过 2500 种优化算法。
-*   [](https://web.archive.org/web/20230224202420/https://github.com/frankkramer-lab/MIScnn/wiki)**——*是一个医学图像分割开源库。它允许在几行代码中建立具有最先进的卷积神经网络和深度学习模型的管道。*
-**   [*Fritz*](https://web.archive.org/web/20230224202420/https://www.fritz.ai/image-segmentation/)*:*Fritz 为移动设备提供了包括图像分割工具在内的多种计算机视觉工具。*
+*   [FastAI 库](https://web.archive.org/web/20230224202420/https://docs.fast.ai/) — 给定一幅图像，该库能够创建图像中对象的遮罩。
+*   [Sefexa 图像分割工具](https://web.archive.org/web/20230224202420/http://www.fexovi.com/sefexa.html) — Sefexa 是一款免费工具，可用于半自动图像分割、图像分析和创建地面真相。
+*   [deep mask](https://web.archive.org/web/20230224202420/https://github.com/facebookresearch/deepmask) — deep mask 由脸书研究是 [DeepMask](https://web.archive.org/web/20230224202420/http://arxiv.org/abs/1506.06204) 和 [SharpMask](https://web.archive.org/web/20230224202420/http://arxiv.org/abs/1603.08695) 的火炬实现。
+*   [多路径](https://web.archive.org/web/20230224202420/https://github.com/facebookresearch/multipathnet) — 这一火炬实现的物体检测网络来自于[一多路径物体检测网络](https://web.archive.org/web/20230224202420/https://arxiv.org/abs/1604.02135)。
+*   [OpenCV](https://web.archive.org/web/20230224202420/https://opencv.org/about/) — 这是一个开源的计算机视觉库，拥有超过 2500 种优化算法。
+*   [MIScnn](https://web.archive.org/web/20230224202420/https://github.com/frankkramer-lab/MIScnn/wiki) — 是一个医学图像分割开源库。它允许在几行代码中建立具有最先进的卷积神经网络和深度学习模型的管道。
+*   [Fritz](https://web.archive.org/web/20230224202420/https://www.fritz.ai/image-segmentation/)：Fritz 为移动设备提供了包括图像分割工具在内的多种计算机视觉工具。
 
- *## 最后的想法
+## 最后的想法
 
-希望这篇文章给你一些图像分割的背景知识，以及一些工具和框架。我们还希望用例演示能够激发您开始探索深度神经网络这一迷人领域的兴趣
+希望这篇文章给你一些图像分割的背景知识，以及一些工具和框架。我们还希望用例演示能够激发您开始探索深度神经网络这一迷人领域的兴趣。
 
-我们涵盖了:
+我们涵盖了：
 
 *   什么是图像分割，
 *   一些图像分割架构，
@@ -486,4 +478,4 @@ PASCAL 有 20 个不同类别的 9963 个图像。训练/验证集是一个 2GB 
 
 要了解更多信息，请查看每个架构和框架的链接。此外，Neptune 项目在这里[可用](https://web.archive.org/web/20230224202420/https://app.neptune.ai/katyl/ImageSegmentationProject/experiments?compare=IwGlyA&split=bth&dash=charts&viewId=standard-view)，完整代码可以在这个 Github repo [这里](https://web.archive.org/web/20230224202420/https://github.com/YiLi225/NeptuneBlogs/blob/main/Image_Segmentation_MaskRCNN_NewVersion.py)访问。
 
-快乐分段！*
+快乐分段！

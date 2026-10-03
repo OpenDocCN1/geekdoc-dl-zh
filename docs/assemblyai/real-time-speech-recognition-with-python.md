@@ -1,3 +1,4 @@
+
 # 用 Python 实现实时语音识别
 
 > 原文：<https://www.assemblyai.com/blog/real-time-speech-recognition-with-python/>
@@ -17,7 +18,7 @@
 
 ## 安装 PyAudio
 
-#### 如何在 Mac 上安装 PyAudio
+### 如何在 Mac 上安装 PyAudio
 
 您可能会收到无法找到 portaudio 的错误消息。您可以使用安装 portaudio
 
@@ -31,7 +32,7 @@ brew install portaudio
 pip install pyaudio
 ```
 
-#### 如何在 Windows 上安装 PyAudio
+### 如何在 Windows 上安装 PyAudio
 
 您可能会得到一个关于 Microsoft C++的错误消息，在这种情况下，您需要在网上找到正确的 wheel 并安装该 wheel，安装方式同上，但将“pyaudio”替换为您的。whl 文件。
 
@@ -53,11 +54,11 @@ pip install websockets
 
 ![](img/23941ce0f901d291a08f6d2d6cefbc6a.png)
 
-## 步骤:
+## 步骤
 
 1.  用 Python PyAudio 打开一个流
 2.  创建一个异步函数来发送和接收数据
-3.  使用 async 循环运行(1 分钟后自动超时)
+3.  使用 async 循环运行（1 分钟后自动超时）
 4.  在终端中运行它并说话
 
 ## 用 Python PyAudio 打开一个流
@@ -87,7 +88,7 @@ stream = p.open(
 
 现在我们已经打开了 Python PyAudio 流，我们可以将音频从麦克风传输到我们的程序，我们需要将它连接到 AssemblyAI 实时 websocket 来转录它。我们将从创建一个异步函数开始，该函数将同时调度发送和接收数据。为此，我们需要在函数内部打开一个 websocket 连接，并创建另外两个使用 open websocket 的异步函数。我们将使用 Python asyncio 的 gather 函数同时等待发送和接收函数的执行。
 
-我们的异步发送函数将不断尝试以我们打开 Python PyAudio 流时的每个缓冲区帧数的速率传输数据，将该数据转换为 base64，解码为字符串格式，并在请求中将格式化的数据发送到 AssemblyAI websocket 端点(断开连接的情况除外)。我们的异步接收函数将不断尝试打印出从端点接收的数据(如果有的话)。然后我们使用`asyncio.gather`来等待两个函数并发执行。
+我们的异步发送函数将不断尝试以我们打开 Python PyAudio 流时的每个缓冲区帧数的速率传输数据，将该数据转换为 base64，解码为字符串格式，并在请求中将格式化的数据发送到 AssemblyAI websocket 端点（断开连接的情况除外）。我们的异步接收函数将不断尝试打印出从端点接收的数据（如果有的话）。然后我们使用`asyncio.gather`来等待两个函数并发执行。
 
 ```py
 import websockets
@@ -144,7 +145,7 @@ async def send_receive():
        send_result, receive_result = await asyncio.gather(send(), receive())
 ```
 
-## 使用 async 循环运行(1 分钟后自动超时)
+## 使用 async 循环运行（1 分钟后自动超时）
 
 我们已经完成了函数的编写，该函数将从我们的 PyAudio 流向 AssemblyAI websocket 异步发送和接收数据。现在我们将使用 asyncio 在一个循环中运行它，直到我们使用下面的代码行得到一个超时或错误。
 

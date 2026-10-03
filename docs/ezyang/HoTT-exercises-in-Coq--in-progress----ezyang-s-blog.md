@@ -1,20 +1,13 @@
-<!--yml
-
-分类：未分类
-
-日期：2024-07-01 18:17:18
-
--->
 
 # HoTT 在 Coq 中的练习（正在进行中）：ezyang 的博客
 
 > 来源：[`blog.ezyang.com/2013/07/hott-exercises-in-coq-in-progress/`](http://blog.ezyang.com/2013/07/hott-exercises-in-coq-in-progress/)
 
-昨天在飞机上，我花了些时间用 Coq 实现了《HoTT 书》中的练习。我完成了 1.6 部分（是的，进展不大，也许我应该建一个 GitHub 仓库，如果其他人有兴趣贡献框架的话。不过，对于解决方案我还不知道该怎么办）。所有这些都已经测试求解了。
+昨天在飞机上，我花了些时间用 `Coq` 实现了《HoTT 书》中的练习。我完成了 1.6 部分（是的，进展不大，也许我应该建一个 `GitHub` 仓库，如果其他人有兴趣贡献框架的话。不过，对于解决方案我还不知道该怎么办）。所有这些都已经测试求解了。
 
-为了运行这个开发，你需要 HoTT/coq；安装说明在[这里。](https://github.com/HoTT/HoTT/blob/master/INSTALL.txt)
+为了运行这个开发，你需要 `HoTT/coq`；安装说明在[这里](https://github.com/HoTT/HoTT/blob/master/INSTALL.txt)。
 
-**更新。** 可以在[HoTT-coqex](https://github.com/ezyang/HoTT-coqex)存储库中找到解决方案和更多练习。我完成了所有非平凡的同伦特定练习，并略过了一些更标准的类型理论练习（这些并不真正是同伦特定的）。有些解决方案实在太糟糕了，需要一些改进。
+**更新。** 可以在 [HoTT-coqex](https://github.com/ezyang/HoTT-coqex) 存储库中找到解决方案和更多练习。我完成了所有非平凡的同伦特定练习，并略过了一些更标准的类型理论练习（这些并不真正是同伦特定的）。有些解决方案实在太糟糕了，需要一些改进。
 
 ```
 Require Import HoTT.
@@ -107,7 +100,6 @@ Section ex_1_6.
                         (g : forall (x : A) (y : B), C (mymkprod x y)) (x : myprod A B) : C x := admit.
   Goal forall C g a b, myprod_ind C g (mymkprod a b) = g a b. Admitted.
 End ex_1_6.
-
 ```
 
 实际上，我撒了个谎。我还没有证明练习 1.6 中的最后一个目标；我的困难在于我不知道如何让函数外延性计算，但我确信这是一些简单的事情...

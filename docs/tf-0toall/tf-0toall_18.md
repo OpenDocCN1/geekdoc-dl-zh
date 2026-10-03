@@ -1,8 +1,7 @@
-# 实验 07.2 线性回归无最小最大值
 
 # 实验 07.2 线性回归无最小最大值
 
-```
+```python
 import tensorflow as tf
 import numpy as np
 tf.set_random_seed(777)  # for reproducibility
@@ -45,7 +44,9 @@ for step in range(101):
     cost_val, hy_val, _ = sess.run(
         [cost, hypothesis, train], feed_dict={X: x_data, Y: y_data})
     print(step, "Cost: ", cost_val, "\nPrediction:\n", hy_val)
+```
 
+```python
 '''
 0 Cost:  2.45533e+12
 Prediction:
@@ -117,5 +118,5 @@ Prediction:
  [ nan]
  [ nan]
  [ nan]]
-''' 
+'''
 ```

@@ -1,3 +1,4 @@
+
 # [信息图表]数据清理清单
 
 > 原文：<https://web.archive.org/web/20220627024316/https://www.datacamp.com/blog/infographic-data-cleaning-checklist>

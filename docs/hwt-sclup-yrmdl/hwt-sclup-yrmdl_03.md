@@ -1,20 +1,22 @@
+
 # 如何思考 TPU
 
 > 原文：[`jax-ml.github.io/scaling-book/tpus`](https://jax-ml.github.io/scaling-book/tpus)
 
 《如何扩展您的模型》第二部分（第一部分：屋顶线 | 第三部分：分片](../sharding))
 
-这一部分全部关于 TPU 的工作原理，它们如何相互连接以实现多芯片训练和推理，以及这对我们最喜欢的算法性能的影响。甚至对 GPU 用户也有一些很好的内容！  ### 内容
+这一部分全部关于 TPU 的工作原理，它们如何相互连接以实现多芯片训练和推理，以及这对我们最喜欢的算法性能的影响。甚至对 GPU 用户也有一些很好的内容！
 
-什么是 TPU？TPU 网络关键要点
+## 内容
 
-+   TPU 规格
-
-练习题附录
-
-+   附录 A：更多关于 TPU 内部的信息
-
-+   附录 B：脉冲阵列是如何工作的？
+- 什么是 TPU？
+- TPU 网络
+- 关键要点
+- TPU 规格
+- 练习题
+- 附录
+  - 附录 A：更多关于 TPU 内部的信息
+  - 附录 B：脉冲阵列是如何工作的？
 
 您也许还会喜欢阅读关于 NVIDIA GPU 的新第十二部分！
 
@@ -28,25 +30,19 @@
 
 您可以将 TensorCore 视为一个非常好的矩阵乘法机器，但它还有一些值得注意的其他功能。TensorCore 有三个关键单元：
 
-+   **MXU**（矩阵乘法单元）是 TensorCore 的核心。对于大多数 TPU 代系，它每 8 个周期使用脉冲阵列执行一次`bfloat16[8,128] @ bf16[128,128] -> f32[8,128]`矩阵乘法[d-footnote]TPU v6e（Trillium）有一个 256x256 的 MXU，而所有之前的代系都使用 128x128。附录 B 提供了详细信息。
-
-    +   这是在 TPU v5e 上，每个 MXU 在 1.5GHz 时大约有`5e13` bf16 FLOPs/s。大多数 TensorCore 有 2 个或 4 个 MXU，所以例如，TPU v5e 的总 bf16 FLOPs/s 是`2e14`。
-
-    +   TPU 还支持具有更高吞吐量的低精度矩阵乘法（例如，每个 TPU v5e 芯片可以执行`4e14` int8 OPs/s）。
-
-+   **VPU**（向量处理单元）执行一般的数学运算，如 ReLU 激活或向量之间的逐点加法或乘法。这里也执行归约（求和）。附录 A 提供了更多细节。
-
-+   **VMEM**（向量内存）是位于 TensorCore 内部的片上缓存，靠近计算单元。它比 HBM（例如，TPU v5e 上的 128 MiB）小得多，但与 MXU 的带宽要高得多。VMEM 在 CPU 上类似于 L1/L2 缓存，但更大，且由程序员控制。在 TensorCore 对 HBM 中的数据进行任何计算之前，需要将数据复制到 VMEM 中。
+- **MXU**（矩阵乘法单元）是 TensorCore 的核心。对于大多数 TPU 代系，它每 8 个周期使用脉冲阵列执行一次`bfloat16[8,128] @ bf16[128,128] -> f32[8,128]`矩阵乘法[d-footnote]TPU v6e（Trillium）有一个 256x256 的 MXU，而所有之前的代系都使用 128x128。附录 B 提供了详细信息。
+  - 这是在 TPU v5e 上，每个 MXU 在 1.5GHz 时大约有`5e13` bf16 FLOPs/s。大多数 TensorCore 有 2 个或 4 个 MXU，所以例如，TPU v5e 的总 bf16 FLOPs/s 是`2e14`。
+  - TPU 还支持具有更高吞吐量的低精度矩阵乘法（例如，每个 TPU v5e 芯片可以执行`4e14` int8 OPs/s）。
+- **VPU**（向量处理单元）执行一般的数学运算，如 ReLU 激活或向量之间的逐点加法或乘法。这里也执行归约（求和）。附录 A 提供了更多细节。
+- **VMEM**（向量内存）是位于 TensorCore 内部的片上缓存，靠近计算单元。它比 HBM（例如，TPU v5e 上的 128 MiB）小得多，但与 MXU 的带宽要高得多。VMEM 在 CPU 上类似于 L1/L2 缓存，但更大，且由程序员控制。在 TensorCore 对 HBM 中的数据进行任何计算之前，需要将数据复制到 VMEM 中。
 
 **TPU 在矩阵乘法方面非常非常快**。这主要是它们所做的事情，而且做得很好。[TPU v5p](https://cloud.google.com/tpu/docs/v5p#system_architecture)，迄今为止最强大的 TPU 之一，可以做到`2.5e14` bf16 FLOPs/秒/核心或`5e14` bf16 FLOPs/秒/芯片。一个包含 8960 个芯片的单个 pod 可以做到 4 exaflops/秒。这**非常多**。这是世界上最强大的超级计算机之一。而且谷歌拥有很多这样的超级计算机。TPU 及其特定的收缩阵列之所以如此强大的硬件加速器，是因为矩阵乘法是少数几个使用$O(n³)$计算用于$O(n²)$字节的算法之一。这使得普通的 ALU 很容易因为计算而成为瓶颈，而不是因为内存带宽。
 
 上面的图还包含了一些其他组件，如 SMEM 和标量单元，它们用于控制流处理，并在附录 A 中简要讨论，但不是理解的关键。另一方面，HBM 很重要且相对简单：
 
-+   **HBM**（高带宽内存）是一大块快速内存，用于存储 TensorCore 使用的张量。HBM 通常具有数十 GB 的容量（例如，[TPU v5e 具有 16GiB 的 HBM](https://cloud.google.com/tpu/docs/v5e#system_architecture)）。
-
-    +   当需要用于计算时，张量会通过 VMEM（见下文）从 HBM 流出到 MXU，并将结果从 VMEM 写回到 HBM。
-
-    +   HBM 和 TensorCore（通过 VMEM）之间的带宽称为“HBM 带宽”（通常约为 1-2TB/秒），限制了内存密集型工作负载中计算的执行速度。
+- **HBM**（高带宽内存）是一大块快速内存，用于存储 TensorCore 使用的张量。HBM 通常具有数十 GB 的容量（例如，[TPU v5e 具有 16GiB 的 HBM](https://cloud.google.com/tpu/docs/v5e#system_architecture)）。
+  - 当需要用于计算时，张量会通过 VMEM（见下文）从 HBM 流出到 MXU，并将结果从 VMEM 写回到 HBM。
+  - HBM 和 TensorCore（通过 VMEM）之间的带宽称为“HBM 带宽”（通常约为 1-2TB/秒），限制了内存密集型工作负载中计算的执行速度。
 
 **一般来说，所有 TPU 操作都是流水线和重叠的**。为了执行矩阵乘法 $X \cdot A \to Y$，TPU 首先需要将矩阵$A$和$X$的块从 HBM 复制到 VMEM，然后将其加载到 MXU 中，MXU 乘以 8x128（对于$X$）和 128x128（对于$A$）的块，然后将结果分块复制回 HBM。为了高效地执行此操作，矩阵乘法是流水线的，因此 VMEM 的复制与 MXU 的工作重叠。这允许 MXU 继续工作，而不是等待内存传输，使矩阵乘法计算密集型，而不是内存密集型。
 
@@ -74,19 +70,19 @@
 
 **PCIe bandwidth is limited:** Like the HBM $\leftrightarrow$ VMEM link, the CPU $\leftrightarrow$ HBM PCIe connection has a specific bandwidth that limits how quickly you can load from host memory to HBM or vice-versa. PCIe bandwidth for TPU v4 is 16GB / second each way, for example, so close to 100x slower than HBM. We *can* load/offload data into the host (CPU) RAM, but not very quickly.
 
-## TPU Networking
+## TPU 网络
 
-**Chips are connected to each other through the ICI network in a Pod**. In older generations (TPU v2 and TPU v3), inference chips (e.g., TPU v5e), and Trilium (TPU v6e), ICI (“inter-chip interconnects”) connects the 4 nearest neighbors (with edge links to form a 2D torus). TPU v4 and TPU v5p are connected to the nearest 6 neighbors (forming a 3D torus). Note these connections do **not** go through their hosts, they are direct links between chips.
+**芯片通过 ICI 网络在 Pod 中相互连接**。在较老的代系（TPU v2 和 TPU v3）、推理芯片（例如 TPU v5e）和 Trilium（TPU v6e）中，ICI（“芯片间互连”）连接最近的 4 个邻居（带有边缘链接以形成 2D 环面）。TPU v4 和 TPU v5p 连接到最近的 6 个邻居（形成 3D 环面）。请注意，这些连接**不**经过它们的主机，它们是芯片之间的直接链接。
 
 <picture>![](img/21dc55aa413e6c367cb42ca95fc9e021.png)</picture>
 
-The toroidal structure reduces the maximum distance between any two nodes from $N$ to $N / 2$, making communication much faster. TPUs also have a “twisted torus” configuration that wraps the torus in a Mobius-strip like topology to further reduce the average distance between nodes.
+环形结构将任意两个节点之间的最大距离从$N$减少到$N / 2$，使通信更快。TPU 还具有“扭曲环面”配置，以莫比乌斯带状的拓扑结构包裹环面，进一步减少节点之间的平均距离。
 
-**TPU pods (connected by ICI) can get really big:** the maximum pod size (called a **superpod**) is `16x16x16` for TPU v4 and `16x20x28` for TPU v5p. These large pods are composed of reconfigurable cubes of `4x4x4` chips connected by [optical wraparound links](https://arxiv.org/pdf/2208.10041)光交换机只是一个具有相同 ICI 带宽的可重构连接。它只是让我们在保持环绕链路的同时连接立方体。 that we can reconfigure to connect very large topologies.
+**TPU pod（通过 ICI 连接）可以变得非常大：** 最大 pod 大小（称为**超级 pod**）对于 TPU v4 是`16x16x16`，对于 TPU v5p 是`16x20x28`。这些大型 pod 由`4x4x4`芯片的可重构立方体组成，通过[光学环绕链接](https://arxiv.org/pdf/2208.10041)连接。光交换机只是一个具有相同 ICI 带宽的可重构连接。它只是让我们在保持环绕链路的同时连接立方体。
 
 <picture>![](img/8d1976749995c1c2bc3a18557adf5d79.png)</picture>
 
-Smaller topologies (e.g. `2x2x1`, `2x2x2`) can also be requested, albeit with no wraparounds. This is an important caveat, since it typically doubles the time of most communication. Any multiple of a full cube (e.g. `4x4x4` or `4x4x8`) will have wraparounds provided by the optical switches.请注意，`2x2x4` 不会有任何环绕，因为它们由仅在完整立方体上可用的光交换机提供。然而，TPU v5e 8x16 由于不使用可重构光网络，因此在较长的轴上仍然会有环绕。
+也可以请求较小的拓扑结构（例如`2x2x1`、`2x2x2`），但没有环绕。这是一个重要的注意事项，因为它通常会使大多数通信的时间加倍。任何完整立方体的倍数（例如`4x4x4`或`4x4x8`）都将具有由光交换机提供的环绕。请注意，`2x2x4`不会有任何环绕，因为它们由仅在完整立方体上可用的光交换机提供。然而，TPU v5e 8x16 由于不使用可重构光网络，因此在较长的轴上仍然会有环绕。
 
 <picture>![](img/ec19d5411f77eafe49bf98afa5089155.png)</picture>
 
@@ -94,15 +90,13 @@ TPU v5e 和 Trillium pod 由一个`16x16`的二维环面组成，沿任何 16 �
 
 <picture>![](img/63bc1d21441e76af6ec6d38f0e1eebe5.png)</picture>
 
-**这种近邻连接是 TPU 和 GPU 之间的一个关键区别**。GPU 通过一系列交换机连接，这些交换机近似于每个 GPU 之间的点对点连接，而不是像 TPU 那样使用本地连接。通常，节点内的 GPU（H100 有 8 个 GPU 或 B200 NVL72 多达 72 个 GPU）是直接连接的，而较大的拓扑结构需要每个 GPU 之间有 O(log(N))跳。一方面，这意味着 GPU 可以在少量跳数内发送任意数据。另一方面，TPU 的成本大大降低（因为 NVLink 交换机很贵），连接起来更简单，并且可以扩展到更大的拓扑结构，因为每个设备的链接数和带宽是恒定的。更多信息这里。
+**这种近邻连接是 TPU 和 GPU 之间的一个关键区别**。GPU 通过一系列交换机连接，这些交换机近似于每个 GPU 之间的点对点连接，而不是像 TPU 那样使用本地连接。通常，节点内的 GPU（H100 有 8 个 GPU 或 B200 NVL72 多达 72 个 GPU）是直接连接的，而较大的拓扑结构需要每个 GPU 之间有 O(log(N))跳。一方面，这意味着 GPU 可以在少量跳数内发送任意数据。另一方面，TPU 的成本大大降低（因为 NVLink 交换机很贵），连接起来更简单，并且可以扩展到更大的拓扑结构，因为每个设备的链接数和带宽是恒定的。更多信息[这里](https://jax-ml.github.io/scaling-book/tpus)。
 
 **相对于 DCN，ICI 非常快，但仍然比 HBM 带宽慢**。例如，一个[TPU v5p](https://cloud.google.com/tpu/docs/v5p#system_architecture)具有：
 
-+   每个芯片的 HBM 带宽为`2.5e12`字节/秒（2.5 TB/秒）。
-
-+   每个轴的 ICI 带宽为`9e10`字节/秒（90 GB/秒），每个芯片有 3 个轴。上面的页面列出了 100 GB/秒的带宽，这与这里列出的略有不同。TPU ICI 链接的带宽根据执行的操作而略有不同。您通常可以放心使用本文档中的数字。
-
-+   每个 TPU 的 DCN（出口）带宽为`6.25e9`字节/秒（6.25 GB/秒）（通过每个主机上的 1-2 个 NIC）。TPU v6e 有`12.5e9`字节/秒，v5e 有`3.125e9`字节/秒。
+- 每个芯片的 HBM 带宽为`2.5e12`字节/秒（2.5 TB/秒）。
+- 每个轴的 ICI 带宽为`9e10`字节/秒（90 GB/秒），每个芯片有 3 个轴。上面的页面列出了 100 GB/秒的带宽，这与这里列出的略有不同。TPU ICI 链接的带宽根据执行的操作而略有不同。您通常可以放心使用本文档中的数字。
+- 每个 TPU 的 DCN（出口）带宽为`6.25e9`字节/秒（6.25 GB/秒）（通过每个主机上的 1-2 个 NIC）。TPU v6e 有`12.5e9`字节/秒，v5e 有`3.125e9`字节/秒。
 
 这意味着当我们跨多个芯片分割模型时，我们需要小心避免使用较慢的跨设备通信来瓶颈 MXU。
 
@@ -110,27 +104,22 @@ TPU v5e 和 Trillium pod 由一个`16x16`的二维环面组成，沿任何 16 �
 
 ## 关键要点
 
-+   TPUs（张量处理单元）简单，在大多数情况下可以将其视为连接到内存（超级快速）的矩阵乘法单元，其他芯片通过 ICI（相当快），数据中心的其他部分通过 DCN（稍微快一些）。
+- TPUs（张量处理单元）简单，在大多数情况下可以将其视为连接到内存（超级快速）的矩阵乘法单元，其他芯片通过 ICI（相当快），数据中心的其他部分通过 DCN（稍微快一些）。
+- 通信速度受我们各种网络带宽的限制：
+  - HBM 带宽：TensorCore 与其相关 HBM 之间的带宽。
+  - ICI 带宽：TPU 芯片与其最近的 4 个或 6 个邻居之间的带宽。
+  - PCIe 带宽：CPU 主机与其相关托盘的芯片之间的带宽。
+  - DCN 带宽：多个 CPU 主机之间的带宽，通常是未通过 ICI 连接的主机。
+- **在一个切片内，TPU 仅通过 ICI 与其最近的邻居连接。** 这意味着切片中远离芯片之间的 ICI 通信需要先跳过中间的芯片。
+- **权重矩阵在两个维度上都需要填充到至少 128**（在 TPU v6 上为 256）以填充 MXU（实际上，较小的轴填充到 128）。
 
-+   通信速度受我们各种网络带宽的限制：
 
-    +   HBM 带宽：TensorCore 与其相关 HBM 之间的带宽。
 
-    +   ICI 带宽：TPU 芯片与其最近的 4 个或 6 个邻居之间的带宽。
+**低精度矩阵乘法通常更快。** 对于支持它的几代 TPU，TPU 可以以大约 2x/4x 的速度比 `bfloat16` FLOPs 执行 `int8` 或 `int4` FLOPs。VPU 操作仍在 `fp32` 下执行。
 
-    +   PCIe 带宽：CPU 主机与其相关托盘的芯片之间的带宽。
+为了避免 TPU 计算单元的瓶颈，我们需要**确保每个通道的通信量与其速度成比例**。
 
-    +   DCN 带宽：多个 CPU 主机之间的带宽，通常是未通过 ICI 连接的主机。
-
-+   **在一个切片内，TPU 仅通过 ICI 与其最近的邻居连接。** 这意味着切片中远离芯片之间的 ICI 通信需要先跳过中间的芯片。
-
-+   **权重矩阵在两个维度上都需要填充到至少 128**（在 TPU v6 上为 256）以填充 MXU（实际上，较小的轴填充到 128）。
-
-+   **低精度矩阵乘法通常更快。** 对于支持它的几代 TPU，TPU 可以以大约 2x/4x 的速度比 bfloat16 FLOPs 执行 int8 或 int4 FLOPs。VPU 操作仍在 fp32 下执行。
-
-+   为了避免 TPU 计算单元的瓶颈，我们需要**确保每个通道的通信量与其速度成比例**。
-
-### TPU 规格
+## TPU 规格
 
 这里是我们芯片的一些具体数字：
 
@@ -160,7 +149,7 @@ PCIe 带宽通常是每个 TPU 大约`1.6e10`字节/秒（TPU v6e 为`3.2e10`）
 
 这些数字有点枯燥，但它们让你可以对模型性能做出基本的屋顶线估计。让我们解决几个问题来解释为什么这很有用。你将在第三部分看到更多示例。
 
-**问题 1 [LLM 延迟限制]：** 假设你想要从一个分布在 32 个 TPU v4p 上的 200B 参数模型中采样，该模型以 bf16 格式分割。将所有参数从 HBM 加载到阵列中需要多长时间？**提示：使用上面的数字**。
+**问题 1 [LLM 延迟限制]：** 假设你想要从一个分布在 32 个 TPU v4p 上的 200B 参数模型中采样，该模型以 `bf16` 格式分割。将所有参数从 HBM 加载到阵列中需要多长时间？**提示：使用上面的数字**。
 
 点击此处查看答案。
 
@@ -172,9 +161,9 @@ PCIe 带宽通常是每个 TPU 大约`1.6e10`字节/秒（TPU v6e 为`3.2e10`）
 
 点击此处查看答案。
 
-**答案：** 对于 TPU v5e，每个 pod 是`16x16`，每个主机是一个 4x2 的切片，因此我们有`16*16 / 8 = 32`个主机。对于 TPU v5e，每个 TPU 只有一个核心，所以我们有 256 个 TensorCores。总的 FLOPs/s 是`16*16*2e14 = 5.1e16`在 bfloat16 下。每个芯片有 16GB 的 HBM，所以那是`256 * 16 = 4TB`的内存。
+**答案：** 对于 TPU v5e，每个 pod 是`16x16`，每个主机是一个 4x2 的切片，因此我们有`16*16 / 8 = 32`个主机。对于 TPU v5e，每个 TPU 只有一个核心，所以我们有 256 个 TensorCores。总的 FLOPs/s 是`16*16*2e14 = 5.1e16`在 `bfloat16` 下。每个芯片有 16GB 的 HBM，所以那是`256 * 16 = 4TB`的内存。
 
-对于一个完整的 TPU v5p pod，我们有`16x20x28`个芯片，每个主机是 2x2x1，所以我们有`16*20*28 / 2*2 = 2,240`个主机。对于 TPU v5p，每个 TPU 有两个 TensorCores，所以我们有`8960 * 2 = 17,920`个核心。总的 FLOPs/s 是`8960 * 4.5e14 = 4e18`在 bfloat16 下。每个芯片有 96GB 的 HBM，所以那是`8960 * 96 = 860TB`的内存。
+对于一个完整的 TPU v5p pod，我们有`16x20x28`个芯片，每个主机是 2x2x1，所以我们有`16*20*28 / 2*2 = 2,240`个主机。对于 TPU v5p，每个 TPU 有两个 TensorCores，所以我们有`8960 * 2 = 17,920`个核心。总的 FLOPs/s 是`8960 * 4.5e14 = 4e18`在 `bfloat16` 下。每个芯片有 96GB 的 HBM，所以那是`8960 * 96 = 860TB`的内存。
 
 **问题 3 [PCIe 操作强度]：** 假设我们被迫将一个大的权重矩阵$A$（类型$\text{bfloat16}[D, F]$）和一个激活批$ x$（类型$\text{bfloat16}[B, D]$）存储在主机 DRAM 中，并想要对它们进行矩阵乘法。这是在单个主机上运行的，我们使用一个连接到它的单个 TPU v6e 芯片。你可以假设$B \ll D$，且$F = 4D$（我们将在未来的章节中看到为什么这些假设是合理的）。为了保持 PCIe 上的 FLOPs 限制，我们需要最小的批大小$B$是多少？假设 PCIe 带宽为 1.5e10 字节/秒。
 
@@ -188,11 +177,10 @@ PCIe 带宽通常是每个 TPU 大约`1.6e10`字节/秒（TPU v6e 为`3.2e10`）
 
 \[B > \frac{9.2 \times 10^{14}}{1.5 \times 10^{10}} \simeq 61{,}000\]
 
-**问题 4 [通用矩阵乘法延迟]：** 假设我们想要将大小为 int8[16384, 4096] 的权重矩阵与大小为 int8[B, 4096] 的激活矩阵相乘，其中 B 是某个未知的批量大小。假设我们从 1 个 TPUv5e 开始。
+**问题 4 [通用矩阵乘法延迟]：** 假设我们想要将大小为 `int8[16384, 4096]` 的权重矩阵与大小为 `int8[B, 4096]` 的激活矩阵相乘，其中 B 是某个未知的批量大小。假设我们从 1 个 TPUv5e 开始。
 
-1.  这个乘法作为 B 的函数将花费多长时间？*提示：计算从 HBM 加载数组所需的时间和实际乘法所需的时间可能会有所帮助。哪个是瓶颈？*
-
-1.  如果我们想在 VMEM 中运行这个操作，它将作为 B 的函数花费多长时间？
+1. 这个乘法作为 B 的函数将花费多长时间？*提示：计算从 HBM 加载数组所需的时间和实际乘法所需的时间可能会有所帮助。哪个是瓶颈？*
+2. 如果我们想在 VMEM 中运行这个操作，它将作为 B 的函数花费多长时间？
 
 点击此处查看答案。
 
@@ -206,9 +194,8 @@ PCIe 带宽通常是每个 TPU 大约`1.6e10`字节/秒（TPU v6e 为`3.2e10`）
 
 **问题 5 [ICI 带宽]:** 假设我们有一个 TPU v5e `4x4` 切片。假设我们想将类型为 `bfloat16[8, 128, 8192]` 的数组从 `TPU{0,0}` 发送到 `TPU{3, 3}`。假设 TPU v5e 的每跳延迟为 $1\mu s$。
 
-1.  首个字节何时到达目的地？
-
-1.  总传输需要多长时间？
+1. 首个字节何时到达目的地？
+2. 总传输需要多长时间？
 
 点击此处查看答案。
 
@@ -220,9 +207,8 @@ PCIe 带宽通常是每个 TPU 大约`1.6e10`字节/秒（TPU v6e 为`3.2e10`）
 
 **答案:** 让我们先概述一下我们必须执行的操作。我们的数组大约是 16GB。从上面的表格中可以看出，一个 TPU v5e 主机具有 4x2 的拓扑结构，因此一个 4x4 有 2 个主机，因此，由于我们的数组是均匀分片的，每个主机实际上包含数组的一半，即 8GB。我们需要将这些块全部复制到 TPU{0,0}，这给我们提供了两个选择：
 
-1.  我们可以复制 DCN，然后通过 PCIe 将整个未分片的数组加载到 HBM 中。
-
-1.  我们可以将我们的分片数组加载到相应的 TPU 上，然后在 ICI 上执行 gather 操作，然后在 TPU{0,0} 上执行矩阵乘法。
+1. 我们可以复制 DCN，然后通过 PCIe 将整个未分片的数组加载到 HBM 中。
+2. 我们可以将我们的分片数组加载到相应的 TPU 上，然后在 ICI 上执行 gather 操作，然后在 TPU{0,0} 上执行矩阵乘法。
 
 应该很明显，选项 (2) 更好。DCN 相比 ICI 较慢，我们更愿意通过多个 PCIe 链路加载一个大数组，而不是仅仅通过几个（主机 0 上的 8 个）。以下是系统部分图示。如上所述，请注意，TPU 通过 ICI 连接到其邻居（甚至跨主机），所有 TPU 都通过 PCIe 连接到其主机 CPU，主机通过 DCN 连接。
 
@@ -232,13 +218,10 @@ PCIe 带宽通常是每个 TPU 大约`1.6e10`字节/秒（TPU v6e 为`3.2e10`）
 
 现在我们来计算每个部分将花费多长时间：
 
-1.  **PCIe load**: 我们通过 16 个 PCIe 链路加载 16GB 的数据块，每个链路具有 `1.5e10` 字节/秒的带宽。因此，这将花费大约 66ms。
-
-1.  **ICI copy:** 每个 TPU 现在拥有我们数组的 1GB。我们的 ICI 带宽是每链路每秒 9e10 字节 * 双向，你将从上面的图中注意到，在 TPU v5e 的 4 个 ICI 链路中只有 2 个在此拓扑结构中用于 TPU{0,0}。由于 TPU{0,0} 需要在两个轴上以 `4.5e10` 字节/链路/秒的速度接收总共 15GB 的数据，我们可以将时间下限设定为 `15e9 / (4.5e10 * 2) = 167ms`。实际上，这可能无法实现，因为负载非常不均匀，但可能在大约 2 倍的范围内。正如你在第二部分中看到的，执行完整的 AllGather 也大约需要 `16e9 / (4.5e10 * 2)`，因此这接近最优。
-
-1.  **HBM $\rightarrow$ MXU load:** 为了执行我们的最终矩阵乘法，我们需要将这些 16e9 字节加上 bf16[8, 128 * 1024] 数组（另外 2MB，因此可以忽略不计）通过 HBM 带宽加载到 MXU，这将花费 `16e9 / 8.1e11 = 19ms`。
-
-1.  **FLOPs:** 我们总共执行了 \(2 \cdot 8 \cdot 128 \cdot 1024 \cdot 128 \cdot 1024 = 2.7 \times 10^{11}\) FLOPs，由于我们每秒可以执行 `1.97e14` bf16 FLOPs，因此我们得到 1.3ms。
+1. **PCIe load**: 我们通过 16 个 PCIe 链路加载 16GB 的数据块，每个链路具有 `1.5e10` 字节/秒的带宽。因此，这将花费大约 66ms。
+2. **ICI copy:** 每个 TPU 现在拥有我们数组的 1GB。我们的 ICI 带宽是每链路每秒 9e10 字节 * 双向，你将从上面的图中注意到，在 TPU v5e 的 4 个 ICI 链路中只有 2 个在此拓扑结构中用于 TPU{0,0}。由于 TPU{0,0} 需要在两个轴上以 `4.5e10` 字节/链路/秒的速度接收总共 15GB 的数据，我们可以将时间下限设定为 `15e9 / (4.5e10 * 2) = 167ms`。实际上，这可能无法实现，因为负载非常不均匀，但可能在大约 2 倍的范围内。正如你在第二部分中看到的，执行完整的 AllGather 也大约需要 `16e9 / (4.5e10 * 2)`，因此这接近最优。
+3. **HBM $\rightarrow$ MXU load:** 为了执行我们的最终矩阵乘法，我们需要将这些 16e9 字节加上 `bf16[8, 128 * 1024]` 数组（另外 2MB，因此可以忽略不计）通过 HBM 带宽加载到 MXU，这将花费 `16e9 / 8.1e11 = 19ms`。
+4. **FLOPs:** 我们总共执行了 \(2 \cdot 8 \cdot 128 \cdot 1024 \cdot 128 \cdot 1024 = 2.7 \times 10^{11}\) FLOPs，由于我们每秒可以执行 `1.97e14` bf16 FLOPs，因此我们得到 1.3ms。
 
 总时间的上界是所有这些时间的总和，但由于 TPU 通常可以重叠这些操作，我们可以将其视为一个瓶颈由最慢的部分决定的流水线问题。假设这是真的，那么答案大约是 150-200ms。
 
@@ -252,13 +235,13 @@ PCIe 带宽通常是每个 TPU 大约`1.6e10`字节/秒（TPU v6e 为`3.2e10`）
 
 ### VPU
 
-VPU 是 TPU 的向量算术核心。VPU 由一个二维 SIMD 向量机（**VPU**）组成，执行逐元素算术运算，如 vadd（向量加法）或 vmax（逐元素最大值），以及一组称为 **VREGs** 的向量寄存器，这些寄存器用于存储 VPU 和 MXU 的数据。
+VPU 是 TPU 的向量算术核心。VPU 由一个二维 SIMD 向量机（**VPU**）组成，执行逐元素算术运算，如 `vadd`（向量加法）或 `vmax`（逐元素最大值），以及一组称为 **VREGs** 的向量寄存器，这些寄存器用于存储 VPU 和 MXU 的数据。
 
 **VREGs:** 每个 TPU v5p 核心有 64 个 32 位 VREGs（TPU v4 中有 32 个），总共约为 `64 * 8 * 128 * 4 = 256kB` 的 VREG 内存每个核心（或整个芯片的两倍，因为我们有两个核心）。TPU v5p 每个周期可以从 VMEM 加载 3 个寄存器，并每个周期写入 1 个寄存器到 VMEM。
 
-**VPU：** VPU 是一个形状为 `(8, 128)` 的二维向量算术单元，其中 128 维度被称为通道轴，8 维度被称为子通道轴。v5 上的每个 (通道，子通道) 对包含 4 个标准浮点 ALU，它们彼此独立。VPU 在其每个 ALU 中执行大多数算术指令（如 vadd 或向量加）每个周期一次，延迟为 2 个周期，因此例如在 v5 中，你可以在每个周期内将来自 VREG 的 4 对 f32 值相加。一个典型的 VPU 指令可能看起来像 `{v2 = vadd.8x128.f32 v0, v1}`，其中 v0 和 v1 是输入 VREG，v2 是输出 VREG。
+**VPU：** VPU 是一个形状为 `(8, 128)` 的二维向量算术单元，其中 128 维度被称为通道轴，8 维度被称为子通道轴。v5 上的每个 (通道，子通道) 对包含 4 个标准浮点 ALU，它们彼此独立。VPU 在其每个 ALU 中执行大多数算术指令（如 `vadd` 或向量加）每个周期一次，延迟为 2 个周期，因此例如在 v5 中，你可以在每个周期内将来自 VREG 的 4 对 `f32` 值相加。一个典型的 VPU 指令可能看起来像 `{v2 = vadd.8x128.f32 v0, v1}`，其中 `v0` 和 `v1` 是输入 VREG，`v2` 是输出 VREG。
 
-所有通道和子通道在每个周期都以纯 SIMD 方式执行相同的程序，但每个 ALU 可以执行不同的操作。因此，例如，我们可以在单个周期内处理 1 个 vadd 和 1 个 vsub，每个操作都作用于两个完整的 VREG，并将输出写入第三个。
+所有通道和子通道在每个周期都以纯 SIMD 方式执行相同的程序，但每个 ALU 可以执行不同的操作。因此，例如，我们可以在单个周期内处理 1 个 `vadd` 和 1 个 `vsub`，每个操作都作用于两个完整的 VREG，并将输出写入第三个。
 
 **快速问答 [计算 VPU 吞吐量]：** 使用上述信息，计算 TPU v5p 可以执行多少向量 FLOPs/s。TPU v5p 的时钟速度约为 1.75GHz。
 
@@ -272,6 +255,8 @@ VPU 是 TPU 的向量算术核心。VPU 由一个二维 SIMD 向量机（**VPU**
 
 **与 GPU 的比较：** 对于熟悉 NVIDIA GPU 的人来说，VPU 中的每个 ALU 都类似于一个 CUDA 核心，而单个 VPU 通道类似于“Warp Scheduler”，即通常执行 SIMD 算术的 32 个 CUDA 核心集。通道内的减少相对容易，但如果我们需要跨通道，我们需要通过 VMEM/XLU/SMEM 进行转换，这要慢得多。有关更多详细信息，请参阅 GPU 部分。
 
+
+
 ### 标量核心
 
 标量核心是 TPU 的控制单元。它获取和调度所有指令，并执行从 HBM 到 VMEM 的传输，并且可以编程以执行标量元数据工作。由于标量核心是单线程的，这种做法的一个副作用是，TPU 的每个核心在每个周期只能创建一个 DMA 请求。
@@ -280,11 +265,10 @@ VPU 是 TPU 的向量算术核心。VPU 由一个二维 SIMD 向量机（**VPU**
 
 ### 附录 B：收缩阵列是如何工作的？
 
-TPU MXU 的核心是一个 `128x128` 的收缩阵列（在 TPU v6e 上为 `256x256`）。当完全饱和时，收缩阵列可以在 8 个时钟周期内执行一次 `bfloat16[8,128] @ bf16[128x128] -> f32[8,128]`如果你不熟悉这种表示法，它意味着：使用 bfloat16 元素乘以 `8x128` 矩阵和 `128x128` 矩阵，并将结果存储在 `8x128` 矩阵中，该矩阵具有 float32 元素。 乘法。
+TPU MXU 的核心是一个 `128x128` 的收缩阵列（在 TPU v6e 上为 `256x256`）。当完全饱和时，收缩阵列可以在 8 个时钟周期内执行一次 `bfloat16[8,128] @ bf16[128x128] -> f32[8,128]`。如果你不熟悉这种表示法，它意味着：使用 bfloat16 元素乘以 `8x128` 矩阵和 `128x128` 矩阵，并将结果存储在 `8x128` 矩阵中，该矩阵具有 float32 元素。
 
-+   在其核心，收缩阵列是一个 2D `128x128` (`=16,384`) 的 ALU 网格，每个 ALU 都能执行乘加操作。
-
-+   权重（**W**，`128x128` 输入）从上方传递下来（称为 RHS），而输入（**X**，`8x128` 输入）从左侧传入（称为 LHS）。
+- 在其核心，收缩阵列是一个 2D `128x128`（`=16,384`）的 ALU 网格，每个 ALU 都能执行乘加操作。
+- 权重（`W`，`128x128` 输入）从上方传递下来（称为 RHS），而输入（`X`，`8x128` 输入）从左侧传入（称为 LHS）。
 
 这里是乘以一组权重（蓝色）和一组激活（绿色）的简化动画。你会注意到权重（RHS）首先部分加载，呈对角线，然后激活也以对角线方式输入。在每个下面的帧中，我们乘以所有重叠的绿色和蓝色单元，将任何从上方传递下来的残留结果相加，然后将结果依次传递给下一个单元。
 
@@ -300,15 +284,17 @@ TPU MXU 的核心是一个 `128x128` 的收缩阵列（在 TPU v6e 上为 `256x2
 
 在权重（RHS）和激活（LHS）加载时，存在一个初始的流水线气泡。在那之后，新的输入和权重可以加载而无需额外的气泡。
 
-这里是一个 bf16[2, 3] x bf16[3, 3] 矩阵乘法的糟糕动画，你可以想象成是一个 2x3 权重矩阵与批次大小为 3 的输入激活的 matmul。这与前面的幻灯片相比是旋转的，输入流向右侧而不是向下，但你可以大致看到结构。
+这里是一个 `bf16[2, 3] x bf16[3, 3]` 矩阵乘法的糟糕动画，你可以想象成是一个 `2x3` 权重矩阵与批次大小为 3 的输入激活的 matmul。这与前面的幻灯片相比是旋转的，输入流向右侧而不是向下，但你可以大致看到结构。
 
 ![图片](img/12d0d3e9bcd5de21c0f45bdd109e840c.png)
 
-我们可以有效地流水线化这个过程，以在不产生太大的流水线气泡的情况下乘以大型矩阵。换句话说，我们的矩阵的形状必须大于 MXU 的边长维度，MXU 通常是 128x128。一些 TPU（自 TPU v3 以来）有多个 MXU，TPU v3 为 2 个，TPU v4/5 为 4 个，因此我们需要确保分块维度大于 128 乘以 MXU 的数量。[这里有一个动画演示这个概念](https://www.youtube.com/watch?v=sJltBQ4MOHA)。
+我们可以有效地流水线化这个过程，以在不产生太大的流水线气泡的情况下乘以大型矩阵。换句话说，我们的矩阵的形状必须大于 MXU 的边长维度，MXU 通常是 `128x128`。一些 TPU（自 TPU v3 以来）有多个 MXU，TPU v3 为 2 个，TPU v4/5 为 4 个，因此我们需要确保分块维度大于 128 乘以 MXU 的数量。[这里有一个动画演示这个概念](https://www.youtube.com/watch?v=sJltBQ4MOHA)。
 
 Trillium (TPU v6e) 拥有 `256x256` 的收缩阵列，这意味着它可以每周期执行 4 倍的 FLOPs。这也意味着您的张量维度需要是两倍大，才能充分利用 MXU。
 
-[这篇博客文章](https://fleetwood.dev/posts/domain-specific-architectures#google-tpu) 有一个关于固定权重矩阵的收缩阵列乘法的另一个优秀动画。  ### 杂项
+[这篇博客文章](https://fleetwood.dev/posts/domain-specific-architectures#google-tpu) 有一个关于固定权重矩阵的收缩阵列乘法的另一个优秀动画。
+
+### 杂项
 
 ^*在 Google DeepMind 完成的工作，现在在 MatX。
 
@@ -317,13 +303,13 @@ Trillium (TPU v6e) 拥有 `256x256` 的收缩阵列，这意味着它可以每�
 在学术环境中进行归属引用时，请将此作品引用如下：
 
 ```py
- Austin et al., "How to Scale Your Model", Google DeepMind, online, 2025. 
+Austin et al., "How to Scale Your Model", Google DeepMind, online, 2025.
 ```
 
 或者作为 BibTeX 条目：
 
 ```py
- @article{scaling-book,
+@article{scaling-book,
       title = {How to Scale Your Model},
       author = {Austin, Jacob and Douglas, Sholto and Frostig, Roy and Levskaya, Anselm and Chen, Charlie and Vikram, Sharad
       and Lebron, Federico and Choy, Peter and Ramasesh, Vinay and Webson, Albert and Pope, Reiner},
@@ -331,5 +317,5 @@ Trillium (TPU v6e) 拥有 `256x256` 的收缩阵列，这意味着它可以每�
       howpublished = {Online},
       note = {Retrieved from https://jax-ml.github.io/scaling-book/},
       year = {2025}
-    } 
-``` 
+}
+```

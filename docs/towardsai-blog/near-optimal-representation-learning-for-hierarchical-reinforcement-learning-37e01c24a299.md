@@ -1,3 +1,4 @@
+
 # 用于分层强化学习的近似最优表示学习
 
 > 原文：<https://pub.towardsai.net/near-optimal-representation-learning-for-hierarchical-reinforcement-learning-37e01c24a299?source=collection_archive---------0----------------------->
@@ -51,8 +52,11 @@
 我们没有在这里证明这种说法，因为论文提供的详细证明相当简洁，但仍然需要两页以上。在这里，我们将解决上面使用的那些符号和术语，稍后我们将对此声明提出一些见解:
 
 *   *f* 是我们在*之前讨论过的表征学习函数。φ* 是一个辅助的逆目标模型，旨在预测哪个目标会导致*ψ*产生一个策略*\ tildeπ=ψ(s，g)* 诱导后续分配*p _ { \ tildeπ}(s_{t+k}|sₜ)*类似于 *P_π(s_{t+k}|sₜ)* 对于*k∈【1，c】*。正如我们将很快看到的，f 和φ*都通过最小化等式 2 来优化。*
+
 *   我们通过权重 *wₖ=1* 对 *k < c* 和 wₖ=(1-γ)^{-1} fo*r k*=*c .*对分布之间的 KL 散度进行加权。我们进一步将 *\bar w* 表示为在 *c* 步 *∑w_{1:c}* 上贴现的 *w* 之和，这将所有权重归一化，以便它们被加和为一。
+
 *   作者将 *K* 解释为联合分布*P(state = s ')P(repr = Z | state = s ')=ρ(s ')(exp(-D(f(s ')，z))/Z)* 的条件*P(state = s ')*Z*。这样，我们可以把 *P(repr=z|stat=s')* 看成一个输入 logits *-D(f(s ')，z)的玻尔兹曼分布。*正如我们将在后面看到的，通过以这种方式设计 *K* ，我们可以将表示学习与 [MINE](https://xlnwel.github.io/blog/representation%20learning/MINE/) 对齐，并且基于[概率图形模型](https://xlnwel.github.io/blog/reinforcement%20learning/PGM/)给出更好的解释。*
+
 *   *ψ*的次最优性根据状态值测量使用策略*ψ*相对于最优策略的损失。形式上定义为最优策略π*与π^{hier}通过*ψ*学习到的分层策略之间的最大值差，即，
 
 ![](img/1f3b5d0cf25b74435dc4ceae606066f9.png)

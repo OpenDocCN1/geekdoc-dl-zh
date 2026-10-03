@@ -1,3 +1,5 @@
+
+
 # 削弱民主的人工智能“牧羊人”
 
 > 原文：<https://pub.towardsai.net/the-ai-shepherds-that-weaken-democracy-c8af4c91b671?source=collection_archive---------1----------------------->

@@ -1,70 +1,71 @@
-# 自动微分第 2 部分:使用微图形实现
+
+# 自动微分第 2 部分：使用微图形实现
 
 > 原文：<https://pyimagesearch.com/2022/12/26/automatic-differentiation-part-2-implementation-using-micrograd/>
 
-* * *
+---
 
-## **目录**
+## 目录
 
-* * *
+---
 
-## [**自动微分第二部分:使用微克实现**](#TOC)
+## 自动微分第二部分：使用微克实现
 
 在本教程中，您将学习如何在名为`micrograd`的 Python 包的帮助下进行自动微分。
 
-本课是关于 **Autodiff 101 的两部分系列的最后一课——从头开始理解自动区分**:
+本课是关于 **Autodiff 101 的两部分系列的最后一课——从头开始理解自动区分**：
 
-1.  [*自动微分第一部分:理解数学*](https://pyimg.co/pyxml)
-2.  [***自动微分第二部分:使用微克实现***](https://pyimg.co/ra6ow) **(今日教程)**
+1. [自动微分第一部分：理解数学](https://pyimg.co/pyxml)
+2. [自动微分第二部分：使用微克实现](https://pyimg.co/ra6ow)（今日教程）
 
 **要学习如何使用 Python 实现自动微分，*继续阅读即可。***
 
-* * *
+---
 
-## [**自动微分第二部分:使用微克实现**](#TOC)
+## 自动微分第二部分：使用微克实现
 
-* * *
+---
 
-### [**简介**](#TOC)
+### 简介
 
-* * *
+---
 
-#### [**什么是神经网络？**](#TOC)
+#### 什么是神经网络？
 
-神经网络是我们大脑的数学抽象(至少，它是这样开始的)。该系统由许多可学习的旋钮(权重和偏差)和一个简单的操作(点积)组成。神经网络接受输入，并使用一个目标函数，我们需要通过旋转旋钮来优化该函数。调谐旋钮的最佳方式是使用目标函数相对于所有单个旋钮的梯度作为信号。
+神经网络是我们大脑的数学抽象（至少，它是这样开始的）。该系统由许多可学习的旋钮（权重和偏差）和一个简单的操作（点积）组成。神经网络接受输入，并使用一个目标函数，我们需要通过旋转旋钮来优化该函数。调谐旋钮的最佳方式是使用目标函数相对于所有单个旋钮的梯度作为信号。
 
 如果你坐下来试着用手算一下梯度，会花很长时间。所以，为了绕过这个过程，我们使用自动微分的概念。
 
 在[之前的教程](https://pyimg.co/pyxml)中，我们深入学习了自动微分的数学。本教程将应用概念，从头开始理解自动微分 Python 包。
 
-我们今天要讲的这个包叫做 [`micrograd`](https://github.com/karpathy/micrograd) 。这是一个由安德烈·卡帕西创建的开源 Python 包。我们已经学习了[视频讲座](https://youtu.be/VMj-3S1tku0)，Andrej 从零开始构建这个包。在这里，我们将视频讲座分解到一个博客中，并添加我们的想法来丰富内容。
+我们今天要讲的这个包叫做[`micrograd`](https://github.com/karpathy/micrograd)。这是一个由安德烈·卡帕西创建的开源 Python 包。我们已经学习了[视频讲座](https://youtu.be/VMj-3S1tku0)，Andrej 从零开始构建这个包。在这里，我们将视频讲座分解到一个博客中，并添加我们的想法来丰富内容。
 
-* * *
+---
 
-### [**在配置开发环境时遇到了问题？**](#TOC)
+### 在配置开发环境时遇到了问题？
 
-说了这么多，你是:
+说了这么多，你是：
 
-*   时间紧迫？
-*   了解你雇主的行政锁定系统？
-*   想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
-*   **准备好在您的 Windows、macOS 或 Linux 系统上运行代码*****？***
+* 时间紧迫？
+* 了解你雇主的行政锁定系统？
+* 想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
+* **准备好在您的 Windows、macOS 或 Linux 系统上运行代码***？***
 
- *那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！
+那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-university/)吧！
 
 **获得本教程的 Jupyter 笔记本和其他 PyImageSearch 指南，这些指南是** ***预先配置的*** **，可以在您的网络浏览器中运行在 Google Colab 的生态系统上！**无需安装。
 
 最棒的是，这些 Jupyter 笔记本可以在 Windows、macOS 和 Linux 上运行！
 
-* * *
+---
 
-### [**关于`micrograd`**](#TOC)
+### 关于`micrograd`
 
-`micrograd`是一个 Python 包，旨在理解反向累积(反向传播)过程如何在 PyTorch 或 Jax 等现代深度学习包中工作。这是一个简单的自动微分包，仅适用于**标量**。
+`micrograd`是一个 Python 包，旨在理解反向累积（反向传播）过程如何在 PyTorch 或 Jax 等现代深度学习包中工作。这是一个简单的自动微分包，仅适用于**标量**。
 
-* * *
+---
 
-### [**导入和设置**](#TOC)
+### 导入和设置
 
 ```py
 import math
@@ -73,20 +74,20 @@ from typing import List, Tuple, Union
 from matplotlib import pyplot as plt
 ```
 
-* * *
+---
 
-### [**`Value`班**](#TOC)
+### `Value`班
 
 我们从定义`Value`类开始。为了以后进行跟踪和反向传播，将原始标量值包装到`Value`类中变得非常重要。
 
-当包装在`Value`类中时，标量值被认为是图形的**节点**。当我们使用`Value` s 并建立一个等式时，这个等式被认为是一个[有向无环图](https://en.wikipedia.org/wiki/Directed_acyclic_graph) (DAG)。在*演算*和*图遍历*的帮助下，我们自动计算节点的梯度(autodiff)并通过它们反向传播。
+当包装在`Value`类中时，标量值被认为是图形的**节点**。当我们使用`Value` s 并建立一个等式时，这个等式被认为是一个[有向无环图](https://en.wikipedia.org/wiki/Directed_acyclic_graph)（DAG）。在*演算*和*图遍历*的帮助下，我们自动计算节点的梯度（autodiff）并通过它们反向传播。
 
-`Value`类具有以下属性:
+`Value`类具有以下属性：
 
-*   `data`:需要包装在`Value`类中的原始浮点数据。
-*   `grad`:这个会保存节点的**全局导数**。全局导数是根节点(最终节点)相对于当前节点的偏导数。
-*   这是一个私有方法，计算当前节点的子节点的全局导数。
-*   `_prev`:当前节点的子节点。
+* `data`：需要包装在`Value`类中的原始浮点数据。
+* `grad`：这个会保存节点的**全局导数**。全局导数是根节点（最终节点）相对于当前节点的偏导数。
+* 这是一个私有方法，计算当前节点的子节点的全局导数。
+* `_prev`：当前节点的子节点。
 
 ```py
 class Value(object):
@@ -142,9 +143,9 @@ print(value_node)
 >>> Value(data=5.0, grad=0.0)
 ```
 
-* * *
+---
 
-### [**加法**](#TOC)
+### 加法
 
 现在我们已经构建了我们的`Value`类，我们需要定义原始操作和它们的`_backward`函数。这将有助于跟踪每个节点的操作，并通过 DAG 表达式反向传播梯度。
 
@@ -152,35 +153,27 @@ print(value_node)
 
 这里我们创建了`custom_addition`函数，这个函数后来被分配给了`Value`类的`__add__`方法。这样做是为了让我们把重点放在加法方法上，舍弃一切对加法运算不重要的东西。
 
-加法运算非常简单:
+加法运算非常简单：
 
-1.  将`self`和`other`节点作为调用的参数。然后我们取他们的`data`并应用加法。
-2.  然后，结果被包装在`Value`类中。
-3.  节点`out`被初始化，这里我们提到`self`和`other`是它的孩子。
+1. 将`self`和`other`节点作为调用的参数。然后我们取他们的`data`并应用加法。
+2. 然后，结果被包装在`Value`类中。
+3. 节点`out`被初始化，这里我们提到`self`和`other`是它的孩子。
 
-* * *
+---
 
-#### [**计算梯度**](#TOC)
+#### 计算梯度
 
 对于我们定义的每个原始操作，我们都会有这个部分。例如，为了计算子节点的全局梯度，我们需要定义`addition`操作的局部梯度。
 
-让我们考虑一个节点![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")
+让我们考虑一个节点![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")，它由两个子节点![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")和![b](img/d64e1379360a21ccd8dc595db9b1d8ad.png "b")相加构建而成。那么，![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")的偏导数在**图 2** 中推导。
 
-that is built by adding two children nodes ![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")and ![b](img/d64e1379360a21ccd8dc595db9b1d8ad.png "b"). Then, the partial derivatives of ![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")are derived in **Figure 2**.
+现在想想反向传播。损失（目标）函数的偏导数![l](img/9519768569e43f86a89931b7a7264c02.png "l")已经为![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")推导出来。这意味着我们有![{(\partial{l})}/{(\partial{c})}](img/3bee520599a2fe013f4fae7ec2181a81.png "{(\partial{l})}/{(\partial{c})}")。这个梯度需要流向子节点![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")和![b](img/d64e1379360a21ccd8dc595db9b1d8ad.png "b")。
 
-现在想想反向传播。损失(目标)函数的偏导数![l](img/9519768569e43f86a89931b7a7264c02.png "l")
-
-is already deduced for ![c](img/a0b01076dc0b1ee37de0d70233938435.png "c"). This means we have ![{(\partial{l})}/{(\partial{c})}](img/3bee520599a2fe013f4fae7ec2181a81.png "{(\partial{l})}/{(\partial{c})}"). This gradient needs to flow to the child nodes ![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")and ![b](img/d64e1379360a21ccd8dc595db9b1d8ad.png "b"), respectively.
-
-应用链式法则，我们得到![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")的全局梯度
-
-and ![b](img/d64e1379360a21ccd8dc595db9b1d8ad.png "b"), as shown in **Figure 3**.
+应用链式法则，我们得到![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")和![b](img/d64e1379360a21ccd8dc595db9b1d8ad.png "b")的全局梯度，如**图 3** 所示。
 
 加法运算就像一个**路由器**作用于流入的渐变。它将渐变路由到所有的子节点。
 
-➤ ***注:*** 在我们定义的`_backward`函数中，我们用`+=`运算累加子代的渐变。这样做是为了绕过一个独特的情况。假设我们有![c = a + a](img/4f6ea1bccca7d1500db95c6002ec4e36.png "c = a + a")
-
-. Here we know that the expression can be simplified to ![c = 2a](img/570a09b67c5f388278dc1672657e4d28.png "c = 2a"), but our `_backward` for `__add__` does not know how to do this. The `__backward__` in `__add__` treats one ![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")as `self` and the other ![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")as `other`. If the gradients are not accumulated, we will see a discrepancy with the gradients.
+➤ ***注：*** 在我们定义的`_backward`函数中，我们用`+=`运算累加子代的渐变。这样做是为了绕过一个独特的情况。假设我们有![c = a + a](img/4f6ea1bccca7d1500db95c6002ec4e36.png "c = a + a")。这里我们知道表达式可以简化为![c = 2a](img/570a09b67c5f388278dc1672657e4d28.png "c = 2a")，但我们的`_backward`对于`__add__`不知道如何做这个。`__add__`中的`__backward__`将一个![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")视为`self`，另一个![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")视为`other`。如果梯度没有累加，我们会看到梯度的差异。
 
 ```py
 def custom_addition(self, other: Union["Value", float]) -> "Value":
@@ -268,21 +261,23 @@ print(f"b => {b}")
 >>> b => Value(data=6.0, grad=11.0)
 ```
 
-➤ ***注:***![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")的全局渐变
+
+
+➤ **注：**![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")的全局渐变
 
 is routed to ![a](img/64d3bff4db63ea2502cd130d8d9db723.png "a")and ![b](img/d64e1379360a21ccd8dc595db9b1d8ad.png "b").
 
-* * *
+---
 
-### [**乘法**](#TOC)
+### 乘法
 
 在这一节中，我们处理**乘法**运算。当我们使用`*`操作符时，Python 类有一个特殊的方法`__mul__`被调用，如图**图 4** 所示。
 
 我们将`self`和`other`节点作为调用的参数。然后我们取他们的`data`并应用乘法。然后结果被包装在`Value`类中。最后，`out`节点被初始化，这里我们提到`self`和`other`是它的子节点。
 
-* * *
+---
 
-#### [**计算梯度**](#TOC)
+#### 计算梯度
 
 让我们考虑一个节点![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")
 
@@ -383,17 +378,17 @@ print(f"b => {b}")
 >>> b => Value(data=6.0, grad=55.0)
 ```
 
-* * *
+---
 
-### [**力量**](#TOC)
+### 力量
 
 在本节中，我们处理**电源**的操作。Python 类有一个特殊的方法`__pow__`，当我们使用`**`操作符时会调用这个方法，如图**图 7** 所示。
 
 在获得作为调用参数的`self`和`other`节点后，我们获取它们的`data`并应用幂运算。
 
-* * *
+---
 
-#### [**计算梯度**](#TOC)
+#### 计算梯度
 
 让我们考虑一个节点![c](img/a0b01076dc0b1ee37de0d70233938435.png "c")
 
@@ -477,9 +472,9 @@ print(f"b => {b}")
 >>> b => 2.0
 ```
 
-* * *
+---
 
-### [**否定**](#TOC)
+### 否定
 
 对于**否定**操作，我们将使用上面定义的`__mul__`操作。此外，Python 类有一个特殊的方法`__neg__`，当我们使用一元`-`操作符时，这个方法被调用，如图**图 10** 所示。
 
@@ -532,9 +527,9 @@ print(f"a => {a}")
 >>> a => Value(data=5.0, grad=-11.0)
 ```
 
-* * *
+---
 
-### [**减法**](#TOC)
+### 减法
 
 **减法**操作可以用`__add__`和`__neg__`来处理。此外，当我们使用`-`操作符时，Python 类有一个特殊的方法`__sub__`被调用，如图**图 11** 所示。
 
@@ -576,6 +571,10 @@ Value.__sub__ = custom_subtraction
 Value.__rsub__ = custom_reverse_subtraction
 ```
 
+
+
+# 构建 `a` 和 `b`
+
 ```py
 # Build a and b
 a = Value(data=5.0)
@@ -609,17 +608,17 @@ print(f"b => {b}")
 >>> b => Value(data=4.0, grad=0.0)
 ```
 
-➤ ***注:*** 渐变并没有像纸上想象的那样流动。为什么？你能想出这个问题的答案吗？
+➤ **注：** 渐变并没有像纸上想象的那样流动。为什么？你能想出这个问题的答案吗？
 
-➤ ***提示:*** 减法运算由一个以上的原始运算组成:否定和加法。
+➤ **提示：** 减法运算由一个以上的原始运算组成：否定和加法。
 
 我们将在教程的后面讨论这一点。
 
-* * *
+---
 
-### [**师**](#TOC)
+## 除法
 
-**分割**操作可以用`__mul__`和`__pow__`来处理。此外，当我们使用`/`操作符时，Python 类有一个特殊的方法`__div__`被调用，如图**图 12** 所示。
+**分割**操作可以用`__mul__`和`__pow__`来处理。此外，当我们使用`/`操作符时，Python 类有一个特殊的方法`__div__`被调用，如图 **图 12** 所示。
 
 这将帮助我们将`_backward`除法运算委托给幂运算。
 
@@ -691,11 +690,11 @@ print(f"b => {b}")
 >>> b => Value(data=3.0, grad=0.0)
 ```
 
-➤，在除法中，我们看到了和减法一样的梯度流问题。你已经解决问题了吗？👀
+➤ 在除法中，我们看到了和减法一样的梯度流问题。你已经解决问题了吗？👀
 
-* * *
+---
 
-### [**RectivedLlinearUnit**](#TOC)
+## 修正线性单元（ReLU）
 
 在本节中，我们介绍非线性。ReLU 是**不是**一个原函数；我们需要为它构建函数和`_backward`函数。
 
@@ -765,19 +764,19 @@ print(f"b => {b}")
 >>> b => Value(data=-3.0, grad=0.0)
 ```
 
-* * *
+---
 
-### [**全球落后**](#TOC)
+## 全局反向传播
 
-到目前为止，我们已经设计了原语和非原语(ReLU)函数及其各自的`_backward`方法。每个图元只能将流动渐变支持到其子图元。
+到目前为止，我们已经设计了原语和非原语（ReLU）函数及其各自的`_backward`方法。每个图元只能将流动渐变支持到其子图元。
 
-我们现在必须设计一种方法，在 DAG(构建的方程)中迭代所有这样的原始方法，并在整个表达式中反向传播梯度。
+我们现在必须设计一种方法，在 DAG（构建的方程）中迭代所有这样的原始方法，并在整个表达式中反向传播梯度。
 
-为此，`Value`调用需要一个全局`backward`方法。我们在 DAG 的最后一个节点上应用`backward`函数。该函数执行以下操作:
+为此，`Value`调用需要一个全局`backward`方法。我们在 DAG 的最后一个节点上应用`backward`函数。该函数执行以下操作：
 
-*   按拓扑顺序对 DAG 进行排序
-*   将最后一个节点的`grad`设置为 1.0
-*   遍历拓扑排序的图，并应用每个原语的`_backward`方法。
+- 按拓扑顺序对 DAG 进行排序
+- 将最后一个节点的`grad`设置为 1.0
+- 遍历拓扑排序的图，并应用每个原语的`_backward`方法。
 
 ```py
 def backward(self):
@@ -841,7 +840,7 @@ e = c**d
 f = Value(6.0)
 g = e/f
 
-print(“BEFORE backward”)
+print("BEFORE backward")
 for element in [a, b, c, d, e, f, g]:
     print(element)
 
@@ -849,7 +848,7 @@ for element in [a, b, c, d, e, f, g]:
 # the gradients through the entire DAG
 g.backward()
 
-print(“AFTER backward”)
+print("AFTER backward")
 for element in [a, b, c, d, e, f, g]:
     print(element)
 ```
@@ -876,9 +875,9 @@ for element in [a, b, c, d, e, f, g]:
 
 还记得我们关于`__sub__`和`__div__`的问题吗？梯度并不按照微积分的规则反向传播。实现`_backward`功能没有错。
 
-但是，这两个操作(`__sub__`和`__div__`)是用不止一个原始操作(`__neg__`和`__add__`用于`__sub__`)构建的；`__mul__`和`__pow__`为`__div__`。
+但是，这两个操作（`__sub__`和`__div__`）是用不止一个原始操作（`__neg__`和`__add__`用于`__sub__`）构建的；`__mul__`和`__pow__`为`__div__`。
 
-这会创建一个中间节点，阻止渐变正确地流向子节点(记住，`_backward`不应该通过整个 DAG 反向传播渐变)。
+这会创建一个中间节点，阻止渐变正确地流向子节点（记住，`_backward`不应该通过整个 DAG 反向传播渐变）。
 
 ```py
 # Solve the problem with subtraction
@@ -916,22 +915,22 @@ print(f"b => {b}")
 >>> b => Value(data=3.0, grad=-0.6666666666666666)
 ```
 
-* * *
+---
 
-### [**用`micrograd`**](#TOC) 构建多层感知器
+## 用`micrograd`构建多层感知器
 
 如果我们只是构建`Value`类，而不是用它来构建神经网络，那有什么好处呢？
 
-在本节中，我们构建了一个非常简单的神经网络(多层感知器),并使用它来建模一个简单的数据集。
+在本节中，我们构建了一个非常简单的神经网络（多层感知器），并使用它来建模一个简单的数据集。
 
-* * *
+---
 
-#### [**模块**](#TOC)
+### 模块
 
-这是父类。`Module`类有两个方法:
+这是父类。`Module`类有两个方法：
 
-*   `zero_grad`:用于将参数的所有梯度归零。
-*   `parameters`:该功能被构建为可被覆盖。这将最终为我们获得**神经元**、**层**和 **mlp** 的参数。
+- `zero_grad`：用于将参数的所有梯度归零。
+- `parameters`：该功能被构建为可被覆盖。这将最终为我们获得**神经元**、**层**和**mlp**的参数。
 
 ```py
 class Module(object):
@@ -950,11 +949,17 @@ class Module(object):
         return []
 ```
 
-* * *
+---
 
-#### [**神经元**](#TOC)
+### 神经元
 
-这是我们神经网络的单元，整个结构就是建立在这个单元上的。它有一个权重列表和一个偏好。神经元的功能如图**图 13** 所示。
+这是我们神经网络的单元，整个结构就是建立在这个单元上的。它有一个权重列表和一个偏好。神经元的功能如图 **图 13** 所示。
+
+
+
+# 神经元（Neuron）
+
+一个单独的神经元。
 
 ```py
 class Neuron(Module):
@@ -1011,9 +1016,7 @@ print(f"Output => {out}")
 >>> Output => Value(data=2.3063230206881347, grad=0.0)
 ```
 
-* * *
-
-#### [**层**](#TOC)
+## 层（Layer）
 
 一层由许多`Neuron`构成。
 
@@ -1082,11 +1085,9 @@ print(f"Output => {out}")
 >>> Output => Value(data=2.3123867684232247, grad=0.0)
 ```
 
-* * *
+## 多层感知器（MLP）
 
-#### [**多层感知器**](#TOC)
-
-多层感知器(`MLP`)是由许多`Layer`组成的。
+多层感知器（`MLP`）是由许多`Layer`组成的。
 
 ```py
 class MLP(Module):
@@ -1157,11 +1158,9 @@ print(f"Output => {out}")
 >>> Output => Value(data=-0.3211612402687316, grad=0.0)
 ```
 
-* * *
+## 训练 MLP
 
-#### [**训练 MLP**](#TOC)
-
-在本节中，我们将创建一个小型数据集，并尝试了解如何使用我们的 MLP 对数据集进行建模。
+在本节中，我们将创建一个小型数据集，并尝试了解如何使用我们的`MLP`对数据集进行建模。
 
 ```py
 # Build a dataset
@@ -1178,11 +1177,11 @@ ys = [0.0, 1.0, 0.0]
 mlp = MLP(number_inputs=3, list_number_outputs=[3, 3, 1])
 ```
 
-在下面的代码片段中，我们定义了三个函数:
+在下面的代码片段中，我们定义了三个函数：
 
-*   `forward`:前进功能采用`mlp`和输入。输入通过`mlp`转发，我们从`mlp`获得预测。
-*   我们有事实和预测。该函数计算两者之间的损耗。我们将优化我们的`mlp`，使损失为零。
-*   `update_mlp`:在这个函数中，我们用梯度信息更新`mlp`的参数(权重和偏差)。
+- `forward`：前进功能采用`mlp`和输入。输入通过`mlp`转发，我们从`mlp`获得预测。
+- `compute_loss`：我们有事实和预测。该函数计算两者之间的损耗。我们将优化我们的`mlp`，使损失为零。
+- `update_mlp`：在这个函数中，我们用梯度信息更新`mlp`的参数（权重和偏差）。
 
 ```py
 def forward(mlp: "MLP", xs: List[List[float]]) -> List["Value"]:
@@ -1241,6 +1240,8 @@ for idx in range(epochs):
     print(f"Epoch {idx}: Loss {loss.data: 0.2f}")
 ```
 
+
+
 ```py
 Epoch 0: Loss  0.95
 Epoch 1: Loss  0.89
@@ -1281,23 +1282,21 @@ print(f"Ground Truth => {ygt: 0.2f}")
 >>> Ground Truth =>  0.00
 ```
 
-* * *
+---
 
-* * *
-
-## [**汇总**](#TOC)
+## 汇总
 
 我们写这篇博客的主要目的是看看自动挖掘过程的内幕。在 Andrej 的`micrograd`库的帮助下，我们现在知道了如何构建一个非常小但有效的 autodiff 包。
 
-我们希望 **autodiff** 、**、反向传播、**和基本神经网络训练的核心概念现在对你已经很清楚了。
+我们希望`autodiff`、反向传播和基本神经网络训练的核心概念现在对你已经很清楚了。
 
 让我们知道你喜欢这个教程。
 
 **推特:** [@PyImageSearch](https://twitter.com/pyimagesearch)
 
-* * *
+---
 
-### [**引用信息**](#TOC)
+### 引用信息
 
 A. R. Gosthipaty 和 R. Raha。“自动微分第二部分:使用微图实现”， *PyImageSearch* ，P. Chugh，S. Huot，K. Kidriavsteva，A. Thanki，2022，[https://pyimg.co/ra6ow](https://pyimg.co/ra6ow)
 
@@ -1312,8 +1311,6 @@ A. R. Gosthipaty 和 R. Raha。“自动微分第二部分:使用微图实现”
 }
 ```
 
-* * *
+---
 
-* * *
-
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！****
+**要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！**

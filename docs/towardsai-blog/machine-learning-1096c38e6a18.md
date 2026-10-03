@@ -1,3 +1,4 @@
+
 # 主成分分析的变量约简
 
 > 原文：<https://pub.towardsai.net/machine-learning-1096c38e6a18?source=collection_archive---------1----------------------->
@@ -90,9 +91,9 @@
 
 ![](img/320d1b5dea81df466d9c32ed10921bd8.png)
 
-现在，您可以观察哪个像素对每个主成分的贡献更大。这些权重称为负载，可以有负值(深紫色)、中性值或正值(黄色)。一般来说，在这个特定的数据集中，这些负载非常小，影响很小。当这些值大于-/+0.75 时，载荷被认为是强的和显著的，但这不是我们的情况。使用 plotly.express 中的函数 px.im_show 的好处是，当您将鼠标悬停在这个彩色矩阵的单元格上时，您可以看到每个细节。这样，你就可以对这种无监督的方法有更好的解读。
+现在，您可以观察哪个像素对每个主成分的贡献更大。这些权重称为负载，可以有负值(深紫色)、中性值或正值(黄色)。一般来说，在这个特定的数据集中，这些负载非常小，影响很小。当这些值大于-/+0.75 时，载荷被认为是强的和显著的，但这不是我们的情况。使用`plotly.express`中的函数`px.im_show`的好处是，当您将鼠标悬停在这个彩色矩阵的单元格上时，您可以看到每个细节。这样，你就可以对这种无监督的方法有更好的解读。
 
-一旦我们了解了主成分是如何获得的，我们就有兴趣将所有数据集可视化为一个图形。由于主成分分析降低了图像数据集的维度，这是可能的。我们可以通过函数 scatter_matrix 显示几个主成分。我选择只显示前四个组件，以便有一个更简单和清晰的可视化。
+一旦我们了解了主成分是如何获得的，我们就有兴趣将所有数据集可视化为一个图形。由于主成分分析降低了图像数据集的维度，这是可能的。我们可以通过函数`scatter_matrix`显示几个主成分。我选择只显示前四个组件，以便有一个更简单和清晰的可视化。
 
 ![](img/d2126f40d723fef2718dcfcfcc8c72c4.png)
 
@@ -117,6 +118,7 @@
 **参考文献:**
 
 *   [https://www . ask python . com/python/examples/principal-component-analysis](https://www.askpython.com/python/examples/principal-component-analysis)
+
 *   [https://www . research gate . net/post/How-can-I-interpret-PCA-results](https://www.researchgate.net/post/How-can-I-interpret-PCA-results)
 
 你喜欢我的文章吗？ [*成为会员*](https://eugenia-anello.medium.com/membership) *每天无限获取数据科学新帖！这是一种间接的支持我的方式，不会给你带来任何额外的费用。如果您已经是会员，* [*订阅*](https://eugenia-anello.medium.com/subscribe) *每当我发布新的数据科学和 python 指南时，您都可以收到电子邮件！*

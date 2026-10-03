@@ -1,3 +1,4 @@
+
 # Python 中的机器学习项目-逐步预测员工流失
 
 > 原文：<https://pub.towardsai.net/machine-learning-project-in-python-step-by-step-predicting-employee-attrition-eef6afc0959b?source=collection_archive---------0----------------------->
@@ -8,7 +9,7 @@
 
 由 [Marvin Meyer](https://unsplash.com/@marvelous?utm_source=medium&utm_medium=referral) 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-# 人力资源和人工智能
+## 人力资源和人工智能
 
 一个组织的人力资源职能处理最有价值的资产:人。人力资源对企业的成功起着重要的作用。人力资源面临许多挑战，AI 可以帮助自动化和解决其中的一些挑战。
 
@@ -16,7 +17,7 @@
 
 另一方面，人工智能可能会在人力资源方面面临很多挑战，如低量的历史数据，员工的隐私问题，以及人工智能项目的低优先级。
 
-# 预测员工流失
+## 预测员工流失
 
 员工流失是人力资源组织主要关注的问题之一，因为它会导致专业知识的损失、生产力的损失、客户信誉的损失、雇佣成本、培训成本等等。员工因各种原因离职，如薪酬、工作满意度、绩效、主管等。
 
@@ -24,7 +25,7 @@
 
 之后，人力资源可以利用这些信息来预测员工的离职倾向，并采取预防措施。
 
-# 探索性数据分析
+## 探索性数据分析
 
 深入的 EDA 可以在完整的笔记本中找到: [IBM HR Analytics💼员工流失&绩效](https://www.kaggle.com/faressayah/ibm-hr-analytics-employee-attrition-performance)
 
@@ -73,9 +74,9 @@ dtypes: int64(26), object(9)
 memory usage: 402.1+ KB
 ```
 
-我们注意到'`EmployeeCount`'、`Over18`'、`StandardHours`只有一个唯一值，而'`EmployeeNumber`有`1470`个唯一值。这些功能对我们没有用，所以我们将删除这些列。
+我们注意到`EmployeeCount`、`Over18`、`StandardHours`只有一个唯一值，而`EmployeeNumber`有`1470`个唯一值。这些功能对我们没有用，所以我们将删除这些列。
 
-## 结论:
+### 结论:
 
 *   `JobLevel`、`MonthlyIncome`、`YearAtCompany`、`TotalWorkingYears`低的员工更容易辞职。
 *   经常出差的员工比其他员工更容易辞职。
@@ -86,11 +87,11 @@ memory usage: 402.1+ KB
 *   `MaritalStatus`:有`Single`婚姻状况的员工更有可能退出`Married`和`Divorced`。
 *   工作时间越长的员工比其他人更容易辞职。
 
-# 相关矩阵
+## 相关矩阵
 
 ![](img/b4691fc5d199a009673251d722ce5374.png)![](img/1ef59023d90f541a38551f326e45b7a2.png)![](img/a5b2f098acbf2dcb55314737a41373b2.png)
 
-## 相关结果分析(样本分析):
+### 相关结果分析(样本分析):
 
 *   月收入与工作级别高度相关。
 *   工作级别与总工作时间高度相关。
@@ -98,7 +99,7 @@ memory usage: 402.1+ KB
 *   年龄也与总工作时间呈正相关。
 *   婚姻状况与股票期权水平负相关
 
-# 数据处理
+## 数据处理
 
 将分类特征转换为机器可读数据
 
@@ -121,9 +122,9 @@ memory usage: 285.8 KB
 92
 ```
 
-# 应用机器学习算法
+## 应用机器学习算法
 
-## 成功的定义是什么？
+### 成功的定义是什么？
 
 ```
 0.8390022675736961
@@ -140,7 +141,7 @@ Staying Rate: 83.90%
 Leaving Rate: 16.10%
 ```
 
-## 逻辑回归
+### 逻辑回归
 
 ```
 TRAINIG RESULTS: 
@@ -173,7 +174,7 @@ support   370.00 71.00      0.85     441.00        441.00
 
 ![](img/697121e7021c4a621fc75d7cb3302fb6.png)
 
-## 随机森林分类器
+### 随机森林分类器
 
 ```
 TRAINIG RESULTS: 
@@ -242,7 +243,10 @@ f1-score    0.91  0.18      0.83       0.54          0.79
 support   370.00 71.00      0.83     441.00        441.00
 ```
 
-![](img/1fec05c217164dcc4332593594946de1.png)![](img/8d15353758f637d4f5011032eceed647.png)
+
+
+![](img/1fec05c217164dcc4332593594946de1.png)
+![](img/8d15353758f637d4f5011032eceed647.png)
 
 ## 支持向量机
 
@@ -342,7 +346,8 @@ f1-score    0.92  0.38      0.86       0.65          0.83
 support   370.00 71.00      0.86     441.00        441.00
 ```
 
-![](img/67229aa9b9e31c08ba1b3ebff7f9baff.png)![](img/2909fc8bae181be48b020f5473fc8e6d.png)
+![](img/67229aa9b9e31c08ba1b3ebff7f9baff.png)
+![](img/2909fc8bae181be48b020f5473fc8e6d.png)
 
 ## LightGBM
 

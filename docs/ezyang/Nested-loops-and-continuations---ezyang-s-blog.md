@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:27
-
--->
 
 # 嵌套循环和延续：ezyang 的博客
 
@@ -23,7 +17,6 @@ loopLookForIt =
         when (x `mod` 3 == 1) $ continue loop
         when (x `div` 17 == 2) $ break loop
         lift $ print x
-
 ```
 
 以及：
@@ -36,14 +29,12 @@ loopBreakOuter =
             lift $ print y
             break outer
         lift $ print x
-
 ```
 
 后者通过显式标记每个循环来解决经典的“嵌套循环”问题。我们可以使用以下代码运行这些片段：
 
 ```
 runContT loopBreakOuter return :: IO ()
-
 ```
 
 由于延续表示程序流的“延续”，我们应该有某种作为`break`的延续的概念，以及作为`continue`的延续的概念。我们将存储与在循环“标签”内部跳出和继续相对应的延续，这是我们悬挂的 lambda 函数的第一个参数：
@@ -53,7 +44,6 @@ data (MonadCont m) => Label m = Label {
     continue :: m (),
     break :: m ()
 }
-
 ```
 
 然后只需在单子内部调用`continue label`或`break label`来提取和跟随继续。
@@ -63,7 +53,6 @@ data (MonadCont m) => Label m = Label {
 ```
 for_in' :: (Monad m) => [a] -> (a -> m ()) -> m ()
 for_in' xs f = mapM_ f xs
-
 ```
 
 当然，示例代码中，`f`的类型是`Label m -> a -> m ()`，所以这行不通！考虑这第一种转换：
@@ -71,7 +60,6 @@ for_in' xs f = mapM_ f xs
 ```
 for_in'' :: (MonadCont m) => [a] -> (a -> m ()) -> m ()
 for_in'' xs f = callCC $ \c -> mapM_ f xs
-
 ```
 
 这个函数与`for_in'`做了同样的事情，但我们把它放在了延续单子内部，并明确了一个变量`c`。在这种情况下，当前的延续`c`对应的是什么呢？嗯，它位于非常外部的上下文中，这意味着“当前的延续”完全不在循环内部。这必须意味着它是`break`的延续。酷！
@@ -81,7 +69,6 @@ for_in'' xs f = callCC $ \c -> mapM_ f xs
 ```
 for_in''' :: (MonadCont m) => [a] -> (a -> m ()) -> m ()
 for_in''' xs f = mapM_ (\x -> callCC $ \c -> f x) xs
-
 ```
 
 这一次，我们用一个包装器 lambda 替换了`f`，在实际调用`f`之前使用了`callCC`，当前的延续结果是调用`mapM_`的下一步。这是`continue`的延续。
@@ -92,7 +79,6 @@ for_in''' xs f = mapM_ (\x -> callCC $ \c -> f x) xs
 for_in :: (MonadCont m) => [a] -> (Label m -> a -> m ()) -> m ()
 for_in xs f = callCC $ \breakCont ->
     mapM_ (\x -> callCC $ \continueCont -> f (Label (continueCont ()) (breakCont ())) x) xs
-
 ```
 
 *Et voila!* Haskell 中的命令式循环结构。（尽管你可能永远不想使用它们，挤眼、眨眼）
@@ -102,3 +88,4 @@ for_in xs f = callCC $ \breakCont ->
 *附录 2.* 添加了类型签名和运行最初两个示例的代码。
 
 *附录 3.* Sebastian Fischer 指出附录 1 引入的错误。这就是我因未测试我的修改而遭遇的后果！
+

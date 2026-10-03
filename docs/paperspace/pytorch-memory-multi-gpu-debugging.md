@@ -1,37 +1,39 @@
-# PyTorch 101，第 4 部分:内存管理和使用多个 GPU
+
+
+# PyTorch 101，第 4 部分：内存管理和使用多个 GPU
 
 > 原文：<https://blog.paperspace.com/pytorch-memory-multi-gpu-debugging/>
 
-*图片来源:cryptocurrency360.com*
+*图片来源：cryptocurrency360.com*
 
 你好。这是我们 PyTorch 101 系列的第 4 部分，我们将在这篇文章中讨论多种 GPU 的使用。
 
-在这一部分中，我们将讨论，
+在这一部分中，我们将讨论：
 
-1.  如何为您的网络使用多个 GPU，无论是使用数据并行还是模型并行。
-2.  如何在创建新对象时自动选择 GPU？
-3.  如何诊断和分析可能出现的内存问题。
+1. 如何为您的网络使用多个 GPU，无论是使用数据并行还是模型并行。
+2. 如何在创建新对象时自动选择 GPU？
+3. 如何诊断和分析可能出现的内存问题。
 
 那么，我们开始吧。
 
 在我们开始之前，让我提醒您这是我们 PyTorch 系列的第 4 部分。
 
-1.  [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
-2.  [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
-3.  [深入 PyTorch](blog.paperspace.com/pytorch-101-advanced/)
-4.  [内存管理和使用多个 GPU](blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
-5.  [理解挂钩](blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
+1. [理解图形，自动微分和亲笔签名](https://blog.paperspace.com/pytorch-101-understanding-graphs-and-automatic-differentiation/)
+2. [建立你的第一个神经网络](https://blog.paperspace.com/pytorch-101-building-neural-networks/)
+3. [深入 PyTorch](blog.paperspace.com/pytorch-101-advanced/)
+4. [内存管理和使用多个 GPU](blog.paperspace.com/pytorch-memory-multi-gpu-debugging/)
+5. [理解挂钩](blog.paperspace.com/pytorch-hooks-gradient-clipping-debugging/)
 
-你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章(以及其他文章)中的所有代码。
+你可以在 Github repo [这里](https://github.com/Paperspace/PyTorch-101-Tutorial-Series)获得这篇文章（以及其他文章）中的所有代码。
 
 * * *
 
-### 围绕 CPU/GPU 移动张量
+## 围绕 CPU/GPU 移动张量
 
-PyTorch 中的每个张量都有一个`to()`成员函数。它的工作是把调用它的张量放到某个设备上，不管是 CPU 还是 GPU。`to`功能的输入是一个`torch.device`对象，可通过以下任一输入进行初始化。
+PyTorch 中的每个张量都有一个`to()`成员函数。它的工作是把调用它的张量放到某个设备上，不管是 CPU 还是 GPU。`to`功能的输入是一个`torch.device`对象，可通过以下任一输入进行初始化：
 
-1.  `cpu`为 CPU
-2.  `cuda:0`用于放在 0 号 GPU 上。类似地，如果你想把张量放上去
+1. `cpu`为 CPU
+2. `cuda:0`用于放在 0 号 GPU 上。类似地，如果你想把张量放上去
 
 一般来说，每当你初始化一个张量，它就被放在 CPU 上。然后就可以把它移到 GPU 上了。您可以通过调用`torch.cuda.is_available`函数来检查 GPU 是否可用。
 
@@ -55,7 +57,7 @@ a = a.to(device)       #alternatively, a.to(0)
 
 将张量放在 GPU 上的另一种方法是对它们调用`cuda(n)`函数，其中`n`是 GPU 的索引。如果你只是调用`cuda`，那么张量放在 GPU 0 上。
 
-`torch.nn.Module`类也有`to`和`cuda`功能，将整个网络放在一个特定的设备上。不像，`Tensors`在`nn.Module`对象上调用`to`就足够了，不需要分配`to`函数的返回值。
+`torch.nn.Module`类也有`to`和`cuda`功能，将整个网络放在一个特定的设备上。不像`Tensors`，在`nn.Module`对象上调用`to`就足够了，不需要分配`to`函数的返回值。
 
 ```py
 clf = myNetwork()
@@ -83,7 +85,7 @@ torch.cuda.set_device(0)   # or 1,2,3
 
 如果一个张量是由同一设备上的两个操作数之间的运算产生的，那么结果张量也是如此。如果操作数在不同的设备上，就会导致错误。
 
-### 新 _*函数
+### new_*函数
 
 你也可以使用 py torch 1.0 版本中的一堆`new_`函数。当在`Tensor`上调用类似`new_ones`的函数时，它返回一个相同数据类型的新张量 cof，并且与调用`new_ones`函数的张量在同一设备上。
 
@@ -102,8 +104,8 @@ randTensor = torch.randn(2,4)
 
 我们可以通过两种方式来利用多个 GPU。
 
-1.  **数据并行**，这里我们将批次划分成更小的批次，在多个 GPU 上并行处理这些更小的批次。
-2.  **模型并行**，我们将神经网络分成更小的子网络，然后在不同的 GPU 上执行这些子网络。
+1. **数据并行**，这里我们将批次划分成更小的批次，在多个 GPU 上并行处理这些更小的批次。
+2. **模型并行**，我们将神经网络分成更小的子网络，然后在不同的 GPU 上执行这些子网络。
 
 ### 数据并行性
 
@@ -135,14 +137,14 @@ parallel_net = parellel_net.to(0)
 
 ![](img/086c0a7acf1c8009dc6a6512f2166417.png)
 
-Working of nn.DataParallel. [Source](https://medium.com/huggingface/training-larger-batches-practical-tips-on-1-gpu-multi-gpu-distributed-setups-ec88c3e51255) 
+Working of nn.DataParallel. [Source](https://medium.com/huggingface/training-larger-batches-practical-tips-on-1-gpu-multi-gpu-distributed-setups-ec88c3e51255) 
 
 `DataParallel`获取输入，将其分成更小的批次，在所有设备上复制神经网络，执行传递，然后在原始 GPU 上收集输出。
 
-`DataParallel`的一个问题是它可能会给一个 GPU(主节点)带来不对称的负载。通常有两种方法来避免这些问题。
+`DataParallel`的一个问题是它可能会给一个 GPU（主节点）带来不对称的负载。通常有两种方法来避免这些问题。
 
-1.  首先是计算向前传递时的损耗。这确保至少损失计算阶段是并行的。
-2.  另一种方法是实现并行损失功能层。这超出了本文的范围。不过，对于那些感兴趣的人，我在本文末尾给出了一个链接，链接到一篇详细介绍这种层的实现的中型文章。
+1. 首先是计算向前传递时的损耗。这确保至少损失计算阶段是并行的。
+2. 另一种方法是实现并行损失功能层。这超出了本文的范围。不过，对于那些感兴趣的人，我在本文末尾给出了一个链接，链接到一篇详细介绍这种层的实现的中型文章。
 
 ### 模型并行性
 
@@ -160,8 +162,8 @@ Model Parallelism with Dependencies
 
 只要记住两件事，实现模型并行是非常容易的。
 
-1.  输入和网络应该总是在同一设备上。
-2.  `to`和`cuda`函数具有自动签名支持，因此您的渐变可以在反向传递期间从一个 GPU 复制到另一个 GPU。
+1. 输入和网络应该总是在同一设备上。
+2. `to`和`cuda`函数具有自动签名支持，因此您的渐变可以在反向传递期间从一个 GPU 复制到另一个 GPU。
 
 我们将使用下面这段代码来更好地理解这一点。
 
@@ -220,7 +222,7 @@ GPUtil.showUtilization()
 
 PyTorch 有一个相当激进的垃圾收集器。一旦变量超出范围，垃圾收集就会释放它。
 
-需要记住的是，Python 并不像其他语言(如 C/C++)那样强制执行作用域规则。一个变量只有在没有指向它的指针时才会被释放。(这与变量不需要在 Python 中声明的事实有关)
+需要记住的是，Python 并不像其他语言（如 C/C++）那样强制执行作用域规则。一个变量只有在没有指向它的指针时才会被释放。（这与变量不需要在 Python 中声明的事实有关）
 
 因此，即使你退出训练循环，保持你的`input`、`output`张量的张量所占用的内存仍然不能被释放。考虑下面的代码块。
 
@@ -328,13 +330,16 @@ GPU Usage after emptying the cache
 
 ### 使用 torch.no_grad()进行推理
 
+
+
+
 默认情况下，PyTorch 将在向前传递期间创建一个计算图形。在创建此图的过程中，它将分配缓冲区来存储梯度和中间值，这些值用于在反向传递过程中计算梯度。
 
 在向后传递期间，除了分配给叶变量的缓冲区之外，所有这些缓冲区都被释放。
 
 然而，在推理过程中，没有向后传递，这些缓冲区也不会被释放，导致内存堆积。因此，每当你想执行一段不需要反向传播的代码时，把它放在一个`torch.no_grad()`上下文管理器中。
 
-```py
+```
 with torch.no_grad()
 	# your code 
 ```
@@ -343,7 +348,7 @@ with torch.no_grad()
 
 您可以利用`cudnn`基准来代替普通基准。CuDNN 可以提供很多优化，可以降低您的空间使用，特别是当输入到您的神经网络是固定大小。在代码顶部添加以下代码行，以启用 CuDNN 基准测试。
 
-```py
+```
 torch.backends.cudnn.benchmark = True
 torch.backends.cudnn.enabled = True
 ```
@@ -352,7 +357,7 @@ torch.backends.cudnn.enabled = True
 
 nVidia 的新 RTX 和沃尔特卡支持 16 位训练和推理。
 
-```py
+```
 model = model.half()     # convert a model to 16-bit
 input = input.half()     # convert a model to 16-bit
 ```
@@ -361,20 +366,20 @@ input = input.half()     # convert a model to 16-bit
 
 虽然使用 16 位张量可以将 GPU 的使用量减少近一半，但它们也存在一些问题。
 
-1.  在 PyTorch 中，批处理规范层在半精度浮点运算时存在收敛问题。如果你是这种情况，确保批量定额层是`float32`。
+1. 在 PyTorch 中，批处理规范层在半精度浮点运算时存在收敛问题。如果你是这种情况，确保批量定额层是`float32`。
 
-```py
+```
 model.half()  # convert to half precision
 for layer in model.modules():
   if isinstance(layer, nn.BatchNorm2d):
     layer.float()
 ```
 
-此外，您需要确保当输出通过`forward`函数中的不同层时，批处理规范层的输入从`float16`转换为`float32`，然后输出需要转换回`float16`
+此外，您需要确保当输出通过`forward`函数中的不同层时，批处理规范层的输入从`float16`转换为`float32`，然后输出需要转换回`float16`。
 
 你可以在 PyTorch [这里](https://discuss.pytorch.org/t/training-with-half-precision/11815)找到关于 16 位训练的很好的讨论。
 
-2.16 位浮点数可能会有溢出问题。有一次，我记得在试图将两个边界框的合并区域(用于计算借据)存储在一个`float16`中时，出现了这样的溢出。所以要确保你有一个现实的界限来限制你试图存进 float16 的值。
+2. 16 位浮点数可能会有溢出问题。有一次，我记得在试图将两个边界框的合并区域(用于计算借据)存储在一个`float16`中时，出现了这样的溢出。所以要确保你有一个现实的界限来限制你试图存进`float16`的值。
 
 Nvidia 最近发布了一个名为 Apex 的 PyTorch 扩展，它有助于 PyTorch 中的数字安全混合精度训练。我在文章的最后提供了链接。
 
@@ -384,9 +389,14 @@ Nvidia 最近发布了一个名为 Apex 的 PyTorch 扩展，它有助于 PyTorc
 
 ## 进一步阅读
 
-1.  [PyTorch `new`功能](https://pytorch.org/docs/stable/tensors.html#torch.Tensor.new_tensor)
-2.  并行损失层:[在较大批量上训练神经网络:单 GPU、多 GPU &分布式设置的实用技巧](https://medium.com/huggingface/training-larger-batches-practical-tips-on-1-gpu-multi-gpu-distributed-setups-ec88c3e51255)
-3.  [GPUtil Github 页面](https://github.com/anderskm/gputil)
-4.  PyTorch 中半精确训练的讨论
-5.  [Nvidia Apex Github 页面](https://github.com/nvidia/apex)
-6.  [英伟达 Apex 教程](https://medium.com/the-artificial-impostor/use-nvidia-apex-for-easy-mixed-precision-training-in-pytorch-46841c6eed8c)
+1. [PyTorch `new`功能](https://pytorch.org/docs/stable/tensors.html#torch.Tensor.new_tensor)
+
+2. 并行损失层:[在较大批量上训练神经网络:单 GPU、多 GPU &分布式设置的实用技巧](https://medium.com/huggingface/training-larger-batches-practical-tips-on-1-gpu-multi-gpu-distributed-setups-ec88c3e51255)
+
+3. [GPUtil Github 页面](https://github.com/anderskm/gputil)
+
+4. PyTorch 中半精确训练的讨论
+
+5. [Nvidia Apex Github 页面](https://github.com/nvidia/apex)
+
+6. [英伟达 Apex 教程](https://medium.com/the-artificial-impostor/use-nvidia-apex-for-easy-mixed-precision-training-in-pytorch-46841c6eed8c)

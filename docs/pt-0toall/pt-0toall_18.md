@@ -1,9 +1,8 @@
-# -   13.2 循环神经网络分类
 
-# -   13.2 循环神经网络分类
+# 13.2 循环神经网络分类
 
 ```
- # Original code is from https://github.com/spro/practical-pytorch
+# Original code is from https://github.com/spro/practical-pytorch
 import time
 import math
 import torch
@@ -203,5 +202,5 @@ if __name__ == '__main__':
         test("Sung")
         test("Jungwoo")
         test("Soojin")
-        test("Nako") 
+        test("Nako")
 ```

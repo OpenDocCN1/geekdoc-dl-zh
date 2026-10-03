@@ -1,8 +1,9 @@
+
 # 跨语言语言模型
 
 > 原文：<https://pub.towardsai.net/cross-lingual-language-model-56a65dba9358?source=collection_archive---------1----------------------->
 
-## XLMs 预训练模型| [朝向 AI](https://towardsai.net)
+## XLMs 预训练模型 | [朝向 AI](https://towardsai.net)
 
 ## 通过多语言神经语言模型讨论 XLMs 和无监督跨语言单词嵌入
 

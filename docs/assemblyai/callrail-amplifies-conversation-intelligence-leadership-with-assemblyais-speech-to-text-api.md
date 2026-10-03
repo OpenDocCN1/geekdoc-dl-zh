@@ -1,3 +1,4 @@
+
 # CallRail 通过 AssemblyAI 的语音转文本 API 增强了对话智能的领导力
 
 > 原文：<https://www.assemblyai.com/blog/callrail-amplifies-conversation-intelligence-leadership-with-assemblyais-speech-to-text-api/>

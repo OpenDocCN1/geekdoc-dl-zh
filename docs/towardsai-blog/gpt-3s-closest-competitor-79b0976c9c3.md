@@ -1,3 +1,4 @@
+
 # GPT-3 最接近的竞争对手！
 
 > 原文：<https://pub.towardsai.net/gpt-3s-closest-competitor-79b0976c9c3?source=collection_archive---------0----------------------->
@@ -10,7 +11,7 @@
 
 ## 看视频！
 
-我们都听说过 GPT 3 号，对它的能力有一定的了解。你肯定已经看到了一些严格按照这个模型诞生的应用程序，其中一些我在[之前关于这个模型的视频](https://youtu.be/Gm4AMjV8ErM)中提到过。GPT-3 是由 OpenAI 开发的一个模型，你可以通过一个付费的 API 访问它，但是不能访问模型本身。
+我们都听说过 GPT-3，对它的能力有一定的了解。你肯定已经看到了一些严格按照这个模型诞生的应用程序，其中一些我在[之前关于这个模型的视频](https://youtu.be/Gm4AMjV8ErM)中提到过。GPT-3 是由 OpenAI 开发的一个模型，你可以通过一个付费的 API 访问它，但是不能访问模型本身。
 
 让 GPT-3 如此强大的是它的结构和大小。它有 1750 亿个参数。我们大脑中神经元数量的两倍！
 
@@ -24,7 +25,7 @@ OPT，或者更准确地说是 OPT-175B，非常类似于 GPT-3，所以我强�
 
 [![](img/80815a0df09e4dc368ce39f67441829a.png)](http://eepurl.com/huGLT5)
 
-GPT-3 的主要区别在于它是开源的，这意味着你可以访问它的代码，甚至可以直接使用预先训练好的模型。另一个有趣的事实是，OPT 的训练使用了 GPT-3 的 1/7 的碳足迹，这是朝着正确方向迈出的又一步。你可以说这个新模型非常类似于 GPT 3，但是是开源的。
+GPT-3 的主要区别在于它是开源的，这意味着你可以访问它的代码，甚至可以直接使用预先训练好的模型。另一个有趣的事实是，OPT 的训练使用了 GPT-3 的 1/7 的碳足迹，这是朝着正确方向迈出的又一步。你可以说这个新模型非常类似于 GPT-3，但是是开源的。
 
 这是一个使用变形金刚的语言模型，我之前在视频中提到过，它是在许多不同的数据集上训练的，可以说是在整个互联网上，来处理文本并生成更多的文本。为了更好地理解它们是如何工作的，我会再次向你推荐我制作的关于 GPT-3 的视频[，因为它们是非常相似的模型。](https://youtu.be/gDDnTZchKec)
 
@@ -47,6 +48,9 @@ Jay Alammar 的博客视频。“GPT3 如何工作——可视化和动画”
 ## 参考
 
 OPT 的视频:【张，苏珊等“OPT:开放预训练的变压器语言模型。”[https://arxiv.org/abs/2205.01068](https://arxiv.org/abs/2205.01068)
+
 我的 GPT-3 的大型语言模型视频:[https://youtu.be/gDDnTZchKec](https://youtu.be/gDDnTZchKec)
+
 Meta 的帖子:[https://AI . Facebook . com/blog/democratizing-access-to-large-scale-language-models-with-OPT-175b/](https://ai.facebook.com/blog/democratizing-access-to-large-scale-language-models-with-opt-175b/)
+
 代码:[https://github.com/facebookresearch/metaseq](https://github.com/facebookresearch/metaseq)[https://github . com/Facebook research/metaseq/tree/main/projects/OPT](https://github.com/facebookresearch/metaseq/tree/main/projects/OPT)):[https://www.louisbouchard.ai/newsletter/](https://www.louisbouchard.ai/newsletter/)

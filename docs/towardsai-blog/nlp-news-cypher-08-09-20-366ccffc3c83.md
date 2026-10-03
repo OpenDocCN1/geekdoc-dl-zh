@@ -1,4 +1,5 @@
-# NLP 新闻密码| 08.09.20
+
+# NLP 新闻密码 | 08.09.20
 
 > 原文：<https://pub.towardsai.net/nlp-news-cypher-08-09-20-366ccffc3c83?source=collection_archive---------2----------------------->
 
@@ -22,7 +23,7 @@
 
 ### 一个有趣的平台，通过解决挑战和破解不安全的代码来学习密码学。你能到达顶端吗…
 
-cryptohack.org](https://cryptohack.org/) 
+cryptohack.org](https://cryptohack.org/)
 
 NLP 索引的索引:
 
@@ -30,39 +31,39 @@ NLP 索引的索引:
 
 ### 这本百科全书(πανδέκτης在古希腊语中是百科全书的意思)旨在帮助你找到几乎所有与……相关的东西
 
-github.com](https://github.com/ivan-bilan/The-NLP-Pandect) 
+github.com](https://github.com/ivan-bilan/The-NLP-Pandect)
 
 # 本周
 
 > 欢乐变形金刚
-> 
+>
 > 超越英语的 NLP
-> 
+>
 > 节更新
-> 
+>
 > PyKEEN:知识图嵌入库
-> 
+>
 > 大鸟
-> 
+>
 > ONNXT5
-> 
+>
 > 风筝自动完成
-> 
+>
 > 本周数据集:SPLASH
 
 # 欢乐变形金刚
 
 DeLighT transformer 库让我们对 NLP 中最流行的模型——transformer 有了新的认识。新的架构除了使模型更深入之外，还有助于减少参数大小。这意味着这种新的架构可以与传统的变压器架构相匹配或实现更好的结果，但要轻得多。目前，该架构可以帮助语言建模和机器翻译。据作者称，更多的任务正在进行中。
 
-**论文**:[https://arxiv.org/pdf/2008.00623v1.pdf](https://arxiv.org/pdf/2008.00623v1.pdf)
+**论文**:<https://arxiv.org/pdf/2008.00623v1.pdf>
 
-**GitHub** :
+**GitHub**:
 
 [](https://github.com/sacmehta/delight) [## sacmehta/delight
 
 ### 这个库包含了我们构建高效序列模型的源代码:定义(ICLR 20)和…
 
-github.com](https://github.com/sacmehta/delight) 
+github.com](https://github.com/sacmehta/delight)
 
 # 超越英语的 NLP
 
@@ -88,7 +89,7 @@ Sebastian Ruder 对 NLP 的状态发表了意见，特别是，我们对低资�
 
 ### 自然语言处理(NLP)研究主要集中在开发适用于英语的方法上
 
-ruder.io](https://ruder.io/nlp-beyond-english/) 
+ruder.io](https://ruder.io/nlp-beyond-english/)
 
 # 节更新
 
@@ -97,7 +98,7 @@ ruder.io](https://ruder.io/nlp-beyond-english/)
 1.  生物管道和 NER 模型，专门处理生物医学文献文本；
 2.  专门处理临床文本的临床管道和 NER 模型。
 
-演示:[http://stanza.run/bio](http://stanza.run/bio)
+演示:<http://stanza.run/bio>
 
 # PyKEEN:知识图嵌入库
 
@@ -113,15 +114,15 @@ result = pipeline(
 )
 ```
 
-**GitHub** :
+**GitHub**:
 
 [](https://github.com/pykeen/pykeen?utm_campaign=Graph%20Machine%20Learning%20News&utm_medium=email&utm_source=Revue%20newsletter) [## 皮肯/皮肯
 
 ### py keen(Python Knowl Edge embedding in GS)是一个 Python 包，旨在训练和评估知识图嵌入…
 
-github.com](https://github.com/pykeen/pykeen?utm_campaign=Graph%20Machine%20Learning%20News&utm_medium=email&utm_source=Revue%20newsletter) 
+github.com](https://github.com/pykeen/pykeen?utm_campaign=Graph%20Machine%20Learning%20News&utm_medium=email&utm_source=Revue%20newsletter)
 
-**论文**:[https://arxiv.org/pdf/2007.14175.pdf](https://arxiv.org/pdf/2007.14175.pdf)
+**论文**:<https://arxiv.org/pdf/2007.14175.pdf>
 
 # 大鸟
 
@@ -147,7 +148,7 @@ BigBird 的酷之处在于，它利用了一个稀疏注意力框架，可以用
 
 ### 使用在 ONNX 中实现的 T5 版本，以极快的速度进行摘要、翻译、问答、文本生成等操作。这个…
 
-github.com](https://github.com/abelriboulot/onnxt5) 
+github.com](https://github.com/abelriboulot/onnxt5)
 
 # 风筝自动完成
 
@@ -179,13 +180,13 @@ SPLASH 是一个数据集，用于带有自然语言反馈的语义解析校正�
 
 ### SPLASH 是用于带有自然语言反馈的语义解析校正任务的数据集。任务、数据集以及…
 
-github.com](https://github.com/MSR-LIT/Splash) 
+github.com](https://github.com/MSR-LIT/Splash)
 
 > *每周日，我们都会对来自全球研究人员的 NLP 新闻和代码进行一次每周综述。*
-> 
+>
 > *如果您喜欢这篇文章，请帮助我们并与朋友分享！*
-> 
-> *完整报道，关注我们的推特:*[*@ Quantum _ Stat*](http://twitter.com/Quantum_Stat)
+>
+> *完整报道，关注我们的推特:*[* @ Quantum _ Stat*](http://twitter.com/Quantum_Stat)
 
 ![](img/565f30c79e09ddf34c713bcc7ad7ad33.png)
 

@@ -1,3 +1,4 @@
+
 # 在 Python 中求数组的长度
 
 > 原文：<https://pub.towardsai.net/find-the-length-of-an-array-in-python-83511cb611ce?source=collection_archive---------2----------------------->
@@ -6,7 +7,7 @@
 
 Diana Polekhina 在 [Unsplash](https://unsplash.com/s/photos/length?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) 上拍摄的照片
 
-## [Python](https://towardsai.net/p/category/programming/python) ，[编程](https://towardsai.net/p/category/programming)，[教程](https://towardsai.net/p/category/tutorial)
+## [Python](https://towardsai.net/p/category/programming/python)，[编程](https://towardsai.net/p/category/programming)，[教程](https://towardsai.net/p/category/tutorial)
 
 ## Python 编程 101 教程—纯逻辑方法
 
@@ -18,9 +19,12 @@ Diana Polekhina 在 [Unsplash](https://unsplash.com/s/photos/length?utm_source=u
 
 ## 练习题#1:
 
-给你一个 n 元素的数组`arr`。你的目标是找到数组的长度`n`，而不使用任何内置函数，如`len().`。以下面的输入和输出为例。
-`Input = [1,2,3,4,5]
-Output = 5`
+给你一个 n 元素的数组`arr`。你的目标是找到数组的长度`n`，而不使用任何内置函数，如`len()`。以下面的输入和输出为例。
+
+```
+Input = [1,2,3,4,5]
+Output = 5
+```
 
 现在，花点时间理解问题，并用 Python 实现它。
 
@@ -28,11 +32,11 @@ Output = 5`
 
 ## 练习题 1 的解答说明:
 
-*   首先，我们正在创建一个函数`find_len(arr).`，该函数将一个数组`arr`作为参数。我们的目标是找到数组的长度`arr.`
-*   接下来，我们定义一个变量`count`并将其值设置为`0.`最后，我们将返回更新后的值`count`作为输入数组的长度。我们用`0`初始化它，因为此时我们不知道输入数组的大小。
+*   首先，我们正在创建一个函数`find_len(arr)`，该函数将一个数组`arr`作为参数。我们的目标是找到数组的长度`arr`。
+*   接下来，我们定义一个变量`count`并将其值设置为`0`。最后，我们将返回更新后的值`count`作为输入数组的长度。我们用`0`初始化它，因为此时我们不知道输入数组的大小。
 *   接下来，我们运行一个`for`循环来遍历数组的所有元素。请注意，`for`循环只有在遍历完输入数组的所有元素后才会终止。
 *   当我们遍历数组的元素时，我们将把`count`的值增加`1`来跟踪数组中元素的数量。
-*   一旦`for`循环终止，我们返回`count.`的值，这里的`count`变量给出了输入数组`arr.`的长度
+*   一旦`for`循环终止，我们返回`count`的值，这里的`count`变量给出了输入数组`arr`的长度。
 *   在下一步中，我们只是调用函数并打印值。
 
 让我们来看看一些图形是如何进行操作的。
@@ -65,7 +69,7 @@ Output = 5`
 
 ![](img/8faebd64c7152bcce79670de36b3d290.png)
 
-*   因为没有更多的元素需要迭代，我们的 for 循环将终止并返回`count.`的当前值
+*   因为没有更多的元素需要迭代，我们的 for 循环将终止并返回`count`的当前值。
 
 ![](img/157beaf546b8126b41db71dcec555c4b.png)
 

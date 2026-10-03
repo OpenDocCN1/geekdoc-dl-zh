@@ -1,15 +1,17 @@
+
+
 # 数据素养完全指南
 
 > 原文：<https://web.archive.org/web/20221129044300/https://www.datacamp.com/blog/the-complete-guide-to-data-literacy>
 
 ![](img/877d5b9aa616b5e26ed447ca964c3521.png)
 
-*   [什么是数据素养？](#what-is-data-literacy?)
-*   [数据素养框架](#a-framework-for-data-literacy)
-*   [如何开始你的数据素养之旅](#how-to-begin-your-data-literacy-journey)
-*   [行业数据素养用例](#data-literacy-use-cases-by-industry)
-*   [数据素养课程](#data-literacy-courses)
-*   [结论](#conclusion "#courses")
+- [什么是数据素养？](#what-is-data-literacy?)
+- [数据素养框架](#a-framework-for-data-literacy)
+- [如何开始你的数据素养之旅](#how-to-begin-your-data-literacy-journey)
+- [行业数据素养用例](#data-literacy-use-cases-by-industry)
+- [数据素养课程](#data-literacy-courses)
+- [结论](#conclusion "#courses")
 
 2021 年 [NewVantage Partners 大数据和人工智能高管调查](https://web.archive.org/web/20220828050931/https://c6abb8db-514c-4f5b-b5a1-fc710f1e464e.filesusr.com/ugd/e5361a_d59b4629443945a0b0661d494abb5233.pdf)发现，尽管 99%的组织积极投资数据科学和人工智能，但只有 29.2%的组织经历了任何转型成果，24%的组织声称他们是数据驱动的。有趣的是，声称自己是数据驱动的组织的数量一直在稳步下降，从 2017 年的 37%下降到 2019 年的 31%，再到今天的 24%。
 
@@ -53,7 +55,7 @@ DataCamp 将数据素养定义为读取、写入、交流和推理数据以做�
 
 ### 流程:通过协作推动数据扫盲
 
-最后，流程是关于在团队内部和团队之间建立流程，以大规模推动数据素养。例如，微软已经采用了团队数据科学过程(Team Data Science Process),该过程尽可能地向利益相关者提供透明度:轻松查看项目并理解需求；区分谁负责流程中的哪个阶段；并利用模板进行数据分析。这扩展到了业务利益相关者与数据团队合作的流程，并确保它们能够扩展。
+最后，流程是关于在团队内部和团队之间建立流程，以大规模推动数据素养。例如，微软已经采用了团队数据科学过程(Team Data Science Process)，该过程尽可能地向利益相关者提供透明度:轻松查看项目并理解需求；区分谁负责流程中的哪个阶段；并利用模板进行数据分析。这扩展到了业务利益相关者与数据团队合作的流程，并确保它们能够扩展。
 
 ## 如何开始您的数据素养之旅
 
@@ -65,10 +67,10 @@ DataCamp 将数据素养定义为读取、写入、交流和推理数据以做�
 
 数据素养评估是对整个组织的当前数据技能进行基准测试的机会。评估应回答以下问题:
 
-*   目前有多少人在利用数据做决策？
-*   有多少人能理解简单的统计数据(如相关性、平均值等)。)?
-*   有多少人有能力提出有相关数据支持的新倡议？
-*   数据科学家目前在机器学习、编程、数据处理等领域的能力水平如何？
+- 目前有多少人在利用数据做决策？
+- 有多少人能理解简单的统计数据(如相关性、平均值等)。)?
+- 有多少人有能力提出有相关数据支持的新倡议？
+- 数据科学家目前在机器学习、编程、数据处理等领域的能力水平如何？
 
 更重要的是，评估需要适应人们与数据的不同关系，包括他们在角色中取得成功所需的数据技能类型以及角色所需的能力水平。对评估结果的全面评估应该提供组织如何针对特定学习内容的方向，以及针对各种类型的学习角色的个性化学习建议。
 
@@ -100,9 +102,9 @@ HealthIT 记录显示，美国超过 85%的医疗服务提供者现在使用电�
 
 以下是数据素养如何惠及医疗保健行业的一些示例:
 
-*   医疗保健提供者可以通过解释来自患者数据的描述性分析来为患者提供预防措施。
-*   医疗保险提供商可以通过机器学习来自动理赔和消除欺诈，从而降低医疗保健系统的总体成本。
-*   制药领域的 R&D 专家可以用编程技能和机器学习来补充他们的专业知识，从而加快药物部署，改善某些人群的健康状况。
+- 医疗保健提供者可以通过解释来自患者数据的描述性分析来为患者提供预防措施。
+- 医疗保险提供商可以通过机器学习来自动理赔和消除欺诈，从而降低医疗保健系统的总体成本。
+- 制药领域的 R&D 专家可以用编程技能和机器学习来补充他们的专业知识，从而加快药物部署，改善某些人群的健康状况。
 
 ### 政府
 
@@ -110,9 +112,9 @@ HealthIT 记录显示，美国超过 85%的医疗服务提供者现在使用电�
 
 随着世界各地的公共部门越来越意识到从数据和数据素养中获得的价值，以下是实现这一价值的一些使用案例:
 
-*   政府机构可以利用数据来提供更快的危机响应。一个重要的例子是使用[仪表盘和地图](https://web.archive.org/web/20220828050931/https://data.berkeley.edu/news/computing-and-data-sciences-improve-what-we-know-about-wildfires-and-how-fight-them)来跟踪野火并对行动进行优先排序。
-*   政府机构可以根据洞察力对干预措施进行优先排序。一个重要的例子来自纽约市，利用数据来确定哪些房东最有可能非法骚扰房客。
-*   政府机构可以授权公众做出更好的决定。例如，纽约市的[商业地图集](https://web.archive.org/web/20220828050931/https://www.inc.com/jill-krasny/nyc-business-atlas-helps-small-businesses.html)帮助小企业根据数据做出在哪里卖什么的决策。
+- 政府机构可以利用数据来提供更快的危机响应。一个重要的例子是使用[仪表盘和地图](https://web.archive.org/web/20220828050931/https://data.berkeley.edu/news/computing-and-data-sciences-improve-what-we-know-about-wildfires-and-how-fight-them)来跟踪野火并对行动进行优先排序。
+- 政府机构可以根据洞察力对干预措施进行优先排序。一个重要的例子来自纽约市，利用数据来确定哪些房东最有可能非法骚扰房客。
+- 政府机构可以授权公众做出更好的决定。例如，纽约市的[商业地图集](https://web.archive.org/web/20220828050931/https://www.inc.com/jill-krasny/nyc-business-atlas-helps-small-businesses.html)帮助小企业根据数据做出在哪里卖什么的决策。
 
 ### 金融
 
@@ -120,10 +122,10 @@ HealthIT 记录显示，美国超过 85%的医疗服务提供者现在使用电�
 
 以下示例是金融服务组织实现其现有数据优势的使用案例:
 
-*   金融分析师可以利用商业智能工具缩短洞察时间，并通过仪表盘监控金融犯罪指标。
-*   银行和保险组织可以通过客户流失和客户终身价值预测来优化其分销和走向市场。
-*   投资银行可以应用量化风险管理技术来更好地管理风险和优化投资组合。
-*   机器学习可用于自动化手动流程，如信用风险建模。
+- 金融分析师可以利用商业智能工具缩短洞察时间，并通过仪表盘监控金融犯罪指标。
+- 银行和保险组织可以通过客户流失和客户终身价值预测来优化其分销和走向市场。
+- 投资银行可以应用量化风险管理技术来更好地管理风险和优化投资组合。
+- 机器学习可用于自动化手动流程，如信用风险建模。
 
 ### 零售
 
@@ -131,10 +133,10 @@ HealthIT 记录显示，美国超过 85%的医疗服务提供者现在使用电�
 
 零售商可以通过以下使用案例实现这一增加的企业价值:
 
-*   运用市场分析技术预测需求并帮助降低成本。
-*   分析客户的搜索和购买历史，以推荐客户可能感兴趣的其他商品。
-*   分析顾客购物习惯，提供个性化购物体验。
-*   分析和解释顾客的旅程，回答如下问题:顾客在哪里寻找产品信息？我们在哪个点上失去了顾客？接触顾客并迫使他们购买的最有效方法是什么？
+- 运用市场分析技术预测需求并帮助降低成本。
+- 分析客户的搜索和购买历史，以推荐客户可能感兴趣的其他商品。
+- 分析顾客购物习惯，提供个性化购物体验。
+- 分析和解释顾客的旅程，回答如下问题:顾客在哪里寻找产品信息？我们在哪个点上失去了顾客？接触顾客并迫使他们购买的最有效方法是什么？
 
 ## 数据扫盲课程
 
@@ -142,21 +144,25 @@ HealthIT 记录显示，美国超过 85%的医疗服务提供者现在使用电�
 
 [数据素养基础知识](https://web.archive.org/web/20220828050931/https://learn.datacamp.com/skill-tracks/data-literacy-fundamentals)技能路线包括五门课程:
 
-*   [面向所有人的数据科学](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-science-for-everyone):随着您对什么是数据科学以及它为什么如此受欢迎的深入探究，无需代码就能深入了解数据科学。
-*   [面向所有人的机器学习](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/machine-learning-for-everyone):通过许多实践练习来了解机器学习炒作背后的东西，让你越过行话。
-*   [面向所有人的数据可视化](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-visualization-for-everyone):数据可视化是最有效的数据交流方式之一。了解数据可视化的最佳实践，发现最用户友好的数据可视化工具。
-*   [人人共享的数据工程](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-engineering-for-everyone) :没有矿，就不可能在数据中找到金子。数据工程师有责任为数据科学的发展奠定基础。了解数据工程师如何促进组织中的数据流动。
-*   [面向所有人的云计算](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/cloud-computing-for-everyone) :云计算已经成为许多公司技术堆栈的一部分，但是什么是云呢？为什么云计算变得如此流行？在这个初学者友好的课程中，你可以找到这些问题的答案以及更多的答案。
+- [面向所有人的数据科学](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-science-for-everyone):随着您对什么是数据科学以及它为什么如此受欢迎的深入探究，无需代码就能深入了解数据科学。
+- [面向所有人的机器学习](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/machine-learning-for-everyone):通过许多实践练习来了解机器学习炒作背后的东西，让你越过行话。
+- [面向所有人的数据可视化](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-visualization-for-everyone):数据可视化是最有效的数据交流方式之一。了解数据可视化的最佳实践，发现最用户友好的数据可视化工具。
+- [人人共享的数据工程](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-engineering-for-everyone) :没有矿，就不可能在数据中找到金子。数据工程师有责任为数据科学的发展奠定基础。了解数据工程师如何促进组织中的数据流动。
+- [面向所有人的云计算](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/cloud-computing-for-everyone) :云计算已经成为许多公司技术堆栈的一部分，但是什么是云呢？为什么云计算变得如此流行？在这个初学者友好的课程中，你可以找到这些问题的答案以及更多的答案。
 
 ## 结论
 
 数据素养对于希望保持竞争力的组织来说至关重要，现在是让您的组织走上全面数据素养之路的最佳时机。除了 DataCamp 的多样化目录[数据素养资源](https://web.archive.org/web/20220828050931/https://www.datacamp.com/resources/data-literacy)之外，还有一些在线资源可能对您的技能提升之旅有所帮助。一些推荐的读物包括:
 
-*   [数据驱动的业务决策](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-driven-decision-making-for-business)
-*   [数据和分析领导者的数据素养指南](https://web.archive.org/web/20220828050931/https://www.gartner.com/smarterwithgartner/a-data-and-analytics-leaders-guide-to-data-literacy)
-*   [为什么数据素养对您的团队很重要](https://web.archive.org/web/20220828050931/https://www.datacamp.com/blog/why-data-literacy-is-important-for-your-team)
-*   [提高您团队的数据素养](https://web.archive.org/web/20220828050931/https://hbr.org/2020/02/boost-your-teams-data-literacy)
-*   [数据素养指数 Qlik](https://web.archive.org/web/20220828050931/https://thedataliteracyproject.org/files/documents/Qlik%20-%20The_Data_Literacy_Index_October_2018.pdf)
-*   [为什么数据素养对任何企业都很重要？](https://web.archive.org/web/20220828050931/https://bernardmarr.com/why-is-data-literacy-important-for-any-business/)
-*   [使用 IPTOP 构建可扩展的数据策略:基础设施、人员、工具、组织和流程](https://web.archive.org/web/20220828050931/https://www.datacamp.com/community/blog/iptop)
-*   [数据扫盲和数据驱动的业务转型路线图:Gartner 趋势洞察报告](https://web.archive.org/web/20220828050931/https://databricks.com/wp-content/uploads/2020/10/Roadmap_for_Data_Lit_729278_ndx.pdf)
+- [数据驱动的业务决策](https://web.archive.org/web/20220828050931/https://www.datacamp.com/courses/data-driven-decision-making-for-business)
+- [数据和分析领导者的数据素养指南](https://web.archive.org/web/20220828050931/https://www.gartner.com/smarterwithgartner/a-data-and-analytics-leaders-guide-to-data-literacy)
+- [为什么数据素养对您的团队很重要](https://web.archive.org/web/20220828050931/https://www.datacamp.com/blog/why-data-literacy-is-important-for-your-team)
+- [提高您团队的数据素养](https://web.archive.org/web/20220828050931/https://hbr.org/2020/02/boost-your-teams-data-literacy)
+- [数据素养指数 Qlik](https://web.archive.org/web/20220828050931/https://thedataliteracyproject.org/files/documents/Qlik%20-%20The_Data_Literacy_Index_October_2018.pdf)
+
+
+
+
+* [为什么数据素养对任何企业都很重要？](https://web.archive.org/web/20220828050931/https://bernardmarr.com/why-is-data-literacy-important-for-any-business/)
+* [使用 IPTOP 构建可扩展的数据策略：基础设施、人员、工具、组织和流程](https://web.archive.org/web/20220828050931/https://www.datacamp.com/community/blog/iptop)
+* [数据扫盲和数据驱动的业务转型路线图：Gartner 趋势洞察报告](https://web.archive.org/web/20220828050931/https://databricks.com/wp-content/uploads/2020/10/Roadmap_for_Data_Lit_729278_ndx.pdf)

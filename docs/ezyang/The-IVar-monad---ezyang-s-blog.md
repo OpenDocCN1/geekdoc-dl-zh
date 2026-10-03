@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:17:44
-
--->
 
 # IVar 单子：ezyang 的博客
 
@@ -30,7 +23,6 @@ instance Monad R where
     = R $ do xref <- runR m
              x <- readIORef xref
              runR (f x)
-
 ```
 
 我们绝对不会传递值：相反，我们把它们放在`IORef`盒子里。绑定操作涉及读取盒子的内容，然后从我们要绑定到的函数`f`中取出一个新盒子。我们始终知道盒子的内容：我们从不调用`writeIORef`。还请注意，检索引用是在`IO`中进行的，因此在此过程中可能发生任意其他副作用。当我们有了实际的`IVar`时，这些副作用可能涉及启动另一个执行线程，最终填充`IVar`。请注意这些“盒子”：我们将关注它们的使用属性以提高性能。
@@ -48,7 +40,6 @@ instance Monad S where
              case mx of
                Just x -> runS (f x)
                Nothing -> ???
-
 ```
 
 但我们陷入了一种困境（咳嗽）：如果盒子仍然是空的，我们实际上并不知道需要向`f`传递什么值。我们该怎么办？
@@ -62,7 +53,6 @@ data IVarContents a =
   | Full a
 
 newtype T a = T { runT :: IO (IORef (IVarContents a)) }
-
 ```
 
 现在我们可以实现最后一个情况：
@@ -80,7 +70,6 @@ instance Monad T where
                Empty       -> writeIORef xref (Blocking [callback])
                Blocking cs -> writeIORef xref (Blocking (callback:cs))
              return r
-
 ```
 
 `filIVar` 是一些神奇的函数，它填充一个空的 IVar，并重新安排等待该值执行的任何人。一个可能的（有点儿愚蠢的）实现，假设单线程操作，可能是：
@@ -94,7 +83,6 @@ fillIVar ref x = T $ do
     Empty -> newIORef (Full ())
     Blocking cs -> mapM_ ($x) cs >> newIORef (Full ())
     Full _ -> error "fillIVar: Cannot write twice"
-
 ```
 
 这一切都非常直接，而且任何合作的非阻塞异步库基本上都重新实现了这种变体。在我的下一篇文章中，我想详细解释这种天真的单子编码存在的一些问题，正如 LWT 的作者所解释的，并准确指出我们在实际中确实看到了这种模式的哪些变体。

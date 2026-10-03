@@ -1,8 +1,7 @@
+
 # 用抖动测试模型鲁棒性
 
 > 原文：<https://winder.ai/testing-model-robustness-with-jitter/>
-
-# 用抖动测试模型鲁棒性
 
 欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
 
@@ -46,7 +45,7 @@ plt.show()
 
 “抖动”只是原始信号中的一些噪声。
 
-下面的 a `jitter_test`通过几个不同的抖动标度(标准偏差)对新的抖动数据进行预测。为了使结果曲线更加平滑，我们进行了几次实验并取平均值。
+下面的`jitter_test`通过几个不同的抖动标度(标准偏差)对新的抖动数据进行预测。为了使结果曲线更加平滑，我们进行了几次实验并取平均值。
 
 ```py
 def jitter(X, scale=0.1):

@@ -1,3 +1,4 @@
+
 # Fastai 课程第三章 Linux 问答
 
 > 原文：<https://pub.towardsai.net/fastai-course-chapter-3-q-a-on-linux-2df7f3a9711?source=collection_archive---------3----------------------->
@@ -13,7 +14,7 @@
 教科书的第三章概述了人工智能领域存在的伦理问题。它提供了警示故事，意想不到的后果，和伦理考虑。它还涵盖了导致道德问题的偏见和一些可以帮助解决这些问题的工具。
 
 > 我们花了很多周时间写问卷。这样做的原因是，因为我们试图思考我们希望你从每一章中学到什么。因此，如果您先阅读调查问卷，您可以了解我们认为您在继续下一章之前应该了解的内容，因此，请确保在继续下一章之前完成调查问卷。
-> 
+
 > —杰瑞米·霍华德，Fast.ai
 
 ## 1.伦理学是否提供了一个“正确答案”的列表？
@@ -146,19 +147,26 @@ ImageNet 数据集包含超过 1400 万张从 Flickr 和图片搜索引擎中搜
 02\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/cd5b3a4f824)
 03\. [Install the Jupyter Notebook Server](https://medium.com/p/b2c14c47b446)
 04\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/1556c8655506)
-05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/765678fcb4fb)**WSL2:**
+05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/765678fcb4fb)
+
+**WSL2:**
 01\. [Install Windows Subsystem for Linux 2](https://medium.com/p/cbdd835612fb)
 02\. [Install and Manage Multiple Python Versions](https://medium.com/p/1131c4e50a58)
 03\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/9800abd74409) 
 04\. [Install the Jupyter Notebook Server](https://medium.com/p/7c96b3705df1)
 05\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/3e6bf456041b)
 06\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/612240cb8c0c)
-07\. [Install Ubuntu Desktop With a Graphical User Interface](https://medium.com/p/95911ee2997f) (Bonus)**Windows 10:**
+07\. [Install Ubuntu Desktop With a Graphical User Interface](https://medium.com/p/95911ee2997f) (Bonus)
+
+**Windows 10:**
 01\. [Install and Manage Multiple Python Versions](https://medium.com/p/c90098d7ba5a)
 02\. [Install the NVIDIA CUDA Driver, Toolkit, cuDNN, and TensorRT](https://medium.com/p/55febc19b58)
 03\. [Install the Jupyter Notebook Server](https://medium.com/p/e8f3e9436044)
 04\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/5c189856479)
-05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/23c34b2baf12)**MacOS:** 01\. [Install and Manage Multiple Python Versions](https://medium.com/p/ca01a5e398d4)
+05\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/23c34b2baf12)
+
+**MacOS:**
+01\. [Install and Manage Multiple Python Versions](https://medium.com/p/ca01a5e398d4)
 02\. [Install the Jupyter Notebook Server](https://medium.com/p/2a276f679e0)
 03\. [Install Virtual Environments in Jupyter Notebook](https://medium.com/p/e3de97491b3a)
 04\. [Install the Python Environment for AI and Machine Learning](https://medium.com/p/2b2353d7bcc3)
@@ -167,10 +175,13 @@ ImageNet 数据集包含超过 1400 万张从 Flickr 和图片搜索引擎中搜
 ## 词汇表:
 
 *伦理学*是哲学的一个分支，涉及对正确和错误行为概念的系统化、辩护和推荐。它试图通过定义诸如善与恶、对与错、善与恶、正义与犯罪等概念来解决人类道德问题。它还有三个主要的研究领域，即元伦理学、规范伦理学和应用伦理学。
+
 [返回](#f586)
 
 大众柴油丑闻是大众承认在政府排放测试中作弊的丑闻。据透露，他们安装了非法软件，只有在车辆进行测试时才打开污染控制，这种测试暂时将排放量减少了 40 倍。
+
 [返回](#e5fb)
 
 *惩教罪犯管理概况替代制裁(COMPAS)* 是一种用于帮助法官做出量刑和保释决定的工具。它使用一种算法来预测被告再次犯罪的可能性。它还提供了一个风险评分，用于判断犯罪是一般犯罪、暴力犯罪还是审前不当行为。
+
 [回车](#102b)

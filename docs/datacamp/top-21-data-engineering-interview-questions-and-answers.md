@@ -1,3 +1,4 @@
+
 # 21 大数据工程面试问题和答案
 
 > 原文：<https://web.archive.org/web/20221129035725/https://www.datacamp.com/blog/top-21-data-engineering-interview-questions-and-answers>
@@ -20,16 +21,16 @@
 
 这里没有绝对的答案，但是你可以分享一下你上一份工作的经历，以及你作为工程师的责任。职位描述也是寻找这些信息的好地方。
 
-然而，一般来说，数据工程师的日常职责包括:
+然而，一般来说，数据工程师的日常职责包括：
 
-*   开发、测试和维护数据库
-*   基于业务需求开发数据解决方案
-*   数据采集
-*   为 ETL、数据建模、转换和服务开发、验证和维护数据管道。
-*   在某些情况下，部署统计模型。
-*   通过清理、验证和监控数据流来维护数据质量。
-*   提高系统可靠性、性能和质量。
-*   遵循数据治理和安全指南来执行每项任务。
+- 开发、测试和维护数据库
+- 基于业务需求开发数据解决方案
+- 数据采集
+- 为 ETL、数据建模、转换和服务开发、验证和维护数据管道。
+- 在某些情况下，部署统计模型。
+- 通过清理、验证和监控数据流来维护数据质量。
+- 提高系统可靠性、性能和质量。
+- 遵循数据治理和安全指南来执行每项任务。
 
 ### 作为一名数据工程师，你觉得最难的是什么？
 
@@ -45,7 +46,7 @@
 
 记住，这个问题没有错误答案。面试官正在评估你的技能和经验。
 
-这些问题是为有经验的人准备的。如果你是初学者，想开始数据工程职业生涯，用 Python 职业轨迹完成[数据工程师。它由 19 门课程组成，将教授您现代数据工程概念、编程语言、工具和框架。](https://web.archive.org/web/20220818204354/https://www.datacamp.com/tracks/data-engineer-with-python)
+这些问题是为有经验的人准备的。如果你是初学者，想开始数据工程职业生涯，用 Python 职业轨迹完成[数据工程师](https://web.archive.org/web/20220818204354/https://www.datacamp.com/tracks/data-engineer-with-python)。它由 19 门课程组成，将教授您现代数据工程概念、编程语言、工具和框架。
 
 ## 数据工程师流程面试问题
 
@@ -61,22 +62,22 @@
 
 有时你正在做多个项目，你会被这个问题吓住。为了避免这种情况发生，最好回顾一下你最近参与的五个项目。你可以阅读项目文档，理解问题陈述。
 
-看看下面的例子:
+看看下面的例子：
 
 ![TLC Trip record](img/bfc34af8db24b799216ac5f626900f6a.png)
 
-图片来自[DataTalksClub/data-engineering-zoom camp](https://web.archive.org/web/20220818204354/https://github.com/DataTalksClub/data-engineering-zoomcamp)
+图片来自 [DataTalksClub/data-engineering-zoom camp](https://web.archive.org/web/20220818204354/https://github.com/DataTalksClub/data-engineering-zoomcamp)
 
 在上面的项目中，我们使用 Kafka 和 Spark streams 接收 [TLC 旅行记录](https://web.archive.org/web/20220818204354/https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page)数据，并对其进行处理、转换和服务。
 
-在项目中:
+在项目中：
 
-*   GCP、Terraform 和 Docker 用于云环境
-*   GCP、气流和 Postgres 用于数据接收
-*   数据仓库的 BigQuery 和 Airflow
-*   用于分析工程的 dbt、BigQuery、Postgres、Google Studio 和元数据库
-*   批量处理的火花
-*   数据流的 Spark 和 Kafka
+- GCP、Terraform 和 Docker 用于云环境
+- GCP、气流和 Postgres 用于数据接收
+- 数据仓库的 BigQuery 和 Airflow
+- 用于分析工程的 dbt、BigQuery、Postgres、Google Studio 和元数据库
+- 批量处理的火花
+- 数据流的 Spark 和 Kafka
 
 ### 初级数据工程师面试问题
 
@@ -86,7 +87,7 @@
 
 #### 你能解释一下与数据建模相关的设计模式吗？
 
-有三种数据建模设计模式:星型、雪花型和银河型。
+有三种数据建模设计模式：星型、雪花型和银河型。
 
 星型模式包含各种维度表，这些维度表连接到中心事实表。
 
@@ -144,25 +145,25 @@ Galaxy 模式包含两个事实表，并且在它们之间共享维度表。
 
 #### 你在分析工程中使用什么工具？
 
-分析工程是一个过程，在这个过程中，我们访问经过处理的数据，对其进行转换，应用统计建模，并以报告和仪表板的形式将其可视化。流行的工具有 dbt(数据构建工具)、BigQuery、Postgres、Metabase、Google Data Studio 和 Tableau。
+分析工程是一个过程，在这个过程中，我们访问经过处理的数据，对其进行转换，应用统计建模，并以报告和仪表板的形式将其可视化。流行的工具有 dbt（数据构建工具）、BigQuery、Postgres、Metabase、Google Data Studio 和 Tableau。
 
 ### 面向数据工程师的 Python 面试问题
 
 #### 哪些 Python 库的数据处理效率最高？
 
-最流行的数据处理库是 **pandas** 和 **Numpy** 。对于大数据集的并行处理，我们使用 **Dask** 、 **Pyspark** 、 **Datatable** 和 **Rapids** 。它们各有利弊，我们必须基于数据需求来理解应用程序。
+最流行的数据处理库是 `pandas` 和 `Numpy`。对于大数据集的并行处理，我们使用 `Dask`、`Pyspark`、`Datatable` 和 `Rapids`。它们各有利弊，我们必须基于数据需求来理解应用程序。
 
 #### 在 Python 中如何执行 web 抓取？
 
-1.  使用**请求**库和 URL 访问网页
-2.  使用 **BeautifulSoup** 提取表格和信息
-3.  转换成使用**熊猫**的结构
-4.  使用**熊猫**和**熊猫**来清洁它
-5.  以 CSV 文件的形式保存数据
+1. 使用 `requests` 库和 URL 访问网页
+2. 使用 `BeautifulSoup` 提取表格和信息
+3. 转换成使用 `pandas` 的结构
+4. 使用 `pandas` 和 `pandas` 来清洁它
+5. 以 CSV 文件的形式保存数据
 
-在某些情况下， **pandas.read_html** 可以创造奇迹。它以结构化格式提取、处理和转换数据。
+在某些情况下，`pandas.read_html` 可以创造奇迹。它以结构化格式提取、处理和转换数据。
 
-**注意**:在像[黑客排名](https://web.archive.org/web/20220818204354/https://www.hackerrank.com/dashboard)、[代码大战](https://web.archive.org/web/20220818204354/https://www.codewars.com/)和 [LeetCode](https://web.archive.org/web/20220818204354/https://leetcode.com/) 这样的网站上接受编码挑战是一种很好的做法。您可以通过参加 [DataCamp 的 5 项 Python 挑战](https://web.archive.org/web/20220818204354/https://www.datacamp.com/blog/5-python-challenges)来磨练您的 Python 技能。
+**注意**：在像[黑客排名](https://web.archive.org/web/20220818204354/https://www.hackerrank.com/dashboard)、[代码大战](https://web.archive.org/web/20220818204354/https://www.codewars.com/)和 [LeetCode](https://web.archive.org/web/20220818204354/https://leetcode.com/) 这样的网站上接受编码挑战是一种很好的做法。您可以通过参加 [DataCamp 的 5 项 Python 挑战](https://web.archive.org/web/20220818204354/https://www.datacamp.com/blog/5-python-challenges)来磨练您的 Python 技能。
 
 ### 数据工程师的 SQL 面试问题
 
@@ -174,7 +175,7 @@ SQL 编码阶段是数据工程雇佣过程的一个重要部分。可以练习�
 
 在下面的 SQL 脚本中，我们运行一个简单的子查询来显示所有拥有**理科**专业和 **A** 成绩的学生。
 
-```py
+```sql
 SELECT *
 FROM class
 WHERE id in
@@ -185,9 +186,9 @@ WHERE id in
   )
 ```
 
-如果我们多次使用这个子查询，我们可以创建一个临时表“temp ”,并在查询中使用 SELECT 命令调用它，如下所示。
+如果我们多次使用这个子查询，我们可以创建一个临时表 `temp`，并在查询中使用 `SELECT` 命令调用它，如下所示。
 
-```py
+```sql
 WITH temp as (
   SELECT id as id
   FROM id
@@ -206,9 +207,9 @@ WHERE id in (SELECT id from temp)
 
 数据工程师通常根据销售和利润等参数对价值进行排名。
 
-下面的查询根据销售额对数据进行排名。还可以使用 DENSE_RANK()，如果值相同，它不会跳过后续的等级。
+下面的查询根据销售额对数据进行排名。还可以使用 `DENSE_RANK()`，如果值相同，它不会跳过后续的等级。
 
-```py
+```sql
 SELECT
   id,
   sales,
@@ -218,11 +219,11 @@ FROM bill
 
 #### 能否创建一个简单的临时函数，并在 SQL 查询中使用？
 
-就像 Python 一样，您可以在 SQL 中创建一个函数，并在查询中使用它。它看起来很优雅，你可以避免编写巨大的 case 语句- [更好的编程](https://web.archive.org/web/20220818204354/https://betterprogramming.pub/6-sql-queries-every-data-engineer-should-be-aware-of-2d0a2cc5986e)。
+就像 Python 一样，您可以在 SQL 中创建一个函数，并在查询中使用它。它看起来很优雅，你可以避免编写巨大的 case 语句 - [更好的编程](https://web.archive.org/web/20220818204354/https://betterprogramming.pub/6-sql-queries-every-data-engineer-should-be-aware-of-2d0a2cc5986e)。
 
-在下面的脚本中，我们创建了一个简单的“get_gender”临时函数。它使用**箱**将**类型**从“M/F”变为全形式“公/母”。之后，我们可以通过向 get_gender 函数提供一个列名来调用它。
+在下面的脚本中，我们创建了一个简单的 `get_gender` 临时函数。它使用 `CASE` 将 `type` 从“M/F”变为全形式“公/母”。之后，我们可以通过向 `get_gender` 函数提供一个列名来调用它。
 
-```py
+```sql
 CREATE TEMPORARY FUNCTION get_gender(type varchar) AS (
   CASE WHEN type = "M" THEN "male"
         WHEN type = "F" THEN "female"
@@ -235,7 +236,7 @@ SELECT
 FROM class
 ```
 
-解决 SQL 编码练习题是练习和修改遗忘概念的最好方法。您可以通过参加 DataCamp 的评估测试[SQL](https://web.archive.org/web/20220818204354/https://assessment-v2.datacamp.com/exploratory-analysis-postgres)中的数据分析来获得您的 SQL 技能(您需要一个 DataCamp 帐户来访问此评估)。
+解决 SQL 编码练习题是练习和修改遗忘概念的最好方法。您可以通过参加 DataCamp 的评估测试 [SQL](https://web.archive.org/web/20220818204354/https://assessment-v2.datacamp.com/exploratory-analysis-postgres) 中的数据分析来获得您的 SQL 技能（您需要一个 DataCamp 帐户来访问此评估）。
 
 ## FAANG 数据工程师问题
 
@@ -259,9 +260,9 @@ Apache Airflow 允许您在一个屋檐下管理和调度分析工作流、数�
 
 #### 您将获得一个 IP 地址作为字符串形式的输入。你如何发现它是否是一个有效的 IP 地址？
 
-这是编码面试中最常见的问题，答案很简单。您将在“.”上拆分字符串并创建多个检查来确定 IP 地址的有效性。
+这是编码面试中最常见的问题，答案很简单。您将在 `.` 上拆分字符串并创建多个检查来确定 IP 地址的有效性。
 
-```py
+```python
 def is_valid(ip):
 
     ip = ip.split(".")
@@ -282,9 +283,9 @@ A = "255.255.11.135"
 B = "255.050.11.5345"
 ```
 
-**A** IP 有效，它返回**真**，而 **B** 返回**假**，因为它在点之后有 4 个数字。
+**A** IP 有效，它返回 `True`，而 **B** 返回 `False`，因为它在点之后有 4 个数字。
 
-```py
+```python
 print(is_valid(A))
 >>> True
 print(is_valid(B))
@@ -293,30 +294,32 @@ print(is_valid(B))
 
 #### Hadoop 中的各种模式有哪些？
 
-Hadoop 主要工作在 3 种模式下:
+Hadoop 主要工作在 3 种模式下：
 
-*   **独立模式**:在不使用 HDFS 的情况下用于调试。它使用本地文件系统进行输入和输出。
-*   **伪分布式模式**:由单个节点集群组成，NameNode 和 Data 节点驻留在同一个地方。它主要用于测试目的。
-*   **完全分布式模式**:这是一种生产就绪模式，其中多个集群正在运行。数据分布在多个节点上。它有单独的主守护进程和从守护进程节点。
+- **独立模式**：在不使用 HDFS 的情况下用于调试。它使用本地文件系统进行输入和输出。
+- **伪分布式模式**：由单个节点集群组成，NameNode 和 Data 节点驻留在同一个地方。它主要用于测试目的。
+- **完全分布式模式**：这是一种生产就绪模式，其中多个集群正在运行。数据分布在多个节点上。它有单独的主守护进程和从守护进程节点。
 
 ### 谷歌数据工程师面试问题
 
 #### 如何处理 SQL 查询中的重复数据点？
 
-您可以使用 **DISTINCT** 来避免重复。
+您可以使用 `DISTINCT` 来避免重复。
 
 下面的查询将从 CUSTOMERS 表中返回唯一的数据点。
 
-```py
+```sql
 SELECT DISTINCT Name, ADDRESS FROM CUSTOMERS
 ORDER BY Name;
 ```
 
-或者使用带有**最大**或**最小**命令的 **rowid** 删除重复行。
 
-SQL 查询正在删除 **rowid** ，其中 **rowid** 是一个 **MAX** ，按雇员姓名和地址分组。它会将表分组为**名称**和**地址**，并挑选最高的行 id，丢弃其他的。表中的每条记录都有一个唯一的 **rowid** ，它指向磁盘中的一个物理位置。
 
-```py
+或者使用带有`最大`或`最小`命令的`rowid`删除重复行。
+
+SQL 查询正在删除`rowid`，其中`rowid`是一个`MAX`，按雇员姓名和地址分组。它会将表分组为`名称`和`地址`，并挑选最高的行 id，丢弃其他的。表中的每条记录都有一个唯一的`rowid`，它指向磁盘中的一个物理位置。
+
+```
 DELETE FROM Employee
 WHERE rowid NOT IN (
   SELECT MAX(rowid)
@@ -325,18 +328,18 @@ WHERE rowid NOT IN (
 );
 ```
 
-#### 给定一个 n-1 个整数的列表，这些整数在 1 到 n 的范围内。列表中没有重复项。列表中缺少一个整数。你能写一个有效的代码来找到丢失的整数吗？
+### 给定一个 n-1 个整数的列表，这些整数在 1 到 n 的范围内。列表中没有重复项。列表中缺少一个整数。你能写一个有效的代码来找到丢失的整数吗？
 
 这是最常见的编码面试挑战之一。面试官在寻找有推理能力的高效代码。
 
-我们将创建 **search_missing_number** 函数，它将:
+我们将创建`search_missing_number`函数，它将:
 
-1.  检查是否有空列表并返回 1，或者如果没有缺失值，它将返回列表的长度+1
-2.  如果它通过了所有检查，它将计算前 N 个自然数的和 n*(n+1)/2 -> total
-3.  求所有列表元素的和->总和
-4.  返回第一个自然数之和与所有元素之和的差。
+1. 检查是否有空列表并返回 1，或者如果没有缺失值，它将返回列表的长度+1
+2. 如果它通过了所有检查，它将计算前 N 个自然数的和 `n*(n+1)/2` -> total
+3. 求所有列表元素的和->总和
+4. 返回第一个自然数之和与所有元素之和的差。
 
-```py
+```
 def search_missing_number(list_num):
     n = len(list_num)
     # checks
@@ -352,7 +355,7 @@ def search_missing_number(list_num):
 
 验证:
 
-```py
+```
 num_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13]
 print("The missing number is", search_missing_number(num_list))
 
@@ -363,14 +366,14 @@ print("The missing number is", search_missing_number(num_list))
 
 在参加面试之前，你应该复习数据工程中使用的所有概念和标准术语。此外，你应该为技术面试做准备。
 
-*   **掌握 SQL** :你应该练习创建、修改和管理数据库。此外，您应该掌握数据分析、建模和转换。
-*   **解决编码挑战**:解决 Python、Scala 或 C++编码挑战。大多数公司通过课后考试和现场编码挑战来评估编程技能。
-*   **设计 ETL 管道**:练习创建数据、ETL 或交付管道。您需要了解如何测试、验证、扩展和维护数据管道。
-*   **分析工程**:练习加载、转换和数据分析。学习创建数据质量和系统性能的仪表板。
-*   **复习潜在问题**:复习模拟问题样本，为面试做准备。在谷歌上简单搜索就能获得数百个问题。
-*   **了解现代数据工程工具**:即使你没有使用现代数据工程工具的经验，你也应该知道它们是如何工作的，以及它们如何与其他工具集成。公司总是在寻找更好的工具，以更低的成本提高性能。
-*   **学习批处理和流式** : Apache Spark 用于批处理，Apache Kafka 用于数据流。这些工具需求量很大，它们会帮助你在顶级公司找到工作。
-*   **环境**:有些情况下，面试官会问云计算(GCP、AWS、Azure)、Docker、脚本、Terraform、Kubernetes。您可以使用这些工具来设置云或本地计算机和存储资源。理解这些技术并将它们集成到组合项目中是一个很好的实践。
+- **掌握 SQL**：你应该练习创建、修改和管理数据库。此外，您应该掌握数据分析、建模和转换。
+- **解决编码挑战**：解决 Python、Scala 或 C++编码挑战。大多数公司通过课后考试和现场编码挑战来评估编程技能。
+- **设计 ETL 管道**：练习创建数据、ETL 或交付管道。您需要了解如何测试、验证、扩展和维护数据管道。
+- **分析工程**：练习加载、转换和数据分析。学习创建数据质量和系统性能的仪表板。
+- **复习潜在问题**：复习模拟问题样本，为面试做准备。在谷歌上简单搜索就能获得数百个问题。
+- **了解现代数据工程工具**：即使你没有使用现代数据工程工具的经验，你也应该知道它们是如何工作的，以及它们如何与其他工具集成。公司总是在寻找更好的工具，以更低的成本提高性能。
+- **学习批处理和流式**：Apache Spark 用于批处理，Apache Kafka 用于数据流。这些工具需求量很大，它们会帮助你在顶级公司找到工作。
+- **环境**：有些情况下，面试官会问云计算(GCP、AWS、Azure)、Docker、脚本、Terraform、Kubernetes。您可以使用这些工具来设置云或本地计算机和存储资源。理解这些技术并将它们集成到组合项目中是一个很好的实践。
 
 了解[如何成为一名数据工程师](https://web.archive.org/web/20220818204354/https://www.datacamp.com/blog/how-to-become-a-data-engineer)启动你的职业生涯，并在数据科学领域最受欢迎的职业中找到一份工作。
 

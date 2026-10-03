@@ -1,3 +1,4 @@
+
 # 资本资产定价模型(CAPM)-使用 Python
 
 > 原文：<https://pub.towardsai.net/capital-assets-pricing-model-capm-using-python-285a95f40d4d?source=collection_archive---------0----------------------->
@@ -22,25 +23,25 @@
 
 其中“I”是单个股票
 
-r(i)(t) =股票“I”在时间“t”的收益
+`r(i)(t)` =股票“I”在时间“t”的收益
 
-β(I)= I 的β
+`β(I)` = I 的β
 
-r(m)(t) =市场“m”在时间“t”的收益
+`r(m)(t)` =市场“m”在时间“t”的收益
 
-α(i)(t) =在时间‘t’时‘I’的α
+`α(i)(t)` =在时间‘t’时‘I’的α
 
 股票“I”的β告诉我们，与市场相比，股票将增加投资组合的风险。β=1 表示股票符合市场行情。
 
 根据 CAPM，α的值预计为零，并且它是非常随机的，无法预测。
 
-上面看到的等式是 y = mx+b 的形式，因此它可以被视为线性回归的形式。
+上面看到的等式是 `y = mx+b` 的形式，因此它可以被视为线性回归的形式。
 
 # 如何用 Python 实现？
 
 **→安装包**
 
-将使用 scipy 包。它有计算线性回归的功能。与它一起，pandas 被导入来处理数据，数据是使用 pandas datareader 获得的。可视化是通过 matplotlib 完成的。
+将使用 `scipy` 包。它有计算线性回归的功能。与它一起，`pandas` 被导入来处理数据，数据是使用 `pandas datareader` 获得的。可视化是通过 `matplotlib` 完成的。
 
 ```
 **>>> from** scipy **import** stats
@@ -116,7 +117,7 @@ r(m)(t) =市场“m”在时间“t”的收益
 
 **→寻找α和β值**
 
-alpha 和 beta 值是通过使用 scipy 的 stats 包并调用它的线性回归函数得到的。在寻找每日回报时，第一行具有 NaN 值，因此在传递用于线性回归的列时，考虑第一行中的所有内容。
+alpha 和 beta 值是通过使用 `scipy` 的 `stats` 包并调用它的线性回归函数得到的。在寻找每日回报时，第一行具有 NaN 值，因此在传递用于线性回归的列时，考虑第一行中的所有内容。
 
 ```
 >>> LR **=** stats.linregress(df_fb['daily_ret'].iloc[1:],df_spy['daily_ret'].iloc[1:])>>> LR
@@ -136,5 +137,7 @@ LinregressResult(slope=0.14508921572501682, intercept=0.0002066678439426573, rva
 > *这里指笔记本*[](https://github.com/jayashree8/Finance_Trading_In_Python/blob/main/CAPM/CAPM.ipynb)**。**
 
 > **联系我:* [*LinkedIn*](https://www.linkedin.com/in/jayashree-domala8/)*
+
 > 
+
 > **查看我的其他作品:* [*GitHub*](https://github.com/jayashree8)*

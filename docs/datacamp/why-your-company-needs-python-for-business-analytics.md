@@ -1,3 +1,5 @@
+
+
 # 为什么贵公司需要 Python 进行商业分析
 
 > 原文：<https://web.archive.org/web/20230101103339/https://www.datacamp.com/blog/why-your-company-needs-python-for-business-analytics>
@@ -30,7 +32,7 @@ Python 和 R 等其他开源编程语言正在迅速取代 Excel，后者无法�
 
 业务分析的主要目标之一是**描述已经发生的事情**，以便了解趋势并评估一段时间内的指标。该字段称为描述性分析，通常由数据分析师执行。
 
-数据分析师经常使用 Python 来描述和分类当前存在的数据。他们参与探索性的数据分析，其中包括分析数据、可视化结果以及创建观察结果以形成分析中的后续步骤。 **Python 可以用来操纵数据(使用 pandas 之类的库)，精简工作流程，创建可视化(使用 Matplotlib)** 。
+数据分析师经常使用 Python 来描述和分类当前存在的数据。他们参与探索性的数据分析，其中包括分析数据、可视化结果以及创建观察结果以形成分析中的后续步骤。**Python 可以用来操纵数据(使用 pandas 之类的库)，精简工作流程，创建可视化(使用 Matplotlib)**。
 
 [![](img/46a5b4ba00a94f85a4da96a9cfbd991f.png)](https://web.archive.org/web/20221127002450/https://www.datacamp.com/courses/data-science-for-managers) Source: [Data Science for Managers](https://web.archive.org/web/20221127002450/https://www.datacamp.com/courses/data-science-for-managers)
 
@@ -46,14 +48,15 @@ Python 和 R 等其他开源编程语言正在迅速取代 Excel，后者无法�
 
 [![](img/3866ce22eedfa9075789be04b4bfcf46.png)](https://web.archive.org/web/20221127002450/https://www.datacamp.com/business) Source: [Wikipedia](https://web.archive.org/web/20221127002450/https://en.wikipedia.org/wiki/Prescriptive_analytics)
 
-决策科学家围绕业务问题构建他们的数据分析，并使用许多与数据科学家相同的技术和工具。他们的目标是让洞察变得可用，因此他们的模型和可视化方法必须能够传达这些洞察。 **Python 通常用于创建规定性分析工具，如[深度学习](https://web.archive.org/web/20221127002450/https://www.datacamp.com/tutorial/deep-learning-python)，它使用人工神经网络来优化结果**。
+决策科学家围绕业务问题构建他们的数据分析，并使用许多与数据科学家相同的技术和工具。他们的目标是让洞察变得可用，因此他们的模型和可视化方法必须能够传达这些洞察。**Python 通常用于创建规定性分析工具，如[深度学习](https://web.archive.org/web/20221127002450/https://www.datacamp.com/tutorial/deep-learning-python)，它使用人工神经网络来优化结果**。
 
 ## 面向商业分析的大众化 Python
 
 DataCamp 拥有丰富的 Python 课程，并且还在不断增加。不知道从哪里开始？我们鼓励有抱负的数据科学家加入我们的[数据科学家与 Python](https://web.archive.org/web/20221127002450/https://www.datacamp.com/tracks/data-scientist-with-python) 职业跟踪，参加精选课程。
 
-对于重视持续学习的公司来说， [DataCamp for Business](https://web.archive.org/web/20221127002450/https://www.datacamp.com/business) 使员工能够在业务分析的所有领域保持最新技能。
+对于重视持续学习的公司来说，[DataCamp for Business](https://web.archive.org/web/20221127002450/https://www.datacamp.com/business) 使员工能够在业务分析的所有领域保持最新技能。
 
 点击[此处](https://web.archive.org/web/20221127002450/https://www.datacamp.com/business/demo)安排我们平台的演示。
 
 [![](img/72cd0425ce93e3b4689197eeaa6d4f72.png)](https://web.archive.org/web/20221127002450/https://www.datacamp.com/business/demo)
+

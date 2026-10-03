@@ -1,3 +1,4 @@
+
 # 如何使用随机森林分类器在 Python 中执行字母识别
 
 > 原文：<https://pub.towardsai.net/how-to-perform-letter-recognition-in-python-using-random-forest-classifier-cdaca6a58e31?source=collection_archive---------3----------------------->
@@ -10,17 +11,24 @@ Jayson Hinrichsen 在 [Unsplash](https://unsplash.com/s/photos/letter-girl?utm_s
 
 这是使用随机森林分类器完成这项任务的指南
 
-如果您想了解更多关于随机森林代码的信息，请访问数据教授在[https://www.youtube.com/watch?v=XmSlFPDjKdc](https://www.youtube.com/watch?v=XmSlFPDjKdc)的视频
+如果您想了解更多关于随机森林代码的信息，请访问数据教授在 <https://www.youtube.com/watch?v=XmSlFPDjKdc> 的视频
 
 ## 目录:
 
 一、数据集信息
+
 二。下载数据
+
 III。为提高准确性做一些前期数据准备
+
 四。实施
+
 五、准确性
+
 六。混乱矩阵
+
 VII。代码
+
 VIII 的 Github 信息。参考
 
 # 一.数据集信息
@@ -36,11 +44,12 @@ VIII 的 Github 信息。参考
 创建者:
 
 大卫 j .斯莱特
+
 奥德斯塔公司；枫树大道 1890 号；115 套房；伊利诺伊州埃文斯顿，邮编 60201
 
 捐赠者:
 
-大卫·j·斯莱特(戴夫**' @ '**math.nwu.edu)(708)491–3867
+大卫·j·斯莱特(戴夫**'**@**'**math.nwu.edu)(708)491–3867
 
 **数据集信息:**
 
@@ -49,22 +58,38 @@ VIII 的 Github 信息。参考
 **属性信息:**
 
 1.字母大写字母(从 A 到 Z 的 26 个值)
-2。x-box 盒子的水平位置(整数)
-3。y-box 盒子的垂直位置【整数】
-4。
-框的宽度(整数)5。
-盒子的高度(整数)6。on pix total # on pixels(整数)
-7。x-bar 表示盒子中像素的 x 值(整数)
-8。y-bar 表示盒子中像素的 y 值(整数)
-9。x2bar 均值 x 方差(整数)
-10。y2bar 均值 y 方差(整数)
-11。xybar 均值 x y 相关(整数)
-12。x * x * y(整数)的 x2ybr 均值
-13。xy2br x * y * y(整数)的均值
-14。x-ege 平均边数从左到右(整数)
-15。x-ege 与 y(整数)的 xegvy 相关性
-16。y-ege 从下到上的平均边数(整数)
-17。y-ege 与 x(整数)的 yegvx 相关性
+
+2。`x-box` 盒子的水平位置(整数)
+
+3。`y-box` 盒子的垂直位置【整数】
+
+4。`box` 的宽度(整数)
+
+5。`box` 的高度(整数)
+
+6。`on pix` total # on pixels(整数)
+
+7。`x-bar` 表示盒子中像素的 `x` 值(整数)
+
+8。`y-bar` 表示盒子中像素的 `y` 值(整数)
+
+9。`x2bar` 均值 `x` 方差(整数)
+
+10。`y2bar` 均值 `y` 方差(整数)
+
+11。`xybar` 均值 `x y` 相关(整数)
+
+12。`x2ybr` `x * x * y`(整数)的均值
+
+13。`xy2br` `x * y * y`(整数)的均值
+
+14。`x-ege` 平均边数从左到右(整数)
+
+15。`x-ege` 与 `y`(整数)的 `xegvy` 相关性
+
+16。`y-ege` 从下到上的平均边数(整数)
+
+17。`y-ege` 与 `x`(整数)的 `yegvx` 相关性
 
 # 二。下载数据
 
@@ -120,7 +145,7 @@ Average Kurtosis Skew Variance Product
 
 将公式拖过所有数据行。(单元格引用会自动更改)
 
-将文件保存为 CSV 文件。我把我的命名为→ letter Class.csv
+将文件保存为 CSV 文件。我把我的命名为→ `letter Class.csv`
 
 # 四。履行
 
@@ -150,9 +175,9 @@ c.对类别列中的标签进行编码。这个类目前由字母 A-Z 组成，�
 letter_Class_csv['Letter'] = pd.factorize(letter_Class_csv['Letter'])[0]
 ```
 
-现在让我们把随机森林的数据分成两部分:x 和 y。
+现在让我们把随机森林的数据分成两部分:`x` 和 `y`。
 
-x 变量将包含用于执行预测的所有列，y 变量将包含要预测的类:
+`x` 变量将包含用于执行预测的所有列，`y` 变量将包含要预测的类:
 
 ```
 x = letter_Class_csv[['Column_1','Column_2','Column_3','Column_4','Column_5','Column_6','Column_7','Column_8','Column_9','Column_10','Column_11','Column_12','Column_13','Column_14','Column_15','Column_16'
@@ -160,7 +185,7 @@ x = letter_Class_csv[['Column_1','Column_2','Column_3','Column_4','Column_5','Co
 y = letter_Class_csv[['Letter']].values.flatten() # dependent variable
 ```
 
-接下来，我们可以使用 head 方法来查看我们的数据:
+接下来，我们可以使用 `head` 方法来查看我们的数据:
 
 ```
 letter_Class_csv.head()
@@ -170,27 +195,27 @@ letter_Class_csv.head()
 
 正如您在上面看到的，字母列没有字母，它有从 0 开始的数字来代替字母 A-Z。
 
-让我们检查 x 和 y 的形状。注意，y 变量必须是一个一维数组，这样才能工作:
+让我们检查 `x` 和 `y` 的形状。注意，`y` 变量必须是一个一维数组，这样才能工作:
 
 ```
 y.shape
 ```
 
-这将返回(20000，)
+这将返回 `(20000，)`
 
 ```
 x.shape
 ```
 
-这将返回(20000，16)
+这将返回 `(20000，16)`
 
-现在，调用分类器并将其赋给变量 rf。
+现在，调用分类器并将其赋给变量 `rf`。
 
 ```
 rf = RandomForestClassifier()rf.fit(x,y)
 ```
 
-将数据分为. 8 和. 2，使用以下标准代码进行测试和训练:
+将数据分为 `.8` 和 `.2`，使用以下标准代码进行测试和训练:
 
 ```
 X_train, X_test, Y_train, Y_test = train_test_split(x, y, test_size=0.2)
@@ -204,8 +229,10 @@ rf.fit(X_train, Y_train)
 
 您可以在此查看预测与实际情况:
 
-打印(rf.predict(X_test))
-打印(Y_test)
+```
+print(rf.predict(X_test))
+print(Y_test)
+```
 
 # 动词 （verb 的缩写）准确(性)
 
@@ -215,7 +242,7 @@ rf.fit(X_train, Y_train)
 print(rf.score(X_test, Y_test))
 ```
 
-这将返回 0.968，实质上意味着该模型在识别字母时的准确率为 96.8%。
+这将返回 `0.968`，实质上意味着该模型在识别字母时的准确率为 96.8%。
 
 # 不及物动词混淆矩阵
 
@@ -236,5 +263,6 @@ plt.show()
 
 参考资料:
 
-1.  石板，D. J .(未注明)。UCI 机器学习知识库:字母识别数据集。检索于 2021 年 3 月 27 日，来自[https://archive.ics.uci.edu/ml/datasets/Letter+Recognition](https://archive.ics.uci.edu/ml/datasets/Letter+Recognition)
-2.  Python 中的机器学习:建立分类模型。(2020 年 3 月 11 日)。检索于 2021 年 3 月 27 日，发自 https://www.youtube.com/watch?v=XmSlFPDjKdc
+1.  石板，D. J .(未注明)。UCI 机器学习知识库:字母识别数据集。检索于 2021 年 3 月 27 日，来自 <https://archive.ics.uci.edu/ml/datasets/Letter+Recognition>
+
+2.  Python 中的机器学习:建立分类模型。(2020 年 3 月 11 日)。检索于 2021 年 3 月 27 日，发自 <https://www.youtube.com/watch?v=XmSlFPDjKdc>

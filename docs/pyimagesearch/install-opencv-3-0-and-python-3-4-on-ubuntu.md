@@ -1,3 +1,5 @@
+
+
 # 在 Ubuntu 上安装 OpenCV 3.0 和 Python 3.4+
 
 > 原文：<https://pyimagesearch.com/2015/07/20/install-opencv-3-0-and-python-3-4-on-ubuntu/>
@@ -10,7 +12,7 @@
 
 在这篇博文的剩余部分，我将详细介绍如何在你的 Ubuntu 14.04+系统上安装 OpenCV 3.0 和 Python 3.4+绑定。如果您遵循了上一篇教程，您会注意到许多步骤是相同的(或者至少非常相似)，所以我对这篇文章进行了压缩。也就是说，当我们在本教程后面开始使用 CMake 时，一定要特别注意，以确保您正在编译支持 Python 3.4+的 OpenCV 3.0！
 
-# 如何在 Ubuntu 上安装 OpenCV 3.0 和 Python 3.4+
+## 如何在 Ubuntu 上安装 OpenCV 3.0 和 Python 3.4+
 
 **更新:**您现在正在阅读的教程涵盖了如何在 ***Ubuntu 14.04*** 上安装带有 Python 3.4+绑定的 OpenCV 3.0。本教程 ***仍然可以完美运行*** ，但是如果你想在 OpenCV 3.1 和 Python 3.5+的较新 ***Ubuntu 16.04*** 上安装 OpenCV，请使用本最新更新的教程:
 
@@ -35,42 +37,36 @@
 ```py
 $ sudo apt-get update
 $ sudo apt-get upgrade
-
 ```
 
 安装用于编译 OpenCV 3.0 的开发工具:
 
 ```py
 $ sudo apt-get install build-essential cmake git pkg-config
-
 ```
 
 安装用于从磁盘读取各种*图像格式*的库和包；
 
 ```py
 $ sudo apt-get install libjpeg8-dev libtiff4-dev libjasper-dev libpng12-dev
-
 ```
 
 安装几个用来从磁盘读取*视频格式*的库:
 
 ```py
 $ sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
-
 ```
 
 安装 GTK，这样我们就可以使用 OpenCV 的 GUI 特性:
 
 ```py
 $ sudo apt-get install libgtk2.0-dev
-
 ```
 
 安装用于优化 OpenCV 内部各种功能的软件包，例如矩阵运算:
 
 ```py
 $ sudo apt-get install libatlas-base-dev gfortran
-
 ```
 
 ## 步骤 2:设置 Python(第 1 部分)
@@ -80,7 +76,6 @@ $ sudo apt-get install libatlas-base-dev gfortran
 ```py
 $ wget https://bootstrap.pypa.io/get-pip.py
 $ sudo python3 get-pip.py
-
 ```
 
 注意我在安装`pip`的时候特意注明了`python3`**。如果你不提供`python3`，那么 Ubuntu 将试图在你的 Python 2.7 发行版上安装`pip`，这不是我们想要的。**
@@ -93,7 +88,6 @@ $ sudo python3 get-pip.py
 
 ```py
 $ sudo pip3 install virtualenv virtualenvwrapper
-
 ```
 
 同样，注意我是如何指定`pip3`而不仅仅是`pip`的——我只是清楚地表明这些包应该为 Python 3.4 安装。
@@ -105,7 +99,6 @@ $ sudo pip3 install virtualenv virtualenvwrapper
 export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
 export WORKON_HOME=$HOME/.virtualenvs
 source /usr/local/bin/virtualenvwrapper.sh
-
 ```
 
 注意我是如何将`VIRTUALENVWRAPPER_PYTHON`指向我们的 Python 3 二进制文件在 Ubuntu 系统上的位置的。
@@ -114,14 +107,12 @@ source /usr/local/bin/virtualenvwrapper.sh
 
 ```py
 $ source ~/.bashrc
-
 ```
 
 最后，让我们创建我们的`cv`虚拟环境，在这里我们将使用 OpenCV 3.0 和 Python 3.4 进行计算机视觉开发:
 
 ```py
 $ mkvirtualenv cv
-
 ```
 
 ## 步骤 2:设置 Python(第 2 部分)
@@ -130,14 +121,12 @@ $ mkvirtualenv cv
 
 ```py
 $ sudo apt-get install python3.4-dev
-
 ```
 
 OpenCV 将图像表示为 NumPy 数组，因此我们需要将 [NumPy](http://www.numpy.org/) 安装到我们的`cv`虚拟环境中:
 
 ```py
 $ pip install numpy
-
 ```
 
 如果你最终得到一个与 pip 的`.cache`目录相关的*权限被拒绝*错误，就像这样:
@@ -151,7 +140,6 @@ $ pip install numpy
 ```py
 $ sudo rm -rf ~/.cache/pip/
 $ pip install numpy
-
 ```
 
 现在您应该有一个很好的 NumPy 的干净安装了:
@@ -169,7 +157,6 @@ $ cd ~
 $ git clone https://github.com/Itseez/opencv.git
 $ cd opencv
 $ git checkout 3.0.0
-
 ```
 
 ***更新(2016 年 1 月 3 日):**你可以用任何当前版本替换`3.0.0`版本(目前是`3.1.0`)。请务必查看[OpenCV.org](http://opencv.org/category/news)了解最新发布的信息。*
@@ -181,7 +168,6 @@ $ cd ~
 $ git clone https://github.com/Itseez/opencv_contrib.git
 $ cd opencv_contrib
 $ git checkout 3.0.0
-
 ```
 
 同样，确保你为`opencv_contrib`检查的 ***版本与你为上面的`opencv`检查的*** 版本相同，否则你可能会遇到编译错误。
@@ -198,7 +184,6 @@ $ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 	-D INSTALL_PYTHON_EXAMPLES=ON \
 	-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib/modules \
 	-D BUILD_EXAMPLES=ON ..
-
 ```
 
 ***更新(2016 年 1 月 3 日):**为了构建 OpenCV `3.1.0`，需要在`cmake`命令中设置`-D INSTALL_C_EXAMPLES=OFF`(而不是`ON`)。OpenCV v3.1.0 CMake 构建脚本中有一个错误，如果您打开此开关，可能会导致错误。一旦您将此开关设置为 off，CMake 应该会顺利运行。*
@@ -215,7 +200,6 @@ $ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 
 ```py
 $ make -j4
-
 ```
 
 其中 *4* 可以替换为处理器上可用内核的数量，以加快编译时间。
@@ -225,7 +209,6 @@ $ make -j4
 ```py
 $ sudo make install
 $ sudo ldconfig
-
 ```
 
 ## 第四步:Sym-link OpenCV 3.0
@@ -245,7 +228,6 @@ $ sudo ldconfig
 ```py
 $ cd ~/.virtualenvs/cv/lib/python3.4/site-packages/
 $ ln -s /usr/local/lib/python3.4/site-packages/cv2.cpython-34m.so cv2.so
-
 ```
 
 注意我是如何将名称从`cv2.cpython-34m.so`改为`cv2.so`的——这样 Python 可以使用名称`cv2`导入我们的 OpenCV 绑定。
@@ -260,9 +242,12 @@ $ ln -s /usr/local/lib/python3.4/site-packages/cv2.cpython-34m.so cv2.so
 
 ## 步骤 5:测试 OpenCV 3.0 和 Python 3.4+安装
 
-做得好！您已经在您的 Ubuntu 系统上成功安装了 OpenCV 3.0 和 Python 3.4+绑定(以及虚拟环境支持)！
 
-但是在我们打开香槟和啤酒之前，让我们确认一下这个装置已经工作了。首先，确保您处于`cv`虚拟环境中，然后启动 Python 3 并尝试导入`cv2`:
+
+
+做得好！您已经在您的 Ubuntu 系统上成功安装了 OpenCV 3.0 和 Python 3.4+ 绑定（以及虚拟环境支持）！
+
+但是在我们打开香槟和啤酒之前，让我们确认一下这个装置已经工作了。首先，确保您处于 `cv` 虚拟环境中，然后启动 Python 3 并尝试导入 `cv2`：
 
 ```py
 $ workon cv
@@ -270,21 +255,20 @@ $ python
 >>> import cv2
 >>> cv2.__version__
 '3.0.0'
-
 ```
 
-下面是我在自己的 Ubuntu 系统上用 Python 3.4+导入 OpenCV 3.0 的例子:
+下面是我在自己的 Ubuntu 系统上用 Python 3.4+ 导入 OpenCV 3.0 的例子：
 
 [![Figure 6: OpenCV 3.0 with Python 3.4+ bindings has been successfully installed on the Ubuntu system!](img/47b5f9a3b5c6b0d1f5aafcc29bb3670c.png)](https://pyimagesearch.com/wp-content/uploads/2015/06/ubuntu_cv3py3_installed.jpg)
 
 **Figure 6:** OpenCV 3.0 with Python 3.4+ bindings has been successfully installed on the Ubuntu system!
 
-如你所见，OpenCV 3.0 与 Python 3.4+绑定已经成功安装在我的 Ubuntu 系统上！
+如你所见，OpenCV 3.0 与 Python 3.4+ 绑定已经成功安装在我的 Ubuntu 系统上！
 
-# 摘要
+## 摘要
 
-在本教程中，我演示了如何在你的 Ubuntu 系统上安装 OpenCV 3.0 和 Python 3.4+绑定。这篇文章与我们之前关于在 Ubuntu 上安装 OpenCV 3.0 和 Python 2.7 的教程非常相似，但是利用了 OpenCV 3.0 新的 Python 3+支持，确保我们可以在工作中使用 Python 3 解释器。
+在本教程中，我演示了如何在你的 Ubuntu 系统上安装 OpenCV 3.0 和 Python 3.4+ 绑定。这篇文章与我们之前关于在 Ubuntu 上安装 OpenCV 3.0 和 Python 2.7 的教程非常相似，但是利用了 OpenCV 3.0 新的 Python 3+ 支持，确保我们可以在工作中使用 Python 3 解释器。
 
-虽然拥有 Python 3.4+支持真的很棒，而且肯定是 Python 编程语言的未来，但我也建议您在考虑从 Python 2.7 迁移到 Python 3.4 时要特别小心。对于许多科学开发人员来说，从 Python 2.7 迁移到 3.4 是一个缓慢而艰难的过程。虽然像 NumPy、SciPy 和 scikit-learn 这样的大型 Python 包已经做出了改变，但是仍然有其他较小的库依赖于 Python 2.7。也就是说，如果你是一名从事计算机视觉、机器学习或数据科学的科学开发人员，当你迁移到 Python 3.4 时，你会想要小心，因为你可以很容易地将你的研究归类。
+虽然拥有 Python 3.4+ 支持真的很棒，而且肯定是 Python 编程语言的未来，但我也建议您在考虑从 Python 2.7 迁移到 Python 3.4 时要特别小心。对于许多科学开发人员来说，从 Python 2.7 迁移到 3.4 是一个缓慢而艰难的过程。虽然像 NumPy、SciPy 和 scikit-learn 这样的大型 Python 包已经做出了改变，但是仍然有其他较小的库依赖于 Python 2.7。也就是说，如果你是一名从事计算机视觉、机器学习或数据科学的科学开发人员，当你迁移到 Python 3.4 时，你会想要小心，因为你可以很容易地将你的研究归类。
 
-在接下来的几周内，OpenCV 3.0 安装节将会继续，所以如果你想在新的安装教程发布时收到电子邮件更新(例如用家酿安装 OpenCV 3.0，在 Raspberry Pi 上安装 OpenCV 3.0，等等)，请在下面的表格中输入你的电子邮件地址。
+在接下来的几周内，OpenCV 3.0 安装节将会继续，所以如果你想在新的安装教程发布时收到电子邮件更新（例如用家酿安装 OpenCV 3.0，在 Raspberry Pi 上安装 OpenCV 3.0，等等），请在下面的表格中输入你的电子邮件地址。

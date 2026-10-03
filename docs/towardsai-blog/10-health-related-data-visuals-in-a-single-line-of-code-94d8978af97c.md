@@ -1,3 +1,5 @@
+
+
 # 单行代码中包含 10 多种健康相关数据
 
 > 原文：<https://pub.towardsai.net/10-health-related-data-visuals-in-a-single-line-of-code-94d8978af97c?source=collection_archive---------7----------------------->
@@ -32,17 +34,14 @@ coaching.adamrossnelson.com](https://coaching.adamrossnelson.com/blog/20-health-
 
 # 标准进口
 
-首先，我们将加载用于分析数据的常用 python 库:
+首先，我们将加载用于分析数据的常用 python 库：
 
-Pandas:存储表格数据的首选 python 包；
+- `Pandas`：存储表格数据的首选 python 包；
+- `Matplotlib`：创建和编辑数据可视化；
+- `Seaborn`：又一个创建数据可视化的包。`Seaborn` 是建立在 `matplotlib` 之上的，它允许使用更少的代码创建更有洞察力的情节；
+- `Requests`：向特定的 URL 发送 HTTP 请求；我们将使用它从某些网站下载数据。
 
-Matplotlib:创建和编辑数据可视化；
-
-Seaborn:又一个创建数据可视化的包。Seaborn 是建立在 matplotlib 之上的，它允许使用更少的代码创建更有洞察力的情节；
-
-Requests:向特定的 URL 发送 HTTP 请求；我们将使用它从某些网站下载数据。
-
-让我们通过使用 seaborn set 方法(选择我们喜欢的绘图接口)和 seaborn set_context 方法(控制绘图中元素的大小)来加载一些我喜欢的绘图设置。
+让我们通过使用 `seaborn` 的 `set` 方法（选择我们喜欢的绘图接口）和 `seaborn` 的 `set_context` 方法（控制绘图中元素的大小）来加载一些我喜欢的绘图设置。
 
 最后，我们还将创建对象来存储我的首选调色板，以便在需要时轻松设计我们的地块。
 
@@ -76,7 +75,7 @@ my_palette = ['#2962FF','#F6575E','#FAC33E',
 
 现在，即使是科学家也不能完全解释人类注意力的工作原理，但是最近的科学研究已经能够阐明这一点。
 
-下面，我们将分析一项研究的结果，该研究测量了不同的人在基于他们的注意力类型(即他们在测试时是否专注或分心)的 3 种不同测试中的平均得分。
+下面，我们将分析一项研究的结果，该研究测量了不同的人在基于他们的注意力类型（即他们在测试时是否专注或分心）的 3 种不同测试中的平均得分。
 
 ```
 sns.FacetGrid(sns.load_dataset('attention'),
@@ -88,11 +87,11 @@ sns.FacetGrid(sns.load_dataset('attention'),
                                             y=1.1)
 ```
 
-对于结果:
+对于结果：
 
 ![](img/0542b6c85caa1260edd14ed8b8af58ce.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 # 活火山
 
@@ -102,15 +101,15 @@ sns.FacetGrid(sns.load_dataset('attention'),
 
 然而，由于大规模火山爆发并不经常发生，大多数人都低估了它们的风险。但是历史告诉我们，这是愚蠢的，因为一些火山灾难会突然夺去成千上万人的生命。
 
-因此，让我们使用人道主义数据交换中的一个数据集，看看活火山的分布情况(通过人口暴露指数来衡量)。
+因此，让我们使用人道主义数据交换中的一个数据集，看看活火山的分布情况（通过人口暴露指数来衡量）。
 
-如果你不知道，人口暴露指数(简称 PEI)是评估火山潜在风险的最可靠的指数之一。某座火山的 PEI 值越高，住在附近的人就越应该担心。
+如果你不知道，人口暴露指数（简称 PEI）是评估火山潜在风险的最可靠的指数之一。某座火山的 PEI 值越高，住在附近的人就越应该担心。
 
 现在，在我们继续之前，在下面的代码中需要记住一些事情。
 
-我们将使用行继续符——通过在每一行的末尾使用反斜杠\\,以便使代码可读，同时仍然能够在一行代码中加载整个数据可视化。
+我们将使用行继续符——通过在每一行的末尾使用反斜杠 `\`，以便使代码可读，同时仍然能够在一行代码中加载整个数据可视化。
 
-我们还使用 pandas 查询方法只选择活火山。
+我们还使用 `pandas` 的 `query` 方法只选择活火山。
 
 解决了这个问题，让我们继续。
 
@@ -130,17 +129,17 @@ sns.histplot(data=pd.read_csv('https://data.humdata.org/dataset/'\
                                 ylabel='# of Active Volcanoes')
 ```
 
-对于结果:
+对于结果：
 
 ![](img/52e4b87c98eba2886dc92606615d3789.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 查看活火山分布的另一个有趣的方法是按地区查看它们。
 
 所以让我们来看看火山最活跃的五个地区是什么。
 
-PS:在下面的代码中，我们使用了 order 参数来控制水平条形图中显示的组的顺序。
+PS：在下面的代码中，我们使用了 `order` 参数来控制水平条形图中显示的组的顺序。
 
 ```
 sns.catplot(data = pd.read_csv('https://data.humdata.org/'\
@@ -168,11 +167,11 @@ sns.catplot(data = pd.read_csv('https://data.humdata.org/'\
                   label= 'lablezao')
 ```
 
-对于结果:
+对于结果：
 
 ![](img/9d3a96013cc8c07075ef440d0316fdab.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 让我们添加条形标签来指定条形的值。
 
@@ -206,11 +205,11 @@ plot = sns.catplot(data = pd.read_csv('https://data.humdata.org/'/
 plot.ax.bar_label(plot.ax.containers[0])
 ```
 
-对于结果:
+对于结果：
 
 ![](img/cf89da843cbccbedb409d3d217a2b6ec.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 # 乌克兰和其他战区
 
@@ -218,11 +217,11 @@ plot.ax.bar_label(plot.ax.containers[0])
 
 记住这一点，让我们调查一下自乌克兰战争开始以来，这种性质的犯罪发生的频率。
 
-现在，在我们开始之前，在下面的代码中需要记住一些事情:
+现在，在我们开始之前，在下面的代码中需要记住一些事情：
 
-首先，我们在 read_csv 方法中使用了 parse_dates 和 infer_datetime_format 参数，以便轻松地将日期列解析为适当的格式。
+首先，我们在 `read_csv` 方法中使用了 `parse_dates` 和 `infer_datetime_format` 参数，以便轻松地将日期列解析为适当的格式。
 
-我们还使用 pandas Grouper 方法对定期格式的日期时间数据进行分组。(这种方法在处理 datetime 时非常有用，所以如果您不熟悉它的工作方式，我强烈建议您查看一下[文档](https://pandas.pydata.org/docs/reference/api/pandas.Grouper.html))。
+我们还使用 `pandas` 的 `Grouper` 方法对定期格式的日期时间数据进行分组。（这种方法在处理 datetime 时非常有用，所以如果您不熟悉它的工作方式，我强烈建议您查看一下[文档](https://pandas.pydata.org/docs/reference/api/pandas.Grouper.html)）。
 
 ```
 sns.lineplot(data=pd.read_csv('https://docs.google.com/'
@@ -245,11 +244,11 @@ sns.lineplot(data=pd.read_csv('https://docs.google.com/'
                 xlabel='Attack Date')
 ```
 
-对于结果:
+对于结果：
 
 ![](img/6f78977dddd64fcb5364e4b27b50edb6.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 战争罪不仅限于乌克兰战争，甚至援助人员也经常成为目标。
 
@@ -271,7 +270,7 @@ pd.read_excel('https://data.humdata.org/dataset/'\
 
 ![](img/be1fd41ca36fa6728081fd096655096c.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 # 医护人员
 
@@ -283,13 +282,17 @@ pd.read_excel('https://data.humdata.org/dataset/'\
 
 例如，让我们从找出医疗保健行业中平均收入最高的职业开始分析。
 
-现在，在我们继续之前，在下面的代码中需要注意一些事情:
+现在，在我们继续之前，在下面的代码中需要注意一些事情：
 
-*   首先，由于数据来源于一个 Html 页面，我们必须使用 requests get 方法来下载它…
-*   我们还使用了 astype 函数来轻松转换 year 列的数据类型。
-*   并且——一如既往——我们使用行继续符使这一大行代码易于阅读。
+- 首先，由于数据来源于一个 HTML 页面，我们必须使用 `requests` 的 `get` 方法来下载它…
+- 我们还使用了 `astype` 函数来轻松转换 `year` 列的数据类型。
 
-好了，现在让我们继续:
+
+
+
+* 并且——一如既往——我们使用行继续符使这一大行代码易于阅读。
+
+好了，现在让我们继续：
 
 ```
 pd.DataFrame(requests.get('https://backend-api.datausa.io/'\
@@ -323,13 +326,13 @@ pd.DataFrame(requests.get('https://backend-api.datausa.io/'\
                                                                50000)]))
 ```
 
-对于结果:
+对于结果：
 
 ![](img/c61470038348f939de1ba945886e9cc1.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
-同样，您可以通过调用 bar_labels 方法向该图添加条形标签，并使其更有洞察力。
+同样，您可以通过调用`bar_labels`方法向该图添加条形标签，并使其更有洞察力。
 
 ```
 plot = pd.DataFrame(requests.get('https://backend-api.datausa.io/'\
@@ -363,11 +366,11 @@ plot.bar_label(plot.containers[0],
              color = 'white')
 ```
 
-对于结果:
+对于结果：
 
 ![](img/10c30a12d6f966d61c4148f36789662e.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 另一个值得从数据中挖掘的有意义的见解是显示拥有最多工人的职业。
 
@@ -391,11 +394,11 @@ pd.DataFrame(requests.get('https://backend-api.datausa.io'\
                             legend='',ylabel='',radius=1.2)
 ```
 
-对于结果:
+对于结果：
 
 ![](img/4e76db076e0c0612aa2b410eb37ddea9.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 # 与工作有关的伤害
 
@@ -418,7 +421,7 @@ sns.boxplot(data=pd.read_csv('https://corgis-edu.github.io/'\
 
 ![](img/f1f9af689d81cbeb33fb23a126c15975.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 # Covid 数据
 
@@ -444,11 +447,11 @@ sns.lineplot(data=pd.read_csv('https://corgis-edu.github.io/'\
                  + [f'{i}-20' for i in range(10,12)]))
 ```
 
-对于结果:
+对于结果：
 
 ![](img/6f58aa04b2d82062fb2d6f1d33b36684.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 # 酒精和毒品消费
 
@@ -456,9 +459,9 @@ sns.lineplot(data=pd.read_csv('https://corgis-edu.github.io/'\
 
 因此，记住这一点，让我们从物质滥用和精神健康数据档案中载入数据集，亲眼看看这种相关性的程度。
 
-在下面的代码中，我们将在 plot.scatter 方法中使用参数“s ”(代表大小)来添加大麻使用的第三个维度。这种三维散点图也被称为气泡图，当你认为有多个变量值得关注时，它可以非常方便地发现视觉相关性。
+在下面的代码中，我们将在`plot.scatter`方法中使用参数`"s"`（代表大小）来添加大麻使用的第三个维度。这种三维散点图也被称为气泡图，当你认为有多个变量值得关注时，它可以非常方便地发现视觉相关性。
 
-我们还将在. figure.legend()方法中使用 bbox_to_anchor 参数，以便将图例框移动到绘图的右下角。
+我们还将在`.figure.legend()`方法中使用`bbox_to_anchor`参数，以便将图例框移动到绘图的右下角。
 
 ```
 pd.read_csv('https://corgis-edu.github.io/'\
@@ -485,15 +488,17 @@ pd.read_csv('https://corgis-edu.github.io/'\
                                                0))
 ```
 
-对于结果:
+对于结果：
 
 ![](img/a37356e2faccb20074e4805bb18c991f.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 稍加修改，我们就可以将这种三向关系形象化为关联矩阵热图。
 
-```
+
+
+```python
 sns.heatmap(
 pd.read_csv('https://corgis-edu.github.io/'\
             +'corgis/datasets/csv/drugs/drugs.csv').query('Year == 2018')\
@@ -503,11 +508,11 @@ pd.read_csv('https://corgis-edu.github.io/'\
     annot=True, cmap=my_blues_d)
 ```
 
-对于结果:
+对于结果：
 
 ![](img/37e9c4f637483ad006255216b7f439c2.png)
 
-图片来源:作者用上面的代码生成的插图。
+图片来源：作者用上面的代码生成的插图。
 
 # 选定的限制
 
@@ -521,7 +526,7 @@ pd.read_csv('https://corgis-edu.github.io/'\
 
 对于一些例子，本文使用了行继续符。在 Python 中，反斜杠`\`完成行的延续。另一种实现行连续的技术是 Python 允许代码在逗号之间的下一行继续。
 
-就本文而言，换行(或续行)不算第二行代码。
+就本文而言，换行（或续行）不算第二行代码。
 
 ## 串并置
 
@@ -529,7 +534,7 @@ pd.read_csv('https://corgis-edu.github.io/'\
 
 ## 索引列表表格列表
 
-阅读`pd.read_html()`的文档。这个熊猫代码返回熊猫数据帧的列表。方括号中的列表索引，比如`pd.read_html()[i]`起作用，其中 I 代表 read_html 方法返回的列表上的索引。
+阅读`pd.read_html()`的文档。这个熊猫代码返回熊猫数据帧的列表。方括号中的列表索引，比如`pd.read_html()[i]`起作用，其中`i`代表`read_html`方法返回的列表上的索引。
 
 ## 获取数据
 
@@ -545,7 +550,7 @@ pd.read_csv('https://corgis-edu.github.io/'\
 
 coaching.adamrossnelson.com](https://coaching.adamrossnelson.com/) 
 
-感谢阅读。把你的想法和主意发给我。你可以写信只是为了说声嗨。如果你真的需要告诉我是怎么错的，我期待着尽快和你聊天。推特:[@ adamrossnelson](https://twitter.com/adamrossnelson)LinkedIn:[亚当罗斯尼尔森](https://www.linkedin.com/in/arnelson/)。
+感谢阅读。把你的想法和主意发给我。你可以写信只是为了说声嗨。如果你真的需要告诉我是怎么错的，我期待着尽快和你聊天。推特：[@adamrossnelson](https://twitter.com/adamrossnelson) LinkedIn：[亚当罗斯尼尔森](https://www.linkedin.com/in/arnelson/)。
 
 # 相关阅读
 

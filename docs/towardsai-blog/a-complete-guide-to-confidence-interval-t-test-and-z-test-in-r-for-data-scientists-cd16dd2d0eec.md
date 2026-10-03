@@ -1,3 +1,4 @@
+
 # 数据科学家置信区间、t 检验和 z 检验完全指南
 
 > 原文：<https://pub.towardsai.net/a-complete-guide-to-confidence-interval-t-test-and-z-test-in-r-for-data-scientists-cd16dd2d0eec?source=collection_archive---------0----------------------->
@@ -19,20 +20,14 @@ r 有一些非常丰富的库和强大的功能，可以在一行代码中同时
 本文将从置信区间和假设检验的基本概念开始，然后我们将通过例子学习每个概念。
 
 > **我们将介绍:**
-
-1.  什么是置信区间和基本的手工计算
-
-2.R 中一个样本均值的 z 检验
-
-3.R 中一个样本均值的 t 检验
-
-4.R 中两个样本均值的比较
-
-5.R 中样本均值和置信区间的双边检验
-
-6.R 中一个样本比例和置信区间的检验
-
-7.R 中两样本比例和置信区间的检验
+> 
+> 1.  什么是置信区间和基本的手工计算
+> 2.  R 中一个样本均值的 z 检验
+> 3.  R 中一个样本均值的 t 检验
+> 4.  R 中两个样本均值的比较
+> 5.  R 中样本均值和置信区间的双边检验
+> 6.  R 中一个样本比例和置信区间的检验
+> 7.  R 中两样本比例和置信区间的检验
 
 > 我先说一些基本的理论观点。如果你不完全理解，没关系。稍后，当我们完成例子并使用 R 时，就很容易了。但是理解理论上的想法很重要。
 
@@ -384,16 +379,18 @@ z.test 函数中传递的所有参数都是不言自明的。将 mu 设置为 0 
 
 ![](img/fa18cb6a1b7546ccf2f674a5627d0f16.png)
 
-我们将使用 z 检验，如示例 3 所示。这将在一行简单的代码中为我们提供 z 统计量、p 值和置信区间。
 
-因为我们在这里不比较两个平均值，所以我们在这里只传递一个数据，第二个数据将被设置为零。“alternative”参数需要设置为“双边”,因为我们在这里不检查大于或小于。平均值可以更大或更小。所以，它是双面的。
+
+我们将使用`z`检验，如示例 3 所示。这将在一行简单的代码中为我们提供`z`统计量、`p`值和置信区间。
+
+因为我们在这里不比较两个平均值，所以我们在这里只传递一个数据，第二个数据将被设置为零。`alternative`参数需要设置为`"two.sided"`，因为我们在这里不检查大于或小于。平均值可以更大或更小。所以，它是双面的。
 
 ```
 z.test(h$Chol, NULL, alternative = "two.sided",
        mu = 245, sigma.x = sd(h$Chol), sigma.y = NULL, conf.level = 0.95)
 ```
 
-输出:
+输出：
 
 ```
 One-sample z-Testdata:  h$Chol
@@ -406,11 +403,11 @@ mean of x
  246.6931
 ```
 
-看，p 值是 0.5692，不小于或等于显著性水平 0.05。所以，我们没有足够的证据来拒绝零假设。所以人口的平均胆固醇水平是 245。
+看，`p`值是 0.5692，不小于或等于显著性水平 0.05。所以，我们没有足够的证据来拒绝零假设。所以人口的平均胆固醇水平是 245。
 
 根据上面的输出，置信区间是 240.86 到 252.52。因此，我们有 95%的把握认为，原始人群意味着胆固醇水平将在 240.86 至 252.52 之间下降。
 
-> 通常使用 z.test 或 t.test 函数来寻找 r 中的置信区间。但是请记住，如果您使用这些函数来寻找置信区间，则“替代”参数必须始终设置为“双侧”。
+> 通常使用`z.test`或`t.test`函数来寻找 R 中的置信区间。但是请记住，如果您使用这些函数来寻找置信区间，则`alternative`参数必须始终设置为`"two.sided"`。
 
 ## 比例测试
 
@@ -418,53 +415,53 @@ mean of x
 
 比例检验的概念与手段检验没有太大的不同。它测试一个较大群体的人口比例与样本比例的差距。假设我们要测试 10 岁以下上过游泳课的孩子的比例。我们不能去问世界上所有的孩子，他们是否在不到 10 岁的时候上过游泳课。因此，我们将抽取 100、1000、5000 个样本，或者是我们能够承受的数目，并从这些样本中推断出大量人口的信息。
 
-> 只有当样本量足够大时，比例检验才有效。一个常见的经验法则是 n*p0 和 n*(1-p0)都必须大于 10，其中 p0 是感兴趣的人口比例。
+> 只有当样本量足够大时，比例检验才有效。一个常见的经验法则是`n*p0`和`n*(1-p0)`都必须大于 10，其中`p0`是感兴趣的人口比例。
 
-z 统计的公式为:
+`z`统计的公式为：
 
 ![](img/ab190109b7b40da8cf2611558107bdc6.png)
 
-在这个公式中，p-hat 是声称的人口比例，p0 是在零假设下的人口比例。n 是样本量。
+在这个公式中，`p-hat`是声称的人口比例，`p0`是在零假设下的人口比例。`n`是样本量。
 
-置信区间的等式为:
+置信区间的等式为：
 
 ![](img/92f707975970e5cb81736127a54a3fc2.png)
 
-标准误差计算如下:
+标准误差计算如下：
 
 ![](img/0142dce74aafc6f0f7ed714c1178a250.png)
 
-我想简单地展示所有的公式，但是正如我在开始提到的，这篇文章将集中在 r 上。
+我想简单地展示所有的公式，但是正如我在开始提到的，这篇文章将集中在 R 上。
 
-> **例 5:**
-
-当地医疗保健提供商声称，29 至 77 岁的人口中有 50%患有某种类型的心脏病。根据这个心脏数据集，大约 46%的 29 至 77 岁人口患有心脏病。我们决定计算特定年龄组患心脏病人口比例的 90%置信区间。此外，测试该特定年龄组患心脏病的人口比例是否为 50%。
+> **例 5：**
+>
+> 当地医疗保健提供商声称，29 至 77 岁的人口中有 50%患有某种类型的心脏病。根据这个心脏数据集，大约 46%的 29 至 77 岁人口患有心脏病。我们决定计算特定年龄组患心脏病人口比例的 90%置信区间。此外，测试该特定年龄组患心脏病的人口比例是否为 50%。
 
 **解决方案**
 
-首先设置假设和 alpha 级别
+首先设置假设和 alpha 级别。
 
 问题陈述里已经提到了置信区间是 90%。所以阿尔法值是 0.1。
 
-无效假设是:
+无效假设是：
 
 ![](img/d0f1629c845cb78df28abc7f6e7f448c.png)
 
-另一个假设是:
+另一个假设是：
 
 ![](img/2f22e67f0d7eb59edb851dbc59247289.png)
 
-我们将使用 prop.test 函数，它将为我们提供检验统计量、p 值和置信区间等所有信息。
+我们将使用`prop.test`函数，它将为我们提供检验统计量、`p`值和置信区间等所有信息。
 
 > 供您参考，在数据集中，样本人群的年龄范围是 29 到 77 岁。
 
-要使用 prop.test 函数，我们需要知道心脏数据集中的数据总数，以及有多少人患有心脏病。
+要使用`prop.test`函数，我们需要知道心脏数据集中的数据总数，以及有多少人患有心脏病。
 
 ```
 nrow(h)
 ```
 
-输出
+输出：
 
 ```
 303
@@ -476,7 +473,7 @@ nrow(h)
 nrow(h[h$AHD == 'Yes',])
 ```
 
-输出:
+输出：
 
 ```
 139
@@ -489,7 +486,7 @@ prop.test(139, 303, p=0.50, alternative = "two.sided",
           conf.level = 0.9)
 ```
 
-输出:
+输出：
 
 ```
 1-sample proportions test with continuity correctiondata:  139 out of 303, null probability 0.5
@@ -502,15 +499,15 @@ sample estimates:
 0.4587459
 ```
 
-仔细查看输出。这里我们得到了 X 平方作为检验统计量，实际上是卡方。如果对卡方统计量求平方根，这就是 z 统计量。p 值为 0.168，大于 alpha 值。我们没有足够的证据来否定无效假设。这意味着 29 岁至 77 岁年龄段患心脏病的人口比例为 50%，显著性水平为 0.1。
+仔细查看输出。这里我们得到了`X`平方作为检验统计量，实际上是卡方。如果对卡方统计量求平方根，这就是`z`统计量。`p`值为 0.168，大于 alpha 值。我们没有足够的证据来否定无效假设。这意味着 29 岁至 77 岁年龄段患心脏病的人口比例为 50%，显著性水平为 0.1。
 
 上面的输出显示置信区间是 0.41 到 0.51。
 
 **如果我们想比较两个比例呢？**
 
-> **例 6:**
-
-在同一个数据集中，让我们检查患有心脏病的男性和女性的人口比例在 29 岁到 77 岁之间是否相同。假设显著性水平为 0.1。
+> **例 6：**
+>
+> 在同一个数据集中，让我们检查患有心脏病的男性和女性的人口比例在 29 岁到 77 岁之间是否相同。假设显著性水平为 0.1。
 
 **解决方案**
 
@@ -518,19 +515,19 @@ sample estimates:
 
 ![](img/fdc981d540a88fe28712d40abf66e802.png)
 
-另一个假设应该是在特定年龄范围内患心脏病的男性和女性的人口比例不相同:
+另一个假设应该是在特定年龄范围内患心脏病的男性和女性的人口比例不相同：
 
 ![](img/04f37239d1600c97545792edfe2f16f6.png)
 
 我们可以使用和之前完全一样的函数。唯一的变化是，我们需要将患有心脏病的男性人数和患有心脏病的女性人数都作为第一个参数传递。在第二个参数中，我们需要使用男性总数和女性总数。
 
-我们可以使用 R 中的一个表函数获得所有信息:
+我们可以使用 R 中的一个表函数获得所有信息：
 
 ```
 table(h$Sex, h$AHD)
 ```
 
-输出:
+输出：
 
 ```
  No Yes
@@ -538,14 +535,14 @@ table(h$Sex, h$AHD)
 1  92 114
 ```
 
-现在，我们可以使用 prop.test 函数:
+现在，我们可以使用`prop.test`函数：
 
 ```
 prop.test(c(114, 25), c(206, 97), alternative = "two.sided",
           conf.level = 0.9, correct =FALSE)
 ```
 
-输出:
+输出：
 
 ```
 2-sample test for equality of proportions without continuity correctiondata:  c(114, 25) out of c(92 + 114, 72 + 25)
@@ -558,39 +555,49 @@ sample estimates:
 0.5533981 0.2577320
 ```
 
-从输出中可以看出，p 值小于 alpha 值 0.1。所以我们有足够的证据拒绝零假设。这意味着男性和女性患心脏病的比例是不同的。
+从输出中可以看出，`p`值小于 alpha 值 0.1。所以我们有足够的证据拒绝零假设。这意味着男性和女性患心脏病的比例是不同的。
 
 置信区间为 0.19 和 0.41。这意味着我们有 90%的把握认为男性和女性患心脏病的人口比例差异在 0.8 到 0.4 之间。
 
 ## 结论
 
-在这篇文章中，我尝试了使用置信区间、t 检验和 z 检验的不同类型问题的例子。使用 R 的几个功能来执行所有这些统计推断。在每个例子之后，结果的解释被清楚地讨论。这些不是唯一的测试。还有其他假设检验方法可用。但是我相信这些测试应该对你日常工作中的很多问题有帮助。
+在这篇文章中，我尝试了使用置信区间、`t`检验和`z`检验的不同类型问题的例子。使用 R 的几个功能来执行所有这些统计推断。在每个例子之后，结果的解释被清楚地讨论。这些不是唯一的测试。还有其他假设检验方法可用。但是我相信这些测试应该对你日常工作中的很多问题有帮助。
 
 欢迎在推特上关注我，喜欢我的 T2 脸书页面。
 
-## 更多阅读:
+## 更多阅读：
 
 [](https://towardsdatascience.com/detail-explanation-of-simple-linear-regression-assessment-and-inference-with-anova-bb12ff4604d3) [## 简单线性回归的详细解释，评估，和用 ANOVA 的推断
 
 ### 一步一步的讨论和例子，手动实现和 R
 
-towardsdatascience.com](https://towardsdatascience.com/detail-explanation-of-simple-linear-regression-assessment-and-inference-with-anova-bb12ff4604d3) [](https://towardsdatascience.com/do-you-need-a-masters-degree-to-become-a-data-scientist-ab894c2a8d41) [## 成为数据科学家需要硕士学位吗？
+towardsdatascience.com](https://towardsdatascience.com/detail-explanation-of-simple-linear-regression-assessment-and-inference-with-anova-bb12ff4604d3)
+
+[](https://towardsdatascience.com/do-you-need-a-masters-degree-to-become-a-data-scientist-ab894c2a8d41) [## 成为数据科学家需要硕士学位吗？
 
 ### 我作为波士顿大学数据分析专业硕士学生的经历和体会
 
-towardsdatascience.com](https://towardsdatascience.com/do-you-need-a-masters-degree-to-become-a-data-scientist-ab894c2a8d41) [](https://towardsdatascience.com/an-ultimate-cheat-sheet-for-data-visualization-in-pandas-f7bc239c9937) [## 熊猫数据可视化的终极备忘单
+towardsdatascience.com](https://towardsdatascience.com/do-you-need-a-masters-degree-to-become-a-data-scientist-ab894c2a8d41)
+
+[](https://towardsdatascience.com/an-ultimate-cheat-sheet-for-data-visualization-in-pandas-f7bc239c9937) [## 熊猫数据可视化的终极备忘单
 
 ### 熊猫的所有基本视觉类型和一些非常高级的视觉…
 
-towardsdatascience.com](https://towardsdatascience.com/an-ultimate-cheat-sheet-for-data-visualization-in-pandas-f7bc239c9937) [](https://towardsdatascience.com/a-complete-beginners-guide-to-data-visualization-in-ggplot2-121f1eee23cd) [## ggplot2 中数据可视化的完全初学者指南
+towardsdatascience.com](https://towardsdatascience.com/an-ultimate-cheat-sheet-for-data-visualization-in-pandas-f7bc239c9937)
+
+[](https://towardsdatascience.com/a-complete-beginners-guide-to-data-visualization-in-ggplot2-121f1eee23cd) [## ggplot2 中数据可视化的完全初学者指南
 
 ### 这是一个丰富的图书馆。今天就开始使用吧
 
-towardsdatascience.com](https://towardsdatascience.com/a-complete-beginners-guide-to-data-visualization-in-ggplot2-121f1eee23cd) [](https://towardsdatascience.com/an-ultimate-cheatsheet-of-data-visualization-in-seaborn-be8ed13a3697) [## 用 Python 的 Seaborn 库实现数据可视化的终极指南
+towardsdatascience.com](https://towardsdatascience.com/a-complete-beginners-guide-to-data-visualization-in-ggplot2-121f1eee23cd)
+
+[](https://towardsdatascience.com/an-ultimate-cheatsheet-of-data-visualization-in-seaborn-be8ed13a3697) [## 用 Python 的 Seaborn 库实现数据可视化的终极指南
 
 ### 对学习者来说也是一个很好的资源
 
-towardsdatascience.com](https://towardsdatascience.com/an-ultimate-cheatsheet-of-data-visualization-in-seaborn-be8ed13a3697) [](https://towardsdatascience.com/a-full-length-machine-learning-course-in-python-for-free-f2732954f35f) [## 免费的 Python 全长机器学习课程
+towardsdatascience.com](https://towardsdatascience.com/an-ultimate-cheatsheet-of-data-visualization-in-seaborn-be8ed13a3697)
+
+[](https://towardsdatascience.com/a-full-length-machine-learning-course-in-python-for-free-f2732954f35f) [## 免费的 Python 全长机器学习课程
 
 ### 吴恩达用 Python 写的机器学习教程
 

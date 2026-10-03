@@ -1,10 +1,3 @@
-<!--yml
-
-分类：未分类
-
-日期：2024-07-01 18:17:27
-
--->
 
 # 关于安全 Haskell 的不直观事实：ezyang's 博客
 
@@ -14,13 +7,13 @@
 
 [安全 Haskell](http://www.haskell.org/ghc/docs/7.4.2/html/users_guide/safe-haskell.html) 是 GHC 的一种新的语言扩展，允许你在受信任的代码库之上运行不受信任的代码。关于安全 Haskell 的工作方式，有一些常见的误解。在这篇文章中，我希望帮助纠正其中的一些误解。
 
-### [`system 'rm -Rf /' :: IO ExitCode`] 被安全 Haskell 所接受
+### `system 'rm -Rf /' :: IO ExitCode` 被安全 Haskell 所接受
 
 虽然这里的 IO 动作肯定是不安全的，但 Safe Haskell 并不会因为这个表达式的类型明确表达了操作可能具有任意的副作用而拒绝它，你在受信任的代码库中的义务是不在 IO Monad 中运行不受信任的代码！如果你需要允许有限的输入/输出，你必须定义一个受限制的 IO Monad，这在手册中有描述。
 
 ### 安全 Haskell 程序可能会挂起
 
-即使使用 `killThread`，也很容易通过创建一个 [非分配无限循环](http://hackage.haskell.org/trac/ghc/ticket/367) 来永久占用一个能力。这个 bug 已经开放了七年了，但我们认为这是 Safe Haskell 的一个主要缺陷，并正在寻找防止这种情况发生的方法。但目前的情况是，安全 Haskell 程序需要通过操作系统级别的措施来控制，而不仅仅是 Haskell 的线程管理协议。
+即使使用 `killThread`，也很容易通过创建一个[非分配无限循环](http://hackage.haskell.org/trac/ghc/ticket/367)来永久占用一个能力。这个 bug 已经开放了七年了，但我们认为这是 Safe Haskell 的一个主要缺陷，并正在寻找防止这种情况发生的方法。但目前的情况是，安全 Haskell 程序需要通过操作系统级别的措施来控制，而不仅仅是 Haskell 的线程管理协议。
 
 ### 用户可能不信任 `Trustworthy` 模块
 

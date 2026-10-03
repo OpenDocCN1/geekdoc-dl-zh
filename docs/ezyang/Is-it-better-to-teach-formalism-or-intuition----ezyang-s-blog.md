@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:17:32
-
--->
 
 # Is it better to teach formalism or intuition? : ezyang’s blog
 
@@ -31,3 +25,4 @@ Taken in isolation, formalism and intuition are remarkably poor teachers. Have y
 我们应该在静态媒体中鼓励这种演示方式，我认为使这成为可能的关键步骤之一是更容易进行注释。黑板是二维媒体，但是当我们用 LaTeX 排版时，我们进入了一维世界，大部分工作依赖于书面文字。这样做没问题，但有点麻烦，这意味着人们不会像我们希望的那样频繁地这样做。我不确定最佳的系统会是什么样子（我个人喜欢手写笔记，但这显然并不适合所有人！），但我对最近教学初创公司推出的带注释的教材感到乐观。
 
 进一步阅读，我鼓励你阅读威廉·瑟斯顿的论文，[《数学中的证明与进展》](http://arxiv.org/abs/math.HO/9404236)，这篇论文对我的思考在这个问题上产生了巨大影响。
+

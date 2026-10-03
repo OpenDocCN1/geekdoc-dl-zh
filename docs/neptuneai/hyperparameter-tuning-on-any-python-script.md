@@ -1,3 +1,5 @@
+
+
 # 如何通过 3 个简单的步骤在任何 Python 脚本上进行超参数调优
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/hyperparameter-tuning-on-any-python-script>
@@ -142,7 +144,9 @@ if __name__ == '__main__':
 简单地说，我
 
 *   定义搜索 ***空间*** ，
+
 *   创建将被最小化的`objective`函数，
+
 *   通过`skopt.forest_minimize`功能运行优化。
 
 在这个例子中，我将从 **10** 随机选择的参数集开始，尝试 **100** 种不同的配置。
@@ -254,3 +258,4 @@ neptune.stop()
 [Continue reading ->](/web/20221007001227/https://neptune.ai/blog/how-to-track-hyperparameters)
 
 * * *
+

@@ -1,3 +1,4 @@
+
 # 低代码的机器学习
 
 > 原文：<https://pub.towardsai.net/machine-learning-with-low-code-75d152172e4b?source=collection_archive---------0----------------------->
@@ -12,17 +13,17 @@
 
 # 介绍
 
-M 有没有人说构建机器学习这么难，用复杂的代码。那绝对不是真的。其实我们可以用一个简单的代码来开发。但在实际情况下，建立机器学习的重要之处在于了解问题并找到解决方案。不知道这个问题，我们就找不到解决办法。编码只是找到解决方案的桥梁。所以我们必须保持心态。因此，作为一名数据科学家，我们有很好的判断力。
+有没有人说构建机器学习这么难，用复杂的代码。那绝对不是真的。其实我们可以用一个简单的代码来开发。但在实际情况下，建立机器学习的重要之处在于了解问题并找到解决方案。不知道这个问题，我们就找不到解决办法。编码只是找到解决方案的桥梁。所以我们必须保持心态。因此，作为一名数据科学家，我们有很好的判断力。
 
 这对我们来说是个好消息，我们必须感谢 Python 的 Moez Ali 先生作为 PyCaret 的作者。我们可以用最少的代码构建机器学习，找到与我们的数据集相匹配的最佳算法来解决问题。我们可以用 PyCaret 构建分类、回归和聚类。但在本节中，我们将练习一个回归问题来预测 Kaggle 的房价。请下载 [*上的数据集本*](https://www.kaggle.com/c/house-prices-advanced-regression-techniques/data) *练习*。
 
 在这里，我们只关注使用 Pycaret 进行自动预处理和建模机器学习。我们还没有进行探索性数据分析(EDA)。实际上，在建模之前，我们必须让 EDA 获得一些洞察力，或许获得一些新功能。但在这里，我们只建立模型。我们建议遵循这些要点，以便更好地理解:
 
-1.  定义问题
-2.  需求评估
-3.  用 Pycaret 预处理
-4.  建模和评估
-5.  屈服
+1. 定义问题
+2. 需求评估
+3. 用 Pycaret 预处理
+4. 建模和评估
+5. 屈服
 
 我们走吧…
 
@@ -36,7 +37,7 @@ M 有没有人说构建机器学习这么难，用复杂的代码。那绝对不
 
 有 79 个解释变量描述了(几乎)爱荷华州埃姆斯住宅的每个方面，这个比赛挑战你预测每个家庭的最终价格。
 
-从那个问题中，我们发现目标建模就是预测每套房子的价格。因此，我们使用“S *alePrice"* 变量作为预测的目标，因为该变量的值定义了每套房屋的价格。
+从那个问题中，我们发现目标建模就是预测每套房子的价格。因此，我们使用`SalePrice`变量作为预测的目标，因为该变量的值定义了每套房屋的价格。
 
 > 2.需求评估
 
@@ -48,7 +49,7 @@ M 有没有人说构建机器学习这么难，用复杂的代码。那绝对不
 
 > a.从笔记本安装 PyCaret
 
-在笔记本上，你可以安装 python 的库，以“！”开始。
+在笔记本上，你可以安装 python 的库，以“!”开始。
 
 ```
 !pip install pycaret
@@ -59,10 +60,16 @@ M 有没有人说构建机器学习这么难，用复杂的代码。那绝对不
 你可以从这个[站点](https://www.kaggle.com/c/house-prices-advanced-regression-techniques/data)下载数据集。下载该数据集后，请使用以下代码加载数据:
 
 ```
-# import library all we needimport os import pandas as pd
-from pycaret.regression import *  #we import all package with '*' os.chdir('D:/dataset') # we process data from "D:/datasets" train = pd.read_csv('train.csv')
-test = pd.read_csv('test.csv') print('shape data train',train.shape)
-print('shape data test',test.shape) train.head()
+# import library all we need
+import os
+import pandas as pd
+from pycaret.regression import *  #we import all package with '*'
+os.chdir('D:/dataset') # we process data from "D:/datasets"
+train = pd.read_csv('train.csv')
+test = pd.read_csv('test.csv')
+print('shape data train',train.shape)
+print('shape data test',test.shape)
+train.head()
 ```
 
 如果你运行上面的代码，你可以看到结果是这样的:
@@ -113,7 +120,9 @@ compare_models()
 我们用交叉验证来制作我们的模型。在 PyCaret 默认值中，交叉验证是 10 倍。
 
 ```
-print('result train:')catboost = create_model('catboost', cross_validation = True)print('result predict:')
+print('result train:')
+catboost = create_model('catboost', cross_validation = True)
+print('result predict:')
 pred_cb = predict_model(catboost)
 ```
 
@@ -128,8 +137,10 @@ pred_cb = predict_model(catboost)
 要提交，您可以遵循以下代码:
 
 ```
-fcb = finalize_model(catboost) #make model to variables #making 
-test_predictions = predict_model(fcb, data=test)submission = test_predictions[['Id', 'Label']]
+fcb = finalize_model(catboost) #make model to variables
+#making
+test_predictions = predict_model(fcb, data=test)
+submission = test_predictions[['Id', 'Label']]
 submission.columns = ['Id','SalePrice']
 submission.to_csv('submission.csv', index=False)
 ```

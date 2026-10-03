@@ -1,3 +1,4 @@
+
 # 使用深度学习和变形金刚的视频到文本描述
 
 > 原文：<https://pub.towardsai.net/video-to-text-description-using-deep-learning-and-transformers-coot-e05b8d0db110?source=collection_archive---------2----------------------->
@@ -49,12 +50,12 @@
 如果你喜欢我的工作并想支持我，我会非常感谢你在我的社交媒体频道上关注我:
 
 *   支持我的最好方式就是跟随我上[](https://medium.com/@whats_ai)**。**
-*   **订阅我的[YouTube 频道 。](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**
-*   **在 [**LinkedIn**](https://www.linkedin.com/company/what-is-artificial-intelligence) 上关注我的项目**
-*   **一起学习 AI，加入我们的 [**Discord 社区**](https://discord.gg/SVse4Sr) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！***
+*   **订阅我的 [YouTube 频道](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)。**
+*   **在 [LinkedIn](https://www.linkedin.com/company/what-is-artificial-intelligence) 上关注我的项目**
+*   **一起学习 AI，加入我们的 [Discord 社区](https://discord.gg/SVse4Sr)，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！***
 
-****参考文献:****
+**参考文献:**
 
-**论文:[https://arxiv.org/pdf/2011.00597.pdf](https://arxiv.org/pdf/2011.00597.pdf)**
+论文:[https://arxiv.org/pdf/2011.00597.pdf](https://arxiv.org/pdf/2011.00597.pdf)
 
-**GitHub:[https://github.com/gingsi/coot-videotext](https://github.com/gingsi/coot-videotext)**
+GitHub:[https://github.com/gingsi/coot-videotext](https://github.com/gingsi/coot-videotext)

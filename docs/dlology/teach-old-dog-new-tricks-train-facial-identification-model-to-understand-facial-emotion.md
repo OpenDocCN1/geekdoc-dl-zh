@@ -1,3 +1,4 @@
+
 # 教老狗新招——训练面部识别模型理解面部情绪
 
 > 原文：<https://www.dlology.com/blog/teach-old-dog-new-tricks-train-facial-identification-model-to-understand-facial-emotion/>
@@ -12,9 +13,9 @@
 
 原始数据集足够大，则由预训练网络学习的空间特征层次可以有效地充当我们的面部识别任务的通用模型。尽管我们的新任务可能需要识别完全不同的人的面孔。
 
-有两种方法来利用预训练的网络:特征提取和微调。
+有两种方法来利用预训练的网络：特征提取和微调。
 
-我们上周做的是一个 *特征提取*的例子，因为我们选择使用提取的一张脸的特征来计算到另一张脸的距离。如果距离小于阈值，则我们识别它们来自同一个人。
+我们上周做的是一个*特征提取*的例子，因为我们选择使用提取的一张脸的特征来计算到另一张脸的距离。如果距离小于阈值，则我们识别它们来自同一个人。
 
 本周，我们将利用相同的预训练模型来识别面部表情，我们将对这 7 种情绪进行分类。
 
@@ -48,7 +49,7 @@
 
 ![fine-tune](img/e5666b37bd1910cea15a3066069e3af9.png)
 
-微调包括解冻用于特征提取的冻结模型库的几个顶层，并联合训练模型的新添加部分(在我们的情况下，全连接分类器)和这些顶层。这被称为“微调”,因为它稍微调整了被重用的模型的更抽象的表示，以便使它们与我们手头的任务更相关。
+微调包括解冻用于特征提取的冻结模型库的几个顶层，并联合训练模型的新添加部分（在我们的情况下，全连接分类器）和这些顶层。这被称为“微调”，因为它稍微调整了被重用的模型的更抽象的表示，以便使它们与我们手头的任务更相关。
 
 像预训练的 resnet50 face 模型这样的大型卷积网络有许多一个接一个的“Conv 块”堆栈。
 
@@ -56,7 +57,7 @@
 
 ![resnets_1](img/4bceeee4628c7f290a1ae227ca7a4b23.png)
 
-图片来源:[http://torch.ch/blog/2016/02/04/resnets.html](http://torch.ch/blog/2016/02/04/resnets.html)
+图片来源：[http://torch.ch/blog/2016/02/04/resnets.html](http://torch.ch/blog/2016/02/04/resnets.html)
 
 卷积基础中的早期层编码更通用、可重用的特征。在我们的例子中，第一个 conv 块可以提取边缘，一些图像模式，如曲线和简单的形状。对于不同的图像处理任务，这些都是非常通用的功能。再深入一点，conv 块可以提取一个人的眼睛和嘴巴，这是更抽象和不太通用的特征，用于不同的图像处理任务。
 
@@ -64,7 +65,7 @@
 
 最后的 conv 块可以表示与预训练模型任务相关联的更抽象的信息，以识别人。记住这一点，让我们解冻它的权重，并在我们用面部情绪图像训练时更新它。
 
-我们通过定位层来解冻模型权重。在我们的例子中，命名为“activation_46”的层如下所示。
+我们通过定位层来解冻模型权重。在我们的例子中，命名为 `activation_46` 的层如下所示。
 
 ![last-resnet50-conv-block](img/ab4e277e9c9d74d14ebdab1d9a037153.png)
 
@@ -78,7 +79,7 @@
 
 下面是让对话发生的代码。
 
-在上面的代码中，train_data[0]包含每个都具有形状(48，48)的面部图像阵列的列表，并且 train_data[1]是独热格式的实际情感标签的列表。
+在上面的代码中，`train_data[0]` 包含每个都具有形状 (48，48) 的面部图像阵列的列表，并且 `train_data[1]` 是独热格式的实际情感标签的列表。
 
 例如，一种情绪被编码为
 
@@ -88,13 +89,13 @@
 
 指数 2 为 1，我们映射中的指数 2 是情绪“恐惧”。
 
-为了用 TFRecord 数据集训练我们的 Keras 模型，我们首先需要用`tf.keras.estimator.model_to_estimator`方法将其转化为 TF 估计量。
+为了用 TFRecord 数据集训练我们的 Keras 模型，我们首先需要用 `tf.keras.estimator.model_to_estimator` 方法将其转化为 TF 估计量。
 
 我们已经在我之前的二进制分类任务中介绍了如何为 TF Estimator 编写图像输入函数。这里我们有 7 类情绪要分类。所以输入函数看起来有点不同。
 
 下面的代码片段显示了主要的区别。
 
-现在我们准备通过调用`train_and_evaluate`来训练和评估我们的模型。
+现在我们准备通过调用 `train_and_evaluate` 来训练和评估我们的模型。
 
 总共花了 2 分钟，实现了 0.55 的验证精度。考虑到一张脸可能同时包含不同的情绪，这并不坏。比如既惊讶又开心。
 
@@ -114,12 +115,16 @@
 
 我也在考虑让这成为一个现场演示。敬请关注。
 
-*   标签:
+*   标签：
+
 *   [深度学习](/blog/tag/deep-learning/)，
-*   [keras](/blog/tag/keras/) ,
+
+*   [keras](/blog/tag/keras/) ，
+
 *   [教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/teach-old-dog-new-tricks-train-facial-identification-model-to-understand-facial-emotion/&text=Teach%20Old%20Dog%20New%20Tricks%20-%20Train%20Facial%20identification%20model%20to%20understand%20Facial%20Emotion) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/teach-old-dog-new-tricks-train-facial-identification-model-to-understand-facial-emotion/)
 
 *   [←预训练 VGGFace2 模型的活体人脸识别](/blog/live-face-identification-with-pre-trained-vggface2-model/)
+
 *   [过拟合模型的两个简单配方→](/blog/two-simple-recipes-for-over-fitted-model/)

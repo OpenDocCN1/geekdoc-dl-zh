@@ -1,4 +1,6 @@
-# 包围盒的数据扩充:为检测器构建输入管道
+
+
+# 包围盒的数据扩充：为检测器构建输入管道
 
 > 原文：<https://blog.paperspace.com/data-augmentation-for-object-detection-building-input-pipelines/>
 
@@ -7,20 +9,21 @@
 在开始之前，您应该已经阅读了本系列的前几篇文章。
 
 这个系列有 4 个部分。
-[1。第 1 部分:基础设计和水平翻转](https://blog.paperspace.com/data-augmentation-for-bounding-boxes/)
-[2。第二部分:缩放和平移](https://blog.paperspace.com/data-augmentation-bounding-boxes-scaling-translation/)
-[3。第三部分:旋转和剪切](https://blog.paperspace.com/data-augmentation-for-object-detection-rotation-and-shearing/)
-[4。第 4 部分:烘焙增强到输入管道](https://blog.paperspace.com/data-augmentation-for-object-detection-building-input-pipelines/)
 
-## GitHub 回购
+1. [第 1 部分：基础设计和水平翻转](https://blog.paperspace.com/data-augmentation-for-bounding-boxes/)
+2. [第二部分：缩放和平移](https://blog.paperspace.com/data-augmentation-bounding-boxes-scaling-translation/)
+3. [第三部分：旋转和剪切](https://blog.paperspace.com/data-augmentation-for-object-detection-rotation-and-shearing/)
+4. [第 4 部分：烘焙增强到输入管道](https://blog.paperspace.com/data-augmentation-for-object-detection-building-input-pipelines/)
 
-本文和整个增强库的所有内容都可以在下面的 Github Repo 中找到。
+## GitHub 仓库
 
-[https://github . com/paper space/dataincreasationforobjectdetection](https://github.com/Paperspace/DataAugmentationForObjectDetection)
+本文和整个增强库的所有内容都可以在下面的 GitHub 仓库中找到。
 
-## 证明文件
+<https://github.com/Paperspace/DataAugmentationForObjectDetection>
 
-这个项目的文档可以在你的浏览器中打开`docs/build/html/index.html`或者点击[链接](https://augmentationlib.paperspace.com/)找到。
+## 文档
+
+这个项目的文档可以在你的浏览器中打开`docs/build/html/index.html`，或者点击[链接](https://augmentationlib.paperspace.com/)找到。
 
 ## 结合多重转换
 
@@ -107,7 +110,7 @@ img, bboxes = transforms(img, bboxes)
 
 Image is resized to 608 x 608
 
-在上面的例子中，原始图像的大小是`800 x 505`。当我们必须在保持纵横比不变的情况下将矩形图像的大小调整为正方形时，我们各向同性地调整图像的大小(保持纵横比不变),以便长边等于输入维度。
+在上面的例子中，原始图像的大小是`800 x 505`。当我们必须在保持纵横比不变的情况下将矩形图像的大小调整为正方形时，我们各向同性地调整图像的大小（保持纵横比不变），以便长边等于输入维度。
 
 我们实现调整大小的方式与我们调整扩充的方式相同。
 
@@ -195,33 +198,33 @@ def __call__(self, img, bboxes):
 
 在深层网络中，可以使用两种方式来完成增强。离线增强和在线增强。
 
-在**离线扩充**中，我们扩充我们的数据集，创建新的扩充数据并将其存储在磁盘上。这可以帮助我们将我们的 train 示例增加任意多倍。因为我们有各种各样的增强，随机地应用它们可以帮助我们在开始重复之前将训练数据增加许多倍。
+在**离线扩充**中，我们扩充我们的数据集，创建新的扩充数据并将其存储在磁盘上。这可以帮助我们将我们的训练示例增加任意多倍。因为我们有各种各样的增强，随机地应用它们可以帮助我们在开始重复之前将训练数据增加许多倍。
 
-然而，这种方法有一个缺点，当我们的数据的大小太大时，它就不适合了。考虑占用 50 GB 内存的训练数据集。仅增加一次就会使大小增加到 100 GB。如果您有样本磁盘空间，最好是 SSD 或高 RPM 硬盘，这可能不是问题。
+然而，这种方法有一个缺点，当我们的数据的大小太大时，它就不适合了。考虑占用 50 GB 内存的训练数据集。仅增加一次就会使大小增加到 100 GB。如果您有足够的磁盘空间，最好是 SSD 或高转速硬盘，这可能不是问题。
 
-在在线增强中，就在图像被馈送到神经网络之前应用增强。这比我们以前的方法有几个好处。
+在**在线增强**中，就在图像被馈送到神经网络之前应用增强。这比我们以前的方法有几个好处。
 
-1.  **没有空间需求**，因为增强是动态完成的，我们不需要保存增强的训练示例。
-2.  每次图像被输入神经网络，我们都会得到相同图像的噪声版本。众所周知，微小的噪音可以帮助神经网络更好地泛化。每次神经网络看到相同的图像时，由于对它应用了增强，它会有一点不同。这种差异可以被认为是噪音，这有助于我们的网络更好地一般化。
-3.  **我们在每个时期**获得不同的扩充数据集，而无需存储任何额外的图像。
+1. **没有空间需求**，因为增强是动态完成的，我们不需要保存增强的训练示例。
+2. 每次图像被输入神经网络，我们都会得到相同图像的噪声版本。众所周知，微小的噪音可以帮助神经网络更好地泛化。每次神经网络看到相同的图像时，由于对它应用了增强，它会有一点不同。这种差异可以被认为是噪音，这有助于我们的网络更好地泛化。
+3. **我们在每个时期**获得不同的扩充数据集，而无需存储任何额外的图像。
 
 ## CPU 还是 GPU？
 
 另一方面，从计算的角度来看，人们可能会想，在训练循环期间，是 **CPU 还是 GPU 应该进行在线增强**。
 
-答案很可能是 CPU。CUDA 调用本质上是异步的。简而言之，这意味着在调用 GPU 命令(CUDA)之后，执行的控制权就回到了 CPU。
+答案很可能是 CPU。CUDA 调用本质上是异步的。简而言之，这意味着在调用 GPU 命令（CUDA）之后，执行的控制权就回到了 CPU。
 
 让我们来分析一下它是如何发生的。
 
 CPU 不断读取代码，最终到达必须调用 GPU 的点。例如，在 PyTorch 中，命令`net = net.cuda()`通知 GPU 需要将变量`net`放到 GPU 上。现在任何使用`net`进行的计算都是由 GPU 完成的。
 
-CPU 进行 CUDA 调用。这个调用是**异步**。这意味着 CPU 不会等待 GPU 完成调用指定的任务。**执行的控制权立即返回给 CPU** ，CPU 可以开始执行后面的代码行，而 GPU 可以在后台做它的事情。
+CPU 进行 CUDA 调用。这个调用是**异步**的。这意味着 CPU 不会等待 GPU 完成调用指定的任务。**执行的控制权立即返回给 CPU**，CPU 可以开始执行后面的代码行，而 GPU 可以在后台做它的事情。
 
 这意味着 GPU 现在可以在后台/并行执行计算。现代深度学习库确保调用被正确调度，以确保我们的代码正常工作。然而，这个功能经常被深度学习库用来加速训练。**当 GPU 忙于执行当前时期的向前和向后传递时，下一个时期的数据可以同时由 CPU 从磁盘中读取并加载到 RAM 中。**
 
 所以回到我们的问题，在线增强应该由 CPU 还是 GPU 来完成？它们应该由 CPU 完成的原因是，当 GPU 忙于执行当前时段的向前和向后传递时，下一个时段的增强可以在 CPU 上并行发生。
 
-如果我们将增强功能放在 GPU 上，那么 GPU 将不得不等待 CPU 从磁盘中读取图像并将它们发送过来。这种等待状态会降低训练速度。另一件要注意的事情是，当 GPU 正在进行计算(增强+向前/向后传递)时，CPU 可能处于空闲状态(假设它已经从磁盘中读取了数据)。
+如果我们将增强功能放在 GPU 上，那么 GPU 将不得不等待 CPU 从磁盘中读取图像并将它们发送过来。这种等待状态会降低训练速度。另一件要注意的事情是，当 GPU 正在进行计算（增强+向前/向后传递）时，CPU 可能处于空闲状态（假设它已经从磁盘中读取了数据）。
 
 ## 设置 COCO 数据集
 
@@ -229,9 +232,9 @@ CPU 进行 CUDA 调用。这个调用是**异步**。这意味着 CPU 不会等�
 
 现在，在 PyTorch 中，数据管道是使用`torch.utils.dataset`类构建的。这个类基本上包含两个重要的函数。
 
-1.  `__init__`函数描述了数据集的细节。这包括存储图像和注释的目录等。
-2.  `__len__`返回训练样本的数量
-3.  `__getitem__`返回一个单独的训练示例(也许是标签)。
+1. `__init__`函数描述了数据集的细节。这包括存储图像和注释的目录等。
+2. `__len__`返回训练样本的数量
+3. `__getitem__`返回一个单独的训练示例（也许是标签）。
 
 在这三个函数中，`__getitem__`函数是我们感兴趣的。我们将在这里做图像放大。
 
@@ -239,7 +242,7 @@ CPU 进行 CUDA 调用。这个调用是**异步**。这意味着 CPU 不会等�
 
 下面这段代码通常用于 COCO 训练数据集中的示例。让我们假设`train2017`是包含图像的文件夹，`annots.json`是包含注释 json 文件的文件。
 
-我没有深入讨论如何下载 COCO 数据集的原因是，这只是演示如何修改现有的输入管道来合并增强功能，而不是设置 COCO 输入管道的详尽指南
+我没有深入讨论如何下载 COCO 数据集的原因是，这只是演示如何修改现有的输入管道来合并增强功能，而不是设置 COCO 输入管道的详尽指南。
 
 事实上，数据集的大小约为 19.3 GB，所以您可能不想下载它。
 
@@ -254,7 +257,7 @@ for image, annotation in coco_dataset:
 
 现在，为了添加图像增强，我们需要找到负责从磁盘读取图像和注释的**代码**。在我们的例子中，这项工作是由`CocoDetection`类的`__getitem__`函数完成的。
 
-我们可以进入`torchvision`的源代码并修改`CocoDetection`，但是修补内置的功能不是一个好主意。因此，我们定义了一个从 CocoDetection 类派生的新类。
+我们可以进入`torchvision`的源代码并修改`CocoDetection`，但是修补内置的功能不是一个好主意。因此，我们定义了一个从`CocoDetection`类派生的新类。
 
 ```py
 class CocoAugment(CocoDetection):
@@ -272,7 +275,12 @@ class CocoAugment(CocoDetection):
 
 让我们看看这里到底发生了什么。
 
-在我们的新类中，我们引入了属性`det_transforms`,它将用于保存应用于图像和边界框的增强。注意，我们还有属性`transforms`和`target_transforms`，它们用于应用`torchvision`的内置数据扩充。然而，这些扩充只是为分类任务而构建的，并不支持扩充边界框。
+
+
+
+# 自定义目标检测数据增强
+
+在我们的新类中，我们引入了属性`det_transforms`，它将用于保存应用于图像和边界框的增强。注意，我们还有属性`transforms`和`target_transforms`，它们用于应用`torchvision`的内置数据扩充。然而，这些扩充只是为分类任务而构建的，并不支持扩充边界框。
 
 然后，在`__getitem__`方法中，我们首先获取图像，以及父类的`__getitem__`返回的注释`bboxes`。正如我们在本系列的第 1 部分中提到的，注释必须采用特定的格式，以便增强功能能够工作。我们定义函数`transform_annotation`来做这件事。
 
@@ -355,7 +363,7 @@ for image, annotation in coco_dataset:
 
 我想象在接下来的几年里，我们会看到更复杂的数据增强形式，例如由生成网络进行的增强，以及智能增强，其中增强是为了产生更多网络努力的那种例子。
 
-同时，我们的小库也定义了更多的扩充。通过打开`docs`文件夹中的 index.html 文件，可以找到它们的详细摘要。我们还没有涵盖我们系列中的所有增强。例如，关于 HSV(色调、饱和度和亮度)的增强不包括在内，因为它们不需要增强边界框。
+同时，我们的小库也定义了更多的扩充。通过打开`docs`文件夹中的`index.html`文件，可以找到它们的详细摘要。我们还没有涵盖我们系列中的所有增强。例如，关于 HSV(色调、饱和度和亮度)的增强不包括在内，因为它们不需要增强边界框。
 
 您现在可以继续，甚至定义一些您自己的增强。例如，我们没有实现垂直翻转，因为在倒置的图像上训练分类器没有意义。然而，如果我们的数据集由卫星图像组成，垂直翻转只是交换对象的方向，可能是有意义的。黑客快乐！
 
@@ -364,5 +372,7 @@ for image, annotation in coco_dataset:
 ## 进一步阅读
 
 1.  [py torch 中的数据预处理](https://pytorch.org/tutorials/beginner/data_loading_tutorial.html)
+
 2.  [Sphynx](https://www.patricksoftwareblog.com/python-documentation-using-sphinx/)
+
 3.  [Numpy 文档约定](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard)

@@ -1,3 +1,5 @@
+
+
 # Python 中的函数及其概念
 
 > 原文：<https://pub.towardsai.net/functions-and-its-concepts-in-python-df08138fbca2?source=collection_archive---------2----------------------->
@@ -18,7 +20,7 @@
 *   函数参数及其类型
 *   全局和局部变量
 *   将数据序列传递给函数
-*   匿名函数—***λ***
+*   匿名函数—`λ`
 
 ## 介绍
 
@@ -31,20 +33,20 @@
 *   它节省时间。
 *   程序的可读性是用户友好的。
 *   我们可以在程序中多次重用该函数。
-*   它还做了一个 ***抽象*** 的用途，其中我们要知道，什么是函数名，函数做什么工作，以及它返回什么。
+*   它还做了一个**抽象**的用途，其中我们要知道，什么是函数名，函数做什么工作，以及它返回什么。
 
 该函数有两个功能。
 
 1.  它需要定义一个函数。
 2.  为了让函数工作，我们必须调用它。
 
-***语法***
+**语法**
 
 ```
 def name_of_function():
 ```
 
-为了在 python 中定义一个函数，有必要使用一个 *def* 字。
+为了在 python 中定义一个函数，有必要使用一个 `def` 字。
 
 示例:
 
@@ -128,7 +130,7 @@ a:  [1, 10, 3]
 3.  默认
 4.  可变长度
 
-> ***位置类型参数***
+> **位置类型参数**
 
 在位置类型中，我们必须在调用函数时维护一系列实际参数，在定义函数时维护一系列形式参数。所以，传递的值一个接一个地传递给形式参数。
 
@@ -145,7 +147,7 @@ India
 
 在上面的例子中，位置在代码 it 中的意思是“印度”到形式参数的第一个位置，“2412”到形式参数的第二个位置。
 
-> ***关键字类型自变量***
+> **关键字类型自变量**
 
 在这种类型的参数中，如果我们不知道形式参数的顺序，但知道两个参数名，那么我们可以在实际参数中使用变量名作为关键字，而不管顺序如何。
 
@@ -162,7 +164,7 @@ India
 
 在上面的例子中，我们将值传递给变量名，这样它们就有了各自的形参。
 
-> ***默认类型参数***
+> **默认类型参数**
 
 当我们必须在形式参数中设置一些条件并赋值时，这个参数很有用。
 
@@ -179,7 +181,7 @@ India
 
 上面的例子将给出传递一个参数的输出，因为第二个参数在形式参数中已经有值了。
 
-> ***变长***
+> **变长**
 
 在这种类型的参数中，当我们有两个变量并且需要向一个变量传递多个值时，那么可变长度变量在图片中的变量前面带有“*”。
 
@@ -288,7 +290,7 @@ calculate(lst)#output:
 Even:  4 odd:  3
 ```
 
-## 匿名函数—***λ***
+## 匿名函数—`λ`
 
 lambda 函数是一个非常有用的函数，可以节省时间和内存。这是一个单行代码。
 
@@ -322,12 +324,14 @@ pub.towardsai.net](/become-a-data-scientist-in-2021-with-these-following-steps-5
 
 # 推荐文章
 
-[1。NLP —零到英雄用 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
-2。 [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
-3。[数据预处理概念同 Python](/data-preprocessing-concepts-with-python-b93c63f14bb6?source=friends_link&sk=5cc4ac66c6c02a6f02077fd43df9681a)
-4。[用 Python 进行主成分分析降维](/principal-component-analysis-in-dimensionality-reduction-with-python-1a613006d531?source=friends_link&sk=3ed0671fdc04ba395dd36478bcea8a55)
-5。[用 Python 全面讲解 K-means 聚类](https://medium.com/towards-artificial-intelligence/fully-explained-k-means-clustering-with-python-e7caa573176a?source=friends_link&sk=9c5c613ceb10f2d203712634f3b6fb28)
-6。[用 Python 充分解释了线性回归](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
-7。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
-充分解释了 Logistic 回归 8。[用 Python 做时间序列的基础知识](https://medium.com/towards-artificial-intelligence/basic-of-time-series-with-python-a2f7cb451a76?source=friends_link&sk=09d77be2d6b8779973e41ab54ebcf6c5)
-9。[与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)10。[机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)
+1. [NLP —零到英雄用 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
+2. [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)
+3. [数据预处理概念同 Python](/data-preprocessing-concepts-with-python-b93c63f14bb6?source=friends_link&sk=5cc4ac66c6c02a6f02077fd43df9681a)
+4. [用 Python 进行主成分分析降维](/principal-component-analysis-in-dimensionality-reduction-with-python-1a613006d531?source=friends_link&sk=3ed0671fdc04ba395dd36478bcea8a55)
+5. [用 Python 全面讲解 K-means 聚类](https://medium.com/towards-artificial-intelligence/fully-explained-k-means-clustering-with-python-e7caa573176a?source=friends_link&sk=9c5c613ceb10f2d203712634f3b6fb28)
+6. [用 Python 充分解释了线性回归](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+7. [用 Python 充分解释了 Logistic 回归](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+8. [用 Python 做时间序列的基础知识](https://medium.com/towards-artificial-intelligence/basic-of-time-series-with-python-a2f7cb451a76?source=friends_link&sk=09d77be2d6b8779973e41ab54ebcf6c5)
+9. [与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)
+10. [机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)
+

@@ -1,6 +1,5 @@
-# 实验 10.2 mnist nn
 
-# 实验 10.2 mnist nn
+# 实验 10.2 MNIST NN
 
 ```
 # Lab 10 MNIST and NN
@@ -96,5 +95,5 @@ Epoch: 0014 cost = 0.624131458
 Epoch: 0015 cost = 0.454633765
 Learning Finished!
 Accuracy: 0.9455
-''' 
+'''
 ```

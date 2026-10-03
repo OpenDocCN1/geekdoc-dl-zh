@@ -1,3 +1,4 @@
+
 # 优步用于设计最优统计实验的框架
 
 > 原文：<https://pub.towardsai.net/the-framework-uber-uses-for-designing-optimal-statistical-experiments-a6a2585c7d66?source=collection_archive---------4----------------------->
@@ -16,7 +17,7 @@
 
 ### 订阅人工智能世界中最相关的项目和研究论文。受到 110，000+的信任…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 快速实验是现代软件开发的关键要素。机器学习越来越受欢迎，这使得稳健的实验设计成为软件开发方法学的前沿。从数据降噪到超参数优化，实验是机器学习程序生命周期的关键要素。然而，为给定的问题设计最佳的实验仍然是一个相关的挑战。最近，优步开源了建立在其 Pyro 概率编程语言之上的[最优实验设计(OED)](http://docs.pyro.ai/en/stable/contrib.oed.html) 框架。
 
@@ -24,7 +25,7 @@ thesequence.substack.com](https://thesequence.substack.com/)
 
 优步的新《牛津英语词典》框架受到了 BOED 研究的一些最新进展的启发。
 
-# 这项研究
+## 这项研究
 
 在过去的几年里，围绕 BOED 的研究非常活跃。优步本身已经沉浸在一系列的研究努力，以推进 BOED 方法。具体来说，有两篇研究论文是新牛津英语词典框架的核心灵感。
 
@@ -32,18 +33,21 @@ thesequence.substack.com](https://thesequence.substack.com/)
 
 在[设计贝叶斯最优实验的统一随机梯度方法](https://arxiv.org/abs/1911.00294)中，研究人员提出了 BOED 的随机梯度上升方法。所提出的方法试图解决对设计空间中所有可能的实验进行评分并选择最佳实验的挑战。使用梯度上升允许选择最佳实验，而不必访问整个设计空间。
 
-# 建立在 Pyro 之上
+## 建立在 Pyro 之上
 
 为了实现新的 BOED 技术，优步需要一个概率编程栈。幸运的是，他们已经构建并开源了市场上最好的软件之一。 [Pyro](http://pyro.ai/) 是优步 AI 实验室发布的深度概率编程语言(PPL)。Pyro 建立在 PyTorch 之上，基于四个基本原则。[摘自原 Pyro 博文:](https://eng.uber.com/pyro/)
 
 *   ***普适*** *: Pyro 是一个普适的 PPL——它可以表示任何可计算的概率分布。怎么会？通过从具有迭代和递归的通用语言(任意 Python 代码)开始，然后添加随机采样、观察和推断。*
+
 *   ***可扩展*** *: Pyro 以比手写代码更少的开销扩展到大型数据集。怎么会？通过建立现代的黑盒优化技术，使用小批量的数据来近似推断。*
+
 *   ***极小*** *:烈焰敏捷且易维护。怎么会？Pyro 是用一个强大的、可组合的抽象小核心实现的。只要有可能，繁重的工作就委托给 PyTorch 和其他库。*
+
 *   ***灵活*** *: Pyro 旨在你想要的时候自动化，需要的时候控制。怎么会？Pyro 使用高级抽象来表达生成和推理模型，同时允许专家轻松定制推理。*
 
 这些原则经常将 Pyro 的实现拉向相反的方向。例如，通用化要求在 Pyro 程序中允许任意的控制结构，但是这种通用性使得它很难扩展。然而，总的来说，Pyro 在这些功能之间取得了辉煌的平衡，是现实世界应用中最好的 ppl 之一。
 
-# 烟火中的 OED
+## 烟火中的 OED
 
 OED 利用 Pyro 的编程模型进行实验设计和优化。本质上，Pyro OED 将任何实验分为三个关键阶段:
 
@@ -71,17 +75,17 @@ OED 利用 Pyro 的编程模型进行实验设计和优化。本质上，Pyro OE
 
 来源:[https://eng.uber.com/oed-pyro-release/](https://eng.uber.com/oed-pyro-release/)
 
-实验从给所有可能的设计打分并选出最佳设计开始。这是使用前一节中解释的 EIG 估计器来完成的。之后，代码使用 *human_response* 函数记录用户响应，并使用 *run_inference* 方法更新概率。
+实验从给所有可能的设计打分并选出最佳设计开始。这是使用前一节中解释的 EIG 估计器来完成的。之后，代码使用 `human_response` 函数记录用户响应，并使用 `run_inference` 方法更新概率。
 
 Pyro OED 的关键要素是使用 EIG 估计量来选择最优设计。让我们看看 OED 文档中的以下代码:[http://docs.pyro.ai/en/stable/contrib.oed.html](http://docs.pyro.ai/en/stable/contrib.oed.html)
 
 ```
-**#Step 1
-def** model(design): *# This line allows batching of designs, treating all batch dimensions as independent*
-    **with** pyro.plate_stack("plate_stack", design.shape): *# We use a Normal prior for theta*
-        theta = pyro.sample("theta", dist.Normal(torch.tensor(0.0), torch.tensor(1.0))) *# We use a simple logistic regression model for the likelihood*
+#Step 1
+def model(design): # This line allows batching of designs, treating all batch dimensions as independent
+    with pyro.plate_stack("plate_stack", design.shape): # We use a Normal prior for theta
+        theta = pyro.sample("theta", dist.Normal(torch.tensor(0.0), torch.tensor(1.0))) # We use a simple logistic regression model for the likelihood
         logit_p = theta - design
-        y = pyro.sample("y", dist.Bernoulli(logits=logit_p)) **return** y
+        y = pyro.sample("y", dist.Bernoulli(logits=logit_p)) return y
 #Step 2eig = nmc_eig(model, design, observation_labels=["y"], target_labels=["theta"], N=2500, M=50)#Step 3
 designs = torch.stack([design1, design2], dim=0)
 ```

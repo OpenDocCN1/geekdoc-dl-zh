@@ -1,25 +1,26 @@
-# 编码器-解码器序列到序列模型介绍(Seq2Seq)
+
+# 编码器-解码器序列到序列模型介绍（Seq2Seq）
 
 > 原文：<https://blog.paperspace.com/introduction-to-seq2seq-models/>
 
-在本教程中，我们将讨论编码器-解码器序列到序列(seq 2 seq)rnn:它们如何工作、网络架构、应用，以及如何使用 Keras 实现编码器-解码器序列到序列模型(直到数据准备；对于训练和测试模型，请继续关注第 2 部分)。
+在本教程中，我们将讨论编码器-解码器序列到序列（seq2seq）RNN：它们如何工作、网络架构、应用，以及如何使用 `Keras` 实现编码器-解码器序列到序列模型（直到数据准备；对于训练和测试模型，请继续关注第 2 部分）。
 
-具体来说，我们将涵盖:
+具体来说，我们将涵盖：
 
 *   介绍
 *   体系结构
 *   应用程序
 *   使用编码器-解码器序列到序列模型的文本摘要
 
-> 您也可以跟随本教程中的完整代码，并从[Gradient Community Notebook](https://ml-showcase.paperspace.com/projects/text-summarization-with-seq2seq-models)在免费的 GPU 上运行它。
+> 您也可以跟随本教程中的完整代码，并从 [Gradient Community Notebook](https://ml-showcase.paperspace.com/projects/text-summarization-with-seq2seq-models) 在免费的 GPU 上运行它。
 
 我们开始吧！
 
 ## 介绍
 
-RNN 通常具有固定大小的输入和输出向量，即输入和输出向量的长度都是预定义的。尽管如此，这在语音识别、机器翻译等用例中并不理想。，其中输入和输出序列不需要固定并且长度相同。考虑这样一种情况，英语短语“你过得怎么样？”被翻译成法语。在法语中，你会说“你有什么看法？”。这里，输入和输出序列的大小都不固定。在这种情况下，如果您想使用 RNN 构建一个语言翻译器，您不希望预先定义序列长度。
+RNN 通常具有固定大小的输入和输出向量，即输入和输出向量的长度都是预定义的。尽管如此，这在语音识别、机器翻译等用例中并不理想，其中输入和输出序列不需要固定并且长度相同。考虑这样一种情况，英语短语“你过得怎么样？”被翻译成法语。在法语中，你会说“你有什么看法？”。这里，输入和输出序列的大小都不固定。在这种情况下，如果您想使用 RNN 构建一个语言翻译器，您不希望预先定义序列长度。
 
-序列对序列(seq2seq)模型可以帮助解决上述问题。当给定一个输入时，编码器-解码器 seq2seq 模型首先生成该模型的编码表示，然后将其传递给解码器以生成所需的输出。在这种情况下，输入和输出向量的大小不需要固定。
+序列对序列（seq2seq）模型可以帮助解决上述问题。当给定一个输入时，编码器-解码器 seq2seq 模型首先生成该模型的编码表示，然后将其传递给解码器以生成所需的输出。在这种情况下，输入和输出向量的大小不需要固定。
 
 ## 体系结构
 
@@ -29,36 +30,36 @@ RNN 通常具有固定大小的输入和输出向量，即输入和输出向量�
 
 Encoder-Decoder Sequence-to-Sequence Model
 
-编码器和解码器中的 rnn 可以是简单的 rnn、LSTMs 或 gru。
+编码器和解码器中的 RNN 可以是简单的 RNN、LSTM 或 GRU。
 
-在一个简单的 RNN 中，每个隐藏状态都是使用以下公式计算的:
+在一个简单的 RNN 中，每个隐藏状态都是使用以下公式计算的：
 
-$$H_t(编码器)= \ phi(W _ { HH } * H _ { t-1 }+W _ { HX } * X _ { t })$ $
+$$H_t(编码器) = \phi(W_{HH} * H_{t-1} + W_{HX} * X_t)$$
 
-其中$\phi$是激活函数，$H_t(编码器)$表示编码器中的隐藏状态，$W_{HH}$是连接隐藏状态的权重矩阵，$W_{HX}$是连接输入和隐藏状态的权重矩阵。
+其中 $\phi$ 是激活函数，$H_t(编码器)$ 表示编码器中的隐藏状态，$W_{HH}$ 是连接隐藏状态的权重矩阵，$W_{HX}$ 是连接输入和隐藏状态的权重矩阵。
 
-解码器中的隐藏状态可以计算如下:
+解码器中的隐藏状态可以计算如下：
 
-$$H_t(解码器)= \phi(W_{HH} * H_{t-1})$$
+$$H_t(解码器) = \phi(W_{HH} * H_{t-1})$$
 
-> 注意:解码器的初始隐藏状态是从编码器获得的最终隐藏状态。
+> 注意：解码器的初始隐藏状态是从编码器获得的最终隐藏状态。
 
-解码器产生的输出如下所示:
+解码器产生的输出如下所示：
 
-$$Y_t = H_t(解码器)* W_{HY}$$
+$$Y_t = H_t(解码器) * W_{HY}$$
 
-其中$W_{HY}$是连接隐藏状态和解码器输出的权重矩阵。
+其中 $W_{HY}$ 是连接隐藏状态和解码器输出的权重矩阵。
 
 ## Seq2Seq 模型的应用
 
-Seq2seq 型号适用于以下应用:
+Seq2seq 模型适用于以下应用：
 
 *   机器翻译
 *   语音识别
 *   视频字幕
 *   文本摘要
 
-现在您已经了解了什么是序列到序列 RNN，在下一节中，您将使用 Keras API 构建一个文本摘要器。
+现在您已经了解了什么是序列到序列 RNN，在下一节中，您将使用 `Keras` API 构建一个文本摘要器。
 
 ## 使用 Seq2Seq 模型的文本摘要
 
@@ -66,13 +67,13 @@ Seq2seq 型号适用于以下应用:
 
 在该模型中，编码器接受实际的文本和摘要，训练该模型以创建编码表示，并将其发送到解码器，解码器将编码表示解码为可靠的摘要。随着训练的进行，经过训练的模型可用于对新文本进行推断，从中生成可靠的摘要。
 
-这里我们将使用[新闻摘要数据集](https://www.kaggle.com/sunnysai12345/news-summary)。它由两个 CSV 文件组成:一个包含关于作者、标题、源 URL、短文和完整文章的信息，另一个只包含标题和文本。在当前应用程序中，您将从两个 CSV 文件中提取标题和文本来训练模型。
+这里我们将使用 [新闻摘要数据集](https://www.kaggle.com/sunnysai12345/news-summary)。它由两个 CSV 文件组成：一个包含关于作者、标题、源 URL、短文和完整文章的信息，另一个只包含标题和文本。在当前应用程序中，您将从两个 CSV 文件中提取标题和文本来训练模型。
 
-> 请注意，您可以跟随本教程中的完整代码，并从[渐变社区笔记本](https://ml-showcase.paperspace.com/projects/text-summarization-with-seq2seq-models)中的免费 GPU 上运行它。
+> 请注意，您可以跟随本教程中的完整代码，并从 [渐变社区笔记本](https://ml-showcase.paperspace.com/projects/text-summarization-with-seq2seq-models) 中的免费 GPU 上运行它。
 
-### 步骤 1:导入数据集
+### 步骤 1：导入数据集
 
-首先使用 pandas 的`read_csv()`方法将新闻摘要数据集导入到您的工作区。
+首先使用 pandas 的 `read_csv()` 方法将新闻摘要数据集导入到您的工作区。
 
 ```py
 import pandas as pd
@@ -83,7 +84,7 @@ raw = pd.read_csv('/kaggle/input/news-summary/news_summary_more.csv',
                   encoding='iso-8859-1') 
 ```
 
-将两个 CSV 文件中的数据合并成一个`DataFrame`。
+将两个 CSV 文件中的数据合并成一个 `DataFrame`。
 
 ```py
 pre1 = raw.iloc[:, 0:2].copy()
@@ -100,7 +101,7 @@ pre['summary'] = pd.concat([pre1['headlines'], pre2['headlines']],
                            ignore_index=True)
 ```
 
-> 注意:为了增加训练模型所需的数据点，我们使用一个 CSV 文件构建了一个新的“文本”列。
+> 注意：为了增加训练模型所需的数据点，我们使用一个 CSV 文件构建了一个新的“文本”列。
 
 让我们通过将前两行打印到控制台来更好地理解数据。
 
@@ -112,9 +113,9 @@ pre.head(2)
 
 Text and Summary
 
-### 步骤 2:清理数据
+### 步骤 2：清理数据
 
-您获取的数据可能包含非字母字符，您可以在训练模型之前删除这些字符。为此，可以使用`re`(正则表达式)库。
+您获取的数据可能包含非字母字符，您可以在训练模型之前删除这些字符。为此，可以使用 `re`（正则表达式）库。
 
 ```py
 import re
@@ -179,16 +180,16 @@ def text_strip(column):
         yield row
 ```
 
-> 注意:您也可以使用其他数据清理方法来准备数据。
+> 注意：您也可以使用其他数据清理方法来准备数据。
 
-在文本和摘要上调用`text_strip()`函数。
+在文本和摘要上调用 `text_strip()` 函数。
 
 ```py
 processed_text = text_strip(pre['text'])
 processed_summary = text_strip(pre['summary'])
 ```
 
-使用 spaCy 提供的`pipe()`方法批量加载数据。这确保了所有文本和摘要都拥有`string`数据类型。
+使用 spaCy 提供的 `pipe()` 方法批量加载数据。这确保了所有文本和摘要都拥有 `string` 数据类型。
 
 ```py
 import spacy
@@ -202,7 +203,7 @@ text = [str(doc) for doc in nlp.pipe(processed_text, batch_size=5000)]
 summary = ['_START_ '+ str(doc) + ' _END_' for doc in nlp.pipe(processed_summary, batch_size=5000)]
 ```
 
-`_START_`和`_END_`标记分别表示摘要的开始和结束。这将在以后用于检测和删除空摘要。
+`_START_` 和 `_END_` 标记分别表示摘要的开始和结束。这将在以后用于检测和删除空摘要。
 
 现在让我们打印一些数据，以了解它是如何加载的。
 
@@ -226,9 +227,9 @@ summary[0]
 '_START_ upgrad learner switches to career in ml  al with 90% salary hike _END_' 
 ```
 
-### 步骤 3:确定最大允许序列长度
+### 步骤 3：确定最大允许序列长度
 
-接下来，将`text`和`summary`列表存储在 pandas 对象中。
+接下来，将 `text` 和 `summary` 列表存储在 pandas 对象中。
 
 ```py
 pre['cleaned_text'] = pd.Series(text)
@@ -278,7 +279,7 @@ print(cnt / len(pre['cleaned_text']))
 0.9578389933440218
 ```
 
-正如您所观察到的，95%的文本属于 0-100 类别。
+正如您所观察到的，95% 的文本属于 0-100 类别。
 
 现在初始化文本和摘要的最大允许长度。
 
@@ -288,7 +289,7 @@ max_text_len = 100
 max_summary_len = 15
 ```
 
-### 第四步:选择合理的文本和摘要
+### 步骤 4：选择合理的文本和摘要
 
 选择小于步骤 3 中定义的最大长度的文本和摘要。
 
@@ -315,7 +316,9 @@ post_pre.head(2)
 
 ![](img/2386083576b04bcc13dc660836bab7d4.png)
 
-现在添加序列的开始(sostok)和序列的结束(eostok ),分别表示摘要的开始和结束。这将有助于在推理阶段触发汇总的开始。
+现在添加序列的开始（`_START_`）和序列的结束（`_END_`），分别表示摘要的开始和结束。这将有助于在推理阶段触发汇总的开始。
+
+
 
 ```py
 # Add sostok and eostok

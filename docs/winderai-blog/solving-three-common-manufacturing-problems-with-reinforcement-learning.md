@@ -1,3 +1,4 @@
+
 # 用强化学习解决三个常见的制造问题
 
 > 原文：<https://winder.ai/solving-three-common-manufacturing-problems-with-reinforcement-learning/>
@@ -10,7 +11,7 @@
 
 在这篇文章中，我展示了最近令人兴奋的研究，展示了 RL 对三个制造问题的适用性，我和我的团队能够提供点解决方案:调度、开发和生产，以及装配。
 
- [我关于强化学习的新书](https://rl-book.com/?utm_source=winderresearch&utm_medium=web&utm_campaign=rl) 
+[我关于强化学习的新书](https://rl-book.com/?utm_source=winderresearch&utm_medium=web&utm_campaign=rl)
 
 你想在现实生活、商业应用中使用 RL 吗？你想知道真相吗？最佳实践？
 

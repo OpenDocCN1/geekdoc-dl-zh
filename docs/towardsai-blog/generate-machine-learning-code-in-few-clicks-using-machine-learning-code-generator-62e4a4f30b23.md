@@ -1,3 +1,4 @@
+
 # 使用机器学习代码生成器，只需点击几下鼠标即可生成机器学习代码
 
 > 原文：<https://pub.towardsai.net/generate-machine-learning-code-in-few-clicks-using-machine-learning-code-generator-62e4a4f30b23?source=collection_archive---------3----------------------->
@@ -21,21 +22,22 @@ MLGenerator gif。
 MLGenerator 针对不同的机器学习任务，不断更新不同的最先进算法。这里有几个算法，在待办事项列表里。
 
 *   聚类— K 均值、DBSCAN、OPTICS、BIRCH
+
 *   降维—主成分分析、t-SNE
 
 MLGenerator 欢迎各种形式的贡献。
 
-# 未来计划
+## 未来计划
 
 目前，MLGenerator 只提供 python 中的代码模板。以后能看到 R、Java 等不同编程语言的模板就太好了。除此之外，如果有文本分类、图像分类等不同的基于应用的模板，以及 Keras、PyTorch 等深度学习库的示例代码就更好了。
 
-# GitHub 回购
+## GitHub 回购
 
 [](https://github.com/durgeshsamariya/MLgenerator) [## durgeshsamariya/MLgenerator
 
 ### 一个 web 应用程序，为不同的机器学习任务生成代码。它是在我学习和维护的空闲时间开发的
 
-github.com](https://github.com/durgeshsamariya/MLgenerator) 
+github.com](https://github.com/durgeshsamariya/MLgenerator)
 
 **感谢阅读。**
 

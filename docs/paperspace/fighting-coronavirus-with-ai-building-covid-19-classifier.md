@@ -1,4 +1,5 @@
-# 用人工智能对抗冠状病毒，第 2 部分:使用 PyTorch 构建 CT 扫描新冠肺炎分类器
+
+# 用人工智能对抗冠状病毒，第 2 部分：使用 PyTorch 构建 CT 扫描新冠肺炎分类器
 
 > 原文：<https://blog.paperspace.com/fighting-coronavirus-with-ai-building-covid-19-classifier/>
 
@@ -6,9 +7,9 @@
 
 新冠肺炎继续对世界各地的医疗系统和经济造成严重破坏。超过 50 万人死亡，1140 万人患病，超过 10 亿人失业，新冠肺炎疫情可以说是 21 世纪最大的危机。我们还见证了世界以前所未有的规模联合起来抗击疫情——无论是加快疫苗试验、大规模生产口罩和呼吸机，还是在封锁期维持国家运转的巨大经济刺激。
 
-话虽如此，我确信机器学习社区可以发挥作用。其实这就是这个系列的全部。在最后一部分的[中，我概述了深度学习是如何被用来开发更好的新冠肺炎测试方法的。我所涉及的所有文献都使用了从医院获得的医学数据，而这些数据在公共领域是不可获得的，这使得很难进行任何形式的指导。然而，这种情况已经改变。](https://blog.paperspace.com/fighting-corona-virus-with-ai-medical-imaging-testing/)
+话虽如此，我确信机器学习社区可以发挥作用。其实这就是这个系列的全部。在最后一部分的中，我概述了深度学习是如何被用来开发更好的新冠肺炎测试方法的。我所涉及的所有文献都使用了从医院获得的医学数据，而这些数据在公共领域是不可获得的，这使得很难进行任何形式的指导。然而，这种情况已经改变。
 
-[Improving Coronavirus Testing with Deep Learning | Paperspace BlogThis post will cover how testing is done for the coronavirus, why it’s important in battling the pandemic, and how deep learning tools for medical imaging can help us improve the quality of COVID-19 testing.![](img/d5df2fcca67c8eca9bb6754a14373b0e.png)Paperspace BlogAyoosh Kathuria![](img/13921ceb169d1a79a0646db846c24f96.png)](https://blog.paperspace.com/fighting-corona-virus-with-ai-medical-imaging-testing/)[A Review of Active COVID-19 Research and Datasets | Paperspace BlogThe economy has come to a halt; people are quarantined; work is stagnating; andgovernments fear the public health crisis this could turn into. The deadlycoronavirus (SARS-CoV-2, or COVID-19 for “coronavirus disease 2019”) isspreading fast. It’s 2020 but even with the most advanced technology avai…![](img/d5df2fcca67c8eca9bb6754a14373b0e.png)Paperspace BlogVihar Kurama![](img/8674d0c8eb8d2b1ea8a2a8f1b918d83b.png)](https://blog.paperspace.com/fighting-covid-19-using-artificial-intelligence-and-data/)
+[Improving Coronavirus Testing with Deep Learning | Paperspace BlogThis post will cover how testing is done for the coronavirus, why it's important in battling the pandemic, and how deep learning tools for medical imaging can help us improve the quality of COVID-19 testing.![](img/d5df2fcca67c8eca9bb6754a14373b0e.png)Paperspace BlogAyoosh Kathuria![](img/13921ceb169d1a79a0646db846c24f96.png)](https://blog.paperspace.com/fighting-corona-virus-with-ai-medical-imaging-testing/)[A Review of Active COVID-19 Research and Datasets | Paperspace BlogThe economy has come to a halt; people are quarantined; work is stagnating; andgovernments fear the public health crisis this could turn into. The deadlycoronavirus (SARS-CoV-2, or COVID-19 for "coronavirus disease 2019") isspreading fast. It's 2020 but even with the most advanced technology avai…![](img/d5df2fcca67c8eca9bb6754a14373b0e.png)Paperspace BlogVihar Kurama![](img/8674d0c8eb8d2b1ea8a2a8f1b918d83b.png)](https://blog.paperspace.com/fighting-covid-19-using-artificial-intelligence-and-data/)
 
 最近，加州大学圣地亚哥分校开源了一个数据集，其中包含新冠肺炎患者的肺部 CT 扫描图像，这是公共领域的第一次。在这篇文章中，我们将使用 PyTorch 构建一个分类器，该分类器获取患者的肺部 CT 扫描，并将其分类为新冠肺炎阳性或阴性。
 
@@ -48,9 +49,9 @@ device = "cuda:0" if torch.cuda.is_available() else "cpu"
 
 ## 创建数据集
 
-我们将在 GitHub 上使用由加州大学圣地亚哥分校[提供的新冠肺炎 CT 扫描。该数据集包含取自各种放射学/医学杂志的图像，如 medRxiv、bioRxiv、NEJM、JAMA、Lancet。](https://github.com/UCSD-AI4H/COVID-CT)
+我们将在 GitHub 上使用由加州大学圣地亚哥分校提供的新冠肺炎 CT 扫描。该数据集包含取自各种放射学/医学杂志的图像，如 medRxiv、bioRxiv、NEJM、JAMA、Lancet。
 
-我们首先通过克隆 GitHub repo 来获取数据。从命令行运行:
+我们首先通过克隆 GitHub repo 来获取数据。从命令行运行：
 
 ```py
 git clone https://github.com/UCSD-AI4H/COVID-CT
@@ -69,11 +70,11 @@ cd ..
 
 ### 关于数据集
 
-在我们开始构建分类器之前，让我记下数据的结构。我们有新冠肺炎阳性患者扫描的阳性类别，而阴性类别包含健康患者和患有可能导致肺部混浊的其他(非新冠肺炎)疾病的患者的混合物。
+在我们开始构建分类器之前，让我记下数据的结构。我们有新冠肺炎阳性患者扫描的阳性类别，而阴性类别包含健康患者和患有可能导致肺部混浊的其他（非新冠肺炎）疾病的患者的混合物。
 
 为了训练一个稳健的分类器，我们还必须有关于非新冠肺炎患者的信息。这很重要，因为医生从来不会直接派人去做 CT 扫描。事实上，由于肺炎是一种临床诊断，接受 ct 扫描的人很可能患有呼吸道疾病，如病毒性/细菌性肺炎/链球菌等。，已经。我们很少看到健康的病人被送去做 CT 扫描。
 
-因此，一个实用的分类器必须区分，比如说，新冠肺炎诱发的肺炎和其他类型的肺炎。然而，该数据集中的负类是混合的，并且包含健康的肺，以及患有其他疾病(如癌症)的患者的肺。那么说这些有什么意义呢？重点是你应该把这个分类器作为一个教育目的。然而，任何你想在野外使用的分类器都需要更多的有区别的数据。
+因此，一个实用的分类器必须区分，比如说，新冠肺炎诱发的肺炎和其他类型的肺炎。然而，该数据集中的负类是混合的，并且包含健康的肺，以及患有其他疾病（如癌症）的患者的肺。那么说这些有什么意义呢？重点是你应该把这个分类器作为一个教育目的。然而，任何你想在野外使用的分类器都需要更多的有区别的数据。
 
 考虑到这一点，让我们来看看数据集中的一些例子。
 
@@ -95,17 +96,17 @@ for i, image in enumerate(covid_images):
 
 ![](img/7d927bbaf5ea1c96e26a568d25f0b189.png)
 
-Corona positive cases of CT scans from the dataset. 
+Corona positive cases of CT scans from the dataset. 
 
 通过将变量`covid_files_path`的值改为`Images-processed/CT_NonCOVID`，我们同样可以看到非电晕情况的随机样本。
 
 ![](img/761bed1e0417231199f62fe94dfd1e34.png)
 
-Non-Corona positive cases of CT scans from the dataset. 
+Non-Corona positive cases of CT scans from the dataset. 
 
 ## 加载数据
 
-数据集分为三部分:训练集(425 个示例)、验证集(118 个示例)和测试集(203 个示例)。文件夹`Data-split`中提供了此拆分的信息。该文件夹包含文本文件，这些文件解释了哪些文件属于每个分割。
+数据集分为三部分：训练集（425 个示例）、验证集（118 个示例）和测试集（203 个示例）。文件夹`Data-split`中提供了此拆分的信息。该文件夹包含文本文件，这些文件解释了哪些文件属于每个分割。
 
 我们编写一个函数来读取这些文件，并将它们放入字符串列表中。
 
@@ -166,17 +167,17 @@ class CovidCTDataset(Dataset):
 
 ### 输入预处理和数据扩充
 
-对于训练数据:
+对于训练数据：
 
-1.  在保持纵横比的同时，将图像的短边尺寸调整为 256
-2.  随机裁剪图像尺寸的 50%到 100%,长宽比随机从原始长宽比的 75%到 133%。最后，裁剪的大小调整为 224 × 224
-3.  以 0.5 的概率水平翻转图像
-4.  将图像归一化为平均值为 0，标准偏差为 1
+1. 在保持纵横比的同时，将图像的短边尺寸调整为 256
+2. 随机裁剪图像尺寸的 50% 到 100%，长宽比随机从原始长宽比的 75% 到 133%。最后，裁剪的大小调整为 224 × 224
+3. 以 0.5 的概率水平翻转图像
+4. 将图像归一化为平均值为 0，标准偏差为 1
 
-用于测试:
+用于测试：
 
-1.  将图像大小调整为 224 × 224。
-2.  归一化图像，使平均值为 0，标准偏差为 1
+1. 将图像大小调整为 224 × 224。
+2. 归一化图像，使平均值为 0，标准偏差为 1
 
 ```py
 normalize = transforms.Normalize(mean=[0,0,0], std=[1,1,1])
@@ -225,7 +226,9 @@ test_loader = DataLoader(testset, batch_size=batchsize, drop_last=False, shuffle
 
 ### 性能指标
 
-正如我们在[第 1 部分](https://blog.paperspace.com/fighting-corona-virus-with-ai-medical-imaging-testing/)中提到的，精确度可能不足以确定分类器的功效。因此，我们需要计算灵敏度、特异性、ROC 下面积等指标。我们编写函数`compute_metrics`来计算这些度量和其他一些对以后的分析有用的量。
+正如我们在第 1 部分中提到的，精确度可能不足以确定分类器的功效。因此，我们需要计算灵敏度、特异性、ROC 下面积等指标。我们编写函数`compute_metrics`来计算这些度量和其他一些对以后的分析有用的量。
+
+
 
 ```py
 def compute_metrics(model, test_loader, plot_roc_curve = False):
@@ -337,15 +340,12 @@ optimizer     = optim.SGD(model.parameters(), lr = learning_rate, momentum=0.9)
 
 我们实现了一个名为`EarlyStopping`的类，它保存了损失和准确性的运行平均值。这将有助于我们实施，嗯，你猜对了——提前停止。
 
-这个类保持了损失和精度的移动平均值。如果度量没有提高超过由`patience`定义的设定的历元数，那么方法`stop`返回:
+这个类保持了损失和精度的移动平均值。如果度量没有提高超过由`patience`定义的设定的历元数，那么方法`stop`返回：
 
-**0** ，如果没有因为准确性或损失而耗尽耐心
-
-**1** ，如果对准确性和损失都已经没有耐心了
-
-**2** ，如果只是为了准确性而耗尽了耐心
-
-**3** ，如果已经因为失去而耗尽了耐心
+- **0**，如果没有因为准确性或损失而耗尽耐心
+- **1**，如果对准确性和损失都已经没有耐心了
+- **2**，如果只是为了准确性而耗尽了耐心
+- **3**，如果已经因为失去而耗尽了耐心
 
 请注意，术语*耐心已经耗尽*对于一个指标来说意味着该指标在一定数量的时期内没有改善。
 
@@ -443,6 +443,8 @@ if i %% 8 == 0:
 
 以下是训练循环的代码。这是一大段代码，所以我加入了注释，这样你可以很容易地理解。
 
+
+
 ```py
 best_model = model
 best_val_score = 0
@@ -530,7 +532,9 @@ tensorboard --logdir .
 对于测试，您可以使用以下任一选项:
 
 1.  最新型号
-2.  加载具有最佳验证精度的模型，并存储为`best_model.pkl`。要加载它，使用`model = torch.load('best_model.pkl`
+
+2.  加载具有最佳验证精度的模型，并存储为`best_model.pkl`。要加载它，使用`model = torch.load('best_model.pkl')`
+
 3.  此处提供预先训练的模型。下载模型并使用`model = torch.load('pretrained_covid_model.pkl')`。从[这里](https://drive.google.com/file/d/11UUIpfpSnJdZ2axT4hlQAJliLf4U-FNk/view?usp=sharing)下载预训练模型。
 
 一旦您加载了模型，您就可以使用下面的代码来计算性能指标。
@@ -687,17 +691,19 @@ for i, image in enumerate(true_positive_images):
 
 ![](img/1ada294f9cb39c8e534d3b9682246107.png)
 
-列车精度几乎达到 100 %,而列车损耗大约为 0.01。然而，验证精度徘徊在 80 左右，验证损失在 0.6 左右。添加更多数据会有所帮助。我们既可以获得数据，也可以使用 GANs 来创建更多的医疗数据，这种方法已在下面的文章中进行了概述。
+
+
+列车精度几乎达到 100%，而列车损耗大约为 0.01。然而，验证精度徘徊在 80 左右，验证损失在 0.6 左右。添加更多数据会有所帮助。我们既可以获得数据，也可以使用 GANs 来创建更多的医疗数据，这种方法已在下面的文章中进行了概述。
 
 [Learning More with Less: GAN-based Medical Image AugmentationConvolutional Neural Network (CNN)-based accurate prediction typicallyrequires large-scale annotated training data. In Medical Imaging, however, bothobtaining medical data and annotating them by expert physicians arechallenging; to overcome this lack of data, Data Augmentation (DA) usingGenerati…![](img/296b2a53a81041902f90bd4d10d90595.png)arXiv.orgChanghee Han![](img/97c4363b9d9f512368391733b13431cc.png)](https://arxiv.org/abs/1904.00838)
 
-2.**获取差异化数据:**正如我之前观察到的，阴性类别的数据是健康患者和非 COVID 疾病患者的混合。如果我们有标签将健康患者与不健康的非 COVID 患者分开，性能会好得多。这可能是我们的模型将非 COVID 不透明度误认为 COVID 不透明度的原因。
+2. **获取差异化数据：** 正如我之前观察到的，阴性类别的数据是健康患者和非 COVID 疾病患者的混合。如果我们有标签将健康患者与不健康的非 COVID 患者分开，性能会好得多。这可能是我们的模型将非 COVID 不透明度误认为 COVID 不透明度的原因。
 
-3.**使用更好的表示:**虽然迁移学习是一种非常成功的技术，但在日常用品数据集 ImageNet 上预先训练的模型上执行医学图像应用可能不是最佳的。因此，您可能想要学习一些医疗任务本身的表示。以下论文的作者采用了这种方法，通过使用称为 [MoCo](https://arxiv.org/abs/1911.05722) 的自我对比表示学习技术来学习 LUNA16 数据集上的表示，该方法实现了 86%的更高准确率。
+3. **使用更好的表示：** 虽然迁移学习是一种非常成功的技术，但在日常用品数据集 ImageNet 上预先训练的模型上执行医学图像应用可能不是最佳的。因此，您可能想要学习一些医疗任务本身的表示。以下论文的作者采用了这种方法，通过使用称为 [MoCo](https://arxiv.org/abs/1911.05722) 的自我对比表示学习技术来学习 LUNA16 数据集上的表示，该方法实现了 86%的更高准确率。
 
 [Sample-Efficient Deep Learning for COVID-19 Diagnosis Based on CT ScansCoronavirus disease 2019 (COVID-19) has infected more than 1.3 million individuals all over the world and caused more than 106,000 deaths. One major hurdle in controlling the spreading of this disease is the inefficiency and shortage of medical tests. There have been increasing efforts on developing…![](img/1a609fd72e2706028d0498bd8363dcbe.png)medRxivFind this author on Google Scholar![](img/a4ee1142a64f80c2c7679662c700576a.png)](https://www.medrxiv.org/content/10.1101/2020.04.13.20063941v1)
 
-4.**使用更好的网络:**虽然我们使用了普通的 VGG-19，但人们可以使用高级架构来学习分类器。例如，一篇论文使用了 SqueezeNet 中的 Fire 模块的修改和贝叶斯优化来实现 83%的准确率。
+4. **使用更好的网络：** 虽然我们使用了普通的 VGG-19，但人们可以使用高级架构来学习分类器。例如，一篇论文使用了 SqueezeNet 中的 Fire 模块的修改和贝叶斯优化来实现 83%的准确率。
 
 [A Light CNN for detecting COVID-19 from CT scans of the chestOVID-19 is a world-wide disease that has been declared as a pandemic by theWorld Health Organization. Computer Tomography (CT) imaging of the chest seemsto be a valid diagnosis tool to detect COVID-19 promptly and to control thespread of the disease. Deep Learning has been extensively used in med…![](img/296b2a53a81041902f90bd4d10d90595.png)arXiv.orgMatteo Polsinelli![](img/97c4363b9d9f512368391733b13431cc.png)](https://arxiv.org/abs/2004.12837)
 
@@ -709,8 +715,8 @@ for i, image in enumerate(true_positive_images):
 
 包含所有代码的 Jupyter 笔记本可以免费运行，也可以从 [ML Showcase](https://console.paperspace.com/gcn-team/notebook/pr86bmca9) 下载。
 
-有关冠状病毒的更多帖子，请查看:
+有关冠状病毒的更多帖子，请查看：
 
 *   我的第一篇关于使用深度学习改进新冠肺炎测试的文章
 *   [对活跃的新冠肺炎研究小组和数据集的回顾](https://blog.paperspace.com/fighting-covid-19-using-artificial-intelligence-and-data/)
-*   新冠肺炎:我们拥有的数据，以及我们如何使用这些数据
+*   新冠肺炎：我们拥有的数据，以及我们如何使用这些数据

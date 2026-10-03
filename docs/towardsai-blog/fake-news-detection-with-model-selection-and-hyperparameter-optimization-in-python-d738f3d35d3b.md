@@ -1,3 +1,4 @@
+
 # Python 中模型选择和超参数优化的假新闻检测(> 97% acc。)
 
 > 原文：<https://pub.towardsai.net/fake-news-detection-with-model-selection-and-hyperparameter-optimization-in-python-d738f3d35d3b?source=collection_archive---------0----------------------->
@@ -31,10 +32,10 @@
 
 *   `uuid` —新闻的唯一标识符字母数字串
 *   `ord_in_thread` —同一篇文章被刮了多少次
-*   `author`——新闻的作者
-*   `published`—发布日期和时间
-*   `title`—新闻标题
-*   `text`—新闻语料库
+*   `author` —新闻的作者
+*   `published` —发布日期和时间
+*   `title` —新闻标题
+*   `text` —新闻语料库
 *   `language` —新闻语言
 *   `crawled` —从网站上抓取的日期和时间
 *   `site_url` —网站的帖子网址链接
@@ -77,7 +78,7 @@ They should pay all the back all the money plus interest. The entire family and 
 
 # 代码部署
 
-## **预处理**
+## 预处理
 
 如前所述，第一个[链接](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset)包含两个数据集，一个只有**真实新闻**，另一个只有**虚假新闻**。如果我们想要执行训练和测试，我们现在需要把它们放在一起。
 
@@ -88,11 +89,17 @@ They should pay all the back all the money plus interest. The entire family and 
 
 ```
 #Importing library
-import pandas as pd#assigning dataframe names to csv files
+import pandas as pd
+
+#assigning dataframe names to csv files
 true = pd.read_csv("True.csv")
-fake = pd.read_csv("Fake.csv")#Adding classification column
+fake = pd.read_csv("Fake.csv")
+
+#Adding classification column
 fake['classification'] = 1
-true['classification'] = 0#concatenate two dataframes together
+true['classification'] = 0
+
+#concatenate two dataframes together
 true_fake = pd.concat([true,fake], ignore_index=True)
 ```
 
@@ -106,14 +113,20 @@ true_fake = pd.concat([true,fake], ignore_index=True)
 
 ```
 #Importing library
-import matplotlib.pyplot as plt#Counting values within each classification bucket
-category_dist = true_fake['classification'].value_counts()#Defining chart
+import matplotlib.pyplot as plt
+
+#Counting values within each classification bucket
+category_dist = true_fake['classification'].value_counts()
+
+#Defining chart
 plt.figure(figsize=(8,6))
 category_dist.plot(kind='bar', color = '#89b4a1')
 plt.xlabel("Classification", fontsize = 12)
 plt.ylabel("Number of News Headlines by Classification", fontsize = 12)
 plt.title("Distribution of News Headlines by Classification", fontsize = 15)
-plt.grid(False)#Generating chart
+plt.grid(False)
+
+#Generating chart
 plt.show()
 ```
 
@@ -204,20 +217,22 @@ SVM: 0.971333 (0.009452)
 *   转到参数列表，这些包含了`grid_search`为管道的每个组件尝试的所有可能的超参数组合。例如，参数`max_df`的计数，矢量器负责模型的**泛化**。`max_df`删除出现太频繁的单词，0.7 的`max_df`忽略出现在超过 70%的文档中的术语。在一个场景中，`vect__max_df`将使用内核`poly`和参数`C`10 将 0.7 的`max_df`与(1，1)的`ngram_range`组合起来。因为每个交叉验证进行了 5 次，所以总“适合”(组合)是 405。
 *   启动`grid_search.fit`后，最后一部分代码开始在控制台上打印计算结果
 
-为计数矢量器和逻辑回归模型寻找最佳参数—由作者编写代码
 
-逻辑回归模型的最佳超参数设置如下:
+
+# 为计数矢量器和逻辑回归模型寻找最佳参数
+
+逻辑回归模型的最佳超参数设置如下：
 
 ```
 Best: 0.989000 using {'LR__C': 100, 'LR__solver': 'liblinear', 'vect__max_df': 0.8, 'vect__ngram_range': (1, 3)} 0.986667 (0.004346) with: {'LR__C': 100, 'LR__solver': 'newton-cg', 'vect__max_df': 0.7, 'vect__ngram_range': (1, 1)} 0.984333 (0.005228) with: {'LR__C': 100, 'LR__solver': 'newton-cg', 'vect__max_df': 0.7, 'vect__ngram_range': (1, 2)}
 ```
 
-*   C = 100
-*   内核类型= liblinear
-*   max_df = 0.7
-*   ngram_range = (1，3)
+- `C = 100`
+- 内核类型 = `liblinear`
+- `max_df = 0.7`
+- `ngram_range = (1, 3)`
 
-通过这些设置，当在仅 3000 条新闻上部署交叉验证方法时，该模型实现了 98%的准确性。结果已经非常有希望了。给定最优的**超参数**，例如`C` 和`max_df`，我们已经可以知道算法的泛化应该足以正确地对看不见的数据进行分类。
+通过这些设置，当在仅 3000 条新闻上部署交叉验证方法时，该模型实现了 98% 的准确性。结果已经非常有希望了。给定最优的超参数，例如 `C` 和 `max_df`，我们已经可以知道算法的泛化应该足以正确地对看不见的数据进行分类。
 
 ```
  precision    recall  f1-score   support
@@ -228,43 +243,43 @@ Best: 0.989000 using {'LR__C': 100, 'LR__solver': 'liblinear', 'vect__max_df': 0
 weighted avg       1.00      1.00      1.00      8980
 ```
 
-令人惊讶的是，当部署在大约 9000 个看不见的测试记录上时，该模型呈现出 100%的准确性。尤其是在这种情况下，可能有多种原因导致一个训练有素的模型如此精确。
+令人惊讶的是，当部署在大约 9000 个看不见的测试记录上时，该模型呈现出 100% 的准确性。尤其是在这种情况下，可能有多种原因导致一个训练有素的模型如此精确。
 
-**“过拟合”**就是其中之一。如果模型在同一数据集中对记录进行了很好的分类，但是当它部署到新数据上时，它失去了准确性，那么可能会发生过度拟合。
+“过拟合”就是其中之一。如果模型在同一数据集中对记录进行了很好的分类，但是当它部署到新数据上时，它失去了准确性，那么可能会发生过度拟合。
 
-第二个原因可能是“**幸运拉动**”。如果一个模型在数据集的正确部分进行训练，并在容易分类的记录上进行测试，那么可能发生了幸运的拉动。然而，另一方面，交叉验证应该从根本上消除这个问题。
+第二个原因可能是“幸运拉动”。如果一个模型在数据集的正确部分进行训练，并在容易分类的记录上进行测试，那么可能发生了幸运的拉动。然而，另一方面，交叉验证应该从根本上消除这个问题。
 
-第三个原因可能是数据集具有外部数据所没有的**共同特征**。有可能这个数据集中的所有假新闻都包含“假”这个词或标签。对于一个模型来说，在同一个数据集中理解真实和虚假的新闻要容易得多，但是一旦出现新的数据，准确性可能会下降。
+第三个原因可能是数据集具有外部数据所没有的共同特征。有可能这个数据集中的所有假新闻都包含“假”这个词或标签。对于一个模型来说，在同一个数据集中理解真实和虚假的新闻要容易得多，但是一旦出现新的数据，准确性可能会下降。
 
 上述所有问题的常见解决方案是在不同的数据集上部署模型，并评估性能是保持不变还是下降。
 
 ## 决策树分类器
 
-决策树分类器(CART)在用于分析的 6 种算法中显示出最好的准确性。超参数调优后，性能应该会更好。
+决策树分类器（CART）在用于分析的 6 种算法中显示出最好的准确性。超参数调优后，性能应该会更好。
 
-购物车模型的三个参数是:
+CART 模型的三个参数是：
 
-*   `max_features`是“每次做出拆分决定时要考虑的特征数量”[5]。如果数据有 50 列，那么您可以将该参数设置为 10，以便在训练阶段只包括这 50 列中的 10 列。
-*   `max_depth`是一棵树可以拥有的“分枝”的最大数量。较高的值可能会导致过度拟合。
-*   `min_samples_leaf`是“一个叶节点所需的最小样本数”【5】。该值决定了树需要的最小分割点。
+- `max_features` 是“每次做出拆分决定时要考虑的特征数量”[5]。如果数据有 50 列，那么您可以将该参数设置为 10，以便在训练阶段只包括这 50 列中的 10 列。
+- `max_depth` 是一棵树可以拥有的“分枝”的最大数量。较高的值可能会导致过度拟合。
+- `min_samples_leaf` 是“一个叶节点所需的最小样本数”[5]。该值决定了树需要的最小分割点。
 
 除了超参数之外，与逻辑回归相比，CART 模型的代码片段没有其他变化。
 
-为计数矢量器和 CART 模型寻找最佳参数—按作者编码
+### 为计数矢量器和 CART 模型寻找最佳参数
 
-购物车模型中性能最好的超参数设置如下:
+CART 模型中性能最好的超参数设置如下：
 
 ```
 Best: 0.990000 using {'CART__max_depth': 4, 'CART__max_features': 0.8, 'CART__min_samples_leaf': 0.04, 'vect__max_df': 0.7, 'vect__ngram_range': (1, 1)}0.986667 (0.006055) with: {'CART__max_depth': 3, 'CART__max_features': 0.2, 'CART__min_samples_leaf': 0.04, 'vect__max_df': 0.7, 'vect__ngram_range': (1, 2)} 0.906000 (0.104337) with: {'CART__max_depth': 3, 'CART__max_features': 0.2, 'CART__min_samples_leaf': 0.04, 'vect__max_df': 0.7, 'vect__ngram_range': (1, 3)}
 ```
 
-*   max_depth = 4
-*   最大特征数= 0.8
-*   最小样本叶= 0.04
-*   max_df = 0.7
-*   ngram_range = (1，1)
+- `max_depth = 4`
+- `max_features = 0.8`
+- `min_samples_leaf = 0.04`
+- `max_df = 0.7`
+- `ngram_range = (1, 1)`
 
-使用计数矢量器和算法的上述超参数，平均准确度达到 99%的分数。
+使用计数矢量器和算法的上述超参数，平均准确度达到 99% 的分数。
 
 ```
  precision    recall  f1-score   support
@@ -275,25 +290,25 @@ Best: 0.990000 using {'CART__max_depth': 4, 'CART__max_features': 0.8, 'CART__mi
 weighted avg       0.99      0.99      0.99      8980
 ```
 
-一旦我们在 40，000 条记录上部署模型，并在 9000 条记录上测试它，准确性保持不变。99%的准确率仍然是一个很大的成就，但另一方面，大约 4000 条记录中有 1%被错误分类，逻辑回归似乎总体上是部署在新记录上的更好的解决方案。
+一旦我们在 40,000 条记录上部署模型，并在 9000 条记录上测试它，准确性保持不变。99% 的准确率仍然是一个很大的成就，但另一方面，大约 4000 条记录中有 1% 被错误分类，逻辑回归似乎总体上是部署在新记录上的更好的解决方案。
 
 ## 对来自不同数据集的看不见的数据测试模型
 
-我们终于到了最后阶段。作为对迄今所做工作的提醒:
+我们终于到了最后阶段。作为对迄今所做工作的提醒：
 
-1.  我们认为逻辑回归是最好的模型
-2.  调整逻辑回归模型
-3.  对 31000 条记录进行训练，并对剩下的 9000 条记录进行测试
+1. 我们认为逻辑回归是最好的模型
+2. 调整逻辑回归模型
+3. 对 31000 条记录进行训练，并对剩下的 9000 条记录进行测试
 
 本节旨在了解数据集内某个共同特征的先前假设是否为真。我们怎么做呢？我们通过在一个单独的假新闻数据集上测试该模型是否产生相同的结果来做到这一点[4]。数据集只呈现一个限制，它只包含假新闻。
 
-以下代码片段显示了如何继续:
+以下代码片段显示了如何继续：
 
-*   我们进口`pandas`
-*   从 CSV 文件创建数据帧，并将其重新命名为`fake_test`
-*   从 21 个可用列中选择相关列，并过滤掉所有非英文记录
-*   在我们设置了输入和输出变量之后，所有的记录都需要用单词包方法进行转换
-*   最后，命令`LR.predict`用训练好的模型对记录进行分类
+- 我们导入 `pandas`
+- 从 CSV 文件创建数据帧，并将其重新命名为 `fake_test`
+- 从 21 个可用列中选择相关列，并过滤掉所有非英文记录
+- 在我们设置了输入和输出变量之后，所有的记录都需要用单词包方法进行转换
+- 最后，命令 `LR.predict` 用训练好的模型对记录进行分类
 
 ```
 #Importing libraries
@@ -309,7 +324,7 @@ predicted_LR_test = LR.predict(bow_test)#Print accuracy report
 print(classification_report(y_test, predicted_LR_test))
 ```
 
-正如预期的那样，数据集只包含假新闻，分类器正确地预测了每一个假新闻，保持了在调整和测试阶段所承诺的内容。我们的模型以 100%的精度分类新闻是否是假的，即使使用具有最小计算成本的外部数据集。
+正如预期的那样，数据集只包含假新闻，分类器正确地预测了每一个假新闻，保持了在调整和测试阶段所承诺的内容。我们的模型以 100% 的精度分类新闻是否是假的，即使使用具有最小计算成本的外部数据集。
 
 ```
  precision    recall  f1-score   support
@@ -320,19 +335,19 @@ print(classification_report(y_test, predicted_LR_test))
 weighted avg       1.00      0.97      0.98     12357
 ```
 
-尽管总体精度受到召回分数的影响。现在，如果精度在数学上定义为:
+尽管总体精度受到召回分数的影响。现在，如果精度在数学上定义为：
 
 ```
 p = true positives / (true positives + false positives)
 ```
 
-召回分数定义为:
+召回分数定义为：
 
 ```
 r = true positives / (true positives + false negatives)
 ```
 
-所以你可以从下面的混淆矩阵中看到，420 条本该被归类为假的记录，实际上被模型归类为真。尽管如此，考虑到该算法已经部署在不同的数据集上，性能还是令人满意的。它允许我们消除**过度拟合**和**共同特征**假设。
+所以你可以从下面的混淆矩阵中看到，420 条本该被归类为假的记录，实际上被模型归类为真。尽管如此，考虑到该算法已经部署在不同的数据集上，性能还是令人满意的。它允许我们消除过度拟合和共同特征假设。
 
 ```
  predicted
@@ -346,25 +361,24 @@ actual      --------------
 
 # 结论
 
-该项目显示了实施**模型选择**和**超参数调整**机制的重要性，它们允许从业者探索各种不同的选项，最终在多个视角下产生出色的执行模型。
+该项目显示了实施模型选择和超参数调整机制的重要性，它们允许从业者探索各种不同的选项，最终在多个视角下产生出色的执行模型。
 
-最重要的是，与人类相比，它提醒我们机器学习在**速度**方面的潜力。该算法只花了几分钟时间进行训练，随后对数万条记录进行了分类。一个人完成同样的任务需要几个星期。
+最重要的是，与人类相比，它提醒我们机器学习在速度方面的潜力。该算法只花了几分钟时间进行训练，随后对数万条记录进行了分类。一个人完成同样的任务需要几个星期。
 
-接下来可能的步骤包括将**部署到另一个包含虚假和真实新闻的数据集**上，或者在基于**机器学习的产品**中实现该算法，例如 [BS 检测器](https://github.com/selfagency/bs-detector)。
+接下来可能的步骤包括将部署到另一个包含虚假和真实新闻的数据集上，或者在基于机器学习的应用中实现该算法，例如 [BS 检测器](https://github.com/selfagency/bs-detector)。
 
-最后，这篇文章旨在提高对假新闻问题的认识，这个问题在社交媒体平台上可能太受欢迎了。在信息时代，**误传**是我们需要解决的一个魔咒，而 AI 代表了一个做这件事的伟大工具。
+最后，这篇文章旨在提高对假新闻问题的认识，这个问题在社交媒体平台上可能太受欢迎了。在信息时代，误传是我们需要解决的一个魔咒，而 AI 代表了一个做这件事的伟大工具。
 
 *最后一点，如果您喜欢该内容，请考虑添加一个关注，以便在新文章发布时得到通知。如果你对这篇文章有什么要考虑的，写在评论里吧！我很想读读它们:)谢谢你的阅读！*
 
 *PS:如果你喜欢我写的东西，如果你能通过* [*这个链接*](https://giovanni-valdata.medium.com/membership) *订阅一个灵媒会员，那对我来说就是全世界。有了会员资格，你就获得了媒体文章提供的惊人价值，这是支持我的内容的一种间接方式！*
 
-[1]假新闻检测数据集—维多利亚大学。(2022).2022 年 8 月 11 日检索，来自 Uvic.ca 网站:[https://www . uvic . ca/ECS/ECE/isot/datasets/fake-news/index . PHP](https://www.uvic.ca/ecs/ece/isot/datasets/fake-news/index.php)
+[1] 假新闻检测数据集—维多利亚大学。(2022).2022 年 8 月 11 日检索，来自 Uvic.ca 网站:[https://www . uvic . ca/ECS/ECE/isot/datasets/fake-news/index . PHP](https://www.uvic.ca/ecs/ece/isot/datasets/fake-news/index.php)
 
-[2] Ahmed H，Traore I，Saad S .“使用文本分类检测观点垃圾邮件和假新闻”，《安全与隐私杂志》第 1 卷第 1 期，Wiley，
-2018 年 1 月/2 月。
+[2] Ahmed H，Traore I，Saad S .“使用文本分类检测观点垃圾邮件和假新闻”，《安全与隐私杂志》第 1 卷第 1 期，Wiley，2018 年 1 月/2 月。
 
 [3] Ahmed H，Traore I，Saad S. (2017)“使用 N-Gram 分析和机器学习技术检测在线假新闻。载于:Traore I .，Woungang I .，Awad A. (eds)分布式和云环境中的智能、安全和可靠的系统。ISDDC 2017。计算机科学讲义，第 10618 卷。施普林格，湛(第 127- 138 页)。
 
-[4]梅根·里斯达尔。(2016).“对假新闻[数据集]变得真实”。卡格尔。[https://doi.org/10.34740/KAGGLE/DSV/911](https://doi.org/10.34740/KAGGLE/DSV/911)
+[4] 梅根·里斯达尔。(2016).“对假新闻[数据集]变得真实”。卡格尔。[https://doi.org/10.34740/KAGGLE/DSV/911](https://doi.org/10.34740/KAGGLE/DSV/911)
 
-[5]sk learn . tree . decision tree classifier .(2022)。2022 年 8 月 11 日检索，来自 scikit-learn 网站:[https://sci kit-learn . org/stable/modules/generated/sk learn . tree . decision tree classifier . html](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)‌
+[5] sk learn . tree . decision tree classifier .(2022)。2022 年 8 月 11 日检索，来自 scikit-learn 网站:[https://sci kit-learn . org/stable/modules/generated/sk learn . tree . decision tree classifier . html](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html)

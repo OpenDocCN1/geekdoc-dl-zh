@@ -1,8 +1,7 @@
+
 # 人工智能的事实和神话，一篇由 ML 研究者写的关于社会困境的文章，还有+！
 
 > 原文：<https://pub.towardsai.net/ai-facts-and-myths-an-essay-by-ml-researchers-on-the-social-dilemma-and-ae888d4155ed?source=collection_archive---------3----------------------->
-
-## [**迅**](https://towardsai.net/ai/newsletter)
 
 ## 人工智能(AI)时事通讯《走向人工智能#17》
 

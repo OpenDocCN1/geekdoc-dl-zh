@@ -1,3 +1,4 @@
+
 # 你的手机真的在听你说话吗？
 
 > 原文：<https://pub.towardsai.net/is-your-phone-really-listening-to-you-effafbd71a1d?source=collection_archive---------1----------------------->
@@ -8,11 +9,11 @@
 
 ![](img/081175468e064b3a604b2ed325c6b51d.png)
 
-爱德华·斯诺登——来源: [Walldesk](https://wallsdesk.com/)
+爱德华·斯诺登——来源：[Walldesk](https://wallsdesk.com/)
 
 阅读和聆听——为了更好的体验
 
-在最近由*Joe Rogan Experience*(JRE)Clips 进行的一次采访中，前中情局雇员、美国告密者爱德华·斯诺登(Edward Snowden)广泛讨论了智能手机是否在监听人们的对话，还是只是一个骗局？如果是，那么它们是如何损害用户的数字福祉的？
+在最近由*Joe Rogan Experience*（JRE）Clips 进行的一次采访中，前中情局雇员、美国告密者爱德华·斯诺登（Edward Snowden）广泛讨论了智能手机是否在监听人们的对话，还是只是一个骗局？如果是，那么它们是如何损害用户的数字福祉的？
 
 有太多的例子表明，全球智能手机用户在与某人谈论同一话题后不久，就会在他们的社交媒体订阅中注意到“**精准定向广告**”。
 
@@ -30,13 +31,13 @@
 
 毫无疑问，你看到的广告是专门针对你的需求、偏好和兴趣的，这不是巧合。
 
-社交媒体平台和其他企业正在积极投入大量资源开发更复杂的算法和营销策略(如广告定位),这些不仅可以影响用户的购买行为，还可以改变客户对自己的看法和感受。
+社交媒体平台和其他企业正在积极投入大量资源开发更复杂的算法和营销策略（如广告定位），这些不仅可以影响用户的购买行为，还可以改变客户对自己的看法和感受。
 
 根据 Edward 和 factual studies 的研究，这仅仅是对这种进步负责的数据收集。全球几乎所有的公司都这么做，而这也被认为是这个行业的正常做法。
 
 ![](img/cb8f03df1c8aa79ec9cf1ede02047c3a.png)
 
-资料来源:dribbble.com
+资料来源：dribbble.com
 
 [研究显示](https://www.smartinsights.com/internet-advertising/behavioural-ad-targeting/always-on-behavioural-marketing/#:~:text=A%20new%20Adobe%20sponsored%20Razorfish,behavioural%20data%20in%20their%20marketing.)，全球 76%的营销人员未能利用客户的行为数据，通过这些新的营销技巧和广告策略来增加销售额。很自然，这些先进的算法只能由科技巨头开发，他们可以利用这种大量收集的数据的力量。
 
@@ -58,9 +59,9 @@ Siri、Alexa、谷歌助手——我们都知道这些所谓的“智能”语�
 
 # 这合法吗？我应该担心吗？
 
-爱德华在采访中迅速总结道，公司如何制定了广泛的法律形式的数字协议， ***声明并撤销设备或应用程序所有者的权利，即“某些”类型的收集数据将是公司的财产。***
+爱德华在采访中迅速总结道，公司如何制定了广泛的法律形式的数字协议，***声明并撤销设备或应用程序所有者的权利，即“某些”类型的收集数据将是公司的财产。***
 
-根据 Edward 的说法，在使用技术(物联网(loT)设备和智能手机)时，你永远不会太安全，除非有一个开关或机制可以让你控制什么应用程序连接到什么类型的数据服务器以及连接多长时间。不幸的是，这些公司永远不会允许这样的选项存在于他们的平台上。
+根据 Edward 的说法，在使用技术（物联网（IoT）设备和智能手机）时，你永远不会太安全，除非有一个开关或机制可以让你控制什么应用程序连接到什么类型的数据服务器以及连接多长时间。不幸的是，这些公司永远不会允许这样的选项存在于他们的平台上。
 
 > 为什么？因为今天，数据是新的石油。
 
@@ -84,7 +85,7 @@ Siri、Alexa、谷歌助手——我们都知道这些所谓的“智能”语�
 
 **其他一些你可能喜欢的文章—**
 
-[](https://medium.datadriveninvestor.com/you-need-to-experiment-with-your-career-to-escape-this-rat-race-464fa143999b) [## 你需要对你的职业进行“实验”,以逃避这场激烈的竞争
+[](https://medium.datadriveninvestor.com/you-need-to-experiment-with-your-career-to-escape-this-rat-race-464fa143999b) [## 你需要对你的职业进行“实验”，以逃避这场激烈的竞争
 
 ### 聪明地打破你朝九晚五的工作链。
 

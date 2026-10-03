@@ -1,3 +1,5 @@
+
+
 # 如何在 Windows 10 上安装 Ubuntu 终端
 
 > 原文：<https://pub.towardsai.net/how-to-install-ubuntu-terminal-on-windows-10-716b6a64ad82?source=collection_archive---------2----------------------->
@@ -10,7 +12,7 @@
 
 作者制作的图像
 
-如果你有 windows 10，出于学习或工作目的需要安装 Ubuntu，那你来对地方了。你过去试过安装 Ubuntu VirtualBox 吗？如果你有，很可能你的电脑变得非常慢，它需要太多的努力来运行它，你失去了很多时间。
+如果你有 Windows 10，出于学习或工作目的需要安装 Ubuntu，那你来对地方了。你过去试过安装 Ubuntu VirtualBox 吗？如果你有，很可能你的电脑变得非常慢，它需要太多的努力来运行它，你失去了很多时间。
 
 别提了。有一种方法不会填满你电脑的所有内存，而且使用起来非常快。你只需要从微软商店安装 Ubuntu shell 就搞定了！没有任何复杂的步骤。
 
@@ -18,11 +20,11 @@
 
 **内容:**
 
-1.  [**为 Linux 启用 Windows 子系统**](#91b5)
-2.  [**从微软商店**](#c024) 安装 Ubuntu 18.04
-3.  [**启动 Ubuntu 18.04 并创建凭证**](#71f0)
-4.  [**在 Pycharm 上配置 Ubuntu 为终端**](#39fe)
-5.  [**在 Ubuntu 终端安装 Python 包**](#a5f3)
+1. [**为 Linux 启用 Windows 子系统**](#91b5)
+2. [**从微软商店**](#c024) 安装 Ubuntu 18.04
+3. [**启动 Ubuntu 18.04 并创建凭证**](#71f0)
+4. [**在 Pycharm 上配置 Ubuntu 为终端**](#39fe)
+5. [**在 Ubuntu 终端安装 Python 包**](#a5f3)
 
 # 步骤 1:为 Linux 启用 Windows 子系统
 
@@ -54,7 +56,7 @@ Ubuntu 可以像其他任何 Windows 10 应用一样启动，比如之前的微�
 
 如果你没有 Pycharm，建议你从网站下载。你只需要专业版，完全免费。如果您已经有了它，请打开一个已经创建的项目，如果没有项目，请创建一个新项目。
 
-在配置它之前，你需要访问你的 Ubuntu 路径。要检查路径，搜索 **bash** 并点击选项“打开文件位置”。
+在配置它之前，你需要访问你的 Ubuntu 路径。要检查路径，搜索 `bash` 并点击选项“打开文件位置”。
 
 ![](img/5498011369a713246f574ec13fefc7fb.png)![](img/bf7b4ae8f7aa82df14950d0f6766010a.png)
 
@@ -79,15 +81,23 @@ C:\Windows\System32\bash.exe
 这里有安装 Python 2 或 Python3 包的步骤。我会告诉你所有你需要模仿的命令。
 
 ```
-### commands for python2sudo apt update
-sudo apt-get install python-pip### commands for python3sudo apt-get update
+### commands for python2
+sudo apt update
+sudo apt-get install python-pip
+
+### commands for python3
+sudo apt-get update
 sudo apt-get install -y python3-pip
 ```
 
 要安装特定的软件包:
 
 ```
-### commands for python2pip install PACKAGE-NAME### commands for python3pip3 install PACKAGE-NAME
+### commands for python2
+pip install PACKAGE-NAME
+
+### commands for python3
+pip3 install PACKAGE-NAME
 ```
 
 # 最终想法:
@@ -97,3 +107,4 @@ sudo apt-get install -y python3-pip
 Ubuntu 终端有很多优点。首先，您可以练习使用命令行并学习新的命令。此外，它比 Windows 更安全:每次在 Ubuntu shell 中安装东西时，你都需要输入密码。在 Windows 中，你不需要，而且它更自动化。我希望这个指南在某种程度上帮助了你。感谢阅读。祝您愉快！
 
 你喜欢我的文章吗？ [***成为会员***](https://eugenia-anello.medium.com/membership) ***每天无限获取数据科学新帖！这是一种间接的支持我的方式，不会给你带来任何额外的费用。如果您已经是会员，*** [***订阅***](https://eugenia-anello.medium.com/subscribe) ***每当我发布新的数据科学和 python 指南时，您都可以收到电子邮件！***
+

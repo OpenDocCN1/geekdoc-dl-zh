@@ -1,3 +1,4 @@
+
 <!--yml
 
 分类：未分类
@@ -16,10 +17,9 @@
 
 ```
 {-# LANGUAGE ScopedTypeVariables, GADTs, ImpredicativeTypes #-}
-
 ```
 
-### GADTs
+## GADTs
 
 一种方法是将树的大小编码到类型中，然后断言两棵树的大小相同。这在 GADTs 中相当容易实现：
 
@@ -30,10 +30,9 @@ data S n
 data L i a where
     L :: a -> L Z a
     N :: L i a -> L i a -> L (S i) a
-
 ```
 
-通过重用类型变量 `i`，`N` 的构造函数确保我们组合的任意两棵树必须具有相同的大小。这些树可以像普通的二叉树一样解构：
+通过重用类型变量`i`，`N`的构造函数确保我们组合的任意两棵树必须具有相同的大小。这些树可以像普通的二叉树一样解构：
 
 ```
 exampleL = N (N (L 1) (L 2)) (N (L 3) (L 4))
@@ -41,10 +40,9 @@ exampleL = N (N (L 1) (L 2)) (N (L 3) (L 4))
 toListL :: L i a -> [a] -- type signature is necessary!
 toListL (L x) = [x]
 toListL (N l r) = toListL l ++ toListL r
-
 ```
 
-从普通列表创建这些树有点微妙，因为 `i` 类型变量需要小心处理。对列表的存在性也相当有效：
+从普通列表创建这些树有点微妙，因为`i`类型变量需要小心处理。对列表的存在性也相当有效：
 
 ```
 data L' a = forall i. L' { unL' :: L i a }
@@ -57,20 +55,18 @@ fromListL xs = g (Ex (map L xs))
     g (Ex xs)  = g (Ex (f xs))
     f (x:y:xs) = (N x y) : f xs
     f _ = []
-
 ```
 
-### 嵌套数据类型
+## 嵌套数据类型
 
-另一种方法是直接构建一个等同于 2^n 大小元组的类型（考虑惰性）。例如，在 4-元组的情况下，我们只需写成 `((1, 2), (3, 4))`。然而，还有一个棘手的问题，即如何对这样的结构进行递归。这里使用的技术是引导，由 Adam Buchsbaum 在他的论文中描述，并由 Chris Okasaki 推广：
+另一种方法是直接构建一个等同于 2^n 大小元组的类型（考虑惰性）。例如，在 4-元组的情况下，我们只需写成`((1, 2), (3, 4))`。然而，还有一个棘手的问题，即如何对这样的结构进行递归。这里使用的技术是引导，由 Adam Buchsbaum 在他的论文中描述，并由 Chris Okasaki 推广：
 
 ```
 data B a = Two (B (a, a)) | One a
     deriving Show
-
 ```
 
-注意递归提到 `B` 的情况并不持有 `a`，而是 `(a, a)`：这就是所谓的“非均匀”递归。
+注意递归提到`B`的情况并不持有`a`，而是`(a, a)`：这就是所谓的“非均匀”递归。
 
 ```
 exampleB = Two (Two (One ((1,2), (3,4))))
@@ -84,10 +80,9 @@ fromListB xs = Two (fromListB (pairs xs))
 toListB :: B a -> [a]
 toListB (One x) = [x]
 toListB (Two c) = concatMap (\(x,y) -> [x,y]) (toListB c)
-
 ```
 
-### 哪个更好？
+## 哪个更好？
 
 乍一看，GADT 方法似乎更有吸引力，因为在解构时，数据类型看起来和感觉上很像普通的二叉树。然而，将用户数据解析成嵌套数据类型比解析成 GADTs 要容易得多（由于 Haskell 不是依赖类型语言）。Ralf Hinze 在他的论文 [Perfect Trees and Bit-reversal Permutations](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.46.1095) 中，提出了另一个支持嵌套数据类型的论点：
 
@@ -99,7 +94,6 @@ toListB (Two c) = concatMap (\(x,y) -> [x,y]) (toListB c)
 cataL :: (t a -> t a -> t a, a -> t a) -> L i a -> t a
 cataL (n,z) (N l r) = n (cataL (n,z) l) (cataL (n,z) r)
 cataL (n,z) (L x) = z x
-
 ```
 
 对于我们的嵌套数据类型树进行一个卡范略图`(f :: a -> t a, g :: t (a, a) -> t a)`：
@@ -108,7 +102,6 @@ cataL (n,z) (L x) = z x
 cataB :: (forall a. a -> t a, forall a. t (a, a) -> t a) -> B a -> t a
 cataB (f,g) (One a) = f a
 cataB (f,g) (Two t) = g (cataB (f,g) t)
-
 ```
 
 尽管如此，这种转换是可能的，但遗憾的是，它不是一个卡范略图：
@@ -120,7 +113,6 @@ cataLB (n,z) t = f t z
     f :: forall b. B b -> (b -> t a) -> t a
     f (One a) z = z a
     f (Two t) z = f t (\(l,r) -> n (z l) (z r))
-
 ```
 
 思路是创建一个函数`(a -> t a) -> t a`，然后我们传入`z`以获取最终结果。这是一种历时已久的差异列表/延续传递技巧，我们在其中建立一系列函数调用链，而不是直接尝试建立结果，因为通常嵌套数据类型树上的卡范略图是朝错误的方向进行的。但现在，我们可以轻松地对我们的嵌套数据类型树执行任何我们在普通树上做过的折叠操作，这解决了我们可能有的任何未解决的问题。无论如何，从表示大小的角度来看，嵌套数据类型是优越的。 （有关该问题的另一种看法，请参阅 Jeremy 的评论。）

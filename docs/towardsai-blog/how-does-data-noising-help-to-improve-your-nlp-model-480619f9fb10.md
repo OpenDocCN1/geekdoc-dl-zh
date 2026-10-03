@@ -1,8 +1,10 @@
+
+
 # 数据噪声如何帮助改进您的 NLP 模型？
 
 > 原文：<https://pub.towardsai.net/how-does-data-noising-help-to-improve-your-nlp-model-480619f9fb10?source=collection_archive---------1----------------------->
 
-## 用数据噪声改进 NLP 模型| [走向人工智能](https://towardsai.net)
+## 用数据噪声改进 NLP 模型 | [走向人工智能](https://towardsai.net)
 
 ## 注入数据噪声的目的
 
@@ -18,22 +20,24 @@
 
 ![](img/318511a2f4acd3be77de6b9dd7a53a5f.png)
 
-照片由[@ chairufajar _](https://unsplash.com/@chairulfajar_?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
+照片由[@chairufajar_](https://unsplash.com/@chairulfajar_?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
 
 `Unigram noising`方法是**根据单字频率分布用其他单词替换目标单词**。与[无监督数据扩充](https://arxiv.org/pdf/1904.12848.pdf)(谢等，2019)类似，在数据扩充之前计算字数(也称为词频)，而字典是从训练数据构建的。下面是`unigram noising`的例子。
 
 ```
 # Original
-text = 'The quick brown ***fox*** jumps over the lazy dog'augmented = Augment(text)
+text = 'The quick brown ***fox*** jumps over the lazy dog'
+augmented = Augment(text)
 print(augmented)
 >>> 'The quick brown ***dog*** jumps over the lazy dog'
 ```
 
-`Blank noising`方法是**用占位符令牌**替换目标单词。本文提出“_”作为占位符标记。这似乎太简单了，不可能是数据扩充。谢等人声称`blank noising`是一种避免过度适应特定语境的方法。下面是一个例子:
+`Blank noising`方法是**用占位符令牌**替换目标单词。本文提出“_”作为占位符标记。这似乎太简单了，不可能是数据扩充。谢等人声称`blank noising`是一种避免过度适应特定语境的方法。下面是一个例子：
 
 ```
 # Original
-text = 'The quick brown ***fox*** jumps over the lazy dog'augmented = Augment(text)
+text = 'The quick brown ***fox*** jumps over the lazy dog'
+augmented = Augment(text)
 print(augmented)
 >>> 'The quick brown ***_*** jumps over the lazy dog'
 ```
@@ -56,7 +60,7 @@ print(augmented)
 
 去噪方案(谢等，2017)
 
-`Absolute discounting`是用下面的公式计算的。简单地说，N1+(x1，)是以 x1 开始的不同双元组合(在训练集中)的数量，而 x1 是双元的前一个词。c(x1，x2)是 x1 和 x2 的二元组的总计数，而γ0 是固定速率。
+`Absolute discounting`是用下面的公式计算的。简单地说，`N1+(x1，)`是以`x1`开始的不同双元组合(在训练集中)的数量，而`x1`是双元的前一个词。`c(x1，x2)`是`x1`和`x2`的二元组的总计数，而`γ0`是固定速率。
 
 ![](img/c0772e504049d9d3c9ed42d78efef309.png)
 
@@ -64,7 +68,7 @@ print(augmented)
 
 `Modified Kneser-Ney`(陈&古德曼，1998)是`absolute discounting`的延伸。它不使用单字码频率，而是考虑 n 字码频率。这种改进旨在解决通常跟随其他单词的一些单词。再次以“香港”为例，“孔”可能会频繁出现，但它通常出现在“洪”之后。因此，倾向于降低对这种二元图应用噪声的概率。
 
-对于下面的公式，D1、D2 和 D3+是具有一个、两个和三个或更多的 n 元文法，而 N1、N2 和 N3 分别是一元文法、二元文法和三元文法的前字数。
+对于下面的公式，`D1`、`D2`和`D3+`是具有一个、两个和三个或更多的 n 元文法，而`N1`、`N2`和`N3`分别是一元文法、二元文法和三元文法的前字数。
 
 ![](img/4a67474a5ed6a0d5d28b7feb0765202e.png)
 
@@ -72,7 +76,7 @@ print(augmented)
 
 ![](img/295ef84c5bdecb789b7c72c02bc20bef.png)
 
-Y、、和 D3+的定义(陈& Goodman，1998)
+`Y`、、和`D3+`的定义(陈& Goodman，1998)
 
 # 实验
 
@@ -89,7 +93,8 @@ Penn Treebank 不同去噪方案的困惑(谢等，2017)
 # 拿走
 
 *   数据扩充是提高模型泛化和性能的一种行之有效的方法。
-*   前面提到的数据扩充是在 nlpaug 中实现的，NLP aug 是用于文本库的 python 数据扩充。
+
+*   前面提到的数据扩充是在`nlpaug`中实现的，`NLP aug`是用于文本库的 python 数据扩充。
 
 # 喜欢学习？
 
@@ -98,10 +103,14 @@ Penn Treebank 不同去噪方案的困惑(谢等，2017)
 # 延伸阅读
 
 *   [斯坦福大学正式实施](https://github.com/stanfordmlgroup/nlm-noising)
+
 *   全面的文本数据扩充库
 
 # 参考
 
 *   南陈和古德曼。[语言建模平滑技术的实证研究](https://dash.harvard.edu/bitstream/handle/1/25104739/tr-10-98.pdf?sequence=1)。1998
+
 *   Z.谢，王世义，李军，李维，聂，朱拉夫斯基，吴亚英。[神经网络语言模型中平滑数据噪声](https://arxiv.org/pdf/1703.02573.pdf)。2017
+
 *   谢，戴，贺维，梁明堂，乐庆伟。[无监督数据增强](https://arxiv.org/pdf/1904.12848.pdf)。2019
+

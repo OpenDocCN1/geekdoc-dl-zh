@@ -1,10 +1,11 @@
+
 # 在 Paperspace 上启动和运行 Graphcore IPUs
 
 > 原文：<https://blog.paperspace.com/graphcore-ipu-jupyter-tutorial/>
 
 Graphcore 为机器学习和人工智能开发硬件加速器。与 Paperspace 的全新集成使得在数据科学笔记本环境中旋转 IPU 变得前所未有的简单。
 
-# 入门指南
+## 入门指南
 
 第一步是前往 Paperspace 并登录控制台。如果你还没有注册 Paperspace，它是免费的，大约需要 60 秒。
 

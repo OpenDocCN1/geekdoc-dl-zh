@@ -1,3 +1,4 @@
+
 # Kando 和 Paperspace 合作将先进的机器学习引入市政系统监控
 
 > 原文：<https://blog.paperspace.com/kando-and-paperspace-partner-to-bring-advanced-machine-learning-to-municipal-systems-monitoring/>
@@ -6,7 +7,7 @@
 
 ![](img/e71abe2f9f02d90135f8b33e7d8fc5f7.png)
 
-Kando’s end-to-end solution ****Clear Upstream**** provides continuous awareness of events in wastewater networks.
+Kando 的端到端解决方案 Clear Upstream 可提供对废水管网事件的持续感知。
 
 通过合作，Kando 为其技术堆栈带来了最先进的机器学习工具集和 MLOps 平台。
 
@@ -14,7 +15,7 @@ Kando’s end-to-end solution ****Clear Upstream**** provides continuous awarene
 
 因此，像波特兰的[埃尔帕索水务](https://www.epwater.org)和[净水服务](https://www.cleanwaterservices.org)这样的客户能够获得实时、持续的监控。
 
-Paperspace 的销售副总裁 Todd Feinroth 表示:“我们很高兴与 Kando 合作，为关键的市政基础设施监控带来一流的机器学习工具。我们期待帮助 Kando 建立其机器学习能力，并为世界各地的废水处理设施提供领先的解决方案。”
+Paperspace 的销售副总裁 Todd Feinroth 表示：“我们很高兴与 Kando 合作，为关键的市政基础设施监控带来一流的机器学习工具。我们期待帮助 Kando 建立其机器学习能力，并为世界各地的废水处理设施提供领先的解决方案。”
 
 ![](img/158c728870fe16a54d54c5d82acc9763.png)
 
@@ -24,6 +25,6 @@ Kando 首席执行官 Ari Goldfarb
 
 Kando 和 Paperspace 将携手合作，为环境风险和公共健康管理带来先进的机器学习能力。
 
-[![](img/3447a90313d2594abdbc8d2849a4b80b.png)](https://www.kando.eco) 
+[![](img/3447a90313d2594abdbc8d2849a4b80b.png)](https://www.kando.eco)
 
-要了解更多关于 Kando 及其令人兴奋的项目和客户的信息，请访问: [www.kando.eco](https://www.kando.eco)
+要了解更多关于 Kando 及其令人兴奋的项目和客户的信息，请访问：[www.kando.eco](https://www.kando.eco)

@@ -1,3 +1,5 @@
+
+
 # 咖啡、茶和 EMD
 
 > 原文：<https://pub.towardsai.net/coffee-tea-emd-19d1c387ea5e?source=collection_archive---------4----------------------->
@@ -18,9 +20,9 @@
 
 # 动机
 
-我最近不得不在工作中使用一个漂亮的信号处理工具——`**Empirical Mode Decomposition (EMD)**`——我想这会是一个有趣的帖子！
+我最近不得不在工作中使用一个漂亮的信号处理工具——`Empirical Mode Decomposition (EMD)`——我想这会是一个有趣的帖子！
 
-在这篇文章中，我将使用我最喜欢的饮料的价格来给出 EMD 的一个高层次的概述，同时也涉及到`**Fast Fourier Transform (FFT)**`。
+在这篇文章中，我将使用我最喜欢的饮料的价格来给出 EMD 的一个高层次的概述，同时也涉及到`Fast Fourier Transform (FFT)`。
 
 这些技术不限于信号处理领域，可以很容易地用于任何时间序列数据，以获得极其有用的见解！
 
@@ -69,7 +71,7 @@ dtypes: int64(3), object(5)
 memory usage: 809.6+ KB
 ```
 
-虽然这个数据集的特性稍微丰富一些，但是为了简单起见，我只使用了模态价格(*一天中最常见的价格)*。
+虽然这个数据集的特性稍微丰富一些，但是为了简单起见，我只使用了模态价格(*一天中最常见的价格*)。
 
 # 数据预处理
 
@@ -107,6 +109,7 @@ memory usage: 26.3 KB
 ![](img/7a51e468d5c9450c3d5e8b684b861eb4.png)
 
 *   咖啡:每公担卢比(1 公担= 100 公斤)
+
 *   散装茶叶:每公担卢比
 
 从汇总统计数据来看，显然**咖啡**是两者中价格较高的商品，也是多年来波动较大的商品。在印度，茶是两种饮料中更稳定也更便宜的选择。
@@ -135,13 +138,15 @@ fig, ax = plt.subplots(2,1, sharex=True, figsize=[15,10])for i in range(0,2):
 
 图 1—2010 年至 2015 年咖啡和茶叶价格的时间序列(来源:作者)
 
-`**Observations:**`
+`Observations:`
 
 *   咖啡价格大幅波动，尤其是在 2011 年至 2012 年；
+
 *   价格中似乎有一些季节性(*或者换句话说，时间序列中的一些振荡或周期性*)；
+
 *   茶叶价格呈现上涨趋势，但咖啡价格的上涨趋势并不明显。
 
-使用`seaborn`的月度变化图将提供额外的洞察力——
+使用`seaborn`的月度变化图将提供额外的洞察力—
 
 ```
 fig,ax = plt.subplots(1,2,figsize=[15,6])
@@ -156,9 +161,10 @@ ax[1].set_ylabel('Tea Price (Rs/quintal)')
 
 图 2——95%置信区间的月度价格变化(来源:作者)
 
-`**Observations:**`
+`Observations:`
 
 *   可以看出，从 12 月到 4 月，咖啡价格较低。这是因为印度的[咖啡收获季节](http://www.agritech.tnau.ac.in/horticulture/horti_plantation%20crops_coffee.html)发生在这几个月，所以自然地，预计这几个月后商品的价格会更高。
+
 *   茶叶价格似乎在年初和年中有所下降。这也许可以用不同茶叶的季节性采摘来解释。
 
 *那么，如何提取这些趋势和季节性信息呢？*
@@ -193,9 +199,10 @@ plt.ylabel('Power (Amplitude**2)')
 
 图 3-咖啡和茶价格的主要时间段(来源:作者)
 
-`**Observations:**`
+`Observations:`
 
 *   咖啡和茶叶价格的主要周期约为 30 天。这意味着价格每 30 天周期性地上涨和下跌；
+
 *   在大约 15 天和大约 10 天观察到较小的峰值，这意味着价格中也存在不太为人所知的周期性。
 
 ## **警告！**
@@ -211,10 +218,15 @@ EMD 是由黄锷在 1996 年首先提出的一种分解非线性和非平稳信�
 来源:[https://servicetoamericamedals.org/honorees/norden-e-huang/](https://servicetoamericamedals.org/honorees/norden-e-huang/)
 
 *   EMD 本质上是一种**数据驱动** **自适应**信号分解技术。在精神上，它类似于傅立叶变换。
+
 *   傅立叶变换试图将信号分解成不同频率的正弦波的简单线性组合。
+
 *   另一方面，EMD 不做这种假设，但它需要其固有元件具有本地频率。这使得它在处理非线性信号时非常有用。
+
 *   这些固有成分被称为**固有模式函数(IMF)** ，它们代表信号中存在的各种隐藏周期。
+
 *   这些 IMF 必须满足两个合格标准:1) *过零点的数量和局部极值的数量最多相差 1* 和 2) *局部均值必须接近零。*
+
 *   从信号中提取该 IMF 的过程被称为**筛选**，并且递归地进行，直到满足合适的停止标准。
 
 在筛选和合格标准的帮助下，可以将非线性和非平稳信号分解成其固有分量，同时保持时域和频域中的信息。
@@ -250,12 +262,16 @@ ax[0].set_ylabel('Original Coffee Price')for i in range(0,imfs.shape[0]):
 
 图 5 —茶叶价格的内在模式函数(来源:作者)
 
-`**Observations:**`
+`Observations:`
 
 *   经验模态分解将咖啡价格序列分解成若干个综合模态函数；
+
 *   最后一个 IMF ( *又称最低阶 IMF*)称为残差，代表趋势；
+
 *   残留物显示，咖啡价格似乎呈下降趋势，而茶叶价格似乎在上升；
+
 *   每一个 IMF 都代表了价格中隐藏的周期性；
+
 *   EMD 验证了在初始 FFT 方法中观察到的主要周期，也带来了一些额外的周期。
 
 ## **警告！**
@@ -264,16 +280,23 @@ ax[0].set_ylabel('Original Coffee Price')for i in range(0,imfs.shape[0]):
 
 # 结论
 
-尽管有缺点，EMD 在分解非线性和非平稳信号时非常有用，不会丢失信息(*与 FFT 不同，FFT 仅适用于线性平稳信号，并且仅限于频域*
+尽管有缺点，EMD 在分解非线性和非平稳信号时非常有用，不会丢失信息(*与 FFT 不同，FFT 仅适用于线性平稳信号，并且仅限于频域*)
 
 我希望这篇文章能让你体会到 EMD 在时间序列分析中的作用，尤其是当它与 FFT 结合使用时。
 
 # 进一步阅读
 
 1.  [https://www . clear . rice . edu/elec 301/projects 02/empirical mode/](https://www.clear.rice.edu/elec301/Projects02/empiricalMode/)
+
 2.  A.Moghtaderi 等人/计算统计和数据分析 58(2013)114–126。**doi:10.1016/j . csda . 2011 . 05 . 015**
-3.  [https://towards data science . com/decompositing-signal-using-experimental-mode-decomposition-algorithm-explain-for-dummy-93a 93304 c 541](https://towardsdatascience.com/decomposing-signal-using-empirical-mode-decomposition-algorithm-explanation-for-dummy-93a93304c541)
-4.  [https://github.com/laszukdawid/PyEMD](https://github.com/laszukdawid/PyEMD)
-5.  [https://build media . readthe docs . org/media/pdf/pye MD/latest/pye MD . pdf](https://buildmedia.readthedocs.org/media/pdf/pyemd/latest/pyemd.pdf)
+
+
+
+
+3. [https://towardsdatascience.com/decomposing-signal-using-empirical-mode-decomposition-algorithm-explanation-for-dummy-93a93304c541](https://towardsdatascience.com/decomposing-signal-using-empirical-mode-decomposition-algorithm-explanation-for-dummy-93a93304c541)
+
+4. [https://github.com/laszukdawid/PyEMD](https://github.com/laszukdawid/PyEMD)
+
+5. [https://buildmedia.readthedocs.org/media/pdf/pyemd/latest/pyemd.pdf](https://buildmedia.readthedocs.org/media/pdf/pyemd/latest/pyemd.pdf)
 
 再见！

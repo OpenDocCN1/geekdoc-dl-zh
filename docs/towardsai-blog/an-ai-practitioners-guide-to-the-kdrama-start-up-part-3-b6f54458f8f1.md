@@ -1,8 +1,10 @@
-# 人工智能从业者的 Kdrama 启动指南(第 3 部分)
+
+
+# 人工智能从业者的 Kdrama 启动指南（第 3 部分）
 
 > 原文：<https://pub.towardsai.net/an-ai-practitioners-guide-to-the-kdrama-start-up-part-3-b6f54458f8f1?source=collection_archive---------4----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
 ## 从人工智能工程师的生活到道德困境。
 
@@ -10,11 +12,11 @@
 
 第 11 集。AI 与创新的另一面。除非另有说明，此图片和其他图片均为作者截图。
 
-*注意:可能的剧透在前面，你可能想在看完这个系列后回到这个帖子。*
+*注意：可能的剧透在前面，你可能想在看完这个系列后回到这个帖子。*
 
-在之前的帖子中，我们已经介绍了一些关于 Kdrama 初创公司做得不错的人工智能技术细节。在[的第一篇文章中，我们谈到了神经网络和图像基础](https://medium.com/@jddantes/an-ai-practitioners-guide-to-the-kdrama-start-up-56ab95c2afd8)(包括训练损失和梯度下降)，而在[的第二篇文章中，我们深入探讨了生成对抗网络(GANs)及其工作原理](https://medium.com/@jddantes/an-ai-practitioners-guide-to-the-kdrama-start-up-part-2-fe8473c9c122)。
+在之前的帖子中，我们已经介绍了一些关于 Kdrama 初创公司做得不错的人工智能技术细节。在[的第一篇文章中，我们谈到了神经网络和图像基础](https://medium.com/@jddantes/an-ai-practitioners-guide-to-the-kdrama-start-up-56ab95c2afd8)（包括训练损失和梯度下降），而在[的第二篇文章中，我们深入探讨了生成对抗网络（GANs）及其工作原理](https://medium.com/@jddantes/an-ai-practitioners-guide-to-the-kdrama-start-up-part-2-fe8473c9c122)。
 
-在这个系列的第三部分也是最后一部分，我们将继续讨论当你在人工智能中工作时，他们得到的其他方面，例如…
+在这个系列的第三部分也是最后一部分，我们将继续讨论当你在人工智能中工作时，他们得到的其他方面，例如……
 
 **#3 你的脸是马桶！**
 
@@ -24,11 +26,11 @@
 
 第二集。“你看起来像个马桶。”—世界级的人工智能技术
 
-虽然这是系列中一个有趣的时刻，但事实是这非常接近现实生活！这项技术，以及它如何将人归类为厕所。想知道有多近，请看这段视频:
+虽然这是系列中一个有趣的时刻，但事实是这非常接近现实生活！这项技术，以及它如何将人归类为厕所。想知道有多近，请看这段视频：
 
 似乎是合法的。[来源](https://www.youtube.com/watch?v=MPU2HistivI)
 
-YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非常有趣，将它命名为“你只看一次”，因为该网络直接一次给出检测框和分类，而早期的方法具有区域提议和后续分类的单独阶段。他还有一个 TED 演讲，现场演示并解释其工作原理。他还有一份[有小马的简历](https://pjreddie.com/static/Redmon%20Resume.pdf)。
+`YOLOv3`是用于物体检测的流行神经网络之一。制作它的家伙非常有趣，将它命名为“你只看一次”，因为该网络直接一次给出检测框和分类，而早期的方法具有区域提议和后续分类的单独阶段。他还有一个 TED 演讲，现场演示并解释其工作原理。他还有一份[有小马的简历](https://pjreddie.com/static/Redmon%20Resume.pdf)。
 
 很酷吧？如果你仔细观察，你会发现它并不完美。例如，在演示视频中，检测器闪烁了一会儿，将中间的狗归类为泰迪熊。
 
@@ -38,7 +40,7 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 为什么会这样？
 
-还记得第一部分中关于神经网络如何获取一幅图像，将事物相乘并相加，当结果为 0 时，你有一只猫，而 1 将是一只狗的讨论吗？让我们稍微调整一下。在 YOLO 的例子中，你得到的不是一个简单的总和，而是一个由数字组成的*数组*或*列表*。第一个可能是一只猫的分数，第二个可能是一只狗的分数，依此类推，你会得到分数最高的那个。这些分数也被限制为 0 到 1 之间的分数值，并且可以被解释为概率。这些分数可能会在视频中每帧闪烁和振荡一点。如果你看过 TED 演讲，你会看到这些分数显示出来:
+还记得第一部分中关于神经网络如何获取一幅图像，将事物相乘并相加，当结果为 0 时，你有一只猫，而 1 将是一只狗的讨论吗？让我们稍微调整一下。在 `YOLO`的例子中，你得到的不是一个简单的总和，而是一个由数字组成的*数组*或*列表*。第一个可能是一只猫的分数，第二个可能是一只狗的分数，依此类推，你会得到分数最高的那个。这些分数也被限制为 0 到 1 之间的分数值，并且可以被解释为概率。这些分数可能会在视频中每帧闪烁和振荡一点。如果你看过 TED 演讲，你会看到这些分数显示出来：
 
 ![](img/959338590f7bab76b02e7a2929fdd59e.png)
 
@@ -66,7 +68,7 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 在场景中，他们的自动驾驶汽车突然停下来——幸运的是，因为路上有一只真实的猫，而不是幽灵检测。在现实世界中，必须考虑这种随机和极端的情况。一个孩子可能会突然跟随着一个滚到路上的球，而不知道有什么车。
 
-还有[各种级别的自动驾驶](https://en.wikipedia.org/wiki/Self-driving_car#Levels_of_driving_automation)(以及必须通过的相应测试)，有些只需要司机偶尔干预，当然圣杯会是一辆完全自动驾驶的汽车，当它载你到目的地时你可以在里面睡觉。
+还有[各种级别的自动驾驶](https://en.wikipedia.org/wiki/Self-driving_car#Levels_of_driving_automation)（以及必须通过的相应测试），有些只需要司机偶尔干预，当然圣杯会是一辆完全自动驾驶的汽车，当它载你到目的地时你可以在里面睡觉。
 
 ![](img/97307cfe5ea410d4aa85479fd18fcfa3.png)
 
@@ -78,11 +80,11 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 ![](img/c0f1d9a8c68f1c8b95433b0cbd87ef21.png)
 
-我们甚至应该对汽车在紧急情况下的反应进行编程吗？这在这个 [TED 视频](http://x-special/nautilus-clipboard copy recent:///cfd3b1f5bfcf2c8003c554ab5ff9c07c)中有更多的讨论。
+我们甚至应该对汽车在紧急情况下的反应进行编程吗？这在这个 [TED 视频](http://x-special/nautilus-clipboard%20copy%20recent:///cfd3b1f5bfcf2c8003c554ab5ff9c07c)中有更多的讨论。
 
 因此，总而言之，在自动驾驶汽车的发展中，必须解决道德问题和政府监管问题。这些都是必须解决的障碍，再加上已经具有挑战性的工程研究，以达到尽可能高的精度。
 
-现在，说到获得最高的准确性，让我们稍微转换一下话题，转而讨论一下这些指标…
+现在，说到获得最高的准确性，让我们稍微转换一下话题，转而讨论一下这些指标……
 
 **#4。我们有 99.99%的准确率！！！**
 
@@ -98,9 +100,9 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 ![](img/60955ea4f0aa1aacbf791e3ed82632bf.png)
 
-第五集。请注意，有两个图表，一个标记为“train ”,另一个标记为“valid”。
+第五集。请注意，有两个图表，一个标记为“train”，另一个标记为“valid”。
 
-想知道为什么有两个图表吗？如果你靠近点看，你会看到一列标有*列车*，而另一列标有*有效*。这是因为通常情况下，您的数据集分为两部分，训练集和验证集([或简称为“测试”)，但它们可以是不同的](https://stats.stackexchange.com/questions/19048/what-is-the-difference-between-test-set-and-validation-set)集。所以在训练期间，你让你的模型看到来自训练集的图像，让它*学习*并调整神经网络权重(还记得梯度下降吗？).您在测试集上评估性能，但是**而不是**使用这些图像来更新权重。我们为什么要这样做？
+想知道为什么有两个图表吗？如果你靠近点看，你会看到一列标有*列车*，而另一列标有*有效*。这是因为通常情况下，您的数据集分为两部分，训练集和验证集（[或简称为“测试”），但它们可以是不同的](https://stats.stackexchange.com/questions/19048/what-is-the-difference-between-test-set-and-validation-set)集。所以在训练期间，你让你的模型看到来自训练集的图像，让它*学习*并调整神经网络权重（还记得梯度下降吗？）。您在测试集上评估性能，但是**而不是**使用这些图像来更新权重。我们为什么要这样做？
 
 让我们看看下面的图表。在左边，你有一个装备不足的模型。该模型没有学习足够的知识，如果你给它一个随机数据点进行预测，误差很可能会很高。
 
@@ -108,7 +110,7 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 模型可能欠拟合或过拟合，如这里的[所解释的](https://medium.com/greyatom/what-is-underfitting-and-overfitting-in-machine-learning-and-how-to-deal-with-it-6803a989c76)。你也可以[搜索“过拟合图”](https://www.google.com/search?q=overfit+graph)的图片查看更多例子。
 
-下一张图是适当的，它抓住了数据的总体趋势。在这里，曲线非常接近(虽然不完全通过)数据点，损失足够低，你可能有很好的精度与这个模型。
+下一张图是适当的，它抓住了数据的总体趋势。在这里，曲线非常接近（虽然不完全通过）数据点，损失足够低，你可能有很好的精度与这个模型。
 
 但是，不要过度。在第三张图中，我们可以看到过度拟合的样子。该图精确地穿过数据点，这里的损耗非常低。不利的一面是，由于过多地查看数据，它变得过于偏向于目前所看到的情况，并失去了概括的能力。例如，在图的右侧，曲线的趋势是向下的，但如果你在宏观层面上比较趋势，整个事情实际上应该是向上的，正如充分拟合和稳健的图所示。
 
@@ -116,11 +118,11 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 所以对于神经网络，一般来说，你不会真的使用相同的图像来训练和评估它的性能，因为那会产生偏见。你可能还想检查你没有训练太长时间，因为可能会有一个点，训练损失仍然下降，但根据测试集的评估，发现准确性实际上恶化了。
 
-同样，像 Samsan Tech 团队这样的人想出非常高的精确度也不是不可能的，但应该检查他们是否做了正确的设置，并且该模型实际上是健壮的和概括良好的。在实践中，也有标准数据集用于衡量模型的准确性；对于物体检测，突出的是 [COCO](https://cocodataset.org/#home) 和 [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) 数据集。作为参考，当 [YOLOv3 发布](https://pjreddie.com/darknet/yolo/)时，它在 COCO 数据集上的平均精度为 55.3%(或简称为 mAP，你可以[在这里](https://jonathan-hui.medium.com/map-mean-average-precision-for-object-detection-45c121a31173)阅读更多关于这个物体检测指标的信息)。从那时起，其他的变体和神经网络已经被开发出来以增加这种准确性。
+同样，像 Samsan Tech 团队这样的人想出非常高的精确度也不是不可能的，但应该检查他们是否做了正确的设置，并且该模型实际上是健壮的和概括良好的。在实践中，也有标准数据集用于衡量模型的准确性；对于物体检测，突出的是 [COCO](https://cocodataset.org/#home) 和 [PASCAL VOC](http://host.robots.ox.ac.uk/pascal/VOC/) 数据集。作为参考，当 [YOLOv3 发布](https://pjreddie.com/darknet/yolo/)时，它在 COCO 数据集上的平均精度为 55.3%（或简称为 mAP，你可以[在这里](https://jonathan-hui.medium.com/map-mean-average-precision-for-object-detection-45c121a31173)阅读更多关于这个物体检测指标的信息）。从那时起，其他的变体和神经网络已经被开发出来以增加这种准确性。
 
 另一件要提到的事情是，除了标准数据集上的基准，在实践中，当部署实时计算机视觉应用时，还有其他事情要考虑。这些因素包括物理因素，如摄像机的高度和角度、房间内的照明，以及与准确性的权衡，以平衡速度、硬件预算以及预测失误情况下的相关风险和后果。
 
-在这一点上，我们已经涵盖了很多关于人工智能的内容，包括技术性和非技术性的。让我惊讶的是，关于人工智能还有最后一件事被谈论了很多，也是初创公司也提到的。那就是…
+在这一点上，我们已经涵盖了很多关于人工智能的内容，包括技术性和非技术性的。让我惊讶的是，关于人工智能还有最后一件事被谈论了很多，也是初创公司也提到的。那就是……
 
 **#5。工作置换的问题**
 
@@ -146,9 +148,9 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 第 11 集。Dosan 的父亲是安全团队的一员，如果人工智能解决方案得以实施，他将受到影响。
 
-作为一个从事人工智能工作的人，我经常遇到这个话题。关于这一点，已经有许多文章、研究和分析。就我个人而言，我认为这不仅仅是一个问题，而是可以分为两个独立的不同的问题:第一个是创新，另一个是工作转型本身。
+作为一个从事人工智能工作的人，我经常遇到这个话题。关于这一点，已经有许多文章、研究和分析。就我个人而言，我认为这不仅仅是一个问题，而是可以分为两个独立的不同的问题：第一个是创新，另一个是工作转型本身。
 
-至于创新，我认为答案通常是走向更好的技术。Injae 实际上提到了这一点:
+至于创新，我认为答案通常是走向更好的技术。Injae 实际上提到了这一点：
 
 ![](img/62c4c405f7c382448070ae0fd8424793.png)
 
@@ -170,11 +172,11 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 第 11 集。创新不仅影响我们，也影响我们的后代。
 
-现在，一个观察是，这些天来，我们没有那么多与马相关的工作来运送人们，但我们有出租车司机，甚至在零工经济中这个角色已经民主化的平台。这甚至适用于数字产业。当个人电脑出现时，与编辑和重新键入文件相关的工作受到了影响，**但**也因此产生了 1580 万个**净**新工作，占就业的 10%([麦肯锡报告第 40 页](https://www.mckinsey.com/~/media/BAB489A30B724BECB5DEDC41E9BB9FAC.ashx))。
+现在，一个观察是，这些天来，我们没有那么多与马相关的工作来运送人们，但我们有出租车司机，甚至在零工经济中这个角色已经民主化的平台。这甚至适用于数字产业。当个人电脑出现时，与编辑和重新键入文件相关的工作受到了影响，**但**也因此产生了 1580 万个**净**新工作，占就业的 10%（[麦肯锡报告第 40 页](https://www.mckinsey.com/~/media/BAB489A30B724BECB5DEDC41E9BB9FAC.ashx)）。
 
 所以工作可能会被取代，但是更多的工作也会被创造出来。
 
-对于人工智能来说，一个巨大的转变可能是关于数据注释。正如我们已经知道的，为了让神经网络工作良好，它们需要大量高质量的图像，而这些图像必须根据计算机视觉任务进行标记。对于一些人来说，只有图像的类别可能就足够了，但对于其他人来说，可能需要在对象周围绘制边界框，标记[身体部位(“关键点”)](https://cocodataset.org/#keypoints-2020)，甚至[按像素分割对象](https://cocodataset.org/#detection-2020)。标签化的训练数据对这个行业非常重要，甚至有公司正在这样做，并且能够达到[独角兽地位(即估值超过 10 亿美元)](https://techcrunch.com/2019/08/05/scale-ai-and-its-22-year-old-ceo-lock-down-100-million-to-help-label-silicon-valleys-data/)！
+对于人工智能来说，一个巨大的转变可能是关于数据注释。正如我们已经知道的，为了让神经网络工作良好，它们需要大量高质量的图像，而这些图像必须根据计算机视觉任务进行标记。对于一些人来说，只有图像的类别可能就足够了，但对于其他人来说，可能需要在对象周围绘制边界框，标记[身体部位（“关键点”）](https://cocodataset.org/#keypoints-2020)，甚至[按像素分割对象](https://cocodataset.org/#detection-2020)。标签化的训练数据对这个行业非常重要，甚至有公司正在这样做，并且能够达到[独角兽地位（即估值超过 10 亿美元）](https://techcrunch.com/2019/08/05/scale-ai-and-its-22-year-old-ceo-lock-down-100-million-to-help-label-silicon-valleys-data/)！
 
 对我来说，我认为另一个可能发生的机会是，如果手动任务可以自动化并更有效地完成，时间将被释放出来，这样人们就可以学习新的东西并提高自己的技能。他们能够为社会做出贡献，做更多有意义和其他有影响力的事情。
 
@@ -196,6 +198,9 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 第 11 集。“我们需要像我这样的人来让事情稍微慢下来。”
 
+
+
+
 ![](img/5596d5075d75c4c0817a15effc4119b1.png)
 
 第 11 集。"帮助找到正确的节奏，让人们调整和生活."
@@ -208,52 +213,73 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 如果所有这些都激起了你学习更多的兴趣，那么这里有一些资源。
 
-**学习编程**
+## 学习编程
 
-如果你没学过编程，这是根本。Python 是我个人推荐的——它被设计得干净易学，被用于不同的领域(机器学习、计算机网络和安全、web 开发)。
+如果你没学过编程，这是根本。`Python`是我个人推荐的——它被设计得干净易学，被用于不同的领域(机器学习、计算机网络和安全、web 开发)。
 
-*   寻找像 codeacademy.com[和](https://www.codecademy.com/)这样的网站。这个是交互式的，你可以在浏览器中自己编码，所以从它开始是很好的。我有一段时间没用这个了，但是我觉得这个和其他网站应该不错。
-*   Reddit 非常有用。[寻找类似](https://www.google.com/search?q=reddit+learn+programming+site%3Areddit.com) [/r/learnpython](http://reddit.com/r/learnpython) 、 [/r/learnprogramming](https://www.reddit.com/r/learnprogramming/) 、 [/r/computerscience](https://www.reddit.com/r/computerscience/) 的 subs 。浏览他们的 wiki/FAQ，关注相关的子栏目。
-*   VisualGo 由新加坡国立大学的教授开发，包含标准数据结构和算法的交互式可视化。
-*   了解大 O 符号。[备忘单](https://www.bigocheatsheet.com/)。
-*   [我在这里](https://gitlab.com/jddantes/the-code-project)整理了更多的资源，包括一些主题的文章和一般的编程练习。这些涵盖了初学者的概念，如[循环和数组](https://gitlab.com/jddantes/the-code-project/-/tree/master/arrays-loops)，但也包括更高级(也更有趣！)像[动态规划](https://gitlab.com/jddantes/the-code-project/-/tree/master/dynamic-programming)和[最大流网络](https://gitlab.com/jddantes/the-code-project/-/tree/master/competitive-programming/graphs/max-flow)这样的话题。
-*   有一个部分标有[“竞争性编程”](https://gitlab.com/jddantes/the-code-project/-/tree/master/competitive-programming)。如果你不熟悉，这指的是 [*算法*类型的竞赛](https://icpc.global/)，在那里你解决计算机科学/数学问题，而不是黑客马拉松类型的，在那里你在 24 小时内建立并推销一个应用程序或网站。
-*   这些竞赛中的问题类似于技术面试中的问题，通常在申请软件工程职位时可能会有帮助(即，即使你的目标不是机器学习的东西)。我计划在将来的某个时候写一些介绍性的文章；你可以关注这个账户，或者[在这里留下你的电子邮件，如果你想在这个账户发布的时候得到更新](https://jddantes.substack.com/p/welcome)。
+* 寻找像`codeacademy.com`这样的网站。这个是交互式的，你可以在浏览器中自己编码，所以从它开始是很好的。我有一段时间没用这个了，但是我觉得这个和其他网站应该不错。
 
-**学点数学**
+* `Reddit`非常有用。寻找类似`/r/learnpython`、`/r/learnprogramming`、`/r/computerscience`的 subs。浏览他们的 wiki/FAQ，关注相关的子栏目。
+
+* `VisualGo`由新加坡国立大学的教授开发，包含标准数据结构和算法的交互式可视化。
+
+* 了解大`O`符号。`备忘单`。
+
+* 我在这里整理了更多的资源，包括一些主题的文章和一般的编程练习。这些涵盖了初学者的概念，如`循环和数组`，但也包括更高级(也更有趣！)像`动态规划`和`最大流网络`这样的话题。
+
+* 有一个部分标有`“竞争性编程”`。如果你不熟悉，这指的是`*算法*类型的竞赛`，在那里你解决计算机科学/数学问题，而不是黑客马拉松类型的，在那里你在 24 小时内建立并推销一个应用程序或网站。
+
+* 这些竞赛中的问题类似于技术面试中的问题，通常在申请软件工程职位时可能会有帮助(即，即使你的目标不是机器学习的东西)。我计划在将来的某个时候写一些介绍性的文章；你可以关注这个账户，或者在这里留下你的电子邮件，如果你想在这个账户发布的时候得到更新。
+
+## 学点数学
 
 在这方面，我没有任何特别喜欢的资源，但是在学习更多关于人工智能的知识之前，你可能需要一些统计学、线性代数和微积分的基础知识。(或者也许只是深入研究人工智能资源，然后在这个过程中了解你需要什么。)
 
-**学习人工智能的资源**
+## 学习人工智能的资源
 
 我的建议是，首先学习一般用于数据建模的经典技术，甚至回到硬件不能真正运行神经网络的时候。
 
 这不是一个严格的要求，但我建议您了解以下内容:
 
-*   图像处理技术([空间](https://www.geeksforgeeks.org/spatial-filtering-and-its-types/)和[频率变换](https://hicraigchen.medium.com/digital-image-processing-using-fourier-transform-in-python-bcb49424fd82)，RGB/ [HSV/HSL](https://en.wikipedia.org/wiki/HSL_and_HSV) ，[滤波器](https://en.wikipedia.org/wiki/Digital_image_processing#Filtering)，[边缘检测器](https://en.wikipedia.org/wiki/Edge_detection))。这些经典的手动设计的[过滤器也让](https://cs231n.github.io/understanding-cnn/)洞察到[卷积神经网络(CNN)](https://cs231n.github.io/convolutional-networks/)如今自动完成了什么。
-*   逻辑和线性回归
-*   随机的树/森林
-*   朴素贝叶斯
-*   支持向量机
-*   k 近邻
-*   k 均值聚类
-*   广度优先搜索(BFS)、深度优先搜索(DFS)、A*搜索
-*   极大极小，阿尔法-贝塔剪枝
-*   集成学习(例如 AdaBoost)
-*   主成分分析
-*   独立成分分析
+* 图像处理技术(`空间`和`频率变换`，RGB/ `HSV/HSL`，`滤波器`，`边缘检测器`)。这些经典的手动设计的`过滤器也让`洞察到`卷积神经网络(CNN)`如今自动完成了什么。
 
-特别是对于神经网络，也有很多资源，从[媒体文章](https://jonathan-hui.medium.com/deep-learning-series-f6b46d1e568e)、[出版物](https://towardsdatascience.com/)和博客帖子到几个在线课程。我推荐斯坦福大学的这些:
+* 逻辑和线性回归
 
-*   [CS229](http://cs229.stanford.edu/) 。经典课程。这实际上涵盖了上面提到的几个主题。
-*   。卷积神经网络和计算机视觉。[注意事项](https://cs231n.github.io/)。 [YouTube (2017)](https://www.youtube.com/playlist?list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv) 。
+* 随机的树/森林
+
+* 朴素贝叶斯
+
+* 支持向量机
+
+* `k`近邻
+
+* `k`均值聚类
+
+* 广度优先搜索(BFS)、深度优先搜索(DFS)、A*搜索
+
+* 极大极小，阿尔法-贝塔剪枝
+
+* 集成学习(例如 `AdaBoost`)
+
+* 主成分分析
+
+* 独立成分分析
+
+特别是对于神经网络，也有很多资源，从`媒体文章`、`出版物`和博客帖子到几个在线课程。我推荐斯坦福大学的这些:
+
+* `CS229`。经典课程。这实际上涵盖了上面提到的几个主题。
+
+* `CS231n`。卷积神经网络和计算机视觉。`注意事项`。 `YouTube (2017)`。
 
 还有这样的网站:
 
-*   [https://www.fast.ai/](https://www.fast.ai/)
-*   [http://neuralnetworksanddeeplearning.com/](http://neuralnetworksanddeeplearning.com/)
-*   [https://www.deeplearningbook.org/](https://www.deeplearningbook.org/)。另一个经典，good fellow(GANs 的创造者)等人写的书。这是相当密集的；这本书我还没有完全通读过，但是我上的研究生课程以此为参考。
-*   Reddit 还是有帮助的。检查[/r/learn 机器学习](https://www.reddit.com/r/LearnMachineLearning)和相关接头。
+* `https://www.fast.ai/`
+
+* `http://neuralnetworksanddeeplearning.com/`
+
+* `https://www.deeplearningbook.org/`。另一个经典，`good fellow`(GANs 的创造者)等人写的书。这是相当密集的；这本书我还没有完全通读过，但是我上的研究生课程以此为参考。
+
+* `Reddit`还是有帮助的。检查`/r/learn机器学习`和相关接头。
 
 这个领域变化如此之快，以至于一个学期教的东西可能与下一个学期不同，所以了解最新的论文和发展是一个好习惯。
 
@@ -263,12 +289,12 @@ YOLOv3 是用于物体检测的流行神经网络之一。制作它的家伙非�
 
 快乐学习！
 
-如果你没有看过之前的帖子，[你可以从这里开始(第一部分)](https://medium.com/@jddantes/an-ai-practitioners-guide-to-the-kdrama-start-up-56ab95c2afd8)，或者[到第二部分这里](https://medium.com/@jddantes/an-ai-practitioners-guide-to-the-kdrama-start-up-part-2-fe8473c9c122)。
+如果你没有看过之前的帖子，`你可以从这里开始(第一部分)`，或者`到第二部分这里`。
 
-**致谢**
+## 致谢
 
-感谢 Lea 的建议和评论这篇文章的初稿。
+感谢 `Lea` 的建议和评论这篇文章的初稿。
 
-[想要更多？获取更多类似故事的个人电子邮件通知，从技术和教育到生产力和自我提高。](https://jddantes.substack.com/p/welcome)
+`想要更多？获取更多类似故事的个人电子邮件通知，从技术和教育到生产力和自我提高。`
 
-在 [Twitter](https://twitter.com/jddantes) 、 [LinkedIn](https://www.linkedin.com/in/jddantes/) 上联系，获取更频繁、更简短的更新、见解和资源。
+在 `Twitter`、`LinkedIn` 上联系，获取更频繁、更简短的更新、见解和资源。

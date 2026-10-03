@@ -1,8 +1,10 @@
+
+
 # 谷歌学习机器学习公平的免费课程
 
 > 原文：<https://pub.towardsai.net/googles-free-course-to-learn-fairness-in-machine-learning-4f146d4bd67a?source=collection_archive---------1----------------------->
 
-## [教育](https://towardsai.net/p/category/education)
+## 教育
 
 ## 以及为什么你应该接受它。
 
@@ -39,11 +41,17 @@ hackernoon.com](https://hackernoon.com/why-you-should-learn-ethics-of-ai-with-th
 该课程由七个精心设计的章节组成，并附有动手练习。本章主题包括:
 
 *   简介(什么是 AI 伦理？)
+
 *   无罪(我们该怎么办？)
+
 *   问责(该怪谁？)
+
 *   透明度(我们应该知道 AI 是如何工作的吗？)
+
 *   人权(AI 是否应该尊重和促进权利？)
+
 *   公平(AI 应该公平无歧视吗？)
+
 *   人工智能伦理学在实践中(人工智能伦理学可能如何发展？)
 
 虽然这将比谷歌的速成课程花费你更长的时间，但这是成为公平和道德的人工智能从业者的一个伟大的下一步。
@@ -61,3 +69,4 @@ medium.com](https://medium.com/datadriveninvestor/the-case-for-agi-by-2030-4bd10
 考虑到人工智能行业正在推出自动驾驶汽车，为医疗保健领域的生死预测服务，影响数十亿人的生活，并很快为人类植入人工智能驱动的脑机接口，考虑人工智能的道德问题从未如此重要。
 
 由于这个领域变化如此之快，上述课程是不够的——你需要成为一个持续的学习者。密切关注人工智能伦理和公平的研究，以保持敏锐。
+

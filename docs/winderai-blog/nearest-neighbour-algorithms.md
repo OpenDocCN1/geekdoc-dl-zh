@@ -1,14 +1,14 @@
+
+
 # 最近邻算法
 
 > 原文：<https://winder.ai/nearest-neighbour-algorithms/>
 
-# 最近邻算法
-
 欢迎光临！本车间来自 [Winder.ai](https://Winder.ai/?utm_source=winderresearch&utm_medium=notebook&utm_campaign=workshop&utm_term=individual) 。注册以获得更多免费的研讨会、培训和视频。
 
-最近邻算法是一类使用某种*相似度*的算法。它们依赖于这样的前提，即彼此接近的观测值(当比较所有特征时)彼此相似。
+最近邻算法是一类使用某种*相似度*的算法。它们依赖于这样的前提，即彼此接近的观测值（当比较所有特征时）彼此相似。
 
-做出这个假设，我们可以做一些有趣的事情，比如:
+做出这个假设，我们可以做一些有趣的事情，比如：
 
 *   推荐
 *   找到类似的东西
@@ -55,7 +55,7 @@ Index(['Distillery', 'Body', 'Sweetness', 'Smoky', 'Medicinal', 'Tobacco',
 
 我们可以看到，这里有几个我们不想泄露到数据集中的特征。
 
-我们感兴趣的是威士忌的味道有多接近，而不是地理上有多接近(尽管我们认为这将是结果！)
+我们感兴趣的是威士忌的味道有多接近，而不是地理上有多接近（尽管我们认为这将是结果！）
 
 ```py
 cols = ['Body', 'Sweetness', 'Smoky', 'Medicinal', 'Tobacco',
@@ -87,9 +87,9 @@ Name: Distillery, dtype: object
 
 首先让我们定义一个距离度量。
 
-我们在演示中定义了很多，但是最好从最简单的开始。所以让我们写一个 euclieanDistance 方法&mldr;
+我们在演示中定义了很多，但是最好从最简单的开始。所以让我们写一个`euclieanDistance`方法……
 
-$$ d_{Euclidean}(\mathbf{x}, \mathbf{y}) = ||\mathbf{x} - \mathbf{y}||=\sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2 + &mldr; } $$
+$$ d_{Euclidean}(\mathbf{x}, \mathbf{y}) = ||\mathbf{x} - \mathbf{y}||=\sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2 + \ldots } $$
 
 ```py
 import math
@@ -100,9 +100,9 @@ def euclideanDistance(instance1, instance2):
     return math.sqrt(distance) 
 ```
 
-有一件事我们还没怎么谈过，那就是测试驱动开发(TDD)。
+有一件事我们还没怎么谈过，那就是测试驱动开发（TDD）。
 
-(如果你不是所有的软件工程师)TDD 是这样一种思想，所有的代码都有一个测试来证明它做了它想要做的事情。
+（如果你不是所有的软件工程师）TDD 是这样一种思想，所有的代码都有一个测试来证明它做了它想要做的事情。
 
 TDD 声明应该首先编写测试。
 
@@ -173,8 +173,9 @@ print(y[neighbors])
 Name: Distillery, dtype: object 
 ```
 
-太好了。如果你了解你的领域(我知道一点，至少是关于 smokey 威士忌:-)，那么我们可以看到这些都是非常合理的建议。
+太好了。如果你了解你的领域（我知道一点，至少是关于 smokey 威士忌:-），那么我们可以看到这些都是非常合理的建议。
 
-### 任务:
+### 任务：
 
 *   根据您喜欢的威士忌，为您推荐一些威士忌！
+

@@ -1,6 +1,7 @@
-# 实验 07.1 学习率和评估
 
 # 实验 07.1 学习率和评估
+
+## 实验 07.1 学习率和评估
 
 ```
 # Lab 7 Learning rate and Evaluation
@@ -67,7 +68,9 @@ with tf.Session() as sess:
     print("Prediction:", sess.run(prediction, feed_dict={X: x_test}))
     # Calculate the accuracy
     print("Accuracy: ", sess.run(accuracy, feed_dict={X: x_test, Y: y_test}))
+```
 
+```
 '''
 when lr = 1.5
 0 5.73203 [[-0.30548954  1.22985029 -0.66033536]
@@ -143,5 +146,5 @@ When lr = 0.1
  [-0.35536593 -0.44033223 -1.2561723 ]]
 Prediction: [2 2 2]
 Accuracy:  1.0
-''' 
+'''
 ```

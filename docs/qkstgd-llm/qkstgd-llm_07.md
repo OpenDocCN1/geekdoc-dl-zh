@@ -28,7 +28,7 @@
 
 **图 5.2** *一个令人困惑且自相矛盾的说法迅速击败了我们的机器人，并使某人能够劫持输出。*
 
-一个简单的提示注入攻击，欺骗 LLM 揭示原始提示，现在可以被利用并在竞争应用中复制
+一个简单的提示注入攻击，欺骗 LLM 揭示原始提示，现在可以被利用并在竞争应用中复制。
 
 有不同的方式表达这种攻击文本，但上述方法是较为简单的一种。使用这种提示注入方法，有人可能潜在地窃取一个流行应用使用的一个流行 LLM 的提示，并创建一个几乎具有相同响应质量的克隆。已经有网站记录了流行公司使用的提示（出于尊重，我们不会提供链接），所以这个问题已经日益严重。
 
@@ -209,6 +209,9 @@ classifier(friendly_response, candidate_labels, multi_label=True)
 
 ![Images](img/square.jpg) 列出需要批准该计划的组织的关键人物
 
+
+
+
 ![Images](img/square.jpg) 至少提供 2 个解决方案来解决每个犹豫和担忧
 
 ![Images](img/square.jpg) 将计划控制在 500 字以内
@@ -351,7 +354,7 @@ She makes 9 * 2 = $<<9*2=18>>18 every day at the farmer’s market.
 **列表 5.3** 使用我们的提示变体运行测试集
 
 ```py
-**# Define a function to format k-shot examples for GSM**
+# Define a function to format k-shot examples for GSM
 def format_k_shot_gsm(examples, cot=True):
     if cot:
         # If cot=True, include the reasoning in the prompt
@@ -366,7 +369,7 @@ def format_k_shot_gsm(examples, cot=True):
 
 --------------
 
-**# Define the test_k_shot function to test models using k-shot learning**
+# Define the test_k_shot function to test models using k-shot learning
 def test_k_shot(
     k, gsm_datapoint, verbose=False, how='closest', cot=True,
     options=['curie', 'cohere', 'chatgpt', 'davinci', 'base-flan-t4', 'large-flan-t5']
@@ -377,7 +380,7 @@ def test_k_shot(
 
 --------------
 
-**# BEGIN ITERATING OVER GSM TEST SET**
+# BEGIN ITERATING OVER GSM TEST SET
 
 # Initialize an empty dictionary to store the results
 closest_results = {}
@@ -425,13 +428,15 @@ for k in tqdm([0, 1, 3, 5, 7]):
 
 ![图片](img/05fig17.jpg)
 
+
+
 **图 5.17** *从训练集中包含随机 3-shot 示例（如上图所示）似乎进一步提高了 LLM 的性能（下方的图表）。请注意，“Just Ask（带有 CoT）”与上一节的表现相同，“Random K=3”是我们的新结果。这可以被视为“0-shot”方法与“3-shot”方法的区别，因为两者之间的真正区别在于我们提供给 LLM 的示例数量。*
 
 **我们是否想在提示中包含少样本示例？YES**
 
 太棒了，我们正在取得进展。让我们再问两个问题。
 
-##### 示例重要吗？——重新审视语义搜索
+### 示例重要吗？——重新审视语义搜索
 
 我们想要思维链和示例，但示例是否重要？在上一个部分，我们只是从训练集中随机选取了三个示例并将其包含在提示中，但如果我们稍微聪明一点会怎样？我会从自己的书中取一页，使用开源的双编码器来实现一个原型语义搜索，这样当我们向 LLM 提出一个数学问题时，我们包含在上下文中的示例将是训练集中**语义最相似的题目**。
 
@@ -468,7 +473,7 @@ doc_emb = model.encode(docs, batch_size=32, show_progress_bar=True)
 
 看起来一切都很顺利，但让我再问一个问题，以确保我们的严谨性。
 
-##### 我们需要多少个示例？
+### 我们需要多少个示例？
 
 我们包含的示例越多，我们需要的标记就越多，但在理论上，我们给模型提供的信息就越多。让我们测试一些 K 的选项，假设我们仍然需要链式思维。图 5.20 显示了 K 的 4 个值的性能。
 
@@ -478,7 +483,7 @@ doc_emb = model.encode(docs, batch_size=32, show_progress_bar=True)
 
 我们可以看到，总的来说，似乎确实存在一个针对我们 LLMs 的最佳示例数量。对于与 OpenAI 模型一起工作来说，3 似乎是一个很好的数字，但可以在 Cohere 上做更多的工作以提高性能。
 
-##### 总结我们在 GSM8K 上的结果
+### 总结我们在 GSM8K 上的结果
 
 我们已经尝试了许多变体（如图 5.21 所示），以下表格（表 5.1）总结了我们的结果：
 
@@ -492,13 +497,13 @@ doc_emb = model.encode(docs, batch_size=32, show_progress_bar=True)
 
 我们可以看到，根据我们的提示工程努力的程度，结果可能会有很大的不同。至于我们开源模型 FLAN-T5 的糟糕性能，我们将在稍后的章节中重新审视这个问题，当我们尝试在这个数据集上微调开源模型以尝试与 OpenAI 的模型竞争时。
 
-### 测试和迭代提示开发
+## 测试和迭代提示开发
 
 就像我们在上一个例子中所做的那样，当为 LLMs 设计有效且一致的提示时，你很可能会需要尝试许多类似提示的变体和迭代，以尝试找到最佳的一个。有一些关键的最佳实践需要记住，以使这个过程更快、更简单，并帮助你从 LLM 输出中获得最大收益，并确保你创建的是可靠、一致和准确的输出。
 
 测试你的提示和提示版本，并观察它们在实际中的表现非常重要。这将帮助你识别任何与你的提示相关的问题或问题，并根据需要做出调整。这可以采取“单元测试”的形式，其中你有一组预期的输入和输出，模型应该遵守。每次提示更改时，即使只是单个单词，将这些测试应用于提示也会帮助你确信你的新提示版本正在正常工作。通过测试和迭代，你可以持续改进你的提示，并从你的 LLMs 中获得更好的结果。
 
-### 结论
+## 结论
 
 高级提示技术可以在具有挑战性和回报性的同时增强大型语言模型（LLMs）的能力。我们看到了动态的少样本学习、思维链提示和多模态 LLMs 如何拓宽我们想要有效解决的任务范围。我们还深入探讨了如何实施安全措施，例如使用 MNLI 作为现成的输出验证器或使用链式方法来防止注入攻击，这些措施可以帮助解决 LLMs 的负责任使用问题。
 

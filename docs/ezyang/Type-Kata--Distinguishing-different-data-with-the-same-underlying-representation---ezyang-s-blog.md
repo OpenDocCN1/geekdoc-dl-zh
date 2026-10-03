@@ -1,10 +1,3 @@
-<!--yml
-
-类别：未分类
-
-日期：2024-07-01 18:18:11
-
--->
 
 # 类型卡塔：区分具有相同基础表示的不同数据：ezyang 的博客
 
@@ -19,14 +12,12 @@
 ```
 int Gia_Var2Lit( int Var, int fCompl )  { return Var + Var + fCompl; }
 int Gia_Lit2Var( int Lit )              { return Lit >> 1;           }
-
 ```
 
 那么，考虑以下函数：
 
 ```
 int Gia_ManHashMux( Gia_Man_t * p, int iCtrl, int iData1, int iData0 )
-
 ```
 
 不清楚`iCtrl`、`iData1`和`iData0`参数是否对应字面值或变量：只有了解这个函数的作用（禁止带补码输入的多路复用器是没有意义的）或检查函数体才能确定这个问题（函数体调用`Gia_LitNot`）。幸运的是，由于移位错误地将字面值解释为变量（或反之），通常会导致致命错误。（来源：[ABC](http://www.eecs.berkeley.edu/~alanmi/abc/)）
@@ -37,7 +28,6 @@ int Gia_ManHashMux( Gia_Man_t * p, int iCtrl, int iData1, int iData0 )
 
 ```
 Gia_Obj_t *  Gia_ObjFanin0( Gia_Obj_t * pObj );
-
 ```
 
 其中`iDiff0`是`Gia_Obj_t`结构体中的一个`int`字段。不清楚输入指针或输出指针是否可能带补码。实际上，输入指针不得带补码，输出指针永远不会带补码。
@@ -70,7 +60,6 @@ Gia_Obj_t *  Gia_ObjFanin0( Gia_Obj_t * pObj );
                 panic("KADDR called with invalid pa %08lx", __m_pa);\
         (void*) (__m_pa + KERNBASE);                                \
 })
-
 ```
 
 请注意，尽管代码使用了类型同义词`uintptr_t`（虚拟地址）和`physaddr_t`（物理地址）来区分，但编译器不会阻止学生混淆两者。（来源：[JOS](http://pdos.csail.mit.edu/6.828/2009/overview.html)）
@@ -106,7 +95,6 @@ newtype EndianByteStream e = EndianByteStream ByteString
 
 newtype Tainted c = Tainted c
 newtype Clean c = Clean c
-
 ```
 
 辨别数据可能存在多种解释的情况可能并不明显。如果你处理的是你没有创建的底层表示，请仔细查看变量命名和看起来在同一类型之间进行相互转换的函数。如果你设计高性能数据结构，请确定*你的*原始数据类型（这些类型不同于`int`、`char`、`bool`，通用编程语言的原始类型）。随着代码增加新功能，多种解释可能逐渐出现：要愿意重构（可能破坏 API 兼容性）或者推测性地为重要的用户可见数据创建新类型。

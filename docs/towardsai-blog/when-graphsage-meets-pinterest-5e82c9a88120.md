@@ -1,3 +1,4 @@
+
 # 当 GraphSAGE 遇到 Pinterest
 
 > 原文：<https://pub.towardsai.net/when-graphsage-meets-pinterest-5e82c9a88120?source=collection_archive---------1----------------------->
@@ -6,7 +7,7 @@
 
 照片由 [Pinterest](https://www.linkedin.com/company/pinterest) 提供
 
-在之前的故事中，我们介绍了[图嵌入简介](https://medium.com/towards-artificial-intelligence/a-gentle-introduction-to-graph-embeddings-c7b3d1db0fa8)、[节点嵌入中的随机游走](https://medium.com/towards-artificial-intelligence/random-walk-in-node-embeddings-deepwalk-node2vec-line-and-graphsage-ca23df60e493)和 [4 图神经网络](https://medium.com/towards-artificial-intelligence/4-graph-neural-networks-you-need-to-know-wlg-gcn-gat-gin-1bf10d29d836)。我想进一步延伸到 PingSAGE。它是由应等人在 2018 年提出的。应是 [GraphSAGE](https://arxiv.org/pdf/1706.02216.pdf) (Hamilton et al .，2018)的作者之一。他和他的团队在 [Pinterest](https://www.pinterest.com/) 数据集中应用了 [GraphSAGE](https://arxiv.org/pdf/1706.02216.pdf) (Hamilton 等人，2018)的修改版本。
+在之前的故事中，我们介绍了[图嵌入简介](https://medium.com/towards-artificial-intelligence/a-gentle-introduction-to-graph-embeddings-c7b3d1db0fa8)、[节点嵌入中的随机游走](https://medium.com/towards-artificial-intelligence/random-walk-in-node-embeddings-deepwalk-node2vec-line-and-graphsage-ca23df60e493)和 [4 图神经网络](https://medium.com/towards-artificial-intelligence/4-graph-neural-networks-you-need-to-know-wlg-gcn-gat-gin-1bf10d29d836)。我想进一步延伸到 PinSAGE。它是由应等人在 2018 年提出的。应是 [GraphSAGE](https://arxiv.org/pdf/1706.02216.pdf) (Hamilton et al .，2018)的作者之一。他和他的团队在 [Pinterest](https://www.pinterest.com/) 数据集中应用了 [GraphSAGE](https://arxiv.org/pdf/1706.02216.pdf) (Hamilton 等人，2018)的修改版本。
 
 我们将使用以下无向图来遍历 PinSAGE (Ying 等人，2018)算法。首先，我们有一个输入图，节点 A、B、C、D、E 和 f 分别来自节点，每个节点是根节点，而其他节点是邻居节点。
 
@@ -30,14 +31,18 @@ Ying 等人提出使用基于重要度的随机游走方法来仅包括最重要
 
 邻居节点概述(应等，2018)
 
-# 拿走
+## 拿走
 
 *   Ying 等人在 PinSAGE (Ying 等人，2018)中观察到，当使用串联运算而不是平均运算时，性能会显著提高。
+
 *   Ying 等人结合了随机游走、GraphSAGE (Hamilton 等人，2017)和基于重要性的采样来减少计算足迹。
+
 *   [图形嵌入简介](https://medium.com/towards-artificial-intelligence/a-gentle-introduction-to-graph-embeddings-c7b3d1db0fa8)
+
 *   [节点嵌入中的随机游走](https://medium.com/towards-artificial-intelligence/random-walk-in-node-embeddings-deepwalk-node2vec-line-and-graphsage-ca23df60e493)
+
 *   [4 图神经网络](https://medium.com/towards-artificial-intelligence/4-graph-neural-networks-you-need-to-know-wlg-gcn-gat-gin-1bf10d29d836)
 
-# 参考
+## 参考
 
 *   R.应，何瑞芳，陈刚，和 P. Eksombatchai。[网络规模推荐系统的图卷积神经网络](https://arxiv.org/pdf/1806.01973.pdf)。2018.

@@ -1,3 +1,4 @@
+
 # Python 3.9 在 2 分钟内更新
 
 > 原文：<https://pub.towardsai.net/python-3-9-updates-in-2-minutes-30ab522c1f3c?source=collection_archive---------4----------------------->
@@ -38,8 +39,9 @@ Python 现在支持原生类型提示。你只能有一个**整数列表**，如
 
 Python 3.9 提供了两个移除前缀和后缀的函数:
 
-1.  removeprefix()
-2.  removesuffix()
+1.  `removeprefix()`
+
+2.  `removesuffix()`
 
 现在我们来看看 Python 3.9 后如何进行上述作业**。**
 
@@ -49,7 +51,7 @@ Python 3.9 提供了两个移除前缀和后缀的函数:
 
 # 时区
 
-Python 3.9 提供了本机功能来**指定时区**。以前，我们必须通过安装名为 pytz 的第三方库来做到这一点。
+Python 3.9 提供了本机功能来**指定时区**。以前，我们必须通过安装名为 `pytz` 的第三方库来做到这一点。
 
 下面的代码显示了印度时区的时间。
 
@@ -67,6 +69,6 @@ Python 3.9 提供了本机功能来**指定时区**。以前，我们必须通�
 
 [](https://www.linkedin.com/in/sujan-shirol/) [## Sujan Shirol - Python 开发人员- Kaggle 专家| LinkedIn
 
-### 我相信教学是最好的学习方式。技术作家在媒体的最大出版物的启动，走向人工智能&…
+### 我相信教学是最好的学习方式。技术作家在媒体的最大出版物的启动，走向人工智能& …
 
 www.linkedin.com](https://www.linkedin.com/in/sujan-shirol/)

@@ -1,8 +1,9 @@
+
 # 时间序列分析导论
 
 > 原文：<https://blog.paperspace.com/introduction-time-series-analysis/>
 
-时间序列分析和预测有许多应用:分析你的零售连锁店的销售，发现你的服务器流量的异常，预测股票市场，等等。
+时间序列分析和预测有许多应用：分析你的零售连锁店的销售，发现你的服务器流量的异常，预测股票市场，等等。
 
 挖掘时间序列分析的方法多种多样。我们将通过以下主题进行介绍。
 
@@ -33,7 +34,7 @@
 wget https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip
 ```
 
-解压缩文件，你会发现 CSV 数据，你可以使用熊猫阅读。数据集记录了几个不同的天气参数。出于本教程的目的，我们将使用温度数据(摄氏度)。数据定期记录；超过 24 小时，间隔 10 分钟。
+解压缩文件，你会发现 CSV 数据，你可以使用熊猫阅读。数据集记录了几个不同的天气参数。出于本教程的目的，我们将使用温度数据（摄氏度）。数据定期记录；超过 24 小时，间隔 10 分钟。
 
 ```py
 import pandas as pd
@@ -61,11 +62,11 @@ plt.show()
 
 时间序列是按时间顺序进行的一系列观察。某个变量随时间变化，我们分析其中的模式，并尝试根据该序列在过去显示的变化进行预测。
 
-需要注意时间序列的某些属性:
+需要注意时间序列的某些属性：
 
-1.  **趋势:**一段时间内变量的总体上升或下降趋势。
-2.  **季节性:**时间序列的周期性成分，其中某一模式每隔几个时间单位重复一次。
-3.  **残差:**时间序列的噪声成分。
+1. **趋势：** 一段时间内变量的总体上升或下降趋势。
+2. **季节性：** 时间序列的周期性成分，其中某一模式每隔几个时间单位重复一次。
+3. **残差：** 时间序列的噪声成分。
 
 将一个时间序列分解成这些组成部分可以给我们提供大量的信息和对时间序列行为的洞察。
 
@@ -75,7 +76,7 @@ plt.show()
 
 ### 滚动统计
 
-开始理解一个时间序列的最好方法是可视化它的滚动统计。让我们以 2600(月度数据，即 30 天)为窗口绘制滚动统计数据。您还可以将滚动统计数据与数据集的平均值以及所有数据的最佳拟合线进行比较。
+开始理解一个时间序列的最好方法是可视化它的滚动统计。让我们以 2600（月度数据，即 30 天）为窗口绘制滚动统计数据。您还可以将滚动统计数据与数据集的平均值以及所有数据的最佳拟合线进行比较。
 
 ```py
 import numpy as np
@@ -112,7 +113,7 @@ plt.show()
 
 ![](img/08995972a3391301b1a3e9db275c656a.png)
 
-Mean, best fit line and rolling mean. 
+Mean, best fit line and rolling mean. 
 
 ![](img/912081629baabf184406cd24a9ef7215.png)
 
@@ -148,13 +149,13 @@ def autocorrelation(x, k):
 
 目的是计算具有不同延迟的相同时间序列的相关性。
 
-为了找出所有滞后值彼此之间的相关性，我们可以用公式表示以下性质的线性方程。设$X(t - k)$是滞后$k$的时间序列的列向量。上面生成的矩阵将创建一个形状为$(N \ x k)$的数组。姑且称之为$A$吧。现在定义另一个系数未知的矩阵$B$，大小与$X$相同。
+为了找出所有滞后值彼此之间的相关性，我们可以用公式表示以下性质的线性方程。设`X(t - k)`是滞后`k`的时间序列的列向量。上面生成的矩阵将创建一个形状为`(N x k)`的数组。姑且称之为`A`吧。现在定义另一个系数未知的矩阵`B`，大小与`X`相同。
 
-然后我们有一个线性方程组:
+然后我们有一个线性方程组：
 
-$ X(t)= A \乘以 B$
+`X(t) = A * B`
 
-我们需要解决$B$。
+我们需要解决`B`。
 
 对于 1 或 2 的滞后值，这在分析上很容易解决。也就是说，它会很快变得很麻烦。
 
@@ -166,13 +167,13 @@ $ X(t)= A \乘以 B$
 
 ![](img/b14df175abd4ad8be3f57c02763a2e05.png)
 
-这里，$c(i)$是自协方差值(它除以第零个值以获得自相关参数$r(p)$)。
+这里，`c(i)`是自协方差值（它除以第零个值以获得自相关参数`r(p)`）。
 
 所有滞后值的方程式可以简洁地表示如下。
 
 ![](img/348ee08d82b4e4dff77d86582689e63b.png)
 
-现在我们需要求解$\phi$。我们知道如何从我们定义的自相关函数中计算矩阵$r$的值。为了找到部分自相关，我们可以使用 Python 中`statsmodels`包的现成函数，如下所示。
+现在我们需要求解`phi`。我们知道如何从我们定义的自相关函数中计算矩阵`r`的值。为了找到部分自相关，我们可以使用 Python 中`statsmodels`包的现成函数，如下所示。
 
 ![](img/8cf6eb054b5b139ffa995d5f92db7833.png)
 
@@ -227,17 +228,17 @@ plt.show()
 
 这个片段是从[这里借用的](https://www.tensorflow.org/tutorials/structured_data/time_series)。
 
-我们得到如下的情节:
+我们得到如下的情节：
 
 ![](img/e52987b9e35bb0ed64eb5e992dea9327.png)
 
 正如我们所看到的，1/年和 1/天附近的值显示了一个不寻常的峰值，验证了我们之前的直觉。
 
-上述方法是光谱分析的一种基本形式。出现了许多复杂的谱密度估计方法，这些方法利用了傅立叶变换的基本思想:将时域信息转换到频域。其中有[周期图](https://en.wikipedia.org/wiki/Periodogram)、[巴列特法](https://en.wikipedia.org/wiki/Bartlett%27s_method)、[韦尔奇法](https://en.wikipedia.org/wiki/Welch%27s_method)等。通常，为了获得更好的结果，像[汉明](https://en.wikipedia.org/wiki/Window_function#Hann_and_Hamming_windows)和[布莱克曼-哈里斯](https://en.wikipedia.org/wiki/Window_function#Blackman%E2%80%93Harris_window)这样的[窗口函数](https://download.ni.com/evaluation/pxi/Understanding%20FFTs%20and%20Windowing.pdf)被用来平滑时间序列。你可以把它们想象成一维卷积滤波器，其中的参数根据我们所研究的窗函数的类型而变化。你可以通过阅读[数字信号处理](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjqq5n73eDtAhVEeysKHWpdBdsQFjACegQIAxAC&url=http%3A%2F%2Fcnx.org%2Fexports%2F0064a063-1735-4a49-a114-46391e362992%404.10.pdf%2Ffundamentals-of-signal-processing-4.10.pdf&usg=AOvVaw3F2TSGJSP0MtW_z6oyiVU0)来了解更多关于频谱分析和傅立叶变换的知识。
+上述方法是光谱分析的一种基本形式。出现了许多复杂的谱密度估计方法，这些方法利用了傅立叶变换的基本思想：将时域信息转换到频域。其中有[周期图](https://en.wikipedia.org/wiki/Periodogram)、[巴列特法](https://en.wikipedia.org/wiki/Bartlett%27s_method)、[韦尔奇法](https://en.wikipedia.org/wiki/Welch%27s_method)等。通常，为了获得更好的结果，像[汉明](https://en.wikipedia.org/wiki/Window_function#Hann_and_Hamming_windows)和[布莱克曼-哈里斯](https://en.wikipedia.org/wiki/Window_function#Blackman%E2%80%93Harris_window)这样的[窗口函数](https://download.ni.com/evaluation/pxi/Understanding%20FFTs%20and%20Windowing.pdf)被用来平滑时间序列。你可以把它们想象成一维卷积滤波器，其中的参数根据我们所研究的窗函数的类型而变化。你可以通过阅读[数字信号处理](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwjqq5n73eDtAhVEeysKHWpdBdsQFjACegQIAxAC&url=http%3A%2F%2Fcnx.org%2Fexports%2F0064a063-1735-4a49-a114-46391e362992%404.10.pdf%2Ffundamentals-of-signal-processing-4.10.pdf&usg=AOvVaw3F2TSGJSP0MtW_z6oyiVU0)来了解更多关于频谱分析和傅立叶变换的知识。
 
 ## 时间序列的平稳性
 
-当时间序列的统计属性(如均值、方差和自相关)不随时间变化时，时间序列是稳定的。
+当时间序列的统计属性（如均值、方差和自相关）不随时间变化时，时间序列是稳定的。
 
 像 ARIMA 和它的变体这样的方法都是在假设他们建模的时间序列是平稳的情况下工作的。如果时间序列不是平稳的，这些方法就不能很好地工作。
 
@@ -273,25 +274,33 @@ plt.show()
 
 单位根检验测试自回归模型中存在单位根的零假设。原检验将一个时间序列视为 lag-1 自回归模型，单位根证明一个时间序列不是平稳的。
 
-测试有三个主要版本:
+测试有三个主要版本：
 
-1.测试单位根:
+1. 测试单位根：
 
-$ $ \ Delta y _ { t } = \ Delta _ { y _ { t-1 } }+u _ { t } $ $
+`delta y_t = delta_y_{t-1} + u_t`
 
-2.带漂移的单位根测试:
+2. 带漂移的单位根测试：
 
-$ $ \ Delta y _ { t } = a _ { 0 }+\ Delta _ { y _ { t-1 } }+u _ { t } $ $
+`delta y_t = a_0 + delta_y_{t-1} + u_t`
 
-3.测试具有漂移和确定性时间趋势的单位根:
+3. 测试具有漂移和确定性时间趋势的单位根：
 
-$ $ \ Delta y _ { t } = a _ { 0 }+a _ { 1 } t+\ Delta _ { y _ { t-1 } }+u _ { t } $ $
+`delta y_t = a_0 + a_1 t + delta_y_{t-1} + u_t`
 
 [增强的 Dickey-Fuller 测试](https://en.wikipedia.org/wiki/Augmented_Dickey%E2%80%93Fuller_test)是一种[单尾测试](https://www.investopedia.com/terms/o/one-tailed-test.asp)，使用相同的测试程序，但应用于如下所示的 lag-p 系列。
 
 ![](img/44320959983b48fa4e9a226901d593e1.png)
 
 使用像[阿凯克](https://en.wikipedia.org/wiki/Akaike_information_criterion)、[贝叶斯](https://en.wikipedia.org/wiki/Bayesian_information_criterion)或[汉南-奎因](https://en.wikipedia.org/wiki/Hannan%E2%80%93Quinn_information_criterion)这样的信息标准来找到滞后值。
+
+
+
+# 平稳性检验与变换
+
+## 增强的迪基-富勒（ADF）检验
+
+使用`statsmodels`库中的`adfuller`函数进行ADF检验，判断时间序列是否平稳。
 
 ```py
 from statsmodels.tsa.stattools import adfuller
@@ -340,7 +349,7 @@ Critical Value (10%)          -2.566792e+00
 
 ![](img/b3c2b13f7a6e070b2e353b572c00c57e.png)
 
-其中$r_t$为随机游走，$\beta t$为确定性趋势，$\epsilon_t$ 为平稳误差。
+其中`r_t`为随机游走，`βt`为确定性趋势，`ε_t` 为平稳误差。
 
 因此，零假设被表述为 *H₀: σ = 0* ，而备选项为 *Hₐ: σ > 0。*
 
@@ -480,7 +489,7 @@ Critical Value (1%)       0.739000
 
 ### 2.区别
 
-您可以选择一个滞后值，并将时间$t$ 处的值与时间$t - p$处的值进行比较，其中$p$是滞后值。
+您可以选择一个滞后值，并将时间`t` 处的值与时间`t - p`处的值进行比较，其中`p`是滞后值。
 
 ```py
 def difference(series, lag=1):

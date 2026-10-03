@@ -1,3 +1,4 @@
+
 # 企业技术正在蓬勃发展
 
 > 原文：<https://www.algolia.com/blog/algolia/enterprise-tech-alive-well-thriving/>

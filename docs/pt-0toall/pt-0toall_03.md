@@ -1,29 +1,26 @@
-# 03 自动梯度
 
 # 03 自动梯度
 
 ```
- import torch
+import torch
 from torch.autograd import Variable
 
 x_data = [1.0, 2.0, 3.0]
 y_data = [2.0, 4.0, 6.0]
 
-w = Variable(torch.Tensor([1.0]),  requires_grad=True)  # Any random value
+w = Variable(torch.Tensor([1.0]), requires_grad=True)  # Any random value
 
 # our model forward pass
-
 def forward(x):
     return x * w
 
 # Loss function
-
 def loss(x, y):
     y_pred = forward(x)
     return (y_pred - y) * (y_pred - y)
 
 # Before training
-print("predict (before training)",  4, forward(4).data[0])
+print("predict (before training)", 4, forward(4).data[0])
 
 # Training loop
 for epoch in range(10):
@@ -39,5 +36,5 @@ for epoch in range(10):
     print("progress:", epoch, l.data[0])
 
 # After training
-print("predict (after training)",  4, forward(4).data[0]) 
+print("predict (after training)", 4, forward(4).data[0])
 ```

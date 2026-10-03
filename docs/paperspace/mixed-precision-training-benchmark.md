@@ -1,3 +1,4 @@
+
 # 深度学习混合精度训练的基准 GPU
 
 > 原文：<https://blog.paperspace.com/mixed-precision-training-benchmark/>
@@ -10,7 +11,7 @@
 
 > 去年，谷歌[发布并开源了来自 Transformers(简称 BERT)的双向编码器表示，这是一种基于神经网络的自然语言处理(NLP)方法。任何人都可以使用这种技术来训练自己的前沿问题回答系统，使其在保持模型准确性的同时运行更快，消耗更少的内存。](https://ai.googleblog.com/2018/11/open-sourcing-bert-state-of-art-pre.html)
 
-2017 年，一组英伟达研究人员[发表了](https://arxiv.org/pdf/1710.03740.pdf)一篇论文，描述了如何通过采用一种被称为**混合精确训练**的技术来最小化训练神经网络的内存需求
+2017 年，一组英伟达研究人员[发表了](https://arxiv.org/pdf/1710.03740.pdf)一篇论文，描述了如何通过采用一种被称为**混合精确训练**的技术来最小化训练神经网络的内存需求。
 
 框架开发者、希望优化混合精度训练优势的用户以及致力于训练数字的研究人员会对这篇博文感兴趣。
 
@@ -18,36 +19,36 @@
 
 ## 你对混合精确训练了解多少？
 
-**混合精度训练**涉及在训练期间在模型中使用低精度运算(float16 和 bfloat16 ),以帮助训练快速运行并消耗更少的内存。
+**混合精度训练**涉及在训练期间在模型中使用低精度运算(`float16`和`bfloat16`)，以帮助训练快速运行并消耗更少的内存。
 
 使用混合精度可以将新型 GPU 的性能提高三倍以上，将 TPU 的性能提高 60%。例如，每一代连续的 Nvidia GPUs 都增强了张量内核和其他技术，从而实现越来越好的性能。
 
 ### 记号
 
-*   FP16 —半精度、16 位浮点—占用 2 个字节的内存。
-*   FP32 —单精度、32 位浮点—占用 4 个字节的内存。
+*   `FP16` —半精度、16 位浮点—占用 2 个字节的内存。
+*   `FP32` —单精度、32 位浮点—占用 4 个字节的内存。
 
-混合精度训练的基本概念很简单:一半的精度(FP32 - FP16)，一半的训练时间。
+混合精度训练的基本概念很简单：一半的精度(`FP32` - `FP16`)，一半的训练时间。
 
 Pascal 架构实现了训练精度降低的深度学习网络的能力，最初是在 NVIDIA 深度学习 SDK 的 CUDA 8 中支持的。
 
-下图(来源:Nvidia)显示了 FP16 和其他数据传输类型的比较——FP16 比 FP32 更快。
+下图（来源：Nvidia）显示了 `FP16` 和其他数据传输类型的比较——`FP16` 比 `FP32` 更快。
 
 ![](img/120e9365021bef6d544170a9845211f1.png)
 
 大多数框架开发人员在训练深度学习模型时，对所有计算内核使用单精度浮点数。詹姆斯·斯凯尔顿的这个 [Paperspace](https://blog.paperspace.com/mixed-precision-training/) 博客展示了降低精度训练对在有限数据集上训练的几个模型有效。此外，16 位半精度浮点数足以在更大的数据集上有效地训练大型深度学习模型。这使得硬件销售商可以利用现有的计算能力。
 
-上面讨论的参数需要整个模型最大存储量的一半。算术运算所需的最小精度分别设置为 16 位和 32 位。当使用 16 位精度并在 float32 中维护模型的一些重要部分时，模型在训练期间的运行速度会比使用 32 位精度时更快。
+上面讨论的参数需要整个模型最大存储量的一半。算术运算所需的最小精度分别设置为 16 位和 32 位。当使用 16 位精度并在 `float32` 中维护模型的一些重要部分时，模型在训练期间的运行速度会比使用 32 位精度时更快。
 
-NVIDIA GPUs 的最新版本包括特别独特的张量核心，专为快速 FP16 矩阵计算而开发。但是，直到最近，这些张量核的使用一直具有挑战性，因为它们需要在模型中进行手写的精度降低的计算。
+NVIDIA GPUs 的最新版本包括特别独特的张量核心，专为快速 `FP16` 矩阵计算而开发。但是，直到最近，这些张量核的使用一直具有挑战性，因为它们需要在模型中进行手写的精度降低的计算。
 
 ## 具有深度学习的自动混合精确训练
 
-深度神经网络(DNNs)通过在图像和语音识别等智能测试中取得非凡成就，改变了人工智能。然而，训练大 dnn 在计算上是昂贵的，这推动了针对该功能的创新硬件平台的探索。
+深度神经网络（DNNs）通过在图像和语音识别等智能测试中取得非凡成就，改变了人工智能。然而，训练大 DNNs 在计算上是昂贵的，这推动了针对该功能的创新硬件平台的探索。
 
 因此，通常使用混合精度训练架构，该架构将执行加权汇总和不精确电导更新的计算存储单元与收集高精度权重更新的数字处理单元相结合。
 
-使用相变存储器(PCM)阵列对所提出的体系结构进行递归神经网络评估的混合软件训练实验在对手写数字进行分类的任务上(基于 MNIST 数据集)实现了 97.73%的测试准确度，在软件参考点的 0.6%之内。
+使用相变存储器（PCM）阵列对所提出的体系结构进行递归神经网络评估的混合软件训练实验在对手写数字进行分类的任务上（基于 MNIST 数据集）实现了 97.73%的测试准确度，在软件参考点的 0.6%之内。
 
 然后在各种网络上测试该设计，包括卷积神经网络、长短期记忆网络和生成-对抗网络，利用 PCM 的正确适当模型。
 
@@ -59,7 +60,7 @@ NVIDIA GPUs 的最新版本包括特别独特的张量核心，专为快速 FP16
 
 有了这些重要的知识，我们就可以安全地进入新的 PyTorch AMP API 了。
 
-本节包含如何使用 PyTorch 库为混合精度训练编码卷积神经网络(CNN)的简单演练。
+本节包含如何使用 PyTorch 库为混合精度训练编码卷积神经网络（CNN）的简单演练。
 
 为了演示，我们将在非常常见的手写数字 MNIST 数据集上训练它。
 
@@ -71,13 +72,13 @@ NVIDIA GPUs 的最新版本包括特别独特的张量核心，专为快速 FP16
 
 您可以跳过步骤 1-5，直接点击下面链接的“梯度运行”按钮进入演示！
 
-1.  将您的工作区命名为 **py-torch** :
+1.  将您的工作区命名为 **py-torch**：
 
 ```py
 $ mkdir ~/pytorch
 ```
 
-2.创建一个文件夹来保存您的资产:
+2.创建一个文件夹来保存您的资产：
 
 ```py
 $ mkdir ~/pytorch/assets
@@ -107,7 +108,7 @@ $ source pytorch/bin/activate
 pip install torch==1.7.1+cpu torchvision==0.8.2+cpu -f https://download.pytorch.org/whl/torch_stable.html
 ```
 
-7.为了使这一部分更快，编辑 py-torch.py 文件中的导入，使其看起来完全像这样:
+7.为了使这一部分更快，编辑 `py-torch.py` 文件中的导入，使其看起来完全像这样：
 
 ```py
 #Imports
@@ -122,9 +123,9 @@ from torch.utils.data import DataLoader  # Gives easier dataset managment by cre
 from tqdm import tqdm  # For nice progress bar!
 ```
 
-接下来:在这个库[这里](https://github.com/daveclinton/mixed-precision-training/blob/main/py-torch.py)检查我的代码，并复制到你的 **py-torch.py** 工作区:
+接下来：在这个库[这里](https://github.com/daveclinton/mixed-precision-training/blob/main/py-torch.py)检查我的代码，并复制到你的 **py-torch.py** 工作区：
 
-8.编辑简单的 CNN 部分，将代码第 18 行的 out-chaNNels 增加到 420，in_channels = 420，out_channels = 1000，nn。线性到 1000。逐行使用下面的代码片段。
+8.编辑简单的 CNN 部分，将代码第 18 行的 `out_channels` 增加到 420，`in_channels = 420`，`out_channels = 1000`，`nn.Linear` 到 1000。逐行使用下面的代码片段。
 
 ```py
 # Simple CNN
@@ -149,7 +150,7 @@ class CNN(nn.Module):
         self.fc1 = nn.Linear(1000 * 7 * 7, num_classes)
 ```
 
-9.这里，让我们在 CNN 类下定义另一个函数，它有两个参数，返回我们计算的值:
+9.这里，让我们在 CNN 类下定义另一个函数，它有两个参数，返回我们计算的值：
 
 你可以遵循我的代码，以确保你不会错过。
 
@@ -172,7 +173,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 11.配置超参数
 
-确保 float32 的限制为 batch _ size 590，float16 的限制为 batch _ size 1000。但是，在训练网络时，我们应该始终使用 float16 作为默认设置。
+确保 `float32` 的限制为 `batch_size 590`，`float16` 的限制为 `batch_size 1000`。但是，在训练网络时，我们应该始终使用 `float16` 作为默认设置。
 
 ```py
 in_channels = 1
@@ -182,7 +183,7 @@ batch_size = 590
 num_epochs = 3
 ```
 
-12.接下来，我们加载数据:
+12.接下来，我们加载数据：
 
 ```py
 train_dataset = datasets.MNIST(root="dataset/", train=True, transform=transforms.ToTensor(), download=True)
@@ -197,7 +198,7 @@ test_loader = DataLoader(dataset=test_dataset, batch_size=batch_size, shuffle=Tr
 model = CNN(in_channels=in_channels, num_classes=num_classes).to(device)
 ```
 
-14.损失和优化器:这里我们设置 float16 训练，看看在我们的训练循环之前，我们现在可以使用多大的批量。
+14.损失和优化器：这里我们设置 `float16` 训练，看看在我们的训练循环之前，我们现在可以使用多大的批量。
 
 ```py
 criterion = nn.CrossEntropyLoss()
@@ -205,7 +206,7 @@ optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 scaler = torch.cuda.amp.GradScaler()
 ```
 
-15.执行混合精度的自定义训练循环需要两处修改，而不是在 float32 中遍历它；
+15.执行混合精度的自定义训练循环需要两处修改，而不是在 `float32` 中遍历它；
 
 ```py
 # Train Network
@@ -249,7 +250,7 @@ def check_accuracy(loader, model):
     return num_correct/num_samples
 ```
 
-最后一步:测试我们的代码，看看我们的模型有多好:
+最后一步：测试我们的代码，看看我们的模型有多好：
 
 ```py
 print(f"Accuracy on training set: {check_accuracy(train_loader, model)*100:.2f}")
@@ -264,7 +265,7 @@ TensorFlow、PyTorch 和 MXNet 是目前提供自动混合精度的框架。
 
 对于所有的框架，使用混合精度需要三个主要步骤；
 
-1.  尽可能将模型转换为使用 float16 数据类型。
+1.  尽可能将模型转换为使用 `float16` 数据类型。
 2.  保持浮动 32 个主权重，以累积每次迭代的权重更新。
 3.  使用损失缩放来保留小的梯度值。
 
@@ -272,25 +273,27 @@ TensorFlow、PyTorch 和 MXNet 是目前提供自动混合精度的框架。
 
 ### 在 Tensorflow 中启用混合精度训练
 
-在 TensorFlow 中，可以使用自动混合精度扩展(TF-AMP)启用混合精度，该扩展在重新捕获时将变量建模为半精度，同时保持变量为单精度格式。
+在 TensorFlow 中，可以使用自动混合精度扩展（TF-AMP）启用混合精度，该扩展在重新捕获时将变量建模为半精度，同时保持变量为单精度格式。
 
 此外，当使用梯度时，必须结合损耗放大[步骤](https://docs.nvidia.com/deeplearning/sdk/mixed-precision-training/index.html#lossscaling)以保护随机梯度下降中的微小梯度幅度。TensorFlow 中的损耗缩放可通过将损耗乘以固定量来静态完成，或通过 TF-AMP 自动完成。自动混合精度完成 TensorFlow 中的所有更改，与手动处理相比有两个优势。
 
 首先，开发人员不需要调整网络模型代码，减少了开发和维护时间。此外，利用 AMP 可以确保与所有 TensorFlow APIs 向前和向后兼容，以定义和执行模型。
 
-纯粹将值添加到训练脚本中的环境变量，以允许混合精度:
+纯粹将值添加到训练脚本中的环境变量，以允许混合精度：
 
-*   启用 TF-AMP 图形重写:
+*   启用 TF-AMP 图形重写：
 
 ```py
 os.environ["TF_ENABLE_AUTO_MIXED_PRECISION_GRAPH_REWRITE"] = "1"
 ```
 
-*   启用自动混合精度:
+*   启用自动混合精度：
 
 ```py
 os.environ['TF_ENABLE_AUTO_MIXED_PRECISION'] = '1' 
 ```
+
+
 
 #### 启用张量浮点-32
 
@@ -344,7 +347,7 @@ Image Source; [NVIDIA](https://github.com/NVIDIA/DeepLearningExamples/raw/master
 
 ### 增加批量
 
-如果这对模型质量没有影响，请尝试在使用混合精度时以两倍的批量运行。因为 float16 tensors 使用了一半的容量，所以您可以经常在不耗尽内存的情况下将批处理大小加倍。增加批量大小通常会增加训练吞吐量，或者模型在每个会话中可以运行的训练组件的数量。
+如果这对模型质量没有影响，请尝试在使用混合精度时以两倍的批量运行。因为 `float16` tensors 使用了一半的容量，所以您可以经常在不耗尽内存的情况下将批处理大小加倍。增加批量大小通常会增加训练吞吐量，或者模型在每个会话中可以运行的训练组件的数量。
 
 ### 确保 GPU 张量核心的利用率
 
@@ -357,8 +360,10 @@ Image Source; [NVIDIA](https://github.com/NVIDIA/DeepLearningExamples/raw/master
 [拼写 API](https://spell.ml/docs/run_overview/) 用于自动精确训练神经网络，也使用 V100s(旧张量核)和 T4s(当前张量核)。当在混合精度和普通网络之间使用时，上述每个模型都同等收敛。以下是用上述模型训练的网络列表:
 
 *   **前馈-** 根据从[罗斯曼商店样本](https://www.kaggle.com/c/rossmann-store-sales)ka ggle 上的竞争中获得的数据训练的神经网络。在这里浏览[代码。](https://github.com/spellml/feedforward-rossman)
+
 *   **UNet -** 一个普通的 [UNet 图片分割网](https://arxiv.org/abs/1505.04597)中等大小，在分割后的 Bob [Ros](https://www.kaggle.com/datasets/residentmario/segmented-bob-ross-images) s 图片语料库上训练。[点击此处获取代码。](https://github.com/spellml/unet-bob-ross)
-*   **BERT -** 一个巨大的 NLP [transformer](https://jalammar.github.io/illustrated-transformer/) 模型，用 huggingface 的 bert-base-uncased 模型主干和来自 Kaggle 的 Twitter 情感提取比赛的数据构建。[点击此处获取代码。](https://github.com/spellml/tweet-sentiment-extraction)
+
+*   **BERT -** 一个巨大的 NLP [transformer](https://jalammar.github.io/illustrated-transformer/) 模型，用 huggingface 的 `bert-base-uncased` 模型主干和来自 Kaggle 的 Twitter 情感提取比赛的数据构建。[点击此处获取代码。](https://github.com/spellml/tweet-sentiment-extraction)
 
 样本结果:
 

@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:17:21
-
--->
 
 # 递归与归纳的区别：ezyang 的博客
 
@@ -22,7 +15,6 @@ Inductive nat : Set := (* defined in standard library *)
   | S : nat -> nat.
 
 data Nat = Z | S Nat
-
 ```
 
 自然数是一个很好的例子：即使是[F-代数的维基百科文章](http://en.wikipedia.org/wiki/F-algebra)也使用它们。简言之，一个 F-代数（有时简称为“代数”）有三个组成部分：一个（endo）函子`f`，一个类型`a`和一个减少函数`f a -> a`。对于自然数的简单递归，我们需要定义一个生成自然数的函子`NatF`；然后我们的类型`a`是`Nat`，减少函数是类型`NatF Nat -> Nat`。该函子定义如下：
@@ -33,7 +25,6 @@ Inductive NatF (x : Set) : Set :=
   | FS : x -> NatF x.
 
 data NatF x = FZ | FS x
-
 ```
 
 本质上，取原始定义，但用多态变量替换任何类型的递归出现。作为练习，展示`NatF Nat -> Nat`是存在的：它是`() -> Nat`和`Nat -> Nat`的（共）积。这个代数的初始性意味着对于任意类型`x`的`NatF x -> x`的函数可以在`Nat -> x`的折叠中使用：这个折叠是从初始代数(`NatF Nat -> Nat`)到另一个代数(`NatF x -> x`)的同态。关键是自然数的初始代数包括了一个关于**集合**的自函子。
@@ -45,7 +36,6 @@ Hint Constructors nat NatF.
 Goal ~ (forall (P : nat -> Prop), (NatF (forall n : nat, P n) -> forall n : nat, P n)).
   intro H; specialize (H (fun n => False)); auto.
 Qed.
-
 ```
 
 （旁注：你可能会说这个证明失败了，因为我提供了一个在所有自然数上都为假的谓词。但归纳仍然“有效”，即使你试图证明的谓词是假的：你应该在尝试提供基础情况或归纳假设时失败！）
@@ -56,14 +46,12 @@ Qed.
 (* Check nat_ind. *)
 nat_ind : forall P : nat -> Prop,
   P 0 -> (forall n : nat, P n -> P (S n)) -> forall n : nat, P n
-
 ```
 
 `P 0`是基础情况的类型，`forall n : nat, P n -> P (S n)`是归纳情况的类型。就像我们为自然数定义了`NatF nat -> nat`一样，它是`zero : unit -> nat`和`succ : nat -> nat`的组合，我们需要定义一个单一的函数，它结合了基础情况和归纳情况。这似乎很困难：结果类型并不相同。但依赖类型来拯救：我们正在寻找的类型是：
 
 ```
 fun (P : nat -> Prop) => forall n : nat, match n with 0 => True | S n' => P n' end -> P n
-
 ```
 
 你可以这样阅读这个类型：我将为任意的`n`给你一个类型为`P n`的证明对象。如果`n`是 0，我将为你提供这个证明对象而不需要进一步的帮助（`True -> P 0`）。然而，如果`n`是`S n'`，我将要求你提供`P n'`（`P n' -> P (S n')`）。
@@ -72,7 +60,6 @@ fun (P : nat -> Prop) => forall n : nat, match n with 0 => True | S n' => P n' e
 
 ```
 fun (P : nat -> Prop) => forall n : nat, match n with 0 => True | S n' => P n' end
-
 ```
 
 这个函子是什么类别上的？不幸的是，这篇文章和我的大脑都没有足够的空间来进行严格的处理，但大致上可以将该类别视为自然数索引的命题。这个类别的对象形式为`forall n : nat, P n`，类别的态射形式为`forall n : nat, P n -> P' n`。[1] 作为练习，展示恒等和复合存在，并遵守适当的法则。
@@ -82,7 +69,6 @@ fun (P : nat -> Prop) => forall n : nat, match n with 0 => True | S n' => P n' e
 ```
 Fixpoint P (n : nat) : Prop :=
   match n with 0 => True | S n' => P n' end.
-
 ```
 
 但这只是 `True`！
@@ -92,7 +78,6 @@ Hint Unfold P.
 Goal forall n, P n = True.
   induction n; auto.
 Qed.
-
 ```
 
 绘制我们的图表：
@@ -101,9 +86,9 @@ Qed.
 
 总结：
 
-+   **自然数递归**涉及到与函子 `unit + X` 对应的 F-代数，这些代数定义在**集合**范畴上。这个函子的最小不动点是自然数，而由初始代数诱导的态射对应于*折叠*。
++ **自然数递归**涉及到与函子 `unit + X` 对应的 F-代数，这些代数定义在**集合**范畴上。这个函子的最小不动点是自然数，而由初始代数诱导的态射对应于*折叠*。
 
-+   **自然数归纳**涉及到与函子 `fun n => match n with 0 => True | S n' => P n'` 对应的 F-代数，这些代数定义在自然数索引命题的范畴上。这个函子的最小不动点是 `True`，而由初始代数诱导的态射*确立了归纳证明命题的真实性*。
++ **自然数归纳**涉及到与函子 `fun n => match n with 0 => True | S n' => P n'` 对应的 F-代数，这些代数定义在自然数索引命题的范畴上。这个函子的最小不动点是 `True`，而由初始代数诱导的态射*确立了归纳证明命题的真实性*。
 
 所以，下次有人问你归纳和递归的区别是什么，告诉他们：*归纳只是由索引命题上的初始代数诱导的唯一同态，有什么问题吗？*
 

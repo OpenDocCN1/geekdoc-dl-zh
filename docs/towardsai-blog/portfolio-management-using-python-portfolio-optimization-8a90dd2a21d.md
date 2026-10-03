@@ -1,3 +1,4 @@
+
 # 使用 Python 进行投资组合管理——投资组合优化
 
 > 原文：<https://pub.towardsai.net/portfolio-management-using-python-portfolio-optimization-8a90dd2a21d?source=collection_archive---------1----------------------->
@@ -32,14 +33,14 @@ jayashree8.medium.com](https://jayashree8.medium.com/portfolio-management-using-
 
 **→导入包**
 
-像 pandas、numpy 和 matplotlib 这样的基础包都是导入的。导入 quandl 包是为了获取数据。
+像 `pandas`、`numpy` 和 `matplotlib` 这样的基础包都是导入的。导入 `quandl` 包是为了获取数据。
 
 ```
-**>>> import** numpy **as** np
-**>>> import** pandas **as** pd
-**>>> import** matplotlib.pyplot **as** plt
-**>>> import** quandl
-**>>> %**matplotlib inline
+>>> import numpy as np
+>>> import pandas as pd
+>>> import matplotlib.pyplot as plt
+>>> import quandl
+>>> %matplotlib inline
 ```
 
 **→数据**
@@ -47,17 +48,19 @@ jayashree8.medium.com](https://jayashree8.medium.com/portfolio-management-using-
 开始和结束日期已确定，在此期间将提取和处理数据。
 
 ```
->>> start **=** pd.to_datetime('2014-01-01')
->>> end **=** pd.to_datetime('2016-01-01')
+>>> start = pd.to_datetime('2014-01-01')
+>>> end = pd.to_datetime('2016-01-01')
 ```
 
 然后提取了脸书、苹果和 Twitter 三家公司的数据。由于将对第 11 列进行分析，因此将获得调整为关闭的第 11 列。然后，这 3 只股票被组合成一个单一的数据框架。
 
 ```
->>> fb **=** quandl.get('WIKI/FB.11',start_date**=**start, end_date**=**end)
->>> twtr **=** quandl.get('WIKI/TWTR.11',start_date**=**start, end_date**=**end)
->>> aapl **=** quandl.get('WIKI/AAPL.11',start_date**=**start, end_date**=**end)>>> df **=** pd.concat([fb,twtr,aapl],axis**=**1)
->>> df.columns **=** ['Facebook','Twitter','Apple']>>> df.head()
+>>> fb = quandl.get('WIKI/FB.11',start_date=start, end_date=end)
+>>> twtr = quandl.get('WIKI/TWTR.11',start_date=start, end_date=end)
+>>> aapl = quandl.get('WIKI/AAPL.11',start_date=start, end_date=end)
+>>> df = pd.concat([fb,twtr,aapl],axis=1)
+>>> df.columns = ['Facebook','Twitter','Apple']
+>>> df.head()
 ```
 
 ![](img/ce1ba79dfcd620e1198038b5e5727155.png)
@@ -69,7 +72,8 @@ jayashree8.medium.com](https://jayashree8.medium.com/portfolio-management-using-
 使用百分比变化函数，可以找到股票的平均日收益率。
 
 ```
->>> df.pct_change(1).mean()Facebook    0.001480
+>>> df.pct_change(1).mean()
+Facebook    0.001480
 Twitter    -0.001520
 Apple       0.000762
 dtype: float64
@@ -90,7 +94,7 @@ dtype: float64
 百分比变化法给出了算术回报。
 
 ```
->>> arith_returns **=** df.pct_change(1)
+>>> arith_returns = df.pct_change(1)
 >>> arith_returns.head()
 ```
 
@@ -101,7 +105,7 @@ dtype: float64
 对数函数给出对数回报。
 
 ```
->>> log_returns **=** np.log(df**/**df.shift(1))
+>>> log_returns = np.log(df/df.shift(1))
 >>> log_returns.head()
 ```
 
@@ -134,9 +138,10 @@ chandlerfang.com](https://chandlerfang.com/2017/01/09/arithmetic-vs-logarithmic-
 ```
 >>> print('The stocks are: ',df.columns)
 >>> np.random.seed(200)
->>> weights **=** np.array(np.random.random(3))
->>> weights **=** weights**/**np.sum(weights)
->>> print('Random weights: ',weights)The stocks are:  Index(['Facebook', 'Twitter', 'Apple'], dtype='object')
+>>> weights = np.array(np.random.random(3))
+>>> weights = weights/np.sum(weights)
+>>> print('Random weights: ',weights)
+The stocks are:  Index(['Facebook', 'Twitter', 'Apple'], dtype='object')
 Random weights:  [0.53580931 0.12809422 0.33609646]
 ```
 
@@ -145,8 +150,9 @@ Random weights:  [0.53580931 0.12809422 0.33609646]
 预期收益是以对数的形式给出的。回报乘以权重，然后乘以工作日数，即 252。
 
 ```
->>> expected_return **=** np.sum((log_returns.mean()***** weights) ***** 252)
->>> expected_return0.16004629405548906
+>>> expected_return = np.sum((log_returns.mean()* weights) * 252)
+>>> expected_return
+0.16004629405548906
 ```
 
 **→求期望方差**
@@ -154,8 +160,9 @@ Random weights:  [0.53580931 0.12809422 0.33609646]
 预期差异表示波动性。将 252 天的协方差乘以权重，然后与权重进行点积。然后最后求平方根。
 
 ```
->>> expected_vol **=** np.sqrt(np.dot(weights.T,np.dot(log_returns.cov()*****252,weights)))
->>> expected_vol0.24233721586475374
+>>> expected_vol = np.sqrt(np.dot(weights.T,np.dot(log_returns.cov()*252,weights)))
+>>> expected_vol
+0.24233721586475374
 ```
 
 **→寻找夏普比率**
@@ -163,30 +170,43 @@ Random weights:  [0.53580931 0.12809422 0.33609646]
 夏普比率是预期收益和预期波动性的比值。
 
 ```
->>> sharpe_r **=** expected_return**/**expected_vol
->>> sharpe_r0.6604280464491656
+>>> sharpe_r = expected_return/expected_vol
+>>> sharpe_r
+0.6604280464491656
 ```
 
-分配随机权重来寻找夏普比率的整个过程只进行了一次。但理想情况下，我们需要用不同的权重组合多次重复这个过程，以找到最佳分配。因此，整个过程使用“for”循环运行多次。
+分配随机权重来寻找夏普比率的整个过程只进行了一次。但理想情况下，我们需要用不同的权重组合多次重复这个过程，以找到最佳分配。因此，整个过程使用 `for` 循环运行多次。
 
 ```
->>> np.random.seed(200)*# Initalization of variables* >>> portfolio_number **=** 7000
->>> weights_total **=** np.zeros((portfolio_number,len(df.columns)))
->>> returns **=** np.zeros(portfolio_number)
->>> volatility **=** np.zeros(portfolio_number)
->>> sharpe **=** np.zeros(portfolio_number)**>>> for** i **in** range(portfolio_number):
-        *# Random weights* weights **=** np.array(np.random.random(3))
-        weights **=** weights**/**np.sum(weights)
-        *# Append weight* weights_total[i,:] **=** weights *# Expected return* returns[i] **=** np.sum((log_returns.mean()***** weights) ***** 252) *# Expected volume* volatility[i] **=** np.sqrt(np.dot(weights.T,
-        np.dot(log_returns.cov()*****252,weights))) *# Sharpe ratio* sharpe[i] **=** returns[i]**/**volatility[i]
+>>> np.random.seed(200)
+# Initalization of variables
+>>> portfolio_number = 7000
+>>> weights_total = np.zeros((portfolio_number,len(df.columns)))
+>>> returns = np.zeros(portfolio_number)
+>>> volatility = np.zeros(portfolio_number)
+>>> sharpe = np.zeros(portfolio_number)
+>>> for i in range(portfolio_number):
+        # Random weights
+        weights = np.array(np.random.random(3))
+        weights = weights/np.sum(weights)
+        # Append weight
+        weights_total[i,:] = weights
+        # Expected return
+        returns[i] = np.sum((log_returns.mean()* weights) * 252)
+        # Expected volume
+        volatility[i] = np.sqrt(np.dot(weights.T,
+        np.dot(log_returns.cov()*252,weights)))
+        # Sharpe ratio
+        sharpe[i] = returns[i]/volatility[i]
 ```
 
 夏普比率数组中的最大值与其索引一起被找到。夏普比率的最大值表示分配的最佳组合。
 
 ```
->>> max_sharpe **=** sharpe.max()
+>>> max_sharpe = sharpe.max()
 >>> max_sharpe
-1.091492698172807>>> max_sharpe_index **=** sharpe.argmax()
+1.091492698172807
+>>> max_sharpe_index = sharpe.argmax()
 >>> max_sharpe_index
 343
 ```
@@ -194,11 +214,13 @@ Random weights:  [0.53580931 0.12809422 0.33609646]
 权重、回报和波动性是在夏普比率最大的指数上找到的。
 
 ```
->>> max_sharpe_weights **=** weights_total[343,:]
+>>> max_sharpe_weights = weights_total[343,:]
 >>> max_sharpe_weights
-array([6.71707148e-01, 2.83931652e-04, 3.28008920e-01])>>> max_sharpe_return **=** returns[max_sharpe_index]
+array([6.71707148e-01, 2.83931652e-04, 3.28008920e-01])
+>>> max_sharpe_return = returns[max_sharpe_index]
 >>> max_sharpe_return
-0.2714466221609141>>> max_sharpe_vol **=** volatility[max_sharpe_index]
+0.2714466221609141
+>>> max_sharpe_vol = volatility[max_sharpe_index]
 >>> max_sharpe_vol
 0.24869302617903377
 ```
@@ -208,11 +230,12 @@ array([6.71707148e-01, 2.83931652e-04, 3.28008920e-01])>>> max_sharpe_return **=
 根据得出的夏普比率绘制回报率与波动率的关系图，得出子弹形图。与此同时，夏普比率最高的点标有一个红点。
 
 ```
->>> plt.figure(figsize**=**(12,8))
->>> plt.scatter(volatility,returns,c**=**sharpe)
->>> plt.colorbar(label**=**'Sharpe Ratio')
+>>> plt.figure(figsize=(12,8))
+>>> plt.scatter(volatility,returns,c=sharpe)
+>>> plt.colorbar(label='Sharpe Ratio')
 >>> plt.xlabel('Volatility')
->>> plt.ylabel('Return')>>> plt.scatter(max_sharpe_vol,max_sharpe_return,c**=**'red',s**=**50)
+>>> plt.ylabel('Return')
+>>> plt.scatter(max_sharpe_vol,max_sharpe_return,c='red',s=50)
 ```
 
 ![](img/c78ede638c7a2e9bb545bf2e85c64a4a.png)
@@ -222,52 +245,53 @@ array([6.71707148e-01, 2.83931652e-04, 3.28008920e-01])>>> max_sharpe_return **=
 定义了一个函数，它接受权重并返回回报、波动率和夏普比率。
 
 ```
-**>>> def** stats(weights):
-        weights **=** np.array(weights)
-        expected_return **=** np.sum((log_returns.mean()***** 
-        weights) ***** 252)
-        expected_vol **=** np.sqrt(np.dot(weights.T,
-        np.dot(log_returns.cov()*****252,weights)))
-        sharpe_r **=** expected_return**/**expected_vol
-        **return** np.array([expected_return,expected_vol,sharpe_r])
+>>> def stats(weights):
+        weights = np.array(weights)
+        expected_return = np.sum((log_returns.mean()* 
+        weights) * 252)
+        expected_vol = np.sqrt(np.dot(weights.T,
+        np.dot(log_returns.cov()*252,weights)))
+        sharpe_r = expected_return/expected_vol
+        return np.array([expected_return,expected_vol,sharpe_r])
 ```
 
-python SciPy 模块将用于创建数学优化函数。
+python `SciPy` 模块将用于创建数学优化函数。
 
 ```
-**>>> from** scipy.optimize **import** minimize
+>>> from scipy.optimize import minimize
 ```
 
 优化思想是最小化负夏普比率。因此创建了一个函数，该函数否定了使用上面创建的函数获得的夏普比率。
 
 ```
-**>>> def** sr_negate(weights):
-        neg_sr **=** stats(weights)[2] ***** **-**1
-        **return** neg_sr
+>>> def sr_negate(weights):
+        neg_sr = stats(weights)[2] * -1
+        return neg_sr
 ```
 
 接下来，必须检查权重之和等于 1 的条件。因此为此也创建了一个函数。权重相加，然后减 1。如果返回值为 0，则总和为 1。
 
 ```
-**>>> def** weight_check(weights):
-        weights_sum **=** np.sum(weights)
-        **return** weights_sum **-** 1
+>>> def weight_check(weights):
+        weights_sum = np.sum(weights)
+        return weights_sum - 1
 ```
 
-接下来要做的是定义约束、界限和初始猜测。约束接受一个字典元组，其中第一个元素将类型描述为一个方程(因为“weight_check”函数通过求解一个方程返回值)，第二个元素将函数描述为“weight_check”。由于权重可以在 0 到 1 的范围内，因此相应地设置了界限，并且还提到了初始猜测。
+接下来要做的是定义约束、界限和初始猜测。约束接受一个字典元组，其中第一个元素将类型描述为一个方程(因为 `weight_check` 函数通过求解一个方程返回值)，第二个元素将函数描述为 `weight_check`。由于权重可以在 0 到 1 的范围内，因此相应地设置了界限，并且还提到了初始猜测。
 
 ```
->>> constraints **=** ({'type':'eq','fun':weight_check})
->>> bounds **=** ((0,1),(0,1),(0,1))
->>> initial_guess **=** [0.3,0.3,0.4]
+>>> constraints = ({'type':'eq','fun':weight_check})
+>>> bounds = ((0,1),(0,1),(0,1))
+>>> initial_guess = [0.3,0.3,0.4]
 ```
 
-现在所有这些变量都通过了 scipy 的最小化函数。它采用必须最小化的函数，接着是初始猜测，然后是用于执行最小化的求解器。所用的解算器将是序列最小二乘规划(SLSQP)解算器，因为它用于最基本的任务。然后还提到了边界和约束。
+现在所有这些变量都通过了 `scipy` 的 `minimize` 函数。它采用必须最小化的函数，接着是初始猜测，然后是用于执行最小化的求解器。所用的解算器将是序列最小二乘规划(SLSQP)解算器，因为它用于最基本的任务。然后还提到了边界和约束。
 
 ```
->>> results **=** minimize(sr_negate,initial_guess,method**=**'SLSQP',
-    bounds**=**bounds,constraints**=**constraints)
->>> resultsfun: -1.0927303413720688
+>>> results = minimize(sr_negate,initial_guess,method='SLSQP',
+    bounds=bounds,constraints=constraints)
+>>> results
+fun: -1.0927303413720688
      jac: array([ 1.26287341e-04,  2.89727578e+00, -2.90006399e-04])
  message: 'Optimization terminated successfully'
     nfev: 20
@@ -278,12 +302,13 @@ python SciPy 模块将用于创建数学优化函数。
        x: array([6.96661817e-01, 3.01299784e-15, 3.03338183e-01])
 ```
 
-现在，值“x”包含权重的优化分配，它被提取出来，然后通过“stats”函数传递，该函数返回回报率、波动率和夏普比率。
+现在，值 `x` 包含权重的优化分配，它被提取出来，然后通过 `stats` 函数传递，该函数返回回报率、波动率和夏普比率。
 
 ```
->>> wt **=** results.x
+>>> wt = results.x
 >>> wt
-array([6.96661817e-01, 3.01299784e-15, 3.03338183e-01])>>> stats(wt)
+array([6.96661817e-01, 3.01299784e-15, 3.03338183e-01])
+>>> stats(wt)
 array([0.27569923, 0.25230308, 1.09273034])
 ```
 
@@ -294,21 +319,24 @@ array([0.27569923, 0.25230308, 1.09273034])
 设置边界水平(回报水平),对于 200 个点取值从-0.6 到 0.4，因为先前获得的子弹形图上的回报具有相同的范围。
 
 ```
->>> frontier_return **=** np.linspace(**-**0.6,0.4,200)
+>>> frontier_return = np.linspace(-0.6,0.4,200)
 ```
 
 然后，下一步必须最小化易失性，为其定义一个函数，该函数将在稍后定义约束时使用。
 
 ```
-**>>> def** min_vol(weights):
-        vol **=** stats(weights)[1]
-        **return** vol
+>>> def min_vol(weights):
+        vol = stats(weights)[1]
+        return vol
 ```
 
-接下来要做的是迭代通过边界，也就是收益，通过调用 scipy minimize 函数计算每个收益的最小波动率。定义约束条件时，会检查权重，并找出回报和预期回报之间的差异。和最初的猜测一样，方法和界限保持不变。minimize 函数返回一个函数值，它是最小的易失性，它将被保存在一个数组中。
+接下来要做的是迭代通过边界，也就是收益，通过调用 `scipy` `minimize` 函数计算每个收益的最小波动率。定义约束条件时，会检查权重，并找出回报和预期回报之间的差异。和最初的猜测一样，方法和界限保持不变。`minimize` 函数返回一个函数值，它是最小的易失性，它将被保存在一个数组中。
+
+
 
 ```
->>> frontier_volatility **=** []**>>> for** exp_return **in** frontier_return:
+>>> frontier_volatility **=** []
+>>> **for** exp_return **in** frontier_return:
         constraints **=** ({'type':'eq','fun':weight_check},{'type':'eq','fun':**lambda** x: stats(x)[0]**-**exp_return})
         result **=** minimize(min_vol,initial_guess,method**=**'SLSQP',
         bounds**=**bounds,constraints**=**constraints)
@@ -322,7 +350,8 @@ array([0.27569923, 0.25230308, 1.09273034])
 >>> plt.scatter(volatility,returns,c**=**sharpe)
 >>> plt.colorbar(label**=**'Sharpe Ratio')
 >>> plt.xlabel('Volatility')
->>> plt.ylabel('Return')>>> plt.plot(frontier_volatility,frontier_return,'r--',linewidth**=**3)
+>>> plt.ylabel('Return')
+>>> plt.plot(frontier_volatility,frontier_return,'r--',linewidth**=**3)
 ```
 
 ![](img/5d09c047fb66efbdc8d0c6e72e8fa2f4.png)
@@ -331,6 +360,8 @@ array([0.27569923, 0.25230308, 1.09273034])
 
 > *这里指笔记本*[](https://github.com/jayashree8/Finance_Trading_In_Python/blob/main/Portfolio%20management/Portfolio%20optimization.ipynb)**。**
 
-> **联系我:*[*LinkedIn*](https://www.linkedin.com/in/jayashree-domala8/)*
+> **联系我:**[*LinkedIn*](https://www.linkedin.com/in/jayashree-domala8/)*
+
 > 
-> **查看我的其他作品:* [*GitHub*](https://github.com/jayashree8)*
+
+> **查看我的其他作品:** [*GitHub*](https://github.com/jayashree8)

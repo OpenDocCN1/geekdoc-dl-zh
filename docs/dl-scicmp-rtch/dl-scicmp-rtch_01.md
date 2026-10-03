@@ -1,20 +1,17 @@
+
 # Deep Learning and Scientific Computing with R torch
 
 > 原文：[`skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/index.html`](https://skeydan.github.io/Deep-Learning-and-Scientific-Computing-with-R-torch/index.html)
 
-作者
+作者：Sigrid Keydana
 
-Sigrid Keydana
-
-出版
-
-2023 年 4 月 1 日
+出版：2023 年 4 月 1 日
 
 ## 欢迎光临！
 
-**这是由 [Sigrid Keydana](https://divergences.xyz/) 编写的 *Deep Learning and Scientific Computing with R `torch`* 的在线版。访问这个网站的 [GitHub 仓库](https://github.com/skeydan/Deep-Learning-and-Scientific-Computing-with-R-torch)，或者从出版社 [CRC Press](https://doi.org/10.1201/9781003275923) 购买实体书。你还可以在通常的渠道找到这本书，例如 [Amazon](https://www.amazon.com/Learning-Scientific-Computing-torch-Chapman/dp/1032231394)。**
+这是由 [Sigrid Keydana](https://divergences.xyz/) 编写的 *Deep Learning and Scientific Computing with R `torch`* 的在线版。访问这个网站的 [GitHub 仓库](https://github.com/skeydan/Deep-Learning-and-Scientific-Computing-with-R-torch)，或者从出版社 [CRC Press](https://doi.org/10.1201/9781003275923) 购买实体书。你还可以在通常的渠道找到这本书，例如 [Amazon](https://www.amazon.com/Learning-Scientific-Computing-torch-Chapman/dp/1032231394)。
 
-**本在线作品受** [**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 国际许可协议**](http://creativecommons.org/licenses/by-nc-sa/4.0/) **许可。**
+本在线作品受 [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 国际许可协议](http://creativecommons.org/licenses/by-nc-sa/4.0/) 许可。
 
 # 前言
 
@@ -32,11 +29,11 @@ Sigrid Keydana
 
 其次，尽管深度学习在过去十年中一直是“主流”范式，但最近的发展似乎表明，对数学/领域基础的兴趣（*再次* – 这是一个反复出现的现象）正在上升（例如，考虑 Bronstein 等人系统解释的几何深度学习方法(2021)，以及[*超越炼金术：几何深度学习初探*](https://blogs.rstudio.com/ai/posts/2021-08-26-geometric-deep-learning/)中的概念介绍。）在未来，我假设我们将越来越可能看到更多将深度学习技术和领域知识相结合的“混合”方法。傅里叶变换不会消失。
 
-最后但同样重要的是，关于这个话题，让我明确指出，当然，所有章节都有`torch`代码。例如，对于傅里叶变换，你不仅会看到使用专用功能进行的官方方法，还会看到自己编写算法的各种方式 – 在令人惊讶的少量行数中，并且具有非常令人印象深刻的表现。
+最后但同样重要的是，关于这个话题，让我明确指出，当然，所有章节都有 `torch` 代码。例如，对于傅里叶变换，你不仅会看到使用专用功能进行的官方方法，还会看到自己编写算法的各种方式 – 在令人惊讶的少量行数中，并且具有非常令人印象深刻的表现。
 
 简而言之，这就是您可以从这本书中期待的内容。在我结束之前，有一件事我绝对需要说，尤其是考虑到尽管我很想这样做，但由于内容的复杂性，我在书中并没有太多机会提及这一点。在我们的社会中，随着机器学习/深度学习（“AI”）的采用率不断提高，政府和私营组织滥用这些技术的机会也在增加。往往，这种伤害甚至可能并非有意为之；但即便如此，结果可能灾难性，尤其是对于属于少数群体或已经处于不利地位的人群。就这样，即使在大多数现代政治体系中不可避免地追求利润的驱动下，至少会导致社会充满高度可疑的特征（想想：监控和“一切量化”）；更有可能的是，会导致歧视、不公平和严重伤害。在这里，我所能做的最多就是引起对这个问题的关注，向您推荐一篇可能对您有用的入门博客文章：[*开始思考 AI 公平性*](https://blogs.rstudio.com/ai/posts/2021-07-15-ai-fairness/)，并恳请您，在公共生活以及您自己的工作和应用中，积极关注这个问题。
 
-最后，让我以感谢的话语结束。有太多的人需要感谢，以至于我无法确保没有遗漏任何人；因此，我将保持简短。我非常感谢我的出版商 CRC Press（首先和最重要的是 David Grubbs 和 Curtis Hill），在整个写作和编辑阶段都给予了非常愉快的互动。此外，对于他们与这本书相关的支持以及他们在过程中的各自角色，我特别感谢 Daniel Falbel，`torch`的创造者和维护者，他深入审阅了这本书，并帮助我解决了许多技术问题；Tracy Teal，我的经理，以各种可能的方式支持并鼓励我；以及我的雇主 Posit（以前是 RStudio），它让我能够以此为生。
+最后，让我以感谢的话语结束。有太多的人需要感谢，以至于我无法确保没有遗漏任何人；因此，我将保持简短。我非常感谢我的出版商 CRC Press（首先和最重要的是 David Grubbs 和 Curtis Hill），在整个写作和编辑阶段都给予了非常愉快的互动。此外，对于他们与这本书相关的支持以及他们在过程中的各自角色，我特别感谢 Daniel Falbel，`torch` 的创造者和维护者，他深入审阅了这本书，并帮助我解决了许多技术问题；Tracy Teal，我的经理，以各种可能的方式支持并鼓励我；以及我的雇主 Posit（以前是 RStudio），它让我能够以此为生。
 
 Sigrid Keydana
 

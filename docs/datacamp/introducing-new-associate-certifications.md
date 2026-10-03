@@ -1,3 +1,4 @@
+
 # 引入新的助理认证
 
 > 原文：<https://web.archive.org/web/20221129035725/https://www.datacamp.com/blog/introducing-new-associate-certifications>

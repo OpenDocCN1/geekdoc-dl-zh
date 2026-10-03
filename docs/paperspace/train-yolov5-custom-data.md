@@ -1,10 +1,12 @@
+
+
 # 如何在自定义数据集上训练 YOLO v5
 
 > 原文：<https://blog.paperspace.com/train-yolov5-custom-data/>
 
 2022 年 10 月 20 日更新——本教程现在提供了一些不推荐使用的数据集来源代码。[请参阅我们在 YOLOv7 上更新的教程，了解关于在渐变笔记本中获取数据集以进行演示的更多说明。](https://blog.paperspace.com/train-yolov7-custom-data/)
 
-YOLO，或*You**O**only**L**ook**O**nce，*是目前使用最广泛的基于深度学习的物体检测算法之一。在本教程中，我们将介绍如何在自定义数据集上训练它的最新变种 YOLOv5。更准确地说，我们将在路标数据集上训练 YOLO v5 检测器。在这篇文章结束时，你将拥有一个可以定位和分类路标的物体探测器。
+YOLO，或 *You Only Look Once*，是目前使用最广泛的基于深度学习的物体检测算法之一。在本教程中，我们将介绍如何在自定义数据集上训练它的最新变种 YOLOv5。更准确地说，我们将在路标数据集上训练 YOLO v5 检测器。在这篇文章结束时，你将拥有一个可以定位和分类路标的物体探测器。
 
 你也可以使用本文的[渐变笔记本](https://ml-showcase.paperspace.com/projects/yolov5)在免费的 GPU 上运行这段代码。
 
@@ -14,56 +16,56 @@ YOLO，或*You**O**only**L**ook**O**nce，*是目前使用最广泛的基于深�
 
 说完这些，我们开始吧。
 
-这个职位的结构如下。
+这个职位的结构如下：
 
-*   设置代码
-*   下载数据
-*   将注释转换为 YOLO 版本 5 的格式
-    *   YOLO v5 注释格式
-    *   测试注释
-    *   对数据集进行分区
-*   培训选项
-    *   数据配置文件
-    *   超参数配置文件
-    *   定制网络架构
-    *   训练模型
-*   推理
-    *   在测试数据集上计算地图
-*   结论...以及一些关于命名的传奇故事
+- 设置代码
+- 下载数据
+- 将注释转换为 YOLO 版本 5 的格式
+  - YOLO v5 注释格式
+  - 测试注释
+  - 对数据集进行分区
+- 培训选项
+  - 数据配置文件
+  - 超参数配置文件
+  - 定制网络架构
+  - 训练模型
+- 推理
+  - 在测试数据集上计算地图
+- 结论...以及一些关于命名的传奇故事
 
 ## 设置代码
 
-我们首先克隆 YOLO 版本 5 的存储库，并设置运行 YOLO 版本 5 所需的依赖关系。你可能需要`sudo`权限来安装一些软件包。
+我们首先克隆 YOLO 版本 5 的存储库，并设置运行 YOLO 版本 5 所需的依赖关系。你可能需要 `sudo` 权限来安装一些软件包。
 
-在终端中，键入:
+在终端中，键入：
 
 ```py
 git clone https://github.com/ultralytics/yolov5
 ```
 
-我建议您创建一个新的`conda`或`virtualenv`环境来运行您的 YOLO v5 实验，以免弄乱任何现有项目的依赖关系。
+我建议您创建一个新的 `conda` 或 `virtualenv` 环境来运行您的 YOLO v5 实验，以免弄乱任何现有项目的依赖关系。
 
-激活新环境后，使用 pip 安装依赖项。确保您使用的 pip 是新环境的 pip。您可以通过在终端中键入。
+激活新环境后，使用 pip 安装依赖项。确保您使用的 pip 是新环境的 pip。您可以通过在终端中键入：
 
 ```py
 which pip
 ```
 
-对我来说，它显示了这样的东西。
+对我来说，它显示了这样的东西：
 
 ```py
 /home/ayoosh/miniconda3/envs/yolov5/bin/pip
 ```
 
-它告诉我，我正在使用的 pip 是我刚刚创建的名为`yolov5`的新环境。如果您正在使用属于不同环境的 pip，您的 python 将被安装到那个不同的库，而不是您创建的库。
+它告诉我，我正在使用的 pip 是我刚刚创建的名为 `yolov5` 的新环境。如果您正在使用属于不同环境的 pip，您的 python 将被安装到那个不同的库，而不是您创建的库。
 
-解决这个问题后，让我们继续安装。
+解决这个问题后，让我们继续安装：
 
 ```py
 pip install -r yolov5/requirements.txt
 ```
 
-安装完依赖项后，现在让我们导入所需的模块，以结束代码的设置。
+安装完依赖项后，现在让我们导入所需的模块，以结束代码的设置：
 
 ```py
 import torch
@@ -86,39 +88,39 @@ random.seed(108)
 
 对于本教程，我们将使用来自 [MakeML](https://makeml.app/datasets/road-signs) 的路标对象检测数据集。
 
-该数据集包含属于 4 类的路标:
+该数据集包含属于 4 类的路标：
 
-1.  交通灯
-2.  停止
-3.  速度限制
-4.  人行横道
+1. 交通灯
+2. 停止
+3. 速度限制
+4. 人行横道
 
 ![](img/5760649f47f1f37930a573143d81be76.png)
 
 Road Sign Dataset
 
-数据集很小，总共只包含 877 幅图像。虽然您可能希望使用更大的数据集(如 [LISA 数据集](http://cvrr.ucsd.edu/LISA/lisa-traffic-sign-dataset.html))进行训练，以充分实现 YOLO 的功能，但我们在本教程中使用一个小数据集来促进快速原型制作。典型的训练需要不到半个小时，这将允许您快速迭代涉及不同超参数的实验。
+数据集很小，总共只包含 877 幅图像。虽然您可能希望使用更大的数据集（如 [LISA 数据集](http://cvrr.ucsd.edu/LISA/lisa-traffic-sign-dataset.html)）进行训练，以充分实现 YOLO 的功能，但我们在本教程中使用一个小数据集来促进快速原型制作。典型的训练需要不到半个小时，这将允许您快速迭代涉及不同超参数的实验。
 
-我们现在创建一个名为`Road_Sign_Dataset`的目录来保存我们的数据集。这个目录需要与我们刚刚克隆的`yolov5`存储库文件夹在同一个文件夹中。
+我们现在创建一个名为 `Road_Sign_Dataset` 的目录来保存我们的数据集。这个目录需要与我们刚刚克隆的 `yolov5` 存储库文件夹在同一个文件夹中。
 
 ```py
 mkdir Road_Sign_Dataset
 cd Road_Sign_Dataset
 ```
 
-下载数据集。
+下载数据集：
 
 ```py
 wget -O RoadSignDetectionDataset.zip https://arcraftimages.s3-accelerate.amazonaws.com/Datasets/RoadSigns/RoadSignsPascalVOC.zip?region=us-east-2
 ```
 
-解压缩数据集。
+解压缩数据集：
 
 ```py
 unzip RoadSignDetectionDataset.zip
 ```
 
-删除不需要的文件。
+删除不需要的文件：
 
 ```py
 rm -r __MACOSX RoadSignDetectionDataset.zip
@@ -128,16 +130,16 @@ rm -r __MACOSX RoadSignDetectionDataset.zip
 
 在这一部分中，我们将注释转换成 YOLO 版本 5 所期望的格式。对于对象检测数据集的注释，有多种格式。
 
-我们下载的数据集的注释遵循 PASCAL VOC XML 格式，这是一种非常流行的格式。由于这是一种流行的格式，你可以找到在线转换工具。然而，我们将为它编写代码，以便让您了解如何转换不太流行的格式(您可能找不到流行的工具)。
+我们下载的数据集的注释遵循 PASCAL VOC XML 格式，这是一种非常流行的格式。由于这是一种流行的格式，你可以找到在线转换工具。然而，我们将为它编写代码，以便让您了解如何转换不太流行的格式（您可能找不到流行的工具）。
 
-PASCAL VOC 格式将其注释存储在 XML 文件中，其中各种属性由标签描述。让我们看一个这样的注释文件。
+PASCAL VOC 格式将其注释存储在 XML 文件中，其中各种属性由标签描述。让我们看一个这样的注释文件：
 
 ```py
 # Assuming you're in the data folder
 cat annotations/road4.xml
 ```
 
-输出如下所示。
+输出如下所示：
 
 ```py
 <annotation>
@@ -191,26 +193,26 @@ cat annotations/road4.xml
 </annotation>
 ```
 
-上面的注释文件描述了一个名为`road4.jpg`的文件，其尺寸为`267 x 400 x 3`。它有 3 个`object`标签，代表 3 个边界框。该类由`name`标签指定，而边界框的细节由`bndbox`标签表示。边界框由其左上角(`x_min`、`y_min`)和右下角(`xmax`、`ymax`)的坐标来描述。
+上面的注释文件描述了一个名为 `road4.jpg` 的文件，其尺寸为 `267 x 400 x 3`。它有 3 个 `object` 标签，代表 3 个边界框。该类由 `name` 标签指定，而边界框的细节由 `bndbox` 标签表示。边界框由其左上角（`x_min`、`y_min`）和右下角（`xmax`、`ymax`）的坐标来描述。
 
-#### YOLO v5 注释格式
+### YOLO v5 注释格式
 
-YOLO v5 希望每个图像都有一个`.txt`文件形式的注释，其中文本文件的每一行都描述了一个边界框。考虑下面的图像。
+YOLO v5 希望每个图像都有一个 `.txt` 文件形式的注释，其中文本文件的每一行都描述了一个边界框。考虑下面的图像：
 
 ![](img/f7d6eb9ddc4810f836a13623f7e56fae.png)
 
-上图的注释文件如下所示:
+上图的注释文件如下所示：
 
 ![](img/cba8d51933f597bebe95e41535244f23.png)
 
-总共有 3 个对象(2 个`person`和一个`tie`)。每条线代表这些对象中的一个。每条线的规格如下。
+总共有 3 个对象（2 个 `person` 和一个 `tie`）。每条线代表这些对象中的一个。每条线的规格如下：
 
-*   每个对象一行
-*   每一行都是`class` `x_center` `y_center` `width` `height`格式。
-*   框坐标必须根据图像的尺寸进行标准化(即值在 0 和 1 之间)
-*   类别号是零索引的(从 0 开始)。
+- 每个对象一行
+- 每一行都是 `class` `x_center` `y_center` `width` `height` 格式
+- 框坐标必须根据图像的尺寸进行标准化（即值在 0 和 1 之间）
+- 类别号是零索引的（从 0 开始）
 
-我们现在编写一个函数，它将采用 VOC 格式的注释，并将它们转换为一种格式，在这种格式中，关于边界框的信息存储在字典中。
+我们现在编写一个函数，它将采用 VOC 格式的注释，并将它们转换为一种格式，在这种格式中，关于边界框的信息存储在字典中：
 
 ```py
 # Function to get the data from XML Annotation
@@ -250,19 +252,28 @@ def extract_info_from_xml(xml_file):
     return info_dict
 ```
 
-让我们在一个注释文件上试试这个函数。
+让我们在一个注释文件上试试这个函数：
 
 ```py
 print(extract_info_from_xml('annotations/road4.xml'))
 ```
 
-这将输出:
+这将输出：
 
 ```py
 {'bboxes': [{'class': 'trafficlight', 'xmin': 20, 'ymin': 109, 'xmax': 81, 'ymax': 237}, {'class': 'trafficlight', 'xmin': 116, 'ymin': 162, 'xmax': 163, 'ymax': 272}, {'class': 'trafficlight', 'xmin': 189, 'ymin': 189, 'xmax': 233, 'ymax': 295}], 'filename': 'road4.png', 'image_size': (267, 400, 3)} 
 ```
 
-我们现在编写一个函数，将包含在`info_dict`中的信息转换成 YOLO v5 样式的注释，并将它们写入一个`txt`文件。如果你的注释不同于 PASCAL VOC 注释，你可以写一个函数把它们转换成`info_dict`格式，并使用下面的函数把它们转换成 YOLO v5 风格的注释。
+我们现在编写一个函数，将包含在 `info_dict` 中的信息转换成 YOLO v5 样式的注释，并将它们写入一个 `txt` 文件。如果你的注释不同于 PASCAL VOC 注释，你可以写一个函数把它们转换成 `info_dict` 格式，并使用下面的函数把它们转换成 YOLO v5 风格的注释。
+
+
+
+
+# 将 XML 注释转换为 YOLO v5 格式
+
+## 转换函数
+
+以下代码定义了一个字典，将类名映射到对应的 ID，并实现了一个将注释信息转换为 YOLO v5 格式的函数。
 
 ```py
 # Dictionary that maps class names to IDs
@@ -319,7 +330,7 @@ for ann in tqdm(annotations):
 annotations = [os.path.join('annotations', x) for x in os.listdir('annotations') if x[-3:] == "txt"]
 ```
 
-#### 测试注释
+## 测试注释
 
 只是为了检查一下，现在让我们测试一些转换后的注释。我们使用转换后的注释随机加载其中一个注释和绘图框，并直观地检查它，看看我们的代码是否按预期工作。
 
@@ -374,11 +385,11 @@ plot_bounding_box(image, annotation_list)
 
 ![](img/71f9839dbd74c17f14711e8a36ad5c55.png)
 
-OUTPUT
+**OUTPUT**
 
 太好了，我们能够从 YOLO v5 格式中恢复正确的注释。这意味着我们已经正确地实现了转换函数。
 
-### 对数据集进行分区
+## 对数据集进行分区
 
 接下来，我们将数据集划分为分别包含 80%、10%和 10%数据的训练集、验证集和测试集。您可以根据自己的方便更改拆分值。
 
@@ -440,12 +451,19 @@ cd ../yolov5
 An example of letter-boxed image
 
 *   `batch`:批量大小
+
 *   `epochs`:训练的时期数
+
 *   `data`:包含数据集信息(图像路径、标签)的数据 YAML 文件
+
 *   `workers`:CPU 工作者的数量
+
 *   `cfg`:模型架构。有四种选择:`yolo5s.yaml`、`yolov5m.yaml`、`yolov5l.yaml`、`yolov5x.yaml`。这些模型的大小和复杂性以升序增加，并且您可以选择适合您的对象检测任务的复杂性的模型。如果您想使用自定义架构，您必须在指定网络架构的`models`文件夹中定义一个`YAML`文件。
+
 *   `weights`:您想要开始训练的预训练重量。如果你想从头开始训练，使用`--weights ' '`
+
 *   `name`:关于培训的各种事情，比如培训日志。训练权重将存储在名为`runs/train/name`的文件夹中
+
 *   `hyp`:描述超参数选择的 YAML 文件。关于如何定义超参数的示例，参见`data/hyp.scratch.yaml`。如果未指定，则使用文件`data/hyp.scratch.yaml`。
 
 ### 数据配置文件
@@ -453,7 +471,9 @@ An example of letter-boxed image
 数据配置`YAML`文件定义了您想要训练模型的数据集的详细信息。必须在数据配置文件中定义以下参数:
 
 1.  `train`、`test`和`val`:训练、测试和验证图像的位置。
+
 2.  `nc`:数据集中类的数量。
+
 3.  `names`:数据集中类的名称。这个列表中的类的索引将被用作代码中类名的标识符。
 
 创建一个名为`road_sign_data.yaml`的新文件，并将其放在`yolov5/data`文件夹中。然后用以下内容填充它。
@@ -481,6 +501,14 @@ YOLO v5 期望在文件夹中找到图像的训练标签，该文件夹的名称
 ### 超参数配置文件
 
 超参数配置文件帮助我们定义神经网络的超参数。我们将使用默认设置`data/hyp.scratch.yaml`。这是它看起来的样子。
+
+
+
+# YOLO v5 训练与推理指南
+
+## 超参数配置
+
+以下为 COCO 数据集从零训练的默认超参数配置，保存在`hyp.scratch.yaml`文件中：
 
 ```py
 # Hyperparameters for COCO training from scratch
@@ -578,17 +606,17 @@ head:
 
 ### 训练模型
 
-我们定义了`train`、`val`、`test`的位置、类的数量(`nc`)以及类的名称。由于数据集很小，并且每张图像没有很多对象，我们从最小的预训练模型`yolo5s`开始，以保持简单并避免过度拟合。我们保持批量`32`，图像尺寸`640`，训练 100 个历元。如果您在将模型放入内存时遇到问题:
+我们定义了`train`、`val`、`test`的位置、类的数量(`nc`)以及类的名称。由于数据集很小，并且每张图像没有很多对象，我们从最小的预训练模型`yolo5s`开始，以保持简单并避免过度拟合。我们保持批量`32`，图像尺寸`640`，训练 100 个历元。如果您在将模型放入内存时遇到问题：
 
-*   使用较小的批量
-*   使用较小的网络
-*   使用较小的图像尺寸
+- 使用较小的批量
+- 使用较小的网络
+- 使用较小的图像尺寸
 
 当然，以上所有情况都可能影响性能。折衷是你必须做出的设计决定。根据具体情况，您可能还想使用更大的 GPU 实例。
 
 我们用`yolo_road_det`这个名字进行训练。tensorboard 训练日志可在`runs/train/yolo_road_det`找到。如果你不能访问 tensorboard 日志，你可以设置一个`wandb`账户，这样日志就会被标绘在你的 [wandb 账户](https://wandb.ai/site)上。
 
-最后，运行培训:
+最后，运行培训：
 
 ```py
 !python train.py --img 640 --cfg yolov5s.yaml --hyp hyp.scratch.yaml --batch 32 --epochs 100 --data road_sign_data.yaml --weights yolov5s.pt --workers 24 --name yolo_road_det
@@ -600,18 +628,18 @@ head:
 
 使用`detect.py`文件有很多方式来运行推理。
 
-`source`标志定义了我们的探测器的来源，可以是:
+`source`标志定义了我们的探测器的来源，可以是：
 
-1.  单一图像
-2.  一个图像文件夹
-3.  录像
-4.  网络摄像头
+1. 单一图像
+2. 一个图像文件夹
+3. 录像
+4. 网络摄像头
 
 ...和各种其他格式。我们想在我们的测试图像上运行它，所以我们将`source`标志设置为`../Road_Sign_Datasimg/test/`。
 
-*   `weights`标志定义了我们想要运行检测器的模型的路径。
-*   `conf` flag 是阈值客观置信度。
-*   `name`标志定义了检测的存储位置。我们将这个标志设置为`yolo_road_det`；因此，检测结果将存储在`runs/detect/yolo_road_det/`中。
+- `weights`标志定义了我们想要运行检测器的模型的路径。
+- `conf` flag 是阈值客观置信度。
+- `name`标志定义了检测的存储位置。我们将这个标志设置为`yolo_road_det`；因此，检测结果将存储在`runs/detect/yolo_road_det/`中。
 
 决定了所有选项后，让我们对测试数据集进行推理。
 
@@ -656,7 +684,7 @@ python detect.py --source 0  # webcam
 !python test.py --weights runs/train/yolo_road_det/weights/best.pt --data road_sign_data.yaml --task test --name yolo_det 
 ```
 
-的输出如下所示:
+的输出如下所示：
 
 ```py
 Fusing layers... 

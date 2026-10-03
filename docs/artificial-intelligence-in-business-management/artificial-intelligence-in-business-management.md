@@ -1,8 +1,10 @@
+
 # 商业管理人工智能
 
-
 **丛书编辑**
+
 Kay Chen Tan，香港理工大学计算系，中国香港
+
 Dacheng Tao，悉尼科技大学，澳大利亚
 
 本丛书出版的书籍聚焦于机器学习的理论与计算基础、先进方法论及实际应用，理想情况下将机器学习当代主题的数学严谨处理与相关算法设计的具体示例及现实世界应用演示相结合。目标读者包括计算机科学、计算机工程、电气工程、数据科学及相关领域的研究学生和研究人员，他们寻求一种便捷的媒介来追踪机器学习在基础、方法和应用方面取得的进展。
@@ -49,6 +51,7 @@ Yu Jin 是一名拥有四年工作经验的人工智能工程师。他喜欢利�
 新加坡，新加坡
 
 Teik Toe Teoh
+
 Yu Jin Goh
 
 # 致谢
@@ -70,6 +73,7 @@ Yu Jin Goh
 ## 人工智能算法
 
 # 第1章
+
 人工智能简介
 
 ## 1.1 引言
@@ -106,6 +110,7 @@ Yu Jin Goh
 人工智能算法通常用于解决图1.2所示的四种不同类型问题中的一种：
 
 **1. 分类**
+
 分类任务用于对输入数据进行分类。算法旨在将数据分类到各种预定义的类别中，这些类别可以是二元的（例如，垃圾邮件与非垃圾邮件）或多类的（例如，狗、猫、鸟、鱼）。
 
 ### 机器学习任务
@@ -115,12 +120,15 @@ Yu Jin Goh
 图 1.2 机器学习任务的类型 [3]
 
 **2. 回归**
+
 回归任务用于预测真实或连续的值，例如年龄和薪水。可以进行进一步分析，以了解因变量将如何受到自变量的影响。
 
 **3. 聚类**
+
 聚类旨在根据数据点之间的相似性将它们分组到特定的组中。它通常是一个无监督学习问题，旨在识别数据中自然出现的模式。
 
 **4. 异常检测**
+
 异常检测旨在通过学习什么是正常的，并将所有偏离正常的事物预测为异常来识别异常。异常可能不会经常发生，因此开发了专门的技术来尝试解决这些任务。
 
 ## 1.2 人工智能的历史
@@ -138,14 +146,17 @@ Yu Jin Goh
 如图1.3所示，人工智能算法通常有3种主要类型。每种类型都有其自身的优点和缺点：
 
 1. **监督学习**
+
 监督学习算法是三种算法中使用最广泛的一种。这些算法旨在从人类标记的数据中学习，以识别数据中所需的模式，从而预测和模仿标签提供者给出的答案。这些算法在学习手头任务方面非常有效，但需要标注者在标注所需的大量数据时付出大量劳动。
 
 2. **无监督学习**
+
 无监督学习算法旨在从无标签的数据中学习，以识别基础数据中自然出现的模式和聚类。此类算法在从数据中揭示自然出现的模式方面非常有效，并且可以轻松使用大量数据，因为它们不需要监督学习中所需的巨大标注工作。然而，可能难以理解呈现的结果，并且可能难以适应特定任务，因为算法不知道我们希望它从基础数据中学习什么。
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_18_0.png)
 
 3. **强化学习**
+
 强化学习算法是使用奖励和惩罚系统开发的。这些算法通过最大化执行某些动作时可获得的奖励，并最小化执行受到惩罚的动作时的惩罚来学习。此类算法在学习那些可能难以定义、人类可能不知道如何实现的任务时非常有效。另一方面，与监督算法相比，它在学习那些提供了答案的任务时效果较差，因为算法还必须测试和探索新的结果。Deep Blue和AlphaGo是强化学习算法的例子。ChatGPT也使用强化学习进行了微调，以进一步改善用户体验。
 
 ## 1.4 本书的组织结构
@@ -160,22 +171,23 @@ Yu Jin Goh
 
 ### 参考文献
 
-1.  upGrad (2020) 人工智能简介：历史、组成部分、优缺点、示例与应用。载于：Medium。https://medium.com/@upGrad/introduction-to-ai-history-components-pros-cons-examples-applications-c626692fcc86。访问于 2023年4月27日
-2.  VectorMine (2023) 免费机器学习矢量插图 – VectorMine。https://vectormine.com/item/machine-learning-illustrated-vector-diagram-with-icons/
-3.  VectorMine (2023) 机器学习任务图形方案经典库存矢量图（免版税）2215598449 | Shutterstock。https://www.shutterstock.com/image-vector/machine-learning-tasks-graphic-scheme-classic-2215598449。访问于 2023年5月13日
-4.  VectorMine (2023) 机器学习算法分类大纲类型库存矢量图（免版税）2220216845 | Shutterstock。https://www.shutterstock.com/image-vector/types-machine-learning-algorithms-classification-outline-2220216845。访问于 2023年5月13日
+1. upGrad (2020) 人工智能简介：历史、组成部分、优缺点、示例与应用。载于：Medium。https://medium.com/@upGrad/introduction-to-ai-history-components-pros-cons-examples-applications-c626692fcc86。访问于 2023年4月27日
+2. VectorMine (2023) 免费机器学习矢量插图 – VectorMine。https://vectormine.com/item/machine-learning-illustrated-vector-diagram-with-icons/
+3. VectorMine (2023) 机器学习任务图形方案经典库存矢量图（免版税）2215598449 | Shutterstock。https://www.shutterstock.com/image-vector/machine-learning-tasks-graphic-scheme-classic-2215598449。访问于 2023年5月13日
+4. VectorMine (2023) 机器学习算法分类大纲类型库存矢量图（免版税）2220216845 | Shutterstock。https://www.shutterstock.com/image-vector/types-machine-learning-algorithms-classification-outline-2220216845。访问于 2023年5月13日
 
 # 第2章
+
 ## 回归
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_20_0.png)
 
 ### 学习成果
 
--   学习并应用使用 `sklearn` 和 `keras` 进行回归任务的基本模型。
--   学习数据处理技术以获得更好的结果。
--   学习如何使用简单的特征选择技术来改进我们的模型。
--   数据清洗以帮助提高模型的均方根误差。
+- 学习并应用使用 `sklearn` 和 `keras` 进行回归任务的基本模型。
+- 学习数据处理技术以获得更好的结果。
+- 学习如何使用简单的特征选择技术来改进我们的模型。
+- 数据清洗以帮助提高模型的均方根误差。
 
 回归旨在寻找变量之间的关系。例如，你可以观察某公司的几名员工，并试图了解他们的薪水如何取决于各种特征，如经验、教育水平、职位、工作所在的城市等等。
 
@@ -186,6 +198,7 @@ Yu Jin Goh
 通常，在回归分析中，你通常会考虑某个感兴趣的现象，并拥有多个观测值。每个观测值有两个或更多特征。基于（至少）其中一个特征依赖于其他特征的假设，你试图在它们之间建立一种关系。
 
 因特征被称为因变量、输出或响应。
+
 自特征被称为自变量、输入或预测变量。
 
 回归问题通常有一个连续且无界的因变量。然而，输入可以是连续的、离散的，甚至是分类数据，如性别、国籍、品牌等。
@@ -252,6 +265,8 @@ df = pd.read_csv("Alumni Giving Regression  (Edited).csv", delimiter="," )
 df.head()
 ```
 
+
+
 | | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|
 | 0 | 24 | 0.42 | 0.16 | 0.59 | 0.81 | 0.08 |
@@ -260,10 +275,9 @@ df.head()
 | 3 | 8 | 0.74 | 0.00 | 0.81 | 0.88 | 0.11 |
 | 4 | 8 | 0.95 | 0.00 | 0.86 | 0.92 | 0.28 |
 
-在 `pandas` 中，处理数值数据非常方便。在建立任何模型之前，最好先查看一些数据集的统计数据，以对数据有一个“感觉”。这里，我们可以简单地调用 `df.describe`，这是 `pandas` `dataframe` 中的一个方法。
+在`pandas`中，处理数值数据非常方便。在建立任何模型之前，最好先查看一些数据集的统计数据，以对数据有一个“感觉”。这里，我们可以简单地调用`df.describe`，这是`pandas` `dataframe`中的一个方法。
 
-```
-python
+```python
 df.describe()
 ```
 
@@ -278,14 +292,13 @@ df.describe()
 | 75% | 20.000000 | 0.460000 | 0.180000 | 0.785000 | 0.910000 | 0.170000 |
 | max | 31.000000 | 0.950000 | 0.310000 | 0.960000 | 0.980000 | 0.410000 |
 
-此外，`pandas` 提供了一个有用的方法来计算两个变量之间的成对相关性。
+此外，`pandas`提供了一个有用的方法来计算两个变量之间的成对相关性。
 
 相关性是指数量（数值）之间的相互关系或关联。在几乎任何业务中，用一个量与其他量的关系来表示该量都非常有帮助。我们之所以关注这一点，是因为业务计划和部门并非孤立存在！例如，当市场部门在广告上花费更多时，销售额可能会增加，或者客户在网站上的平均购买金额可能取决于他或她的特征。通常，相关性是理解这些关系并随后建立更好的业务和统计模型的第一步。
 
 例如：“D”和“E”具有0.93的强相关性，这意味着当D向正方向移动时，E也可能向该方向移动。这里，请注意A和A的相关性为1。当然，A与A是完全相关的。
 
-```
-python
+```python
 corr=df.corr(method ='pearson')
 corr
 ```
@@ -299,13 +312,13 @@ corr
 | E | -0.521985 | 0.376735 | 0.055766 | 0.934396 | 1.000000 | 0.647625 |
 | F | -0.549244 | 0.540427 | -0.175102 | 0.681660 | 0.647625 | 1.000000 |
 
-通常，我们需要测试我们的模型。`train_test_split` 是 `Sklearn` 模型选择中的一个函数，用于将数据数组分割成两个子集，用于训练和测试。
+通常，我们需要测试我们的模型。`train_test_split`是`Sklearn`模型选择中的一个函数，用于将数据数组分割成两个子集，用于训练和测试。
 
-用于训练数据和测试数据。通过此函数，您无需手动划分数据集。您可以使用函数 `train_test_split`，其代码为 `sklearn.model_selection import train_test_split`。默认情况下，Sklearn 的 `train_test_split` 会为两个子集进行随机划分。不过，您也可以为该操作指定一个随机状态。
+用于训练数据和测试数据。通过此函数，您无需手动划分数据集。您可以使用函数`train_test_split`，其代码为`sklearn.model_selection import train_test_split`。默认情况下，Sklearn的`train_test_split`会为两个子集进行随机划分。不过，您也可以为该操作指定一个随机状态。
 
-请注意，我们需要将 X 和 Y 传递给该函数。X 指的是特征，而 Y 指的是数据集的目标值。
+请注意，我们需要将X和Y传递给该函数。X指的是特征，而Y指的是数据集的目标值。
 
-```
+```python
 Y_POSITION = 5
 model_1_features = [i for i in range(0,Y_POSITION)]
 X = df.iloc[:,model_1_features]
@@ -318,26 +331,26 @@ X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.20, random
 
 线性回归是一种基础的预测分析技术，它使用历史数据来预测输出变量。它因其易于理解且能用通俗语言解释而广泛应用于预测建模。
 
-其基本思想是，如果我们能为观测数据拟合一个线性回归模型，那么我们就可以用该模型来预测任何未来的值。例如，假设我们从历史数据中发现，房屋的价格（P）与其大小（S）呈线性关系——实际上，我们发现房屋价格恰好是其大小的90倍。方程将如下所示：P = 90*S。
+其基本思想是，如果我们能为观测数据拟合一个线性回归模型，那么我们就可以用该模型来预测任何未来的值。例如，假设我们从历史数据中发现，房屋的价格（P）与其大小（S）呈线性关系——实际上，我们发现房屋价格恰好是其大小的90倍。方程将如下所示：`P = 90*S`。
 
-有了这个模型，我们就可以预测任何房屋的成本。如果我们有一栋1500平方英尺的房子，我们可以计算出其价格为：P = 90*1500 = $135,000。
+有了这个模型，我们就可以预测任何房屋的成本。如果我们有一栋1500平方英尺的房子，我们可以计算出其价格为：`P = 90*1500 = $135,000`。
 
 线性回归模型中有两种变量：
 
-- 输入或预测变量是帮助预测输出变量值的变量。通常称为 X。
-- 输出变量是我们想要预测的变量。通常称为 Y。
+- 输入或预测变量是帮助预测输出变量值的变量。通常称为X。
+- 输出变量是我们想要预测的变量。通常称为Y。
 
-为了使用线性回归估计 Y，我们假设方程：
+为了使用线性回归估计Y，我们假设方程：
 
 $Y_e = \alpha + \beta X$
 
-其中 $Y_e$ 是基于我们的线性方程对 Y 的估计或预测值。我们的目标是找到参数 $\alpha$ 和 $\beta$ 的统计显著值，以最小化 Y 和 $Y_e$ 之间的差异。如果我们能够确定这两个参数的最佳值，那么我们就得到了最佳拟合线，给定 X 的值，我们就可以用它来预测 $Y$ 的值。那么，我们如何估计 $\alpha$ 和 $\beta$ 呢？我们可以使用一种称为普通最小二乘法的方法。
+其中$Y_e$是基于我们的线性方程对Y的估计或预测值。我们的目标是找到参数$\alpha$和$\beta$的统计显著值，以最小化Y和$Y_e$之间的差异。如果我们能够确定这两个参数的最佳值，那么我们就得到了最佳拟合线，给定X的值，我们就可以用它来预测$Y$的值。那么，我们如何估计$\alpha$和$\beta$呢？我们可以使用一种称为普通最小二乘法的方法。
 
-最小二乘法的目标是找到使 $Y$ 和 $Y_e$ 之间平方差之和最小的 $\alpha$ 和 $\beta$ 值。优化参数 $\alpha$ 和 $\beta$ 将为我们提供如图 2.2 所示的拟合线。
+最小二乘法的目标是找到使$Y$和$Y_e$之间平方差之和最小的$\alpha$和$\beta$值。优化参数$\alpha$和$\beta$将为我们提供如图2.2所示的拟合线。
 
-这里，我们注意到当 E 增加 1 时，我们的 Y 增加 0.175399。同样，当 C 增加 1 时，我们的 Y 减少 0.044160。
+这里，我们注意到当E增加1时，我们的Y增加0.175399。同样，当C增加1时，我们的Y减少0.044160。
 
-```
+```python
 #Model 1 : linear regression
 
 model1 = linear_model.LinearRegression()
@@ -351,7 +364,7 @@ print("Regression Train set: RMSE {}".format(RMSE_train1))
 print("========================================")
 ```
 
-```
+```python
 y_pred1 = model1.predict(X_test)
 RMSE_test1 = mean_squared_error(y_test,y_pred1)
 print("Regression Test set: RMSE {}".format(RMSE_test1))
@@ -364,7 +377,7 @@ for coef, feat in zip(model1.coef_,model_1_features):
 print(coef_dict)
 ```
 
-```
+```python
 Regression
 ========================================
 Regression Train set: RMSE 0.0027616933222892287
@@ -378,15 +391,15 @@ Regression Test set: RMSE 0.0042098240263563754
 
 决策树是通过向数据提出一系列问题来得出估计值，每个问题都缩小了我们可能的取值范围，直到模型足够确信以做出单一预测。问题的顺序及其内容由模型确定。此外，所提的问题都是是非题形式。
 
-这有点难以理解，因为它不是人类自然的思维方式，也许展示这种差异的最佳方式是创建一个真实的决策树。在图 2.3 中，我们可以可视化特征如何通过从根节点开始提出是非题并在各个决策节点进行细化，来为预测目标变量 y 做出贡献。最终获得的结果将是终端节点中找到的值。
+这有点难以理解，因为它不是人类自然的思维方式，也许展示这种差异的最佳方式是创建一个真实的决策树。在图2.3中，我们可以可视化特征如何通过从根节点开始提出是非题并在各个决策节点进行细化，来为预测目标变量y做出贡献。最终获得的结果将是终端节点中找到的值。
 
-进行战略性分裂的决策极大地影响了树的准确性。分类树和回归树的决策标准不同。决策树回归通常使用均方误差（MSE）来决定将一个节点分裂成两个或更多子节点。假设我们正在构建一个二叉树，算法首先会选择一个值并将数据分成两个子集。对于每个子集，它将分别计算 MSE。树会选择产生最小 MSE 值的那个值。
+进行战略性分裂的决策极大地影响了树的准确性。分类树和回归树的决策标准不同。决策树回归通常使用均方误差（MSE）来决定将一个节点分裂成两个或更多子节点。假设我们正在构建一个二叉树，算法首先会选择一个值并将数据分成两个子集。对于每个子集，它将分别计算MSE。树会选择产生最小MSE值的那个值。
 
 让我们更详细地研究决策树回归器是如何执行分裂的。创建树的第一步是创建第一个二元决策：
 
 1. 为了创建一个有效的分裂，我们需要选择一个变量和一个分裂值，使得两个组尽可能不同。
 2. 对于每个变量，对于该变量的每个可能值，看看它是否更好。
-3. 取两个新节点的加权平均值（mse*num_samples）。
+3. 取两个新节点的加权平均值（`mse*num_samples`）。
 
 总结一下，我们现在有：
 
@@ -395,10 +408,10 @@ Regression Test set: RMSE 0.0042098240263563754
 
 决策树回归器的训练将在满足某些停止条件时停止：
 
-1. 当达到请求的限制时（例如：max_depth）
-2. 当你的叶节点只有一个东西时（无法进一步分裂，训练集的 MSE 将为零，但对于任何其他集合都会过拟合——不是一个有用的模型）
+1. 当达到请求的限制时（例如：`max_depth`）
+2. 当你的叶节点只有一个东西时（无法进一步分裂，训练集的MSE将为零，但对于任何其他集合都会过拟合——不是一个有用的模型）
 
-```
+```python
 #Model 2 decision tree
 model2 = tree.DecisionTreeRegressor()
 model2.fit(X_train, y_train)
@@ -406,7 +419,7 @@ print("Decision Tree")
 print("=============================")
 ```
 
-```
+```python
 y_pred_train2 = model2.predict(X_train)
 RMSE_train2 = mean_squared_error(y_train,y_pred_train2)
 print("Decision Tree Train set: RMSE {}".format(RMSE_train2))
@@ -417,7 +430,7 @@ print("Decision Tree Test set: RMSE {}".format(RMSE_test2))
 print("============================")
 ```
 
-```
+```python
 Decision Tree
 ============================
 Decision Tree Train set: RMSE 1.4739259778473743e-36
@@ -437,8 +450,8 @@ Decision Tree Test set: RMSE 0.008496
 
 那么，随机森林如何确保每棵决策树的行为与模型中其他任何树的行为不太相关呢？它使用了以下两种方法：
 
-1.  **Bagging（自助聚合）**——决策树对其训练数据非常敏感——训练集的微小变化可能导致树结构产生显著差异。随机森林利用了这一点，允许每棵决策树从数据集中进行有放回的随机抽样，从而生成不同的树。这个过程被称为Bagging。
-2.  **特征随机性**——在普通的决策树中，当需要分裂一个节点时，我们会考虑所有可能的特征，并选择那个能在左节点和右节点的观测值之间产生最大分离度的特征。相比之下，随机森林中的每棵树只能从一个随机的特征子集中进行选择。这迫使模型中的树产生更多的差异，最终导致树之间的相关性降低，多样性增加。
+1. **Bagging（自助聚合）**——决策树对其训练数据非常敏感——训练集的微小变化可能导致树结构产生显著差异。随机森林利用了这一点，允许每棵决策树从数据集中进行有放回的随机抽样，从而生成不同的树。这个过程被称为Bagging。
+2. **特征随机性**——在普通的决策树中，当需要分裂一个节点时，我们会考虑所有可能的特征，并选择那个能在左节点和右节点的观测值之间产生最大分离度的特征。相比之下，随机森林中的每棵树只能从一个随机的特征子集中进行选择。这迫使模型中的树产生更多的差异，最终导致树之间的相关性降低，多样性增加。
 
 由于随机森林实际上是决策树的集合，这使得该算法在实时预测时速度较慢且效率较低。一般来说，随机森林的训练速度可能很快，但一旦训练完成，进行预测却相当缓慢。这是因为它必须在每棵决策树上运行预测，然后对它们的预测结果取平均值，以生成最终的预测。
 
@@ -460,12 +473,14 @@ print("Random Forest Regressor TestSet: RMSE {}".format(RMSE_test3))
 print("============================")
 ```
 
+```python
 Random Forest Regressor
 ============================
 Random Forest Regressor TrainSet: RMSE 0.0004964972448979589
 ========================================
 Random Forest Regressor TestSet: RMSE 0.004843255999999997
 ========================================
+```
 
 ## 2.4 神经网络
 
@@ -478,6 +493,8 @@ Random Forest Regressor TestSet: RMSE 0.004843255999999997
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_30_0.png)
 
 图2.4 神经网络示例 [4]
+
+
 
 并将所有值求和。得到的值将传递到下一层，直到到达输出层。
 
@@ -516,12 +533,14 @@ print("Neural Network TestSet: RMSE {}".format(RMSE_test5))
 print("========================================")
 ```
 
+```
 Neural Network
 ========================================
 Neural Network TrainSet: RMSE 0.02496122448979592
 ========================================
 Neural Network TestSet: RMSE 0.032824
 ========================================
+```
 
 ## 2.5 提升回归性能
 
@@ -537,7 +556,7 @@ Neural Network TestSet: RMSE 0.032824
 
 图2.6展示了箱线图如何表示正态分布中的值：
 
-如图所示，箱线图是可视化数据集的好方法。现在，让我们尝试使用箱线图来移除异常值。这可以使用pandas数据框轻松实现。但请注意，数据集必须是数值型的才能这样做。
+如图所示，箱线图是可视化数据集的好方法。现在，让我们尝试使用箱线图来移除异常值。这可以使用`pandas`数据框轻松实现。但请注意，数据集必须是数值型的才能这样做。
 
 箱线图代码：
 
@@ -574,13 +593,13 @@ df2.boxplot()
 
 ### 2.5.3 移除缺失值
 
-要删除所有包含NaN值的行，你可以使用：
+要删除所有包含`NaN`值的行，你可以使用：
 
-```
+```python
 df.dropna()
 ```
 
-```
+```python
 df1 = df1.dropna()
 ```
 
@@ -591,22 +610,24 @@ df1 = df1.dropna()
 了解机器学习模型指示的特征重要性可以从多个方面使你受益，例如：
 
 - 1. 通过更好地理解模型的逻辑，你不仅可以验证其正确性，还可以通过只关注重要变量来改进模型。
-- 2. 上述方法可用于变量选择——你可以移除那些不那么显著的x变量，并在更短的训练时间内获得相似或更好的性能。
+
+- 2. 上述方法可用于变量选择——你可以移除那些不那么显著的`x`变量，并在更短的训练时间内获得相似或更好的性能。
+
 - 3. 在某些业务场景中，为了可解释性而牺牲一些准确性是合理的。例如，当银行拒绝贷款申请时，它必须有一个决策依据，这个依据也可以向客户展示。
 
 我们可以使用以下代码获取特征重要性：
 
-```
+```python
 importances = RF.feature_importances_
 ```
 
 然后，我们可以对特征重要性进行排序以进行排名和索引。
 
-```
+```python
 indices = numpy.argsort(importances)[::-1]
 ```
 
-```
+```python
 import numpy
 RF = model3
 importances = RF.feature_importances_
@@ -631,7 +652,7 @@ Feature ranking:
 
 让我们使用前3个特征重新训练另一个模型。在这里，我们训练模型的时间更短，但由于特征减少，RMSE并未受到影响。
 
-```
+```python
 indices_top3 = indices[:3]
 print(indices_top3)
 dataset=df
@@ -646,7 +667,7 @@ Y = dataset.iloc[:,Y_position]
 X_train, X_test, y_train, y_test = train_test_split(X, Y, test_size=0.20, random_state=2020)
 ```
 
-```
+```python
 #模型1：线性回归
 
 model1 = linear_model.LinearRegression()
@@ -677,6 +698,7 @@ Regression Testset: RMSE 0.004341758028139643
 ### 练习
 
 我们将使用此数据集[1]：
+
 https://www.kaggle.com/datasets/ashydv/advertising-dataset
 
 广告数据集包含产品的销售量（以千为单位）以及在电视、广播和报纸上的广告支出（以千美元为单位）。
@@ -685,7 +707,7 @@ https://www.kaggle.com/datasets/ashydv/advertising-dataset
 
 在这里，你可以通过创建、测试和调整各种回归模型的性能，将所学知识付诸实践。
 
-```
+```python
 import pandas as pd
 df = pd.read_csv('advertising.csv')
 df.head()
@@ -702,30 +724,39 @@ df.head()
 ### 参考文献
 
 - 1. Ashish (2019) Advertising dataset. https://www.kaggle.com/datasets/ashydv/advertising-dataset
+
 - 2. Galarnyk M (2019) Understanding boxplots - KDnuggets. In: KDnuggets. https://www.kdnuggets.com/understanding-boxplots.html. Accessed 27 Apr 2023
+
 - 3. Nicholson C (2023) Decision tree. In: Pathmind. http://wiki.pathmind.com/decision-tree. Accessed 27 Apr 2023
+
 - 4. Stanford University (2013) Unsupervised feature learning and deep learning tutorial. In: Unsupervised Feature Learning and Deep Learning Tutorial. http://ufldl.stanford.edu/tutorial/supervised/MultiLayerNeuralNetworks/. Accessed 27 Apr 2023
+
 - 5. Vigen T (2013) Spurious correlations. In: Spurious Correlations. http://tylervigen.com/spurious-correlations. Accessed 27 Apr 2023
 
 # 第3章
+
 ## 分类
 
 学习成果
 
 - 了解分类与回归的区别。能够区分分类和回归问题。
-- 学习并应用使用sklearn和keras进行分类任务的基本模型。
+
+- 学习并应用使用`sklearn`和`keras`进行分类任务的基本模型。
+
 - 学习数据处理技术以获得更好的分类结果。
 
 我们之前学习了回归。现在，让我们来看看分类。从根本上说，分类是关于预测标签，而回归是关于预测数量。
 
-分类预测建模是近似一个从输入变量（X）到离散输出变量（y）的映射函数（f）的任务。输出变量通常被称为标签或类别。映射函数预测给定观测值的类别或类别。
+分类预测建模是近似一个从输入变量（`X`）到离散输出变量（`y`）的映射函数（`f`）的任务。输出变量通常被称为标签或类别。映射函数预测给定观测值的类别或类别。
 
 例如，一封电子邮件文本可以被分类为属于两个类别之一：“垃圾邮件”和“非垃圾邮件”。分类可以具有实值或离散输入变量。
 
 以下是不同类型的分类问题：
 
 - 具有两个类别的问题通常称为二类或二元分类问题。
+
 - 具有两个以上类别的问题通常称为多类分类问题。
+
 - 一个样本被分配多个类别的问题称为多标签分类问题。
 
 分类模型通常预测一个连续值作为给定样本属于每个输出类别的概率。这些概率可以被解释为给定样本属于每个类别的可能性或置信度。预测概率可以通过选择具有最高概率的类别标签转换为类别值。
@@ -750,13 +781,13 @@ accuracy = 60%
 
 你可以从这个链接获取数据集 https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%20%28Edited%29.csv?dl=0
 
-此外，你可以在google colab中运行以下代码来下载数据集：
+此外，你可以在`google colab`中运行以下代码来下载数据集：
 
 ```
 !wget https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%20%28Edited%29.csv?dl=0 -O --quiet "Diabetes (Edited).csv"
 ```
 
-```
+```python
 from keras.models import Sequential
 from keras.layers import Dense, Dropout
 from sklearn.metrics import classification_report, confusion_matrix
@@ -770,11 +801,13 @@ import pandas as pd
 import csv
 ```
 
-使用TensorFlow后端。
+使用`TensorFlow`后端。
 
 首先，我们将处理数据预处理。对于数值数据，通常我们通过缩放来进行预处理。在我们的示例中，我们应用了标准缩放器，这是一种流行的预处理技术。
 
 标准化是一种通过移除每个特征的均值来使数据中心化，然后通过除以（非常量）特征的标准差来进行缩放的变换。数据标准化后，均值将为零，标准差为一。
+
+
 
 标准化可以显著提升模型的性能。例如，学习算法目标函数中使用的许多元素都假设所有特征都以零为中心，并且具有相同数量级的方差。如果某个特征的方差比其他特征大几个数量级，它可能会主导目标函数，导致估计器无法像预期那样从其他特征中正确学习。
 
@@ -867,17 +900,19 @@ cm_test = confusion_matrix(y_test,y_pred)
 ```
 
 我们根据`y_test`和`y_pred`创建一个混淆矩阵。那么，什么是混淆矩阵？
+
 混淆矩阵是一个N x N的矩阵，用于评估分类模型的性能，其中N是目标类别的数量。该矩阵将实际目标值与机器学习模型预测的值进行比较。这让我们全面了解分类模型的性能以及它正在犯哪些类型的错误：
 
--   期望值沿侧边：矩阵的每一行对应一个预测类别。
--   预测值横跨顶部：矩阵的每一列对应一个实际类别。
+- 期望值沿侧边：矩阵的每一行对应一个预测类别。
+- 预测值横跨顶部：矩阵的每一列对应一个实际类别。
 
 ```
 acc_test = (cm_test[0,0] + cm_test[1,1]) / sum(sum(cm_test))
 ```
 
 最后，这段代码为我们计算准确率。准确率是正确预测的数据点数量占所有数据点数量的比例。更正式地，它被定义为真正例和真负例的数量除以真正例、真负例、假正例和假负例的数量之和。这些值是混淆矩阵的输出。
-这里，我们假设这是一个二分类问题。对于多分类问题，我强烈建议使用sklearn的准确率函数进行计算。
+
+这里，我们假设这是一个二分类问题。对于多分类问题，我强烈建议使用`sklearn`的准确率函数进行计算。
 
 ```
 def train_and_predict_using_model(model_name= " ", model=None):
@@ -902,10 +937,14 @@ def train_and_predict_using_model(model_name= " ", model=None):
 ## 3.1 逻辑回归
 
 为什么不使用线性回归？
+
 假设我们有一些肿瘤大小恶性度数据，其值由绘制的X表示。作为一个分类问题，绘图显示所有值都落在0和1之间。从图中我们可以看到，将最佳回归线拟合并将阈值设置为0.5可以很好地对我们的数据进行分类[2]。如图3.1所示，我们能够在x轴上选择一个点，其左侧的所有数字为负，右侧的数字为正。
+
 然而，如果数据中存在异常值，情况就会开始变得混乱。在图3.2中，我们说明了如果存在多个肿瘤大小为14厘米的异常值会发生什么。
+
 在上面的例子中，如果我们保持原始阈值0.5，找到的最佳回归线将不足以帮助区分这两个类别。它会将一些正类样本插入到负类中。最初用于区分恶性肿瘤和良性肿瘤的决策边界将导致错误分类。当存在异常值时，以这种方式使用线性回归可能会导致结果偏差。因此，对于分类任务，我们通常采用逻辑回归。
-如前所述，逻辑回归采用sigmoid函数，该函数在分类任务中对异常值更具抵抗力。逻辑函数是一个sigmoid函数，它接受零到一之间的任何实数值，并用于
+
+如前所述，逻辑回归采用`sigmoid`函数，该函数在分类任务中对异常值更具抵抗力。逻辑函数是一个`sigmoid`函数，它接受零到一之间的任何实数值，并用于
 
 ## 3.1 逻辑回归
 
@@ -1032,9 +1071,11 @@ rf_clf = RandomForestClassifier(n_estimators=100, max_depth=2, random_state=0)
 train_and_predict_using_model('Random Forest Classifier', rf_clf)
 ```
 
+
+
+# Decision Tree Classifier
+
 ```
-Decision Tree Classifier
-====================================
 Training confusion matrix:
 [[274  31]
  [ 62  93]]
@@ -1044,9 +1085,11 @@ TrainSet: Accuracy 79.78%
  [ 53  60]]
 Testset: Accuracy 75.32%
 ====================================
+```
 
-Random Forest Classifier
-====================================
+# Random Forest Classifier
+
+```
 Training confusion matrix:
 [[290  15]
  [ 96  59]]
@@ -1060,13 +1103,13 @@ Testset: Accuracy 70.45%
 
 ## 3.3 神经网络
 
-在本节中，我们将介绍神经网络。与逻辑回归类似，我们需要将输出从负无穷到正无穷映射到0到1之间。这里，我们将需要添加一个带有sigmoid激活函数的Dense层。对于多分类问题，我们应该使用softmax激活函数。
+在本节中，我们将介绍神经网络。与逻辑回归类似，我们需要将输出从负无穷到正无穷映射到0到1之间。这里，我们将需要添加一个带有`sigmoid`激活函数的`Dense`层。对于多分类问题，我们应该使用`softmax`激活函数。
 
 ```python
 model.add(Dense(1, activation='sigmoid'))
 ```
 
-这里，我们添加了最后一个映射到sigmoid函数的层。注意，这一层有1个神经元，因为我们希望得到1个预测值。对于多分类问题，这可能不同，我们应该始终查阅文档。
+这里，我们添加了最后一个映射到`sigmoid`函数的层。注意，这一层有1个神经元，因为我们希望得到1个预测值。对于多分类问题，这可能不同，我们应该始终查阅文档。
 
 ```python
 model.compile(loss='binary_crossentropy', optimizer='Adamax', metrics=['accuracy'])
@@ -1123,7 +1166,7 @@ Neural Network on testset confusion matrix
 Neural Network on TestSet: Accuracy 68.83%
 ```
 
-从上面可以看出，训练准确率为71%，这可能是欠拟合的情况。欠拟合发生在我们的训练模型过于简单，无法捕捉底层数据分布的复杂性时。为了改进我们的模型，我们可以增加神经元/层数或增加训练的epoch数。
+从上面可以看出，训练准确率为71%，这可能是欠拟合的情况。欠拟合发生在我们的训练模型过于简单，无法捕捉底层数据分布的复杂性时。为了改进我们的模型，我们可以增加神经元/层数或增加训练的`epoch`数。
 
 ```python
 #Neural network
@@ -1173,15 +1216,20 @@ accuracy: 99.57%
 ```
 
 神经网络在测试集上的混淆矩阵
+
+```
 [[152  43]
  [ 43  70]]
+```
+
 神经网络在测试集上的准确率：72.08%
 
-目前，我们在训练集上的准确率已达到99%。然而，测试集的准确率仍然较低。这可能是因为测试数据集与训练数据集存在差异，或者是由于过拟合。对于过拟合问题，我们将探讨一些正则化技术。目前，添加Dropout层并减少训练轮次就能取得不错的效果。
+目前，我们在训练集上的准确率已达到99%。然而，测试集的准确率仍然较低。这可能是因为测试数据集与训练数据集存在差异，或者是由于过拟合。对于过拟合问题，我们将探讨一些正则化技术。目前，添加`Dropout`层并减少训练轮次就能取得不错的效果。
 
 ## 3.4 支持向量机
 
 支持向量机是一种广泛使用的机器学习算法，常用于分类任务，但有时也用于回归和异常检测任务。支持向量机算法旨在多维空间中找到一个合适的超平面，将数据分为两个不同的类别。
+
 然而，有许多可能的超平面都符合上述标准。因此，支持向量机算法不是简单地选择一个合适的超平面，而是选择最佳的超平面。这是通过找到一个能最大化两个类别之间距离的超平面来实现的。决定这个超平面位置的数据点被称为支持向量，它们位于最靠近最终超平面的位置。
 
 ```python
@@ -1214,11 +1262,12 @@ Testset: Accuracy 74.03%
 对于SVM，以下是一些需要注意的重要参数：
 
 **核函数**
+
 核函数通常将数据进行变换，使得非线性决策面在更高维度的空间中被转换为线性决策面。一些可能的核函数如下：
 
-- 径向基函数 (rbf)
+- 径向基函数 (`rbf`)
 - 多项式核
-- Sigmoid核
+- `Sigmoid`核
 
 图3.5展示了径向基函数核的使用示例。径向基函数核通过计算与训练集中数据的点积和平方，将数据映射到更高维度的空间。映射到这个更高维度的空间后，我们就可以应用SVM进行最终的线性分类。
 
@@ -1309,7 +1358,8 @@ Testset: Accuracy 74.03%
 
 朴素贝叶斯模型易于构建，对于非常大的数据集特别有用。除了简单性之外，众所周知，朴素贝叶斯甚至能超越高度复杂的分类方法。
 
-贝叶斯定理提供了一种从P(c)、P(x)和P(x|c)计算后验概率P(c|x)的方法，如下方公式所示：
+贝叶斯定理提供了一种从`P(c)`、`P(x)`和`P(x|c)`计算后验概率`P(c|x)`的方法，如下方公式所示：
+
 $P(c|x) = \frac{P(x|c)P(c)}{P(x)}$
 
 ```python
@@ -1352,6 +1402,8 @@ model prior [0.105 0.895] close to your defined prior of [0.1, 0.9]
 ```
 
 ## 3.6 提升分类性能
+
+
 
 类似于我们在回归任务中利用特征重要性的方式，我们也可以将特征重要性应用于分类任务。
 
@@ -1442,174 +1494,303 @@ print(cm2_train)
 acc_train2 = (cm2_train[0,0] + cm2_train[1,1]) / sum(sum(cm2_train))
 ```
 
+```python
 print("决策树训练集：准确率 %.2f%%" % (acc_train2*100))
+
 print("=============================")
+
 y_pred2 = clf.predict(scaled_X_test)
+
 cm2 = confusion_matrix(y_test,y_pred2)
+
 acc2 = (cm2[0,0] + cm2[1,1]) / sum(sum(cm2))
+
 print(cm2)
+
 print("决策树测试集：准确率 %.2f%%" % (acc2*100))
+
 print("=============================")
+
 print("=============================")
+
 print("=============================")
 
 #模型3 随机森林
+
 model3 = RandomForestClassifier(n_estimators=100, max_depth=2,random_state=0)
+
 model3.fit(scaled_X_train, y_train)
+
 y_predicted3 = model3.predict(scaled_X_test)
 
 y_pred_train3 = model3.predict(scaled_X_train)
+
 cm3_train = confusion_matrix(y_train,y_pred_train3)
+
 print("随机森林")
+
 print("=============================")
+
 print(cm3_train)
+
 acc_train3 = (cm3_train[0,0] + cm3_train[1,1]) / sum(sum(cm3_train))
+
 print("随机森林训练集：准确率 %.2f%%" % (acc_train3*100))
+
 print("=============================")
+
 y_pred3 = model3.predict(scaled_X_test)
+
 cm_test3 = confusion_matrix(y_test,y_pred3)
+
 print(cm_test3)
+
 acc_test3 = (cm_test3[0,0] + cm_test3[1,1]) / sum(sum(cm_test3))
+
 print("随机森林测试集：准确率 %.2f%%" % (acc_test3*100))
+
 print("=============================")
+
 print("=============================")
+
 print("=============================")
 
 #模型4：XGBoost
 
 print("Xgboost")
+
 print("============================")
 
 model4 = GradientBoostingClassifier(random_state=0)
+
 model4.fit(scaled_X_train, y_train)
+
 y_pred_train4 = model4.predict(scaled_X_train)
+
 cm4_train = confusion_matrix(y_train,y_pred_train4)
+
 print(cm4_train)
+
 acc_train4 = (cm4_train[0,0] + cm4_train[1,1]) / sum(sum(cm4_train))
+
 print("Xgboost训练集：准确率 %.2f%%" % (acc_train4*100))
+
 predictions = model4.predict(scaled_X_test)
+
 y_pred4 = (predictions > 0.5)
+
 y_pred4 =y_pred4*1 #转换为0,1而不是True/False
+
 cm4 = confusion_matrix(y_test, y_pred4)
+
 print("============================")
+
 print("Xgboost在测试集上的混淆矩阵")
+
 print(cm4)
+
 acc4 = (cm4[0,0] + cm4[1,1]) / sum(sum(cm4))
+
 print("Xgboost在测试集上：准确率 %.2f%%" % (acc4*100))
+
 print("============================")
 
 #模型5：神经网络
+
 model = Sequential()
+
 model.add(Dense(10, input_dim=TOP_N_FEATURE, activation='relu'))
+
 #model.add(Dense(10, activation='relu'))
+
 #model.add(Dropout(0.2))
+
 model.add(Dense(1, activation='sigmoid'))
+
 # 编译模型
+
 # https://www.tensorflow.org/guide/keras/train_and_evaluate
 
 model.compile(loss='binary_crossentropy', optimizer='Adamax', metrics=['accuracy'])
 
 # 训练模型
+
 model.fit(X_train, y_train, epochs=100, batch_size=5, verbose=0)
+
 # 评估模型
+
 scores = model.evaluate(X_train, y_train)
+
 #print(scores)
+
 print("神经网络训练集：\n%s: %.2f%%" % (model.metrics_names[1], scores[1]*100))
 
 predictions5 = model.predict(X_test)
+
 #print(predictions)
+
 #print('predictions shape:', predictions.shape)
 
 y_pred5 = (predictions5 > 0.5)
+
 y_pred5 = y_pred5*1 #转换为0,1而不是True False
+
 cm5 = confusion_matrix(y_test, y_pred5)
+
 print("==================================")
+
 print("==================================")
+
 print("神经网络在测试集上的混淆矩阵")
+
 print(cm5)
 
 ### 从混淆矩阵获取准确率
-### 位置0,0和1,1是正确的预测
-acc5 = (cm5[0,0] + cm5[1,1]) / sum(sum(cm5))
-print("神经网络在测试集上：准确率 %.2f%%" % (acc5*100))
 
+### 位置0,0和1,1是正确的预测
+
+acc5 = (cm5[0,0] + cm5[1,1]) / sum(sum(cm5))
+
+print("神经网络在测试集上：准确率 %.2f%%" % (acc5*100))
+```
+
+```
 [1 7 0]
+
 回归
+
 ==================================
+
 [[361  46]
+
  [105 102]]
+
 回归训练集：准确率 75.41%
+
 ==================================
+
 [[82 11]
+
  [30 31]]
+
 回归测试集：准确率 73.38%
+
 ==================================
+
 ==================================
+
 ==================================
+
 决策树
+
 ========================================
+
 [[407   0]
+
  [  0 207]]
+
 决策树训练集：准确率 100.00%
+
 ========================================
+
 [[68 25]
+
  [32 29]]
+
 决策树测试集：准确率 62.99%
+
 ========================================
+
 ========================================
+
 ========================================
+
 随机森林
+
 ========================================
+
 [[377  30]
+
  [128  79]]
+
 随机森林训练集：准确率 74.27%
+
 ========================================
+
 [[87  6]
+
  [40 21]]
+
 随机森林测试集：准确率 70.13%
+
 ========================================
+
 ==================================
+
 ==================================
+
 Xgboost
+
 ========================================
+
 [[389  18]
+
  [ 58 149]]
+
 Xgboost训练集：准确率 87.62%
+
 ========================================
+
 Xgboost在测试集上的混淆矩阵
+
 [[80 13]
+
  [29 32]]
+
 Xgboost在测试集上：准确率 72.73%
+
 ========================================
+
 20/20 [==============================] - 0s 1ms/step - loss: 0.5480 - accuracy: 0.7671
+
 神经网络训练集：
+
 accuracy: 76.71%
+
 ========================================
+
 ========================================
+
 神经网络在测试集上的混淆矩阵
+
 [[81 12]
+
 [29 32]]
+
 神经网络在测试集上：准确率 73.38%
+```
 
 ### 练习
 
 我们将使用此数据集[1]：
+
 https://www.kaggle.com/datasets/yasserh/titanic-dataset
+
 泰坦尼克号数据集包含泰坦尼克号上乘客的详细信息，以及他们是否在沉船中幸存。以下是所用变量的描述：
 
 | 变量 | 定义 | 关键值 |
 | :--- | :--- | :--- |
-| Survived | 乘客是否幸存 | 0 = 否，1 = 是 |
-| Pclass | 乘客等级 | 1 = 一等舱，2 = 二等舱，3 = 三等舱 |
-| Name | 乘客姓名 | 文本 |
-| Sex | 乘客性别 | 男性或女性 |
-| Age | 年龄（岁） | 数值型 |
-| SibSp | 泰坦尼克号上的兄弟姐妹/配偶数量 | 数值型 |
-| Parch | 泰坦尼克号上的父母/子女数量 | 数值型 |
-| Ticket | 船票号码 | 文本 |
-| Fare | 乘客票价 | 数值型 |
-| Cabin | 船舱号码 | 文本 |
-| Embarked | 登船港口 | C = 瑟堡，Q = 皇后镇，S = 南安普顿 |
+| `Survived` | 乘客是否幸存 | 0 = 否，1 = 是 |
+| `Pclass` | 乘客等级 | 1 = 一等舱，2 = 二等舱，3 = 三等舱 |
+| `Name` | 乘客姓名 | 文本 |
+| `Sex` | 乘客性别 | 男性或女性 |
+| `Age` | 年龄（岁） | 数值型 |
+| `SibSp` | 泰坦尼克号上的兄弟姐妹/配偶数量 | 数值型 |
+| `Parch` | 泰坦尼克号上的父母/子女数量 | 数值型 |
+| `Ticket` | 船票号码 | 文本 |
+| `Fare` | 乘客票价 | 数值型 |
+| `Cabin` | 船舱号码 | 文本 |
+| `Embarked` | 登船港口 | C = 瑟堡，Q = 皇后镇，S = 南安普顿 |
 
 在这个练习中，尝试预测每位乘客是否幸存。在这里，你可以将所学知识付诸实践。尝试：
 
@@ -1623,35 +1804,27 @@ df = pd.read_csv('Titanic-Dataset.csv')
 df.head()
 ```
 
-| PassengerId | Survived | Pclass | Name | Sex | Age | SibSp | Parch | Ticket | Fare | Cabin | Embarked |
+| `PassengerId` | `Survived` | `Pclass` | `Name` | `Sex` | `Age` | `SibSp` | `Parch` | `Ticket` | `Fare` | `Cabin` | `Embarked` |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | 0 | 3 | Braund, Mr. Owen Harris | male | 22.0 | 1 | 0 | A/5 21171 | 7.2500 | NaN | S |
-| 2 | 1 | 1 | Cumings, Mrs. John Bradley (Florence Briggs Th...) | female | 38.0 | 1 | 0 | PC 17599 | 71.2833 | C85 | C |
-| 3 | 1 | 3 | Heikkinen, Miss. Laina | female | 26.0 | 0 | 0 | STON/O2. 3101282 | 7.9250 | NaN | S |
-| 4 | 1 | 1 | Futrelle, Mrs. Jacques Heath (Lily May Peel) | female | 35.0 | 1 | 0 | 113803 | 53.1000 | C123 | S |
-| 5 | 0 | 3 | Allen, Mr. William Henry | male | 35.0 | 0 | 0 | 373450 | 8.0500 | NaN | S |
 
-### 参考文献
 
-1. M Yasser H (2021) Titanic dataset. https://www.kaggle.com/datasets/yasserh/titanic-dataset
-2. Singh S (2020) Logistic Regression Algorithm Using Data Mining WEKA TOOL. https://medium.com/@singhsiddharth.1998/logistic-regression-algorithm-using-data-mining-weka-tool-d1c88cad7c97. Accessed 27 Apr 2023
 
-# 第四章
-聚类
+# 第四章 聚类
 
-**学习成果**
+## 学习成果
 
 - 理解监督算法和无监督算法之间的区别。
-- 学习并应用K-means算法进行聚类任务，使用scikit-learn库。
+- 学习并应用`K-means`算法进行聚类任务，使用`scikit-learn`库。
 - 学习肘部法则以选择合适的聚类数量。
 
 ## 4.1 聚类简介
 
-聚类是将总体或数据点划分为若干组的任务，使得同一组内的数据点彼此之间更相似，而与其他组的数据点不相似。聚类是一种无监督算法的形式。这意味着，与分类或回归不同，聚类不需要带有真实标签的数据。这类算法能够发现未被明确标记的组别，并识别数据集中可能出现的潜在模式。在图4.1中，我们可以看到一个数据被分成3个不同簇的例子。最简单但有效的聚类算法之一是K-means算法。
+聚类是将总体或数据点划分为若干组的任务，使得同一组内的数据点彼此之间更相似，而与其他组的数据点不相似。聚类是一种无监督算法的形式。这意味着，与分类或回归不同，聚类不需要带有真实标签的数据。这类算法能够发现未被明确标记的组别，并识别数据集中可能出现的潜在模式。在图4.1中，我们可以看到一个数据被分成3个不同簇的例子。最简单但有效的聚类算法之一是`K-means`算法。
 
 ## 4.2 K-means
 
-K-means用于多种场景[1]，例如：
+`K-means`用于多种场景[1]，例如：
 
 - 客户画像
 - 市场细分
@@ -1659,23 +1832,23 @@ K-means用于多种场景[1]，例如：
 
 ## 4.3 肘部法则
 
-K-means算法通过尝试将样本分离成具有相等方差的n组来进行聚类，最小化一个被称为惯性或组内平方和的标准。K-means算法旨在选择使惯性或组内平方和标准最小化的质心：
+`K-means`算法通过尝试将样本分离成具有相等方差的`n`组来进行聚类，最小化一个被称为惯性或组内平方和的标准。`K-means`算法旨在选择使惯性或组内平方和标准最小化的质心：
 
 $$\sum_{i=0}^{n} \min_{\mu_j \in C} (||x_i - \mu_j||)^2$$
 
-K-means算法的过程如下：
+`K-means`算法的过程如下：
 
-1.  询问用户希望有多少个聚类（例如，$k = 5$）。
-2.  随机猜测$k$个聚类中心的位置。
-3.  每个数据点根据平方和标准确定它最接近哪个中心。（因此每个中心“拥有”一组数据点。）
-4.  通过最小化平方和标准来重新定位$k$个聚类中心的位置。这可以通过将新位置设置为聚类中所有点的平均值来实现。
-5.  重复步骤3和4，直到所有聚类中没有新的数据点被添加或移除，或者达到预定义的最大迭代次数。
+1. 询问用户希望有多少个聚类（例如，`k = 5`）。
+2. 随机猜测`k`个聚类中心的位置。
+3. 每个数据点根据平方和标准确定它最接近哪个中心。（因此每个中心“拥有”一组数据点。）
+4. 通过最小化平方和标准来重新定位`k`个聚类中心的位置。这可以通过将新位置设置为聚类中所有点的平均值来实现。
+5. 重复步骤3和4，直到所有聚类中没有新的数据点被添加或移除，或者达到预定义的最大迭代次数。
 
 随着时间的推移，与每个聚类的关联将稳定并收敛到一个稳定的解决方案。图4.2显示了聚类关联在每次迭代中的进展过程。
 
-正如你在K-means算法的第一步中看到的，用户必须指定算法要使用的聚类数量。我们可以通过尝试不同K值的K-means，并使用如图4.3所示的肘部法则直观地选择K值来实现这一点。我们希望平方和误差较小；然而，随着k值的增加，平方和误差往往趋向于0。平方和会随着k的增加而趋向于0，因为当k等于数据点的数量时，每个数据点就是它自己的聚类，它与聚类中心之间将没有误差。
+正如你在`K-means`算法的第一步中看到的，用户必须指定算法要使用的聚类数量。我们可以通过尝试不同`K`值的`K-means`，并使用如图4.3所示的肘部法则直观地选择`K`值来实现这一点。我们希望平方和误差较小；然而，随着`k`值的增加，平方和误差往往趋向于0。平方和会随着`k`的增加而趋向于0，因为当`k`等于数据点的数量时，每个数据点就是它自己的聚类，它与聚类中心之间将没有误差。
 
-以下代码示例展示了K-means算法和图4.3中的肘部可视化，使用了可从[3]获取的鸢尾花数据集：https://www.kaggle.com/uciml/iris
+以下代码示例展示了`K-means`算法和图4.3中的肘部可视化，使用了可从[3]获取的鸢尾花数据集：`https://www.kaggle.com/uciml/iris`
 
 ```python
 import numpy as np
@@ -1757,10 +1930,12 @@ visualizer.show()
 
 ### 练习
 
-我们将使用这个数据集[4]：
-https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering
+我们将使用这个数据集[4]：`https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering`
+
 该葡萄酒数据集包含了在意大利同一地区种植的葡萄酒的化学分析结果，但可能来自不同的栽培品种。分析确定了葡萄酒品种中存在的13种化合物的数量。为了便于进行无监督分类问题，已移除了葡萄酒所属品种的信息。
+
 在这个练习中，尝试将数据聚类成不同的葡萄酒类型。
+
 在这里，你可以将所学付诸实践。尝试：
 
 - 使用本章涵盖的聚类技术对数据集进行聚类。
@@ -1798,30 +1973,29 @@ df.head()
 
 ### 参考文献
 
-1.  Madushan D (2017) K-means聚类简介。见：Medium。https://medium.com/@dilekamadushan/introduction-to-k-means-clustering-7c0ebc997e00。访问于2023年4月27日
-2.  Perera A (2017) 通过肘部法则使用数学方法与图形方法寻找k-means的最佳聚类数。https://www.linkedin.com/pulse/finding-optimal-number-clusters-k-means-through-elbow-asanka-perera
-3.  UCIML (2016) 鸢尾花物种。见：Kaggle。https://www.kaggle.com/uciml/iris。访问于2023年4月27日
-4.  Wang H (2020) 用于聚类的葡萄酒数据集。https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering
+1. Madushan D (2017) K-means聚类简介。见：Medium。`https://medium.com/@dilekamadushan/introduction-to-k-means-clustering-7c0ebc997e00`。访问于2023年4月27日
+2. Perera A (2017) 通过肘部法则使用数学方法与图形方法寻找k-means的最佳聚类数。`https://www.linkedin.com/pulse/finding-optimal-number-clusters-k-means-through-elbow-asanka-perera`
+3. UCIML (2016) 鸢尾花物种。见：Kaggle。`https://www.kaggle.com/uciml/iris`。访问于2023年4月27日
+4. Wang H (2020) 用于聚类的葡萄酒数据集。`https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering`
 
-# 第5章
-时间序列
+# 第5章 时间序列
 
-学习成果：
+## 学习成果
 
 - 理解什么是平稳性以及如何检验它。
 - 理解水平、趋势和季节性等概念。
 - 学习使用简单、双重和三重指数平滑对时间序列数据进行建模。
 - 理解自回归模型和移动平均模型之间的区别。
-- 了解SARIMA模型。
+- 了解`SARIMA`模型。
 - 了解异方差性以及如何预测时间序列数据的波动性。
 
-# 5.1 时间序列简介
+## 5.1 时间序列简介
 
 时间序列是按时间顺序排列的数据点集合。通常，经过清理的时间序列数据还确保任何两个连续数据点之间具有固定的、定义好的时间间隔。我们进行时间序列分析是为了从时间序列数据中揭示潜在模式并发现有用的见解。时间序列数据分析在金融、制药、社交媒体、在线服务提供商、研究以及许多其他业务等多个行业中变得越来越重要。
+
 在本章中，我们将涵盖各种形式的时间序列分析，并演示如何对单变量时间序列问题进行建模。
 
-我们将使用的数据集来自AirPassengers数据集，可以通过此链接[6]获取：
-https://www.kaggle.com/datasets/rakannimer/air-passengers
+我们将使用的数据集来自`AirPassengers`数据集，可以通过此链接[6]获取：`https://www.kaggle.com/datasets/rakannimer/air-passengers`
 
 ```python
 import pandas as pd
@@ -1883,7 +2057,7 @@ test.plot()
 
 图5.1 趋势类型 [5]
 
-我们可以使用迪基-富勒检验来检验平稳性，如果p值 > 0.05 => 非平稳 => 需要使用趋势和季节性。
+我们可以使用迪基-富勒检验来检验平稳性，如果`p`值 > 0.05 => 非平稳 => 需要使用趋势和季节性。
 
 ```python
 from statsmodels.tsa.stattools import adfuller
@@ -1896,15 +2070,20 @@ print(dicky[1])
 0.9918802434376408
 ```
 
-在这种情况下，数据的p值 > 0.05，因此，它不是平稳的。
+在这种情况下，数据的`p`值 > 0.05，因此，它不是平稳的。
 
 ## 5.3 水平、趋势和季节性
 
 水平：序列的平均值。
+
 趋势：序列中递增或递减的值。
+
 季节性：序列中重复出现的短期周期。
+
 噪声：序列中的随机波动。
+
 趋势和季节性都可以是加法或乘法的，如图5.2所示。
+
 我们可以使用加法模型将时间序列分解为其各个组成部分，如下所示。
 
 ```python
@@ -1941,28 +2120,7 @@ plt.show()
 
 类似地，我们也可以使用乘法模型来分解时间序列。
 
-```python
-decomposition = seasonal_decompose(train, model='multiplicative', period=12)
-trend = decomposition.trend.dropna()
-seasonal=decomposition.seasonal.dropna()
-residual=decomposition.resid.dropna()
 
-decomposition.plot()
-plt.show()
-```
-
-![](img/7fe4c7494eebae2dfeaabc0a979afc60_80_0.png)
-
-并通过将各元素相乘来重新组合它。
-
-```python
-series = trend*seasonal*residual
-plt.plot(series, linewidth=5)
-plt.plot(train)
-plt.show()
-```
-
-![](img/7fe4c7494eebae2dfeaabc0a979afc60_80_1.png)
 
 ## 5.4 指数平滑
 
@@ -1972,13 +2130,13 @@ plt.show()
 
 该模型只包含一个水平分量。
 
-$\hat{y}_t = \alpha \cdot y_{t-1} + (1 - \alpha) \cdot \hat{y}_{t-1}$
+`$\hat{y}_t = \alpha \cdot y_{t-1} + (1 - \alpha) \cdot \hat{y}_{t-1}$`
 
-当前水平等同于先前水平和当前在时间$t$观测到的值的混合。Alpha是赋予当前观测值的权重，称为平滑常数。
+当前水平等同于先前水平和当前在时间`t`观测到的值的混合。`Alpha`是赋予当前观测值的权重，称为平滑常数。
 
-当Alpha等于1时，预测值仅依赖于最近的观测值。
+当`Alpha`等于1时，预测值仅依赖于最近的观测值。
 
-当Alpha等于0时，预测值仅依赖于过去的值，其中l0 = x0。
+当`Alpha`等于0时，预测值仅依赖于过去的值，其中`l0 = x0`。
 
 使用简单指数平滑，让我们预测整个测试期。
 
@@ -2019,13 +2177,13 @@ $$b_t = \beta(\ell_t - \ell_{t-1}) + (1 - \beta)(b_{t-1})$$
 $$\hat{y}_{t+1} = \ell_t + b_t$$
 ```
 
-趋势等同于先前趋势值和时间$t$水平变化的混合。Beta是赋予水平变化的权重，是另一个平滑常数。
+趋势等同于先前趋势值和时间`t`水平变化的混合。`Beta`是赋予水平变化的权重，是另一个平滑常数。
 
-请注意，水平的方程已经过调整，以包含在$t-1$的趋势预测。
+请注意，水平的方程已经过调整，以包含在`t-1`的趋势预测。
 
-当Beta等于1时，预测值仅依赖于最近的水平值差异。
+当`Beta`等于1时，预测值仅依赖于最近的水平值差异。
 
-当Beta等于0时，预测值仅依赖于过去的趋势。
+当`Beta`等于0时，预测值仅依赖于过去的趋势。
 
 ```python
 # exponential = False for additive model and True for multiplicative model
@@ -2052,12 +2210,15 @@ plt.show()
 
 三重指数平滑基于水平、趋势和季节性来预测未来值[1]。它适用于具有趋势和季节性的时间序列。该模型只包含一个水平分量、一个趋势分量和一个季节性分量。季节性可以是加法或乘法的，以下显示了加法模型的公式。
 
-$$ \ell_t = \alpha(y_t - s_{t-p}) + (1 - \alpha)(\ell_{t-1} + b_{t-1}) $$
-$$ b_t = \beta(\ell_t - \ell_{t-1}) + (1 - \beta)b_{t-1} $$
-$$ s_t = \gamma(y_t - \ell_t) + (1 - \gamma)s_{t-p} $$
-$$ \hat{y}_{t+m} = \ell_t + mb_t + s_{t-p+1+(m-1)modp} $$
+`$$ \ell_t = \alpha(y_t - s_{t-p}) + (1 - \alpha)(\ell_{t-1} + b_{t-1}) $$`
 
-季节性等同于先前季节性值和当前水平与时间t观测值之间差异的混合。Gamma是赋予季节性变化的权重，是另一个平滑常数。p是季节性周期。当Gamma等于1时，预测值仅依赖于当前观测值与水平值之间的最近差异。当Gamma等于0时，预测值仅依赖于过去的季节性。
+`$$ b_t = \beta(\ell_t - \ell_{t-1}) + (1 - \beta)b_{t-1} $$`
+
+`$$ s_t = \gamma(y_t - \ell_t) + (1 - \gamma)s_{t-p} $$`
+
+`$$ \hat{y}_{t+m} = \ell_t + mb_t + s_{t-p+1+(m-1)modp} $$`
+
+季节性等同于先前季节性值和当前水平与时间`t`观测值之间差异的混合。`Gamma`是赋予季节性变化的权重，是另一个平滑常数。`p`是季节性周期。当`Gamma`等于1时，预测值仅依赖于当前观测值与水平值之间的最近差异。当`Gamma`等于0时，预测值仅依赖于过去的季节性。
 
 ```python
 #Parameter https://www.statsmodels.org/dev/generated/statsmodels.tsa.holtwinters.ExponentialSmoothing.html
@@ -2087,19 +2248,23 @@ plt.show()
 
 术语“移动平均”指的是由窗口大小指示的值窗口如何沿着时间序列移动，以确定新序列中的值。简单移动平均、加权移动平均和指数移动平均是时间序列预测中最常用的移动平均平滑技术。
 
-简单移动平均：$SMA_t = \frac{X_1+X_2+...+X_n}{n}$
-加权移动平均：$WMA_t = (W_1X_1 + W_2X_2 + ... + W_nX_n)$
-指数移动平均：$EMA_t = EMA_{t-1} + \alpha(X_t - EMA_{t-1})$
+简单移动平均：`$SMA_t = \frac{X_1+X_2+...+X_n}{n}$`
 
-```
+加权移动平均：`$WMA_t = (W_1X_1 + W_2X_2 + ... + W_nX_n)$`
+
+指数移动平均：`$EMA_t = EMA_{t-1} + \alpha(X_t - EMA_{t-1})$`
+
+```python
 pred['SMA'] = df.iloc[:,0].rolling(12).mean()
 
 mean_squared_error(pred['SMA'], test[column_name])**0.5
 ```
 
-71.81844893395912
-
 ```
+71.81844893395912
+```
+
+```python
 plt.plot(train)
 plt.plot(test)
 plt.plot(pred['SMA'])
@@ -2111,15 +2276,18 @@ plt.show()
 自回归意味着对自身进行回归，因为我们使用来自同一输入变量在较早时间步长的数据[3]。
 
 回归模型，如线性回归，从输入值的线性组合预测输出值。
-$y = b_0 + b_1 * X_1$
-其中 $y$ 是预测值，$b_0$ 和 $b_1$ 是从训练数据中学习到的系数，$X$ 是输入值。
+
+`$y = b_0 + b_1 * X_1$`
+
+其中`y`是预测值，`b_0`和`b_1`是从训练数据中学习到的系数，`X`是输入值。
 
 这种方法可以应用于时间序列，其中输入变量被视为过去时间步长的观测值，这些被称为滞后变量。这被称为自回归。
 
-例如，我们可以使用前两个时间步长（$t-1$ 和 $t-2$）的观测值来估计时间步长 t 的值。
-$X_t = b_0 + b_1 * X_{t-1} + b_2 * X_{t-2}$
+例如，我们可以使用前两个时间步长（`t-1`和`t-2`）的观测值来估计时间步长`t`的值。
 
-```
+`$X_t = b_0 + b_1 * X_{t-1} + b_2 * X_{t-2}$`
+
+```python
 from matplotlib import pyplot
 from statsmodels.tsa.ar_model import AutoReg
 from math import sqrt
@@ -2140,18 +2308,21 @@ rmse = sqrt(mean_squared_error(test, predictions))
 print('Test RMSE: %.3f' % rmse)
 ```
 
+```
 Test RMSE: 43.255
+```
 
 ## 5.7 移动平均过程
 
 这里的移动平均模型指的是移动平均过程，它与移动平均平滑不同。移动平均模型用于预测未来值，而移动平均平滑用于估计先前的值趋势周期[4]。移动平均模型使用先前预测的误差来估计未来的误差。
 
-$y_t = c + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2} + ... + \theta_q \varepsilon_{t-q}$
-其中 $\varepsilon_t$ 被假定为白噪声。
+`$y_t = c + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2} + ... + \theta_q \varepsilon_{t-q}$`
 
-一个 q 阶的移动平均模型被称为 MA(q) 模型。从上面的公式可以看出，$y_t$ 的每个值都可以看作是过去几个预测误差的加权移动平均。
+其中`$\varepsilon_t$`被假定为白噪声。
 
-```
+一个`q`阶的移动平均模型被称为`MA(q)`模型。从上面的公式可以看出，`y_t`的每个值都可以看作是过去几个预测误差的加权移动平均。
+
+```python
 # ARMA example
 from statsmodels.tsa.arima.model import ARIMA
 model = ARIMA(train.iloc[:,0], order=(12, 0, 12)).fit()
@@ -2160,9 +2331,11 @@ pred['ARMA'] = model.forecast(max(test.index))
 mean_squared_error(pred['ARMA'], pred[column_name])**0.5
 ```
 
-69.89049777416116
-
 ```
+69.89049777416116
+```
+
+```python
 plt.plot(train)
 plt.plot(test)
 plt.plot(pred['ARMA'])
@@ -2171,19 +2344,27 @@ plt.show()
 
 ## 5.8 SARIMA
 
-SARIMA 是季节性自回归积分移动平均模型的缩写。该模型通过添加季节性成分扩展了 ARIMA 算法。因此，SARIMA 结合了季节性、自回归、差分和移动平均过程，并有许多参数需要调整。ARIMA 模型由 3 个项表征：p, d, q。其中
-p 是 AR 项的阶数，
-q 是 MA 项的阶数，
-d 是使时间序列平稳所需差分的次数。
+`SARIMA`是季节性自回归积分移动平均模型的缩写。该模型通过添加季节性成分扩展了`ARIMA`算法。因此，`SARIMA`结合了季节性、自回归、差分和移动平均过程，并有许多参数需要调整。`ARIMA`模型由3个项表征：`p`, `d`, `q`。其中
+
+`p`是`AR`项的阶数，
+
+`q`是`MA`项的阶数，
+
+`d`是使时间序列平稳所需差分的次数。
 
 季节性要素
-有四个季节性要素不属于 ARIMA，必须进行配置；它们是：
-P：季节性自回归阶数。
-D：季节性差分阶数。
-Q：季节性移动平均阶数。
-m：单个季节周期的时间步长数。
 
-```
+有四个季节性要素不属于`ARIMA`，必须进行配置；它们是：
+
+`P`：季节性自回归阶数。
+
+`D`：季节性差分阶数。
+
+`Q`：季节性移动平均阶数。
+
+`m`：单个季节周期的时间步长数。
+
+```python
 import statsmodels.api as sm
 
 model = sm.tsa.statespace.SARIMAX(train.iloc[:,0],
@@ -2193,16 +2374,18 @@ pred['SARIMA'] = model.forecast(max(test.index))
 mean_squared_error(pred['SARIMA'],pred[column_name])**0.5
 ```
 
-25.61952170892105
-
 ```
+25.61952170892105
+```
+
+```python
 plt.plot(train)
 plt.plot(test)
 plt.plot(pred['SARIMA'])
 plt.show()
 ```
 
-```
+```python
 # check dicky fuller on the residual
 
 result = adfuller(residual)
@@ -2211,111 +2394,53 @@ print('p-value: %f' % result[1])
 # p value > 0.05 means there non-stationary, need to use non stationary model
 ```
 
+```
 p-value: 0.000004
+```
 
 ## 5.9 ARCH/GARCH
 
 异方差性指的是回归模型中残差的标准差在不同自变量值或时间段上不恒定的情况。
-自回归条件异方差性（ARCH）是一种用于分析时间序列波动性以预测未来波动性的统计模型。
-GARCH 适用于误差项的方差遵循自回归移动平均过程进行序列自相关的时间序列数据。
-创新项是变量在时间 t 的观测值与基于时间 t 之前可用信息对该值的最优预测之间的差值。
-p：滞后方差的数量。
-q：滞后残差误差的数量。
 
-```
+自回归条件异方差性（`ARCH`）是一种用于分析时间序列波动性以预测未来波动性的统计模型。
+
+`GARCH`适用于误差项的方差遵循自回归移动平均过程进行序列自相关的时间序列数据。
+
+创新项是变量在时间`t`的观测值与基于时间`t`之前可用信息对该值的最优预测之间的差值。
+
+`p`：滞后方差的数量。
+
+`q`：滞后残差误差的数量。
+
+```python
 from arch import arch_model
 model = arch_model(df, vol="ARCH", p=1)
 results = model.fit()
 results.summary()
 ```
 
-```
-Iteration:     1,   Func. Count:      5,   Neg. LLF: 854.6007658170145
-Iteration:     2,   Func. Count:     11,   Neg. LLF: 854.5884325691222
-Iteration:     3,   Func. Count:     16,   Neg. LLF: 854.2541165562286
-Iteration:     4,   Func. Count:     21,   Neg. LLF: 852.6533203012712
-Iteration:     5,   Func. Count:     26,   Neg. LLF: 846.5727355761943
-Iteration:     6,   Func. Count:     32,   Neg. LLF: 845.7983348298947
-Iteration:     7,   Func. Count:     37,   Neg. LLF: 845.7954504118902
-Iteration:     8,   Func. Count:     42,   Neg. LLF: 845.7953853667937
-Iteration:     9,   Func. Count:     47,   Neg. LLF: 845.7953355810648
-Iteration:    10,   Func. Count:     52,   Neg. LLF: 845.7951657021088
-Iteration:    11,   Func. Count:     57,   Neg. LLF: 845.7947852612426
-Iteration:    12,   Func. Count:     62,   Neg. LLF: 845.7936868695066
-Iteration:    13,   Func. Count:     67,   Neg. LLF: 845.790907784166
-Iteration:    14,   Func. Count:     72,   Neg. LLF: 845.7834353508538
-Iteration:    15,   Func. Count:     77,   Neg. LLF: 845.7637034098763
-Iteration:    16,   Func. Count:     82,   Neg. LLF: 845.7110763686674
-Iteration:    17,   Func. Count:     87,   Neg. LLF: 845.57322564306693
-Iteration:    18,   Func. Count:     92,   Neg. LLF: 845.1900634849089
-Iteration:    19,   Func. Count:     97,   Neg. LLF: 844.2688848009523
-Iteration:    20,   Func. Count:    102,   Neg. LLF: 843.464456336123
-Iteration:    21,   Func. Count:    107,   Neg. LLF: 842.3234724262779
-Iteration:    22,   Func. Count:    112,   Neg. LLF: 842.0273124952928
-Iteration:    23,   Func. Count:    117,   Neg. LLF: 841.9980327602752
-Iteration:    24,   Func. Count:    122,   Neg. LLF: 841.2787441430107
-Iteration:    25,   Func. Count:    129,   Neg. LLF: 840.8270304418386
-Iteration:    26,   Func. Count:    135,   Neg. LLF: 840.6654988236875
-Iteration:    27,   Func. Count:    140,   Neg. LLF: 840.5572235842828
-Iteration:    28,   Func. Count:    145,   Neg. LLF: 840.534280613555
-Iteration:    29,   Func. Count:    150,   Neg. LLF: 840.5335370026474
-Iteration:    30,   Func. Count:    155,   Neg. LLF: 840.5335343507581
-Optimization terminated successfully.    (Exit mode 0)
-            Current function value: 840.5335343695717
-            Iterations: 30
-            Function evaluations: 159
-            Gradient evaluations: 30
-```
 
-```
-<class 'statsmodels.iolib.summary.Summary'>
-"""
-                Constant Mean - ARCH Model Results                
-==============================================================================
-Dep. Variable:              #Passengers   R-squared:                       0.000
-Mean Model:            Constant Mean   Adj. R-squared:                  0.000
-Vol Model:                     ARCH   Log-Likelihood:                -840.534
-Distribution:                  Normal   AIC:                             1687.07
-Method:            Maximum Likelihood   BIC:                             1695.98
-                                        No. Observations:                  144
-Date:                Tue, Feb 21 2023   Df Residuals:                     143
-Time:                        23:23:21   Df Model:                           1
-==============================================================================
-                 coef    std err          t      P>|t|      95.0% Conf. Int. 
-------------------------------------------------------------------------------
-mu           202.4031      8.359     24.213  1.624e-129 [1.860e+02,2.188e+02]
-==============================================================================
-              Volatility Model             
-==============================================================================
-                 coef    std err          t      P>|t|      95.0% Conf. Int. 
-------------------------------------------------------------------------------
-```
 
 # 第6章
-卷积神经网络
+
+## 卷积神经网络
 
 **学习成果：**
 
--   理解卷积、池化和展平操作是如何执行的。
--   使用卷积神经网络执行图像分类任务。
--   熟悉著名的卷积神经网络（CNN）架构。
--   理解迁移学习和微调。
--   通过对先前在单独任务上训练的卷积神经网络进行微调，来执行图像分类任务。
--   了解卷积神经网络的各种应用。
+- 理解卷积、池化和展平操作是如何执行的。
+- 使用卷积神经网络执行图像分类任务。
+- 熟悉著名的卷积神经网络（CNN）架构。
+- 理解迁移学习和微调。
+- 通过对先前在单独任务上训练的卷积神经网络进行微调，来执行图像分类任务。
+- 了解卷积神经网络的各种应用。
 
-全连接神经网络由一系列全连接层组成，这些层将一层中的每个神经元与其他层中的每个神经元连接起来。全连接神经网络的主要问题是，对于某些类型的数据，所需的权重数量非常大。例如，一张224 × 224 × 3的图像仅在第一个隐藏层就需要150528个权重，并且对于更大的图像，这个数量会迅速增长。你可以想象，一旦图像达到8K分辨率图像（7680 × 4320）这样的大尺寸，计算会变得多么密集，训练这样的网络将需要大量的时间和资源。
+全连接神经网络由一系列全连接层组成，这些层将一层中的每个神经元与其他层中的每个神经元连接起来。全连接神经网络的主要问题是，对于某些类型的数据，所需的权重数量非常大。例如，一张`224 × 224 × 3`的图像仅在第一个隐藏层就需要`150528`个权重，并且对于更大的图像，这个数量会迅速增长。你可以想象，一旦图像达到8K分辨率图像（`7680 × 4320`）这样的大尺寸，计算会变得多么密集，训练这样的网络将需要大量的时间和资源。
 
 然而，对于图像数据，重复的模式可能出现在不同的位置。因此，我们可以训练许多较小的检测器，使其能够在图像上滑动，以利用重复的模式，如图6.1所示。这将减少需要训练的权重数量。
 
-卷积神经网络是一种具有一些卷积层（以及其他一些层）的神经网络。一个卷积层包含多个滤波器，这些滤波器执行
+卷积神经网络是一种具有一些卷积层（以及其他一些层）的神经网络。一个卷积层包含多个滤波器，这些滤波器执行卷积操作。
 
-```
-omega      343.7569   104.579      3.287  1.012e-03 [1.388e+02,5.487e+02]
-alpha[1]     1.0000     5.702e-02   17.538  7.367e-69    [  0.888,   1.112]
-==============================================================================
-Covariance estimator: robust
-"""
-```
+以下是使用`arch`库进行ARCH模型拟合的示例代码：
 
 ```
 from arch import arch_model
@@ -2323,6 +2448,8 @@ model = arch_model(df, vol="GARCH", p=1,q=1)
 results = model.fit()
 results.summary()
 ```
+
+上述代码的拟合过程输出如下：
 
 ```
 Iteration:     1,   Func. Count:      6,   Neg. LLF: 867.8646906481998
@@ -2355,53 +2482,143 @@ Optimization terminated successfully.    (Exit mode 0)
             Gradient evaluations: 23
 ```
 
+ARCH模型拟合结果的摘要如下：
+
 ```
 <class 'statsmodels.iolib.summary.Summary'>
 """
-                Constant Mean - GARCH Model Results                
+                Constant Mean - ARCH Model Results                
 ==============================================================================
-Dep. Variable:            #Passengers   R-squared:                       0.000
+Dep. Variable:              #Passengers   R-squared:                       0.000
 Mean Model:            Constant Mean   Adj. R-squared:                  0.000
-Vol Model:                     GARCH   Log-Likelihood:               -840.534
-Distribution:                  Normal   AIC:                           1689.07
-Method:            Maximum Likelihood   BIC:                           1700.95
-                                        No. Observations:                 144
+Vol Model:                     ARCH   Log-Likelihood:                -840.534
+Distribution:                  Normal   AIC:                             1687.07
+Method:            Maximum Likelihood   BIC:                             1695.98
+                                        No. Observations:                  144
 Date:                Tue, Feb 21 2023   Df Residuals:                     143
-Time:                        23:23:22   Df Model:                           1
+Time:                        23:23:21   Df Model:                           1
 ==============================================================================
-                 coef    std err          t      P>|t|      95.0% Conf. Int.  
+                 coef    std err          t      P>|t|      95.0% Conf. Int. 
 ------------------------------------------------------------------------------
-mu           202.4018      9.040     22.389  5.019e-111 [1.847e+02,2.201e+02]
+mu           202.4031      8.359     24.213  1.624e-129 [1.860e+02,2.188e+02]
 ==============================================================================
-                     Volatility Model                     
+              Volatility Model             
 ==============================================================================
-          coef    std err          t      P>|t|      95.0% Conf. Int.
----------------------------------------------------------------------
-omega    343.8344    135.831      2.531      1.136e-02 [ 77.611, 6.101e+02]
-alpha[1]    1.0000      0.260      3.842      1.222e-04 [  0.490,  1.510]
-beta[1] 5.3178e-17      0.261  2.040e-16      1.000     [ -0.511,  0.511]
-=====================================================================
+                 coef    std err          t      P>|t|      95.0% Conf. Int. 
+------------------------------------------------------------------------------
+omega      343.7569   104.579      3.287  1.012e-03 [1.388e+02,5.487e+02]
+alpha[1]     1.0000     5.702e-02   17.538  7.367e-69    [  0.888,   1.112]
+==============================================================================
 Covariance estimator: robust
 """
 ```
 
-### 练习
-
-我们将使用此数据集[7]：
-https://www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production
-该时间序列数据集以磅为单位，测量了从1962年1月到1975年12月每头奶牛每月的产奶量。
-在本练习中，尝试使用时间序列技术预测牛奶产量。
-在这里，你可以将所学知识付诸实践。尝试：
-
--   检验平稳性。
--   尝试移动平均平滑。
--   创建、测试并调整本章涵盖的各种时间序列预测技术的性能。
+以下是使用`arch`库进行ARCH模型拟合的示例代码：
 
 ```
+from arch import arch_model
+model = arch_model(df, vol="GARCH", p=1,q=1)
+results = model.fit()
+results.summary()
+```
+
+上述代码的拟合过程输出如下：
+
+```
+Iteration:     1,   Func. Count:      6,   Neg. LLF: 867.8646906481998
+Iteration:     2,   Func. Count:     12,   Neg. LLF: 858.811426534049
+Iteration:     3,   Func. Count:     19,   Neg. LLF: 857.6407923629904
+Iteration:     4,   Func. Count:     25,   Neg. LLF: 857.5452375347352
+Iteration:     5,   Func. Count:     31,   Neg. LLF: 857.0520810189686
+Iteration:     6,   Func. Count:     37,   Neg. LLF: 854.7269894558582
+Iteration:     7,   Func. Count:     44,   Neg. LLF: 853.324769527305
+Iteration:     8,   Func. Count:     51,   Neg. LLF: 846.8532975963085
+Iteration:     9,   Func. Count:     59,   Neg. LLF: 843.2081443338757
+Iteration:    10,   Func. Count:     65,   Neg. LLF: 840.9208681923458
+Iteration:    11,   Func. Count:     72,   Neg. LLF: 840.812365925325
+Iteration:    12,   Func. Count:     78,   Neg. LLF: 840.6235710976691
+Iteration:    13,   Func. Count:     84,   Neg. LLF: 840.6226903990031
+Iteration:    14,   Func. Count:     90,   Neg. LLF: 840.6225148219894
+Iteration:    15,   Func. Count:     96,   Neg. LLF: 840.6225066840967
+Iteration:    16,   Func. Count:    102,   Neg. LLF: 840.6224171929287
+Iteration:    17,   Func. Count:    108,   Neg. LLF: 840.6219978934255
+Iteration:    18,   Func. Count:    114,   Neg. LLF: 840.6199192651045
+Iteration:    19,   Func. Count:    120,   Neg. LLF: 840.6100925694149
+Iteration:    20,   Func. Count:    126,   Neg. LLF: 840.5729297977884
+Iteration:    21,   Func. Count:    132,   Neg. LLF: 840.5351083598802
+Iteration:    22,   Func. Count:    138,   Neg. LLF: 840.5335777331641
+Iteration:    23,   Func. Count:    144,   Neg. LLF: 840.533535251781
+Optimization terminated successfully.    (Exit mode 0)
+            Current function value: 840.5335346045151
+            Iterations: 23
+            Function evaluations: 145
+            Gradient evaluations: 23
+```
+
+ARCH模型拟合结果的摘要如下：
+
+```
+<class 'statsmodels.iolib.summary.Summary'>
+"""
+                Constant Mean - ARCH Model Results                
+==============================================================================
+Dep. Variable:              #Passengers   R-squared:                       0.000
+Mean Model:            Constant Mean   Adj. R-squared:                  0.000
+Vol Model:                     ARCH   Log-Likelihood:                -840.534
+Distribution:                  Normal   AIC:                             1687.07
+Method:            Maximum Likelihood   BIC:                             1695.98
+                                        No. Observations:                  144
+Date:                Tue, Feb 21 2023   Df Residuals:                     143
+Time:                        23:23:21   Df Model:                           1
+==============================================================================
+                 coef    std err          t      P>|t|      95.0% Conf. Int. 
+------------------------------------------------------------------------------
+mu           202.4031      8.359     24.213  1.624e-129 [1.860e+02,2.188e+02]
+==============================================================================
+              Volatility Model             
+==============================================================================
+                 coef    std err          t      P>|t|      95.0% Conf. Int. 
+------------------------------------------------------------------------------
+omega      343.7569   104.579      3.287  1.012e-03 [1.388e+02,5.487e+02]
+alpha[1]     1.0000     5.702e-02   17.538  7.367e-69    [  0.888,   1.112]
+==============================================================================
+Covariance estimator: robust
+"""
+```
+
+
+
+# 时间序列预测与卷积神经网络
+
+## 1. 时间序列预测练习
+
+### 1.1 数据集
+
+我们将使用此数据集[7]：
+
+https://www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production
+
+该时间序列数据集以磅为单位，测量了从1962年1月到1975年12月每头奶牛每月的产奶量。
+
+### 1.2 练习目标
+
+在本练习中，尝试使用时间序列技术预测牛奶产量。
+
+在这里，你可以将所学知识付诸实践。尝试：
+
+- 检验平稳性。
+- 尝试移动平均平滑。
+- 创建、测试并调整本章涵盖的各种时间序列预测技术的性能。
+
+### 1.3 数据加载
+
+```python
 import pandas as pd
 df = pd.read_csv('monthly-milk-production-pounds.csv')
 df.head()
 ```
+
+输出结果：
 
 ```
 Month  Monthly milk production: pounds per cow. Jan 62 ? Dec 75
@@ -2412,54 +2629,64 @@ Month  Monthly milk production: pounds per cow. Jan 62 ? Dec 75
 4  1962-05                                          727.0
 ```
 
-### 参考文献
+### 1.4 参考文献
 
-1.  Baysan (2022) 时间序列预测导论：平滑方法。https://medium.com/codex/introduction-to-time-series-forecasting-smoothing-methods-9a904c00d0fd。访问于2023年4月27日
-2.  Brownlee J (2016) 用于数据准备和时间序列预测的移动平均平滑。https://machinelearningmastery.com/moving-average-smoothing-for-time-series-forecasting-python/。访问于2023年4月27日
-3.  Brownlee J (2017) 用于时间序列预测的自回归模型。https://machinelearningmastery.com/autoregression-models-time-series-forecasting-python。访问于2023年4月27日
-4.  Hyndman RJ, Athanasopoulos G (2021) 预测：原理与实践。OTexts
-5.  iPredict (2004) iPredict——时间序列预测软件。见：iPredict。http://www.ipredict.it/TimeSeriesForecasting/。访问于2023年4月27日
-6.  Rakannimer (2017) 航空乘客。见：Kaggle。https://www.kaggle.com/datasets/rakannimer/air-passengers。访问于2023年4月27日
-7.  Sonagra B (2020) 月度牛奶产量。https://www.kaggle.com//datasets/bhaveshsonagra/monthly-milk-production
+1. Baysan (2022) 时间序列预测导论：平滑方法。https://medium.com/codex/introduction-to-time-series-forecasting-smoothing-methods-9a904c00d0fd。访问于2023年4月27日
 
-## 6.1 卷积运算
+2. Brownlee J (2016) 用于数据准备和时间序列预测的移动平均平滑。https://machinelearningmastery.com/moving-average-smoothing-for-time-series-forecasting-python/。访问于2023年4月27日
+
+3. Brownlee J (2017) 用于时间序列预测的自回归模型。https://machinelearningmastery.com/autoregression-models-time-series-forecasting-python。访问于2023年4月27日
+
+4. Hyndman RJ, Athanasopoulos G (2021) 预测：原理与实践。OTexts
+
+5. iPredict (2004) iPredict——时间序列预测软件。见：iPredict。http://www.ipredict.it/TimeSeriesForecasting/。访问于2023年4月27日
+
+6. Rakannimer (2017) 航空乘客。见：Kaggle。https://www.kaggle.com/datasets/rakannimer/air-passengers。访问于2023年4月27日
+
+7. Sonagra B (2020) 月度牛奶产量。https://www.kaggle.com//datasets/bhaveshsonagra/monthly-milk-production
+
+## 2. 卷积运算
 
 如图6.3所示的卷积运算与Sobel滤波器和高斯滤波器等图像处理滤波器非常相似。卷积核在图像上滑动，并将权重与每个对齐的像素进行逐元素相乘。之后，将偏置值加到输出上。
 
 有三个超参数决定了输出特征图的空间尺寸：
 
--   步幅（S）是我们每次滑动滤波器的步长。当步幅为1时，我们每次移动滤波器一个像素。当步幅为2（或不常见的3或更多，尽管这在实践中很少见）时，滤波器在滑动时每次跳跃2个像素。这将在空间上产生更小的输出体积。
--   填充（P）：输入将根据指定的值用特定大小的边框进行填充。最常用的是零填充来填充这些位置。在神经网络框架（Caffe、TensorFlow、Pytorch、MXNet）中，这种零填充的大小是一个超参数。零填充的大小也可以用来控制输出体积的空间尺寸。
--   深度（D）：输出体积的深度也是一个超参数，它对应于我们为卷积层使用的滤波器数量。
+- **步幅（S）**：是我们每次滑动滤波器的步长。当步幅为1时，我们每次移动滤波器一个像素。当步幅为2（或不常见的3或更多，尽管这在实践中很少见）时，滤波器在滑动时每次跳跃2个像素。这将在空间上产生更小的输出体积。
 
-给定输入宽度为W，滤波器宽度为F，填充为P，步幅为S，则输出宽度为：(W + 2P–F)/S + 1。通常，当步幅S=1时，设置P = (F – 1)/2可以确保输入体积和输出体积在空间上具有相同的大小。
+- **填充（P）**：输入将根据指定的值用特定大小的边框进行填充。最常用的是零填充来填充这些位置。在神经网络框架（Caffe、TensorFlow、Pytorch、MXNet）中，这种零填充的大小是一个超参数。零填充的大小也可以用来控制输出体积的空间尺寸。
 
-对于一个7 × 7 × 3的输入和深度为2的输出，我们将有6个卷积核，如下所示。3个用于第一个深度输出，另外3个用于第二个深度输出。每个滤波器的输出被求和以生成输出特征图。
+- **深度（D）**：输出体积的深度也是一个超参数，它对应于我们为卷积层使用的滤波器数量。
 
-在图6.4所示的示例中，滤波器W1的每个卷积核的输出如下：
+给定输入宽度为`W`，滤波器宽度为`F`，填充为`P`，步幅为`S`，则输出宽度为：`(W + 2P–F)/S + 1`。通常，当步幅`S=1`时，设置`P = (F – 1)/2`可以确保输入体积和输出体积在空间上具有相同的大小。
 
-卷积核1的输出 = 1
-卷积核2的输出 = –2
-卷积核3的输出 = 2
-滤波器W1的输出 = 卷积核1的输出 + 卷积核2的输出 + 卷积核3的输出 + 偏置 = 1–2 + 2 + 0 = 1
+对于一个`7 × 7 × 3`的输入和深度为2的输出，我们将有6个卷积核，如下所示。3个用于第一个深度输出，另外3个用于第二个深度输出。每个滤波器的输出被求和以生成输出特征图。
 
-## 6.2 池化
+在图6.4所示的示例中，滤波器`W1`的每个卷积核的输出如下：
+
+- 卷积核1的输出 = 1
+- 卷积核2的输出 = –2
+- 卷积核3的输出 = 2
+- 滤波器`W1`的输出 = 卷积核1的输出 + 卷积核2的输出 + 卷积核3的输出 + 偏置 = 1–2 + 2 + 0 = 1
+
+## 3. 池化
 
 如今，CNN总是利用大量的权重共享来减少模型的自由度。池化层有助于减少计算时间，并逐步建立空间和配置不变性。对于图像理解，池化层有助于提取更多的语义信息。最大池化层简单地返回卷积核操作所应用值中的最大值。下面图6.5中的示例说明了在给定大小为2、步幅为2的卷积核的情况下，最大池化和平均池化操作的输出。
 
-## 6.3 展平
+## 4. 展平
 
 添加全连接层是一种（通常）廉价的方法，用于学习由卷积层输出所表示的高级特征的非线性组合。全连接层正在学习该空间中可能的非线性函数。
 
 如图6.6所示，将图像展平为列向量使我们能够将输入图像转换为适合多层感知器的形式。展平的输出被馈送到前馈神经网络，并在每次训练迭代中应用反向传播。经过一系列的训练周期，模型能够区分图像中的主要特征和某些低级特征，并使用Softmax分类技术对其进行分类。
 
-## 6.4 构建CNN
+## 5. 构建CNN
 
 我们将使用卷积层、最大池化层和dropout层构建一个小型CNN，以预测图片中水果的类型。
 
 我们将使用的数据集是fruits 360数据集。你可以从这个链接[5]获取数据集：
 
 [https://www.kaggle.com/moltean/fruits](https://www.kaggle.com/moltean/fruits)
+
+### 5.1 导入库
 
 ```python
 import numpy as np # linear algebra
@@ -2479,14 +2706,20 @@ import matplotlib.image as mpimg
 import pathlib
 ```
 
+### 5.2 设置数据路径
+
 ```python
 train_root = pathlib.Path("D:/Programming Stuff/Teoh's Slides/book-ai-potato (docs)/fruits-360_dataset/fruits-360/Training")
 test_root = pathlib.Path("D:/Programming Stuff/Teoh's Slides/book-ai-potato (docs)/fruits-360_dataset/fruits-360/Test")
 ```
 
+### 5.3 设置批大小
+
 ```python
 batch_size = 10
 ```
+
+### 5.4 查看示例图像
 
 ```python
 from skimage import io
@@ -2495,9 +2728,17 @@ print(image.shape)
 io.imshow(image)
 ```
 
-(100, 100, 3)
+输出结果：
 
+```
+(100, 100, 3)
+```
+
+```
 <matplotlib.image.AxesImage at 0x1543232f070>
+```
+
+### 5.5 数据生成器
 
 ```python
 Generator = ImageDataGenerator()
@@ -2507,15 +2748,27 @@ test_data = Generator.flow_from_directory(test_root,
     (100, 100), batch_size=batch_size)
 ```
 
+输出结果：
+
+```
 Found 67692 images belonging to 131 classes.
 Found 22688 images belonging to 131 classes.
+```
+
+### 5.6 获取类别数量
 
 ```python
 num_classes = len([i for i in os.listdir(train_root)])
 print(num_classes)
 ```
 
+输出结果：
+
+```
 131
+```
+
+### 5.7 构建模型
 
 ```python
 model = Sequential()
@@ -2548,10 +2801,14 @@ model.add(Dropout(0.05))
 model.add(Dense(num_classes, activation="softmax"))
 ```
 
+### 5.8 编译和训练模型
+
 ```python
 model.compile(loss=keras.losses.categorical_crossentropy, optimizer=optimizers.Adam(), metrics=['accuracy'])
 model.fit(train_data, batch_size = batch_size, epochs=2)
 ```
+
+训练输出：
 
 ```
 Epoch 1/2
@@ -2564,12 +2821,16 @@ Epoch 2/2
 <tensorflow.python.keras.callbacks.History at 0x154323500a0>
 ```
 
+### 5.9 模型评估
+
 ```python
 score = model.evaluate(train_data)
 print(score)
 score = model.evaluate(test_data)
 print(score)
 ```
+
+评估输出：
 
 ```
 6770/6770 [==============================] - 105s 15ms/step - loss: 0.2151 - accuracy: 0.9366
@@ -2581,13 +2842,59 @@ print(score)
 [0.8410834670066833, 0.8113980889320374]
 ```
 
-## 6.5 CNN架构
+## 6. CNN架构
 
 有多种网络架构被用于图像分类任务。VGG16、Inception Net (GoogLeNet) 和 ResNet 是一些比较著名的架构，如图6.7所示。
 
-### 6.5.1 VGG16
+### 6.1 VGG16
 
-VGG16架构在2014年获得了广泛关注。它通过将大尺寸卷积核（第一和第二卷积层中分别为11和5）替换为多个堆叠的3 × 3尺寸卷积核，对其前身AlexNet进行了改进。
+VGG16是一种经典的卷积神经网络架构，由牛津大学视觉几何组（Visual Geometry Group）提出。该架构以其简洁性和深度著称，由16个权重层组成，包括13个卷积层和3个全连接层。VGG16在所有卷积层中使用3×3的小卷积核，并通过堆叠多个卷积层来增加网络的深度和感受野。
+
+### 6.2 Inception Net (GoogLeNet)
+
+Inception Net，也称为GoogLeNet，是由Google团队在2014年提出的。该架构引入了Inception模块，该模块在同一层中并行使用不同尺寸的卷积核（1×1、3×3、5×5）和池化操作，然后将输出拼接在一起。这种设计使得网络能够在不同尺度上提取特征，同时保持计算效率。
+
+### 6.3 ResNet
+
+ResNet（残差网络）由微软研究院在2015年提出，通过引入残差连接（skip connection）解决了深层网络中的梯度消失问题。残差连接允许梯度直接流过网络，使得训练非常深的网络（如152层）成为可能。ResNet在多个图像分类基准测试中取得了显著的成绩提升。
+
+## 7. GARCH模型输出示例
+
+以下是一个使用`statsmodels`库进行GARCH模型拟合的输出示例：
+
+```
+<class 'statsmodels.iolib.summary.Summary'>
+"""
+                Constant Mean - GARCH Model Results                
+==============================================================================
+Dep. Variable:            #Passengers   R-squared:                       0.000
+Mean Model:            Constant Mean   Adj. R-squared:                  0.000
+Vol Model:                     GARCH   Log-Likelihood:               -840.534
+Distribution:                  Normal   AIC:                           1689.07
+Method:            Maximum Likelihood   BIC:                           1700.95
+                                        No. Observations:                 144
+Date:                Tue, Feb 21 2023   Df Residuals:                     143
+Time:                        23:23:22   Df Model:                           1
+==============================================================================
+                 coef    std err          t      P>|t|      95.0% Conf. Int.  
+------------------------------------------------------------------------------
+mu           202.4018      9.040     22.389  5.019e-111 [1.847e+02,2.201e+02]
+==============================================================================
+                     Volatility Model                     
+==============================================================================
+          coef    std err          t      P>|t|      95.0% Conf. Int.
+---------------------------------------------------------------------
+omega    343.8344    135.831      2.531      1.136e-02 [ 77.611, 6.101e+02]
+alpha[1]    1.0000      0.260      3.842      1.222e-04 [  0.490,  1.510]
+beta[1] 5.3178e-17      0.261  2.040e-16      1.000     [ -0.511,  0.511]
+=====================================================================
+Covariance estimator: robust
+"""
+```
+
+
+
+VGG16架构在2014年获得了广泛关注。它通过将大尺寸卷积核（第一和第二卷积层中分别为`11`和`5`）替换为多个堆叠的`3 × 3`尺寸卷积核，对其前身`AlexNet`进行了改进。
 
 ### 6.5.2 InceptionNet
 
@@ -2596,9 +2903,9 @@ VGG16架构在2014年获得了广泛关注。它通过将大尺寸卷积核（�
 - (1) 决定是采用池化操作还是卷积操作
 - (2) 决定通过前一层输出的滤波器的大小和数量
 
-谷歌研究人员开发了如图6.8所示的inception模块，它允许我们在一个单一的层中同时应用不同的选项。
+谷歌研究人员开发了如图6.8所示的`inception`模块，它允许我们在一个单一的层中同时应用不同的选项。
 
-inception模块的主要思想是并行运行多个具有不同滤波器大小（3 × 3, 5 × 5...）的操作（池化、卷积），这样我们就不必面临任何权衡取舍。
+`inception`模块的主要思想是并行运行多个具有不同滤波器大小（`3 × 3`, `5 × 5`...）的操作（池化、卷积），这样我们就不必面临任何权衡取舍。
 
 ### 6.5.3 ResNet
 
@@ -2607,19 +2914,19 @@ inception模块的主要思想是并行运行多个具有不同滤波器大小�
 - (1) 梯度消失问题——通过批归一化等正则化方法得到了一定程度的解决。随着网络加深，梯度变得越来越小，使得训练深层网络变得更加困难。
 - (2) 作者观察到，增加更多层并没有提高准确性。而且，这也不是过拟合，因为训练误差也在增加。
 
-因此，他们开发了如图6.9所示的残差连接。残差连接的基本直觉是，在每个卷积层，网络学习数据的一些特征F(x)，并将剩余的误差进一步传递到网络中。因此，我们可以说卷积层的输出误差是H(x) = F(x) -x。
+因此，他们开发了如图6.9所示的残差连接。残差连接的基本直觉是，在每个卷积层，网络学习数据的一些特征`F(x)`，并将剩余的误差进一步传递到网络中。因此，我们可以说卷积层的输出误差是`H(x) = F(x) - x`。
 
 这个解决方案也有助于缓解梯度消失问题，因为梯度可以通过残差连接流动。
 
 ## 6.6 微调
 
-神经网络通常用随机权重初始化。这些权重在经过一系列epoch的训练后会收敛到某些值，以便我们能够正确地对输入图像进行分类。然而，我们不必随机初始化，而是可以将这些权重初始化为已经能够很好地对不同数据集进行分类的值。
+神经网络通常用随机权重初始化。这些权重在经过一系列`epoch`的训练后会收敛到某些值，以便我们能够正确地对输入图像进行分类。然而，我们不必随机初始化，而是可以将这些权重初始化为已经能够很好地对不同数据集进行分类的值。
 
 迁移学习是训练一个在某个任务上已经表现良好的网络，使其执行不同任务的过程。微调是迁移学习的一个例子，我们使用另一个在更大数据集上训练过的网络来初始化，并简单地对其进行分类训练。在微调中，我们可以保留早期层的权重，因为观察发现早期层包含更通用的特征、边缘和颜色块，并且对许多视觉任务更为常见。因此，我们只需微调那些更特定于类别细节的后期层。
 
 通过迁移学习，与从头开始训练网络相比，我们不需要同样大的数据集。我们可以将所需的图像数量从数十万甚至数百万张减少到仅仅几千张。在重新训练过程中，由于初始化的缘故，训练时间也得到了加速。
 
-在下面的练习中，我们将微调一个在imagenet（超过1400万张图像，包含1000个类别）上预训练的ResNet50，用于相同的水果分类任务。为了加速训练过程，我们将冻结ResNet，只训练最后一个线性层。
+在下面的练习中，我们将微调一个在`imagenet`（超过1400万张图像，包含1000个类别）上预训练的`ResNet50`，用于相同的水果分类任务。为了加速训练过程，我们将冻结`ResNet`，只训练最后一个线性层。
 
 ```python
 from tensorflow.keras.applications.resnet import ResNet50
@@ -2686,7 +2993,7 @@ print(score)
 
 ### 6.7.1 目标检测
 
-分类任务只告诉我们图像中有什么，而不告诉我们物体在哪里。目标检测是在图像中定位物体的任务。CNN，如ResNets，通常用作目标检测网络的特征提取器。图6.10展示了一个目标检测任务的示例。
+分类任务只告诉我们图像中有什么，而不告诉我们物体在哪里。目标检测是在图像中定位物体的任务。CNN，如`ResNets`，通常用作目标检测网络的特征提取器。图6.10展示了一个目标检测任务的示例。
 
 ### 6.7.2 语义分割
 
@@ -2695,13 +3002,16 @@ print(score)
 ### 练习
 
 我们将使用这个数据集[2]：
+
 https://www.kaggle.com/datasets/gauravduttakiit/ants-bees
+
 这个数据集包含膜翅目物种，即蚂蚁和蜜蜂。
 
 在这个练习中，尝试开发一个卷积神经网络来对这两个物种进行分类。
+
 在这里，你可以将所学付诸实践。尝试：
 
-- 使用keras中的ImageDataGenerator准备和加载数据。
+- 使用`keras`中的`ImageDataGenerator`准备和加载数据。
 - 构建你自己的卷积神经网络并从头开始训练它。
 - 微调一个预训练的CNN来完成此任务。
 - 通过尝试不同的参数（如学习率）来提高网络的性能。
@@ -2740,6 +3050,7 @@ plt.show()
 10. University S (2020) CS231n convolutional neural networks for visual recognition. https://cs231n.github.io/convolutional-networks/
 
 # 第7章
+
 文本挖掘
 
 **学习成果：**
@@ -2832,6 +3143,8 @@ len(set(df['category'].values))
 
 大多数文章与政治相关。与教育相关的文章数量最少。
 
+
+
 ```python
 import matplotlib
 import numpy as np
@@ -2848,7 +3161,7 @@ df['category'].value_counts().plot(kind='bar',color=rgba)
 
 ## 7.2 用于分类的文本
 
-在我们的示例中，我们将仅使用标题来预测类别。此外，为简单起见，我们将仅使用2个类别。我们将使用数据集中的CRIME和COMEDY类别。
+在我们的示例中，我们将仅使用标题来预测类别。此外，为简单起见，我们将仅使用2个类别。我们将使用数据集中的`CRIME`和`COMEDY`类别。
 
 ```python
 df_orig=df.copy()
@@ -2874,18 +3187,18 @@ df['category'].value_counts().plot(kind='bar',color = ['r','b'])
 文本向量化是将文本转换为数值表示的过程。一些更常用的文本向量化技术包括：
 
 - 二元词频
-- 词袋（BoW）词频
-- （L1）归一化词频
-- （L2）归一化TF-IDF
-- Word2Vec
+- 词袋（`BoW`）词频
+- （`L1`）归一化词频
+- （`L2`）归一化`TF-IDF`
+- `Word2Vec`
 
 ### 二元词频
 
-二元词频捕获文档中术语的存在（1）或不存在（0）。对于这一部分，在TfidfVectorizer下，我们将binary参数设置为true，以便它只显示存在或不存在。
+二元词频捕获文档中术语的存在（`1`）或不存在（`0`）。对于这一部分，在`TfidfVectorizer`下，我们将`binary`参数设置为`true`，以便它只显示存在或不存在。
 
 ### 词袋（BoW）词频
 
-词袋（BoW）词频捕获文档中术语的频率。在TfidfVectorizer下，我们将binary参数设置为false，以便它显示术语的实际频率，并将norm参数设置为none。
+词袋（`BoW`）词频捕获文档中术语的频率。在`TfidfVectorizer`下，我们将`binary`参数设置为`false`，以便它显示术语的实际频率，并将`norm`参数设置为`none`。
 
 以下代码是词袋词频的示例：
 
@@ -2905,7 +3218,7 @@ pd.DataFrame(word_count_vector_arr,columns=sorted(cv.vocabulary_, key=cv.vocabul
 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 0 |
 
-一个重要的注意事项是词汇表被放置在字典中，而Python字典是无序的。请注意，以下代码中的标题与第一个示例不同。
+一个重要的注意事项是词汇表被放置在字典中，而`Python`字典是无序的。请注意，以下代码中的标题与第一个示例不同。
 
 ```python
 # Wrong example
@@ -2918,7 +3231,7 @@ pd.DataFrame(word_count_vector_arr,columns=cv.vocabulary_)
 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 0 |
 
-这是由于Python中的字典造成的。见下文：
+这是由于`Python`中的字典造成的。见下文：
 
 ```python
 cv.vocabulary_
@@ -2935,7 +3248,7 @@ cv.vocabulary_
  'jill': 4}
 ```
 
-让我们继续我们的代码示例。现在，让我们看看我们词汇表中的10个单词。我们还移除了出现在95%文档中的单词。在文本分析中，这样的单词（停用词）没有意义。理解移除停用词的一种直观方法是，在一个句子中，许多单词的存在是由于语法规则，它们不增加额外的内容或意义。忽略这些单词将使我们能够提炼文档和句子的关键精髓。很好，通过设置maxdf=0.95移除停用词后，我们的关键词大多与犯罪和喜剧相关。
+让我们继续我们的代码示例。现在，让我们看看我们词汇表中的`10`个单词。我们还移除了出现在`95%`文档中的单词。在文本分析中，这样的单词（停用词）没有意义。理解移除停用词的一种直观方法是，在一个句子中，许多单词的存在是由于语法规则，它们不增加额外的内容或意义。忽略这些单词将使我们能够提炼文档和句子的关键精髓。很好，通过设置`maxdf=0.95`移除停用词后，我们的关键词大多与犯罪和喜剧相关。
 
 ```python
 from sklearn.feature_extraction.text import CountVectorizer
@@ -2972,7 +3285,7 @@ df['category_is_crime'] = df['category']=='CRIME'
 X_train, X_test, y_train, y_test = train_test_split(word_count_vector, df['category_is_crime'], test_size=0.2, random_state=42)
 ```
 
-哇，我们在分类标题方面达到了95.19%的准确率。这对于我们的机器来说是一个了不起的成就！
+哇，我们在分类标题方面达到了`95.19%`的准确率。这对于我们的机器来说是一个了不起的成就！
 
 ```python
 model1 = LogisticRegression()
@@ -3012,18 +3325,27 @@ print('Accuracy of a simple linear model with TFIDF is .... {:.2f}%'.format(acc*
 Accuracy of a simple linear model with TF-IDF is .... 94.76%
 ```
 
-除了文本分类，我们还可以使用TF-IDF来发现“重要”的关键词。这里有几个例子，展示了每个单独术语的重要性
+除了文本分类，我们还可以使用`TF-IDF`来发现“重要”的关键词。这里有几个例子，展示了每个单独术语的重要性
 
 ### 使用TF-IDF提取重要关键词
-print(df.iloc[1].headline)
-vector = cv.transform([df.iloc[1].headline])
-tfidf_vector = tfidf_transformer.transform(vector)
-coo_matrix = tfidf_vector.tocoo()
-tuples = zip(coo_matrix.col, coo_matrix.data)
-sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
-[(cv.get_feature_names()[i[0]],i[1]) for i in sorted_tuple]
 
-Rachel Dolezal面临福利欺诈重罪指控
+```python
+print(df.iloc[1].headline)
+
+vector = cv.transform([df.iloc[1].headline])
+
+tfidf_vector = tfidf_transformer.transform(vector)
+
+coo_matrix = tfidf_vector.tocoo()
+
+tuples = zip(coo_matrix.col, coo_matrix.data)
+
+sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
+
+[(cv.get_feature_names()[i[0]],i[1]) for i in sorted_tuple]
+```
+
+`Rachel Dolezal面临福利欺诈重罪指控`
 
 ```
 [('welfare', 0.413332601468908),
@@ -3037,15 +3359,24 @@ Rachel Dolezal面临福利欺诈重罪指控
 ```
 
 ### 使用TF-IDF提取重要关键词
-print(df.iloc[5].headline)
-vector = cv.transform([df.iloc[5].headline])
-tfidf_vector = tfidf_transformer.transform(vector)
-coo_matrix = tfidf_vector.tocoo()
-tuples = zip(coo_matrix.col, coo_matrix.data)
-sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
-[(cv.get_feature_names()[i[0]],i[1]) for i in sorted_tuple]
 
-男子在麦当劳对穆斯林学生亮刀和电击枪后面临指控
+```python
+print(df.iloc[5].headline)
+
+vector = cv.transform([df.iloc[5].headline])
+
+tfidf_vector = tfidf_transformer.transform(vector)
+
+coo_matrix = tfidf_vector.tocoo()
+
+tuples = zip(coo_matrix.col, coo_matrix.data)
+
+sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
+
+[(cv.get_feature_names()[i[0]],i[1]) for i in sorted_tuple]
+```
+
+`男子在麦当劳对穆斯林学生亮刀和电击枪后面临指控`
 
 ```
 [('stun', 0.37604716794652987),
@@ -3063,20 +3394,28 @@ sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
  ('on', 0.15323370190782204)]
 ```
 
-```
+```python
 comedy_1 = df[~df['category_is_crime']].iloc[0].headline
 print(comedy_1)
 ```
 
-特朗普新款"MAGA"主题泳装在推特上遇冷
+`特朗普新款"MAGA"主题泳装在推特上遇冷`
 
 ### 使用TF-IDF提取重要关键词
+
+```python
 vector = cv.transform([comedy_1])
+
 tfidf_vector = tfidf_transformer.transform(vector)
+
 coo_matrix = tfidf_vector.tocoo()
+
 tuples = zip(coo_matrix.col, coo_matrix.data)
+
 sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
+
 [(cv.get_feature_names()[i[0]],i[1]) for i in sorted_tuple]
+```
 
 ```
 [('swimwear', 0.4735563110982704),
@@ -3091,9 +3430,9 @@ sorted_tuple = sorted(tuples, key=lambda x: (x[1], x[0]), reverse=True)
 
 ## 7.5 网页抓取
 
-BeautifulSoup4包用于向各种网站发送请求并返回其HTML页面。然后，你可以搜索并提取相关的文本信息以进行分析。
+`BeautifulSoup4`包用于向各种网站发送请求并返回其`HTML`页面。然后，你可以搜索并提取相关的文本信息以进行分析。
 
-```
+```python
 import requests
 from bs4 import BeautifulSoup
 
@@ -3107,7 +3446,7 @@ print(soup)
 
 分词用于将较大的文本块分解为称为标记的较小块。这使我们能够为这些较小的构建块分配含义，这些构建块可以在各种文档中重复使用。
 
-```
+```python
 from nltk.tokenize import TweetTokenizer
 tknzr = TweetTokenizer()
 s0 = "This is a cooool #dummysmiley: :-) :-P <3 and some arrows < > -> <--"
@@ -3122,7 +3461,7 @@ print(tknzr.tokenize(s0))
 
 词性标注用于为每个单词标记相应的词性标签，描述该单词在句子中的用法。这包括名词、动词、形容词、副词等。我们可以使用平均感知器标注器为我们的标记分配相应的词性标签。
 
-```
+```python
 import nltk
 nltk.download('averaged_perceptron_tagger')
 nltk.download("tagsets")
@@ -3140,81 +3479,15 @@ print(tagged)
 
 ## 7.8 词干提取与词形还原
 
-词干提取通过移除常见的后缀，试图将单词转换回其词根形式。例如，marketing、markets、marketed和marketer这四个单词，其词根都是market。因此，词干提取用于将它们全部转换为market。
+词干提取通过移除常见的后缀，试图将单词转换回其词根形式。例如，`marketing`、`markets`、`marketed`和`marketer`这四个单词，其词根都是`market`。因此，词干提取用于将它们全部转换为`market`。
 
-```
-from nltk.stem import PorterStemmer
-ps = PorterStemmer()
-sample_words = ["marketing", "markets", "marketed", "marketer"]
-print(sample_words)
-for each in sample_words:
-    print("{:s} -> {:s}".format(each, ps.stem(each)))
-```
 
-```
-['marketing', 'markets', 'marketed', 'marketer']
-marketing -> market
-markets -> market
-marketed -> market
-marketer -> market
-```
-
-然而，这并不总是能很好地工作。例如，busy和business这样的词最终会映射到busi，但它们具有完全不同的含义。另一方面，词形还原通过将单词转换为其有意义的基本形式（也称为词元）来正确处理此问题。它需要使用词汇表和对所用单词的形态分析。
-
-```
-from nltk.stem import WordNetLemmatizer
-import nltk
-nltk.download('wordnet')
-wnl = WordNetLemmatizer()
-
-print(wnl.lemmatize("beaten"))
-print(wnl.lemmatize("beaten", "v"))
-print(wnl.lemmatize("women", "n"))
-print(wnl.lemmatize("happiest", "a"))
-```
-
-```
-beaten
-beat
-woman
-happy
-```
-
-### 练习
-
-我们将使用此数据集[1]：
-https://www.kaggle.com/datasets/team-ai/spam-text-message-classification
-此数据集包含标记为垃圾邮件或非垃圾邮件（分别标记为spam和ham）的短信文本消息。
-在此练习中，尝试开发一个文本分类模型来对两种类型的文本进行分类。
-在这里，你可以将所学知识付诸实践。尝试：
-
-- 分析标签分布。
-- 使用本章涵盖的各种文本向量化器和各种分类模型进行实验。
-
-```
-import pandas as pd
-df = pd.read_csv('SPAM text message 20170820 - Data.csv')
-df["Spam"] = df["Category"] == "spam"
-df.drop("Category", axis=1, inplace=True)
-df.head()
-```
-
-| Message | Spam |
-|---|---|
-| 0 Go until jurong point, crazy.. Available only ... | False |
-| 1 Ok lar... Joking wif u oni... | False |
-| 2 Free entry in 2 a wkly comp to win FA Cup fina... | True |
-| 3 U dun say so early hor... U c already then say... | False |
-| 4 Nah I don't think he goes to usf, he lives aro... | False |
-
-### 参考文献
-
-1. AI T (2017) Spam text message classification. [https://www.kaggle.com/datasets/team-ai/spam-text-message-classification](https://www.kaggle.com/datasets/team-ai/spam-text-message-classification)
 
 # 第8章
+
 聊天机器人、语音与自然语言处理
 
-学习成果
+## 学习成果
 
 - 探索Python中的语音转文本功能。
 - 为聊天机器人以结构化且易于使用的格式表示文本数据。
@@ -3225,7 +3498,7 @@ df.head()
 
 聊天机器人本身已成为应用程序。你可以选择领域或流，并收集有关各种问题的数据。我们可以为电子商务网站或学校网站构建一个聊天机器人，家长可以在那里获取有关学校的信息。
 
-像Allo这样的消息平台已经实现了聊天机器人服务来吸引用户。著名的https://assistant.google.com/Google Assistant、https://www.apple.com/in/siri/Siri、https://www.microsoft.com/en-in/windows/cortanaCortana和https://www.alexa.com/Alexa都是使用类似的模型构建的。
+像Allo这样的消息平台已经实现了聊天机器人服务来吸引用户。著名的`https://assistant.google.com/Google Assistant`、`https://www.apple.com/in/siri/Siri`、`https://www.microsoft.com/en-in/windows/cortanaCortana`和`https://www.alexa.com/Alexa`都是使用类似的模型构建的。
 
 那么，让我们开始构建我们的聊天机器人。
 
@@ -3241,13 +3514,17 @@ df.head()
 ### 8.2.1 下载数据
 
 我们将使用的数据集来自此链接 [1]：
-https://github.com/shubham0204/Dataset_Archives/blob/master/chatbot_nlp.zip?raw=true
+
+`https://github.com/shubham0204/Dataset_Archives/blob/master/chatbot_nlp.zip?raw=true`
+
 该数据集包含基于多个主题（如食物、历史、人工智能等）的问答对。
+
 首先，我们需要下载数据集并解压文件。应该会有一个名为 `chatbot_nlp` 的文件夹，其中包含我们将要使用的数据。
 
 ### 8.2.2 从文件中读取数据
 
 我们将导入 TensorFlow 和我们喜爱的 Keras。同时，我们导入其他有助于定义模型层的模块。
+
 我们解析每个 `.yaml` 文件：
 
 - 如果答案包含两个或多个句子，则将它们连接起来。
@@ -3300,11 +3577,14 @@ VOCAB_SIZE = len(tokenizer.word_index) + 1
 print('VOCAB SIZE : {}'.format(VOCAB_SIZE))
 ```
 
+```
 VOCAB SIZE : 1894
+```
 
 ### 8.2.3 为 Seq2Seq 模型准备数据
 
 我们的模型需要三个数组：`encoder_input_data`、`decoder_input_data` 和 `decoder_output_data`。
+
 对于 `encoder_input_data`：
 
 - 对问题进行分词。将它们填充到最大长度。
@@ -3436,9 +3716,50 @@ except LookupError:
     print("Could not understand audio")
 ```
 
-You said: thank you for choosing the Olympus dictation management system the Olympus dictation management system gives you the power to manage your dictations transcriptions and documents seamlessly and to improve the productivity of your daily work for example you can automatically send the dictation files or transcribe documents to your assistant or the author via email or FTP if you're using the speech recognition software the speech recognition engine works in the background to support your document creation we hope you enjoy the simple flexible reliable and Secure Solutions from Olympus
+### 练习
 
-以下代码需要 SpeechRecognition、pipwin 和 pyaudio。请在运行代码前先安装。该代码会根据环境噪音进行调整，以帮助捕捉我们所说的话。如果出现错误，请尝试调整 `adjust_for_ambient_noise` 中的 `duration` 参数。现在我们已经成功在 `r.recognize_google(audio)` 中捕捉到了所说的内容。我们将能够使用这个结果并将其传递给我们的聊天机器人。
+我们将使用此数据集 [1]：
+
+`https://www.kaggle.com/datasets/team-ai/spam-text-message-classification`
+
+此数据集包含标记为垃圾邮件或非垃圾邮件（分别标记为 `spam` 和 `ham`）的短信文本消息。
+
+在此练习中，尝试开发一个文本分类模型来对两种类型的文本进行分类。
+
+在这里，你可以将所学知识付诸实践。尝试：
+
+- 分析标签分布。
+- 使用本章涵盖的各种文本向量化器和各种分类模型进行实验。
+
+```python
+import pandas as pd
+df = pd.read_csv('SPAM text message 20170820 - Data.csv')
+df["Spam"] = df["Category"] == "spam"
+df.drop("Category", axis=1, inplace=True)
+df.head()
+```
+
+| Message | Spam |
+|---|---|
+| 0 Go until jurong point, crazy.. Available only ... | False |
+| 1 Ok lar... Joking wif u oni... | False |
+| 2 Free entry in 2 a wkly comp to win FA Cup fina... | True |
+| 3 U dun say so early hor... U c already then say... | False |
+| 4 Nah I don't think he goes to usf, he lives aro... | False |
+
+### 参考文献
+
+1. AI T (2017) Spam text message classification. [https://www.kaggle.com/datasets/team-ai/spam-text-message-classification](https://www.kaggle.com/datasets/team-ai/spam-text-message-classification)
+
+
+
+## 欢迎使用 Olympus 听写管理系统
+
+感谢您选择 Olympus 听写管理系统。该系统为您提供强大的功能，使您能够无缝管理听写、转录和文档，并提升日常工作的生产力。例如，您可以通过电子邮件或 FTP 自动将听写文件或转录文档发送给您的助理或作者。如果您使用语音识别软件，语音识别引擎将在后台运行，以支持您的文档创建。我们希望您能享受 Olympus 提供的简单、灵活、可靠且安全的解决方案。
+
+## 语音识别代码
+
+以下代码需要 `SpeechRecognition`、`pipwin` 和 `pyaudio`。请在运行代码前先安装。该代码会根据环境噪音进行调整，以帮助捕捉我们所说的话。如果出现错误，请尝试调整 `adjust_for_ambient_noise` 中的 `duration` 参数。现在我们已经成功在 `r.recognize_google(audio)` 中捕捉到了所说的内容。我们将能够使用这个结果并将其传递给我们的聊天机器人。
 
 ```python
 import numpy as np
@@ -3490,7 +3811,7 @@ You said hello hello
 
 ## 8.4 训练模型
 
-我们使用 RMSprop 优化器和 categorical_crossentropy 损失函数对模型进行多个周期的训练。
+我们使用 `RMSprop` 优化器和 `categorical_crossentropy` 损失函数对模型进行多个周期的训练。
 
 ```python
 model.compile(optimizer=tf.keras.optimizers.RMSprop(),
@@ -3670,7 +3991,7 @@ Model prediction: that's personal
 
 我们创建用于预测答案的推理模型。
 
-**编码器推理模型** 以问题作为输入，并输出 LSTM 状态（h 和 c）。
+**编码器推理模型** 以问题作为输入，并输出 LSTM 状态（`h` 和 `c`）。
 
 **解码器推理模型** 接收两个输入，一个是 LSTM 状态（编码器模型的输出），另一个是答案输入序列（不包含 `<start>` 标签的序列）。它将输出我们输入到编码器模型的问题的答案及其状态值。
 
@@ -3694,7 +4015,9 @@ def make_inference_models():
 
 ## 8.6 与我们的聊天机器人对话
 
-首先，我们定义一个方法 `str_to_tokens`，将 `str` 类型的问题转换为带填充的整数标记。
+
+
+首先，我们定义一个方法`str_to_tokens`，将`str`类型的问题转换为带填充的整数标记。
 
 ```python
 def str_to_tokens(sentence: str):
@@ -3705,12 +4028,12 @@ def str_to_tokens(sentence: str):
     return preprocessing.sequence.pad_sequences([tokens_list], maxlen=maxlen_questions, padding='post')
 ```
 
-1.  首先，我们接收一个问题作为输入，并使用 `enc_model` 预测状态值。
-2.  我们将状态值设置到解码器的 LSTM 中。
-3.  然后，我们生成一个包含 `<start>` 元素的序列。
-4.  我们将此序列输入到 `dec_model` 中。
-5.  我们用 `dec_model` 预测的元素替换 `<start>` 元素，并更新状态值。
-6.  我们迭代执行上述步骤，直到遇到 `<end>` 标签或达到最大答案长度。
+1. 首先，我们接收一个问题作为输入，并使用`enc_model`预测状态值。
+2. 我们将状态值设置到解码器的 LSTM 中。
+3. 然后，我们生成一个包含`<start>`元素的序列。
+4. 我们将此序列输入到`dec_model`中。
+5. 我们用`dec_model`预测的元素替换`<start>`元素，并更新状态值。
+6. 我们迭代执行上述步骤，直到遇到`<end>`标签或达到最大答案长度。
 
 ```python
 enc_model, dec_model = make_inference_models()
@@ -3748,18 +4071,22 @@ Enter question : what is capitalism
 
 现在，我们有了一个在我们数据上训练过的聊天机器人的工作演示。这个例子是聊天机器人如何训练的简单演示，因为它会遇到我们数据集中没有的单词，并且可能并不总是给出很好的答案。像 Siri、Alexa 和 Google Assistant 这样的聊天机器人是使用更大的词汇量、显著更多的数据和更复杂的架构创建的，这帮助它们比提供的示例表现得更好。
 
-### 练习
+## 练习
 
 我们将使用此数据集[2]：
+
 https://www.kaggle.com/datasets/rtatman/questionanswer-dataset/
+
 该数据集包含关于许多不同主题的各种问答对。
+
 在本练习中，尝试开发一个能够回答数据集中提供问题的聊天机器人。
+
 在这里，你可以将所学知识付诸实践。尝试：
 
--   通过将问题和答案转换为标记来执行数据准备。
--   考虑使用所学技术清理问题和答案。
--   尝试各种网络层配置，例如增加隐藏层数量。
--   通过添加用于输入的语音转文本模块和用于输出的文本转语音模块来完善界面。
+- 通过将问题和答案转换为标记来执行数据准备。
+- 考虑使用所学技术清理问题和答案。
+- 尝试各种网络层配置，例如增加隐藏层数量。
+- 通过添加用于输入的语音转文本模块和用于输出的文本转语音模块来完善界面。
 
 ```python
 import pandas as pd
@@ -3777,21 +4104,23 @@ df.head()
 
 ### 参考文献
 
-1.  Kausr25 (2019) Chatterbot English. In: Kaggle. https://www.kaggle.com/datasets/kausr25/chatterbotenglish. Accessed 27 Apr 2023
-2.  Tatman R (2019) Question-answer dataset. https://www.kaggle.com/datasets/rtatman/questionanswer-dataset
+1. Kausr25 (2019) Chatterbot English. In: Kaggle. https://www.kaggle.com/datasets/kausr25/chatterbotenglish. Accessed 27 Apr 2023
+2. Tatman R (2019) Question-answer dataset. https://www.kaggle.com/datasets/rtatman/questionanswer-dataset
 
 # 第二部分
+
 ## 人工智能在商业管理中的应用
 
 # 第9章
+
 ## 人力资源管理中的人工智能
 
 ### 学习成果
 
--   理解人力资源部门的角色和职责。
--   能够列出人力资源部门面临的一些挑战。
--   确定人工智能可以应用于人力资源管理的方式。
--   开发用于推荐薪资、招聘、推荐课程和预测人员流失的人工智能解决方案。
+- 理解人力资源部门的角色和职责。
+- 能够列出人力资源部门面临的一些挑战。
+- 确定人工智能可以应用于人力资源管理的方式。
+- 开发用于推荐薪资、招聘、推荐课程和预测人员流失的人工智能解决方案。
 
 ## 9.1 人力资源管理简介
 
@@ -3805,30 +4134,48 @@ df.head()
 
 人力资源员工负责的一些任务包括：
 
--   **招聘**
+- **招聘**
+
 人力资源负责填补组织内的空缺职位。招聘过程包括创建和发布职位描述、接收申请、筛选候选人、组织面试、录用和入职。这些招聘流程中的每一个都包括规划工作流程并以雇佣到最佳候选人的方式执行。许多团队依靠招聘软件来协助自动化这些流程。
--   **薪酬与福利**
+
+- **薪酬与福利**
+
 处理员工薪资和福利是人力资源职责的关键组成部分。薪酬在招聘和留住顶尖员工方面起着至关重要的作用。人力资源必须想出创新的方法来补偿员工，以鼓励他们留在公司并寻求发展。除了薪资管理外，它还包括差旅费用、带薪休假、病假、退休、健康和其他福利。
--   **人才管理**
+
+- **人才管理**
+
 员工流失是许多公司面临的严重问题，因为失去有价值的员工在财务上代价高昂，且替换过程耗时。高流失率表明组织内部存在严重问题，可能由多种因素引起，从薪资不满到管理不善。在这种情况下，高流失率是一个需要解决的更深层次问题的症状。这些问题可能会损害组织的品牌，使其更难吸引优秀人才加入公司。
--   **定义组织文化**
+
+- **定义组织文化**
+
 人力资源的职责不仅仅是招聘员工，还包括确保环境有利于最佳绩效。组织需要统一的文化才能有效运作。人力资源必须通过与高层管理人员合作制定工作场所政策，并确保在整个公司范围内实施，来建立所需的企业文化。
--   **遵守劳动法**
+
+- **遵守劳动法**
+
 人力资源经理还应熟悉国家的法律法规，以便有效管理部门并处理工作场所可能出现的任何法律问题。了解法律将使他们能够打击歧视和虐待、避免承担责任，并在人力资源管理中处理法律问题。劳动法由政府颁布，以保护每个人、解决争端并促进健康的工作场所。人力资源专业人士必须透彻理解法律，并有能力向雇主和员工解释法律。人力资源部门还有责任确保公司遵守并维护劳动和就业法规。
 
 ## 9.2 人力资源中的人工智能
 
 人力资源管理的格局不断变化，人力资源经理必须适应不断演变的工作场所。例如，随着经济日益全球化和远程工作趋势开始兴起，向远程工作的转变日益明显。组织和员工都必须适应这种转变，而人力资源部门则负责制定和执行政策，重新定义公司的未来工作模式。人工智能有能力帮助人力资源部门实现重复性任务的自动化，并提供洞察力以推动人力资源决策。以下是人工智能在人力资源管理中的一些潜在应用案例：
 
-1.  **招聘**
+1. **招聘**
+
 目前，顶尖人才的招聘竞争非常激烈[3]。当你联系候选人时，他们可能已经被其他竞争对手录用。在这方面，人工智能能够通过筛选大量申请人并根据其与职位的匹配度进行排名来加速招聘过程。此外，筛选软件可以通过排除种族、年龄和性别等个人信息特征来帮助消除无意识偏见。聊天机器人也可以在招聘过程中提供帮助，例如安排会议、回答潜在问题以及提供有关面试流程的重要信息。
-2.  **员工留任**
+
+2. **员工留任**
+
 在招聘到优秀员工后，下一个挑战是留住他们。人工智能能够通过分析大量数据并提供洞察力来帮助人力资源部门降低流失率。人工智能可用于通过分析薪资以跟上市场水平来帮助确保员工获得公平的薪酬。此外，人工智能可以利用从薪资、调查和绩效评估中收集的数据来预测流失的可能性。这可用于帮助识别面临高于正常流失率风险的群体，并协助资源和政策规划。
-3.  **人力资源政策制定**
+
+3. **人力资源政策制定**
+
 人力资源在制定塑造组织文化和劳动力的政策方面发挥着重要作用。因此，他们能够关注劳动力市场的最新变化非常重要。这可以通过分析大量评论来识别重要特征和新兴趋势来实现，例如工作与生活的平衡或远程工作，这些都有助于吸引或留住员工。
-4.  **学习与发展**
+
+4. **学习与发展**
+
 人工智能可用于学习与发展，为每位员工创建个性化的培训推荐。这可以通过开发推荐系统来实现，该系统可以排名并推荐员工可能感兴趣的课程。改善学习与发展有助于培养组织的劳动力并提高员工敬业度。
-5.  **减少行政工作量**
+
+5. **减少行政工作量**
+
 人工智能可用于帮助自动化各种人力资源职能，例如安排和处理休假请求。这有助于减少行政摩擦，提高员工满意度，并为人力资源员工腾出宝贵时间来执行其他重要任务。
 
 总之，人工智能有潜力通过各种应用改变和塑造人力资源的未来，从简化招聘流程到为员工制定个性化学习计划。这有助于提高组织的整体效率，并为员工提供更好的工作体验。现在，我们将通过一些简单的例子来说明如何将人工智能应用于人力资源管理。
@@ -3839,8 +4186,10 @@ df.head()
 
 确保员工获得良好补偿对于提高员工的整体士气和积极性以及降低流失率至关重要，而对于任何企业的长期成功都至关重要。支付员工优厚薪酬的公司，在吸引和留住人才方面处于更有利的地位，这是建立成功企业的关键。在这方面，人工智能可以用来根据员工的职位描述和技能预测其薪资。这可以用来为潜在员工提供更好的薪酬方案，并确保现有员工的工作得到合理补偿。能够利用人工智能准确预测员工薪资的公司，将更有能力吸引和留住最优秀的人才，从而建立一个更成功的企业。
 
-在这个例子中，我们将开发一个模型来预测数据科学家的薪资，数据来源于从Glassdoor网站抓取的数据[5]。我们可以从以下地址获取数据集：
+在这个例子中，我们将开发一个模型来预测数据科学家的薪资，数据来源于从 Glassdoor 网站抓取的数据[5]。我们可以从以下地址获取数据集：
+
 https://www.kaggle.com/datasets/lokkagle/glassdoor-data
+
 该数据集包含美国各地数据科学家的各种职位名称、描述、评分、公司和薪资信息。
 
 现在，让我们从导入相关包开始
@@ -3891,6 +4240,8 @@ data.head(3)
 data.info()
 ```
 
+
+
 ```
 <class 'pandas.core.frame.DataFrame'>
 RangeIndex: 956 entries, 0 to 955
@@ -3939,7 +4290,7 @@ Competitors                0
 dtype: int64
 ```
 
-现在，让我们复制数据并移除不提供有用信息的“Unnamed: 0”列。
+现在，让我们复制数据并移除不提供有用信息的`Unnamed: 0`列。
 
 ```python
 # 复制数据并移除不必要的属性
@@ -4055,7 +4406,8 @@ def job_seniority(title):
         else:
             return 'No Desc'
 
-emp_data['Job Seniority'] = emp_data['Job Title'].\n    apply(job_seniority)
+emp_data['Job Seniority'] = emp_data['Job Title'].\
+    apply(job_seniority)
 emp_data['Job Seniority'].value_counts()
 ```
 
@@ -4074,10 +4426,15 @@ jobs_list = ['python', 'excel','r studio', 'spark',
              'aws']
 ```
 
+```python
 for i in jobs_list:
+
     emp_data[i+'_'+'job'] = emp_data['Job Description'].apply(lambda x : 1 if i in x.lower() else 0)
+
 for i in jobs_list:
+
     print(emp_data[i+'_'+'job'].value_counts())
+```
 
 ```
 1    496
@@ -4099,7 +4456,7 @@ Name: aws_job, dtype: int64
 
 现在，让我们清理公司名称。
 
-```
+```python
 emp_data['Company Name'] = emp_data['Company Name'].apply(lambda x : x.split("\n")[0])
 emp_data['Company Name'].value_counts()
 ```
@@ -4121,7 +4478,7 @@ Name: Company Name, Length: 448, dtype: int64
 
 这些数据科学家工作的城市很多，每个城市的计数会太小，无法提取任何有意义的信息。让我们通过将城市分组到州来聚合数据。
 
-```
+```python
 emp_data['location spots'] = emp_data['Location'].str.split(',').str[1]
 emp_data['location spots'].value_counts().head()
 ```
@@ -4137,7 +4494,7 @@ Name: location spots, dtype: int64
 
 现在，我们将通过仅指定主要竞争对手来清理竞争对手公司。
 
-```
+```python
 emp_data['competitor company'] = emp_data['Competitors'].str.split(',').str[0].replace('-1', 'no competitors')
 emp_data['competitor company'].value_counts()
 ```
@@ -4159,7 +4516,7 @@ Name: competitor company, Length: 137, dtype: int64
 
 同样清理所有权列。
 
-```
+```python
 emp_data['Ownership'] = emp_data['Type of ownership'].str.split('-').str[1].replace(np.NaN, 'others')
 emp_data['Ownership'].value_counts()
 ```
@@ -4174,19 +4531,19 @@ Name: Ownership, dtype: int64
 
 我们也可以指定这些数据科学家所在公司的收入，以获得更好的估计。
 
-```
+```python
 emp_data['Revenue'] = emp_data['Revenue'].str.replace('-1','others')
 ```
 
 同样，通过州而不是城市来定义总部位置。
 
-```
+```python
 emp_data['HQ'] = emp_data['Headquarters'].str.split(',').str[1]
 ```
 
 清理公司规模。
 
-```
+```python
 emp_data['Size'] = emp_data['Size'].str.replace('-1','others')
 emp_data['Size'].value_counts()
 ```
@@ -4206,7 +4563,7 @@ Name: Size, dtype: int64
 
 现在，我们需要从glassdoor提供的薪资范围数据中提取最低、最高和平均工资。这需要清理文本数据，并用平均值填充空行。
 
-```
+```python
 import warnings
 warnings.simplefilter(action='ignore', category=FutureWarning)
 emp_data['min_sal'] = emp_data['Salary Estimate'].str.split(",").str[0].str.replace('(Glassdoor est.)','')
@@ -4215,7 +4572,9 @@ emp_data['min_sal'] = emp_data['min_sal'].str.replace('K','')
 emp_data['min_sal'] = emp_data['min_sal'].str.replace('Employer Provided Salary:','')
 ```
 
-```
+
+
+```python
 emp_data['min_sal'] = pd.to_numeric(emp_data['min_sal'], errors='coerce')
 emp_data['min_sal'] = emp_data['min_sal'].replace(np.nan, emp_data['min_sal'].mean())
 
@@ -4226,12 +4585,12 @@ emp_data['max_sal'] = emp_data['max_sal'].str.replace('Employer Provided Salary:
 emp_data['max_sal'] = pd.to_numeric(emp_data['max_sal'], errors='coerce')
 emp_data['max_sal'] = emp_data['max_sal'].replace(np.nan, emp_data['min_sal'].mean())
 
-emp_data['avg.salary'] = (emp_data['min_sal'] + emp_data['max_sal'])/ 2
+emp_data['avg.salary'] = (emp_data['min_sal'] + emp_data['max_sal']) / 2
 ```
 
 现在文本都已清理完毕，让我们创建虚拟变量来表示我们的分类数据列。
 
-```
+```python
 processed_data = emp_data[['Rating',
        'Company Name', 'Size',
        'Type of ownership','Sector', 'Revenue',
@@ -4312,7 +4671,7 @@ Ownership_1  Ownership_others
 
 我们将应用最小-最大缩放器将所有特征缩放到0到1之间，这样所有特征在数量级上权重相等，不会因极端数字而扭曲数据。
 
-```
+```python
 ms = MinMaxScaler()
 scaled_data = processed_data.copy()
 scaled_data[['Rating', 'avg.salary']] = ms.fit_transform(processed_data[['Rating', 'avg.salary']])
@@ -4353,7 +4712,8 @@ Average test error: $9666.36
 招聘中最具挑战性的环节之一是从大量申请中筛选候选人。这个过程非常耗时且繁琐。一名普通招聘人员大约需要花费15小时才能确定合适的候选人[6]。数字时代求职的便捷性加剧了这个问题。由于通过简单的网络搜索就能轻松找到成千上万个工作岗位，申请数量持续显著增加。在人力相同的情况下，人力资源人员必须更高效地筛选简历。这正是人工智能在招聘流程中可以大放异彩的地方，因为它可以帮助自动化处理并筛选大量简历，提供候选人适用性的排名。此外，通过这个初步筛选过程，可以减少无意识的人为偏见。在这个例子中，我们将开发一个简单的AI算法来演示它如何在招聘流程中应用[9]。
 
 我们将使用来自此链接[8]提供的数据：
-https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data
+
+`https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data`
 
 该数据集包含招聘过程中各种候选人的特征。结果标签在`Recruitment_Status`列下，表示候选人最终是否被录用。
 
@@ -4407,6 +4767,12 @@ df['Recruitment_Status'] = df['Recruitment_Status'].map(status_map)
 df = df.drop('Serial_no', axis=1)
 df.head()
 ```
+
+
+
+## 数据预处理
+
+首先，我们查看数据集的初始状态，包括各列的空值情况。
 
 ```
    Gender  Python_exp  Experience_Years  Education  Internship  Score  \
@@ -4463,37 +4829,66 @@ df.describe()
 ```
 
 | | Gender | Python_exp | Experience_Years | Education | Internship |
+
 |---|---|---|---|---|---|
+
 | count | 614.000000 | 614.000000 | 614.000000 | 614.000000 | 614.000000 |
+
 | mean | 0.796417 | 0.346906 | 0.744300 | 0.781759 | 0.133550 |
+
 | std | 0.402991 | 0.476373 | 1.009623 | 0.413389 | 0.340446 |
+
 | min | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 |
+
 | 25% | 1.000000 | 0.000000 | 0.000000 | 1.000000 | 0.000000 |
+
 | 50% | 1.000000 | 0.000000 | 0.000000 | 1.000000 | 0.000000 |
+
 | 75% | 1.000000 | 1.000000 | 1.000000 | 1.000000 | 0.000000 |
+
 | max | 1.000000 | 1.000000 | 3.000000 | 1.000000 | 1.000000 |
 
 | | Score | Salary * 10E4 | Offer_History | Location |
+
 |---|---|---|---|---|
+
 | count | 614.000000 | 614.000000 | 614.000000 | 614.000000 |
+
 | mean | 5402.302932 | 146.165261 | 0.773616 | 2.037459 |
+
 | std | 6109.024398 | 84.244922 | 0.418832 | 0.787482 |
+
 | min | 150.000000 | 0.000000 | 0.000000 | 1.000000 |
+
 | 25% | 2877.500000 | 100.000000 | 1.000000 | 1.000000 |
+
 | 50% | 3812.500000 | 128.500000 | 1.000000 | 2.000000 |
+
 | 75% | 5771.500000 | 164.750000 | 1.000000 | 3.000000 |
+
 | max | 81000.000000 | 700.000000 | 1.000000 | 3.000000 |
 
 | | Recruitment_Status |
+
 |---|---|
+
 | count | 614.000000 |
+
 | mean | 0.687296 |
+
 | std | 0.463973 |
+
 | min | 0.000000 |
+
 | 25% | 0.000000 |
+
 | 50% | 1.000000 |
+
 | 75% | 1.000000 |
+
 | max | 1.000000 |
+
+## 数据划分
 
 我们需要相应地将数据拆分为训练集和测试集。在这种情况下，我们将30%的数据放入测试集。
 
@@ -4517,6 +4912,8 @@ y_test = test[['Recruitment_Status']]
 oversample = SMOTE(random_state=0)
 x_train, y_train = oversample.fit_resample(x_train, y_train)
 ```
+
+## 模型训练与评估
 
 现在我们可以训练模型并在测试集上进行预测。
 
@@ -4548,7 +4945,7 @@ tree.plot_tree(model, fontsize=20)
 plt.show()
 ```
 
-如您所见，模型对**位置**（x[7]）和**性别**（x[0]）赋予了显著权重，这可能并不理想。性别偏见可以通过简单地将这些特征从模型中排除来消除；如果公司愿意投入更多资源来支持在全球范围内招募顶尖人才，那么位置因素可能就不那么重要了。让我们看看移除这些特征后会发生什么。
+如您所见，模型对**位置**（`x[7]`）和**性别**（`x[0]`）赋予了显著权重，这可能并不理想。性别偏见可以通过简单地将这些特征从模型中排除来消除；如果公司愿意投入更多资源来支持在全球范围内招募顶尖人才，那么位置因素可能就不那么重要了。让我们看看移除这些特征后会发生什么。
 
 ```python
 x_train2 = x_train.drop(['Gender', 'Location'], axis=1)
@@ -4609,7 +5006,7 @@ print(most_suitable_candidates, probs[most_suitable_candidates])
 
 如您所见，该模型能够推荐它认为合适的前几名候选人。这是一个简单的模型，展示了如何处理分类变量和数值变量。通过更多的数据和更具描述性的特征，可以开发出更复杂的模型。例如，简历中的句子可以通过自然语言处理进行处理，并且可以根据其简历与查询职位描述的匹配程度来评估其适合性，从而进一步提高与每个单独职位申请的相关性。
 
-### 9.3.3 课程推荐
+## 9.3.3 课程推荐
 
 专业人士需要培训来填补他们的知识空白，这对其当前职责和职业发展都是必需的。培训和发展在培养员工的工作信心和幸福感方面发挥着重要作用。因此，人力资源部门必须识别员工的技能差距，并为他们开展培训项目。
 
@@ -4618,7 +5015,8 @@ print(most_suitable_candidates, probs[most_suitable_candidates])
 协同过滤是推荐系统中用于用户物品推荐的技术之一。这种方法基于用户共同拥有的物品来检测可比较的用户。对于每个用户，系统会推荐可比较的用户喜欢或购买过的物品。许多电子商务网站利用这种方法为访客生成产品建议。在本练习中，我们将演示如何修改该过程来开发一个课程推荐系统。
 
 我们将使用来自此链接[1]的员工课程评分数据集：
-https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai?select=employee_course_ratings.csv
+
+`https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai?select=employee_course_ratings.csv`
 
 该数据集包含从员工完成的培训项目中收集的评估。数据集包括员工ID、完成课程的员工姓名、课程ID、课程名称以及课程结束时提供的相关评分。评分范围在1到5之间，其中5为最高分。
 
@@ -4641,11 +5039,17 @@ ratings_data.head()
 ```
 
 | EmployeeID | EmpName | CourseID | CourseName | Rating |
+
 |---|---|---|---|---|
+
 | 0 | 1408 | Ignace Ormonde | 14 | Video Production | 3 |
+
 | 1 | 1249 | Gabriela Balcon | 17 | Translation | 2 |
+
 | 2 | 1158 | Enrique Lewer | 8 | IT Architecture | 3 |
+
 | 3 | 1564 | Wallie Byrd | 18 | Natural Language Processing | 3 |
+
 | 4 | 1334 | Hannah Ganter | 6 | Java Programming | 4 |
 
 我们将构建一个唯一员工和课程的列表。
@@ -4678,6 +5082,8 @@ ratings_train, ratings_val = train_test_split(ratings_train_val, test_size=0.1)
 
 我们需要定义一个PyTorch数据集和数据加载器，以便加载数据进行训练和评估。
 
+
+
 ```python
 class ReviewDataset(torch.utils.data.Dataset):
     def __init__(self, df):
@@ -4709,34 +5115,34 @@ class CourseRecommender(torch.nn.Module):
     def __init__(self, emp_emb_size = 5, course_emb_size = 5):
         super(CourseRecommender, self).__init__()
         self.employee_embedding = torch.nn.Embedding(max(emp_list), emp_emb_size)
+        self.course_embedding = torch.nn.Embedding(len(course_list)+1, course_emb_size)
+        self.fc1 = torch.nn.Linear(emp_emb_size + course_emb_size, 128)
+        self.relu1 = torch.nn.ReLU()
+        self.fc2 = torch.nn.Linear(128, 32)
+        self.relu2 = torch.nn.ReLU()
+        self.fc3 = torch.nn.Linear(32, 1)
+
+    def forward(self, embedding):
+        emp_x = self.employee_embedding(embedding[:, 0])
+        course_x = self.course_embedding(embedding[:, 1])
+        merged = torch.cat((emp_x, course_x), dim = 1)
+        x = self.fc1(merged)
+        x = self.relu1(x)
+        x = self.fc2(x)
+        x = self.relu2(x)
+        x = self.fc3(x)
+        x = x.squeeze(1)
+        return x
 ```
-
-self.course_embedding = torch.nn.Embedding(len(course_list)+1, course_emb_size)
-self.fc1 = torch.nn.Linear(emp_emb_size + course_emb_size, 128)
-self.relu1 = torch.nn.ReLU()
-self.fc2 = torch.nn.Linear(128, 32)
-self.relu2 = torch.nn.ReLU()
-self.fc3 = torch.nn.Linear(32, 1)
-
-def forward(self, embedding):
-    emp_x = self.employee_embedding(embedding[:, 0])
-    course_x = self.course_embedding(embedding[:, 1])
-    merged = torch.cat((emp_x, course_x), dim = 1)
-    x = self.fc1(merged)
-    x = self.relu1(x)
-    x = self.fc2(x)
-    x = self.relu2(x)
-    x = self.fc3(x)
-    x = x.squeeze(1)
-    return x
 
 现在我们已经设置好了模型和数据集，让我们定义损失函数和优化器，并开始训练模型。
 
+```python
 model = CourseRecommender()
 criterion = torch.nn.MSELoss()
 optimizer = torch.optim.NAdam(model.parameters(), lr=0.001)
-
 best_loss = np.inf
+
 for epoch in range(50):
     training_loss = []
     validation_loss = []
@@ -4764,7 +5170,9 @@ for epoch in range(50):
                                                                         np.array(training_loss).mean(),
                                                                         np.array(validation_loss).mean()
                                                                         ))
+```
 
+```
 Epoch: 0, Training Loss: 7.713223970853365, Validation Loss: 6.38355186013794
 Epoch: 1, Training Loss: 4.214089925472553, Validation Loss: 2.992550849914551
 Epoch: 2, Training Loss: 2.1887883223020115, Validation Loss: 2.358051896095276
@@ -4815,61 +5223,86 @@ Epoch: 46, Training Loss: 1.1710590766026423, Validation Loss: 2.053204596042633
 Epoch: 47, Training Loss: 1.1692262979654164, Validation Loss: 1.7238733768463135
 Epoch: 48, Training Loss: 1.1471708921285777, Validation Loss: 1.804313838481903
 Epoch: 49, Training Loss: 1.1309779653182397, Validation Loss: 2.1029959321022034
+```
 
 现在，让我们在测试集上评估我们的模型。
 
+```python
 model.load_state_dict(best_model_statedict)
-
 test_loss = 0
+
 with torch.no_grad():
     for feats, labels in test_dataloader:
         count = len(labels)
         loss = criterion(model(feats), labels)
         test_loss = loss.cpu().item() * len(labels)
+
     test_loss = test_loss/len(test_dataloader.dataset)
+
 print("Average MSE:", test_loss)
+```
 
+```
 0.5740793323516846
+```
 
-我们的模型能够很好地预测测试集，平均评分误差为0.57。为了预测特定课程的评分，我们需要将员工ID和课程ID都输入模型。我们将以员工Harriot Laflin为例，预测他所有未参加过的课程。收集所有评分预测后，我们可以使用argsort获取索引并按降序排序。这将使我们能够提取出为他推荐的评分最高的五门课程。
+我们的模型能够很好地预测测试集，平均评分误差为`0.57`。为了预测特定课程的评分，我们需要将员工ID和课程ID都输入模型。我们将以员工`Harriot Laflin`为例，预测他所有未参加过的课程。收集所有评分预测后，我们可以使用`argsort`获取索引并按降序排序。这将使我们能够提取出为他推荐的评分最高的五门课程。
 
+```python
 emp_to_predict="Harriot Laflin"
 
-#根据员工姓名获取员工ID
+# 根据员工姓名获取员工ID
 pred_emp_id=emp_list[emp_list['EmpName'] == emp_to_predict]["EmployeeID"].iloc[0]
 
-#查找员工已参加的课程。我们不想预测这些课程。
-completed_courses=ratings_data[ratings_data["EmployeeID"] == pred_emp_id]["CourseID"].unique()
+# 查找员工已参加的课程。我们不想预测这些课程。
+```
 
-#员工未参加的课程
-new_courses = course_list.query("CourseID not in @completed_courses")["CourseID"]
 
-#创建一个列表，其中相同的员工ID重复的次数与新课程的数量相同。这为员工和课程提供了相同大小的Series
-emp_dummy_list=pd.Series(np.array([pred_emp_id for i in range(len(new_courses))]))
 
-#为该员工预测新课程的评分
-query_courses = torch.tensor(np.stack((emp_dummy_list.to_numpy(), new_courses.to_numpy())).transpose())
-projected_ratings = model(query_courses).detach().cpu().numpy()
-flat_ratings = projected_ratings.flatten()
+`completed_courses = ratings_data[ratings_data["EmployeeID"] == pred_emp_id]["CourseID"].unique()`
 
-print("Course Ratings: ", flat_ratings)
+# 员工未参加的课程
 
-#推荐前5门课程
-print("\nRating  CourseID CourseName\n---------------------------")
-for idx in (-flat_ratings).argsort()[:5]:
-    course_id=new_courses.iloc[idx]
-    course_name=course_list.query("CourseID == @course_id")["CourseName"].iloc[0]
-    print("  ", round(flat_ratings[idx],1),"    ", course_id, "    ", course_name)
+`new_courses = course_list.query("CourseID not in @completed_courses")["CourseID"]`
 
+# 创建一个列表，其中相同的员工ID重复的次数与新课程的数量相同。这为员工和课程提供了相同大小的Series
+
+`emp_dummy_list = pd.Series(np.array([pred_emp_id for i in range(len(new_courses))]))`
+
+# 为该员工预测新课程的评分
+
+`query_courses = torch.tensor(np.stack((emp_dummy_list.to_numpy(), new_courses.to_numpy())).transpose())`
+
+`projected_ratings = model(query_courses).detach().cpu().numpy()`
+
+`flat_ratings = projected_ratings.flatten()`
+
+`print("Course Ratings: ", flat_ratings)`
+
+# 推荐前5门课程
+
+`print("\nRating  CourseID CourseName\n---------------------------")`
+
+`for idx in (-flat_ratings).argsort()[:5]:`
+
+`    course_id = new_courses.iloc[idx]`
+
+`    course_name = course_list.query("CourseID == @course_id")["CourseName"].iloc[0]`
+
+`    print("  ", round(flat_ratings[idx],1),"    ", course_id, "    ", course_name)`
+
+```
 Course Ratings:  [3.1841657 2.7555847 3.086042  3.3539135 3.1158957 3.5255125 3.583489
  3.2019932 3.8597908 3.9257545 3.8376594 2.8970377 2.7350543 2.8152738
+```
 
 ### 9.3.4 员工流失预测
 
 由于招聘成本高昂且顶尖人才稀缺，确保已入职员工尽可能长期留在公司至关重要。人力资源部门负责与管理层合作，为新员工或资深员工提供培训和发展。鉴于当今社会日益紧密的互联性，竞争对手挖走顶尖员工变得容易得多。为了留住公司人才，人力资源部门制定了各种计划以提升员工忠诚度和留存率。留住员工需要付出巨大努力，包括促进职业发展、提供导师指导、进行继任规划以及促进跨部门调动。通过运用人工智能，我们可以利用内部调查收集的数据来预测员工离开组织的可能性。这有助于识别有离职风险的个体，并可采取预防措施来缓解他们可能面临的问题。
 
 在本示例中，我们将使用以下链接中的数据集[4]：
-https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
+
+`https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset`
 
 该数据集包含从公司内部各类员工收集的各种调查结果和个人信息。已离职的员工将在“流失”列中标记为“Yes”。我们将利用这些历史信息训练一个模型，以预测特定员工离开公司的可能性。
 
@@ -4992,38 +5425,52 @@ df.head()
 
 （接上页）
 
+```
 1 0 0
 2 1 0
 3 0 0
 4 1 0
+```
 
 职位_制造总监 职位_研发总监
+
+```
 0 0 0
 1 0 0
 2 0 0
 3 0 0
 4 0 0
+```
 
 职位_研发科学家 职位_销售主管
+
+```
 0 0 1
 1 1 0
 2 0 0
 3 1 0
 4 0 0
+```
 
 职位_销售代表 婚姻状况_离异
+
+```
 0 0 0
 1 0 0
 2 0 0
 3 0 0
 4 0 0
+```
 
 婚姻状况_已婚 婚姻状况_单身
+
+```
 0 0 1
 1 1 0
 2 0 1
 3 1 0
 4 1 0
+```
 
 [5 行 x 54 列]
 
@@ -5048,6 +5495,8 @@ plt.show()
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_174_3.png)
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_174_4.png)
+
+
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_174_5.png)
 
@@ -5303,11 +5752,17 @@ print(balanced_accuracy_score(y_test, selected_model.predict(X_test)))
 ### 练习
 
 1. 列出人力资源部门至少三个不同的角色和职责。
+
 2. 列出人力资源部门面临的三个不同挑战。
+
 3. 对于第2点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
+
 4. 预测医疗保健工作者的员工流失情况。
+
    我们将使用此数据集 [7]：
+
    https://www.kaggle.com/datasets/jpmiller/employee-attrition-for-healthcare
+
    该数据集包含关于在医疗保健部门工作的各种员工的信息，以及是否有流失的标签。
 
 在本练习中，尝试运用你目前所学的知识，开发一个能够预测员工是否可能离职的模型。
@@ -5315,26 +5770,37 @@ print(balanced_accuracy_score(y_test, selected_model.predict(X_test)))
 ### 参考文献
 
 1.  Aryashah2k (2022) 人力资源分析。载于：Kaggle。https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai。访问于 2023年4月27日
+
 2.  Aryashah2k (2022) 推荐员工培训课程。https://www.kaggle.com/code/aryashah2k/recommending-employee-training-courses。访问于 2023年4月27日
+
 3.  Christina P (2022) 人力资源中的人工智能：职场人工智能的益处、局限性和挑战。https://www.efrontlearning.com/blog/2022/05/ai-in-hr.html。访问于 2023年4月27日
+
 4.  IBM (2017) IBM人力资源分析员工流失与绩效。载于：Kaggle。https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset。访问于 2023年4月27日
+
 5.  Lokkagle (2020) Glassdoor数据科学家薪资预测。https://www.kaggle.com/code/lokkagle/glassdoor-data-scientist-salary-prediction/notebook。访问于 2023年4月27日
+
 6.  Melanie J (2022) 人工智能在招聘中的7种有效应用。https://www.unleash.ai/artificial-intelligence/7-effective-uses-of-ai-in-recruitment/。访问于 2023年4月27日
+
 7.  Miller J (2022) 医疗保健行业员工流失。https://www.kaggle.com/datasets/jpmiller/employee-attrition-for-healthcare
+
 8.  Rafunlearnhub (2021) 招聘数据。载于：Kaggle。https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data。访问于 2023年4月27日
+
 9.  Rafunlearnhub (2021) 是否应该招聘。https://www.kaggle.com/code/rafunlearnhub/should-recruit-or-not。访问于 2023年4月27日
+
 10. Shweta (2022) 什么是人力资源？终极指南。https://www.forbes.com/advisor/business/what-is-human-resources/。访问于 2023年4月27日
+
+
+
 11. VectorMine (2023) 人力资源管理员工工作研究矢量图（免版税）2010439232 | Shutterstock。https://www.shutterstock.com/image-vector/human-resource-management-employee-job-research-2010439232。访问于 2023年5月13日
 
-# 第10章
-销售中的人工智能
+# 第10章 销售中的人工智能
 
-### 学习成果
+## 学习成果
 
--   理解销售部门的角色和职责。
--   能够解释销售周期的各个阶段。
--   识别人工智能可以应用于商业销售的方式。
--   为潜在客户评分、聊天机器人和产品推荐开发人工智能解决方案。
+- 理解销售部门的角色和职责。
+- 能够解释销售周期的各个阶段。
+- 识别人工智能可以应用于商业销售的方式。
+- 为潜在客户评分、聊天机器人和产品推荐开发人工智能解决方案。
 
 ## 10.1 销售简介
 
@@ -5344,48 +5810,67 @@ print(balanced_accuracy_score(y_test, selected_model.predict(X_test)))
 
 销售代表通常负责：
 
-1.  **转化潜在客户**
-    任何公司销售团队的基本目标都是通过创造更多收入来提高公司利润。一个成功的销售团队将能够实现高转化率并提升公司利润。
-2.  **通过建立关系来发展业务**
-    当绝大多数客户对他们所接受的服务感到满意时，关于你公司的消息就会迅速传播开来。如果新客户能够轻松获得现有客户的高度推荐，他们就更容易转化为付费客户。一个有效的销售团队通过与客户建立积极、持久的关系，为未来的扩张奠定基础。
-3.  **留住现有客户**
-    吸引新客户的成本远远高于留住老客户的成本。这就是为什么销售和客户团队在交易后跟进客户以确保他们满意如此重要。
+1. **转化潜在客户**
+
+   任何公司销售团队的基本目标都是通过创造更多收入来提高公司利润。一个成功的销售团队将能够实现高转化率并提升公司利润。
+
+2. **通过建立关系来发展业务**
+
+   当绝大多数客户对他们所接受的服务感到满意时，关于你公司的消息就会迅速传播开来。如果新客户能够轻松获得现有客户的高度推荐，他们就更容易转化为付费客户。一个有效的销售团队通过与客户建立积极、持久的关系，为未来的扩张奠定基础。
+
+3. **留住现有客户**
+
+   吸引新客户的成本远远高于留住老客户的成本。这就是为什么销售和客户团队在交易后跟进客户以确保他们满意如此重要。
 
 ### 10.1.1 销售周期
 
 图10.1中的销售周期代表了销售人员为了将客户从潜在客户转化为实际客户所需完成的各个阶段。良好的销售最终会带来更多的正面口碑传播和重复购买，从而再次重启销售周期。
 
-1.  **寻找潜在客户**
-    销售周期的第一阶段从寻找潜在客户开始。在这个阶段，你将识别理想客户，并制定策略以最佳方式向他们定位你的产品或服务。你还需要识别并编制一份潜在客户名单，以便在活动开始后联系。
-    你可能希望在名单中包含潜在客户的公司、职位和其他信息，并按行业或其他因素对他们进行分类。
-2.  **建立联系**
-    下一步是与潜在客户取得联系。有很多方法可以做到这一点——通过电子邮件、电话、面对面会议等。这些方法很有用，但前提是潜在客户在联系后能立即看到你产品的价值。首先建立联系，说服他们你能够提供的价值，并安排一次正式会议。
-3.  **筛选潜在客户**
-    这个阶段发生在与潜在客户初次会面之后。你添加到潜在客户名单中的每个人不一定都合适，合适的潜在客户也被称为合格潜在客户。这就是为什么你需要一个强有力的计划来筛选你的潜在客户。
-    通过只联系那些对购买你的产品或服务表现出兴趣的销售合格潜在客户，你可以节省大量的时间和精力。
+1. **寻找潜在客户**
 
-![](img/7fe4c7494eebae2dfeaabc0a979afc60_182_0.png)
+   销售周期的第一阶段从寻找潜在客户开始。在这个阶段，你将识别理想客户，并制定策略以最佳方式向他们定位你的产品或服务。你还需要识别并编制一份潜在客户名单，以便在活动开始后联系。
 
-**图 10.1** 销售周期
+   你可能希望在名单中包含潜在客户的公司、职位和其他信息，并按行业或其他因素对他们进行分类。
 
-在初次会面中，通过提问来更好地了解潜在客户的需求，并确定你可能能够提供帮助的领域。他们的预期时间表和预算是需要考虑的两个重要信息。这将有助于你评估与他们合作是否有益。
+2. **建立联系**
 
-4.  **培育潜在客户**
-    一旦潜在客户成功通过筛选，下一步就是开始培育他们。首先确定哪些潜在客户最有可能转化，并开始向他们提供有关你产品的针对性信息。这可以通过电子邮件或社交媒体渠道轻松完成。然而，培育潜在客户不仅仅是向潜在客户提供与品牌相关的信息。这个过程将涉及说服潜在客户，让他们相信他们需要类似你公司提供的产品或服务。
+   下一步是与潜在客户取得联系。有很多方法可以做到这一点——通过电子邮件、电话、面对面会议等。这些方法很有用，但前提是潜在客户在联系后能立即看到你产品的价值。首先建立联系，说服他们你能够提供的价值，并安排一次正式会议。
 
-5.  **提出报价**
-    向潜在客户提出报价是销售周期中关键的下一步。这意味着销售人员需要说服客户相信你的产品或服务是他们最好的选择。这个阶段不仅需要最多的工作量，而且如果执行得当，还提供了转化的可能性。
+3. **筛选潜在客户**
 
-6.  **处理异议**
-    当收到报价时，绝大多数潜在客户要么直接拒绝，要么向销售人员提出大量问题。因此，销售团队必须快速有效地回应，以解决他们的问题和疑虑。
-    可能出现的一些常见问题包括“为什么价格这么高？”或“你们与竞争对手有何不同/你们的独特销售主张（USP）是什么？”。你必须准备好自信而冷静地回答他们的问题。
+   这个阶段发生在与潜在客户初次会面之后。你添加到潜在客户名单中的每个人不一定都合适，合适的潜在客户也被称为合格潜在客户。这就是为什么你需要一个强有力的计划来筛选你的潜在客户。
 
-7.  **完成销售**
-    如果到目前为止的所有步骤都执行良好，销售团队在这一步会更容易。这个阶段的结果取决于前几个阶段是如何执行的。
-    你应该在这个阶段采取的策略取决于你的客户在前几个阶段如何与你的品牌建立联系。如果你确信已经解决了他们所有的问题，并且他们积极倾听了你所说的话，那么直接的方法是合适的。否则，如果你认为他们没有得到充分的培育，那么更温和的方法会更合适。
+   通过只联系那些对购买你的产品或服务表现出兴趣的销售合格潜在客户，你可以节省大量的时间和精力。
 
-8.  **交付**
-    完成销售后，过程并未停止。你仍然需要付出努力来持续赢得客户的心。良好地交付你的产品或服务可以带来口碑传播和满意客户的更多购买。这是你给他们留下深刻印象并兑现你早期承诺的机会。
+   ![](img/7fe4c7494eebae2dfeaabc0a979afc60_182_0.png)
+
+   **图 10.1** 销售周期
+
+   在初次会面中，通过提问来更好地了解潜在客户的需求，并确定你可能能够提供帮助的领域。他们的预期时间表和预算是需要考虑的两个重要信息。这将有助于你评估与他们合作是否有益。
+
+4. **培育潜在客户**
+
+   一旦潜在客户成功通过筛选，下一步就是开始培育他们。首先确定哪些潜在客户最有可能转化，并开始向他们提供有关你产品的针对性信息。这可以通过电子邮件或社交媒体渠道轻松完成。然而，培育潜在客户不仅仅是向潜在客户提供与品牌相关的信息。这个过程将涉及说服潜在客户，让他们相信他们需要类似你公司提供的产品或服务。
+
+5. **提出报价**
+
+   向潜在客户提出报价是销售周期中关键的下一步。这意味着销售人员需要说服客户相信你的产品或服务是他们最好的选择。这个阶段不仅需要最多的工作量，而且如果执行得当，还提供了转化的可能性。
+
+6. **处理异议**
+
+   当收到报价时，绝大多数潜在客户要么直接拒绝，要么向销售人员提出大量问题。因此，销售团队必须快速有效地回应，以解决他们的问题和疑虑。
+
+   可能出现的一些常见问题包括“为什么价格这么高？”或“你们与竞争对手有何不同/你们的独特销售主张（USP）是什么？”。你必须准备好自信而冷静地回答他们的问题。
+
+7. **完成销售**
+
+   如果到目前为止的所有步骤都执行良好，销售团队在这一步会更容易。这个阶段的结果取决于前几个阶段是如何执行的。
+
+   你应该在这个阶段采取的策略取决于你的客户在前几个阶段如何与你的品牌建立联系。如果你确信已经解决了他们所有的问题，并且他们积极倾听了你所说的话，那么直接的方法是合适的。否则，如果你认为他们没有得到充分的培育，那么更温和的方法会更合适。
+
+8. **交付**
+
+   完成销售后，过程并未停止。你仍然需要付出努力来持续赢得客户的心。良好地交付你的产品或服务可以带来口碑传播和满意客户的更多购买。这是你给他们留下深刻印象并兑现你早期承诺的机会。
 
 ## 10.2 销售中的人工智能
 
@@ -5445,6 +5930,7 @@ print(balanced_accuracy_score(y_test, selected_model.predict(X_test)))
 在这个数据集中，一家教育公司XEducation销售在线课程。在这个例子中，我们将创建一个潜在客户评分系统，以帮助识别和选择最有可能转化为付费客户的有前途的潜在客户。这将通过为每个潜在客户分配潜在客户分数来实现，使得高潜在客户分数的客户有更高的转化机会。
 
 数据集可以从[2]获取：
+
 https://www.kaggle.com/datasets/ashydv/leads-dataset
 
 ```python
@@ -5518,6 +6004,12 @@ leads.head()
 leads.info()
 ```
 
+
+
+## 10.3 人工智能在销售中的应用
+
+首先，我们查看数据集的基本信息：
+
 ```
 <class 'pandas.core.frame.DataFrame'>
 RangeIndex: 9240 entries, 0 to 9239
@@ -5567,31 +6059,29 @@ memory usage: 2.6+ MB
 
 现在我们需要删除：
 
-- 1. 不相关的列，因为它们不提供有用信息。
-- 2. 包含过多不完整信息的列，为了简单起见，而不是去弄清楚如何填充缺失值。
-- 3. 删除99%的答案都是单一选项的列，因为这无助于区分潜在客户。
+1. 不相关的列，因为它们不提供有用信息。
+2. 包含过多不完整信息的列，为了简单起见，而不是去弄清楚如何填充缺失值。
+3. 删除99%的答案都是单一选项的列，因为这无助于区分潜在客户。
 
 ```python
-#删除潜在客户ID、潜在客户编号、国家和城市，因为
-#它们对潜在客户评分没有帮助
+# 删除潜在客户ID、潜在客户编号、国家和城市，因为
+# 它们对潜在客户评分没有帮助
 leads.drop(['Prospect ID', 'Lead Number', 'Country',
 'City'], axis = 1, inplace = True)
 
-#删除列
+# 删除列
 cols = leads.columns
 
 for i in cols:
     # 删除包含超过30%
-    #缺失值的列
+    # 缺失值的列
     if((100*leads[i].isnull().sum()/len(leads.index))
     >= 30):
         leads.drop(i, axis = 1, inplace = True)
         continue
     # 删除99%的值都是单一
-    #选项的列
+    # 选项的列
 ```
-
-## 10.3 人工智能在销售中的应用
 
 ```python
 for value in leads[i].unique():
@@ -5776,7 +6266,7 @@ leads.head()
 
 [5 rows x 89 columns]
 
-现在数据已全部清理完毕，我们可以将数据集拆分为训练数据和测试数据。我们将从特征中删除目标变量“Converted”，它代表成功转化的潜在客户。我们将用它作为标签。
+现在数据已全部清理完毕，我们可以将数据集拆分为训练数据和测试数据。我们将从特征中删除目标变量`Converted`，它代表成功转化的潜在客户。我们将用它作为标签。
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -5806,22 +6296,7 @@ print(confusion_matrix(y_test,predicted))
 print(classification_report(y_test,predicted))
 ```
 
-```
-Training Accuracy
-0.8141255605381166
-Testing Accuracy
-0.8043933054393305
-[[824 164]
- [210 714]]
-              precision    recall  f1-score   support
 
-           0       0.80      0.83      0.82       988
-           1       0.81      0.77      0.79       924
-
-    accuracy                           0.80      1912
-   macro avg       0.81      0.80      0.80      1912
-weighted avg       0.80      0.80      0.80      1912
-```
 
 我们的模型达到了80.4%的测试准确率，这意味着我们可以以80%的准确率正确分类一个潜在客户是否会被转化。我们可以根据逻辑回归函数提供的概率分数进一步对潜在客户进行排名，其中索引1代表潜在客户转化的概率。这个分数就是我们的潜在客户评分。让我们查看测试集中排名前10的潜在客户。
 
@@ -5858,11 +6333,15 @@ print(lead_score[sorted_leads][0:10])
 好处包括：
 
 1.  **通过即时响应改善客户参与度并减少客户流失**
+
     研究表明，如果你在最初的五分钟内快速响应，潜在客户更有可能转化为客户[5]。聊天机器人支持全天候即时对话，因此允许人们随时随地与企业互动。这使企业能够与潜在客户互动，并增加将他们转化为付费客户的机会。
+
     对话式商务也通过即时通讯应用兴起，聊天机器人可以帮助通过WhatsApp、Telegram和Facebook Messenger等平台推动业务和销售。
 
 2.  **以客户为中心的对话**
+
     个性化是聊天机器人的一个关键特性，因为它们可以分析客户数据、对话和行为，以有效地响应、推荐或引导他们进行购买。这有助于提高客户满意度并提高销售效率。
+
     例如，聊天机器人能够重新定位那些在购买过程中途放弃的潜在客户，从而在无需人工干预的情况下创造新的机会[1]。机器人会重新与这些客户互动，回答他们的问题，并通过提供独家优惠来说服他们完成购买。
 
 ### 3. 让销售团队更专注于销售
@@ -5936,13 +6415,21 @@ print(lead_score[sorted_leads][0:10])
 在“Item”下，选择“Response to this interaction”。在“condition”下，选择“contains (any part)”。在“interaction”下，选择“Response”。如图 10.11 所示，点击“Add Quick Reply”。
 
 - 恭喜！您已经创建了您的第一个聊天机器人！
+
 - 现在让我们将其部署到 Telegram 上。
+
 - 下载 Telegram。
+
 - 创建一个账户。
+
 - 访问 Telegram 网页版 https://web.telegram.org/
+
 - 在如图 10.12 所示的搜索栏中输入 BotFather。
+
 - 点击开始按钮，您现在将看到如图 10.13 所示的提示。
+
 - 输入 /new bot。
+
 - 输入您的 Telegram 机器人的名称，例如“XYZ store”。
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_198_0.png)
@@ -5956,9 +6443,13 @@ print(lead_score[sorted_leads][0:10])
 输入您机器人的唯一 Telegram 用户名，这将是人们在 Telegram 上公开找到您机器人的方式。
 
 - 复制如图 10.14 所示的令牌。
+
 - 返回 SnatchBot 网页。
+
 - 点击 channels。
+
 - 如图 10.15 所示，点击 telegram。
+
 - 向下滚动，点击第 3 步。
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_199_0.png)
@@ -5970,12 +6461,19 @@ print(lead_score[sorted_leads][0:10])
 在此示例中，我们展示了如何通过 SnatchBot 平台创建一个简单的聊天机器人。聊天机器人还可以实现更多功能。
 
 1.  利用自然语言处理技术，可以实现复杂的对话并获得更好的洞察。
+
 2.  当需要更多帮助时，可以将人工客服引导至聊天机器人。
+
 3.  收集和验证个人详细信息，如电子邮件、电话号码、地址和身份证号码。
+
 4.  安排和安排交货日期、会议和其他预约。
+
 5.  将用户重定向到相应的网站。
+
 6.  通过搜索引擎引导用户找到答案。
+
 7.  执行不同语言之间的翻译。
+
 8.  使用支付网关销售商品并收取付款。
 
 善用 AI 聊天机器人可以极大地帮助企业在推动销售和缩短销售周期方面受益。
@@ -6003,7 +6501,9 @@ print(lead_score[sorted_leads][0:10])
 推荐系统通常主要有两种类型 [7]：
 
 1.  **基于内容的过滤**
+
     这是创建最快的推荐系统。对于单个用户，系统可以开始研究其活动并生成定制化推荐。它根据客户的浏览活动提供个性化推荐。
+
     最著名的例子是 Netflix 和 Spotify，它们建立在个性化算法之上，评估每个访客的内容消费情况，以推荐符合其偏好的电影、电视节目和音乐。
 
     ![](img/7fe4c7494eebae2dfeaabc0a979afc60_202_0.png)
@@ -6015,6 +6515,7 @@ print(lead_score[sorted_leads][0:10])
     此外，为了使此类推荐系统成功并使消费者受益，产品内容必须组织良好并分类清晰。只有这样，系统才能返回最相关的建议。
 
 2.  **协同过滤**
+
     推荐是通过向访客提供具有相似特征的用户给予高评价的产品或物品的建议来生成的。该系统不是根据每个用户的偏好生成个性化推荐，而是充当相似用户之间的桥梁。
 
 ### 10.3.4 基于成对关联购买的推荐
@@ -6071,33 +6572,45 @@ recommendations
 **关联规则**
 
 - 形式：X => Y。
+
 - X 与 Y 相关联。
 
 #### 关联规则
 
 - X 是“前项”项集，Y 是“后项”项集。
+
 - X 或 Y 中可能包含多个项目。
 
 为了从这个小型商业场景的多种可能规则中筛选出有趣的规则，我们将使用以下度量指标：
 
 #### 支持度
+
 支持度表示项目在数据集中出现的频率。例如，某个产品在商店中的受欢迎程度。
 
 A 和 B 组合的支持度为：
+
 - P(AB) 或单独 A 的 P(A)
 
 #### 置信度
+
 置信度表示规则被发现为真的频率。它表明了规则的可靠性。例如，当有人购买牙刷时，他们购买牙膏的可能性有多大。
 
 换句话说，置信度是在给定前项条件下后项的条件概率：
+
 - P(B|A)，其中 P(B|A) = P(AB)/P(A)
 
 #### 提升度
+
 提升度是一个度量指标，用于衡量如果产品在统计上独立时，它们同时出现的置信度的比率。例如，在控制另一个产品受欢迎程度的情况下，购买某个产品时购买另一个产品的可能性。
+
 提升度分数小于 1 表示前项和后项是彼此的替代品。这意味着前项的出现对后项的出现有负面影响。提升度分数大于 1 表示前项和后项相互依赖，前项的出现对后项的出现有积极影响。提升度分数小于 1 表示前项和后项是彼此的替代品，这意味着前项的存在对后项有负面影响，反之亦然。
 
 考虑关联规则“如果 A 则 B”。该规则的提升度定义为：
-- P(B|A)/P(B)，也等于 P(AB)/(P(A)*P(B))。
+
+
+
+- `P(B|A)/P(B)`，也等于`P(AB)/(P(A)*P(B))`。
+
 如公式所示，提升度是对称的，“如果 A 则 B”的提升度与“如果 B 则 A”的提升度相同。
 
 图 10.17 示例事务数据库
@@ -6113,20 +6626,24 @@ A 和 B 组合的支持度为：
 | 5 | 0 | 1 | 0 | 0 | 0 |
 
 #### 确信度
+
 确信度分数是一个比率，表示在它们相互依赖的情况下，一个产品出现而另一个产品不出现的概率，与一个产品存在而另一个产品不存在的实际概率之比。它衡量了规则从统计独立性中隐含的强度，例如，如果（橙子）→（苹果）关联的确信度分数为 1.5；那么如果两者之间的关联完全独立，该规则出错的频率将高出 1.5 倍（高出 50%）。
 
-A -> B 的确信度分数定义为：
-- (1 - 支持度(B)) / (1 - 置信度(A -> B))
+`A -> B`的确信度分数定义为：
+
+- `(1 - 支持度(B)) / (1 - 置信度(A -> B))`
 
 使用图 10.17 中的这个小例子，我们可以计算规则的支持度、置信度和提升度。
-例如，对于规则 {牛奶, 面包} => 黄油，我们可以计算以下指标：
 
-- 支持度 ({牛奶}) = 2/5 = 0.4
-- 支持度 ({牛奶, 面包}) = 2/5 = 0.4
-- 置信度 ({牛奶, 面包} => 黄油) = 1/2 = 0.5
-- 提升度 ({牛奶, 面包} => 黄油) = (1/2) / (2/5) = 1.25
+例如，对于规则`{牛奶, 面包} => 黄油`，我们可以计算以下指标：
+
+- `支持度 ({牛奶}) = 2/5 = 0.4`
+- `支持度 ({牛奶, 面包}) = 2/5 = 0.4`
+- `置信度 ({牛奶, 面包} => 黄油) = 1/2 = 0.5`
+- `提升度 ({牛奶, 面包} => 黄油) = (1/2) / (2/5) = 1.25`
 
 我们可以从这个场景中发现多条规则。例如，在购买牛奶和面包的事务中，如果购买了牛奶，那么顾客也会购买面包。
+
 在下面的例子中，我们将通过分析数据来挖掘好的关联规则，以识别好的推荐。
 
 ```python
@@ -6163,7 +6680,7 @@ rules.head()
 | 3 | (RED RETROSPOT CHARLOTTE BAG) | (CHARLOTTE BAG PINK POLKADOT) | 0.042297 | 0.030394 | 0.021353 | 0.504836 | 16.609974 | 0.020068 | 1.958151 |
 | 4 | (CHARLOTTE BAG SUKI DESIGN) | (RED RETROSPOT CHARLOTTE BAG) | 0.036080 | 0.042297 | 0.020740 | 0.574830 | 13.590225 | 0.019214 | 2.252517 |
 
-从之前的分析中，我们可以看到购买 ALARM CLOCK BAKELIKE RED 的人往往也会购买 ALARM CLOCK BAKELIKE GREEN。因此，考虑创建闹钟的折扣组合包以鼓励更多购买可能是有意义的。
+从之前的分析中，我们可以看到购买`ALARM CLOCK BAKELIKE RED`的人往往也会购买`ALARM CLOCK BAKELIKE GREEN`。因此，考虑创建闹钟的折扣组合包以鼓励更多购买可能是有意义的。
 
 此外，我们能够推荐其他类似的产品，帮助客户在相关搜索中挑选更好的产品。这可以通过让客户找到更符合他们需求的产品来提高客户满意度。
 
@@ -6174,7 +6691,7 @@ import pandas as pd
 df = pd.read_excel("Sales_Marketing/Online Retail.xlsx")
 ```
 
-在这个例子中，我们将搜索描述与“WHITE HANGING HEART T-LIGHT HOLDER”相似的产品。为此，我们将使用 flair 库将数据集中找到的所有描述转换为文档嵌入，并将其与“WHITE HANGING HEART T-LIGHT HOLDER”的文档嵌入进行比较。
+在这个例子中，我们将搜索描述与“WHITE HANGING HEART T-LIGHT HOLDER”相似的产品。为此，我们将使用`flair`库将数据集中找到的所有描述转换为文档嵌入，并将其与“WHITE HANGING HEART T-LIGHT HOLDER”的文档嵌入进行比较。
 
 ```python
 from flair.Embeddings import WordEmbeddings, DocumentPoolEmbeddings
@@ -6231,7 +6748,9 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 ### 练习
 
 1. 列出销售团队的不同角色和职责。
+
 2. 对于下面销售周期的每个阶段，解释改进每个阶段将如何影响销售过程。
+
    - 潜在客户开发
    - 建立联系
    - 评估潜在客户
@@ -6240,20 +6759,23 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
    - 处理异议
    - 达成交易
    - 交付
+
 3. 列出销售部门面临的三个不同挑战。
+
 4. 对于第 2 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
 
 # 第11章
+
 人工智能在营销中的应用
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_214_0.png)
 
 ### 学习成果
 
--   理解营销部门的角色与职责。
--   能够解释销售团队与营销团队在角色上的差异。
--   识别人工智能可应用于营销的多种方式。
--   为客户细分开发人工智能解决方案，并识别品牌所关联的词汇。
+- 理解营销部门的角色与职责。
+- 能够解释销售团队与营销团队在角色上的差异。
+- 识别人工智能可应用于营销的多种方式。
+- 为客户细分开发人工智能解决方案，并识别品牌所关联的词汇。
 
 ## 11.1 营销简介
 
@@ -6261,20 +6783,26 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 
 营销部门负责培养对公司产品的兴趣，同时也负责创建和维护公司形象。营销团队的职责范围包括：
 
-1.  **品牌形象与认知**
+1. **品牌形象与认知**
+
 品牌形象是客户对品牌的印象，是随着时间逐渐形成的。客户对品牌的认知基于他们与品牌的体验和互动。这些互动可以通过多种方式发生，而不仅仅是通过购买或使用产品或服务。
+
 当消费者进行购买时，他们也在购买与所提供的产品或服务相关的形象。因此，品牌需要具有独特性、正面性，并且能被立即识别。品牌传播，如产品包装、广告、口碑营销和其他形式的促销，也可用于提升品牌声誉。
 
-2.  **市场调研**
+2. **市场调研**
+
 市场调研提供关键信息，对于理解你的市场和竞争格局至关重要。了解目标受众如何看待你的企业对于业务扩展非常重要。它可以提供洞察，帮助你更好地与他们互动，分析我们相对于竞争对手的表现，并指明前进的方向。所有这些洞察都将带来更好的产品开发、广告投资回报率、客户满意度和潜在客户生成。
 
-3.  **开发和传播推广内容**
+3. **开发和传播推广内容**
+
 内容营销在回答受众疑问的同时，也培养关系、提高转化率并生成潜在客户。如果客户确信他们是在与行业专家打交道，他们更有可能与公司开展业务。因此，内容营销是证明你的品牌在特定领域知识和可信度的好方法。内容营销有助于建立对品牌的信任，同时提供有用的信息，使读者在购买时能做出更明智的选择。
 
-4.  **跟踪趋势和监控竞争对手活动**
+4. **跟踪趋势和监控竞争对手活动**
+
 紧跟最新趋势有助于产生更多原创想法，了解哪些趋势受欢迎可能帮助你制作类似内容并保持相关性。通过监控和分析这些趋势，营销团队可以找到改进的方法，更好地触达和吸引目标受众。为了保持竞争优势，关注最新的行业趋势并找出如何将其应用到自己的公司非常重要。了解竞争对手将使企业能够更好地预测对手的创新，并制定应对策略。关注竞争对手也有助于避免做出糟糕的商业决策。此外，我们可以从他们的失败中吸取教训，避免犯错。
 
-5.  **执行营销活动优化**
+5. **执行营销活动优化**
+
 改进营销活动可以通过多种方式进行，例如进行搜索引擎优化、提高内容评分、识别更好的目标受众等。通过搜索引擎优化，我们可以提高在线流量，增加产品和服务对更多人的覆盖范围。这将使我们能够产生更多潜在客户，理想情况下会增加销售额。
 
 内容评分使我们能够通过监控先前单个内容在潜在客户生成和转化方面的表现，来评估和衡量一篇内容的潜力。提高内容质量对于营销活动的成功至关重要，并有助于改善与受众的互动。
@@ -6283,11 +6811,15 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 
 销售和营销团队似乎有许多相似的目标，例如获得更多潜在客户、将这些潜在客户转化为新客户，以及尽可能多地赚钱。虽然这两个部门必须合作才能成功实现目标，但它们之间存在一些关键差异。
 
-1.  **目标：** 营销侧重于激发对企业产品或服务的兴趣，而销售团队旨在说服潜在客户进行购买。
-2.  **方法：** 销售团队通常使用更个人化的互动方式联系潜在客户，例如展会交流、面对面会议、陌生电话拜访和零售互动。营销策略通常采用更非个人化的方式，如印刷和电视广告、社交媒体营销、电子邮件营销、搜索引擎优化（SEO）和数字营销。
-3.  **范围：** 销售绩效指标侧重于完成短期配额，而营销目标通常关注长期的宏观目标。
-4.  **职责：** 销售团队负责销售现有产品和服务。而营销团队可能通过提供市场调研获得的洞察，并将其转化为对目标人群有吸引力的产品特性，从而参与到产品开发过程中。
-5.  **工具：** 销售部门通过使用CRM软件（客户关系管理）来管理销售周期、组织与潜在客户的沟通并确定任务优先级。另一方面，营销部门主要利用营销自动化软件来管理其数字和电子邮件营销活动，并跟踪营销合格的潜在客户。
+1. **目标：** 营销侧重于激发对企业产品或服务的兴趣，而销售团队旨在说服潜在客户进行购买。
+
+2. **方法：** 销售团队通常使用更个人化的互动方式联系潜在客户，例如展会交流、面对面会议、陌生电话拜访和零售互动。营销策略通常采用更非个人化的方式，如印刷和电视广告、社交媒体营销、电子邮件营销、搜索引擎优化（SEO）和数字营销。
+
+3. **范围：** 销售绩效指标侧重于完成短期配额，而营销目标通常关注长期的宏观目标。
+
+4. **职责：** 销售团队负责销售现有产品和服务。而营销团队可能通过提供市场调研获得的洞察，并将其转化为对目标人群有吸引力的产品特性，从而参与到产品开发过程中。
+
+5. **工具：** 销售部门通过使用`CRM`软件（客户关系管理）来管理销售周期、组织与潜在客户的沟通并确定任务优先级。另一方面，营销部门主要利用营销自动化软件来管理其数字和电子邮件营销活动，并跟踪营销合格的潜在客户。
 
 ## 11.2 人工智能在营销中的应用
 
@@ -6297,25 +6829,33 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 
 人工智能的使用也可能使营销团队能够通过建议的回复快速回复这些客户，同时保持相关性和帮助性。博客发布和内容创作也可以通过人工智能辅助，通过生成想法和创建
 
-5.  开发一个聊天机器人，帮助回答客户查询并将对话流程引导至不同的销售团队。
+5. 开发一个聊天机器人，帮助回答客户查询并将对话流程引导至不同的销售团队。
 
 假设你在一家销售美容产品的公司工作。该公司销售针对不同年龄组和性别的护肤品、沐浴露、洗发水和化妆品。
 
 在这个练习中，尝试运用你目前所学的知识，开发一个能够：
 
--   将潜在买家引导至相关的销售团队。
--   帮助回答潜在客户的常见问题。
--   与销售人员安排会议。
+- 将潜在买家引导至相关的销售团队。
+- 帮助回答潜在客户的常见问题。
+- 与销售人员安排会议。
 
 ### 参考文献
 
-1.  Alagh H (2022) 7 Ways to Shorten the Sales Cycle Using Customer Experience Automation. https://yellow.ai/customer-experience/enhance-sales-cycle-with-cx-automation/. Accessed 27 Apr 2023
-2.  Ashydv (2019) Leads dataset. In: Kaggle. https://www.kaggle.com/datasets/ashydv/leads-dataset. Accessed 27 Apr 2023
-3.  Brian A (2020) How Artificial Intelligence in Sales is Changing the Selling Process. https://www.ai-bees.io/post/how-artificial-intelligence-in-sales-is-changing-the-selling-process. Accessed 27 Apr 2023
-4.  Brudner E (2021) Salespeople Only Spent One-Third of Their Time Selling Last Year [Infographic]. https://blog.hubspot.com/sales/salespeople-only-spent-one-third-of-their-time-selling-last-year. Accessed 27 Apr 2023
-5.  James O, Kristina M, David E (2011) Harvard Business Review. https://hbr.org/2011/03/the-short-life-of-online-sales-leads. Accessed 27 Apr 2023
-6.  Mackenzie (2020) What is Lead Scoring? and Why It’s Important to Sales Success. https://evenbound.com/blog/what-is-lead-scoring. Accessed 27 Apr 2023
-7.  Muñoz A (2021) How Recommendation Systems Can Boost Sales | Sales Layer. https://blog.saleslayer.com/recommendation-systems-ecommerce. Accessed 27 Apr 2023
+1. Alagh H (2022) 7 Ways to Shorten the Sales Cycle Using Customer Experience Automation. https://yellow.ai/customer-experience/enhance-sales-cycle-with-cx-automation/. Accessed 27 Apr 2023
+
+2. Ashydv (2019) Leads dataset. In: Kaggle. https://www.kaggle.com/datasets/ashydv/leads-dataset. Accessed 27 Apr 2023
+
+3. Brian A (2020) How Artificial Intelligence in Sales is Changing the Selling Process. https://www.ai-bees.io/post/how-artificial-intelligence-in-sales-is-changing-the-selling-process. Accessed 27 Apr 2023
+
+4. Brudner E (2021) Salespeople Only Spent One-Third of Their Time Selling Last Year [Infographic]. https://blog.hubspot.com/sales/salespeople-only-spent-one-third-of-their-time-selling-last-year. Accessed 27 Apr 2023
+
+5. James O, Kristina M, David E (2011) Harvard Business Review. https://hbr.org/2011/03/the-short-life-of-online-sales-leads. Accessed 27 Apr 2023
+
+6. Mackenzie (2020) What is Lead Scoring? and Why It’s Important to Sales Success. https://evenbound.com/blog/what-is-lead-scoring. Accessed 27 Apr 2023
+
+
+
+7. Muñoz A (2021) How Recommendation Systems Can Boost Sales | Sales Layer. https://blog.saleslayer.com/recommendation-systems-ecommerce. Accessed 27 Apr 2023
 
 供营销团队审核和改进的初始草案。它还可以分析消费者行为、参与度和情绪，以协助未来的营销决策。通过实时回应消费者帖子并为这些客户量身定制营销内容，将人工智能融入营销，有望为公司客户提供更个性化的体验。
 
@@ -6342,6 +6882,7 @@ array(['RED HANGING HEART T-LIGHT HOLDER',
 在确定客户细分实践时，需要考虑许多因素，例如人口统计、地理、心理和行为属性。
 
 我们将使用的数据集可以从链接 [3] 获取：
+
 https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python
 
 该数据集包含访问特定超市商场的客户信息。他们的消费习惯信息是从会员卡注册和消费习惯中收集的。消费评分是根据已知的客户行为、偏好和购买数据分配给客户的。我们这里的任务是为营销团队提供关于不同客户群体的洞察，并描述他们的消费习惯，以便进行有针对性的广告活动。
@@ -6368,6 +6909,7 @@ cust.head()
 ```
 
 数据集中有 200 个观测值和 5 列。
+
 数据中有 0 个缺失值。
 
 | CustomerID | Gender | Age | Annual Income | Spending Score |
@@ -6437,13 +6979,21 @@ print("Best silhouette score: {0}, Recommended number of clusters: {1}".format(m
 ```
 
 number of clusters: 2, silhouette score: 0.293
+
 number of clusters: 3, silhouette score: 0.384
+
 number of clusters: 4, silhouette score: 0.405
+
 number of clusters: 5, silhouette score: 0.444
+
 number of clusters: 6, silhouette score: 0.452
+
 number of clusters: 7, silhouette score: 0.441
+
 number of clusters: 8, silhouette score: 0.428
+
 number of clusters: 9, silhouette score: 0.414
+
 Best silhouette score: 0.45205475380756527, Recommended number of clusters: 6
 
 根据轮廓系数，算法似乎推荐 6 个簇。让我们根据原始特征绘制簇，以可视化其如何对数据进行聚类。
@@ -6559,6 +7109,8 @@ reviews["processed_text"] = reviews["processed_text"].apply(lambda row: " ".join
 
 现在，我们需要移除停用词、品牌名称，将单词转换为小写，并使用 `CountVectorizer` 来统计每个单词的出现次数。然后，我们可以将数据分割为训练集和测试集。
 
+
+
 ```python
 docs=reviews["processed_text"].tolist()
 stop_words = stopwords.words('english')
@@ -6576,8 +7128,11 @@ X_train, X_test, y_train, y_test = train_test_split(word_count_vector, reviews["
 np.unique(y_train, return_counts=True)
 ```
 
+```python
 (array([0, 1, 2, 3, 4], dtype=int64),
+
 array([4839, 4895, 3436, 6454, 5926], dtype=int64))
+```
 
 看起来相对平衡。现在，我们将应用 TF-IDF 来提取术语的重要性并训练模型。
 
@@ -6593,7 +7148,9 @@ acc=balanced_accuracy_score(y_test, y_pred)
 print('Accuracy of a simple linear model with TF-IDF is .... {:.2f}%'.format(acc*100))
 ```
 
+```python
 Accuracy of a simple linear model with TF-IDF is .... 29.52%
+```
 
 看起来我们可以以 30% 的准确率对品牌进行分类，这高于 5 个品牌随机猜测的 20%。请记住，我们已经移除了大多数易于区分的词语，例如品牌特定的产品和物品。现在，让我们看看哪些词语与特定品牌的相关性更高。
 
@@ -6604,6 +7161,7 @@ for brand, brand_idx in label_map.items():
     print()
 ```
 
+```python
 Audi ['quattro' 'turbo' 'avant' 'german' 'tiptronic' 'timing' 'tie' 'understated' 'wheel' 'snowy' 'virtual' 'supercharged' 'glued' 'headlight' 'manual' 'quatro' 'settled' 'silly' 'magnetic' 'premium' 'automotive' 'wait' 'subtle' 'quart' 'given']
 
 Lexus ['hybrid' 'quiet' 'hesitates' 'ls' 'smooth' 'older' 'rides' 'floating' 'luxurious' 'present' 'advised' 'remote' 'smoothest' 'complained' 'gs' 'reliable' 'leasing' 'negative' 'pebble' 'listed' 'soft' 'dropped' 'forever' 'annoying' 'suitable']
@@ -6613,43 +7171,70 @@ INFINITI ['tech' 'intelligent' 'searched' 'airbag' 'watching' 'dvd' 'uneven' 'to
 BMW ['idrive' 'ultimate' 'xdrive' 'flat' 'convertible' 'steptronic' 'hugs' 'manual' 'active' 'wow' 'provide' 'throttle' 'assembly' 'classic' 'polarized' 'window' 'cup' 'master' 'bavarian' 'ordered' 'cooling' 'cold' 'balanced' 'handled' 'automatic']
 
 Mercedes-Benz ['mercedes' 'amg' 'airmatic' 'matic' 'retractable' 'electrical' 'ml' 'benz' 'diesel' 'tall' 'mb' 'solid' 'fails' 'raise' 'classic' 'clk' 'breaking' 'safest' 'half' 'repair' 'various' 'modern' 'repaired' 'updated' 'sophisticated']
+```
 
 对于排名靠前的词语，我们可以识别出人们与品牌相关联的描述性词语。
+
 奥迪（Audi）更多地与诸如涡轮增压（turbo）和机械增压（supercharged）等词语相关联。
+
 雷克萨斯（Lexus）更多地与诸如安静（quiet）、平顺（smooth）和豪华（luxurious）等词语相关联。
+
 英菲尼迪（INFINITI）更多地与诸如智能（intelligent）、宽敞（spacious）和可靠（dependable）等词语相关联。
+
 宝马（BMW）更多地与诸如终极（ultimate）和敞篷（convertible）等词语相关联。
+
 梅赛德斯-奔驰（Mercedes-Benz）更多地与诸如最安全（safest）、现代（modern）和精致（sophisticated）等词语相关联。
 
 ### 练习
 
 1.  列出营销部门至少三个不同的角色和职责。
+
 2.  列出销售团队和营销团队在以下每个方面的区别：
+
     -   目标
+
     -   方法
+
     -   范围
+
     -   职责
+
     -   使用的工具
+
 3.  识别人力资源部门面临的三个不同挑战。
+
 4.  对于第 3 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
+
 5.  为银行的潜在定期存款客户预测一个营销线索评分。
+
     我们将使用此数据集 [1]：
+
     https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset
+
     此数据集包含关于先前联系过的各种潜在客户的信息，以及他们最终是否开设了存款账户。
+
     在本练习中，尝试使用你目前所学的知识来开发一个模型，该模型可以提供营销线索评分，以帮助营销人员识别适合进行定向广告的潜在客户。
+
 6.  对汽车客户进行客户细分。
+
     我们将使用此数据集 [2]：
+
     https://www.kaggle.com/datasets/akashdeepkuila/automobile-customer
+
     此数据集包含关于各种汽车客户的信息。
+
     在本练习中，丢弃提供的细分分组，并尝试使用你目前所学的知识来开发一个模型，该模型可以将客户细分为不同的群体，以实现更好的定向营销。
 
 ### 参考文献
 
 1.  Bachmann JM (2017) Bank marketing dataset. https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset
+
 2.  Kuila A (2021) Automobile customer. https://www.kaggle.com/datasets/akashdeepkuila/automobile-customer
+
 3.  Vjchoudhary7 (2018) Mall customer segmentation data. In: Kaggle. https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python. Accessed 27 Apr 2023
 
 # 第 12 章
+
 ## 人工智能在供应链管理中的应用
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_229_0.png)
@@ -6657,12 +7242,19 @@ Mercedes-Benz ['mercedes' 'amg' 'airmatic' 'matic' 'retractable' 'electrical' 'm
 ### 学习成果
 
 -   理解供应链部门的角色和职责。
+
 -   能够解释供应链周期的各个部分。
+
 -   能够列举供应链模型的例子。
+
 -   能够定义什么是牛鞭效应。
+
 -   能够列举订单数量产生波动的潜在原因。
+
 -   推荐减少牛鞭效应的方法。
+
 -   识别人工智能可以应用于供应链管理的方式。
+
 -   为需求预测、自动化质量保证、预测交付时间和优化交付开发人工智能解决方案。
 
 ## 12.1 供应链管理简介
@@ -6670,12 +7262,17 @@ Mercedes-Benz ['mercedes' 'amg' 'airmatic' 'matic' 'retractable' 'electrical' 'm
 ### 12.1.1 供应链定义
 
 供应链是公司内部以及不同公司之间一系列相互关联的流程，涵盖了从原材料到最终客户的整个供应和运营链条 [4]。
+
 供应链管理是一套用于高效整合供应商、制造商、仓库和商店的方法，以便以正确的数量、在正确的时间生产和分销商品，从而在满足服务水平要求的同时最小化整个系统的成本。
+
 通过优化供应链，企业可以减少额外开支并加快产品交付给消费者的速度。这是通过对内部库存、内部制造、分销渠道、销售和供应商库存进行更严格的控制来实现的。
 
 © The Author(s), under exclusive license to Springer Nature Singapore Pte Ltd. 2023
+
 T. T. Teoh, Y. J. Goh, *Artificial Intelligence in Business Management*,
+
 Machine Learning: Foundations, Methodologies, and Applications,
+
 https://doi.org/10.1007/978-981-99-4558-0_12
 
 #### 供应链循环
@@ -6683,42 +7280,65 @@ https://doi.org/10.1007/978-981-99-4558-0_12
 如图12.1所示，供应链循环由5个运营环节组成：计划、采购、制造、交付和退货。
 
 1.  **计划**
+
 供应链管理（SCM）流程通常始于计划，以使供应与客户和生产预期保持一致。公司需要预测其未来对供应链流程各环节所需原材料的可用性和数量的需求，以及相关设备的能力和限制，以及所需工人的数量。大型组织经常依赖企业资源规划（ERP）系统模块来汇总数据并制定这些计划。
 
 2.  **采购**
+
 有效的供应链管理运营主要依赖于可靠的供应商关系。采购需要与供应商合作，以获取生产过程所需的原材料。公司可以提前规划并与供应商合作采购商品。然而，许多企业有独特的采购需求。通常，供应链管理采购涉及确保：
+
 -   原材料满足制造商品所需的制造要求。
+
 -   支付的价格符合市场预期。
+
 -   由于不可预见的情况，供应商有能力发送紧急物资。
+
 -   供应商有按时交付高质量产品的记录。
 
 当企业处理易腐商品时，供应链管理至关重要。在采购材料时，企业应考虑交货时间和供应商满足这些要求的能力。
 
 3.  **制造**
+
 供应链管理围绕着公司通过应用能源、时间和其他资源，将原材料转化为新事物的能力。这个最终产品是制造过程的最终结果，尽管它不是供应链管理的最后一步。
+
 制造过程可以细分为组装、测试、检验和包装等任务。在生产过程中，公司必须注意浪费和其他可能导致偏离计划的可控因素。例如，如果公司由于员工培训不足而使用了比计划和采购更多的原材料，该组织必须解决此问题或重新审视供应链管理的先前阶段。
 
 4.  **交付**
+
 一旦产品生产完成并完成销售，企业必须将其交付给客户。分销通常被视为对公司品牌形象的重要因素，因为此时客户尚未与产品互动。拥有良好供应链管理程序的组织拥有可靠的物流资源和分销渠道，以确保及时、无风险且经济高效地运输货物。这包括在一种运输来源暂时不可用时，拥有备用分销方法或多种分销方法。
 
 5.  **退货**
+
 供应链管理以支持产品和客户退货结束。当客户必须退货时情况很糟糕，而当退货是由于公司方面的错误时则更糟。此过程被称为逆向物流，组织必须有能力处理退货产品并适当退款。无论退货原因如何，无论是产品召回还是客户不满意，都必须执行退货，并且必须纠正根本问题。
+
 许多人将客户退货视为客户与企业之间的一种接触形式。然而，企业之间为确定缺陷原因而进行的沟通对于客户退货流程的成功至关重要。如果不解决客户退货的根本原因，后续的退货可能会继续发生。
 
 ### 12.1.2 供应链模型类型
 
 供应链管理因公司而异。每个组织的供应链管理流程都由其自身的目标、限制和优势塑造。通常，公司可以利用六种主要模型来指导其供应链管理活动。
+
 -   **持续流模型**
+
 这种模型是较经典的供应链策略之一，通常最适合成熟的行业。持续流方法依赖于公司反复生产相同的产品，并预期消费者需求波动最小。
+
 -   **敏捷模型**
+
 这种模型非常适合需求不可预测或产品按订单生产的企业。这种方法促进了适应性，因为公司可能随时有特殊需求，必须准备好相应地调整。该模型通常适用于生命周期短、周转快的产品。
+
 -   **快速模型**
+
 当使用快速链模型时，企业旨在利用趋势，快速生产商品，并确保所有产品在趋势结束前售罄。
+
 -   **灵活模型**
+
 灵活模型对季节性企业最有效。一些企业在旺季可能有显著更高的需求要求，而另一些企业可能有最低的产量要求。灵活的供应链管理形式有助于提高或降低产量。
+
 -   **高效模型**
+
 对于在利润率极低的行业运营的企业，最高效的供应链管理技术可能提供竞争优势。这包括设备和机械的最佳利用，以及库存管理和订单处理。
+
 -   **定制模型**
+
 如果上述模型都不能满足公司的需求，它总是可以选择定制模型。这通常出现在具有严格技术标准的高度专业化企业中，例如汽车行业。
 
 ### 12.1.3 牛鞭效应
@@ -6730,35 +7350,51 @@ https://doi.org/10.1007/978-981-99-4558-0_12
 ### 12.1.4 订单变化的原因
 
 -   **结构性**
+
     -   **订单批量**：为了简化事情，供应链成员可能会将订单四舍五入，或者他们可能会等到特定日期才下订单，这使得需求预测变得困难。
+
     -   **促销**：折扣、促销和其他特价活动会影响正常需求，并可能导致错误的估计，因为买家试图调整其通常的预测指标以适应这些交易。
+
     -   **长交货期**：如果补货商品需要很长时间才能到达卖家，它将无法与需求同步，并阻碍卖家满足客户需求的能力。
+
 -   **行为性**
+
     -   **短缺博弈**：当上游库存变低时，零售商和供应商会订购大量数量并建立自己的库存，以确保他们能够满足需求，这通常会损害整个供应链。
+
     -   **对积压订单的过度反应**：满足客户需求通常需要额外的选择，例如店内提货和直接从供应商发货。这些不同的要求可能会使供应链变得更加复杂，也可能增加备货的压力。试图确保所有可能选择的供应可能导致库存过剩。
+
     -   **对空库存的恐惧**：供应链成员可能担心库存空空如也并因此失去客户。在高需求下，他们可能会下过多的订单并导致牛鞭效应。
 
 ### 12.1.5 减少牛鞭效应
 
 牛鞭效应加剧是因为供应链利益相关者缺乏对买家为何增加需求的全面了解。提高全链可见性可以帮助每个人理解需求变化的背景。例如，订单的增加可能归因于促销、季节性需求或其他原因。成员可以识别过度反应的潜在原因，并在情况失控之前解决它们。
+
 拥有精确、最新的需求信息是应对牛鞭效应的最佳方法[8]。为此，我们必须从预测驱动的订单系统转向能够与供应链合作伙伴共享信息，从而完全了解实际客户需求的系统。看板系统、供应商管理库存（VMI）、战略供应链合作伙伴关系、精益管理、实时信息共享和准时制库存补充系统是全球众多企业为应对牛鞭效应、建立需求驱动型供应链所采用的一些常见措施。
 
 - **供应商管理库存**
+
 VMI项目使供应商能够实时获取下游合作伙伴的销售和预测数据。结合预设的最低/最高货架库存等参数，算法通过机器学习分析这些数据，从而生成补货建议。通过运用VMI，供应商不再需要等待零售商或分销商库存耗尽才进行补货。相反，企业可以规划在最佳时间安排新货送达，以避免缺货和库存过剩。
 
 - **看板系统**
+
 看板是一种优化供应链的工具，组织可借此提高生产力。它是一种精益或准时制生产方法，仅在需要时补充必要的零部件和库存。这使企业能够在减少库存的同时提高生产力。
 
 - **战略供应链合作伙伴关系**
+
 通过寻找本地供应商来缩短产品所需运输距离，可以减少交货周期和成本。这种方法并非总是可行，但总有可能找到可靠、高效的合作伙伴来帮助缩短交货周期。战略协作意味着与合作伙伴共同努力，提高预测准确性、加强关系，并在问题发生之前就加以预防。统一关键绩效指标（KPI）和其他绩效衡量标准有助于确保所有人目标一致。强有力的协作是抵御牛鞭效应最有效的保障之一，而牛鞭效应通常是由分散的库存管理实践引起的。
 
-- **精益管理**
+
+
+# 精益管理
+
 精益供应链管理旨在最大限度地减少浪费，从而节约成本。精益战略强调高效、简化的流程，并消除任何不为面向客户的产品或服务增加价值的环节。精益供应链管理优先考虑可靠性和可预测性，而非适应性和灵活性。
 
-- **实时信息共享**
+# 实时信息共享
+
 为减轻“牛鞭效应”的影响，供应链参与者应协调其行动。在这种情况下，信息共享至关重要，因为它使不同群体能够协同工作，并看到超出其控制范围的更广泛的供应链。在日益全球化的供应链中，协作至关重要，因为物品可能跨越国界并经过众多企业。
 
-- **准时制库存补货系统**
+# 准时制库存补货系统
+
 准时制库存管理确保库存恰好在生产或满足消费者需求时到达，不会更早。其目标是消除浪费并提高运营效率。这需要与可靠的供应商签订长期合同，因为主要关注点是频率和质量，而非价格。准时制是精益管理的一个例子。在准时制中，制造或服务系统的所有组成部分，包括人员，都被整合在一起。它们相互依存，共同致力于产生良好成果。
 
 通过整合上述一种或多种方法和管理理念，我们不仅可以减轻供应链中的牛鞭效应，还能从改善的长期战略联盟中获益。
@@ -6767,34 +7403,61 @@ VMI项目使供应商能够实时获取下游合作伙伴的销售和预测数�
 
 人工智能在供应链管理中有许多用例，并能推动供应链多个环节的进步[7]。这些应用包括：
 
-1.  **后台自动化**
-    通过将对话式人工智能与机器人流程自动化（RPA）相结合，可以实现文档处理等劳动密集型和重复性任务的自动化。
-2.  **物流自动化**
-    人工智能和自动化流程也有助于改善供应链物流。对运输自动化技术（如无人驾驶卡车）的大量投资，将能够提高我们供应链的效率和规模。
-3.  **仓库自动化**
-    由人工智能赋能的技术（如协作机器人）支持的自动仓库管理，提高了仓库的效率、生产力和安全性。
-4.  **自动化质量检查**
-    人工智能驱动的计算机视觉系统可以辅助进行产品质量检查。由于这些系统不会疲劳，它们可以提高质量保证过程中的生产力和准确性。通过运用计算机视觉，可以自动检测缺陷，从而实现产品检测的自动化并提升产品质量。
-5.  **自动化库存管理**
-    具备计算机视觉和人工智能/机器学习能力的机器人可用于自动化库存管理中的重复性操作，例如实时库存扫描。此类库存扫描机器人也可用于零售业务。然而，在实施此类解决方案之前，分析其可行性并评估其长期效益非常重要。
-6.  **库存优化**
-    通过分析历史需求和供应数据及模式，人工智能驱动的系统可以帮助确定理想的库存水平。
-7.  **区域性预测**
-    供应链人工智能还可以提供全面的区域需求数据，以帮助企业管理者做出更好的决策。例如，每个地区都有自己的节日、假期、时尚潮流等。人工智能驱动的预测系统可以通过采用特定区域的参数，帮助根据区域特定需求定制履行流程。
-8.  **牛鞭效应预防**
-    牛鞭效应是供应链管理中一个主要的关注点。这是因为供应链一端的微小变化在向上游/下游移动时会被放大。通过整合从客户、供应商、制造商和分销商收集的数据，人工智能驱动的预测解决方案可以帮助缓解需求和供应波动，从而调控牛鞭效应。这将有助于减少缺货和积压订单。
-9.  **改进供应商选择**
-    人工智能赋能的供应商关系管理（SRM）软件可以根据价格、采购历史、可持续性等因素帮助进行供应商选择。人工智能驱动的系统还可以协助跟踪、分析和评估供应商绩效数据。
+1. **后台自动化**
+
+   通过将对话式人工智能与机器人流程自动化（RPA）相结合，可以实现文档处理等劳动密集型和重复性任务的自动化。
+
+2. **物流自动化**
+
+   人工智能和自动化流程也有助于改善供应链物流。对运输自动化技术（如无人驾驶卡车）的大量投资，将能够提高我们供应链的效率和规模。
+
+3. **仓库自动化**
+
+   由人工智能赋能的技术（如协作机器人）支持的自动仓库管理，提高了仓库的效率、生产力和安全性。
+
+4. **自动化质量检查**
+
+   人工智能驱动的计算机视觉系统可以辅助进行产品质量检查。由于这些系统不会疲劳，它们可以提高质量保证过程中的生产力和准确性。通过运用计算机视觉，可以自动检测缺陷，从而实现产品检测的自动化并提升产品质量。
+
+5. **自动化库存管理**
+
+   具备计算机视觉和人工智能/机器学习能力的机器人可用于自动化库存管理中的重复性操作，例如实时库存扫描。此类库存扫描机器人也可用于零售业务。然而，在实施此类解决方案之前，分析其可行性并评估其长期效益非常重要。
+
+6. **库存优化**
+
+   通过分析历史需求和供应数据及模式，人工智能驱动的系统可以帮助确定理想的库存水平。
+
+7. **区域性预测**
+
+   供应链人工智能还可以提供全面的区域需求数据，以帮助企业管理者做出更好的决策。例如，每个地区都有自己的节日、假期、时尚潮流等。人工智能驱动的预测系统可以通过采用特定区域的参数，帮助根据区域特定需求定制履行流程。
+
+8. **牛鞭效应预防**
+
+   牛鞭效应是供应链管理中一个主要的关注点。这是因为供应链一端的微小变化在向上游/下游移动时会被放大。通过整合从客户、供应商、制造商和分销商收集的数据，人工智能驱动的预测解决方案可以帮助缓解需求和供应波动，从而调控牛鞭效应。这将有助于减少缺货和积压订单。
+
+9. **改进供应商选择**
+
+   人工智能赋能的供应商关系管理（SRM）软件可以根据价格、采购历史、可持续性等因素帮助进行供应商选择。人工智能驱动的系统还可以协助跟踪、分析和评估供应商绩效数据。
+
 10. **改善供应商沟通**
-    RPA和其他人工智能驱动的工具有助于自动化典型的供应商沟通，例如发票共享和付款提醒。这些活动的自动化有助于避免延误，例如忘记按时向供应商付款，这可能会对货物运输和产出产生不利影响。
+
+   RPA和其他人工智能驱动的工具有助于自动化典型的供应商沟通，例如发票共享和付款提醒。这些活动的自动化有助于避免延误，例如忘记按时向供应商付款，这可能会对货物运输和产出产生不利影响。
+
 11. **更绿色的运输物流**
-    利用交通、道路封闭和天气等因素，人工智能驱动的系统可以通过减少行驶距离来帮助优化运输路线。例如，人工智能可用于优化车辆路线并减少燃料消耗，从而降低排放并增强可持续性。
+
+   利用交通、道路封闭和天气等因素，人工智能驱动的系统可以通过减少行驶距离来帮助优化运输路线。例如，人工智能可用于优化车辆路线并减少燃料消耗，从而降低排放并增强可持续性。
+
 12. **更绿色的仓储**
-    通过运用人工智能维持理想的库存水平，可以最大限度地减少与过量库存存储和运输相关的碳排放。智能能源使用解决方案也有助于减少与仓库能源消耗相关的温室气体排放。
+
+   通过运用人工智能维持理想的库存水平，可以最大限度地减少与过量库存存储和运输相关的碳排放。智能能源使用解决方案也有助于减少与仓库能源消耗相关的温室气体排放。
+
 13. **路线优化**
-    人工智能可用于帮助优化和降低成本，通过寻找和规划更短、更具成本效益的路线。还可以进行实时路线建议，以帮助减少天气和交通拥堵等道路状况带来的影响。
+
+   人工智能可用于帮助优化和降低成本，通过寻找和规划更短、更具成本效益的路线。还可以进行实时路线建议，以帮助减少天气和交通拥堵等道路状况带来的影响。
+
 14. **资源分配**
-    人工智能还可以通过考虑供应链不同环节的生产和需求，帮助自动化资源规划需求，从而最大限度地减少交付次数和物流运输所需时间。
+
+   人工智能还可以通过考虑供应链不同环节的生产和需求，帮助自动化资源规划需求，从而最大限度地减少交付次数和物流运输所需时间。
 
 ## 12.3 人工智能在供应链管理中的应用
 
@@ -6806,7 +7469,7 @@ VMI项目使供应商能够实时获取下游合作伙伴的销售和预测数�
 
 通过在需求预测中应用人工智能，组织能够快速、准确地捕捉消费者行为的宏观和微观趋势，并减少对需求变化驱动因素做出反应所需的时间，从而为组织带来更高的盈利能力。
 
-在这个示例中，我们将使用 `pytrends` 库提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球关于防晒霜的 Google 趋势数据。这将为我们提供对特定产品兴趣度的估算。
+在这个示例中，我们将使用`pytrends`库提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球关于防晒霜的 Google 趋势数据。这将为我们提供对特定产品兴趣度的估算。
 
 ```python
 import pytrends
@@ -6819,7 +7482,7 @@ tr = TrendReq(hl='en-US', tz=360)
 tr.build_payload(kw_list = ["sunscreen"], cat=0, timeframe='2017-01-01 2022-01-01', geo='', gprop='')
 ```
 
-`tr.interest_over_time()` 返回一个 pandas dataframe 对象。我们将重置索引，使索引对应于行号。我们将使用 `head` 打印前几行，以可视化数据框的外观。
+`tr.interest_over_time()`返回一个 pandas dataframe 对象。我们将重置索引，使索引对应于行号。我们将使用`head`打印前几行，以可视化数据框的外观。
 
 ```python
 df = tr.interest_over_time().reset_index()
@@ -6849,6 +7512,7 @@ plt.show()
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_238_0.png)
 
 从图中我们可以看到，防晒霜的搜索量随时间推移而增加，并呈现出某种年度季节性，这可能是由于一年中阳光最强烈的夏季月份对防晒霜的需求更高所致。
+
 接下来，我们将数据分为训练集和测试集，其中测试集是我们提取的最后 20% 的日期。
 
 ```python
@@ -6900,25 +7564,41 @@ plt.show()
 置信区间是用于分类数据点是否被视为异常的区间。当数据点高于上界或低于下界时，它们被视为异常。Brutlag 算法的置信区间如下 [2]：
 
 $$
+
 \begin{aligned}
+
 \hat{y}_{max_t} &= L_{t-1} + P_{t-1} + S_{t-p} + md_{t-p} \\
+
 \hat{y}_{min_t} &= L_{t-1} + P_{t-1} + S_{t-p} - md_{t-p} \\
+
 d_t &= \gamma|y_t - \hat{y}_t| + (1 - \gamma)d_{t-p} \\
+
 \hat{y}_{max_t} &= \hat{y}_t + m(\gamma|y_{t-p} - \hat{y}_{t-p}| + (1 - \gamma)d_{t-2p}) \\
+
 \hat{y}_{min_t} &= \hat{y}_t - m(\gamma|y_{t-p} - \hat{y}_{t-p}| + (1 - \gamma)d_{t-2p})
+
 \end{aligned}
+
 $$
 
 其中
 
 - $k$ 代表时间序列中的测量次数。
+
 - $t$ 代表时间点。
+
 - $y_t$ 代表变量在时间点 $t$ 的预测值。
+
 - $y_t$ 代表时间点 $t$ 的实际测量观测值。
+
 - $p$ 代表时间序列的周期。
+
 - $\alpha$ 代表数据平滑因子。
+
 - $\beta$ 代表趋势平滑因子。
+
 - $\gamma$ 代表季节性变化平滑因子。
+
 - $m$ 代表 Brutlag 置信区间的缩放因子。
 
 让我们首先计算数据点与我们模型预测之间的差异。
@@ -6973,17 +7653,29 @@ Difference between actual and predicted
 ```
 
 | | actual | predicted | difference | UB | LB |
+
 |---|---|---|---|---|---|
+
 | 0 | 11 | 11.262954 | -0.262954 | 11.986079 | 10.539830 |
+
 | 1 | 12 | 10.792813 | 1.207187 | 14.112578 | 7.473047 |
+
 | 2 | 11 | 11.041324 | -0.041324 | 11.154965 | 10.927683 |
+
 | 3 | 10 | 11.857316 | -1.857316 | 16.964936 | 6.749697 |
+
 | 4 | 11 | 10.188302 | 0.811698 | 12.420471 | 7.956134 |
+
 | ... | ... | ... | ... | ... | ... |
+
 | 256 | 35 | 27.752998 | 7.247002 | 35.277667 | 20.228328 |
+
 | 257 | 32 | 28.794269 | 3.205731 | 31.104807 | 26.483730 |
+
 | 258 | 30 | 28.718575 | 1.281425 | 33.757684 | 23.679466 |
+
 | 259 | 34 | 28.650632 | 5.349368 | 32.877352 | 24.423912 |
+
 | 260 | 37 | 34.076066 | 2.923934 | 37.206145 | 30.945987 |
 
 [261 rows x 5 columns]
@@ -7032,19 +7724,31 @@ Data points classified as anomaly are represented in red and normal in green.
 plt.figure(figsize=(20,20))
 ```
 
-plt.plot(predictions.index, predictions)
-plt.plot(df.index, df["sunscreen"])
-plt.plot(normal.index, normal, 'o', color='green')
-plt.plot(anomaly.index, anomaly, 'o', color='red')
+
+
+`plt.plot(predictions.index, predictions)`
+
+`plt.plot(df.index, df["sunscreen"])`
+
+`plt.plot(normal.index, normal, 'o', color='green')`
+
+`plt.plot(anomaly.index, anomaly, 'o', color='red')`
+
 # 绘制 brutlag 置信区间
-plt.plot(df.index, UB, linestyle='--', color='grey')
-plt.plot(df.index, LB, linestyle='--', color='grey')
+
+`plt.plot(df.index, UB, linestyle='--', color='grey')`
+
+`plt.plot(df.index, LB, linestyle='--', color='grey')`
+
 # 格式化图表
-plt.legend(['正常', '异常', '上界',
-            '下界'])
-plt.gcf().autofmt_xdate()
-plt.xlabel("时间")
-plt.show()
+
+`plt.legend(['正常', '异常', '上界', '下界'])`
+
+`plt.gcf().autofmt_xdate()`
+
+`plt.xlabel("时间")`
+
+`plt.show()`
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_243_0.png)
 
@@ -7053,7 +7757,8 @@ plt.show()
 将人工智能应用于供应链的另一个重要用例是质量保证。通过使用计算机视觉，供应链中的质量保证可以实现自动化，全天候运行并保持良好的准确率。这有助于减少有缺陷产品的出货量，从而提高客户满意度并增强品牌可靠性。
 
 在本练习中，我们将使用来自[5]的数据集：
-https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product
+
+`https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product`
 
 该数据集将用于检测铸造制造产品中的缺陷。铸造是一种制造工艺，通常是将液态材料倒入具有所需形状空腔的模具中，然后使其凝固。然而，这些铸件中可能会出现铸造缺陷，这些缺陷是在金属铸造过程中形成的、需要被检测出来的不期望的不规则现象。
 
@@ -7062,20 +7767,23 @@ https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-ca
 质量检验部门负责确保铸件的质量。然而，检验过程是手动进行的，这是一个非常耗时的过程，容易出现人为错误，且并非100%准确。因此，我们将创建一个模型来自动分类合格铸件和有缺陷的铸件。
 
 所有这些照片都是潜水泵叶轮的俯视图。数据集总共包含7348张图像数据。所有图像均为(300*300)像素的灰度图像。所有图像都已应用数据增强。
+
 主要有两个类别：
 
 - 1. 有缺陷
 - 2. 正常
 
 数据已按以下分布划分：
-训练集：deffront 有 3758 张图像，okfront 有 2875 张图像
-测试集：deffront 有 453 张图像，ok_front 有 262 张图像
+
+训练集：`deffront` 有 3758 张图像，`okfront` 有 2875 张图像
+
+测试集：`deffront` 有 453 张图像，`ok_front` 有 262 张图像
 
 在本例中，我们将应用迁移学习，使用先前在单独任务上训练的其他模型的权重。我们将通过仅训练模型的最后几层来实现这一点。迁移学习在训练小数据集模型时非常有效，因为它使用来自其他大数据集的预训练特征，并仅为新任务微调网络。这之所以有效，是因为卷积神经网络在较大数据集上学习到的特征能够捕获各种描述性特征，这些特征足以描述数据，因此我们只需训练最后一层来区分有缺陷的样本和正常的样本。
 
 我们将从导入相关包并可视化用于训练的数据集开始。
 
-```
+```python
 import numpy as np
 import pandas as pd
 import cv2
@@ -7087,7 +7795,7 @@ from tensorflow.keras.preprocessing import image
 from tensorflow.keras.models import Sequential
 ```
 
-```
+```python
 okay_folder = "Supply_Chain/casting_data/casting_data/train/ok_front"
 okay_sample = os.path.join(okay_folder, os.listdir(okay_folder)[0])
 okay_image = cv2.cvtColor(cv2.imread(okay_sample), cv2.COLOR_BGR2RGB)
@@ -7107,14 +7815,14 @@ plt.show()
 
 如您所见，有缺陷的样本中有微小的凹痕，这使其与正常样本区分开来。我们将训练我们的卷积神经网络来区分这两者。为此，我们首先需要创建数据生成器。
 
-```
+```python
 train_data_gen = image.ImageDataGenerator(rescale= 1./255)
 train= train_data_gen.flow_from_directory(directory="Supply_Chain/casting_data/casting_data/train" , target_size=(256,256) , batch_size=32, class_mode = 'binary')
 ```
 
 Found 6633 images belonging to 2 classes.
 
-```
+```python
 train_data_gen = image.ImageDataGenerator(rescale= 1./255)
 test= train_data_gen.flow_from_directory(directory="Supply_Chain/casting_data/casting_data/test" , target_size=(256,256) , batch_size=32, class_mode = 'binary')
 ```
@@ -7122,16 +7830,17 @@ test= train_data_gen.flow_from_directory(directory="Supply_Chain/casting_data/ca
 Found 715 images belonging to 2 classes.
 
 在这种情况下，我们将微调最初在 ImageNet 上训练的 Xception 网络。
+
 我们需要指定将要输入模型的图像的输入形状，并将 `include_top` 设置为 `False`，因为我们希望在 Xception 模型的末尾添加其他层，以便在我们自己的数据上进行训练。
 
-```
+```python
 from tensorflow.keras.applications import Xception
 xcept = Xception(input_shape = (256, 256, 3), include_top = False, weights = 'imagenet')
 ```
 
 在这种情况下，我们将设置 `xcept.layers` 为不可训练，因为我们希望保留已经训练好的权重。我们只会在末尾添加额外的层用于分类任务。
 
-```
+```python
 for layer in xcept.layers:
     layer.trainable = False
 
@@ -7144,15 +7853,15 @@ model = tensorflow.keras.Sequential([
 ])
 ```
 
-```
+```python
 model.compile(optimizer="adam",loss='binary_crossentropy',metrics=['accuracy'])
 ```
 
-```
+```python
 model.summary()
 ```
 
-```
+```text
 Model: "sequential_1"
 
 Layer (type)                Output Shape              Param #   
@@ -7172,11 +7881,11 @@ Trainable params: 33,554,945
 Non-trainable params: 20,861,480
 ```
 
-```
+```python
 model.fit(train,epochs=10,steps_per_epoch=7,validation_data=test,validation_steps=len(test))
 ```
 
-```
+```text
 Epoch 1/10
 7/7 [==============================] - 21s 3s/step - loss: 12.7714 - accuracy: 0.5848 - val_loss: 2.0342 - val_accuracy: 0.7105
 Epoch 2/10
@@ -7202,7 +7911,8 @@ Epoch 9/10
 为了高效分配资源，供应链管理者必须能够估算将一种资源或产品从一个地点转移到另一个地点所需的时间。低估资源配送所需时间可能导致供应链后续环节出现延误，而高估所需时间则会导致资源分配效率低下。因此，供应链管理者能够监控和预测配送所需时间至关重要。人工智能能够综合来自众多来源的信息，以准确预测配送时间，从而使供应链管理者能够据此进行规划。在本例中，我们将开发一个模型来预测从餐厅到配送地点的食品配送时间。
 
 我们将使用的数据集来自此链接[3]：
-https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset?select=train.csv
+
+`https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset?select=train.csv`
 
 让我们从导入所需的包和数据开始。
 
@@ -7230,10 +7940,20 @@ df
 | 4 | 0x70a2 | CHENRES12DEL01 | 32 | 4.6 | 12.972793 | 80.249982 | 13.012793 | 80.289982 | 26-03-2022 | 13:30:00 | 13:45:00 | | | |
 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
 | 45588 | 0x7c09 | JAPRES04DEL01 | 30 | 4.8 | 26.902328 | 75.794257 | 26.912328 | 75.804257 | 24-03-2022 | 11:35:00 | 11:45:00 | | | |
+
+
+
+# 数据概览
+
+以下表格展示了数据集的前几行，包含订单ID、十六进制编码、配送员ID、年龄、评分、餐厅经纬度、配送地点经纬度、订单日期、下单时间、取餐时间等字段。
+
 | 45589 | 0xd641 | AGRRES16DEL01 | 21 | 4.6 | 0.000000 | 0.000000 | 0.070000 | 0.070000 | 16-02-2022 | 19:55:00 | 20:10:00 | | | |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 45590 | 0x4f8d | CHENRES08DEL03 | 30 | 4.9 | 13.022394 | 80.242439 | 13.052394 | 80.272439 | 11-03-2022 | 23:50:00 | 00:05:00 | | | |
 | 45591 | 0x5eee | COIMBRES11DEL01 | 20 | 4.7 | 11.001753 | 76.986241 | 11.041753 | 77.026241 | 07-03-2022 | 13:35:00 | 13:40:00 | | | |
 | 45592 | 0x5fb2 | RANCHIRES09DEL02 | 23 | 4.9 | 23.351058 | 85.325731 | 23.431058 | 85.405731 | 02-03-2022 | 17:10:00 | 17:15:00 | | | |
+
+**天气、交通和车辆状况**
 
 | Weatherconditions | Road_traffic_density | Vehicle_condition |
 |---|---|---|
@@ -7249,6 +7969,8 @@ df
 | Cloudy | High | 0 |
 | Fog | Medium | 2 |
 
+**订单、车辆和节日信息**
+
 | Type_of_order | Type_of_vehicle | multiple_deliveries | Festival |
 |---|---|---|---|
 | Snack | motorcycle | 0 | No |
@@ -7262,6 +7984,8 @@ df
 | Drinks | scooter | 0 | No |
 | Snack | motorcycle | 1 | No |
 | Snack | scooter | 1 | No |
+
+**城市与配送时间**
 
 | City | Time_taken(min) |
 |---|---|
@@ -7277,7 +8001,9 @@ df
 | Metropolitan | (min) 26 |
 | Metropolitan | (min) 36 |
 
-[45593 行 x 20 列]
+数据集共包含45593行和20列。
+
+## 特征工程
 
 现在，我们将通过使用大地线距离将餐厅和配送地点的经纬度值转换为距离度量，来执行一些特征工程。我们还需要相应地格式化数据，使所用时间成为浮点数，并去除天气状况列的前缀。
 
@@ -7307,7 +8033,7 @@ df["Delivery_person_Age"] = df["Delivery_person_Age"].astype(np.int_)
 df["Delivery_person_Ratings"] = df["Delivery_person_Ratings"].astype(np.float16)
 ```
 
-非数值变量需要转换为虚拟变量，以表示特定条件的存在或不存在。例如，在晴朗天气下，Sunny 列将为 True 值，而 Windy、Stormy、Cloudy、Fog 和 Sandstorms 列将为 False。
+非数值变量需要转换为虚拟变量，以表示特定条件的存在或不存在。例如，在晴朗天气下，`Sunny`列将为`True`值，而`Windy`、`Stormy`、`Cloudy`、`Fog`和`Sandstorms`列将为`False`。
 
 ```python
 df = pd.get_dummies(df)
@@ -7334,12 +8060,15 @@ y_pred = regressor.predict(x_test)
 
 很好，我们获得了0.825的高回归分数，我们的模型在预测中的平均误差为3.1分钟。
 
-### 12.3.4 配送优化
+## 12.3.4 配送优化
 
 配送优化通过选择最有效的配送路线，帮助确定从A点到B点最省时、最经济的方式。
+
 更复杂的优化算法帮助企业在考虑司机排班、可用时间、总停靠点、履约预估和法律要求等因素的同时完成订单。优化的重点并非最快或最便宜的路线。目标是找到一条能有效且充分考虑所有相关因素的路径。
-在这个例子中，我们将演示如何通过确定曼哈顿每家面包店应向每家咖啡馆配送多少个牛角包来优化供应链[6]。我们将通过最小化Wasserstein损失（也称为推土机距离）来实现这一目标。
-我们将使用Python Optimal Transport包来完成此任务[6]。
+
+在这个例子中，我们将演示如何通过确定曼哈顿每家面包店应向每家咖啡馆配送多少个牛角包来优化供应链[6]。我们将通过最小化`Wasserstein`损失（也称为推土机距离）来实现这一目标。
+
+我们将使用`Python Optimal Transport`包来完成此任务[6]。
 
 ```python
 try:
@@ -7355,8 +8084,9 @@ import time
 import ot
 ```
 
-我们使用的数据是通过Google地图查询曼哈顿的面包店和咖啡馆提取的。我们合成了虚构的生产和销售值，两者加起来是相同数量的牛角包。该文件可从[6]下载：
-https://github.com/PythonOT/POT/blob/master/data/manhattan.npz?raw=true
+我们使用的数据是通过`Google`地图查询曼哈顿的面包店和咖啡馆提取的。我们合成了虚构的生产和销售值，两者加起来是相同数量的牛角包。该文件可从[6]下载：
+
+`https://github.com/PythonOT/POT/blob/master/data/manhattan.npz?raw=true`
 
 在这种情况下，解决方案将通过计算推土机距离来生成。推土机距离是在给定成本矩阵的情况下，将一个分布（牛角包的生产）转换为另一个分布（牛角包的消费）所产生的最小成本。
 
@@ -7374,9 +8104,11 @@ print('Cafe sale: {}'.format(cafe_prod))
 print('Total croissants : {}'.format(cafe_prod.sum()))
 ```
 
-Bakery production: [31. 48. 82. 30. 40. 48. 89. 73.]
-Cafe sale: [82. 88. 92. 88. 91.]
-Total croissants : 441.0
+`Bakery production: [31. 48. 82. 30. 40. 48. 89. 73.]`
+
+`Cafe sale: [82. 88. 92. 88. 91.]`
+
+`Total croissants : 441.0`
 
 让我们在地图上绘制位置和供应/需求数量。较大的圆圈代表较大的需求/供应量。
 
@@ -7390,9 +8122,9 @@ plt.legend()
 plt.title('Manhattan Bakeries and Cafés')
 ```
 
-Text(0.5, 1.0, 'Manhattan Bakeries and Cafés')
+`Text(0.5, 1.0, 'Manhattan Bakeries and Cafés')`
 
-# 曼哈顿的面包店和咖啡馆
+### 曼哈顿的面包店和咖啡馆
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_255_0.png)
 
@@ -7438,7 +8170,7 @@ time_emd = time.time() - start
 print(time_emd, "seconds")
 ```
 
-0.0009844303131103516 seconds
+`0.0009844303131103516 seconds`
 
 现在让我们可视化解决方案。粗线应显示需要从一个面包店运输到另一个面包店的较大量的牛角包。
 
@@ -7485,24 +8217,36 @@ W = np.sum(ot_emd * C)
 print('Wasserstein loss (EMD) = {0:.2f}'.format(W))
 ```
 
-Wasserstein loss (EMD) = 10838179.41
+`Wasserstein loss (EMD) = 10838179.41`
 
-### 练习
+## 练习
 
 1. 列出供应链部门的三个不同角色和职责。
+
 2. 对于下面供应链周期的每个阶段，解释改进每个阶段将如何影响供应链。
+
    - 计划
    - 采购
    - 制造
    - 配送
    - 退货
+
 3. 列出三个供应链模型的例子并说明其好处。
+
 4. 定义牛鞭效应。
+
 5. 列出导致订单数量变化的三个潜在原因。
+
 6. 提供三个减少牛鞭效应的解决方案。
+
 7. 识别供应链管理中的三个不同挑战。
+
+
+
 8. 对于第7点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
+
 9. 使用几个产品的谷歌趋势数据进行需求预测：
+
    - 无檐小便帽
    - 托特包
    - 自行车
@@ -7521,15 +8265,16 @@ Wasserstein loss (EMD) = 10838179.41
 8. Stitchdiary (2017) The Bullwhip Effect. https://medium.com/@stitchdiary/the-bullwhip-effect-c40751d768ba. Accessed 27 Apr 2023
 
 # 第13章
+
 ## 运营管理中的人工智能
 
 ### 学习成果
 
--   理解运营部门的角色与职责。
--   解释业务流程管理中执行的步骤。
--   解释六西格玛中执行的步骤。
--   识别人工智能可应用于运营管理的方式。
--   开发用于预测根本原因、预测机器故障和执行流程自动化的人工智能解决方案。
+- 理解运营部门的角色与职责。
+- 解释业务流程管理中执行的步骤。
+- 解释六西格玛中执行的步骤。
+- 识别人工智能可应用于运营管理的方式。
+- 开发用于预测根本原因、预测机器故障和执行流程自动化的人工智能解决方案。
 
 ## 13.1 运营管理简介
 
@@ -7540,9 +8285,8 @@ Wasserstein loss (EMD) = 10838179.41
 运营管理负责各种关键的组织决策。一些例子包括确定制造工厂的规模、项目管理流程以及维护信息技术基础设施。其他运营挑战包括库存水平管理（包括业务流程水平和原材料采购）、质量控制、人工处理和维护标准。
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2023
-T. T. Teoh, Y. J. Goh, *Artificial Intelligence in Business Management*,
-Machine Learning: Foundations, Methodologies, and Applications,
-https://doi.org/10.1007/978-981-99-4558-0_13
+
+T. T. Teoh, Y. J. Goh, *Artificial Intelligence in Business Management*, Machine Learning: Foundations, Methodologies, and Applications, https://doi.org/10.1007/978-981-99-4558-0_13
 
 ### 13.1.1 业务流程管理
 
@@ -7550,11 +8294,11 @@ https://doi.org/10.1007/978-981-99-4558-0_13
 
 业务流程管理的生命周期包括五个步骤，如图13.1所示：
 
-1.  设计和分析如何改进和优化流程的想法。
-2.  建模变更将如何影响流程和整个组织。
-3.  使用允许您轻松创建和编辑流程的软件来执行您的新流程。
-4.  监控和控制您的流程，以确保它们正常运行。
-5.  持续优化和完善您的实施。
+1. 设计和分析如何改进和优化流程的想法。
+2. 建模变更将如何影响流程和整个组织。
+3. 使用允许您轻松创建和编辑流程的软件来执行您的新流程。
+4. 监控和控制您的流程，以确保它们正常运行。
+5. 持续优化和完善您的实施。
 
 图13.1 业务流程管理[5]
 
@@ -7563,48 +8307,49 @@ https://doi.org/10.1007/978-981-99-4558-0_13
 ### 13.1.2 六西格玛
 
 六西格玛是一种管理方法，旨在通过识别当前流程中的问题来帮助提高商品和服务的质量。六西格玛的目标是在一百万个机会中实现少于3.4个缺陷或低效。
+
 DMAIC是实施六西格玛方法论最广泛使用的工具。它通过5个简单的步骤来改进制造流程，如图13.2所示：
+
 定义 – 测量 – 分析 – 改进 – 控制
 
--   **定义**：确定特定制造流程的问题以及如何改进它。确定要使用的适当工具或资源。
--   **测量**：量化流程的性能。这有助于找出提高性能的最佳前进道路。
--   **分析**：分析流程，找出哪里做错了或可以改进的地方。
--   **改进**：确定解决方案并确定最佳前进选项。
--   **控制**：在每个新流程中进行微小的更改，以便结果可以轻松地与之前的结果进行比较，以确定情况是否正在改善。
+- **定义**：确定特定制造流程的问题以及如何改进它。确定要使用的适当工具或资源。
+- **测量**：量化流程的性能。这有助于找出提高性能的最佳前进道路。
+- **分析**：分析流程，找出哪里做错了或可以改进的地方。
+- **改进**：确定解决方案并确定最佳前进选项。
+- **控制**：在每个新流程中进行微小的更改，以便结果可以轻松地与之前的结果进行比较，以确定情况是否正在改善。
 
 ### 13.1.3 供应链管理（SCM）与运营管理（OM）
 
 供应链管理和运营管理是两个密切相关的领域，两个领域的一些管理者都精通两者[4]。每种类型的管理者所处理的内容存在差异，包括他们监督组织的不同部分。如果您擅长组织、传递和管理信息，那么这两个领域中的任何一个都可能适合您。
+
 以下是供应链管理和运营管理之间的一些区别[4]：
 
--   **资源管理与职能管理**
-供应链管理主要涉及管理商品和服务的流动。而运营管理主要涉及管理运营或职能。
+-   **资源管理与职能管理**：供应链管理主要涉及管理商品和服务的流动。而运营管理主要涉及管理运营或职能。
 
 图13.2 六西格玛[6]
 
--   **公司内部关注与公司外部关注**
-供应链管理主要关注发生在公司或贸易之外的事件，例如将产品交付到适当的区域、获取材料等，而运营管理主要关注发生在企业或贸易内部的事件。
--   **供应与流程**
-供应链管理管理商品和产品的供应或流动，而运营管理管理商品和产品的流程。
--   **评估与规划**
-供应链管理的大部分时间用于评估，即根据定性和定量标准分析和批准分销商，以及可协商合同，即在各方之间创建合同。
+-   **公司内部关注与公司外部关注**：供应链管理主要关注发生在公司或贸易之外的事件，例如将产品交付到适当的区域、获取材料等，而运营管理主要关注发生在企业或贸易内部的事件。
 
-相比之下，运营管理的大部分时间用于规划、指导、安排和执行。
+-   **供应与流程**：供应链管理管理商品和产品的供应或流动，而运营管理管理商品和产品的流程。
 
--   **供应链活动与开发活动**
-供应链管理流程涉及所有供应链活动的设计、规划、执行、控制和监控。运营管理流程包括规划、协调和指导工作，从而促进开发。
--   **降低运营成本与增加收入**
-供应链管理的好处包括降低运营成本、增加现金流、降低风险、改善质量控制等。运营管理的好处包括增加收入、提高员工敬业度、提高客户满意度、提高产品质量等。
--   **目标差异**
-供应链管理的主要目标是增加产生的总价值、提高整体组织绩效、有效管理库存等，而运营管理的主要目标是利用组织资源开发产品、服务或商品，提高客户满意度，并按时提供所需质量的物品。
+-   **评估与规划**：供应链管理的大部分时间用于评估，即根据定性和定量标准分析和批准分销商，以及可协商合同，即在各方之间创建合同。相比之下，运营管理的大部分时间用于规划、指导、安排和执行。
+
+-   **供应链活动与开发活动**：供应链管理流程涉及所有供应链活动的设计、规划、执行、控制和监控。运营管理流程包括规划、协调和指导工作，从而促进开发。
+
+-   **降低运营成本与增加收入**：供应链管理的好处包括降低运营成本、增加现金流、降低风险、改善质量控制等。运营管理的好处包括增加收入、提高员工敬业度、提高客户满意度、提高产品质量等。
+
+-   **目标差异**：供应链管理的主要目标是增加产生的总价值、提高整体组织绩效、有效管理库存等，而运营管理的主要目标是利用组织资源开发产品、服务或商品，提高客户满意度，并按时提供所需质量的物品。
 
 ## 13.2 运营管理中的人工智能
 
 人工智能可以通过高效利用数据预测事件，在许多方面提高业务运营效率。这可以帮助运营经理减少员工完成的重复性工作量，或提供有助于降低组织成本的见解。人工智能应用于业务运营的一些示例如下：
 
 1.  **预测运营故障**：这有助于标记异常情况，使组织能够避免重大灾难。此类支持人工智能的系统应能够监控材料、机器和设备，以预测潜在故障。此外，它们还可以扩展到与客户交互的系统，如订单和供应采购。
+
 2.  **自动化重复性流程**：由于将日常事务外包给“智能”技术，员工可以专注于更多增值工作，单位可以用更少的人员更高效地运行。
+
 3.  **预测故障原因**：经常发生的常见问题可以输入到这些智能算法中，这些算法可以帮助推荐处理运营过程中发生的事件的最佳方法。
+
 4.  **改进产品质量检查**：通过使用人工智能利用过去的数据训练模型来检测缺陷，可以在质量检查过程中标记异常，从而减少制造过程中的产品缺陷，提高制造过程的质量。
 
 ## 13.3 人工智能在运维中的应用
@@ -7619,7 +8364,7 @@ IT运维每天会收到用户提交的大量服务事件。这些事件通常只
 
 例如，表象可能是用户看到一条消息：“我们无法保存您的更改。请联系管理员。”这可能是由于数据库没有磁盘空间造成的。IT运维人员需要时间来找出根本原因，而这个调查过程可能会显著影响解决时间。这可能需要其他专家的帮助，可能是开发人员或产品供应商，这可能会延长解决时间。人工智能可以通过观察表象并帮助对可能的根本原因进行数据驱动的猜测，从而帮助员工更快地修复根本原因。在这个例子中，我们将构建一个AI模型，该模型可以利用从日志中提取的特征来帮助预测所面临问题的根本原因。
 
-我们将使用的数据名为 `root_cause_analysis.csv`。可以从[1]获取：
+我们将使用的数据名为`root_cause_analysis.csv`。可以从[1]获取：
 
 https://www.kaggle.com/datasets/aryashah2k/datasets-in-it-ops-applied-ai.
 
@@ -7629,9 +8374,9 @@ https://www.kaggle.com/datasets/aryashah2k/datasets-in-it-ops-applied-ai.
 
 我们将首先加载数据集并对其进行预处理，使其准备好供机器学习使用。
 
-首先，我们使用 `read_csv` 方法将CSV加载到Pandas数据框中。然后，我们打印数据框的数据类型和内容，以检查加载是否成功。
+首先，我们使用`read_csv`方法将CSV加载到Pandas数据框中。然后，我们打印数据框的数据类型和内容，以检查加载是否成功。
 
-接下来，我们需要将数据转换为可用的格式。在这种情况下，根本原因是文本格式，需要转换为整数。我们将使用Scikit-learn中的标签编码器将根本原因转换为整数。然后，我们将特征分离为X，标签分离为Y。
+接下来，我们需要将数据转换为可用的格式。在这种情况下，根本原因是文本格式，需要转换为整数。我们将使用Scikit-learn中的标签编码器将根本原因转换为整数。然后，我们将特征分离为`X`，标签分离为`Y`。
 
 ```python
 # Importing necessary libraries
@@ -7695,7 +8440,8 @@ Shape of feature variables : (1000, 7)
 Shape of target variable : (1000,)
 ```
 
-让我们创建一个决策树模型，根据表象预测根本原因。决策树模型允许我们追溯可能导致观察到错误的各种条件。为了用一个更简单的例子来说明这一点，我们将 `max_depth` 设置为3，并可视化训练好的模型。
+让我们创建一个决策树模型，根据表象预测根本原因。决策树模型允许我们追溯可能导致观察到错误的各种条件。为了用一个更简单的例子来说明这一点，我们将`max_depth`设置为3，并可视化训练好的模型。
+
 为了测试，我们将留出20%的记录用于评估我们的模型。
 
 ```python
@@ -7722,9 +8468,19 @@ Accuracy score: 73.50%
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_268_0.png)
 
-深度为3时，该树能够很好地隔离某些网络延迟的情况。在基尼系数为0.039且训练样本包含类别[3, 0, 148]的叶节点中，这些情况被定义为DELAY为True，但CPU_LOAD和MEMORY_LOAD均为False。这是合理的，因为错误不是由计算机引起的，而是网络问题。
+深度为3时，该树能够很好地隔离某些网络延迟的情况。在基尼系数为0.039且训练样本包含类别[3, 0, 148]的叶节点中，这些情况被定义为`DELAY`为True，但`CPU_LOAD`和`MEMORY_LOAD`均为False。这是合理的，因为错误不是由计算机引起的，而是网络问题。
 
 在上面的例子中，为了简单可视化，我们将模型限制为仅深度为3。但正因为如此，它只能查看3个二进制特征。我们现在将移除此限制，并执行k折交叉验证来估计训练模型的预期准确率。K折交叉验证使用5种不同的数据划分训练5个模型。完成后，我们可以计算5个模型的平均准确率，以可靠地估计模型部署时的性能。
+
+
+
+# 13 运营管理中的人工智能
+
+## 13.3 人工智能在运营中的应用
+
+### 13.3.1 根因分析
+
+首先，我们使用决策树分类器构建一个根因分析模型，并通过交叉验证评估其性能。
 
 ```python
 from sklearn.tree import DecisionTreeClassifier
@@ -7756,9 +8512,9 @@ Accuracy score: 86.00%
 
 既然我们已经开发了一个根因分析模型，我们可以用它来预测新事件的原因。当新事件发生时，我们可以识别事件的表象，并在此处填充相关的特征变量，如CPU负载、内存负载、延迟和错误代码。
 
-然后将这些特征传递给模型的预测函数，该函数将返回根本原因的类别预测。然后，该类别将被转换为根本原因，在本例中可能是DATABASE_ISSUE、MEMORY或NETWORK_DELAY。
+然后将这些特征传递给模型的预测函数，该函数将返回根本原因的类别预测。然后，该类别将被转换为根本原因，在本例中可能是`DATABASE_ISSUE`、`MEMORY`或`NETWORK_DELAY`。
 
-在下面的例子中，我们演示了当CPU_LOAD较高且ERROR_1003出现时，很可能是由于MEMORY问题。这可以帮助IT运维人员通过检查服务器内存来快速尝试隔离问题。
+在下面的例子中，我们演示了当`CPU_LOAD`较高且`ERROR_1003`出现时，很可能是由于`MEMORY`问题。这可以帮助IT运维人员通过检查服务器内存来快速尝试隔离问题。
 
 ```python
 CPU_LOAD=1
@@ -7799,12 +8555,12 @@ print(label_encoder.inverse_transform(prediction))
 
 已在`aps_failure_training_set_processed_8bit.csv`和`aps_failure_test_set_processed_8bit.csv`中应用的数据预处理步骤如下：
 
-1.  将“na”等缺失字段替换为NaN。
-2.  对于使用双曲正切函数`tanh()`作为激活函数的神经网络模型，将二值列“class”映射为{−1,1}，而非1和0。
-3.  使用`fancyimpute` Python包的K近邻估计，分别对训练和测试数据填充缺失字段。
-4.  在训练数据中将特征列归一化为零均值、单位方差。将为训练数据计算的归一化系数应用于测试数据。
-5.  将特征列裁剪到[-1, 1]范围，以减弱异常值的影响。
-6.  降低数据精度，使每个值能放入单个字节。在此步骤之前，所有字段均在[-1, 1]范围内，且为`np.float32`数据类型。在此步骤之后，它们位于[-0.9921875, 0.9921875]范围内。
+1. 将“na”等缺失字段替换为NaN。
+2. 对于使用双曲正切函数`tanh()`作为激活函数的神经网络模型，将二值列“class”映射为{−1,1}，而非1和0。
+3. 使用`fancyimpute` Python包的K近邻估计，分别对训练和测试数据填充缺失字段。
+4. 在训练数据中将特征列归一化为零均值、单位方差。将为训练数据计算的归一化系数应用于测试数据。
+5. 将特征列裁剪到[-1, 1]范围，以减弱异常值的影响。
+6. 降低数据精度，使每个值能放入单个字节。在此步骤之前，所有字段均在[-1, 1]范围内，且为`np.float32`数据类型。在此步骤之后，它们位于[-0.9921875, 0.9921875]范围内。
 
 让我们从导入数据开始。
 
@@ -7842,9 +8598,11 @@ print("cost of not checking trucks:", ignore_breakdowns_cost, "dollars")
 print("minimum cost is", min(check_all_trucks_cost, ignore_breakdowns_cost), "dollars per", len(y_test), "truck-days")
 ```
 
+```
 cost of checking all trucks everyday: 187500 dollars
 cost of not checking trucks: 156250 dollars
 minimum cost is 156250 dollars per 16000 truck-days
+```
 
 根据我们的计算，如果不检查任何卡车，仅在故障发生后进行修理，公司将产生156250美元的成本。利用人工智能预测故障发生的可能性，我们可以尝试降低维护卡车车队的成本。
 
@@ -7855,7 +8613,9 @@ model.fit(X_train, y_train)
 print("Test Accuracy: {:.4f}%".format(model.score(X_test, y_test) * 100))
 ```
 
+```
 Test Accuracy: 98.9500%
+```
 
 在这种情况下，我们开发了一个准确率达到98.95%的模型。这看起来很好，但实际上，常规准确率可能无法很好地代表数据，因为无故障的情况比有故障的情况更多。相反，我们应该使用平衡准确率分数指标，它计算每个类别的准确率分数并取平均值，使所有类别获得相等的权重。
 
@@ -7866,10 +8626,11 @@ print()
 print("Balanced accuracy score: {:.4f}%".format(balanced_accuracy_score(y_test, model.predict(X_test)) * 100))
 ```
 
+```
 Number of operational truck-days: 15625
 Number of breakdowns: 375
-
 Balanced accuracy score: 83.5861%
+```
 
 ```python
 predictions = model.predict(X_test)
@@ -7879,9 +8640,12 @@ cost = fp * cost_1 + fn * cost_2
 print("cost is", cost, "dollars per", len(y_test), "truck-days")
 ```
 
+```
 cost is 61460 dollars per 16000 truck-days
+```
 
 使用当前模型，我们已将运营成本从每16000卡车日156250美元降低到61460美元。
+
 已知数据不平衡，无故障情况比有故障情况多59倍，模型会倾向于预测没有故障。因此，我们可以通过应用SMOTE来尝试减少这种影响，通过在故障特征之间进行插值来创建更多合成样本，从而为代表性不足的类别创建更多样本。
 
 ```python
@@ -7900,14 +8664,18 @@ cost = fp * cost_1 + fn * cost_2
 print("cost is", cost, "dollars per", len(y_test), "truck-days")
 ```
 
+```
 Balanced accuracy score: 95.3696%
 cost is 16470 dollars per 16000 truck-days
+```
 
 ```python
 print("cost savings in percent = {:.4f}%".format((1 - cost/min(check_all_trucks_cost, ignore_breakdowns_cost)) * 100))
 ```
 
+```
 cost savings in percent = 89.4592%
+```
 
 在考虑了类别不平衡后，我们能够进一步将成本降低到每16000卡车日16470美元。通过这个例子，我们证明了为预测性维护训练的模型能够将运营成本降低89.45%。
 
@@ -7921,13 +8689,11 @@ cost savings in percent = 89.4592%
 
 在本例中，我们将介绍如何使用UiPath通过RPA自动化表单填写过程[3]。
 
--   步骤1：让我们首先创建一个包含虚假个人详细信息的csv文件，如下图13.3所示。Google表单将填充此数据。
--   步骤2：打开你的UiPath Studio，然后点击“Process”，如图13.4所示。
--   步骤3：为你的流程选择一个名称，然后点击“Create”按钮，如图13.5所示。
--   步骤4：点击“Open Main Workflow”，如图13.6所示。
--   步骤5：点击“Drop Activity Here”，然后从活动框中搜索“Sequence”活动，如图13.7所示。
-
-## 13 运营管理中的人工智能
+- **步骤1**：让我们首先创建一个包含虚假个人详细信息的csv文件，如下图13.3所示。Google表单将填充此数据。
+- **步骤2**：打开你的UiPath Studio，然后点击“Process”，如图13.4所示。
+- **步骤3**：为你的流程选择一个名称，然后点击“Create”按钮，如图13.5所示。
+- **步骤4**：点击“Open Main Workflow”，如图13.6所示。
+- **步骤5**：点击“Drop Activity Here”，然后从活动框中搜索“Sequence”活动，如图13.7所示。
 
 | 姓名 | 邮箱 | 地址 |
 |---|---|---|
@@ -7935,61 +8701,73 @@ cost savings in percent = 89.4592%
 | 亚伦·帕克 | parker.bin6i | 3516 Hilltop Street Ashfield Massachusetts(MA) 01330 |
 | 肯特·贾夸尔 | jaquan1985 | 4400 Victoria Street Lake Villa Illinois(IL) 60046 |
 
-图 13.3 步骤 1：示例 Excel
+**图 13.3 步骤 1：示例 Excel**
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_275_0.png)
 
-图 13.4 步骤 2：点击“流程”
+**图 13.4 步骤 2：点击“流程”**
 
-步骤 6：选择序列活动后，点击“在此处放置活动”，搜索“读取 CSV”活动，并按图 13.8 所示添加它。“读取 CSV”活动用于读取 CSV 文件。
-
-步骤 7：点击文件夹图标以提供 CSV 文件的地址。然后，通过点击“+”图标，再点击“创建变量”，创建一个新的输出变量，如图 13.9 所示。勾选 CSV 头文件，以便我们可以使用 CSV 标题，如“姓名”、“地址”和“联系方式”。
-
-步骤 8：将变量命名为 `data` 并按回车键，如图 13.10 所示。
-
-步骤 9：现在，通过点击“+”按钮并在搜索栏中搜索，添加“遍历每一行”活动，如图 13.11 所示。这将允许我们逐行处理 CSV 文件的每一行。
-
-步骤 10：在“遍历每一行”下，提供一个名为 `CurrentRow` 的迭代变量，如图 13.12 所示。在“输入”下，点击我们之前在 `read_csv` 流程中定义的 `data` 变量。
-
-## 13.3 人工智能在运营中的应用
+- **步骤6**：选择序列活动后，点击“在此处放置活动”，搜索“读取 CSV”活动，并按图 13.8 所示添加它。“读取 CSV”活动用于读取 CSV 文件。
+- **步骤7**：点击文件夹图标以提供 CSV 文件的地址。然后，通过点击“+”图标，再点击“创建变量”，创建一个新的输出变量，如图 13.9 所示。勾选 CSV 头文件，以便我们可以使用 CSV 标题，如“姓名”、“地址”和“联系方式”。
+- **步骤8**：将变量命名为`data`并按回车键，如图 13.10 所示。
+- **步骤9**：现在，通过点击“+”按钮并在搜索栏中搜索，添加“遍历每一行”活动，如图 13.11 所示。这将允许我们逐行处理 CSV 文件的每一行。
+- **步骤10**：在“遍历每一行”下，提供一个名为`CurrentRow`的迭代变量，如图 13.12 所示。在“输入”下，点击我们之前在`read_csv`流程中定义的`data`变量。
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_276_0.png)
 
-图 13.5 步骤 3：创建流程
+**图 13.5 步骤 3：创建流程**
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_276_1.png)
 
-图 13.6 步骤 4：打开工作流
+**图 13.6 步骤 4：打开工作流**
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_277_0.png)
 
-图 13.7 步骤 5：创建序列活动
+**图 13.7 步骤 5：创建序列活动**
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_277_1.png)
 
-图 13.8 添加“读取 CSV”操作
+**图 13.8 添加“读取 CSV”操作**
 
-步骤 11：现在，在您选择的浏览器中打开要填写的 Google 表单链接，如图 13.13 所示。
+- **步骤11**：现在，在您选择的浏览器中打开要填写的 Google 表单链接，如图 13.13 所示。
+- **步骤12**：现在，在每一行活动的主体中，点击“+”按钮并添加“使用应用程序/浏览器”活动，如图 13.14 所示。这将允许我们打开浏览器。
+- **步骤13**：点击“指示要自动化的应用程序”按钮，如图 13.15 所示。
 
-步骤 12：现在，在每一行活动的主体中，点击“+”按钮并添加“使用应用程序/浏览器”活动，如图 13.14 所示。这将允许我们打开浏览器。
 
-步骤 13：点击“指示要自动化的应用程序”按钮，如图 13.15 所示。
 
-步骤 14：在“浏览器 URL”下提供 Google 表单链接。点击“+”号，搜索“键入”活动，并将其添加到序列中，如图 13.16 所示。在此示例中，我们将创建 3 组“键入”活动，因为我的 Google 表单中有 3 个字段，但您可以根据需要添加任意数量。
+# 步骤 14 至 22：使用 UiPath 自动化 Google 表单填写
 
-步骤 15：首先确保您的 Google 表单已在 UiPath 后台打开，然后点击“在 Edge 中指示”（图 13.17）。
+## 步骤 14：设置自动键入
 
-步骤 16：点击网页上要键入/添加数据的字段，并将其锚定到某个描述性内容上，如图 13.18 所示。
+在“浏览器 URL”下提供 Google 表单链接。点击“+”号，搜索“键入”活动，并将其添加到序列中，如图 13.16 所示。在此示例中，我们将创建 3 组“键入”活动，因为我的 Google 表单中有 3 个字段，但您可以根据需要添加任意数量。
 
-步骤 17：键入 `CurrentRow(“Name”).toString` 以引用 CSV 文件中的“姓名”变量，如图 13.19 所示。对“键入活动”操作所需的所有字段重复步骤 14 到 17。
+## 步骤 15：指示网页元素
 
-步骤 18：现在搜索“点击活动”并按图 13.20 所示添加它。
+首先确保您的 Google 表单已在 UiPath 后台打开，然后点击“在 Edge 中指示”（图 13.17）。
 
-步骤 19：通过单击一次按钮，再单击一次“提交”字样，将点击锚定到提交按钮，如图 13.21 所示。
+## 步骤 16：锚定输入字段
 
-步骤 20：点击“+”按钮并搜索“导航浏览器”。将其添加到序列中，如图 13.22 所示。
+点击网页上要键入/添加数据的字段，并将其锚定到某个描述性内容上，如图 13.18 所示。
 
-步骤 21：选择“关闭标签页”以关闭表单，如图 13.23 所示。
+## 步骤 17：引用 CSV 变量
+
+键入`CurrentRow("Name").toString`以引用 CSV 文件中的“姓名”变量，如图 13.19 所示。对“键入活动”操作所需的所有字段重复步骤 14 到 17。
+
+## 步骤 18：添加点击活动
+
+现在搜索“点击活动”并按图 13.20 所示添加它。
+
+## 步骤 19：锚定提交按钮
+
+通过单击一次按钮，再单击一次“提交”字样，将点击锚定到提交按钮，如图 13.21 所示。
+
+## 步骤 20：添加导航浏览器活动
+
+点击“+”按钮并搜索“导航浏览器”。将其添加到序列中，如图 13.22 所示。
+
+## 步骤 21：关闭标签页
+
+选择“关闭标签页”以关闭表单，如图 13.23 所示。
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_279_0.png)
 
@@ -7999,7 +8777,9 @@ cost savings in percent = 89.4592%
 
 图 13.12 步骤 10：遍历行
 
-步骤 22：现在我们的流程已准备就绪，您只需点击绿色的“播放”按钮即可运行。RPA 脚本将读取 CSV 文件中所有可用的行，并将它们逐一填入 Google 表单，无需任何人工交互。
+## 步骤 22：运行流程
+
+现在我们的流程已准备就绪，您只需点击绿色的“播放”按钮即可运行。RPA 脚本将读取 CSV 文件中所有可用的行，并将它们逐一填入 Google 表单，无需任何人工交互。
 
 此示例演示了如何使用 RPA 来自动化重复性任务，例如将详细信息填入 Google 表单。RPA 还有许多其他有用的应用，例如发票自动化、员工入职、工资自动化等等。各种业务运营的自动化可以帮助减少人类完成的任务量，从而提高整个业务的运营效率。
 
@@ -8047,7 +8827,7 @@ cost savings in percent = 89.4592%
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_284_2.png)
 
-### 练习
+## 练习
 
 1.  列出运营部门的三个不同角色和职责。
 2.  解释业务流程管理的目的，并列出涉及的五个步骤。
@@ -8056,7 +8836,7 @@ cost savings in percent = 89.4592%
 5.  对于第 4 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
 6.  开发一个流程自动化机器人，该机器人可以使用 UiPath 帮助创建新帐户并发送确认电子邮件。
 
-### 参考文献
+## 参考文献
 
 1.  Aryashah2k (2022) 事件根本原因分析。https://www.kaggle.com/code/aryashah2k/incident-root-cause-analysis。访问于 2023 年 4 月 27 日
 2.  Gary (2021) 什么是运营管理 - 定义与指南。https://checkflow.io/what-is-operations-management。访问于 2023 年 4 月 27 日
@@ -8066,8 +8846,7 @@ cost savings in percent = 89.4592%
 6.  VectorMine (2023) 六西格玛技术工具流程改进库存矢量（免版税）1999676261 | Shutterstock。https://www.shutterstock.com/image-vector/six-sigma-techniques-tools-process-improvement-1999676261。访问于 2023 年 5 月 13 日
 7.  UCIML (2016) Scania 卡车的气压系统故障。https://www.kaggle.com/datasets/uciml/aps-failure-at-scania-trucks-data-set。访问于 2023 年 4 月 27 日
 
-# 第 14 章
-## 企业财务中的人工智能
+# 第 14 章 企业财务中的人工智能
 
 ![](img/7fe4c7494eebae2dfeaabc0a979afc60_286_0.png)
 
@@ -8082,10 +8861,12 @@ cost savings in percent = 89.4592%
 
 财务部门负责监督公司内所有涉及资金的运营。融资、风险分析、投资、会计和合规等任务由财务部门执行 [1]。
 
-**融资**
+### 融资
+
 公司需要资金或资本来运营，有多种方式可以获得资金。财务部门负责决定公司的资本结构，并为运营筹集资金。企业可以使用多种工具为其运营融资。这些工具包括公司债券、银行贷款、股票和其他金融工具。为了获得所需的资金，财务部门需要谈判贷款条款、与潜在投资者建立联系，并与现有股东保持关系。他们还必须考虑每种融资方式的利弊，以最好地匹配公司的需求。
 
-**投资**
+### 投资
+
 企业领导者寻求财务部门关于如何投资可用资金的指导。财务部门的顾问会识别有利可图的机会企业可以采取的行动。他们通过分析各种机会的预期回报以及资助这些项目所需的资金，来比较不同的投资项目（包括公司内部和外部的项目）。他们还必须决定资助哪些项目以及资助多少，以帮助公司实现利润最大化。
 
 ### 风险分析
@@ -8104,16 +8885,20 @@ cost savings in percent = 89.4592%
 
 将人工智能应用于企业金融至关重要。企业金融投资和交易是企业活动的关键形式，不仅对特定行业，而且对国家和地区经济，乃至整个社会都有重大影响。
 
-- (1) **流程自动化**
+### (1) 流程自动化
+
 流程自动化可用于财务部门，以简化重复性流程。通过提取信息和验证交易的合法性来处理索赔，可以使用人工智能和机器人流程自动化来检测和识别发票中的文本。文档也可以被分类，以便正确标记并路由到合适的团队。此类示例有助于减少财务团队花费的时间，并使他们能够执行更复杂的任务。
 
-- (2) **信用违约**
+### (2) 信用违约
+
 破产和违约是公司的重大风险，因为他们可能永远无法收回提供服务所得的现金，甚至无法收回借给债务人的资本。我们可以利用人工智能来预测破产，同时考虑与我们交易的公司的财务状况。更高的违约预测准确性将使企业能够更好地预测并计划有效地收回款项。
 
-- (3) **欺诈检测**
+### (3) 欺诈检测
+
 欺诈是企业面临的另一种财务风险。企业可能因不良行为者进行的欺诈交易而损失金钱或库存。拒付欺诈就是一个例子，客户在收到货物后，通过拒付流程直接向支付处理器请求退款，而未通知企业。此类情况会导致库存损失，因为成本将由企业承担。人工智能可用于通过标记潜在的欺诈活动并提供交易是否为欺诈的概率来降低此类风险。
 
-- (4) **执行监管**
+### (4) 执行监管
+
 业务运营需要遵守运营所在国的金融法规，不遵守这些法规可能会给企业带来不利后果。其中一个例子是反洗钱法，旨在防止非法资金被伪装成合法交易。在这种情况下，人工智能可用于通过协助身份验证和进行客户尽职调查来帮助遵守监管要求。
 
 ## 14.3 人工智能在企业金融中的应用
@@ -8127,9 +8912,10 @@ cost savings in percent = 89.4592%
 在本练习中，我们将预测一家公司是否会破产，从而违约支付。我们将使用带有SMOTE的支持向量机来实现这一目标。
 
 首先，让我们开始下载和导入数据。我们将使用的数据集可以从[3]获取：
+
 https://www.kaggle.com/datasets/lupitaastari/bankruptcy?select=bankruptcy_Train.csv。
 
-我们将把bankruptcy_Train中提供的数据分为训练集和测试集，因为提供的测试集没有为我们提供标签来验证我们的模型在预测破产方面的成功程度。
+我们将把`bankruptcy_Train`中提供的数据分为训练集和测试集，因为提供的测试集没有为我们提供标签来验证我们的模型在预测破产方面的成功程度。
 
 ```python
 import pandas as pd
@@ -8159,11 +8945,22 @@ df
 ## 14.3 人工智能在公司金融中的应用
 
 ... ... ... ... ... ... ... ...
+
 9995 -0.016201 -0.043479 -0.320006 0.002964 -0.554635 -0.043685 0
+
+
+
+# 数据预览
+
+```
 9996 -0.021760 -0.040991 0.081487 -0.017605 0.275468 -0.040571 0
+
 9997 -0.009408 -0.038734 -0.250595 -0.005232 -0.463932 -0.040395 0
+
 9998 -0.005170 -0.022103 -0.298745 -0.013596 -0.194810 -0.043671 0
+
 9999 -0.023124 -0.015060 -0.029375 -0.018460 0.503620 -0.017615 0
+```
 
 [10000 行 x 65 列]
 
@@ -8389,7 +9186,7 @@ prediction = model.predict(test_X)
 confusion_matrix(test_Y, prediction)
 ```
 
-### 14.3.2 预测信用卡欺诈
+## 14.3.2 预测信用卡欺诈
 
 拒付欺诈是指个人通过发卡行或支付处理商不诚实地对支付交易提出争议，最终导致拒付[4]。购买者的基本目标是在保留商品所有权的同时获得退款。客户故意发起拒付，而不是联系其购买商品的商家。通过这个过程，他们能够通过拒付流程从公司窃取资金。
 
@@ -8434,11 +9231,17 @@ df.head()
 数据概览:
 
 | Time | V1 | V2 | V3 | V4 | V5 | V6 | V7 | V8 | V9 | ... | V21 | V22 | V23 | V24 | V25 | V26 | V27 | V28 | Amount | Class |
+
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
 | 0 | 0.0 | -1.359807 | -0.072781 | 2.536347 | 1.378155 | -0.338321 | 0.462388 | 0.239599 | 0.098698 | 0.363787 | ... | -0.018307 | 0.277838 | -0.110474 | 0.066928 | 0.128539 | -0.189115 | 0.133558 | -0.021053 | 149.62 | 0 |
+
 | 1 | 0.0 | 1.191857 | 0.266151 | 0.166480 | 0.448154 | 0.060018 | -0.082361 | -0.078803 | 0.085102 | -0.255425 | ... | -0.225775 | -0.638672 | 0.101288 | -0.339846 | 0.167170 | 0.125895 | -0.008983 | 0.014724 | 2.69 | 0 |
+
 | 2 | 1.0 | -1.358354 | -1.340163 | 1.773209 | 0.379780 | -0.503198 | 1.800499 | 0.791461 | 0.247676 | -1.514654 | ... | 0.247998 | 0.771679 | 0.909412 | -0.689281 | -0.327642 | -0.139097 | -0.055353 | -0.059752 | 378.66 | 0 |
+
 | 3 | 1.0 | -0.966272 | -0.185226 | 1.792993 | -0.863291 | -0.010309 | 1.247203 | 0.237609 | 0.377436 | -1.387024 | ... | -0.108300 | 0.005274 | -0.190321 | -1.175575 | 0.647376 | -0.221929 | 0.062723 | 0.061458 | 123.50 | 0 |
+
 | 4 | 2.0 | -1.158233 | 0.877737 | 1.548718 | 0.403034 | -0.407193 | 0.095921 | 0.592941 | -0.270533 | 0.817739 | ... | -0.009431 | 0.798278 | -0.137458 | 0.141267 | -0.206010 | 0.502292 | 0.219422 | 0.215153 | 69.99 | 0 |
 
 [5 行 x 31 列]
@@ -8446,6 +9249,8 @@ df.head()
 ```python
 df.info()
 ```
+
+
 
 ```
 <class 'pandas.core.frame.DataFrame'>
@@ -8545,33 +9350,51 @@ array([0.58397141, 0.97560976])
 ### 练习
 
 - (1) 列出公司财务部门的三个不同角色和职责。
+
 - (2) 能够列出公司财务部门面临的一些挑战。
+
 - (3) 识别公司财务中的三个不同挑战。
+
 - (4) 对于第3点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
+
 - (5) 开发用于预测电子商务欺诈的人工智能解决方案。
+
     我们将使用此数据集[6]：
+
     https://www.kaggle.com/datasets/vbinh002/fraud-ecommerce。
+
     该数据集包含关于各种购买交易收集的信息。
+
     在本练习中，尝试运用你目前所学的知识，开发一个可以对交易是否为欺诈进行分类的模型。
 
 ### 参考文献
 
 - 1. Team IE (2023) 企业中财务部门的角色是什么？载于：Indeed。https://sg.indeed.com/career-advice/career-development/role-of-finance-department。访问于 2023年4月27日
+
 - 2. Ajitesh K (2022) 信用风险建模与机器学习用例——数据分析。https://vitalflux.com/credit-risk-modeling-machine-learning-use-cases/。访问于 2023年4月27日
+
 - 3. Lupitaastari (2020) 破产数据集。载于：Kaggle。https://www.kaggle.com/datasets/lupitaastari/bankruptcy。访问于 2023年4月27日
+
 - 4. Team F (2022) 拒付欺诈：它是什么以及如何预防。https://www.forter.com/blog/chargeback-fraud-what-it-is-and-how-to-prevent-it/。访问于 2023年4月27日
+
 - 5. Mlg-ulb (2019) 信用卡欺诈检测。https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud。[在线；访问于 2023-02-13]，访问于 2023年4月27日
+
 - 6. Vu B (2018) 欺诈电子商务。https://www.kaggle.com/datasets/vbinh002/fraud-ecommerce
 
 # 第15章
+
 商业法中的人工智能
 
 学习成果：
 
 -   了解商业法的构成要素。
+
 -   分析不同商业结构之间的差异，并记住选择时需考虑的因素。
+
 -   能够列出不同类型的商业法律。
+
 -   识别人工智能如何应用于商业法律领域。
+
 -   开发用于法律文件摘要、合同审查和法律研究的人工智能解决方案。
 
 ## 15.1 商业法简介
@@ -8583,7 +9406,9 @@ array([0.58397141, 0.97560976])
 商业法，也称为商法或商事法，是规范从事商业活动的企业的法规体系[5]。商业法涵盖与企业相关的所有法律，包括设立法、雇佣法、知识产权法、合同法与谈判、税收、诉讼、破产法和反垄断法。这些法规可能通过以下方式制定：
 
 -   协议
+
 -   公约
+
 -   国际或国内立法
 
 所有类型的企业都有一个共同点：它们必须遵守必要的准则和法规[5]。无论是帮助企业起步的设立法，还是帮助企业解散的破产法，企业的整个生命周期都建立在规范和构建它的这些规则和规范之上。
@@ -8591,12 +9416,19 @@ array([0.58397141, 0.97560976])
 存在多种类型的商业结构，每种结构都受到法律的不同监管。以下是选择合适商业结构时的一些考虑因素[3]：
 
 -   **税收**
+
     税务义务、纳税人和适用的税收豁免因企业的组织方式而异。
+
 -   **责任**
+
     在某些商业结构中，如果企业未能履行其财务义务，所有者的个人资产可能面临风险。
+
 -   **层级结构**
+
     企业层级结构的规模和职责因所选的商业组建结构而异。
+
 -   **文件和许可证**
+
     向实体备案和获得必要许可证的过程将因商业结构类型而异。因此，年度报告和文件要求也会有所不同。
 
 ### 15.1.1 企业类型
@@ -8604,56 +9436,58 @@ array([0.58397141, 0.97560976])
 选择合适的企业类型进行经营是一项重要的战略，将影响企业的运营方式。不同类型的商业结构具有不同的责任、义务、特权和限制。以下是一些不同类型的商业结构：
 
 -   **独资企业**
-    在独资企业中，你和你的企业是同一实体。优点是设立成本较低，并且你可以完全控制所有商业决策。缺点是没有责任保护，使你的个人资产面临风险。
--   **合伙企业**
-    合伙企业是由几个人共享资源来经营企业时形成的。这可以通过多种方式实现，但通常通过合伙协议正式确定，该协议规定了合伙人在企业中的所有权和损益比例。
-    -   普通合伙企业：普通合伙企业中的所有合伙人都享有平等的权利和义务。公司的日常管理由合伙人分担。
-    -   有限合伙企业：这种商业结构中的一些合伙人是“沉默合伙人”，这意味着他们不对公司的责任负责。他们的主要义务是投资资金。在有限合伙企业中，至少有一名普通合伙人负责决策。由于沉默合伙人对业务的参与极少，他们的个人资产免于承担责任。普通合伙人是承担自身资金风险的人。
-    -   有限责任合伙企业：每个合伙人都对商业决策负责。然而，每个合伙人都免受其他合伙人的责任牵连。如果其他合伙人被起诉，合伙人可以免于失去个人资产的可能性。
-    -   有限责任有限合伙企业：这些是普通合伙人和沉默合伙人都受到责任保护的有限合伙企业。
 
-#### 公司
 
-公司是由投资者和董事会拥有的企业实体。营利性公司的目的是在符合股东最佳利益的前提下实现盈利。股东可以从投资回报的机会中受益，同时免受贷方追索其个人资产的风险。
 
--   S型公司：S型公司企业免于纳税。S型公司最多只能有100名股东。
--   C型公司：C型公司需缴纳双重征税，因此企业必须缴纳其税款。然而，其股东需缴纳个人所得税。C型公司的成员数量不受限制。
--   B型公司：B型公司，通常称为“公益公司”，是一种公司认证，确保公司的目标是造福公众（员工、客户、供应商等），而非其股东。目标是在创造利润的同时造福社会。B型公司与C型公司一样，采用双重征税制度。
-
-#### 有限责任公司
-
-有限责任公司（LLC）是一种流行的商业结构。作为公司的优势包括潜在责任较低。LLC防止公司成员披露个人资产来支付罚款。LLC是穿透实体。成员在其个人纳税申报表上记录公司的利润和损失。这避免了公司面临的双重征税问题。
-
--   单一成员LLC：单一成员LLC由个人或团体拥有。
--   多成员LLC：多成员LLC有多个个人或团体注册为业务所有者。与其他企业一样，多成员LLC必须提交纳税申报表。
-
--   **非营利组织**
-    非营利组织的成立是为了协助各类群体和公共实体。与其他企业不同，其使命宣言并非纯粹为了盈利，通常包含公司寻求服务的社会群体的语言。此外，许多公司的慈善性质使其有资格获得州和联邦税收减免。
-    非营利组织和B型公司相似，但存在显著差异。非营利组织不为任何人所有，而B型公司由股东持有。另一方面，非营利组织由受托人委员会管理。非营利组织还可以举办筹款活动并向投资者募捐以筹集收入。同时，B型公司仅限于传统方法，如借款或出售股票。
-
-### 15.1.2 商业法律类型
-
-商业法是指规范企业的所有法律。因此，商业法下有许多不同类型的法律，例如[5]：
-
--   **设立法**
-    设立法是公司为成立并被承认为法律实体必须遵守的规则。在获得法律的正式认可之前，公司无法合法运营。为确保公司分类的合法性，必须填写正确的文件并满足相关标准。这在设立和注册法的许多领域都是如此。企业必须确定其分类和运营方式。所创立的企业类型将影响所缴纳的税款、管理风格、需要遵守的国家和州级规则等等。
--   **雇佣法**
-    雇佣法规范雇主和雇员的权利和责任。性骚扰、不当工作场所行为、工资、工作场所健康与安全以及非法歧视都是雇佣法涵盖的主题。招聘人员和员工根据雇佣法都有必须遵守的特定权利和义务。雇佣法定义了规范这些法律的规则，也处理未能遵守既定雇佣规范的情况和组织。
--   **知识产权法**
-    企业不断投入资金开发新的、突破性的和前瞻性的概念。由于有如此多的尖端
-
-## 15.1 商业法
+# 15.1 商业法
 
 商业法是一个广泛的领域，涵盖了影响企业的许多不同法律领域。商业法最重要的方面之一是知识产权法。知识产权是指智力创造的成果，例如用于商业的发明、文学和艺术作品、设计、符号、名称和图像。企业投入大量资源开发不断涌现的新产品、服务和解决方案，他们希望确保自己的创意概念没有被窃取或由他人创造。知识产权包括用于商业的发明、智力与创造性成果、设计、商标、品牌和标识。知识产权法使企业能够保护其创造性人才。知识产权法分为多个部分，包括版权和商标。
 
-- **税法**
-税是由联邦和州政府征收并强制执行的货币费用。企业必须缴纳其应承担的税款，否则可能面临严重后果。这些处罚包括巨额罚款和/或严厉的监禁。税种的例子包括销售税、员工和工资税、所得税以及财产税。
-- **合同法**
-合同法规范商业合同的制定、实施和执行。商业合同法使企业和团体更容易达成协议。合同法是商业法的重要组成部分。由于许多公司和企业涉及众多协议和讨论，因此找到能够承担满足各方需求和愿望并协助他们达成协议的责任的人至关重要。
-- **反垄断法**
-反垄断法是旨在帮助企业维持公平竞争的法规。反垄断立法的目的是为特定行业中的所有参与者或企业建立一个公平的竞争环境。这些法规旨在帮助打击那些积累过多权力并以不公平方式行事、损害他人利益的企业。市场分配、价格固定和垄断是反垄断法试图解决的一些问题。
-- **破产法**
-尽管没有人愿意申请破产，但这是某些公司不得不做的事情。申请破产为企业提供了多种选择，每种选择都有其自身的优缺点。宣布破产法律程序的一部分是决定最佳替代方案以帮助陷入困境的公司。破产由联邦法律管辖。当企业决定申请破产时，必须出庭宣布并重组其债务。
+## 15.1.1 企业类型
+
+在独资企业中，你和你的企业是同一实体。优点是设立成本较低，并且你可以完全控制所有商业决策。缺点是没有责任保护，使你的个人资产面临风险。
+
+### 合伙企业
+
+合伙企业是由几个人共享资源来经营企业时形成的。这可以通过多种方式实现，但通常通过合伙协议正式确定，该协议规定了合伙人在企业中的所有权和损益比例。
+
+- **普通合伙企业**：普通合伙企业中的所有合伙人都享有平等的权利和义务。公司的日常管理由合伙人分担。
+- **有限合伙企业**：这种商业结构中的一些合伙人是“沉默合伙人”，这意味着他们不对公司的责任负责。他们的主要义务是投资资金。在有限合伙企业中，至少有一名普通合伙人负责决策。由于沉默合伙人对业务的参与极少，他们的个人资产免于承担责任。普通合伙人是承担自身资金风险的人。
+- **有限责任合伙企业**：每个合伙人都对商业决策负责。然而，每个合伙人都免受其他合伙人的责任牵连。如果其他合伙人被起诉，合伙人可以免于失去个人资产的可能性。
+- **有限责任有限合伙企业**：这些是普通合伙人和沉默合伙人都受到责任保护的有限合伙企业。
+
+### 公司
+
+公司是由投资者和董事会拥有的企业实体。营利性公司的目的是在符合股东最佳利益的前提下实现盈利。股东可以从投资回报的机会中受益，同时免受贷方追索其个人资产的风险。
+
+- **S型公司**：S型公司企业免于纳税。S型公司最多只能有100名股东。
+- **C型公司**：C型公司需缴纳双重征税，因此企业必须缴纳其税款。然而，其股东需缴纳个人所得税。C型公司的成员数量不受限制。
+- **B型公司**：B型公司，通常称为“公益公司”，是一种公司认证，确保公司的目标是造福公众（员工、客户、供应商等），而非其股东。目标是在创造利润的同时造福社会。B型公司与C型公司一样，采用双重征税制度。
+
+### 有限责任公司
+
+有限责任公司（LLC）是一种流行的商业结构。作为公司的优势包括潜在责任较低。LLC防止公司成员披露个人资产来支付罚款。LLC是穿透实体。成员在其个人纳税申报表上记录公司的利润和损失。这避免了公司面临的双重征税问题。
+
+- **单一成员LLC**：单一成员LLC由个人或团体拥有。
+- **多成员LLC**：多成员LLC有多个个人或团体注册为业务所有者。与其他企业一样，多成员LLC必须提交纳税申报表。
+
+### 非营利组织
+
+非营利组织的成立是为了协助各类群体和公共实体。与其他企业不同，其使命宣言并非纯粹为了盈利，通常包含公司寻求服务的社会群体的语言。此外，许多公司的慈善性质使其有资格获得州和联邦税收减免。
+
+非营利组织和B型公司相似，但存在显著差异。非营利组织不为任何人所有，而B型公司由股东持有。另一方面，非营利组织由受托人委员会管理。非营利组织还可以举办筹款活动并向投资者募捐以筹集收入。同时，B型公司仅限于传统方法，如借款或出售股票。
+
+## 15.1.2 商业法律类型
+
+商业法是指规范企业的所有法律。因此，商业法下有许多不同类型的法律，例如[5]：
+
+- **设立法**：设立法是公司为成立并被承认为法律实体必须遵守的规则。在获得法律的正式认可之前，公司无法合法运营。为确保公司分类的合法性，必须填写正确的文件并满足相关标准。这在设立和注册法的许多领域都是如此。企业必须确定其分类和运营方式。所创立的企业类型将影响所缴纳的税款、管理风格、需要遵守的国家和州级规则等等。
+- **雇佣法**：雇佣法规范雇主和雇员的权利和责任。性骚扰、不当工作场所行为、工资、工作场所健康与安全以及非法歧视都是雇佣法涵盖的主题。招聘人员和员工根据雇佣法都有必须遵守的特定权利和义务。雇佣法定义了规范这些法律的规则，也处理未能遵守既定雇佣规范的情况和组织。
+- **知识产权法**：企业不断投入资金开发新的、突破性的和前瞻性的概念。由于有如此多的尖端创新，企业希望确保其创意概念没有被窃取或由他人创造。知识产权法使企业能够保护其创造性人才。
+- **税法**：税是由联邦和州政府征收并强制执行的货币费用。企业必须缴纳其应承担的税款，否则可能面临严重后果。这些处罚包括巨额罚款和/或严厉的监禁。税种的例子包括销售税、员工和工资税、所得税以及财产税。
+- **合同法**：合同法规范商业合同的制定、实施和执行。商业合同法使企业和团体更容易达成协议。合同法是商业法的重要组成部分。由于许多公司和企业涉及众多协议和讨论，因此找到能够承担满足各方需求和愿望并协助他们达成协议的责任的人至关重要。
+- **反垄断法**：反垄断法是旨在帮助企业维持公平竞争的法规。反垄断立法的目的是为特定行业中的所有参与者或企业建立一个公平的竞争环境。这些法规旨在帮助打击那些积累过多权力并以不公平方式行事、损害他人利益的企业。市场分配、价格固定和垄断是反垄断法试图解决的一些问题。
+- **破产法**：尽管没有人愿意申请破产，但这是某些公司不得不做的事情。申请破产为企业提供了多种选择，每种选择都有其自身的优缺点。宣布破产法律程序的一部分是决定最佳替代方案以帮助陷入困境的公司。破产由联邦法律管辖。当企业决定申请破产时，必须出庭宣布并重组其债务。
 
 ## 15.2 商业法中的人工智能
 
@@ -8667,16 +9501,11 @@ array([0.58397141, 0.97560976])
 
 自然语言处理（NLP）在以下五个法律活动领域正变得越来越普遍[4]：
 
-- **法律研究**
-通过法律研究来寻找用于法律决策的信息。这通常涉及仔细查阅成文法和判例法，以发现与手头特定问题相关的内容。成文法是由立法机构制定的文件，而判例法是由法院制定的。
-- **电子取证**
-电子取证或称e-discovery，是指在法律程序或调查中，为响应文件出示要求而定位和收集电子存储信息的过程。这里的一个主要挑战是从标准硬盘驱动器上可能存在的数十万个文件中进行筛选，以确定哪些内容相关，哪些不相关。
-- **合同审查**
-律师经常评估合同，提供改进建议，并就是否签署或争取更好条款向客户提供建议。相关合同可能从小而简单（如保密协议NDA）到相当大而复杂（长达数百页）不等。自动化合同审查工具可用于审查内容大致规范且可预测的文件。该过程涉及将合同分解为组成部分或条款，然后分析每个部分，要么提取重要信息，要么与某些标准（可能是公司持有的其他类似合同集合）进行比较。因此，例如，合同审查系统可能会标记出缺少处理贿赂的短语，或突出显示价格上涨条款缺少百分比限制。
-- **文档自动化**
-文档自动化系统通常采用填空方法，允许根据一组标准创建定制的法律文件。然而，生成文件所需的信息可以通过迭代的问答对话（如聊天机器人）来获取。在这种情况下，文档自动化系统的用户界面与法律咨询系统的用户界面相似。
-- **法律咨询**
-法律咨询系统是交互式系统，根据其提出的一系列问题，生成针对用户需求和情况的建议。通常，这涉及针对手头案件的问答形式。法律咨询可以以文档自动化的形式提供，因为结果通常是某种法律文件。
+- **法律研究**：通过法律研究来寻找用于法律决策的信息。这通常涉及仔细查阅成文法和判例法，以发现与手头特定问题相关的内容。成文法是由立法机构制定的文件，而判例法是由法院制定的。
+- **电子取证**：电子取证或称`e-discovery`，是指在法律程序或调查中，为响应文件出示要求而定位和收集电子存储信息的过程。这里的一个主要挑战是从标准硬盘驱动器上可能存在的数十万个文件中进行筛选，以确定哪些内容相关，哪些不相关。
+- **合同审查**：律师经常评估合同，提供改进建议，并就是否签署或争取更好条款向客户提供建议。相关合同可能从小而简单（如保密协议NDA）到相当大而复杂（长达数百页）不等。自动化合同审查工具可用于审查内容大致规范且可预测的文件。该过程涉及将合同分解为组成部分或条款，然后分析每个部分，要么提取重要信息，要么与某些标准（可能是公司持有的其他类似合同集合）进行比较。因此，例如，合同审查系统可能会标记出缺少处理贿赂的短语，或突出显示价格上涨条款缺少百分比限制。
+- **文档自动化**：文档自动化系统通常采用填空方法，允许根据一组标准创建定制的法律文件。然而，生成文件所需的信息可以通过迭代的问答对话（如聊天机器人）来获取。在这种情况下，文档自动化系统的用户界面与法律咨询系统的用户界面相似。
+- **法律咨询**：法律咨询系统是交互式系统，根据其提出的一系列问题，生成针对用户需求和情况的建议。通常，这涉及针对手头案件的问答形式。法律咨询可以以文档自动化的形式提供，因为结果通常是某种法律文件。
 
 ## 15.3 人工智能在商业法中的应用
 
@@ -8731,6 +9560,8 @@ print(summary)
 
 让我们看看模型能够总结多少内容。
 
+
+
 ```python
 print("Summarized", len(text.split(" ")), "words into", len(summary.split(" ")), "words")
 ```
@@ -8741,7 +9572,7 @@ Summarized 818 words into 301 words
 
 该模型能够将文章压缩63%，缩减为301个单词。
 
-### 15.3.2 合同审查助手
+## 15.3.2 合同审查助手
 
 传统的合同管理方法需要大量人工操作，耗时费力[13]。更不用说，这严重浪费了计费律师本可用于为客户计费和为公司创收的时间。
 
@@ -8753,9 +9584,9 @@ AI能够从海量文本中发现模式，并找出各种合同之间的联系。
 
 在本例中，我们将演示如何利用人工智能通过回答所提供合同文本中的问题来协助合同审查过程[7, 8]。
 
-首先，让我们从下面的链接下载数据集[6]：https://github.com/TheAtticusProject/cuad/raw/main/data.zip。并将内容解压到名为cuad-data的文件夹中。
+首先，让我们从下面的链接下载数据集[6]：`https://github.com/TheAtticusProject/cuad/raw/main/data.zip`。并将内容解压到名为`cuad-data`的文件夹中。
 
-然后，我们将从https://zenodo.org/record/4599830/files/roberta-base.zip?download=1下载模型权重，并将内容解压到名为cuad-model的文件夹中。
+然后，我们将从`https://zenodo.org/record/4599830/files/roberta-base.zip?download=1`下载模型权重，并将内容解压到名为`cuad-model`的文件夹中。
 
 接着，我们可以开始导入预训练模型、分词器和问答数据集。该模型此前已在该数据集上进行过训练，该数据集是为商业合同理解而策划的，将能够回答关于合同的问题。
 
@@ -8783,7 +9614,7 @@ paragraph = ' '.join(data['data'][0]['paragraphs'][0]['context'].split())
 questions[2]
 ```
 
-'Highlight the parts (if any) of this contract related to "Agreement Date" that should be reviewed by a lawyer. Details: The date of the contract'
+`'Highlight the parts (if any) of this contract related to "Agreement Date" that should be reviewed by a lawyer. Details: The date of the contract'`
 
 这将是模型需要查阅以提供答案的合同段落。
 
@@ -8791,7 +9622,7 @@ questions[2]
 paragraph[0:1000]
 ```
 
-'EXHIBIT 10.6 DISTRIBUTOR AGREEMENT THIS DISTRIBUTOR AGREEMENT (the "Agreement") is made by and between Electric City Corp., a Delaware corporation ("Company") and Electric City of Illinois LLC ("Distributor") this 7th day of September, 1999. RECITALS A. The Company\'s Business. The Company is presently engaged in the business of selling an energy efficiency device, which is referred to as an "Energy Saver" which may be improved or otherwise changed from its present composition (the "Products"). The Company may engage in the business of selling other products or other devices other than the Products, which will be considered Products if Distributor exercises its options pursuant to Section~7 hereof. B. Representations. As an inducement to the Company to enter into this Agreement, the Distributor has represented that it has or will have the facilities, personnel, and financial capability to promote the sale and use of Products. As an inducement to Distributor to enter into this Agreement '
+`'EXHIBIT 10.6 DISTRIBUTOR AGREEMENT THIS DISTRIBUTOR AGREEMENT (the "Agreement") is made by and between Electric City Corp., a Delaware corporation ("Company") and Electric City of Illinois LLC ("Distributor") this 7th day of September, 1999. RECITALS A. The Company\'s Business. The Company is presently engaged in the business of selling an energy efficiency device, which is referred to as an "Energy Saver" which may be improved or otherwise changed from its present composition (the "Products"). The Company may engage in the business of selling other products or other devices other than the Products, which will be considered Products if Distributor exercises its options pursuant to Section~7 hereof. B. Representations. As an inducement to the Company to enter into this Agreement, the Distributor has represented that it has or will have the facilities, personnel, and financial capability to promote the sale and use of Products. As an inducement to Distributor to enter into this Agreement '`
 
 我们可以将问题与我们希望它搜索的文本一起输入模型，以提供答案。
 
@@ -8809,20 +9640,27 @@ outputs = model(input_ids=torch.tensor([inputs]))
 ```
 
 ### 获取起始和结束 logits
+
+```python
 start_scores = outputs.start_logits
+
 end_scores = outputs.end_logits
 
 # 检索概率最高的起始和结束 token
 start_index = torch.argmax(start_scores)
+
 end_index = torch.argmax(end_scores)
 
 # 检索模型预测的答案
 answer = tokenizer.convert_tokens_to_string(tokens[start_index:end_index+1]).strip()
-print(answer.strip())
 
-1999年9月7日。
+print(answer.strip())
+```
+
+`1999年9月7日。`
 
 如你所见，模型能够从提供的文本中确定协议日期。
+
 然而，你可能已经注意到，我们只将合同的前1000个字符输入了模型。Transformer 模型使用固定长度的输入进行训练，无法输入超过其训练长度的 token。因此，我们需要通过将输入分割成多个块来解决这个问题，以便我们的网络能够逐个处理它们，然后合并结果。
 
 ```python
@@ -8844,6 +9682,7 @@ from transformers.data.metrics.squad_metrics import compute_predictions_logits
 我们将为算法设置以下超参数。这些可以根据不同的用例进行调整。
 
 ### 设置超参数
+
 ```python
 max_seq_length = 512
 doc_stride = 256
@@ -8854,7 +9693,7 @@ do_lower_case = False
 null_score_diff_threshold = 0.0
 ```
 
-我们将使用 Squad Examples 和 Squad Results 来帮助我们处理大段文本的数据集。这是通过让网络预测每个单词是答案的起始 token 还是结束 token 来实现的。为此，问题将在从合同分割出的每个文本段中重复输入给网络。
+我们将使用 `Squad Examples` 和 `Squad Results` 来帮助我们处理大段文本的数据集。这是通过让网络预测每个单词是答案的起始 token 还是结束 token 来实现的。为此，问题将在从合同分割出的每个文本段中重复输入给网络。
 
 ```python
 examples = []
@@ -8889,14 +9728,19 @@ eval_sampler = SequentialSampler(dataset)
 eval_dataloader = DataLoader(dataset, sampler=eval_sampler, batch_size=10)
 ```
 
-```
-convert squad examples to features: 100%
-|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
 
-让我们从logits中整合答案。
+
+`convert squad examples to features: 100%`
+
+让我们从`logits`中整合答案。
 
 ```python
-answers = compute_predictions_logits(
+
+```
+
+
+
+`answers = compute_predictions_logits(
     all_examples=examples,
     all_features=features,
     all_results=all_results,
@@ -8910,8 +9754,7 @@ answers = compute_predictions_logits(
     version_2_with_negative=True,
     null_score_diff_threshold=null_score_diff_threshold,
     tokenizer=tokenizer
-)
-```
+)`
 
 现在，我们将为这份合同中的前10个问题进行预测，并可视化生成的答案。
 
@@ -8956,7 +9799,7 @@ for q, a in zip(questions, answers.values()):
 
 当律师面对一个（可能导致提起案件的）情况时，如果有一个自动系统能够识别出一系列涉及类似情况的相关先前案例，以及最适合当前情况的成文法/法案，这将对他/她非常有益。这样的系统不仅有助于律师，也能让普通人在寻求律师帮助之前，获得初步的理解。它将协助他/她确定其法律问题属于哪一类，可以采取哪些法律行动（通过成文法），以及类似案件的结果如何（通过判例）。
 
-在本练习中，我们将开发一个能够按相关性对案件进行排序的人工智能法律研究助手[1]。这将有助于提高律师进行法律研究时的效率，因为相关的案件更有可能首先呈现给他们。首先，我们需要下载数据集并将其放入名为AILA_2019_dataset的文件夹中。数据集可从以下网站获取[10]：https://www.kaggle.com/datasets/ananyapam7/legalai
+在本练习中，我们将开发一个能够按相关性对案件进行排序的人工智能法律研究助手[1]。这将有助于提高律师进行法律研究时的效率，因为相关的案件更有可能首先呈现给他们。首先，我们需要下载数据集并将其放入名为`AILA_2019_dataset`的文件夹中。数据集可从以下网站获取[10]：https://www.kaggle.com/datasets/ananyapam7/legalai
 
 完成后，我们可以开始导入相关的包和数据集。
 
@@ -9114,9 +9957,13 @@ print(txt[0:100])
 nltk.download('omw-1.4')
 nltk.download('wordnet')
 nltk.download('averaged_perceptron_tagger')
+```
 
-from nltk.corpus import wordnet as wn
 
+
+`from nltk.corpus import wordnet as wn`
+
+```python
 def is_noun(tag):
     return tag in ['NN', 'NNS', 'NNP', 'NNPS']
 
@@ -9144,30 +9991,27 @@ lem = nltk.stem.wordnet.WordNetLemmatizer()
 print([lem.lemmatize(word, penn_to_wn(pos)) for word, pos in nltk.pos_tag(txt)][0:100])
 ```
 
+```python
 ['masud', 'khan', 'v', 'state', 'uttar', 'pradesh', 'supreme', 'court', 'india', '26', 'september', '1973', 'writ', 'petition', '117', '1973', 'judgment', 'deliver', 'alagiriswami', 'j', '1', 'petitioner', 'masud', 'khan', 'prays', 'release', 'ground', 'indian', 'citizen', 'illegally', 'arrest', 'confine', 'jail', 'paragraph', '5', 'foreigner', 'internment', 'order', '1962', 'come', 'india', 'pakistan', 'basis', 'pakistani', 'passport', 'date', '1371954and', 'indian', 'visa', 'date', '941956', 'application', 'visa', 'state', 'migrate', 'pakistan', '1948', 'government', 'service', 'pakistan', 'pwd', 'darogha', 'give', 'permanent', 'address', 'hyderabad', 'sind', '2', 'statement', 'correct', 'petitioner', 'would', 'clearly', 'pakistani', 'national', 'fact', 'bring', 'counter', 'affidavit', 'fill', 'behalf', 'respondent', 'petitioner', 'file', 'affidavit', 'state', 'appoint', 'police', 'constable', 'hasanganj', 'police', 'station', 'district', 'fatehpur', 'february', '1947', 'continued', 'police', 'constable', 'till']
+```
 
 现在，让我们将所有这些步骤整合到一个函数中，用于预处理我们的数据集。
 
 ```python
-#to apply all the technique to all the records on dataset
+# to apply all the technique to all the records on dataset
 def utils_preprocess_text(text, flg_lemm=True, lst_stopwords=None, remove_numbers=True):
-    text = re.sub(r'[^\w\s]', '', str(text).lower().strip()) #\w\s
-
+    text = re.sub(r'[^\w\s]', '', str(text).lower().strip())  # \w\s
     if remove_numbers:
         text = re.sub(r'\d+', '', text)
-
-    #tokenization(convert from string to List)
+    # tokenization (convert from string to List)
     lst_text = text.split()
-
-    #remove stopwords
+    # remove stopwords
     if lst_stopwords is not None:
         lst_text = [word for word in lst_text if word not in lst_stopwords]
-
-    #Lemmatization
+    # Lemmatization
     if flg_lemm == True:
         lem = nltk.stem.wordnet.WordNetLemmatizer()
         lst_text = [lem.lemmatize(word, penn_to_wn(pos)) for word, pos in nltk.pos_tag(lst_text)]
-
     # back to string from list
     text = " ".join(lst_text)
     return text
@@ -9213,34 +10057,41 @@ test.head(5)
 ```python
 from nltk.tokenize import word_tokenize
 nltk.download("punkt")
-query_array_processed = [0]*len(test)
 
+query_array_processed = [0]*len(test)
 corpus_array_processed = [0]*len(train)
 
-train_array=df.iloc[:, 2:].values
-
+train_array = df.iloc[:, 2:].values
 for i in range(len(train_array)):
     corpus_array_processed[i] = train_array[i][0]
 
-query_array=test.iloc[:,1:].values
-
+query_array = test.iloc[:,1:].values
 for i in range(len(query_array)):
     query_array_processed[i] = query_array[i][0]
 ```
 
+
+
+```python
 tokenized_corpus_array = [word_tokenize(_d.lower()) \n    for _d in corpus_array_processed]
 tokenized_query_array = [word_tokenize(_d.lower()) \n    for _d in query_array_processed]
+```
 
+```
 [nltk_data] Downloading package punkt to
 [nltk_data]    C:\Users\YuJin\AppData\Roaming\nltk_data...
 [nltk_data]   Package punkt is already up-to-date!
+```
 
-我们将去除每个案件文档名称中的“.txt”扩展名和前面的“C”，以便于轻松比较结果。
+我们将去除每个案件文档名称中的`.txt`扩展名和前面的`C`，以便于轻松比较结果。
 
+```python
 ID = df["Name"]
 ID = ID.str.rstrip('.txt').str.lstrip("C")
 ID
+```
 
+```
 0              1
 1             10
 2            100
@@ -9253,17 +10104,23 @@ ID
 2912         998
 2913         999
 Name: Name, Length: 2914, dtype: object
+```
 
-对于检索算法，我们将使用BM25+，它是最佳匹配25（BM25）排序函数的一个改进变体。BM25建立在TF-IDF的基础上，以更好地表示相关性函数。与TF-IDF类似，BM25奖励词频并惩罚文档频率，但考虑到了其假设的局限性。例如，一个高频词的频率翻倍并不会使文本的相关性也翻倍。此外，文档长度与平均文档长度的比较也应被考虑在内，因为更多的文本但相同数量的词频会使文档的相关性降低。
+对于检索算法，我们将使用`BM25+`，它是最佳匹配25（`BM25`）排序函数的一个改进变体。`BM25`建立在`TF-IDF`的基础上，以更好地表示相关性函数。与`TF-IDF`类似，`BM25`奖励词频并惩罚文档频率，但考虑到了其假设的局限性。例如，一个高频词的频率翻倍并不会使文本的相关性也翻倍。此外，文档长度与平均文档长度的比较也应被考虑在内，因为更多的文本但相同数量的词频会使文档的相关性降低。
 
-我们设置了较高的k1值（10），因为在法律应用中文本显著更长，且词语的高频出现更具意义。
+我们设置了较高的`k1`值（`10`），因为在法律应用中文本显著更长，且词语的高频出现更具意义。
 
+```python
 from rank_bm25 import BM25Plus
 bm25Plus = BM25Plus(tokenized_corpus_array, k1=10)
 bm25Plus
+```
 
+```
 <rank_bm25.BM25Plus at 0x208cf32ec40>
+```
 
+```python
 count = 0
 topn = 15
 for i in range(len(query_array_processed)):
@@ -9274,19 +10131,26 @@ for i in range(len(query_array_processed)):
             if (j==k):
                 count=count+1
 count
+```
 
+```
 38
+```
 
+```python
 Precision = count/(len(query_array_processed)*topn)
 Recall = count/len(evaluate[evaluate["Relevance"]==1])
 
 print(Precision)
 print(Recall)
+```
 
+```
 0.050666666666666665
 0.19487179487179487
+```
 
-如你所见，通过应用我们的算法，我们可以在2914份文档中检索出排名前15的文档，从而找到19.5%的相关文本。
+如你所见，通过应用我们的算法，我们可以在`2914`份文档中检索出排名前`15`的文档，从而找到`19.5%`的相关文本。
 
 ### 练习
 
@@ -9330,29 +10194,29 @@ print(Recall)
 
 ### 16.1.1 商业战略的类型
 
-1.  **成本领先**
-    这种战略涉及成为市场中成本最低的生产者。使用这种战略的公司旨在以低于竞争对手的成本生产商品或服务，从而能够向客户提供更低的价格。沃尔玛是使用成本领先战略的知名公司的一个例子。
+1. **成本领先**
+   这种战略涉及成为市场中成本最低的生产者。使用这种战略的公司旨在以低于竞争对手的成本生产商品或服务，从而能够向客户提供更低的价格。沃尔玛是使用成本领先战略的知名公司的一个例子。
 
-2.  **差异化**
-    这种战略涉及创造竞争对手没有的独特产品或服务。使用这种战略的公司旨在通过提供对客户独特且有价值的东西来使自己与竞争对手区分开来。苹果公司是使用差异化战略并取得巨大成功的公司的一个例子。
+2. **差异化**
+   这种战略涉及创造竞争对手没有的独特产品或服务。使用这种战略的公司旨在通过提供对客户独特且有价值的东西来使自己与竞争对手区分开来。苹果公司是使用差异化战略并取得巨大成功的公司的一个例子。
 
-3.  **市场利基**
-    这种战略涉及通过专业化的产品或服务瞄准特定的、狭窄的市场细分。使用这种战略的公司旨在成为其选择的利基市场中的佼佼者，而不是试图在更广阔的市场中竞争。特斯拉是使用市场利基战略的公司的一个例子，专注于电动汽车和可持续能源。
+3. **市场利基**
+   这种战略涉及通过专业化的产品或服务瞄准特定的、狭窄的市场细分。使用这种战略的公司旨在成为其选择的利基市场中的佼佼者，而不是试图在更广阔的市场中竞争。特斯拉是使用市场利基战略的公司的一个例子，专注于电动汽车和可持续能源。
 
-4.  **多元化**
-    这种战略涉及为公司的产品组合增加新的产品、服务或市场。使用这种战略的公司旨在通过将投资分散到不同领域来降低风险。通用电气（GE）是使用多元化战略的公司的一个例子，业务涵盖航空、医疗保健和能源等行业。
+4. **多元化**
+   这种战略涉及为公司的产品组合增加新的产品、服务或市场。使用这种战略的公司旨在通过将投资分散到不同领域来降低风险。通用电气（GE）是使用多元化战略的公司的一个例子，业务涵盖航空、医疗保健和能源等行业。
 
-5.  **结构主义**
-    结构主义商业计划建立在现有的市场和行业标准之上。从产品到流程的一切都围绕当前的市场环境和行业标准设计，公司战略也围绕此构建。
+5. **结构主义**
+   结构主义商业计划建立在现有的市场和行业标准之上。从产品到流程的一切都围绕当前的市场环境和行业标准设计，公司战略也围绕此构建。
 
-6.  **增长**
-    增长战略专注于扩大公司的规模和市场份额。这可以通过进入新市场、发明新产品或服务或收购其他公司来实现。增长战略可能有风险，但也可能导致市场份额和盈利能力的提高。
+6. **增长**
+   增长战略专注于扩大公司的规模和市场份额。这可以通过进入新市场、发明新产品或服务或收购其他公司来实现。增长战略可能有风险，但也可能导致市场份额和盈利能力的提高。
 
-7.  **价格撇脂**
-    价格撇脂战略涉及在产品生命周期的早期阶段收取高价。对于拥有强大品牌或独特且需求旺盛产品的公司来说，这可能是一种有效的战略。价格撇脂的目标是在需求旺盛时最大化利润，然后在竞争进入市场并导致价格下跌之前。
+7. **价格撇脂**
+   价格撇脂战略涉及在产品生命周期的早期阶段收取高价。对于拥有强大品牌或独特且需求旺盛产品的公司来说，这可能是一种有效的战略。价格撇脂的目标是在需求旺盛时最大化利润，然后在竞争进入市场并导致价格下跌之前。
 
-8.  **收购**
-    收购战略涉及收购其他公司以实现战略目标，例如增长、成本节约、多元化、竞争优势或获取新技术或资源。收购公司可以是实现这些目标的快速有效方式，但也可能有风险，需要仔细的规划和执行。
+8. **收购**
+   收购战略涉及收购其他公司以实现战略目标，例如增长、成本节约、多元化、竞争优势或获取新技术或资源。收购公司可以是实现这些目标的快速有效方式，但也可能有风险，需要仔细的规划和执行。
 
 #### 波特五力模型
 
@@ -9415,6 +10279,15 @@ print(Recall)
 https://www.kaggle.com/datasets/manishkc06/startup-success-prediction
 
 ```python
+```
+
+
+
+# 数据预处理与探索
+
+首先，我们导入所需的库：
+
+```python
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -9428,13 +10301,14 @@ from sklearn.feature_selection import RFE
 from sklearn.ensemble import RandomForestClassifier
 ```
 
-让我们读取数据。
+## 读取数据
 
 ```python
-df=pd.read_csv("Business_Strategy/startup data.csv")
-
+df = pd.read_csv("Business_Strategy/startup data.csv")
 df.head()
 ```
+
+输出结果如下：
 
 ```
    Unnamed: 0 state_code    latitude   longitude  zip_code       id
@@ -9468,11 +10342,13 @@ df.head()
 [5 rows x 49 columns]
 ```
 
-现在让我们看看有哪些列。
+## 查看数据列信息
 
 ```python
 df.info()
 ```
+
+输出结果如下：
 
 ```
 <class 'pandas.core.frame.DataFrame'>
@@ -9529,22 +10405,26 @@ Data columns (total 49 columns):
  46  avg_participants          923 non-null    float64
  47  is_top500                 923 non-null    int64
  48  status                    923 non-null    object
+
 dtypes: float64(7), int64(28), object(14)
 memory usage: 353.5+ KB
 ```
 
-让我们删除不相关的列，例如位置信息。
+## 删除不相关列
+
+我们删除位置信息等不相关的列：
 
 ```python
-df.drop(["Unnamed: 0","Unnamed: 6","id","state_code",
-       "category_code", "state_code.1","latitude",
-       "longitude","zip_code","city","name",
-       "closed_at","founded_at","first_funding_at",
-       "last_funding_at","object_id"], axis=1,
-       inplace=True)
-
+df.drop(["Unnamed: 0", "Unnamed: 6", "id", "state_code",
+         "category_code", "state_code.1", "latitude",
+         "longitude", "zip_code", "city", "name",
+         "closed_at", "founded_at", "first_funding_at",
+         "last_funding_at", "object_id"], axis=1,
+        inplace=True)
 df.head()
 ```
+
+输出结果如下：
 
 ```
    labels  age_first_funding_year  age_last_funding_year
@@ -9585,13 +10465,17 @@ df.head()
 [5 rows x 33 columns]
 ```
 
-从数据中我们可以看到，标签1表示初创公司取得成功并被另一家公司收购，而0则表示初创公司未取得成功。
+从数据中我们可以看到，标签`1`表示初创公司取得成功并被另一家公司收购，而`0`则表示初创公司未取得成功。
 
-现在让我们检查数据中的空值。
+## 检查空值
 
-```
+现在让我们检查数据中的空值：
+
+```python
 df.isnull().sum().sort_values(ascending=False).head()
 ```
+
+输出结果如下：
 
 ```
 age_first_milestone_year    152
@@ -9602,12 +10486,14 @@ is_ecommerce                  0
 dtype: int64
 ```
 
-在“age_first_milestone_year”和“age_last_milestone_year”列中，我们各有152个空值。我们将用这些列的中位数来填充这些空值。
+在`age_first_milestone_year`和`age_last_milestone_year`列中，我们各有`152`个空值。我们将用这些列的中位数来填充这些空值：
 
-```
+```python
 df.age_first_milestone_year.fillna(df["age_first_milestone_year"].median(), inplace=True)
 df.age_last_milestone_year.fillna(df["age_last_milestone_year"].median(), inplace=True)
 ```
+
+
 
 现在我们需要将特征与真实标签分离。
 
@@ -9635,7 +10521,6 @@ X_test = scaler.transform(X_test)
 
 ```
 pca=PCA(n_components=len(X.columns)-1)
-
 X_pca=pca.fit_transform(X_train)
 exp_var=pca.explained_variance_ratio_
 cumsum_var=np.cumsum(exp_var)
@@ -9657,7 +10542,6 @@ plt.grid()
 ```
 pca_new=PCA(n_components=(cumsum_var > 0.9).nonzero()[0][0])
 X_new=pca_new.fit_transform(X_train)
-
 exp_var_new=pca_new.explained_variance_ratio_
 cumsum_var_new=np.cumsum(exp_var_new)
 ```
@@ -9685,11 +10569,9 @@ forest=RandomForestClassifier(n_estimators=20,
                             criterion="gini",
                             random_state=42,
                             )
-
 forest.fit(X_train,Y_train)
 y_test_pred_forest=forest.predict(X_test)
 y_train_pred_forest=forest.predict(X_train)
-
 print("Classification Report:","\n",classification_report(Y_test,y_test_pred_forest),"\n")
 ```
 
@@ -9703,10 +10585,8 @@ accuracy_score(Y_test,y_test_pred_forest))
 ```
 Classification Report:
               precision    recall  f1-score   support
-
            0       0.83      0.60      0.70       100
            1       0.80      0.93      0.86       177
-
     accuracy                           0.81       277
    macro avg       0.82      0.77      0.78       277
 weighted avg       0.82      0.81      0.80       277
@@ -9721,8 +10601,7 @@ Accuracy score of random forest test set: 0.8122743682310469
 让我们预测测试集中前10家初创公司的成功概率。
 
 ```
-for prob, ground_truth in zip(forest.predict_proba(X_
-test[0:10,:])[:,1], Y_test[0:10]):
+for prob, ground_truth in zip(forest.predict_proba(X_test[0:10,:])[:,1], Y_test[0:10]):
     print(round(prob,2), ground_truth)
 ```
 
@@ -9867,7 +10746,6 @@ df.shape
 ```
 #expand contraction words
 import re
-
 def decontracted(phrase):
     # specific
     phrase = re.sub(r"won\'t", "will not", phrase)
@@ -9926,12 +10804,21 @@ df['Comment_token']
 4995    [``, Let, me, try, one, more, time, ., Accord,...
 4996    [``, No, one, likes, repairs, on, their, car, ...
 4997    [Toyota, &, GM, gives, you, guys, what, they, ...
+```
+
+
+
+# 文本预处理与词形还原
+
+## 1. 数据概览
+
+```
 4998    [What, weaknesses, ?, you, have, goota, be, ki...
 4999    [Well, the, cheapest, service, did, not, have,...
 Name: Comment_token, Length: 5000, dtype: object
 ```
 
-#### 3. 转换为小写
+## 2. 转换为小写
 
 文本以各种大小写形式出现，这并不理想，因为同一个单词可能由于大小写而被不同地捕获。因此，我们将所有字母转换为小写。
 
@@ -9943,6 +10830,7 @@ def lower_case(x):
         words = words.lower()
         ret.append(words)
     return ret
+
 df['Comment_token'] = df.apply(lambda row : lower_case(row['Comment_token']), axis = 1)
 ```
 
@@ -9964,6 +10852,7 @@ df.head()
 def lower(x):
     l = x.lower()
     return l
+
 # 将 'lower' 函数应用于 model_details 数据框的两列
 ```
 
@@ -9972,7 +10861,7 @@ model_details['brand'] = model_details.apply(lambda row : lower(row['brand']), a
 model_details['model'] = model_details.apply(lambda row : lower(row['model']), axis = 1)
 ```
 
-#### 4. 用品牌名替换车型名
+## 3. 用品牌名替换车型名
 
 为了确定在中型轿车中整体品牌的看法，我们将首先用相应的汽车品牌替换所有讨论的车型。这将允许我们聚合特定品牌中各种车型提供的信息。
 
@@ -9990,13 +10879,13 @@ df.head()
 
 | Counter | Date | User | Comment | Comment1 | Comment_token |
 |---|---|---|---|---|---|
-| 1 | April 11, 2007 6:52PM | \r\nmotownusa | \r\nHi Pat:You forgot the Chrysler Sebring | \r\nHi Pat:You forgot the Chrysler Sebring | [hi, pat, :, you, forgot, the, chrysler, chrys... |
-| 2 | April 11, 2007 7:33PM | \r\nnexshoman | \r\nI'm sure some folks would appreciate havin... | \r\nI am sure some folks would appreciate havi... | [i, am, sure, some, folks, would, appreciate, ... |
-| 3 | April 12, 2007 6:51AM | \r\ntargettuning | \r\nYou can try to revive this topic but witho... | \r\nYou can try to revive this topic but witho... | [you, can, try, to, revive, this, topic, but, ... |
-| 4 | April 12, 2007 8:43AM | \r\npat | \r\nModel vs. model is exactly what we're here... | \r\nModel vs. model is exactly what we are her... | [model, vs., model, is, exactly, what, we, are... |
-| 5 | April 13, 2007 11:49AM | \r\nperna | \r\nThe Altima is my favorite of the bunch. It... | \r\nThe Altima is my favorite of the bunch. It... | [the, nissan, is, my, favorite, of, the, bunch... |
+| 1 | April 11, 2007 6:52PM | \r\nmotownusa | \r\nHi Pat:You forgot the Chrysler Sebring | \r\nHi Pat:You forgot the Chrysler Sebring | [hi, pat, :, you, forgot, the, chrysler, chrys...] |
+| 2 | April 11, 2007 7:33PM | \r\nnexshoman | \r\nI'm sure some folks would appreciate havin... | \r\nI am sure some folks would appreciate havi... | [i, am, sure, some, folks, would, appreciate, ...] |
+| 3 | April 12, 2007 6:51AM | \r\ntargettuning | \r\nYou can try to revive this topic but witho... | \r\nYou can try to revive this topic but witho... | [you, can, try, to, revive, this, topic, but, ...] |
+| 4 | April 12, 2007 8:43AM | \r\npat | \r\nModel vs. model is exactly what we're here... | \r\nModel vs. model is exactly what we are her... | [model, vs., model, is, exactly, what, we, are...] |
+| 5 | April 13, 2007 11:49AM | \r\nperna | \r\nThe Altima is my favorite of the bunch. It... | \r\nThe Altima is my favorite of the bunch. It... | [the, nissan, is, my, favorite, of, the, bunch...] |
 
-#### 5. 移除标点符号
+## 4. 移除标点符号
 
 现在，我们将从评论中移除标点符号，并删除所有包含空字符串的标记。
 
@@ -10004,35 +10893,39 @@ df.head()
 # 移除标点符号
 import re
 punctuation = re.compile(r'[-.?!,;:()%\/|0-9"\']')
+
 def post_punctuation(x):
     ret = []
     for words in x:
-        item = punctuation.sub("",words)
-        if len(item) >0:
+        item = punctuation.sub("", words)
+        if len(item) > 0:
             ret.append(item)
     return ret
+
 df['Comment_token_punct'] = df.apply(lambda row : post_punctuation(row['Comment_token']), axis = 1)
 ```
 
-#### 6. 移除停用词
+## 5. 移除停用词
 
 像“a”、“the”和“and”这样的停用词不提供关于评论的额外信息，应该被移除以减少不必要的计算并增加对更重要单词的强调。
 
 ```python
 # 停用词
 stop_words = set(stopwords.words('english'))
+
 def remove_stopwords(x):
     filtered_sentence = []
     for w in x:
         if w not in stop_words:
             filtered_sentence.append(w)
     return filtered_sentence
+
 df['Comment_token_punct_stopwords'] = df.apply(lambda row : remove_stopwords(row['Comment_token_punct']), axis = 1)
 ```
 
-#### 7. 词形还原
+## 6. 词形还原
 
-在这里，我们将对单词进行词形还原，以便将诸如 fuel、fueling 和 fueled 等相似单词转换为 fuel。这最好通过向词形还原器提供词性标签来完成。词性标签描述了一个单词是用作名词、形容词、动词还是副词。下面，我们将使用平均感知器标记器为句子中的每个标记提供词性标签。
+在这里，我们将对单词进行词形还原，以便将诸如`fuel`、`fueling`和`fueled`等相似单词转换为`fuel`。这最好通过向词形还原器提供词性标签来完成。词性标签描述了一个单词是用作名词、形容词、动词还是副词。下面，我们将使用平均感知器标记器为句子中的每个标记提供词性标签。
 
 ```python
 # 词性标注
@@ -10059,6 +10952,7 @@ def get_wordnet_pos(tag):
         return wordnet.ADV
     else:
         return wordnet.NOUN
+
 df['wordnet_pos'] = df['pos_tags'].apply(lambda x:
     [(word, get_wordnet_pos(pos_tag)) for (word, pos_tag) in x])
 
@@ -10068,7 +10962,7 @@ df['lemmatized'] = df['wordnet_pos'].apply(lambda x:
     [wnl.lemmatize(word, tag) for word, tag in x])
 ```
 
-#### 8. 移除重复单词
+## 7. 移除重复单词
 
 现在，我们将进一步移除重复的单词。
 
@@ -10080,6 +10974,7 @@ def unique_(test_list):
         if i not in res:
             res.append(i)
     return res
+
 df['Comment_token_punct_stopwords_unique'] = df.apply(lambda row : unique_(row['lemmatized']), axis = 1)
 ```
 
@@ -10091,94 +10986,133 @@ df.head()
 |---|---|---|
 | 0 | 1 | April 11, 2007 6:52PM | \r\nmotownusa |
 
-## 16.3 人工智能在商业战略中的应用
+## 8. 人工智能在商业战略中的应用
 
-1       2   2007年4月11日 7:33PM     exshoman
-2       3   2007年4月12日 6:51AM  targettuning
-3       4   2007年4月12日 8:43AM         pat
-4       5   2007年4月13日 11:49AM        perna
+| Counter | Date | User |
+|---|---|---|
+| 1 | 2 | 2007年4月11日 7:33PM | exshoman |
+| 2 | 3 | 2007年4月12日 6:51AM | targettuning |
+| 3 | 4 | 2007年4月12日 8:43AM | pat |
+| 4 | 5 | 2007年4月13日 11:49AM | perna |
 
-评论
-0       嗨，帕特：你忘了克莱斯勒赛百灵
-1   我相信有些人会很感激拥有...
-2   你可以尝试重新讨论这个话题，但没有...
-3   型号与型号的比较正是我们在这里...
-4   Altima 是我最喜欢的车型。它...
+**评论**
 
-评论1
-0       嗨，帕特：你忘了克莱斯勒赛百灵
-1   我相信有些人会很感激拥有...
-2   你可以尝试重新讨论这个话题，但没有...
-3   型号与型号的比较正是我们在这里...
-4   Altima 是我最喜欢的车型。它...
+| 索引 | 内容 |
+|---|---|
+| 0 | 嗨，帕特：你忘了克莱斯勒赛百灵 |
+| 1 | 我相信有些人会很感激拥有... |
+| 2 | 你可以尝试重新讨论这个话题，但没有... |
+| 3 | 型号与型号的比较正是我们在这里... |
+| 4 | Altima 是我最喜欢的车型。它... |
 
-评论_token
-0   [嗨, 帕特, :, 你, 忘了, 这, 克莱斯勒, 克莱斯...
-1   [我, 相信, 有些, 人, 会, 感激, 拥有, ...
-2   [你, 可以, 尝试, 重新讨论, 这个, 话题, 但, ...
-3   [型号, 与, 型号, 正是, 我们, 在, 这里, ...
-4   [日产, 是, 我, 最喜欢的, 在, 这, 一堆, ...
+**评论1**
 
-评论_token_punct
-0   [嗨, 帕特, 你, 忘了, 这, 克莱斯勒, 克莱斯勒]
-1   [我, 相信, 有些, 人, 会, 感激, 拥有, ...
-2   [你, 可以, 尝试, 重新讨论, 这个, 话题, 但, ...
-3   [型号, 与, 型号, 正是, 我们, 在, 这里, ...
-4   [日产, 是, 我, 最喜欢的, 在, 这, 一堆, ...
+| 索引 | 内容 |
+|---|---|
+| 0 | 嗨，帕特：你忘了克莱斯勒赛百灵 |
+| 1 | 我相信有些人会很感激拥有... |
+| 2 | 你可以尝试重新讨论这个话题，但没有... |
+| 3 | 型号与型号的比较正是我们在这里... |
+| 4 | Altima 是我最喜欢的车型。它... |
 
-评论_token_punct_stopwords
-0   [嗨, 帕特, 忘了, 克莱斯勒, 克莱斯勒]
-1   [相信, 人, 会, 感激, 雪佛兰, 拥有...
-2   [尝试, 重新讨论, 话题, 没有, 能够, 讨论, 如何...
-3   [型号, 与, 型号, 正是, 制造商, 与, ...
-4   [日产, 最喜欢的, 一堆, 在, 最快, 最好...
+**评论_token**
 
-pos_tags
-0   [(嗨, NN), (帕特, NN), (忘了, VBD), (克莱斯勒...
-1   [(相信, JJ), (人, NNS), (会, MD), (感激...
-2   [(尝试, VB), (重新讨论, JJ), (话题, NN), (没有...
-3   [(型号, NN), (与, NN), (型号, NN), (正是,...
-4   [(日产, JJ), (最喜欢的, JJ), (一堆, NN), (在...
+| 索引 | 内容 |
+|---|---|
+| 0 | [嗨, 帕特, :, 你, 忘了, 这, 克莱斯勒, 克莱斯...] |
+| 1 | [我, 相信, 有些, 人, 会, 感激, 拥有, ...] |
+| 2 | [你, 可以, 尝试, 重新讨论, 这个, 话题, 但, ...] |
+| 3 | [型号, 与, 型号, 正是, 我们, 在, 这里, ...] |
+| 4 | [日产, 是, 我, 最喜欢的, 在, 这, 一堆, ...] |
 
-wordnet_pos
-0   [(嗨, n), (帕特, n), (忘了, v), (克莱斯勒, n)...
-1   [(相信, a), (人, n), (会, n), (感激...
-2   [(尝试, v), (重新讨论, a), (话题, n), (没有, ...
-3   [(型号, n), (与, n), (型号, n), (正是, r)...
-4   [(日产, a), (最喜欢的, a), (一堆, n), (在...
+**评论_token_punct**
 
-lemmatized
-0   [嗨, 帕特, 忘记, 克莱斯勒, 克莱斯勒]
-1   [相信, 人, 会, 感激, 雪佛兰, 拥有...
-2   [尝试, 重新讨论, 话题, 没有, 能够, 讨论, 如何...
-3   [型号, 与, 型号, 正是, 制造商, 与, ...
-4   [日产, 最喜欢的, 一堆, 在, 最快, 最好,...
+| 索引 | 内容 |
+|---|---|
+| 0 | [嗨, 帕特, 你, 忘了, 这, 克莱斯勒, 克莱斯勒] |
+| 1 | [我, 相信, 有些, 人, 会, 感激, 拥有, ...] |
+| 2 | [你, 可以, 尝试, 重新讨论, 这个, 话题, 但, ...] |
+| 3 | [型号, 与, 型号, 正是, 我们, 在, 这里, ...] |
+| 4 | [日产, 是, 我, 最喜欢的, 在, 这, 一堆, ...] |
 
-评论_token_punct_stopwords_unique
-0   [嗨, 帕特, 忘记, 克莱斯勒]
-1   [相信, 人, 会, 感激, 雪佛兰, 拥有...
-2   [尝试, 重新讨论, 话题, 没有, 能够, 讨论, 如何...
-3   [型号, 与, 正是, 制造商, 与, 属于,...
-4   [日产, 最喜欢的, 一堆, 在, 最快, 最好,...
+**评论_token_punct_stopwords**
+
+| 索引 | 内容 |
+|---|---|
+| 0 | [嗨, 帕特, 忘了, 克莱斯勒, 克莱斯勒] |
+| 1 | [相信, 人, 会, 感激, 雪佛兰, 拥有...] |
+| 2 | [尝试, 重新讨论, 话题, 没有, 能够, 讨论, 如何...] |
+| 3 | [型号, 与, 型号, 正是, 制造商, 与, ...] |
+| 4 | [日产, 最喜欢的, 一堆, 在, 最快, 最好...] |
+
+**pos_tags**
+
+| 索引 | 内容 |
+|---|---|
+| 0 | [(嗨, NN), (帕特, NN), (忘了, VBD), (克莱斯勒...] |
+| 1 | [(相信, JJ), (人, NNS), (会, MD), (感激...] |
+| 2 | [(尝试, VB), (重新讨论, JJ), (话题, NN), (没有...] |
+| 3 | [(型号, NN), (与, NN), (型号, NN), (正是,...] |
+| 4 | [(日产, JJ), (最喜欢的, JJ), (一堆, NN), (在...] |
+
+**wordnet_pos**
+
+| 索引 | 内容 |
+|---|---|
+| 0 | [(嗨, n), (帕特, n), (忘了, v), (克莱斯勒, n)...] |
+| 1 | [(相信, a), (人, n), (会, n), (感激...] |
+| 2 | [(尝试, v), (重新讨论, a), (话题, n), (没有, ...] |
+| 3 | [(型号, n), (与, n), (型号, n), (正是, r)...] |
+| 4 | [(日产, a), (最喜欢的, a), (一堆, n), (在...] |
+
+**lemmatized**
+
+| 索引 | 内容 |
+|---|---|
+| 0 | [嗨, 帕特, 忘记, 克莱斯勒, 克莱斯勒] |
+| 1 | [相信, 人, 会, 感激, 雪佛兰, 拥有...] |
+| 2 | [尝试, 重新讨论, 话题, 没有, 能够, 讨论, 如何...] |
+| 3 | [型号, 与, 型号, 正是, 制造商, 与, ...] |
+| 4 | [日产, 最喜欢的, 一堆, 在, 最快, 最好,...] |
+
+**评论_token_punct_stopwords_unique**
+
+| 索引 | 内容 |
+|---|---|
+| 0 | [嗨, 帕特, 忘记, 克莱斯勒] |
+| 1 | [相信, 人, 会, 感激, 雪佛兰, 拥有...] |
+| 2 | [尝试, 重新讨论, 话题, 没有, 能够, 讨论, 如何...] |
+| 3 | [型号, 与, 正是, 制造商, 与, 属于,...] |
+| 4 | [日产, 最喜欢的, 一堆, 在, 最快, 最好,...] |
 
 在本练习中，我们将重点关注数据点充足的前10个最常被讨论的品牌。
 
 ```python
-#Frequency Distribution
+# Frequency Distribution
 from nltk.probability import FreqDist
+
 fdist = FreqDist()
 for i in range(len(df)):
     for word in df['Comment_token_punct_stopwords_unique'][i]:
-        fdist[word]+=1
+        fdist[word] += 1
 ```
 
 ```python
 freq_list = []
 for i in range(len(model_details['brand'].unique())):
-    if model_details['brand'].unique()[i] in fdist:
-        l = model_details['brand'].unique()[i], fdist[model_details['brand'].unique()[i]]
-        freq_list.append(l)
+```
+
+
+
+```python
+if model_details['brand'].unique()[i] in fdist:
+
+    l = model_details['brand'].unique()[i], fdist[model_details['brand'].unique()[i]]
+
+    freq_list.append(l)
+
 freq_table = pd.DataFrame(freq_list,columns=["Model", "Frequency"])
+
 freq_table.sort_values(by = 'Frequency',ascending = False, inplace = True, ignore_index=True)
 ```
 
@@ -10201,6 +11135,7 @@ freq_table.head(10)
 
 ```python
 col_req = 10
+
 model_list = freq_table.head(col_req)['Model'].tolist()
 ```
 
@@ -10212,11 +11147,17 @@ cooccur_mat = pd.DataFrame(np.zeros((col_req,col_req)), columns=model_list, inde
 
 ```python
 for rows in range(len(df)):
+
     for i in range(len(model_list)):
+
         if model_list[i] in df['Comment_token_punct_stopwords_unique'][rows]:
+
             for j in range(i+1,len(model_list)):
+
                 if model_list[j] in df['Comment_token_punct_stopwords_unique'][rows]:
+
                     cooccur_mat[model_list[i]][model_list[j]] = cooccur_mat[model_list[i]][model_list[j]] + 1
+
                     cooccur_mat[model_list[j]][model_list[i]] = cooccur_mat[model_list[i]][model_list[j]]
 ```
 
@@ -10247,16 +11188,23 @@ len(df)
 
 ```python
 lift = pd.DataFrame(np.zeros((col_req,col_req)),
+
     columns=model_list, index=model_list)
 ```
 
 ```python
 total = len(df)
+
 for i in range(col_req):
+
     for j in range(col_req):
+
         lift[model_list[i]][model_list[j]] = \
+
             total*(cooccur_mat[model_list[i]][model_list[j]]/\
+
             (freq_table.iloc[i,1]*freq_table.iloc[j,1]))
+
 lift
 ```
 
@@ -10275,9 +11223,11 @@ lift
 
 现在我们将生成一个相异度矩阵。为此，我们需要计算该函数的倒数，并将无穷大值替换为零。这是因为在距离度量中，提升值较高的品牌应该比提升值较低的品牌彼此更接近。例如，马自达和斯巴鲁之间的高提升值意味着它们之间的距离应该更小。
 
-```
+```python
 test = 1/lift
+
 test = test.replace(np.inf, 0)
+
 test
 ```
 
@@ -10296,27 +11246,41 @@ test
 
 现在，我们将通过对数据集执行多维尺度分析来绘制结果。多维尺度分析寻找一种非线性映射，将我们提供的相异度矩阵映射到一个保留相异度的二维坐标系中。这使我们能够直观地可视化哪些品牌彼此更为相似。
 
-```
+```python
 #Need to replace 'inf' with zero, otherwise the MDS function does not work
+
 from sklearn.manifold import MDS
 
 mds = MDS(n_components=2, dissimilarity="precomputed", random_state=42)
+
 results = mds.fit(test)
+
 mds_coords = results.fit_transform(test)
 ```
 
-```
+```python
 #ANOTHER WAY TO PLOT THE MDS
+
 coords = results.embedding_
+
 plt.figure()
+
 plt.scatter(mds_coords[:,0],mds_coords[:,1],
+
     facecolors = 'none', edgecolors = 'none')  # points in white (invisible)
+
 labels = freq_table['Model']
+
 for label, x, y in zip(labels, mds_coords[:,0], mds_coords[:,1]):
+
     plt.annotate(label, (x,y), xycoords = 'data')
+
 plt.xlabel('First Dimension')
+
 plt.ylabel('Second Dimension')
+
 plt.title('Dissimilarity among car brands')
+
 plt.show()
 ```
 
@@ -10342,8 +11306,9 @@ SWOT 分析是了解公司当前状况并识别潜在机会和风险的有用工
 
 首先，让我们重新加载之前的数据框，因为我们将把评论分解成更小的句子。
 
-```
+```python
 df = pd.read_csv(r"Business_Strategy\Text-Mining-Car-Review-Data\edmunds_extraction.csv")
+
 df.head()
 ```
 
@@ -10357,11 +11322,15 @@ df.head()
 
 我们将再次执行缩略语展开。
 
-```
+```python
 df['Comment1'] = df.apply(lambda row : decontracted(row['Comment']), axis = 1)
+
 df
 ```
 
+
+
+```
 Counter Date User \n0 1 April 11, 2007 6:52PM \r\nmotownusa
 1 2 April 11, 2007 7:33PM \r\nnexshoman
 2 3 April 12, 2007 6:51AM \r\ntargettuning
@@ -10400,29 +11369,37 @@ Comment1
 4999 \r\nWell the cheapest service did not have a p...
 
 [5000 rows x 5 columns]
+```
 
 现在，我们将执行句子分词，将长评论分解成更小的句子。
 
-```
+```python
 from nltk.tokenize import sent_tokenize
 
 sent_df = {i:[] for i in df.columns}
+
 sent_df["Sentence"] = []
+
 for idx, line in df.iterrows():
+
     for sent in sent_tokenize(line["Comment1"].strip("\r\n. ")):
+
         for col in df.columns:
+
             sent_df[col].append(line[col])
 ```
 
-```
+```python
 sent_df["Sentence"].append(sent)
+
 sent_df = pd.DataFrame.from_dict(sent_df)
 ```
 
-```
+```python
 sent_df.head()
 ```
 
+```
 Counter Date User \n0 1 April 11, 2007 6:52PM \r\nmotownusa
 1 2 April 11, 2007 7:33PM \r\nexshoman
 2 3 April 12, 2007 6:51AM \r\ntargettuning
@@ -10447,19 +11424,23 @@ Sentence
 2 You can try to revive this topic but without b...
 3 I do agree about issues with other members/pos...
 4 Model vs. model is exactly what we are here for!
+```
 
 现在，我们将对句子执行相同的预处理。但是，我们还将记录提到了哪些品牌以及评论者在谈论什么主题。这将使我们能够分解并理解评论中正在讨论品牌的哪些方面。
 
-```
+```python
 sent_df['Sentence_token'] = sent_df.apply(lambda row : token_(row['Sentence']), axis = 1)
+
 sent_df['Sentence_token'] = sent_df.apply(lambda row : lower_case(row['Sentence_token']), axis = 1)
 
 model_details['brand'] = model_details.apply(lambda row : lower(row['brand']), axis = 1)
+
 model_details['model'] = model_details.apply(lambda row : lower(row['model']), axis = 1)
 
 sent_df['Brands'] = sent_df.apply(lambda row : set([]), axis = 1)
 ```
 
+```python
 for i in range(len(sent_df)):
     for j in range(len(sent_df['Sentence_token'][i])):
         if sent_df['Sentence_token'][i][j] in model_details['brand'].tolist():
@@ -10468,7 +11449,9 @@ for i in range(len(sent_df)):
         if sent_df['Sentence_token'][i][j] in model_details['model'].tolist():
             sent_df['Sentence_token'][i][j] = model_details['brand'][model_details['model'].tolist().index(sent_df['Sentence_token'][i][j])]
             sent_df["Brands"][i].add(sent_df['Sentence_token'][i][j])
+```
 
+```python
 # 替换某些相关词汇以形成更大的属性类别
 sent_df['Attributes'] = sent_df.apply(lambda row : set([]), axis = 1)
 for i in range(len(sent_df)):
@@ -10476,78 +11459,103 @@ for i in range(len(sent_df)):
         if sent_df['Sentence_token'][i][j] in attributes['word'].tolist():
             sent_df["Attributes"][i].add(attributes['category'][attributes['word'].tolist().index(sent_df['Sentence_token'][i][j])])
             sent_df['Sentence_token'][i][j] = attributes['category'][attributes['word'].tolist().index(sent_df['Sentence_token'][i][j])]
+```
 
 现在，我们将删除所有不包含任何品牌或属性的条目。
 
-```
+```python
 sent_df.drop(sent_df[sent_df["Brands"].apply(lambda x: len(x)) == 0].index, inplace=True)
+
 sent_df.drop(sent_df[sent_df["Attributes"].apply(lambda x: len(x)) == 0].index, inplace=True)
+
 len(sent_df)
 ```
 
+```
 2438
+```
 
 现在，我们将删除重复的词语。
 
-```
+```python
 sent_df['Sentence_token_punct_stopwords_unique'] = \
+
 sent_df.apply(lambda row : unique_(row['Sentence_token']), axis = 1)
 ```
 
 将词元合并成完整的句子，以便我们的 sentiment analyzer 接收。
 
-```
+```python
 sent_df['Processed_Sentence'] = sent_df.apply(lambda row : ' '.join(row['Sentence_token_punct_stopwords_unique']), axis = 1)
 ```
 
 现在，让我们开始导入 Vader，我们的 sentiment analysis model，并用它来为句子的情感打分。
 
-```
+```python
 from nltk.sentiment.vader import \
+
 SentimentIntensityAnalyzer
+
 nltk.download('vader_lexicon')
 
 sid = SentimentIntensityAnalyzer()
+
 sent_df["vader_score"] = sent_df.apply(lambda row : \
+
 sid.polarity_scores(row['Processed_Sentence']), \
+
 axis = 1)
 ```
 
 ```
 [nltk_data] Downloading package vader_lexicon to
+
 [nltk_data]     C:\Users\YuJin\AppData\Roaming\nltk_data...
+
 [nltk_data]   Package vader_lexicon is already up-to-date!
 ```
 
 我们将结果整理到单独的行中。
 
-```
+```python
 sent_df['neutral'] = sent_df.apply(lambda row : row['vader_score']["neu"], axis = 1)
+
 sent_df['sentiment'] = sent_df.apply(lambda row : row['vader_score']["compound"], axis = 1)
 ```
 
 让我们删除所有完全中性的句子。
 
-```
+```python
 sent_df.drop(sent_df[sent_df['neutral'] == 1.0].index, \
+
     inplace=True)
 ```
 
 现在，我们想找出哪些属性是汽车品牌讨论最多的。
 
-```
+```python
 discussed_attributes = {}
+
 for attrs in sent_df["Attributes"]:
+
     for attr in attrs:
+
         if attr in discussed_attributes:
+
             discussed_attributes[attr] += 1
+
         else:
+
             discussed_attributes[attr] = 1
 
 discussed_attributes = pd.DataFrame.from_dict(discussed_attributes, orient="index", columns=["Frequency"])
+
 discussed_attributes = discussed_attributes.reset_index()
+
 discussed_attributes.sort_values(by = 'Frequency', ascending = False, inplace = True, ignore_index=True)
+
 attr_list = discussed_attributes['index'].tolist()
+
 attr_list
 ```
 
@@ -10557,43 +11565,67 @@ attr_list
 
 现在我们可以看到讨论最多的话题，其中发动机的频率最高。让我们将数据框分解为更小的数据框，分别对应每个已识别的话题。
 
-```
+```python
 topic_dfs = {}
+
 for attr in attr_list:
+
     topic_dfs[attr] = sent_df[sent_df.apply(lambda row: attr in row["Attributes"], axis = 1)]
 ```
 
 现在我们已经将数据分解为相关话题，让我们为土星进行 SWOT 分析。
+
 在 SWOT 分析中，我们可以将公司的优势定义为公司情感得分高于行业平均水平的领域。同样，劣势将定义为公司表现低于行业的领域。
+
 机会和威胁是来自我们竞争格局的外部因素。这将通过分析竞争对手的情感并将其归类为威胁来实现，如果它们接近或高于我们该类别的得分。另一方面，如果竞争对手的情感显著低于我们，我们将将其归类为一个机会，我们可以通过此来区分我们的品牌并加以利用。
+
 为了简化，让我们分析只提及一个品牌的评论，因为两个品牌之间的比较可能更复杂。
 
 首先，让我们定义一个函数，该函数将为我们提供品牌和行业得分。
 
-```
+```python
 def get_brand_sentiment_scores(brand, attr_list, topic_dfs):
+
     brand_scores = {}
+
     industry_scores = {}
+
     for attr in attr_list:
+
         topic_df = topic_dfs[attr]
+
         industry_score = topic_dfs[attr]["sentiment"].mean()
+
         brand_topic_df = topic_df[topic_df.apply(lambda row: (brand in row["Brands"]) and (len(row["Brands"]) == 1), axis = 1)]
+
         brand_score = brand_topic_df["sentiment"].mean()
+
         if np.isnan(brand_score):
+
             # 对于评论中未提及的属性，我们将设置为等于行业
+
             brand_scores[attr] = industry_score
+
         else:
+
             brand_scores[attr] = brand_score
+
         industry_scores[attr] = industry_score
+
     return brand_scores, industry_scores
 ```
 
 很好，现在让我们假设我们为雪佛兰工作，并想为我们的公司进行 SWOT 分析。让我们看看我们的表现如何。
 
-```
+```python
 brand = "chevrolet"
-chevrolet_scores, industry_scores = get_brand_sentiment_scores(brand, attr_list, topic_dfs)
+```
 
+
+
+`chevrolet_scores, industry_scores = get_brand_sentiment_scores(brand, attr_list, topic_dfs)`
+
+```
 for attr, score in chevrolet_scores.items():
     print(attr, round(score, 3), round(industry_scores[attr], 3))
 ```
@@ -10606,8 +11638,7 @@ gas 0.219 0.229
 size 0.178 0.296
 ```
 
-我们的得分看起来相当不错。
-现在我们有了品牌相对于整个汽车行业的情感得分，让我们将它们分类为优势和劣势。
+我们的得分看起来相当不错。现在我们有了品牌相对于整个汽车行业的情感得分，让我们将它们分类为优势和劣势。
 
 让我们设定一些阈值来定义什么会被认为是优势或劣势。在这里，我们将得分至少比行业高出 0.05 的属性归类为优势，得分至少比行业低 0.05 的属性归类为劣势。
 
@@ -10645,7 +11676,7 @@ brand = "saturn"
 saturn_scores, industry_scores = get_brand_sentiment_scores(brand, attr_list, topic_dfs)
 
 for attr, score in saturn_scores.items():
-    print(attr, round(score, 3), round(industry_scores[attr], 3) )
+    print(attr, round(score, 3), round(industry_scores[attr], 3))
 ```
 
 ```
@@ -10676,7 +11707,10 @@ for attr, score in chevrolet_scores.items():
     if abs(saturn_scores[attr] - score) < 0.05:
         Threats.append("Saturn's " + attr + " is close to our's, we will need to monitor the situation carefully")
     elif saturn_scores[attr] > score - 0.05:
+        Threats.append("Saturn's " + attr + " is stronger than our's, this is a concern we need to address")
 ```
+
+
 
 ### 练习
 
@@ -10702,357 +11736,637 @@ for attr, score in chevrolet_scores.items():
 ## 索引
 
 **A**
+
 准确率, 15, 25, 30, 33, 37, 38, 40–43, 52, 54, 61, 94–96, 98, 99, 110, 150, 153–155, 164, 170–172, 187, 219, 221, 230, 231, 239, 243–245, 265, 266, 268–270, 285, 290, 293, 294, 302, 352
+
 收购, 309, 338, 345
+
 激活函数, 40, 267
+
 Adamax优化器, 21, 40, 41, 52
+
 Adam优化器, 94, 98, 243
+
 广告, 178, 210–212, 218
+
 AlexNet, 95
+
 AlphaGo, 6
+
 异常, 5, 236, 238, 239, 261
+
 异常检测, 5, 233, 236, 238
+
 前件, 203, 205
+
 反垄断, 306, 309
+
 Apriori算法, 202, 205
+
 资产, 257, 284, 287, 288, 306, 307, 367
+
 关联规则, 202–205
+
 审计, 284
+
 自相关, 81
+
 自协方差, 67
+
 自回归, 65, 77, 80, 81
 
 **B**
+
 待办事项, 229, 232
+
 反向传播, 20, 91
+
 Bagging, 18
+
 词袋模型, 103, 107, 108
+
 破产, 285, 286, 306, 309
+
 进入壁垒, 337, 343
+
 批量归一化, 96
+
 贝叶斯定理, 46
+
 共益企业, 307, 308
+
 最佳匹配25 (BM25), 333
+
 二元分类, 29, 33, 36
+
 二元词频, 107
+
 债券, 17, 283, 293
+
 波士顿咨询集团 (BCG) 矩阵, 339
+
 品牌建设, 137, 177, 178, 209, 210, 212, 219–222, 227, 239, 309, 338, 343, 353–355, 358, 362–367, 369–374
+
 Brutlag算法, 236, 237, 239
+
 牛鞭效应, 225, 228–233
+
 企业创建, 306, 308
+
 业务流程管理, 257, 258
+
 商业战略, 337, 339, 341, 343–345, 367
+
 企业结构, 305–307
 
 **C**
+
 资本, 283–285, 288, 343
+
 判例法, 310
+
 C型公司, 307
+
 拒付, 285, 294
+
 聊天机器人, 117, 119–121, 129, 130, 138, 175, 188, 189, 192, 194, 207, 311
+
 分类, 4, 11, 15, 29–31, 33–36, 39, 43, 44, 46, 87, 91, 95, 97, 99, 103, 106, 109–111, 187, 221, 236, 238, 240, 242, 262, 267, 284, 290, 292, 308, 351, 352, 372, 374
+
 聚类, 5, 57, 215
+
 协同过滤, 156, 197–199, 202
+
 竞争优势, 178, 228, 337, 338, 343
+
 竞争格局分析, 210, 212, 339, 344, 353, 367, 372
+
 计算机视觉, 57, 231, 239
+
 置信度, 203–205
+
 置信区间, 236–239
+
 置信分数, 30, 118, 293
+
 混淆矩阵, 11, 30, 33, 34, 37, 38, 42, 43, 45–47, 52, 54, 61, 109, 110, 150, 153–155, 164, 170–172, 186, 187, 219, 221, 268–270, 290, 292–294, 302, 352
+
 后件, 203, 205
+
 消费者行为, 212, 233
+
 内容过滤, 196, 198
+
 内容生成, 212
+
 内容营销, 210
+
 合同, 231, 261, 284, 305, 306, 309, 310, 315–319, 321–323
+
 确信度, 204, 205
+
 卷积, 87–89, 91, 95–97
+
 卷积神经网络 (CNNs), 87, 88, 90, 91, 95, 99, 100, 240, 241
+
 版权, 309, 343
+
 公司财务, 283–285
+
 相关性, 10, 12, 17, 18, 167, 198, 201, 202, 221
+
 成本领先, 337–339
+
 信用违约, 283, 285, 286, 290, 293
+
 信用风险, 285, 286
+
 交叉熵, 40–42, 52, 94, 98, 125, 243
+
 客户细分, 209, 212, 218
 
 **D**
+
 决策树, 15–18, 38, 39, 52, 54, 155, 264
+
 解码器, 117, 121, 123–125, 127–129
+
 深度学习, 11, 158
+
 需求预测, 225, 228, 233
+
 全连接层, 11, 20, 21, 31, 40–42, 52, 92, 94, 96, 98, 123, 125, 129, 241, 243
+
 因变量, 5, 9, 13, 72, 73, 75
+
 数字营销, 211
+
 降维, 349
+
 董事, 93, 142, 143, 167, 169, 307
+
 分销渠道, 225, 227
+
 多元化, 18, 338
+
 Dropout, 11, 21, 31, 42, 43, 52, 91, 92, 94, 98, 241, 243
 
 **E**
+
 推土机距离, 249
+
 规模经济, 343
+
 肘部法则, 57, 59, 61
+
 电子发现, 310
+
 嵌入, 123–125, 129, 158, 159, 206, 207, 318, 366
+
 员工流失, 135, 137, 138, 163–167, 169, 172
+
 员工保留, 135, 138, 163
+
 雇佣, 137, 306, 308
+
 编码器, 117, 121, 123–125, 127–129, 164, 170–172, 263, 264, 266
+
 企业资源规划 (ERP), 226
+
 训练轮次, 21, 41–43, 52, 91, 94, 97, 98, 125, 160, 161, 243–245
+
 股票, 283
+
 指数移动平均, 76
+
 指数移动平均 (EMA), 76
+
 指数平滑, 65, 72, 73, 75
 
 **F**
+
 假阴性, 33, 294
+
 假阳性, 33, 294
+
 特征重要性, 25, 26, 47
+
 金融工具, 283
+
 财务报表, 344
+
 融资, 283
+
 微调, 87, 97, 242
+
 展平, 87, 91, 92, 94, 98, 162, 241, 243
+
 欺诈, 111, 283, 285, 294, 297–299, 302, 313, 315
 
 **G**
+
 政府, 6, 137, 142, 309, 344
 
 **H**
+
 异方差性, 65, 81
+
 直方图, 214, 267, 299
+
 人力资源, 135–138, 150, 163, 169
+
 双曲正切, 42, 267
+
 超参数, 88, 89, 319
+
 超平面, 43, 46
 
 **I**
+
 图像处理, 88
+
 不平衡数据, 46, 153, 270, 271, 290, 294, 298
+
 Inception Net, 95
+
 独立性, 203, 204
+
 自变量, 5, 9, 10, 46, 81
+
 推理, 128–130, 320, 366
 
-## 索引
+**索引**
 
 知识产权，306，308，309，343
+
 不变性，90
+
 投资者，283，307，308
+
 发票，199，201，232，276，284
 
 均方误差（MSE），15–17，19，21，26，27，52，78，149，160，161
+
 并购，309，345
+
 垄断，309
+
 移动平均过程，65，79–81
+
 移动平均平滑，76
+
 多维尺度分析，365
 
 ### K
 
 看板系统，230
+
 核函数，44
+
 关键绩效指标（KPIs），230
+
 K折交叉验证，171，265
+
 K均值聚类，61，213，215，216
+
 K近邻算法，267，291
 
 ### N
 
 朴素贝叶斯，46，47
+
 自然语言处理（NLP），103，156–158，194，211，311
+
 Nesterov Adam优化器，160
+
 网络效应，343
+
 神经网络，19–21，40–43，52，54，87–91，95，97，99，100，240，241，267
+
 神经网络架构，87，95，117，130
+
 利基市场，210，338
+
 非营利组织，308
+
 归一化，96，107，268，349
 
 ### L
 
 劳动法，137
+
 法律，137，285，305，306，308–310，323，324
+
 LBFGS优化器，52
+
 潜在客户培育，177
+
 潜在客户资质评估，175–177，179，180
+
 潜在客户，175–177，179–189，210，211
+
 潜在客户评分，175，179，180，183，187，207
+
 精益管理，230，231
+
 叶子节点，136，138
+
 立法，284，305，306，309，310
+
 词形还原，115，329，331，353，359，360，362
+
 水平，65，68，72–75
+
 负债，137，287，288，306，307
+
 提升度，203–205，364，365
+
 有限责任，307，308，313，317
+
 线性回归，13，15，27，34，36，52，77
+
 贷款，25，283–286
+
 逻辑回归，34–36，38，40，187，219，290，292，293
+
 长短期记忆网络（LSTM），117，123–125，128，129
+
 损失函数，40，125，244，254
+
 忠诚度计划，344
 
 ### O
 
 目标检测，99
+
 运营，225，226，231，257–262，266–271，276，283–285，308，315
+
 光学字符识别，271
+
 优化器，21，40–42，52，92，94，98，125，159，160，243
+
 订单批处理，229
+
 普通最小二乘法，14
+
 异常值，21–23，34–36，43，268
+
 过拟合，16，18，43，301
 
 ### M
 
 机器学习，25，33，103，109，142，178，202，211，230，262，267，286，298，344
+
 市场营销，12，114，175，179，180，199，206，209–213，218，219，271，337
+
 市场合格线索，211
+
 营销策略，209
+
 市场调研，209–211
+
 市场份额，338，339，345
+
 均值，31，67，83，84，146，152，333，349
 
 ### P
 
 填充，89，123，129，312，313
+
 参数，14，20，23，44，80，232
+
 合作伙伴关系，230，306，307，309
+
 词性标注，114
+
 专利，343
+
 应付账款，284
+
 支付，194，232，285，286，294
+
 工资单，135，136，276，309
+
 感知机，91，114，209，329，330，359，360，366
+
 PESTLE分析，339
+
 政策，135，137，138，257，284，344
+
 池化，90–92，94，96，98
+
 波特五力模型，339
+
 判例，324
+
 预测性维护，267，268，271
+
 预处理，11，30–32，49，92，119–121，123，129，139，164，185，213，220，241，264，267，294，301，327，331，332，346，355，369
+
 撇脂定价，338
+
 定价，180，209，231，232
+
 主成分分析（PCA），291，292，294，346，349–351
+
 产品开发，210，211
+
 产品生命周期，341
+
 促销，209，210，218，229
+
 潜在客户开发，175–177，180–183，188，189
 
 ### Q
 
 质量保证，225，231，239，240，257，259，261
+
 问答，117，120，121，123，127–130，311，316–318，321，323
 
 ### R
 
 径向基函数（rbf），44，45
+
 随机森林，17–19，25，38，39，52，54，149，155，351，352
+
 应收账款，284，288
+
 推荐系统，138，156，159，160，162，195，196，198，199，201，202，204，205，207
+
 招聘，135，136，138，150–153，163
+
 回归，5，9，10，13，15，21，27，29，34–37，43，52，54，77，81，149，187，219，249，267，290，292
+
 正则化，43，96
+
 法规，137，284，285，305，306，308–310，313，344
+
 强化学习，7
+
 残差，67，69–71，81，83，84
+
 残差连接，97
+
 ResNet，95，97–99
+
 逆向物流，227
+
 RMSprop优化器，42，125
+
 机器人流程自动化（RPA），231，232，271，276，284
+
 均方根误差（RMSE），9，15，17–19，21，26，27，78
 
 ### S
 
 薪资，5，9，10，135–141，146–152，165，169，170，308
+
 销售，12，175–180，187–189，194，199，206，207，209–211，213，219，225，227，230，249，288，309，337
+
 销售合格线索，175，176
+
 缩放，31，301，346，349，365
+
 调度，138，271
+
 S型公司，307
+
 搜索引擎优化（SEO），210，211
+
 季节性，65，67–73，75，80，229，234–237
+
 语义分割，100
+
 句子分类，103
+
 情感分析，212，371–375
+
 序列到序列模型，117，121，312
+
 股东，283，307，308
+
 短缺博弈，229
+
 Sigmoid函数，35，36，40–42，44，45，52，243
+
 轮廓系数，213，215
+
 简单移动平均（SMA），76
+
 六西格玛，257，259
+
 社交媒体营销，211
+
 Softmax函数，40，91，94，98，125
+
 个体经营者，306
+
 语音，117–119，359
+
 语音转文本，117，119
+
 标准差，31，81，349
+
 标准化，31
+
 平稳性，65，67，68，80，81
+
 法规，310，324
+
 词干提取，114，115
+
 缺货，230，232
+
 停用词，219，220，328，331，332，353，354，359，360，362，363，371
+
 战略框架，339，343
+
 步幅，88–90，94，319，320
+
 结构主义，338
+
 结构化数据，11，103
+
 摘要，290，292，305，311，315
+
 监督学习，6，7，57
+
 供应商关系管理（SRM），232
+
 供应链，225–232，239，245，249，259–261
+
 支持度，187，203–205，352
+
 支持向量机，43–46，286
+
 SWOT分析，337，341，367，372，373，376
+
 合成少数类过采样技术（SMOTE），150，153，171，172，270，286，290–292，294，301
 
 ### T
 
 人才管理，136
+
 目标受众，175，209–211
+
 定向广告，212，218
+
 税收，306–309
+
 词频，103，107，108，333
+
 词频-逆文档频率（TF-IDF），103，107，109–112，219–221，333
+
 终止，135
+
 文本分类，103，111
+
 文本挖掘，103，262
+
 时间序列，65，67，68，70，72，73，75–77，80，81，236，237
+
 分词，113，220，311，316，332，356，357，368
+
 商标，309，343
+
 培训与发展，138，156，163
+
 迁移学习，87，97，240
+
 趋势，65，67–75，79，137，138，233–236
+
 真负例，33
+
 真正例，33
 
 ### U
 
 欠拟合，41
+
 非结构化数据，103，271
+
 无监督学习，5–7，57，103
 
 ### V
 
 价值链分析，339
+
 梯度消失，96
+
 方差，31，58，67，76，81，268
+
 供应商管理库存（VMI），230
+
 VGG16，95
+
 词汇表，108，109，120，123，130
 
 ### W
 
 Wasserstein距离，249，254
+
 加权移动平均（WMA），76
+
 词嵌入，158，206
+
 职场文化，135，137

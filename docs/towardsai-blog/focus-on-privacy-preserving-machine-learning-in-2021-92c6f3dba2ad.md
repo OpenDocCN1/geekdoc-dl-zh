@@ -1,8 +1,9 @@
+
 # 为什么我会在 2021 年关注保护隐私的机器学习
 
 > 原文：<https://pub.towardsai.net/focus-on-privacy-preserving-machine-learning-in-2021-92c6f3dba2ad?source=collection_archive---------2----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)，[隐私和安全](https://towardsai.net/p/category/privacy-and-security)
+## 机器学习，隐私和安全
 
 ## 没有它，我们将永远无法解决任何现实世界的问题。
 

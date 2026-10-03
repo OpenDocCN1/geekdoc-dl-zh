@@ -1,3 +1,4 @@
+
 # Python 中数据科学家/分析师日常工作中的常见数据清理任务
 
 > 原文：<https://pub.towardsai.net/data-analysis-91a38207c92b?source=collection_archive---------0----------------------->
@@ -16,7 +17,7 @@
 
 不再介绍了。让我们开始行动吧！
 
-首先，我将从 olympics.csv 数据集开始。这是一个用于实践的非常常见的数据集。我将使用的第一个数据集是奥林匹克数据集。我从 Coursera 的课程中找到了这个数据集。我必须在使用前做一些清洁工作。以下是数据集的链接:
+首先，我将从`olympics.csv`数据集开始。这是一个用于实践的非常常见的数据集。我将使用的第一个数据集是奥林匹克数据集。我从 Coursera 的课程中找到了这个数据集。我必须在使用前做一些清洁工作。以下是数据集的链接:
 
 [](https://github.com/rashida048/Datasets/blob/master/olympics.csv) [## master rashida048/Datasets 上的 Datasets/olympics.csv
 
@@ -24,7 +25,7 @@
 
 github.com](https://github.com/rashida048/Datasets/blob/master/olympics.csv) 
 
-在这里，我导入必要的包，使用“read_csv”函数将数据集读入 DataFrame 格式，并使用。head()函数。
+在这里，我导入必要的包，使用`read_csv`函数将数据集读入 DataFrame 格式，并使用`.head()`函数。
 
 ```
 import pandas as pd
@@ -36,7 +37,7 @@ olympics.head()
 
 > **找到正确的标题**
 
-在数据框中，第一行上面显然不是标题。标题实际上是行索引为 1 的下一行。因此，在 read_csv 方法中，可以使用一个额外的参数“header=1”来实现这一点。在这里，我再次读取数据集:
+在数据框中，第一行上面显然不是标题。标题实际上是行索引为 1 的下一行。因此，在`read_csv`方法中，可以使用一个额外的参数`header=1`来实现这一点。在这里，我再次读取数据集:
 
 ```
 olympics = pd.read_csv("olympics.csv", header=1)
@@ -47,7 +48,7 @@ olympics.head()
 
 > **重命名列**
 
-这里的列名看起来不太清楚，也不容易理解。第一列包含所有国家的名称。但是它有一个奇怪的名字！上面写着“01！”, '02!'，或者 03 年！，应该是‘金’、‘银’、‘铜’。因此，让我们使用“重命名”功能来重命名这些列。“rename”函数采用一个字典，其中键是原始列名，值是新列名。
+这里的列名看起来不太清楚，也不容易理解。第一列包含所有国家的名称。但是它有一个奇怪的名字！上面写着`01 !`、`02 !`，或者`03 !`，应该是`Gold`、`Silver`、`Bronze`。因此，让我们使用`rename`功能来重命名这些列。`rename`函数采用一个字典，其中键是原始列名，值是新列名。
 
 ```
 col_names = {'Unnamed: 0': 'Country',
@@ -74,7 +75,7 @@ olympics.head()
 
 请看第一列中的国家名称。在国名之后，括号中有一个缩写。有时它甚至有两次。那是不必要的。它在可视化或任何分析中都不好看。这需要被删除。
 
-为此，我们将使用“应用地图”功能。“applymap”函数采用应该应用于我们打算执行更改的一列或多列的函数。这里我们定义一个函数，它将一个字符串作为参数，并在找到第一个括号“(”后删除所有内容。
+为此，我们将使用`applymap`功能。`applymap`函数采用应该应用于我们打算执行更改的一列或多列的函数。这里我们定义一个函数，它将一个字符串作为参数，并在找到第一个括号`(`后删除所有内容。
 
 ```
 def get_country(st):
@@ -84,7 +85,7 @@ def get_country(st):
         return st
 ```
 
-我们将使用该函数作为“applymap”函数中的参数。
+我们将使用该函数作为`applymap`函数中的参数。
 
 ```
 pd.DataFrame(olympics['Country']).applymap(get_country)
@@ -92,11 +93,11 @@ pd.DataFrame(olympics['Country']).applymap(get_country)
 
 ![](img/674bc9856c3b0896239d744bdeb1a7e0.png)
 
-如您所见，在国家一栏中，我们现在只有国家名称。如果我们有多个具有相同清洗要求的色谱柱，我们可以同时在所有色谱柱上使用“applymap”。
+如您所见，在国家一栏中，我们现在只有国家名称。如果我们有多个具有相同清洗要求的色谱柱，我们可以同时在所有色谱柱上使用`applymap`。
 
 这个数据集现在可以进行分析或可视化了！
 
-我的下一个数据集将是关节炎数据集。这个数据集是我在硕士课程中的一门课的作业。它是“飞机救援消防”格式。这是这个数据集的链接。
+我的下一个数据集将是关节炎数据集。这个数据集是我在硕士课程中的一门课的作业。它是`飞机救援消防`格式。这是这个数据集的链接。
 
 [](https://github.com/rashida048/Datasets/blob/master/project-2018-BRFSS-arthritis.arff) [## 数据集/项目-2018-BRFSS-关节炎。rashida048 大师的飞机救援消防/数据集
 
@@ -104,7 +105,7 @@ pd.DataFrame(olympics['Country']).applymap(get_country)
 
 github.com](https://github.com/rashida048/Datasets/blob/master/project-2018-BRFSS-arthritis.arff) 
 
-如果您不熟悉这种格式，也不用担心。我们的重点是数据清理。下面是如何将这个“arff”格式的数据集加载到 pandas 数据帧中:
+如果您不熟悉这种格式，也不用担心。我们的重点是数据清理。下面是如何将这个`arff`格式的数据集加载到 pandas 数据帧中:
 
 ```
 from scipy.io import arffd = arff.loadarff("project-2018-BRFSS-arthritis.arff")
@@ -117,7 +118,7 @@ df = pd.DataFrame(d[0])
 
 > **将字节型数据转换为数值型数据**
 
-这个数据集中的第一个敌人是 b'2 '类型的数据。这些是字节类型的数据，对任何与数据相关的项目都不友好。我们想要简单的数字数据。即使我们得到文本数据，我们也要以某种方式将它们转换成数字数据，对吗？因此，这种字节类型的数据需要转换成某种更易于管理的格式。
+这个数据集中的第一个敌人是`b'2'`类型的数据。这些是字节类型的数据，对任何与数据相关的项目都不友好。我们想要简单的数字数据。即使我们得到文本数据，我们也要以某种方式将它们转换成数字数据，对吗？因此，这种字节类型的数据需要转换成某种更易于管理的格式。
 
 首先，我将它们解码成字符串形式。
 
@@ -134,7 +135,7 @@ df
 
 ![](img/3110c7425a3d59bfd4fe42e2624fef1b.png)
 
-字节类型的数据被转换成字符串类型。但是，仍然有一个问题。看上面一列的最后一个值。是一个“？”。可能还有更多呢？就像在不同的位置，我们不能在一个大的数据集中逐一检查。使用一个循环，我们将检查每一列。如果有的话？，它将被一个空字符串替换。
+字节类型的数据被转换成字符串类型。但是，仍然有一个问题。看上面一列的最后一个值。是一个`?`。可能还有更多呢？就像在不同的位置，我们不能在一个大的数据集中逐一检查。使用一个循环，我们将检查每一列。如果有的话`?`，它将被一个空字符串替换。
 
 ```
 for i in df.columns:
@@ -146,7 +147,7 @@ df
 
 ![](img/7698430cabacd57893a44975a201babb.png)
 
-再看第一列的最后一个值，那个'？'不见了！
+再看第一列的最后一个值，那个`?`不见了！
 
 但这也不能解决问题。因为所有这些字节类型的数据都被转换为字符串类型。理想情况下，我们需要数字数据。现在让我们把它们转换成数字数据。
 
@@ -272,7 +273,7 @@ ppl
 
 > **删除重复数据**
 
-如果你注意到，有些人进来了两次。“爱丽丝”和“鲁米”的数据是重复的。这很常见。它可能被输入两次，或者两个不同的人取走了他们的数据。在进行任何其他数据清理之前，让我们先清除重复数据:
+如果你注意到，有些人进来了两次。`Alice`和`Rumi`的数据是重复的。这很常见。它可能被输入两次，或者两个不同的人取走了他们的数据。在进行任何其他数据清理之前，让我们先清除重复数据:
 
 ```
 people = people.drop_duplicates(subset="Name")
@@ -285,7 +286,7 @@ people
 
 > **获取简单的四位数年份数据**
 
-从“年份”列开始，有些值不是 4 位数的年份。它有一些额外的值，应该在分析前删除。
+从`Year`列开始，有些值不是 4 位数的年份。它有一些额外的值，应该在分析前删除。
 
 我们将使用正则表达式仅获取 4 位数的年份值:
 
@@ -310,7 +311,7 @@ Name: Year, dtype: object
 
 > **用普通数值评估收入**
 
-现在是“收入”列，其中有包含“K”、“M”的字符串值。对于带有收入值的分析或可视化，数值会更有用。所以，这个“K”和“M”需要用三个 0 和六个 0 来代替:
+现在是`Income`列，其中有包含`K`、`M`的字符串值。对于带有收入值的分析或可视化，数值会更有用。所以，这个`K`和`M`需要用三个 0 和六个 0 来代替:
 
 ```
 people["Income"].replace({"K": "*1e3", "M": "*1e6"}, regex=True).map(pd.eval).astype(int)
@@ -338,7 +339,7 @@ stanford = edu.str.contains("Stanford")
 oxford = edu.str.contains("Oxford")
 ```
 
-现在，如果字符串包含“Harvard ”,我们将使用“Harvard ”,如果字符串包含“Stanford ”,则使用“Stanford ”,以此类推，并使用嵌套的 np.where()函数。
+现在，如果字符串包含`Harvard`，我们将使用`Harvard`，如果字符串包含`Stanford`，则使用`Stanford`，以此类推，并使用嵌套的`np.where()`函数。
 
 ```
 people["Education"] = np.where(harvard, "Harvard",
@@ -361,9 +362,9 @@ Name: Education, dtype: object
 
 > **将时间序列数据转换为日期时间格式**
 
-现在，“毕业”一栏。要分析 pandas 中的时间或日期数据，使用“datetime”格式很有用。我觉得这也更清楚了。如果有时序数据，这是一个常见的数据清理任务。很多时候，它们并不是以友好的方式出现的。
+现在，`Graduation`一栏。要分析 pandas 中的时间或日期数据，使用`datetime`格式很有用。我觉得这也更清楚了。如果有时序数据，这是一个常见的数据清理任务。很多时候，它们并不是以友好的方式出现的。
 
-将其转换为“日期时间”格式非常简单:
+将其转换为`datetime`格式非常简单:
 
 ```
 pd.to_datetime(people['Graduation'])
@@ -384,19 +385,21 @@ Name: Graduation, dtype: datetime64[ns]
 
 > **清除数字或特殊字符，只有纯文本**
 
-最后，这个“站立”栏。几乎总是，文本数据需要一些数据清理。打字错误、不必要的数字和字符无时无刻不在出现。几乎从未发生过，你得到文本数据非常干净。首先，我们将使所有的字符串小写。这样‘低’和‘低’就不会有什么不同。
+最后，这个`Standing`栏。几乎总是，文本数据需要一些数据清理。打字错误、不必要的数字和字符无时无刻不在出现。几乎从未发生过，你得到文本数据非常干净。首先，我们将使所有的字符串小写。这样`Low`和`low`就不会有什么不同。
+
+
 
 ```
 people["Standing"] = people["Standing"].str.lower()
 ```
 
-我将使用一个简单的正则表达式去掉所有数字和其他字符:
+我将使用一个简单的正则表达式去掉所有数字和其他字符：
 
 ```
 people["Standing"].map(lambda x: re.sub('([^a-z]+)', '', x))
 ```
 
-输出:
+输出：
 
 ```
 0       medium
@@ -409,7 +412,7 @@ Name: Standing, dtype: object
 
 干净简单！
 
-## **结论**
+## 结论
 
 数据可能以多种不同的方式出现。有这么多不同的数据清理选项。在本文中，我想列出一些日常数据清理的常见数据清理任务。有这样一个清单可以节省很多时间。在未来，我会增加更多的数据清理选项。
 
@@ -417,28 +420,38 @@ Name: Standing, dtype: object
 
 ## 更多阅读
 
-[](https://towardsdatascience.com/all-the-datasets-you-need-to-practice-data-science-skills-and-make-a-great-portfolio-74f2eb53b38a) [## 练习数据科学技能和制作优秀投资组合所需的所有数据集
+[练习数据科学技能和制作优秀投资组合所需的所有数据集](https://towardsdatascience.com/all-the-datasets-you-need-to-practice-data-science-skills-and-make-a-great-portfolio-74f2eb53b38a)
 
-### 大量不同种类的数据集
+大量不同种类的数据集
 
-towardsdatascience.com](https://towardsdatascience.com/all-the-datasets-you-need-to-practice-data-science-skills-and-make-a-great-portfolio-74f2eb53b38a) [](https://towardsdatascience.com/30-very-useful-pandas-functions-for-everyday-data-analysis-tasks-f1eae16409af) [## 30 个非常有用的熊猫函数，用于日常数据分析任务
+towardsdatascience.com
 
-### 熊猫小型张
+[30 个非常有用的熊猫函数，用于日常数据分析任务](https://towardsdatascience.com/30-very-useful-pandas-functions-for-everyday-data-analysis-tasks-f1eae16409af)
 
-towardsdatascience.com](https://towardsdatascience.com/30-very-useful-pandas-functions-for-everyday-data-analysis-tasks-f1eae16409af) [](https://towardsdatascience.com/exploratory-data-analysis-with-some-cool-visualizations-in-pythons-matplotlib-and-seaborn-library-99dde20d98bf) [## 利用 Python 的 Matplotlib 和 Seaborn 中的高级可视化进行探索性数据分析…
+熊猫小型张
 
-### 探索国际足联数据集
+towardsdatascience.com
 
-towardsdatascience.com](https://towardsdatascience.com/exploratory-data-analysis-with-some-cool-visualizations-in-pythons-matplotlib-and-seaborn-library-99dde20d98bf) [](/text-data-visualization-with-wordcloud-of-any-shape-in-python-8cec334e5c4f) [## 用 Python 中任意形状的 WordCloud 实现文本数据可视化
+[利用 Python 的 Matplotlib 和 Seaborn 中的高级可视化进行探索性数据分析…](https://towardsdatascience.com/exploratory-data-analysis-with-some-cool-visualizations-in-pythons-matplotlib-and-seaborn-library-99dde20d98bf)
 
-### 学习生成任何形状的单词云
+探索国际足联数据集
 
-pub.towardsai.net](/text-data-visualization-with-wordcloud-of-any-shape-in-python-8cec334e5c4f) [](https://towardsdatascience.com/a-beginners-guide-to-match-any-pattern-using-regular-expressions-in-r-fd477ce4714c) [## 使用 R 中的正则表达式匹配任何模式的初学者指南
+towardsdatascience.com
 
-### 这比你想象的要容易
+[用 Python 中任意形状的 WordCloud 实现文本数据可视化](/text-data-visualization-with-wordcloud-of-any-shape-in-python-8cec334e5c4f)
 
-towardsdatascience.com](https://towardsdatascience.com/a-beginners-guide-to-match-any-pattern-using-regular-expressions-in-r-fd477ce4714c) [](https://medium.com/illumination/i-tried-intermittent-fasting-for-a-month-and-here-is-my-experience-and-results-9d4adb8fbc48) [## 我尝试了一个月的间歇禁食，以下是我的经验和结果
+学习生成任何形状的单词云
 
-### 间歇性禁食是当今健康爱好者的时髦用语。已经不算太新了。人们知道这件事…
+pub.towardsai.net
 
-medium.com](https://medium.com/illumination/i-tried-intermittent-fasting-for-a-month-and-here-is-my-experience-and-results-9d4adb8fbc48)
+[使用 R 中的正则表达式匹配任何模式的初学者指南](https://towardsdatascience.com/a-beginners-guide-to-match-any-pattern-using-regular-expressions-in-r-fd477ce4714c)
+
+这比你想象的要容易
+
+towardsdatascience.com
+
+[我尝试了一个月的间歇禁食，以下是我的经验和结果](https://medium.com/illumination/i-tried-intermittent-fasting-for-a-month-and-here-is-my-experience-and-results-9d4adb8fbc48)
+
+间歇性禁食是当今健康爱好者的时髦用语。已经不算太新了。人们知道这件事…
+
+medium.com

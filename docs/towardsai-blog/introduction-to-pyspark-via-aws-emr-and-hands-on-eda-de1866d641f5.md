@@ -1,3 +1,4 @@
+
 # 通过 AWS EMR 和动手 EDA 介绍 PySpark
 
 > 原文：<https://pub.towardsai.net/introduction-to-pyspark-via-aws-emr-and-hands-on-eda-de1866d641f5?source=collection_archive---------4----------------------->
@@ -16,11 +17,11 @@
 
 来自维基百科，Spark by Apache 是一个用于大规模数据处理的开源分析引擎。它使程序员能够利用固有的数据并行性和容错能力处理存储在多个集群中的数据。
 
-Spark 引擎的基础是弹性分布式数据库(rdd ),它是以容错方式在机器集群上维护的一组数据项。开发这些 rdd 是为了克服 Map-Reduce 范式的限制，这种范式通过从磁盘读取数据、*映射*和*还原*并写回磁盘来强制程序中的线性数据流。另一方面，rdd 作为一个跨集群的工作集，在程序执行期间提供受限形式的共享内存。
+Spark 引擎的基础是弹性分布式数据库（`rdd`），它是以容错方式在机器集群上维护的一组数据项。开发这些 `rdd` 是为了克服 Map-Reduce 范式的限制，这种范式通过从磁盘读取数据、*映射*和*还原*并写回磁盘来强制程序中的线性数据流。另一方面，`rdd` 作为一个跨集群的工作集，在程序执行期间提供受限形式的共享内存。
 
-**星火核心**是整个项目的基础。它提供分布式任务分派、调度和基本的 I/O 功能，通过以上面讨论的 RDD 抽象为中心的 API 公开。 **Spark SQL** 是 Spark Core 之上的一个组件，它引入了一个名为 DataFrames 的数据抽象，为结构化和半结构化数据提供支持。它提供了一种特定于领域的语言(类似于 pandas)来操作数据帧，并通过 CLIs 和 ODBC 服务器提供了基本的 SQL 支持。同样， **Spark MLlib** 是一个分布式机器学习框架，位于 Spark Core 之上。
+**星火核心**是整个项目的基础。它提供分布式任务分派、调度和基本的 I/O 功能，通过以上面讨论的 `RDD` 抽象为中心的 API 公开。**Spark SQL** 是 Spark Core 之上的一个组件，它引入了一个名为 DataFrames 的数据抽象，为结构化和半结构化数据提供支持。它提供了一种特定于领域的语言（类似于 pandas）来操作数据帧，并通过 CLIs 和 ODBC 服务器提供了基本的 SQL 支持。同样，**Spark MLlib** 是一个分布式机器学习框架，位于 Spark Core 之上。
 
-基本上， **PySpark** 是 Scala 编写的 Spark 框架的 Python API。该 API 包含库和包装器，允许程序员利用底层 SparkSQL 和 Spark MLlib 模块的功能和特性。
+基本上，**PySpark** 是 Scala 编写的 Spark 框架的 Python API。该 API 包含库和包装器，允许程序员利用底层 SparkSQL 和 Spark MLlib 模块的功能和特性。
 
 ## 什么是 AWS EMR？
 
@@ -32,24 +33,24 @@ Amazon Elastic Map Reduce 是业界领先的云大数据平台，使用 Apache S
 
 程序员在使用 Spark 框架时有两种选择。他可以决定将它安装在自己的本地系统上，或者使用某个云提供商提供的服务。
 
-如果他选择第一个选项，那么本地系统中的处理器内核将充当集群，并在内核级别实现并行性。这种方法的问题是，RAM 的某个部分已经被保留作为工作存储器*用于在数据的分布式处理完成后组合结果。这与今天个人笔记本电脑的 RAM 规格(8GB 或 16GB)一起，使得这个选项非常没有吸引力；可以理解，数据处理非常缓慢。另一方面，在按使用付费的模式下使用云中的集群提供了无限的系统配置选项，显然是更好的选择。*
+如果他选择第一个选项，那么本地系统中的处理器内核将充当集群，并在内核级别实现并行性。这种方法的问题是，RAM 的某个部分已经被保留作为工作存储器*用于在数据的分布式处理完成后组合结果。这与今天个人笔记本电脑的 RAM 规格（8GB 或 16GB）一起，使得这个选项非常没有吸引力；可以理解，数据处理非常缓慢。另一方面，在按使用付费的模式下使用云中的集群提供了无限的系统配置选项，显然是更好的选择。
 
-下面简要介绍如何在 [AWS EMR](https://console.aws.amazon.com/elasticmapreduce/home?region=us-east-1) 上设置集群和笔记本:
+下面简要介绍如何在 [AWS EMR](https://console.aws.amazon.com/elasticmapreduce/home?region=us-east-1) 上设置集群和笔记本：
 
-1.  点击上面的链接。然后点击边栏上的“集群”。
-2.  点击蓝色的“创建集群”,进入“高级选项”
+1. 点击上面的链接。然后点击边栏上的“集群”。
+2. 点击蓝色的“创建集群”，进入“高级选项”
 
 ![](img/00d48624a8aced02ed6233dbb12a94f5.png)
 
-步骤 3:检查要安装在集群上的 Spark 框架。软件设置需要一个存储在 S3 桶中的配置文件或 JSON 文件，该文件指定工作内存和核心内存的数量。来源:图片由作者提供。
+步骤 3：检查要安装在集群上的 Spark 框架。软件设置需要一个存储在 S3 桶中的配置文件或 JSON 文件，该文件指定工作内存和核心内存的数量。来源：图片由作者提供。
 
 ![](img/21ca2417d78deed93551672d0cdd43d5.png)
 
-步骤 4:在硬件中，根据任务需要选择集群中实例的类型和数量。其他的都可以保持原样。来源:图片由作者提供。
+步骤 4：在硬件中，根据任务需要选择集群中实例的类型和数量。其他的都可以保持原样。来源：图片由作者提供。
 
 ![](img/f290dfd158dbc6c4d339e1264a83545d.png)
 
-步骤 5:我们可以保留“常规群集设置”中的默认设置。在“安全性”中，必须在最终创建集群之前指定 EC2 密钥对。来源:图片由作者提供。
+步骤 5：我们可以保留“常规群集设置”中的默认设置。在“安全性”中，必须在最终创建集群之前指定 EC2 密钥对。来源：图片由作者提供。
 
 创建集群后，转到边栏上的“笔记本”并创建一个与集群相关联的笔记本。你可以走了！
 
@@ -57,18 +58,18 @@ Amazon Elastic Map Reduce 是业界领先的云大数据平台，使用 Apache S
 
 现在，我们已经简要了解了我们将使用的不同技术，并决定了配置选项，让我们看看我们将处理的数据集。
 
-该数据集可以在 [Kaggle](https://www.kaggle.com/c/new-york-city-taxi-fare-prediction/data) 上下载，包含 5500 万条纽约出租车出行记录——非常适合大数据和 Spark。它具有以下特点:
+该数据集可以在 [Kaggle](https://www.kaggle.com/c/new-york-city-taxi-fare-prediction/data) 上下载，包含 5500 万条纽约出租车出行记录——非常适合大数据和 Spark。它具有以下特点：
 
-*   *键*:这是旅行开始的时间戳
-*   *车费金额*:该行程的车费(美元)
-*   *pickup_datetime:* 与 key 相同，这是旅行开始的时间戳
-*   *皮卡 _ 经度:*皮卡的经度坐标
-*   *皮卡 _ 纬度*:皮卡的纬度坐标
-*   *drop off _ longitude:*drop 的经度坐标
-*   *dropoff_latitude:* 空投的纬度坐标
-*   *乘客计数:*旅途中出租车上的乘客数量
+* *键*：这是旅行开始的时间戳
+* *车费金额*：该行程的车费（美元）
+* *pickup_datetime*：与 key 相同，这是旅行开始的时间戳
+* *皮卡 _ 经度*：皮卡的经度坐标
+* *皮卡 _ 纬度*：皮卡的纬度坐标
+* *drop off _ longitude*：drop 的经度坐标
+* *dropoff_latitude*：空投的纬度坐标
+* *乘客计数*：旅途中出租车上的乘客数量
 
-本问题陈述的目的是应用适当的 EDA 和特征工程来尽可能接近地预测从特定上车点到下车点的出租车费用(与测试集地面真实情况进行比较)。
+本问题陈述的目的是应用适当的 EDA 和特征工程来尽可能接近地预测从特定上车点到下车点的出租车费用（与测试集地面真实情况进行比较）。
 
 # 最后，EDA
 
@@ -90,7 +91,7 @@ test_data_path = 's3://ny-taxi-emr/test.csv'train_data = spark.read.csv(train_da
 test_data = spark.read.csv(test_data_path, header = True, inferSchema = True, mode="DROPMALFORMED")
 ```
 
-接下来，我们将带有日期时间值的列的数据类型转换为*日期时间*数据类型。这里， **withColumn()** 用于创建和替换现有列，而 **col()** 用于访问列值。
+接下来，我们将带有日期时间值的列的数据类型转换为*日期时间*数据类型。这里，**withColumn()** 用于创建和替换现有列，而 **col()** 用于访问列值。
 
 ```
 train_data = train_data.withColumn("pickup_datetime", F.to_timestamp(F.col("pickup_datetime"), "yyyy-MM-dd HH:mm:ss"))def create_date_columns():
@@ -117,7 +118,7 @@ new_train_data.select([F.count(F.when(F.isnull(col), col)).alias(col) for col in
 
 ## 可视化维度分布
 
-我们首先从可视化适当维度的分布开始。我们从*票价*维度开始，删除过高或负值的票价。 **collect()** 用于从所有从节点检索到主节点或驱动节点的最终结果。
+我们首先从可视化适当维度的分布开始。我们从*票价*维度开始，删除过高或负值的票价。**collect()** 用于从所有从节点检索到主节点或驱动节点的最终结果。
 
 ```
 print("Maximum Fare:{}\n Minimum Fare: {}".format(new_train_data.agg({"fare_amount": "max"}).collect()[0],\
@@ -126,15 +127,15 @@ print("Maximum Fare:{}\n Minimum Fare: {}".format(new_train_data.agg({"fare_amou
 
 ![](img/fc14d1934aa4479e95de4958f3e9238e.png)
 
-票价金额的分配(装箱)。来源:图片由作者提供。
+票价金额的分配（装箱）。来源：图片由作者提供。
 
 同样，我们分析乘客数分布，发现最大值是 208，没有意义。我们将 7 座车作为最大乘客数。
 
 ![](img/774c8a5874f753c80de27e387f2ac3f2.png)
 
-乘客数量分布。来源:图片由作者提供。
+乘客数量分布。来源：图片由作者提供。
 
-同样，我们对坐标字段进行相同的边界分析，并删除坐标距离纽约中心超过 2 度的行程。(40.771133, -73.974187).
+同样，我们对坐标字段进行相同的边界分析，并删除坐标距离纽约中心超过 2 度的行程。（40.771133, -73.974187）。
 
 ```
 train_data_filtered = train_data_passenger_filtered.filter((F.col("pickup_latitude").between(38.5, 42.5)))
@@ -157,23 +158,23 @@ train_data_filtered = train_data_filtered.filter((F.col("dropoff_longitude").bet
 
 ![](img/7a36d6af74cfef1398f53274a7d73a6c.png)
 
-JFK 的接送费用分配。来源:图片由作者提供
+JFK 的接送费用分配。来源：图片由作者提供
 
 ![](img/862c9fb2f13fe5c73efa784e51f869df.png)
 
-JFK 的落客票价分布。来源:图片由作者提供。
+JFK 的落客票价分布。来源：图片由作者提供。
 
 我们可以看到，JFK 的接送费用更多地在 40 美元到 60 美元之间，这表明价格是固定的。为了证实这一点，让我们将它与所有旅行的平均费用进行比较。
 
 ![](img/4b0326dacbddf4411665f168e3ca1255.png)
 
-票价金额的分配。来源:图片由作者提供。
+票价金额的分配。来源：图片由作者提供。
 
-我们发现，当旅行与机场有关时，平均票价要高得多。因此，通过特征工程区分这些记录将有助于我们建立一个更好的模型，因为它将能够区分和识别机场旅行和非机场旅行之间的模式差异。因此，我们创建了指定记录(行程)是否到达三个机场中的任何一个的特征。
+我们发现，当旅行与机场有关时，平均票价要高得多。因此，通过特征工程区分这些记录将有助于我们建立一个更好的模型，因为它将能够区分和识别机场旅行和非机场旅行之间的模式差异。因此，我们创建了指定记录（行程）是否到达三个机场中的任何一个的特征。
 
 ## 特征工程
 
-对于功能工程和制作与机场相关的额外维度，我们在 PySpark 中使用了一个叫做[的用户自定义函数](https://docs.databricks.com/spark/latest/spark-sql/udf-python.html) (UDF)。这允许我们在 Spark 框架中使用用户定义的 Python 函数。
+对于功能工程和制作与机场相关的额外维度，我们在 PySpark 中使用了一个叫做[的用户自定义函数](https://docs.databricks.com/spark/latest/spark-sql/udf-python.html)（UDF）。这允许我们在 Spark 框架中使用用户定义的 Python 函数。
 
 ```
 from pyspark.sql.functions import udf
@@ -190,13 +191,15 @@ featureEngineeringUDF = udf(lambda x, y, z: isTripRelatedToAirport(x,y,z),Boolea
 spark.udf.register("featureEngineeringUDF", featureEngineeringUDF)
 ```
 
-使用这个 UDF，我们构建与机场相关的维度。 **lit** 用于将硬编码的字符串传递到 UDF。
+使用这个 UDF，我们构建与机场相关的维度。**lit** 用于将硬编码的字符串传递到 UDF。
+
+
 
 ```
 train_data_filtered = train_data_filtered.withColumn("is_pickup_JFK", featureEngineeringUDF(F.col("pickup_latitude"),F.col("pickup_longitude"), lit("JFK")))train_data_filtered = train_data_filtered.withColumn("is_dropoff_JFK", featureEngineeringUDF(F.col("dropoff_latitude"),F.col("dropoff_longitude"), lit("JFK")))train_data_filtered = train_data_filtered.withColumn("is_pickup_EWR", featureEngineeringUDF(F.col("pickup_latitude"),F.col("pickup_longitude"), lit("EWR")))train_data_filtered = train_data_filtered.withColumn("is_dropoff_EWR", featureEngineeringUDF(F.col("dropoff_latitude"),F.col("dropoff_longitude"), lit("EWR")))train_data_filtered = train_data_filtered.withColumn("is_pickup_LaGuardia", featureEngineeringUDF(F.col("pickup_latitude"),F.col("pickup_longitude"), lit("LaGuardia")))train_data_filtered =  train_data_filtered.withColumn("is_dropoff_LaGuardia", featureEngineeringUDF(F.col("dropoff_latitude"),F.col("dropoff_longitude"), lit("LaGuardia")))
 ```
 
-接下来，我们使用 [**哈弗辛公式**](https://en.wikipedia.org/wiki/Haversine_formula) **计算距离坐标的公里数。**
+接下来，我们使用[哈弗辛公式](https://en.wikipedia.org/wiki/Haversine_formula)计算距离坐标的公里数。
 
 ```
 from pyspark.sql.types import DoubleType, ArrayType, DecimalType
@@ -272,12 +275,14 @@ spark.udf.register("boroughUDF", boroughUDF) train_data_filtered = train_data_fi
 我们从上面的逐区图表中得出以下结论:
 
 1.  对于曼哈顿，接送费用金额分布几乎相似。
+
 2.  布朗克斯、布鲁克林和斯塔滕岛的折扣价格更高，这意味着人们从很远的地方来到布朗克斯、布鲁克林和斯塔滕岛
+
 3.  对于皇后区，这两个平均值都更高，这意味着人们通常会进行更长时间的旅行
 
 ## 基于时间的分析
 
-最后，在使用 Spark MLlib 进行预测之前，我们进行一些基于时间的分析。为了更好地帮助可视化，使用 **toPandas()** 将 PySpark 数据帧的最终结果转换成 Pandas 数据帧
+最后，在使用 Spark MLlib 进行预测之前，我们进行一些基于时间的分析。为了更好地帮助可视化，使用`toPandas()`将 PySpark 数据帧的最终结果转换成 Pandas 数据帧
 
 ```
 trips_by_year = train_data_filtered.groupBy("pickup_year").count().toPandas()
@@ -305,7 +310,7 @@ trips_by_month#similar for other granularities of time
 
 # 构建 ML 管道
 
-首先，我们删除数据类型为 *date-time* 的列，因为这些列需要时间序列概念。我们还对与每次旅行相关的行政区进行编码。 **StringIndexer** 用于编码(从分类转换为数字)，而 **OneHotEncoderEstimator** 用于一次性编码随后的行政区数字编码。
+首先，我们删除数据类型为 *date-time* 的列，因为这些列需要时间序列概念。我们还对与每次旅行相关的行政区进行编码。`StringIndexer`用于编码(从分类转换为数字)，而`OneHotEncoderEstimator`用于一次性编码随后的行政区数字编码。
 
 ```
 train_data_filtered = train_data_filtered.drop("pickup_datetime", "pickup_date", "key")# create object of StringIndexer class and specify input and output column
@@ -325,7 +330,7 @@ train_data_filtered = OHE.fit(train_data_filtered).transform(train_data_filtered
 train_data_filtered = train_data_filtered.drop("pickup_borough", "dropoff_borough", "pickup_borough_encoded", dropoff_borough_encoded")
 ```
 
-接下来， **VectorAssembler** 用于将所有特征组合成单个特征向量，这简化了机器学习算法的数据处理和预测。
+接下来，`VectorAssembler`用于将所有特征组合成单个特征向量，这简化了机器学习算法的数据处理和预测。
 
 ```
 featureColumns = ['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude', 'passenger_count', 'pickup_day', 'pickup_hour', 'pickup_day_of_week', 'pickup_month', 'pickup_year', 'is_pickup_JFK', 'is_dropoff_JFK', 'is_pickup_EWR', 'is_dropoff_EWR', 'is_pickup_LaGuardia', 'is_dropoff_LaGuardia', 'trip_distance', 'is_pickup_in_lower_manhattan', 'is_drop_in_lower_manhattan', 'pickup_borough_OHE', 'dropoff_borough_OHE']
@@ -359,6 +364,6 @@ predictions = model.transform(test_set)evaluator = RegressionEvaluator(predictio
 print("RMSE Error on test set: ", evaluator.evaluate(predictions))
 ```
 
-我们得到的最佳 RMSE 误差是针对决策树模型 **— 4.2814。**你可以在 [GitHub](https://github.com/kunjmehta/ny-taxi-prediction-pyspark-emr/blob/main/NY%20Taxi%20PySpark.ipynb) 上查阅完整的代码(包括可视化)和输出。
+我们得到的最佳 RMSE 误差是针对决策树模型 — 4.2814。你可以在 [GitHub](https://github.com/kunjmehta/ny-taxi-prediction-pyspark-emr/blob/main/NY%20Taxi%20PySpark.ipynb) 上查阅完整的代码(包括可视化)和输出。
 
 我很乐意在 Linkedin 上与你联系！

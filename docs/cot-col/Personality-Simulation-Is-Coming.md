@@ -1,10 +1,8 @@
-<!--yml
+
 
 分类：COT 专栏
 
 日期：2024-05-08 11:09:02
-
--->
 
 # 人格模拟即将到来
 
@@ -24,7 +22,7 @@
 
 我不是故意这样的。这是我个性的一种固有特征。正如我上面提到的，心理学家将这种人格特质称为*好合性*。[好合性](https://en.wikipedia.org/wiki/Agreeableness)“表现为被认为是善良、富有同情心、合作、热情、坦率和体贴的行为。”（好的！）但其中也有暗面。
 
-人们不喜欢讨好者，[希望将他们从团体中排除](https://pubmed.ncbi.nlm.nih.gov/20658845/)。好合的员工[一生中的收入明显较低](https://www.shrm.org/hr-today/news/hr-news/Documents/Nice--JPSPInPress.pdf)于他们的不好合的同行。好合的人似乎[比他们的不好合的同行更加判断](https://pubmed.ncbi.nlm.nih.gov/21562148/) ——只是他们可能不会说出来。（这个是实锤。）
+人们不喜欢讨好者，[希望将他们从团体中排除](https://pubmed.ncbi.nlm.nih.gov/20658845/)。好合的员工[一生中的收入明显较低](https://www.shrm.org/hr-today/news/hr-news/Documents/Nice--JPSPInPress.pdf)于他们的不好合的同行。好合的人似乎[比他们的不好合的同行更加判断](https://pubmed.ncbi.nlm.nih.gov/21562148/)——只是他们可能不会说出来。（这个是实锤。）
 
 还有另一个不幸的问题：像这样的性格特征在一生中是相当稳定的。事实上，像我这样的好合性在年龄增长时[通常会增加](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2562318/)。噢，糟糕了。
 
@@ -34,7 +32,7 @@
 
 那*将*极大地改变我的生活—以及你的生活。让我解释一下。
 
-有没有感觉在众多应用程序中寻找分散信息时感到不知所措？让[Glean](https://app.teamwalnut.com/player/?demoId=4cc798ac-7cec-4255-9ea9-072fabd490dc&showGuide=true&showGuidesToolbar=true&showHotspots=true&source=app)为你减负吧。这是一款为职场打造的 AI 动力搜索引擎。想象一下谷歌和 ChatGPT 的融合，专门为您的业务需求设计。通过[Glean](https://app.teamwalnut.com/player/?demoId=4cc798ac-7cec-4255-9ea9-072fabd490dc&showGuide=true&showGuidesToolbar=true&showHotspots=true&source=app)，您可以访问智能、即时响应的搜索功能以及一款适用于企业的 AI 聊天机器人，快速浏览公司的知识库。踏入一个全新的易于安全发现信息的世界，就从 Glean 开始吧。
+有没有感觉在众多应用程序中寻找分散信息时感到不知所措？让 [Glean](https://app.teamwalnut.com/player/?demoId=4cc798ac-7cec-4255-9ea9-072fabd490dc&showGuide=true&showGuidesToolbar=true&showHotspots=true&source=app) 为你减负吧。这是一款为职场打造的 AI 动力搜索引擎。想象一下谷歌和 ChatGPT 的融合，专门为您的业务需求设计。通过 [Glean](https://app.teamwalnut.com/player/?demoId=4cc798ac-7cec-4255-9ea9-072fabd490dc&showGuide=true&showGuidesToolbar=true&showHotspots=true&source=app)，您可以访问智能、即时响应的搜索功能以及一款适用于企业的 AI 聊天机器人，快速浏览公司的知识库。踏入一个全新的易于安全发现信息的世界，就从 Glean 开始吧。
 
 ## 什么是个性？
 
@@ -44,15 +42,11 @@
 
 这就是个性：它是描述你长时间行为模式的模糊快照，与情境无关。有许多方法可以分解个性，但最流行和科学验证的方法称为[五大人格特质](https://en.wikipedia.org/wiki/Big_Five_personality_traits)。它描述了五个主要的人格特质：
 
-+   **经验的开放性：**创造力、想象力、好奇心和对新观念的接受程度
-
-+   **尽责性：**组织、责任、可靠、自律和规划倾向的程度
-
-+   **外向性：**外向、社交、充满活力、果断和行动导向的程度
-
-+   **宜人性：**友善、和蔼、合作和有共鸣程度
-
-+   **神经质：**您体验焦虑、愤怒、抑郁和情绪不稳定的程度
++ **经验的开放性：**创造力、想象力、好奇心和对新观念的接受程度
++ **尽责性：**组织、责任、可靠、自律和规划倾向的程度
++ **外向性：**外向、社交、充满活力、果断和行动导向的程度
++ **宜人性：**友善、和蔼、合作和有共鸣程度
++ **神经质：**您体验焦虑、愤怒、抑郁和情绪不稳定的程度
 
 个性是通过人格测试来衡量的：这些测验询问你日常行为和感受如何。根据你的回答，测验可以告诉你相对于其他人你的亲和力、责任心或神经质程度。关于人格测试的科学地位有很多争论，但大五人格测试是相当科学的。研究表明，大五特质是[可遗传的](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5068715/)，[在不同文化中一致](https://en.wikipedia.org/wiki/Big_Five_personality_traits_and_culture)，并且可以预测[重要的生活结果](https://en.wikipedia.org/wiki/Big_Five_personality_traits#Effect_of_personality_traits_through_life)，如工作表现、关系成功和学业成就。
 
@@ -66,7 +60,7 @@
 
 他们给出一个提示，比如，“我最喜欢的食物是蘑菇意大利饺子。我从未见过我的父亲。我的母亲在一家银行工作。我在一个动物收容所工作。”他们对这个角色进行一系列测试，看看它的每个得分是否彼此相关。
 
-然后，他们看看是否可以可预测地沿不同维度改变其个性。他们在提示中添加新的附录，用于修改个性的一个方面，比如外向性，并查看结果是否一致。例如，他们可能会添加，“我有点害羞”，并测量是否会导致外向性得分相应下降。这是有效的
+然后，他们看看是否可以可预测地沿不同维度改变其个性。他们在提示中添加新的附录，用于修改个性的一个方面，比如外向性，并查看结果是否一致。例如，他们可能会添加，“我有点害羞”，并测量是否会导致外向性得分相应下降。这是有效的。
 
 其他研究也得出了类似的结果。例如，[这篇论文](https://arxiv.org/pdf/2305.02547.pdf)表明，LLM 可以可靠地产生与给定个性类型一致的长篇写作。
 
@@ -129,3 +123,4 @@
 模拟自己可能会深刻提高你的自我理解——以及你改变的能力。你将能够看到如果你更不好相处，或者更有责任心，或者更外向，你可能会是什么样子。这将降低你对改变的恐惧，增加你的动力，并增加你实现希望的变化的机会。
 
 我觉得就在拐角处。最好是，因为我的收件箱已经满了。
+

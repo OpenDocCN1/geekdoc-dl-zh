@@ -1,3 +1,4 @@
+
 # 用 OpenCV 和 Python 实现信用卡 OCR
 
 > 原文：<https://pyimagesearch.com/2017/07/17/credit-card-ocr-with-opencv-and-python/>
@@ -10,15 +11,14 @@
 
 在某些情况下，它会工作得很好，而在其他情况下，它会悲惨地失败。
 
-这种用例的一个很好的例子是信用卡识别，给定一个输入图像，
-我们希望:
+这种用例的一个很好的例子是信用卡识别，给定一个输入图像，我们希望：
 
 1.  检测图像中信用卡的位置。
 2.  将与信用卡上的十六位数字相关的四组四位数字本地化。
 3.  应用 OCR 来识别信用卡上的十六位数字。
-4.  识别信用卡的类型(如 Visa、MasterCard、American Express 等。).
+4.  识别信用卡的类型（如 Visa、MasterCard、American Express 等）。
 
-在这些情况下，Tesseract 库无法正确识别数字(这可能是因为 Tesseract 没有接受过信用卡示例字体的训练)。因此，我们需要设计自己的 OCR 信用卡定制解决方案。
+在这些情况下，Tesseract 库无法正确识别数字（这可能是因为 Tesseract 没有接受过信用卡示例字体的训练）。因此，我们需要设计自己的 OCR 信用卡定制解决方案。
 
 在今天的博文中，我将展示我们如何使用模板匹配作为一种 OCR 形式来帮助我们创建一个解决方案，以自动识别信用卡并从图像中提取相关的信用卡数字。
 
@@ -30,7 +30,7 @@
 
 在第一部分中，我们将讨论 OCR-A 字体，这是一种专门为帮助光学字符识别算法而创建的字体。
 
-然后我们将设计一个计算机视觉和图像处理算法，它可以:
+然后我们将设计一个计算机视觉和图像处理算法，它可以：
 
 1.  定位信用卡上的四组四位数。
 2.  提取这四个分组中的每一个，然后分别对十六个数字进行分段。
@@ -40,7 +40,7 @@
 
 ### OCR 字体
 
-OCR-A 字体是在 20 世纪 60 年代末设计的，以便(1)当时的 OCR 算法和(2)人类可以容易地识别字符。该字体得到包括 ANSI 和 ISO 等标准组织的支持。
+OCR-A 字体是在 20 世纪 60 年代末设计的，以便（1）当时的 OCR 算法和（2）人类可以容易地识别字符。该字体得到包括 ANSI 和 ISO 等标准组织的支持。
 
 尽管现代 OCR 系统不需要 OCR-A 等特殊字体，但它仍广泛用于身份证、报表和信用卡。
 
@@ -64,7 +64,7 @@ OCR-A 字体是在 20 世纪 60 年代末设计的，以便(1)当时的 OCR 算�
 
 让我们开始吧。
 
-打开一个新文件，命名为`ocr_template_match.py`，然后我们开始工作:
+打开一个新文件，命名为`ocr_template_match.py`，然后我们开始工作：
 
 ```py
 # import the necessary packages
@@ -73,21 +73,19 @@ import numpy as np
 import argparse
 import imutils
 import cv2
-
 ```
 
-**行 1-** **6** 处理这个脚本的导入包。如果你的机器上还没有安装 [OpenCV](https://pyimagesearch.com/opencv-tutorials-resources-guides/) 和 [imutils](https://github.com/jrosebr1/imutils) ，你将需要安装它们。模板匹配在 OpenCV 中已经存在一段时间了，所以您的版本(v2.4，v3。*，等等。)可能会起作用。
+**行 1-** **6** 处理这个脚本的导入包。如果你的机器上还没有安装 [OpenCV](https://pyimagesearch.com/opencv-tutorials-resources-guides/) 和 [imutils](https://github.com/jrosebr1/imutils) ，你将需要安装它们。模板匹配在 OpenCV 中已经存在一段时间了，所以您的版本（v2.4，v3。*，等等。）可能会起作用。
 
-要安装/升级`imutils`，只需使用`pip`:
+要安装/升级`imutils`，只需使用`pip`：
 
 ```py
 $ pip install --upgrade imutils
-
 ```
 
-***注意:**如果你正在使用 Python 虚拟环境(正如我所有的 [OpenCV 安装教程](https://pyimagesearch.com/opencv-tutorials-resources-guides/)所做的)，确保你首先使用`workon`命令访问你的虚拟环境，然后安装/升级`imutils`* *。*
+***注意：**如果你正在使用 Python 虚拟环境（正如我所有的 [OpenCV 安装教程](https://pyimagesearch.com/opencv-tutorials-resources-guides/)所做的），确保你首先使用`workon`命令访问你的虚拟环境，然后安装/升级`imutils`* *。*
 
-现在我们已经安装并导入了包，我们可以解析我们的命令行参数了:
+现在我们已经安装并导入了包，我们可以解析我们的命令行参数了：
 
 ```py
 # construct the argument parser and parse the arguments
@@ -97,17 +95,16 @@ ap.add_argument("-i", "--image", required=True,
 ap.add_argument("-r", "--reference", required=True,
 	help="path to reference OCR-A image")
 args = vars(ap.parse_args())
-
 ```
 
 在**的第 8-14 行**我们建立了一个参数解析器，添加两个参数，解析它们，存储为变量`args`。
 
-两个必需的命令行参数是:
+两个必需的命令行参数是：
 
-*   `--image`:要进行 OCR 的图像的路径。
-*   `--reference`:参考 OCR-A 图像的路径。该图像包含 OCR-A 字体中的数字 0-9，从而允许我们稍后在管道中执行模板匹配。
+*   `--image`：要进行 OCR 的图像的路径。
+*   `--reference`：参考 OCR-A 图像的路径。该图像包含 OCR-A 字体中的数字 0-9，从而允许我们稍后在管道中执行模板匹配。
 
-接下来，让我们定义信用卡类型:
+接下来，让我们定义信用卡类型：
 
 ```py
 # define a dictionary that maps the first digit of a credit card
@@ -118,12 +115,11 @@ FIRST_NUMBER = {
 	"5": "MasterCard",
 	"6": "Discover Card"
 }
-
 ```
 
-信用卡类型，如美国运通卡、维萨卡等。，可以通过[检查 16 位信用卡号](http://money.howstuffworks.com/personal-finance/debt-management/credit-card1.htm)的第一位来识别。在**第 16-23 行**我们定义了一个字典`FIRST_NUMBER`，它将第一个数字映射到相应的信用卡类型。
+信用卡类型，如美国运通卡、维萨卡等，可以通过[检查 16 位信用卡号](http://money.howstuffworks.com/personal-finance/debt-management/credit-card1.htm)的第一位来识别。在**第 16-23 行**我们定义了一个字典`FIRST_NUMBER`，它将第一个数字映射到相应的信用卡类型。
 
-让我们通过加载参考 OCR-A 图像来开始我们的图像处理管道:
+让我们通过加载参考 OCR-A 图像来开始我们的图像处理管道：
 
 ```py
 # load the reference OCR-A image from disk, convert it to grayscale,
@@ -133,10 +129,9 @@ FIRST_NUMBER = {
 ref = cv2.imread(args["reference"])
 ref = cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY)
 ref = cv2.threshold(ref, 10, 255, cv2.THRESH_BINARY_INV)[1]
-
 ```
 
-首先，我们加载`reference` OCR-A 图像(**第 29 行**)，然后将其转换为灰度(**第 30 行**)并对其进行阈值处理+反转(**第 31 行**)。在每个操作中，我们存储或覆盖我们的参考图像`ref`。
+首先，我们加载`reference` OCR-A 图像（**第 29 行**），然后将其转换为灰度（**第 30 行**）并对其进行阈值处理+反转（**第 31 行**）。在每个操作中，我们存储或覆盖我们的参考图像`ref`。
 
 [![](img/e86404f6c7314911ab3c350c0e234202.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_a_reference_bitwise.jpg)
 
@@ -144,7 +139,7 @@ ref = cv2.threshold(ref, 10, 255, cv2.THRESH_BINARY_INV)[1]
 
 **图 4** 显示了这些步骤的结果。
 
-现在让我们在 OCR 上定位轮廓——字体图像:
+现在让我们在 OCR 上定位轮廓——字体图像：
 
 ```py
 # find contours in the OCR-A image (i.e,. the outlines of the digits)
@@ -155,14 +150,13 @@ refCnts = cv2.findContours(ref.copy(), cv2.RETR_EXTERNAL,
 refCnts = imutils.grab_contours(refCnts)
 refCnts = contours.sort_contours(refCnts, method="left-to-right")[0]
 digits = {}
-
 ```
 
 在**的第 36 行和第 37 行**中，我们找到了`ref`图像中的轮廓。然后，由于 OpenCV 2.4、3 和 4 版本[存储返回轮廓信息的方式不同](https://pyimagesearch.com/2015/08/10/checking-your-opencv-version-using-python/)，我们检查版本并对第**行第 38** 处的`refCnts`进行适当的更改。
 
-接下来，我们[从左到右对轮廓](https://pyimagesearch.com/2015/04/20/sorting-contours-using-python-and-opencv/)进行排序，并初始化一个字典`digits`，它将数字名称映射到感兴趣的区域(**第 39 和 40 行**)。
+接下来，我们[从左到右对轮廓](https://pyimagesearch.com/2015/04/20/sorting-contours-using-python-and-opencv/)进行排序，并初始化一个字典`digits`，它将数字名称映射到感兴趣的区域（**第 39 和 40 行**）。
 
-此时，我们应遍历轮廓，提取 ROI，并将其与相应的数字相关联:
+此时，我们应遍历轮廓，提取 ROI，并将其与相应的数字相关联：
 
 ```py
 # loop over the OCR-A reference contours
@@ -175,77 +169,79 @@ for (i, c) in enumerate(refCnts):
 
 	# update the digits dictionary, mapping the digit name to the ROI
 	digits[i] = roi
-
 ```
 
 在**第 43 行**，我们循环参考图像轮廓。在循环中，`i`保存数字名称/数字，`c`保存轮廓。
 
-我们在每个轮廓周围计算一个边界框，`c`，(**第 46 行**)存储 *(x，y)*——矩形的坐标和宽度/高度。
+我们在每个轮廓周围计算一个边界框，`c`，（**第 46 行**）存储 *(x，y)*——矩形的坐标和宽度/高度。
 
-在**第 47 行**上，我们使用边界矩形参数从`ref`(参考图像)中提取`roi`。该 ROI 包含数字。我们将**第 48 行**的每个 ROI 调整为 57×88 像素的固定大小。我们需要确保*每个*数字都被调整到固定的大小，以便在本教程的后面应用数字识别的模板匹配。
+在**第 47 行**上，我们使用边界矩形参数从`ref`（参考图像）中提取`roi`。该 ROI 包含数字。我们将**第 48 行**的每个 ROI 调整为 57×88 像素的固定大小。我们需要确保*每个*数字都被调整到固定的大小，以便在本教程的后面应用数字识别的模板匹配。
 
-我们将每个数字 0-9(字典键)与第 51 行的每个`roi`图像(字典值)相关联。
+我们将每个数字 0-9（字典键）与第 51 行的每个`roi`图像（字典值）相关联。
 
 **此时，我们已经完成了从参考图像中提取数字，并将它们与相应的数字名称相关联。**
 
 我们的下一个目标是分离出输入`--image`中的 16 位信用卡号码。我们需要找到并隔离这些数字，然后才能启动模板匹配来识别每个数字。这些图像处理步骤相当有趣和有见地，尤其是如果你以前从未开发过图像处理管道，一定要密切关注。
 
-让我们继续初始化几个结构化内核:
+让我们继续初始化几个结构化内核：
 
 ```py
 # initialize a rectangular (wider than it is tall) and square
 # structuring kernel
 rectKernel = cv2.getStructuringElement(cv2.MORPH_RECT, (9, 3))
 sqKernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
-
 ```
 
-你可以把内核想象成一个小矩阵，我们在图像上滑动它来进行(卷积)操作，例如模糊、锐化、边缘检测或其他图像处理操作。
+你可以把内核想象成一个小矩阵，我们在图像上滑动它来进行（卷积）操作，例如模糊、锐化、边缘检测或其他图像处理操作。
 
 在第 55 行和第 56 行上，我们构造了两个这样的内核——一个是矩形的，一个是正方形的。我们将使用矩形的用于[礼帽形态操作符](https://en.wikipedia.org/wiki/Top-hat_transform)，方形的用于闭合操作。我们将很快看到这些技术的实际应用。
 
-现在让我们准备要进行 OCR 的图像:
+现在让我们准备要进行 OCR 的图像：
 
 ```py
 # load the input image, resize it, and convert it to grayscale
 image = cv2.imread(args["image"])
 image = imutils.resize(image, width=300)
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-
 ```
 
-在**第 59 行**中，我们加载了保存信用卡照片的命令行参数`image`。然后，我们将它调整为`width=300`、*，保持纵横比* ( **第 60 行**)，接着将其转换为灰度(**第 61 行**)。
+在**第 59 行**中，我们加载了保存信用卡照片的命令行参数`image`。然后，我们将它调整为`width=300`、*，保持纵横比* （**第 60 行**），接着将其转换为灰度（**第 61 行**）。
 
-让我们看看我们的输入图像:
+让我们看看我们的输入图像：
 
 [![](img/6fc0bea76a1c9a2eb2f8fc48f65e7bfd.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_input.jpg)
 
 **Figure 5:** The example input credit card image that we will be OCR’ing in the rest of this tutorial.
 
-接下来是我们的调整大小和灰度操作:
+接下来是我们的调整大小和灰度操作：
 
 [![](img/6ab650df298c40d68a20c62d07e6ccb9.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_gray.jpg)
 
 **Figure 6:** Converting the image to grayscale is a requirement prior to applying the rest of our image processing pipeline.
 
-现在，我们的图像是灰度的，大小是一致的，让我们执行一个形态学操作:
+现在，我们的图像是灰度的，大小是一致的，让我们执行一个形态学操作：
 
 ```py
 # apply a tophat (whitehat) morphological operator to find light
 # regions against a dark background (i.e., the credit card numbers)
 tophat = cv2.morphologyEx(gray, cv2.MORPH_TOPHAT, rectKernel)
-
 ```
 
-使用我们的`rectKernel`和`gray`图像，我们执行一个[礼帽](https://en.wikipedia.org/wiki/Top-hat_transform)形态学操作，将结果存储为`tophat` ( **第 65 行**)。
+使用我们的`rectKernel`和`gray`图像，我们执行一个[礼帽](https://en.wikipedia.org/wiki/Top-hat_transform)形态学操作，将结果存储为`tophat` （**第 65 行**）。
 
-正如您在下图中看到的，礼帽操作在深色背景(即信用卡号码)下显示出浅色区域:
+正如您在下图中看到的，礼帽操作在深色背景（即信用卡号码）下显示出浅色区域：
 
 [![](img/ea915d9306fc584f210b01ee73b85854.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_tophat.jpg)
 
 **Figure 7:** Applying a tophat operations reveals light regions (i.e., the credit card digits) against a dark background.
 
-给定我们的`tophat`图像，让我们计算沿着 *x* 方向的梯度:
+给定我们的`tophat`图像，让我们计算沿着 *x* 方向的梯度：
+
+
+
+# 信用卡 OCR 系统实现详解
+
+## 计算 Scharr 梯度
 
 ```py
 # compute the Scharr gradient of the tophat image, then scale
@@ -256,20 +252,21 @@ gradX = np.absolute(gradX)
 (minVal, maxVal) = (np.min(gradX), np.max(gradX))
 gradX = (255 * ((gradX - minVal) / (maxVal - minVal)))
 gradX = gradX.astype("uint8")
-
 ```
 
-我们分离数字的下一步是计算`tophat`图像在 *x* 方向的[沙尔梯度](https://en.wikipedia.org/wiki/Sobel_operator)。我们在第 69 行**和第 70 行**完成这个计算，将结果存储为`gradX`。
+我们分离数字的下一步是计算`tophat`图像在 *x* 方向的[沙尔梯度](https://en.wikipedia.org/wiki/Sobel_operator)。我们在第 69 行和第 70 行完成这个计算，将结果存储为`gradX`。
 
-在计算了`gradX`数组中每个元素的绝对值之后，我们采取一些步骤将这些值缩放到范围 *[0-255]* (因为图像当前是浮点数据类型)。为此，我们计算`gradX` ( **行 72** )的`minVal`和`maxVal`，然后是**行 73** 所示的缩放等式(即最小/最大归一化)。最后一步是将`gradX`转换为`uint8`，其范围为*【0-255】*(**行 74** )。
+在计算了`gradX`数组中每个元素的绝对值之后，我们采取一些步骤将这些值缩放到范围 *[0-255]*（因为图像当前是浮点数据类型）。为此，我们计算`gradX`（第 72 行）的`minVal`和`maxVal`，然后是第 73 行所示的缩放等式（即最小/最大归一化）。最后一步是将`gradX`转换为`uint8`，其范围为 *[0-255]*（第 74 行）。
 
-结果如下图所示:
+结果如下图所示：
 
 [![](img/740f57d5d48fe22f32e558e9b89fd0a7.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_gradient.jpg)
 
 **Figure 8:** Computing the Scharr gradient magnitude representation of the image reveals vertical changes in the gradient.
 
-让我们继续改进我们的信用卡数字查找算法:
+## 形态学操作与阈值处理
+
+让我们继续改进我们的信用卡数字查找算法：
 
 ```py
 # apply a closing operation using the rectangular kernel to help
@@ -282,14 +279,15 @@ thresh = cv2.threshold(gradX, 0, 255,
 # apply a second closing operation to the binary image, again
 # to help close gaps between credit card number regions
 thresh = cv2.morphologyEx(thresh, cv2.MORPH_CLOSE, sqKernel)
-
 ```
 
-为了缩小间隙，我们在**线 79** 上进行关闭操作。注意，我们再次使用了`rectKernel`。随后，我们对`gradX`图像执行 [Otsu](https://en.wikipedia.org/wiki/Otsu%27s_method) 和二进制阈值处理(**行 80 和 81** )，随后是另一个关闭操作(**行 85** )。这些步骤的结果如下所示:
+为了缩小间隙，我们在第 79 行上进行关闭操作。注意，我们再次使用了`rectKernel`。随后，我们对`gradX`图像执行 [Otsu](https://en.wikipedia.org/wiki/Otsu%27s_method) 和二进制阈值处理（第 80 和 81 行），随后是另一个关闭操作（第 85 行）。这些步骤的结果如下所示：
 
 [![](img/67532b4ffc42928b7ce11817c716db73.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_thresh.jpg)
 
-**Figure 9:** Thresholding our gradient magnitude representation reveals candidate regions” for the credit card numbers we are going to OCR.
+**Figure 9:** Thresholding our gradient magnitude representation reveals candidate regions for the credit card numbers we are going to OCR.
+
+## 查找轮廓并初始化数字分组位置
 
 接下来，让我们找到轮廓并初始化数字分组位置列表。
 
@@ -300,12 +298,11 @@ cnts = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL,
 	cv2.CHAIN_APPROX_SIMPLE)
 cnts = imutils.grab_contours(cnts)
 locs = []
-
 ```
 
-在**第 89-91 行**中，我们找到轮廓并把它们存储在一个列表中，`cnts`。然后，我们初始化一个列表来保存**行 92** 上的数字组位置。
+在第 89-91 行中，我们找到轮廓并把它们存储在一个列表中，`cnts`。然后，我们初始化一个列表来保存第 92 行上的数字组位置。
 
-现在让我们循环遍历轮廓，同时根据每个轮廓的纵横比进行过滤，这样我们就可以从信用卡的其他不相关区域中删除数字组位置:
+现在让我们循环遍历轮廓，同时根据每个轮廓的纵横比进行过滤，这样我们就可以从信用卡的其他不相关区域中删除数字组位置：
 
 ```py
 # loop over the contours
@@ -325,38 +322,40 @@ for (i, c) in enumerate(cnts):
 			# append the bounding box region of the digits group
 			# to our locations list
 			locs.append((x, y, w, h))
-
 ```
 
-在**第 95 行**，我们以和参考图像相同的方式循环遍历轮廓。在计算了每个轮廓的外接矩形之后，`c` ( **第 98 行**)，我们通过将宽度除以高度(**第 99 行**)来计算纵横比，`ar`。
+在第 95 行，我们以和参考图像相同的方式循环遍历轮廓。在计算了每个轮廓的外接矩形之后，`c`（第 98 行），我们通过将宽度除以高度（第 99 行）来计算纵横比，`ar`。
 
-使用纵横比，我们分析每个轮廓的形状。如果`ar`在 2.5 和 4.0 之间(宽大于高)，以及`w`在 40 和 55 像素之间，而`h`在 10 和 20 像素之间，我们将边界矩形参数以一个方便的元组追加到`locs` ( **第 101-110 行**)。
+使用纵横比，我们分析每个轮廓的形状。如果`ar`在 2.5 和 4.0 之间（宽大于高），以及`w`在 40 和 55 像素之间，而`h`在 10 和 20 像素之间，我们将边界矩形参数以一个方便的元组追加到`locs`（第 101-110 行）。
 
-***注意:**这些长宽比以及最小宽度和高度的值是在我的输入信用卡图像集上通过实验找到的。您可能需要为自己的应用程序更改这些值。*
+**注意：** 这些长宽比以及最小宽度和高度的值是在我的输入信用卡图像集上通过实验找到的。您可能需要为自己的应用程序更改这些值。
 
-下图显示了我们找到的分组——出于演示目的，我让 OpenCV 在每个分组周围绘制了一个边界框:
+下图显示了我们找到的分组——出于演示目的，我让 OpenCV 在每个分组周围绘制了一个边界框：
 
 [![](img/1981dd74c16bed3e37d032d74be4c895.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_groupings.jpg)
 
 **Figure 10:** Highlighting the four groups of four digits (sixteen overall) on a credit card.
 
-接下来，我们将从左到右对分组进行排序，并为信用卡数字初始化一个列表:
+## 对分组排序并初始化输出列表
+
+接下来，我们将从左到右对分组进行排序，并为信用卡数字初始化一个列表：
 
 ```py
 # sort the digit locations from left-to-right, then initialize the
 # list of classified digits
 locs = sorted(locs, key=lambda x:x[0])
 output = []
-
 ```
 
-在**行** **114** 上，我们根据 *x-* 值对`locs`进行排序，因此它们将从左到右排序。
+在第 114 行上，我们根据 *x-* 值对`locs`进行排序，因此它们将从左到右排序。
 
-我们初始化一个列表`output`，它将在**行 115** 中保存图像的信用卡号。
+我们初始化一个列表`output`，它将在第 115 行中保存图像的信用卡号。
+
+## 遍历分组并提取数字
 
 现在我们知道了每组四位数的位置，让我们遍历这四个已排序的分组并确定其中的位数。
 
-这个循环相当长，分为三个代码块，这是第一个代码块:
+这个循环相当长，分为三个代码块，这是第一个代码块：
 
 ```py
 # loop over the 4 groupings of 4 digits
@@ -378,18 +377,19 @@ for (i, (gX, gY, gW, gH)) in enumerate(locs):
 	digitCnts = imutils.grab_contours(digitCnts)
 	digitCnts = contours.sort_contours(digitCnts,
 		method="left-to-right")[0]
-
 ```
 
-在该循环的第一个块中，我们在每侧提取并填充该组 5 个像素(**行 125** )，应用阈值处理(**行 126 和 127** )，并查找和排序轮廓(**行 129-135** )。详情一定要参考代码。
+在该循环的第一个块中，我们在每侧提取并填充该组 5 个像素（第 125 行），应用阈值处理（第 126 和 127 行），并查找和排序轮廓（第 129-135 行）。详情一定要参考代码。
 
-下面显示的是已提取的单个组:
+下面显示的是已提取的单个组：
 
 [![](img/79c79e613f319cf51347ad6ef2e32ea3.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_group_extraction.jpg)
 
 **Figure 11:** An example of extracting a single group of digits from the input credit card for OCR.
 
-让我们用一个嵌套循环继续这个循环，进行模板匹配和相似性得分提取:
+## 模板匹配与相似性得分提取
+
+让我们用一个嵌套循环继续这个循环，进行模板匹配和相似性得分提取：
 
 ```py
 	# loop over the digit contours
@@ -416,24 +416,25 @@ for (i, (gX, gY, gW, gH)) in enumerate(locs):
 		# the classification for the digit ROI will be the reference
 		# digit name with the *largest* template matching score
 		groupOutput.append(str(np.argmax(scores)))
-
 ```
 
-使用`cv2.boundingRect`我们获得提取包含每个数字的 ROI 所需的参数(**行 142 和 143** )。为了使模板匹配具有一定程度的准确性，我们将第 144 行上的`roi`调整为与我们的参考 OCR-A 字体数字图像(57×88 像素)相同的大小。
+使用`cv2.boundingRect`我们获得提取包含每个数字的 ROI 所需的参数（第 142 和 143 行）。为了使模板匹配具有一定程度的准确性，我们将第 144 行上的`roi`调整为与我们的参考 OCR-A 字体数字图像（57×88 像素）相同的大小。
 
-我们在**行 147** 上初始化一个`scores`列表。请将此视为我们的置信度得分——它越高，就越有可能是正确的模板。
+我们在第 147 行上初始化一个`scores`列表。请将此视为我们的置信度得分——它越高，就越有可能是正确的模板。
 
-现在，让我们循环(第三个嵌套循环)每个参考数字**并执行模板匹配。这是为这个脚本**所做的繁重工作。
+现在，让我们循环（第三个嵌套循环）每个参考数字并执行模板匹配。这是为这个脚本所做的繁重工作。
 
-OpenCV 有一个方便的函数叫做`cv2.matchTemplate`,在这个函数中你提供两个图像:一个是模板，另一个是输入图像。对这两幅图像应用`cv2.matchTemplate`的目的是确定它们有多相似。
+OpenCV 有一个方便的函数叫做`cv2.matchTemplate`，在这个函数中你提供两个图像：一个是模板，另一个是输入图像。对这两幅图像应用`cv2.matchTemplate`的目的是确定它们有多相似。
 
-在这种情况下，我们提供参考图像`digitROI`和来自包含候选数字的信用卡的`roi`。使用这两幅图像，我们调用模板匹配函数并存储`result` ( **行 153 和 154** )。
+在这种情况下，我们提供参考图像`digitROI`和来自包含候选数字的信用卡的`roi`。使用这两幅图像，我们调用模板匹配函数并存储`result`（第 153 和 154 行）。
 
-接下来，我们从`result` ( **第 155 行**)中提取`score`，并将其添加到我们的`scores`列表中(**第 156 行**)。这就完成了最内层的循环。
+接下来，我们从`result`（第 155 行）中提取`score`，并将其添加到我们的`scores`列表中（第 156 行）。这就完成了最内层的循环。
 
-使用分数(0-9 的每个数字一个)，我们取最大分数——最大分数*应该是我们正确识别的数字*。我们在**第 160 行**找到得分最高的数字，通过`np.argmax`抓取具体指标。这个索引的整数名称表示基于与每个模板的比较的最可能的数字(同样，记住索引已经预先排序为 0-9)。
+使用分数（0-9 的每个数字一个），我们取最大分数——最大分数*应该是我们正确识别的数字*。我们在第 160 行找到得分最高的数字，通过`np.argmax`抓取具体指标。这个索引的整数名称表示基于与每个模板的比较的最可能的数字（再次，记住索引已经预先排序为 0-9）。
 
-最后，让我们在每组周围画一个矩形，并以红色文本查看图像上的信用卡号:
+## 绘制结果并输出
+
+最后，让我们在每组周围画一个矩形，并以红色文本查看图像上的信用卡号：
 
 ```py
 	# draw the digit classifications around the group
@@ -444,12 +445,13 @@ OpenCV 有一个方便的函数叫做`cv2.matchTemplate`,在这个函数中你�
 
 	# update the output digits list
 	output.extend(groupOutput)
-
 ```
 
-对于这个循环的第三个也是最后一个块，我们在组周围画一个 5 像素的填充矩形(**行 163 和 164** )，然后在屏幕上画文本(**行 165 和 166** )。
+对于这个循环的第三个也是最后一个块，我们在组周围画一个 5 像素的填充矩形（第 163 和 164 行），然后在屏幕上画文本（第 165 和 166 行）。
 
-最后一步是将数字附加到输出列表中。Pythonic 式的方法是使用`extend`函数，将 iterable 对象(本例中是一个列表)的每个元素附加到列表的末尾。
+最后一步是将数字附加到输出列表中。Pythonic 式的方法是使用`extend`函数，将 iterable 对象（本例中是一个列表）的每个元素附加到列表的末尾。
+
+## 显示输出结果
 
 为了查看脚本的执行情况，让我们将结果输出到终端，并在屏幕上显示我们的图像。
 
@@ -459,45 +461,45 @@ print("Credit Card Type: {}".format(FIRST_NUMBER[output[0]]))
 print("Credit Card #: {}".format("".join(output)))
 cv2.imshow("Image", image)
 cv2.waitKey(0)
-
 ```
 
-**线 172** 将信用卡类型打印到控制台，然后在随后的**线 173** 上打印信用卡号。
+第 172 行将信用卡类型打印到控制台，然后在随后的第 173 行上打印信用卡号。
 
-在最后一行，我们在屏幕上显示图像，并在退出脚本前等待任何键被按下**行 174 和 175** 。
+在最后一行，我们在屏幕上显示图像，并在退出脚本前等待任何键被按下（第 174 和 175 行）。
 
-花一点时间祝贺自己——你坚持到了最后。概括地说，这个脚本:
+## 总结
 
-1.  在字典中存储信用卡类型。
-2.  拍摄参考图像并提取数字。
-3.  将数字模板存储在字典中。
-4.  本地化四个信用卡号码组，每个组包含四个数字(总共 16 个数字)。
-5.  提取要“匹配”的数字。
-6.  对每个数字执行模板匹配，将每个 ROI 与每个数字模板 0-9 进行比较，同时存储每个尝试匹配的分数。
-7.  找到每个候选数字的最高分，并构建一个名为`output`的列表，其中包含信用卡号。
-8.  将信用卡号和信用卡类型输出到我们的终端，并将输出图像显示到我们的屏幕上。
+花一点时间祝贺自己——你坚持到了最后。概括地说，这个脚本：
+
+1. 在字典中存储信用卡类型。
+2. 拍摄参考图像并提取数字。
+3. 将数字模板存储在字典中。
+4. 本地化四个信用卡号码组，每个组包含四个数字（总共 16 个数字）。
+5. 提取要“匹配”的数字。
+6. 对每个数字执行模板匹配，将每个 ROI 与每个数字模板 0-9 进行比较，同时存储每个尝试匹配的分数。
+7. 找到每个候选数字的最高分，并构建一个名为`output`的列表，其中包含信用卡号。
+8. 将信用卡号和信用卡类型输出到我们的终端，并将输出图像显示到我们的屏幕上。
+
+## 信用卡 OCR 结果
 
 现在是时候看看脚本的运行情况并检查我们的结果了。
-
-### 信用卡 OCR 结果
-
-既然我们已经编写了信用卡 OCR 系统的代码，让我们试一试。
 
 在这个例子中，我们显然不能使用真实的信用卡号码，所以我使用 Google 收集了一些信用卡的示例图片。这些信用卡*显然是伪造的*，并且仅用于演示目的。
 
 然而，你可以在这篇博文中应用同样的技术来识别真实信用卡上的数字。
 
-要查看我们的信用卡 OCR 系统的运行情况，请打开一个终端并执行以下命令:
+要查看我们的信用卡 OCR 系统的运行情况，请打开一个终端并执行以下命令：
+
+
 
 ```py
 $ python ocr_template_match.py --reference ocr_a_reference.png \
 	--image images/credit_card_05.png
 Credit Card Type: MasterCard
 Credit Card #: 5476767898765432
-
 ```
 
-我们的第一张结果图，100%正确:
+我们的第一张结果图，100%正确：
 
 [![](img/4449b4c88c5888ca8c8ab811421e1d97.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_result_05.jpg)
 
@@ -505,14 +507,13 @@ Credit Card #: 5476767898765432
 
 请注意，我们是如何通过检查信用卡号的第一个数字来正确地将信用卡标记为 *MasterCard* 的。
 
-让我们尝试第二个图像，这一次是签证:
+让我们尝试第二个图像，这一次是签证：
 
 ```py
 $ python ocr_template_match.py --reference ocr_a_reference.png \
 	--image images/credit_card_01.png
 Credit Card Type: Visa
 Credit Card #: 4000123456789010
-
 ```
 
 [![](img/1322b58610e80fe3c85e95581876f3ff.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_result_01.jpg)
@@ -521,14 +522,13 @@ Credit Card #: 4000123456789010
 
 再一次，我们能够使用模板匹配正确地识别信用卡。
 
-再来一张图片，这次来自宾夕法尼亚州的一家信用合作社 PSECU:
+再来一张图片，这次来自宾夕法尼亚州的一家信用合作社 PSECU：
 
 ```py
 $ python ocr_template_match.py --reference ocr_a_reference.png \
 	--image images/credit_card_02.png
 Credit Card Type: Visa
 Credit Card #: 4020340002345678
-
 ```
 
 [![](img/a80010e93bf8d0a8f8eff8d9a003f0bb.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_result_02.jpg)
@@ -537,14 +537,13 @@ Credit Card #: 4020340002345678
 
 我们的 OCR 模板匹配算法可以正确识别 16 位数字中的每一位。假设 16 位数字中的每一位都被正确识别，我们也可以将信用卡标记为 Visa。
 
-这是另一张万事达卡的示例图片，这张图片来自《床、浴室和其他》:
+这是另一张万事达卡的示例图片，这张图片来自《床、浴室和其他》：
 
 ```py
 $ python ocr_template_match.py --reference ocr_a_reference.png \
 	--image images/credit_card_03.png
 Credit Card Type: MasterCard
 Credit Card #: 5412751234567890
-
 ```
 
 [![](img/95f54165fa648df4da260ee1bafc6c14.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_result_03.jpg)
@@ -553,14 +552,13 @@ Credit Card #: 5412751234567890
 
 我们的模板匹配 OCR 算法在这里没有问题！
 
-作为我们的最后一个例子，让我们使用另一种签证:
+作为我们的最后一个例子，让我们使用另一种签证：
 
 ```py
 $ python ocr_template_match.py --reference ocr_a_reference.png \
 	--image images/credit_card_04.png
 Credit Card Type: Visa
 Credit Card #: 4000123456789010
-
 ```
 
 [![](img/67656f796d2508a1c3ed8ba91edf2744.png)](https://pyimagesearch.com/wp-content/uploads/2017/06/ocr_result_04.jpg)
@@ -577,20 +575,20 @@ Credit Card #: 4000123456789010
 
 ## 摘要
 
-在本教程中，我们学习了如何通过 OpenCV 和 Python 使用模板匹配来执行光学字符识别(OCR)。
+在本教程中，我们学习了如何通过 OpenCV 和 Python 使用模板匹配来执行光学字符识别（OCR）。
 
 具体来说，我们应用我们的模板匹配 OCR 方法来识别信用卡的类型以及 16 个信用卡数字。
 
-为此，我们将图像处理流程分为 4 个步骤:
+为此，我们将图像处理流程分为 4 个步骤：
 
-1.  通过各种图像处理技术，包括形态学操作、阈值处理和轮廓提取，检测信用卡上的四组四个数字。
-2.  从四个分组中提取每个单独的数字，得到需要分类的 16 个数字。
-3.  通过与 OCR-A 字体进行比较，将模板匹配应用于每个数字，以获得我们的数字分类。
-4.  检查信用卡号的第一个数字以确定发行公司。
+1. 通过各种图像处理技术，包括形态学操作、阈值处理和轮廓提取，检测信用卡上的四组四个数字。
+2. 从四个分组中提取每个单独的数字，得到需要分类的 16 个数字。
+3. 通过与 OCR-A 字体进行比较，将模板匹配应用于每个数字，以获得我们的数字分类。
+4. 检查信用卡号的第一个数字以确定发行公司。
 
 在评估了我们的信用卡 OCR 系统之后，我们发现，如果发卡的信用卡公司使用 OCR-A 字体来表示数字，那么它是 100%准确的。
 
-为了扩展这个应用程序，您可能希望在野外收集信用卡的真实图像，并潜在地训练一个机器学习模型(通过标准的特征提取或训练或卷积神经网络)，以进一步提高该系统的准确性。
+为了扩展这个应用程序，您可能希望在野外收集信用卡的真实图像，并潜在地训练一个机器学习模型（通过标准的特征提取或训练或卷积神经网络），以进一步提高该系统的准确性。
 
 我希望你喜欢这篇关于使用 OpenCV 和 Python 通过模板匹配进行 OCR 的博文。
 

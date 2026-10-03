@@ -1,4 +1,5 @@
-# MLOps 演示:数据砖块与厚皮动物
+
+# MLOps 演示：数据砖块与厚皮动物
 
 > 原文：<https://winder.ai/mlops-presentation-databricks-vs.-pachyderm/>
 

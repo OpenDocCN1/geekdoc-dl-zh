@@ -1,6 +1,7 @@
-# 实验 05.2 逻辑回归糖尿病
 
 # 实验 05.2 逻辑回归糖尿病
+
+## 实验 05.2 逻辑回归糖尿病
 
 ```
 # Lab 5 Logistic Regression Classifier
@@ -67,5 +68,5 @@ with tf.Session() as sess:
  [ 1.]
  [ 1.]]
 Accuracy:  0.762846
-''' 
+'''
 ```

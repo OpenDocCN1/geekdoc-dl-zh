@@ -1,3 +1,4 @@
+
 # 用 Python 和 nolearn 在亚马逊 EC2 GPU 上进行深度学习
 
 > 原文：<https://pyimagesearch.com/2014/10/13/deep-learning-amazon-ec2-gpu-python-nolearn/>
@@ -16,23 +17,23 @@
 
 在阅读了 Markus Beissinger 关于在 Amazon EC2 GPU 实例上安装 Theano 的精彩帖子后，我决定亲自尝试一下。
 
-但我没有使用 Theano，而是想使用 no learn——主要是想看看我能否在亚马逊云上重现我的 MacBook Pro 遇到的问题。如果我可以复制我的结果，那么我可以得出结论，问题在于 nolearn 库，而不是我的 MacBook Pro 的 GPU。
+但我没有使用 Theano，而是想使用 nolearn——主要是想看看我能否在亚马逊云上重现我的 MacBook Pro 遇到的问题。如果我可以复制我的结果，那么我可以得出结论，问题在于 nolearn 库，而不是我的 MacBook Pro 的 GPU。
 
 所以，无论如何，就像上一篇文章一样，这篇文章充满了截图，因为我记录了我通过设置 Amazon EC2 GPU 实例来使用 Python 和 nolearn 训练深度信仰网络的方法。
 
-# 使用 Python 和 nolearn 在 Amazon EC2 GPU 上进行深度学习
+## 使用 Python 和 nolearn 在 Amazon EC2 GPU 上进行深度学习
 
 如果您还不知道，Amazon 提供了一个 EC2 实例，它提供了对 GPU 的访问以进行计算。
 
-这个实例的名称是 **g2.2xlarge** ，成本大约是每小时 0.65 美元。然而，正如 [Markus 指出的](http://markus.com/install-theano-on-aws/)，通过使用 Spot 实例，你可以将这一成本降低到大约每小时 0.07 美元(当然，前提是你可以处理计算中的中断)。
+这个实例的名称是 `g2.2xlarge` ，成本大约是每小时 0.65 美元。然而，正如 [Markus 指出的](http://markus.com/install-theano-on-aws/)，通过使用 Spot 实例，你可以将这一成本降低到大约每小时 0.07 美元(当然，前提是你可以处理计算中的中断)。
 
-受 Markus 帖子的启发，我决定建一个自己的 g 2.2x 大操场，找点乐子。
+受 Markus 帖子的启发，我决定建一个自己的 `g2.2xlarge` 操场，找点乐子。
 
 如果你一直关注这篇文章，我会假设你已经有了一个 Amazon AWS 帐户，并且可以设置一个 EC2 实例:
 
 [![Select an Amazon EC2 OS](img/54eeb2210122de1b7163ae38d1a09d3e.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/gpu_select_amazon_os.png)
 
-您需要做的第一件事是为您的实例选择一个操作系统。我选择了 Ubuntu 14.04 LTS (64 位)(ami-3d50120d)。
+您需要做的第一件事是为您的实例选择一个操作系统。我选择了 Ubuntu 14.04 LTS (64 位)(`ami-3d50120d`)。
 
 从那里，您需要选择您需要的实例。Amazon 提供了许多不同层次的实例，每一层都面向您希望执行的计算类型。您有非常适合 web 服务器的通用实例，有适合处理大量数据的高内存服务器，还有可以提高吞吐量的高 CPU 可用性。
 
@@ -44,9 +45,9 @@
 
 您的下一个屏幕应该如下所示:
 
-[![Selecting the g2.2xlarge Amazon EC2 instance](img/0fe4f42d7f3606bb75c7f59f42fd7722.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/gpu_select_gpu_instance.png)这里我要选择 **g2.2xlarge** 实例。需要注意的是，这个实例 ***不是免费的*** ，如果你启动它 ***你将被收费*** 。
+[![Selecting the g2.2xlarge Amazon EC2 instance](img/0fe4f42d7f3606bb75c7f59f42fd7722.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/gpu_select_gpu_instance.png)这里我要选择 `g2.2xlarge` 实例。需要注意的是，这个实例 ***不是免费的*** ，如果你启动它 ***你将被收费*** 。
 
-启动并运行 g2.2xlarge 实例的下一步是配置您的*安全组*以防止外部访问:
+启动并运行 `g2.2xlarge` 实例的下一步是配置您的*安全组*以防止外部访问:
 
 [![Launching your g2.2xlarge Amazon EC2 instance](img/4519cc40823f765cc6f408827c94d565.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/gpu_launch_instance.png)
 
@@ -58,14 +59,13 @@
 
 等待几分钟，让您的实例启动。
 
-一旦它打开了，你就可以嘘它了。您的 SSH 命令应该如下所示:
+一旦它打开了，你就可以 SSH 它了。您的 SSH 命令应该如下所示:
 
 ```py
 $ ssh -i EC2KeyPair.pem ubuntu@<your instance ip address>
-
 ```
 
-如果一切顺利，您现在应该登录到您的 g2.2xlarge 实例。下面是我的实例的一个例子:
+如果一切顺利，您现在应该登录到您的 `g2.2xlarge` 实例。下面是我的实例的一个例子:
 
 [![SSH'ing into my g2.2xlarge EC2 instance](img/632e9948ac9ec8e5909a84d506b25cde.png)](https://pyimagesearch.com/wp-content/uploads/2014/10/gpu_ssh_working.png)到目前为止这是一个极其无痛的过程。幸运的是，在接下来的教程中，它仍然没有痛苦。
 
@@ -75,63 +75,54 @@ $ ssh -i EC2KeyPair.pem ubuntu@<your instance ip address>
 
 ```py
 $ sudo apt-get update
-
 ```
 
 **安装任何 Ubuntu 更新:**
 
 ```py
 $ sudo apt-get -y dist-upgrade
-
 ```
 
 **安装依赖项:**
 
 ```py
 $ sudo apt-get install -y gcc g++ gfortran build-essential git wget linux-image-generic libopenblas-dev python-dev python-pip python-nose python-numpy python-scipy
-
 ```
 
 **安装 LAPACK:**
 
 ```py
 $ sudo apt-get install -y liblapack-dev
-
 ```
 
 **安装 BLAS:**
 
 ```py
 $ sudo apt-get install -y libblas-dev
-
 ```
 
 **获取最新版本的 CUDA 工具包:**
 
 ```py
 $ wget http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1404/x86_64/cuda-repo-ubuntu1404_6.5-14_amd64.deb
-
 ```
 
 **解包工具包:**
 
 ```py
 $ sudo dpkg -i cuda-repo-ubuntu1404_6.5-14_amd64.deb
-
 ```
 
 **添加 CUDA 工具包:**
 
 ```py
 $ sudo apt-get update
-
 ```
 
 **安装 CUDA 工具包:**
 
 ```py
 $ sudo apt-get install -y cuda
-
 ```
 
 **更新你的** `PATH` **:**
@@ -140,14 +131,12 @@ $ sudo apt-get install -y cuda
 $ echo "export PATH=/usr/local/cuda-6.5/bin:$PATH" >> .bashrc
 $ echo "export LD_LIBRARY_PATH=/usr/local/cuda-6.5/lib64:$LD_LIBRARY_PATH" >> .bashrc
 $ source ~/.bashrc
-
 ```
 
 **安装 virtualenv 和 virtualenvwrapper:**
 
 ```py
 $ pip install virtualenv virtualenvwrapper
-
 ```
 
 **配置 virtualenv 和 virtualenvwrapper:**
@@ -157,21 +146,18 @@ $ mkdir ~/.virtualenvs
 $ export WORKON_HOME=~/.virtualenvs
 $ echo ". /usr/local/bin/virtualenvwrapper.sh" >> ~/.bashrc
 $ source ~/.bashrc
-
 ```
 
 **打造你的深度学习环境:**
 
 ```py
 $ mkvirtualenv deeplearning
-
 ```
 
 **安装 Python 包:**
 
 ```py
 $ pip install numpy scipy scikit-learn nolearn
-
 ```
 
 **编译 CUDAMat:**
@@ -180,7 +166,6 @@ $ pip install numpy scipy scikit-learn nolearn
 $ git clone https://github.com/cudamat/cudamat
 $ cd cudamat
 $ make
-
 ```
 
 我知道。看起来有很多步骤。但老实说，这并不坏，而且我花的时间不超过 10 分钟。
@@ -228,7 +213,6 @@ dbn.fit(trainX, trainY)
 # report
 preds = dbn.predict(testX)
 print classification_report(testY, preds)
-
 ```
 
 注意**第 12 行**。这一行将用于手写数字识别的 MNIST 数据集下载并缓存到您的 EC2 实例中。对这个函数的后续调用会快得多(因为您不必再次下载数据)。我提到这一点是因为如果您正在监控您的训练时间，并且您还没有缓存 MNIST 数据集，您将得到不可靠的结果。
@@ -242,6 +226,8 @@ print classification_report(testY, preds)
 这次我将使用 784 个输入的输入层，800 个节点的隐藏层，800 个节点的第二个隐藏层，最后是 10 个节点的输出层。我将允许我的网络训练 10 个纪元。
 
 当我在我的 CPU 上训练我的深度信念网络时，我得到了以下结果:
+
+
 
 ```py
 (deeplearning)ubuntu@ip-xxx:~/deep-belief-network-gpu$ time python dbn.py
@@ -318,7 +304,6 @@ avg / total       0.97      0.97      0.97     23100
 real	4m48.487s
 user	9m51.390s
 sys	28m24.093s
-
 ```
 
 差不多 **5 分钟**在 CPU 上进行训练和评估——这是一个很好的起点。
@@ -399,7 +384,6 @@ avg / total       0.98      0.98      0.98     23100
 real	2m20.350s
 user	2m5.786s
 sys	0m15.155s
-
 ```
 
 在 g2.2xlarge GPU 上进行训练，我能够将训练和评估时间从 **4 分 48 秒**缩短到 **2 分 20 秒**。
@@ -417,6 +401,9 @@ sys	0m15.155s
 总的来说，我发现以下几点很重要:
 
 *   你的 GPU 很重要。很多。大多数笔记本电脑中包含的 GPU 针对能效进行了优化，但不一定针对计算效率。
+
 *   更重要的是: *你的人际网络的规模很重要。*如果您的网络不够大，您不会注意到 CPU 和 GPU 之间的训练时间有显著的改善。
+
 *   将数据传输到 GPU 会产生开销。如果传输的数据量太小，那么 CPU 的运行效率会更高(因为你会把所有的时间都浪费在传输上，而不是计算上)。
+
 *   亚马逊的 g2.2xlarge 实例非常有趣。这确实需要钱(用一下午的快乐换取不到一杯咖啡，这是显而易见的)，但如果你不想花这笔钱购买一个专门用于深度学习的新系统，这是非常值得的。

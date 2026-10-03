@@ -1,3 +1,4 @@
+
 # 如何用 Neptune 跟踪 TensorFlow/Keras 模型开发
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/keep-track-of-tensorflow-keras-model-development-with-neptune>
@@ -74,7 +75,6 @@ from nltk.corpus import stopwords
 from neptune.new.integrations.tensorflow_keras import NeptuneCallback
 import neptune.new as neptune
 STOPWORDS = set(stopwords.words('english'))
-
 ```
 
 将您的项目连接到 Neptune 客户端。如果您是该平台的新手，请阅读[指南](https://web.archive.org/web/20221206061349/https://docs.neptune.ai/getting-started/hello-world)开始使用。
@@ -143,7 +143,7 @@ validaiton_labels = labels[train_size: ]
 
 让我们把句子转换成子单词标记串。这需要五千个最常见的单词。每当我们**遇到看不见的特殊值**时，我们就使用 ***oov_token*** 。
 
-<00V>将用于在 ***word_index*** 中找不到的单词。 ***fit_on_texts*** 将根据文本列表更新内部词汇。该方法基于词频创建词汇索引。
+`<00V>`将用于在 ***word_index*** 中找不到的单词。 ***fit_on_texts*** 将根据文本列表更新内部词汇。该方法基于词频创建词汇索引。
 
 ```py
 tokenizer = Tokenizer(num_words = vocab_size, oov_token=oot_tok)
@@ -158,6 +158,7 @@ dict(list(word_index.items())[0:8])
 正如我们在上面的输出中看到的， **< oov >** 是语料库中最常见的标记，其次是其他单词。
 
 现在我们已经创建了一个基于频率的词汇索引，让我们将这些标记转换成序列列表，
+
 ***text _ to _ sequence***将文本转换成一个整数序列。简单来说，它将文本中的单词转换成 **word_index** 字典中对应的整数值。
 
 ```py
@@ -165,7 +166,6 @@ train_sequences = tokenizer.texts_to_sequences(train_text)
 print(train_sequences[16])
 
 train_padded = pad_sequences(train_sequences, maxlen=max_len, padding=padding_type, truncating=trunc_type)
-
 ```
 
 当在你的下游 NLP 任务上训练神经网络时，需要记住一件事，序列需要具有相同的大小，所以我们使用 ***max_len*** 参数填充那些序列。在我们的例子中，我在开始时指定了 200，这就是为什么我们在下面使用 ***填充 _ 序列*** 的原因。
@@ -193,7 +193,7 @@ label_tokenizer = Tokenizer()
 label_tokenizer.fit_on_texts(labels)
 ```
 
-在开始建模任务之前，让我们看看它们填充前后的样子。我们可以看到有些词变成<oov>是因为它们没有出现在顶部提到的 ***vocab_size*** 中。</oov>
+在开始建模任务之前，让我们看看它们填充前后的样子。我们可以看到有些词变成`<oov>`是因为它们没有出现在顶部提到的 ***vocab_size*** 中。
 
 ```py
 word_index_reverse = dict([(value, key) for (key, value) in word_index.items()])
@@ -209,13 +209,15 @@ print(train_text[24])
 
 ### 列车张量流模型
 
-使用 **tfl.keras.sequential** 我们将层的线性堆栈分组到 tfl.keras.Model 中。f **第一层是嵌入层**，它为每个单词存储一个向量。单词序列被转换成向量序列。NLP 中的嵌入主要是为了让意义相近的词有相似的向量表示(词嵌入就是意义相近的词有相似的向量表示的词向量)。
+使用 `tfl.keras.sequential` 我们将层的线性堆栈分组到 `tfl.keras.Model` 中。**第一层是嵌入层**，它为每个单词存储一个向量。单词序列被转换成向量序列。NLP 中的嵌入主要是为了让意义相近的词有相似的向量表示(词嵌入就是意义相近的词有相似的向量表示的词向量)。
 
-**tfl . keras . layers . bidirectional**是 RNNs 的双向包装器，它有助于通过 LSTM 层向前和向后传播输入，然后链接输出。这对学习 LSTMs 中的长期依赖关系很有好处。为了进行分类，我们将它组成一个密集的神经网络。
+`tfl.keras.layers.bidirectional` 是 RNNs 的双向包装器，它有助于通过 LSTM 层向前和向后传播输入，然后链接输出。这对学习 LSTMs 中的长期依赖关系很有好处。为了进行分类，我们将它组成一个密集的神经网络。
 
-我们在这里使用的激活函数是 **relu** 和 **softmax** 。如果 relu 函数返回负输入，则返回 0，但是对于 x 的任何正值，它都返回值。要了解更多关于 relu 的信息，请查看[指南](https://web.archive.org/web/20221206061349/https://machinelearningmastery.com/rectified-linear-activation-function-for-deep-learning-neural-networks/)。
+我们在这里使用的激活函数是 **relu** 和 **softmax** 。如果 `relu` 函数返回负输入，则返回 0，但是对于 x 的任何正值，它都返回值。要了解更多关于 `relu` 的信息，请查看[指南](https://web.archive.org/web/20221206061349/https://machinelearningmastery.com/rectified-linear-activation-function-for-deep-learning-neural-networks/)。
 
-密集层增加了六个单元。最后一层是**‘soft max’**激活函数，它将网络输出归一化为预测输出类别的概率分布。
+
+
+密集层增加了六个单元。最后一层是`softmax`激活函数，它将网络输出归一化为预测输出类别的概率分布。
 
 ```py
 model = tfl.keras.Sequential([
@@ -231,7 +233,7 @@ model.summary()
 
 正如您在上面的模型摘要中看到的，我们有一个嵌入层和双向 LSTM。双向的产出是我们在 LSTM 投入的两倍。
 
-我这里用过的损失函数是***categorial _ cross _ entropy***，通常用于多类分类任务。它主要量化两个概率分布之间的差异。我们使用的优化器是 ***【亚当】*** ，梯度下降的一种变体。
+我这里用过的损失函数是`categorical_cross_entropy`，通常用于多类分类任务。它主要量化两个概率分布之间的差异。我们使用的优化器是`adam`，梯度下降的一种变体。
 
 ```py
 model.compile(loss='sparse_categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
@@ -239,7 +241,7 @@ model.compile(loss='sparse_categorical_crossentropy', optimizer='adam', metrics=
 
 ## 使用 Neptune 组织 ML 模型开发
 
-为了将训练指标记录到 Neptune，我们使用来自 Neptune 库的回调。例如，如下图所示，来自 Tensorflow / Keras 和 **NeptuneCallback** 的日志元数据。这有助于您记录通常会在这些 ML 库中记录的大多数元数据:
+为了将训练指标记录到 Neptune，我们使用来自 Neptune 库的回调。例如，如下图所示，来自 Tensorflow / Keras 和`NeptuneCallback`的日志元数据。这有助于您记录通常会在这些 ML 库中记录的大多数元数据:
 
 ```py
 from neptune.new.integrations.tensorflow_keras import NeptuneCallback
@@ -248,7 +250,6 @@ neptune_clbk = NeptuneCallback(run=run, base_namespace='metrics')
 
 epochs_count = 10
 history = model.fit(train_padded, training_label_seq, epochs=epochs_count, validation_data=(valdn_padded, validation_label_seq), verbose=2, callbacks=[neptune_clbk])
-
 ```
 
 现在，当你运行这个时，你所有的指标和损失都会被记录在 [Neptune](https://web.archive.org/web/20221206061349/https://app.neptune.ai/aravindcr/Tensorflow-Text-Classification/e/CLASSIFY-20/all) 中。
@@ -270,7 +271,7 @@ model.save('my_model')
 run['my_model/saved_model'].upload('classification.h5')
 ```
 
-模型保存在 [Neptune](https://web.archive.org/web/20221206061349/https://app.neptune.ai/aravindcr/Tensorflow-Text-Classification/e/CLASSIFY-21/all?path=my_model&attribute=saved_model) 中的 **saved_model** 目录下。
+模型保存在 [Neptune](https://web.archive.org/web/20221206061349/https://app.neptune.ai/aravindcr/Tensorflow-Text-Classification/e/CLASSIFY-21/all?path=my_model&attribute=saved_model) 中的`saved_model`目录下。
 
 ### 记录项目中的任何内容
 
@@ -293,7 +294,6 @@ run['train/plots/loss'].upload('val_loss.png')
 ```
 
 ```py
-
 PARAMS = {'epoch_num': 10,
           'batch_size': 64,
           'optimizer': 'adam',
@@ -302,7 +302,6 @@ PARAMS = {'epoch_num': 10,
           'activation': 'relu'}
 
 run['parameters'] = PARAMS
-
 ```
 
 记录的参数可以在 [Neptune](https://web.archive.org/web/20221206061349/https://app.neptune.ai/aravindcr/Tensorflow-Text-Classification/e/CLASSIFY-13/all?path=parameters&attribute=activation) 中找到。
@@ -332,7 +331,7 @@ run['parameters'] = PARAMS
 
 ### 解决过度拟合问题
 
-当您的模型过度拟合时，它在训练数据上表现很好，在测试数据上表现很差。这表明你的模型有**高方差和低偏差**。调查关于此类问题的文献，与你团队中的专家或你认识的可能处理过类似问题的人交谈。
+当您的模型过度拟合时，它在训练数据上表现很好，在测试数据上表现很差。这表明你的模型有高方差和低偏差。调查关于此类问题的文献，与你团队中的专家或你认识的可能处理过类似问题的人交谈。
 
 我们可以通过添加更多的训练数据、[正则化](https://web.archive.org/web/20221206061349/https://en.wikipedia.org/wiki/Regularization_(mathematics))、误差分析、调整超参数和减小模型大小来解决过度拟合问题。
 
@@ -362,7 +361,7 @@ run['parameters'] = PARAMS
 
 1.  [https://colah.github.io/posts/2015-08-Understanding-LSTMs/](https://web.archive.org/web/20221206061349/https://colah.github.io/posts/2015-08-Understanding-LSTMs/)
 2.  [https://neptune.ai/](/web/20221206061349/https://neptune.ai/)
-3.  [https://towards data science . com/multi-class-text-classification-with-lstm-using-tensor flow-2-0-d 88627 c10a 35](https://web.archive.org/web/20221206061349/https://towardsdatascience.com/multi-class-text-classification-with-lstm-using-tensorflow-2-0-d88627c10a35)
+3.  [https://towards data science . com/multi-class-text-classification-with-lstm-using-tensor flow-2.0-d 88627 c10a 35](https://web.archive.org/web/20221206061349/https://towardsdatascience.com/multi-class-text-classification-with-lstm-using-tensorflow-2-0-d88627c10a35)
 4.  [https://neptune.ai/blog/ml-experiment-tracking](/web/20221206061349/https://neptune.ai/blog/ml-experiment-tracking)
 5.  [https://www.jeremyjordan.me/ml-requirements/](https://web.archive.org/web/20221206061349/https://www.jeremyjordan.me/ml-requirements/)
 6.  [https://docs . Neptune . ai/integrations-and-supported-tools/model-training/tensor flow-keras](https://web.archive.org/web/20221206061349/https://docs.neptune.ai/integrations-and-supported-tools/model-training/tensorflow-keras)

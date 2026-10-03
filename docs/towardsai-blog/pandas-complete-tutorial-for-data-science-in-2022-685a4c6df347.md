@@ -1,3 +1,5 @@
+
+
 # 熊猫 2022 年完成数据科学教程
 
 > 原文：<https://pub.towardsai.net/pandas-complete-tutorial-for-data-science-in-2022-685a4c6df347?source=collection_archive---------1----------------------->
@@ -21,12 +23,19 @@ Pandas 是数据科学家、数据分析和机器学习工程师中最受欢迎�
 ## 目录
 
 1.  设置
+
 2.  加载不同的数据格式
+
 3.  数据预处理
+
 4.  内存管理
+
 5.  数据分析
+
 6.  数据可视化
+
 7.  最终想法
+
 8.  参考
 
 *随时查看本教程的*[*GitHub*](https://github.com/norochalise/pandas-tutorial-article-2022)*repo。*
@@ -195,7 +204,7 @@ dtypes: float64(3), int64(1), object(7)
 memory usage: 216.0+ KB
 ```
 
-显示每一列的数据类型我们可以使用`dtypes`属性。我们可以在 dtypes 中添加`value_counts()`方法来显示所有数据类型的值计数。
+显示每一列的数据类型我们可以使用`dtypes`属性。我们可以在`dtypes`中添加`value_counts()`方法来显示所有数据类型的值计数。
 
 ```
 # display datatypes
@@ -271,7 +280,7 @@ df[-2:]
 
 ## 删除列名
 
-我们可以使用 drop 函数从数据框中删除不需要的列。别忘了加上`inplace = True`和`axis=1`。它将更改数据框中的值。
+我们可以使用`drop`函数从数据框中删除不需要的列。别忘了加上`inplace = True`和`axis=1`。它将更改数据框中的值。
 
 ```
 # Drop unwanted columns
@@ -326,6 +335,9 @@ df_col.loc[df_col.Sex == "Male", 'Sex'] = 'Man'df_col.head(3)
 现在性别栏的值由女性改为女性，由男性改为男性。
 
 ## 数据类型更改
+
+
+
 
 当我们处理不同类型的数据类型时，有时这是一项乏味的任务。如果我们想处理一个日期，我们必须用确切的日期格式来改变它。否则，我们就有问题了。这项任务对熊猫来说很容易。我们可以使用`astype()`函数将一种数据类型转换成另一种。
 
@@ -400,7 +412,7 @@ df.drop_duplicates(keep = 'first', inplace = True)
 
 在数据预处理部分处理常见任务中的缺失值。出于多种原因，大多数时候我们会遇到缺失值。不解决这个问题，我们就无法进行正确的模型构建。对于这一部分，我们将首先找出丢失的值，然后决定如何处理它们。我们可以通过删除受影响的列或行或者替换那里的适当值来处理这个问题。
 
-## 显示缺失值信息
+### 显示缺失值信息
 
 为了显示缺失值，我们可以使用`isna()`功能。我们使用`.sum()`和`sort_values(ascending=False)`函数按升序计算每一列中缺失值的总数。
 
@@ -418,7 +430,7 @@ Payment_method        0
 dtype: int64
 ```
 
-## 删除 Nan 行
+### 删除 Nan 行
 
 如果我们有更小的 Nan 值，那么我们可以通过`dropna()`函数删除整行。对于这个函数，我们将在子集参数中添加列名。
 
@@ -428,7 +440,7 @@ df_new = df.copy()#Delete Nan rows of Job Columns
 df_new.dropna(subset = ["Employees_status"], inplace=True)
 ```
 
-## 删除整列
+### 删除整列
 
 如果我们在特定的列中有大量的 Nan 值，那么删除这些列可能是一个好的决定，而不是进行估算。
 
@@ -445,7 +457,7 @@ Payment_method        0
 dtype: int64
 ```
 
-## 估算缺失值
+### 估算缺失值
 
 有时，如果我们删除整列，那将不是适当的方法。删除列会影响我们的模型构建，因为我们会失去我们的主要特征。对于估算，我们有许多方法，所以这里有一些最流行的技术。
 
@@ -471,7 +483,7 @@ mode_emp = df['Employees_status'].mode().iloc[0]
 df['Employees_status'].fillna(mode_emp, inplace=True)
 ```
 
-**方法三**——通过`ffill`和`bfill`输入正向填充或回填。在`ffill`中，缺失值从上一行的值估算，对于`bfill`则从下一行的值获取。
+**方法三** —通过`ffill`和`bfill`输入正向填充或回填。在`ffill`中，缺失值从上一行的值估算，对于`bfill`则从下一行的值获取。
 
 ```
 df['Referal'].fillna(method='ffill', inplace=True)df.isna().sum().sum()0
@@ -483,7 +495,7 @@ df['Referal'].fillna(method='ffill', inplace=True)df.isna().sum().sum()0
 
 当我们处理大型数据集时，我们会遇到一个大问题，那就是内存问题。我们需要太多的资源来处理这件事。但是熊猫有一些方法来处理这个问题。这里有一些方法或策略来帮助熊猫解决这个问题。
 
-## 更改数据类型
+### 更改数据类型
 
 从改变一种数据类型到另一种数据类型，我们可以节省大量的内存。一个流行的技巧是改变对象的类别，这将大大减少我们的数据帧内存。
 
@@ -495,7 +507,7 @@ memory_usage_in_mbs = round(np.sum(memory_usage / 1024 ** 2), 3)
 print(f" Total memory taking df_memory dataframe is : {memory_usage_in_mbs:.2f} MB ")Total memory taking df_memory dataframe is : 1.15 MB
 ```
 
-## 将对象更改为类别数据类型
+### 将对象更改为类别数据类型
 
 我们的数据框很小。也就是 1.15 MB。现在我们将把我们的对象数据类型转换成类别。
 
@@ -523,7 +535,7 @@ memory usage: 189.1 KB
 
 现在它减少了 1.15 兆字节到 216.6 KB。差不多减少了 5.5 倍。
 
-## 将 int64 或 float64 更改为 int 32、16 或 8
+### 将 int64 或 float64 更改为 int 32、16 或 8
 
 默认情况下，pandas 将数值存储到 int64 或 float64。这需要更多的内存。如果我们必须存储小数字，那么我们可以将 64 改为 32、16 等等。例如，我们的`Referral` 列只有 0 和 1 值，因此我们不需要存储在 float64。所以现在我们把它改成 float16。
 
@@ -555,7 +567,7 @@ memory usage: 179.3 KB
 
 ## 5.数据分析
 
-## 5.1.计算基本统计测量
+### 5.1.计算基本统计测量
 
 在数据分析部分，我们需要计算一些统计测量值。为了计算这个，熊猫有多种有用的功能。第一个有用的功能是`describe()`，它将显示大多数基本的统计测量值。对于此功能，您可以添加`.T`来转换显示。当有多个列时，这将使查看变得容易。
 
@@ -579,42 +591,68 @@ df.describe(include=object).T
 
 我们可以计算各个列的平均值、中值、众数、最大值、最小值，我们只需使用这些函数。
 
-```
-# Calculate Mean
+
+
+# 计算均值
+
+```python
 mean = df['Age'].mean()
+```
 
-# Calculate Median
+# 计算中位数
+
+```python
 median = df['Age'].median()
+```
 
-#Calculate Mode
+# 计算众数
+
+```python
 mode = df['Age'].mode().iloc[0]
+```
 
-# Calculate standard deviation
+# 计算标准差
+
+```python
 std = df['Age'].std()
+```
 
-# Calculate Minimum values
+# 计算最小值
+
+```python
 minimum = df['Age'].min()
+```
 
-# Calculate Maximum values
+# 计算最大值
+
+```python
 maximum = df.Age.max()
+```
 
+```python
 print(f" Mean of Age : {mean}")
 print(f" Median of Age : {median}")
 print(f" Mode of Age : {mode}")
 print(f" Standard deviation of Age : {std:.2f}")
 print(f" Maximum of Age : {maximum}")
-print(f" Menimum of Age : {minimum}")Mean of Age : 46.636
- Median of Age : 47.0
- Mode of Age : 47.0
- Standard deviation of Age : 18.02
- Maximum of Age : 78.0
- Menimum of Age : 15.0
+print(f" Menimum of Age : {minimum}")
 ```
 
-在 pandas 中，我们可以显示不同数字列的相关性。为此，我们可以使用`.corr()`功能。
+输出结果：
 
+```text
+Mean of Age : 46.636
+Median of Age : 47.0
+Mode of Age : 47.0
+Standard deviation of Age : 18.02
+Maximum of Age : 78.0
+Menimum of Age : 15.0
 ```
-# calculate correlation
+
+在 `pandas` 中，我们可以显示不同数字列的相关性。为此，我们可以使用 `.corr()` 功能。
+
+```python
+# 计算相关性
 df.corr()
 ```
 
@@ -622,24 +660,36 @@ df.corr()
 
 ## 5.2 用于数据分析的基本内置函数
 
-在熊猫，有这么多有用的基本功能可用于数据分析。在本节中，我们将探索一些最常用的函数。
+在 `pandas` 中，有非常多有用的基本函数可用于数据分析。在本节中，我们将探索一些最常用的函数。
 
-## 类别列中唯一值的数量
+### 类别列中唯一值的数量
 
-为了显示所有唯一值的总和，我们使用`nunique()`所需列名的函数。例如，在 State_names 列中显示总的唯一值，我们使用此函数:
+为了显示所有唯一值的总和，我们使用 `nunique()` 函数并指定所需列名。例如，在 `State_names` 列中显示总的唯一值，我们使用此函数：
 
+```python
+# 显示 State_names 列中有多少唯一值
+df['State_names'].nunique()
 ```
-# for display how many unique values are there in State_names column
-df['State_names'].nunique()50
+
+输出结果：
+
+```text
+50
 ```
 
-## 显示所有唯一值
+### 显示所有唯一值
 
-为了显示所有唯一值，我们使用带有所需列名的`unique()`函数。
+为了显示所有唯一值，我们使用带有所需列名的 `unique()` 函数。
 
+```python
+# 显示 State_names 列的唯一值
+df['State_names'].unique()
 ```
-# for display uniqe values of State_names column
-df['State_names'].unique()array(['Kansas', 'Illinois', 'New Mexico', 'Virginia', 'Connecticut',
+
+输出结果：
+
+```text
+array(['Kansas', 'Illinois', 'New Mexico', 'Virginia', 'Connecticut',
        'Hawaii', 'Florida', 'Vermont', 'California', 'Colorado', 'Iowa',
        'South Carolina', 'New York', 'Maine', 'Maryland', 'Missouri',
        'North Dakota', 'Ohio', 'Nebraska', 'Montana', 'Indiana',
@@ -652,25 +702,47 @@ df['State_names'].unique()array(['Kansas', 'Illinois', 'New Mexico', 'Virginia',
        'Delaware'], dtype=object)
 ```
 
-## 唯一值的计数
+### 唯一值的计数
 
-为了显示唯一值计数，我们使用`value_counts()`方法。此函数将显示唯一的值，每个值出现一个数字。例如，如果我们想知道`Gender` 列中有多少个值频率为的唯一值，那么我们使用下面的方法。
+为了显示唯一值计数，我们使用 `value_counts()` 方法。此函数将显示唯一的值，以及每个值出现的次数。例如，如果我们想知道 `Gender` 列中每个唯一值的频率，那么我们使用下面的方法。
 
+```python
+df['Gender'].value_counts()
 ```
-df['Gender'].value_counts()Female     1351
+
+输出结果：
+
+```text
+Female     1351
 Male       1121
 Unknown      28
 Name: Gender, dtype: int64
 ```
 
-如果我们想用出现的百分比而不是数字来显示，我们可以在`value_counts()`函数中使用`normalize=True`参数
+如果我们想用出现的百分比而不是数字来显示，我们可以在 `value_counts()` 函数中使用 `normalize=True` 参数。
 
+```python
+# 计算每个类别的百分比
+df['Gender'].value_counts(normalize=True)
 ```
-# Calculate percentage of each category
-df['Gender'].value_counts(normalize=True)Female     0.5404
+
+输出结果：
+
+```text
+Female     0.5404
 Male       0.4484
 Unknown    0.0112
-Name: Gender, dtype: float64df['State_names'].value_counts().sort_values(ascending = False).head(20)Illinois         67
+Name: Gender, dtype: float64
+```
+
+```python
+df['State_names'].value_counts().sort_values(ascending = False).head(20)
+```
+
+输出结果：
+
+```text
+Illinois         67
 Georgia          64
 Massachusetts    63
 Maine            62
@@ -693,74 +765,74 @@ Washington       52
 Name: State_names, dtype: int64
 ```
 
-## 排序值
+### 排序值
 
-如果我们想按特定的列对数据帧进行排序，我们需要使用`sort_values()`方法。我们可以使用升序或降序排序。默认情况下，它按升序排列。如果我们想使用降序，那么我们只需要在函数的`sort_values()`中传递`ascending=False`参数。
+如果我们想按特定的列对数据帧进行排序，我们需要使用 `sort_values()` 方法。我们可以使用升序或降序排序。默认情况下，它按升序排列。如果我们想使用降序，那么我们只需要在 `sort_values()` 函数中传递 `ascending=False` 参数。
 
-```
-# Sort Values by State_names
+```python
+# 按 State_names 排序
 df.sort_values(by=['State_names']).head(3)
 ```
 
 ![](img/87396d79a64a7ab29fde5f74f3b4c691.png)
 
-按照`Amount_spent` 升序排列我们的数据帧:
+按照 `Amount_spent` 升序排列我们的数据帧：
 
-```
-# Sort Values Amount_spent with ascending order
+```python
+# 按 Amount_spent 升序排序
 df.sort_values(by=['Amount_spent']).head(3)
 ```
 
 ![](img/ed7f41d54f6dd87023adb422cf88d66b.png)
 
-按照`Amount_spent` 降序排列我们的数据帧:
+按照 `Amount_spent` 降序排列我们的数据帧：
 
-```
-# Sort Values Amount_spent with descending order
+```python
+# 按 Amount_spent 降序排序
 df.sort_values(by=['Amount_spent'], ascending=False).head(3)
 ```
 
 ![](img/4c8ba59b5fe4b66e7f81bbac2d10da31.png)
 
-或者，我们可以使用`nlargest()`和`nsmallest()`功能显示所需数字的最大值和最小值。例如，如果我们想要显示 4 个最大的`Amount_spent` 行，那么我们使用这个:
+或者，我们可以使用 `nlargest()` 和 `nsmallest()` 功能显示所需数字的最大值和最小值。例如，如果我们想要显示 4 个最大的 `Amount_spent` 行，那么我们使用这个：
 
-```
+```python
 # nlargest
-df.nlargest(4, 'Amount_spent').head(10) # first argument is how many rows you want to disply and second one is columns name
+df.nlargest(4, 'Amount_spent').head(10) # 第一个参数是要显示的行数，第二个参数是列名
 ```
 
 ![](img/7426e06536f4c1323977e0b5f3719efc.png)
 
-对于 3 个最小的`Amount_spent` 行
+对于 3 个最小的 `Amount_spent` 行：
 
-```
+```python
 # nsmallest
 df.nsmallest(3, 'Age').head(10)
 ```
 
 ![](img/344f5417331af4638669ba4b10b744ae.png)
 
-## 对数据的条件查询
+### 对数据的条件查询
 
-如果我们想要应用单个条件，那么首先我们将给出一个条件，然后我们传递数据帧。例如，如果我们想要显示所有行，其中`Payment_method` 是 PayPal，那么我们使用这个:
+如果我们想要应用单个条件，那么首先我们将给出一个条件，然后我们传递数据帧。例如，如果我们想要显示所有 `Payment_method` 是 `PayPal` 的行，那么我们使用这个：
 
-```
-# filtering - Only show Paypal users
+```python
+# 筛选 - 只显示 Paypal 用户
 condition = df['Payment_method'] == 'PayPal'
 df[condition].head(4)
 ```
 
 ![](img/f600548d1c36b279fde6c6e1c5dfd7a3.png)
 
-我们可以像以前一样应用多个条件查询。例如，如果我们想显示所有居住在纽约的已婚女性，那么我们使用以下代码:
+我们可以像以前一样应用多个条件查询。例如，如果我们想显示所有居住在纽约的已婚女性，那么我们使用以下代码：
 
-```
-# first create 3 condition
+```python
+# 首先创建 3 个条件
 female_person = df['Gender'] == 'Female'
 married_person = df['Marital_status'] == 'Married'
 loc_newyork = df['State_names'] == 'New York'
 
-# we passing condition on our dataframe
+# 将条件应用于数据帧
 df[female_person & married_person & loc_newyork].head(4)
 ```
 
@@ -768,90 +840,92 @@ df[female_person & married_person & loc_newyork].head(4)
 
 ## 5.3 汇总或分组数据
 
-## 分组依据
+### 分组依据
 
-在 Pandas 中，按功能分组在数据分析部分更受欢迎。它允许分割和分组数据，应用一个函数，并结合结果。我们可以通过下面的例子来理解这个功能和用法:
+在 `pandas` 中，`groupby()` 功能在数据分析部分非常受欢迎。它允许分割和分组数据，应用一个函数，并结合结果。我们可以通过下面的例子来理解这个功能和用法：
 
-**按一列分组:**例如，如果我们想通过`Gender`找到`Age`和`Amount_spent`的`maximum`值，那么我们可以使用这个:
+**按一列分组：** 例如，如果我们想通过 `Gender` 找到 `Age` 和 `Amount_spent` 的 `maximum` 值，那么我们可以使用这个：
 
-```
+```python
 df[['Age', 'Amount_spent']].groupby(df['Gender']).max()
 ```
 
 ![](img/47d456954a625266d3bd91cba30e2d96.png)
 
-通过`Gender`找到`Age`和`Amount_spent`的`mean`、`count`和`max`值，然后我们可以使用`agg()`函数和`groupby()`。
+通过 `Gender` 找到 `Age` 和 `Amount_spent` 的 `mean`、`count` 和 `max` 值，然后我们可以使用 `agg()` 函数和 `groupby()`。
 
-```
-# Group by one columns
+```python
+# 按一列分组
 state_gender_res = df[['Age','Gender','Amount_spent']].groupby(['Gender']).agg(['count', 'mean', 'max'])
 state_gender_res
 ```
 
 ![](img/8527ed40010f0ade04cd9999cf854eb6.png)
 
-**多列分组:**通过`State_names`、`Gender`、`Payment_method` 找到`Amount_spent`的总计数、最大值和最小值，然后我们可以在`groupby()`函数下传递这些列名，并添加带有`count`、`mean`、`max`参数的`.agg()`。
+**多列分组：** 通过 `State_names`、`Gender`、`Payment_method` 找到 `Amount_spent` 的总计数、最大值和最小值，然后我们可以在 `groupby()` 函数下传递这些列名，并添加带有 `count`、`mean`、`max` 参数的 `.agg()`。
 
-```
-#Group By multiple columns
+```python
+# 按多列分组
 state_gender_res = df[['State_names','Gender','Payment_method','Amount_spent']].groupby([ 'State_names','Gender', 'Payment_method']).agg(['count', 'min', 'max'])
 state_gender_res.head(12)
 ```
 
 ![](img/8d86a10c8bc4fe73271849a2e4b11a46.png)
 
-## 交叉制表(交叉标签)
+### 交叉制表（交叉标签）
 
-交叉制表(也称为 cross tab)是一种定量分析多个变量之间关系的方法。也称为列联表。这将有助于理解不同变量之间的相关性。为了创建这个表，pandas 有一个内置函数`crosstab()`。
+交叉制表（也称为 cross tab）是一种定量分析多个变量之间关系的方法。它也称为列联表。这将有助于理解不同变量之间的相关性。为了创建这个表，`pandas` 有一个内置函数 `crosstab()`。
 
-为了在`Maritatal_status`和`Payment_method`列之间创建一个简单的交叉标签，我们只需使用带有两个列名的`crosstab()`。
+为了在 `Marital_status` 和 `Payment_method` 列之间创建一个简单的交叉标签，我们只需使用带有两个列名的 `crosstab()`。
 
-```
+```python
 pd.crosstab(df.Marital_status, df.Payment_method)
 ```
 
 ![](img/a91f1bcc52df8734a04a33453b97dce3.png)
 
-我们可以通过`margins`参数包括小计:
+我们可以通过 `margins` 参数包括小计：
 
-```
+```python
 pd.crosstab(df.Marital_status, df.Payment_method, margins=True, margins_name="Total")
 ```
 
 ![](img/ad310c26fab86aaa66219cffa70ac09a.png)
 
-如果我们想要一个显示百分比的比`normalize=True`参数帮助
+如果我们想要一个显示百分比的表，`normalize=True` 参数会有所帮助：
 
-```
+```python
 pd.crosstab(df.Marital_status, df.Payment_method, normalize=True, margins=True, margins_name="Total")
 ```
 
 ![](img/de9c69ed7e541115a4632c47ab2a73de.png)
 
-在这些跨选项卡特性中，我们可以传递多个列名来分组和分析数据。例如，如果我们想知道`Marital_status`如何分配`Payment_method`和`Employees_status`，那么我们将在`crosstab()`函数中传递这些列的名称，如下所示。
+在这些交叉表功能中，我们可以传递多个列名来分组和分析数据。例如，如果我们想知道 `Marital_status` 如何分配 `Payment_method` 和 `Employees_status`，那么我们将在 `crosstab()` 函数中传递这些列的名称，如下所示。
 
-```
+```python
 pd.crosstab(df.Marital_status, [df.Payment_method, df.Employees_status])
 ```
 
 ![](img/7f8ace79747440e7ebf9f06dacde6db0.png)
 
-## 6.数据可视化
+## 6. 数据可视化
 
-可视化是数据分析的关键。最流行的可视化 python 包是 matplotlib 和 seaborn，但有时熊猫对你来说会很方便。熊猫也很容易提供一些可视化的情节。对于基础分析部分，会比较好用。在这一节中，我们将探索一些不同类型的使用熊猫的情节。以下是情节。
+可视化是数据分析的关键。最流行的可视化 Python 包是 `matplotlib` 和 `seaborn`，但有时 `pandas` 对你来说会很方便。`pandas` 也很容易提供一些可视化的图表。对于基础分析部分，会比较实用。在这一节中，我们将探索一些不同类型的使用 `pandas` 的图表。以下是图表类型。
 
-## 6.1 线形图
+### 6.1 线形图
 
-线形图是所有图形图中最简单的。线形图用于跟踪连续时间内的变化，并将信息显示为一系列。折线图是比较多个变量和可视化单个和多个变量趋势的理想工具。
+线形图是所有图形中最简单的。线形图用于跟踪连续时间内的变化，并将信息显示为一系列点。折线图是比较多个变量和可视化单个及多个变量趋势的理想工具。
 
-为了在 pandas 中创建一个线图，我们使用`.plot()`两列的名称作为参数。例如，我们从一个虚拟数据集创建一个线图。
+为了在 `pandas` 中创建一个线图，我们使用 `.plot()` 方法，并传入两列的名称作为参数。例如，我们从一个虚拟数据集创建一个线图。
 
-```
+```python
 dict_line = {
     'year': [2016, 2017, 2018, 2019, 2020, 2021],
     'price': [200, 250, 260, 220, 280, 300]
 }
-df_line = pd.DataFrame(dict_line)# use plot() method on the dataframe
+df_line = pd.DataFrame(dict_line)
+
+# 在数据帧上使用 plot() 方法
 df_line.plot('year', 'price');
 ```
 
@@ -859,52 +933,54 @@ df_line.plot('year', 'price');
 
 上面的折线图显示了不同时间的价格。它显示了价格趋势。
 
-## 6.2 条形图
+### 6.2 条形图
 
-条形图也称为条形图，显示不同类别项目的定量或定性值。在条形图中，图数据以条形图的形式表示。条形的长度或高度用于表示每个项目的定量值。条形图可以水平或垂直绘制。为了创造这些情节，请看下面。
+条形图也称为柱状图，显示不同类别项目的定量或定性值。在条形图中，数据以条形图的形式表示。条形的长度或高度用于表示每个项目的定量值。条形图可以水平或垂直绘制。要创建这些图表，请看下面。
 
-**对于单杠:**
+**对于水平条形图：**
 
-```
+```python
 df['Employees_status'].value_counts().plot(kind='bar');
 ```
 
 ![](img/8e5b601e2b5c8685606c52fd7158c141.png)
 
-**对于竖条:**
+**对于垂直条形图：**
 
-```
+```python
 df['Employees_status'].value_counts().plot(kind='barh');
 ```
 
 ![](img/4c55112d98b8b1b569189348192eaafd.png)
 
-## 6.3 饼图
+### 6.3 饼图
 
-饼图也称为饼图。饼图是一个圆形图形，表示总值及其组成部分。圆的面积代表总值，圆的不同部分代表不同的部分。在该图中，数据以百分比表示。每个组成部分都表示为总值的百分比。
+饼图也称为圆形图。饼图是一个圆形图形，表示总值及其组成部分。圆的面积代表总值，圆的不同部分代表不同的部分。在该图中，数据以百分比表示。每个组成部分都表示为总值的百分比。
 
-以熊猫为创作派的情节。我们在数据框列或系列中使用`plot()`函数中的`kind=pie`。
+要在 `pandas` 中创建饼图，我们在数据框列或系列中使用 `plot()` 函数中的 `kind='pie'` 参数。
 
-```
+```python
 df['Segment'].value_counts().plot(
     kind='pie');
 ```
 
 ![](img/a433f24ed76ff0ddd43ad7c2bfc5d796.png)
 
-## 6.4 箱线图
+### 6.4 箱线图
 
-箱形图也称为箱须图。此图用于显示变量基于其四分位数的分布。箱形图显示一组数据的五个数字的汇总。五位数汇总是最小值、第一个四分位数、中值、第三个四分位数和最大值。识别异常值也将很受欢迎。
+箱形图也称为箱须图。此图用于显示变量基于其四分位数的分布。箱形图显示一组数据的五个数字的汇总。五位数汇总是最小值、第一个四分位数、中值、第三个四分位数和最大值。识别异常值也很常用。
 
-我们可以用一列或多列来绘制。对于多列，我们需要在`y`变量中传递列名作为列表。
+我们可以用一列或多列来绘制。对于多列，我们需要在 `y` 变量中传递列名作为列表。
 
-```
+```python
 df.plot(y=['Amount_spent'], kind='box');
 ```
 
 ![](img/6cef419ee647de69b4090109ae870945.png)
 
-在箱线图中，我们可以绘制出分类变量相对于数值变量的分布，并对它们进行比较。让我们用`Employees_status` 和`Amount_spent`列画熊猫`boxplot()`的方法:
+
+
+在箱线图中，我们可以绘制出分类变量相对于数值变量的分布，并对它们进行比较。让我们用`Employees_status`和`Amount_spent`列画熊猫`boxplot()`的方法：
 
 ```
 import matplotlib.pyplot as plt
@@ -965,17 +1041,17 @@ df.plot(
 
 如果您对本文有任何疑问或帮助，请随时通过 LinkedIn 联系我。如果你觉得这篇文章有帮助，那么请跟我来进一步学习。欢迎您的建议和反馈。感谢您阅读我的文章。有精彩的学习。
 
-*随时查看本教程的* [*GitHub*](https://github.com/norochalise/pandas-tutorial-article-2022) *回购。*
+随时查看本教程的[GitHub](https://github.com/norochalise/pandas-tutorial-article-2022)回购。
 
 ## 8.参考
 
-1.  [熊猫用户指南](https://pandas.pydata.org/docs/user_guide/index.html)
-2.  [熊猫 1.x 食谱](https://www.packtpub.com/product/pandas-1-x-cookbook-second-edition/9781839213106)
-3.  [数据争论研讨会](https://www.packtpub.com/product/the-data-wrangling-workshop-second-edition/9781839215001)
-4.  [用于数据分析的 Python](https://www.oreilly.com/library/view/python-for-data/9781449323592/)
-5.  [用 Python 进行数据分析:从零到熊猫——Jovian YouTube 频道](https://www.youtube.com/watch?v=BaV4PRXYNIY&list=PLyMom0n-MBrpzC91Uo560S4VbsiLYtCwo)
-6.  [熊猫最佳实践——数据学校 YouTube 频道](https://www.youtube.com/watch?v=hl-TGI4550M&list=PL5-da3qGB5IBITZj_dYSFqnd_15JgqwA6)
-7.  [熊猫教程——科里·斯查费 YouTube 频道](https://www.youtube.com/watch?v=ZyhVh-qRZPA&list=PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS)
-8.  [熊猫交叉表讲解](https://pbpython.com/pandas-crosstab.html)
+1. [熊猫用户指南](https://pandas.pydata.org/docs/user_guide/index.html)
+2. [熊猫 1.x 食谱](https://www.packtpub.com/product/pandas-1-x-cookbook-second-edition/9781839213106)
+3. [数据争论研讨会](https://www.packtpub.com/product/the-data-wrangling-workshop-second-edition/9781839215001)
+4. [用于数据分析的 Python](https://www.oreilly.com/library/view/python-for-data/9781449323592/)
+5. [用 Python 进行数据分析:从零到熊猫——Jovian YouTube 频道](https://www.youtube.com/watch?v=BaV4PRXYNIY&list=PLyMom0n-MBrpzC91Uo560S4VbsiLYtCwo)
+6. [熊猫最佳实践——数据学校 YouTube 频道](https://www.youtube.com/watch?v=hl-TGI4550M&list=PL5-da3qGB5IBITZj_dYSFqnd_15JgqwA6)
+7. [熊猫教程——科里·斯查费 YouTube 频道](https://www.youtube.com/watch?v=ZyhVh-qRZPA&list=PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS)
+8. [熊猫交叉表讲解](https://pbpython.com/pandas-crosstab.html)
 
-***跟我上*** [***中***](https://norochalise.medium.com/)*[***推特***](https://twitter.com/norochalise)***&***[***领英***](https://www.linkedin.com/in/norochalise/)*
+跟我上[中](https://norochalise.medium.com/)、[推特](https://twitter.com/norochalise)和[领英](https://www.linkedin.com/in/norochalise/)

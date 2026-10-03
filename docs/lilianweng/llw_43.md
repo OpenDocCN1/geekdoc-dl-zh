@@ -1,3 +1,5 @@
+
+
 # 如何解释机器学习模型的预测？
 
 > 原文：[`lilianweng.github.io/posts/2017-08-01-interpretation/`](https://lilianweng.github.io/posts/2017-08-01-interpretation/)
@@ -8,17 +10,14 @@
 
 想象以下情况：
 
-1.  金融行业受到严格监管，贷款发放机构法律要求做出公平决策，并解释他们的信用模型以提供拒绝贷款申请的原因。
-
-1.  医疗诊断模型对人类生命负责。我们如何能够有足够的信心按照黑匣子模型的指示来治疗患者？
-
-1.  在法庭上使用犯罪决策模型来预测再犯风险时，我们必须确保模型以公平、诚实和无歧视的方式运作。
-
-1.  如果自动驾驶汽车突然表现异常，而我们无法解释原因，我们是否会足够放心地在大规模的实际交通中使用这项技术？
+1. 金融行业受到严格监管，贷款发放机构法律要求做出公平决策，并解释他们的信用模型以提供拒绝贷款申请的原因。
+2. 医疗诊断模型对人类生命负责。我们如何能够有足够的信心按照黑匣子模型的指示来治疗患者？
+3. 在法庭上使用犯罪决策模型来预测再犯风险时，我们必须确保模型以公平、诚实和无歧视的方式运作。
+4. 如果自动驾驶汽车突然表现异常，而我们无法解释原因，我们是否会足够放心地在大规模的实际交通中使用这项技术？
 
 在[Affirm](https://www.affirm.com/)，我们每天发放数以万计的分期贷款，当模型拒绝某人的贷款申请时，我们的核保模型必须提供拒绝原因。这是我深入研究并撰写这篇文章的许多动机之一。模型可解释性是机器学习中的一个重要领域。这篇评论并不旨在详尽研究每一项研究，而是作为一个起点。
 
-* * *
+---
 
 # 可解释模型
 
@@ -32,13 +31,13 @@ Lipton (2017)在一篇理论评论论文中总结了可解释模型的特性，[
 
 $$ y = w_0 + w_1 x_1 + w_2 x_2 + … + w_n x_n $$
 
-系数描述了独立变量增加一个单位时响应的变化。除非特征已经标准化（查看 sklearn.preprocessing.[StandardScaler](http://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html#sklearn.preprocessing.StandardScaler)和[RobustScaler](http://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.RobustScaler.html#sklearn.preprocessing.RobustScaler)），否则不能直接比较这些系数，因为不同特征的一个单位可能指的是非常不同的事物。在没有标准化的情况下，乘积$w_i \dot x_i$可以用来量化一个特征对响应的贡献。
+系数描述了独立变量增加一个单位时响应的变化。除非特征已经标准化（查看 `sklearn.preprocessing.StandardScaler` 和 `RobustScaler`），否则不能直接比较这些系数，因为不同特征的一个单位可能指的是非常不同的事物。在没有标准化的情况下，乘积 `w_i * x_i` 可以用来量化一个特征对响应的贡献。
 
 ## 朴素贝叶斯
 
 朴素贝叶斯之所以被称为“朴素”，是因为它基于一个非常简化的假设，即特征彼此独立，并且每个特征对输出的贡献是独立的。
 
-给定一个特征向量$\mathbf{x} = [x_1, x_2, \dots, x_n]$和一个类别标签$c \in \{1, 2, \dots, C\}$，这个数据点属于这个类别的概率是：
+给定一个特征向量 `x = [x_1, x_2, ..., x_n]` 和一个类别标签 `c ∈ {1, 2, ..., C}`，这个数据点属于这个类别的概率是：
 
 $$ \begin{aligned} p(c | x_1, x_2, \dots, x_n) &\propto p(c, x_1, x_2, \dots, x_n)\\ &\propto p(c) p(x_1 | c) p(x_2 | c) \dots p(x_n | c)\\ &\propto p(c) \prod_{i=1}^n p(x_i | c). \end{aligned} $$
 
@@ -46,19 +45,17 @@ $$ \begin{aligned} p(c | x_1, x_2, \dots, x_n) &\propto p(c, x_1, x_2, \dots, x_
 
 $$ \hat{y} = \arg\max_{c \in 1, \dots, C} p(c) \prod_{i=1}^n p(x_i | c) $$
 
-因为模型在训练过程中学习了先验$p(x_i \vert c)$，所以通过后验$p(c \vert x_i) = p(c)p(x_i \vert c) / p(x_i)$可以轻松衡量单个特征值的贡献。
+因为模型在训练过程中学习了先验 `p(x_i | c)`，所以通过后验 `p(c | x_i) = p(c)p(x_i | c) / p(x_i)` 可以轻松衡量单个特征值的贡献。
 
 ## 决策树/决策列表
 
-决策列表是一组布尔函数，通常由`if... then... else...`的语法构建。if 条件包含涉及一个或多个特征和布尔输出的函数。决策列表具有良好的可解释性，并且可以在树结构中可视化。许多关于决策列表的研究都受到医疗应用的推动，其中可解释性几乎与模型本身一样重要。
+决策列表是一组布尔函数，通常由 `if... then... else...` 的语法构建。if 条件包含涉及一个或多个特征和布尔输出的函数。决策列表具有良好的可解释性，并且可以在树结构中可视化。许多关于决策列表的研究都受到医疗应用的推动，其中可解释性几乎与模型本身一样重要。
 
 下面简要描述了几种决策列表类型：
 
-+   [下降规则列表（FRL）](http://proceedings.mlr.press/v38/wang15a.pdf)（Wang 和 Rudin，2015）对特征值完全强制单调性。例如，在二元分类环境中，与每条规则相关的预测$Y=1$的概率随着在决策列表中向下移动而减少。
-
-+   [贝叶斯规则列表（BRL）](https://arxiv.org/abs/1511.01644)（Letham 等人，2015）是一个生成模型，可以产生可能的决策列表的后验分布。
-
-+   [可解释决策集（IDS）](https://cs.stanford.edu/people/jure/pubs/interpretable-kdd16.pdf)（Lakkaraju，Bach＆Leskovec，2016）是一个预测框架，用于创建一组分类规则。学习同时优化准确性和可解释性。IDS 与我稍后将描述的[BETA 方法](https://lilianweng.github.io/posts/2017-08-01-interpretation/#beta-black-box-explanation-through-transparent-approximations)密切相关，用于解释黑匣子模型。
++ [下降规则列表（FRL）](http://proceedings.mlr.press/v38/wang15a.pdf)（Wang 和 Rudin，2015）对特征值完全强制单调性。例如，在二元分类环境中，与每条规则相关的预测 `Y=1` 的概率随着在决策列表中向下移动而减少。
++ [贝叶斯规则列表（BRL）](https://arxiv.org/abs/1511.01644)（Letham 等人，2015）是一个生成模型，可以产生可能的决策列表的后验分布。
++ [可解释决策集（IDS）](https://cs.stanford.edu/people/jure/pubs/interpretable-kdd16.pdf)（Lakkaraju，Bach＆Leskovec，2016）是一个预测框架，用于创建一组分类规则。学习同时优化准确性和可解释性。IDS 与我稍后将描述的[BETA 方法](https://lilianweng.github.io/posts/2017-08-01-interpretation/#beta-black-box-explanation-through-transparent-approximations)密切相关，用于解释黑匣子模型。
 
 ## 随机森林
 
@@ -78,9 +75,8 @@ $$ \hat{y} = \arg\max_{c \in 1, \dots, C} p(c) \prod_{i=1}^n p(x_i | c) $$
 
 解释框架应该在两个目标之间取得平衡：
 
-+   **忠实度**：解释产生的预测应尽可能与原始模型一致。
-
-+   **可解释性**：解释应该足够简单以便人类理解。
++ **忠实度**：解释产生的预测应尽可能与原始模型一致。
++ **可解释性**：解释应该足够简单以便人类理解。
 
 > 附注：接下来的三种方法是为局部解释而设计的。
 
@@ -88,45 +84,45 @@ $$ \hat{y} = \arg\max_{c \in 1, \dots, C} p(c) \prod_{i=1}^n p(x_i | c) $$
 
 [Robnik-Sikonja 和 Kononenko (2008)](http://lkm.fri.uni-lj.si/rmarko/papers/RobnikSikonjaKononenko08-TKDE.pdf) 提出通过测量原始预测与省略一组特征后的预测之间的差异来解释模型对一个实例的预测。
 
-假设我们需要为一个分类模型 $f: \mathbf{X} \rightarrow \mathbf{Y}$ 生成解释。给定一个数据点 $x \in X$，其中包含属性 $A_i$ 的 $a$ 个单独值，$i = 1, \dots, a$，并且被标记为类别 $y \in Y$。*预测差异* 通过计算知道或不知道 $A_i$ 的情况下模型预测的概率之间的差异来量化：
+假设我们需要为一个分类模型 `f: X → Y` 生成解释。给定一个数据点 `x ∈ X`，其中包含属性 `A_i` 的 `a` 个单独值，`i = 1, ..., a`，并且被标记为类别 `y ∈ Y`。*预测差异* 通过计算知道或不知道 `A_i` 的情况下模型预测的概率之间的差异来量化：
 
 $$ \text{probDiff}_i (y | x) = p(y| x) - p(y | x \backslash A_i) $$
 
 （该论文还讨论了使用赔率比或基于熵的信息度量来量化预测差异。）
 
-**问题**：如果目标模型输出概率，那很好，获取 $ p(y \vert x) $ 就很简单。否则，模型预测必须经过适当的后建模校准来将预测分数转换为概率。这个校准层是另一个复杂的部分。
+**问题**：如果目标模型输出概率，那很好，获取 `p(y | x)` 就很简单。否则，模型预测必须经过适当的后建模校准来将预测分数转换为概率。这个校准层是另一个复杂的部分。
 
-**另一个问题**：如果我们通过用缺失值（如 `None`、`NaN` 等）替换 $A_i$ 来生成 $x \backslash A_i$，我们必须依赖模型的内部机制进行缺失值插补。一个用中位数替换这些缺失情况的模型应该与一个插入特殊占位符的模型产生非常不同的输出。论文中提出的一个解决方案是用该特征的所有可能值替换 $A_i$，然后根据每个值在数据中出现的可能性加权求和预测：
+**另一个问题**：如果我们通过用缺失值（如 `None`、`NaN` 等）替换 `A_i` 来生成 `x \ A_i`，我们必须依赖模型的内部机制进行缺失值插补。一个用中位数替换这些缺失情况的模型应该与一个插入特殊占位符的模型产生非常不同的输出。论文中提出的一个解决方案是用该特征的所有可能值替换 `A_i`，然后根据每个值在数据中出现的可能性加权求和预测：
 
 $$ \begin{aligned} p(y \vert x \backslash A_i) &= \sum_{s=1}^{m_i} p(A_i=a_s \vert x \backslash A_i) p(y \vert x \leftarrow A_i=a_s) \\ &\approx \sum_{s=1}^{m_i} p(A_i=a_s) p(y \vert x \leftarrow A_i=a_s) \end{aligned} $$
 
-其中 $p(y \vert x \leftarrow A_i=a_s)$ 是在特征向量 $x$ 中用值 $a_s$ 替换特征 $A_i$ 后获得标签 $y$ 的概率。训练集中有 $m_i$ 个唯一值的 $A_i$。
+其中 `p(y | x ← A_i=a_s)` 是在特征向量 `x` 中用值 `a_s` 替换特征 `A_i` 后获得标签 `y` 的概率。训练集中有 `m_i` 个唯一值的 `A_i`。
 
 借助省略已知特征时的预测差异度量，我们可以*分解*每个单独特征对预测的影响。
 
-![](img/2aea6e925fbd32649ca141dcf0c5abe9.png)
+![图 1](img/2aea6e925fbd32649ca141dcf0c5abe9.png)
 
-图 1. 对一个 SVM 模型进行解释，该模型预测了[Titanic 数据集](https://www.kaggle.com/c/titanic/data)中一个男性成年头等舱乘客的生存情况。信息差异与概率差异非常相似，但它衡量了在不知道$A\_i$的情况下找出$y$为真所需的信息量：$\text{infDiff}\_i (y|x) = \log\_2 p(y|x) - \log\_2 p(y|x \backslash A\_i)$。特定实例的解释用深色条形图表示。浅色阴影的半高条形图是给定属性值的平均正面和负面解释。在这种情况下，成为男性成年人使得生存的可能性非常小；舱位等级的影响不那么大。
+图 1. 对一个 SVM 模型进行解释，该模型预测了[Titanic 数据集](https://www.kaggle.com/c/titanic/data)中一个男性成年头等舱乘客的生存情况。信息差异与概率差异非常相似，但它衡量了在不知道 `A_i` 的情况下找出 `y` 为真所需的信息量：`infDiff_i (y|x) = log_2 p(y|x) - log_2 p(y|x \ A_i)`。特定实例的解释用深色条形图表示。浅色阴影的半高条形图是给定属性值的平均正面和负面解释。在这种情况下，成为男性成年人使得生存的可能性非常小；舱位等级的影响不那么大。
 
 ## 局部梯度解释向量
 
 这种方法（[Baehrens 等人，2010](http://www.jmlr.org/papers/volume11/baehrens10a/baehrens10a.pdf)）能够解释任意非线性分类算法所做的局部决策，使用表征数据点如何移动以改变其预测标签的局部梯度。
 
-假设我们有一个[贝叶斯分类器](https://en.wikipedia.org/wiki/Bayes_classifier)，它在数据集$X$上训练，并输出类标签$Y$上的概率，$p(Y=y \vert X=x)$。并且一个类标签$y$从类标签池$\{1, 2, \dots, C\}$中抽取。这个贝叶斯分类器构造如下：
+假设我们有一个[贝叶斯分类器](https://en.wikipedia.org/wiki/Bayes_classifier)，它在数据集 `X` 上训练，并输出类标签 `Y` 上的概率，`p(Y=y | X=x)`。并且一个类标签 `y` 从类标签池 `{1, 2, ..., C}` 中抽取。这个贝叶斯分类器构造如下：
 
 $$ f^{*}(x) = \arg \min_{c \in \{1, \dots, C\}} p(Y \neq c \vert X = x) $$
 
-*局部解释向量*被定义为在测试点$x = x_0$处的概率预测函数的导数。这个向量中的大数值突出显示了对模型决策有很大影响的特征；正号表示增加该特征会降低$x_0$被分配给$f^{*}(x_0)$的概率。
+*局部解释向量*被定义为在测试点 `x = x_0` 处的概率预测函数的导数。这个向量中的大数值突出显示了对模型决策有很大影响的特征；正号表示增加该特征会降低 `x_0` 被分配给 `f*(x_0)` 的概率。
 
-然而，这种方法要求模型输出为概率（类似于上面的[“预测分解”](https://lilianweng.github.io/posts/2017-08-01-interpretation/#prediction-decomposition)方法）。如果原始模型（标记为$f$）没有校准为产生概率怎么办？正如论文建议的，我们可以通过另一个分类器来近似$f$，使其形式类似于贝叶斯分类器$f^{*}$：
+然而，这种方法要求模型输出为概率（类似于上面的[“预测分解”](https://lilianweng.github.io/posts/2017-08-01-interpretation/#prediction-decomposition)方法）。如果原始模型（标记为 `f`）没有校准为产生概率怎么办？正如论文建议的，我们可以通过另一个分类器来近似 `f`，使其形式类似于贝叶斯分类器 `f*`：
 
 (1) 对训练数据应用[Parzen 窗口](https://en.wikipedia.org/?title=Parzen_window&redirect=no)来估计加权类密度：
 
 $$ \hat{p}_{\sigma}(x, y=c) = \frac{1}{n} \sum_{i \in I_c} k_{\sigma} (x - x_i) $$
 
-其中$I_c$是包含由模型$f$分配给类别$c$的数据点索引的索引集，$I_c = \{i \vert f(x_i) = c\}$。$k_{\sigma}$是一个核函数。高斯核是[许多候选中](https://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use)最受欢迎的一个。
+其中 `I_c` 是包含由模型 `f` 分配给类别 `c` 的数据点索引的索引集，`I_c = {i | f(x_i) = c}`。`k_σ` 是一个核函数。高斯核是[许多候选中](https://en.wikipedia.org/wiki/Kernel_(statistics)#Kernel_functions_in_common_use)最受欢迎的一个。
 
-(2) 然后，应用贝叶斯规则来近似所有类别的概率$p(Y=c \vert X=x)$：
+(2) 然后，应用贝叶斯规则来近似所有类别的概率 `p(Y=c | X=x)`：
 
 $$ \begin{aligned} \hat{p}_{\sigma}(y=c | x) &= \frac{\hat{p}_{\sigma}(x, y=c)}{\hat{p}_{\sigma}(x, y=c) + \hat{p}_{\sigma}(x, y \neq c)} \\ &\approx \frac{\sum_{i \in I_c} k_{\sigma} (x - x_i)}{\sum_i k_{\sigma} (x - x_i)} \end{aligned} $$
 
@@ -134,11 +130,11 @@ $$ \begin{aligned} \hat{p}_{\sigma}(y=c | x) &= \frac{\hat{p}_{\sigma}(x, y=c)}{
 
 $$ \hat{f}_{\sigma} = \arg\min_{c \in \{1, \dots, C\}} \hat{p}_{\sigma}(y \neq c \vert x) $$
 
-注意，我们可以使用原始模型 $f$ 生成标记数据，数量不受训练数据大小限制。超参数 $\sigma$ 被选择以优化 $\hat{f}_{\sigma}(x) = f(x)$ 达到高保真度的机会。
+注意，我们可以使用原始模型 `f` 生成标记数据，数量不受训练数据大小限制。超参数 `σ` 被选择以优化 `f_σ(x) = f(x)` 达到高保真度的机会。
 
-![](img/02dd527b0a113f55a4a29a5ef4b13797.png)
+![图 2](img/02dd527b0a113f55a4a29a5ef4b13797.png)
 
-图 2\. 展示了如何在简单对象分类中应用局部梯度解释向量与高斯过程分类器（GPC）。GPC 模型自然输出概率。 (a) 显示了训练点及其标签，红色（正 1）和蓝色（负-1）。 (b) 展示了正类别的概率函数。 (c-d) 显示了局部梯度和局部解释向量的方向。
+图 2. 展示了如何在简单对象分类中应用局部梯度解释向量与高斯过程分类器（GPC）。GPC 模型自然输出概率。 (a) 显示了训练点及其标签，红色（正 1）和蓝色（负-1）。 (b) 展示了正类别的概率函数。 (c-d) 显示了局部梯度和局部解释向量的方向。
 
 > 附注：正如您所见，上述两种方法都要求模型预测为概率。模型输出的校准增加了另一层复杂性。
 
@@ -146,25 +142,27 @@ $$ \hat{f}_{\sigma} = \arg\min_{c \in \{1, \dots, C\}} \hat{p}_{\sigma}(y \neq c
 
 [LIME](https://github.com/marcotcr/lime)，简称*局部可解释模型无关解释*，可以在我们感兴趣的预测周围局部近似黑盒模型（[Ribeiro, Singh, & Guestrin, 2016](https://arxiv.org/pdf/1602.04938.pdf)）。
 
-与上述相同，让我们将黑盒模型标记为 $f$。LIME 提出以下步骤：
+与上述相同，让我们将黑盒模型标记为 `f`。LIME 提出以下步骤：
 
-(1) 将数据集转换为可解释数据表示：$x \Rightarrow x_b$。
+(1) 将数据集转换为可解释数据表示：`x → x_b`。
 
-+   文本分类器：指示单词存在或不存在的二进制向量
++ 文本分类器：指示单词存在或不存在的二进制向量
++ 图像分类器：指示相似像素块（超像素）存在或不存在的二进制向量。
 
-+   图像分类器：指示相似像素块（超像素）存在或不存在的二进制向量。
+![图 3](img/0e1ff3df3c9cb3f04ce02a478706c378.png)
 
-![](img/0e1ff3df3c9cb3f04ce02a478706c378.png)
+图 3. 将图像转换为可解释数据表示的示例。 (图片来源: [www.oreilly.com/learning/introduction-to-local-interpretable-model-agnostic-explanations-lime](https://www.oreilly.com/learning/introduction-to-local-interpretable-model-agnostic-explanations-lime))
 
-图 3\. 将图像转换为可解释数据表示的示例。 (图片来源: [www.oreilly.com/learning/introduction-to-local-interpretable-model-agnostic-explanations-lime](https://www.oreilly.com/learning/introduction-to-local-interpretable-model-agnostic-explanations-lime))
+(2) 给定一个预测 `f(x)`，对应的可解释数据表示为 `x_b`，让我们围绕 `x_b` 采样实例，通过均匀随机抽取 `x_b` 的非零元素，抽取次数也是均匀抽样的。这个过程生成了一个扰动样本 `z_b`，其中包含 `x_b` 的非零元素的一部分。
 
-(2) 给定一个预测 $f(x)$，对应的可解释数据表示为 $x_b$，让我们围绕 $x_b$ 采样实例，通过均匀随机抽取 $x_b$ 的非零元素，抽取次数也是均匀抽样的。这个过程生成了一个扰动样本 $z_b$，其中包含 $x_b$ 的非零元素的一部分。
+然后我们将 `z_b` 恢复回原始输入 `z`，通过目标模型得到一个预测分数 `f(z)`。
 
-然后我们将 $z_b$ 恢复回原始输入 $z$，通过目标模型得到一个预测分数 $f(z)$。
+使用许多这样的采样数据点 `z_b ∈ Z_b` 及其模型预测，我们可以学习一个解释模型（例如以回归形式简单表示），具有本地的准确性。根据它们与 `x_b` 的接近程度，采样数据点被赋予不同的权重。该论文使用了一个 lasso 回归与预处理，事先选择了前 k 个最显著的特征，称为“K-LASSO”。
 
-使用许多这样的采样数据点 $z_b \in \mathcal{Z}_b$ 及其模型预测，我们可以学习一个解释模型（例如以回归形式简单表示），具有本地的准确性。根据它们与 $x_b$ 的接近程度，采样数据点被赋予不同的权重。该论文使用了一个 lasso 回归与预处理，事先选择了前 k 个最显著的特征，称为“K-LASSO”。
+![图 4](img/f20adc815da97a853a43ebe1a853fed2.png)
 
-![](img/f20adc815da97a853a43ebe1a853fed2.png)
+
+
 
 图 4\. 粉色和蓝色区域是黑盒模型 $f$ 预测的两个类别，大红色十字是要解释的点，其他小十字（被 $f$ 预测为粉色）和点（被 $f$ 预测为蓝色）是采样数据点。即使模型可能非常复杂，我们仍然能够学习一个简单的本地解释模型，如灰色虚线所示。（图片来源：[homes.cs.washington.edu/~marcotcr/blog/lime](https://homes.cs.washington.edu/~marcotcr/blog/lime/)）
 

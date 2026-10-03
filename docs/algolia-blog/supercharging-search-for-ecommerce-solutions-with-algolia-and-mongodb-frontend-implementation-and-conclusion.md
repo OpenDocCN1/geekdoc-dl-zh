@@ -1,3 +1,5 @@
+
+
 # Algolia+MongoDB–第 4 部分:前端实现和结论
 
 > 原文：<https://www.algolia.com/blog/engineering/supercharging-search-for-ecommerce-solutions-with-algolia-and-mongodb-frontend-implementation-and-conclusion/>
@@ -16,7 +18,7 @@
 
 在这篇文章中，我将实现使用我们在本系列第 3 部分中创建的 Algolia 索引的前端。创建的 web 应用程序在这里可用:[https://algolia-listings.starschema.com/](https://algolia-listings.starschema.com/)。默认情况下，您可以使用我们的示例数据来尝试它，但是如果您一直遵循并尝试我们在上一篇文章中使用的格式，您可以连接自己的索引！应用程序的代码可在 GitHub 的 [上](https://github.com/algolia-samples/algolia-mongodb)[获得。在](https://stackblitz.com/github/serionist/algolia-mongodb-frontend/tree/master?file=src%2Falgolia.js) [StackBlitz](https://stackblitz.com/github/algolia-samples/algolia-mongodb/tree/main/search-web-application?file=src%2Falgolia.js) 上举办了一场公开演示。
 
-## [](#step-0-planning)第 0 步。规划
+## 第 0 步。规划
 
 我们现有的面向消费者的应用程序的前端是用 jQuery 和普通 JavaScript 编写的，所以我需要确保我正在开发的 Algolia 示例应用程序与这些技术兼容。幸运的是，Algolia 的 [InstantSearch.js](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/) 无需任何定制就可以与 vanilla 前端兼容，所以我可以使用 Algolia 文档中的默认示例实现。在开始之前，我画了一个我想用 Algolia 搜索 UI 创建的快速草图。我将我们现有的搜索页面作为基线，并添加了一些我们目前缺少的额外功能:
 
@@ -28,7 +30,7 @@
 
 ![Demo application screenshot](img/03829ad31da68507546e577f7fac3e8b.png)
 
-## [](#step-1-modify-html-and-css)第一步。修改 HTML 和 CSS
+## 第一步。修改 HTML 和 CSS
 
 首先，我必须改变与项目一起创建的生成的`index.html`文件的布局。这是因为我希望有一个不同于 Algolia 最初根据我的 UI 计划为我创建的搜索布局。经过几次迭代，我实际上偏离了我最初的计划:我在过滤器部分的顶部添加了一个 Clear Refinements 按钮，取消了分页，因为我意识到 Algolia 支持[无限滚动](https://www.algolia.com/doc/guides/building-search-ui/ui-and-ux-patterns/infinite-scroll/js/)，我决定实现 [GeoSearch](https://www.algolia.com/doc/guides/building-search-ui/ui-and-ux-patterns/geo-search/js/) (这样我们的最终用户除了文本之外还可以通过位置进行搜索)。我更新的特定于 Algolia 的 HTML 和 CSS 如下所示:
 
@@ -123,7 +125,7 @@ Algolia 的 InstantSearch.js 能够自动创建自己的控件，所以我只需
 } 
 ```
 
-## [](#step-2-initialize-algolia-instantsearch-js)第二步。初始化 Algolia 即时搜索. js
+## 第二步。初始化 Algolia 即时搜索. js
 
 接下来，我初始化了 Algolia JS 引擎，它将查询我的索引并显示结果。
 
@@ -142,7 +144,7 @@ const search = instantsearch({
 }); 
 ```
 
-## [](#step-3-add-widgets)第三步。添加小部件
+## 第三步。添加小部件
 
 Algolia 已经将他们的前端功能设计成了“widgets”，即你可以动态合并空的 HTML 节点的 UI 组件。Algolia 使用这些来添加搜索框、过滤和分面界面、无限滚动和许多其他功能。我们可以通过调用`addWidgets`来添加小部件，并以数组的形式提供所需的小部件。
 
@@ -245,143 +247,150 @@ search.addWidgets([
  }) 
     ```
 
-7.  [列表价格和清洁费的范围滑块](https://www.algolia.com/doc/api-reference/widgets/range-slider/js/)。最初，我想将文本输入限制在某个范围内，但是我发现滑块使用起来更直观。
 
-    ```
-    instantsearch.widgets.rangeSlider({
- 	container: '#price',
- 	attribute: 'price',
- 	precision: 10
- }),
- instantsearch.widgets.rangeSlider({
- 	container: '#cleaning-fee',
- 	attribute: 'cleaning_fee',
- 	precision: 5
- }) 
-    ```
 
-8.  [地图小工具](https://www.algolia.com/doc/api-reference/widgets/geo-search/js/+)用于在世界地图上显示结果。我还为地图上的标记添加了一个 click 事件，稍后我将实现该事件来滚动到被单击的列表的详细信息。
 
-    ```
-    instantsearch.widgets.geoSearch({
- 	container: '#geo-search',
- 	googleReference: window.google,
- 	initialPosition: {
- 		lat: 48.864716,
- 		lng: 2.349014,
- 	},
- 	initialZoom: 10,
- 	builtInMarker: {
- 		createOptions(item) {
- 			return {
- 				title: item.name,
- 			};
- 		},
- 		events: {
- 			click({
- 				event,
- 				item,
- 				marker,
- 				map
- 			}) {
- 				// to be implemented later
- 			},
- 		},
- 	},
- }) 
-    ```
+7. [列表价格和清洁费的范围滑块](https://www.algolia.com/doc/api-reference/widgets/range-slider/js/)。最初，我想将文本输入限制在某个范围内，但是我发现滑块使用起来更直观。
 
-9.  I also added a custom connector for [infinite hits](https://www.algolia.com/doc/api-reference/widgets/infinite-hits/js/#full-example). Custom connectors let you hijack the functionality of a widget but provide your own HTML, so it’s entirely customizable and dynamic. The reason that I went this route is that Algolia didn’t provide an existing widget to show the result information exactly the way I wanted to due to the layout of our existing search page. Essentially, I give the array of widgets my own custom widget name like this:
+```
+instantsearch.widgets.rangeSlider({
+	container: '#price',
+	attribute: 'price',
+	precision: 10
+}),
+instantsearch.widgets.rangeSlider({
+	container: '#cleaning-fee',
+	attribute: 'cleaning_fee',
+	precision: 5
+})
+```
 
-    ```
-    customInfiniteHits({}) 
-    ```
+8. [地图小工具](https://www.algolia.com/doc/api-reference/widgets/geo-search/js/+)用于在世界地图上显示结果。我还为地图上的标记添加了一个 `click` 事件，稍后我将实现该事件来滚动到被单击的列表的详细信息。
 
-    然后，在小部件数组之外，我创建了一个自定义函数，当点击次数发生变化时运行该函数，并为点击列表返回新的 HTML。我将它配置为在当前地理搜索没有搜索结果或根本没有搜索结果时拥有定制的视图。当有结果时，它显示结果计数，并允许用户请求将下一页结果附加到当前页的底部。
+```
+instantsearch.widgets.geoSearch({
+	container: '#geo-search',
+	googleReference: window.google,
+	initialPosition: {
+		lat: 48.864716,
+		lng: 2.349014,
+	},
+	initialZoom: 10,
+	builtInMarker: {
+		createOptions(item) {
+			return {
+				title: item.name,
+			};
+		},
+		events: {
+			click({
+				event,
+				item,
+				marker,
+				map
+			}) {
+				// to be implemented later
+			},
+		},
+	},
+})
+```
 
-    ```
-    // Define custom logic that runs when the results changed.
-    // This will call a function that displays the total result count and allows the user to Load more or clear filters if needed.
-    // The hitsChanged method is defined below to keep the initialization code clean.
-    // Documentation: <https://www.algolia.com/doc/api-reference/widgets/infinite-hits/js/>
-    const renderInfiniteHits = hitsChanged;
-    const customInfiniteHits = instantsearch.connectors.connectInfiniteHits(
-    	renderInfiniteHits
-    );
-    // This function is called every time the search results change
-    // It checks how many results there are in total and either:
-    // - displays a 'No results found' message to the user along with the possibility to Clear Filters. It also hides the result container and possibly the map too
-    // - displays information about how many total results there are, and how many are currently displayed. It also allows the users to click a 'Load more' button on the top of the page.
-    function hitsChanged(renderOptions) {
-    	// if this is an initial render and we got no results object, skip
-    	if (!renderOptions.results) {
-    		return;
-    	}
-    	// get the reference for the Result Count elements on the UI (its text and link as well)
-    	const resultCountElement = document.getElementById('result-count');
-    	const textEl = resultCountElement.querySelector('span');
-    	const linkEl = resultCountElement.querySelector('a');
-    	// check if we have any results
-    	const hasHits = renderOptions.results.nbHits !== 0;
-    	// check if we have any search query
-    	const hasQuery = !!renderOptions.results.query;
-    	// check if we have any geo bounding box (query made on map)
-    	const hasGeoQuery = !!renderOptions.results._state.insideBoundingBox;
-    	// We show/hide result Details depending if we have results or not
-    	document.getElementById('details-display').style.display = hasHits ? 'block' : 'none';
-    	// We hide the Map display if we have no results AND there was no map query applied (so the query can be undone)
-    	document.getElementById('map-display').style.display = hasHits || hasGeoQuery ? 'block' : 'none';
-    	// Update the Result count container to display information about results
-    	if (hasHits) {
-    		// if there are any results
-    		if (renderOptions.isLastPage) {
-    			// if we are on last page, show text and a link to clear filters
-    			textEl.innerText = `Showing all ${renderOptions.hits.length} results`;
-    			linkEl.style.display = 'none';
-    			linkEl.innerText = 'Clear all filters';
-    			linkEl.href = '.';
-    			linkEl.style.display = 'inline';
-    			linkEl.onclick = null;
-    		} else {
-    			// if we are not on last page, show text and link to load more items
-    			textEl.innerText = `Showing top ${renderOptions.hits.length} results of ${renderOptions.results.nbHits}`;
-    			linkEl.href = '';
-    			linkEl.innerText = 'Load more';
-    			linkEl.style.display = 'inline';
-    			linkEl.href = "#";
-    			linkEl.onclick = () => {
-    				renderOptions.showMore();
-    				return false;
-    			};
-    		}
-    	} else {
-    		// if we have no results, construct message
-    		let statusMessage = 'No results have been found';
-    		if (hasQuery) {
-    			statusMessage += ` for '${renderOptions.results.query}'`;
-    		}
-    		if (hasGeoQuery) {
-    			statusMessage += ' in selected map area';
-    		}
-    		// show message and link to clear filters
-    		textEl.innerText = statusMessage
-    		linkEl.innerText = 'Clear all filters';
-    		linkEl.href = '.';
-    		linkEl.style.display = 'inline';
-    		linkEl.onclick = null;
-    	}
-    } 
-    ```
+9. 我还为[无限点击](https://www.algolia.com/doc/api-reference/widgets/infinite-hits/js/#full-example)添加了一个自定义连接器。自定义连接器允许你劫持小部件的功能，但提供你自己的 HTML，因此它是完全可定制和动态的。我选择这条路线是因为 Algolia 没有提供现成的小部件来按照我想要的方式显示结果信息，这受限于我们现有搜索页面的布局。本质上，我像这样给小部件数组赋予我自己的自定义小部件名称：
 
-添加我的小部件后，UI 如下所示:
+```
+customInfiniteHits({})
+```
+
+然后，在小部件数组之外，我创建了一个自定义函数，当点击次数发生变化时运行该函数，并为点击列表返回新的 HTML。我将它配置为在当前地理搜索没有搜索结果或根本没有搜索结果时拥有定制的视图。当有结果时，它显示结果计数，并允许用户请求将下一页结果附加到当前页的底部。
+
+```
+// Define custom logic that runs when the results changed.
+// This will call a function that displays the total result count and allows the user to Load more or clear filters if needed.
+// The hitsChanged method is defined below to keep the initialization code clean.
+// Documentation: <https://www.algolia.com/doc/api-reference/widgets/infinite-hits/js/>
+const renderInfiniteHits = hitsChanged;
+const customInfiniteHits = instantsearch.connectors.connectInfiniteHits(
+	renderInfiniteHits
+);
+// This function is called every time the search results change
+// It checks how many results there are in total and either:
+// - displays a 'No results found' message to the user along with the possibility to Clear Filters. It also hides the result container and possibly the map too
+// - displays information about how many total results there are, and how many are currently displayed. It also allows the users to click a 'Load more' button on the top of the page.
+function hitsChanged(renderOptions) {
+	// if this is an initial render and we got no results object, skip
+	if (!renderOptions.results) {
+		return;
+	}
+	// get the reference for the Result Count elements on the UI (its text and link as well)
+	const resultCountElement = document.getElementById('result-count');
+	const textEl = resultCountElement.querySelector('span');
+	const linkEl = resultCountElement.querySelector('a');
+	// check if we have any results
+	const hasHits = renderOptions.results.nbHits !== 0;
+	// check if we have any search query
+	const hasQuery = !!renderOptions.results.query;
+	// check if we have any geo bounding box (query made on map)
+	const hasGeoQuery = !!renderOptions.results._state.insideBoundingBox;
+	// We show/hide result Details depending if we have results or not
+	document.getElementById('details-display').style.display = hasHits ? 'block' : 'none';
+	// We hide the Map display if we have no results AND there was no map query applied (so the query can be undone)
+	document.getElementById('map-display').style.display = hasHits || hasGeoQuery ? 'block' : 'none';
+	// Update the Result count container to display information about results
+	if (hasHits) {
+		// if there are any results
+		if (renderOptions.isLastPage) {
+			// if we are on last page, show text and a link to clear filters
+			textEl.innerText = `Showing all ${renderOptions.hits.length} results`;
+			linkEl.style.display = 'none';
+			linkEl.innerText = 'Clear all filters';
+			linkEl.href = '.';
+			linkEl.style.display = 'inline';
+			linkEl.onclick = null;
+		} else {
+			// if we are not on last page, show text and link to load more items
+			textEl.innerText = `Showing top ${renderOptions.hits.length} results of ${renderOptions.results.nbHits}`;
+			linkEl.href = '';
+			linkEl.innerText = 'Load more';
+			linkEl.style.display = 'inline';
+			linkEl.href = "#";
+			linkEl.onclick = () => {
+				renderOptions.showMore();
+				return false;
+			};
+		}
+	} else {
+		// if we have no results, construct message
+		let statusMessage = 'No results have been found';
+		if (hasQuery) {
+			statusMessage += ` for '${renderOptions.results.query}'`;
+		}
+		if (hasGeoQuery) {
+			statusMessage += ' in selected map area';
+		}
+		// show message and link to clear filters
+		textEl.innerText = statusMessage
+		linkEl.innerText = 'Clear all filters';
+		linkEl.href = '.';
+		linkEl.style.display = 'inline';
+		linkEl.onclick = null;
+	}
+}
+```
+
+添加我的小部件后，UI 如下所示：
 
 ![Demo application UI with new widgets](img/7ec9b75eb884f09a1d0fd5ae1d1448bc.png)
 
-## [](#step-4-modify-the-item-template)第四步。修改项目模板
+## 第四步。修改项目模板
 
-在添加小部件时，我将搜索结果模板留空，因此项目细节还没有正确显示。我将`InfiniteHits`小部件配置更改为:
+在添加小部件时，我将搜索结果模板留空，因此项目细节还没有正确显示。我将`InfiniteHits`小部件配置更改为：
 
-```
+
+
+`instantsearch.widgets.infiniteHits({...})` 是使用 Algolia InstantSearch.js 框架实现无限滚动搜索结果的核心代码。以下是对该代码块的详细解析：
+
+```javascript
 instantsearch.widgets.infiniteHits({
   container: '#hits',
   templates: {
@@ -518,7 +527,7 @@ instantsearch.widgets.infiniteHits({
 
 Algolia 项目模板使用 [Mustache](https://mustache.github.io/mustache.5.html) 添加变量。在创建索引时将变量添加为`attributesToRetrieve`很重要，这样当 Algolia 构建项目的 HTML 时，它们就会出现在代码中。我还添加了以下 CSS 来正确显示项目:
 
-```
+```css
 article {
     display: grid;
     width: 100%;
@@ -610,7 +619,7 @@ article .properties .value {
 
 ![Demo application UI final search results](img/3f11acbe6c0783a58bc7e00e396682a3.png)
 
-## [](#lessons-learned)吸取教训
+## 吸取教训
 
 总的来说，我发现 Algolia InstantSearch.js 框架为在 web 应用程序中创建自己的搜索界面提供了一种非常灵活的方式。UI 构建感觉很流畅，小部件系统是一个非常好的工具，可以非常快速地构建好看的界面。使用定制连接器，我还意识到 Algolia 也可以适应更复杂的用例，这需要更定制的方法。生成的 HTML 可以很容易地进行样式化，看起来与原型大不相同。
 
@@ -620,16 +629,22 @@ article .properties .value {
 
 [![](img/7665551c18b687f25dcadc15cb213b7d.png)](https://www.algolia.com/developers/code-exchange/backend-tools/integrate-mongo-db-with-algolia/)
 
-## [](#overall-conclusion)总体结论
+## 总体结论
 
 在概念验证过程中，我发现:
 
 *   Algolia 的搜索速度和准确性超过了我迄今为止见过的任何现有的解决方案。
+
 *   Algolia 索引结构简单，不需要深入的技术知识。
+
 *   搜索优先级、排名、地理搜索和其他属性都是可定制的，不需要大量的维护。
+
 *   Algolia 搜索索引无缝集成到我们现有的数据管道中。它还公开了一个很棒的 Python API，因此脚本可以由我们热爱 Python 的数据工程师编写和维护。
+
 *   Algolia 前端 SDK 是有据可查的。我向我们的一些前端开发人员展示了我的应用程序，在检查了代码之后，他们对自己使用 InstantSearch.js 感到非常兴奋。
+
 *   由于 Algolia 是云托管的，这让我们的基础设施团队很高兴，因为没有必要在我们的环境中引入另一个系统。它可以自动扩展，并且提供的 SLA 符合我们的要求。
+
 *   我们根本不需要修改我们的应用程序后端，这为我们节省了大量的时间和成本。
 
 基于这些发现，我肯定会向我的团队推荐我们在生产中使用 Algolia。

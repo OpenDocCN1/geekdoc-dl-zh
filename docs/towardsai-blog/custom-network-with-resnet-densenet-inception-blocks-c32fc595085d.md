@@ -1,3 +1,4 @@
+
 # 带有 Resnet、Densenet、Inception 模块的自定义网络
 
 > 原文：<https://pub.towardsai.net/custom-network-with-resnet-densenet-inception-blocks-c32fc595085d?source=collection_archive---------1----------------------->
@@ -12,20 +13,20 @@
 
 # 目录
 
-1.  **安装**
-2.  **加载数据**
-3.  **创建并调试网络**
-4.  **列车**
+1. **安装**
+2. **加载数据**
+3. **创建并调试网络**
+4. **列车**
 
-# **安装**
+# 安装
 
 安装 Monk，一个低代码深度学习工具，也是计算机视觉的统一包装器。
 
 ```
-$git clone [https://github.com/Tessellate-Imaging/monk_v1.git](https://github.com/Tessellate-Imaging/monk_v1.git)#Select the requirements file as per OS and CUDA version$cd monk_v1/installation/Linux && pip install -r requirements_cu9.txt
+$git clone https://github.com/Tessellate-Imaging/monk_v1.git#Select the requirements file as per OS and CUDA version$cd monk_v1/installation/Linux && pip install -r requirements_cu9.txt
 ```
 
-# **加载数据**
+# 加载数据
 
 这里我们使用的是[斯坦福狗分类数据集](https://www.kaggle.com/jessicali9530/stanford-dogs-dataset)。
 
@@ -33,9 +34,9 @@ $git clone [https://github.com/Tessellate-Imaging/monk_v1.git](https://github.co
 $! wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id=1b4tC_Pl1O80of7U-PJ7VExmszzSX3ZEM' -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/**\1\n**/p')&id=1b4tC_Pl1O80of7U-PJ7VExmszzSX3ZEM" -O dogs-species-dataset.zip && rm -rf /tmp/cookies.txt
 ```
 
-# **创建并调试网络**
+# 创建并调试网络
 
-这里我们创建一个网络，并追加 resnet_v1_block 和 resnet_v2_block。
+这里我们创建一个网络，并追加 `resnet_v1_block` 和 `resnet_v2_block`。
 
 **调试定制模型**
 
@@ -47,7 +48,7 @@ $ gtf.debug_custom_model_design(network);
 
 从下往上看
 
-接下来，我们将追加 resnet _ v1 _ 瓶颈 _ 块和 resnet _ v2 _ 瓶颈 _ 块
+接下来，我们将追加 `resnet_v1_bottleneck_block` 和 `resnet_v2_bottleneck_block`。
 
 **调试定制模型**
 
@@ -59,7 +60,7 @@ $ gtf.debug_custom_model_design(network);
 
 从下往上看
 
-这里我们将追加 densenet_block，inception_a_block 和 inception_c_block。
+这里我们将追加 `densenet_block`、`inception_a_block` 和 `inception_c_block`。
 
 **调试定制模型**
 
@@ -71,7 +72,7 @@ $ gtf.debug_custom_model_design(network);
 
 从下往上看
 
-我们展平，添加一个完全连接的层，然后是一个完全连接的层，其中神经元(单元)的数量=自定义数据集中的类的数量。
+我们展平，添加一个完全连接的层，然后是一个完全连接的层，其中神经元（单元）的数量 = 自定义数据集中的类的数量。
 
 **调试定制模型**
 
@@ -87,7 +88,7 @@ $ gtf.debug_custom_model_design(network);
 
 ![](img/02205cdfba57c38044faf66a1f6cedaa.png)
 
-# **列车**
+# 列车
 
 *设置时期、优化器、损耗和学习率调度程序。*
 
@@ -97,7 +98,7 @@ $ gtf.debug_custom_model_design(network);
 
 我对计算机视觉和深度学习充满热情。我是 [Monk](https://github.com/Tessellate-Imaging/Monk_Object_Detection) 库的开源贡献者。
 
-你也可以在以下网址看到我的其他作品:
+你也可以在以下网址看到我的其他作品：
 
 [](https://medium.com/@akulahemanth) [## 阿库拉·赫曼思·库马尔培养基
 

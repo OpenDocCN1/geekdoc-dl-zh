@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:24
-
--->
 
 # The case of the Hash Array Mapped Trie : ezyang’s blog
 
@@ -47,7 +40,6 @@ date: 2024-07-01 18:18:24
 128K     .190s       .173s                  .166s
 256K     .439s       .376s                  .483s
 512K    1.047s      1.107s                 1.113s
-
 ```
 
 然而，令人困惑的是，我重新实现的 [HAMT 的 Haskell 版本](http://github.com/ezyang/hamt) 表现极差，即使在我用位操作技巧、GHC 的装箱和解箱折腾了自己之后，也比原版慢了三到四倍。然后，我有了一个顿悟：
@@ -66,7 +58,6 @@ public static PersistentHashMap create(List init){
     return (PersistentHashMap) ret.persistent();
   }
 }
-
 ```
 
 Hickey 可能是个棘手的家伙：他正在使用变异（请注意 `asTransient` 调用），以优化 `(apply hash-map ...)` 的调用！稍作调整后强制使用函数接口，Voila：
@@ -76,7 +67,6 @@ Hickey 可能是个棘手的家伙：他正在使用变异（请注意 `asTransi
 128K    0.56s       0.33s
 256K    1.20s       0.84s
 512K    2.62s       2.80s
-
 ```
 
 更加可比的性能（如果您仔细观察 JVM 的数字，它们从与 Haskell 大致相同的速度开始，然后随着 HotSpot 的启动而加快。）
@@ -114,7 +104,6 @@ Hickey 可能是个棘手的家伙：他正在使用变异（请注意 `asTransi
   (let [i (* 1000 (int (Math/pow 2 n)))]
     (println " I = " i)
     (main i)))
-
 ```
 
 这里是强制使用函数接口的备选主要定义：
@@ -128,5 +117,4 @@ Hickey 可能是个棘手的家伙：他正在使用变异（请注意 `asTransi
          (reduce (fn [s k] (+ s (m k 0)))
            0
            (take i (drop (/ i 2) vals))))))))
-
 ```

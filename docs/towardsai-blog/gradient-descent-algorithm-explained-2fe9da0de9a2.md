@@ -1,3 +1,5 @@
+
+
 # 梯度下降算法讲解
 
 > 原文：<https://pub.towardsai.net/gradient-descent-algorithm-explained-2fe9da0de9a2?source=collection_archive---------0----------------------->
@@ -344,3 +346,4 @@
 **你现在明白这个概念了吗？请写回信让我知道。如果你喜欢这篇文章，然后点击拍手图标。**
 
 ***如果您有任何其他困惑，请随时联系我。***[**shuklapratik22@gmail.com**](http://shuklapratik22@gmail.com)
+

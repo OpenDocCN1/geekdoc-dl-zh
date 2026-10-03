@@ -1,8 +1,9 @@
+
 # 湖屋和数据湖的演变
 
 > 原文：<https://pub.towardsai.net/lakehouse-and-the-evolution-of-data-lake-762cf81d0fa1?source=collection_archive---------0----------------------->
 
-## [数据工程](https://towardsai.net/p/category/data-engineering)
+## 数据工程
 
 ## 简化数据基础架构并加速创新
 
@@ -14,7 +15,7 @@
 
 ![](img/1b0da8b19b8ca12c8743fc0e50532a58.png)
 
-图片由[https://www.pickpik.com/](https://www.pickpik.com/)
+图片由 <https://www.pickpik.com/> 提供
 
 在我们深入了解什么是 Lakehouse 以及如何从中受益之前，让我们先快速了解一下目前广泛使用的两种数据管理范例。
 
@@ -34,7 +35,7 @@
 
 图片来自作者
 
-# 莱克豪斯:两个世界中最好的
+# 莱克豪斯：两个世界中最好的
 
 像任何新兴技术一样，数据湖开始暴露出它的一些弱点。数据库的一些关键功能缺失，不支持事务，难以实施数据质量，并且它依赖于**最终一致性**模型而不是**强一致性**模型。
 
@@ -46,15 +47,15 @@ Lakehouse 的主要目标是将数据仓库的关键特性引入数据湖模型�
 
 Delta Lake 是一个开源框架，其功能是作为 Apache Spark 和其他大数据平台的存储层。它是由 Databricks 开发的，已被阿里巴巴、迈克菲、尼尔森、Tableau、Talend 和易贝等公司采用。
 
-三角洲湖给湖边小屋带来酸交易的支持。它保证了存储系统的原子性和持久性。
+三角洲湖给湖边小屋酸交易的支持。它保证了存储系统的原子性和持久性。
 
-> 在计算机科学中， **ACID** (原子性、一致性、隔离性、持久性)是数据库**事务**的一组属性，旨在保证数据有效性，而不管错误、电源故障和其他灾难。— [维基百科](https://en.wikipedia.org/wiki/ACID)
+> 在计算机科学中，**ACID**（原子性、一致性、隔离性、持久性）是数据库**事务**的一组属性，旨在保证数据有效性，而不管错误、电源故障和其他灾难。— [维基百科](https://en.wikipedia.org/wiki/ACID)
 
-具体来说，Delta Lake 通过[日志存储 API](https://github.com/delta-io/delta/blob/master/src/main/scala/org/apache/spark/sql/delta/storage/LogStore.scala) 执行事务操作，而不是直接访问存储系统，以便对存储系统实施三个因素:
+具体来说，Delta Lake 通过[日志存储 API](https://github.com/delta-io/delta/blob/master/src/main/scala/org/apache/spark/sql/delta/storage/LogStore.scala) 执行事务操作，而不是直接访问存储系统，以便对存储系统实施三个因素：
 
-*   **原子可见性:**确保文件整体可见或者完全不可见。
-*   **互斥:**确保只有一个写入者能够在最终目的地创建或重命名文件。
-*   **一致列表:**确保一旦一个文件被写入一个目录，该目录的所有未来列表必须返回该文件。
+*   **原子可见性：**确保文件整体可见或者完全不可见。
+*   **互斥：**确保只有一个写入者能够在最终目的地创建或重命名文件。
+*   **一致列表：**确保一旦一个文件被写入一个目录，该目录的所有未来列表必须返回该文件。
 
 # 支持的存储系统
 
@@ -62,23 +63,23 @@ Delta Lake 为 HDFS、亚马逊 S3 和 Azure 存储服务内置了 [**LogStore**
 
 # 集成
 
-您可以从 Apache Spark 和其他数据处理系统访问增量表。使用*清单文件支持从外部表中读取。*在这个文件中，有一个为查询一个表而读取的数据文件列表。
+您可以从 Apache Spark 和其他数据处理系统访问增量表。使用*清单文件*支持从外部表中读取。在这个文件中，有一个为查询一个表而读取的数据文件列表。
 
-以下是当前可用的集成列表:
+以下是当前可用的集成列表：
 
 *   **转眼间**
 *   **雅典娜**
-*   **红移光谱**(实验)
-*   **雪花**(实验)
+*   **红移光谱**（实验）
+*   **雪花**（实验）
 *   **阿帕奇蜂巢**
 
-关于如何使用清单文件和查询增量表设置集成的更多信息可以在 https://docs.delta.io/latest/integrations.html[找到](https://docs.delta.io/latest/integrations.html)
+关于如何使用清单文件和查询增量表设置集成的更多信息可以在 <https://docs.delta.io/latest/integrations.html> 找到。
 
 # 湖边小屋建筑
 
 ![](img/b00f98a695fe4bdf51a9c050351ca635.png)
 
-https://databricks.com/图片由[提供](https://databricks.com/)
+图片由 <https://databricks.com/> 提供
 
 数据湖和湖屋的主要区别是增加了一个结构化的事务层。
 
@@ -90,12 +91,12 @@ https://databricks.com/图片由[提供](https://databricks.com/)
 
 在这篇文章中，我们可以看到随着技术变得越来越便宜，公司需要快速适应这种不断变化的环境，技术已经发展了多少，创新的步伐正在加快。让我们看看下一个范式出现需要多长时间。
 
-# 参考资料:
+# 参考资料：
 
-*   基思·d·福特(2018 年 4 月 19 日)。数据仓库的简史。从 https://www.dataversity.net/brief-history-data-warehouse/[取回](https://www.dataversity.net/brief-history-data-warehouse/)
-*   本·洛里卡等人(2020 年 1 月 30 日)。什么是湖边小屋？检索自[https://databricks . com/blog/2020/01/30/what-is-a-data-lake house . html](https://databricks.com/blog/2020/01/30/what-is-a-data-lakehouse.html)
-*   聚合和粒度信息。检索自[https://www . cese . NSW . gov . au/effective-practices/using-data-with-confidence-main/aggregate-granular](https://www.cese.nsw.gov.au/effective-practices/using-data-with-confidence-main/aggregate-granular)
-*   saurabh . v([2017 年 7 月 16 日](https://hackernoon.com/archives/2017/07/16))分布式数据库中的最终 vs 强一致性。检索自[https://hacker noon . com/finally-vs-strong-consistency-in-distributed-databases-282 fdad 37 cf 7](https://hackernoon.com/eventual-vs-strong-consistency-in-distributed-databases-282fdad37cf7)
-*   酸(2020 年 10 月 13 日)。维基百科。从 https://en.wikipedia.org/wiki/ACID[取回](https://en.wikipedia.org/wiki/ACID)
-*   三角洲湖(2020)。delta[源代码]。[https://github.com/delta-io/delta](https://github.com/delta-io/delta)
-*   三角洲湖(2020)。存储配置。从 https://docs.delta.io/latest/delta-storage.html[取回](https://docs.delta.io/latest/delta-storage.html)
+*   基思·d·福特（2018 年 4 月 19 日）。数据仓库的简史。从 <https://www.dataversity.net/brief-history-data-warehouse/> 取回
+*   本·洛里卡等人（2020 年 1 月 30 日）。什么是湖边小屋？检索自 <https://databricks.com/blog/2020/01/30/what-is-a-data-lakehouse.html>
+*   聚合和粒度信息。检索自 <https://www.cese.nsw.gov.au/effective-practices/using-data-with-confidence-main/aggregate-granular>
+*   saurabh . v（[2017 年 7 月 16 日](https://hackernoon.com/archives/2017/07/16)）分布式数据库中的最终 vs 强一致性。检索自 <https://hackernoon.com/eventual-vs-strong-consistency-in-distributed-databases-282fdad37cf7>
+*   酸（2020 年 10 月 13 日）。维基百科。从 <https://en.wikipedia.org/wiki/ACID> 取回
+*   三角洲湖（2020）。delta[源代码]。[https://github.com/delta-io/delta](https://github.com/delta-io/delta)
+*   三角洲湖（2020）。存储配置。从 <https://docs.delta.io/latest/delta-storage.html> 取回

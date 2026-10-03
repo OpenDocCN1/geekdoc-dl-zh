@@ -1,3 +1,5 @@
+
+
 # 部署用于梯度深度学习的 Flask 应用程序
 
 > 原文：<https://blog.paperspace.com/deployment-gan-to-flask/>
@@ -10,13 +12,13 @@
 
 请务必阅读陶昕等人之前的博客和论文。
 
-完成此操作的工作流程如下:
+完成此操作的工作流程如下：
 
-*   设置本地环境
-*   在 Docker 容器中创建 flask 应用程序
-*   在本地测试并推送到 Dockerhub
-*   使用图像在梯度上部署
-*   还原照片！
+- 设置本地环境
+- 在 Docker 容器中创建 flask 应用程序
+- 在本地测试并推送到 Dockerhub
+- 使用图像在梯度上部署
+- 还原照片！
 
 ![](img/19f2ae89517e7e7ddc2c3ee4c1fec917.png)
 
@@ -24,7 +26,7 @@ Sample of GFP-GANs capabilities on a sample from Reddit
 
 ## 建立
 
-首先，我们需要进行一些安装。这些是运行 GFP-GAN 所需的所有库:
+首先，我们需要进行一些安装。这些是运行 GFP-GAN 所需的所有库：
 
 ```py
 torch>=1.7
@@ -137,6 +139,15 @@ def upload_file():
 ```
 
 新网站的`/upload` API 端点是用户能够直接上传他们选择由 GFP-GAN 增强和恢复的文件的地方。这些脚本获取文件，确保其与模型的兼容性，并将其上传到应用程序从中提取恢复内容的目录中。这一切都采取了传统的“选择文件”按钮的形式，然后是“上传”按钮。
+
+
+
+
+# GFP-GAN Flask 应用部署指南
+
+## 核心代码解析
+
+以下是回购协议中的`inference_gfpgan.py`脚本的代码，已经被改编到我们的应用程序中。这个脚本解析我们使用`sys.argv`调用编写的输入参数。这些被设置为函数中概述的默认值，但是这造成了一个小问题。Docker 映像的庞大规模使得在将映像推送到 Dockerhub 部署之前考虑这些参数非常重要。在未来，为了生产梯度上的应用程序，我们需要考虑更多的动态方法来改变恢复过程的参数。
 
 ```py
 @app.route('/main', methods=['POST','GET'])
@@ -259,11 +270,9 @@ if __name__ == '__main__':
     app.run(#host="0.0.0.0")
 ```
 
-上面是回购协议中的`inference_gfpgan.py`脚本的代码，已经被改编到我们的应用程序中。这个脚本解析我们使用`sys.argv`调用编写的输入参数。这些被设置为函数中概述的默认值，但是这造成了一个小问题。Docker 映像的庞大规模使得在将映像推送到 Dockerhub 部署之前考虑这些参数非常重要。在未来，为了生产梯度上的应用程序，我们需要考虑更多的动态方法来改变恢复过程的参数。
+该应用程序中的 GFP-GAN 函数会根据`args`进行一些调整，但它会获取每个输入的图像，增强它们的面部图像和背景，然后将新版本保存到预定或默认的结果目录中。
 
-该应用程序中的 GFP-GAN 函数会根据 args 进行一些调整，但它会获取每个输入的图像，增强它们的面部图像和背景，然后将新版本保存到预定或默认的结果目录中。
-
-## 码头工人
+## Docker 部署
 
 GFP-GAN repo 中有一个示例`Dockerfile`用于创建 docker 映像，该映像稍后可以部署到渐变 GPU。让我们看看这个例子，看看如何用 Flask 为 PyTorch 部署编写一个非常基本的 Dockerfile:
 
@@ -310,15 +319,15 @@ docker build gfpgan .
 docker run -d -p 5000:5000 gfpgan-flask-demo-gradient:latest 
 ```
 
-然后，我们可以 localhost:5000，并遵循通过应用程序运行 GFP-GAN 所需的两个步骤。
+然后，我们可以访问`localhost:5000`，并遵循通过应用程序运行 GFP-GAN 所需的两个步骤。
 
-我们的应用程序现在运行在 localhost:5000 端口上，您可以通过浏览器访问它。按照提示上传您希望看到恢复的照片。在上传和恢复过程中检查终端的进度，以获取 Flask 应用程序的日志。
+我们的应用程序现在运行在`localhost:5000`端口上，您可以通过浏览器访问它。按照提示上传您希望看到恢复的照片。在上传和恢复过程中检查终端的进度，以获取 Flask 应用程序的日志。
 
 运行`upload_photo()`时，将执行`main()`脚本，并将结果保存到结果目录。一旦修饰过的照片生成并保存，应用程序将使用 HTML 在网页中显示它。从这里你可以直接下载。
 
 在 Docker 应用程序或 Docker CLI 中，您现在可以将新映像推送到 Dockerhub，以便根据需要进行共享、版本控制和改进。如果你不想建立自己的 docker 文件，你可以通过这个 [url 访问我的。](https://hub.docker.com/layers/jameshskelton/paperspace/gfpgan-flask-demo-gradieimg/sha256-5e48e66396324769b64171aa9632f216c78e9f39e1256b9f6e5c9f2a20b6b4df?context=repo)
 
-## 部署
+## 部署配置
 
 ```py
 image: jameshskelton/paperspace:gfpgan-flask-demo-gradient
@@ -328,9 +337,11 @@ resources:
   instanceType: P4000
 ```
 
+
+
 从`Dockerfile`开始在斜坡上部署的简易性不可低估。首先，创建一个新项目，并在渐变 GUI 中导航到它的 Deployments 选项卡。在设置部署的 GUI 中，我们可以看到设置的逐步说明。在页面顶部，选择“上传部署规范”链接。这将允许您直接上传您的规格。上面的示例部署规范可用于将新的 Dockerized Flask 应用程序部署到渐变部署。只需替换单击链接时弹出的文本编辑器中的变量，然后粘贴您的规范。您也可以使用 Gradient CLI 命令创建部署
 
-```py
+```
 gradient deployments create --name [deployment name] --projectId [your project id] --spec [path to your deployment spec file]
 ```
 

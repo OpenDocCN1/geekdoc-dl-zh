@@ -1,4 +1,6 @@
-# 熊猫数据分析项目—逐步指南(Ted 演讲数据)
+
+
+# 熊猫数据分析项目—逐步指南（Ted 演讲数据）
 
 > 原文：<https://pub.towardsai.net/data-analysis-project-with-pandas-step-by-step-guide-ted-talks-data-49da88e996a5?source=collection_archive---------2----------------------->
 
@@ -9,44 +11,44 @@
 由[卢卡斯·布拉塞克](https://unsplash.com/@goumbik?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 拍摄的照片
 
 > Pandas 库是数据科学工作流多个阶段的强大工具，包括数据清理、可视化和探索性数据分析。然而，熊猫图书馆的规模和复杂性使得发现完成任何给定任务的最佳方式具有挑战性。
-> 
+
 > 在本文中，您将使用熊猫来回答关于多个真实世界数据集的问题。通过每次练习，你将学到重要的数据科学技能以及使用熊猫的“最佳实践”。在本教程结束时，您将能够更加流利地使用 pandas 来正确有效地回答您自己的数据科学问题。
 
-# 目录:
+## 目录
 
-探索性数据分析就是回答一个特定的问题。在本帖中，我们将尝试回答以下问题:
+探索性数据分析就是回答一个特定的问题。在本帖中，我们将尝试回答以下问题：
 
-1.  哪些谈话引发了最多的网上讨论？
-2.  TED 历史上有哪些“最好”的活动值得参加？
-3.  *平均来说，哪些职业的 TED 演讲最有趣？*
+1. 哪些谈话引发了最多的网上讨论？
+2. TED 历史上有哪些“最好”的活动值得参加？
+3. *平均来说，哪些职业的 TED 演讲最有趣？*
 
-# 读取数据
+## 读取数据
 
-第一步是获取数据并将其加载到内存中。你可以从这个链接下载资料: [TED 演讲](https://www.kaggle.com/rounakbanik/ted-talks)。我们正在用熊猫进行数据处理。用于数据可视化的 Matplotlib、Seaborn 和 hvPlot。
+第一步是获取数据并将其加载到内存中。你可以从这个链接下载资料：[TED 演讲](https://www.kaggle.com/rounakbanik/ted-talks)。我们正在用熊猫进行数据处理。用于数据可视化的 Matplotlib、Seaborn 和 hvPlot。
 
 成功读取数据后，我们需要检查我们的数据。熊猫有很多功能，可以让我们快速有效地发现我们的数据。这里的目标是找到关于数据的更多信息，并成为您正在使用的数据集的主题专家。
 
-一般来说，我们需要了解以下问题:
+一般来说，我们需要了解以下问题：
 
-1.  我们有什么样的数据，我们如何对待不同类型的数据？
-2.  数据中缺失了什么，你是如何处理的？
-3.  如何添加、更改或删除功能以充分利用您的数据？
+1. 我们有什么样的数据，我们如何对待不同类型的数据？
+2. 数据中缺失了什么，你是如何处理的？
+3. 如何添加、更改或删除功能以充分利用您的数据？
 
-## 数据的形状
+### 数据的形状
 
-使用'`.shape`'查看数据帧形状:行、列
+使用`.shape`查看数据帧形状：行、列
 
 ```
 (2550, 17)
 ```
 
-## 熊猫数据类型
+### 熊猫数据类型
 
-要检查数据的类型，您可以使用`.dtypes`，它将返回一系列与`dtype`相关的列。熊猫一般有 7 种类型:
+要检查数据的类型，您可以使用`.dtypes`，它将返回一系列与`dtype`相关的列。熊猫一般有 7 种类型：
 
-*   `**object**`、`**int64**`、`**float64**`、`**category**`、**、**、`**datetime64**`、**、**都是本文将要涉及的。
-*   `**bool**`:真/假值。可以是一个`NumPy`T7。
-*   `**timedelta[ns]**`:两个日期时间之间的差异。
+* `object`、`int64`、`float64`、`category`、`datetime64`、`timedelta[ns]`、`bool`都是本文将要涉及的。
+* `bool`：真/假值。可以是一个`NumPy`布尔值。
+* `timedelta[ns]`：两个日期时间之间的差异。
 
 ```
 comments               int64
@@ -69,7 +71,7 @@ views                  int64
 dtype: object
 ```
 
-## 关于数据的信息
+### 关于数据的信息
 
 `.info()`方法打印关于数据帧的信息，包括索引`dtype`和列、非空值以及内存使用情况。
 
@@ -100,18 +102,18 @@ dtypes: int64(7), object(10)
 memory usage: 338.8+ KB
 ```
 
-# 缺少值
+## 缺少值
 
-缺失数据(或缺失值)被定义为没有为感兴趣的观察中的变量存储的数据值。在机器学习中，我们需要处理缺失值。缺失值有多种类型:
+缺失数据（或缺失值）被定义为没有为感兴趣的观察中的变量存储的数据值。在机器学习中，我们需要处理缺失值。缺失值有多种类型：
 
-*   **标准缺失值**:这些是熊猫可以检测到的缺失值。
-*   **非标准缺失值**:有时可能会有不同格式的缺失值。
-*   **意外缺失值**:例如，如果我们的特征应该是一个字符串，但是有一个数值类型，那么从技术上讲，这也是一个缺失值。
+* **标准缺失值**：这些是熊猫可以检测到的缺失值。
+* **非标准缺失值**：有时可能会有不同格式的缺失值。
+* **意外缺失值**：例如，如果我们的特征应该是一个字符串，但是有一个数值类型，那么从技术上讲，这也是一个缺失值。
 
 从统计学的角度理解这些不同类型的缺失数据很重要。缺失数据的类型将影响您处理缺失值的方式。
 
-*   有时你只是想删除那些行。其他时候你会替换他们。
-*   替换缺失值的一种非常常见的方法是使用中值(对于对象)或平均值(对于数值)。
+* 有时你只是想删除那些行。其他时候你会替换他们。
+* 替换缺失值的一种非常常见的方法是使用中值（对于对象）或平均值（对于数值）。
 
 但是这些方法都很弱，有时我们需要关于数据和统计研究的领域知识来填充缺失的值。
 
@@ -157,7 +159,7 @@ views                 0
 dtype: int64
 ```
 
-## 关于数据的描述性统计
+### 关于数据的描述性统计
 
 `.describe()`生成描述性统计。描述性统计总结了数据集分布的集中趋势、分散和形状，不包括`NaN`值。
 
@@ -165,7 +167,7 @@ dtype: int64
 
 ![](img/e477735053224bc4e17c5a942d15965e.png)
 
-# 哪些谈话引发了最多的网上讨论？
+## 哪些谈话引发了最多的网上讨论？
 
 ![](img/096ce6dfe4f856e4a865a9f755a9a9d3.png)
 
@@ -173,27 +175,27 @@ dtype: int64
 
 ![](img/675b4385dafb0866272a704687a6adfe.png)![](img/a99f6048b8c0046be457ab185379ce41.png)
 
-## 这种方法的局限性
+### 这种方法的局限性
 
-1.  子注释(嵌套注释)。
-2.  上线多久了？
+1. 子注释（嵌套注释）。
+2. 上线多久了？
 
 要纠正这种行为，一个解决方案是按视图规范化注释。
 
 ![](img/2490cf78e236aa3d4d5cce10d0368c9f.png)![](img/5e7cd486b3fed12518b0747989864fc2.png)![](img/4206fbf49e92c7d19d47b929865dc9ae.png)
 
-## 课程:
+### 课程：
 
-1.  分析数据时，考虑数据的局限性和偏差
-2.  让你的结果易于理解
+1. 分析数据时，考虑数据的局限性和偏差
+2. 让你的结果易于理解
 
-# 可视化评论的分布
+## 可视化评论的分布
 
-线形图在这里并不合适(用它来衡量一段时间内的情况)
+线形图在这里并不合适（用它来衡量一段时间内的情况）
 
 ![](img/f8d76b8a464f20b447b25975e992be4d.png)
 
-检查我们从图中删除了多少观察值:
+检查我们从图中删除了多少观察值：
 
 ```
 (32, 19)
@@ -203,14 +205,14 @@ dtype: int64
 
 ![](img/5cff1586faa47d93f4c6e3828094fed5.png)
 
-## 课程:
+### 课程：
 
-1.  根据您正在回答的问题和您正在处理的数据类型选择您的绘图类型
-2.  使用熊猫一行程序快速遍历情节
-3.  尝试修改绘图默认值
-4.  创造情节涉及决策
+1. 根据您正在回答的问题和您正在处理的数据类型选择您的绘图类型
+2. 使用熊猫一行程序快速遍历情节
+3. 尝试修改绘图默认值
+4. 创造情节涉及决策
 
-# 画出每年举行的会谈次数
+## 画出每年举行的会谈次数
 
 事件列并不总是包含年份
 
@@ -228,7 +230,7 @@ dtype: int64
 Name: event, dtype: object
 ```
 
-我们不能依赖`event`特征，因为大多数事件没有年份:
+我们不能依赖`event`特征，因为大多数事件没有年份：
 
 ```
 0    1140825600
@@ -239,7 +241,7 @@ Name: event, dtype: object
 Name: film_date, dtype: int64
 ```
 
-结果看起来不太对:
+结果看起来不太对：
 
 ```
 0   1970-01-01 00:00:01.140825600
@@ -250,7 +252,7 @@ Name: film_date, dtype: int64
 Name: film_date, dtype: datetime64[ns]
 ```
 
-现在结果看起来是正确的:
+现在结果看起来是正确的：
 
 ```
 0   2006-02-25
@@ -263,7 +265,7 @@ Name: film_date, dtype: datetime64[ns]
 
 ![](img/018f46c301d10fdf15f0232c69d3b258.png)
 
-新列使用了`DateTime`数据类型(这是一个自动转换):
+新列使用了`DateTime`数据类型（这是一个自动转换）：
 
 ```
 comments                       int64
@@ -289,7 +291,7 @@ film_datetime         datetime64[ns]
 dtype: object
 ```
 
-`DateTime`列在`dt`名称空间下有方便的属性:
+`DateTime`列在`dt`名称空间下有方便的属性：
 
 ```
 0    2006
@@ -300,7 +302,7 @@ dtype: object
 Name: film_datetime, dtype: int64
 ```
 
-使用`value_counts()`统计每年的会谈次数:
+使用`value_counts()`统计每年的会谈次数：
 
 ```
 2013    270
@@ -330,9 +332,9 @@ Name: film_datetime, dtype: int64
 Name: film_datetime, dtype: int64
 ```
 
-点是按照你给熊猫的顺序绘制和连接的:
+点是按照你给熊猫的顺序绘制和连接的：
 
-需要在绘图前对索引进行排序:
+需要在绘图前对索引进行排序：
 
 ![](img/2b67aad5999e9b8423c3ea85dd727d79.png)![](img/52b31bc858dd4e1f7fe8da0607d3c6e1.png)
 
@@ -340,21 +342,21 @@ Name: film_datetime, dtype: int64
 Timestamp('2017-08-27 00:00:00')
 ```
 
-## 课程:
+### 课程：
 
-1.  阅读文档
-2.  对日期和时间使用 DateTime 数据类型
-3.  一边走一边检查你的工作
-4.  考虑排除可能不相关的数据
+1. 阅读文档
+2. 对日期和时间使用 DateTime 数据类型
+3. 一边走一边检查你的工作
+4. 考虑排除可能不相关的数据
 
-# TED 历史上“最好”参加的活动是什么？
+## TED 历史上“最好”参加的活动是什么？
 
 ```
 355
 274
 ```
 
-数一数会谈的次数(如果你重视多样性，这很好，但可能不是很好的会谈):
+数一数会谈的次数（如果你重视多样性，这很好，但可能不是很好的会谈）：
 
 ```
 TED_2009    199
@@ -365,7 +367,16 @@ TED_2012    178
 Name: event, dtype: int64
 ```
 
-使用视图作为“谈话质量”的代理:
+使用视图作为“谈话质量”的代理：
+
+
+
+
+# 事件数据分析
+
+## 找出最大值
+
+首先，我们查看不同事件的总浏览量数据：
 
 ```
 event
@@ -377,7 +388,7 @@ Business Innovation Factory    304086.0
 Name: views, dtype: float64
 ```
 
-找出最大值，但我们不知道平均有多少次谈话:
+但我们不知道平均有多少次谈话，继续查看：
 
 ```
 event
@@ -389,22 +400,22 @@ TEDxPuget Sound      34309432.0
 Name: views, dtype: float64
 ```
 
-显示会谈次数及其平均值(具有最高平均值的事件只有 1 或 2 次会谈):
+显示会谈次数及其平均值（具有最高平均值的事件只有 1 或 2 次会谈）：
 
 ![](img/bbf2914d313cf5a4427031c8184a2c0a.png)
 
-计算每个事件的总浏览量:
+计算每个事件的总浏览量：
 
 ![](img/d8797425a3a6d4bcfda2b975c7cfff41.png)![](img/3cf6d6b320cddac4d2f6dcd4035c57fd.png)![](img/445dbfca3ceec87180542f0100d82baf.png)
 
-## 课程:
+## 课程
 
-1.  创造性地思考如何利用你所掌握的数据来回答你的问题
-2.  小心小样本
+1. 创造性地思考如何利用你所掌握的数据来回答你的问题
+2. 小心小样本
 
 # 拆开评级数据
 
-以前，用户可以在 TED 网站上给演讲贴标签(有趣的、鼓舞人心的、令人困惑的等等。)
+以前，用户可以在 TED 网站上给演讲贴标签（有趣的、鼓舞人心的、令人困惑的等等）。
 
 ```
 0    [{'id': 7, 'name': 'Funny', 'count': 19645}, {...
@@ -415,7 +426,7 @@ Name: views, dtype: float64
 Name: ratings, dtype: object
 ```
 
-检查第一次谈话评分数据的两种方法:
+检查第一次谈话评分数据的两种方法：
 
 ```
 "[{'id': 7, 'name': 'Funny', 'count': 19645}, {'id': 1, 'name': 'Beautiful', 'count': 4573}, {'id': 9, 'name': 'Ingenious', 'count': 6073}, {'id': 3, 'name': 'Courageous', 'count': 3253}, {'id': 11, 'name': 'Longwinded', 'count': 387}, {'id': 2, 'name': 'Confusing', 'count': 242}, {'id': 8, 'name': 'Informative', 'count': 7346}, {'id': 22, 'name': 'Fascinating', 'count': 10581}, {'id': 21, 'name': 'Unconvincing', 'count': 300}, {'id': 24, 'name': 'Persuasive', 'count': 10704}, {'id': 23, 'name': 'Jaw-dropping', 'count': 4439}, {'id': 25, 'name': 'OK', 'count': 1174}, {'id': 26, 'name': 'Obnoxious', 'count': 209}, {'id': 10, 'name': 'Inspiring', 'count': 24924}]"
@@ -425,7 +436,7 @@ Name: ratings, dtype: object
 str
 ```
 
-使用 Python 的`ast`模块(抽象语法树)将其转换成有用的东西:
+使用 Python 的 `ast` 模块（抽象语法树）将其转换成有用的东西：
 
 ```
 list[{'id': 7, 'name': 'Funny', 'count': 19645},
@@ -444,10 +455,9 @@ list[{'id': 7, 'name': 'Funny', 'count': 19645},
  {'id': 10, 'name': 'Inspiring', 'count': 24924}]list
 ```
 
-定义一个函数，将评级系列中的元素从
-字符串转换为列表:
+定义一个函数，将评级系列中的元素从字符串转换为列表：
 
-测试功能:
+测试功能：
 
 ```
 [{'id': 7, 'name': 'Funny', 'count': 19645},
@@ -466,7 +476,7 @@ list[{'id': 7, 'name': 'Funny', 'count': 19645},
  {'id': 10, 'name': 'Inspiring', 'count': 24924}]
 ```
 
-Series apply 方法将函数应用于序列中的每个元素，并返回一个序列:
+`Series` 的 `apply` 方法将函数应用于序列中的每个元素，并返回一个序列：
 
 ```
 0    [{'id': 7, 'name': 'Funny', 'count': 19645}, {...
@@ -477,7 +487,7 @@ Series apply 方法将函数应用于序列中的每个元素，并返回一个�
 Name: ratings, dtype: object
 ```
 
-`lambda`是一个更简短的选择:
+`lambda` 是一个更简短的选择：
 
 ```
 0    [{'id': 7, 'name': 'Funny', 'count': 19645}, {...
@@ -488,7 +498,7 @@ Name: ratings, dtype: object
 Name: ratings, dtype: object
 ```
 
-一个更短的选择是直接应用函数(没有`lambda`):
+一个更短的选择是直接应用函数（没有 `lambda`）：
 
 ```
 0    [{'id': 7, 'name': 'Funny', 'count': 19645}, {...
@@ -541,17 +551,17 @@ ratings_list                  object
 dtype: object
 ```
 
-## 课程:
+## 课程
 
-1.  注意熊猫中的数据类型
-2.  必要时随时使用应用
+1. 注意熊猫中的数据类型
+2. 必要时随时使用应用
 
 # 计算每次谈话获得的评分总数
 
-**奖励练习:**
+**奖励练习：**
 
-*   对于每个谈话，计算负面评价的百分比
-*   对于每个演讲，计算自发表以来每天收到的平均评分数
+- 对于每个谈话，计算负面评价的百分比
+- 对于每个演讲，计算自发表以来每天收到的平均评分数
 
 ```
 [{'id': 7, 'name': 'Funny', 'count': 19645},
@@ -650,19 +660,15 @@ max      93850.000000
 Name: num_ratings, dtype: float64
 ```
 
-## 课程:
+## 课程
 
-1.  将你的代码分成小块来写，边写边检查你的工作
-2.  Lambda 最适合简单的函数
+1. 将你的代码分成小块来写，边写边检查你的工作
+
+
 
 # 平均来说，哪些职业的 TED 演讲最有趣？
 
-额外练习:
-
-*   对于每一次谈话，计算最频繁的评级
-*   对于每次谈话，清理职业数据，这样每次谈话只有一个职业
-
-## 第一步:计算搞笑评分的数量
+## 第一步：计算搞笑评分的数量
 
 ```
 0    [{'id': 7, 'name': 'Funny', 'count': 19645}, {...
@@ -712,7 +718,7 @@ Name: funny_ratings, dtype: int64
 0
 ```
 
-## 第二步:计算搞笑评分的百分比
+## 第二步：计算搞笑评分的百分比
 
 ```
 1849                       Science humorist
@@ -762,7 +768,7 @@ Name: speaker_occupation, dtype: object
 Name: speaker_occupation, dtype: object
 ```
 
-## 第三步:按职业分析搞笑率
+## 第三步：按职业分析搞笑率
 
 ```
 speaker_occupation
@@ -782,7 +788,7 @@ freq          51
 Name: speaker_occupation, dtype: object
 ```
 
-## 第四步:关注数据中有代表性的职业
+## 第四步：关注数据中有代表性的职业
 
 ```
 Writer                                51
@@ -822,7 +828,7 @@ Index(['Writer', 'Designer', 'Artist', 'Journalist', 'Entrepreneur',
       dtype='object')
 ```
 
-## 第五步:按职业重新分析搞笑率(仅限顶级职业)
+## 第五步：按职业重新分析搞笑率（仅限顶级职业）
 
 ```
 (792, 24)
@@ -830,18 +836,25 @@ Index(['Writer', 'Designer', 'Artist', 'Journalist', 'Entrepreneur',
 
 ![](img/14e16141263d587b58a490c35d2fb6d0.png)
 
-## 课程:
+## 课程
 
-1.  检查您对数据的假设
-2.  检查你的结果是否合理
-3.  利用 pandas 操作经常输出数据帧或序列的事实
-4.  小心小样本
-5.  考虑丢失数据的影响
-6.  数据科学家很搞笑
+1. 检查您对数据的假设
+2. 检查你的结果是否合理
+3. 利用 `pandas` 操作经常输出数据帧或序列的事实
+4. 小心小样本
+5. 考虑丢失数据的影响
+6. 数据科学家很搞笑
 
-# 链接和资源:
+## 链接和资源
 
-*   链接到本教程使用的数据: [*TED 演讲*](https://www.kaggle.com/rounakbanik/ted-talks)
-*   链接 [*完整笔记本*](https://www.kaggle.com/faressayah/data-science-best-practices-with-pandas-part-1)
-*   第二部分: [*熊猫综合数据分析—第二部分*](https://medium.com/mlearning-ai/data-science-best-practices-with-pandas-part-ii-5394fb8b7e4d)
-*   这篇博客跟随了来自`**Kevin Markham**`的`**PyCon 2019**`的演讲。PyCon: [全大会](https://www.youtube.com/watch?v=ZjrUmNq41Eo&t=3778s)。凯文·马卡姆 Youtube 频道:[数据学院](https://www.youtube.com/user/dataschool)
+- 链接到本教程使用的数据：[TED 演讲](https://www.kaggle.com/rounakbanik/ted-talks)
+- 链接 [完整笔记本](https://www.kaggle.com/faressayah/data-science-best-practices-with-pandas-part-1)
+- 第二部分：[熊猫综合数据分析—第二部分](https://medium.com/mlearning-ai/data-science-best-practices-with-pandas-part-ii-5394fb8b7e4d)
+- 这篇博客跟随了来自 `Kevin Markham` 的 `PyCon 2019` 的演讲。PyCon：[全大会](https://www.youtube.com/watch?v=ZjrUmNq41Eo&t=3778s)。凯文·马卡姆 Youtube 频道：[数据学院](https://www.youtube.com/user/dataschool)
+
+## 额外练习
+
+- 对于每一次谈话，计算最频繁的评级
+- 对于每次谈话，清理职业数据，这样每次谈话只有一个职业
+
+## Lambda 最适合简单的函数

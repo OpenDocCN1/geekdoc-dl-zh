@@ -1,3 +1,4 @@
+
 # 对好奇的人的深度学习概述
 
 > 原文：[`lilianweng.github.io/posts/2017-06-21-overview/`](https://lilianweng.github.io/posts/2017-06-21-overview/)
@@ -19,7 +20,6 @@
 原因出奇的简单：
 
 +   我们有**更多的数据**。
-
 +   我们有**更强大的计算机**。
 
 一个大而深的神经网络有更多的层次和更多的节点，每一层都有更多的节点，这导致需要调整的参数数量呈指数增长。没有足够的数据，我们无法有效地学习参数。没有强大的计算机，学习将会太慢且不足够。
@@ -122,6 +122,8 @@ AlphaGo 系统从一个监督学习过程开始，训练一个快速展开策略
 
 # 如何学习？
 
+
+
 如果你对这个领域非常新，并愿意花一些时间以更系统化的方式学习深度学习，我建议你从 Ian Goodfellow、Yoshua Bengio 和 Aaron Courville 合著的书籍[Deep Learning](https://www.amazon.com/Deep-Learning-Adaptive-Computation-Machine/dp/0262035618/ref=sr_1_1?s=books&ie=UTF8&qid=1499413305&sr=1-1&keywords=deep+learning)开始。Geoffrey Hinton（深度学习教父！）的 Coursera 课程[“神经网络用于机器学习”](https://www.coursera.org/learn/neural-networks)。该课程的内容是围绕 2006 年准备的，相当古老，但它可以帮助你建立扎实的深度学习模型理解基础，并加速进一步探索。
 
 与此同时，保持好奇心和激情。这个领域每天都在取得进展。即使是经典的或广泛采用的深度学习模型可能也只是在 1-2 年前提出的。阅读学术论文可以帮助你深入学习知识，并跟上最前沿的发现。
@@ -129,41 +131,27 @@ AlphaGo 系统从一个监督学习过程开始，训练一个快速展开策略
 ### 有用资源
 
 +   谷歌学术：[`scholar.google.com`](http://scholar.google.com)
-
 +   arXiv 计算机科学部分：[`arxiv.org/list/cs/recent`](https://arxiv.org/list/cs/recent)
-
 +   [无监督特征学习和深度学习教程](http://ufldl.stanford.edu/tutorial/)
-
 +   [Tensorflow 教程](https://www.tensorflow.org/tutorials/)
-
 +   数据科学周刊
-
 +   [KDnuggets](http://www.kdnuggets.com/2017/01/generative-adversarial-networks-hot-topic-machine-learning.html)
-
 +   大量博客文章和在线教程
-
 +   相关的[Cousera](http://coursera.com)课程
-
 +   [awesome-deep-learning-papers](https://github.com/terryum/awesome-deep-learning-papers)
 
 ### 提到的博客文章
 
 +   [Explained Visually: Image Kernels](http://setosa.io/ev/image-kernels)
-
 +   [理解 LSTM 网络](http://colah.github.io/posts/2015-08-Understanding-LSTMs/)
-
 +   [循环神经网络的不合理有效性](http://karpathy.github.io/2015/05/21/rnn-effectiveness/)
-
 +   [电脑，回复这封邮件。](https://research.googleblog.com/2015/11/computer-respond-to-this-email.html)
 
 ### 值得一读的有趣博客
 
 +   [www.wildml.com](http://www.wildml.com)
-
 +   [colah.github.io](http://colah.github.io/)
-
 +   [karpathy.github.io](http://karpathy.github.io/)
-
 +   [blog.openai.com](https://blog.openai.com)
 
 ### 提到的论文

@@ -1,3 +1,4 @@
+
 # 使用 Raspberry Pi 相机模块的常见错误
 
 > 原文：<https://pyimagesearch.com/2016/08/29/common-errors-using-the-raspberry-pi-camera-module/>
@@ -28,7 +29,6 @@
 
 ```py
 $ pip install "picamera[array]"
-
 ```
 
 我们将`[array]`部分添加到命令中，以确保我们可以将帧作为 NumPy 数组读取，从而使模块与 OpenCV 兼容。
@@ -37,7 +37,6 @@ $ pip install "picamera[array]"
 
 ```py
 $ pip freeze
-
 ```
 
 **报道的 picamera 版本应该是*至少是* 1.12。**
@@ -46,12 +45,11 @@ $ pip freeze
 
 如果你是 PyImageSearch 博客的常客，你会知道我经常使用 Python 虚拟环境*——正因为如此，你可能也一样。*
 
- *在我们继续之前，花点时间看看您是否正在使用 Python 虚拟环境，方法是使用您的`~/.profile`文件并列出您系统上所有可用的虚拟环境:
+在我们继续之前，花点时间看看您是否正在使用 Python 虚拟环境，方法是使用您的`~/.profile`文件并列出您系统上所有可用的虚拟环境:
 
 ```py
 $ source ~/.profile
 $ lsvirtualenv
-
 ```
 
 如果您得到一个与没有找到`lsvirtualenv`命令相关的错误，那么您是*而不是*在利用 Python 虚拟环境(或者您可能在编辑您的`~/.profile`文件时犯了一个错误)。如果您没有使用 Python 虚拟环境，那么您可以跳过下一段，转到下一小节。
@@ -60,7 +58,6 @@ $ lsvirtualenv
 
 ```py
 $ workon cv
-
 ```
 
 #### 用于访问您的 Raspberry Pi 相机模块的 Python 模板
@@ -84,7 +81,6 @@ rawCapture = PiRGBArray(camera, size=(640, 480))
 
 # allow the camera to warmup
 time.sleep(0.1)
-
 ```
 
 **第 2-5 行**处理导入我们需要的 Python 包。
@@ -114,7 +110,6 @@ for frame in camera.capture_continuous(rawCapture, format="bgr", use_video_port=
 	# if the `q` key was pressed, break from the loop
 	if key == ord("q"):
 		break
-
 ```
 
 在**的第 17 行**，我们开始循环使用`capture_continuous`函数从`camera`捕获的帧。我们向这个方法传递三个参数。
@@ -133,7 +128,6 @@ for frame in camera.capture_continuous(rawCapture, format="bgr", use_video_port=
 
 ```py
 $ python test_video.py
-
 ```
 
 ***注意:**如果您正在使用 Python 虚拟环境，您将希望使用`workon`命令切换到安装了 OpenCV + picamera 库的 Python 环境。*
@@ -162,11 +156,10 @@ Traceback (most recent call last):
   File "/home/pi/.virtualenvs/cv2/local/lib/python2.7/site-packages/picamera/camera.py", line 526, in _init_camera
     "Camera is not enabled. Try running 'sudo raspi-config' "
 picamera.exc.PiCameraError: Camera is not enabled. Try running 'sudo raspi-config' and ensure that the camera has been enabled.
-
 ```
 
-如果你收到这个错误信息，那么你可能忘记了(1)运行`raspi-config`，92)启用摄像机，以及(3)重启你的 Pi。
+如果你收到这个错误信息，那么你可能忘记了(1)运行`raspi-config`，(2)启用摄像机，以及(3)重启你的 Pi。
 
 如果你在运行`raspi-config`后*仍然*得到一个错误信息，那么你的相机可能安装不正确。在这种情况下，我建议观看一下这个安装视频，然后尝试再次安装您的 Raspberry Pi 相机模块(确保首先关闭您的 Pi！)
 
-<https://www.youtube.com/embed/GImeVqHQzsE?feature=oembed>*
+<https://www.youtube.com/embed/GImeVqHQzsE?feature=oembed>

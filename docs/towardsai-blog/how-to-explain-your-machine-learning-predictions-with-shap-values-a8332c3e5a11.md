@@ -1,3 +1,5 @@
+
+
 # 用树 SHAP 解释你的机器学习预测
 
 > 原文：<https://pub.towardsai.net/how-to-explain-your-machine-learning-predictions-with-shap-values-a8332c3e5a11?source=collection_archive---------0----------------------->
@@ -14,17 +16,17 @@
 
 本文的目的是了解什么是沙普利价值，SHAP 价值是如何从沙普利价值中产生的。然后，我们将使用 SHAP 值来解释和说明任何机器学习预测。让我们开始吧。
 
-# 什么是 SHAP
+## 什么是 SHAP
 
 正如作者在 [Github](https://github.com/slundberg/shap) 页面— *上所说，“SHAP(SHapley Additive explaints)是一种解释任何机器学习模型输出的博弈论方法。它使用博弈论的经典 Shapley 值及其相关扩展将最优信用分配与本地解释联系起来。*
 
-## 沙普利值
+### 沙普利值
 
 如上所述，沙普利值是基于经典博弈论。有许多游戏类型，如合作/非合作、对称/非对称、零和/非零和等。但是 Shapley 值是基于合作(联盟)博弈理论的。
 
 在联盟博弈理论中，一群玩家聚集在一起创造一些价值。你可以想象一群人一起成立一个公司来创造一些利润。Shapley 值是一种在玩家之间分配利润的方法。我们希望根据玩家的贡献在他们之间公平分配利润。
 
-## **通过示例了解 Shapley 值**
+### 通过示例了解 Shapley 值
 
 假设您已经训练了模型来预测房价。例如，该模型预测房价为 10 万美元。房子的大小是 2400 平方英尺，位于 HSR 布局，有 3 间卧室。现在，我们的目标是解释这个预测。假设$85，000 是给定数据集的平均房价。Shapley 值解释了与平均预测相比，每个特征值对预测的贡献有多大？
 
@@ -57,7 +59,7 @@
 
 这是 Shapley 值如何用于解释模型预测的核心概念。然而，SHAP 库的实现方式可能会有一些变化。对于好奇的读者，我建议您浏览一下实现细节或各自的研究论文。
 
-## **从沙普利值到 SHAP 值**
+### 从沙普利值到 SHAP 值
 
 SHAP 值基于沙普利值。受几种方法的启发，SHAP 的作者提出了一种解释模型预测的统一方法。请注意，在计算 SHAP 值时，沙普利值的核心概念仍然保持不变。对于好奇的读者来说，数学形式的细节可以在[这里](https://papers.nips.cc/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf)和[这里](https://christophm.github.io/interpretable-ml-book/shap.html)找到。
 
@@ -65,7 +67,7 @@ SHAP 值基于沙普利值。受几种方法的启发，SHAP 的作者提出了�
 
 既然我们已经理解了联盟博弈论，它与沙普利值和 SHAP 值的关系，以及它如何帮助机器学习模型的可解释性，现在是动手的时候了。
 
-# 装置
+## 装置
 
 ```
 pip install shap
@@ -73,7 +75,7 @@ pip install shap
 conda install -c conda-forge shap
 ```
 
-# 使用
+## 使用
 
 下面是 SHAP 的用法示例。我们将不得不使用不同的解释方法或情节类型。
 
@@ -91,11 +93,11 @@ SHAP 提供了以下计算 SHAP 值的方法/算法。每种方法都适合于�
 *   **LinearExplainer —** 顾名思义，这种方法非常适合线性模型。
 *   **KernelExplainer —** 这个方法是一个模型不可知的方法。意味着它可以用于解释任何模型——线性模型、树模型或深度学习模型。
 
-# 例子
+## 例子
 
 让我们试着去理解 TreeExplainer 和在 SHAP 可用于解释模型预测的不同绘图。请参考[此处的](https://github.com/slundberg/shap#sample-notebooks)获取官方样品笔记本。
 
-## 力图
+### 力图
 
 力图用于解释个别情况的预测。以下示例显示了测试数据集中第三个实例的力图。
 
@@ -123,7 +125,7 @@ shap.force_plot(explainer.expected_value, shap_values, X)
 
 ![](img/abca02635a76a6d88dff9ac5e9b5cc8c.png)
 
-## 依赖图
+### 依赖图
 
 为了理解单个特征如何影响模型的输出，可以使用依赖图。部分相关图说明了一个或多个特征与目标变量之间的关系。这种关系可以是线性的或非线性的(指数、二次等)。).注意，`dependence_plot()`方法会自动添加另一个与给定特性交互最多的特性。
 
@@ -135,7 +137,7 @@ shap.dependence_plot('LSTAT', shap_values, X_train)
 
 ![](img/0279bf414f5b6e792b0407167e41c821.png)
 
-## 汇总图
+### 汇总图
 
 摘要图用于找出对模型最重要的特征。在下面的示例中，我们绘制了每个样本的每个要素的 SHAP 值。然后，根据所有样本的 SHAP 值的总和对该图进行排序。
 
@@ -160,11 +162,11 @@ shap.summary_plot(shap_values, X_train, plot_type='bar')
 
 这里，我们只是通过 TreeExplainer 方法来解释模型。您可以探索其余的方法/算法— DeepExplainer、kernelExplainer、LinearExplainer 和 GradientExplainer。
 
-# 完全码
+## 完全码
 
 您可以在下面找到完整的代码。请注意，下面的代码中加载了一些可视化效果，因为它需要加载 javascript。
 
-# 结论
+## 结论
 
 在这篇文章中，你已经理解了一个流行的可解释的人工智能框架 SHAP。在这个过程中，你已经理解了它是如何与联盟博弈论、Shapley 值、Shap 值等联系起来的。对于好奇的读者，我建议你进一步探索 SHAP 图书馆以获得最大的收获，并浏览参考资料部分提到的链接。
 
@@ -180,9 +182,9 @@ towardsdatascience.com](https://towardsdatascience.com/5-explainable-ai-xai-fram
 
 ### 用石灰向可解释的人工智能迈出第一步
 
-medium.com](https://medium.com/towards-artificial-intelligence/lime-explaining-any-machine-learning-prediction-d663c457a740) 
+medium.com](https://medium.com/towards-artificial-intelligence/lime-explaining-any-machine-learning-prediction-d663c457a740)
 
-# 参考
+## 参考
 
 [](https://christophm.github.io/interpretable-ml-book/shap.html) [## 5.10 SHAP (SHapley 附加解释)|可解释的机器学习
 
@@ -193,3 +195,4 @@ christophm.github.io](https://christophm.github.io/interpretable-ml-book/shap.ht
 ### SHAP 是一种博弈论的方法来解释任何机器学习模型的输出…
 
 github.com](https://github.com/slundberg/shap)
+

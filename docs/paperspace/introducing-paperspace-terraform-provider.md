@@ -1,3 +1,4 @@
+
 # 介绍 Paperspace Terraform Provider
 
 > 原文：<https://blog.paperspace.com/introducing-paperspace-terraform-provider/>
@@ -12,7 +13,7 @@
 
 您将在 Paperspace cloud 上创建什么？👩‍💻⛅
 
-请和我一起快速演示一下这种新的超能力:
+请和我一起快速演示一下这种新的超能力：
 
 [https://www.youtube.com/embed/P3__yTs24rU?feature=oembed](https://www.youtube.com/embed/P3__yTs24rU?feature=oembed)
 

@@ -1,4 +1,5 @@
-# Matplotlib 基础知识入门| Python
+
+# Matplotlib 基础知识入门 | Python
 
 > 原文：<https://pub.towardsai.net/day-1-of-matplotlib-e942923a10ae?source=collection_archive---------0----------------------->
 
@@ -31,22 +32,20 @@
 
 ![](img/458713f2299f83b3f14e788e5e1ea561.png)
 
-我们看到有一个对象<matplottlib.collections>,我们可以使用 plt.show()去掉它</matplottlib.collections>
+我们看到有一个对象 `<matplottlib.collections>`，我们可以使用 `plt.show()` 去掉它。
 
 ![](img/be1ef08616fb78658617784c1af28e06.png)
 
-好了，这看起来更干净，现在我们将添加标题，x 轴和 y 轴标签
+好了，这看起来更干净，现在我们将添加标题，x 轴和 y 轴标签。
 
 ![](img/4306e6ac1c087d2db132ef7f5fac514b.png)
 
-这看起来更详细。今天的最后一件事，一切看起来都很好，但我们能调整我们的情节吗？是的，我们可以，plt.figure()让我们调整绘图区域的大小。
+这看起来更详细。今天的最后一件事，一切看起来都很好，但我们能调整我们的情节吗？是的，我们可以，`plt.figure()` 让我们调整绘图区域的大小。
 
 ![](img/a1128213eb44821efd18433232e3728c.png)
 
 今天到此为止，明天见另一个情节:)
 
-*Matplotlib 官方文档:*[*https://matplotlib.org/3.1.1/contents.html*](https://matplotlib.org/3.1.1/contents.html)
-
-*下载数据集链接:*[*https://www.kaggle.com/uciml/iris*](https://www.kaggle.com/uciml/iris)
-
-*源代码:*
+*   Matplotlib 官方文档: [https://matplotlib.org/3.1.1/contents.html](https://matplotlib.org/3.1.1/contents.html)
+*   下载数据集链接: [https://www.kaggle.com/uciml/iris](https://www.kaggle.com/uciml/iris)
+*   源代码:

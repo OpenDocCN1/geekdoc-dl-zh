@@ -1,3 +1,4 @@
+
 # 优化部署和推理模型
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/optimizing-models-for-deployment-and-inference>
@@ -22,13 +23,13 @@
 
 根据要转移的知识类型的不同，知识转移有多种方式。我们介绍两种比较常见的知识及其相应的迁移方法。
 
-*   **基于响应的知识**:基于响应的知识侧重于网络的最终输出。换句话说，目标是让学生学会输出与教师网络相似的预测。因此，执行这种知识转移的典型方式是通过基于教师和学生的预测计算损失，而不是基于学生和原始事实之间的比较。优化鼓励学生权重更新到与教师相似的空间，实现知识转移的目标。来自老师的这种软概率通常允许学生比实际使用基础真理学得更好。
+*   **基于响应的知识**：基于响应的知识侧重于网络的最终输出。换句话说，目标是让学生学会输出与教师网络相似的预测。因此，执行这种知识转移的典型方式是通过基于教师和学生的预测计算损失，而不是基于学生和原始事实之间的比较。优化鼓励学生权重更新到与教师相似的空间，实现知识转移的目标。来自老师的这种软概率通常允许学生比实际使用基础真理学得更好。
 
 ![Response-based knowledge](img/1fdb39a320ff772209dae63c87807be0.png)
 
 *Example of response-based knowledge | Source: Author*
 
-*   **基于特征的知识**:基于特征的知识强调教师和学生之间中间表征的差异，而不是输出的相似性。因此，传递要素需要在中间表示相似性过程中计算损失，而不是在最终输出中计算。这确保了学生的处理/提取方法也与教师的相似。
+*   **基于特征的知识**：基于特征的知识强调教师和学生之间中间表征的差异，而不是输出的相似性。因此，传递要素需要在中间表示相似性过程中计算损失，而不是在最终输出中计算。这确保了学生的处理/提取方法也与教师的相似。
 
 ![Feature-based Knowledge](img/19adc08a26c72c6b22dcf0ba7dbf9988.png)
 
@@ -44,33 +45,28 @@
 
 ### PTQ 诉沙特
 
-量化方法大致有两种:
+量化方法大致有两种：
 
-## 
-
-*   1 训练后量化(PTQ)，精度下降仅发生在模型训练之后。
-*   2 量化感知训练(QAT)，其中训练将量化考虑在内。
+1. 训练后量化（PTQ），精度下降仅发生在模型训练之后。
+2. 量化感知训练（QAT），其中训练将量化考虑在内。
 
 对于 PTQ，我们可以进一步将其分为 PTQ-动态和 PTQ-静态。PTQ 动态是最容易实现的，因为所有的模型权重被预先量化，并且只有激活在推理过程中被动态量化。如果在模型推理过程中加载权重比矩阵乘法本身要花费大量时间，那么 PTQ 动态法就是一个不错的选择。PTQ 静态，另一方面，使用一个代表性的数据集来寻找最佳的方法来量化权重和激活。
 
-#### **PTD-Q 实施**
+#### PTD-Q 实施
 
 ```py
- ```
 model_fp32 = M()
 
 model_int8 = torch.quantization.quantize_dynamic(
     model_fp32,
     {torch.nn.Linear},  
-    dtype=torch.qint8)  
-
-```py 
+    dtype=torch.qint8
+)
 ```
 
 通过上面这个简单的方法，你可以在训练后直接创建一个量化的模型。为了展示量化的能力，我们可以用下面的代码来测量之前和之后的模型大小。
 
 ```py
- ```
 def print_size_of_model(model, label=""):
     torch.save(model.state_dict(), "m.p")
     size=os.path.getsize("m.p")
@@ -81,19 +77,17 @@ def print_size_of_model(model, label=""):
 f=print_size_of_model(model_fp32,"fp32")
 q=print_size_of_model(model_int8,"int8")
 print("The model is {0:.2f} times smaller".format(f/q))
-
-```py 
 ```
 
-例如，1024 个输入和 256 个输出声道的线性层在量化后将比小 **3.97 倍。你可以通过测量随机 torch 张量需要多长时间来推断时间，你也会看到量子化的显著改善。**
+例如，1024 个输入和 256 个输出声道的线性层在量化后将比小 **3.97 倍**。你可以通过测量随机 torch 张量需要多长时间来推断时间，你也会看到量子化的显著改善。
 
 *欲了解更多信息，请访问 [Pytorch 文档](https://web.archive.org/web/20230106143853/https://pytorch.org/docs/stable/quantization.html)。*
 
-#### **量化的权衡**
+#### 量化的权衡
 
-简而言之，PTQ(尤其是 PTQ 动态)更容易用当前的库来实现，因为您可以以完美的精度正常地训练模型，然后选择在之后进行量化。缺点也是显而易见的:随着 PTQs 的增加，模型的精度可能会降低，因为随着顺序的矩阵乘法，网络变得相当不准确。
+简而言之，PTQ（尤其是 PTQ 动态）更容易用当前的库来实现，因为您可以以完美的精度正常地训练模型，然后选择在之后进行量化。缺点也是显而易见的：随着 PTQs 的增加，模型的精度可能会降低，因为随着顺序的矩阵乘法，网络变得相当不准确。
 
-qat 在一定程度上改善了前述的准确性问题，但在训练中直接应用量化更具挑战性，并且很难确定原始模型的真实潜力。假设计算是允许的，并且硬件相当先进，建议暂停量化，直到您了解模型的全部潜力，然后通过实现折衷对模型应用足够的量化。
+QAT 在一定程度上改善了前述的准确性问题，但在训练中直接应用量化更具挑战性，并且很难确定原始模型的真实潜力。假设计算是允许的，并且硬件相当先进，建议暂停量化，直到您了解模型的全部潜力，然后通过实现折衷对模型应用足够的量化。
 
 ### 层融合
 
@@ -109,11 +103,11 @@ qat 在一定程度上改善了前述的准确性问题，但在训练中直接�
 
 [ONNX](https://web.archive.org/web/20230106143853/https://onnx.ai/) ，开放神经网络交换的简称，是一个开源的生态系统，希望将复杂多样的机器学习库整合在一起。如今，人们可以在各种深度学习框架上编写复杂的网络——最著名的是 [Tensorflow](https://web.archive.org/web/20230106143853/https://www.tensorflow.org/) 和 [PyTorch](https://web.archive.org/web/20230106143853/https://pytorch.org/) 。虽然它们在语法上很相似，但实际上却大相径庭，不能互换。
 
-ONNX 是一个增加互操作性的库——来自不同库的每个模型都可以转换为 ONNX 格式，这可以很容易地针对不同的硬件进行优化。根据不同的部署目标(例如 CPU、GPU)，ONNX 可以相应地帮助优化它。
+ONNX 是一个增加互操作性的库——来自不同库的每个模型都可以转换为 ONNX 格式，这可以很容易地针对不同的硬件进行优化。根据不同的部署目标（例如 CPU、GPU），ONNX 可以相应地帮助优化它。
 
 当你的机器学习模型是从一个公司内的多个团队开发出来的时候，这一点特别有帮助。每个团队可以根据他们自己的偏好试验模型和库，并且仍然可以无缝地将模型组合在一起，最终用于生产。
 
-欲了解更多信息，请查看关于 ONNX 图书馆的[优势的文章。](https://web.archive.org/web/20230106143853/https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e)
+欲了解更多信息，请查看关于 ONNX 图书馆的[优势的文章](https://web.archive.org/web/20230106143853/https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e)。
 
 ## 确定部署模式
 
@@ -121,16 +115,16 @@ ONNX 是一个增加互操作性的库——来自不同库的每个模型都可
 
 ### 单样本推理部署
 
-也许机器学习模型最常见的用例是将它作为服务(通过 API 或 direct UI)为客户端请求打开，一次一个样本(例如，使用 Google API 对特定图像执行图像分割)。在这种情况下，需要对单个样本进行推断以进行实时响应。因此，如果模型仅在客户端请求时初始化，模型将导致运行时间变慢，过多的模型共存，并超出机器的内存容量。
+也许机器学习模型最常见的用例是将它作为服务（通过 API 或 direct UI）为客户端请求打开，一次一个样本（例如，使用 Google API 对特定图像执行图像分割）。在这种情况下，需要对单个样本进行推断以进行实时响应。因此，如果模型仅在客户端请求时初始化，模型将导致运行时间变慢，过多的模型共存，并超出机器的内存容量。
 
 避免这种情况的标准方法是将模型部署为 web 服务，并将其配置为持续待机模式。像 [Flask](https://web.archive.org/web/20230106143853/https://flask.palletsprojects.com/en/2.2.x/) 这样的库允许这样的部署，可以很容易地集成到 PyTorch 管道中。简而言之，您应该在 web 服务器上预先加载现有的模型和权重，以便从客户端接收到的任何请求都被发送到已经加载的模型进行推理。
 
-*py torch 模型在烧瓶上的简单实现可以在这里找到*[](https://web.archive.org/web/20230106143853/https://pytorch.org/tutorials/intermediate/flask_rest_api_tutorial.html)**。**
+*PyTorch 模型在 Flask 上的简单实现可以在这里找到*[](https://web.archive.org/web/20230106143853/https://pytorch.org/tutorials/intermediate/flask_rest_api_tutorial.html)**。**
 
- *请注意，在大量请求和大量数据传输的情况下，此管道仍然可能遇到瓶颈。因此，在设计 Flask 或其他基于服务器的模型时，有两个主要细节需要考虑:
+请注意，在大量请求和大量数据传输的情况下，此管道仍然可能遇到瓶颈。因此，在设计 Flask 或其他基于服务器的模型时，有两个主要细节需要考虑：
 
-1.  避免向服务器端发送不必要的数据。以图像识别为例:如果模型接受的图像大小为(224，224)，则在终端机器上执行图像预处理比以全分辨率发送图像更可行。对于检测等任务，将预测作为边界框坐标发送，而不是直接发回图像。
-2.  同时打开多个模型。这将避免交通高峰期的拥挤。然而，根据公司的计算能力，太多的模型同时驻留在 GPU 中也可能导致总体推理时间变慢和内存错误。
+1. 避免向服务器端发送不必要的数据。以图像识别为例：如果模型接受的图像大小为（224，224），则在终端机器上执行图像预处理比以全分辨率发送图像更可行。对于检测等任务，将预测作为边界框坐标发送，而不是直接发回图像。
+2. 同时打开多个模型。这将避免交通高峰期的拥挤。然而，根据公司的计算能力，太多的模型同时驻留在 GPU 中也可能导致总体推理时间变慢和内存错误。
 
 ### 批量部署
 
@@ -140,59 +134,52 @@ ONNX 是一个增加互操作性的库——来自不同库的每个模型都可
 
 ### 将模型部署到边缘设备上
 
-与基于网络服务的模型相反，在基于网络服务的模型中，客户端必须将数据传输到中央服务器以获得反馈，在边缘设备(例如，个人移动电话)上部署相同的模型也是一种可能的替代方案。这种部署方法将允许推断时间更快，特别是对于大量数据(传输瓶颈)。然而，精确的模型，尤其是基于深度学习的模型，通常需要非常繁重的计算，而手机或其他边缘设备无法执行。对于这种部署模式，必须牺牲更多的精华/更轻的架构，甚至牺牲精度。
+与基于网络服务的模型相反，在基于网络服务的模型中，客户端必须将数据传输到中央服务器以获得反馈，在边缘设备（例如，个人移动电话）上部署相同的模型也是一种可能的替代方案。这种部署方法将允许推断时间更快，特别是对于大量数据（传输瓶颈）。然而，精确的模型，尤其是基于深度学习的模型，通常需要非常繁重的计算，而手机或其他边缘设备无法执行。对于这种部署模式，必须牺牲更多的精华/更轻的架构，甚至牺牲精度。
 
 ## 优化模型中的模型修剪
 
 另一个需要考虑的重要步骤是模型修剪，这将极大地提高模型投入生产时的效率。
 
-网络剪枝实质上是在网络权重上覆盖二进制掩码，以便使用较少的权重进行预测。根据修剪方法的不同，屏蔽的具体方式会有所不同，但最常见的方式是简单地修剪具有最小幅度(即，对结果的影响最小)的权重。修剪会导致以下影响:
+网络剪枝实质上是在网络权重上覆盖二进制掩码，以便使用较少的权重进行预测。根据修剪方法的不同，屏蔽的具体方式会有所不同，但最常见的方式是简单地修剪具有最小幅度（即，对结果的影响最小）的权重。修剪会导致以下影响：
 
-## 
-
-*   1 减少延迟和推理成本
-*   2 增加内存空间，降低功耗。
+1. 减少延迟和推理成本
+2. 增加内存空间，降低功耗。
 
 ### PyTorch 中的修剪
 
-对于 PyTorch 之类的库，修剪可以非常简单，例如:
+对于 PyTorch 之类的库，修剪可以非常简单，例如：
 
 ```py
- ```
 import torch.nn.utils.prune as prune
-
-```py 
 ```
 
-现在，给定一个模型，您可以简单地调用任何您想要的修剪函数，例如:
+现在，给定一个模型，您可以简单地调用任何您想要的修剪函数，例如：
 
 ```py
- ```
 prune.random_unstructured(module, name="weight", amount=0.3)
-```py 
 ```
 
-Tensorflow 中的修剪
+### Tensorflow 中的修剪
 
-### 如果你是 Tensorflow 而不是 PyTorch 的粉丝，还有一个为你指定的优化库，称为 TensorFlow 优化工具包。该工具包介绍了一种减少网络权重和增加网络负载的重要方法——剪枝。
+如果你是 Tensorflow 而不是 PyTorch 的粉丝，还有一个为你指定的优化库，称为 TensorFlow 优化工具包。该工具包介绍了一种减少网络权重和增加网络负载的重要方法——剪枝。
 
 *更多详情请参考[张量流模型优化](https://web.archive.org/web/20230106143853/https://www.tensorflow.org/model_optimization)。*
 
-用于模型优化的在线深度学习
+## 用于模型优化的在线深度学习
 
-## 数据特征经常随着时间而变化:时间序列数据的分析不再适用于黑天鹅事件；一个物体的照片随着更好的照相机而发展。因此，优化模型以进行部署的主要工作是在通过不断的监控和改进部署模型之后开始的。
+数据特征经常随着时间而变化：时间序列数据的分析不再适用于黑天鹅事件；一个物体的照片随着更好的照相机而发展。因此，优化模型以进行部署的主要工作是在通过不断的监控和改进部署模型之后开始的。
 
-虽然通过合并新收集的数据进行简单的重新训练解决了这个问题，但是从头开始重新训练的计算最终是昂贵的，并且通常是耗时的(在 ImageNet-22k 上训练模型可能需要几天，即使使用高级 GPU 也是如此)。本节介绍了从头再培训的替代方案:在线深度学习。
+虽然通过合并新收集的数据进行简单的重新训练解决了这个问题，但是从头开始重新训练的计算最终是昂贵的，并且通常是耗时的（在 ImageNet-22k 上训练模型可能需要几天，即使使用高级 GPU 也是如此）。本节介绍了从头再培训的替代方案：在线深度学习。
 
-什么是在线深度学习？
+### 什么是在线深度学习？
 
-### 传统的深度学习是通过优化方法来执行的，例如对整个数据集进行随机梯度下降。在线深度学习旨在解决只有新来的数据可用的限制，并对当前训练的模型执行在线梯度下降(OGD ),以适应学习的新特征。在 OGD 的前提下，还引入了其他方法，如对冲反向传播，以通过确定模型的适当深度来进一步改进在线深度学习方法。
+传统的深度学习是通过优化方法来执行的，例如对整个数据集进行随机梯度下降。在线深度学习旨在解决只有新来的数据可用的限制，并对当前训练的模型执行在线梯度下降（OGD），以适应学习的新特征。在 OGD 的前提下，还引入了其他方法，如对冲反向传播，以通过确定模型的适当深度来进一步改进在线深度学习方法。
 
-数据隐私问题
+### 数据隐私问题
 
-### 然而，使用新检索的数据仍然会导致隐私问题。您的服务的客户可能不希望他们的数据被发送回中央服务器以进行进一步的模型优化。为此，引入了学习算法的一个分支，即联邦学习。
+然而，使用新检索的数据仍然会导致隐私问题。您的服务的客户可能不希望他们的数据被发送回中央服务器以进行进一步的模型优化。为此，引入了学习算法的一个分支，即联邦学习。
 
-联合学习旨在在边缘设备(或客户端)上执行训练，并使用该训练来更新中心模型。一种常见的方法如下所示:
+联合学习旨在在边缘设备（或客户端）上执行训练，并使用该训练来更新中心模型。一种常见的方法如下所示：
 
 ![Model optimisation](img/d5d15c6bd204d901618fb7d3432c33a9.png)
 
@@ -200,26 +187,28 @@ Tensorflow 中的修剪
 
 Federated learning aims to perform the training on the edge devices (or customer end) and use that to update the central model. A common approach is illustrated as the following:
 
-## 1 中央服务器端模型将模型复制到边缘设备。
-
-*   2 边缘设备模型使用在线学习算法和给定数据进行优化。
-*   3 模型被发送回服务器以优化中央模型。
-*   3 The models are sent back to the server to optimise the central model.
+1. 中央服务器端模型将模型复制到边缘设备。
+2. 边缘设备模型使用在线学习算法和给定数据进行优化。
+3. 模型被发送回服务器以优化中央模型。
 
 关于如何执行这种联合学习算法，存在多种变体，但是总而言之，它们防止了机密数据的传输，并且仍然相应地改进了中央模型。
 
-尾注
+## 尾注
 
-## 本文作为一个端到端的指南，帮助您将机器学习模型连接到部署和推理的最佳状态。我们首先通过引入知识提炼和量化来提高网络的内存和速度容量，以及 ONNX 来优化网络以适应不同的硬件。
+本文作为一个端到端的指南，帮助您将机器学习模型连接到部署和推理的最佳状态。我们首先通过引入知识提炼和量化来提高网络的内存和速度容量，以及 ONNX 来优化网络以适应不同的硬件。
 
 之后，我们介绍了要考虑的不同部署模式，并简要介绍了 Tensorflow 的修剪功能。最后，我们介绍了将模型投入生产时的错误检测方法，以及在线学习和联合学习机制，以继续优化您的模型，使其尽可能达到最佳性能。每个场景都是不同的，但希望这篇文章可以使优化深度学习模型以进行部署的艰巨过程稍微顺利一些。
 
-参考
+## 参考
 
-### [https://neptune.ai/blog/must-do-error-analysis](https://web.archive.org/web/20230106143853/https://neptune.ai/blog/must-do-error-analysis)
+1. [https://neptune.ai/blog/must-do-error-analysis](https://web.archive.org/web/20230106143853/https://neptune.ai/blog/must-do-error-analysis)
+2. [https://www.tensorflow.org/model_optimization](https://web.archive.org/web/20230106143853/https://www.tensorflow.org/model_optimization)
+3. [https://pytorch.org/docs/stable/quantization.html](https://web.archive.org/web/20230106143853/https://pytorch.org/docs/stable/quantization.html)
 
-1.  [https://www.tensorflow.org/model_optimization](https://web.archive.org/web/20230106143853/https://www.tensorflow.org/model_optimization)
-2.  [https://pytorch.org/docs/stable/quantization.html](https://web.archive.org/web/20230106143853/https://pytorch.org/docs/stable/quantization.html)
-3.  [https://py torch . org/tutorials/intermediate/flask _ rest _ API _ tutorial . html](https://web.archive.org/web/20230106143853/https://pytorch.org/tutorials/intermediate/flask_rest_api_tutorial.html)
-4.  [https://medium . com/true face-ai/two-benefits-of-the-onnx-library-for-ml-models-4 B3 e 417 df 52e](https://web.archive.org/web/20230106143853/https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e)
-5.  [https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e](https://web.archive.org/web/20230106143853/https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e)*
+
+
+3. [https://py torch . org/tutorials/intermediate/flask _ rest _ API _ tutorial . html](https://web.archive.org/web/20230106143853/https://pytorch.org/tutorials/intermediate/flask_rest_api_tutorial.html)
+
+4. [https://medium . com/true face-ai/two-benefits-of-the-onnx-library-for-ml-models-4 B3 e 417 df 52e](https://web.archive.org/web/20230106143853/https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e)
+
+5. [https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e](https://web.archive.org/web/20230106143853/https://medium.com/trueface-ai/two-benefits-of-the-onnx-library-for-ml-models-4b3e417df52e)

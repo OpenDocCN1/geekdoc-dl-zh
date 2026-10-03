@@ -1,3 +1,5 @@
+
+
 # 使用 Keras 和 Streamlit 进行人脸验证
 
 > 原文：<https://blog.paperspace.com/face-verification-with-keras/>
@@ -18,7 +20,7 @@ MTCNN 代表多任务级联卷积神经网络，在本文的[中首次提出。�
 
 上述三级级联框架的输入是已经被调整大小到不同比例的图像，以便构建图像金字塔。
 
-在本文中，我们将使用 [Iván de Paz Centeno 的](https://github.com/ipazc/mtcnn)实现该文件。它以 pip 安装包的形式提供。
+在本文中，我们将使用 [Iván de Paz Centeno 的](https://github.com/ipcaz/mtcnn)实现该文件。它以 pip 安装包的形式提供。
 
 ```py
 pip install mtcnn
@@ -255,6 +257,9 @@ Streamlit 允许我们只需点击两次按钮即可部署机器学习应用程�
 
 ## 最后的想法
 
-在本文中，您看到了如何使用 Streamlit 和 Keras 构建和部署图像验证应用程序。 [Streamlit](https://www.udemy.com/course/streamlit) 可用于构建和部署各种数据科学和机器学习应用。它的语法也很容易掌握。在 VGG 模型中，我们使用了 ResNet 架构，您可以尝试不同的模型，如 [VGG16](https://keras.io/api/applications/vgg/) 和 SENet 50，并比较结果。如果你觉得雄心勃勃，你还可以[进一步微调模型](https://github.com/rcmalli/keras-vggface)。
+
+
+
+在本文中，您看到了如何使用 `Streamlit` 和 `Keras` 构建和部署图像验证应用程序。 [Streamlit](https://www.udemy.com/course/streamlit) 可用于构建和部署各种数据科学和机器学习应用。它的语法也很容易掌握。在 `VGG` 模型中，我们使用了 `ResNet` 架构，您可以尝试不同的模型，如 [VGG16](https://keras.io/api/applications/vgg/) 和 `SENet 50`，并比较结果。如果你觉得雄心勃勃，你还可以[进一步微调模型](https://github.com/rcmalli/keras-vggface)。
 
 就这样了，伙计们！

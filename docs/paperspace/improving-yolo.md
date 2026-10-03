@@ -1,8 +1,10 @@
+
+
 # 如何提高 YOLOv3
 
 > 原文：<https://blog.paperspace.com/improving-yolo/>
 
-YOLOv3 是一种流行的快速对象检测算法，但遗憾的是不如 RetinaNet 或更快的 RCNN 准确，你可以在下图中看到。在这篇文章中，我将讨论最近的对象检测文献中提出的两种简单而强大的方法来改进 YOLOv3。这些是:1) [用于对象检测的不同训练试探法](https://arxiv.org/abs/1902.04103)，以及 2) [特征金字塔的自适应空间融合](https://arxiv.org/abs/1911.09516)。我们将一个一个来看。让我们深入研究一下。
+YOLOv3 是一种流行的快速对象检测算法，但遗憾的是不如 RetinaNet 或更快的 RCNN 准确，你可以在下图中看到。在这篇文章中，我将讨论最近的对象检测文献中提出的两种简单而强大的方法来改进 YOLOv3。这些是：1) [用于对象检测的不同训练试探法](https://arxiv.org/abs/1902.04103)，以及 2) [特征金字塔的自适应空间融合](https://arxiv.org/abs/1911.09516)。我们将一个一个来看。让我们深入研究一下。
 
 ![](img/40e96a9cb5a4b5979a0d1e6938677385.png)
 
@@ -10,7 +12,7 @@ Source: [YOLOv3 paper](https://arxiv.org/abs/1804.02767)
 
 ## 用于对象检测的不同训练启发法
 
-随着精细训练程序的使用，图像分类网络的性能有了很大的提高。关于这些训练技巧的简单讨论可以在[这里找到](http://openaccess.thecvf.com/content_CVPR_2019/papers/He_Bag_of_Tricks_for_Image_Classification_with_Convolutional_Neural_Networks_CVPR_2019_paper.pdf)来自 [CPVR](http://openaccess.thecvf.com/content_CVPR_2019/papers/He_Bag_of_Tricks_for_Image_Classification_with_Convolutional_Neural_Networks_CVPR_2019_paper.pdf) 2019。类似地，对于对象检测网络，一些人提出了不同的训练试探法(1)，例如:
+随着精细训练程序的使用，图像分类网络的性能有了很大的提高。关于这些训练技巧的简单讨论可以在[这里找到](http://openaccess.thecvf.com/content_CVPR_2019/papers/He_Bag_of_Tricks_for_Image_Classification_with_Convolutional_Neural_Networks_CVPR_2019_paper.pdf)来自 [CPVR](http://openaccess.thecvf.com/content_CVPR_2019/papers/He_Bag_of_Tricks_for_Image_Classification_with_Convolutional_Neural_Networks_CVPR_2019_paper.pdf) 2019。类似地，对于对象检测网络，一些人提出了不同的训练试探法(1)，例如：
 
 *   保持几何对齐的图像混淆
 *   使用余弦学习率调度程序
@@ -20,7 +22,7 @@ Source: [YOLOv3 paper](https://arxiv.org/abs/1804.02767)
 
 这些修改将 YOLOv3 的 mAP@(.5:.9)分数从 33.0 提高到 37.0，而在推断期间没有任何额外的计算成本，并且在训练期间计算成本的增加可以忽略不计(1)。可以在[这里](https://gluon-cv.mxnet.io/model_zoo/detection.html#id81)找到经过预训练重量的改良 YOLOv3。为了理解这些启发背后的直觉，我们将一个一个地看它们。
 
-### 图像 _ 混合
+### 图像混合
 
 先说 [mixup](https://arxiv.org/abs/1710.09412) 训练。在图像分类网络中，图像混合只是两幅图像的像素的线性插值(例如下面的左图)。用于图像分类的混合算法中的混合比率的分布是从一个[贝塔分布](https://en.wikipedia.org/wiki/Beta_distribution)，B(0.2，0.2)中得出的，该分布也用于混合使用相同比率的独热图像标签。为了执行混合，两个图像必须具有相同的尺寸，因此它们通常被调整大小，然而这将需要图像中存在的对象的边界框也被调整大小。为了避免这种麻烦，使用了一种新的图像混合策略。它从两个图像中取出一个最大宽度和最大高度的图像，像素值等于 0 到 255，并向其添加两个图像的线性插值。对于这种混合策略，从β分布 B(1.5，1.5)获得混合比率，因为(1)发现对于对象检测，B(1.5，1.5)给出视觉上连贯的混合图像和经验上更好的地图分数。对象标签被合并为一个新数组。这将在下面演示。现在我们有一种混合方法用于图像分类，另一种用于物体检测。
 
@@ -61,7 +63,7 @@ Comparison of step scheduler vs cosine scheduler on the PASCAL VOC 2007 test set
 
 ### 分类标题标签平滑
 
-在标签平滑中，我们使用以下公式将我们的独热编码标签转换为平滑概率分布:
+在标签平滑中，我们使用以下公式将我们的独热编码标签转换为平滑概率分布：
 
 ![](img/6a954b050c73a82c65fbcbe898460335.png)
 
@@ -175,6 +177,13 @@ def random_crop(image, boxes, labels, ratios = None):
 
 Several data augmentations to be applied during training
 
+
+
+
+# 数据预处理与特征金字塔自适应空间融合
+
+## 数据预处理
+
 ```py
 def preproc_for_test(image, input_size, mean, std):
 	''' 
@@ -200,7 +209,7 @@ def preproc_for_test(image, input_size, mean, std):
 
 Data augmentation to be applied for testing/validation
 
-除了上述试探法，在输入图像的不同比例下训练 YOLOv3 模型，如{ 320 x 320352 x 352384 x 384416 x 416448 x 448480 x 480512 x 512544 x 544576 x 576608 x 608 }，降低了过度拟合的风险，并提高了模型的泛化能力，就像标准的 YOLOv3 训练一样。这些变化极大地提高了 YOLOv3 的性能，但接下来我们将研究另一种方法，称为要素金字塔的自适应空间融合。如果与这些训练试探法相结合，这种技术可以使 YOLOv3 的性能甚至比更快的 RCNN 或 Mask RCNN (2)等基线更好。
+除了上述试探法，在输入图像的不同比例下训练 YOLOv3 模型，如`{ 320 x 320352 x 352384 x 384416 x 416448 x 448480 x 480512 x 512544 x 544576 x 576608 x 608 }`，降低了过度拟合的风险，并提高了模型的泛化能力，就像标准的 YOLOv3 训练一样。这些变化极大地提高了 YOLOv3 的性能，但接下来我们将研究另一种方法，称为要素金字塔的自适应空间融合。如果与这些训练试探法相结合，这种技术可以使 YOLOv3 的性能甚至比更快的 RCNN 或 Mask RCNN (2)等基线更好。
 
 ## 特征金字塔的自适应空间融合
 
@@ -210,7 +219,7 @@ Data augmentation to be applied for testing/validation
 
 不同分辨率特征的组合是通过按元素方式连接或添加它们来完成的。一些人已经提出了一种方法来组合这些特征地图，使得只有来自每个比例特征地图的相关信息被保留用于组合(2)。下图对此进行了总结。简而言之，不是像在标准 YOLOv3 中那样对每个级别的特征进行预测，而是首先对来自三个级别的特征进行重新缩放，然后在每个级别进行自适应组合，然后对这些新特征执行预测/检测。
 
-为了更好地理解这一点，我们将看看这种方法的两个重要步骤:1)相同的重新缩放和 2)自适应特征融合。
+为了更好地理解这一点，我们将看看这种方法的两个重要步骤：1)相同的重新缩放和 2)自适应特征融合。
 
 ![](img/5aec03e2e6ffa1d194c98df4558f923a.png)
 
@@ -297,7 +306,7 @@ Performs upscaling or downscaling given the level number and set of features
 
 ### 自适应特征融合
 
-重新调整要素后，通过对所有三个重新调整的要素地图的每个像素进行加权平均来合并要素(假设所有通道的权重相同)。这些权重是在我们训练网络时动态学习的。这个等式可以更好地解释它:
+重新调整要素后，通过对所有三个重新调整的要素地图的每个像素进行加权平均来合并要素(假设所有通道的权重相同)。这些权重是在我们训练网络时动态学习的。这个等式可以更好地解释它：
 
 ![](img/e02532668aed1107548458c97e04309c.png)
 
@@ -355,11 +364,14 @@ Performs Adaptive Feature Fusion given rescaled features
 
 ## 尾注
 
-在本文中，我们看到了如何通过使用简单的对象检测训练试探法和自适应特征融合的新技术，在不增加或仅少量增加推理成本的情况下，显著改善 YOLOv3 基线。这些方法需要最少的架构更改，并且可以轻松集成。上面提到的训练试探法也可以直接用于微调预训练的 YOLOv3 模型。改进后的 YOLOv3 无疑在速度和精度之间提供了更好的平衡。您可以在这里找到使用上述方法对您的自定义数据[进行微调的完整代码。](https://github.com/SKRohit/Improving-YOLOv3)
+
+
+在本文中，我们看到了如何通过使用简单的对象检测训练试探法和自适应特征融合的新技术，在不增加或仅少量增加推理成本的情况下，显著改善`YOLOv3`基线。这些方法需要最少的架构更改，并且可以轻松集成。上面提到的训练试探法也可以直接用于微调预训练的`YOLOv3`模型。改进后的`YOLOv3`无疑在速度和精度之间提供了更好的平衡。您可以在这里找到使用上述方法对您的自定义数据[进行微调的完整代码。](https://github.com/SKRohit/Improving-YOLOv3)
 
 [SKRohit/Improving-YOLOv3Few training heuristics and small architectural changes that can significantly improve YOLOv3 performance with tiny increase in inference cost. - SKRohit/Improving-YOLOv3![](img/0973ea8ce7121c320f68413e2a2f23ab.png)GitHubSKRohit![](img/d060aa4b9184a2ea5a1164b3e2d249fc.png)](https://github.com/SKRohit/Improving-YOLOv3)
 
 ### 参考
 
-1.  [用于训练目标检测神经网络的一包赠品](https://arxiv.org/abs/1902.04103)
-2.  [学习空间融合进行单镜头物体检测](https://arxiv.org/abs/1911.09516)
+1. [用于训练目标检测神经网络的一包赠品](https://arxiv.org/abs/1902.04103)
+
+2. [学习空间融合进行单镜头物体检测](https://arxiv.org/abs/1911.09516)

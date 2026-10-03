@@ -1,4 +1,5 @@
-# NLP 新闻密码| 02.02.20
+
+# NLP 新闻密码 | 02.02.20
 
 > 原文：<https://pub.towardsai.net/nlp-news-cypher-02-02-20-16dda25930bd?source=collection_archive---------1----------------------->
 
@@ -23,19 +24,19 @@
 # 本周:
 
 > BERTs 通用语
-> 
+>
 > 深度学习训练营
-> 
+>
 > 米娜令人费解
-> 
+>
 > 有意识的头脑
-> 
+>
 > 表示感谢
-> 
+>
 > S&P 全球 NLP 白皮书
-> 
+>
 > 部署难题
-> 
+>
 > 本周数据集:QA-SRL 银行
 
 # BERTs 通用语
@@ -64,7 +65,7 @@
 
 ### 现代的对话代理(聊天机器人)趋向于高度专业化——只要用户不偏离主题，它们就会表现良好…
 
-ai.googleblog.com](https://ai.googleblog.com/2020/01/towards-conversational-agent-that-can.html) 
+ai.googleblog.com](https://ai.googleblog.com/2020/01/towards-conversational-agent-that-can.html)
 
 # 有意识的头脑
 
@@ -77,16 +78,20 @@ ai.googleblog.com](https://ai.googleblog.com/2020/01/towards-conversational-agen
 似乎每次我阅读 FloydHub 的文章时，阅读前的一个明确的先决条件是热可可和壁炉。在最近的一篇文章中，他们举例说明了各种标记化器以及它们在功能上的不同。下面是讨论过的标记化器(并做一个更详细的介绍):
 
 > 子词标记化
+>
 > 字节对编码(BPE)
+>
 > 单字子词标记化
+>
 > 单词块
+>
 > 句子块
 
 [](https://blog.floydhub.com/tokenization-nlp/) [## 记号赋予器:机器如何读取
 
 ### 深度学习(DL)自然语言处理(NLP)的世界正在快速发展。我们试图捕捉一些…
 
-blog.floydhub.com](https://blog.floydhub.com/tokenization-nlp/) 
+blog.floydhub.com](https://blog.floydhub.com/tokenization-nlp/)
 
 # S&P 全球 NLP 白皮书
 
@@ -112,7 +117,7 @@ S&P 全球市场研究公司发布了几份关于自然语言处理在金融中�
 
 ### 看看将大规模模型部署到生产中的瓶颈
 
-towardsdatascience.com](https://towardsdatascience.com/too-big-to-deploy-how-gpt-2-is-breaking-production-63ab29f0897c) 
+towardsdatascience.com](https://towardsdatascience.com/too-big-to-deploy-how-gpt-2-is-breaking-production-63ab29f0897c)
 
 # 本周数据集:QA-SRL 银行
 
@@ -126,7 +131,7 @@ towardsdatascience.com](https://towardsdatascience.com/too-big-to-deploy-how-gpt
 
 ### 编辑描述
 
-browse.qasrl.org](http://browse.qasrl.org/) 
+browse.qasrl.org](http://browse.qasrl.org/)
 
 **在哪里？**
 
@@ -134,12 +139,12 @@ browse.qasrl.org](http://browse.qasrl.org/)
 
 ### 该库是 QA-SRL 银行 2.0 的参考点，该数据集在论文《大规模 QA-SRL…
 
-github.com](https://github.com/uwnlp/qasrl-bank) 
+github.com](https://github.com/uwnlp/qasrl-bank)
 
 > 每周日，我们都会对来自世界各地的研究人员的 NLP 新闻和代码进行每周综述。
-> 
+>
 > 如果您喜欢这篇文章，请帮助我们，并与朋友或社交媒体分享！
-> 
+>
 > *如需完整报道，请关注我们的推特:*[*@ Quantum _ Stat*](https://twitter.com/Quantum_Stat)
 
 ![](img/165883b94029a1643eec9e1bebc350b5.png)

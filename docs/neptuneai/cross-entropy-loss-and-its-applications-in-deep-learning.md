@@ -1,19 +1,22 @@
+
+
 # 交叉熵损失及其在深度学习中的应用
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/cross-entropy-loss-and-its-applications-in-deep-learning>
 
-在 21 世纪，大多数企业都在使用机器学习和深度学习来自动化他们的流程、决策、提高疾病检测的效率等。公司如何优化这些模型？他们如何确定模型的效率？评估模型效率的一种方法是**准确性。**精度越高，模型效率越高。因此，有必要通过优化模型来提高精度；通过应用 [**损失函数**](https://web.archive.org/web/20221206001915/https://towardsdatascience.com/common-loss-functions-in-machine-learning-46af0ffc4d23) **。**在这篇文章中，我们学习下面的内容，更侧重于 [**交叉熵函数**](https://web.archive.org/web/20221206001915/https://machinelearningmastery.com/cross-entropy-for-machine-learning/) 。
+在 21 世纪，大多数企业都在使用机器学习和深度学习来自动化他们的流程、决策、提高疾病检测的效率等。公司如何优化这些模型？他们如何确定模型的效率？评估模型效率的一种方法是**准确性**。精度越高，模型效率越高。因此，有必要通过优化模型来提高精度；通过应用[**损失函数**](https://web.archive.org/web/20221206001915/https://towardsdatascience.com/common-loss-functions-in-machine-learning-46af0ffc4d23)。在这篇文章中，我们学习下面的内容，更侧重于[**交叉熵函数**](https://web.archive.org/web/20221206001915/https://machinelearningmastery.com/cross-entropy-for-machine-learning/)。
 
-*   什么是损失函数？
-*   离散损失函数和连续损失函数的区别。
-*   交叉熵损失函数。(在二分类和多类分类中，理解交叉熵公式)
-*   在深度学习框架中应用交叉熵；PyTorch 和 TensorFlow。
+- 什么是损失函数？
+- 离散损失函数和连续损失函数的区别。
+- 交叉熵损失函数。(在二分类和多类分类中，理解交叉熵公式)
+- 在深度学习框架中应用交叉熵；`PyTorch`和`TensorFlow`。
 
 ## 损失函数
 
 在大多数情况下，误差函数和损失函数的意思是相同的，但有微小的区别。
 
 > 一个**误差函数**测量/计算我们的模型偏离正确预测的程度。
+
 > 一个**损失函数**对误差进行运算，以量化特定大小/方向的误差有多糟糕，该误差受到导致不正确预测的负面后果的影响。
 
 损失函数可以是离散的，也可以是连续的。
@@ -50,17 +53,17 @@
 
 为了将误差函数从离散型转换为连续型误差函数，我们需要对每个学生的线性得分值应用一个激活函数，这将在后面讨论。
 
-比如图 2 中的 ***，模型预测输出决定一个学生会及格还是不及格；这个模型回答了这个问题，学生 A 会通过 SAT 考试吗？***
+比如图 2 中的***，模型预测输出决定一个学生会及格还是不及格；这个模型回答了这个问题，学生 A 会通过 SAT 考试吗？***
 
 一个连续的问题是，学生 A 通过 SAT 考试的可能性有多大？答案是 30%或 70%等等。，有可能。
 
-我们如何确保我们的模型预测输出在(0，1)范围内或连续？我们对每个学生的线性分数应用一个激活函数。我们的例子是我们所说的二进制分类，其中有两类，要么通过，要么失败。在这种情况下，应用的激活函数被称为**s 形激活函数。**
+我们如何确保我们的模型预测输出在(0，1)范围内或连续？我们对每个学生的线性分数应用一个激活函数。我们的例子是我们所说的二进制分类，其中有两类，要么通过，要么失败。在这种情况下，应用的激活函数被称为**s 形激活函数**。
 
 通过以上做法，错误不再是两个学生没有通过 SAT 考试，而是学生每个错误的总和。
 
 在图 2 中使用概率可以更容易地对每个学生的误差(他们离及格有多远)求和，从而更容易地逐步移动预测线，直到我们获得最小的求和误差。
 
-下面的公式表示 sigmoid 函数( **x** 是每个点的值):
+下面的公式表示 sigmoid 函数(**x**是每个点的值):
 
 ![](img/bd56292312fccc59320dfdd9c8d588d1.png)
 
@@ -136,7 +139,7 @@
 
 **注。** *前面我们讨论过* *“在深度学习中，模型对每个输入应用线性回归，即输入特征的线性组合。*
 
-每个模型将*线性回归函数(f(x) = wx + b)* 应用于每个学生，以生成线性分数。然后使用 *sigmoid 函数*将线性得分转换为概率。让我们假设这两个模型给出了图表的概率，其中蓝色区域表示通过，而红色区域表示失败。
+每个模型将*线性回归函数(`f(x) = wx + b`)* 应用于每个学生，以生成线性分数。然后使用 *sigmoid 函数*将线性得分转换为概率。让我们假设这两个模型给出了图表的概率，其中蓝色区域表示通过，而红色区域表示失败。
 
 模型 A
 
@@ -154,11 +157,11 @@
 
 产品概率模型 A:
 
-0.1 * 0.7 * 0.6 * 0.2   = 0.0084
+`0.1 * 0.7 * 0.6 * 0.2 = 0.0084`
 
 产品概率模型 B:
 
-0.8 * 0.6 * 0.7 * 0.9 =  0.3024
+`0.8 * 0.6 * 0.7 * 0.9 = 0.3024`
 
 模型 B 的产品概率优于模型 a。
 
@@ -168,29 +171,29 @@
 
 测井模型 A:
 
-对数(0.1) +对数(0.7) +对数(0.6) +对数(0.2)
+`log(0.1) + log(0.7) + log(0.6) + log(0.2)`
 
--1  +  -0.154    +   -0.221     + -0.698   = -2.073
+`-1 + -0.154 + -0.221 + -0.698 = -2.073`
 
 测井模型 B:
 
-对数(0.8) +对数(0.6) +对数(0.7) +对数(0.9)
+`log(0.8) + log(0.6) + log(0.7) + log(0.9)`
 
- -0.09 + -0.22 + -0.15  + -0.045 = -0.505
+`-0.09 + -0.22 + -0.15 + -0.045 = -0.505`
 
 介于 0 和 1 之间的数的对数总是负数。以上是评价我们模型性能的更好方法吗？不完全是。相反，我们将采用预测概率的负对数。
 
 负对数模型 A:
 
--对数(0.1)+-对数(0.7)+-对数(0.6)+-对数(0.2)
+`-log(0.1) + -log(0.7) + -log(0.6) + -log(0.2)`
 
-1  +  0.154    +   0.221     + 0.698 = 2.073
+`1 + 0.154 + 0.221 + 0.698 = 2.073`
 
 负对数模型 B:
 
--对数(0.8) +-对数(0.6)+-对数(0.7)+-对数(0.9)
+`-log(0.8) + -log(0.6) + -log(0.7) + -log(0.9)`
 
- 0.09 + 0.22 + 0.15  + 0.045 =  0.505
+`0.09 + 0.22 + 0.15 + 0.045 = 0.505`
 
 **交叉熵损失**是*每个学生预测概率的负对数之和。* *模型 A 的交叉熵损失为 2.073；B 型的是 0.505。交叉熵很好地衡量了每个模型的有效性。*
 
@@ -200,10 +203,11 @@
 
 | A | B | C | D | 可能性 |
 | --- | --- | --- | --- | --- |
-| P1=0.8(失败) | P2=0.6(失败) | P3=0.7(通过) | P4=0.9(通过) | 通过概率 |
-| 1–P1 | 1–P2 | P3 | P4 | 如果学生通过 else 0，则 yi = 1，因此: |
-| y1= 0 |
-| y2 = 0 | y3 = 1 | y4 = 1 | 学生 C 的交叉熵: | 蓝色代表学生证。红色代表学生失败。 |
+| `P1=0.8`(失败) | `P2=0.6`(失败) | `P3=0.7`(通过) | `P4=0.9`(通过) | 通过概率 |
+| `1–P1` | `1–P2` | `P3` | `P4` | 如果学生通过 else 0，则 `yi = 1`，因此: |
+| `y1= 0` | `y2 = 0` | `y3 = 1` | `y4 = 1` | 学生 C 的交叉熵: |
+
+蓝色代表学生证。红色代表学生失败。
 
 **学生 A 的交叉熵**
 
@@ -213,7 +217,7 @@
 
 其中:
 
-**S****[I]**–输入/权重
+**S**[**I**]–输入/权重
 
 ![](img/afd82ce366fae0a39f3646d8cc566332.png)
 
@@ -221,22 +225,27 @@
 
 **t**–目标预测
 
-*   **I—**要预测的类。
-*   **BCE** =
-*   多类交叉熵/分类交叉熵
-*   对于多类分类问题，我们使用多类交叉熵。假设我们需要创建一个模型来预测水果的类型/种类。我们有三种不同容器的水果(橘子、苹果、柠檬)。
+- **I—**要预测的类。
+- **BCE** =
+
+### 多类交叉熵/分类交叉熵
+
+对于多类分类问题，我们使用多类交叉熵。假设我们需要创建一个模型来预测水果的类型/种类。我们有三种不同容器的水果(橘子、苹果、柠檬)。
 
 水果
 
 ![](img/866338ba391578fcdbcacc52e17a59d8.png)
 
 ### 容器一
+
 概率
 
 容器 B
+
 概率
 
 | 容器 C
+
 概率 | 橙色 | 0.7 | 0.3 |
 | --- | --- | --- | --- |
 | 0.1 | 苹果 | 0.2 | 0.4 |
@@ -246,32 +255,39 @@
 集装箱 C
 
 正确的水果放在
+
 各自的容器里
 
 | 橙子 | 柠檬 | 柠檬 | 预测的概率
+
 证明水果是正确的 |
 | --- | --- | --- | --- |
-| 0.7 | 0.3 | 0.4 | 产品概率= 0.7 * 0.3 * 0.4 = 0.084 |
-| 交叉熵=-log(0.7)+–log(0.3)+-log(0.4)= 1.073 | 多类交叉熵公式 | 让我们将概率值指定为变量: | 水果 |
+| 0.7 | 0.3 | 0.4 | 产品概率= `0.7 * 0.3 * 0.4 = 0.084` |
+| 交叉熵=`-log(0.7) + -log(0.3) + -log(0.4) = 1.073` |
 
-容器一
-概率
+#### 多类交叉熵公式
 
-容器 B
-概率
+让我们将概率值指定为变量:
 
-容器 C
-概率
+| 水果 | 容器一
 
-#### 橙色
+概率 | 容器 B
 
-P1T2 一
+概率 | 容器 C
 
-| P1T2 B | P1T2【C3】 | 苹果 | p2T2 |
+概率 |
 | --- | --- | --- | --- |
-| p2T2 B | P2T2【C3】 | 柠檬 | P3T2 |
-| P3T2 B | P3T2【C3】 | 容器 A 中的橙子、苹果或柠檬的概率是多少？我们分别有 *0.7、0.2 和 0.1* 。 | 如果容器 A 包含特定的水果，则其 y1 值等于 1；否则为 0。 |
-| y1 [A，–]如果是橙子 | y2[A–]如果是苹果 | y3[A—]如果是柠檬。 | 容器 A 的交叉熵: |
+| 橙色 | `P1T2` 一 | `P1T2` B | `P1T2`【C3】 |
+| 苹果 | `p2T2` | `p2T2` B | `P2T2`【C3】 |
+| 柠檬 | `P3T2` | `P3T2` B | `P3T2`【C3】 |
+
+容器 A 中的橙子、苹果或柠檬的概率是多少？我们分别有 *0.7、0.2 和 0.1* 。
+
+如果容器 A 包含特定的水果，则其 `y1` 值等于 1；否则为 0。
+
+| `y1` [A，–]如果是橙子 | `y2`[A–]如果是苹果 | `y3`[A—]如果是柠檬。 |
+
+容器 A 的交叉熵:
 
 容器 B 的交叉熵:
 
@@ -279,11 +295,11 @@ P1T2 一
 
 设我们的类(1，2，3)等于 I，容器(A，B，C)等于 j。
 
-*   交叉熵容器 A:
-*   交叉熵容器 B:
-*   交叉熵容器 C:
+- 交叉熵容器 A:
+- 交叉熵容器 B:
+- 交叉熵容器 C:
 
-在总交叉熵损失中，我们的类由 I 定义；因此，我们可以将(y1，y2，y3)等同于 I:
+在总交叉熵损失中，我们的类由 I 定义；因此，我们可以将(`y1`，`y2`，`y3`)等同于 I:
 
 ![](img/7bcd01a3ec93913342a67738faea489c.png)
 
@@ -305,13 +321,13 @@ P1T2 一
 
 ![](img/b3629fee912cb92383dd571d344eb9a8.png)
 
-如何应用交叉熵？
+## 如何应用交叉熵？
 
 ![](img/844c02c85c0c180857ae0c8bdca06d7c.png)
 
 我们已经讨论了交叉熵损失用于二分类和多分类。让我们看看如何应用交叉熵的例子:
 
-PyTorch
+### PyTorch
 
 ![](img/e034a38756fc1d9a2a91427df02f2305.png)
 
@@ -373,38 +389,33 @@ tensor([1., 0., 0., 1., 0., 0., 1., 0., 0., 0.])
 ```py
 X_continous_values = torch.sigmoid(X)
 print(X_continous_values)
-
 ```
 
-```py
-tensor([0.5105, 0.3406, 0.6519, 0.7772, 0.2398, 0.1957, 0.7103, 0.2353, 0.2106,
-        0.5702])
-```
 
-海王星与 [PyTorch](https://web.archive.org/web/20221206001915/https://docs.neptune.ai/essentials/integrations/deep-learning-frameworks/pytorch) 的融合
+
+
+# 海王星与 [PyTorch](https://web.archive.org/web/20221206001915/https://docs.neptune.ai/essentials/integrations/deep-learning-frameworks/pytorch) 的融合
 
 ```py
 loss = nn.BCELoss()(X_continous_values, y)
 print(loss)
-
 ```
 
 ```py
 tensor(1.0966)
 ```
 
-TensorFlow
+## TensorFlow
 
-**1。二元交叉熵:**
+### 1. 二元交叉熵
 
-假设我们的实际值和预测值如下:
+假设我们的实际值和预测值如下：
 
-使用 tensor flow[BinaryCrossentropy()](https://web.archive.org/web/20221206001915/https://www.tensorflow.org/api_docs/python/tf/keras/losses/BinaryCrossentropy)模块:
+使用 TensorFlow 的 `BinaryCrossentropy()` 模块：
 
 ```py
 X = torch.randn(10, 5)
 print(X)
-
 ```
 
 ```py
@@ -429,38 +440,51 @@ print(y)
 tensor([3, 0, 1, 1, 2, 4, 0, 2, 1, 3])
 ```
 
-**2。分类交叉熵**
+### 2. 分类交叉熵
 
 ```py
 loss = nn.CrossEntropyLoss()(X, y)
 print(loss)
-
 ```
 
 ```py
 tensor(1.9732)
 ```
 
-假设我们有三个类(猫、狗、熊)要预测。我们实际的形象/阶级是一只狗；因此，我们理论上有(0，1，0)。其中 1 表示实际图像，0 表示图像不是狗。我们的价值观将是:
+假设我们有三个类（猫、狗、熊）要预测。我们实际的形象/阶级是一只狗；因此，我们理论上有 `(0, 1, 0)`。其中 1 表示实际图像，0 表示图像不是狗。我们的值将是：
 
-假设模型预测图像有 5%可能是猫，85%是狗，10%是熊。那么我们的预测值将是:
+```py
+actual_values = [0, 1, 0]
+```
 
-### 使用 TensorFlow [分类交叉熵()](https://web.archive.org/web/20221206001915/https://www.tensorflow.org/api_docs/python/tf/keras/losses/CategoricalCrossentropy)模块，我们计算损失如下:
+假设模型预测图像有 5% 可能是猫，85% 是狗，10% 是熊。那么我们的预测值将是：
 
-海王星与[张量流](https://web.archive.org/web/20221206001915/https://docs.neptune.ai/essentials/integrations/deep-learning-frameworks/tensorflow-keras)的融合
+```py
+predicted_values = [0.05, 0.85, 0.10]
+```
+
+使用 TensorFlow 的 `CategoricalCrossentropy()` 模块，我们计算损失如下：
+
+```py
+loss = tf.keras.losses.CategoricalCrossentropy()
+loss = loss(actual_values, predicted_values)
+print(loss.numpy)
+```
+
+```py
+0.1625189
+```
+
+## 海王星与 [TensorFlow](https://web.archive.org/web/20221206001915/https://docs.neptune.ai/essentials/integrations/deep-learning-frameworks/tensorflow-keras) 的融合
 
 ```py
 import tensorflow as tf
 ```
 
-结论
-
 ```py
 actual_values = [0, 1, 0, 0, 0, 0]
 predicted_values = [.5, .7, .2, .3, .5, .6]
 ```
-
-本文涵盖了损失函数的核心概念，主要是交叉熵。我希望它能让你更好地理解交叉熵，以及它是如何用于二元和多类分类问题的，并且你能够在你的案例场景中应用它。
 
 ```py
 binary_cross_entropy = tf.keras.losses.BinaryCrossentropy()
@@ -472,37 +496,8 @@ print(loss.numpy)
 0.53984624
 ```
 
-资源:
+## 结论
 
-Let’s say we have three classes(cat, dog, bear) to predict. Our actual image/class is a dog; therefore, we have theoretically (0, 1, 0). Where 1 represents the actual image and 0, where the image is not a dog. Our values will be:
+本文涵盖了损失函数的核心概念，主要是交叉熵。我希望它能让你更好地理解交叉熵，以及它是如何用于二元和多类分类问题的，并且你能够在你的案例场景中应用它。
 
-```py
-actual_values = [0, 1, 0]
-```
-
-Hypothetically the model predicts that the image is 5% likely to be a cat, 85% a dog, and 10% a bear. Then our predicted values will be:
-
-```py
-predicted_values = [0.05, 0.85, 0.10]
-```
-
-Using the TensorFlow [Categorical Cross Entropy()](https://web.archive.org/web/20221206001915/https://www.tensorflow.org/api_docs/python/tf/keras/losses/CategoricalCrossentropy) module, we calculate loss as follows:
-
-```py
-loss = tf.keras.losses.CategoricalCrossentropy()
-loss = loss(actual_values, predicted_values)
-print(loss.numpy)
-
-```
-
-```py
-0.1625189
-```
-
-Neptune’s integration with [TensorFlow](https://web.archive.org/web/20221206001915/https://docs.neptune.ai/essentials/integrations/deep-learning-frameworks/tensorflow-keras)
-
-## Conclusion
-
-This article covers the core concepts of Loss functions, mainly the Cross-Entropy. I hope it gives you a better understanding of cross-entropy and how it’s used for both binary and multi-class classification problems and that you are in a position to apply it in your case scenario.
-
-### Resources:
+### 资源

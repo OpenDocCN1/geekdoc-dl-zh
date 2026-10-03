@@ -1,3 +1,4 @@
+
 # 熊猫数据帧训练/测试分割的 3 种不同方法
 
 > 原文：<https://pub.towardsai.net/3-different-approaches-for-train-test-splitting-of-a-pandas-dataframe-d5e544a5316?source=collection_archive---------0----------------------->
@@ -12,27 +13,28 @@
 
 **通常，训练/测试拆分过程是理所当然的机器学习任务之一**。事实上，数据科学家更关注数据预处理或功能工程，将数据集划分为一行代码的过程委托给其他人。
 
-在这篇短文中，我描述了三种训练/测试分割技术，利用了三个不同的 Python 库:
+在这篇短文中，我描述了三种训练/测试分割技术，利用了三个不同的 Python 库：
 
-*   sci kit-学习
-*   熊猫
-*   NumPy
+- sci kit-学习
+- 熊猫
+- NumPy
 
-在本教程中，我假设整个数据集以 CSV 文件的形式提供，该文件以 Pandas 数据帧的形式加载。我考虑一下`heart.csv`数据集，它有 303 行和 14 列:
+在本教程中，我假设整个数据集以 CSV 文件的形式提供，该文件以 Pandas 数据帧的形式加载。我考虑一下`heart.csv`数据集，它有 303 行和 14 列：
 
 ```
-import pandas as pddf = pd.read_csv('source/heart.csv')
+import pandas as pd
+df = pd.read_csv('source/heart.csv')
 ```
 
 ![](img/c36bf2e80e349433c4a3c938fcaadf81.png)
 
 作者图片
 
-*输出*列对应目标列，所有剩余列对应输入特征:
+`output`列对应目标列，所有剩余列对应输入特征：
 
 ```
 Y_col = 'output'
-X_cols = df.**loc**[:, df.columns != Y_col].columns
+X_cols = df.loc[:, df.columns != Y_col].columns
 ```
 
 # 1 sci kit-学习
@@ -40,13 +42,14 @@ X_cols = df.**loc**[:, df.columns != Y_col].columns
 Scikit-learn 提供了一个名为`train_test_split()`的函数，该函数自动将数据集分割成训练集和测试集。作为函数的输入参数，可以传递列表或数据帧。
 
 ```
-from sklearn.model_selection import train_test_splitX_train, X_test, y_train, y_test = **train_test_split**(df[X_cols], df[Y_col],test_size=0.2, random_state=42)
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(df[X_cols], df[Y_col], test_size=0.2, random_state=42)
 ```
 
-其他输入参数包括:
+其他输入参数包括：
 
-*   `test_size`:测试数据集中包含的数据集的比例。
-*   `random_state`:要传递给随机操作的种子号，从而使实验可重复。
+- `test_size`：测试数据集中包含的数据集的比例。
+- `random_state`：要传递给随机操作的种子号，从而使实验可重复。
 
 原始数据集包含 303 条记录，带有`test_size=0.20`的`train_test_split()`函数将 242 条记录分配给训练集，61 条分配给测试集。
 
@@ -54,38 +57,41 @@ from sklearn.model_selection import train_test_splitX_train, X_test, y_train, y_
 
 Pandas 提供了一个名为`sample()`的 Dataframe 函数，可以用来将一个数据帧分割成训练集和测试集。该函数接收`frac`参数作为输入，该参数对应于包含在结果中的数据集的比例。与 scikit-learn `train_test_split()`类似，`sample()`功能也提供了`random_state`输入参数。
 
-`sample()`该函数可用于提取训练集:
+`sample()`该函数可用于提取训练集：
 
 ```
-df_train = df.**sample**(frac=0.8, random_state=1)
+df_train = df.sample(frac=0.8, random_state=1)
 ```
 
-虽然可以通过从原始数据集中删除训练集来提取测试集:
+虽然可以通过从原始数据集中删除训练集来提取测试集：
 
 ```
-df_test=df.**drop**(df_train.index)
+df_test = df.drop(df_train.index)
 ```
 
-可以通过从训练集和测试集中选择相关列来提取 X 和 Y 变量:
+可以通过从训练集和测试集中选择相关列来提取 X 和 Y 变量：
 
 ```
 X_train = df_train[X_cols]
-X_test = df_test[X_cols]y_train = df_train[Y_col]
-y_test = df_test[Y_col]3 np.random.rand()
+X_test = df_test[X_cols]
+y_train = df_train[Y_col]
+y_test = df_test[Y_col]
 ```
 
-与`train_test_split()`函数类似，带有`frac=0.8`的 sample()函数将 242 条记录分配给训练集，将 61 条记录分配给测试集。显然，`sample()`产生的数据集中包含的记录与`train_test_split()`产生的不同。
+与`train_test_split()`函数类似，带有`frac=0.8`的`sample()`函数将 242 条记录分配给训练集，将 61 条记录分配给测试集。显然，`sample()`产生的数据集中包含的记录与`train_test_split()`产生的不同。
 
 # 3 元
 
-在 Numpy 包中，我们可以利用`rand()`函数来生成 0 到 1 之间的随机元素列表。更准确地说，我们可以生成一个与数据帧长度相同的列表。然后，我们可以创建一个值为< 0.8 的掩码，然后使用该掩码构建训练集和测试集:
+在 Numpy 包中，我们可以利用`rand()`函数来生成 0 到 1 之间的随机元素列表。更准确地说，我们可以生成一个与数据帧长度相同的列表。然后，我们可以创建一个值为< 0.8 的掩码，然后使用该掩码构建训练集和测试集：
 
 ```
-import numpy as npmask = np.random.rand(len(df)) < 0.8df_train = df[mask]
+import numpy as np
+mask = np.random.rand(len(df)) < 0.8
+df_train = df[mask]
 df_test = df[~mask]
 ```
 
-与`train_test_split()`和`sample()`不同，这种策略不会为训练集和测试集生成固定数量的样本。在这个具体的例子中，训练集中的样本数是 256(而其他策略是 242)，测试集中的样本数是 47。
+与`train_test_split()`和`sample()`不同，这种策略不会为训练集和测试集生成固定数量的样本。在这个具体的例子中，训练集中的样本数是 256（而其他策略是 242），测试集中的样本数是 47。
 
 # 摘要
 
@@ -103,7 +109,7 @@ df_test = df[~mask]
 
 # 额外奖金
 
-在所有情况下，生成的数据集仍然是熊猫数据帧。因此，您可以将它们导出为 CSV 文件，只需利用熊猫提供的`to_csv()`功能:
+在所有情况下，生成的数据集仍然是熊猫数据帧。因此，您可以将它们导出为 CSV 文件，只需利用熊猫提供的`to_csv()`功能：
 
 ```
 X_train.to_csv('output/X_train.csv')

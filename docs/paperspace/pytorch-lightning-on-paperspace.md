@@ -1,3 +1,4 @@
+
 # 纸空间上的 PyTorch 闪电
 
 > 原文：<https://blog.paperspace.com/pytorch-lightning-on-paperspace/>
@@ -27,12 +28,14 @@ Lightning 将我们端到端数据科学工作流的主要部分分成几个类�
 Lightning 中的主要类别有
 
 *   照明模块
+
 *   数据模块
+
 *   运动鞋
 
-LightningModule 通过使用 PyTorch nn.Module，使深度学习模型能够在 Lightning 中进行训练。这可以包括作为类中独立方法的训练、验证和测试。
+`LightningModule`通过使用 PyTorch `nn.Module`，使深度学习模型能够在 Lightning 中进行训练。这可以包括作为类中独立方法的训练、验证和测试。
 
-DataModule 允许我们将特定数据集所需的所有处理放在一个地方。在现实世界的项目中，从我们的原始数据到模型就绪的东西可能是获得结果所需的全部代码和工作的很大一部分。因此，以这种方式组织它，使数据准备不与模型混合，是非常有价值的。
+`DataModule`允许我们将特定数据集所需的所有处理放在一个地方。在现实世界的项目中，从我们的原始数据到模型就绪的东西可能是获得结果所需的全部代码和工作的很大一部分。因此，以这种方式组织它，使数据准备不与模型混合，是非常有价值的。
 
 然后，培训师允许我们一起使用来自上述两个类的数据集和模型，而不必编写更多的工程或样板代码。
 
@@ -58,7 +61,7 @@ Paperspace Gradient Notebook creation
 
 Organization and modularization of data preparation via the Lightning DataModule (from the blog entry introducing Lightning)
 
-在第二幅图中，一屏实例化模型训练循环的样板代码被简化为不到一半长度的 LightningModule，训练和分类步骤依次变成类方法，而不是 for 和 with 循环。
+在第二幅图中，一屏实例化模型训练循环的样板代码被简化为不到一半长度的 `LightningModule`，训练和分类步骤依次变成类方法，而不是 `for` 和 `with` 循环。
 
 ![](img/d7d137daa3906932c1a40a8ef95fd54a.png)
 
@@ -73,15 +76,25 @@ Lightning 文档也有很棒的动画示例，通过典型的数据准备和模�
 这篇博客文章对 Lightning 及其在 Paperspace 上的运行做了一个简单而基本的概述。有更多的功能等待着我们去探索，这些功能要么是免费的，要么是无需编写更多代码就可以轻松激活的。
 
 *   检查点保存和加载
+
 *   历元和批量迭代
+
 *   多 GPU 支持
+
 *   将实验记录到 TensorBoard
+
 *   优化器是否单步执行、反向传播和零化梯度调用
+
 *   模型评估期间禁用渐变
+
 *   TPU 和 Graphcore IPU 硬件加速器
+
 *   16 位自动混合精度(AMP)
+
 *   导出到 ONNX 或 Torchscript 以进行模型部署
+
 *   与 DeepSpeed 集成
+
 *   探查器发现代码瓶颈
 
 最后，Lightning 的一个在线伙伴 Lightning Bolts ( [网站](https://www.pytorchlightning.ai/bolts)、[文档](https://lightning-bolts.readthedocs.io/)、[回购](https://github.com/Lightning-AI/lightning-bolts))包含一系列扩展和模型，可以与 Lightning 一起使用，以进一步增加其功能。
@@ -105,11 +118,17 @@ PyTorch Lightning documentation at readthedocs
 页面上的全套文档是
 
 *   开始
+
 *   升级:基础、中级、高级和专家技能
+
 *   核心 API
+
 *   API 参考
+
 *   通用工作流程(逐级重新排列)
+
 *   词汇表
+
 *   实践示例
 
 ## 结论和后续步骤
@@ -123,11 +142,15 @@ PyTorch Lightning documentation at readthedocs
 对于后续步骤，[尝试运行 Paperspace 上的教程](https://console.paperspace.com/github/gradient-ai/PyTorch-Lightning?machine=Free-GPU)，或访问以下网站了解更多信息:
 
 *   [PyTorch 闪电主网站](https://www.pytorchlightning.ai/)
+
 *   [文档和教程](https://pytorch-lightning.readthedocs.io/)
+
 *   [GitHub 库](https://github.com/Lightning-AI/lightning)
 
 除了闪电本身:
 
 *   [闪电](https://lightning-bolts.readthedocs.io/en/latest/)
+
 *   [闪电创造者的博客文章](https://towardsdatascience.com/from-pytorch-to-pytorch-lightning-a-gentle-introduction-b371b7caaf09)
+
 *   [阿姆斯特丹大学深度学习课程](https://uvadlc-notebooks.readthedocs.io/en/latest/)

@@ -1,34 +1,35 @@
+
 # 基于 Spark 的时间序列预测
 
 > 原文：<https://pub.towardsai.net/time-series-prediction-using-spark-8ee7fbe878e6?source=collection_archive---------1----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 使用 Spark 预测下一小时的行人流量
 
 ![](img/2d71224bb0382d66894222c53d9dd5aa.png)
 
-图片来源[阿帕奇星火基金会](https://spark.apache.org/)
+图片来源：[阿帕奇星火基金会](https://spark.apache.org/)
 
-## ***目标简介***
+## 目标简介
 
-如今，在高科技或智能城市中，可以通过在特定位置部署传感器来监控行人数量，这些传感器可以每小时(根据本博客使用的数据)或根据需要计算行人数量。从帖子本身的标题可以理解，这里我们将尝试根据前一小时的数据来预测下一小时特定位置的行人数量或*行人流量*。这种技术也被称为 ***一步时序预测*** ，我们用之前的值预测下一个值。因此，这是一个时间序列回归类型的问题，因为要预测的数据是连续的。使用这些预测，我们可以选择流量最大的位置，然后某些公司可以使用这些位置来营销他们的产品，音乐和娱乐行业的表演者可以确保他们被最多的人听到，等等。
+如今，在高科技或智能城市中，可以通过在特定位置部署传感器来监控行人数量，这些传感器可以每小时（根据本博客使用的数据）或根据需要计算行人数量。从帖子本身的标题可以理解，这里我们将尝试根据前一小时的数据来预测下一小时特定位置的行人数量或*行人流量*。这种技术也被称为**一步时序预测**，我们用之前的值预测下一个值。因此，这是一个时间序列回归类型的问题，因为要预测的数据是连续的。使用这些预测，我们可以选择流量最大的位置，然后某些公司可以使用这些位置来营销他们的产品，音乐和娱乐行业的表演者可以确保他们被最多的人听到，等等。
 
-上述陈述明确了目标，但同时也为个人可能想到的一些基本问题提供了空间。让我们首先回答这些问题:
+上述陈述明确了目标，但同时也为个人可能想到的一些基本问题提供了空间。让我们首先回答这些问题：
 
-## **哪些工具将用于执行时间序列预测？**
+## 哪些工具将用于执行时间序列预测？
 
-根据这篇博客，使用的工具将是 [Apache Spark](https://spark.apache.org/) 。使用的编程语言是 Python。**可以去我的**[**github**](https://github.com/akashgoyal2110/pedestrian-traffic-prediction/tree/main)**页面获取完整代码。**
+根据这篇博客，使用的工具将是 [Apache Spark](https://spark.apache.org/)。使用的编程语言是 Python。**可以去我的**[**github**](https://github.com/akashgoyal2110/pedestrian-traffic-prediction/tree/main)**页面获取完整代码。**
 
 ## 在这个博客中会使用什么类型的数据？
 
-这个博客中会用到两个数据集
+这个博客中会用到两个数据集：
 
-*   行人计数数据
+- 行人计数数据
 
 ![](img/e26e1dcf7cc3eb36fca2675fd7620e14.png)
 
-*   传感器信息数据
+- 传感器信息数据
 
 ![](img/0e063ea31e4b2bbee63ff6c8fef33922.png)
 
@@ -42,18 +43,18 @@
 
 ## 步伐
 
-1.  数据加载
-2.  数据探索
-3.  特征提取和转换
-4.  模型建立和持续
+1. 数据加载
+2. 数据探索
+3. 特征提取和转换
+4. 模型建立和持续
 
 # 数据加载
 
 要加载数据，首先我们需要创建要读取的数据的模式。如下图。
 
-`[StructType](https://spark.apache.org/docs/1.1.1/api/python/pyspark.sql.StructType-class.html)`函数可用于定义结构，而`[StructField](https://spark.apache.org/docs/1.1.1/api/python/pyspark.sql.StructField-class.html)`函数可用于添加具有相应数据类型的每个属性。
+`StructType`函数可用于定义结构，而`StructField`函数可用于添加具有相应数据类型的每个属性。
 
-一旦创建了模式，我们就可以使用 spark 的`spark.read.format('csv')`函数轻松地加载数据，因为源数据是以逗号分隔的格式，而且`schema()`函数可以用来提供模式(上面创建的)作为读取数据的参数。可以使用其他选项，例如指定时间戳格式等。看看下面的代码。
+一旦创建了模式，我们就可以使用 spark 的`spark.read.format('csv')`函数轻松地加载数据，因为源数据是以逗号分隔的格式，而且`schema()`函数可以用来提供模式（上面创建的）作为读取数据的参数。可以使用其他选项，例如指定时间戳格式等。看看下面的代码。
 
 如果你想看看结果数据结构，以确保数据显示正确的模式，可以使用`printSchema()`函数进行检查。请参见下面的代码和输出。
 
@@ -73,7 +74,7 @@
 
 在将所需的数据转换成 pandas dataframe 后，可以创建许多其他可视化。**请参考** [**代码**](https://github.com/akashgoyal2110/pedestrian-traffic-preidiction) **查看还可以创建哪些可视化**。
 
-# **特征提取和变换**
+# 特征提取和变换
 
 我们必须使用名为`lag()`的窗口函数从`Hourly_Counts`列创建`Previous_Hour_Counts`列。我们在`Hourly_Counts`列上创建了一个 lag，在`Sensord_ID`列上进行分区，并在`Date_Time`列上进行排序，以确保在创建 lag 时一个传感器的计数值不会传递给另一个传感器。`Hourly_Counts`列的每个单元格值都将上移一行，该列将被命名为`Previous_Hour_Counts`。下面是代码和一个动画示例，展示了`Previous_Hour_Counts`列中的数据的外观。
 
@@ -83,23 +84,23 @@
 
 ## 着眼于选择功能
 
-**ID:** 该列是每一行的唯一标识符，因此从预测的角度来看并不重要，因此不需要用于预测。
+**ID：** 该列是每一行的唯一标识符，因此从预测的角度来看并不重要，因此不需要用于预测。
 
-**年、月、日、时:**根据探索，这些列将被证明对预测非常有帮助(请查看 [github](https://github.com/akashgoyal2110/pedestrian-traffic-prediction/tree/main) 页面获取代码)。它们看起来非常重要，因为它们显示了可以通过机器学习算法学习的模式，因此为预测提供了一些帮助。
+**年、月、日、时：** 根据探索，这些列将被证明对预测非常有帮助（请查看 [github](https://github.com/akashgoyal2110/pedestrian-traffic-prediction/tree/main) 页面获取代码）。它们看起来非常重要，因为它们显示了可以通过机器学习算法学习的模式，因此为预测提供了一些帮助。
 
-**Sensor_ID:** 该功能也将提供大量信息，因为有些传感器/位置可能总是接收到高行人计数，而有些传感器/位置可能接收到低计数。因此，此功能可以显示模式。
+**Sensor_ID：** 该功能也将提供大量信息，因为有些传感器/位置可能总是接收到高行人计数，而有些传感器/位置可能接收到低计数。因此，此功能可以显示模式。
 
-**Hourly_Counts:** 该列用于训练回归模型。
+**Hourly_Counts：** 该列用于训练回归模型。
 
-**Previous_Hour_Counts:** 从可视化结果中可以看出，Hourly_Counts 列是从历史值预测下一个值的一个非常好的特性，因此我们可以使用它作为预测的一个特性。
+**Previous_Hour_Counts：** 从可视化结果中可以看出，`Hourly_Counts`列是从历史值预测下一个值的一个非常好的特性，因此我们可以使用它作为预测的一个特性。
 
-需要删除列“Date_Time”、“MonthNum”、“DayofWeek”、“Mdate”、“Sensor_Name”，因为它们不会给模型增加太多值，或者已经添加了它们的分类对应项。
+需要删除列`Date_Time`、`MonthNum`、`DayofWeek`、`Mdate`、`Sensor_Name`，因为它们不会给模型增加太多值，或者已经添加了它们的分类对应项。
 
-我们需要将某些列的数据类型转换成我们需要的数据类型， **Time** 到 **StringType()** ， **Previous_Hour_Counts** 到 **IntegerType()** ， **Hourly_Counts** 到 **IntegerType()** ， **Sensor_ID** 到 **StringType()** 。
+我们需要将某些列的数据类型转换成我们需要的数据类型，**Time** 到 **StringType()** ，**Previous_Hour_Counts** 到 **IntegerType()** ，**Hourly_Counts** 到 **IntegerType()** ，**Sensor_ID** 到 **StringType()** 。
 
-使用下面的代码可以将列名`Hourly_Counts`更改为`target`(这是可选的)。
+使用下面的代码可以将列名`Hourly_Counts`更改为`target`（这是可选的）。
 
-接下来，我们需要使用[字符串索引](https://spark.apache.org/docs/latest/ml-features.html#stringindexer)技术对字符串/分类列进行编码，以标记索引。现在[一键编码](https://spark.apache.org/docs/latest/ml-features.html#onehotencoder)技术可以用于这些索引值(来自 StringIndexer ),这样模型就可以使用这些索引值作为特征。使用一次性编码，这些值以这种方式编码，因为它们的序数值没有任何重要性，可能会对模型产生负面影响。为了使用上面创建的特征，我们需要使用[矢量组合器](https://spark.apache.org/docs/latest/ml-features.html#vectorassembler)将它们组合成矢量，以便它们能被模型使用。让我们为这些过程创建阶段/步骤，以便能够在稍后的模型构建阶段使用它们。
+接下来，我们需要使用[字符串索引](https://spark.apache.org/docs/latest/ml-features.html#stringindexer)技术对字符串/分类列进行编码，以标记索引。现在[一键编码](https://spark.apache.org/docs/latest/ml-features.html#onehotencoder)技术可以用于这些索引值（来自`StringIndexer`），这样模型就可以使用这些索引值作为特征。使用一次性编码，这些值以这种方式编码，因为它们的序数值没有任何重要性，可能会对模型产生负面影响。为了使用上面创建的特征，我们需要使用[矢量组合器](https://spark.apache.org/docs/latest/ml-features.html#vectorassembler)将它们组合成矢量，以便它们能被模型使用。让我们为这些过程创建阶段/步骤，以便能够在稍后的模型构建阶段使用它们。
 
 # 模型建立和持续
 

@@ -1,3 +1,4 @@
+
 # 使用机器学习实现客户细分[初学者指南]
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/customer-segmentation-using-machine-learning>
@@ -149,43 +150,38 @@ K-Means 聚类是解决数据聚类问题的一种有效的机器学习算法。
 首先，我们需要实现所需的 Python 库，如下表所示。
 
 ```py
-
 import pandas as pd
 import numpy as np
 from sklearn.cluster import KMeans
 import plotly.express as px
 import plotly.graph_objects as go
 import matplotlib.pyplot as plt
-
 ```
 
 我们已经导入了 pandas、NumPy sklearn、plotly 和 matplotlib 库。Pandas 和 NumPy 用于数据争论和操作，sklearn 用于建模，plotly 和 matplotlib 将用于绘制图形和图像。
 
-导入库之后，我们的下一步是加载 pandas 数据框中的数据。为此，我们将使用熊猫的 read_csv 方法。
+导入库之后，我们的下一步是加载 pandas 数据框中的数据。为此，我们将使用熊猫的 `read_csv` 方法。
 
 ```py
 customersdata = pd.read_csv("customers-data.csv")
-
 ```
 
 ![Customer segmentation - dataset](img/1cb6d283f1ae2d934b5058c37cfcdcef.png)
 
-加载数据后，我们需要定义 K 均值模型。这是在我们从 sklearn 导入的 KMeans 类的帮助下完成的，如下面的代码所示。
+加载数据后，我们需要定义 K 均值模型。这是在我们从 sklearn 导入的 `KMeans` 类的帮助下完成的，如下面的代码所示。
 
 ```py
 kmeans_model = KMeans(init='k-means++',  max_iter=400, random_state=42)
-
 ```
 
-定义模型后，我们要使用训练数据集进行训练。这是通过使用 fit 方法实现的，如下面的代码所示。
+定义模型后，我们要使用训练数据集进行训练。这是通过使用 `fit` 方法实现的，如下面的代码所示。
 
 ```py
 kmeans_model.fit(customersdata[['products_purchased','complains',
 'money_spent']])
-
 ```
 
-注意，我们将三个特性传递给 fit 方法，即 products_purchased、complains 和 money _ spent。
+注意，我们将三个特性传递给 `fit` 方法，即 `products_purchased`、`complains` 和 `money_spent`。
 
 尽管我们已经训练了一个 K-means 模型达到这些点，但我们还没有找到在这种客户细分情况下所需的最佳聚类数。对于给定的数据集，找到最佳的聚类数目对于产生高性能的 k-means 聚类模型是重要的。
 
@@ -198,7 +194,9 @@ kmeans_model.fit(customersdata[['products_purchased','complains',
 对于某些数据集，数据可视化有助于了解最佳聚类数，但这并不适用于所有数据集。我们有一些方法，如肘方法、间隙统计法和平均轮廓法，来评估给定数据集的最佳聚类数。我们将逐一讨论它们。
 
 *   **肘方法**使用总的组内平方和值来寻找最佳组数的值。这代表了所生成的集群彼此之间的分散程度。在这种情况下，K-means 算法针对 K 的几个值进行评估，并针对 K 的每个值计算类内平方和。之后，我们绘制 K 与平方和的关系图。在分析该图之后，选择聚类的数量，以便添加新的聚类不会显著改变平方和的值。
+
 *   **平均轮廓法**是一种衡量每个数据点与其对应聚类拟合程度的方法。该方法评估聚类的质量。作为一般规则，高平均轮廓宽度表示更好的聚类输出。
+
 *   **缺口统计方法**是对缺口统计值的衡量。间隙统计是不同 k 值的总簇内变化与其预期值之间的差异。该计算使用数据点的零参考分布来完成。最佳聚类数是使间隙统计值最大化的值。
 
 我们将使用肘法。K-means 聚类算法通过将给定的数据点分成 K 组等方差来对数据进行聚类。这有效地最小化了一个叫做惯性的参数。在这种情况下，惯性只不过是群内距离的平方和。
@@ -207,7 +205,7 @@ kmeans_model.fit(customersdata[['products_purchased','complains',
 
 达到这个分类数的阶段称为分类模型的肘部。我们会看到在我们的例子中 K =5。
 
-为了实现肘方法，首先创建名为“try_different_clusters”的函数。它接受两个值作为输入:
+为了实现肘方法，首先创建名为 `try_different_clusters` 的函数。它接受两个值作为输入:
 
 *   k(簇的数量)，
 *   数据(输入数据)。
@@ -224,15 +222,13 @@ def try_different_clusters(K, data):
         inertias.append(model.inertia_)
 
     return inertias
-
 ```
 
-下面的代码调用了 try_different_clusters 方法，其中我们将 K 的值从 1 传递到 12，并计算 K 的每个值的惯性。
+下面的代码调用了 `try_different_clusters` 方法，其中我们将 K 的值从 1 传递到 12，并计算 K 的每个值的惯性。
 
 ```py
 outputs = try_different_clusters(12, customersdata[['products_purchased','complains','money_spent']])
 distances = pd.DataFrame({"clusters": list(range(1, 13)),"sum of squared distances": outputs})
-
 ```
 
 使用下面的代码，我们绘制了 K 值(在 x 轴上)相对于 Y 轴上相应的惯性值。
@@ -246,7 +242,6 @@ figure.update_layout(xaxis = dict(tick0 = 1,dtick = 1,tickmode = 'linear'),
                   yaxis_title="Sum of squared distances",
                   title_text="Finding optimal number of clusters using elbow method")
 figure.show()
-
 ```
 
 我们可以使用上面的代码生成下图。代码的拐点在 K=5 处。我们已经选择了 5，如果我们将集群的数量增加到 5 个以上，那么惯性或平方距离的和会有非常小的变化。
@@ -261,10 +256,9 @@ figure.show()
 kmeans_model_new = KMeans(n_clusters = 5,init='k-means++',max_iter=400,random_state=42)
 
 kmeans_model_new.fit_predict(customersdata[['products_purchased','complains','money_spent']])
-
 ```
 
-请注意，我们使用 fit_predict 方法来训练模型。
+请注意，我们使用 `fit_predict` 方法来训练模型。
 
 在下一节中，我们将讨论如何在三维空间中可视化客户细分群。
 
@@ -272,41 +266,41 @@ kmeans_model_new.fit_predict(customersdata[['products_purchased','complains','mo
 
 在本节中，我们将使用 plotly express 实现一些代码。通过这种方式，我们可以用 k-means 算法在三维空间中可视化聚类。Plotly express 是一个基于 Plotly 的库，可处理多种类型的数据集并生成高度风格化的绘图。
 
-首先，让我们向现有的客户数据集中添加一个名为“clusters”的新列。该列将能够表明哪个客户属于哪个集群。
+首先，让我们向现有的客户数据集中添加一个名为 `clusters` 的新列。该列将能够表明哪个客户属于哪个集群。
 
 ```py
 cluster_centers = kmeans_model_new.cluster_centers_
 data = np.expm1(cluster_centers)
 points = np.append(data, cluster_centers, axis=1)
 points
-
 ```
 
-注意，我们在这里使用 NumPy expm1 方法。NumPy expm1 函数为 NumPy 数组中的每个元素返回负一的指数值作为输出。因此，np.expm1 方法接受 arr_name 和 out 参数，然后将数组作为输出返回。
+注意，我们在这里使用 NumPy `expm1` 方法。NumPy `expm1` 函数为 NumPy 数组中的每个元素返回负一的指数值作为输出。因此，`np.expm1` 方法接受 `arr_name` 和 `out` 参数，然后将数组作为输出返回。
 
 ```py
 points = np.append(points, [[0], [1], [2], [3], [4]], axis=1)
 customersdata["clusters"] = kmeans_model_new.labels_
-
 ```
 
-添加名为 clusters 的新列后，客户数据数据集将如下所示。
+添加名为 `clusters` 的新列后，客户数据数据集将如下所示。
 
 ![Customer segmentation - dataset ](img/35adc5f1c0acad50c29029c7496d9861.png)
 
 最后，我们将使用下面的代码来可视化所创建的五个集群。这是使用 plotly 和 express 库完成的。
 
-Plotly 是一个 Python 库，用于绘图、统计、绘图和分析。这可以与 Python、R、Julia 和其他编程语言一起使用。Plotly 是一个免费的开源库。
 
-想要组织你的实验过程吗？检查如何[将交互式 Plotly 图表存储在与模型元数据](https://web.archive.org/web/20221206005800/https://docs.neptune.ai/integrations-and-supported-tools/model-visualization-and-debugging/plotly)(指标、参数、权重等)相同的位置。
 
-Plotly Express 是 Plotly 上的一个高级接口，可用于多种类型的数据集并生成高度风格化的图。
+`Plotly`是一个 Python 库，用于绘图、统计、绘图和分析。这可以与 Python、R、Julia 和其他编程语言一起使用。`Plotly`是一个免费的开源库。
 
-plotly.express 类具有可以一次性生成完整数字的函数。一般来说，它被称为 px。值得注意的是 plotly express 是 plotly 库的内置模块。这是创建推荐的最常见地块的起点。注意，每个 plotly express 函数在内部创建[图形对象](https://web.archive.org/web/20221206005800/https://plotly.com/python/graph-objects/)，并返回 plotly.graph_objects。
+想要组织你的实验过程吗？检查如何[将交互式 `Plotly` 图表存储在与模型元数据](https://web.archive.org/web/20221206005800/https://docs.neptune.ai/integrations-and-supported-tools/model-visualization-and-debugging/plotly)(指标、参数、权重等)相同的位置。
 
-使用 plotly express 通过单一方法调用创建的图形也可以仅使用图形对象创建。然而，在这种情况下，它需要大约 5 到 100 倍的代码。
+`Plotly Express`是 `Plotly` 上的一个高级接口，可用于多种类型的数据集并生成高度风格化的图。
 
-与 [2D 散点图](https://web.archive.org/web/20221206005800/https://plotly.com/python/line-and-scatter/)一样，px.scatter 在二维空间中绘制单个数据，而 3D 方法 px.scatter_3d 在三维空间中绘制单个数据。
+`plotly.express` 类具有可以一次性生成完整数字的函数。一般来说，它被称为 `px`。值得注意的是 `plotly express` 是 `plotly` 库的内置模块。这是创建推荐的最常见地块的起点。注意，每个 `plotly express` 函数在内部创建[图形对象](https://web.archive.org/web/20221206005800/https://plotly.com/python/graph-objects/)，并返回 `plotly.graph_objects`。
+
+使用 `plotly express` 通过单一方法调用创建的图形也可以仅使用图形对象创建。然而，在这种情况下，它需要大约 5 到 100 倍的代码。
+
+与 [2D 散点图](https://web.archive.org/web/20221206005800/https://plotly.com/python/line-and-scatter/)一样，`px.scatter` 在二维空间中绘制单个数据，而 3D 方法 `px.scatter_3d` 在三维空间中绘制单个数据。
 
 ```py
 figure = px.scatter_3d(customersdata,
@@ -318,7 +312,6 @@ figure = px.scatter_3d(customersdata,
                     )
 figure.update_layout()
 figure.show()
-
 ```
 
 数据点聚类的可视化非常重要。图表的不同边缘提供了复杂输入数据集的快速视图。

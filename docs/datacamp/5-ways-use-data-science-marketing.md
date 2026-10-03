@@ -1,3 +1,4 @@
+
 # 在营销中使用数据科学的 5 种方式
 
 > 原文：<https://web.archive.org/web/20221210085053/https://www.datacamp.com/blog/5-ways-use-data-science-marketing>
@@ -16,7 +17,7 @@
 
 ## 数据科学在营销中的 5 个用例
 
-### 1.推荐系统
+### 1. 推荐系统
 
 网飞、Spotify 和亚马逊等公司使用推荐系统，根据用户与平台的互动为用户提供个性化的内容建议。
 
@@ -34,7 +35,7 @@
 
 推荐系统可以大致分为两种类型——基于内容的推荐系统和基于协同过滤的推荐系统。
 
-##### *1。基于内容的推荐系统*:
+##### 1. 基于内容的推荐系统
 
 ![Content-Based Recommendation System Example](img/22aca409936116b1d31b68055c684da0.png)
 
@@ -56,19 +57,19 @@
 
 如果你想在建立电影推荐系统方面获得更多指导，请在 Datacamp 上注册一个[现场代码培训课程](https://web.archive.org/web/20221129051032/https://www.datacamp.com/live/lca-building-a-recommender-system-in-r)。这是一个由专家指导的研讨会，他将在 1.5 小时内教你如何在 R 中创建推荐系统，如果你在这个过程中遇到任何挑战，你可以向讲师提问。
 
-##### 2。基于协同过滤的推荐系统
+##### 2. 基于协同过滤的推荐系统
 
 基于协同过滤的模型用于基于过去的用户行为生成建议。它们可以进一步分为基于用户和基于项目的协同过滤。
 
 顾名思义，基于用户的协同过滤将具有相似行为的客户分组在一起。
 
-然后，该算法根据这些客户群的共同偏好提供产品推荐，如下图所示:
+然后，该算法根据这些客户群的共同偏好提供产品推荐，如下图所示：
 
 ![User-Based Collaborative Filtering Model Example](img/8cca62d4b631222ef701501244ae9a1a.png)
 
 作者图片
 
-另一方面，基于项目的协作过滤根据用户偏好将相似的项目组合在一起，如下图所示:
+另一方面，基于项目的协作过滤根据用户偏好将相似的项目组合在一起，如下图所示：
 
 ![Item-Based Collaborative Filtering Model Example](img/03f7195b18ec26b59863e06ea00d7719.png)
 
@@ -82,7 +83,7 @@
 
 这个[推荐系统教程](https://web.archive.org/web/20221129051032/https://www.datacamp.com/tutorial/recommender-systems-python)可以帮助你在不熟悉协同过滤工作原理的情况下开始项目。
 
-### 2.情感分析
+### 2. 情感分析
 
 ![Sentiment Analysis Model Example](img/e8e9f2a5d73279ab597b4aa5c705a4c2.png)
 
@@ -90,7 +91,7 @@
 
 情感分析，也称为观点挖掘，是确定一段文本背后的底层情感的过程，是数据科学在营销中的另一个热门应用。
 
-下面是一个[关于情绪分析如何为组织增加商业价值](https://web.archive.org/web/20221129051032/https://www.repustate.com/blog/sentiment-analysis-real-world-examples)的例子:
+下面是一个[关于情绪分析如何为组织增加商业价值](https://web.archive.org/web/20221129051032/https://www.repustate.com/blog/sentiment-analysis-real-world-examples)的例子：
 
 南非的一家银行见证了比平常更高的客户流失率。许多用户开始转向竞争对手机构，不再想与他们做生意。银行试图在情绪分析的帮助下确定问题。
 
@@ -112,7 +113,7 @@
 
 如果您需要入门指导，请阅读 Datacamp 上的 [Python 情绪分析](https://web.archive.org/web/20221129051032/https://www.datacamp.com/tutorial/simplifying-sentiment-analysis-python)教程。
 
-### 3.客户流失预测
+### 3. 客户流失预测
 
 ![Customer Churn Prediction Model Example](img/21747923d3c6f2b8521eec75038f87d3.png)
 
@@ -122,7 +123,7 @@
 
 对于公司来说，更换一个不满意的客户比留住一个现有客户的成本更高。因此，许多组织雇用数据科学家来识别即将流失的用户，以便他们可以防止这种情况发生。
 
-下面是一个客户流失预测模型如何帮助公司留住用户的例子:
+下面是一个客户流失预测模型如何帮助公司留住用户的例子：
 
 您向互联网服务提供商订购了服务，最近发现连接速度很慢。您提出了一些投诉，并尝试联系客户支持团队，但问题仍然存在。因此，您甚至多次开关路由器并重新连接到网络。
 
@@ -144,7 +145,7 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 如果你不确定从哪里开始，就按照[客户流失率预测](https://web.archive.org/web/20221129051032/https://www.datacamp.com/blog/data-science-in-marketing-customer-churn-rate-prediction)教程来构建这个模型。你也可以看看我们关于用 Python 预测客户流失的[课程。](https://web.archive.org/web/20221129051032/https://www.datacamp.com/courses/marketing-analytics-predicting-customer-churn-in-python)
 
-### 4.客户细分
+### 4. 客户细分
 
 ![Customer Segmentation Model Example](img/25330f3e94b6d0d5be312f87f445e20a.png)
 
@@ -152,7 +153,7 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 客户细分是根据共享特征将用户划分为不同的客户子群体的过程。然后，根据每个细分市场的行为，为其提供不同的促销和产品。
 
-下面是一个客户细分如何为组织增加商业价值的例子:
+下面是一个客户细分如何为组织增加商业价值的例子：
 
 某电商公司构建客户细分模型，针对不同用户进行个性化促销。
 
@@ -180,7 +181,7 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 记录客户购买信息，如他们订购的商品、产品价格和发票日期，您可以使用这些数据根据他们在平台上的活动对用户进行细分。
 
-### 5.市场篮子分析
+### 5. 市场篮子分析
 
 ![Market Basket Analysis Model Example](img/ad692be00d4a9277f8fc192d313a2abd.png)
 
@@ -194,11 +195,11 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 然而，购买模式并不总是那么明显。根据地区、文化影响和人口统计因素，客户倾向于一起购买不属于同一类别的商品。这些相关性中的许多无法通过肉眼发现，这就是为什么组织依赖于数据科学技术，如购物篮分析。
 
-下面是一个市场篮分析如何识别未被人们发现的关联的例子:
+下面是一个市场篮分析如何识别未被人们发现的关联的例子：
 
 市场购物篮分析最常引用的例子是“[啤酒和尿布](https://web.archive.org/web/20221129051032/https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx)”案例研究。根据这项研究，中西部的一家杂货连锁店使用数据挖掘技术来识别经常一起购买的商品。
 
-他们的分析显示，顾客通常在周五晚上一起购买啤酒和尿布。这种相关性可能看起来纯粹是巧合，但这里有一个可能导致它的场景:
+他们的分析显示，顾客通常在周五晚上一起购买啤酒和尿布。这种相关性可能看起来纯粹是巧合，但这里有一个可能导致它的场景：
 
 一个年轻的父亲在办公室度过漫长的一周之后，在周五晚上去杂货店买了几瓶啤酒。他的妻子意识到了这一点，并要求他也为他们的新生儿购买尿布。这种行为变成了一种习惯，上班的爸爸们开始在周五回家前一起买啤酒和尿布。
 
@@ -210,17 +211,19 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 例如，如果你在网上购买黑色牛仔裤，你可能会在页面底部看到配套的鞋子，鼓励你购买一捆产品而不是一件。同样，这直接导致了公司销售额的增加，因为顾客最终购买的产品比他们想要的要多。
 
-要了解有关购物篮分析以及如何使用机器学习技术来执行它的更多信息，请参加 Python 学习课程中的[购物篮分析。如果你更喜欢使用 R，参加 R](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/market-basket-analysis-in-python) 课程中的[市场篮子分析。](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/market-basket-analysis-in-r)
 
-#### 购物篮分析项目理念
+
+要了解有关购物篮分析以及如何使用机器学习技术来执行它的更多信息，请参加 Python 学习课程中的[购物篮分析](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/market-basket-analysis-in-python)。如果你更喜欢使用 R，参加 [R 课程中的市场篮子分析](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/market-basket-analysis-in-r)。
+
+### 购物篮分析项目理念
 
 为了开始购物篮分析，您可以使用与上面客户细分部分提到的相同的[电子商务数据集](https://web.archive.org/web/20221129051032/https://www.datacamp.com/workspace/datasets/dataset-python-e-commerce)。请记住，这是在 [UCI 机器学习库](https://web.archive.org/web/20221129051032/http://archive.ics.uci.edu/ml/datasets/online+retail)上可用的数据集的截断版本，仅包含 2500 行。如果想要处理更多的数据，可以下载更大的数据集。
 
 如前一节所述，电子商务数据集包含客户交易数据，如发票号码和购买的产品。您可以使用此信息来识别客户在同一交易中经常一起购买的商品。
 
-你可以使用 R 教程中的[市场篮子分析来指导这个项目的实施。如果 Python 是你的首选语言，那么我们有一门用 Python 进行](https://web.archive.org/web/20221129051032/https://www.datacamp.com/tutorial/market-basket-analysis-r)[市场篮子分析的课程](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/market-basket-analysis-in-python)。
+你可以使用 [R 教程中的市场篮子分析](https://web.archive.org/web/20221129051032/https://www.datacamp.com/tutorial/market-basket-analysis-r)来指导这个项目的实施。如果 Python 是你的首选语言，那么我们有一门[用 Python 进行市场篮子分析的课程](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/market-basket-analysis-in-python)。
 
-## 营销中的数据科学——后续步骤:
+## 营销中的数据科学——后续步骤
 
 ### 你为什么应该考虑成为一名营销数据科学家？
 
@@ -240,13 +243,13 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 ### 如何成为营销数据科学家
 
-要成为营销数据科学家，您必须具备强大的技术和分析能力、营销领域知识和软技能:
+要成为营销数据科学家，您必须具备强大的技术和分析能力、营销领域知识和软技能：
 
-#### 1.技术
+#### 1. 技术
 
-*   SQL 来提取、清理和操作数据库中的数据。参加[SQL 简介](https://web.archive.org/web/20221129051032/https://app.datacamp.com/learn/courses/introduction-to-sql)课程，学习数据库操作的基础知识。
-*   统计方面的专业知识以及监督和非监督机器学习技术的知识。参加[统计学简介](https://web.archive.org/web/20221129051032/https://www.datacamp.com/blog/new-courses-introduction-to-statistics)课程，了解统计分析的基础知识。
-*   至少了解一种编程语言(R、Python、Java 等)。如果你不知道如何编码，可以去 Datacamp 的 [Python 编程](https://web.archive.org/web/20221129051032/https://app.datacamp.com/learn/skill-tracks/python-programming)技能赛道或者它的 [R 备选](https://web.archive.org/web/20221129051032/https://app.datacamp.com/learn/skill-tracks/r-programming)。
+*   SQL 来提取、清理和操作数据库中的数据。参加 [SQL 简介](https://web.archive.org/web/20221129051032/https://app.datacamp.com/learn/courses/introduction-to-sql)课程，学习数据库操作的基础知识。
+*   统计方面的专业知识以及监督和非监督机器学习技术的知识。参加 [统计学简介](https://web.archive.org/web/20221129051032/https://www.datacamp.com/blog/new-courses-introduction-to-statistics)课程，了解统计分析的基础知识。
+*   至少了解一种编程语言（R、Python、Java 等）。如果你不知道如何编码，可以去 Datacamp 的 [Python 编程](https://web.archive.org/web/20221129051032/https://app.datacamp.com/learn/skill-tracks/python-programming)技能赛道或者它的 [R 备选](https://web.archive.org/web/20221129051032/https://app.datacamp.com/learn/skill-tracks/r-programming)。
 *   进行 A/B 测试的能力。
 *   能够使用 Tableau、PowerBI 和 Excel 等工具执行数据可视化和构建仪表板。
 *   了解广告活动如何在脸书和谷歌展示网络等平台上运行和优化。
@@ -256,13 +259,13 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 如果您不具备营销领域的知识，但想学习如何进行 A/B 测试、可视化营销指标和分析转化率，请参加 Datacamp 上的[熊猫营销简介](https://web.archive.org/web/20221129051032/https://campus.datacamp.com/courses/analyzing-marketing-campaigns-with-pandas/pandas-1?ex=1)课程。
 
-#### 2.软技能
+#### 2. 软技能
 
 *   沟通能力强。
 *   将复杂的技术概念分解给高级管理层并帮助决策的能力。
 *   制定数据驱动的解决方案来解决业务问题的能力。
 
-为了更清楚地了解公司对营销数据科学家的要求，以下是优步对该职位的要求:
+为了更清楚地了解公司对营销数据科学家的要求，以下是优步对该职位的要求：
 
 ![Uber Job Description](img/e10031d734aa5bffb13aabbe2e7235c7.png)
 
@@ -270,4 +273,4 @@ ISP 的数据科学团队收集客户行为数据，在用户连接到网络时�
 
 我们已经为本文中解释的每个应用程序列出了相关项目，在简历中展示一些项目是一个好主意，可以向招聘经理展示您可以使用数据科学技术来提升商业价值。
 
-最后，如果你想弥补现有的知识差距，并学习如何将数据科学方法应用于营销，你可以参加 Datacamp 的 Python 课程中的[机器学习营销，或其](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/machine-learning-for-marketing-in-python) [R 等效课程](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/machine-learning-for-marketing-analytics-in-r)。
+最后，如果你想弥补现有的知识差距，并学习如何将数据科学方法应用于营销，你可以参加 Datacamp 的 [Python 课程中的机器学习营销](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/machine-learning-for-marketing-in-python)，或其 [R 等效课程](https://web.archive.org/web/20221129051032/https://datacamp.com/courses/machine-learning-for-marketing-analytics-in-r)。

@@ -1,3 +1,4 @@
+
 # Paperspace 与 Graphcore 合作推出 IPU 云服务
 
 > 原文：<https://blog.paperspace.com/paperspace-graphcore-partnership/>
@@ -13,6 +14,7 @@
 正如 Graphcore 首席执行官 Nigel Toon [在最近的一次采访中讨论的](https://www.zdnet.com/article/the-future-of-ai-is-a-software-story-says-graphcores-ceo/)，需要一个设计良好的人工智能软件栈来真正释放专用人工智能芯片提供的原始性能提升。
 
 > 你可以构建各种奇异的硬件，但是如果你不能实际构建一个软件，将一个人在非常简单的水平上的描述能力转化为硬件，你就不能真正产生一个解决方案。
+
 > –奈杰尔·图恩，Graphcore 首席执行官
 
 开发人员需要一个简单的访问层来抽象出机器学习基础设施管理中涉及的许多复杂性，这一观点得到了 Paperspace 的热烈赞同。事实上，我们的 MLOps 平台 [Gradient](https://www.paperspace.com/gradient) 就是为此而打造的。

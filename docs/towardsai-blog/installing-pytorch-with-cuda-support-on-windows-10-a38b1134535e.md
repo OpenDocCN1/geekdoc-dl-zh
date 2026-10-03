@@ -1,3 +1,4 @@
+
 # 在 Windows 10 上安装支持 CUDA 的 Pytorch
 
 > 原文：<https://pub.towardsai.net/installing-pytorch-with-cuda-support-on-windows-10-a38b1134535e?source=collection_archive---------0----------------------->
@@ -24,11 +25,11 @@ Pytorch 安装本身并不难，但是在本地机器上启用 GPU 的步骤并�
 
 内容:
 
-1.  [**下载 NVIDIA CUDA 工具包**](#98b9)
-2.  [**下载安装 cuDNN**](#98b9)
-3.  [**获取 GPU 的驱动软件**](#d233)
-4.  [**下载蟒蛇**](#c60e)
-5.  [**下载 Pycharm**](#d2a)
+1. [**下载 NVIDIA CUDA 工具包**](#98b9)
+2. [**下载安装 cuDNN**](#98b9)
+3. [**获取 GPU 的驱动软件**](#d233)
+4. [**下载蟒蛇**](#c60e)
+5. [**下载 Pycharm**](#d2a)
 
 # **1。英伟达 CUDA 工具包**
 
@@ -50,9 +51,9 @@ Pytorch 安装本身并不难，但是在本地机器上启用 GPU 的步骤并�
 
 下载完成后，您需要:
 
-*   解压缩 cuDNN 文件
-*   复制文件夹“cuda”中包含的文件
-*   在 NVIDIA CUDA 10.2 的道路上移动它们。
+* 解压缩 cuDNN 文件
+* 复制文件夹“cuda”中包含的文件
+* 在 NVIDIA CUDA 10.2 的道路上移动它们。
 
 ![](img/1d33e021fbc54be162c6e1282f73107f.png)
 
@@ -79,7 +80,7 @@ NVIDIA driver 是一款免费软件下载，旨在连接您的操作系统和 GP
 我们需要安装 [Anaconda](https://www.anaconda.com/products/individual) ，它将在 Pycharm 的虚拟环境中用作解释器。安装很容易，但需要一些时间。同时，你可以放松，做任何你想做的事。一旦完成，打开命令提示符，在搜索栏中运行' *cmd* ，然后右击 **Anaconda 提示符**选择'以管理员身份运行'。在提示符下写下下面一行代码后:
 
 ```
-**conda install pytorch torchvision torchaudio cudatoolkit=10.2 -c pytorch**
+conda install pytorch torchvision torchaudio cudatoolkit=10.2 -c pytorch
 ```
 
 使用 Pytorch 启用 GPU 非常重要。所以，不要跳过这一步，否则是不行的。
@@ -127,7 +128,7 @@ medium.com](https://medium.com/datadriveninvestor/train-a-cnn-using-skorch-for-m
 
 ### 使用 sklearn 的交叉验证技术概述
 
-pub.towardsai.net](/k-fold-cross-validation-for-machine-learning-models-918f6ccfd6d) 
+pub.towardsai.net](/k-fold-cross-validation-for-machine-learning-models-918f6ccfd6d)
 
 **参考文献:**
 

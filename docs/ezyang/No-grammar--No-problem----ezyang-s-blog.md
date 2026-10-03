@@ -1,10 +1,4 @@
-<!--yml
 
-分类：未分类
-
-日期：`2024-07-01 18:17:18`
-
--->
 
 # 没有语法？没问题！：ezyang 的博客
 
@@ -22,7 +16,7 @@
 
 *没问题。* 只要你愿意卷起袖子，查看相关编译器的源代码，你通常可以在比查阅手册更少的时间内解决你的问题（而且它保证是最新的！）。关键在于现代编译器都使用解析器生成器，而这些输入本质上是可执行的规范。
 
-* * *
+---
 
 我将从 GHC 中给出两个例子。第一个来自 C--，GHC 的高级汇编语言。考虑这个函数：
 
@@ -39,7 +33,6 @@ INFO_TABLE_RET(stg_maskUninterruptiblezh_ret, RET_SMALL, W_ info_ptr)
 
     return (ret);
 }
-
 ```
 
 这个定义的一些方面对于之前写过 C 语言的人来说很熟悉，但还有一些神秘的部分。例如，在导言中`return (P_ ret)`是什么意思？
@@ -55,7 +48,6 @@ ezyang@javelin:~/Dev/ghc-clean/rts$ grep -R INFO_TABLE_RET ../compiler/
 ../compiler/cmm/CmmParse.y:-- is.  That is, for an INFO_TABLE_RET we want the return convention,
 ../compiler/cmm/CmmLex.x:  | CmmT_INFO_TABLE_RET
 ../compiler/cmm/CmmLex.x:   ( "INFO_TABLE_RET",     CmmT_INFO_TABLE_RET ),
-
 ```
 
 文件扩展名也可能是明显的线索；GHC 使用一个名为 Happy 的解析器生成器，而 Happy 文件的文件扩展名是`.y`：
@@ -64,7 +56,6 @@ ezyang@javelin:~/Dev/ghc-clean/rts$ grep -R INFO_TABLE_RET ../compiler/
 ezyang@javelin:~/Dev/ghc-clean/rts$ find ../compiler -name *.y
 ../compiler/cmm/CmmParse.y
 ../compiler/parser/ParserCore.y
-
 ```
 
 从这里，我们可以搜索文件中的关键字或符号（检查是否使用了字符串标记名称的词法分析器；还要确保引用了字母数字文本）。符号可能会出现在多个地方，就像`return`一样：
@@ -73,7 +64,6 @@ ezyang@javelin:~/Dev/ghc-clean/rts$ find ../compiler -name *.y
 maybe_conv :: { Convention }
            : {- empty -}        { NativeNodeCall }
            | 'return'           { NativeReturn }
-
 ```
 
 以及：
@@ -86,7 +76,6 @@ stmt    :: { CmmParse () }
                 { do l <- lookupLabel $2; emit (mkBranch l) }
         | 'return' '(' exprs0 ')' ';'
                 { doReturn $3 }
-
 ```
 
 根据产生式的名称和上下文猜测，`maybe_conv`似乎是相关的产生式。它在这里使用：
@@ -104,7 +93,6 @@ cmmproc :: { CmmParse () }
                      code (emitProcWithStackFrame $2 info
                                 entry_ret_label stk_formals formals agraph
                                 do_layout ) }
-
 ```
 
 现在，如果你真的需要*准确*了解它是如何布局的，你可以去查看`emitProcWithStackFrame`是如何实现的。或者，你可能希望源文件中有一个有用的注释来解释这是什么：
@@ -122,10 +110,9 @@ where field1 ... fieldN are the fields of the stack frame (with types)
 arg1...argN are the values returned to the stack frame (with types).
 The return values are assumed to be passed according to the
 NativeReturn convention.
-
 ```
 
-* * *
+---
 
 第二个例子是针对 STG 的，你可以要求 GHC 使用`-ddump-stg`打印出来。现在，STG 没有解析器，所以你将不得不查看*pretty-printer*。这不太困难。看这个简单的函数：
 
@@ -138,7 +125,6 @@ Gnam.$WKST =
                 __DEFAULT -> Gnam.KST [tpl_sl8 tpl_sl9];
               };
         };
-
 ```
 
 有些方面很熟悉。但`\r`是什么意思呢？
@@ -152,7 +138,6 @@ ezyang@javelin:~/Dev/ghc-clean/compiler$ grep -R Opt_D_dump_stg .
 ./main/DynFlags.hs:   | Opt_D_dump_stg
 ./main/DynFlags.hs:  , Flag "ddump-stg"               (setDumpFlag Opt_D_dump_stg)
 ./simplStg/SimplStg.lhs:        ; dumpIfSet_dyn dflags Opt_D_dump_stg "STG syntax:"
-
 ```
 
 这是一个好迹象！打开`SimpleStg.lhs`给了我们：
@@ -160,7 +145,6 @@ ezyang@javelin:~/Dev/ghc-clean/compiler$ grep -R Opt_D_dump_stg .
 ```
 ; dumpIfSet_dyn dflags Opt_D_dump_stg "STG syntax:"
                 (pprStgBindings un_binds)
-
 ```
 
 而`pprStgBindings`的位置（`compiler/stgSyn/StgSyn.lhs`）实际上就是关键。
@@ -184,7 +168,6 @@ pprStgRhs (StgRhsClosure cc bi free_vars upd_flag srt args body)
                 ifPprDebug (brackets (interppSP free_vars)),
                 char '\\' <> ppr upd_flag, pprMaybeSRT srt, brackets (interppSP args)])
          4 (ppr body)
-
 ```
 
 这是什么？事实证明：
@@ -192,7 +175,6 @@ pprStgRhs (StgRhsClosure cc bi free_vars upd_flag srt args body)
 ```
 StgLam is used *only* during CoreToStg's work. Before CoreToStg has
 finished it encodes (\x -> e) as (let f = \x -> e in f)
-
 ```
 
 因为`-ddump-stg`是在 CoreToSTG 之后，我们必须看看`StgRhsClosure`，`ppr upd_flag`看起来像是关键。`r`必须是一个`upd_flag`，不管那是什么。正如事实证明的那样，是`UpdateFlag`：
@@ -205,11 +187,11 @@ instance Outputable UpdateFlag where
                        ReEntrant   -> 'r'
                        Updatable   -> 'u'
                        SingleEntry -> 's'
-
 ```
 
 `r`表示函数是可重入的！（当然，关于这是什么意思，你得查阅其他文档。）
 
-* * *
+---
 
 当然，在理想的世界中，所有这些都将有文档记录。但即使没有，也没有理由不能自己帮助自己。如果你的代码库像 GHC 那样好，将会有很多线索和注释来帮助你。希望这能为你在遇到不熟悉的东西和不知道如何学习时的思考过程提供一些见解。（当然，有时最好还是忽略它！）
+

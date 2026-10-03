@@ -1,3 +1,5 @@
+
+
 # 血清分析
 
 > 原文：<https://pub.towardsai.net/serum-analysis-636d1198c7d6?source=collection_archive---------3----------------------->
@@ -10,7 +12,7 @@
 
 我将尽我所能展示数据，并编写代码，使它们可以用于您自己的数据集。
 
-首先，让我们加载我使用的库。您不需要所有这些工具来充分地对数据建模，但是 R 有一种方法允许通过多个包进行分析，其中一些包在其他包的基础上提供了额外的功能
+首先，让我们加载我使用的库。您不需要所有这些工具来充分地对数据建模，但是 R 有一种方法允许通过多个包进行分析，其中一些包在其他包的基础上提供了额外的功能。
 
 ```
 ## Loading packages 
@@ -190,32 +192,41 @@ ggplot(SerumDairy, aes(x=as.factor(Day), y=Zn.ppm, group=Cow)) +
 
 接下来的图可能是查看治疗数据最方便的了。不是因为他们试图描绘出每种治疗的平均效果，而是因为他们显示了箱线图中已经暗示的绝对差异水平。就此而言，箱线图可能是最具包容性的图。
 
-```
+
+
+
 # nicest line plot for Treatment
-theme_set(theme_bw())
-myx<-scale_x_continuous(breaks=c(0,7,8,10,12,14,16,18,21))
-ggplot(SerumDairyCompl, aes(x=Daydiff, y=Zn.ppm, group=Cow))+
-        myx+
-        geom_line(colour="grey80") +
-        facet_grid(~Treatment, margins=T)+
-        stat_summary(aes(group=1), fun.y=mean, geom="point", size=3.5)+
-        stat_summary(aes(group=1), fun.y=mean, geom="line", lwd=1.5)theme_set(theme_bw())
-myx<-scale_x_continuous(breaks=c(0,7,8,10,12,14,16,18,21))
-ggplot(SerumDairyCompl, aes(x=Daydiff, y=Zn.ppm, group=Cow))+
-        myx+
-        geom_line(colour="grey80") +
-        stat_summary(aes(group=Treatment, colour=Treatment), fun.y=mean, geom="point", size=3.5)+
-        stat_summary(aes(group=Treatment, colour=Treatment), fun.y=mean, geom="line", lwd=1.5)# nicest line plot for Block
-theme_set(theme_bw())
-myx<-scale_x_continuous(breaks=c(0,7,8,10,12,14,16,18,21))
-ggplot(SerumDairyCompl, aes(x=Daydiff, y=Zn.ppm, group=Cow))+
-        myx+
-        geom_line(colour="grey80") +
-        facet_grid(~Block, margins=T)+
-        stat_summary(aes(group=1), fun.y=mean, geom="point", size=3.5)+
-        stat_summary(aes(group=1), fun.y=mean, geom="line", lwd=1.5)xyplot(SerumMelt$value~SerumMelt$Daydiff|SerumMelt$Treatment, type=c("p", "smooth"))
-histogram(~SerumDairy$Zn.ppm|SerumDairy$Day+SerumDairy$Treatment)
-```
+
+`theme_set(theme_bw())`
+`myx<-scale_x_continuous(breaks=c(0,7,8,10,12,14,16,18,21))`
+`ggplot(SerumDairyCompl, aes(x=Daydiff, y=Zn.ppm, group=Cow))+`
+        `myx+`
+        `geom_line(colour="grey80") +`
+        `facet_grid(~Treatment, margins=T)+`
+        `stat_summary(aes(group=1), fun.y=mean, geom="point", size=3.5)+`
+        `stat_summary(aes(group=1), fun.y=mean, geom="line", lwd=1.5)`
+
+`theme_set(theme_bw())`
+`myx<-scale_x_continuous(breaks=c(0,7,8,10,12,14,16,18,21))`
+`ggplot(SerumDairyCompl, aes(x=Daydiff, y=Zn.ppm, group=Cow))+`
+        `myx+`
+        `geom_line(colour="grey80") +`
+        `stat_summary(aes(group=Treatment, colour=Treatment), fun.y=mean, geom="point", size=3.5)+`
+        `stat_summary(aes(group=Treatment, colour=Treatment), fun.y=mean, geom="line", lwd=1.5)`
+
+# nicest line plot for Block
+
+`theme_set(theme_bw())`
+`myx<-scale_x_continuous(breaks=c(0,7,8,10,12,14,16,18,21))`
+`ggplot(SerumDairyCompl, aes(x=Daydiff, y=Zn.ppm, group=Cow))+`
+        `myx+`
+        `geom_line(colour="grey80") +`
+        `facet_grid(~Block, margins=T)+`
+        `stat_summary(aes(group=1), fun.y=mean, geom="point", size=3.5)+`
+        `stat_summary(aes(group=1), fun.y=mean, geom="line", lwd=1.5)`
+
+`xyplot(SerumMelt$value~SerumMelt$Daydiff|SerumMelt$Treatment, type=c("p", "smooth"))`
+`histogram(~SerumDairy$Zn.ppm|SerumDairy$Day+SerumDairy$Treatment)`
 
 ![](img/accceb5b3623c1fee9a08aaf45575d6d.png)![](img/5d93afbf3a78a74dce8abacbf2772f9b.png)
 
@@ -285,16 +296,19 @@ data.frame(Model=myaicc[,1],round(myaicc[, 2:7],4))
 然后我将继续添加[随机斜率](https://blog.devgenius.io/randomness-in-mixed-models-8b7affd8a7c4)到模型中。
 
 ```
- model.l<-lmer(Zn.ppm~1 + Daydiff + (1|Cow), SerumDairyCompl, REML=FALSE) 
+model.l<-lmer(Zn.ppm~1 + Daydiff + (1|Cow), SerumDairyCompl, REML=FALSE) 
 model.lr<-lmer(Zn.ppm~1 + Daydiff + (1+Daydiff|Cow), SerumDairyCompl, REML=FALSE) 
 anova(model.l, model.lr) 
 PBmodcomp(model.lr, model.l, nsim=1000, cl=cl)
 
-plot_model(model.lr, facet.grid=F, sort.est="sort.all", y.offset=1.0)plot_model(model.lr, type="est"); 
+plot_model(model.lr, facet.grid=F, sort.est="sort.all", y.offset=1.0)
+plot_model(model.lr, type="est"); 
 plot_modelr(model.4, type="std") 
 plot_model(model.lr, type="eff") 
-plot_model(model.lr, type="pred", facet.grid=F, vars=c("Daydiff", "Treatment"))ranef(model.lr)
-fixef(model.lr)sam<-sample(SerumDairy$Cow, 15);sam
+plot_model(model.lr, type="pred", facet.grid=F, vars=c("Daydiff", "Treatment"))
+ranef(model.lr)
+fixef(model.lr)
+sam<-sample(SerumDairy$Cow, 15);sam
 plot_model(model.lr, type="slope", facet.grid = F, sample.n=sam) # plotting random intercepts
 plot_model(model.lr, type="resid", facet.grid = F, sample.n=sam) # plotting random intercepts but does not work?? 
 plot_model(model.lr, type="diag")
@@ -386,23 +400,47 @@ anova(model.lttbri1, model.lttbri2, model.lttbri3) # because each cow represent 
 
 是时候更深入地比较最有可能的模型了。
 
-```
- model.1<-lme4::lmer(Zn.ppm~1 + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)model.2<-lme4::lmer(Zn.ppm~Daydiff + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)model.3<-lme4::lmer(Zn.ppm~Daydiff + Treatment + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)model.4<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block), SerumDairyCompl, REML=FALSE)model.5<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)model.6<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (Daydiff|Treatment) + (1|Block/Treatment), SerumDairyCompl, REML=FALSE) # is maximal model possible, random slopes + intercept by subjects, and random intercept of treatment, blocks and treatment within blocks. But Corr is NaN which seems like overfitting the model or making it redundantmodel.7<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (0+Block|Treatment), SerumDairyCompl, REML=FALSE) # experimental model, leaving the intercept alone, and thus only specifying the random slope. Do not fully understand that model yet. model.8<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Treatment) + (1|Block), SerumDairyCompl, REML=FALSE) # shows varing intercepts by Block, not by Treatment. Is that even possible?
 
-model.9<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Cow), SerumDairyCompl, REML=FALSE
-, SerumDairyCompl, REML=FALSE)model.10<-lme4::lmer(Zn.ppm~Daydiff + I(Daydiff^2) + Treatment + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)model.11<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block:Treatment), SerumDairyCompl, REML=FALSE)model.11<-lme4::lmer(Zn.ppm~Daydiff + Treatment + (1|Block:Treatment), SerumDairyCompl, REML=FALSE)model.12<-lme4::lmer(Zn.ppm~1+(1|Block:Treatment:Daydiff), SerumDairyCompl, REML=FALSE) # Error: number of levels of each grouping factor must be < number of observationsmodel.13<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block) + (1|Block:Treatment), SerumDairyCompl, REML=FALSE) # exact same as model.5 model.14<-lme4::lmer(Zn.ppm~Daydiff + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)model.15<-lme4::lmer(Zn.ppm~Daydiff + Block + (1|Block), SerumDairyCompl, REML=FALSE)model.16<-lme4::lmer(Zn.ppm~poly(Daydiff,3) + Treatment + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+
+# 模型比较与诊断分析
+
+## 模型定义
+
+以下代码定义了多个线性混合效应模型，用于分析锌含量（`Zn.ppm`）与日差（`Daydiff`）、处理（`Treatment`）和区块（`Block`）之间的关系。数据来自`SerumDairyCompl`数据集。
+
 ```
+model.1<-lme4::lmer(Zn.ppm~1 + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+model.2<-lme4::lmer(Zn.ppm~Daydiff + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+model.3<-lme4::lmer(Zn.ppm~Daydiff + Treatment + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+model.4<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block), SerumDairyCompl, REML=FALSE)
+model.5<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+model.6<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (Daydiff|Treatment) + (1|Block/Treatment), SerumDairyCompl, REML=FALSE) # is maximal model possible, random slopes + intercept by subjects, and random intercept of treatment, blocks and treatment within blocks. But Corr is NaN which seems like overfitting the model or making it redundant
+model.7<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (0+Block|Treatment), SerumDairyCompl, REML=FALSE) # experimental model, leaving the intercept alone, and thus only specifying the random slope. Do not fully understand that model yet.
+model.8<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Treatment) + (1|Block), SerumDairyCompl, REML=FALSE) # shows varing intercepts by Block, not by Treatment. Is that even possible?
+model.9<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Cow), SerumDairyCompl, REML=FALSE)
+model.10<-lme4::lmer(Zn.ppm~Daydiff + I(Daydiff^2) + Treatment + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+model.11<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block:Treatment), SerumDairyCompl, REML=FALSE)
+model.11<-lme4::lmer(Zn.ppm~Daydiff + Treatment + (1|Block:Treatment), SerumDairyCompl, REML=FALSE)
+model.12<-lme4::lmer(Zn.ppm~1+(1|Block:Treatment:Daydiff), SerumDairyCompl, REML=FALSE) # Error: number of levels of each grouping factor must be < number of observations
+model.13<-lme4::lmer(Zn.ppm~Daydiff + Treatment + Block + (1|Block) + (1|Block:Treatment), SerumDairyCompl, REML=FALSE) # exact same as model.5
+model.14<-lme4::lmer(Zn.ppm~Daydiff + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+model.15<-lme4::lmer(Zn.ppm~Daydiff + Block + (1|Block), SerumDairyCompl, REML=FALSE)
+model.16<-lme4::lmer(Zn.ppm~poly(Daydiff,3) + Treatment + Block + (1|Block/Treatment), SerumDairyCompl, REML=FALSE)
+```
+
+## 模型比较
 
 我们可以使用 [jtools](https://jtools.jacob-long.com/) 包轻松比较许多模型。
 
 ```
 jtools::plot_summs(model.2,
                    model.3,
-                   model.4, 
+                   model.4,
                    model.5,
                    model.6,
                    model.7,
-                   model.8,robust = "HC3",
+                   model.8,
+                   robust = "HC3",
                    model.names = c("+Daydiff",
                                    "+Treatment",
                                    "only (1|Block)",
@@ -438,7 +476,9 @@ jtools::plot_summs(model.10,
 
 也好不到哪里去。
 
-我现在要选择一个模型，model.5，因为它在给定设计设置的情况下最有意义。然而，考虑到这些数据，选择只显示时间效应的最简单的模型是一个很好的主意。
+我现在要选择一个模型，`model.5`，因为它在给定设计设置的情况下最有意义。然而，考虑到这些数据，选择只显示时间效应的最简单的模型是一个很好的主意。
+
+## 模型诊断
 
 ```
 # diagnostic plots model.5
@@ -458,10 +498,11 @@ qqmath(model.11, id=0.05)
 model.l<-lmer(Zn.ppm~1 + Daydiff + (1|Cow), SerumDairyCompl, REML=FALSE)
 model.q<-lmer(Zn.ppm~1 + Daydiff + I(Daydiff^2) + (1|Cow), SerumDairy, REML=FALSE)
 model.q3<-lmer(Zn.ppm~1 + Daydiff + I(Daydiff^2) + I(Daydiff^3) + (1|Cow), SerumDairy, REML=FALSE) # cubic model
-model.qr<-lmer(Zn.ppm~1 + Daydiff + I(Daydiff^2) + (Daydiff|Cow), SerumDairy, REML=FALSE)model.l.resid <- hlm_resid(model.l, standardize = TRUE, include.ls = TRUE, level=1)
-ggplot(data = model.l.resid, aes(x = Daydiff, y = .std.ls.resid)) + 
+model.qr<-lmer(Zn.ppm~1 + Daydiff + I(Daydiff^2) + (Daydiff|Cow), SerumDairy, REML=FALSE)
+model.l.resid <- hlm_resid(model.l, standardize = TRUE, include.ls = TRUE, level=1)
+ggplot(data = model.l.resid, aes(x = Daydiff, y = .std.ls.resid)) +
   geom_point(alpha = 0.2) +
-  geom_smooth(method = "loess", se = FALSE) + 
+  geom_smooth(method = "loess", se = FALSE) +
   labs(y = "LS level-1 residuals", title = "LS residuals against Day Difference")
 ```
 
@@ -488,21 +529,23 @@ dotplot_diag(model.l.infl$cooksd, name = "rvc", cutoff = "internal")
 ```
 model.l.del<-case_delete(model.l, level="Cow", type="both")
 model.l.del$fitted.delete<-as.data.frame( model.l.del$fitted.delete)
-ggplot(data = model.l.del$fitted.delete, 
-       aes(y = as.factor(deleted), 
-           x= as.factor(Daydiff), 
-           fill=fitted.x.)) + 
+ggplot(data = model.l.del$fitted.delete,
+       aes(y = as.factor(deleted),
+           x= as.factor(Daydiff),
+           fill=fitted.x.)) +
   geom_tile() +
   scale_fill_viridis_c(option="C")+
   theme_bw()+
   labs(y = "Deleted cow",
-       x = "Day difference", 
+       x = "Day difference",
        title = "Changes in Zn (ppm) by deletion of cows")
 ```
 
 ![](img/6e4f3cc7287aa4a3d70b20c31e81302e.png)
 
 没什么变化。再一次，如果你看最早的情节，我无论如何都会预料到这一点。整个数据集都存在差异。
+
+## 后验预测模拟
 
 接下来，我想看看来自模型 5 的后验预测模拟。首先，我们来拟合模型 5。
 
@@ -534,9 +577,13 @@ plot(boo01,index=3)
 从所有这些，我们可以选择选择哪种信心。它们并不都一样。从功能中，您可以选择:
 
 1.  **正常**。使用正态近似计算区间矩阵。它有 3 列，第一列是水平，另外两列是区间的上下端点。
+
 2.  **基本**。使用基本的 bootstrap 方法计算区间。
+
 3.  学生。使用学生化 bootstrap 方法计算区间。
+
 4.  **百分之**。使用 bootstrap 百分位法计算区间。
+
 5.  **BCA** 。使用调整的 bootstrap 百分位(BCa)方法计算间隔。
 
 ```
@@ -555,30 +602,36 @@ confint(model.5, method="boot", nsim=1000)
 
 就像我之前说的，R 有办法通过不同的包以不同的方式做同样的事情。下面我展示了来自 [merTools](https://cran.r-project.org/web/packages/merTools/vignettes/merToolsIntro.html) 包和 lme4 bootMer 函数的预测间隔。
 
-```
- PI<-predictInterval(model.5, newdata=SerumDairyCompl, level=0.95, n.sims=1000, stat="median", type="linear.prediction", include.resid.var=T)
-head(PI)ggplot(aes(x=1:30, y=fit, ymin=lwr, ymax=upr), data=PI[1:30,])+geom_point()+geom_linerange()+labs(x="Index", y="Prediction w/95% PI") + theme_bw()
-```
+
+
+`PI <- predictInterval(model.5, newdata = SerumDairyCompl, level = 0.95, n.sims = 1000, stat = "median", type = "linear.prediction", include.resid.var = T)`
+
+`head(PI)`
+
+`ggplot(aes(x = 1:30, y = fit, ymin = lwr, ymax = upr), data = PI[1:30,]) + geom_point() + geom_linerange() + labs(x = "Index", y = "Prediction w/95% PI") + theme_bw()`
 
 ![](img/a59ce3091bb48665f8fa4c1e1c0b9ffa.png)
 
-通过 bootstrapping 对模型进行线性预测，显示前 30 次提取
+通过 bootstrapping 对模型进行线性预测，显示前 30 次提取。
 
 ```
 mySumm <- function(.) {
-        predict(., newdata=SerumDairyCompl, re.form=NULL)
-}####Collapse bootstrap into median, 95% PI
+        predict(., newdata = SerumDairyCompl, re.form = NULL)
+}
+#### Collapse bootstrap into median, 95% PI
 sumBoot <- function(merBoot) {
         return(
-                data.frame(fit = apply(merBoot$t, 2, function(x) as.numeric(quantile(x, probs=.5, na.rm=TRUE))),
-                           lwr = apply(merBoot$t, 2, function(x) as.numeric(quantile(x, probs=.025, na.rm=TRUE))),
-                           upr = apply(merBoot$t, 2, function(x) as.numeric(quantile(x, probs=.975, na.rm=TRUE)))))}boot1 <- lme4::bootMer(model.5, mySumm, nsim=1000, use.u=FALSE, type="parametric")
+                data.frame(fit = apply(merBoot$t, 2, function(x) as.numeric(quantile(x, probs = .5, na.rm = TRUE))),
+                           lwr = apply(merBoot$t, 2, function(x) as.numeric(quantile(x, probs = .025, na.rm = TRUE))),
+                           upr = apply(merBoot$t, 2, function(x) as.numeric(quantile(x, probs = .975, na.rm = TRUE)))))
+}
+boot1 <- lme4::bootMer(model.5, mySumm, nsim = 1000, use.u = FALSE, type = "parametric")
 PI.boot1 <- sumBoot(boot1)
-ggplot(PI.boot1)+
-  geom_density(aes(x=fit))+
-  geom_density(aes(x=lwr, fill="red"),alpha=0.5)+
-  geom_density(aes(x=upr, fill="red"),alpha=0.5)+
-  theme_bw()+
+ggplot(PI.boot1) +
+  geom_density(aes(x = fit)) +
+  geom_density(aes(x = lwr, fill = "red"), alpha = 0.5) +
+  geom_density(aes(x = upr, fill = "red"), alpha = 0.5) +
+  theme_bw() +
   theme(legend.position = "none")
 ```
 
@@ -589,12 +642,12 @@ ggplot(PI.boot1)+
 我现在要做的是，稍微回顾一下，看看相互作用。我想弄清楚发生了什么，我将使用方差分析模型来仔细观察。由于数据是平衡的，方差分析会工作得很好。否则，我将不得不使用混合模型。
 
 ```
-model.5.aov<-aov(Zn.ppm~Daydiff+Treatment*Block, data=SerumDairyCompl)
+model.5.aov <- aov(Zn.ppm ~ Daydiff + Treatment * Block, data = SerumDairyCompl)
 coef(model.5.aov)
 summary(model.5.aov)
-par(mfrow=c(2,1))
-interaction.plot(SerumDairyCompl$Daydiff, SerumDairyCompl$Block, SerumDairyCompl$Zn.ppm, col=seq(1,12,1))
-interaction.plot(SerumDairyCompl$Daydiff, SerumDairyCompl$Treatment, SerumDairyCompl$Zn.ppm, col=seq(1,6,1))
+par(mfrow = c(2, 1))
+interaction.plot(SerumDairyCompl$Daydiff, SerumDairyCompl$Block, SerumDairyCompl$Zn.ppm, col = seq(1, 12, 1))
+interaction.plot(SerumDairyCompl$Daydiff, SerumDairyCompl$Treatment, SerumDairyCompl$Zn.ppm, col = seq(1, 6, 1))
 ```
 
 ![](img/c082282165c99367395ce1e93b7b4907.png)
@@ -602,9 +655,9 @@ interaction.plot(SerumDairyCompl$Daydiff, SerumDairyCompl$Treatment, SerumDairyC
 看起来有互动的空间，但这些效果确实是白天的效果。每个模特都在展示这一点。
 
 ```
-rr<-ranef(model.5)
-dotplot(ranef(model.5, condVar=T))
-qqmath(ranef(model.5)); abline(0,1)
+rr <- ranef(model.5)
+dotplot(ranef(model.5, condVar = T))
+qqmath(ranef(model.5)); abline(0, 1)
 ```
 
 ![](img/b3f9bca732e04f1ca698c4dd0a1fe8c6.png)![](img/9ad89d46dbe3d3dca0bff8585851fe60.png)![](img/bb0eab9cde084052a0a4c74b736cf5a3.png)
@@ -617,27 +670,27 @@ qqmath(ranef(model.5)); abline(0,1)
 # parametric bootstrapping of confidence values when comparing models
 (nc <- detectCores())
 cl <- makeCluster(rep("localhost", nc))
-PBmodcomp(model.5,model.14, nsim=2000, cl=cl)
+PBmodcomp(model.5, model.14, nsim = 2000, cl = cl)
 ```
 
 ![](img/19a79ecb6404fcaf17eed679adaaed05.png)
 
 14 型并不比 5 型好。
 
-让我们再次使用 MerTools 包，进一步研究这些模型。通过 MerTools，您可以使用 te 函数 *arm::sim* 模拟来自后部的固定效果值。FEsim 是一个方便的包装器，提供了一个信息丰富的数据框架。
+让我们再次使用 MerTools 包，进一步研究这些模型。通过 MerTools，您可以使用 `arm::sim` 函数模拟来自后部的固定效果值。`FEsim` 是一个方便的包装器，提供了一个信息丰富的数据框架。
 
 ```
-fastdisp(model.4) 
-feEx <- FEsim(model.4, 5000) # simulate values of the fixed effects from the posterior using te function arm::sim. FEsim is a convenience wrapper to do this and provides an informative dataframe
-cbind(feEx[,1] , round(feEx[, 2:4], 3))
+fastdisp(model.4)
+feEx <- FEsim(model.4, 5000) # simulate values of the fixed effects from the posterior using arm::sim. FEsim is a convenience wrapper to do this and provides an informative dataframe
+cbind(feEx[, 1], round(feEx[, 2:4], 3))
 library(ggplot2)
-plotFEsim(feEx) + 
-        theme_bw() + 
+plotFEsim(feEx) +
+        theme_bw() +
         labs(title = "Coefficient Plot of InstEval Model", x = "Median Effect Estimate", y = "Evaluation Rating") # The lighter bars represent grouping levels that are not distinguishable from 0 in the data.
 reEx <- REsim(model.5, 5000); reEx
 table(reEx$groupFctr)
 table(reEx$term)
-lattice::dotplot(ranef(model.5, condVar=TRUE))
+lattice::dotplot(ranef(model.5, condVar = TRUE))
 p1 <- plotREsim(reEx); p1
 ```
 
@@ -647,31 +700,31 @@ p1 <- plotREsim(reEx); p1
 
 ```
 plot(model.4)
-plot_model(model.4, type="diag") 
+plot_model(model.4, type = "diag")
 ```
 
 ![](img/4f708ef4cc977f801030372957edcdd6.png)![](img/8fb047c66f60e8afd30b238281bd3111.png)![](img/687bd4555d4e55e6415c00088c75b499.png)![](img/3689cff007ceca83babae1ecbd60b8ab.png)![](img/14a700f60771a686d3eea6808dd01154.png)
 
-而 model.4 也好不到哪里去。
+而 `model.4` 也好不到哪里去。
 
 最后但并非最不重要的，预测与观察，看看模型适合。
 
 ```
-SerumDairyFitted<-broom.mixed::augment(model.4)
-ggplot(SerumDairyFitted, aes(x=Zn.ppm, y=.fitted, colour=.resid, size=Block))+
-  geom_point()+
-  geom_abline(slope=1, lty=2)+
-  scale_color_viridis_c(option="C")+
-  facet_wrap(~Treatment, scales="free")+
-  labs(title="Fitted vs Observed from Mixed Model 4",
-       x="Observed Zn (ppm)",
-       y="Predicted Zn (ppm)")+
+SerumDairyFitted <- broom.mixed::augment(model.4)
+ggplot(SerumDairyFitted, aes(x = Zn.ppm, y = .fitted, colour = .resid, size = Block)) +
+  geom_point() +
+  geom_abline(slope = 1, lty = 2) +
+  scale_color_viridis_c(option = "C") +
+  facet_wrap(~Treatment, scales = "free") +
+  labs(title = "Fitted vs Observed from Mixed Model 4",
+       x = "Observed Zn (ppm)",
+       y = "Predicted Zn (ppm)") +
   theme_bw()
 ```
 
 ![](img/efdf2bfcd3169156e349f71ab61a97d3.png)
 
-太可怕了
+太可怕了。
 
 有时，最好保留数据，不要建模。我们已经从图表中看到了这一点，但当时我不能就此罢休。反正是商业数据。
 

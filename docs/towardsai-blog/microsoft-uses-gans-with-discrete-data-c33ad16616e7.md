@@ -1,8 +1,9 @@
+
 # 微软对离散数据使用 GANs
 
 > 原文：<https://pub.towardsai.net/microsoft-uses-gans-with-discrete-data-c33ad16616e7?source=collection_archive---------1----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 边界搜索 GAN 是一种使用离散数据训练 GAN 模型的方法。
 

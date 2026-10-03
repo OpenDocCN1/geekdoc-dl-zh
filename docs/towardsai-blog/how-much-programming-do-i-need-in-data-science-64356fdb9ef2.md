@@ -1,3 +1,4 @@
+
 # 数据科学需要多少编程？
 
 > 原文：<https://pub.towardsai.net/how-much-programming-do-i-need-in-data-science-64356fdb9ef2?source=collection_archive---------1----------------------->
@@ -20,92 +21,121 @@ Benjamin O. Tayo 的图片
 
 有许多优秀的软件包可用于构建预测模型或生成数据可视化。一些最常见的描述性和预测性分析包包括:
 
-*   Ggplot2
-*   熊猫
-*   Numpy
-*   Matplotlib
-*   海生的
-*   sci kit-学习
-*   脱字号
-*   张量流
-*   PyTorch
-*   克拉斯
+*   `Ggplot2`
 
-多亏了这些软件包，任何人都可以构建模型或制作数据可视化。然而，为了能够有效地使用这些包来构建模型，掌握一些基本的编程技能是很重要的。在本文中，我们将讨论数据科学中需要的一些基本编程技能。我们假设 Python 是默认的编程语言。
+*   `Pandas`
+
+*   `Numpy`
+
+*   `Matplotlib`
+
+*   `Seaborn`
+
+*   `Scikit-learn`
+
+*   `Caret`
+
+*   `TensorFlow`
+
+*   `PyTorch`
+
+*   `Keras`
+
+多亏了这些软件包，任何人都可以构建模型或制作数据可视化。然而，为了能够有效地使用这些包来构建模型，掌握一些基本的编程技能是很重要的。在本文中，我们将讨论数据科学中需要的一些基本编程技能。我们假设 `Python` 是默认的编程语言。
 
 # 二。基本编程技能
 
 *   数据类型:了解数组、列表、元组、字典和数据框等基本数据类型。
+
 *   赋值语句
+
 *   函数定义
-*   流程和控制:如和*在*循环时要熟悉*。*
-*   python 的面向对象方面:理解 Python 对象、参数、方法和属性。Python 中的大多数机器学习库都是使用 Python 的面向对象特性构建的，例如 *LogisticRegression()* 分类器。
+
+*   流程和控制:如 `for` 和 `while` 循环时要熟悉。
+
+*   `Python` 的面向对象方面:理解 `Python` 对象、参数、方法和属性。`Python` 中的大多数机器学习库都是使用 `Python` 的面向对象特性构建的，例如 `LogisticRegression()` 分类器。
 
 # 三。标准库和包
 
 您应该熟悉以下标准库和包:
 
-**Pandas** :用于向 Python 导入和导出数据
+**Pandas** :用于向 `Python` 导入和导出数据
 
-Numpy :用于处理数组和矩阵
+**Numpy** :用于处理数组和矩阵
 
 **Matplotlib，Seaborn，PyTorch** :用于生成各种类型的数据可视化，如线图、散点图、热图、密度图、条形图、箱线图等。
 
 **Scikit-learn** :用于机器学习应用。熟悉以下评估者:
 
-*   *train_test_split()*
-*   *标准标量()*
-*   *LogisticRegression()*
-*   流水线估计器
+*   `train_test_split()`
+
+*   `StandardScaler()`
+
+*   `LogisticRegression()`
+
+*   `Pipeline` 估计器
 
 可以使用下面的代码访问这些估算器:
 
 ```
-from sklearn.model_selection import train_test_splitfrom sklearn.preprocessing import StandardScalerfrom sklearn.linear_model import LinearRegressionfrom sklearn.linear_model import LogisticRegressionfrom sklearn.pipeline import Pipelinepipe_lr = Pipeline([('scl', StandardScaler()),('lr',    
-                     LinearRegression())])
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+
+pipe_lr = Pipeline([('scl', StandardScaler()), ('lr', LinearRegression())])
 ```
 
-scikit-learn 软件包中包含的其他重要回归器和分类器包括:
+`scikit-learn` 软件包中包含的其他重要回归器和分类器包括:
 
-*   KNeighborsRegressor
-*   支持向量回归机
-*   近邻分类器
-*   支持向量分类器
-*   朴素贝叶斯
-*   决策图表
+*   `KNeighborsRegressor`
 
-Scikit-learn 还包含深度学习应用的估算器:
+*   `SVR`（支持向量回归机）
 
-*   克拉斯
-*   张量流
+*   `KNeighborsClassifier`
+
+*   `SVC`（支持向量分类器）
+
+*   `Naive Bayes`
+
+*   `DecisionTree`
+
+`Scikit-learn` 还包含深度学习应用的估算器:
+
+*   `Keras`
+
+*   `TensorFlow`
 
 # 四。使用 Python 文档
 
-Python 文档是学习 Python 命令的非常有用的工具。可以在给定命令前使用问号来访问文档。
+`Python` 文档是学习 `Python` 命令的非常有用的工具。可以在给定命令前使用问号来访问文档。
 
-*   例如，要找到更多关于 *pd.read_csv()* 方法的信息，我们可以使用下面的代码。
-
-```
-import pandas as pd?pd.read_csv
-```
-
-这将把您带到 Python 文档，在那里您可以了解更多关于 *pd.read_csv()* 方法*、*的信息，包括它的各种可调参数。
-
-*   要了解有关逻辑回归分类器的更多信息，可以使用以下代码来访问 Python 文档文件:
+*   例如，要找到更多关于 `pd.read_csv()` 方法的信息，我们可以使用下面的代码。
 
 ```
-from sklearn.linear_model import LogisticRegression?LogisticRegression
+import pandas as pd
+?pd.read_csv
 ```
 
-这将打开包含关于 *LogisticRegression* 分类器更多信息的文档，包括所有参数和属性的详细解释。
+这将把您带到 `Python` 文档，在那里您可以了解更多关于 `pd.read_csv()` 方法的信息，包括它的各种可调参数。
 
-使用 scikit-learn 库构建模型时，理解每个估计器的各种可调参数是很重要的。使用默认参数并不总能产生最佳结果。例如，逻辑回归有以下参数:
+*   要了解有关逻辑回归分类器的更多信息，可以使用以下代码来访问 `Python` 文档文件:
 
 ```
-LogisticRegression**(**penalty**='l2',** dual**=False,** tol**=0.0001,** C**=1.0,** fit_intercept**=True,** intercept_scaling**=1,** class_weight**=None,** random_state**=None,** solver**='liblinear',** max_iter**=100,** multi_class**='ovr',** verbose**=0,** warm_start**=False,** n_jobs**=1)**
+from sklearn.linear_model import LogisticRegression
+?LogisticRegression
 ```
 
-对于逻辑回归， *C* 参数(正则化参数)非常重要，因此，在选择产生最佳性能的 *C* 值之前，最好针对不同的 *C* 值调整模型性能，而不是使用默认值。
+这将打开包含关于 `LogisticRegression` 分类器更多信息的文档，包括所有参数和属性的详细解释。
+
+使用 `scikit-learn` 库构建模型时，理解每个估计器的各种可调参数是很重要的。使用默认参数并不总能产生最佳结果。例如，逻辑回归有以下参数:
+
+```
+LogisticRegression(penalty='l2', dual=False, tol=0.0001, C=1.0, fit_intercept=True, intercept_scaling=1, class_weight=None, random_state=None, solver='liblinear', max_iter=100, multi_class='ovr', verbose=0, warm_start=False, n_jobs=1)
+```
+
+对于逻辑回归， `C` 参数(正则化参数)非常重要，因此，在选择产生最佳性能的 `C` 值之前，最好针对不同的 `C` 值调整模型性能，而不是使用默认值。
 
 # 动词 （verb 的缩写）个案研究
 
@@ -117,7 +147,7 @@ LogisticRegression**(**penalty**='l2',** dual**=False,** tol**=0.0001,** C**=1.0
 
 # 不及物动词总结和结论
 
-总之，我们已经讨论了数据科学实践所需的基本编程技能。感谢 ***numpy*** 、 ***熊猫*** 、 ***matplotlib、scikit-learn*** 等软件包的可用。，任何有一些基本编程背景的人都可以建立机器学习模型。然而，重要的是理解每个模型背后的[数学](https://medium.com/towards-artificial-intelligence/how-much-math-do-i-need-in-data-science-d05d83f8cb19)，以便能够调整各种超参数，从而获得具有最佳性能的模型。使用默认超参数构建模型并不总能产生最佳模型。
+总之，我们已经讨论了数据科学实践所需的基本编程技能。感谢 `numpy` 、 `pandas` 、 `matplotlib` 、 `scikit-learn` 等软件包的可用。，任何有一些基本编程背景的人都可以建立机器学习模型。然而，重要的是理解每个模型背后的[数学](https://medium.com/towards-artificial-intelligence/how-much-math-do-i-need-in-data-science-d05d83f8cb19)，以便能够调整各种超参数，从而获得具有最佳性能的模型。使用默认超参数构建模型并不总能产生最佳模型。
 
 # 其他数据科学/机器学习资源
 

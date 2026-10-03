@@ -1,3 +1,4 @@
+
 # 2023 年敏捷培训指南
 
 > 原文：<https://pyimagesearch.com/2022/12/29/the-2023-guide-to-grooming-in-agile/>
@@ -18,27 +19,27 @@ Grooming your backlog
 
 一旦这个关键步骤完成，您的开发人员就可以开始工作了。
 
-上面的定义很有帮助，但请注意它包含三个关键部分
+上面的定义很有帮助，但请注意它包含三个关键部分：
 
-1.  充分理解工作范围
-2.  确保工作质量的明确测试标准
-3.  完成工作的工作量估计
+1. 充分理解工作范围
+2. 确保工作质量的明确测试标准
+3. 完成工作的工作量估计
 
 ## 整理积压工作指南
 
-1.  召集整个团队
-2.  让产品负责人解释产品愿景和目标
-3.  让产品负责人解释本次培训的目标
-4.  给每个人几分钟(5-10 分钟)来回顾整个产品待办事项
-5.  让产品负责人问:“我们想培养什么？”
-6.  观察团队行动起来，开始讨论想法和整理待办事项
-7.  如果进度停滞不前，Scrum Master 可以通过几个简短的动作来自由启动流程
-8.  当完成了至少两个冲刺阶段的准备工作后，产品负责人可以通过回顾完成了什么以及这些成就如何支持产品愿景和目标来总结。
-9.  然后，开发人员又开始工作了，只是现在他们对接下来的工作有了一个清晰的想法。
+1. 召集整个团队
+2. 让产品负责人解释产品愿景和目标
+3. 让产品负责人解释本次培训的目标
+4. 给每个人几分钟(5-10 分钟)来回顾整个产品待办事项
+5. 让产品负责人问:“我们想培养什么？”
+6. 观察团队行动起来，开始讨论想法和整理待办事项
+7. 如果进度停滞不前，Scrum Master 可以通过几个简短的动作来自由启动流程
+8. 当完成了至少两个冲刺阶段的准备工作后，产品负责人可以通过回顾完成了什么以及这些成就如何支持产品愿景和目标来总结。
+9. 然后，开发人员又开始工作了，只是现在他们对接下来的工作有了一个清晰的想法。
 
 ### 精心整理的待办事项列表示例
 
-这里有一个简单的例子，展示了一些没有整理的产品待办事项(pbi)和一些已经整理的项目。
+这里有一个简单的例子，展示了一些没有整理的产品待办事项(`PBI`)和一些已经整理的项目。
 
 你能看出哪些是修饰过的，哪些不是吗？
 
@@ -78,18 +79,18 @@ PBI 1 没有估计的❌工作范围
 
 根据对[产品积压](https://www.researchgate.net/publication/330823863_The_Product_Backlog)的研究，有 12 种实践值得理解。
 
-1.  平衡的团队允许所有领域的专家帮助构建 backlog
-2.  **双轨敏捷**一条轨道是理解客户，另一条轨道是理解如何构建产品
-3.  **利益相关者映射**明确了谁是利益相关者以及他们想要什么
-4.  **访谈**允许通过访谈对话与客户直接接触
-5.  **个人建模**创建功能性人物角色来指导产品开发
-6.  **亲和力映射**组织来自访谈的数据以显示聚类和趋势
-7.  **设计工作室**使用设计思维和原型来观察许多可能性
-8.  **草图/模型**可能产品的图纸和视觉展示
-9.  可用性测试让用户尝试你的模型
-10.  **撰写用户故事**描述客户将如何使用你的产品，以及为什么要引导开发
-11.  **故事展示**建立团队对故事的理解
-12.  **接受故事**评估故事并确保达成一致
+1. 平衡的团队允许所有领域的专家帮助构建 backlog
+2. **双轨敏捷**一条轨道是理解客户，另一条轨道是理解如何构建产品
+3. **利益相关者映射**明确了谁是利益相关者以及他们想要什么
+4. **访谈**允许通过访谈对话与客户直接接触
+5. **个人建模**创建功能性人物角色来指导产品开发
+6. **亲和力映射**组织来自访谈的数据以显示聚类和趋势
+7. **设计工作室**使用设计思维和原型来观察许多可能性
+8. **草图/模型**可能产品的图纸和视觉展示
+9. 可用性测试让用户尝试你的模型
+10. **撰写用户故事**描述客户将如何使用你的产品，以及为什么要引导开发
+11. **故事展示**建立团队对故事的理解
+12. **接受故事**评估故事并确保达成一致
 
 这 12 个研究支持的 backlog 实践应该给你很多想法。
 
@@ -109,7 +110,7 @@ PBI 1 没有估计的❌工作范围
 
 让我们更详细地研究一下积压工作。
 
-待办事项中的每一件事都是要完成的工作的一般单元。这种最普通的“待办事项”是产品待办事项(PBI)。
+待办事项中的每一件事都是要完成的工作的一般单元。这种最普通的“待办事项”是产品待办事项(`PBI`)。
 
 PBI 是积压案件中最具包容性和一般性的一类。
 
@@ -167,16 +168,16 @@ Scrum 中的一切都是关于在正确的时间构建正确的产品。
 
 ### 亲和上浆
 
-亲和力大小真的很有趣。它是这样工作的
+亲和力大小真的很有趣。它是这样工作的：
 
-1.  把你所有的 pbi 集中到一个地方
-2.  制作标签为 S、M、L、XL 的列
-3.  将每个人都认为是中等工作量的一项移入 M
-4.  每个小组成员将一个 PBI 移动到一列，然后走到队伍的后面
-5.  每个项目可以从一列移动到另一列 3 次，然后固定在该列中
-6.  这个练习一直持续到所有东西都在一列中
-7.  为这些列中的所有内容指定以下几点:S = 3；m = 5；l = 8；XL=13
-8.  搞定了。
+1. 把你所有的 pbi 集中到一个地方
+2. 制作标签为 S、M、L、XL 的列
+3. 将每个人都认为是中等工作量的一项移入 M
+4. 每个小组成员将一个 PBI 移动到一列，然后走到队伍的后面
+5. 每个项目可以从一列移动到另一列 3 次，然后固定在该列中
+6. 这个练习一直持续到所有东西都在一列中
+7. 为这些列中的所有内容指定以下几点:S = 3；m = 5；l = 8；XL=13
+8. 搞定了。
 
 如果你这样做，你的全部积压将是估计
 
@@ -184,17 +185,17 @@ Scrum 中的一切都是关于在正确的时间构建正确的产品。
 
 Scrum poker 让你更详细地讨论 pbi，这是我的偏好。
 
-它是这样工作的。
+它是这样工作的：
 
-1.  选一个 PBI
-2.  描述一下 PBI
-3.  使用遵循[斐波纳契数列](https://www.mathsisfun.com/numbers/fibonacci-sequence.html)的卡片投票
-4.  如果所有投票都在 3 以内(2，3，5 在 3 以内)，平均投票并继续
-5.  如果票数相差超过 3 个序列空格(2，3，8 相差 4 个)，则停止
-6.  让高票解释他们的投票
-7.  让票数低的人解释他们的投票
-8.  遥远的
-9.  重复多达三次，然后抛出低和高投票，平均其余的投票，并继续进行
+1. 选一个 PBI
+2. 描述一下 PBI
+3. 使用遵循[斐波纳契数列](https://www.mathsisfun.com/numbers/fibonacci-sequence.html)的卡片投票
+4. 如果所有投票都在 3 以内(2，3，5 在 3 以内)，平均投票并继续
+5. 如果票数相差超过 3 个序列空格(2，3，8 相差 4 个)，则停止
+6. 让高票解释他们的投票
+7. 让票数低的人解释他们的投票
+8. 遥远的
+9. 重复多达三次，然后抛出低和高投票，平均其余的投票，并继续进行
 
 我更喜欢这种方法，因为它允许团队更详细地讨论工作。
 
@@ -244,11 +245,11 @@ Sprints 的原因是有一个可重复的时间单位来衡量完成了多少工
 
 ## 2023 年的 Scrum 统计
 
-*   71%的美国公司使用敏捷[来源](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiU1Om34Z78AhVCg3IEHUgiCOsQFnoECBcQAw&url=https%3A%2F%2Fwww.zippia.com%2Fadvice%2Fagile-statistics%2F&usg=AOvVaw1FYHmKA93KQvmRRlPWhIUV)
-*   61%的美国公司使用 Scrum [来源](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiU1Om34Z78AhVCg3IEHUgiCOsQFnoECBcQAw&url=https%3A%2F%2Fwww.zippia.com%2Fadvice%2Fagile-statistics%2F&usg=AOvVaw1FYHmKA93KQvmRRlPWhIUV)
-*   大型科技公司既不强制也不为他们的团队指定 Scrum
-*   42%的 Scrum 项目是成功的[来源](https://vitalitychicago.com/blog/agile-projects-are-more-successful-traditional-projects/)
-*   13%的瀑布项目是成功的[来源](https://vitalitychicago.com/blog/agile-projects-are-more-successful-traditional-projects/)
+* 71%的美国公司使用敏捷 [来源](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiU1Om34Z78AhVCg3IEHUgiCOsQFnoECBcQAw&url=https%3A%2F%2Fwww.zippia.com%2Fadvice%2Fagile-statistics%2F&usg=AOvVaw1FYHmKA93KQvmRRlPWhIUV)
+* 61%的美国公司使用 Scrum [来源](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiU1Om34Z78AhVCg3IEHUgiCOsQFnoECBcQAw&url=https%3A%2F%2Fwww.zippia.com%2Fadvice%2Fagile-statistics%2F&usg=AOvVaw1FYHmKA93KQvmRRlPWhIUV)
+* 大型科技公司既不强制也不为他们的团队指定 Scrum
+* 42%的 Scrum 项目是成功的 [来源](https://vitalitychicago.com/blog/agile-projects-are-more-successful-traditional-projects/)
+* 13%的瀑布项目是成功的 [来源](https://vitalitychicago.com/blog/agile-projects-are-more-successful-traditional-projects/)
 
 ## 摘要
 

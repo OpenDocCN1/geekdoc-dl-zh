@@ -1,64 +1,64 @@
 
 # 自然语言处理：Python 实现教材，第 2 版
 
+## 前言
 
-# 前言
-
-## 本书的动机
+### 本书的动机
 
 自然语言处理及其相关应用在过去几十年中因人工智能的进步而蓬勃发展。NLP应用包括信息检索系统、文本摘要系统、问答系统，以及近期的大语言模型和生成式AI的发展。这些主题在工业界和学术界都很普遍，提供了多种显著增强日常服务的途径。
 
-本书的目标是通过14小时的分步研讨会，为读者提供NLP的基础概念和知识。这些研讨会将指导参与者实践各种基于Python的核心NLP工具，包括NLTK、spaCy、TensorFlow、Keras、transformer和BERT技术，以构建他们自己的基于Python的NLP应用。
+本书的目标是通过14小时的分步研讨会，为读者提供NLP的基础概念和知识。这些研讨会将指导参与者实践各种基于`Python`的核心NLP工具，包括`NLTK`、`spaCy`、`TensorFlow`、`Keras`、`transformer`和`BERT`技术，以构建他们自己的基于`Python`的NLP应用。
 
-## 本书的组织与结构
+### 本书的组织与结构
 
-本书分为两个主要部分：第一部分——概念与技术，第二部分——14小时Python实现的自然语言处理研讨会。在第一部分中，前十章为自然语言处理概念奠定了坚实的基础，探讨了N-gram语言模型、词性标注、句法分析、语义表示以及迁移学习和transformer技术的最新进展等关键主题。每一章都建立在前一章的基础上，引导读者理解主要的NLP应用以及大语言模型和生成式AI的演变，同时讨论AI中的伦理考量。
+本书分为两个主要部分：第一部分——概念与技术，第二部分——14小时`Python`实现的自然语言处理研讨会。在第一部分中，前十章为自然语言处理概念奠定了坚实的基础，探讨了`N-gram`语言模型、词性标注、句法分析、语义表示以及迁移学习和`transformer`技术的最新进展等关键主题。每一章都建立在前一章的基础上，引导读者理解主要的NLP应用以及大语言模型和生成式AI的演变，同时讨论AI中的伦理考量。
 
-第二部分包含七个实践研讨会，提供与第一部分讨论的概念相关的Python实现的实践经验。
+第二部分包含七个实践研讨会，提供与第一部分讨论的概念相关的`Python`实现的实践经验。
 
-研讨会从介绍自然语言工具包开始，引导读者完成各种NLP任务，如N-gram建模、情感分析以及使用BERT等transformer。每个研讨会都提供分步说明，使读者能够在现实场景中应用他们的知识，包括创建和部署聊天机器人系统。这种结构化的方法平衡了基础理论与实际应用，适合渴望提升NLP技能的学习者。
+研讨会从介绍自然语言工具包开始，引导读者完成各种NLP任务，如`N-gram`建模、情感分析以及使用`BERT`等`transformer`。每个研讨会都提供分步说明，使读者能够在现实场景中应用他们的知识，包括创建和部署聊天机器人系统。这种结构化的方法平衡了基础理论与实际应用，适合渴望提升NLP技能的学习者。
 
-## 第二版的主要增强
+### 第二版的主要增强
 
 第二版包含以下主要更新：
 
-1.  概述了从2000年代至今BERT、transformer模型、ChatGPT和大语言模型的发展，涵盖在第1章第1.5节“NLP简史”中。
-2.  新增一章，专注于NLP的最新进展，特别是大语言模型和生成式AI，包含在第10章。
-3.  修订和更新了NLP研讨会（原第10、11、12、13、14、15和16章，现为第11、12、13、14、15、16和17章），以与最新版本的基于Python的NLP包和工具保持一致。
+1. 概述了从2000年代至今`BERT`、`transformer`模型、`ChatGPT`和大语言模型的发展，涵盖在第1章第1.5节“NLP简史”中。
+2. 新增一章，专注于NLP的最新进展，特别是大语言模型和生成式AI，包含在第10章。
+3. 修订和更新了NLP研讨会（原第10、11、12、13、14、15和16章，现为第11、12、13、14、15、16和17章），以与最新版本的基于`Python`的NLP包和工具保持一致。
 
-## 本书的读者
+### 本书的读者
 
-本书既是一本NLP教科书，也是一本NLP Python实现的实用指南，适用于：
+本书既是一本NLP教科书，也是一本NLP `Python`实现的实用指南，适用于：
 
--   跨学科的本科生和研究生，包括人工智能、计算机科学、信息技术、数据科学及相关领域
--   教授NLP或AI相关课程的讲师和导师
--   希望学习NLP基础概念并通过基于Python的研讨会应用它们的NLP和AI科学家及开发者
--   有兴趣学习NLP概念并使用NLTK、spaCy、TensorFlow、Keras、BERT、transformer技术以及大语言模型和生成式AI的最新发展来实践基于Python的NLP技术的读者
+- 跨学科的本科生和研究生，包括人工智能、计算机科学、信息技术、数据科学及相关领域
+- 教授NLP或AI相关课程的讲师和导师
+- 希望学习NLP基础概念并通过基于`Python`的研讨会应用它们的NLP和AI科学家及开发者
+- 有兴趣学习NLP概念并使用`NLTK`、`spaCy`、`TensorFlow`、`Keras`、`BERT`、`transformer`技术以及大语言模型和生成式AI的最新发展来实践基于`Python`的NLP技术的读者
 
-## 如何使用本书？
+### 如何使用本书？
 
-本书可用作本科和研究生自然语言处理课程的教科书，也可供希望学习关键NLP技术并使用NLTK、spaCy、TensorFlow、BERT和transformer技术等现代工具实现NLP应用的普通读者参考。
+本书可用作本科和研究生自然语言处理课程的教科书，也可供希望学习关键NLP技术并使用`NLTK`、`spaCy`、`TensorFlow`、`BERT`和`transformer`技术等现代工具实现NLP应用的普通读者参考。
 
-第一部分（第1、2、3、4、5、6、7、8、9和10章）涵盖了NLP的基础概念和关键技术，包括N-gram语言模型、词性标注、句法与解析、意义表示、语义分析、语用分析、迁移学习和transformer技术。它还讨论了主要的NLP应用以及BERT、ChatGPT、大语言模型和生成式AI的最新发展。
+第一部分（第1、2、3、4、5、6、7、8、9和10章）涵盖了NLP的基础概念和关键技术，包括`N-gram`语言模型、词性标注、句法与解析、意义表示、语义分析、语用分析、迁移学习和`transformer`技术。它还讨论了主要的NLP应用以及`BERT`、`ChatGPT`、大语言模型和生成式AI的最新发展。
 
-第二部分（第11、12、13、14、15、16和17章）包含一个14小时、分步进行的基于Python的NLP实现材料，分布在七个研讨会中。
+第二部分（第11、12、13、14、15、16和17章）包含一个14小时、分步进行的基于`Python`的NLP实现材料，分布在七个研讨会中。
 
-对于读者和AI科学家，本书可作为学习NLP并应用基于Python的NLP工具和库的参考，使用最新的开发工具和平台。
+对于读者和AI科学家，本书可作为学习NLP并应用基于`Python`的NLP工具和库的参考，使用最新的开发工具和平台。
 
-关于第二部分的七个NLP研讨会（第11、12、13、14、15、16和17章），读者可以从我的NLP GitHub目录下载所有Jupyter Notebook文件和数据：https://github.com/raymondshtlee/nlp/。如有任何疑问，请随时通过电子邮件联系我：raymondshtlee@uic.edu.cn。
+关于第二部分的七个NLP研讨会（第11、12、13、14、15、16和17章），读者可以从我的NLP `GitHub`目录下载所有`Jupyter Notebook`文件和数据：`https://github.com/raymondshtlee/nlp/`。如有任何疑问，请随时通过电子邮件联系我：`raymondshtlee@uic.edu.cn`。
 
 中国珠海
 
 Raymond Lee
 
-# 致谢
+## 致谢
 
 **2025年4月**
+
 我要表达我的感激之情：
 
 感谢我的妻子Iris，在我投入研究和写作的时间里给予的耐心、鼓励和理解。
 
-感谢Springer Nature的执行编辑Celine Cheng女士及其专业的编辑和图书制作团队的支持、建议和宝贵意见。
+感谢`Springer Nature`的执行编辑Celine Cheng女士及其专业的编辑和图书制作团队的支持、建议和宝贵意见。
 
 感谢北京师范大学-香港浸会大学联合国际学院校长陈志教授，为研究、教学和撰写本书提供了卓越的环境。
 
@@ -68,22 +68,24 @@ Raymond Lee
 
 感谢研究助理黄子浩先生在NLP研讨会准备方面的帮助。
 
-感谢研究学生施嘉丽同学和学生助手刘思琪同学、王英杰同学、李洁同学在主要NLP应用和transformer技术文献综述方面的帮助，以及陈卓辉同学在研讨会程序错误修复和版本更新方面的帮助。
+感谢研究学生施嘉丽同学和学生助手刘思琪同学、王英杰同学、李洁同学在主要NLP应用和`transformer`技术文献综述方面的帮助，以及陈卓辉同学在研讨会程序错误修复和版本更新方面的帮助。
 
-感谢北京师范大学-香港浸会大学联合国际学院通过广东省重点实验室IRADS（2022B1212010006）给予的杰出支持。
+感谢北京师范大学-香港浸会大学联合国际学院通过广东省重点实验室IRADS（`2022B1212010006`）给予的杰出支持。
 
 北京师范大学-香港浸会大学联合国际学院 理工学院
+
 中国珠海
 
 Raymond Lee
 
 **利益冲突** 作者声明没有与本手稿内容相关的利益冲突需要申报。
 
-
 # 第一部分
+
 概念与技术
 
 # 第1章
+
 自然语言处理
 
 ![](img/88d4660cb765070eb78d07634d6263a6_23_0.png)
@@ -101,17 +103,29 @@ Raymond Lee
 ![](img/88d4660cb765070eb78d07634d6263a6_24_0.png)
 
 麦克斯：晚上好，杰克。你好吗？
+
 杰克：今天很忙。整个下午的讲座结束后刚吃完晚饭。
+
 麦克斯：明白了。有什么我能帮忙的吗？
+
 杰克：是的。今天李博士讲了数据挖掘和搜索引擎。有些概念不太清楚，可能需要你的帮助。
+
 麦克斯：当然可以。哪部分不清楚？
+
 杰克：搜索引擎的局限性是什么？
+
 麦克斯：当今的搜索引擎有一个内在问题，即所有搜索结果都是自动搜索的，并根据相似的查询关键词进行排序。
+
 杰克：为什么隐马尔可夫模型很受欢迎？
+
 麦克斯：HMM受欢迎的原因在于：1）可靠；2）技术上易于实现；3）马尔可夫链可以自动训练，并且计算上可行。
+
 杰克：什么是数据挖掘？
+
 麦克斯：数据挖掘是在大型数据集中发现模式的过程，涉及机器学习、统计学和数据库系统交叉的方法。
+
 杰克：明白了。非常感谢。祝你晚上愉快。
+
 麦克斯：你也是。晚安！
 
 **图1.1** AI导师聊天机器人的一个片段
@@ -156,15 +170,13 @@ NLP研究了对哲学（如意义和知识）、心理学（词义）、语言�
 
 *词汇学*是从词形到派生形式的词汇研究。*句法*代表了分句和句子的主要层次，用于组织不同词语顺序的意义，即口语的增减，并处理相关的句子模式和歧义分析。
 
-高级结构处理*语义*和*语用*层次上的实际语言意义。*语义层次*是意义的领域，由
+高级结构处理*语义*和*语用*层次上的实际语言意义。*语义层次*是意义的领域，由*形态学*和*句法学*决定，但被视为一个需要自身学习才能从词汇、术语形式、语法、句子和语篇角度迅速赋予正确意义的层次。*语用学*是语言在特定情境中的使用。*语篇*的意义在实际使用中不必与抽象形式相同。它主要基于言语行为的概念，以及对语言表现进行意图和效果分析的陈述内容。
 
 ## 1.4 人类语言的歧义性
 
 图 1.3 人类语言的语言学层次
 
 ![](img/88d4660cb765070eb78d07634d6263a6_27_0.png)
-
-*形态学*和*句法学*，但被视为一个需要自身学习才能从词汇、术语形式、语法、句子和语篇角度迅速赋予正确意义的层次。*语用学*是语言在特定情境中的使用。*语篇*的意义在实际使用中不必与抽象形式相同。它主要基于言语行为的概念，以及对语言表现进行意图和效果分析的陈述内容。
 
 在许多语言模型中，文化差异常常导致相同的对话话语具有多重含义。*歧义性*是指以多种方式理解句子结构的能力。在自然语言处理中，存在（1）*词汇歧义*、（2）*句法歧义*、（3）*语义歧义*和（4）*语用歧义*。
 
@@ -192,41 +204,47 @@ NLP研究了对哲学（如意义和知识）、心理学（词义）、语言�
 
 ### 1.5.2 第二阶段：自然语言处理的早期人工智能（1960年代–1970年代）
 
-随着人工智能逐渐普及，自然语言处理的主要发展集中在如何将其应用于不同领域，例如被称为*智能体本体*（Climiano et al. 2014）的知识工程，以塑造意义表征。BASEBALL系统（Green et al. 1961）是1960年代开发的基于问答的人机交互领域专家系统的典型例子，但输入受限，语言处理技术仍停留在基础语言处理层面。
+随着人工智能逐渐普及，自然语言处理的主要发展集中在如何将其应用于不同领域，例如被称为*智能体本体*（Climiano et al. 2014）的知识工程，以塑造意义表征。`BASEBALL`系统（Green et al. 1961）是1960年代开发的基于问答的人机交互领域专家系统的典型例子，但输入受限，语言处理技术仍停留在基础语言处理层面。
 
 1968年，马文·明斯基教授（1927–2016）开发了一个更强大的自然语言处理系统。这个先进的系统使用基于人工智能的问答推理引擎在人与计算机之间提供基于知识的问答解释。此外，威廉·A·伍兹教授在1970年提出了*增强转换网络（ATN）*来表示自然语言输入。在此期间，许多程序员开始用不同的AI语言转录代码，将现实世界结构信息的自然语言本体知识概念化为人类可理解的模式状态。然而，这些专家系统未能达到预期，标志着人工智能的第二个寒冬。
 
 ### 1.5.3 第三阶段：自然语言处理的语法逻辑（1970年代–1980年代）
 
-自然语言处理研究转向了人工智能中的知识表示、编程逻辑和推理。这一时期被认为是自然语言处理的语法逻辑阶段，出现了强大的句子处理技术，如SRI的核心语言引擎和语篇表征理论。这些创新引入了新的语用表征和语篇解释，并提供了实用的资源和工具，如解析器和问答聊天机器人。尽管研发受到计算能力的限制，但1980年代的词库旨在扩展自然语言处理。
+自然语言处理研究转向了人工智能中的知识表示、编程逻辑和推理。这一时期被认为是自然语言处理的语法逻辑阶段，出现了强大的句子处理技术，如`SRI`的核心语言引擎和语篇表征理论。这些创新引入了新的语用表征和语篇解释，并提供了实用的资源和工具，如解析器和问答聊天机器人。尽管研发受到计算能力的限制，但1980年代的词库旨在扩展自然语言处理。
 
 ### 1.5.4 第四阶段：人工智能与机器学习（1980年代–2000年代）
 
 约翰·霍普菲尔德教授提出的霍普菲尔德网络在机器学习领域的革命性成功，开启了自然语言处理研究的新时代，使用机器学习技术作为过去几十年复杂基于规则和随机方法的替代方案。
 
-计算技术和计算能力、内存的升级补充了乔姆斯基的语言学理论，通过语料库语言学的机器学习方法增强了语言处理。这一发展阶段也被称为自然语言处理词汇和语料库，指的是1980年代末词汇化方法中语法的出现，这标志着由大卫·费鲁奇博士领导的IBM DeepQA项目在2006年开发的卓越问答系统。
+计算技术和计算能力、内存的升级补充了乔姆斯基的语言学理论，通过语料库语言学的机器学习方法增强了语言处理。这一发展阶段也被称为自然语言处理词汇和语料库，指的是1980年代末词汇化方法中语法的出现，这标志着由大卫·费鲁奇博士领导的`IBM DeepQA`项目在2006年开发的卓越问答系统。
 
 ### 1.5.5 第五阶段：BERT、Transformer、ChatGPT和大型语言模型的兴起（2000年代至今）
 
 过去二十年，自然语言处理取得了显著进步，这得益于神经网络，特别是深度学习架构的创新。这一演进的时间线始于2000年代初*循环神经网络（RNNs）*的兴起。
 
-RNNs旨在通过维护一个可以“记住”过去信息的隐藏状态来处理序列数据。这使得它们能够对语音识别、翻译和文本生成等任务中的时间依赖性进行建模（Hochreiter and Schmidhuber 1997）。然而，RNNs在保留长序列信息方面存在局限性，导致性能下降（Mikolov et al. 2010）。
+`RNNs`旨在通过维护一个可以“记住”过去信息的隐藏状态来处理序列数据。这使得它们能够对语音识别、翻译和文本生成等任务中的时间依赖性进行建模（Hochreiter and Schmidhuber 1997）。然而，`RNNs`在保留长序列信息方面存在局限性，导致性能下降（Mikolov et al. 2010）。
 
-为了解决这个问题，*长短期记忆（LSTM）*网络作为一种专门的RNN被引入。LSTM包含了一种记忆机制，可以在更长的时间内保留信息，这显著提高了需要长距离上下文的任务（如机器翻译和时间序列预测）的性能（Hochreiter and Schmidhuber 1997）。无论在可扩展性还是计算效率方面，它们都比基本的RNNs更有效（LeCun et al. 2015）。
+为了解决这个问题，*长短期记忆（LSTM）*网络作为一种专门的`RNN`被引入。`LSTM`包含了一种记忆机制，可以在更长的时间内保留信息，这显著提高了需要长距离上下文的任务（如机器翻译和时间序列预测）的性能（Hochreiter and Schmidhuber 1997）。无论在可扩展性还是计算效率方面，它们都比基本的`RNNs`更有效（LeCun et al. 2015）。
 
-自然语言处理的真正突破出现在2017年*Transformer*架构的引入，该架构在里程碑式的论文“*Attention is All You Need*”（Vaswani et al. 2017）中概述。Transformer用*自注意力机制*取代了RNNs和LSTM的顺序处理，以并行方式衡量句子中不同词语相互之间的重要性。这种设计不仅提高了速度和准确性，还通过使可扩展架构能够处理海量文本，为*大型语言模型（LLMs）*铺平了道路（Devlin et al. 2018）。
 
-谷歌于2018年开发的*BERT（来自Transformer的双向编码器表示）*更进一步，引入了一种*双向*理解上下文的方法。与以前单向处理文本的模型不同，BERT同时从两个方向读取文本。这一创新使模型在问答、情感分析和自然语言理解等任务中取得了最先进的成果（Devlin et al. 2018）。
 
-OpenAI的*生成式预训练Transformer（GPT）*是自然语言处理的一次重大飞跃。这一技术演进展示了显著的模型规模扩展发展，为其他强大的大型语言模型奠定了基础。2018年发布的*GPT-1*拥有1.17亿参数，专注于理解无监督学习。2019年发布的*GPT-2*拥有15亿参数，验证了大规模无监督学习能力，能够在广泛的任务中生成连贯且上下文相关的文本（Radford et al. 2019）。然而，它引发了人们对人工智能被滥用以生成错误信息和深度伪造文本的担忧（Solaiman et al. 2019）。
+# 自然语言处理与人工智能
 
-2020年发布的*GPT-3*拥有1750亿参数，比*GPT-2*强大100倍，显著增加了语言模型的规模。这种扩展在少样本和零样本学习方面表现出色，能够以最少的、未经明确训练的示例执行任务（Brown et al. 2020）。其巨大的规模可以模拟类似人类的推理，并执行复杂任务，如编程、撰写文章和进行复杂的对话（Floridi and Chiriatti 2020）。
+## 1.1 Transformer架构的突破
 
-OpenAI于2023年发布了基于*GPT-4*的*ChatGPT*，这是*大型语言模型*的下一次演进。虽然OpenAI没有透露确切的参数数量，但*GPT-4*在
+自然语言处理的真正突破出现在2017年`Transformer`架构的引入，该架构在里程碑式的论文“`Attention is All You Need`”（Vaswani et al. 2017）中概述。`Transformer`用`自注意力机制`取代了`RNNs`和`LSTM`的顺序处理，以并行方式衡量句子中不同词语相互之间的重要性。这种设计不仅提高了速度和准确性，还通过使可扩展架构能够处理海量文本，为`大型语言模型（LLMs）`铺平了道路（Devlin et al. 2018）。
+
+谷歌于2018年开发的`BERT（来自Transformer的双向编码器表示）`更进一步，引入了一种`双向`理解上下文的方法。与以前单向处理文本的模型不同，`BERT`同时从两个方向读取文本。这一创新使模型在问答、情感分析和自然语言理解等任务中取得了最先进的成果（Devlin et al. 2018）。
+
+`OpenAI`的`生成式预训练Transformer（GPT）`是自然语言处理的一次重大飞跃。这一技术演进展示了显著的模型规模扩展发展，为其他强大的大型语言模型奠定了基础。2018年发布的`GPT-1`拥有1.17亿参数，专注于理解无监督学习。2019年发布的`GPT-2`拥有15亿参数，验证了大规模无监督学习能力，能够在广泛的任务中生成连贯且上下文相关的文本（Radford et al. 2019）。然而，它引发了人们对人工智能被滥用以生成错误信息和深度伪造文本的担忧（Solaiman et al. 2019）。
+
+2020年发布的`GPT-3`拥有1750亿参数，比`GPT-2`强大100倍，显著增加了语言模型的规模。这种扩展在少样本和零样本学习方面表现出色，能够以最少的、未经明确训练的示例执行任务（Brown et al. 2020）。其巨大的规模可以模拟类似人类的推理，并执行复杂任务，如编程、撰写文章和进行复杂的对话（Floridi and Chiriatti 2020）。
+
+`OpenAI`于2023年发布了基于`GPT-4`的`ChatGPT`，这是`大型语言模型`的下一次演进。虽然`OpenAI`没有透露确切的参数数量，但`GPT-4`在
 
 ## 1.6 自然语言处理与人工智能
 
-自然语言处理可被视为对人类语言的自动或半自动处理（Eisenstein 2019）。它需要在理论数学领域具备广泛的语言学和逻辑理论知识，也被称为*计算语言学*。这是一门涉及认识论、哲学、心理学、认知科学和智能体本体论的多学科研究。
+自然语言处理可被视为对人类语言的自动或半自动处理（Eisenstein 2019）。它需要在理论数学领域具备广泛的语言学和逻辑理论知识，也被称为`计算语言学`。这是一门涉及认识论、哲学、心理学、认知科学和智能体本体论的多学科研究。
 
 自然语言处理是人工智能的一个领域，计算机可以分析和解释人类语音，用于人机交互，以生成结构化知识，用于信息检索操作、文本和自动文本摘要、情感和语音识别分析、数据挖掘、深度学习，以及不同层级问答聊天机器人的机器翻译智能体本体论，如图1.4所示。
 
@@ -238,17 +256,17 @@ OpenAI于2023年发布了基于*GPT-4*的*ChatGPT*，这是*大型语言模型*�
 
 ## 1.7 自然语言处理的主要组成部分
 
-自然语言处理由（1）*自然语言理解*、（2）*知识获取与推理*、（3）*自然语言生成*三个组成部分构成，如图1.5所示。
+自然语言处理由（1）`自然语言理解`、（2）`知识获取与推理`、（3）`自然语言生成`三个组成部分构成，如图1.5所示。
 
 自然语言理解是一种通过句法、语义和语用分析来理解人类口语含义的技术和方法。
 
-知识获取与推理是一个系统，在自然语言理解完全识别口语后生成适当的响应。由于自然语言和对话的复杂性，即专家系统中使用的*如果-那么-否则*类型的查询响应，这是机器学习和人工智能中一个尚未解决的知识获取与推理问题，传统基于规则的系统难以解决。大多数知识获取与推理系统致力于在特定行业领域进行规范以解决问题，例如保险、医疗等领域的客户服务知识。此外，智能体本体论已取得了良好的成果。
+知识获取与推理是一个系统，在自然语言理解完全识别口语后生成适当的响应。由于自然语言和对话的复杂性，即专家系统中使用的`如果-那么-否则`类型的查询响应，这是机器学习和人工智能中一个尚未解决的知识获取与推理问题，传统基于规则的系统难以解决。大多数知识获取与推理系统致力于在特定行业领域进行规范以解决问题，例如保险、医疗等领域的客户服务知识。此外，智能体本体论已取得了良好的成果。
 
-自然语言生成包括人机对话中的*答案*、*响应*和*反馈*生成。这是一个多方面的机器翻译过程，将响应转换为文本和句子，以执行从目标语言到语音的文本转语音合成，并产生接近人类语音的响应。
+自然语言生成包括人机对话中的`答案`、`响应`和`反馈`生成。这是一个多方面的机器翻译过程，将响应转换为文本和句子，以执行从目标语言到语音的文本转语音合成，并产生接近人类语音的响应。
 
 ## 1.8 自然语言理解
 
-*自然语言理解*是一个识别和理解口语的过程，分为四个阶段（Allen 1994）：（1）*语音识别*，（2）*句法分析*，（3）*语义分析*，和（4）*语用分析*，如图1.6所示。
+`自然语言理解`是一个识别和理解口语的过程，分为四个阶段（Allen 1994）：（1）`语音识别`，（2）`句法分析`，（3）`语义分析`，和（4）`语用分析`，如图1.6所示。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_33_0.png)
 
@@ -276,46 +294,45 @@ OpenAI于2023年发布了基于*GPT-4*的*ChatGPT*，这是*大型语言模型*�
 
 ### 1.9.1 机器翻译
 
-机器翻译（Koehn, 2009; Scott 2018）是自1950年代以来自然语言处理最早的应用。虽然将一种语言翻译成另一种语言并不困难，但存在两难境地：（1）*自然性*（或流畅性）意味着不同的语言有不同的风格和用法，以及（2）*充分性*（或准确性）意味着不同的语言可能以不同的语言呈现独立的思想。经验丰富的人类翻译以创造性的方式解决这种权衡，例如过去使用统计方法或*逐案基于规则的系统*，但由于语言翻译中存在许多模糊场景，如今机器翻译研发的目标是追求几种人工智能技术的应用，如循环网络或深度网络黑盒系统，以增强机器学习能力。
+机器翻译（Koehn, 2009; Scott 2018）是自1950年代以来自然语言处理最早的应用。虽然将一种语言翻译成另一种语言并不困难，但存在两难境地：（1）`自然性`（或流畅性）意味着不同的语言有不同的风格和用法，以及（2）`充分性`（或准确性）意味着不同的语言可能以不同的语言呈现独立的思想。经验丰富的人类翻译以创造性的方式解决这种权衡，例如过去使用统计方法或`逐案基于规则的系统`，但由于语言翻译中存在许多模糊场景，如今机器翻译研发的目标是追求几种人工智能技术的应用，如循环网络或深度网络黑盒系统，以增强机器学习能力。
 
 ### 1.9.2 信息提取
 
-*信息提取*（Hemdev 2011）是一项应用任务，用于自动从文本或话语中提取关键语言信息。它可以是结构化的、半结构化的机器可读文档，或者在大多数情况下来自用户的自然语言处理语言。最近的活动涉及复杂格式，如音频、视频，甚至交互式对话，可以从多种媒体中提取。因此，许多商业信息提取程序变得特定于领域，如医学、法律或我们案例中的AI导师指定的AI知识。通过这样做，更容易建立本体图和本体知识库，以包含所有检索到的信息，这些信息可以参考这些领域知识图来提取有用的知识。
+`信息提取`（Hemdev 2011）是一项应用任务，用于自动从文本或话语中提取关键语言信息。它可以是结构化的、半结构化的机器可读文档，或者在大多数情况下来自用户的自然语言处理语言。最近的活动涉及复杂格式，如音频、视频，甚至交互式对话，可以从多种媒体中提取。因此，许多商业信息提取程序变得特定于领域，如医学、法律或我们案例中的AI导师指定的AI知识。通过这样做，更容易建立本体图和本体知识库，以包含所有检索到的信息，这些信息可以参考这些领域知识图来提取有用的知识。
 
 ### 1.9.3 信息检索
 
-*信息检索*（Peters et al. 2012）是一项用于组织、检索、存储和评估文档、源存储库（尤其是文本信息）以及多媒体（如视频和音频知识库）中信息的应用。它帮助用户定位相关文档，而无需明确回答任何问题。用户必须请求信息检索系统检索相关输出并以文档形式响应。
+`信息检索`（Peters et al. 2012）是一项用于组织、检索、存储和评估文档、源存储库（尤其是文本信息）以及多媒体（如视频和音频知识库）中信息的应用。它帮助用户定位相关文档，而无需明确回答任何问题。用户必须请求信息检索系统检索相关输出并以文档形式响应。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_36_0.png)
 
-图1.8 自然语言处理在*情感分析*中的应用
+图1.8 自然语言处理在`情感分析`中的应用
 
 ### 1.9.4 情感分析
 
-*情感分析*（Liu 2012）是自然语言处理中的一种数据挖掘系统，用于分析用户对社交媒体、论坛和在线平台上产品、人物和观点的情感。它是一项重要的应用，用于从这些平台上发布的消息、评论和对话中提取数据，并分配标记的情感分类，如图1.8所示，以解释自然语言和话语。*深度网络*是分析大量数据的方法。在第二部分，自然语言处理实施研讨会将详细探讨如何使用*Python spaCy*和*Transformer技术*实施情感分析。
+`情感分析`（Liu 2012）是自然语言处理中的一种数据挖掘系统，用于分析用户对社交媒体、论坛和在线平台上产品、人物和观点的情感。它是一项重要的应用，用于从这些平台上发布的消息、评论和对话中提取数据，并分配标记的情感分类，如图1.8所示，以解释自然语言和话语。`深度网络`是分析大量数据的方法。在第二部分，自然语言处理实施研讨会将详细探讨如何使用`Python spaCy`和`Transformer技术`实施情感分析。
 
 ### 1.9.5 问答聊天机器人
 
-*问答系统*是自然语言处理的目标（Raj 2018）。实施问答聊天机器人需要一个流程。它包括语音识别以转换为句子/话语中的标记列表、句法语法分析、整个句子的语义意义分析，以及嵌入或复杂意义的语用分析。当询问者的话语意义生成后，需要从知识库中搜索最合适的答案或响应，通过*基于规则的系统*、*统计系统*或*深度网络*（例如*Google BERT系统*）进行推理。一旦获得响应，就需要进行逆向工程，从口头语言生成自然语音，称为语音合成。因此，自然语言处理中的问答系统是一项重要的技术，可以应用于
+`问答系统`是自然语言处理的目标（Raj 2018）。实施问答聊天机器人需要一个流程。它包括语音识别以转换为句子/话语中的标记列表、句法语法分析、整个句子的语义意义分析，以及嵌入或复杂意义的语用分析。当询问者的话语意义生成后，需要从知识库中搜索最合适的答案或响应，通过`基于规则的系统`、`统计系统`或`深度网络`（例如`Google BERT系统`）进行推理。一旦获得响应，就需要进行逆向工程，从口头语言生成自然语音，称为语音合成。因此，自然语言处理中的问答系统是一项重要的技术，可以应用于
 
-## 第2章
-N-Gram语言模型
+## 第2章 N-Gram语言模型
 
 ## 2.1 引言
 
-像*逐词分词*这样的NLP实体，使用了第11章（第1章）工作坊中的NLTK和spaCy技术，孤立地分析单词，但单词之间的关系在NLP中很重要。本章将重点讨论*词序列*、其建模和分析。
+像`逐词分词`这样的NLP实体，使用了第11章（第1章）工作坊中的`NLTK`和`spaCy`技术，孤立地分析单词，但单词之间的关系在NLP中很重要。本章将重点讨论`词序列`、其建模和分析。
 
 在许多NLP应用中，存在噪音和干扰，影响着语音识别、文本分类、文本生成、机器翻译、问答聊天机器人、问答对话机或自动驾驶中使用的代理等应用中的错误单词发音。
 
 人类会经历如图2.1所示的拼写错误引起的思维混乱，这些错误通常由发音、打字速度和按键位置引起。这些错误可以通过查阅字典、拼写检查器和语法用法来纠正。
 
-词序列中的*单词预测*可以提供自动拼写检查更正，其相应的概念术语可以建模单词关系、估计出现频率以生成带有分类的新文本，并应用于机器翻译以纠正错误。
+词序列中的`单词预测`可以提供自动拼写检查更正，其相应的概念术语可以建模单词关系、估计出现频率以生成带有分类的新文本，并应用于机器翻译以纠正错误。
 
-*概率或单词计数*方法可以在一个称为*语料库*（Pustejovsky and Stubbs 2012）的大型数据库上工作，该数据库可以是文本文档、文献、公开演讲、对话以及其他在线评论或意见的集合。
+`概率或单词计数`方法可以在一个称为`语料库`（Pustejovsky and Stubbs 2012）的大型数据库上工作，该数据库可以是文本文档、文献、公开演讲、对话以及其他在线评论或意见的集合。
 
 图2.2显示了用黄色和蓝色突出显示的带有拼写和语法错误的文本。这种方法可以计算单词出现的概率，并提供出现频率概率更高的替代选项，但它并不总是能提供准确的选项。
 
-图2.3说明了在示例话语*I like photography*、*I like science*和*I love mathematics*中*下一个单词预测*的简单场景。*I like*的概率是0.67（2/3），而*I love*是0.33（1/3），*like photography*和*like science*的概率相似，都是0.5（1/2）。为场景分配概率，*I like photography*和*I like science*都是0.67 × 0.5 = 0.335，而*I love mathematics*是0.33 × 1 = 0.33。
+图2.3说明了在示例话语`I like photography`、`I like science`和`I love mathematics`中`下一个单词预测`的简单场景。`I like`的概率是0.67（2/3），而`I love`是0.33（1/3），`like photography`和`like science`的概率相似，都是0.5（1/2）。为场景分配概率，`I like photography`和`I like science`都是0.67 × 0.5 = 0.335，而`I love mathematics`是0.33 × 1 = 0.33。
 
 当将概率应用于语言模型时，必须始终注意：（1）特定领域关键词共现的真实性和术语知识因领域而异，例如医学、人工智能等；（2）句法知识归因于句法和词汇知识；（3）常识或世界知识归因于过去经验中习惯性行为的集合；（4）语言使用在高级NLP中的重要性。
 
@@ -331,13 +348,13 @@ N-Gram语言模型
 
 我们了解到，单词预测的动机可以应用于语音识别、文本生成和问答聊天机器人。N-gram语言模型，也称为N-gram模型或N-gram（Sidorov 2019; Liu et al. 2020），是一种使用概率计算来形式化单词预测的基本方法。N-gram是一种由N个单词组成的词序列的统计模型，常用的N-gram包括：
 
-- Unigram指的是单个单词，即N = 1。它在实践中很少使用，因为它在N-gram中只包含一个单词。然而，它作为更高阶N-gram概率归一化的基础很重要。
-- Bigram指的是两个单词的集合，即N = 2。例如：I have, I do, he thinks, she knows等。它在许多应用中使用，因为其出现频率高且易于计数。
-- Trigram指的是三个单词的集合，即N = 3。例如：I noticed that, noticed three children, children standing on, standing on the。它很有用，因为它包含更多含义且不冗长。给定一个计数知识
+- `Unigram`指的是单个单词，即N = 1。它在实践中很少使用，因为它在N-gram中只包含一个单词。然而，它作为更高阶N-gram概率归一化的基础很重要。
+- `Bigram`指的是两个单词的集合，即N = 2。例如：I have, I do, he thinks, she knows等。它在许多应用中使用，因为其出现频率高且易于计数。
+- `Trigram`指的是三个单词的集合，即N = 3。例如：I noticed that, noticed three children, children standing on, standing on the。它很有用，因为它包含更多含义且不冗长。给定一个计数知识
 
 日常活动，如自动驾驶中的人机交互、客户服务支持和语言技能改进。
 
-最后一个工作坊将讨论如何整合各种Python NLP实现工具，包括*NLTK*、*spaCy*、*TensorFlow Keras*和*Transformer技术*，以实现一个问答电影聊天机器人系统。
+最后一个工作坊将讨论如何整合各种`Python NLP`实现工具，包括`NLTK`、`spaCy`、`TensorFlow Keras`和`Transformer技术`，以实现一个问答电影聊天机器人系统。
 
 ### 参考文献
 
@@ -383,6 +400,10 @@ Marcus, G., & Davis, E. (2020). GPT-3，夸夸其谈者：OpenAI的语言生成�
 
 Mikolov, T., Karafiát, M., Burget, L., Cernocký, J., & Khudanpur, S. (2010). 基于循环神经网络的语言模型。第十一届国际语音通信协会年会。
 
+
+
+# 参考文献
+
 OpenAI. (2023). GPT-4技术报告。https://openai.com/research/gpt-4
 
 Peters, C. et al. (2012) 多语言信息检索：从研究到实践。Springer。
@@ -406,6 +427,8 @@ Tuchong (2020b) NLP与AI。https://stock.tuchong.com/image/detail?imageld=106970
 Turing, A. (1936) 论可计算数及其在判定问题上的应用。见：伦敦数学学会会刊，第2辑，42:230–26
 
 Turing, A. (1950) 计算机器与智能。心灵，LIX (236): 433–460。
+
+# 正文
 
 仅凭前三个词的边缘信息，就能轻松猜出序列中的下一个词。然而，在中等规模的语料库中，其出现频率较低。
 
@@ -487,12 +510,15 @@ $$P(x_1, x_2, x_3, \dots, x_n) = P(x_1)P(x_2|x_1)P(x_3|x_1, x_2) \dots P(x_n|x_1
 如果从位置1到 $n$ 的词序列定义为 $w_1^n$，那么应用于词序列的*链式法则*变为：
 
 $$P(w_1^n) = P(w_1)P(w_2|w_1)P(w_3|w_1^2) \dots P(w_n|w_1^{n-1})$$
+
 $$= \prod_{k=1}^n P(w_k|w_1^{k-1})$$ (2.6)
 
 因此，前一个例子的条件概率将是：
 
 $P(\text{the garden is so beautiful that}) = P(\text{the}) * P(\text{garden|the})$
+
 $* P(\text{is|the garden}) * P(\text{so|the garden is}) * P(\text{beautiful|the garden is so})$ (2.7)
+
 $* P(\text{that|the garden is so beautiful})$
 
 注意：通常，`<s>` 和 `</s>` 用于表示句子/话语的开始和结束，以便更好地表述。
@@ -548,9 +574,11 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 
 表2.4显示了一个与*I have no doubt that* ... 相关的二元语法语法片段，用于计数和概率出现频率，从<s>I、<s>I'd、<s>The、<s>It、I have、I had、I can、have no、have to、have been开始，与几个版本或组合进行比较，*I have no doubt that*意味着比较*I have*与*I had*或*I can*的出现频率，类似于比较*no doubt*、*no sign*和*no harm*或*that I*、*that he*、*that she*、*that it*的出现。值得注意的是，在这部文学作品中，*I have no doubt that*的出现频率很高且独特。
 
-基于表2.2中一元语法计数的所有条件二元语法概率计数显示，*I have no doubt that*对于*I*的概率为0.138，这非常高，但有趣的是，*no doubt*甚至更高，为0.167，但同样，由于这是一部具有受限领域的侦探故事，*doubt that*非常高，为0.202，因为该角色总是涉及猜测和频繁的语法使用。此外，二元语法*that I*的概率远高于其他组合，如*that he*、*that she*和*that it*。在其他文学作品中的出现频率要低得多，但因为该角色是一个自信且聪明的专家，他说*that I*比*that he*或*that she*更频繁。这就是特定领域语料库检查N-gram概率的意义所在。
 
-**表2.2** 来自《福尔摩斯探案集》的词“*I have no doubt that*”的一元语法计数
+
+基于表2.2中一元语法计数的所有条件二元语法概率计数显示，`I have no doubt that`对于`I`的概率为0.138，这非常高，但有趣的是，`no doubt`甚至更高，为0.167，但同样，由于这是一部具有受限领域的侦探故事，`doubt that`非常高，为0.202，因为该角色总是涉及猜测和频繁的语法使用。此外，二元语法`that I`的概率远高于其他组合，如`that he`、`that she`和`that it`。在其他文学作品中的出现频率要低得多，但因为该角色是一个自信且聪明的专家，他说`that I`比`that he`或`that she`更频繁。这就是特定领域语料库检查N-gram概率的意义所在。
+
+**表2.2** 来自《福尔摩斯探案集》的词“`I have no doubt that`”的一元语法计数
 
 | I | have | no | doubt | that |
 |---|---|---|---|---|
@@ -571,14 +599,14 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 | I think | 72 | I take | 4 | I think | 0.026 | I take | 0.001 |
 | I should | 90 | I see | 32 | I should | 0.033 | I merely | 0.012 |
 
-**表2.4** 来自《福尔摩斯探案集》的与话语“*I have no doubt that I*”相关的二元语法语法片段
+**表2.4** 来自《福尔摩斯探案集》的与话语“`I have no doubt that I`”相关的二元语法语法片段
 
 | 与“I have no doubt that I”相关的二元语法（按计数） | | 与“I have no doubt that I”相关的二元语法（按概率） | |
 | :--- | :--- | :--- | :--- |
-| <s>I | 883 | no doubt | 46 | <s>I | 0.138 | no doubt | 0.167 |
-| <s>I’d | 4 | no sign | 9 | <s>I’d | 0.001 | no sign | 0.033 |
-| <s>The | 164 | no harm | 4 | <s>The | 0.026 | no harm | 0.014 |
-| <s>It | 229 | doubt that | 17 | <s>It | 0.036 | doubt that | 0.202 |
+| `<s>I` | 883 | no doubt | 46 | `<s>I` | 0.138 | no doubt | 0.167 |
+| `<s>I’d` | 4 | no sign | 9 | `<s>I’d` | 0.001 | no sign | 0.033 |
+| `<s>The` | 164 | no harm | 4 | `<s>The` | 0.026 | no harm | 0.014 |
+| `<s>It` | 229 | doubt that | 17 | `<s>It` | 0.036 | doubt that | 0.202 |
 | I have | 288 | doubt as | 3 | I have | 0.105 | doubt as | 0.036 |
 | I had | 161 | doubt upon | 2 | I had | 0.058 | doubt upon | 0.024 |
 | I can | 37 | that I | 228 | I can | 0.013 | that I | 0.129 |
@@ -586,27 +614,27 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 | have to | 12 | that she | 61 | have to | 0.014 | that she | 0.035 |
 | have been | 122 | that it | 109 | have been | 0.141 | that it | 0.062 |
 
-那么，让我们看一些N-gram概率计算，例如，由公式2.10给出的*P(I have no doubt that I)*的概率：
+那么，让我们看一些N-gram概率计算，例如，由公式2.10给出的`P(I have no doubt that I)`的概率：
 
-*P(I have no doubt that I)* = 0.138×0.105×0.040×0.167×0.202×0.129 = 0.000002526
+`P(I have no doubt that I)` = 0.138×0.105×0.040×0.167×0.202×0.129 = 0.000002526
 
-将其与*P(I have no doubt that he)*进行比较：
+将其与`P(I have no doubt that he)`进行比较：
 
-*P(I have no doubt that he)* = 0.138×0.105×0.040×0.167×0.202×0.079 = 0.000001540
+`P(I have no doubt that he)` = 0.138×0.105×0.040×0.167×0.202×0.079 = 0.000001540
 
 这个示例测试结果引出了几个观察结果。值得注意的是，所有这些概率在一般情况下都是有限的。条件概率在长
 
 ## 2.5 N-Gram模型中的香农方法
 
-句子是*马尔可夫链*所必需的。如果对条件概率应用传统方法进行复杂计算，大多数情况下概率会变得极小。此外，该概率似乎同时捕捉了*句法事实*和*世界知识*。尽管在英语语法中常用*that I*或*that he*，但本文献中*that I*的概率更高。因此，它与*句法用法*、*常识*和*特定领域知识*都相关。这取决于知识领域，会导致不同的概率计算结果。
+句子是*马尔可夫链*所必需的。如果对条件概率应用传统方法进行复杂计算，大多数情况下概率会变得极小。此外，该概率似乎同时捕捉了*句法事实*和*世界知识*。尽管在英语语法中常用`that I`或`that he`，但本文献中`that I`的概率更高。因此，它与*句法用法*、*常识*和*特定领域知识*都相关。这取决于知识领域，会导致不同的概率计算结果。
 
 还需注意，大多数条件概率是有限的，因为在长句子中所有概率计算的乘积会变得极小，因此应用马尔可夫链并将复杂的条件概率转换为二元语法概率非常重要。虽然二元语法的出现频率不高，但仍然存在。然而，如果没有足够大的知识库或语料库，大多数二元语法的概率将为0。因此，语料库知识库的选择很重要。有效的N-gram与词频统计、条件概率计算和归一化相关。
 
 另一个观察是，如前所述，所有这些条件概率都是有限的，并且会出现下溢。一种方法是将它们转换为*自然对数*。应用*自然对数*后，计算条件概率将变为加法运算，并结合*马尔可夫链*操作。
 
-*最大似然估计（MLE）*是计算N-gram模型的另一种主要方法。它们是模型M从训练集T中得到的参数。这是在给定模型M的情况下，使训练集T的似然最大化的估计。例如，假设单词*language*在包含一百万个单词的语料库（如Brown语料库）中出现了380次，那么从具有相同分布的其他文本形式中随机抽取一个单词是*language*的概率将是380/1,000,000 = 0.00038。这对于其他语料库可能是一个较差的估计，但如前所述，这种计算是领域特定的，意味着计算会根据不同的语料库而变化。
+*最大似然估计（MLE）*是计算N-gram模型的另一种主要方法。它们是模型`M`从训练集`T`中得到的参数。这是在给定模型`M`的情况下，使训练集`T`的似然最大化的估计。例如，假设单词`language`在包含一百万个单词的语料库（如Brown语料库）中出现了380次，那么从具有相同分布的其他文本形式中随机抽取一个单词是`language`的概率将是380/1,000,000 = 0.00038。这对于其他语料库可能是一个较差的估计，但如前所述，这种计算是领域特定的，意味着计算会根据不同的语料库而变化。
 
-让我们回到《福尔摩斯历险记》中的著名引语*I have no doubt that*的例子。这次，这些单词的计数和概率计算分别如表2.5和表2.6所示。它显示*I have*的出现频率最高，为288次；*that I*次之，为228次；*no doubt*出人意料地高达46次；*doubt that*为17次，其次是*that no*等等。另一个发现是大多数其他组合为0。这是直观的，因为它们在语法或句法上不可能，例如*no I*或*I I*，而且许多在英语用法中不常见。
+让我们回到《福尔摩斯历险记》中的著名引语`I have no doubt that`的例子。这次，这些单词的计数和概率计算分别如表2.5和表2.6所示。它显示`I have`的出现频率最高，为288次；`that I`次之，为228次；`no doubt`出人意料地高达46次；`doubt that`为17次，其次是`that no`等等。另一个发现是大多数其他组合为0。这是直观的，因为它们在语法或句法上不可能，例如`no I`或`I I`，而且许多在英语用法中不常见。
 
 表2.5 《福尔摩斯历险记》中“I have no doubt that I”的二元语法计数
 
@@ -628,9 +656,9 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 | doubt | 0.000 | 0.000 | 0.000 | 0.000 | 0.202 | 0.000 |
 | that | 0.129 | 0.001 | 0.006 | 0.000 | 0.004 | 0.129 |
 
-二元语法归一化是通过将每个二元语法计数除以适当的$w_{n-1}$的一元语法计数来实现的。例如，这里是*I have no doubt that*的二元语法归一化结果，计算*no doubt*的二元语法概率是*no doubt*的计数（如表2.5所示为46）除以*no*的计数（如表2.2所示为276），即$46/276 = 0.167$。事实上，这样的二元语法概率$P(no\ doubt)$远高于$P(I\ have) = 0.105$，后者在其他语料库中不常见，因为没有多少语料库中*no doubt*的频率能与*I have*相比，而*I have*在英语用法中很常见。由于这是侦探文学，且角色是其领域的专家，因此发现*no doubt*的出现频率非常高也就不足为奇了。
+二元语法归一化是通过将每个二元语法计数除以适当的`w_{n-1}`的一元语法计数来实现的。例如，这里是`I have no doubt that`的二元语法归一化结果，计算`no doubt`的二元语法概率是`no doubt`的计数（如表2.5所示为46）除以`no`的计数（如表2.2所示为276），即`46/276 = 0.167`。事实上，这样的二元语法概率`P(no doubt)`远高于`P(I have) = 0.105`，后者在其他语料库中不常见，因为没有多少语料库中`no doubt`的频率能与`I have`相比，而`I have`在英语用法中很常见。由于这是侦探文学，且角色是其领域的专家，因此发现`no doubt`的出现频率非常高也就不足为奇了。
 
-总体的*二元语法概率*（归一化）发现是：*I have*为0.105，*no doubt*为0.167（最高），*that I*为0.129，如表2.6所示。这很特殊，因为*I*的出现频率与*I have*相比并不高。*Doubt that*为0.202，非常高，其他大多为0。这些发现表明，首先，所有条件概率都是有限的，因为N-gram计算特性来自大型语料库。但这并不意味着没有可比性。如果它们不为0，就可以进行比较。其次，0是有意义的，因为大多数这些单词的组合在句法或语法上都是不正确的。第三，这些条件概率和MLE是领域特定的，在其他情况下可能不同。
+总体的*二元语法概率*（归一化）发现是：`I have`为0.105，`no doubt`为0.167（最高），`that I`为0.129，如表2.6所示。这很特殊，因为`I`的出现频率与`I have`相比并不高。`Doubt that`为0.202，非常高，其他大多为0。这些发现表明，首先，所有条件概率都是有限的，因为N-gram计算特性来自大型语料库。但这并不意味着没有可比性。如果它们不为0，就可以进行比较。其次，0是有意义的，因为大多数这些单词的组合在句法或语法上都是不正确的。第三，这些条件概率和MLE是领域特定的，在其他情况下可能不同。
 
 香农方法（Jurafsky等人，1999）是N-gram模型中的另一个重要主题。克劳德·香农教授（1916–2001）是著名的美国数学家、电气工程师、密码学家，也被称为*信息论*之父和现代*密码学*的主要奠基人之一。他在21岁时，作为麻省理工学院的硕士生，写下了著名的论文，展示了布尔代数在电气应用中的应用，以构建任何具有意义的逻辑数值关系。他最具影响力的论文之一《通信的数学理论》（Shannon 1948）于1948年发表，定义了一个数学概念，通过该概念可以量化信息，并在不完美的通信渠道（如电话线或当今的无线连接）上可靠地传输。他的开创性创新为网络通信和互联网技术提供了工具。这种方法表明，为句子分配概率对于自然语言处理中的语言生成来说是好的，但信息量较少。然而，更有趣的任务是反过来应用N-gram及其概率来生成像人类句子一样的随机句子，而模型正是由此衍生出来的。
 
@@ -640,9 +668,9 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 
 | 香农方法用于语言生成 |
 | --- |
-| 1. 根据其概率随机选择一个N-gram (<s>, w) |
-| 2. 现在根据其概率随机选择一个N-gram (w, x) |
-| 3. 如此继续，直到我们选择 </s> |
+| 1. 根据其概率随机选择一个N-gram (`<s>`, `w`) |
+| 2. 现在根据其概率随机选择一个N-gram (`w`, `x`) |
+| 3. 如此继续，直到我们选择 `</s>` |
 | 4. 然后将单词串联成一个句子 |
 
 表2.8展示了应用香农方法从威廉·莎士比亚（1564–1616）的《莎士比亚全集》（Shakespeare 2021）生成四种N-gram文本的示例。
@@ -659,8 +687,11 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 总结如下：
 
 - *一元模型*结果显示，这四个随机句子几乎没有意义，因为它们主要使用单个词来计算概率，词与词之间大多没有关联。
+
 - *二元模型*结果显示，这四个随机句子意义不大，因为它们使用两个词进行计算。这反映了其出现概率频率较高，但语法不正确。
+
 - *三元模型*结果显示，词与词之间的关系是连贯的，因为它使用三个词进行计算。这反映了条件概率排序有所改进，语法和意义更接近人类语言。
+
 - *四元模型*结果显示，句子的语言几乎与原始句子一样完美，因为它使用四个词的共现关系进行计算，但由于需要搜索大量信息，其高出现条件概率频率的词往往是排名较低的选项。这可能对文本生成没有益处。
 
 虽然*四元模型*可以提供逼真的语言，但句子/话语缺乏生成新句子的自由度。因此，*三元模型*通常是语言生成的合适选择。同样，如果语料库的规模不足以容纳像本文献中这样的词符和词汇量，三元模型将无法提供N-gram所需的高频词，在这种情况下可能需要切换使用二元模型。因此，四元模型不适合文本生成，因为它会过于接近原始词语或句子。
@@ -674,7 +705,12 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 | 一元模型 | Months the my and issue of year foreign new exchange’s September were recession exchange new endorsed a acquire to six executes |
 | 二元模型 | Last December through the way to preserve the Hudson corporation N. B. E. C. Taylor would seem to complete the major central planners one point five percent of U. S. E. has already old M. X. corporation of living on information such as more frequently fishing to keep her |
 | 三元模型 | They also point to ninety nine point six billion dollars from two hundred four oh six three percent of the rates of interest stores as Mexico and Brazil on market conditions |
-| 四元模型 | Executives from some of the biggest U.S. news organizations check with a British economist last year at Washington’s exclusive Metropolitan Club to strategize with a mutual obsession of getting their industry out from under the thumb of Google and Facebook |
+
+
+
+# 四元模型
+
+Executives from some of the biggest U.S. news organizations check with a British economist last year at Washington’s exclusive Metropolitan Club to strategize with a mutual obsession of getting their industry out from under the thumb of Google and Facebook
 
 为了说明领域知识如何影响N-gram生成，表2.9展示了一些以《华尔街日报》文章为语料库生成的示例句子（Jurafsky等人，1999）。它表明，三元模型在句子结构和文本生成的意义方面表现最佳。
 
@@ -684,14 +720,14 @@ $P(\text{I have no doubt that I}) = P(\text{I}|\langle s \rangle) * P(\text{have
 
 未知词是指在查看测试数据之前未见过的词，无论有多少训练数据可用。可以通过开放词汇任务来管理，步骤如下：
 
-1. 创建一个未知词词符 <UNK>。
-2. 训练 <UNK> 的概率。
-   (a) 从字典或训练集的术语子集中创建一个固定词表 L，大小为 V。
-   (b) 训练集的术语子集。
-   (c) 在文本规范化阶段，任何不在 L 中的训练词都更改为 <UNK>。
-   (d) 现在可以像计算普通词一样计算它。
+1. 创建一个未知词词符 `<UNK>`。
+2. 训练 `<UNK>` 的概率。
+   - 从字典或训练集的术语子集中创建一个固定词表 `L`，大小为 `V`。
+   - 训练集的术语子集。
+   - 在文本规范化阶段，任何不在 `L` 中的训练词都更改为 `<UNK>`。
+   - 现在可以像计算普通词一样计算它。
 3. 测试。
-   (a) 对于训练集中未出现的任何词，使用 <UNK> 计数。
+   - 对于训练集中未出现的任何词，使用 `<UNK>` 计数。
 
 ### 2.6.1 困惑度
 
@@ -750,21 +786,25 @@ $$PP(W) = \sqrt[N]{\prod_{k=1}^{N} \frac{1}{P(w_k | w_{k-1})}} \quad (2.13)$$
 
 对于一元模型：
 
-1.  为每个单词（词型）的计数加1。
-2.  将N个词元归一化为 N / (N + V)。
-3.  平滑后的计数 $c_i^*$（针对N的增加进行了调整）由下式给出：
-    $$c_i^* = (c_i + 1) \frac{N}{N + V}$$ (2.14)
-4.  归一化N以获得新的一元概率 $p^*$，由下式给出：
-    $$p^* = \frac{c_i + 1}{N + V}$$ (2.15)
+1. 为每个单词（词型）的计数加1。
+2. 将N个词元归一化为 `N / (N + V)`。
+3. 平滑后的计数 $c_i^*$（针对N的增加进行了调整）由下式给出：
+
+$$c_i^* = (c_i + 1) \frac{N}{N + V}$$ (2.14)
+
+4. 归一化N以获得新的一元概率 $p^*$，由下式给出：
+
+$$p^* = \frac{c_i + 1}{N + V}$$ (2.15)
 
 对于二元模型：
 
-1.  为每个二元组 $c(w_{n-1}w_n)$ 加1。
-2.  将一元计数增加词汇表大小 $V$，即 $c(w_{n-1}) + V$。
+1. 为每个二元组 $c(w_{n-1}w_n)$ 加1。
+2. 将一元计数增加词汇表大小 `V`，即 $c(w_{n-1}) + V$。
 
 表2.11展示了前一个例子 *I have no doubt that I*（来自《福尔摩斯历险记》）在使用和不使用拉普拉斯方法时的二元计数。它表明所有零值都变成了1，因此 *no I* 变成了1，而像 *I have* 这样的计数则从288增加到289。计算简单但有效。
 
 二元概率的计算公式为：
+
 $$P(w_n|w_{n-1}) = \frac{C(w_{n-1}w_n)}{C(w_{n-1})}$$ (2.16)
 
 因此，使用*拉普拉斯方法*的二元概率将由下式给出：
@@ -845,6 +885,9 @@ $$P_{\text{unknown}}(w_i|w_{i-1}) = \frac{\text{仅出现一次的二元组数�
 对于已知的二元组，如 *no doubt*，当前二元组频率 $N_{c+1}$（出现次数比当前二元组频率多一次的二元组频率）、$N_c$（出现次数与当前二元组频率相同的二元组频率）以及二元组总数 $N$ 的计算公式如下：
 
 $$P_{\text{known}}(w_i|w_{i-1}) = \frac{c^*}{N}$$
+
+
+
 $$\text{其中 } c^* = (c+1) * \frac{N_{c+1}}{N_c} \text{，且 } c = \text{输入二元组的计数。}$$
 
 练习：尝试根据表2.12提供的数据计算这些概率。
@@ -867,27 +910,47 @@ $$\text{其中 } c^* = (c+1) * \frac{N_{c+1}}{N_c} \text{，且 } c = \text{输�
 ### 参考文献
 
 Alcott, L. M. (2017) Little Women (AmazonClassics Edition). AmazonClassics.
+
 Bird, S. (2009). Natural language processing with python. O’Reilly Media.
+
 Chen, S. F. and J. Goodman. 1999. An empirical study of smoothing techniques for language modeling. Computer Speech and Language, 13:359–394.
+
 Ching, W. K., Huang, X., Ng, M. K. and Siu, T. K. (2013) Markov Chains: Models, Algorithms and Applications. Springer.
+
 Doyle, A. C. (2019) The Adventures of Sherlock Holmes (AmazonClassics Edition). AmazonClassics.
+
 Eisenstein, J. (2019) Introduction to Natural Language Processing (Adaptive Computation and Machine Learning series). The MIT Press.
+
 Gale, W. A. and Church, K. W. (1994) What is wrong with adding one? In N. Oostdijk and P. de Haan (eds), Corpus-Based Research into Language, pp. 189–198. Rodopi.
+
 Gale, W. A. and Sampson, G. (1995). Good-Turing frequency estimation without tears. Journal of Quantitative Linguistics, 2(3), 217-237.
+
 Google (2022) Google official site. http://google.com. Accessed 12 July 2022.
+
 Gutenberg (2022) Project Gutenberg official site. https://www.gutenberg.org/ Accessed 13 July 2022.
+
 Jelinek, F. and Mercer, R. L. (1980) Interpolated estimation of Markov source parameters from sparse data. In Proceedings of the Workshop on Programming in Natural Language, pp. 1–11.
+
 Jurafsky, D., Marin, J., Kehler, A., Linden, K., Ward, N. (1999). Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics and Speech Recognition. Prentice Hall.
+
 Liu, Z., Lin, Y. and Sun, M. (2020) Representation Learning for Natural Language Processing. Springer.
+
 Pustejovsky, J. and Stubbs, A. (2012) Natural Language Annotation for Machine Learning: A Guide to Corpus-Building for Applications. O’Reilly Media.
+
 Saichev, A. I., Malevergne, Y. and Sornette, D. (2010) Theory of Zipf’s Law and Beyond (Lecture Notes in Economics and Mathematical Systems, 632). Springer.
+
 Shakespeare, W. (2021) The Complete Works of Shakespeare (AmazonClassics Edition). AmazonClassics.
+
 Shannon, C. (1948). A Mathematical Theory of Communication. Bell System Technical Journal. 27 (3): 379–423.
+
 Sidorov, G. (2019) Syntactic n-grams in Computational Linguistics. Springer.
+
 Suyanto, S. (2020). Phonological similarity-based backoff smoothing to boost a bigram syllable boundary detection. International Journal of Speech Technology, 23(1), 191-204.
+
 Tuchong (2022) Computerized Axial Tomography Scanner (“Cat scan”). https://stock.tuchong.com/image/detail?imageId=902001913134579722. Accessed 17 Dec 2024.
 
 ## 第3章
+
 词性标注
 
 ## 3.1 什么是词性？
@@ -966,41 +1029,46 @@ Tuchong (2022) Computerized Axial Tomography Scanner (“Cat scan”). https://s
 
 - 1. 名词与动词混淆，例如，*ABstract*（名词）与 *abstRACT*（动词）。
 - 2. 形容词与动词混淆，例如，*PERfect*（形容词）与 *perFECT*（动词）。
-- 3. 形容词与名词混淆，例如，*miNUTE*（形容词）与 *MInute*（名词）。
 
-表3.2显示了来自CELEX在线词典的一些常见英语单词示例，这些单词具有不同的重音和含义，用于在处理噪声信道时区分句子/话语中每个单词的作用。这些问题可以通过应用统计概率*N*-gram方法或随机技术以及用于事实分析的语料库来解决。然而，词性标注是解决该问题的第一步。
+
+
+## 3. 形容词与名词混淆
+
+例如，`miNUTE`（形容词）与 `MInute`（名词）。
+
+表3.2显示了来自CELEX在线词典的一些常见英语单词示例，这些单词具有不同的重音和含义，用于在处理噪声信道时区分句子/话语中每个单词的作用。这些问题可以通过应用统计概率`N`-gram方法或随机技术以及用于事实分析的语料库来解决。然而，词性标注是解决该问题的第一步。
 
 **表3.2 具有不同重音的相同英语单词的常见示例**
 
 | 名词 | 动词 | 名词 | 动词 | 名词 | 动词 |
 |---|---|---|---|---|---|
-| ABstract | abstRACT | ENvelope | enVElope | REBel | reBEL |
-| ACcent | acCENT | ESport | esPORT | REcap | reCAP |
-| ADdict | adDICT | EXploit | exPLOIT | REcall | reCALL |
-| ADdress | adDRESS | EXport | exPORT | REcord | reCORD |
-| ANnex | anNEX | EXtract | exTRACT | REfill | reFILL |
-| ALly | alLY | FInance | fiNANCE | REfund | reFUND |
-| ATtribute | atTRIBute | FRAGMENT | fragMENT | REfuse | refUSE |
-| COMbat | combAT | IMPact | imPACT | REject | reJECT |
-| COMmune | comMUNE | IMprint | imPRINT | REplay | rePLAY |
-| COMpact | comPACT | INcrease | inCREASE | SUBject | subJECT |
-| COMpound | comPOUND | INsert | inSERT | SURvey | surVEY |
-| COMpress | comPRESS | INsult | inSULT | SUSpect | susPECT |
-| CONduct | conDUCT | MANdate | manDATE | TORment | torMENT |
-| CONfines | conFINES | Object | obJECT | TRANSfer | transFER |
-| CONflict | conFLICT | OVERcharge | overCHARGE | TRANSplant | transPLANT |
-| CONscript | conSCRIPT | OVERwork | overWORK | TRANSport | transPORT |
-| CONsort | conSORT | PERmit | perMIT | UPset | upSET |
-| CONtract | conTRACT | PERvert | perVERT | | |
-| CONtrast | conTRAST | PREfix | preFIX | **形容词** | **动词** |
-| CONverse | conVERSE | PREsent | preSENT | ABsent | abSENT |
-| CONvert | conVERT | PROceeds | proCEEDS | FREquent | freQUENT |
-| CONvict | conVICT | PROcess | proCESS | PERfect | perFECT |
-| DEcrease | deCREASE | PROduce | proDUCE | | |
-| DEsert | deSERT | PROgress | proGRESS | **形容词** | **名词** |
-| DEtail | deTAIL | PROject | proJECT | inVALid | INvalid |
-| DIScard | disCARD | PROtest | proTEST | miNUTE (my noot) | MInute (min it) |
-| DIScharge | disCHARGE | RAMpage | ramPAGE | comPLEX | COMplex |
+| `ABstract` | `abstRACT` | `ENvelope` | `enVElope` | `REBel` | `reBEL` |
+| `ACcent` | `acCENT` | `ESport` | `esPORT` | `REcap` | `reCAP` |
+| `ADdict` | `adDICT` | `EXploit` | `exPLOIT` | `REcall` | `reCALL` |
+| `ADdress` | `adDRESS` | `EXport` | `exPORT` | `REcord` | `reCORD` |
+| `ANnex` | `anNEX` | `EXtract` | `exTRACT` | `REfill` | `reFILL` |
+| `ALly` | `alLY` | `FInance` | `fiNANCE` | `REfund` | `reFUND` |
+| `ATtribute` | `atTRIBute` | `FRAGMENT` | `fragMENT` | `REfuse` | `refUSE` |
+| `COMbat` | `combAT` | `IMPact` | `imPACT` | `REject` | `reJECT` |
+| `COMmune` | `comMUNE` | `IMprint` | `imPRINT` | `REplay` | `rePLAY` |
+| `COMpact` | `comPACT` | `INcrease` | `inCREASE` | `SUBject` | `subJECT` |
+| `COMpound` | `comPOUND` | `INsert` | `inSERT` | `SURvey` | `surVEY` |
+| `COMpress` | `comPRESS` | `INsult` | `inSULT` | `SUSpect` | `susPECT` |
+| `CONduct` | `conDUCT` | `MANdate` | `manDATE` | `TORment` | `torMENT` |
+| `CONfines` | `conFINES` | `Object` | `obJECT` | `TRANSfer` | `transFER` |
+| `CONflict` | `conFLICT` | `OVERcharge` | `overCHARGE` | `TRANSplant` | `transPLANT` |
+| `CONscript` | `conSCRIPT` | `OVERwork` | `overWORK` | `TRANSport` | `transPORT` |
+| `CONsort` | `conSORT` | `PERmit` | `perMIT` | `UPset` | `upSET` |
+| `CONtract` | `conTRACT` | `PERvert` | `perVERT` | | |
+| `CONtrast` | `conTRAST` | `PREfix` | `preFIX` | **形容词** | **动词** |
+| `CONverse` | `conVERSE` | `PREsent` | `preSENT` | `ABsent` | `abSENT` |
+| `CONvert` | `conVERT` | `PROceeds` | `proCEEDS` | `FREquent` | `freQUENT` |
+| `CONvict` | `conVICT` | `PROcess` | `proCESS` | `PERfect` | `perFECT` |
+| `DEcrease` | `deCREASE` | `PROduce` | `proDUCE` | | |
+| `DEsert` | `deSERT` | `PROgress` | `proGRESS` | **形容词** | **名词** |
+| `DEtail` | `deTAIL` | `PROject` | `proJECT` | `inVALid` | `INvalid` |
+| `DIScard` | `disCARD` | `PROtest` | `proTEST` | `miNUTE` (my noot) | `MInute` (min it) |
+| `DIScharge` | `disCHARGE` | `RAMpage` | `ramPAGE` | `comPLEX` | `COMplex` |
 
 ## 3.3 自然语言理解的主要组成部分
 
@@ -1012,18 +1080,19 @@ Tuchong (2022) Computerized Axial Tomography Scanner (“Cat scan”). https://s
 
 句法是句法分析，用于理解每个单词或单词模式的句法作用和用法。
 
-## 3.3 自然语言理解的主要组件
+### 3.3 自然语言理解的主要组件
 
 图 3.4 自然语言理解的主要组件
 
 ![](img/88d4660cb765070eb78d07634d6263a6_70_0.png)
 
-*语义* 是对句子/话语的语义含义及其整体意义的分析理解。
-*话语整合* 是理解不同句子及其内容之间的关系。
+`语义` 是对句子/话语的语义含义及其整体意义的分析理解。
+
+`话语整合` 是理解不同句子及其内容之间的关系。
 
 ### 3.3.1 计算语言学与词性标注
 
-*计算语言学 (CL)* (Bender 2013; Clark et al. 2012; Mitkov 2005) 可以被视为从计算和科学的角度理解书面或口语语言。它侧重于构建用于处理和分析语言的*人工制品*。语言就像一面反映*人类思想*的*心灵之镜*。对语言的计算解释为理解人类思维和智能的工作方式提供了新的见解。
+`计算语言学 (CL)` (Bender 2013; Clark et al. 2012; Mitkov 2005) 可以被视为从计算和科学的角度理解书面或口语语言。它侧重于构建用于处理和分析语言的`人工制品`。语言就像一面反映`人类思想`的`心灵之镜`。对语言的计算解释为理解人类思维和智能的工作方式提供了新的见解。
 
 由于人类语言是自然且最多样化的交流方式，无论是人与人之间还是人与机器之间，语言赋能的计算机系统为自然语言处理应用开启了新时代。计算语言学中有两个主要问题需要解决：(1) 语言学本身指的是关于语言的事实，以及 (2) 算法指的是处理这些事实的有效计算过程。
 
@@ -1037,58 +1106,63 @@ Tuchong (2022) Computerized Axial Tomography Scanner (“Cat scan”). https://s
 
 ### 3.3.2 词性与语义
 
-语言*语义* (Goddard 1998) 的基本层面是描述*词形*的实际含义。例如，*名词*可能是表示人、地点和事物的词类。*形容词*可能是描述名词属性的词类。
+语言`语义` (Goddard 1998) 的基本层面是描述`词形`的实际含义。例如，`名词`可能是表示人、地点和事物的词类。`形容词`可能是描述名词属性的词类。
 
-考虑：[3.7] *green book*，其中 *green* 是*形容词*，而 *book* 是*名词*。
-事实上，单词 *book* 可以有两个含义：(1) 词典中对单词 *book* 的描述，以及 (2) 句子中的名词，即一个物体。对于单词 *green*，它有更深入的解释：(1) 一个描述绿色书籍的形容词，以及 (2) 描述绿色书籍的语义含义。
+考虑：[3.7] `green book`，其中 `green` 是`形容词`，而 `book` 是`名词`。
 
-现在考虑：[3.8] *book worm*???
-[3.9] *This green is very smoothing*???
+事实上，单词 `book` 可以有两个含义：(1) 词典中对单词 `book` 的描述，以及 (2) 句子中的名词，即一个物体。对于单词 `green`，它有更深入的解释：(1) 一个描述绿色书籍的形容词，以及 (2) 描述绿色书籍的语义含义。
 
-这里单词 *book* 与 [3.8] 具有相同的拼写和发音，但由于 *book worm* 的*语义含义*，它变成了形容词而不是名词。在 [3.9] 中，*green* 由于整个句子/话语中的语义含义考虑，变成了名词而不是形容词。因此，当考虑单词/词组在句子/话语整体语义含义中的作用时，每个单词/词组的词性可能会发生变化。
+现在考虑：[3.8] `book worm`???
+
+[3.9] `This green is very smoothing`???
+
+这里单词 `book` 与 [3.8] 具有相同的拼写和发音，但由于 `book worm` 的`语义含义`，它变成了形容词而不是名词。在 [3.9] 中，`green` 由于整个句子/话语中的语义含义考虑，变成了名词而不是形容词。因此，当考虑单词/词组在句子/话语整体语义含义中的作用时，每个单词/词组的词性可能会发生变化。
 
 ### 3.3.3 词性的形态学和句法定义
 
-根据形态清晰的语法规则结构，当有一个形容词填入空白处时，例如 [3.10] *It's so _____*，它可以是 *difficult*、*expensive*、*small* 等。这种规则结构为描述提供了合适的词性标注，例如，当一个名词是可以标记为复数形式的词时，它可以定义为单数或复数形式，带有 *s*，或者反过来，这是一个双向过程。因此，当标注器用 *s* 标记一个单词时，它暗示该单词可能包含 *s* 或复数名词，例如 *cat* 或 *cats*。
+根据形态清晰的语法规则结构，当有一个形容词填入空白处时，例如 [3.10] `It's so _____`，它可以是 `difficult`、`expensive`、`small` 等。这种规则结构为描述提供了合适的词性标注，例如，当一个名词是可以标记为复数形式的词时，它可以定义为单数或复数形式，带有 `s`，或者反过来，这是一个双向过程。因此，当标注器用 `s` 标记一个单词时，它暗示该单词可能包含 `s` 或复数名词，例如 `cat` 或 `cats`。
 
-另一方面，当有一个名词可以填入空白处时。例如，[3.11] *the _____ is so pretty*，它可以是 *decoration*、*house*、*painting* 等，并且要注意不使用专有名词，例如 *Tesla*。
+另一方面，当有一个名词可以填入空白处时。例如，[3.11] `the _____ is so pretty`，它可以是 `decoration`、`house`、`painting` 等，并且要注意不使用专有名词，例如 `Tesla`。
 
-考虑以下情况，单词 *purple* 的词性是什么：
-[3.12] *It's so purple.*
-[3.13] *Both purples should be okay for the room.*
-[3.14] *The purple is a bit odd for the white carpet.*
+考虑以下情况，单词 `purple` 的词性是什么：
+
+[3.12] `It's so purple.`
+
+[3.13] `Both purples should be okay for the room.`
+
+[3.14] `The purple is a bit odd for the white carpet.`
 
 在 [3.12] 中，它是形容词。然而，在 [3.13] 中，它是复数形式的特定名词。在 [3.14] 中，它也是一个无差别的名词，用于将紫色物体归类为一组，与不可数对象相对。
 
 ## 3.4 英语中的九个关键词性
 
-英语中有九个关键词性：(1) *代词*，(2) *动词*，(3) *形容词*，(4) *感叹词*，(5) *名词*，(6) *副词*，(7) *连词*，(8) *介词*，以及 (9) *冠词*，如图 3.5 所示。一些语言学家认为*感叹词*是单独的词性类别，用于在单个词或短语中表达强烈的感觉或情感，例如 [3.15] *Hooray! It's the last day of school.* 与其他词性相比，它是独特的。
+英语中有九个关键词性：(1) `代词`，(2) `动词`，(3) `形容词`，(4) `感叹词`，(5) `名词`，(6) `副词`，(7) `连词`，(8) `介词`，以及 (9) `冠词`，如图 3.5 所示。一些语言学家认为`感叹词`是单独的词性类别，用于在单个词或短语中表达强烈的感觉或情感，例如 [3.15] `Hooray! It's the last day of school.` 与其他词性相比，它是独特的。
 
 ### 3.4.1 英语词类
 
-英语*词类*有两种类型：(1) *封闭类*和 (2) *开放类*。这两类对于理解不同语言中的正确句子都很重要。
+英语`词类`有两种类型：(1) `封闭类`和 (2) `开放类`。这两类对于理解不同语言中的正确句子都很重要。
 
-*封闭类*词也称为*功能/语法*词。它们是*封闭的*，因为该类中很少创建新词。例如，*连词*、*限定词*、*代词*和*介词*是*封闭类*。另一方面，*开放类*会定期添加新项目。由于*封闭类*词通常与特定的语法结构一起使用，因此不能孤立地解释，例如 [3.16] *the style of this painting*，*the* 和 *this* 与 *painting* 相比没有特殊含义，而 *painting* 在通常知识中具有特定含义。
+`封闭类`词也称为`功能/语法`词。它们是`封闭的`，因为该类中很少创建新词。例如，`连词`、`限定词`、`代词`和`介词`是`封闭类`。另一方面，`开放类`会定期添加新项目。由于`封闭类`词通常与特定的语法结构一起使用，因此不能孤立地解释，例如 [3.16] `the style of this painting`，`the` 和 `this` 与 `painting` 相比没有特殊含义，而 `painting` 在通常知识中具有特定含义。
 
-*开放类*词也称为*词汇/内容*词。它们是*开放的*，因为*开放类*词的含义可以在词典中找到，因此它们的含义可以单独解释。例如，*名词*、*动词*、*形容词*和*副词*是由整个子类词组成的*开放类*。这些连接词是限制性的，经常用于描述不同的*场景*
+`开放类`词也称为`词汇/内容`词。它们是`开放的`，因为`开放类`词的含义可以在词典中找到，因此它们的含义可以单独解释。例如，`名词`、`动词`、`形容词`和`副词`是由整个子类词组成的`开放类`。这些连接词是限制性的，经常用于描述不同的`场景`
 
 ![](img/88d4660cb765070eb78d07634d6263a6_72_0.png)
 
-或关于两个物体名词空间位置的*含义*，例如 [3.17] *The cat sits by/under/above the piano*。此外，还有根据当代时代从头开始或组合现有词创建的新型*开放类*对象，例如 *fax*、*telex*、*internet*、*iPhone*、*hub*、*bitcoin*、*metaverse* 等。
+或关于两个物体名词空间位置的`含义`，例如 [3.17] `The cat sits by/under/above the piano`。此外，还有根据当代时代从头开始或组合现有词创建的新型`开放类`对象，例如 `fax`、`telex`、`internet`、`iPhone`、`hub`、`bitcoin`、`metaverse` 等。
 
 ### 3.4.2 什么是介词？
 
-*介词 (PP)* 是一种词性，其词（词组）用于名词、代词或名词短语之前，以表示方向、位置、空间关系、时间，或描述对象或信息给接收者。英语中大约有 80-100 个介词，用于生成功能性句子/话语。
+`介词 (PP)` 是一种词性，其词（词组）用于名词、代词或名词短语之前，以表示方向、位置、空间关系、时间，或描述对象或信息给接收者。英语中大约有 80-100 个介词，用于生成功能性句子/话语。
 
-这些信息可以包括某事发生的地方，例如 [3.18] *before dinner*，或一般的描述性信息，例如 [3.19] *the girl with ponytail*。介词的目标是介词后面的名词。它也是每个介词短语的终点。例如，[3.20] *to the supermarket*。单词 *to* 是介词，*supermarket* 是介词的目标，以及 [3.21] *over the rainbow*，单词 *over* 是介词，*rainbow* 是介词的目标。表 3.3 显示了来自 CELEX 在线词典 (CELEX 2022) 的 COBUILD 1600 万词库的前 40 个介词列表。它表明 *of*、*in*、*for*、*to* 和 *with* 是与句子/话语的想法和附加信息相关的前五个介词。
+这些信息可以包括某事发生的地方，例如 [3.18] `before dinner`，或一般的描述性信息，例如 [3.19] `the girl with ponytail`。介词的目标是介词后面的名词。它也是每个介词短语的终点。例如，[3.20] `to the supermarket`。单词 `to` 是介词，`supermarket` 是介词的目标，以及 [3.21] `over the rainbow`，单词 `over` 是介词，`rainbow` 是介词的目标。表 3.3 显示了来自 CELEX 在线词典 (CELEX 2022) 的 COBUILD 1600 万词库的前 40 个介词列表。它表明 `of`、`in`、`for`、`to` 和 `with` 是与句子/话语的想法和附加信息相关的前五个介词。
 
 ### 3.4.3 什么是连词？
 
-*连词 (CONJ 或 CNJ)* 是一种词性，用于连接词、从句或短语，这些被称为*连词*。这个定义有时可能与其他词性重叠，因此连词的构成必须为每种外语定义。例如，英语中的一个词可能有多种含义和意义。它可以根据句子/话语的句法被视为连词或介词，例如 *after* 在 [3.22] *Jane left after the show* 中是介词，但在 [3.23] *Jane left after she finished her homework* 中是连词。
+`连词 (CONJ 或 CNJ)` 是一种词性，用于连接词、从句或短语，这些被称为`连词`。这个定义有时可能与其他词性重叠，因此连词的构成必须为每种外语定义。例如，英语中的一个词可能有多种含义和意义。它可以根据句子/话语的句法被视为连词或介词，例如 `after` 在 [3.22] `Jane left after the show` 中是介词，但在 [3.23] `Jane left after she finished her homework` 中是连词。
 
-*并列连词*允许在句子/话语中连接具有相同语法等级的词、从句或短语。常见的并列连词是 *and*、*but*、*for*、*nor* 或 *yet*，它们有时包含逻辑含义。
+`并列连词`允许在句子/话语中连接具有相同语法等级的词、从句或短语。常见的并列连词是 `and`、`but`、`for`、`nor` 或 `yet`，它们有时包含逻辑含义。
 
-*从属连词*连接独立从句和依赖从句，以呈现*因果*关系，或不同词、从句或短语之间的某种关系。常见的从属连词是 *as*、*although*、*because*、*since*、*though*、*while* 和 *whereas*。在许多情况下，连词是一个非屈折的语法项，因为它可能连接也可能不连接被连接的项目，例如 [3.24] *the book is so difficult that is hard for children to read*。这是描述这本书以连接两个想法，以及 [3.25] *this painting is very*
+`从属连词`连接独立从句和依赖从句，以呈现`因果`关系，或不同词、从句或短语之间的某种关系。常见的从属连词是 `as`、`although`、`because`、`since`、`though`、`while` 和 `whereas`。在许多情况下，连词是一个非屈折的语法项，因为它可能连接也可能不连接被连接的项目，例如 [3.24] `the book is so difficult that is hard for children to read`。这是描述这本书以连接两个想法，以及 [3.25] `this painting is very`
 
 ## 3.4 英语中的九种关键词性
 
@@ -1096,44 +1170,46 @@ Tuchong (2022) Computerized Axial Tomography Scanner (“Cat scan”). https://s
 
 | 排名 | 介词 | 频率 | 排名 | 介词 | 频率 |
 |---|---|---|---|---|---|
-| 1 | of | 540,085 | 21 | above | 3056 |
-| 2 | in | 331,235 | 22 | near | 2026 |
-| 3 | for | 142,421 | 23 | off | 1695 |
-| 4 | to | 125,691 | 24 | past | 1575 |
-| 5 | with | 124,965 | 25 | worth | 1563 |
-| 6 | on | 109,129 | 26 | toward | 1390 |
-| 7 | at | 100,169 | 27 | plus | 750 |
-| 8 | by | 77,794 | 28 | till | 686 |
-| 9 | from | 74,843 | 29 | amongst | 525 |
-| 10 | about | 38,428 | 30 | via | 351 |
-| 11 | than | 20,210 | 31 | amid | 222 |
-| 12 | over | 18,071 | 32 | underneath | 164 |
-| 13 | through | 14,964 | 33 | versus | 113 |
-| 14 | after | 13,670 | 34 | amidst | 67 |
-| 15 | between | 13,275 | 35 | sans | 20 |
-| 16 | under | 9525 | 36 | circa | 14 |
-| 17 | per | 6515 | 37 | pace | 12 |
-| 18 | among | 5090 | 38 | nigh | 9 |
-| 19 | within | 5030 | 39 | re | 4 |
-| 20 | towards | 4700 | 40 | mid | 3 |
+| 1 | `of` | 540,085 | 21 | `above` | 3056 |
+| 2 | `in` | 331,235 | 22 | `near` | 2026 |
+| 3 | `for` | 142,421 | 23 | `off` | 1695 |
+| 4 | `to` | 125,691 | 24 | `past` | 1575 |
+| 5 | `with` | 124,965 | 25 | `worth` | 1563 |
+| 6 | `on` | 109,129 | 26 | `toward` | 1390 |
+| 7 | `at` | 100,169 | 27 | `plus` | 750 |
+| 8 | `by` | 77,794 | 28 | `till` | 686 |
+| 9 | `from` | 74,843 | 29 | `amongst` | 525 |
+| 10 | `about` | 38,428 | 30 | `via` | 351 |
+| 11 | `than` | 20,210 | 31 | `amid` | 222 |
+| 12 | `over` | 18,071 | 32 | `underneath` | 164 |
+| 13 | `through` | 14,964 | 33 | `versus` | 113 |
+| 14 | `after` | 13,670 | 34 | `amidst` | 67 |
+| 15 | `between` | 13,275 | 35 | `sans` | 20 |
+| 16 | `under` | 9525 | 36 | `circa` | 14 |
+| 17 | `per` | 6515 | 37 | `pace` | 12 |
+| 18 | `among` | 5090 | 38 | `nigh` | 9 |
+| 19 | `within` | 5030 | 39 | `re` | 4 |
+| 20 | `towards` | 4700 | 40 | `mid` | 3 |
 
-*beautiful but is expensive*。在此例中，*but* 用于解释一个初始想法，并将其与第二个想法关联起来。表 3.4 展示了从 CELEX 在线词典中提取的前 50 个常用并列和从属连词。它显示 *and*、*that*、*or* 和 *as* 被频繁使用，用于同时传达多个概念或进行进一步解释。
+`beautiful but is expensive`。在此例中，`but` 用于解释一个初始想法，并将其与第二个想法关联起来。表 3.4 展示了从 CELEX 在线词典中提取的前 50 个常用并列和从属连词。它显示 `and`、`that`、`or` 和 `as` 被频繁使用，用于同时传达多个概念或进行进一步解释。
 
 ### 3.4.4 什么是代词？
 
-*代词 (PRN 或 PN)* 是一种词性，可以被视为一个词（短语），用作名词或名词短语的替代。它也被称为代词的*先行词*。代词通常以简短的词出现，用于替代名词（名词短语）以构建句子/话语。常用的代词有 *I*、*he*、*she*、*you*、*me*、*we*、*us*、*this*、*them*、*that*。
+`代词 (PRN 或 PN)` 是一种词性，可以被视为一个词（短语），用作名词或名词短语的替代。它也被称为代词的`先行词`。代词通常以简短的词出现，用于替代名词（名词短语）以构建句子/话语。常用的代词有 `I`、`he`、`she`、`you`、`me`、`we`、`us`、`this`、`them`、`that`。
 
-代词可用作主语、直接（间接）宾语、介词宾语等，以替代任何人、地点、动物或事物。它可以替代句子/话语中的人名，例如，[3.26] *Jack is sick today, he cannot attend the evening seminar*。代词也是简化对话和交谈内容的强大工具，通过用简单的符号替代它们。表 3.5 展示了从 CELEX 在线词典中提取的前 50 个常用代词。它显示 *it*、*I*、*he*、*you* 和 *his* 被频繁使用。
+代词可用作主语、直接（间接）宾语、介词宾语等，以替代任何人、地点、动物或事物。它可以替代句子/话语中的人名，例如，[3.26] `Jack is sick today, he cannot attend the evening seminar`。代词也是简化对话和交谈内容的强大工具，通过用简单的符号替代它们。表 3.5 展示了从 CELEX 在线词典中提取的前 50 个常用代词。它显示 `it`、`I`、`he`、`you` 和 `his` 被频繁使用。
 
-事实是，没有代词，名词在口语和书面语中会变得重复和繁琐。然而，代词可能会引起歧义，例如，[3.27] *Jack blamed Ivan for losing the car key, he felt sorry for that.* *He* 通常指代第一个人，即 *Jack*，但从语用意义上讲，*Ivan* 感到 *sorry* 是合理的，因为 *Jack* 因丢失钥匙而责备了他。
+事实是，没有代词，名词在口语和书面语中会变得重复和繁琐。然而，代词可能会引起歧义，例如，[3.27] `Jack blamed Ivan for losing the car key, he felt sorry for that.` `He` 通常指代第一个人，即 `Jack`，但从语用意义上讲，`Ivan` 感到 `sorry` 是合理的，因为 `Jack` 因丢失钥匙而责备了他。
 
 ### 3.4.5 什么是动词？
 
-*动词 (VB)* 可以被视为一种词法结构，用于执行动作、过程、事件或存在状态。一般来说，动词在许多语言中会发生屈折变化，以编码时态、体、语气和语态，但在某些外语中，动词可以与名词互换。在英语中，动词也可能与其主语或宾语等论元的性别、人称或数保持一致。
+`动词 (VB)` 可以被视为一种词法结构，用于执行动作、过程、事件或存在状态。一般来说，动词在许多语言中会发生屈折变化，以编码时态、体、语气和语态，但在某些外语中，动词可以与名词互换。在英语中，动词也可能与其主语或宾语等论元的性别、人称或数保持一致。
 
 英语动词有时态考虑：(1) 现在时表示动作正在进行，(2) 过去时表示动作已完成，(3) 将来时表示动作将在未来发生，以及 (4) 将来完成时表示动作将在未来完成。
 
-*情态动词* 是动词的一个类别，在语境中表示情态，如能力、建议、容量、可能性、命令、义务、许可、请求或建议。它通常与另一个具有语义内容的词的原形（不定式形式）连用。常见的情态动词有 *can*、*could*、*may*、*might*、*shall*、*should*、*will*、*would* 和 *must*。表 3.6 展示了从 CELEX 在线词典中提取的前 25 个常用动词。它显示 *can*、*will*、*may*、*would* 和 *should* 被频繁使用。它们也对后续动词有重要意义，例如，*can* 和 *will* 后面的动词必须使用现在时，而不是过去时。
+
+
+情态动词是动词的一个类别，在语境中表示情态，如能力、建议、容量、可能性、命令、义务、许可、请求或建议。它通常与另一个具有语义内容的词的原形（不定式形式）连用。常见的情态动词有`can`、`could`、`may`、`might`、`shall`、`should`、`will`、`would`和`must`。表 3.6 展示了从 CELEX 在线词典中提取的前 25 个常用动词。它显示`can`、`will`、`may`、`would`和`should`被频繁使用。它们也对后续动词有重要意义，例如，`can`和`will`后面的动词必须使用现在时，而不是过去时。
 
 ## 3.5 不同类型的词性标注集
 
@@ -1141,13 +1217,13 @@ Tuchong (2022) Computerized Axial Tomography Scanner (“Cat scan”). https://s
 
 英语中有九种词性——代词、动词、形容词、感叹词、名词、副词、连词、介词和冠词，这是学生所学的，但显然还有更多可以进一步划分的子类别。例如，在名词中，可以区分复数、所有格和单数形式并进行进一步分类。
 
-*标注集* 是一组词性标注（*POS 标注或 POST*），用于指示词性，有时也指示其他语法范畴，如格和时态，以对句子/话语中的每个词进行分类。
+标注集是一组词性标注（POS 标注或 POST），用于指示词性，有时也指示其他语法范畴，如格和时态，以对句子/话语中的每个词进行分类。
 
-*Brown 语料库标注集* (Brown 2022)、*PENN 树库标注集* (Treebank 2022) 和 *CLAWS* (CLAWS7 2022) 是常用的标注集。*Brown 语料库* 是第一个为自然语言处理分析而开发的、组织良好的英语语料库，由美国布朗大学的荣誉退休教授 Henry Kučera (1925–2010) 和 W. Nelson Francis (1910–2002) 在 1960 年代中期开发。它包含从 500 多个随机选择的出版物样本中提取的超过一百万个英语单词。每个样本包含超过 2000 个单词，并定义了 87 个标注 (Brown 2022)。
+Brown 语料库标注集 (Brown 2022)、PENN 树库标注集 (Treebank 2022) 和 CLAWS (CLAWS7 2022) 是常用的标注集。Brown 语料库是第一个为自然语言处理分析而开发的、组织良好的英语语料库，由美国布朗大学的荣誉退休教授 Henry Kučera (1925–2010) 和 W. Nelson Francis (1910–2002) 在 1960 年代中期开发。它包含从 500 多个随机选择的出版物样本中提取的超过一百万个英语单词。每个样本包含超过 2000 个单词，并定义了 87 个标注 (Brown 2022)。
 
-英语 *PENN 树库标注集* 源自使用 TreeTagger 工具进行标注的英语语料库。由德国斯图加特大学的 Helmut Schmid 教授开发的 PENN 树库标注集包含 45 个不同的标注 (Abeillé 2003; Treebank 2022)。
+英语 PENN 树库标注集源自使用 TreeTagger 工具进行标注的英语语料库。由德国斯图加特大学的 Helmut Schmid 教授开发的 PENN 树库标注集包含 45 个不同的标注 (Abeillé 2003; Treebank 2022)。
 
-英语 *CLAWS 词性标注集版本 7*，也称为 *C7 标注集*，可用于使用 CLAWS（成分似然自动词性标注系统）工具进行标注的英语语料库。C7 标注集由兰卡斯特大学语言计算机语料库研究中心开发，基于隐马尔可夫模型来确定句子和词序列在预测每个词性标签时的可能性。它包含 146 个不同的标注 (CLAWS7 2022)。
+英语 CLAWS 词性标注集版本 7，也称为 C7 标注集，可用于使用 CLAWS（成分似然自动词性标注系统）工具进行标注的英语语料库。C7 标注集由兰卡斯特大学语言计算机语料库研究中心开发，基于隐马尔可夫模型来确定句子和词序列在预测每个词性标签时的可能性。它包含 146 个不同的标注 (CLAWS7 2022)。
 
 表 3.4 从 CELEX 在线词典中提取的前 50 个常用连词
 
@@ -1227,20 +1303,25 @@ Tuchong (2022) Computerized Axial Tomography Scanner (“Cat scan”). https://s
 | 12 | shall | 4118 | 25 | dare | 3 |
 | 13 | wouldn't | 3548 | | | |
 
-## 3.5.2 词性标注中的歧义
+### 3.5.2 词性标注中的歧义
 
 可能需要使用标签集数据库来对照词典以核查词性。一个原因是许多词的词性标注存在歧义：
 
-1.  名词-动词歧义。
-    例如，record：[3.28] records the lecture（记录讲座） vs [3.29] play CD records（播放CD唱片）。
-2.  形容词-动词歧义。
-    例如，perfect：[3.30] a perfect plan（一个完美的计划） vs [3.31] Jack perfects the invention（杰克完善了这项发明）。
-3.  形容词-名词歧义。
-    例如，complex：[3.32] a complex case（一个复杂的案件） vs [3.33] a shopping complex（一个购物中心）。
+1. 名词-动词歧义。
+
+   例如，record：[3.28] records the lecture（记录讲座） vs [3.29] play CD records（播放CD唱片）。
+
+2. 形容词-动词歧义。
+
+   例如，perfect：[3.30] a perfect plan（一个完美的计划） vs [3.31] Jack perfects the invention（杰克完善了这项发明）。
+
+3. 形容词-名词歧义。
+
+   例如，complex：[3.32] a complex case（一个复杂的案件） vs [3.33] a shopping complex（一个购物中心）。
 
 表3.7展示了布朗语料库（DeRose 1988）中词语的歧义分析。一个标签指代被标注为单一词性的词；2-7个标签指代被标注为多种词性的词。例如，green有3个词性歧义标签：(a) [3.34] color green（名词），(b) [3.35] a green apple（形容词），和 (c) [3.36] the roof was greening with leaves（动词）。still有7个词性歧义标签：(a) [3.37] the still status（形容词），(b) [3.38] the still of the night（名词），(c) [3.39] it was still snowing（副词），和 (d) [3.40] Her quiet words stilled the animal（动词）。（注：作为练习，请找出still的其他三个词性标签用法。）总体而言，语言中常用的词有10.4%存在词性歧义，其中超过40%的歧义词易于消歧。
 
-## 3.5.3 基于知识的词性标注
+### 3.5.3 基于知识的词性标注
 
 从词性标注中获取知识有四种方法：(1) 词典，(2) 形态规则，(3) N-gram频率，和 (4) 结构关系组合。
 
@@ -1277,42 +1358,47 @@ N-gram频率检查，也称为下一个词预测，例如，语法模式 to ___�
 
 规则生成可以通过 (1) 手工创建和 (2) 从语料库中通过机器学习训练来实现。手工创建的优点是它对人类来说是合理且可解释的，但手工构建规则通常非常耗时。此外，如果规则描述过于详细，规则的覆盖范围将大大降低，并且难以根据实际情况进行调整。另一方面，如果规则不是基于上下文，而是基于规则的词汇性质，则可能产生歧义，即如果一个词的前面是冠词，那么这个词必须是名词。
 
-例如，考虑 [3.43] *a book*。根据可能的标签，*a* 可以直接被标注为冠词，但 *a book* 可以是名词或动词。如果考虑 *a book*，*a* 是冠词并遵循上述规则，*book* 应该是 *名词*，因为 *冠词* 后面通常跟 *名词*，所以将 *名词* 标签分配给 *book*。词语结构通常很复杂，导致更多歧义，需要规则来区分。
+例如，考虑 [3.43] a book。根据可能的标签，a 可以直接被标注为冠词，但 a book 可以是名词或动词。如果考虑 a book，a 是冠词并遵循上述规则，book 应该是名词，因为冠词后面通常跟名词，所以将名词标签分配给 book。词语结构通常很复杂，导致更多歧义，需要规则来区分。
 
 ### 3.6.2 基于规则的词性标注示例
 
 步骤1：根据词典为每个词分配一个可能的标签列表。
-步骤2：通过两种方法处理未知词和歧义词：规定 (1) *做什么* 和 (2) *不做什么* 的规则。
-图3.6展示了一个副词性 *that* 规则的示例（Jurafsky et al. 1999）：
+
+步骤2：通过两种方法处理未知词和歧义词：规定 (1) 做什么和 (2) 不做什么的规则。
+
+图3.6展示了一个副词性 that 规则的示例（Jurafsky et al. 1999）：
+
 它表明：
 
-- 该规则的前两个语句验证了单词 *that* 直接位于句子/话语末尾的形容词、副词或量词之前。
+- 该规则的前两个语句验证了单词 that 直接位于句子/话语末尾的形容词、副词或量词之前。
 - 对于所有其他情况，副词的解读被排除。
-- 最后一个子句排除了前面是像 *consider* 或 *believe* 这样可以接名词和形容词的动词的情况。
-- 其背后的逻辑是避免将后面的 *that* 实例标注为副词，例如 [3.44] *It isn't that odd*（那没那么奇怪）。
-- 另一个规则用于验证前一个词是否是期望补语的动词（如 *think* 或 *hope*），以及 *that* 后面是否是名词短语的开头和一个限定动词，例如 [3.45] *I consider that a win*（我认为那是一次胜利）或更复杂的结构，如 [3.46] *I hope that she is confident*（我希望她有信心）。
+- 最后一个子句排除了前面是像 consider 或 believe 这样可以接名词和形容词的动词的情况。
+- 其背后的逻辑是避免将后面的 that 实例标注为副词，例如 [3.44] It isn't that odd（那没那么奇怪）。
+- 另一个规则用于验证前一个词是否是期望补语的动词（如 think 或 hope），以及 that 后面是否是名词短语的开头和一个限定动词，例如 [3.45] I consider that a win（我认为那是一次胜利）或更复杂的结构，如 [3.46] I hope that she is confident（我希望她有信心）。
 
-*基于随机的方法*（Dermatas and Kokkinakis 1995）不同于*基于规则的方法*，它是一个监督模型，使用训练语料库中出现的标签的频率或概率来为新词分配标签。这种标注方法依赖于标签出现的统计，即标签的概率。随机标注器进一步分为两部分：(1) *词频* 和 (2) *标签序列频率* 来确定一个标签。
+基于随机的方法（Dermatas and Kokkinakis 1995）不同于基于规则的方法，它是一个监督模型，使用训练语料库中出现的标签的频率或概率来为新词分配标签。这种标注方法依赖于标签出现的统计，即标签的概率。随机标注器进一步分为两部分：(1) 词频和 (2) 标签序列频率来确定一个标签。
 
 ![图3.6 副词性“that”规则示例](img/88d4660cb765070eb78d07634d6263a6_80_0.png)
 
-*词频* 是识别该词显著出现的标签，例如，根据语料库的计数，单词 *list* 出现了十次，其中六次作为 *名词*，四次作为 *动词*，而单词 *cloud* 将总是被标注为 *名词*，因为它在训练语料库中有显著的出现。因此，词频方法在某些场景下不是非常可靠。
+词频是识别该词显著出现的标签，例如，根据语料库的计数，单词 list 出现了十次，其中六次作为名词，四次作为动词，而单词 cloud 将总是被标注为名词，因为它在训练语料库中有显著的出现。因此，词频方法在某些场景下不是非常可靠。
 
-*标签序列频率*，也称为 *N-gram* 方法，通过评估前 *N* 个词标签的概率来为一个词分配最佳标签。虽然它比词频方法提供了更好的结果，但对于一些罕见的词和短语，它可能无法准确提供。
+标签序列频率，也称为 N-gram 方法，通过评估前 N 个词标签的概率来为一个词分配最佳标签。虽然它比词频方法提供了更好的结果，但对于一些罕见的词和短语，它可能无法准确提供。
 
-*随机词性标注模型*允许特征非独立，并添加各种粒度的特征。隐马尔可夫模型（HMM）标注器是一种常见的基于随机的方法，其最大熵马尔可夫模型（MEMM）（Huang and Zhang 2009）是一种随机词性标注模型，它为每个状态确定一个指数算法，作为给定当前状态下下一个状态的条件概率，具有随机词性标注模型的优点。然而，它也存在标签偏差问题。与MEMM模型不同，条件随机场（CRF）模型仅采用一个模型作为给定观测序列下整个标签序列的联合概率。Lafferty等人（2001）验证了该模型可以有效解决标注偏差问题。
+随机词性标注模型允许特征非独立，并添加各种粒度的特征。隐马尔可夫模型（HMM）标注器是一种常见的基于随机的方法，其最大熵马尔可夫模型（MEMM）（Huang and Zhang 2009）是一种随机词性标注模型，它为每个状态确定一个指数算法，作为给定当前状态下下一个状态的条件概率，具有随机词性标注模型的优点。然而，它也存在标签偏差问题。与MEMM模型不同，条件随机场（CRF）模型仅采用一个模型作为给定观测序列下整个标签序列的联合概率。Lafferty等人（2001）验证了该模型可以有效解决标注偏差问题。
 
 ### 3.6.3 基于随机的词性标注示例
 
-让我们以 *HMM标注器* 为例。*HMM标注器* 的原理是应用 *N-gram* 频率来确定给定词的最佳标签，与使用 *马尔可夫链* 研究 *N-gram* 的概念相同。从数学上讲，所有需要最大化的是条件概率。条件概率 $w_i$ 是标签 $t_i$ 在给定 $w_i$ 的上下文中的概率，由下式给出：
+让我们以 HMM标注器 为例。HMM标注器 的原理是应用 N-gram 频率来确定给定词的最佳标签，与使用马尔可夫链 研究 N-gram 的概念相同。从数学上讲，所有需要最大化的是条件概率。条件概率 $w_i$ 是标签 $t_i$ 在给定 $w_i$ 的上下文中的概率，由下式给出：
 
 $$P(t_i \text{ in context}|w_i) = \frac{P(w_i|t_i \text{ in context}) P(t_i \text{ in context})}{P(w_i)} \quad (3.1)$$
 
 换句话说，给定一个句子/话语或词序列，HMM标注器选择最大化以下公式的标签序列：
 
+
+
 $$P(\text{word}|\text{tag}) * P(\text{tag}|\text{previous } n \text{ tags}) \quad (3.2)$$
 
-对于二元-HMM标注器，为 $w_i$ 选择标签 $t_i$，即在给定前一个标签 $t_{i-1}$ 和当前词 $w_i$ 的情况下，该方程中最可能的标签，由下式给出：
+对于二元-HMM标注器，为`w_i`选择标签`t_i`，即在给定前一个标签`t_{i-1}`和当前词`w_i`的情况下，该方程中最可能的标签，由下式给出：
 
 $$t_i = \underset{j}{\text{argmax}} P(t_j|t_{i-1}|w_i) \quad (3.3)$$
 
@@ -1324,17 +1410,17 @@ $$t_i = \underset{j}{\text{argmax}} P(t_j|t_{i-1}|w_i) \quad (3.3)$$
 
 与油画中采用的*分层与精炼*方法类比，TBL包含五个步骤。
 
-- 1. 从一个背景*主题*开始，例如天空或家居背景。
-- 2. 首先绘制背景，例如，如果背景方案是天空，则在其上绘制云彩。
-- 3. 在背景上绘制*主题*或*对象*，例如，风景、鸟类。
-- 4. 在背景上精炼*主题*或*对象*，使其更精确，例如，绘制风景，逐层添加树木和动物。
-- 5. 进一步精炼*对象*或*主题*直至完美，例如，对每一棵树和动物应用分层或精炼过程（图3.7）。
+1. 从一个背景*主题*开始，例如天空或家居背景。
+2. 首先绘制背景，例如，如果背景方案是天空，则在其上绘制云彩。
+3. 在背景上绘制*主题*或*对象*，例如，风景、鸟类。
+4. 在背景上精炼*主题*或*对象*，使其更精确，例如，绘制风景，逐层添加树木和动物。
+5. 进一步精炼*对象*或*主题*直至完美，例如，对每一棵树和动物应用分层或精炼过程（图3.7）。
 
 ## 3.6.6 混合词性标注：Brill标注器
 
 *Brill标注器*是一种混合型TBL。混合指的是在Brill算法中整合*基于规则*和*基于随机*的方法。
 
-规则1：根据上下文信息，为每个单词标注最可能的标签，例如。
+规则1：根据上下文信息，为每个单词标注最可能的标签，例如：
 
 ```
 Race : P(NN|race) = 0.98; P(VB|race) = 0.02
@@ -1345,7 +1431,9 @@ Race : P(NN|race) = 0.98; P(VB|race) = 0.02
 示例：
 
 *Race*：当前一个标签是TO时，将NN改为VB。
+
 [3.47] *Secretariat is expected to race tomorrow.*——将标签*race*从NN改为VB。
+
 [3.48] *The race is already over.* ——无变化，*race*保持为NN。
 
 对于[3.47]，*race*作为*名词*的概率更高，最初应用规则1时会被如此处理。然而，当*to*之前存在一个*动词*时，根据语法规则，应应用规则2将其改为*动词*而非*名词*。
@@ -1356,9 +1444,9 @@ Race : P(NN|race) = 0.98; P(VB|race) = 0.02
 
 学习*Brill标注器*转换有三个阶段：
 
-- 1. 使用随机方法为每个单词标注其最佳标签，
-- 2. 检查所有可能的转换，选择能最大程度改进标注的一个，以及
-- 3. 根据标注规则重新标注数据。
+1. 使用随机方法为每个单词标注其最佳标签，
+2. 检查所有可能的转换，选择能最大程度改进标注的一个，以及
+3. 根据标注规则重新标注数据。
 
 这三个阶段重复进行，直到达到停止标准（没有更多规则可应用）。TBL的输出是一个有序的转换列表，构成对新语料库进行词性标注的流程。Brill TBL模型的示例规则如图3.8所示（Jurafsky等人，1999）。
 
@@ -1368,15 +1456,15 @@ Race : P(NN|race) = 0.98; P(VB|race) = 0.02
 
 在实施*词性标注器*时，有几个考虑因素（Padro和Marquez 1998）：
 
-- 1. 评估算法的充分性。
-- 2. 识别错误的来源。
-- 3. 修复和解决。
+1. 评估算法的充分性。
+2. 识别错误的来源。
+3. 修复和解决。
 
 *混淆矩阵*表明，当前标注器面临的主要问题有：
 
-- 1. 名词-单数或不可数 vs. 专有名词-单数 vs. 形容词（NN vs. NNP vs. JJ）。这些难以区分，因为专有名词对于信息提取、检索以及具有不同标注算法或分类方案的不同语言的机器翻译至关重要。
-- 2. 副词 vs. 副词 vs. 介词-从属连词（RP vs. RB vs. IN）。所有这些都可以出现在动词后立即跟随的卫星序列中。
-- 3. 动词-基本形式 vs. 动词-过去分词 vs. 形容词（VB vs. VBN vs. JJ）。它们对于部分句法分析至关重要，即，分词用于识别被动语态并正确标注名词短语的边界。
+1. 名词-单数或不可数 vs. 专有名词-单数 vs. 形容词（NN vs. NNP vs. JJ）。这些难以区分，因为专有名词对于信息提取、检索以及具有不同标注算法或分类方案的不同语言的机器翻译至关重要。
+2. 副词 vs. 副词 vs. 介词-从属连词（RP vs. RB vs. IN）。所有这些都可以出现在动词后立即跟随的卫星序列中。
+3. 动词-基本形式 vs. 动词-过去分词 vs. 形容词（VB vs. VBN vs. JJ）。它们对于部分句法分析至关重要，即，分词用于识别被动语态并正确标注名词短语的边界。
 
 《福尔摩斯探案集》（Doyle 2019）的HMM错误分析得到的混淆矩阵如表3.8所示。例如，（1）JJ误标为NN的比例为7.56%，（2）NN误标为NNP的比例为5.23%，（3）NN误标为JJ的比例为4.35%。因此，在英语文本中，NN被JJ误认的情况比JJ被NN误认更常见，但在其他外语中可能有所不同。
 
@@ -1403,8 +1491,11 @@ Race : P(NN|race) = 0.98; P(VB|race) = 0.02
 - 3.3 自然语言处理中的词性标注是什么？它对自然语言处理系统/应用的实施为何重要？给出两个自然语言处理系统/应用的示例进行说明。
 - 3.4 陈述并解释自然语言处理中三种类型的词性标注方法。
 - 3.5 什么是宾夕法尼亚树库标签集？使用宾夕法尼亚树库标签集对以下句子/话语进行词性标注。
+
   [3.47] POS tagging is a very interesting topic.
+
   [3.48] It is not difficult to learn PENN Treebank tagset provided that we have sufficient examples.
+
 - 3.6 什么是*自然语言理解（NLU）*？陈述并解释自然语言处理中NLU的五个主要组成部分。
 - 3.7 为什么*语义意义*是词性标注中的一个重要因素？给出两个例子支持你的答案。
 - 3.8 词性标签中的*歧义*是什么？给出两个具有三个和四个歧义词性标签的单词示例。
@@ -1415,27 +1506,47 @@ Race : P(NN|race) = 0.98; P(VB|race) = 0.02
 ### 参考文献
 
 Abeillé, A. (ed) (2003) Treebanks: Building and Using Parsed Corpora (Text, Speech and Language Technology Book 20). Springer.
+
 Allen, J. (1994) Natural Language Understanding (2nd edition). Pearson
+
 Bender, E. M. (2013) Linguistic Fundamentals for Natural Language Processing: 100 Essentials from Morphology and Syntax (Synthesis Lectures on Human Language Technologies). Morgan & Claypool Publishers
+
 Brill, E. (1995). Transformation-based error-driven learning and natural language processing: A case study in part-of-speech tagging. Computational Linguistics, 21(4), 543–566.
+
 Brown (2022) Brown corpus tagset. https://web.archive.org/web/20080706074336/http://www.scs.leeds.ac.uk/ccalas/tagsets/brown.html. Accessed 15 July 2022.
+
 CELEX (2022) CELEX corpus official site. https://catalog.ldc.upenn.edu/LDC96L14. Accessed 15 July 2022.
+
 Clark, A., Fox, C. and Lappin, S. (2012) The Handbook of Computational Linguistics and Natural Language Processing. Wiley-Blackwell.
+
 CLAWS7 (2022) UCREL CLAWS7 Tagset. https://ucrel.lancs.ac.uk/claws7tags.html. Accessed 15 July 2022.
+
 DeRose, S. J. (1988). Grammatical category disambiguation by statistical optimization. Computational Linguistics, 14, 31–39.
+
 Dermatas, E. and Kokkinakis, G. (1995). Automatic stochastic tagging of natural language texts. Computational Linguistics, 21(2), 137–164.
+
 Doyle, A. C. (2019) The Adventures of Sherlock Holmes (AmazonClassics Edition). AmazonClassics.
+
 Eisenstein, J. (2019) Introduction to Natural Language Processing (Adaptive Computation and Machine Learning series). The MIT Press.
+
 Goddard, C. (1998) Semantic Analysis: A Practical Introduction (Oxford Textbooks in Linguistics). Oxford University Press.
+
 Huang H, Zhang X. (2009) Part-of-speech tagger based on maximum entropy model. 2009 2nd IEEE International Conference on Computer Science and Information Technology. IEEE; pp 26-29. https://doi.org/10.1109/ICCSIT.2009.5234787.
+
 Jurafsky, D., Martin, J., Kehler, A., Linden, K., Ward, N. (1999). Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics and Speech Recognition. Prentice Hall.
+
 Khanam, H. M. (2022) Natural Language Processing Applications: Part of Speech Tagging. Scholars' Press.
+
 Lafferty, J., McCallum, A. and Pereira, F. (2001). Conditional random fields: Probabilistic models for segmenting and labeling sequence data. Proc. 18th International Conf. on Machine Learning. Morgan Kaufmann. pp. 282–289.
+
 Marcus, M., Santorini, B. and Marcinkiewicz, M. A. (1993). Building a large, annotated corpus of English: The Penn Treebank. In Computational Linguistics, volume 19, number 2, pp. 313–330.
+
 Mitkov, R. (2005) The Oxford Handbook of Computational Linguistics. Oxford University Press.
+
 Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: The effect of noise in testing corpora. Cornell University Library, arXiv.org. https://arxiv.org/abs/cs/9809112.
 
 ## 第四章
+
 ### 语法与解析
 
 #### 4.1 引言与动机
@@ -1468,44 +1579,68 @@ Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: T
 
 有七种常见的句法模式：
 
-1.  主语 → 动词
-    例如，[4.4] *The cat meowed.*
-    这种*句法模式*是一种标准化模式，仅包含最低限度的主语和动词要求。在通常情况下，主题总是首先出现。
-2.  主语 → 动词 → 直接宾语。
-    例如，[4.5] *The cat plays the ball.*
-    当动词是带*直接宾语*的*及物*动词时，在这种句法模式中，直接宾语通常位于动词之后。
-3.  主语 → 动词 → 主语补语。
-    例如，[4.6] *The cat is playful.*
-    *主语补语*通常位于这种句法模式中的动词之后。系动词如 *be, is, like,* 或 *seem* 通常与主语补语连用。
-4.  主语 → 动词 → 状语补语。
-    例如，[4.7] *The cat paced slowly.*
-    *状语补语*通常位于动词之后，类似于前一种情况 (3)。
-5.  主语 → 动词 → 间接宾语 → 直接宾语
-    例如，[4.8] *The cat gave me the ball.*
-    这种*句法模式*包含*直接*和*间接宾语*。直接宾语通常位于间接宾语之后，而间接宾语通常紧跟在动词之后。例如，[4.8] 可以改写为 [4.9] *The cat gave the ball to me.*
-6.  主语 → 动词 → 直接宾语 → 直接补语
-    例如，[4.10] *The cat made the ball dirty.*
-    *宾语补语*通常位于直接宾语之后，而直接宾语通常后跟一个动词，在这种句法模式中。
-7.  主语 → 动词 → 直接宾语 → 状语补语
-    例如，[4.11] *The cat perked its ears up.*
-    *up* 是描述猫行为的*状语补语*。*直接补语*被*状语补语*取代，类似于前一种情况 (6)。
+1. 主语 → 动词
+
+   例如，[4.4] *The cat meowed.*
+
+   这种*句法模式*是一种标准化模式，仅包含最低限度的主语和动词要求。在通常情况下，主题总是首先出现。
+
+2. 主语 → 动词 → 直接宾语。
+
+   例如，[4.5] *The cat plays the ball.*
+
+   当动词是带*直接宾语*的*及物*动词时，在这种句法模式中，直接宾语通常位于动词之后。
+
+3. 主语 → 动词 → 主语补语。
+
+   例如，[4.6] *The cat is playful.*
+
+
+
+# 4.2.3 句法模式
+
+*主语补语*通常位于这种句法模式中的动词之后。系动词如 *be, is, like,* 或 *seem* 通常与主语补语连用。
+
+4. 主语 → 动词 → 状语补语。
+
+例如，[4.7] *The cat paced slowly.*
+
+*状语补语*通常位于动词之后，类似于前一种情况 (3)。
+
+5. 主语 → 动词 → 间接宾语 → 直接宾语
+
+例如，[4.8] *The cat gave me the ball.*
+
+这种*句法模式*包含*直接*和*间接宾语*。直接宾语通常位于间接宾语之后，而间接宾语通常紧跟在动词之后。例如，[4.8] 可以改写为 [4.9] *The cat gave the ball to me.*
+
+6. 主语 → 动词 → 直接宾语 → 直接补语
+
+例如，[4.10] *The cat made the ball dirty.*
+
+*宾语补语*通常位于直接宾语之后，而直接宾语通常后跟一个动词，在这种句法模式中。
+
+7. 主语 → 动词 → 直接宾语 → 状语补语
+
+例如，[4.11] *The cat perked its ears up.*
+
+*up* 是描述猫行为的*状语补语*。*直接补语*被*状语补语*取代，类似于前一种情况 (6)。
 
 句法解析的主要目的是研究制定带有词性标签的规则，以执行自动或半自动的*句子解析*。
 
-#### 4.2.4 句法与解析在自然语言处理中的重要性
+## 4.2.4 句法与解析在自然语言处理中的重要性
 
 如图4.2所示，*自然语言理解* (NLU) 有五个主要组成部分。其中，*句法*和*解析*组件在将自然语言与其*句法结构*联系起来方面发挥着核心作用，然后才能理解其*语义*或*嵌入*（语用）含义 (Allen 1994; Eisenstein 2019)。这些组件构成了分析的第一层，用于确定句子或话语在逻辑上是否合理。换句话说，如果一个句子或话语包含句法错误，例如 *Jack buys (buys what?)*，它将是无意义的，使得无法进行*语义分析*。
 
 *句法*和*解析*是唯一有益的过程，可用于：
 
-1.  通过文字处理应用程序（如 Microsoft Word）检查语法。
-2.  在嘈杂环境中进行人类语音实时句法层面的语音识别。
+1. 通过文字处理应用程序（如 Microsoft Word）检查语法。
+2. 在嘈杂环境中进行人类语音实时句法层面的语音识别。
 
 它在高级自然语言处理应用中具有重要意义，例如机器翻译和问答聊天机器人系统。
 
-### 4.3 句子中的成分类型
+# 4.3 句子中的成分类型
 
-#### 4.3.1 什么是成分？
+## 4.3.1 什么是成分？
 
 *成分*被认为是语言的语言学组成部分 (Bender 2013; Brown and Miller 2020)。例如，组合成句子或话语的词或短语就是成分。它可以是一个词、语素、从句或短语。*解析*是一种句子分析，用于识别具有不同词性的主语或谓语，并将句子/话语解析成相应的成分，例如图4.3中有几种描述猫的方式。
 
@@ -1520,17 +1655,21 @@ Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: T
 一个单独的代词 *it* 可以替换已识别的成分。这是有意义的，因为它描述了那只长尾巴的乳白色猫在喵喵叫，*it is meowing*，或者给猫起个名字 *Coco*，例如：
 
 [4.13] *Coco is meowing* 或
+
 [4.14] *Coco with long tail is meowing*
 
 这意味着一个词或短语形式可以被一个简单的词元，或带有附加描述的复杂成分所替换：
 
 [4.15] *The milky cat with long tail is meowing in the late afternoon.*
+
 [4.16] *The milky cat with long tail is meowing the late afternoon while Jack is asleep.*
 
 成分也可以是一个*时间单位*，其用法变化而不是名词短语 (NP) 中的对象单位，它们在句法上是可接受的，但有些则不是：
 
 [4.17] *Jane wants to go to Greece <u>late this winter</u>.*
+
 [4.18] *<u>Late this winter</u> Jane wants to go to Greece.*
+
 [4.19] *Jane wants <u>late this winter</u> to go to Greece.*
 
 无论 *late this winter* 位于何处，它都是有意义的，因为它是一个描述特定时间的句法成分，但存在以下句法错误：
@@ -1542,6 +1681,7 @@ Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: T
 成分存在于每个句子、短语和分句中。换句话说，每个句子都是由这些元素组合成有意义的结构或话语（Bender 2013; Brown and Miller 2020）。常用的成分类型包括：(1) *名词短语*，(2) *动词短语*，和 (3) *介词短语*。例如：
 
 [4.23] *My cat Coco scratches the UPS courier on the table.*
+
 - 这些成分由名词短语（*my cat Coco*）、谓语和动词短语（*scratches the UPS courier on the table*）构成。
 
 ### 4.3.2.1 名词短语 (NP)
@@ -1564,31 +1704,57 @@ Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: T
 有九种常见的 VP 类型：
 
 1. 单一主要动词。
+
    [4.30] *Jack catches a deer.*
+
 2. 助动词 (to be) + 主要动词 -ing 形式
+
    当主要动词以 -ing 形式使用时，例如 *walking, talking*，它表达进行体，以显示动作是发生在过去、现在还是将来。
+
    [4.31] *Jack is singing.*
+
 3. 助动词 (have) + 主要动词（过去分词形式）。
+
    当动词 *to have*（即 have, has, had）与主要动词的过去分词形式连用时。
+
    [4.32] *Jack has broken the vase.*
+
 4. 情态动词 + 主要动词。
+
    当情态动词与主要动词结合使用时，它包含可能性、概率、能力、许可和义务等含义。情态动词的例子包括 *must, shall, will, should, would, can, could, may* 和 *might*。
+
    [4.33] *Jack will leave.*
+
 5. 助动词 (have + been) + 主要动词 (-ing 形式)。
+
    当同时表达进行体和完成体时，进行体来自 -ing 动词，完成体来自助动词 *have been*。
+
    [4.34] *Jack has been washing the car.*
+
 6. 助动词 (to be) + 主要动词（过去分词形式）。
+
    当动词 *to be* 与主要动词的过去分词形式结合以表达被动语态时。被动语态用于表示一个动作发生在句子的主语上，而不是主语执行该动作。
+
    [4.35] *The lunch was served.*
+
 7. 否定和疑问动词短语。
+
    当句子具有否定或疑问性质时，VP 会被分开。
+
    [4.36] *Jack is not answering the exam questions.*
+
 8. 强调动词短语。
+
    使用助动词，例如 *do, does, did* 来强调句子。
+
    [4.37] *Jack did enjoy the vacation.*
+
 9. 复合 VP。
+
    当它由其他 VP 或 NP 组成时。
+
    [4.38] *My cat Coco scratches the UPS courier on the table.*
+
    – *scratch* 是 VP 中的主要动词，描述发生在宾语 *UPS courier* 上的动作/事件，*on the table* 是辅助信息，用于进一步解释该事件。有无它句子都通顺。它包括 *scratch* VP + *UPS courier* NP + *on the table* PP。
 
 ## 4.3.3 简单成分的复杂性
@@ -1596,22 +1762,35 @@ Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: T
 单词成分是第 3 章讨论的词性 (POS)，其中单词成分的类型根据标签集的大小而变化。此外，还有几个复杂的设计考虑：
 
 [4.39] *Jane bought the big red handbag* ☑ vs.
+
 [4.40] *Jane bought the red big handbag* ☒
 
 尽管从语法上看，两个词性（如将 “red” 放在 “big” 之前）可能是正确的，但这种排列可能导致语法错误。此外，可能存在不完整的简单成分类型。
 
 [4.41] *The cat with a long tail meowing a collar.* ☒
+
 – 尽管 NP 是正确的，但句子没有意义，*collar* 是一个不正确的描述。
+
 [4.42] *Jane imagined a cat with a long tail.* ☑
+
 [4.43] *Jane decided to go.* ☑
+
 – 两者在语法结构上无需进一步描述都有意义。
+
 [4.44] *Jane decided a cat with a long tail.* ☒
+
 – 在语法正确性上再次没有意义。
+
 [4.45] *Jane decided a cat with a long tail should be her next pet.* ☑
+
 – 语法正确，尽管句子结构略显复杂。
+
 [4.46] *Jane gave Lily some food.* ☑
+
 – 语法正确，尽管大多数时候它描述的是食物。
+
 [4.47] *Jane decided Lily some food.* ☒
+
 – 尽管语法结构相同，但它们有不同的设计来进一步描述食物类型和目的。
 
 ## 4.3.4 动词短语的次分类
@@ -1619,16 +1798,27 @@ Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: T
 在动词短语 (VP) 中，对动词进行分类存在一种普遍的模式或结构。次分类反映了词汇项（通常是动词）在语言学中识别与其共现的句法论元的存在和类型的能力（Brown and Miller 2020; Gorrell 2006）。虽然传统英语语法将动词分为及物和不及物次分类，但现代英语语法识别出超过 100 种次分类。次分类框架可以被视为一组从基本形式生成句法规则的规则。表 4.1 说明了五种主要的框架规则。
 
 1. 以单个动词为成员的 VP
+
    [4.48] *He talks.* (VP → VB)
+
    [4.49] *I laugh.* (VP → VB)
+
 2. 动词短语需要一个名词短语 (NP) 作为限定语 (VS)——不及物动词
+
    [4.50] *He finds a clue.* (VP → VB + NP)
+
 3. 动词短语需要一个名词短语 (NP) 作为限定语 (VS) 和一个名词短语 (NP) 作为补足语 (VC)——直接及物动词
+
    [4.51] *She sees Jack.* (VP → VB + NP)
+
    [4.52] *Please show me the map.* (VP → VB + NP + NP)
+
 4. 动词短语需要一个名词短语 (NP) 作为限定语 (VS) 和一个以 *on* 为中心的介词短语 (PP) 作为补足语 (VC)——支配 *on* 的间接及物动词：
+
    [4.53] *This ingredient can make six muffins depending on size* (VP → VB + PP + NP)
+
 5. 动词短语需要一个名词短语 (NP) 作为限定语 (VS)，一个名词短语 (NP) 作为补足语 (VC)，以及一个以 *to* 为中心的介词短语 (PP) 作为补足语 (VC)——双及物动词：
+
    [4.54] *Do you mean that I need to attend the exam?* (VP-VB + S)
 
 **表 4.1 VP 句法中具有不同次分类框架的动词示例**
@@ -1659,12 +1849,17 @@ Padro, L. and Marquez, L. (1998). On the evaluation and comparison of taggers: T
 - 2. 提供额外信息，例如带有框架和句法规则的次范畴化。
 
 对于动词，词法涉及多种次范畴化类型，例如 *think* 与 *laugh*。
+
 对于形容词：
+
 [4.55] *Jack is angry with Sophia* 与 [4.56] *Jack is angry at Sophia*。
+
 [4.57] *Jack is mad at Sophia* 与 [4.58] *Jack is mad with Sophia*。
 
 存在模式和规则。[4.55] 和 [4.56] 都是正确的，但对于动词 *mad*，[4.57] 是正确的，而 [4.58] 是错误的，这意味着次范畴化对于某些模式是可接受的，而不仅仅基于句法。
+
 对于名词：[4.59] *Janet has a passion for classical music* 与 [4.60] *Janet has an interest in classical music*。
+
 它们具有不同的句法规则模式。
 
 ## 4.3.6 语法规则中的递归
@@ -1679,110 +1874,118 @@ NP → NP S [4.64] *The boy who come early today won the game*.
 PP → prep NP [4.65] *The cupcake with sprinkles is yours*.
 ```
 
-## 4.4 上下文无关文法 (CFG)
+# 4.4 上下文无关文法 (CFG)
 
-### 4.4.1 什么是上下文无关语言 (CFL)？
+## 4.4.1 什么是上下文无关语言 (CFL)？
 
-上下文无关语言 (CFL) 是由上下文无关文法 (CFG) 生成的正则语言 (RL) 的超集，这意味着每个 RL 都是 CFL，但并非所有 CFL 都是 RL (Eisenstein 2019; Jurafsky et al. 1999)。简而言之，CFL 是：
 
-- 1. 作为语言模型超集的递归可枚举语言。
-- 2. 上下文敏感语言，是递归可枚举语言的子集。
-- 3. 上下文敏感语言的子集。
 
-人类语言的四个层次如图 4.4 所示。所有上下文无关语言 (CFL) 的集合与下推自动机接受的语言集合相同，而正则语言 (RL) 构成 CFL 的子集。如果输入语言通过计算模型并最终处于可接受的最终状态，则该语言被该模型接受。大多数由上下文无关文法 (CFG) 生成的算术表达式都是 CFL。
+上下文无关语言（`CFL`）是由上下文无关文法（`CFG`）生成的正则语言（`RL`）的超集，这意味着每个 `RL` 都是 `CFL`，但并非所有 `CFL` 都是 `RL`（Eisenstein 2019; Jurafsky et al. 1999）。简而言之，`CFL` 是：
 
-CFL 在特定运算下是封闭的，这意味着对 CFL 应用这些运算会得到另一个 CFL。这些运算包括并集、连接、克莱尼闭包、替换、前缀、循环、反转、商、与 RL 的交集、与 RL 的差集以及同态。CFL 和 CFG 在自然语言处理以及计算机科学和语言学中的计算机语言设计中都扮演着重要角色。
+- 作为语言模型超集的递归可枚举语言。
+- 上下文敏感语言，是递归可枚举语言的子集。
+- 上下文敏感语言的子集。
 
-### 4.4.2 什么是上下文无关文法 (CFG)？
+人类语言的四个层次如图 4.4 所示。所有上下文无关语言（`CFL`）的集合与下推自动机接受的语言集合相同，而正则语言（`RL`）构成 `CFL` 的子集。如果输入语言通过计算模型并最终处于可接受的最终状态，则该语言被该模型接受。大多数由上下文无关文法（`CFG`）生成的算术表达式都是 `CFL`。
 
-CFG 是将 CFL 描述为一组用于生成字符串模式的递归规则，因为语法中产生式规则的应用是上下文无关的，这意味着它们不依赖于规则中的其他符号 (Bender 2013; Brown and Miller 2020)。
+`CFL` 在特定运算下是封闭的，这意味着对 `CFL` 应用这些运算会得到另一个 `CFL`。这些运算包括并集、连接、克莱尼闭包、替换、前缀、循环、反转、商、与 `RL` 的交集、与 `RL` 的差集以及同态。`CFL` 和 `CFG` 在自然语言处理以及计算机科学和语言学中的计算机语言设计中都扮演着重要角色。
 
-CFG 通常应用于语言学家和编译器设计中，以描述编程语言和可以自动创建的解析器。
+### 4.4.2 什么是上下文无关文法（CFG）？
+
+`CFG` 是将 `CFL` 描述为一组用于生成字符串模式的递归规则，因为语法中产生式规则的应用是上下文无关的，这意味着它们不依赖于规则中的其他符号（Bender 2013; Brown and Miller 2020）。
+
+`CFG` 通常应用于语言学家和编译器设计中，以描述编程语言和可以自动创建的解析器。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_98_0.png)
 
 ### 4.4.3 CFG 的主要组成部分
 
-CFG 由四个主要组成部分构成 (Bender 2013; Jurafsky et al. 1999)：
+`CFG` 由四个主要组成部分构成（Bender 2013; Jurafsky et al. 1999）：
 
-- 1. 一组非终结符 N，它们是终结符模式的占位符，由非终结符创建。这些符号通常位于产生式规则 (P) 的左侧 (LHS)。由 CFG 生成的字符串通常仅由非终结符中的符号组成。
-- 2. 一组终结符 Σ（与 N 不相交），它们是语法生成的字符串中出现的字符。终结符通常仅位于产生式规则 (P) 的右侧 (RHS)。
-- 3. 一组产生式规则 P：A → α，其中 A 是非终结符，α 是来自无限字符串集 (Σ ∪ N) 的符号串。
-- 4. 指定的起始符号 S 是句子/话语的起始符号。
+- 一组非终结符 `N`，它们是终结符模式的占位符，由非终结符创建。这些符号通常位于产生式规则（`P`）的左侧（`LHS`）。由 `CFG` 生成的字符串通常仅由非终结符中的符号组成。
+- 一组终结符 `Σ`（与 `N` 不相交），它们是语法生成的字符串中出现的字符。终结符通常仅位于产生式规则（`P`）的右侧（`RHS`）。
+- 一组产生式规则 `P`：`A → α`，其中 `A` 是非终结符，`α` 是来自无限字符串集（`Σ ∪ N`）的符号串。
+- 指定的起始符号 `S` 是句子/话语的起始符号。
 
-Σ 是词性集合，N 是成分类型集合，即第 3 章和前一节中分别提到的 NP、VP 和 PP。
+`Σ` 是词性集合，`N` 是成分类型集合，即第 3 章和前一节中分别提到的 `NP`、`VP` 和 `PP`。
 
 ### 4.4.4 使用 CFG 进行推导
 
-CFG 的标准公式如下：
-假设由文法 G 生成的 L_G 是由终结符组成的字符串集合，它从 S 生成：
+`CFG` 的标准公式如下：
 
-L_G = {w | w 在 Σ* 中且 S ⇒ w} (4.1)
+假设由文法 `G` 生成的 `L_G` 是由终结符组成的字符串集合，它从 `S` 生成：
 
-令 Σ 为词性集合，则 (4.1) 中的 CFG 可以创建如下文法：
+`L_G = {w | w 在 Σ* 中且 S ⇒ w}` (4.1)
 
-N V det N (4.2)
+令 `Σ` 为词性集合，则 (4.1) 中的 `CFG` 可以创建如下文法：
 
-CFG 的定义如下：
+`N V det N` (4.2)
 
-L_G = {s | w 在 Σ* 中且 S ⇒ w，并且 s 可以通过根据词法许可的规则将词替换为词性从 w 推导出来} (4.3)
+`CFG` 的定义如下：
+
+`L_G = {s | w 在 Σ* 中且 S ⇒ w，并且 s 可以通过根据词法许可的规则将词替换为词性从 w 推导出来}` (4.3)
 
 基于此定义，可以生成许多如下格式的产生式：
 
-S → NP VP (4.4)
+`S → NP VP` (4.4)
 
-公式 4.4 是最基本的语法规则，其中句子由 NP 和 VP 生成，VP 可以进一步递归分解，如图 4.5 所示。
-它显示了 CFG 规则及其对应的句子/话语 [4.66] *Jane plays the piano* 的句法分析树。这个句子/话语中有四个标记，形成了由 NP 和 VP 生成的定义良好的句法结构。NP 可以指定为一个指向标记 *Jane* 的名称，而对于 VP，则分解为一个动词或 NP，如图 4.5 左上角所示的四个产生式规则。在这种情况下，动词指向 *plays*，NP 可以分解为一个限定词和一个名词，分别指向 *the* 和 *piano*。
+公式 4.4 是最基本的语法规则，其中句子由 `NP` 和 `VP` 生成，`VP` 可以进一步递归分解，如图 4.5 所示。
+
+它显示了 `CFG` 规则及其对应的句子/话语 [4.66] *Jane plays the piano* 的句法分析树。这个句子/话语中有四个标记，形成了由 `NP` 和 `VP` 生成的定义良好的句法结构。`NP` 可以指定为一个指向标记 *Jane* 的名称，而对于 `VP`，则分解为一个动词或 `NP`，如图 4.5 左上角所示的四个产生式规则。在这种情况下，动词指向 *plays*，`NP` 可以分解为一个限定词和一个名词，分别指向 *the* 和 *piano*。
 
 ## 4.5 CFG 解析
 
-CFG 解析有三个层次：(1) 形态学，(2) 音系学，和 (3) 句法学 (Grune and Jacob 2007; Jurafsky et al. 1999)。
+`CFG` 解析有三个层次：(1) 形态学，(2) 音系学，和 (3) 句法学（Grune and Jacob 2007; Jurafsky et al. 1999）。
 
 ### 4.5.1 形态学解析
 
-*形态学解析*是确定正在构建的单词的语素的初始层次。例如，形态学解析器可以揭示单词 *mice* 是名词词干 *mouse* 的复数形式，而 *cats* 是名词词干 *cat* 的复数形式。给定字符串 *cats* 作为输入，形态学解析器会将 *cats* 解释为 *cat* N PL。通过使用 FSA（有限状态自动机）、FST（有限状态转换器），形态学解析器可以输出它们的词干和修饰符。
+*形态学解析*是确定正在构建的单词的语素的初始层次。例如，形态学解析器可以揭示单词 *mice* 是名词词干 *mouse* 的复数形式，而 *cats* 是名词词干 *cat* 的复数形式。给定字符串 *cats* 作为输入，形态学解析器会将 *cats* 解释为 *cat* `N PL`。通过使用 `FSA`（有限状态自动机）、`FST`（有限状态转换器），形态学解析器可以输出它们的词干和修饰符。
 
-最初，FST 是通过对词源（例如带有修饰符标记的完整词典）进行算法解析生成的，但随着机器学习和人工神经网络的进步，可以通过循环神经网络和训练语料库来实现。
+最初，`FST` 是通过对词源（例如带有修饰符标记的完整词典）进行算法解析生成的，但随着机器学习和人工神经网络的进步，可以通过循环神经网络和训练语料库来实现。
 
 ### 4.5.2 音系学解析
 
-*音系学解析*是第二层次，使用语言的声音，即音素来处理句子或话语 (Wagner and Torgesen 1987)。
+*音系学解析*是第二层次，使用语言的声音，即音素来处理句子或话语（Wagner and Torgesen 1987）。
+
 音系学处理包括 (1) *意识*，(2) *工作记忆*，和 (3) *音系检索*。这三个组成部分对于言语产生和书面语言技能的发展都很重要。因此，有必要观察有音系学处理困难的儿童的口语和书面语言发展。
+
 音系学解析是将声音解释为单词和短语以生成解析器。
 
 ### 4.5.3 句法解析
 
-*句法解析*是第三层次，用于识别句子的相关成分和正确的语法。抽象意义表示被分配以定义语言的合法字符串，如 CFG，而不识别结构。
+*句法解析*是第三层次，用于识别句子的相关成分和正确的语法。抽象意义表示被分配以定义语言的合法字符串，如 `CFG`，而不识别结构。
+
 解析算法被应用于分析语言中的句子或话语，并为其分配适当的句法结构。*句法分析树*对于研究语法、语义分析、机器翻译、语音识别和自然语言处理中的问答聊天机器人很有用。
 
 ### 4.5.4 解析作为一种树搜索
 
-*句法解析*可以被视为在句法分析树集合中进行搜索，其主要目的是通过 FSA 系统结构中的自动化来识别正确的路径和空间。
-CFG 是在所有可能选项中确定正确句法分析树的过程。如果存在多个可能的*句法分析树*，则将应用*随机方法*（或其他机器学习方法）来定位一个可能的树。换句话说，这是一个识别由语法规则定义的搜索空间的过程，以便它们的约束可以作为输入来执行自动解析和研究语法。
+*句法解析*可以被视为在句法分析树集合中进行搜索，其主要目的是通过 `FSA` 系统结构中的自动化来识别正确的路径和空间。
+
+`CFG` 是在所有可能选项中确定正确句法分析树的过程。如果存在多个可能的*句法分析树*，则将应用*随机方法*（或其他机器学习方法）来定位一个可能的树。换句话说，这是一个识别由语法规则定义的搜索空间的过程，以便它们的约束可以作为输入来执行自动解析和研究语法。
 
 ## 4.5.5 英语片段的上下文无关文法
 
-英语语法和词汇的简化领域被应用于以表4.2所示的乐器为例来揭示上下文无关文法规则。它包含来自多个类别的产生式规则，如 S → NP VP、S → Aux NP VP、S → VP，以及 NP、Nom 和 VP 的产生式规则，其组成部分包括 Det、N、V、Prep 和 PropN。
+英语语法和词汇的简化领域被应用于以表4.2所示的乐器为例来揭示上下文无关文法规则。它包含来自多个类别的产生式规则，如 `S → NP VP`、`S → Aux NP VP`、`S → VP`，以及 `NP`、`Nom` 和 `VP` 的产生式规则，其组成部分包括 `Det`、`N`、`V`、`Prep` 和 `PropN`。
 
 ## 4.5.6 先前上下文无关文法中“弹钢琴”的句法分析树
 
-句子/话语 [4.67] *play the piano* 的句法分析树如图4.6所示。它有三个词元：*play*（动词）、*the*（限定词）和 *piano*（名词），用于从顶层节点 S 构建句法分析树以生成 VP，VP 生成动词和 NP，NP 分解为 Det Nom，Nom 生成名词。
+句子/话语 [4.67] *play the piano* 的句法分析树如图4.6所示。它有三个词元：*play*（动词）、*the*（限定词）和 *piano*（名词），用于从顶层节点 `S` 构建句法分析树以生成 `VP`，`VP` 生成动词和 `NP`，`NP` 分解为 `Det Nom`，`Nom` 生成名词。
 
 ## 4.5.7 自顶向下分析器
 
-构建句法分析树有（1）*自顶向下*和（2）*自底向上分析器*两种方法。*自顶向下分析器*从*根节点* S 向下构建到*叶节点*（句子或话语中的词）。第一步是识别所有根节点为 S 的树，下一步是根据给定的产生式规则扩展这些树中的所有成分。整个过程逐层进行，直到句法分析树达到叶节点，即句子/话语的词性标注词元。对于无法匹配叶节点的候选句法分析树，即词性标注词元不匹配的树，将被丢弃并视为失败的句法分析树。图4.7展示了应用*自顶向下分析器*构建所有可能句法分析树的前三层。
+构建句法分析树有（1）*自顶向下*和（2）*自底向上分析器*两种方法。*自顶向下分析器*从*根节点* `S` 向下构建到*叶节点*（句子或话语中的词）。第一步是识别所有根节点为 `S` 的树，下一步是根据给定的产生式规则扩展这些树中的所有成分。整个过程逐层进行，直到句法分析树达到叶节点，即句子/话语的词性标注词元。对于无法匹配叶节点的候选句法分析树，即词性标注词元不匹配的树，将被丢弃并视为失败的句法分析树。图4.7展示了应用*自顶向下分析器*构建所有可能句法分析树的前三层。
 
-它表明句法分析树的构建从带有 S 标签（根节点）的基础层开始。第二层生成了一个额外的层，包含三种可能的产生式规则：S → NP & VP、S → Aux & NP & VP 和 S → VP。第三层比较复杂，因为它分解成了三层：S → NP & VP 是第一种变体，分解为 Det 和 Nom。NP 是第二种变体，分解为 PropN。需要注意的是，为了演示目的，左侧（LHS）是扩展部分，但左侧和右侧（RHS）都需要扩展。S → Aux & NP & VP 是第二种变体，其中 NP 分解为 Det & Nom，另一个 NP 分解为 PropN。前四个句法分析树中的 VP 分解未显示，因为它们都未能匹配叶节点，只有第五种情况正确形成了完整的 *play the piano* 句法分析树。
+它表明句法分析树的构建从带有 `S` 标签（根节点）的基础层开始。第二层生成了一个额外的层，包含三种可能的产生式规则：`S → NP & VP`、`S → Aux & NP & VP` 和 `S → VP`。第三层比较复杂，因为它分解成了三层：`S → NP & VP` 是第一种变体，分解为 `Det` 和 `Nom`。`NP` 是第二种变体，分解为 `PropN`。需要注意的是，为了演示目的，左侧（`LHS`）是扩展部分，但左侧和右侧（`RHS`）都需要扩展。`S → Aux & NP & VP` 是第二种变体，其中 `NP` 分解为 `Det & Nom`，另一个 `NP` 分解为 `PropN`。前四个句法分析树中的 `VP` 分解未显示，因为它们都未能匹配叶节点，只有第五种情况正确形成了完整的 *play the piano* 句法分析树。
 
-表4.3展示了 CFG 在终结符和非终结符上自顶向下方法的规则。它显示规则3是第一个应用的规则，规则2用于将 VP 分解为 V NP，V 分解 *play*，然后 NP 分解为 Det 和 Nom，规则4和规则5是 Det 指向 *the*，规则6 Nom 指向 *an*，最终规则指向结束，规则7指向 *piano*。这将完成自顶向下方法的解析，第五个句法分析树最终成为有效解。读者可以应用这七个步骤来完成第五种情况的句法分析树构建作为练习。
+表4.3展示了 `CFG` 在终结符和非终结符上自顶向下方法的规则。它显示规则3是第一个应用的规则，规则2用于将 `VP` 分解为 `V NP`，`V` 分解 *play*，然后 `NP` 分解为 `Det` 和 `Nom`，规则4和规则5是 `Det` 指向 *the*，规则6 `Nom` 指向 *an*，最终规则指向结束，规则7指向 *piano*。这将完成自顶向下方法的解析，第五个句法分析树最终成为有效解。读者可以应用这七个步骤来完成第五种情况的句法分析树构建作为练习。
 
 ## 4.5.8 自底向上分析器
 
-另一方面，*自底向上分析器*从句子/话语的词元开始，通过应用相同的产生式规则集向上构建分析树，并尝试从产生式规则的右侧（RHS）反向生成。在示例 [4.67] *play the piano* 中，有两种开始变体，其中单词 *play* 可以被视为名词（N）或动词（V）。因此，有两种选择：一种是将 *play the piano* 视为 N Det，另一种是 V Det N。由于这种方法无法指明哪个是正确选项，因此解析操作将继续增长，直到它们能够到达根节点 S，如果它们无法匹配根节点，这些树将被丢弃。
+另一方面，*自底向上分析器*从句子/话语的词元开始，通过应用相同的产生式规则集向上构建分析树，并尝试从产生式规则的右侧（`RHS`）反向生成。在示例 [4.67] *play the piano* 中，有两种开始变体，其中单词 *play* 可以被视为名词（`N`）或动词（`V`）。因此，有两种选择：一种是将 *play the piano* 视为 `N Det`，另一种是 `V Det N`。由于这种方法无法指明哪个是正确选项，因此解析操作将继续增长，直到它们能够到达根节点 `S`，如果它们无法匹配根节点，这些树将被丢弃。
 
-图4.8展示了使用*自底向上方法*构建句法分析树的前三层扩展。因此，在这种情况下，*play the piano* 有两种变体，play 是 N 或 V。从基础层开始，有两个部分，一个是将 *play* 视为 N，另一个视为 V。因此，在第二层，进一步扩展指向 *play* 的线，并尝试在第一种情况下将指向 play 的 N 扩展为 N。在第二种情况下，进一步扩展第二层指向 Nom 的 N。在第三层，第二种情况进一步扩展为两个选项，一个是 Nom → V，另一个是 VP → V & NP，NP → Det & Nom，进一步向上到 S → VP 以完成整个解析，其中另外两个句法分析树选项以无效解析结束，如图4.8所示。
+图4.8展示了使用*自底向上方法*构建句法分析树的前三层扩展。因此，在这种情况下，*play the piano* 有两种变体，play 是 `N` 或 `V`。从基础层开始，有两个部分，一个是将 *play* 视为 `N`，另一个视为 `V`。因此，在第二层，进一步扩展指向 *play* 的线，并尝试在第一种情况下将指向 play 的 `N` 扩展为 `N`。在第二种情况下，进一步扩展第二层指向 `Nom` 的 `N`。在第三层，第二种情况进一步扩展为两个选项，一个是 `Nom → V`，另一个是 `VP → V & NP`，`NP → Det & Nom`，进一步向上到 `S → VP` 以完成整个解析，其中另外两个句法分析树选项以无效解析结束，如图4.8所示。
 
-表4.4展示了应用自底向上方法解析的终结符和非终结符节点的 CFG 规则。同样，它包含七个步骤。规则1是 V 指向 *play*，规则2是 Det 指向 *the*，规则3是 N 指向 *piano*，规则4是 Nom 指向 N，规则5是 NP 指向 Det & Nom，规则6是 VP 指向 NP，规则7是 S 指向 VP 以完成整个句法分析树，直到它最终匹配根/源节点 S。
+表4.4展示了应用自底向上方法解析的终结符和非终结符节点的 `CFG` 规则。同样，它包含七个步骤。规则1是 `V` 指向 *play*，规则2是 `Det` 指向 *the*，规则3是 `N` 指向 *piano*，规则4是 `Nom` 指向 `N`，规则5是 `NP` 指向 `Det & Nom`，规则6是 `VP` 指向 `NP`，规则7是 `S` 指向 `VP` 以完成整个句法分析树，直到它最终匹配根/源节点 `S`。
 
 ## 4.5.9 解析控制
 
@@ -1794,11 +1997,11 @@ CFG 是在所有可能选项中确定正确句法分析树的过程。如果存�
 
 **优点**
 
-由于它从根/源节点 S 开始，除非句子有语法错误，否则它总能生成正确的句法分析树。换句话说，它永远不会探索那些不会以根/源节点 S 结束的解析，这意味着它总能找到解决方案。
+由于它从根/源节点 `S` 开始，除非句子有语法错误，否则它总能生成正确的句法分析树。换句话说，它永远不会探索那些不会以根/源节点 `S` 结束的解析，这意味着它总能找到解决方案。
 
 **缺点**
 
-这种方法在从一开始解析时就不考虑最终的词/词元标签，它会浪费大量时间生成可能与正确结果完全无关的树。*Play* 应该解析为 V 而不是 N，如图4.7所示，这种方法显示所有第一和第四部分使用 *play* 作为 N 的句法分析树都是无效的，浪费了时间在句法分析树生成上。
+这种方法在从一开始解析时就不考虑最终的词/词元标签，它会浪费大量时间生成可能与正确结果完全无关的树。*Play* 应该解析为 `V` 而不是 `N`，如图4.7所示，这种方法显示所有第一和第四部分使用 *play* 作为 `N` 的句法分析树都是无效的，浪费了时间在句法分析树生成上。
 
 ### 4.5.10.2 自底向上解析方法
 
@@ -1808,61 +2011,64 @@ CFG 是在所有可能选项中确定正确句法分析树的过程。如果存�
 
 **缺点**
 
-这种方法可能经常以无法匹配根节点 S 以完成句法分析树的断裂树结束，因为它从叶节点而不是根/源节点 S 开始。这是有道理的，因为尽管有许多方法可以匹配产生式规则，但大多数句法分析树的变体在语法上是不正确的，因此它们无法匹配根/源节点 S。图4.8中的所有句法分析树都显示，除了最后一个（也是正确的那个），其他都以断裂树结束，未能再次匹配根/源节点 S，浪费了时间在句法分析树生成上。
+这种方法可能经常以无法匹配根节点 `S` 以完成句法分析树的断裂树结束，因为它从叶节点而不是根/源节点 `S` 开始。这是有道理的，因为尽管有许多方法可以匹配产生式规则，但大多数句法分析树的变体在语法上是不正确的，因此它们无法匹配根/源节点 `S`。图4.8中的所有句法分析树都显示，除了最后一个（也是正确的那个），其他都以断裂树结束，未能再次匹配根/源节点 `S`，浪费了时间在句法分析树生成上。
 
 让我们看看词汇化和概率解析作为替代方案。
 
 表4.2 英语语法和词汇的简化示例
 
-| S → NP VP | VP → V |
-| S → Aux NP VP | Det → this \| that \| the \| a |
-| S → VP | N → play \| piano \| guitar \| flute |
-| NP → Det Nom | V → play \| include \| prefer |
-| NP → PropN | Aux → does, do |
-| Nom → N Nom | Prep → on \| from \| to |
-| Nom → N | PropN → Germany \| Italy \| Yamaha |
-| Nom → Nom PP | |
-| VP → V NP | |
+| `S → NP VP` | `VP → V` |
+| --- | --- |
+| `S → Aux NP VP` | `Det → this \| that \| the \| a` |
+| `S → VP` | `N → play \| piano \| guitar \| flute` |
+| `NP → Det Nom` | `V → play \| include \| prefer` |
+| `NP → PropN` | `Aux → does, do` |
+| `Nom → N Nom` | `Prep → on \| from \| to` |
+| `Nom → N` | `PropN → Germany \| Italy \| Yamaha` |
+| `Nom → Nom PP` | |
+| `VP → V NP` | |
 
 图4.6 简单句子“弹钢琴”的句法分析树
 
 ![](img/88d4660cb765070eb78d07634d6263a6_103_0.png)
 
-基础层：S
+基础层：`S`
 
-第二层：S -> NP VP, S -> Aux NP VP, S -> VP
+第二层：`S -> NP VP`, `S -> Aux NP VP`, `S -> VP`
 
-第三层：S -> NP VP, S -> NP VP, S -> Aux NP VP, S -> Aux NP VP, S -> VP, S -> VP
+第三层：`S -> NP VP`, `S -> NP VP`, `S -> Aux NP VP`, `S -> Aux NP VP`, `S -> VP`, `S -> VP`
 
 图4.7 使用自顶向下方法构建句法分析树的三层扩展
 
-表4.3 使用自顶向下方法解析的 CFG 规则和终结符/非终结符节点
+表4.3 使用自顶向下方法解析的 `CFG` 规则和终结符/非终结符节点
 
-| S → NP VP | VP → V |
-| S → Aux NP VP | Det → this \| that \| the (5) \| a |
-| S → VP (1) | N → play \| piano (7) \| guitar \| flute |
-| NP → Det Nom (4) | V → play (3) \| include \| prefer |
-| NP → PropN | Aux → does, do |
-| Nom → N Nom | Prep → on \| from \| to |
-| Nom → N (6) | PropN → Germany \| Italy \| Yamaha |
-| Nom → Nom PP | |
-| VP → V NP (2) | |
+| `S → NP VP` | `VP → V` |
+| --- | --- |
+| `S → Aux NP VP` | `Det → this \| that \| the (5) \| a` |
+| `S → VP (1)` | `N → play \| piano (7) \| guitar \| flute` |
+| `NP → Det Nom (4)` | `V → play (3) \| include \| prefer` |
+| `NP → PropN` | `Aux → does, do` |
+| `Nom → N Nom` | `Prep → on \| from \| to` |
+| `Nom → N (6)` | `PropN → Germany \| Italy \| Yamaha` |
+| `Nom → Nom PP` | |
+| `VP → V NP (2)` | |
 
 ![](img/88d4660cb765070eb78d07634d6263a6_105_0.png)
 
 图4.8 使用自底向上方法构建句法分析树的三层扩展
 
-表4.4 使用自底向上方法解析的 CFG 规则和终结符/非终结符节点
+表4.4 使用自底向上方法解析的 `CFG` 规则和终结符/非终结符节点
 
-| S → NP VP | VP → V |
-| S → Aux NP VP | Det → this \| that \| the (2) \| a |
-| S → VP (7) | N → play \| piano (3) \| guitar \| flute |
-| NP → Det Nom (5) | V → play (1) \| include \| prefer |
-| NP → PropN | Aux → does, do |
-| Nom → N Nom | Prep → on \| from \| to |
-| Nom → N (4) | PropN → Germany \| Italy \| Yamaha |
-| Nom → Nom PP | |
-| VP → V NP (6) | |
+| `S → NP VP` | `VP → V` |
+| --- | --- |
+| `S → Aux NP VP` | `Det → this \| that \| the (2) \| a` |
+| `S → VP (7)` | `N → play \| piano (3) \| guitar \| flute` |
+| `NP → Det Nom (5)` | `V → play (1) \| include \| prefer` |
+| `NP → PropN` | `Aux → does, do` |
+| `Nom → N Nom` | `Prep → on \| from \| to` |
+| `Nom → N (4)` | `PropN → Germany \| Italy \| Yamaha` |
+| `Nom → Nom PP` | |
+| `VP → V NP (6)` | |
 
 ## 4.6 词汇与概率句法分析
 
@@ -1871,36 +2077,57 @@ CFG 是在所有可能选项中确定正确句法分析树的过程。如果存�
 使用概率句法分析有两个原因（Eisenstein 2019; Jurafsky et al. 1999）：（1）解决歧义问题，以及（2）语音识别中的词语预测。例如：
 
 [4.68] *I saw Jane with the telescope.*（是简拿着望远镜，还是我用望远镜看到了简？）
+
 [4.69] *I saw the Great Pyramid flying over Giza plateau* 对比
+
 [4.70] *I saw UFO flying over Giza plateau*
 
-尽管两种情况都存在语用问题，其中[4.69]是不正确的，因为大金字塔是不可移动的建筑。这可以通过从大型语料库和知识库（KB）中进行概率句法分析来解决，以识别特定术语或成分被正确使用的频率，而无需进行语用分析。
+尽管两种情况都存在语用问题，其中[4.69]是不正确的，因为大金字塔是不可移动的建筑。这可以通过从大型语料库和知识库（`KB`）中进行概率句法分析来解决，以识别特定术语或成分被正确使用的频率，而无需进行语用分析。
 
 例如，在语音识别中：
 
 [4.71] *Jack has to go* 对比
+
 [4.72] *Jack half to go* 对比
+
 [4.73] *If way thought Jack wood go*
 
-注意：当在第2章关于N-gram语言模型中分析N-gram概率时，*I have*、*I should*、*I would*的用法以及来自《福尔摩斯历险记》的二元组概率，它们为人们指明了更可能且更频繁使用的方向，而不是理解其确切的语义或语用意义。因此，这种概率方法也可以应用于句法分析。
+注意：当在第2章关于 `N-gram` 语言模型中分析 `N-gram` 概率时，*I have*、*I should*、*I would* 的用法以及来自《福尔摩斯历险记》的二元组概率，它们为人们指明了更可能且更频繁使用的方向，而不是理解其确切的语义或语用意义。因此，这种概率方法也可以应用于句法分析。
 
 ### 4.6.2 句法分析中的语义
 
 以下示例展示了语义（Bunt et al. 2013; Goddard 1998）如何影响/决定句子/话语在句法分析中的有效性：
 
 [4.74] *Jack drew one card from a desk* [?] 对比
+
 [4.75] *Jack drew one card from a deck.*
+
 注意：*drew* → *deck* 显然是一个语义问题。
+
 [4.76] *I saw the Great Pyramid flying over Giza plateau.* [?] 对比
+
 [4.77] *I saw a UFO flying over Giza plateau.*
+
 注意：可移动与不可移动的物体。
+
 [4.78] *The workers dumped sacks into a pin.* [?] 对比
+
 [4.79] *The workers dumped sacks into a bin.*
+
 注意：*dump* 寻找一个处所补语。
+
 [4.80] *Tom hit the ball with the pen.* [?] 对比
+
+
+
+# 4.81 至 4.83 示例与歧义分析
+
 [4.81] *Tom hit the ball with the bat.*
+
 注意：哪个物体可以用来击打球？
+
 [4.82] *Visiting relatives can be boring.* [?] 对比
+
 [4.83] *Visiting museums can be boring.*
 
 注意：拜访亲戚确实存在歧义。参观博物馆则很明确，因为只有有生命的实体才能参观。在有足够数据的情况下，换句话说，足够大的语料库、数据库或对话数据库可以在许多情况下解决歧义问题，从而得出具有语义的正确句法。
@@ -1909,68 +2136,78 @@ CFG 是在所有可能选项中确定正确句法分析树的过程。如果存�
 
 一种现代方法是忽略意义，仅基于知识库和语料库。如果一个语料库包含足够的句子和知识，那么关于意义的事实就会从观察到的句子本身的概率中显现出来。之所以说它是现代的，是因为构建世界模型比早期研究者意识到的要困难得多，但有巨大的文本语料库可以构建有用的统计数据。于是，词汇与概率句法分析方法应运而生。
 
-### 4.6.3 什么是PCFG？
+## 4.6.3 什么是PCFG？
 
 概率上下文无关文法（PCFG）是一种上下文无关文法，它将其每条产生式规则与一个概率相关联。它为测试创建与传统CFG相同的句法分析树集合，但为每个分析树分配一个概率值。换句话说，由PCFG生成的分析树的概率是其规则概率的乘积。
 
 PCFG产生式规则的一般格式为：
 
+```
 $A \rightarrow \beta [p]$
+```
 
 另一种解释方式是：
 
+```
 $P(A \rightarrow \beta | A)$
+```
 
-注意：所有以A为左部（LHS）的规则概率之和必须为1。
+注意：所有以`A`为左部（LHS）的规则概率之和必须为1。
+
 PCFG扩展了CFG，就像马尔可夫模型扩展正则文法一样。每条产生式规则都被赋予一个概率。一个分析树的概率是该推导中所用产生式概率的乘积。这些概率可以被视为模型的参数，对于大型NLP问题，通过机器学习方法学习这些参数是很方便的。概率文法的有效性受其训练数据集上下文的约束。
 
 一个高效的PCFG设计必须权衡可扩展性、通用性等因素，并且必须解决诸如文法歧义等问题以提高系统性能。
 
-### 4.6.4 PCFG的一个简单示例
+## 4.6.4 PCFG的一个简单示例
 
 本节以句子/话语[4.84] *buy coffee from Starbucks*为例，说明PCFG如何工作。它在一个校园点餐AI聊天机器人的对话片段中使用了简单的CFG规则和概率，如表4.5所示。
 
-每种产生式规则类型的概率之和必须为1，这是PCFG最重要的基本准则之一，如表所示。例如，S的三条产生式规则：S → NP VP (0.82)、S → Aux NP VP (0.12) 和 S → VP (0.06) 的总和必须为1。对于NP、Nom、VP、Det、N、V、Aux、Proper-N和Pronoun的其他产生式规则也是如此。当然，如果语料库非常大，其中一些概率值会非常小，就像第2章讨论的N-gram概率评估一样。
+每种产生式规则类型的概率之和必须为1，这是PCFG最重要的基本准则之一，如表所示。例如，`S`的三条产生式规则：`S → NP VP (0.82)`、`S → Aux NP VP (0.12)` 和 `S → VP (0.06)` 的总和必须为1。对于`NP`、`Nom`、`VP`、`Det`、`N`、`V`、`Aux`、`Proper-N`和`Pronoun`的其他产生式规则也是如此。当然，如果语料库非常大，其中一些概率值会非常小，就像第2章讨论的N-gram概率评估一样。
 
 它可以应用自顶向下或自底向上的句法分析器方法，按照以下PCFG概率评估方案生成句法分析树：
 
+```
 $$P(T) = \prod_{n \in T} p(r(n))$$
+```
 
-其中 $p(r(n))$ 是规则 $r$ 被应用于扩展非终结符 $n$ 的概率。
+其中 `$p(r(n))$` 是规则 `$r$` 被应用于扩展非终结符 `$n$` 的概率。
 
 | CFG规则 [概率] | CFG规则 [概率] |
 | :--- | :--- |
-| S → NP VP [0.82] | Det → a[0.12] \| that[0.03] \| the[0.75] \| this[0.10] |
-| S → Aux NP VP [0.12] | N → coffee [0.75] |
-| S → VP [0.06] | N → tea [0.13] |
-| NP → Det Nom [0.21] | N → food [0.12] |
-| NP → Proper-N [0.37] | V → buy [0.41] |
-| NP → Nom [0.06] | V → pay [0.27] |
-| NP → Pronoun [0.36] | V → order [0.32] |
-| Nom → Noun [0.72] | Aux → do [0.31] |
-| Nom → N Nom [0.23] | Aux → does [0.26] |
-| Nom → Proper-N Nom [0.05] | Aux → can [0.43] |
-| VP → V [0.58] | Proper-N → Starbucks [0.63] |
-| VP → V NP [0.36] | Proper-N → KFC [0.37] |
-| VP → V NP NP [0.06] | Pronoun → I[0.42] \| you[0.36] \| he[0.12] \| she[0.10] |
+| `S → NP VP` [0.82] | `Det → a`[0.12] \| `that`[0.03] \| `the`[0.75] \| `this`[0.10] |
+| `S → Aux NP VP` [0.12] | `N → coffee` [0.75] |
+| `S → VP` [0.06] | `N → tea` [0.13] |
+| `NP → Det Nom` [0.21] | `N → food` [0.12] |
+| `NP → Proper-N` [0.37] | `V → buy` [0.41] |
+| `NP → Nom` [0.06] | `V → pay` [0.27] |
+| `NP → Pronoun` [0.36] | `V → order` [0.32] |
+| `Nom → Noun` [0.72] | `Aux → do` [0.31] |
+| `Nom → N Nom` [0.23] | `Aux → does` [0.26] |
+| `Nom → Proper-N Nom` [0.05] | `Aux → can` [0.43] |
+| `VP → V` [0.58] | `Proper-N → Starbucks` [0.63] |
+| `VP → V NP` [0.36] | `Proper-N → KFC` [0.37] |
+| `VP → V NP NP` [0.06] | `Pronoun → I`[0.42] \| `you`[0.36] \| `he`[0.12] \| `she`[0.10] |
 
 因此，需要实现的是：
 
+```
 $$\hat{T}(S) = \arg \max_{T \in \tau(S)} P(T)$$
+```
 
 (4.8)
 
-其中 $\tau(S)$ 表示 $S$ 所有可能的句法分析树的集合。
+其中 `$\tau(S)$` 表示 `$S$` 所有可能的句法分析树的集合。
 
 图4.9描绘了话语[4.85] *can you buy Starbucks coffee*的不同含义和两棵句法分析树。第一种解释将*Starbucks*和*coffee*视为两个独立的、同等重要的名词短语（NP）。第二种解释是将*Starbucks*和*coffee*组合成一个单一的名词短语成分，即一个品牌名称，在这种情况下，*can you buy Starbucks coffee*可以解释为购买咖啡或非咖啡物品。因此，句法分析树的概率计算也不同。
 
 表4.6显示了这两棵句法分析树的所有CFG规则及相关概率。因此，句法分析树1和2的PCFG概率为：
 
+```
 $$P(\text{PT}_1) = 0.12 \cdot 0.36 \cdot 0.06 \cdot 0.06 \cdot 0.37 \cdot 0.72 \cdot 0.43 \cdot 0.36 \cdot 0.41 \cdot 0.63 \cdot 0.75$$
 $$= 1.242 \times 10^{-6}$$
-
 $$P(\text{PT}_2) = 0.12 \cdot 0.36 \cdot 0.36 \cdot 0.06 \cdot 0.05 \cdot 0.72 \cdot 0.43 \cdot 0.36 \cdot 0.41 \cdot 0.63 \cdot 0.75$$
 $$= 1.007 \times 10^{-6}$$
+```
 
 PT1: Can you buy Starbucks coffee?
 
@@ -1982,50 +2219,56 @@ PT2: Can you buy Starbucks coffee?
 
 **图 4.9** 话语“Can you buy Starbucks coffee”的两棵可能的句法分析树
 
-表 4.6 两棵可能的句法分析树 PT1 与 PT2 的 CFG 规则及相关概率
+**表 4.6** 两棵可能的句法分析树 PT1 与 PT2 的 CFG 规则及相关概率
 
 | PT1的CFG规则 [概率] | PT2的CFG规则 [概率] |
 |---|---|
-| S → Aux NP VP [0.12] | S → Aux NP VP [0.12] |
-| NP → Pronoun [0.36] | NP → Pronoun [0.36] |
-| VP → V NP NP [0.06] | VP → V NP [0.36] |
-| NP → Nom [0.06] | NP → Nom [0.06] |
-| NP → Proper-N [0.37] | Nom → Proper-N Nom [0.05] |
-| Nom → Noun [0.72] | Nom → Noun [0.72] |
-| Aux → can [0.43] | Aux → can [0.43] |
-| Pronoun → you [0.36] | Pronoun → you [0.36] |
-| V → buy [0.41] | V → buy [0.41] |
-| Proper-N → Starbucks [0.63] | Proper-N → Starbucks [0.63] |
-| N → coffee [0.75] | N → coffee [0.75] |
+| `S → Aux NP VP` [0.12] | `S → Aux NP VP` [0.12] |
+| `NP → Pronoun` [0.36] | `NP → Pronoun` [0.36] |
+| `VP → V NP NP` [0.06] | `VP → V NP` [0.36] |
+| `NP → Nom` [0.06] | `NP → Nom` [0.06] |
+| `NP → Proper-N` [0.37] | `Nom → Proper-N Nom` [0.05] |
+| `Nom → Noun` [0.72] | `Nom → Noun` [0.72] |
+| `Aux → can` [0.43] | `Aux → can` [0.43] |
+| `Pronoun → you` [0.36] | `Pronoun → you` [0.36] |
+| `V → buy` [0.41] | `V → buy` [0.41] |
+| `Proper-N → Starbucks` [0.63] | `Proper-N → Starbucks` [0.63] |
+| `N → coffee` [0.75] | `N → coffee` [0.75] |
 
 CFG概率算法得出句法分析树I具有较高的概率。换句话说，其含义更可能是购买咖啡，而不是从星巴克购买其他东西。这也表明，当存在歧义时，如果有足够的词汇概率和语料库来计算概率，这是一种区分哪棵句法分析树更可能的有效解决方案。
 
-### 4.6.5 使用概率进行语言建模
+## 4.6.5 使用概率进行语言建模
 
 概率句法分析可以被视为N-gram概率概念与句法分析树形成的结合。由于文法规则比用于N-gram生成的词序列少，应用这种计算方法可以高效地计算结果，而不是忽略句法意义和规则的N-gram频率。
 
-基于此方法，S的概率是所有可能句法分析树概率之和，由下式给出：
+基于此方法，`S`的概率是所有可能句法分析树概率之和，由下式给出：
 
+```
 $$P(S) = \sum_{T \in \tau(S)} P(T)$$ (4.9)
+```
 
 这与使用马尔可夫模型的N-gram概率计算形成对比。
 
+```
 $$P(S) = P(w_1) * P(w_2|w_1) * P(w_3|w_1w_2) * P(w_4|w_1w_2w_3)...$$ (4.10)
+```
 
-### 4.6.6 PCFG的局限性
+## 4.6.6 PCFG的局限性
 
 在许多情况下，知道一条规则比另一条规则使用得更频繁就足够了，例如
 
 ## 4.6.7 修复——词汇化句法分析
 
 词典可以被视为对知识库的一种估计，是解决上述歧义问题的一种可能方案。
+
 图4.11展示了将[4.90]应用词汇句法分析的示例。每个成分都有一个*中心词*，即*S*使用*dumped*作为*中心词*。NP和VP分别由*farmer*和另一个由第二层级的中心词*dumped*表示。从*farmer*可以得到NNS *farmer*。VP来自*dumped*，因为会得到VBD、NP和PP，其中VDB由*dumped*作为中心词表示，NP是*sack*，PP是*into*。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_113_0.png)
 
-图 4.10 话语“boys in park and girls”的两种解释
+**图 4.10** 话语“boys in park and girls”的两种解释
 
 因此，*sack*进一步分解为NNS，指向*sacks*，PP进一步分解为P和NP，指向*bin*。这将通过组合关键词提供进一步分解的信息。所以，对于NP *bin*，它将进一步分解为*the*和*the bin*，分别作为DT和NN的中心词。
+
 通过添加带有产生式规则的词汇项：
 
 ```
@@ -2035,13 +2278,15 @@ VP(dumped) → VBD(dumped)NP(cats)PP(into) = 1×10⁻¹⁰ (4.13)
 
 ![](img/88d4660cb765070eb78d07634d6263a6_113_1.png)
 
-图 4.11 话语“workers dumped sacks into a bin”的词汇树
+**图 4.11** 话语“workers dumped sacks into a bin”的词汇树
 
+```
 VP(dumped) → VBD(dumped)NP(stones)PP(into) = 2×10⁻¹⁰
-
 VP(dumped) → VBD(dumped)NP(sacks)PP(above) = 1×10⁻¹²
+```
 
 概率较低意味着在语料库中出现频率低。
+
 与N-gram概率计算相比，这种判定方法更高效，例如样本句子/话语：
 
 - [4.99] The farmer dumped sacks of apples into a bin. 对比
@@ -2049,32 +2294,45 @@ VP(dumped) → VBD(dumped)NP(sacks)PP(above) = 1×10⁻¹²
 - [4.101] The farmer dumped all the sacks of apples into a bin.
 
 但也会出现许多词汇概率为0的情况，类似于N-gram概率评估。
+
 通过考虑以下词汇规则作为替代，而不是考虑整个词汇规则（如4.12），可以解决这个问题：
 
+```
 VP(dumped) → VBD NP PP p(r(n)|n,h(n))
+```
 
-这样做时，特定节点n（中心词为h）的词汇概率基于两个条件考虑：(1) 节点n的句法类型，以及 (2) 节点母节点的中心词h(m(n))，因此词汇规则(4.16)被拆分为以下形式：
+这样做时，特定节点`n`（中心词为`h`）的词汇概率基于两个条件考虑：(1) 节点`n`的句法类型，以及 (2) 节点母节点的中心词`h(m(n))`，因此词汇规则(4.16)被拆分为以下形式：
 
-给定 P(h(n) = word|n,h(m(n)))
+给定 `P(h(n) = word|n,h(m(n)))`
+
+```
 VP(dumped) → PP(into), p = p1
 VP(dumped) → PP(of), p = p2
 NP(sacks) → PP(of), p = p3
+```
 
 现在，原始的词汇概率(4.7)变为：
 
+```
 P(T) = ∏_{n∈T} p(r(n)|n,h(n)) * p(h(n)|n,h(m(n)))
+```
 
 以Brown语料库为例，概率为：
 
+```
 p(VP → VBD NP PP|VP,dumped) = 0.67
 p(VP → VBD NP|VP,dumped) = 0.0
 p(into|PP,dumped) = 0.22
 p(into|PP,sacks) = 0
+```
 
 这部分对两个候选者的总分数的解析贡献将是：
 
+```
 [dumped into]0.67 × 0.22 = 0.147
 [sacks into]0 × 0 = 0
+```
+
 (4.20)
 
 因此，在这种情况下，我们应该考虑*dumped into*而不是*sacks into*。
@@ -2092,7 +2350,7 @@ p(into|PP,sacks) = 0
 - 4.9. 概率上下文无关文法在自然语言处理解析中的优势和局限性是什么？使用一些样本句子/话语来支持你的答案。
 - 4.10. 自然语言处理解析中的词汇句法分析是什么？使用样本句子[4.102] *Jack just brought an iPhone from Apple store* 进行说明，讨论并解释其工作原理。
 
-### 参考文献
+## 参考文献
 
 - Allen, J. (1994) Natural Language Understanding (2nd edition). Pearson
 - Bender, E. M. (2013) Linguistic Fundamentals for Natural Language Processing: 100 Essentials from Morphology and Syntax (Synthesis Lectures on Human Language Technologies). Morgan & Claypool Publishers
@@ -2104,110 +2362,144 @@ p(into|PP,sacks) = 0
 - Grune, D. and Jacob, C. (2007) Parsing Techniques: A Practical Guide (Monographs in Computer Science). Springer.
 - Khanam, H. M. (2022) Natural Language Processing Applications: Part of Speech Tagging. Scholars' Press.
 - Jurafsky, D., Marin, J., Kehler, A., Linden, K., Ward, N. (1999). Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics and Speech Recognition. Prentice Hall.
+
+
+
 - Tuchong (2022) The milky cat with long tail meowing. [https://stock.tuchong.com/image/detail?imageId=896801601105166424](https://stock.tuchong.com/image/detail?imageId=896801601105166424). Accessed 17 Dec 2024.
+
 - Wagner, R. K., & Torgesen, J. K. (1987). The nature of phonological processing and its causal role in the acquisition of reading skills. Psychological Bulletin, 101(2), 192–212. [https://doi.org/10.1037/0033-2909.101.2.192](https://doi.org/10.1037/0033-2909.101.2.192).
 
 # 第5章
+
 意义表示
 
 ## 5.1 引言
 
-虽然使用*N-gram模型*或简单的*句法规则*来理解句子和话语的结构、语法以及词语之间的关系已经得到了广泛研究，但句子的实际意义或句子中单个词语的意义尚未得到彻底探讨。本章将重点讨论如何解释*意义*，介绍处理意义的科学和逻辑方法，即*意义表示*。没有这种基础理解，解释后续章节中涉及*语义意义*、*语用意义*和*话语*的高级自然语言处理分析将具有挑战性。我们将从探索*意义表示*开始，它将现实世界的语言学知识与语言学世界相结合。
+虽然使用`N-gram模型`或简单的`句法规则`来理解句子和话语的结构、语法以及词语之间的关系已经得到了广泛研究，但句子的实际意义或句子中单个词语的意义尚未得到彻底探讨。本章将重点讨论如何解释`意义`，介绍处理意义的科学和逻辑方法，即`意义表示`。没有这种基础理解，解释后续章节中涉及`语义意义`、`语用意义`和`话语`的高级自然语言处理分析将具有挑战性。我们将从探索`意义表示`开始，它将现实世界的语言学知识与语言学世界相结合。
 
 ## 5.2 什么是意义？
 
-*语言*在识别人类从经验到思想编码或解码世界描述以及解释他人观点方面是惊人的。将与世界匹配的词串表达出来是自然但困难的。丰富这种活动的一种方式是将希望传达的本质转化为有意义的词语、从句、短语或句子/话语，以口头或书面形式供他人倾听、理解、推理甚至回应。
+`语言`在识别人类从经验到思想编码或解码世界描述以及解释他人观点方面是惊人的。将与世界匹配的词串表达出来是自然但困难的。丰富这种活动的一种方式是将希望传达的本质转化为有意义的词语、从句、短语或句子/话语，以口头或书面形式供他人倾听、理解、推理甚至回应。
 
-在语言学中，*意义*是指在给定语境中词语、短语和句子或话语所传达的信息。它通常被称为词汇意义或语义意义。W. Tecumseh Fitch教授在《语言的进化》(Fitch 2010)中将语义意义描述为语言研究的一个分支，与哲学紧密相连。这种联系的存在是因为语义意义的研究提出了许多基本的哲学问题，需要哲学家们进行解决和阐释。
+在语言学中，`意义`是指在给定语境中词语、短语和句子或话语所传达的信息。它通常被称为词汇意义或语义意义。W. Tecumseh Fitch教授在《语言的进化》(Fitch 2010)中将语义意义描述为语言研究的一个分支，与哲学紧密相连。这种联系的存在是因为语义意义的研究提出了许多基本的哲学问题，需要哲学家们进行解决和阐释。
 
-一本好的词典会详细解释单个单词的含义，许多词典也涉及概念/语言的翻译。然而，句子或话语的意义并非简单地是单个单词意义的组合，而通常在语用层面表现为具有特定含义的短语词，例如 [5.1] *off the wagon*。
+一本好的词典会详细解释单个单词的含义，许多词典也涉及概念/语言的翻译。然而，句子或话语的意义并非简单地是单个单词意义的组合，而通常在语用层面表现为具有特定含义的短语词，例如 [5.1] `off the wagon`。
 
-*语义意义*研究的是将意义赋予最小的意义承载元素，以形成复杂且有意义的思想。一些基本的词组可能在内容关系中聚合，称为*主题群*，以及与*常识*或*世界知识*相关的词汇或语义场，例如，英语中*医生*的概念构成了词汇-语义场，包含两种含义：医生，或拥有博士学位的人。一旦一个词（词组）的意义被解密或分析，就会形成对该词所代表事件的反应。词语及其意义是理解语言的重要信息线索。此外，个人的生活经验和文化差异与交际过程中的语言意义发展相关。
+`语义意义`研究的是将意义赋予最小的意义承载元素，以形成复杂且有意义的思想。一些基本的词组可能在内容关系中聚合，称为`主题群`，以及与`常识`或`世界知识`相关的词汇或语义场，例如，英语中`医生`的概念构成了词汇-语义场，包含两种含义：医生，或拥有博士学位的人。一旦一个词（词组）的意义被解密或分析，就会形成对该词所代表事件的反应。词语及其意义是理解语言的重要信息线索。此外，个人的生活经验和文化差异与交际过程中的语言意义发展相关。
 
 ## 5.3 意义表征
 
-本章将采用类似于*句法*和*形态分析*（Bender 2013）的方法来构建语言输入表征并捕捉其意义。这些语言表征是对句子和现实世界事态的意义表征。
+本章将采用类似于`句法`和`形态分析`（Bender 2013）的方法来构建语言输入表征并捕捉其意义。这些语言表征是对句子和现实世界事态的意义表征。
 
-与句法分析树不同，这些表征主要不是对输入结构的描述，而是对人类如何理解、表征任何事物（如动作、事件、对象等），并试图在我们的环境中理解它的方式的表征——*万物的意义*。
+与句法分析树不同，这些表征主要不是对输入结构的描述，而是对人类如何理解、表征任何事物（如动作、事件、对象等），并试图在我们的环境中理解它的方式的表征——`万物的意义`。
 
-意义表征有五种类型：（1）*范畴*，（2）*事件*，（3）*时间*，（4）*体*，以及（5）*信念、愿望和意图*。
+意义表征有五种类型：（1）`范畴`，（2）`事件`，（3）`时间`，（4）`体`，以及（5）`信念、愿望和意图`。
 
-1.  *范畴*指特定的对象和实体，例如*公司名称、地点、物体*。
-2.  *事件*指经历的动作或现象，例如*吃午饭、看电影*。它们与词性（POS）中表达的动词或动词短语（VPs）相关。
-3.  *时间*指确切或参考的时间点，例如*上午9:30、下周、2025年*。
-4.  *体*指。
-    (a) *静态体*——陈述事实。
-    例如，[5.2] *Jane knows how to run*。
-    (b) *活动体*——描述动作。
-    例如，[5.3] *Jane is running*。
-    (c) *完成体*——描述没有终结项的已完成动作。
-    例如，[5.4] *Jane booked the room*。
-    (d) *达成体*——描述已终止的动作。
-    例如，[5.5] *Jane found the book*。
-5.  *信念、愿望和意图*指诸如以下的原则：
-    [5.6] *I think what you are saying is totally correct.*
-    [5.7] *Jane wants to know why she failed in the test.*
-    [5.8] *I believe everything happens for a reason.*
+1. `范畴`指特定的对象和实体，例如`公司名称、地点、物体`。
 
-这些原则很复杂，因为它们涉及哲学中的各种思想。然而，在自然语言处理（NLP）中设计适当的、逻辑的和计算的表征以促进*语义处理*并在句子/话语中表达思想，这一点很重要。
+2. `事件`指经历的动作或现象，例如`吃午饭、看电影`。它们与词性（POS）中表达的动词或动词短语（VPs）相关。
+
+3. `时间`指确切或参考的时间点，例如`上午9:30、下周、2025年`。
+
+4. `体`指。
+
+   (a) `静态体`——陈述事实。
+
+   例如，[5.2] `Jane knows how to run`。
+
+   (b) `活动体`——描述动作。
+
+   例如，[5.3] `Jane is running`。
+
+   (c) `完成体`——描述没有终结项的已完成动作。
+
+   例如，[5.4] `Jane booked the room`。
+
+   (d) `达成体`——描述已终止的动作。
+
+   例如，[5.5] `Jane found the book`。
+
+5. `信念、愿望和意图`指诸如以下的原则：
+
+   [5.6] `I think what you are saying is totally correct.`
+
+   [5.7] `Jane wants to know why she failed in the test.`
+
+   [5.8] `I believe everything happens for a reason.`
+
+这些原则很复杂，因为它们涉及哲学中的各种思想。然而，在自然语言处理（NLP）中设计适当的、逻辑的和计算的表征以促进`语义处理`并在句子/话语中表达思想，这一点很重要。
 
 ## 5.4 语义处理
 
-*语义处理*（Bender 2013; Best et al. 2000; Goddard 1998）执行意义表征以编码和解释意义。这些表征允许以下操作：
+`语义处理`（Bender 2013; Best et al. 2000; Goddard 1998）执行意义表征以编码和解释意义。这些表征允许以下操作：
 
-1.  *推理*与环境的关系。
-    例如，[5.9] *Is Jack inside the classroom?*
-2.  根据内容*回答问题*。
-    例如，[5.10] *Who got the highest grade in the test?*
-3.  根据知识*执行推理*，并确定未知事实、事物或事件的真实性。
-    例如，[5.11] *If Jack is in the classroom, and Mary is sitting next to him, then Mary is also in the classroom.*
+1. `推理`与环境的关系。
 
-*语义处理*应用于典型应用中，包括问答聊天机器人系统，其中需要理解意义，即能够根据知识、字面意义甚至隐含意义回答关于上下文或话语的问题。以下是我们AI Tutor聊天机器人（Cui et al. 2020）的示例，涉及不同程度的*语义处理*：
+   例如，[5.9] `Is Jack inside the classroom?`
 
--   [5.12] *What is the meaning of NLP?*
-    – 对特定概念意义的语义处理基础水平。
--   [5.13] *How does N-gram model work?*
-    – 需要理解事实和意义才能回应。
--   [5.14] *Is the Turing test still exist?*
-    – 涉及高级查询和基于先前知识的推理。
--   [5.15] *Why do we need to study self-awareness in AI?*
-    – 涉及高级信息，如世界知识或常识，而不仅仅是AI术语知识库（KB）来回应。
--   [5.16] *Should I study AI?*
-    – 涉及最高级别的信息，关于用户的常识和世界知识，而不仅仅是书本上学到的AI概念。
+2. 根据内容`回答问题`。
+
+   例如，[5.10] `Who got the highest grade in the test?`
+
+3. 根据知识`执行推理`，并确定未知事实、事物或事件的真实性。
+
+   例如，[5.11] `If Jack is in the classroom, and Mary is sitting next to him, then Mary is also in the classroom.`
+
+`语义处理`应用于典型应用中，包括问答聊天机器人系统，其中需要理解意义，即能够根据知识、字面意义甚至隐含意义回答关于上下文或话语的问题。以下是我们AI Tutor聊天机器人（Cui et al. 2020）的示例，涉及不同程度的`语义处理`：
+
+- [5.12] `What is the meaning of NLP?`
+
+  – 对特定概念意义的语义处理基础水平。
+
+- [5.13] `How does N-gram model work?`
+
+  – 需要理解事实和意义才能回应。
+
+- [5.14] `Is the Turing test still exist?`
+
+  – 涉及高级查询和基于先前知识的推理。
+
+- [5.15] `Why do we need to study self-awareness in AI?`
+
+  – 涉及高级信息，如世界知识或常识，而不仅仅是AI术语知识库（KB）来回应。
+
+- [5.16] `Should I study AI?`
+
+  – 涉及最高级别的信息，关于用户的常识和世界知识，而不仅仅是书本上学到的AI概念。
 
 ## 5.5 常见意义表征
 
-有四种常见的意义表征方案：（1）*一阶谓词演算（FOPC）*；（2）*语义网络（语义网）*，（3）*概念依存图（CDD）*，以及（4）*基于框架的表征*。使用示例句子 [5.17] *Jack drives a Mercedes* 来说明它们如何运作。
+有四种常见的意义表征方案：（1）`一阶谓词演算（FOPC）`；（2）`语义网络（语义网）`，（3）`概念依存图（CDD）`，以及（4）`基于框架的表征`。使用示例句子 [5.17] `Jack drives a Mercedes` 来说明它们如何运作。
 
 ### 5.5.1 一阶谓词演算
 
-*一阶谓词逻辑（FOPL）*（Dijkstra and Scholten 1989; Goldrei 2005）也称为*谓词逻辑*或*FOPC*。它是一种强大的语言表征方案，用于将信息对象之间的关系表达为*谓词*。例如，[5.17] 的FOPC意义由下式给出：
+`一阶谓词逻辑（FOPL）`（Dijkstra and Scholten 1989; Goldrei 2005）也称为`谓词逻辑`或`FOPC`。它是一种强大的语言表征方案，用于将信息对象之间的关系表达为`谓词`。例如，[5.17] 的FOPC意义由下式给出：
 
 ```
 ∃x, y Driving(x) ∧ Driver(Jack, x) ∧ DriveThing(y, x) ∧ CarBrand(Mercedes, y) (5.1)
 ```
 
-这个FOPC公式由四个谓词演算段（*谓词*）组成，使用逻辑术语。
+这个FOPC公式由四个谓词演算段（`谓词`）组成，使用逻辑术语。
 
 ### 5.5.2 语义网络
 
-*语义网络（语义网）*（Jackson 2019; Sowa 1991）是用于*命题信息*的知识表征技术。它们在二维表征中传达知识意义。*语义网*可以表示为一个带标签的有向图。其背后的逻辑是，一个*概念意义*与其他*概念*相连，可以表示为一个图。*语义网*中的信息被描述为一组*概念节点*，通过一组带标签的弧相互连接，这些弧表征了关系，如图5.1所示，以示例句子[5.17]为例。
+`语义网络（语义网）`（Jackson 2019; Sowa 1991）是用于`命题信息`的知识表征技术。它们在二维表征中传达知识意义。`语义网`可以表示为一个带标签的有向图。其背后的逻辑是，一个`概念意义`与其他`概念`相连，可以表示为一个图。`语义网`中的信息被描述为一组`概念节点`，通过一组带标签的弧相互连接，这些弧表征了关系，如图5.1所示，以示例句子[5.17]为例。
 
-*Driving*是核心概念，连接到两个*节点（概念）*：*Driver*和*DriveThing*，它们分别链接到*Jack*作为*Driver*和*Mercedes*作为*DriveThing*。
+`Driving`是核心概念，连接到两个`节点（概念）`：`Driver`和`DriveThing`，它们分别链接到`Jack`作为`Driver`和`Mercedes`作为`DriveThing`。
 
 ### 5.5.3 概念依存图
 
-*CDD*是一种理论，描述句子/话语意义如何被表征以进行推理。有人认为，CDD代表了一种独立于句子原始陈述语言的表征。
+`CDD`是一种理论，描述句子/话语意义如何被表征以进行推理。有人认为，CDD代表了一种独立于句子原始陈述语言的表征。
 
-Schank（1972）提出了概念依存（CD）理论，作为自然语言理解项目的一部分。应用CD的句子/话语可以将基本概念翻译和表达为一小套*语义原语*，这些原语可以整合以表征复杂的意义——*概念化*。图5.2显示了示例句子[5.17]的CD图。
+Schank（1972）提出了概念依存（CD）理论，作为自然语言理解项目的一部分。应用CD的句子/话语可以将基本概念翻译和表达为一小套`语义原语`，这些原语可以整合以表征复杂的意义——`概念化`。图5.2显示了示例句子[5.17]的CD图。
 
-*Mercedes*和*Jack*是两个概念，通过主要概念*Drive-by*使用CD表征连接起来。
+`Mercedes`和`Jack`是两个概念，通过主要概念`Drive-by`使用CD表征连接起来。
 
 ### 5.5.4 基于框架的表征
 
-*基于框架的系统*使用*框架*和*概念*作为基本组件来表征领域知识，由Marvin Minsky教授在其1975年发表的著名著作《表征知识的框架》（Minsky 1975）中引入。
+`基于框架的系统`使用`框架`和`概念`作为基本组件来表征领域知识，由Marvin Minsky教授在其1975年发表的著名著作《表征知识的框架》（Minsky 1975）中引入。
 
-*框架*是一种知识配置，用于表征一个*概念*，如*一辆汽车*或*驾驶汽车*，并附带某些定义性和描述性信息。基于原始模型构建了几个知识表征系统。基于框架的表征方案的重要后继者是*描述逻辑*，它使用*语义逻辑*对*框架*的声明部分进行编码。大多数这些语义
+`框架`是一种知识配置，用于表征一个`概念`，如`一辆汽车`或`驾驶汽车`，并附带某些定义性和描述性信息。基于原始模型构建了几个知识表征系统。基于框架的表征方案的重要后继者是`描述逻辑`，它使用`语义逻辑`对`框架`的声明部分进行编码。大多数这些语义
 
 ## 5.6 意义表示的要求
 
@@ -2215,33 +2507,39 @@ Schank（1972）提出了概念依存（CD）理论，作为自然语言理解�
 
 ### 5.6.1 可验证性
 
-*可验证性*是指判断一个句子/话语是否具有字面意义（即表达一个命题），以及它是否可分析或可经验验证。这意味着必须在意义表示与知识库、世界知识或常识比较方法的事实之间建立联系：
+`可验证性`是指判断一个句子/话语是否具有字面意义（即表达一个命题），以及它是否可分析或可经验验证。这意味着必须在意义表示与知识库、世界知识或常识比较方法的事实之间建立联系：
 
-例如，[5.18] *杰克开的是奔驰吗？*
+例如，[5.18] `杰克开的是奔驰吗？`
 
-一个可验证的意义表示通过比较、匹配或推理操作来*证明*该陈述的正确性。
+一个可验证的意义表示通过比较、匹配或推理操作来`证明`该陈述的正确性。
 
-根据陈述[5.17]，答案是*是*。
+根据陈述[5.17]，答案是`是`。
 
 ### 5.6.2 歧义性
 
-*歧义性*是指一个词、陈述或短语包含多种含义。有歧义的词语或短语可能导致混淆、误解，甚至产生幽默情境。
-例如，[5.19] *杰克穿着棕色套装骑马。*
-这个分句可能会让读者疑惑，是马穿着棕色套装，还是骑手穿着。同样，相同的词语具有不同含义也会引起歧义，例如，*杰克在银行（bank）放下了他的枪。* 将*bank*（可指建筑物或河岸/湖岸）的含义混淆会很有趣。*语境意义*对于消解歧义至关重要。
+`歧义性`是指一个词、陈述或短语包含多种含义。有歧义的词语或短语可能导致混淆、误解，甚至产生幽默情境。
+
+例如，[5.19] `杰克穿着棕色套装骑马。`
+
+这个分句可能会让读者疑惑，是马穿着棕色套装，还是骑手穿着。同样，相同的词语具有不同含义也会引起歧义，例如，`杰克在银行（bank）放下了他的枪。` 将`bank`（可指建筑物或河岸/湖岸）的含义混淆会很有趣。`语境意义`对于消解歧义至关重要。
 
 ### 5.6.3 模糊性
 
-*模糊性*用于描述边界情况，例如，*高*是一个模糊术语，因为一个身高1.6米的人既不算*高*也不算*矮*，因为没有任何概念分析或经验调查能在没有参照框架的情况下确定1.6米的人是否算高。再举一例：
-[5.20] *他住在美国南部的某个地方，*
+`模糊性`用于描述边界情况，例如，`高`是一个模糊术语，因为一个身高1.6米的人既不算`高`也不算`矮`，因为没有任何概念分析或经验调查能在没有参照框架的情况下确定1.6米的人是否算高。再举一例：
+
+[5.20] `他住在美国南部的某个地方，`
+
 这句话在地点含义上也是模糊的。
-*歧义性*和*模糊性*是不确定性的两种类型，它们经常被一起讨论，但在语义理论中的本质特征和意义却截然不同。*歧义性*涉及表示层面之间映射的不确定性，这些层面具有多个不同结构特征的含义；而*模糊性*涉及术语实际含义的不确定性。因此，一个良好的意义表示系统应该解决*模糊性*并避免*歧义性*。
+
+`歧义性`和`模糊性`是不确定性的两种类型，它们经常被一起讨论，但在语义理论中的本质特征和意义却截然不同。`歧义性`涉及表示层面之间映射的不确定性，这些层面具有多个不同结构特征的含义；而`模糊性`涉及术语实际含义的不确定性。因此，一个良好的意义表示系统应该解决`模糊性`并避免`歧义性`。
 
 ### 5.6.4 规范形式
 
 #### 5.6.4.1 什么是规范形式？
 
-*规范形式*指的是资源实体可以用多种方式确定，其中一种可以被视为优选的*规范（标准）*形式。
-数学实体的*规范形式*是确定该量在数学表达式中的标准方式。例如，正整数的十进制规范形式是一个不以零开头的*数字序列*。它是一类定义了等价关系的实体。例如，*行阶梯形（REF）*和若尔当标准形是线性代数中矩阵解释的典型规范形式。
+`规范形式`指的是资源实体可以用多种方式确定，其中一种可以被视为优选的`规范（标准）`形式。
+
+数学实体的`规范形式`是确定该量在数学表达式中的标准方式。例如，正整数的十进制规范形式是一个不以零开头的`数字序列`。它是一类定义了等价关系的实体。例如，`行阶梯形（REF）`和若尔当标准形是线性代数中矩阵解释的典型规范形式。
 
 在计算机科学中，有许多方法可以表示同一实体的规范形式，例如，（1）计算机代数，表示数学对象；（2）分层文件系统中的路径概念，其中单个文件可以通过多种方式引用。
 
@@ -2250,8 +2548,11 @@ Schank（1972）提出了概念依存（CD）理论，作为自然语言理解�
 自然语言处理中意义表示的规范形式指的是单个句子/话语可以被赋予多个含义，但最终导向相同意义表示的现象。例如：
 
 - [5.21] 杰克吃奇巧巧克力。
+
 - [5.22] 奇巧巧克力，杰克喜欢吃。
+
 - [5.23] 杰克吃的是奇巧巧克力吗？
+
 - [5.24] 杰克吃的是奇巧巧克力。
 
 所有这些句子/话语都具有相似的含义，只是在语气和主题上有细微差别。
@@ -2263,6 +2564,7 @@ Schank（1972）提出了概念依存（CD）理论，作为自然语言理解�
 优点
 
 - 1. 简化推理和存储操作。
+
 - 2. 无需为所有具有相同含义的不同变体生成推理规则。
 
 缺点
@@ -2273,18 +2575,23 @@ Schank（1972）提出了概念依存（CD）理论，作为自然语言理解�
 
 ### 5.7.1 什么是推理？
 
-推理（Blackburn and Bos 2005）分为演绎和归纳，其起源可追溯至古希腊亚里士多德时期，公元前300年左右。演绎是指利用可用信息来猜测或得出关于事实的结论，例如传说中的*夏洛克·福尔摩斯*的演绎推理方法（Doyle 2019）。演绎推理的示例如下：
+推理（Blackburn and Bos 2005）分为演绎和归纳，其起源可追溯至古希腊亚里士多德时期，公元前300年左右。演绎是指利用可用信息来猜测或得出关于事实的结论，例如传说中的`夏洛克·福尔摩斯`的演绎推理方法（Doyle 2019）。演绎推理的示例如下：
 
-- [5.25] *杰克是飞行员；他经常旅行。*
-- [5.26] *简的头发完全湿透了；外面可能在下雨。*
-- [5.27] *玛丽工作一直很忙，可能无法参加今晚的聚会。*
+- [5.25] `杰克是飞行员；他经常旅行。`
 
-*归纳*是从证据推导出普遍结论的推理。一个重要事实是，结论可能正确也可能错误。
+- [5.26] `简的头发完全湿透了；外面可能在下雨。`
+
+- [5.27] `玛丽工作一直很忙，可能无法参加今晚的聚会。`
+
+`归纳`是从证据推导出普遍结论的推理。一个重要事实是，结论可能正确也可能错误。
+
 归纳推理的示例如下：
 
-- [5.28] *过去30年里，太阳每天早上都升起。太阳每天升起（在人类历史上）。*
-- [5.29] *我在新学校遇到的前两个孩子对我很友善。这所学校的学生都很友善。*
-- [5.30] *我们的老师让我们从盒子里挑一件物品。前四个学生拿到了糖果。这个盒子里一定装满了糖果。*
+- [5.28] `过去30年里，太阳每天早上都升起。太阳每天升起（在人类历史上）。`
+
+- [5.29] `我在新学校遇到的前两个孩子对我很友善。这所学校的学生都很友善。`
+
+- [5.30] `我们的老师让我们从盒子里挑一件物品。前四个学生拿到了糖果。这个盒子里一定装满了糖果。`
 
 如果推理符合可靠的证据，并且结论从相关前提中逻辑地推导出来，那么该推理通常是有效的。
 
@@ -2292,7 +2599,7 @@ Schank（1972）提出了概念依存（CD）理论，作为自然语言理解�
 
 使用一阶谓词逻辑进行推理是基于输入的意义表示和知识库得出有效结论。例如：
 
-- [5.31] *杰克吃奇巧巧克力吗？*
+- [5.31] `杰克吃奇巧巧克力吗？`
 
 它包含两个一阶谓词逻辑陈述：
 
@@ -2301,196 +2608,207 @@ Thing(KitKat) (5.2)
 Eat(Jack,x)∧Thing(x) (5.3)
 ```
 
-给定上述两个一阶谓词逻辑陈述为真，可以通过归纳或演绎推理推断出陈述[5.31]的答案为*是*。
+给定上述两个一阶谓词逻辑陈述为真，可以通过归纳或演绎推理推断出陈述[5.31]的答案为`是`。
 
 ## 5.8 菲尔墨的普遍格理论
 
-*格语法*（Fillmore 2020；Mazarweh 2010）是一种语言学系统，它关注动词的*主语、宾语或价*等数量与语言分析中使用的语法语境之间的联系。该理论由美国语言学教授查尔斯·J·菲尔墨（1929–2014）在其1968年出版的著名著作《语义分析中的格》中提出，也被称为*菲尔墨的普遍格理论*（Fillmore 1968）。他认为，在每个由动词构成的句子/话语中，只出现有限数量的*语义角色*，称为*格角色*。
+`格语法`（Fillmore 2020；Mazarweh 2010）是一种语言学系统，它关注动词的`主语、宾语或价`等数量与语言分析中使用的语法语境之间的联系。该理论由美国语言学教授查尔斯·J·菲尔墨（1929–2014）在其1968年出版的著名著作《语义分析中的格》中提出，也被称为`菲尔墨的普遍格理论`（Fillmore 1968）。他认为，在每个由动词构成的句子/话语中，只出现有限数量的`语义角色`，称为`格角色`。
 
 ### 5.8.1 什么是菲尔墨的普遍格理论？
 
-*菲尔墨的普遍格理论*（Fillmore 2020；Mazarweh 2010）通过探究句子/话语中动词所需的*语义角色*（如*施事、受益者、地点、客体或工具*）之间的关联，来分析句子/话语的基本句法结构。例如，动词*支付*包含*施事*（A）、*受益者*（B）和*客体*（O）等语义角色，用于句子构建。例如：
+`菲尔墨的普遍格理论`（Fillmore 2020；Mazarweh 2010）通过探究句子/话语中动词所需的`语义角色`（如`施事、受益者、地点、客体或工具`）之间的关联，来分析句子/话语的基本句法结构。例如，动词`支付`包含`施事`（A）、`受益者`（B）和`客体`（O）等语义角色，用于句子构建。例如：
 
-[5.32] *简*（A）*支付现金*（O）*给杰克*（B）。
+[5.32] `简`（A）`支付现金`（O）`给杰克`（B）。
 
-根据*菲尔墨的格理论*，每个动词需要一定数量的*格角色*来形成一个*格框架*。因此，*格框架*决定了动词、形容词和名词的语义价的重要方面。*格框架*遵循某些限制，即一个特定的*格角色*在每个句子中只能出现一次。存在*强制格*和*可选格*。*强制格*不能被删除；否则，会产生不合语法的句子。例如：
+根据`菲尔墨的格理论`，每个动词需要一定数量的`格角色`来形成一个`格框架`。因此，`格框架`决定了动词、形容词和名词的语义价的重要方面。`格框架`遵循某些限制，即一个特定的`格角色`在每个句子中只能出现一次。存在`强制格`和`可选格`。`强制格`不能被删除；否则，会产生不合语法的句子。例如：
 
-[5.33] *此表格用于提供给你。*
+[5.33] `此表格用于提供给你。`
 
-这个句子/话语没有意义，因为它缺少一个解释*提供给你*或*用什么事物或概念*的角色。一个可能的解决方案如下：
+这个句子/话语没有意义，因为它缺少一个解释`提供给你`或`用什么事物或概念`的角色。一个可能的解决方案如下：
 
-[5.34] *此表格用于向你提供必要的信息。*
+[5.34] `此表格用于向你提供必要的信息。`
 
 名词与其结构之间的关联包含句法和语义两方面的重要性。句子中形式之间的句法位置关系因语言而异，因此语法学家可以观察、检验这些名词的语义值，并提供信息以考虑特定语言中的格角色。
 
-*菲尔墨理论*中语义分析的主要任务之一是提供解析分句的句法成分与其相关动词语义角色之间可能的映射。格角色一词广泛用于纯粹的语义关系，包括θ角色和主题角色。*θ角色*（θ-role）是指表示特定动词在句法上要求的句法论元结构的正式手段。例如：
+`菲尔墨理论`中语义分析的主要任务之一是提供解析分句的句法成分与其相关动词语义角色之间可能的映射。格角色一词广泛用于纯粹的语义关系，包括θ角色和主题角色。`θ角色`（θ-role）是指表示特定动词在句法上要求的句法论元结构的正式手段。例如：
 
-[5.35] *杰克把玩具给了本。*
+[5.35] `杰克把玩具给了本。`
 
-陈述[5.35]显示动词*给*有三个论元，其中*杰克*被确定为外部*θ角色*（施事），*玩具*被确定为*主题角色*，而*给本*被确定为*目标角色*。
+陈述[5.35]显示动词`给`有三个论元，其中`杰克`被确定为外部`θ角色`（施事），`玩具`被确定为`主题角色`，而`给本`被确定为`目标角色`。
 
-*主题角色*，也称为*语义角色*，是指名词短语（NP）相对于*主要动词*所使用的*动作*或*状态*可能承担的格角色。例如：
+`主题角色`，也称为`语义角色`，是指名词短语（NP）相对于`主要动词`所使用的`动作`或`状态`可能承担的格角色。例如：
 
 ## 5.8.2 菲尔墨理论中的主要格角色
 
-在*菲尔墨理论*中，有六种主要角色：
+在`菲尔墨理论`中，有六种主要角色：
 
-- 1. *施事*——动作的执行者，具有意图性。
-- 2. *经验者*——无意图的动作执行者。
-- 3. *主题*——经历变化或被作用的事物。
-- 4. *工具*——用于执行动作的工具。
-- 5. *受益者*——动作所针对或为之执行的人或事物。
-- 6. *向/在/从 地点/领有/时间*——领有事物、地点、位置或时间。
+- 1. `施事`——动作的执行者，具有意图性。
+
+- 2. `经验者`——无意图的动作执行者。
+
+- 3. `主题`——经历变化或被作用的事物。
+
+- 4. `工具`——用于执行动作的工具。
+
+- 5. `受益者`——动作所针对或为之执行的人或事物。
+
+- 6. `向/在/从 地点/领有/时间`——领有事物、地点、位置或时间。
 
 例如：
 
-[5.37] *杰克用刀切了肉。*
-[5.38] *肉被杰克切了。*
-[5.39] *肉是用刀切的。*
-[5.40] *刀切了肉。*
-[5.41] *肉被切了。*
-[5.42] *杰克把CD借给了简。*
-[5.43] *杰克把CD借给了简。*
+[5.37] `杰克用刀切了肉。`
+
+[5.38] `肉被杰克切了。`
+
+[5.39] `肉是用刀切的。`
+
+[5.40] `刀切了肉。`
+
+[5.41] `肉被切了。`
+
+[5.42] `杰克把CD借给了简。`
+
+[5.43] `杰克把CD借给了简。`
 
 这些例子可以总结出：
 
-- 1. *施事*——*杰克*是[5.37, 5.38, 5.42 和 5.43]中揭示的执行*动作*的*执行者*。
-- 2. *主题*——*肉*和*CD*是[5.38–5.43]中相应揭示的被作用或经历变化的*事物*（宾语）。
-- 3. *工具*——*刀*是[5.37, 5.39 和 5.40]中揭示的完成动作的*工具*。
-- 4. *向-领有*——*简*是[5.42 和 5.43]中揭示的*拥有CD*的人，由给予者*杰克*驱动。
 
-*句法选择*的直觉很大程度上反映了潜在的语义关系，这意味着相同的意义可以体现在不同的表达中，例如，[5.37]也可以用[5.38 和 5.39]来表达，或者简化版本也可以用[5.40 和 5.41]来表达。*句法*可以有多个句法选项，这些选项在语义上与相同的意义相关。*语义分析*是一项主要任务，旨在为*解析子句*的成分与*主要动词*相关的语义角色之间提供合适的联系。
 
-## 5.8.3 格角色分析中的复杂情况
+# 5.8.3 格角色分析中的复杂情况
 
-格角色分析中有四种类型的复杂情况：
+## 语义角色与句法选择
 
-- 1. 句法成分在多种情况下指示语义角色的能力，例如，主语位置：*施事* vs. *工具* vs. *主题*：
-    [5.44] *杰克切了鱼。*
-    [5.45] *刀切了鱼。*
-    [5.46] *鱼被切了。*
-- 2. 句法表达选项的可用性，例如，*施事*和*主题*在不同配置中：
-    [5.47] *杰克切了鱼。*
-    [5.48] *杰克切的是鱼。*
-    [5.49] *鱼被杰克切了。*
-- 3. 介词歧义并不总是引入相同的角色，例如，介词*by*可能表示*施事*或*工具*：
-    [5.50] *肉被杰克切了。*
-    [5.51] *肉是用刀切的。*
-- 4. 句子中的角色选项：
-    [5.52] *杰克用刀切了鱼。*
-    [5.53] *鱼被杰克切了。*
-    [5.54] *鱼是用刀切的。*
-    [5.55] *刀切了鱼。*
-    [5.56] *鱼被切了。*
+- **施事**——`杰克`是[5.37, 5.38, 5.42 和 5.43]中揭示的执行动作的执行者。
+- **主题**——`肉`和`CD`是[5.38–5.43]中相应揭示的被作用或经历变化的事物（宾语）。
+- **工具**——`刀`是[5.37, 5.39 和 5.40]中揭示的完成动作的工具。
+- **向-领有**——`简`是[5.42 和 5.43]中揭示的拥有`CD`的人，由给予者`杰克`驱动。
 
-看起来*语义角色*就像一个管弦乐队的*音乐指挥*，指挥着旧的句法成分，有时会把它们排除在外，但情况并没有看起来那么糟。存在一些规律来考虑规则集，这些规则是人类语言的美妙之处，可以用不同的风格和配置来描述相同的想法。
+句法选择的直觉很大程度上反映了潜在的语义关系，这意味着相同的意义可以体现在不同的表达中，例如，[5.37]也可以用[5.38 和 5.39]来表达，或者简化版本也可以用[5.40 和 5.41]来表达。句法可以有多个句法选项，这些选项在语义上与相同的意义相关。语义分析是一项主要任务，旨在为解析子句的成分与主要动词相关的语义角色之间提供合适的联系。
+
+## 格角色分析中的四种复杂情况
+
+1. **句法成分在多种情况下指示语义角色的能力**，例如，主语位置：施事 vs. 工具 vs. 主题：
+
+   [5.44] *杰克切了鱼。*
+
+   [5.45] *刀切了鱼。*
+
+   [5.46] *鱼被切了。*
+
+2. **句法表达选项的可用性**，例如，施事和主题在不同配置中：
+
+   [5.47] *杰克切了鱼。*
+
+   [5.48] *杰克切的是鱼。*
+
+   [5.49] *鱼被杰克切了。*
+
+3. **介词歧义并不总是引入相同的角色**，例如，介词`by`可能表示施事或工具：
+
+   [5.50] *肉被杰克切了。*
+
+   [5.51] *肉是用刀切的。*
+
+4. **句子中的角色选项**：
+
+   [5.52] *杰克用刀切了鱼。*
+
+   [5.53] *鱼被杰克切了。*
+
+   [5.54] *鱼是用刀切的。*
+
+   [5.55] *刀切了鱼。*
+
+   [5.56] *鱼被切了。*
+
+看起来语义角色就像一个管弦乐队的音乐指挥，指挥着旧的句法成分，有时会把它们排除在外，但情况并没有看起来那么糟。存在一些规律来考虑规则集，这些规则是人类语言的美妙之处，可以用不同的风格和配置来描述相同的想法。
+
+## 格角色规则
 
 格角色中可能存在一些规则，例如：
 
 > 如果存在施事，则它成为主语
+>
 > 否则如果存在工具，则它成为主语
+>
 > 否则如果存在主题，则它成为主语
-> 施事的介词是BY
-> 如果没有施事，工具的介词是BY，否则是WITH
+>
+> 施事的介词是`BY`
+>
+> 如果没有施事，工具的介词是`BY`，否则是`WITH`
 
 请注意：
 
-- 1. 这些是一般规则；某些动词可能有例外。
-- 2. 每个句法成分一次只能填充一个格。
-- 3. 同一规则中不能出现两次相同的格角色。
-- 4. 只有相同格角色的名词短语才能在规则中连接。
+1. 这些是一般规则；某些动词可能有例外。
+2. 每个句法成分一次只能填充一个格。
+3. 同一规则中不能出现两次相同的格角色。
+4. 只有相同格角色的名词短语才能在规则中连接。
 
 ### 5.8.3.1 选择限制
 
 选择限制是限制某些角色类型以用于语义考虑的方法。例如：
 
-- 1. 施事必须是有生命的物体，即有生命的事物，如人，杰克。
-- 2. 工具必须是无生命的物体，即非生命的事物，如石头。
-- 3. 主题的类型可能取决于动词，例如，窗户与动词打破相关。
+1. 施事必须是有生命的物体，即有生命的事物，如人，`杰克`。
+2. 工具必须是无生命的物体，即非生命的事物，如`石头`。
+3. 主题的类型可能取决于动词，例如，`窗户`与动词`打破`相关。
 
 这些约束可以应用于以下示例，以检查它们是否有意义：
 
 > [5.57] 某人刺杀了总统 vs
+>
 > [5.58] 蜘蛛刺杀了苍蝇。 ☒
 
 然而，可以部署额外的规则来说明刺杀具有意图性或政治性杀戮，因此[5.58]可能是不正确的。事实上，这种方法通常用于语义分析，将在第6章讨论。
 
-## 5.9 一阶谓词演算
+# 5.9 一阶谓词演算
 
-### 5.9.1 FOPC表示方案
+## 5.9.1 FOPC表示方案
 
-FOPC（Dijkstra and Scholten 1989; Goldrei 2005）可以用作推导句子/话语语义表示的框架。尽管它并不完美，但它仍然是解释意义的最直接机制，因为其他替代方案是有限的且实现起来复杂。在大多数情况下，它们成为符号变体，无论选择哪种变体，其核心部分都是相同的。
+`FOPC`（Dijkstra and Scholten 1989; Goldrei 2005）可以用作推导句子/话语语义表示的框架。尽管它并不完美，但它仍然是解释意义的最直接机制，因为其他替代方案是有限的且实现起来复杂。在大多数情况下，它们成为符号变体，无论选择哪种变体，其核心部分都是相同的。
 
-FOPC支持：
+`FOPC`支持：
 
-- 1. 在真值条件分析中进行推理，以回答是或否的问题。
-- 2. 通过响应和存储中的变量绑定，在一般情况下使用变量。
-- 3. 推理以响应超出知识库存储的新知识。
+1. 在真值条件分析中进行推理，以回答是或否的问题。
+2. 通过响应和存储中的变量绑定，在一般情况下使用变量。
+3. 推理以响应超出知识库存储的新知识。
 
-这个选择既不是任意的，也不是由实际应用决定的。FOPC反映了自然语言语义，因为它是由人类设计的。
+这个选择既不是任意的，也不是由实际应用决定的。`FOPC`反映了自然语言语义，因为它是由人类设计的。
 
-### 5.9.2 FOPC的主要元素
+## 5.9.2 FOPC的主要元素
 
-FOPC由四个主要元素组成：（1）项，（2）谓词，（3）连接词，和（4）量词。
+`FOPC`由四个主要元素组成：（1）项，（2）谓词，（3）连接词，和（4）量词。
 
-#### 1. 项
+### 1. 项
 
 项是对象名称，有三种表示形式：（a）常量，（b）函数，和（c）变量。
 
-*常量*指句子/话语中描述的特定对象，例如，杰克，IBM。
+*常量*指句子/话语中描述的特定对象，例如，`杰克`，`IBM`。
 
-*函数*指表示为属格的概念，如品牌名称、地点，例如，*Brandname(Mercedes)*，*LocationOf(KFC)*可以被视为单参数谓词。
+*函数*指表示为属格的概念，如品牌名称、地点，例如，`Brandname(Mercedes)`，`LocationOf(KFC)`可以被视为单参数谓词。
 
-*变量*指没有指代特定对象的对象，就像数学方程*x + y = z*中使用的变量*x*、*y*和*z*（例如，*a*、*b*、*c*、*x*、*y*、*z*）。它们在FOPC中经常用于查询和推理操作。
+*变量*指没有指代特定对象的对象，就像数学方程`x + y = z`中使用的变量`x`、`y`和`z`（例如，`a`、`b`、`c`、`x`、`y`、`z`）。它们在`FOPC`中经常用于查询和推理操作。
 
-#### 2. 谓词
+### 2. 谓词
 
-*谓词*（Epstein 2012）指传统语法中的谓词概念，可追溯到*亚里士多德逻辑*（Parry and Hacker 1991）。*谓词*被视为主语所具有或具有的属性。它可以被视为对连接特定领域中固定数量对象的关系的事实的表达，例如，*他说话*，*她哭泣*，*杰克踢足球*等。*谓词*在FOPC中通常用大写字母表示，如*Buy*或*Play*，并与对象名称结合形成命题，例如，*Drive(Mercedes)*，*Drive(Mercedes, Jack)*，*Drive(Mercedes, x)*，*Drive(Mercedes, Jack, UIC, Starbucks)*，*Drive(car, x, org, dest)*。
+*谓词*（Epstein 2012）指传统语法中的谓词概念，可追溯到*亚里士多德逻辑*（Parry and Hacker 1991）。*谓词*被视为主语所具有或具有的属性。它可以被视为对连接特定领域中固定数量对象的关系的事实的表达，例如，`他说话`，`她哭泣`，`杰克踢足球`等。*谓词*在`FOPC`中通常用大写字母表示，如`Buy`或`Play`，并与对象名称结合形成命题，例如，`Drive(Mercedes)`，`Drive(Mercedes, Jack)`，`Drive(Mercedes, x)`，`Drive(Mercedes, Jack, UIC, Starbucks)`，`Drive(car, x, org, dest)`。
 
-#### 3. 连接词
+### 3. 连接词
 
-*连接词*指命题组合。*合取*（英语中的*and*，写作&或∧），*析取*（英语中的*or*，写作∨），和*蕴含*（英语中的*if-then*，写作→或⊃）。*否定*（英语中的*not*，写作¬或~）也被视为*连接词*，尽管它作用于单个命题。
+*连接词*指命题组合。*合取*（英语中的`and`，写作`&`或`∧`），*析取*（英语中的`or`，写作`∨`），和*蕴含*（英语中的`if-then`，写作`→`或`⊃`）。*否定*（英语中的`not`，写作`¬`或`~`）也被视为*连接词*，尽管它作用于单个命题。
 
-#### 4. 量词
+### 4. 量词
 
-*量词*指概括。有两种主要的量词：*全称*（英语中的*all*，写作∀）和*存在*（英语中的*some*，写作∃）。FOPC中*一阶*一词意味着该逻辑仅使用量词来概括*对象*，但从不概括*谓词*。
+*量词*指概括。有两种主要的量词：*全称*（英语中的`all`，写作`∀`）和*存在*（英语中的`some`，写作`∃`）。`FOPC`中*一阶*一词意味着该逻辑仅使用量词来概括*对象*，但从不概括*谓词*。
 
-FOPC的*上下文无关文法*（CFG）规范如图5.4所示。
+`FOPC`的*上下文无关文法*（`CFG`）规范如图5.4所示。
 
-### 5.9.3 FOPC的谓词-论元结构
+## 5.9.3 FOPC的谓词-论元结构
 
-人类语言的*语义*通常通过*变量*表现出某种*谓词-论元结构*，例如，一般情况下的不定式和推理。它还使用*量词*，例如，*每个*、*一些*，为句子结构和部分组合语义（例如，*某种*）创造FOPC灵活性。
+人类语言的*语义*通常通过*变量*表现出某种*谓词-论元结构*，例如，一般情况下的不定式和推理。它还使用*量词*，例如，`每个`、`一些`，为句子结构和部分组合语义（例如，`某种`）创造`FOPC`灵活性。
 
-*谓词-论元结构*指可以通过*谓词*和*论元*确定和表示的*动作*、*事件*和*关系*。语言表现出某种*分工*，其中单词/成分作为*谓词*和
+*谓词-论元结构*指可以通过*谓词*和*论元*确定和表示的*动作*、*事件*和*关系*。语言表现出某种*分工*，其中单词/成分作为*谓词*和参数，例如，谓词用于体现动词，参数用于体现动词的不同格。
 
-## 5.9 一阶谓词演算
-
-```
-公式 → 原子公式
-| 公式 连接词 公式
-| 量词 变量; : : 公式
-| ¬ 公式
-| (公式)
-
-原子公式 → 谓词(项, ...)
-
-项 → 函数(项, ...)
-| 常量
-| 变量
-
-连接词 → ∧ | ∨ | →
-量词 → ∀ | ∃
-常量 → IBM | Tesla | USA | Jack | A | ...
-变量 → x | y | z | ...
-谓词 → Drive | Buy | Find | ...
-函数 → LocationOf | Brandname | ...
-```
-
-图 5.4 一阶谓词演算的上下文无关文法规范
-
-参数，例如，谓词用于体现动词，参数用于体现动词的不同格。
-
-谓词主要是动词（V）、动词短语（VP）、介词、形容词和句子/话语，有时也可以是名词甚至名词短语。例如：
+谓词主要是动词（`V`）、动词短语（`VP`）、介词、形容词和句子/话语，有时也可以是名词甚至名词短语。例如：
 
 - [5.59] 海伦哭了。
 - [5.60] 海伦对玛丽说话。
@@ -2506,77 +2824,86 @@ FOPC的*上下文无关文法*（CFG）规范如图5.4所示。
 
 [5.65] 杰克给了简一支笔。
 
-Giving( Jack, Jane, Pen )
+```
+Giving( Jack, Jane, Pen )    (5.5)
+```
 
-(5.5)
-
-请注意，相应的一阶谓词演算公式 (5.5) 精确地体现了菲尔墨的格角色理论，其中 *give* 表达了一个三元谓词：(1) *施事*，即作为 *给予者* 的 *杰克*；(2) *与格*，即作为 *接受者* 的 *简*；以及 (3) *主题*，即作为 *直接宾语* 的 *笔*。
+请注意，相应的一阶谓词演算公式 (5.5) 精确地体现了菲尔墨的格角色理论，其中`give`表达了一个三元谓词：(1) *施事*，即作为*给予者*的`杰克`；(2) *与格*，即作为*接受者*的`简`；以及 (3) *主题*，即作为*直接宾语*的`笔`。
 
 它也可以有其他配置来描述相同的谓词逻辑；例如：
 
-Giving(Jack,Pen,Jane) (5.6)
-
-Gave(Jack,Pen,Jane) (5.7)
+```
+Giving(Jack,Pen,Jane)    (5.6)
+Gave(Jack,Pen,Jane)    (5.7)
+```
 
 以下是一些带有附加成分的复杂情况：
 
 [5.66] *杰克为苏珊给了简一支笔。*
 
-Giving(Jack,Jane,Pen,Susan) (5.8)
+```
+Giving(Jack,Jane,Pen,Susan)    (5.8)
+```
 
 [5.67] *杰克在周一为苏珊给了简一支笔。*
 
-Giving(Jack,Jane,Pen,Susan,Monday) (5.9)
+```
+Giving(Jack,Jane,Pen,Susan,Monday)    (5.9)
+```
 
 [5.68] *杰克在周一的课堂上为苏珊给了简一支笔。*
 
-Giving(Jack,Jane,Pen,Susan,in class,Monday) (5.10)
+```
+Giving(Jack,Jane,Pen,Susan,in class,Monday)    (5.10)
+```
 
 请注意，所有这些谓词都应单独处理，因为它们的参数具有不同的整体含义。
 
-### 5.9.4 一阶谓词演算中的意义表示问题
+## 5.9.4 一阶谓词演算中的意义表示问题
 
-一个表示 *动词* 意义的 *谓词*，例如 *give*，其参数数量与其句法范畴框架相同。仍然难以 (1) 确定一个事件的正确 *角色* 数量，(2) 体现与该事件相关的格角色事实，以及 (3) 确保从意义表示中推导出正确的推理。
+一个表示*动词*意义的*谓词*，例如`give`，其参数数量与其句法范畴框架相同。仍然难以 (1) 确定一个事件的正确*角色*数量，(2) 体现与该事件相关的格角色事实，以及 (3) 确保从意义表示中推导出正确的推理。
 
-根据上述考虑，(5.5) 中陈述的一阶谓词演算公式并不像看起来那么有用，如果 *角色* 或 *格* 在决定整个一阶谓词演算陈述时是分离且灵活的，那将更可取，如下所示：
+根据上述考虑，(5.5) 中陈述的一阶谓词演算公式并不像看起来那么有用，如果*角色*或*格*在决定整个一阶谓词演算陈述时是分离且灵活的，那将更可取，如下所示：
 
-∃x, y Borrowing(x) ∧ Borrower(Jack, x) ∧ Borrowed(y, x) ∧Borrow_to(Jane, x) ∧ Isa(y, Pen) (5.11)
+```
+∃x, y Borrowing(x) ∧ Borrower(Jack, x) ∧ Borrowed(y, x) ∧Borrow_to(Jane, x) ∧ Isa(y, Pen)    (5.11)
+```
 
-注：对应菲尔墨的格角色理论，*Borrower* = *施事*，*Borrowed* = *主题*，*Borrow_to* = *与格*。
+注：对应菲尔墨的格角色理论，`Borrower` = *施事*，`Borrowed` = *主题*，`Borrow_to` = *与格*。
 
 尽管谓词关系的概念变得复杂，但它允许句子/话语构建具有更大的灵活性。
 
 它可以进一步将 (5.11) 概括为以下公式：
 
 ```
-∃x, y, z Borrowing(x) ∧ Borrower(w, x) ∧ Borrowed(y, x) ∧ Borrow_to(z, x) (5.12)
+∃x, y, z Borrowing(x) ∧ Borrower(w, x) ∧ Borrowed(y, x) ∧ Borrow_to(z, x)    (5.12)
 ```
 
 通过这样做，它可以通过应用不同的谓词组合来生成其他复杂的子句。句子中名词短语和介词短语的语义填充到模板提供的槽位中，这可以允许与事件（谓词）相关的可变参数数量具有灵活性。
 
-事件有许多角色，用于在类别和实例声明上将输入与特定类别（例如，笔）固定下来。例如：
+事件有许多角色，用于在类别和实例声明上将输入与特定类别（例如，`笔`）固定下来。例如：
 
 ```
-Isa(MobyDick, Novel, AKO(Novel, Literature)) (5.13)
+Isa(MobyDick, Novel, AKO(Novel, Literature))    (5.13)
 ```
 
-注：就像 *Isa()* 用作谓词 *是* 一样，*AKO()* 是一个有用的谓词，用作 *一种* 的含义。事实上，一阶谓词演算将事件具体化，以便它们可以被量化，并通过定义的关系集与其他事件和对象相关联，以及在没有意义假设的情况下，通过逻辑连接紧密相关的实例。
+注：就像`Isa()`用作谓词*是*一样，`AKO()`是一个有用的谓词，用作*一种*的含义。事实上，一阶谓词演算将事件具体化，以便它们可以被量化，并通过定义的关系集与其他事件和对象相关联，以及在没有意义假设的情况下，通过逻辑连接紧密相关的实例。
 
-### 5.9.5 使用一阶谓词演算进行推理
+## 5.9.5 使用一阶谓词演算进行推理
 
-*推理* 是一阶谓词演算中的一个重要过程，它能够从知识库中 *验证* 或 *证明* 一个命题是 *真* 还是 *假*。*假言推理*（MP）是一阶谓词演算中使用的一种基本推理方法。
+*推理*是一阶谓词演算中的一个重要过程，它能够从知识库中*验证*或*证明*一个命题是*真*还是*假*。*假言推理*（`MP`）是一阶谓词演算中使用的一种基本推理方法。
 
-MP 是一种从假言命题进行推理的模式。如果 *前件* 为 *真*，那么 *后件* 也应该为 *真*。换句话说，MP 是一种 *演绎推理*，形式为：*P 蕴含 Q*，即 *如果 P 为真，那么 Q 也必须为真*。其规则可以用序列符号表示为：
+`MP`是一种从假言命题进行推理的模式。如果*前件*为*真*，那么*后件*也应该为*真*。换句话说，`MP`是一种*演绎推理*，形式为：`P`蕴含`Q`，即*如果`P`为真，那么`Q`也必须为真*。其规则可以用序列符号表示为：
 
 ```
-P → Q 或 P ⊢ Q (5.14)
+P → Q 或 P ⊢ Q    (5.14)
 ```
 
-其中 *P*、*Q* 和 *P → Q* 是形式语言中的陈述或命题，而 ⊢ 是一个元逻辑符号，表示 *Q* 是 *P* 和 *P → Q* 在逻辑系统中的语法后承。MP 规则在经典二值逻辑中的合理性由真值表给出，如表 5.1 所示。
+其中`P`、`Q`和`P → Q`是形式语言中的陈述或命题，而`⊢`是一个元逻辑符号，表示`Q`是`P`和`P → Q`在逻辑系统中的语法后承。`MP`规则在经典二值逻辑中的合理性由真值表给出，如表 5.1 所示。
 
-以下示例使用 *特斯拉汽车* 来演示一阶谓词演算如何在 *逻辑推理* 中工作。它有三个陈述需要处理：
+以下示例使用*特斯拉汽车*来演示一阶谓词演算如何在*逻辑推理*中工作。它有三个陈述需要处理：
 
-表 5.1 二值逻辑中 MP 的真值表
+**表 5.1 二值逻辑中 MP 的真值表**
 
 | P | Q | P → Q |
 |---|---|---|
@@ -2585,21 +2912,27 @@ P → Q 或 P ⊢ Q (5.14)
 | F | T | T |
 | F | F | T |
 
+```
 > ElectricCar(Tesla)
 ∀x ElectricCar(x) → Fuel(x,Electricity)
 -----------------------------
-Fuel(Tesla,Electricity) (5.15)
+Fuel(Tesla,Electricity)    (5.15)
+```
 
-注：第一个陈述说 *特斯拉* 是一辆 *电动汽车*，第二个陈述说对于所有电动汽车 *x*，如果一辆车是电动汽车，那么它使用的燃料必须是电力。
-上述谓词 *ElectricCar(Tesla)* 匹配规则的 *前件*，因此基于简单的 MP 演绎，可以得出结论 *Fuel(Tesla, Electricity)* 是一个 *真* 陈述。
-事实上，MP 可以应用于 *前向* 和 *后向* 推理模式。
-*前向推理（FR）*，也称为 *正常模式*，用于正常情况，通过将所有事实添加到知识库中来调用所有适用的蕴含规则，以检查子句正确性或添加新知识。
-*后向推理（BR）* 是以反向模式操作的 MP，用于证明特定命题或在计算机科学中称为 *查询*，即通过查询公式在知识库中的存在，或没有负面蕴含或事实来返回查询结果，以检查查询公式是否为真。
+注：第一个陈述说`特斯拉`是一辆*电动汽车*，第二个陈述说对于所有电动汽车`x`，如果一辆车是电动汽车，那么它使用的燃料必须是电力。
 
-## 练习
+上述谓词`ElectricCar(Tesla)`匹配规则的*前件*，因此基于简单的`MP`演绎，可以得出结论`Fuel(Tesla, Electricity)`是一个*真*陈述。
 
-- 5.1. 什么是 *意义表示*？解释为什么 *意义表示* 在自然语言处理中很重要。给出一两个例子来支持你的答案。
-- 5.2. 陈述并解释 *意义表示* 的五个主要类别。给出一个例子来支持你的答案。
+事实上，`MP`可以应用于*前向*和*后向*推理模式。
+
+*前向推理（FR）*，也称为*正常模式*，用于正常情况，通过将所有事实添加到知识库中来调用所有适用的蕴含规则，以检查子句正确性或添加新知识。
+
+*后向推理（BR）*是以反向模式操作的`MP`，用于证明特定命题或在计算机科学中称为*查询*，即通过查询公式在知识库中的存在，或没有负面蕴含或事实来返回查询结果，以检查查询公式是否为真。
+
+# 练习
+
+- 5.1. 什么是*意义表示*？解释为什么*意义表示*在自然语言处理中很重要。给出一两个例子来支持你的答案。
+- 5.2. 陈述并解释*意义表示*的五个主要类别。给出一个例子来支持你的答案。
 - 5.3. 陈述并解释自然语言处理中四种常见的意义表示类型。对于每种类型，使用以下示例句子/话语 [5.70] [5.69] *杰克在伦敦买了一套新公寓* 来说明它们如何进行意义表示。
 - 5.4. 意义表示的三个基本要求是什么？为每个要求给出两个例子来支持你的答案。
 - 5.5. 什么是规范形式？规范形式如何应用于意义表示。对于示例句子/话语 [5.70] [5.69] *杰克在伦敦买了一套新公寓*，给出该句子的五个变体，并以一阶谓词演算和语义网的形式给出规范形式。
@@ -2607,9 +2940,9 @@ Fuel(Tesla,Electricity) (5.15)
 - 5.7. 什么是菲尔墨的普遍格理论？陈述并解释菲尔墨理论中意义表示的六个主要格角色。用一个例子来说明。
 - 5.8. 使用几个例子说明菲尔墨理论在意义表示中的复杂性是什么？解释如何解决它。
 - 5.9. 一阶谓词演算的四个基本组成部分是什么？陈述并解释它们在一阶谓词演算公式中的作用和功能。
-- 5.10. 推理中的 MP 是什么？除了 MP 之外，陈述并解释其他可以应用于意义表示中一阶谓词演算的可能推理方法。
+- 5.10. 推理中的`MP`是什么？除了`MP`之外，陈述并解释其他可以应用于意义表示中一阶谓词演算的可能推理方法。
 
-### 参考文献
+# 参考文献
 
 Bender, E. M. (2013) Linguistic Fundamentals for Natural Language Processing: 100 Essentials from Morphology and Syntax (Synthesis Lectures on Human Language Technologies). Morgan & Claypool Publishers
 
@@ -2629,11 +2962,14 @@ Doyle, A. C. (2019) The Adventures of Sherlock Holmes (AmazonClassics Edition). 
 
 Epstein, R. (2012) Predicate Logic. Advanced Reasoning Forum.
 
+
+
 Fillmore, C. J. (1968) The Case for Case. In Bach and Harms (Ed.): Universals in Linguistic Theory. New York: Holt, Rinehart, and Winston, 1-88.
 
 Fillmore, C. J. (2020) Form and Meaning in Language, Volume III: Papers on Linguistic Theory and Constructions (Volume 3). Center for the Study of Language and Information.
 
-## 第六章
+# 第六章
+
 语义分析
 
 ## 6.1 引言
@@ -2652,7 +2988,7 @@ Fillmore, C. J. (2020) Form and Meaning in Language, Volume III: Papers on Lingu
 
 它确保内容与自然语言处理中（1）用户、（2）内容和（3）上下文存在的理解相关。建立内容与上下文之间关系的问题在于，大多数数据驱动技术无法理解其传达的句子（短语或从句）的上下文信息。如果对上下文和用户行为的理解达到深层语义水平，就能产生内容相关性和共鸣体验。
 
-当今有许多自动分类系统采用纯粹的词袋方法来识别相关特征并确定文档含义。很少有系统使用相关性和搭配来解释基于上下文具有多种含义的词语。然而，没有一个系统对词语含义进行完整的语义分析。但这对于正确解释文档是明显需要的，因为语言，尤其是英语，是模糊的。英语名词平均有五到八个同义词；例如，run 有超过 100 种常见含义，如跑向终点线、跑去开会、经营公司、机器在运转、泪水流下她的脸庞、竞选总统、花掉他几千美元等等。如果使用词袋作为特征，软件将永远无法区分重要事实和无关信息，从而导致分类结果不精确和歧义。
+当今有许多自动分类系统采用纯粹的词袋方法来识别相关特征并确定文档含义。很少有系统使用相关性和搭配来解释基于上下文具有多种含义的词语。然而，没有一个系统对词语含义进行完整的语义分析。但这对于正确解释文档是明显需要的，因为语言，尤其是英语，是模糊的。英语名词平均有五到八个同义词；例如，`run` 有超过 100 种常见含义，如跑向终点线、跑去开会、经营公司、机器在运转、泪水流下她的脸庞、竞选总统、花掉他几千美元等等。如果使用词袋作为特征，软件将永远无法区分重要事实和无关信息，从而导致分类结果不精确和歧义。
 
 ### 6.1.3 人类在语义分析方面有多擅长？
 
@@ -2668,9 +3004,9 @@ Fillmore, C. J. (2020) Form and Meaning in Language, Volume III: Papers on Lingu
 
 词汇语义学分析词汇项在语言和句法结构中的意义。该研究领域涉及以下内容：
 
-- 1. 对词汇术语和标记进行分类和分解。
-- 2. 检查跨语言词汇语义结构的异同。
-- 3. 审查句子词汇和句法意义与其语义意义之间的相关性。
+1. 对词汇术语和标记进行分类和分解。
+2. 检查跨语言词汇语义结构的异同。
+3. 审查句子词汇和句法意义与其语义意义之间的相关性。
 
 词汇语义学中的词汇关系涉及词汇层面意义或词语相关性的分析，包括同音异义、多义、转喻、同义词、反义词以及下义词和上义词，这些将在词义和关系部分进行研究。
 
@@ -2701,20 +3037,33 @@ Fillmore, C. J. (2020) Form and Meaning in Language, Volume III: Papers on Lingu
 
 *词义*是语言学中解释词语含义的一个关键概念。例如，单词“bank”在词典中可能有超过 20 种不同的词义，每种含义根据其使用的上下文和句法结构而不同。其中一些含义包括：
 
-- 1. 接受存款并使用资金进行贷款业务的金融机构（名词）。
-  [6.3] *Jack goes to the bank and withdraws some money.*
-- 2. 为应急而保留的库存或储备（名词）。
-  [6.4] *Jack goes to the food bank to acquire some food.*
-- 3. 顶部有开口用于存放钱的容器（名词）。
-  [6.5] *His coin bank was empty.*
-- 4. 斜坡或水体旁边的倾斜土地（名词）。
-  [6.6] *Jack stands beside the bank of a river (noun).*
-- 5. 长而平的土堆或土脊（名词）。
-  [6.7] *Jack digs a bank of earth.*
-- 6. 用土堤围住（动词）。
-  [6.8] *bank roads.*
-- 7. 用灰覆盖以控制火焰（动词）。
-  [6.9] *Bank a fire.*
+1. 接受存款并使用资金进行贷款业务的金融机构（名词）。
+
+   [6.3] *Jack goes to the bank and withdraws some money.*
+
+2. 为应急而保留的库存或储备（名词）。
+
+   [6.4] *Jack goes to the food bank to acquire some food.*
+
+3. 顶部有开口用于存放钱的容器（名词）。
+
+   [6.5] *His coin bank was empty.*
+
+4. 斜坡或水体旁边的倾斜土地（名词）。
+
+   [6.6] *Jack stands beside the bank of a river (noun).*
+
+5. 长而平的土堆或土脊（名词）。
+
+   [6.7] *Jack digs a bank of earth.*
+
+6. 用土堤围住（动词）。
+
+   [6.8] *bank roads.*
+
+7. 用灰覆盖以控制火焰（动词）。
+
+   [6.9] *Bank a fire.*
 
 Parry, W. T. and Hacker, E. A. (1991) Aristotelian logic. Suny Press.
 
@@ -2724,54 +3073,76 @@ Schank, R. C. (1972). Conceptual dependency: A theory of natural language proces
 
 Sowa, J. (1991) Principles of Semantic Networks: Explorations in the Representation of Knowledge (Morgan Kaufmann Series in Representation and Reasoning). Morgan Kaufmann Publication.
 
-## 6.3.2 词汇语义的类型
+### 6.3.2 词汇语义的类型
 
 常用的词汇语义有六种类型：(1) 同音异义，(2) 多义，(3) 转喻，(4) 同义词，(5) 反义词，以及 (6) 下位词与上位词。
 
-### 6.3.2.1 同音异义
+#### 6.3.2.1 同音异义
 
 *同音词*是指拼写和发音相同但意义不同的词。*同音异义*一词源于前缀 *homo-*（意为“相同”）和后缀 *-nym*（意为“名称”）。
 
 示例 1：bank₁（金融机构）与 bank₂（倾斜的河岸）：
+
 [6.13] *他去了银行取了一些现金。*
+
 [6.14] *他站在森林里湖的岸边。*
+
 示例 2：bat₁（用于击球的运动器材）与 bat₂（一种会飞的哺乳动物）：
+
 [6.15] *他在比赛中熟练地挥动球棒。*
+
 [6.16] *与其他类似体型的物种相比，蝙蝠的寿命最长。*
+
 示例 3：play₁（为娱乐而进行的轻松休闲活动）与 play₂（按约定顺序进行某项活动）：
+
 [6.17] *这部莎士比亚戏剧非常出色。*
+
 [6.18] *这仍然是我的回合。*
 
 与*同音异义*相关的有两个概念：(1) *同形异音词*通常定义为拼写相同但发音不同的词，(2) *同音异义词*是无论拼写如何，发音相同的词，如上例所示。此外，*同形异音词*是拼写相同的词，而*异形同音词*是发音相同但拼写不同的词，例如 *chart* 与 *chat*，*peace* 与 *piece*，*right* 与 *write*。
 
 *同音异义*常在以下自然语言处理应用中引起问题：
+
 1. 信息检索混淆，例如 *cat scan*（CAT扫描）。
 2. 机器翻译混淆外语含义：
-例如，bank₁（金融机构）：bank（英语）→ la banque（法语）。
-[6.19] *他去银行取了一些现金。*（英语）
-[6.20] *Il va à la banque et retire de l'argent.*（法语）
-例如，bank₂（倾斜的河岸）：bank（英语）→ la rive（法语）
-[6.21] *他住在湖边。*（英语）
-[6.22] *Il habitait au bord du lac.*（法语）
-3. 文本转语音混淆：
-例如，*bass*（弦乐器）与 *bass*（鱼类）。
 
-### 6.3.2.2 多义
+   例如，bank₁（金融机构）：bank（英语）→ la banque（法语）。
+
+   [6.19] *他去银行取了一些现金。*（英语）
+
+   [6.20] *Il va à la banque et retire de l'argent.*（法语）
+
+   例如，bank₂（倾斜的河岸）：bank（英语）→ la rive（法语）
+
+   [6.21] *他住在湖边。*（英语）
+
+   [6.22] *Il habitait au bord du lac.*（法语）
+
+3. 文本转语音混淆：
+
+   例如，*bass*（弦乐器）与 *bass*（鱼类）。
+
+#### 6.3.2.2 多义
 
 *多义*是指拼写相同但意义和语境不同的词。*同音异义*与*多义*之间的区别微妙且主观。
 
 例如，bank
+
 [6.23] *这座银行建于1866年。*（指建筑物）
+
 [6.24] *他今天一大早就从银行取了一些钱。*（指机构）
 
 事实上，许多常用词都是多义词，在不同的句子情境中具有多种语境和意义。
 
 例如，*get* 是一个常用词，至少有三种不同的含义。
+
 [6.25] *我从篮子里拿了一个苹果。*（拥有某物）
+
 [6.26] *我明白了。*（理解）
+
 [6.27] *她变瘦了。*（达到或导致某种特定状态或条件）
 
-### 6.3.2.3 转喻
+#### 6.3.2.3 转喻
 
 *转喻*是一种*修辞手法*，其中一个词或短语被另一个相关联的词或短语所替代。
 
@@ -2781,44 +3152,53 @@ Sowa, J. (1991) Principles of Semantic Networks: Explorations in the Representat
 
 [6.28] *她的事业如凤凰般崛起。*
 
-### 6.3.2.4 轭式搭配测试
+#### 6.3.2.4 轭式搭配测试
 
 *轭式搭配*是指一个词以一种方式有意义，而以另一种方式则无意义的用法。以下是一些在语义上引起冲突的*轭式搭配*示例：
 
 [6.29] *既不发动战争，也不发动和平。*
+
 – 有“发动战争”（wage war）这个说法，但“发动和平”（wage peace）在字面上是不正确的。
+
 [6.30] *他看着闪电的亮光和雷暴的轰鸣。*
+
 – 他只能“看”闪电，而不能“看”雷声。
 
 语义分析中的*轭式搭配测试*包括在一个句子中使用一个据称有歧义的表达，使其多个可能的含义挤在一起，看它是否合理。让我们以 *serve* 一词为例：
 
 [6.31] *哪些美国联合航空公司的航班提供晚餐？*
+
 [6.32] *杰克在军队服役吗？*
+
 [6.33] *美国联合航空公司的航班提供晚餐和军队服务吗？*
 
 这表明 *serve* 有两个不同的含义，尽管 [6.33] 听起来可能有些奇怪。
 
-### 6.3.2.5 同义词
+#### 6.3.2.5 同义词
 
 *同义词*是在某些或所有语境中意义相同的词。它们通常出现在语言的不同语境中，例如正式和非正式语言、日常对话和商务信函中。同义词在使用时意义有细微差别，尽管它们意义相同，例如 *create/make*（创造/制作），*start/begin*（开始），*big/huge*（大/巨大），*attempt/try*（尝试），*house/mansion*（房子/豪宅），*pretty/beauty*（漂亮/美丽）。如果两个同义词在所有情况下都可以互换并保持相同的意义，则它们有两个词位。
 
 然而，在现实世界中，关于两个词是否真正是*同义词*，*真正的*同义关系非常少。其背后的逻辑是，如果它们是不同的词，那么它们必然意味着不同的东西，或者在用法上存在某些语境差异，不可能在所有情况下都相同。在许多情况下，即使意义的许多方面相同，两个词在出现时也并非完全可互换。这些词由于礼貌、俚语、语域、体裁等概念的不同，在使用和意义上有所不同。
 
 例如，*large* 与 *big*（它们*完全*相同吗？）
+
 [6.34] *这座建筑非常大* 与
+
 [6.35] *这座建筑非常巨大。*
+
 [6.36] *珍妮特是她的姐姐* 与
+
 [6.37] *珍妮特是她的大姐姐。*
 
 尽管这两个词在描述*尺寸*时意义相同，但 *big* 在描述*长幼*时还有一个额外的“年长”的概念。
 
-### 6.3.2.6 反义词
+#### 6.3.2.6 反义词
 
 *反义词*是词义之间具有相反语境意义的词。它是一个其他语义关系不占据的位置，无论人类倾向于将经验二分对比，这种对比并不容易判断。
 
 然而，反义词的概念是不可估量的。人类从童年起就理解*相反*的概念，在日常生活中遇到它们，甚至使用*反义词*作为一种认知方法来组织观念、概念和经验，例如 *big*（大）与 *small*（小），*dark*（暗）与 *bright*（亮），*hot*（热）与 *cold*（冷），*in*（里）与 *out*（外）。反义词也可用于解释二元、量级或位置上的*对立*，例如 *long*（长）与 *short*（短），*fast*（快）与 *slow*（慢），以及 *up*（上）与 *down*（下）。
 
-### 6.3.2.7 下位词与上位词
+#### 6.3.2.7 下位词与上位词
 
 *下位词*是指一个词义是另一个词义的具体化，在语言学中表示另一个意义的子类，例如 *truck*（卡车）是 *vehicle*（车辆）的下位词，*mango*（芒果）是 *fruit*（水果）的下位词，*chair*（椅子）是 *furniture*（家具）的下位词；或者反过来，*上位词/上义词*（hyper 意为“超级”），例如 *vehicle* 是 *truck* 的上位词，*fruit* 是 *mango* 的上位词，*furniture* 是 *chair* 的上位词。
 
@@ -2835,11 +3215,14 @@ Sowa, J. (1991) Principles of Semantic Networks: Explorations in the Representat
 3. *传递性*意味着如果 A 蕴含 B，B 蕴含 C，那么 A 蕴含 C，例如 *truck*、*vehicle*、*transport*（运输），其中 *truck* 是 *vehicle* 的下位词，*vehicle* 是 *transport* 的下位词，所以 *truck* 是 *transport* 的下位词。
 4. *IS-A层次结构*，其中 *A IS-A B*（或 *A IsA B*），且在 OOP 中 *B subsumes A*（B 包含 A）。
 
-### 6.3.2.8 下位词与实例
+#### 6.3.2.8 下位词与实例
+
+
 
 *下位词*具有*实例*和*类*的概念。在语言学中，*实例*可以被视为具有唯一实体的专有名词。例如，*New York*（纽约）是 *city*（城市）的一个实例；*USA*（美国）是 *country*（国家）的一个实例。这被视为面向对象编程中*类*与*对象*之间的关系。
 
 简而言之，*类*是事物和对象的概念，而*对象*是类的实例。例如，*人*是一个描述个体的*类*概念，而*杰克*是一个*对象*，即该*类*概念的一个*实例*。
+
 一个简单的测试：*汽车*和*特斯拉*之间的关系，它们是*类-对象*关系还是*类-子类*关系？
 
 ## 6.4 词义消歧
@@ -2847,29 +3230,41 @@ Sowa, J. (1991) Principles of Semantic Networks: Explorations in the Representat
 ### 6.4.1 什么是词义消歧（WSD）？
 
 *词义消歧（WSD）*（Aguirre and Edmonds 2007）是计算语言学中一个著名的挑战，涉及识别句子/话语中所使用单词的*正确语义含义*。WSD 是确定在自然语言处理的特定上下文中使用一个单词时，其哪个含义被激活的能力。
+
 *词汇歧义*是任何自然语言处理系统可能遇到的初始问题之一。总之，词性标注用于解决*句法歧义*，而 WSD 用于解决*语义歧义*。然而，解决语义歧义总是比解决句法歧义更困难。考虑单词 *bass* 的不同含义示例：
+
 [6.38] *简讨厌听到低音。*
+
 [6.39] *杰克正在吃炸鲈鱼。*
+
 它在 [6.38] 中代表一种乐器，在 [6.39] 中代表一种鱼，具有完全不同的词义。因此，通过使用 WSD，这两个句子可以解释如下：
+
 [6.40] *简讨厌听到低音/乐器声。*
+
 [6.41] *杰克正在吃炸鲈鱼/鱼。*
 
 ### 6.4.2 WSD 的难点
 
 WSD 有五个主要关注点：(1) 词典间的含义差异，(2) 词性标注，(3) 评判者间差异，(4) 语用学（话语），以及 (5) 义项离散性。
+
 1. **词典间的含义差异。**
+
 WSD 的一个问题是义项判定，因为词典和同义词词典提供了多个词义划分。许多 WSD 研究论文通常使用 WordNet（WordNet 2022a）作为英语的参考词义语料库。它可以被视为一个综合词库，由单词概念及其与其他概念（例如同义词）的语义关系组成。例如，*car* 的概念被解释为 {*car*, *auto*, *automobile*, *machine*, motorcar}。BabelNet（2022）是一个近期的多语言百科词典，支持多语言 WSD。
 
 2. **词性标注。**
+
 WSD 和词性标注都涉及对单词进行消歧或标注。然而，用于其中一种的算法往往对另一种效果不佳，主要原因是单词的词性主要由相邻的一到三个单词决定，而词义在许多情况下则由更远的单词决定。例如，根据当前的研究和发现（Agirre and Edmonds 2007），词性标注算法的成功率约为 96%，而使用监督学习（SL）的 WSD 成功率约为 75%。
 
 3. **评判者间差异。**
+
 WSD 系统在任务上的测试结果通常与人类的结果进行比较。虽然为文本分配词性很容易，但在训练中标记词义却很困难。由于人类表现是标准，它是计算机性能的上限。然而，人类在粗粒度区分上的表现远好于细粒度区分，这也是近期 WSD 评估练习中将测试重点放在前者研究上的原因。
 
 4. **语用学（话语）。**
+
 语用学和话语是自然语言处理中的复杂问题。许多人工智能研究人员认为，如果不进行某种形式的合理本体分析和语用层面的世界知识，就无法分析单词的含义。此外，有时需要常识来区分文本中指代或后指代中的代词等单词。
 
 5. **义项离散性。**
+
 词义的概念有时是不可预测且有争议的。大多数人在粗粒度同形异义词层面的语义解释上可以达成一致，但深入到细粒度多义词层面则可能导致分歧。例如，Senseval-2（Preiss 2006）使用细粒度的义项区分，只有 85% 的标注词可以达成一致。单词的含义是无限可变的，原则上依赖于上下文，不能轻易分解为不同的或独立的子含义。
 
 ### 6.4.3 WSD 的方法
@@ -2893,10 +3288,15 @@ WSD 常用的方法包括 (1) 知识库（KB），(2) 监督学习（SL），(3)
 表 6.1 WordNet 基本统计信息
 
 | 类别 | 唯一字符串 |
+
 | :--- | :--- |
+
 | 名词 | 117,798 |
+
 | 动词 | 11,529 |
+
 | 形容词 | 22,479 |
+
 | 副词 | 4,481 |
 
 WordNet 的结构是计算语言学和自然语言处理实现不可或缺的工具。它类似于同义词词典，并按含义对单词进行分组。然而，它们有基本区别：(a) WordNet 除了*词形*外还指明了*词义*。因此，在网络中彼此靠近的单词在语义上相关甚至是同义词。(b) WordNet 编码了单词之间的语义关系，而同义词词典中的单词除了表面含义的相似性外，没有遵循明显的模式。
@@ -2920,21 +3320,33 @@ WordNet 结构是 WordNet 网络中单词关系的概念，用于在图 6.2 中�
 主要的词汇关系包括以下几种：
 
 - *同义关系*：意义相似的词。
+
 - *多义关系*：具有多个含义的词。
+
 - *下义/上义关系*：词之间的 *IS-A* 关系。
+
 - *部分/整体关系*：词之间的 *部分-整体* 关系。
+
 - *反义关系*：词之间的相反意义。
+
 - *动词方式关系*：适用于动词，例如，whisper 是 speak 的一种方式。
 
 **表 6.2** WordNet 中捕捉的主要词汇关系及示例
 
 | 语义关系 | 句法类别 | 示例 |
+
 | :--- | :--- | :--- |
+
 | 同义关系（相似） | 名词、动词、形容词、副词 | pipe, tube rise, ascend sad, unhappy rapidly, speedily |
+
 | 反义关系（相反） | 形容词、副词、（名词、动词） | wet, dry powerful, powerless friendly, unfriendly rapidly, slowly |
+
 | 下义关系（下位） | 名词 | sugar maple, maple maple, tree tree, plant |
+
 | 部分关系（部分） | 名词 | brim, hat gin, martini ship, fleet |
+
 | 动词方式关系（方式） | 动词 | march, walk whisper, speak |
+
 | 蕴含关系 | 动词 | drive, ride divorce, marry |
 
 注：N = 名词，Adj = 形容词，V = 动词，Av = 副词
@@ -2958,7 +3370,9 @@ WordNet 结构是 WordNet 网络中单词关系的概念，用于在图 6.2 中�
 *MeSH 本体论*的用途包括以下几点：
 
 1. 作为入口词的同义词，例如 *sucrose* 和 *saccharose*。
+
 2. 来自层次结构的上义词，例如 *sucrose* 是一种 *glycosyl glycoside*。
+
 3. 在 *MEDLINE/PubMed* 数据库中的索引，例如书目数据库 NLM 包含 2000 万篇期刊文章，每篇文章手动分配了 10-20 个 *MeSH* 术语。
 
 ## 6.7 词语相似度与同义词词典方法
@@ -2978,43 +3392,62 @@ WordNet 结构是 WordNet 网络中单词关系的概念，用于在图 6.2 中�
 *基于路径的相似度*旨在概括地检查两个概念。如果两个概念在同义词词典层次结构中邻近，则它们是相似的。*同义词集树*（图）中两个同义词集节点之间的距离（路径）可以很好地指示两个概念之间的语义相似度。这种评估方法被称为*基于路径*的相似度度量。图 6.4 显示了概念 car 的基于路径相似度的示例。请注意，所有概念到自身的路径值均为 1。
 
 例如：
-pathlen(car, car) = 1
-pathlen(car, automotive) = 2
-pathlen(car, truck) = 3
-pathlen(car, minibike) = 5
-pathlen(car, transport) = 5
-pathlen(car, artifact) = 7
-pathlen(car, tableware) = 10
-pathlen(car, fork) = 12
+
+`pathlen(car, car) = 1`
+
+`pathlen(car, automotive) = 2`
+
+`pathlen(car, truck) = 3`
+
+`pathlen(car, minibike) = 5`
+
+`pathlen(car, transport) = 5`
+
+`pathlen(car, artifact) = 7`
+
+`pathlen(car, tableware) = 10`
+
+`pathlen(car, fork) = 12`
 
 一般来说：
 
-pathlen(c1, c2) = 1 + 上义图中意义节点 c1 和 c2 之间最短路径的边数 (6.1)
+`pathlen(c1, c2) = 1 + 上义图中意义节点 c1 和 c2 之间最短路径的边数` (6.1)
 
-其中 pathlen(c1, c2) 的范围是 0 到 1。
+其中 `pathlen(c1, c2)` 的范围是 0 到 1。
 
-两个节点（概念）的基于路径的相似度 simpath(c1, c2) 由下式给出：
+两个节点（概念）的基于路径的相似度 `simpath(c1, c2)` 由下式给出：
 
-simpath(c1, c2) = 1 / pathlen(c1, c2) (6.2)
+`simpath(c1, c2) = 1 / pathlen(c1, c2)` (6.2)
 
-wordsim(w1, w2) = max(simpath(c1, c2))
-∀c1 ∈ senses(w1), c2 ∈ senses(w2) (6.3)
+`wordsim(w1, w2) = max(simpath(c1, c2))`
+
+`∀c1 ∈ senses(w1), c2 ∈ senses(w2)` (6.3)
 
 以 car 概念为例：
-simpath(car, car) = 1/1 = 1.0.
-simpath(car, automotive) = 1/2 = 0.50.
-simpath(car, truck) = 1/3 = 0.33.
-simpath(car, minibike) = 1/5 = 0.20.
-simpath(car, transport) = 1/5 = 0.20.
-simpath(car, artifact) = 1/7 = 0.14.
-simpath(car, tableware) = 1/10 = 0.10.
-simpath(car, fork) = 1/12 = 0.08.
+
+`simpath(car, car) = 1/1 = 1.0.`
+
+`simpath(car, automotive) = 1/2 = 0.50.`
+
+`simpath(car, truck) = 1/3 = 0.33.`
+
+`simpath(car, minibike) = 1/5 = 0.20.`
+
+`simpath(car, transport) = 1/5 = 0.20.`
+
+`simpath(car, artifact) = 1/7 = 0.14.`
+
+`simpath(car, tableware) = 1/10 = 0.10.`
+
+`simpath(car, fork) = 1/12 = 0.08.`
 
 ### 6.7.3 基于路径相似度的问题
 
 让我们假设每个链接表示一个均匀的距离。看起来 car 到 minibike 比 car 到 transport 更近，因为在同义词集树中，更高的同义词集更抽象，例如，object 比 artifact 抽象，transport 比 vehicle 抽象。
 
-尽管 *simpath(car, minibike)* 和 *simpath(car, transport)* 的值相同，但它们之间的*语义关系*不同；自然地，同义词集树中其他分支的同义词集在概念上关联度较低，例如 *car* 与 *tableware* 甚至 *fork*。
+
+
+尽管`simpath(car, minibike)`和`simpath(car, transport)`的值相同，但它们之间的*语义关系*不同；自然地，同义词集树中其他分支的同义词集在概念上关联度较低，例如`car`与`tableware`甚至`fork`。
 
 因此，建议采用一种能够独立表示每条边成本的度量，使得与抽象节点关联的词语具有较低的相似度分数。
 
@@ -3022,67 +3455,93 @@ simpath(car, fork) = 1/12 = 0.08.
 
 *信息内容相似度*度量使用信息内容（IC）来评估分类体系中的语义相似度，该方法最早由 Philip Resnik 教授提出，其杰出工作《使用信息内容评估分类体系中的语义相似度》发表于1995年（Resnik 1995）。
 
-我们将 *P(c)* 定义为语料库中随机词语属于概念 *c* 实例的概率。对于层次结构中每个概念正式关联的词语，存在一个唯一的随机变量。对于给定概念，每个观察到的名词要么以概率 *P(c)* 属于该概念，要么以概率 *1 - P(c)* 不属于该概念。所有词语都是根节点实体的成员，即 *P(root) = 1*；层次结构中较低的节点具有较低的概率。
+我们将`P(c)`定义为语料库中随机词语属于概念`c`实例的概率。对于层次结构中每个概念正式关联的词语，存在一个唯一的随机变量。对于给定概念，每个观察到的名词要么以概率`P(c)`属于该概念，要么以概率`1 - P(c)`不属于该概念。所有词语都是根节点实体的成员，即`P(root) = 1`；层次结构中较低的节点具有较低的概率。
 
-信息内容相似度通常通过语料库计数来确定。以 *car* 概念为例，每个 *car* 实例都计入 *automotive*、*wheeled vehicle*、*vehicle* 等的频率。因此，给定 *word(c)* 是节点 *c* 所有子节点词语的集合，语料库中信息内容相似度概率 *P(c)* 由公式 6.4 给出：
+信息内容相似度通常通过语料库计数来确定。以`car`概念为例，每个`car`实例都计入`automotive`、`wheeled vehicle`、`vehicle`等的频率。因此，给定`word(c)`是节点`c`所有子节点词语的集合，语料库中信息内容相似度概率`P(c)`由公式 6.4 给出：
 
-$$P(c) = \frac{\sum_{w \in words(c)} count(w)}{N}$$
+```
+P(c) = \frac{\sum_{w \in words(c)} count(w)}{N}
+```
 
-因此，(1) *words(transport)* = {transport, wheeled vehicle, automotive, car, truck, motorcycle, minibike}，(2) *words(automotive)* = {car, truck}。
+因此，(1) `words(transport)` = {transport, wheeled vehicle, automotive, car, truck, motorcycle, minibike}，(2) `words(automotive)` = {car, truck}。
 
-图 6.5 展示了 *car* 关联的同义词集树，其中每个语料库中 *P(c)* 值计算至 transport 层级。
+图 6.5 展示了`car`关联的同义词集树，其中每个语料库中`P(c)`值计算至 transport 层级。
 
 IC 由下式给出：
 
-$$IC(c) = -\log P(c)$$
+```
+IC(c) = -\log P(c)
+```
 
 其中最低共同上位词（LCS）由下式给出：
 
-$$LCS(c_1, c_2) = \text{the lowest common subsumer}$$
+```
+LCS(c_1, c_2) = \text{the lowest common subsumer}
+```
 
-即，层次结构中*包含*（是...的上位词）$c_1$ 和 $c_2$ 的最低节点，即可应用 IC 作为相似度度量。
+即，层次结构中*包含*（是...的上位词）`c_1`和`c_2`的最低节点，即可应用 IC 作为相似度度量。
 
 ## 6.7.5 Resnik 方法
 
 Resnik 方法（Resnik 1995, 1999）指的是两个词语在其共同信息邻域内的相似度。它定义为测量最具信息量的共同 IC，即两个节点的（最低）*上位词*（MIS/LCS），由下式给出：
 
-$\mathrm{sim}_{\mathrm{Resnik}}(c_1, c_2) = -\log P(\mathrm{LCS}(C_1, C_2))$ (6.7)
+```
+\mathrm{sim}_{\mathrm{Resnik}}(c_1, c_2) = -\log P(\mathrm{LCS}(C_1, C_2)) (6.7)
+```
 
 ## 6.7.6 Dekang Lin 方法
 
-Dekang Lin 方法由 Dekang Lin 教授在其1998年 ICML 会议论文《相似性的信息论定义》中提出（Lin 1998）。它不仅确定概念 A 和 B 的共同点，还确定它们之间的差异。它关注 (1) *共同性* 和 (2) *差异性*。共同性，表示为 $IC(\mathrm{common}(A,B))$，意味着 A 和 B 的共同点越多，*相似度*越高。差异性，表示为 $IC(\mathrm{description}(A,B)) - IC(\mathrm{common}(A,B))$，意味着 A 和 B 的差异越大，*相似度*越低。
+Dekang Lin 方法由 Dekang Lin 教授在其1998年 ICML 会议论文《相似性的信息论定义》中提出（Lin 1998）。它不仅确定概念 A 和 B 的共同点，还确定它们之间的差异。它关注 (1) *共同性*和 (2) *差异性*。共同性，表示为`IC(\mathrm{common}(A,B))`，意味着 A 和 B 的共同点越多，*相似度*越高。差异性，表示为`IC(\mathrm{description}(A,B)) - IC(\mathrm{common}(A,B))`，意味着 A 和 B 的差异越大，*相似度*越低。
 
 相似度定理是通过陈述 A 和 B 共同性所需的信息量与描述 A 和 B 是什么所需的信息量之比来衡量 A 和 B 之间的相似度：
 
-$\mathrm{sim}_{\mathrm{Lin}}(A,B) = \log P(\mathrm{common}(A,B)) / \log P(\mathrm{description}(A,B))$ (6.8)
+```
+\mathrm{sim}_{\mathrm{Lin}}(A,B) = \log P(\mathrm{common}(A,B)) / \log P(\mathrm{description}(A,B)) (6.8)
+```
 
-他进一步修改了 *Resnik 方法*，证明共同信息是 LCS IC 的两倍，由下式给出：
+他进一步修改了*Resnik 方法*，证明共同信息是 LCS IC 的两倍，由下式给出：
 
-$$\text{SimLin}(c_1, c_2) = \frac{2 \times \log P(\text{LCS}(c_1, c_2))}{\log P(c_1) + \log P(c_2)} \quad (6.9)$$
+```
+\text{SimLin}(c_1, c_2) = \frac{2 \times \log P(\text{LCS}(c_1, c_2))}{\log P(c_1) + \log P(c_2)} \quad (6.9)
+```
 
-以 *car* 概念为例：
+以`car`概念为例：
 
-$$\text{SimLin}(\text{car}, \text{minibike}) = \frac{2 \times \log P(\text{wheeled vehicle})}{\log P(\text{car}) + \log P(\text{minibike})}$$
-$$= \frac{2 \times \log P(0.102)}{\log P(0.00872) + \log P(0.000537)} = 0.372$$
+```
+\text{SimLin}(\text{car}, \text{minibike}) = \frac{2 \times \log P(\text{wheeled vehicle})}{\log P(\text{car}) + \log P(\text{minibike})}
+```
 
-$$\text{SimLin}(\text{car}, \text{truck}) = \frac{2 \times \log P(\text{automotive})}{\log P(\text{car}) + \log P(\text{truck})}$$
-$$= \frac{2 \times \log P(0.0172)}{\log P(0.00872) + \log P(0.00117)} = 0.707$$
+```
+= \frac{2 \times \log P(0.102)}{\log P(0.00872) + \log P(0.000537)} = 0.372
+```
 
-此计算表明，在表 6.5 的层次树中，*car* 与 *truck* 的关联度高于与 *minibike* 的关联度。
+```
+\text{SimLin}(\text{car}, \text{truck}) = \frac{2 \times \log P(\text{automotive})}{\log P(\text{car}) + \log P(\text{truck})}
+```
+
+```
+= \frac{2 \times \log P(0.0172)}{\log P(0.00872) + \log P(0.00117)} = 0.707
+```
+
+此计算表明，在表 6.5 的层次树中，`car`与`truck`的关联度高于与`minibike`的关联度。
 
 ## 6.7.7 （扩展）Lesk 算法
 
-*（扩展）Lesk 算法*使用基于同义词词典的算法来测量包含相似词语的释义，以评估概念相似度。例如，*drawing paper* 是一种用于 *drafting* 的纸张，包括将设计从特制纸张转移到玻璃、木材甚至金属表面的艺术。
+*（扩展）Lesk 算法*使用基于同义词词典的算法来测量包含相似词语的释义，以评估概念相似度。例如，`drawing paper`是一种用于`drafting`的纸张，包括将设计从特制纸张转移到玻璃、木材甚至金属表面的艺术。
 
-对于出现在两个释义中的所有 *n* 词短语：
+对于出现在两个释义中的所有`n`词短语：
 
-- 1. 增加 $n^2$ 分。
-- 2. *Paper* 和 specially prepare 得 $1 + 2^2 = 5$ 分。
+- 1. 增加`n^2`分。
+
+- 2. `Paper`和 specially prepare 得`1 + 2^2 = 5`分。
+
 - 3. 评估定义上位词和下位词释义的其他关系的重叠部分。
 
-扩展的 Lesk 相似度（$\text{sim}_{\text{eLesk}}$）由下式给出：
+扩展的 Lesk 相似度（`\text{sim}_{\text{eLesk}}`）由下式给出：
 
-$$\text{sim}_{\text{eLesk}}(c_1, c_2) = \sum_{r, q \in \text{RELS}} \text{overlap}(\text{gloss}(r(c_1)), \text{gloss}(q(c_2))) \quad (6.10)$$
+```
+\text{sim}_{\text{eLesk}}(c_1, c_2) = \sum_{r, q \in \text{RELS}} \text{overlap}(\text{gloss}(r(c_1)), \text{gloss}(q(c_2))) \quad (6.10)
+```
 
 ## 6.8 分布式相似度
 
@@ -3091,8 +3550,11 @@ $$\text{sim}_{\text{eLesk}}(c_1, c_2) = \sum_{r, q \in \text{RELS}} \text{overla
 意义的分布式模型可以被视为一种意义的向量空间模型。Zellig Harris 教授（1909–1992）声称，眼科医生和眼科医师...几乎出现在相同的环境中...（Harris 1954），这意味着如果 A 和 B 具有几乎相同的环境，则 A 和 B 是同义词。John R Firth 爵士（1890–1960）也指出，你应该通过词语的伴生词来认识它！（Firth 1957）：
 
 - [6.41] A bottle of Baileys is on the table.
+
 - [6.42] Many coffee drinkers like Baileys.
+
 - [6.43] Baileys will make you drunk.
+
 - [6.44] We make Baileys out of Irish whiskey and cream.
 
 人类可以从上下文词语猜测 Baileys 是一种添加了奶油和爱尔兰威士忌的含酒精咖啡饮料。这意味着，如果两个词语在用于算法解释的词语上下文中相似，则它们在语义上相似。
@@ -3100,51 +3562,73 @@ $$\text{sim}_{\text{eLesk}}(c_1, c_2) = \sum_{r, q \in \text{RELS}} \text{overla
 ### 6.8.2 词向量
 
 词向量是一个权重向量。在简单的 1-of-N 编码中，向量中的每个元素都与词汇表中的一个词相关联。词编码是向量，其中对应元素设置为 1，其他元素为 0。
-给定目标词 w，假设词典 $v_i$ 中的每个 N 词都有一个二元特征 $f_i$，则词向量由下式给出：
 
-$W = (f_1, f_2, f_3, \dots f_N)$ (6.11)
+给定目标词`w`，假设词典`v_i`中的每个 N 词都有一个二元特征`f_i`，则词向量由下式给出：
 
-应用于上述 Baileys 示例，如果 $w = Baileys$，$f_1 = coffee$，$f_2 = whiskey$，$f_3 = beer$，$f_4 = cream$，...
+```
+W = (f_1, f_2, f_3, \dots f_N) (6.11)
+```
 
-$w = (1, 1, 0, 1, \dots)$ (6.12)
+应用于上述 Baileys 示例，如果`w = Baileys`，`f_1 = coffee`，`f_2 = whiskey`，`f_3 = beer`，`f_4 = cream`，...
+
+```
+w = (1, 1, 0, 1, \dots) (6.12)
+```
 
 ### 6.8.3 词项-文档矩阵
 
-在此方法中，文本数据表示为矩阵。行代表待分析数据中的句子，列代表矩阵的词语。每个单元格是词项 t 在文档 d 中的计数：$tf_{t,d}$，每个文档是 $\mathbb{N}^v$ 中的一个计数向量。
+在此方法中，文本数据表示为矩阵。行代表待分析数据中的句子，列代表矩阵的词语。每个单元格是词项`t`在文档`d`中的计数：`tf_{t,d}`，每个文档是`\mathbb{N}^v`中的一个计数向量。
 
-表 6.3 展示了一个*词项-文档矩阵*，用于研究来自威廉·莎士比亚（1564–1616）（Shakespeare 2021）的《莎士比亚全集》中的六部著名文学作品：《皆大欢喜》、《亨利五世》、《尤利乌斯·凯撒》和《第十二夜》，阿瑟·柯南·道尔（Doyle 2019）的《福尔摩斯历险记》，以及赫尔曼·梅尔维尔（1819–1891）（Melville 2012）的《白鲸记》中四个重要词语：*battle*、*soldier*、*fool* 和 *trick* 的关系。
+表 6.3 展示了一个*词项-文档矩阵*，用于研究来自威廉·莎士比亚（1564–1616）（Shakespeare 2021）的《莎士比亚全集》中的六部著名文学作品：《皆大欢喜》、《亨利五世》、《尤利乌斯·凯撒》和《第十二夜》，阿瑟·柯南·道尔（Doyle 2019）的《福尔摩斯历险记》，以及赫尔曼·梅尔维尔（1819–1891）（Melville 2012）的《白鲸记》中四个重要词语：`battle`、`soldier`、`fool`和`trick`的关系。
 
 它表明：
 
-- 1. 如果两个文档 *Julius Caesar* 和 *Henry V* 的词项-文档向量相似，如表 6.4 所示，则它们相似。
-- 2. 每个词是 $\mathbb{N}^D$ 中的一个计数向量，作为一行。表 6.5 显示了词语 *fool* 在这六个文档中的行向量。
-- 3. 如果两个词的词向量相似，则它们在语义上相似，例如 *fool* 和 *trick*。这是有道理的，因为与 *battle* 和 *soldier* 相比，它们在*语义上*相互关联，如表 6.6 所示。
+- 1. 如果两个文档`Julius Caesar`和`Henry V`的词项-文档向量相似，如表 6.4 所示，则它们相似。
+
+- 2. 每个词是`\mathbb{N}^D`中的一个计数向量，作为一行。表 6.5 显示了词语`fool`在这六个文档中的行向量。
+
+- 3. 如果两个词的词向量相似，则它们在语义上相似，例如`fool`和`trick`。这是有道理的，因为与`battle`和`soldier`相比，它们在*语义上*相互关联，如表 6.6 所示。
 
 **表 6.3** 六部著名英语文学的词项-文档矩阵
 
 | | As You Like It | Twelfth Night | Julius Caesar | Henry V | Adv of Sherlock Holmes | Moby Dick |
+
 |---|---|---|---|---|---|---|
+
 | battle | 1 | 1 | 8 | 15 | 1 | 20 |
+
 | soldier | 2 | 2 | 12 | 36 | 0 | 4 |
+
 | fool | 37 | 58 | 1 | 5 | 3 | 7 |
+
 | trick | 1 | 3 | 1 | 1 | 3 | 3 |
 
 **表 6.4** 通过文档向量比较的词项-文档矩阵
 
 | | As You Like It | Twelfth Night | Julius Caesar | Henry V | Adv of Sherlock Holmes | Moby Dick |
+
 |---|---|---|---|---|---|---|
+
 | battle | 1 | 1 | 8 | 15 | 1 | 20 |
+
 | soldier | 2 | 2 | 12 | 36 | 0 | 4 |
+
 | fool | 37 | 58 | 1 | 5 | 3 | 7 |
+
 | trick | 1 | 3 | 1 | 1 | 3 | 3 |
 
 **表 6.5** 六个文档域的计数向量示例
 
 | | As You Like It | Twelfth Night | Julius Caesar | Henry V | Adv of Sherlock Holmes | Moby Dick |
+
 |---|---|---|---|---|---|---|
+
 | battle | 1 | 1 | 8 | 15 | 1 | 20 |
+
 | soldier | 2 | 2 | 12 | 36 | 0 | 4 |
+
 | fool | 37 | 58 | 1 | 5 | 3 | 7 |
+
 | trick | 1 | 3 | 1 | 1 | 3 | 3 |
 
 ## 6.8 分布式相似度
@@ -3152,10 +3636,15 @@ $w = (1, 1, 0, 1, \dots)$ (6.12)
 表 6.6 通过六个文档的向量比较，展示两个相似词的示例
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 |
+
 |---|---|---|---|---|---|---|
+
 | battle | 1 | 1 | 8 | 15 | 1 | 20 |
+
 | soldier | 2 | 2 | 12 | 36 | 0 | 4 |
+
 | fool | 37 | 58 | 1 | 5 | 3 | 7 |
+
 | trick | 1 | 3 | 1 | 1 | 3 | 3 |
 
 可以使用更小的上下文来形成一个词-上下文矩阵，例如，*来自段落或搜索引擎的一组连续十个词*。现在，一个词由一个在上下文词数量上的向量来定义，这个上下文可以是整个文档、文献，或者搜索引擎中的一个词列表等。
@@ -3164,64 +3653,96 @@ $w = (1, 1, 0, 1, \dots)$ (6.12)
 
 ### 6.8.4 逐点互信息
 
-*逐点互信息（PMI）*用于评估事件 *x* 和 *y* 在独立情况下是否更频繁地共同出现，其计算公式为：
+*逐点互信息（PMI）*用于评估事件`x`和`y`在独立情况下是否更频繁地共同出现，其计算公式为：
 
-$$\text{PMI}(X,Y) = \log_2 \frac{P(x,y)}{P(x)P(y)} \quad (6.13)$$
+```
+\text{PMI}(X,Y) = \log_2 \frac{P(x,y)}{P(x)P(y)} \quad (6.13)
+```
 
 对于词语相似度测量应用，Church 和 Hanks (1990) 提出了两个词之间的 PMI，其计算公式为：
 
-$$\text{PMI}(\text{word}_1, \text{word}_2) = \log_2 \frac{P(\text{word}_1, \text{word}_2)}{P(\text{word}_1)P(\text{word}_2)} \quad (6.14)$$
+```
+\text{PMI}(\text{word}_1, \text{word}_2) = \log_2 \frac{P(\text{word}_1, \text{word}_2)}{P(\text{word}_1)P(\text{word}_2)} \quad (6.14)
+```
 
 Niwa 和 Nitta (1994) 提出了*正 PMI（或 PPMI）*，通过将所有小于零的 PMI 值替换为零值，这现在通常用于文档相似度比较的 PMI 计算中。
 
 ### 6.8.5 在词-上下文矩阵上计算 PPMI 的示例
 
-给定一个具有 *C* 列（上下文）和 *W* 行（词）的矩阵 *F*，其中 $f_{ij}$ 是 $w_i$ 在上下文 $c_j$ 中出现的次数，$\text{word}_1$ 和 $\text{word}_2$ 之间的*正 PMI(PPMI)*计算公式为：
+给定一个具有`C`列（上下文）和`W`行（词）的矩阵`F`，其中`f_{ij}`是`w_i`在上下文`c_j`中出现的次数，`\text{word}_1`和`\text{word}_2`之间的*正 PMI(PPMI)*计算公式为：
 
-$$\text{PPMI}(\text{word}_1, \text{word}_2) = \max\left(\log_2 \frac{P(\text{word}_1, \text{word}_2)}{P(\text{word}_1)P(\text{word}_2)}, 0\right) \quad (6.15)$$
-
-其中
-
-$$\begin{cases} \text{PMI}(W,C), & \text{if PMI}(W,C) > 0 \\ 0, & \text{if PMI}(W,C) < 0 \end{cases} \quad (6.16)$$
-
-$$p(W,C) = \frac{f_{ij}}{\sum_{i=1}^W \sum_{j=1}^C f_{ij}}, \quad p(W_i) = \frac{\sum_{j=1}^C f_{ij}}{N}, \quad p(C_j) = \frac{\sum_{i=1}^W f_{ij}}{N} \quad (6.17)$$
+```
+\text{PPMI}(\text{word}_1, \text{word}_2) = \max\left(\log_2 \frac{P(\text{word}_1, \text{word}_2)}{P(\text{word}_1)P(\text{word}_2)}, 0\right) \quad (6.15)
+```
 
 其中
 
-- $p(W, C)$ 是同时考虑*目标词 W* 和*上下文词 C* 的概率。
-- $p(W)$ 和 $p(C)$ 是*目标词 W* 和*上下文词 C* 出现的概率，如果它们是独立的，$f_{ij}$ 是 $W_i$ 在上下文 $C_j$ 中出现的次数。
+```
+\begin{cases} \text{PMI}(W,C), & \text{if PMI}(W,C) > 0 \\ 0, & \text{if PMI}(W,C) < 0 \end{cases} \quad (6.16)
+```
+
+```
+p(W,C) = \frac{f_{ij}}{\sum_{i=1}^W \sum_{j=1}^C f_{ij}}, \quad p(W_i) = \frac{\sum_{j=1}^C f_{ij}}{N}, \quad p(C_j) = \frac{\sum_{i=1}^W f_{ij}}{N} \quad (6.17)
+```
+
+其中
+
+- `p(W, C)`是同时考虑*目标词 W*和*上下文词 C*的概率。
+
+- `p(W)`和`p(C)`是*目标词 W*和*上下文词 C*出现的概率，如果它们是独立的，`f_{ij}`是`W_i`在上下文`C_j`中出现的次数。
 
 让我们以前面六个英语文学作品的文档-词矩阵为例，计算词和上下文的总计数和概率，如表 6.7 和 6.8 所示。
 
-$$P(W = \text{fool}, C = \text{As You Like It}) = 37 / 225 = 0.164$$
+```
+P(W = \text{fool}, C = \text{As You Like It}) = 37 / 225 = 0.164
+```
 
 **表 6.7** 六个上下文的词-上下文矩阵，包含词和上下文的总计数
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 | 词 |
+
 |---|---|---|---|---|---|---|---|
+
 | battle | 1 | 1 | 8 | 15 | 1 | 20 | 46 |
+
 | soldier | 2 | 2 | 12 | 36 | 0 | 4 | 56 |
+
 | fool | 37 | 58 | 1 | 5 | 3 | 7 | 111 |
+
 | trick | 1 | 3 | 1 | 1 | 3 | 3 | 12 |
+
 | 上下文 | 41 | 64 | 22 | 57 | 7 | 34 | 225 |
 
 **表 6.8** 六个上下文的词-上下文矩阵，包含词和上下文的总概率
 
 | 上下文 | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 | 词 |
+
 |---|---|---|---|---|---|---|---|
+
 | battle | 1 | 1 | 8 | 15 | 1 | 20 | 0.204 |
+
 | soldier | 2 | 2 | 12 | 36 | 0 | 4 | 0.249 |
+
 | fool | 37 | 58 | 1 | 5 | 3 | 7 | 0.493 |
+
 | trick | 1 | 3 | 1 | 1 | 3 | 3 | 0.053 |
+
 | 上下文 | 0.182 | 0.284 | 0.098 | 0.253 | 0.031 | 0.151 | 1 |
 
 **表 6.9** 六个上下文的词-上下文矩阵，包含 PPMI 值
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 |
+
 |---|---|---|---|---|---|---|
+
 | battle | 0.000 | 0.000 | 0.576 | 0.252 | 0.000 | 1.057 |
+
+
+
 | soldier | 0.000 | 0.000 | 0.785 | 0.931 | – | 0.000 |
+
 | fool | 0.604 | 0.608 | 0.000 | 0.000 | 0.000 | 0.000 |
+
 | trick | 0.000 | 0.000 | 0.000 | 0.000 | 2.084 | 0.503 |
 
 $P(W = fool) = 111 / 225 = 0.493$
@@ -3251,30 +3772,47 @@ $PMI(fool,C1) = \log \frac{0.164}{0.493 * 0.182} = 0.604$ (6.18)
 **表 6.10** 六个上下文的词-上下文矩阵，包含词和上下文的总计数（add-2 平滑）
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 | 词 |
+
 |---|---|---|---|---|---|---|---|
+
 | battle | 3 | 3 | 10 | 17 | 3 | 22 | 58 |
+
 | soldier | 4 | 4 | 14 | 38 | 2 | 6 | 68 |
+
 | fool | 39 | 60 | 3 | 7 | 5 | 9 | 123 |
+
 | trick | 3 | 5 | 3 | 3 | 5 | 5 | 24 |
+
 | 上下文 | 49 | 72 | 30 | 65 | 15 | 42 | 273 |
 
 **表 6.11** 六个上下文的词-上下文矩阵，包含词和上下文的总概率（add-2 平滑）
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 | 词 |
+
 |---|---|---|---|---|---|---|---|
+
 | battle | 0.011 | 0.011 | 0.037 | 0.062 | 0.011 | 0.081 | 0.212 |
+
 | soldier | 0.015 | 0.015 | 0.051 | 0.139 | 0.007 | 0.022 | 0.249 |
+
 | fool | 0.143 | 0.220 | 0.011 | 0.026 | 0.018 | 0.033 | 0.451 |
+
 | trick | 0.011 | 0.018 | 0.011 | 0.011 | 0.018 | 0.018 | 0.088 |
+
 | 上下文 | 0.179 | 0.264 | 0.110 | 0.238 | 0.055 | 0.154 | 1.000 |
 
 **表 6.12** 六个上下文的词-上下文矩阵，包含 PPMI 值（add-2 平滑）
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 |
+
 |---|---|---|---|---|---|---|
+
 | battle | 0.000 | 0.000 | 0.450 | 0.208 | 0.000 | 0.902 |
+
 | soldier | 0.000 | 0.000 | 0.628 | 0.853 | 0.000 | 0.000 |
+
 | fool | 0.569 | 0.615 | 0.000 | 0.000 | 0.000 | 0.000 |
+
 | trick | 0.000 | 0.000 | 0.129 | 0.000 | 1.333 | 0.303 |
 
 应用 add-2 平滑后的 PPMI 值词-上下文矩阵如表 6.12 所示。
@@ -3292,19 +3830,29 @@ $$\text{PPMI}_\alpha(w,c) = \max\left( \log \frac{P(w,c)}{P(w) P_\alpha(c)}, 0 \
 **表 6.13** 六个上下文的词-上下文矩阵，包含 PPMI 值（α = 0.80）
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 |
+
 |---|---|---|---|---|---|---|
+
 | battle | 0.000 | 0.000 | 0.144 | 0.000 | 0.000 | 0.625 |
+
 | soldier | 0.000 | 0.000 | 0.435 | 0.581 | – | 0.000 |
+
 | fool | 0.369 | 0.373 | 0.000 | 0.000 | 0.000 | 0.000 |
+
 | trick | 0.000 | 0.000 | 0.000 | 0.000 | 1.315 | 0.000 |
 
 **表 6.14** 六个上下文的词-上下文矩阵，包含 PPMI 值（α = 0.90）
 
 | | 《皆大欢喜》 | 《第十二夜》 | 《尤利乌斯·凯撒》 | 《亨利五世》 | 《福尔摩斯探案集》 | 《白鲸记》 |
+
 |---|---|---|---|---|---|---|
+
 | battle | 0.000 | 0.000 | 0.460 | 0.137 | 0.000 | 0.941 |
+
 | soldier | 0.000 | 0.000 | 0.711 | 0.858 | – | 0.000 |
+
 | fool | 0.587 | 0.592 | 0.000 | 0.000 | 0.000 | 0.000 |
+
 | trick | 0.000 | 0.000 | 0.000 | 0.000 | 1.798 | 0.217 |
 
 例如：假设 P(a) = 0.95 且 P(b) = 0.05：
@@ -3330,16 +3878,25 @@ $$\cos(\vec{v}, \vec{w}) = \frac{\vec{v} \cdot \vec{w}}{|\vec{v}| |\vec{w}|} = \
 表 6.15 来自六个样本文献的上下文与词语相似度
 
 | | C1:《皆大欢喜》 | C2:《第十二夜》 | C3:《尤利乌斯·凯撒》 | C4:《亨利五世》 | C5:《福尔摩斯历险记》 | C6:《白鲸记》 | Wx * Wx | W4 * Wx | Sim(W4, Wx) |
+
 |---|---|---|---|---|---|---|---|---|---|
+
 | W1:battle | 1 | 1 | 8 | 15 | 1 | 20 | 692 | 90 | 0.077 |
+
 | W2:soldier | 2 | 2 | 12 | 36 | 0 | 4 | 1462 | 68 | 0.035 |
+
 | W3:fool | 37 | 58 | 1 | 5 | 3 | 7 | 1511 | 247 | 0.124 |
+
 | W4:trick | 1 | 3 | 1 | 1 | 3 | 3 | 24 | | |
+
 | Cx * Cx | 1375 | 3378 | 210 | 1547 | 19 | 474 | | | |
+
 | C1 * Cx | | 2154 | 70 | 273 | 115 | 290 | | | |
+
 | Sim(C1, Cx) | | 0.453 | 0.044 | 0.093 | 0.082 | 0.157 | | | |
 
 对于词语比较，比较是在*W4: trick*与另外三个词之间进行的，涉及六个文献。其中，余弦相似度显示*W4:trick*与*W3:fool*的相似度最高，而另外两个词*W1:battle*和*W2:soldier*在含义和英语用法上实际上是相关的。
+
 它还展示了其他可能的相似度度量方法，包括*Jaccard*、*Dice*和*JSs*方法，其公式如下：
 
 $$\text{sim}_{\text{Jaccard}}(\vec{v}, \vec{w}) = \frac{\sum_{i=1}^{N} \min(v_i, w_i)}{\sum_{i=1}^{N} \max(v_i, w_i)} \quad (6.22)$$
@@ -3355,17 +3912,29 @@ $$\text{sim}_{JS}(\vec{v}, \vec{w}) = D\left(\vec{v} \middle| \frac{\vec{v} + \v
 ### 练习题
 
 - 6.1. 什么是语义分析？阐述并解释语义分析在自然语言处理中的重要性。举两个例子说明。
+
 - 6.2. 阐述并解释人类为何擅长语义分析。举两个例子支持你的答案。
+
 - 6.3. 词汇语义分析与组合语义分析有何区别？各举两个例子支持你的答案。
+
 - 6.4. 语言学中的词义是什么？阐述并解释词汇语义学的五种基本类型及其词义。各举两个例子说明。
+
 - 6.5. 语言学中的轭式修辞是什么？为何它在自然语言处理中很重要？举两个例子说明轭式测试如何用于测试句子/话语的语义正确性。
+
 - 6.6. 词义消歧中遇到的主要问题和困难是什么？各举一个例子支持你的答案。
+
 - 6.7. 阐述并解释解决词义消歧的四种主要方法。当今自然语言处理应用中常用哪种方法来解决词义消歧？为什么？
+
 - 6.8. WordNet框架中的同义词集是什么？举两个例子说明其工作原理以支持你的答案。
+
 - 6.9. 语义分析中的基于路径的相似度是什么？以*book*作为基本同义词集，构建一个类似表6.4的同义词集树，并计算与*book*相关的不同概念之间的所有基于路径的相似度。
+
 - 6.10. 基于第6.9题创建的同义词集树，使用（1）Resnik方法和（2）Dekang Lin方法计算相似度值，并与6.9中计算的结果进行比较。
+
 - 6.11. 什么是分布式相似度？阐述并解释用于分布式相似度度量的方法。
+
 - 6.12. 使用四部著名文学作品：（1）《白鲸记》（梅尔维尔 2012），（2）《小妇人》（路易莎·梅·奥尔科特 (1832–1888) (奥尔科特 2017)），（3）《福尔摩斯历险记》（道尔 2019），和（4）《战争与和平》（列夫·托尔斯泰 (1828–1910) (托尔斯泰 2019)）作为上下文文档，并（明智地）选择任意四个词来说明术语-上下文矩阵、PMI和PPMI如何在语义分析中用于文档和词语相似度度量。
+
 - 6.13. 使用add-K平滑方法进行PMI/PPMI计算（*k* = 1 和 2）以及不同的*α*值，重复第6.12题，并将结果与6.12中找到的结果进行比较。解释为何可以/不可以得到改进。
 
 ### 参考文献
@@ -3398,6 +3967,8 @@ Harris, Z. S. (1954). Distributional structure. Word (Worcester), 10(2-3), 146-1
 
 Kilgarriff, A. and Rosenzweig, J. (2000). Framework and results for english SENSEVAL. Computers and the Humanities, 34(1/2), 15-48.
 
+
+
 Kroeger, P. (2019) Analyzing meaning: An introduction to semantics and pragmatics (Textbooks in Language Sciences). Freie Universität Berlin.
 
 Lesk, M. (1986). Automatic sense disambiguation using machine readable dictionaries: How to tell a pine cone from an ice cream cone. ACM Special Interest Group for Design of Communication: Proceedings of the 5th annual international conference on Systems documentation. ACM; 24-26. https://doi.org/10.1145/318723.318728.
@@ -3426,8 +3997,7 @@ WordNet (2022a) WordNet official site. https://wordnet.princeton.edu/. Accessed 
 
 WordNet (2022b) WordNet browser official site: http://wordnetweb.princeton.edu/perl/webwn. Accessed 25 July 2022.
 
-## 第7章
-语用分析与话语
+# 第7章 语用分析与话语
 
 ## 7.1 引言
 
@@ -3448,6 +4018,7 @@ WordNet (2022b) WordNet browser official site: http://wordnetweb.princeton.edu/p
 CR（Bender and Lascarides 2019; Goddard 1998）是识别文本中描述真实世界实体的所有语言表达（也称为提及）的任务。这些提及被收集起来，并用正确的代词和名词短语（NPs）替换。这对人类来说很简单，但机器却经常出错。例如：
 
 [7.1] Jack saw Andrew in the examination hall. He looked nervous.
+
 [7.2] Jack saw the student in the examination hall. He looked nervous.
 
 人类和机器很可能会将前一个句子或话语中提到的第一个主语视为后续句子中代词的指代对象。例如，[7.1]中的He将指代Jack。然而，从人类视角看，[7.2]中的共指消解会认为He可能不指代Jack，而是指代the student，因为将学生与考试联系起来是自然且合乎逻辑的。
@@ -3455,6 +4026,7 @@ CR（Bender and Lascarides 2019; Goddard 1998）是识别文本中描述真实�
 下面的例子更为明显：
 
 [7.3] Jane talked to Amy about her examination result. She looked worried.
+
 [7.4] Jane talked to Amy about her examination result. She felt sorry about it.
 
 [7.3]中的She很可能指代Amy，她因为参加了考试而感到担忧，而不是Jane。
@@ -3468,20 +4040,25 @@ CR（Bender and Lascarides 2019; Goddard 1998）是识别文本中描述真实�
 在处理复杂的共指消解案例之前，让我们先看一些标准情况：
 
 [7.5] Jack gives Ian 1000 dollars. He is generous. （原句）。
+
 [7.6] Jack gives Ian 1000 dollars. Jack is generous. （进行共指消解后）。
+
 或者计算机能妥善处理的紧凑案例：
 
 [7.7] I voted for Jack as he is more aligned to my values, Ian said. （原句）。
+
 [7.8] Ian voted for Jack as Jack is more aligned to Ian’s values, Ian said. （进行共指消解后）。
 
 出自《福尔摩斯探案集》（Doyle 2019）：
 
 [7.9] I was seized with a keen desire to see Holmes again, and to know how was employing his extraordinary powers. （原句）。
+
 [7.10] Watson was seized with a keen desire to see Holmes again, and to know how Holmes was employing Holmes’ extraordinary powers. （进行共指消解后）。
 
 或者出自《波西米亚丑闻》中更具挑战性的著名话语：
 
 > [7.11] *To Sherlock Holmes, she is always “the woman.” I have seldom heard him mention her under any other name.* （原句）。
+
 [7.12] *To Sherlock Holmes, Irene Adler is always “the woman.” Watson has seldom heard Holmes mention Irene Adler under any other name.* （进行共指消解后）。
 
 [7.11]更具挑战性，因为*she*的指代名*Irene Adler*并未出现，但在两个句子之后，也没有表达对*Irene Adler*类似情感的情感。这种现象在语言学中被称为*下指*，即从后续的词或短语中获取意义。
@@ -3511,14 +4088,17 @@ CR（Bender and Lascarides 2019; Goddard 1998）是识别文本中描述真实�
 *共指（coreference）*出现在两个（或一组）术语指代同一个人或事物，并具有统一的指称以实现语言连贯性时。例如：
 
 [7.14] *Jack said Helen would arrive soon, and she did.*
+
 – *Helen*和*she*指代同一个人。
 
 共指并不总是容易确定，例如：
 
 [7.15] *Jack said he would join the term vs.*
+
 [7.16] *Jack told Ian to come, he smiled.*
 
 比较[7.15]和[7.16]，[7.15]很简单，因为*he*只能指代一个主语（名词）（即*Jack*），而[7.16]中的*he*可以指代*Jack*或*Ian*。
+
 确定*共指表达*在许多自然语言处理应用中很重要，例如*信息检索与抽取*、*文本摘要*以及*问答聊天机器人系统中的对话理解*。
 
 ### 7.2.4 共指关系的重要性
@@ -3544,6 +4124,7 @@ CR（Bender and Lascarides 2019; Goddard 1998）是识别文本中描述真实�
 除了阐述和主题关系，*共指关系*还有另一种类型，称为*推理类型*。它将第一句话/话语视为*论点*，随后是论点句的*解释*。对于推理论证，第一句话是*结果*，随后的句子是*原因*：
 
 [7.19] *杰克保管着伊恩的车钥匙。他昨晚喝醉了。*（连贯）对比
+
 [7.20] *杰克保管着伊恩的车钥匙。他今晚想去看电影。*（不连贯）
 
 [7.19] 中存在*连贯性*，因为第一句话与第二句话具有*语用意义*上的关联，而第二句话*可能*是对*杰克保管着伊恩的车钥匙*这一事件的解释或*原因*，根据常识/世界知识，这是因为*伊恩*喝醉了。因此，通过推理，*他*应该指*伊恩*而不是*杰克*。
@@ -3553,12 +4134,19 @@ CR（Bender and Lascarides 2019; Goddard 1998）是识别文本中描述真实�
 让我们看以下例子：
 
 +   [7.21] *海伦去超市买了一把大提琴。*
+
     [7.22] *她经常光顾那家店很久了。*
+
     [7.23] *她很高兴终于买到了大提琴。*
+
     [7.24] *她刚发现那家店关门了。*
+
     [7.25] *那是海伦光顾了很久的那家店。*
+
     [7.26] *她很高兴买到了那把大提琴。*
+
     [7.27] *它发出的音乐很美。*
+
     [7.28] *海伦到达时，它关门了。*
 
 *基于实体的连贯性模型*通过追踪话语中显著的中心实体来衡量连贯性。*中心化理论*（Grosz 等人，1995年）是一个著名的基于实体的连贯性理论，用于追踪实体（所谓的*中心实体*，CE）在话语模型的每个点上是否突出。对于[7.21]到[7.23]的例子，*海伦*自然会成为这些句子中*她*的指代对象。而在[7.25]中，中心实体从*超市*转移到[7.26]和[7.27]中的*大提琴*，在[7.28]中中心实体又转移回*那家店*，这使得情况更加复杂。
@@ -3589,30 +4177,32 @@ CR（Bender and Lascarides 2019; Goddard 1998）是识别文本中描述真实�
 
 ### 7.3.3 Hearst 的 TextTiling 方法
 
-Hearst 的 TextTiling（Hearst 1997）是一种典型的话语分割算法，用于将说明性文本细分为多个段落或自动分组的子主题片段，以表示原始文本中的内容。
 
-Hearst 的 TextTiling 方法是一种典型的无监督方法，不需要训练数据集和先验知识库。Hearst 的原始工作使用了来自《Stargazers》（一本科学杂志）的文章，并采用 TextTiling 方法将文章文本信息表征为子主题。
+
+Hearst 的 `TextTiling`（Hearst 1997）是一种典型的话语分割算法，用于将说明性文本细分为多个段落或自动分组的子主题片段，以表示原始文本中的内容。
+
+Hearst 的 `TextTiling` 方法是一种典型的无监督方法，不需要训练数据集和先验知识库。Hearst 的原始工作使用了来自《Stargazers》（一本科学杂志）的文章，并采用 `TextTiling` 方法将文章文本信息表征为子主题。
 
 例如，考虑从该杂志中提取的一篇 21 段的科学新闻文章，主题集中在地球和其他行星上生命的报道；其内容被表征为以下子主题讨论（Hearst 1997）：
 
-+   [第1–3段] 引言——对太空生命的探索
-    [第4–5段] 月球的化学成分
-    [第6–8段] 早期地月邻近性如何塑造了月球
-    [第9–12段] 月球如何帮助地球上的生命进化
-    [第13段] 地月系统的不可能性
-    [第14–16段] 双星/三星系统使生命不太可能出现
-    [第17–18段] 非双星/三星系统的低概率
-    [第19–20段] 地球太阳有利于生命的特性
-    [第21段] 总结
++ [第1–3段] 引言——对太空生命的探索
++ [第4–5段] 月球的化学成分
++ [第6–8段] 早期地月邻近性如何塑造了月球
++ [第9–12段] 月球如何帮助地球上的生命进化
++ [第13段] 地月系统的不可能性
++ [第14–16段] 双星/三星系统使生命不太可能出现
++ [第17–18段] 非双星/三星系统的低概率
++ [第19–20段] 地球太阳有利于生命的特性
++ [第21段] 总结
 
-TextTiling 是一种将完整文本文档划分为连贯的多段落单元的技术，这些单元对应于一系列子主题段落，如上例所示。该算法假设在子主题讨论期间，会使用一组词汇，并且子主题会相应地显著改变词汇表。
+`TextTiling` 是一种将完整文本文档划分为连贯的多段落单元的技术，这些单元对应于一系列子主题段落，如上例所示。该算法假设在子主题讨论期间，会使用一组词汇，并且子主题会相应地显著改变词汇表。
 
 从《Stargazers》文本中提取的术语分布，为每个句子编号分配了一个单位数的频率，零频率用空格表示（Hearst 1997），如图 7.1 所示。它揭示了术语：
 
-+   1. 在整个文本中频繁出现；例如，moon 和 planet 通常表示文本的主要主题。
-    2. 出现频率较低但分布均匀；例如，scientists 和 form 都是通用的，可用于创建子主题标题。
-    3. 像 space 和 star 这样的词在句子 5 到 20 和 60 到 90 中出现更频繁，而 term life 到 planet 在句子 58 到 78 中出现更频繁，这可能形成了两个不同的子主题讨论簇。
-    4. 像 life 到 species 这样的词有类似的现象，在句子 35–55 之间形成了一个自然的簇，并且与人类判断一致，作为“月球如何帮助地球上的生命进化”的子主题讨论。
+1. 在整个文本中频繁出现；例如，`moon` 和 `planet` 通常表示文本的主要主题。
+2. 出现频率较低但分布均匀；例如，`scientists` 和 `form` 都是通用的，可用于创建子主题标题。
+3. 像 `space` 和 `star` 这样的词在句子 5 到 20 和 60 到 90 中出现更频繁，而 `term life` 到 `planet` 在句子 58 到 78 中出现更频繁，这可能形成了两个不同的子主题讨论簇。
+4. 像 `life` 到 `species` 这样的词有类似的现象，在句子 35–55 之间形成了一个自然的簇，并且与人类判断一致，作为“月球如何帮助地球上的生命进化”的子主题讨论。
 
 这些结果表明，子主题中句子或段落背后的逻辑彼此一致，但与相邻主题中的段落不一致。
 
@@ -3628,9 +4218,11 @@ TextTiling 是一种将完整文本文档划分为连贯的多段落单元的技
 
 *词汇得分确定*包括计算每个伪句子间隙的词汇衔接得分。这个词汇衔接得分代表词语相似度。例如，取*间隙*前后的各十个伪句子，然后计算词向量之间的余弦相似度，其公式为：
 
-$$\text{sim}_{\text{cosine}}(\vec{b}, \vec{a}) = \frac{\vec{b} \cdot \vec{a}}{|\vec{b}| |\vec{a}|} = \frac{\sum_{i=1}^{N} b_i \times a_i}{\sqrt{\sum_{i=1}^{N} b_i^2} \sqrt{\sum_{i=1}^{N} a_i^2}}$$ (7.1)
+```
+sim_cosine(b, a) = (b · a) / (|b| |a|) = (Σ(i=1 to N) b_i × a_i) / (√(Σ(i=1 to N) b_i²) √(Σ(i=1 to N) a_i²))
+``` (7.1)
 
-*边界识别*涉及分配边界距离以识别新片段。首先创建相似度，然后计算*相似度谷*的深度值 $(a - b) + (c - b)$，如图 7.2 所示；然后，如果深度得分值大于阈值，则执行*分割*，如图 7.3 所示。
+*边界识别*涉及分配边界距离以识别新片段。首先创建相似度，然后计算*相似度谷*的深度值 `(a - b) + (c - b)`，如图 7.2 所示；然后，如果深度得分值大于阈值，则执行*分割*，如图 7.3 所示。
 
 ## 7.3.5 有监督的语篇分割
 
@@ -3642,7 +4234,7 @@ $$\text{sim}_{\text{cosine}}(\vec{b}, \vec{a}) = \frac{\vec{b} \cdot \vec{a}}{|\
 
 语篇标记或关键词/短语指示语篇结构，例如*晚上好*、*现在加入我们的广播新闻*，或*在片段开始/结束时加入公司*。它们可以是人工编码的，也可以通过特征选择自动确定。
 
-然而，衡量*精确率*、*召回率*和*F值*并不总是好的评估方法，因为它们对接近正确的结果不敏感。Pevzner和Hearst（2002）提出了一种用于文本分割的良好且有效的评估指标，称为*WindowDiff*方法。
+然而，衡量*精确率*、*召回率*和*F值*并不总是好的评估方法，因为它们对接近正确的结果不敏感。Pevzner 和 Hearst（2002）提出了一种用于文本分割的良好且有效的评估指标，称为*WindowDiff*方法。
 
 ## 7.4 语篇连贯性
 
@@ -3650,106 +4242,163 @@ $$\text{sim}_{\text{cosine}}(\vec{b}, \vec{a}) = \frac{\vec{b} \cdot \vec{a}}{|\
 
 *文本连贯*指的是以下方面的应用：
 
-1.  语篇子领域（称为*修辞结构*）与整体理论（称为*修辞结构理论*）之间的连贯关系。这是一种文本组织理论，描述了文本各部分之间存在的关系。它由Mann和Thompson（1988）在他们1988年发表的著名论文《修辞结构理论：迈向文本组织的功能理论》中提出。该理论是作为计算机辅助文本生成研究的一部分发展起来的，应用于文本摘要和自然语言处理研究人员使用的应用中。
-2.  语篇子部分的排序，称为*语篇主题结构*。它是语篇衔接的关键，体现了语篇分析的精髓。在过去几十年中被广泛采用，并已成为文本分析的关键组成部分。将文本线性分割为适当的主题结构可以揭示有价值的信息，例如文本的整体主题结构，可用于文本摘要、信息检索和语篇分析等文本分析任务。
-3.  *指称表达式*（RE）是任何名词短语（NP）或NP的替代词，其在口语、手语或书面文本中的功能是单独指代一个人、地点、物体或一群人、地点、物体等。
+1. 语篇子领域（称为*修辞结构*）与整体理论（称为*修辞结构理论*）之间的连贯关系。这是一种文本组织理论，描述了文本各部分之间存在的关系。它由 Mann 和 Thompson（1988）在他们 1988 年发表的著名论文《修辞结构理论：迈向文本组织的功能理论》中提出。该理论是作为计算机辅助文本生成研究的一部分发展起来的，应用于文本摘要和自然语言处理研究人员使用的应用中。
+
+2. 语篇子部分的排序，称为*语篇主题结构*。它是语篇衔接的关键，体现了语篇分析的精髓。在过去几十年中被广泛采用，并已成为文本分析的关键组成部分。将文本线性分割为适当的主题结构可以揭示有价值的信息，例如文本的整体主题结构，可用于文本摘要、信息检索和语篇分析等文本分析任务。
+
+3. *指称表达式*（RE）是任何名词短语（NP）或 NP 的替代词，其在口语、手语或书面文本中的功能是单独指代一个人、地点、物体或一群人、地点、物体等。
 
 ### 7.4.2 什么是连贯关系？
 
 *连贯关系*指的是使每个语篇在上下文中有意义（或具有适当意义）的语篇属性。它指的是在一系列关于同一主题的陈述或语篇中，识别语句之间可能联系的共同点。
 
-这些在语篇分析中的语义关系，由Jerry R. Hobbs教授在其1979年发表于《认知科学》的著作《连贯与共指》（Hobbs 1979）中命名为*连贯关系*，后来被其他语言学家（包括Sanders等人（1992）和Kehler（2002））进一步发展成为一个定义明确的理论。
+这些在语篇分析中的语义关系，由 Jerry R. Hobbs 教授在其 1979 年发表于《认知科学》的著作《连贯与共指》（Hobbs 1979）中命名为*连贯关系*，后来被其他语言学家（包括 Sanders 等人（1992）和 Kehler（2002））进一步发展成为一个定义明确的理论。
 
-这些意义关系，称为Mann和Thompson（1986）定义的*命题关系*，被编码在文本中，由试图理解文本及其组成部分的读者识别，并理解说话者或作者添加该句子的原因。连贯关系有时被称为主题发展的类型，例如电影或电视节目的叙事，涉及语义关系发展中的*因果*故事类型。
+这些意义关系，称为 Mann 和 Thompson（1986）定义的*命题关系*，被编码在文本中，由试图理解文本及其组成部分的读者识别，并理解说话者或作者添加该句子的原因。连贯关系有时被称为主题发展的类型，例如电影或电视节目的叙事，涉及语义关系发展中的*因果*故事类型。
 
 ### 7.4.3 连贯关系的类型
 
 连贯关系主要有五种类型：（1）*并列*，（2）*阐述*，（3）*因果*，（4）*对比*，和（5）*时机*。
 
-1.  *并列*从$S_0$的断言推断出$p(a_1, a_2, ...)$，从$S_1$的断言推断出$p(b_1, b_2...)$，其中对于所有$i$，$a_i$和$b_i$是相似的。
-    [7.31] *富人想要更多权力。穷人想要更多食物。*
-    它们经常用于描述具有相似情境（意义）但在对象、指称和场景上不同的两种语义关系。
-2.  *阐述*从$S_0$和$S_1$的断言推断出相同的命题$P$。
-    [7.32] *多萝西来自堪萨斯州。她住在堪萨斯大草原上。*
-    [7.33] *尼古拉·特斯拉是个天才。他一生中发明了数百件东西。*
-    它们经常用于语篇构建；后续的句子/语句是对前一句的进一步阐述。
-3.  *因果*是$S_0$和$S_1$，如果$S_1$推断出$S_0$，即$S_1 \rightarrow S_0$。
-    [7.34] *杰克买不起这辆车。他失业了。*
-    [7.35] *尼古拉·特斯拉一生中发明了数百件东西。他是个天才。*
-    [7.35]中的*因果*语篇关系可以指有生命或无生命的主体，是阐述陈述[7.33]的反向，但并不总是发生。
-4.  *对比*推断出$S_0$和$S_1$，如果$P_0$和$P_1$从$S_0$和$S_1$推断出，其中一对元素相互对比，而其他元素在上下文中相似。
-    [7.36] *抱最好的希望。做最坏的准备。*
-    [7.37] *杰克一丝不苟，而鲍勃则马虎。*
-    对比连贯关系可以存在于一个句子内或连续的句子/语句中。它通常指具有对比语义关系的两个主体或事件。
-5.  *时机*是从$S_0$的断言推断出的状态变化，其最终状态可以从$S_1$推断出；或者从$S_1$的断言推断出的状态变化，其初始状态可以从$S_0$推断出。
-    [7.38] *简把书放进书包，她和海伦离开了教室。*
-    [7.39] *杰克考试不及格。他开始努力学习。*
-    状态变化引发新的行动。
+1. *并列*从 `S₀` 的断言推断出 `p(a₁, a₂, ...)`，从 `S₁` 的断言推断出 `p(b₁, b₂...)`，其中对于所有 `i`，`aᵢ` 和 `bᵢ` 是相似的。
+
+   [7.31] *富人想要更多权力。穷人想要更多食物。*
+
+   它们经常用于描述具有相似情境（意义）但在对象、指称和场景上不同的两种语义关系。
+
+2. *阐述*从 `S₀` 和 `S₁` 的断言推断出相同的命题 `P`。
+
+   [7.32] *多萝西来自堪萨斯州。她住在堪萨斯大草原上。*
+
+   [7.33] *尼古拉·特斯拉是个天才。他一生中发明了数百件东西。*
+
+   它们经常用于语篇构建；后续的句子/语句是对前一句的进一步阐述。
+
+3. *因果*是 `S₀` 和 `S₁`，如果 `S₁` 推断出 `S₀`，即 `S₁ → S₀`。
+
+   [7.34] *杰克买不起这辆车。他失业了。*
+
+   [7.35] *尼古拉·特斯拉一生中发明了数百件东西。他是个天才。*
+
+   [7.35] 中的*因果*语篇关系可以指有生命或无生命的主体，是阐述陈述 [7.33] 的反向，但并不总是发生。
+
+4. *对比*推断出 `S₀` 和 `S₁`，如果 `P₀` 和 `P₁` 从 `S₀` 和 `S₁` 推断出，其中一对元素相互对比，而其他元素在上下文中相似。
+
+   [7.36] *抱最好的希望。做最坏的准备。*
+
+   [7.37] *杰克一丝不苟，而鲍勃则马虎。*
+
+   对比连贯关系可以存在于一个句子内或连续的句子/语句中。它通常指具有对比语义关系的两个主体或事件。
+
+5. *时机*是从 `S₀` 的断言推断出的状态变化，其最终状态可以从 `S₁` 推断出；或者从 `S₁` 的断言推断出的状态变化，其初始状态可以从 `S₀` 推断出。
+
+   [7.38] *简把书放进书包，她和海伦离开了教室。*
+
+   [7.39] *杰克考试不及格。他开始努力学习。*
+
+   状态变化引发新的行动。
 
 ### 7.4.4 语篇连贯性的层次结构
 
 语篇连贯性也可以通过连贯关系之间的层次结构来揭示。例如：
 
 [7.40] *杰克去镇上买玩具。*
+
 [7.41] *他乘公交车去购物中心。*
+
 [7.42] *他需要为他的孩子买一个玩具。*
+
 [7.43] *今天是简的生日。*
+
 [7.44] *他还想买一些书周末阅读。*
 
-语篇连贯性的层次结构如图7.4所示。[7.40]–[7.44]可以组织成层次树结构；例如，*时机*由两个表达式组成，一个是表达式e₁（陈述[7.40]），另一个是解释性分句，该分句又由表达式e₂（陈述[7.41]）和一个并列分句组成，该并列分句包含两个实体，一个是解释性表达式e₃，另一个是表达式e₅（陈述[7.44]）；e₃进一步分为陈述[7.42]和[7.43]。
+语篇连贯性的层次结构如图 7.4 所示。[7.40]–[7.44] 可以组织成层次树结构；例如，*时机*由两个表达式组成，一个是表达式 `e₁`（陈述 [7.40]），另一个是解释性分句，该分句又由表达式 `e₂`（陈述 [7.41]）和一个并列分句组成，该并列分句包含两个实体，一个是解释性表达式 `e₃`，另一个是表达式 `e₅`（陈述 [7.44]）；`e₃` 进一步分为陈述 [7.42] 和 [7.43]。
 
 ### 7.4.5 指称表达式的类型
 
-*指称表达式*（RE）是任何名词短语（NP）或NP的替代词，其在语句中的功能是识别某些离散对象。语篇连贯性中常用的指称表达式有五种：（1）*不定名词短语*，（2）*定指名词短语*，（3）*代词*，（4）*指示词*，和（5）*名称*。
+*指称表达式*（RE）是任何名词短语（NP）或 NP 的替代词，其在语句中的功能是识别某些离散对象。语篇连贯性中常用的指称表达式有五种：（1）*不定名词短语*，（2）*定指名词短语*，（3）*代词*，（4）*指示词*，和（5）*名称*。
 
-1.  *不定名词短语*将听者不熟悉的新实体引入上下文，例如*一个警察、一些苹果、一个新iPad*。
-    [7.45] *我去电子商店买一台新的笔记本电脑。*
-2.  *定指名词短语*指听者可识别的实体，例如上述关于世界的信念组合，例如*一只毛茸茸的白猫，和那只猫*。
-    [7.46] *不要用肉眼直视太阳，它会伤害你自己。*
-3.  *代词*是定指的另一种形式，通常比标准定指有更强的限制，例如*他/她、它、他们*。
-    [7.47] *我去电子商店买一台新的笔记本电脑。这台电脑相当轻便且速度快。*
-4.  *指示词*是可以单独使用或作为限定词的代词，例如*这个、那个*。
-    [7.48] *那本书似乎很有趣，值得购买。*
-5.  *名称*是提及人、组织和地点的常用方法。
-    [7.49] *我今天在肯德基买了午餐。*
+1. *不定名词短语*将听者不熟悉的新实体引入上下文，例如*一个警察、一些苹果、一个新 iPad*。
+
+   [7.45] *我去电子商店买一台新的笔记本电脑。*
+
+2. *定指名词短语*指听者可识别的实体，例如上述关于世界的信念组合，例如*一只毛茸茸的白猫，和那只猫*。
+
+   [7.46] *不要用肉眼直视太阳，它会伤害你自己。*
+
+3. *代词*是定指的另一种形式，通常比标准定指有更强的限制，例如*他/她、它、他们*。
+
+   [7.47] *我去电子商店买一台新的笔记本电脑。这台电脑相当轻便且速度快。*
+
+4. *指示词*是可以单独使用或作为限定词的代词，例如*这个、那个*。
+
+   [7.48] *那本书似乎很有趣，值得购买。*
+
+5. *名称*是提及人、组织和地点的常用方法。
+
+   [7.49] *我今天在肯德基买了午餐。*
 
 ## 7.4.6 筛选潜在指称对象的特征
 
 在语篇连贯性中，有四种常见的特征可用于筛选潜在的指称关系：(1) *数的一致性*，(2) *人称的一致性*，(3) *性的一致性*，以及 (4) *约束理论限制*。
 
-1.  *数的一致性*指代词与指称对象在数上必须一致，例如单数或复数。
-    [7.50] *孩子们在公园里玩耍。他们看起来很开心。*
-2.  *人称的一致性*指第一、第二或第三人称。
-    [7.51] *简和海伦起得很早。她们今天早上需要参加一场考试。*
-3.  *性的一致性*指阳性、阴性或中性，例如 *他*、*她* 或 *它*。
-    [7.52] *杰克看起来很疲倦。他昨晚没睡觉。*
-4.  *约束理论限制*指指称表达式与同一句子中可能的先行名词短语之间的句法关系所施加的限制。
-    [7.53] *简给自己买了一台iPad。*（*herself* 应指 *简*）
-    [7.54] *简给她买了一台iPad。*（*her* 可能不是指 *简*）
-    [7.55] *她声称她给玛丽买了一台iPad。*（*She* 和 *she* 可能都不是指 *玛丽*）
+1. *数的一致性*指代词与指称对象在数上必须一致，例如单数或复数。
+
+   [7.50] *孩子们在公园里玩耍。他们看起来很开心。*
+
+2. *人称的一致性*指第一、第二或第三人称。
+
+   [7.51] *简和海伦起得很早。她们今天早上需要参加一场考试。*
+
+3. *性的一致性*指阳性、阴性或中性，例如 *他*、*她* 或 *它*。
+
+   [7.52] *杰克看起来很疲倦。他昨晚没睡觉。*
+
+4. *约束理论限制*指指称表达式与同一句子中可能的先行名词短语之间的句法关系所施加的限制。
+
+   [7.53] *简给自己买了一台 iPad。*（*herself* 应指 *简*）
+
+   [7.54] *简给她买了一台 iPad。*（*her* 可能不是指 *简*）
+
+   [7.55] *她声称她给玛丽买了一台 iPad。*（*She* 和 *she* 可能都不是指 *玛丽*）
 
 ## 7.4.7 代词解释中的偏好
 
 代词解释中有六种偏好类型：(1) *近因性*，(2) *语法角色*，(3) *重复提及*，(4) *平行性*，(5) *动词语义*，以及 (6) *选择限制*。
 
-1.  *近因性*指来自最近话语的实体：
-    [7.56] *蒂姆去诊所看医生。他感觉不舒服。可能是流感。*
-2.  *语法角色*强调根据代表实体的词语的语法位置（如主语和宾语）来确定实体的层级。
-    [7.57] *简去星巴克见杰基。她点了一杯热摩卡。*（*She* 应指 *简*）
-    [7.58] *简和杰基讨论了她的考试成绩。她对此感到非常紧张。*（*She* 应指 *杰基* 而非 *简*）
-    [7.59] *简和杰基讨论了她的考试成绩。她对此感到非常抱歉。*（*She* 应指 *简* 而非 *杰基*）
-3.  *重复提及*指提及同一事物。
-    [7.60] *简去超市买些食物。结果发现超市关门了。*
-4.  *平行性*指主语对主语或宾语对宾语的表达方式：
-    [7.61] *玛丽和简一起去星巴克。伊恩之后和她去了书店。*（*her* 可能应指 *简* 而非 *玛丽*）
-5.  *动词语义*指动词似乎强调其论元位置之一：
-    [7.62] *简警告了玛丽。她可能会考试不及格。*
-    [7.63] *简责备了玛丽。她把手表弄丢了。*
-    在 [7.62] 中，*She* 应指 *玛丽*，因为 *玛丽* 是那个被警告可能会考试不及格的人。对于 [7.63]，*She* 应指 *简*，她是遭受损失的一方。这是一种语用现象，因为它涉及对动词 *责备* 含义的常识理解，才能正确理解第二句话中的共指关系。
+1. *近因性*指来自最近话语的实体：
 
-6.  *选择限制*指另一种语义知识发挥作用：
-    [7.64] *玛丽在购物中心逛了一下午后，把她的iPhone弄丢了。*
-    注意 [7.64] 涉及对 *it* 的高级语义或常识理解，*it* 可能指iPhone或购物中心，但它被携带了一下午，所以除了iPhone，不可能是不可移动的物体。
+   [7.56] *蒂姆去诊所看医生。他感觉不舒服。可能是流感。*
+
+2. *语法角色*强调根据代表实体的词语的语法位置（如主语和宾语）来确定实体的层级。
+
+   [7.57] *简去星巴克见杰基。她点了一杯热摩卡。*（*She* 应指 *简*）
+
+   [7.58] *简和杰基讨论了她的考试成绩。她对此感到非常紧张。*（*She* 应指 *杰基* 而非 *简*）
+
+   [7.59] *简和杰基讨论了她的考试成绩。她对此感到非常抱歉。*（*She* 应指 *简* 而非 *杰基*）
+
+3. *重复提及*指提及同一事物。
+
+   [7.60] *简去超市买些食物。结果发现超市关门了。*
+
+4. *平行性*指主语对主语或宾语对宾语的表达方式：
+
+   [7.61] *玛丽和简一起去星巴克。伊恩之后和她去了书店。*（*her* 可能应指 *简* 而非 *玛丽*）
+
+5. *动词语义*指动词似乎强调其论元位置之一：
+
+   [7.62] *简警告了玛丽。她可能会考试不及格。*
+
+   [7.63] *简责备了玛丽。她把手表弄丢了。*
+
+   在 [7.62] 中，*She* 应指 *玛丽*，因为 *玛丽* 是那个被警告可能会考试不及格的人。对于 [7.63]，*She* 应指 *简*，她是遭受损失的一方。这是一种语用现象，因为它涉及对动词 *责备* 含义的常识理解，才能正确理解第二句话中的共指关系。
+
+6. *选择限制*指另一种语义知识发挥作用：
+
+   [7.64] *玛丽在购物中心逛了一下午后，把她的 iPhone 弄丢了。*
+
+   注意 [7.64] 涉及对 *it* 的高级语义或常识理解，*it* 可能指 iPhone 或购物中心，但它被携带了一下午，所以除了 iPhone，不可能是不可移动的物体。
 
 ## 7.5 共指消解算法
 
@@ -3763,60 +4412,62 @@ $$\text{sim}_{\text{cosine}}(\vec{b}, \vec{a}) = \frac{\vec{b} \cdot \vec{a}}{|\
 
 #### 7.5.2.1 什么是霍布斯算法？
 
-*霍布斯算法*是杰里·R·霍布斯教授于1978年提出的早期代词消解方法之一（Hobbs 1978），并在他发表于《认知科学》杂志1979年的著名论文《连贯性与共指》中进一步巩固为知名的共指消解算法（Hobbs 1979）。
+*霍布斯算法*是杰里·R·霍布斯教授于 1978 年提出的早期代词消解方法之一（Hobbs 1978），并在他发表于《认知科学》杂志 1979 年的著名论文《连贯性与共指》中进一步巩固为知名的共指消解算法（Hobbs 1979）。
 
-原始工作提出了两种CR算法：一种是纯粹基于语法的简单算法，另一种是将语义融入解析方法的复杂算法（Hobbs 1978, 1979）。
+原始工作提出了两种 CR 算法：一种是纯粹基于语法的简单算法，另一种是将语义融入解析方法的复杂算法（Hobbs 1978, 1979）。
 
 与其他算法不同，霍布斯算法在解析时不依赖语篇模型，因为其解析树和语法规则是代词解析中使用的唯一信息。让我们看看它是如何工作的。
 
 #### 7.5.2.2 霍布斯算法
 
-霍布斯算法假设一个解析树，其中每个名词短语（NP）节点下方有一个N型节点作为词汇对象的父节点。其操作步骤如下：
+霍布斯算法假设一个解析树，其中每个名词短语（NP）节点下方有一个 N 型节点作为词汇对象的父节点。其操作步骤如下：
 
-1.  从直接支配代词的名词短语（NP）节点开始。
-2.  沿树向上移动到第一个访问到的NP或句子（S）节点；将此节点记为X，将到达它所经过的路径记为p。
-3.  以广度优先、从左到右的方式，访问节点X下路径p左侧的所有分支，将找到的任何NP节点视为先行词；该节点与X之间存在一个NP或S节点。
-4.  如果节点X是句子中最高的S节点，则以最近优先的顺序访问文本中前序句子的表层解析树；然后以从左到右、广度优先的方式访问每棵树。当遇到NP节点时，将其推荐为先行词。如果X不是该集合中的第一个S节点，则转到步骤5。
-5.  从节点X向上爬升到第一个遇到的NP或S节点；将此新节点记为X，路径记为p。
-6.  如果X是一个NP顶点，并且到X的路径p没有经过一个直接由X支配的名词性顶点，则将X记为先行词。
-7.  以广度优先、从左到右的方式，访问节点X下路径p左侧的所有分支，将遇到的每个NP节点记为先行词。
-8.  如果X是一个S节点，则以从左到右、广度优先的方式访问节点X下路径p右侧的所有分支，但不要访问任何被推荐为先行词的NP或S节点下方。
-9.  返回步骤4。
+1. 从直接支配代词的名词短语（NP）节点开始。
+2. 沿树向上移动到第一个访问到的 NP 或句子（S）节点；将此节点记为 `X`，将到达它所经过的路径记为 `p`。
+3. 以广度优先、从左到右的方式，访问节点 `X` 下路径 `p` 左侧的所有分支，将找到的任何 NP 节点视为先行词；该节点与 `X` 之间存在一个 NP 或 S 节点。
+4. 如果节点 `X` 是句子中最高的 S 节点，则以最近优先的顺序访问文本中前序句子的表层解析树；然后以从左到右、广度优先的方式访问每棵树。当遇到 NP 节点时，将其推荐为先行词。如果 `X` 不是该集合中的第一个 S 节点，则转到步骤 5。
+5. 从节点 `X` 向上爬升到第一个遇到的 NP 或 S 节点；将此新节点记为 `X`，路径记为 `p`。
+6. 如果 `X` 是一个 NP 顶点，并且到 `X` 的路径 `p` 没有经过一个直接由 `X` 支配的名词性顶点，则将 `X` 记为先行词。
+7. 以广度优先、从左到右的方式，访问节点 `X` 下路径 `p` 左侧的所有分支，将遇到的每个 NP 节点记为先行词。
+8. 如果 `X` 是一个 S 节点，则以从左到右、广度优先的方式访问节点 `X` 下路径 `p` 右侧的所有分支，但不要访问任何被推荐为先行词的 NP 或 S 节点下方。
+9. 返回步骤 4。
 
 #### 7.5.2.3 使用霍布斯算法的示例
 
-语句 [7.65] 是一篇经典论文（Hobbs 1978），用于演示霍布斯算法的工作原理，如图7.5所示。
+语句 [7.65] 是一篇经典论文（Hobbs 1978），用于演示霍布斯算法的工作原理，如图 7.5 所示。
 
-> [7.65] 卡梅洛特的城堡一直是国王的居所，直到536年他将其迁至伦敦。
+> [7.65] 卡梅洛特的城堡一直是国王的居所，直到 536 年他将其迁至伦敦。
 
 示例——*it* 指代什么？
 
-1.  从节点NP₁开始，步骤2向上爬升到节点S₁。
-2.  步骤3搜索S₁树的左侧部分，但未能找到任何符合条件的NP节点。
-3.  步骤4不适用。
-4.  步骤5向上爬升到NP₂，步骤6提议536作为 *it* 的先行词。
-5.  通过应用简单的选择限制，算法可以进一步改进，例如：
-    *日期不能移动。*
-    *地点不能移动。*
-    *大型或固定物体不能移动。*
-6.  在NP₂被拒绝后，步骤7和8一无所获，控制权返回步骤4，但步骤4不适用。
-7.  步骤5向上爬升到S₂，步骤6不适用。
-8.  在步骤7中，广度优先搜索推荐了NP₃，其中 *the castle* 被限制条件3拒绝。
+1. 从节点 `NP₁` 开始，步骤 2 向上爬升到节点 `S₁`。
+2. 步骤 3 搜索 `S₁` 树的左侧部分，但未能找到任何符合条件的 NP 节点。
+3. 步骤 4 不适用。
+4. 步骤 5 向上爬升到 `NP₂`，步骤 6 提议 `536` 作为 *it* 的先行词。
+5. 通过应用简单的选择限制，算法可以进一步改进，例如：
+   *日期不能移动。*
+   *地点不能移动。*
+   *大型或固定物体不能移动。*
+6. 在 `NP₂` 被拒绝后，步骤 7 和 8 一无所获，控制权返回步骤 4，但步骤 4 不适用。
+7. 步骤 5 向上爬升到 `S₂`，步骤 6 不适用。
+8. 在步骤 7 中，广度优先搜索推荐了 `NP₃`，其中 *the castle* 被限制条件 3 拒绝。
 
 ![图7.5 语句[7.65]的解析树](img/88d4660cb765070eb78d07634d6263a6_184_0.png)
 
-9.  算法继续访问NP₄，其中它正确地推荐 *the residence* 作为先行词。
+9. 算法继续访问 `NP₄`，其中它正确地推荐 *the residence* 作为先行词。
 
 练习：如何检查 *he* 与 *the king* 的共指消解？
 
 #### 7.5.2.4 霍布斯算法的性能
 
+
+
 在原始工作中，霍布斯手动分析了来自3篇不同文本的100个连续示例，假设解析正确，该算法的正确率为72.7%（Hobbs 1978）；对于如此简单的算法来说，这是相当令人印象深刻的。如果算法在消解代词时结合句法约束（如图7.5所示），性能甚至可以更高。
 
 然而，霍布斯算法存在两个主要问题。
 
-1.  在句子内寻找代词的先行词时，它会按顺序进一步向上搜索到代词左侧的树中，这种错误会在前一句中被发现。
-2.  该算法不假设语篇分段结构，可能会回溯到文本中任意远的位置来寻找先行词。
+1. 在句子内寻找代词的先行词时，它会按顺序进一步向上搜索到代词左侧的树中，这种错误会在前一句中被发现。
+2. 该算法不假设语篇分段结构，可能会回溯到文本中任意远的位置来寻找先行词。
 
 尽管如此，正如他在原始论文中所总结的，基于朴素方法的共指消解确实提供了一个很高的基线，并且在语篇分析的许多常见情况下有效，至今仍被用作相关CR研究的基准（Cornish 2009; Kehler et al. 2008; Lata et al. 2022; Wolna et al. 2022）。
 
@@ -3826,12 +4477,12 @@ $$\text{sim}_{\text{cosine}}(\vec{b}, \vec{a}) = \frac{\vec{b} \cdot \vec{a}}{|\
 
 其基本思想如下：
 
-1.  语篇有一个焦点，或称中心。
-2.  中心通常在几个句子中保持不变，然后转移到新的对象。
-3.  句子的中心通常用代词表示。
-4.  一旦确定了中心，后续的代词就强烈倾向于继续指代它。
+1. 语篇有一个焦点，或称中心。
+2. 中心通常在几个句子中保持不变，然后转移到新的对象。
+3. 句子的中心通常用代词表示。
+4. 一旦确定了中心，后续的代词就强烈倾向于继续指代它。
 
-在中心化算法中，语篇中的语句具有一个*后向中心*（C_b）和一组*前向中心*（C_f）。语句 U_0 的 C_f 集是由该语句引出的语句单元的集合。C_f 集按语篇强调程度排序，最被接受的排序方式是按语法角色。此列表中排名最高的元素称为*首选中心*（C_p），它代表在当前语句中找到的先前语句中排名最高的元素，并作为这些语句之间的链接。语句主题的任何突然变化都反映在语句之间 C_b 的变化上。
+在中心化算法中，语篇中的语句具有一个*后向中心*（`C_b`）和一组*前向中心*（`C_f`）。语句 `U_0` 的 `C_f` 集是由该语句引出的语句单元的集合。`C_f` 集按语篇强调程度排序，最被接受的排序方式是按语法角色。此列表中排名最高的元素称为*首选中心*（`C_p`），它代表在当前语句中找到的先前语句中排名最高的元素，并作为这些语句之间的链接。语句主题的任何突然变化都反映在语句之间 `C_b` 的变化上。
 
 ### 7.5.3.1 什么是中心化算法？
 
@@ -3839,97 +4490,118 @@ $$\text{sim}_{\text{cosine}}(\vec{b}, \vec{a}) = \frac{\vec{b} \cdot \vec{a}}{|\
 
 ### 7.5.3.2 第一部分：初始设置
 
--   设 U_n, U_{n+1} 为两个连续的语句。
--   U_n 的后向中心，记为 C_b(U_n)，表示 U_n 被解释后的焦点。
--   U_n 的前向中心，记为 C_f(U_n)，构成 U_n 中可作为 C_b(U_{n+1}) 的实体的有序列表。
--   C_b(U_{n+1}) 是 C_f(U_n) 中在 U_{n+1} 中被提及的排名最高的元素。
--   C_f(U_n) 中实体的顺序为：主语 > 存在谓词名词 > 宾语 > 间接宾语 > 限定的状语介词短语。
--   设 C_p(U_{n+1}) 为排名最高的前向中心。
+- 设 `U_n`, `U_{n+1}` 为两个连续的语句。
+- `U_n` 的后向中心，记为 `C_b(U_n)`，表示 `U_n` 被解释后的焦点。
+- `U_n` 的前向中心，记为 `C_f(U_n)`，构成 `U_n` 中可作为 `C_b(U_{n+1})` 的实体的有序列表。
+- `C_b(U_{n+1})` 是 `C_f(U_n)` 中在 `U_{n+1}` 中被提及的排名最高的元素。
+- `C_f(U_n)` 中实体的顺序为：主语 > 存在谓词名词 > 宾语 > 间接宾语 > 限定的状语介词短语。
+- 设 `C_p(U_{n+1})` 为排名最高的前向中心。
 
 ### 7.5.3.3 第二部分：约束
 
-对于语篇片段 D 中的每个语句 U_i (i = ...m)：
+对于语篇片段 `D` 中的每个语句 `U_i` (`i = ...m`)：
 
--   恰好有一个 C_b。
--   U_i 的 C_f 列表中的每个元素都必须在 U_i 中被实现。
--   中心 C_b (U_i, D) 是 C_f (U_{i-1}, D) 中由 U_i 实现的排名最高的元素。
+- 恰好有一个 `C_b`。
+- `U_i` 的 `C_f` 列表中的每个元素都必须在 `U_i` 中被实现。
+- 中心 `C_b(U_i, D)` 是 `C_f(U_{i-1}, D)` 中由 `U_i` 实现的排名最高的元素。
 
 ### 7.5.3.4 第三部分：规则和算法
 
-对于语篇片段 D 中的每个语句 U_i (i = ...m)：
+对于语篇片段 `D` 中的每个语句 `U_i` (`i = ...m`)：
 
-规则 1：如果 C_f (U_{i-1}, D) 的某些元素在 U_i 中被实现为代词，那么 C_b (U_i, D) 也应如此。
+规则 1：如果 `C_f(U_{i-1}, D)` 的某些元素在 `U_i` 中被实现为代词，那么 `C_b(U_i, D)` 也应如此。
 
 规则 2：转换状态定义如下，其排序为：*继续*序列优先于*保持*序列，*保持*优先于*平滑转移*，然后是*粗糙转移*。
 
-两个语句的 C_b 和 C_p 之间的关系决定了词语间的连贯性。CT 通过以下确定的转换来对相邻语句的连贯性进行排序：
+两个语句的 `C_b` 和 `C_p` 之间的关系决定了词语间的连贯性。CT 通过以下确定的转换来对相邻语句的连贯性进行排序：
 
-1.  C_b 从 U_{n-1} 到 U_n 是否相同。
-2.  该实体是否与 U_n 的 C_p 重合。
+1. `C_b` 从 `U_{n-1}` 到 `U_n` 是否相同。
+2. 该实体是否与 `U_n` 的 `C_p` 重合。
 
 表 7.1 显示了中心化算法中每个转换的标准。
+
 基于这些规则和条件的算法定义如下：
 
-1.  创建所有可能的 C_b-C_f 组合。
-2.  根据约束和中心化规则过滤这些组合。
-3.  根据转换对剩余组合进行排序。
+1. 创建所有可能的 `C_b-C_f` 组合。
+2. 根据约束和中心化规则过滤这些组合。
+3. 根据转换对剩余组合进行排序。
 
 ### 7.5.3.5 中心化算法示例
 
-U_1: *简在 CD 商店听到了一些美妙的音乐。*
-U_2: *她把它放给玛丽听。*
-U_3: *她买了它。*
+`U_1`: *简在 CD 商店听到了一些美妙的音乐。*
 
-通过应用语法角色层次结构来构建 C_f。因此，对于 U_1 将有：
+`U_2`: *她把它放给玛丽听。*
+
+`U_3`: *她买了它。*
+
+通过应用语法角色层次结构来构建 `C_f`。因此，对于 `U_1` 将有：
 
 表 7.1 中心化算法中每个转换的标准
 
-| | C_b(U_{n+1}) = C_b(U_n) 或 C_b(U_n) 未定义 | C_b(U_{n+1}) ≠ C_b(U_n) |
+| | `C_b(U_{n+1}) = C_b(U_n)` 或 `C_b(U_n)` 未定义 | `C_b(U_{n+1}) ≠ C_b(U_n)` |
 |---|---|---|
-| C_b(U_{n+1}) = C_p(U_{n+1}) | 继续 | 平滑转移 |
-| C_b(U_{n+1}) ≠ C_p(U_{n+1}) | 保持 | 粗糙转移 |
+| `C_b(U_{n+1}) = C_p(U_{n+1})` | 继续 | 平滑转移 |
+| `C_b(U_{n+1}) ≠ C_p(U_{n+1})` | 保持 | 粗糙转移 |
 
-C_f(U_1): {简, 音乐, CD 商店}。
-C_p(U_1): 简。
-C_b(U_1): 未定义。
+`C_f(U_1)`: {简, 音乐, CD 商店}。
 
-U2 有两个代词：*她*和*它*。*她*在语法上与*简*兼容，而*它*与*音乐*或*CD 商店*都兼容。
-由于*简*是 C_f(U_1) 中排名最高的成员，C_b(U_2) 应通过比较*它*的每个可能指代对象的结果转换来指代*简*。
+`C_p(U_1)`: 简。
+
+`C_b(U_1)`: 未定义。
+
+`U2` 有两个代词：*她*和*它*。*她*在语法上与*简*兼容，而*它*与*音乐*或*CD 商店*都兼容。
+
+由于*简*是 `C_f(U_1)` 中排名最高的成员，`C_b(U_2)` 应通过比较*它*的每个可能指代对象的结果转换来指代*简*。
+
 如果*它*被假定为*音乐*，结果将是：
 
-C_f(U_2): {简, 音乐, 玛丽}。
-C_p(U_2): 简。
-C_b(U_2): 简。
+`C_f(U_2)`: {简, 音乐, 玛丽}。
 
-结果：*继续*（因为 C_p(U_2) = C_b(U_2) 且 C_b(U_1) *未定义*）。
+`C_p(U_2)`: 简。
+
+`C_b(U_2)`: 简。
+
+结果：*继续*（因为 `C_p(U_2) = C_b(U_2)` 且 `C_b(U_1)` *未定义*）。
+
 另一方面，如果*它*被假定为*CD 商店*，结果将是：
 
-C_f(U_2): {简, CD 商店, 玛丽}。
-C_p(U_2): 简。
-C_b(U_2): 简。
+`C_f(U_2)`: {简, CD 商店, 玛丽}。
 
-结果：*继续*（因为 C_p(U_2) = C_b(U_2) 且 C_b(U_1) *未定义*）。
+`C_p(U_2)`: 简。
+
+`C_b(U_2)`: 简。
+
+结果：*继续*（因为 `C_p(U_2) = C_b(U_2)` 且 `C_b(U_1)` *未定义*）。
+
 由于两者都是*继续*，它将被设定为指代*音乐*而不是*CD 商店*。
-接下来，让我们看看 U_3。
-对于 U_3，*她*与*简*或*玛丽*都兼容，而*它*与*音乐*兼容。因此，如果*她*指代*简*，即 C_b(U_3) = *简*，结果将是：
 
-C_f(U_3): {玛丽, 音乐}。
-C_p(U_3): 玛丽。
-C_b(U_3): 玛丽。
+接下来，让我们看看 `U_3`。
 
-结果：*平滑转移*（因为 C_p(U_3) = C_b(U_3) 但 C_b(U_3) ≠ C_b(U_2)）。
+对于 `U_3`，*她*与*简*或*玛丽*都兼容，而*它*与*音乐*兼容。因此，如果*她*指代*简*，即 `C_b(U_3) = *简*`，结果将是：
+
+`C_f(U_3)`: {玛丽, 音乐}。
+
+`C_p(U_3)`: 玛丽。
+
+`C_b(U_3)`: 玛丽。
+
+结果：*平滑转移*（因为 `C_p(U_3) = C_b(U_3)` 但 `C_b(U_3) ≠ C_b(U_2)`）。
+
 由于根据规则 2，*继续*优先于*平滑转移*，因此应将*简*分配为指代对象，所以中心化算法在此情况下有效。
 
 ### 7.5.3.6 中心化算法的性能
 
 显然，*中心化算法*隐式地考虑了语法角色、近因性和重复提及偏好在代词解释中的作用。
+
 然而，语法角色层次结构间接影响强调，因为最终的转换类型具体决定了最终的指派。如果前者导致高级别转换，而低级语法角色的指代对象偏好高级角色的指代对象，则可能会产生混淆。例如：
 
-U_1: *简在城里开了一家新的音乐商店。*
-U_2: *玛丽走进商店，看了看一些 CD。*
-U_3: *她最终买了一些。*
+`U_1`: *简在城里开了一家新的音乐商店。*
 
-在这个例子中，常识表明 U₃ 中的*她*应该指代*玛丽*而不是*简*。然而，在此情况下应用*中心化算法*，它会错误地将*她*分配给*简*，因为 C_b(U₂) = *简* 产生*继续*，而*玛丽*产生*平滑转移*。而应用霍布斯算法时，*玛丽*仍将被分配为指代对象。
+`U_2`: *玛丽走进商店，看了看一些 CD。*
+
+`U_3`: *她最终买了一些。*
+
+在这个例子中，常识表明 `U₃` 中的*她*应该指代*玛丽*而不是*简*。然而，在此情况下应用*中心化算法*，它会错误地将*她*分配给*简*，因为 `C_b(U₂) = *简*` 产生*继续*，而*玛丽*产生*平滑转移*。而应用霍布斯算法时，*玛丽*仍将被分配为指代对象。
 
 显然，这种情况通常取决于情境和主题场景，正如玛丽莲·A·沃克教授在其著作《*基于语料库的中心化与代词消解评估*》（Walker 1989）中，于 1989 年比较了中心化的一个版本与霍布斯算法在 3 种文本类型的 281 个示例上的表现，准确率分别为 77.6% 和 81.8%。
 
@@ -3941,26 +4613,28 @@ U_3: *她最终买了一些。*
 
 在典型的监督式机器学习场景中，机器学习系统在一组特征上进行训练，并产生一个代词-先行词对，如果它们共指则预测为 *1*，否则预测为 *0*。下面介绍一个应用*对数线性模型*进行代词回指消解的典型示例，使用以下特征：
 
--   严格数 [*真或假*]。
--   兼容数 [*真或假*]。
--   严格性 [*真或假*]。
--   兼容性 [*真或假*]。
--   句子距离 [*0, 1, 2, 3, ...*]（距代词）。
--   霍布斯距离 [*0, 1, 2, 3, ...*]（非组）。
--   语法角色 [*主语, 宾语, 介词短语*]（由潜在先行词承担）。
--   语言形式 [*定指、不定指和专有代词*]。
+- 严格数 [*真或假*]。
+- 兼容数 [*真或假*]。
+- 严格性 [*真或假*]。
+- 兼容性 [*真或假*]。
+- 句子距离 [*0, 1, 2, 3, ...*]（距代词）。
+- 霍布斯距离 [*0, 1, 2, 3, ...*]（非组）。
+- 语法角色 [*主语, 宾语, 介词短语*]（由潜在先行词承担）。
+- 语言形式 [*定指、不定指和专有代词*]。
 
 *代词回指消解*示例：
 
-U₁: *杰克在一家二手车经销店看到了一辆漂亮的奔驰 GLB300。*
-U₂: *他把它展示给吉姆看。*
-U₃: *他买了它。*
+`U₁`: *杰克在一家二手车经销店看到了一辆漂亮的奔驰 GLB300。*
 
-句子 U₂ 的特征向量值表如表 7.2 所示。
+`U₂`: *他把它展示给吉姆看。*
+
+`U₃`: *他买了它。*
+
+句子 `U₂` 的特征向量值表如表 7.2 所示。
 
 ## 7.6 评估
 
-表 7.2 句子 $U_2$：*He showed it to Jim* 的特征向量值表
+表 7.2 句子 `U_2`：*He showed it to Jim* 的特征向量值表
 
 | 特征 | He(U2) | it(U2) | Jim(U2) | Jack(U1) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -3995,13 +4669,21 @@ U₃: *他买了它。*
 
 例如，系统的*精确率*可以根据以下公式评估：
 
-$$\frac{\text{假设链中正确元素的加权和}}{\text{假设链中的元素数量}}$$
+```
+假设链中正确元素的加权和
+--------------------------
+假设链中的元素数量
+```
 
 (7.2)
 
 而*召回率*可以根据以下公式评估：
 
-$$\frac{\text{假设链中正确元素的数量}}{\text{参考链中的元素数量}}$$
+```
+假设链中正确元素的数量
+----------------------
+参考链中的元素数量
+```
 
 (7.3)
 
@@ -4049,28 +4731,29 @@ Hearst, M. A. (1997). TextTiling: Segmenting text into multi-paragraph subtopic 
 
 Hobbs, J. R. (1979) Coherence and Coreference. Cognitive Science 3, 67-90.
 
-Hobbs, J. R. (1978) Resolving pronoun references. Lingua, 44:311–338.
 
-Joshi, M., Levy, O., Weld, D. S., and Zettlemoyer, L. (2019) BERT for Coreference Resolution: Baselines and Analysis. In Proc. of Empirical Methods in Natural Language Processing (EMNLP) 2019. https://doi.org/10.48550/arXiv.1908.09091
 
-Kehler, A. (2002) Coherence, Reference, and the Theory of Grammar. Stanford, Calif.: CSLI Publishers.
+Hobbs, J. R. (1978) Resolving pronoun references. *Lingua*, 44:311–338.
 
-Kehler, A., Kertz, L., Rohde, H., and Elman, J. L. (2008). Coherence and coreference revisited. Journal of Semantics (Nijmegen), 25(1), 1-44.
+Joshi, M., Levy, O., Weld, D. S., and Zettlemoyer, L. (2019) BERT for Coreference Resolution: Baselines and Analysis. In *Proc. of Empirical Methods in Natural Language Processing (EMNLP) 2019*. https://doi.org/10.48550/arXiv.1908.09091
 
-Kroeger, P. (2019) Analyzing meaning: An introduction to semantics and pragmatics (Textbooks in Language Sciences). Freie Universität Berlin.
+Kehler, A. (2002) *Coherence, Reference, and the Theory of Grammar*. Stanford, Calif.: CSLI Publishers.
 
-Pevzner, L., and Hearst, M. A. (2002). A critique and improvement of an evaluation metric for text segmentation. Computational Linguistics - Association for Computational Linguistics, 28(1), 19-36.
+Kehler, A., Kertz, L., Rohde, H., and Elman, J. L. (2008). Coherence and coreference revisited. *Journal of Semantics (Nijmegen)*, 25(1), 1-44.
 
-Sanders, T., Spooren, W. and Noordman, L.G. (1992). Toward a taxonomy of coherence relations. Discourse Processes, 15, 1-35.
+Kroeger, P. (2019) *Analyzing meaning: An introduction to semantics and pragmatics* (Textbooks in Language Sciences). Freie Universität Berlin.
 
-Tetreault, J. R. (2001). A corpus-based evaluation of centering and pronoun resolution. Computational Linguistics. Association for Computational Linguistics, 27(4), 507-520.
+Pevzner, L., and Hearst, M. A. (2002). A critique and improvement of an evaluation metric for text segmentation. *Computational Linguistics - Association for Computational Linguistics*, 28(1), 19-36.
 
-Walker, Marilyn A. (1989). Evaluating discourse processing algorithms. In Proceedings of the 27th Annual Meeting of the Association for Computational Linguistics, pp. 251-261.
+Sanders, T., Spooren, W. and Noordman, L.G. (1992). Toward a taxonomy of coherence relations. *Discourse Processes*, 15, 1-35.
 
-Wolna, A., Durlik, J., and Wodniecka, Z. (2022). Pronominal anaphora resolution in polish: Investigating online sentence interpretation using eye-tracking. PLoS One, 17(1), e0262459-e0262459.
+Tetreault, J. R. (2001). A corpus-based evaluation of centering and pronoun resolution. *Computational Linguistics. Association for Computational Linguistics*, 27(4), 507-520.
 
-## 第8章
-迁移学习与Transformer技术
+Walker, Marilyn A. (1989). Evaluating discourse processing algorithms. In *Proceedings of the 27th Annual Meeting of the Association for Computational Linguistics*, pp. 251-261.
+
+Wolna, A., Durlik, J., and Wodniecka, Z. (2022). Pronominal anaphora resolution in polish: Investigating online sentence interpretation using eye-tracking. *PLoS One*, 17(1), e0262459-e0262459.
+
+# 第8章 迁移学习与Transformer技术
 
 ## 8.1 什么是迁移学习？
 
@@ -4084,10 +4767,10 @@ Wolna, A., Durlik, J., and Wodniecka, Z. (2022). Pronominal anaphora resolution 
 
 ### 传统ML vs 迁移学习
 
--   独立的、单一任务学习：
-    -   知识不被保留或积累。学习过程不考虑在其他任务中过去学到的知识
--   新任务的学习依赖于先前学习的任务：
-    -   学习过程可以更快、更准确和/或需要更少的训练数据
+- 独立的、单一任务学习：
+  - 知识不被保留或积累。学习过程不考虑在其他任务中过去学到的知识
+- 新任务的学习依赖于先前学习的任务：
+  - 学习过程可以更快、更准确和/或需要更少的训练数据
 
 ![](img/88d4660cb765070eb78d07634d6263a6_194_0.png)
 
@@ -4097,22 +4780,25 @@ TL已被应用于多个ML应用，如图像和文本情感分类。
 
 ### 8.2.1 TL的类别
 
-领域通过特征空间$X$和边缘概率分布$P(X)$来定义，其中$X = \{x_1, x_2, x_3, ..., x_n\} \in X$。
-如果两个领域的特征空间$X$和分布$P(X)$不同，则它们是不同的领域。
+领域通过特征空间`X`和边缘概率分布`P(X)`来定义，其中`X = {x_1, x_2, x_3, ..., x_n} ∈ X`。
+
+如果两个领域的特征空间`X`和分布`P(X)`不同，则它们是不同的领域。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_195_0.png)
 
-如果一个任务由标签空间$Y$和预测函数$f(\cdot)$定义，$f(\cdot)$由条件概率分布表示，如公式（8.1）所示：
+如果一个任务由标签空间`Y`和预测函数`f(·)`定义，`f(·)`由条件概率分布表示，如公式（8.1）所示：
 
-$$f(x_i) = P(y_i|x_i) \quad (8.1)$$
+```
+f(x_i) = P(y_i|x_i)   (8.1)
+```
 
-如果两个任务之间的函数$f(\cdot)$和标签空间$Y$不同，则它们是不同的任务。
+如果两个任务之间的函数`f(·)`和标签空间`Y`不同，则它们是不同的任务。
 
-现在，TL可以通过上述定义给出新的表示，其中$D_s$为源领域，$T_s$为源学习任务。$D_t$表示目标领域，$T_t$表示目标学习任务。给定两个领域不相同或有两个不同的任务，TL的目标是在可以获得$T_s$和$D_s$知识的情况下，提高$D_t$的结果$P(Y_t|X_t)$。TL有两种类型：（1）*异构*和（2）*同构*，如图8.3所示。
+现在，TL可以通过上述定义给出新的表示，其中`D_s`为源领域，`T_s`为源学习任务。`D_t`表示目标领域，`T_t`表示目标学习任务。给定两个领域不相同或有两个不同的任务，TL的目标是在可以获得`T_s`和`D_s`知识的情况下，提高`D_t`的结果`P(Y_t|X_t)`。TL有两种类型：（1）*异构*和（2）*同构*，如图8.3所示。
 
-*异构TL*：当源特征空间和特征空间不同时，意味着$Y_t \neq Y_s$和/或$X_t \neq X_s$。在相同领域分布的条件下，解决策略是调整特征空间使其更小，并将其转换为同构，以减少源领域和目标领域边缘或条件之间的差异。
+*异构TL*：当源特征空间和特征空间不同时，意味着`Y_t ≠ Y_s`和/或`X_t ≠ X_s`。在相同领域分布的条件下，解决策略是调整特征空间使其更小，并将其转换为同构，以减少源领域和目标领域边缘或条件之间的差异。
 
-*同构TL*：当存在条件$X_t = X_s$和$Y_t = Y_s$时，两个领域之间的差异在于数据分布。通常使用三种策略来处理同构TL问题：（1）减少$P(X_t) \neq P(X_s)$的差异，（2）减少$P(Y_t|X_t) \neq P(Y_s|X_s)$的差异，以及（3）策略（1）和（2）的组合。
+*同构TL*：当存在条件`X_t = X_s`和`Y_t = Y_s`时，两个领域之间的差异在于数据分布。通常使用三种策略来处理同构TL问题：（1）减少`P(X_t) ≠ P(X_s)`的差异，（2）减少`P(Y_t|X_t) ≠ P(Y_s|X_s)`的差异，以及（3）策略（1）和（2）的组合。
 
 ## 8.3 TL的解决方案
 
@@ -4126,7 +4812,7 @@ $$f(x_i) = P(y_i|x_i) \quad (8.1)$$
 
 此方法适用于异构和同构TL问题。对于同构类型，它旨在弥合目标领域和源领域条件分布和边缘分布之间的鸿沟。对于异构类型，它旨在减少源特征空间和目标特征空间之间的差异。它有两种方法：（a）非对称和（b）对称。
 
-(a) *非对称特征变换*旨在通过将源领域或目标领域之一转换为另一个领域来修改源领域，并减少源实例和目标实例之间的差距，如图8.4所示。当$Y_s$和$Y_t$相同时可以应用。
+(a) *非对称特征变换*旨在通过将源领域或目标领域之一转换为另一个领域来修改源领域，并减少源实例和目标实例之间的差距，如图8.4所示。当`Y_s`和`Y_t`相同时可以应用。
 
 (b) *对称特征变换*旨在将源领域和目标领域转换到它们共享的特征空间，从发现领域之间有意义结构的想法开始。它们共享的特征空间通常是低维的。这种方法的目的是减少目标领域和源领域之间的边缘分布距离。对称和非对称特征变换之间的区别如图8.5所示。
 
@@ -4177,90 +4863,107 @@ $$f(x_i) = P(y_i|x_i) \quad (8.1)$$
 
 许多学习任务需要序列数据处理，包括语音识别、图像描述和视频分类中的同步序列。虽然情感分析和机器翻译生成基于序列的输出，但
 
-## 8.4.3 RNN 架构
+### 8.4.3 RNN 架构
 
 与标准神经网络一样，RNN 由输入层、隐藏层和输出层组成，如图 8.10 所示。
 
-展开的 *RNN 架构* 如图 8.11 所示，其中 $x_t$ 是时间步 $t$ 的输入，$s_t$ 存储时间 $t$ 的隐藏单元/状态的值，$o_t$ 是时间步 $t$ 的网络输出。$U$ 是输入权重，$W$ 是隐藏单元权重，$V$ 是偏置。
+展开的 *RNN 架构* 如图 8.11 所示，其中 `x_t` 是时间步 `t` 的输入，`s_t` 存储时间 `t` 的隐藏单元/状态的值，`o_t` 是时间步 `t` 的网络输出。`U` 是输入权重，`W` 是隐藏单元权重，`V` 是偏置。
 
-通过激活函数 $f$，隐藏状态 $s_t$ 由以下公式计算：
+通过激活函数 `f`，隐藏状态 `s_t` 由以下公式计算：
 
-$s_t = f(Ux_t + Ws_{t-1})$ (8.2)
+```
+s_t = f(Ux_t + Ws_{t-1})   (8.2)
+```
 
-每个循环层的输出 $o_t$ 由以下公式计算：
+每个循环层的输出 `o_t` 由以下公式计算：
 
-$o_t = softmax(Vs_t)$ (8.3)
+```
+o_t = softmax(Vs_t)   (8.3)
+```
 
-隐藏状态 $s_t$ 被视为网络的记忆单元，它由来自前几个层的隐藏状态组成。每一层的输出仅与当前层的隐藏状态相关。RNN 与传统神经网络的一个显著区别是，权重和偏置 $U$、$W$ 和 $V$ 在各层之间是共享的。
+隐藏状态 `s_t` 被视为网络的记忆单元，它由来自前几个层的隐藏状态组成。每一层的输出仅与当前层的隐藏状态相关。RNN 与传统神经网络的一个显著区别是，权重和偏置 `U`、`W` 和 `V` 在各层之间是共享的。
 
 网络的每一步都会有一个输出，但这并非总是必要的。例如，如果对句子表达的情感进行推理，只需要在输入最后一个词时产生一个输出，而不需要在输入每个词后都产生输出。RNN 的关键在于隐藏层能够捕获序列信息。
 
-对于 RNN 的前馈过程，如果时间步数为 $k$，那么隐藏单元的值和输出将在 $k + 1$ 个时间步后计算出来。对于反向过程，RNN 应用一种称为 *时间反向传播* (BPTT) 的算法。
+对于 RNN 的前馈过程，如果时间步数为 `k`，那么隐藏单元的值和输出将在 `k + 1` 个时间步后计算出来。对于反向过程，RNN 应用一种称为 *时间反向传播* (BPTT) 的算法。
 
 RNN 的拓扑结构从部分循环到完全循环不等。部分循环是一种分层网络，具有不同的输出层和输入层，其中循环仅限于隐藏层。全连接循环神经网络 (FRNN) 将所有神经元的输出连接到输入，如图 8.12 所示。
 
-## 8.4.4 长短期记忆 (LSTM) 网络
+### 8.4.4 长短期记忆 (LSTM) 网络
 
-### 8.4.4.1 什么是 LSTM？
+#### 8.4.4.1 什么是 LSTM？
 
 *长短期记忆 (LSTM) 网络* (Staudemeyer and Morris 2019; Yu et al. 2019) 是一种特殊的 RNN，由 Hochreiter 和 Schmidhuber (1997) 提出，具有特殊的隐藏层，用于解决长序列训练过程中的梯度爆炸和消失问题。与朴素 RNN 相比，LSTM 在训练更长序列时具有更好的性能。
 
 LSTM 和朴素 RNN 的结构框架如图 8.13 所示。
 
-LSTM 与 RNN 一样有两个隐藏层，其中层中的记忆单元用于替代隐藏节点。与 RNN 相比，RNN 只有一个传递状态 $h^t$。LSTM 中有两个传递状态：$c^t$（单元状态）和 $h^t$（隐藏状态）。RNN 的 $h^t$ 对应于 LSTM 的 $c^t$。$c^t$ 在它们之间传递信息，输出 $c^t$ 是通过将从前一状态传递的 $c^{t-1}$ 与前一步的值相加而产生的。RNN 的 $h^t$ 通常在节点之间差异较大。
+LSTM 与 RNN 一样有两个隐藏层，其中层中的记忆单元用于替代隐藏节点。与 RNN 相比，RNN 只有一个传递状态 `h^t`。LSTM 中有两个传递状态：`c^t`（单元状态）和 `h^t`（隐藏状态）。RNN 的 `h^t` 对应于 LSTM 的 `c^t`。`c^t` 在它们之间传递信息，输出 `c^t` 是通过将从前一状态传递的 `c^{t-1}` 与前一步的值相加而产生的。RNN 的 `h^t` 通常在节点之间差异较大。
 
-### 8.4.4.2 LSTM 架构
+#### 8.4.4.2 LSTM 架构
 
-如图 8.14 所示，$x^t$ 和 $h^{t-1}$ 是来自前一步状态的拼接输入，用于训练四个状态的激活函数。
+如图 8.14 所示，`x^t` 和 `h^{t-1}` 是来自前一步状态的拼接输入，用于训练四个状态的激活函数。
 
-$z$ 是通过拼接向量与权重 $w$ 计算得到的输入，并通过激活函数 tanh 转换为 0-1 之间的值。$z^i$、$z^f$、$z^o$ 是通过将拼接向量与相应的权重相乘，并通过 sigmoid 函数 σ 转换为 0-1 之间的值来计算的，以生成门控状态。$z^f$ 代表遗忘门，$z^i$ 代表输入门，$z^o$ 代表输出门。LSTM 计算的一个记忆单元如图 8.15 所示。
+`z` 是通过拼接向量与权重 `w` 计算得到的输入，并通过激活函数 tanh 转换为 0-1 之间的值。`z^i`、`z^f`、`z^o` 是通过将拼接向量与相应的权重相乘，并通过 sigmoid 函数 σ 转换为 0-1 之间的值来计算的，以生成门控状态。`z^f` 代表遗忘门，`z^i` 代表输入门，`z^o` 代表输出门。LSTM 计算的一个记忆单元如图 8.15 所示。
 
-记忆单元 $c^t$、$h^t$、$y^t$ 由门控状态通过以下公式计算：（$\odot$ 是哈达玛积）
+记忆单元 `c^t`、`h^t`、`y^t` 由门控状态通过以下公式计算：（`⊙` 是哈达玛积）
 
 ```
-$c^t = z^f \odot c^{t-1} + z^i \odot z$
-$h^t = z^o \odot \tanh(c^t)$
-$y^t = \sigma(W^h h^t)$
+c^t = z^f ⊙ c^{t-1} + z^i ⊙ z
+h^t = z^o ⊙ tanh(c^t)
+y^t = σ(W^h h^t)
 ```
 
 LSTM 包含 (1) 遗忘、(2) 记忆选择 和 (3) 输出 三个阶段。
 
-1.  **遗忘阶段**
-    此阶段保留由前一个节点 ct–1（前一个单元状态）传递的重要信息，并丢弃不重要的信息。计算出的 $z^f$ 用作遗忘门，以控制 $c^{t-1}$ 的哪些类型信息应被保留或丢弃。
-2.  **记忆选择阶段**
-    此阶段 *有选择地* 记住输入 $x^t$，以记录重要信息。$z$ 指当前输入。$z^i$ 是输入门，用于控制门控信号。
-3.  **输出阶段**
-    此阶段确定哪些信息被视为 $h^t$（当前状态）传递到下一层。$z^o$ 是输出门，在 $c^t$ 从记忆选择阶段缩放（通过 tanh 函数转换）之前控制此过程。
-    每一层的输出 $y^t$ 通过将权重与 $h^t$ 相乘，并将乘积通过激活函数（如 RNN）转换来计算；单元状态 $c^t$ 在每一层结束时传递到下一层。
+1. **遗忘阶段**
 
-## 8.4.5 门控循环单元 (GRU)
+   此阶段保留由前一个节点 `c^{t-1}`（前一个单元状态）传递的重要信息，并丢弃不重要的信息。计算出的 `z^f` 用作遗忘门，以控制 `c^{t-1}` 的哪些类型信息应被保留或丢弃。
 
-### 8.4.5.1 什么是 GRU？
+2. **记忆选择阶段**
+
+   此阶段 *有选择地* 记住输入 `x^t`，以记录重要信息。`z` 指当前输入。`z^i` 是输入门，用于控制门控信号。
+
+3. **输出阶段**
+
+   此阶段确定哪些信息被视为 `h^t`（当前状态）传递到下一层。`z^o` 是输出门，在 `c^t` 从记忆选择阶段缩放（通过 tanh 函数转换）之前控制此过程。
+
+   每一层的输出 `y^t` 通过将权重与 `h^t` 相乘，并将乘积通过激活函数（如 RNN）转换来计算；单元状态 `c^t` 在每一层结束时传递到下一层。
+
+### 8.4.5 门控循环单元 (GRU)
+
+#### 8.4.5.1 什么是 GRU？
 
 *门控循环单元 (GRU)* 可以被视为一种类似于 LSTM 的 RNN，但用于管理反向传播梯度问题 (Chung et al. 2014; Dey and Salem 2017)。GRU 于 2014 年提出，LSTM 于 1997 年提出，两者在许多情况下性能相似，但前者由于计算简单且结果与后者相当，因此经常被使用。
-GRU 的输入和输出结构类似于 RNN。有输入 $x^t$ 和 $h^{t-1}$，包含前一个节点的相关信息。当前输出 $y^t$ 和 $h^t$ 通过组合 $x^t$ 和 $h^{t-1}$ 计算得出。GRU 架构如图 8.16 所示。
 
-### 8.4.5.2 GRU 内部架构
+GRU 的输入和输出结构类似于 RNN。有输入 `x^t` 和 `h^{t-1}`，包含前一个节点的相关信息。当前输出 `y^t` 和 `h^t` 通过组合 `x^t` 和 `h^{t-1}` 计算得出。GRU 架构如图 8.16 所示。
 
-$r$ 是重置门，$z$ 是更新门。它们与输入 $x^t$ 和来自前一个节点的隐藏状态 $h^{t-1}$ 拼接，并将结果与权重相乘，如图 8.17 所示。
-当门控信号可用时，应用 $r$ 重置门以获得重置后的数据 $h^{t-1} = h^{t-1} \odot r$，将 $h^{t-1}$ 与 $x^t$ 拼接。应用 tanh 函数生成范围在 (-1,1) 内的数据，如图 8.18 所示。
-此时，$h^t$ 包含当前输入 $x^t$；其选择记忆阶段类似于 LSTM。
+#### 8.4.5.2 GRU 内部架构
 
-最后，更新记忆阶段是最关键的步骤，遗忘和记忆步骤同时执行。先前获得的门 z 应用如下：
+`r` 是重置门，`z` 是更新门。它们与输入 `x^t` 和来自前一个节点的隐藏状态 `h^{t-1}` 拼接，并将结果与权重相乘，如图 8.17 所示。
 
-$h_t = (1-z) \odot h_{t-1} + z \odot h'$
+当门控信号可用时，应用 `r` 重置门以获得重置后的数据 `h^{t-1} = h^{t-1} ⊙ r`，将 `h^{t-1}` 与 `x^t` 拼接。应用 tanh 函数生成范围在 (-1,1) 内的数据，如图 8.18 所示。
 
-其中 z（门控信号）在 0~1 范围内。如果它接近 1 或 0，则分别表示保留或遗忘了更多数据。
+此时，`h^t` 包含当前输入 `x^t`；其选择记忆阶段类似于 LSTM。
 
-$(1-z) \odot h^{t-1}$ 表示选择性遗忘原始隐藏状态的计算。$(1-z)$ 被视为遗忘门，用于遗忘 $h^{t-1}$ 的不重要信息。
+最后，更新记忆阶段是最关键的步骤，遗忘和记忆步骤同时执行。先前获得的门 `z` 应用如下：
 
-$z \odot h'$ 表示当前节点的 $h'$ 记忆选择信息。与 $(1-z)$ 类似，它将遗忘 $h$ 的不重要信息，或被视为选择性的 $h'$ 信息。
+```
+h_t = (1-z) ⊙ h_{t-1} + z ⊙ h'
+```
 
-$h' = (1-z) \odot h^{t-1} + z \odot h'$ 是遗忘从上一层传递的 $h^{t-1}$ 信息并添加来自当前节点信息的计算。
+其中 `z`（门控信号）在 0~1 范围内。如果它接近 1 或 0，则分别表示保留或遗忘了更多数据。
 
-值得注意的是，遗忘 z 和选择 $(1-z)$ 因子是关联的，这意味着它将选择性地遗忘传入的信息。当权重 (z) 被遗忘时，它将应用 $h'$ 中的权重来配置处于恒定状态的 $(1-z)$。
+`(1-z) ⊙ h^{t-1}` 表示选择性遗忘原始隐藏状态的计算。`(1-z)` 被视为遗忘门，用于遗忘 `h^{t-1}` 的不重要信息。
 
-GRU 的输入和输出结构类似于 RNN，其内部概念类似于 LSTM。与 LSTM 相比，GRU 少一个内部门，参数更少，但可以在减少时间和计算资源的情况下达到相当满意的结果。GRU 计算模块如图 8.19 所示。
+`z ⊙ h'` 表示当前节点的 `h'` 记忆选择信息。与 `(1-z)` 类似，它将遗忘 `h` 的不重要信息，或被视为选择性的 `h'` 信息。
+
+`h' = (1-z) ⊙ h^{t-1} + z ⊙ h'` 是遗忘从上一层传递的 `h^{t-1}` 信息并添加来自当前节点信息的计算。
+
+
+
+值得注意的是，遗忘`z`和选择`$(1-z)$`因子是关联的，这意味着它将选择性地遗忘传入的信息。当权重`(z)`被遗忘时，它将应用`$h'$`中的权重来配置处于恒定状态的`$(1-z)$`。
+
+GRU的输入和输出结构类似于RNN，其内部概念类似于LSTM。与LSTM相比，GRU少一个内部门，参数更少，但可以在减少时间和计算资源的情况下达到相当满意的结果。GRU计算模块如图8.19所示。
 
 ## 8.4.6 双向循环神经网络（BRNNs）
 
@@ -4278,156 +4981,192 @@ BRNN由两个相互叠加的RNN组成。输出由两个RNN的状态共同生成�
 
 ### 8.5.1 什么是Transformer？
 
-*Transformer*是一种基于注意力机制的网络架构，不依赖于循环或卷积单元（Vaswani et al. 2017）。Transformer和*LSTM*模型在训练过程上有所不同。LSTM模型是串行和迭代的，这意味着在处理下一个词之前必须先处理完前一个词。相比之下，Transformer并行处理所有词，允许同时处理，从而提高了计算效率。Transformer系统的结构如图8.21所示。
+`Transformer`是一种基于注意力机制的网络架构，不依赖于循环或卷积单元（Vaswani et al. 2017）。`Transformer`和`LSTM`模型在训练过程上有所不同。`LSTM`模型是串行和迭代的，这意味着在处理下一个词之前必须先处理完前一个词。相比之下，`Transformer`并行处理所有词，允许同时处理，从而提高了计算效率。`Transformer`系统的结构如图8.21所示。
 
 ### 8.5.2 Transformer架构
 
-Transformer模型有两个部分：（1）*编码器*和（2）*解码器*。语言序列作为输入被提取，编码器将其映射到隐藏层，解码器则将隐藏层逆向映射为输出序列。
+`Transformer`模型有两个部分：（1）`编码器`和（2）`解码器`。语言序列作为输入被提取，`编码器`将其映射到隐藏层，`解码器`则将隐藏层逆向映射为输出序列。
 
 #### 8.5.2.1 编码器
 
-Transformer中有六个相同的编码器层，每个编码器层包含两个子层：（1）自注意力层和（2）前馈网络。自注意力层是第一个子层，用于执行注意力机制；一个简单的全连接前馈网络是第二个子层。每个子层之后都跟有残差连接和层归一化。编码器层架构如图8.22所示。
+`Transformer`中有六个相同的`编码器`层，每个`编码器`层包含两个子层：（1）自注意力层和（2）前馈网络。自注意力层是第一个子层，用于执行注意力机制；一个简单的全连接前馈网络是第二个子层。每个子层之后都跟有残差连接和层归一化。`编码器`层架构如图8.22所示。
 
 #### 8.5.2.2 解码器
 
-Transformer中有六个相同的解码器层。除了与每个编码器层相同的两个子层外，解码器还添加了第三个子层来执行多头注意力，以上一个编码器层的输出作为输入。所有子层都顺序使用残差连接和层归一化，这与编码器相同。解码器的自注意力通过掩码进行修改，以确保位置的推理只能使用来自已知位置的信息，换句话说，只能使用其之前位置的信息。
+`Transformer`中有六个相同的`解码器`层。除了与每个`编码器`层相同的两个子层外，`解码器`还添加了第三个子层来执行多头注意力，以上一个`编码器`层的输出作为输入。所有子层都顺序使用残差连接和层归一化，这与`编码器`相同。`解码器`的自注意力通过掩码进行修改，以确保位置的推理只能使用来自已知位置的信息，换句话说，只能使用其之前位置的信息。
 
 ### 8.5.3 深入编码器
 
 #### 8.5.3.1 位置编码
 
-由于Transformer没有迭代过程，必须提供每个词的位置信息，以确保它能够识别语言中的位置关系。应用sin和cos函数的线性变换来为模型提供位置信息，公式如下：
+由于`Transformer`没有迭代过程，必须提供每个词的位置信息，以确保它能够识别语言中的位置关系。应用`sin`和`cos`函数的线性变换来为模型提供位置信息，公式如下：
 
-$$PE(pos,2i) = sin(pos / 10,000^{2i/d_{model}})$$
-$$PE(pos,2i+1) = cos(pos / 10,000^{2i/d_{model}})$$
+```
+PE(pos,2i) = sin(pos / 10,000^{2i/d_{model}})
+```
+
+```
+PE(pos,2i+1) = cos(pos / 10,000^{2i/d_{model}})
+```
+
 (8.6)
 
-其中pos表示词在句子中的位置，i表示词向量的维度编号，d_{model}表示嵌入维度的值。存在一组公式，例如0、1或2、3等集合，分别用上述求和函数处理。随着维度编号的增加，周期变化平缓，从而生成包含位置信息的纹理。
+其中`pos`表示词在句子中的位置，`i`表示词向量的维度编号，`d_{model}`表示嵌入维度的值。存在一组公式，例如0、1或2、3等集合，分别用上述求和函数处理。随着维度编号的增加，周期变化平缓，从而生成包含位置信息的纹理。
 
 #### 8.5.3.2 自注意力机制
 
-对于输入句子，每个词的词向量通过词嵌入获得，所有词的位置向量通过位置编码获得相同维度的向量，可以直接相加得到真实的向量表示。第$i$个词的向量记为$x_i$。$X$是由所有词向量组合而成的输入矩阵。第$i$行指的是第$i$个词向量。
+对于输入句子，每个词的词向量通过词嵌入获得，所有词的位置向量通过位置编码获得相同维度的向量，可以直接相加得到真实的向量表示。第`$i$`个词的向量记为`$x_i$`。`$X$`是由所有词向量组合而成的输入矩阵。第`$i$`行指的是第`$i$`个词向量。
 
-$W_Q$、$W_K$、$W_V$是定义的矩阵，用于与$X$执行三个线性变换，分别生成三个矩阵$Q$（查询）、$K$（键）和$V$（值）。
+`$W_Q$`、`$W_K$`、`$W_V$`是定义的矩阵，用于与`$X$`执行三个线性变换，分别生成三个矩阵`$Q$`（查询）、`$K$`（键）和`$V$`（值）。
 
-$$Q = X \cdot W_Q$$
-$$K = X \cdot W_K$$
-$$V = X \cdot W_V$$
+```
+Q = X · W_Q
+```
+
+```
+K = X · W_K
+```
+
+```
+V = X · W_V
+```
+
 (8.7)
 
 注意力机制的计算可以描述为：
 
-$$\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
+```
+Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V
+```
+
 (8.8)
 
-点积通过将查询$Q$乘以键$K$来计算，将结果除以$\sqrt{d_k}$，并应用softmax函数以获得值分数$V$。
+点积通过将查询`$Q$`乘以键`$K$`来计算，将结果除以`$\sqrt{d_k}$`，并应用`softmax`函数以获得值分数`$V$`。
 
 #### 8.5.3.3 多头注意力
 
-先前定义的一组$Q$、$K$、$V$允许一个词使用相关词的信息。定义多组$Q$、$K$、$V$可以使一个词在不同的子空间中表示，计算过程相同，只是线性变换的矩阵从一组（$W_Q$、$W_K$、$W_V$）变为多组（$W_Q^0$、$W_K^0$、$W_V^0$），（$W_Q^1$、$W_K^1$、$W_V^1$）... 公式如下：
+先前定义的一组`$Q$`、`$K$`、`$V$`允许一个词使用相关词的信息。定义多组`$Q$`、`$K$`、`$V$`可以使一个词在不同的子空间中表示，计算过程相同，只是线性变换的矩阵从一组（`$W_Q$`、`$W_K$`、`$W_V$`）变为多组（`$W_Q^0$`、`$W_K^0$`、`$W_V^0$`），（`$W_Q^1$`、`$W_K^1$`、`$W_V^1$`）... 公式如下：
 
-$$\text{MultiHead}(Q,K,V) = \text{Concat}(\text{head1},...,\text{head}h) \cdot W_O$$
-$$\text{where head}i = \text{Attention}(XW_Q^i, XW_K^i, XW_V^i)$$
+```
+MultiHead(Q,K,V) = Concat(head1,...,headh) · W_O
+```
+
+```
+where headi = Attention(XW_Q^i, XW_K^i, XW_V^i)
+```
+
 (8.9)
 
-其中$W_O$是拼接结果的权重。
+其中`$W_O$`是拼接结果的权重。
 
 将输入与一个子层（例如自注意力层）相加，生成残差连接，公式如下：
 
-$$X_{\text{attention}} = X_{\text{embedding}} + \text{Attention}(Q,K,V)$$
+```
+X_attention = X_embedding + Attention(Q,K,V)
+```
+
 (8.10)
 
 #### 8.5.3.4 注意力子层的层归一化
 
 层归一化是为了独立地标准化隐藏层的分布，以有效改善收敛和训练过程。
 
-$$X_{\text{attention}} = \text{LayerNorm}(X_{\text{attention}})$$
+```
+X_attention = LayerNorm(X_attention)
+```
 
 #### 8.5.3.5 前馈层
 
-它是一个带有激活函数（即ReLU）的两层线性映射。
+它是一个带有激活函数（即`ReLU`）的两层线性映射。
 
-$$X_{\text{hidden}} = \text{Linear}(\text{ReLU}(\text{Linear}(X_{\text{attention}})))$$
+```
+X_hidden = Linear(ReLU(Linear(X_attention)))
+```
 
 随后是残差连接和层归一化方案：
 
-$$X_{\text{hidden}} = X_{\text{attention}} + X_{\text{hidden}}$$
-$$X_{\text{hidden}} = \text{LayerNorm}(X_{\text{hidden}})$$
+```
+X_hidden = X_attention + X_hidden
+```
+
+```
+X_hidden = LayerNorm(X_hidden)
+```
 
 ## 8.6 BERT
 
 ### 8.6.1 什么是BERT？
 
-BERT是一个语言表示的预训练模型，称为*来自Transformer的双向编码器表示*（Devlin et al. 2018）。它使用掩码语言模型（MLM）来生成深度的双向语言表示，而不是传统的单向模型或拼接两个单向模型来预训练语言。
+`BERT`是一个语言表示的预训练模型，称为`来自Transformer的双向编码器表示`（Devlin et al. 2018）。它使用掩码语言模型（`MLM`）来生成深度的双向语言表示，而不是传统的单向模型或拼接两个单向模型来预训练语言。
 
 ### 8.6.2 BERT的架构
 
-BERT模型先前是通过从左到右或从右到左的语言模型进行预训练的；这种单向特性限制了模型结构只能获取单向的上下文信息和表示倾向。BERT在预训练阶段采用了MLM和一个具有深度层的双向Transformer来构建整个模型；生成的表示整合了左右两侧的内容信息。BERT系统架构如图8.23所示。
+`BERT`模型先前是通过从左到右或从右到左的语言模型进行预训练的；这种单向特性限制了模型结构只能获取单向的上下文信息和表示倾向。`BERT`在预训练阶段采用了`MLM`和一个具有深度层的双向`Transformer`来构建整个模型；生成的表示整合了左右两侧的内容信息。`BERT`系统架构如图8.23所示。
 
 ### 8.6.3 BERT的训练
 
-BERT有两个训练过程步骤：（1）*预训练*和（2）*微调*。
+`BERT`有两个训练过程步骤：（1）`预训练`和（2）`微调`。
 
 #### 8.6.3.1 预训练BERT
 
-BERT不受单向语言模型的限制，因为它在每个训练序列中随机将15%的标记替换为掩码标记（[MASK]），以预测位置[MASK]处的原始词。[MASK]不会出现在下游任务的微调中，这导致了预训练和微调阶段之间的差异，因为预训练目标改进了语言表示，对[MASK]敏感，而对其他不敏感的标记不敏感。BERT应用了以下策略：
+`BERT`不受单向语言模型的限制，因为它在每个训练序列中随机将15%的标记替换为掩码标记（`[MASK]`），以预测位置`[MASK]`处的原始词。`[MASK]`不会出现在下游任务的微调中，这导致了预训练和微调阶段之间的差异，因为预训练目标改进了语言表示，对`[MASK]`敏感，而对其他不敏感的标记不敏感。`BERT`应用了以下策略：
 
-首先，在每个训练序列中，随机选择一个标记位置进行预测，概率为15%。如果第*i*个标记被选中，它将被替换为以下标记之一：
+首先，在每个训练序列中，随机选择一个标记位置进行预测，概率为15%。如果第`*i*`个标记被选中，它将被替换为以下标记之一：
 
-- 1. 80%是[MASK]。例如，*the cat is adorable* → *the cat is [MASK]*。
-- 2. 10%是一个随机标记。例如，*the cat is adorable* → *the cat is ginger*。
-- 3. 10%是原始标记（无变化）。例如，*his cat is adorable* → *his cat is adorable*。
+- 1. 80%是`[MASK]`。例如，`*the cat is adorable*` → `*the cat is [MASK]*`。
+- 2. 10%是一个随机标记。例如，`*the cat is adorable*` → `*the cat is ginger*`。
+- 3. 10%是原始标记（无变化）。例如，`*his cat is adorable*` → `*his cat is adorable*`。
 
-其次，应用对应于位置的$T_i$，通过全连接预测原始标记，然后应用softmax输出每个标记的概率，最后应用交叉熵评估损失。
+其次，应用对应于位置的`$T_i$`，通过全连接预测原始标记，然后应用`softmax`输出每个标记的概率，最后应用交叉熵评估损失。
 
-这种方法使BERT对[MASK]和所有标记都敏感，以提取代表性信息。
+这种方法使`BERT`对`[MASK]`和所有标记都敏感，以提取代表性信息。
 
 ## 8.6.3.2 下一句预测（NSP）
 
-存在诸如问答和自然语言推理等任务，旨在理解两个句子之间的关系。由于掩码语言模型（MLM）任务倾向于提取词元级别的表示，因此无法直接捕获句子级别的表示。BERT 应用 NSP 预训练任务，让模型理解句子之间的关系，并预测它们是否相连。
+存在诸如问答和自然语言推理等任务，旨在理解两个句子之间的关系。由于掩码语言模型（`MLM`）任务倾向于提取词元级别的表示，因此无法直接捕获句子级别的表示。`BERT`应用`NSP`预训练任务，让模型理解句子之间的关系，并预测它们是否相连。
 
-对于每个训练样本，从语料库中选择集合 A 和 B 来创建一个样本，其中集合 A 是集合 B 的 50%（标记为“IsNext”），集合 B 是 50% 的随机样本。接下来，将训练样本输入 BERT 模型，以生成二元分类预测。
+对于每个训练样本，从语料库中选择集合`A`和`B`来创建一个样本，其中集合`A`是集合`B`的50%（标记为“IsNext”），集合`B`是50%的随机样本。接下来，将训练样本输入`BERT`模型，以生成二元分类预测。
 
-## 8.6.3.3 微调 BERT
+## 8.6.3.3 微调BERT
 
 为了在下游任务上获得令人满意的性能，需要添加一个额外的输出层进行微调。在此过程中，不需要针对特定任务进行结构性修改。
 
-## 8.7 其他相关 Transformer 技术
+## 8.7 其他相关Transformer技术
 
 ### 8.7.1 Transformer-XL
 
 #### 8.7.1.1 动机
 
-Transformer 被广泛用作自然语言处理中的特征提取器，但需要设置固定长度的输入序列，即 BERT 的默认长度为 512。如果文本序列长度短于固定长度，则必须通过填充来解决。如果文本序列长度超过固定长度，则可以将其分成多个片段。每个片段在训练时单独处理，如图 8.24 所示。
+`Transformer`被广泛用作自然语言处理中的特征提取器，但需要设置固定长度的输入序列，即`BERT`的默认长度为512。如果文本序列长度短于固定长度，则必须通过填充来解决。如果文本序列长度超过固定长度，则可以将其分成多个片段。每个片段在训练时单独处理，如图8.24所示。
 
-然而，存在两个问题：（1）片段是独立训练的，不同词元之间的最大依赖关系取决于片段长度；（2）片段是根据固定长度分割的，没有考虑句子的自然边界，从而产生语义不完整的片段。因此，提出了 Transformer-XL（Dai et al. 2019）。
+然而，存在两个问题：（1）片段是独立训练的，不同词元之间的最大依赖关系取决于片段长度；（2）片段是根据固定长度分割的，没有考虑句子的自然边界，从而产生语义不完整的片段。因此，提出了`Transformer-XL`（Dai et al. 2019）。
 
-#### 8.7.1.2 Transformer-XL 技术
+#### 8.7.1.2 Transformer-XL技术
 
-1.  **片段级循环：** 在处理当前片段时，Transformer-XL 缓存并应用来自前一个片段所有层的隐藏向量序列。这些序列仅参与前向计算，不进行反向传播，这被称为片段级循环。图 8.25 展示了 Transformer-XL 的片段训练。
-2.  **相对位置编码：** 在标准 Transformer 中，每个词元都有一个嵌入位置来表示位置关系。这种嵌入位置编码要么由 sin/cos 函数生成，要么通过学习得到，但这在 Transformer-XL 中是不切实际的，因为如果给每个片段添加相同的位置编码，则无法识别不同片段之间的位置关系。Transformer-XL 应用相对位置编码而非绝对位置编码，因此在计算当前位置的隐藏向量时，它会考虑词元的相对位置关系来计算注意力分数。
+1. **片段级循环：** 在处理当前片段时，`Transformer-XL`缓存并应用来自前一个片段所有层的隐藏向量序列。这些序列仅参与前向计算，不进行反向传播，这被称为片段级循环。图8.25展示了`Transformer-XL`的片段训练。
+2. **相对位置编码：** 在标准`Transformer`中，每个词元都有一个嵌入位置来表示位置关系。这种嵌入位置编码要么由`sin/cos`函数生成，要么通过学习得到，但这在`Transformer-XL`中是不切实际的，因为如果给每个片段添加相同的位置编码，则无法识别不同片段之间的位置关系。`Transformer-XL`应用相对位置编码而非绝对位置编码，因此在计算当前位置的隐藏向量时，它会考虑词元的相对位置关系来计算注意力分数。
 
 ### 8.7.2 ALBERT
 
-BERT 模型参数众多，但随着模型规模的增大，其受限于 GPU/TPU 内存大小。谷歌提出了 *A Lite BERT (ALBERT)* 来解决这个问题（Lan et al. 2019）。ALBERT 应用两种技术来减少参数并改进 NSP 预训练任务，包括：
+`BERT`模型参数众多，但随着模型规模的增大，其受限于`GPU/TPU`内存大小。谷歌提出了`A Lite BERT (ALBERT)`来解决这个问题（Lan et al. 2019）。`ALBERT`应用两种技术来减少参数并改进`NSP`预训练任务，包括：
 
-1.  参数共享——在所有 12 层中应用相同的权重。
-2.  嵌入分解——将初始嵌入缩短为 128 个特征。
-3.  使用 LAMB 优化器进行预训练——替代 ADAM 优化器。
-4.  句子顺序预测（SOP）——替代 BERT 的下一句预测（NSP）任务。
-5.  N-gram 掩码——修改 MLM 任务，掩码词的 N-gram 而非单个词。
+1. 参数共享——在所有12层中应用相同的权重。
+2. 嵌入分解——将初始嵌入缩短为128个特征。
+3. 使用`LAMB`优化器进行预训练——替代`ADAM`优化器。
+4. 句子顺序预测（`SOP`）——替代`BERT`的下一句预测（`NSP`）任务。
+5. `N-gram`掩码——修改`MLM`任务，掩码词的`N-gram`而非单个词。
 
 ## 练习
 
--   8.1. 什么是迁移学习（TL）？比较 TL 与传统机器学习（ML）在人工智能中的主要区别。
--   8.2. 描述并解释如何将 TL 应用于自然语言处理（NLP）。举两个 NLP 应用的例子来支持你的答案。
--   8.3. 比较异构迁移学习与同构迁移学习的主要区别。举两个 NLP 应用/系统的例子来说明。
--   8.4. 什么是循环神经网络（RNN）？陈述并解释为什么 RNN 对于构建 NLP 应用很重要。举两个 NLP 应用的例子来支持你的答案。
--   8.5. 陈述并解释 RNN 的五大主要类别。对于每种类型，举一个例子来说明。
--   8.6. 什么是长短期记忆（LSTM）网络？陈述并解释它如何通过使用诸如文本摘要等 NLP 应用来工作。
--   8.7. 什么是门控循环单元（GRU）？以一个 NLP 应用为例，陈述并解释 GRU 与标准 RNN 的主要区别。
--   8.8. 陈述并解释 Transformer 技术的关键功能和架构。以 NLP 应用为例，简要说明其工作原理。
--   8.9. 什么是 BERT 模型？以诸如问答聊天机器人等 NLP 应用为例，简要陈述并解释其工作原理。
+- 8.1. 什么是迁移学习（`TL`）？比较`TL`与传统机器学习（`ML`）在人工智能中的主要区别。
+- 8.2. 描述并解释如何将`TL`应用于自然语言处理（`NLP`）。举两个`NLP`应用的例子来支持你的答案。
+- 8.3. 比较异构迁移学习与同构迁移学习的主要区别。举两个`NLP`应用/系统的例子来说明。
+- 8.4. 什么是循环神经网络（`RNN`）？陈述并解释为什么`RNN`对于构建`NLP`应用很重要。举两个`NLP`应用的例子来支持你的答案。
+- 8.5. 陈述并解释`RNN`的五大主要类别。对于每种类型，举一个例子来说明。
+- 8.6. 什么是长短期记忆（`LSTM`）网络？陈述并解释它如何通过使用诸如文本摘要等`NLP`应用来工作。
+- 8.7. 什么是门控循环单元（`GRU`）？以一个`NLP`应用为例，陈述并解释`GRU`与标准`RNN`的主要区别。
+- 8.8. 陈述并解释`Transformer`技术的关键功能和架构。以`NLP`应用为例，简要说明其工作原理。
+- 8.9. 什么是`BERT`模型？以诸如问答聊天机器人等`NLP`应用为例，简要陈述并解释其工作原理。
 
 ### 参考文献
 
@@ -4455,15 +5194,18 @@ Staudemeyer, R. C., & Morris, E. R. (2019). Understanding LSTM--a tutorial into 
 
 Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). Attention is all you need. Advances in neural information processing systems, 30.
 
-Weiss, K., Khoshgoftaar, T. M., & Wang, D. (2016). A survey of transfer learning. Journal of Big data, 3(1), 1-40.
 
-Yin, W., Kann, K., Yu, M., & Schütze, H. (2017). Comparative study of CNN and RNN for natural language processing. arXiv preprint arXiv:1702.01923.
 
-Yu, Y., Si, X., Hu, C., & Zhang, J. (2019). A review of recurrent neural networks: LSTM cells and network architectures. Neural computation, 31(7), 1235-1270.
+Weiss, K., Khoshgoftaar, T. M., & Wang, D. (2016). A survey of transfer learning. *Journal of Big data*, 3(1), 1-40.
 
-Zhuang, F., Qi, Z., Duan, K., Xi, D., Zhu, Y., Zhu, H., ... & He, Q. (2020). A comprehensive survey on transfer learning. Proceedings of the IEEE, 109(1), 43-76.
+Yin, W., Kann, K., Yu, M., & Schütze, H. (2017). Comparative study of CNN and RNN for natural language processing. *arXiv preprint* arXiv:1702.01923.
+
+Yu, Y., Si, X., Hu, C., & Zhang, J. (2019). A review of recurrent neural networks: LSTM cells and network architectures. *Neural computation*, 31(7), 1235-1270.
+
+Zhuang, F., Qi, Z., Duan, K., Xi, D., Zhu, Y., Zhu, H., ... & He, Q. (2020). A comprehensive survey on transfer learning. *Proceedings of the IEEE*, 109(1), 43-76.
 
 ## 第 9 章
+
 主要自然语言处理应用
 
 ## 9.1 引言
@@ -4486,7 +5228,7 @@ Zhuang, F., Qi, Z., Duan, K., Xi, D., Zhu, Y., Zhu, H., ... & He, Q. (2020). A c
 
 在*IR*研究中，文本或文档分类与聚类关注两个关键方面：（1）*文本表示*和（2）*聚类算法*。文本表示涉及将非结构化文本转换为计算机可处理的数据格式。此过程需要提取和挖掘文本信息。语义相似度计算是文本建模与表示之间的桥梁，应用于文本中潜在的信息层。聚类算法用于提取语义信息，促进相似度计算，以实现有效的文本分类和聚类。
 
-## 9.2.2 信息检索中的向量空间模型
+### 9.2.2 信息检索中的向量空间模型
 
 *向量空间模型*（Salton 等人，1975）是1960年至1970年间领先的*IR*方法。在此模型中，查询和检索到的文档被表示为向量，其维度与词表大小相关。检索到的文档 $D$ 可以表示为词汇项的向量：$D_i = (d_1, d_2, ..., d_n)$，其中 $d_i$ 是 $D_i$ 中第 $i$ 个词汇项的权重。查询 $Q$ 表示为词汇项向量：$Q = (q_1, q_2, ..., q_n)$，其中 $q_i$ 是查询项中第 $i$ 个词汇项的权重。相关性是通过基于此表示计算检索文档和查询的词汇项向量之间的距离来确定的。尽管它不能证明余弦相关性优于其他相似度方法，但根据搜索引擎评估结果，它取得了令人满意的性能。检索文档与查询之间角度的余弦相似度计算表示为
 
@@ -4534,14 +5276,18 @@ for i in range(len(sentences1)):
 ```
 
 Batches: 100% 1/1 [00:00<00:00, 20.90it/s]
+
 Batches: 100% 1/1 [00:00<00:00, 21.67it/s]
+
 The cat sits outside The dog plays in the garden Score: 0.2838
+
 A man is playing guitar A woman watches TV Score: -0.8327
+
 The new movie is awesome The new movie is so great Score: 0.8939
 
 图 9.3 向量空间模型的歌手示例
 
-## 9.2.3 信息检索中的词项分布模型
+### 9.2.3 信息检索中的词项分布模型
 
 概率排序原则（PRP）模型最初由Croft和Harper于1979年提出（Croft and Harper 1979），用于计算查询相关度和检索。PRP将*IR*视为统计推断过程，其中*IR*系统根据检索文档预测查询相关度，并按预测相关度分数降序排序。这种方法类似于贝叶斯模型机器学习。PRP模型将相关反馈信息与*IDF*相结合，并估计每个项的概率，以优化搜索引擎检索性能。然而，它是
 
@@ -4607,16 +5353,27 @@ for paraphrase in paraphrases[0:10]:
 ```
 
 CPU times: user 3 µs, sys: 0 ns, total: 3 µs
+
 Wall time: 7.15 µs
+
 The new movie is awesome                The new movie is so great                Score: 0.8939
+
 The cat sits outside                    The cat plays in the garden               Score: 0.6788
+
 I love pasta                            Do you like pizza?                        Score: 0.5096
+
 I love pasta                            The new movie is so great                 Score: 0.2560
+
 I love pasta                            The new movie is awesome                  Score: 0.2440
+
 A man is playing guitar                 The cat plays in the garden               Score: 0.2105
+
 The new movie is awesome                Do you like pizza?                        Score: 0.1969
+
 The new movie is so great               Do you like pizza?                        Score: 0.1692
+
 The cat sits outside                    A woman watches TV                        Score: 0.1310
+
 The cat plays in the garden             Do you like pizza?                        Score: 0.0900
 
 图 9.5 向量空间模型的分块多个示例
@@ -4625,7 +5382,7 @@ The cat plays in the garden             Do you like pizza?                      
 
 图 9.6 双塔模型（Yang 等人，2020）
 
-## 9.2.4 信息检索中的潜在语义索引
+### 9.2.4 信息检索中的潜在语义索引
 
 信息检索中的*术语分布模型*是一种快速有效的模型。它使用主题来表达文档的隐含语义作为索引，以基于两个假设用可靠的指标替代不完整、不可靠的搜索词：
 
@@ -4640,7 +5397,7 @@ $P(w|\text{Topic}_D) \approx P(w|D) = tf(w,D) / \text{len}(D)$ (9.3)
 
 当给定查询 $Q$ 时，根据统计语言模型有两种排序方法，分别是 (1) *查询似然* 和 (2) *文档似然* 方法。
 
-### 9.2.4.1 查询似然
+#### 9.2.4.1 查询似然
 
 确定每个文档对应的 $M_D$，用户的查询表示为 $Q = (q_1, q_2, ..., q_n)$。在每个文档的*语言模型*下生成的查询概率可以计算如下 (Zhuang and Zuccon 2021)：
 
@@ -4648,15 +5405,17 @@ $$P(q_1 \dots q_k | M_D) = \prod_{i=1}^{k} P(q_i | M_D) \quad (9.4)$$
 
 通过对所有计算结果进行排序来获得搜索结果。然而，这种方法独立于其他文档计算每个文档的概率，没有利用相关文档的信息。
 
-### 9.2.4.2 文档似然
+#### 9.2.4.2 文档似然
 
 确定每个查询对应的 $M_Q$。计算任何给定文档在查询的*语言模型*下生成的概率 (Zhuang and Zuccon 2021)：
+
+
 
 $$P(D | M_Q) = \prod_{w \in D} P(w | M_D) \quad (9.5)$$
 
 单模因子分析的传统对象是由相同对象对类型关系组成的矩阵。一个例子是文档-文档矩阵。矩阵元素可以手动评估文档之间的相似性。这个对称方阵通过特征分析分解为两个矩阵。分解后的矩阵由线性无关的因子组成。许多因子很小，通常可以忽略，从而产生原始矩阵的近似。
 
-双模因子分析的对象是由对象对关系组成的矩阵。该矩阵可以使用奇异值分解 (SVD) (Aharon et al. 2006) 分解为术语-术语、文档-文档和术语-文档矩阵。SVD通过忽略不太显著的影响来重构对数据主要关联模式的空间响应。因此，一个未出现在文档中的术语可能基于已识别的关联模式在语义空间中紧邻该文档。语义空间中的信息定位在语义索引中起作用。SVD模型测试和学习在信息检索中的潜在语义索引结果如图9.11所示。
+双模因子分析的对象是由对象对关系组成的矩阵。该矩阵可以使用奇异值分解（SVD）（Aharon et al. 2006）分解为术语-术语、文档-文档和术语-文档矩阵。SVD通过忽略不太显著的影响来重构对数据主要关联模式的空间响应。因此，一个未出现在文档中的术语可能基于已识别的关联模式在语义空间中紧邻该文档。语义空间中的信息定位在语义索引中起作用。SVD模型测试和学习在信息检索中的潜在语义索引结果如图9.11所示。
 
 SVD及相应的验证结果如图9.12和9.13所示。
 
@@ -4694,18 +5453,18 @@ plt.show()
 
 有两种方法可以考虑哪种是最佳的BM25方法：
 
-- 1. BM25 + Word2Vec嵌入，跨所有文档。
-- 2. BM25 + BERT + Word2Vec嵌入，针对每个top-k文档，在top-k段落中选择最相似的句子嵌入。
+- 1. `BM25 + Word2Vec`嵌入，跨所有文档。
+- 2. `BM25 + BERT + Word2Vec`嵌入，针对每个`top-k`文档，在`top-k`段落中选择最相似的句子嵌入。
 
-Word2vec (Church 2017) 关于词语在大型文本语料库中普遍存在的比例关系，并将相似词语的向量组合到一个称为分布式假设的向量空间中。Word2vec嵌入用于将查询与句子嵌入进行比较，以选择余弦相似度更高的那个。
+`Word2vec`（Church 2017）关于词语在大型文本语料库中普遍存在的比例关系，并将相似词语的向量组合到一个称为分布式假设的向量空间中。`Word2vec`嵌入用于将查询与句子嵌入进行比较，以选择余弦相似度更高的那个。
 
-基于Transformer的神经网络模型是NLP研究的热门领域，具有增强的并行处理能力。BERT是其中使用基于Transformer的深度双向编码器来学习词汇项之间上下文语义关系的模型之一，并在许多NLP任务中表现出色。
+基于`Transformer`的神经网络模型是NLP研究的热门领域，具有增强的并行处理能力。`BERT`是其中使用基于`Transformer`的深度双向编码器来学习词汇项之间上下文语义关系的模型之一，并在许多NLP任务中表现出色。
 
-它开始检索最相关的文档，然后是段落，并从选定的段落中提取句子。BERT嵌入用于将查询与段落进行比较，并选择余弦相似度更高的那个。一旦获得相关段落，通过比较基于在整个数据集上训练的Word2Vec嵌入的句子嵌入来选择包含答案的句子，然后使用BM25分数计算段落中的平均词嵌入，如图9.8所示。
+它开始检索最相关的文档，然后是段落，并从选定的段落中提取句子。`BERT`嵌入用于将查询与段落进行比较，并选择余弦相似度更高的那个。一旦获得相关段落，通过比较基于在整个数据集上训练的`Word2Vec`嵌入的句子嵌入来选择包含答案的句子，然后使用BM25分数计算段落中的平均词嵌入，如图9.8所示。
 
 在文档中出现次数较少的常见词查询会产生稀疏分布。相反，如果相同频率的常见词出现在多个文档中，则许多文档会有相似的分数。带有分数和代码的文档分布如图9.9和9.10所示。
 
-由于*word2vec*严重依赖于每次出现的频率，因此它可能在特定查询上产生令人满意的性能，而BERT在一般查询上表现相同。
+由于`word2vec`严重依赖于每次出现的频率，因此它可能在特定查询上产生令人满意的性能，而`BERT`在一般查询上表现相同。
 
 两个选定查询的结果显示，查询（句子1）在特定/罕见术语上取得了令人满意的性能，而第二个查询（句子2）在普通术语上取得了令人满意的性能。它们取决于查询中词语的特定性水平。具有特定/罕见术语的查询在所有文档中最相似的句子上表现令人满意。具有通用术语（例如，年龄、人类和气候）的查询在最相关的文档上表现令人满意，而不是跨所有文档进行嵌入比较。因此，每次比较两种方法的结果并根据每个查询的词语分布选择适当的方法是合理的。
 
@@ -4737,10 +5496,11 @@ axs[1].set_title('Prevalence of asymptomatic shedding and transmission')
 plt.show()
 ```
 
-[nltk_data] Downloading package stopwords to /usr/share/nltk_data...
-[nltk_data]   Package stopwords is already up-to-date!
+`[nltk_data] Downloading package stopwords to /usr/share/nltk_data...`
 
-**图 9.8** Word2vec嵌入与BM25分数计算的示例代码
+`[nltk_data]   Package stopwords is already up-to-date!`
+
+**图 9.8** `Word2vec`嵌入与BM25分数计算的示例代码
 
 ![](img/88d4660cb765070eb78d07634d6263a6_223_0.png)
 
@@ -4770,27 +5530,27 @@ SARS的估计平均潜伏期在研究之间差异更大，包括比本文针对2
 
 *语篇分割*任务是自然语言处理发展的一个重要评估指标。从应用角度看，语篇分割可以帮助用户借助智能技术提高生产力，其技术核心价值在于能够将半结构化和非结构化数据转换为特定描述的结构化数据，从而支持大量的下游应用。
 
-d=0.7-0.9=-0.2 sim: 0.9
+`d=0.7-0.9=-0.2 sim: 0.9`
 
 他步行15分钟到达电车站。
 
-d=(0.9-0.7)+(0.1-0.7)=-0.4 sim: 0.7
+`d=(0.9-0.7)+(0.1-0.7)=-0.4 sim: 0.7`
 
 然后他又等了20分钟，但电车没有来。
 
-d=(0.7-0.1)+(0.5-0.1)=1.0 sim: 0.1
+`d=(0.7-0.1)+(0.5-0.1)=1.0 sim: 0.1`
 
 那天早上电车司机在罢工。
 
-d=(0.1-0.5)+(0.8-0.5)=-0.1 sim: 0.5
+`d=(0.1-0.5)+(0.8-0.5)=-0.1 sim: 0.5`
 
 于是他步行回家，从车库里取出了自行车。
 
-d=(0.1-0.5)+(0.8-0.5)=-0.6 sim: 0.8
+`d=(0.1-0.5)+(0.8-0.5)=-0.6 sim: 0.8`
 
 他开始骑车，但很快发现车胎没气了。
 
-d=0.8-0.5=0.3 sim: 0.5
+`d=0.8-0.5=0.3 sim: 0.5`
 
 他推着自行车走回家。
 
@@ -4891,6 +5651,7 @@ LCSTS数据集（LCSTS 2022）是由新浪微博（2022）构建的中文短文�
 图 9.21 QFS的两个阶段
 
 此外，应用*序列到序列*（*seq2seq*）架构，通过迭代的抽取或生成对过程来获取摘要：从多个文档中识别相关的内容批次，并将其抽象成连贯的文本段落序列。
+
 QFS任务包括两个阶段，如图9.21所示：
 
 - 1. 一个相关性模型，用于确定源文档中段落与输入查询的相关性，以及
@@ -4901,6 +5662,7 @@ QFS任务包括两个阶段，如图9.21所示：
 ### 9.3.4.2 通用式摘要系统
 
 一个恰当的通用摘要应尽可能多地涵盖主要主题，并尽量减少冗余，这会导致系统生成和评估的困难。在没有查询规定和主题输入摘要任务的情况下，通常对摘要输出和性能判断缺乏共识。
+
 典型的通用摘要排序模型和选择的句子是基于相关性相似度值和其他语义分析（Gong and Liu 2001）。
 
 ## 9.3.5 单文档与多文档摘要
@@ -4914,6 +5676,8 @@ QFS任务包括两个阶段，如图9.21所示：
 单文档摘要的挑战在于识别或生成具有信息量的句子，因为文档通常包含不一致和间歇性的信息。
 
 显著特征如句子位置是早期研究（Baxendale 1958），其中选择了200个段落，识别出段落的主题句位于段落的开头和结尾，分别占85%和7%。
+
+
 
 1969年（Edmundson 1969）提出了一种单文档结构和一个包含约400篇技术文档的语料库研究，重点关注词频和词位，以及提示词和骨架。结果显示，提取摘要与实际摘要的准确率约为44%。
 
@@ -4941,7 +5705,7 @@ QFS任务包括两个阶段，如图9.21所示：
 - 1. 包含来自原始文本的逻辑一致且连贯的摘要信息。
 - 2. 减少相似和不重要句子的信息冗余。
 
-Lead 3是一种常用且有效的方法，用于提取文章的前三句作为主题标题。在处理重要句子时，考虑文档等价于文档主题以及相关句子的位置特征。主题建模、基于频率的模型LSA和贝叶斯是应用的方法（Farsi et al. 2021）。
+`Lead 3`是一种常用且有效的方法，用于提取文章的前三句作为主题标题。在处理重要句子时，考虑文档等价于文档主题以及相关句子的位置特征。主题建模、基于频率的模型`LSA`和贝叶斯是应用的方法（Farsi et al. 2021）。
 
 与人工摘要相比，抽取式摘要产生的摘要不连贯，其缺点包括未解决的指代、不可读的句子顺序、缺乏文本衔接以从长句子中提取显著信息。当系统关注一个句子时，它会提取整个句子（Nallapati et al. 2017）。
 
@@ -4949,7 +5713,7 @@ Lead 3是一种常用且有效的方法，用于提取文章的前三句作为�
 
 基于图的排序算法已成功应用于引文分析、链接社交网络结构分析和万维网。
 
-它们通过考虑节点（文本单元）之间的关系，从输入文档和摘要生成图（Chi and Hu 2021）。TextRank（Mihalcea and Tarau 2004）是一种典型的基于图的方法，已发展出许多模型。图9.22和9.23展示了TextRank系统从示例文本和图中提取关键词的摘要。
+它们通过考虑节点（文本单元）之间的关系，从输入文档和摘要生成图（Chi and Hu 2021）。`TextRank`（Mihalcea and Tarau 2004）是一种典型的基于图的方法，已发展出许多模型。图9.22和9.23展示了`TextRank`系统从示例文本和图中提取关键词的摘要。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_236_0.png)
 
@@ -4958,18 +5722,20 @@ Lead 3是一种常用且有效的方法，用于提取文章的前三句作为�
 ![](img/88d4660cb765070eb78d07634d6263a6_237_0.png)
 
 > **TextRank分配的关键词：**
+>
 > 线性约束；线性丢番图方程；自然数；非严格不等式；严格不等式；上界
-
+>
 > **人工标注者分配的关键词：**
+>
 > 线性约束；线性丢番图方程；最小生成集；非严格不等式；自然数集；严格不等式；上界
 
 图 9.23 TextRank中关键短语提取的示例图
 
-这类系统基于PageRank算法（Langville and Meyer 2006），该算法被谷歌搜索引擎应用，其算法原理是*链接的页面是好的，如果它们来自多个链接的页面则更好*。页面之间的链接由类似循环表的矩阵表示。该矩阵可以转换为转移概率矩阵，通过每个页面的链接总和除以，页面将按照图9.24中的特征矩阵被页面查看者移动。
+这类系统基于`PageRank`算法（Langville and Meyer 2006），该算法被谷歌搜索引擎应用，其算法原理是*链接的页面是好的，如果它们来自多个链接的页面则更好*。页面之间的链接由类似循环表的矩阵表示。该矩阵可以转换为转移概率矩阵，通过每个页面的链接总和除以，页面将按照图9.24中的特征矩阵被页面查看者移动。
 
-TextRank将词和句子视为PageRank中的页面，其算法定义*文本单元*并将它们作为节点添加到图中，*关系*在文本单元之间定义并作为边添加到图中。通常，边的权重通过相似度或分数值设置。
+`TextRank`将词和句子视为`PageRank`中的页面，其算法定义*文本单元*并将它们作为节点添加到图中，*关系*在文本单元之间定义并作为边添加到图中。通常，边的权重通过相似度或分数值设置。
 
-然后，使用PageRank算法来求解图。还有其他类似的系统，如LexRank（Erkan and Radev 2004），将句子视为节点，相似度视为关系或权重，即使用IDF修正的余弦相似度来计算相似度。
+然后，使用`PageRank`算法来求解图。还有其他类似的系统，如`LexRank`（Erkan and Radev 2004），将句子视为节点，相似度视为关系或权重，即使用IDF修正的余弦相似度来计算相似度。
 
 ## 9.3 文本摘要系统
 
@@ -4979,11 +5745,11 @@ TextRank将词和句子视为PageRank中的页面，其算法定义*文本单元
 
 ### 9.3.6.3 基于特征的方法
 
-基于特征的模型提取句子特征并评估其重要性。有许多代表性研究，包括 Luhn 算法（Luhn 1958）、TextTeaser 和 SummaRuNNer（Nallapati 等人，2017）。
+基于特征的模型提取句子特征并评估其重要性。有许多代表性研究，包括 `Luhn` 算法（Luhn 1958）、`TextTeaser` 和 `SummaRuNNer`（Nallapati 等人，2017）。
 
-Luhn 算法用于评估通过频率计算出的输入词的重要性。TextTeaser 是一种自动的基于特征的摘要算法。SummaRuNNer 采用深度神经网络（DNN）结构实现，如图 9.25 所示。
+`Luhn` 算法用于评估通过频率计算出的输入词的重要性。`TextTeaser` 是一种自动的基于特征的摘要算法。`SummaRuNNer` 采用深度神经网络（DNN）结构实现，如图 9.25 所示。
 
-SummaRuNNer 通过两层双向门控循环单元-循环神经网络（GRU-RNN）从词嵌入向量生成句子特征（向量）。最低层对每个句子的词级别进行分类，而最高层对句子级别进行分类。双向箭头表示双向 RNN。顶部标有 1 和 0 的层是基于 sigmoid 激活的分类层，用于确定每个句子是否为摘要。每个句子的决策取决于实质性的句子内容、句子与文档的相关性、句子与累积摘要表示的原创性以及其他位置特征。
+`SummaRuNNer` 通过两层双向门控循环单元-循环神经网络（GRU-RNN）从词嵌入向量生成句子特征（向量）。最低层对每个句子的词级别进行分类，而最高层对句子级别进行分类。双向箭头表示双向 RNN。顶部标有 1 和 0 的层是基于 sigmoid 激活的分类层，用于确定每个句子是否为摘要。每个句子的决策取决于实质性的句子内容、句子与文档的相关性、句子与累积摘要表示的原创性以及其他位置特征。
 
 ### 9.3.6.4 基于主题的方法
 
@@ -5037,7 +5803,7 @@ QA 系统是一种通过尖端技术进步模拟人与人互动的令人印象�
 
 QA 系统是自然语言处理（NLP）中的一个热门研究课题，通常结合开放领域的常识知识或专业领域知识，以充当合格的对话伙伴。对话的实现依赖于几个组件，包括自动语音识别（ASR）、自然语言理解（NLU）、对话管理（DM）、自然语言生成（NLG）和语音合成（SS）。图 9.29 展示了 QA 系统组件的流程图。
 
-它是系统敏锐度的一个组成部分。*DM* 是应用于大型语料库以组织内容的通信策略或对话策略。在 NLU 中，将自然语言转换为字符、单词或句子级别的序列-序列数据中的计算机语言后，机器智能选择适合的内容进行语言生成。后端技术与生成的候选答案相结合，并在 NLG 中重新排序以优化响应。除了文本方面，ASR 和 TTS 是类似于人类语音识别和生成的机器过程。
+它是系统敏锐度的一个组成部分。`DM` 是应用于大型语料库以组织内容的通信策略或对话策略。在 NLU 中，将自然语言转换为字符、单词或句子级别的序列-序列数据中的计算机语言后，机器智能选择适合的内容进行语言生成。后端技术与生成的候选答案相结合，并在 NLG 中重新排序以优化响应。除了文本方面，ASR 和 TTS 是类似于人类语音识别和生成的机器过程。
 
 QA 系统研究分为两类：（1）基于规则的模式匹配和（2）基于信息检索（IR）和神经网络的语言生成。然而，后端配备了不止一种方法来生成有意义的通信并提供有意义的反馈。聊天机器人中的 QA 系统包括一个开放领域，专注于（1）常识/世界知识，以及（2）面向任务的特殊领域知识数据库，类似于涉及深度知识库以支持适当响应的专家系统。
 
@@ -5057,7 +5823,7 @@ QA 系统研究分为两类：（1）基于规则的模式匹配和（2）基于
 
 ## 9.4.1.2 基于信息检索的问答系统
 
-*信息检索*的知识库通常是通过数据挖掘方法从网站、WordNet和其他来源获取的非结构化数据源，这与成对的对话系统不同。基于知识库的问答系统是基于信息检索的问答系统的一个重要分支。其有效性取决于用于存储的非结构化数据知识库的大小。这与知识库构建过程密切相关，该过程旨在从大型数据集中提取有用的知识。处理自然语言有两种主要方法：(1) 基于属性的方法和 (2) 基于关系的方法。属性指的是在英英词典中对一个事物的定义或概念，用于解释另一个概念。
+*信息检索*的知识库通常是通过数据挖掘方法从网站、`WordNet`和其他来源获取的非结构化数据源，这与成对的对话系统不同。基于知识库的问答系统是基于信息检索的问答系统的一个重要分支。其有效性取决于用于存储的非结构化数据知识库的大小。这与知识库构建过程密切相关，该过程旨在从大型数据集中提取有用的知识。处理自然语言有两种主要方法：(1) 基于属性的方法和 (2) 基于关系的方法。属性指的是在英英词典中对一个事物的定义或概念，用于解释另一个概念。
 
 关系指的是两个实体之间的关系，必须使用*命名实体识别*和来自本体论的*主谓宾*三元组思想来提取关系。在研究中，基于知识库的问答系统的扩展是本体论或*知识图谱*。当实体被链接时，可以在*自然语言理解*过程中根据问题提取一个实体的知识。图9.32展示了一个典型的具有本体论领域知识的基于知识库的问答系统，其基本问题是关于谁和什么对应于名称和关系实体（Cui等人，2020）。
 
@@ -5093,6 +5859,8 @@ OpenAI发布了另一个基于Transformer的框架，采用无监督学习进行
 
 传统的*RNN*序列到序列语言模型响应生成性能不如面向大数据的迁移学习，例如谷歌的BERT和OpenAI的GPT。
 
+
+
 预训练的无监督学习语言模型在使用小数据集进行微调时取得了令人满意的性能，优于传统模型，其性能归功于自注意力机制（Vaswani等人，2017）和在序列中识别关系，基于GPT的微调模型（Wolf等人，2018）能够生成流畅且符合语法的响应来执行任务。
 
 ---
@@ -5111,29 +5879,29 @@ OpenAI发布了另一个基于Transformer的框架，采用无监督学习进行
 
 ## 9.4.2.1 AliMe 问答系统
 
-*AliMe* 是淘宝应用商业问答产品的一个模块。其答案由基于信息检索和序列到序列的生成模型（Qiu et al. 2017）组成。该系统对候选回复进行重排序，并利用上下文注意力机制为用户选择最佳反馈。自发布第一版以来，使用*AliMe*替代在线人工客服处理大多数已知问题已成为一种趋势。*AliMe*是电子商务行业中典型的客服问答系统，每天自动回答数百万个问题。根据对淘宝应用用户提出的日常购物问题的调查，统计数据表明，除了大多数是商业问题外，剩余问题中有5%是闲聊。这5%的真实需求问题促使*AliMe*添加了常识性开放域聊天功能。由于预训练的seq2seq模型被用于回复生成，并基于知识库和先前生成的seq2seq模型，对来自信息检索的一组回复进行注意力加权重排序，因此它在基于信息检索和生成的系统中都表现出令人满意的性能。图9.34展示了带有注意力学习的Seq2Seq模型。
+`AliMe`是淘宝应用商业问答产品的一个模块。其答案由基于信息检索和序列到序列的生成模型（Qiu et al. 2017）组成。该系统对候选回复进行重排序，并利用上下文注意力机制为用户选择最佳反馈。自发布第一版以来，使用`AliMe`替代在线人工客服处理大多数已知问题已成为一种趋势。`AliMe`是电子商务行业中典型的客服问答系统，每天自动回答数百万个问题。根据对淘宝应用用户提出的日常购物问题的调查，统计数据表明，除了大多数是商业问题外，剩余问题中有5%是闲聊。这5%的真实需求问题促使`AliMe`添加了常识性开放域聊天功能。由于预训练的`seq2seq`模型被用于回复生成，并基于知识库和先前生成的`seq2seq`模型，对来自信息检索的一组回复进行注意力加权重排序，因此它在基于信息检索和生成的系统中都表现出令人满意的性能。图9.34展示了带有注意力学习的`Seq2Seq`模型。
 
-由于*AliMe*在生成部分包含两个部分，如上所述，它们使用不同的格式获取信息。基于信息检索的模型使用自然语言词匹配知识库，而Seq2seq生成模型和评分模型则对生成的输出回复进行重新评分，因为它们是基于词向量的。基于信息检索的数据集包含来自商业领域真实客户的9,164,834个问答对对话。研究人员使用倒排索引来匹配这九百万个对话与包含相同词语的输入句子，并使用BM25来衡量输入句子与所选问题之间的相似度，从而获得最相似问题的答案作为输入问题的答案。传统的基于信息检索的系统避免了系统无法回答常识性问题的问题。
+由于`AliMe`在生成部分包含两个部分，如上所述，它们使用不同的格式获取信息。基于信息检索的模型使用自然语言词匹配知识库，而`Seq2seq`生成模型和评分模型则对生成的输出回复进行重新评分，因为它们是基于词向量的。基于信息检索的数据集包含来自商业领域真实客户的9,164,834个问答对对话。研究人员使用倒排索引来匹配这九百万个对话与包含相同词语的输入句子，并使用`BM25`来衡量输入句子与所选问题之间的相似度，从而获得最相似问题的答案作为输入问题的答案。传统的基于信息检索的系统避免了系统无法回答常识性问题的问题。
 
-微软使用GRU来减少计算能力和响应时间跨度，而AliMe也选择了RNN GRU来提高响应效率。在优化过程中，解码器中的束搜索有助于识别最高条件概率，以在参数范围内获得优化后的响应句子。性能表明，通过seq2seq模型和平均概率评分函数评估的*信息检索 + 生成 + 重排序*方法，与其他方法相比获得了最高分。
+微软使用`GRU`来减少计算能力和响应时间跨度，而`AliMe`也选择了`RNN GRU`来提高响应效率。在优化过程中，解码器中的束搜索有助于识别最高条件概率，以在参数范围内获得优化后的响应句子。性能表明，通过`seq2seq`模型和平均概率评分函数评估的*信息检索 + 生成 + 重排序*方法，与其他方法相比获得了最高分。
 
 ## 9.4.2.2 小冰问答系统
 
-*小冰*（Zhou et al. 2020）是一个拥有全球超过6.6亿用户的AI伴侣情感聊天机器人，其系统设计兼顾了智商（IQ）和情商（EQ），如图9.36所示。与其他常用的问答系统相比，它专注于闲聊。根据每次会话的对话轮数（CPS）评估分数，它的得分比大多数聊天机器人高出23分。图9.35展示了小冰的系统架构。
+`小冰`（Zhou et al. 2020）是一个拥有全球超过6.6亿用户的AI伴侣情感聊天机器人，其系统设计兼顾了智商（IQ）和情商（EQ），如图9.36所示。与其他常用的问答系统相比，它专注于闲聊。根据每次会话的对话轮数（CPS）评估分数，它的得分比大多数聊天机器人高出23分。图9.35展示了小冰的系统架构。
 
 小冰作为工业应用，存在于包括微信、腾讯QQ、微博和Facebook在内的11个社交媒体平台上。它配备了双向文本转语音功能，并可以处理文本、图像、语音和视频片段进行基于消息的对话。此外，其核心聊天功能可以区分通用或特定领域的主题聊天类型，从而可以轻松切换话题，并自动为用户提供更深入的领域知识。对话管理器类似于一个带有对话管理的NLP通用管道，用于处理对话状态路径，例如开放或特殊领域的核心聊天内容，以处理来自不同来源的可追溯数据。全局状态跟踪器是小冰回复的一个向量，用于分析文本字符串中的实体和共情。它初始为空，并随着对话轮次逐渐填充。对话策略主要针对长期用户设计，基于他们的反馈来增强互动参与度，通过两到三个级别的成就来优化个性。触发机制用于在聊天机器人重复回答总是有效的信息，或者用户的反馈在三个词以内显得平淡时改变话题。一旦用户输入具有预定义格式，技能选择部分就会被激活以处理不同的输入。例如，图像可以被分类到不同的面向任务的场景中。如果图像是与食物相关的，用户将被引导至餐厅展示，就像个人助理在建议天气信息或进行预订等任务完成时一样。
 
 小冰在数据层有几个知识图谱，因为其原始数据集来自流行的论坛，如英文的Instagram或中文的豆瓣。这些数据集被分类为多个主题，并带有一个小型知识库作为可能的答案。它还遵循通过机器学习更新知识库的规则，当新主题出现时。需要注意的是，并非所有新实体或主题都会被收集，除非该实体在上下文中相关，或者该主题在新闻排名中具有更高的流行度或新鲜度。用户的个人兴趣可以单独调整。
 
-然而，尽管拥有如此多的功能，包括作为附加组件的核心部分——共情计算，但它并不是完整聊天机器人的强制性部分，而是一个功能强大且引人注目的特性，足以与业界竞争。小冰的核心是一个RNN语言模型，用于创建开放和特殊领域的知识。图9.36和图9.37分别展示了小冰问答系统中基于RNN的神经响应生成器以及seq2seq模型生成的不一致响应示例。
+然而，尽管拥有如此多的功能，包括作为附加组件的核心部分——共情计算，但它并不是完整聊天机器人的强制性部分，而是一个功能强大且引人注目的特性，足以与业界竞争。小冰的核心是一个`RNN`语言模型，用于创建开放和特殊领域的知识。图9.36和图9.37分别展示了小冰问答系统中基于`RNN`的神经响应生成器以及`seq2seq`模型生成的不一致响应示例。
 
-总的来说，AliMe中的响应生成使用seq2seq模型生成自然语言，并为用户答案进行重排序优化，而小冰也有一个候选生成器和候选排序列表。对于生成器，一个是通过一对数据集训练的序列模型，学习对话格式；另一个是查询知识图谱以获取存储在知识库中的相关实体信息。候选排序包括语义计算和小冰个性，用于通过信息检索、神经模型和知识图谱选择来优化答案。
+总的来说，`AliMe`中的响应生成使用`seq2seq`模型生成自然语言，并为用户答案进行重排序优化，而小冰也有一个候选生成器和候选排序列表。对于生成器，一个是通过一对数据集训练的序列模型，学习对话格式；另一个是查询知识图谱以获取存储在知识库中的相关实体信息。候选排序包括语义计算和小冰个性，用于通过信息检索、神经模型和知识图谱选择来优化答案。
 
 ## 9.4.2.3 TransferTransfo 对话代理
 
-一个问答系统由传统和当前主流方法组成，上述系统使用的Seq2Seq模型同时负责语言模型和候选响应优化。由于神经网络是一个数据驱动模型，其性能依赖于海量的大数据。Transformer是一种模型架构，它摒弃了循环，完全依赖注意力机制来基于注意力机制绘制输入和输出之间的全局依赖关系。
+一个问答系统由传统和当前主流方法组成，上述系统使用的`Seq2Seq`模型同时负责语言模型和候选响应优化。由于神经网络是一个数据驱动模型，其性能依赖于海量的大数据。`Transformer`是一种模型架构，它摒弃了循环，完全依赖注意力机制来基于注意力机制绘制输入和输出之间的全局依赖关系。
 
-Open AI GPT-2 TL架构的一个突出特点是包含了解码器部分层的优势，用于响应生成。在GPT-2上实现的掩码自注意力可以根据获取的信息生成下一个词，理解已知文本，预测或利用经验填补空白，以生成与整篇文章含义匹配的下一个词。
+Open AI `GPT-2 TL`架构的一个突出特点是包含了解码器部分层的优势，用于响应生成。在`GPT-2`上实现的掩码自注意力可以根据获取的信息生成下一个词，理解已知文本，预测或利用经验填补空白，以生成与整篇文章含义匹配的下一个词。
 
 ```
 [Human] How old are you?
@@ -5149,9 +5917,9 @@ Open AI GPT-2 TL架构的一个突出特点是包含了解码器部分层的优�
 [Xiaoice] I made a wish to stay 18 forever. Oh, my wish has come true.
 ```
 
-GPT-2通过微调40G纯文本来学习自然语言的语义、句法及其目标用法，并具备适用于特定NLP任务的可扩展数据集。TransferTransfo（Wolf等人，2018）是GPT-2的一个变体，它使用persona-chat数据集对原始模型进行微调，使其生成的语句从长文本转变为对话格式。TransferTransfo原型是一个在文档级连续序列和段落上进行预训练的模型，涵盖了广泛的信息。随后，通过微调来增强输入表示，并采用多任务学习方案进行调整。在输入表示过程中，每个输入词元都包含了词嵌入和位置嵌入。
+`GPT-2`通过微调40G纯文本来学习自然语言的语义、句法及其目标用法，并具备适用于特定NLP任务的可扩展数据集。`TransferTransfo`（Wolf等人，2018）是`GPT-2`的一个变体，它使用`persona-chat`数据集对原始模型进行微调，使其生成的语句从长文本转变为对话格式。`TransferTransfo`原型是一个在文档级连续序列和段落上进行预训练的模型，涵盖了广泛的信息。随后，通过微调来增强输入表示，并采用多任务学习方案进行调整。在输入表示过程中，每个输入词元都包含了词嵌入和位置嵌入。
 
-对于如图9.38所示的对话系统示例，现实世界中的persona-chat数据集可以在交流过程中定义用户的背景及其作为话题的兴趣。其中包含的上下文是有意义的对话，能够揭示在判别性语言理解任务上的经验性改进。因此，Transformer是一个模仿人类行为并推动神经网络模型发展的演进系统。
+对于如图9.38所示的对话系统示例，现实世界中的`persona-chat`数据集可以在交流过程中定义用户的背景及其作为话题的兴趣。其中包含的上下文是有意义的对话，能够揭示在判别性语言理解任务上的经验性改进。因此，`Transformer`是一个模仿人类行为并推动神经网络模型发展的演进系统。
 
 ## 练习
 
@@ -5168,6 +5936,7 @@ GPT-2通过微调40G纯文本来学习自然语言的语义、句法及其目标
 | 我讨厌墨西哥食物 | 我喜欢散步锻炼 |
 | 我喜欢吃奇多 | 我爱看《权力的游戏》 |
 
+```
 [角色1:] 你好
 [角色2:] 你好！你今天怎么样？
 [角色1:] 我很好，谢谢，你呢。
@@ -5180,6 +5949,7 @@ GPT-2通过微调40G纯文本来学习自然语言的语义、句法及其目标
 [角色2:] 不错的选择。你看《权力的游戏》吗？
 [角色1:] 不看，我没太多时间看电视。
 [角色2:] 我通常把时间花在画画上，但我很喜欢这个节目。
+```
 
 图9.38 来自PERSONA-CHAT数据集的对话示例
 
@@ -5236,170 +6006,179 @@ Cui Y, Huang C, Lee R (2020) AI Tutor: A Computer Science Domain Knowledge Graph
 
 Dong, Y. (2018) A Survey on Neural Network-Based Summarization Methods. CoRR abs/1804.04589.
 
-DUC (2022) DUC Dataset. https://paperswithcode.com/dataset/duc-2004. Accessed 9 Aug 2022.
 
-Edmundson, H. P. (1969) New Methods in Automatic Extracting. Journal of ACM 16(2): 264-285.
 
-Elsaid, A., Mohamed, A., Ibrahim, L. F., Mohammed and Sakre, M. (2022) A Comprehensive Review of Arabic Text Summarization. IEEE Access 10: 38012-38030.
+# DUC (2022) DUC Dataset. https://paperswithcode.com/dataset/duc-2004. Accessed 9 Aug 2022.
 
-Erkan, G. and Radev, D. R. (2004) LexRank: Graph-based Lexical Centrality as Salience in Text Summarization. J. Artificial Intelligence Research 22: 457-479.
+# Edmundson, H. P. (1969) New Methods in Automatic Extracting. Journal of ACM 16(2): 264-285.
 
-Evans, D. K. (2005) Similarity-based multilingual multidocument summarization. Technical Report CUCS-014- 05, Columbia University.
+# Elsaid, A., Mohamed, A., Ibrahim, L. F., Mohammed and Sakre, M. (2022) A Comprehensive Review of Arabic Text Summarization. IEEE Access 10: 38012-38030.
 
-Farsi, M., Hosahalli, D., Manjunatha B., Gad, I., Atlam, E., Ahmed, A., Elmarhomy, G., Elmarhoumy and Ghoneim, O. (2021) Parallel genetic algorithms for optimizing the SARIMA model for better forecasting of the NCDC weather data, Alexandria Eng. J., 60(1): 1299–1316.
+# Erkan, G. and Radev, D. R. (2004) LexRank: Graph-based Lexical Centrality as Salience in Text Summarization. J. Artificial Intelligence Research 22: 457-479.
 
-Florian, R. (2002). Named entity recognition as a house of cards: Classifier stacking. In Proceedings of the 6th conference on Natural language learning (COLING-02). https://doi.org/10.3115/1118853.1118863.
+# Evans, D. K. (2005) Similarity-based multilingual multidocument summarization. Technical Report CUCS-014- 05, Columbia University.
 
-Fraser, B. (1999). What are discourse markers? Journal of pragmatics, 31(7): 931-952.
+# Farsi, M., Hosahalli, D., Manjunatha B., Gad, I., Atlam, E., Ahmed, A., Elmarhomy, G., Elmarhoumy and Ghoneim, O. (2021) Parallel genetic algorithms for optimizing the SARIMA model for better forecasting of the NCDC weather data, Alexandria Eng. J., 60(1): 1299–1316.
 
-Fukumoto, J. (2004) Multi-Document Summarization Using Document Set Type Classification. In Proc. of NTCIR-4, Tokyo, pp. 412-416.
+# Florian, R. (2002). Named entity recognition as a house of cards: Classifier stacking. In Proceedings of the 6th conference on Natural language learning (COLING-02). https://doi.org/10.3115/1118853.1118863.
 
-Ghazvinejad M, Brockett C, Chang MW, et al (2018) A knowledge-grounded neural conversation model. 32nd AAAI Conf Artif Intell AAAI 2018 5110–5117
+# Fraser, B. (1999). What are discourse markers? Journal of pragmatics, 31(7): 931-952.
 
-Gigaword (2022) Gigaword Datasets. https://huggingface.co/datasets/gigaword. Accessed 9 Aug 2022.
+# Fukumoto, J. (2004) Multi-Document Summarization Using Document Set Type Classification. In Proc. of NTCIR-4, Tokyo, pp. 412-416.
 
-Gong, Y. and Liu, X. (2001) Generic Text Summarization Using Relevance Measure and Latent Semantic Analysis. SIGIR 2001, pp. 19-25.
+# Ghazvinejad M, Brockett C, Chang MW, et al (2018) A knowledge-grounded neural conversation model. 32nd AAAI Conf Artif Intell AAAI 2018 5110–5117
 
-Google (2022) Google News. http://news.google.com. Accessed 14 June 2022.
+# Gigaword (2022) Gigaword Datasets. https://huggingface.co/datasets/gigaword. Accessed 9 Aug 2022.
 
-Jain, D., Borah, M. D. and Biswas, A. (2020) Fine-tuning textrank for legal document summarization: A Bayesian optimization-based approach. In Proc. Forum Inf. Retr. Eval., Hyderabad India, pp. 41–48.
+# Gong, Y. and Liu, X. (2001) Generic Text Summarization Using Relevance Measure and Latent Semantic Analysis. SIGIR 2001, pp. 19-25.
 
-Jing, H. (2000) Sentence Reduction for Automatic Text Summarization. In Proceedings of the 6th Applied Natural Language Processing Conference, Seattle, USA, pp. 310-315.
+# Google (2022) Google News. http://news.google.com. Accessed 14 June 2022.
 
-Halliday, M. A. K. and Hasan, R. (1976) Cohesion in English, Longman, London.
+# Jain, D., Borah, M. D. and Biswas, A. (2020) Fine-tuning textrank for legal document summarization: A Bayesian optimization-based approach. In Proc. Forum Inf. Retr. Eval., Hyderabad India, pp. 41–48.
 
-### 参考文献
+# Jing, H. (2000) Sentence Reduction for Automatic Text Summarization. In Proceedings of the 6th Applied Natural Language Processing Conference, Seattle, USA, pp. 310-315.
 
-Hariharan, S., Ramkumar, T., Srinivasan, R. (2013) 基于增强图的多文档摘要方法，《国际阿拉伯信息技术杂志》，10 (4): 334-341。
+# Halliday, M. A. K. and Hasan, R. (1976) Cohesion in English, Longman, London.
 
-Hasan, R. (1984) 连贯性与衔接和谐。载于：Flood James (编)，《理解阅读理解：认知、语言与散文结构》。特拉华州纽瓦克：国际阅读协会，第 181-219 页。
+## 参考文献
 
-Hearst, M. A. (1997). 文本分块：将文本分割为多段落子主题段落。《计算语言学》，23(1): 33-64。
+# Hariharan, S., Ramkumar, T., Srinivasan, R. (2013) 基于增强图的多文档摘要方法，《国际阿拉伯信息技术杂志》，10 (4): 334-341。
 
-Hovy, E., and Lin, C. Y. (1999) SUMMARIST中的自动文本摘要，载于：Inderjeet Mani and Mark T. Maybury (编)。《自动文本摘要进展》，MIT出版社，第 18-24 页。
+# Hasan, R. (1984) 连贯性与衔接和谐。载于：Flood James (编)，《理解阅读理解：认知、语言与散文结构》。特拉华州纽瓦克：国际阅读协会，第 181-219 页。
 
-Keneshloo, Y., Shi, T., Ramakrishnan, N. and Reddy, C. K. (2019). 序列到序列模型的深度强化学习。《IEEE神经网络与学习系统汇刊》，31(7): 2469-2489。
+# Hearst, M. A. (1997). 文本分块：将文本分割为多段落子主题段落。《计算语言学》，23(1): 33-64。
 
-Kupiec, J., Pedersen, J. and Chen, F. (1995) 可训练的文档摘要器。载于《第18届国际ACM SIGIR信息检索研究与发展年会论文集》，第 68-73 页。
+# Hovy, E., and Lin, C. Y. (1999) SUMMARIST中的自动文本摘要，载于：Inderjeet Mani and Mark T. Maybury (编)。《自动文本摘要进展》，MIT出版社，第 18-24 页。
 
-Langville, A. N. and Meyer, C. D. (2006) *《谷歌PageRank及其背后——搜索引擎排名的科学》*。普林斯顿大学出版社 2006，ISBN 978-0-691-12202-1，第 I-VII, I-224 页。
+# Keneshloo, Y., Shi, T., Ramakrishnan, N. and Reddy, C. K. (2019). 序列到序列模型的深度强化学习。《IEEE神经网络与学习系统汇刊》，31(7): 2469-2489。
 
-LCSTS (2022) LCSTS数据集。https://www.kaggle.com/xuguojin/lcsts-dataset。访问于 2022年8月9日。
+# Kupiec, J., Pedersen, J. and Chen, F. (1995) 可训练的文档摘要器。载于《第18届国际ACM SIGIR信息检索研究与发展年会论文集》，第 68-73 页。
 
-Luhn, H. P. (1958) 文献摘要的自动创建。《IBM研发杂志》2(2): 159-165。
+# Langville, A. N. and Meyer, C. D. (2006) *《谷歌PageRank及其背后——搜索引擎排名的科学》*。普林斯顿大学出版社 2006，ISBN 978-0-691-12202-1，第 I-VII, I-224 页。
 
-Mahalakshmi, P. and Fatima, N. S. (2022) 使用深度学习技术进行信息检索中的文本摘要与图像描述。《IEEE Access》10: 18289-18297。
+# LCSTS (2022) LCSTS数据集。https://www.kaggle.com/xuguojin/lcsts-dataset。访问于 2022年8月9日。
 
-Malki, Z., Atlam, E., Dagnew, G., Alzighaibi, A., Ghada, E. and Gad I. (2020) 基于双向残差LSTM的人类活动识别，《计算机与信息科学》，13(3):1-40。
+# Luhn, H. P. (1958) 文献摘要的自动创建。《IBM研发杂志》2(2): 159-165。
 
-Mani I. and Bloedorn, E. (1997) 通过图搜索与匹配进行多文档摘要。《AAAI/IAAI》，卷 cmp-lg/9712004，第 622-628 页，1997。
+# Mahalakshmi, P. and Fatima, N. S. (2022) 使用深度学习技术进行信息检索中的文本摘要与图像描述。《IEEE Access》10: 18289-18297。
 
-Mihalcea, R. and Tarau, P. (2004) TextRank：为文本带来秩序。《EMNLP 2004》: 404-411。
+# Malki, Z., Atlam, E., Dagnew, G., Alzighaibi, A., Ghada, E. and Gad I. (2020) 基于双向残差LSTM的人类活动识别，《计算机与信息科学》，13(3):1-40。
 
-Nallapati, R., Zhai, F. and Zhou, B. (2017) Summarunner：一种基于循环神经网络的序列模型，用于文档的抽取式摘要。《AAAI 2017》: 3075-3081。arXiv:1611.04230。
+# Mani I. and Bloedorn, E. (1997) 通过图搜索与匹配进行多文档摘要。《AAAI/IAAI》，卷 cmp-lg/9712004，第 622-628 页，1997。
 
-NewsInEssence (2022). NewsInEssence新闻。http://NewsInEssence.com。访问于 2022年6月14日。
+# Mihalcea, R. and Tarau, P. (2004) TextRank：为文本带来秩序。《EMNLP 2004》: 404-411。
 
-NYT (2022) NYT数据集。https://www.kaggle.com/datasets/manueldesireaira/dataset-for-text-summarization。访问于 2022年8月9日。
+# Nallapati, R., Zhai, F. and Zhou, B. (2017) Summarunner：一种基于循环神经网络的序列模型，用于文档的抽取式摘要。《AAAI 2017》: 3075-3081。arXiv:1611.04230。
 
-Mikolov T, Sutskever I, Chen K, et al (2013) 词和短语的分布式表示及其组合性。《神经信息处理系统进展》1–9。
+# NewsInEssence (2022). NewsInEssence新闻。http://NewsInEssence.com。访问于 2022年6月14日。
 
-Ozsoy, M. G., Alpaslan, F. N. and Cicekli, I. (2011) 使用潜在语义分析的文本摘要。《信息科学杂志》37(4): 405-417。
+# NYT (2022) NYT数据集。https://www.kaggle.com/datasets/manueldesireaira/dataset-for-text-summarization。访问于 2022年8月9日。
 
-Pervin S. and Haque M. (2013) 自动多文档文本摘要文献综述，《国际创新与应用研究杂志》，3(1) 121-129。
+# Mikolov T, Sutskever I, Chen K, et al (2013) 词和短语的分布式表示及其组合性。《神经信息处理系统进展》1–9。
 
-Qiu M, Li F-L, Wang S, et al (2017) AlimeChat：一种基于序列到序列和重排序的聊天机器人引擎。载于：《第55届计算语言学协会年会论文集（第2卷：短文）》。计算语言学协会，美国宾夕法尼亚州斯特劳兹堡，第 498–503 页。
+# Ozsoy, M. G., Alpaslan, F. N. and Cicekli, I. (2011) 使用潜在语义分析的文本摘要。《信息科学杂志》37(4): 405-417。
 
-Rath, G. J., Resnick A. and Savage, T. R. (1961) 四种内容词汇指标的比较。《美国信息科学与技术学会杂志》，12(2): 126-130。
+# Pervin S. and Haque M. (2013) 自动多文档文本摘要文献综述，《国际创新与应用研究杂志》，3(1) 121-129。
 
-Reimers, N., and Gurevych, I. (2019). Sentence-bert：使用孪生bert网络的句子嵌入，arXiv预印本 arXiv:1908.10084。
+# Qiu M, Li F-L, Wang S, et al (2017) AlimeChat：一种基于序列到序列和重排序的聊天机器人引擎。载于：《第55届计算语言学协会年会论文集（第2卷：短文）》。计算语言学协会，美国宾夕法尼亚州斯特劳兹堡，第 498–503 页。
 
-Robertson, A. M. & Willett, P. (1998). N-gram在文本信息系统中的应用。《文献学杂志》，54(1): 8-67。
+# Rath, G. J., Resnick A. and Savage, T. R. (1961) 四种内容词汇指标的比较。《美国信息科学与技术学会杂志》，12(2): 126-130。
 
-Rothkopf, E. Z. (1971). 文本中信息位置的偶然记忆。《言语学习与言语行为杂志》，10(6), 608–613。
+# Reimers, N., and Gurevych, I. (2019). Sentence-bert：使用孪生bert网络的句子嵌入，arXiv预印本 arXiv:1908.10084。
 
-Sadler, L. & Spencer, A. (2001). 作为形态特征指数的句法。载于《2000年形态学年鉴》，第 71–96 页。施普林格。
+# Robertson, A. M. & Willett, P. (1998). N-gram在文本信息系统中的应用。《文献学杂志》，54(1): 8-67。
 
-Salton, G. (1989) *《自动文本处理：计算机对信息的转换、分析与检索》*。Addison-Wesley出版公司，美国。
+# Rothkopf, E. Z. (1971). 文本中信息位置的偶然记忆。《言语学习与言语行为杂志》，10(6), 608–613。
 
-Salton G, Wong A and Yang C S. (1975) 自动索引的向量空间模型。《ACM通讯》，18(11): 613–620。
+# Sadler, L. & Spencer, A. (2001). 作为形态特征指数的句法。载于《2000年形态学年鉴》，第 71–96 页。施普林格。
 
-See, A., Liu, P. J. and Manning, C. D. (2017) 直指要点：使用指针-生成器网络的摘要。《ACL (1) 2017》: 1073–1083。
+# Salton, G. (1989) *《自动文本处理：计算机对信息的转换、分析与检索》*。Addison-Wesley出版公司，美国。
 
-Svore, K. M., Vanderwende L. and Burges, J.C. (2007) 通过结合RankNet和第三方来源增强单文档摘要。载于《自然语言处理实证方法与计算自然语言学习联合会议论文集》，第 448–457 页。
+# Salton G, Wong A and Yang C S. (1975) 自动索引的向量空间模型。《ACM通讯》，18(11): 613–620。
 
-Taboada, M. & Mann, W. C. (2006). 修辞结构理论的应用。《话语研究》，8(4): 567-588。
+# See, A., Liu, P. J. and Manning, C. D. (2017) 直指要点：使用指针-生成器网络的摘要。《ACL (1) 2017》: 1073–1083。
 
-Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., Polosukhin, I. (2017) 注意力就是你所需要的一切。《NIPS 2017》: 5998-6008。arXiv:1706.03762。
+# Svore, K. M., Vanderwende L. and Burges, J.C. (2007) 通过结合RankNet和第三方来源增强单文档摘要。载于《自然语言处理实证方法与计算自然语言学习联合会议论文集》，第 448–457 页。
 
-Wan, X. (2008) 文档对基于图的多文档摘要影响的探索。《自然语言处理实证方法会议论文集》，计算语言学协会，第 755–762 页。
+# Taboada, M. & Mann, W. C. (2006). 修辞结构理论的应用。《话语研究》，8(4): 567-588。
 
-Weeds, J., Weir, D. and McCarthy, D. (2004). 表征词汇分布相似性的度量。载于《COLING 2004：第20届国际计算语言学会议论文集》，第 1015-1021 页。
+# Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., Polosukhin, I. (2017) 注意力就是你所需要的一切。《NIPS 2017》: 5998-6008。arXiv:1706.03762。
 
-Weibo (2022) 新浪微博官方网站。https://weibo.com。访问于 2022年9月29日。
+# Wan, X. (2008) 文档对基于图的多文档摘要影响的探索。《自然语言处理实证方法会议论文集》，计算语言学协会，第 755–762 页。
 
-Whissell, J. S. & Clarke, C. L. (2011). 使用Okapi BM25特征加权改进文档聚类。《信息检索》，14(5): 466-487。
+# Weeds, J., Weir, D. and McCarthy, D. (2004). 表征词汇分布相似性的度量。载于《COLING 2004：第20届国际计算语言学会议论文集》，第 1015-1021 页。
 
-Wolf T, Sanh V, Chaumond J, Delangue C (2018) TransferTransfo：一种基于神经网络的对话智能体迁移学习方法。
+# Weibo (2022) 新浪微博官方网站。https://weibo.com。访问于 2022年9月29日。
 
-Yang, R., Bu, Z. and Xia, Z. (2012) 使用亲和传播聚类和潜在语义分析的中文文本自动摘要。《WISM 2012》，第 543-550 页。
+# Whissell, J. S. & Clarke, C. L. (2011). 使用Okapi BM25特征加权改进文档聚类。《信息检索》，14(5): 466-487。
 
-Yang, J., Yi, X., Cheng, D. Z., Hong, L., Li, Y. and Wong, S. (2020). 推荐中学习双塔神经网络的混合负采样。载于《2020年网络会议论文集》，第 441-447 页。
+# Wolf T, Sanh V, Chaumond J, Delangue C (2018) TransferTransfo：一种基于神经网络的对话智能体迁移学习方法。
 
-You O., Li W. and Lu, Q. (2009) 基于词层次表示的集成多文档摘要方法。载于《ACL-IJCNLP会议论文集》，新加坡，第 113–116 页。
+# Yang, R., Bu, Z. and Xia, Z. (2012) 使用亲和传播聚类和潜在语义分析的中文文本自动摘要。《WISM 2012》，第 543-550 页。
 
-Zhang, Y., Jin, R. and Zhou, Z. H. (2010). 理解词袋模型：一个统计框架。《国际机器学习与网络杂志》，1(1): 43-52。
+# Yang, J., Yi, X., Cheng, D. Z., Hong, L., Li, Y. and Wong, S. (2020). 推荐中学习双塔神经网络的混合负采样。载于《2020年网络会议论文集》，第 441-447 页。
 
-Zhou L, Gao J, Li D, Shum H-Y (2020) 小冰的设计与实现，一个共情社交聊天机器人。《计算语言学》46:53–93。https://doi.org/10.1162/coli_a_00368。
+# You O., Li W. and Lu, Q. (2009) 基于词层次表示的集成多文档摘要方法。载于《ACL-IJCNLP会议论文集》，新加坡，第 113–116 页。
 
-Zhuang, S. & Zucco, G. (2021). TILDE：用于段落重排序的术语独立似然模型。载于《第44届国际ACM SIGIR信息检索研究与发展会议论文集》，第 1483-1492 页。
+# Zhang, Y., Jin, R. and Zhou, Z. H. (2010). 理解词袋模型：一个统计框架。《国际机器学习与网络杂志》，1(1): 43-52。
 
-Zhu T. and Zhao, X. (2012) 一种改进的多文档摘要句子排序方法。《IACSIT香港会议》，IACSIT出版社，新加坡，卷 25，第 29-33 页。
+# Zhou L, Gao J, Li D, Shum H-Y (2020) 小冰的设计与实现，一个共情社交聊天机器人。《计算语言学》46:53–93。https://doi.org/10.1162/coli_a_00368。
 
-## 第10章
-## 大型语言模型（LLMs）与生成式人工智能（GenAI）
+# Zhuang, S. & Zucco, G. (2021). TILDE：用于段落重排序的术语独立似然模型。载于《第44届国际ACM SIGIR信息检索研究与发展会议论文集》，第 1483-1492 页。
 
-### 10.1 LLM与GenAI简介
+# Zhu T. and Zhao, X. (2012) 一种改进的多文档摘要句子排序方法。《IACSIT香港会议》，IACSIT出版社，新加坡，卷 25，第 29-33 页。
+
+# 第10章
+
+# 大型语言模型（LLMs）与生成式人工智能（GenAI）
+
+## 10.1 LLM与GenAI简介
 
 ### 10.1.1 什么是大型语言模型（LLM）？
 
-*大型语言模型（LLMs）*是创新的机器学习模型，旨在从文本数据中学习，理解语言模式，如语法、句法、上下文、语义；并通过模型复杂的架构进行处理，以生成相关、连贯且符合上下文的文本；翻译语言；在自然语言处理中进行内容摘要和回答问题。
+`大型语言模型（LLMs）`是创新的机器学习模型，旨在从文本数据中学习，理解语言模式，如语法、句法、上下文、语义；并通过模型复杂的架构进行处理，以生成相关、连贯且符合上下文的文本；翻译语言；在自然语言处理中进行内容摘要和回答问题。
 
-它们源于神经网络的进步，其中Transformer架构现在主导了该领域，已经超越了循环神经网络（RNNs）和长短期记忆（LSTM）网络。然而，RNNs在处理长文本序列方面存在局限性，并且常常出现*梯度消失*问题，难以捕捉语言中的长期依赖关系（Choi et al. 2017）。
+它们源于神经网络的进步，其中`Transformer`架构现在主导了该领域，已经超越了循环神经网络（`RNNs`）和长短期记忆（`LSTM`）网络。然而，`RNNs`在处理长文本序列方面存在局限性，并且常常出现`梯度消失`问题，难以捕捉语言中的长期依赖关系（Choi et al. 2017）。
 
-Vaswani等人（2017）提出的*Transformer模型*彻底改变了语言模型的训练和部署技术。Transformer使用*自注意力机制*来权衡句子中不同单词的重要性，无论其位置如何，从而克服了RNNs和LSTMs的局限性。这一突破指导了后续基础模型的创新，如LLM领域的*BERT*和*生成式预训练Transformer（GPT）*（Devlin et al. 2019）。
+`Vaswani`等人（2017）提出的`Transformer模型`彻底改变了语言模型的训练和部署技术。`Transformer`使用`自注意力机制`来权衡句子中不同单词的重要性，无论其位置如何，从而克服了`RNNs`和`LSTMs`的局限性。这一突破指导了后续基础模型的创新，如`LLM`领域的`BERT`和`生成式预训练Transformer（GPT）`（Devlin et al. 2019）。
 
-例如，OpenAI（OpenAI 2024）的*生成式预训练Transformer 3（GPT-3）*由Brown等人（2020）提出。它能生成从文章创作到代码片段创建的类人文本，拥有超过1750亿个参数，比小型模型更能捕捉复杂的语言细微差别。其他著名的LLMs，如BERT，由Devlin等人（2019）提出，用于语言理解而非生成，其深度双向训练已经取得了在各类自然语言处理基准测试中，包括问答和句子预测任务，都取得了卓越的成果。
+例如，`OpenAI`（OpenAI 2024）的`生成式预训练Transformer 3（GPT-3）`由`Brown`等人（2020）提出。它能生成从文章创作到代码片段创建的类人文本，拥有超过1750亿个参数，比小型模型更能捕捉复杂的语言细微差别。其他著名的`LLMs`，如`BERT`，由`Devlin`等人（2019）提出，用于语言理解而非生成，其深度双向训练已经取得了在各类自然语言处理基准测试中，包括问答和句子预测任务，都取得了卓越的成果。
 
-大型语言模型的泛化能力在经过训练后，只需极少的额外数据即可进行微调，使其具有多功能性，适用于各行各业的广泛任务。BERT（BERT 2024）和GPT（ChatGPT 2024）等预训练模型显著降低了基于语言的AI系统的计算成本和开发时间，使其成为当今AI生态系统的核心（Kocijan and Djuric 2020）。
+大型语言模型的泛化能力在经过训练后，只需极少的额外数据即可进行微调，使其具有多功能性，适用于各行各业的广泛任务。`BERT`（BERT 2024）和`GPT`（ChatGPT 2024）等预训练模型显著降低了基于语言的AI系统的计算成本和开发时间，使其成为当今AI生态系统的核心（Kocijan and Djuric 2020）。
 
-图10.1展示了大型语言模型从*RNNs*、*LSTM网络*、*Transformers*、*BERT*和*GPT*到*ChatGPT*的演进时间线。
+图10.1展示了大型语言模型从`RNNs`、`LSTM网络`、`Transformers`、`BERT`和`GPT`到`ChatGPT`的演进时间线。
 
 ## 10.1.2 理解生成式人工智能（GenAI）
 
-*GenAI*指的是能够基于从海量数据集中学习到的模式，生成新内容（无论是文本、图像、音乐还是其他形式媒体）的AI系统。与传统AI系统基于给定数据执行分类、回归或决策任务不同，GenAI系统可以创建类似于人类生成内容的原创输出。
+`GenAI`指的是能够基于从海量数据集中学习到的模式，生成新内容（无论是文本、图像、音乐还是其他形式媒体）的AI系统。与传统AI系统基于给定数据执行分类、回归或决策任务不同，`GenAI`系统可以创建类似于人类生成内容的原创输出。
 
-由Goodfellow等人（2014）提出的*生成对抗网络（GAN）*是支撑许多GenAI系统的基础技术。它由两个神经网络组成：（1）一个生成器，用于创建新的数据实例；（2）一个判别器，用于将其与真实世界数据进行评估。这种对抗过程使生成器能够逐步学习并创建逼真的新内容输出（Creswell et al. 2018）。图10.2展示了用于图像生成的GAN示意图。
+由`Goodfellow`等人（2014）提出的`生成对抗网络（GAN）`是支撑许多`GenAI`系统的基础技术。它由两个神经网络组成：（1）一个生成器，用于创建新的数据实例；（2）一个判别器，用于将其与真实世界数据进行评估。这种对抗过程使生成器能够逐步学习并创建逼真的新内容输出（Creswell et al. 2018）。图10.2展示了用于图像生成的`GAN`示意图。
 
-在自然语言处理中，GenAI体现为生成类人文本的语言模型。GPT-3是GenAI如何生成连贯文本的一个典型例子，它可以参与对话、编写故事，甚至模拟不同的人格（Brown et al. 2020）。它依赖于海量的训练数据和强大的神经网络，生成符合人类语言和认知模式的内容。
+在自然语言处理中，`GenAI`体现为生成类人文本的语言模型。`GPT-3`是`GenAI`如何生成连贯文本的一个典型例子，它可以参与对话、编写故事，甚至模拟不同的人格（Brown et al. 2020）。它依赖于海量的训练数据和强大的神经网络，生成符合人类语言和认知模式的内容。
 
-生成式AI（GenAI）超越了文本生成。由OpenAI开发的*DALL·E*系统是一个模型，它通过确定视觉与语言的交集，从文本描述生成详细的图像。同样，StyleGAN等工具被用于生成高度逼真的人脸、艺术作品和其他类型的媒体，展示了GenAI的创造潜力（Elgammal et al. 2017）。
+生成式AI（`GenAI`）超越了文本生成。由`OpenAI`开发的`DALL·E`系统是一个模型，它通过确定视觉与语言的交集，从文本描述生成详细的图像。同样，`StyleGAN`等工具被用于生成高度逼真的人脸、艺术作品和其他类型的媒体，展示了`GenAI`的创造潜力（Elgammal et al. 2017）。
 
 ## 10.1.3 大型语言模型与生成式AI的交汇
 
-大型语言模型与GenAI的融合代表了现代AI中一个引人入胜的领域，因为大型语言模型为生成模型提供了必要的语言和上下文理解能力，使其能够在海量数据集上进行训练并生成类人文本（Liu and Lapata 2019）。这些模型是许多GenAI系统的基础，特别是在自然语言生成（NLG）方面。例如，GPT-3展示了在解读复杂文本并将其总结以生成高度连贯且与上下文相关的响应方面的卓越潜力。这种双重能力反映了大型语言模型与GenAI之间的协同作用（Yang et al. 2019）。
 
-多模态模型代表了另一个交汇领域，它结合了文本、视觉和听觉数据。除了DALL-E，OpenAI的*对比语言-图像预训练*（CLIP）进一步强调了语言与视觉之间日益增长的交汇。CLIP使语言模型能够基于文本描述来解读和生成视觉内容，突显了语言模型超越基于文本的任务、延伸至视觉领域的潜力（Lu and Tzu 2020）。
+
+大型语言模型与GenAI的融合代表了现代AI中一个引人入胜的领域，因为大型语言模型为生成模型提供了必要的语言和上下文理解能力，使其能够在海量数据集上进行训练并生成类人文本（Liu and Lapata 2019）。这些模型是许多GenAI系统的基础，特别是在自然语言生成（NLG）方面。例如，`GPT-3`展示了在解读复杂文本并将其总结以生成高度连贯且与上下文相关的响应方面的卓越潜力。这种双重能力反映了大型语言模型与GenAI之间的协同作用（Yang et al. 2019）。
+
+多模态模型代表了另一个交汇领域，它结合了文本、视觉和听觉数据。除了`DALL-E`，OpenAI的*对比语言-图像预训练*（`CLIP`）进一步强调了语言与视觉之间日益增长的交汇。`CLIP`使语言模型能够基于文本描述来解读和生成视觉内容，突显了语言模型超越基于文本的任务、延伸至视觉领域的潜力（Lu and Tzu 2020）。
 
 ## 10.1.4 大型语言模型在现代AI中的重要性
 
 大型语言模型生成连贯文本、解读复杂语言结构以及整合上下文信息的能力，因其广泛的应用、变革性的影响和潜力，对于许多现代AI驱动系统至关重要。
 
-- 1. *跨行业应用*：大型语言模型可以自动化以前需要人类专业知识才能完成的复杂任务。在医疗保健领域，大型语言模型被用于分析医学文本、总结患者记录并协助药物发现（Choi et al. 2017）。在金融领域，它们支持情感分析、欺诈检测和报告自动化。在法律领域，它们支持合同分析和文档研究，以实现快速总结和解读。这些应用凸显了大型语言模型在提升不同领域生产力和决策能力方面的重要性（Raghavan et al. 2020）。
-- 2. *对话式AI与客户服务*：聊天机器人和虚拟助手等对话式AI系统是大型语言模型的显见应用。它们采用大型语言模型来理解、在实时对话中生成类人响应，并为用户提供个性化帮助。*Siri*、*Alexa*和*Google Assistant*是使用自然语言与用户交互的例子（Brown et al. 2020）。
-- 3. *增强创造力与内容生成*：大型语言模型推动了AI增强创造力的激增。在媒体和娱乐行业，*OpenAI的GPT*模型被作家、营销人员和内容创作者采用，用于生成文章、剧本和故事，以进行头脑风暴、生成草稿并创建引人入胜的内容（Ghazvinian et al. 2021）。
-- 4. *多语言与跨文化交流*：大型语言模型在机器翻译方面取得了进步，能够实现语言之间准确且细致的翻译（Zhang and Chai 2020）。*Google Translate*和*Microsoft Translator*采用大型语言模型来实时解读和翻译文本，以消除语言障碍。这对商业、外交、教育和旅游业具有深远影响。
-- 5. *人机交互的未来*：大型语言模型具有改变人机交互的潜力。随着它们变得越来越复杂，它们使机器能够与人类进行更深入、更有意义的对话（Summerville et al. 2018）。这可能导致为AI系统开发直观的界面交互，使其更易于访问和用户友好。
+- **跨行业应用**：大型语言模型可以自动化以前需要人类专业知识才能完成的复杂任务。在医疗保健领域，大型语言模型被用于分析医学文本、总结患者记录并协助药物发现（Choi et al. 2017）。在金融领域，它们支持情感分析、欺诈检测和报告自动化。在法律领域，它们支持合同分析和文档研究，以实现快速总结和解读。这些应用凸显了大型语言模型在提升不同领域生产力和决策能力方面的重要性（Raghavan et al. 2020）。
+
+- **对话式AI与客户服务**：聊天机器人和虚拟助手等对话式AI系统是大型语言模型的显见应用。它们采用大型语言模型来理解、在实时对话中生成类人响应，并为用户提供个性化帮助。`Siri`、`Alexa`和`Google Assistant`是使用自然语言与用户交互的例子（Brown et al. 2020）。
+
+- **增强创造力与内容生成**：大型语言模型推动了AI增强创造力的激增。在媒体和娱乐行业，`OpenAI的GPT`模型被作家、营销人员和内容创作者采用，用于生成文章、剧本和故事，以进行头脑风暴、生成草稿并创建引人入胜的内容（Ghazvinian et al. 2021）。
+
+- **多语言与跨文化交流**：大型语言模型在机器翻译方面取得了进步，能够实现语言之间准确且细致的翻译（Zhang and Chai 2020）。`Google Translate`和`Microsoft Translator`采用大型语言模型来实时解读和翻译文本，以消除语言障碍。这对商业、外交、教育和旅游业具有深远影响。
+
+- **人机交互的未来**：大型语言模型具有改变人机交互的潜力。随着它们变得越来越复杂，它们使机器能够与人类进行更深入、更有意义的对话（Summerville et al. 2018）。这可能导致为AI系统开发直观的界面交互，使其更易于访问和用户友好。
 
 大型语言模型也面临挑战。计算训练成本和模型部署需要海量数据和处理能力（Khan et al. 2021）。它们有时也可能生成有偏见或有害的内容，并在训练数据中反映出来。因此，持续的研究集中在伦理和社会影响的改进上（Blasi et al. 2021）。
 
@@ -5407,15 +6186,15 @@ Vaswani等人（2017）提出的*Transformer模型*彻底改变了语言模型�
 
 ### 10.2.1 神经网络架构
 
-神经网络是机器学习和自然语言处理的基础，在大型语言模型开发中用于模拟人类大脑的认知功能。人工神经网络（ANNs）具有多层节点（神经元），其中一层中的每个节点都与下一层中的节点相连。这些神经网络旨在通过多个抽象阶段来处理和解读输入数据，如文本、图像或声音。
+神经网络是机器学习和自然语言处理的基础，在大型语言模型开发中用于模拟人类大脑的认知功能。人工神经网络（`ANNs`）具有多层节点（神经元），其中一层中的每个节点都与下一层中的节点相连。这些神经网络旨在通过多个抽象阶段来处理和解读输入数据，如文本、图像或声音。
 
-多层感知器（MLP）是最早的神经网络之一，受限于捕捉数据中的时间依赖性，难以用于语言任务。循环神经网络（RNNs）通过在网络中引入循环，改进了处理数据序列的能力，可用于自然语言处理任务，如文本生成、翻译和情感分析，以理解随时间变化的上下文。然而，由于梯度消失或爆炸以及可扩展性有限，它们难以学习长期依赖关系，无法应对大规模语言建模任务（Hochreiter and Schmidhuber 1997）。
+多层感知器（`MLP`）是最早的神经网络之一，受限于捕捉数据中的时间依赖性，难以用于语言任务。循环神经网络（`RNNs`）通过在网络中引入循环，改进了处理数据序列的能力，可用于自然语言处理任务，如文本生成、翻译和情感分析，以理解随时间变化的上下文。然而，由于梯度消失或爆炸以及可扩展性有限，它们难以学习长期依赖关系，无法应对大规模语言建模任务（Hochreiter and Schmidhuber 1997）。
 
-为了解决这些问题，长短期记忆（LSTM）网络和门控循环单元（GRU）被开发出来。LSTM引入了记忆单元，可以在更长的时间跨度内存储信息，增强了模型保留和利用早期序列上下文信息的能力（Hochreiter and Schmidhuber 1997）。GRU通过合并某些门简化了LSTM，使其在保持性能的同时计算效率更高（Cho et al. 2014）。这些架构为现代语言模型处理序列数据奠定了基础，但在可扩展性和并行化方面仍受限。
+为了解决这些问题，长短期记忆（`LSTM`）网络和门控循环单元（`GRU`）被开发出来。`LSTM`引入了记忆单元，可以在更长的时间跨度内存储信息，增强了模型保留和利用早期序列上下文信息的能力（Hochreiter and Schmidhuber 1997）。`GRU`通过合并某些门简化了`LSTM`，使其在保持性能的同时计算效率更高（Cho et al. 2014）。这些架构为现代语言模型处理序列数据奠定了基础，但在可扩展性和并行化方面仍受限。
 
-卷积神经网络（CNNs）主要用于计算机视觉任务，通过句子分类和字符级建模应用进入了自然语言处理领域。CNNs从输入数据中提取层次特征，以捕捉局部依赖关系并提高效率（Kim 2014）。然而，其固定大小的感受野不足以识别文本中的长期依赖关系。
+卷积神经网络（`CNNs`）主要用于计算机视觉任务，通过句子分类和字符级建模应用进入了自然语言处理领域。`CNNs`从输入数据中提取层次特征，以捕捉局部依赖关系并提高效率（Kim 2014）。然而，其固定大小的感受野不足以识别文本中的长期依赖关系。
 
-尽管RNNs、LSTMs、GRUs和CNNs做出了贡献，但这些架构中没有一个能够完美处理大规模序列数据或学习跨越长序列的全局依赖关系，而这些对于机器翻译、摘要和文本生成任务至关重要，这导致了注意力机制和Transformer架构的发展。
+尽管`RNNs`、`LSTMs`、`GRUs`和`CNNs`做出了贡献，但这些架构中没有一个能够完美处理大规模序列数据或学习跨越长序列的全局依赖关系，而这些对于机器翻译、摘要和文本生成任务至关重要，这导致了注意力机制和`Transformer`架构的发展。
 
 ### 10.2.2 注意力机制
 
@@ -5429,175 +6208,197 @@ Bahdanau等人（2014）的开创性论文在机器翻译中提出了*注意力*
 
 ## 10.2.3 Transformer架构
 
-Vaswani等人（2017）提出的*Transformer架构*标志着大语言模型设计的根本性转变。它基于自注意力概念构建，并摒弃了循环神经网络的顺序处理特性，实现了完全可并行化的训练和推理。这一转变对于扩展语言模型以处理更大的数据集和更长的序列，从而创建能够生成类人文本的模型至关重要。图10.3展示了原始的Transformer架构。
+Vaswani等人（2017）提出的*Transformer架构*标志着大语言模型设计的根本性转变。它基于自注意力概念构建，并摒弃了循环神经网络的顺序处理特性，实现了完全可并行化的训练和推理。这一转变对于扩展语言模型以处理更大的数据集和更长的序列，从而创建能够生成类人文本的模型至关重要。图10.3展示了原始的`Transformer`架构。
 
-Transformer的核心组件是*多头自注意力机制*，它能够同时关注输入序列的不同部分。每个注意力头处理不同的序列表示，以捕捉信息的多样方面。所有注意力头的输出随后被拼接，并通过一个前馈网络进行处理，以生成最终输出（Vaswani等人，2017）。这种架构能够学习文本中的局部和全局依赖关系，适用于翻译、摘要和文本生成等任务。
+`Transformer`的核心组件是*多头自注意力机制*，它能够同时关注输入序列的不同部分。每个注意力头处理不同的序列表示，以捕捉信息的多样方面。所有注意力头的输出随后被拼接，并通过一个前馈网络进行处理，以生成最终输出（Vaswani等人，2017）。这种架构能够学习文本中的局部和全局依赖关系，适用于翻译、摘要和文本生成等任务。
 
 它还有其他关键组件。*位置编码*弥补了自注意力缺乏顺序结构的问题，因为自注意力对顺序不敏感。它们将词元顺序信息注入模型，以理解句子中单词的相对位置（Vaswani等人，2017）。残差连接和层归一化提高了训练稳定性以及大型模型的性能，避免了梯度消失问题（He等人，2016）。
 
 它还利用其堆叠的注意力层和前馈网络进行分层学习表示。这种分层结构可以在数据流经网络时严格捕捉抽象特征，从而赋予其强大的语言建模能力。
 
-Transformer架构在自然语言处理及其他领域得到了广泛应用，并在这些年里衍生出多种变体和改进。它是BERT、GPT和T5等成功大语言模型的基础，这些模型已成为各种语言任务的新基准。
+`Transformer`架构在自然语言处理及其他领域得到了广泛应用，并在这些年里衍生出多种变体和改进。它是`BERT`、`GPT`和`T5`等成功大语言模型的基础，这些模型已成为各种语言任务的新基准。
 
 ## 10.2.4 扩展规模：从BERT到GPT
 
 *Transformer*架构启发研究人员探索将语言模型扩展到新高度的潜力。*BERT*和*GPT*是两个里程碑式的模型，代表了处理语言任务的不同方法。
 
-BERT是一个基于Transformer的模型，由Devlin等人（2018）提出，旨在理解句子中单词之间的上下文关系。与之前从左到右或从右到左处理文本的模型不同，BERT提出了双向训练，同时从两个方向学习。这种方法使BERT能够捕捉丰富的上下文信息，并在问答和句子分类等广泛的自然语言处理任务上提升性能（Devlin等人，2018）。
+`BERT`是一个基于`Transformer`的模型，由Devlin等人（2018）提出，旨在理解句子中单词之间的上下文关系。与之前从左到右或从右到左处理文本的模型不同，`BERT`提出了双向训练，同时从两个方向学习。这种方法使`BERT`能够捕捉丰富的上下文信息，并在问答和句子分类等广泛的自然语言处理任务上提升性能（Devlin等人，2018）。
 
-BERT的训练过程包括两个主要步骤：预训练和微调。在预训练阶段，模型在大型语料库上使用两个无监督任务进行训练——掩码语言建模（MLM）和下一句预测（NSP）。在MLM中，句子中的随机单词被掩码，模型的任务是预测缺失的单词。而NSP则训练模型理解句子之间的关系。一旦预训练完成，BERT就可以使用相对较小的特定任务数据集在特定的下游任务上进行微调，使其具有高度的通用性和效率。
+`BERT`的训练过程包括两个主要步骤：预训练和微调。在预训练阶段，模型在大型语料库上使用两个无监督任务进行训练——掩码语言建模（`MLM`）和下一句预测（`NSP`）。在`MLM`中，句子中的随机单词被掩码，模型的任务是预测缺失的单词。而`NSP`则训练模型理解句子之间的关系。一旦预训练完成，`BERT`就可以使用相对较小的特定任务数据集在特定的下游任务上进行微调，使其具有高度的通用性和效率。
 
-GPT是Radford等人（2021）提出的另一个模型。它采取了不同的方法，专注于生成任务。GPT是一个单向模型，从左到右处理文本，对文本补全、故事生成和对话系统等语言生成任务非常有效。与BERT不同，GPT通过自回归方法进行训练，根据前面的单词预测序列中的下一个单词。这种生成能力已成为GPT-2和GPT-3模型的基础，展示了其生成连贯且符合上下文的文本的卓越能力（Radford等人，2021）。
+`GPT`是Radford等人（2021）提出的另一个模型。它采取了不同的方法，专注于生成任务。`GPT`是一个单向模型，从左到右处理文本，对文本补全、故事生成和对话系统等语言生成任务非常有效。与`BERT`不同，`GPT`通过自回归方法进行训练，根据前面的单词预测序列中的下一个单词。这种生成能力已成为`GPT-2`和`GPT-3`模型的基础，展示了其生成连贯且符合上下文的文本的卓越能力（Radford等人，2021）。
 
-随着研究人员扩大GPT模型的规模，他们发现更大的模型不仅在语言任务上性能更优，还展现出在较小模型中不存在的涌现能力。GPT-3拥有1750亿参数，是最大的语言模型之一，能够在几乎不需要特定任务训练的情况下执行广泛的任务（Brown等人，2020）。这种现象被称为少样本学习，使GPT-3能够跨任务泛化，并以令人印象深刻的流畅度生成类人文本。
+随着研究人员扩大`GPT`模型的规模，他们发现更大的模型不仅在语言任务上性能更优，还展现出在较小模型中不存在的涌现能力。`GPT-3`拥有1750亿参数，是最大的语言模型之一，能够在几乎不需要特定任务训练的情况下执行广泛的任务（Brown等人，2020）。这种现象被称为少样本学习，使`GPT-3`能够跨任务泛化，并以令人印象深刻的流畅度生成类人文本。
 
-从BERT到GPT-3的语言模型规模扩展，提升了人工智能和自然语言处理的可能性边界。随着这些模型的持续增长，它们引发了关于大规模语言生成伦理影响的重要问题，例如生成错误信息、强化偏见的可能性，以及训练巨型模型对环境的影响（Bender等人，2021）。
+从`BERT`到`GPT-3`的语言模型规模扩展，提升了人工智能和自然语言处理的可能性边界。随着这些模型的持续增长，它们引发了关于大规模语言生成伦理影响的重要问题，例如生成错误信息、强化偏见的可能性，以及训练巨型模型对环境的影响（Bender等人，2021）。
 
 ## 10.3 大语言模型领域的关键参与者
 
 ### 10.3.1 OpenAI的ChatGPT（当前版本：GPT-4）
 
-OpenAI（OpenAI 2024）的GPT（ChatGPT 2024）系列代表了大语言模型和自然语言处理的突破。这些模型旨在利用基于Transformer的架构和海量数据集来生成类人文本。从GPT-1到最近的GPT-4，每一代都展示了复杂性、性能和适用性的不断提升。
+OpenAI（OpenAI 2024）的`GPT`（ChatGPT 2024）系列代表了大语言模型和自然语言处理的突破。这些模型旨在利用基于`Transformer`的架构和海量数据集来生成类人文本。从`GPT-1`到最近的`GPT-4`，每一代都展示了复杂性、性能和适用性的不断提升。
 
 #### 10.3.1.1 GPT模型的演进
 
-GPT模型从GPT-1（1.17亿参数）、GPT-2（15亿参数）和GPT-3（1750亿参数）演进到GPT-4，每一次迭代都在规模、性能和训练策略上有所改进。它们在包含文章、书籍、网站和其他公开可用内容的多样化互联网数据语料库上进行预训练，并针对特定任务进行微调以优化准确性。
+`GPT`模型从`GPT-1`（1.17亿参数）、`GPT-2`（15亿参数）和`GPT-3`（1750亿参数）演进到`GPT-4`，每一次迭代都在规模、性能和训练策略上有所改进。它们在包含文章、书籍、网站和其他公开可用内容的多样化互联网数据语料库上进行预训练，并针对特定任务进行微调以优化准确性。
 
 #### 10.3.1.2 系统架构
 
-GPT系列的核心系统架构基于Vaswani等人（2017）的Transformer模型。它包含一个编码器-解码器机制，尽管GPT仅使用解码器部分来专注于语言生成任务。GPT架构的主要组件包括：
+`GPT`系列的核心系统架构基于Vaswani等人（2017）的`Transformer`模型。它包含一个编码器-解码器机制，尽管`GPT`仅使用解码器部分来专注于语言生成任务。`GPT`架构的主要组件包括：
 
-- 1. 多头注意力机制：这允许模型同时关注句子的不同部分，提高其对输入文本中语言模式、上下文和关系的理解。
-- 2. 层归一化和残差连接：这些技术稳定了训练过程，确保梯度能够顺利地流经网络，并减少深层网络中的梯度消失或爆炸问题。
+1. 多头注意力机制：这允许模型同时关注句子的不同部分，提高其对输入文本中语言模式、上下文和关系的理解。
+
+2. 层归一化和残差连接：这些技术稳定了训练过程，确保梯度能够顺利地流经网络，并减少深层网络中的梯度消失或爆炸问题。
 
 ## 10.3.1.3 应用与用途
 
 *GPT模型经历两阶段训练过程：预训练和微调。* 它通过预测序列中的下一个词元从大型语料库中学习语言表征，以预训练模型，并使用特定任务的数据集进行微调，从而专注于目标应用，如回答问题、文本摘要或生成创意内容。
-GPT系列通过聊天机器人、翻译、创意写作等方式，为自然语言处理带来了革命性的变革，实现了无缝交互。然而，偏见缓解、计算成本和负责任部署仍是需要研究和开发的领域。
+
+`GPT`系列通过聊天机器人、翻译、创意写作等方式，为自然语言处理带来了革命性的变革，实现了无缝交互。然而，偏见缓解、计算成本和负责任部署仍是需要研究和开发的领域。
 
 ## 10.3.2 谷歌DeepMind的路径语言模型（PaLM）（当前版本：PaLM 2）
 
 由*谷歌DeepMind*（Google 2024）开发的*路径语言模型（PaLM）*是一款下一代大语言模型。它建立在*谷歌的Pathways框架*之上，在推理、自然语言理解、翻译、问答和代码生成等多种任务中展现出卓越性能。*PaLM*强调规模和效率，利用数十亿参数克服了早期模型的局限性。
-*PaLM*被引入作为一种大规模多任务学习解决方案，以提高能源效率。其Pathways框架使单一模型能够同时处理多个任务，而不受狭窄领域的限制。该模型结合了稀疏和密集训练技术，专注于扩展规模，并在性能与资源消耗之间取得平衡。
+
+*PaLM*被引入作为一种大规模多任务学习解决方案，以提高能源效率。其`Pathways`框架使单一模型能够同时处理多个任务，而不受狭窄领域的限制。该模型结合了稀疏和密集训练技术，专注于扩展规模，并在性能与资源消耗之间取得平衡。
+
 它在一个包含书籍、维基百科、在线文章和代码仓库等多种来源的大型多语言语料库上进行训练，以处理跨语言和专业领域（包括编程）的复杂语言细微差别。
 
 ### 10.3.2.1 系统架构
 
 *PaLM*的架构建立在*Transformer模型*之上，但扩展了*Pathways方法*。主要组件包括：
 
-1.  *稀疏激活机制*：与所有神经元在每次输入时都被激活的密集模型不同，*PaLM*通过*专家混合（MoE）*层使用稀疏性。这些层选择性地仅激活一部分神经元，从而在不增加计算成本的情况下扩展数十亿参数。
-2.  *多任务Pathways框架*：Pathways架构允许根据手头的任务动态地将数据路由到网络的特定部分，使模型能够自适应地高效执行文本生成、摘要和翻译等多种任务。
-3.  *多头注意力与位置编码*：与其他Transformer模型一样，PaLM使用*多头自注意力*来理解序列中词元之间的关系。位置编码使模型能够跟踪词序和上下文，以生成准确的文本。
-4.  *层归一化与残差连接*：这些特性在训练过程中维持模型的稳定性，有助于在具有许多层的大型网络中实现收敛。
+1. **稀疏激活机制**：与所有神经元在每次输入时都被激活的密集模型不同，*PaLM*通过*专家混合（MoE）*层使用稀疏性。这些层选择性地仅激活一部分神经元，从而在不增加计算成本的情况下扩展数十亿参数。
+
+2. **多任务Pathways框架**：`Pathways`架构允许根据手头的任务动态地将数据路由到网络的特定部分，使模型能够自适应地高效执行文本生成、摘要和翻译等多种任务。
+
+3. **多头注意力与位置编码**：与其他`Transformer`模型一样，`PaLM`使用*多头自注意力*来理解序列中词元之间的关系。位置编码使模型能够跟踪词序和上下文，以生成准确的文本。
+
+4. **层归一化与残差连接**：这些特性在训练过程中维持模型的稳定性，有助于在具有许多层的大型网络中实现收敛。
 
 ### 10.3.2.2 应用与用途
 
 *PaLM*的训练涉及在大规模数据集上进行*监督和自监督学习*，以实现跨语言、领域和任务的泛化。其*Pathways*框架使模型能够扩展应用于高风险场景，如医疗诊断、复杂编码问题和高级对话代理。
+
 *PaLM*推动了可扩展、多任务人工智能的发展，并与*谷歌DeepMind*创建高效、多功能模型以解决广泛现实世界问题的愿景保持一致。然而，与偏见、可解释性和伦理部署相关的挑战仍是持续研究的课题。
 
 ## 10.3.3 Meta的大型语言模型Meta AI（LLaMA）（当前版本：LLaMA 2）
 
 由Meta（Meta 2024）开发的*大型语言模型Meta AI（LLaMA）*（LLaMA 2024）是一款先进的大语言模型，旨在提供高效且可扩展的自然语言处理能力。
+
 *LLaMA*具有灵活的参数规模，范围从70亿到650亿，可根据任务需求和资源进行调整。其开发动机之一是创建一个能够以更低的计算开销成本匹配或超越*GPT-3*等模型性能的模型。Meta通过使模型可供非商业使用，鼓励在自然语言处理和人工智能伦理领域进行开放研究和分析。
 
 ### 10.3.3.1 系统架构
 
-LLaMA的架构基于Vaswani等人（2017）的Transformer模型，但结合了多项优化以提高训练效率。LLaMA模型专注于架构效率，表明使用更少的参数也能通过更大的数据集和精心调整的训练策略实现目标。主要组件包括：
+`LLaMA`的架构基于Vaswani等人（2017）的`Transformer`模型，但结合了多项优化以提高训练效率。`LLaMA`模型专注于架构效率，表明使用更少的参数也能通过更大的数据集和精心调整的训练策略实现目标。主要组件包括：
 
-1.  分词与位置编码：它使用字节对编码（BPE）将输入文本分割为词元，改善对多种语言的处理，并使用位置编码来识别输入序列中的词序。
-2.  多头自注意力机制：这个核心的Transformer组件捕获了上下文窗口内单词和短语之间的关系，这对于生成连贯且符合上下文的文本至关重要。
-3.  层归一化与残差连接：这些架构特性稳定了训练过程，确保模型的深层在大型网络中保持有效性。
-4.  在多样化数据集上训练：该模型在包含书籍、研究文章和开源网络内容的多样化语料库上进行预训练，以实现跨多种语言和领域的泛化。
+1. **分词与位置编码**：它使用字节对编码（`BPE`）将输入文本分割为词元，改善对多种语言的处理，并使用位置编码来识别输入序列中的词序。
+
+2. **多头自注意力机制**：这个核心的`Transformer`组件捕获了上下文窗口内单词和短语之间的关系，这对于生成连贯且符合上下文的文本至关重要。
+
+3. **层归一化与残差连接**：这些架构特性稳定了训练过程，确保模型的深层在大型网络中保持有效性。
+
+4. **在多样化数据集上训练**：该模型在包含书籍、研究文章和开源网络内容的多样化语料库上进行预训练，以实现跨多种语言和领域的泛化。
 
 ### 10.3.3.2 应用与用途
 
-Meta设计LLaMA模型时注重效率和可访问性，通过利用数据质量和优于单纯增加模型规模的更好预训练策略，使其能够在普通硬件上运行，并促进在微调、迁移学习和多语言自然语言处理方面的研究。
-LLaMA代表了可扩展、高效和开放获取人工智能的兴起。然而，与所有大语言模型一样，它在现实世界应用中也面临偏见、信息滥用和负责任部署的挑战。
+Meta设计`LLaMA`模型时注重效率和可访问性，通过利用数据质量和优于单纯增加模型规模的更好预训练策略，使其能够在普通硬件上运行，并促进在微调、迁移学习和多语言自然语言处理方面的研究。
+
+`LLaMA`代表了可扩展、高效和开放获取人工智能的兴起。然而，与所有大语言模型一样，它在现实世界应用中也面临偏见、信息滥用和负责任部署的挑战。
 
 ## 10.3.4 Anthropic的Claude（当前版本：Claude 2）
 
-由Anthropic（Anthropic 2024）开发的Claude（Claude 2024）是一款为安全、对齐和可用性而设计的大语言模型。该模型以信息论先驱克劳德·香农教授（1916–2001）的名字命名。Claude体现了Anthropic在其人工智能系统设计中优先考虑伦理考量的承诺。
-Claude旨在执行多种自然语言处理任务，包括对话式人工智能、文本摘要、翻译、问答和内容生成。Claude与其他模型的区别在于，它强调通过基于人类反馈的强化学习（RLHF）与人类意图对齐。Anthropic利用宪法人工智能（Constitutional AI）这一创新方法，使模型能够学习并遵守安全和公平原则，无需持续的人工监督，从而最大限度地减少有害行为并提高性能。
+由Anthropic（Anthropic 2024）开发的`Claude`（Claude 2024）是一款为安全、对齐和可用性而设计的大语言模型。该模型以信息论先驱克劳德·香农教授（1916–2001）的名字命名。`Claude`体现了Anthropic在其人工智能系统设计中优先考虑伦理考量的承诺。
+
+`Claude`旨在执行多种自然语言处理任务，包括对话式人工智能、文本摘要、翻译、问答和内容生成。`Claude`与其他模型的区别在于，它强调通过基于人类反馈的强化学习（`RLHF`）与人类意图对齐。Anthropic利用宪法人工智能（`Constitutional AI`）这一创新方法，使模型能够学习并遵守安全和公平原则，无需持续的人工监督，从而最大限度地减少有害行为并提高性能。
 
 ### 10.3.4.1 系统架构
 
 *Claude*与其他大语言模型一样，基于*Transformer架构*，但结合了独特的增强功能以体现Anthropic的关注点。主要组件包括：
 
-1.  *带有自注意力的Transformer层*：Claude使用*多头自注意力机制*来处理文本序列，建模语言内部的复杂关系并生成连贯的回应。
-2.  *宪法人工智能框架*：这种方法将伦理约束嵌入模型的学习过程中。*Claude*使用一套指导原则（一部“宪法”）进行训练，以评估和纠正回应，无需进行大量的部署后修改。
-3.  *RLHF*：*Claude*通过人类反馈进行微调，使其与用户意图保持一致，避免生成有毒或有偏见的内容，使其在安全至关重要的任务（如客户服务或教育）中可靠。
-4.  *层归一化与残差连接*：这些是*Transformer模型*中的标准组件，用于在训练过程中保持稳定性，以实现更平滑的梯度和跨更深网络的性能一致性。
+1. **带有自注意力的Transformer层**：`Claude`使用*多头自注意力机制*来处理文本序列，建模语言内部的复杂关系并生成连贯的回应。
+
+2. **宪法人工智能框架**：这种方法将伦理约束嵌入模型的学习过程中。*Claude*使用一套指导原则（一部“宪法”）进行训练，以评估和纠正回应，无需进行大量的部署后修改。
+
+3. **RLHF**：*Claude*通过人类反馈进行微调，使其与用户意图保持一致，避免生成有毒或有偏见的内容，使其在安全至关重要的任务（如客户服务或教育）中可靠。
+
+4. **层归一化与残差连接**：这些是*Transformer模型*中的标准组件，用于在训练过程中保持稳定性，以实现更平滑的梯度和跨更深网络的性能一致性。
+
+
 
 ### 10.3.4.2 应用与用途
 
-*Claude*与其他大语言模型一样，在大规模、多领域数据集上进行训练，但强调过滤有害或有偏见的内容。其架构针对安全性和适应性进行了优化，使其适用于商业、教育和公共话语领域的应用。Claude体现了负责任的大语言模型设计的前瞻性方法，并在高质量生成式人工智能系统开发中优先考虑伦理原则。
+`Claude`与其他大语言模型一样，在大规模、多领域数据集上进行训练，但强调过滤有害或有偏见的内容。其架构针对安全性和适应性进行了优化，使其适用于商业、教育和公共话语领域的应用。`Claude`体现了负责任的大语言模型设计的前瞻性方法，并在高质量生成式人工智能系统开发中优先考虑伦理原则。
 
 ## 10.3.5 百度的ERNIE 3.0 Titan
 
-由*百度*（Baidu 2024）开发的*ERNIE 3.0 Titan*（Ernie 2024）是*自然语言理解、生成和机器翻译*领域的旗舰大语言模型。它是中国最大的模型之一，拥有*2600亿参数*，与*GPT-4*等其他全球大语言模型具有竞争力。它旨在推进预训练技术和*知识图谱*的整合。
+由`百度`（Baidu 2024）开发的`ERNIE 3.0 Titan`（Ernie 2024）是`自然语言理解、生成和机器翻译`领域的旗舰大语言模型。它是中国最大的模型之一，拥有`2600亿参数`，与`GPT-4`等其他全球大语言模型具有竞争力。它旨在推进预训练技术和`知识图谱`的整合。
 
-*ERNIE 3.0 Titan*旨在通过结合自回归和自编码架构来捕获语言的结构和意义，从而超越传统语言模型。它使用*多语言能力*，支持英语和中文。
+`ERNIE 3.0 Titan`旨在通过结合自回归和自编码架构来捕获语言的结构和意义，从而超越传统语言模型。它使用`多语言能力`，支持英语和中文。
 
 ## 10.3.5.1 系统架构
 
-*ERNIE 3.0 Titan* 的架构基于 *Transformer 框架*，并进行了多项创新以提升性能和效率。其主要组件包括：
+`ERNIE 3.0 Titan`的架构基于`Transformer框架`，并进行了多项创新以提升性能和效率。其主要组件包括：
 
-- 1. *混合模型设计*：与许多遵循自回归（如 GPT）或自编码（如 BERT）架构的大语言模型不同，*ERNIE 3.0 Titan* 结合了这两种方法。这使其能够处理更广泛的任务，包括生成和理解任务。
-- 2. *知识增强预训练*：其标志性特征之一是集成了知识图谱，提供结构化信息以增强语义理解。这对于机器翻译和问答等任务尤为有用。
-- 3. *层归一化与残差连接*：与其他基于 Transformer 的模型一样，*ERNIE 3.0 Titan* 使用层归一化和残差连接来稳定训练，并促进梯度在多层间的传播。
-- 4. *并行训练*：该模型采用了跨多个 GPU 的渐进式分布式训练技术，使其能够在不牺牲速度或准确性的情况下有效扩展。
+1. **混合模型设计**：与许多遵循自回归（如`GPT`）或自编码（如`BERT`）架构的大语言模型不同，`ERNIE 3.0 Titan`结合了这两种方法。这使其能够处理更广泛的任务，包括生成和理解任务。
+
+2. **知识增强预训练**：其标志性特征之一是集成了知识图谱，提供结构化信息以增强语义理解。这对于机器翻译和问答等任务尤为有用。
+
+3. **层归一化与残差连接**：与其他基于`Transformer`的模型一样，`ERNIE 3.0 Titan`使用层归一化和残差连接来稳定训练，并促进梯度在多层间的传播。
+
+4. **并行训练**：该模型采用了跨多个`GPU`的渐进式分布式训练技术，使其能够在不牺牲速度或准确性的情况下有效扩展。
 
 ## 10.3.5.2 应用与使用
 
-*ERNIE 3.0 Titan* 针对文本摘要、机器翻译、*知识问答* 和 *聊天机器人* 等任务进行了优化。它具备 *多语言环境*，可在搜索引擎、虚拟助手和企业 AI 平台等多种服务中提供解决方案。它是一个动态工具，适用于商业和研究应用，超越了传统 NLP 任务，服务于需要复杂推理和多语言理解的领域。
+`ERNIE 3.0 Titan`针对文本摘要、机器翻译、`知识问答`和`聊天机器人`等任务进行了优化。它具备`多语言环境`，可在搜索引擎、虚拟助手和企业AI平台等多种服务中提供解决方案。它是一个动态工具，适用于商业和研究应用，超越了传统`NLP`任务，服务于需要复杂推理和多语言理解的领域。
 
-## 10.4 大语言模型在生成式 AI 中的应用
+## 10.4 大语言模型在生成式AI中的应用
 
-*生成式 AI* 因大语言模型的开发和部署而取得了重大进展。本节将探讨其在创意写作、内容生成、语言翻译、对话式 AI、聊天机器人和文本摘要等领域的关键大语言模型应用。
+`生成式AI`因大语言模型的开发和部署而取得了重大进展。本节将探讨其在创意写作、内容生成、语言翻译、对话式AI、聊天机器人和文本摘要等领域的关键大语言模型应用。
 
 ### 10.4.1 创意写作与内容生成
 
-创意写作和内容生成是大语言模型在生成式 AI 中的一些突出应用，即 GPT-3 及其后续版本在创作高质量创意文本方面展现了卓越的能力，涵盖诗歌、短篇小说到长篇小说。这些模型在庞大的语料库上进行了训练，以理解多样化的体裁和风格，从而进行创意输出（Brown 等人，2020）。图 10.4 展示了由 ChatGPT-4o 自动生成的思维导图，说明了大语言模型如何应用于内容生成。
+创意写作和内容生成是大语言模型在生成式AI中的一些突出应用，即`GPT-3`及其后续版本在创作高质量创意文本方面展现了卓越的能力，涵盖诗歌、短篇小说到长篇小说。这些模型在庞大的语料库上进行了训练，以理解多样化的体裁和风格，从而进行创意输出（Brown等人，2020）。图10.4展示了由`ChatGPT-4o`自动生成的思维导图，说明了大语言模型如何应用于内容生成。
 
-大语言模型通过为作家提供提示、补全句子或起草整个文本部分来促进内容创作过程。作者和内容创作者可以使用这些模型来克服写作障碍、进行头脑风暴或快速生成大量内容。例如，OpenAI 的 GPT-3 已被用于合著博客文章甚至剧本。这种文本生成能力遵循各种语气和主题，使大语言模型能够促进多样化的创意产业（Ghazvinian 等人，2021）。
+大语言模型通过为作家提供提示、补全句子或起草整个文本部分来促进内容创作过程。作者和内容创作者可以使用这些模型来克服写作障碍、进行头脑风暴或快速生成大量内容。例如，`OpenAI`的`GPT-3`已被用于合著博客文章甚至剧本。这种文本生成能力遵循各种语气和主题，使大语言模型能够促进多样化的创意产业（Ghazvinian等人，2021）。
 
-它还扩展了互动叙事的途径，用户可以与 AI 协作实时共同创作故事，通过响应用户输入并推进叙事，使创作过程成为一种动态的互动。然而，在长文本中保持叙事连贯性以及确保生成内容符合伦理标准仍然是挑战（Bender 等人，2021）。
+它还扩展了互动叙事的途径，用户可以与AI协作实时共同创作故事，通过响应用户输入并推进叙事，使创作过程成为一种动态的互动。然而，在长文本中保持叙事连贯性以及确保生成内容符合伦理标准仍然是挑战（Bender等人，2021）。
 
-大语言模型用于自动化内容创作领域，例如数字营销，根据客户偏好生成个性化的产品描述和广告。这些应用简化了内容生产，降低了成本，并提高了内容密集型行业的效率（Khan 等人，2021）。
+大语言模型用于自动化内容创作领域，例如数字营销，根据客户偏好生成个性化的产品描述和广告。这些应用简化了内容生产，降低了成本，并提高了内容密集型行业的效率（Khan等人，2021）。
 
 ### 10.4.2 语言翻译
 
-大语言模型彻底改变了语言翻译，能够以高准确度和流畅度在多种语言之间翻译文本。传统的机器翻译模型依赖于基于规则的系统或统计模型，往往导致翻译生硬、不自然。而大语言模型则利用其庞大的训练数据和注意力机制，生成上下文恰当且语法正确的翻译（Vaswani 等人，2017）。
+大语言模型彻底改变了语言翻译，能够以高准确度和流畅度在多种语言之间翻译文本。传统的机器翻译模型依赖于基于规则的系统或统计模型，往往导致翻译生硬、不自然。而大语言模型则利用其庞大的训练数据和注意力机制，生成上下文恰当且语法正确的翻译（Vaswani等人，2017）。
 
-基于 Transformer 的模型，即 Google 的 BERT 和 OpenAI 的 GPT，在该领域取得了突破，它们使用注意力机制在生成翻译时关注输入文本的相关部分，以捕捉语言的细微差别，包括习语表达、文化引用以及早期系统常忽略的语气微妙变化（Brown 等人，2020）。
+基于`Transformer`的模型，即`Google`的`BERT`和`OpenAI`的`GPT`，在该领域取得了突破，它们使用注意力机制在生成翻译时关注输入文本的相关部分，以捕捉语言的细微差别，包括习语表达、文化引用以及早期系统常忽略的语气微妙变化（Brown等人，2020）。
 
-大语言模型允许多语言模型在无需分离每种语言对的情况下执行跨多种语言的翻译任务。这对全球通信和信息获取具有重要意义。例如，Google 翻译受益于这些模型，为用户提供跨多种语言的更高翻译准确度。此外，大语言模型促进了实时翻译，如视频会议和跨境客户服务，消除了全球商业和协作中的语言障碍（Khan 等人，2021）。
+大语言模型允许多语言模型在无需分离每种语言对的情况下执行跨多种语言的翻译任务。这对全球通信和信息获取具有重要意义。例如，`Google翻译`受益于这些模型，为用户提供跨多种语言的更高翻译准确度。此外，大语言模型促进了实时翻译，如视频会议和跨境客户服务，消除了全球商业和协作中的语言障碍（Khan等人，2021）。
 
-然而，对于训练数据有限的语言翻译，挑战依然存在。人们正在努力在多语言数据集上训练大语言模型，以包含代表性不足的语言，但要实现所有语言社区都能公平获得高质量的机器翻译，仍需取得进展（Vaswani 等人，2017）。
+然而，对于训练数据有限的语言翻译，挑战依然存在。人们正在努力在多语言数据集上训练大语言模型，以包含代表性不足的语言，但要实现所有语言社区都能公平获得高质量的机器翻译，仍需取得进展（Vaswani等人，2017）。
 
-图 10.5 展示了基于大语言模型的模型在翻译不同语言时与早期模型（即统计模型和神经网络模型）的性能比较。
+图10.5展示了基于大语言模型的模型在翻译不同语言时与早期模型（即统计模型和神经网络模型）的性能比较。
 
-图 10.5 基于大语言模型的模型在翻译不同语言时与早期模型（如统计模型和神经网络模型）的性能比较
+图10.5 基于大语言模型的模型在翻译不同语言时与早期模型（如统计模型和神经网络模型）的性能比较
 
-### 10.4.3 对话式 AI 与聊天机器人
+### 10.4.3 对话式AI与聊天机器人
 
-近年来，由大语言模型驱动的对话式 AI 已转变为人类与机器之间自然、连贯且具有上下文感知的交互。GPT-3、Google 的 LaMDA 和 Facebook 的 BlenderBot 等大语言模型为聊天机器人能力设定了新标准，实现了更深入的理解和更流畅的对话（Brown 等人，2020）。
+近年来，由大语言模型驱动的对话式AI已转变为人类与机器之间自然、连贯且具有上下文感知的交互。`GPT-3`、`Google`的`LaMDA`和`Facebook`的`BlenderBot`等大语言模型为聊天机器人能力设定了新标准，实现了更深入的理解和更流畅的对话（Brown等人，2020）。
 
-大语言模型驱动的聊天机器人在客户服务中已成为不可或缺的工具，用于处理各种查询、实时排除故障和提供信息。这些聊天机器人使用大语言模型来理解用户消息背后的意图，与基于规则的聊天机器人相比，能够提供更个性化和准确的响应。它们还允许系统进行后续提问、处理模糊查询，并在长时间交互中保持上下文（Summerville 等人，2018）。
+大语言模型驱动的聊天机器人在客户服务中已成为不可或缺的工具，用于处理各种查询、实时排除故障和提供信息。这些聊天机器人使用大语言模型来理解用户消息背后的意图，与基于规则的聊天机器人相比，能够提供更个性化和准确的响应。它们还允许系统进行后续提问、处理模糊查询，并在长时间交互中保持上下文（Summerville等人，2018）。
 
-大语言模型在对话式 AI 中的多功能性超越了客户服务。这些模型现在被用于 Siri 和 Google Assistant、治疗机器人，甚至作为伴侣应用。在治疗和健康领域的对话代理大语言模型通过共情回应、正念练习或激励性对话提供情感支持（Bender 等人，2021）。
+大语言模型在对话式AI中的 versatility 超越了客户服务。这些模型现在被用于`Siri`和`Google Assistant`、治疗机器人，甚至作为伴侣应用。在治疗和健康领域的对话代理大语言模型通过共情回应、正念练习或激励性对话提供情感支持（Bender等人，2021）。
 
-尽管取得了这些进展，伦理问题依然存在。模型可能生成有偏见或不恰当的响应，这是一个重大问题，因为它们从可能包含此类内容的大型数据集中学习。确保对话式 AI 的透明度、公平性和安全性是开发者必须解决的关键挑战（Ghazvinian 等人，2021）。
+尽管取得了这些进展，伦理问题依然存在。模型可能生成有偏见或不恰当的响应，这是一个重大问题，因为它们从可能包含此类内容的大型数据集中学习。确保对话式AI的透明度、公平性和安全性是开发者必须解决的关键挑战（Ghazvinian等人，2021）。
 
-图 10.6 展示了由 ChatGPT-4.0 自动生成的思维导图，说明了一个典型的对话式 AI 模型，包括输入文本、大语言模型处理和响应生成。
+图10.6展示了由`ChatGPT-4.0`自动生成的思维导图，说明了一个典型的对话式AI模型，包括输入文本、大语言模型处理和响应生成。
 
 ### 10.4.4 文本摘要与内容策展
 
 文本摘要 是大语言模型被证明非常有效的另一个领域。大语言模型使用户能够通过将冗长的文档、文章或报告浓缩成简洁的摘要来快速消化信息，而不会牺牲重要内容。其能够生成抽取式摘要（从文本中选择关键句子）和生成式摘要（创建总结内容的新句子）的能力
 
-图 10.6 一个典型的对话式 AI 模型，展示输入文本、大语言模型处理和响应生成
+图10.6 一个典型的对话式AI模型，展示输入文本、大语言模型处理和响应生成
 
-摘要功能使大语言模型在此类应用中表现得尤为稳健（Liu and Lapata 2019）。图10.7展示了由ChatGPT-4.0自动生成的思维导图，呈现了利用大语言模型进行文本摘要的可视化表示。
+摘要功能使大语言模型在此类应用中表现得尤为稳健（Liu and Lapata 2019）。图10.7展示了由`ChatGPT-4.0`自动生成的思维导图，呈现了利用大语言模型进行文本摘要的可视化表示。
 
 在新闻和媒体行业，由大语言模型驱动的文本摘要工具通过即时提供长篇文章、新闻简报甚至科学论文的摘要，为编辑和记者提供了便利。它们通过自动化内容策展和摘要的初步步骤，提升了专业人士的工作效率，使其能够专注于深度分析和报道（Raghavan et al. 2020）。
 
@@ -5615,13 +6416,13 @@ Claude旨在执行多种自然语言处理任务，包括对话式人工智能�
 
 #### 10.5.1.1 大语言模型中偏见的来源
 
-大语言模型中的偏见可能出现在多个阶段，包括数据收集、算法设计和人工监督。*数据收集*通常是偏见的原始来源。大语言模型在从互联网抓取的数据上进行训练，包括社交媒体帖子、新闻文章和博客，其中许多可能包含性别、种族和文化偏见（Bender et al. 2021）。例如，如果一个模型在过度代表特定观点的数据集上进行训练，它可能会边缘化其他观点，从而导致有偏见的输出。
+大语言模型中的偏见可能出现在多个阶段，包括数据收集、算法设计和人工监督。`数据收集`通常是偏见的原始来源。大语言模型在从互联网抓取的数据上进行训练，包括社交媒体帖子、新闻文章和博客，其中许多可能包含性别、种族和文化偏见（Bender et al. 2021）。例如，如果一个模型在过度代表特定观点的数据集上进行训练，它可能会边缘化其他观点，从而导致有偏见的输出。
 
-*算法偏见*是另一个关键问题。即使训练数据相对平衡，机器学习算法的设计也可能使结果产生偏差。例如，使用某些优化技术可能会强化数据中现有的偏见，优先考虑流行或多数派的观点（Buolamwini and Gebru 2018）。在微调和大语言模型开发过程中的*人工监督*可能会加剧无意偏见的可能性，尤其是在团队缺乏多样性的情况下。
+`算法偏见`是另一个关键问题。即使训练数据相对平衡，机器学习算法的设计也可能使结果产生偏差。例如，使用某些优化技术可能会强化数据中现有的偏见，优先考虑流行或多数派的观点（Buolamwini and Gebru 2018）。在微调和大语言模型开发过程中的`人工监督`可能会加剧无意偏见的可能性，尤其是在团队缺乏多样性的情况下。
 
 #### 10.5.1.2 缓解策略
 
-缓解大语言模型中的偏见是一项多方面的工作。它始于对训练数据的审慎策展。OpenAI和Google等公司已纳入更多样化的数据集以平衡不同观点，并使用过滤器排除明确有害或有偏见的内容（Solaiman et al. 2019）。
+缓解大语言模型中的偏见是一项多方面的工作。它始于对训练数据的审慎策展。`OpenAI`和`Google`等公司已纳入更多样化的数据集以平衡不同观点，并使用过滤器排除明确有害或有偏见的内容（Solaiman et al. 2019）。
 
 另一种方法涉及算法公平性技术，例如对抗训练，其中使用一个辅助模型来检测和纠正主模型的有偏见输出（Zhao et al. 2019）。后处理技术，包括去偏见处理，也可以在生成后修改或标记有偏见的输出。
 
@@ -5633,15 +6434,15 @@ Claude旨在执行多种自然语言处理任务，包括对话式人工智能�
 
 #### 10.5.2.1 数据收集与同意
 
-大语言模型在数据收集方式上存在根本性问题。GPT-4和BERT模型在来自互联网的公开可用数据上进行训练，但其中许多信息并非明确为训练AI模型而提供（Hoffmann et al. 2022）。其数据信息被包含在这些数据集中的用户，通常并不知道他们的数据在未经同意的情况下被使用。
+大语言模型在数据收集方式上存在根本性问题。`GPT-4`和`BERT`模型在来自互联网的公开可用数据上进行训练，但其中许多信息并非明确为训练AI模型而提供（Hoffmann et al. 2022）。其数据信息被包含在这些数据集中的用户，通常并不知道他们的数据在未经同意的情况下被使用。
 
-欧洲的《通用数据保护条例》（GDPR）等监管框架要求个人对其个人数据及其使用方式拥有控制权。大语言模型的部署，尤其是在使用包含个人信息的训练数据集时，必须相应地遵守这些法规。然而，为遵守隐私法而进行的数据匿名化通常不足，因为大语言模型有时会“记住”特定信息片段，并在推理过程中无意中重现敏感数据（Carlini et al. 2021）。
+欧洲的《通用数据保护条例》（`GDPR`）等监管框架要求个人对其个人数据及其使用方式拥有控制权。大语言模型的部署，尤其是在使用包含个人信息的训练数据集时，必须相应地遵守这些法规。然而，为遵守隐私法而进行的数据匿名化通常不足，因为大语言模型有时会“记住”特定信息片段，并在推理过程中无意中重现敏感数据（Carlini et al. 2021）。
 
 #### 10.5.2.2 数据安全风险
 
-大语言模型带来*安全风险*，尤其是在集成到可访问敏感数据的平台时，例如客户服务机器人或医疗保健应用。这些模型可能成为旨在操纵输出或提取机密信息的对抗性攻击的目标（Brown et al. 2020）。
+大语言模型带来`安全风险`，尤其是在集成到可访问敏感数据的平台时，例如客户服务机器人或医疗保健应用。这些模型可能成为旨在操纵输出或提取机密信息的对抗性攻击的目标（Brown et al. 2020）。
 
-*模型反演攻击*就是一个例子，攻击者利用模型的输出来逆向工程用于训练的敏感数据。使用大语言模型的系统的数据保护措施包括加密和定期审计，这些至关重要。部署大语言模型的组织还必须使用隐私保护技术，如差分隐私，该技术向数据添加噪声，以防止单个数据点被识别（Dwork 2008）。
+`模型反演攻击`就是一个例子，攻击者利用模型的输出来逆向工程用于训练的敏感数据。使用大语言模型的系统的数据保护措施包括加密和定期审计，这些至关重要。部署大语言模型的组织还必须使用隐私保护技术，如差分隐私，该技术向数据添加噪声，以防止单个数据点被识别（Dwork 2008）。
 
 ### 10.5.3 错误信息的传播
 
@@ -5649,33 +6450,33 @@ Claude旨在执行多种自然语言处理任务，包括对话式人工智能�
 
 #### 10.5.3.1 信息验证的挑战
 
-与人类不同，大语言模型缺乏对真理或事实的内在理解。例如，GPT-3已被证明能生成听起来合理的医疗建议，如果未经适当验证就遵循，可能会造成伤害（Marcus and Davis 2020）。此外，大语言模型可以大规模生成内容，这可能无意中助长假新闻、阴谋论和宣传的扩散（Zellers et al. 2019）。
+与人类不同，大语言模型缺乏对真理或事实的内在理解。例如，`GPT-3`已被证明能生成听起来合理的医疗建议，如果未经适当验证就遵循，可能会造成伤害（Marcus and Davis 2020）。此外，大语言模型可以大规模生成内容，这可能无意中助长假新闻、阴谋论和宣传的扩散（Zellers et al. 2019）。
 
 验证大语言模型生成的信息尤其具有挑战性，因为它们不为其输出提供来源。这种“黑箱”性质使得用户难以评估信息是否可信，从而增加了错误信息的风险。
 
 #### 10.5.3.2 应对错误信息
 
-解决大语言模型生成的错误信息需要技术和监管双管齐下。研究人员正在开发能够引用来源并区分事实性内容和基于观点内容的模型。例如，Google的T5模型旨在提高文本生成的事实性（Raffel et al. 2020）。与大语言模型集成的事实核查系统也可以实时标记或纠正误导性输出。
+解决大语言模型生成的错误信息需要技术和监管双管齐下。研究人员正在开发能够引用来源并区分事实性内容和基于观点内容的模型。例如，`Google`的`T5`模型旨在提高文本生成的事实性（Raffel et al. 2020）。与大语言模型集成的事实核查系统也可以实时标记或纠正误导性输出。
 
 此外，各国政府和组织正在探索政策，让AI开发者对错误信息的传播负责。这些措施包括对允许未经审查的AI生成错误信息传播的平台处以罚款，以及为AI生成内容制定透明度标准。透明度倡议将要求大语言模型生成的内容被明确标记，使用户能够更有效地审视信息。
 
 ### 10.5.4 大语言模型部署的伦理准则
 
-随着大语言模型日益融入社会，部署的*伦理准则*至关重要。它们应解决上述伦理挑战，确保大语言模型为利益而开发，并将危害降至最低。
+随着大语言模型日益融入社会，部署的`伦理准则`至关重要。它们应解决上述伦理挑战，确保大语言模型为利益而开发，并将危害降至最低。
 
 #### 10.5.4.1 负责任AI的原则
 
-包括欧盟以及Google和Microsoft等主要科技公司在内的多个组织已发布了AI伦理原则。这些原则通常包括*公平性*、*透明度*、*问责制*和*人类监督*的指南（Floridi and Cowls 2019）。一个核心原则是确保大语言模型的设计尊重人权，包括*隐私*、*免受歧视*和*获取可靠信息*。
+包括欧盟以及`Google`和`Microsoft`等主要科技公司在内的多个组织已发布了AI伦理原则。这些原则通常包括`公平性`、`透明度`、`问责制`和`人类监督`的指南（Floridi and Cowls 2019）。一个核心原则是确保大语言模型的设计尊重人权，包括`隐私`、`免受歧视`和`获取可靠信息`。
 
 #### 10.5.4.2 人类监督与问责
 
-*人类监督*在大语言模型部署中至关重要，尤其是在医疗保健、法律和教育等敏感领域。人类专家参与审查和控制大语言模型的输出，以缓解偏见、错误信息和隐私侵犯的风险（Whittlestone et al. 2019）。*人机回环（HITL）*系统原则确保大语言模型作为人类决策的工具，而不是在没有监督的情况下运行的自主系统。
+`人类监督`在大语言模型部署中至关重要，尤其是在医疗保健、法律和教育等敏感领域。人类专家参与审查和控制大语言模型的输出，以缓解偏见、错误信息和隐私侵犯的风险（Whittlestone et al. 2019）。`人机回环（HITL）`系统原则确保大语言模型作为人类决策的工具，而不是在没有监督的情况下运行的自主系统。
 
-*问责制*是伦理大语言模型部署的另一个关键方面。部署大语言模型的开发者和组织应对其使用后果负责。这包括建立明确的报告和处理大语言模型造成损害的措施，并在AI生成内容导致负面结果时为用户提供追索权（Jobin et al. 2019）。
+`问责制`是伦理大语言模型部署的另一个关键方面。部署大语言模型的开发者和组织应对其使用后果负责。这包括建立明确的报告和处理大语言模型造成损害的措施，并在AI生成内容导致负面结果时为用户提供追索权（Jobin et al. 2019）。
 
 ## 10.5.4.3 透明度与可解释性
 
-*AI中的透明度*指的是使大语言模型的处理过程、数据和决策机制对用户清晰易懂。这在输出影响人权（如法律判决或医疗建议）的场景中尤为重要。然而，挑战之一在于它们通常是不透明的，这意味着用户无法轻易追溯特定输出是如何生成的（Lipton 2018）。
+`AI中的透明度`指的是使大语言模型的处理过程、数据和决策机制对用户清晰易懂。这在输出影响人权（如法律判决或医疗建议）的场景中尤为重要。然而，挑战之一在于它们通常是不透明的，这意味着用户无法轻易追溯特定输出是如何生成的（Lipton 2018）。
 
 大语言模型的可解释性是一个新兴的研究重点，旨在使AI系统可被理解。诸如注意力机制等技术，通过突出显示输入数据中对生成特定输出有影响的部分，有望提高透明度。然而，由于其复杂的架构，这仍然是一个难题。
 
@@ -5691,15 +6492,15 @@ Claude旨在执行多种自然语言处理任务，包括对话式人工智能�
 
 #### 10.6.1.1 多模态模型
 
-*多模态模型*旨在整合文本、图像、音频、视频，并超越仅处理文本数据。诸如OpenAI的GPT-4和Google的Pathways等项目，展示了大语言模型如何演进以处理更广泛的输入和输出（Ramesh et al. 2021）。这些能力使大语言模型能够解决复杂的现实世界问题，例如根据文本提示生成图像，或结合书面语言解读视觉和听觉线索。
+`多模态模型`旨在整合文本、图像、音频、视频，并超越仅处理文本数据。诸如`OpenAI`的`GPT-4`和`Google`的`Pathways`等项目，展示了大语言模型如何演进以处理更广泛的输入和输出（Ramesh et al. 2021）。这些能力使大语言模型能够解决复杂的现实世界问题，例如根据文本提示生成图像，或结合书面语言解读视觉和听觉线索。
 
 #### 10.6.1.2 模型规模与能力的增长
 
-大语言模型已从拥有15亿参数的GPT-2显著发展到拥有数千亿参数的GPT-4。然而，这种快速增长引发了可持续性方面的担忧，因为训练这些模型需要高能耗并产生环境影响（Patterson et al. 2021）。当前的研究重点在于提高计算和能源使用效率。
+大语言模型已从拥有15亿参数的`GPT-2`显著发展到拥有数千亿参数的`GPT-4`。然而，这种快速增长引发了可持续性方面的担忧，因为训练这些模型需要高能耗并产生环境影响（Patterson et al. 2021）。当前的研究重点在于提高计算和能源使用效率。
 
 #### 10.6.1.3 面向特定领域应用的专用大语言模型
 
-专用大语言模型是针对特定领域的模型，可以针对医学、法律或金融等行业进行微调。例如，BioGPT旨在处理生物医学数据（Luo et al. 2022），这展示了如何定制大语言模型以更高效地解决专家领域的专业任务。
+专用大语言模型是针对特定领域的模型，可以针对医学、法律或金融等行业进行微调。例如，`BioGPT`旨在处理生物医学数据（Luo et al. 2022），这展示了如何定制大语言模型以更高效地解决专家领域的专业任务。
 
 #### 10.6.1.4 少样本与零样本学习
 
@@ -5711,9 +6512,11 @@ Claude旨在执行多种自然语言处理任务，包括对话式人工智能�
 
 #### 10.6.2.1 协作式创造力
 
+
+
 协作式创造力已成为AI最具前景的创作领域之一。OpenAI的DALL-E、DeepMind的AlphaFold以及AI音乐生成器已经证明，AI可以作为创作伙伴，而不仅仅是工具（Ramesh et al. 2021）。未来，作家、艺术家和音乐家与AI共同创作以增强其作品，而不仅仅是实现自动化，是完全可能的。
 
-## 10 大语言模型（LLMs）与生成式人工智能（GenAI）
+## 大语言模型（LLMs）与生成式人工智能（GenAI）
 
 ![](img/88d4660cb765070eb78d07634d6263a6_282_0.png)
 
@@ -5721,55 +6524,55 @@ Claude旨在执行多种自然语言处理任务，包括对话式人工智能�
 
 这可能会使创意表达大众化，让个人无需传统的艺术训练就能创作出高质量的创意作品。
 
-#### 10.6.2.2 人类与机器创造力界限的模糊
+### 人类与机器创造力界限的模糊
 
-随着AI在生成类人内容方面日益熟练，人类创作与AI生成作品之间的区别可能会变得模糊。AI生成的内容已进入数字艺术和设计的主流。*NFT（非同质化代币）*的兴起使得AI生成的艺术品能以数百万美元的价格售出，这进一步复杂化了关于何为真正创造力的讨论（Bommasani et al. 2021）。
+随着AI在生成类人内容方面日益熟练，人类创作与AI生成作品之间的区别可能会变得模糊。AI生成的内容已进入数字艺术和设计的主流。`NFT（非同质化代币）`的兴起使得AI生成的艺术品能以数百万美元的价格售出，这进一步复杂化了关于何为真正创造力的讨论（Bommasani et al. 2021）。
 
-#### 10.6.2.3 作者身份与所有权的挑战
+### 作者身份与所有权的挑战
 
 作者身份和知识产权是AI驱动创造力面临的一个关键问题。如果一台机器生成了一件艺术品或音乐，谁拥有它？当前的法律框架尚未能很好地处理这些复杂性，导致版权法面临新的难题。未来关于AI创造力的讨论，需要在人类与机器协作时，就如何归属作者身份和处理知识产权建立明确的指导方针（Floridi and Cowls 2019）。
 
-### 10.6.3 大语言模型在AI伦理中的作用
+### 大语言模型在AI伦理中的作用
 
-大语言模型在AI领域的蓬勃发展，使其成为AI伦理讨论的焦点，涉及*偏见*、*虚假信息*、*隐私*和*问责制*。
+大语言模型在AI领域的蓬勃发展，使其成为AI伦理讨论的焦点，涉及`偏见`、`虚假信息`、`隐私`和`问责制`。
 
-#### 10.6.3.1 应对大语言模型中的偏见
+#### 应对大语言模型中的偏见
 
-大语言模型在源自互联网来源的大型数据集上进行训练，其训练数据中常常包含了种族、性别、意识形态等方面的偏见。当前的研究和开发正积极致力于通过数据过滤、训练符合伦理的AI以及实施*偏见检测工具*来缓解这些偏见（Metzinger 2022）。然而，完全消除偏见似乎难以实现。未来的研究需要专注于创建更透明、可解释的模型，以进行持续的监控和修正。
+大语言模型在源自互联网来源的大型数据集上进行训练，其训练数据中常常包含了种族、性别、意识形态等方面的偏见。当前的研究和开发正积极致力于通过数据过滤、训练符合伦理的AI以及实施`偏见检测工具`来缓解这些偏见（Metzinger 2022）。然而，完全消除偏见似乎难以实现。未来的研究需要专注于创建更透明、可解释的模型，以进行持续的监控和修正。
 
-#### 10.6.3.2 AI在决策中的应用
+#### AI在决策中的应用
 
 大语言模型越来越多地参与到决策过程中，无论是通过客户服务中的聊天机器人，还是用于评估贷款申请或求职者的算法。这引发了关于问责制的伦理问题。如果大语言模型做出了有偏见或错误的决定，谁应负责？此外，过度依赖这些系统也存在风险，可能导致决策与人类价值观不符。为大语言模型在决策角色中的部署建立伦理准则和监管框架，将是未来的关键一步（Floridi and Cowls 2019）。
 
-#### 10.6.3.3 抵御虚假信息
+#### 抵御虚假信息
 
 大语言模型生成令人信服且连贯文本的能力，可能被恶意用于传播虚假信息和制造假新闻。人们担忧生成模型可能被滥用，制造出与真实内容难以区分的深度伪造品或误导性文章。抵御虚假信息是一个紧迫的伦理问题，需要模型透明度的进步和更强大的检测系统来标记误导性内容（Thoppilan et al. 2021）。
 
-#### 10.6.3.4 隐私
+#### 隐私
 
 大语言模型处理大量敏感个人数据，引发了重大的伦理关切。未来的大语言模型需要采用更严格的数据隐私措施，可能包括采用不依赖于易受数据泄露影响的大型集中式数据集的去中心化训练方法（Metzinger 2022）。
 
-### 10.6.4 前进之路：研究与开发
+### 前进之路：研究与开发
 
 探索模型可解释性、效率、伦理框架和新应用，是塑造大语言模型和生成式AI未来的关键研究与开发方向。
 
-#### 10.6.4.1 模型可解释性与可理解性
+#### 模型可解释性与可理解性
 
-*动态大语言模型*能够生成复杂输出，以改进可解释性和可理解性。当前对大语言模型的研究，除了开发能够在不牺牲性能的前提下为决策过程提供洞察的模型外，也致力于使模型更透明，以便用户理解特定输出的形成过程（Gunning and Aha 2019）。
+`动态大语言模型`能够生成复杂输出，以改进可解释性和可理解性。当前对大语言模型的研究，除了开发能够在不牺牲性能的前提下为决策过程提供洞察的模型外，也致力于使模型更透明，以便用户理解特定输出的形成过程（Gunning and Aha 2019）。
 
-#### 10.6.4.2 能源效率
+#### 能源效率
 
-*训练大语言模型*是资源密集型活动，提高能源效率至关重要。开发高效模型和实施可持续的AI实践是未来研究的主要焦点。这包括优化算法以提高效率、开发更小的专用模型，以及在保持高性能的同时降低计算能力需求（Patterson et al. 2021）。
+`训练大语言模型`是资源密集型活动，提高能源效率至关重要。开发高效模型和实施可持续的AI实践是未来研究的主要焦点。这包括优化算法以提高效率、开发更小的专用模型，以及在保持高性能的同时降低计算能力需求（Patterson et al. 2021）。
 
-图10.9和图10.10展示了GPT-3和GPT-4的能源消耗和碳足迹，以及环境影响缓解策略。它们表明，GPT-4消耗了4560 *兆瓦时（MWh）*的能量，几乎是GPT-3（1287 MWh）的四倍，导致2100吨的碳足迹，而GPT-3为552吨。这加剧了动态模型开发的环境成本。
+图10.9和图10.10展示了GPT-3和GPT-4的能源消耗和碳足迹，以及环境影响缓解策略。它们表明，GPT-4消耗了4560 `兆瓦时（MWh）`的能量，几乎是GPT-3（1287 MWh）的四倍，导致2100吨的碳足迹，而GPT-3为552吨。这加剧了动态模型开发的环境成本。
 
-为了减轻这种影响，有几种策略可以提供显著的减排效果。最有效的解决方案是使用可再生能源，可以将排放量减少40%。这种方法直接针对训练过程中的碳足迹消耗。其他技术包括通过高效算法优化*模型效率*（减少30%）、*数据剪枝*（减少20%）和*模型压缩*（减少25%）。它们简化了流程，减少了计算工作量，同时不牺牲性能。
+为了减轻这种影响，有几种策略可以提供显著的减排效果。最有效的解决方案是使用可再生能源，可以将排放量减少40%。这种方法直接针对训练过程中的碳足迹消耗。其他技术包括通过高效算法优化`模型效率`（减少30%）、`数据剪枝`（减少20%）和`模型压缩`（减少25%）。它们简化了流程，减少了计算工作量，同时不牺牲性能。
 
-## 10.6.4.3 探索新应用
+#### 探索新应用
 
-像*GPT-4*这样的动态模型取得了显著进步，但必须解决其碳足迹问题。因此，可再生能源、算法效率和模型优化是实现持续创新与可持续发展的综合策略。
+像`GPT-4`这样的动态模型取得了显著进步，但必须解决其碳足迹问题。因此，可再生能源、算法效率和模型优化是实现持续创新与可持续发展的综合策略。
 
-大语言模型的快速多功能性意味着新应用不断涌现。医疗保健、教育和娱乐是能够从中受益匪浅的行业。例如，在医疗保健领域，它可用于精准诊断和个性化医疗。在教育领域，它们可以提供量身定制的学习体验；在娱乐领域，它们可以制作*AI生成的电影*、*电子游戏*和*虚拟世界*。其潜力巨大，而研究是开启新机遇不可或缺的一部分（Bommasani等人，2021）。
+大语言模型的快速多功能性意味着新应用不断涌现。医疗保健、教育和娱乐是能够从中受益匪浅的行业。例如，在医疗保健领域，它可用于精准诊断和个性化医疗。在教育领域，它们可以提供量身定制的学习体验；在娱乐领域，它们可以制作`AI生成的电影`、`电子游戏`和`虚拟世界`。其潜力巨大，而研究是开启新机遇不可或缺的一部分（Bommasani等人，2021）。
 
 ## 练习
 
@@ -5792,51 +6595,92 @@ Claude旨在执行多种自然语言处理任务，包括对话式人工智能�
 ### 参考文献
 
 Anthropic (2024). Anthropic官方网站。https://www.anthropic.com。访问于2024年10月28日。
-Bahdanau, D., Cho, K., & Bengio, Y. (2014). 通过联合学习对齐和翻译实现神经机器翻译。arXiv:1409.0473。
-Baidu (2024). 百度AI官方网站。https://ai.baidu.com/。访问于2024年10月28日。
-Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). 论随机鹦鹉的危险：语言模型是否可能过大？载于2021年ACM公平、问责和透明会议论文集（第610–623页）。
-BERT (2024). Google BERT GitHub仓库。https://github.com/google-research/bert。访问于2024年10月28日。
-Blasi, A., Dimakopoulou, A., & Vasilakos, A.V. (2021). 减轻算法偏见：综述。IEEE神经网络与学习系统汇刊。
-Bommasani, R., 等人 (2021) “论基础模型的机遇与风险。” arXiv:2108.07258。
-Brown, T.B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., & Amodei, D. (2020). 语言模型是少样本学习者。arXiv预印本 arXiv:2005.14165。
-Buolamwini, J., & Gebru, T. (2018). 性别阴影：商业性别分类中的交叉性准确性差异。第一届公平、问责和透明会议论文集。
-Carlini, N., Tramer, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K., ... & Song, D. (2021). 从大型语言模型中提取训练数据。arXiv:2012.07805。
-ChatGPT (2024). ChatGPT官方网站。https://chatgpt.com/。访问于2024年10月28日。
-Cho, K., van Merriënboer, B., Gulcehre, C., 等人 (2014). 使用RNN编码器-解码器学习短语表示用于统计机器翻译。arXiv:1406.1078。
-Choi, E., Schuetz, A., Stewart, W.F., & Kuan, P. (2017). 使用循环神经网络早期检测心力衰竭。美国医学信息学协会杂志，24(5)，1000–1005。
-Claude (2024). Claude官方网站。https://claude.ai。访问于2024年10月28日。
-Creswell, A., White, T., Dumoulin, V., 等人 (2018). 生成对抗网络：概述。IEEE信号处理杂志，35(1)，53–65。
-Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2018). BERT：用于语言理解的深度双向Transformer预训练。arXiv:1810.04805。
-Dwork, C. (2008). 差分隐私：结果综述。载于计算模型理论与应用国际会议（第1–19页）。Springer。
-Devlin, J., Chang, M.W., Lee, K., & Toutanova, K. (2019). BERT：用于语言理解的深度双向Transformer预训练。arXiv预印本 arXiv:1810.04805。
-Elgammal, A., Liu, B., Elhoseiny, M., & Mazzone, M. (2017). CAN：创造性对抗网络，通过学习风格并偏离风格规范来生成“艺术”。arXiv:1706.07068。
-Ernie (2024). ERNIE 3.0 Titan官方网站。https://yiyan.baidu.com/。访问于2024年10月28日。
-Floridi, L., & Cowls, J. (2019). AI社会五原则的统一框架。哈佛数据科学评论。第1卷，第1期，2019。
-Ghazvinian, A., Banjade, R., & Gallo, M. (2021). 生成模型在创意写作中的作用：一项关于AI驱动内容创作的研究。人工智能评论，54(4)，1–21。
-Goodfellow等人 (2014). 生成对抗网络。神经信息处理系统进展，27，2672–2680。
-Google (2024). Google PaLM2官方网站。https://ai.google/discover/palm2。访问于2024年10月28日。
-Gunning, D., and Aha, D.W. (2019). “DARPA的可解释人工智能（XAI）计划。” AI杂志，第40卷，第2期，第44–58页。
-He, K., Zhang, X., Ren, S., & Sun, J. (2016). 用于图像识别的深度残差学习。载于IEEE计算机视觉与模式识别会议论文集（第770–778页）。
-Hochreiter, S., & Schmidhuber, J. (1997). 长短期记忆。神经计算，9(8)，1735–1780。
-Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., ... & Irving, G. (2022). 训练计算最优的大语言模型。arXiv:2203.15556。
-Jobin, A., Ienca, M., & Vayena, E. (2019). AI伦理准则的全球图景。自然机器智能，1(9)，389–399。
-Khan, S., Zhang, X., & Yao, J. (2021). 自然语言处理中Transformer模型的全面综述。人工智能研究杂志，70，1–30。
-Kim, Y. (2014). 用于句子分类的卷积神经网络。arXiv:1408.5882。
-Kocijan, J., & Djuric, N. (2020). 微调预训练语言模型：加权方法和训练策略。arXiv:2011.13235。
-Lipton, Z. C. (2018). 模型可解释性的迷思。ACM通讯，61(10)，36–43。
-Liu, Y., & Lapata, M. (2019). 使用预训练语言模型进行文本生成。载于第57届计算语言学协会年会论文集。
-LLaMa (2024) LLaMa官方网站。https://www.llama.com/。访问于2024年10月28日。
-Lu, J., & Tzu, J. (2020). 多模态机器学习：综述与分类。IEEE模式分析与机器智能汇刊，43(2)，486–503。
-Luo, R., 等人 (2022) “BioGPT：用于生物医学文本生成和挖掘的生成式预训练Transformer。” bioRxiv, 2022。
-Luong, M. T., Pham, H., & Manning, C. D. (2015). 基于注意力的神经机器翻译的有效方法。arXiv:1508.04025。
-Marcus, G., & Davis, E. (2020). GPT-3，夸夸其谈者：OpenAI的语言生成器根本不知道自己在说什么。麻省理工科技评论。
-Meta (2024). Meta官方网站。https://www.meta.com/。访问于2024年12月17日。
-Metzinger, T. (2022). “人工智能与机器人伦理，” 斯坦福哲学百科全书，2022。
-OpenAI (2024) OpenAI官方网站。https://openai.com 访问于2024年12月17日。
-Patterson, D., 等人 (2021) “机器学习的碳足迹。” ACM通讯，第64卷，第11期，第56–63页。
-Raffel等人 (2020) “探索统一文本到文本Transformer的迁移学习极限。” 机器学习研究杂志 21, no. 140 (2020): 1–67。
 
-### 参考文献
+Bahdanau, D., Cho, K., & Bengio, Y. (2014). 通过联合学习对齐和翻译实现神经机器翻译。arXiv:1409.0473。
+
+Baidu (2024). 百度AI官方网站。https://ai.baidu.com/。访问于2024年10月28日。
+
+Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). 论随机鹦鹉的危险：语言模型是否可能过大？载于2021年ACM公平、问责和透明会议论文集（第610–623页）。
+
+BERT (2024). Google BERT GitHub仓库。https://github.com/google-research/bert。访问于2024年10月28日。
+
+Blasi, A., Dimakopoulou, A., & Vasilakos, A.V. (2021). 减轻算法偏见：综述。IEEE神经网络与学习系统汇刊。
+
+Bommasani, R., 等人 (2021) “论基础模型的机遇与风险。” arXiv:2108.07258。
+
+Brown, T.B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., & Amodei, D. (2020). 语言模型是少样本学习者。arXiv预印本 arXiv:2005.14165。
+
+Buolamwini, J., & Gebru, T. (2018). 性别阴影：商业性别分类中的交叉性准确性差异。第一届公平、问责和透明会议论文集。
+
+Carlini, N., Tramer, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K., ... & Song, D. (2021). 从大型语言模型中提取训练数据。arXiv:2012.07805。
+
+ChatGPT (2024). ChatGPT官方网站。https://chatgpt.com/。访问于2024年10月28日。
+
+Cho, K., van Merriënboer, B., Gulcehre, C., 等人 (2014). 使用RNN编码器-解码器学习短语表示用于统计机器翻译。arXiv:1406.1078。
+
+Choi, E., Schuetz, A., Stewart, W.F., & Kuan, P. (2017). 使用循环神经网络早期检测心力衰竭。美国医学信息学协会杂志，24(5)，1000–1005。
+
+Claude (2024). Claude官方网站。https://claude.ai。访问于2024年10月28日。
+
+Creswell, A., White, T., Dumoulin, V., 等人 (2018). 生成对抗网络：概述。IEEE信号处理杂志，35(1)，53–65。
+
+Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2018). BERT：用于语言理解的深度双向Transformer预训练。arXiv:1810.04805。
+
+Dwork, C. (2008). 差分隐私：结果综述。载于计算模型理论与应用国际会议（第1–19页）。Springer。
+
+Devlin, J., Chang, M.W., Lee, K., & Toutanova, K. (2019). BERT：用于语言理解的深度双向Transformer预训练。arXiv预印本 arXiv:1810.04805。
+
+Elgammal, A., Liu, B., Elhoseiny, M., & Mazzone, M. (2017). CAN：创造性对抗网络，通过学习风格并偏离风格规范来生成“艺术”。arXiv:1706.07068。
+
+Ernie (2024). ERNIE 3.0 Titan官方网站。https://yiyan.baidu.com/。访问于2024年10月28日。
+
+Floridi, L., & Cowls, J. (2019). AI社会五原则的统一框架。哈佛数据科学评论。第1卷，第1期，2019。
+
+Ghazvinian, A., Banjade, R., & Gallo, M. (2021). 生成模型在创意写作中的作用：一项关于AI驱动内容创作的研究。人工智能评论，54(4)，1–21。
+
+Goodfellow等人 (2014). 生成对抗网络。神经信息处理系统进展，27，2672–2680。
+
+Google (2024). Google PaLM2官方网站。https://ai.google/discover/palm2。访问于2024年10月28日。
+
+Gunning, D., and Aha, D.W. (2019). “DARPA的可解释人工智能（XAI）计划。” AI杂志，第40卷，第2期，第44–58页。
+
+He, K., Zhang, X., Ren, S., & Sun, J. (2016). 用于图像识别的深度残差学习。载于IEEE计算机视觉与模式识别会议论文集（第770–778页）。
+
+Hochreiter, S., & Schmidhuber, J. (1997). 长短期记忆。神经计算，9(8)，1735–1780。
+
+Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., ... & Irving, G. (2022). 训练计算最优的大语言模型。arXiv:2203.15556。
+
+Jobin, A., Ienca, M., & Vayena, E. (2019). AI伦理准则的全球图景。自然机器智能，1(9)，389–399。
+
+Khan, S., Zhang, X., & Yao, J. (2021). 自然语言处理中Transformer模型的全面综述。人工智能研究杂志，70，1–30。
+
+Kim, Y. (2014). 用于句子分类的卷积神经网络。arXiv:1408.5882。
+
+Kocijan, J., & Djuric, N. (2020). 微调预训练语言模型：加权方法和训练策略。arXiv:2011.13235。
+
+Lipton, Z. C. (2018). 模型可解释性的迷思。ACM通讯，61(10)，36–43。
+
+Liu, Y., & Lapata, M. (2019). 使用预训练语言模型进行文本生成。载于第57届计算语言学协会年会论文集。
+
+LLaMa (2024) LLaMa官方网站。https://www.llama.com/。访问于2024年10月28日。
+
+Lu, J., & Tzu, J. (2020). 多模态机器学习：综述与分类。IEEE模式分析与机器智能汇刊，43(2)，486–503。
+
+Luo, R., 等人 (2022) “BioGPT：用于生物医学文本生成和挖掘的生成式预训练Transformer。” bioRxiv, 2022。
+
+Luong, M. T., Pham, H., & Manning, C. D. (2015). 基于注意力的神经机器翻译的有效方法。arXiv:1508.04025。
+
+Marcus, G., & Davis, E. (2020). GPT-3，夸夸其谈者：OpenAI的语言生成器根本不知道自己在说什么。麻省理工科技评论。
+
+Meta (2024). Meta官方网站。https://www.meta.com/。访问于2024年12月17日。
+
+Metzinger, T. (2022). “人工智能与机器人伦理，” 斯坦福哲学百科全书，2022。
+
+OpenAI (2024) OpenAI官方网站。https://openai.com 访问于2024年12月17日。
+
+Patterson, D., 等人 (2021) “机器学习的碳足迹。” ACM通讯，第64卷，第11期，第56–63页。
+
+Raffel等人 (2020) “探索统一文本到文本Transformer的迁移学习极限。” 机器学习研究杂志 21, no. 140 (2020): 1–67。
 
 Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. In Advances in Neural Information Processing Systems (Vol. 30).
 
@@ -5848,23 +6692,27 @@ Zellers, R., Holtzman, A., Rashkin, H., Balandat, M., & Choi, Y. (2019). Defeati
 
 Zhao et al. (2019). Gender bias in coreference resolution: Evaluation and debiasing methods. Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, 1, 15–24.
 
+
+
 Zhang, Y., & Chai, Z. (2020). Exploring the interpretability of BERT: A case study on attention visualization. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics.
 
-## 第二部分
+# 第二部分
+
 自然语言处理工作坊
+
 包含14小时Python实现
 
-## 第11章 工作坊#1：自然语言工具包基础（第1–2小时）
+# 第11章 工作坊#1：自然语言工具包基础（第1–2小时）
 
-### 11.1 简介
+## 11.1 简介
 
 本书第二部分将提供七个Python编程工作坊，介绍每个NLP核心组件如何运作，以及如何与基于Python的NLP工具（包括NLTK、spaCy、BERT和Transformer技术）集成，以构建一个问答聊天机器人。工作坊1将探讨NLP基础知识，包括：
 
-- 1. 概念与安装流程
-- 2. 使用NLTK进行文本处理功能示例
-- 3. Python中的文本分析词汇离散图
-- 4. 文本分析中的分词
-- 5. 文本分析的统计工具
+- 概念与安装流程
+- 使用NLTK进行文本处理功能示例
+- Python中的文本分析词汇离散图
+- 文本分析中的分词
+- 文本分析的统计工具
 
 **注意：** 为确保所有基于NLP的Python工具在所有工作坊中兼容并顺利运行，请查看表11.1所示的需求列表。
 
@@ -5876,11 +6724,11 @@ conda create -n your_virtual_environment_name python=3.11
 
 请确保在开始工作坊前安装以下Python包：
 
-- python（演示版本3.11.9）
-- tensorflow（演示版本2.17.0）
-- nltk（演示版本3.9.1）
+- `python`（演示版本3.11.9）
+- `tensorflow`（演示版本2.17.0）
+- `nltk`（演示版本3.9.1）
 
-### 表11.1 所有NLP工作坊的需求列表
+## 表11.1 所有NLP工作坊的需求列表
 
 ```
 #python 3.11.9 (发布日期：2024年2月4日)，包含所有最新版本
@@ -5918,9 +6766,9 @@ graphviz==0.20.3
 pydot-ng==2.0.0
 ```
 
-如果这些包未安装在PC/笔记本电脑上，请使用 *pip install xxx* 命令。本工作坊中使用的详细需求列表和Python包版本可在NLP GitHub仓库（NLPGitHub 2024）中的requirements.txt文件中找到。
+如果这些包未安装在PC/笔记本电脑上，请使用`pip install xxx`命令。本工作坊中使用的详细需求列表和Python包版本可在NLP GitHub仓库（NLPGitHub 2024）中的`requirements.txt`文件中找到。
 
-### 11.2 什么是自然语言工具包（NLTK）？
+## 11.2 什么是自然语言工具包（NLTK）？
 
 NLTK（Natural Language Toolkit 2024）是最早的基于Python的NLP开发工具之一，由宾夕法尼亚大学计算机与信息科学系的Steven Bird教授和Edward Loper博士发明，并与他们2009年由O'Reilly Media Inc.出版的经典著作《Natural Language Processing with Python》（Bird et al. 2009）一同发布。迄今为止，美国有超过30所大学和25个国家使用NLTK进行NLP相关课程教学。本书被认为是任何希望学习和使用Python实现NLP应用的人的圣经。
 
@@ -5930,13 +6778,13 @@ NLTK提供面向用户的接口，包含超过50个语料库和词汇资源，�
 
 NLTK包含基于统计的文本处理库，涵盖五种基本的NLP使能技术和基础语义推理工具，包括（Albrecht et al. 2020; Antic 2021; Arumugam and Shanmugamani 2018; Hardeniya et al. 2016; Kedia and Rasu 2020; Perkins 2014）：
 
-- 词元分词。
-- 词干提取。
-- 词性标注。
-- 文本分类。
-- 语义分析。
+- 词元分词
+- 词干提取
+- 词性标注
+- 文本分类
+- 语义分析
 
-### 11.3 使用NLTK的简单文本分词示例
+## 11.3 使用NLTK的简单文本分词示例
 
 让我们使用Jupyter Notebook（Jupyter 2024; Wintjen and Vlahutin 2020）查看NLTK文本分词，如下所示：
 
@@ -5967,27 +6815,34 @@ utokens
 ['At', 'every', 'weekend', ',', 'early', 'in', 'the', 'morning', ',', 'I', 'drive', 'my', 'car', 'to', 'the', 'car', 'center', 'for', 'car', 'washing', '.', 'Like', 'clock-work', '.']
 ```
 
-### 11.4 如何安装NLTK？
+## 11.4 如何安装NLTK？
 
-步骤1 安装Python 3.11.9
-步骤2 安装NLTK
+**步骤1** 安装Python 3.11.9
+
+**步骤2** 安装NLTK
+
 2.1 启动CMD或其他命令行工具
-2.2 输入 `pip install nltk`
+
+2.2 输入`pip install nltk`
 
 图11.1显示了NLTK安装过程的屏幕截图。
-步骤3 安装NLTK数据
+
+**步骤3** 安装NLTK数据
+
 一旦NLTK安装到Python中，下载NLTK数据。
+
 3.1 运行Python
+
 3.2 输入以下命令以激活NLTK下载器
 
 - `import nltk`
 - `nltk.download()`
 
-注意：`nltk.downloader()` 将自动调用NLTK下载器，这是一个独立的基于窗口的下载模块，供用户将四个NLP数据库下载到他们的Python机器中。它们包括（1）集合库，（2）语料库，（3）模块，和（4）其他NLP包。图11.2、11.3和11.4显示了用于集合、语料库和NLTK模型安装的NLTK下载器的屏幕截图。
+注意：`nltk.downloader()`将自动调用NLTK下载器，这是一个独立的基于窗口的下载模块，供用户将四个NLP数据库下载到他们的Python机器中。它们包括（1）集合库，（2）语料库，（3）模块，和（4）其他NLP包。图11.2、11.3和11.4显示了用于集合、语料库和NLTK模型安装的NLTK下载器的屏幕截图。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_294_0.png)
 
-### 11.5 为什么使用Python进行NLP？
+## 11.5 为什么使用Python进行NLP？
 
 ![](img/88d4660cb765070eb78d07634d6263a6_295_0.png)
 
@@ -6003,9 +6858,9 @@ utokens
 
 自2000年以来，Python工具包和包在数据科学、AI和NLP软件开发领域超越了C、C++、Java（Albrecht et al. 2020; Kedia and Rasu 2020）。有几个原因推动了这一变化，因为：
 
-- 1. 它是一种通用语言，不像Java和JavaScript等其他语言专门为Web应用和网站开发而设计。
-- 2. 与C和C++相比，它更容易学习且用户友好，尤其对于非计算机科学专业的学生和科学家。
-- 3. 其列表和列表处理数据类型为NLP建模和文本分析提供了理想的环境。
+- 它是一种通用语言，不像Java和JavaScript等其他语言专门为Web应用和网站开发而设计。
+- 与C和C++相比，它更容易学习且用户友好，尤其对于非计算机科学专业的学生和科学家。
+- 其列表和列表处理数据类型为NLP建模和文本分析提供了理想的环境。
 
 一个Python程序执行分词任务来处理文本，如下所示：
 
@@ -6048,10 +6903,11 @@ The literature alice.txt contains 29465 words
 ```
 
 本次研讨会从古登堡计划（Gutenberg 2024）中提取了四部著名文学作品：
-1.  刘易斯·卡罗尔（1832–1898）所著的*《爱丽丝梦游仙境》*（alice.txt）
-2.  路易莎·梅·奥尔科特（1832–1888）所著的*《小妇人》*（little_women.txt）
-3.  赫尔曼·梅尔维尔（1819–1891）所著的*《白鲸记》*（moby_dick.txt）
-4.  阿瑟·柯南·道尔爵士（1859–1930）所著的*《福尔摩斯探案集》*（Adventures_Holmes.txt）
+
+1. 刘易斯·卡罗尔（1832–1898）所著的*《爱丽丝梦游仙境》*（`alice.txt`）
+2. 路易莎·梅·奥尔科特（1832–1888）所著的*《小妇人》*（`little_women.txt`）
+3. 赫尔曼·梅尔维尔（1819–1891）所著的*《白鲸记》*（`moby_dick.txt`）
+4. 阿瑟·柯南·道尔爵士（1859–1930）所著的*《福尔摩斯探案集》*（`Adventures_Holmes.txt`）
 
 ```
 cwords('Adventures_Holmes.txt')
@@ -6061,9 +6917,10 @@ The literature Adventures_Holmes.txt contains 107411 words.
 ## 11.6 使用NLTK进行NLP基础文本处理
 
 NLTK是用于学习和实践自然语言处理（NLP）基础文本处理的Python工具和方法。它们包括：
--   将文本处理为单词列表。
--   文本处理的统计分析。
--   简单的文本分析。
+
+- 将文本处理为单词列表
+- 文本处理的统计分析
+- 简单的文本分析
 
 NLTK提供了9种不同类型的文本文档，涵盖经典文学、圣经文本、著名公开演讲、新闻以及带有个人语料库的文章，用于文本处理。让我们开始加载这些文本文档。
 
@@ -6092,13 +6949,21 @@ texts()
 ```
 
 text1: Moby Dick by Herman Melville 1851
+
 text2: Sense and Sensibility by Jane Austen 1811
+
 text3: The Book of Genesis
+
 text4: Inaugural Address Corpus
+
 text5: Chat Corpus
+
 text6: Monty Python and the Holy Grail
+
 text7: Wall Street Journal
+
 text8: Personals Corpus
+
 text9: The Man Who Was Thursday by G. K. Chesterton 1908
 
 ```
@@ -6123,7 +6988,7 @@ tholmes=nltk.text.Text(wtokens)
 
 ## 11.7 使用NLTK进行简单文本分析
 
-文本分析用于研究特定单词或短语在文本文档（如文学作品或公开演讲）中的出现情况。NLTK有一个与普通搜索功能不同的“concordance()”函数。它不仅指示出现位置，还揭示相邻的单词和短语。让我们尝试使用《福尔摩斯探案集》（Doyle 2019）中的文本示例。
+文本分析用于研究特定单词或短语在文本文档（如文学作品或公开演讲）中的出现情况。NLTK有一个与普通搜索功能不同的`concordance()`函数。它不仅指示出现位置，还揭示相邻的单词和短语。让我们尝试使用《福尔摩斯探案集》（Doyle 2019）中的文本示例。
 
 ```
 # Check concordance of word "Sherlock "
@@ -6131,33 +6996,50 @@ tholmes.concordance("Sherlock")
 ```
 
 Displaying 25 of 98 matches:
+
 The Adventures of Sherlock Holmes by Arthur Conan Doyle Conte
+
 es I. A SCANDAL IN BOHEMIA I. To Sherlock Holmes she is always _the_
+
 woman.
+
 ust such as I had pictured it from Sherlock Holmes ' succinct description , bu
+
 ssing said : " Good-night , Mister Sherlock Holmes ." There were several peopl
+
 lly got it ! " he cried , grasping Sherlock Holmes by either shoulder and look
+
 stepped from the brougham . " Mr . Sherlock Holmes , I believe ? " said she .
+
 ss for the Continent ." " What ! " Sherlock Holmes staggered back , white with
+
 , the letter was superscribed to " Sherlock Holmes , Esq . To be left till cal
+
 nd ran in this way : " MY DEAR MR. SHERLOCK HOLMES , —You really did it
+
 very w
+
 of interest to the celebrated Mr. Sherlock Holmes . Then I , rather imprudent
+
 possess ; and I remain , dear Mr. Sherlock Holmes , " Very truly yours . " IR
-ia , and how the best plans of Mr. Sherlock Holmes were beaten by a woman ' s
-I had called upon my friend , Mr. Sherlock Holmes , one day in the autumn of
-and discontent upon his features . Sherlock Holmes ' quick eye took in my occu
-t as I have been telling you , Mr. Sherlock Holmes , " said Jabez Wilson , mop
-e of this obliging youth ? " asked Sherlock Holmes . " His name is Vincent Spa
-IS DISSOLVED . October 9 , 1890 ." Sherlock Holmes and I surveyed this curt an
-d client carried on his business . Sherlock Holmes stopped in front of it with
-own stupidity in my dealings with Sherlock Holmes . Here I had heard what he
-" " I think you will find , " said Sherlock Holmes , " that you will play for
-and I will follow in the second ." Sherlock Holmes was not very communicative
-jump , and I ' ll swing for it ! " Sherlock Holmes had sprung out and seized t
-IDENTITY " My dear fellow , " said Sherlock Holmes as we sat on either side of
-ant-man behind a tiny pilot boat . Sherlock Holmes welcomed her with the easy
-nsult me in such a hurry ? " asked Sherlock Holmes , with his finger-tips toge
+
+
+
+ia, and how the best plans of Mr. Sherlock Holmes were beaten by a woman's
+
+I had called upon my friend, Mr. Sherlock Holmes, one day in the autumn of
+and discontent upon his features. Sherlock Holmes' quick eye took in my occu
+t as I have been telling you, Mr. Sherlock Holmes, " said Jabez Wilson, mop
+e of this obliging youth?" asked Sherlock Holmes. " His name is Vincent Spa
+IS DISSOLVED. October 9, 1890." Sherlock Holmes and I surveyed this curt an
+d client carried on his business. Sherlock Holmes stopped in front of it with
+own stupidity in my dealings with Sherlock Holmes. Here I had heard what he
+" " I think you will find, " said Sherlock Holmes, " that you will play for
+and I will follow in the second." Sherlock Holmes was not very communicative
+jump, and I'll swing for it!" Sherlock Holmes had sprung out and seized t
+IDENTITY " My dear fellow, " said Sherlock Holmes as we sat on either side of
+ant-man behind a tiny pilot boat. Sherlock Holmes welcomed her with the easy
+nsult me in such a hurry?" asked Sherlock Holmes, with his finger-tips toge
 
 上述示例显示了所有*Sherlock*的出现情况，表明*Sherlock*是文本文档中与姓氏*Holmes*相关联的一个特殊单词。
 
@@ -6169,15 +7051,16 @@ tholmes.concordance("extreme")
 ```
 
 Displaying 9 of 9 matches:
-may trust with a matter of the most extreme importance . If not , I should much
-ng red head , and the expression of extreme chagrin and discontent upon his fea
-ternately asserted itself , and his extreme exactness and astuteness represente
-e swing of his nature took him from extreme languor to devouring energy ; and ,
-olice reports realism pushed to its extreme limits , and yet the result is , it
-of an English provincial town . His extreme love of solitude in England suggest
-ion , and that in his haste and the extreme darkness he missed his path and wal
-for my coming at midnight , and his extreme anxiety lest I should tell anyone o
-like one who has been driven to the extreme limits of his reason . Then , sudd
+
+may trust with a matter of the most extreme importance. If not, I should much
+ng red head, and the expression of extreme chagrin and discontent upon his fea
+ternately asserted itself, and his extreme exactness and astuteness represente
+e swing of his nature took him from extreme languor to devouring energy; and,
+olice reports realism pushed to its extreme limits, and yet the result is, it
+of an English provincial town. His extreme love of solitude in England suggest
+ion, and that in his haste and the extreme darkness he missed his path and wal
+for my coming at midnight, and his extreme anxiety lest I should tell anyone o
+like one who has been driven to the extreme limits of his reason. Then, sudd
 
 语境分析技术是学习语法、单词或短语的方法，称为英语用法，也称为通过示例学习。在这个例子中，我们学习了如何在各种情况和场景中使用单词*extreme*。
 
@@ -6191,9 +7074,9 @@ dense gathering
 text2.concordance("extreme")
 
 Displaying 4 of 4 matches:
-n another day or two perhaps ; this extreme mildness can hardly last longer --
-ng her that he was kept away by the extreme affection for herself , which he co
-of his brother , and lamenting the extreme GAUCHERIE which he really believed
+n another day or two perhaps; this extreme mildness can hardly last longer --
+ng her that he was kept away by the extreme affection for herself, which he co
+of his brother, and lamenting the extreme GAUCHERIE which he really believed
 y which had been leading her to the extreme of languid indolence and selfish re
 ```
 
@@ -6212,8 +7095,8 @@ text4.concordance ("extreme")
 
 Displaying 3 of 3 matches:
 vigilance no Administration by any extreme of wickedness or folly can very ser
-ent , and communication between the extreme limits of the country made easier t
-the politics of petty bickering and extreme partisanship they plainly deplore .
+ent, and communication between the extreme limits of the country made easier t
+the politics of petty bickering and extreme partisanship they plainly deplore.
 ```
 
 ```
@@ -6227,7 +7110,8 @@ length knowledge science portion quarter narrowest requisite member
 这表明*extreme*的用法因作者和文本类型而异，例如，它在*《福尔摩斯探案集》*中的风格与简·奥斯汀（1775–1817）的*《理智与情感》*中的用法不同，后者更为生动，但在*《就职演说语料库》*中则具有标准且固定的用法。
 
 *common_contexts()*方法用于检查两个或多个单词共享的语境。*《福尔摩斯探案集》*用于检查两个单词*extreme*和*huge*的共同语境。
-首先，从对象*tholmes*调用common_contexts()函数。
+
+首先，从对象*tholmes*调用`common_contexts()`函数。
 
 ```
 [23]
@@ -6237,6 +7121,7 @@ No common contexts were found
 ```
 
 这意味着在分析*《福尔摩斯探案集》*中的*extreme*和*huge*后，未找到共同的语境含义。
+
 调用这两个单词的*concordance()*函数，并对照提取的模式进行检查，如下所示：
 
 ```
@@ -6244,15 +7129,15 @@ No common contexts were found
 # Check concordance word "extreme" in tholmes
 tholmes.concordance("extreme")
 Displaying 9 of 9 matches:
-may trust with a matter of the most extreme importance . If not , I should much
-ng red head , and the expression of extreme chagrin and discontent upon his fea
-ternately asserted itself , and his extreme exactness and astuteness represente
-e swing of his nature took him from extreme languor to devouring energy ; and ,
-olice reports realism pushed to its extreme limits , and yet the result is , it
-of an English provincial town . His extreme love of solitude in England suggest
-ion , and that in his haste and the extreme darkness he missed his path and wal
-for my coming at midnight , and his extreme anxiety lest I should tell anyone o
-like one who has been driven to the extreme limits of his reason . Then , sudd
+may trust with a matter of the most extreme importance. If not, I should much
+ng red head, and the expression of extreme chagrin and discontent upon his fea
+ternately asserted itself, and his extreme exactness and astuteness represente
+e swing of his nature took him from extreme languor to devouring energy; and,
+olice reports realism pushed to its extreme limits, and yet the result is, it
+of an English provincial town. His extreme love of solitude in England suggest
+ion, and that in his haste and the extreme darkness he missed his path and wal
+for my coming at midnight, and his extreme anxiety lest I should tell anyone o
+like one who has been driven to the extreme limits of his reason. Then, sudd
 ```
 
 ```
@@ -6262,35 +7147,46 @@ tholmes.concordance("huge")
 ```
 
 显示 11 个匹配项中的 11 个：
+
 他用了一大撮鼻烟来提神。“请继续，”他打开第三扇门后，进入一个巨大的地窖或酒窖，里面堆满了铅。一切都会好起来的。有一个巨大的错误，可能需要一些时间……一个小的、像办公室一样的房间，桌上放着一本巨大的账簿，还有一部电话……突然猛地打开，一个巨大的人影出现在门口，用他巨大的棕色双手把它弯成了弧形。“记住，你必须……”格里姆斯比·罗伊洛特驾车经过，他巨大的身影在小路旁若隐若现……我无精打采地躺在一边，看着信封上巨大的纹章和字母组合，”我懊恼地指着角落里一个巨大的包裹说。“我不得不……下垂的下巴，黑色的口鼻，巨大的突出的骨头。它慢慢地走着，匆匆跟在我们身后。那是只巨大的、饿坏了的野兽，它的黑色口鼻……
 
 ![](img/88d4660cb765070eb78d07634d6263a6_302_0.png)
 
 +   你能看出这在以下方面有多重要吗？
+
 1. 自然语言处理？
+
 2. 英语使用和技术写作？
 
 ![](img/88d4660cb765070eb78d07634d6263a6_302_1.png)
 
 +   **研讨会 1.1 使用 NLTK 进行简单文本处理**
-1. 尝试使用 concordance()、similar() 和 common_contexts() 函数来查找另外两个常用词的用法。
-2. 比较它们在四个来源中的用法：*《白鲸记》*、*《理智与情感》*、*《就职演说语料库》* 和 *《华尔街日报》*。
+
+1. 尝试使用`concordance()`、`similar()`和`common_contexts()`函数来查找另外两个常用词的用法。
+
+2. 比较它们在四个来源中的用法：*《白鲸记》*、*《理智与情感》*、*《就职演说语料库》*和*《华尔街日报》*。
+
 3. 是否存在任何模式？
+
 4. 它们在英语使用方面有何不同？
 
 ## 11.8 使用词汇离散图进行文本分析
 
 在上一个研讨会中，我们学习了文本分析以研究词模式和常见上下文。
-Python NLTK 中的 *离散图* 用于识别整个文档中关键词的出现频率。
+
+Python NLTK 中的*离散图*用于识别整个文档中关键词的出现频率。
 
 ### 11.8.1 什么是词汇离散图？
 
-*离散度* 是基础统计中每个点偏离平均值的量化。
-NLTK *离散图* 生成一个显示单词在文本中分布情况的图表。*词汇离散度* 用于指示语料库（文本文档）中出现的单词（词符）的同质性，通过 NLTK 中的 dispersion_plot() 实现。
+*离散度*是基础统计中每个点偏离平均值的量化。
 
-首先，让我们使用 NLTK book 对象调用函数 *dispersion_plot*()。
+NLTK*离散图*生成一个显示单词在文本中分布情况的图表。*词汇离散度*用于指示语料库（文本文档）中出现的单词（词符）的同质性，通过 NLTK 中的`dispersion_plot()`实现。
+
+首先，让我们使用 NLTK book 对象调用函数*dispersion_plot*()。
+
 注意：此函数之前需要安装 pylab。
-以下示例使用 text1 来验证 *dispersion_plot*() 的基本信息。
+
+以下示例使用`text1`来验证*dispersion_plot*()的基本信息。
 
 ```
 [26] text1.dispersion_plot?
@@ -6307,12 +7203,16 @@ Type: method
 
 ### 11.8.2 使用《理智与情感》进行上下文词汇离散图分析
 
-在文学作品中，积极词汇（如 *good*、*happy* 和 *strong*）与消极词汇（如 *bad*、*sad* 或 *weak*）是否存在任何词汇模式？
+在文学作品中，积极词汇（如*good*、*happy*和*strong*）与消极词汇（如*bad*、*sad*或*weak*）是否存在任何词汇模式？
 
 > 研讨会 1.2 使用《理智与情感》进行上下文词汇离散图分析
-使用 dispersion_plot 绘制来自 *《理智与情感》* 的 *词汇离散图* 关键词：*good*、*happy*、*strong*、*bad*、*sad* 和 *weak*。
+
+使用`dispersion_plot`绘制来自*《理智与情感》*的*词汇离散图*关键词：*good*、*happy*、*strong*、*bad*、*sad*和*weak*。
+
 1. 研究积极关键词和消极关键词之间的任何词汇模式。
-2. 对照 *《白鲸记》* 检查这些模式，看看这种模式是否出现并解释原因。
+
+2. 对照*《白鲸记》*检查这些模式，看看这种模式是否出现并解释原因。
+
 3. 选择另外两个情感关键词，看看这种模式是否仍然有效。
 
 ```
@@ -6324,11 +7224,14 @@ Type: method
 
 ### 11.8.3 使用《就职演说语料库》进行随时间变化的词汇离散图分析
 
-词汇使用分析书面英语中单词模式随时间的变化。过去 220 年美国总统发表的 *《就职演说语料库》* 是 NLTK book 库中的一个文本文档，用于研究本次研讨会中关键词 *war*、*peace*、*freedom* 和 *united* 的词汇离散图模式变化。
+词汇使用分析书面英语中单词模式随时间的变化。过去 220 年美国总统发表的*《就职演说语料库》*是 NLTK book 库中的一个文本文档，用于研究本次研讨会中关键词*war*、*peace*、*freedom*和*united*的词汇离散图模式变化。
 
 +   研讨会 1.3 使用《就职演说语料库》进行随时间变化的词汇离散图分析
-1. 使用 dispersion_plot 调用 *《就职演说语料库》* 的词汇离散图。
-2. 研究并解释关键词 *America*、*citizens*、*democracy*、*freedom*、*war*、*peace*、*equal*、*united* 的词汇模式变化。
+
+1. 使用`dispersion_plot`调用*《就职演说语料库》*的词汇离散图。
+
+2. 研究并解释关键词*America*、*citizens*、*democracy*、*freedom*、*war*、*peace*、*equal*、*united*的词汇模式变化。
+
 3. 选择任意两个有意义的关键词，检查其词汇模式变化。
 
 ```
@@ -6341,15 +7244,15 @@ text4.dispersion_plot(["America" ,"citizens" ,"democracy", "freedom", "war", "pe
 
 ### 11.9.1 自然语言处理中的分词是什么？
 
-一个 *词符* 可以是单词、单词的一部分、字符、数字、标点符号或符号。它是一个主要组成部分，也是一项复杂的自然语言处理任务，因为每种语言都有自己的语法结构来生成语法和句法规则。
+一个*词符*可以是单词、单词的一部分、字符、数字、标点符号或符号。它是一个主要组成部分，也是一项复杂的自然语言处理任务，因为每种语言都有自己的语法结构来生成语法和句法规则。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_305_0.png)
 
 图 11.5 示例话语 "Jane lent $100 to Peter early this morning" 的分词示例
 
-分词是自然语言处理的一个过程，它将文本、文档或语音中的句子/话语分割成称为 *词符* 的块。通过使用分词，可以形成文档或语料库的词汇表。句子/话语 *Jane lent $100 to Peter early this morning* 的分词如图 11.5 所示。
+分词是自然语言处理的一个过程，它将文本、文档或语音中的句子/话语分割成称为*词符*的块。通过使用分词，可以形成文档或语料库的词汇表。句子/话语*Jane lent $100 to Peter early this morning*的分词如图 11.5 所示。
 
-NLTK 提供了使用 *tokenize()* 函数对任何文本字符串进行分词的灵活性，如下所示：
+NLTK 提供了使用`tokenize()`函数对任何文本字符串进行分词的灵活性，如下所示：
 
 ```
 [29]
@@ -6362,97 +7265,111 @@ wtokens
 
 ### 11.9.2 Tokenize() 与 Split() 的区别
 
-Python 提供了 *split()* 函数，如第 11.1 节所述，用于将文本句子分割成单词。让我们看看它与 Tokenize() 函数的工作方式有何不同。
+Python 提供了`split()`函数，如第 11.1 节所述，用于将文本句子分割成单词。让我们看看它与`Tokenize()`函数的工作方式有何不同。
 
-```
-[30]
-# 使用 split() 执行单词分词
+
+
+# 使用 `split()` 执行单词分词
+
+```python
 words = utt3.split()
 words
 ['Jane', 'lent', '$100', 'to', 'Peter', 'early', 'this', 'morning.']
 ```
 
-![](img/88d4660cb765070eb78d07634d6263a6_305_1.png)
+![分词结果对比](img/88d4660cb765070eb78d07634d6263a6_305_1.png)
 
-为什么它们不同？
-这在以下方面有多重要？
+为什么它们不同？这在以下方面有多重要？
+
 1. 自然语言处理？
 2. 含义？
 
-![](img/88d4660cb765070eb78d07634d6263a6_306_0.png)
+![分词差异示意](img/88d4660cb765070eb78d07634d6263a6_306_0.png)
 
-### 研讨会 1.4 使用 NLTK 对《福尔摩斯历险记》进行分词
+## 研讨会 1.4 使用 NLTK 对《福尔摩斯历险记》进行分词
 
-+   1. 读取 Adventures_Holmes.txt 文本文件。
-2. 将内容保存到字符串对象 "holmes_doc" 中。
-3. 使用 split() 将其切割成列表对象 "holmes"。
+1. 读取 `Adventures_Holmes.txt` 文本文件。
+2. 将内容保存到字符串对象 `holmes_doc` 中。
+3. 使用 `split()` 将其切割成列表对象 `holmes`。
 4. 计算文档中的总词数。
-5. 使用 NLTK tokenize() 函数对文档进行分词。
+5. 使用 NLTK `tokenize()` 函数对文档进行分词。
 6. 计算总词符数。
 7. 比较这两个数字。
+
 （文件打开部分已提供以供开始。）
 
-```
 ### 研讨会 1.4 解答
+
+```python
 with open('Adventures_Holmes.txt', encoding='utf-8') as f_lit:
     dholmes = f_lit.read()
     # 计算文学作品中的单词数量
 ...
 ```
 
-![](img/88d4660cb765070eb78d07634d6263a6_306_1.png)
+![NLTK 分词结果](img/88d4660cb765070eb78d07634d6263a6_306_1.png)
 
-NLTK 提供了一种简单的方法，使用 NLTK 包中的 len() 来计算文本文档中的总词符数。
-尝试 len(tholmes) 会注意到：
+NLTK 提供了一种简单的方法，使用 NLTK 包中的 `len()` 来计算文本文档中的总词符数。
 
-```
+尝试 `len(tholmes)` 会注意到：
+
+```python
 len(tholmes)
 128367
 ```
 
-### 11.9.3 计算不同词符
+## 11.9.3 计算不同词符
 
 文本分析是研究文本文档中出现的不同单词或词汇。
-当文本文档被分词为词符对象时，Python 可以使用 Set() 方法轻松地将它们分组为一组不同的对象。
-Python 中的 Set() 用于从具有重复实例的对象列表中提取任何类型的不同对象。
-尝试以下使用 *《福尔摩斯历险记》* 的操作会注意到：
 
-```
+当文本文档被分词为词符对象时，Python 可以使用 `Set()` 方法轻松地将它们分组为一组不同的对象。
+
+Python 中的 `Set()` 用于从具有重复实例的对象列表中提取任何类型的不同对象。
+
+尝试以下使用《福尔摩斯历险记》的操作会注意到：
+
+```python
 tholmes?
 ```
 
+```text
 Type: Text
 String form: <Text: The Adventures of Sherlock Holmes by Arthur Conan…>
 Length: 128367
 File: d:\anaconda3\envs\py311nlp\lib\site-packages\nltk\text.py
 Docstring:
 A wrapper around a sequence of simple (string) tokens, which is intended to support initial exploration of texts (via the interactive console). Its methods perform a variety of analyses on the text's contexts (e.g., counting, concordancing, collocation discovery), and display the results. If you wish to write a program which makes use of these analyses, then you should bypass the "Text" class, and use the appropriate analysis function or class directly instead.
+
 A "Text" is typically initialized from a given document or corpus. E.g.:
+
 >>> import nltk.corpus
 >>> from nltk.text import Text
 >>> moby = Text(nltk.corpus.gutenberg.words('melville-moby_dick.txt'))
+
 Init docstring:
 Create a Text object.
+
 :param tokens: The source text.
 :type tokens: sequence of str
-
 ```
+
+```python
 [34] set(tholmes)
 {'madness', 'thirty-nine', 'inches', 'fuss', 'dense', 'exchange', 'swim', 'alive.', 'geese.', 'straw', 'whipcord', 'ill-kempt', 'ungrateful', 'law', 'distorted', 'chemical', 'autumn', 'landscape', 'discontent', 'Atkinson', 'acts', 'snakish', 'start', 'words.', 'brothers', 'handle', 'green-room', 'ruffians', 's—your', 'trip', 'briefly', 'ladies.', 'tragedy', 'Spaulding', 'tailing', 'bearded', 'when', ...}
 ```
 
-```
+```python
 [35] len(set(tholmes))
 10047
 ```
 
-![](img/88d4660cb765070eb78d07634d6263a6_307_0.png)
+![不同词符统计](img/88d4660cb765070eb78d07634d6263a6_307_0.png)
 
-此示例显示 *《福尔摩斯历险记》* 包含 128,366 个词符（即单词和标点符号），以及 10,048 个不同的词符或词类。尝试其他文学作品，看看可以从这些伟大的文学作品中学到哪些词汇。
+此示例显示《福尔摩斯历险记》包含 128,366 个词符（即单词和标点符号），以及 10,048 个不同的词符或词类。尝试其他文学作品，看看可以从这些伟大的文学作品中学到哪些词汇。
 
-以下示例展示了如何使用 sorted() 函数对不同的词符进行排序。
+以下示例展示了如何使用 `sorted()` 函数对不同的词符进行排序。
 
-```
+```python
 [36] sorted(set(tholmes))
 ```
 
@@ -6462,72 +7379,72 @@ Create a Text object.
 
 词元使用频率，也称为*词汇多样性*，是指将词元总数除以词元类型总数，如下所示：
 
-```
+```python
 len(text1) / len(set(text1))
 13.502044830977896
 ```
 
-```
+```python
 len(text2) / len(set(text2))
 20.719449729255086
 ```
 
-```
+```python
 len(text3)/len(set(text3))
 16.050197203298673
 ```
 
-```
+```python
 len(text4)/len(set(text4))
 15.251970074812968
 ```
 
-上述Python代码分析了四部文学作品的词元使用频率：*《白鲸记》*、*《理智与情感》*、*《创世纪》*和*《就职演说语料库》*。其使用频率范围在13.5到20.7之间。这意味着什么？
+上述 Python 代码分析了四部文学作品的词元使用频率：《白鲸记》、《理智与情感》、《创世纪》和《就职演说语料库》。其使用频率范围在 13.5 到 20.7 之间。这意味着什么？
 
 ### 11.9.4.2 词汇使用频率
 
-英语中有许多常用词。以下示例展示了上述文学作品中*the*一词的使用频率模式。
+英语中有许多常用词。以下示例展示了上述文学作品中 `the` 一词的使用频率模式。
 
-```
+```python
 text1.count('the')
 13721
 ```
 
-```
+```python
 text1.count('the')/len(text1)*100
 5.260736372733581
 ```
 
-```
+```python
 text2.count('the')/len(text2)*100
 2.7271571452788606
 ```
 
-```
+```python
 text3.count('the')/len(text3)*100
 5.386024483960325
 ```
 
-```
+```python
 text4.count('the')/len(text4)*100
 6.2491416014283745
 ```
 
-1.  从这些文学作品中发现了什么模式吗？
-2.  使用其他词汇*of*、*a*、*I*来研究是否存在其他模式。
+1. 从这些文学作品中发现了什么模式吗？
+2. 使用其他词汇 `of`、`a`、`I` 来研究是否存在其他模式。
 
-## 11.10 NLTK中的基础统计工具
+## 11.10 NLTK 中的基础统计工具
 
-### 11.10.1 频率分布——FreqDist()
+### 11.10.1 频率分布——`FreqDist()`
 
-文本分析是NLTK的一个工具，可以对字符串或文本文档进行分词。频率分布——*FreqDist()*是NLTK中一个内置的初始方法，用于分析文本文档中每个词元类型的频率分布。以*《就职演说语料库》*为例来展示其工作原理。
+文本分析是 NLTK 的一个工具，可以对字符串或文本文档进行分词。频率分布——`FreqDist()` 是 NLTK 中一个内置的初始方法，用于分析文本文档中每个词元类型的频率分布。以《就职演说语料库》为例来展示其工作原理。
 
-```
+```python
 text4
 <Text: Inaugural Address Corpus>
 ```
 
-```
+```python
 FreqDist?
 Init signature: FreqDist(samples=None)
 Docstring:
@@ -6535,47 +7452,48 @@ A frequency distribution for the outcomes of an experiment. A frequency distribu
 ...
 ```
 
-```
+```python
 fd4 = FreqDist(text4)
 ```
 
-```
+```python
 fd4
 FreqDist({'the': 9555, ',': 7275, 'of': 7169, 'and': 5226, '.': 5011, 'to': 4477, 'in': 2604, 'a': 2229, 'our': 2062, 'that': 1769, ...})
 ```
 
-#### 11.10.1.1 FreqDist()作为字典对象
+#### 11.10.1.1 `FreqDist()` 作为字典对象
 
-值得注意的是，*FreqDist()*将返回*字典*对象中的*键值*对，以反映存储*词元类型*名称的*键*和文本中对应出现频率的*值*。由于*FreqDist()*返回一个*字典*对象，可以使用*keys()*来返回所有*词元类型*的列表，如下所示。
+值得注意的是，`FreqDist()` 将返回*字典*对象中的*键值*对，以反映存储*词元类型*名称的*键*和文本中对应出现频率的*值*。由于 `FreqDist()` 返回一个*字典*对象，可以使用 `keys()` 来返回所有*词元类型*的列表，如下所示。
 
-```
+```python
 token4 = fd4.keys()
 token4
 dict_keys(['Fellow', '-', 'Citizens', 'of', 'the', 'Senate', 'and', 'House', 'Representatives', ':', 'Among', 'vicissitudes', 'incident', 'to', 'life', 'no', 'event', 'could', 'have', 'filled', 'me', 'with', 'greater', 'anxieties', 'than', 'that', 'which', 'notification', 'was', 'transmitted', 'by', 'your', 'order', ',', 'received', 'on', '14th', 'day', 'present', 'month', '.', 'On', 'one', 'hand', 'I', 'summoned', 'my', 'Country', 'whose', 'voice', 'can', 'never', 'hear', 'but', 'veneration', 'love', 'from', 'a', 'retreat', 'had', 'chosen', 'fondest', 'predilection', 'in', 'flattering', 'hopes', 'an', 'immutable', 'decision', 'as', 'asylum', 'declining', 'years', '--', 'rendered', 'every', 'more', 'necessary', 'well', 'dear', 'addition', 'habit', 'inclination', 'frequent', 'interruptions', 'health', 'gradual', 'waste', 'committed', 'it', 'time', 'other', 'magnitude', 'difficulty', 'trust', 'country', 'called', 'being', 'sufficient', 'awaken', 'wisest', 'most', 'experienced', 'her', ...])
 ```
 
-#### 11.10.1.2 访问任何词元类型的FreqDist
+#### 11.10.1.2 访问任何词元类型的 `FreqDist`
 
-使用列表项访问方法来获取任何词元类型的频率分布。词元类型*the*的FD值如下所示。
+使用列表项访问方法来获取任何词元类型的频率分布。词元类型 `the` 的 FD 值如下所示。
 
-```
+```python
 fd4['the']
 9555
 ```
 
-1.  在任何文本文档中，最常见的五种词元类型（不包括标点）是什么？
-2.  使用FreqDist()进行验证。
+1. 在任何文本文档中，最常见的五种词元类型（不包括标点）是什么？
+2. 使用 `FreqDist()` 进行验证。
 
-#### 11.10.1.3 NLTK中的频率分布图
+#### 11.10.1.3 NLTK 中的频率分布图
 
-NLTK是一个有用的工具，可以使用plot()函数配合FreqDist()方法来研究任何文档中频率最高的词元类型。FreqDist.plot()也可以绘制文本文档中使用频率最高的前XX个词元类型。
-使用fd3来研究*FreqDist.plot()*文档，使用*fd3.plot()*。
+NLTK 是一个有用的工具，可以使用 `plot()` 函数配合 `FreqDist()` 方法来研究任何文档中频率最高的词元类型。`FreqDist.plot()` 也可以绘制文本文档中使用频率最高的前 XX 个词元类型。
 
-绘制*《创世纪》*中使用频率最高的30个词元类型（非累积模式）。
+使用 `fd3` 来研究 `FreqDist.plot()` 文档，使用 `fd3.plot()`。
+
+绘制《创世纪》中使用频率最高的 30 个词元类型（非累积模式）。
 
 ## 11.11 使用*累积*模式进行相同绘图
 
-```
+```python
 fd4.plot?
 Signature:
 fd4.plot(
@@ -6598,34 +7516,37 @@ Additional
 ...
 ```
 
-```
+```python
 fd4.plot(30, cumulative=False)
 ```
 
-```
+```python
 fd4.plot(30, cumulative=True)
 ```
 
 ### 研讨会 1.5 经典文学作品的频率分布分析
 
-1.  *《创世纪》*中最常用的五种词元类型是什么（忽略标点）？
-2.  其他伟大的文学作品是否也是如此？
-3.  针对 (1) *《白鲸记》*、(2) *《理智与情感》* 和 (3) *《就职演说语料库》* 进行验证，看看它们是否具有相同的模式。为什么是或为什么不是？
-4.  为什么研究常用词元类型在密码学中也很重要？
+1. 《创世纪》中最常用的五种词元类型是什么（忽略标点）？
+2. 其他伟大的文学作品是否也是如此？
+3. 针对 (1) 《白鲸记》、(2) 《理智与情感》 和 (3) 《就职演说语料库》 进行验证，看看它们是否具有相同的模式。为什么是或为什么不是？
+4. 为什么研究常用词元类型在密码学中也很重要？
 
 ### 11.11.1 罕见词——Hapax
 
-Hapax是指在一部作品（无论是出版物还是整个语言）中只出现一次的词。
-古代文本中充满了hapax。例如，莎士比亚的*《爱的徒劳》*中包含hapax *honorificabilitudinitatibus*，意思是能够获得荣誉。
-NLTK在FreqDist对象下提供了hapaxes()方法，用于列出文本文档中只出现一次的所有词元类型。
-尝试使用*《福尔摩斯历险记》*的FreqDist()，看看它有多有用。
+Hapax 是指在一部作品（无论是出版物还是整个语言）中只出现一次的词。
 
-```
+古代文本中充满了 hapax。例如，莎士比亚的《爱的徒劳》中包含 hapax `honorificabilitudinitatibus`，意思是能够获得荣誉。
+
+NLTK 在 `FreqDist` 对象下提供了 `hapaxes()` 方法，用于列出文本文档中只出现一次的所有词元类型。
+
+尝试使用《福尔摩斯历险记》的 `FreqDist()`，看看它有多有用。
+
+```python
 tholmes
 <Text: The Adventures of Sherlock Holmes by Arthur Conan...>
 ```
 
-```
+```python
 fd = FreqDist(tholmes)
 ```
 
@@ -6633,9 +7554,9 @@ fd = FreqDist(tholmes)
 
 Hapaxes 有助于学习包含超过 12 个字符的词汇。以下示例使用 `hapaxes()` 函数配合 Python 内联函数来实现 `[w for w in hap1 if len(w) > 12]`：
 
-1.  运行 Python 脚本，从 *《白鲸记》* 中提取包含超过 12 个字符的词汇。
-2.  选择五个有意义的词汇及其释义。
-3.  通过 *《福尔摩斯探案集》* 进行验证，再学习另外五个词汇。
+1. 运行 Python 脚本，从《白鲸记》中提取包含超过 12 个字符的词汇。
+2. 选择五个有意义的词汇及其释义。
+3. 通过《福尔摩斯探案集》进行验证，再学习另外五个词汇。
 
 （提供了生成超过 12 个字符词汇的 Python 脚本。）
 
@@ -6656,9 +7577,11 @@ voc12
 
 ### 11.11.2.1 什么是搭配？
 
-*搭配* 是指一组通常一起出现以传达语义的词语组合。*搭配* 一词源于拉丁语，意为“放在一起”，最早由约翰·R·弗斯教授（1890–1960）提出，他有一句名言：“你可以通过一个词的伙伴来认识它。”
 
-英语中存在许多搭配案例，其中强搭配是总是成对出现的词语，例如 *make* 和 *do*，比如：You make a cup of coffee, but you do your work.
+
+*搭配*是指一组通常一起出现以传达语义的词语组合。*搭配*一词源于拉丁语，意为“放在一起”，最早由约翰·R·弗斯教授（1890–1960）提出，他有一句名言：“你可以通过一个词的伙伴来认识它。”
+
+英语中存在许多搭配案例，其中强搭配是总是成对出现的词语，例如`make`和`do`，比如：You make a cup of coffee, but you do your work.
 
 在商业环境中，名词与动词或形容词组合时经常使用搭配，例如：setup an appointment, conduct a meeting, set the price 等。
 
@@ -6666,7 +7589,7 @@ voc12
 
 NLTK 也提供了一个内置方法来处理搭配，使用 NLTK 方法——`collocations()`。
 
-以下示例用于从 *《白鲸记》*、*《理智与情感》*、*《创世纪》* 和 *《就职演说语料库》* 中生成搭配列表。
+以下示例用于从*《白鲸记》*、*《理智与情感》*、*《创世纪》*和*《就职演说语料库》*中生成搭配列表。
 
 让我们看一些提取出的搭配术语：
 
@@ -6732,12 +7655,12 @@ WordNet (2024) WordNet official site. https://wordnet.princeton.edu/. Accessed 1
 
 请确保在开始工作坊之前安装以下 Python 包：
 
--   Python（演示版本 3.11.9）
--   tensorflow（演示版本 2.17.0）
--   NLTK（演示版本 3.9.1）
--   spacy（演示版本 3.4.4）
+- Python（演示版本 3.11.9）
+- tensorflow（演示版本 2.17.0）
+- NLTK（演示版本 3.9.1）
+- spacy（演示版本 3.4.4）
 
-如果这些包未安装在 PC/笔记本电脑上，请使用 `pip install xxx` 命令。本工作坊中使用的详细要求列表和 Python 包版本可在 NLP GitHub 仓库（NLPGitHub 2024）中的 `requirements.txt` 文件中找到。
+如果这些包未安装在 PC/笔记本电脑上，请使用`pip install xxx`命令。本工作坊中使用的详细要求列表和 Python 包版本可在 NLP GitHub 仓库（NLPGitHub 2024）中的`requirements.txt`文件中找到。
 
 ### 12.2 什么是 N-Gram？
 
@@ -6751,17 +7674,17 @@ N 可以是 1、2 或其他正整数，尽管通常不考虑较大的 N，因为
 
 N-gram 模型被广泛使用（Albrecht et al. 2020; Arumugam and Shanmugamani 2018; Hardeniya et al. 2016; Kedia and Rasu 2020），应用于：
 
--   语音识别，其中音素和音素序列使用 N-gram 分布进行建模。
--   对单词进行解析建模，使得每个 N-gram 由 N 个单词组成。对于语言识别，对字符/字素序列（例如字母表中的字母）进行建模以区分不同语言。
--   自动句子补全。
--   自动拼写检查。
--   语义分析。
+- 语音识别，其中音素和音素序列使用 N-gram 分布进行建模。
+- 对单词进行解析建模，使得每个 N-gram 由 N 个单词组成。对于语言识别，对字符/字素序列（例如字母表中的字母）进行建模以区分不同语言。
+- 自动句子补全。
+- 自动拼写检查。
+- 语义分析。
 
 ### 12.4 在 NLTK 中生成 N-Grams
 
 NLTK（NLTK 2024; Bird et al. 2009; Perkins 2014）在 NLP 处理中提供了有用的工具。
 
-NLTK 中的 `Ngrams()` 函数便于进行 N-gram 操作。
+NLTK 中的`Ngrams()`函数便于进行 N-gram 操作。
 
 Python 代码使用 NLTK 中的 N-grams 为任何文本字符串生成 N-grams。尝试一下并研究其工作原理。
 
@@ -6778,24 +7701,43 @@ for grams in n_grams:
 ```
 
 Enter the sentence: To Sherlock Holmes she is always "The Woman". I have seldom heard him mention her under any other name.
+
 Enter the value of n: 2
+
 ('To', 'Sherlock')
+
 ('Sherlock', 'Holmes')
+
 ('Holmes', 'she')
+
 ('she', 'is')
+
 ('is', 'always')
+
 ('always', '"The')
+
 ('"The', 'Woman".')
+
 ('Woman".', 'I')
+
 ('I', 'have')
+
 ('have', 'seldom')
+
 ('seldom', 'heard')
+
 ('heard', 'him')
+
 ('him', 'mention')
+
 ('mention', 'her')
+
 ('her', 'under')
+
 ('under', 'any')
+
 ('any', 'other')
+
 ('other', 'name.')
 
 以上是二元语法。让我们尝试三元语法 N = 3。
@@ -6811,23 +7753,41 @@ for grams in n_grams:
 ```
 
 Enter the sentence: To Sherlock Holmes she is always "The Woman". I have seldom heard him mention her under any other name.
+
 Enter the value of n: 3
+
 ('To', 'Sherlock', 'Holmes')
+
 ('Sherlock', 'Holmes', 'she')
+
 ('Holmes', 'she', 'is')
+
 ('she', 'is', 'always')
+
 ('is', 'always', '"The')
+
 ('always', '"The', 'Woman".')
+
 ('"The', 'Woman".', 'I')
+
 ('Woman".', 'I', 'have')
+
 ('I', 'have', 'seldom')
+
 ('have', 'seldom', 'heard')
+
 ('seldom', 'heard', 'him')
+
 ('heard', 'him', 'mention')
+
 ('him', 'mention', 'her')
+
 ('mention', 'her', 'under')
+
 ('her', 'under', 'any')
+
 ('under', 'any', 'other')
+
 ('any', 'other', 'name.')
 
 四元语法 N = 4 怎么样？我们使用相同的句子。
@@ -6843,43 +7803,65 @@ for grams in n_grams:
 ```
 
 Enter the sentence: To Sherlock Holmes she is always "The Woman". I have seldom heard him mention her under any other name.
+
 Enter the value of n: 4
+
 ('To', 'Sherlock', 'Holmes', 'she')
+
 ('Sherlock', 'Holmes', 'she', 'is')
+
 ('Holmes', 'she', 'is', 'always')
+
 ('she', 'is', 'always', '"The')
+
 ('is', 'always', '"The', 'Woman".')
+
 ('always', '"The', 'Woman".', 'I')
+
 ('"The', 'Woman".', 'I', 'have')
+
 ('Woman".', 'I', 'have', 'seldom')
+
 ('I', 'have', 'seldom', 'heard')
+
 ('have', 'seldom', 'heard', 'him')
+
 ('seldom', 'heard', 'him', 'mention')
+
 ('heard', 'him', 'mention', 'her')
+
 ('him', 'mention', 'her', 'under')
+
 ('mention', 'her', 'under', 'any')
+
 ('her', 'under', 'any', 'other')
+
 ('under', 'any', 'other', 'name.')
 
 NLTK提供了一个简单的解决方案来生成任意N值的N-gram，这在N-gram概率计算和文本分析中非常有用。
 
 ## 研讨会 2.1 《福尔摩斯冒险集》上的N-grams
 
-1.  读取 Adventures_Holmes.txt 文本文件。
-2.  将内容保存到字符串对象 "holmes_doc" 中。
-3.  从 "holmes_doc" 中提取喜欢的段落到 "holmes_para"。
-4.  使用上面的Python代码为 N=3, N=4 和 N=5 生成 N-grams。
+1. 读取`Adventures_Holmes.txt`文本文件。
+2. 将内容保存到字符串对象`"holmes_doc"`中。
+3. 从`"holmes_doc"`中提取喜欢的段落到`"holmes_para"`。
+4. 使用上面的Python代码为 N=3, N=4 和 N=5 生成 N-grams。
 
 ## 12.5 N-Grams 统计的生成
 
 一旦生成了N-grams，下一步就是计算文档中每个N-gram的词频（TF），以列出频率最高的项目。
+
 基于NLTK的Python代码扩展了前面的示例，创建N-gram统计以列出前10个N-grams。
+
 让我们尝试《福尔摩斯冒险集》中《波西米亚丑闻》的前两句话。
 
 sentence
+
 'To Sherlock Holmes she is always "The Woman". I have seldom heard him mention her under any other name.'
 
-导入RE包进行一些简单的文本预处理：
+
+
+导入`re`包进行一些简单的文本预处理：
 
 ```python
 import re, string
@@ -6894,7 +7876,7 @@ tokenized = sentence.split()
 Bigrams = ngrams(tokenized, 2)
 ```
 
-回顾N-grams以了解它们的工作原理：
+回顾`N-grams`以了解它们的工作原理：
 
 ```
 ngrams?
@@ -6918,7 +7900,7 @@ or pad_right to true in order to get additional ngrams:
 ...
 ```
 
-要生成N-gram统计，首先导入 "collections" 类，并对Bigrams调用 Counter() 方法。
+要生成`N-gram`统计，首先导入`collections`类，并对`Bigrams`调用`Counter()`方法。
 
 ```python
 import collections
@@ -6954,7 +7936,7 @@ first_para
 'To Sherlock Holmes she is always the woman I have seldom heard him mention her under any other name In his eyes she eclipses and predominates the whole of her sex It was not that he felt any emotion akin to love for Irene Adler All emotions and that one particularly were abhorrent to his cold precise but admirably balanced mind He was I take it the most perfect reasoning and observing machine that the world has seen but as a lover he would have placed himself in a false position He never spoke of the softer passions save with a gibe and a sneer They were admirable things for the observer—excellent for drawing the veil from men's motives and actions But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results Grit in a sensitive instrument or a crack in one of his own highpower lenses would not be more disturbing than a strong emotion in a nature such as his And yet there was but one woman to him and that woman was the late Irene Adler of dubious and questionable memory.'
 ```
 
-使用Python脚本移除标点符号并对 first_para 对象进行分词：
+使用Python脚本移除标点符号并对`first_para`对象进行分词：
 
 ```python
 import re, string
@@ -6971,7 +7953,7 @@ Bigrams = ngrams(tokenized, 2)
 
 ## 12.5 N-gram 统计的生成
 
-使用 `collections` 类的 `Counter()` 方法来计算 `first_para` 的二元语法统计：
+使用`collections`类的`Counter()`方法来计算`first_para`的二元语法统计：
 
 ```python
 import collections
@@ -6994,17 +7976,21 @@ BigramFreq.most_common(10)
 (('is', 'always'), 1)]
 ```
 
-结果令人满意。值得注意的是，二元语法 *in a* 出现频率最高，即三次，而另外四个二元语法：*Irene Adler*、*and that*、*for the*、*his own* 在段落中各出现了两次。二元语法 *in a*、*and that* 和 *for the* 是常用的英语短语，几乎出现在每个文本文档中。那么 *to Sherlock* 和 *Irene Adler* 呢？在第2章研究的N-gram语言模型中，有两种常用的N-gram类型。一种是英语中常用的N-gram短语，例如我们案例中的 *in a*、*and that* 和 *for that*。这些二元语法是其他文档和文学作品中的常见短语。另一种是特定领域的N-gram。这些类型仅在特定领域、文档和文学体裁中频繁使用。因此，*to Sherlock* 和 *Irene Adler* 仅与本故事相关，频繁使用，而不用于其他情况。
+结果令人满意。值得注意的是，二元语法`in a`出现频率最高，即三次，而另外四个二元语法：`Irene Adler`、`and that`、`for the`、`his own`在段落中各出现了两次。二元语法`in a`、`and that`和`for the`是常用的英语短语，几乎出现在每个文本文档中。那么`to Sherlock`和`Irene Adler`呢？在第2章研究的`N-gram`语言模型中，有两种常用的`N-gram`类型。一种是英语中常用的`N-gram`短语，例如我们案例中的`in a`、`and that`和`for that`。这些二元语法是其他文档和文学作品中的常见短语。另一种是特定领域的`N-gram`。这些类型仅在特定领域、文档和文学体裁中频繁使用。因此，`to Sherlock`和`Irene Adler`仅与本故事相关，频繁使用，而不用于其他情况。
 
 ## 研讨会 2.2 《福尔摩斯历险记》的N-gram统计
 
-1.  读取 `Adventures_Holmes.txt` 文本文件。
-2.  将内容保存到字符串对象 "holmes_doc" 中。
-3.  使用整个 `holmes_doc` 生成具有代表性的N-gram统计。
-4.  为 N=3、N=4 和 N=5 生成前10个N-gram摘要。
-5.  审查结果并评论发现的模式。
+1. 读取`Adventures_Holmes.txt`文本文件。
 
-需要进行二元语法分析，以检查哪些二元语法不仅在单个段落中常用，而且在整个文档或文学作品中也常用。请记住，在研讨会1中，NLTK在 `nltk.book` 中内置了分词的示例文学作品列表。让我们首先使用 `nltk.book` 导入语句来参考它们。
+2. 将内容保存到字符串对象`holmes_doc`中。
+
+3. 使用整个`holmes_doc`生成具有代表性的`N-gram`统计。
+
+4. 为`N=3`、`N=4`和`N=5`生成前10个`N-gram`摘要。
+
+5. 审查结果并评论发现的模式。
+
+需要进行二元语法分析，以检查哪些二元语法不仅在单个段落中常用，而且在整个文档或文学作品中也常用。请记住，在研讨会1中，`NLTK`在`nltk.book`中内置了分词的示例文学作品列表。让我们首先使用`nltk.book`导入语句来参考它们。
 
 ```python
 # 让我们从NLTK数据库加载一些示例书籍
@@ -7025,14 +8011,14 @@ text8: Personals Corpus
 text9: The Man Who Was Thursday by G. K. Chesterton 1908
 ```
 
-使用 `text1` 查看它们是什么：
+使用`text1`查看它们是什么：
 
 ```python
 text1
 <Text: Moby Dick by Herman Melville 1851>
 ```
 
-或者使用 `nltk.corpus.gutenberg.words()` 从古登堡计划（Gutenberg 2024）下载具有版权许可的经典文学作品。让我们使用此方法下载 *Moby Dick*（Melville 2006）。
+或者使用`nltk.corpus.gutenberg.words()`从古登堡计划（Gutenberg 2024）下载具有版权许可的经典文学作品。让我们使用此方法下载*Moby Dick*（Melville 2006）。
 
 ```python
 import nltk.corpus
@@ -7045,7 +8031,7 @@ moby
 <Text: Moby Dick by Herman Melville 1851>
 ```
 
-查看 *Moby Dick* 文本对象的前50个元素，以检查它们是否已分词。
+查看*Moby Dick*文本对象的前50个元素，以检查它们是否已分词。
 
 ```python
 moby[1:50]
@@ -7055,7 +8041,7 @@ moby[1:50]
 'brain', ';', 'I', 'see', 'him', 'now', '.', 'He', 'was', 'ever', 'dusting', 'his', 'old', 'lexicons', 'and']
 ```
 
-使用 *collections* 类和 *ngrams()* 方法进行二元语法统计，以识别整个 *Moby Dick* 文学作品中出现频率最高的前20个二元语法。
+使用*collections*类和*ngrams()*方法进行二元语法统计，以识别整个*Moby Dick*文学作品中出现频率最高的前20个二元语法。
 
 ```python
 import collections
@@ -7066,6 +8052,8 @@ BigramFreq = collections.Counter(Bigrams)
 # 这个语料库中最常见的20个N-gram是什么？
 BigramFreq.most_common(20)
 ```
+
+
 
 ```
 [(('and'), 2607),
@@ -7092,14 +8080,14 @@ BigramFreq.most_common(20)
 
 ## 研讨会 2.3 移除不必要标点符号的N-gram统计
 
-结果一般且不尽如人意。值得注意的是，*and*、*of the*、*s* 和 *in the* 是整个 *Moby Dick* 文学作品中出现频率最高的前四个二元语法。之所以说一般，是因为这些二元语法是常见的英语用法，而简单句子中的原始二元语法统计需要通过以下方式移除所有标点符号：
+结果一般且不尽如人意。值得注意的是，*and*、*of the*、*'s* 和 *in the* 是整个 *Moby Dick* 文学作品中出现频率最高的前四个二元语法。之所以说一般，是因为这些二元语法是常见的英语用法，而简单句子中的原始二元语法统计需要通过以下方式移除所有标点符号：
 
-1.  列出所有需要移除的标点符号。
-2.  修改上述Python脚本，从令牌列表中移除这些标点符号。
-3.  生成不带标点符号的 *Moby Dick* 前20个二元语法摘要。
-4.  使用示例方法从 *Moby Dick*、*Adventures of Sherlock Holmes*、*Sense and Sensibility*、*Book of Genesis*、*Inaugural Address Corpus* 和 *Wall Street Journal* 生成（清理后的）二元语法统计。
-5.  验证结果并评论发现的任何模式。
-6.  尝试对三元语法（N=3）和四元语法（N=4）进行相同的分析，以寻找任何模式。
+1. 列出所有需要移除的标点符号。
+2. 修改上述Python脚本，从令牌列表中移除这些标点符号。
+3. 生成不带标点符号的 *Moby Dick* 前20个二元语法摘要。
+4. 使用示例方法从 *Moby Dick*、*Adventures of Sherlock Holmes*、*Sense and Sensibility*、*Book of Genesis*、*Inaugural Address Corpus* 和 *Wall Street Journal* 生成（清理后的）二元语法统计。
+5. 验证结果并评论发现的任何模式。
+6. 尝试对三元语法（N=3）和四元语法（N=4）进行相同的分析，以寻找任何模式。
 
 ## 12.6 spaCy 在自然语言处理中的应用
 
@@ -7115,12 +8103,12 @@ SpaCy 专为生产用途而设计，用于构建处理大量文本的自然语�
 
 spaCy 系统架构如图 12.1 所示，其主要功能支持：
 
--   基于自然语言处理的统计模型，支持超过19种常用语言。
--   为超过60种国际语言实现分词工具。
--   自然语言处理管道组件包括 NER、词性标注、DP、文本分类和聊天机器人实现。
--   与 TensorFlow、PyTorch 等常见 Python 平台以及其他高级框架集成。
--   与最新的 Transformer 和 BERT 技术集成。
--   用户友好的模块化系统打包、评估和部署工具。
+- 基于自然语言处理的统计模型，支持超过19种常用语言。
+- 为超过60种国际语言实现分词工具。
+- 自然语言处理管道组件包括 NER、词性标注、DP、文本分类和聊天机器人实现。
+- 与 TensorFlow、PyTorch 等常见 Python 平台以及其他高级框架集成。
+- 与最新的 Transformer 和 BERT 技术集成。
+- 用户友好的模块化系统打包、评估和部署工具。
 
 ```bash
 $ pip install -U pip setuptools wheel
@@ -7133,14 +8121,14 @@ $ python -m spacy download en_core_web_sm
 ## 12.7 如何安装 spaCy？
 
 SpaCy 可以在 MacOS/OSX、MS Windows 和 Linux 平台上安装（spaCy 2024），与其他基于 Python 的开发工具（如 NLTK）类似。
+
 spaCy.io 为用户提供一站式流程，以选择他们自己的 spaCy (1) 作为训练管道的语言，(2) 基于大型数据集和词汇数据库，为自然语言处理应用程序开发选择系统效率与准确性的最佳目标，以及 (3) 下载适当的 API 和模块，以在 CPU 和 GPU 硬件配置下最大化效率。图 12.2 显示了使用 CUDA 11.3 GPU 的基于 Windows 的 PIP 下载环境，以英语作为训练管道，目标是速度效率而非准确性。
 
 ## 12.8 使用 spaCy 进行分词
 
 分词是自然语言处理中的一项操作。spaCy 提供了一个易于使用的方案，可以像 NLTK 一样将任何文本文档分词为句子，并进一步将句子分词为单词。
-本节使用 *Adventures_Holmes.txt* 作为示例来演示 spaCy 中的分词。
 
-## 12.8 使用 spaCy 进行分词
+本节使用 *Adventures_Holmes.txt* 作为示例来演示 spaCy 中的分词。
 
 ### 步骤 1：导入 spaCy 模块
 
@@ -7150,7 +8138,7 @@ spaCy.io 为用户提供一站式流程，以选择他们自己的 spaCy (1) 作
 import spacy
 ```
 
-使用 en_core_web_md-3.2.0 包，这是一个针对当前平台 CPU 优化的英文处理管道，包含以下组件：tok2vec、tagger、parser、senter、ner、attribute_ruler、lemmatizer。
+使用 `en_core_web_md-3.2.0` 包，这是一个针对当前平台 CPU 优化的英文处理管道，包含以下组件：`tok2vec`、`tagger`、`parser`、`senter`、`ner`、`attribute_ruler`、`lemmatizer`。
 
 ```python
 nlp = spacy.load("en_core_web_sm")
@@ -7166,7 +8154,7 @@ fholmes = open("Adventures_Holmes.txt", "r", encoding="utf-8")
 
 ### 步骤 4：读取《福尔摩斯探险集》
 
-使用 read() 方法将整个文本文档读取为一个复杂的字符串对象 "holmes"。
+使用 `read()` 方法将整个文本文档读取为一个复杂的字符串对象 "holmes"。
 
 ```python
 holmes = fholmes.read()
@@ -7176,7 +8164,7 @@ holmes
 
 ### 步骤 5：替换所有换行符
 
-将所有换行符 "\n" 替换为空格字符。
+将所有换行符 `"\n"` 替换为空格字符。
 
 ```python
 holmes = holmes.replace("\n", " ")
@@ -7198,8 +8186,9 @@ holmes
 
 ### 步骤 7：调用 spaCy 中的 nlp() 方法
 
-SpaCy 的 nlp() 方法是一个重要的文本处理管道，用于初始化 nlp 对象（本例中为英文），以进行 NLP 处理，例如分词。它会将任何文本字符串对象转换为 NLP 对象。
-研究 nlp() 的文档字符串以了解其工作原理。
+SpaCy 的 `nlp()` 方法是一个重要的文本处理管道，用于初始化 `nlp` 对象（本例中为英文），以进行 NLP 处理，例如分词。它会将任何文本字符串对象转换为 NLP 对象。
+
+研究 `nlp()` 的文档字符串以了解其工作原理。
 
 ```python
 nlp?
@@ -7229,12 +8218,14 @@ holmes_doc
 ```
 
 The Adventures of Sherlock Holmes by Arthur Conan Doyle Contents I. A Scandal in Bohemia II. The Red-Headed League III. A Case of Identity IV. The Boscombe Valley Mystery V. The Five Orange Pips VI. The Man with the Twisted Lip VII. The Adventure of the Blue Carbuncle VIII. The Adventure of the Speckled Band IX. The Adventure of the Engineer's Thumb X. The Adventure of the Noble Bachelor XI. The Adventure of the Beryl Coronet XII. The Adventure of the Copper Beeches I. A SCANDAL IN BOHEMIA I. To Sherlock Holmes she is always _the_ woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the world has seen, but as a lover he would have placed himself in a false position. He never spoke of the softer passions, save with a gibe and a sneer. They were admirable things for the observer—excellent for drawing the veil from men's motives and actions. But for the trained reasoner to admit such intrusions into his own delicate and finely adjusted temperament was to introduce a distracting factor which might throw a doubt upon all his mental results. Grit in a sensitive instrument, or a crack in one of his own high-power lenses, would not be more disturbing than a strong emotion in a nature such as his. And yet there was but one woman to him, and that woman was the late Irene Adler, of dubious and questionable memory.
+
 ...
 
 ### 步骤 8：将文本文档转换为句子对象
 
 SpaCy 非常适合用于文本文档分词，可以将文本文档对象转换为 (1) 句子对象和 (2) 词元。
-本示例使用 *for-in* 语句将整个福尔摩斯文档转换为 holmes_sentences。
+
+本示例使用 *for-in* 语句将整个福尔摩斯文档转换为 `holmes_sentences`。
 
 ```python
 holmes_sentences = [sentence.text for sentence in holmes_doc.sents]
@@ -7242,18 +8233,24 @@ holmes_sentences
 ```
 
 ['\ufeffThe Adventures of Sherlock Holmes by Arthur Conan Doyle Contents I. A Scandal in Bohemia II. ',
- 'The Red-Headed League III. ',
- 'A Case of Identity IV. ',
- 'The Boscombe Valley Mystery V. The Five Orange Pips VI. ',
- 'The Man with the Twisted Lip VII. ',
- 'The Adventure of the Blue Carbuncle VIII. ',
- 'The Adventure of the Speckled Band IX. ',
- 'The Adventure of the Engineer's Thumb X. The Adventure of the Noble Bachelor XI. ',
- 'The Adventure of the Beryl Coronet XII. ',
- 'The Adventure of the Copper Beeches I. A SCANDAL IN BOHEMIA I. To Sherlock Holmes',
- 'she is always _the_ woman.', ...]
 
-检查 spaCy 句子的结构，看看能发现什么。
+ 'The Red-Headed League III. ',
+
+ 'A Case of Identity IV. ',
+
+
+
+# 使用 spaCy 与 NLTK 处理《福尔摩斯探险集》
+
+## 引言
+
+本文档基于《福尔摩斯探险集》的文本，介绍如何使用 `spaCy` 和 `NLTK` 进行自然语言处理，包括句子分割、分词以及效率对比。
+
+## 1. 使用 spaCy 进行句子分割
+
+### 1.1 检查句子结构
+
+首先，检查 `spaCy` 句子的结构，看看能发现什么。
 
 ```python
 holmes_sentences?
@@ -7266,15 +8263,18 @@ Docstring:
 Built-in mutable sequence.
 If no argument is given, the constructor creates a new empty list.
 The argument must be an iterable if specified.
-检查《福尔摩斯探险集》包含多少个句子。
 ```
 
-研究《福尔摩斯探险集》中包含的句子数量。
+### 1.2 统计句子数量
+
+检查《福尔摩斯探险集》包含多少个句子。
 
 ```python
 len(holmes_sentences)
 6625
 ```
+
+### 1.3 查看特定句子
 
 列出第 50 到 59 个句子以供查看。
 
@@ -7300,11 +8300,11 @@ pronounce him to be an active member of the medical profession." ',
  'I could not help laughing at the ease with which he explained his process of deduction.']
 ```
 
-### 步骤 9：直接对文本文档进行分词
+## 2. 使用 spaCy 进行分词
 
-使用 spaCy 中的 "token" 对象直接将文本文档分词为词元，而不是将文本文档对象提取到句子列表对象中。研究其操作方式。
+### 2.1 直接对文本文档进行分词
 
-## 12.8 使用 spaCy 进行分词
+使用 `spaCy` 中的 `token` 对象直接将文本文档分词为词元，而不是将文本文档对象提取到句子列表对象中。研究其操作方式。
 
 ```python
 [32] holmes_words = [token.text for token in holmes_doc]
@@ -7318,11 +8318,17 @@ holmes_words [130:180]
 ```
 
 Type: list
+
 String form: ['\ufeffThe', 'Adventures', 'of', 'Sherlock', 'Holmes', '.', 'by', 'Arthur', 'Conan', 'Doyle', '<...> subscribe', 'to', 'our', 'email', 'newsletter', 'to', 'hear', 'about', 'new', 'eBooks', '.', '']
+
 Length: 133749
+
 Docstring:
+
 Built-in mutable sequence.
+
 If no argument is given, the constructor creates a new empty list.
+
 The argument must be an iterable if specified.
 
 ```python
@@ -7330,6 +8336,8 @@ The argument must be an iterable if specified.
 ```
 
 133749
+
+### 2.2 使用 NLTK 进行分词
 
 ```python
 [35] nltk_homles_tokens = nltk.word_tokenize(holmes)
@@ -7344,25 +8352,32 @@ The argument must be an iterable if specified.
 ![](img/88d4660cb765070eb78d07634d6263a6_333_0.png)
 
 根据提取的分词结果，它们看起来是相同的。
+
 1. 它们是100%相同的吗？
 2. 有什么区别？
 3. 哪一个更好？
 
-## 研讨会 2.4 SpaCy 还是 NLTK - 哪个更快？
+## 3. 研讨会：spaCy 还是 NLTK - 哪个更快？
 
 在许多应用中，尤其是在人工智能和自然语言处理应用中，*速度*（即效率）是最重要的考量因素之一，原因如下：
+
 1. 许多人工智能和自然语言处理应用涉及用于系统训练的海量数据/数据库/数据集，例如英语和中文的词汇数据库。因此，自然语言处理引擎/应用在每个自然语言处理操作（如分词、标注、词性标注和句法分析）中是否足够快，是一个重要因素。
+
 2. 在许多基于人工智能的相关自然语言处理应用中，例如用于实时信息提取的深度学习，它涉及繁琐的网络训练和学习过程，每个自然语言处理操作的效率是决定自然语言处理应用能否在现实场景中使用的关键过程。
 
-本研讨会研究 NLTK 与 spaCy 在文本文档分词方面的效率。
-为此，将 NLTK/spaCy 文档分词的 Python 代码与计时器对象结合使用。
-1. 实现 NLTK 和 spaCy 的分词代码，使用计时器对象来计时分词时间，以下代码可作为参考。
-2. 检查使用 NLTK 与 spaCy 方法对 "Adventures_Holmes.txt" 进行分词过程所需的时间。
-3. 哪一个更快？还是它们相似？为什么？
-4. 文档→文本的效率如何？比较 NLTK 与 spaCy 在文档→文本效率方面的表现。
+本研讨会研究 `NLTK` 与 `spaCy` 在文本文档分词方面的效率。
 
-提示：与 spaCy 类似，NLTK 也可以通过两行简单代码实现文档→文本：
+为此，将 `NLTK`/`spaCy` 文档分词的 Python 代码与计时器对象结合使用。
+
+1. 实现 `NLTK` 和 `spaCy` 的分词代码，使用计时器对象来计时分词时间，以下代码可作为参考。
+2. 检查使用 `NLTK` 与 `spaCy` 方法对 `Adventures_Holmes.txt` 进行分词过程所需的时间。
+3. 哪一个更快？还是它们相似？为什么？
+4. 文档→文本的效率如何？比较 `NLTK` 与 `spaCy` 在文档→文本效率方面的表现。
+
+提示：与 `spaCy` 类似，`NLTK` 也可以通过两行简单代码实现文档→文本：
+
 `nltk_tokenizer = nltk.data.load("tokenizers/punkt/english.pickle")`
+
 `nltk_sentences = tokenizer.tokenize(holmes) # holmes 是文本文档字符串对象`
 
 ```python
@@ -7377,56 +8392,73 @@ print( "耗时: %s s" % (time.time() - start))
 耗时: 0.0 s
 ```
 
-### 参考文献
+## 4. 使用自然语言工具包进行词性标注
 
-Albrecht, J., Ramachandran, S. and Winkler, C. (2020) Blueprints for Text Analytics Using Python: Machine Learning-Based Solutions for Common Real World (NLP) Applications. O'Reilly Media.
-Altinok, D. (2021) Mastering spaCy: An end-to-end practical guide to implementing NLP applications using the Python ecosystem. Packt Publishing.
-Arumugam, R., & Shanmugamani, R. (2018). Hands-on natural language processing with python. Packt Publishing.
-Bird, S., Klein, E., and Loper, E. (2009). Natural language processing with python. O’Reilly.
-Doyle, A. C. (2019) The Adventures of Sherlock Holmes (AmazonClassics Edition). AmazonClassics.
-Gutenberg (2024) Project Gutenberg official site. https://www.gutenberg.org/ Accessed 17 Dec 2024.
-Hardeniya, N., Perkins, J. and Chopra, D. (2016) Natural Language Processing: Python and NLTK. Packt Publishing.
-Melville, H. (2006) Moby Dick. Hard Press.
-Kedia, A. and Rasu, M. (2020) Hands-On Python Natural Language Processing: Explore tools and techniques to analyze and process text with a view to building real-world NLP applications. Packt Publishing.
-NLPGitHub (2024) URL: https://github.com/raymondshitlee/NLP/. Accessed 17 Dec 2024.
-NLTK (2024) NLTK official site. https://www.nltk.org/. Accessed 17 Dec 2024.
-Perkins, J. (2014). Python 3 text processing with NLTK 3 cookbook. Packt Publishing Ltd.
-SpaCy (2024) spaCy official site. https://spacy.io/. Accessed 17 Dec 2024.
-Sidorov, G. (2019) Syntactic n-grams in Computational Linguistics (SpringerBriefs in Computer Science). Springer.
-Srinivasa-Desikan, B. (2018). Natural language processing and computational linguistics: A practical guide to text analysis with python, gensim, SpaCy, and keras. Packt Publishing, Limited.
-Vasiliev, Y. (2020) Natural Language Processing with Python and spaCy: A Practical Introduction. No Starch Press.
+### 4.1 引言
 
-## 第13章 研讨会#3：使用自然语言工具包进行词性标注（第5-6小时）
-
-### 13.1 引言
-
-在第3章中，我们学习了与词性（POS）相关的基本概念和理论以及各种词性标注技术。本研讨会将探讨如何使用 NLTK 实现词性标注，首先简要回顾分词技术和单词级处理的两个基本过程：词干提取和停用词移除。有两种类型的词干提取技术：Porter 词干提取器和 Snowball 词干提取器，它们可以与数据可视化中常用的 WordCloud 集成，然后介绍本研讨会的主要主题，并介绍 PENN Treebank 标注集以创建你自己的词性标注器。
+在第3章中，我们学习了与词性（POS）相关的基本概念和理论以及各种词性标注技术。本研讨会将探讨如何使用 `NLTK` 实现词性标注，首先简要回顾分词技术和单词级处理的两个基本过程：词干提取和停用词移除。有两种类型的词干提取技术：`Porter` 词干提取器和 `Snowball` 词干提取器，它们可以与数据可视化中常用的 `WordCloud` 集成，然后介绍本研讨会的主要主题，并介绍 `PENN Treebank` 标注集以创建你自己的词性标注器。
 
 请确保在开始研讨会之前安装以下 Python 包：
 
-- Python（演示版本 3.11.9）
-- NLTK（演示版本 3.9.1）
-- matplotlib（演示版本 3.9.2）
-- WordCloud（演示版本 1.9.3）
-- svgling（演示版本 0.5.0）
-- svgwrite（演示版本 1.4.3）
-- scikit-learn（演示版本 1.5.1）
-- spacy（演示版本 3.4.4）
+- `Python`（演示版本 3.11.9）
+- `NLTK`（演示版本 3.9.1）
+- `matplotlib`（演示版本 3.9.2）
+- `WordCloud`（演示版本 1.9.3）
+- `svgling`（演示版本 0.5.0）
+- `svgwrite`（演示版本 1.4.3）
+- `scikit-learn`（演示版本 1.5.1）
+- `spacy`（演示版本 3.4.4）
 
-如果这些包未安装在 PC/笔记本电脑上，请使用 pip install xxx 命令。本研讨会中使用的详细要求列表和 Python 包版本可在 NLP GitHub 仓库（NLPGitHub 2024）中的 requirements.txt 文件中找到。
+如果这些包未安装在 PC/笔记本电脑上，请使用 `pip install xxx` 命令。本研讨会中使用的详细要求列表和 Python 包版本可在 NLP GitHub 仓库（`NLPGitHub` 2024）中的 `requirements.txt` 文件中找到。
 
-### 13.2 使用 NLTK 重新审视分词
+### 4.2 使用 NLTK 重新审视分词
 
-在大多数自然语言处理任务中，文本句子首先被划分为子单元，然后映射到向量。这些向量被输入到模型中进行编码，输出被发送到下游任务以获取结果。NLTK（2024）提供了将文本划分为子单元的方法，即分词器。从 NLTK 中提取 Twitter 示例语料库，按照以下步骤执行分词（Hardeniya 等人，2016；Kedia 和 Rasu，2020；Perkins，2014）（Albrecht 等人，2020；Antic，2021，Bird 等人，2009）：
+在大多数自然语言处理任务中，文本句子首先被划分为子单元，然后映射到向量。这些向量被输入到模型中进行编码，输出被发送到下游任务以获取结果。`NLTK`（2024）提供了将文本划分为子单元的方法，即分词器。从 `NLTK` 中提取 Twitter 示例语料库，按照以下步骤执行分词（Hardeniya 等人，2016；Kedia 和 Rasu，2020；Perkins，2014）（Albrecht 等人，2020；Antic，2021，Bird 等人，2009）：
 
-1. 导入 NLTK 包
+1. 导入 `NLTK` 包
 2. 导入 Twitter 示例数据
 3. 列出字段
 4. 获取 Twitter 字符串列表
 5. 列出前 15 条 Twitter
 6. 对 Twitter 进行分词
 
-让我们从导入 NLTK 包和下载 NLTK 平台提供的 Twitter 示例开始。
+让我们从导入 `NLTK` 包和下载 `NLTK` 平台提供的 Twitter 示例开始。
+
+## 参考文献
+
+Albrecht, J., Ramachandran, S. and Winkler, C. (2020) Blueprints for Text Analytics Using Python: Machine Learning-Based Solutions for Common Real World (NLP) Applications. O'Reilly Media.
+
+Altinok, D. (2021) Mastering spaCy: An end-to-end practical guide to implementing NLP applications using the Python ecosystem. Packt Publishing.
+
+Arumugam, R., & Shanmugamani, R. (2018). Hands-on natural language processing with python. Packt Publishing.
+
+Bird, S., Klein, E., and Loper, E. (2009). Natural language processing with python. O’Reilly.
+
+Doyle, A. C. (2019) The Adventures of Sherlock Holmes (AmazonClassics Edition). AmazonClassics.
+
+Gutenberg (2024) Project Gutenberg official site. https://www.gutenberg.org/ Accessed 17 Dec 2024.
+
+Hardeniya, N., Perkins, J. and Chopra, D. (2016) Natural Language Processing: Python and NLTK. Packt Publishing.
+
+Melville, H. (2006) Moby Dick. Hard Press.
+
+Kedia, A. and Rasu, M. (2020) Hands-On Python Natural Language Processing: Explore tools and techniques to analyze and process text with a view to building real-world NLP applications. Packt Publishing.
+
+NLPGitHub (2024) URL: https://github.com/raymondshitlee/NLP/. Accessed 17 Dec 2024.
+
+NLTK (2024) NLTK official site. https://www.nltk.org/. Accessed 17 Dec 2024.
+
+Perkins, J. (2014). Python 3 text processing with NLTK 3 cookbook. Packt Publishing Ltd.
+
+SpaCy (2024) spaCy official site. https://spacy.io/. Accessed 17 Dec 2024.
+
+Sidorov, G. (2019) Syntactic n-grams in Computational Linguistics (SpringerBriefs in Computer Science). Springer.
+
+Srinivasa-Desikan, B. (2018). Natural language processing and computational linguistics: A practical guide to text analysis with python, gensim, SpaCy, and keras. Packt Publishing, Limited.
+
+Vasiliev, Y. (2020) Natural Language Processing with Python and spaCy: A Practical Introduction. No Starch Press.
+
+
 
 ```python
 # 导入 NLTK
@@ -7435,7 +8467,7 @@ import nltk
 # nltk.download('twitter_samples')
 ```
 
-将 Twitter 示例数据集导入为 twtr，并使用 fileids() 方法检查文件 ID：
+将 Twitter 示例数据集导入为`twtr`，并使用`fileids()`方法检查文件 ID：
 
 ```python
 # 从 NLTK 语料库导入 Twitter 示例 (twtr)
@@ -7486,14 +8518,14 @@ NLTK提供了一个实用的解决方案，无需复杂的编程即可实现词�
 
 从NLTK库导入Porter词干提取器：
 
-```
+```python
 # Import PorterStemmer as p_stem
 from nltk.stem.porter import PorterStemmer as p_stem
 ```
 
 尝试对*computer*等单词进行词干提取。
 
-```
+```python
 p_stem().stem("computer")
 'comput'
 ```
@@ -7504,7 +8536,7 @@ PorterStemmer在处理*computer*时简单地移除了后缀*-er*，得到了*com
 
 接下来，尝试对*dogs*进行词干提取，看看会发生什么。
 
-```
+```python
 [13] p_stem().stem("dogs")
 'dog'
 ```
@@ -7515,7 +8547,7 @@ PorterStemmer在处理*computer*时简单地移除了后缀*-er*，得到了*com
 
 让我们尝试更多，比如*traditional*。
 
-```
+```python
 [14] p_stem().stem("traditional")
 'tradit'
 ```
@@ -7526,12 +8558,12 @@ PorterStemmer在处理*computer*时简单地移除了后缀*-er*，得到了*com
 
 让我们处理复数形式的单词。从a到z中提取了26个复数形式的单词来执行Porter词干提取：
 
-```
+```python
 [15] # Define some plural words
 w_plu = ['apes','bags','computers','dogs','egos','frescoes','generous','hats','igloos','jungles', 'kites','learners','mice','natives','openings','photos','queries','rats','scenes', 'trees','utensils','veins','wells','xylophones','yoyos','zens']
 ```
 
-```
+```python
 [16] from nltk.stem.porter import PorterStemmer as p_stem
 w_sgl = [p_stem().stem(wplu) for wplu in w_plu]
 print(' '.join(w_sgl))
@@ -7544,23 +8576,26 @@ Porter词干提取将移除后缀-s或-es以提取词根形式，这可能导致
 
 ## 实践3.1 尝试对《福尔摩斯历险记》中的一段文字进行词干提取
 
-1.  从《福尔摩斯历险记》（Doyle 2019; Gutenberg 2024）中读取Adventures_Holmes.txt文本文件。
-2.  将内容保存到字符串对象"holmes_doc"中。
+1.  从《福尔摩斯历险记》（Doyle 2019; Gutenberg 2024）中读取`Adventures_Holmes.txt`文本文件。
+
+2.  将内容保存到字符串对象`holmes_doc`中。
+
 3.  提取一段文字并进行分词。
+
 4.  使用Porter词干提取并输出词干提取后的单词列表。
 
 #### 13.3.3.2 Snowball词干提取器
 
-与Porter词干提取器相比，Snowball词干提取器在词干提取结果上有所改进，并提供了多语言词干提取解决方案。可以使用languages()方法检查支持的语言。从NLTK包导入以调用Snowball词干提取器：
+与Porter词干提取器相比，Snowball词干提取器在词干提取结果上有所改进，并提供了多语言词干提取解决方案。可以使用`languages()`方法检查支持的语言。从NLTK包导入以调用Snowball词干提取器：
 
-```
+```python
 # Import Snowball Stemmer as s_stem
 from nltk.stem.snowball import SnowballStemmer as s_stem
 ```
 
 查看Snowball词干提取器支持哪些语言：
 
-```
+```python
 # Display the s_stem language set
 print(s_stem.languages)
 ('arabic', 'danish', 'dutch', 'english', 'finnish', 'french', 'german', 'hungarian', 'italian', 'norwegian', 'porter', 'portuguese', 'romanian', 'russian', 'spanish', 'swedish')
@@ -7568,15 +8603,15 @@ print(s_stem.languages)
 
 Snowball词干提取器为从阿拉伯语到瑞典语的常用语言提供了多种解决方案。
 
-```
+```python
 # Import Snowball Stemmer as s_stem and assign to English language
 from nltk.stem.snowball import SnowballStemmer as s_stem
 s_stem_ENG = s_stem(language="english")
 ```
 
-使用相同的复数单词列表（w_plu）来检查Snowball词干提取器的工作情况以进行比较：
+使用相同的复数单词列表（`w_plu`）来检查Snowball词干提取器的工作情况以进行比较：
 
-```
+```python
 # Display the list of plural words
 w_plu
 ['apes', 'bags', 'computers', 'dogs', 'egos', 'frescoes', 'generous', 'hats',
@@ -7585,7 +8620,7 @@ w_plu
  'yoyos', 'zens']
 ```
 
-```
+```python
 # Apply Snowball Stemmer onto the plural words
 sgls = [s_stem_ENG.stem(wplu) for wplu in w_plu]
 print(' '.join(sgls))
@@ -7596,6 +8631,7 @@ open photo queri rat scene tree utensil vein well xylophon yoyo zen
 尝试与之前的词干提取器进行比较。有什么不同？
 
 1.  在大多数情况下，Snowball词干提取器取得了与Porter词干提取器相似的结果，但在*generously*这个词上，Snowball词干提取器得出了有意义的词根形式*generous*，而Porter词干提取器得出了*gener*。
+
 2.  尝试一些复数单词来比较Porter词干提取器与Snowball词干提取器的性能。
 
 ## 13.4 使用NLTK进行停用词移除
@@ -7608,7 +8644,7 @@ NLTK已经为此功能提供了一个内置的停用词包。让我们看看它�
 
 ## 13.4.2 NLTK 停用词列表
 
-导入停用词模块并调用 `stopwords.words()` 方法，列出所有英文停用词。
+导入停用词模块并调用`stopwords.words()`方法，列出所有英文停用词。
 
 ```python
 # 将 NLTK 停用词导入为 wstops
@@ -7616,7 +8652,7 @@ from nltk.corpus import stopwords as wstops
 print(wstops.words('english'))
 ```
 
-```
+```python
 ['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', "you're", "you've",
 "you'll", "you'd", 'your', 'yours', 'yourself', 'yourselves', 'he', 'him', 'his', 'himself',
 'she', "she's", 'her', 'hers', 'herself', 'it', "it's", 'its', 'itself', 'they', 'them', 'their',
@@ -7636,10 +8672,12 @@ print(wstops.words('english'))
 ```
 
 1.  停用词语料库的规模并不大。
+
 2.  所有停用词在许多文档中都很常用。如果在自然语言处理应用中不移除它们，会影响存储和系统效率。
+
 3.  这个停用词语料库并不完整且具有主观性。可能有一些被认为是停用词的词并未包含在此数据库中。
 
-使用 `stopwords.fileids()` 函数查看 NLTK 的停用词库包含多少种语言。
+使用`stopwords.fileids()`函数查看 NLTK 的停用词库包含多少种语言。
 
 ```python
 # 将 NLTK 停用词导入为 wstops 并显示 FILE_IDS
@@ -7647,7 +8685,7 @@ from nltk.corpus import stopwords as wstops
 print(wstops.fileids())
 ```
 
-```
+```python
 ['arabic', 'azerbaijani', 'basque', 'bengali', 'catalan', 'chinese', 'danish', 'dutch',
 'english', 'finnish', 'french', 'german', 'greek', 'hebrew', 'hinglish', 'hungarian',
 'indonesian', 'italian', 'kazakh', 'nepali', 'norwegian', 'portuguese', 'romanian',
@@ -7676,7 +8714,9 @@ utterance_clean
 ```
 
 1.  如示例所示，所有常用的停用词，如 *to*、*for*、*the*、*it*，都被移除了。
+
 2.  这对句子的整体意思影响很小。
+
 3.  它所需的计算时间和工作量相同。
 
 以下示例使用《莎士比亚全集》中的《哈姆雷特》来演示如何在自然语言处理中从文本处理中移除停用词。
@@ -7697,7 +8737,7 @@ len(hamlet_clean) * 100.0 / len(hamlet)
 
 ## 13.4.4 创建你自己的停用词
 
-停用词语料库可以提取一个字符串列表，可以使用简单的 `append()` 函数添加任何停用词，但建议创建一个新的停用词库对象名称来开始。
+停用词语料库可以提取一个字符串列表，可以使用简单的`append()`函数添加任何停用词，但建议创建一个新的停用词库对象名称来开始。
 
 **步骤 1：创建自己的停用词库列表。**
 
@@ -7706,6 +8746,10 @@ len(hamlet_clean) * 100.0 / len(hamlet)
 ```python
 My_sws = wstops.words('english')
 ```
+
+
+
+## 步骤 3：研究停用词列表
 
 ```python
 My_sws?
@@ -7718,9 +8762,7 @@ If no argument is given, the constructor creates a new empty list.
 The argument must be an iterable if specified.
 ```
 
-**步骤 3：研究停用词列表**
-
-**步骤 4：使用 append() 添加新的停用词 "sampleSW"**
+## 步骤 4：使用 `append()` 添加新的停用词 `"sampleSW"`
 
 ```python
 My_sws
@@ -7754,20 +8796,20 @@ print(utt_nosw)
 ['This', 'sample', 'utterance', 'consits', 'eg', 'stop', 'word', '.']
 ```
 
-**研讨会 3.2 对《福尔摩斯探案集》进行停用词过滤**
+## 研讨会 3.2 对《福尔摩斯探案集》进行停用词过滤
 
 对《福尔摩斯探案集》使用停用词过滤技术：
 
-1.  读取 Adventures_Holmes.txt 文本文件。
-2.  将内容保存到字符串对象 "holmes_doc" 中。
-3.  使用刚学到的停用词技术对 holmes_doc 进行分词。
-4.  生成一个移除了停用词的词元列表。
-5.  检查任何 3 个可能的停用词，将其添加到自己的停用词列表中。
-6.  重新生成一个移除了额外停用词的新词元列表。
+1. 读取 `Adventures_Holmes.txt` 文本文件。
+2. 将内容保存到字符串对象 `"holmes_doc"` 中。
+3. 使用刚学到的停用词技术对 `holmes_doc` 进行分词。
+4. 生成一个移除了停用词的词元列表。
+5. 检查任何 3 个可能的停用词，将其添加到自己的停用词列表中。
+6. 重新生成一个移除了额外停用词的新词元列表。
 
 ## 13.5 使用 NLTK 进行文本分析
 
-当文本数据经过处理和分词后，需要进行基本分析来计算词或词元在自然语言处理任务中的分布和使用频率。这有助于理解文档的主要内容和主题准确性。从 NLTK 库导入一个示例网页文本（Firefox.txt）。
+当文本数据经过处理和分词后，需要进行基本分析来计算词或词元在自然语言处理任务中的分布和使用频率。这有助于理解文档的主要内容和主题准确性。从 NLTK 库导入一个示例网页文本（`Firefox.txt`）。
 
 ```python
 # 将 webtext 导入为 wtxt
@@ -7788,11 +8830,11 @@ len(wtxt_w)
 102457
 ```
 
-FireFox.Txt 包含从 Firefox 讨论论坛中提取的示例文本，可作为自然语言处理中基础文本级分析的有用数据集。
+`FireFox.txt` 包含从 Firefox 讨论论坛中提取的示例文本，可作为自然语言处理中基础文本级分析的有用数据集。
 
 它还可以通过传递一个集合来获取词汇量，如以下代码所示：
 
-```
+```python
 # Define vocabulary object (vocab)
 vocab = set(wbtxt_w)
 # Display the size of Vocab
@@ -7802,12 +8844,12 @@ len(vocab)
 
 `nltk.FreqDist()` 函数用于生成整个文本中出现的词频分布，如下所示：
 
-```
+```python
 # Define Frequency Distribution object
 fdist = nltk.FreqDist(wbtxt_w)
 ```
 
-```
+```python
 sorted(fdist, key=fdist.__getitem__, reverse=True)
 [0:30]
 ['.', 'in', 'to', '"', 'the', '"', 'not', '-', 'when', 'on', 'a', 'is', 't', 'and', 'of', '(', 'page',
@@ -7815,11 +8857,11 @@ sorted(fdist, key=fdist.__getitem__, reverse=True)
 'bar', 'tab']
 ```
 
-上述代码生成了整个文本中使用频率最高的前30个单词和标点符号。*in*、*to* 和 *the* 位居前三，这与其他文献类似，因为 Firefox.Txt 文本是关于 Firefox 浏览器的用户讨论消息和内容的集合，类似于对话。
+上述代码生成了整个文本中使用频率最高的前 30 个单词和标点符号。`in`、`to` 和 `the` 位居前三，这与其他文献类似，因为 `Firefox.txt` 文本是关于 Firefox 浏览器的用户讨论消息和内容的集合，类似于对话。
 
-要排除停用词，如 *the* 和 *not*，请使用以下代码查看长度大于3的词的频率分布。
+要排除停用词，如 `the` 和 `not`，请使用以下代码查看长度大于 3 的词的频率分布。
 
-```
+```python
 # Import Matplotlib pyplot object
 import matplotlib.pyplot as pyplt
 pyplt.figure(figsize=(20, 8))
@@ -7830,24 +8872,26 @@ fdist.plot(50,cumulative=False)
 
 ![](img/88d4660cb765070eb78d07634d6263a6_349_0.png)
 
-排除停用词，如 *the, and, is,* 并创建一个元组字典来记录词频。基于此字典进行可视化并将其转换为 NLTK 频率分布图，如上所示。
+排除停用词，如 `the`、`and`、`is`，并创建一个元组字典来记录词频。基于此字典进行可视化并将其转换为 NLTK 频率分布图，如上所示。
 
 ### 研讨会 3.3 《福尔摩斯探案集》文本分析
 
-1.  读取 Adventures_Holmes.txt 文本文件。
-2.  将内容保存到字符串对象 "holmes_doc" 中。
-3.  使用停用词技术对 holmes_doc 进行分词。
-4.  生成一个移除停用词后的词元列表。
-5.  使用所学技术绘制该文献中出现频率最高的前30个词。
-6.  识别与词分布相关的任何特殊模式。如果没有，尝试前50个排名靠前的词。
+1. 读取 `Adventures_Holmes.txt` 文本文件。
+2. 将内容保存到字符串对象 `"holmes_doc"` 中。
+3. 使用停用词技术对 `holmes_doc` 进行分词。
+4. 生成一个移除停用词后的词元列表。
+5. 使用所学技术绘制该文献中出现频率最高的前 30 个词。
+6. 识别与词分布相关的任何特殊模式。如果没有，尝试前 50 个排名靠前的词。
 
 ## 13.6 与 WordCloud 集成
 
 ### 13.6.1 什么是 WordCloud？
 
 Wordcloud，也称为标签云，是一种数据可视化方法，常用于许多网络统计和数据分析场景。它是所有单词和关键词的图形表示，大小和颜色各异。在词云中，一个单词最大且加粗意味着它在文本（数据集）中出现频繁，如图 13.2 所示。
+
 要生成文本文档中所有出现的词的频率分布，最自然的方式是在 WordCloud 中生成统计信息。
-Python 提供了一个内置的 WordCloud 包 "WordCloud"。
+
+Python 提供了一个内置的 WordCloud 包 `"WordCloud"`。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_350_0.png)
 
@@ -7857,22 +8901,22 @@ Python 提供了一个内置的 WordCloud 包 "WordCloud"。
 
 首先使用 `pip install` 命令安装 WordCloud 包：
 
-```
+```python
 pip install WordCloud
 ```
 
-安装 WordCloud 包后，使用 import 命令导入 WordCloud 包，并使用 `generate_from_frequencies()` 方法调用频率生成器：
+安装 WordCloud 包后，使用 `import` 命令导入 WordCloud 包，并使用 `generate_from_frequencies()` 方法调用频率生成器：
 
-```
+```python
 # Import WordCloud as wCloud
 from wordcloud import WordCloud as wCloud
 ```
 
-```
+```python
 wcld = wCloud().generate_from_frequencies(fdist)
 ```
 
-```
+```python
 import matplotlib.pyplot as pyplt
 pyplt.figure(figsize=(20, 8))
 pyplt.imshow(wcld, interpolation='bilinear')
@@ -7884,12 +8928,12 @@ pyplt.show()
 
 ### 研讨会 3.4 《福尔摩斯探案集》的 WordCloud
 
-1.  读取 Adventures_Holmes.txt 文本文件。
-2.  将内容保存到字符串对象 "holmes_doc" 中。
-3.  使用停用词技术对 holmes_doc 进行分词。
-4.  生成移除停用词后的词元列表。
-5.  提取该文献中出现频率最高的前100个词。
-6.  为该文献生成 WordCloud。
+1. 读取 `Adventures_Holmes.txt` 文本文件。
+2. 将内容保存到字符串对象 `"holmes_doc"` 中。
+3. 使用停用词技术对 `holmes_doc` 进行分词。
+4. 生成移除停用词后的词元列表。
+5. 提取该文献中出现频率最高的前 100 个词。
+6. 为该文献生成 WordCloud。
 
 ## 13.7 使用 NLTK 进行词性标注
 
@@ -7898,8 +8942,10 @@ pyplt.show()
 ### 13.7.1 什么是词性标注？
 
 词性标注是指将句子/话语中的单词分类为特定的句法或语法功能的过程。
+
 英语中有九种主要的词性：名词、代词、形容词、动词、介词、副词、限定词、连词和感叹词。词性标注就是为句子/话语中的每个词元分配词性标签。
-NTLK 支持常用的标签集，如 PENN Treebank (Treebank 2024) 和 Brown Corpus，以创建用于特定自然语言处理应用的自定义标签。
+
+NLTK 支持常用的标签集，如 PENN Treebank (Treebank 2024) 和 Brown Corpus，以创建用于特定自然语言处理应用的自定义标签。
 
 ## 13.7 使用 NLTK 进行词性标注
 
@@ -7924,23 +8970,26 @@ NTLK 支持常用的标签集，如 PENN Treebank (Treebank 2024) 和 Brown Corp
 
 ### 13.7.2 通用词性标签集
 
-一个标签集包含12个通用词性类别，其构建是为了便于未来对句法结构进行无监督归纳的需求。当与原始树库数据结合时，这个通用标签集和映射产生了一个包含22种语言中常见词性的数据集（Albrechit 等人，2020；Antic 2021，Bird 等人，2009）。
+一个标签集包含 12 个通用词性类别，其构建是为了便于未来对句法结构进行无监督归纳的需求。当与原始树库数据结合时，这个通用标签集和映射产生了一个包含 22 种语言中常见词性的数据集（Albrechit 等人，2020；Antic 2021，Bird 等人，2009）。
+
 表 13.1 显示了英语通用词性标签集表。
 
 ### 13.7.3 PENN Treebank 标签集（英语和中文）
 
-英语 PENN Treebank 标签集用于斯图加特大学计算语言学研究所 TC 项目中由 Helmut Schmid 教授开发的英语语料库（TreeBank 2024）。表 13.2 显示了原始使用的45个 PENN Treebank 标签。
-该英语词性标签集的最新版本可在 Sketchengine.eu (Sketchengine 2024a) 找到，中文词性标签集可在 (Sketchengine 2024b) 找到。
-NLTK 提供从带标签的语料库（如 Brown Corpus (NLTK 2024)）到通用标签的直接映射以供实现，例如，标签 VBD（过去式动词）和 VB（动词原形）在通用标签集中仅映射到 VERB。
+英语 PENN Treebank 标签集用于斯图加特大学计算语言学研究所 TC 项目中由 Helmut Schmid 教授开发的英语语料库（TreeBank 2024）。表 13.2 显示了原始使用的 45 个 PENN Treebank 标签。
 
-```
-[42] # Import Brown Corpus as bwn
+该英语词性标签集的最新版本可在 Sketchengine.eu (Sketchengine 2024a) 找到，中文词性标签集可在 (Sketchengine 2024b) 找到。
+
+NLTK 提供从带标签的语料库（如 Brown Corpus (NLTK 2024)）到通用标签的直接映射以供实现，例如，标签 `VBD`（过去式动词）和 `VB`（动词原形）在通用标签集中仅映射到 `VERB`。
+
+```python
+# Import Brown Corpus as bwn
 from nltk.corpus import brown as bwn
 ```
 
 340 13 研讨会#3：使用自然语言工具包进行词性标注（第5-6小时）
 
-表 13.2 原始使用的45个 PENN Treebank 标签集
+表 13.2 原始使用的 45 个 PENN Treebank 标签集
 
 | 编号 | 词性标签 | 描述 | 示例 | 编号 | 词性标签 | 描述 | 示例 |
 |---|---|---|---|---|---|---|---|
@@ -7951,22 +9000,29 @@ from nltk.corpus import brown as bwn
 | 5 | FW | 外来词 | les | 28 | VBD | 动词 - 过去式 | drank |
 | 6 | IN | 介词，从属连词 | in, of, by, like | 29 | VBG | 动词 - 动名词 | drinking |
 | 7 | JJ | 形容词 | big, wide, green | 30 | VBN | 动词 - 过去分词 | drunk |
-| 8 | JJR | 形容词，比较级 | bigger, wider, greener | 31 | VBP | 动词 - 非第三人称单数现在时 | drink |
-| 9 | JJS | 形容词，最高级 | biggest, wildest, greenest | 32 | VBZ | 动词 - 第三人称单数现在时 | drinks |
-| 10 | LS | 列表标记 | 1), One, i | 33 | WDT | wh-限定词 | which, that |
-| 11 | MD | 情态动词 | can, could, shall, will | 34 | WP | wh-代词 | who, what |
-| 12 | NN | 名词，单数或不可数 | table, shop | 35 | WP$ | 所有格 wh-代词 | whose, those |
-| 13 | NNS | 名词复数 | tables, shops | 36 | WRB | wh-副词 | where, when, how |
-| 14 | NNP | 专有名词，单数 | Samsung | 37 | # | # | # |
-| 15 | NNPS | 专有名词，复数 | Vikings | 38 | $ | $ | $ |
-| 16 | PDT | 前限定词 | all/both the students | 39 | " | 左引号 | ' " |
-| 17 | POS | 所有格结尾 | friend's | 40 | `` | 右引号 | ' " |
-| 18 | PP | 人称代词 | I, he, it, you | 41 | ( | 左括号 | ( { |
-| 19 | PPZ | 物主代词 | my, his, your, one's | 42 | ) | 右括号 | ) } |
-| 20 | RB | 副词 | however, quickly, here | 43 | , | 逗号 | , |
-| 21 | RBR | 副词，比较级 | better, quicker | 44 | : | 句末标点 | . ! ? |
-| 22 | RBS | 副词，最高级 | best, quickest | 45 | : | 句中标点 | : ; ... - |
-| 23 | RP | 小品词 | of, up (e.g. give up) | | | | |
+
+
+
+# 词性标注标签集
+
+| 编号 | 标签 | 描述 | 示例 | 编号 | 标签 | 描述 | 示例 |
+|------|------|------|------|------|------|------|------|
+| 8 | `JJR` | 形容词，比较级 | bigger, wider, greener | 31 | `VBP` | 动词 - 非第三人称单数现在时 | drink |
+| 9 | `JJS` | 形容词，最高级 | biggest, wildest, greenest | 32 | `VBZ` | 动词 - 第三人称单数现在时 | drinks |
+| 10 | `LS` | 列表标记 | 1), One, i | 33 | `WDT` | wh-限定词 | which, that |
+| 11 | `MD` | 情态动词 | can, could, shall, will | 34 | `WP` | wh-代词 | who, what |
+| 12 | `NN` | 名词，单数或不可数 | table, shop | 35 | `WP$` | 所有格 wh-代词 | whose, those |
+| 13 | `NNS` | 名词复数 | tables, shops | 36 | `WRB` | wh-副词 | where, when, how |
+| 14 | `NNP` | 专有名词，单数 | Samsung | 37 | `#` | `#` | `#` |
+| 15 | `NNPS` | 专有名词，复数 | Vikings | 38 | `$` | `$` | `$` |
+| 16 | `PDT` | 前限定词 | all/both the students | 39 | `"` | 左引号 | ' " |
+| 17 | `POS` | 所有格结尾 | friend's | 40 | `` ` `` | 右引号 | ' " |
+| 18 | `PP` | 人称代词 | I, he, it, you | 41 | `(` | 左括号 | ( { |
+| 19 | `PPZ` | 物主代词 | my, his, your, one's | 42 | `)` | 右括号 | ) } |
+| 20 | `RB` | 副词 | however, quickly, here | 43 | `,` | 逗号 | , |
+| 21 | `RBR` | 副词，比较级 | better, quicker | 44 | `:` | 句末标点 | . ! ? |
+| 22 | `RBS` | 副词，最高级 | best, quickest | 45 | `:` | 句中标点 | : ; ... - |
+| 23 | `RP` | 小品词 | of, up (e.g. give up) | | | | |
 
 ## 13.7 使用NLTK进行词性标注
 
@@ -7981,11 +9037,12 @@ from nltk.corpus import brown as bwn
 ('jury', 'NN'), ('further', 'RBR'), ('said', 'VBD'), ('in', 'IN')]
 ```
 
-在上面的示例代码中，Fulton被标注为NP-TL，这是一个*专有名词（NP）*出现在标题（TL）上下文中的情况，在布朗语料库中映射到通用标签集中的*名词*。在自然语言处理应用中，应考虑使用这些子类别，而不是通用的泛化标签。
+在上面的示例代码中，`Fulton`被标注为`NP-TL`，这是一个*专有名词（NP）*出现在标题（TL）上下文中的情况，在布朗语料库中映射到通用标签集中的*名词*。在自然语言处理应用中，应考虑使用这些子类别，而不是通用的泛化标签。
 
 ### 13.7.4 词性标注的应用
 
 词性标注广泛应用于许多自然语言处理应用中，从信息抽取和命名实体识别到情感分析和问答系统。
+
 尝试以下代码，看看它是如何工作的：
 
 ```python
@@ -8040,7 +9097,7 @@ from nltk import ne_chunk as chunk
 chunk(utt_tagged)
 ```
 
-NLTK的chunk()函数应用于命名实体识别，在此示例中将组块South America识别为地缘政治实体（GPE）。到目前为止，我们使用了NLTK内置的标注器示例。下一节将探讨如何开发自己的词性标注器。
+NLTK的`chunk()`函数应用于命名实体识别，在此示例中将组块`South America`识别为地缘政治实体（GPE）。到目前为止，我们使用了NLTK内置的标注器示例。下一节将探讨如何开发自己的词性标注器。
 
 ```python
 # 尝试另一个示例
@@ -8054,7 +9111,7 @@ utt_tagged = p_tag(utt_tok)
 chunk(utt_tagged)
 ```
 
-1. 在此示例中，系统将'$'、'30.8'和'.'视为单独的标记。这至关重要，因为缩写形式有其自身的语义含义和词性，这引出了NLTK库词性标注器的后续部分。
+1. 在此示例中，系统将`'$'`、`'30.8'`和`'.'`视为单独的标记。这至关重要，因为缩写形式有其自身的语义含义和词性，这引出了NLTK库词性标注器的后续部分。
 2. NLTK库中的词性标注器为某些单词输出特定的标签。
 3. 然而，在此示例中它犯了一个错误。错误在哪里？
 4. 比较以下句子的词性标注以找出问题。请解释。
@@ -8070,11 +9127,11 @@ Tokens are: ['Can', 'you', 'please', 'buy', 'me', 'New-Zealand', 'Icecream', '?'
 
 ## 研讨会 3.5 在《福尔摩斯历险记》上进行词性标注
 
-1. 读取Adventures_Holmes.txt文本文件。
-2. 将内容保存到字符串对象"holmes_doc"中。
+1. 读取`Adventures_Holmes.txt`文本文件。
+2. 将内容保存到字符串对象`holmes_doc`中。
 3. 从这部文学作品的三个故事中提取三个典型的句子。
 4. 对这些句子使用词性标注。
-5. 使用ne_chunk函数显示这三个句子的词性标注树。
+5. 使用`ne_chunk`函数显示这三个句子的词性标注树。
 6. 比较这些示例句子的词性标注，并研究它们是如何工作的。
 
 ## 13.8 使用NLTK创建自己的词性标注器
@@ -8126,7 +9183,7 @@ def RUtterance(utt_tagged):
     return list(utt)
 ```
 
-函数*ufeatures()*将输入文本转换为特征字典对象，其中每个话语都传递了当前标记单词的相应索引，从中提取特征。让我们使用带有通用标签的treebank已标注话语来标记和训练数据：
+函数`ufeatures()`将输入文本转换为特征字典对象，其中每个话语都传递了当前标记单词的相应索引，从中提取特征。让我们使用带有通用标签的treebank已标注话语来标记和训练数据：
 
 ```python
 utt_tagged = nltk.corpus.treebank.tagged_sents(tagset='universal')
@@ -8140,6 +9197,7 @@ utt_tagged
 1. 在此示例中，为简单起见使用了通用标签。
 2. 当然，也可以使用细粒度的treebank词性标签进行实现。
 3. 一旦这样做，现在就可以从语料库中提取每个已标注话语的特征，并带有训练标签。
+
 使用以下代码提取特征：
 
 ```python
@@ -8157,7 +9215,7 @@ def exfeatures(utt_tag):
 X, y = exfeatures(utt_tagged)
 ```
 
-此示例使用DVect将特征值字典转换为训练向量。如果suffix3特征的可能值数量为40，则输出中将有40个特征。使用以下代码进行DVect：
+此示例使用`DVect`将特征值字典转换为训练向量。如果`suffix3`特征的可能值数量为40，则输出中将有40个特征。使用以下代码进行`DVect`：
 
 ```python
 # 定义样本大小
@@ -8176,7 +9234,7 @@ Xtrain, Xtest, ytrain, ytest = tt_split(Xtran, ysap, test_size=0.2, random_state
 
 ## 研讨会 3.5 词性标注器验证
 
-系统训练完成后，可以使用一些示例话语进行词性标注器验证。但在传递给 `ptag_predict()` 方法之前，需要先通过 `ufeatures()` 方法提取特征，如下所示：
+系统训练完成后，可以使用一些示例话语进行词性标注器验证。但在传递给`ptag_predict()`方法之前，需要先通过`ufeatures()`方法提取特征，如下所示：
 
 ```python
 # Define the POS Tags Predictor class (ptag_predict)
@@ -8188,7 +9246,7 @@ def ptag_predict(utt):
     return zip(utt, tgs)
 ```
 
-使用 `ufeatures()` 方法将话语转换为相应的特征。从该方法提取的特征字典使用先前训练好的 `dvect` 进行向量化：
+使用`ufeatures()`方法将话语转换为相应的特征。从该方法提取的特征字典使用先前训练好的`dvect`进行向量化：
 
 ```python
 # Test with a sample utterance (utt3)
@@ -8207,7 +9265,7 @@ for utt_tagged in ptag_predict(utt3.split()):
 ('tagger', 'NOUN')
 ```
 
-使用示例话语“utt3”并调用 `ptag_predict()` 方法，输出 utt3 中每个词元的标签，然后检查其准确性。
+使用示例话语`utt3`并调用`ptag_predict()`方法，输出`utt3`中每个词元的标签，然后检查其准确性。
 
 ```python
 predict = rfclassifier.predict(Xtest)
@@ -8218,11 +9276,13 @@ a_score(ytest, predict)
 0.9365
 ```
 
-整体 `a_score` 的准确率约为 93.6%，令人满意。接下来，让我们查看混淆矩阵（c-mat），以检查词性标注器的表现如何。
+整体`a_score`的准确率约为93.6%，令人满意。接下来，让我们查看混淆矩阵（c-mat），以检查词性标注器的表现如何。
 
 ```python
 c_mat = c_matrix(ytest, predict)
 ```
+
+
 
 ```python
 pyplt.figure(figsize=(10,10))
@@ -8248,35 +9308,54 @@ print(sfeatures[0:20])
 [('prefix1="*', 0.018027666774656427), ('capitalized', 0.014560536843271387), ('dist_from_last', 0.013067122358738224), ('prefix2=th', 0.011508009921371423), ('suffix2=he', 0.010995137232578216), ('prefix2=,', 0.01084329284042313), ('suffix2=ed', 0.01065544048464163), ('prefix1=\'', 0.010442335119192925), ('suffix1=d', 0.010042966512875777), ('dist_from_first', 0.010020085126011984), ('word=the', 0.009518771614554129), ('numeric', 0.008902146191801517), ('prefix1=t', 0.008316132993197207), ('suffix1=s', 0.008264535100812235), ('word=.', 0.00802534859280316), ('suffix3=,', 0.007825258495661055), ('prefix3=the', 0.007328831604325926), ('prefix2=,', 0.007323771203933977), ('suffix3=the', 0.006992438126037274), ('prefix1=\'', 0.006974723571575362)]
 ```
 
-1.  随机森林的特征重要性存储在 Python 的 `feature_importances` 列表中。一些后缀特征的重要性得分高于其他特征。
-2.  例如，以 *-ed* 结尾的词通常是过去时态的动词，这在许多情况下是合理的；而标点符号（如逗号）在某些情况下可能会影响词性标注的性能。
+1. 随机森林的特征重要性存储在 Python 的 `feature_importances` 列表中。一些后缀特征的重要性得分高于其他特征。
+
+2. 例如，以 *-ed* 结尾的词通常是过去时态的动词，这在许多情况下是合理的；而标点符号（如逗号）在某些情况下可能会影响词性标注的性能。
 
 ## 研讨会 3.6 使用附加标注器重新审视《福尔摩斯历险记》的词性标注
 
-1.  读取 `Adventures_Holmes.txt` 文本文件。
-2.  将内容保存到字符串对象“holmes_doc”中。
-3.  从这部文学作品的三个故事中提取三个典型句子。
-4.  使用所学方法创建自己的词性标注器。需要添加或使用哪些新的词性标签？
-5.  尝试使用新的词性标注器处理这三个典型句子，并将结果与之前的研讨会进行比较。
+1. 读取 `Adventures_Holmes.txt` 文本文件。
+
+2. 将内容保存到字符串对象 `holmes_doc` 中。
+
+3. 从这部文学作品的三个故事中提取三个典型句子。
+
+4. 使用所学方法创建自己的词性标注器。需要添加或使用哪些新的词性标签？
+
+5. 尝试使用新的词性标注器处理这三个典型句子，并将结果与之前的研讨会进行比较。
 
 ### 参考文献
 
 Albrecht, J., Ramachandran, S. and Winkler, C. (2020) Blueprints for Text Analytics Using Python: Machine Learning-Based Solutions for Common Real World (NLP) Applications. O'Reilly Media.
+
 Antic, Z. (2021) Python Natural Language Processing Cookbook: Over 50 recipes to understand, analyze, and generate text for implementing language processing tasks. Packt Publishing.
+
 Bird, S., Klein, E., and Loper, E. (2009). Natural language processing with python. O'Reilly.
+
 Doyle, A. C. (2019) The Adventures of Sherlock Holmes (AmazonClassics Edition). AmazonClassics.
+
 Gutenberg (2024) Project Gutenberg official site. https://www.gutenberg.org/ Accessed 17 Dec 2024.
+
 Hardeniya, N., Perkins, J. and Chopra, D. (2016) Natural Language Processing: Python and NLTK. Packt Publishing.
+
 Kedia, A. and Rasu, M. (2020) Hands-On Python Natural Language Processing: Explore tools and techniques to analyze and process text with a view to building real-world NLP applications. Packt Publishing.
+
 NLTK (2024) NLTK official site. https://www.nltk.org/. Accessed 17 Dec 2024.
+
 NLPGitHub (2024) URL: https://github.com/raymondshtlee/NLP/. Accessed 17 Dec 2024.
+
 Perkins, J. (2014). Python 3 text processing with NLTK 3 cookbook. Packt Publishing Ltd.
+
 Sketchengine (2024a) Recent version of English POS Tagset by Sketchengine. https://www.sketchengine.eu/english-treetagger-pipeline-2/. Accessed 17 Dec 2024.
+
 Sketchengine (2024b) Recent version of Chinese POS Tagset by Sketchengine. https://www.sketchengine.eu/chinese-penn-treebank-part-of-speech-tagset/. Accessed 17 Dec 2024.
+
 Treebank (2024) Penn TreeBank Release 2 official site. https://catalog.ldc.upenn.edu/docs/LDC95T7/treebank2.index.html. Accessed 17 Dec 2024.
+
 Tuchong (2024) A sample WordCloud. URL: https://stock.tuchong.com/image/detail?imageId=920077068255363088. Accessed 28 Dec 2024.
 
 # 第 14 章
+
 ## 研讨会 #4 使用 spaCy 进行语义分析和词向量（第 7-8 小时）
 
 ## 14.1 引言
@@ -8286,9 +9365,13 @@ Tuchong (2024) A sample WordCloud. URL: https://stock.tuchong.com/image/detail?i
 请确保在开始研讨会之前安装以下 Python 包：
 
 - Python（演示版本 3.11.9）
+
 - NLTK（演示版本 3.9.1）
+
 - matplotlib（演示版本 3.9.2）
+
 - scikit-learn（演示版本 1.5.1）
+
 - spacy（演示版本 3.4.4）
 
 如果这些包未安装在 PC/笔记本电脑上，请使用 `pip install xxx` 命令。本次研讨会使用的详细需求列表和 Python 包版本可在 NLP GitHub 仓库（NLPGitHub 2024）中的 `requirements.txt` 文件中找到。
@@ -8306,7 +9389,9 @@ Tuchong (2024) A sample WordCloud. URL: https://stock.tuchong.com/image/detail?i
 本次研讨会将涵盖以下主题（Altinok 2021；Arumugam 和 Shanmugamani 2018；Perkins 2014；spaCy 2024；Srinivasa-Desikan 2018；Vasilev 2020）：
 
 - 理解词向量
+
 - 使用 spaCy 的预训练向量
+
 - 高级语义相似度方法
 
 ## 14.3 理解词向量
@@ -8318,6 +9403,7 @@ Tuchong (2024) A sample WordCloud. URL: https://stock.tuchong.com/image/detail?i
 让我们看看一种为单词分配向量的基本方法：
 
 - 为词汇表中的每个单词分配一个索引值，并将此值编码为稀疏向量。
+
 - 考虑 *tennis* 作为词汇表，并根据词汇表顺序为每个单词分配索引，如表 14.1 所示。
 
 **表 14.1 一个由九个单词组成的基本词向量示例**
@@ -8368,7 +9454,9 @@ Tuchong (2024) A sample WordCloud. URL: https://stock.tuchong.com/image/detail?i
 这种文本表示方法易于计算、调试和解释。到目前为止看起来不错，但存在潜在问题：
 
 - 向量是稀疏的。每个向量包含许多0，但只有一个1。如果含义相似的单词可以分组共享维度，这种向量会消耗大量空间。此外，数值算法通常不接受高维和稀疏向量。
+
 - 庞大的词汇表相当于高维向量，对于内存存储和计算来说是不切实际的。
+
 - 相似的单词没有被赋予相似的向量，导致向量没有意义，例如，*cheese*、*topping*、*salami* 和 *pizza* 具有相关含义，但向量却不相关。这些向量取决于对应单词的索引，并在词汇表中随机分配，这表明独热编码向量无法捕捉语义关系，违背了词向量旨在解决前述问题的目的。
 
 ## 14.4 初识词向量
@@ -8389,8 +9477,11 @@ the 0.418 0.24968 -0.41242 0.1217 0.34527 -0.044457 -0.49688 -
 > 这是单词 *the* 的一个50维向量，这些维度是浮点数
 
 1. 这些维度代表什么？
+
 2. 这些单独的维度通常没有固有的含义，而是代表向量空间中的位置，这些向量之间的距离表示相应单词含义的相似性。
+
 3. 因此，一个单词的含义分布在各个维度上。
+
 4. 这种单词含义的表示类型被称为分布式语义。
 
 使用来自 (TensorFlow 2024) 的 TensorFlow 词向量可视化工具，Google 提供了10,000个单词的词向量。每个向量是200维的，并投影到三维空间进行可视化。让我们看看图14.4中 *tennis* 的表示。
@@ -8419,6 +9510,8 @@ the 0.418 0.24968 -0.41242 0.1217 0.34527 -0.044457 -0.49688 -
 
 例如，性别映射将 *Queen* 和 *King* 表示为 *Queen*—*Woman* + *Man* = *King*。如果从 *Queen* 中减去 *woman* 并加上 *Man*，就得到 *King*。那么，这个类比解释了女王之于国王，就像女人之于男人。嵌入可以生成类比，如性别、时态和首都城市，如图14.7所示。
 
+
+
 ![](img/88d4660cb765070eb78d07634d6263a6_372_0.png)
 
 图 14.7 由词向量创建的类比
@@ -8427,9 +9520,11 @@ the 0.418 0.24968 -0.41242 0.1217 0.34527 -0.044457 -0.49688 -
 
 有多种方法可以生成和预训练词向量：
 
-1. word2vec 是 Google 创建的一种统计算法的名称，用于生成词向量。词向量通过神经网络架构进行训练，该架构处理单词窗口，并根据周围单词预测每个单词的向量。这些预训练的词向量可以从 Synthetic (2024) 下载。
-2. Glove 向量由斯坦福 NLP 小组发明。该方法依赖于单词共现矩阵中使用的奇异值分解。预训练向量可在 nlp.stanford.edu (Stanford 2024) 获取。
-3. fastText (FastText 2024) 由 Facebook Research 创建，类似于 word2vec。word2vec 基于上下文预测单词，而 fastText 预测子词，即字符 N-gram。例如，单词 *chair* 生成以下子词：
+1. `word2vec`是 Google 创建的一种统计算法的名称，用于生成词向量。词向量通过神经网络架构进行训练，该架构处理单词窗口，并根据周围单词预测每个单词的向量。这些预训练的词向量可以从 Synthetic (2024) 下载。
+
+2. `Glove`向量由斯坦福 NLP 小组发明。该方法依赖于单词共现矩阵中使用的奇异值分解。预训练向量可在 `nlp.stanford.edu` (Stanford 2024) 获取。
+
+3. `fastText` (FastText 2024) 由 Facebook Research 创建，类似于 `word2vec`。`word2vec`基于上下文预测单词，而`fastText`预测子词，即字符 N-gram。例如，单词 *chair* 生成以下子词：
 
 ```
 ch, ha, ai, ir, cha, hai, air
@@ -8437,9 +9532,9 @@ ch, ha, ai, ir, cha, hai, air
 
 ## 14.7 spaCy 预训练词向量
 
-词向量是许多 spaCy 语言模型的一部分。例如，en_core_web_md 模型附带了20,000个单词的300维向量，而 en_core_web_lg 模型附带了685,000个单词词汇表的300维向量。通常，小型模型（名称以 sm 结尾）不包含任何词向量，而是包含上下文敏感的张量。可以执行语义相似度计算，但结果不如词向量计算准确。
+词向量是许多 spaCy 语言模型的一部分。例如，`en_core_web_md`模型附带了20,000个单词的300维向量，而 `en_core_web_lg`模型附带了685,000个单词词汇表的300维向量。通常，小型模型（名称以 `sm`结尾）不包含任何词向量，而是包含上下文敏感的张量。可以执行语义相似度计算，但结果不如词向量计算准确。
 
-单词的向量通过 token.vector 方法获取。让我们看看使用代码查询 *banana* 的词向量：
+单词的向量通过 `token.vector`方法获取。让我们看看使用代码查询 *banana* 的词向量：
 
 ```
 # Import spaCy and load the en_core_web_md model
@@ -8475,7 +9570,7 @@ array([ 0.20778, -2.4151, 0.36605, 2.0139, -0.23752, -3.1952,
 
 ![](img/88d4660cb765070eb78d07634d6263a6_373_0.png)
 
-在这个例子中，*token.vector* 返回一个 NumPy ndarray。使用以下命令调用 NumPy 方法获取结果。
+在这个例子中，`token.vector`返回一个 NumPy ndarray。使用以下命令调用 NumPy 方法获取结果。
 
 ```
 type(utt1[3].vector)
@@ -8570,9 +9665,10 @@ utt4[2].similarity(utt5[3])
 ```
 
 1.  上述代码段计算了两个句子*I visited England*和*I went to London*之间的语义相似度。
+
 2.  相似度分数足够高，可以认为两个句子是相似的（相似度范围从0到1，0代表无关，1代表完全相同）。
 
-毫不奇怪，`*similarity()*`方法在比较对象与其自身时返回1：
+毫不奇怪，`similarity()`方法在比较对象与其自身时返回1：
 
 ```python
 [13] utt4.similarity(utt4)
@@ -8593,13 +9689,13 @@ vocab = nlp("cat dog tiger elephant bird monkey lion cheetah burger pizza food c
 words = [word.text for word in vocab]
 ```
 
-创建词向量vecs：
+创建词向量`vecs`：
 
 ```python
 [15] vecs = np.vstack([word.vector for word in vocab if word.has_vector])
 ```
 
-使用主成分分析（PCA）相似度分析，并用plt类绘制相似度结果。
+使用主成分分析（PCA）相似度分析，并用`plt`类绘制相似度结果。
 
 ```python
 [16] pca = PCA(n_components=2)
@@ -8612,13 +9708,19 @@ for word, coord in zip(words, vecs_transformed):
 plt.show()
 ```
 
-1.  导入matplotlib库以创建图表。
+1.  导入`matplotlib`库以创建图表。
+
 2.  接下来的两个导入用于向量计算。
-3.  导入spaCy并创建一个nlp对象。
+
+3.  导入spaCy并创建一个`nlp`对象。
+
 4.  从词汇表创建一个Doc对象。
+
 5.  通过调用`np.vstack`垂直堆叠词向量。
+
 6.  将向量投影到二维空间进行可视化，因为它们是300维的。通过PCA提取两个主成分进行投影。
-7.  创建散点图，其余代码处理matplotlib函数调用。
+
+7.  创建散点图，其余代码处理`matplotlib`函数调用。
 
 它表明spaCy词向量可以可视化两个语义类是如何分组的。动物之间的距离减小并均匀分布，而食物类则在组内形成了子组。
 
@@ -8626,9 +9728,12 @@ plt.show()
 
 在这个工作坊中，我们刚刚学习了如何使用spaCy生成词向量来比较两个文本对象/文档的相似度。尝试使用*《福尔摩斯探案集》*（Doyle 2019; Gutenberg 2024）从这部侦探故事中选择两个“代表性”文本：
 
-1.  读取Adventures_Holmes.txt文本文件。
-2.  将内容保存到字符串对象"holmes_doc"中。
+1.  读取`Adventures_Holmes.txt`文本文件。
+
+2.  将内容保存到字符串对象`holmes_doc`中。
+
 3.  为这两个文本绘制语义图。
+
 4.  对这两个文档执行相似度文本分析。看看能发现什么。
 
 ## 14.9 使用spaCy的高级语义相似度方法
@@ -8673,9 +9778,9 @@ plt.show()
 
 请注意，这里计算的是语义相似度分数，而不是距离。当向量重合时，可能的最高值为1；当两个向量垂直时，最低分数为0。余弦距离是1—cos(θ)，它是一个距离函数。
 
-spaCy使用余弦相似度来计算语义相似度。因此，调用similarity方法有助于执行余弦相似度计算。
+spaCy使用余弦相似度来计算语义相似度。因此，调用`similarity`方法有助于执行余弦相似度计算。
 
-到目前为止，我们已经学会了计算相似度分数，但还没有发现单词的含义。显然，并非句子中的所有单词对句子的语义都有相同的影响。similarity方法只会计算语义相似度分数，但需要正确的关键词才能进行计算结果的比较。
+到目前为止，我们已经学会了计算相似度分数，但还没有发现单词的含义。显然，并非句子中的所有单词对句子的语义都有相同的影响。`similarity`方法只会计算语义相似度分数，但需要正确的关键词才能进行计算结果的比较。
 
 考虑以下文本片段：
 
@@ -8686,10 +9791,15 @@ spaCy使用余弦相似度来计算语义相似度。因此，调用similarity�
 既然我们已经学会了如何计算相似度分数，下一节将学习在哪里寻找含义。它将涵盖一个关于文本分类的案例研究，然后通过使用相似度分数计算的关键短语提取来改进任务结果。
 
 - 一只狗
+
 - 我的狗
+
 - 我漂亮的狗
+
 - 一只漂亮的狗
+
 - 一只漂亮又快乐的狗
+
 - 我快乐又可爱的狗
 
 ## 14.9.4 使用语义相似度对文本进行分类
@@ -8711,7 +9821,10 @@ for utt in utt6.sents:
 ```
 
 执行以下步骤：
-创建一个包含三个前述句子的Doc对象。对于每个句子，计算与*香水*的相似度分数，并通过在句子上调用similarity()方法打印分数。*香水*与第一个句子的相似度很小，表明该句子与搜索关键词无关。第二个句子看起来相关，这意味着语义相似度被正确识别。
+
+创建一个包含三个前述句子的Doc对象。对于每个句子，计算与*香水*的相似度分数，并通过在句子上调用`similarity()`方法打印分数。*香水*与第一个句子的相似度很小，表明该句子与搜索关键词无关。第二个句子看起来相关，这意味着语义相似度被正确识别。
+
+
 
 第三个句子呢？脚本识别出第三个句子在某种程度上是相关的，很可能是因为它包含了单词*瓶子*，而香水是装在瓶子里出售的。单词*瓶子*与单词*香水*出现在相似的上下文中。因此，这个句子与搜索关键词的相似度分数不够小；此外，第二个和第三个句子的分数差距不够大，无法使第二个句子显得突出。
 
@@ -8729,7 +9842,7 @@ for utt in utt6.sents:
 
 什么是名词短语？名词短语（NP）是由一个名词及其修饰语组成的一组词。修饰语通常是代词、形容词和限定词。以下短语是名词短语：
 
-spaCy通过解析依存句法分析器的输出来提取名词短语。它可以使用doc.noun_chunks方法识别句子的名词短语：
+`spaCy`通过解析依存句法分析器的输出来提取名词短语。它可以使用`doc.noun_chunks`方法识别句子的名词短语：
 
 ```
 [18] utt7 = nlp( "My beautiful and cute dog jumped over the fence" )
@@ -8756,10 +9869,14 @@ spaCy通过解析依存句法分析器的输出来提取名词短语。它可以
 ```
 
 对于前面的代码，执行以下操作：
+
 1. 遍历句子。
-2. 为每个句子提取名词短语块并将其存储在python列表中。
-3. 将列表中的名词短语块连接成一个python字符串，并将其转换为doc对象。
-4. 将这个名词短语块的doc对象与搜索关键词*香水*进行比较，以确定语义相似度分数。
+
+2. 为每个句子提取名词短语块并将其存储在`python`列表中。
+
+3. 将列表中的名词短语块连接成一个`python`字符串，并将其转换为`doc`对象。
+
+4. 将这个名词短语块的`doc`对象与搜索关键词*香水*进行比较，以确定语义相似度分数。
 
 如果将这些分数与之前的分数进行比较，可以注意到第一个句子仍然不相关，因此其分数略有下降，但第二个句子的分数显著增加。此外，第二个和第三个句子的分数彼此相距较远，反映出第二个句子是最相关的句子。
 
@@ -8768,11 +9885,14 @@ spaCy通过解析依存句法分析器的输出来提取名词短语。它可以
 在某些情况下，可以专注于提取专有名词而不是每个名词。因此，需要提取命名实体。让我们比较以下段落：
 
 > “谷歌搜索，通常被称为谷歌，是当今最受欢迎的搜索引擎。它每天处理大量的查询。”
+
 “微软必应是另一个受欢迎的搜索引擎。微软以其明星产品微软Windows而闻名，这是一款在全球销售的流行操作系统。”
+
 “死海是世界上最低的湖泊，位于以色列的约旦河谷。它也是世界上最咸的湖泊。”
 
 代码应该能够识别出前两个段落是关于大型科技公司及其产品的，而第三个段落是关于地理位置的。
-比较这些句子中的所有名词短语可能没有帮助，因为其中许多（如volume）与分类无关。这些段落的主题由其中的短语决定，即*谷歌搜索*、*谷歌*、*微软必应*、*微软*、*Windows*、*死海*、*约旦河谷*和*以色列*。spaCy可以识别这些实体：
+
+比较这些句子中的所有名词短语可能没有帮助，因为其中许多（如`volume`）与分类无关。这些段落的主题由其中的短语决定，即*谷歌搜索*、*谷歌*、*微软必应*、*微软*、*Windows*、*死海*、*约旦河谷*和*以色列*。`spaCy`可以识别这些实体：
 
 ```
 [22] utt8 = nlp( "Google Search, often referred as Google, is the most popular search engine nowadays. It answers a huge volume of queries every day." )
@@ -8784,86 +9904,124 @@ utt10 = nlp( "The Dead Sea is the lowest lake in the world, located in the Jorda
 
 通过提取（1）关键短语；（2）并比较命名实体，已学会进一步改进文档相似性比较的语义分析结果。尝试在《福尔摩斯探案集》中使用这些技术：
 
-1.  从这部小说中提取三段“代表性文本”。
-2.  进行关键短语提取，以提高与工作坊 4.1 结果相比的相似度。
-3.  提取并比较命名实体，以识别该文学作品中的重要命名实体，从而进一步提高语义分析性能。
-4.  记得绘制语义图，以展示这些实体和关键词之间的关系。
-5.  讨论并解释可以发现什么。
+1. 从这部小说中提取三段“代表性文本”。
+
+2. 进行关键短语提取，以提高与工作坊 4.1 结果相比的相似度。
+
+3. 提取并比较命名实体，以识别该文学作品中的重要命名实体，从而进一步提高语义分析性能。
+
+4. 记得绘制语义图，以展示这些实体和关键词之间的关系。
+
+5. 讨论并解释可以发现什么。
 
 ### 参考文献
 
 Albrecht, J., Ramachandran, S. and Winkler, C. (2020) Blueprints for Text Analytics Using Python: Machine Learning-Based Solutions for Common Real World (NLP) Applications. O’Reilly Media.
+
 Altinok, D. (2021) Mastering spaCy: An end-to-end practical guide to implementing NLP applications using the Python ecosystem. Packt Publishing.
+
 Arumugam, R., & Shanmugamani, R. (2018). Hands-on natural language processing with python. Packt Publishing.
+
 Bird, S., Klein, E., and Loper, E. (2009). Natural language processing with python. O’Reilly.
+
 Doyle, A. C. (2019) The Adventures of Sherlock Holmes (AmazonClassics Edition). AmazonClassics.
+
 FastText (2024) FastText official site. https://fasttext.cc/. Accessed 17 Dec 2024.
+
 Gutenberg (2024) Project Gutenberg official site. https://www.gutenberg.org/. Accessed 17 Dec 2024.
+
 Hardeniya, N., Perkins, J. and Chopra, D. (2016) Natural Language Processing: Python and NLTK. Packt Publishing.
+
 Kedia, A. and Rasu, M. (2020) Hands-On Python Natural Language Processing: Explore tools and techniques to analyze and process text with a view to building real-world NLP applications. Packt Publishing.
+
 NLTK (2024) NLTK official site. https://www.nltk.org/. Accessed 17 Dec 2024.
+
 NLPGitHub (2024) URL: https://github.com/raymondshtlee/NLP/. Accessed 17 Dec 2024.
+
 Perkins, J. (2014). Python 3 text processing with NLTK 3 cookbook. Packt Publishing Ltd.
+
 SpaCy (2024) spaCy official site. https://spacy.io/. Accessed 17 Dec 2024.
+
 Srinivasa-Desikan, B. (2018). Natural language processing and computational linguistics: A practical guide to text analysis with python, gensim, SpaCy, and keras. Packt Publishing, Limited.
+
 Stanford (2024) NLP.stanford.edu Glove official site. https://nlp.stanford.edu/projects/glove/. Accessed 17 Dec 2024.
+
 Synthetic (2024) Synthetic Intelligent Network site on Word2Vec Model. https://developer.syn.co.in/tutorial/bot/oscova/pretrained-vectors.html#word2vec-and-glove-models. Accessed 17 Dec 2024.
+
 TensorFlow (2024) TensorFlow official site. https://projector.tensorflow.org/. Accessed 17 Dec 2024.
+
 Vasiliev, Y. (2020) Natural Language Processing with Python and spaCy: A Practical Introduction. No Starch Press.
 
 ## 第 15 章
+
 ### 工作坊 #5：情感分析与文本分类（第 9-10 小时）
 
 ### 15.1 引言
 
-NLTK 和 spaCy 是两个主要的 Python 自然语言处理实现工具，用于基础文本处理、N-gram 建模、词性标注和语义分析，这些已在前四个工作坊中介绍。工作坊 5 将探讨如何将这些自然语言处理实现技术定位到两个重要的自然语言处理应用中：文本分类和情感分析。TensorFlow 和 Kera 是实现 LSTM 的两个关键组件，LSTM 是机器学习中常用的一种循环神经网络，尤其在自然语言处理应用中。
+`NLTK`和`spaCy`是两个主要的`Python`自然语言处理实现工具，用于基础文本处理、N-gram 建模、词性标注和语义分析，这些已在前四个工作坊中介绍。工作坊 5 将探讨如何将这些自然语言处理实现技术定位到两个重要的自然语言处理应用中：文本分类和情感分析。`TensorFlow`和`Kera`是实现`LSTM`的两个关键组件，`LSTM`是机器学习中常用的一种循环神经网络，尤其在自然语言处理应用中。
 
 本工作坊将：
 
-1.  研究自然语言处理中文本分类的概念，以及 spaCy 自然语言处理流水线如何应用于文本分类器训练。
-2.  使用电影评论作为问题领域，演示如何使用 spaCy 实现情感分析。
-3.  介绍人工神经网络（ANN）概念、TensorFlow 和 Kera 技术。
-4.  介绍使用 LSTM 技术的序列建模方案，以电影评论领域为例，整合这些技术进行文本分类和电影情感分析。
+1. 研究自然语言处理中文本分类的概念，以及`spaCy`自然语言处理流水线如何应用于文本分类器训练。
+
+2. 使用电影评论作为问题领域，演示如何使用`spaCy`实现情感分析。
+
+3. 介绍人工神经网络（ANN）概念、`TensorFlow`和`Kera`技术。
+
+4. 介绍使用`LSTM`技术的序列建模方案，以电影评论领域为例，整合这些技术进行文本分类和电影情感分析。
 
 ### 15.2 使用 spaCy 和 LSTM 技术进行文本分类
 
 文本分类是情感分析应用中的一个重要组成部分。
-*TextCategorizer* 是 spaCy 的一个文本分类器组件，应用于数据集进行情感分析，使用两个关键的 Python 框架（1）TensorFlow Keras API 和（2）spaCy 技术执行文本分类。
 
-神经网络基础，使用 LSTM 技术进行序列数据建模，以处理文本用于机器学习任务，使用 Keras 的文本预处理模块，并使用 tf.keras 实现神经网络。
+*TextCategorizer* 是`spaCy`的一个文本分类器组件，应用于数据集进行情感分析，使用两个关键的`Python`框架（1）`TensorFlow Keras API`和（2）`spaCy`技术执行文本分类。
+
+神经网络基础，使用`LSTM`技术进行序列数据建模，以处理文本用于机器学习任务，使用`Keras`的文本预处理模块，并使用`tf.keras`实现神经网络。
 
 本工作坊将涵盖以下主题：
 
 - 文本分类的基本概念和知识
-- spaCy 文本分类器的模型训练
-- 使用 spaCy 进行情感分析
-- 使用 LSTM 技术的序列建模
+
+- `spaCy`文本分类器的模型训练
+
+- 使用`spaCy`进行情感分析
+
+- 使用`LSTM`技术的序列建模
 
 ### 15.3 技术要求
 
-请确保在开始工作坊之前安装以下 Python 包：
+请确保在开始工作坊之前安装以下`Python`包：
 
-- Python（演示版本 3.11.9）
-- spacy（演示版本 3.4.4）
-- keras（演示版本 3.5.0）
-- tensorflow（演示版本 2.17.0）
-- numPy（演示版本 1.26.4）
-- pandas（演示版本 2.2.2）
-- matplotlib（演示版本 3.9.2）
+- `Python`（演示版本 3.11.9）
 
-如果这些包未安装在 PC/笔记本电脑上，请使用 pip install xxx 命令。本工作坊中使用的详细要求列表和 Python 包版本可在 NLP GitHub 仓库（NLPGitHub 2024）中的 requirements.txt 文件中找到。
+- `spacy`（演示版本 3.4.4）
+
+- `keras`（演示版本 3.5.0）
+
+- `tensorflow`（演示版本 2.17.0）
+
+- `numPy`（演示版本 1.26.4）
+
+- `pandas`（演示版本 2.2.2）
+
+- `matplotlib`（演示版本 3.9.2）
+
+如果这些包未安装在 PC/笔记本电脑上，请使用`pip install xxx`命令。本工作坊中使用的详细要求列表和`Python`包版本可在`NLP GitHub`仓库（`NLPGitHub` 2024）中的`requirements.txt`文件中找到。
 
 ### 15.4 文本分类简述
 
 #### 15.4.1 什么是文本分类？
 
 文本分类（Albrecht 等人 2020；Bird 等人 2009；George 2022；Sarkar 2019；Siahaan 和 Sianipar 2022；Srinivasa-Desikan 2018）是将一组预定义标签分配给文本的任务。
-它们通过手动标记进行分类，但机器学习技术正逐步应用于使用已知示例或训练样本来训练分类系统，以对未见过的案例进行分类。这是自然语言处理的一项基本任务（Perkins 2014，Sarkar 2019），使用各种机器学习方法，如 LSTM 技术（Arumugam 和 Shanmugamani 2018；Géron 2019；Kedia 和 Rasu 2020）。
+
+它们通过手动标记进行分类，但机器学习技术正逐步应用于使用已知示例或训练样本来训练分类系统，以对未见过的案例进行分类。这是自然语言处理的一项基本任务（Perkins 2014，Sarkar 2019），使用各种机器学习方法，如`LSTM`技术（Arumugam 和 Shanmugamani 2018；Géron 2019；Kedia 和 Rasu 2020）。
 
 文本分类类型包括（Agarwal 2020；George 2022；Pozzi 等人 2016）：
 
 - 语言检测是许多自然语言处理系统的第一步，例如机器翻译。
+
 - 主题生成和检测是摘要的过程，或将一批句子、段落或文本分类到特定感兴趣主题（TOI）或主题标题中，例如客户电子邮件请求退款或投诉产品或服务。
+
 - 情感分析，用于分类或分析用户对特定主题属性的响应、评论和消息，将其归为积极、中立或消极情感。这是电子商务和社交媒体平台中的一项基本任务。
 
 文本分类器可以强调整体文本情感、文本语言检测和单词级别，例如动词。图 15.1 展示了一个客户服务自动化系统的文本分类器。
@@ -8876,38 +10034,47 @@ NLTK 和 spaCy 是两个主要的 Python 自然语言处理实现工具，用于
 
 文本分类也可以分为（1）二元、（2）多类和（3）多标签类别：
 
-1.  二元文本分类是指将文本分为两类。
-2.  多类文本分类是指将文本分为两类以上。每个类别是互斥的，一个文本与一个类别相关联，例如，客户评论的评分由 1-5 星类别单个类别标签表示。
+1. 二元文本分类是指将文本分为两类。
+
+2. 多类文本分类是指将文本分为两类以上。每个类别是互斥的，一个文本与一个类别相关联，例如，客户评论的评分由 1-5 星类别单个类别标签表示。
 
 ## 15.5 使用 spaCy NLP 管道的文本分类器
 
 表 15.1 示例输入文本及其对应的输出类别标签
 
 | 文本 | 标签 |
+
 |---|---|
+
 | 这台电视给我带来了很多欢乐。 | 正面 |
+
 | 这是我看过最好的足球比赛。 | 正面 |
+
 | 这条裙子太普通了，不值这个昂贵的售价。 | 负面 |
+
 | 妈妈做的晚餐最好吃。 | 正面 |
+
 | 闭嘴，你不能那样跟我说话。 | 负面 |
 
-3.  多标签文本分类系统是将其多类别对应项泛化，为每个示例文本分配，例如，*有毒*、*严重有毒*、*侮辱*、*威胁*、*淫秽*等级别的负面情绪。文本分类中的标签是什么？
+3. 多标签文本分类系统是将其多类别对应项泛化，为每个示例文本分配，例如，*有毒*、*严重有毒*、*侮辱*、*威胁*、*淫秽*等级别的负面情绪。文本分类中的标签是什么？
 
-    标签是输出的类别名称。类别标签可以是分类的（字符串）或数值的（数字）。
+标签是输出的类别名称。类别标签可以是分类的（字符串）或数值的（数字）。
 
-    文本分类具有以下类别标签：
+文本分类具有以下类别标签：
 
-    - 情感分析具有正面和负面类别标签，缩写为 pos 和 neg，其中 0 代表负面情绪，1 代表正面情绪。二元类别标签也很常见。
-    - 相同的数值表示适用于二元分类问题，即使用 0–1 作为类别标签。
-    - 对于多类别和多标签问题，使用有意义的名称标记类别，例如，电影类型分类器的标签有 *动作*、*科幻*、*周末*、*周日电影* 等。数字是五类分类问题的标签，即 1–5。
+- 情感分析具有正面和负面类别标签，缩写为`pos`和`neg`，其中`0`代表负面情绪，`1`代表正面情绪。二元类别标签也很常见。
 
-    *TextCategorizer*（*tCategorizer*）是 spaCy 的文本分类器组件（Altinok 2021；SpaCy 2024；Vasiliev 2020）。它需要在 NLP 管道中提供类别标签和示例来执行训练过程，如图 15.2 所示。
+- 相同的数值表示适用于二元分类问题，即使用`0–1`作为类别标签。
 
-    *TextCategorizer* 提供用户友好且端到端的方法来训练分类器，因此无需直接处理神经网络架构。
+- 对于多类别和多标签问题，使用有意义的名称标记类别，例如，电影类型分类器的标签有*动作*、*科幻*、*周末*、*周日电影*等。数字是五类分类问题的标签，即`1–5`。
+
+*TextCategorizer*（*tCategorizer*）是`spaCy`的文本分类器组件（Altinok 2021；SpaCy 2024；Vasiliev 2020）。它需要在`NLP`管道中提供类别标签和示例来执行训练过程，如图 15.2 所示。
+
+*TextCategorizer* 提供用户友好且端到端的方法来训练分类器，因此无需直接处理神经网络架构。
 
 ### 15.5.1 TextCategorizer 类
 
-导入 spaCy 并从 "en_core_web_md" 加载 nlp 组件：
+导入`spaCy`并从`"en_core_web_md"`加载`nlp`组件：
 
 ```
 # 加载并导入 spacy 包
@@ -8917,37 +10084,51 @@ nlp = spacy.load( "en_core_web_md" )
 ```
 
 | 句子 | 情感 |
+
 |---|---|
+
 | 这台电视给我带来了很多欢乐。 | 正面 |
+
 | 这是我看过最好的足球比赛。 | 正面 |
+
 | 这条裙子太普通了，不值这个昂贵的售价。 | 负面 |
+
 | 妈妈做的晚餐最好吃。 | 正面 |
+
 | 闭嘴，你不能那样跟我说话。 | 负面 |
 
 图 15.2 spaCy NLP 管道中的 *TextCategorizer*
 
-从 spaCy 管道组件导入 *TextCategorizer*：
+从`spaCy`管道组件导入 *TextCategorizer*：
 
-```
+
+
 # 导入单标签文本分类器模型
+
+```python
 from spacy.pipeline.textcat import DEFAULT_SINGLE_TEXTCAT_MODEL
 ```
 
-*TextCategorizer* 包含 (1) 单标签和 (2) 多标签分类器。
+`TextCategorizer` 包含 (1) 单标签和 (2) 多标签分类器。
+
 多标签分类器可以预测多个类别。单标签分类器为每个示例预测一个单独的类别，且类别是互斥的。
+
 前面的导入行导入单标签分类器，以下代码导入多标签分类器：
 
-```
+```python
 # 导入多标签文本分类器模型
 from spacy.pipeline.textcat_multilabel import DEFAULT_MULTI_TEXTCAT_MODEL
 ```
 
-*TextCategorizer* 组件配置需要两个参数：(1) 阈值和 (2) 模型名称（根据分类任务选择单标签或多标签）。
-*TextCategorizer* 为每个类别生成一个概率，如果该类别的概率高于阈值，则将该类别分配给文本。
-文本分类的传统阈值是 0.5，但是，如果需要更高的置信度预测，可以将阈值调整为 0.6–0.8。
-单标签 *TextCategorizer*（*tCategorizer*）组件按如下方式添加到 nlp 管道：
+`TextCategorizer` 组件配置需要两个参数：(1) 阈值和 (2) 模型名称（根据分类任务选择单标签或多标签）。
 
-```
+`TextCategorizer` 为每个类别生成一个概率，如果该类别的概率高于阈值，则将该类别分配给文本。
+
+文本分类的传统阈值是 0.5，但是，如果需要更高的置信度预测，可以将阈值调整为 0.6–0.8。
+
+单标签 `TextCategorizer`（`tCategorizer`）组件按如下方式添加到 `nlp` 管道：
+
+```python
 # 导入单标签文本分类器模型
 # 定义模型参数：阈值和模型
 from spacy.pipeline.textcat import DEFAULT_SINGLE_TEXTCAT_MODEL
@@ -8957,21 +10138,21 @@ config = {
 }
 ```
 
-```
+```python
 # 定义 TextCategorizer 对象 (tCategorizer)
 tCategorizer = nlp.add_pipe("textcat", config=config)
 ```
 
-让我们看看 Text Categorizer 对象 (tCategorizer)：
+让我们看看 `TextCategorizer` 对象（`tCategorizer`）：
 
-```
+```python
 tCategorizer
 <spacy.pipeline.textcat.TextCategorizer at 0x278850c0830>
 ```
 
-向 nlp 管道添加多标签组件：
+向 `nlp` 管道添加多标签组件：
 
-```
+```python
 # 导入多标签文本分类器模型
 # 定义模型参数：阈值和模型
 from spacy.pipeline.textcat_multilabel import DEFAULT_MULTI_TEXTCAT_MODEL
@@ -8981,25 +10162,26 @@ config = {
 }
 ```
 
-```
-tCategorizer = nlp.add_pipe( "textcat_multilabel",
-config=config)
+```python
+tCategorizer = nlp.add_pipe("textcat_multilabel", config=config)
 ```
 
-```
+```python
 tCategorizer
 <spacy.pipeline.textcat_multilabel.MultiLabel_TextCategorizer at 0x278850c26f0>
 ```
 
-在每个前面代码块的最后一行，将 *TextCategorizer* 管道组件添加到 nlp 管道对象。新创建的 *TextCategorizer* 组件由 textcat 变量捕获并设置用于训练。
+在每个前面代码块的最后一行，将 `TextCategorizer` 管道组件添加到 `nlp` 管道对象。新创建的 `TextCategorizer` 组件由 `textcat` 变量捕获并设置用于训练。
 
-### 15.5.2 为 TextCategorizer 格式化训练数据
+## 15.5.2 为 TextCategorizer 格式化训练数据
 
 让我们为二元文本分类准备一个客户情感数据集。
-标签（类别）将称为 sentiment，以获得两个可能的值：0 和 1，分别对应负面和正面情绪。
+
+标签（类别）将称为 `sentiment`，以获得两个可能的值：0 和 1，分别对应负面和正面情绪。
+
 以下是来自 IMDB 的六个示例，正面和负面各三个：
 
-```
+```python
 [10] movie_comment1 = [
     ("这部电影很完美，值得一看。 ",
     {"cats": {"正面情绪": 1}}),
@@ -9013,37 +10195,39 @@ tCategorizer
 ]
 ```
 
-检查任何 movie_comment1 元素：
+检查任何 `movie_comment1` 元素：
 
-```
-[11] movie_comment1 [1]
+```python
+[11] movie_comment1[1]
 ('这部电影很棒，阿尔·帕西诺的表演很出色。',
 {'cats': {'正面情绪': 1}})
 ```
 
-- 每个训练示例（movie_comment1）是一个元组对象，包含一个文本和一个嵌套字典。
+- 每个训练示例（`movie_comment1`）是一个元组对象，包含一个文本和一个嵌套字典。
 - 字典包含 spaCy 识别的格式中的类别。
-- *cats* 字段表示类别。
-- 包含类别 sentiment 及其值。值应始终是浮点数。
+- `cats` 字段表示类别。
+- 包含类别 `sentiment` 及其值。值应始终是浮点数。
 
-代码将介绍为 *TextCategorizer* 组件选择的类别。
+代码将介绍为 `TextCategorizer` 组件选择的类别。
 
-```
+```python
 [12] import random
 import spacy
 from spacy.training import Example
 from spacy.pipeline.textcat import DEFAULT_SINGLE_TEXTCAT_MODEL
 ```
 
-- 导入内置库 random 以打乱数据集。
-- 像往常一样导入 spaCy，然后导入 *example* 以准备 spaCy 格式的训练样本。
-- 在最后一条语句中导入 *TextCategorizer* 模型。
+- 导入内置库 `random` 以打乱数据集。
+- 像往常一样导入 `spaCy`，然后导入 `Example` 以准备 spaCy 格式的训练样本。
+- 在最后一条语句中导入 `TextCategorizer` 模型。
 
-初始化管道和 *TextCategorizer* 组件。
-当创建新的 *TextCategorizer* 组件 *tCategorizer* 时，使用调用 *add_label* 方法将类别 sentiment 与示例一起引入 *TextCategorizer* 组件。
-以下代码向 *TextCategorizer* 组件添加标签，并使用训练样本初始化 *TextCategorizer* 模型的权重：
+初始化管道和 `TextCategorizer` 组件。
 
-```
+当创建新的 `TextCategorizer` 组件 `tCategorizer` 时，使用调用 `add_label` 方法将类别 `sentiment` 与示例一起引入 `TextCategorizer` 组件。
+
+以下代码向 `TextCategorizer` 组件添加标签，并使用训练样本初始化 `TextCategorizer` 模型的权重：
+
+```python
 [13]
 import random
 import spacy
@@ -9060,9 +10244,9 @@ config = {
 tCategorizer = nlp.add_pipe("textcat", config=config)
 ```
 
-让我们看看 pipe_names：
+让我们看看 `pipe_names`：
 
-```
+```python
 [14]
 nlp.pipe_names
 ['tok2vec',
@@ -9074,10 +10258,11 @@ nlp.pipe_names
  'textcat']
 ```
 
-当创建新的 *TextCategorizer* 组件 textcat 时，使用调用 *add_label* 方法将标签 sentiment 引入 *TextCategorizer* 组件，并使用示例初始化此组件。
-以下代码向 *TextCategorizer* 组件添加标签，并使用训练样本（*movie_comment_exp*）初始化 *TextCategorizer* 模型的权重：
+当创建新的 `TextCategorizer` 组件 `textcat` 时，使用调用 `add_label` 方法将标签 `sentiment` 引入 `TextCategorizer` 组件，并使用示例初始化此组件。
 
-```
+以下代码向 `TextCategorizer` 组件添加标签，并使用训练样本（`movie_comment_exp`）初始化 `TextCategorizer` 模型的权重：
+
+```python
 [15]
 # 创建两个情感类别
 tCategorizer.add_label("正面情绪")
@@ -9089,20 +10274,24 @@ tCategorizer.initialize(lambda: movie_comment_exp, nlp=nlp)
 
 让我们来看一下 `movie_comment_exp`：
 
-```
+```python
 [16] movie_comment_exp
 [{'doc_annotation': {'cats': {'Positive Sentiment': 1}, 'entities': ['O', 'O', 'O', 'O', 'O', 'O', 'O', 'O'], 'spans': {}, 'links': {}}, 'token_annotation': {'ORTH': ['This', 'movie', 'is', 'perfect', 'and', 'worth', 'watching', '.'], 'SPACY': [True, True, True, True, True, True, True, True], 'TAG': ['.', '.', '.', '.', '.', '.', '.', '.'], 'LEMMA': ['this', 'movie', 'be', 'perfect', 'and', 'worth', 'watch', '.'], 'POS': ['DET', 'NOUN', 'AUX', 'ADJ', 'CCONJ', 'ADJ', 'VERB', 'PUNCT'], 'MORPH': ['Definite=Def|PronType=Dem', 'Number=Sing', 'Tense=Pres|VerbForm=Fin', 'Degree=Pos', 'ConjType=Coop', 'Degree=Pos', 'VerbForm=Inf', 'PunctType=Peri'], 'HEAD': [1, 2, 3, 4, 5, 6, 7, 7], 'DEP': ['det', 'nsubj', 'ROOT', 'acomp', 'cc', 'conj', 'xcomp', 'punct'], 'SENT_START': [1, 0, 0, 0, 0, 0, 0, 0]}}, {'doc_annotation': {'cats': {'Positive Sentiment': 1}, 'entities': ['O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O'], 'spans': {}, 'links': {}}, 'token_annotation': {'ORTH': ['This', 'movie', 'is', 'great', ',', 'the', 'performance', 'of', 'Al', 'Pacino', 'is', 'brilliant', '.'], 'SPACY': [True, True, True, False, True, True, True, True, True, True, True, True, True], 'TAG': ['.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.'], 'LEMMA': ['this', 'movie', 'be', 'great', ',', 'the', 'performance', 'of', 'al', 'pacino', 'be', 'brilliant', '.'], 'POS': ['DET', 'NOUN', 'AUX', 'ADJ', 'PUNCT', 'DET', 'NOUN', 'ADP', 'PROPN', 'PROPN', 'AUX', 'ADJ', 'PUNCT'], 'MORPH': ['Definite=Def|PronType=Dem', 'Number=Sing', 'Tense=Pres|VerbForm=Fin', 'Degree=Pos', 'PunctType=Comm', 'Definite=Def|PronType=Art', 'Number=Sing', 'AdpType=Prep', 'Number=Sing', 'Number=Sing', 'Tense=Pres|VerbForm=Fin', 'Degree=Pos', 'PunctType=Peri'], 'HEAD': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12], 'DEP': ['det', 'nsubj', 'ROOT', 'acomp', 'punct', 'det', 'nsubj', 'prep', 'pobj', 'conj', 'ROOT', 'acomp', 'punct'], 'SENT_START': [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, {'doc_annotation': {'cats': {'Positive Sentiment': 1}, 'entities': ['O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O', 'O'], 'spans': {}, 'links': {}}, 'token_annotation': {'ORTH': ['A', 'very', 'good', 'and', 'funny', 'movie', '.', 'It', 'should', 'be', ...
 ```
 
-### 15.5.3 系统训练
+## 15.5.3 系统训练
 
 训练循环已准备就绪。
+
 首先，禁用其他管道组件，只允许训练 `textcat`。
+
 其次，通过调用 `resume_training` 创建一个优化器对象，以保留现有统计模型的权重。
+
 逐一检查每个 epoch 的训练样本，并更新 `textcat` 的权重。对数据进行 20 个 epoch 的检查。
+
 尝试使用训练循环运行整个程序：
 
-```
+```python
 [17] movie_comment1
 [('This movie is perfect and worth watching. ',
 {'cats': {'Positive Sentiment': 1}}),
@@ -9118,7 +10307,7 @@ tCategorizer.initialize(lambda: movie_comment_exp, nlp=nlp)
 {'cats': {'Positive Sentiment': 0}})]
 ```
 
-```
+```python
 # 电影情感分析系统的完整实现
 import random
 import spacy
@@ -9137,10 +10326,10 @@ tCategorizer = nlp.add_pipe("textcat", config=config)
 tCategorizer.add_label("Positive Sentiment")
 tCategorizer.add_label("Negative Sentiment")
 # 创建电影样本评论
-movie_comment_exp = [Example.from_dict(nlp.make_doc(comments), category) for comments,category in movie_comment1]
+movie_comment_exp = [Example.from_dict(nlp.make_doc(comments), category) for comments, category in movie_comment1]
 tCategorizer.initialize(lambda: movie_comment_exp, nlp=nlp)
 # 设置训练轮次和损失值
-epochs=20
+epochs = 20
 losses = {}
 # 主程序循环
 with nlp.select_pipes(enable="textcat"):
@@ -9153,6 +10342,8 @@ with nlp.select_pipes(enable="textcat"):
             nlp.update([exp], sgd=optimizer, losses=losses)
             print("Epoch #", i, "Losses: ", losses)
 ```
+
+
 
 ```
 Epoch # 0 Losses: {'textcat': 1.4457833915948868}
@@ -9199,19 +10390,19 @@ test2.cats
 
 ![](img/88d4660cb765070eb78d07634d6263a6_397_0.png)
 
-这个小型数据集成功训练了 spaCy 文本分类器，用于解决二元文本分类问题，以执行正确的情感分析。现在，让我们进行多标签分类。
+这个小型数据集成功训练了 `spaCy` 文本分类器，用于解决二元文本分类问题，以执行正确的情感分析。现在，让我们进行多标签分类。
 
-### 15.5.5 训练用于多标签分类的 TextCategorizer
+### 15.5.5 训练用于多标签分类的 `TextCategorizer`
 
 多标签分类意味着分类器可以为示例文本预测多个标签。自然地，这些类别不是互斥的。
 
 提供至少包含两个以上类别的训练样本来训练多标签分类器。
 
-构建一个小型训练集来训练 spaCy 的 TextCategorizer 进行多标签分类。这次将形成一组电影评论，其中多类别为：
+构建一个小型训练集来训练 `spaCy` 的 `TextCategorizer` 进行多标签分类。这次将形成一组电影评论，其中多类别为：
 
--   ACTION
--   SCIFI
--   WEEKEND
+-   `ACTION`
+-   `SCIFI`
+-   `WEEKEND`
 
 这是一个小型样本数据集 (`movie_comment2`)：
 
@@ -9247,7 +10438,8 @@ test2.cats
 ('This a 100% action movie, I enjoy it.', {'cats': {'ACTION': True}})
 ```
 
-提供单标签示例，例如第一个示例（*movie_comment2* 的第一句话，前一个代码块的第二行），以及多标签示例，例如 *movie_comment2* 的第四个示例。
+提供单标签示例，例如第一个示例（`movie_comment2` 的第一句话，前一个代码块的第二行），以及多标签示例，例如 `movie_comment2` 的第四个示例。
+
 在训练集形成后进行导入。
 
 ```python
@@ -9260,7 +10452,9 @@ nlp = spacy.load('en_core_web_md')
 ```
 
 请注意，最后一行的代码与前一节不同。这里导入的是多标签模型，而非单标签模型。
-接下来，将多标签分类器组件添加到 nlp 管道中。
+
+接下来，将多标签分类器组件添加到 `nlp` 管道中。
+
 同时请注意，管道组件名称是 `textcat_multilabel`，而前一节是 `textcat`：
 
 ```python
@@ -9273,7 +10467,8 @@ config = {
 tCategorizer = nlp.add_pipe("textcat_multilabel", config=config)
 ```
 
-向 *TextCategorizer* 组件添加类别，并像之前的文本分类器部分一样初始化模型。
+向 `TextCategorizer` 组件添加类别，并像之前的文本分类器部分一样初始化模型。
+
 这次添加三个标签，而不是一个：
 
 ```python
@@ -9289,7 +10484,8 @@ tCategorizer.initialize(lambda: movie_comment_exp, nlp=nlp)
 ```
 
 训练循环已准备就绪。
-代码功能与前一节的代码类似，唯一的区别是第一行中的组件名称 *textcat_multilabel*：
+
+代码功能与前一节的代码类似，唯一的区别是第一行中的组件名称 `textcat_multilabel`：
 
 ```python
 # 设置训练轮次和损失值
@@ -9354,27 +10550,33 @@ test4.cats
  'WEEKEND': 0.9972347617149353}
 ```
 
-尽管样本量很小，但这个多文本分类器能够将两条 IMDB 用户评论正确分类到三个类别中：SCIFI、ACTION 和 WEEKEND。请注意，在实际情况下，需要数千条 IMDB 用户评论才能进行令人满意的情感分析。
+尽管样本量很小，但这个多文本分类器能够将两条 IMDB 用户评论正确分类到三个类别中：`SCIFI`、`ACTION` 和 `WEEKEND`。请注意，在实际情况下，需要数千条 IMDB 用户评论才能进行令人满意的情感分析。
 
-本节学习了如何训练 spaCy 的 *TextCategorizer* 组件，以进行二元和多标签文本分类。
-现在，*TextCategorizer* 将使用 IMDB 用户评论数据集，在真实世界的数据集上进行情感分析训练。
+本节学习了如何训练 `spaCy` 的 `TextCategorizer` 组件，以进行二元和多标签文本分类。
+
+现在，`TextCategorizer` 将使用 IMDB 用户评论数据集，在真实世界的数据集上进行情感分析训练。
 
 ### 研讨会 5.1 来自 IMDB.com 的电影评论
 
 电影评论是社交媒体中的一个重要分类。本研讨会使用来自全球最大电影社交媒体平台 IMDB.com 的数百万用户评论，构建一个简单的电影评论分类系统。
 
-1. 尝试收集 900 条评论，包括 300 条 *Good*、300 条 *Average* 和 300 条 *Bad* 评论来训练系统。确保它们有意义，否则系统将无法正常工作。
-2. 构建一个多标签分类系统，以创建三种电影评论：*Good*、*average* 或 *bad*。
+1. 尝试收集 900 条评论，包括 300 条 `Good`、300 条 `Average` 和 300 条 `Bad` 评论来训练系统。确保它们有意义，否则系统将无法正常工作。
+
+2. 构建一个多标签分类系统，以创建三种电影评论：`Good`、`average` 或 `bad`。
+
 3. 使用至少 100 个轮次训练系统。
+
 4. 使用 10 个示例进行测试，看看它是否有效。
 
-## 15.6 使用 spaCy 进行情感分析
+## 15.6 使用 `spaCy` 进行情感分析
 
 ### 15.6.1 IMDB 大型电影评论数据集
 
 本节将使用来自 Kaggle (2024) 的 IMDB (2024) 大型电影评论数据集，处理一个真实世界的数据集。
-原始的 *imdb_sup.csv* 数据集有 50,000 行。需要将其缩小规模，选择前 5000 条记录到数据文件 imdb_5000.csv 中，以加快训练速度。这个电影评论数据集包含电影评论、评论长度、IMDB 评分（1-10）和情感评分（0 或 1）。
-该数据集可以从研讨会目录下载，即：imdb_sup.csv（完整数据集）或 imdb_5000.csv（5000 条记录）。
+
+原始的 `imdb_sup.csv` 数据集有 50,000 行。需要将其缩小规模，选择前 5000 条记录到数据文件 `imdb_5000.csv` 中，以加快训练速度。这个电影评论数据集包含电影评论、评论长度、IMDB 评分（1-10）和情感评分（0 或 1）。
+
+该数据集可以从研讨会目录下载，即：`imdb_sup.csv`（完整数据集）或 `imdb_5000.csv`（5000 条记录）。
 
 ### 15.6.2 探索数据集
 
@@ -9388,7 +10590,7 @@ import matplotlib.pyplot as plt
 %matplotlib inline
 ```
 
-2. 将 imdb_5000.csv 数据文件读入 pandas DataFrame (mcommentDF)，并输出 DataFrame 的形状：
+2. 将 `imdb_5000.csv` 数据文件读入 pandas DataFrame (`mcommentDF`)，并输出 DataFrame 的形状：
 
 ```python
 mcommentDF = pd.read_csv('imdb_5000.csv')
@@ -9402,9 +10604,9 @@ mcommentDF.shape
 (5000, 3)
 ```
 
-注意：这个 IMDB 电影评论数据集包含 5000 条记录，每条记录有三个字段属性：Review、Rating 和 Sentiment。
+注意：这个 IMDB 电影评论数据集包含 5000 条记录，每条记录有三个字段属性：`Review`、`Rating` 和 `Sentiment`。
 
-3. 使用 head() 方法打印前几行，以检查数据集的行和列：
+3. 使用 `head()` 方法打印前几行，以检查数据集的行和列：
 
 ```python
 mcommentDF.head()
@@ -9418,7 +10620,7 @@ mcommentDF.head()
 | 3 | What a script, what a story, what a mess! | 2 | 0 |
 | 4 | I hope this group of film-makers never re-unites. | 1 | 0 |
 
-4. 本研讨会仅使用 Review 和 Sentiment 列。因此，删除不使用的其他列，并调用 dropna() 方法删除包含缺失值的行：
+4. 本研讨会仅使用 `Review` 和 `Sentiment` 列。因此，删除不使用的其他列，并调用 `dropna()` 方法删除包含缺失值的行：
 
 ```python
 mcommentDF_clean = mcommentDF[['Review', 'Sentiment']].dropna()
@@ -9445,8 +10647,12 @@ plt.show()
 
 ![](img/88d4660cb765070eb78d07634d6263a6_403_0.png)
 
+
+
 1. 用户倾向于给出高分，即 8 分或以上，如图所示，10 分是最高分。
+
 2. 最好选择一个分布均匀的样本集，以平衡样本数据的评分。
+
 3. 首先检查系统性能。如果不如预期，可以使用微调采样方法来提高系统性能。
 
 这里使用已经标记好的情感。
@@ -9462,7 +10668,7 @@ plt.show()
 
 > 请注意，评分分布比前一个更好，它有更多数量的正面评论，但如图所示，负面评论也很显著。
 
-数据集处理后，可以将其缩减为一个包含负面和正面评分的两列数据集。因此，再次调用 *mcommentDF.head()*，得到以下结果：
+数据集处理后，可以将其缩减为一个包含负面和正面评分的两列数据集。因此，再次调用`mcommentDF.head()`，得到以下结果：
 
 ```python
 mcommentDF.head()
@@ -9482,7 +10688,7 @@ mcommentDF.head()
 
 这次使用多标签分类器来训练一个二元文本分类器。
 
-1.  按如下方式导入 spaCy 类：
+1. 按如下方式导入 spaCy 类：
 
 ```python
 import spacy
@@ -9491,7 +10697,7 @@ from spacy.training import Example
 from spacy.pipeline.textcat_multilabel import DEFAULT_MULTI_TEXTCAT_MODEL
 ```
 
-2.  创建管道对象 `nlp`，定义分类器配置，并使用以下配置将 TextCategorizer 组件添加到 `nlp`：
+2. 创建管道对象`nlp`，定义分类器配置，并使用以下配置将`TextCategorizer`组件添加到`nlp`：
 
 ```python
 # 加载 spaCy NLP 模型
@@ -9505,7 +10711,7 @@ config = {
 tCategorizer = nlp.add_pipe("textcat_multilabel", config=config)
 ```
 
-3.  当 TextCategorizer 对象可用时，创建一个电影评论样本对象作为列表，并将所有用户评论和类别加载到其中。
+3. 当`TextCategorizer`对象可用时，创建一个电影评论样本对象作为列表，并将所有用户评论和类别加载到其中。
 
 ```python
 # 创建 IMDB 电影评论样本对象
@@ -9518,7 +10724,7 @@ for idx, rw in mcommentDF.iterrows():
     movie_comment_exp.append(Example.from_dict(nlp.make_doc(comments), {"cats": category}))
 ```
 
-4.  让我们检查 *movie_comment_exp*：
+4. 让我们检查`movie_comment_exp`：
 
 ```python
 movie_comment_exp[0]
@@ -9528,7 +10734,7 @@ movie_comment_exp[0]
 {'doc_annotation': {'cats': {'NEG': True, 'POS': False}, 'entities': ['O', 'O', 'O', 'O', 'O', 'O'], 'spans': {}, 'links': {}}, 'token_annotation': {'ORTH': ['*', '*', 'Possible', 'Spoilers', '*', '*'], 'SPACY': [False, False, True, False, False, False], 'TAG': ['', '', '', '', '', ''], 'LEMMA': ['', '', '', '', '', ''], 'POS': ['', '', '', '', '', ''], 'MORPH': ['', '', '', '', '', ''], 'HEAD': [0, 1, 2, 3, 4, 5], 'DEP': ['', '', '', '', '', ''], 'SENT_START': [1, 0, 0, 0, 0, 0]}}
 ```
 
-5.  使用 POS 和 NEG 标签分别表示正面和负面情感。将这些标签引入新组件并用示例初始化它。
+5. 使用`POS`和`NEG`标签分别表示正面和负面情感。将这些标签引入新组件并用示例初始化它。
 
 ```python
 # 将两个情感类别添加到 tCategorizer
@@ -9542,7 +10748,7 @@ tCategorizer
 <spacy.pipeline.textcat_multilabel.MultiLabel_TextCategorizer at 0x2791f978d70>
 ```
 
-6.  通过检查训练集两个周期来定义训练循环，但如有必要可以进一步检查。以下代码片段将训练新的文本分类器组件：
+6. 通过检查训练集两个周期来定义训练循环，但如有必要可以进一步检查。以下代码片段将训练新的文本分类器组件：
 
 ```python
 # 设置训练周期为 2 以节省时间
@@ -9556,7 +10762,7 @@ with nlp.select_pipes(enable="textcat_multilabel"):
             nlp.update([exp], sgd=optimizer)
 ```
 
-7.  测试文本分类器组件对两个示例句子的效果：
+7. 测试文本分类器组件对两个示例句子的效果：
 
 ```python
 test5 = nlp("This is the best movie that I have ever watched")
@@ -9582,58 +10788,63 @@ test6.cats
 {'POS': 0.11307813227176666, 'NEG': 0.8834090828895569}
 ```
 
-> 请注意，预测结果中同时出现了 NEG 和 POS 标签，因为它使用了多标签分类器。结果令人满意，但如果增加训练周期数，效果可以进一步提升。第一个句子输出了很高的正面概率，第二个句子则被预测为负面，且概率很高。
+> 请注意，预测结果中同时出现了`NEG`和`POS`标签，因为它使用了多标签分类器。结果令人满意，但如果增加训练周期数，效果可以进一步提升。第一个句子输出了很高的正面概率，第二个句子则被预测为负面，且概率很高。
 
-SpaCy 的文本分类器组件训练完成。下一节将探索流行的深度学习库 Keras，以及如何使用另一个机器学习库——TensorFlow 的 Keras API 编写用于文本分类的 Keras 代码。
+`SpaCy`的文本分类器组件训练完成。下一节将探索流行的深度学习库`Keras`，以及如何使用另一个机器学习库——`TensorFlow`的`Keras API`编写用于文本分类的`Keras`代码。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_408_0.png)
 
 ## 15.7 人工神经网络简述
 
-本节将学习如何使用 TensorFlow 及其 Keras 包（Géron 2019; Kedia and Rasu 2020; TensorFlow 2024）将 spaCy 技术与 ANN 技术相结合。
+本节将学习如何使用`TensorFlow`及其`Keras`包（Géron 2019; Kedia and Rasu 2020; TensorFlow 2024）将`spaCy`技术与`ANN`技术相结合。
 
-一个典型的 ANN 包含：
+一个典型的`ANN`包含：
 
-1.  由输入神经元或节点组成的输入层
-2.  由隐藏神经元或节点组成的隐藏层
-3.  由输出神经元或节点组成的输出层
+1. 由输入神经元或节点组成的输入层
 
-ANN 将通过使用足够的样本输入和目标输出对进行网络训练，通过网络权重更新来学习知识。在经过足够的训练达到预定义的准确度后，网络可以预测或匹配未见过的输入到相应的输出结果。典型的 ANN 架构如图 15.3 所示。
+2. 由隐藏神经元或节点组成的隐藏层
+
+3. 由输出神经元或节点组成的输出层
+
+`ANN`将通过使用足够的样本输入和目标输出对进行网络训练，通过网络权重更新来学习知识。在经过足够的训练达到预定义的准确度后，网络可以预测或匹配未见过的输入到相应的输出结果。典型的`ANN`架构如图 15.3 所示。
 
 ## 15.8 TensorFlow 和 Keras 概述
 
-TensorFlow（Géron 2019; TensorFlow 2024）是一个流行的 Python 工具，广泛用于机器学习。它拥有庞大的社区支持和 TensorFlow 官方网站（TensorFlow 2024）提供的详尽文档，而 Keras（2024）是一个基于 Python 的深度学习工具，可以与 TensorFlow、Theano 和 CNTK 等 Python 平台集成。
+`TensorFlow`（Géron 2019; TensorFlow 2024）是一个流行的`Python`工具，广泛用于机器学习。它拥有庞大的社区支持和`TensorFlow`官方网站（TensorFlow 2024）提供的详尽文档，而`Keras`（2024）是一个基于`Python`的深度学习工具，可以与`TensorFlow`、`Theano`和`CNTK`等`Python`平台集成。
 
-TensorFlow 1 不利于符号图计算和其他低级计算，但 TensorFlow 2 在机器学习方法上进行了重大变革，允许开发者将 Keras 与 TensorFlow 的低级方法结合使用。Keras 在研发中很受欢迎，因为它支持快速原型设计和用户友好的神经网络架构 API（Kedia and Rasu 2020; Srinivasa-Desikan 2018）。
+`TensorFlow 1`不利于符号图计算和其他低级计算，但`TensorFlow 2`在机器学习方法上进行了重大变革，允许开发者将`Keras`与`TensorFlow`的低级方法结合使用。`Keras`在研发中很受欢迎，因为它支持快速原型设计和用户友好的神经网络架构 API（Kedia and Rasu 2020; Srinivasa-Desikan 2018）。
 
-神经网络通常用于计算机视觉和 NLP 任务，包括目标检测、图像分类、场景理解、文本分类、词性标注、文本摘要和自然语言生成。
+神经网络通常用于计算机视觉和`NLP`任务，包括目标检测、图像分类、场景理解、文本分类、词性标注、文本摘要和自然语言生成。
 
-本节将使用 TensorFlow 2 通过 tf.keras 实现来研究用于文本分类的神经网络架构细节。
+本节将使用`TensorFlow 2`通过`tf.keras`实现来研究用于文本分类的神经网络架构细节。
 
 ## 15.9 使用 LSTM 技术的序列建模
 
-LSTM 是当今各种机器学习应用（如 NLP 应用）中使用的重要循环网络之一（Ekman 2021; Korstanje 2021）。
+`LSTM`是当今各种机器学习应用（如`NLP`应用）中使用的重要循环网络之一（Ekman 2021; Korstanje 2021）。
 
-RNN 是特殊的神经网络，可以逐步处理序列数据。所有输入和输出都是独立的，但在神经网络中处理文本数据时并非如此。每个词的存在都依赖于相邻的词，例如，在机器翻译任务中，一个词是通过考虑所有先前预测的词来预测的，并将过去的词序列存储在 LSTM 单元中。LSTM 如图 15.4 所示。
+`RNN`是特殊的神经网络，可以逐步处理序列数据。所有输入和输出都是独立的，但在神经网络中处理文本数据时并非如此。每个词的存在都依赖于相邻的词，例如，在机器翻译任务中，一个词是通过考虑所有先前预测的词来预测的，并将过去的词序列存储在`LSTM`单元中。`LSTM`如图 15.4 所示。
 
-LSTM 单元比 RNN 单元稍微复杂一些，但计算逻辑是相同的。LSTM 单元的示意图如图 15.5 所示。请注意，输入和输出步骤与 RNN 对应部分相同：
+`LSTM`单元比`RNN`单元稍微复杂一些，但计算逻辑是相同的。`LSTM`单元的示意图如图 15.5 所示。请注意，输入和输出步骤与`RNN`对应部分相同：
 
 ![](img/88d4660cb765070eb78d07634d6263a6_409_0.png)
 
 ![](img/88d4660cb765070eb78d07634d6263a6_409_1.png)
 
-Keras 对 RNN 变体 GRU、LSTM 有广泛的支持，并提供了用于训练 RNN 的简单 API。RNN 变体对于 NLP 任务至关重要，因为语言数据的本质是序列性的，即文本是词的序列，语音是声音的序列，等等。
+`Keras`对`RNN`变体`GRU`、`LSTM`有广泛的支持，并提供了用于训练`RNN`的简单 API。`RNN`变体对于`NLP`任务至关重要，因为语言数据的本质是序列性的，即文本是词的序列，语音是声音的序列，等等。
 
-由于在设计中已经确定了统计模型的类型，因此可以使用 Keras 预处理模块将词序列转换为词 ID 序列，并同时构建词汇表。
+由于在设计中已经确定了统计模型的类型，因此可以使用`Keras`预处理模块将词序列转换为词 ID 序列，并同时构建词汇表。
 
 ## 15.10 NLP 中的 Keras 分词器
 
 文本是词或字符数据的序列。一个句子可以通过一个标记序列来输入。因此，标记需要首先通过以下步骤进行向量化：
 
-1.  对每个话语进行分词，并将这些话语转换为标记序列。
-2.  从步骤 1 中出现的标记集合构建词汇表。这些是神经网络设计要识别的标记。
-3.  创建词汇表并为每个标记分配 ID。
-4.  将标记向量与相应的标记 ID 映射。
+1. 对每个话语进行分词，并将这些话语转换为标记序列。
+
+2. 从步骤 1 中出现的标记集合构建词汇表。这些是神经网络设计要识别的标记。
+
+3. 创建词汇表并为每个标记分配 ID。
+
+4. 将标记向量与相应的标记 ID 映射。
 
 让我们看一个包含三个句子的语料库的简短示例：
 
@@ -9665,9 +10876,9 @@ for utterance in utterances:
     utterance
 ```
 
-上述代码中遍历了通过调用 `nlp(sentence)` 生成的 Doc 对象的所有 token。请注意，标点符号尚未被过滤，因为这种过滤取决于具体任务，例如，像 '!' 这样的标点符号与情感分析的结果相关，因此在本例中予以保留。
+上述代码中遍历了通过调用`nlp(sentence)`生成的`Doc`对象的所有 token。请注意，标点符号尚未被过滤，因为这种过滤取决于具体任务，例如，像`'!'`这样的标点符号与情感分析的结果相关，因此在本例中予以保留。
 
-使用 *Tokenizer* 构建词汇表并将 token 序列转换为 token-ID 序列，如下所示：
+使用`Tokenizer`构建词汇表并将 token 序列转换为 token-ID 序列，如下所示：
 
 ```
 # Import Tokenizer
@@ -9688,13 +10899,19 @@ ktoken.word_index
 ```
 
 上述代码执行了以下操作：
-1.  从 Keras 文本预处理模块导入分词器。
-2.  创建一个分词器对象（*ktoken*），参数 `lower = true`，这意味着分词器在构建词汇表时会将所有单词转换为小写。
-3.  在数据上调用 *ktoken.fit_on_texts* 来构建词汇表。*fit_on_text* 作用于 token 序列；输入应始终是 token 列表。
-4.  通过打印 *ktoken.word_index* 来检查词汇表。*Word_index* 是一个字典，其中键是词汇表中的 token，值是 token-ID。
 
-调用 *ktoken.texts_to_sequences()* 方法来获取 token-ID。
+1. 从`Keras`文本预处理模块导入分词器。
+
+2. 创建一个分词器对象（`ktoken`），参数`lower = true`，这意味着分词器在构建词汇表时会将所有单词转换为小写。
+
+3. 在数据上调用`ktoken.fit_on_texts`来构建词汇表。`fit_on_text`作用于 token 序列；输入应始终是 token 列表。
+
+4. 通过打印`ktoken.word_index`来检查词汇表。`Word_index`是一个字典，其中键是词汇表中的 token，值是 token-ID。
+
+调用`ktoken.texts_to_sequences()`方法来获取 token-ID。
+
 请注意，该方法的输入应始终是一个列表，即使只输入一个 token。
+
 在以下代码段中，将单词输入作为列表（注意列表括号）：
 
 ```
@@ -9709,10 +10926,13 @@ ktoken.texts_to_sequences(["cooked", "meal"])
 
 ![](img/88d4660cb765070eb78d07634d6263a6_412_0.png)
 
-1.  请注意，token-ID 从 1 开始，而不是 0。0 是一个保留值，表示具有特定含义的填充值。
-2.  Keras 无法处理不同长度的语句，因此需要对所有语句进行填充。
-3.  通过在语句的开头或结尾添加填充语句，将数据集中的每个句子填充到最大长度。
-4.  Keras 为填充插入 0，这意味着它是一个没有对应 token 的填充值。
+1. 请注意，token-ID 从 1 开始，而不是 0。0 是一个保留值，表示具有特定含义的填充值。
+
+2. `Keras`无法处理不同长度的语句，因此需要对所有语句进行填充。
+
+3. 通过在语句的开头或结尾添加填充语句，将数据集中的每个句子填充到最大长度。
+
+4. `Keras`为填充插入 0，这意味着它是一个没有对应 token 的填充值。
 
 让我们通过一个简单的例子来理解填充的工作原理。
 
@@ -9737,20 +10957,25 @@ array([[ 0, 0, 0, 7],
        [ 9, 11, 12, 14]])
 ```
 
-在这个序列列表上调用 `pad_sequences`，每个序列都用零填充，使其长度达到 `MAX_LEN = 4`，即最长序列的长度。然后通过 `post` 和 `pre` 选项从右侧或左侧填充序列。上述代码中使用了 `post` 选项的句子，因此句子是从右侧填充的。
+在这个序列列表上调用`pad_sequences`，每个序列都用零填充，使其长度达到`MAX_LEN = 4`，即最长序列的长度。然后通过`post`和`pre`选项从右侧或左侧填充序列。上述代码中使用了`post`选项的句子，因此句子是从右侧填充的。
+
 当这些序列被组织好后，完整的文本预处理步骤如下：
 
-```
-# Import the Tokenizer and pad sequences package
+
+
+# 导入 Tokenizer 和 pad_sequences 包
 from tensorflow.keras.preprocessing.text import Tokenizer
 from tensorflow.keras.preprocessing.sequence import pad_sequences
-# Create the token object
+
+# 创建 token 对象
 token = Tokenizer(lower=True)
 token.fit_on_texts(testD)
-# Create the sequence utterance object
+
+# 创建序列话语对象
 sutterance = token.texts_to_sequences(testD)
 MLEN=7
-# Pad the utterance sequences
+
+# 填充话语序列
 pseq_utterance = pad_sequences(sutterance, MLEN, padding="post")
 pseq_utterance
 array([[ 5, 6, 7, 8, 9, 10, 11],
@@ -9766,20 +10991,23 @@ array([[ 5, 6, 7, 8, 9, 10, 11],
 
 Token 可以转换为 token 向量。将 token 嵌入向量是通过查找嵌入表实现的。每一行都保存一个由 token-ID 索引的 token 向量，因此获取 token 向量的流程如下：
 
-1.  token->token-ID：在上一节中，使用 Keras 的 Tokenizer 为每个 token 分配了一个 token-ID。Tokenizer 保存所有词汇表，并将每个词汇表 token 映射到一个 ID。
-2.  token-ID->token 向量：token-ID 是一个整数，可以用作嵌入表行的索引。每个 token-ID 对应一行，当需要 token 向量时，首先获取其 token-ID，然后使用此 token-ID 在嵌入表行中查找。
+1. token->token-ID：在上一节中，使用 Keras 的 `Tokenizer` 为每个 token 分配了一个 token-ID。`Tokenizer` 保存所有词汇表，并将每个词汇表 token 映射到一个 ID。
+
+2. token-ID->token 向量：token-ID 是一个整数，可以用作嵌入表行的索引。每个 token-ID 对应一行，当需要 token 向量时，首先获取其 token-ID，然后使用此 token-ID 在嵌入表行中查找。
 
 图 15.6 展示了将词嵌入 token 向量的示例。回想一下上一节中语句列表的开始：
 
-1.  每个语句被分割成 token，并使用 Keras 的 Tokenizer 构建词汇表。
-2.  Tokenizer 对象保存了一个 token 索引，其中包含 token->token-ID 的映射。
-3.  当获得 token-ID 后，使用此 token-ID 在嵌入表行中查找以获取 token 向量。
+1. 每个语句被分割成 token，并使用 Keras 的 `Tokenizer` 构建词汇表。
+
+2. `Tokenizer` 对象保存了一个 token 索引，其中包含 token->token-ID 的映射。
+
+3. 当获得 token-ID 后，使用此 token-ID 在嵌入表行中查找以获取 token 向量。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_414_0.png)
 
 图 15.6 将词嵌入 token 向量的示例
 
-4.  此 token 向量被输入到神经网络中。
+4. 此 token 向量被输入到神经网络中。
 
 将句子转换为向量有几个步骤，因为训练神经网络是复杂的。
 
@@ -9789,12 +11017,12 @@ Token 可以转换为 token 向量。将 token 嵌入向量是通过查找嵌入
 
 本节将演示基于 LSTM 的 RNN 文本分类器的设计，用于情感分析，步骤如下：
 
-1.  数据检索和预处理。
-2.  对评论语句进行分词和填充。
-3.  创建语句填充序列并将其放入输入层。
-4.  在嵌入层中向量化每个 token 并通过 token-ID 进行验证。
-5.  将 token 向量输入到 LSTM。
-6.  训练 LSTM 网络。
+1. 数据检索和预处理。
+2. 对评论语句进行分词和填充。
+3. 创建语句填充序列并将其放入输入层。
+4. 在嵌入层中向量化每个 token 并通过 token-ID 进行验证。
+5. 将 token 向量输入到 LSTM。
+6. 训练 LSTM 网络。
 
 让我们首先再次回顾数据集。
 
@@ -9804,11 +11032,12 @@ Token 可以转换为 token 向量。将 token 嵌入向量是通过查找嵌入
 
 重新加载评论表并执行上一节中的数据预处理，以确保数据是最新的：
 
-```
+```python
 import pandas as pd
 import matplotlib.pyplot as plt
 %matplotlib inline
-# Create the movie comment DataFrame and display the statistics
+
+# 创建电影评论 DataFrame 并显示统计信息
 mcommentDF=pd.read_csv('imdb_5000.csv')
 mcommentDF = mcommentDF[['Review','Sentiment']].dropna()
 axplot=mcommentDF.Sentiment.value_counts().plot(kind='bar', colormap='Paired')
@@ -9819,7 +11048,7 @@ plt.show()
 
 *mcommentDF* 数据集应如下所示：
 
-```
+```python
 mcommentDF.head()
 ```
 
@@ -9833,18 +11062,20 @@ mcommentDF.head()
 
 接下来，从每个数据集中提取评论文本和评论标签，并将它们添加到 Python 列表中：
 
-```
-# Import spaCy
+```python
+# 导入 spaCy
 import spacy
-# Load the spaCy NLP model
+
+# 加载 spaCy NLP 模型
 nlp = spacy.load("en_core_web_md")
 ```
 
-```
-# Create movie comment sample and categories objects
+```python
+# 创建电影评论样本和类别对象
 movie_comment_exp = []
 categories = []
-# Perform Tokenization
+
+# 执行分词
 for idx, rw in mcommentDF.iterrows():
     comments = rw["Review"]
     rating = rw["Sentiment"]
@@ -9853,7 +11084,7 @@ for idx, rw in mcommentDF.iterrows():
     movie_comment_exp.append(mtoks)
 ```
 
-```
+```python
 movie_comment_exp[0]
 ['*', '*', 'Possible', 'Spoilers', '*', '*']
 ```
@@ -9866,39 +11097,42 @@ movie_comment_exp[0]
 
 由于数据集已经处理过，现在对数据集句子进行分词并构建词汇表。
 
-1.  导入必要的 Python 包。
+1. 导入必要的 Python 包。
 
-```
-# Import Tokenizer, pad_sequences
+```python
+# 导入 Tokenizer, pad_sequences
 from tensorflow.keras.preprocessing.text import Tokenizer
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 import numpy as np
 ```
 
-2. 将*ktoken*输入词元列表，并通过调用*texts_to_sequences*将其转换为ID：
+2. 将 *ktoken* 输入词元列表，并通过调用 *texts_to_sequences* 将其转换为 ID：
 
 ```python
-# 创建ktoken并执行分词
+# 创建 ktoken 并执行分词
 ktoken = Tokenizer(lower=True)
 ktoken.fit_on_texts(movie_comment_exp)
+
 # 创建话语序列对象
 seq_utterance = ktoken.texts_to_sequences(movie_comment_exp)
 ```
 
-3. 将较短的话语序列填充至最大长度50。这将把长评论截断为50个词：
+3. 将较短的话语序列填充至最大长度 50。这将把长评论截断为 50 个词：
 
 ```python
-# 设置最大长度为50
+# 设置最大长度为 50
 MLEN = 50
+
 # 创建填充后的话语序列对象
 ps_utterance = pad_sequences(seq_utterance, MLEN, padding="post")
 ```
 
-4. 将此评论列表和标签列表转换为numpy数组：
+4. 将此评论列表和标签列表转换为 numpy 数组：
 
 ```python
-# 将ps_utterance转换为numpy数组
+# 将 ps_utterance 转换为 numpy 数组
 ps_utterance = np.array(ps_utterance)
+
 # 创建类别列表 (catlist)
 catlist = np.array(categories)
 ```
@@ -9912,11 +11146,12 @@ catlist.shape
 (5000, 1)
 ```
 
-目前，创建LSTM网络和输入数据的所有基础准备工作已完成。
-加载TensorFlow Keras相关模块：
+目前，创建 LSTM 网络和输入数据的所有基础准备工作已完成。
+
+加载 TensorFlow Keras 相关模块：
 
 ```python
-# 导入LSTM模型和优化器
+# 导入 LSTM 模型和优化器
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, LSTM, Dense, Embedding
 from tensorflow.keras import optimizers
@@ -9930,7 +11165,7 @@ utterance_input = Input(shape=(None,))
 
 ![](img/88d4660cb765070eb78d07634d6263a6_418_0.png)
 
-不要将*None*与输入形状混淆。这里，*None*表示该维度可以是任意标量数。因此，在Keras推断输入形状时使用此表达式。
+不要将 *None* 与输入形状混淆。这里，*None* 表示该维度可以是任意标量数。因此，在 Keras 推断输入形状时使用此表达式。
 
 ## 步骤 4：实现嵌入层
 
@@ -9943,25 +11178,25 @@ embedding = Embedding(input_dim = len(ktoken.word_index)+1, output_dim = 100)(ut
 
 ![](img/88d4660cb765070eb78d07634d6263a6_418_1.png)
 
-- 定义嵌入层时，输入维度应始终是词汇表中的词元数量（+1是因为索引从1开始而非0。索引0保留给填充值）。
-- 这里，选择100作为输出形状，因此词汇表词元的词元向量将是100维的。根据任务复杂性，词元向量维度的常用值有50、100和200。
+- 定义嵌入层时，输入维度应始终是词汇表中的词元数量（+1 是因为索引从 1 开始而非 0。索引 0 保留给填充值）。
+- 这里，选择 100 作为输出形状，因此词汇表词元的词元向量将是 100 维的。根据任务复杂性，词元向量维度的常用值有 50、100 和 200。
 
-## 15.11.1 步骤 5：实现LSTM层
+## 15.11.1 步骤 5：实现 LSTM 层
 
-创建LSTM_Layer：
+创建 LSTM_Layer：
 
 ```python
-# 创建LSTM层
+# 创建 LSTM 层
 LSTM_layer = LSTM(units=256)(embedding)
 ```
 
 ![](img/88d4660cb765070eb78d07634d6263a6_418_2.png)
 
-这里，*units* = 256是隐藏状态的维度。由于LSTM架构，LSTM输出形状和隐藏状态形状是相同的。
+这里，*units* = 256 是隐藏状态的维度。由于 LSTM 架构，LSTM 输出形状和隐藏状态形状是相同的。
 
 ## 15.11.2 步骤 6：实现输出层
 
-当从LSTM层获得一个256维向量后，它将被压缩成一个1维向量（此向量的可能值为0和1，即类别标签）：
+当从 LSTM 层获得一个 256 维向量后，它将被压缩成一个 1 维向量（此向量的可能值为 0 和 1，即类别标签）：
 
 ```python
 # 创建输出层
@@ -9970,18 +11205,18 @@ outlayer = Dense(1, activation='sigmoid')(LSTM_layer)
 
 ![](img/88d4660cb765070eb78d07634d6263a6_419_0.png)
 
-Sigmoid函数是一个S形函数，用作激活函数，将其输入映射到输出层的[0–1]范围。它在许多神经网络中常用。
+Sigmoid 函数是一个 S 形函数，用作激活函数，将其输入映射到输出层的 [0–1] 范围。它在许多神经网络中常用。
 
 ## 15.11.3 步骤 7：系统编译
 
 模型定义后，需要使用优化器、损失函数和评估指标进行编译：
 
 ```python
-# 创建IMDB用户评论LSTM模型 (imdb_mdl)
+# 创建 IMDB 用户评论 LSTM 模型 (imdb_mdl)
 imdb_mdl = Model(inputs=[utterance_input],outputs=[outlayer])
 ```
 
-让我们看看*imdb_mdl*模型设置：
+让我们看看 *imdb_mdl* 模型设置：
 
 ```python
 imdb_mdl.summary()
@@ -10008,16 +11243,16 @@ imdb_mdl.compile(optimizer="adam", loss="binary_crossentropy", metrics=["accurac
 
 ![](img/88d4660cb765070eb78d07634d6263a6_420_0.png)
 
-- 使用自适应矩估计（ADAM）作为优化器来训练imdb_mdl LSTM模型。
+- 使用自适应矩估计（ADAM）作为优化器来训练 `imdb_mdl` LSTM 模型。
 - 使用二元交叉熵作为损失函数。
-- 支持的性能指标列表可在Keras官方网站找到（Keras 2024）。
+- 支持的性能指标列表可在 Keras 官方网站找到（Keras 2024）。
 
 ## 步骤 8：模型拟合与实验评估
 
-将*imdb_mdl*模型输入数据，训练5个周期以减少时间：
+将 *imdb_mdl* 模型输入数据，训练 5 个周期以减少时间：
 
 ```python
-# 使用5个周期进行模型拟合
+# 使用 5 个周期进行模型拟合
 imdb_mdl.fit(x=ps_utterance,
             y=catlist,
             batch_size=64,
@@ -10042,42 +11277,54 @@ Epoch 5/5
 
 ![](img/88d4660cb765070eb78d07634d6263a6_421_0.png)
 
-- x是用于网络训练的*ps_utterance*列表，y是类别列表（catlist）。epochs参数设置为5，表示对数据进行5次遍历。
-- 参数batch_size = 64表示由于内存限制，一次将64个训练话语批次输入内存。数据已被处理5次。
-- *validation_split* = 0.3表示数据集的70%用于训练，30%用于系统验证。
-- 对于仅训练5个周期的基础LSTM网络，0.7793的实验验证准确率是可接受的。
+- x 是用于网络训练的 *ps_utterance* 列表，y 是类别列表（catlist）。epochs 参数设置为 5，表示对数据进行 5 次遍历。
+- 参数 batch_size = 64 表示由于内存限制，一次将 64 个训练话语批次输入内存。数据已被处理 5 次。
+- *validation_split* = 0.3 表示数据集的 70% 用于训练，30% 用于系统验证。
+- 对于仅训练 5 个周期的基础 LSTM 网络，0.7793 的实验验证准确率是可接受的。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_421_1.png)
 
-## 研讨会 5.2：LSTM模型在电影情感分析中的进一步探索
+## 研讨会 5.2：LSTM 模型在电影情感分析中的进一步探索
 
-- 遵循研讨会15.1的逻辑，使用IMDB电影评论数据集的评分（0-10）字段，重建一个用于三类（积极、中性、消极）情感分析的LSTM。
+- 遵循研讨会 15.1 的逻辑，使用 IMDB 电影评论数据集的评分（0-10）字段，重建一个用于三类（积极、中性、消极）情感分析的 LSTM。
 - 验证训练性能。
-- 通过在不同位置（如嵌入层之后或LSTM层之后）放置dropout层，进一步实验代码。
-- 尝试不同的嵌入维度值，如50、150和200，以观察准确率的变化。
-- 尝试LSTM层隐藏维度的不同值（而非256）。为每个值尝试不同的参数进行模拟，看看是否能找到最佳配置。
+- 通过在不同位置（如嵌入层之后或 LSTM 层之后）放置 dropout 层，进一步实验代码。
+- 尝试不同的嵌入维度值，如 50、150 和 200，以观察准确率的变化。
+- 尝试 LSTM 层隐藏维度的不同值（而非 256）。为每个值尝试不同的参数进行模拟，看看是否能找到最佳配置。
 
 ### 参考文献
 
 Agarwal, B. (2020) Deep Learning-Based Approaches for Sentiment Analysis (Algorithms for Intelligent Systems). Springer.
-Albrecht, J., Ramachandran, S. and Winkler, C. (2020) Blueprints for Text Analytics Using Python: Machine Learning-Based Solutions for Common Real World (NLP) Applications. O’Reilly Media.
+
+Albrecht, J., Ramachandran, S. and Winkler, C. (2020) Blueprints for Text Analytics Using Python: Machine Learning-Based Solutions for Common Real World (NLP) Applications. O'Reilly Media.
+
+
+
 Altinok, D. (2021) Mastering spaCy: An end-to-end practical guide to implementing NLP applications using the Python ecosystem. Packt Publishing.
+
 Arumugam, R., & Shannugamani, R. (2018). Hands-on natural language processing with python. Packt Publishing.
+
 Bird, S., Klein, E., and Loper, E. (2009). Natural language processing with python. O’Reilly.
+
 Ekman, M. (2021) Learning Deep Learning: Theory and Practice of Neural Networks, Computer Vision, Natural Language Processing, and Transformers Using TensorFlow. Addison-Wesley Professional.
+
 George, A. (2022) Python Text Mining: Perform Text Processing, Word Embedding, Text Classification and Machine Translation. BPB Publications.
+
 Géron, A. (2019) Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems. O’Reilly Media.
+
 IMDB (2024) IMDB official site. http://imdb.com. Accessed 17 Dec 2024.
+
 Kaggle (2024) IMDB Large Movie Review Dataset from Kaggle. https://www.kaggle.com/code/nisargchodavadia/movie-review-analytics-sentiment-ratings/data. Accessed 17 Dec 2024.
 
-## 第16章
+# 第16章
+
 工作坊 #6 使用 spaCy 和 TensorFlow 的 Transformer 模型（第11–12小时）
 
 ## 16.1 引言
 
-在第8章中，我们介绍了迁移学习的基本概念、其动机以及相关背景知识，例如 *RNN*、*Transformer 技术* 和 *BERT 模型*。
+在第8章中，我们介绍了迁移学习的基本概念、其动机以及相关背景知识，例如 `RNN`、`Transformer 技术` 和 `BERT 模型`。
 
-本工作坊将学习自然语言处理（NLP）中最新的主题 *Transformer*，以及如何使用 TensorFlow 和 spaCy 来应用它们。首先，我们将了解 Transformer 和迁移学习。其次，我们将学习一种常用的 Transformer 架构——双向 *Transformer 编码器表示（BERT）*，以及 BERT 分词器和 WordPiece 算法的工作原理。
+本工作坊将学习自然语言处理（NLP）中最新的主题 `Transformer`，以及如何使用 TensorFlow 和 spaCy 来应用它们。首先，我们将了解 Transformer 和迁移学习。其次，我们将学习一种常用的 Transformer 架构——双向 `Transformer 编码器表示（BERT）`，以及 BERT 分词器和 WordPiece 算法的工作原理。
 
 此外，我们将学习如何使用 HuggingFace 库（HuggingFace 2024）的预训练 Transformer 模型入门，并实践使用 TensorFlow 和 Keras（TensorFlow 2024; Keras 2024）微调 HuggingFace Transformers，接着了解 spaCy v3.0（spaCy 2024）如何将 Transformer 模型集成为预训练管道。这些技术和工具将在最后一个工作坊中用于构建问答聊天机器人。
 
@@ -10092,18 +11339,18 @@ Kaggle (2024) IMDB Large Movie Review Dataset from Kaggle. https://www.kaggle.co
 
 在本工作坊中，需要在您自己的个人电脑/笔记本电脑上安装 Transformers、TensorFlow 和 spaCy（TensorFlow 2024; spaCy 2024）。请在开始工作坊之前确保已安装以下 Python 包：
 
-- Python（演示版本 3.11.9）
-- spacy（演示版本 3.4.4）
-- keras（演示版本 3.3.3）
-- transformers（演示版本 4.44.2）
-- tensorflow（演示版本 2.17.0）
-- tf-keras（演示版本 2.17.0）
-- torch（演示版本 2.4.1）
-- torchvision（演示版本 0.19.1）
-- spacy-transformers（演示版本 1.3.5）
-- numPy（演示版本 1.26.4）
-- pandas（演示版本 2.2.2）
-- matplotlib（演示版本 3.9.2）
+- `Python`（演示版本 3.11.9）
+- `spacy`（演示版本 3.4.4）
+- `keras`（演示版本 3.3.3）
+- `transformers`（演示版本 4.44.2）
+- `tensorflow`（演示版本 2.17.0）
+- `tf-keras`（演示版本 2.17.0）
+- `torch`（演示版本 2.4.1）
+- `torchvision`（演示版本 0.19.1）
+- `spacy-transformers`（演示版本 1.3.5）
+- `numPy`（演示版本 1.26.4）
+- `pandas`（演示版本 2.2.2）
+- `matplotlib`（演示版本 3.9.2）
 
 如果您的电脑/笔记本电脑上未安装这些包，请使用 `pip install xxx` 命令进行安装。本工作坊中使用的详细要求列表和 Python 包版本可在 NLP GitHub 仓库（NLPGitHub 2024）中的 `requirements.txt` 文件中找到。
 
@@ -10125,7 +11372,7 @@ NLP 中的 Transformer 是一个创新概念，旨在解决由长短期记忆（
 
 Transformer 提供了许多预训练模型，可用于执行超过 100 种语言的 NLP 任务，如文本分类、文本摘要、问答、机器翻译和自然语言生成。其目标是让每个人都能使用最先进的 NLP 技术（Bansal 2021; Rothman 2022; Tunstall et al. 2022; Yildirim and Asgari-Chenaghlou 2021）。
 
-图 16.1 展示了 HuggingFace（2024）提供的一些 Transformer 模型列表。每个模型的名称由架构名称（如 BERT 或 DistilBert）、可能的语言代码（如 en、de、multilingual，位于图的左侧）以及模型是否区分大小写（即是否区分大写和小写字符）的信息组合而成。
+图 16.1 展示了 HuggingFace（2024）提供的一些 Transformer 模型列表。每个模型的名称由架构名称（如 BERT 或 DistilBert）、可能的语言代码（如 `en`、`de`、`multilingual`，位于图的左侧）以及模型是否区分大小写（即是否区分大写和小写字符）的信息组合而成。
 
 任务名称也列在左侧。每个模型都标有任务名称，例如用于问答聊天机器人的文本分类或机器翻译。
 
@@ -10163,6 +11410,7 @@ Transformer 通过完全不使用循环层来解决这些问题；其架构与 L
 ### 16.5.1 什么是BERT？
 
 BERT由Devlin等人（2019年）在谷歌原创研究论文中提出，完整的谷歌BERT模型可从谷歌GitHub存档（GoogleBert 2024）下载。
+
 它具有以下输出特性（Bansal 2021; Rothman 2022; Tunstall et al. 2022; Yildirim and Asgari-Chenaghlou 2021）：
 
 - 双向：每个输入句子文本数据的训练都从左到右和从右到左进行处理。
@@ -10171,6 +11419,7 @@ BERT由Devlin等人（2019年）在谷歌原创研究论文中提出，完整的
 - Transformers：基于transformer的架构。
 
 BERT是一个训练好的transformer编码器堆栈。输入是一个句子，输出是一系列词向量。词向量是上下文相关的，这意味着词向量是根据输入句子分配给一个词的。简而言之，BERT输出上下文相关的词表示，如图16.4所示。
+
 需要注意的是，词 *bank* 在这两个句子中含义不同，但词向量是相同的，因为Glove和FastText是静态的。每个词只有一个向量，向量在训练后保存到文件中。然后，这些预训练向量可以下载到我们的应用程序中。相反，BERT的词向量是动态的。它可以根据输入句子为同一个词生成不同的词向量。图16.5展示了BERT生成的词向量，与图16.4中的对应词向量进行对比。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_428_0.png)
@@ -10189,7 +11438,7 @@ BERT是一个transformer编码器堆栈，这意味着多个编码器层相互�
 
 BERT Base和BERT Large分别有12层和24层编码器，生成的词向量维度分别为768和1024。
 
-BERT为每个输入词输出词向量。图16.7展示了BERT输入和输出的高级概览。它表明BERT输入应采用特殊格式，包括[CLS]等特殊标记。
+BERT为每个输入词输出词向量。图16.7展示了BERT输入和输出的高级概览。它表明BERT输入应采用特殊格式，包括`[CLS]`等特殊标记。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_430_0.png)
 
@@ -10203,14 +11452,16 @@ BERT输入格式可以在单个标记序列中表示单个句子和一对句子�
 
 BERT使用一个特殊的标记类和一个称为WordPiece的特殊分词算法。
 
-有几种特殊标记：[CLS]、[SEP]和[PAD]：
+有几种特殊标记：`[CLS]`、`[SEP]`和`[PAD]`：
 
-- [CLS]是每个输入序列的第一个特殊标记类型。此标记是分类任务的输入句子数量，但忽略非分类任务。
-- [SEP]是句子分隔符。如果输入是单个句子，此标记将放在句子末尾，即 [CLS] 句子 [SEP]，或者用于分隔两个句子，即 [CLS] 句子1 [SEP] 句子2 [SEP]。
-- [PAD]是用于填充的特殊标记。填充值可以从数据集中生成等长的句子。BERT只接受固定长度的句子，因此，在输入BERT之前需要填充较短的句子。可以输入BERT的标记最大长度为512。
+- `[CLS]`是每个输入序列的第一个特殊标记类型。此标记是分类任务的输入句子数量，但忽略非分类任务。
+- `[SEP]`是句子分隔符。如果输入是单个句子，此标记将放在句子末尾，即 `[CLS] 句子 [SEP]`，或者用于分隔两个句子，即 `[CLS] 句子1 [SEP] 句子2 [SEP]`。
+- `[PAD]`是用于填充的特殊标记。填充值可以从数据集中生成等长的句子。BERT只接受固定长度的句子，因此，在输入BERT之前需要填充较短的句子。可以输入BERT的标记最大长度为512。
 
 我们了解到，句子可以一次一个词地输入到Keras模型，输入句子可以使用spaCy分词器分词，但BERT的工作方式不同，因为它使用WordPiece分词。*词片* 字面上就是一个词的一部分。
-WordPiece算法将单词分解成几个子词，其背后的逻辑是将复杂/长的标记分解成标记，例如，单词 *playing* 被分词为 play + ##ing。##字符放在每个词片之前，表示该标记不是语言词汇表中的词，而是一个词片。
+
+WordPiece算法将单词分解成几个子词，其背后的逻辑是将复杂/长的标记分解成标记，例如，单词 *playing* 被分词为 `play + ##ing`。`##`字符放在每个词片之前，表示该标记不是语言词汇表中的词，而是一个词片。
+
 让我们看一些例子：
 
 ```
@@ -10230,9 +11481,13 @@ vocabulary = [play,go, ##ing, ##ed]
 ```
 
 它可以精简语言词汇表，因为WordPiece将常见的子词分组。
+
 WordPiece分词可以将罕见/未见过的词分解成它们的子词。
+
 在输入句子被分词并添加特殊标记后，每个标记被转换为其ID，并将标记ID序列输入BERT。
+
 图16.8展示了将输入句子转换为BERT输入格式的过程。
+
 BERT分词器有几种方法来执行上述任务，但它有一个编码方法，将这些步骤合并为一个步骤。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_432_0.png)
@@ -10247,12 +11502,12 @@ BERT通过掩码语言模型（MLM）和NSP进行训练。
 
 语言建模是给定先前标记序列预测下一个标记的任务。例如，给定单词序列 *Yesterday I visited*，语言模型可以预测下一个标记为 *church*、*hospital*、*school* 等标记之一。
 
-MLM则不同。随机掩码一定比例的标记以替换为 [MASK] 标记，并假设MLM预测被掩码的词。
+MLM则不同。随机掩码一定比例的标记以替换为 `[MASK]` 标记，并假设MLM预测被掩码的词。
 
 BERT的MLM实现如下：
 
 1. 随机选择15个输入标记。
-2. 大约80%的选定标记被替换为 [MASK]。
+2. 大约80%的选定标记被替换为 `[MASK]`。
 3. 大约10%的选定标记被替换为词汇表中的另一个标记。
 4. 大约10%保持不变。
 
@@ -10263,7 +11518,8 @@ BERT的MLM实现如下：
 ```
 
 NSP是给定输入句子预测下一个句子的任务。两个句子被输入BERT，并假设BERT预测第二个句子是否紧跟在第一个句子之后。
-一个由 [SEP] 标记分隔的两个句子输入到NSP的例子如下：
+
+一个由 `[SEP]` 标记分隔的两个句子输入到NSP的例子如下：
 
 ```
 [CLS] A man robbed a [MASK] yesterday [MASK] 8 o'clock [SEP] He [MASK] the bank with 6 million dollars [SEP]
@@ -10273,7 +11529,8 @@ NSP是给定输入句子预测下一个句子的任务。两个句子被输入BE
 Label = IsNext
 ```
 
-这表明第二个句子可以紧跟在第一个句子之后；因此，预测标签是IsNext。
+这表明第二个句子可以紧跟在第一个句子之后；因此，预测标签是`IsNext`。
+
 这是另一个例子：
 
 ```
@@ -10289,36 +11546,41 @@ Label= NotNext
 ## 16.6 使用TensorFlow的Transformers
 
 许多组织为程序开发者提供了开源的预训练transformer模型，包括谷歌（GoogleBert 2024）、Facebook（Facebook-transformer 2024）和HuggingFace（HuggingFace-transformer 2024）。
+
 HuggingFace是一家专注于NLP并致力于开源的AI公司。
+
 这些预训练模型和友好的接口可以将transformers集成到Python代码中，因为这些接口与PyTorch或TensorFlow或两者都兼容。本研讨会将使用HuggingFace的预训练transformers及其TensorFlow接口。
 
 ### 16.6.1 HuggingFace Transformers
 
-本节将探讨HuggingFace的预训练模型、TensorFlow接口及其约定。HuggingFace提供多种模型，如图16.1所示。每个模型专门用于文本分类、问答和序列到序列建模等任务。
 
-图16.9展示了distilbert-base-uncased-distilled-squad模型的HuggingFace文档。文档左上角分配了一个问答任务标签，后面是支持的深度学习库PyTorch、TensorFlow、TFLite、TFSavedModel、训练数据集（例如squad）、模型语言（例如en代表英语）；许可证和基础模型名称（例如DistilBERT）。
 
-一些模型使用属于同一模型家族的类似算法进行训练。例如，DistilBERT家族有许多模型，如distilbert-base-uncased和distilbert-multilingual-cased。每个模型名称包含区分大小写或模型语言（如en、de或多语言）等信息。
+本节将探讨 HuggingFace 的预训练模型、TensorFlow 接口及其约定。HuggingFace 提供多种模型，如图 16.1 所示。每个模型专门用于文本分类、问答和序列到序列建模等任务。
 
-HuggingFace文档提供了每个模型家族的详细信息以及各个模型的API。图16.10展示了可用模型列表和BERT模型架构变体。
+图 16.9 展示了 `distilbert-base-uncased-distilled-squad` 模型的 HuggingFace 文档。文档左上角分配了一个问答任务标签，后面是支持的深度学习库 PyTorch、TensorFlow、TFLite、TFSavedModel、训练数据集（例如 `squad`）、模型语言（例如 `en` 代表英语）；许可证和基础模型名称（例如 `DistilBERT`）。
 
-BERT模型有许多任务变体，如文本分类、问答和NSP。
+一些模型使用属于同一模型家族的类似算法进行训练。例如，`DistilBERT` 家族有许多模型，如 `distilbert-base-uncased` 和 `distilbert-multilingual-cased`。每个模型名称包含区分大小写或模型语言（如 `en`、`de` 或多语言）等信息。
 
-这些模型中的每一个都是通过在BERT输出之上添加额外层获得的，因为这些输出是输入句子每个词的词向量序列。
+HuggingFace 文档提供了每个模型家族的详细信息以及各个模型的 API。图 16.10 展示了可用模型列表和 BERT 模型架构变体。
+
+BERT 模型有许多任务变体，如文本分类、问答和 NSP。
+
+这些模型中的每一个都是通过在 BERT 输出之上添加额外层获得的，因为这些输出是输入句子每个词的词向量序列。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_434_0.png)
 
-图16.9 distilbert-base-uncased-distilled-squad模型的文档
+图 16.9 `distilbert-base-uncased-distilled-squad` 模型的文档
 
-## 16.6.2 使用BERT分词器
+## 16.6.2 使用 BERT 分词器
 
-BERT使用WordPiece算法进行分词，以确保每个输入词被划分为子词。
-让我们看看如何使用HuggingFace库准备输入数据。
+BERT 使用 WordPiece 算法进行分词，以确保每个输入词被划分为子词。
+
+让我们看看如何使用 HuggingFace 库准备输入数据。
 
 ```python
-# 导入transformer包
+# 导入 transformer 包
 from transformers import BertTokenizer
-# 创建bert_tokenizer和示例语句(utt1)及词元(tok1)
+# 创建 bert_tokenizer 和示例语句 (utt1) 及词元 (tok1)
 btokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
 utt1 = "He lived characteristically idle and romantic."
 utt1 = "[CLS] " + utt1 + " [SEP]"
@@ -10326,7 +11588,7 @@ tok1 = btokenizer.tokenize(utt1)
 ```
 
 ```python
-# 显示bert词元
+# 显示 bert 词元
 tok1
 ```
 
@@ -10344,7 +11606,7 @@ tok1
 ```
 
 ```python
-# 将bert词元转换为ID (id1)
+# 将 bert 词元转换为 ID (id1)
 id1 = btokenizer.convert_tokens_to_ids(tok1)
 id1
 ```
@@ -10353,20 +11615,25 @@ id1
 [101, 2002, 2973, 8281, 3973, 18373, 1998, 6298, 1012, 102]
 ```
 
-1.  导入BertTokenizer。请注意，不同的模型有不同的分词器，例如，XLNet模型的分词器称为XLNetTokenizer。
-2.  在分词器对象上调用`from_pretrained`方法并提供模型名称。无需下载预训练的bert-base-uncased（或模型），因为此方法会自行下载模型。
-3.  调用`tokenize`方法。它通过将所有单词划分为子词来对句子进行分词。
-4.  打印词元以检查子词。存在于分词器词汇表中的单词*he*、*lived*、*idle*将被保留。*Characteristically*是一个罕见词，不存在于分词器的词汇表中。因此，分词器将此词拆分为子词*characteristic*和*##ally*。注意*##ally*以字符##开头，以强调这是一个词片段。
-5.  调用`convert_tokens_to_ids`。
+1.  导入 `BertTokenizer`。请注意，不同的模型有不同的分词器，例如，`XLNet` 模型的分词器称为 `XLNetTokenizer`。
 
-由于[CLS]和[SEP]词元必须添加到输入句子的开头和结尾，因此需要在前面的代码中手动添加它们，但这些预处理步骤可以在单一步骤中完成。
-BERT提供了一个名为`encode`的方法，它可以：
+2.  在分词器对象上调用 `from_pretrained` 方法并提供模型名称。无需下载预训练的 `bert-base-uncased`（或模型），因为此方法会自行下载模型。
 
--   为输入句子添加CLS和SEP词元
+3.  调用 `tokenize` 方法。它通过将所有单词划分为子词来对句子进行分词。
+
+4.  打印词元以检查子词。存在于分词器词汇表中的单词 `he`、`lived`、`idle` 将被保留。`Characteristically` 是一个罕见词，不存在于分词器的词汇表中。因此，分词器将此词拆分为子词 `characteristic` 和 `##ally`。注意 `##ally` 以字符 `##` 开头，以强调这是一个词片段。
+
+5.  调用 `convert_tokens_to_ids`。
+
+由于 `[CLS]` 和 `[SEP]` 词元必须添加到输入句子的开头和结尾，因此需要在前面的代码中手动添加它们，但这些预处理步骤可以在单一步骤中完成。
+
+BERT 提供了一个名为 `encode` 的方法，它可以：
+
+-   为输入句子添加 `CLS` 和 `SEP` 词元
 -   通过将词元划分为子词来对句子进行分词
--   将词元转换为其词元ID
+-   将词元转换为其词元 ID
 
-如下直接在输入句子上调用`encode`方法：
+如下直接在输入句子上调用 `encode` 方法：
 
 ```python
 from transformers import BertTokenizer
@@ -10380,10 +11647,11 @@ print(id2)
 [101, 2002, 2973, 8281, 3973, 18373, 1998, 6298, 1012, 102]
 ```
 
-此代码段在单一步骤中输出词元ID，而不是逐步进行。结果是一个python列表。
+此代码段在单一步骤中输出词元 ID，而不是逐步进行。结果是一个 Python 列表。
 
-由于数据集中的所有输入句子必须具有相等的长度，因为BERT无法处理可变长度的句子，因此需要使用参数`padding='longest'`将数据集中的最长句子填充到较短的句子。
-如果使用TensorFlow张量而不是普通列表，还需要编写转换代码。HuggingFace库提供了*encode_plus*，将所有这些步骤组合到单个方法中，如下所示：
+由于数据集中的所有输入句子必须具有相等的长度，因为 BERT 无法处理可变长度的句子，因此需要使用参数 `padding='longest'` 将数据集中的最长句子填充到较短的句子。
+
+如果使用 TensorFlow 张量而不是普通列表，还需要编写转换代码。HuggingFace 库提供了 `encode_plus`，将所有这些步骤组合到单个方法中，如下所示：
 
 ```python
 from transformers import BertTokenizer
@@ -10403,8 +11671,9 @@ print(id3)
 tf.Tensor([[ 101 2002 2973 8281 3973 18373 1998 6298 1012 102]], shape=(1, 10), dtype=int32)
 ```
 
-直接在输入句子上调用*encode_plus*。它被填充到长度为10，包括特殊词元[CLS]和[SEP]。输出是带有词元ID的直接TensorFlow张量。
-通过以下方式验证*encode_plus()*的参数列表：
+直接在输入句子上调用 `encode_plus`。它被填充到长度为 10，包括特殊词元 `[CLS]` 和 `[SEP]`。输出是带有词元 ID 的直接 TensorFlow 张量。
+
+通过以下方式验证 `encode_plus()` 的参数列表：
 
 ```python
 btokenizer.encode_plus?
@@ -10435,13 +11704,13 @@ btokenizer.encode_plus(
 ...
 ```
 
-BERT分词器为输入句子提供了多种方法。数据准备并非一蹴而就，但熟能生巧。尝试使用自己的文本运行代码示例。
+BERT 分词器为输入句子提供了多种方法。数据准备并非一蹴而就，但熟能生巧。尝试使用自己的文本运行代码示例。
 
-现在已准备好将转换后的输入句子处理到BERT模型并获取BERT词向量。
+现在已准备好将转换后的输入句子处理到 BERT 模型并获取 BERT 词向量。
 
-## 16.6.3 BERT中的词向量
+## 16.6.3 BERT 中的词向量
 
-本节将检查BERT模型的输出，因为它们是为每个输入词分配的一个向量的词向量序列。BERT具有特殊的输出格式。让我们先看代码。
+本节将检查 BERT 模型的输出，因为它们是为每个输入词分配的一个向量的词向量序列。BERT 具有特殊的输出格式。让我们先看代码。
 
 ```python
 from transformers import BertTokenizer, TFBertModel
@@ -10460,12 +11729,12 @@ id4 = encoded["input_ids"]
 outputs = bmodel(id4)
 ```
 
--   导入TFBertModel。
--   使用BERT-base-uncased预训练模型初始化BERT模型。
--   使用encode_plus将输入句子转换为BERT输入格式，并将结果tf.Tensor捕获到输入变量中。
--   将句子输入BERT模型，并使用输出变量捕获输出。
+-   导入 `TFBertModel`。
+-   使用 `bert-base-uncased` 预训练模型初始化 BERT 模型。
+-   使用 `encode_plus` 将输入句子转换为 BERT 输入格式，并将结果 `tf.Tensor` 捕获到输入变量中。
+-   将句子输入 BERT 模型，并使用输出变量捕获输出。
 
-BERT模型输出是一个包含两个元素的元组。让我们打印输出对的形状：
+BERT 模型输出是一个包含两个元素的元组。让我们打印输出对的形状：
 
 ```python
 print(outputs[0].shape)
@@ -10483,19 +11752,21 @@ print(outputs[1].shape)
 (1, 768)
 ```
 
-1.  形状，即批处理大小、序列长度和隐藏大小是输出的第一个元素。批处理大小是可以同时馈送到模型的句子数量。当馈送一个句子时，批处理大小为1。序列长度为10，因为句子以`max_length=10`馈送到分词器并填充到长度10。hidden_size是BERT参数。BERT架构具有768个隐藏层大小，以生成768维的词向量。因此，第一个输出元素包含每个词的768维向量，意味着它包含10个词 x 768维向量。
-2.  第二个输出只是一个768维的向量。此向量是[CLS]词元的词嵌入。由于[CLS]词元是整个句子的聚合，因此此词元嵌入被视为句子中所有词的池化版本嵌入。输出元组的形状始终是批处理大小，hidden_size。它基本上用于收集每个输入句子的[CLS]词元嵌入。
+1.  形状，即批处理大小、序列长度和隐藏大小是输出的第一个元素。批处理大小是可以同时馈送到模型的句子数量。当馈送一个句子时，批处理大小为 1。序列长度为 10，因为句子以 `max_length=10` 馈送到分词器并填充到长度 10。`hidden_size` 是 BERT 参数。BERT 架构具有 768 个隐藏层大小，以生成 768 维的词向量。因此，第一个输出元素包含每个词的 768 维向量，意味着它包含 10 个词 x 768 维向量。
 
-提取BERT嵌入后，可以使用TensorFlow和tf.keras训练文本分类模型。
+2.  第二个输出只是一个 768 维的向量。此向量是 `[CLS]` 词元的词嵌入。由于 `[CLS]` 词元是整个句子的聚合，因此此词元嵌入被视为句子中所有词的池化版本嵌入。输出元组的形状始终是批处理大小，`hidden_size`。它基本上用于收集每个输入句子的 `[CLS]` 词元嵌入。
 
-## 16.7 使用BERT重新审视文本分类
+提取 BERT 嵌入后，可以使用 TensorFlow 和 `tf.keras` 训练文本分类模型。
 
-部分代码将沿用上一个研讨会的内容，但这次代码更短，因为嵌入层和LSTM层将被BERT替换，以使用tf.keras训练一个二元文本分类器。
-本节将使用NLP Workshop6 GitHub仓库（NLPGitHub 2024）中的电子邮件日志数据集*emails.csv*进行垃圾邮件分类。
+## 16.7 使用 BERT 重新审视文本分类
+
+部分代码将沿用上一个研讨会的内容，但这次代码更短，因为嵌入层和 LSTM 层将被 BERT 替换，以使用 `tf.keras` 训练一个二元文本分类器。
+
+本节将使用 NLP Workshop6 GitHub 仓库（NLPGitHub 2024）中的电子邮件日志数据集 `emails.csv` 进行垃圾邮件分类。
 
 ## 16.7.1 数据准备
 
-在创建使用BERT的文本分类模型之前，让我们像上一个研讨会中学到的那样先准备数据：
+在创建使用 BERT 的文本分类模型之前，让我们像上一个研讨会中学到的那样先准备数据：
 
 1.  导入相关模块：
 
@@ -10507,7 +11778,7 @@ from tensorflow.keras.layers import Dense, Input
 from tensorflow.keras.models import Model
 ```
 
-2.  读取emails.csv数据文件。
+2.  读取 `emails.csv` 数据文件。
 
 ```python
 emails=pd.read_csv("emails.csv",encoding='ISO-8859-1')
@@ -10525,9 +11796,10 @@ bmodel = TFBertModel.from_pretrained("bert-base-uncased")
 ```
 
 1.  导入 `BertTokenizer` 和 BERT 模型 `TFBertModel`。
+
 2.  使用预训练的 `bert-base-uncased` 模型初始化分词器和 BERT 模型。请注意，模型名称以 `TF` 开头，因为所有 HuggingFace 的 TensorFlow 预训练模型名称都以 `TF` 开头。在使用其他 Transformer 模型时，请注意这一点。
 
-# 5. 使用 BertTokenizer 处理输入数据：
+# 5. 使用 `BertTokenizer` 处理输入数据：
 
 ```python
 emails.head()
@@ -10575,8 +11847,11 @@ labels = np.array(labels)
 
 8.  使用以下代码定义 Keras 模型：
 
-```python
+
+
 # 自定义 BERT 层以正确处理输入/输出
+
+```python
 class BertLayer(Layer):
     def __init__(self, bert_model):
         super(BertLayer, self).__init__()
@@ -10584,26 +11859,43 @@ class BertLayer(Layer):
     def call(self, inputs):
         input_ids, attention_mask = inputs
         return self.bert_model(input_ids=input_ids, attention_mask=attention_mask)[1] # 池化输出 (CLS token)
+```
 
 # 定义模型架构
+
+```python
 input_ids_layer = Input(shape=(64,), dtype=tf.int32, name="input_ids")
 attention_mask_layer = Input(shape=(64,), dtype=tf.int32, name="attention_mask")
+```
 
 # 将输入传递给自定义 BERT 层
+
+```python
 bert_outputs = BertLayer(bmodel)([input_ids_layer, attention_mask_layer])
+```
 
 # 添加一个分类层
+
+```python
 outputs = Dense(units=1, activation="sigmoid")(bert_outputs)
+```
 
 # 创建模型
+
+```python
 model = Model(inputs=[input_ids_layer, attention_mask_layer], outputs=outputs)
+```
 
 # 编译模型
+
+```python
 adam = tf.keras.optimizers.Adam(learning_rate=2e-5, epsilon=1e-08)
 model.compile(loss="binary_crossentropy", metrics=["accuracy"], optimizer=adam)
 ```
 
-9.  执行模型拟合，并使用 1 个 epoch 以节省时间：
+## 执行模型拟合
+
+使用 1 个 epoch 以节省时间：
 
 ```python
 # 模型摘要
@@ -10613,31 +11905,36 @@ model.summary()
 model.fit([input_ids, attention_masks], labels, epochs=1, batch_size=1)
 ```
 
-Model: "functional"
+`Model: "functional"`
 
 | Layer (type) | Output Shape | Param # | Connected to |
 | :--- | :--- | :--- | :--- |
-| input_ids (InputLayer) | (None, 64) | 0 | - |
-| attention_mask (InputLayer) | (None, 64) | 0 | - |
-| bert_layer (BertLayer) | (None, 768) | 0 | input_ids[0][0], attention_mask[0][0] |
-| dense (Dense) | (None, 1) | 769 | bert_layer[0][0] |
+| `input_ids` (InputLayer) | (None, 64) | 0 | - |
+| `attention_mask` (InputLayer) | (None, 64) | 0 | - |
+| `bert_layer` (BertLayer) | (None, 768) | 0 | `input_ids[0][0]`, `attention_mask[0][0]` |
+| `dense` (Dense) | (None, 1) | 769 | `bert_layer[0][0]` |
 
-Total params: 769 (3.00 KB)
-Trainable params: 769 (3.00 KB)
+Total params: 769 (3.00 KB)  
+Trainable params: 769 (3.00 KB)  
 Non-trainable params: 0 (0.00 B)
+
 5728/5728 - 223s 38ms/step - accuracy: 0.7612 - loss: 0.5341
-<keras.src.callbacks.history.History at 0x1ede594d0>
+
+`<keras.src.callbacks.history.History at 0x1ede594d0>`
 
 ![](img/88d4660cb765070eb78d07634d6263a6_444_0.png)
 
-+   一个使用不到 10 行代码的基于 BERT 的文本分类器步骤如下：
-1.  定义输入层以将句子输入模型。形状为 64，因为每个输入句子有 64 个 token 长度。当调用 `encode_plus` 方法时，将每个句子填充到 64 个 token。
-2.  将输入句子馈送到 BERT 模型。
-3.  在第三行提取 BERT 输出的第二个输出。由于 BERT 模型的输出是一个元组，输出元组的第一个元素是词向量序列，第二个元素是代表整个句子的单个向量，称为池化输出向量。`Bert[1]` 提取池化输出向量，这是一个形状为 `(1, 768)` 的向量。
-4.  通过 sigmoid 函数将池化输出向量压缩为形状为 1 的向量，即类别标签。
-5.  使用输入和输出定义 Keras 模型。
-6.  编译模型。
-7.  拟合 Keras 模型。
+## 基于 BERT 的文本分类器步骤
+
+一个使用不到 10 行代码的基于 BERT 的文本分类器步骤如下：
+
+1. 定义输入层以将句子输入模型。形状为 64，因为每个输入句子有 64 个 token 长度。当调用 `encode_plus` 方法时，将每个句子填充到 64 个 token。
+2. 将输入句子馈送到 BERT 模型。
+3. 在第三行提取 BERT 输出的第二个输出。由于 BERT 模型的输出是一个元组，输出元组的第一个元素是词向量序列，第二个元素是代表整个句子的单个向量，称为池化输出向量。`Bert[1]` 提取池化输出向量，这是一个形状为 `(1, 768)` 的向量。
+4. 通过 sigmoid 函数将池化输出向量压缩为形状为 1 的向量，即类别标签。
+5. 使用输入和输出定义 Keras 模型。
+6. 编译模型。
+7. 拟合 Keras 模型。
 
 BERT 模型只接受一行输入，但可以将 Wiki 语料库的大量知识转移到模型中。该模型在训练结束时获得了 0.96 的准确率。由于 BERT 在中等规模的语料库上容易过拟合，因此通常只对模型拟合一个 epoch。
 
@@ -10653,14 +11950,14 @@ HuggingFace Transformers 库提供了管道，以帮助程序开发者立即受�
 
 HuggingFace 为各种 NLP 任务提供了模型，其 HuggingFace 管道提供：
 
--   情感分析（Agarwal 2020; Siahaan and Sianipar 2022）。
--   问答（Rothman 2022; Tunstall et al. 2022）。
--   文本摘要（Albrecht et al. 2020; Kedia and Rasu 2020）。
--   翻译（Arumugam and Shanmugamani 2018; Géron 2019）。
+- 情感分析（Agarwal 2020; Siahaan and Sianipar 2022）。
+- 问答（Rothman 2022; Tunstall et al. 2022）。
+- 文本摘要（Albrecht et al. 2020; Kedia and Rasu 2020）。
+- 翻译（Arumugam and Shanmugamani 2018; Géron 2019）。
 
 本节将探索用于情感分析和问答的管道。
 
-## 16.8.1 用于情感分析的 Transformer Pipeline
+### 16.8.1 用于情感分析的 Transformer Pipeline
 
 让我们从情感分析的示例开始：
 
@@ -10674,8 +11971,9 @@ result2 = nlp(utt6)
 ```
 
 > 在前面的代码片段中采取了以下步骤：
-1.  从 transformers 库导入 `pipeline` 函数。此函数使用作为参数给出的任务名称创建管道对象。因此，在第二行调用此函数创建了一个情感分析管道对象 `nlp`。
-2.  定义两个具有负面和正面情感的示例句子。然后将这些句子馈送到管道对象 `nlp`。
+
+1. 从 `transformers` 库导入 `pipeline` 函数。此函数使用作为参数给出的任务名称创建管道对象。因此，在第二行调用此函数创建了一个情感分析管道对象 `nlp`。
+2. 定义两个具有负面和正面情感的示例句子。然后将这些句子馈送到管道对象 `nlp`。
 
 检查输出：
 
@@ -10689,7 +11987,7 @@ result2
 [{'label': 'POSITIVE', 'score': 0.9998767375946045}]
 ```
 
-## 16.8.2 用于问答系统的 Transformer Pipeline
+### 16.8.2 用于问答系统的 Transformer Pipeline
 
 接下来，将执行问答。让我们看看代码：
 
@@ -10705,16 +12003,18 @@ print(res)
 ```
 
 同样，导入 `pipeline` 函数以创建管道对象 `nlp`。问答任务需要一个具有与模型相同背景信息的上下文。
-• 在提供 *这本新书即将出版* 的信息后，询问模型这本书的名字。
-• 答案是 *自然语言处理*，正如预期的那样。
-• 尝试你自己的示例作为简单的练习。
+
+- 在提供 *这本新书即将出版* 的信息后，询问模型这本书的名字。
+- 答案是 *自然语言处理*，正如预期的那样。
+- 尝试你自己的示例作为简单的练习。
 
 HuggingFace transformers 的学习已完成。让我们继续最后一节，看看 spaCy 在 Transformer 方面提供了什么。
 
-+   **研讨会 6.1 使用 Transformer 技术重新审视情感分析**
-1.  使用之前的研讨会数据库或另一个数据库导入用于情感分析的数据库。
-2.  尝试使用之前和本研讨会中学到的 Transformer 技术实现情感分析。
-3.  比较性能和分析（加分项）。
+**研讨会 6.1 使用 Transformer 技术重新审视情感分析**
+
+1. 使用之前的研讨会数据库或另一个数据库导入用于情感分析的数据库。
+2. 尝试使用之前和本研讨会中学到的 Transformer 技术实现情感分析。
+3. 比较性能和分析（加分项）。
 
 ## 16.9 Transformer 和 spaCy
 
@@ -10730,15 +12030,15 @@ SpaCy v3.0 发布了新功能和组件。它已将 Transformer 集成到 spaCy N
 
 ### en_core_web_trf
 
-英文 Transformer 流水线（roberta-base）。组件：transformer, tagger, parser, ner, attribute_ruler, lemmatizer。
+英文 Transformer 流水线（`roberta-base`）。组件：`transformer`, `tagger`, `parser`, `ner`, `attribute_ruler`, `lemmatizer`。
 
 | 语言 | EN 英语 |
 | --- | --- |
 | 类型 | 核心 词汇、语法、实体、向量 |
 | 体裁 | 网络 书面文本（博客、新闻、评论） |
 | 大小 | TRF 438 MB |
-| 组件 | transformer, tagger, parser, ner, attribute_ruler, lemmatizer |
-| 流水线 | transformer, tagger, parser, ner, attribute_ruler, lemmatizer |
+| 组件 | `transformer`, `tagger`, `parser`, `ner`, `attribute_ruler`, `lemmatizer` |
+| 流水线 | `transformer`, `tagger`, `parser`, `ner`, `attribute_ruler`, `lemmatizer` |
 | 向量 | 0 个键，0 个唯一向量（0 维） |
 | 来源 | OntoNotes 5 |
 | 作者 | Explosion |
@@ -10752,7 +12052,7 @@ SpaCy v3.0 发布了新功能和组件。它已将 Transformer 集成到 spaCy N
 
 下载、加载和使用基于 Transformer 的模型与 v2 风格模型相同。
 
-目前，英文有两个预训练的基于 Transformer 的模型：en_core_web_trf 和 en_core_web_lg。让我们从下载 en_core_web_trf 模型开始：
+目前，英文有两个预训练的基于 Transformer 的模型：`en_core_web_trf` 和 `en_core_web_lg`。让我们从下载 `en_core_web_trf` 模型开始：
 
 ```
 python3 -m spacy download en_core_web_trf
@@ -10824,7 +12124,7 @@ ingly
 
 长度指的是将句子分割成子词后的长度。这里是 9，但请注意 `len(doc)` 输出的是 5，因为 spaCy 始终基于语言学单词进行操作。
 
-*token_type_ids* 被 Transformer 分词器用于标记两个句子输入任务（如问答）的句子边界。由于只提供了一个文本，此特性不适用。
+`token_type_ids` 被 Transformer 分词器用于标记两个句子输入任务（如问答）的句子边界。由于只提供了一个文本，此特性不适用。
 
 词向量由 Transformer 生成，`doc._.trf_data.tensors` 包含 Transformer 输出、每个词的词向量序列以及池化输出向量。如有需要，请参阅获取 BERT 词向量部分。
 
@@ -10850,28 +12150,51 @@ spaCy 为复杂模型（如 Transformer）提供了用户友好的 API 和封装
 - Albrecht, J., Ramachandran, S. and Winkler, C. (2020) Blueprints for Text Analytics Using Python: Machine Learning-Based Solutions for Common Real World (NLP) Applications. O’Reilly Media.
 - Arumugam, R., & Shanmugamani, R. (2018). Hands-on natural language processing with python. Packt Publishing.
 - Bansal, A. (2021) Advanced Natural Language Processing with TensorFlow 2: Build effective real-world NLP applications using NER, RNNs, seq2seq models, Transformers, and more. Packt Publishing.
+
+
+
 - Devlin, J., Chang, M. W., Lee, K. and Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. Archive: https://arxiv.org/pdf/1810.04805.pdf.
+
 - Ekman, M. (2021) Learning Deep Learning: Theory and Practice of Neural Networks, Computer Vision, Natural Language Processing, and Transformers Using TensorFlow. Addison-Wesley Professional.
+
 - Facebook-transformer (2024) Facebook Transformer Model archive. https://github.com/pytorch/fairseq/blob/master/examples/language_model/README.md. Accessed 17 Dec 2024.
+
 - Géron, A. (2019) Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems. O’Reilly Media.
+
 - GoogleBert (2024) Google Bert Model Github archive. https://github.com/google-research/bert. Accessed 17 Dec 2024.
+
 - GoogleBert-Memory (2024) GoogleBert Memory Requirement. https://github.com/google-research/bert#out-of-memory-issues. Accessed 17 Dec 2024.
+
 - HuggingFace (2024) Hugging Face official site. https://huggingface.co/. Accessed 17 Dec 2024.
+
 - HuggingFace_transformer (2024) HuggingFace Transformer Model archive. https://github.com/huggingface/transformers. Accessed 17 Dec 2024.
+
 - Kedia, A. and Rasu, M. (2020) Hands-On Python Natural Language Processing: Explore tools and techniques to analyze and process text with a view to building real-world NLP applications. Packt Publishing.
+
 - Keras (2024) Keras official site. https://keras.io/. Accessed 17 Dec 2024.
+
 - Korstanje, J. (2021) Advanced Forecasting with Python: With State-of-the-Art-Models Including LSTMs, Facebook's Prophet, and Amazon's DeepAR. Apress.
+
 - NLPGitHub (2024) URL: https://github.com/raymondshtlee/NLP/. Accessed 17 Dec 2024.
+
 - Rothman, D. (2022) Transformers for Natural Language Processing: Build, train, and fine-tune deep neural network architectures for NLP with Python, PyTorch, TensorFlow, BERT, and GPT-3. Packt Publishing.
+
 - SpaCy (2024) spaCy official site. https://spacy.io/. Accessed 17 Dec 2024.
+
 - SpaCy-model (2024) spaCy English Pipeline Model. https://spacy.io/models/en. Accessed 17 Dec 2024.
+
 - Siahaan, V. and Sianipar, R. H. (2022) Text Processing and Sentiment Analysis using Machine Learning and Deep Learning with Python GUI. Balige Publishing.
+
 - TensorFlow (2024) TensorFlow official site. https://tensorflow.org/. Accessed 17 Dec 2024.
+
 - Tunstall, L, Werra, L. and Wolf, T. (2022) Natural Language Processing with Transformers: Building Language Applications with Hugging Face. O'Reilly Media.
+
 - Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). Attention is all you need. Advances in neural information processing systems, 30. https://arxiv.org/abs/1706.03762.
+
 - Yildirim, S and Asgari-Chenaghlou, M. (2021) Mastering Transformers: Build state-of-the-art models from scratch with advanced natural language processing techniques. Packt Publishing.
 
 ## 第17章
+
 工作坊#7 使用TensorFlow和Transformer技术构建聊天机器人（第13-14小时）
 
 ![](img/88d4660cb765070eb78d07634d6263a6_452_0.png)
@@ -10879,29 +12202,45 @@ spaCy 为复杂模型（如 Transformer）提供了用户友好的 API 和封装
 ## 17.1 引言
 
 在之前的6个NLP工作坊中，我们学习了从分词、N-gram生成到语义和情感分析的NLP实现工具和技术，并使用了多种关键的NLP Python赋能技术：NLTK、spaCy、TensorFlow以及当代的Transformer技术。这最后一个工作坊将探讨如何整合这些技术，以设计和实现一个基于电影领域的聊天机器人系统。
+
 本工作坊将探讨：
 
-1.  聊天机器人系统的技术要求。
-2.  知识领域——康奈尔大型电影对话数据集是一个著名的对话数据集，包含超过20万段电影对话，涉及1万多个电影角色（Cornell 2024; Cornell_Movie_Corpus 2024）。
-3.  逐步实现电影聊天机器人系统，涉及电影对话预处理、模型构建、注意力学习、与spaCy、TensorFlow、Keras和Transformer技术的系统集成，这是NLP系统实现中的一个重要工具（Bansal 2021; Devlin et al. 2019; Géron 2019; Rothman 2022; Tunstall et al. 2022; Yildirim and Asgari-Chenaghlou 2021）。
-4.  评估指标与实时聊天示例。
+1. 聊天机器人系统的技术要求。
+
+2. 知识领域——康奈尔大型电影对话数据集是一个著名的对话数据集，包含超过20万段电影对话，涉及1万多个电影角色（Cornell 2024; Cornell_Movie_Corpus 2024）。
+
+3. 逐步实现电影聊天机器人系统，涉及电影对话预处理、模型构建、注意力学习、与spaCy、TensorFlow、Keras和Transformer技术的系统集成，这是NLP系统实现中的一个重要工具（Bansal 2021; Devlin et al. 2019; Géron 2019; Rothman 2022; Tunstall et al. 2022; Yildirim and Asgari-Chenaghlou 2021）。
+
+4. 评估指标与实时聊天示例。
 
 ## 17.2 技术要求
 
-在本工作坊中，需要在PC/笔记本电脑上安装transformers、TensorFlow和spaCy（TensorFlow 2024; spaCy 2024）。请确保在开始工作坊之前安装以下Python包：
+在本工作坊中，需要在PC/笔记本电脑上安装`transformers`、`TensorFlow`和`spaCy`（TensorFlow 2024; spaCy 2024）。请确保在开始工作坊之前安装以下Python包：
 
 - Python（演示版本3.11.9）
+
 - spacy（演示版本3.4.4）
+
 - keras（演示版本3.3.3）
+
 - transformers（演示版本4.44.2）
+
 - tensorflow（演示版本2.17.0）
+
 - tensorflow_datasets（演示版本4.9.6）
+
 - tf-keras（演示版本2.17.0）
+
 - numPy（演示版本1.26.4）
+
 - pandas（演示版本2.2.2）
+
 - matplotlib（演示版本3.9.2）
+
 - pydot（演示版本3.0.1）
+
 - graphviz（演示版本0.20.3）
+
 - pydot-ng（演示版本2.0.0）
 
 如果这些包未安装在PC/笔记本电脑上，请使用`pip install xxx`命令。本工作坊中使用的详细需求列表和Python包版本可在NLP GitHub仓库（NLPGitHub 2024）中的`requirements.txt`文件中找到。
@@ -10914,20 +12253,28 @@ spaCy 为复杂模型（如 Transformer）提供了用户友好的 API 和封装
 
 聊天机器人是一种旨在与人类进行对话的软件应用程序。聊天机器人广泛应用于人力资源、市场营销与销售、银行、医疗保健以及个人对话等非商业领域。它们包括：
 
--   亚马逊Alexa是一个基于语音的虚拟助手，可根据用户请求或查询执行任务，例如播放音乐、播客，设置闹钟，朗读有声读物，提供实时天气、交通等信息。Alexa Home可以连接智能家居设备，以监控房屋、电器等。
--   Facebook Messenger和Telegram即时消息服务为开发者提供了连接机器人的接口和API文档（Facebook 2024, Telegram 2024）。
--   谷歌助手提供实时天气、航班、交通信息，收发短信、电子邮件服务，设备信息，设置闹钟，并与智能家居设备集成等，可在Google Maps、Google Search以及独立的Android和iOS应用程序上使用。
--   宜家提供名为Anna的客户服务聊天机器人、AccuWeather和常见问题解答聊天机器人。
--   Sephora在Facebook messenger上有虚拟化妆师和客户服务聊天机器人。
--   Siri与iPhone、iPad、iPod和macOS集成，可在iPhone上发起、接听电话，收发短信和WhatsApp消息。
+- 亚马逊Alexa是一个基于语音的虚拟助手，可根据用户请求或查询执行任务，例如播放音乐、播客，设置闹钟，朗读有声读物，提供实时天气、交通等信息。Alexa Home可以连接智能家居设备，以监控房屋、电器等。
+
+- Facebook Messenger和Telegram即时消息服务为开发者提供了连接机器人的接口和API文档（Facebook 2024, Telegram 2024）。
+
+- 谷歌助手提供实时天气、航班、交通信息，收发短信、电子邮件服务，设备信息，设置闹钟，并与智能家居设备集成等，可在Google Maps、Google Search以及独立的Android和iOS应用程序上使用。
+
+- 宜家提供名为Anna的客户服务聊天机器人、AccuWeather和常见问题解答聊天机器人。
+
+- Sephora在Facebook messenger上有虚拟化妆师和客户服务聊天机器人。
+
+- Siri与iPhone、iPad、iPod和macOS集成，可在iPhone上发起、接听电话，收发短信和WhatsApp消息。
 
 其他虚拟助手包括AllGenie、Bixby、Celia、Cortana、Duer和小薇。
 
 ### 17.3.2 聊天机器人中的唤醒词是什么？
 
 唤醒词是用户与用户的数字助手/聊天机器人之间的门户。像Alexa和Siri这样的语音助手由AI驱动，具有词语检测能力，可以响应查询和命令，如图17.1所示。
+
 常见的唤醒词包括Hey, Google, Alexa和Hey Siri。
+
 如今的唤醒词性能和语音识别由机器学习或AI通过云处理来操作。
+
 Sensory的唤醒词和短语识别引擎使用深度神经网络来提供嵌入式或设备端的唤醒词和短语识别引擎。
 
 ![](img/88d4660cb765070eb78d07634d6263a6_454_0.png)
@@ -10950,11 +12297,15 @@ Sensory的唤醒词和短语识别引擎使用深度神经网络来提供嵌入�
 
 一个典型的聊天机器人由主要组件构成：
 
-1.  语音转文本将用户语音转换为文本。输入是wav/mp3文件，输出是包含用户话语的文本文件。
-2.  对话式NLU对用户话语文本执行意图识别和实体提取。输出是用户的意图及实体列表。解析当前话语中对先前话语的引用由该组件处理。
-3.  对话管理器保留对话记忆，以生成有意义且连贯的聊天。该组件被视为对话状态中的对话记忆，迄今为止出现的实体和意图。因此，输入是先前的对话状态，用于为当前用户解析意图和实体，以生成新的对话状态输出。
-4.  答案生成器接收来自先前阶段的所有输入，以生成对用户话语的回答。
-5.  文本转语音从系统答案生成语音文件（WAV或mp3）。
+1. 语音转文本将用户语音转换为文本。输入是wav/mp3文件，输出是包含用户话语的文本文件。
+
+2. 对话式NLU对用户话语文本执行意图识别和实体提取。输出是用户的意图及实体列表。解析当前话语中对先前话语的引用由该组件处理。
+
+3. 对话管理器保留对话记忆，以生成有意义且连贯的聊天。该组件被视为对话状态中的对话记忆，迄今为止出现的实体和意图。因此，输入是先前的对话状态，用于为当前用户解析意图和实体，以生成新的对话状态输出。
+
+4. 答案生成器接收来自先前阶段的所有输入，以生成对用户话语的回答。
+
+5. 文本转语音从系统答案生成语音文件（WAV或mp3）。
 
 这些组件中的每一个都经过单独的训练和评估，例如，语音转文本训练是通过在标注的语音语料库上使用语音文件和相应的转录来执行的。
 
@@ -10973,8 +12324,9 @@ import re
 import matplotlib.pyplot as pyplt
 ```
 
-1.  除了TensorFlow包外，还需安装并导入tensorflow-datasets。如果尚未安装，请使用`pip install`命令作为脚本。
-2.  使用`random.set_seed()`方法设置复制TensorFlow代码所需的所有随机种子。
+1. 除了TensorFlow包外，还需安装并导入`tensorflow-datasets`。如果尚未安装，请使用`pip install`命令作为脚本。
+
+2. 使用`random.set_seed()`方法设置复制TensorFlow代码所需的所有随机种子。
 
 ### 17.4.1 聊天机器人数据集
 
@@ -10986,12 +12338,25 @@ import matplotlib.pyplot as pyplt
 
 ## 17.4.2 使用 TensorFlow 和 Transformer 技术构建聊天机器人
 
-1.  从数据集中获取 50,000 组电影对话对。
-2.  通过移除特殊字符和控制字符来预处理每个话语。
-3.  构建分词器。
-4.  对每个话语进行分词。
-5.  将最大话语长度限制为 MLEN。
-6.  过滤并填充话语。
+1. 从数据集中获取 50,000 组电影对话对。
+
+2. 通过移除特殊字符和控制字符来预处理每个话语。
+
+3. 构建分词器。
+
+4. 对每个话语进行分词。
+
+5. 将最大话语长度限制为 MLEN。
+
+6. 过滤并填充话语。
+
+
+
+# 17.4 电影对话数据预处理与模型构建
+
+## 17.4.1 数据预处理
+
+设置最大训练对话数并预处理所有话语：
 
 ```python
 # Set the maximum number of training conversation
@@ -11067,7 +12432,7 @@ Query 100: you set me up.
 Response 100: i just wanted
 ```
 
-验证查询（响应）的数量，查看其是否在 MAX_CONV 范围内：
+验证查询（响应）的数量，查看其是否在 `MAX_CONV` 范围内：
 
 ```python
 len(queries)
@@ -11085,10 +12450,10 @@ len(responses)
 50000
 ```
 
-1.  获取最多 50,000 组电影对话并进行基本预处理后，已足够用于模型训练。
-2.  执行分词过程，使用以下命令添加 START 和 END 标记。
+1. 获取最多 50,000 组电影对话并进行基本预处理后，已足够用于模型训练。
+2. 执行分词过程，使用以下命令添加 `START` 和 `END` 标记。
 
-### 17.4.3 电影对话的分词
+## 17.4.3 电影对话的分词
 
 ```python
 # Define the Movie Token object
@@ -11120,9 +12485,9 @@ print('The movie token of conv 100: {}'.format(m_token.encode(queries[100])))
 The movie token of conv 100: [5, 539, 36, 119, 1]
 ```
 
-### 17.4.4 过滤与填充过程
+## 17.4.4 过滤与填充过程
 
-将话语最大长度 (MLEN) 限制为 40，执行过滤和填充：
+将话语最大长度 (`MLEN`) 限制为 40，执行过滤和填充：
 
 ```python
 # Set the maximum length of each utterance MLEN to 40
@@ -11145,7 +12510,7 @@ def filter_pad (qq, aa):
 queries, responses = filter_pad (queries, responses)
 ```
 
-查看电影词汇表大小 (SVCAB) 和对话总数 (conv)：
+查看电影词汇表大小 (`SVCAB`) 和对话总数 (`conv`)：
 
 ```python
 print('Size of vocab: {}'.format(SVCAB))
@@ -11157,10 +12522,10 @@ Size of vocab: 8333
 Total number of conv: 44095
 ```
 
-1.  注意，过滤和填充过程后的对话总数为 44,095，少于之前的最大对话数 50,000，因为一些对话被过滤掉了。
-2.  SVCAB 大小约为 8000，这是合理的，因为对话总数约为 44,000 行，使用的词汇量在 5000 到 10,000 之间。
+1. 注意，过滤和填充过程后的对话总数为 44,095，少于之前的最大对话数 50,000，因为一些对话被过滤掉了。
+2. `SVCAB` 大小约为 8000，这是合理的，因为对话总数约为 44,000 行，使用的词汇量在 5000 到 10,000 之间。
 
-### 17.4.5 创建 TensorFlow 电影数据集对象 (mDS)
+## 17.4.5 创建 TensorFlow 电影数据集对象 (`mDS`)
 
 使用 TensorFlow Data 类的 `Dataset.from_tensor_slices()` 方法创建 TensorFlow 数据集对象，如下所示：
 
@@ -11184,22 +12549,22 @@ mDS = mDS.batch(sBatch)
 mDS = mDS.prefetch(tflow.data.experimental.AUTOTUNE)
 ```
 
-1.  首先创建一个 TensorFlow 数据集对象，以定义批处理大小和缓冲区大小。
-2.  定义 Transformer 模型的三层结构：
-    -   输入节点层 (inNodes) —— 查询
-    -   解码器输入节点层 (decNodes) —— 响应
-    -   输出节点层 (outNodes) —— 响应
-3.  定义预取方案——在我们的项目中为 AUTOTUNE。
+1. 首先创建一个 TensorFlow 数据集对象，以定义批处理大小和缓冲区大小。
+2. 定义 Transformer 模型的三层结构：
+   - 输入节点层 (`inNodes`) —— 查询
+   - 解码器输入节点层 (`decNodes`) —— 响应
+   - 输出节点层 (`outNodes`) —— 响应
+3. 定义预取方案——在我们的项目中为 `AUTOTUNE`。
 
 ![图 17.2 使用 Transformer 技术的注意力学习](img/88d4660cb765070eb78d07634d6263a6_461_0.png)
 
-### 17.4.6 计算注意力学习权重
+## 17.4.6 计算注意力学习权重
 
-Transformer 技术的主要概念是注意力学习技术，旨在使网络在循环网络学习过程中能够将*注意力*集中在训练序列的各个部分。AI 聊天机器人对应于电影对话的*自注意力*学习，其中网络具有对对话标记序列不同位置的注意力能力，以计算话语表示。图 17.2 展示了使用 Transformer 技术的注意力学习模型的系统架构。实现注意力方程以计算注意力权重如下：
+Transformer 技术的主要概念是注意力学习技术，旨在使网络在循环网络学习过程中能够将注意力集中在训练序列的各个部分。AI 聊天机器人对应于电影对话的自注意力学习，其中网络具有对对话标记序列不同位置的注意力能力，以计算话语表示。图 17.2 展示了使用 Transformer 技术的注意力学习模型的系统架构。实现注意力方程以计算注意力权重如下：
 
 $$Attention(Q,K,V) = softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)$$ (17.1)
 
-注意力方程是 Transformer 对象中查询 (Q)、键 (K) 和值 (V) 的典型缩放点积注意力函数。值和 Python 实现如下：
+注意力方程是 Transformer 对象中查询 (`Q`)、键 (`K`) 和值 (`V`) 的典型缩放点积注意力函数。值和 Python 实现如下：
 
 ```python
 # Calculate the Attention Weight, Query (q), Key (k),
@@ -11218,17 +12583,17 @@ def calc_attention(q, k, v, m):
     return out_wts
 ```
 
-### 17.4.7 多头注意力 (MHAttention)
+## 17.4.7 多头注意力 (`MHAttention`)
 
-多头注意力 (MHAttention) 包含以下步骤：
+多头注意力 (`MHAttention`) 包含以下步骤：
 
-1.  构建线性层
-2.  执行头部分割
-3.  计算注意力权重
-4.  合并头部
-5.  压缩层
+1. 构建线性层
+2. 执行头部分割
+3. 计算注意力权重
+4. 合并头部
+5. 压缩层
 
-MHAttention 的实现如下：
+`MHAttention` 的实现如下：
 
 ```python
 class MHAttention(tflow.keras.layers.Layer):
@@ -11285,8 +12650,11 @@ def gen_pmask(p):
     return pmask[:, tflow.newaxis, tflow.newaxis, :]
 ```
 
+
+
+# 生成前瞻掩码 (`gen_lamask`)
+
 ```python
-# 生成前瞻掩码 (gen_lamask)
 def gen_lamask(x):
     slen = tflow.shape(x)[1]
     lamask = 1 - tflow.linalg.band_part(tflow.ones((slen, slen)), -1, 0)
@@ -11294,7 +12662,7 @@ def gen_lamask(x):
     return tflow.maximum(lamask, pmask)
 ```
 
-使用示例矩阵查看 lamask：
+使用示例矩阵查看`lamask`：
 
 ```python
 print(gen_lamask(tflow.constant([[1, 2, 0, 4, 5]])))
@@ -11306,11 +12674,12 @@ tf.Tensor(
    [0. 0. 1. 0. 0.]]]], shape=(1, 1, 5, 5), dtype=float32)
 ```
 
-### 步骤 2. 实现位置编码
+## 步骤 2. 实现位置编码
 
 位置编码的主要功能是为模型提供语句中词元的相对位置信息，以便进行注意力学习，其计算公式如下：
 
 $PE_{(pos,2i)} = \sin\left(pos / 10000^{2i/d_{model}}\right)$
+
 $PE_{(pos,2i+1)} = \cos\left(pos / 10000^{2i/d_{model}}\right)$
 
 ```python
@@ -11340,7 +12709,7 @@ class PEncoding(tflow.keras.layers.Layer):
         return inNodes + self.pencode[:, :tflow.shape(inNodes)[1], :]
 ```
 
-尝试绘制 *位置编码* 图：
+尝试绘制*位置编码*图：
 
 ```python
 # 创建位置编码示例
@@ -11356,11 +12725,11 @@ pyplt.show()
 
 ![](img/88d4660cb765070eb78d07634d6263a6_465_0.png)
 
-### 步骤 3. 实现编码器层
+## 步骤 3. 实现编码器层
 
-编码器层 (enclayer) 的实现包括：
+编码器层 (`enclayer`) 的实现包括：
 
-- 1. 创建 MHAttention 对象
+- 1. 创建 `MHAttention` 对象
 - 2. 两个全连接层
 
 详细信息如下所示：
@@ -11394,9 +12763,9 @@ def enclayer(i, dm, nhd, drop, name="enclayer"):
 ```
 
 - 1. 在编码器层实现类中定义并使用了一个注意力学习对象。
-- 2. 默认情况下，编码器层的激活函数使用 relu 函数。当前研究包括对激活函数进行修改（或更换）以增强系统性能。
+- 2. 默认情况下，编码器层的激活函数使用`relu`函数。当前研究包括对激活函数进行修改（或更换）以增强系统性能。
 
-尝试使用 Keras plot model() 显示示例编码器层：
+尝试使用 Keras `plot_model()` 显示示例编码器层：
 
 ```python
 # 创建示例编码器层并显示对象图
@@ -11408,13 +12777,13 @@ tflow.keras.utils.plot_model(enclayer_sample, to_file =
 
 ![](img/88d4660cb765070eb78d07634d6263a6_467_0.png)
 
-### 步骤 4. 实现编码器
+## 步骤 4. 实现编码器
 
 编码器的实现涉及以下过程：
 
 - 1. 嵌入输入
 - 2. 执行位置编码方案
-- 3. 编码 Num Layers
+- 3. 编码 `Num Layers`
 
 ```python
 # 编码器类 (encoder) 的实现
@@ -11446,7 +12815,7 @@ def encoder(svcab,
         name=name)
 ```
 
-使用 Keras plot model 显示示例编码器：
+使用 Keras `plot_model` 显示示例编码器：
 
 ```python
 # 创建示例编码器并显示对象图
@@ -11462,12 +12831,12 @@ tflow.keras.utils.plot_model(encoder_sample, to_file='encoder_sample.png', show_
 
 ![](img/88d4660cb765070eb78d07634d6263a6_469_0.png)
 
-### 步骤 5. 实现解码器层
+## 步骤 5. 实现解码器层
 
 解码器层的实现包括以下步骤：
 
-- 1. MHAttention
-- 2. 两个带 dropout 的全连接解码器层
+- 1. `MHAttention`
+- 2. 两个带 `dropout` 的全连接解码器层
 
 ```python
 # 解码器层 (declayer) 的实现
@@ -11498,10 +12867,10 @@ def declayer(i, dm, nhd, drop, name = "declayer"):
            name = name)
 ```
 
-- 1. 编码器层实现单个注意力学习对象，而解码器层根据 transformer 学习模型实现两个注意力学习对象 att1 和 att2。
-- 2. 同样，激活函数使用 relu 函数。如第 17.1 节所述，可以修改或采用不同的激活函数来提升网络性能。
+- 1. 编码器层实现单个注意力学习对象，而解码器层根据 transformer 学习模型实现两个注意力学习对象`att1`和`att2`。
+- 2. 同样，激活函数使用`relu`函数。如第 17.1 节所述，可以修改或采用不同的激活函数来提升网络性能。
 
-使用 Keras *plot_model()* 显示示例解码器层：
+使用 Keras `plot_model()` 显示示例解码器层：
 
 ## 第6步 实现解码器
 
@@ -11510,7 +12879,11 @@ def declayer(i, dm, nhd, drop, name = "declayer"):
 - 1. 嵌入网络输出
 - 2. 前瞻与填充掩码
 - 3. 位置编码方案
-- 4. 执行N层解码器层
+- 4. 执行 N 层解码器层
+
+
+
+# 解码器类的实现
 
 ```python
 # 解码器类（decoder）的实现
@@ -11547,7 +12920,7 @@ def decoder(svcab,
                              name = name)
 ```
 
-使用Keras plot_model显示解码器示例：
+使用`Keras plot_model`显示解码器示例：
 
 ```python
 # 创建解码器示例并显示对象关联图
@@ -11606,7 +12979,7 @@ def transformer(svcab, nlayers, x, dm, nhd, drop,
                              outputs=responses, name=name)
 ```
 
-使用Keras plot_model显示Transformer示例对象：
+使用`Keras plot_model`显示Transformer示例对象：
 
 ```python
 # 创建Transformer示例并显示对象图
@@ -11619,7 +12992,7 @@ tflow.keras.utils.plot_model(transformer_sample,
 
 ## 第8步 模型训练
 
-nLayers、dm和units (x)的参数已减少以加速训练过程。
+`nLayers`、`dm`和`units (x)`的参数已减少以加速训练过程。
 
 ```python
 # 创建Transformer模型
@@ -11633,6 +13006,7 @@ model = transformer(svcab = SVCAB,
 ```
 
 - 1. 一个电影聊天机器人Transformer模型由两层组成，每层512个单元，数据模型大小为256，头数为8，丢弃率为0.1，如图17.2所示。
+
 - 2. 建议修改这些参数设置以提高网络性能，如第17.1节所述。
 
 ## 第9步 实现模型评估函数
@@ -11655,7 +13029,7 @@ def Eval_function(xtrue, xpred):
 
 ## 第10步 实现自定义学习率
 
-使用具有自定义学习率的Adam_Optimizer，公式如下：
+使用具有自定义学习率的`Adam_Optimizer`，公式如下：
 
 $$I_{rate} = d_{model}^{-5} * \min\left(step\_num^{-0.5}, step\_num * warmup\_steps^{-1.5}\right)$$
 
@@ -11713,58 +13087,100 @@ model.fit(mDS, epochs = EPOCHS)
 ```
 
 Epoch 1/20
+
 689/689 - 211s 299ms/step - accuracy: 0.0240 - loss: 2.5178
+
 Epoch 2/20
+
 689/689 - 249s 361ms/step - accuracy: 0.0765 - loss: 1.5446
+
 Epoch 3/20
+
 689/689 - 257s 373ms/step - accuracy: 0.0857 - loss: 1.4137
+
 Epoch 4/20
+
 689/689 - 255s 371ms/step - accuracy: 0.0903 - loss: 1.3390
+
 Epoch 5/20
+
 689/689 - 161s 233ms/step - accuracy: 0.0951 - loss: 1.2668
+
 Epoch 6/20
+
 689/689 - 162s 235ms/step - accuracy: 0.0986 - loss: 1.2131
+
 Epoch 7/20
+
 689/689 - 161s 234ms/step - accuracy: 0.1031 - loss: 1.1636
+
 Epoch 8/20
+
 689/689 - 162s 235ms/step - accuracy: 0.1088 - loss: 1.0969
+
 Epoch 9/20
+
 689/689 - 179s 260ms/step - accuracy: 0.1148 - loss: 1.0374
+
 Epoch 10/20
+
 689/689 - 180s 261ms/step - accuracy: 0.1202 - loss: 0.9825
+
 Epoch 11/20
+
 689/689 - 178s 258ms/step - accuracy: 0.1268 - loss: 0.9476
+
 Epoch 12/20
+
 689/689 - 176s 256ms/step - accuracy: 0.1326 - loss: 0.9058
+
 Epoch 13/20
+
 689/689 - 177s 257ms/step - accuracy: 0.1381 - loss: 0.8731
+
 Epoch 14/20
+
 689/689 - 177s 256ms/step - accuracy: 0.1428 - loss: 0.8378
+
 Epoch 15/20
+
 689/689 - 176s 256ms/step - accuracy: 0.1476 - loss: 0.8064
+
 Epoch 16/20
+
 689/689 - 182s 264ms/step - accuracy: 0.1522 - loss: 0.7809
+
 Epoch 17/20
+
 689/689 - 179s 260ms/step - accuracy: 0.1556 - loss: 0.7551
+
 Epoch 18/20
+
 689/689 - 175s 254ms/step - accuracy: 0.1609 - loss: 0.7331
+
 Epoch 19/20
+
 689/689 - 174s 253ms/step - accuracy: 0.1644 - loss: 0.7117
+
 Epoch 20/20
+
 689/689 - 175s 254ms/step - accuracy: 0.1663 - loss: 0.6878
-[36]: <keras.src.callbacks.history.History at 0x22eeb101b50>
+
+[36]: `<keras.src.callbacks.history.History at 0x22eeb101b50>`
+
+
 
 ## 第13步. 系统评估与实时聊天
 
 系统评估与实时聊天实现涉及以下步骤：
 
-1.  通过执行所有话语的数据预处理来创建 `Mining()` 方法。
-2.  对话语进行分词，并使用 `START` 和 `END` 标记进行填充。
-3.  执行前瞻和填充掩码。
-4.  构建带有注意力学习的 Transformer 模型。
-5.  通过解码器方案实现 `chatting()` 方法。
-6.  将聊天的词序列组合到解码器输入中。
-7.  使用 Transformer 模型让系统基于之前的训练轮次预测响应。
+1. 通过执行所有话语的数据预处理来创建`Mining()`方法。
+2. 对话语进行分词，并使用`START`和`END`标记进行填充。
+3. 执行前瞻和填充掩码。
+4. 构建带有注意力学习的`Transformer`模型。
+5. 通过解码器方案实现`chatting()`方法。
+6. 将聊天的词序列组合到解码器输入中。
+7. 使用`Transformer`模型让系统基于之前的训练轮次预测响应。
 
 ```python
 # Implementation of Movie Chatting class - mchat
@@ -11827,20 +13243,20 @@ Query: Are you happy?
 Response: yes. i m very happy.
 ```
 
-1.  训练显示，第1-20个轮次相当缓慢，但准确率有所提高，损失率有所下降。
-2.  两个聊天机器人实验，一个使用了2个轮次，另一个使用了20个轮次。结果显示，使用20个轮次的性能比使用2个轮次的性能更令人满意。
-3.  增加轮次，例如增加到50个轮次，以审查准确率是否持续提高。除非有足够的GPU，否则需要更多时间是自然的。
+1. 训练显示，第1-20个轮次相当缓慢，但准确率有所提高，损失率有所下降。
+2. 两个聊天机器人实验，一个使用了2个轮次，另一个使用了20个轮次。结果显示，使用20个轮次的性能比使用2个轮次的性能更令人满意。
+3. 增加轮次，例如增加到50个轮次，以审查准确率是否持续提高。除非有足够的GPU，否则需要更多时间是自然的。
 
 ## 研讨会 7.1 微调聊天机器人模型
 
-使用 TensorFlow 和 Transformer 技术开发基于领域的聊天机器人系统。像任何AI模型一样，有空间微调模型性能。可以通过以下方式进行：
+使用`TensorFlow`和`Transformer`技术开发基于领域的聊天机器人系统。像任何AI模型一样，有空间微调模型性能。可以通过以下方式进行：
 
-1.  数据集层面
-    -   增强预处理过程。
-    -   改进数据记录选择方案，例如样本大小、话语 `MLEN` 等。
-2.  网络模型层面
-    -   微调系统参数，例如学习率和方法等。
-    -   通过修改注意力函数等来微调 Transformer 模型。比较性能（必须）并进行分析（加分项）。
+1. 数据集层面
+   - 增强预处理过程。
+   - 改进数据记录选择方案，例如样本大小、话语`MLEN`等。
+2. 网络模型层面
+   - 微调系统参数，例如学习率和方法等。
+   - 通过修改注意力函数等来微调`Transformer`模型。比较性能（必须）并进行分析（加分项）。
 
 微调电影聊天机器人模型并与原始版本进行比较。
 
@@ -11848,75 +13264,110 @@ Response: yes. i m very happy.
 
 将字符级和词级NLU扩展到语义级NLU。
 
-1.  修改本节学习的AI聊天机器人代码，以实现一个语义级AI聊天机器人系统。
-2.  将此修订系统的性能与之前的字符级和词级AI聊天机器人系统进行比较。
+1. 修改本节学习的AI聊天机器人代码，以实现一个语义级AI聊天机器人系统。
+2. 将此修订系统的性能与之前的字符级和词级AI聊天机器人系统进行比较。
 
 ## 17.5 相关工作
 
-本研讨会整合了所有NLP相关的实现技术，包括TensorFlow和Keras与Transformer技术，以设计一个基于AI的NLP应用聊天机器人系统。这是一个逐步实现的过程，包括数据预处理、模型构建、系统训练、测试评估过程；并且注意力学习和Transformer技术与TensorFlow和Keras实现平台可以轻松应用于其他聊天机器人领域和交互式问答系统，使用Cornell大型电影数据集，其中包含超过200,000个电影对话和10,000多个电影角色。
+本研讨会整合了所有NLP相关的实现技术，包括`TensorFlow`和`Keras`与`Transformer`技术，以设计一个基于AI的NLP应用聊天机器人系统。这是一个逐步实现的过程，包括数据预处理、模型构建、系统训练、测试评估过程；并且注意力学习和`Transformer`技术与`TensorFlow`和`Keras`实现平台可以轻松应用于其他聊天机器人领域和交互式问答系统，使用`Cornell`大型电影数据集，其中包含超过200,000个电影对话和10,000多个电影角色。
 
 然而，这仅仅是旅程的开始。NLP应用领域有定期的新研发普及和使用。以下是与聊天机器人系统相关的著名领域和资源列表，供参考。
 
 ### 聊天机器人系统的数据集
 
--   来自Google Research的Taskmaster (Google Research 2024a)。
--   来自Google Research的模拟对话数据集 (GoogleResearch 2024b)。
--   来自Microsoft的对话挑战数据集 (MicrosoftDialog 2024)。
--   对话状态跟踪挑战数据集 (DSTC 2024)。
+- 来自`Google Research`的`Taskmaster` (Google Research 2024a)。
+- 来自`Google Research`的模拟对话数据集 (GoogleResearch 2024b)。
+- 来自`Microsoft`的对话挑战数据集 (MicrosoftDialog 2024)。
+- 对话状态跟踪挑战数据集 (DSTC 2024)。
 
 ### Keras模块和优化器
 
--   Keras层 (Keras 2024a)。
--   Keras优化器 (Keras 2024b)。
--   优化器概述 (Ruder 2024)。
--   Adam优化器 (Adam 2024)。
+- `Keras`层 (Keras 2024a)。
+- `Keras`优化器 (Keras 2024b)。
+- 优化器概述 (Ruder 2024)。
+- `Adam`优化器 (Adam 2024)。
 
 ### 著名的聊天机器人系统
 
--   Amazon Alexa开发者博客 (Alexa 2024)。
--   Apple Siri开发者 (AppleSiri 2024)。
--   百度的Duer (Duer 2024)。
--   Google Assistant (GoogleAssistant 2024)。
--   Microsoft Cortana开发者 (MicrosoftCortana 2024)。
--   Samsung Bixby开发者 (SamsungBixby 2024)。
--   腾讯的小薇 (Xiaowei 2024)。
+- `Amazon Alexa`开发者博客 (Alexa 2024)。
+- `Apple Siri`开发者 (AppleSiri 2024)。
+- 百度的`Duer` (Duer 2024)。
+- `Google Assistant` (GoogleAssistant 2024)。
+- `Microsoft Cortana`开发者 (MicrosoftCortana 2024)。
+- `Samsung Bixby`开发者 (SamsungBixby 2024)。
+- 腾讯的小薇 (Xiaowei 2024)。
 
 ### 参考文献
 
 Adam (2024) Adam optimizer: https://arxiv.org/abs/1412.6980. Accessed 17 Dec 2024.
+
 Alexa (2024) Amazon Alexa developer blog: https://developer.amazon.com/blogs/home/tag/Alexa. Accessed 17 Dec 2024.
+
 AppleSiri (2024) Apple Siri Developer: https://developer.apple.com/siri/. Accessed 17 Dec 2024.
+
 Bansal, A. (2021) Advanced Natural Language Processing with TensorFlow 2: Build effective real-world NLP applications using NER, RNNs, seq2seq models, Transformers, and more. Packt Publishing.
+
 Batish, R. (2018) Voicebot and Chatbot Design: Flexible conversational interfaces with Amazon Alexa, Google Home, and Facebook Messenger. Packt Publishing.
+
 Cornell (2024) https://www.cs.cornell.edu/~cristian/Chameleons_in_imagined_conversations.html. Accessed 17 Dec 2024.
+
 Cornell_Movie_Corpus (2024) Cornell Movie Corpus archive. https://www.kaggle.com/datasets/Cornell-University/movie-dialog-corpus. Accessed 17 Dec 2024.
+
 Devlin, J., Chang, M. W., Lee, K. and Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. Archive: https://arxiv.org/pdf/1810.04805.pdf.
+
 Duer (2024) Duer Baidu AI Chatbot. http://duer.baidu.com/en/index.html. Accessed 17 Dec 2024.
+
 DSTC (2024) Dialog State Tracking Challenge dataset: https://github.com/matthen/dstc. Accessed 17 Dec 2024.
+
 Ekman, M. (2021) Learning Deep Learning: Theory and Practice of Neural Networks, Computer Vision, Natural Language Processing, and Transformers Using TensorFlow. Addison-Wesley Professional.
+
 Facebook (2024) Facebook Messenger API documentation. https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start/. Accessed 17 Dec 2024.
+
 Freed, A. (2021) Conversational AI: Chatbots that work. Manning.
+
 Géron, A. (2019) Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems. O’Reilly Media.
+
 GoogleAssistant (2024) Google Assistant: https://assistant.google.com/. Accessed 17 Dec 2024.
+
 GoogleResearch (2024a) Taskmaster from Google Research. https://github.com/google-research-datasets/Taskmaster/tree/master/TM-1-2019. Accessed 17 Dec 2024.
+
 GoogleResearch (2024b) Simulated Dialogue dataset from Google Research. https://github.com/google-research-datasets/simulated-dialogue. Accessed 17 Dec 2024.
+
 Janarthanam, S. (2017) Hands-On Chatbots and Conversational UI Development: Build chatbots and voice user interfaces with Chatfuel, Dialogflow, Microsoft Bot Framework, Twilio, and Alexa Skills. Packt Publishing.
+
 Kedia, A. and Rasu, M. (2020) Hands-On Python Natural Language Processing: Explore tools and techniques to analyze and process text with a view to building real-world NLP applications. Packt Publishing.
+
 Keras (2024a) Keras official sites: https://keras.io. Accessed 17 Dec 2024.
+
 Keras (2024b) Keras optimizers: https://keras.io/api/optimizers/. Accessed 17 Dec 2024.
+
 MicrosoftCortana (2024) Microsoft Cortana Developer: https://www.microsoft.com/en-us/cortana/. Accessed 17 Dec 2024.
+
 MicrosoftDialog (2024) https://github.com/xiul-msr/e2e_dialog_challenge. Accessed 17 Dec 2024.
+
 NLPGitHub (2024) URL: https://github.com/raymondshhtlee/NLP/. Accessed 17 Dec 2024.
+
 Raj, S. (2018) Building Chatbots with Python: Using Natural Language Processing and Machine Learning. Apress.
+
 Rothman, D. (2022) Transformers for Natural Language Processing: Build, train, and fine-tune deep neural network architectures for NLP with Python, PyTorch, TensorFlow, BERT, and GPT-3. Packt Publishing.
+
 Ruder (2024) An overview of optimizers: https://ruder.io/optimizing-gradient-descent/. Accessed 17 Dec 2024.
+
 SamsungBixby (2024) Samsung Bixby Developer: https://developer.samsung.com/bixby. Accessed 17 Dec 2024.
+
 SpaCy (2024) spaCy official site. https://spacy.io/. Accessed 17 Dec 2024.
+
 Telegram (2024) Telegram bot API documentation: https://core.telegram.org/bots. Accessed 17 Dec 2024.
+
 TensorFlow (2024) TensorFlow official site: https://tensorflow.org/. Accessed 17 Dec 2024.
+
 Tuchong (2024) Wake word to invoke your Chatbot. https://stock.tuchong.com/image/detail?imageId=918495180260638796. Accessed 17 Dec 2024.
 
 Tunstall, L, Werra, L. and Wolf, T. (2022) *使用Transformer进行自然语言处理：基于Hugging Face构建语言应用*. O’Reilly Media.
+
+
+
+# 参考文献
 
 Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). Attention is all you need. *神经信息处理系统进展*, 30. https://arxiv.org/abs/1706.03762.
 
@@ -11924,366 +13375,658 @@ Xiaowei (2024) 腾讯小薇聊天机器人系统. https://xiaowei.tencent.com/. 
 
 Yildirim, S and Asgari-Chenaglu, M. (2021) *精通Transformer：使用先进的自然语言处理技术从头构建最先进的模型*. Packt Publishing.
 
-## 索引
+# 索引
 
-A
+## A
+
 抽象文本摘要 (ATS), 213
+
 Add-k 平滑, 36, 38
+
 形容词, 45, 46
+
 副词, 45, 46, 53
+
 AI导师, 3, 4, 15
+
 Alexa, 442–444, 470
+
 AliMe问答系统, 231–232
+
 轻量级BERT (ALBERT), 195–196
+
 AllGenie, 443
+
 照应, 153, 156, 159, 170
+
 先行词, 153, 165, 166, 170
+
 反义词, 125–126
+
 人工智能标记语言 (AIML), 226
+
 人工神经网络 (ANNs), 180, 375, 396
+
 注意力方程, 450
+
 增强翻译网络 (ATN), 9
 
-B
+## B
+
 回退与插值 (B&I) 平滑, 40
+
 BASEBALL系统, 8
+
 双向, 411, 416
+
 来自Transformer的双向编码器表示 (BERT), 192–196, 201, 202, 205, 227–229, 277, 411, 413, 416–432, 437
+
 双向循环神经网络 (BRNNs), 187
+
 二元语法, 21, 27, 29–31, 33, 37, 39, 305, 307–310, 312
+
 Bixby, 443, 470
+
 自底向上解析器, 85–86
+
 Brill, E., 63
+
 Brill标注器, 63
+
 Brown语料库, 22, 24, 58
 
-C
+## C
+
 规范形式, 105, 106, 116
+
 Carroll, L., 282, 283
+
 格角色分析, 110
+
 下指, 153
+
 CELEX, 54–58
+
 中心算法, 167–170
+
 中心理论 (CT), 167
+
 中心实体 (CE), 155
+
 上下文无关文法 (CFG) 解析, 69, 81, 96
+
 链式法则, 24–25, 41
+
 聊天机器人, 9, 11, 14, 441–445, 450, 470
+
 Chomsky, N., 8
+
 COBUILD, 54
+
 连贯性, 153–155, 161–163, 167, 168, 172
+
 连贯关系, 160
+
 衔接, 156
+
 搭配, 300–302
+
 常识, 120, 128
+
 世界知识, 21, 30
+
 组合语义分析, 121–122, 148
+
 组合语义学, 122
+
 计算语言学 (CL), 5, 11
+
 计算语言学家, 51
+
 计算机到计算机交互 (CCI), 151
+
 概念依赖, 102–103
+
 概念依赖图 (CDD), 102–103
+
 连词, 45, 53–56
+
 连接词, 112
+
 成分, 72–74, 80, 88, 91, 93
+
 成分似然自动词性标注系统 (CLAWS), 58
+
 上下文无关文法 (CFG), 69, 79, 89, 96
+
 上下文无关语言 (CFL), 79
+
 对话式人工智能, 442
+
 卷积神经网络 (CNNs), 171
+
 共指, 152–155, 160, 164–171
+
 共指消解 (CR), 164
+
 康奈尔大型电影对话数据集, 441
+
 康奈尔电影语料库档案, 445
+
 康奈尔电影对话语料库, 445
+
 语料库, 19, 22–25, 27, 29–31, 33, 34, 36–38, 40, 42, 46, 47, 54, 58–62, 64, 279, 287, 288, 290, 295, 296, 299, 301
+
 Cortana, 443, 470
+
 余弦相似度, 368–369
 
-D
+## D
+
 解码器, 189–190
+
 深度学习, 11
+
 DeepQA, 9
+
 Dekang Lin方法, 138
+
 限定词, 45, 49, 53
+
 话语, 51, 127, 128, 151, 153, 155–164, 166–168, 172
+
 话语标记, 210
+
 话语分割, 156, 209–210, 235
+
 离散度, 288–290
+
 分布式模型, 140
+
 文档似然, 207–209
+
 Duer, 443, 470
 
-E
+## E
+
 词嵌入, 401–402
+
 编码器, 189–192, 411, 414, 416
+
 抽取式文本摘要 (ETS), 213
+
 外部评估, 35
 
-F
+## F
+
 FastText, 360
+
 基于特征的模型, 221
+
 前馈神经网络 (FNN), 180
+
 Fillmore的格角色理论, 155
+
 Fillmore理论, 107–111, 117
+
 一阶谓词演算 (FOPC), 102, 104, 106, 107, 111–117
+
 基于框架的表示, 102–104
 
-G
+## G
+
 门控循环单元 (GRU), 185–187, 196
+
 生成式预训练Transformer (GPT), 227, 229, 234, 235
+
 通用摘要系统, 217
+
 Glove向量, 360
+
 Good Turing (GT) 平滑, 36, 41–42
+
 基于文法的方法, 222
 
-H
+## H
+
 Hapaxes, 299, 300
+
 Hearst的TextTiling, 157, 172
+
 异构迁移学习, 177
+
 隐马尔可夫模型 (HMM) 标注器, 62
+
 Hobbs算法, 164–166
+
 Hobbs, J.R., 160, 164
+
 Hopfield, J., 9
+
 同构迁移学习, 177
+
 同形异义词, 123, 128
+
 同音异义, 123–124
+
 同音词, 123
+
 Hopfield网络, 9
+
 HuggingFace, 411, 413, 421–423, 425, 430, 432–434
+
 人类语言歧义性, 7–8
+
 人机交互 (HCI), 11, 151
+
 混合词性标注, 47
+
 上位词, 126, 132
+
 下位词, 126, 132
 
-I
+## I
+
 IMDB, 380, 389, 390, 394, 402, 407, 409
+
 推理, 106–107, 115, 116
+
 屈折变化, 45, 60
+
 信息内容相似度, 137–138
+
 信息抽取, 15, 313, 320
+
 信息检索 (IR), 15, 199–210, 226, 228, 235, 313
+
 感叹词, 45, 53
+
 逆文档频率 (IDF), 200
 
-J
+## J
+
 Jupyter Notebook, 279
 
-K
+## K
+
 Kaggle, 389
+
 Keras, 375, 376, 395–409, 441, 445, 455, 457, 459, 461, 463, 470
+
 基于知识的 (KB), 128
+
 知识获取与推理 (KAI), 12
 
-L
+## L
+
 语言检测, 377
+
 语言模型, 21, 24, 26, 34, 35, 41
+
 语言模型评估 (LME), 34–42
+
 语言建模, 24–25
+
 拉普拉斯 (加一) 平滑, 36–38
+
 大型电影评论数据集, 389
+
 潜在语义分析 (LSA), 221
+
 潜在语义索引, 207–209
+
 词元, 23
+
 Lesk算法, 139–140
+
 词汇歧义, 7, 127
+
 词汇分析, 78
+
 词汇离散度图, 288–290
+
 词汇多样性, 294–296
+
 词汇化解析, 93–96
+
 词汇概率, 95
+
 词汇语义分析, 121
+
 词汇语义学, 121, 123, 148
+
 词汇学, 6
+
 词典, 77, 78, 83, 93
+
 语言学层级, 6, 7
+
 对数线性模型, 171
+
 长短期记忆 (LSTM), 182–187, 196, 224, 227, 231, 375–376, 397–398, 402, 405–409, 412–414, 428
+
 LSTM网络, 171
+
 Luhn算法, 221
 
-M
+## M
+
 机器学习方法, 170–171
+
 机器翻译, 8, 14–15, 19, 22
+
 马尔可夫链, 25–27, 41, 42
+
 最大熵马尔可夫模型 (MEMM), 62
+
 最大似然估计, 30
+
 意义表示, 100, 102, 104–107, 114, 116, 117
+
 MeSH, 133–134
+
 隐喻, 124
+
 转喻, 124
+
 Minsky, M., 103
+
 情态动词, 57
+
 形态解析, 81
+
 形态学, 6
+
 形态分析, 100
+
 电影评论, 389
+
 多头注意力, 191–192, 415, 451–452
+
 多文档摘要, 217–218
 
-N
+## N
+
 命名实体识别 (NER), 228, 313
+
 自然语言生成 (NLG), 12
+
 自然语言处理 (NLP), 3–17
+
 自然语言工具包 (NLTK), 277–281, 283–299, 301–307, 310, 313, 314, 320, 323–336, 338–350, 441
+
 自然语言理解 (NLU), 12–14, 50, 66, 72, 313
+
 下一句预测 (NSP), 194, 195
+
 N-元语法, 21, 22, 26–36, 38, 40–42, 49, 59, 60, 62, 88, 90, 92, 95, 210, 303–305, 307, 308, 310
+
 名词短语 (NP), 74
+
 名词, 45, 46, 52, 54, 56, 58
 
-P
+## P
+
 解析, 72, 77–78, 81–96, 304, 313
+
 词性 (POS), 45–46, 66, 69
+
 基于路径的相似度, 135–137, 149
+
 宾夕法尼亚树库, 47–49
+
 宾夕法尼亚树库标签集, 323, 339–341
+
 困惑度, 34–35, 42
+
 语音学, 6
+
 音系解析, 82
+
 指针-生成器网络, 224
+
 点互信息 (PMI), 142
+
 多义性, 124, 132
+
 Porter词干提取器, 323, 327–330
+
 词性标注器, 323, 343, 344, 346–348
+
 词性标注, 46, 47, 49–51, 59, 60, 62, 64, 66, 67, 128, 279, 323, 338–344, 350
+
 词性标签集, 339
+
 位置编码, 190, 452, 456
+
 正点互信息 (PPMI), 142–146, 149
+
 语用学, 128
+
 语用歧义, 8
+
 语用分析, 12, 14, 16, 151
+
 谓词, 112, 113
+
 介词, 45, 53–55
+
 概率上下文无关文法 (PCFG), 89–93, 96
+
 概率排序原则 (PRP), 202
+
 代词, 45, 53, 55–57
 
-Q
+## Q
+
 问答聊天机器人, 19
+
 问答系统, 16, 224–229, 231, 234, 236
+
 四元语法, 22, 33, 306, 312
+
 量词, 112
+
 面向查询的摘要系统, 216–217
+
 查询似然, 207, 208
+
 基于知识库的问答系统 (KBQA), 228
 
-R
+## R
+
 循环神经网络 (RNNs), 171, 180–187, 196, 411
+
 指称表达式 (RE), 160
+
 正则语言 (RL), 79
+
 Resnik方法, 138, 149
+
 修辞结构理论 (RST), 160, 210, 211
+
 基于规则的词性标注, 47
+
 基于规则的问答系统, 227
 
-S
+## S
+
 选择限制, 111
+
 自注意力, 191, 450
+
 自注意力机制, 227
+
 语义歧义, 7
+
 语义分析, 12, 14, 119, 120, 279, 304, 363–366, 374
+
 语义分类, 371
+
 语义层级, 6
+
 语义网络, 102
+
 语义处理, 101
+
 语义学, 51, 111, 112, 115
+
 语义相似度, 360, 363, 366–374
+
 半监督方法, 129
+
 情感分析, 16, 377, 378, 441
+
 Shannon方法, 31, 32
+
 夏洛克·福尔摩斯, 27–31, 33, 36–38, 41, 42, 283, 284, 287, 292, 293, 299, 300, 305, 307, 308, 310, 312, 315–318
+
 单文档摘要, 218
+
 平滑, 144–146
+
 平滑技术, 36
+
 Snowball词干提取器, 323, 327, 329–330
+
 spaCy, 277, 303, 313–320, 353, 354, 360–363, 365–376, 378–396, 402–409, 411–413, 415, 419, 434–438, 441
+
 语音识别, 11–14, 304
+
 词干, 23
+
 词干提取, 279, 323, 326, 327, 329, 338
+
 随机词性标注, 47
+
 停用词, 330
+
 主谓宾 (SPO), 228
+
 SummaRuNNer, 221, 222
+
 有监督话语分割, 159
+
 监督学习 (SL), 129
+
 SVD模型, 208
+
 符号表示, 122
+
 同义词, 125
+
 同义词集, 130, 149
+
 句法歧义, 7
+
 句法层级, 6
+
 句法解析, 82
+
 句法规则, 70
+
 句法, 50, 69–72
+
 句法分析, 14, 69
 
-T
+## T
+
 标签序列频率, 62
+
 标注器评估, 65–67
+
 标注, 46–50, 59–67, 375, 376, 396
+
 标签集, 58–60
+
 Taskmaster, 470
+
 TensorFlow, 356, 375, 395–397, 405, 411, 412, 421–428, 430, 441, 445–470
+
 术语-上下文矩阵, 142, 144, 149
+
 术语分布模型, 202–207
+
 术语-文档矩阵, 140–142
+
 术语频率 (TF), 200
+
 文本分析, 277, 284, 288, 292, 296, 334–336
+
 文本分类, 279, 375–378
+
 文本连贯, 160
+
 文本处理, 283–284, 288
+
 文本摘要, 213–224, 235, 236
+
 文本分块, 210
+
 *TextCategorizer*, 375, 378–384, 386–389, 393, 394
+
 *TextTeaser*, 221
+
 *TextTiling算法*, 158
+
 同义词词典, 133–140
+
 迁移学习 (TL) 系统, 235
+
 分词, 277, 279–280, 290–296, 314–320, 323–326, 338
+
 词元, 23
+
 自顶向下解析器, 83–85
+
 基于主题的方法, 221–222
+
 主题生成, 377
+
 迁移学习 (TL), 175–180, 196
+
 TransferTransfo对话智能体, 234–236
+
 基于转换的学习, 63, 67
+
 Transformer, 171, 188–192, 194–196, 277, 411–416, 420–428, 432–438, 441, 445–470
+
 三元语法, 21, 27, 33, 305
+
 Turing, A., 4, 8
+
 图灵测试, 4
+
 双塔模型, 201
 
 ## 索引
 
--   一元模型，21，27，28，33
--   无监督话语分割，156
--   话语单元，23
--   词频，62
--   WordNet，127，129–133，149
--   词预测，19，20
--   词义，127
--   词义消歧（WSD），127–129，148，149
--   词分词，279
--   词使用频率，295–296
--   词向量，140，353，354，357–360
--   word2vec，354，360
--   世界知识，120，128
--   模糊性，104，105
--   向量表示，122
--   向量空间模型，200–204
--   动词短语（VP），74–75
--   动词短语次范畴化，76–77
--   动词，45，46，49，56–58，61，65
--   可验证性，104
--   小冰问答系统，232–234
--   小微，443，470
--   唤醒词，443，444
--   Wide&Deep模型，201，205
--   威廉·莎士比亚，32
--   WordCloud，323，336–338
--   词形，23
--   Zeugma测试，124–125，148
--   齐普夫定律，36
+- 一元模型，21，27，28，33
+- 无监督话语分割，156
+- 话语单元，23
+- 词频，62
+- WordNet，127，129–133，149
+- 词预测，19，20
+- 词义，127
+- 词义消歧（WSD），127–129，148，149
+- 词分词，279
+- 词使用频率，295–296
+- 词向量，140，353，354，357–360
+- word2vec，354，360
+- 世界知识，120，128
+- 模糊性，104，105
+- 向量表示，122
+- 向量空间模型，200–204
+- 动词短语（VP），74–75
+- 动词短语次范畴化，76–77
+- 动词，45，46，49，56–58，61，65
+- 可验证性，104
+- 小冰问答系统，232–234
+- 小微，443，470
+- 唤醒词，443，444
+- Wide&Deep模型，201，205
+- 威廉·莎士比亚，32
+- WordCloud，323，336–338
+- 词形，23
+- Zeugma测试，124–125，148
+- 齐普夫定律，36

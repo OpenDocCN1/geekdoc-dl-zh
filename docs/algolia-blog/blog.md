@@ -1,8 +1,9 @@
+
 # Algolia 博客
 
 > 原文：<https://www.algolia.com/blog/>
 
-产品
+## 产品
 
 ### 什么是组织知识，你怎样才能让合适的人获得这些知识？
 

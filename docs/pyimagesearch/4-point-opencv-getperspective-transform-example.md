@@ -1,3 +1,4 @@
+
 # 4 点 OpenCV getPerspective 转换示例
 
 > 原文：<https://pyimagesearch.com/2014/08/25/4-point-opencv-getperspective-transform-example/>
@@ -22,16 +23,17 @@
 
 在这篇博文中，我将向你展示我的`transform.py`模块中的功能。每当我需要用 OpenCV 做 4 点`cv2.getPerspectiveTransform`的时候，我都会用到这些函数。
 
-我想你会发现这里的代码非常有趣 … ，你甚至可以在自己的项目中使用它。
+我想你会发现这里的代码非常有趣…，你甚至可以在自己的项目中使用它。
 
 所以请继续阅读。并检查我的 4 点 OpenCV `cv2.getPerspectiveTransform`的例子。
 
-*   【2021 年 7 月更新:新增两个章节。第一部分介绍了如何自动找到透视转换的左上、右上、右下和左下坐标。第二部分讨论如何通过考虑输入 ROI 的纵横比来改善透视变换结果。
+*   【2021 年 7 月更新：新增两个章节。第一部分介绍了如何自动找到透视转换的左上、右上、右下和左下坐标。第二部分讨论如何通过考虑输入 ROI 的纵横比来改善透视变换结果。
 
-**OpenCV 和 Python 版本:**
+**OpenCV 和 Python 版本：**
+
 这个例子将运行在 **Python 2.7/Python 3.4+** 和 **OpenCV 2.4.X/OpenCV 3.0+** 上。
 
-# 4 点 OpenCV getPerspectiveTransform 示例
+## 4 点 OpenCV getPerspectiveTransform 示例
 
 你可能还记得我关于构建现实生活中的 Pokedex 的帖子，特别是[我关于 OpenCV 和透视扭曲的帖子](https://pyimagesearch.com/2014/05/05/building-pokedex-python-opencv-perspective-warping-step-5-6/)。
 
@@ -68,10 +70,9 @@ def order_points(pts):
 
 	# return the ordered coordinates
 	return rect
-
 ```
 
-我们将从导入我们需要的包开始:NumPy 用于数值处理，而`cv2`用于 OpenCV 绑定。
+我们将从导入我们需要的包开始：NumPy 用于数值处理，而`cv2`用于 OpenCV 绑定。
 
 接下来，让我们定义**线 5** 上的`order_points`函数。这个函数有一个参数`pts`，它是一个包含四个点的列表，指定了矩形中每个点的 *(x，y)* 坐标。
 
@@ -83,15 +84,15 @@ def order_points(pts):
 
 然后，我们将找到左上角的点，它将具有最小的 *x + y* 和，以及右下角的点，它将具有最大的 *x + y* 和。这在**14-16 行**处理。
 
-当然，现在我们必须找到右上角和左下角的点。这里，我们将使用第 21 行**上的`np.diff`函数来计算点之间的差值(即*x–y*)。**
+当然，现在我们必须找到右上角和左下角的点。这里，我们将使用第 21 行**上的`np.diff`函数来计算点之间的差值（即*x–y*）。**
 
-与最小差异相关的坐标将是右上角的点，而与最大差异相关的坐标将是左下角的点(**行 22 和 23** )。
+与最小差异相关的坐标将是右上角的点，而与最大差异相关的坐标将是左下角的点（**行 22 和 23**）。
 
 最后，我们将有序函数返回给第 26 行上的调用函数。
 
 ***我再强调一次，保持点的一致排序是多么重要。***
 
-在下一个函数中你会明白为什么:
+在下一个函数中你会明白为什么：
 
 ```py
 def four_point_transform(image, pts):
@@ -131,10 +132,9 @@ def four_point_transform(image, pts):
 
 	# return the warped image
 	return warped
-
 ```
 
-我们首先在第 28 行的**上定义`four_point_transform`函数，它需要两个参数:`image`和`pts`。**
+我们首先在第 28 行的**上定义`four_point_transform`函数，它需要两个参数：`image`和`pts`。**
 
 `image`变量是我们想要应用透视变换的图像。而`pts`列表是包含我们想要变换的图像的 ROI 的四个点的列表。
 
@@ -146,7 +146,7 @@ def four_point_transform(image, pts):
 
 以类似的方式，我们在第 44-46 行上确定新图像的高度，其中高度是右上和右下 y 坐标或左上和左下 y 坐标之间的最大距离。
 
-***注:**非常感谢汤姆·洛厄尔发来邮件，确保我修正了宽度和高度的计算！*
+***注：**非常感谢汤姆·洛厄尔发来邮件，确保我修正了宽度和高度的计算！*
 
 ***所以这里是你真正需要注意的地方。***
 
@@ -156,7 +156,7 @@ def four_point_transform(image, pts):
 
 这里的要点是，这些点是以一致的顺序表示定义的，这将允许我们获得图像的自上而下的视图。
 
-为了实际获得自上而下的图像“鸟瞰图”,我们将利用第 60 行上的`cv2.getPerspectiveTransform`函数。这个函数需要两个参数，`rect`，它是原始图像中 4 个 ROI 点的列表，和`dst`，它是我们的变换点列表。`cv2.getPerspectiveTransform`函数返回`M`，这是实际的变换矩阵。
+为了实际获得自上而下的图像“鸟瞰图”，我们将利用第 60 行上的`cv2.getPerspectiveTransform`函数。这个函数需要两个参数，`rect`，它是原始图像中 4 个 ROI 点的列表，和`dst`，它是我们的变换点列表。`cv2.getPerspectiveTransform`函数返回`M`，这是实际的变换矩阵。
 
 我们使用`cv2.warpPerspective`函数在**行 61** 上应用变换矩阵。我们传入`image`，我们的变换矩阵`M`，以及我们输出图像的宽度和高度。
 
@@ -166,7 +166,7 @@ def four_point_transform(image, pts):
 
 现在我们已经有了执行转换的代码，我们需要一些代码来驱动它并实际应用到图像上。
 
-打开一个新文件，调用`transform_example.py`，让我们完成它:
+打开一个新文件，调用`transform_example.py`，让我们完成它：
 
 ```py
 # import the necessary packages
@@ -198,7 +198,6 @@ warped = four_point_transform(image, pts)
 cv2.imshow("Original", image)
 cv2.imshow("Warped", warped)
 cv2.waitKey(0)
-
 ```
 
 我们要做的第一件事是在**行 2** 导入我们的`four_point_transform`函数。出于组织目的，我决定将它放在`pyimagesearch`子模块中。
@@ -217,64 +216,69 @@ cv2.waitKey(0)
 
 最后，让我们在第 27-29 行显示原始图像和扭曲的、自顶向下的图像视图。
 
-# 获得图像的俯视图
+## 获得图像的俯视图
 
 好了，让我们看看这段代码的运行情况。
 
-打开一个 shell 并执行以下命令:
+打开一个 shell 并执行以下命令：
 
 ```py
 $ python transform_example.py --image images/example_01.png --coords "[(73, 239), (356, 117), (475, 265), (187, 443)]"
-
 ```
 
-您应该会看到便笺的自上而下视图，如下所示:
+您应该会看到便笺的自上而下视图，如下所示：
 
 ![Figure 1: Applying an OpenCV perspective transform to obtain a "top-down" view of an image.](img/df219b167a2a0aa98a3fd981903e26e2.png)
 
-**Figure 1:** Applying an OpenCV perspective transform to obtain a “top-down” view of an image.
+**Figure 1：** Applying an OpenCV perspective transform to obtain a “top-down” view of an image.
 
-让我们尝试另一个图像:
+让我们尝试另一个图像：
 
 ```py
 $ python transform_example.py --image images/example_02.png --coords "[(101, 185), (393, 151), (479, 323), (187, 441)]"
-
 ```
 
-第三个是好的措施:
+第三个是好的措施：
 
 ```py
 $ python transform_example.py --image images/example_03.png --coords "[(63, 242), (291, 110), (361, 252), (78, 386)]"
-
 ```
 
-正如你所看到的，我们已经成功地获得了自上而下的笔记卡的“鸟瞰图”!
+正如你所看到的，我们已经成功地获得了自上而下的笔记卡的“鸟瞰图”！
 
 在某些情况下，便笺看起来有点翘——这是因为照片拍摄的角度非常严重。我们越接近便笺上“向下看”的 90 度角，结果就越好。
 
-# 自动寻找转换的角点
+## 自动寻找转换的角点
 
 为了获得输入图像的自顶向下变换，我们必须手动*提供/硬编码输入的左上、右上、右下和左下坐标。*
 
-这就提出了一个问题:
+这就提出了一个问题：
 
 > *有没有办法让***自动获取这些坐标？**
 
- *你打赌有。以下三个教程向您展示了如何做到这一点:
+*你打赌有。以下三个教程向您展示了如何做到这一点：
 
 1.  [*用 OpenCV* 构建文档扫描仪](https://pyimagesearch.com/2014/09/01/build-kick-ass-mobile-document-scanner-just-5-minutes/)
-2.  [*使用 OMR、Python 和 OpenCV*](https://pyimagesearch.com/2016/10/03/bubble-sheet-multiple-choice-scanner-and-test-grader-using-omr-python-and-opencv/) 进行气泡表多项选择扫描和测试评分
-3.  [*OpenCV 数独求解器和 OCR*](https://pyimagesearch.com/2020/08/10/opencv-sudoku-solver-and-ocr/)
+
+
+
+## 使用 OMR、Python 和 OpenCV 进行气泡表多项选择扫描和测试评分
+
+参考：[使用 OMR、Python 和 OpenCV 进行气泡表多项选择扫描和测试评分](https://pyimagesearch.com/2016/10/03/bubble-sheet-multiple-choice-scanner-and-test-grader-using-omr-python-and-opencv/)
+
+## OpenCV 数独求解器和 OCR
+
+参考：[OpenCV 数独求解器和 OCR](https://pyimagesearch.com/2020/08/10/opencv-sudoku-solver-and-ocr/)
 
 # 通过计算纵横比改善自上而下的变换结果
 
 图像的纵横比定义为宽度与高度的比率。调整图像大小或执行透视变换时，考虑图像的纵横比很重要。
 
-例如，如果您曾经看到过看起来“压扁”或“嘎吱嘎吱”的图像，那是因为纵横比关闭了:
+例如，如果您曾经看到过看起来“压扁”或“嘎吱嘎吱”的图像，那是因为纵横比关闭了：
 
-左边的*是我们的原始图像。在右边的*，我们有两张图像由于没有保持长宽比而被扭曲。它们已经通过忽略图像的宽高比而被调整了大小。**
+左边的*是我们的原始图像。在右边的*，我们有两张图像由于没有保持长宽比而被扭曲。它们已经通过忽略图像的宽高比而被调整了大小。
 
- *为了获得更好、更美观的透视变换，您应该考虑输入图像/ROI 的纵横比。StackOverflow 上的这个线程将告诉你如何去做。
+*为了获得更好、更美观的透视变换，您应该考虑输入图像/ROI 的纵横比。StackOverflow 上的这个线程将告诉你如何去做。
 
 # 摘要
 
@@ -286,8 +290,8 @@ $ python transform_example.py --image images/example_03.png --coords "[(63, 242)
 
 你知道那些 iPhone 和 Android 的“扫描仪”应用程序，可以让你给一份文件拍照，然后把它“扫描”到你的手机里吗？
 
-没错——我将向您展示如何使用 4 点 OpenCV getPerspectiveTransform 示例代码来构建一个文档扫描仪应用程序！
+没错——我将向您展示如何使用 4 点 OpenCV `getPerspectiveTransform`示例代码来构建一个文档扫描仪应用程序！
 
 我对此非常兴奋，希望你也是。
 
-无论如何，一定要注册 PyImageSearch 时事通讯，以便在帖子发布时听到消息！**
+无论如何，一定要注册 PyImageSearch 时事通讯，以便在帖子发布时听到消息！

@@ -1,3 +1,5 @@
+
+
 # 使用 Keras 和 TensorFlow 的敌对图像和攻击
 
 > 原文：<https://pyimagesearch.com/2020/10/19/adversarial-images-and-attacks-with-keras-and-tensorflow/>
@@ -20,8 +22,8 @@
 
 对立的图像有:
 
-1.  有像素的图像*被故意扰乱*以迷惑和欺骗模型…
-2.  …但同时，看起来对人类无害和无辜。
+1. 有像素的图像*被故意扰乱*以迷惑和欺骗模型…
+2. …但同时，看起来对人类无害和无辜。
 
 这些图像导致深度神经网络*故意*做出不正确的预测。对立的图像受到干扰，以至于模型无法正确地对它们进行分类。
 
@@ -37,21 +39,21 @@
 
 **要学习如何使用 Keras/TensorFlow 用对抗性攻击和图像打破深度学习模型，*继续阅读。***
 
-## **使用 Keras 和 TensorFlow 的敌对图像和攻击**
+## 使用 Keras 和 TensorFlow 的敌对图像和攻击
 
 在本教程的第一部分，我们将讨论什么是对抗性攻击，以及它们如何影响深度学习模型。
 
 从这里开始，我们将实现三个独立的 Python 脚本:
 
-1.  第一个将是一个助手工具，用于从 ImageNet 数据集加载和解析类标签。
-2.  我们的下一个 Python 脚本将使用 ResNet 执行基本的影像分类，在 ImageNet 数据集上进行预训练(从而演示“标准”影像分类)。
-3.  最终的 Python 脚本将执行对抗性攻击，并构建一个对抗性图像，故意混淆我们的 ResNet 模型，即使这两个图像在人眼看来是相同的。
+1. 第一个将是一个助手工具，用于从 ImageNet 数据集加载和解析类标签。
+2. 我们的下一个 Python 脚本将使用 ResNet 执行基本的影像分类，在 ImageNet 数据集上进行预训练(从而演示“标准”影像分类)。
+3. 最终的 Python 脚本将执行对抗性攻击，并构建一个对抗性图像，故意混淆我们的 ResNet 模型，即使这两个图像在人眼看来是相同的。
 
 我们开始吧！
 
-### **什么是对抗性图像和对抗性攻击？它们如何影响深度学习模型？**
+### 什么是对抗性图像和对抗性攻击？它们如何影响深度学习模型？
 
-2014 年，Goodfellow 等人发表了一篇题为 *[的论文，解释并利用了对立的例子](https://arxiv.org/abs/1412.6572)* ，该论文显示了深度神经网络的一个有趣的属性——**有可能*故意*扰动一个输入图像，以至于神经网络将其错误分类。**这种类型的干扰被称为**对抗性攻击。**
+2014 年，Goodfellow 等人发表了一篇题为 *[解释并利用了对立的例子](https://arxiv.org/abs/1412.6572)* 的论文，该论文显示了深度神经网络的一个有趣的属性——**有可能*故意*扰动一个输入图像，以至于神经网络将其错误分类。**这种类型的干扰被称为**对抗性攻击。**
 
 对抗性攻击的经典例子可以在上面的**图 2** 中看到。在左边的*，*是我们的输入图像，我们的神经网络以 57.7%的置信度将其正确分类为“熊猫”。
 
@@ -63,9 +65,9 @@
 
 令人毛骨悚然，对吧？
 
-### **对抗性攻击和图像的简史**
+### 对抗性攻击和图像的简史
 
-对抗性机器学习不是一个新领域，这些攻击也不是针对深度神经网络的。2006 年，Barreno 等人发表了一篇名为 *[的论文，机器学习能安全吗？](https://people.eecs.berkeley.edu/~adj/publications/paper-files/asiaccs06.pdf)* 本文讨论了对抗性攻击，包括针对它们提出的防御措施。
+对抗性机器学习不是一个新领域，这些攻击也不是针对深度神经网络的。2006 年，Barreno 等人发表了一篇名为 *[机器学习能安全吗？](https://people.eecs.berkeley.edu/~adj/publications/paper-files/asiaccs06.pdf)* 的论文。本文讨论了对抗性攻击，包括针对它们提出的防御措施。
 
 早在 2006 年，最先进的机器学习模型包括支持向量机(SVMs)和随机森林(RFs)——已经证明这两种类型的模型都容易受到敌对攻击。
 
@@ -101,21 +103,21 @@
 
 要针对本教程配置您的系统，我建议您遵循以下任一教程:
 
-*   [*如何在 Ubuntu 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-ubuntu/)
-*   [*如何在 macOS 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-macos/)
+* [*如何在 Ubuntu 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-ubuntu/)
+* [*如何在 macOS 上安装 tensor flow 2.0*](https://pyimagesearch.com/2019/12/09/how-to-install-tensorflow-2-0-on-macos/)
 
 这两个教程都将帮助您在一个方便的 Python 虚拟环境中，用这篇博文所需的所有软件来配置您的系统。
 
 **这样说来，你是:**
 
-*   时间紧迫？
-*   在你雇主被行政锁定的笔记本电脑上学习？
-*   想要跳过与包管理器、bash/ZSH 概要文件和虚拟环境的争论吗？
-*   准备好运行代码*了吗*(并尽情体验它)？
+* 时间紧迫？
+* 在你雇主被行政锁定的笔记本电脑上学习？
+* 想要跳过与包管理器、bash/ZSH 概要文件和虚拟环境的争论吗？
+* 准备好运行代码*了吗*(并尽情体验它)？
 
 那今天就加入 [PyImageSearch 加](https://pyimagesearch.com/pyimagesearch-plus/)吧！在您的浏览器中访问运行在**谷歌的 Colab 生态系统*上的 PyImageSearch 教程 **Jupyter 笔记本**——无需安装！***
 
-### **项目结构**
+### 项目结构
 
 首先使用本教程的 ***【下载】*** 部分下载源代码和示例图像。从那里，让我们检查我们的项目目录结构。
 
@@ -123,9 +125,9 @@
 $ tree --dirsfirst
 .
 ├── pyimagesearch
-│   ├── __init__.py
-│   ├── imagenet_class_index.json
-│   └── utils.py
+│   ├── __init__.py
+│   ├── imagenet_class_index.json
+│   └── utils.py
 ├── adversarial.png
 ├── generate_basic_adversary.py
 ├── pig.jpg
@@ -138,7 +140,7 @@ $ tree --dirsfirst
 
 让我们开始吧。
 
-### **我们的 ImageNet 类标签/索引辅助工具**
+### 我们的 ImageNet 类标签/索引辅助工具
 
 在我们可以执行正常的图像分类或对受到恶意攻击的图像进行分类之前，我们首先需要创建一个 Python 辅助函数，用于加载和解析 ImageNet 数据集的类标签。
 
@@ -174,13 +176,13 @@ $ tree --dirsfirst
 
 这里你可以看到这个文件是一个字典。字典的关键字是整数类标签索引，而值是由以下内容组成的二元组:
 
-1.  标签的 ImageNet 唯一标识符
-2.  人类可读的类标签
+1. 标签的 ImageNet 唯一标识符
+2. 人类可读的类标签
 
 我们的目标是实现一个 Python 函数，它将通过以下方式解析 JSON 文件:
 
-1.  接受输入类标签
-2.  返回相应标签的整数类标签索引
+1. 接受输入类标签
+2. 返回相应标签的整数类标签索引
 
 ```py
 # import necessary packages
@@ -188,31 +190,31 @@ import json
 import os
 
 def get_class_idx(label):
-	# build the path to the ImageNet class label mappings file
-	labelPath = os.path.join(os.path.dirname(__file__),
-		"imagenet_class_index.json")
+    # build the path to the ImageNet class label mappings file
+    labelPath = os.path.join(os.path.dirname(__file__),
+        "imagenet_class_index.json")
 ```
 
 现在让我们加载 JSON 文件的内容:
 
 ```py
-	# open the ImageNet class mappings file and load the mappings as
-	# a dictionary with the human-readable class label as the key and
-	# the integer index as the value
-	with open(labelPath) as f:
-		imageNetClasses = {labels[1]: int(idx) for (idx, labels) in
-			json.load(f).items()}
+    # open the ImageNet class mappings file and load the mappings as
+    # a dictionary with the human-readable class label as the key and
+    # the integer index as the value
+    with open(labelPath) as f:
+        imageNetClasses = {labels[1]: int(idx) for (idx, labels) in
+            json.load(f).items()}
 
-	# check to see if the input class label has a corresponding
-	# integer index value, and if so return it; otherwise return
-	# a None-type value
-	return imageNetClasses.get(label, None)
+    # check to see if the input class label has a corresponding
+    # integer index value, and if so return it; otherwise return
+    # a None-type value
+    return imageNetClasses.get(label, None)
 ```
 
-*   标签的整数索引(如果它存在于字典中)
-*   如果`label` *在`imageNetClasses`中不存在*，则返回`None`
+* 标签的整数索引(如果它存在于字典中)
+* 如果`label` *在`imageNetClasses`中不存在*，则返回`None`
 
-### **正常图像分类*无*使用 Keras 和 TensorFlow 的对抗性攻击**
+### 正常图像分类*无*使用 Keras 和 TensorFlow 的对抗性攻击
 
 实现了我们的 ImageNet 类标签/索引助手函数之后，让我们首先创建一个图像分类脚本，该脚本执行*基本分类*，并且没有*恶意攻击。*
 
@@ -238,15 +240,15 @@ import cv2
 
 ```py
 def preprocess_image(image):
-	# swap color channels, preprocess the image, and add in a batch
-	# dimension
-	image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-	image = preprocess_input(image)
-	image = cv2.resize(image, (224, 224))
-	image = np.expand_dims(image, axis=0)
+    # swap color channels, preprocess the image, and add in a batch
+    # dimension
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    image = preprocess_input(image)
+    image = cv2.resize(image, (224, 224))
+    image = np.expand_dims(image, axis=0)
 
-	# return the preprocessed image
-	return image
+    # return the preprocessed image
+    return image
 ```
 
 接下来，让我们解析我们的命令行参数:
@@ -255,7 +257,7 @@ def preprocess_image(image):
 # construct the argument parser and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--image", required=True,
-	help="path to input image")
+    help="path to input image")
 args = vars(ap.parse_args())
 ```
 
@@ -281,41 +283,18 @@ predictions = model.predict(preprocessedImage)
 predictions = decode_predictions(predictions, top=3)[0]
 ```
 
-```py
-# loop over the top three predictions
-for (i, (imagenetID, label, prob)) in enumerate(predictions):
-	# print the ImageNet class label ID of the top prediction to our
-	# terminal (we'll need this label for our next script which will
-	# perform the actual adversarial attack)
-	if i == 0:
-		print("[INFO] {} => {}".format(label, get_class_idx(label)))
 
-	# display the prediction to our screen
-	print("[INFO] {}. {}: {:.2f}%".format(i + 1, label, prob * 100))
-```
 
-```py
-# draw the top-most predicted label on the image along with the
-# confidence score
-text = "{}: {:.2f}%".format(predictions[0][1],
-	predictions[0][2] * 100)
-cv2.putText(output, text, (3, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.8,
-	(0, 255, 0), 2)
 
-# show the output image
-cv2.imshow("Output", output)
-cv2.waitKey(0)
-```
+# 使用 Keras 和 TensorFlow 实现对抗性图像与攻击
 
-在点击 OpenCV 打开的窗口并按下一个键之前,`output`图像一直显示在我们的终端上。
+## 非对抗性图像分类结果
 
-### **非对抗性图像分类结果**
+我们现在准备好使用 `ResNet` 执行基本的图像分类（即，没有恶意攻击）。
 
-我们现在准备好使用 ResNet 执行基本的图像分类(即，没有恶意攻击)。
+首先使用本教程的**【下载】**部分下载源代码和示例图像。
 
-首先使用本教程的 ***【下载】*** 部分下载源代码和示例图像。
-
-从那里，打开一个终端并执行以下命令:
+从那里，打开一个终端并执行以下命令：
 
 ```py
 $ python predict_normal.py --image pig.jpg
@@ -328,11 +307,11 @@ $ python predict_normal.py --image pig.jpg
 [INFO] 3\. piggy_bank: 0.00%
 ```
 
-### **用 Keras 和 TensorFlow 实现对抗性图像和攻击**
+## 用 Keras 和 TensorFlow 实现对抗性图像和攻击
 
 我们现在将学习如何用 Keras 和 TensorFlow 实现对抗性攻击。
 
-在我们的项目目录结构中打开`generate_basic_adversary.py`文件，并插入以下代码:
+在我们的项目目录结构中打开`generate_basic_adversary.py`文件，并插入以下代码：
 
 ```py
 # import necessary packages
@@ -347,11 +326,11 @@ import argparse
 import cv2
 ```
 
-我们从在第 2-10 行导入我们需要的 Python 包开始。你会注意到我们再次使用`ResNet50`架构及其相应的`preprocess_input`函数(用于预处理/缩放输入图像)和`decode_predictions`实用程序来解码输出预测并显示人类可读的 ImageNet 标签。
+我们从在第 2-10 行导入我们需要的 Python 包开始。你会注意到我们再次使用`ResNet50`架构及其相应的`preprocess_input`函数（用于预处理/缩放输入图像）和`decode_predictions`实用程序来解码输出预测并显示人类可读的 ImageNet 标签。
 
 `SparseCategoricalCrossentropy`计算标签和预测之间的分类交叉熵损失。通过使用分类交叉熵的*稀疏*版本实现，我们*不需要*像使用 scikit-learn 的`LabelBinarizer`或 Keras/TensorFlow 的`to_categorical`实用程序那样显式地一次性编码我们的类标签。
 
-就像我们的`predict_normal.py`脚本中有一个`preprocess_image`实用程序一样，我们也需要一个用于这个脚本的实用程序:
+就像我们的`predict_normal.py`脚本中有一个`preprocess_image`实用程序一样，我们也需要一个用于这个脚本的实用程序：
 
 ```py
 def preprocess_image(image):
@@ -437,9 +416,9 @@ image = cv2.imread(args["input"])
 image = preprocess_image(image)
 ```
 
-**第 76 行**定义了我们的ε(`EPS`)值，用于在构建对抗图像时裁剪张量。`2 / 255.0`的`EPS`值是敌对出版物和教程中使用的标准值(如果您有兴趣了解关于这个“默认”值的更多信息，下面指南中的[也很有帮助)。](https://adversarial-ml-tutorial.org/)
+**第 76 行**定义了我们的ε（`EPS`）值，用于在构建对抗图像时裁剪张量。`2 / 255.0`的`EPS`值是敌对出版物和教程中使用的标准值（如果您有兴趣了解关于这个“默认”值的更多信息，下面指南中的[也很有帮助）。](https://adversarial-ml-tutorial.org/)
 
-然后我们在第 77 行**定义我们的学习率。**通过经验调整获得了一个值`LR = 0.1`—*在构建您自己的对立图像时，您可能需要更新这个值。*
+然后我们在**第 77 行**定义我们的学习率。通过经验调整获得了一个值`LR = 0.1`—*在构建您自己的对立图像时，您可能需要更新这个值。*
 
 ```py
 # load the pre-trained ResNet50 model for running inference
@@ -471,17 +450,17 @@ adverImage = cv2.cvtColor(adverImage, cv2.COLOR_RGB2BGR)
 cv2.imwrite(args["output"], adverImage)
 ```
 
-之后，我们通过以下方式对最终的对抗图像进行后处理:
+之后，我们通过以下方式对最终的对抗图像进行后处理：
 
-1.  剪裁超出范围*【0，255】*的任何值
-2.  将图像转换为无符号的 8 位整数(以便 OpenCV 现在可以对图像进行操作)
-3.  交换从 RGB 到 BGR 的颜色通道排序
+1. 剪裁超出范围*【0，255】*的任何值
+2. 将图像转换为无符号的 8 位整数（以便 OpenCV 现在可以对图像进行操作）
+3. 交换从 RGB 到 BGR 的颜色通道排序
 
 经过上述预处理步骤后，我们将输出的对抗图像写入磁盘。
 
 **真正的问题是，*我们新构建的对抗性图像能骗过我们的 ResNet 模型吗？***
 
-下一个代码块将解决这个问题:
+下一个代码块将解决这个问题：
 
 ```py
 # run inference with this adversarial example, parse the results,
@@ -506,21 +485,21 @@ cv2.imshow("Output", adverImage)
 cv2.waitKey(0)
 ```
 
-我们再次在第 113 行**上构建我们的对抗图像，方法是将 delta 噪声向量添加到我们的原始输入图像中，但这次我们调用 ResNet 的`preprocess_input`实用程序。**
+我们再次在**第 113 行**上构建我们的对抗图像，方法是将 delta 噪声向量添加到我们的原始输入图像中，但这次我们调用 ResNet 的`preprocess_input`实用程序。
 
-产生的预处理图像通过 ResNet，之后我们获取前 3 个预测并解码它们(**行 114 和 115** )。
+产生的预处理图像通过 ResNet，之后我们获取前 3 个预测并解码它们（**行 114 和 115**）。
 
-然后，我们用 top-1 预测获取标签和相应的概率/置信度，并将这些值显示到我们的终端(**行 116-119** )。
+然后，我们用 top-1 预测获取标签和相应的概率/置信度，并将这些值显示到我们的终端（**行 116-119**）。
 
 最后一步是在我们输出的敌对图像上绘制顶部预测，并将其显示到我们的屏幕上。
 
-### **对抗性图像和攻击的结果**
+## 对抗性图像和攻击的结果
 
 准备好观看对抗性攻击了吗？
 
-确保您使用了本教程的 ***“下载”*** 部分来下载源代码和示例图像。
+确保您使用了本教程的**【下载】**部分来下载源代码和示例图像。
 
-从那里，您可以打开一个终端并执行以下命令:
+从那里，您可以打开一个终端并执行以下命令：
 
 ```py
 $ python generate_basic_adversary.py --input pig.jpg --output adversarial.png --class-idx 341
@@ -542,32 +521,34 @@ step: 45, loss: -16.118192672729492...
 [INFO] label: wombat confidence: 100.00%
 ```
 
-在*左边*是原始的猪图像，而在*右边*我们有输出的对抗图像，它被错误地分类为*“袋熊”。*
+在*左边*是原始的猪图像，而在*右边*我们有输出的对抗图像，它被错误地分类为*“袋熊”*。
 
-正如你所看到的，这两幅图像之间没有明显的差异，我们的人眼可以看到这两幅图像之间的差异，但对雷斯内特来说，它们是完全不同的 T2。
 
-这很好，但是我们显然无法控制对抗性图像中的最终类标签。这就提出了一个问题:
+
+正如你所看到的，这两幅图像之间没有明显的差异，我们的人眼可以看到这两幅图像之间的差异，但对雷斯内特来说，它们是完全不同的`T2`。
+
+这很好，但是我们显然无法控制对抗性图像中的最终类标签。这就提出了一个问题：
 
 **可以控制输入图像的最终输出类标签是什么吗？**答案是*是的*——我将在下周的教程中讨论这个问题。
 
-我最后要说的是，如果你让你的想象力占了上风，你很容易被对抗性的图像和对抗性的攻击吓到。但是正如我们将在后面的 PyImageSearch 教程中看到的，我们实际上可以*防御*这些类型的攻击。稍后会详细介绍。
+我最后要说的是，如果你让你的想象力占了上风，你很容易被对抗性的图像和对抗性的攻击吓到。但是正如我们将在后面的`PyImageSearch`教程中看到的，我们实际上可以*防御*这些类型的攻击。稍后会详细介绍。
 
-### **学分**
+### 学分
 
-如果没有 Goodfellow、Szegedy 和许多其他深度学习研究人员的研究，本教程是不可能的。
+如果没有`Goodfellow`、`Szegedy`和许多其他深度学习研究人员的研究，本教程是不可能的。
 
-此外，我想指出，今天教程中使用的实现是受 [TensorFlow 的快速梯度符号方法的官方实现的启发。](https://www.tensorflow.org/tutorials/generative/adversarial_fgsm)我强烈建议你看一下他们的例子，这个例子很好地解释了本教程更多的理论和数学方面。
+此外，我想指出，今天教程中使用的实现是受[TensorFlow 的快速梯度符号方法的官方实现的启发](https://www.tensorflow.org/tutorials/generative/adversarial_fgsm)。我强烈建议你看一下他们的例子，这个例子很好地解释了本教程更多的理论和数学方面。
 
-## **总结**
+### 总结
 
 在本教程中，您学习了对抗性攻击，它们如何工作，以及它们对越来越依赖人工智能和深度神经网络的世界构成的威胁。
 
-然后，我们使用 Keras 和 TensorFlow 深度学习库实现了一个基本的对抗性攻击算法。
+然后，我们使用`Keras`和`TensorFlow`深度学习库实现了一个基本的对抗性攻击算法。
 
-使用对抗性攻击，我们可以*故意*干扰输入图像，使得:
+使用对抗性攻击，我们可以*故意*干扰输入图像，使得：
 
-1.  输入图像被*错误分类*
-2.  然而，对于人眼来说，被打乱的图像看起来与原始图像完全相同
+1. 输入图像被*错误分类*
+2. 然而，对于人眼来说，被打乱的图像看起来与原始图像完全相同
 
 然而，使用今天在这里应用的方法，我们绝对无法控制图像的最终类别标签是什么——我们所做的只是创建和嵌入一个噪声向量，这导致深度神经网络对图像进行错误分类。
 
@@ -575,4 +556,4 @@ step: 45, loss: -16.118192672729492...
 
 答案是肯定的——我们将在下周的教程中讨论完全相同的主题。
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***
+**要下载这篇文章的源代码（并在未来教程在`PyImageSearch`上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！**

@@ -1,3 +1,4 @@
+
 # 2022 年 5 个最佳人工智能 Python 编程框架
 
 > 原文：<https://pub.towardsai.net/5-best-ai-python-programming-frameworks-in-2022-d94d33647e0b?source=collection_archive---------0----------------------->
@@ -10,7 +11,7 @@
 
 # 介绍
 
-你可能会在人工智能领域寻找职业机会。或者，你可以充满好奇，渴望学习 **AI** 。不管怎样，这篇文章正是为你而写的。像我的其他文章一样，我试图解释非常基本的概念。
+你可能会在人工智能领域寻找职业机会。或者，你可以充满好奇，渴望学习`AI`。不管怎样，这篇文章正是为你而写的。像我的其他文章一样，我试图解释非常基本的概念。
 
 > 如果你不能简单地解释它，*你理解得不够好*。
 > 
@@ -18,19 +19,19 @@
 
 如果你对这些概念完全陌生，不要担心这篇文章也会为你服务。
 
-现在，让我们从**编程**语言开始。
+现在，让我们从`编程`语言开始。
 
-市场上存在几种**编程**语言。
+市场上存在几种`编程`语言。
 
 ***Java，Python，R，Ruby，C，HTML。***
 
-如果你的目标是研究 **AI** 或者打算编码，我建议你选择 Python。
+如果你的目标是研究`AI`或者打算编码，我建议你选择 Python。
 
 你可能会问为什么？
 
-[这里](https://medium.com/towards-artificial-intelligence/here-is-what-most-python-programmers-dont-do-f14ae321f5dc)是选择 **Python** 的主要原因。
+[这里](https://medium.com/towards-artificial-intelligence/here-is-what-most-python-programmers-dont-do-f14ae321f5dc)是选择`Python`的主要原因。
 
-在那些已经选择了 **Python** 的群体中，坚持和我在一起。此外，对于其他人来说，这些信息也可能是有帮助的。
+在那些已经选择了`Python`的群体中，坚持和我在一起。此外，对于其他人来说，这些信息也可能是有帮助的。
 
 如今，基于人工智能的技术频繁地进入我们的生活。
 
@@ -118,6 +119,7 @@
 *   *梯度下降函数。*
 
 *它们中的每一个都至少包含 5-15 行代码。
+
 另一方面，通过使用 Scikit-learn 框架，可以用 3 行代码计算梯度下降函数。*
 
 *在人工智能领域寻找最佳 python 编程框架的呼声越来越高。在那篇文章中，5 个最好的人工智能编程框架将会呈现给你。*
@@ -161,9 +163,11 @@
 *它是由 David Cournapeau 在 2007 年作为谷歌夏季项目开发的。*
 
 *Scikit-learn 支持使用其他流行的框架。
+
 (数字，科学)*
 
 *根据 2022 [Stackoverflow 调查](https://survey.stackoverflow.co/2022/#section-most-loved-dreaded-and-wanted-web-frameworks-and-technologies)，65.53%的参与者喜欢这个框架。
+
 它是名单上最古老的框架。*
 
 ## *特征*
@@ -175,9 +179,11 @@
 # *4.张量流*
 
 *[Tensorflow](https://www.tensorflow.org/) 是谷歌在 2015 年开发的。它有非常广泛的社区。(最大，查看 [GitHub](https://github.com/tensorflow/tensorflow) 统计。)
+
 支持多种操作系统。您甚至可以从移动设备访问 TensorFlow。*
 
 *根据 2022 S [tackoverflow 调查](https://survey.stackoverflow.co/2022/#section-most-loved-dreaded-and-wanted-web-frameworks-and-technologies)，60.06%的与会者喜欢这个框架。
+
 可以在 CPU 或者 GPU 上使用。意思是见效快。*
 
 ## *应用程序*
@@ -197,6 +203,7 @@
 *上映日期是 2014 年。*
 
 *它受到各种编程语言的支持。
+
 它可以与 Hadoop 工作流协同工作。*
 
 *根据 2022 [Stackoverflow 调查](https://survey.stackoverflow.co/2022/#section-most-loved-dreaded-and-wanted-web-frameworks-and-technologies)，60.27%的参与者喜欢这个框架。*

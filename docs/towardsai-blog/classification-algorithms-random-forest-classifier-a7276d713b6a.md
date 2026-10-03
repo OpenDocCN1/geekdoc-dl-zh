@@ -1,8 +1,9 @@
+
 # 分类算法—随机森林分类器
 
 > 原文：<https://pub.towardsai.net/classification-algorithms-random-forest-classifier-a7276d713b6a?source=collection_archive---------4----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ![](img/60053a226e91a2a03f8a9efa18872785.png)
 
@@ -14,13 +15,10 @@
 
 **随机森林算法的步骤:**
 
-1.创建引导数据集
-
-2.使用自举数据集创建决策树，每一步都使用变量的随机子集
-
-3.构建多重决策树
-
-4.通过所有的树传递测试记录
+1. 创建引导数据集
+2. 使用自举数据集创建决策树，每一步都使用变量的随机子集
+3. 构建多重决策树
+4. 通过所有的树传递测试记录
 
 **创建引导数据集**
 
@@ -62,6 +60,6 @@
 
 ## 参考
 
-[1]用于机器学习的随机森林算法，[https://medium . com/capital-one-tech/Random-Forest-Algorithm-for-Machine-Learning-C4 B2 c8 cc 9 feb](https://medium.com/capital-one-tech/random-forest-algorithm-for-machine-learning-c4b2c8cc9feb)
+[1] 用于机器学习的随机森林算法，[https://medium.com/capital-one-tech/random-forest-algorithm-for-machine-learning-c4b2c8cc9feb](https://medium.com/capital-one-tech/random-forest-algorithm-for-machine-learning-c4b2c8cc9feb)
 
-[2]随机森林算法完全指南，内置，[https://builtin.com/data-science/random-forest-algorithm](https://builtin.com/data-science/random-forest-algorithm)
+[2] 随机森林算法完全指南，内置，[https://builtin.com/data-science/random-forest-algorithm](https://builtin.com/data-science/random-forest-algorithm)

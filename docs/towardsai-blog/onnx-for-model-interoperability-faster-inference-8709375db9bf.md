@@ -1,3 +1,4 @@
+
 # ONNX 支持模型互操作性和更快的推理
 
 > 原文：<https://pub.towardsai.net/onnx-for-model-interoperability-faster-inference-8709375db9bf?source=collection_archive---------2----------------------->
@@ -27,7 +28,9 @@
 **ONNX** 代表**O**pen**N**eural**N**network E**x**change。它主要可以用于三种不同的任务
 
 *   将模型从任何框架转换为 ONNX 格式
+
 *   将 ONNX 格式转换成任何需要的框架
+
 *   在支持的运行时上使用 ONNX 模型进行更快的推理
 
 虽然它在定义中说神经网络可以用于深度学习和传统的机器学习模型。所以，不要迷茫。

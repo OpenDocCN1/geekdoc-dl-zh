@@ -1,3 +1,4 @@
+
 # 一个热门编码简单解释
 
 > 原文：<https://pub.towardsai.net/one-hot-encoding-simply-explained-748a33b5f399?source=collection_archive---------1----------------------->
@@ -10,7 +11,7 @@
 
 # 介绍
 
-分类数据非常有用，几乎出现在每个行业和数据集中。然而，大多数机器学习算法只对数字数据进行操作，因为从根本上讲，计算机只能读取 1 和 0。因此，我们需要一种方法将这种分类数据映射成数字数据，以便可以在这些算法中实现。 **One Hot Encoding** 是一种无处不在的数据预处理和特征工程技术，解决了这个问题。它还有一个优点就是非常容易理解和实现！
+分类数据非常有用，几乎出现在每个行业和数据集中。然而，大多数机器学习算法只对数字数据进行操作，因为从根本上讲，计算机只能读取 1 和 0。因此，我们需要一种方法将这种分类数据映射成数字数据，以便可以在这些算法中实现。**One Hot Encoding** 是一种无处不在的数据预处理和特征工程技术，解决了这个问题。它还有一个优点就是非常容易理解和实现！
 
 # 这是什么？
 
@@ -59,10 +60,15 @@ github.com](https://github.com/egorhowell/Medium-Articles/blob/main/Data%20Scien
 # 和我联系！
 
 *   要在媒体上阅读无限的故事，请务必在此注册！T3*💜*
+
 *   [*当我在这里发布注册邮件通知时，可以获得更新！*](/subscribe/@egorhowell) 😀
+
 *   [*领英*](https://www.linkedin.com/in/egor-howell-092a721b3/) 👔
+
 *   [*推特*](https://twitter.com/EgorHowell) 🖊
+
 *   [*github*](https://github.com/egorhowell)*🖥*
+
 *   *[](https://www.kaggle.com/egorphysics)**🏅***
 
 > ***(所有表情符号由 [OpenMoji](https://openmoji.org/) 设计——开源表情符号和图标项目。许可证: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/#)***

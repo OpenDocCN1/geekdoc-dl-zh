@@ -1,34 +1,24 @@
-<!--yml
 
-类别：COT 专栏
-
-日期：2024-05-08 11:06:21
-
--->
 
 # ChatGPT 解锁地球上最强大的力量
 
 > 来源：[`every.to/chain-of-thought/chatgpt-unlocks-the-most-powerful-force-on-earth`](https://every.to/chain-of-thought/chatgpt-unlocks-the-most-powerful-force-on-earth)
 
-#### 赞助商：Artisan AI
+## 赞助商：Artisan AI
 
 与[Ava](https://artisan.co/ava-sales-rep/?utm_source=newsletter&utm_medium=sponsored_email&utm_campaign=every&utm_content=26_jan_2024)见面，她是你的新 AI 员工。Ava 是一名 BDR，拥有人类预约设置者 10 倍的技能—但只需 4%的成本。
 
-+   只需进行 10 分钟的聊天对话就能上手。
-
-+   Ava 利用她的 2.7 亿联系人数据库找到相关的线索。
-
-+   她为数千个线索写作并发送超个性化的电子邮件。
-
-+   她自动安排会议在你的日历中。
-
-+   内置电子邮件预热、交付优化等等。
+- 只需进行 10 分钟的聊天对话就能上手。
+- Ava 利用她的 2.7 亿联系人数据库找到相关的线索。
+- 她为数千个线索写作并发送超个性化的电子邮件。
+- 她自动安排会议在你的日历中。
+- 内置电子邮件预热、交付优化等等。
 
 雇用[Ava](https://artisan.co/ava-sales-rep/?utm_source=newsletter&utm_medium=sponsored_email&utm_campaign=every&utm_content=26_jan_2024)并将您的线索、会议和交易提高 10 倍。
 
 *我的播客*你是如何使用 ChatGPT 的？*正在攀升榜单！现在它是苹果播客的第 38 名，Spotify 播客的第 41 名。感谢所有收听过的人。如果你是其中之一，请在*[*Spotify*](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G)*和*[*Apple*](https://podcasts.apple.com/us/podcast/how-do-you-use-chatgpt/id1719789201)*上评价并订阅，这样我们就能触达更多人！*
 
-* * *
+---
 
 我已经写了几周关于 ChatGPT 如何让我[以不同的方式看待现实](https://every.to/chain-of-thought/chatgpt-and-the-future-of-the-human-mind)。我到处都看到摘要，我改变了智力的定义，我把自己看作[模型的管理者](https://every.to/chain-of-thought/the-knowledge-economy-is-over-welcome-to-the-allocation-economy)，而不是个体贡献者。
 
@@ -78,6 +68,7 @@ ChatGPT 对英语的一种版本进行了*微妙的翻译*。我爸所说的版�
 
 我只是希望我们不要建造太多的塔。
 
-* * *
+---
 
 *结尾注*：敏锐的读者会注意到，在[我之前的一篇文章](https://every.to/chain-of-thought/chatgpt-and-the-future-of-the-human-mind)中，我将 ChatGPT 描述为一个总结者，而在这篇文章中，我将其描述为一个翻译者。我对哪个术语更合适仍未决定，但我认为，正确理解的话，总结是翻译的一个子集。（你可以用“总结”作为动词来替换几乎任何一句话，用“翻译”都是有意义的，但反过来却不成立。）因此，我倾向于在未来使用“翻译者”作为描述，但我仍未决定。我欢迎你的想法！
+

@@ -1,14 +1,15 @@
+
 # 使用 Python 实践随机森林
 
 > 原文：<https://pub.towardsai.net/hands-on-random-forest-with-python-58a67cfb8448?source=collection_archive---------0----------------------->
 
-## 如何使用 scikit-learn 通过网格搜索技术实现随机森林的实用指南。
+## 如何使用 `scikit-learn` 通过网格搜索技术实现随机森林的实用指南。
 
 ![](img/a974eea0eabf276875749f3ad7ffedbf.png)
 
 [刘思成](https://unsplash.com/@lsc122746?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍照
 
-一个模型可能会做出错误的预测。但如果把几个模型的预测合二为一，就能做出更好的预测。这个概念叫做集成学习。集成是组合多个模型来构建更强大的模型的方法。集合方法在过去的十年中获得了巨大的普及。基于决策树的集成模型有两种:随机森林和梯度增强。在这篇文章中，我将谈论以下话题:
+一个模型可能会做出错误的预测。但如果把几个模型的预测合二为一，就能做出更好的预测。这个概念叫做集成学习。集成是组合多个模型来构建更强大的模型的方法。集合方法在过去的十年中获得了巨大的普及。基于决策树的集成模型有两种：随机森林和梯度增强。在这篇文章中，我将谈论以下话题：
 
 *   什么是随机森林？
 *   随机森林的一些优点和缺点
@@ -20,7 +21,7 @@
 
 ### Tirendaz Academy 是一个在线教育平台，在数据科学、人工智能、机器…
 
-www.youtube.com](https://www.youtube.com/c/TirendazAcademy/videos) 
+www.youtube.com](https://www.youtube.com/c/TirendazAcademy/videos)
 
 # 什么是随机森林？
 
@@ -48,11 +49,11 @@ www.youtube.com](https://www.youtube.com/c/TirendazAcademy/videos)
 *   随机森林不能很好地处理非常高维的稀疏数据，如文本数据。
 *   随机森林不容易解释，因为它使用比决策树更深的树。
 
-所以你看到了随机森林的一些优点和缺点。现在让我们来看看如何用 scikit learn 实现随机森林。
+所以你看到了随机森林的一些优点和缺点。现在让我们来看看如何用 `scikit-learn` 实现随机森林。
 
-# 如何用 Scikit-Learn 实现随机森林？
+# 如何用 `Scikit-Learn` 实现随机森林？
 
-为了展示如何实现随机森林，我将使用威斯康星乳腺癌数据集。在加载数据集之前，让我导入熊猫。
+为了展示如何实现随机森林，我将使用威斯康星乳腺癌数据集。在加载数据集之前，让我导入 `pandas`。
 
 ```
 import pandas as pd
@@ -61,7 +62,7 @@ import pandas as pd
 让我们加载数据集。
 
 ```
-df = pd.read_csv( “breast_cancer_wisconsin.csv”)
+df = pd.read_csv( "breast_cancer_wisconsin.csv")
 ```
 
 ![](img/4f32814c1ba857c7f49e66c95c599f3a.png)
@@ -135,7 +136,7 @@ X_train,X_test,y_train,y_test=train_test_split(X, y,
 
 # 构建随机森林模型
 
-为了在 Scikit-Learn 中使用随机森林，我们需要从 ensemble 模块中导入`RandomForestClassifier`类。首先，让我们导入这个类。
+为了在 `Scikit-Learn` 中使用随机森林，我们需要从 `ensemble` 模块中导入`RandomForestClassifier`类。首先，让我们导入这个类。
 
 ```
 from sklearn.ensemble import RandomForestClassifier
@@ -176,7 +177,7 @@ rf_test = accuracy_score(y_test, y_test_pred)
 现在，让我们打印这些分数。
 
 ```
-print(f’Random forest train/test accuracies: {rf_train: .3f}/{rf_test:.3f}’)#Output:
+print(f'Random forest train/test accuracies: {rf_train: .3f}/{rf_test:.3f}')#Output:
 Random forest train/test accuracies:1.000/0.958
 ```
 
@@ -184,7 +185,7 @@ Random forest train/test accuracies:1.000/0.958
 
 # 网格搜索超参数调谐
 
-由于模型的复杂性，我们需要使用不同的参数来调整模型。为此，我将使用网格搜索技术。网格搜索是一种模型超参数优化技术。在 scikit-learn 中，`GridSearchCV`类提供了这种技术。让我们导入这个类。
+由于模型的复杂性，我们需要使用不同的参数来调整模型。为此，我将使用网格搜索技术。网格搜索是一种模型超参数优化技术。在 `scikit-learn` 中，`GridSearchCV`类提供了这种技术。让我们导入这个类。
 
 ```
 from sklearn.model_selection import GridSearchCV
@@ -208,7 +209,7 @@ parameters = {'max_depth':[5,10,20],                           (1)
 
 (1)树的最大深度。如果没有，那么节点被扩展，直到所有叶子都是纯的，或者直到所有叶子包含少于`min_samples_split`的样本。
 
-(2)要建立随机森林模型，需要决定树的数量。这里，我将为`n_estimators`参数创建值。此参数指定林中的树的数量。在这个参数中，我使用了一个 for 循环来确定森林中的树的数量。
+(2)要建立随机森林模型，需要决定树的数量。这里，我将为`n_estimators`参数创建值。此参数指定林中的树的数量。在这个参数中，我使用了一个 `for` 循环来确定森林中的树的数量。
 
 (3)`min_leaf_size`参数用于指定叶节点中样本的最小数量。我还为这个参数再次使用了循环的 *a。*
 
@@ -239,14 +240,14 @@ print(clf.best_params_)#Output:
 
 # 评估随机森林模型
 
-现在，我将预测训练集和测试集的值。注意，我们不需要再次训练我们的模型。因为找到最佳参数后，就用这些参数来训练模型。所以可以直接用 clf 模型进行预测。让我们用这个模型来预测值。
+现在，我将预测训练集和测试集的值。注意，我们不需要再次训练我们的模型。因为找到最佳参数后，就用这些参数来训练模型。所以可以直接用 `clf` 模型进行预测。让我们用这个模型来预测值。
 
 ```
 y_train_pred=clf.predict(X_train)
 y_test_pred=clf.predict(X_test)
 rf_train = accuracy_score(y_train, y_train_pred)
 rf_test = accuracy_score(y_test, y_test_pred)
-print(f’Random forest train/test accuracies: {rf_train: .3f}/{rf_test:.3f}’)#Output:
+print(f'Random forest train/test accuracies: {rf_train: .3f}/{rf_test:.3f}')#Output:
 Random forest train/test accuracies:0.993/0.965
 ```
 
@@ -254,7 +255,7 @@ Random forest train/test accuracies:0.993/0.965
 
 # 结论
 
-在这篇文章中，我谈到了随机森林以及如何用 scikit learn 实现这项技术。随机森林由多个决策树组成。此方法对所有树的结果进行平均，以输出模型。所以你可以用这种方法克服过度拟合的问题。您可以使用此方法执行分类和回归任务。就是这样。感谢阅读。我希望你喜欢它。
+在这篇文章中，我谈到了随机森林以及如何用 `scikit-learn` 实现这项技术。随机森林由多个决策树组成。此方法对所有树的结果进行平均，以输出模型。所以你可以用这种方法克服过度拟合的问题。您可以使用此方法执行分类和回归任务。就是这样。感谢阅读。我希望你喜欢它。
 
 请不要忘记在 YouTube 上关注我们。
 
@@ -266,6 +267,6 @@ medium.com](https://medium.com/geekculture/top-8-machine-learning-algorithms-df3
 
 ### 深度学习与机器学习——有什么区别？
 
-levelup.gitconnected.com](https://levelup.gitconnected.com/7-differences-between-deep-learning-and-machine-learning-b5f2ff0ae00a) 
+levelup.gitconnected.com](https://levelup.gitconnected.com/7-differences-between-deep-learning-and-machine-learning-b5f2ff0ae00a)
 
 如果这篇文章有帮助，请点击拍手👏按钮几下，以示支持👇

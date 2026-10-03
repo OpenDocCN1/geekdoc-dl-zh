@@ -1,3 +1,5 @@
+
+
 # lab 10.6 mnist nn batchnorm
 
 # lab 10.6 批归一化层
@@ -12,31 +14,36 @@
 
 每一层的输入分布会发生变化，因为前一层的权重会随着梯度下降的权重更新而改变。这被称为协变量转移，这使得网络训练变得困难。
 
-例如，如果激活层是一个 relu 层，而激活层的输入被移动到小于零，那么没有权重会被激活！
+例如，如果激活层是一个 `relu` 层，而激活层的输入被移动到小于零，那么没有权重会被激活！
 
-还值得一提的是，$$ y = \gamma \hat{x} + \beta $$ 中的$\gamma$和$\beta$参数也是可训练的。
+还值得一提的是，`y = γx̂ + β` 中的 `γ` 和 `β` 参数也是可训练的。
 
 **这意味着如果我们不需要批归一化，它的参数将被更新，以抵消归一化步骤。**
 
 例如，假设
 
-\begin{align} \gamma &= \sqrt{\sigma²_B + \epsilon}\ \beta &= \mu_B \end{align}
+```
+γ = sqrt(σ²_B + ε)
+β = μ_B
+```
 
 然后
 
-$$ y_i = \gamma \hat{x_i} + \beta = x_i $$
+```
+y_i = γx̂_i + β = x_i
+```
 
-还要注意，在训练步骤中，$\mu$和$\sigma$是使用移动平均值计算的。然而，在测试时，计算得到的$\mu$和$\sigma$将被固定使用
+还要注意，在训练步骤中，`μ` 和 `σ` 是使用移动平均值计算的。然而，在测试时，计算得到的 `μ` 和 `σ` 将被固定使用。
 
 ## 结论
 
-+   总是使用批归一化！
++ 总是使用批归一化！
 
 ## 足够的讨论：如何在 Tensorflow 中实现
 
-### 1\. 加载库
+### 1. 加载库
 
-+   我们使用著名的 MNIST 数据
++ 我们使用著名的 MNIST 数据
 
 ```
 import tensorflow as tf
@@ -62,15 +69,15 @@ mnist.train.images.shape
 (55000, 784) 
 ```
 
-### 2\. 定义模型和解算器类
+### 2. 定义模型和解算器类
 
-+   面向对象编程允许轻松定义多个模型
++ 面向对象编程允许轻松定义多个模型
 
-+   为什么我们要将模型和解算器类分开？
++ 为什么我们要将模型和解算器类分开？
 
-    +   当我们需要不同的网络架构时，我们可以在解算器类中轻松更换模型类
+    + 当我们需要不同的网络架构时，我们可以在解算器类中轻松更换模型类
 
-    +   通常我们只需要一个解算器类
+    + 通常我们只需要一个解算器类
 
 ```
 class Model:
@@ -269,7 +276,7 @@ class Solver:
             return self.sess.run([loss, accuracy], feed_dict=feed) 
 ```
 
-### 3\. 实例化模型/解算器类
+### 3. 实例化模型/解算器类
 
 ```
 input_dim = 784
@@ -302,9 +309,12 @@ valid_losses = []
 valid_accs = [] 
 ```
 
-### 4\. 运行训练步骤
+### 4. 运行训练步骤
 
-```
+
+
+
+```python
 init = tf.global_variables_initializer()
 sess.run(init)
 
@@ -333,7 +343,7 @@ for epoch in range(epoch_n):
     print() 
 ```
 
-```
+```text
 [Epoch 0-TRAIN] Batchnorm Loss(Acc): 0.18456(94.19%) vs No Batchnorm Loss(Acc): 0.31917(91.01%)
 [Epoch 0-VALID] Batchnorm Loss(Acc): 0.19054(94.10%) vs No Batchnorm Loss(Acc): 0.31920(91.00%)
 
@@ -365,27 +375,27 @@ for epoch in range(epoch_n):
 [Epoch 9-VALID] Batchnorm Loss(Acc): 0.08275(97.66%) vs No Batchnorm Loss(Acc): 0.19641(95.74%) 
 ```
 
-### 5\. 性能比较
+### 5. 性能比较
 
-+   使用批归一化后，损失更低，而且更准确！
+使用批归一化后，损失更低，而且更准确！
 
-```
+```python
 bn_solver.evaluate(mnist.test.images, mnist.test.labels) 
 ```
 
-```
+```text
 [0.089340471, 0.97370011] 
 ```
 
-```
+```python
 nn_solver.evaluate(mnist.test.images, mnist.test.labels) 
 ```
 
-```
+```text
 [0.20733583, 0.95130014] 
 ```
 
-```
+```python
 def plot_compare(loss_list: list, ylim=None, title=None) -> None:
 
     bn = [i[0] for i in loss_list]
@@ -404,25 +414,25 @@ def plot_compare(loss_list: list, ylim=None, title=None) -> None:
     plt.show() 
 ```
 
-```
+```python
 plot_compare(train_losses, title='Training Loss at Epoch') 
 ```
 
 ![png](img/lab-10-6-mnist_nn_batchnorm_17_0.png)
 
-```
+```python
 plot_compare(train_accs, [0, 1.0], title="Training Acc at Epoch") 
 ```
 
 ![png](img/lab-10-6-mnist_nn_batchnorm_18_0.png)
 
-```
+```python
 plot_compare(valid_losses, title='Validation Loss at Epoch') 
 ```
 
 ![png](img/lab-10-6-mnist_nn_batchnorm_19_0.png)
 
-```
+```python
 plot_compare(valid_accs, [0, 1.], title='Validation Acc at Epoch') 
 ```
 

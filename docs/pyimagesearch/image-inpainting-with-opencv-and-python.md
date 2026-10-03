@@ -1,3 +1,4 @@
+
 # 基于 OpenCV 和 Python 的图像修复
 
 > 原文：<https://pyimagesearch.com/2020/05/18/image-inpainting-with-opencv-and-python/>
@@ -12,11 +13,11 @@
 *   修复因损坏和老化而缺失区域的照片
 *   从图像中遮罩并移除特定的对象(以一种美学上令人愉悦的方式)
 
-今天，我们将看看 OpenCV“开箱即用”的两种图像修复算法
+今天，我们将看看 OpenCV“开箱即用”的两种图像修复算法。
 
 **学习如何使用 OpenCV 和 Python 进行图像修复，*继续阅读！***
 
-## **利用 OpenCV 和 Python 进行图像修复**
+## 利用 OpenCV 和 Python 进行图像修复
 
 在本教程的第一部分，你将学习 OpenCV 的修复算法。
 
@@ -32,7 +33,7 @@
 2.  它为您提供了一个我们可以改进的基线
 3.  它显示了传统修复算法所需的一些*手动输入*，深度学习方法现在可以*自动化*
 
-### **OpenCV 的修复算法**
+### OpenCV 的修复算法
 
 引用 [OpenCV 文档，](https://docs.opencv.org/master/df/d3d/tutorial_py_inpainting.html)Telea 方法:
 
@@ -46,7 +47,7 @@
 
 在本教程的剩余部分，您将学习如何使用 OpenCV 应用`cv2.INPAINT_TELEA`和`cv2.INPAINT_NS`方法。
 
-### **如何使用 OpenCV 进行修复？**
+### 如何使用 OpenCV 进行修复？
 
 当用 OpenCV 应用修补时，**我们需要提供两幅图像:**
 
@@ -61,7 +62,7 @@
 
 最后，在底部的*，*我们得到了用 OpenCV 修补后的输出图像。我们陈旧、褪色、受损的形象现在已经部分恢复了。
 
-### **我们如何用 OpenCV 创建用于修补的蒙版？**
+### 我们如何用 OpenCV 创建用于修补的蒙版？
 
 此时，最大的问题是:
 
@@ -77,7 +78,7 @@
 
 我在*“我们如何改进 OpenCV 修复结果？”中讨论了我们如何改进 OpenCV 的修复算法，包括基于深度学习的方法*一节。
 
-### **项目结构**
+### 项目结构
 
 滚动到本教程的 ***“下载”*** 部分，获取包含我们的代码和图像的`.zip`。这些文件组织如下:
 
@@ -85,18 +86,18 @@
 $ tree --dirsfirst
 .
 ├── examples
-│   ├── example01.png
-│   ├── example02.png
-│   ├── example03.png
-│   ├── mask01.png
-│   ├── mask02.png
-│   └── mask03.png
+│   ├── example01.png
+│   ├── example02.png
+│   ├── example03.png
+│   ├── mask01.png
+│   ├── mask02.png
+│   └── mask03.png
 └── opencv_inpainting.py
 
 1 directory, 7 files
 ```
 
-### **用 OpenCV 和 Python 实现修复**
+### 用 OpenCV 和 Python 实现修复
 
 ```py
 # import the necessary packages
@@ -106,14 +107,14 @@ import cv2
 # construct the argument parser and parse the arguments
 ap = argparse.ArgumentParser()
 ap.add_argument("-i", "--image", type=str, required=True,
-	help="path input image on which we'll perform inpainting")
+    help="path input image on which we'll perform inpainting")
 ap.add_argument("-m", "--mask", type=str, required=True,
-	help="path input mask which corresponds to damaged areas")
+    help="path input mask which corresponds to damaged areas")
 ap.add_argument("-a", "--method", type=str, default="telea",
-	choices=["telea", "ns"],
-	help="inpainting algorithm to use")
+    choices=["telea", "ns"],
+    help="inpainting algorithm to use")
 ap.add_argument("-r", "--radius", type=int, default=3,
-	help="inpainting radius")
+    help="inpainting radius")
 args = vars(ap.parse_args())
 ```
 
@@ -124,7 +125,7 @@ flags = cv2.INPAINT_TELEA
 # check to see if we should be using the Navier-Stokes (i.e., Bertalmio
 # et al.) method for inpainting
 if args["method"] == "ns":
-	flags = cv2.INPAINT_NS
+    flags = cv2.INPAINT_NS
 ```
 
 ```py
@@ -154,7 +155,7 @@ cv2.waitKey(0)
 
 我们在屏幕上显示三幅图像:(1)我们的原始*受损*照片，(2)我们的`mask`突出显示受损区域，以及(3)修复(即修复)`output`照片。这些图像中的每一个都将保留在您的屏幕上，直到当其中一个 GUI 窗口成为焦点时按下任何键。
 
-### **OpenCV 修复结果**
+### OpenCV 修复结果
 
 我们现在准备使用 OpenCV 应用修复。
 
@@ -164,7 +165,7 @@ cv2.waitKey(0)
 
 ```py
 $ python opencv_inpainting.py --image examples/example01.png \
-	--mask examples/mask01.png
+    --mask examples/mask01.png
 ```
 
 在左边的*，*你可以看到我的狗 Janie 的原始输入图像，穿着一件超级朋克/ska 牛仔夹克。
@@ -173,7 +174,7 @@ $ python opencv_inpainting.py --image examples/example01.png \
 
 ```py
 $ python opencv_inpainting.py --image examples/example02.png \
-	--mask examples/mask02.png --method ns
+    --mask examples/mask02.png --method ns
 ```
 
 在顶部，你可以看到一张旧照片，已经损坏。然后我手动为右边*的受损区域创建了一个蒙版(使用 Photoshop，如*“我们如何使用 OpenCV 创建修复蒙版？”*节)。*
@@ -184,7 +185,7 @@ $ python opencv_inpainting.py --image examples/example02.png \
 
 ```py
 $ python opencv_inpainting.py --image examples/example03.png \
-	--mask examples/mask03.png
+    --mask examples/mask03.png
 ```
 
 在左边的*，*我们有原始图像，而在右边的*，*我们有相应的遮罩。
@@ -200,7 +201,7 @@ $ python opencv_inpainting.py --image examples/example03.png \
 
 这就引出了一个问题— ***我们能做些什么来改善我们的结果呢？***
 
-### **如何提高 OpenCV 修复效果？**
+### 如何提高 OpenCV 修复效果？
 
 OpenCV 内置修复算法的最大问题之一是它们需要*手动干预*，这意味着我们必须手动提供我们希望修复和恢复的被遮罩区域。
 
@@ -218,7 +219,7 @@ OpenCV 内置修复算法的最大问题之一是它们需要*手动干预*，�
 
 基于深度学习的修复算法超出了本教程的范围，但将在未来的博客文章中介绍。
 
-## **总结**
+## 总结
 
 这些方法是*传统的*计算机视觉算法，不依赖于深度学习，使它们易于高效利用。
 
@@ -228,4 +229,4 @@ OpenCV 内置修复算法的最大问题之一是它们需要*手动干预*，�
 
 在未来的教程中，我们将研究基于深度学习的修复算法——这些方法需要更多的计算，编码有点困难，但最终会产生更好的结果(另外，没有遮罩图像要求)。
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！*****
+**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！***

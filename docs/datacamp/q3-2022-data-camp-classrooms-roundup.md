@@ -1,3 +1,5 @@
+
+
 # 2022 年第 3 季度数据营教室综述
 
 > 原文：<https://web.archive.org/web/20221210075939/https://www.datacamp.com/blog/q3-2022-data-camp-classrooms-roundup>
@@ -16,16 +18,26 @@
 
 ## 教师和学生从课堂数据营中获得了什么？
 
-*   包含超过 380 门课程的综合数据科学课程可以让任何人从新手到专家，从基础理论课程到所有突出的编码技术，如 Python、SQL、R 等等。
+*   包含超过 380 门课程的综合数据科学课程可以让任何人从新手到专家，从基础理论课程到所有突出的编码技术，如 `Python`、`SQL`、`R` 等等。
+
 *   数据科学项目使用真实世界的数据集和场景，让学生体验向最终目标应用新技能的过程。
+
 *   一个易于使用的平台，无需下载任何软件即可访问全功能浏览器。
+
 *   [练习练习](https://web.archive.org/web/20221212135819/https://www.datacamp.com/interactive-learning)通过快速的日常挑战来提升您的数据科学技能。
+
 *   我们所有课程视频的字幕和[最佳辅助选项](https://web.archive.org/web/20221212135819/https://www.datacamp.com/blog/learner-spotlight-learning-on-datacamp-with-a-disability)。
+
 *   [作业](https://web.archive.org/web/20221212135819/https://support.datacamp.com/hc/en-us/articles/360050186713-Assignments-Overview#creating-an-assignment-0-0)和报告工具，增强您的课堂管理能力。你会确切地知道哪些学生完成了你的作业，什么时候完成的。我们甚至会给你看他们的[技能评估](https://web.archive.org/web/20221212135819/https://www.datacamp.com/signal)的结果。
+
 *   高成就者可以获得行业认可的[数据科学家和数据分析师认证](https://web.archive.org/web/20221212135819/https://www.datacamp.com/certification)，并访问我们的工作平台，开始他们的职业生涯。
+
 *   DataCamp [Workspace](https://web.archive.org/web/20221212135819/https://www.datacamp.com/workspace) ，这是一个创意空间，允许教师定制作业，并允许学生分享他们的数据驱动工作组合。
+
 *   [iPhone 和 Android](https://web.archive.org/web/20221212135819/https://www.datacamp.com/mobile) 上完整的 DataCamp 应用程序。
+
 *   我们甚至允许您和您的学生下载我们的课程内容进行离线学习。
+
 *   所有这些都是免费的！
 
 [![Screen Shot 2022-11-30 at 3.39.38 PM.png](img/1903c8a9d9098ec1910f304f68c3c60a.png)](https://web.archive.org/web/20221212135819/https://www.datacamp.com/groups/classrooms#academic_form "Apply to DataCamp Classrooms")
@@ -41,3 +53,4 @@
 ![SevePerez_Testimonial_SocialAd.png](img/e2757379b8c5223f2dd83c1608443318.png)
 
 他们愉快地出现在我们的帝国大厦办公室里，我们都会怀念他们。祝你们俩好运！
+

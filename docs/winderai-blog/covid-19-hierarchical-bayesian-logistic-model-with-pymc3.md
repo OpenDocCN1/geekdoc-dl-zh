@@ -1,20 +1,21 @@
+
 # 基于 Pymc3 的新冠肺炎分层贝叶斯逻辑模型
 
 > 原文：<https://winder.ai/covid-19-hierarchical-bayesian-logistic-model-with-pymc3/>
 
 我有两个以前笔记本中未完成的任务。首先是我没有迭代过所有国家。
 
-新冠肺炎研究
+## 新冠肺炎研究
 
 以下是本系列中其他新冠肺炎文章的链接列表。
 
-*   [新冠肺炎回应:雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
-*   [新冠肺炎指数贝叶斯模型](https://winder.ai/covid-19-exponential-bayesian-model/)
-*   [新冠肺炎指数贝叶斯模型回测](https://winder.ai/covid-19-exponential-bayesian-model-backtesting/)
-*   [新冠肺炎逻辑斯谛贝叶斯模型](https://winder.ai/covid-19-logistic-bayesian-model/)
-*   [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
+* [新冠肺炎回应:雅典娜项目和贝叶斯分析简介](https://winder.ai/covid-19-response-athena-project-and-an-introduction-bayesian-analysis/)
+* [新冠肺炎指数贝叶斯模型](https://winder.ai/covid-19-exponential-bayesian-model/)
+* [新冠肺炎指数贝叶斯模型回测](https://winder.ai/covid-19-exponential-bayesian-model-backtesting/)
+* [新冠肺炎逻辑斯谛贝叶斯模型](https://winder.ai/covid-19-logistic-bayesian-model/)
+* [用于部署机器学习模型的简单的基于 Docker 的工作流](https://winder.ai/a-simple-docker-based-workflow-for-deploying-a-machine-learning-model/)
 
-这项任务关系到我们如何约束每个国家的参数。使用全球平均值来约束其他估计值是有意义的。例如，如果我们假设这是同一种病毒，并且无论它在哪里都具有相同的参数(例如，相同的传播速率)，那么我们应该能够估计高水平的参数并得出国家水平的细节(例如，它在温暖的国家传播得更好)。您可以通过分层模型在贝叶斯建模中实现这一点。
+这项任务关系到我们如何约束每个国家的参数。使用全球平均值来约束其他估计值是有意义的。例如，如果我们假设这是同一种病毒，并且无论它在哪里都具有相同的参数（例如，相同的传播速率），那么我们应该能够估计高水平的参数并得出国家水平的细节（例如，它在温暖的国家传播得更好）。您可以通过分层模型在贝叶斯建模中实现这一点。
 
 这个笔记本里有很多代码，这是故意的。我想尝试并演示改进一个模型所需的迭代次数。我甚至没有试图改进基础模型，只是改进逻辑拟合数据的方式。
 
@@ -70,7 +71,7 @@ sorted_data["days_since_100_cases"] = (sorted_data.index - sorted_data["100_case
 
 现在，我想重新构建模型来生成数据集中每个国家的估计值。
 
-这一步看起来要复杂得多。首先，如果您不删除少量的情况，那么它会不断地产生 nan，因为最初估计值低于零，并且日志不喜欢它。所以这就是我们需要`days_since_100_cases`的原因。
+这一步看起来要复杂得多。首先，如果您不删除少量的情况，那么它会不断地产生`nan`，因为最初估计值低于零，并且日志不喜欢它。所以这就是我们需要`days_since_100_cases`的原因。
 
 接下来，将所有数据传递到模型中是很棘手的。你可以做一个大的 for 循环，但是它需要更多的时间。因此，相反，你必须向量化你的代码，这可能很难得到正确的。
 
@@ -192,6 +193,8 @@ with total_per_country_model:
   total_per_country_trace = pm.sample() 
 ```
 
+
+
 ```py
 Auto-assigning NUTS sampler...
 Initializing NUTS using jitter+adapt_diag...
@@ -216,13 +219,13 @@ pm.forestplot(total_per_country_trace, var_names=['Total per country_K']);
 
 ## 集合模型和每个国家 K 模型的比较
 
-如果你看上面的轨迹，你可以看到一些国家(靠近底部)对 k 的估计非常不确定。由于数据排序的方式，较低的国家是没有很多病例的国家。
+如果你看上面的轨迹，你可以看到一些国家(靠近底部)对 `k` 的估计非常不确定。由于数据排序的方式，较低的国家是没有很多病例的国家。
 
 我们可以删除这些国家，但现在让他们留在这里。
 
 下面我用 [*去掉一个*交叉验证](https://docs.pymc.io/api/stats.html)，其中算法迭代去除观察值并比较预测值。值越高越好。
 
-你可以看到 K-per-country 模型明显更好。
+你可以看到 `K-per-country` 模型明显更好。
 
 ```py
 comparison = pm.compare({pooled_model.name: pooled_trace, total_per_country_model.name: total_per_country_trace}, ic='LOO')
@@ -375,6 +378,8 @@ The estimated number of effective samples is smaller than 200 for some parameter
 
 ![](img/2b4fbcef954b1012648b2a04cbeabe53.png)![](img/23aaafe8de2c4370abea486b09bd6438.png)
 
+
+
 ```py
 comparison = pm.compare(
     {
@@ -505,6 +510,8 @@ Pooled                4 -16629.8  4.14689  ...   56.487   False       log
 
 事实上，让我用一个固定的截距参数来测试。我敢打赌，这并没有太大的区别，所以我们不妨简化模型。
 
+
+
 ```py
 no_intercept_model = pm.Model("No-Intercept Model")
 with no_intercept_model:
@@ -602,7 +609,7 @@ Pooled                5 -16629.8  4.14689  ...   56.487   False       log
 
 ## 没有显著差异
 
-我尝试了许多不同的型号，但找不到一个明显更好的版本。最好的改进是通过使$K$的 prior 更通用来提高性能。广泛的正态分布有所帮助。伽玛分布工作得很好，但是宽有界正态分布也同样工作得很好。
+我尝试了许多不同的型号，但找不到一个明显更好的版本。最好的改进是通过使`K`的 prior 更通用来提高性能。广泛的正态分布有所帮助。伽玛分布工作得很好，但是宽有界正态分布也同样工作得很好。
 
 ```py
 improved_growth_total_model = pm.Model("Improved GT Model")
@@ -665,58 +672,7 @@ pm.traceplot(improved_growth_total_trace);
 pm.forestplot(improved_growth_total_trace, var_names=[f"{improved_growth_total_model.name}_r", f"{improved_growth_total_model.name}_K"]); 
 ```
 
-```py
-Auto-assigning NUTS sampler...
-Initializing NUTS using jitter+adapt_diag...
-Sequential sampling (2 chains in 1 job)
-NUTS: [Improved GT Model_eps, Improved GT Model_K, Improved GT Model_r, Improved GT Model_C_0]
-Sampling chain 0, 0 divergences: 100%|██████████| 1000/1000 [01:05<00:00, 15.22it/s]
-Sampling chain 1, 0 divergences: 100%|██████████| 1000/1000 [00:53<00:00, 18.70it/s]
-The estimated number of effective samples is smaller than 200 for some parameters. 
-```
 
-![](img/5b8a4e6a3500653f91a8a6f812ea0054.png)![](img/3393260e92551cb90e0729ac391d73c7.png)
-
-```py
-comparison = pm.compare(
-    {
-      pooled_model.name: pooled_trace, 
-      total_per_country_model.name: total_per_country_trace, 
-      growth_per_country_model.name: growth_per_country_trace,
-      growth_total_model.name: growth_total_trace,
-      everything_model.name: everything_trace,
-      no_intercept_model.name: no_intercept_trace,
-      improved_growth_total_model.name: improved_growth_total_trace,
-    }, ic='LOO');
-print(comparison)
-pm.compareplot(comparison); 
-```
-
-```py
-/usr/local/lib/python3.6/dist-packages/arviz/stats/stats.py:532: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.7 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
-  "Estimated shape parameter of Pareto distribution is greater than 0.7 for "
-/usr/local/lib/python3.6/dist-packages/arviz/stats/stats.py:532: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.7 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
-  "Estimated shape parameter of Pareto distribution is greater than 0.7 for "
-/usr/local/lib/python3.6/dist-packages/arviz/stats/stats.py:532: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.7 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
-  "Estimated shape parameter of Pareto distribution is greater than 0.7 for "
-/usr/local/lib/python3.6/dist-packages/arviz/stats/stats.py:532: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.7 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
-  "Estimated shape parameter of Pareto distribution is greater than 0.7 for "
-/usr/local/lib/python3.6/dist-packages/arviz/stats/stats.py:532: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.7 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
-  "Estimated shape parameter of Pareto distribution is greater than 0.7 for "
-
-                   rank      loo    p_loo  ...      dse warning loo_scale
-Growth-Total Model    0 -13219.6  98.6516  ...        0    True       log
-Improved GT Model     1 -13232.9  101.091  ...  2.77116    True       log
-Total per country     2 -14416.5  52.1214  ...  44.5365   False       log
-Growth per country    3 -15052.1  54.3001  ...  66.2718    True       log
-Everything Model      4 -16240.9  61.6639  ...  58.6273    True       log
-No-Intercept Model    5 -16343.4   43.872  ...  58.1615    True       log
-Pooled                6 -16629.8  4.14689  ...   56.487   False       log
-
-[7 rows x 9 columns] 
-```
-
-![](img/90761aecbd73bcd41d7264b0b3d006ea.png)
 
 ## 分层贝叶斯模型
 
@@ -724,9 +680,9 @@ Pooled                6 -16629.8  4.14689  ...   56.487   False       log
 
 以前，我们分别为每个国家生成参数估计值。这可能没有意义，因为这毕竟是同一种病毒。它们在某种程度上都是有联系的。
 
-起初，我只是试图绑定感染率($r$参数),但是我想我也可以绑定 K 参数。在某种程度上，将会有相似水平的感染人群。但是我可以想象一个更复杂的模型，考虑到人口和人口分布。
+起初，我只是试图绑定感染率（`r`参数），但是我想我也可以绑定`K`参数。在某种程度上，将会有相似水平的感染人群。但是我可以想象一个更复杂的模型，考虑到人口和人口分布。
 
-总之，下面是一个模型，它假设一个国家以前的$r$和$K$估计值的均值和标准差是从一个高层次的抽象中抽取的。$r$和$K$的全球发行。
+总之，下面是一个模型，它假设一个国家以前的`r`和`K`估计值的均值和标准差是从一个高层次的抽象中抽取的。`r`和`K`的全球发行。
 
 这将有助于那些没有多少数据的国家对他们的雷亚尔和克瓦查进行更好的初步估算。他们的估计应该被限制在全球分布的某处。
 
@@ -759,14 +715,14 @@ with hierarchical_model:
     # Likelihood - Counts here, so poission or negative binomial. Causes issues. Lognormal tends to work better?
     pm.Lognormal("cases", mu=np.log(growth), sigma=eps, observed=confirmed_cases)
 
-pm.model_to_graphviz(hierarchical_model) 
+pm.model_to_graphviz(hierarchical_model)
 ```
 
 ![](img/9819d549d5b6e1fd7af19d8078d546aa.png)
 
 ```py
 for RV in hierarchical_model.basic_RVs:
-    print(RV.name, RV.logp(hierarchical_model.test_point)) 
+    print(RV.name, RV.logp(hierarchical_model.test_point))
 ```
 
 ```py
@@ -778,14 +734,14 @@ Hierarchical Model_K_mu -11.227891193848965
 Hierarchical Model_K_sigma_log__ -0.7698925914732451
 Hierarchical Model_K_log__ 246.42720418948204
 Hierarchical Model_eps_log__ -0.7698925914732455
-Hierarchical Model_cases -20863.226039690697 
+Hierarchical Model_cases -20863.226039690697
 ```
 
 ```py
 with hierarchical_model:
   hierarchical_trace = pm.sample()
 pm.traceplot(hierarchical_trace);
-pm.forestplot(hierarchical_trace, var_names=[f"{hierarchical_model.name}_r", f"{hierarchical_model.name}_K"]); 
+pm.forestplot(hierarchical_trace, var_names=[f"{hierarchical_model.name}_r", f"{hierarchical_model.name}_K"]);
 ```
 
 ```py
@@ -796,7 +752,7 @@ NUTS: [Hierarchical Model_eps, Hierarchical Model_K, Hierarchical Model_K_sigma,
 Sampling chain 0, 0 divergences: 100%|██████████| 1000/1000 [01:03<00:00, 15.87it/s]
 Sampling chain 1, 0 divergences: 100%|██████████| 1000/1000 [00:49<00:00, 20.27it/s]
 The rhat statistic is larger than 1.05 for some parameters. This indicates slight problems during sampling.
-The estimated number of effective samples is smaller than 200 for some parameters. 
+The estimated number of effective samples is smaller than 200 for some parameters.
 ```
 
 ![](img/392b94ad0a025154750892d70d747155.png)![](img/0c9cda9a819a4394be4b18c77b9cbd9c.png)
@@ -814,8 +770,10 @@ comparison = pm.compare(
       hierarchical_model.name: hierarchical_trace,
     }, ic='LOO');
 print(comparison)
-pm.compareplot(comparison); 
+pm.compareplot(comparison);
 ```
+
+
 
 ```py
 /usr/local/lib/python3.6/dist-packages/arviz/stats/stats.py:532: UserWarning: Estimated shape parameter of Pareto distribution is greater than 0.7 for one or more samples. You should consider using a more robust model, this is because importance sampling is less likely to work well if the marginal posterior and LOO posterior are very different. This is more likely to happen with a non-robust model and highly influential observations.
@@ -846,7 +804,7 @@ Pooled                7 -16629.8  4.14689  ...   56.487   False       log
 
 ![](img/1c5df7cd2f564246cd036f1a5fa17013.png)
 
-好吧，所以分数看起来也没好多少。酪这是一个很大的但是。看看后面 K 的后验概率。这些国家还没有很多样本。
+好吧，所以分数看起来也没好多少。酪这是一个很大的但是。看看后面 `K` 的后验概率。这些国家还没有很多样本。
 
 ## 使用分层模型与原始图绘制
 
@@ -969,9 +927,11 @@ with test_model_poor:
 
 右边是层次模型。现在的估计要保守得多，但关键是，误差范围要宽得多，这表明缺乏信心(这是应该的，因为这里只有 7 个观察值)。
 
-它表明突尼斯将在第 20 天(大约 2020 年 4 月 27 日)左右出现大约 1000 例病例。但可信区间(95%)大约是 500-2000。非常宽。尤其是考虑到他们已经过了 500 大关！:-)
 
-出于兴趣，突尼斯 K 的感染总数目前约为 4400 人(14/04/20)。
+
+它表明突尼斯将在第 20 天（大约 2020 年 4 月 27 日）左右出现大约 1000 例病例。但可信区间（95%）大约是 500-2000，非常宽。尤其是考虑到他们已经过了 500 大关！:-)
+
+出于兴趣，突尼斯 K 的感染总数目前约为 4400 人（14/04/20）。
 
 理想情况下，我们希望提高这些置信界限。但是我会留到以后再说。
 

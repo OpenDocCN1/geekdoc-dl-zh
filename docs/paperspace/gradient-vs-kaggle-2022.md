@@ -1,4 +1,5 @@
-# Paperspace Gradient 与 Google Kaggle:选择深度学习的最佳平台
+
+# Paperspace Gradient 与 Google Kaggle：选择深度学习的最佳平台
 
 > 原文：<https://blog.paperspace.com/gradient-vs-kaggle-2022/>
 
@@ -6,15 +7,15 @@
 
 在本指南中，我们的目标是展示每个平台的优势，并为何时使用其中一种产品提供清晰的论据。
 
-#### 图纸空间渐变笔记本
+## 图纸空间渐变笔记本
 
 [Gradient](https://gradient.run/) 是一个 MLOps 平台，旨在帮助用户扩展真实世界的机器学习应用。[渐变笔记本](https://gradient.run/notebooks)拥有一个由 [Jupyter](https://jupyter.org/) 支持的笔记本工作区，用户可以在其中执行代码单元格。笔记本对于处理和运行直接上传到工作目录的数据、上传到团队数据集卷并装载到笔记本中的数据，或者来自所提供的公共数据集之一的装载卷的数据非常有用。
 
-#### Kaggle 笔记本
+## Kaggle 笔记本
 
 [Kaggle](https://kaggle.com/) 是一个受欢迎的平台，供用户查找和发布数据集，在数据科学环境中创建和测试模型，通过社交媒体功能与其他用户协作和交流，以及参加比赛以解决数据科学挑战。用户可以在基于网络的平台上运行的 IPython 笔记本上操作，并使用 Kaggle 笔记本来执行代码和 markdown 单元格，以处理用户上传到平台的数据。Kaggle 笔记本还有一个控制台窗口，如果需要在笔记本之外运行任何命令的话。
 
-### 它们总体上有什么相似之处？
+## 它们总体上有什么相似之处？
 
 渐变笔记本和 Kaggle 笔记本共享许多功能。熟悉 Jupyter 笔记本的用户在这两种环境下都会感到舒适。
 
@@ -26,8 +27,6 @@ The Kaggle and Gradient Notebook IDEs
 
 <https://blog.paperspace.com/content/media/2022/05/exit-this.mp4>
 
-
-
 The interactive session allows you to start and stop kernels at will.
 
 这两个平台都具有访问在 Docker 容器中运行的交互式会话的功能，该容器带有预安装的软件包。这种容器化的会话运行允许用户使用期望的包启动会话。然而，在这两种 ide 中，容器的定制范围有很大的不同。我们将在下面更详细地介绍这一点。
@@ -38,7 +37,7 @@ The interactive session allows you to start and stop kernels at will.
 
 最后，每个平台都允许用户访问可定制的计算资源，如 GPU——但是 Kaggle 和 Gradient 处理 GPU 硬件分配和可用性的方式不同，Gradient 提供更多选项和更高端的硬件。我们将在下面详细讨论这些和其他的区别。
 
-* * *
+---
 
 # 对比 Kaggle 笔记本和渐变笔记本
 
@@ -59,8 +58,6 @@ Kaggle 只提供 P100 GPU，这是一种 Pascal 系列 GPU，现已有两代历�
 TPU 是谷歌开发的人工智能 ASIC，用于加速深度学习应用程序的张量计算。这主要是为了与深度学习库 TensorFlow 配合使用，软件和硬件的开发是为了优化彼此的使用。
 
 <https://blog.paperspace.com/content/media/2022/05/vid-1.mp4>
-
-
 
 Gradient's GPU selection from the Notebook create page
 
@@ -86,13 +83,13 @@ Multi-GPU machines on Gradient
 
 由于与 Jupyter 共享遗产，渐变笔记本 IDE 和 Kaggle 笔记本界面的相似性大于差异，但也有明显的差异。
 
-这两个平台都是编译 Python 或 R 代码的优秀环境，拥有完整的编辑器和控制台，并且可以通过。ipynb 文件和。py 脚本虽然它们都是健壮的编码环境，但它们的主要区别实际上与用户体验的质量有关。这些差异在于额外的特性:度量、日志和定制。
+这两个平台都是编译 Python 或 R 代码的优秀环境，拥有完整的编辑器和控制台，并且可以通过 `.ipynb` 文件和 `.py` 脚本。虽然它们都是健壮的编码环境，但它们的主要区别实际上与用户体验的质量有关。这些差异在于额外的特性：度量、日志和定制。
 
 ![](img/d2f97ee41d47a126482534b0f08fe624.png)
 
 Monitoring your GPU power draw or total memory used is easy with the Metrics tab
 
-在 Kaggle 中，很难显示代码中发生了什么。对于日志记录和获取关于实例的各种度量，这是一个双重问题。您需要设置自己的专有日志记录应用程序来记录笔记本电脑上正在执行的操作或查找错误代码，并且通常需要第三方应用程序来识别有关机器本身的指标，如内存消耗或温度。幸运的是，有了渐变，这些事情就变得简单了。只需使用任何笔记本左侧的按钮，即可访问日志记录、指标、版本历史记录等等。
+在 Kaggle 中，很难显示代码中发生了什么。对于日志记录和获取关于实例的各种度量，这是一个双重问题。您需要设置自己的专有日志记录应用程序来记录笔记本电脑上正在执行的操作或查找错误代码，并且通常需要第三方应用程序来识别关于机器本身的指标，如内存消耗或温度。幸运的是，有了渐变，这些事情就变得简单了。只需使用任何笔记本左侧的按钮，即可访问日志记录、指标、版本历史记录等等。
 
 ## 其他功能
 
@@ -106,7 +103,7 @@ Monitoring your GPU power draw or total memory used is easy with the Metrics tab
 
 ### S3 数据集
 
-对于 ML ops 平台用户来说，访问不同的存储位置和类型非常重要。在 Kaggle 上，这完全是在 Kaggle 生态系统内处理的，这是无法改变的。然而，在 Gradient 上，用户可以选择将数据存储在 Gradient Managed 上或连接到 S3 存储桶。通过一个[f](https://docs.paperspace.com/gradient/data/)T2【ew】的配置步骤，任何 Gradient 用户都可以将一个 S3 桶直接连接到他们的账户。这将允许用户设置他们自己的数据存储限制，并克服用户可能招致的超过梯度管理存储限制的任何限制或超额费用。对于任何希望使用大数据的用户来说，这是必须的。
+对于 ML ops 平台用户来说，访问不同的存储位置和类型非常重要。在 Kaggle 上，这完全是在 Kaggle 生态系统内处理的，这是无法改变的。然而，在 Gradient 上，用户可以选择将数据存储在 Gradient Managed 上或连接到 S3 存储桶。通过一个[配置步骤](https://docs.paperspace.com/gradient/data/)，任何 Gradient 用户都可以将一个 S3 桶直接连接到他们的账户。这将允许用户设置他们自己的数据存储限制，并克服用户可能招致的超过梯度管理存储限制的任何限制或超额费用。对于任何希望使用大数据的用户来说，这是必须的。
 
 ### 运行时间限制
 

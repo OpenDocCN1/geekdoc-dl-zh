@@ -1,3 +1,4 @@
+
 # 人工智能如何用简单的术语理解图像
 
 > 原文：<https://pub.towardsai.net/how-ai-understand-images-in-simple-terms-957286d3486c?source=collection_archive---------1----------------------->
@@ -57,5 +58,7 @@
 # 支持我:
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。**
+
 *   **在经济上支持我在 T21 的工作**
+
 *   **跟我来这里上 [**中**](https://whats-ai.medium.com/)**

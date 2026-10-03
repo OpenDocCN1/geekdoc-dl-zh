@@ -1,8 +1,10 @@
-# ShaRF:从现实生活中的物体上拍一张照片，然后创建一个它的 3D 模型
+
+
+# ShaRF：从现实生活中的物体上拍一张照片，然后创建一个它的 3D 模型
 
 > 原文：<https://pub.towardsai.net/sharf-take-a-picture-from-a-real-life-object-and-create-a-3d-model-of-it-c6809806b32?source=collection_archive---------2----------------------->
 
-## [计算机视觉](https://towardsai.net/p/category/computer-vision)
+## 计算机视觉
 
 ## 想象一下，拍一张物体的照片，然后以 3D 形式插入到你正在创作的电影或视频游戏中，或者插入到 3D 场景中作为插图，那该有多酷。
 
@@ -24,7 +26,7 @@
 
 想象一下，拍一张物体的照片，然后以 3D 形式插入到你正在创作的电影或视频游戏中，或者插入到 3D 场景中作为插图，那该有多酷。
 
-好吧，我不是唯一一个考虑这种类型的模型可能创造的所有可能性的人，因为谷歌的研究人员正在他们的新论文“ShaRF:来自单个视图的形状调节辐射场”中研究这个问题。
+好吧，我不是唯一一个考虑这种类型的模型可能创造的所有可能性的人，因为谷歌的研究人员正在他们的新论文“ShaRF：来自单个视图的形状调节辐射场”中研究这个问题。
 
 ![](img/aaba21b571e322d2cf5970a22d59f378.png)![](img/bc5188ca7b2debd582a80cadb543fa5e.png)
 
@@ -48,7 +50,7 @@
 
 模型[1]
 
-为了获得创建这种辐射场所需的信息，他们使用了他们所谓的形状网络，将图像的潜在代码映射到由体素组成的 3D 形状。体素就像像素一样，但是在三维空间中，并且所讨论的潜在代码基本上是图像中物体形状的所有有用信息。这种压缩的形状信息是使用由完全连接的层和随后的卷积组成的神经网络找到的，卷积是计算机视觉应用的强大架构，因为卷积具有两个主要属性:它们对于平移是不变的，并且使用图像的局部属性。
+为了获得创建这种辐射场所需的信息，他们使用了他们所谓的形状网络，将图像的潜在代码映射到由体素组成的 3D 形状。体素就像像素一样，但是在三维空间中，并且所讨论的潜在代码基本上是图像中物体形状的所有有用信息。这种压缩的形状信息是使用由完全连接的层和随后的卷积组成的神经网络找到的，卷积是计算机视觉应用的强大架构，因为卷积具有两个主要属性：它们对于平移是不变的，并且使用图像的局部属性。
 
 ![](img/c3c414c40ae487aada40bfc1cbb9f4bf.png)
 
@@ -60,20 +62,21 @@
 
 模型[1]
 
-你可能会认为我们已经完成了，但事实并非如此。这只是第一步，然后，正如我们所讨论的，我们需要这个表示的辐射场，在这里使用一个外观网络。这里，它再次使用类似的潜在代码，但是对于外观，以及作为输入的 3D 形状，使用另一个网络(这里称为 f)产生该辐射场。然后，该辐射场最终可以与相机参数信息一起使用，以产生该对象的最终渲染。
+你可能会认为我们已经完成了，但事实并非如此。这只是第一步，然后，正如我们所讨论的，我们需要这个表示的辐射场，在这里使用一个外观网络。这里，它再次使用类似的潜在代码，但是对于外观，以及作为输入的 3D 形状，使用另一个网络（这里称为 f）产生该辐射场。然后，该辐射场最终可以与相机参数信息一起使用，以产生该对象的最终渲染。
 
 当然，这只是这篇新论文的概述。我强烈推荐阅读下面链接的论文。不幸的是，代码现在还不可用，但是我联系了其中一个作者，他说将在几周内可用，所以请继续关注！
 
 如果你喜欢我的工作，并想了解最新的人工智能技术，你绝对应该在我的社交媒体频道上关注我。
 
-*   订阅我的 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。
-*   在[**LinkedIn**](https://www.linkedin.com/in/whats-ai/)**上关注我的项目，在[**上关注中型**](https://whats-ai.medium.com/) **。****
-*   **一起学习 AI，加入我们的 [**Discord 社区**](https://discord.gg/learnaitogether) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！***
+- 订阅我的 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。
+- 在 [**LinkedIn**](https://www.linkedin.com/in/whats-ai/) 上关注我的项目，在 [**Medium**](https://whats-ai.medium.com/) 上关注我。
+- 一起学习 AI，加入我们的 [**Discord 社区**](https://discord.gg/learnaitogether) ，分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！
 
-## **参考**
+## 参考
 
-**[1] Rematas，k .，Martin-Brualla，r .，和 Ferrari，v .，“ShaRF:来自单一视图的形状调节辐射场”，(2021)，[https://arxiv.org/abs/2102.08860](https://arxiv.org/abs/2102.08860)**
+[1] Rematas，k .，Martin-Brualla，r .，和 Ferrari，v .，“ShaRF：来自单一视图的形状调节辐射场”，(2021)，<https://arxiv.org/abs/2102.08860>
 
-**ShaRF 的项目网站和代码链接:[http://www.krematas.com/sharf/index.html](http://www.krematas.com/sharf/index.html)**
+ShaRF 的项目网站和代码链接：<http://www.krematas.com/sharf/index.html>
 
-**[3]米尔登霍尔等，NeRF:将场景表示为用于视图合成的神经辐射场，(2020)，[https://www.matthewtancik.com/nerf](https://www.matthewtancik.com/nerf)**
+[3] 米尔登霍尔等，NeRF：将场景表示为用于视图合成的神经辐射场，(2020)，<https://www.matthewtancik.com/nerf>
+

@@ -1,3 +1,5 @@
+
+
 # 创建一个带有自动完成功能的 omnibar
 
 > 原文：<https://www.algolia.com/blog/engineering/creating-an-omnibar-with-autocomplete/>
@@ -16,7 +18,7 @@
 
 [自己试一试！](https://codesandbox.io/s/autocomplete-actions-finished-eh7xw)
 
-## [](#configuring-autocomplete-for-use-with-react)配置与 React 一起使用的自动完成功能
+## 配置与 React 一起使用的自动完成功能
 
 在其核心，自动完成是一个普通的 JavaScript 库。让我们通过将它作为 React 组件安装在任何基于 React 的框架或站点中来使它更具可重用性。
 
@@ -26,33 +28,32 @@
 
 在新文件的顶部，从 React、React-dom 和 Autocomplete 库中导入必要的元素。
 
-```
-import React, { createElement, Fragment, useEffect, useRef } from "react";  
-import { render } from "react-dom";  
+```js
+import React, { createElement, Fragment, useEffect, useRef } from "react";
+import { render } from "react-dom";
 import { autocomplete } from "@algolia/autocomplete-js";
 ```
 
 一旦导入，我们需要导出一个新的功能性 React 组件。我们将从创建新的挂载组件的基本样板文件开始。
 
-```
-export function Autocomplete(props) {  
-  const containerRef = useRef(null);  
+```jsx
+export function Autocomplete(props) {
+  const containerRef = useRef(null);
 
-  useEffect(() => {  
-    if (!containerRef.current) {  
-      return undefined;  
+  useEffect(() => {
+    if (!containerRef.current) {
+      return undefined;
     }
 
     // Space to initialize autocomplete on the newly created container
 
-    // Destroy the search instance in cleanup  
-    return () => {  
-      search.destroy();  
-    };  
-
+    // Destroy the search instance in cleanup
+    return () => {
+      search.destroy();
+    };
   }, [props]);
 
-  return /<div ref={containerRef} //>;  
+  return <div ref={containerRef} />;
 }
 ```
 
@@ -60,7 +61,7 @@ export function Autocomplete(props) {
 
 在函数内部，是时候初始化 Autocomplete 实例了。
 
-```
+```jsx
 // Creates an Autcomplete component from the JS library
 // https://www.algolia.com/doc/ui-libraries/autocomplete/guides/using-react/
 export function Autocomplete(props) {
@@ -101,14 +102,14 @@ export function Autocomplete(props) {
 
 然后，我们可以使用任何方法来呈现这些项目。在我们的例子中，我们将使用`react-dom`的`render()`方法，并向它传递那些相同的元素。最后，我们想通过`autocomplete`方法传递我们使用组件时添加到组件中的任何附加道具。这将允许即时定制。
 
-## [](#using-the-autocomplete-component)使用`<Autocomplete />`组件
+## 使用`<Autocomplete />`组件
 
 转到`App.js`文件，我们可以导入我们的自动完成组件(以及一些默认样式)。
 
-```
+```js
 // Styles
-import "./styles.css";  
-import "@algolia/autocomplete-theme-classic";  
+import "./styles.css";
+import "@algolia/autocomplete-theme-classic";
 
 // Import algolia and autocomplete needs
 import { Autocomplete } from "./Autocomplete";
@@ -116,116 +117,55 @@ import { Autocomplete } from "./Autocomplete";
 
 现在，我们准备在页面上放置一个自动完成字段。在`App()`函数的 JSX 返回值中，我们可以将`<Autocomplete />`组件放在对 UI 有意义的任何地方。我建议放在网页正文之后。
 
-```
-export default function App() {  
-    return (  
-      <div className="App">  
-           <h1 className="text-xl">  
-             Run JS from{" "}  
-             <a href="https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocomplete-js/autocomplete/">  
-               Autocomplete  
-             </a>  
-           </h1>  
-           <p className="text-base">  
-             This demo is based on the amazing idea of{" "}  
-             <a href="https://twitter.com/frontstuff_io">Sarah Dayan</a> in her  
-             appearance on{" "}  
-             <a href="https://www.learnwithjason.dev/javascript-autocomplete">  
-               Learn with Jason  
-             </a>  
-             .  
-           </p>  
-           <p>  
-             Use the Autocomplete box below to toggle dark mode and perform other  
-             JS-driven actions on the page.  
-           </p>  
+```jsx
+export default function App() {
+  return (
+    <div className="App">
+      <h1 className="text-xl">
+        Run JS from{" "}
+        <a href="https://www.algolia.com/doc/ui-libraries/autocomplete/api-reference/autocomplete-js/autocomplete/">
+          Autocomplete
+        </a>
+      </h1>
+      <p className="text-base">
+        This demo is based on the amazing idea of{" "}
+        <a href="https://twitter.com/frontstuff_io">Sarah Dayan</a> in her
+        appearance on{" "}
+        <a href="https://www.learnwithjason.dev/javascript-autocomplete">
+          Learn with Jason
+        </a>
+        .
+      </p>
+      <p>
+        Use the Autocomplete box below to toggle dark mode and perform other
+        JS-driven actions on the page.
+      </p>
 
-            <Autocomplete />
+      <Autocomplete />
 
       {/* ... the rest of the function ... */}
-      </div>
-    )
-  }
+    </div>
+  );
+}
 ```
 
 Autocomplete 组件可以接受任何属性，只要这个属性是`autocomplete-js`库可以接受的选项。首先，让我们添加占位符文本。
 
-```
+```jsx
 <Autocomplete placeholder="Try /dark" />
 ```
 
 一个搜索字段应该出现在我们的应用程序与占位符文本集。这个字段还没有做任何事情。让我们添加一些数据来完成。
 
-## [](#adding-an-actions-source-to-the-autocomplete-component)向自动完成组件添加一个`actions`源
+## 向自动完成组件添加一个`actions`源
 
 自动完成库能够针对多个源创建自动完成功能。在我们的例子中，我们只有一个静态源，但是任何外部数据——包括 Algolia 指数——都可以用来填充这个功能。
 
 要添加一个源，我们将使用`getSources`属性并提供一个接受`query`选项的函数。该查询是用户主动输入到输入中的内容。我们可以用它来检查数据中的项目。
 
-源是 getSources 返回数组中的对象。我们需要的源的基本元素是一个`sourceId`字符串、一个用于呈现的`template`对象和一个返回数据的`getItems()`函数。现在，我们只返回一个带有标签属性的静态数组。这足以填充我们的自动完成功能。让我们也添加`openOnFocus`作为道具，当用户聚焦字段时自动列出我们的项目。
+源是`getSources`返回数组中的对象。我们需要的源的基本元素是一个`sourceId`字符串、一个用于呈现的`template`对象和一个返回数据的`getItems()`函数。现在，我们只返回一个带有标签属性的静态数组。这足以填充我们的自动完成功能。让我们也添加`openOnFocus`作为道具，当用户聚焦字段时自动列出我们的项目。
 
-```
-<Autocomplete  
-  placeholder="Try /dark"
-  openOnFocus   
-  getSources={({ query }) => [  
-    {  
-      sourceId: "actions",  
-      templates: {  
-        item({ item }) {  
-          return <h3>{item.label}</h3>  
-        }  
-      },  
-      getItems({ state }) {  
-        return [  
-          {  
-            label: "/dark"  
-          },  
-          {  
-            label: "/light"  
-          }  
-        ]  
-      }  
-    }  
-  ]}  
-/>
-```
-
-现在，我们有项目填充我们的领域，但我们不过滤项目，因为我们键入。让我们用几个辅助函数来解决这个问题。
-
-## [](#filtering-and-highlighting-autocomplete-items)过滤并突出显示自动完成的项目
-
-当使用 Algolia 索引时，我们可以使用一些辅助函数来管理过滤和突出显示，但我们没有使用 Algolia 索引。在我们的用例中，我们希望将它完全保留在浏览器中。为此，我们需要几个助手函数来适当地过滤和突出显示我们的选项。
-
-### [](#filtering-autocomplete-items-with-javascript-regexp)用 JavaScript RegExp()过滤自动完成项
-
-JavaScript 提供了基于正则表达式测试过滤数组的能力。要做到这一点，我们需要创建一个模式来测试用户可能向我们抛出的任何组合。让我们基于查询创建一个助手函数，并在 JS `.filter()`方法中使用它。
-
-在`App.js`导出之外，我们将创建新的助手函数`getQueryPattern()`。
-
-```
-function getQueryPattern(query, flags = \"i\") {  
-  const pattern = new RegExp(  
-    `(${query  
-      .trim() // Trim leading and ending whitespace 
-      .toLowerCase() // convert to lower case
-      .split(" ") // Split on spaces for multiple commands 
-      .map((token) => `^${token}`) // Map over the resulting array and create Regex_  
-      .join("|")})`, // Join those expressions with an OR | 
-    flags  
-  );
-
-  return pattern;  
-}
-
-export default function App() { /* ... */ }
-```
-
-一旦创建了 helper 函数，我们将在返回项目数组之前在`getItems()`方法中创建模式。
-
-有了保存的模式，我们可以用它来测试我们的数组。
-
-```
+```jsx
 <Autocomplete
   placeholder="Try /dark"
   openOnFocus
@@ -234,7 +174,70 @@ export default function App() { /* ... */ }
       sourceId: "actions",
       templates: {
         item({ item }) {
-          return <h3>{item.label}</h3>
+          return <h3>{item.label}</h3>;
+        }
+      },
+      getItems({ state }) {
+        return [
+          {
+            label: "/dark"
+          },
+          {
+            label: "/light"
+          }
+        ];
+      }
+    }
+  ]}
+/>
+```
+
+现在，我们有项目填充我们的领域，但我们不过滤项目，因为我们键入。让我们用几个辅助函数来解决这个问题。
+
+## 过滤并突出显示自动完成的项目
+
+当使用 Algolia 索引时，我们可以使用一些辅助函数来管理过滤和突出显示，但我们没有使用 Algolia 索引。在我们的用例中，我们希望将它完全保留在浏览器中。为此，我们需要几个助手函数来适当地过滤和突出显示我们的选项。
+
+### 用 JavaScript RegExp()过滤自动完成项
+
+JavaScript 提供了基于正则表达式测试过滤数组的能力。要做到这一点，我们需要创建一个模式来测试用户可能向我们抛出的任何组合。让我们基于查询创建一个助手函数，并在 JS `.filter()`方法中使用它。
+
+在`App.js`导出之外，我们将创建新的助手函数`getQueryPattern()`。
+
+```js
+function getQueryPattern(query, flags = "i") {
+  const pattern = new RegExp(
+    `(${query
+      .trim() // Trim leading and ending whitespace
+      .toLowerCase() // convert to lower case
+      .split(" ") // Split on spaces for multiple commands
+      .map((token) => `^${token}`) // Map over the resulting array and create Regex_
+      .join("|")})`, // Join those expressions with an OR |
+    flags
+  );
+
+  return pattern;
+}
+
+export default function App() {
+  /* ... */
+}
+```
+
+一旦创建了 helper 函数，我们将在返回项目数组之前在`getItems()`方法中创建模式。
+
+有了保存的模式，我们可以用它来测试我们的数组。
+
+```jsx
+<Autocomplete
+  placeholder="Try /dark"
+  openOnFocus
+  getSources={({ query }) => [
+    {
+      sourceId: "actions",
+      templates: {
+        item({ item }) {
+          return <h3>{item.label}</h3>;
         }
       },
       getItems({ state }) {
@@ -247,7 +250,7 @@ export default function App() { /* ... */ }
           {
             label: "/light"
           }
-        ].filter(({ label }) => pattern.test(label)) // tests the label against the pattern
+        ].filter(({ label }) => pattern.test(label)); // tests the label against the pattern
       }
     }
   ]}
@@ -256,11 +259,16 @@ export default function App() { /* ... */ }
 
 现在，当我们在字段中键入`/dark`时，只有`/dark`选项。我们没有给用户任何提示，说明为什么会这样。让我们添加一个小的突出显示功能来展示输入的字母。
 
-### [](#highlighting-the-string-being-typed-in-results)高亮显示结果中正在键入的字符串
+### 高亮显示结果中正在键入的字符串
 
 为了突出显示键入的文本，我们需要获取查询文本和我们在上一步中创建的模式，并生成一个新的字符串，在键入的文本周围添加附加的降价。
 
 在`getQueryPattern`助手函数之后，让我们创建一个新的`highlight`助手函数。
+
+
+
+
+`function highlight(text, pattern)` 是一个辅助函数，它接受要测试的文本和要检查的模式，并返回一个带有附加标记的字符串。
 
 ```
 function highlight(text, pattern) {
@@ -281,8 +289,6 @@ function highlight(text, pattern) {
     });
   }
 ```
-
-这个 helper 函数接受要测试的文本和要检查的模式，并返回一个带有附加标记的字符串。
 
 我们首先根据模式分割文本。这将给我们一个由两部分组成的数组——匹配的和不匹配的。当我们映射这个新数组时，我们可以对照模式检查文本，如果匹配，就用一段新的标记包装这个特定的项。如果没有，返回未修改的文本。
 
@@ -329,7 +335,7 @@ function highlight(text, pattern) {
 
 过滤 UI 已经完成，但是当我们选择一个项目时，什么也没有发生。让我们解决这个问题。
 
-## [](#firing-a-javascript-function-in-autocomplete-with-onselect)用`onSelect`在自动完成中触发一个 JavaScript 函数
+## 用`onSelect`在自动完成中触发一个 JavaScript 函数
 
 在`getSources`数组中的每个源可以有自己的`onSelect`方法。这个方法定义了当用户通过键盘或点击选择一个选项时的功能。
 
@@ -380,17 +386,17 @@ getSources = {({ query }) => [
 
 我们现在有功能性的行动！
 
-## [](#enhancing-the-omnibar-experience)增强全方位体验
+## 增强全方位体验
 
 有了工作动作，我们可以专注于为 omnibar 打造强大的用户体验。
 
-### [](#automatic-highlight-and-select)自动高亮并选择
+### 自动高亮并选择
 
 首先，让 Autocomplete 自动突出显示列表中的第一项。这将允许用户只需按回车键就可以选择一个动作。
 
 为了添加这个特性，我们需要向`<Autocomplete />`组件传递一个新的道具。通过给属性`defaultActiveItemId`传递一个值`"0"`，我们可以激活列表中的第一项。任何激活的项目都可以通过按回车键来选择。这带来了坚实的键盘体验。
 
-### [](#creating-a-more-robust-ui-with-a-new-component)使用新组件创建更健壮的 UI
+### 使用新组件创建更健壮的 UI
 
 让我们抽象出`template`来使用一个叫做`Action`的独立组件。我们可以在一个单独的文件中构建它，或者在`App.js`中创建它。
 
@@ -480,7 +486,7 @@ return [
 
 这看起来真的很不错。有点奇怪的是，该网站是在光模式，但光模式选项没有提供这方面的指示。让我们为我们的用户添加一些上下文。
 
-### [](#creating-an-enabled-state-with-setcontext)用`setContext`创建启用状态
+### 用`setContext`创建启用状态
 
 自动完成使我们能够访问状态。让我们用它来创建一个`enabled`状态，并在我们的动作被触发时设置这个状态。
 
@@ -548,7 +554,7 @@ function Action({ hit }) {
 
 因此，我们的 omnibar 是有状态的。这是黑暗模式的一个相对简单的例子。为了更好地构建它，您可以从应用程序的整体状态或者基于用户的本地存储中的信息来添加和设置 omnibar 的上下文。
 
-## [](#next-steps)下一步
+## 下一步
 
 在本教程中，我们构建了不仅仅是搜索的 Autocomplete，但是您也可以使用不同的源对象和它自己的一组模板来添加常规的搜索功能。您还可以扩展这些操作，以匹配应用程序具有的任何潜在操作。
 
@@ -559,5 +565,7 @@ function Action({ hit }) {
 *   用户配置文件更新
 
 我们很想看看你有什么想法。分叉[启动沙箱](https://alg.li/omnibar-starter)(或者[这个完成了一个](https://codesandbox.io/s/autocomplete-actions-finished-eh7xw))，创造一些新的东西，然后[在 Twitter](https://twitter.com/algolia) 上和我们分享。在我们的开源代码交换平台上查看相关解决方案。
+
+
 
 [![](img/7665551c18b687f25dcadc15cb213b7d.png)](https://www.algolia.com/developers/code-exchange/?page=1&refinementList%5Bproduct_features%5D%5B0%5D=Autocomplete)

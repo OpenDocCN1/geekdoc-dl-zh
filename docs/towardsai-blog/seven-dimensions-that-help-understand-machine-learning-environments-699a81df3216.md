@@ -1,3 +1,4 @@
+
 # 帮助理解机器学习环境的七个维度
 
 > 原文：<https://pub.towardsai.net/seven-dimensions-that-help-understand-machine-learning-environments-699a81df3216?source=collection_archive---------3----------------------->
@@ -14,7 +15,7 @@
 
 ### 与机器学习、人工智能和数据发展保持同步的最佳资源…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 一开始，解决机器学习问题可能会感觉势不可挡。选择什么型号？哪种架构可能工作得最好？在一个主要由试错实验驱动的过程中，这些决策的结果极其重要。真正有助于驾驭决策宇宙的一个方面是清楚地理解问题的本质。在机器学习场景中，理解问题的一个重要部分是基于理解其环境。
 

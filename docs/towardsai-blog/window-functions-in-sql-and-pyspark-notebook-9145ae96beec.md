@@ -1,4 +1,5 @@
-# SQL 和 PySpark 中的窗口函数(笔记本)
+
+# SQL 和 PySpark 中的窗口函数（笔记本）
 
 > 原文：<https://pub.towardsai.net/window-functions-in-sql-and-pyspark-notebook-9145ae96beec?source=collection_archive---------2----------------------->
 
@@ -6,13 +7,13 @@
 
 让我们深入了解窗口函数的用法以及使用它们可以执行的操作。
 
-**注**:下面的一切，我都在 Databricks 社区版中实现了。这不是一篇书面文章；把笔记本贴在这里。以此作为我前进的参考。
+**注**：下面的一切，我都在 Databricks 社区版中实现了。这不是一篇书面文章；把笔记本贴在这里。以此作为我前进的参考。
 
-**数据砖块笔记本—**
+## 数据砖块笔记本
 
 本笔记本将向您展示如何创建和查询您上传到 DBFS 的表格或数据框架。DBFS 是一个数据块文件系统，允许你在数据块内部存储查询数据。这个笔记本假设你有一个文件已经在 DBFS，你想阅读。
 
-这个笔记本是用**Python**编写的，所以默认的单元类型是 Python。但是，您可以通过使用`%LANGUAGE '语法来使用不同的语言。Python，Scala，SQL，R 都支持。
+这个笔记本是用 **Python** 编写的，所以默认的单元类型是 Python。但是，您可以通过使用 `%LANGUAGE` 语法来使用不同的语言。Python、Scala、SQL、R 都支持。
 
 ```
 # File location and type
@@ -53,11 +54,11 @@ permanent_table_name = "wage_data_csv"
 df.write.format("parquet").saveAsTable(permanent_table_name)
 ```
 
-有三种类型的窗口功能:
+有三种类型的窗口功能：
 
-1.  聚合— (AVG、最大值、最小值、总和、计数)
+1. 聚合 —（`AVG`、`MAX`、`MIN`、`SUM`、`COUNT`）
 
-**在 SQL 中—**
+### 在 SQL 中
 
 ```
 %sql
@@ -93,7 +94,7 @@ df.write.format("parquet").saveAsTable(permanent_table_name)
 -- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ```
 
-在 Pyspark —
+### 在 Pyspark 中
 
 ```
 #Pyspark
@@ -117,9 +118,9 @@ df.select("region", "education", "jobclass","wage","avg_salary","max_salary","mi
 #df.select("region", "education", "jobclass", "avg_salary").display()
 ```
 
-2.排名—(行编号，排名，密集排名，百分比排名，整体)
+2. 排名 —（`ROW_NUMBER`、`RANK`、`DENSE_RANK`、`PERCENT_RANK`、`NTILE`）
 
-在 SQL 中—
+### 在 SQL 中
 
 ```
  -- 2\. Ranking
@@ -152,7 +153,7 @@ select region, education, jobclass, wage, ntile(10) over(partition by region, ed
 -- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ```
 
-在 Pyspark —
+### 在 Pyspark 中
 
 ```
 # Ranking Functions
@@ -172,37 +173,61 @@ df.select("region", "education", "jobclass","wage","row_number","rank","dense_ra
 #df.select("region", "education", "jobclass", "avg_salary").display()
 ```
 
-3.值—(提前期、滞后期、第一个值、最后一个值、第 n 个值)
+3. 值 —（`LAG`、`LEAD`、`FIRST_VALUE`、`LAST_VALUE`、`NTH_VALUE`）
 
-在 SQL 中—
+### 在 SQL 中
 
-```
--- 3\. Value Functions
 
- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
- -- Functionalities
 
+# 3. Value Functions
+
+## Functionalities
+
+以下 SQL 示例均基于 `wage_data_csv` 数据表，且筛选条件为 `education = "1. < HS Grad"`。
+
+### `lag()` 函数
+
+```sql
 select region, education, jobclass, wage, lag(wage) over(partition by region, education, jobclass order by wage) from wage_data_csv where education = "1\. < HS Grad"
- -- Shifts entire wage column down by a value based on partition, first value is none
+```
 
+将整个 `wage` 列根据分区向下移动一个值，分区内第一个值为 `none`。
+
+### `lead()` 函数
+
+```sql
 select region, education, jobclass, wage, lead(wage) over(partition by region, education, jobclass order by wage) from wage_data_csv where education = "1\. < HS Grad"
- -- Shifts entire wage column up by a value based on partition, last value is none based on partition
+```
 
+将整个 `wage` 列根据分区向上移动一个值，分区内最后一个值为 `none`。
+
+### `FIRST_VALUE()` 函数
+
+```sql
 select region, education, jobclass, wage, FIRST_VALUE(wage) over(partition by region, education, jobclass order by wage) from wage_data_csv where education = "1\. < HS Grad"
- -- is used to retrieve first value from the column passed based on partition
+```
 
+用于根据分区从传入的列中检索第一个值。
+
+### `LAST_VALUE()` 函数
+
+```sql
 select region, education, jobclass, wage, LAST_VALUE(wage) over(partition by region, education, jobclass) from wage_data_csv where education = "1\. < HS Grad"
- -- is used to retrieve last value from the column passed based on partition
+```
 
+用于根据分区从传入的列中检索最后一个值。
+
+### `nth_value()` 函数
+
+```sql
 select region, education, jobclass, wage, nth_value(wage,2) over(partition by region, education, jobclass order by wage) from wage_data_csv where education = "1\. < HS Grad"
- -- is used to retrieve nth value from the column passed based on partition, above nth value will be none
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ```
 
-在 Pyspark —
+用于根据分区从传入的列中检索第 n 个值，上述示例中超出范围的 n 值将返回 `none`。
 
-```
+## 在 PySpark 中的实现
+
+```python
 # Analytical Window Functions
 from pyspark.sql.functions import cume_dist, lag, lead
 from pyspark.sql import Window
@@ -216,10 +241,12 @@ df = df.withColumn("lead", lead("wage").over(Window.partitionBy("region", "educa
 df.select("region", "education", "jobclass","wage","cume_dist","lag","lead").distinct().filter(df.education=="1\. < HS Grad").display()
 ```
 
+---
+
 我写这只是作为一个参考给我…..
 
 我觉得我的大脑是一本图书馆手册，里面保存了所有概念的参考资料，在某一天，如果它想检索某个概念的更多细节，它可以从手册参考资料中选择这本书，并通过查看它来检索数据。
 
-所以这就是为什么我写…
+所以这就是为什么我写..
 
 快乐学习..

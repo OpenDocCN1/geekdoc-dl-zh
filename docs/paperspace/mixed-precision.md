@@ -1,3 +1,4 @@
+
 # NVIDIA Volta 的混合精确训练
 
 > 原文：<https://blog.paperspace.com/mixed-precision/>
@@ -12,9 +13,9 @@ Tensor Core visualization. Source https://www.nvidia.com/en-us/data-center/tenso
 
 ## 半精度与单精度
 
-训练和开发深度神经网络模型的很大一部分(如果不是大部分)必须计算网络的权重、激活函数、输入和输出。当使用 GPU 加速计算时，这由 CUDA 在较低的级别进行管理和计算。CUDA 通常使用 32 位(FP32)内存存储和跟踪单精度浮点数训练中涉及的所有变量。使用 FP32 意味着执行算术计算的精度更高，但也意味着需要更多的内存来存储所有这些变量。相比之下，半精度浮点数仅使用 16 位(FP16)存储，因此比 FP32 使用更少内存。缺点是精度和 FP32 不一样。这意味着在训练网络时，您可能会得到不精确的权重更新、梯度下溢、缩减上溢。
+训练和开发深度神经网络模型的很大一部分(如果不是大部分)必须计算网络的权重、激活函数、输入和输出。当使用 GPU 加速计算时，这由 CUDA 在较低的级别进行管理和计算。CUDA 通常使用 32 位(`FP32`)内存存储和跟踪单精度浮点数训练中涉及的所有变量。使用 `FP32` 意味着执行算术计算的精度更高，但也意味着需要更多的内存来存储所有这些变量。相比之下，半精度浮点数仅使用 16 位(`FP16`)存储，因此比 `FP32` 使用更少内存。缺点是精度和 `FP32` 不一样。这意味着在训练网络时，您可能会得到不精确的权重更新、梯度下溢、缩减上溢。
 
-那么，我们如何利用 Volta 的架构优势和使用 16 位浮点数的能力，加快训练速度，但又不损失精度呢？答案与 [**混合精密训练**](https://devblogs.nvidia.com/mixed-precision-training-deep-neural-networks/) **有关。**混合精度训练是使用 FP16 和 FP32 的组合来执行一些计算和操作的一种方式。例如，张量核可以将多个半精度矩阵累加成一个单精度矩阵。使用混合 precision 和 Volta，网络可以:
+那么，我们如何利用 Volta 的架构优势和使用 16 位浮点数的能力，加快训练速度，但又不损失精度呢？答案与 [**混合精密训练**](https://devblogs.nvidia.com/mixed-precision-training-deep-neural-networks/) **有关。**混合精度训练是使用 `FP16` 和 `FP32` 的组合来执行一些计算和操作的一种方式。例如，张量核可以将多个半精度矩阵累加成一个单精度矩阵。使用混合 precision 和 Volta，网络可以：
 
 *   比使用单精度快 2-4 倍
 *   将网络规模减半
@@ -22,17 +23,17 @@ Tensor Core visualization. Source https://www.nvidia.com/en-us/data-center/tenso
 
 ## 在 Pytorch 中使用混合精度训练
 
-正如[NVIDIA 官方文档](https://docs.nvidia.com/deeplearning/sdk/mixed-precision-training/index.html)中所述，在 Pytorch 中使用混合精度仅涉及将必要的变量和模型转换成一半:
+正如[NVIDIA 官方文档](https://docs.nvidia.com/deeplearning/sdk/mixed-precision-training/index.html)中所述，在 Pytorch 中使用混合精度仅涉及将必要的变量和模型转换成一半：
 
 ```py
 model = model.cuda().half()
 input = input.cuda().half() 
 ```
 
-请记住，这种选角只在训练循环的某些部分进行。在最好的情况下，您将有一个 FP16 模型和最终重量，但是训练和计算将使用 FP32 和 FP16 的混合来完成。为了深入解释如何在 Pytorch 中使用 FP16， [Sylvain Gugger](https://sgugger.github.io/) 写了一篇精彩的介绍，你可以在这里找到[。](http://forums.fast.ai/t/mixed-precision-training/20720)
+请记住，这种选角只在训练循环的某些部分进行。在最好的情况下，您将有一个 `FP16` 模型和最终重量，但是训练和计算将使用 `FP32` 和 `FP16` 的混合来完成。为了深入解释如何在 Pytorch 中使用 `FP16`， [Sylvain Gugger](https://sgugger.github.io/) 写了一篇精彩的介绍，你可以在这里找到[。](http://forums.fast.ai/t/mixed-precision-training/20720)
 
 ## 参考
 
-*   [1]CUDA 9 中的编程张量核-[https://dev blogs . NVIDIA . com/Programming-Tensor-Cores-CUDA-9/](https://devblogs.nvidia.com/programming-tensor-cores-cuda-9/)
-*   [2]英伟达 GPU 技术大会-[http://on-demand.gputechconf.com/gtc/2018/video/S81012/](http://on-demand.gputechconf.com/gtc/2018/video/S81012/)
-*   [3] Fast.ai:混合精度训练岗位-[http://forums.fast.ai/t/mixed-precision-training/20720](http://forums.fast.ai/t/mixed-precision-training/20720)
+*   [1] CUDA 9 中的编程张量核 - [https://devblogs.nvidia.com/programming-tensor-cores-cuda-9/](https://devblogs.nvidia.com/programming-tensor-cores-cuda-9/)
+*   [2] 英伟达 GPU 技术大会 - [http://on-demand.gputechconf.com/gtc/2018/video/S81012/](http://on-demand.gputechconf.com/gtc/2018/video/S81012/)
+*   [3] Fast.ai：混合精度训练岗位 - [http://forums.fast.ai/t/mixed-precision-training/20720](http://forums.fast.ai/t/mixed-precision-training/20720)

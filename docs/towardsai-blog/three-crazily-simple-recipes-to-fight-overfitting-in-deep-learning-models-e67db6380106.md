@@ -1,22 +1,23 @@
+
 # 三个疯狂简单的方法来对抗深度学习模型中的过度拟合
 
 > 原文：<https://pub.towardsai.net/three-crazily-simple-recipes-to-fight-overfitting-in-deep-learning-models-e67db6380106?source=collection_archive---------0----------------------->
 
 ## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
 
-## 这三个基本思想应该在任何机器学习建模实验中落实到位。
+这三个基本思想应该在任何机器学习建模实验中落实到位。
 
 ![](img/19a87d2bafaa14df44ae152ae8c2bf29.png)
 
-来源:[https://towards data science . com/over fitting-vs-under fitting-DDC 80 C2 fc 00d](https://towardsdatascience.com/overfitting-vs-underfitting-ddc80c2fc00d)
+来源：[https://towardsdatascience.com/overfitting-vs-underfitting-ddc80c2fc00d](https://towardsdatascience.com/overfitting-vs-underfitting-ddc80c2fc00d)
 
-> 我最近创办了一份专注于人工智能的教育时事通讯，已经有超过 80，000 名订户。《序列》是一份无废话(意思是没有炒作，没有新闻等)的 ML 导向时事通讯，需要 5 分钟阅读。目标是让你与机器学习项目、研究论文和概念保持同步。请通过订阅以下内容来尝试一下:
+> 我最近创办了一份专注于人工智能的教育时事通讯，已经有超过 80，000 名订户。《序列》是一份无废话（意思是没有炒作，没有新闻等）的 ML 导向时事通讯，需要 5 分钟阅读。目标是让你与机器学习项目、研究论文和概念保持同步。请通过订阅以下内容来尝试一下：
 
 [](https://thesequence.substack.com/) [## 序列
 
 ### 订阅人工智能世界中最相关的项目和研究论文。受到 85，000 多人的信任…
 
-thesequence.substack.com](https://thesequence.substack.com/) 
+thesequence.substack.com](https://thesequence.substack.com/)
 
 过度拟合被认为是现代深度学习应用中最大的挑战之一。从概念上讲，当模型生成的假设过于适合特定数据集的数据，从而无法适应新数据集时，就会发生过度拟合。理解过度拟合的一个有用的类比是将其视为模型中的幻觉。本质上，当一个模型从一个数据集推断出不正确的假设时，它会产生幻觉/过度拟合。在机器学习的早期，已经有很多关于过度拟合的文章，所以我不会假设有任何聪明的方法来解释它。然而，我想利用这篇文章提出三种实用的方法来思考深度学习模型中的过度拟合。
 
@@ -44,7 +45,7 @@ thesequence.substack.com](https://thesequence.substack.com/)
 
 ![](img/85f793071939394e236ccbcf3ca75ab7.png)
 
-来源:[https://www . kdnugges . com/2016/08/bias-variance-trade off-overview . html](https://www.kdnuggets.com/2016/08/bias-variance-tradeoff-overview.html)
+来源：[https://www.kdnuggets.com/2016/08/bias-variance-tradeoff-overview.html](https://www.kdnuggets.com/2016/08/bias-variance-tradeoff-overview.html)
 
 偏差和方差与过度拟合有什么关系？简而言之，概括的艺术可以通过减少模型的偏差而不增加其方差来总结。深度学习模型中的一个良好实践是定期将产生的假设与测试数据集进行比较，并评估结果。如果假设继续输出相同的错误，那么我们有一个大的偏差问题，我们需要调整或替换算法。相反，如果错误没有明确的模式，问题就在于方差，我们需要更多的数据。
 

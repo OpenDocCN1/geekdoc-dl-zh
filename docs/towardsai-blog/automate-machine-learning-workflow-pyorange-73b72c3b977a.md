@@ -1,4 +1,5 @@
-# 自动化机器学习工作流程— Pyorange
+
+# 自动化机器学习工作流程 — Pyorange
 
 > 原文：<https://pub.towardsai.net/automate-machine-learning-workflow-pyorange-73b72c3b977a?source=collection_archive---------2----------------------->
 
@@ -43,7 +44,8 @@ print(importdata.details)
 附件 1:基于上述代码片段的溢油数据集信息
 
 **第四步:**从 OpenML 导入的数据集是 Bunch 对象格式。因此，我们将把它转换成 Pandas dataframe，因为它具有丰富的功能，可以轻松地探索、清理、转换和可视化数据。
-让我们把所有的自变量数据点转换成一个数据框架“rawdata ”,把目标数据转换成“rawtarget”
+
+让我们把所有的自变量数据点转换成一个数据框架“rawdata”,把目标数据转换成“rawtarget”
 
 ```
 rawdata = pd.DataFrame(data=importdata.data, columns=importdata.feature_names) rawtarget = pd.DataFrame(data=importdata.target, columns=importdata.target_names)

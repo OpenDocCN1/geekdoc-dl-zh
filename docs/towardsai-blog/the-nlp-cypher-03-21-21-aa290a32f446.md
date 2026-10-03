@@ -1,4 +1,5 @@
-# NLP 密码| 03.21.21
+
+# NLP 密码 | 03.21.21
 
 > 原文：<https://pub.towardsai.net/the-nlp-cypher-03-21-21-aa290a32f446?source=collection_archive---------2----------------------->
 
@@ -10,7 +11,7 @@
 
 ## 芦苇场
 
-嘿，欢迎回来！让我们从一个非常狡猾的甘的清晰的声波梦开始时事通讯😵🍄。但是等等，那到底是什么？想要直接体验，请观看下面的视频。TL；DR:一个聪明的 dev 训练了一个 GAN 来产生与音乐同步转换的迷幻艺术。这不是 NLP 相关的，但嘿，仍然很酷！这是库，它运行在 TF-v1 上，现在去取一个 wav 文件，放一些平克·弗洛伊德的音乐:
+嘿，欢迎回来！让我们从一个非常狡猾的甘的清晰的声波梦开始时事通讯😵🍄。但是等等，那到底是什么？想要直接体验，请观看下面的视频。TL；DR:一个聪明的 dev 训练了一个 `GAN` 来产生与音乐同步转换的迷幻艺术。这不是 NLP 相关的，但嘿，仍然很酷！这是库，它运行在 `TF-v1` 上，现在去取一个 `wav` 文件，放一些平克·弗洛伊德的音乐：
 
 🍄
 
@@ -36,20 +37,27 @@ colab.research.google.com](https://colab.research.google.com/drive/1Y5i50xSFIuN3
 pip install tf-transformers
 ```
 
-就在你以为已经看完了的时候，一个库出现了，它增强了 TensorFlow v2 在 NLP 方面的能力。作者做出了令人印象深刻的声明，以下是其中的亮点(来自他们的回购):
+就在你以为已经看完了的时候，一个库出现了，它增强了 `TensorFlow v2` 在 NLP 方面的能力。作者做出了令人印象深刻的声明，以下是其中的亮点(来自他们的回购):
 
-*   使用张量流 2 的快速自回归解码。大部分实验比 PyTorch 快(V100 GPU)。比现有的基于 TF 的库快 80%(相对差异)参考[基准代码](https://github.com/legacyai/tf-transformers/blob/main/tests/notebooks/benchmarks)。
-*   完整的 TFlite 支持 BERT、RoBERTA、T5、Albert 和 mt5，支持除文本生成之外的所有下游任务。
-*   更快的句子片段对齐(不再有 LCS 开销)。
-*   GPT2 等仅支持编码器的型号的可变批量文本生成。
-*   不再有为 TFRecords 编写长代码的麻烦。简约而简单。
-*   对自动批处理 tf.data.dataset 或 tf.ragged 张量的现成支持。
-*   使用 model.compile2 将字典输出直接传递给`tf.keras.Model.fit`内部的损失函数。参考[例句](https://github.com/legacyai/tf-transformers/blob/main/src/tf_transformers/notebooks/tutorials)或[博客](https://legacyai-org.medium.com/tf-transformers-f7722536ba61)。
+*   使用张量流 2 的快速自回归解码。大部分实验比 `PyTorch` 快(`V100 GPU`)。比现有的基于 `TF` 的库快 80%(相对差异)参考[基准代码](https://github.com/legacyai/tf-transformers/blob/main/tests/notebooks/benchmarks)。
+
+*   完整的 `TFlite` 支持 `BERT`、`RoBERTA`、`T5`、`Albert` 和 `mt5`，支持除文本生成之外的所有下游任务。
+
+*   更快的句子片段对齐(不再有 `LCS` 开销)。
+
+*   `GPT2` 等仅支持编码器的型号的可变批量文本生成。
+
+*   不再有为 `TFRecords` 编写长代码的麻烦。简约而简单。
+
+*   对自动批处理 `tf.data.dataset` 或 `tf.ragged` 张量的现成支持。
+
+*   使用 `model.compile2` 将字典输出直接传递给`tf.keras.Model.fit`内部的损失函数。参考[例句](https://github.com/legacyai/tf-transformers/blob/main/src/tf_transformers/notebooks/tutorials)或[博客](https://legacyai-org.medium.com/tf-transformers-f7722536ba61)。
+
 *   多个掩码模式，如因果、用户定义、通过改变一个参数的前缀。参考[示例](https://github.com/legacyai/tf-transformers/blob/main/src/tf_transformers/notebooks/tutorials)或[博客](https://legacyai-org.medium.com/tf-transformers-f7722536ba61)。
 
-**型号支持**:阿尔伯特、伯特、罗伯塔、GPT-2、MT5、伊莱克特拉、T5。
+**型号支持**：`阿尔伯特`、`伯特`、`罗伯塔`、`GPT-2`、`MT5`、`伊莱克特拉`、`T5`。
 
-他们甚至包括代码从拥抱脸切换到他们的图书馆:真人快打🥶…
+他们甚至包括代码从拥抱脸切换到他们的图书馆：真人快打🥶…
 
  [## 传统/TF-变压器
 
@@ -67,13 +75,15 @@ github.com](https://github.com/legacyai/tf-transformers)
 
 # C4: 800GB 的英文文本被释放到野外
 
-谷歌的 C4 数据集已经被完全隔离。他们从未提供下载选项，我们只能复制它。然而 AllenNLP 来了，他们带来了收据。
+谷歌的 `C4` 数据集已经被完全隔离。他们从未提供下载选项，我们只能复制它。然而 `AllenNLP` 来了，他们带来了收据。
 
 它们有 3 种变体:
 
-*   `en`:TFDS 格式 800GB，JSON 格式 300GB
-*   `en.noclean`:TFDS 格式 6.3TB，JSON 格式 2.3TB
-*   `realnewslike`:TFDS 格式 38GB，JSON 格式 15GB
+*   `en`：`TFDS` 格式 800GB，`JSON` 格式 300GB
+
+*   `en.noclean`：`TFDS` 格式 6.3TB，`JSON` 格式 2.3TB
+
+*   `realnewslike`：`TFDS` 格式 38GB，`JSON` 格式 15GB
 
 [](https://github.com/allenai/allennlp/discussions/5056) [## 下载 C4 数据集！讨论#5056 allenai/allennlp
 
@@ -85,9 +95,9 @@ github.com](https://github.com/allenai/allennlp/discussions/5056)
 
 多语种剪辑怎么样？
 
-101 源语言使用多语言 BERT(精华或基础)怎么样？
+101 源语言使用多语言 `BERT`(精华或基础)怎么样？
 
-这个库提供了这一点，并包括一个直观的 Colab 来测试推理。🔥🔥
+这个库提供了这一点，并包括一个直观的 `Colab` 来测试推理。🔥🔥
 
 如果您想添加一种目前不支持的语言，请随时联系作者。这是伟大的工作。
 
@@ -99,15 +109,20 @@ github.com](https://github.com/FreddeFrallan/Multilingual-CLIP)
 
 # Almond V.2 斯坦福的开源语音助手
 
-想帮忙开发一个开源的语音助手？杏仁在这里:
+想帮忙开发一个开源的语音助手？杏仁在这里：
 
-**特色**:
+**特色**：
 
 *   音乐
+
 *   家庭助理(物联网)
+
 *   天气
+
 *   笑话
+
 *   当地餐馆
+
 *   关于助手本身的常见问题
 
 [](https://community.almond.stanford.edu/t/call-for-testing-almond-2-0-alpha/412) [## 呼吁测试:杏仁 2.0 阿尔法
@@ -118,7 +133,7 @@ community.almond.stanford.edu](https://community.almond.stanford.edu/t/call-for-
 
 # A100s 富矿
 
-谷歌云平台更新，如果你想疯狂使用分布式计算，你现在可以在一个 A2 实例上得到 16 个 A100s。这是严重的马力，如果你想知道 GCP 的计算上限是什么样的，这就是它。
+谷歌云平台更新，如果你想疯狂使用分布式计算，你现在可以在一个 `A2` 实例上得到 16 个 `A100s`。这是严重的马力，如果你想知道 `GCP` 的计算上限是什么样的，这就是它。
 
 ![](img/6ee2c997d7527a127e48785bc1f4f12c.png)[](https://cloud.google.com/blog/products/compute/a2-vms-with-nvidia-a100-gpus-are-ga) [## 采用 NVIDIA A100 GPUs 的 A2 虚拟机正式发布|谷歌云博客
 
@@ -128,7 +143,7 @@ cloud.google.com](https://cloud.google.com/blog/products/compute/a2-vms-with-nvi
 
 # 开始使用 Rust
 
-它像 Python，但速度很快😁。如果你想知道 Rust 的当前状态，可以看看 Stack Overflow 博客👇。它强调了小而专注的 Rust 社区如何继续显示出它的力量，并提供了教程链接。
+它像 `Python`，但速度很快😁。如果你想知道 `Rust` 的当前状态，可以看看 `Stack Overflow` 博客👇。它强调了小而专注的 `Rust` 社区如何继续显示出它的力量，并提供了教程链接。
 
 ![](img/48a6ca8b3f0b34d1fc9254d6d6f71bc2.png)[](https://stackoverflow.blog/2021/03/15/getting-started-with-rust/) [## 开始使用...Rust - Stack 溢出博客
 
@@ -138,7 +153,7 @@ stackoverflow.blog](https://stackoverflow.blog/2021/03/15/getting-started-with-r
 
 # 张量流和量子:一年后的窥镜
 
-此处提供了 Quantum TF 库的概述:
+此处提供了 `Quantum TF` 库的概述：
 
 [](https://github.com/tensorflow/quantum) [## 张量流/量子
 
@@ -170,7 +185,7 @@ github.com](https://github.com/huggingface/transformers/releases)
 
 # AresDB——GPU 驱动的实时存储和查询引擎(GoLang)
 
-来自优步工程小组，这是 AresDB 的源代码。您可以连接 GPU 进行超低延迟的数据库查询。
+来自优步工程小组，这是 `AresDB` 的源代码。您可以连接 `GPU` 进行超低延迟的数据库查询。
 
 [](https://github.com/uber/aresdb) [## 优步/aresdb
 
@@ -178,7 +193,7 @@ github.com](https://github.com/huggingface/transformers/releases)
 
 github.com](https://github.com/uber/aresdb) 
 
-原始发布博客:
+原始发布博客：
 
 [](https://eng.uber.com/aresdb/) [## 介绍 AresDB:优步的 GPU 驱动的开源实时分析引擎
 
@@ -188,7 +203,7 @@ eng.uber.com](https://eng.uber.com/aresdb/)
 
 # 言语大脑
 
-一个很棒的新语音库，在 HF repo 上有几个预训练的模型。它支持的任务:说话人识别，语音识别和语音二进制化。它在 PyTorch 上运行。
+一个很棒的新语音库，在 `HF repo` 上有几个预训练的模型。它支持的任务：说话人识别，语音识别和语音二进制化。它在 `PyTorch` 上运行。
 
 [](https://speechbrain.github.io/) [## Speech brain:py torch 语音工具包
 
@@ -198,7 +213,7 @@ speechbrain.github.io](https://speechbrain.github.io/)
 
 # 用于存储和检索 ML 模型的 MongoDB
 
-带代码的教程:
+带代码的教程：
 
 [](https://pythonsimplified.com/how-to-use-mongodb-to-store-and-retrieve-ml-models/) [## 如何使用 MongoDB 存储和检索 ML 模型— Python 简化版
 
@@ -250,7 +265,7 @@ github.com](https://github.com/jitinkrishnan/Multilingual-ZeroShot-SlotFilling)
 
 ## BERT rl:BERT 的归纳关系预测
 
-> 使用 BERT 完成知识库的完善。
+> 使用 `BERT` 完成知识库的完善。
 
 [](https://github.com/zhw12/BERTRL) [## zhw12/BERTRL
 
@@ -286,38 +301,42 @@ github.com](https://github.com/TalSchuster/VitaminC)
 
 > 实体约束的插入转换器，一种帮助改进内容生成的精细控制的语言模型，即一种处理实体约束的方法。
 
-[](https://github.com/LARC-CMU-SMU/Enconter) [## LARC-CMU-SMU/恩孔特
 
-### 实施 2021 EACL 造纸编码中心。通过在…上创建帐户，为 LARC-CMU-SMU/encenter 的发展做出贡献
 
-github.com](https://github.com/LARC-CMU-SMU/Enconter) 
+# LARC-CMU-SMU/Enconter
 
-[**连接论文**](https://www.connectedpapers.com/main/74fcb7f7fbc54b6211c99a0c2c2d74f8ec34cb12/arxiv) **📈**
+## 简介
 
-# 本周数据集:帕拉卡
+本仓库实现了 2021 年 EACL 论文《Enconter》中的编码中心（Encoding Center）。欢迎通过创建账户等方式为 `LARC-CMU-SMU/enconter` 的发展做出贡献。
+
+- 仓库地址：`https://github.com/LARC-CMU-SMU/Enconter`
+- 相关论文：[连接论文](https://www.connectedpapers.com/main/74fcb7f7fbc54b6211c99a0c2c2d74f8ec34cb12/arxiv) 📈
+
+---
+
+# 本周数据集：ParaQA
 
 ## 这是什么？
 
 针对单回合对话的带有复述响应的问答数据集。
 
-数据集包含 5，000 个问答对，每个问题最少两个，最多八个不同的转述回答。
+数据集包含 5,000 个问答对，每个问题最少两个，最多八个不同的转述回答。
 
-## 样品
+## 样例
 
-![](img/51131a3c7452b0e2304cb13f4fec764d.png)
+![样例图片](img/51131a3c7452b0e2304cb13f4fec764d.png)
 
-## 它在哪里？
+## 数据来源
 
-[](https://github.com/barshana-banerjee/ParaQA) [## 巴尔沙纳-班纳吉/帕拉卡
+- 仓库地址：`https://github.com/barshana-banerjee/ParaQA`
+- 该数据集是使用半自动框架创建的，该框架使用……
 
-### 该数据集是使用半自动框架创建的，该框架使用…
-
-github.com](https://github.com/barshana-banerjee/ParaQA) 
+---
 
 > 每周日，我们都会对来自世界各地研究人员的 NLP 新闻和代码进行一次每周综述。
-> 
-> 如需完整报道，请关注我们的 Twitter: [@Quantum_Stat](http://twitter.com/Quantum_Stat)
+>
+> 如需完整报道，请关注我们的 Twitter：[@Quantum_Stat](http://twitter.com/Quantum_Stat)
 
-![](img/605d15bdf547bb10223a0601abc84af6.png)
+![量子统计](img/605d15bdf547bb10223a0601abc84af6.png)
 
 [量子统计](https://quantumstat.com/)

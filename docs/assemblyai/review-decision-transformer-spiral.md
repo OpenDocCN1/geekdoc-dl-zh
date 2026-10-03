@@ -1,8 +1,9 @@
+
 # 审查-决策转换器和螺旋
 
 > 原文：<https://www.assemblyai.com/blog/review-decision-transformer-spiral/>
 
-本周深度学习的论文点评有 *[决策变压器:通过序列建模的强化学习](https://arxiv.org/pdf/2106.01345.pdf)* 和*[螺旋:用于语音预训练的自监督扰动不变表征学习](https://arxiv.org/pdf/2201.10207.pdf)*
+本周深度学习的论文点评有 *[决策变压器:通过序列建模的强化学习](https://arxiv.org/pdf/2106.01345.pdf)* 和 *[螺旋:用于语音预训练的自监督扰动不变表征学习](https://arxiv.org/pdf/2201.10207.pdf)*
 
 ## 决策转换器:通过序列建模的强化学习
 
@@ -28,7 +29,7 @@ DT 学习的策略通常优于用来生成离线数据的策略，因为它能�
 
 ### 这篇论文有什么令人兴奋的地方
 
-[SPIRAL](https://arxiv.org/pdf/2201.10207.pdf) ，从 [BYOL](https://arxiv.org/pdf/2006.07733.pdf) 中汲取灵感，提供了一种替代的 [ASR](https://www.assemblyai.com/blog/what-is-asr/) 语音预训练方法，声称与 wav2vec2 相比，基础模型的训练成本降低了 80%，大型模型降低了 65%。
+[SPIRAL](https://arxiv.org/pdf/2201.10207.pdf)，从 [BYOL](https://arxiv.org/pdf/2006.07733.pdf) 中汲取灵感，提供了一种替代的 [ASR](https://www.assemblyai.com/blog/what-is-asr/) 语音预训练方法，声称与 wav2vec2 相比，基础模型的训练成本降低了 80%，大型模型降低了 65%。
 
 ![](img/8172442466d43db0c10ed165db4165af.png)
 

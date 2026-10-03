@@ -1,12 +1,11 @@
+
 # 通过众包产生社会影响
 
 > 原文：<https://pub.towardsai.net/technology-6e344eabaf51?source=collection_archive---------2----------------------->
 
-## [技术](https://towardsai.net/p/category/technology)
+## 技术
 
-## **tolo ka 等众包平台最初是为人工智能模型设计的，如何用于社会公益**
-
-![](img/4f64e6edc163653fc17e460d5961ad72.png)
+## Toloka 等众包平台最初是为人工智能模型设计的，如何用于社会公益
 
 图片由来自 [Pixabay](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=4529717) 的 [Bob Dmyt](https://pixabay.com/users/bob_dmyt-8820017/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=4529717) 提供
 
@@ -20,15 +19,11 @@
 
 [Toloka](https://toloka.ai/) ，最大的众包平台之一，用于环保项目。让我们看一个垃圾溢出问题的例子。不幸的是，在许多城市和公共户外区域，溢出的垃圾是一个常见的眼中钉。
 
-![](img/905ab4b2d53a3ee8f3e367e6be95898d.png)
-
 来自 [Pixabay](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=2729608) 的 [RitaE](https://pixabay.com/users/ritae-19628/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=2729608) 的图像
 
 对于城市和市政会来说，检测垃圾箱何时需要清空通常是一个后勤挑战。结果，其中一些总是人满为患，而另一些却没有真正的需求。
 
 在一些城市，这个问题已经通过 Toloka 和一个所谓的*‘空间众包’*或实地数据收集项目得到了解决。人群工作者被要求参观附近的垃圾场，提交它的照片，并回答一些关于周围环境的附加问题。作为补偿，他们会因为完成这项任务而获得一笔小额奖金。
-
-![](img/f93a9512b70bdfbdb0a7ecc34bac1e72.png)
 
 罗曼·盖夫摄
 
@@ -44,13 +39,9 @@ Toloka 使用 GPS 监控来检测该人是否真的访问过该网站，然后�
 
 让我们来看看这是如何工作的。你能在下面的照片里看到一个人吗？
 
-![](img/45b86e748473aef5f82a30d3f3f5bd19.png)
-
 你能在这张照片里看到一个人吗？—图像由 Roman Gaev 提供
 
 如果你对这个问题的回答是肯定的，你就对了。照片里有一个人。
-
-![](img/c5f7c8588fe274c490539e0c89b9cb9d.png)
 
 图像由 Roman Gaev 提供
 

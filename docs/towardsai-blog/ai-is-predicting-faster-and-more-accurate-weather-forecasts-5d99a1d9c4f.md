@@ -1,3 +1,4 @@
+
 # 人工智能正在预测更快、更准确的天气预报
 
 > 原文：<https://pub.towardsai.net/ai-is-predicting-faster-and-more-accurate-weather-forecasts-5d99a1d9c4f?source=collection_archive---------2----------------------->
@@ -61,12 +62,17 @@
 如果你喜欢我的工作并想支持我，我会非常感谢你在我的社交媒体频道上关注我:
 
 *   支持我的最好方式就是跟随我上[](https://medium.com/@whats_ai)**。**
+
 *   **订阅我 [**YouTube 频道**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg) 。**
+
 *   **在[**LinkedIn**](https://www.linkedin.com/in/whats-ai/)**上关注我的项目。****
+
 *   **一起学习 AI，加入我们的 [**Discord 社区**](https://discord.gg/learnaitogether) ，*分享你的项目、论文、最佳课程，寻找 Kaggle 队友，等等！***
 
 ## **参考**
 
 > **论文包括:J. A. Weyn，D. R. Durran 和 R. Caruana，“使用立方体球体上的深度卷积神经网络改进数据驱动的全球天气预测**”,《地球系统建模进展杂志》，第 12 卷，第 9 期，2020 年 9 月，ISSN:1942–2466 . doi:10.1029/2020 ms 002109。【在线】。可用:[http://dx.doi.org/10.1029/2020MS002109](http://dx.doi.org/10.1029/2020MS002109)。
+
 > **代号**:[https://github.com/jweyn/DLWP-CS](https://github.com/jweyn/DLWP-CS)
+
 > **CNN 解说视频**:[https://youtu.be/YUyec4eCEiY](https://youtu.be/YUyec4eCEiY)****

@@ -1,12 +1,13 @@
+
 # 商业智能分析师应该学习编码吗？
 
 > 原文：<https://web.archive.org/web/20221129033335/https://www.datacamp.com/blog/should-bi-analysts-learn-to-code>
 
-每天，我们都会产生难以想象的大量数据。根据 Statista 的数据，2020 年全球产生的数据总量已达到 64.2 zetta bytes(1 zetta byte = 10 亿 TB)，在未来五年内，预计将增长到 180 zettabytes 以上。
+每天，我们都会产生难以想象的大量数据。根据 Statista 的数据，2020 年全球产生的数据总量已达到 64.2 zetta bytes（1 zetta byte = 10 亿 TB），在未来五年内，预计将增长到 180 zettabytes 以上。
 
 随着数据量的激增，数据科学和商业智能在帮助组织理解这些数据方面发挥着关键作用。
 
-数据科学家的工具箱主要围绕基于编码的工具，如 Python、R、命令行工具等，而商业智能分析师则利用复杂的基于 GUI 的工具，如 Tableau 或 Power BI。
+数据科学家的工具箱主要围绕基于编码的工具，如 `Python`、`R`、命令行工具等，而商业智能分析师则利用复杂的基于 GUI 的工具，如 `Tableau` 或 `Power BI`。
 
 在这种情况下，商业智能分析师在推动任何组织的洞察层方面发挥着重要作用。这就是为什么商业智能角色的需求越来越大。例如，在美国，商业智能分析师的平均年薪是 84019 美元。
 
@@ -30,13 +31,13 @@
 
 ## 现代商业智能分析师的崛起
 
-在过去的二十年里， [](https://web.archive.org/web/20221212135819/https://www.coursera.org/articles/business-intelligence-analysts-what-they-are-and-how-to-become-one) 商业智能分析师的角色发生了巨大的变化。大数据的兴起和不断增长的数据量导致对复杂的 BI 平台和工具的需求不断增加，以帮助分析师理解他们公司的数据。
+在过去的二十年里，商业智能分析师的角色发生了巨大的变化。大数据的兴起和不断增长的数据量导致对复杂的 BI 平台和工具的需求不断增加，以帮助分析师理解他们公司的数据。
 
-在 90 年代末和 21 世纪初，分析师使用 Excel、SQL 或基本的 BI 工具来分析和可视化他们组织的数据。然而，随着像 [Power BI](https://web.archive.org/web/20221212135819/https://www.datacamp.com/learn/power-bi) 、 [Tableau](https://web.archive.org/web/20221212135819/https://www.datacamp.com/learn/tableau) 和 Qlik 这样的工具的发布，现代分析师被期望在日常工作中掌握各种工具。
+在 90 年代末和 21 世纪初，分析师使用 `Excel`、`SQL` 或基本的 BI 工具来分析和可视化他们组织的数据。然而，随着像 [Power BI](https://web.archive.org/web/20221212135819/https://www.datacamp.com/learn/power-bi) 、 [Tableau](https://web.archive.org/web/20221212135819/https://www.datacamp.com/learn/tableau) 和 `Qlik` 这样的工具的发布，现代分析师被期望在日常工作中掌握各种工具。
 
 除了特定工具的技术专长，现代分析师还被期望成为广泛领域的专家。这意味着拥有强大的项目管理技能、领域知识、讲故事和沟通技巧，是当今现代分析师的赌注。
 
-考虑到这一点，是时候重新考虑开始时提出的主要问题了:商业智能分析师应该学习编码吗？答案是肯定的！
+考虑到这一点，是时候重新考虑开始时提出的主要问题了：商业智能分析师应该学习编码吗？答案是肯定的！
 
 虽然许多商业智能角色可能不需要编码技能，但学习编程技能可以使分析师加速他们为组织提供的价值，并帮助他们在求职中脱颖而出。下面，你会发现商业智能分析师应该学习如何编码的五个关键原因。
 
@@ -56,11 +57,11 @@
 
 ### 3.构建更复杂的数据可视化和工作流
 
-掌握像 Tableau 和 Power BI 这样的商业智能工具是现代商业分析师的头等大事。然而，学习如何编码有助于以各种方式加速商业智能分析师的工作流程。
+掌握像 `Tableau` 和 `Power BI` 这样的商业智能工具是现代商业分析师的头等大事。然而，学习如何编码有助于以各种方式加速商业智能分析师的工作流程。
 
-首先，Tableau 和 Power BI 提供了与 R 和 Python 的集成。这允许分析师通过使用他们最喜欢的商业智能工具中的脚本来自动化他们的工作流。一个重要的例子是在 Power BI 中运行 [Python 来自动化一个常用数据集上的数据操作步骤。](https://web.archive.org/web/20221212135819/https://www.datacamp.com/tutorial/running-python-scripts-in-power-bi-tutorial)
+首先，`Tableau` 和 `Power BI` 提供了与 `R` 和 `Python` 的集成。这允许分析师通过使用他们最喜欢的商业智能工具中的脚本来自动化他们的工作流。一个重要的例子是在 `Power BI` 中运行 [Python 来自动化一个常用数据集上的数据操作步骤。](https://web.archive.org/web/20221212135819/https://www.datacamp.com/tutorial/running-python-scripts-in-power-bi-tutorial)
 
-此外，像 R 和 Python 这样的编程语言可以让您构建更复杂的数据分析和可视化，这在 BI 工具上是不可能的。例如，使用诸如 R 的 [ggplot2](https://web.archive.org/web/20221212135819/https://www.datacamp.com/courses/data-visualization-with-ggplot2-1) 和 Python 的 [Matplotlib](https://web.archive.org/web/20221212135819/https://www.datacamp.com/courses/introduction-to-data-visualization-with-matplotlib) 之类的包，从业者可以设计非常定制的可视化和报告。
+此外，像 `R` 和 `Python` 这样的编程语言可以让您构建更复杂的数据分析和可视化，这在 BI 工具上是不可能的。例如，使用诸如 `R` 的 [ggplot2](https://web.archive.org/web/20221212135819/https://www.datacamp.com/courses/data-visualization-with-ggplot2-1) 和 `Python` 的 [Matplotlib](https://web.archive.org/web/20221212135819/https://www.datacamp.com/courses/introduction-to-data-visualization-with-matplotlib) 之类的包，从业者可以设计非常定制的可视化和报告。
 
 ### 4.成为开源社区的一员
 
@@ -70,7 +71,7 @@
 
 ### 5.职业发展机会
 
-学习编程的一个主要优势是有可能扩大你的职业机会，甚至转向其他职业道路。商业智能是一个巨大的领域，有许多不同的职业道路，如数据分析师、产品分析师、BI 开发人员和商业智能架构师。根据 Glassdoor 的统计数据，编码工作需求量很大，薪水很高，满意度也很高。
+学习编程的一个主要优势是有可能扩大你的职业机会，甚至转向其他职业道路。商业智能是一个巨大的领域，有许多不同的职业道路，如数据分析师、产品分析师、BI 开发人员和商业智能架构师。根据 `Glassdoor` 的统计数据，编码工作需求量很大，薪水很高，满意度也很高。
 
 这种角色的例子是数据分析师职位，它与商业智能角色密切相关，但需要更高程度的编程和统计知识。在美国，[数据分析师](https://web.archive.org/web/20221212135819/https://www.glassdoor.com/Salaries/us-data-analyst-salary-SRCH_IL.0,2_IN1_KO3,15.htm?clickSource=searchBtn)的平均年薪约为 94687 美元，最高可达 39.1 万美元。
 

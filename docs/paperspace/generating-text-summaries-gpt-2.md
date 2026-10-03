@@ -1,3 +1,4 @@
+
 # 用 PyTorch 上的 GPT-2 生成文本摘要
 
 > 原文：<https://blog.paperspace.com/generating-text-summaries-gpt-2/>
@@ -133,6 +134,12 @@ def add_special_tokens():
 
 我还试验了不同的超参数，如学习率、学习率调度器、优化器、时期数、`gradient_accumulation_steps`、`max_grad_norm`等。并且发现使用 5e-5 的学习速率，具有 200 个预热步骤的线性预热调度器，AdamW 优化器，总共 5 个时期(超过 5 个导致过拟合)，`gradient_accumulation_steps`为 32，`max_grad_norm`为 1 似乎对于 GPT 和 GPT-2 模型都是最好的。但是，在我看来，仍然可以对超参数优化进行更彻底的分析，可以增加训练数据集的大小来改进模型。下面是我的`train`函数，你可以在这里找到完整的训练脚本[:](https://github.com/SKRohit/Generating_Text_Summary_With_GPT2/blob/master/train_gpt2_summarizer.py)
 
+
+
+# 使用 GPT-2 进行文本摘要
+
+## 训练函数
+
 ```py
 def train(args, model, tokenizer, train_dataset, valid_dataset, ignore_index):
 	""" Trains GPT2 model and logs necessary details.
@@ -193,7 +200,9 @@ def train(args, model, tokenizer, train_dataset, valid_dataset, ignore_index):
                 generate_sample(valid_dataset, tokenizer, num=2, eval_step=True) 
 ```
 
-上述`train`函数中的大部分代码都是不言自明的。我想指出的一点是，由于 GPT/GPT-2 非常大，我只能在 16GB 的 Nvidia V100 上容纳 1 或 2 的批量大小(取决于型号大小)。因此，为了增加批量大小，我使用了在更新权重之前为 *n* 步数累积[梯度](https://medium.com/huggingface/training-larger-batches-practical-tips-on-1-gpu-multi-gpu-distributed-setups-ec88c3e51255)的想法，其中 *n* 将是我们的批量大小。
+上述`train`函数中的大部分代码都是不言自明的。我想指出的一点是，由于 GPT/GPT-2 非常大，我只能在 16GB 的 Nvidia V100 上容纳 1 或 2 的批量大小（取决于型号大小）。因此，为了增加批量大小，我使用了在更新权重之前为 *n* 步数累积[梯度](https://medium.com/huggingface/training-larger-batches-practical-tips-on-1-gpu-multi-gpu-distributed-setups-ec88c3e51255)的想法，其中 *n* 将是我们的批量大小。
+
+## 采样与过滤
 
 在生成摘要时，我分别用不同的`top_k`、`top_p`、温度和波束宽度值尝试了[核采样](https://arxiv.org/abs/1904.09751)和波束搜索，发现`top_k` = 10、`top_p` = 0.5 和温度= 0.8 生成了不错的核采样摘要，而波束宽度为 3 则很适合波束搜索。下面是使用核采样生成给定长度的样本摘要的代码，其中`top_k_top_p_filtering`函数执行核过滤。
 
@@ -265,29 +274,33 @@ Sample generated summary 2
 
 Sample generated summary 3
 
-### 限制
+## 限制
 
 在将这种技术应用到现实世界的用例之前，我们必须意识到这种方法的局限性，以及一般的抽象概括模型。抽象摘要技术通常面临生成事实上不正确的摘要，或者语法上正确但没有任何意义的摘要的问题。例如:
 
 > 伊朗在与美国达成核协议后赢得了世界杯。该协议有望结束伊朗在多年严重制裁下的国际孤立。
 
-在最近由 [OpenAI](https://openai.com/blog/fine-tuning-gpt-2/) 和 [Salesforce](https://arxiv.org/abs/1908.08960) (独立)发表的研究中，他们发现在 [CNN/Daily Mail](https://github.com/abisee/cnn-dailymail) 数据集上生成的摘要最多只有 70%的正确率，与使用的模型无关。然而，斯坦福大学[和佛罗里达大学](https://arxiv.org/abs/1911.02541)最近的一项工作提出了一种补救方法，即使用强化学习，对照参考摘要对生成的摘要进行事实检查。然而，这种方法仍然仅限于少数特定类型的数据集。
+在最近由 [OpenAI](https://openai.com/blog/fine-tuning-gpt-2/) 和 [Salesforce](https://arxiv.org/abs/1908.08960)（独立）发表的研究中，他们发现在 [CNN/Daily Mail](https://github.com/abisee/cnn-dailymail) 数据集上生成的摘要最多只有 70% 的正确率，与使用的模型无关。然而，斯坦福大学[和佛罗里达大学](https://arxiv.org/abs/1911.02541)最近的一项工作提出了一种补救方法，即使用强化学习，对照参考摘要对生成的摘要进行事实检查。然而，这种方法仍然仅限于少数特定类型的数据集。
 
-### 结果
+## 结果
 
-经过 5 个时期 3000 个训练数据点的训练(在 Nvidia V100 上可以在 90 分钟内完成)，这证明了使用 GPT-2 在小数据集上进行文本摘要的快速有效的方法。随着模型大小的增加，可以很容易地看到生成的摘要的质量的提高。此外，事实的不准确性和摘要的抽象性随着大型模型而减少，这可能是因为大型模型的记忆能力增加了。所生成的摘要表明，与其他文本摘要模型一样，微调后的模型正试图隐式地利用“[倒金字塔](https://www.aclweb.org/anthology/D19-1051)结构。此外，我注意到在 5 个时期后，摘要的抽象性更差，对于 GPT-2 (345 米)这可能是由于过度拟合。在下面的图 2 中，我展示了不同 GPT 模型生成的摘要的实际准确性之间的比较。
+经过 5 个时期 3000 个训练数据点的训练（在 Nvidia V100 上可以在 90 分钟内完成），这证明了使用 GPT-2 在小数据集上进行文本摘要的快速有效的方法。随着模型大小的增加，可以很容易地看到生成的摘要的质量的提高。此外，事实的不准确性和摘要的抽象性随着大型模型而减少，这可能是因为大型模型的记忆能力增加了。所生成的摘要表明，与其他文本摘要模型一样，微调后的模型正试图隐式地利用“[倒金字塔](https://www.aclweb.org/anthology/D19-1051)结构。此外，我注意到在 5 个时期后，摘要的抽象性更差，对于 GPT-2（345 米）这可能是由于过度拟合。在下面的图 2 中，我展示了不同 GPT 模型生成的摘要的实际准确性之间的比较。
 
 ![](img/49384a61c614e2d734649b18eb08d41c.png)
 
-Figure 2\. Sample generated summaries from different models. Red color tokens indicate generated words or phrases which were factually incorrect. Green color words or phrases are appropriately copied replacements, and blue color tokens indicate unwanted generated tokens.
 
-### 尾注
 
-在这篇文章中，我们看到了基于 Transformer 解码器的语言模型，如 GPT/GPT-2，这些模型在大型数据集上进行了预训练，可以很容易地进行微调，以实现仅使用最少数据的抽象摘要的良好结果。这种方法利用了迁移学习的力量，这种力量在 Transformer 架构的许多其他自然语言处理任务中已经看到。由于这种方法需要最少的数据量，它可以应用于各种其他狭窄领域和低资源语言。所提出的方法产生的摘要与输入文档一致(在大多数情况下)，并且具有高流畅性，正如基于 GPT 的模型所期望的那样(尽管一些产生的摘要的事实正确性存在问题)。最近由 [OpenAI](https://openai.com/blog/fine-tuning-gpt-2/) 和 [Salesforce](https://arxiv.org/abs/1908.08960) 所做的工作表明，这是一个独立于抽象概括模型的普遍问题。这个文本摘要项目的完整代码可以在[这里](https://github.com/SKRohit/Generating_Text_Summary_With_GPT2)找到。
+# Figure 2
 
-### 参考
+Sample generated summaries from different models. Red color tokens indicate generated words or phrases which were factually incorrect. Green color words or phrases are appropriately copied replacements, and blue color tokens indicate unwanted generated tokens.
 
-1.  [使用单个预先训练的变换器的高效文本摘要示例](https://arxiv.org/abs/1905.08836)
-2.  [CNN-每日邮报数据集准备](https://github.com/abisee/cnn-dailymail)
-3.  [符号化的 CNN-每日邮报数据集](https://github.com/JafferWilson/Process-Data-of-CNN-DailyMail)
-4.  [抱脸变形金刚](https://github.com/huggingface/transformers)
+## 尾注
+
+在这篇文章中，我们看到了基于 `Transformer` 解码器的语言模型，如 `GPT/GPT-2`，这些模型在大型数据集上进行了预训练，可以很容易地进行微调，以实现仅使用最少数据的抽象摘要的良好结果。这种方法利用了迁移学习的力量，这种力量在 `Transformer` 架构的许多其他自然语言处理任务中已经看到。由于这种方法需要最少的数据量，它可以应用于各种其他狭窄领域和低资源语言。所提出的方法产生的摘要与输入文档一致（在大多数情况下），并且具有高流畅性，正如基于 `GPT` 的模型所期望的那样（尽管一些产生的摘要的事实正确性存在问题）。最近由 [OpenAI](https://openai.com/blog/fine-tuning-gpt-2/) 和 [Salesforce](https://arxiv.org/abs/1908.08960) 所做的工作表明，这是一个独立于抽象概括模型的普遍问题。这个文本摘要项目的完整代码可以在[这里](https://github.com/SKRohit/Generating_Text_Summary_With_GPT2)找到。
+
+## 参考
+
+1. [使用单个预先训练的变换器的高效文本摘要示例](https://arxiv.org/abs/1905.08836)
+2. [CNN-每日邮报数据集准备](https://github.com/abisee/cnn-dailymail)
+3. [符号化的 CNN-每日邮报数据集](https://github.com/JafferWilson/Process-Data-of-CNN-DailyMail)
+4. [抱脸变形金刚](https://github.com/huggingface/transformers)

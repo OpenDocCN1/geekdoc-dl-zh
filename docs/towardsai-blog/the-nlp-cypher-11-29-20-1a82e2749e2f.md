@@ -1,4 +1,5 @@
-# NLP 密码| 11.29.20
+
+# NLP 密码 | 11.29.20
 
 > 原文：<https://pub.towardsai.net/the-nlp-cypher-11-29-20-1a82e2749e2f?source=collection_archive---------3----------------------->
 
@@ -10,7 +11,7 @@
 
 ## 上帝之手
 
-H ey，欢迎回来，刚度假回来。庆祝感恩节快乐。鉴于假期休息，这是一个缓慢的一周，所以时事通讯会比平时短一点，但这并不意味着我们不能讨论外星人的巨石…
+嘿，欢迎回来，刚度假回来。庆祝感恩节快乐。鉴于假期休息，这是一个缓慢的一周，所以时事通讯会比平时短一点，但这并不意味着我们不能讨论外星人的巨石…
 
 如果你还没听说，在犹他州的一个国家公园里，发现了一块未知的巨石。目前，没有人知道它是从哪里来的。
 
@@ -40,9 +41,9 @@ github.com](https://github.com/tensorflow/tensorflow/releases/tag/v2.4.0-rc3)
 
 ![](img/b0a79157aebab9de5c050334f0ff7b10.png)
 
-顺便说一下，本周早些时候，我们向[大坏 NLP 数据库](https://datasets.quantumstat.com/)添加了 50 个新数据集:亮点包括 IndoNLU 基准测试和来自 EMNLP 的几个数据集，感谢 Ulrich Schä fer 和 Neea Rusch 的贡献！
+顺便说一下，本周早些时候，我们向[大坏 NLP 数据库](https://datasets.quantumstat.com/)添加了 50 个新数据集：亮点包括 IndoNLU 基准测试和来自 EMNLP 的几个数据集，感谢 Ulrich Schäfer 和 Neea Rusch 的贡献！
 
-附:如果你喜欢今天的文章，请不要犹豫，给一个👏👏！谢谢大家！
+附：如果你喜欢今天的文章，请不要犹豫，给一个👏👏！谢谢大家！
 
 # GNN 图书
 
@@ -52,24 +53,29 @@ github.com](https://github.com/tensorflow/tensorflow/releases/tag/v2.4.0-rc3)
 
 **目录**
 
-*   第一章:引言和动机[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_1-Intro.pdf)
-*   第 2 章:背景和传统方法[【草案。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_2-Background.pdf)
+*   第一章：引言和动机[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_1-Intro.pdf)
 
-**第一部分:节点嵌入**
+*   第 2 章：背景和传统方法[【草案。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_2-Background.pdf)
 
-*   第三章:邻域重建方法[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_3-Node_Embeddings.pdf)
-*   第 4 章:多关系数据和知识图[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_4-Knowledge_Graphs.pdf)
+**第一部分：节点嵌入**
 
-**第二部分:图形神经网络**
+*   第三章：邻域重建方法[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_3-Node_Embeddings.pdf)
 
-*   第五章:图形神经网络模型[【草案】。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf)
-*   第六章:实践中的图形神经网络。2020 年 9 月更新。]
-*   第七章:理论动机[【草稿。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_7-GNN_Theory.pdf)
+*   第 4 章：多关系数据和知识图[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_4-Knowledge_Graphs.pdf)
 
-**第三部分:生成图模型**
+**第二部分：图形神经网络**
 
-*   第八章:传统图形生成方法[【草稿】。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_8-Traditional_Graph_Generation.pdf)
-*   第九章:深度生成模型[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_9-Deep_Graph_Generation.pdf)
+*   第五章：图形神经网络模型[【草案】。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_5-GNNs.pdf)
+
+*   第六章：实践中的图形神经网络。2020 年 9 月更新。]
+
+*   第七章：理论动机[【草稿。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_7-GNN_Theory.pdf)
+
+**第三部分：生成图模型**
+
+*   第八章：传统图形生成方法[【草案】。2020 年 9 月更新。]](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_8-Traditional_Graph_Generation.pdf)
+
+*   第九章：深度生成模型[【草稿。2020 年 9 月更新。】](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book-Chapter_9-Deep_Graph_Generation.pdf)
 
  [## 图形表示学习手册
 
@@ -93,7 +99,7 @@ PDF [图形表示学习](https://www.cs.mcgill.ca/~wlh/grl_book/files/GRL_Book.p
 
 ai.stanford.edu](http://ai.stanford.edu/blog/learning-from-language/) 
 
-**ExpBERT 在博客中讨论的 GitHub**:
+**ExpBERT 在博客中讨论的 GitHub**：
 
 [](https://github.com/MurtyShikhar/ExpBERT) [## MurtyShikhar/ExpBERT
 
@@ -103,15 +109,19 @@ github.com](https://github.com/MurtyShikhar/ExpBERT)
 
 # 数据加载器 PyTorch
 
-来自 PaperSpace 的有趣的博客文章讨论了 PyTorch 中的 DataLoader 类。如果您对使用预先存在的数据集感兴趣，或者甚至对在数字或文本数据上使用您自己的自定义数据集感兴趣，他们在 PyTorch 中总结了这个方便的类。目录:
+来自 PaperSpace 的有趣的博客文章讨论了 PyTorch 中的 DataLoader 类。如果您对使用预先存在的数据集感兴趣，或者甚至对在数字或文本数据上使用您自己的自定义数据集感兴趣，他们在 PyTorch 中总结了这个方便的类。目录：
 
 *   处理数据集
+
 *   PyTorch 中的数据加载
+
 *   深入查看 MNIST 数据集
+
 *   转换和重新调整数据
+
 *   在 PyTorch 中创建自定义数据集
 
-**博客**:
+**博客**：
 
 [](https://blog.paperspace.com/dataloaders-abstractions-pytorch/) [## PyTorch | Paperspace 博客中的 DataLoader 类的完整指南
 
@@ -129,7 +139,7 @@ blog.paperspace.com](https://blog.paperspace.com/dataloaders-abstractions-pytorc
 
 [](https://github.com/Bartelds/neural-acoustic-distance) [## 巴特尔兹/神经声学距离
 
-### 与论文相关的代码:模拟英语语音变化的神经表征。git 克隆…
+### 与论文相关的代码：模拟英语语音变化的神经表征。git 克隆…
 
 github.com](https://github.com/Bartelds/neural-acoustic-distance) 
 
@@ -163,7 +173,7 @@ github.com](https://github.com/microsoft/glge)
 
 [](https://github.com/microsoft/ProphetNet) [## 微软/预言网
 
-### 这个报告提供了代码，以重现 ProphetNet 中的实验:预测未来的 N-gram 为…
+### 这个报告提供了代码，以重现 ProphetNet 中的实验：预测未来的 N-gram 为…
 
 github.com](https://github.com/microsoft/ProphetNet) 
 
@@ -177,7 +187,7 @@ github.com](https://github.com/microsoft/ProphetNet)
 
 github.com](https://github.com/keep-smile-001/opentqa) 
 
-# 本周数据集:人工智能问答(鹌鹑)
+# 本周数据集：人工智能问答(鹌鹑)
 
 ## 这是什么？
 
@@ -198,9 +208,11 @@ github.com](https://github.com/text-machine-lab/quail/) ![](img/e0c8e7378cc35357
 神话；传奇
 
 > 每周日，我们都会对来自世界各地研究人员的 NLP 新闻和代码进行一次每周综述。
+
 > 
-> 如需完整报道，请关注我们的 Twitter: [@Quantum_Stat](http://twitter.com/Quantum_Stat)
+
+> 如需完整报道，请关注我们的 Twitter：[@Quantum_Stat](http://twitter.com/Quantum_Stat)
 
 ![](img/57b723ac2e55f809c5d41ff2bf260783.png)
 
-[量子统计](https://quantumstat.com)**
+[量子统计](https://quantumstat.com)

@@ -1,3 +1,5 @@
+
+
 # 在 Raspberry Pi 上创建您的 NAS 数据库服务器
 
 > 原文：<https://pub.towardsai.net/create-your-own-nas-on-raspberry-pi-6892025996cb?source=collection_archive---------2----------------------->
@@ -72,7 +74,21 @@ Raspberry Pi 成像仪
 当提示输入密码时，只需键入`ubuntu`；您还会被要求更改密码。接下来，执行`ip a`。你应该可以在以`192.168.`开头的`eth0`下看到你的 IP 地址。在我的案例中，IP 是`192.168.1.100`。现在尝试使用`ssh ubuntu@192.168.1.100`从 PC SSH 到您的 Pi。当出现关于`ECDSA key fingerprint`的提示时，键入`yes`，然后尝试使用新密码登录。如果成功了，你应该得到这样的问候:
 
 ```
-Welcome to Ubuntu 20.10 (GNU/Linux 5.8.0-1006-raspi aarch64)* Documentation:  https://help.ubuntu.com* Management:     https://landscape.canonical.com* Support:        https://ubuntu.com/advantageSystem information as of Sun Feb 14 00:13:59 UTC 2021System load:              0.03Usage of /:               23.8% of 28.98GBMemory usage:             43%Swap usage:               0%Temperature:              52.6 CProcesses:                165Users logged in:          1IPv4 address for eth0:    192.168.1.100
+Welcome to Ubuntu 20.10 (GNU/Linux 5.8.0-1006-raspi aarch64)
+* Documentation:  https://help.ubuntu.com
+* Management:     https://landscape.canonical.com
+* Support:        https://ubuntu.com/advantage
+
+System information as of Sun Feb 14 00:13:59 UTC 2021
+
+System load:              0.03
+Usage of /:               23.8% of 28.98GB
+Memory usage:             43%
+Swap usage:               0%
+Temperature:              52.6 C
+Processes:                165
+Users logged in:          1
+IPv4 address for eth0:    192.168.1.100
 ```
 
 如果您知道如何为您的 Pi 分配一个静态 IP，现在是在您的路由器上分配与您已获得的 IP 完全相同的 IP 的最佳时机。拥有静态 IP 意味着当连接到路由器时，您的 Pi 将始终拥有相同的 IP，这样，当动态 IP 租约到期或您需要重新启动 Pi 时，您就不必时不时地检查路由器是否有新的 IP。您应该能够通过浏览器浏览`192.168.1.1`来访问您的路由器。一旦您设置了静态 IP，让我们尝试重新启动 Pi
@@ -90,13 +106,15 @@ $ sudo reboot now
 ```
 $ sudo apt update && sudo apt full-upgrade
 $ sudo usermod -aG sudo ubuntu
-$ sudo whoami# this should print root
+$ sudo whoami
+# this should print root
 ```
 
 下一步是检查我们的外部硬盘的文件系统。从跑步开始
 
 ```
-$ sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINTNAME        FSTYPE SIZE   MOUNTPOINT        
+$ sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT
+NAME        FSTYPE SIZE   MOUNTPOINT        
 loop0              48.8M  /snap/core18/1888 
 loop1              48.9M  /snap/core18/1990 
 loop2              61M    /snap/lxd/17938 
@@ -121,7 +139,8 @@ $ sudo mkfs.ext4 /dev/sda1
 完成后，再次检查文件系统:
 
 ```
-$ sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINTNAME        FSTYPE SIZE   MOUNTPOINT        
+$ sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT
+NAME        FSTYPE SIZE   MOUNTPOINT        
 loop0              48.8M  /snap/core18/1888 
 loop1              48.9M  /snap/core18/1990 
 loop2              61M    /snap/lxd/17938 
@@ -171,30 +190,14 @@ $ sudo reboot now
 
 SSH 返回到 Pi，并验证您可以运行以下内容:
 
-```
-$ docker run hello-world Unable to find image 'hello-world:latest' locally
-latest: Pulling from library/hello-world
-256ab8fe8778: Pull complete 
-Digest: sha256:95ddb6c31407e84e91a986b004aee40975cb0bda14b5949f6faac5d2deadb4b9
-Status: Downloaded newer image for hello-world:latestHello from Docker!
-This message shows that your installation appears to be working correctly.To generate this message, Docker took the following steps:
- 1\. The Docker client contacted the Docker daemon.
- 2\. The Docker daemon pulled the "hello-world" image from the Docker Hub.
-    (arm64v8)
- 3\. The Docker daemon created a new container from that image which runs the
-    executable that produces the output you are currently reading.
- 4\. The Docker daemon streamed that output to the Docker client, which sent it
-    to your terminal.To try something more ambitious, you can run an Ubuntu container with:
- $ docker run -it ubuntu bashShare images, automate workflows, and more with a free Docker ID:
- [https://hub.docker.com/](https://hub.docker.com/)For more examples and ideas, visit:
- [https://docs.docker.com/get-started/](https://docs.docker.com/get-started/)
-```
 
-## **带 PostGIS 的 Postgres&时标 DB**
 
-作为本教程的一部分，我们将使用 PostGIS(任何地理空间分析的基本工具)和 TimescaleDB(任何时间序列数据的基本工具)来设置我们的 Postgres 服务器。幸运的是，Eddie 有一个包含 Docker 映像的[存储库](https://github.com/dekiesel/arm7v32_timescaledb)，其中包含所有关键组件，并且是为像我们的 Pi 这样的 ARM 芯片定制的。向埃迪致敬！
 
-让我们定义我们自己的 Postgres 配置文件来传递给 Eddie 的映像:
+# 带 PostGIS 的 Postgres 与时标 DB
+
+作为本教程的一部分，我们将使用 PostGIS（任何地理空间分析的基本工具）和 TimescaleDB（任何时间序列数据的基本工具）来设置我们的 Postgres 服务器。幸运的是，Eddie 有一个包含 Docker 映像的[存储库](https://github.com/dekiesel/arm7v32_timescaledb)，其中包含所有关键组件，并且是为像我们的 Pi 这样的 ARM 芯片定制的。向埃迪致敬！
+
+让我们定义我们自己的 Postgres 配置文件来传递给 Eddie 的映像：
 
 ```
 $ cd /mnt/postgres
@@ -202,7 +205,7 @@ $ mkdir data
 $ vim .env
 ```
 
-在 vim 的终极迷宫中，键入:
+在 vim 的终极迷宫中，键入：
 
 ```
 POSTGRES_PASSWORD=password
@@ -210,21 +213,21 @@ POSTGRES_PASSWORD=password
 
 要退出 vim，按下`Esc`，然后按下`Shift + Z + Z`。
 
-现在让我们试着打开容器:
+现在让我们试着打开容器：
 
 ```
 docker run --name pi-postgres -p 5432:5432 --env-file .env -v data:/var/lib/postgresql/data dekiesel/timescaledb-postgis:1.7.4-pg12
 ```
 
-如果您能看到这条消息，那么我们就快到了:
+如果您能看到这条消息，那么我们就快到了：
 
 ```
 LOG:  database system is ready to accept connections
 ```
 
-现在在你的电脑上打开另一个终端。在不进入您的 Pi 的情况下，尝试:
+现在在你的电脑上打开另一个终端。在不进入您的 Pi 的情况下，尝试：
 
-> 注意:您需要在本地安装 Postgres 才能运行该行。如果您没有 Postgres，请遵循此处的说明。
+> 注意：您需要在本地安装 Postgres 才能运行该行。如果您没有 Postgres，请遵循此处的说明。
 
 ```
 $ psql -h pi.postgres -p 5432 -U postgres postgres
@@ -232,9 +235,9 @@ $ psql -h pi.postgres -p 5432 -U postgres postgres
 
 如果它提示输入密码，那么我们只需要返回 Pi 再做一件事！
 
-## TMUX:会议万岁
+## TMUX：会议万岁
 
-为了完成这个难题，我们将从 Tmux 运行 docker 容器。对于那些不熟悉它的人来说，Tmux 允许在一个窗口中同时访问多个终端会话。Tmux 还允许远程会话保持活动状态，这样即使我们与 Pi 断开连接，我们仍然能够使用`tmux attach`访问同一个会话，否则这是不可能的。保持会话活动使我们能够更容易地调试和监控后端。为此，运行以下命令:
+为了完成这个难题，我们将从 Tmux 运行 docker 容器。对于那些不熟悉它的人来说，Tmux 允许在一个窗口中同时访问多个终端会话。Tmux 还允许远程会话保持活动状态，这样即使我们与 Pi 断开连接，我们仍然能够使用`tmux attach`访问同一个会话，否则这是不可能的。保持会话活动使我们能够更容易地调试和监控后端。为此，运行以下命令：
 
 ```
 $ tmux
@@ -247,10 +250,10 @@ $ docker run --name pi-postgres -p 5432:5432 --env-file .env -v data:/var/lib/po
 
 瞧啊。这就是 Raspberry Pi 上的 NAS Postgres 服务器，带有 PostGIS 和 TimescaleDB。PostGIS 和 TimescaleDB 应该可以满足我们的大部分需求，但是您可以随时使用 docker 容器，并向您的堆栈中添加新的组件。
 
-这是这个博客的内容。希望你觉得博客或代码有用！如果我错过了什么，或者如果你有任何问题，请随时回复或 pm。如果你想了解更多关于 Python、数据科学或机器学习的知识，你可能想看看这些帖子:
+这是这个博客的内容。希望你觉得博客或代码有用！如果我错过了什么，或者如果你有任何问题，请随时回复或 pm。如果你想了解更多关于 Python、数据科学或机器学习的知识，你可能想看看这些帖子：
 
 *   [神经网络初始化的 3 个常见问题](/3-common-problems-with-neural-network-initialisation-5e6cacfcd8e6)
-*   [谷歌的 RFA:近似于变形金刚中的 Softmax 注意力机制](https://towardsdatascience.com/google-deepminds-rfa-approximating-softmax-attention-mechanism-in-transformers-d685345bbc18)
+*   [谷歌的 RFA：近似于变形金刚中的 Softmax 注意力机制](https://towardsdatascience.com/google-deepminds-rfa-approximating-softmax-attention-mechanism-in-transformers-d685345bbc18)
 *   [改进数据科学工作流程的 7 种简单方法](https://towardsdatascience.com/7-easy-ways-for-improving-your-data-science-workflow-b2da81ea3b2)
 *   [熊猫数据帧上的高效条件逻辑](https://towardsdatascience.com/efficient-implementation-of-conditional-logic-on-pandas-dataframes-4afa61eb7fce)
 *   [常见 Python 数据结构的内存效率](https://towardsdatascience.com/memory-efficiency-of-common-python-data-structures-88f0f720421)
@@ -258,7 +261,7 @@ $ docker run --name pi-postgres -p 5432:5432 --env-file .env -v data:/var/lib/po
 *   [数据科学的基本 Jupyter 扩展设置](https://towardsdatascience.com/cookiecutter-plugin-for-jupyter-easily-organise-your-data-science-environment-a56f83140f72)
 *   [Python 中高效的根搜索算法](https://towardsdatascience.com/mastering-root-searching-algorithms-in-python-7120c335a2a8)
 
-如果你想了解更多关于将机器学习应用于投资的知识，这里有一些你可能想看看的其他帖子:
+如果你想了解更多关于将机器学习应用于投资的知识，这里有一些你可能想看看的其他帖子：
 
 *   [Python 中交易策略优化的遗传算法](https://medium.com/towards-artificial-intelligence/genetic-algorithm-for-trading-strategy-optimization-in-python-614eb660990d)
 *   [遗传算法——停止过度拟合交易策略](https://medium.com/towards-artificial-intelligence/genetic-algorithm-stop-overfitting-trading-strategies-5df671d5cde1)
@@ -270,4 +273,4 @@ $ docker run --name pi-postgres -p 5432:5432 --env-file .env -v data:/var/lib/po
 
 www.linkedin.com](https://www.linkedin.com/in/louis-chan-b55b9287) [![](img/da3aff0c3084d4947b2ec1e61ca695a4.png)](https://www.buymeacoffee.com/louischan)
 
-> 声明:如果您通过博客中的链接购买零件，我们将不胜感激。但是如果你不习惯使用这些链接，你可以自己在亚马逊上用关键词搜索。
+> 声明：如果您通过博客中的链接购买零件，我们将不胜感激。但是如果你不习惯使用这些链接，你可以自己在亚马逊上用关键词搜索。

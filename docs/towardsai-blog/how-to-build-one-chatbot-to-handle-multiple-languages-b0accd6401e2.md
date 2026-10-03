@@ -1,3 +1,5 @@
+
+
 # 如何构建一个聊天机器人来处理多种语言
 
 > 原文：<https://pub.towardsai.net/how-to-build-one-chatbot-to-handle-multiple-languages-b0accd6401e2?source=collection_archive---------0----------------------->
@@ -8,7 +10,7 @@
 
 ![](img/aba843064555ddf013b59384b6f7ddf9.png)
 
-# **简介**
+# 简介
 
 在这篇文章中，我将分享一个想法，如何建立一个聊天机器人，可以理解多种语言，而不必为每种语言部署一个机器人。换句话说，我们将学习如何构建一个健壮的 NLU 和对话管理模型来处理任意数量的语言。
 
@@ -32,7 +34,7 @@
 
 # 这个想法
 
-XLM-E [1]是在多语言语料库上训练的语言模型的一个例子。根据[1]，这些类型的模型可以:
+`XLM-E` [1]是在多语言语料库上训练的语言模型的一个例子。根据[1]，这些类型的模型可以:
 
 > ……在零投跨语言迁移上表现出色(Devlin et al .，2019；Conneau 等人，2020)，即在将模型直接应用于其他目标语言的同时，用英语训练数据进行微调
 
@@ -47,7 +49,9 @@ XLM-E [1]是在多语言语料库上训练的语言模型的一个例子。根�
 让我们构建一个多语言版本的 rasa 默认机器人 [moodbot](https://github.com/RasaHQ/rasa/tree/main/examples/moodbot/data) ，它支持以下语言:
 
 *   英语
+
 *   德国人
+
 *   马来西亚语
 
 用户可以在对话过程中随时切换上述语言。
@@ -55,18 +59,20 @@ XLM-E [1]是在多语言语料库上训练的语言模型的一个例子。根�
 这是我们需要考虑的 3 个关键因素:
 
 1.  训练模型
+
 2.  检测输入语言
+
 3.  切换响应语言
 
 ## 训练模型
 
 我们将采用 [BERT 多语言基础模型](https://huggingface.co/bert-base-multilingual-cased)，在 moodbot 的英语数据集上对其进行微调，并将其托管在某个服务器上进行推理。
 
-接下来，我们构建一个名为 multilingualbertinntentclassifier 的[定制组件](https://rasa.com/docs/rasa/2.x/components)，它将调用托管模型进行意图分类。因为预测是由外部服务完成的，所以我们只需要实现定制组件的`process`方法:
+接下来，我们构建一个名为 `multilingualbertinntentclassifier` 的[定制组件](https://rasa.com/docs/rasa/2.x/components)，它将调用托管模型进行意图分类。因为预测是由外部服务完成的，所以我们只需要实现定制组件的 `process` 方法:
 
 ![](img/af0029521e844cbe3faae80246090d7d.png)
 
-图 1:multilingualbertientclassifier 如何进行意图分类
+图 1: `multilingualbertientclassifier` 如何进行意图分类
 
 ## 检测输入语言
 
@@ -76,9 +82,9 @@ XLM-E [1]是在多语言语料库上训练的语言模型的一个例子。根�
 
 图 2:检测用户语言的自定义动作
 
-注意，我们使用了两个槽，`langcode`和`langname`来分别跟踪检测到的语言代码(例如 en)和名称(例如 English)。
+注意，我们使用了两个槽，`langcode` 和 `langname` 来分别跟踪检测到的语言代码(例如 en)和名称(例如 English)。
 
-我们需要在每次用户说话时运行这个检查，因为我们希望支持用户在对话中多次切换语言的情况。因此，我们需要在每个`intent`步骤之后更新机器人的故事来运行这个动作。例如，这个故事:
+我们需要在每次用户说话时运行这个检查，因为我们希望支持用户在对话中多次切换语言的情况。因此，我们需要在每个 `intent` 步骤之后更新机器人的故事来运行这个动作。例如，这个故事:
 
 ![](img/8edfa6118060031f98eed51e3e17d88d.png)
 
@@ -94,13 +100,13 @@ XLM-E [1]是在多语言语料库上训练的语言模型的一个例子。根�
 
 我们可以使用 rasa 的[条件反应变异](https://rasa.com/docs/rasa/2.x/responses#conditional-response-variations) (CVR)功能，让机器人以用户输入的语言做出反应。
 
-下面是使用 CVR 的`utter_greet`的响应:
+下面是使用 CVR 的 `utter_greet` 的响应:
 
 ![](img/4504721e341569eca0045a929c273cb6.png)
 
 图 5:使用 CVR 支持多语言响应
 
-请注意，选择哪个版本的`utter_greet`响应将取决于由`action_detect_language`自定义动作设置的`langcode`槽。如果用户说的语言不是这三种受支持的语言之一，那么机器人将通知用户它不会说这种语言(第 29 行)。
+请注意，选择哪个版本的 `utter_greet` 响应将取决于由 `action_detect_language` 自定义动作设置的 `langcode` 槽。如果用户说的语言不是这三种受支持的语言之一，那么机器人将通知用户它不会说这种语言(第 29 行)。
 
 # 演示
 
@@ -137,3 +143,4 @@ Moodbot 是一个如此简单的机器人，它不需要实体识别就能工作
 [1] [XLM-E:通过 ELECTRA 进行跨语言语言模型预训练](https://arxiv.org/abs/2106.16138)。迟等。艾尔。2021.
 
 [2] [为特定语言命名实体识别调整多语言转换器](https://aclanthology.org/W19-3712/)。阿尔希波夫等人。艾尔。2019.
+

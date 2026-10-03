@@ -1,4 +1,3 @@
-# 实验 11.4 mnist 卷积神经网络层
 
 # 实验 11.4 mnist 卷积神经网络层
 
@@ -121,5 +120,5 @@ for epoch in range(training_epochs):
 print('Learning Finished!')
 
 # Test model and check accuracy
-print('Accuracy:', m1.get_accuracy(mnist.test.images, mnist.test.labels)) 
+print('Accuracy:', m1.get_accuracy(mnist.test.images, mnist.test.labels))
 ```

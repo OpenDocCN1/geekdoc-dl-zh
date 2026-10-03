@@ -1,3 +1,5 @@
+
+
 # 我将如何学习机器学习
 
 > 原文：<https://pub.towardsai.net/how-i-would-learn-machine-learning-9ac81631683?source=collection_archive---------2----------------------->
@@ -51,7 +53,9 @@ Taton moise 在 [Unsplash](https://unsplash.com/s/photos/einstein?utm_source=uns
 这在机器学习中是做不到的。让我们想象一个邮件分类器，他们可能会说，如果它大部分工作就足够好了，现在这可以意味着任何事情。他们认为 1/10 可以被误分类还是 1/100？一些相关的问题是:
 
 *   知道自己知道多少或者标注的数据集中有多少错误？
+
 *   有什么是你永远不会知道的，你的模型的输入会一直有噪音吗？
+
 *   知道你必须知道多少，换句话说，你必须做得多好？
 
 在 Machin Learning 中做任何项目时，这些是你应该经常问自己的一些最重要的事情。
@@ -89,18 +93,31 @@ Taton moise 在 [Unsplash](https://unsplash.com/s/photos/einstein?utm_source=uns
 对我来说，最重要的是，在这个阶段，最好先对现有的所有主题有一个大致的了解，一旦你知道有什么，再深入研究。不要花数周时间去理解最新优化程序中的每一个数学细节，要着眼于更大的图景。对我来说，机器学习的基础是
 
 *   分类
+
 *   回归
+
 *   使聚集
+
 *   降维
+
 *   型号选择
+
 *   预处理
+
 *   偏差-方差
+
 *   深度神经网络的基础是密集层，而不是最新的变压器模型
+
 *   合奏
+
 *   最佳化
+
 *   助推
+
 *   制袋材料
+
 *   去偏置
+
 *   一般的超参数调谐
 
 从每一类中大致学习几个不相关的算法，你的进步会远远超过像我一样学习 10 个线性回归算法。我的意思是，当学习分类时，例如学习如何用逻辑回归、支持向量机、K 近邻和决策树来做分类，并在需要时从那里开始构建。
@@ -126,3 +143,4 @@ Taton moise 在 [Unsplash](https://unsplash.com/s/photos/einstein?utm_source=uns
 如果你喜欢这篇文章，我会很高兴在 Twitter 或 LinkedIn 上联系你。
 
 一定要看看我的 [YouTube](https://www.youtube.com/channel/UCHD5o0P16usdF00-ZQVcFog?view_as=subscriber) 频道，我每周都会在那里发布新视频。
+

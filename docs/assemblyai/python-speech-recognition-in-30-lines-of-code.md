@@ -1,3 +1,4 @@
+
 # 30 行代码的 Python 语音识别
 
 > 原文：<https://www.assemblyai.com/blog/python-speech-recognition-in-30-lines-of-code/>
@@ -10,7 +11,7 @@
 
 在我们开始编码之前，我们需要得到一个 AssemblyAI API 密匙——你可以在这里免费得到一个。您的 API 密钥对您的帐户是唯一标识的，并告诉 AssemblyAI 的服务您被授权使用它们。
 
-安全说明
+**安全说明**
 
 任何使用你的 API 密匙的人都会以你的身份出现来组装 AI 的服务，所以**确保不要共享你的 API 密匙**。特别是，不要将它的值硬编码或意外上传到 GitHub。
 

@@ -1,3 +1,4 @@
+
 # 利用人工智能寻找外星人
 
 > 原文：<https://pub.towardsai.net/looking-for-aliens-using-artificial-intelligence-8f836db4ef37?source=collection_archive---------2----------------------->
@@ -11,12 +12,12 @@
 图片来自[皮耶路易吉·达梅里奥](https://pixabay.com/users/obelixlatino-11847510/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5066630)来自[皮克斯拜](https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=5066630)
 
 > **“看那东西，哥们！”**
-> 
+>
 > ——美国海军飞行员在发现一个速度惊人的不明飞行物后
 
 2020 年 4 月，美国国防部[解密](https://www.cnbc.com/2020/04/28/pentagon-declassifies-ufo-videos-taken-by-navy-pilots.html)三段海军飞行员在 2004 年和 2015 年拍摄的 UFO 视频。有趣的是不明飞行物飞行的速度。我们清楚地听到视频中的海军飞行员是多么震惊——他们对快速飞行略知一二。
 
-我们仍然没有弄清楚那些飞行物是什么。尽管如此，即使是看了视频的坚定的怀疑论者也会问自己“*如果……”会怎么样*
+我们仍然没有弄清楚那些飞行物是什么。尽管如此，即使是看了视频的坚定的怀疑论者也会问自己“*如果……*会怎么样”
 
 我们很可能并不孤单。银河系中超过一半的类太阳恒星可能包含一颗可居住的行星。计算表明，至少有 170 亿颗恒星可能存在可居住的世界。现在考虑宇宙的其他部分。为什么我们会孤独？
 

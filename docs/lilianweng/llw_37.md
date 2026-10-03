@@ -1,3 +1,4 @@
+
 # Object Detection for Dummies Part 3: R-CNN Family
 
 > 原文：[`lilianweng.github.io/posts/2017-12-31-object-recognition-part-3/`](https://lilianweng.github.io/posts/2017-12-31-object-recognition-part-3/)
@@ -31,29 +32,31 @@ R-CNN（[Girshick 等人，2014](https://arxiv.org/abs/1311.2524)）简称“基
 
 R-CNN 的工作原理可以总结如下：
 
-1.  **预训练**一个 CNN 网络用于图像分类任务；例如，在[ImageNet](http://image-net.org/index)数据集上训练的 VGG 或 ResNet。分类任务涉及 N 个类别。
+1. **预训练**一个 CNN 网络用于图像分类任务；例如，在[ImageNet](http://image-net.org/index)数据集上训练的 VGG 或 ResNet。分类任务涉及 N 个类别。
 
 > 注意：您可以在 Caffe 模型 [Zoo](https://github.com/caffe2/caffe2/wiki/Model-Zoo) 中找到一个预训练的 [AlexNet](https://github.com/BVLC/caffe/tree/master/models/bvlc_alexnet)。我不认为您可以在 Tensorflow 中找到它，但是 Tensorflow-slim 模型 [library](https://github.com/tensorflow/models/tree/master/research/slim) 提供了预训练的 ResNet、VGG 等模型。
 
-1.  通过选择性搜索提出独立于类别的感兴趣区域（每个图像约 2k 个候选区域）。这些区域可能包含目标对象，它们的大小不同。
+2. 通过选择性搜索提出独立于类别的感兴趣区域（每个图像约 2k 个候选区域）。这些区域可能包含目标对象，它们的大小不同。
 
-1.  区域候选区域被**扭曲**以满足 CNN 所需的固定大小。
+3. 区域候选区域被**扭曲**以满足 CNN 所需的固定大小。
 
-1.  继续在扭曲的提议区域上对 CNN 进行 K + 1 类的微调；额外的一个类指的是背景（没有感兴趣的对象）。在微调阶段，我们应该使用更小的学习率，并且小批量过采样正例，因为大多数提议的区域只是背景。
+4. 继续在扭曲的提议区域上对 CNN 进行 K + 1 类的微调；额外的一个类指的是背景（没有感兴趣的对象）。在微调阶段，我们应该使用更小的学习率，并且小批量过采样正例，因为大多数提议的区域只是背景。
 
-1.  给定每个图像区域，CNN 通过一次前向传播生成一个特征向量。然后，这个特征向量被一个为**每个类别**独立训练的**二元 SVM**所使用。
+5. 给定每个图像区域，CNN 通过一次前向传播生成一个特征向量。然后，这个特征向量被一个为**每个类别**独立训练的**二元 SVM**所使用。
 
-    正样本是具有 IoU（交并比）重叠阈值 >= 0.3 的提出区域，负样本是无关的其他区域。
+   正样本是具有 IoU（交并比）重叠阈值 >= 0.3 的提出区域，负样本是无关的其他区域。
 
-1.  为了减少本地化错误，使用 CNN 特征训练回归模型来校正预测的检测窗口在边界框校正偏移上的错误。
+6. 为了减少本地化错误，使用 CNN 特征训练回归模型来校正预测的检测窗口在边界框校正偏移上的错误。
 
 ## 边界框回归
 
 给定一个预测的边界框坐标 $\mathbf{p} = (p_x, p_y, p_w, p_h)$（中心坐标、宽度、高度）及其对应的真实框坐标 $\mathbf{g} = (g_x, g_y, g_w, g_h)$，回归器被配置为学习两个中心之间的尺度不变变换和宽度和高度之间的对数尺度变换。所有的变换函数以 $\mathbf{p}$ 为输入。
 
-$$ \begin{aligned} \hat{g}_x &= p_w d_x(\mathbf{p}) + p_x \\ \hat{g}_y &= p_h d_y(\mathbf{p}) + p_y \\ \hat{g}_w &= p_w \exp({d_w(\mathbf{p})}) \\ \hat{g}_h &= p_h \exp({d_h(\mathbf{p})}) \end{aligned} $$![](img/f6f2f6a721863b9b53fa1270684b7014.png)
+$$ \begin{aligned} \hat{g}_x &= p_w d_x(\mathbf{p}) + p_x \\ \hat{g}_y &= p_h d_y(\mathbf{p}) + p_y \\ \hat{g}_w &= p_w \exp({d_w(\mathbf{p})}) \\ \hat{g}_h &= p_h \exp({d_h(\mathbf{p})}) \end{aligned} $$
 
-图 2\. 预测和真实边界框之间的变换示意图。
+![](img/f6f2f6a721863b9b53fa1270684b7014.png)
+
+图 2. 预测和真实边界框之间的变换示意图。
 
 应用这种转换的明显好处是，所有边界框校正函数 $d_i(\mathbf{p})$（其中 $i \in \{ x, y, w, h \}$）可以取任何值在 [-∞, +∞] 之间。它们学习的目标是：
 
@@ -87,11 +90,11 @@ $$ \mathcal{L}_\text{reg} = \sum_{i \in \{x, y, w, h\}} (t_i - d_i(\mathbf{p}))�
 
 通过查看 R-CNN 学习步骤，您可以轻松发现训练 R-CNN 模型是昂贵且缓慢的，因为以下步骤涉及大量工作：
 
-+   运行选择性搜索为每个图像提出 2000 个区域候选项；
++ 运行选择性搜索为每个图像提出 2000 个区域候选项；
 
-+   为每个图像区域生成 CNN 特征向量（N 个图像 * 2000）。
++ 为每个图像区域生成 CNN 特征向量（N 个图像 * 2000）。
 
-+   整个过程涉及三个模型分别进行，没有太多共享计算：用于图像分类和特征提取的卷积神经网络；用于识别目标对象的顶部 SVM 分类器；以及用于收紧区域边界框的回归模型。
++ 整个过程涉及三个模型分别进行，没有太多共享计算：用于图像分类和特征提取的卷积神经网络；用于识别目标对象的顶部 SVM 分类器；以及用于收紧区域边界框的回归模型。
 
 # 快速 R-CNN
 
@@ -99,7 +102,7 @@ $$ \mathcal{L}_\text{reg} = \sum_{i \in \{x, y, w, h\}} (t_i - d_i(\mathbf{p}))�
 
 ![](img/b926ca2835bf54fa92ee318dccf8b907.png)
 
-图 4\. Fast R-CNN 的架构。（图片来源：[Girshick, 2015](https://arxiv.org/pdf/1504.08083.pdf)）
+图 4. Fast R-CNN 的架构。（图片来源：[Girshick, 2015](https://arxiv.org/pdf/1504.08083.pdf)）
 
 ## RoI 池化
 
@@ -107,33 +110,38 @@ $$ \mathcal{L}_\text{reg} = \sum_{i \in \{x, y, w, h\}} (t_i - d_i(\mathbf{p}))�
 
 ![](img/435bd19fe9e77a08a031e68663f3e764.png)
 
-图 5\. RoI 池化（图片来源：[斯坦福 CS231n 幻灯片](http://cs231n.stanford.edu/slides/2016/winter1516_lecture8.pdf)）
+图 5. RoI 池化（图片来源：[斯坦福 CS231n 幻灯片](http://cs231n.stanford.edu/slides/2016/winter1516_lecture8.pdf)）
 
 ## 模型工作流程
 
 Fast R-CNN 的工作原理总结如下；许多步骤与 R-CNN 中相同：
 
-1.  首先，在图像分类任务上对卷积神经网络进行预训练。
+1. 首先，在图像分类任务上对卷积神经网络进行预训练。
 
-1.  通过选择性搜索提出区域（每个图像约 2k 个候选区域）。
+2. 通过选择性搜索提出区域（每个图像约 2k 个候选区域）。
 
-1.  修改预训练的 CNN：
+3. 修改预训练的 CNN：
 
-    +   用 RoI 池化 层替换预训练 CNN 的最后一个最大池化层。RoI 池化层输出区域提议的固定长度特征向量。共享 CNN 计算是有意义的，因为同一图像的许多区域提议高度重叠。
+   + 用 RoI 池化 层替换预训练 CNN 的最后一个最大池化层。RoI 池化层输出区域提议的固定长度特征向量。共享 CNN 计算是有意义的，因为同一图像的许多区域提议高度重叠。
 
-    +   用全连接层和 K + 1 类别的 softmax 替换最后一个全连接层和最后一个 softmax 层（K 类别）。
+   + 用全连接层和 K + 1 类别的 softmax 替换最后一个全连接层和最后一个 softmax 层（K 类别）。
 
-1.  最终模型分为两个输出层：
+4. 最终模型分为两个输出层：
 
-    +   一个 K + 1 类别的 softmax 估计器（与 R-CNN 中相同，+1 是“背景”类别），为每个 RoI 输出一个离散概率分布。
+   + 一个 K + 1 类别的 softmax 估计器（与 R-CNN 中相同，+1 是“背景”类别），为每个 RoI 输出一个离散概率分布。
 
-    +   一个边界框回归模型，为每个 K 类别预测相对于原始 RoI 的偏移量。
+   + 一个边界框回归模型，为每个 K 类别预测相对于原始 RoI 的偏移量。
 
 ## 损失函数
 
 该模型针对结合两个任务（分类 + 定位）的损失进行优化：
 
-| **符号** | **解释** | | $u$ | 真实类别标签，$ u \in 0, 1, \dots, K$；按照惯例，全面背景类别为 $u = 0$。 | | $p$ | K + 1 类别的离散概率分布（每个 RoI）：$p = (p_0, \dots, p_K)$，通过全连接层的 K + 1 输出进行 softmax 计算。 | | $v$ | 真实边界框 $ v = (v_x, v_y, v_w, v_h) $。 | | $t^u$ | 预测的边界框修正，$t^u = (t^u_x, t^u_y, t^u_w, t^u_h)$。参见上文。 | {:.info}
+| **符号** | **解释** |
+| --- | --- |
+| $u$ | 真实类别标签，$ u \in 0, 1, \dots, K$；按照惯例，全面背景类别为 $u = 0$。 |
+| $p$ | K + 1 类别的离散概率分布（每个 RoI）：$p = (p_0, \dots, p_K)$，通过全连接层的 K + 1 输出进行 softmax 计算。 |
+| $v$ | 真实边界框 $ v = (v_x, v_y, v_w, v_h) $。 |
+| $t^u$ | 预测的边界框修正，$t^u = (t^u_x, t^u_y, t^u_w, t^u_h)$。参见上文。 |
 
 损失函数将分类成本和边界框预测成本相加：$\mathcal{L} = \mathcal{L}_\text{cls} + \mathcal{L}_\text{box}$。对于“背景”RoI，$\mathcal{L}_\text{box}$会被指示函数$\mathbb{1} [u \geq 1]$忽略，定义如下：
 
@@ -145,9 +153,11 @@ $$ \begin{align*} \mathcal{L}(p, u, t^u, v) &= \mathcal{L}_\text{cls} (p, u) + \
 
 边界框损失$\mathcal{L}_{box}$应该使用**鲁棒**损失函数来衡量$t^u_i$和$v_i$之间的差异。这里采用了[smooth L1 loss](https://github.com/rbgirshick/py-faster-rcnn/files/764206/SmoothL1Loss.1.pdf)，据称对异常值不太敏感。
 
-$$ L_1^\text{smooth}(x) = \begin{cases} 0.5 x² & \text{if } \vert x \vert < 1\\ \vert x \vert - 0.5 & \text{otherwise} \end{cases} $$![](img/7d11a7ae31f6d1d8de930fec203f427b.png)
+$$ L_1^\text{smooth}(x) = \begin{cases} 0.5 x² & \text{if } \vert x \vert < 1\\ \vert x \vert - 0.5 & \text{otherwise} \end{cases} $$
 
-图 6。平滑 L1 损失的绘图，$y = L\_1^\text{smooth}(x)$。（图片来源：[link](https://github.com/rbgirshick/py-faster-rcnn/files/764206/SmoothL1Loss.1.pdf)）
+![](img/7d11a7ae31f6d1d8de930fec203f427b.png)
+
+图 6. 平滑 L1 损失的绘图，$y = L\_1^\text{smooth}(x)$。（图片来源：[link](https://github.com/rbgirshick/py-faster-rcnn/files/764206/SmoothL1Loss.1.pdf)）
 
 ## 速度瓶颈
 
@@ -159,39 +169,58 @@ Fast R-CNN 在训练和测试时间上都快得多。然而，改进并不是很
 
 ![](img/1f1d9fab72eb50db18ab81ddffc21984.png)
 
-图 7。Faster R-CNN 模型示意图。（图片来源：[Ren et al., 2016](https://arxiv.org/pdf/1506.01497.pdf)）
+图 7. Faster R-CNN 模型示意图。（图片来源：[Ren et al., 2016](https://arxiv.org/pdf/1506.01497.pdf)）
 
 ## 模型工作流程
 
-1.  在图像分类任务上预训练 CNN 网络。
+1. 在图像分类任务上预训练 CNN 网络。
 
-1.  对区域建议任务端到端微调 RPN（区域建议网络），该任务由预训练图像分类器初始化。正样本的 IoU（交并比）> 0.7，而负样本的 IoU < 0.3。
+2. 对区域建议任务端到端微调 RPN（区域建议网络），该任务由预训练图像分类器初始化。正样本的 IoU（交并比）> 0.7，而负样本的 IoU < 0.3。
 
-    +   在整个图像的卷积特征图上滑动一个小的 n x n 空间窗口。
+   + 在整个图像的卷积特征图上滑动一个小的 n x n 空间窗口。
 
-    +   在每个滑动窗口的中心，我们同时预测多个不同尺度和比例的区域。一个锚点是（滑动窗口中心，尺度，比例）的组合。例如，3 个尺度 + 3 个比例 => 每个滑动位置有 k=9 个锚点。
+   + 在每个滑动窗口的中心，我们同时预测多个不同尺度和比例的区域。一个锚点是（滑动窗口中心，尺度，比例）的组合。例如，3 个尺度 + 3 个比例 => 每个滑动位置有 k=9 个锚点。
 
-1.  使用当前 RPN 生成的建议训练 Fast R-CNN 目标检测模型
+3. 使用当前 RPN 生成的建议训练 Fast R-CNN 目标检测模型
 
-1.  然后使用 Fast R-CNN 网络初始化 RPN 训练。保持共享的卷积层，只微调 RPN 特定的层。在这个阶段，RPN 和检测网络共享卷积层！
+4. 然后使用 Fast R-CNN 网络初始化 RPN 训练。保持共享的卷积层，只微调 RPN 特定的层。在这个阶段，RPN 和检测网络共享卷积层！
 
-1.  最后微调 Fast R-CNN 的唯一层
+5. 最后微调 Fast R-CNN 的唯一层
 
-1.  如果需要，步骤 4-5 可以重复训练 RPN 和 Fast R-CNN。
+6. 如果需要，步骤 4-5 可以重复训练 RPN 和 Fast R-CNN。
 
 ## 损失函数
 
 Faster R-CNN 针对多任务损失函数进行了优化，类似于 Fast R-CNN。
 
-| **符号** | **解释** | | $p_i$ | 预测锚点 i 是对象的概率。 | | $p^*_i$ | 锚点 i 是否为对象的基本真值标签（二元）。 | | $t_i$ | 预测的四个参数化坐标。 | | $t^*_i$ | 基本真值坐标。 | | $N_\text{cls}$ | 规范化项，设为论文中的小批量大小（~256）。 | | $N_\text{box}$ | 规范化项，设为锚点位置数量（~2400）。 | | $\lambda$ | 平衡参数，设为论文中的 ~10（使得 $\mathcal{L}_\text{cls}$ 和 $\mathcal{L}_\text{box}$ 项大致等权）。 | {:.info}
+
+
+| **符号** | **解释** |
+|---------|---------|
+| `$p_i$` | 预测锚点 `i` 是对象的概率。 |
+| `$p^*_i$` | 锚点 `i` 是否为对象的基本真值标签（二元）。 |
+| `$t_i$` | 预测的四个参数化坐标。 |
+| `$t^*_i$` | 基本真值坐标。 |
+| `$N_\text{cls}$` | 规范化项，设为论文中的小批量大小（~256）。 |
+| `$N_\text{box}$` | 规范化项，设为锚点位置数量（~2400）。 |
+| `$\lambda$` | 平衡参数，设为论文中的 ~10（使得 `$\mathcal{L}_\text{cls}$` 和 `$\mathcal{L}_\text{box}$` 项大致等权）。 |
+
+{:.info}
 
 多任务损失函数结合了分类和边界框回归的损失：
 
-$$ \begin{align*} \mathcal{L} &= \mathcal{L}_\text{cls} + \mathcal{L}_\text{box} \\ \mathcal{L}(\{p_i\}, \{t_i\}) &= \frac{1}{N_\text{cls}} \sum_i \mathcal{L}_\text{cls} (p_i, p^*_i) + \frac{\lambda}{N_\text{box}} \sum_i p^*_i \cdot L_1^\text{smooth}(t_i - t^*_i) \\ \end{align*} $$
+$$
+\begin{align*}
+\mathcal{L} &= \mathcal{L}_\text{cls} + \mathcal{L}_\text{box} \\
+\mathcal{L}(\{p_i\}, \{t_i\}) &= \frac{1}{N_\text{cls}} \sum_i \mathcal{L}_\text{cls} (p_i, p^*_i) + \frac{\lambda}{N_\text{box}} \sum_i p^*_i \cdot L_1^\text{smooth}(t_i - t^*_i) \\
+\end{align*}
+$$
 
-其中 $\mathcal{L}_\text{cls}$ 是两类之间的对数损失函数，我们可以通过将多类分类简单地转换为二元分类来预测样本是目标对象还是非目标对象。$L_1^\text{smooth}$ 是平滑的 L1 损失。
+其中 `$\mathcal{L}_\text{cls}$` 是两类之间的对数损失函数，我们可以通过将多类分类简单地转换为二元分类来预测样本是目标对象还是非目标对象。`$L_1^\text{smooth}$` 是平滑的 L1 损失。
 
-$$ \mathcal{L}_\text{cls} (p_i, p^*_i) = - p^*_i \log p_i - (1 - p^*_i) \log (1 - p_i) $$
+$$
+\mathcal{L}_\text{cls} (p_i, p^*_i) = - p^*_i \log p_i - (1 - p^*_i) \log (1 - p_i)
+$$
 
 # Mask R-CNN
 
@@ -199,7 +228,7 @@ Mask R-CNN（[He et al., 2017](https://arxiv.org/pdf/1703.06870.pdf)）将 Faste
 
 ![](img/182d643f5e586857efe73e7c9d8a8493.png)
 
-图 8\. Mask R-CNN 是带有图像分割的 Faster R-CNN 模型。（图片来源：[He et al., 2017](https://arxiv.org/pdf/1703.06870.pdf)）
+图 8. Mask R-CNN 是带有图像分割的 Faster R-CNN 模型。（图片来源：[He et al., 2017](https://arxiv.org/pdf/1703.06870.pdf)）
 
 因为像素级分割需要比边界框更精细的对齐，Mask R-CNN 改进了 RoI 池化层（称为“RoIAlign 层”），使得 RoI 能够更好地、更精确地映射到原始图像的区域。
 
@@ -209,7 +238,7 @@ Mask R-CNN（[He et al., 2017](https://arxiv.org/pdf/1703.06870.pdf)）将 Faste
 
 ## RoIAlign
 
-RoIAlign 层旨在修复 RoI 池化中由量化引起的位置不对齐。RoIAlign 消除了哈希量化，例如，通过使用 x/16 而不是[x/16]，以便提取的特征可以与输入像素正确对齐。用于计算输入中浮点位置值的双线性插值。
+RoIAlign 层旨在修复 RoI 池化中由量化引起的位置不对齐。RoIAlign 消除了哈希量化，例如，通过使用 `x/16` 而不是 `[x/16]`，以便提取的特征可以与输入像素正确对齐。用于计算输入中浮点位置值的双线性插值。
 
 ![](img/4a072df929e7e8453eb3ef190cc6c799.png)
 
@@ -217,15 +246,17 @@ RoIAlign 层旨在修复 RoI 池化中由量化引起的位置不对齐。RoIAli
 
 ## 损失函数
 
-Mask R-CNN 的多任务损失函数结合了分类、定位和分割掩模的损失：$ \mathcal{L} = \mathcal{L}_\text{cls} + \mathcal{L}_\text{box} + \mathcal{L}_\text{mask}$，其中 $\mathcal{L}_\text{cls}$ 和 $\mathcal{L}_\text{box}$ 与 Faster R-CNN 中的相同。
+Mask R-CNN 的多任务损失函数结合了分类、定位和分割掩模的损失：`$ \mathcal{L} = \mathcal{L}_\text{cls} + \mathcal{L}_\text{box} + \mathcal{L}_\text{mask}$`，其中 `$\mathcal{L}_\text{cls}$` 和 `$\mathcal{L}_\text{box}$` 与 Faster R-CNN 中的相同。
 
-掩模分支为每个 RoI 和每个类别生成一个大小为 m x m 的掩模；总共有 K 个类别。因此，总输出大小为$K \cdot m²$。因为模型试图为每个类别学习一个掩模，所以没有类别之间为生成掩模而竞争。
+掩模分支为每个 RoI 和每个类别生成一个大小为 `m x m` 的掩模；总共有 `K` 个类别。因此，总输出大小为 `$K \cdot m²$`。因为模型试图为每个类别学习一个掩模，所以没有类别之间为生成掩模而竞争。
 
-$\mathcal{L}_\text{mask}$ 被定义为平均二元交叉熵损失，仅在区域与地面真实类别 k 相关联时才包括第 k 个掩模。
+`$\mathcal{L}_\text{mask}$` 被定义为平均二元交叉熵损失，仅在区域与地面真实类别 `k` 相关联时才包括第 `k` 个掩模。
 
-$$ \mathcal{L}_\text{mask} = - \frac{1}{m²} \sum_{1 \leq i, j \leq m} \big[ y_{ij} \log \hat{y}^k_{ij} + (1-y_{ij}) \log (1- \hat{y}^k_{ij}) \big] $$
+$$
+\mathcal{L}_\text{mask} = - \frac{1}{m²} \sum_{1 \leq i, j \leq m} \big[ y_{ij} \log \hat{y}^k_{ij} + (1-y_{ij}) \log (1- \hat{y}^k_{ij}) \big]
+$$
 
-其中 $y_{ij}$ 是大小为 m x m 的真实掩模中单元格(i, j)的标签；$\hat{y}_{ij}^k$ 是为地面真实类别 k 学习的掩模中相同单元格的预测值。
+其中 `$y_{ij}$` 是大小为 `m x m` 的真实掩模中单元格 `(i, j)` 的标签；`$\hat{y}_{ij}^k$` 是为地面真实类别 `k` 学习的掩模中相同单元格的预测值。
 
 # R-CNN 家族模型总结
 
@@ -233,7 +264,7 @@ $$ \mathcal{L}_\text{mask} = - \frac{1}{m²} \sum_{1 \leq i, j \leq m} \big[ y_{
 
 ![](img/a8a0a7466f3ee63a338ef5ebe9365638.png)
 
-* * *
+---
 
 引用为：
 
@@ -244,7 +275,7 @@ $$ \mathcal{L}_\text{mask} = - \frac{1}{m²} \sum_{1 \leq i, j \leq m} \big[ y_{
   journal = "lilianweng.github.io",
   year    = "2017",
   url     = "https://lilianweng.github.io/posts/2017-12-31-object-recognition-part-3/"
-} 
+}
 ```
 
 # 参考文献

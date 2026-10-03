@@ -1,3 +1,4 @@
+
 # 介绍数据成熟度网络研讨会系列
 
 > 原文：<https://web.archive.org/web/20221129035725/https://www.datacamp.com/blog/introducing-the-data-maturity-webinar-series>
@@ -8,17 +9,17 @@
 
 数据素养之路由四个阶段的成熟度谱组成，首先是数据反应、数据扩展、数据渐进，最后是数据素养。为了从一个阶段进入下一个阶段，五个关键杠杆需要持续的监测和投资。这五个杠杆就是我们所说的 IPTOP 框架。
 
-*   **基础架构:**可扩展的数据基础架构，可确保数据在整个组织内可收集、可发现、可靠、可理解、合规且可操作。
-*   **People:** 打造一种数据驱动的文化，在这种文化中，所有员工都理解数据的价值，并拥有处理数据的技能，而不论其角色如何(这并不意味着每个人都需要编码！).
-*   **工具:**数据从业者使用的工具、软件和系统，以及如何通过降低数据使用门槛的框架进一步推动数据民主化。
-*   **组织:**如何组织、开发和培养数据人才，以及采用在整个组织中推广可扩展数据科学的组织模式。
-*   **流程:**数据专家和团队采用的流程，使他们的工作更具可预测性和协作性，并确保与业务目标保持一致。
+* **基础架构：**可扩展的数据基础架构，可确保数据在整个组织内可收集、可发现、可靠、可理解、合规且可操作。
+* **People：**打造一种数据驱动的文化，在这种文化中，所有员工都理解数据的价值，并拥有处理数据的技能，而不论其角色如何（这并不意味着每个人都需要编码！）。
+* **工具：**数据从业者使用的工具、软件和系统，以及如何通过降低数据使用门槛的框架进一步推动数据民主化。
+* **组织：**如何组织、开发和培养数据人才，以及采用在整个组织中推广可扩展数据科学的组织模式。
+* **流程：**数据专家和团队采用的流程，使他们的工作更具可预测性和协作性，并确保与业务目标保持一致。
 
 [数据成熟度评估](https://web.archive.org/web/20220810143027/https://www.datacamp.com/resources/tools/take-datacamps-data-maturity-assessment)帮助数百家组织了解他们在数据成熟度谱中的位置。这就是为什么我们非常兴奋地宣布将在整个 8 月举办一个由四部分组成的网络研讨会系列，专门讨论数据成熟度的来龙去脉，以及您的组织如何成为数据驱动型组织。
 
 ## 数据成熟度网络研讨会系列的预期
 
-在我们由四部分组成的数据成熟度网络研讨会系列中，我们将深入探讨如何在数据成熟度方面取得进展。以下是您可能会遇到的不同会议:
+在我们由四部分组成的数据成熟度网络研讨会系列中，我们将深入探讨如何在数据成熟度方面取得进展。以下是您可能会遇到的不同会议：
 
 ### [数据成熟度的 5 个维度](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-dimentions)—美国东部时间 8 月 4 日上午 11 点
 
@@ -42,7 +43,7 @@
 
 我们很高兴分享我们从[数据成熟度评估](https://web.archive.org/web/20220810143027/https://www.datacamp.com/resources/tools/take-datacamps-data-maturity-assessment)中学到的东西，并揭示贵组织如何在数据成熟度方面取得进步。使用以下链接注册数据成熟度网络研讨会系列。
 
-*   [数据成熟度的 5 个维度](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-dimentions)—美国东部时间 8 月 4 日上午 11 点
-*   [数据成熟度的基础架构组成部分](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-infrastructure)—美国东部时间 8 月 11 日上午 11 点
-*   [数据成熟度的人员&组织组成](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-people-organization)—美国东部时间 8 月 18 日上午 11 点
-*   [数据成熟度的工具和流程部分](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-tools-processes)—美国东部时间 8 月 25 日上午 11 点
+* [数据成熟度的 5 个维度](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-dimentions)—美国东部时间 8 月 4 日上午 11 点
+* [数据成熟度的基础架构组成部分](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-infrastructure)—美国东部时间 8 月 11 日上午 11 点
+* [数据成熟度的人员&组织组成](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-people-organization)—美国东部时间 8 月 18 日上午 11 点
+* [数据成熟度的工具和流程部分](https://web.archive.org/web/20220810143027/https://www.datacamp.com/webinars/data-maturity-tools-processes)—美国东部时间 8 月 25 日上午 11 点

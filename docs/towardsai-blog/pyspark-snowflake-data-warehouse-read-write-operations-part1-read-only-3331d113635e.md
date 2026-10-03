@@ -1,3 +1,5 @@
+
+
 # PySpark 雪花数据仓库读写操作—第 1 部分(只读)
 
 > 原文：<https://pub.towardsai.net/pyspark-snowflake-data-warehouse-read-write-operations-part1-read-only-3331d113635e?source=collection_archive---------2----------------------->
@@ -12,29 +14,29 @@
 
 py spark-雪花
 
-1.  **从亚马逊 S3 桶加载数据到雪花 DB 表**
+## 1. 从亚马逊 S3 桶加载数据到雪花 DB 表
 
 > 雪花提供 30 天免费试用。创建您的免费等级帐户，享受学习的好处。
 
-**AWS S3 时段中的数据:**
+### AWS S3 时段中的数据：
 
 ![](img/1314e7ec36e4b3cecd9731dd962f11c5.png)
 
-**雪花表加载数据前的设置:**
+### 雪花表加载数据前的设置：
 
-1.  创建**雪花自由层账户**并创建**数据库**如下:
+1. 创建**雪花自由层账户**并创建**数据库**如下：
 
 ![](img/ce9f499720ef3f30b6f3b87ee22314c4.png)
 
-2.创建一个指向 AWS S3 存储桶的**阶段**:
+2. 创建一个指向 AWS S3 存储桶的**阶段**：
 
 ![](img/7ee72ae4f90a7c82b381b258842896fe.png)
 
-3.在**文件格式**选项卡下，创建一个 CSV 文件格式，用于将数据从 AWS S3 加载到雪花表格。
+3. 在**文件格式**选项卡下，创建一个 CSV 文件格式，用于将数据从 AWS S3 加载到雪花表格。
 
 ![](img/7a3a600c38e71aac48c6187ab09e059c.png)
 
-4.下一步是创建雪花表**“EMP”，**转到**工作表**选项卡，执行 SnowSQL DDL 命令创建一个表。
+4. 下一步是创建雪花表**“EMP”**，转到**工作表**选项卡，执行 SnowSQL DDL 命令创建一个表。
 
 ```
 create table emp( empno INTEGER, 
@@ -48,7 +50,7 @@ create table emp( empno INTEGER,
 
 Snow DDL
 
-5.接下来，将数据从 AWS S3 复制到雪花表。
+5. 接下来，将数据从 AWS S3 复制到雪花表。
 
 ```
 copy into learning_db.emp 
@@ -62,15 +64,15 @@ on_error=’skip_file’;
 
 > **csv_data_loads** 表示我们指向 S3 桶**的**阶段**位置 csv_loads** 是我们为 csv 数据集创建的**文件格式**。
 
-使用 SnowSQL 验证数据集:
+使用 SnowSQL 验证数据集：
 
 ![](img/27977dc8914133eddd3b9134bf5ce542.png)
 
 数据成功加载到雪花。
 
-**2。使用 PySpark 读取雪花表。**
+## 2. 使用 PySpark 读取雪花表
 
-导入先决条件并设置 spark 配置:
+导入先决条件并设置 spark 配置：
 
 ```
 import findspark
@@ -82,7 +84,7 @@ os.environ[‘PYSPARK_SUBMIT_ARGS’] = ‘ — packages net.snowflake:snowflake
 spark._jvm.net.snowflake.spark.snowflake.SnowflakeConnectorUtils.enablePushdownSession(spark._jvm.org.apache.spark.sql.SparkSession.builder().getOrCreate())
 ```
 
-设置雪花连接属性:
+设置雪花连接属性：
 
 ```
 sfOptions = {
@@ -104,14 +106,12 @@ df.show()
 
 数据验证成功后，我们可以连接到 spark 并将雪花表中的数据读入 Spark。
 
-# 总结:
+## 总结
 
-将 AWS S3 数据加载到雪花数据库表中
-
-雪花阶段和文件格式创建。
-
-SnowSQL 命令如 DDL 和复制数据。
-
-使用 Pyspark 读取雪花表数据
+- 将 AWS S3 数据加载到雪花数据库表中
+- 雪花阶段和文件格式创建
+- SnowSQL 命令如 DDL 和复制数据
+- 使用 Pyspark 读取雪花表数据
 
 感谢大家阅读我的博客。请分享您的观点和反馈。
+

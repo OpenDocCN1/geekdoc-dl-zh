@@ -1,3 +1,4 @@
+
 # ESPnet 入门
 
 > 原文：<https://www.assemblyai.com/blog/getting-started-with-espnet/>
@@ -10,13 +11,13 @@
 
 ## 介绍
 
-如上所述，ESPnet 是一个端到端的语音处理工具包，涵盖了广泛的语音处理应用程序，包括:
+如上所述，ESPnet 是一个端到端的语音处理工具包，涵盖了广泛的语音处理应用程序，包括：
 
-1.  自动语音识别(ASR)
-2.  文本到语音转换
-3.  [扬声器二进制化](https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis-in-2022/)
-4.  语音翻译，以及
-5.  语音增强
+1. 自动语音识别(ASR)
+2. 文本到语音转换
+3. [扬声器二进制化](https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis-in-2022/)
+4. 语音翻译，以及
+5. 语音增强
 
 ESPnet 最初建立在另一个开源语音处理工具包 [Kaldi](https://kaldi-asr.org/) 之上。随着 ESPnet 2 的发布，完全不再需要 Kaldi，尽管 ESPnet 2 保持了 Kaldi 风格的数据准备以保持一致性。
 
@@ -30,13 +31,13 @@ ESPnet 的伟大之处在于，它是用 Python 编写的**，这是许多机器
 
 ## 如何使用预训练的 ESPnet 模型进行语音识别
 
-在本教程中，我们将转录葛底斯堡演说第一行的音频文件。下面附上音频剪辑:
+在本教程中，我们将转录葛底斯堡演说第一行的音频文件。下面附上音频剪辑：
 
 Gettysburg Address (First Line)0:00/0:101×
 
 不幸的是，ESPnet 可能很难工作，所以对于本教程来说，我们将使用 Ubuntu 18.04.06 LTS ，它的 ISO 可以在[这里](https://releases.ubuntu.com/18.04/)找到。您可以使用此 ISO 在 VMware 中启动虚拟机，并完全按照本教程进行操作。
 
-首先，我们需要安装一些必要的软件包。打开终端并执行以下命令:
+首先，我们需要安装一些必要的软件包。打开终端并执行以下命令：
 
 ```py
 sudo apt update
@@ -45,14 +46,14 @@ yes | sudo apt install ffmpeg sox cmake git virtualenv libfreetype6-dev gcc
 yes | sudo apt-get install python3-dev libxml2-dev libxmlsec1-dev
 ```
 
-现在，克隆[教程报告](https://github.com/AssemblyAI-Examples/intro-to-espnet)并导航到其中:
+现在，克隆[教程报告](https://github.com/AssemblyAI-Examples/intro-to-espnet)并导航到其中：
 
 ```py
 git clone https://github.com/AssemblyAI-Examples/intro-to-espnet.git
 cd intro-to-espnet
 ```
 
-接下来，创建一个 virtualenv 并安装所有必需的软件包:
+接下来，创建一个 virtualenv 并安装所有必需的软件包：
 
 ```py
 virtualenv venv -p /usr/bin/python3.6
@@ -60,7 +61,7 @@ source venv/bin/activate
 pip install --no-cache-dir -r requirements.txt
 ```
 
-现在我们已经完成了设置，**我们可以通过简单地执行`speech2text.py`将我们的音频文件转录成一行**:
+现在我们已经完成了设置，**我们可以通过简单地执行`speech2text.py`将我们的音频文件转录成一行**：
 
 ```py
 python3 -m speech2text.py
@@ -70,19 +71,19 @@ python3 -m speech2text.py
 
 ### 结果
 
-下面可以看到地面真相转录，以供参考:
+下面可以看到地面真相转录，以供参考：
 
 #### 地面实况; 真值（机器学习）
 
 八十七年前，我们的先辈在这个大陆上创建了一个新国家，它孕育于自由之中，奉行人人生而平等的原则
 
-接下来我们有由最好的 ESPnet 模型生成的脚本(也是`speech2text.py`中的默认脚本)——一个基于 Transformer 的模型，它产生了 **0 个错误**:
+接下来我们有由最好的 ESPnet 模型生成的脚本(也是`speech2text.py`中的默认脚本)——一个基于 Transformer 的模型，它产生了 **0 个错误**：
 
 #### 转录(模型 1) - 0% WER
 
 八十七年前，我们的先辈在这个大陆上创建了一个新国家，它孕育于自由之中，奉行人人生而平等的原则
 
-我们还展示了由另一个预训练的 ESPnet 模型生成的副本，在这种情况下，一个基于 Conformer 的模型产生了 **8 个错误**:
+我们还展示了由另一个预训练的 ESPnet 模型生成的副本，在这种情况下，一个基于 Conformer 的模型产生了 **8 个错误**：
 
 #### 转录(模型 2) - 27% WER
 
@@ -94,18 +95,14 @@ ESPnet 提供了许多其他可以探索的预训练模型。这些模型中的�
 
 为了了解这种预训练的 ESPnet 模型与其他 ASR 解决方案相比如何，我们首先考虑 Kaldi，我们使用其预训练的[LibriSpeech ASR 模型](https://kaldi-asr.org/models/m13)。关于使用这个模型和开始使用 [Kaldi 语音识别](https://www.assemblyai.com/blog/kaldi-speech-recognition-for-beginners-a-simple-tutorial/)的完整指南，请参见链接文章。
 
-LibriSpeech 预训练 Kaldi 模型产生 **5 个误差**，对应于 **17%的 WER** 。相应的文字记录如下:
+LibriSpeech 预训练 Kaldi 模型产生 **5 个误差**，对应于 **17%的 WER** 。相应的文字记录如下：
 
 七年前，我们的先辈们创建了 T2，在这个大陆上诞生了一个新的国家——T4、自由、T7——奉行人人生而平等的原则
 
-除了 ESPnet 和 Kaldi 的开源选项，我们还测试了几个[云语音转文本 API](https://www.assemblyai.com/blog/the-top-free-speech-to-text-apis-and-open-source-engines/)进行比较。结果总结在下表中:
+除了 ESPnet 和 Kaldi 的开源选项，我们还测试了几个[云语音转文本 API](https://www.assemblyai.com/blog/the-top-free-speech-to-text-apis-and-open-source-engines/)进行比较。结果总结在下表中：
 
 | **ASR 框架/平台** | **单词错误率** |
-| 
-
-* * *
-
- |
+| --- | --- |
 | ESPnet -模型 1 | 0% |
 | ESPnet -模型 2 | 27% |
 | 卡尔迪-李伯希模型 | 17% |
@@ -212,7 +209,7 @@ for file in files:
         text, est_rate = get_transcript(f'{path}/audio/{file}')
 ```
 
-转录后，我们读入每个音频文件的`text`文件夹中的真实对应转录，然后打印出地面真实和假设转录:
+转录后，我们读入每个音频文件的`text`文件夹中的真实对应转录，然后打印出地面真实和假设转录：
 
 ```py
  # Fetch true transcript

@@ -1,14 +1,15 @@
+
 # 如何获得高级数据科学家的职位
 
 > 原文：<https://pub.towardsai.net/how-to-land-a-senior-data-scientist-position-e3cf1bb0e555?source=collection_archive---------0----------------------->
 
-## [数据科学](https://towardsai.net/p/category/data-science)
+## 数据科学
 
 ## 作为一名大四学生，如何在数据科学面试中脱颖而出
 
 ![](img/518e47b844d5b6bcf476657fad372320.png)
 
-照片由[海蒂·芬](https://unsplash.com/@heidifin?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
+照片由海蒂·芬在 Unsplash 上拍摄
 
 您已经在数据科学行业工作了几年，并且已经准备好超越入门级职位。唯一的问题是你不知道怎么做。如何获得高级数据科学家的职位？
 
@@ -20,20 +21,20 @@
 
 # 目录
 
-*   [高级和初级数据科学家的区别](#2129)
-    - [你能影响你在面试中的排名吗？](#2653)
-*   [展示自己是学长:产品案例面试](#8e92)
-    - [展示对语境的认知](#13f0)-
-    -[展示高级解决问题的技巧](#9b25)
-    - [运用战略思维](#2a3c)
-*   [展示自己是学长:行为面试](#4747)
-    - [呈现自己的多重属性](#bf25)
-    - [积极主动](#0e9d)
-*   [展示自己作为学长:演示](#2e49)
-    - [展示自己最好的东西](#d539)
-    - [凸显自己的影响力](#ed06)
-    - [专业地接受反馈](#e77a)
-*   [结论](#a144)
+* [高级和初级数据科学家的区别](#2129)
+  * [你能影响你在面试中的排名吗？](#2653)
+* [展示自己是学长:产品案例面试](#8e92)
+  * [展示对语境的认知](#13f0)
+  * [展示高级解决问题的技巧](#9b25)
+  * [运用战略思维](#2a3c)
+* [展示自己是学长:行为面试](#4747)
+  * [呈现自己的多重属性](#bf25)
+  * [积极主动](#0e9d)
+* [展示自己作为学长:演示](#2e49)
+  * [展示自己最好的东西](#d539)
+  * [凸显自己的影响力](#ed06)
+  * [专业地接受反馈](#e77a)
+* [结论](#a144)
 
 # 高级和初级数据科学家的区别
 
@@ -85,7 +86,7 @@
 
 ![](img/9057c3c8196a479a44cfd01249c8a6fb.png)
 
-[Startaê Team](https://unsplash.com/@startaeteam?utm_source=medium&utm_medium=referral) 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上的照片
+Startaê Team 在 Unsplash 上的照片
 
 例如，优步正在测试一个新的推荐项目，以获得新的驱动程序。实验表明这个项目在短期内会亏损。这可能会让这个项目看起来是个坏主意，但是这个项目可能仍然有战略利益。获得更多的司机导致更好的供应来满足需求，并且新获得的司机可以向平台推荐更多的司机。这两者最终都可能增加优步的市场份额，并有助于保持其竞争优势。
 
@@ -107,7 +108,7 @@
 
 ![](img/ef3b7c4ccce9e6a0072c0b6998745844.png)
 
-在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上[猎人赛跑](https://unsplash.com/@huntersrace?utm_source=medium&utm_medium=referral)的照片
+在 Unsplash 上猎人赛跑的照片
 
 除了展示你拥有能让你在高级职位上获得成功的品质，你还需要展示你的兴趣，并且你可以积极主动。你是怎么做到的？花时间为面试官准备好问题。
 
@@ -119,7 +120,7 @@
 
 ![](img/2f8e813fd5c155506cde7902eafe86b5.png)
 
-照片由[空气焦点](https://unsplash.com/@airfocus?utm_source=medium&utm_medium=referral)在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄
+照片由空气焦点在 Unsplash 上拍摄
 
 一名高效的数据科学家必须**是一名优秀的演示者**。你必须能够说服利益相关者接受你的想法。陈述给你一个机会向面试官展示你是如何掌控局面的，以及你有多有说服力。
 
@@ -151,17 +152,19 @@
 
 如果你喜欢这个帖子，想支持我…
 
-*   *订阅我的* [*YouTube 频道*](https://www.youtube.com/channel/UCAWsBMQY4KSuOuGODki-l7A)
-*   **跟我上* [*中*](https://medium.com/@emmading) *！**
-*   **连接上*[*Linkedin*](https://www.linkedin.com/in/emmading001/)*！**
-*   *前往[emmading.com/resources](https://www.emmading.com/resources)获取更多关于数据科学面试技巧和策略的免费资源！*
+* 订阅我的 [YouTube 频道](https://www.youtube.com/channel/UCAWsBMQY4KSuOuGODki-l7A)
+* 跟我上 [中](https://medium.com/@emmading) ！
+* 连接上 [Linkedin](https://www.linkedin.com/in/emmading001/) ！
+* 前往 [emmading.com/resources](https://www.emmading.com/resources) 获取更多关于数据科学面试技巧和策略的免费资源！
 
-*[](https://towardsdatascience.com/how-i-got-4-data-science-offers-and-doubled-my-income-2-months-after-being-laid-off-b3b6d2de6938) [## 我是如何获得 4 份数据科学工作邀请，并在被解雇后两个月内收入翻倍的
+[我是如何获得 4 份数据科学工作邀请，并在被解雇后两个月内收入翻倍的](https://towardsdatascience.com/how-i-got-4-data-science-offers-and-doubled-my-income-2-months-after-being-laid-off-b3b6d2de6938)
 
 ### 获得 100%现场报价率的秘诀
 
-towardsdatascience.com](https://towardsdatascience.com/how-i-got-4-data-science-offers-and-doubled-my-income-2-months-after-being-laid-off-b3b6d2de6938) [](https://towardsdatascience.com/how-to-get-data-science-interviews-finding-jobs-reaching-gatekeepers-and-getting-referrals-63a51c0078af) [## 如何获得数据科学面试:找工作、联系看门人和获得推荐
+towardsdatascience.com
+
+[如何获得数据科学面试:找工作、联系看门人和获得推荐](https://towardsdatascience.com/how-to-get-data-science-interviews-finding-jobs-reaching-gatekeepers-and-getting-referrals-63a51c0078af)
 
 ### 对于许多工作来说，获得面试机会自然是必不可少的，数据科学工作也不例外。虽然资源在…
 
-towardsdatascience.com](https://towardsdatascience.com/how-to-get-data-science-interviews-finding-jobs-reaching-gatekeepers-and-getting-referrals-63a51c0078af)*
+towardsdatascience.com

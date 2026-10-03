@@ -1,14 +1,15 @@
+
 # 在 Keras 中使用 Lambda 图层
 
 > 原文：<https://blog.paperspace.com/working-with-the-lambda-layer-in-keras/>
 
-Keras 是一个流行且易于使用的库，用于构建深度学习模型。它支持所有已知类型的层:输入层、密集层、卷积层、转置卷积层、整形层、归一化层、下降层、展平层和激活层。每一层都对数据执行特定的操作。
+Keras 是一个流行且易于使用的库，用于构建深度学习模型。它支持所有已知类型的层：输入层、密集层、卷积层、转置卷积层、整形层、归一化层、下降层、展平层和激活层。每一层都对数据执行特定的操作。
 
 也就是说，您可能希望对未应用于任何现有图层的数据执行操作，然后这些现有图层类型将无法满足您的任务。举一个简单的例子，假设您需要一个层来执行在模型架构的给定点添加固定数字的操作。因为没有现有的层可以做到这一点，所以您可以自己构建一个。
 
 在本教程中，我们将讨论在 Keras 中使用`Lambda`层。这允许您指定要作为函数应用的操作。我们还将看到在构建具有 lambda 层的模型时如何调试 Keras 加载特性。
 
-本教程涵盖的部分如下:
+本教程涵盖的部分如下：
 
 *   使用`Functional API`构建 Keras 模型
 *   添加一个`Lambda`层
@@ -16,9 +17,9 @@ Keras 是一个流行且易于使用的库，用于构建深度学习模型。�
 *   保存和加载带有 lambda 层的模型
 *   加载带有 lambda 层的模型时解决系统错误
 
-## **使用`Functional API`** 构建 Keras 模型
+## 使用`Functional API`构建 Keras 模型
 
-有三种不同的 API 可用于在 Keras 中构建模型:
+有三种不同的 API 可用于在 Keras 中构建模型：
 
 1.  顺序 API
 2.  功能 API
@@ -26,13 +27,13 @@ Keras 是一个流行且易于使用的库，用于构建深度学习模型。�
 
 你可以在[这篇文章](https://www.pyimagesearch.com/2019/10/28/3-ways-to-create-a-keras-model-with-tensorflow-2-0-sequential-functional-and-model-subclassing)中找到关于这些的更多信息，但是在本教程中，我们将重点关注使用 Keras `Functional API`来构建一个定制模型。由于我们想专注于我们的架构，我们将只使用一个简单的问题示例，并建立一个模型来识别 MNIST 数据集中的图像。
 
-要在 Keras 中构建模型，您需要将层堆叠在另一层之上。这些层在`keras.layers`模块中可用(在下面导入)。模块名由`tensorflow`前置，因为我们使用 TensorFlow 作为 Keras 的后端。
+要在 Keras 中构建模型，您需要将层堆叠在另一层之上。这些层在`keras.layers`模块中可用（在下面导入）。模块名由`tensorflow`前置，因为我们使用 TensorFlow 作为 Keras 的后端。
 
 ```py
 import tensorflow.keras.layers
 ```
 
-要创建的第一层是`Input`层。这是使用`tensorflow.keras.layers.Input()`类创建的。传递给这个类的构造函数的必要参数之一是`shape`参数，它指定了将用于训练的数据中每个样本的形状。在本教程中，我们将只使用密集层，因此输入应该是 1-D 矢量。因此，`shape`参数被赋予一个只有一个值的元组(如下所示)。值为 784，因为 MNIST 数据集中每个影像的大小为 28 x 28 = 784。可选的`name`参数指定该层的名称。
+要创建的第一层是`Input`层。这是使用`tensorflow.keras.layers.Input()`类创建的。传递给这个类的构造函数的必要参数之一是`shape`参数，它指定了将用于训练的数据中每个样本的形状。在本教程中，我们将只使用密集层，因此输入应该是 1-D 矢量。因此，`shape`参数被赋予一个只有一个值的元组（如下所示）。值为 784，因为 MNIST 数据集中每个影像的大小为 28 x 28 = 784。可选的`name`参数指定该层的名称。
 
 ```py
 input_layer = tensorflow.keras.layers.Input(shape=(784), name="input_layer")
@@ -60,7 +61,7 @@ dense_layer_3 = tensorflow.keras.layers.Dense(units=20, name="dense_layer_3")(ac
 activ_layer_3 = tensorflow.keras.layers.ReLU(name="relu_layer_3")(dense_layer_3)
 ```
 
-下一行根据 MNIST 数据集中的类数量将最后一个图层添加到网络架构中。因为 MNIST 数据集包括 10 个类(每个数字对应一个类)，所以此图层中使用的单位数为 10。
+下一行根据 MNIST 数据集中的类数量将最后一个图层添加到网络架构中。因为 MNIST 数据集包括 10 个类（每个数字对应一个类），所以此图层中使用的单位数为 10。
 
 ```py
 dense_layer_4 = tensorflow.keras.layers.Dense(units=10, name="dense_layer_4")(activ_layer_3)
@@ -84,7 +85,7 @@ model = tensorflow.keras.models.Model(input_layer, output_layer, name="model")
 model.compile(optimizer=tensorflow.keras.optimizers.Adam(lr=0.0005), loss="categorical_crossentropy")
 ```
 
-使用`model.summary()`我们可以看到模型架构的概述。输入层接受一个形状张量(None，784 ),这意味着每个样本必须被整形为一个 784 元素的向量。输出`Softmax`图层返回 10 个数字，每个数字都是该类 MNIST 数据集的分数。
+使用`model.summary()`我们可以看到模型架构的概述。输入层接受一个形状张量(None，784)，这意味着每个样本必须被整形为一个 784 元素的向量。输出`Softmax`图层返回 10 个数字，每个数字都是该类 MNIST 数据集的分数。
 
 ```py
 _________________________________________________________________
@@ -141,7 +142,7 @@ model.fit(x_train, y_train, epochs=20, batch_size=256, validation_data=(x_test, 
 
 至此，我们已经使用已经存在的层类型创建了模型架构。下一节讨论使用`Lambda`层构建定制操作。
 
-## **使用λ层**
+## 使用λ层
 
 假设在名为`dense_layer_3`的稠密层之后，我们想要对张量进行某种操作，比如给每个元素加值 2。我们如何做到这一点？现有的层都没有这样做，所以我们必须自己建立一个新的层。幸运的是，`Lambda`层的存在正是为了这个目的。大家讨论一下怎么用吧。
 
@@ -194,6 +195,10 @@ after_lambda_model = tensorflow.keras.models.Model(input_layer, lambda_layer, na
 ```
 
 下面列出了构建和训练整个网络的完整代码。
+
+
+
+# 使用 Lambda 层创建自定义层
 
 ```py
 import tensorflow.keras.layers
@@ -273,7 +278,7 @@ print(m2[0, :])
 
 在本节中，lambda 层用于对单个输入张量进行运算。在下一节中，我们将看到如何将两个输入张量传递给这一层。
 
-## **将一个以上的张量传递给λ层**
+## 将一个以上的张量传递给λ层
 
 假设我们想要做一个依赖于名为`dense_layer_3`和`relu_layer_3`的两层的操作。在这种情况下，我们必须调用 lambda 层，同时传递两个张量。这可以简单地通过创建一个包含所有这些张量的列表来完成，如下一行所示。
 
@@ -327,7 +332,7 @@ print(m3[0, :])
 
 使用 lambda 层现在很清楚了。下一节将讨论如何保存和加载使用 lambda 层的模型。
 
-## **保存并加载带有 Lambda 图层的模型**
+## 保存并加载带有 Lambda 图层的模型
 
 为了保存一个模型(不管它是否使用 lambda 层),使用了`save()`方法。假设我们只对保存主模型感兴趣，下面是保存它的代码行。
 
@@ -343,7 +348,7 @@ loaded_model = tensorflow.keras.models.load_model("model.h5")
 
 希望模型能够成功加载。不幸的是，Keras 中的一些问题可能会导致在加载带有 lambda 层的模型时出现`SystemError: unknown opcode`。这可能是由于使用 Python 版本构建模型并在另一个版本中使用它。我们将在下一节讨论解决方案。
 
-## **加载带有 Lambda 层的模型时解决系统错误**
+## 加载带有 Lambda 层的模型时解决系统错误
 
 为了解决这个问题，我们不打算以上面讨论的方式保存模型。相反，我们将使用`save_weights()`方法保存模型权重。
 
@@ -397,7 +402,7 @@ model.compile(optimizer=tensorflow.keras.optimizers.Adam(lr=0.0005), loss="categ
 model.load_weights('model_weights.h5')
 ```
 
-## **结论**
+## 结论
 
 本教程讨论了使用`Lambda`层创建自定义层，该层执行 Keras 中预定义层不支持的操作。`Lambda`类的构造函数接受一个指定层如何工作的函数，该函数接受调用层的张量。在函数内部，您可以执行任何想要的操作，然后返回修改后的张量。
 

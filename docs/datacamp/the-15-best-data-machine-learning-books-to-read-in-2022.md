@@ -1,8 +1,10 @@
+
+
 # 2022 年值得阅读的 15 本最佳数据机器学习书籍
 
 > 原文：<https://web.archive.org/web/20221129041202/https://www.datacamp.com/blog/the-15-best-data-machine-learning-books-to-read-in-2022>
 
-机器学习是数据科学中最热门的话题之一。这里有 15 本书可以帮助你进入这个领域或者成为专家
+机器学习是数据科学中最热门的话题之一。这里有 15 本书可以帮助你进入这个领域或者成为专家。
 
 如果你对数据科学感兴趣，你可能听说过机器学习。机器学习是人工智能的一个分支，专注于开发在没有明确编程的情况下学习执行任务的算法。
 
@@ -18,7 +20,7 @@
 
 如果你是一个绝对的初学者，想学习机器学习的基础知识，这就是你要找的。[绝对初学者的机器学习](https://web.archive.org/web/20221212135821/https://www.amazon.com/Machine-Learning-Absolute-Beginners-Introduction-ebook/dp/B07335JNW1)致力于那些没有编码经验或数学背景的人。它也是用通俗易懂的英语编写的，这意味着你不会被技术术语弄得不知所措。
 
-这本书的第三版于 2021 年出版，包括带测验的扩展章节、Python 编码模型的免费补充在线视频教程、可下载的编码练习和其他资源。总之，这是一本让每个人都能接触到机器学习的好书。
+这本书的第三版于 2021 年出版，包括带测验的扩展章节、`Python` 编码模型的免费补充在线视频教程、可下载的编码练习和其他资源。总之，这是一本让每个人都能接触到机器学习的好书。
 
 ### 安德烈·布尔科夫的百页机器学习书
 
@@ -42,9 +44,9 @@
 
 ![Introduction to Machine Learning with Python: A Guide for Data Scientists](img/fe0a6b819d2c1ecd2ae997b08e5be0c6.png)
 
-如果你有 Python 技能，并且正在寻求提高你的机器学习技能，这本书是给你的。[Python 机器学习简介](https://web.archive.org/web/20221212135821/https://www.oreilly.com/library/view/introduction-to-machine/9781449369880)是构建 Python 机器学习基础的最佳资源之一。
+如果你有 `Python` 技能，并且正在寻求提高你的机器学习技能，这本书是给你的。[Python 机器学习简介](https://web.archive.org/web/20221212135821/https://www.oreilly.com/library/view/introduction-to-machine/9781449369880)是构建 `Python` 机器学习基础的最佳资源之一。
 
-这本书由世界级数据科学家 Andreas C. Müller 和 Sara Guido 合著，教授基础机器学习概念和算法。它还介绍了机器学习工作流，并提供了从数据清理到特征工程等任务的最佳实践。书中介绍的所有概念都用例子说明，使用的是 Python 最流行的机器学习包 [scikit-learn](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/supervised-learning-with-scikit-learn) 。
+这本书由世界级数据科学家 Andreas C. Müller 和 Sara Guido 合著，教授基础机器学习概念和算法。它还介绍了机器学习工作流，并提供了从数据清理到特征工程等任务的最佳实践。书中介绍的所有概念都用例子说明，使用的是 `Python` 最流行的机器学习包 [scikit-learn](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/supervised-learning-with-scikit-learn) 。
 
 ### 预测数据分析的机器学习基础:算法、工作实例和案例研究
 
@@ -58,9 +60,9 @@
 
 ![Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems by Aurélien Géron](img/b9cf0fdfe844793bf1367404023686dc.png)
 
-Python 机器学习从业者会喜欢这本书的。[使用 Scikit-Learn、Keras 和 TensorFlow 进行实际操作的机器学习](https://web.archive.org/web/20221212135821/https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632)是获得机器学习概述和提高实践技能的绝佳资源。
+`Python` 机器学习从业者会喜欢这本书的。[使用 Scikit-Learn、Keras 和 TensorFlow 进行实际操作的机器学习](https://web.archive.org/web/20221212135821/https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632)是获得机器学习概述和提高实践技能的绝佳资源。
 
-每章关注一种机器学习技术，提供了关于其背后的直觉、工作原理、用途的详细信息，以及大量 Python 示例。这本书不仅涵盖了机器学习，还涵盖了深度学习，为开发深度学习模型的两个最受欢迎的基于 Python 的框架 [Keras](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/deep-learning-with-keras-in-python) 和 [Tensorflow](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/introduction-to-tensorflow-in-python) 提供了很好的介绍。
+每章关注一种机器学习技术，提供了关于其背后的直觉、工作原理、用途的详细信息，以及大量 `Python` 示例。这本书不仅涵盖了机器学习，还涵盖了深度学习，为开发深度学习模型的两个最受欢迎的基于 `Python` 的框架 [Keras](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/deep-learning-with-keras-in-python) 和 [Tensorflow](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/introduction-to-tensorflow-in-python) 提供了很好的介绍。
 
 ### 数据挖掘:实用的机器学习工具和技术
 
@@ -68,7 +70,7 @@ Python 机器学习从业者会喜欢这本书的。[使用 Scikit-Learn、Keras
 
 [数据挖掘:实用的机器学习工具和技术](https://web.archive.org/web/20221212135821/https://www.amazon.com/Data-Mining-Practical-Techniques-Management-dp-0128042915/dp/0128042915/ref=dp_ob_title_bk)提供了机器学习概念的简单介绍，以及在现实世界中应用这些技术的数学理论和实用建议。
 
-这本书的第四版包括反映该领域最新发展的新章节，包括概率方法和深度学习。另外值得一提的是，这本书附带了作者自己的软件 WEKA，这是一个易于使用的交互式界面中用于数据挖掘任务的机器学习算法的综合集合。
+这本书的第四版包括反映该领域最新发展的新章节，包括概率方法和深度学习。另外值得一提的是，这本书附带了作者自己的软件 `WEKA`，这是一个易于使用的交互式界面中用于数据挖掘任务的机器学习算法的综合集合。
 
 ### 德鲁·康威和约翰·迈尔斯·怀特的《黑客的机器学习》
 
@@ -88,7 +90,7 @@ Python 机器学习从业者会喜欢这本书的。[使用 Scikit-Learn、Keras
 
 ![Machine Learning in Action by Peter Harrington](img/19a271acf8e4a5624ece7b7aed6add81.png)
 
-与前两本书一样，彼得·哈灵顿的《行动中的机器学习》为愿意学习机器学习基础的 IT 专业人士提供了一个极好的教程。它避免了学术语言，直接把你带到日常工作中使用的技术。书中充满了基于 Python 的例子来呈现核心的机器学习算法和任务，包括[数据预处理](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/preprocessing-for-machine-learning-in-python)、[数据分析](https://web.archive.org/web/20221212135821/https://www.datacamp.com/data-courses/data-analysis-courses)和[数据可视化](https://web.archive.org/web/20221212135821/https://www.datacamp.com/data-courses/data-visualization-courses)。
+与前两本书一样，彼得·哈灵顿的《行动中的机器学习》为愿意学习机器学习基础的 IT 专业人士提供了一个极好的教程。它避免了学术语言，直接把你带到日常工作中使用的技术。书中充满了基于 `Python` 的例子来呈现核心的机器学习算法和任务，包括[数据预处理](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses/preprocessing-for-machine-learning-in-python)、[数据分析](https://web.archive.org/web/20221212135821/https://www.datacamp.com/data-courses/data-analysis-courses)和[数据可视化](https://web.archive.org/web/20221212135821/https://www.datacamp.com/data-courses/data-visualization-courses)。
 
 ## 高级机器学习书籍
 
@@ -112,9 +114,14 @@ Python 机器学习从业者会喜欢这本书的。[使用 Scikit-Learn、Keras
 
 ![Advanced Machine Learning with Python: Solve data science problems by mastering cutting-edge machine learning techniques in Python by John Hearty](img/3a9c01916c77b061ecbf5369a23f7da6.png)
 
+
+
+
+# 使用 Python 的高级机器学习
+
 [使用 Python 的高级机器学习](https://web.archive.org/web/20221212135821/https://www.amazon.es/Advanced-Machine-Learning-Python-Hearty/dp/1784398632)是通过最相关和最强大的机器学习算法的指南。这本书有许多与现实世界的应用程序一起工作的详细代码示例。这本书涵盖了一些最具创新性的机器学习技术，以处理各种非结构化数据，包括图像、音乐、文本和金融数据，对于那些希望将其技能提高到一个新水平的机器学习从业者来说，这是一个极好的资源。
 
-### 强化学习:理查德·萨顿和安德鲁·巴尔托介绍
+## 强化学习：理查德·萨顿和安德鲁·巴尔托介绍
 
 ![Reinforcement Learning: An Introduction](img/c7fe057b2cdeecdd063f7e32bf3b6514.png)
 
@@ -122,7 +129,7 @@ Python 机器学习从业者会喜欢这本书的。[使用 Scikit-Learn、Keras
 
 尽管标题中出现了“简介”一词，[强化学习](https://web.archive.org/web/20221212135821/https://www.amazon.es/Reinforcement-Learning-Introduction-Richard-Sutton/dp/0262039249)还是对强化学习的关键思想和算法进行了全面的阐述。该书的第二版于 2018 年出版，包括了最近几年出现的新主题。虽然有些部分相当数学化，但这本书非常清晰，读起来很愉快。
 
-### 统计学中的因果推理:朱迪亚·珀尔、玛德琳·格雷穆尔和尼古拉斯·p·朱厄尔的初级读本
+## 统计学中的因果推理：朱迪亚·珀尔、玛德琳·格雷穆尔和尼古拉斯·p·朱厄尔的初级读本
 
 ![Causal Inference in Statistics: A Primer by Judea Pearl, Madelyn Glymour and Nicholas P. Jewell](img/6587b5c6cbdce7eb7dd9fafe658fd5cd.png)
 
@@ -134,7 +141,7 @@ Python 机器学习从业者会喜欢这本书的。[使用 Scikit-Learn、Keras
 
 ## 成为机器学习专家
 
-机器学习是数据科学中最有用的技能之一。有越来越多的机器学习书籍可以帮助你打入该领域或成为专家。除了书本，你还可以在 DataCamp 上互动学习。查看以下资源:
+机器学习是数据科学中最有用的技能之一。有越来越多的机器学习书籍可以帮助你打入该领域或成为专家。除了书本，你还可以在 DataCamp 上互动学习。查看以下资源：
 
 *   一个大的[课程目录](https://web.archive.org/web/20221212135821/https://www.datacamp.com/courses-all)涵盖了各种[机器学习课程](https://web.archive.org/web/20221212135821/https://www.datacamp.com/data-courses/machine-learning-courses)，有 Python 和 r 两种语言
 *   订阅我们的[博客](https://web.archive.org/web/20221212135821/https://www.datacamp.com/blog)获取最新见解

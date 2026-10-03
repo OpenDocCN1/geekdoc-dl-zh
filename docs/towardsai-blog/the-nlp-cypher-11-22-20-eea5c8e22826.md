@@ -1,4 +1,6 @@
-# NLP 密码| 11.22.20
+
+
+# NLP 密码 | 11.22.20
 
 > 原文：<https://pub.towardsai.net/the-nlp-cypher-11-22-20-eea5c8e22826?source=collection_archive---------1----------------------->
 
@@ -21,13 +23,21 @@
 ## 总有机碳
 
 1.  [KG-增强语言模型:Empower your Transformer](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#c2ae)
-    1.1[自动编码器](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#8811)
+
+    1.1 [自动编码器](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#8811)
+
     1.2 [自回归](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#a1eb)
+
 2.  [自然语言生成:Datasetlandia 中的新成员](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#f684)
+
 3.  [实体链接:海量多语言](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#f291)
+
 4.  [关系提取:OpenIE 6 和神经提取器](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#39e3)
+
 5.  [KG 表征学习:时间 KGC 和 FB15K-237 的继承者](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#2204)
+
 6.  [ConvAI + KGs:在 OpenDialKG 的肩膀上](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#9128)
+
 7.  [包装完毕](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738#c02e)
 
 [](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-2020-2f98ec527738) [## NLP @ EMNLP 2020 中的知识图表
@@ -50,7 +60,7 @@ mgalkin.medium.com](https://mgalkin.medium.com/knowledge-graphs-in-nlp-emnlp-202
 
 github.com](https://github.com/snap-stanford/GraphGym) 
 
-**论文**:【https://arxiv.org/pdf/2011.08843.pdf】T2
+**论文**:[https://arxiv.org/pdf/2011.08843.pdf](https://arxiv.org/pdf/2011.08843.pdf)
 
 # 凯伯特
 
@@ -192,12 +202,15 @@ github.com](https://github.com/neulab/wikiasp)
 
 dki-lab.github.io](https://dki-lab.github.io/GrailQA/) 
 
-**论文**:【https://arxiv.org/pdf/2011.07743.pdf】T2
+**论文**:[https://arxiv.org/pdf/2011.07743.pdf](https://arxiv.org/pdf/2011.07743.pdf)
 
 > 每周日，我们都会对来自世界各地研究人员的 NLP 新闻和代码进行一次每周综述。
+
 > 
+
 > 如需完整报道，请关注我们的推特: [@Quantum_Stat](http://twitter.com/Quantum_Stat)
 
 ![](img/57b723ac2e55f809c5d41ff2bf260783.png)
 
 [量子统计](https://quantumstat.com)
+

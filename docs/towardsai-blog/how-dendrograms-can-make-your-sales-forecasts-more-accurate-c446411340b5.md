@@ -1,3 +1,4 @@
+
 # 树状图如何使你的销售预测更加准确
 
 > 原文：<https://pub.towardsai.net/how-dendrograms-can-make-your-sales-forecasts-more-accurate-c446411340b5?source=collection_archive---------4----------------------->
@@ -78,7 +79,7 @@ towardsdatascience.com](https://towardsdatascience.com/9-tips-for-data-driven-de
 
 ### 设计最佳价位和促销的 5 个战略问题
 
-towardsdatascience.com](https://towardsdatascience.com/learn-the-secret-psychology-of-price-5d4885695fda) 
+towardsdatascience.com](https://towardsdatascience.com/learn-the-secret-psychology-of-price-5d4885695fda)
 
 ```
 Get free access to your monthly summary of Business Science, new software and University-level learning:[**Free access**](https://evouser.com/register)Any questions? Please follow Evo and reach out on [Linkedin](https://www.linkedin.com/company/evo-pricing)

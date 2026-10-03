@@ -1,3 +1,4 @@
+
 # 如何在 Rust 中使用 Algolia 作为游戏引擎调试工具
 
 > 原文：<https://www.algolia.com/blog/engineering/algolia-as-rust-game-engine-debugging-tool/>
@@ -6,58 +7,58 @@
 
 * * *
 
-大多数现代软件的数据驱动本质意味着调试也发生在两个不同的层次上:调试代码和调试代码使用的数据。虽然现代 ide 提供了大量的代码调试工具，但它们通常只包含非常基本的数据调试工具(最常用的是显示当前范围内变量的内容)。
+大多数现代软件的数据驱动本质意味着调试也发生在两个不同的层次上：调试代码和调试代码使用的数据。虽然现代 IDE 提供了大量的代码调试工具，但它们通常只包含非常基本的数据调试工具（最常用的是显示当前范围内变量的内容）。
 
-ide 不能提供更高层次的数据调试服务，因为它们不知道你的数据的更高层次的结构。
+IDE 不能提供更高层次的数据调试服务，因为它们不知道你的数据的更高层次的结构。
 
-## [](#example-scenario)举例场景
+## 举例场景
 
-我们将使用的例子设想了一个小的游戏引擎开发团队作为一个更大的团队的一部分为游戏引擎(在 Rust 中)开发内容。挑战在于调试来自 QA 的案例。
+我们将使用的例子设想了一个小的游戏引擎开发团队作为一个更大的团队的一部分为游戏引擎（在 Rust 中）开发内容。挑战在于调试来自 QA 的案例。
 
-如果我们假设单元测试捕捉到了最直接的错误(如打字错误、基本逻辑问题等)，这些 QA 问题通常源于这样一个事实，即由内容团队创建的数据与单元测试测试的场景有很大的不同，并且要复杂得多。调试通常涉及大量日志和运行期间创建的数据的运行后整理。
+如果我们假设单元测试捕捉到了最直接的错误（如打字错误、基本逻辑问题等），这些 QA 问题通常源于这样一个事实，即由内容团队创建的数据与单元测试测试的场景有很大的不同，并且要复杂得多。调试通常涉及大量日志和运行期间创建的数据的运行后整理。
 
-CD Project Red 使用的一种缓解这种痛苦的解决方案，在“[The Witcher 3:Optimizing Content Pipelines for Open-World Games](https://www.youtube.com/watch?v=p8CMYD_5gE8)”GDC talk 中进行了解释，就是为构建期间使用的每个实体建立一个可搜索的数据库。对于产品范围的问题，这是一个很好的解决方案(通常是针对内容开发人员的)，但是对于我们的“专注于核心代码开发的小团队”场景，这可能不是最好的解决方案:
+CD Project Red 使用的一种缓解这种痛苦的解决方案，在“[The Witcher 3: Optimizing Content Pipelines for Open-World Games](https://www.youtube.com/watch?v=p8CMYD_5gE8)”GDC talk 中进行了解释，就是为构建期间使用的每个实体建立一个可搜索的数据库。对于产品范围的问题，这是一个很好的解决方案（通常是针对内容开发人员的），但是对于我们的“专注于核心代码开发的小团队”场景，这可能不是最好的解决方案：
 
-*   它们需要所有其他团队的合作(以及产品范围的构建系统修改)
-*   数据库需要维护
-*   “所有的数据”对于这些调试会话来说通常是多余的(排序会消耗更多的时间)
-*   不支持通过修改单个测试运行的数据来进行调试(因为整个数据库假设一个单一的、一致的输入数据集)
+- 它们需要所有其他团队的合作（以及产品范围的构建系统修改）
+- 数据库需要维护
+- “所有的数据”对于这些调试会话来说通常是多余的（排序会消耗更多的时间）
+- 不支持通过修改单个测试运行的数据来进行调试（因为整个数据库假设一个单一的、一致的输入数据集）
 
-### [](#what-do-we-want)我们想要什么？
+### 我们想要什么？
 
-拥有一个数据库的想法感觉不错，但是我们有更多的要求:
+拥有一个数据库的想法感觉不错，但是我们有更多的要求：
 
-*   我们希望从运行时数据(而不是构建时间)构建数据库
-*   我们想要多个并行的数据库(因为团队可能正在处理许多问题)
-*   实体数据是自由格式的——因为我们可能会在调试期间改变结构，所以我们不希望预先指定模式
-*   我们不想浪费时间维护数据库
-*   我们想要快速搜索能力`*`
+- 我们希望从运行时数据（而不是构建时间）构建数据库
+- 我们想要多个并行的数据库（因为团队可能正在处理许多问题）
+- 实体数据是自由格式的——因为我们可能会在调试期间改变结构，所以我们不希望预先指定模式
+- 我们不想浪费时间维护数据库
+- 我们想要快速搜索能力`*`
 
-`*` *关于“快速搜索”的一些注意事项:最常见的跟踪任务之一是跨多个实体匹配地址或 id，我们不希望为每个实体类型运行多个 SQL 查询，因为将相同的 id 复制粘贴到 9 个不同的查询，然后将结果复制粘贴到单个文本编辑器窗口进行检查，这既缓慢又缺乏动力。*
+`*` *关于“快速搜索”的一些注意事项：最常见的跟踪任务之一是跨多个实体匹配地址或 ID，我们不希望为每个实体类型运行多个 SQL 查询，因为将相同的 ID 复制粘贴到 9 个不同的查询，然后将结果复制粘贴到单个文本编辑器窗口进行检查，这既缓慢又缺乏动力。*
 
-### [](#algolia)阿果
+### Algolia
 
-当查看 [Algolia](https://www.algolia.com/) 时，我们看到它符合我们的 DB 标准:
+当查看 [Algolia](https://www.algolia.com/) 时，我们看到它符合我们的 DB 标准：
 
-*   支持多个数据库
-*   数据是自由形式的
-*   无需维护
-*   有很好的搜索能力
-*   可以为搜索构建简单的自定义用户界面
+- 支持多个数据库
+- 数据是自由形式的
+- 无需维护
+- 有很好的搜索能力
+- 可以为搜索构建简单的自定义用户界面
 
-考虑到这一点，我们可以创建一个列表，列出将数据传输到 Algolia 所需的代码:
+考虑到这一点，我们可以创建一个列表，列出将数据传输到 Algolia 所需的代码：
 
-*   我们需要一种简单的方法来标记 Algolia 序列化的数据(我们可以使用 JSON 序列化来达到这个目的)
-*   创建一个可以向 Algolia 发送序列化数据的库(最好是通过一个简单的调用)
-*   实现库的简单配置
+- 我们需要一种简单的方法来标记 Algolia 序列化的数据（我们可以使用 JSON 序列化来达到这个目的）
+- 创建一个可以向 Algolia 发送序列化数据的库（最好是通过一个简单的调用）
+- 实现库的简单配置
 
-## [](#sending-data-to-algolia)发送数据给阿哥利亚
+## 发送数据给 Algolia
 
-### [](#where-do-we-send-it-and-how)我们把它送到哪里，怎么送？
+### 我们把它送到哪里，怎么送？
 
-Algolia 确实提供了关于如何使用 REST API 的[文档](https://www.algolia.com/doc/api-reference/rest-api/)，但是，目前可用的库都不能用于 Rust(没有 C 或 C++版本可以包装),所以我们必须利用用于生成客户端本身的 [API 客户端自动化](https://github.com/algolia/api-clients-automation)库。
+Algolia 确实提供了关于如何使用 REST API 的[文档](https://www.algolia.com/doc/api-reference/rest-api/)，但是，目前可用的库都不能用于 Rust（没有 C 或 C++ 版本可以包装），所以我们必须利用用于生成客户端本身的 [API 客户端自动化](https://github.com/algolia/api-clients-automation)库。
 
-作为基线，让我们看看提供的 [JavaScript 客户端示例:](https://api-clients-automation.netlify.app/docs/clients/guides/send-data-to-algolia)
+作为基线，让我们看看提供的 [JavaScript 客户端示例](https://api-clients-automation.netlify.app/docs/clients/guides/send-data-to-algolia)：
 
 ```
 // for the default version
@@ -87,25 +88,25 @@ const { taskID } = await client.batch({
 });
 // Wait for indexing to be finished
 await client.waitForTask({ indexName: '<YOUR_INDEX_NAME>', taskID });
-console.log('Ready to search!'); 
+console.log('Ready to search!');
 ```
 
-所以这个过程看起来相当简单:
+所以这个过程看起来相当简单：
 
-*   使用`APP_ID`和`API_KEY`为 Algolia 提供认证
-*   打包我们想要发送的数据(见[本规范部分](https://github.com/algolia/api-clients-automation/blob/main/specs/search/paths/objects/batch.yml)
-*   将请求发送到 Algolia
-*   我们可以跳过等待索引完成(因为我们在核心代码中，我们希望避免长时间的等待)
+- 使用`APP_ID`和`API_KEY`为 Algolia 提供认证
+- 打包我们想要发送的数据（见[本规范部分](https://github.com/algolia/api-clients-automation/blob/main/specs/search/paths/objects/batch.yml)）
+- 将请求发送到 Algolia
+- 我们可以跳过等待索引完成（因为我们在核心代码中，我们希望避免长时间的等待）
 
-直接使用 REST API 的一个缺点是，如果你没有使用官方 API 客户端，Algolia 不提供 SLA[T21。](https://www.algolia.com/policies/sla/)
+直接使用 REST API 的一个缺点是，如果你没有使用官方 API 客户端，Algolia 不提供 SLA。
 
-### [](#authentication)认证
+### 认证
 
-为了弄清楚认证是如何处理的，让我们跟踪一下`algoliasearch(...)`构造函数调用:
+为了弄清楚认证是如何处理的，让我们跟踪一下`algoliasearch(...)`构造函数调用：
 
-*   在`clients/algoliasearch-client-javascript/packages/algoliasearch/builds/browser.ts`中，我们看到默认的认证选项是`WithinQueryParameters`，并且是硬编码的——我们将使用它
-*   稍后我们看到`clients/algoliasearch-client-javascript/packages/client-search/src/searchClient.ts`中的`createSearchClient()`实际上是在构建大部分`algoliaclient`对象(包括我们关心的部分)
-*   这将使用`clients/algoliasearch-client-javascript/packages/client-common/src/createAuth.ts`中的`createAuth()`创建认证:
+- 在`clients/algoliasearch-client-javascript/packages/algoliasearch/builds/browser.ts`中，我们看到默认的认证选项是`WithinQueryParameters`，并且是硬编码的——我们将使用它
+- 稍后我们看到`clients/algoliasearch-client-javascript/packages/client-search/src/searchClient.ts`中的`createSearchClient()`实际上是在构建大部分的`algoliaclient`对象（包括我们关心的部分）
+- 这将使用`clients/algoliasearch-client-javascript/packages/client-common/src/createAuth.ts`中的`createAuth()`创建认证：
 
 ```
 const credentials = {
@@ -121,14 +122,14 @@ return {
   queryParameters(): QueryParameters {
     return authMode === 'WithinQueryParameters' ? credentials : {};
   },
-}; 
+};
 ```
 
 这清楚地表明，我们必须将`x-algolia-api-key`和`x-algolia-application-id`添加到用于认证的查询参数中。
 
-### [](#the-hosts)东道主
+### 主机
 
-目标主机列表来自`searchClient.ts`中的`getDefaultHosts()`函数，我们看到它有`read`、`write`和`readwrite`主机:
+目标主机列表来自`searchClient.ts`中的`getDefaultHosts()`函数，我们看到它有`read`、`write`和`readwrite`主机：
 
 ```
 function getDefaultHosts(appId: string): Host[] {
@@ -164,16 +165,16 @@ function getDefaultHosts(appId: string): Host[] {
       },
     ])
   );
-} 
+}
 ```
 
 当检查 Transporter `request()`方法时，我们可以看到`read`主机用于`GET`请求，而`write`主机用于其他所有事情。
 
 由于调试不是关键任务，我们将忽略完全成熟的 Algolia 客户端使用的重试逻辑。
 
-### [](#creating-the-request)创建请求
+### 创建请求
 
-我们还可以在`.batch()`中看到`searchClient.ts`中的请求结构:
+我们还可以在`.batch()`中看到`searchClient.ts`中的请求结构：
 
 ```
 batch( { indexName, batchWriteParams }: ...) {
@@ -192,16 +193,16 @@ batch( { indexName, batchWriteParams }: ...) {
     };
 
     return transporter.request(request, requestOptions);
-}, 
+},
 ```
 
 我们可以看到请求的路径是`/1/indexes/<INDEX>/batch`，这个请求看起来像一个标准的`POST`请求。
 
 当跟踪初始化它的`createTransporter()`调用时，我们看到它添加了一个带有`Algolia for JavaScript (<VERSION>)`值的`x-algolia-agent`查询参数。
 
-### [](#reality-check)真人检查
+### 现实检查
 
-解决了大部分细节后，我们想使用官方的 Algolia Client SDK for Javascript 创建一个快速测试，以检查我们关于发送数据的假设是否正确。使用 [Javascript 客户端文档](https://www.algolia.com/doc/api-client/getting-started/install/javascript/?client=javascript)，很容易将一个简单的 HTML 文件放在一起，向 Algolia 发出批量上传请求:
+解决了大部分细节后，我们想使用官方的 Algolia Client SDK for Javascript 创建一个快速测试，以检查我们关于发送数据的假设是否正确。使用 [Javascript 客户端文档](https://www.algolia.com/doc/api-client/getting-started/install/javascript/?client=javascript)，很容易将一个简单的 HTML 文件放在一起，向 Algolia 发出批量上传请求：
 
 ```
 <html>
@@ -225,7 +226,7 @@ batch( { indexName, batchWriteParams }: ...) {
                 .then(({ hits }) => console.log(hits[0]))
         </script>
     </body>
-</html> 
+</html>
 ```
 
 ![Chrome devtools network inspector tab screenshot](img/7ed4f9652e79e63b8389b29eda07edf7.png)
@@ -234,17 +235,17 @@ batch( { indexName, batchWriteParams }: ...) {
 
 ![Chrome devtools payload inspector screenshot showing formdata](img/6f87e8409ab2430b1f4aeb13c04cdf7e.png)
 
-另一个值得注意的地方是，请求的内容类型(尽管有 JSON 主体)是`application/x-www-form-urlencoded`，而不是`application/json`(正如人们猜测的那样)或`text/plain`(作为传输的默认内容类型)。我们认为这是一种暗示，在遇到问题之前，可以忽略内容类型。
+另一个值得注意的地方是，请求的内容类型（尽管有 JSON 主体）是`application/x-www-form-urlencoded`，而不是`application/json`（正如人们猜测的那样）或`text/plain`（作为传输的默认内容类型）。我们认为这是一种暗示，在遇到问题之前，可以忽略内容类型。
 
-## [](#rust-pieces)锈件
+## Rust 组件
 
-### [](#marking-the-data-for-serialization)标记用于序列化的数据
+### 标记用于序列化的数据
 
 为了处理序列化，我们将使用 [SerDe](https://serde.rs/) 库。
 
 > SerDe 是一个有效和通用地序列化和反序列化 Rust 数据结构的框架。
 
-这要求我们的结构实现`Serialize`特征(对于大多数结构来说)，我们只需要给它们的定义添加一个`Serialize`派生:
+这要求我们的结构实现`Serialize`特征（对于大多数结构来说），我们只需要给它们的定义添加一个`Serialize`派生：
 
 ```
 // A vector of 3 floats.
@@ -255,16 +256,18 @@ struct Float3 {
     x: f32,
     y: f32,
     z: f32,
-} 
+}
 ```
+
+
 
 我们在 JavaScript 客户端 SDK 的示例代码中看到的一个额外的位是`objectID`字段。引用 [Algolia 索引文档](https://www.algolia.com/doc/api-client/methods/indexing/):
 
-> 索引中的每个对象(记录)最终都需要一个惟一的 ID，称为 objectID。您可以自己创建 objectID，并在索引时发送它。如果您没有发送 objectID，Algolia 会为您生成它。
-> 
-> 无论是发送的还是生成的，一旦添加了记录，它就会有一个唯一的标识符，称为 objectID。
+> 索引中的每个对象(记录)最终都需要一个惟一的 ID，称为`objectID`。您可以自己创建`objectID`，并在索引时发送它。如果您没有发送`objectID`，Algolia 会为您生成它。
+>
+> 无论是发送的还是生成的，一旦添加了记录，它就会有一个唯一的标识符，称为`objectID`。
 
-对于我们的应用程序来说，自动生成惟一的 ID 是理想的，但是在现实中，当向批处理摄取端点发送数据时，所有对象都必须有一个 objectID 字段，我们可以使用 SerDe 来[重命名/转换/重新排列字段](https://serde.rs/field-attrs.html)。
+对于我们的应用程序来说，自动生成惟一的 ID 是理想的，但是在现实中，当向批处理摄取端点发送数据时，所有对象都必须有一个`objectID`字段，我们可以使用 SerDe 来[重命名/转换/重新排列字段](https://serde.rs/field-attrs.html)。
 
 ```
 // create a string key from the integer and add a prefix for unique id
@@ -289,7 +292,7 @@ struct ParticleEmitterEntity {
 } 
 ```
 
-### [](#sending-the-data)发送数据
+### 发送数据
 
 我们将使用 [Reqwest](https://crates.io/crates/reqwest) 板条箱进行 HTTP 传输:
 
@@ -334,7 +337,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 } 
 ```
 
-### [](#pre-serialization)预序列化
+### 预序列化
 
 因为我们的目标是能够向 Algolia 发送任意类型，所以我们并不真正关心底层对象，只关心数据。这很有帮助，因为如果我们想在一个缓冲区中存储实际的对象，我们将很难管理 Rust 中的对象生存期(并且我们必须做的类型魔术将是密集和不可穿透的)。解决方案是在对象到达时将它们序列化到一个共享缓冲区中，并在成批发送对象时从预先序列化的格式开始工作。
 
@@ -401,7 +404,7 @@ let data = wrap_batch_request_entry(&raw_data.iter().map(build_batch_request_ent
 
 使用这些预先包装的数据，我们可以将它们组合成一个向 Algolia indices 提交数据的工作示例，您可以在 [example1.rs](https://gist.github.com/makvoid/8f88fd81e9ec4fb21ce471543a0a8152) 中找到该示例。
 
-### [](#wrapping-up-into-a-neat-api)包装成一个整洁的 API
+### 包装成一个整洁的 API
 
 既然传输和数据编码已经准备好了，我们可以把它包装成一个简洁的 API:
 
@@ -453,7 +456,7 @@ sender.send_items();
 
 关于此步骤的完整代码，请参见[示例 2.rs](https://gist.github.com/makvoid/a76bcfcf516ac4f336e273f2dc7faa06) 。
 
-### [](#adding-individual-object-ids)添加单个对象 id
+### 添加单个对象 id
 
 由于我们并不真的想将`objectID`字段添加到我们的内部数据结构中，我们必须添加一些额外的逻辑来为我们生成这些字段。
 
@@ -496,7 +499,7 @@ impl IdGenerator {
 } 
 ```
 
-然后我们可以进行难看的字符串操作，将生成的 objectID 注入到已经序列化的对象中。这假设我们发送的所有东西都是一个对象，而不是一个数组或原始值 Algolia 期望对象，这对我们来说正好。我们使用`filter_map()`来跳过太短的条目(很可能是无效的 JSON)。
+然后我们可以进行难看的字符串操作，将生成的`objectID`注入到已经序列化的对象中。这假设我们发送的所有东西都是一个对象，而不是一个数组或原始值 Algolia 期望对象，这对我们来说正好。我们使用`filter_map()`来跳过太短的条目(很可能是无效的 JSON)。
 
 ```
 // converts a pre-serialized JSON object into a request object for a batch request using DANGEROUS STRING MAGIC
@@ -521,11 +524,13 @@ let data = wrap_batch_request_entry(
 
 这一步的完整代码可以在 [example3.rs](https://gist.github.com/makvoid/c6c65034d95abe53f745429b3b027cb9) 中找到。
 
-### [](#exposing-to-c-c)向 C / C++公开
 
-由于我们的库分为两个不同的部分:将对象序列化为 JSON 和发送数据，我们实际上可以将 Rust 库暴露给 C / C++代码，以便轻松地从这些语言获取数据。如果他们能提供 JSON 序列化的数据，我们就可以发送。
 
-我们的目标是拥有一个带有构造函数和析构函数的 API 来模拟 Rust 端的公共 API。以下是这些函数的第一稿，强力实现:
+### 向 C / C++公开
+
+由于我们的库分为两个不同的部分：将对象序列化为 JSON 和发送数据，我们实际上可以将 Rust 库暴露给 C / C++代码，以便轻松地从这些语言获取数据。如果他们能提供 JSON 序列化的数据，我们就可以发送。
+
+我们的目标是拥有一个带有构造函数和析构函数的 API 来模拟 Rust 端的公共 API。以下是这些函数的第一稿，强力实现：
 
 ```
 [dependencies]
@@ -606,16 +611,16 @@ pub unsafe extern "C" fn algolia_sender_send_items(a: *mut AlgoliaSender) {
 
 这一步的完整源代码可以在 [example4.rs](https://gist.github.com/makvoid/406c0a8167c01942c9c147ed10a823a8) 中找到。
 
-## [](#sample-use-case)示例用例
+## 示例用例
 
-我们的例子相当简单:
+我们的例子相当简单：
 
 *   内容团队通过放置对象和编写程序性内容生成规则来创建地图
-*   我们希望保留一个包含所有对象(包括过程对象)的可搜索数据库
+*   我们希望保留一个包含所有对象（包括过程对象）的可搜索数据库
 *   我们希望能够通过任何属性找到对象，并在浏览器中显示该对象的已知属性
-*   从浏览器搜索中，我们希望能够在内部编辑器工具中快速转到该对象进行评估(使用带有自定义协议的链接)
+*   从浏览器搜索中，我们希望能够在内部编辑器工具中快速转到该对象进行评估（使用带有自定义协议的链接）
 
-我们想要发送的数据结构如下所示:
+我们想要发送的数据结构如下所示：
 
 ```
 #[derive(Serialize)]
@@ -664,21 +669,21 @@ impl ObjectContainer {
 } 
 ```
 
-### [](#marking-the-data-as-searchable)将数据标记为可搜索
+### 将数据标记为可搜索
 
-根据文档，要为搜索 UI 设置数据，我们必须告诉 Algolia 要搜索哪些属性才能获得更好的结果:
+根据文档，要为搜索 UI 设置数据，我们必须告诉 Algolia 要搜索哪些属性才能获得更好的结果：
 
 > 创建索引时，默认情况下，所有记录中的所有属性都是可搜索的。默认情况下，所有属性都是可搜索的，这使您可以从一开始就执行搜索，而无需进行任何配置。然而，如果您想让您的搜索更相关，并消除干扰，您只需将有意义的属性设置为可搜索的。
 
-对于我们的用例，这种“search all”行为很好，但如果我们想要一种更细粒度的方法，我们可以使用现有的 [Algolia API 客户端](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/how-to/setting-searchable-attributes/#using-the-api)或 [Algolia 仪表板](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/how-to/setting-searchable-attributes/#using-the-algolia-dashboard) ( *注意:嵌套属性(子对象)[不能从仪表板添加，只能从 API](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/how-to/creating-and-using-nested-attributes/#where-you-can-use-nested-attributes)* )。
+对于我们的用例，这种“search all”行为很好，但如果我们想要一种更细粒度的方法，我们可以使用现有的 [Algolia API 客户端](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/how-to/setting-searchable-attributes/#using-the-api)或 [Algolia 仪表板](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/how-to/setting-searchable-attributes/#using-the-algolia-dashboard)（*注意：嵌套属性（子对象）[不能从仪表板添加，只能从 API](https://www.algolia.com/doc/guides/sending-and-managing-data/prepare-your-data/how-to/creating-and-using-nested-attributes/#where-you-can-use-nested-attributes)*）。
 
 ![Algolia Dashboard index screenshot](img/62ac1351baf750d8373b5afe880ce0fc.png)
 
-## [](#the-search-ui)搜索 UI
+## 搜索 UI
 
 Algolia InstantSearch 提供了一种非常简单的方法来为浏览器构建自定义用户界面，让我们可以搜索我们的数据。我们将简单地复制 [InstantSearch 入门指南](https://www.algolia.com/doc/guides/building-search-ui/getting-started/js/)并根据我们的需要进行修改。
 
-我们可以保留大部分布局和 HTML:
+我们可以保留大部分布局和 HTML：
 
 ```
 <!DOCTYPE html>
@@ -701,7 +706,7 @@ Algolia InstantSearch 提供了一种非常简单的方法来为浏览器构建�
 
 Javascript 也几乎与演示相同，除了设置类别列表而不是品牌列表，并更改显示的点击以包含我们的属性。
 
-这里唯一不同寻常的地方是对 hits 进行了定制，包括一个自定义 URL，它可以打开一个外部编辑器，作为 Algolia 与外部应用程序交互的演示:
+这里唯一不同寻常的地方是对 hits 进行了定制，包括一个自定义 URL，它可以打开一个外部编辑器，作为 Algolia 与外部应用程序交互的演示：
 
 ```
 <a href="editor:goto:x:{{root.x}}:y:{{root.y}}:z:{{root.z}}">Open in editor</a> 
@@ -752,23 +757,23 @@ search.addWidgets([
 search.start(); 
 ```
 
-只需几行修改，我们的基本搜索 UI 就准备好了:我们可以搜索对象，按类别过滤它们，并在外部编辑器中打开对象:
+只需几行修改，我们的基本搜索 UI 就准备好了：我们可以搜索对象，按类别过滤它们，并在外部编辑器中打开对象：
 
 ![Text editor and basic front-end split-screen screenshot](img/752f7b229acef0b97c50f15c456702bc.png)
 
-# [](#potential-further-steps)势更进一步
+# 势更进一步
 
-### [](#async-sending-of-data)异步发送数据
+### 异步发送数据
 
 [Tokio](https://tokio.rs/) create 为 Reqwest 提供异步支持，可用于实现数据的异步发送。使用异步包装器会使调用从 C / C++导出的函数变得复杂，并且会扰乱其他运行代码的 CPU 内核分配。
 
-### [](#retry-logic)重试逻辑
+### 重试逻辑
 
-所有 Algolia 客户端都实现了重试失败的请求(并在不同的目标服务器上重试)。在将数据传输转移到异步处理之后，将重试逻辑作为一个单独的层添加是相对容易的。
+所有 Algolia 客户端都实现了重试失败的请求（并在不同的目标服务器上重试）。在将数据传输转移到异步处理之后，将重试逻辑作为一个单独的层添加是相对容易的。
 
-### [](#less-string-manipulation)操纵少弦
+### 操纵少弦
 
-虽然我们很喜欢`format!`连接字符串，但如果 objectID 的生成更像 Rust 就更好了:一个`objectID`特征和一个好的`derive`宏对大多数用例来说是更好的解决方案，因为它们允许控制和可重复性，但保持了灵活性。
+虽然我们很喜欢`format!`连接字符串，但如果 objectID 的生成更像 Rust 就更好了：一个`objectID`特征和一个好的`derive`宏对大多数用例来说是更好的解决方案，因为它们允许控制和可重复性，但保持了灵活性。
 
 ```
 pub trait objectID {

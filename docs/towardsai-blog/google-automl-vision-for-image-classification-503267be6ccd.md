@@ -1,8 +1,9 @@
+
 # 用于图像分类的谷歌自动视觉
 
 > 原文：<https://pub.towardsai.net/google-automl-vision-for-image-classification-503267be6ccd?source=collection_archive---------2----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 训练一个定制的机器学习模型来分类图像，然后将其部署到云或边缘
 
@@ -218,7 +219,7 @@ AutoML 如何工作
 
 ## 结论
 
-我们已经看到了如何使用 Google Cloud AutoML 来训练定制的机器学习模型，以及如何使用工件进行进一步的部署(tflite 包)。
+我们已经看到了如何使用 Google Cloud AutoML 来训练定制的机器学习模型，以及如何使用工件进行进一步的部署(`tflite`包)。
 
 如果你有什么建议，我很乐意听听。我很快会带着另一个有趣的话题回来。在那之前，呆在家里，保持安全，继续探索！
 

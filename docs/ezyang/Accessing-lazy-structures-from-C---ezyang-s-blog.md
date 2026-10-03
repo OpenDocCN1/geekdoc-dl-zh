@@ -1,10 +1,4 @@
-<!--yml
 
-分类：未分类
-
-日期：2024-07-01 18:17:39
-
--->
 
 # 从 C 中访问惰性结构：ezyang 的博客
 
@@ -38,7 +32,6 @@ foreign import ccall test :: StablePtr [CInt] -> IO ()
 foreign export ccall chead :: StablePtr [CInt] -> IO CInt
 foreign export ccall ctail :: StablePtr [CInt] -> IO (StablePtr [CInt])
 foreign export ccall cfree :: StablePtr a -> IO ()
-
 ```
 
 C 文件 `export.c`：
@@ -57,7 +50,6 @@ void test(HsStablePtr l1) {
     cfree(l2);
     cfree(l1);
 }
-
 ```
 
 以及一个简单的 Cabal 文件来构建它全部：
@@ -72,7 +64,7 @@ Executable export
   Main-is:             Main.hs
   Build-depends:       base
   C-sources:           export.c
-
 ```
 
 祝愉快编程！
+

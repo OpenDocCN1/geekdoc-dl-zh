@@ -1,22 +1,20 @@
+
+
 # 如何构建一个开放领域问答系统？
 
 > 原文：[`lilianweng.github.io/posts/2020-10-29-odqa/`](https://lilianweng.github.io/posts/2020-10-29-odqa/)
 
-2020-11-12 更新：添加[一个示例，展示使用 OpenAI API（beta）进行闭合书事实问答的示例。
+2020-11-12 更新：添加一个示例，展示使用 OpenAI API（beta）进行闭合书事实问答的示例。
 
 一个能够回答关于事实知识的任何问题的模型可以导致许多有用和实用的应用，例如作为聊天机器人或 AI 助手🤖。在本文中，我们将回顾构建这样一个开放领域问答系统的几种常见方法。
 
 鉴于野外有如此多的论文：
 
-+   假设我们可以访问一个强大的预训练[语言模型](https://lilianweng.github.io/posts/2019-01-31-lm/)。
-
-+   我们不在这里讨论如何使用结构化知识库（例如 Freebase，WikiData）。
-
-+   我们只关注单轮问答，而不是多轮对话式问答。
-
-+   我们主要关注包含神经网络的问答模型，特别是基于 Transformer 的语言模型。
-
-+   我承认我错过了很多在 2017-2019 年间专门设计用于问答任务的架构的论文😔
++ 假设我们可以访问一个强大的预训练[语言模型](https://lilianweng.github.io/posts/2019-01-31-lm/)。
++ 我们不在这里讨论如何使用结构化知识库（例如 Freebase，WikiData）。
++ 我们只关注单轮问答，而不是多轮对话式问答。
++ 我们主要关注包含神经网络的问答模型，特别是基于 Transformer 的语言模型。
++ 我承认我错过了很多在 2017-2019 年间专门设计用于问答任务的架构的论文😔
 
 # 什么是开放领域问答？
 
@@ -35,11 +33,9 @@ Answer: The law of the photoelectric effect.
 
 在考虑不同类型的开放领域问题时，我喜欢按照[Lewis 等人，2020](https://arxiv.org/abs/2008.02637)的分类，按照难度递增的顺序：
 
-1.  一个模型能够正确地记忆并回答在训练时见过的问题的答案。
-
-1.  一个模型能够在测试时回答新颖的问题，并从训练时见过的答案集中选择一个答案。
-
-1.  一个模型能够回答训练数据集中没有包含答案的新颖问题。
+1. 一个模型能够正确地记忆并回答在训练时见过的问题的答案。
+2. 一个模型能够在测试时回答新颖的问题，并从训练时见过的答案集中选择一个答案。
+3. 一个模型能够回答训练数据集中没有包含答案的新颖问题。
 
 ![](img/ef5af34b63b5c143825c6fbb409dea14.png)
 
@@ -59,11 +55,10 @@ Answer: The law of the photoelectric effect.
 
 给定一个事实性问题，如果语言模型没有上下文或不足够大以记住训练数据集中存在的上下文，那么猜测正确答案的可能性很小。在开卷考试中，学生可以在回答测试问题时参考外部资源，如笔记和书籍。类似地，ODQA 系统可以与丰富的知识库配对，以识别相关文档作为答案的证据。
 
-我们可以将回答给定问题的过程分解为两个阶段，
+我们可以将回答给定问题的过程分解为两个阶段：
 
-1.  在外部知识库中找到相关内容；
-
-1.  处理检索到的内容以*提取*答案。
+1. 在外部知识库中找到相关内容；
+2. 处理检索到的内容以*提取*答案。
 
 ![](img/31e9dac723bf29e2d59178871b39a297.png)
 
@@ -101,9 +96,8 @@ $$ \begin{aligned} \text{tf-idf}(t, d, \mathcal{D}) &= \text{tf}(t, d) \times \t
 
 $$ h_x = E_x(x)\quad h_z = E_z(z)\quad \text{score}(x, z) = h_x^\top h_z $$
 
-1.  通过将问题$x$和上下文段落$z$的密集表示馈送到语言模型中来提取；
-
-1.  使用这两个表示的点积作为检索分数来排名和选择最相关的段落。
+1. 通过将问题$x$和上下文段落$z$的密集表示馈送到语言模型中来提取；
+2. 使用这两个表示的点积作为检索分数来排名和选择最相关的段落。
 
 ORQA、REALM 和 DPR 都使用这样一个用于上下文检索的评分函数，将在后续部分中详细描述端到端 QA 模型。
 
@@ -115,17 +109,14 @@ DenSPI 引入了一个文档短语的*查询无关*可索引表示。准确地�
 
 短语表示 $z_k^{(i:j)}$ 结合了密集向量和稀疏向量，$z_k^{(i:j)} = [d_k^{(i:j)}, s_k^{(i:j)}] \in \mathbb{R}^{d^d + d^s}$（注意 $d^d \ll d^s$）：
 
-+   密集向量 $d_k^{(i:j)}$ 有效地编码了本地*句法*和*语义*线索，就像预训练语言模型所学到的那样。
-
-+   稀疏向量 $s_k^{(i:j)}$ 在编码精确的*词汇*信息方面表现优异。这个稀疏向量是基于词频的编码。DenSPI 使用与 DrQA 相同的 2-gram 词频，导致高度稀疏的表示（$d^s \approx 16$M）。
++ 密集向量 $d_k^{(i:j)}$ 有效地编码了本地*句法*和*语义*线索，就像预训练语言模型所学到的那样。
++ 稀疏向量 $s_k^{(i:j)}$ 在编码精确的*词汇*信息方面表现优异。这个稀疏向量是基于词频的编码。DenSPI 使用与 DrQA 相同的 2-gram 词频，导致高度稀疏的表示（$d^s \approx 16$M）。
 
 密集向量 $d^{(i:j)}$ 进一步分解为三部分，$d^{(i:j)} = [a_i, b_j, c_{ij}] \in \mathbb{R}^{2d^b + 1}$，其中 $2d^b + 1 = d^d$。所有三个组件都是基于微调后的 BERT 表示学习的。
 
-+   向量 $a_i$ 编码文档中第 $i$ 个词的*起始*位置；
-
-+   向量 $b_j$ 编码文档中第 $j$ 个词的*结束*位置；
-
-+   标量 $c_{ij}$ 衡量了起始向量和结束向量之间的*连贯性*，有助于在推理过程中避免非成分短语。
++ 向量 $a_i$ 编码文档中第 $i$ 个词的*起始*位置；
++ 向量 $b_j$ 编码文档中第 $j$ 个词的*结束*位置；
++ 标量 $c_{ij}$ 衡量了起始向量和结束向量之间的*连贯性*，有助于在推理过程中避免非成分短语。
 
 对于所有可能的 $(i,j,k)$ 元组，其中 $j-i < J$，文本跨度嵌入被预先计算并存储为*短语索引*。最大跨度长度 $J$ 是一个预定义的标量常数。
 
@@ -143,13 +134,10 @@ DenSPI 引入了一个文档短语的*查询无关*可索引表示。准确地�
 
 **DrQA**的答案检测读者模型（[Chen et al., 2017](https://arxiv.org/abs/1704.00051)）是一个具有隐藏大小为 128 的 3 层双向 LSTM。检索到的维基百科文章的每个相关段落都被编码为特征向量序列，$\{\tilde{\mathbf{z}}_1, \dots, \tilde{\mathbf{z}}_m \}$。每个特征向量 $\hat{\mathbf{z}}_i \in \mathbb{R}^{d_z}$ 预计能够捕获围绕一个标记 $z_i$ 的有用上下文信息。该特征包括几类特征：
 
-1.  词嵌入：从 800B Web 爬取数据训练的 300d [Glove](https://lilianweng.github.io/posts/2017-10-15-word-embedding/#glove-global-vectors)词嵌入，$f_\text{embed} = E_g(z_i)$。
-
-1.  精确匹配：一个词 $z_i$ 是否出现在问题 $x$ 中，$f_\text{match} = \mathbb{I}(z_i \in x)$。
-
-1.  标记特征：包括 POS（词性标注）、NER（命名实体识别）和 TF（词频），$f_\text{token}(z_i) = (\text{POS}(z_i), \text{NER}(z_i), \text{TF}(z_i))$。
-
-1.  对齐的问题嵌入：注意力分数 $y_{ij}$ 设计用于捕获句子间匹配和段落标记 $z_i$ 与问题词 $x_j$ 之间的相似性。该特征增加了类似但非相同单词之间的软对齐。
+1. 词嵌入：从 800B Web 爬取数据训练的 300d [Glove](https://lilianweng.github.io/posts/2017-10-15-word-embedding/#glove-global-vectors)词嵌入，$f_\text{embed} = E_g(z_i)$。
+2. 精确匹配：一个词 $z_i$ 是否出现在问题 $x$ 中，$f_\text{match} = \mathbb{I}(z_i \in x)$。
+3. 标记特征：包括 POS（词性标注）、NER（命名实体识别）和 TF（词频），$f_\text{token}(z_i) = (\text{POS}(z_i), \text{NER}(z_i), \text{TF}(z_i))$。
+4. 对齐的问题嵌入：注意力分数 $y_{ij}$ 设计用于捕获句子间匹配和段落标记 $z_i$ 与问题词 $x_j$ 之间的相似性。该特征增加了类似但非相同单词之间的软对齐。
 
 $$ \begin{aligned} f_\text{align}(z_i) &= \sum_j y_{i,j} E_g(x_j) \\ y_{i,j} &= \frac{\exp(\alpha(E_g(z_i))^\top \alpha(E_g(x_j)) )}{\sum_{j'} \exp(\alpha(E_g(z_i))^\top \alpha(E_g(x_{j'})) ) } \end{aligned} $$
 
@@ -167,19 +155,22 @@ $$ \mathbf{x} = \sum_j b_j E(x_j) \quad b_j = \text{softmax}(\mathbf{w}^\top E(x
 
 一旦为问题和所有相关段落构建了特征向量，阅读器需要预测段落中每个位置成为答案范围起始和结束的概率，分别为 $p_\text{start}(i_s)$ 和 $p_\text{end}(i_s)$。在所有段落中，以最大的 $p_\text{start}(i_s) \times p_\text{end}(i_e) $ 返回最佳范围作为最终答案。
 
-$$ \begin{aligned} p_\text{start}(i_s) \propto \exp(\mathbf{z}_{i_s} \mathbf{W}_s \mathbf{x}) \\ p_\text{end}(i_e) \propto \exp(\mathbf{z}_{i_e} \mathbf{W}_e \mathbf{x}) \\ \text{ s.t. } i_s \leq i_e \leq i_s + 15 \end{aligned} $$
+$$ \begin{aligned} p_\text{start}(i_s) &\propto \exp(\mathbf{z}_{i_s} \mathbf{W}_s \mathbf{x}) \\ p_\text{end}(i_e) &\propto \exp(\mathbf{z}_{i_e} \mathbf{W}_e \mathbf{x}) \\ \text{ s.t. } i_s &\leq i_e \leq i_s + 15 \end{aligned} $$
 
 其中 $\mathbf{W}_s$ 和 $\mathbf{W}_e$ 是学习的参数。
 
 ### BERT-universe
 
-在[BERT](https://lilianweng.github.io/posts/2019-01-31-lm/#bert)（[Devlin et al., 2018](https://arxiv.org/abs/1810.04805)）取得成功之后，许多问答模型基于 BERT 开发了机器理解组件。让我们将 BERT 模型定义为一个函数，可以接受一个或多个字符串（由 `[SEP]` 连接）作为输入，并输出特殊 `[CLS]` 标记和每个输入标记的一组 BERT 编码向量：
+
+
+
+在[BERT](https://lilianweng.github.io/posts/2019-01-31-lm/#bert)（[Devlin et al., 2018](https://arxiv.org/abs/1810.04805)）取得成功之后，许多问答模型基于 BERT 开发了机器理解组件。让我们将 BERT 模型定义为一个函数，可以接受一个或多个字符串（由`[SEP]`连接）作为输入，并输出特殊`[CLS]`标记和每个输入标记的一组 BERT 编码向量：
 
 $$ \text{BERT}(s_1, s_2, \dots) = [\mathbf{h}^\texttt{[CLS]}, \mathbf{h}^{(1)}, \mathbf{h}^{(2)}, \dots] $$
 
-其中 $\mathbf{h}^\texttt{[CLS]}$ 是特殊 `[CLS]` 标记的嵌入向量，$\mathbf{h}^{(i)}$ 是第 $i$ 个标记的嵌入向量。
+其中$\mathbf{h}^\texttt{[CLS]}$是特殊`[CLS]`标记的嵌入向量，$\mathbf{h}^{(i)}$是第$i$个标记的嵌入向量。
 
-要使用 BERT 进行阅读理解，它学习两个额外的权重，$\mathbf{W}_s$ 和 $\mathbf{W}_e$，并且 $\text{softmax}(\mathbf{h}^{(i)}\mathbf{W}_s)$ 和 $\text{softmax}(\mathbf{h}^{(i)}\mathbf{W}_e)$ 定义了每个标记预测范围的起始和结束位置的两个概率分布。
+要使用 BERT 进行阅读理解，它学习两个额外的权重，$\mathbf{W}_s$和$\mathbf{W}_e$，并且$\text{softmax}(\mathbf{h}^{(i)}\mathbf{W}_s)$和$\text{softmax}(\mathbf{h}^{(i)}\mathbf{W}_e)$定义了每个标记预测范围的起始和结束位置的两个概率分布。
 
 **BERTserini**（[Yang et al., 2019](https://arxiv.org/abs/1902.01718)）利用预训练的 BERT 模型作为阅读器。他们的实验表明，用 SQuAD 对预训练的 BERT 进行微调就足以在识别答案范围方面取得高准确度。
 
@@ -189,7 +180,7 @@ $$ \text{BERT}(s_1, s_2, \dots) = [\mathbf{h}^\texttt{[CLS]}, \mathbf{h}^{(1)}, 
 
 BERTserini 阅读器与原始 BERT 的关键区别在于：为了允许对不同段落的结果进行比较和聚合，移除了不同答案范围上的最终 softmax 层。预训练的 BERT 模型在 SQuAD 的训练集上进行微调，其中所有输入都被填充到 384 个标记，并且学习率为 3e-5。
 
-在对所有提取的答案范围进行排名时，检索器分数（BM25）和阅读器分数（token 是起始位置的概率 $\times$ 相同 token 是结束位置的概率）通过线性插值进行组合。
+在对所有提取的答案范围进行排名时，检索器分数（BM25）和阅读器分数（token 是起始位置的概率$\times$相同 token 是结束位置的概率）通过线性插值进行组合。
 
 原始的 BERT 独立地为每个段落的每个标记规范化起始和结束位置的概率分布。与之不同的是，**多段 BERT**（[Wang 等，2019](https://arxiv.org/abs/1908.08167)）在一个问题的所有检索到的段落中全局地规范化答案分数。准确地说，多段 BERT 去除了 BERT 中用于 QA 的每个段落的最终规范化层（与 BERTserini 中相同），然后在所有段落的所有单词位置上添加一个全局的`softmax`。全局规范化使阅读器模型在从大量段落中找到答案时更加稳定。
 
@@ -235,7 +226,9 @@ $$ \begin{aligned} \mathcal{J}(\theta) &= -\mathbb{E}_{z\sim\pi(.\vert x)} [L(y 
 
 训练过程中，给定由检索器采样的段落$z$，阅读器通过梯度下降进行训练，而检索器则通过[REINFORCE](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/#reinforce)进行训练，使用$L(y \vert z, x)$作为奖励函数。然而，$L(y \vert z, x)$并非有界，可能引入很多方差。该论文通过比较地面真相$y$和阅读器提取的答案$\hat{y}$，用自定义评分函数替换奖励：
 
-$$ R(y, \hat{y} \vert z) = \begin{cases} 2 & \text{if } y = \hat{y}\\ f1(y, \hat{y}) & \text{if } y \cap \hat{y} = \varnothing \\ -1 & \text{otherwise} \end{cases} $$![](img/8266be557a80072acd8a9ba12c582d15.png)
+$$ R(y, \hat{y} \vert z) = \begin{cases} 2 & \text{if } y = \hat{y}\\ f1(y, \hat{y}) & \text{if } y \cap \hat{y} = \varnothing \\ -1 & \text{otherwise} \end{cases} $$
+
+![](img/8266be557a80072acd8a9ba12c582d15.png)
 
 图 7\. R³ 训练过程的工作流程。（图片来源：[acl2020-openqa-tutorial/slides/part4](https://github.com/danqi/acl2020-openqa-tutorial/blob/master/slides/part4-retriever-reader.pdf)）
 
@@ -267,13 +260,29 @@ $$ \mathcal{L}(x, y) = \mathcal{L}_\text{early}(x, y) + \mathcal{L}_\text{full}(
 
 (1) 在前$k$个证据块中找到所有正确的文本跨度，并优化匹配真实答案$y$的文本跨度$s$的边际似然：
 
-$$ \begin{aligned} h_s &= \text{BERT}_R(x, y)^{(\text{START}(s))} \\ h_e &= \text{BERT}_R(x, y)^{(\text{END}(s))} \\ S_\text{read}(z, s, x) &= \text{MLP}([h_s; h_e]) \\ p(z, s \vert x) &= \frac{\exp(S_\text{read}(z, s, x))}{\sum_{z'\in\text{TOP}(k)} \sum_{s'\in z'} \exp(S_\text{read}(z', s', x))} \\ L_\text{full}(x, y) &= - \log \sum_{\substack{z \in \text{TOP}(k)\\ s \in z}} \sum_{y=\text{TEXT}(s)} p(z, s \vert x) \end{aligned} $$
 
-其中$y=\text{TEXT}(s)$表示答案$y$是否与文本跨度$s$匹配。$\text{TOP}(k)$是根据$S_\text{retr}(z, x)$检索到的前$k$个块。该论文设置$k=5$。
 
-(2) 在学习的早期阶段，当检索器还不够强大时，可能没有一个顶部的$k$块包含答案。为了避免这种稀疏的学习信号，ORQA 考虑了更大的$c$证据块集合，以进行更积极的学习。论文中$c=5000$。
+# 开放书问答：检索器-阅读器
 
-$$ L_\text{early}(x, y) = -\log \sum_{\substack{z\in \text{TOP}(c)\\y\in\text{TEXT}(z)}} p_\text{early}(z\vert x) = -\log \sum_{\substack{z\in \text{TOP}(c)\\y\in\text{TEXT}(z)}} \frac{\exp(S_\text{retr}(z, x)}{\sum_{z'\in\text{TOP}(c)} \exp(S_\text{retr}(z', x)} $$
+## 公式与符号定义
+
+$$
+\begin{aligned}
+h_s &= \text{BERT}_R(x, y)^{(\text{START}(s))} \\
+h_e &= \text{BERT}_R(x, y)^{(\text{END}(s))} \\
+S_\text{read}(z, s, x) &= \text{MLP}([h_s; h_e]) \\
+p(z, s \vert x) &= \frac{\exp(S_\text{read}(z, s, x))}{\sum_{z'\in\text{TOP}(k)} \sum_{s'\in z'} \exp(S_\text{read}(z', s', x))} \\
+L_\text{full}(x, y) &= - \log \sum_{\substack{z \in \text{TOP}(k)\\ s \in z}} \sum_{y=\text{TEXT}(s)} p(z, s \vert x)
+\end{aligned}
+$$
+
+其中`y = TEXT(s)`表示答案`y`是否与文本跨度`s`匹配。`TOP(k)`是根据`S_retr(z, x)`检索到的前`k`个块。该论文设置`k = 5`。
+
+在学习的早期阶段，当检索器还不够强大时，可能没有一个顶部的`k`块包含答案。为了避免这种稀疏的学习信号，ORQA 考虑了更大的`c`证据块集合，以进行更积极的学习。论文中`c = 5000`。
+
+$$
+L_\text{early}(x, y) = -\log \sum_{\substack{z\in \text{TOP}(c)\\y\in\text{TEXT}(z)}} p_\text{early}(z\vert x) = -\log \sum_{\substack{z\in \text{TOP}(c)\\y\in\text{TEXT}(z)}} \frac{\exp(S_\text{retr}(z, x)}{\sum_{z'\in\text{TOP}(c)} \exp(S_\text{retr}(z', x)}
+$$
 
 ORQA 论文中讨论了 SQuAD 数据集中的一些问题：
 
@@ -281,23 +290,24 @@ ORQA 论文中讨论了 SQuAD 数据集中的一些问题：
 
 **REALM**（“检索增强语言模型预训练”；[Guu 等人，2020 年](https://arxiv.org/abs/2002.08909)）还通过优化获得真实答案的边际似然来联合训练检索器+读者：
 
-$$ p(y \vert x) = \sum_{z \in \mathcal{Z}} \underbrace{p(y \vert x, z)}_\text{读者} \underbrace{p(z \vert x)}_\text{检索器} \approx \sum_{z \in \text{TOP}_k(\mathcal{Z})} p(y \vert x, z) p(z \vert x) $$![](img/09a2aca893d76d02388dc2e33a0aad7d.png)
+$$
+p(y \vert x) = \sum_{z \in \mathcal{Z}} \underbrace{p(y \vert x, z)}_\text{读者} \underbrace{p(z \vert x)}_\text{检索器} \approx \sum_{z \in \text{TOP}_k(\mathcal{Z})} p(y \vert x, z) p(z \vert x)
+$$
+
+![图 10](img/09a2aca893d76d02388dc2e33a0aad7d.png)
 
 图 10。REALM 首先使用显著跨度屏蔽进行无监督预训练，然后再用 QA 数据进行微调。（图片来源：[Guu 等人，2020 年](https://arxiv.org/abs/2002.08909)）。
 
-REALM 计算两个概率，$p(z \vert x)$ 和 $p(y \vert x, z)$，与 ORQA 相同。然而，与 ORQA 中的 ICT 不同，REALM 通过几个新的设计决策升级了无监督预训练步骤，从而实现更好的检索。REALM 使用维基百科或 CC-News 语料库对模型进行预训练。
+REALM 计算两个概率，`p(z | x)`和`p(y | x, z)`，与 ORQA 相同。然而，与 ORQA 中的 ICT 不同，REALM 通过几个新的设计决策升级了无监督预训练步骤，从而实现更好的检索。REALM 使用维基百科或 CC-News 语料库对模型进行预训练。
 
-1.  使用*显著跨度屏蔽*。命名实体和日期被识别。然后选择并屏蔽其中一个“显著跨度”。显著跨度屏蔽是 MLM 的一个特例，对 QA 任务效果很好。
-
-1.  添加一个*空的空文档*。因为并非每个问题都需要一个上下文文档。
-
-1.  不要进行平凡的检索。上下文文档不应与选择的带有屏蔽跨度的句子相同。
-
-1.  在训练的早期阶段，当检索质量仍然较差时，应用与 ORQA 中相同的 ICT 损失以鼓励学习。
+1. 使用*显著跨度屏蔽*。命名实体和日期被识别。然后选择并屏蔽其中一个“显著跨度”。显著跨度屏蔽是 MLM 的一个特例，对 QA 任务效果很好。
+2. 添加一个*空的空文档*。因为并非每个问题都需要一个上下文文档。
+3. 不要进行平凡的检索。上下文文档不应与选择的带有屏蔽跨度的句子相同。
+4. 在训练的早期阶段，当检索质量仍然较差时，应用与 ORQA 中相同的 ICT 损失以鼓励学习。
 
 > “在所有系统中，与 REALM 最直接的比较是 ORQA（Lee 等人，2019 年），其中微调设置、超参数和训练数据是相同的。REALM 相对于 ORQA 的改进纯粹是由于更好的预训练方法。” ——来自 REALM 论文。
 
-无监督预训练和监督微调都优化相同的对数似然$\log p(y \vert x)$。由于证据文档的检索器编码器的参数也在此过程中更新，MIPS 的索引正在变化。REALM 每隔几百个训练步骤异步使用更新的编码器参数刷新索引。
+无监督预训练和监督微调都优化相同的对数似然`log p(y | x)`。由于证据文档的检索器编码器的参数也在此过程中更新，MIPS 的索引正在变化。REALM 每隔几百个训练步骤异步使用更新的编码器参数刷新索引。
 
 [Balachandran 等人（2021）](https://arxiv.org/abs/2104.08710)发现 REALM 明显训练不足，而 REALM++通过增加模型训练的批量大小和更多检索文档，使读者处理的 EM 准确性得到了很大的提高（3-5%）。
 
@@ -307,11 +317,9 @@ REALM 计算两个概率，$p(z \vert x)$ 和 $p(y \vert x, z)$，与 ORQA 相�
 
 DPR 进行了一系列比较实验，涉及几种不同类型的负例：
 
-1.  随机：来自语料库的任意随机段落；
-
-1.  BM25：由 BM25 返回的顶级段落，不包含答案但匹配大多数问题标记；
-
-1.  批内负采样（“金标”）：与训练集中出现的其他问题配对的正面段落。
+1. 随机：来自语料库的任意随机段落；
+2. BM25：由 BM25 返回的顶级段落，不包含答案但匹配大多数问题标记；
+3. 批内负采样（“金标”）：与训练集中出现的其他问题配对的正面段落。
 
 DPR 发现，使用来自同一小批次的金标段落和一个具有较高 BM25 分数的负面段落效果最好。为了进一步改善检索结果，DPR 还探索了一种设置，其中 BM25 分数和密集嵌入检索分数被线性组合以作为新的排名函数。
 
@@ -319,7 +327,7 @@ DPR 发现，使用来自同一小批次的金标段落和一个具有较高 BM2
 
 与检索器-阅读器方法相比，检索器-生成器也有 2 个阶段，但第二阶段是直接生成自由文本来回答问题，而不是在检索到的段落中提取起始/结束位置。一些论文也将此称为*生成式问答*。
 
-![](img/b4b9253390c26d5cc09e1668d48bb9a8.png)
+![图 11](img/b4b9253390c26d5cc09e1668d48bb9a8.png)
 
 图 11. 检索器+生成器 QA 框架将文档检索系统与通用语言模型结合在一起。
 
@@ -327,41 +335,41 @@ DPR 发现，使用来自同一小批次的金标段落和一个具有较高 BM2
 
 [Petroni 等人（2020）](https://arxiv.org/abs/2005.04611)研究了检索到的相关上下文如何帮助生成式语言模型产生更好的答案。他们发现：
 
-1.  通过相关上下文增强查询，显著提高了预训练的 LM 在无监督机器阅读能力上的表现。
-
-1.  一个现成的 IR 系统足以使 BERT 达到监督 ODQA 基线的性能；
-
-1.  BERT 的[NSP](https://lilianweng.github.io/posts/2019-01-31-lm/#pre-training-tasks)预训练策略是一种高效的无监督机制，用于处理嘈杂和无关的上下文。
+1. 通过相关上下文增强查询，显著提高了预训练的 LM 在无监督机器阅读能力上的表现。
+2. 一个现成的 IR 系统足以使 BERT 达到监督 ODQA 基线的性能；
+3. BERT 的[NSP](https://lilianweng.github.io/posts/2019-01-31-lm/#pre-training-tasks)预训练策略是一种高效的无监督机制，用于处理嘈杂和无关的上下文。
 
 将 BERT 模型与不同类型的上下文配对，包括对抗性（无关上下文）、检索（通过 BM25 检索）和生成性（通过一个包含 1.4N 参数的自回归语言模型，在 CC-NEWS 上训练）。发现该模型对对抗性上下文具有鲁棒性，但仅当问题和上下文作为两个片段提供时（例如，由`[SEP]`分隔）。一个假设与 NSP 任务有关：“如果 NSP 得分低，BERT 可能会学习不跨片段进行掩码标记预测，从而隐式检测到无关和嘈杂的上下文。”
 
 **RAG**（“检索增强生成”；[Lewis 等人，2020](https://arxiv.org/abs/2005.11401)）将预训练的参数化（语言模型）和非参数化记忆（外部知识索引）结合在一起进行语言生成。RAG 可以在任何 seq2seq 任务上进行微调，从而同时学习检索器和序列生成器。他们发现，无约束的生成优于先前的抽取式方法。
 
-RAG 由一个检索器模型$p_\eta(z \vert x)$和一个生成器模型$p_\theta(y_i \vert x, z, y_{1:i-1})$组成：
+RAG 由一个检索器模型`p_eta(z | x)`和一个生成器模型`p_theta(y_i | x, z, y_{1:i-1})`组成：
 
-+   检索器使用输入序列$x$检索文本段落$z$，实现为 DPR 检索器。$\log p_\eta(z \vert x) \propto E_z(z)^\top E_x(x)$。
-
-+   生成器在生成目标序列$y$时使用$z$作为额外上下文，其中上下文和问题简单地连接在一起。
++ 检索器使用输入序列`x`检索文本段落`z`，实现为 DPR 检索器。`log p_eta(z | x) ∝ E_z(z)^T E_x(x)`。
++ 生成器在生成目标序列`y`时使用`z`作为额外上下文，其中上下文和问题简单地连接在一起。
 
 根据每个标记生成时是否使用相同或不同的检索文档，RAG 有两个版本：
 
-$$ \begin{aligned} p_\text{RAG-seq}(y \vert x) &= \sum_{z \in \text{TOP}_k(p_\eta(.\vert x))} p_\eta(z \vert x) \prod_i^N p_\theta(y_i \vert x, z, y_{1:i-1}) \\ p_\text{RAG-token}(y \vert x) &= \prod_i^N \sum_{z \in \text{TOP}_k(p_\eta(.\vert x))} p_\eta(z_i\vert x) p_\theta(y_i \vert x, z_i, y_{1:i-1}) \end{aligned} $$
+$$
+\begin{aligned}
+p_\text{RAG-seq}(y \vert x) &= \sum_{z \in \text{TOP}_k(p_\eta(.\vert x))} p_\eta(z \vert x) \prod_i^N p_\theta(y_i \vert x, z, y_{1:i-1}) \\
+p_\text{RAG-token}(y \vert x) &= \prod_i^N \sum_{z \in \text{TOP}_k(p_\eta(.\vert x))} p_\eta(z_i\vert x) p_\theta(y_i \vert x, z_i, y_{1:i-1})
+\end{aligned}
+$$
 
-RAG 中的检索器+生成器是联合训练的，以最小化 NLL 损失，$\mathcal{L}_\text{RAG} = \sum_j -\log p(y_j \vert x_j)$。更新段落编码器$E_z(.)$是昂贵的，因为它要求模型重新索引文档以进行快速 MIPS。RAG 认为不需要对$E_z(.)$进行微调（就像在 ORQA 中一样），只更新查询编码器+生成器。
+RAG 中的检索器+生成器是联合训练的，以最小化 NLL 损失，`L_RAG = Σ_j -log p(y_j | x_j)`。更新段落编码器`E_z(.)`是昂贵的，因为它要求模型重新索引文档以进行快速 MIPS。RAG 认为不需要对`E_z(.)`进行微调（就像在 ORQA 中一样），只更新查询编码器+生成器。
 
-![](img/7c8fb0446c4e7648be17acea83e33c8f.png)
+![图 12](img/7c8fb0446c4e7648be17acea83e33c8f.png)
 
 图 12。检索增强生成（RAG）架构的示意图。（图片来源：[Lewis 等人，2020](https://arxiv.org/abs/2005.11401)）
 
-在解码/测试时，RAG-token 可以通过[束搜索](https://d2l.ai/chapter_recurrent-modern/beam-search.html#id1)进行评估。RAG-seq 无法分解为一组每个标记的可能性，因此它为每个候选文档$z$运行束搜索，并选择具有最佳$p_\theta(y_i \vert x, z, y_{1:i-1})$的文档。
+在解码/测试时，RAG-token 可以通过[束搜索](https://d2l.ai/chapter_recurrent-modern/beam-search.html#id1)进行评估。RAG-seq 无法分解为一组每个标记的可能性，因此它为每个候选文档`z`运行束搜索，并选择具有最佳`p_theta(y_i | x, z, y_{1:i-1})`的文档。
 
 *Fusion-in-Decoder* 方法，由[Izacard & Grave (2020)](https://arxiv.org/abs/2007.01282)提出，也基于预训练的 T5。它的工作方式类似于 RAG，但在上下文如何整合到解码器中方面有所不同。
 
-1.  检索前$k$个相关段落，每个段落 100 个词，使用 BM25 或 DPR。
-
-1.  每个检索到的段落及其标题都使用特殊标记（如`question:`、`title:`和`context:`）与问题连接，以指示内容差异。
-
-1.  每个检索到的段落都会被独立处理，然后在解码器中合并。在编码器中独立处理段落允许我们并行计算。另一方面，在联合处理它们时鼓励更好地聚合多个证据片段。在抽取式方法中缺少聚合部分。
+1. 检索前`k`个相关段落，每个段落 100 个词，使用 BM25 或 DPR。
+2. 每个检索到的段落及其标题都使用特殊标记（如`question:`、`title:`和`context:`）与问题连接，以指示内容差异。
+3. 每个检索到的段落都会被独立处理，然后在解码器中合并。在编码器中独立处理段落允许我们并行计算。另一方面，在联合处理它们时鼓励更好地聚合多个证据片段。在抽取式方法中缺少聚合部分。
 
 请注意，他们对预训练的语言模型独立进行了微调，针对每个数据集。
 
@@ -369,13 +377,13 @@ RAG 中的检索器+生成器是联合训练的，以最小化 NLL 损失，$\ma
 
 大型语言模型已在大量无监督文本语料库上进行了预训练。在有足够参数的情况下，这些模型能够记忆一些事实知识在参数权重中。因此，我们可以使用这些模型进行无需明确上下文的问答，就像在闭卷考试中一样。预训练语言模型生成*自由文本*以回答问题，没有明确的阅读理解。
 
-![](img/d4c3b32d9caf8584475b3c5117ad2c4f.png)
+![图 13](img/d4c3b32d9caf8584475b3c5117ad2c4f.png)
 
 图 13。用于训练不同规模的大型语言模型所使用的计算量正在增加。（图片来源：[Brown 等人，2020](https://arxiv.org/abs/2005.14165)）。
 
 [Roberts 等人（2020）](https://arxiv.org/abs/2002.08910)通过微调预训练模型来衡量语言模型的实用性，以回答问题而无需访问任何外部上下文或知识。他们将[T5](https://arxiv.org/abs/1910.10683)语言模型（与原始 Transformer 相同的架构）微调为回答问题，而无需输入任何额外信息或上下文。这种设置迫使语言模型根据在预训练期间内化的“知识”来回答问题。
 
-![](img/8018e92fe405f6335004919ac5f4671d.png)
+![图 14](img/8018e92fe405f6335004919ac5f4671d.png)
 
 图 14. T5 首先通过显著的遮蔽预训练，然后针对每个 QA 数据集进行微调，以生成自由文本中的答案。（图片来源：[Roberts 等人，2020](https://arxiv.org/abs/2002.08910)）
 
@@ -383,23 +391,20 @@ RAG 中的检索器+生成器是联合训练的，以最小化 NLL 损失，$\ma
 
 使用预训练的 T5 语言模型+继续使用显著遮蔽进行预训练+针对每个 QA 数据集进行微调，
 
-+   它可以在没有访问外部知识的情况下获得开放领域问答的竞争性结果。
-
-+   更大的模型可以获得更好的性能。例如，具有 11B 参数的 T5 能够与 DPR 的 3 个 BERT-base 模型（每个模型有 330M 参数）的性能匹敌。
++ 它可以在没有访问外部知识的情况下获得开放领域问答的竞争性结果。
++ 更大的模型可以获得更好的性能。例如，具有 11B 参数的 T5 能够与 DPR 的 3 个 BERT-base 模型（每个模型有 330M 参数）的性能匹敌。
 
 有趣的是，微调并非绝对必要。GPT3（[Brown 等人，2020](https://arxiv.org/abs/2005.14165)）在闭卷问答任务上进行了评估，*没有进行任何梯度更新或微调*。在评估过程中，这里的少次学习、一次学习和零次学习设置仅指提供了多少演示作为文本输入中的上下文：
 
-1.  “少次学习”：GPT3 可以获取尽可能多的演示，以适应模型的上下文窗口（通常为 10 到 100）。
-
-1.  “一次性学习”：只提供一次演示。
-
-1.  “零次学习”：不允许演示，只向模型提供自然语言的指令。
+1. “少次学习”：GPT3 可以获取尽可能多的演示，以适应模型的上下文窗口（通常为 10 到 100）。
+2. “一次性学习”：只提供一次演示。
+3. “零次学习”：不允许演示，只向模型提供自然语言的指令。
 
 随着模型规模的增长，性能也在提升。在 TriviaQA 数据集上，GPT3 在演示的情况下可以达到或超过通过微调得到的 SOTA 基线的性能。
 
-![](img/492b7ccdac1e5a920e93db076cd87437.png)
+![图 15](img/492b7ccdac1e5a920e93db076cd87437.png)
 
-图 15\. GPT3 在 TriviaQA 上的表现随着模型规模的增长而平稳增长。更多的演示会导致更好的表现。（图片来源：[Brown 等人，2020](https://arxiv.org/abs/2005.14165)）。
+图 15. GPT3 在 TriviaQA 上的表现随着模型规模的增长而平稳增长。更多的演示会导致更好的表现。（图片来源：[Brown 等人，2020](https://arxiv.org/abs/2005.14165)）。
 
 查看 OpenAI API 的这个酷例子[playground viewer](https://beta.openai.com/playground/p/HMoho4552EHXrPLbmOIxpX4X)。该模型能够以简短回答形式回答事实性问题，并且在模型不知道答案时不会凭空捏造。我添加了最后两个问题，并要求模型以`A:`回答。该 API 仍处于测试版，因此您可能需要[申请](https://beta.openai.com/)加入等待列表。
 
@@ -441,12 +446,16 @@ Q: What is COVID-19?
 A: ?
 ##
 Q: What is H1N1?
-A: H1N1 is a strain of influenza. 
+A: H1N1 is a strain of influenza.
 ```
 
 # 相关技术
 
 ## 快速最大内积搜索（MIPS）
+
+
+
+# MIPS（最大内积搜索）
 
 MIPS（最大内积搜索）是许多开放领域问答模型中的关键组件。在检索器 + 读者/生成器框架中，来自知识源的大量段落被编码并存储在内存中。检索模型能够查询内存以识别与问题嵌入具有最大内积的顶级相关段落。
 
@@ -456,11 +465,11 @@ MIPS（最大内积搜索）是许多开放领域问答模型中的关键组件�
 
 两个预训练任务对 QA 任务特别有帮助，正如我们上面所讨论的。
 
-+   **逆向填空任务**（由 ORQA 提出）：[填空任务](https://en.wikipedia.org/wiki/Cloze_test)的目标是根据上下文预测被屏蔽的文本。逆向填空任务（ICT）的预测方向相反，旨在根据一个句子预测上下文。在 QA 任务的背景下，一个随机句子可以被视为伪问题，其上下文可以被视为伪证据。
++ **逆向填空任务**（由 ORQA 提出）：[填空任务](https://en.wikipedia.org/wiki/Cloze_test)的目标是根据上下文预测被屏蔽的文本。逆向填空任务（ICT）的预测方向相反，旨在根据一个句子预测上下文。在 QA 任务的背景下，一个随机句子可以被视为伪问题，其上下文可以被视为伪证据。
 
-+   **显著跨度屏蔽**（由 REALM 提出）：显著跨度屏蔽是语言模型训练中 MLM 任务的一个特殊情况。首先，我们通过使用标记器识别命名实体和正则表达式识别日期来找到*显著跨度*。然后选择并屏蔽检测到的一个显著跨度。任务是预测这个被屏蔽的显著跨度。
++ **显著跨度屏蔽**（由 REALM 提出）：显著跨度屏蔽是语言模型训练中 MLM 任务的一个特殊情况。首先，我们通过使用标记器识别命名实体和正则表达式识别日期来找到*显著跨度*。然后选择并屏蔽检测到的一个显著跨度。任务是预测这个被屏蔽的显著跨度。
 
-# 摘要
+## 摘要
 
 | 模型 | 检索器 | 读者 / 生成器 | 预训练 / 微调 | 端到端 |
 | --- | --- | --- | --- | --- |
@@ -481,7 +490,7 @@ MIPS（最大内积搜索）是许多开放领域问答模型中的关键组件�
 
 图 16. 几个问答模型在常见问答数据集上的性能比较。在 TriviaQA 上，报告了两列结果，分别是开放领域测试集（左）和隐藏测试集（右）。 (图片来源：[Izacard & Grave, 2020](https://arxiv.org/abs/2007.01282))。
 
-# 引用
+## 引用
 
 被引用为：
 
@@ -500,49 +509,49 @@ MIPS（最大内积搜索）是许多开放领域问答模型中的关键组件�
 } 
 ```
 
-# 附录：问答数据集
+## 附录：问答数据集
 
-+   [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/)：斯坦福问答数据集。
++ [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/)：斯坦福问答数据集。
 
-+   [RACE](http://www.qizhexie.com/data/RACE_leaderboard)：从为中学和高中学生创建的英语考试中收集的阅读理解数据集。
++ [RACE](http://www.qizhexie.com/data/RACE_leaderboard)：从为中学和高中学生创建的英语考试中收集的阅读理解数据集。
 
-+   [TREC 问答](https://trec.nist.gov/data/qa.html)：TREC 问答集合。
++ [TREC 问答](https://trec.nist.gov/data/qa.html)：TREC 问答集合。
 
-+   [MS MARCO](https://microsoft.github.io/msmarco/)：一个包含 10 万个真实必应问题和人工生成答案的问答数据集。
++ [MS MARCO](https://microsoft.github.io/msmarco/)：一个包含 10 万个真实必应问题和人工生成答案的问答数据集。
 
-+   [CuratedTREC](https://github.com/brmson/dataset-factoid-curated)：基于 TREC 问答任务的基准，由[Baudis & Sedivy (2015)](https://link.springer.com/chapter/10.1007%2F978-3-319-24027-5_20)策划。
++ [CuratedTREC](https://github.com/brmson/dataset-factoid-curated)：基于 TREC 问答任务的基准，由[Baudis & Sedivy (2015)](https://link.springer.com/chapter/10.1007%2F978-3-319-24027-5_20)策划。
 
-+   [Google 自然问题](https://ai.google.com/research/NaturalQuestions/dataset)：包含向 Google 搜索发出的真实用户问题，以及由注释者从维基百科找到的答案。
++ [Google 自然问题](https://ai.google.com/research/NaturalQuestions/dataset)：包含向 Google 搜索发出的真实用户问题，以及由注释者从维基百科找到的答案。
 
-+   [WebQuestions](https://github.com/brmson/dataset-factoid-webquestions)：设计用于基于知识库的问答，答案限制在 Freebase 实体上。
++ [WebQuestions](https://github.com/brmson/dataset-factoid-webquestions)：设计用于基于知识库的问答，答案限制在 Freebase 实体上。
 
-+   [WikiQA](https://www.microsoft.com/en-us/research/publication/wikiqa-a-challenge-dataset-for-open-domain-question-answering/)：必应查询日志被用作问题的来源。然后将每个问题链接到潜在包含答案的维基百科页面。
++ [WikiQA](https://www.microsoft.com/en-us/research/publication/wikiqa-a-challenge-dataset-for-open-domain-question-answering/)：必应查询日志被用作问题的来源。然后将每个问题链接到潜在包含答案的维基百科页面。
 
-+   [WikiMovies](https://research.fb.com/downloads/babi/)：包含来自 OMDb 和 MovieLens 数据库的与电影相关的问题，这些问题可以使用维基百科页面回答。
++ [WikiMovies](https://research.fb.com/downloads/babi/)：包含来自 OMDb 和 MovieLens 数据库的与电影相关的问题，这些问题可以使用维基百科页面回答。
 
-+   [WikiReading](https://github.com/google-research-datasets/wiki-reading)：通过阅读相应维基百科文章的文本来预测结构化知识库 Wikidata 中的文本值。
++ [WikiReading](https://github.com/google-research-datasets/wiki-reading)：通过阅读相应维基百科文章的文本来预测结构化知识库 Wikidata 中的文本值。
 
-+   [TriviaQA](https://nlp.cs.washington.edu/triviaqa/)：一个包含 95K 问题-答案对的阅读理解数据集，由爱好者编写，并独立收集每个问题的多个证据文档。
++ [TriviaQA](https://nlp.cs.washington.edu/triviaqa/)：一个包含 95K 问题-答案对的阅读理解数据集，由爱好者编写，并独立收集每个问题的多个证据文档。
 
-+   [Jeopardy! 问题](https://www.kaggle.com/tunguz/200000-jeopardy-questions)：包含 200,000+ [Jeopardy!](https://en.wikipedia.org/wiki/Jeopardy!) 问题。
++ [Jeopardy! 问题](https://www.kaggle.com/tunguz/200000-jeopardy-questions)：包含 200,000+ [Jeopardy!](https://en.wikipedia.org/wiki/Jeopardy!) 问题。
 
-+   [DeepMind Q&A 数据集](https://cs.nyu.edu/~kcho/DMQA/)：来自 CNN 和 Daily Mail 文章的问题/答案对。
++ [DeepMind Q&A 数据集](https://cs.nyu.edu/~kcho/DMQA/)：来自 CNN 和 Daily Mail 文章的问题/答案对。
 
-+   [bAbi](https://research.fb.com/downloads/babi/)：Facebook 用于文本理解的丰富数据集集合。
++ [bAbi](https://research.fb.com/downloads/babi/)：Facebook 用于文本理解的丰富数据集集合。
 
-+   [FEVER](https://fever.ai/data.html)：用于事实提取和验证。
++ [FEVER](https://fever.ai/data.html)：用于事实提取和验证。
 
-+   [SearchQA](https://github.com/nyu-dl/dl4ir-searchQA)：问题-答案对从 [J! Archive](https://j-archive.com/) 爬取，然后用 Google 的文本片段进行增强。
++ [SearchQA](https://github.com/nyu-dl/dl4ir-searchQA)：问题-答案对从 [J! Archive](https://j-archive.com/) 爬取，然后用 Google 的文本片段进行增强。
 
-+   [Quasar-T](https://github.com/bdhingra/quasar)：从各种互联网来源获取的开放领域琐事问题及其答案的集合。
++ [Quasar-T](https://github.com/bdhingra/quasar)：从各种互联网来源获取的开放领域琐事问题及其答案的集合。
 
-+   [Quiz bowl](https://people.cs.umass.edu/~miyyer/qblearn/index.html)：包含来自名为 quiz bowl 的琐事竞赛的数据。
++ [Quiz bowl](https://people.cs.umass.edu/~miyyer/qblearn/index.html)：包含来自名为 quiz bowl 的琐事竞赛的数据。
 
-+   [AmbigNQ](https://nlp.cs.washington.edu/ambigqa/)：从 NQ-OPEN 数据集中选出的模糊问题。
++ [AmbigNQ](https://nlp.cs.washington.edu/ambigqa/)：从 NQ-OPEN 数据集中选出的模糊问题。
 
-+   [QA-Overlap](https://github.com/facebookresearch/QA-Overlap)：自然问题、TriviaQA 和 WebQuestions 训练集和测试集之间重叠答案/问题的集合。
++ [QA-Overlap](https://github.com/facebookresearch/QA-Overlap)：自然问题、TriviaQA 和 WebQuestions 训练集和测试集之间重叠答案/问题的集合。
 
-# 参考文献
+## 参考文献
 
 [1] 陈丹琦和斯科特·伊。[“ACL2020 教程：开放领域问答”](https://github.com/danqi/acl2020-openqa-tutorial) 2020 年 7 月。
 

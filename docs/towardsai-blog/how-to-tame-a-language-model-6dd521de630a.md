@@ -1,12 +1,13 @@
+
 # 如何驯服语言模型
 
 > 原文：<https://pub.towardsai.net/how-to-tame-a-language-model-6dd521de630a?source=collection_archive---------6----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ![](img/0eb58b4b6428b090765c1776987ba657.png)
 
-*来源:图片由* [*迈克尔·捷兹奇*](https://unsplash.com/@lazycreekimages) *上* [*下*](https://unsplash.com/photos/dbpLrMALyiM)
+*来源：图片由* [*迈克尔·捷兹奇*](https://unsplash.com/@lazycreekimages) *上* [*下*](https://unsplash.com/photos/dbpLrMALyiM)
 
 现代神经语言模型具有惊人的能力，从回答问题到分析和总结长篇文章，以及产生类似人类的生成文本。这些系统在面向客户的应用中变得越来越受欢迎，因此对于企业来说，学习如何利用这一前沿技术并确保它行为良好并产生预期的内容是至关重要的。
 
@@ -16,15 +17,15 @@
 
 这些方法一般可分为两类，即基于数据的解毒和基于解码的解毒[3]。
 
-注意:本文中讨论的方法可能也适用于受控文本生成中的类似问题。然而，像防止你的语言模型产生假新闻这样的问题需要额外的组件，比如事实检查，它们肯定值得一个完整的帖子，但是它们不会在这里讨论。
+注意：本文中讨论的方法可能也适用于受控文本生成中的类似问题。然而，像防止你的语言模型产生假新闻这样的问题需要额外的组件，比如事实检查，它们肯定值得一个完整的帖子，但是它们不会在这里讨论。
 
-# 基于数据的解毒
+## 基于数据的解毒
 
 也许消除语言模型的第一个想法是使用不包含不想要的属性的更高质量的训练数据。这种方法可能是可行的，但这意味着我们将显著减少训练集的大小，这将损害模型的性能。
 
 然而，通过一些修改，我们可以使用这个想法，而不需要减少数据集的大小。基于数据的解毒包括用于语言模型的额外的预训练阶段，这意味着解毒模型。*域自适应预训练* (DAPT)建议在对完整数据集进行训练之后，在去毒数据集上增加一个训练阶段[4]。另一种名为*属性条件*的方法涉及一个训练阶段，其中根据内容是有毒还是无毒向文档添加前缀。当生成新的内容时，我们会在前面加上所需的*控制代码*，在我们的例子中它是“无毒的”。
 
-# 基于解码的解毒
+## 基于解码的解毒
 
 基于解码的解毒旨在通过调整解码策略来减轻语言模型的不期望的行为。这些方法的好处是，它们不一定需要大型语言模型的额外培训阶段，因此可以应用于您选择的任何语言模型，即使资源不足。
 
@@ -34,7 +35,7 @@
 
 优步·艾在最近的一篇论文中提出的另一种方法称为*即插即用语言模型(PPLM)，*在解码过程中使用毒性鉴别器。来自鉴别器的梯度流回并移动解码器的隐藏状态，以产生具有期望属性的文本。[5]
 
-最后，Salesforce 最近的一篇论文提出了一种使用*生成鉴别器* ( *GeDi* s)来指导生成过程的方法。使用相反控制代码(即毒性和非毒性)的两个简单语言模型用于确定上下文中每个潜在下一个单词的毒性。两个模型的概率之间的对比用于改变大型语言模型的概率分布。[6]最后，以“无毒”控制代码为条件的最终语言模型的分布由以下公式给出:
+最后，Salesforce 最近的一篇论文提出了一种使用*生成鉴别器* ( *GeDi* s)来指导生成过程的方法。使用相反控制代码(即毒性和非毒性)的两个简单语言模型用于确定上下文中每个潜在下一个单词的毒性。两个模型的概率之间的对比用于改变大型语言模型的概率分布。[6]最后，以“无毒”控制代码为条件的最终语言模型的分布由以下公式给出：
 
 ![](img/a550f9e5e13d8ec93e3862f38d4157b2.png)
 
@@ -44,9 +45,9 @@
 
 ![](img/4104497e630714176be1ced1035f479f.png)
 
-*来源:图片由* [*南安*](https://unsplash.com/@bepnamanh) *上* [*下*](https://unsplash.com/photos/QJbyG6O0ick)
+*来源：图片由* [*南安*](https://unsplash.com/@bepnamanh) *上* [*下*](https://unsplash.com/photos/QJbyG6O0ick)
 
-# 结论
+## 结论
 
 总而言之，随着越来越多的 NLP 系统暴露在公众面前，对语言模型进行解毒是一项越来越重要的任务。对于这个问题，我们已经看到了一些具有不同优缺点的创造性解决方案，在不久的将来，很可能会增加新的方法来获得对“野生”语言模型的进一步控制。
 
@@ -54,16 +55,16 @@
 
 *如果您有兴趣了解更多关于如何控制您的生产机器的学习模型，请随时联系*[](https://deepchecks.com/contact-us/)**。**
 
-# *参考*
+## 参考
 
-*[1][https://www . the verge . com/2016/3/24/11297050/tay-微软-聊天机器人-种族主义者](https://www.theverge.com/2016/3/24/11297050/tay-microsoft-chatbot-racist)*
+[1][https://www . the verge . com/2016/3/24/11297050/tay-微软-聊天机器人-种族主义者](https://www.theverge.com/2016/3/24/11297050/tay-microsoft-chatbot-racist)
 
-*[https://toxicdegeneration.allenai.org/](https://toxicdegeneration.allenai.org/)*
+[2][https://toxicdegeneration.allenai.org/](https://toxicdegeneration.allenai.org/)
 
-*[3]萨姆·盖曼、苏钦·古鲁兰根、马腾·萨普、叶筋·崔和诺亚·史密斯(2020 年)。真实毒性提示:评估语言模型中的神经毒性退化。*em NLP 的调查结果**
+[3]萨姆·盖曼、苏钦·古鲁兰根、马腾·萨普、叶筋·崔和诺亚·史密斯(2020 年)。真实毒性提示：评估语言模型中的神经毒性退化。*EM NLP 的调查结果*
 
-*[4] Suchin Gururangan、Ana Marasovi ' c、Swabha Swayamdipta、Kyle Lo、Iz Beltagy、Doug Downey 和 Noah A. Smith (2020 年)。不要停止预训练:使语言模型适应领域和任务。ArXiv，abs/2004.10964。*
+[4] Suchin Gururangan、Ana Marasovi' c、Swabha Swayamdipta、Kyle Lo、Iz Beltagy、Doug Downey 和 Noah A. Smith (2020 年)。不要停止预训练：使语言模型适应领域和任务。ArXiv，abs/2004.10964。
 
-*[5] Sumanth Dathathri、Andrea Madotto、Janice Lan、Jane Hung、Eric Frank、Piero Molino、Jason Yosinski 和 Rosanne Liu。(2020).即插即用语言模型:控制文本生成的简单方法。*
+[5] Sumanth Dathathri、Andrea Madotto、Janice Lan、Jane Hung、Eric Frank、Piero Molino、Jason Yosinski 和 Rosanne Liu。(2020).即插即用语言模型：控制文本生成的简单方法。
 
-*[6]b . Krause，a . got mare，a . McCann，b . Keskar，n . Joty，s .，Socher，r .，& Rajani，N. (2020 年)。GeDi:生成鉴别器引导的序列生成*。arXiv 预印本 arXiv:2009.06367* 。*
+[6]b . Krause，a . got mare，a . McCann，b . Keskar，n . Joty，s .，Socher，r .，& Rajani，N. (2020 年)。GeDi：生成鉴别器引导的序列生成。arXiv 预印本 arXiv:2009.06367。

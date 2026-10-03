@@ -1,4 +1,5 @@
-# 2.2 LangChain 文档加载器
+
+## 2.2 LangChain 文档加载器
 
 > [原文链接](https://boramorka.github.io/LLM-Book/en/CHAPTER-2/2.2%20LangChain%20Document%20Loaders/)
 
@@ -201,42 +202,25 @@ if 'category' in df['metadata'].iloc[0]:
 
 ## 理论问题
 
-1.  LangChain 中的文档加载器是什么？它们扮演什么角色？
-
-1.  非结构化数据的加载器与结构化数据的加载器有何不同？
-
-1.  如何为加载器（包、API 密钥、`.env` 文件）准备环境？
-
-1.  `PyPDFLoader` 如何工作，PDF 预处理提供了什么？
-
-1.  处理 PDF 时，为什么需要清理和分词文本？
-
-1.  如何通过 LangChain 使用 Whisper 转录 YouTube 视频？
-
-1.  如何将句子分词和情感分析应用于转录文本？
-
-1.  如何使用 `WebBaseLoader` 加载和处理网页内容？
-
-1.  如何通过 URL 提取和总结页面内容？
-
-1.  `NotionDirectoryLoader` 如何帮助分析 Notion 导出？
-
-1.  使用加载器时，哪些实践很重要（成本意识、预处理）？
-
-1.  为什么以及如何向 LangChain 添加新的加载器？
+1. LangChain 中的文档加载器是什么？它们扮演什么角色？
+2. 非结构化数据的加载器与结构化数据的加载器有何不同？
+3. 如何为加载器（包、API 密钥、`.env` 文件）准备环境？
+4. `PyPDFLoader` 如何工作，PDF 预处理提供了什么？
+5. 处理 PDF 时，为什么需要清理和分词文本？
+6. 如何通过 LangChain 使用 Whisper 转录 YouTube 视频？
+7. 如何将句子分词和情感分析应用于转录文本？
+8. 如何使用 `WebBaseLoader` 加载和处理网页内容？
+9. 如何通过 URL 提取和总结页面内容？
+10. `NotionDirectoryLoader` 如何帮助分析 Notion 导出？
+11. 使用加载器时，哪些实践很重要（成本意识、预处理）？
+12. 为什么以及如何向 LangChain 添加新的加载器？
 
 ## 实践任务
 
-1.  修改 PDF 分析以忽略停用词（`nltk.stopwords`）；打印前五个最频繁的非停用词。
-
-1.  编写一个函数，用于转录 YouTube URL（Whisper）并返回前 100 个单词；包括错误处理。
-
-1.  创建一个脚本：通过 URL 加载页面，去除 HTML 标签，并打印干净的文本（使用 BeautifulSoup）。
-
-1.  对于 Notion 导出目录：将 Markdown 转换为 HTML，提取并打印所有链接（文本 + href）。
-
-1.  使用 `TextBlob` 情感扩展 YouTube 转录：打印极性和粗略标签（正面/中性/负面）。
-
-1.  从 Notion 文档构建 DataFrame，添加“单词计数”列，并打印三个最长文档的标题。
-
-1.  对于给定的 URL - 加载页面，提取主要文本，并打印一个简单的摘要（第一句和最后一句）。
+1. 修改 PDF 分析以忽略停用词（`nltk.stopwords`）；打印前五个最频繁的非停用词。
+2. 编写一个函数，用于转录 YouTube URL（Whisper）并返回前 100 个单词；包括错误处理。
+3. 创建一个脚本：通过 URL 加载页面，去除 HTML 标签，并打印干净的文本（使用 BeautifulSoup）。
+4. 对于 Notion 导出目录：将 Markdown 转换为 HTML，提取并打印所有链接（文本 + href）。
+5. 使用 `TextBlob` 情感扩展 YouTube 转录：打印极性和粗略标签（正面/中性/负面）。
+6. 从 Notion 文档构建 DataFrame，添加“单词计数”列，并打印三个最长文档的标题。
+7. 对于给定的 URL - 加载页面，提取主要文本，并打印一个简单的摘要（第一句和最后一句）。

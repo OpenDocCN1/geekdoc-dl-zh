@@ -1,4 +1,5 @@
-# 深度学习中的优化介绍:Momentum、RMSProp 和 Adam
+
+# 深度学习中的优化介绍：Momentum、RMSProp 和 Adam
 
 > 原文：<https://blog.paperspace.com/intro-to-optimization-momentum-rmsprop-adam/>
 
@@ -12,7 +13,7 @@
 
 ![Pathological Curvature](img/1370c4026116fd6aa8c438d3aa7f6fad.png)
 
-**病理弯曲* *
+**病理弯曲**
 
 你看，在进入用蓝色标记的峡谷状区域之前，我们随机开始。颜色实际上代表损失函数在特定点的值有多高，红色代表最高值，蓝色代表最低值。
 
@@ -20,7 +21,7 @@
 
 ![patho2-1](img/0dd18b51621de1ffa77efbe0556ae1c7.png)
 
-**病理弯曲* *
+**病理弯曲**
 
 掌握这里发生的事情并不困难。梯度下降是沿着峡谷的山脊反弹，并向最小值缓慢移动。这是因为脊部的表面在 *w1* 的方向上弯曲得更加陡峭。
 
@@ -53,6 +54,7 @@
 ![Screen-Shot-2018-06-01-at-8.57.31-PM](img/95349b72842672f618266d9c9f3c49c5.png)
 
 然后，一个 Hessian 矩阵将所有这些梯度累积在一个大矩阵中。
+
 ![hessian](img/62cf387f272f6c5d9e0264c0005e382a.png)
 
 Hessian 给出了损失曲面在某一点的曲率估计。损失曲面可以有正曲率，这意味着曲面，这意味着随着我们的移动，曲面会迅速变得不那么陡峭。如果我们有一个负曲率，这意味着随着我们的移动，表面变得越来越陡。
@@ -152,6 +154,9 @@ RMSProp 也试图抑制振荡，但方式与动量不同。RMS prop 还消除了
 ## 进一步阅读
 
 1.  [指数加权平均值视频](https://www.youtube.com/watch?v=wJBcz7FyLzg&index=59&t=0s&list=PLBAGcD3siRDguyYYzhVwZ3tLvOyyG5k6K)
+
 2.  [从数学角度来看，动量的精彩解释](https://distill.pub/2017/momentum/)
+
 3.  [关于病理曲率和二阶优化的更多信息](http://www.cs.toronto.edu/~jmartens/docs/Deep_HessianFree.pdf)
+
 4.  [论牛顿法和一般最优化](http://www.deeplearningbook.org/contents/numerical.html)

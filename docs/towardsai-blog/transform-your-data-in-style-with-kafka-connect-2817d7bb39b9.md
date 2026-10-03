@@ -1,3 +1,4 @@
+
 # 借助 Kafka Connect 以时尚的方式转变您的数据
 
 > 原文：<https://pub.towardsai.net/transform-your-data-in-style-with-kafka-connect-2817d7bb39b9?source=collection_archive---------3----------------------->
@@ -34,7 +35,7 @@ Kafka 被证明是我们组织的弹性和性能指标的游戏规则改变者�
 
 ## 1.卡夫卡把内置的转换连接为基础结构
 
-Apache Kafka 拥有可用于其内置转换的[源代码](https://github.com/apache/kafka/tree/trunk/connect/transforms/src)，这是一个*真正真正*开始探索和检验最佳范例的好地方。我们会复制相同的代码结构。有一个目录结构，就像你在 Apache Kafka 源代码中看到的那样，最后有一个 java 文件，它将包含你的定制转换代码，在我的例子中是[*【CustomTransform.java*](https://github.com/akash092/CustomKafkaTransformation/blob/master/transforms/src/main/java/org/mycompany/kafka/connect/transforms/CustomTransform.java)*。*该代码也可在 [Github](https://github.com/akash092/CustomKafkaTransformation) 上获得。
+Apache Kafka 拥有可用于其内置转换的[源代码](https://github.com/apache/kafka/tree/trunk/connect/transforms/src)，这是一个*真正真正*开始探索和检验最佳范例的好地方。我们会复制相同的代码结构。有一个目录结构，就像你在 Apache Kafka 源代码中看到的那样，最后有一个 java 文件，它将包含你的定制转换代码，在我的例子中是[*CustomTransform.java*](https://github.com/akash092/CustomKafkaTransformation/blob/master/transforms/src/main/java/org/mycompany/kafka/connect/transforms/CustomTransform.java)*。*该代码也可在 [Github](https://github.com/akash092/CustomKafkaTransformation) 上获得。
 
 ![](img/35bbeff1953e2c232ea54a10b82daf78.png)
 
@@ -73,9 +74,15 @@ Apache Kafka 拥有可用于其内置转换的[源代码](https://github.com/apa
 ## 5.编译和验证
 
 ```
-$ pwd *~/CustomKafkaTransformation/transforms/src/main/java*$ javac org/mycompany/kafka/connect/transforms/CustomTransform.java$ javac org/mycompany/kafka/connect/transforms/CustomTransformTest.java$ java org.junit.runner.JUnitCore org.mycompany.kafka.connect.transforms.CustomTransformTest*JUnit version 4.10
+$ pwd *~/CustomKafkaTransformation/transforms/src/main/java*
+$ javac org/mycompany/kafka/connect/transforms/CustomTransform.java
+$ javac org/mycompany/kafka/connect/transforms/CustomTransformTest.java
+$ java org.junit.runner.JUnitCore org.mycompany.kafka.connect.transforms.CustomTransformTest
+*JUnit version 4.10
 .Inside method :: originalRecord :: {payload={additional={groupId=12345}, channel=sms}}
-Inside method :: originalRecord :: {Channel=SMS, GroupId=12345}**Time: 0.016**OK (1 test)*
+Inside method :: originalRecord :: {Channel=SMS, GroupId=12345}*
+**Time: 0.016**
+**OK (1 test)**
 ```
 
 如果您发现上面有任何错误，请确保您的**类路径**包含所有 [Kafka 相关 jar](https://jar-download.com/?search_box=kafka-connect)以及 [JUnit](https://github.com/junit-team/junit4/wiki/Download-and-Install) 的路径。

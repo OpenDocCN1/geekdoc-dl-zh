@@ -1,9 +1,8 @@
-# 11.1 玩具 Inception MNIST
 
 # 11.1 玩具 Inception MNIST
 
-```
- # https://github.com/pytorch/examples/blob/master/mnist/main.py
+```python
+# https://github.com/pytorch/examples/blob/master/mnist/main.py
 from __future__ import print_function
 import argparse
 import torch
@@ -127,5 +126,5 @@ def test():
 
 for epoch in range(1, 10):
     train(epoch)
-    test() 
+    test()
 ```

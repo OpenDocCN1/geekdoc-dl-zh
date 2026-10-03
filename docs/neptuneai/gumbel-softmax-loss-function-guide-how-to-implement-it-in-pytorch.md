@@ -1,3 +1,5 @@
+
+
 # Gumbel Softmax 损失函数指南+如何在 PyTorch 中实现
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/gumbel-softmax-loss-function-guide-how-to-implement-it-in-pytorch>
@@ -10,7 +12,7 @@
 
 这意味着你不能像以前那样采样，因为从确定性函数采样会得到相同的结果，但随机函数及其附加的随机性则不能实现这一点，整个采样会变得不确定。
 
-你看，反向传播算法依赖于在神经网络的每一层都有连续函数链。很多神经网络从根本上利用了*离散运算。*由于从离散空间采样不同于从连续空间采样，这就是 *Gumbel-Softmax 技巧*的用处。它不仅有助于从离散空间采样像连续操作，但它保持节点的随机性质完整，同时也保持反向传播步骤可行*。*
+你看，反向传播算法依赖于在神经网络的每一层都有连续函数链。很多神经网络从根本上利用了*离散运算*。由于从离散空间采样不同于从连续空间采样，这就是 *Gumbel-Softmax 技巧*的用处。它不仅有助于从离散空间采样像连续操作，但它保持节点的随机性质完整，同时也保持反向传播步骤可行*。
 
 让我们通过例子来探究这些操作，以便更好地理解。
 
@@ -48,28 +50,29 @@ Gumbel Max trick 是一种允许在神经网络正向传递期间从分类分布
 
 在这种技术中，如果我们获取类别概率并对每个类别概率应用对数函数，并且对这些对数中的每一个添加 Gumbel 噪声，可以通过获取某种均匀分布的两个对数来对该噪声进行采样。这一步类似于上面重新参数化技巧中使用的步骤，我们将正态分布噪声添加到平均值中。
 
-在结合了采样过程的确定性和随机性部分之后，我们使用 argmax 函数来查找每个样本中具有最大值的类。该类或样本被编码为独热向量，供神经网络的其余部分使用。
+在结合了采样过程的确定性和随机性部分之后，我们使用 `argmax` 函数来查找每个样本中具有最大值的类。该类或样本被编码为独热向量，供神经网络的其余部分使用。
 
 现在我们有了一种从分类分布中抽样的方法，与连续分布相反。然而，我们仍然不能通过 *argmax* 反向传播，因为从它得到的梯度是 0，即它是不可微的。
 
-论文[ [3](https://web.archive.org/web/20230107030634/https://arxiv.org/pdf/1611.01144.pdf) 提出了用 *softmax 代替 *argmax* 的技术。*让我们来看看这个。
+论文[ [3](https://web.archive.org/web/20230107030634/https://arxiv.org/pdf/1611.01144.pdf) 提出了用 *softmax* 代替 *argmax* 的技术。让我们来看看这个。
 
 ### Gumbel Softmax
 
 ![Gumbel Softmax
+
 ](img/12224daf9fdfb3721a19ca78cb47a901.png)
 
 *Replacing argmax with softmax because softmax is differentiable(required by backpropagation) | Source: Author*
 
-在这种方法中，我们仍然将对数概率与 Gumbel 噪声相结合，但现在我们对样本采用 softmax 而不是 argmax。
+在这种方法中，我们仍然将对数概率与 Gumbel 噪声相结合，但现在我们对样本采用 `softmax` 而不是 `argmax`。
 
-λ(λ)是 softmax 温度参数，它允许我们控制 Gumbel-softmax 分布接近分类分布的程度。如果λ非常小，那么我们非常接近量化的分类样本，相反，随着λ的增加，Gumbel-softmax 分布变得更加均匀。
+`λ(λ)`是 softmax 温度参数，它允许我们控制 Gumbel-softmax 分布接近分类分布的程度。如果`λ`非常小，那么我们非常接近量化的分类样本，相反，随着`λ`的增加，Gumbel-softmax 分布变得更加均匀。
 
 ### Gumbel Softmax 的实现
 
 在这一节中，我们将在 MNIST 数据集上训练一个变分自动编码器来重建图像。我们将在编码器状态的采样中应用 Gumbel-softmax。我们来编码吧！
 
-*注意:我们将使用 Pytorch 作为这个实现的框架选择*
+*注意：我们将使用 Pytorch 作为这个实现的框架选择*
 
 首先，让我们导入所需的依赖项。
 
@@ -221,6 +224,11 @@ optimizer = optim.Adam(model.parameters(), lr=1e-3)
 
 在测试函数中，我们将应用图像的重建，基本上是为了测试一个看不见的数据样本的采样和建模效率。
 
+
+
+
+## 训练与测试函数
+
 ```py
 def train(epoch):
     model.train()
@@ -276,7 +284,9 @@ def test(epoch):
     run['metrics/avg_test_loss'].log(test_loss)
 ```
 
-***注*** *:请在笔记本[这里](https://web.archive.org/web/20230107030634/https://ui.neptune.ai/theaayushbajaj/sandbox/n/Gumbel-Softmax-Implementation-99d2bd92-171d-4b3e-bca8-33eddaa958e0)* 找到上面代码摘录中用到的实用函数。
+**注**：请在笔记本[这里](https://web.archive.org/web/20230107030634/https://ui.neptune.ai/theaayushbajaj/sandbox/n/Gumbel-Softmax-Implementation-99d2bd92-171d-4b3e-bca8-33eddaa958e0)找到上面代码摘录中用到的实用函数。
+
+## 事件循环
 
 最后，我们将定义事件循环来联合运行所有的单个函数。
 
@@ -284,14 +294,13 @@ def test(epoch):
 for epoch in range(1, epochs + 1):
     train(epoch)
     test(epoch)
-
 ```
 
-在成功执行结束时，您将获得 MNIST 样本的重建图像，如下所示:
+在成功执行结束时，您将获得 MNIST 样本的重建图像，如下所示：
 
 ![MNIST samples](img/7e18809dd842a6cef90119b8c494f908.png)
 
-只要看到重建部分和原始部分之间的对比，就可以知道 Gumbel-softmax 的采样效果如何。我们可以在下图中看到训练和测试损失收敛:
+只要看到重建部分和原始部分之间的对比，就可以知道 Gumbel-softmax 的采样效果如何。我们可以在下图中看到训练和测试损失收敛：
 
 你可以在这里访问捆绑了重建图像[的完整实验，在这里](https://web.archive.org/web/20230107030634/https://app.neptune.ai/theaayushbajaj/sandbox/e/SAN-16/all?path=logs&attribute=reconstructed_images)访问上面[的代码。](https://web.archive.org/web/20230107030634/https://colab.research.google.com/drive/1OhTklED4UblF15c8uIfNJspQmm-Cr9Ih?usp=sharing)
 
@@ -309,9 +318,14 @@ Gumbel-softmax 的论文也提到了它在可变自动编码器中的有用性�
 
 ## 参考
 
-1.  [https://www.youtube.com/watch?v=JFgXEbgcT7g](https://web.archive.org/web/20230107030634/https://www.youtube.com/watch?v=JFgXEbgcT7g)
-2.  [https://sassafras13.github.io/GumbelSoftmax/](https://web.archive.org/web/20230107030634/https://sassafras13.github.io/GumbelSoftmax/)。
-3.  [https://arxiv.org/pdf/1611.01144.pdf](https://web.archive.org/web/20230107030634/https://arxiv.org/pdf/1611.01144.pdf)
-4.  [https://towards data science . com/what-is-gum bel-soft max-7f 6d 9 cdcb 90 e](https://web.archive.org/web/20230107030634/https://towardsdatascience.com/what-is-gumbel-softmax-7f6d9cdcb90e)
-5.  [https://blog . ev jang . com/2016/11/tutorial-categorial-variable . html](https://web.archive.org/web/20230107030634/https://blog.evjang.com/2016/11/tutorial-categorical-variational.html)
-6.  [https://arxiv.org/abs/1611.00712](https://web.archive.org/web/20230107030634/https://arxiv.org/abs/1611.00712)
+1. [https://www.youtube.com/watch?v=JFgXEbgcT7g](https://web.archive.org/web/20230107030634/https://www.youtube.com/watch?v=JFgXEbgcT7g)
+
+2. [https://sassafras13.github.io/GumbelSoftmax/](https://web.archive.org/web/20230107030634/https://sassafras13.github.io/GumbelSoftmax/)。
+
+3. [https://arxiv.org/pdf/1611.01144.pdf](https://web.archive.org/web/20230107030634/https://arxiv.org/pdf/1611.01144.pdf)
+
+4. [https://towards data science . com/what-is-gum bel-soft max-7f 6d 9 cdcb 90 e](https://web.archive.org/web/20230107030634/https://towardsdatascience.com/what-is-gumbel-softmax-7f6d9cdcb90e)
+
+5. [https://blog . ev jang . com/2016/11/tutorial-categorial-variable . html](https://web.archive.org/web/20230107030634/https://blog.evjang.com/2016/11/tutorial-categorical-variational.html)
+
+6. [https://arxiv.org/abs/1611.00712](https://web.archive.org/web/20230107030634/https://arxiv.org/abs/1611.00712)

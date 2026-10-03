@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 category: COT 专栏
@@ -10,7 +12,7 @@ date: 2024-05-08 11:04:20
 
 > 来源：[`every.to/chain-of-thought/can-a-startup-kill-chatgpt`](https://every.to/chain-of-thought/can-a-startup-kill-chatgpt)
 
-[目的地聊天机器人市场](https://every.to/chain-of-thought/will-google-s-bard-be-a-destination-chatbot) 已经成为了主导地位的一场搏斗。
+[目的地聊天机器人市场](https://every.to/chain-of-thought/will-google-s-bard-be-a-destination-chatbot)已经成为了主导地位的一场搏斗。
 
 在 OpenAI 推出 ChatGPT-4 一年后，谷歌和 Anthropic 在其聊天机器人产品质量上已经赶上。他们都发布了公开或私人 beta 模型（[Gemini 1.5 Pro](https://every.to/chain-of-thought/i-spent-a-week-with-gemini-pro-1-5-it-s-fantastic?sid=37573) 和 [Claude 3 Opus](https://every.to/napkin-math/claude-3-is-the-most-human-ai-yet?sid=37574)，分别）具有比 GPT-4 更大的上下文窗口。在某些情况下，他们在氛围方面甚至超过了 GPT-4。
 
@@ -52,28 +54,29 @@ date: 2024-05-08 11:04:20
 
 这为小型初创公司提供了机会。你不必在构建具有最大数据量的最大模型方面击败 OpenAI 或谷歌。你只需要愿意承担风险，比如允许你的聊天机器人说出 OpenAI 或谷歌模型不允许说出的话。突然间，你就超越了前沿模型的性能，而不需要最先进的技术。
 
-你仍然只能服务于特定的利基市场，并且没有明确的扩展路径，而且可能会遇到老牌企业面临的同样的单调问题。 你还必须处理法律、道德和声誉的后果。 但是有办法创造这样的产品。
+你仍然只能服务于特定的利基市场，并且没有明确的扩展路径，而且可能会遇到老牌企业面临的同样的单调问题。你还必须处理法律、道德和声誉的后果。但是有办法创造这样的产品。
 
 ## 老牌企业可能会如何回应
 
-正如我在[2022 年 12 月](https://every.to/chain-of-thought/artificial-limits?sid=37537)所写的，老牌企业很可能学会将法律、道德和声誉风险分散给他们的用户。 随着时间的推移，风险形势将更像搜索（“我们只是提供链接！”）而不是它们将自己的名字与模型返回的每个结果相关联的情况。
+正如我在[2022 年 12 月](https://every.to/chain-of-thought/artificial-limits?sid=37537)所写的，老牌企业很可能学会将法律、道德和声誉风险分散给他们的用户。随着时间的推移，风险形势将更像搜索（“我们只是提供链接！”）而不是它们将自己的名字与模型返回的每个结果相关联的情况。
 
 我看到了三种分散风险的方式：
 
-1.  **开源**：与 Google 的 Gemini 或 OpenAI 的 ChatGPT 相比，Meta 对其开源模型的使用风险较小。 这是因为该公司本身不托管模型。
+1. **开源**：与 Google 的 Gemini 或 OpenAI 的 ChatGPT 相比，Meta 对其开源模型的使用风险较小。这是因为该公司本身不托管模型。
 
-1.  **API 以启用第三方应用程序**：所有主要参与者都允许任何人使用他们的模型构建应用程序，并且他们公开的模型对响应的限制已经比第一方应用程序上可用的限制要少。
+2. **API 以启用第三方应用程序**：所有主要参与者都允许任何人使用他们的模型构建应用程序，并且他们公开的模型对响应的限制已经比第一方应用程序上可用的限制要少。
 
-1.  **自定义聊天机器人个性**：如果 ChatGPT 或 Gemini 的响应不是来自 ChatGPT 或 Gemini 本身，而是来自例如某个个体品牌或消费者调整模型的方式，那么公司可以逃脱更多风险。ChatGPT 的自定义 GPT 功能是朝这个方向迈出的一步。
+3. **自定义聊天机器人个性**：如果 ChatGPT 或 Gemini 的响应不是来自 ChatGPT 或 Gemini 本身，而是来自例如某个个体品牌或消费者调整模型的方式，那么公司可以逃脱更多风险。ChatGPT 的自定义 GPT 功能是朝这个方向迈出的一步。
 
-或许这是作为一名互联网作家的偏见，但自定义聊天机器人个性选项是最有趣的。我认为大型老牌企业的最佳业务定位是允许由吸引特定受众的另一品牌或“作者”编写由 AI 生成的响应。（对于像 Arc（我是投资者之一）和 Perplexity 这样的工具也是一样，它们将搜索结果自动总结成用户的“文章”。 输出是通用的，但我预计随着时间的推移，它将是与声音和个性相关的。）
+或许这是作为一名互联网作家的偏见，但自定义聊天机器人个性选项是最有趣的。我认为大型老牌企业的最佳业务定位是允许由吸引特定受众的另一品牌或“作者”编写由 AI 生成的响应。（对于像 Arc（我是投资者之一）和 Perplexity 这样的工具也是一样，它们将搜索结果自动总结成用户的“文章”。输出是通用的，但我预计随着时间的推移，它将是与声音和个性相关的。）
 
-例如，我可以想象这样的情景：本通讯的读者选择 ChatGPT 或 Perplexity 来以一种模仿我们读者的好奇、技术和企业家精神的 Every house 风格编写答案。 我也可以想象对于那些喜欢我觉得不吸引人的写作和观点的人，比如 Breitbart 或 TMZ，也会有同样的情况发生。
+例如，我可以想象这样的情景：本通讯的读者选择 ChatGPT 或 Perplexity 来以一种模仿我们读者的好奇、技术和企业家精神的 Every house 风格编写答案。我也可以想象对于那些喜欢我觉得不吸引人的写作和观点的人，比如 Breitbart 或 TMZ，也会有同样的情况发生。
 
-最终，我认为允许 AI 代表各种（在一定限度内）观点和视角是老牌企业的最佳业务决策，也是用户的最佳体验，同时也为新一代的出版商和内容创作者在以 AI 为先的世界中蓬勃发展留下了空间。 如果老牌企业不支持它，我预计初创公司会。
+最终，我认为允许 AI 代表各种（在一定限度内）观点和视角是老牌企业的最佳业务决策，也是用户的最佳体验，同时也为新一代的出版商和内容创作者在以 AI 为先的世界中蓬勃发展留下了空间。如果老牌企业不支持它，我预计初创公司会。
 
 游戏开始了。
 
 * * *
 
-*丹·希帕（Dan Shipper）是 Every 的联合创始人兼首席执行官，在那里他撰写* [*思维链*](https://every.to/chain-of-thought) *专栏并主持* [你如何使用 ChatGPT？](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G) *播客。您可以在 X 上关注他* [*@danshipper*](https://twitter.com/danshipper) *，在* [*LinkedIn*](https://www.linkedin.com/in/danshipper/) *上关注他，以及在 Every 在 X 上关注* [*@every*](https://twitter.com/every) *，在* [*LinkedIn*](https://www.linkedin.com/company/everyinc/) *上关注 Every。*
+*丹·希帕（Dan Shipper）是 Every 的联合创始人兼首席执行官，在那里他撰写*[*思维链*](https://every.to/chain-of-thought)*专栏并主持*[你如何使用 ChatGPT？](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G)*播客。您可以在 X 上关注他*[*@danshipper*](https://twitter.com/danshipper)*，在*[*LinkedIn*](https://www.linkedin.com/in/danshipper/)*上关注他，以及在 Every 在 X 上关注*[*@every*](https://twitter.com/every)*，在*[*LinkedIn*](https://www.linkedin.com/company/everyinc/)*上关注 Every。*
+

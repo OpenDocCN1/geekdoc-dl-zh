@@ -1,3 +1,4 @@
+
 # PyTorch 入门包
 
 > 原文：<https://pub.towardsai.net/pytorch-starter-pack-97cc5b72a4f2?source=collection_archive---------1----------------------->
@@ -432,8 +433,11 @@ torch.cat([some_tensor, another_tensor], dim=1)
 
 堆叠机制有点复杂。
 
-```
-# Stacking along rows (dim=0)
+
+
+# 沿行堆叠（`dim=0`）
+
+```python
 torch.stack([some_tensor, another_tensor], dim=0)
 
 >>> tensor([[[1, 2],
@@ -445,8 +449,9 @@ torch.stack([some_tensor, another_tensor], dim=0)
 
 沿行堆叠相当于将第二个矩阵堆叠在第一个矩阵之后，增加了一个深度维度。
 
-```
-# Stacking along columns (dim=1)
+# 沿列堆叠（`dim=1`）
+
+```python
 torch.stack([some_tensor, another_tensor], dim=1)
 
 >>> tensor([[[1, 2],
@@ -458,20 +463,20 @@ torch.stack([some_tensor, another_tensor], dim=1)
 
 当`dim=1`过去后，事情变得一团糟。在这种情况下，原始矩阵列创建深度维度，然后新的张量堆叠在一起。
 
-**挤压和解除挤压**
+## 挤压和解除挤压
 
-PyTorch 中的挤压用于*挤压*张量，移除尺寸为 1 的所有维度。
+PyTorch 中的挤压用于挤压张量，移除尺寸为 1 的所有维度。
 
-```
+```python
 some_tensor = torch.tensor([[[1, 2, 3]]])
 some_tensor.shape
 
 >>> torch.Size([1, 1, 3])
 ```
 
-张量`some_tensor`有两个*空*维度。让我们挤压它。
+张量`some_tensor`有两个空维度。让我们挤压它。
 
-```
+```python
 some_tensor = some_tensor.squeeze()
 some_tensor.shape
 
@@ -480,9 +485,9 @@ some_tensor.shape
 
 也可以提供施加挤压的特定尺寸。实验一下，看看会发生什么。
 
-取消挤压与挤压相反:它在指定位置插入一个大小为 1 的新尺寸。
+取消挤压与挤压相反：它在指定位置插入一个大小为 1 的新尺寸。
 
-```
+```python
 some_tensor = some_tensor.unsqueeze(0)
 some_tensor.shape
 
@@ -495,7 +500,7 @@ some_tensor.shape
 
 不同维度的索引可以使用额外的方括号或逗号分隔。您可以使用特殊字符`:`来选择某个尺寸的所有值。
 
-```
+```python
 some_tensor = torch.tensor([[[1, 2], [3, 4]], [[11, 22], [33, 44]]])
 some_tensor.shape
 
@@ -521,34 +526,36 @@ some_tensor[:, 0, 0]
 
 在对不同形状的张量执行元素运算时，广播开始发挥作用。
 
-> 简而言之，如果 PyTorch 操作支持广播，那么它的张量参数可以自动扩展为相同的大小(无需复制数据)。
+> 简而言之，如果 PyTorch 操作支持广播，那么它的张量参数可以自动扩展为相同的大小（无需复制数据）。
 
 那么广播实际上是如何工作的呢？
 
-1.  如果张量不共享相同的*秩*(轴的数量，如`torch.Tensor.ndim`所示)，则在较低秩张量的形状前加上 1，使得它们长度相同(输出`tensor.ndim`返回相同的数字)。
-2.  检查张量是否在所有维度上都与**兼容。如果两个张量在一个维度上具有 **a)** 相同的大小，或者 **b)** 其中一个在该维度上的大小为 1，则称这两个张量在该维度上*相容。如果它们在所有维度上都兼容，那么它们可以一起播放。***
+1. 如果张量不共享相同的秩（轴的数量，如`torch.Tensor.ndim`所示），则在较低秩张量的形状前加上 1，使得它们长度相同（输出`tensor.ndim`返回相同的数字）。
+
+2. 检查张量是否在所有维度上都兼容。如果两个张量在一个维度上具有 **a)** 相同的大小，或者 **b)** 其中一个在该维度上的大小为 1，则称这两个张量在该维度上相容。如果它们在所有维度上都兼容，那么它们可以一起播放。
 
 如果遵循这些规则，两个张量被认为是可广播的，那么对于每个维度，结果大小是两者之间的最大值。
 
 如果一开始看起来有点困惑，不要担心；这是典型的。我们来看几个例子。
 
-```
+```python
 a = torch.rand(size=(3, 6, 2, 1))
 b = torch.rand(size=(   6, 1, 1))
 ```
 
-`a`和`b` *是可广播的*吗？
+`a`和`b`是可广播的吗？
 
-1.  他们不属于同一级别。`a`有 4 个维度，而`b`有 3 个维度。因此，我们必须在`b`形状前加上*和*，直到尺寸匹配。`b`形状变成了`([1, 6, 1, 1)]`。
-2.  它们在所有维度上都兼容吗？
+1. 他们不属于同一级别。`a`有 4 个维度，而`b`有 3 个维度。因此，我们必须在`b`形状前加上 1，直到尺寸匹配。`b`形状变成了`([1, 6, 1, 1])`。
 
-![](img/66b7e9e8f36535203ac21187a8291d49.png)
+2. 它们在所有维度上都兼容吗？
+
+![检查张量是否兼容](img/66b7e9e8f36535203ac21187a8291d49.png)
 
 图 8 检查张量是否兼容
 
-好吧！这两个张量是相容的。每个维度的最终大小将是两者之间的较大值:
+好吧！这两个张量是相容的。每个维度的最终大小将是两者之间的较大值：
 
-```
+```python
 (a * b).shape
 
 >>> torch.Size([3, 6, 2, 1])
@@ -556,7 +563,7 @@ b = torch.rand(size=(   6, 1, 1))
 
 当一个轴上的一个张量的大小为 1，而另一个张量的大小大于 1 时，第一个张量的行为就好像它是沿着那个维度被复制的。
 
-![](img/b4836d190ee78ef1a5184e354166b59c.png)
+![广播行为](img/b4836d190ee78ef1a5184e354166b59c.png)
 
 图 9 广播行为
 
@@ -566,12 +573,13 @@ b = torch.rand(size=(   6, 1, 1))
 
 # 往返于 NumPy
 
-为了方便与 NumPy 交互，torch 提供了两种主要方法:
+为了方便与 NumPy 交互，`torch`提供了两种主要方法：
 
-*   `torch.Tensor.numpy()`
-*   `torch.from_numpy(ndarray)`
+* `torch.Tensor.numpy()`
 
-```
+* `torch.from_numpy(ndarray)`
+
+```python
 some_tensor = torch.ones(size=(2, 2))
 
 # Going from PyTorch to NumPy
@@ -589,7 +597,7 @@ some_tensor
 
 因为张量和数组共享底层内存位置，所以对其中一个的更改会影响另一个。
 
-```
+```python
 # Going from NumPy to PyTorch
 tensor_again = torch.from_numpy(numpy_tensor)
 tensor_again += 1
@@ -611,13 +619,14 @@ numpy_tensor
 
 ## 参考
 
-*   [PyTorch 维基百科](https://en.wikipedia.org/wiki/PyTorch)
-*   [PyTorch 文档](https://pytorch.org/docs/stable/index.html)
-*   [学习 PyTorch](https://www.learnpytorch.io/)
-*   [数量单据](https://numpy.org/doc/stable/user/index.html)
+* [PyTorch 维基百科](https://en.wikipedia.org/wiki/PyTorch)
 
-[](https://medium.com/@gabrielemattioli98/membership) [## 通过我的推荐链接加入 Medium-Gabriele matti oli
+* [PyTorch 文档](https://pytorch.org/docs/stable/index.html)
 
-### 阅读 Gabriele Mattioli 的每一个故事(以及媒体上成千上万的其他作家)。您的会员费直接…
+* [学习 PyTorch](https://www.learnpytorch.io/)
 
-medium.com](https://medium.com/@gabrielemattioli98/membership)
+* [NumPy 文档](https://numpy.org/doc/stable/user/index.html)
+
+[通过我的推荐链接加入 Medium - Gabriele Mattioli](https://medium.com/@gabrielemattioli98/membership)
+
+> 阅读 Gabriele Mattioli 的每一个故事（以及媒体上成千上万的其他作家）。您的会员费直接…

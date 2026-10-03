@@ -1,12 +1,13 @@
+
 # 在 Mac 上运行 Windows 的更好方式
 
 > 原文：<https://blog.paperspace.com/running-windows-on-a-mac/>
 
-在 Mac 上运行 Windows 已经有一段时间了，但现有的虚拟化解决方案有许多缺点。以下是一些例子:
+在 Mac 上运行 Windows 已经有一段时间了，但现有的虚拟化解决方案有许多缺点。以下是一些例子：
 
 **资源有限**
 
-使用 *Parallels* 、 *Fusion* 和 *VirtualBox* 意味着你同时运行两个操作系统，所以你需要一个相当强大的机器，以便从你的虚拟机获得像样的性能。换句话说，如果你愿意使用 Mac 一半的资源，这些解决方案是很棒的。[1]
+使用`Parallels`、`Fusion`和`VirtualBox`意味着你同时运行两个操作系统，所以你需要一个相当强大的机器，以便从你的虚拟机获得像样的性能。换句话说，如果你愿意使用 Mac 一半的资源，这些解决方案是很棒的。[1]
 
 其次，大多数虚拟化软件会限制您可以分配给 Windows 操作系统的资源数量。借助 Paperspace，您可以运行高达 192 GB RAM、32 个 vCPUs、无限存储和 4 GB GPU。最后，您可以在 Mac 上运行强大的 Windows 专用应用程序，如 Revit、SolidWorks 和 3D Studio Max。
 
@@ -24,4 +25,4 @@ Paperspace 的一大优势是，您的桌面可以在任何设备上使用，并
 
 * * *
 
-1.  Boot Camp 没有这种限制，但代价是你缺乏在 Mac 和 Windows 之间切换的灵活性，因为它们不会同时运行。 [↩︎](#fnref1)
+1. Boot Camp 没有这种限制，但代价是你缺乏在 Mac 和 Windows 之间切换的灵活性，因为它们不会同时运行。[↩︎](#fnref1)

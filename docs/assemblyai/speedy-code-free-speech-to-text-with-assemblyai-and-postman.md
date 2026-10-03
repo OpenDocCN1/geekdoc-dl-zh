@@ -1,3 +1,4 @@
+
 # 邮递员和程序集的语音到文本
 
 > 原文：<https://www.assemblyai.com/blog/speedy-code-free-speech-to-text-with-assemblyai-and-postman/>
@@ -17,23 +18,23 @@ Postman 是一个用于 API 测试和开发的多功能应用程序。它提供�
 
 如果音频文件已经可以通过 URL 公开访问，您可以跳过这一部分，转到章节**“转录音频文件”**。
 
-‍ 我们需要使用 API 上传一个本地音频文件到 AssemblyAI。作为响应，我们将收到一个指向上传的音频文件的 URL，只有 AssemblyAI 可以访问它。请注意，音频文件将在转录后立即删除。
+我们需要使用 API 上传一个本地音频文件到 AssemblyAI。作为响应，我们将收到一个指向上传的音频文件的 URL，只有 AssemblyAI 可以访问它。请注意，音频文件将在转录后立即删除。
 
 打开 Postman 并**创建一个新的请求**，您可能需要先创建一个**“工作区”**。
 
 ![Screenshot of Postman's "building blocks" pop-up](img/75fcce238e7877a7ab3637c5ac63fb9a.png)
 
-‍Name 你的请求**【上传文件】**，或者类似的。您可以选择将它添加到一个[“集合”](https://learning.postman.com/docs/sending-requests/intro-to-collections/?undefined)，它是一组请求，或者如果需要的话创建一个新的集合。按“保存”完成该过程。‍
+Name 你的请求**【上传文件】**，或者类似的。您可以选择将它添加到一个[“集合”](https://learning.postman.com/docs/sending-requests/intro-to-collections/?undefined)，它是一组请求，或者如果需要的话创建一个新的集合。按“保存”完成该过程。
 
 ![Screen-shot of "save request" pop-up](img/54fdd1138f617ac4a1e606f9967a8ed7.png)
 
-“‍A 新请求”选项卡现在应该已打开。
+“A 新请求”选项卡现在应该已打开。
 
-如下定义 HTTP 请求:
+如下定义 HTTP 请求：
 
-*   方法:`POST`
-*   网址:`https://api.assemblyai.com/v2/upload`
-*   标题:`Authorization: ASSEMBLY_AI_API_KEY`
+*   方法：`POST`
+*   网址：`https://api.assemblyai.com/v2/upload`
+*   标题：`Authorization: ASSEMBLY_AI_API_KEY`
 
 你可以在这里找到你的 AssemblyAI API 密匙。
 
@@ -41,11 +42,11 @@ Postman 是一个用于 API 测试和开发的多功能应用程序。它提供�
 
 既然我们已经设置了标题，最后一步就是附加你想要上传的音频文件。
 
-导航至**“Body”**选项卡。选择**“二进制”**作为类型，然后使用文件选择器从您的计算机中选择音频文件。‍
+导航至**“Body”**选项卡。选择**“二进制”**作为类型，然后使用文件选择器从您的计算机中选择音频文件。
 
 ![Screenshot showing the Body tab with "binary" selected and an arrow pointing to where the file selector is.](img/7a2e85768129b08f42862d73b91ff273.png)
 
-‍The 的请求现在已经准备发送了！按下邮递员右上角的蓝色**“发送”**按钮。几分钟后，您将收到如下所示的 JSON 响应:
+请求现在已经准备发送了！按下邮递员右上角的蓝色**“发送”**按钮。几分钟后，您将收到如下所示的 JSON 响应：
 
 ```py
 {
@@ -57,49 +58,49 @@ Postman 是一个用于 API 测试和开发的多功能应用程序。它提供�
 
 下一步是向 AssemblyAI 请求转录。让我们在 Postman 中创建新请求，将其命名为**“Transcription”**。
 
-如下定义 HTTP 请求:
+如下定义 HTTP 请求：
 
-*   方法:`POST`
-*   网址:`https://api.assemblyai.com/v2/transcript`
-*   标题:
-    -`Authorization: ASSEMBLY_AI_API_KEY`-
-    -`Content-Type: application/json`
+*   方法：`POST`
+*   网址：`https://api.assemblyai.com/v2/transcript`
+*   标题：
+    - `Authorization: ASSEMBLY_AI_API_KEY`
+    - `Content-Type: application/json`
 
 ![Screenshot of the upload request showing headers](img/4f9b34cd7406fc4c2431492d64155200.png)
 
-然后在“正文”选项卡中:
+然后在“正文”选项卡中：
 
-*   正文:`Raw`
-*   内容类型:`JSON`(从下拉菜单中)
+*   正文：`Raw`
+*   内容类型：`JSON`（从下拉菜单中）
 
 接下来，我们需要设置请求体。您可以使用我们之前发出的文件上传请求返回的 URL，也可以使用任何公开的音频文件 URL。
 
-JSON 主体请求的基本格式应该如下所示:
+JSON 主体请求的基本格式应该如下所示：
 
 ```py
 {
-    "audio_url": “AUDIO_FILE_URL”
+    "audio_url": "AUDIO_FILE_URL"
 }
 ```
 
-‍If 您希望打开或关闭 API 提供的任何优秀特性，比如 [PII 修订](https://docs.assemblyai.com/all-guides/redact-pii-from-transcriptions?undefined)、[二进制化](https://docs.assemblyai.com/guides/getting-speaker-labels-speaker-diarization?undefined)、[替代声学模型](https://docs.assemblyai.com/overview/custom-models?undefined)等等，那么您可以在这个 JSON 请求体中这样做。
+如果您希望打开或关闭 API 提供的任何优秀特性，比如 [PII 修订](https://docs.assemblyai.com/all-guides/redact-pii-from-transcriptions?undefined)、[二进制化](https://docs.assemblyai.com/guides/getting-speaker-labels-speaker-diarization?undefined)、[替代声学模型](https://docs.assemblyai.com/overview/custom-models?undefined)等等，那么您可以在这个 JSON 请求体中这样做。
 
-例如:
+例如：
 
 ```py
 {
-    "audio_url": “AUDIO_FILE_URL”,
+    "audio_url": "AUDIO_FILE_URL",
     "speaker_labels": true
 }
 ```
 
 有关可用参数的完整列表，请参考[装配文档](https://docs.assemblyai.com/api-ref/v2-transcript?undefined)。
 
-您的转录请求现在可以发送了。您可以再次点击蓝色的**“发送”**按钮，等待响应。‍
+您的转录请求现在可以发送了。您可以再次点击蓝色的**“发送”**按钮，等待响应。
 
 ![Screenshot showing transcription request body. Highlighting 'raw', 'JSON' and the send button](img/717d72ef013d50d7ef2d2a9534b50307.png)
 
-响应应该如下所示，根据请求中设置的任何参数而变化:
+响应应该如下所示，根据请求中设置的任何参数而变化：
 
 ```py
 {
@@ -129,13 +130,13 @@ JSON 主体请求的基本格式应该如下所示:
 
 在 Postman 中创建一个新请求，将其命名为类似于**“下载转录”**。
 
-创建第三个 HTTP 请求，如下所示:
+创建第三个 HTTP 请求，如下所示：
 
-*   方法:`GET`
-*   网址:`https://api.assemblyai.com/v2/transcript/TRANSCRIPTION_ID`
-*   标题:
-    -`Authorization: ASSEMBLY_AI_API_KEY`-
-    -`Content-Type: application/json`
+*   方法：`GET`
+*   网址：`https://api.assemblyai.com/v2/transcript/TRANSCRIPTION_ID`
+*   标题：
+    - `Authorization: ASSEMBLY_AI_API_KEY`
+    - `Content-Type: application/json`
 
 注意，我们需要将`"id"`作为一个参数包含在 URL 的末尾。
 

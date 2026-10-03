@@ -1,3 +1,4 @@
+
 # 如何用 API 将 MP3 文件转换成文本
 
 > 原文：<https://www.assemblyai.com/blog/how-to-convert-an-mp3-file-to-text-with-an-api/>
@@ -41,7 +42,7 @@ auth_key = '<your AssemblyAI API key here>'
 
 headers = {
     "authorization": auth_key,
-    "content-type": "application/json”
+    "content-type": "application/json"
 }
 
 def read_file(filename):
@@ -58,7 +59,7 @@ audio_url = upload_response.json()['upload_url']
 
 在 JSON 响应中，会有一个`upload_url`键，指向我们上传到 AssemblyAI 的文件。此文件只能由 AssemblyAI 的服务器访问，因此您将无法在浏览器中访问此 URL。
 
-下面，我们将把`upload_url`传递给转录端点(也带有我们在前面的请求中使用的头),它告诉 AssemblyAI 将我们的 mp3 文件转换成文本。
+下面，我们将把`upload_url`传递给转录端点(也带有我们在前面的请求中使用的头)，它告诉 AssemblyAI 将我们的 mp3 文件转换成文本。
 
 ```py
 transcript_request = {'audio_url': audio_url}
@@ -90,4 +91,4 @@ else:
 
 ## 结论
 
-如今，任何开发人员都可以通过使用像 AssemblyAI 的语音识别 API 这样的云 API 来访问语音识别技术。我们演示了如何使用 AssemblyAI 的 API 将 mp3 文件转换成文本。想了解更多关于语音识别技术的信息，请关注我们的 Twitter [@assemblyai](http://twitter.com/assemblyai?undefined) 和[@于坚 _ 唐](http://twitter.com/yujian_tang?undefined)！
+如今，任何开发人员都可以通过使用像 AssemblyAI 的语音识别 API 这样的云 API 来访问语音识别技术。我们演示了如何使用 AssemblyAI 的 API 将 mp3 文件转换成文本。想了解更多关于语音识别技术的信息，请关注我们的 Twitter [@assemblyai](http://twitter.com/assemblyai?undefined) 和 [@于坚 _ 唐](http://twitter.com/yujian_tang?undefined)！

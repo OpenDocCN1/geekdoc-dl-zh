@@ -1,10 +1,3 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:28
-
--->
 
 # 内核中的巧妙宏技巧：ezyang 的博客
 
@@ -21,7 +14,6 @@ date: 2024-07-01 18:18:28
         param_check_##type(name, &(value)); \
         module_param_call(name, param_set_##type, param_get_##type, &value, perm); \
         __MODULE_PARM_TYPE(name, #type)
-
 ```
 
 嗯... 我想知道那个`param_check_##type`调用是怎么回事。再深入挖掘几个宏定义，我们看到：
@@ -29,7 +21,6 @@ date: 2024-07-01 18:18:28
 ```
 #define __param_check(name, p, type) \
         static inline type *__check_##name(void) { return(p); }
-
 ```
 
 就是这样。一个名为`__check_##name`的一次性内联函数确保`p`与`type`是相同类型。还附有一条注释，解释了发生了什么：
@@ -37,5 +28,4 @@ date: 2024-07-01 18:18:28
 ```
 /* The macros to do compile-time type checking stolen from Jakub
    Jelinek, who IIRC came up with this idea for the 2.4 module init code. */
-
 ```

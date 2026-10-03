@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 分类：COT 专栏
@@ -24,7 +26,7 @@
 
 我们可以以后找到解释。
 
-.   .   .
+.   .   .
 
 如果你看看心理学的历史，各种学派声称解释导致了心理问题，如焦虑和抑郁。
 
@@ -98,10 +100,11 @@ AI 改变了这个方程式。
 
 我们现在生活在一个能够在解释似乎难以获得的领域中突然做出良好预测的世界里。我在争论我们应该意识到这一事实，并加以利用。现在，人工智能可以做出类似直觉的预测，科学解释不再是进步的瓶颈。这是人类历史上完全新的情况。
 
-Moreover, if we do manage to build accurate predictors in fields like psychology using AI, we’ll have a new ground for science. It’s not [easy to examine a neural network](https://every.to/chain-of-thought/a-primer-on-ai-doom-for-people-who-don-t-yet-wear-fedoras)， but it's much easier to examine a neural network than it is to examine a brain. Neural networks that predict accurately might be studied to find the underlying rules they’re following—and that could help us find new scientific explanations for phenomena that we never would have considered before.
+此外，如果我们确实设法使用人工智能在心理学等领域构建准确的预测器，我们将为科学开辟新的基础。虽然[检查神经网络并不容易](https://every.to/chain-of-thought/a-primer-on-ai-doom-for-people-who-don-t-yet-wear-fedoras)，但检查神经网络比检查大脑要容易得多。可以研究能够准确预测的神经网络，以找到它们遵循的底层规则——这可能帮助我们找到以前从未考虑过的现象的新科学解释。
 
-None of this means we should leave scientific explanations behind. It just means we don’t have to wait for them.
+这并不意味着我们应该放弃科学解释。只是意味着我们不必等待它们。
 
 * * *
 
-*I’m launching a course to teach you how to build your own chatbot. It's an online cohort-based course that will run once a week for four weeks starting May 1st. It costs $2,000, but Every subscribers get early access to it for $1,500\. 20+ students are already signed up, and spots are limited. Want to learn to build in AI? *[***Learn more.***](https://every.to/chain-of-thought/how-to-build-a-chatbot-course)
+*我正在推出一门课程，教你如何构建自己的聊天机器人。这是一个在线队列课程，从 5 月 1 日开始，每周一次，持续四周。费用为 2000 美元，但 Every 订阅者可以以 1500 美元的早鸟价提前访问。已有 20 多名学生报名，名额有限。想学习 AI 构建吗？*[***了解更多。***](https://every.to/chain-of-thought/how-to-build-a-chatbot-course)
+

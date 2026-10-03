@@ -1,3 +1,4 @@
+
 # [信息图]数据和机器学习工具前景
 
 > 原文：<https://web.archive.org/web/20221129033335/https://www.datacamp.com/blog/infographic-data-and-machine-learning-tools-landscape>
@@ -144,108 +145,110 @@
 *   [闪亮的](https://web.archive.org/web/20221212135819/https://shiny.rstudio.com/)
 *   [谷歌图表](https://web.archive.org/web/20221212135819/https://developers.google.com/chart)
 *   [散景](https://web.archive.org/web/20221212135819/https://docs.bokeh.org/en/latest)
-*   [Zoho Analytics](https://web.archive.org/web/20221212135819/https://www.zohowebstatic.com/sites/default/files/styles/product-home-page/public/analytics-icon.png?itok=H3SeV3FQ)
 
-### 功能商店
 
-*   [亚马逊 SageMaker 特色店](https://web.archive.org/web/20221212135819/https://aws.amazon.com/sagemaker/feature-store)
-*   数据砖
-*   [Hopsworks.ai](https://web.archive.org/web/20221212135819/http://hopsworks.ai/)
-*   [顶点 AI](https://web.archive.org/web/20221212135819/https://uploads-ssl.webflow.com/618ceae2a430c960c6f6b19a/61a8de596a90df9a9d12aa38_Vertex%20AI%20logo.png)
-*   [特征表](https://web.archive.org/web/20221212135819/https://www.featureform.com/)
-*   [盛宴](https://web.archive.org/web/20221212135819/https://feast.dev/)
-*   泰克顿
 
-### 机器学习框架
+# 功能商店
 
-*   [Scikit-learn](https://web.archive.org/web/20221212135819/https://scikit-learn.org/stable)
-*   [XGBooost](https://web.archive.org/web/20221212135819/https://xgboost.readthedocs.io/en/stable)
-*   [CatBoost](https://web.archive.org/web/20221212135819/https://catboost.ai/)
-*   [LightGBM](https://web.archive.org/web/20221212135819/https://lightgbm.readthedocs.io/en/latest/_static/LightGBM_logo_grey_text.svg)
-*   [PyCaret](https://web.archive.org/web/20221212135819/https://pycaret.org/)
-*   [状态模型](https://web.archive.org/web/20221212135819/https://www.statsmodels.org/stable/index.html)
-*   [h2o.ai](https://web.archive.org/web/20221212135819/https://docs.h2o.ai/h2o/latest-stable/h2o-docs/index.html)
+- [Zoho Analytics](https://web.archive.org/web/20221212135819/https://www.zohowebstatic.com/sites/default/files/styles/product-home-page/public/analytics-icon.png?itok=H3SeV3FQ)
+- [亚马逊 SageMaker 特色店](https://web.archive.org/web/20221212135819/https://aws.amazon.com/sagemaker/feature-store)
+- 数据砖
+- [Hopsworks.ai](https://web.archive.org/web/20221212135819/http://hopsworks.ai/)
+- [顶点 AI](https://web.archive.org/web/20221212135819/https://uploads-ssl.webflow.com/618ceae2a430c960c6f6b19a/61a8de596a90df9a9d12aa38_Vertex%20AI%20logo.png)
+- [特征表](https://web.archive.org/web/20221212135819/https://www.featureform.com/)
+- [盛宴](https://web.archive.org/web/20221212135819/https://feast.dev/)
+- 泰克顿
 
-### 深度学习框架
+# 机器学习框架
 
-*   [TensorFlow](https://web.archive.org/web/20221212135819/https://www.tensorflow.org/)
-*   [Keras](https://web.archive.org/web/20221212135819/https://keras.io/api)
-*   [指针](https://web.archive.org/web/20221212135819/https://pytorch.org/)
-*   [MLPack](https://web.archive.org/web/20221212135819/https://www.mlpack.org/)
-*   [MXNet](https://web.archive.org/web/20221212135819/https://mxnet.apache.org/)
-*   [十四行诗](https://web.archive.org/web/20221212135819/https://github.com/deepmind/sonnet)
-*   [PyTorch 闪电](https://web.archive.org/web/20221212135819/https://www.pytorchlightning.ai/)
+- [Scikit-learn](https://web.archive.org/web/20221212135819/https://scikit-learn.org/stable)
+- [XGBooost](https://web.archive.org/web/20221212135819/https://xgboost.readthedocs.io/en/stable)
+- [CatBoost](https://web.archive.org/web/20221212135819/https://catboost.ai/)
+- [LightGBM](https://web.archive.org/web/20221212135819/https://lightgbm.readthedocs.io/en/latest/_static/LightGBM_logo_grey_text.svg)
+- [PyCaret](https://web.archive.org/web/20221212135819/https://pycaret.org/)
+- [状态模型](https://web.archive.org/web/20221212135819/https://www.statsmodels.org/stable/index.html)
+- [h2o.ai](https://web.archive.org/web/20221212135819/https://docs.h2o.ai/h2o/latest-stable/h2o-docs/index.html)
 
-### 超参数优化
+# 深度学习框架
 
-*   [Optuna](https://web.archive.org/web/20221212135819/https://optuna.org/)
-*   [远视](https://web.archive.org/web/20221212135819/https://github.com/hyperopt/hyperopt)
-*   [sci kit-优化](https://web.archive.org/web/20221212135819/https://scikit-optimize.github.io/stable/user_guide.html)
-*   [光线调节](https://web.archive.org/web/20221212135819/https://docs.ray.io/en/latest/tune/index.html)
-*   [贝叶斯优化](https://web.archive.org/web/20221212135819/https://github.com/fmfn/BayesianOptimization)
-*   [塔罗斯](https://web.archive.org/web/20221212135819/https://github.com/autonomio/talos)
-*   夏尔巴人
+- [TensorFlow](https://web.archive.org/web/20221212135819/https://www.tensorflow.org/)
+- [Keras](https://web.archive.org/web/20221212135819/https://keras.io/api)
+- [指针](https://web.archive.org/web/20221212135819/https://pytorch.org/)
+- [MLPack](https://web.archive.org/web/20221212135819/https://www.mlpack.org/)
+- [MXNet](https://web.archive.org/web/20221212135819/https://mxnet.apache.org/)
+- [十四行诗](https://web.archive.org/web/20221212135819/https://github.com/deepmind/sonnet)
+- [PyTorch 闪电](https://web.archive.org/web/20221212135819/https://www.pytorchlightning.ai/)
 
-### 模型可解释性
+# 超参数优化
 
-*   [假设分析工具](https://web.archive.org/web/20221212135819/https://github.com/pair-code/what-if-tool)
-*   [石灰](https://web.archive.org/web/20221212135819/https://github.com/marcotcr/lime)
-*   [SHAP](https://web.archive.org/web/20221212135819/https://shap.readthedocs.io/en/latest/index.html)
-*   [深度提升](https://web.archive.org/web/20221212135819/https://github.com/kundajelab/deeplift)
-*   [以利 5](https://web.archive.org/web/20221212135819/https://eli5.readthedocs.io/en/latest/overview.html) 为例
-*   [溜冰者](https://web.archive.org/web/20221212135819/https://oracle.github.io/Skater)
-*   [AIX360](https://web.archive.org/web/20221212135819/https://github.com/Trusted-AI/AIX360)
+- [Optuna](https://web.archive.org/web/20221212135819/https://optuna.org/)
+- [远视](https://web.archive.org/web/20221212135819/https://github.com/hyperopt/hyperopt)
+- [sci kit-优化](https://web.archive.org/web/20221212135819/https://scikit-optimize.github.io/stable/user_guide.html)
+- [光线调节](https://web.archive.org/web/20221212135819/https://docs.ray.io/en/latest/tune/index.html)
+- [贝叶斯优化](https://web.archive.org/web/20221212135819/https://github.com/fmfn/BayesianOptimization)
+- [塔罗斯](https://web.archive.org/web/20221212135819/https://github.com/autonomio/talos)
+- 夏尔巴人
 
-### 模型调试
+# 模型可解释性
 
-*   格里芬
-*   [远大前程](https://web.archive.org/web/20221212135819/https://greatexpectations.io/)
-*   [大脑](https://web.archive.org/web/20221212135819/https://github.com/pyeve/cerberus)
-*   [InterpretML](https://web.archive.org/web/20221212135819/https://interpret.ml/)
-*   [船长](https://web.archive.org/web/20221212135819/https://captum.ai/)
-*   [Efemarai](https://web.archive.org/web/20221212135819/https://www.efemarai.com/)
-*   [TensorWatch](https://web.archive.org/web/20221212135819/https://github.com/microsoft/tensorwatch)
+- [假设分析工具](https://web.archive.org/web/20221212135819/https://github.com/pair-code/what-if-tool)
+- [石灰](https://web.archive.org/web/20221212135819/https://github.com/marcotcr/lime)
+- [SHAP](https://web.archive.org/web/20221212135819/https://shap.readthedocs.io/en/latest/index.html)
+- [深度提升](https://web.archive.org/web/20221212135819/https://github.com/kundajelab/deeplift)
+- [以利 5](https://web.archive.org/web/20221212135819/https://eli5.readthedocs.io/en/latest/overview.html) 为例
+- [溜冰者](https://web.archive.org/web/20221212135819/https://oracle.github.io/Skater)
+- [AIX360](https://web.archive.org/web/20221212135819/https://github.com/Trusted-AI/AIX360)
 
-## 部署
+# 模型调试
+
+- 格里芬
+- [远大前程](https://web.archive.org/web/20221212135819/https://greatexpectations.io/)
+- [大脑](https://web.archive.org/web/20221212135819/https://github.com/pyeve/cerberus)
+- [InterpretML](https://web.archive.org/web/20221212135819/https://interpret.ml/)
+- [船长](https://web.archive.org/web/20221212135819/https://captum.ai/)
+- [Efemarai](https://web.archive.org/web/20221212135819/https://www.efemarai.com/)
+- [TensorWatch](https://web.archive.org/web/20221212135819/https://github.com/microsoft/tensorwatch)
+
+# 部署
 
 过去两年见证了 MLOps 的兴起以及在生产中部署机器学习模型的重要性。这刺激了工具的发展和演变，允许从业者将模型打包到应用程序中，监控生产中的模型，大规模跟踪实验，并将模型应用到生产中。
 
-### 模型包装
+## 模型包装
 
-*   [烧瓶](https://web.archive.org/web/20221212135819/https://flask.palletsprojects.com/en/2.0.x)
-*   [FastAPI](https://web.archive.org/web/20221212135819/https://fastapi.tiangolo.com/)
-*   姜戈
-*   [流线型](https://web.archive.org/web/20221212135819/https://streamlit.io/)
-*   年级
-*   [码头工人](https://web.archive.org/web/20221212135819/https://www.docker.com/)
-*   [金字塔](https://web.archive.org/web/20221212135819/https://trypyramid.com/)
+- [烧瓶](https://web.archive.org/web/20221212135819/https://flask.palletsprojects.com/en/2.0.x)
+- [FastAPI](https://web.archive.org/web/20221212135819/https://fastapi.tiangolo.com/)
+- 姜戈
+- [流线型](https://web.archive.org/web/20221212135819/https://streamlit.io/)
+- 年级
+- [码头工人](https://web.archive.org/web/20221212135819/https://www.docker.com/)
+- [金字塔](https://web.archive.org/web/20221212135819/https://trypyramid.com/)
 
-### 模型监控
+## 模型监控
 
-*   [阿里泽](https://web.archive.org/web/20221212135819/https://arize.com/)
-*   [WhyLabs](https://web.archive.org/web/20221212135819/https://whylabs.ai/)
-*   [显然](https://web.archive.org/web/20221212135819/https://github.com/evidentlyai/evidently)
-*   [提琴手](https://web.archive.org/web/20221212135819/https://www.fiddler.ai/ml-monitoring)
-*   [亚马逊 SageMaker 模型监视器](https://web.archive.org/web/20221212135819/https://aws.amazon.com/sagemaker/model-monitor)
-*   [普罗米修斯](https://web.archive.org/web/20221212135819/https://github.com/prometheus/prometheus)
-*   [质量](https://web.archive.org/web/20221212135819/https://www.qualdo.ai/monitor-ml-model-performance-monitoring)
+- [阿里泽](https://web.archive.org/web/20221212135819/https://arize.com/)
+- [WhyLabs](https://web.archive.org/web/20221212135819/https://whylabs.ai/)
+- [显然](https://web.archive.org/web/20221212135819/https://github.com/evidentlyai/evidently)
+- [提琴手](https://web.archive.org/web/20221212135819/https://www.fiddler.ai/ml-monitoring)
+- [亚马逊 SageMaker 模型监视器](https://web.archive.org/web/20221212135819/https://aws.amazon.com/sagemaker/model-monitor)
+- [普罗米修斯](https://web.archive.org/web/20221212135819/https://github.com/prometheus/prometheus)
+- [质量](https://web.archive.org/web/20221212135819/https://www.qualdo.ai/monitor-ml-model-performance-monitoring)
 
-### 实验跟踪
+## 实验跟踪
 
-*   [海王星](https://web.archive.org/web/20221212135819/https://neptune.ai/wp-content/uploads/logo-header.svg)
-*   [权重&偏差](https://web.archive.org/web/20221212135819/https://wandb.ai/site/experiment-tracking)
-*   [彗星](https://web.archive.org/web/20221212135819/https://www.comet.ml/site/data-scientists)
-*   [神圣的](https://web.archive.org/web/20221212135819/https://github.com/IDSIA/sacred)
-*   [MLFlow](https://web.archive.org/web/20221212135819/https://mlflow.org/docs/latest/tracking.html)
-*   [张量板](https://web.archive.org/web/20221212135819/https://www.tensorflow.org/tensorboard)
-*   [日托中心](https://web.archive.org/web/20221212135819/https://github.com/DAGsHub/client)
+- [海王星](https://web.archive.org/web/20221212135819/https://neptune.ai/wp-content/uploads/logo-header.svg)
+- [权重&偏差](https://web.archive.org/web/20221212135819/https://wandb.ai/site/experiment-tracking)
+- [彗星](https://web.archive.org/web/20221212135819/https://www.comet.ml/site/data-scientists)
+- [神圣的](https://web.archive.org/web/20221212135819/https://github.com/IDSIA/sacred)
+- [MLFlow](https://web.archive.org/web/20221212135819/https://mlflow.org/docs/latest/tracking.html)
+- [张量板](https://web.archive.org/web/20221212135819/https://www.tensorflow.org/tensorboard)
+- [日托中心](https://web.archive.org/web/20221212135819/https://github.com/DAGsHub/client)
 
-### 模型服务
+## 模型服务
 
-*   火炬服务
-*   [张量流发球](https://web.archive.org/web/20221212135819/https://www.tensorflow.org/tfx/guide/serving)
-*   [Kubeflow](https://web.archive.org/web/20221212135819/https://www.kubeflow.org/)
-*   [皮层](https://web.archive.org/web/20221212135819/https://www.cortex.dev/)
-*   [谢顿.艾](https://web.archive.org/web/20221212135819/http://seldon.ai/)
-*   膨润土
-*   [森林流](https://web.archive.org/web/20221212135819/https://github.com/ForestFlow/ForestFlow)
+- 火炬服务
+- [张量流发球](https://web.archive.org/web/20221212135819/https://www.tensorflow.org/tfx/guide/serving)
+- [Kubeflow](https://web.archive.org/web/20221212135819/https://www.kubeflow.org/)
+- [皮层](https://web.archive.org/web/20221212135819/https://www.cortex.dev/)
+- [谢顿.艾](https://web.archive.org/web/20221212135819/http://seldon.ai/)
+- 膨润土
+- [森林流](https://web.archive.org/web/20221212135819/https://github.com/ForestFlow/ForestFlow)

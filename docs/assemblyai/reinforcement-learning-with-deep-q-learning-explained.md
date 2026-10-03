@@ -1,14 +1,15 @@
-# 使用(深度)Q 学习的强化学习解释
+
+# 使用（深度）Q 学习的强化学习解释
 
 > 原文：<https://www.assemblyai.com/blog/reinforcement-learning-with-deep-q-learning-explained/>
 
-在本教程中，我们学习强化学习和(深度)Q 学习。
+在本教程中，我们学习强化学习和（深度）Q 学习。
 
 在之前的两个视频中，我们解释了[监督](https://www.assemblyai.com/blog/supervised-machine-learning-for-beginners/)和[非监督](https://www.assemblyai.com/blog/unsupervised-machine-learning-for-beginners/)学习的概念。强化学习是机器学习领域的第三类。
 
 这一领域近年来变得非常受欢迎，尤其是在视频游戏中，人工智能学习玩像国际象棋、贪吃蛇或越狱这样的游戏。
 
-我们将涵盖:
+我们将涵盖：
 
 *   什么是强化学习
 *   什么是状态/行动/奖励
@@ -16,7 +17,7 @@
 *   Q 学习的一个例子
 *   基于神经网络的深度 Q 学习
 
-如果你想看，你可以在这里看这个教程的视频版本:
+如果你想看，你可以在这里看这个教程的视频版本：
 
 [https://www.youtube.com/embed/kEGAMppyWkQ?feature=oembed](https://www.youtube.com/embed/kEGAMppyWkQ?feature=oembed)
 
@@ -30,15 +31,15 @@ RL 背后的想法是，软件代理通过与环境交互来学习，然后接�
 
 Learning in an environment
 
-比方说，你伸出你的手，试着触摸火。现在你的手*太*热了，所以很疼，留给你一个负面的奖励(或惩罚)。从这次经历中你可以了解到，火(**环境**)可以是好的也可以是坏的(**奖励/惩罚**)，这取决于你如何与它互动(你的**行动**)。
+比方说，你伸出你的手，试着触摸火。现在你的手*太*热了，所以很疼，留给你一个负面的奖励（或惩罚）。从这次经历中你可以了解到，火（**环境**）可以是好的也可以是坏的（**奖励/惩罚**），这取决于你如何与它互动（你的**行动**）。
 
 这正是强化学习的工作原理。这是通过奖励和惩罚从环境中的行为中学习的计算方法。
 
-## q 学习
+## Q 学习
 
 这种方法的一个具体实现是 **Q 学习算法**。这是一种基于所谓 Q 表的基于值的方法。
 
-对于每个状态下的每个行为， **Q 表计算最大预期未来奖励。有了这些信息，我们就可以选择奖励最高的行动。**
+对于每个状态下的每个行为，**Q 表计算最大预期未来奖励。有了这些信息，我们就可以选择奖励最高的行动。**
 
 让我们看一个具体的例子来说明这一点。
 
@@ -56,19 +57,19 @@ Q-Table
 
 到目前为止一切顺利。但是我们如何计算 Q 值呢？
 
-## q 学习算法
+## Q 学习算法
 
 有趣的部分来了。我们不以固定的方式实现 Q 值计算。相反，我们用迭代的方法改进 Q 表。这就是所谓的培训或学习过程。
 
-Q 学习算法是这样工作的:
+Q 学习算法是这样工作的：
 
 1.  初始化所有 Q 值，例如用零初始化
 2.  基于当前最佳 Q 值在当前状态 *s* 中选择一个动作 *a*
-3.  执行此动作 *a* 并观察结果(新状态*s’*)。
+3.  执行此动作 *a* 并观察结果（新状态 *s'*）
 4.  测量此动作后的奖励
-5.  用称为**贝尔曼方程**的更新公式更新 Q。
+5.  用称为**贝尔曼方程**的更新公式更新 Q
 
-重复第 2 步到第 5 步，直到学习不再进步，我们应该最终得到一个有用的 Q 表。然后，您可以将 Q 表视为一个“备忘单”,它总是告诉您给定状态的最佳操作。
+重复第 2 步到第 5 步，直到学习不再进步，我们应该最终得到一个有用的 Q 表。然后，您可以将 Q 表视为一个“备忘单”，它总是告诉您给定状态的最佳操作。
 
 但你可能想知道，当我们所有的值都是 0 时，我们如何在开始时选择最佳行动？
 
@@ -76,15 +77,15 @@ Q 学习算法是这样工作的:
 
 这就是**勘探与开发权衡**发挥作用的地方。开始时，我们随机选择动作，以便代理可以探索环境。但是，我们得到的训练步骤越多，我们就越减少随机探索，而是使用开发，所以代理利用它所拥有的信息。
 
-这种权衡在计算中由通常称为**ε(ɛ)参数**的参数控制。
+这种权衡在计算中由通常称为 **ε（ɛ）参数**的参数控制。
 
 ### 报酬
 
-如何衡量回报取决于我们自己。我们应该为游戏想出一个好的奖励系统。在贪吃蛇游戏的情况下，如果蛇吃了一个苹果，我们可以给予 10 分的奖励，如果蛇死了，我们可以给予-10 分的奖励，其他正常移动为 0。
+如何衡量回报取决于我们自己。我们应该为游戏想出一个好的奖励系统。在贪吃蛇游戏的情况下，如果蛇吃了一个苹果，我们可以给予 10 分的奖励，如果蛇死了，我们可以给予 -10 分的奖励，其他正常移动为 0。
 
-现在有了所有这些元素，我们就可以检验贝尔曼方程了:
+现在有了所有这些元素，我们就可以检验贝尔曼方程了：
 
-这里的想法是像这样更新我们的 Q 值:
+这里的想法是像这样更新我们的 Q 值：
 
 ![](img/34149db954ff82d863f94a119072f7c7.png)
 
@@ -120,5 +121,5 @@ Q-Learning vs Deep Q-Learning
 
 ## 资源
 
-*   [https://www . freecodecamp . org/news/diving-deep-into-reinforcement-learning-with-q-learning-c 18d 0 db 58 EFE/](https://www.freecodecamp.org/news/diving-deeper-into-reinforcement-learning-with-q-learning-c18d0db58efe/)
-*   [https://www . freecodecamp . org/news/an-introduction-to-deep-q-learning-let-play-doom-54d 02d 8017 D8](https://www.freecodecamp.org/news/an-introduction-to-deep-q-learning-lets-play-doom-54d02d8017d8)
+*   [https://www.freecodecamp.org/news/diving-deeper-into-reinforcement-learning-with-q-learning-c18d0db58efe/](https://www.freecodecamp.org/news/diving-deeper-into-reinforcement-learning-with-q-learning-c18d0db58efe/)
+*   [https://www.freecodecamp.org/news/an-introduction-to-deep-q-learning-lets-play-doom-54d02d8017d8](https://www.freecodecamp.org/news/an-introduction-to-deep-q-learning-lets-play-doom-54d02d8017d8)

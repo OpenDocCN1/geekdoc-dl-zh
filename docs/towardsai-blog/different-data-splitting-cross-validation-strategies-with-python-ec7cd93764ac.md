@@ -1,3 +1,4 @@
+
 # 使用 Python 的不同数据分割交叉验证策略
 
 > 原文：<https://pub.towardsai.net/different-data-splitting-cross-validation-strategies-with-python-ec7cd93764ac?source=collection_archive---------0----------------------->
@@ -38,15 +39,15 @@ classifier.fit(X_train, y_train)
 
 学习对人生的成长非常重要，至于算法，如果他们在相同的数据上学习和测试，那就是一个错误。
 
-当我们尝试建立模型时，验证集的作用就出现了，在评估部分，超参数仍然需要尽可能精确，以获得最佳性能。所以，可以有一个 ***的数据泄露*** 的测试集，这个模型不再是一个好的估计器。这个场景的解决方案是在验证集上评估 fit 模型，然后在测试集上进行最终评估。
+当我们尝试建立模型时，验证集的作用就出现了，在评估部分，超参数仍然需要尽可能精确，以获得最佳性能。所以，可以有一个***的数据泄露***的测试集，这个模型不再是一个好的估计器。这个场景的解决方案是在验证集上评估 fit 模型，然后在测试集上进行最终评估。
 
-有三个集合会出现一个问题，即我们的训练数据变得更少，对于我们的模型来说不是一个好的选择。因此，交叉验证出现在图片中，我们不需要单独的验证集。在交叉验证中，训练集被分成小的 ***k 个折叠*** ，训练将发生在 k-1 个折叠上，剩余的用于评估。
+有三个集合会出现一个问题，即我们的训练数据变得更少，对于我们的模型来说不是一个好的选择。因此，交叉验证出现在图片中，我们不需要单独的验证集。在交叉验证中，训练集被分成小的***k 个折叠***，训练将发生在`k-1`个折叠上，剩余的用于评估。
 
 从循环中测量平均性能，然后在测试中进行最终评估。
 
 虽然，它需要更多的时间，但非常有用，因为所有的训练数据都用于训练和第一阶段的评估。
 
-使用***cross _ val _ score***测量不同交叉验证分数的示例
+使用***cross_val_score***测量不同交叉验证分数的示例
 
 ```
 from sklearn.model_selection import cross_val_score
@@ -73,7 +74,7 @@ y = np.array([2, 1, 2, 1, 2, 1])
 rs = ShuffleSplit(n_splits=5, test_size=.25, random_state=0)print(rs.get_n_splits(X))
 ```
 
-这个 rs 变量可以给 ***cross_val_score。***
+这个`rs`变量可以给***cross_val_score。***
 
 ```
 cross_val_score(clf, X, y, cv=rs)
@@ -83,9 +84,13 @@ array([0.944, 0.966, 1., 0.977, 1.])
 不同的交叉验证迭代器如下所示:
 
 *   **K 倍**
+
 *   **重复 K 倍**
+
 *   **漏掉一个(LOO)**
+
 *   **省去 P(LPO)**
+
 *   **分层的 K 形褶皱**
 
 [](/reading-different-data-inputs-in-machine-learning-with-python-ddae1d73c157) [## 使用 Python 读取机器学习中的不同数据输入
@@ -96,7 +101,7 @@ pub.towardsai.net](/reading-different-data-inputs-in-machine-learning-with-pytho
 
 ## k 倍
 
-这是一个非常简单的过程，将样本分成 k 个样本。训练在 k-1 个样本上进行，左边的样本用于测试集。
+这是一个非常简单的过程，将样本分成`k`个样本。训练在`k-1`个样本上进行，左边的样本用于测试集。
 
 Python 的例子:
 
@@ -111,11 +116,11 @@ for train, test in kf.split(X):
 [0 1 2] [3]
 ```
 
-上面的输出显示第 0 个元素用于测试，其余用于训练集。类似地，迭代发生 4 次，并且训练在所有元素上均匀地发生。注意 n_splits 的数量不应该大于 x 中的元素总数。
+上面的输出显示第 0 个元素用于测试，其余用于训练集。类似地，迭代发生 4 次，并且训练在所有元素上均匀地发生。注意`n_splits`的数量不应该大于`x`中的元素总数。
 
 ## 重复 K 倍
 
-该过程用于重复 k-fold n 次，即，在上述示例中，输出显示 4 次迭代，而在该过程中，k-fold 在这 4 次迭代之后再次重复。
+该过程用于重复 k-fold `n`次，即，在上述示例中，输出显示 4 次迭代，而在该过程中，k-fold 在这 4 次迭代之后再次重复。
 
 Python 的例子:
 
@@ -131,7 +136,7 @@ for train, test in rkf.split(X):
 [1 2] [0 3]
 ```
 
-上面的输出显示，k-fold 的迭代次数是两次，因为 n_splits=2，k-fold 重复了两次，因为 n_repeats=2。
+上面的输出显示，k-fold 的迭代次数是两次，因为`n_splits=2`，k-fold 重复了两次，因为`n_repeats=2`。
 
 ## 漏掉一个(LOO)
 
@@ -209,11 +214,19 @@ pub.towardsai.net](/custom-statistical-details-of-data-frame-with-python-745d652
 # 推荐文章
 
 [1。NLP —零到英雄与 Python](https://medium.com/towards-artificial-intelligence/nlp-zero-to-hero-with-python-2df6fcebff6e?sk=2231d868766e96b13d1e9d7db6064df1)
+
 2。 [Python 数据结构数据类型和对象](https://medium.com/towards-artificial-intelligence/python-data-structures-data-types-and-objects-244d0a86c3cf?sk=42f4b462499f3fc3a160b21e2c94dba6)3 .[数据预处理概念同 Python](/data-preprocessing-concepts-with-python-b93c63f14bb6?source=friends_link&sk=5cc4ac66c6c02a6f02077fd43df9681a)
+
 4。[用 Python 进行主成分分析降维](/principal-component-analysis-in-dimensionality-reduction-with-python-1a613006d531?source=friends_link&sk=3ed0671fdc04ba395dd36478bcea8a55)
+
 5。[用 Python 全面讲解 K-means 聚类](https://medium.com/towards-artificial-intelligence/fully-explained-k-means-clustering-with-python-e7caa573176a?source=friends_link&sk=9c5c613ceb10f2d203712634f3b6fb28)
+
 6。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-linear-regression-with-python-fe2b313f32f3?source=friends_link&sk=53c91a2a51347ec2d93f8222c0e06402)
+
 7 全面讲解了线性回归。[用 Python](https://medium.com/towards-artificial-intelligence/fully-explained-logistic-regression-with-python-f4a16413ddcd?source=friends_link&sk=528181f15a44e48ea38fdd9579241a78)
+
 充分解释了 Logistic 回归 8。[用 Python 中的 Keras 一步一步的基本了解神经网络](/step-by-step-basic-understanding-of-neural-networks-with-keras-in-python-94f4afd026e5?source=friends_link&sk=5530f9bb5374adde2a9e1a83272a9364)
+
 9。[与 Python 的数据角力—第一部分](/data-wrangling-with-python-part-1-969e3cc81d69?source=friends_link&sk=9c3649cf20f31a5c9ead51c50c89ba0b)
+
 10。[机器学习中的混淆矩阵](https://medium.com/analytics-vidhya/confusion-matrix-in-machine-learning-91b6e2b3f9af?source=friends_link&sk=11c6531da0bab7b504d518d02746d4cc)

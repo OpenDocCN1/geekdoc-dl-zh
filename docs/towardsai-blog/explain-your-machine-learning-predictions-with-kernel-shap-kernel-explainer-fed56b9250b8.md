@@ -1,3 +1,4 @@
+
 # 用内核 SHAP 解释你的机器学习预测
 
 > 原文：<https://pub.towardsai.net/explain-your-machine-learning-predictions-with-kernel-shap-kernel-explainer-fed56b9250b8?source=collection_archive---------0----------------------->
@@ -18,7 +19,7 @@
 
 # 内核 SHAP(线性石灰+沙普利值)
 
-核 SHAP 是一种模型不可知的方法，用于估计任何机器学习模型的 SHAP 值。正如您从标题中可以猜到的，核 SHAP 算法基于两个组件-局部代理(LIME)和 Shapley 值。它是在 SHAP 库中的 **KernelExplainer** 方法中实现的。
+核 SHAP 是一种模型不可知的方法，用于估计任何机器学习模型的 SHAP 值。正如您从标题中可以猜到的，核 SHAP 算法基于两个组件-局部代理(LIME)和 Shapley 值。它是在 SHAP 库中的`KernelExplainer`方法中实现的。
 
 [](https://medium.com/towards-artificial-intelligence/how-to-explain-your-machine-learning-predictions-with-shap-values-a8332c3e5a11) [## 如何用 SHAP 值解释你的机器学习预测
 
@@ -36,7 +37,7 @@ christophm.github.io](https://christophm.github.io/interpretable-ml-book/shap.ht
 
 # 例子
 
-在本示例部分，让我们使用 sklearn 解决一些葡萄酒质量数据集的回归问题。
+在本示例部分，让我们使用`sklearn`解决一些葡萄酒质量数据集的回归问题。
 
 ```
 import sklearn
@@ -55,7 +56,7 @@ y_pred = lin_regr.predict(X_test)print(‘RMSE:’, np.sqrt(mean_squared_error(y
 X_train_summary = shap.kmeans(X_train, 10)
 ```
 
-KernelExplainer 方法需要三个参数— `model`、`background dataset`、&、`link`。在下面的代码中，我们将传递一个经过训练的线性回归模型。背景数据集用于生成扰动数据集。如果背景数据集很小，则使用整个数据；否则可以使用如上所示的汇总数据集。对于分类问题，我们可以将参数`link`设置为‘logit ’,以获得 logit 中的特征贡献。
+`KernelExplainer`方法需要三个参数— `model`、`background dataset`、&、`link`。在下面的代码中，我们将传递一个经过训练的线性回归模型。背景数据集用于生成扰动数据集。如果背景数据集很小，则使用整个数据；否则可以使用如上所示的汇总数据集。对于分类问题，我们可以将参数`link`设置为`'logit'`，以获得 logit 中的特征贡献。
 
 ```
 shap.initjs()
@@ -76,9 +77,13 @@ shap.force_plot(ex.expected_value, shap_values, X_test.iloc[0,:])
 作者图片
 
 *   `f(x)`是模型预测(5.35)。
+
 *   `base value`是整个测试数据集的平均预测值。这是在我们不知道当前输出的任何特征的情况下预测的值。
+
 *   将预测值推高的要素显示为红色，将预测值推低的要素显示为蓝色。
-*   `alcohol`特征对葡萄酒质量有很高的负面影响，并将预测向左推。将葡萄酒质量推向较低值的其他重要特征是`chlorides, volatile acidity` & `fixed acidity`。
+
+*   `alcohol`特征对葡萄酒质量有很高的负面影响，并将预测向左推。将葡萄酒质量推向较低值的其他重要特征是`chlorides`、`volatile acidity` & `fixed acidity`。
+
 *   `pH`特征对葡萄酒质量有积极影响，其次是`citric acid`特征。
 
 ## 汇总图
@@ -95,8 +100,11 @@ shap.summary_plot(shap_values, X_test)
 作者图片
 
 *   特征按`feature importance`降序排列。
+
 *   `Color`表示该变量在该观察中是高(红色)还是低(蓝色)。
+
 *   每个特征的水平线上的每个点显示该值*的影响是否与更高(红色)或更低(蓝色)的预测*相关联。
+
 *   我们还可以看到每个特征和目标变量之间的`correlation`。高水平的“酒精”对葡萄酒质量有着积极的影响。请注意，“高”来自红色，而“积极”影响显示在 X 轴上。同样，我们可以说“挥发性酸度”的高值与目标变量负相关。
 
 带`plot_type='bar'`的汇总图将给出可变重要性图。预测能力高的特征显示在顶部，预测能力低的特征显示在底部。

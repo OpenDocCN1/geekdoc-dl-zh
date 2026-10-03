@@ -1,3 +1,4 @@
+
 # 用 OpenCV 和 Tkinter 显示视频提要
 
 > 原文：<https://pyimagesearch.com/2016/05/30/displaying-a-video-feed-with-opencv-and-tkinter/>
@@ -67,7 +68,6 @@ import datetime
 import imutils
 import cv2
 import os
-
 ```
 
 **第 2-10 行**处理导入我们需要的 Python 包。我们需要`Image`类的`PIL`，这是`ImageTk`和`Label`类在 Tkinter GUI 中显示图像/帧所需要的。
@@ -80,7 +80,6 @@ import os
 
 ```py
 $ pip install imutils
-
 ```
 
 让我们继续我们的`PhotoBoothApp`类的定义:
@@ -100,7 +99,6 @@ class PhotoBoothApp:
 		# initialize the root window and image panel
 		self.root = tki.Tk()
 		self.panel = None
-
 ```
 
 **第 13 行**定义了我们的`PhotoBoothApp`类的构造函数。这个构造函数需要两个参数— `vs`，它是一个`VideoStream`的实例化，和`outputPath`，我们想要存储我们捕获的快照的路径。
@@ -128,7 +126,6 @@ class PhotoBoothApp:
 		# set a callback to handle when the window is closed
 		self.root.wm_title("PyImageSearch PhotoBooth")
 		self.root.wm_protocol("WM_DELETE_WINDOW", self.onClose)
-
 ```
 
 **第 29-32 行**创建我们的 ***快照！*** 按钮，单击该按钮将调用`takeSnapshot`方法(我们将在本例中稍后定义)。
@@ -173,7 +170,6 @@ class PhotoBoothApp:
 
 		except RuntimeError, e:
 			print("[INFO] caught a RuntimeError")
-
 ```
 
 正如我在这篇博文的开头所说——我不是 GUI 开发人员，我对 Tkinter 也没有什么经验。为了避开 Tkinter 抛出的`RunTime`异常(可能是由于线程)，我求助于*真正的*丑陋的`try/except`黑客来捕捉`RunTime`错误。我试图解决这个 bug，但在几个小时没有任何进展后，我最终放弃了，求助于这个黑客。
@@ -201,7 +197,6 @@ class PhotoBoothApp:
 		# save the file
 		cv2.imwrite(p, self.frame.copy())
 		print("[INFO] saved {}".format(filename))
-
 ```
 
 当*“快照！”点击*按钮，调用`takeSnapshot`函数。**第 81-83 行**基于当前时间戳为`frame`生成一个文件名。
@@ -218,7 +213,6 @@ class PhotoBoothApp:
 		self.stopEvent.set()
 		self.vs.stop()
 		self.root.quit()
-
 ```
 
 当我们点击 GUI 中的*“X”*关闭应用程序时，这个函数被调用。首先，我们设置`stopEvent`，这样我们的无限`videoLoop`就停止了，线程返回。然后我们清理视频流指针，让`root`应用程序完成关闭。
@@ -226,6 +220,8 @@ class PhotoBoothApp:
 ### 构建照相亭驱动程序
 
 创建 Photo Booth 的最后一步是构建驱动程序脚本，用于初始化`VideoStream`和`PhotoBoothApp`。为了创建驱动程序脚本，我将下面的代码添加到一个名为`photo_booth.py`的文件中:
+
+
 
 ```py
 # import the necessary packages
@@ -251,27 +247,25 @@ time.sleep(2.0)
 # start the app
 pba = PhotoBoothApp(vs, args["output"])
 pba.root.mainloop()
-
 ```
 
-**第 9-14 行**处理解析我们脚本的命令行参数。第一个命令行参数`--output`，是 ***必需的*** 。`--output`开关只是我们想要存储输出快照的路径。
+第 9-14 行处理解析我们脚本的命令行参数。第一个命令行参数`--output`，是必需的。`--output`开关只是我们想要存储输出快照的路径。
 
-然后我们有`--picamera`，一个 ***可选的*** 开关，用于指示是否应该使用树莓派相机模块。默认情况下，这个值将是 *-1* ，表示应该使用我们的内置/USB 网络摄像头。如果我们想使用 Pi 摄像机，我们可以指定一个值 *> 0* 。在这篇博文中，你可以了解更多关于这个参数的信息，以及如何结合`VideoStream`类[使用它。](https://pyimagesearch.com/2016/01/04/unifying-picamera-and-cv2-videocapture-into-a-single-class-with-opencv/)
+然后我们有`--picamera`，一个可选的开关，用于指示是否应该使用树莓派相机模块。默认情况下，这个值将是`-1`，表示应该使用我们的内置/USB 网络摄像头。如果我们想使用 Pi 摄像机，我们可以指定一个值`> 0`。在这篇博文中，你可以了解更多关于这个参数的信息，以及如何结合`VideoStream`类[使用它。](https://pyimagesearch.com/2016/01/04/unifying-picamera-and-cv2-videocapture-into-a-single-class-with-opencv/)
 
-**第 18 和 19 行**初始化我们的`VideoStream`并允许摄像机传感器预热。
+第 18 和 19 行初始化我们的`VideoStream`并允许摄像机传感器预热。
 
-最后，**线 22 和 23** 线启动`PhotoBoothApp`。
+最后，第 22 和 23 行启动`PhotoBoothApp`。
 
 ### 经营我们的照相亭
 
-要运行我们的 photo booth 应用程序，请确保您已经安装了必要的库和包(详见[之前的博文](https://pyimagesearch.com/2016/05/23/opencv-with-tkinter/))。确保系统配置正确后，执行以下命令:
+要运行我们的 photo booth 应用程序，请确保您已经安装了必要的库和包（详见[之前的博文](https://pyimagesearch.com/2016/05/23/opencv-with-tkinter/)）。确保系统配置正确后，执行以下命令：
 
 ```py
 $ python photo_booth.py --output output
-
 ```
 
-摄像头传感器预热后，您应该会看到以下显示:
+摄像头传感器预热后，您应该会看到以下显示：
 
 ![Figure 2: Once our app launches, you should see the live stream of the camera displayed in the Tkinter window.](img/46a5c12638f2717f017c85234f88234f.png)
 
@@ -279,12 +273,12 @@ $ python photo_booth.py --output output
 
 注意我们的 GUI 是如何包含来自网络摄像头的*实时流*以及用于触发快照的*按钮*的。
 
-点击快照按钮后，我可以看到我的`output`目录中包含了我刚刚拍摄的照片:
+点击快照按钮后，我可以看到我的`output`目录中包含了我刚刚拍摄的照片：
 
 ![Figure 3: Whenever I click the "Snapshot!" button, the current frame is saved to my local disk.](img/25f3a1f5c504fb5703517ee88c865b12.png)
 
 **Figure 3:** Whenever I click the “Snapshot!” button, the current frame is saved to my local disk.
 
-下面我放了一个短片来演示 Photo Booth 应用程序:
+下面我放了一个短片来演示 Photo Booth 应用程序：
 
 <https://www.youtube.com/embed/CMwin1SFb-I?feature=oembed>

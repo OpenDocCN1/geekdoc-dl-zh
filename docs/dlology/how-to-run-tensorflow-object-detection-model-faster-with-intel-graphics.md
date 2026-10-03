@@ -1,3 +1,5 @@
+
+
 # 如何借助英特尔显卡更快地运行 TensorFlow 对象检测模型
 
 > 原文：<https://www.dlology.com/blog/how-to-run-tensorflow-object-detection-model-faster-with-intel-graphics/>
@@ -17,10 +19,14 @@
 要将 TensorFlow 冻结对象检测图形转换为 OpenVINO 中间表示(IR)文件，您需要准备好这两个文件，
 
 *   标签:
+
 *   [深度学习](/blog/tag/deep-learning/)，
+
 *   [教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/how-to-run-tensorflow-object-detection-model-faster-with-intel-graphics/&text=How%20to%20run%20TensorFlow%20object%20detection%20model%20faster%20with%20Intel%20Graphics) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/how-to-run-tensorflow-object-detection-model-faster-with-intel-graphics/)
 
 *   [←如何免费训练一个简单的物体检测模型](/blog/how-to-train-an-object-detection-model-easy-for-free/)
+
 *   [如何在 Jupyter 笔记本中运行 tensor board→](/blog/how-to-run-tensorboard-in-jupyter-notebook/)
+

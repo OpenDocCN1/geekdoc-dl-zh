@@ -1,3 +1,4 @@
+
 # 我如何用 VQGAN-CLIP 制作这篇文章的封面照片
 
 > 原文：<https://blog.paperspace.com/how-i-made-this-articles-cover-photo-with-vqgan-clip/>
@@ -7,6 +8,7 @@
 Video tutorial of VQGAN-CLIP. Be sure to go to advanced options and set your workspace url to [https://github.com/gradient-ai/ClipIt-PixelDraw.git](https://github.com/gradient-ai/ClipIt-PixelDraw.git) and your container name to paperspace/clip-pixeldraw:jupyter
 
 使用深度学习来生成艺术或智能修改现有图像并不是一个新概念。像 Alexander Mordvintsev 的 DeepDream architecture 这样的著名项目已经存在了五年，该项目使用 CNN 的通过[算法](https://en.wikipedia.org/wiki/Algorithm) [pareidolia](https://en.wikipedia.org/wiki/Pareidolia) 对输入的图像进行变形，以发现并强化视觉数据中的模式，或者使用 [Pix2Pix](https://phillipi.github.io/pix2pix/) 对黑白绘图的轮廓进行填充和着色。这些技术有着巨大的潜力，安全、营销、购物和一般生活的用例都来自于上述突破。当计算机视觉和深度学习的进步的影响开始渗透到 ML 社区之外的商业世界时，艺术世界中 DL 技术的存在也变得越来越受欢迎。NFT 和虚拟影响者的出现，[人工智能产生了音乐](https://www.youtube.com/watch?v=sgdTHbgzLr8&t=49s)和艺术作品，以及更多提供了明确的证据，表明深度学习技术正在产生巨大的文化影响。
+
 在本文中，我们将着眼于最有前途的图像生成器之一，VQGAN-CLIP，并了解它如何与 NLP 和 Gradient 一起使用，使用单一提示生成新颖的剪贴画。
 
 ### 什么是 VQGAN-CLIP？
@@ -100,7 +102,9 @@ use_pixeldraw = True #@param {type:"boolean"}
 ```
 
 *   其中最重要的是**提示**。该提示是一个文本字符串，它将指导我们生成图像，因为 CLIP 使用该提示作为测试标题来评估生成图像的质量。
+
 *   接下来要考虑的设置是**方面**。长宽比用于决定我们生成的图像的形状，可以设置为“宽屏”，表示宽的矩形图像，也可以设置为方形，表示图像在两个维度上的大小相等。
+
 *   最后，对于这个例子，我们希望确保使用正确的绘图脚本，所以我们将 **use_pixeldraw** 设置为等于 True。其他选项是 clipdraw 和 vqgandraw，它们将从 PixelDrawer.py 生成类似但最终不同的图像。
 
 我们可以应用的其他设置包括**质量**和**比例**，它们分别影响图像的分辨率和大小。**迭代**影响训练迭代的次数，而 **display_every** 告诉 ipython 小部件在 *n* 训练周期结束时显示图像。
@@ -133,8 +137,11 @@ clipit.do_run(settings)
 为了将设置应用到 clipit，我们首先导入库。
 
 *   然后，我们首先使用 **reset_settings()** 方法来确保没有预设参数，并且我们使用的是默认参数。
+
 *   接下来，我们使用 **add_settings()** 将我们的设置输入到 clipit 中。这将准备在下一步中完全应用的设置。
+
 *   然后，我们使用 **apply_settings()** 创建一个字典，其中包含我们在训练运行期间要应用的设置。
+
 *   最后，我们可以通过连续输入 **clipit.do_init(settings)** 和 **clipit.do_run(settings)** 来运行模型并生成图像，以使用我们的用户输入设置来运行 clipit。
 
 要实际运行这个脚本，只需将它输入到笔记本或您的终端中。如果成功完成，图像生成训练应该开始，并运行输入的训练迭代次数。
@@ -150,7 +157,9 @@ An example of pixeldraw running for 300 iterations to generate this articles cov
 从一个看似平凡的来源创造出新颖艺术的能力永远是一件有趣的事情。今天，我们看了用户如何只用 GPU 和文本输入就能生成像素艺术。这种技术的使用案例几乎是无限的，但是我将列出一些:
 
 *   自动化内容生成(营销和设计):未来的团队将能够使用简单的文本输入为他们的内容生成有趣的新作品。这可以为品牌和艺术资产创造节省数百个小时。
+
 *   自动内容生成(艺术家):这也延伸到创意，因为艺术家可以利用人工智能艺术生成作为一种新的工具。不能低估文本到图像技术的创造潜力。
+
 *   自动照片处理:用户可以选择性地选择输入的照片。如果起始照片已经具有显著的设计/图案而不是随机噪声，则该照片可以用作照片处理的指导模板。理论上，一旦这一点得到充分优化，我们可以使用类似的架构对现有图像进行适当的编辑，而不是手动进行。例如，如果我们给模型一个小丑的图像，并带有文本提示“没有帽子的小丑”,我们可以预期模型会尝试摘掉那些帽子。不过这还有很长的路要走。
 
 感谢您阅读 PixRay 的 PixelDrawer 使用指南！期待更多像这样的教程和我们的新指南，看看我们如何在渐变上创建 [Adoro 应用程序。](https://blog.paperspace.com/adoro-deepfake-your-selfie-first-order-motion-model/)
@@ -172,6 +181,8 @@ An example of pixeldraw running for 300 iterations to generate this articles cov
 
 ### 学分:
 
-1: @casual_gan，“24: VQGAN 解释”。[https://www . casualganpapers . com/vqvae-discrete-vision-transformer/vqgan . html](https://www.casualganpapers.com/vqvae-discrete-vision-transformer/VQGAN.html)
+
+
+1: @casual_gan，“24: VQGAN 解释”。[https://www.casualganpapers.com/vqvae-discrete-vision-transformer/vqgan.html](https://www.casualganpapers.com/vqvae-discrete-vision-transformer/VQGAN.html)
 
 2: [亚历克·拉德福德](https://openai.com/blog/authors/alec/)，[伊利亚·苏茨基弗](https://openai.com/blog/authors/ilya/)，[琼·金旭](https://openai.com/blog/authors/jong/)，[格雷琴·克鲁格](https://openai.com/blog/authors/gretchen/)，[桑迪尼·阿加瓦尔](https://openai.com/blog/authors/sandhini/)，《剪辑:连接文字和图像》[https://openai.com/blog/clip/](https://openai.com/blog/clip/)

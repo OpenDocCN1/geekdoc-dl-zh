@@ -1,11 +1,9 @@
+
 # TensorFlow 高效编程
 
 > 原文：[vahidk/EffectiveTensorflow](https://github.com/vahidk/EffectiveTensorflow)
-
 > 译者：[FesianXu](https://my.csdn.net/loseinvain)、[飞龙](https://github.com/wizardforcel)
-
 > 协议：[CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/)
->
 > 阶段：精细校对（4）
 
 ## 一、TensorFlow 基础
@@ -20,10 +18,9 @@ x = np.random.normal(size=[10, 10])
 y = np.random.normal(size=[10, 10])
 z = np.dot(x, y)
 print(z)
-
 ```
 
-现在我们使用 TensorFlow 中执行完全相同的计算：  
+现在我们使用 TensorFlow 中执行完全相同的计算：
 
 ```py
 import TensorFlow as tf
@@ -33,10 +30,9 @@ z = tf.matmul(x, y)
 sess = tf.Session()
 z_val = sess.run(z)
 print(z_val)
-
 ```
 
-与立即执行计算并将结果复制给输出变量`z`的 numpy 不同，TensorFlow 只给我们一个可以操作的张量类型。如果我们尝试直接打印`z`的值，我们得到这样的东西：  
+与立即执行计算并将结果复制给输出变量`z`的 numpy 不同，TensorFlow 只给我们一个可以操作的张量类型。如果我们尝试直接打印`z`的值，我们得到这样的东西：
 
 ```py
 Tensor("MatMul:0", shape=(10, 10), dtype=float32)
@@ -46,7 +42,7 @@ Tensor("MatMul:0", shape=(10, 10), dtype=float32)
 
 要了解如此强大的符号计算到底是什么，我们可以看看另一个例子。假设我们有一个曲线的样本（例如`f(x)= 5x ^ 2 + 3`），并且我们要估计`f(x)`在不知道它的参数的前提下。我们定义参数函数为`g(x，w)= w0 x ^ 2 + w1 x + w2`，它是输入`x`和潜在参数`w`的函数，我们的目标是找到潜在参数，使得`g(x, w)≈f(x)`。这可以通过最小化损失函数来完成：`L(w)=(f(x)-g(x，w))^ 2`。虽然这问题有一个简单的封闭式的解决方案，但是我们选择使用一种更为通用的方法，可以应用于任何可以区分的任务，那就是使用随机梯度下降。我们在一组采样点上简单地计算相对于`w`的`L(w)`的平均梯度，并沿相反方向移动。
 
-以下是在 TensorFlow 中如何完成：  
+以下是在 TensorFlow 中如何完成：
 
 ```py
 import numpy as np
@@ -69,7 +65,6 @@ for _ in range(1000):
     _, loss_val = sess.run([train_op, loss], {x: x_val, y: y_val})
     print(loss_val)
 print(sess.run([w]))
-
 ```
 
 通过运行这段代码，我们可以看到下面这组数据：
@@ -200,7 +195,7 @@ with tf.name_scope("scope"):
 
 我们注意到，在 TF 中，我们有两种方式去定义一个新的变量，通过`tf.Variable()`或者调用`tf.get_variable()`。在调用`tf.get_variable()`的时候，给予一个新的名字，将会创建一个新的变量，但是如果这个名字并不是一个新的名字，而是已经存在过这个变量作用域中的，那么就会抛出一个`ValueError`异常，意味着重复声明一个变量是不被允许的。
 
-`tf.name_scope()`只会影响到**通过调用`tf.Variable`创建的**张量和变量的名字，而**不会影响到通过调用`tf.get_variable()`创建**的变量和张量。  
+`tf.name_scope()`只会影响到**通过调用`tf.Variable`创建的**张量和变量的名字，而**不会影响到通过调用`tf.get_variable()`创建**的变量和张量。
 
 和`tf.name_scope()`不同，`tf.variable_scope()`也会修改，影响通过`tf.get_variable()`创建的变量和张量，如：
 
@@ -226,12 +221,6 @@ with tf.variable_scope("scope"):
   a1 = tf.get_variable(name="a", shape=[])
 with tf.variable_scope("scope", reuse=True):
   a2 = tf.get_variable(name="a", shape=[])  # OK
-This becomes handy for example when using built-in neural network layers:
-
-features1 = tf.layers.conv2d(image1, filters=32, kernel_size=3)
-# Use the same convolution weights to process the second image:
-with tf.variable_scope(tf.get_variable_scope(), reuse=True):
-  features2 = tf.layers.conv2d(image2, filters=32, kernel_size=3)
 ```
 
 这个语法可能看起来并不是特别的清晰明了。特别是，如果你在模型中想要实现一大堆的变量共享，你需要追踪各个变量，比如说什么时候定义新的变量，什么时候要复用他们，这些将会变得特别麻烦而且容易出错，因此 TF 提供了 TF 模版自动解决变量共享的问题：
@@ -277,7 +266,9 @@ pb = tf.layers.dense(b, 10, activation=None)
 d = tf.nn.relu(pa + pb)
 ```
 
-事实上，这个代码足够通用，并且可以在具有任意形状的张量间应用：
+事实上，这个代码足够通用，并且可以在具有任意形状的张量间应用。
+
+
 
 ```python
 def merge(a, b, units, activation=tf.nn.relu):
@@ -289,7 +280,7 @@ def merge(a, b, units, activation=tf.nn.relu):
     return c
 ```
 
-一个更为通用函数形式如上所述：
+一个更为通用函数形式如上所述。
 
 目前为止，我们讨论了广播机制的优点，但是同样的广播机制也有其缺点，隐式假设几乎总是使得调试变得更加困难，考虑下面的例子：
 
@@ -299,7 +290,7 @@ b = tf.constant([1., 2.])
 c = tf.reduce_sum(a + b)
 ```
 
-你猜这个结果是多少？如果你说是 6，那么你就错了，答案应该是 12。这是因为当两个张量的阶数不匹配的时候，在进行元素间操作之前，TF 将会自动地在更低阶数的张量的第一个维度开始扩展，所以这个加法的结果将会变为`[[2, 3], [3, 4]]`，所以这个`reduce`的结果是12.  
+你猜这个结果是多少？如果你说是 6，那么你就错了，答案应该是 12。这是因为当两个张量的阶数不匹配的时候，在进行元素间操作之前，TF 将会自动地在更低阶数的张量的第一个维度开始扩展，所以这个加法的结果将会变为`[[2, 3], [3, 4]]`，所以这个`reduce`的结果是 12。
 
 解决这种麻烦的方法就是尽可能地显式使用。我们在需要`reduce`某些张量的时候，显式地指定维度，然后寻找这个 bug 就会变得简单：
 
@@ -432,6 +423,7 @@ z = tf.reduce_sum(x, axis=0)
 ```
 
 这个仅仅使用了 0.008 秒，是原始实现的 300 倍！
+
 TensorFlow 除了切片操作，也重载了一系列的数学逻辑运算，如：
 
 ```python
@@ -455,8 +447,9 @@ z = x ^ y  # z = tf.logical_xor(x, y)
 z = ~x  # z = tf.logical_not(x)
 ```
 
-你也可以使用这些操作符的增广版本，如 `x += y`和`x **=2`同样是合法的。  
-注意到 python 不允许重载`and`，`or`和`not`等关键字。  
+你也可以使用这些操作符的增广版本，如`x += y`和`x **= 2`同样是合法的。
+
+注意到 python 不允许重载`and`，`or`和`not`等关键字。
 
 TensorFlow 也不允许把张量当成`boolean`类型使用，因为这个很容易出错：
 
@@ -466,7 +459,7 @@ if x:  # 这个将会抛出TypeError错误
     ...
 ```
 
-如果你想要检查这个张量的值的话，你也可以使用`tf.cond(x,...)`，或者使用`if x is None`去检查这个变量的值。  
+如果你想要检查这个张量的值的话，你也可以使用`tf.cond(x,...)`，或者使用`if x is None`去检查这个变量的值。
 
 有些操作是不支持的，比如说等于判断`==`和不等于判断`!=`运算符，这些在 numpy 中得到了重载，但在 TF 中没有重载。如果需要使用，请使用这些功能的函数版本`tf.equal()`和`tf.not_equal()`。
 
@@ -519,9 +512,9 @@ for i in range(10):
     print(sess.run([assign, c]))
 ```
 
-注意到，张量`c`并没有一个确定性的值。这个值可能是 3 或者 7，取决于加法和赋值操作谁先运行。  
+注意到，张量`c`并没有一个确定性的值。这个值可能是 3 或者 7，取决于加法和赋值操作谁先运行。
 
-你应该也注意到了，你在代码中定义操作的顺序是不会影响到在 TF 运行时的执行顺序的，唯一会影响到执行顺序的是**控制依赖**。控制依赖对于张量来说是直接的。每一次你在操作中使用一个张量时，操作将会定义一个对于这个张量来说的隐式的依赖。但是如果你同时也使用了变量，事情就变得更糟糕了，因为变量可以取很多值。  
+你应该也注意到了，你在代码中定义操作的顺序是不会影响到在 TF 运行时的执行顺序的，唯一会影响到执行顺序的是**控制依赖**。控制依赖对于张量来说是直接的。每一次你在操作中使用一个张量时，操作将会定义一个对于这个张量来说的隐式的依赖。但是如果你同时也使用了变量，事情就变得更糟糕了，因为变量可以取很多值。
 
 当处理这些变量时，你可能需要显式地去通过使用`tf.control_dependencies()`去控制依赖，如：
 
@@ -543,7 +536,7 @@ for i in range(10):
 
 ## 八、控制流操作：条件和循环
 
-在构建复杂模型（如循环神经网络）时，你可能需要通过条件和循环来控制操作流。 在本节中，我们将介绍一些常用的控制流操作。
+在构建复杂模型（如循环神经网络）时，你可能需要通过条件和循环来控制操作流。在本节中，我们将介绍一些常用的控制流操作。
 
 假设你要根据谓词决定，是否相乘或相加两个给定的张量。这可以简单地用`tf.cond`实现，它充当 python "if" 函数：
 
@@ -560,7 +553,7 @@ print(tf.Session().run(x))
 
 由于在这种情况下谓词为`True`，因此输出将是加法的结果，即 3。
 
-大多数情况下，使用 TensorFlow 时，你使用的是大型张量，并希望批量执行操作。 相关的条件操作是`tf.where`，类似于`tf.cond`，它接受谓词，但是基于批量中的条件来选择输出。
+大多数情况下，使用 TensorFlow 时，你使用的是大型张量，并希望批量执行操作。相关的条件操作是`tf.where`，类似于`tf.cond`，它接受谓词，但是基于批量中的条件来选择输出。
 
 ```py
 a = tf.constant([1, 1])
@@ -573,9 +566,9 @@ x = tf.where(p, a + b, a * b)
 print(tf.Session().run(x))
 ```
 
-这将返回`[3,2]`。
+这将返回`[3, 2]`。
 
-另一种广泛使用的控制流操作是`tf.while_loop`。 它允许在 TensorFlow 中构建动态循环，这些循环操作可变长度的序列。 让我们看看如何使用`tf.while_loops`生成斐波那契序列：
+另一种广泛使用的控制流操作是`tf.while_loop`。它允许在 TensorFlow 中构建动态循环，这些循环操作可变长度的序列。让我们看看如何使用`tf.while_loops`生成斐波那契序列：
 
 ```py
 n = tf.constant(5)
@@ -591,9 +584,9 @@ i, a, b = tf.while_loop(cond, body, (2, 1, 1))
 print(tf.Session().run(b))
 ```
 
-这将打印 5。除了循环变量的初始值之外，`tf.while_loops`还接受条件函数和循环体函数。 然后通过多次调用循环体函数来更新这些循环变量，直到条件返回`False`。
+这将打印 5。除了循环变量的初始值之外，`tf.while_loops`还接受条件函数和循环体函数。然后通过多次调用循环体函数来更新这些循环变量，直到条件返回`False`。
 
-现在想象我们想要保留整个斐波那契序列。 我们可以更新我们的循环体来记录当前值的历史：
+现在想象我们想要保留整个斐波那契序列。我们可以更新我们的循环体来记录当前值的历史：
 
 ```py
 n = tf.constant(5)
@@ -609,7 +602,9 @@ i, a, b, c = tf.while_loop(cond, body, (2, 1, 1, tf.constant([1, 1])))
 print(tf.Session().run(c))
 ```
 
-现在，如果你尝试运行它，TensorFlow 会报错，第四个循环变量的形状改变了。 因此，你必须明确指出它是有意的：
+现在，如果你尝试运行它，TensorFlow 会报错，第四个循环变量的形状改变了。因此，你必须明确指出它是有意的：
+
+
 
 ```py
 i, a, b, c = tf.while_loop(
@@ -620,7 +615,7 @@ i, a, b, c = tf.while_loop(
                       tf.TensorShape([None])))
 ```
 
-这不仅变得丑陋，而且效率也有些低下。 请注意，我们正在构建许多我们不使用的中间张量。 TensorFlow 为这种不断增长的阵列提供了更好的解决方案。 看看`tf.TensorArray`。 让我们这次用张量数组做同样的事情：
+这不仅变得丑陋，而且效率也有些低下。请注意，我们正在构建许多我们不使用的中间张量。TensorFlow 为这种不断增长的阵列提供了更好的解决方案。看看`tf.TensorArray`。让我们这次用张量数组做同样的事情：
 
 ```py
 n = tf.constant(5)
@@ -643,11 +638,11 @@ c = c.stack()
 print(tf.Session().run(c))
 ```
 
-TensorFlow while 循环和张量数组是构建复杂的循环神经网络的基本工具。 作为练习，尝试使用`tf.while_loops`实现[集束搜索（beam search）](https://en.wikipedia.org/wiki/Beam_search)。 使用张量数组可以使效率更高吗？
+TensorFlow while 循环和张量数组是构建复杂的循环神经网络的基本工具。作为练习，尝试使用`tf.while_loops`实现[集束搜索（beam search）](https://en.wikipedia.org/wiki/Beam_search)。使用张量数组可以使效率更高吗？
 
 ## 九、使用 Python 操作设计核心和高级可视化
 
-TensorFlow 中的操作核心完全用 C++ 编写，用于提高效率。 但是用 C++ 编写 TensorFlow 核心可能会非常痛苦。因此，在花费数小时实现核心之前，你可能希望快速创建原型，但效率低下。使用`tf.py_func()`，你可以将任何一段 python 代码转换为 TensorFlow 操作。
+TensorFlow 中的操作核心完全用 C++ 编写，用于提高效率。但是用 C++ 编写 TensorFlow 核心可能会非常痛苦。因此，在花费数小时实现核心之前，你可能希望快速创建原型，但效率低下。使用`tf.py_func()`，你可以将任何一段 python 代码转换为 TensorFlow 操作。
 
 例如，这就是如何在 TensorFlow 中将一个简单的 ReLU 非线性核心实现为 python 操作：
 
@@ -693,18 +688,18 @@ with tf.Session():
     print(diff)
 ```
 
-`compute_gradient_error()`以数值方式计算梯度，并返回提供的梯度的差。 我们想要的是非常低的差。
+`compute_gradient_error()`以数值方式计算梯度，并返回提供的梯度的差。我们想要的是非常低的差。
 
-请注意，此实现效率非常低，仅适用于原型设计，因为 python 代码不可并行化，不能在 GPU 上运行。 一旦验证了你的想法，你肯定会想把它写成 C++ 核心。
+请注意，此实现效率非常低，仅适用于原型设计，因为 python 代码不可并行化，不能在 GPU 上运行。一旦验证了你的想法，你肯定会想把它写成 C++ 核心。
 
-在实践中，我们通常使用 python 操作在 Tensorboard 上进行可视化。 考虑你正在构建图像分类模型，并希望在训练期间可视化模型的预测情况。TensorFlow 允许使用`tf.summary.image()`函数可视化图像：
+在实践中，我们通常使用 python 操作在 Tensorboard 上进行可视化。考虑你正在构建图像分类模型，并希望在训练期间可视化模型的预测情况。TensorFlow 允许使用`tf.summary.image()`函数可视化图像：
 
 ```py
 image = tf.placeholder(tf.float32)
 tf.summary.image("image", image)
 ```
 
-但这只能显示输入图像。 为了显示预测，你必须找到一种向图像添加注释的方法，这对现有操作几乎是不可能的。 更简单的方法是在 python 中绘制，并将其包装在 python 操作中：
+但这只能显示输入图像。为了显示预测，你必须找到一种向图像添加注释的方法，这对现有操作几乎是不可能的。更简单的方法是在 python 中绘制，并将其包装在 python 操作中：
 
 ```py
 import io
@@ -750,7 +745,7 @@ def visualize_labeled_images(images, labels, max_outputs=3, name="image"):
 
 ## 十、多 GPU 和数据并行
 
-如果你使用 C++ 等语言为单个 CPU 核心编写软件，并使其在多个 GPU 上并行运行，则需要从头开始重写软件。 但TensorFlow并非如此。 由于其象征性，TensorFlow 可以隐藏所有这些复杂性，使得无需在多个 CPU 和 GPU 上扩展程序。
+如果你使用 C++ 等语言为单个 CPU 核心编写软件，并使其在多个 GPU 上并行运行，则需要从头开始重写软件。但TensorFlow并非如此。由于其象征性，TensorFlow 可以隐藏所有这些复杂性，使得无需在多个 CPU 和 GPU 上扩展程序。
 
 让我们以在 CPU 上相加两个向量的简单示例开始：
 
@@ -774,7 +769,7 @@ with tf.device(tf.DeviceSpec(device_type="GPU", device_index=0)):
     c = a + b
 ```
 
-但是，如果我们有两个 GPU 并且想要同时使用它们呢？ 为此，我们可以拆分数据并使用单独的 GPU 来处理每一半：
+但是，如果我们有两个 GPU 并且想要同时使用它们呢？为此，我们可以拆分数据并使用单独的 GPU 来处理每一半：
 
 ```py
 split_a = tf.split(a, 2)
@@ -813,7 +808,7 @@ c = make_parallel(model, 2, a=a, b=b)
 
 你可以使用任何接受一组张量作为输入的函数替换模型，并在输入和输出都是批量的条件下，返回张量作为结果。请注意，我们还添加了一个变量作用域并将复用设置为`True`。这确保我们使用相同的变量来处理两个分割。在我们的下一个例子中，这将变得很方便。
 
-让我们看一个稍微更实际的例子。我们想在多个 GPU 上训练神经网络。在训练期间，我们不仅需要计算正向传播，还需要计算反向传播（梯度）。但是我们如何并行计算梯度呢？ 事实证明这很简单。
+让我们看一个稍微更实际的例子。我们想在多个 GPU 上训练神经网络。在训练期间，我们不仅需要计算正向传播，还需要计算反向传播（梯度）。但是我们如何并行计算梯度呢？事实证明这很简单。
 
 回想一下第一节，我们想要将二次多项式拟合到一组样本。我们重新组织了一些代码，以便在模型函数中进行大量操作：
 
@@ -867,9 +862,9 @@ train_op = tf.train.AdamOptimizer(0.1).minimize(
 
 ## 十一、调试 TensorFlow 模型
 
-与常规 python 代码相比，TensorFlow 的符号性质使调试 TensorFlow 代码变得相对困难。 在这里，我们介绍 TensorFlow 的一些附带工具，使调试更容易。
+与常规 python 代码相比，TensorFlow 的符号性质使调试 TensorFlow 代码变得相对困难。在这里，我们介绍 TensorFlow 的一些附带工具，使调试更容易。
 
-使用 TensorFlow 时可能出现的最常见错误，可能是将形状错误的张量传递给操作。 许多 TensorFlow 操作可以操作不同维度和形状的张量。 这在使用 API 时很方便，但在出现问题时可能会导致额外的麻烦。
+使用 TensorFlow 时可能出现的最常见错误，可能是将形状错误的张量传递给操作。许多 TensorFlow 操作可以操作不同维度和形状的张量。这在使用 API 时很方便，但在出现问题时可能会导致额外的麻烦。
 
 例如，考虑`tf.matmul`操作，它可以相乘两个矩阵：
 
@@ -878,7 +873,6 @@ a = tf.random_uniform([2, 3])
 b = tf.random_uniform([3, 4])
 c = tf.matmul(a, b)  # c is a tensor of shape [2, 4]
 ```
-
 
 但同样的函数也可以进行批量矩阵乘法：
 
@@ -909,13 +903,15 @@ with tf.control_dependencies([check_a, check_b]):
     c = a + b  # c is a tensor of shape [2, 2]
 ```
 
-请记住，断言节点像其他操作一样，是图形的一部分，如果不进行求值，则会在`Session.run()`期间进行修剪。 因此，请确保为断言操作创建显式依赖，来强制 TensorFlow 执行它们。
+请记住，断言节点像其他操作一样，是图形的一部分，如果不进行求值，则会在`Session.run()`期间进行修剪。因此，请确保为断言操作创建显式依赖，来强制 TensorFlow 执行它们。
 
 你还可以使用断言，在运行时验证张量的值：
 
 ```py
 check_pos = tf.assert_positive(a)
 ```
+
+
 
 [断言操作的完整列表](https://www.tensorflow.org/api_guides/python/check_ops)请见官方文档。
 
@@ -927,7 +923,7 @@ check_pos = tf.assert_positive(a)
 input_copy = tf.Print(input, tensors_to_print_list)
 ```
 
-请注意，`tf.Print`返回第一个参数的副本作为输出。强制`tf.Print`运行的一种方法，是将其输出传递给另一个执行的操作。 例如，如果我们想在添加张量`a`和`b`之前，打印它们的值，我们可以这样做：
+请注意，`tf.Print`返回第一个参数的副本作为输出。强制`tf.Print`运行的一种方法，是将其输出传递给另一个执行的操作。例如，如果我们想在添加张量`a`和`b`之前，打印它们的值，我们可以这样做：
 
 ```py
 a = ...
@@ -965,15 +961,15 @@ for i in range(10000):
 print(sess.run(tf.nn.softmax(w)))
 ```
 
-我们使用`tf.nn.softmax_cross_entropy_with_logits`来定义类别分布的熵。然后我们使用 Adam 优化器来找到具有最大熵的权重。如果你通过了信息论课程，你就会知道均匀分布的熵最大。 所以你期望结果是`[0.2,0.2,0.2,0.2,0.2]`。 但如果你运行这个，你可能会得到意想不到的结果：
+我们使用`tf.nn.softmax_cross_entropy_with_logits`来定义类别分布的熵。然后我们使用 Adam 优化器来找到具有最大熵的权重。如果你通过了信息论课程，你就会知道均匀分布的熵最大。所以你期望结果是`[0.2,0.2,0.2,0.2,0.2]`。但如果你运行这个，你可能会得到意想不到的结果：
 
 ```py
 [ 0.34081486  0.24287023  0.23465775  0.08935683  0.09230034]
 ```
 
-事实证明，`tf.nn.softmax_cross_entropy_with_logits`的梯度对标签是未定义的！ 但如果我们不知道，我们怎么能发现它？
+事实证明，`tf.nn.softmax_cross_entropy_with_logits`的梯度对标签是未定义的！但如果我们不知道，我们怎么能发现它？
 
-幸运的是，TensorFlow 带有一个数值微分器，可用于查找符号梯度误差。 让我们看看我们如何使用它：
+幸运的是，TensorFlow 带有一个数值微分器，可用于查找符号梯度误差。让我们看看我们如何使用它：
 
 ```py
 with tf.Session():
@@ -1005,7 +1001,7 @@ with tf.Session() as sess:
     print(diff)
 ```
 
-差应该约为 0.0001，看起来好多了。
+差应该约为`0.0001`，看起来好多了。
 
 现在，如果再次使用正确的版本运行优化器，你可以看到最终权重为：
 
@@ -1015,13 +1011,13 @@ with tf.Session() as sess:
 
 这正是我们想要的。
 
-[TensorFlow 摘要](https://www.tensorflow.org/api_guides/python/summary)和 [tfdbg（TensorFlow 调试器）](https://www.tensorflow.org/api_guides/python/tfdbg)是可用于调试的其他工具。 请参阅官方文档来了解更多信息。
+[TensorFlow 摘要](https://www.tensorflow.org/api_guides/python/summary)和 [tfdbg（TensorFlow 调试器）](https://www.tensorflow.org/api_guides/python/tfdbg)是可用于调试的其他工具。请参阅官方文档来了解更多信息。
 
 ## 十二、TensorFlow 中的数值稳定性
 
-当使用任何数值计算库（如 NumPy 或 TensorFlow）时，重要的是要注意，编写数学上正确的代码并不一定能产生正确的结果。 你还需要确保计算稳定。
+当使用任何数值计算库（如 NumPy 或 TensorFlow）时，重要的是要注意，编写数学上正确的代码并不一定能产生正确的结果。你还需要确保计算稳定。
 
-让我们从一个简单的例子开始吧。 从小学我们知道`x * y / y`等于`x`的任何非零值。 但是，让我们看看在实践中是否总是如此：
+让我们从一个简单的例子开始吧。从小学我们知道`x * y / y`等于`x`的任何非零值。但是，让我们看看在实践中是否总是如此：
 
 ```py
 import numpy as np
@@ -1043,7 +1039,7 @@ z = x * y / y
 print(z)  # prints 0
 ```
 
-`float32`类型可以表示的最小正值是`1.4013e-45`，低于该值的任何值都将存储为零。 此外，任何超过`3.40282e+38`的数字都将存储为`inf`。
+`float32`类型可以表示的最小正值是`1.4013e-45`，低于该值的任何值都将存储为零。此外，任何超过`3.40282e+38`的数字都将存储为`inf`。
 
 ```py
 print(np.nextafter(np.float32(0), np.float32(1)))  # prints 1.4013e-45
@@ -1052,7 +1048,7 @@ print(np.finfo(np.float32).max)  # print 3.40282e+38
 
 为确保计算稳定，你需要避免使用绝对值非常小或大的值。这可能听起来非常明显，但这些问题可能变得非常难以调试，尤其是在 TensorFlow 中进行梯度下降时。这是因为你不仅需要确保正向传播中的所有值都在数据类型的有效范围内，而且还需要确保反向传播也相同（在梯度计算期间）。
 
-让我们看一个真实的例子。 我们想要在`logits`向量上计算 softmax。 一个朴素的实现看起来像这样：
+让我们看一个真实的例子。我们想要在`logits`向量上计算 softmax。一个朴素的实现看起来像这样：
 
 ```py
 import tensorflow as tf
@@ -1064,9 +1060,9 @@ def unstable_softmax(logits):
 tf.Session().run(unstable_softmax([1000., 0.]))  # prints [ nan, 0.]
 ```
 
-请注意，计算`logits`中相对较小数字的指数会产生浮点范围之外的巨大结果。 我们的初始 softmax 实现的最大有效`logit`是`ln(3.40282e + 38）= 88.7`，除此之外的任何东西都会产生`nan`结果。
+请注意，计算`logits`中相对较小数字的指数会产生浮点范围之外的巨大结果。我们的初始 softmax 实现的最大有效`logit`是`ln(3.40282e + 38）= 88.7`，除此之外的任何东西都会产生`nan`结果。
 
-但是我们怎样才能让它更稳定呢？ 解决方案相当简单。 很容易看出`exp(x - c)/Σexp(x - c)= exp(x)/Σexp(x)`。 因此，我们可以从`logits`中减去任何常量，结果将保持不变。 我们选择此常量作为`logits`的最大值。 这样，指数函数的定义域将被限制为`[-inf，0]`，因此其值域将是`[0.0,1.0]`，这是预期的：
+但是我们怎样才能让它更稳定呢？解决方案相当简单。很容易看出`exp(x - c)/Σexp(x - c)= exp(x)/Σexp(x)`。因此，我们可以从`logits`中减去任何常量，结果将保持不变。我们选择此常量作为`logits`的最大值。这样，指数函数的定义域将被限制为`[-inf，0]`，因此其值域将是`[0.0,1.0]`，这是预期的：
 
 ```py
 import tensorflow as tf
@@ -1078,7 +1074,7 @@ def softmax(logits):
 tf.Session().run(softmax([1000., 0.]))  # prints [ 1., 0.]
 ```
 
-让我们来看一个更复杂的案例。 考虑一下我们的分类问题。 我们使用 softmax 函数从我们的`logits`中产生概率。 然后，我们将损失函数定义为，我们的预测和标签之间的交叉熵。回想一下，分类分布的交叉熵可以简单地定义为`xe(p, q) = -∑ p_i log(q_i)`。 所以交叉熵的朴素实现看起来像这样：
+让我们来看一个更复杂的案例。考虑一下我们的分类问题。我们使用 softmax 函数从我们的`logits`中产生概率。然后，我们将损失函数定义为，我们的预测和标签之间的交叉熵。回想一下，分类分布的交叉熵可以简单地定义为`xe(p, q) = -∑ p_i log(q_i)`。所以交叉熵的朴素实现看起来像这样：
 
 ```py
 def unstable_softmax_cross_entropy(labels, logits):
@@ -1093,7 +1089,7 @@ xe = unstable_softmax_cross_entropy(labels, logits)
 print(tf.Session().run(xe))  # prints inf
 ```
 
-注意，在此实现中，当 softmax 输出接近零时，`log`的输出接近无穷大，这导致我们的计算不稳定。 我们可以通过扩展 softmax 并进行一些简化来重写它：
+注意，在此实现中，当 softmax 输出接近零时，`log`的输出接近无穷大，这导致我们的计算不稳定。我们可以通过扩展 softmax 并进行一些简化来重写它：
 
 ```py
 def softmax_cross_entropy(labels, logits):
@@ -1118,15 +1114,15 @@ print(tf.Session().run(g))  # prints [0.5, -0.5]
 
 是正确的。
 
-让我再次提醒一下，在进行梯度下降时必须格外小心，来确保函数范围以及每层的梯度都在有效范围内。 指数和对数函数在朴素使用时尤其成问题，因为它们可以将小数字映射到大数字，反之亦然。
+让我再次提醒一下，在进行梯度下降时必须格外小心，来确保函数范围以及每层的梯度都在有效范围内。指数和对数函数在朴素使用时尤其成问题，因为它们可以将小数字映射到大数字，反之亦然。
 
 ## 十三、使用学习 API 构建神经网络训练框架
 
-为简单起见，在这里的大多数示例中，我们手动创建会话，我们不关心保存和加载检查点，但这不是我们通常在实践中做的事情。你最有可能希望使用学习 API 来处理会话管理和日志记录。 我们提供了一个简单但实用的框架，用于使用 TensorFlow 训练神经网络。在本节中，我们将解释此框架的工作原理。
+为简单起见，在这里的大多数示例中，我们手动创建会话，我们不关心保存和加载检查点，但这不是我们通常在实践中做的事情。你最有可能希望使用学习 API 来处理会话管理和日志记录。我们提供了一个简单但实用的框架，用于使用 TensorFlow 训练神经网络。在本节中，我们将解释此框架的工作原理。
 
 在试验神经网络模型时，你通常需要进行训练/测试分割。你希望在训练集上训练你的模型，之后在测试集上评估它并计算一些指标。你还需要将模型参数存储为检查点，理想情况下，你希望能够停止和恢复训练。TensorFlow 的学习 API 旨在使这项工作更容易，让我们专注于开发实际模型。
 
-使用`tf.learn` API 的最基本方法是直接使用`tf.Estimator`对象。 你需要定义模型函数，它定义了损失函数，训练操作，一个或一组预测，以及一组用于求值的可选的指标操作：
+使用`tf.learn` API 的最基本方法是直接使用`tf.Estimator`对象。你需要定义模型函数，它定义了损失函数，训练操作，一个或一组预测，以及一组用于求值的可选的指标操作：
 
 ```py
 import tensorflow as tf
@@ -1217,7 +1213,7 @@ if __name__ == "__main__":
   tf.app.run()
 ```
 
-`schedule`标志决定调用`Experiment`对象的哪个成员函数。 因此，如果你将`schedule`设置为`train_and_evaluate`，则会调用`experiment.train_and_evaluate()`。
+`schedule`标志决定调用`Experiment`对象的哪个成员函数。因此，如果你将`schedule`设置为`train_and_evaluate`，则会调用`experiment.train_and_evaluate()`。
 
 输入函数可以返回两个张量（或张量的字典），提供要传递给模型的特征和标签。
 
@@ -1228,11 +1224,13 @@ def input_fn():
     return features, labels
 ```
 
+
+
 对于如何使用数据集 API 读取数据的示例，请参阅[`mnist.py`](https://github.com/vahidk/TensorflowFramework/blob/master/dataset/mnist.py)。要了解在 TensorFlow 中阅读数据的各种方法，请参阅[这里](https://yiyibooks.cn/__trs__/wizard/effective-tf/13.html#data)。
 
 该框架还附带了一个简单的卷积网络分类器，在[`cnn_classifier.py`](https://github.com/vahidk/TensorflowFramework/blob/master/model/cnn_classifier.py)中，其中包含一个示例模型。
 
-就是这样！ 这就是开始使用 TensorFlow 学习 API 所需的全部内容。我建议你查看框架[源代码](https://github.com/vahidk/TensorFlowFramework)并查看官方 python API 来了解学习 API 的更多信息。
+就是这样！这就是开始使用 TensorFlow 学习 API 所需的全部内容。我建议你查看框架[源代码](https://github.com/vahidk/TensorFlowFramework)并查看官方 python API 来了解学习 API 的更多信息。
 
 ## 十四、TensorFlow 秘籍
 

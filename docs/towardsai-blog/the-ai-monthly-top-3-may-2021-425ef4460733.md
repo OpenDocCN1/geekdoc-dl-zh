@@ -1,8 +1,10 @@
+
+
 # 人工智能月度前三名—2021 年 5 月
 
 > 原文：<https://pub.towardsai.net/the-ai-monthly-top-3-may-2021-425ef4460733?source=collection_archive---------2----------------------->
 
-## [研究](https://towardsai.net/p/category/research)
+## 研究
 
 ## 本月 3 篇最有趣的人工智能论文，包括视频演示、短文、代码和论文参考。
 
@@ -10,7 +12,7 @@
 
 ![](img/7e8e84d9c5c0b544805bfef081e73b2d.png)
 
-如果你错过了其中的任何一篇，这里有 3 篇本月最有趣的研究论文。这是一份按发布日期排列的**在人工智能和数据科学方面的最新突破列表，带有**清晰的视频解释**、**指向更深入文章的链接**，以及**代码**(如果适用)。享受阅读，如果我错过了任何重要的论文，请在评论中告诉我，或者直接在 [LinkedIn](https://www.linkedin.com/in/whats-ai/) 上联系我！**
+如果你错过了其中的任何一篇，这里有 3 篇本月最有趣的研究论文。这是一份按发布日期排列的**在人工智能和数据科学方面的最新突破列表，带有清晰的视频解释、指向更深入文章的链接，以及代码（如果适用）。**享受阅读，如果我错过了任何重要的论文，请在评论中告诉我，或者直接在 [LinkedIn](https://www.linkedin.com/in/whats-ai/) 上联系我！
 
 > 关注我[中](https://whats-ai.medium.com/)看这个 AI 月度 top 3！
 
@@ -91,15 +93,18 @@ pub.towardsai.net](/computer-vision-fe47a52e76a5)
 ## 支持我:
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。**
+
 *   **在经济上支持我在 T21 的工作**
+
 *   **跟着我到这里来！**
 
 ## **参考**
 
-**[1] Pandey 等人，2021，Total Relighting:学习为背景替换重新照亮人像，doi: 10.1145/3450626.3459872，[https://augmented perception . github . io/Total _ re lighting/Total _ re lighting _ paper . pdf](https://augmentedperception.github.io/total_relighting/total_relighting_paper.pdf)。**
+**[1] Pandey 等人，2021，Total Relighting:学习为背景替换重新照明人像，doi: 10.1145/3450626.3459872，[https://augmented perception . github . io/Total _ re lighting/Total _ re lighting _ paper . pdf](https://augmentedperception.github.io/total_relighting/total_relighting_paper.pdf)。**
 
 **[2]耿山阳等，(2021)，:从单目视频学习关节式形状重建，，。**
 
 **[3]里克特，阿布·阿尔海贾，科尔敦，(2021)，“增强照片真实感增强”，[https://intel-isl.github.io/PhotorealismEnhancement/](https://intel-isl.github.io/PhotorealismEnhancement/)。**
 
 **【附加信息】梁，解，曾，惠，张，雷，(2021)，“高分辨率真实感图像实时翻译:拉普拉斯金字塔翻译网络”，[，](https://export.arxiv.org/pdf/2105.09188.pdf)。**
+

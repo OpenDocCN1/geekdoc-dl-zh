@@ -1,8 +1,9 @@
+
 # 美国和加拿大市场的薪资分析和比较
 
 > 原文：<https://pub.towardsai.net/salary-analysis-comparison-of-the-us-canadian-markets-b6813839ca55?source=collection_archive---------1----------------------->
 
-## [数据分析](https://towardsai.net/p/category/data-analysis)
+## 数据分析
 
 ## 分析匿名提交的美国和加拿大经济的工资和人口统计数据
 
@@ -17,12 +18,13 @@
 *   高学历对你的总体收入有多大影响？
 *   加拿大和美国的性别工资差距是怎样的？
 
-这些数据是由克里斯腾·尼诺·德·古兹曼在 LinkedIn 上发布的关于工资透明度的帖子收集而来的。你可以在这里找到帖子[，在这里](https://www.linkedin.com/feed/update/urn:li:activity:6883141659610234880/)找到相关的 CSV 文件[。她在她的 LinkedIn 社区上倡导这一点，并获得了很多关注，近 60，000 人匿名提交了他们的总薪酬明细、性别、年龄范围等。本文的重点是对检索到的数据进行分析。注意，由](https://docs.google.com/spreadsheets/d/19h0WT9Xjf9ncNmJDWpd8fzz7YnB37nemDnxKSO0EE8o/edit#gid=1664289965)[数据保护委员会](https://www.dataprotection.ie/en/dpc-guidance/anonymisation-pseudonymisation):
+这些数据是由克里斯腾·尼诺·德·古兹曼在 LinkedIn 上发布的关于工资透明度的帖子收集而来的。你可以在这里找到帖子[，在这里](https://www.linkedin.com/feed/update/urn:li:activity:6883141659610234880/)找到相关的 CSV 文件[。她在她的 LinkedIn 社区上倡导这一点，并获得了很多关注，近 60，000 人匿名提交了他们的总薪酬明细、性别、年龄范围等。本文的重点是对检索到的数据进行分析。注意，由](https://docs.google.com/spreadsheets/d/19h0WT9Xjf9ncNmJDWpd8fzz7YnB37nemDnxKSO0EE8o/edit#gid=1664289965)[数据保护委员会](https://www.dataprotection.ie/en/dpc-guidance/anonymisation-pseudonymisation)：
 
 > 完全“匿名化”的数据不符合个人数据的必要标准，因此不受[一般数据保护条例(GDPR)中对个人数据处理的限制。](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0679-20160504)当个人不再可识别时，数据可被视为“匿名化”。
+
 > - [数据保护委员会](https://www.dataprotection.ie/en/dpc-guidance/anonymisation-pseudonymisation)
 
-这篇文章将由几个不同的部分组成，如下所示:
+这篇文章将由几个不同的部分组成，如下所示：
 
 **目录**
 
@@ -51,7 +53,7 @@ matplotlib=3.3.4
 
 **导入数据**
 
-数据集具有以下形状:`59688, 22`以下列:
+数据集具有以下形状：`59688, 22`以下列：
 
 ```
 'Timestamp', 'Age Range', 'Years of Experience', 'Industry', 'Job Title', 'Company Name', 'Highest Level of Education Received', 'Closest Major City and State (e.g. Santa Clara, CA)', 'Country', 'Annual Base Salary (if hourly, please convert to annual)', 'Annual Bonus', 'Annual Average of RSUs', 'Signing Bonus (if none, leave blank)', 'Currency (USD, CAD, etc)', 'How many vacation days are you given per year?', 'How many sick days are you given per year?', 'How many days per week are you required to work onsite/in the office?', 'Do you openly discuss salary with your colleagues?', 'How many months Maternity or Paternity does your company offer?', 'Gender (optional)', 'Unnamed: 20', 'Diverse Identity (Optional)'
@@ -63,7 +65,7 @@ matplotlib=3.3.4
 
 本文中每一列的清理组件都将遵循相同的格式。通常，当通过 Pandas 读取 CSV 时，它会将整数值转换为字符串(通常如果列中有字符串，例如`20+`)。对于应该是数字的列，如`annual_wage`、`yoe`、`bonus`等。我们将尝试将字符串转换回整数。对于其他可能有更多不明确答案的列(通常与拼写/首字母缩写词相关)，我们将尝试创建一个字典，以将 CSV 中出现的重复值映射到一般结果。我通过在 Pandas 中的适当列上使用`value_counts()`函数来识别哪些值经常重复出现。
 
-例如，在清理货币部分时，有许多方法可以表明您的货币是美元。该函数的映射如下:
+例如，在清理货币部分时，有许多方法可以表明您的货币是美元。该函数的映射如下：
 
 ```
 Key: 'usd'
@@ -105,6 +107,7 @@ Values : [
 # 分析和可视化
 
 现在，由于数据已经清理完毕，我们可以前进到分析组件。下面我概述了一系列问题，我想用现有的数据来回答。
+
 -哪个职业的工资中位数最高？
 -哪些行业的工资中位数最高？
 -每年工作经验的收入中位数是多少？性别工资中位数是多少？每个民族的工资中位数是多少？每个年龄组的收入中位数是多少？哪些组织的薪酬最高？教育水平对个人收入的影响有多大？
@@ -119,7 +122,7 @@ Values : [
 
 由于我们的数据现在比以前干净得多，我们可以着手创建一些可视化的数据，看看数据看起来如何，并尝试回答上面的问题。我们将如何处理这个分析组件相当简单，我们将按特定的列进行分组，并聚合另一列的结果。然后，我们将只使用超过 5 个值的行进行聚合，这将删除大量的离群值和任意提交。然后，我们可以基于聚合对值进行排序，并可视化前 N 个结果。
 
-为了这个分析的目的，我们将集中使用中位数而不是平均值，这背后的推理是相当直观的。使用中位数而不是平均数的一般想法是当数据有偏差时，这是因为在处理有偏差的数据时，中位数比平均数提供了更好的中心位置。例如，如果我们有下面给出的工资列表:
+为了这个分析的目的，我们将集中使用中位数而不是平均值，这背后的推理是相当直观的。使用中位数而不是平均数的一般想法是当数据有偏差时，这是因为在处理有偏差的数据时，中位数比平均数提供了更好的中心位置。例如，如果我们有下面给出的工资列表：
 
 ```
 [45000, 43000, 50000, 44000, 53000, 39000, 48000, 55000, 95000, 105000]
@@ -201,7 +204,7 @@ Values : [
 
 # 结束语
 
-总的来说，进行的分析很有趣，但是有了这个数据集，更多有趣的事情和问题可以得到解答。出于好奇，我创建了一个通用函数来回答我为本文提出的各种问题。在分析和可视化部分观察到的许多答案与社会观念和政府组织提供的统计数据一致(如性别工资差距、高经验导致高收入等。).
+总的来说，进行的分析很有趣，但是有了这个数据集，更多有趣的事情和问题可以得到解答。出于好奇，我创建了一个通用函数来回答我为本文提出的各种问题。在分析和可视化部分观察到的许多答案与社会观念和政府组织提供的统计数据一致(如性别工资差距、高经验导致高收入等。)。
 
 这些数据是公开的，甚至在这篇文章发表之后，还会有更多的人对此做出贡献。话虽如此，请随意提出你自己的问题，激发你自己的好奇心。对于想要进入数据驱动角色的个人来说，好奇、主动、交流结果和批判性思考是在任何数据驱动角色中取得成功的关键。通过回答未回答的问题继续这方面的工作。
 
@@ -214,22 +217,32 @@ Values : [
 
 如果你喜欢这篇文章，这里有一些我写的其他文章。
 
-[](https://towardsdatascience.com/identifying-tweet-sentiment-in-python-7c37162c186b) [## 在 Python 中识别推文情感
 
-### 如何使用 Tweepy 和 Textblob 识别推文情感
 
-towardsdatascience.com](https://towardsdatascience.com/identifying-tweet-sentiment-in-python-7c37162c186b) [](https://towardsdatascience.com/mining-modelling-character-networks-part-ii-a3d77de89638) [## 挖掘和模拟字符网络—第二部分
+# 在 Python 中识别推文情感
 
-### 本文将介绍挖掘和建模字符网络的 Python 实现
+## 如何使用 Tweepy 和 Textblob 识别推文情感
 
-towardsdatascience.com](https://towardsdatascience.com/mining-modelling-character-networks-part-ii-a3d77de89638) [](https://towardsdatascience.com/word2vec-explained-49c52b4ccb71) [## Word2Vec 解释道
+来源：[towardsdatascience.com](https://towardsdatascience.com/identifying-tweet-sentiment-in-python-7c37162c186b)
 
-### 解释 Word2Vec 的直观性&用 Python 实现它
+# 挖掘和模拟字符网络—第二部分
 
-towardsdatascience.com](https://towardsdatascience.com/word2vec-explained-49c52b4ccb71) [](https://towardsdatascience.com/recommendation-systems-explained-a42fc60591ed) [## 推荐系统解释
+## 本文将介绍挖掘和建模字符网络的 Python 实现
 
-### 用 Python 解释和实现基于内容的协同过滤和混合推荐系统
+来源：[towardsdatascience.com](https://towardsdatascience.com/mining-modelling-character-networks-part-ii-a3d77de89638)
 
-towardsdatascience.com](https://towardsdatascience.com/recommendation-systems-explained-a42fc60591ed) [](https://towardsdatascience.com/bayesian-a-b-testing-explained-344a6df88c1a) [## 贝叶斯 A/B 测试解释
+# Word2Vec 解释道
 
-towardsdatascience.com](https://towardsdatascience.com/bayesian-a-b-testing-explained-344a6df88c1a)
+## 解释 Word2Vec 的直观性 & 用 Python 实现它
+
+来源：[towardsdatascience.com](https://towardsdatascience.com/word2vec-explained-49c52b4ccb71)
+
+# 推荐系统解释
+
+## 用 Python 解释和实现基于内容的协同过滤和混合推荐系统
+
+来源：[towardsdatascience.com](https://towardsdatascience.com/recommendation-systems-explained-a42fc60591ed)
+
+# 贝叶斯 A/B 测试解释
+
+来源：[towardsdatascience.com](https://towardsdatascience.com/bayesian-a-b-testing-explained-344a6df88c1a)

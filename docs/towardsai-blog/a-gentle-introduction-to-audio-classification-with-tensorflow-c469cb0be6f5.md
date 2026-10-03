@@ -1,8 +1,7 @@
+
 # Tensorflow 音频分类简介
 
 > 原文：<https://pub.towardsai.net/a-gentle-introduction-to-audio-classification-with-tensorflow-c469cb0be6f5?source=collection_archive---------1----------------------->
-
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
 
 ## 深度学习在 Tensorflow 音频分类中的应用
 
@@ -10,7 +9,7 @@
 
 来源:https://www.tensorflow.org/tutorials/audio/simple_audio
 
-我们已经看到了许多与**视觉**和**语言**领域相关的深度学习的最新进展，很直观地理解为什么 CNN 在图像上表现非常好，具有像素的**局部相关性**，以及像 RNNs 或 transformers 这样的序列模型如何也在语言上表现非常好，具有其**序列**性质，但音频呢？当我们处理音频数据时，使用什么类型的模型和过程？
+我们已经看到了许多与**视觉**和**语言**领域相关的深度学习的最新进展，很直观地理解为什么 `CNN` 在图像上表现非常好，具有像素的**局部相关性**，以及像 `RNNs` 或 `transformers` 这样的序列模型如何也在语言上表现非常好，具有其**序列**性质，但音频呢？当我们处理音频数据时，使用什么类型的模型和过程？
 
 > 在这篇文章中，你将学习如何处理一个简单的音频分类问题，你将学习一些常用和有效的方法，以及 Tensorflow 代码。
 
@@ -24,7 +23,7 @@
 
 x 轴是时间，y 轴是归一化的信号幅度
 
-直觉上，人们可能会考虑使用某种类型的 **RNN** 模型将这些数据建模为常规的**时间序列**(例如股票价格预测)，事实上，这是可以做到的，但由于我们使用的是音频信号，更合适的选择是将**波形**样本转换为**频谱图**。
+直觉上，人们可能会考虑使用某种类型的 `RNN` 模型将这些数据建模为常规的**时间序列**(例如股票价格预测)，事实上，这是可以做到的，但由于我们使用的是音频信号，更合适的选择是将**波形**样本转换为**频谱图**。
 
 ## 光谱图
 
@@ -62,12 +61,18 @@ def load_dataset(filenames):
 
 ```
 commands = np.array(tf.io.gfile.listdir(str(data_dir)))
-commands = commands[commands != 'README.md']def decode_audio(audio_binary):
+commands = commands[commands != 'README.md']
+
+def decode_audio(audio_binary):
   audio, _ = tf.audio.decode_wav(audio_binary)
-  return tf.squeeze(audio, axis=-1)def get_label(filename):
+  return tf.squeeze(audio, axis=-1)
+
+def get_label(filename):
   label = tf.strings.split(filename, os.path.sep)[-2]
   label = tf.argmax(label == commands)
-  return labeldef get_waveform_and_label(filename):
+  return label
+
+def get_waveform_and_label(filename):
   label = get_label(filename)
   audio_binary = tf.io.read_file(filename)
   waveform = decode_audio(audio_binary)
@@ -77,6 +82,7 @@ commands = commands[commands != 'README.md']def decode_audio(audio_binary):
 加载完`.wav`文件后，我们需要解码它们，这可以使用`tf.audio.decode_wav`函数来完成，它会将`.wav`文件转换成浮点张量。接下来，我们需要从文件中提取标签，在这个特定的用例中，我们可以从每个样本的文件路径中获取标签，之后我们只需要对它们进行一次性编码。
 
 下面是一个例子:
+
 首先，我们得到这样一个文件路径:
 
 ```
@@ -86,7 +92,10 @@ commands = commands[commands != 'README.md']def decode_audio(audio_binary):
 然后我们提取第二个“ **/** ”之后的文本，在这种情况下，标签是 **UP，**最后，我们使用`commands`列表对标签进行一键编码。
 
 ```
-Commands: ['up' 'down' 'go' 'stop' 'left' 'no' 'yes' 'right']Label = 'up'After one-hot encoding:Label = [1, 0, 0, 0, 0, 0, 0, 0]
+Commands: ['up' 'down' 'go' 'stop' 'left' 'no' 'yes' 'right']
+Label = 'up'
+After one-hot encoding:
+Label = [1, 0, 0, 0, 0, 0, 0, 0]
 ```
 
 **将波形转换成频谱图**
@@ -98,7 +107,9 @@ def get_spectrogram(waveform, padding=False, min_padding=48000):
   waveform = tf.cast(waveform, tf.float32)
   spectrogram = tf.signal.stft(waveform, frame_length=2048, frame_step=512, fft_length=2048)
   spectrogram = tf.abs(spectrogram)
-  return spectrogramdef get_spectrogram_tf(waveform, label):
+  return spectrogram
+
+def get_spectrogram_tf(waveform, label):
   spectrogram = get_spectrogram(waveform)
   spectrogram = tf.expand_dims(spectrogram, axis=-1)
   return spectrogram, label
@@ -119,12 +130,15 @@ def prepare_sample(spectrogram, label):
 
 ```
 HEIGHT, WIDTH = 128, 128
-AUTO = tf.data.AUTOTUNEdef get_dataset(filenames, batch_size=32):
+AUTO = tf.data.AUTOTUNE
+
+def get_dataset(filenames, batch_size=32):
   dataset = load_dataset(filenames)
 
   dataset = files_ds.map(get_waveform_and_label, num_parallel_calls=AUTO)
   dataset = dataset.map(get_spectrogram_tf, num_parallel_calls=AUTO)
-  dataset = dataset.map(prepare_sample, num_parallel_calls=AUTO) dataset = dataset.shuffle(256)
+  dataset = dataset.map(prepare_sample, num_parallel_calls=AUTO)
+  dataset = dataset.shuffle(256)
   dataset = dataset.repeat()
   dataset = dataset.batch(batch_size)
   dataset = dataset.prefetch(AUTO)
@@ -151,14 +165,16 @@ def model_fn(input_shape, N_CLASSES):
   return model
 ```
 
-我们的模型将有一个 **EfficientNetB0** 主干，在它的顶部，我们添加了一个**globalaveragepool2d**，后面是一个 **Dropout，**，最后是一个 **Dense** 层，它将进行实际的多类分类。
+我们的模型将有一个 `EfficientNetB0` 主干，在它的顶部，我们添加了一个 `globalaveragepool2d`，后面是一个 `Dropout`，最后是一个 `Dense` 层，它将进行实际的多类分类。
 
-> 对于小数据集来说，EfficientNetB0 可能是一个很好的基准，即使它是一个快速而轻便的模型，它也有相当好的准确性。
+> 对于小数据集来说，`EfficientNetB0` 可能是一个很好的基准，即使它是一个快速而轻便的模型，它也有相当好的准确性。
 
 ## 培养
 
 ```
-model = model_fn((None, None, CHANNELS), N_CLASSES)model.compile(optimizer=tf.optimizers.Adam(), 
+model = model_fn((None, None, CHANNELS), N_CLASSES)
+
+model.compile(optimizer=tf.optimizers.Adam(), 
               loss=losses.CategoricalCrossentropy(), 
               metrics=[metrics.CategoricalAccuracy()])
 
@@ -176,7 +192,10 @@ model.fit(x=get_dataset(FILENAMES),
 作为额外的预处理步骤，您可以截断或填充波形，这可能是一个好主意，如果您的样本具有不同的长度，或者如果样本太长，您只需要其中的一小部分，您可以在下面的参考资料部分找到如何做到这一点的代码。
 
 **参考文献**
-- [简单音频识别:识别关键词](https://www.tensorflow.org/tutorials/audio/simple_audio)-[雨林-音频分类 tensor flow starter](https://www.kaggle.com/dimitreoliveira/rainforest-audio-classification-tensorflow-starter)-[雨林-音频分类 TF 改良](https://www.kaggle.com/dimitreoliveira/rainforest-audio-classification-tf-improved/notebook)
+
+- [简单音频识别:识别关键词](https://www.tensorflow.org/tutorials/audio/simple_audio)
+- [雨林-音频分类 tensor flow starter](https://www.kaggle.com/dimitreoliveira/rainforest-audio-classification-tensorflow-starter)
+- [雨林-音频分类 TF 改良](https://www.kaggle.com/dimitreoliveira/rainforest-audio-classification-tf-improved/notebook)
 
 [](https://www.kaggle.com/dimitreoliveira/rainforest-audio-classification-tensorflow-starter?scriptVersionId=60260050&cellId=1) [## 雨林-音频分类 Tensorflow 启动器
 

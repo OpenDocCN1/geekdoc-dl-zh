@@ -1,16 +1,18 @@
-# NumPy 优化的基本要素第 3 部分:理解 NumPy 的内部结构、跨越、重塑和转置
+
+
+# NumPy 优化的基本要素第 3 部分：理解 NumPy 的内部结构、跨越、重塑和转置
 
 > 原文：<https://blog.paperspace.com/numpy-optimization-internals-strides-reshape-transpose/>
 
 在 NumPy 优化系列的前两部分中，我们主要介绍了如何通过用循环代替矢量化代码来提高代码速度。我们介绍了[矢量化和广播](https://blog.paperspace.com/numpy-optimization-vectorization-and-broadcasting/)的基础知识，然后用它们来[优化 K-Means 算法](https://blog.paperspace.com/speed-up-kmeans-numpy-vectorization-broadcasting-profiling/)的实现，与基于循环的实现相比，速度提高了 70 倍。
 
-按照第 1 部分和第 2 部分的格式，第 3 部分(这一部分)将重点介绍一些带有一些理论的 NumPy 特性——即 NumPy 的内部、步长、整形和转置。第 4 部分将介绍这些工具在实际问题中的应用。
+按照第 1 部分和第 2 部分的格式，第 3 部分（这一部分）将重点介绍一些带有一些理论的 NumPy 特性——即 NumPy 的内部、步长、整形和转置。第 4 部分将介绍这些工具在实际问题中的应用。
 
-在之前的文章中，我们讨论了如何处理循环。在这篇文章中，我们将关注另一个经常降低 NumPy 代码速度的瓶颈:**不必要的复制和内存分配**。最大限度地减少这两个问题的能力不仅加快了代码的速度，还可以减少程序占用的内存。
+在之前的文章中，我们讨论了如何处理循环。在这篇文章中，我们将关注另一个经常降低 NumPy 代码速度的瓶颈：**不必要的复制和内存分配**。最大限度地减少这两个问题的能力不仅加快了代码的速度，还可以减少程序占用的内存。
 
 我们将从一些可能导致不必要的数据复制和内存分配的基本错误开始。然后，我们将深入研究 NumPy 如何在内部存储它的数组，如何执行整形和转置等操作，并详细介绍一种无需键入一行代码就能计算此类操作结果的可视化方法。
 
-在第 4 部分中，我们将使用我们在这一部分中学到的东西来优化对象检测器的输出管道。但是让我们把那个留到以后。
+在第 4 部分中，我们将使用我们在这一部分学到的东西来优化对象检测器的输出管道。但是让我们把那个留到以后。
 
 在我们开始之前，这里是本系列的前几部分的链接。
 
@@ -145,7 +147,7 @@ a = np.arange(100)
 sliced_a = a[range(10,20)]
 ```
 
-这被称为*花式索引*，其中你传递一个列表或元组作为索引，而不是普通的切片。当我们想要得到一个由不连续的索引组成的列表时，这是很有用的，就像通过做`arr[[2,7,11]]`得到一个数组的 2^{nd}$、$7^{th}$和$11^{th}的索引一样。
+这被称为*花式索引*，其中你传递一个列表或元组作为索引，而不是普通的切片。当我们想要得到一个由不连续的索引组成的列表时，这是很有用的，就像通过做`arr[[2,7,11]]`得到一个数组的$2^{nd}$、$7^{th}$和$11^{th}$的索引一样。
 
 但是，你认为两者在计算速度上是一样的吗？让我们给他们计时。
 
@@ -295,6 +297,9 @@ print(c)
 
 转置函数的参数基本上是从`[0, 1, 2 .... n]`到新的索引排列的索引映射。例如，如果我有一个形状为`[5 2 4]`的数组，那么使用`transpose(2, 0, 1)`使它成为`[4 5 2]`，因为索引 0，1，2 分别被映射到它们的新位置。
 
+
+
+
 ```py
 c = a.transpose(1,0)
 
@@ -306,15 +311,13 @@ c = a.transpose(1,0)
 
 操作*转置*本身不需要任何复制，因为它仅仅涉及交换步幅。我们的原始阵列的步幅是`[32,8]`，而转置阵列的步幅是`[8, 32]`。
 
-然而，一旦我们交换了步长，数组就不再以所谓的*行主*格式存储。大多数 NumPy 操作被设计成在*行主*阵列上工作。因此，有许多操作(如`flatten`)在转置数组上执行时，需要创建一个新的数组。解释*行主*和*列主*超出了本文的范围。不过这里给好奇的灵魂一个参考。
+然而，一旦我们交换了步长，数组就不再以所谓的*行主*格式存储。大多数 NumPy 操作被设计成在*行主*阵列上工作。因此，有许多操作（如`flatten`）在转置数组上执行时，需要创建一个新的数组。解释*行主*和*列主*超出了本文的范围。不过这里给好奇的灵魂一个参考。
 
-[](https://eli.thegreenplace.net/2015/memory-layout-of-multi-dimensional-arrays)[Memory layout of multi-dimensional arrays - Eli Bendersky’s website![](img/9e4a3fe0496a483151b275e259d91c05.png)Eli Bendersky's website![](img/c1e3c917893650913725d051c4a3554e.png)](https://eli.thegreenplace.net/2015/memory-layout-of-multi-dimensional-arrays)
+[Memory layout of multi-dimensional arrays - Eli Bendersky’s website](https://eli.thegreenplace.net/2015/memory-layout-of-multi-dimensional-arrays)
 
 创建新数组时，存储为连续块的元素的顺序会发生变化。考虑我们使用映射`(0, 1)`转置的二维数组。在新创建的数组中，与索引`[a][b]`对应的元素与原始数组中与索引`[b][a]`对应的元素交换。
 
 回到树形可视化，这是上面的转置操作看起来的样子。
-
-![](img/ac1c48caef6dd1177ae92b17f8cfdbd9.png)
 
 转置后的数组的形状为`[4,3]`。我们之前已经将我们的原始数组调整为`[4,3]`。请注意，尽管形状相同，但这两个数组是不同的。这是由于存储器中元素的顺序对于整形操作不变，而对于转置操作却变了。
 
@@ -343,4 +346,6 @@ print(a[3,4,2] == b[2,3,4])
 
 ## 参考
 
-[IPython Cookbook - 4.5\. Understanding the internals of NumPy to avoid unnecessary array copyingIPython Cookbook,![](img/0a6e006f049031de92ca6d5e58b86559.png)4.5\. Understanding the internals of NumPy to avoid unnecessary array copying![](img/35bd53a337ddb4f9ed96fd95b940818f.png)](https://ipython-books.github.io/45-understanding-the-internals-of-numpy-to-avoid-unnecessary-array-copying/)[](https://scipy-lectures.org/advanced/advanced_numpy/index.html)[2.2\. Advanced NumPy — Scipy lecture notes](https://scipy-lectures.org/advanced/advanced_numpy/index.html)[![](img/e3672975f7d7f95419f55393ded1805e.png)](https://scipy-lectures.org/advanced/advanced_numpy/index.html)
+[IPython Cookbook - 4.5. Understanding the internals of NumPy to avoid unnecessary array copying](https://ipython-books.github.io/45-understanding-the-internals-of-numpy-to-avoid-unnecessary-array-copying/)
+
+[2.2. Advanced NumPy — Scipy lecture notes](https://scipy-lectures.org/advanced/advanced_numpy/index.html)

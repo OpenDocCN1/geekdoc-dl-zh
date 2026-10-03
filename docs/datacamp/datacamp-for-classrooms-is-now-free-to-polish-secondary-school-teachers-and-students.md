@@ -1,3 +1,4 @@
+
 # 教室数据营现在对波兰中学教师和学生免费开放
 
 > 原文：<https://web.archive.org/web/20230101102949/https://www.datacamp.com/blog/datacamp-for-classrooms-is-now-free-to-polish-secondary-school-teachers-and-students>
@@ -12,7 +13,7 @@ DataCamp 继续将其全球数据扫盲民主化努力扩展到新的领域。�
 
 ### 教师和学生从课堂数据营中获得了什么？
 
-*   包含超过 380 门课程的综合数据科学课程可以让任何人从新手到专家，从基础理论课程到所有突出的编码技术，如 Python、SQL、R 等等。
+*   包含超过 380 门课程的综合数据科学课程可以让任何人从新手到专家，从基础理论课程到所有突出的编码技术，如 `Python`、`SQL`、`R` 等等。
 *   数据科学项目使用真实世界的数据集和场景，让学生体验向最终目标应用新技能的过程。
 *   一个易于使用的平台，无需下载任何软件即可访问全功能浏览器。
 *   [练习练习](https://web.archive.org/web/20220524185409/https://www.datacamp.com/interactive-learning)通过快速的日常挑战来提升您的数据科学技能。

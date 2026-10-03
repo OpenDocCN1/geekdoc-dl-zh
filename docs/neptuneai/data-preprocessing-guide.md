@@ -1,8 +1,9 @@
+
 # 数据预处理综合指南
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/data-preprocessing-guide>
 
-根据 2020 年[国际数据公司的预测](https://web.archive.org/web/20221206194718/https://www.idc.com/getdoc.jsp?containerId=prUS46286020)，2020 年将有 59z 字节的数据被创建、消费、捕获和复制。当我们回到 2012 年时，这一预测变得更加有趣，并且发现 [IDC 预测](https://web.archive.org/web/20221206194718/https://corporate.delltechnologies.com/en-us/newsroom/announcements/2012/12/20121211-01.htm)到 2020 年数字世界将只达到 40zb**，而不仅仅是 2020 年**的**。**
+根据 2020 年[国际数据公司的预测](https://web.archive.org/web/20221206194718/https://www.idc.com/getdoc.jsp?containerId=prUS46286020)，2020 年将有 59z 字节的数据被创建、消费、捕获和复制。当我们回到 2012 年时，这一预测变得更加有趣，并且发现 [IDC 预测](https://web.archive.org/web/20221206194718/https://corporate.delltechnologies.com/en-us/newsroom/announcements/2012/12/20121211-01.htm)到 2020 年数字世界将只达到 40zb，而不仅仅是 2020 年的。
 
 实际数字和预测数字之间的巨大差距是有原因的，最大的原因是新冠肺炎·疫情。全球隔离让每个人都上网，数据生成量疯狂飙升。毫不奇怪，2020 年到 2024 年已经被命名为新冠肺炎数据激增的年份。这需要能够管理和优化数据的人员、流程和技术，以便快速获得有利可图的见解。
 
@@ -26,7 +27,7 @@
 
 可以通过工具和库来简化数据预处理步骤，使该过程更易于管理和执行。如果没有特定的库，one liner 解决方案可能需要数小时的编码来开发和优化。
 
-**用 Python 进行数据预处理:** Python 是一种支持无数开源库的编程语言，可以用一行代码计算复杂的运算。例如，对于缺失值的智能插补，只需使用 scikit learn 的**插补**库包。或者，对于缩放数据集，只需调用**预处理**库包中的 **MinMaxScaler** 函数。 [**预处理**库包](https://web.archive.org/web/20221206194718/https://scikit-learn.org/stable/modules/preprocessing.html)中有无数数据预处理函数可用。
+**用 Python 进行数据预处理:** Python 是一种支持无数开源库的编程语言，可以用一行代码计算复杂的运算。例如，对于缺失值的智能插补，只需使用 scikit learn 的`插补`库包。或者，对于缩放数据集，只需调用`预处理`库包中的`MinMaxScaler`函数。 [`预处理`库包](https://web.archive.org/web/20221206194718/https://scikit-learn.org/stable/modules/preprocessing.html)中有无数数据预处理函数可用。
 
 Autumunge 是一个伟大的工具，作为 python 库平台构建，为机器学习算法的直接应用准备表格数据。
 
@@ -92,7 +93,7 @@ Autumunge 是一个伟大的工具，作为 python 库平台构建，为机器�
 
 *   **Max-Abs Scaler:** 类似于 min-max scaler，但不是给定的范围，而是将特征缩放到其最大绝对值。数据的稀疏性得以保留，因为它不将数据居中。
 
-Scikit Learn 的 [**预处理**库包](https://web.archive.org/web/20221206194718/https://scikit-learn.org/stable/modules/preprocessing.html)可以提供一个线性解决方案来执行上述所有缩放方法。
+Scikit Learn 的 [`预处理`库包](https://web.archive.org/web/20221206194718/https://scikit-learn.org/stable/modules/preprocessing.html)可以提供一个线性解决方案来执行上述所有缩放方法。
 
 ## 异常值处理
 
@@ -104,7 +105,7 @@ Scikit Learn 的 [**预处理**库包](https://web.archive.org/web/2022120619471
 
 有时，数据是机器无法处理的格式。例如，对于只依赖数字的模型来说，包含字符串值(如名称)的列没有任何意义。所以，我们需要处理数据来帮助模型解释它。这种方法叫做[](https://web.archive.org/web/20221206194718/https://www.analyticsvidhya.com/blog/2020/08/types-of-categorical-data-encoding/#:~:text=In%20this%20encoding%20scheme%2C%20the,a%20high%20number%20of%20categories.)**。有多种方法可以对类别进行编码。这里有几个让你开始:**
 
- **### 经典编码器
+### 经典编码器
 
 *   [**标签/序数编码**](https://web.archive.org/web/20221206194718/https://machinelearningmastery.com/one-hot-encoding-for-categorical-data/#:~:text=An%20ordinal%20encoding%20involves%20mapping,harnessed%20when%20preparing%20the%20data.) **:** 以序数(顺序)方式嵌入从 1 到 n 的值。“n”是列中的样本数。如果一列有 3 个城市名称，标签编码将为不同的城市分配值 1、2 和 3。当分类值没有固有顺序时，不建议使用这种方法，例如城市，但是这种方法适用于有序类别，例如学生成绩。
 
@@ -145,7 +146,9 @@ Scikit Learn 的 [**预处理**库包](https://web.archive.org/web/2022120619471
 使用不相关和冗余的特征将使模型变得不必要的复杂，甚至可能降低预测分数。特征选择的主要优点是:
 
 *   **减少处理时间:**数据量越少，训练和预测越快。更多的特征意味着模型可以学习更多的数据，并且增加了学习时间。
+
 *   **精度提升:**当一个模型没有无关变量需要考虑时，无关因素无法提升模型的得分。
+
 *   **减少过度拟合:**无关变量和冗余数据的数量越少，模型决策中的噪声传播就越小。
 
 特征选择可以在许多层面上进行。首先，特征选择技术可以分为单变量和多变量技术。
@@ -192,37 +195,41 @@ Scikit Learn 的 [**预处理**库包](https://web.archive.org/web/2022120619471
 
 #### 交互信息
 
-互信息解决了相关性带来的问题。它有效地捕捉了给定变量之间的任何非线性关系。这有助于我们消除与目标变量没有显著关系的特征，帮助我们加强预测模型。互信息背后的思想是信息增益。它提出了这样一个问题:一个变量能从另一个变量中提取多少信息？或者，使用另一个变量可以跟踪一个变量的多少移动(增加或减少)？
 
-对于相同的关系，正弦波和线性，互信息得分如下:
+
+# 特征选择方法
+
+互信息解决了相关性带来的问题。它有效地捕捉了给定变量之间的任何非线性关系。这有助于我们消除与目标变量没有显著关系的特征，帮助我们加强预测模型。互信息背后的思想是信息增益。它提出了这样一个问题：一个变量能从另一个变量中提取多少信息？或者，使用另一个变量可以跟踪一个变量的多少移动（增加或减少）？
+
+对于相同的关系，正弦波和线性，互信息得分如下：
 
 ![](img/62cadb4db7c312c0ae944328eb72d1ee.png)
 
 *Mutual information scores*
 
-互信息正确地暗示了强正弦波关系，使得它在捕捉关于非线性关系的信息时更有能力。正弦关系的互信息是 0.781，而相同关系的相关性是-0.389。
+互信息正确地暗示了强正弦波关系，使得它在捕捉关于非线性关系的信息时更有能力。正弦关系的互信息是`0.781`，而相同关系的相关性是`-0.389`。
 
-#### 卡方检验
+## 卡方检验
 
 这是一种统计工具或测试，可用于分类特征组，在频率分布的帮助下评估关联或相关的可能性。
 
-### 多元选择
+## 多元选择
 
 也称为包装方法，多变量选择技术每次选取一组特征，并测试该组预测目标变量的能力。
 
-**正向选择:**这种方法从最少数量的特征开始，测量集合在预测时的表现。每次迭代，它都会添加另一个变量，这个变量是根据最佳性能(与所有其他变量相比)选择的。所有集合中具有最佳性能的集合被最终确定为特征集合。
+**正向选择：** 这种方法从最少数量的特征开始，测量集合在预测时的表现。每次迭代，它都会添加另一个变量，这个变量是根据最佳性能（与所有其他变量相比）选择的。所有集合中具有最佳性能的集合被最终确定为特征集合。
 
-**后向淘汰:**类似于前向选择，只是方向相反。向后消除从所有可能的特性开始，并在每次迭代中测量性能，消除无关的变量，或者与特性集配对时性能很差的变量。
+**后向淘汰：** 类似于前向选择，只是方向相反。向后消除从所有可能的特性开始，并在每次迭代中测量性能，消除无关的变量，或者与特性集配对时性能很差的变量。
 
-与向前选择相比，向后淘汰通常是首选方法。这是因为在正向选择中，抑制效应会碍事。当一个变量只有在另一个变量保持不变的情况下才能得到最佳利用时，就会出现抑制效应。换句话说，对于新添加的特征，集合中已存在的特征可能变得不重要。为了避免这种情况，可以使用 p 值，尽管这是一个有点争议的统计工具。
+与向前选择相比，向后淘汰通常是首选方法。这是因为在正向选择中，抑制效应会碍事。当一个变量只有在另一个变量保持不变的情况下才能得到最佳利用时，就会出现抑制效应。换句话说，对于新添加的特征，集合中已存在的特征可能变得不重要。为了避免这种情况，可以使用`p`值，尽管这是一个有点争议的统计工具。
 
-**递归特征消除:**类似于向后消除，但它用递归方法代替了迭代方法。这是一个贪婪的优化算法，与一个模型一起寻找优化的特性集。
+**递归特征消除：** 类似于向后消除，但它用递归方法代替了迭代方法。这是一个贪婪的优化算法，与一个模型一起寻找优化的特性集。
 
-**线性判别分析(LDA)** :帮助您找到特征的线性组合，将两个或多个类别的分类变量分开。
+**线性判别分析（LDA）：** 帮助您找到特征的线性组合，将两个或多个类别的分类变量分开。
 
-**ANOVA:** 又名“方差分析”，类似于 LDA，但使用一个或多个分类特征和一个连续目标。这是一个统计测试，测试不同组的平均值是否相似。
+**ANOVA：** 又名“方差分析”，类似于`LDA`，但使用一个或多个分类特征和一个连续目标。这是一个统计测试，测试不同组的平均值是否相似。
 
-**嵌入式方法:**一些机器学习模型自带内置的特征选择方法。它们被设计为根据特征在预测目标方面的性能对特征应用系数。表现不佳的变量的系数非常低或为零，这就(几乎)完全将它们从学习方程中忽略了。嵌入方法的例子是岭和套索模型，它们是回归问题中使用的线性模型。
+**嵌入式方法：** 一些机器学习模型自带内置的特征选择方法。它们被设计为根据特征在预测目标方面的性能对特征应用系数。表现不佳的变量的系数非常低或为零，这就（几乎）完全将它们从学习方程中忽略了。嵌入方法的例子是岭和套索模型，它们是回归问题中使用的线性模型。
 
 ## 摘要
 
@@ -232,12 +239,20 @@ Scikit Learn 的 [**预处理**库包](https://web.archive.org/web/2022120619471
 
 ### 资源/参考链接
 
-1.  [外推和内插](https://web.archive.org/web/20221206194718/http://dept.harpercollege.edu/chemistry/chm/100/dgodambe/thedisk/labtech/data7.htm)
-2.  [统计学介绍:平均值、中位数和众数](https://web.archive.org/web/20221206194718/https://365datascience.com/tutorials/statistics-tutorials/mean-median-and-mode/)
-3.  [梯度下降](https://web.archive.org/web/20221206194718/https://machinelearningmastery.com/gradient-descent-for-machine-learning/)
-4.  [类别编码器的类型](https://web.archive.org/web/20221206194718/https://towardsdatascience.com/how-to-encode-categorical-data-d44dde313131)
-5.  [关联类型](https://web.archive.org/web/20221206194718/https://www.statisticssolutions.com/correlation-pearson-kendall-spearman/)
-6.  [相互信息](https://web.archive.org/web/20221206194718/https://machinelearningmastery.com/information-gain-and-mutual-information/)
-7.  [单变量与多变量分析](https://web.archive.org/web/20221206194718/https://www.geeksforgeeks.org/univariate-bivariate-and-multivariate-data-and-its-analysis/)
-8.  [特征选择方法](https://web.archive.org/web/20221206194718/https://www.analyticsvidhya.com/blog/2016/12/introduction-to-feature-selection-methods-with-an-example-or-how-to-select-the-right-variables/)
-9.  [线性判别分析](https://web.archive.org/web/20221206194718/https://machinelearningmastery.com/linear-discriminant-analysis-for-machine-learning/)**
+1. [外推和内插](https://web.archive.org/web/20221206194718/http://dept.harpercollege.edu/chemistry/chm/100/dgodambe/thedisk/labtech/data7.htm)
+
+2. [统计学介绍：平均值、中位数和众数](https://web.archive.org/web/20221206194718/https://365datascience.com/tutorials/statistics-tutorials/mean-median-and-mode/)
+
+3. [梯度下降](https://web.archive.org/web/20221206194718/https://machinelearningmastery.com/gradient-descent-for-machine-learning/)
+
+4. [类别编码器的类型](https://web.archive.org/web/20221206194718/https://towardsdatascience.com/how-to-encode-categorical-data-d44dde313131)
+
+5. [关联类型](https://web.archive.org/web/20221206194718/https://www.statisticssolutions.com/correlation-pearson-kendall-spearman/)
+
+6. [相互信息](https://web.archive.org/web/20221206194718/https://machinelearningmastery.com/information-gain-and-mutual-information/)
+
+7. [单变量与多变量分析](https://web.archive.org/web/20221206194718/https://www.geeksforgeeks.org/univariate-bivariate-and-multivariate-data-and-its-analysis/)
+
+8. [特征选择方法](https://web.archive.org/web/20221206194718/https://www.analyticsvidhya.com/blog/2016/12/introduction-to-feature-selection-methods-with-an-example-or-how-to-select-the-right-variables/)
+
+9. [线性判别分析](https://web.archive.org/web/20221206194718/https://machinelearningmastery.com/linear-discriminant-analysis-for-machine-learning/)

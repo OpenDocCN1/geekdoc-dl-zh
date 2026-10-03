@@ -1,10 +1,11 @@
+
 # Aloware 如何在 6 周内推出人工智能智能转录和问答
 
 > 原文：<https://www.assemblyai.com/blog/aloware-shipped-ai-powered-smart-transcription-qa-6-weeks/>
 
 ![“The accuracy was strong, but the great documentation and unique models like Auto Chapters and Sentiment Analysis is what really won us over.” ](img/17aa1fbff818cebbc7bc28ef252c34b0.png)
 
-作为一个联络中心软件即服务，Aloware 专门帮助公司将更多的线索转化为全球公司的交易。Aloware 还支持公司合规性和效率计划，并帮助拨打了 2000 多万个电话，发送了 3000 多万条短信/彩信，联系了 1500 多万名联系人。​
+作为一个联络中心软件即服务，Aloware 专门帮助公司将更多的线索转化为全球公司的交易。Aloware 还支持公司合规性和效率计划，并帮助拨打了 2000 多万个电话，发送了 3000 多万条短信/彩信，联系了 1500 多万名联系人。
 
 ![](img/b18649b68fcd6837d1dfddd43b6ca8b5.png)
 
@@ -20,9 +21,9 @@ Aloware 的搜索让他们找到了 AssemblyAI。AssemblyAI 的[语音转文本]
 
 利用 AssemblyAI 的人工智能模型，Aloware 能够在短短 6 周内为其客户提供[智能转录](https://aloware.com/smart-transcription/)。现在，Aloware 平台上的大多数 QA 任务都是自动化的，帮助他们的客户更快地进行 QA。
 
-有了 AssemblyAI，Aloware 收到的每一个呼叫都会被自动转录，并且具有接近人类水平的准确性。在过去，电话呼叫的自动转录是可用的，但准确率较低-传统的语音转录模型只能以大约 70%的准确率转录。他们还会省略基本的标点符号、大小写和格式，这使得抄本难以阅读。
+有了 AssemblyAI，Aloware 收到的每一个呼叫都会被自动转录，并且具有接近人类水平的准确性。在过去，电话呼叫的自动转录是可用的，但准确率较低——传统的语音转录模型只能以大约 70% 的准确率转录。他们还会省略基本的标点符号、大小写和格式，这使得抄本难以阅读。
 
-下面是未格式化的文字稿的一个片段，以转录的采访为例:
+下面是未格式化的文字稿的一个片段，以转录的采访为例：
 
 ```py
 When i'm gone for a while but hes always supportive so that always 
@@ -41,7 +42,7 @@ and then end there but i knew i always wanted to continue my tennis
 
 令人欣慰的是，现代人工智能模型，如 AssemblyAI，包括[自动标点和大小写](https://www.assemblyai.com/docs/core-transcription#automatic-punctuation-and-casing)、[段落检测](https://www.assemblyai.com/docs/core-transcription#exporting-paragraphs-and-sentences)和[说话人双音化](https://www.assemblyai.com/blog/top-speaker-diarization-libraries-and-apis-in-2022//)，这使得最终用户更容易阅读抄本。
 
-下面是应用了上述模型的相同脚本的样子:
+下面是应用了上述模型的相同脚本的样子：
 
 ```py
 <Speaker A> When I'm gone for a while, but he's always supportive, so 
@@ -63,7 +64,7 @@ get a scholarship and then end there, but I knew I always wanted to
 continue my tennis.
 ```
 
-Aloware 能够应用这些模型为其最终用户打包一个高价值的智能转录工具:
+Aloware 能够应用这些模型为其最终用户打包一个高价值的智能转录工具：
 
 ![](img/65e31649d8933020164caa162d45b528.png)
 
@@ -75,9 +76,9 @@ Aloware 还喜欢这些人工智能模型来自单一提供商，使工具更容
 
 Auto Chapters 是一个[文本摘要](https://www.assemblyai.com/blog/text-summarization-nlp-5-best-apis/)模型，可以自动显示音频和视频流中的关键亮点和摘要。自动章节模式的工作原理是首先将音频/视频流分割成逻辑的、带有时间戳的章节，或谈话主题自然变化的点。然后，该模型为这些章节中的每一章生成一个简短的摘要。结果类似于启用自动章节时 YouTube 在视频下方显示的内容。
 
-对于一个软件，Auto Chapters 模型通过使通话记录更容易消化和处理来加快质量保证(QA)。
+对于一个软件，Auto Chapters 模型通过使通话记录更容易消化和处理来加快质量保证（QA）。
 
-Webb 解释说:“ **Auto Chapters 对希望快速、智能地对录音电话进行质量 QA** 的客户特别有帮助。”
+Webb 解释说：“**Auto Chapters 对希望快速、智能地对录音电话进行质量 QA** 的客户特别有帮助。”
 
 ![](img/f6612a7c71acff52fd336f67c422a8de.png)
 
@@ -89,9 +90,9 @@ Webb 解释说:“ **Auto Chapters 对希望快速、智能地对录音电话进
 
 Aloware 对精确的转录和人工智能功能感到兴奋，它现在可以为客户提供 AssemblyAI 最先进的人工智能模型。
 
-此外，与 AssemblyAI 的合作进展顺利，Webb 说:“持续的支持一直很强，AssemblyAI 继续像真正的合作伙伴一样行事，而不仅仅是供应商。”
+此外，与 AssemblyAI 的合作进展顺利，Webb 说：“持续的支持一直很强，AssemblyAI 继续像真正的合作伙伴一样行事，而不仅仅是供应商。”
 
-Aloware 的结果同样令人印象深刻。“AssemblyAI 是我们开发并提供给客户的第一个真正的机器学习功能，”Webb 解释道。“它为我们的客户节省了接听长时间电话的时间。此外，该工具为电话回访打开了一个新的世界，提供了不可预见的洞察力和绩效跟踪。他继续说道:“客户不断告诉我,**这是 Aloware 有史以来最酷的产品之一。**
+Aloware 的结果同样令人印象深刻。“AssemblyAI 是我们开发并提供给客户的第一个真正的机器学习功能，”Webb 解释道。“它为我们的客户节省了接听长时间电话的时间。此外，该工具为电话回访打开了一个新的世界，提供了不可预见的洞察力和绩效跟踪。他继续说道：“客户不断告诉我，**这是 Aloware 有史以来最酷的产品之一。**”
 
 AssemblyAI 的人工智能模型也帮助 Aloware 通过其新的自动呼叫 QA 功能赢得了更多客户。
 

@@ -1,18 +1,9 @@
-<!--yml
-
-category: 未分类
-
-date: 2024-07-01 18:18:18
-
--->
 
 # 我讨厌补丁：开源开发者的自白 : ezyang's 博客
 
 > 来源：[`blog.ezyang.com/2010/05/i-hate-patches-confessions-of-an-open-source-developer/`](http://blog.ezyang.com/2010/05/i-hate-patches-confessions-of-an-open-source-developer/)
 
-## 我讨厌补丁：
-
-开源开发者的自白
+## 我讨厌补丁：开源开发者的自白
 
 众所周知，如果你*真的*希望将一个变更提交到开源项目中，你需要在 bug 报告中附上一个补丁。当然，你可能会抱怨*普通*用户没有任何编程经验，希望他们学习某些复杂的系统然后弄清楚如何做出他们寻求的变更是*不合理*的，但你只是不属于那些修复自己该死的软件并回馈他们使用的项目的黑客爱好者秘密社会。
 

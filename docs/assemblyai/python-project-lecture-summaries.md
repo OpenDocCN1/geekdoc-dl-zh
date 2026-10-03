@@ -1,3 +1,4 @@
+
 # 如何构建一个总结你的讲座的 Python 项目
 
 > 原文：<https://www.assemblyai.com/blog/python-project-lecture-summaries/>
@@ -10,7 +11,7 @@
 
 在本教程中，我们在应用程序中结合了这两个功能，这样我们就可以轻松地跳到视频中的重要部分并通读摘要。
 
-看这里:
+看这里：
 
 [https://www.youtube.com/embed/85KhuRqWkDI?feature=oembed](https://www.youtube.com/embed/85KhuRqWkDI?feature=oembed)
 

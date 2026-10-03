@@ -1,3 +1,5 @@
+
+
 # 基于 Keras 和深度学习的图像分类
 
 > 原文：<https://pyimagesearch.com/2017/12/11/image-classification-with-keras-and-deep-learning/>
@@ -22,7 +24,7 @@
 
 我不想错过装饰庆典。
 
-在接下来的几个小时里，我父亲耐心地帮我解开打结的圣诞彩灯，把它们摆好，然后看着我随意地把彩灯扔向灌木丛和树木(比我的体型大很多倍)，毁掉了他孜孜不倦地设计的任何有条不紊、计划周密的装饰蓝图。
+在接下来的几个小时里，我父亲耐心地帮我解开打结的圣诞彩灯，把它们摆好，然后看着我随意地把彩灯扔向灌木丛和树木(比我的体型大很多倍)，毁掉了他孜孜不倦地设计的任何有条不紊、周密计划的装饰蓝图。
 
 我说完后，他骄傲地笑了。他不需要任何言语。他的微笑表明我的装修是他见过的最好的。
 
@@ -114,7 +116,6 @@ class LeNet:
 		# if we are using "channels first", update the input shape
 		if K.image_data_format() == "channels_first":
 			inputShape = (depth, height, width)
-
 ```
 
 **第 2-8 行**处理导入我们需要的 Python 包。`Conv2D`类负责执行卷积。我们可以使用`MaxPooling2D`类进行最大池操作。顾名思义，`Activation`类应用了一个特定的激活函数。当我们准备好将`Flatten`我们的网络拓扑变成完全连通的时候，`Dense`层我们可以使用各自的类名。
@@ -143,7 +144,6 @@ class LeNet:
 			input_shape=inputShape))
 		model.add(Activation("relu"))
 		model.add(MaxPooling2D(pool_size=(2, 2), strides=(2, 2)))
-
 ```
 
 **第 21-25 行**创建了我们的第一组`CONV => RELU => POOL`图层。
@@ -159,7 +159,6 @@ class LeNet:
 		model.add(Conv2D(50, (5, 5), padding="same"))
 		model.add(Activation("relu"))
 		model.add(MaxPooling2D(pool_size=(2, 2), strides=(2, 2)))
-
 ```
 
 这次我们学习的是 *50 个卷积滤波器*，而不是之前层集中的 *20 个卷积滤波器*。我们在网络架构中经常会看到学习到的`CONV`过滤器数量 ***增加******更深*** 。
@@ -178,7 +177,6 @@ class LeNet:
 
 		# return the constructed network architecture
 		return model
-
 ```
 
 在第 33 行的**上，我们将前面`MaxPooling2D`层的输出展平成一个矢量。该操作允许我们应用我们的密集/全连接层。**
@@ -195,7 +193,7 @@ class LeNet:
 
 让我们开始使用深度学习、Keras 和 Python 来训练我们的图像分类器。
 
-***注:**务必向下滚动到**“下载”**部分，抓取代码+训练图像。这将使您能够跟随帖子，然后使用我们为您整理的数据集来训练您的图像分类器。* 
+***注:**务必向下滚动到**“下载”**部分，抓取代码+训练图像。这将使您能够跟随帖子，然后使用我们为您整理的数据集来训练您的图像分类器。*
 
 打开一个新文件，将其命名为`train_network.py`，并插入以下代码(或者简单地跟随代码下载):
 
@@ -218,7 +216,6 @@ import argparse
 import random
 import cv2
 import os
-
 ```
 
 在**第 2-18 行**，我们导入所需的包。这些软件包使我们能够:
@@ -242,7 +239,6 @@ ap.add_argument("-m", "--model", required=True,
 ap.add_argument("-p", "--plot", type=str, default="plot.png",
   help="path to output loss/accuracy plot")
 args = vars(ap.parse_args())
-
 ```
 
 这里我们有两个必需的命令行参数，`--dataset`和`--model`，以及一个到我们的准确度/损失图表的可选路径，`--plot`。
@@ -267,16 +263,20 @@ labels = []
 imagePaths = sorted(list(paths.list_images(args["dataset"])))
 random.seed(42)
 random.shuffle(imagePaths)
-
 ```
+
+
+
+
+# 训练深度学习图像分类器
 
 在第 32-34 行上，我们定义了训练时期的数量、初始学习率和批量大小。
 
-然后我们初始化数据和标签列表(**第 38 行和第 39 行**)。这些列表将负责存储我们从磁盘加载的图像以及它们各自的类标签。
+然后我们初始化数据和标签列表（**第 38 行和第 39 行**）。这些列表将负责存储我们从磁盘加载的图像以及它们各自的类标签。
 
-从那里我们获取输入图像的路径，然后对它们进行洗牌(**第 42-44 行**)。
+从那里我们获取输入图像的路径，然后对它们进行洗牌（**第 42-44 行**）。
 
-现在让我们对图像进行预处理:
+现在让我们对图像进行预处理：
 
 ```py
 # loop over the input images
@@ -292,12 +292,11 @@ for imagePath in imagePaths:
 	label = imagePath.split(os.path.sep)[-2]
 	label = 1 if label == "santa" else 0
 	labels.append(label)
-
 ```
 
-这个循环简单地将每个图像加载并调整大小为固定的 *28×28* 像素(LeNet 所需的空间尺寸)，并将图像数组附加到`data`列表中(**第 49-52 行**)，然后从第 56-58 行**的`imagePath`中提取类`label`。**
+这个循环简单地将每个图像加载并调整大小为固定的 *28×28* 像素（LeNet 所需的空间尺寸），并将图像数组附加到`data`列表中（**第 49-52 行**），然后从第 56-58 行的`imagePath`中提取类`label`。
 
-我们能够执行此类标签提取，因为我们的数据集目录结构是按以下方式组织的:
+我们能够执行此类标签提取，因为我们的数据集目录结构是按以下方式组织的：
 
 ```py
 |--- images
@@ -320,16 +319,15 @@ for imagePath in imagePaths:
 |    |    |    |--- lenet.py
 |--- test_network.py
 |--- train_network.py
-
 ```
 
-因此，`imagePath`的一个例子是:
+因此，`imagePath`的一个例子是：
 
 ```py
 images/santa/00000384.jpg
 ```
 
-从`imagePath`中提取`label`后，结果是:
+从`imagePath`中提取`label`后，结果是：
 
 ```py
 santa
@@ -337,7 +335,7 @@ santa
 
 我更喜欢以这种方式组织深度学习图像数据集，因为它允许我们有效地组织我们的数据集并解析出类别标签，而不必使用单独的索引/查找文件。
 
-接下来，我们将缩放图像并创建训练和测试分割:
+接下来，我们将缩放图像并创建训练和测试分割：
 
 ```py
 # scale the raw pixel intensities to the range [0, 1]
@@ -352,28 +350,26 @@ labels = np.array(labels)
 # convert the labels from integers to vectors
 trainY = to_categorical(trainY, num_classes=2)
 testY = to_categorical(testY, num_classes=2)
-
 ```
 
-在**行 61** 上，我们通过将数据点从*【0，255】*(图像的最小和最大 RGB 值)缩放到范围*【0，1】*来进一步预处理我们的输入数据。
+在**行 61** 上，我们通过将数据点从*【0，255】*（图像的最小和最大 RGB 值）缩放到范围*【0，1】*来进一步预处理我们的输入数据。
 
-然后，我们使用 75%的图像进行训练，25%的图像进行测试，对数据进行训练/测试分割(**行 66 和 67** )。这是这种数据量的典型拆分。
+然后，我们使用 75%的图像进行训练，25%的图像进行测试，对数据进行训练/测试分割（**行 66 和 67**）。这是这种数据量的典型拆分。
 
 我们还使用一键编码将标签转换成矢量——这是在第 70 行和第 71 行处理的。
 
-随后，我们将执行一些数据扩充，使我们能够通过使用以下参数随机变换输入图像来生成“附加”训练数据:
+随后，我们将执行一些数据扩充，使我们能够通过使用以下参数随机变换输入图像来生成“附加”训练数据：
 
 ```py
 # construct the image generator for data augmentation
 aug = ImageDataGenerator(rotation_range=30, width_shift_range=0.1,
 	height_shift_range=0.1, shear_range=0.2, zoom_range=0.2,
 	horizontal_flip=True, fill_mode="nearest")
-
 ```
 
-数据增强在我的新书《用 Python 进行计算机视觉的深度学习[](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)*的实践者包中有深入的介绍。*
+数据增强在我的新书《用 Python 进行计算机视觉的深度学习》的实践者包中有深入的介绍。
 
- *实际上，第 74-76 行创建了一个图像生成器对象，它对我们的图像数据集执行随机旋转、移动、翻转、裁剪和剪切。这使得我们可以使用更小的数据集，但仍然可以获得高质量的结果。
+实际上，第 74-76 行创建了一个图像生成器对象，它对我们的图像数据集执行随机旋转、移动、翻转、裁剪和剪切。这使得我们可以使用更小的数据集，但仍然可以获得高质量的结果。
 
 让我们继续使用深度学习和 Keras 来训练我们的图像分类器。
 
@@ -394,24 +390,23 @@ H = model.fit(x=aug.flow(trainX, trainY, batch_size=BS),
 # save the model to disk
 print("[INFO] serializing network...")
 model.save(args["model"], save_format="h5")
-
 ```
 
-我们选择在这个项目中使用 LeNet 有两个原因:
+我们选择在这个项目中使用 LeNet 有两个原因：
 
-1.  LeNet 是一个小型的卷积神经网络，初学者很容易理解
-2.  我们可以很容易地在我们的圣诞老人/非圣诞老人数据集上训练 LeNet，而不必使用 GPU
-3.  如果你想更深入地研究深度学习(包括 ResNet、GoogLeNet、SqueezeNet 等)请看看我的书， *[用 Python 进行计算机视觉的深度学习](https://pyimagesearch.com/deep-learning-computer-vision-python-book/)。*
+1. LeNet 是一个小型的卷积神经网络，初学者很容易理解
+2. 我们可以很容易地在我们的圣诞老人/非圣诞老人数据集上训练 LeNet，而不必使用 GPU
+3. 如果你想更深入地研究深度学习（包括 ResNet、GoogLeNet、SqueezeNet 等），请看看我的书，*用 Python 进行计算机视觉的深度学习*。
 
-我们在第 80-83 行的**上构建 LeNet 模型和`Adam`优化器。由于这是一个两类分类问题，我们将使用二进制交叉熵作为我们的损失函数。如果您使用 *> 2* 类进行分类，请确保将`loss`替换为`categorical_crossentropy`。**
+我们在第 80-83 行构建 LeNet 模型和`Adam`优化器。由于这是一个两类分类问题，我们将使用二进制交叉熵作为我们的损失函数。如果您使用 *> 2* 类进行分类，请确保将`loss`替换为`categorical_crossentropy`。
 
 训练我们的网络在**行 87-89** 开始，在那里我们调用`model.fit`，提供我们的数据增强对象、训练/测试数据以及我们希望训练的时期数。
 
-***2020-05-13 更新:**以前，TensorFlow/Keras 需要使用一种叫做`fit_generator`的方法来完成数据扩充。现在，`fit`方法也可以处理数据扩充，使代码更加一致。请务必查看我关于 [fit 和 fit 生成器](https://pyimagesearch.com/2018/12/24/how-to-use-keras-fit-and-fit_generator-a-hands-on-tutorial/)以及[数据扩充](https://pyimagesearch.com/2019/07/08/keras-imagedatagenerator-and-data-augmentation/)的文章。*
+***2020-05-13 更新：*** 以前，TensorFlow/Keras 需要使用一种叫做`fit_generator`的方法来完成数据扩充。现在，`fit`方法也可以处理数据扩充，使代码更加一致。请务必查看我关于 [fit 和 fit 生成器](https://pyimagesearch.com/2018/12/24/how-to-use-keras-fit-and-fit_generator-a-hands-on-tutorial/)以及[数据扩充](https://pyimagesearch.com/2019/07/08/keras-imagedatagenerator-and-data-augmentation/)的文章。
 
 **第 93 行**处理将模型序列化到磁盘，这样我们稍后就可以使用我们的图像分类*而不需要*重新训练它。
 
-最后，让我们绘制结果，看看我们的深度学习图像分类器的表现如何:
+最后，让我们绘制结果，看看我们的深度学习图像分类器的表现如何：
 
 ```py
 # plot the training loss and accuracy
@@ -427,14 +422,13 @@ plt.xlabel("Epoch #")
 plt.ylabel("Loss/Accuracy")
 plt.legend(loc="lower left")
 plt.savefig(args["plot"])
-
 ```
 
-***2020-05-13 更新:**为了使该绘图片段与 TensorFlow 2+兼容，更新了`H.history`字典键，以完全拼出“精度”而没有“acc”(即`H.history["val_accuracy"]`和`H.history["accuracy"]`)。“val”没有拼成“validation”，这有点令人困惑；我们必须学会热爱 API 并与之共存，并永远记住这是一项正在进行的工作，世界各地的许多开发人员都为此做出了贡献。*
+***2020-05-13 更新：*** 为了使该绘图片段与 TensorFlow 2+ 兼容，更新了`H.history`字典键，以完全拼出“精度”而没有“acc”（即`H.history["val_accuracy"]`和`H.history["accuracy"]`）。“val”没有拼成“validation”，这有点令人困惑；我们必须学会热爱 API 并与之共存，并永远记住这是一项正在进行的工作，世界各地的许多开发人员都为此做出了贡献。
 
 使用 matplotlib，我们构建我们的绘图，并使用包含路径+文件名的`--plot`命令行参数将绘图保存到磁盘。
 
-为了训练*非圣诞老人*网络(在使用本博文的 ***【下载】*** 部分下载代码+图片之后)，打开一个终端并执行以下命令:
+为了训练*非圣诞老人*网络（在使用本博文的 ***【下载】*** 部分下载代码+图片之后），打开一个终端并执行以下命令：
 
 ```py
 $ python train_network.py --dataset images --model santa_not_santa.model
@@ -460,13 +454,13 @@ Epoch 25/25
 [INFO] serializing network...
 ```
 
-如您所见，网络训练了 25 个时期，我们实现了高精度( ***95.24%*** 测试精度)和跟随训练损耗的低损耗，如下面的图中所示:
+如您所见，网络训练了 25 个时期，我们实现了高精度（***95.24%*** 测试精度）和跟随训练损耗的低损耗，如下面的图中所示：
 
-### 评估我们的卷积神经网络图像分类器
+## 评估我们的卷积神经网络图像分类器
 
 下一步是在示例图像上评估我们的*非圣诞老人*模型*非*部分的训练/测试分割。
 
-打开一个新文件，命名为`test_network.py`，让我们开始吧:
+打开一个新文件，命名为`test_network.py`，让我们开始吧：
 
 ```py
 # import the necessary packages
@@ -476,12 +470,11 @@ import numpy as np
 import argparse
 import imutils
 import cv2
-
 ```
 
-在**2-7 行**，我们导入我们需要的包。请特别注意`load_model`方法——该函数将使我们能够从磁盘加载我们的序列化卷积神经网络(即，我们刚刚在上一节中训练的网络)。
+在**2-7 行**，我们导入我们需要的包。请特别注意`load_model`方法——该函数将使我们能够从磁盘加载我们的序列化卷积神经网络（即，我们刚刚在上一节中训练的网络）。
 
-接下来，我们将解析我们的命令行参数:
+接下来，我们将解析我们的命令行参数：
 
 ```py
 # construct the argument parser and parse the arguments
@@ -491,12 +484,11 @@ ap.add_argument("-m", "--model", required=True,
 ap.add_argument("-i", "--image", required=True,
 	help="path to input image")
 args = vars(ap.parse_args())
-
 ```
 
-我们需要两个命令行参数:我们的`--model`和一个输入`--image`(即我们要分类的图像)。
+我们需要两个命令行参数：我们的`--model`和一个输入`--image`（即我们要分类的图像）。
 
-从那里，我们将加载图像并对其进行预处理:
+从那里，我们将加载图像并对其进行预处理：
 
 ```py
 # load the image
@@ -508,18 +500,17 @@ image = cv2.resize(image, (28, 28))
 image = image.astype("float") / 255.0
 image = img_to_array(image)
 image = np.expand_dims(image, axis=0)
-
 ```
 
 我们加载`image`并在**的第 18 行和第 19 行**上复制它。该副本允许我们稍后回忆原始图像，并在其上贴上我们的标签。
 
-**第 22-25 行**处理将我们的图像缩放到范围*【0，1】*，将其转换为一个数组，并添加一个额外的维度(**第 22-25 行**)。
+**第 22-25 行**处理将我们的图像缩放到范围*【0，1】*，将其转换为一个数组，并添加一个额外的维度（**第 22-25 行**）。
 
-正如我在我的书《用 Python 进行计算机视觉的 [*深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) 中解释的那样，我们用 CNN 分批*训练/分类图像。假设通道最后排序，通过`np.expand_dims`向数组添加额外的维度允许我们的图像具有形状`(1, width, height, 3)`。*
+正如我在我的书《用 Python 进行计算机视觉的*深度学习*》中解释的那样，我们用 CNN 分批*训练/分类图像。假设通道最后排序，通过`np.expand_dims`向数组添加额外的维度允许我们的图像具有形状`(1, width, height, 3)`。
 
- *如果我们忘记添加维度，当我们调用下面的`model.predict`时会导致错误。
+如果我们忘记添加维度，当我们调用下面的`model.predict`时会导致错误。
 
-从那里，我们将加载*而非圣诞老人*图像分类器模型，并进行预测:
+从那里，我们将加载*而非圣诞老人*图像分类器模型，并进行预测：
 
 ```py
 # load the trained convolutional neural network
@@ -528,14 +519,15 @@ model = load_model(args["model"])
 
 # classify the input image
 (notSanta, santa) = model.predict(image)[0]
-
 ```
 
 这个代码块非常简单明了，但是因为这是执行这个脚本的地方，所以让我们花一点时间来理解一下在这个引擎盖下发生了什么。
 
+
+
 我们在**第 29 行**加载*非圣诞老人*模型，然后在**第 32 行**进行预测。
 
-最后，我们将使用我们的预测在`orig`图像副本上绘图，并将其显示到屏幕上:
+最后，我们将使用我们的预测在`orig`图像副本上绘图，并将其显示到屏幕上：
 
 ```py
 # build the label
@@ -551,28 +543,26 @@ cv2.putText(output, label, (10, 25),  cv2.FONT_HERSHEY_SIMPLEX,
 # show the output image
 cv2.imshow("Output", output)
 cv2.waitKey(0)
-
 ```
 
-我们在第 35 行的**处建立标签(要么是“圣诞老人”，要么不是圣诞老人)，然后在第 36** 行的**处选择相应的概率值。**
+我们在第 35 行建立标签（要么是“圣诞老人”，要么不是圣诞老人），然后在第 36 行选择相应的概率值。
 
-在第 37**行**上使用了`label`和`proba`来构建标签文本以显示在图像上，如下图左上角所示。
+在第 37 行上使用了`label`和`proba`来构建标签文本以显示在图像上，如下图左上角所示。
 
-我们将图像调整到标准宽度，以确保它们适合我们的屏幕，然后将标签文本放在图像上(**第 40-42 行**)。
+我们将图像调整到标准宽度，以确保它们适合我们的屏幕，然后将标签文本放在图像上（**第 40-42 行**）。
 
-最后，在**行 45** 上，我们显示输出图像，直到一个键被按下(**行 46** )。
+最后，在**行 45** 上，我们显示输出图像，直到一个键被按下（**行 46**）。
 
-让我们试试我们的*不是圣诞老人*深度学习网络:
+让我们试试我们的*不是圣诞老人*深度学习网络：
 
 ```py
 $ python test_network.py --model santa_not_santa.model \
 	--image examples/santa_01.png
-
 ```
 
 天哪！我们的软件认为这是好的老圣尼克，所以它真的必须是他！
 
-让我们尝试另一个图像:
+让我们尝试另一个图像：
 
 ```py
 $ python test_network.py --model santa_not_santa.model \
@@ -581,18 +571,18 @@ $ python test_network.py --model santa_not_santa.model \
 
 圣诞老人被“不是圣诞老人”检测器正确地检测出来，看起来他很高兴能送来一些玩具！
 
-现在，让我们对*不包含*圣诞老人的图像执行图像分类:
+现在，让我们对*不包含*圣诞老人的图像执行图像分类：
 
 ```py
 $ python test_network.py --model santa_not_santa.model \
 	--image examples/manhattan.png
 ```
 
-***2020-06-03 更新:**曼哈顿地平线的图片不再包含在**“下载”中**更新这篇博文以支持 TensorFlow 2+导致了这张图片的错误分类。这个图保留在帖子中是为了遗留的演示目的，要知道你不会在* ***“下载”中找到它***
+**2020-06-03 更新：**曼哈顿地平线的图片不再包含在“下载”中。更新这篇博文以支持 TensorFlow 2+ 导致了这张图片的错误分类。这个图保留在帖子中是为了遗留的演示目的，要知道你不会在“下载”中找到它。
 
-看起来外面太亮了，圣诞老人不可能飞过天空，在世界的这个地方(纽约市)送礼物——此时夜幕已经降临，他一定还在欧洲。
+看起来外面太亮了，圣诞老人不可能飞过天空，在世界的这个地方（纽约市）送礼物——此时夜幕已经降临，他一定还在欧洲。
 
-说到夜晚和平安夜，这里有一张寒冷夜空的图片:
+说到夜晚和平安夜，这里有一张寒冷夜空的图片：
 
 ```py
 $ python test_network.py --model santa_not_santa.model \
@@ -609,32 +599,32 @@ $ python test_network.py --model santa_not_santa.model \
 
 我们的图像分类器有许多限制。
 
-第一个是 *28×28* 像素图像相当小(LeNet 架构最初是为了识别手写数字，而不是照片中的物体)。
+第一个是 *28×28* 像素图像相当小（LeNet 架构最初是为了识别手写数字，而不是照片中的物体）。
 
-对于一些示例图像(其中圣诞老人已经很小了)，将输入图像的尺寸缩小到 *28×28* 像素有效地将圣诞老人缩小到只有 2-3 像素大小的微小红/白斑点。
+对于一些示例图像（其中圣诞老人已经很小了），将输入图像的尺寸缩小到 *28×28* 像素有效地将圣诞老人缩小到只有 2-3 像素大小的微小红/白斑点。
 
-在这些类型的情况下，我们的 LeNet 模型可能只是预测何时在我们的输入图像中有大量的红色和白色集中在一起(也可能是绿色，因为红色、绿色和白色是圣诞节的颜色)。
+在这些类型的情况下，我们的 LeNet 模型可能只是预测何时在我们的输入图像中有大量的红色和白色集中在一起（也可能是绿色，因为红色、绿色和白色是圣诞节的颜色）。
 
 最先进的卷积神经网络通常接受最大维度为 200-300 像素的图像——这些更大的图像将帮助我们建立一个更强大的 Not Santa 分类器。然而，使用更大分辨率的图像还需要我们利用更深层次的网络架构，这反过来意味着我们需要收集额外的训练数据，并利用计算成本更高的训练过程。
 
 这当然是可能的，但也超出了这篇博文的范围。
 
-因此，如果你想改进我们的*而不是圣诞老人*应用程序，我建议你:
+因此，如果你想改进我们的*而不是圣诞老人*应用程序，我建议你：
 
-1.  收集额外的培训数据(理想情况下，5，000 多个“圣诞老人”图像示例)。
-2.  在训练中使用更高分辨率的图像。我想象 64×64 像素会产生更高的精度。 *128×128* 像素可能是理想的(尽管我没有试过)。
-3.  在培训中使用更深层次的网络架构。
-4.  通读我的书， [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) ，我在其中更详细地讨论了在你自己的定制数据集上训练卷积神经网络。
+1. 收集额外的培训数据（理想情况下，5，000 多个“圣诞老人”图像示例）。
+2. 在训练中使用更高分辨率的图像。我想象 64×64 像素会产生更高的精度。 *128×128* 像素可能是理想的（尽管我没有试过）。
+3. 在培训中使用更深层次的网络架构。
+4. 通读我的书， [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) ，我在其中更详细地讨论了在你自己的定制数据集上训练卷积神经网络。
 
-尽管有这些限制，我还是对*而不是圣诞老人*应用的表现感到非常惊讶(我将在下周讨论)。我原以为会有相当数量的误报，但考虑到网络如此之小，它却异常强大。
+尽管有这些限制，我还是对*而不是圣诞老人*应用的表现感到非常惊讶（我将在下周讨论）。我原以为会有相当数量的误报，但考虑到网络如此之小，它却异常强大。
 
 ## 摘要
 
 在今天的博客文章中，你学习了如何在一系列包含“圣诞老人”和“非圣诞老人”的图像上训练[开创性的 LeNet 架构](https://pyimagesearch.com/2016/08/01/lenet-convolutional-neural-network-in-python/)，我们的最终目标是构建一个类似于 HBO 的硅谷 [*非热狗*应用](https://www.engadget.com/2017/05/15/not-hotdog-app-hbo-silicon-valley/)的应用。
 
-通过跟随我们之前关于通过谷歌图像收集深度学习图像的[的帖子，我们能够收集我们的“圣诞老人”数据集(`~460`图像)。](https://pyimagesearch.com/2017/12/04/how-to-create-a-deep-learning-dataset-using-google-images/)
+通过跟随我们之前关于通过谷歌图像收集深度学习图像的[的帖子](https://pyimagesearch.com/2017/12/04/how-to-create-a-deep-learning-dataset-using-google-images/)，我们能够收集我们的“圣诞老人”数据集（`~460`图像）。
 
-“非圣诞老人”数据集是通过对 [UKBench 数据集](https://archive.org/details/ukbench)(其中没有包含圣诞老人的图像)进行采样而创建的。
+“非圣诞老人”数据集是通过对 [UKBench 数据集](https://archive.org/details/ukbench)（其中没有包含圣诞老人的图像）进行采样而创建的。
 
 然后，我们在一系列测试图像上评估了我们的网络——在每种情况下，我们的 *Not Santa* 模型都正确地对输入图像进行了分类。
 
@@ -642,20 +632,20 @@ $ python test_network.py --model santa_not_santa.model \
 
 ## 现在怎么办？
 
-现在，您已经学会了如何训练您的第一个卷积神经网络，我敢打赌，您对以下内容感兴趣:
+现在，您已经学会了如何训练您的第一个卷积神经网络，我敢打赌，您对以下内容感兴趣：
 
-*   掌握机器学习和神经网络的基础知识
-*   更详细地研究深度学习
-*   从头开始训练你自己的卷积神经网络
+* 掌握机器学习和神经网络的基础知识
+* 更详细地研究深度学习
+* 从头开始训练你自己的卷积神经网络
 
 如果是这样，你会想看看我的新书， [*用 Python 进行计算机视觉的深度学习*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) 。
 
-在这本书里，你会发现:
+在这本书里，你会发现：
 
-*   超级实用的**演练**
-*   **实践教程**(有大量代码)
-*   详细、全面的指南帮助您**从开创性的深度学习出版物中复制最先进的结果**。
+* 超级实用的**演练**
+* **实践教程**（有大量代码）
+* 详细、全面的指南帮助您**从开创性的深度学习出版物中复制最先进的结果**。
 
-**要了解更多关于我的新书(并开始你的深度学习掌握之旅)， [*只需点击这里*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) 。**
+**要了解更多关于我的新书（并开始你的深度学习掌握之旅）， [*只需点击这里*](https://pyimagesearch.com/deep-learning-computer-vision-python-book/) 。**
 
-否则，请务必在下表中输入您的电子邮件地址，以便在 PyImageSearch 上发布新的深度学习帖子时得到通知。**
+否则，请务必在下表中输入您的电子邮件地址，以便在 PyImageSearch 上发布新的深度学习帖子时得到通知。

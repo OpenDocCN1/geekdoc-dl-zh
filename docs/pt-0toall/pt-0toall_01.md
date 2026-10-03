@@ -1,9 +1,8 @@
-# 01 基础
 
 # 01 基础
 
 ```
- import numpy as np
+import numpy as np
 import matplotlib.pyplot as plt
 
 x_data = [1.0, 2.0, 3.0]
@@ -36,5 +35,5 @@ for w in np.arange(0.0, 4.1, 0.1):
 plt.plot(w_list, mse_list)
 plt.ylabel('Loss')
 plt.xlabel('w')
-plt.show() 
+plt.show()
 ```

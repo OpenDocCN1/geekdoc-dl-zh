@@ -1,28 +1,20 @@
+
 # 答案 3.3
 
 > 原文：[`boramorka.github.io/LLM-Book/en/CHAPTER-3/Answers%203.3/`](https://boramorka.github.io/LLM-Book/en/CHAPTER-3/Answers%203.3/)
 
 ## 理论
 
-1.  设置问答生成器环境包括导入所需的库、抑制非必要警告和加载 API 密钥（CircleCI、GitHub、OpenAI）。
-
-1.  数据集结构应包括问题模板和按主题、类别和事实组织的“问答库”。例如：“历史”、“技术”、“地理”以及相应的事实。
-
-1.  提示工程指导 AI 生成与所选类别相关的内 容。提示模板可以规定从库中选择主题并形成问答问题。
-
-1.  LangChain 的作用是结构化提示、选择语言模型（LLM）并为处理输出配置解析器。
-
-1.  问答生成管道是由结构化提示、模型和解析器组成的，使用 LangChain 表达式语言实现。
-
-1.  如 `evaluate_quiz_content` 这样的函数通过检查预期关键词来评估生成问答内容的相关性和正确性。
-
-1.  通过 `evaluate_request_refusal` 测试适当的拒绝处理，确保系统返回预期范围的拒绝。
-
-1.  “科学”测试检查生成的问题是否包含科学主题的指标（例如，“物理”、“化学”、“生物学”、“天文学”）。
-
-1.  Python 项目的 CircleCI 配置的基本组件包括：版本、 orbs、作业（构建/测试）、Docker 镜像、步骤（检出/测试）和工作流程。
-
-1.  为项目定制 CircleCI 配置涉及设置 Python 版本、测试命令，并添加额外步骤以准确反映实际的构建、测试和部署过程。
+1. 设置问答生成器环境包括导入所需的库、抑制非必要警告和加载 API 密钥（CircleCI、GitHub、OpenAI）。
+2. 数据集结构应包括问题模板和按主题、类别和事实组织的“问答库”。例如：“历史”、“技术”、“地理”以及相应的事实。
+3. 提示工程指导 AI 生成与所选类别相关的内容。提示模板可以规定从库中选择主题并形成问答问题。
+4. LangChain 的作用是结构化提示、选择语言模型（LLM）并为处理输出配置解析器。
+5. 问答生成管道是由结构化提示、模型和解析器组成的，使用 LangChain 表达式语言实现。
+6. 如 `evaluate_quiz_content` 这样的函数通过检查预期关键词来评估生成问答内容的相关性和正确性。
+7. 通过 `evaluate_request_refusal` 测试适当的拒绝处理，确保系统返回预期范围的拒绝。
+8. “科学”测试检查生成的问题是否包含科学主题的指标（例如，“物理”、“化学”、“生物学”、“天文学”）。
+9. Python 项目的 CircleCI 配置的基本组件包括：版本、orbs、作业（构建/测试）、Docker 镜像、步骤（检出/测试）和工作流程。
+10. 为项目定制 CircleCI 配置涉及设置 Python 版本、测试命令，并添加额外步骤以准确反映实际的构建、测试和部署过程。
 
 ## 实践
 
@@ -66,7 +58,7 @@ quiz_bank = {
 此函数根据给定的类别生成问答问题，通过引用 `quiz_bank` 中的相关主题和事实。它展示了 Python 中的字符串操作和格式化，以构建有意义的问答问题。
 
 ```py
-def  generate_quiz_questions(category):
+def generate_quiz_questions(category):
     # A list to store generated questions
     generated_questions = []
 
@@ -92,7 +84,7 @@ for question in history_questions:
 为了模拟使用 LangChain 结构化问答提示，我们可以定义一个 Python 函数，将问答列表格式化为结构化提示。这个结构化提示模仿了详细的指令和格式，这将指导 LLM 生成或处理问答内容。
 
 ```py
-def  structure_quiz_prompt(quiz_questions):
+def structure_quiz_prompt(quiz_questions):
     # Define a delimiter for separating questions
     section_delimiter = "####"
 
@@ -118,7 +110,7 @@ print(structure_quiz_prompt(quiz_questions))
 ### 任务 4：问答生成管道
 
 ```py
-def  generate_quiz_questions(category):
+def generate_quiz_questions(category):
   """
  Simulates generating quiz questions based on a category.
  """
@@ -129,7 +121,7 @@ def  generate_quiz_questions(category):
     }
     return questions.get(category, [])
 
-def  structure_quiz_prompt(quiz_questions):
+def structure_quiz_prompt(quiz_questions):
   """
  Structures a chat prompt with the provided quiz questions.
  """
@@ -139,14 +131,14 @@ def  structure_quiz_prompt(quiz_questions):
         prompt += f"{section_delimiter} Question: {question}\n"
     return prompt
 
-def  select_language_model():
+def select_language_model():
   """
  Simulates selecting a language model.
  """
     # For this example, assume the model is a constant string
     return "gpt-3.5-turbo"
 
-def  execute_language_model(prompt):
+def execute_language_model(prompt):
   """
  Simulates executing the selected language model with the given prompt.
  """
@@ -154,7 +146,7 @@ def  execute_language_model(prompt):
     # Here we simulate it by echoing the prompt with a confirmation.
     return f"The model received the following prompt: {prompt}\nModel: 'Questions created successfully.'"
 
-def  generate_quiz_pipeline(category):
+def generate_quiz_pipeline(category):
   """
  Simulates creating and executing a quiz generation pipeline using placeholders.
  """
@@ -182,7 +174,7 @@ print(generate_quiz_pipeline("Science"))
 ### 任务 5：可重用测验生成函数
 
 ```py
-def  create_structured_prompt(system_prompt_message, user_question_template="{question}"):
+def create_structured_prompt(system_prompt_message, user_question_template="{question}"):
   """
  Creates a structured prompt using a system message and a user question template.
  """
@@ -192,13 +184,13 @@ def  create_structured_prompt(system_prompt_message, user_question_template="{qu
     )
     return prompt
 
-def  select_language_model():
+def select_language_model():
   """
  Simulates selecting a language model and temperature.
  """
     return "gpt-3.5-turbo", 0
 
-def  simulate_model_response(structured_prompt):
+def simulate_model_response(structured_prompt):
   """
  Simulates generating a response from the selected language model based on the structured prompt.
  """
@@ -206,7 +198,7 @@ def  simulate_model_response(structured_prompt):
     # For simulation purposes we return a mock response
     return "A mock quiz has been generated based on the structured prompt."
 
-def  setup_output_parser(model_output):
+def setup_output_parser(model_output):
   """
  Simulates configuring an output parser for formatting the model’s response.
  """
@@ -214,7 +206,7 @@ def  setup_output_parser(model_output):
     formatted_output = f"Formatted quiz: {model_output}"
     return formatted_output
 
-def  generate_quiz_assistant_pipeline(system_prompt_message, user_question_template="{question}"):
+def generate_quiz_assistant_pipeline(system_prompt_message, user_question_template="{question}"):
     print("Creating a structured prompt with the system message and user question template...")
     structured_prompt = create_structured_prompt(system_prompt_message, user_question_template)
 
@@ -240,6 +232,8 @@ print(generate_quiz_assistant_pipeline(system_prompt_message))
 ### 任务 6：评估生成的测验内容
 
 此函数接受生成的测验内容和预期关键词列表，以确保输出与预期主题或科目相符。如果预期关键词中没有任何一个存在，它将引发断言错误，表明预期内容和生成内容之间存在不匹配。
+
+
 
 ```py
 def  evaluate_quiz_content(generated_content, expected_keywords):
@@ -276,7 +270,7 @@ evaluate_request_refusal(invalid_request, expected_response)
 
 ### 任务 8：科学测验评估测试
 
-此函数演示了在特定测试场景中使用 `evaluate_quiz_content`——检查生成的科学测验是否包含与预期科学主题相关的问题。它模拟生成测验内容，然后对其科学导向的关键词进行评估。
+此函数演示了在特定测试场景中使用`evaluate_quiz_content`——检查生成的科学测验是否包含与预期科学主题相关的问题。它模拟生成测验内容，然后对其科学导向的关键词进行评估。
 
 ```py
 def  test_science_quiz():

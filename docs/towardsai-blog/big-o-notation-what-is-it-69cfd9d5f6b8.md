@@ -1,35 +1,36 @@
-# 大 O 批注:是什么？
+
+# 大 O 批注：是什么？
 
 > 原文：<https://pub.towardsai.net/big-o-notation-what-is-it-69cfd9d5f6b8?source=collection_archive---------2----------------------->
 
-## [编程](https://towardsai.net/p/category/programming)
+## 编程
 
 ![](img/7e0d5533835e573baa2217d4af2568bc.png)
 
-Note that when evaluating the complexity of the algorithm, constants are not considered because they do not significantly affect the number of operations (when \ (n \) becomes very large). For example, if the algorithm runs in n2 order, replace n with cn to indicate that the algorithm runs in c2n2 order, and the big O notation ignores the constant c2\. For example, if the execution time of an algorithm is O (n) when measured by the number of digits n of the input number x, then when measured as a function of the input number, its execution time is O (log x). x because n = O ( log x).
+注意，在评估算法的复杂度时，常数不被考虑，因为它们不会显著影响操作次数（当`n`变得非常大时）。例如，如果算法以`n2`阶运行，将`n`替换为`cn`表示算法以`c2n2`阶运行，而大 O 表示法忽略常数`c2`。例如，如果算法的执行时间以输入数字`x`的位数`n`来衡量是`O(n)`，那么以输入数字本身作为函数来衡量时，其执行时间是`O(log x)`，因为`n = O(log x)`。
 
-Or (1) means that the algorithm needs constant time to execute regardless of the size of the input. O (1) describes an algorithm that will always be executed at the same time (or space) regardless of the size of the input data set. Big-O notation can express the best, worst, and average execution time of an algorithm. Big-O notation is the language we use to talk about the time required for an algorithm to execute (time complexity) or how much memory the algorithm uses (space complexity).
+`O(1)`表示算法需要恒定时间执行，无论输入大小如何。`O(1)`描述的是无论输入数据集大小如何，算法总是以相同时间（或空间）执行的算法。大 O 表示法可以表达算法的最佳、最差和平均执行时间。大 O 表示法是我们用来讨论算法执行所需时间（时间复杂度）或算法使用多少内存（空间复杂度）的语言。
 
-In computation, big O notation is used to classify algorithms based on how their execution time or space requirements grow as the size of the input increases. Big O notation is a mathematical notation used to classify algorithms based on how their execution time or space requirements grow as the size of the input increases. Big O notation is also used to denote the complexity of space, which works the same way: how much space the algorithm uses as n increases the relationship between increasing the input size and increasing the required space.
+在计算中，大 O 表示法用于根据算法的执行时间或空间需求随输入规模增长的方式对算法进行分类。大 O 表示法是一种数学表示法，用于根据算法的执行时间或空间需求随输入规模增长的方式对算法进行分类。大 O 表示法也用于表示空间复杂度，其工作方式相同：随着`n`的增加，算法使用的空间如何变化，即输入规模增加与所需空间增加之间的关系。
 
-Since Big-O notation tells you the complexity of an algorithm in terms of the size of its input, it is important to understand Big-O if you want to know how the algorithms will scale. Knowledge of Big O is an essential tool when working with algorithms that must operate at a large scale, allowing you to make the right choices and recognize trade-offs when working with different datasets. Big-O Nation offers you a quick and easy way to communicate how performing an algorithm is. A big-O notation will allow you to measure different algorithms based on the number of steps required to complete and compare the performance of the algorithms objectively.
+由于大 O 表示法以输入规模来告诉你算法的复杂度，如果你想了解算法如何扩展，理解大 O 至关重要。在处理必须大规模运行的算法时，大 O 知识是必不可少的工具，它使你在处理不同数据集时能够做出正确的选择并识别权衡。大 O 表示法为你提供了一种快速简便的方式来沟通算法的执行性能。大 O 表示法允许你根据完成所需的步骤数来衡量不同算法，并客观地比较算法的性能。
 
-The diagram below shows the Big-O complexities mentioned above and the number of items in the input depending on the number of operations. The complexity is directly related to the size of the input data: the algorithm takes an extra step for each additional data item. These algorithms greatly affect the performance of each additional input element.
+下图显示了上述大 O 复杂度以及根据操作次数变化的输入项数量。复杂度与输入数据的大小直接相关：每增加一个数据项，算法就多执行一步。这些算法对每个额外输入元素的性能影响很大。
 
-An algorithm with quadratic time complexity has poor scalability: if you increase the size of the input by 10 times, the time increases by 100 times. In fact, the time complexity of Th (n log n) is very close to linear: It takes about twice as long to solve a problem of twice the size. Instead, we can think of time as the number of operations or steps required to solve a problem of dimension n. In other words, Big-O notation is a way to keep track of how quickly the execution time grows relative to the size of the input. Thus, we can say that the execution time grows “by an order of the size of the input” (O (n)) or by “the order of the square of the size of the input” (O (n2)).
+具有二次时间复杂度的算法扩展性较差：如果将输入规模增加 10 倍，时间将增加 100 倍。事实上，`O(n log n)`的时间复杂度非常接近线性：解决两倍规模的问题大约需要两倍的时间。相反，我们可以将时间视为解决规模为`n`的问题所需的操作或步骤数。换句话说，大 O 表示法是一种跟踪执行时间相对于输入规模增长快慢的方式。因此，我们可以说执行时间“按输入规模的阶”增长（`O(n)`）或“按输入规模平方的阶”增长（`O(n2)`）。
 
-For big O parsing, we worry more about things growing faster as the input grows because everything else is quickly dwarfed when n gets very large. For any algorithm, Big-O analysis should be simple if we correctly define operations that depend on n — the size of the input data. In general, we have mainly used it to measure and compare the theoretical run-time complexities of algorithms for worst-case performance analysis.
+对于大 O 分析，我们更担心随着输入增长而增长更快的部分，因为当`n`变得非常大时，其他一切很快都相形见绌。对于任何算法，如果我们正确定义依赖于`n`（输入数据的大小）的操作，大 O 分析应该很简单。总的来说，我们主要用它来衡量和比较算法在最坏情况性能分析中的理论运行时间复杂度。
 
-This is often referred to as “constant time”. If you can create an algorithm to solve the problem in O (1), you are probably on your way. Some algorithms, such as basket sort, have a spatial complexity of O (n) but can reduce the time complexity to O (1). For example, selection sort has a spatial complexity of O (1) because it only stores the minimum value and its index for comparison, the maximum used space does not increase with the size of the input.
+这通常被称为“常数时间”。如果你能创建一个算法在`O(1)`内解决问题，你可能已经走在正确的路上了。一些算法，如桶排序，具有`O(n)`的空间复杂度，但可以将时间复杂度降低到`O(1)`。例如，选择排序的空间复杂度为`O(1)`，因为它只存储最小值及其索引用于比较，最大使用的空间不会随输入规模增加而增加。
 
-For example, the time complexity for an optional sort can be determined by the function f (n) = n2 / 2-n / 2, as discussed in the previous section. We can simplify the equation by eliminating the constants and all non-dominant terms. When you are calculating the great complexity of something, you are simply eliminating the constants.
+例如，选择排序的时间复杂度可以通过函数`f(n) = n2 / 2 - n / 2`来确定，如前一节所讨论的。我们可以通过消除常数和所有非主导项来简化方程。当你计算某事物的大 O 复杂度时，你只是在消除常数。
 
-Generally speaking, the constant value of 1 is rather negligible next to the value of the variable n. Then we just shorten the above expression to O (n) and there we have the Big-O print_values ​​runtime. Unlike O (N), which requires an extra step for each data item, O (log N) means that the algorithm takes an extra step every time the data is doubled.
+一般来说，常数`1`与变量`n`的值相比是相当微不足道的。然后我们只需将上述表达式简化为`O(n)`，就得到了`print_values`运行时的大 O 表示法。与`O(N)`（每个数据项需要额外一步）不同，`O(log N)`意味着算法每将数据加倍一次就多执行一步。
 
-This quick snapshot shows how the performance of the first algorithm relates to the value of n. The larger the number, the more steps the algorithm will have to perform. Generally, when you are interested in Big-O algorithm notation, you are more interested in overall performance rather than accurate step counts analysis. To simplify the notation, we can only indicate the efficiency value.
+这个快速快照显示了第一个算法的性能与`n`值的关系。数字越大，算法需要执行的步骤就越多。通常，当你对大 O 算法表示法感兴趣时，你更关心整体性能而不是精确的步骤计数分析。为了简化表示法，我们可以只指出效率值。
 
-This record will allow you to measure the growth rate of your algorithm in relation to the input data. It describes the worst case for the performance of your code. Below is a cheat sheet on the temporal and spatial complexity of typical algorithms.
+这种记录将允许你衡量算法相对于输入数据的增长率。它描述了代码性能的最坏情况。下面是一个关于典型算法时间和空间复杂度的速查表。
 
-As you study algorithms, a number of very common order-of-magnitude functions will continually appear. If we are doing something very complex, like with a recursive function or a divide and conquer algorithm, you can use the main theorem (usually works) or, in ridiculous cases, the Acra-Bazzi theorem (almost always works) look for the execution time of your algorithm on Wikipedia. You can speed up some algorithms significantly by using caching, making them ignore the cache, avoiding bottlenecks, working from RAM instead of disk, using parallelization, or doing work ahead of time — these methods are often growth order independent. Big O notation, although you will often see the number of cores in big O notation for parallel algorithms. As a software engineer, you will find that most of the discussion on Big-O focuses on the “upper bound” on the execution time of an algorithm, which is often referred to as the worst case.
+当你学习算法时，一些非常常见的数量级函数会不断出现。如果我们正在处理非常复杂的事情，比如递归函数或分治算法，你可以使用主定理（通常有效），或者在荒谬的情况下，使用 Akra-Bazzi 定理（几乎总是有效）在维基百科上查找算法的执行时间。你可以通过使用缓存、忽略缓存、避免瓶颈、从 RAM 而不是磁盘工作、使用并行化或提前完成工作来显著加快某些算法——这些方法通常与增长阶无关。大 O 表示法，尽管在并行算法中你经常会看到核心数出现在大 O 表示法中。作为一名软件工程师，你会发现关于大 O 的大多数讨论都集中在算法执行时间的“上界”上，这通常被称为最坏情况。
 
-Big O specifically describes the worst-case scenario and can be used to describe the required runtime or space used (for example, Big O can also be used to describe the error term in approximating a mathematical function. Big-O notation (also called “asymptotic” growth “) is how the functions “look” when you ignore constant factors and things close to the origin. The letter “n” here represents the size of the input, and the function “g (n) = n2” inside “O ()” gives us an idea about how complex the algorithm is given the size of the input data.
+大 O 专门描述最坏情况，可用于描述所需的运行时间或使用的空间（例如，大 O 也可用于描述数学函数逼近中的误差项。大 O 表示法（也称为“渐近”增长）是函数在忽略常数因子和接近原点的事物时的“样子”。这里的字母“`n`”表示输入的大小，而“`O()`”内的函数“`g(n) = n2`”让我们了解算法在给定输入数据大小下的复杂度。

@@ -1,3 +1,4 @@
+
 # 为什么要使用精确度和召回率指标？
 
 > 原文：<https://pub.towardsai.net/why-precision-and-recall-metric-6e350f6b52aa?source=collection_archive---------1----------------------->
@@ -8,7 +9,7 @@
 
 在回答上面的问题之前，让我告诉你我在学习分类问题中学习算法的评价时的经历。
 
-## **我的经历**
+## 我的经历
 
 目前，我正在从 Andrew ng Coursera 课程学习 ML，我刚刚完成了我的第 6 周作业，这意味着一个多月了**哇。**
 
@@ -16,7 +17,7 @@
 
 在第 6 周，当我第一次观看分类问题的不同评估标准的视频时。我真的无法理解精确和回忆的概念。然后，我开始在互联网上搜索不同的平台，我发现了一个非常简单的解释这个话题。你可以在参考部分找到有用的链接。所以当我理解了精确和回忆的概念时，我想让我们发布教程博客:)
 
-## **我是如何理解精确和召回的？**
+## 我是如何理解精确和召回的？
 
 我们知道，通过准确性度量，我们可以评估我们的分类问题学习算法，所以我问自己以下问题。
 
@@ -32,11 +33,11 @@
 
 不平衡分类问题中的例子:
 
-## 1)疾病检测任务
+### 1)疾病检测任务
 
 当疾病在公众中的发病率很低时，疾病检测中会出现不平衡分类问题。
 
-## 2)恐怖分子探测任务
+### 2)恐怖分子探测任务
 
 另一个不平衡的分类问题发生在恐怖分子检测任务中，当我们有两个类别时，我们需要识别**恐怖分子**和**而不是恐怖分子**，其中一个类别代表绝大多数数据点。
 
@@ -143,7 +144,9 @@
 ## 参考资料:
 
 1.  [https://developers . Google . com/machine-learning/crash-course/classification/accuracy](https://developers.google.com/machine-learning/crash-course/classification/accuracy)
+
 2.  [https://developers . Google . com/machine-learning/crash-course/class ification/precision-and-recall](https://developers.google.com/machine-learning/crash-course/classification/precision-and-recall)
+
 3.  [https://towards data science . com/beyond-accuracy-precision-and-recall-3da 06 bea 9 f6c](https://towardsdatascience.com/beyond-accuracy-precision-and-recall-3da06bea9f6c)
 
 **联系人**

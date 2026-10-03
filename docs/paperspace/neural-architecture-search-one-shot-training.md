@@ -1,14 +1,15 @@
-# 神经结构搜索第 2 部分:搜索空间、结构设计和一次性训练
+
+# 神经结构搜索第 2 部分：搜索空间、结构设计和一次性训练
 
 > 原文：<https://blog.paperspace.com/neural-architecture-search-one-shot-training/>
 
 在系列的第一部分[中，我们看了看神经结构问题被处理的所有不同角度。](https://blog.paperspace.com/overview-of-neural-architecture-search/)
 
-有了基础，我们现在将看到如何实现我们在本系列第一篇文章中看到的一些重要概念。具体来说，我们将着眼于设计一个多层感知器的神经架构搜索方法。我们的实施将包括三个特殊功能:
+有了基础，我们现在将看到如何实现我们在本系列第一篇文章中看到的一些重要概念。具体来说，我们将着眼于设计一个多层感知器的神经架构搜索方法。我们的实施将包括三个特殊功能：
 
-*   一次性建筑培训
-*   控制器中的精度预测器
-*   加强梯度训练控制器
+- 一次性建筑培训
+- 控制器中的精度预测器
+- 加强梯度训练控制器
 
 在这一部分中，我们将着眼于 MLPs 的搜索空间设计，从序列中创建模型架构，以及如何着手实现一次性架构。
 
@@ -20,7 +21,7 @@
 
 ## MLPNAS 的游戏计划
 
-当试图自动化神经架构创建时，有一些事情要考虑。在我们深入研究之前，让我们看一下多层感知器神经架构搜索(MLPNAS)管道的简化视图:
+当试图自动化神经架构创建时，有一些事情要考虑。在我们深入研究之前，让我们看一下多层感知器神经架构搜索（MLPNAS）管道的简化视图：
 
 ```py
 def search(self):
@@ -60,11 +61,11 @@ def search(self):
 
 第一个问题是设计搜索空间。我们知道，理论上有无限的可能性存在多少配置，即使我们正在处理非常少的隐藏层。
 
-每个隐藏层中神经元的数量可以是任意正整数。也有很多激活函数，如上所述，它们服务于不同的目的(例如，除非用于分类层，否则你很少使用 *softmax* ，或者如果是二进制分类问题，你将只在分类层使用 *sigmoid* )。
+每个隐藏层中神经元的数量可以是任意正整数。也有很多激活函数，如上所述，它们服务于不同的目的（例如，除非用于分类层，否则你很少使用 `softmax`，或者如果是二进制分类问题，你将只在分类层使用 `sigmoid`）。
 
 为了照顾到所有这些，我们设计了搜索空间，它大致类似于人类对 MLP 架构的看法，并为我们提供了一种对所述配置进行数字编码或解码的方法。
 
-每个隐层可以用两个参数表示:节点和激活函数。所以我们为序列生成器的*词汇*创建了一个字典。我们考虑一个离散的搜索空间，其中节点的数量可以取特定的值——*8，16，32，64，128，256* 和 *512* 。激活功能也是如此-*sigmoid、tanh、relu* 和 *elu。*我们用一个元组`(number of nodes, activation)`来表示每个这样的可能的层组合。在字典中，关键字是数字，值是层超参数的所述元组。我们从`1`开始编码，因为我们稍后需要填充序列，这样我们可以训练我们的控制器，并且不希望`0`造成混乱。
+每个隐层可以用两个参数表示：节点和激活函数。所以我们为序列生成器的*词汇*创建了一个字典。我们考虑一个离散的搜索空间，其中节点的数量可以取特定的值——`8，16，32，64，128，256` 和 `512`。激活功能也是如此——`sigmoid、tanh、relu` 和 `elu`。我们用一个元组`(number of nodes, activation)`来表示每个这样的可能的层组合。在字典中，关键字是数字，值是层超参数的所述元组。我们从`1`开始编码，因为我们稍后需要填充序列，这样我们可以训练我们的控制器，并且不希望`0`造成混乱。
 
 在为上述节点和激活的每个组合分配一个数字代码后，我们添加了另一个退出选项。最后，根据目标类，我们还将添加最后一层。我们在这个项目中保持 dropout 参数不变，以防止事情过于复杂。
 
@@ -135,14 +136,14 @@ class MLPSearchSpace(object):
 
 人类如何着手设计 MLP？如果你有深度学习的经验，你知道这项工作不需要超过几分钟。
 
-需要考虑的事项有:
+需要考虑的事项有：
 
-1.  **每个隐层有多少个神经元**:有无数个选项，我们需要找到哪种配置会给我们最好的精度。
-2.  每个隐藏层使用哪种激活函数:有几种激活函数，要找出哪种函数最适合特定的数据集，需要我们进行自动化的实验。
-3.  **添加一个脱落层**:它是有助于我的架构的性能，还是有害？
-4.  **最后一层像什么**:是多类问题还是二分类问题？这决定了我们最终层中的节点数量，以及我们在训练这些架构时最终使用的损失函数。
-5.  **数据的维度**:如果它需要二维输入，我们可能希望在添加线性层之前将其展平。
-6.  **多少个隐藏层** : [Panchal 等人(2011)](http://ijcte.org/papers/328-L318.pdf) 提出，在 MLP 中，我们很少需要两个以上的隐藏层来获得最佳性能。
+1. **每个隐层有多少个神经元**：有无数个选项，我们需要找到哪种配置会给我们最好的精度。
+2. **每个隐藏层使用哪种激活函数**：有几种激活函数，要找出哪种函数最适合特定的数据集，需要我们进行自动化的实验。
+3. **添加一个脱落层**：它是有助于我的架构的性能，还是有害？
+4. **最后一层像什么**：是多类问题还是二分类问题？这决定了我们最终层中的节点数量，以及我们在训练这些架构时最终使用的损失函数。
+5. **数据的维度**：如果它需要二维输入，我们可能希望在添加线性层之前将其展平。
+6. **多少个隐藏层**：[Panchal 等人（2011）](http://ijcte.org/papers/328-L318.pdf) 提出，在 MLP 中，我们很少需要两个以上的隐藏层来获得最佳性能。
 
 当我们编写控制器时，会考虑到这些问题。
 
@@ -150,29 +151,29 @@ class MLPSearchSpace(object):
 
 现在，我们将假设我们的控制器工作良好，并且正在生成有效的序列。
 
-我们需要编写一个生成器，它可以获取这些序列，并将它们转换成可以训练和评估的模型。模型生成器将包括以下功能:
+我们需要编写一个生成器，它可以获取这些序列，并将它们转换成可以训练和评估的模型。模型生成器将包括以下功能：
 
-*   将序列转换为 Keras 模型
-*   编译这些模型
+- 将序列转换为 Keras 模型
+- 编译这些模型
 
-我们将在“一次性架构”小节中讨论减重，并在之后进行训练。这将包括:
+我们将在“一次性架构”小节中讨论减重，并在之后进行训练。这将包括：
 
-*   为 Keras 模型设置权重
-*   在训练每个模型后保存训练的权重
+- 为 Keras 模型设置权重
+- 在训练每个模型后保存训练的权重
 
 准确性的记录将在以后的文章中讨论。
 
-我们的`MLPGenerator`类将继承上面定义的`MLPSearchSpace`类。我们还将在另一个名为`CONSTANTS.py`的文件中保存几个常量。我们导入了如下常量:
+我们的`MLPGenerator`类将继承上面定义的`MLPSearchSpace`类。我们还将在另一个名为`CONSTANTS.py`的文件中保存几个常量。我们导入了如下常量：
 
-*   目标类别
-*   使用的优化器
-*   学习率
-*   衰退
-*   动力
-*   辍学率
-*   损失函数
+- 目标类别
+- 使用的优化器
+- 学习率
+- 衰退
+- 动力
+- 辍学率
+- 损失函数
 
-和其他文件，使用:
+和其他文件，使用：
 
 ```py
 from CONSTANTS import *
@@ -200,7 +201,7 @@ class MLPGenerator(MLPSearchSpace):
 
 `MLP_ONE_SHOT`常量是一个布尔值，告诉算法是否使用单次训练。
 
-下面是在给定一个对架构和输入形状进行编码的有效序列的情况下创建模型的函数。我们对序列进行解码，创建一个序列模型，并逐个添加序列中的每一层。我们还考虑了二维以上的输入，这将要求我们展平输入。我们也增加了退学的条件。
+下面是在给定一个对架构和输入形状进行编码的有效序列的情况下创建模型的函数。我们对序列进行解码，创建一个序列模型，并逐个添加序列中的每一层。我们还考虑了二维以上的输入，这将要求我们展平输入。我们也增加了退出的条件。
 
 ```py
  # function to create a keras model given a sequence and input data shape
@@ -245,26 +246,28 @@ class MLPGenerator(MLPSearchSpace):
 
 请记住，命名`flatten` 和`dropout` 层是很重要的，因为这些名称对于我们的一次性权重设置和更新会很有用。
 
+
+
 现在，我们定义另一个函数来编译我们的模型，它将使用我们在`init`函数中定义的常量来获得一个优化器和损失函数，并使用`model.compile`方法返回一个编译后的模型。
 
 ```py
- # function to compile the model with the appropriate optimizer and loss function
-    def compile_model(self, model):
+# function to compile the model with the appropriate optimizer and loss function
+def compile_model(self, model):
 
-            # get optimizer
-            if self.mlp_optimizer == 'sgd':
-                optim = optimizers.SGD(lr=self.mlp_lr, decay=self.mlp_decay, momentum=self.mlp_momentum)
-            else:
-                optim = getattr(optimizers, self.mlp_optimizer)(lr=self.mlp_lr, decay=self.mlp_decay)
+    # get optimizer
+    if self.mlp_optimizer == 'sgd':
+        optim = optimizers.SGD(lr=self.mlp_lr, decay=self.mlp_decay, momentum=self.mlp_momentum)
+    else:
+        optim = getattr(optimizers, self.mlp_optimizer)(lr=self.mlp_lr, decay=self.mlp_decay)
 
-            # compile model 
-            model.compile(loss=self.mlp_loss_func, optimizer=optim, metrics=self.metrics)
+    # compile model 
+    model.compile(loss=self.mlp_loss_func, optimizer=optim, metrics=self.metrics)
 
-            # return the compiled keras model
-            return model
+    # return the compiled keras model
+    return model
 ```
 
-### 一次性建筑
+## 一次性建筑
 
 除此之外，我们将处理的另一个有趣的概念是一次性学习或参数共享。参数共享的概念由 [Pham et al. (2018)](https://arxiv.org/pdf/1802.03268.pdf) 引入并推广，其中控制器通过在大型计算图中搜索最佳子图来发现神经网络架构。用策略梯度训练控制器，以选择使验证集上的期望回报最大化的子图。
 
@@ -298,9 +301,9 @@ class MLPGenerator(MLPSearchSpace):
 
 因此，我们的算法要求我们始终保持不同层对及其相应权重矩阵的映射。在我们训练任何新的架构之前，我们需要查看特定的层组合在过去是否出现过。如果是，则转移权重。如果没有，权重被初始化，模型被训练，并且新的层组合与权重一起被记录到我们的映射中。
 
-这里要做的第一件事是初始化一个熊猫数据帧来存储我们所有的体重。可以选择将 NumPy 数组直接存储在不同的*中。npz* 文件，或者任何其他你觉得方便的格式。
+这里要做的第一件事是初始化一个熊猫数据帧来存储我们所有的体重。可以选择将 NumPy 数组直接存储在不同的`.npz`文件中，或者任何其他你觉得方便的格式。
 
-为此，我们将这段代码添加到`init` 函数中。
+为此，我们将这段代码添加到`init`函数中。
 
 ```py
 if self.mlp_one_shot:
@@ -312,7 +315,7 @@ if self.mlp_one_shot:
     self.shared_weights = pd.DataFrame({'bigram_id': [], 'weights': []})
 
     # pickle the dataframe
-	if not os.path.exists(self.weights_file):
+    if not os.path.exists(self.weights_file):
         print("Initializing shared weights dictionary...")
         self.shared_weights.to_pickle(self.weights_file)
 ```
@@ -322,7 +325,7 @@ if self.mlp_one_shot:
 *   在我们开始训练之前，设定架构的权重
 *   用新训练的重量更新我们的数据框架
 
-我们为这些写了两个函数。这些函数采用一个模型，逐层提取配置，并将其转换为二元模型–一个 32 节点层后跟一个 64 节点层，因此大小为 *(32 x 64)* ，而一个 16 节点层后跟另一个 16 节点层意味着大小为 *(16 x 16)* 。我们从配置中删除了辍学，因为辍学不影响重量大小。
+我们为这些写了两个函数。这些函数采用一个模型，逐层提取配置，并将其转换为二元模型——一个 32 节点层后跟一个 64 节点层，因此大小为`(32 x 64)`，而一个 16 节点层后跟另一个 16 节点层意味着大小为`(16 x 16)`。我们从配置中删除了辍学，因为辍学不影响重量大小。
 
 一旦我们有了这些，在设置重量时，我们查看所有可用的存储重量，看看我们是否已经有了满足重量转移标准的重量。如果是这样，我们转移这些重量；如果没有，我们让 Keras 自动初始化权重。
 
@@ -396,7 +399,7 @@ def update_weights(self, model):
         if 'dropout' not in layer.name:
             warnings.simplefilter(action='ignore', category=FutureWarning)
 
-            #get all bigram values we already have weights for
+            # get all bigram values we already have weights for
             bigram_ids = self.shared_weights['bigram_id'].values
 
             # check if a bigram already exists in the dataframe
@@ -419,7 +422,7 @@ def update_weights(self, model):
 
 一旦我们准备好了权重传递函数，我们就可以编写一个函数来训练我们的模型了。
 
-### 培训生成的架构
+## 培训生成的架构
 
 如果启用了一次性学习，训练功能将设置模型权重、训练和更新模型权重。否则，它将简单地训练模型并跟踪指标。它将输入数据、Keras 模型、训练模型的时期数、训练测试分割和回调作为输入，并相应地训练模型。
 
@@ -427,23 +430,23 @@ def update_weights(self, model):
 
 ```py
 def train_model(self, model, x_data, y_data, nb_epochs, validation_split=0.1, callbacks=None):
-        if self.mlp_one_shot:
-            self.set_model_weights(model)
-            history = model.fit(x_data,
-                                y_data,
-                                epochs=nb_epochs,
-                                validation_split=validation_split,
-                                callbacks=callbacks,
-                                verbose=0)
-            self.update_weights(model)
-        else:
-            history = model.fit(x_data,
-                                y_data,
-                                epochs=nb_epochs,
-                                validation_split=validation_split,
-                                callbacks=callbacks,
-                                verbose=0)
-        return history
+    if self.mlp_one_shot:
+        self.set_model_weights(model)
+        history = model.fit(x_data,
+                            y_data,
+                            epochs=nb_epochs,
+                            validation_split=validation_split,
+                            callbacks=callbacks,
+                            verbose=0)
+        self.update_weights(model)
+    else:
+        history = model.fit(x_data,
+                            y_data,
+                            epochs=nb_epochs,
+                            validation_split=validation_split,
+                            callbacks=callbacks,
+                            verbose=0)
+    return history
 ```
 
 我们的 MLP 发电机准备好了。
@@ -468,6 +471,6 @@ def train_model(self, model, x_data, y_data, nb_epochs, validation_split=0.1, ca
 
 最后，我们将这些编译后的模型与损失函数、优化器、时期数等信息一起使用。编写用于训练模型的函数。
 
-在下一部分中，我们将设计一个控制器，它可以创建数字序列，这些序列可以通过`MLPGenerator` *转换成有效的架构。*我们还将研究控制器本身是如何被训练的，以及我们是否可以通过调整控制器架构来获得更好的结果。
+在下一部分中，我们将设计一个控制器，它可以创建数字序列，这些序列可以通过`MLPGenerator`转换成有效的架构。我们还将研究控制器本身是如何被训练的，以及我们是否可以通过调整控制器架构来获得更好的结果。
 
 我希望你喜欢这篇文章。

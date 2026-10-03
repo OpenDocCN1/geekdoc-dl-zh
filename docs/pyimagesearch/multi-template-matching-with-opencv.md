@@ -1,3 +1,4 @@
+
 # 用 OpenCV 进行多模板匹配
 
 > 原文：<https://pyimagesearch.com/2021/03/29/multi-template-matching-with-opencv/>
@@ -10,16 +11,16 @@
 
 为了执行多对象模板匹配，我们需要做的是:
 
-1.  像平常一样应用`cv2.matchTemplate`功能
-2.  找出模板匹配结果矩阵大于预设阈值分数的所有 *(x，y)*-坐标
-3.  提取所有这些区域
-4.  对它们应用非最大值抑制
+1. 像平常一样应用`cv2.matchTemplate`功能
+2. 找出模板匹配结果矩阵大于预设阈值分数的所有 *(x，y)*-坐标
+3. 提取所有这些区域
+4. 对它们应用非最大值抑制
 
 应用以上四个步骤后，我们将能够在输入图像中检测多个模板。
 
 **要学习如何用 OpenCV 进行多模板匹配，*继续阅读。***
 
-## **OpenCV 多模板匹配**
+## OpenCV 多模板匹配
 
 在本教程的第一部分，我们将讨论基本模板匹配的问题，以及如何使用一些基本的计算机视觉和图像处理技术将其扩展到*多模板匹配*。
 
@@ -29,7 +30,7 @@
 
 我们将讨论我们的结果来结束本教程。
 
-### **基本模板匹配的问题**
+### 基本模板匹配的问题
 
 正如我们在[上周的教程](https://pyimagesearch.com/2021/03/22/opencv-template-matching-cv2-matchtemplate/)中看到的，应用基本模板匹配只会导致*一个特定模板的*实例被匹配，如图**图 1** 所示。
 
@@ -39,7 +40,7 @@
 
 解决方案是从`cv2.matchTemplate`函数中过滤结果矩阵，然后应用非最大值抑制。
 
-### **如何用 OpenCV 匹配** ***多个*** **模板？**
+### 如何用 OpenCV 匹配*多个*模板？
 
 为了使用 OpenCV 和`cv2.matchTemplate`检测多个对象/模板，我们需要过滤由`cv2.matchTemplate`生成的`result`矩阵，如下所示:
 
@@ -50,8 +51,8 @@ result = cv2.matchTemplate(image, template, cv2.TM_CCOEFF_NORMED)
 
 调用`cv2.matchTemplate`会产生一个具有以下空间维度的`result`矩阵:
 
-*   **宽度:** `image.shape[1] - template.shape[1] + 1`
-*   **身高:** `image.shape[0] - template.shape[0] + 1`
+* **宽度:** `image.shape[1] - template.shape[1] + 1`
+* **身高:** `image.shape[0] - template.shape[0] + 1`
 
 然后，我们应用`np.where`函数来寻找归一化相关系数大于预设阈值的所有 *(x，y)——*坐标——**这个阈值步骤允许我们执行多模板匹配！**
 
@@ -61,7 +62,7 @@ result = cv2.matchTemplate(image, template, cv2.TM_CCOEFF_NORMED)
 
 请注意，我们已经检测到(几乎)输入图像中的所有钻石。
 
-### **配置您的开发环境**
+### 配置您的开发环境
 
 要遵循这个指南，您需要在您的系统上安装 OpenCV 库。
 
@@ -73,14 +74,14 @@ $ pip install opencv-contrib-python
 
 **如果你需要帮助为 OpenCV 配置开发环境，我*强烈推荐*阅读我的** [***pip 安装 OpenCV* 指南**](https://pyimagesearch.com/2018/09/19/pip-install-opencv/)——它将在几分钟内让你启动并运行。
 
-### **在配置开发环境时遇到了问题？**
+### 在配置开发环境时遇到了问题？
 
 说了这么多，你是:
 
-*   时间紧迫？
-*   了解你雇主的行政锁定系统？
-*   想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
-*   准备好在您的 Windows、macOS 或 Linux 系统上运行代码*了吗*？
+* 时间紧迫？
+* 了解你雇主的行政锁定系统？
+* 想要跳过与命令行、包管理器和虚拟环境斗争的麻烦吗？
+* 准备好在您的 Windows、macOS 或 Linux 系统上运行代码*了吗*？
 
 那今天就加入 [PyImageSearch 大学](https://pyimagesearch.com/pyimagesearch-plus/)吧！
 
@@ -88,7 +89,7 @@ $ pip install opencv-contrib-python
 
 最棒的是，这些 Jupyter 笔记本可以在 Windows、macOS 和 Linux 上运行！
 
-### **项目结构**
+### 项目结构
 
 让我们花点时间来检查一下我们的项目目录结构。请务必访问本教程的 ***“下载”*** 部分，以检索源代码和示例图像。
 
@@ -107,7 +108,7 @@ $ tree . --dirsfirst
 
 我们今天只回顾一个 Python 脚本`multi_template_matching.py`，它将使用我们的`images`目录中的输入图像执行多模板匹配。
 
-### **用 OpenCV 实现多模板匹配**
+### 用 OpenCV 实现多模板匹配
 
 上周我们学习了如何执行[模板匹配](https://pyimagesearch.com/2021/03/22/opencv-template-matching-cv2-matchtemplate/)。这种方法的问题在于，当模板的*多次出现*在输入图像中时失败——模板匹配将仅报告*一个*匹配的模板(即，具有最大相关分数的模板)。
 
@@ -143,9 +144,9 @@ args = vars(ap.parse_args())
 
 我们有三个参数要解析，其中两个是必需的，第三个是可选的:
 
-1.  `--image`:我们将应用多模板匹配的输入图像的路径。
-2.  `--template`:模板图像的路径(即我们想要检测的物体的例子)。
-3.  `--threshold`:用于 NMS 的阈值——范围*【0.8，0.95】*内的值通常效果最佳。
+1. `--image`:我们将应用多模板匹配的输入图像的路径。
+2. `--template`:模板图像的路径(即我们想要检测的物体的例子)。
+3. `--threshold`:用于 NMS 的阈值——范围*【0.8，0.95】*内的值通常效果最佳。
 
 接下来，让我们从磁盘加载我们的`image`和`template`:
 
@@ -214,7 +215,7 @@ cv2.waitKey(0)
 
 **很有可能多个位置指向*同一个*物体。**如果发生这种情况，我们基本上会多次报告同一个对象*，这是我们不惜一切代价想要避免的。*
 
- *解决方案是应用非最大值抑制:
+解决方案是应用非最大值抑制:
 
 ```py
 # initialize our list of rectangles
@@ -246,7 +247,7 @@ cv2.waitKey(0)
 
 最后，**行 67-70** 在我们最终的边界框上循环，并在我们的输出`image`上绘制它们。
 
-### **多模板匹配结果**
+### 多模板匹配结果
 
 我们现在准备用 OpenCV 应用多模板匹配！
 
@@ -285,35 +286,37 @@ $ python multi_template_matching.py --image images/8_diamonds.png \
 
 这又回到了模板匹配的主要限制之一:
 
+
+
 当您想要检测的对象在比例、旋转和视角方面开始不同时，模板匹配将会失败。
 
-**由于钻石的尺寸比我们的模板*小*，标准的模板匹配程序将无法检测出它们。**
+由于钻石的尺寸比我们的模板小，标准的模板匹配程序将无法检测出它们。
 
-当这种情况发生时，你可以依靠[多尺度模板匹配](https://pyimagesearch.com/2015/01/26/multi-scale-template-matching-using-python-opencv/)。或者，您可能需要考虑训练一个可以自然处理这些类型变化的对象检测器，例如大多数基于深度学习的对象检测器(例如，更快的 R-CNN、SSDs、YOLO 等)。).
+当这种情况发生时，你可以依靠[多尺度模板匹配](https://pyimagesearch.com/2015/01/26/multi-scale-template-matching-using-python-opencv/)。或者，您可能需要考虑训练一个可以自然处理这些类型变化的对象检测器，例如大多数基于深度学习的对象检测器（例如，更快的 R-CNN、SSDs、YOLO 等）。
 
-### **演职员表和参考资料**
+## 演职员表和参考资料
 
 我要感谢在线教师[关于模板匹配的精彩文章](https://theailearner.com/2020/12/12/template-matching-using-opencv/)——我不能因为用扑克牌来演示模板匹配的想法而居功。这是他们的想法，而且是一个很好的想法。感谢他们想出了这个例子，我无耻地用在这里，谢谢。
 
 此外，u/fireball_73 从 [Reddit 帖子](https://www.reddit.com/r/mildlyinfuriating/comments/91bqun/this_8_of_diamonds_card_has_10_diamonds_on_it/)中获得了方块 8 的图像。
 
-## **总结**
+## 总结
 
 在本教程中，您学习了如何使用 OpenCV 执行多模板匹配。
 
-与只能检测输入图像中模板的单个实例的基本模板匹配不同，多模板匹配允许我们检测模板的多个实例*。*
+与只能检测输入图像中模板的单个实例的基本模板匹配不同，多模板匹配允许我们检测模板的多个实例。
 
-应用多对象模板匹配是一个四步过程:
+应用多对象模板匹配是一个四步过程：
 
-1.  像平常一样应用`cv2.matchTemplate`功能
-2.  找出模板匹配结果矩阵大于预设阈值分数的所有 *(x，y)*-坐标
-3.  提取所有这些区域
-4.  对它们应用非最大值抑制
+1. 像平常一样应用`cv2.matchTemplate`功能
+2. 找出模板匹配结果矩阵大于预设阈值分数的所有 *(x，y)*-坐标
+3. 提取所有这些区域
+4. 对它们应用非最大值抑制
 
-虽然这种方法可以处理多对象模板匹配，但它仍然容易受到模板匹配的其他限制—如果对象的比例、旋转或视角发生变化，模板匹配可能会失败。
+虽然这种方法可以处理多对象模板匹配，但它仍然容易受到模板匹配的其他限制——如果对象的比例、旋转或视角发生变化，模板匹配可能会失败。
 
-你也许可以利用[多尺度模板匹配](https://pyimagesearch.com/2015/01/26/multi-scale-template-matching-using-python-opencv/)(不同于*多模板*匹配)。不过，如果你到了那一步，你可能会想看看更先进的对象检测方法，如猪+线性 SVM，更快的 R-CNN，固态硬盘和 YOLO。
+你也许可以利用[多尺度模板匹配](https://pyimagesearch.com/2015/01/26/multi-scale-template-matching-using-python-opencv/)（不同于多模板匹配）。不过，如果你到了那一步，你可能会想看看更先进的对象检测方法，如猪+线性 SVM，更快的 R-CNN，固态硬盘和 YOLO。
 
-无论如何，模板匹配是超级快速、高效且易于实现的。因此，在执行模板匹配时，作为“第一步”是值得的(只是要事先意识到限制)。
+无论如何，模板匹配是超级快速、高效且易于实现的。因此，在执行模板匹配时，作为“第一步”是值得的（只是要事先意识到限制）。
 
-**要下载这篇文章的源代码(并在未来教程在 PyImageSearch 上发布时得到通知)，*只需在下面的表格中输入您的电子邮件地址！****
+要下载这篇文章的源代码（并在未来教程在 PyImageSearch 上发布时得到通知），只需在下面的表格中输入您的电子邮件地址！

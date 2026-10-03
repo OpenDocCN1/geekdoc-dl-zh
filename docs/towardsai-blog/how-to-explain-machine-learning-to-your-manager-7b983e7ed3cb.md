@@ -1,8 +1,9 @@
+
 # 如何向你的经理解释机器学习？
 
 > 原文：<https://pub.towardsai.net/how-to-explain-machine-learning-to-your-manager-7b983e7ed3cb?source=collection_archive---------1----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 用不到 1000 个单词描述 10000 英尺高的景色
 
@@ -39,13 +40,21 @@ ML 的工作方式大致相同。我们可以通过给程序输入许多狗和�
 被称为深度学习(DL)的 ML 子集已经彻底改变了计算机视觉(CV)领域，该领域使用计算机来理解和解释图像和视频。计算机视觉的一些应用包括
 
 1.  医学图像分类
+
 2.  苹果的 FaceID
+
 3.  谷歌的反向图片搜索
+
 4.  脸书的图像标记
+
 5.  Youtube 的内容审核
+
 6.  智能手机相机场景识别
+
 7.  视频游戏中的分辨率增强，称为深度学习超级采样(英伟达的 DLSS)
+
 8.  无人驾驶汽车
+
 9.  还有很多很多！
 
 # 如何构建 ML
@@ -53,6 +62,7 @@ ML 的工作方式大致相同。我们可以通过给程序输入许多狗和�
 大多数 ML 系统有两个主要阶段。
 
 1.  培训阶段
+
 2.  推理/测试阶段
 
 ![](img/58e77128c4f6e7a0e46e541aef00a044.png)
@@ -74,7 +84,9 @@ ML 的工作方式大致相同。我们可以通过给程序输入许多狗和�
 现在您已经了解了 ML 的强大之处，那么如何开始构建自己的 ML 应用程序呢？以下是你需要学习的技术:
 
 1.  数学和统计学
+
 2.  逻辑和编程:尤其是在 Python 中
+
 3.  AI 框架:Tensorflow，Pytorch，Numpy，Pandas，Sklearn，Matplotlib
 
 ![](img/4df6e45d40a41bbd2824beef289144da.png)

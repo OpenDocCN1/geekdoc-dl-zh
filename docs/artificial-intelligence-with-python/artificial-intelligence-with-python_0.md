@@ -1,3 +1,4 @@
+
 # Python 人工智能
 
 ![](img/978-981-16-8615-3_CoverFigure.jpg)
@@ -17,12 +18,12 @@ Zheng Rong 是一名拥有 4 年经验的软件工程师。他拥抱数据的模
 本书将首先向读者介绍 Python 编程的各种主题和示例，以及人工智能的关键概念。我们将介绍 Python，并在过程中传授编程技能。概念和代码片段将以循序渐进的方式涵盖，以指导初学者并灌输信心。深度学习和机器学习中的复杂主题将被分解为易于消化的内容和示例。在进入更高级的章节之前，将传授人工智能的基础知识，如分类和回归，为初学者打下坚实的基础。还将分享人工智能实现，使初学者能够生成自己的强化学习、风格迁移、聊天机器人以及语音和自然语言处理的人工智能算法。
 
 Teik Toe Teoh
+
 Zheng Rong
+
 新加坡
 
 # 致谢
-
-
 
 我们要向所有在我们这段旅程中给予支持的家人和朋友表示感谢，同时也要感谢所有帮助本书得以出版的人士。
 
@@ -35,7 +36,9 @@ Zheng Rong
 # 1. 用于人工智能的 Python
 
 Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
+
 (1)南洋商学院，南洋理工大学，新加坡，新加坡
+
 (2)南洋理工大学，新加坡，新加坡
 
 ## 摘要
@@ -56,18 +59,13 @@ Python 是免费且开源的，其开发通过[Python 软件基金会](https://w
 
 ## 1.1 常见用途
 
-Python 是一种通用语言，几乎应用于所有领域，例如
+Python 是一种通用语言，几乎应用于所有领域，例如：
 
 *   通信
-
 *   网络开发（后续章节将涵盖 Flask 和 Django）
-
 *   CGI 和图形用户界面
-
 *   游戏开发
-
 *   人工智能和数据科学（非常流行）
-
 *   多媒体、数据处理、安全等
 
 Python 对初学者友好，通常用于顶尖计算机科学项目的计算机科学和编程教学。
@@ -92,10 +90,9 @@ Python 对初学者友好，通常用于顶尖计算机科学项目的计算机�
 
 请注意，pandas 在 2012 年开始起飞，这与我们在第一张图中看到的 Python 流行度开始飙升的年份相同。
 
-总体而言，很明显
+总体而言，很明显：
 
 *   Python 是[全球最受欢迎的编程语言之一](http://spectrum.ieee.org/computing/software/the-2017-top-programming-languages)。
-
 *   Python 是科学计算的主要工具，在全球科学工作中所占份额迅速增长。
 
 ![](img/522729_1_En_1_Figb_HTML.png)
@@ -131,15 +128,10 @@ Python 已成为科学计算的核心语言之一。
 它在以下领域是主导者或主要参与者：
 
 *   [机器学习和数据科学](http://scikit-learn.org/stable/)
-
 *   [天文学](http://www.astropy.org/)
-
 *   [人工智能](https://wiki.python.org/moin/PythonForArtificialIntelligence)
-
 *   [化学](http://chemlab.github.io/chemlab/)
-
 *   [计算生物学](http://biopython.org/wiki/Main_Page)
-
 *   [气象学](https://pypi.org/project/meteorology/)
 
 它在经济学中的受欢迎程度也开始上升。
@@ -149,38 +141,28 @@ Python 已成为科学计算的核心语言之一。
 Python 在人工智能开发者中非常受欢迎，原因如下：
 
 1.  易于使用：
-
     *   Python 易于使用，学习曲线短。新的数据科学家可以轻松学习 Python，其语法简单易用，可理解性更好。
-
     *   Python 还提供了许多数据挖掘工具，有助于更好地处理数据，例如 Rapid Miner、Weka、Orange 等。
-
     *   Python 对数据科学家很重要，因为它有许多有用且易于使用的库，如 Pandas、NumPy、SciPy、TensorFlow 以及许多熟练的 Python 程序员必须熟悉的其他概念。
 
 2.  Python 灵活：
-
     *   Python 不仅让你创建软件，还使你能够处理分析、数值和逻辑数据的计算以及网络开发。
-
     *   Python 在网络上也已无处不在，通过 TurboGears、Django 和 Tornado 等网络开发框架控制着各种知名网站。
-
     *   它非常适合具有应用和网络开发才能的开发者。难怪大多数数据科学家更喜欢它，而不是市场上其他可用的编程选择。
 
 3.  Python 构建更好的分析工具：
-
     *   数据分析是数据科学的必要组成部分。数据分析工具提供有关不同框架的信息，这些信息对于评估任何业务的性能至关重要。Python 编程语言是构建数据分析工具的最佳选择。
-
     *   Python 可以轻松提供更好的知识、获取示例并关联大型数据集中的数据。Python 在自助服务分析中也很重要。Python 还帮助数据挖掘组织更好地为其处理数据。
 
 4.  Python 对深度学习很重要：
-
     *   Python 有许多包，如 TensorFlow、Keras 和 Theano，它们正在帮助数据科学家开发深度学习算法。Python 在深度学习算法方面提供了卓越的支持。
-
-
 
 # 2. 入门
 
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 (1) 南洋理工大学南洋商学院，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -191,7 +173,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 ## 2.1 设置你的 Python 环境
 
-在本讲中，你将学习如何
+在本讲中，你将学习如何：
 
 1.  设置你自己的 Python 环境并使其运行起来。
 2.  执行简单的 Python 命令。
@@ -202,7 +184,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 [核心 Python 包](https://www.python.org/downloads/)易于安装，但**不是**你为这些课程应该选择的。
 
-我们需要某些库和科学编程生态系统，而
+我们需要某些库和科学编程生态系统，而：
 
 *   核心安装（例如，Python 3.7）并不提供这些。
 *   逐一安装非常麻烦（*包管理器的概念*）。
@@ -214,7 +196,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 并且，我们使用的是[Anaconda](https://www.anaconda.com/what-is-anaconda/)。
 
-Anaconda 是
+Anaconda 是：
 
 *   非常流行
 *   跨平台
@@ -323,7 +305,7 @@ source <name of env>/bin/activate
 
 [Jupyter](http://jupyter.org/) notebooks 是与 Python 和科学库交互的众多可能方式之一。
 
-它们使用一个*基于浏览器的*Python 界面，具有
+它们使用一个*基于浏览器的*Python 界面，具有：
 
 *   编写和执行 Python 命令的能力。
 *   在浏览器中格式化的输出，包括表格、图形、动画等。
@@ -333,7 +315,7 @@ source <name of env>/bin/activate
 
 ![图 2.12 在浏览器中查看的 Jupyter Notebook](img/522729_1_En_2_Fig12_HTML.png)
 
-虽然 Jupyter 不是用 Python 编码的唯一方式，但它非常适合当你希望
+虽然 Jupyter 不是用 Python 编码的唯一方式，但它非常适合当你希望：
 
 *   入门时。
 *   测试新想法或与小段代码交互时。
@@ -341,7 +323,7 @@ source <name of env>/bin/activate
 
 ### 2.5.1 启动 Jupyter Notebook
 
-安装 Anaconda 后，你可以启动 Jupyter Notebook。可以
+安装 Anaconda 后，你可以启动 Jupyter Notebook。可以：
 
 *   在你的应用程序菜单中搜索 Jupyter，或者
 *   打开一个终端并输入`jupyter notebook`。
@@ -352,22 +334,21 @@ Windows 用户应将上一行中的"terminal"替换为"Anaconda command prompt"�
 
 输出告诉我们 notebook 正在`http://localhost: 8888/`上运行。
 
-
-
-
 `localhost` 是本地机器的名称。
 
-`8888` 指的是你计算机上的 [端口号](https://en.wikipedia.org/wiki/Port_%2528computer_networking%2529) `8888`。
 
-因此，Jupyter 内核正在我们本地机器的 `8888` 端口上监听 Python 命令。
+
+`8888` 指的是你计算机上的[端口号](https://en.wikipedia.org/wiki/Port_%2528computer_networking%2529)`8888`。
+
+因此，Jupyter 内核正在我们本地机器的`8888`端口上监听 Python 命令。
 
 希望你的默认浏览器也已打开一个类似这样的网页：
 
 你在这里看到的被称为 Jupyter *仪表板*。
 
-如果你查看顶部的 URL，它应该是 `localhost:8888` 或类似内容，与上面的消息匹配。
+如果你查看顶部的 URL，它应该是`localhost:8888`或类似内容，与上面的消息匹配。
 
-假设这一切都已正常工作，你现在可以点击右上角的 `New`，然后选择 `Python 3` 或类似选项。
+假设这一切都已正常工作，你现在可以点击右上角的`New`，然后选择`Python 3`或类似选项。
 
 这是我们机器上显示的内容：
 
@@ -385,7 +366,7 @@ Windows 用户应将上一行中的"terminal"替换为"Anaconda command prompt"�
 
 在此模式下，你输入的任何内容都会出现在带有闪烁光标的单元格中。
 
-当你准备好执行单元格中的代码时，请按 `Shift-Enter` 而不是通常的 `Enter`。
+当你准备好执行单元格中的代码时，请按`Shift-Enter`而不是通常的`Enter`。
 
 （注意：还有用于运行单元格中代码的菜单和按钮选项，你可以通过探索找到它们。）
 
@@ -397,39 +378,39 @@ Windows 用户应将上一行中的"terminal"替换为"Anaconda command prompt"�
 
 两种模式是
 
-1.  编辑模式
+1. 编辑模式
 
-    *   它由一个单元格周围的绿色边框加上一个闪烁的光标表示。
+   * 它由一个单元格周围的绿色边框加上一个闪烁的光标表示。
 
-    *   你输入的任何内容都会原样显示在该单元格中。
+   * 你输入的任何内容都会原样显示在该单元格中。
 
-2.  命令模式![](img/522729_1_En_2_Figa_HTML.png)![](img/522729_1_En_2_Figb_HTML.png)
+2. 命令模式![](img/522729_1_En_2_Figa_HTML.png)![](img/522729_1_En_2_Figb_HTML.png)
 
-    *   绿色边框被灰色（或灰蓝色）边框取代。
+   * 绿色边框被灰色（或灰蓝色）边框取代。
 
-    *   按键被解释为命令——例如，输入 `b` 会在当前单元格下方添加一个新单元格。
+   * 按键被解释为命令——例如，输入`b`会在当前单元格下方添加一个新单元格。
 
-    ![](img/522729_1_En_2_Figc_HTML.png)
+   ![](img/522729_1_En_2_Figc_HTML.png)
 
 要切换到
 
-*   从编辑模式到命令模式，按 `Esc` 键或 `Ctrl-M`。
+* 从编辑模式到命令模式，按`Esc`键或`Ctrl-M`。
 
-*   从命令模式到编辑模式，按 `Enter` 或在单元格中单击。
+* 从命令模式到编辑模式，按`Enter`或在单元格中单击。
 
 当你习惯后，Jupyter Notebook 的模态行为非常高效。
 
 #### 插入 Unicode（例如，希腊字母）
 
-Python 支持 [unicode](https://docs.python.org/3/howto/unicode.html)，允许在代码中使用 *α* 和 *β* 等字符作为名称。
+Python 支持[unicode](https://docs.python.org/3/howto/unicode.html)，允许在代码中使用 *α* 和 *β* 等字符作为名称。
 
-在代码单元格中，尝试输入 `\alpha`，然后按键盘上的 `tab` 键。
+在代码单元格中，尝试输入`\alpha`，然后按键盘上的`tab`键。
 
 #### 一个测试程序
 
 让我们运行一个测试程序。
 
-这里有一个我们可以使用的任意程序：[`​matplotlib.​org/​3.​1.​1/​gallery/​pie_​and_​polar_​charts/​polar_​bar.​html`](http://matplotlib.org/3.1.1/gallery/pie_and_polar_charts/polar_bar.html)。
+这里有一个我们可以使用的任意程序：[`matplotlib.org/3.1.1/gallery/pie_and_polar_charts/polar_bar.html`](http://matplotlib.org/3.1.1/gallery/pie_and_polar_charts/polar_bar.html)。
 
 在该页面上，你将看到以下代码：![](img/522729_1_En_2_Figaa_HTML.png)
 
@@ -445,25 +426,25 @@ Python 支持 [unicode](https://docs.python.org/3/howto/unicode.html)，允许�
 
 #### Tab 补全
 
-在前面的程序中，我们执行了 `import numpy as np` 这一行。
+在前面的程序中，我们执行了`import numpy as np`这一行。
 
-*   NumPy 是一个我们将深入使用的数值库。
+* NumPy 是一个我们将深入使用的数值库。
 
-在此导入命令之后，NumPy 中的函数可以通过 `np.function_name` 类型的语法访问。
+在此导入命令之后，NumPy 中的函数可以通过`np.function_name`类型的语法访问。
 
-*   例如，尝试 `np.random.randn(3)`。
+* 例如，尝试`np.random.randn(3)`。
 
-我们可以使用 `Tab` 键探索 `np` 的这些属性。
+我们可以使用`Tab`键探索`np`的这些属性。
 
-例如，这里我们输入 `np.ran` 并按 `Tab`。
+例如，这里我们输入`np.ran`并按`Tab`。
 
-Jupyter 提供了两个可能的补全选项：`random` 和 `rank`。
+Jupyter 提供了两个可能的补全选项：`random`和`rank`。
 
-通过这种方式，`Tab` 键向你显示可用的补全选项，并可以减少所需的输入量。
+通过这种方式，`Tab`键向你显示可用的补全选项，并可以减少所需的输入量。
 
 #### 在线帮助
 
-要获取关于 `np` 的帮助，例如，我们可以执行 `np?`。但是，请记住先导入 numpy。![](img/522729_1_En_2_Figbb_HTML.png)
+要获取关于`np`的帮助，例如，我们可以执行`np?`。但是，请记住先导入 numpy。![](img/522729_1_En_2_Figbb_HTML.png)
 
 文档出现在浏览器的分割窗口中，如下所示：
 
@@ -475,21 +456,21 @@ Jupyter 提供了两个可能的补全选项：`random` 和 `rank`。
 
 例如，这里我们输入纯文本和 LaTeX 的混合内容，而不是代码。
 
-接下来，我们按 `Esc` 按钮进入命令模式，然后输入 `m` 表示我们正在编写 [Markdown](http://daringfireball.net/projects/markdown/)，这是一种类似于（但比 LaTeX 简单）的标记语言。
+接下来，我们按`Esc`按钮进入命令模式，然后输入`m`表示我们正在编写[Markdown](http://daringfireball.net/projects/markdown/)，这是一种类似于（但比 LaTeX 简单）的标记语言。
 
-（你也可以使用鼠标从菜单项列表下方的 `Code` 下拉框中选择 `Markdown`。）
+（你也可以使用鼠标从菜单项列表下方的`Code`下拉框中选择`Markdown`。）
 
-现在我们 `Shift+Enter` 来生成这个：
+现在我们`Shift+Enter`来生成这个：
 
 ### 2.5.4 共享 Notebooks
 
-Notebook 文件只是以 [JSON](https://en.wikipedia.org/wiki/JSON) 结构化的文本文件，通常以 `.ipynb` 结尾。
+Notebook 文件只是以[JSON](https://en.wikipedia.org/wiki/JSON)结构化的文本文件，通常以`.ipynb`结尾。
 
-你可以通过通常的文件共享方式共享它们——或者使用 [nbviewer](http://nbviewer.jupyter.org/) 等网络服务。
+你可以通过通常的文件共享方式共享它们——或者使用[nbviewer](http://nbviewer.jupyter.org/)等网络服务。
 
 你在该网站上看到的笔记本是**静态**的 HTML 表示。
 
-要运行一个，请单击下载图标将其下载为 `.ipynb` 文件。
+要运行一个，请单击下载图标将其下载为`.ipynb`文件。
 
 将其保存在某处，从 Jupyter 仪表板导航到它，然后如上所述运行。![](img/522729_1_En_2_Figd_HTML.png)![](img/522729_1_En_2_Fige_HTML.png)![](img/522729_1_En_2_Figf_HTML.png)![](img/522729_1_En_2_Figg_HTML.png)© 作者，根据 Springer Nature Singapore Pte Ltd. 2022 的独家许可。T. T. Teoh, Z. Rong《Python 人工智能》机器学习：基础、方法与应用[`doi.org/10.1007/978-981-16-8615-3_3`](https://doi.org/10.1007/978-981-16-8615-3_3)
 
@@ -503,11 +484,11 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，�
 
 > **学习成果：**
 
-> *   学习如何将文件和包导入 Python。
+> * 学习如何将文件和包导入 Python。
 
-> *   了解 Python 中的列表。
+> * 了解 Python 中的列表。
 
-> *   学习如何在 Python 中使用各种循环。
+> * 学习如何在 Python 中使用各种循环。
 
 ## 3.1 概述
 
@@ -543,27 +524,27 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，�
 
 程序的前两行从外部代码库导入功能。
 
-
-
-
 第一行导入了 NumPy，这是一个广受欢迎的 Python 包，常用于以下任务：
 
-*   处理数组（向量和矩阵）
+* 处理数组（向量和矩阵）
 
-*   常用数学函数，如 `cos` 和 `sqrt`
+* 常用数学函数，如`cos`和`sqrt`
 
-*   生成随机数
+* 生成随机数
 
-*   线性代数等
+* 线性代数等
 
-执行 `import numpy as np` 后，我们就可以通过 `np.attribute` 这种语法来访问这些属性。
+执行`import numpy as np`后，我们就可以通过`np.attribute`这种语法来访问这些属性。
 
 这里还有两个例子：
+
 ![](img/522729_1_En_3_Figb_HTML.png) ![](img/522729_1_En_3_Figc_HTML.png)
+
 我们也可以使用以下语法：
+
 ![](img/522729_1_En_3_Figd_HTML.png)
 
-但前一种方法（使用短名称 `np`）更方便，也更标准。
+但前一种方法（使用短名称`np`）更方便，也更标准。
 
 #### 为什么需要这么多导入？
 
@@ -581,46 +562,51 @@ Python 程序通常需要多个导入语句。
 
 事实上，一个包就是一个目录，其中包含：
 
-1.  包含 Python 代码的文件——在 Python 术语中称为**模块**。
+1. 包含 Python 代码的文件——在 Python 术语中称为**模块**。
 
-2.  可能还有一些可被 Python 访问的编译代码（例如，从 C 或 FORTRAN 代码编译而来的函数）。
+2. 可能还有一些可被 Python 访问的编译代码（例如，从 C 或 FORTRAN 代码编译而来的函数）。
 
-3.  一个名为 `__init__.py` 的文件，它指定了当我们输入 `import package_name` 时将执行什么内容。
+3. 一个名为`__init__.py`的文件，它指定了当我们输入`import package_name`时将执行什么内容。
 
 事实上，如果你稍加留意，可以很容易地在你的电脑上找到并探索 NumPy 的目录。
 
 在这台机器上，它位于
+
 ![](img/522729_1_En_3_Fige_HTML.png)
 
 #### 子包
 
-考虑这行代码 `𝜖_values = np.random.randn(100)`。
+考虑这行代码`𝜖_values = np.random.randn(100)`。
 
-这里 `np` 指的是 NumPy 包，而 `random` 是 NumPy 的一个**子包**。
+这里`np`指的是 NumPy 包，而`random`是 NumPy 的一个**子包**。
 
 子包就是另一个包的子目录中的包。
 
 ### 3.3.2 直接导入名称
 
 回顾一下我们之前看到的这段代码：
+
 ![](img/522729_1_En_3_Figf_HTML.png)
+
 这是访问 NumPy 平方根函数的另一种方式
+
 ![](img/522729_1_En_3_Figg_HTML.png)
 
 这样也可以。
 
-优点是，如果我们在代码中经常使用 `sqrt`，可以减少输入。
+优点是，如果我们在代码中经常使用`sqrt`，可以减少输入。
 
 缺点是，在一个长程序中，这两行代码可能被许多其他行隔开。
 
-那么，如果读者想知道 `sqrt` 的来源，就会更困难。
+那么，如果读者想知道`sqrt`的来源，就会更困难。
 
 ### 3.3.3 随机抽样
 
 回到我们绘制白噪声的程序，导入语句之后的最后三行是
+
 ![](img/522729_1_En_3_Figh_HTML.png)
 
-第一行生成 100 个（准）独立的标准正态分布随机数，并将它们存储在 `𝜖_values` 中。
+第一行生成 100 个（准）独立的标准正态分布随机数，并将它们存储在`𝜖_values`中。
 
 接下来的两行生成绘图。
 
@@ -637,68 +623,80 @@ Python 程序通常需要多个导入语句。
 ### 3.4.1 使用 for 循环的版本
 
 这是一个说明 for 循环和 Python 列表的版本。
+
 ![](img/522729_1_En_3_Figi_HTML.png)
+
 简而言之，
 
-*   第一行设置了时间序列的所需长度。
+* 第一行设置了时间序列的所需长度。
 
-*   下一行创建了一个名为 `𝜖_values` 的空*列表*，用于存储我们生成的 *𝜖* [*t*] 值。
+* 下一行创建了一个名为`𝜖_values`的空*列表*，用于存储我们生成的 *𝜖* [*t*] 值。
 
-*   语句 `# empty list` 是一个*注释*，会被 Python 解释器忽略。
+* 语句`# empty list`是一个*注释*，会被 Python 解释器忽略。
 
-*   接下来的三行是 for 循环，它重复抽取一个新的随机数 *𝜖* [*t*] 并将其附加到列表 `𝜖_values` 的末尾。
+* 接下来的三行是 for 循环，它重复抽取一个新的随机数 *𝜖* [*t*] 并将其附加到列表`𝜖_values`的末尾。
 
-*   最后两行生成绘图并将其显示给用户。
+* 最后两行生成绘图并将其显示给用户。
 
 让我们更详细地研究这个程序的某些部分。
 
 ### 3.4.2 列表
 
-考虑语句 `𝜖_values = []`，它创建了一个空列表。
+考虑语句`𝜖_values = []`，它创建了一个空列表。
 
 列表是一种*原生 Python 数据结构*，用于将一组对象分组。
 
 例如，尝试
+
 ![](img/522729_1_En_3_Figj_HTML.png)
 
-`x` 的第一个元素是一个[整数](https://en.wikipedia.org/wiki/Integer_%2528computer_science%2529)，下一个是[字符串](https://en.wikipedia.org/wiki/String_%2528computer_science%2529)，第三个是[布尔值](https://en.wikipedia.org/wiki/Boolean_data_type)。
+`x`的第一个元素是一个[整数](https://en.wikipedia.org/wiki/Integer_%2528computer_science%2529)，下一个是[字符串](https://en.wikipedia.org/wiki/String_%2528computer_science%2529)，第三个是[布尔值](https://en.wikipedia.org/wiki/Boolean_data_type)。
 
-向列表添加值时，我们可以使用语法 `list_name.append(some_value)`。
+向列表添加值时，我们可以使用语法`list_name.append(some_value)`。
+
 ![](img/522729_1_En_3_Figk_HTML.png) ![](img/522729_1_En_3_Figl_HTML.png)
 
-这里 `append()` 是所谓的*方法*，它是一个“附加到”对象上的函数——在这个例子中，是列表 `x`。
+这里`append()`是所谓的*方法*，它是一个“附加到”对象上的函数——在这个例子中，是列表`x`。
 
 我们稍后会学习关于方法的所有内容，但为了让你有个概念，
 
-*   Python 对象，如列表、字符串等，都有用于操作对象中包含数据的方法。
+* Python 对象，如列表、字符串等，都有用于操作对象中包含数据的方法。
 
-*   字符串对象有[字符串方法](https://docs.python.org/3/library/stdtypes.html#string-methods)，列表对象有[列表方法](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)，等等。
+* 字符串对象有[字符串方法](https://docs.python.org/3/library/stdtypes.html#string-methods)，列表对象有[列表方法](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)，等等。
 
-另一个有用的列表方法是 `pop()`
+另一个有用的列表方法是`pop()`
+
 ![](img/522729_1_En_3_Figm_HTML.png) ![](img/522729_1_En_3_Fign_HTML.png) ![](img/522729_1_En_3_Figo_HTML.png)
-Python 中的列表是零基索引的（与 C、Java 或 Go 类似），因此第一个元素通过 `x[0]` 引用。
+
+Python 中的列表是零基索引的（与 C、Java 或 Go 类似），因此第一个元素通过`x[0]`引用。
+
 ![](img/522729_1_En_3_Figp_HTML.png) ![](img/522729_1_En_3_Figq_HTML.png)
 
 ### 3.4.3 for 循环
 
 现在让我们考虑[上面程序](https://www.docs/part1/python_by_example:firstloopprog)中的 for 循环，它是
+
 ![](img/522729_1_En_3_Figr_HTML.png)
 
-Python 在继续之前会执行缩进的两行代码 `ts_length` 次。
+Python 在继续之前会执行缩进的两行代码`ts_length`次。
 
 这两行代码被称为一个代码块，因为它们构成了我们正在循环的代码“块”。
 
 与大多数其他语言不同，Python *仅通过缩进*来识别代码块的范围。
 
-在我们的程序中，缩进在 `𝜖_values.append(e)` 行之后减少，告诉 Python 这一行标志着代码块的下限。
+在我们的程序中，缩进在`𝜖_values.append(e)`行之后减少，告诉 Python 这一行标志着代码块的下限。
 
 关于缩进的更多内容将在下面讨论——现在，让我们看另一个 for 循环的例子
+
 ![](img/522729_1_En_3_Figs_HTML.png)
+
 上面的例子有助于说明 for 循环的工作原理：当我们执行如下形式的循环时
+
 ![](img/522729_1_En_3_Figt_HTML.png)
+
 Python 解释器执行以下操作：
 
-*   对于序列的每个元素，它将名称 `variable_name` “绑定”到该元素，然后执行代码块。
+* 对于序列的每个元素，它将名称`variable_name`“绑定”到该元素，然后执行代码块。
 
 序列对象实际上可以是一个非常通用的对象，我们很快就会看到。
 
@@ -712,39 +710,39 @@ Python 解释器执行以下操作：
 
 一旦你习惯了，这是一件好事。它
 
-*   强制执行干净、一致的缩进，提高了可读性。
+* 强制执行干净、一致的缩进，提高了可读性。
 
-*   去除了杂乱，例如其他语言中使用的括号或 end 语句。
+* 去除了杂乱，例如其他语言中使用的括号或 end 语句。
 
 另一方面，要正确做到这一点需要一点注意，所以请记住：
 
-*   代码块开始之前的行总是以冒号结尾
+* 代码块开始之前的行总是以冒号结尾
 
-    *   `for i in range(10):`
+  * `for i in range(10):`
 
-    *   `if x > y:`
+  * `if x > y:`
 
-    *   `while x < 100:`
+  * `while x < 100:`
 
-    *   等等。
+  * 等等。
 
-*   代码块中的所有行**必须具有相同数量的缩进**。
+* 代码块中的所有行**必须具有相同数量的缩进**。
 
-*   Python 的标准是 4 个空格，你应该使用这个标准。
+* Python 的标准是 4 个空格，你应该使用这个标准。
 
 ### 3.4.5 While 循环
 
 for 循环是 Python 中最常见的迭代技术。
 
-
-
 但是，为了便于说明，让我们修改[上面的程序](https://www.docs/part1/python_by_example:firstloopprog)，改用 while 循环来实现。
+
 ![](img/522729_1_En_3_Figu_HTML.png)
+
 请注意
 
-*   while 循环的代码块同样仅由缩进界定。
+* while 循环的代码块同样仅由缩进界定。
 
-*   语句 `i = i + 1` 可以替换为 `i += 1`。
+* 语句`i = i + 1`可以替换为`i += 1`。
 
 ## 3.5 另一个应用
 
@@ -756,18 +754,25 @@ for 循环是 Python 中最常见的迭代技术。
 
 初始余额为 *b* [0]，利率为 *r*。
 
-余额从时期 *t* 到 *t* + 1 的更新遵循
+
+
+余额从时期 `t` 到 `t + 1` 的更新遵循
+
 ![ $$\displaystyle \begin{aligned} b_{t+1} = (1 + r) b_t\end{aligned} $$ ](img/522729_1_En_3_Chapter_TeX_Equ1.png)
+
 (3.1)
-在下面的代码中，我们生成并绘制由 (3.1) 生成的序列 *b* [0], *b* [1], …, *b* [*T*]。
+
+在下面的代码中，我们生成并绘制由 (3.1) 生成的序列 `b[0]`, `b[1]`, …, `b[T]`。
+
 我们不使用 Python 列表来存储这个序列，而是使用 NumPy 数组。
+
 ![](img/522729_1_En_3_Figv_HTML.png)
 
 语句 `b = np.empty(T+1)` 在内存中为 `T+1` 个（浮点）数分配存储空间。
 
-这些数字由 for 循环填充。
+这些数字由 `for` 循环填充。
 
-在开始时分配内存比使用 Python 列表和 append 更高效，因为后者必须反复向操作系统请求存储空间。
+在开始时分配内存比使用 Python 列表和 `append` 更高效，因为后者必须反复向操作系统请求存储空间。
 
 请注意，我们为图表添加了图例——这是你将在练习中被要求使用的功能。
 
@@ -778,18 +783,22 @@ for 循环是 Python 中最常见的迭代技术。
 ### 3.6.1 练习 1
 
 你的第一个任务是模拟并绘制相关时间序列
+
 ![ $$\displaystyle \begin{aligned} x_{t+1} = \alpha \, x_t + \epsilon_{t+1} \quad \text{where} \quad x_0 = 0 \quad \text{and} \quad t = 0,\ldots,T \end{aligned}$$ ](img/522729_1_En_3_Chapter_TeX_Equa.png)
-冲击序列 {*𝜖* [*t*]} 被假定为独立同分布且服从标准正态分布。
+
+冲击序列 `{𝜖[t]}` 被假定为独立同分布且服从标准正态分布。
+
 在你的解决方案中，将导入语句限制为
+
 ![](img/522729_1_En_3_Figw_HTML.png)
 
-设置 *T* = 200 和 *α* = 0.9。
+设置 `T = 200` 和 `α = 0.9`。
 
 ### 3.6.2 练习 2
 
-从你的练习 2 的解决方案开始，绘制三个模拟的时间序列，分别对应 *α* = 0、*α* = 0.8 和 *α* = 0.98 的情况。
+从你的练习 2 的解决方案开始，绘制三个模拟的时间序列，分别对应 `α = 0`、`α = 0.8` 和 `α = 0.98` 的情况。
 
-使用 for 循环遍历 *α* 值。
+使用 `for` 循环遍历 `α` 值。
 
 如果可以，添加图例以帮助区分这三个时间序列。
 
@@ -802,46 +811,53 @@ for 循环是 Python 中最常见的迭代技术。
 ### 3.6.3 练习 3
 
 与之前的练习类似，绘制时间序列
-![ $$\displaystyle \begin{aligned} x_{t+1} = \alpha \, |x_t| + \epsilon_{t+1} \quad \text{where} \quad x_0 = 0 \quad \text{and} \quad t = 0,\ldots,T \end{aligned}$$ ](img/522729_1_En_3_Chapter_TeX_Equb.png)
-使用 *T* = 200、*α* = 0.9 和与之前相同的 {*𝜖* [*t*]}。
 
-在线搜索一个可用于计算绝对值 |*x* [*t*]| 的函数。
+![ $$\displaystyle \begin{aligned} x_{t+1} = \alpha \, |x_t| + \epsilon_{t+1} \quad \text{where} \quad x_0 = 0 \quad \text{and} \quad t = 0,\ldots,T \end{aligned}$$ ](img/522729_1_En_3_Chapter_TeX_Equb.png)
+
+使用 `T = 200`、`α = 0.9` 和与之前相同的 `{𝜖[t]}`。
+
+在线搜索一个可用于计算绝对值 `|x[t]|` 的函数。
 
 ### 3.6.4 练习 4
 
 几乎所有编程语言的一个重要方面是分支和条件。
 
-在 Python 中，条件通常使用 if–else 语法实现。
+在 Python 中，条件通常使用 `if–else` 语法实现。
 
-这是一个示例，它为数组中的每个负数打印 − 1，为每个非负数打印 1
+这是一个示例，它为数组中的每个负数打印 `−1`，为每个非负数打印 `1`
+
 ![](img/522729_1_En_3_Figx_HTML.png)
+
 ![](img/522729_1_En_3_Figy_HTML.png)
 
 现在，为练习 3 编写一个新的解决方案，不使用现有函数来计算绝对值。
 
-用 if–else 条件替换这个现有函数。
+用 `if–else` 条件替换这个现有函数。
 
 ### 3.6.5 练习 5
 
 这是一个更难的练习，需要一些思考和规划。
 
-任务是使用[蒙特卡洛](https://en.wikipedia.org/wiki/Monte_Carlo_method)方法来计算 *π* 的近似值。
+任务是使用[蒙特卡洛](https://en.wikipedia.org/wiki/Monte_Carlo_method)方法来计算 `π` 的近似值。
 
 除了以下内容外，不使用任何导入
+
 ![](img/522729_1_En_3_Figz_HTML.png)
+
 你的提示如下：
 
-*   如果 *U* 是单位正方形 (0, 1)² 上的二元均匀随机变量，那么 *U* 落在 (0, 1)² 的子集 *B* 中的概率等于 *B* 的面积。
+*   如果 `U` 是单位正方形 `(0, 1)²` 上的二元均匀随机变量，那么 `U` 落在 `(0, 1)²` 的子集 `B` 中的概率等于 `B` 的面积。
 
-*   如果 *U* [1], …, *U* [*n*] 是 *U* 的独立同分布副本，那么随着 *n* 变大，落在 *B* 中的比例收敛于落在 *B* 中的概率。
+*   如果 `U[1], …, U[n]` 是 `U` 的独立同分布副本，那么随着 `n` 变大，落在 `B` 中的比例收敛于落在 `B` 中的概率。
 
-*   对于一个圆，*面积* = *π* ∗ *半径* ²。
+*   对于一个圆，`面积 = π ∗ 半径²`。
 
 ## 3.7 解答
 
 ### 3.7.1 练习 1
 
 这是一个解决方案。
+
 ![](img/522729_1_En_3_Figaa_HTML.png)
 
 ### 3.7.2 练习 2
@@ -851,39 +867,51 @@ for 循环是 Python 中最常见的迭代技术。
 ### 3.7.3 练习 3
 
 这是一个解决方案：
+
 ![](img/522729_1_En_3_Figac_HTML.png)
 
 ### 3.7.4 练习 4
 
 这是一种方法：
+
 ![](img/522729_1_En_3_Figad_HTML.png)
+
 这是编写相同内容的更简洁方式：
+
 ![](img/522729_1_En_3_Figae_HTML.png)
 
 ### 3.7.5 练习 5
 
 考虑嵌入在单位正方形中的直径为 1 的圆。
 
-设 *A* 为其面积，*r* = 1∕2 为其半径。
+设 `A` 为其面积，`r = 1∕2` 为其半径。
 
-如果我们知道 *π*，那么我们可以通过 *A* = *πr* ² 来计算 *A*。
+如果我们知道 `π`，那么我们可以通过 `A = πr²` 来计算 `A`。
 
-但这里的重点是计算 *π*，我们可以通过 *π* = *A*∕*r* ² 来实现。
+但这里的重点是计算 `π`，我们可以通过 `π = A∕r²` 来实现。
 
-总结：如果我们能估计直径为 1 的圆的面积，那么除以 *r* ² = (1∕2)² = 1∕4 就能得到 *π* 的估计值。
+总结：如果我们能估计直径为 1 的圆的面积，那么除以 `r² = (1∕2)² = 1∕4` 就能得到 `π` 的估计值。
 
 我们通过采样二元均匀分布并查看落入圆中的比例来估计面积。
+
 ![](img/522729_1_En_3_Figaf_HTML.png)
+
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_4`](https://doi.org/10.1007/978-981-16-8615-3_4)
 
 # 4. Python 基础
 
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -903,15 +931,15 @@ Python 基础编程始于理解语言中使用的基本变量、类型和运算�
 Python 是一种语法非常简单的解释型语言。学习任何新语言的第一步都是输出“Hello, World!”。
 
 你将在 Jupyter Notebook 中打开一个新的笔记本：
+
 ![](img/522729_1_En_4_Figa_HTML.png)
+
 注意两件事：
 
-*   下拉菜单项显示为 code。
+*   下拉菜单项显示为 `code`。
 *   其下方文本输入框的布局（以 `In []:` 开头）。
 
-
-
-此代码块用于编写代码。你也可以通过菜单列表选择 markdown 来将其用于结构化文本块，例如本教程。本教程不会教授 markdown，但你可以在此处[了解更多](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)。
+此代码块用于编写代码。你也可以通过菜单列表选择 `markdown` 来将其用于结构化文本块，例如本教程。本教程不会教授 `markdown`，但你可以在此处[了解更多](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)。
 
 接下来的教程类似于 [Learn Python](https://www.learnpython.org/)，不过你将在自己的计算机上运行示例。
 
@@ -942,17 +970,11 @@ Python 使用缩进来表示需要一起执行的代码部分。制表符和空�
 任何非受保护的文本术语都可以是变量。请注意 Python 变量的命名约定。`x` 也可以很容易地重写为你的名字。通常，最好尽可能描述性地命名我们的变量。这允许我们像阅读文本一样阅读算法/代码（即，代码描述了它自己）。它也有助于其他人理解你编写的代码。
 
 *   要为变量赋特定值，请使用 `=`。
-
 *   要测试变量是否具有特定值，请使用布尔运算符：
-
     *   等于：`==`
-
     *   不等于：`!=`
-
     *   大于：`>`
-
     *   小于：`<`
-
 *   你还可以使用 `#` 符号为代码添加有用的注释。任何以 `#` 开头的行都不会被解释器执行。就我个人而言，我发现详细记录我的思考过程非常有用，因为通常当你稍后回来编写代码时，你不记得为什么这样做，做了什么，或者你的代码应该做什么。这在团队环境中尤其重要，因为不同的成员正在为同一个代码库做贡献。
 
 ## 4.3 变量和类型
@@ -1018,7 +1040,6 @@ print(z)
 你还可以将字符串与变量的占位符组合在一起：
 
 *   使用 `format` 将变量添加到字符串中，例如，`"Variable {}".format(x)` 将用变量 `x` 的值替换字符串中的 `{}`。
-
 *   浮点数可能会失控（想象一下在字符串中包含一个有 30 位小数的数字），你可以使用 `"Variable {:10.4f}".format(x)` 来格式化它，其中 `10` 是分配给浮点数的空间量（如果你需要对齐一列数字，这很有用；你也可以省略它以包含所有有效数字），`.4f` 是小数点后的位数。根据需要调整这些。
 
 ```
@@ -1050,16 +1071,10 @@ print(mylist[10])
 让我们用一个稍微复杂的例子来总结一下。但首先，一些新的语法：
 
 *   使用 `isinstance` 检查你拥有的变量类型，例如，如果 `x` 是浮点数，`isinstance(x, float)` 将为 `True`。
-
 *   你已经见过 `for`，但你可以通过将列表包装在术语 `enumerate` 中来获取循环计数，例如，`for count, x in enumerate(mylist)` 将为你提供列表中每个项目的计数。
-
 *   使用 `sort` 可以将列表按数字或字母顺序排序。
-
 *   获取列表中的项目数量就像询问 `len(list)` 一样简单。
-
 *   如果你想计算特定变量在列表中出现的次数，请使用 `list.count(x)`（其中 `x` 是你感兴趣的变量）。
-
-
 
 自己动手试试看。
 
@@ -1111,53 +1126,44 @@ print(mylist[10])
 
 你可以对字符串使用运算符完成令人惊讶的大量操作。
 
+
+
 ![](img/522729_1_En_4_Figan_HTML.png) ![](img/522729_1_En_4_Figao_HTML.png) ![](img/522729_1_En_4_Figap_HTML.png)
 
 需要记住的一点是，字符串是字符的列表。这意味着你可以对字符串执行许多列表操作。此外，与列表相比，你还可以对字符串执行一些新的操作。
 
-*   使用 `string.index("l")` 获取特定字母首次出现的索引，其中 `l` 是你要查找的字母。
-
-*   与列表一样，使用 `string.count("l")` 计算特定字母的出现次数。
-
-*   使用 `string[start:end]` 获取字符串的切片，例如 `string[3:7]`。如果你不确定字符串的结尾，记住可以使用负数从末尾开始计数，例如 `string[:-3]` 可以获取从第一个字符到倒数第三个字符的切片。
-
-*   你还可以使用 `string[start:stop:step]` "步进"遍历字符串，例如 `string[2:6:2]`，这将跳过字符 2 和 5 之间的字符（即 6 是边界）。
-
-*   你可以使用负的 "步长" 来反转字符的顺序，例如 `string[::-1]`。
-
-*   你可以使用 `string.upper()` 和 `string.lower()` 将字符串转换为大写或小写。
-
+*   使用`string.index("l")`获取特定字母首次出现的索引，其中`l`是你要查找的字母。
+*   与列表一样，使用`string.count("l")`计算特定字母的出现次数。
+*   使用`string[start:end]`获取字符串的切片，例如`string[3:7]`。如果你不确定字符串的结尾，记住可以使用负数从末尾开始计数，例如`string[:-3]`可以获取从第一个字符到倒数第三个字符的切片。
+*   你还可以使用`string[start:stop:step]`"步进"遍历字符串，例如`string[2:6:2]`，这将跳过字符 2 和 5 之间的字符（即 6 是边界）。
+*   你可以使用负的 "步长" 来反转字符的顺序，例如`string[::-1]`。
+*   你可以使用`string.upper()`和`string.lower()`将字符串转换为大写或小写。
 *   测试字符串是否以子字符串开头或结尾：
-
-    *   `string.startswith(substring)` 返回 `True` 或 `False`
-
-    *   `string.endswith(substring)` 返回 `True` 或 `False`
-
-*   使用 `in` 测试字符串是否包含子字符串，因此 `substring in string` 将返回 `True` 或 `False`。
-
-*   你可以使用 `.split(s)` 将字符串拆分成一个真正的列表，其中 `s` 是用于拆分的特定字符，例如 `s = ","` 或 `s = " "`。你可以看到这对于拆分包含数字数据的文本可能很有用。
+    *   `string.startswith(substring)`返回`True`或`False`
+    *   `string.endswith(substring)`返回`True`或`False`
+*   使用`in`测试字符串是否包含子字符串，因此`substring in string`将返回`True`或`False`。
+*   你可以使用`.split(s)`将字符串拆分成一个真正的列表，其中`s`是用于拆分的特定字符，例如`s = ","`或`s = " "`。你可以看到这对于拆分包含数字数据的文本可能很有用。
 
 ![](img/522729_1_En_4_Figaq_HTML.png) ![](img/522729_1_En_4_Figar_HTML.png)
 
 ## 4.5 逻辑条件
 
-在关于[缩进](https://www.docs/part1/basic_python:Indentation)的部分，你已经了解了 `if` 语句和一组布尔运算符，这些运算符允许你测试不同的变量。
+在关于[缩进](https://www.docs/part1/basic_python:Indentation)的部分，你已经了解了`if`语句和一组布尔运算符，这些运算符允许你测试不同的变量。
 
-在布尔运算符列表中，又增加了一组新的比较运算符：`and`、`or` 和 `in`。
+在布尔运算符列表中，又增加了一组新的比较运算符：`and`、`or`和`in`。
 
 ![](img/522729_1_En_4_Figas_HTML.png) ![](img/522729_1_En_4_Figat_HTML.png)
 
-这些可以与 `if` 一起使用来创建细致的比较。你可以使用 `if`、`elif` 和 `else` 进行一系列比较。
+这些可以与`if`一起使用来创建细致的比较。你可以使用`if`、`elif`和`else`进行一系列比较。
 
 请记住，代码必须正确缩进，否则你会得到意想不到的结果。
 
 ![](img/522729_1_En_4_Figau_HTML.png) ![](img/522729_1_En_4_Figav_HTML.png) ![](img/522729_1_En_4_Figaw_HTML.png) ![](img/522729_1_En_4_Figax_HTML.png)
 
-两个特殊情况是 `not` 和 `is`。
+两个特殊情况是`not`和`is`。
 
-*   `not` 用于获取特定布尔测试的相反结果，例如 `not(False)` 返回 `True`。
-
-*   `is` 表面上看似乎与 `==` 类似，但它测试的是实际对象是否相同，而不是对象所反映的值是否相等。
+*   `not`用于获取特定布尔测试的相反结果，例如`not(False)`返回`True`。
+*   `is`表面上看似乎与`==`类似，但它测试的是实际对象是否相同，而不是对象所反映的值是否相等。
 
 一个快速演示：
 
@@ -1167,25 +1173,20 @@ print(mylist[10])
 
 循环遍历给定的序列，并且——在这里——确保缩进正确至关重要，否则你会得到意想不到的结果，不知道哪些内容在循环内部或外部。
 
-*   For 循环，`for`，用于遍历列表。在 `for` 循环中还有一些新的语法：
-
-    *   在[列表](https://www.docs/part1/basic_python:Lists)部分，你看到了 `enumerate`，它允许你计算循环次数。
-
-    *   `range` 创建一个整数列表用于循环，`range(start, stop)` 创建一个介于 `start` 和 `stop` 之间的整数列表，或者 `range(num)` 创建一个从零开始到 `num` 的列表，或者 `range(start, stop, step)` 以 `step` 为增量遍历列表。
-
-*   While 循环，`while`，在特定条件为 `True` 时执行。`while` 的一些新语法是：
-
-    *   `while` 是一个条件语句（它需要一个测试返回 `True`），这意味着我们可以在 `while` 循环中使用 `else`（但不能在 `for` 循环中使用）
+*   For 循环，`for`，用于遍历列表。在`for`循环中还有一些新的语法：
+    *   在[列表](https://www.docs/part1/basic_python:Lists)部分，你看到了`enumerate`，它允许你计算循环次数。
+    *   `range`创建一个整数列表用于循环，`range(start, stop)`创建一个介于`start`和`stop`之间的整数列表，或者`range(num)`创建一个从零开始到`num`的列表，或者`range(start, stop, step)`以`step`为增量遍历列表。
+*   While 循环，`while`，在特定条件为`True`时执行。`while`的一些新语法是：
+    *   `while`是一个条件语句（它需要一个测试返回`True`），这意味着我们可以在`while`循环中使用`else`（但不能在`for`循环中使用）
 
 ![](img/522729_1_En_4_Figba_HTML.png) ![](img/522729_1_En_4_Figbb_HTML.png)
 
-密切关注那个 `while` 循环中的缩进。如果 `count += 1` 在循环外部会发生什么？
+密切关注那个`while`循环中的缩进。如果`count += 1`在循环外部会发生什么？
 
 如果你需要提前退出循环或跳过某一步会发生什么？
 
-*   `break` 立即退出 `while` 或 `for` 循环。
-
-*   `continue` 跳过当前循环并返回到循环条件。
+*   `break`立即退出`while`或`for`循环。
+*   `continue`跳过当前循环并返回到循环条件。
 
 ![](img/522729_1_En_4_Figbc_HTML.png) ![](img/522729_1_En_4_Figbd_HTML.png)
 
@@ -1195,17 +1196,17 @@ print(mylist[10])
 
 编写冗长的代码来完成这项工作既乏味又耗时。列表推导式是一种高效且简洁的方式来实现这一目标。
 
-
-
 举个例子，假设我们有一个句子，想要计算每个单词的长度，但跳过所有的“the”：
-![](img/522729_1_En_4_Figbe_HTML.png) ![](img/522729_1_En_4_Figbf_HTML.png)
+
+![](img/522729_1_En_4_Figbe_HTML.png) ![](img/522729_1_En_4_Figbf_HTML.png)
 
 ## 4.8 异常处理
 
 在本节教程的剩余部分，我们将重点介绍一些更高级的语法和方法。
 
 在 Python 基础：字符串中，你看到了使用`+`运算符连接字符串和整数的指令如何导致错误：
-![](img/522729_1_En_4_Figbg_HTML.png) ![](img/522729_1_En_4_Figbh_HTML.png)
+
+![](img/522729_1_En_4_Figbg_HTML.png) ![](img/522729_1_En_4_Figbh_HTML.png)
 
 在 Python 中，这被称为异常。这里的特定异常是`TypeError`。获取异常对于编码至关重要，因为它允许你修复语法错误、捕获传递错误变量或代码行为异常的故障。
 
@@ -1216,43 +1217,45 @@ print(mylist[10])
 当这种情况发生时，你需要一种方法来尝试执行你的代码，然后安全地捕获任何预期的异常。
 
 *   使用`try`和`except`测试和捕获异常。
-
 *   捕获特定错误，而不是所有错误，因为你仍然需要了解任何意外情况；否则，你可能会花费数小时试图找出一个被你的程序故意忽略的错误。
-
 *   使用例如`except (IndexError, TypeError):`来链接异常。这里是所有[常见异常](https://docs.python.org/3/library/exceptions.html)的链接。
 
-![](img/522729_1_En_4_Figbi_HTML.png) ![](img/522729_1_En_4_Figbj_HTML.png)
+![](img/522729_1_En_4_Figbi_HTML.png) ![](img/522729_1_En_4_Figbj_HTML.png)
 
 你也可以使用`raise`故意触发异常。要更进一步编写自己的异常类型，请参考[此解释](https://stackoverflow.com/a/26938914)。
-![](img/522729_1_En_4_Figbk_HTML.png) ![](img/522729_1_En_4_Figbl_HTML.png)
+
+![](img/522729_1_En_4_Figbk_HTML.png) ![](img/522729_1_En_4_Figbl_HTML.png)
 
 ### 4.8.1 集合
 
 集合是没有重复条目的列表。你可能可以编写一个排序算法或字典来实现相同的目的，但集合更快、更灵活。
-![](img/522729_1_En_4_Figbm_HTML.png) 
+
+![](img/522729_1_En_4_Figbm_HTML.png)
 
 *   使用`set`创建一组唯一的术语。
-
 *   要获取两个集合共有的成员，使用`set1.intersection(set2)`。
-
 *   获取一个集合和另一个集合的唯一成员，使用`set1.symmetric_difference(set2)`。
-
 *   要获取调用集合（即调用点函数的那个集合）的唯一成员，使用`set1.difference(set2)`。
-
 *   要获取两个列表的所有成员，使用`set1.union(set2)`。
 
-![](img/522729_1_En_4_Figbn_HTML.png)![](img/522729_1_En_4_Figbo_HTML.png) ![](img/522729_1_En_4_Figbp_HTML.png)
+![](img/522729_1_En_4_Figbn_HTML.png) ![](img/522729_1_En_4_Figbo_HTML.png) ![](img/522729_1_En_4_Figbp_HTML.png)
 
 © 作者，根据与 Springer Nature Singapore Pte Ltd 的独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_5`](https://doi.org/10.1007/978-981-16-8615-3_5)
 
 # 5. 中级 Python
 
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡，新加坡
+
 (2) 南洋理工大学，新加坡，新加坡
 
 ## 摘要
@@ -1282,22 +1285,18 @@ Python 是[开源](https://en.wikipedia.org/wiki/Open-source_software)的，这�
 你也可以轻松地与他人共享你的函数，为他们节省时间。
 
 *   你使用`def`构建一个函数，像这样：`def function_name(parameters): code return response`。
-
 *   `return`是可选的，但它允许你将函数执行的任何任务的结果返回到调用函数的位置。
-
 *   要测试一个对象是否是函数（即可调用的），使用`callable`，例如，`callable(function)`将返回`1`。
 
-![](img/522729_1_En_5_Figa_HTML.png)![](img/522729_1_En_5_Figb_HTML.png)
+![](img/522729_1_En_5_Figa_HTML.png) ![](img/522729_1_En_5_Figb_HTML.png)
 
 参数可以是任何变量，例如整数、字符串、列表、字典，甚至是其他函数。这就是你开始意识到在代码中留下注释和解释的重要性，因为你需要确保使用函数的任何人都知道函数期望的变量以及它们的顺序。
-
-
 
 函数也可以执行计算，并将结果返回给调用它的任何对象。
 
 ![](img/522729_1_En_5_Figc_HTML.png) ![](img/522729_1_En_5_Figd_HTML.png) ![](img/522729_1_En_5_Fige_HTML.png)
 
-你可以看到，在 `say_hello_to_user` 函数中交换 `username` 和 `greeting` 会令人困惑，但在 `sum_two_numbers` 中交换数字则不会引起问题。
+你可以看到，在`say_hello_to_user`函数中交换`username`和`greeting`会令人困惑，但在`sum_two_numbers`中交换数字则不会引起问题。
 
 你不仅可以从函数中调用函数，还可以创建本身就是函数或函数结果的变量。
 
@@ -1307,9 +1306,8 @@ Python 是[开源](https://en.wikipedia.org/wiki/Open-source_software)的，这�
 
 在函数中编写注释的一种更好的方式称为文档字符串。
 
-*   文档字符串写在三组反引号之间的结构化文本中，例如 `""" This is a docstring """`。
-
-*   你可以通过调用 `function.__doc__` 来访问函数的文档字符串。
+*   文档字符串写在三组反引号之间的结构化文本中，例如`""" This is a docstring """`。
+*   你可以通过调用`function.__doc__`来访问函数的文档字符串。
 
 ![](img/522729_1_En_5_Figh_HTML.png) ![](img/522729_1_En_5_Figi_HTML.png)
 
@@ -1325,33 +1323,25 @@ Python 是[开源](https://en.wikipedia.org/wiki/Open-source_software)的，这�
 
 让我们来解析一下新的语法。
 
-*   你通过调用 `class()` 来实例化一个类。如果你只调用 `class` 而不加括号，你将获得对象本身。这很有用，因为你可以像传递变量一样传递类。
-
-*   类的所有变量和函数都通过点号调用 `.function()` 或 `.variable` 来访问。你甚至可以向你创建的类添加新的函数和变量。但请记住，这些不会存在于你创建的新类中，因为你没有更改底层代码。
-
-*   类中的函数需要一个基本参数，按照惯例称为 `self`。关于为什么需要 `self` 有一个复杂的解释，但简而言之，可以将其视为对象本身的实例。因此，在类内部，`self.function` 是类调用其组件函数的方式。
-
+*   你通过调用`class()`来实例化一个类。如果你只调用`class`而不加括号，你将获得对象本身。这很有用，因为你可以像传递变量一样传递类。
+*   类的所有变量和函数都通过点号调用`.function()`或`.variable`来访问。你甚至可以向你创建的类添加新的函数和变量。但请记住，这些不会存在于你创建的新类中，因为你没有更改底层代码。
+*   类中的函数需要一个基本参数，按照惯例称为`self`。关于为什么需要`self`有一个复杂的解释，但简而言之，可以将其视为对象本身的实例。因此，在类内部，`self.function`是类调用其组件函数的方式。
 *   你也可以像以前一样访问文档字符串。
 
 ![](img/522729_1_En_5_Figl_HTML.png) ![](img/522729_1_En_5_Figm_HTML.png) ![](img/522729_1_En_5_Fign_HTML.png)
 
-类可以用一组可用的变量来初始化自身。这使得 `self` 引用更加明确，并且允许你向类传递参数以设置初始值。
+类可以用一组可用的变量来初始化自身。这使得`self`引用更加明确，并且允许你向类传递参数以设置初始值。
 
-*   使用特殊函数 `def __init__(self)` 初始化一个类。
-
-*   使用 `__init__(self, arguments)` 向函数传递参数。
-
+*   使用特殊函数`def __init__(self)`初始化一个类。
+*   使用`__init__(self, arguments)`向函数传递参数。
 *   我们还可以区分参数和关键字参数：
-
-    *   **参数**：这些以通常的方式传递，作为一个单独的项，例如 `my_function(argument)`。
-
-    *   **关键字参数**：这些以你想到字典的方式传递，例如 `my_function(keyword_argument = value)`。这也是一种用默认值初始化参数的方法。如果该参数有默认值而你省略了它，它将被应用而不会导致函数失败。
-
-    *   函数通常需要传递大量的参数和关键字参数，这可能会变得混乱。你也可以将参数列表视为一个列表，将关键字参数列表视为一个字典。处理这个问题的一种更整洁的方式是像这样引用你的参数和关键字参数，`my_function(*args, **kwargs)`，其中 `*args` 将作为有序列表提供给函数，`**kwargs` 作为字典提供。
+    *   **参数**：这些以通常的方式传递，作为一个单独的项，例如`my_function(argument)`。
+    *   **关键字参数**：这些以你想到字典的方式传递，例如`my_function(keyword_argument = value)`。这也是一种用默认值初始化参数的方法。如果该参数有默认值而你省略了它，它将被应用而不会导致函数失败。
+    *   函数通常需要传递大量的参数和关键字参数，这可能会变得混乱。你也可以将参数列表视为一个列表，将关键字参数列表视为一个字典。处理这个问题的一种更整洁的方式是像这样引用你的参数和关键字参数，`my_function(*args, **kwargs)`，其中`*args`将作为有序列表提供给函数，`**kwargs`作为字典提供。
 
 ![](img/522729_1_En_5_Figo_HTML.png) ![](img/522729_1_En_5_Figp_HTML.png) ![](img/522729_1_En_5_Figq_HTML.png)
 
-在开发过程中，在函数调用中使用 `*args` 和 `**kwargs` 使得在更改参数顺序或数量时，无需逐行检查调用你的函数的代码并进行调试，从而更容易更改代码。
+在开发过程中，在函数调用中使用`*args`和`**kwargs`使得在更改参数顺序或数量时，无需逐行检查调用你的函数的代码并进行调试，从而更容易更改代码。
 
 这减少了错误，提高了可读性，并使编码体验更加愉快和高效。
 
@@ -1361,47 +1351,44 @@ Python 是[开源](https://en.wikipedia.org/wiki/Open-source_software)的，这�
 
 Python 中的模块是一组封装了单一且相关任务集的类或函数。包是收集在一起形成一个单一专注单元的一组模块。这也可以称为库。
 
-创建模块就像将你的类代码保存在扩展名为 `.py` 的文件中一样简单（就像文本文件以 `.txt` 结尾一样）。
+创建模块就像将你的类代码保存在扩展名为`.py`的文件中一样简单（就像文本文件以`.txt`结尾一样）。
 
 ### 5.3.1 编写模块
+
+
+
+# 模块与包
 
 库中的一组模块有一套特定的要求。假设我们希望开发一个乒乓球游戏。我们可以将游戏逻辑放在一个模块中，将绘制游戏的功能放在另一个模块中。这将导致一个具有以下文件结构的文件夹：
 
 ![](img/522729_1_En_5_Figr_HTML.png)
 
-每个文件中将包含一组函数。假设在 `draw.py` 中有一个名为 `draw_game` 的函数。如果你想将 `draw_game` 函数导入到 `game.py` 文件中，惯例如下：
+每个文件中将包含一组函数。假设在`draw.py`中有一个名为`draw_game`的函数。如果你想将`draw_game`函数导入到`game.py`文件中，惯例如下：
 
 ![](img/522729_1_En_5_Figs_HTML.png)
 
-这将导入 `draw.py` 文件中的所有内容。之后，你可以通过调用 `draw.draw_game` 等方式来访问文件中的函数。
+这将导入`draw.py`文件中的所有内容。之后，你可以通过调用`draw.draw_game`等方式来访问文件中的函数。
 
 或者，你可以直接访问每个函数，只导入你需要的内容（因为有些文件可能非常大，你不一定希望导入所有内容）：
 
 ![](img/522729_1_En_5_Figt_HTML.png)
 
-你并不总是想从解释器（如 Jupyter Notebook）运行程序。当你直接从命令行运行程序时，你需要一个名为 `main` 的特殊函数，然后按如下方式执行：
+你并不总是想从解释器（如 Jupyter Notebook）运行程序。当你直接从命令行运行程序时，你需要一个名为`main`的特殊函数，然后按如下方式执行：
 
 ![](img/522729_1_En_5_Figu_HTML.png)
 
-将这些结合起来，从命令行调用 `game.py` 的语法将是：
+将这些结合起来，从命令行调用`game.py`的语法将是：
 
-*   Python 函数和类可以保存到扩展名为 `.py` 的文件中以供重用。
-
-*   你可以使用 `import filename`（不带 `.py` 扩展名）从这些文件导入函数，或者使用 `from filename import class, function1, function2` 从该文件导入特定的函数或类。
-
-*   你可能会注意到，在运行程序后，Python 会自动创建一个同名但扩展名为 `.pyc` 的文件。这是文件的编译版本，会自动发生。
-
-*   如果你打算从命令行运行文件，你必须插入一个 `main` 函数并按如下方式调用它：`if __name__ == '__main__': main()`。
-
-*   如果一个模块有大量你打算在自己的代码中使用的函数，那么你可以指定一个自定义名称来使用。例如，我们将在下一节学习的一个模块叫做 `pandas`。惯例是将其导入为 `import pandas as pd`。现在你将使用点号表示法 `pd.function` 来访问 `pandas` 中的函数。
-
-*   你还可以根据逻辑条件导入模块。如果你在相同的名称下导入这些选项，你的代码不会受到逻辑结果的影响。
+- Python 函数和类可以保存到扩展名为`.py`的文件中以供重用。
+- 你可以使用`import filename`（不带`.py`扩展名）从这些文件导入函数，或者使用`from filename import class, function1, function2`从该文件导入特定的函数或类。
+- 你可能会注意到，在运行程序后，Python 会自动创建一个同名但扩展名为`.pyc`的文件。这是文件的编译版本，会自动发生。
+- 如果你打算从命令行运行文件，你必须插入一个`main`函数并按如下方式调用它：`if __name__ == '__main__': main()`。
+- 如果一个模块有大量你打算在自己的代码中使用的函数，那么你可以指定一个自定义名称来使用。例如，我们将在下一节学习的一个模块叫做`pandas`。惯例是将其导入为`import pandas as pd`。现在你将使用点号表示法`pd.function`来访问`pandas`中的函数。
+- 你还可以根据逻辑条件导入模块。如果你在相同的名称下导入这些选项，你的代码不会受到逻辑结果的影响。
 
 将所有这些结合在一个伪代码示例中（即，此代码不起作用，因此不要尝试执行它）：
 
 ![](img/522729_1_En_5_Figv_HTML.png) ![](img/522729_1_En_5_Figw_HTML.png)
-
-
 
 使用以下伪代码，程序将会中断。不过请注意，这展示了在 Jupyter Notebook 中尝试代码片段是多么“安全”。不会造成任何损害。
 
@@ -1409,27 +1396,40 @@ Python 中的模块是一组封装了单一且相关任务集的类或函数。�
 
 内置模块种类繁多。Jupyter Notebook 还附带了更多第三方模块供你探索。
 
-*   导入模块后，`dir(module)` 可以让你查看该库中所有已实现函数的列表。
-
-*   你也可以通过 `help(module)` 阅读模块文档字符串中的帮助信息。
+- 导入模块后，`dir(module)`可以让你查看该库中所有已实现函数的列表。
+- 你也可以通过`help(module)`阅读模块文档字符串中的帮助信息。
 
 让我们来探索一个你将在本课程后续部分使用和学习的模块：`pandas`。
 
-我们将打印 `pandas` 文档字符串的前 1000 个字符。
+我们将打印`pandas`文档字符串的前 1000 个字符。
 
-![](img/522729_1_En_5_Figx_HTML.png) ![](img/522729_1_En_5_Figy_HTML.png)![](img/522729_1_En_5_Figz_HTML.png)![](img/522729_1_En_5_Figaa_HTML.png)与文档字符串类似，`pandas` 中的函数和属性列表可能极其庞大。我们将截取库中的前 15 个。为了辅助开发，我们总是可以打开另一个 shell，在交互模式下启动 `python`，并尝试不同模块中的一些函数和属性。![](img/522729_1_En_5_Figab_HTML.png) ![](img/522729_1_En_5_Figac_HTML.png)另外，请注意目录是按字母顺序排序的。要查找任何变量，我们总是可以使用列表推导式和过滤器。例如，要查找所有以“d”开头的属性，我们可以：![](img/522729_1_En_5_Figad_HTML.png) ![](img/522729_1_En_5_Figae_HTML.png)或者，我们可以使用 `filter` 来帮助我们获取所需的属性：![](img/522729_1_En_5_Figaf_HTML.png) ![](img/522729_1_En_5_Figag_HTML.png)
+![](img/522729_1_En_5_Figx_HTML.png) ![](img/522729_1_En_5_Figy_HTML.png)![](img/522729_1_En_5_Figz_HTML.png)![](img/522729_1_En_5_Figaa_HTML.png)
+
+与文档字符串类似，`pandas`中的函数和属性列表可能极其庞大。我们将截取库中的前 15 个。为了辅助开发，我们总是可以打开另一个 shell，在交互模式下启动`python`，并尝试不同模块中的一些函数和属性。
+
+![](img/522729_1_En_5_Figab_HTML.png) ![](img/522729_1_En_5_Figac_HTML.png)
+
+另外，请注意目录是按字母顺序排序的。要查找任何变量，我们总是可以使用列表推导式和过滤器。例如，要查找所有以“d”开头的属性，我们可以：
+
+![](img/522729_1_En_5_Figad_HTML.png) ![](img/522729_1_En_5_Figae_HTML.png)
+
+或者，我们可以使用`filter`来帮助我们获取所需的属性：
+
+![](img/522729_1_En_5_Figaf_HTML.png) ![](img/522729_1_En_5_Figag_HTML.png)
 
 ## 5.5 编写包
 
-包是包含多个模块和文件的库。它们存储在目录中，并有一个重要要求：每个包都是一个目录，该目录**必须**包含一个初始化文件，其名称（毫不意外）为 `__init__.py`。
+包是包含多个模块和文件的库。它们存储在目录中，并有一个重要要求：每个包都是一个目录，该目录**必须**包含一个初始化文件，其名称（毫不意外）为`__init__.py`。
 
-该文件可以完全为空，但它会随 `import` 函数一起被导入和执行。这允许你设置一些规则或初始步骤，以便在首次导入包时执行。
+该文件可以完全为空，但它会随`import`函数一起被导入和执行。这允许你设置一些规则或初始步骤，以便在首次导入包时执行。
 
 你可能担心——由于 Python 文件和代码的模块化特性——你可能会多次导入同一个库。Python 会进行跟踪，并且只会导入（并初始化）该包一次。
 
-`__init__.py` 文件的一个有用之处在于，你可以使用命令 `from package import *` 来限制导入的内容！[](images/522729_1_En_5_Chapter/522729_1_En_5_Figah_HTML.png)
+`__init__.py`文件的一个有用之处在于，你可以使用命令`from package import *`来限制导入的内容！
 
-这意味着 `from package import *` 实际上只导入了 `class1` 和 `class2`。
+![](images/522729_1_En_5_Chapter/522729_1_En_5_Figah_HTML.png)
+
+这意味着`from package import *`实际上只导入了`class1`和`class2`。
 
 接下来的两个部分是可选的，因为在你当前的开发实践阶段，你不太可能需要编写此类代码，但了解 Python 如何以更高级的方式使用可能会很有用。
 
@@ -1439,7 +1439,13 @@ Python 具有作用域的概念。在类或函数内部创建的变量仅在该�
 
 有时你希望有一个全局参数对所有函数可用，有时你希望一个变量对特定函数可用，而不被更广泛地使用。能够实现这一点的函数称为闭包，而闭包始于嵌套函数。
 
-嵌套函数是在另一个函数内部定义的函数。这些嵌套函数可以访问在外部作用域中创建的变量。![](img/522729_1_En_5_Figai_HTML.png) ![](img/522729_1_En_5_Figaj_HTML.png)记住函数也是对象很有用，因此我们可以简单地将嵌套函数作为响应返回。![](img/522729_1_En_5_Figak_HTML.png) ![](img/522729_1_En_5_Figal_HTML.png)
+嵌套函数是在另一个函数内部定义的函数。这些嵌套函数可以访问在外部作用域中创建的变量。
+
+![](img/522729_1_En_5_Figai_HTML.png) ![](img/522729_1_En_5_Figaj_HTML.png)
+
+记住函数也是对象很有用，因此我们可以简单地将嵌套函数作为响应返回。
+
+![](img/522729_1_En_5_Figak_HTML.png) ![](img/522729_1_En_5_Figal_HTML.png)
 
 ## 5.7 装饰器
 
@@ -1449,15 +1455,37 @@ Python 具有作用域的概念。在类或函数内部创建的变量仅在该�
 
 一个例子是在网站中。某些函数只有在用户有权执行时才应执行。在每个函数中测试这一点是乏味的。
 
-Python 有将函数封装在闭包中的语法。这称为装饰器，其形式如下：![](img/522729_1_En_5_Figam_HTML.png)
+Python 有将函数封装在闭包中的语法。这称为装饰器，其形式如下：
 
-这等同于 `function = decorator(function)`，类似于上一节中闭包的结构方式。
+![](img/522729_1_En_5_Figam_HTML.png)
 
-举个简单的例子，我们有：![](img/522729_1_En_5_Figan_HTML.png) ![](img/522729_1_En_5_Figao_HTML.png)你既可以修改输出，也可以修改输入。![](img/522729_1_En_5_Figap_HTML.png) ![](img/522729_1_En_5_Figaq_HTML.png) ![](img/522729_1_En_5_Figar_HTML.png)你可以使用装饰器在运行函数之前检查参数是否满足某些条件。![](img/522729_1_En_5_Figas_HTML.png) ![](img/522729_1_En_5_Figat_HTML.png)然而，有时你希望向装饰器传递新参数，以便在执行函数之前执行某些操作。这依赖于双重嵌套函数。![](img/522729_1_En_5_Figau_HTML.png) ![](img/522729_1_En_5_Figav_HTML.png)© 作者，根据 Springer Nature Singapore Pte Ltd. 2022 的独家许可。T. T. Teoh, Z. Rong《Python 人工智能：机器学习基础、方法与应用》[`doi.org/10.1007/978-981-16-8615-3_6`](https://doi.org/10.1007/978-981-16-8615-3_6)
+这等同于`function = decorator(function)`，类似于上一节中闭包的结构方式。
+
+举个简单的例子，我们有：
+
+![](img/522729_1_En_5_Figan_HTML.png) ![](img/522729_1_En_5_Figao_HTML.png)
+
+你既可以修改输出，也可以修改输入。
+
+![](img/522729_1_En_5_Figap_HTML.png) ![](img/522729_1_En_5_Figaq_HTML.png) ![](img/522729_1_En_5_Figar_HTML.png)
+
+你可以使用装饰器在运行函数之前检查参数是否满足某些条件。
+
+![](img/522729_1_En_5_Figas_HTML.png) ![](img/522729_1_En_5_Figat_HTML.png)
+
+然而，有时你希望向装饰器传递新参数，以便在执行函数之前执行某些操作。这依赖于双重嵌套函数。
+
+![](img/522729_1_En_5_Figau_HTML.png) ![](img/522729_1_En_5_Figav_HTML.png)
+
+© 作者，根据 Springer Nature Singapore Pte Ltd. 2022 的独家许可。T. T. Teoh, Z. Rong《Python 人工智能：机器学习基础、方法与应用》[`doi.org/10.1007/978-981-16-8615-3_6`](https://doi.org/10.1007/978-981-16-8615-3_6)
 
 # 6. 高级 Python
 
-Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，新加坡，新加坡(2)南洋理工大学，新加坡，新加坡
+Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
+
+(1)南洋商学院，南洋理工大学，新加坡，新加坡
+
+(2)南洋理工大学，新加坡，新加坡
 
 ## 摘要
 
@@ -1465,41 +1493,45 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，�
 
 > **学习成果：**
 >
-> *   理解 Python 魔法方法以及什么是 Pythonic 代码。
-> *   学习并应用 Python 中的面向对象概念。
-> *   理解 Python 中的 MRO（方法解析顺序）是如何实现的。
-> *   探索高级技巧和窍门。
+> - 理解 Python 魔法方法以及什么是 Pythonic 代码。
+> - 学习并应用 Python 中的面向对象概念。
+> - 理解 Python 中的 MRO（方法解析顺序）是如何实现的。
+> - 探索高级技巧和窍门。
 
 现在我们将尝试涵盖该语言的一些高级特性。
 
 ## 6.1 Python 魔法方法
 
-
-
 在探讨魔法方法之前，我们先快速概览一下不同的方法命名约定：
 
 ![](img/522729_1_En_6_Figa_HTML.png)
+
 ![](img/522729_1_En_6_Figb_HTML.png)
+
 ![](img/522729_1_En_6_Figc_HTML.png)
 
-因此，我们可以看到，在类外部无法访问私有方法，这是由于名称修饰（name mangling）造成的。可以使用内置的 `dir` 方法来检查成员。
+因此，我们可以看到，在类外部无法访问私有方法，这是由于名称修饰（name mangling）造成的。可以使用内置的`dir`方法来检查成员。
 
 ![](img/522729_1_En_6_Figd_HTML.png)
+
 ![](img/522729_1_En_6_Fige_HTML.png)
 
-如我们所见，名称已更改为 `_A_foo`，这就是它“私有”的唯一原因；如果我们通过其修饰后的名称显式调用它，它是完全可以访问的。
+如我们所见，名称已更改为`_A_foo`，这就是它“私有”的唯一原因；如果我们通过其修饰后的名称显式调用它，它是完全可以访问的。
 
 ![](img/522729_1_En_6_Figf_HTML.png)
+
 ![](img/522729_1_En_6_Figg_HTML.png)
 
-值得注意的是，`__magic_method__` 格式除非使用预定义的名称，否则不会执行任何特殊操作。同时强烈建议你只覆盖内置的魔法方法，而不是像我之前那样重新定义自己的。
+值得注意的是，`__magic_method__`格式除非使用预定义的名称，否则不会执行任何特殊操作。同时强烈建议你只覆盖内置的魔法方法，而不是像我之前那样重新定义自己的。
 
 ![](img/522729_1_En_6_Figh_HTML.png)
+
 ![](img/522729_1_En_6_Figi_HTML.png)
 
-你甚至可以添加诸如 `slicing capabilities`（切片能力）之类的功能。
+你甚至可以添加诸如`slicing capabilities`（切片能力）之类的功能。
 
 ![](img/522729_1_En_6_Figj_HTML.png)
+
 ![](img/522729_1_En_6_Figk_HTML.png)
 
 注意：我们只涵盖了所有“魔法”函数中非常小的一部分。请务必查阅官方 Python 文档以获取详尽的参考。
@@ -1510,11 +1542,12 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，�
 
 任务：新加坡元（SGD）与欧元（EUR）的汇率为 1 比 1.8。对新加坡元和欧元进行一些算术运算。
 
-*   将 20 新加坡元加到 40 欧元上，并以新加坡元为单位给出答案。
-*   从 40 欧元中减去 20 新加坡元，并以新加坡元为单位给出答案。
-*   从 100 新加坡元中减去 20 欧元，并以欧元为单位给出答案。
+- 将 20 新加坡元加到 40 欧元上，并以新加坡元为单位给出答案。
+- 从 40 欧元中减去 20 新加坡元，并以新加坡元为单位给出答案。
+- 从 100 新加坡元中减去 20 欧元，并以欧元为单位给出答案。
 
 ![](img/522729_1_En_6_Figl_HTML.png)
+
 ![](img/522729_1_En_6_Figm_HTML.png)
 
 答案看起来不太理想。
@@ -1526,11 +1559,17 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，�
 ### 6.1.2 解答
 
 ![](img/522729_1_En_6_Fign_HTML.png)
+
 ![](img/522729_1_En_6_Figo_HTML.png)
+
 ![](img/522729_1_En_6_Figp_HTML.png)
+
 ![](img/522729_1_En_6_Figq_HTML.png)
+
 ![](img/522729_1_En_6_Figr_HTML.png)
+
 ![](img/522729_1_En_6_Figs_HTML.png)
+
 ![](img/522729_1_En_6_Figt_HTML.png)
 
 ## 6.2 推导式
@@ -1539,57 +1578,86 @@ Python 推导式为我们提供了一种有趣的方式来填充内置数据结�
 
 ![](img/522729_1_En_6_Figu_HTML.png)
 
-我们还可以使用 `if` 语句和嵌套循环来定义稍微复杂一些的表达式。
+我们还可以使用`if`语句和嵌套循环来定义稍微复杂一些的表达式。
 
 ![](img/522729_1_En_6_Figv_HTML.png)
+
 ![](img/522729_1_En_6_Figw_HTML.png)
+
 ![](img/522729_1_En_6_Figx_HTML.png)
+
 ![](img/522729_1_En_6_Figy_HTML.png)
+
 ![](img/522729_1_En_6_Figz_HTML.png)
+
 ![](img/522729_1_En_6_Figaa_HTML.png)
+
 ![](img/522729_1_En_6_Figab_HTML.png)
+
 ![](img/522729_1_En_6_Figac_HTML.png)
+
 ![](img/522729_1_En_6_Figad_HTML.png)
+
 ![](img/522729_1_En_6_Figae_HTML.png)
+
 ![](img/522729_1_En_6_Figaf_HTML.png)
+
 ![](img/522729_1_En_6_Figag_HTML.png)
 
 ## 6.3 函数式部分
 
-借鉴了许多函数式语言的概念，使代码看起来更优雅。列表推导式只是冰山一角。我们有内置的辅助函数，如 `lambda`、`filter`、`zip`、`map`、`all`、`any`，可以帮助我们编写更简洁的代码。除了内置组件，我们还有 `functools`（我不会涵盖），它甚至可以帮助我们处理偏函数和柯里化。
+借鉴了许多函数式语言的概念，使代码看起来更优雅。列表推导式只是冰山一角。我们有内置的辅助函数，如`lambda`、`filter`、`zip`、`map`、`all`、`any`，可以帮助我们编写更简洁的代码。除了内置组件，我们还有`functools`（我不会涵盖），它甚至可以帮助我们处理偏函数和柯里化。
 
 ![](img/522729_1_En_6_Figah_HTML.png)
+
 ![](img/522729_1_En_6_Figai_HTML.png)
+
 ![](img/522729_1_En_6_Figaj_HTML.png)
+
 ![](img/522729_1_En_6_Figak_HTML.png)
+
 ![](img/522729_1_En_6_Figal_HTML.png)
+
 ![](img/522729_1_En_6_Figam_HTML.png)
+
 ![](img/522729_1_En_6_Figan_HTML.png)
+
 ![](img/522729_1_En_6_Figao_HTML.png)
 
-尽管 `zip` 看起来微不足道，但它对于数学算法——矩阵、曲线拟合、插值、模式识别等——来说是一个相当重要的操作。它在工程应用中也非常重要，例如数字信号处理，其中你所做的大部分工作是组合多个信号或对它们应用线性变换——两者都基于样本索引，因此，使用 zip。
+尽管`zip`看起来微不足道，但它对于数学算法——矩阵、曲线拟合、插值、模式识别等——来说是一个相当重要的操作。它在工程应用中也非常重要，例如数字信号处理，其中你所做的大部分工作是组合多个信号或对它们应用线性变换——两者都基于样本索引，因此，使用`zip`。
 
 每次重新实现它并处理所有边缘情况等将会是一件很麻烦的事情。
 
 ![](img/522729_1_En_6_Figap_HTML.png)
+
 ![](img/522729_1_En_6_Figaq_HTML.png)
+
 ![](img/522729_1_En_6_Figar_HTML.png)
+
 ![](img/522729_1_En_6_Figas_HTML.png)
 
 ## 6.4 可迭代对象
 
-列表、字典和元组都是可迭代对象。也就是说，我们可以“迭代”它们。任何支持迭代器协议的对象都是迭代器。迭代器协议规定对象应覆盖 `__iter__` 魔法方法，该方法返回一个具有 `.next()` 方法并引发 `StopIteration` 异常的对象。
+列表、字典和元组都是可迭代对象。也就是说，我们可以“迭代”它们。任何支持迭代器协议的对象都是迭代器。迭代器协议规定对象应覆盖`__iter__`魔法方法，该方法返回一个具有`.next()`方法并引发`StopIteration`异常的对象。
 
 创建可迭代对象有 4 种关键方式：
 
 ![](img/522729_1_En_6_Figat_HTML.png)
+
 ![](img/522729_1_En_6_Figau_HTML.png)
+
 ![](img/522729_1_En_6_Figav_HTML.png)
+
 ![](img/522729_1_En_6_Figaw_HTML.png)
+
 ![](img/522729_1_En_6_Figax_HTML.png)
+
 ![](img/522729_1_En_6_Figay_HTML.png)
+
 ![](img/522729_1_En_6_Figaz_HTML.png)
+
 ![](img/522729_1_En_6_Figba_HTML.png)
+
 ![](img/522729_1_En_6_Figbb_HTML.png)
 
 ## 6.5 装饰器
@@ -1597,14 +1665,25 @@ Python 推导式为我们提供了一种有趣的方式来填充内置数据结�
 在开始讨论装饰器之前，我们需要了解一些关于闭包的知识。闭包是一个函数对象，它记住其所在作用域中的值，无论这些作用域是否仍然存在于内存中。最常见的情况是，我们在一个函数内部定义另一个函数并返回内部函数。如果内部函数的定义使用了外部函数中的变量/值，即使在返回后（并且不再处于外部函数的作用域内），它仍然保持对这些变量的引用。
 
 ![](img/522729_1_En_6_Figbc_HTML.png)
+
+
+
 ![](img/522729_1_En_6_Figbd_HTML.png)
+
 ![](img/522729_1_En_6_Figbe_HTML.png)
+
 ![](img/522729_1_En_6_Figbf_HTML.png)
+
 ![](img/522729_1_En_6_Figbg_HTML.png)
+
 ![](img/522729_1_En_6_Figbh_HTML.png)
+
 ![](img/522729_1_En_6_Figbi_HTML.png)
+
 ![](img/522729_1_En_6_Figbj_HTML.png)
+
 ![](img/522729_1_En_6_Figbk_HTML.png)
+
 ![](img/522729_1_En_6_Figbl_HTML.png)
 
 ## 6.6 面向对象编程进阶
@@ -1613,12 +1692,12 @@ Python 推导式为我们提供了一种有趣的方式来填充内置数据结�
 
 ### 6.6.1 混入
 
-
-
 让我们从这个继承模型开始：
+
 ![](img/522729_1_En_6_Figbm_HTML.png) ![](img/522729_1_En_6_Figbn_HTML.png) ![](img/522729_1_En_6_Figbo_HTML.png)
 
 如果混入（mixin）稍微复杂一些呢？（注意，无论情况变得多么复杂——本不应如此——Python 都绝不会让你创建循环依赖！）
+
 ![](img/522729_1_En_6_Figbp_HTML.png) ![](img/522729_1_En_6_Figbq_HTML.png) ![](img/522729_1_En_6_Figbr_HTML.png) ![](img/522729_1_En_6_Figbs_HTML.png)
 
 注意
@@ -1630,9 +1709,11 @@ MRO 也是 `super()` 以特定方式被调用的原因。你需要类和对象�
 接下来，让我们看看两个处理对象变量访问的魔术函数：`__getattr__` 和 `__setattr__`。`__getattr__` 方法返回对象的指定属性的值。如果未找到，则返回提供给函数的默认值。当尝试进行属性赋值时，会调用 `__setattr__`。
 
 这使我们能够方便地钩入属性设置和赋值。
+
 ![](img/522729_1_En_6_Figbt_HTML.png) ![](img/522729_1_En_6_Figbu_HTML.png)
 
 以下是一些用例。`__getattr__` 可以帮助我们重构和清理代码。这在很多地方都很方便，避免了将内容包装在 `try/except` 块中的需要。考虑以下情况：
+
 ![](img/522729_1_En_6_Figbv_HTML.png)
 
 该代码可以替换为
@@ -1640,11 +1721,13 @@ MRO 也是 `super()` 以特定方式被调用的原因。你需要类和对象�
 ```python
 foo = getattr(settings, 'FOO', None)
 ```
+
 ![](img/522729_1_En_6_Figbw_HTML.png) ![](img/522729_1_En_6_Figbx_HTML.png)
 
 ### 6.6.3 可调用对象
 
 你可以通过重写魔术方法 `__call__` 使对象可调用（一个函子）。你可以像调用函数一样调用该对象，而 `__call__` 方法将被调用。当你想要拥有更复杂的功能（如状态）加上数据，但又想保持函数的语法糖/简洁性时，这很有用。
+
 ![](img/522729_1_En_6_Figby_HTML.png) ![](img/522729_1_En_6_Figbz_HTML.png)
 
 ### 6.6.4 `__new__` 与 `__init__`
@@ -1652,17 +1735,21 @@ foo = getattr(settings, 'FOO', None)
 到目前为止，我们从未费心去了解 Python 对象是如何/何时创建的。`__init__` 函数只处理对象的初始化，而实际的创建发生在 `__new__` 中，后者可以被重写。
 
 来自 Python 邮件列表，我们有
+
 ![](img/522729_1_En_6_Figca_HTML.png) ![](img/522729_1_En_6_Figcb_HTML.png) ![](img/522729_1_En_6_Figcc_HTML.png)
 
 这种方法对于工厂设计模式很有用。
+
 ![](img/522729_1_En_6_Figcd_HTML.png) ![](img/522729_1_En_6_Figce_HTML.png)
 
 ## 6.7 属性
 
 属性是为实例变量访问添加行为的方式，即在访问变量时触发一个函数。这最常用于 getter 和 setter。
+
 ![](img/522729_1_En_6_Figcf_HTML.png)![](img/522729_1_En_6_Figcg_HTML.png) ![](img/522729_1_En_6_Figch_HTML.png)![](img/522729_1_En_6_Figci_HTML.png)
 
 那么这个魔法是如何发生的呢？属性是如何工作的？碰巧属性是数据描述符。描述符是具有 `__get__`、`__set__`、`__del__` 方法的对象。当作为成员变量访问时，相应的函数会被调用。属性是一个实现了此描述符接口的类，仅此而已。
+
 ![](img/522729_1_En_6_Figcj_HTML.png)
 
 ## 6.8 元类
@@ -1670,11 +1757,13 @@ foo = getattr(settings, 'FOO', None)
 元类是创建新类的类（或者更确切地说，其实例本身就是类的类）。当你想要动态创建自己的类型时，它们很有用。例如，当你必须基于描述文件（XML）创建类时——就像在某些基于 WSDL 构建的库（PyVmomi）的情况下，或者在你想要动态混合两种或多种类型的类以创建新类的情况下（例如，一个 VM 类型、一个 OS 类型和一个接口类型——用于自动化团队开发的 NuTest 框架）。
 
 另一个原因是在用户定义的类中强制执行某些检查/施加限制。就像在抽象基类（`ABCMeta`）的情况下。创建用户定义类的元类可以运行一些预检查（是否定义了某些函数等），并在需要时进行一些预处理（添加新方法等）。
+
 ![](img/522729_1_En_6_Figck_HTML.png)![](img/522729_1_En_6_Figcl_HTML.png)
 
 在这种情况下，我们看到“m”作为“Me”的一个实例按预期工作。这里我们使用元类只是为了打印出流程，但我们能做的远不止这些。
 
 另外，如果你注意到，我们看到 `__init__` 的参数与 `__new__` 的参数相同，这再次符合预期。
+
 ![](img/522729_1_En_6_Figcm_HTML.png)![](img/522729_1_En_6_Figcn_HTML.png)![](img/522729_1_En_6_Figco_HTML.png)![](img/522729_1_En_6_Figcp_HTML.png)
 
 注意
@@ -1684,15 +1773,21 @@ foo = getattr(settings, 'FOO', None)
 ![](img/522729_1_En_6_Figcq_HTML.png) ![](img/522729_1_En_6_Figcr_HTML.png) ![](img/522729_1_En_6_Figcs_HTML.png) ![](img/522729_1_En_6_Figct_HTML.png)
 
 © 作者，根据 Springer Nature Singapore Pte Ltd. 2022 的独家许可
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_7`](https://doi.org/10.1007/978-981-16-8615-3_7)
 
 # 7. 用于数据分析的 Python
 
 Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡，新加坡
+
 (2) 南洋理工大学，新加坡，新加坡
 
 ## 摘要
@@ -1705,8 +1800,6 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)
 > *   学习并应用来自核心数据分析库 `Numpy`、`Pandas` 和 `Matplotlib` 的一组基本方法。
 
 数据已成为我们这个时代最重要的语言，为从自动化机器的智能到医疗诊断中的预测分析等一切提供信息。此类系统的原始需求——数据、软件、分布式计算和传感器——成本的急剧下降和易于获取，正在推动数据驱动决策的采用和增长。
-
-
 
 随着收集个人和系统数据变得越来越容易，许多从未接受过相关培训的专业人士正艰难应对分析和数据管理技能的不足，以及拥有这些数据和工具所带来的伦理风险。
 
@@ -1780,9 +1873,6 @@ Jupyter Notebook 内置了一个有用的计时器函数。在任何代码行前
 我们现在可以直接对这些 Numpy 数组中的所有值执行操作。以下是两种简单的使用方法。
 
 *   逐元素计算：你可以像处理单个浮点数或整数一样处理 Numpy 数组。注意，它们必须具有相同的形状（即元素数量），或者你可以用单个浮点数或整数执行按位操作（对数组中的每个项目进行操作）。
-
-
-
 *   过滤：你可以通过执行布尔操作来快速过滤 Numpy 数组，例如 `np_array[np_array > num]`，或者，对于纯布尔响应，使用 `np_array > num`。
 
 ![](img/522729_1_En_7_Figc_HTML.png) ![](img/522729_1_En_7_Figd_HTML.png)
@@ -1823,31 +1913,43 @@ Pandas 的底层是 Numpy，因此它们关系密切且紧密集成。Pandas 允
 
 ![](img/522729_1_En_7_Figk_HTML.png) ![](img/522729_1_En_7_Figl_HTML.png)
 
-表格左侧的数字称为索引。这允许你引用特定的行。然而，Pandas 允许你设置自己的索引，就像我们设置日期范围索引那样。你可以将现有列之一设置为索引（只要它由唯一值组成），或者你可以设置一个新的自定义索引。
+
+
+表格左侧的数字称为索引。这允许你引用特定的行。然而，`Pandas` 允许你设置自己的索引，就像我们设置日期范围索引那样。你可以将现有列之一设置为索引（只要它由唯一值组成），或者你可以设置一个新的自定义索引。
 
 ![](img/522729_1_En_7_Figm_HTML.png) ![](img/522729_1_En_7_Fign_HTML.png)
 
-Pandas 可以处理异常庞大的数据集，包括数百万行。展示这些数据会占用空间，而且如果你只想看看数据长什么样（因为大多数时候你可以符号化地处理它），那可能会很痛苦。幸运的是，Pandas 提供了多种查看和审查数据的方法。
+`Pandas` 可以处理异常庞大的数据集，包括数百万行。展示这些数据会占用空间，而且如果你只想看看数据长什么样（因为大多数时候你可以符号化地处理它），那可能会很痛苦。幸运的是，`Pandas` 提供了多种查看和审查数据的方法。
 
 *   使用 `df.head()` 或 `df.tail(num)` 查看数据框的顶部和底部行，其中 `num` 是整数行数。
-*   分别使用 `df.index`、`df.columns` 和 `df.values` 查看索引、列和底层的 Numpy 数据。
+
+*   分别使用 `df.index`、`df.columns` 和 `df.values` 查看索引、列和底层的 `Numpy` 数据。
+
 *   使用 `df.describe()` 获取数据的快速统计摘要。
+
 *   使用 `df.T` 转置数据。
+
 *   使用 `df.sort_index(axis=1, ascending=False)` 按轴排序，其中 `axis=1` 指列，`axis=0` 指行。
+
 *   使用 `df.sort_values(by=column)` 按值排序。
 
 ![](img/522729_1_En_7_Figo_HTML.png) ![](img/522729_1_En_7_Figp_HTML.png) ![](img/522729_1_En_7_Figq_HTML.png) ![](img/522729_1_En_7_Figr_HTML.png) ![](img/522729_1_En_7_Figs_HTML.png) ![](img/522729_1_En_7_Figt_HTML.png) ![](img/522729_1_En_7_Figu_HTML.png) ![](img/522729_1_En_7_Figv_HTML.png) ![](img/522729_1_En_7_Figw_HTML.png) ![](img/522729_1_En_7_Figx_HTML.png) ![](img/522729_1_En_7_Figy_HTML.png) ![](img/522729_1_En_7_Figz_HTML.png) ![](img/522729_1_En_7_Figaa_HTML.png) ![](img/522729_1_En_7_Figab_HTML.png) ![](img/522729_1_En_7_Figac_HTML.png) ![](img/522729_1_En_7_Figad_HTML.png)
 
-#### 选择
+### 选择
 
-数据分析的第一步通常是过滤数据并获取你最感兴趣的切片。Pandas 有多种方法可以快速获取你想要的内容。
+数据分析的第一步通常是过滤数据并获取你最感兴趣的切片。`Pandas` 有多种方法可以快速获取你想要的内容。
 
-*   通过像字典一样访问数据框来选择单列，使用 `df[column]`，或者如果列名是单个单词，使用 `df.column`。这会返回一个 Series。
-*   像 Python 列表一样使用 `df[]` 选择切片，例如 `df[:3]`，或者通过切片索引，`df["20130102":"20130104"]`。
+*   通过像字典一样访问数据框来选择单列，使用 `df[column]`，或者如果列名是单个单词，使用 `df.column`。这会返回一个 `Series`。
+
+*   像 `Python` 列表一样使用 `df[]` 选择切片，例如 `df[:3]`，或者通过切片索引，`df["20130102":"20130104"]`。
+
 *   使用 `.loc` 按特定标签选择，例如：
+
     *   基于标签获取交叉部分，例如 `df.loc[index[0]]`。
+
     *   通过标签获取多轴数据，使用 `df.loc[:, ["A", "B"]]`，其中第一个 `:` 表示行的切片，第二个列表 `["A", "B"]` 表示列的列表。
-*   就像使用 Numpy 一样，你可以获取基于布尔值的选择，例如 `df[df.A > num]`。
+
+*   就像使用 `Numpy` 一样，你可以获取基于布尔值的选择，例如 `df[df.A > num]`。
 
 过滤和访问数据的方法还有很多，以及在数据框中设置数据的方法，但目前这些就足够了。
 
@@ -1855,9 +1957,9 @@ Pandas 可以处理异常庞大的数据集，包括数百万行。展示这些�
 
 ### 7.2.3 Matplotlib
 
-在最后一节，你将认识*Matplotlib*，一个相当普及且强大的 Python 绘图库。Jupyter Notebook 有一些“魔法”可以使用，比如 `%matplotlib inline`，它允许我们直接在这个笔记本中绘制图表。
+在最后一节，你将认识`Matplotlib`，一个相当普及且强大的 `Python` 绘图库。`Jupyter Notebook` 有一些“魔法”可以使用，比如 `%matplotlib inline`，它允许我们直接在这个笔记本中绘制图表。
 
-Matplotlib、Numpy 和 Pandas 构成了数据分析中三个最重要且最普及的工具。
+`Matplotlib`、`Numpy` 和 `Pandas` 构成了数据分析中三个最重要且最普及的工具。
 
 请注意，这只是对你可以用这些库做什么的最简要介绍。
 
@@ -1865,11 +1967,9 @@ Matplotlib、Numpy 和 Pandas 构成了数据分析中三个最重要且最普�
 
 ## 7.3 示例代码
 
-
-
 ![](img/522729_1_En_7_Figat_HTML.png) ![](img/522729_1_En_7_Figau_HTML.png)![](img/522729_1_En_7_Figb_HTML.png)![](img/522729_1_En_7_Figav_HTML.png) ![](img/522729_1_En_7_Figaw_HTML.png) ![](img/522729_1_En_7_Figax_HTML.png) ![](img/522729_1_En_7_Figay_HTML.png) ![](img/522729_1_En_7_Figaz_HTML.png)![](img/522729_1_En_7_Figba_HTML.png)
 
-以上就是关于 Python 及其在数据分析中应用的快速介绍。
+以上就是关于 `Python` 及其在数据分析中应用的快速介绍。
 
 # 第二部分 人工智能基础
 
@@ -1878,7 +1978,9 @@ Matplotlib、Numpy 和 Pandas 构成了数据分析中三个最重要且最普�
 # 8. 人工智能简介
 
 Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -1896,7 +1998,9 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
 人工智能是为机器编写的程序，以执行人类可以完成的任务。为人类可以完成的任务编写算法可能非常具有挑战性。人类思维可以做许多科学家无法理解，更不用说近似的事情。例如，我们如何为这些任务编写算法？
 
 1.  一首歌在收音机里播放，大多数音乐听众可以快速识别其流派，也许是艺术家，也可能是歌曲。
+
 2.  一位艺术评论家看到一幅他从未见过的画作，但他很可能能识别出其时代、媒介，也可能是艺术家。
+
 3.  一个婴儿在很小的时候就能认出她妈妈的脸。
 
 简单的答案是你无法为这些任务编写算法。算法使用数学。完成这些任务的人无法从数学上解释他们是如何得出这些结论的。他们能够取得这些成果是因为他们随着时间的推移学会了做这些事情。人工智能旨在计算机上模拟人类学习。
@@ -1920,6 +2024,7 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
 特别是对于大型数据集，可能很难知道你可能要处理多少个唯一术语，以及它们之间的关系。
 
 打开你自己的 `Jupyter Notebook` 并跟随代码操作：
+
 ![](img/522729_1_En_8_Figza_HTML.png)![](img/522729_1_En_8_Figa_HTML.png)
 
 这些是 `Pandas` 数据框的前 10 行。你可以将数据框想象成一个数据库表，允许你对整体数据进行批量操作，或搜索和过滤。
@@ -1933,11 +2038,10 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
 这个研究数据集、探索和巨大挫折的过程，被称为*数据整理*或*数据清洗*。
 
 在这种情况下，出版商很贴心地提供了另一个包含结构性元数据定义的表格。
+
 ![](img/522729_1_En_8_Figzb_HTML.png)![](img/522729_1_En_8_Figzc_HTML.png)
 
 列宽太窄，无法阅读完整文本。我们有两种方法可以加宽它们。第一种是调整数据框的输出样式。第二种是从每个单元格中提取文本并遍历一个列表。第一种更容易（一行代码），但第二种是演示如何使用数据框的机会。
-
-
 
 我们可以逐一探讨这些元数据术语，但第 2 到第 5 行似乎最为相关。
 
@@ -1949,7 +2053,7 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
 
 ![](img/522729_1_En_8_Figf_HTML.png)
 
-我们有四个术语，如果逐个输入我们感兴趣的每个术语会很繁琐，因此我们将使用循环。Python 使用空格缩进来组织代码。
+我们有四个术语，如果逐个输入我们感兴趣的每个术语会很繁琐，因此我们将使用循环。`Python` 使用空格缩进来组织代码。
 
 ![](img/522729_1_En_8_Figg_HTML.png)
 
@@ -1991,7 +2095,7 @@ Teik Toe Teoh^(1 ) 和 Zheng Rong^(2)
 
 我们立刻注意到一个问题。我们的“日期”不是日期类型，“病例数”也不是整数。这将在我们深入分析时给我们带来问题。幸运的是，转换起来既快速又简单。
 
-Pandas 会尝试确定每个值的对象类型并进行适当的分配。如果它无法确定，则默认将其转换为文本字符串。数字和日期的格式可能会以多种方式混淆，对于整数来说，最常见的情况是包含了逗号。
+`Pandas` 会尝试确定每个值的对象类型并进行适当的分配。如果它无法确定，则默认将其转换为文本字符串。数字和日期的格式可能会以多种方式混淆，对于整数来说，最常见的情况是包含了逗号。
 
 通常——特别是如果我们打算下载这些数据的每次更新并定期使用该系列数据时——我们可以在加载时指定转换。我们在开始时并不知道这些问题，所以现在直接修复它们。
 
@@ -2021,7 +2125,7 @@ Pandas 会尝试确定每个值的对象类型并进行适当的分配。如果�
 
 你可能希望数据清洗部分已经完成，但我们需要修复这个问题。我们还应该考虑到“Moklla”和“Say'on”的引入，它们是“Hadramaut”省的两个地区，这样我们才能确保列表中只有省（如果你之前阅读过元数据中的注释，可能已经注意到了这一点）。
 
-现在我们可以按需要修正的省组来过滤我们的数据框。这在 Python 中引入了几个新概念。第一个是*函数*的概念。这类似于我们一直在使用的库，比如 Pandas。函数将一些代码封装成一个可重用的对象，这样我们就不需要重复代码，并且可以随时调用它。
+现在我们可以按需要修正的省组来过滤我们的数据框。这在 `Python` 中引入了几个新概念。第一个是*函数*的概念。这类似于我们一直在使用的库，比如 `Pandas`。函数将一些代码封装成一个可重用的对象，这样我们就不需要重复代码，并且可以随时调用它。
 
 ![](img/522729_1_En_8_Figu_HTML.png)
 
@@ -2031,13 +2135,15 @@ Pandas 会尝试确定每个值的对象类型并进行适当的分配。如果�
 
 ![](img/522729_1_En_8_Figw_HTML.png)
 
+
+
 ![](img/522729_1_En_8_Figx_HTML.png)
 
 ![](img/522729_1_En_8_Figy_HTML.png)
 
 ![](img/522729_1_En_8_Figz_HTML.png)
 
-我们还可以创建一个折线图来查看病例数随时间的变化。这将是我们第一次使用*Matplotlib*，一个相当普及且强大的 Python 绘图库。Jupyter Notebook 有一些“魔法”命令，我们可以使用`%matplotlib inline`，它允许我们直接在这个笔记本中绘制图表。
+我们还可以创建一个折线图来查看病例数随时间的变化。这将是我们第一次使用`Matplotlib`，一个相当普及且强大的 Python 绘图库。Jupyter Notebook 有一些“魔法”命令，我们可以使用`%matplotlib inline`，它允许我们直接在这个笔记本中绘制图表。
 
 ![](img/522729_1_En_8_Figaa_HTML.png)
 
@@ -2054,8 +2160,6 @@ Pandas 会尝试确定每个值的对象类型并进行适当的分配。如果�
 ## 8.2 数据问题
 
 我们将探讨数据以及准确性方面的问题。
-
-
 
 坐在舒适的环境中操作电脑——无论是在安静的办公室，还是在你最爱的咖啡馆里听着嘈杂声与感受温暖——很容易让人对一张整洁的数字与描述表格产生信心。你或许会觉得数据在某种程度上，*令人安心地*，是“真实”的。
 
@@ -2142,8 +2246,6 @@ Pandas 会尝试确定每个值的对象类型并进行适当的分配。如果�
 *   柱状图
 *   柱状图和折线图的堆叠/面积变体
 
-
-
 ## 8.4 示例：用数据讲故事
 
 *   气泡图
@@ -2182,8 +2284,11 @@ Pandas 会尝试确定每个值的对象类型并进行适当的分配。如果�
 我们的第一步是改进在[初步探索](https://www.docs/part2/data_as_a_science:Initial-exploration)结束时绘制的折线图。我之前提到了*小多图*的概念，这是我们第一次绘制它的机会。注意，仅用几行代码就能实现很多效果，其中大部分（如下所示）是关于图表本身的格式化。
 
 ![](img/522729_1_En_8_Figac_HTML.png)
+
 ![](img/522729_1_En_8_Figad_HTML.png)
+
 ![](img/522729_1_En_8_Figae_HTML.png)
+
 ![](img/522729_1_En_8_Figc_HTML.png)
 
 请注意，即使采用精简格式，仍然可以轻松理解正在发生的事情，并且整体展示效果引人入胜。
@@ -2204,7 +2309,9 @@ HDX 正好有我们需要的[也门—行政边界](https://data.humdata.org/dat
 现在我们将创建一个 `GeoPandas` 数据框来打开 shapefile，然后将此数据框与我们现有的数据连接，以便我们可以绘制地图。
 
 ![](img/522729_1_En_8_Figaf_HTML.png)
+
 ![](img/522729_1_En_8_Figag_HTML.png)
+
 ![](img/522729_1_En_8_Figd_HTML.png)
 
 在这里，我们遇到了地图的一个根本限制；如果能展示事件进展的时间序列就好了。
@@ -2212,7 +2319,9 @@ HDX 正好有我们需要的[也门—行政边界](https://data.humdata.org/dat
 嗯，还记得小多图。所以，作为第一课的结束，这就是小多图地图的样子。
 
 ![](img/522729_1_En_8_Figah_HTML.png)
+
 ![](img/522729_1_En_8_Figai_HTML.png)
+
 ![](img/522729_1_En_8_Fige_HTML.png)
 
 这标志着本课和本案例研究的结束。你可以尝试使用代码，选择不同的列进行可视化（也许是“死亡人数”），并可以在库中了解更多关于如何呈现这些图表的信息。
@@ -2224,6 +2333,7 @@ HDX 正好有我们需要的[也门—行政边界](https://data.humdata.org/dat
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 (1)南洋商学院，南洋理工大学，新加坡，新加坡
+
 (2)南洋理工大学，新加坡，新加坡
 
 ## 摘要
@@ -2236,8 +2346,6 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 > *   在实际示例中应用数据清洗和数据整理技术。
 
 假设你正在处理一个机器学习项目。你决定使用你最喜欢的分类算法，结果发现训练数据集包含连续变量和分类变量的混合，你需要将一些变量转换为合适的格式。你意识到，如果不进行一些操作，你拥有的原始数据无法用于分析——你很快就会知道这就是数据整理。你需要清理这些杂乱的数据才能取得进展。
-
-
 
 在数据科学项目中，你常常需要处理杂乱或不完整的数据，这是很常见的情况。我们从不同数据源获取的原始数据，起初往往无法直接使用。你对原始数据进行的所有使其“干净”到足以输入分析算法的操作，都被称为数据整理或数据清洗。如果你想创建一个高效的 ETL（提取、转换、加载）管道，或者制作精美的数据可视化图表，你就应该准备好进行大量的数据整理工作。
 
@@ -2265,6 +2373,8 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 ### 9.2.2 映射
 
+
+
 ![](img/522729_1_En_9_Figab_HTML.png) ![](img/522729_1_En_9_Figac_HTML.png) ![](img/522729_1_En_9_Figad_HTML.png) ![](img/522729_1_En_9_Figae_HTML.png) ![](img/522729_1_En_9_Figaf_HTML.png) ![](img/522729_1_En_9_Figag_HTML.png) ![](img/522729_1_En_9_Figah_HTML.png)
 
 ## 9.3 异常值
@@ -2273,32 +2383,36 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 ## 9.4 排列
 
-![](img/522729_1_En_9_Figas_HTML.png)![](img/522729_1_En_9_Figat_HTML.png) ![](img/522729_1_En_9_Figau_HTML.png) ![](img/522729_1_En_9_Figav_HTML.png) ![](img/522729_1_En_9_Figaw_HTML.png) ![](img/522729_1_En_9_Figax_HTML.png) ![](img/522729_1_En_9_Figay_HTML.png) ![](img/522729_1_En_9_Figaz_HTML.png)
+![](img/522729_1_En_9_Figas_HTML.png) ![](img/522729_1_En_9_Figat_HTML.png) ![](img/522729_1_En_9_Figau_HTML.png) ![](img/522729_1_En_9_Figav_HTML.png) ![](img/522729_1_En_9_Figaw_HTML.png) ![](img/522729_1_En_9_Figax_HTML.png) ![](img/522729_1_En_9_Figay_HTML.png) ![](img/522729_1_En_9_Figaz_HTML.png)
 
 ## 9.5 合并与组合
 
-![](img/522729_1_En_9_Figba_HTML.png)![](img/522729_1_En_9_Figbb_HTML.png) ![](img/522729_1_En_9_Figbc_HTML.png) ![](img/522729_1_En_9_Figbd_HTML.png) ![](img/522729_1_En_9_Figbe_HTML.png) ![](img/522729_1_En_9_Figbf_HTML.png) ![](img/522729_1_En_9_Figbg_HTML.png) ![](img/522729_1_En_9_Figbh_HTML.png) ![](img/522729_1_En_9_Figbi_HTML.png) ![](img/522729_1_En_9_Figbj_HTML.png) ![](img/522729_1_En_9_Figbk_HTML.png) ![](img/522729_1_En_9_Figbl_HTML.png) ![](img/522729_1_En_9_Figbm_HTML.png) ![](img/522729_1_En_9_Figbn_HTML.png) ![](img/522729_1_En_9_Figbo_HTML.png) ![](img/522729_1_En_9_Figbp_HTML.png) ![](img/522729_1_En_9_Figbq_HTML.png) ![](img/522729_1_En_9_Figbr_HTML.png)
+![](img/522729_1_En_9_Figba_HTML.png) ![](img/522729_1_En_9_Figbb_HTML.png) ![](img/522729_1_En_9_Figbc_HTML.png) ![](img/522729_1_En_9_Figbd_HTML.png) ![](img/522729_1_En_9_Figbe_HTML.png) ![](img/522729_1_En_9_Figbf_HTML.png) ![](img/522729_1_En_9_Figbg_HTML.png) ![](img/522729_1_En_9_Figbh_HTML.png) ![](img/522729_1_En_9_Figbi_HTML.png) ![](img/522729_1_En_9_Figbj_HTML.png) ![](img/522729_1_En_9_Figbk_HTML.png) ![](img/522729_1_En_9_Figbl_HTML.png) ![](img/522729_1_En_9_Figbm_HTML.png) ![](img/522729_1_En_9_Figbn_HTML.png) ![](img/522729_1_En_9_Figbo_HTML.png) ![](img/522729_1_En_9_Figbp_HTML.png) ![](img/522729_1_En_9_Figbq_HTML.png) ![](img/522729_1_En_9_Figbr_HTML.png)
 
 ## 9.6 重塑与透视
 
-![](img/522729_1_En_9_Figbs_HTML.png)![](img/522729_1_En_9_Figbt_HTML.png) ![](img/522729_1_En_9_Figbu_HTML.png) ![](img/522729_1_En_9_Figbv_HTML.png) ![](img/522729_1_En_9_Figbw_HTML.png) ![](img/522729_1_En_9_Figbx_HTML.png) ![](img/522729_1_En_9_Figby_HTML.png) ![](img/522729_1_En_9_Figbz_HTML.png) ![](img/522729_1_En_9_Figca_HTML.png) ![](img/522729_1_En_9_Figcb_HTML.png)
+![](img/522729_1_En_9_Figbs_HTML.png) ![](img/522729_1_En_9_Figbt_HTML.png) ![](img/522729_1_En_9_Figbu_HTML.png) ![](img/522729_1_En_9_Figbv_HTML.png) ![](img/522729_1_En_9_Figbw_HTML.png) ![](img/522729_1_En_9_Figbx_HTML.png) ![](img/522729_1_En_9_Figby_HTML.png) ![](img/522729_1_En_9_Figbz_HTML.png) ![](img/522729_1_En_9_Figca_HTML.png) ![](img/522729_1_En_9_Figcb_HTML.png)
 
 ## 9.7 宽格式转长格式
 
 ![](img/522729_1_En_9_Figcc_HTML.png) ![](img/522729_1_En_9_Figcd_HTML.png) ![](img/522729_1_En_9_Figce_HTML.png) ![](img/522729_1_En_9_Figcf_HTML.png) ![](img/522729_1_En_9_Figcg_HTML.png) ![](img/522729_1_En_9_Figch_HTML.png) ![](img/522729_1_En_9_Figci_HTML.png) ![](img/522729_1_En_9_Figcj_HTML.png) ![](img/522729_1_En_9_Figck_HTML.png) ![](img/522729_1_En_9_Figcl_HTML.png) ![](img/522729_1_En_9_Figcm_HTML.png) ![](img/522729_1_En_9_Figcn_HTML.png)
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_10`](https://doi.org/10.1007/978-981-16-8615-3_10)
 
 # 10. 回归
 
-
-
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡，新加坡
+
 (2) 南洋理工大学，新加坡，新加坡
 
 ## 摘要
@@ -2326,7 +2440,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 回归问题通常有一个连续且无界的因变量。然而，输入可以是连续的、离散的，甚至是分类数据，如性别、国籍、品牌等。
 
-通常用 `x` 表示输出，用 `y` 表示输入。如果有两个或更多自变量，它们可以表示为向量 `x` = (`x`[1], …, `x`[r])，其中 `r` 是输入的数量。
+通常用`x`表示输出，用`y`表示输入。如果有两个或更多自变量，它们可以表示为向量`x` = (`x`[1], …, `x`[r])，其中`r`是输入的数量。
 
 ### 何时需要回归分析？
 
@@ -2350,35 +2464,33 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 此外，你可以在 Google Colab 中运行以下代码来下载数据集：
 
-![](img/522729_1_En_10_Figzb_HTML.png) ![](img/522729_1_En_10_Figzc_HTML.png) ![](img/522729_1_En_10_Figzd_HTML.png) ![](img/522729_1_En_10_Figze_HTML.png)
+![](img/522729_1_En_10_Figzb_HTML.png) ![](img/522729_1_En_10_Figzc_HTML.png) ![](img/522729_1_En_10_Figzd_HTML.png) ![](img/522729_1_En_10_Figze_HTML.png)
 
-通常，我们将使用 `pandas` 导入结构化数据集。我们还将演示使用 `NumPy` 加载数据集的代码，以展示两个库之间的差异。这里，我们使用 `pandas` 中一个名为 `read_csv` 的方法，它接受一个 csv 文件的路径。CSV 中的 'CS' 代表逗号分隔。因此，如果你在 Excel 中打开该文件，你会看到值是用逗号分隔的。
+通常，我们将使用`pandas`导入结构化数据集。我们还将演示使用`NumPy`加载数据集的代码，以展示两个库之间的差异。这里，我们使用`pandas`中一个名为`read_csv`的方法，它接受一个 csv 文件的路径。CSV 中的 'CS' 代表逗号分隔。因此，如果你在 Excel 中打开该文件，你会看到值是用逗号分隔的。
 
-![](img/522729_1_En_10_Figzf_HTML.png) ![](img/522729_1_En_10_Figzg_HTML.png)
+![](img/522729_1_En_10_Figzf_HTML.png) ![](img/522729_1_En_10_Figzg_HTML.png)
 
-在 `pandas` 中，处理数值数据非常方便。在进行任何建模之前，最好先查看数据集的一些统计数据，以“感受”一下数据。这里，我们可以简单地调用 `df.describe`，这是 `pandas` dataframe 中的一个方法。
+在`pandas`中，处理数值数据非常方便。在进行任何建模之前，最好先查看数据集的一些统计数据，以“感受”一下数据。这里，我们可以简单地调用`df.describe`，这是`pandas` dataframe 中的一个方法。
 
-![](img/522729_1_En_10_Figzh_HTML.png) ![](img/522729_1_En_10_Figzi_HTML.png)
+![](img/522729_1_En_10_Figzh_HTML.png) ![](img/522729_1_En_10_Figzi_HTML.png)
 
-此外，`pandas` 提供了一个有用的方法来计算两个变量之间的成对相关性。什么是相关性？
+此外，`pandas`提供了一个有用的方法来计算两个变量之间的成对相关性。什么是相关性？
 
 “相关性”一词指的是数量（数值）之间的相互关系或关联。在几乎任何业务中，用一个量与其他量的关系来表示该量都非常有帮助。我们关注这一点是因为业务计划和部门并非孤立存在！例如，当市场部门在广告上花费更多时，销售额可能会增加，或者客户在在线网站上的平均购买金额可能取决于他或她的特征。通常，相关性是理解这些关系并随后建立更好的业务和统计模型的第一步。
 
 例如：“D”和“E”具有 0.93 的强相关性，这意味着当 D 向正方向移动时，E 也可能向该方向移动。这里，请注意 A 与 A 的相关性为 1。当然，A 与 A 是完全相关的。
 
-![](img/522729_1_En_10_Figj_HTML.png) ![](img/522729_1_En_10_Figk_HTML.png)
+![](img/522729_1_En_10_Figj_HTML.png) ![](img/522729_1_En_10_Figk_HTML.png)
 
-通常，我们需要测试我们的模型。`train_test_split` 是 `Sklearn` 模型选择中的一个函数，用于将数据数组分割成两个子集：训练数据和测试数据。使用此函数，你无需手动划分数据集。你可以使用以下代码从函数 `train_test_split` 导入：`sklearn.model_selection import train_test_split`。默认情况下，`Sklearn` 的 `train_test_split` 会为两个子集进行随机分区。但是，你也可以为该操作指定一个随机状态。
+通常，我们需要测试我们的模型。`train_test_split`是`Sklearn`模型选择中的一个函数，用于将数据数组分割成两个子集：训练数据和测试数据。使用此函数，你无需手动划分数据集。你可以使用以下代码从函数`train_test_split`导入：`sklearn.model_selection import train_test_split`。默认情况下，`Sklearn`的`train_test_split`会为两个子集进行随机分区。但是，你也可以为该操作指定一个随机状态。
 
-这里，请注意我们需要将 `X` 和 `Y` 传递给该函数。`X` 指的是特征，而 `Y` 指的是数据集的目标。
+这里，请注意我们需要将`X`和`Y`传递给该函数。`X`指的是特征，而`Y`指的是数据集的目标。
 
 ![](img/522729_1_En_10_Figl_HTML.png)
 
 ## 10.1 线性回归
 
 线性回归是一种基本的预测分析技术，它利用历史数据来预测输出变量。它因其易于理解且可以用通俗英语解释而成为流行的预测建模方法。
-
-
 
 基本思想是，如果我们能为观测数据拟合一个线性回归模型，那么我们就可以用这个模型来预测任何未来的值。例如，假设我们从历史数据中发现，房屋的价格（`P`）与其面积（`S`）呈线性关系——事实上，我们发现房屋价格恰好是其面积的 90 倍。方程将如下所示：`P = 90*S`
 
@@ -2387,10 +2499,9 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 线性回归模型中有两种变量：
 
 *   输入或预测变量是帮助预测输出变量值的变量。它通常被称为`X`。
-
 *   输出变量是我们想要预测的变量。它通常被称为`Y`。
 
-为了使用线性回归估计`Y`，我们假设方程为：`Y[e] = α + β X`，其中`Y[e]`是基于我们的线性方程对`Y`的估计或预测值。我们的目标是找到参数`α`和`β`在统计上显著的值，以最小化`Y`和`Y[e]`之间的差异。如果我们能够确定这两个参数的最佳值，那么我们就得到了最佳拟合线，可以用来在给定`X`值的情况下预测`Y`的值。那么，我们如何估计`α`和`β`呢？我们可以使用一种称为普通最小二乘法的方法。
+为了使用线性回归估计`Y`，我们假设方程为：`Y[e] = α + β X`，其中`Y[e]`是基于我们的线性方程对`Y`的估计或预测值。我们的目标是找到参数`α`和`β`在统计上显著的值，以最小化`Y`和`Y[e]`之间的差异。如果我们能够确定这两个参数的最佳值，那么我们就得到了最佳拟合线，可以用来在给定`X`值的情况下预测`Y`的值。那么，我们如何估计`α`和`β`呢？我们可以使用一种称为普通最小二乘法的方法。
 
 ![](img/522729_1_En_10_Figb_HTML.png)
 
@@ -2399,6 +2510,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 这里，我们注意到当`E`增加 1 时，我们的`Y`增加 0.175399。同样，当`C`增加 1 时，我们的`Y`减少 0.044160。
 
 ![](img/522729_1_En_10_Figm_HTML.png)
+
 ![](img/522729_1_En_10_Fign_HTML.png)
 
 ## 10.2 决策树回归
@@ -2414,24 +2526,21 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 让我们更详细地研究决策树回归器如何决定分裂。创建树的第一步是创建第一个二元决策。你将如何做？
 
 1.  我们需要选择一个变量和一个分裂值，使得两个组彼此尽可能不同。
-
 2.  对于每个变量，对于该变量的每个可能值，看看它是否更好。
-
 3.  取两个新节点的加权平均值（`mse*num_samples`）。
 
 总结一下，我们现在有：
 
 *   一个代表分裂好坏的数字，它是创建的两个组的均方误差的加权平均值。
-
 *   一种找到最佳分裂的方法，即尝试每个变量并尝试该变量的每个可能值，看看哪个变量和哪个值能给我们带来得分最高的分裂。
 
 决策树回归器的训练将在满足某些停止条件时停止：
 
 1.  当达到请求的限制时（例如：`max_depth`）。
-
 2.  当你的叶节点只包含一个项目时（无法进一步分裂，训练集的均方误差将为零，但对任何其他数据集都会过拟合——这不是一个有用的模型）。
 
 ![](img/522729_1_En_10_Figo_HTML.png)
+
 ![](img/522729_1_En_10_Figp_HTML.png)
 
 ## 10.3 随机森林
@@ -2443,35 +2552,40 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 模型之间的低相关性是关键。就像低相关性的投资（如股票和债券）组合在一起形成一个大于其各部分之和的投资组合一样，不相关的模型可以产生比任何单个预测更准确的集成预测。这种奇妙效果的原因在于，这些树相互保护，免受各自错误的影响（只要它们不会持续都朝同一个方向出错）。虽然有些树可能是错误的，但许多其他树是正确的，因此作为一个整体，树能够朝着正确的方向移动。因此，随机森林表现良好的先决条件是：
 
 1.  我们的特征中需要有一些实际的信号，以便使用这些特征构建的模型比随机猜测表现更好。
-
 2.  单个树做出的预测（因此也是错误）彼此之间需要具有低相关性。
 
 那么，随机森林如何确保每个单独树的行为与模型中任何其他树的行为不太相关呢？它使用以下两种方法：
 
 1.  Bagging（自助聚合）——决策树对其训练数据非常敏感——训练集的微小变化可能导致树结构显著不同。随机森林利用这一点，允许每棵单独的树从数据集中进行有放回的随机抽样，从而产生不同的树。这个过程被称为 bagging。
-
 2.  特征随机性——在普通的决策树中，当需要分裂一个节点时，我们会考虑所有可能的特征，并选择那个能在左节点和右节点的观测值之间产生最大分离的特征。相比之下，随机森林中的每棵树只能从特征的随机子集中选择。这迫使模型中的树产生更多的变异，最终导致树之间的相关性降低，多样性增加。
+
+
 
 由于随机森林实际上是决策树的集合，这使得该算法对于实时预测来说更慢且效率较低。一般来说，随机森林训练可能很快，但一旦训练完成，进行预测却相当慢。这是因为它必须在每棵单独的树上运行预测，然后对它们的预测取平均值以创建最终预测。
 
 随机森林中的每棵单独的树都会输出一个类别预测，得票最多的类别成为我们模型的预测。决策树确实存在过拟合问题，而随机森林可以防止过拟合，从而在大多数情况下产生更好的预测。
 
 ![](img/522729_1_En_10_Figq_HTML.png)
+
 ![](img/522729_1_En_10_Figr_HTML.png)
 
 ## 10.4 神经网络
 
-
-
 神经网络是我们对大脑的表征：神经元与其他神经元相互连接，形成一个网络。一条简单的信息在许多神经元中传递后，才能转化为一个实际的动作，比如“移动手去捡起这支铅笔”。
 
-一个完整神经网络的运作方式很直接：输入变量作为输入（例如，如果神经网络需要识别图像内容，输入就是一张图像），经过一些计算后，返回一个输出（图像是一只猫的概率）。![](img/522729_1_En_10_Figd_HTML.png)
+一个完整神经网络的运作方式很直接：输入变量作为输入（例如，如果神经网络需要识别图像内容，输入就是一张图像），经过一些计算后，返回一个输出（图像是一只猫的概率）。
+
+![](img/522729_1_En_10_Figd_HTML.png)
 
 当向神经网络提供一个输入时，它会返回一个输出。在第一次尝试时，它无法自行得到正确的输出（除非运气好），这就是为什么在学习阶段，每个输入都附带一个标签，说明神经网络应该猜出什么输出。如果选择正确，当前的参数就会被保留，然后输入下一个。然而，如果得到的输出与标签不匹配，权重就会被改变。这些是学习阶段唯一可以改变的变量。这个过程可以想象成多个按钮，每次输入猜错时，这些按钮就会被调整到不同的可能性。为了确定修改哪个权重更好，会执行一个称为“反向传播”的特定过程。
 
 以下是在 Python 中创建一个简单神经网络的代码：
 
-以下代码告诉 Python 向神经网络添加一层 64 个神经元。我们可以通过添加更多神经元层来堆叠模型，或者简单地增加神经元的数量。这可以看作是增加一个人大脑中的“神经元”数量，从而提高其学习能力。![](img/522729_1_En_10_Figs_HTML.png)![](img/522729_1_En_10_Figt_HTML.png)
+以下代码告诉 Python 向神经网络添加一层 64 个神经元。我们可以通过添加更多神经元层来堆叠模型，或者简单地增加神经元的数量。这可以看作是增加一个人大脑中的“神经元”数量，从而提高其学习能力。
+
+![](img/522729_1_En_10_Figs_HTML.png)
+
+![](img/522729_1_En_10_Figt_HTML.png)
 
 ## 10.5 如何改进我们的回归模型
 
@@ -2481,21 +2595,51 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 箱线图是一种基于五数概括（“最小值”、第一四分位数（Q1）、中位数、第三四分位数（Q3）和“最大值”）来显示数据分布的标准化方法。它告诉你关于异常值的信息及其数值。它还可以告诉你数据是否对称、数据分组有多紧密，以及数据是否偏斜以及偏斜程度。
 
-这是一张在箱线图上显示正态分布的图片：![](img/522729_1_En_10_Figf_HTML.png)
+这是一张在箱线图上显示正态分布的图片：
+
+![](img/522729_1_En_10_Figf_HTML.png)
 
 如图所示，箱线图是可视化数据集的好方法。现在，让我们尝试使用箱线图来移除异常值。这可以使用 pandas 数据框轻松实现。但请注意，数据集必须是数值型的才能这样做。
 
-箱线图代码：![](img/522729_1_En_10_Figu_HTML.png)![](img/522729_1_En_10_Figv_HTML.png)![](img/522729_1_En_10_Figg_HTML.png)
+箱线图代码：
+
+![](img/522729_1_En_10_Figu_HTML.png)
+
+![](img/522729_1_En_10_Figv_HTML.png)
+
+![](img/522729_1_En_10_Figg_HTML.png)
 
 如图所示，第 0 列中存在异常值，这些值是极大或极小的值。这会使我们的数据集产生偏差。数据集中存在异常值的一个后果是，我们的模型无法学习到正确的参数。因此，这会导致预测效果变差。
 
 ### 10.5.2 移除异常值
 
-该代码移除了超过第 99 百分位数的异常值。接下来，让我们将其应用于低于第 1 百分位数的值。![](img/522729_1_En_10_Figw_HTML.png)![](img/522729_1_En_10_Figx_HTML.png)![](img/522729_1_En_10_Figh_HTML.png)在这里，我们已成功从数据中移除了异常值。![](img/522729_1_En_10_Figy_HTML.png)![](img/522729_1_En_10_Figz_HTML.png)![](img/522729_1_En_10_Figi_HTML.png)![](img/522729_1_En_10_Figaa_HTML.png) ![](img/522729_1_En_10_Figab_HTML.png)
+该代码移除了超过第 99 百分位数的异常值。接下来，让我们将其应用于低于第 1 百分位数的值。
+
+![](img/522729_1_En_10_Figw_HTML.png)
+
+![](img/522729_1_En_10_Figx_HTML.png)
+
+![](img/522729_1_En_10_Figh_HTML.png)
+
+在这里，我们已成功从数据中移除了异常值。
+
+![](img/522729_1_En_10_Figy_HTML.png)
+
+![](img/522729_1_En_10_Figz_HTML.png)
+
+![](img/522729_1_En_10_Figi_HTML.png)
+
+![](img/522729_1_En_10_Figaa_HTML.png)
+
+![](img/522729_1_En_10_Figab_HTML.png)
 
 ### 10.5.3 移除 NA 值
 
-要删除所有包含 NaN 值的行，你可以使用：![](img/522729_1_En_10_Figac_HTML.png) ![](img/522729_1_En_10_Figad_HTML.png)
+要删除所有包含 NaN 值的行，你可以使用：
+
+![](img/522729_1_En_10_Figac_HTML.png)
+
+![](img/522729_1_En_10_Figad_HTML.png)
 
 ## 10.6 特征重要性
 
@@ -2503,15 +2647,51 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 了解机器学习模型指示的特征重要性可以从多个方面使你受益，例如：
 
-1.  通过更好地理解模型的逻辑，你不仅可以验证其正确性，还可以通过只关注重要变量来改进模型。
-2.  上述可用于变量选择——你可以移除那些不那么显著的 x 变量，并在更短的训练时间内获得相似或更好的性能。
-3.  在某些业务场景中，为了可解释性而牺牲一些准确性是有意义的。例如，当银行拒绝贷款申请时，它必须有一个决策依据，这个依据也可以呈现给客户。
+1. 通过更好地理解模型的逻辑，你不仅可以验证其正确性，还可以通过只关注重要变量来改进模型。
 
-我们可以使用此代码获取特征重要性：![](img/522729_1_En_10_Figae_HTML.png)然后，我们可以对特征重要性进行排序以进行排名和索引。![](img/522729_1_En_10_Figaf_HTML.png) ![](img/522729_1_En_10_Figag_HTML.png) ![](img/522729_1_En_10_Figah_HTML.png)让我们使用前 3 个特征重新训练另一个模型。在这里，我们训练模型的时间更短，但由于特征更少，RMSE 并未受到影响。![](img/522729_1_En_10_Figai_HTML.png)![](img/522729_1_En_10_Figaj_HTML.png)
+2. 上述可用于变量选择——你可以移除那些不那么显著的 x 变量，并在更短的训练时间内获得相似或更好的性能。
+
+3. 在某些业务场景中，为了可解释性而牺牲一些准确性是有意义的。例如，当银行拒绝贷款申请时，它必须有一个决策依据，这个依据也可以呈现给客户。
+
+我们可以使用此代码获取特征重要性：
+
+![](img/522729_1_En_10_Figae_HTML.png)
+
+然后，我们可以对特征重要性进行排序以进行排名和索引。
+
+![](img/522729_1_En_10_Figaf_HTML.png)
+
+![](img/522729_1_En_10_Figag_HTML.png)
+
+![](img/522729_1_En_10_Figah_HTML.png)
+
+让我们使用前 3 个特征重新训练另一个模型。在这里，我们训练模型的时间更短，但由于特征更少，RMSE 并未受到影响。
+
+![](img/522729_1_En_10_Figai_HTML.png)
+
+![](img/522729_1_En_10_Figaj_HTML.png)
 
 ## 10.7 示例代码
 
-![](img/522729_1_En_10_Figak_HTML.png) ![](img/522729_1_En_10_Figal_HTML.png) ![](img/522729_1_En_10_Figam_HTML.png) ![](img/522729_1_En_10_Figan_HTML.png) ![](img/522729_1_En_10_Figao_HTML.png) ![](img/522729_1_En_10_Figap_HTML.png) ![](img/522729_1_En_10_Figaq_HTML.png) ![](img/522729_1_En_10_Figar_HTML.png) ![](img/522729_1_En_10_Figas_HTML.png)© 作者，根据与 Springer Nature Singapore Pte Ltd.的独家许可，2022 年。T. T. Teoh, Z. Rong《Python 人工智能：机器学习基础、方法与应用》[`doi.org/10.1007/978-981-16-8615-3_11`](https://doi.org/10.1007/978-981-16-8615-3_11)
+![](img/522729_1_En_10_Figak_HTML.png)
+
+![](img/522729_1_En_10_Figal_HTML.png)
+
+![](img/522729_1_En_10_Figam_HTML.png)
+
+![](img/522729_1_En_10_Figan_HTML.png)
+
+![](img/522729_1_En_10_Figao_HTML.png)
+
+![](img/522729_1_En_10_Figap_HTML.png)
+
+![](img/522729_1_En_10_Figaq_HTML.png)
+
+![](img/522729_1_En_10_Figar_HTML.png)
+
+![](img/522729_1_En_10_Figas_HTML.png)
+
+© 作者，根据与 Springer Nature Singapore Pte Ltd.的独家许可，2022 年。T. T. Teoh, Z. Rong《Python 人工智能：机器学习基础、方法与应用》[`doi.org/10.1007/978-981-16-8615-3_11`](https://doi.org/10.1007/978-981-16-8615-3_11)
 
 # 11. 分类
 
@@ -2519,15 +2699,13 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 ## 摘要
 
-
-
 通常，分类是关于预测一个标签，而回归则通常用于预测一个数量。分类模型近似一个从输入到输出类别或类别的映射函数。对于二元分类问题，使用逻辑回归而非线性回归。它产生一个介于 0 到 1 之间的值，可以解释为事件发生的概率。决策树、随机森林和神经网络也可用于分类任务，类似于回归中的应用。支持向量机计算一个超平面，以最大化类别之间的距离。朴素贝叶斯基于独立性假设，使用贝叶斯定理来预测类别。同样，数据处理技术也能进一步提升分类性能。
 
 > **学习成果：**
 >
-> *   了解分类与回归的区别。能够区分分类问题和回归问题。
-> *   学习并应用使用 `sklearn` 和 `keras` 进行分类任务的基本模型。
-> *   学习数据处理技术以获得更好的分类结果。
+> * 了解分类与回归的区别。能够区分分类问题和回归问题。
+> * 学习并应用使用 `sklearn` 和 `keras` 进行分类任务的基本模型。
+> * 学习数据处理技术以获得更好的分类结果。
 
 我们之前已经学习了回归。现在，让我们来看看分类。从根本上说，分类是关于预测一个标签，而回归是关于预测一个数量。
 
@@ -2537,9 +2715,9 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 以下是不同类型的分类问题：
 
-*   具有两个类别的问题通常称为二类或二元分类问题。
-*   具有两个以上类别的问题通常称为多类分类问题。
-*   一个样本被分配多个类别的问题称为多标签分类问题。
+* 具有两个类别的问题通常称为二类或二元分类问题。
+* 具有两个以上类别的问题通常称为多类分类问题。
+* 一个样本被分配多个类别的问题称为多标签分类问题。
 
 分类模型通常预测一个连续值作为给定样本属于每个输出类别的概率。这些概率可以被解释为给定样本属于每个类别的可能性或置信度。预测概率可以通过选择具有最高概率的类别标签转换为类别值。
 
@@ -2555,9 +2733,13 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 数据集：“Diabetes (Edited).csv”
 
-你可以通过此链接获取数据集 [`​www.​dropbox.​com/​s/​ggxo241uog06yhj/​Diabetes (Edited).​csv?​dl=​0`](https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%2520%2528Edited%2529.csv?dl=0)
+你可以通过此链接获取数据集 [`www.dropbox.com/s/ggxo241uog06yhj/Diabetes (Edited).csv?dl=0`](https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%2520%2528Edited%2529.csv?dl=0)
 
-此外，你可以在 google colab 中运行以下代码以下载数据集：![](img/522729_1_En_11_Figzb_HTML.png) ![](img/522729_1_En_11_Figzc_HTML.png)
+此外，你可以在 google colab 中运行以下代码以下载数据集：
+
+![](img/522729_1_En_11_Figzb_HTML.png)
+
+![](img/522729_1_En_11_Figzc_HTML.png)
 
 首先，我们将处理数据预处理。对于数值数据，我们通常通过缩放来预处理数据。在我们的示例中，我们应用标准缩放器，这是一种流行的预处理技术。
 
@@ -2565,30 +2747,50 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 标准化可以显著提高模型的性能。例如，学习算法目标函数中使用的许多元素假设所有特征都以零为中心，并且具有相同数量级的方差。如果某个特征的方差比其他特征大几个数量级，它可能会主导目标函数，导致估计器无法像预期那样从其他特征中正确学习。
 
-执行缩放的代码如下：![](img/522729_1_En_11_Figzd_HTML.png)
+执行缩放的代码如下：
+
+![](img/522729_1_En_11_Figzd_HTML.png)
 
 注意，我们使用在 `X_train` 上拟合的缩放器来转换 `X_test` 中的值。这是为了确保我们的模型不会从测试数据中学习。通常，我们会在应用缩放之前拆分数据。在完整数据集上进行缩放是不好的做法。
 
-除了标准缩放，我们还可以使用其他缩放器，例如 `MinMaxScalar`。`feature_range` 指的是缩放后的最高和最低值。默认情况下，`feature_range` 是 -1 到 1。然而，这个范围可能被证明太小，因为我们的变量的变化将被压缩到最大 -1 到 1。![](img/522729_1_En_11_Figze_HTML.png) ![](img/522729_1_En_11_Figzf_HTML.png) ![](img/522729_1_En_11_Figzg_HTML.png)为了减少代码重复，如回归章节中所见。我们可以抽象模型并创建一个函数来帮助我们训练和预测。以下是代码的解释：![](img/522729_1_En_11_Figzh_HTML.png)我们使用 `scaled_X_train` 训练模型，并提供其标签 `y_train`![](img/522729_1_En_11_Figzi_HTML.png)我们在测试数据上预测模型，并将结果存储在变量 `y_predicted` 中![](img/522729_1_En_11_Figzj_HTML.png)
+除了标准缩放，我们还可以使用其他缩放器，例如 `MinMaxScalar`。`feature_range` 指的是缩放后的最高和最低值。默认情况下，`feature_range` 是 -1 到 1。然而，这个范围可能被证明太小，因为我们的变量的变化将被压缩到最大 -1 到 1。
+
+![](img/522729_1_En_11_Figze_HTML.png)
+
+![](img/522729_1_En_11_Figzf_HTML.png)
+
+![](img/522729_1_En_11_Figzg_HTML.png)
+
+为了减少代码重复，如回归章节中所见。我们可以抽象模型并创建一个函数来帮助我们训练和预测。以下是代码的解释：
+
+![](img/522729_1_En_11_Figzh_HTML.png)
+
+我们使用 `scaled_X_train` 训练模型，并提供其标签 `y_train`
+
+![](img/522729_1_En_11_Figzi_HTML.png)
+
+我们在测试数据上预测模型，并将结果存储在变量 `y_predicted` 中
+
+![](img/522729_1_En_11_Figzj_HTML.png)
 
 我们根据 `y_test` 和 `y_pred` 创建一个混淆矩阵。那么，什么是混淆矩阵？
 
 混淆矩阵是一个 N x N 的矩阵，用于评估分类模型的性能，其中 N 是目标类别的数量。该矩阵将实际目标值与模型预测的值进行比较。这让我们全面了解分类模型的性能以及它正在犯哪些类型的错误。
 
-*   期望值在侧面：矩阵的每一行对应一个预测类别。
-*   预测值在顶部：矩阵的每一列对应一个实际类别。
+* 期望值在侧面：矩阵的每一行对应一个预测类别。
+* 预测值在顶部：矩阵的每一列对应一个实际类别。
 
 ![](img/522729_1_En_11_Figk_HTML.png)
 
 最后，这段代码为我们计算准确率。准确率是正确预测的数据点数占所有数据点数的比例。更正式地，它被定义为真正例和真负例的数量除以真正例、真负例、假正例和假负例的数量。这些值是混淆矩阵的输出。
 
-这里，我们假设是一个二元分类问题。对于多类分类问题，我强烈建议使用 `sklearn` 的准确率函数进行计算。![](img/522729_1_En_11_Figl_HTML.png)
+这里，我们假设是一个二元分类问题。对于多类分类问题，我强烈建议使用 `sklearn` 的准确率函数进行计算。
+
+![](img/522729_1_En_11_Figl_HTML.png)
 
 ## 11.1 逻辑回归
 
 为什么不使用线性回归？
-
-
 
 假设我们有一组关于肿瘤大小与其恶性程度的数据。由于这是一个分类问题，如果我们绘制数据图，可以看到所有值都将落在 0 和 1 上。如果我们拟合出最佳回归线，并假设阈值为 0.5，那么这条线可以完成相当合理的工作。
 
@@ -2636,10 +2838,10 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 这是一个 Python 中的混淆矩阵示例。
 
-*   274 表示实际类别为 True 且预测类别为 True。
-*   31 表示实际类别为 True 且预测类别为 False。
-*   62 表示实际类别为 False 且预测类别为 True。
-*   93 表示实际类别为 False 且预测类别为 False。
+* 274 表示实际类别为 True 且预测类别为 True。
+* 31 表示实际类别为 True 且预测类别为 False。
+* 62 表示实际类别为 False 且预测类别为 True。
+* 93 表示实际类别为 False 且预测类别为 False。
 
 ## 代码改进
 
@@ -2664,6 +2866,8 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 ## 11.3 神经网络
 
 最后，我们有神经网络。与逻辑回归类似，我们需要将输出从负无穷到正无穷映射到 0 到 1。这里，我们需要添加一个带有 Sigmoid 激活函数的 Dense 层。对于多分类问题，我们应该使用 softmax 激活函数。
+
+
 
 ![](img/522729_1_En_11_Figu_HTML.png)
 
@@ -2749,11 +2953,9 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 ### 11.9.1 重要超参数
 
-
-
 对于支持向量机（SVM），以下是一些需要注意的重要参数：
 
-## 核函数
+#### 核函数
 
 核函数通常将训练数据集进行变换，使得非线性决策面能够在更高维度的空间中转换为线性方程。一些可能的参数如下：
 
@@ -2770,12 +2972,19 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 另一个重要参数是`class_weight`。这里，它主要用于不平衡数据集。
 
 ![](img/522729_1_En_11_Figaw_HTML.png)
+
 ![](img/522729_1_En_11_Figax_HTML.png)
+
 ![](img/522729_1_En_11_Figay_HTML.png)
+
 ![](img/522729_1_En_11_Figaz_HTML.png)
+
 ![](img/522729_1_En_11_Figba_HTML.png)
+
 ![](img/522729_1_En_11_Figbb_HTML.png)
+
 ![](img/522729_1_En_11_Figbc_HTML.png)
+
 ![](img/522729_1_En_11_Figbd_HTML.png)
 
 ## 11.10 朴素贝叶斯
@@ -2789,43 +2998,75 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 贝叶斯定理提供了一种从`P(c)`、`P(x)`和`P(x|c)`计算后验概率`P(c|x)`的方法。
 
 ![](img/522729_1_En_11_Figj_HTML.png)
+
 ![](img/522729_1_En_11_Figbe_HTML.png)
+
 ![](img/522729_1_En_11_Figbf_HTML.png)
+
 ![](img/522729_1_En_11_Figbg_HTML.png)
+
 ![](img/522729_1_En_11_Figbh_HTML.png)
 
 ## 11.11 示例代码
 
 ![](img/522729_1_En_11_Figbi_HTML.png)
+
 ![](img/522729_1_En_11_Figbj_HTML.png)
+
 ![](img/522729_1_En_11_Figbk_HTML.png)
+
 ![](img/522729_1_En_11_Figbl_HTML.png)
+
 ![](img/522729_1_En_11_Figbm_HTML.png)
+
 ![](img/522729_1_En_11_Figbn_HTML.png)
+
 ![](img/522729_1_En_11_Figbo_HTML.png)
+
 ![](img/522729_1_En_11_Figbp_HTML.png)
+
 ![](img/522729_1_En_11_Figbq_HTML.png)
+
 ![](img/522729_1_En_11_Figbr_HTML.png)
+
 ![](img/522729_1_En_11_Figbs_HTML.png)
+
 ![](img/522729_1_En_11_Figbt_HTML.png)
+
 ![](img/522729_1_En_11_Figbu_HTML.png)
+
 ![](img/522729_1_En_11_Figbv_HTML.png)
+
 ![](img/522729_1_En_11_Figbw_HTML.png)
+
 ![](img/522729_1_En_11_Figbx_HTML.png)
+
 ![](img/522729_1_En_11_Figby_HTML.png)
+
 ![](img/522729_1_En_11_Figbz_HTML.png)
+
 ![](img/522729_1_En_11_Figca_HTML.png)
+
 ![](img/522729_1_En_11_Figcb_HTML.png)
+
 ![](img/522729_1_En_11_Figcc_HTML.png)
+
 ![](img/522729_1_En_11_Figcd_HTML.png)
+
 ![](img/522729_1_En_11_Figce_HTML.png)
+
 ![](img/522729_1_En_11_Figcf_HTML.png)
+
 ![](img/522729_1_En_11_Figcg_HTML.png)
 
 © 作者，根据与 Springer Nature Singapore Pte Ltd.的独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_12`](https://doi.org/10.1007/978-981-16-8615-3_12)
 
 # 12. 聚类
@@ -2833,6 +3074,7 @@ Python 人工智能
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 (1) 南洋商学院，南洋理工大学，新加坡，新加坡
+
 (2) 南洋理工大学，新加坡，新加坡
 
 ## 摘要
@@ -2856,13 +3098,9 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 K-means 用于多种场景，例如：
 
 *   客户画像
-
 *   市场细分
-
 *   计算机视觉
-
 *   地质统计学
-
 *   天文学
 
 K-means 算法通过尝试将样本分离到 n 个具有相同方差的组中来聚类数据，最小化一个称为惯性或簇内平方和的标准。K-means 算法旨在选择最小化惯性或簇内平方和标准的质心：
@@ -2879,25 +3117,32 @@ K-means 算法的步骤如下：
 
 ## 12.3 肘部法则
 
-
-
 正如你在 K-means 算法的第一步中所看到的，用户必须指定算法要使用的聚类数量。我们可以通过尝试不同的 K 值进行 K-means 聚类，并使用肘部法则直观地选择 K 值来实现这一点。我们希望得到较小的误差平方和，然而，随着 k 值的增加，误差平方和往往会趋近于 0。误差平方和会随着 k 的增加而趋近于 0，因为当 k 等于数据点的数量时，每个数据点自成一个簇，它与簇中心之间将不存在误差。
 
 ![](img/522729_1_En_12_Figb_HTML.png)
+
 ![](img/522729_1_En_12_Figc_HTML.png)
+
 ![](img/522729_1_En_12_Figd_HTML.png)
 
-以下代码示例展示了 K-means 算法以及使用鸢尾花数据集（可从以下地址获取：[`​www.​kaggle.​com/​uciml/​iris`](https://www.kaggle.com/uciml/iris)）进行的肘部法则可视化：
+以下代码示例展示了 K-means 算法以及使用鸢尾花数据集（可从以下地址获取：[`www.kaggle.com/uciml/iris`](https://www.kaggle.com/uciml/iris)）进行的肘部法则可视化：
 
 ![](img/522729_1_En_12_Figaa_HTML.png)
+
 ![](img/522729_1_En_12_Figbb_HTML.png)
+
 ![](img/522729_1_En_12_Fige_HTML.png)
+
 ![](img/522729_1_En_12_Figcc_HTML.png)
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_13`](https://doi.org/10.1007/978-981-16-8615-3_13)
 
 # 13. 关联规则
@@ -2905,6 +3150,7 @@ Python 人工智能
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -2928,6 +3174,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 *   事务记录。事务记录是一次交易中所有购买项目的记录。例如，来自 NTUC 超市的收据、手机合同的发票、软件购买的发票等。
 
 *   事务数据二进制格式：
+
     *   每一行是一个事务记录。
     *   每一列代表一个唯一的项目。
     *   然后每一行记录一系列的 0 或 1（表示该列中的项目是否被购买）。
@@ -2941,6 +3188,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 *   项集。项集是事务中的一组项目。大小为 3 的项集意味着集合中有 3 个项目。通常，它可以是任何大小，除非另有说明。
 
 *   关联规则
+
     *   形式：X => Y
     *   X 与 Y 相关联。
     *   X 是“前件”项集；Y 是“后件”项集。
@@ -2968,28 +3216,33 @@ Apriori 算法假设频繁项集的所有子集都是频繁的。同样，对于
 *   确信度
 
 1.  支持度表示项目在数据集中出现的频率。例如，某个产品在商店中的受欢迎程度。A 和 B 组合的支持度为，- P(AB) 或 单个 A 的 P(A)。
+
 2.  置信度表示规则被发现为真的频率。它表示规则的可靠性。例如，某人在购买牙刷时购买牙膏的可能性有多大。换句话说，置信度是在给定前件的情况下后件的条件概率，- P(B—A)，其中 P(B—A) = P(AB)/P(A)。
+
 3.  提升度是一个度量指标，用于衡量如果产品在统计上独立，它们同时出现的置信度的比率。例如，在控制另一个产品受欢迎程度的情况下，购买某个产品时购买另一个产品的可能性。
 
     提升度得分接近 1 表示前件和后件是独立的，前件的出现对后件的出现没有影响。提升度得分大于 1 表示前件和后件相互依赖，前件的出现对后件的出现有积极影响。提升度得分小于 1 表示前件和后件相互替代，这意味着前件的存在对后件有负面影响，反之亦然。
 
     考虑关联规则“如果 A 则 B”。该规则的提升度定义为- P(B—A)/P(B)，这也等于 P(AB)/(P(A)*P(B))。如公式所示，提升度是对称的，“如果 A 则 B”的提升度与“如果 B 则 A”的提升度相同。
-4.  确信度得分是一个比率，表示在它们相互依赖的情况下，一个产品出现而另一个产品不出现的概率与实际一个产品存在而另一个产品不存在的概率之比。它从统计独立性的角度衡量规则的隐含强度。例如，如果（橙子）→（苹果）关联的得分为 1.5；那么如果两者之间的关联完全独立，该规则出错的频率将高出 1.5 倍（高出 50%）。
 
-    A -> B 的确信度得分定义为：−(1−Support(B))/(1−Confidence(A -> B))
+
+
+## 4. 确信度得分
+
+确信度得分是一个比率，表示在它们相互依赖的情况下，一个产品出现而另一个产品不出现的概率与实际一个产品存在而另一个产品不存在的概率之比。它从统计独立性的角度衡量规则的隐含强度。例如，如果（橙子）→（苹果）关联的得分为 1.5；那么如果两者之间的关联完全独立，该规则出错的频率将高出 1.5 倍（高出 50%）。
+
+`A -> B` 的确信度得分定义为：`−(1−Support(B))/(1−Confidence(A -> B))`
 
 通过使用前面展示的数据集，我们可以计算规则的支持度、置信度和提升度。
 
 ![](img/522729_1_En_13_Figc_HTML.png)
 
-例如，对于规则 {牛奶, 面包} => 黄油，我们可以计算以下度量：
+例如，对于规则 `{牛奶, 面包} => 黄油`，我们可以计算以下度量：
 
-*   支持度 ({牛奶}) = 2/5 = 0.4
-*   支持度 ({牛奶, 面包}) = 2/5 = 0.4
-*   置信度 ({牛奶, 面包} => 黄油)= 1/2 = 0.5
-*   提升度 ({牛奶, 面包} => 黄油) = (1/2) / (2/5) = 1.25
-
-
+*   支持度 (`{牛奶}`) = 2/5 = 0.4
+*   支持度 (`{牛奶, 面包}`) = 2/5 = 0.4
+*   置信度 (`{牛奶, 面包} => 黄油`) = 1/2 = 0.5
+*   提升度 (`{牛奶, 面包} => 黄油`) = (1/2) / (2/5) = 1.25
 
 我们生成了一个包含一小时内九笔交易的示例数据集。每笔交易是 0 和 1 的组合，其中 0 表示商品不存在，1 表示商品存在。
 
@@ -3002,7 +3255,9 @@ Apriori 算法假设频繁项集的所有子集都是频繁的。同样，对于
 # 14. 文本挖掘
 
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -3065,11 +3320,10 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 ## 14.8 使用 TF-IDF 进行特征提取
 
-
-
 除了文本分类，我们还可以使用 TF-IDF 来发现“重要”的关键词。这里有几个示例，展示了每个单词的重要性。这种技术简单易用。但需要注意的是，使用 TF-IDF 严重依赖于输入数据，文本的重要性与它在文档中以及整个数据集中的出现频率密切相关。
 
 ![](img/522729_1_En_14_Figad_HTML.png) ![](img/522729_1_En_14_Figae_HTML.png) ![](img/522729_1_En_14_Figaf_HTML.png) ![](img/522729_1_En_14_Figag_HTML.png)
+
 ![](img/522729_1_En_14_Figah_HTML.png) ![](img/522729_1_En_14_Figai_HTML.png) ![](img/522729_1_En_14_Figaj_HTML.png) ![](img/522729_1_En_14_Figak_HTML.png) ![](img/522729_1_En_14_Figal_HTML.png) ![](img/522729_1_En_14_Figam_HTML.png)
 
 ## 14.9 示例代码
@@ -3077,9 +3331,13 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 ![](img/522729_1_En_14_Figan_HTML.png) ![](img/522729_1_En_14_Figao_HTML.png) ![](img/522729_1_En_14_Figap_HTML.png) ![](img/522729_1_En_14_Figaq_HTML.png) ![](img/522729_1_En_14_Figar_HTML.png) ![](img/522729_1_En_14_Figas_HTML.png)
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_15`](https://doi.org/10.1007/978-981-16-8615-3_15)
 
 # 15. 图像处理
@@ -3087,6 +3345,7 @@ Python 人工智能
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -3124,12 +3383,19 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
     *   在屏幕上显示图像
 
 ![](img/522729_1_En_15_Figzb_HTML.png) ![](img/522729_1_En_15_Figzc_HTML.png)
+
 ![](img/522729_1_En_15_Figa_HTML.png)
+
 ![](img/522729_1_En_15_Figb_HTML.png)
+
 ![](img/522729_1_En_15_Figc_HTML.png)
+
 ![](img/522729_1_En_15_Figd_HTML.png)
+
 ![](img/522729_1_En_15_Fige_HTML.png)
+
 ![](img/522729_1_En_15_Figf_HTML.png)
+
 ![](img/522729_1_En_15_Figzd_HTML.png) ![](img/522729_1_En_15_Figze_HTML.png) ![](img/522729_1_En_15_Figzf_HTML.png) ![](img/522729_1_En_15_Figzg_HTML.png) ![](img/522729_1_En_15_Figzh_HTML.png)
 
 ## 15.3 图像分析
@@ -3139,7 +3405,9 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 注意到 RGB 图像本质上是三维的吗？让我们理解它的形状以及这些数字代表什么。
 
 ![](img/522729_1_En_15_Figzi_HTML.png) ![](img/522729_1_En_15_Figzj_HTML.png)
+
 ![](img/522729_1_En_15_Figg_HTML.png)
+
 ![](img/522729_1_En_15_Figh_HTML.png)
 
 ## 15.4 图像直方图
@@ -3149,17 +3417,25 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 显示彩色图像中所有像素的直方图。
 
 ![](img/522729_1_En_15_Figzk_HTML.png)
+
 ![](img/522729_1_En_15_Figi_HTML.png)
+
 ![](img/522729_1_En_15_Figj_HTML.png)
 
 显示 R、G、B 通道的直方图。我们可以观察到绿色通道在 255 处有许多像素，这代表了图像中的白色斑块。
 
 ![](img/522729_1_En_15_Figzl_HTML.png)
+
 ![](img/522729_1_En_15_Figk_HTML.png)
+
 ![](img/522729_1_En_15_Figl_HTML.png)
+
 ![](img/522729_1_En_15_Figzm_HTML.png)
+
 ![](img/522729_1_En_15_Figm_HTML.png)
+
 ![](img/522729_1_En_15_Fign_HTML.png)
+
 ![](img/522729_1_En_15_Figzn_HTML.png)
 
 ## 15.5 轮廓
@@ -3171,18 +3447,21 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 注意这里猫的边缘被高亮显示了。matplotlib 接收 NumPy 数组，并能够根据原点返回轮廓。
 
 ![](img/522729_1_En_15_Figzo_HTML.png)
+
 ![](img/522729_1_En_15_Figo_HTML.png)
+
 ![](img/522729_1_En_15_Figp_HTML.png)
+
 ![](img/522729_1_En_15_Figq_HTML.png)
+
 ![](img/522729_1_En_15_Figr_HTML.png)
 
 另一种方法是使用 opencv 来查找轮廓。在 OpenCV 中，查找轮廓就像从黑色背景中查找白色物体。所以请记住，要查找的物体应该是白色的，背景应该是黑色的。
 
-
-
 请注意，`cv.findContours()` 函数有三个参数：第一个是源图像，第二个是轮廓检索模式，第三个是轮廓近似方法。它输出一个修改后的图像、轮廓和层级结构。`Contours` 是一个包含图像中所有轮廓的 Python 列表。每个单独的轮廓是一个包含对象边界点 `(x,y)` 坐标的 NumPy 数组。
 
 ![](img/522729_1_En_15_Figzp_HTML.png)
+
 ![](img/522729_1_En_15_Figs_HTML.jpg)
 
 ## 15.6 灰度变换
@@ -3192,6 +3471,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 这是灰度图像的反色操作；你可以看到亮像素变暗，暗像素变亮。
 
 ![](img/522729_1_En_15_Figzq_HTML.png)
+
 ![](img/522729_1_En_15_Figt_HTML.png)
 
 另一种图像变换是，在加上一个常数后，所有像素都变亮，并产生一种类似雾化的效果。
@@ -3199,6 +3479,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 *   经过此步骤后，`gray_image` 的亮度级别降低。
 
 ![](img/522729_1_En_15_Figzr_HTML.png)
+
 ![](img/522729_1_En_15_Figu_HTML.jpg)
 
 ## 15.7 直方图均衡化
@@ -3206,7 +3487,9 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 本节演示对暗图像进行直方图均衡化。此变换使灰度直方图平坦化，以便所有强度尽可能均匀分布。变换函数是图像像素值的累积分布函数（`cdf`）（归一化以将像素值范围映射到所需范围）。此示例使用图像 4（`im4`）。
 
 ![](img/522729_1_En_15_Figzs_HTML.png)
+
 ![](img/522729_1_En_15_Figv_HTML.png)
+
 ![](img/522729_1_En_15_Figw_HTML.png)
 
 ## 15.8 傅里叶变换
@@ -3214,21 +3497,17 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 傅里叶变换用于查找图像的频域。你可以将图像视为在两个方向上采样的信号。因此，在 X 和 Y 方向上进行傅里叶变换可以得到图像的频率表示。对于正弦信号，如果振幅在短时间内变化很快，可以说它是高频信号。如果变化缓慢，则是低频信号。边缘和噪声是图像中的高频内容，因为它们在图像中变化剧烈。
 
 *   使用核大小为 10 的高斯滤波器模糊灰度图像
-
     *   `imBlur = cv.blur(gray_image,(5,5))`
-
 *   将图像转换到频域
-
     *   `f = np.fft.fft2(imBlur)`
-
 *   将零频率分量移到中心
-
     *   `fshift = np.fft.fftshift(f)`
-
     *   `magnitude_spectrum = 30*np.log(np.abs(fshift))`
 
 ![](img/522729_1_En_15_Figzt_HTML.png)
+
 ![](img/522729_1_En_15_Figx_HTML.png)
+
 ![](img/522729_1_En_15_Figy_HTML.png)
 
 ## 15.9 FFT 中的高通滤波
@@ -3236,28 +3515,43 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 本节演示进行高通滤波以去除低频分量，从而得到包含边缘的锐化图像。这种技术使我们能够找到图像中的边缘。
 
 ![](img/522729_1_En_15_Figzu_HTML.png)
+
 ![](img/522729_1_En_15_Figz_HTML.png)
+
 ![](img/522729_1_En_15_Figaa_HTML.png)
 
 ## 15.10 模式识别
 
-在以下部分，我们将介绍模式匹配。请注意，下面是一个来自此网址的车牌号码：[`​www.​hdm-stuttgart.​de/​~maucher/​Python/​ComputerVision/​html/​_​images/​template.​png`](https://www.hdm-stuttgart.de/~maucher/Python/ComputerVision/html/_images/template.png)。该图像的副本也可在 Dropbox 中找到。我们将尝试找到单个字母。一个已经广泛实现的常见用例是车牌号码追踪。
+在以下部分，我们将介绍模式匹配。请注意，下面是一个来自此网址的车牌号码：[`https://www.hdm-stuttgart.de/~maucher/Python/ComputerVision/html/_images/template.png`](https://www.hdm-stuttgart.de/~maucher/Python/ComputerVision/html/_images/template.png)。该图像的副本也可在 Dropbox 中找到。我们将尝试找到单个字母。一个已经广泛实现的常见用例是车牌号码追踪。
 
 ![](img/522729_1_En_15_Figzv_HTML.png)
+
 ![](img/522729_1_En_15_Figzw_HTML.png)
+
+
+
 ![](img/522729_1_En_15_Figzx_HTML.png)
+
 ![](img/522729_1_En_15_Figab_HTML.png)
+
 ![](img/522729_1_En_15_Figac_HTML.png)
 
 以下代码裁剪出图像的一部分：`template = full[240:370,190:250]`。这些数字对应于图像的宽度和高度。我们正在绘制该片段。它看起来像这样：
 
 ![](img/522729_1_En_15_Figzy_HTML.png)
+
 ![](img/522729_1_En_15_Figzz_HTML.png)
+
 ![](img/522729_1_En_15_Figad_HTML.png)
+
 ![](img/522729_1_En_15_Figae_HTML.png)
+
 ![](img/522729_1_En_15_Figaf_HTML.png)
+
 ![](img/522729_1_En_15_Figzaa_HTML.png)
+
 ![](img/522729_1_En_15_Figag_HTML.png)
+
 ![](img/522729_1_En_15_Figah_HTML.png)
 
 请注意，图像中 `L` 的左上角有一个标记。这是因为 `L` 被移动到整个图像上，当匹配时它将被捕获。你可以尝试通过旋转和调整大小来改变 `L` 的形状和大小。结果可能会因模板与原始图像之间的相关性而异。
@@ -3265,23 +3559,39 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 ## 15.11 示例代码
 
 ![](img/522729_1_En_15_Figzab_HTML.png)
+
 ![](img/522729_1_En_15_Figzac_HTML.png)
+
 ![](img/522729_1_En_15_Figzad_HTML.png)
+
 ![](img/522729_1_En_15_Figzae_HTML.png)
+
 ![](img/522729_1_En_15_Figzaf_HTML.png)
+
 ![](img/522729_1_En_15_Figzag_HTML.png)
+
 ![](img/522729_1_En_15_Figzah_HTML.png)
+
 ![](img/522729_1_En_15_Figzai_HTML.png)
+
 ![](img/522729_1_En_15_Figzaj_HTML.png)
+
 ![](img/522729_1_En_15_Figzak_HTML.png)
+
 ![](img/522729_1_En_15_Figzal_HTML.png)
+
 ![](img/522729_1_En_15_Figzam_HTML.png)
+
 ![](img/522729_1_En_15_Figzan_HTML.png)
 
 © 作者，根据 Springer Nature Singapore Pte Ltd. 2022 的独家许可
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_16`](https://doi.org/10.1007/978-981-16-8615-3_16)
 
 # 16. 卷积神经网络
@@ -3289,6 +3599,7 @@ Python 人工智能
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -3303,8 +3614,6 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 > *   理解迁移学习和微调。
 > *   通过对先前在单独任务上训练的卷积神经网络进行微调来执行图像分类任务。
 > *   了解卷积神经网络的各种应用。
-
-
 
 全连接神经网络由一系列全连接层组成，每一层的每个神经元都与另一层的每个神经元相连。全连接神经网络的主要问题在于，对于某些类型的数据，所需的权重数量非常庞大。例如，一张 224x224x3 的图像，仅在第一个隐藏层就需要 150,528 个权重，对于更大的图像，这个数字会迅速增长。你可以想象，一旦图像达到 8K 分辨率（7680×4320）这样的大尺寸，计算量会变得多么巨大，训练这样的网络将需要大量的时间和资源。
 
@@ -3325,20 +3634,18 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 有三个超参数决定了输出特征图的空间尺寸：
 
 *   **步幅 (S)**：这是我们每次滑动滤波器的步长。当步幅为 1 时，我们每次移动滤波器一个像素。当步幅为 2（或不常见的 3 或更多，尽管这在实践中很少见）时，滤波器在滑动时每次跳跃 2 个像素。这将产生空间上更小的输出体积。
-
 *   **填充 (P)**：输入将根据指定的值用边框进行填充。最常用的是零填充来填充这些位置。在神经网络框架（caffe, TensorFlow, PyTorch, MXNet）中，这种零填充的大小是一个超参数。零填充的大小也可以用来控制输出体积的空间尺寸。
-
 *   **深度 (D)**：输出体积的深度也是一个超参数；它对应于我们用于卷积层的滤波器数量。
 
-给定输入宽度为`w`，滤波器宽度为`F`，填充为`P`，步幅为`S`，则输出宽度为：`(W+ 2P−F)/S+1`。通常，当步幅`S=1`时，设置`P=(F−1)/2`可以确保输入体积和输出体积在空间上具有相同的尺寸。
+给定输入宽度为`w`，滤波器宽度为`F`，填充为`P`，步幅为`S`，则输出宽度为：`(W+ 2P−F)/S+1`。通常，当步幅`S=1`时，设置`P=(F−1)/2`可以确保输入体积和输出体积在空间上具有相同的尺寸。
 
 ![](img/522729_1_En_16_Figd_HTML.png)
 
-对于一个 7 × 7 × 3 的输入和深度为 2 的输出，我们将有 6 个卷积核，如下所示。三个用于第一个深度输出，另外三个用于第二个深度输出。每个滤波器的输出被求和以生成输出特征图。
+对于一个 7 × 7 × 3 的输入和深度为 2 的输出，我们将有 6 个卷积核，如下所示。三个用于第一个深度输出，另外三个用于第二个深度输出。每个滤波器的输出被求和以生成输出特征图。
 
 在下面的例子中，滤波器`W1`的每个卷积核的输出如下：
 
-卷积核 1 的输出 = 1，卷积核 2 的输出 = −2，卷积核 3 的输出 = 2，滤波器`W1`的输出 = 卷积核 1 的输出 + 卷积核 2 的输出 + 卷积核 3 的输出 + 偏置 = 1 − 2 + 2 + 0 = 1。
+卷积核 1 的输出 = 1，卷积核 2 的输出 = −2，卷积核 3 的输出 = 2，滤波器`W1`的输出 = 卷积核 1 的输出 + 卷积核 2 的输出 + 卷积核 3 的输出 + 偏置 = 1 − 2 + 2 + 0 = 1。
 
 ## 16.2 池化
 
@@ -3358,7 +3665,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 我们将使用卷积层、最大池化层和 Dropout 层构建一个小型 CNN，以预测图片中水果的类型。
 
-我们将使用的数据集是 fruits 360 数据集。你可以从这个链接获取数据集：[`​www.​kaggle.​com/​moltean/​fruits`](https://www.kaggle.com/moltean/fruits)
+我们将使用的数据集是 fruits 360 数据集。你可以从这个链接获取数据集：[`www.kaggle.com/moltean/fruits`](https://www.kaggle.com/moltean/fruits)
 
 ![](img/522729_1_En_16_Figg_HTML.png) ![](img/522729_1_En_16_Figh_HTML.png) ![](img/522729_1_En_16_Figi_HTML.png) ![](img/522729_1_En_16_Figj_HTML.png) ![](img/522729_1_En_16_Figk_HTML.png) ![](img/522729_1_En_16_Figl_HTML.png)
 
@@ -3383,7 +3690,6 @@ VGG16 架构在 2014 年获得了广泛关注。它通过将大尺寸的卷积�
 在全连接层（位于网络末端）之前，每次添加新层时，我们都面临两个主要决策：
 
 1.  决定是使用池化还是卷积操作；
-
 2.  决定通过前一层输出的滤波器的大小和数量。
 
 谷歌研究人员开发的 Inception 模块允许我们在单个层中同时应用不同的选项。
@@ -3397,16 +3703,12 @@ Inception 模块的主要思想是并行运行多个操作（池化、卷积）�
 研究人员认为增加更多的层会提高模型的准确性。但与此相关有两个问题。
 
 1.  梯度消失问题——通过批归一化等正则化方法在一定程度上得到了解决。随着网络变深，梯度变得越来越小，使得训练深层网络变得更加困难。
-
-2.
-
-
-
-作者观察到，增加更多层并不能提高准确率。同时，由于训练误差也在增加，这也不是过拟合。
+2.  作者观察到，增加更多层并不能提高准确率。同时，由于训练误差也在增加，这也不是过拟合。
 
 残差连接的基本直觉是，在每个卷积层，网络学习数据的一些特征 `F(x)`，并将剩余的误差进一步传递到网络中。因此，我们可以说卷积层的输出误差是 `H(x) = F(x) -x`。
 
 这个解决方案也有助于缓解梯度消失问题，因为梯度可以通过残差连接流动。
+
 ![](img/522729_1_En_16_Figz_HTML.png)
 
 ## 16.6 微调
@@ -3418,13 +3720,21 @@ Inception 模块的主要思想是并行运行多个操作（池化、卷积）�
 通过迁移学习，与从头开始训练网络相比，我们不需要那么大的数据集。我们可以将所需的图像数量从数十万甚至数百万张减少到仅仅几千张。由于初始化的缘故，重新训练过程中的训练时间也得到了加速。
 
 在下面的练习中，我们将微调一个在 ImageNet（超过 1400 万张图像，包含 1000 个类别）上预训练的`ResNet50`，用于相同的水果分类任务。为了加速训练过程，我们将冻结`ResNet`，并只训练最后一个线性层。
+
 ![](img/522729_1_En_16_Figaa_HTML.png)
+
 ![](img/522729_1_En_16_Figab_HTML.png)
+
 ![](img/522729_1_En_16_Figac_HTML.png)
+
 ![](img/522729_1_En_16_Figad_HTML.png)
+
 ![](img/522729_1_En_16_Figae_HTML.png)
+
 ![](img/522729_1_En_16_Figaf_HTML.png)
+
 ![](img/522729_1_En_16_Figag_HTML.png)
+
 ![](img/522729_1_En_16_Figah_HTML.png)
 
 ## 16.7 使用 CNN 的其他任务
@@ -3434,23 +3744,31 @@ Inception 模块的主要思想是并行运行多个操作（池化、卷积）�
 ### 16.7.1 目标检测
 
 分类任务只告诉我们图像中有什么，而不告诉我们物体在哪里。目标检测是在图像中定位物体的任务。CNN，如`ResNets`，通常用作目标检测网络的特征提取器。
+
 ![](img/522729_1_En_16_Figai_HTML.png)
 
 ### 16.7.2 语义分割
 
 使用全卷积网络，我们可以生成输出图，告诉我们每个像素属于哪个类别。这个任务称为语义分割。
+
 ![](img/522729_1_En_16_Figaj_HTML.png)
 
 © 作者，根据与 Springer Nature Singapore Pte Ltd.的独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 Python 人工智能
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_17`](https://doi.org/10.1007/978-981-16-8615-3_17)
 
 # 17. 聊天机器人、语音与自然语言处理
 
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -3481,25 +3799,29 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 ## 17.2 导入聊天机器人所需的包
 
 我们将导入[TensorFlow](https://www.tensorflow.org)和我们喜爱的[Keras](https://www.tensorflow.org/guide/keras)。此外，我们还导入其他有助于定义模型层的模块。
+
 ![](img/522729_1_En_17_Figb_HTML.png)
 
 ## 17.3 聊天机器人数据预处理
 
 ### 17.3.1 下载数据
 
-该数据集来自 Kaggle 上的[chatterbot/​english](https://www.kaggle.com/kausr25/chatterbotenglish)，由[kausr25](https://www.kaggle.com/kausr25)提供。它包含基于多个主题（如食物、历史、人工智能等）的问答对。
+该数据集来自 Kaggle 上的[chatterbot/english](https://www.kaggle.com/kausr25/chatterbotenglish)，由[kausr25](https://www.kaggle.com/kausr25)提供。它包含基于多个主题（如食物、历史、人工智能等）的问答对。
 
-原始数据可以从这个仓库找到 -> [`​github.​com/​shubham0204/​Dataset_​Archives`](https://github.com/shubham0204/Dataset_Archives)
+
+
+原始数据可以从这个仓库找到 -> [`github.com/shubham0204/Dataset_Archives`](https://github.com/shubham0204/Dataset_Archives)
+
 ![](img/522729_1_En_17_Figc_HTML.png)
 
 ### 17.3.2 从文件中读取数据
 
 我们解析每个`.yaml`文件。
 
-*   如果答案包含两个或多个句子，则将它们连接起来。
-*   移除解析数据时产生的不需要的数据类型。
-*   在所有答案后附加`<START>`和`<END>`。
-*   创建一个`Tokenizer`并将整个词汇表（问题+答案）加载到其中。
+* 如果答案包含两个或多个句子，则将它们连接起来。
+* 移除解析数据时产生的不需要的数据类型。
+* 在所有答案后附加`<START>`和`<END>`。
+* 创建一个`Tokenizer`并将整个词汇表（问题+答案）加载到其中。
 
 ![](img/522729_1_En_17_Figd_HTML.png)
 
@@ -3509,15 +3831,13 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 对于`encoder_input_data`：
 
-*   对问题进行分词。将它们填充到最大长度。
+* 对问题进行分词。将它们填充到最大长度。
 
 对于`decoder_input_data`：
 
-*   对答案进行分词。将它们填充到最大长度。
+* 对答案进行分词。将它们填充到最大长度。
 
 对于`decoder_output_data`：
-
-
 
 对答案进行分词处理。从所有`tokenized_answers`中移除第一个元素。这是之前添加的`<START>`元素。
 
@@ -3527,23 +3847,17 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 该模型将包含`Embedding`、`LSTM`和`Dense`层。基本配置如下。
 
-*   2 个输入层：一个用于`encoder_input_data`，另一个用于`decoder_input_data`。
-
-*   嵌入层：用于将词向量转换为固定大小的稠密向量。（注意：不要忘记这里的`mask_zero=True`参数）
-
-*   LSTM 层：提供对长短期记忆单元的访问。
+* 2 个输入层：一个用于`encoder_input_data`，另一个用于`decoder_input_data`。
+* 嵌入层：用于将词向量转换为固定大小的稠密向量。（注意：不要忘记这里的`mask_zero=True`参数）
+* LSTM 层：提供对长短期记忆单元的访问。
 
 工作原理：
 
-1.  `encoder_input_data`进入嵌入层（`encoder_embedding`）。
-
-2.  嵌入层的输出进入 LSTM 单元，产生两个状态向量（`h`和`c`，即`encoder_states`）。
-
-3.  这些状态被设置在解码器的 LSTM 单元中。
-
-4.  `decoder_input_data`通过嵌入层输入。
-
-5.  嵌入向量进入 LSTM 单元（该单元已包含状态）以生成序列。
+1. `encoder_input_data`进入嵌入层（`encoder_embedding`）。
+2. 嵌入层的输出进入 LSTM 单元，产生两个状态向量（`h`和`c`，即`encoder_states`）。
+3. 这些状态被设置在解码器的 LSTM 单元中。
+4. `decoder_input_data`通过嵌入层输入。
+5. 嵌入向量进入 LSTM 单元（该单元已包含状态）以生成序列。
 
 图片致谢 [Hackernoon](https://hackernoon.com/tutorial-3-what-is-seq2seq-for-text-summarization-and-why-68ebaa644db0)。![](img/522729_1_En_17_Figi_HTML.png)
 
@@ -3563,17 +3877,12 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 首先，我们定义一个方法`str_to_tokens`，用于将字符串问题转换为带填充的整数词元。
 
-1.  首先，我们接收一个问题作为输入，并使用`enc_model`预测状态值。
-
-2.  我们将状态值设置在解码器的 LSTM 中。
-
-3.  然后，我们生成一个包含`<start>`元素的序列。
-
-4.  我们将此序列输入到`dec_model`中。
-
-5.  我们用`dec_model`预测的元素替换`<start>`元素，并更新状态值。
-
-6.  我们迭代执行上述步骤，直到遇到`<end>`标签或达到最大答案长度。
+1. 首先，我们接收一个问题作为输入，并使用`enc_model`预测状态值。
+2. 我们将状态值设置在解码器的 LSTM 中。
+3. 然后，我们生成一个包含`<start>`元素的序列。
+4. 我们将此序列输入到`dec_model`中。
+5. 我们用`dec_model`预测的元素替换`<start>`元素，并更新状态值。
+6. 我们迭代执行上述步骤，直到遇到`<end>`标签或达到最大答案长度。
 
 ![](img/522729_1_En_17_Figw_HTML.png)![](img/522729_1_En_17_Figx_HTML.png)
 
@@ -3591,9 +3900,9 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 > **学习成果：**
 >
-> *   理解生成模型和判别模型之间的区别。
-> *   理解生成器和判别器在 GAN 系统中的作用。
-> *   训练一个 GAN 来生成新图像。
+> * 理解生成模型和判别模型之间的区别。
+> * 理解生成器和判别器在 GAN 系统中的作用。
+> * 训练一个 GAN 来生成新图像。
 
 ## 18.1 什么是 GAN？
 
@@ -3623,44 +3932,58 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 
 ### 18.3.2 判别器
 
-
-
 判别器是一个基于 CNN 的图像分类器。
+
 ![](img/522729_1_En_18_Fign_HTML.png)
+
 ![](img/522729_1_En_18_Figa_HTML.png)
+
 使用（尚未训练的）判别器将生成的图像分类为真实或伪造。该模型将被训练为对真实图像输出正值，对伪造图像输出负值。
+
 ![](img/522729_1_En_18_Figo_HTML.png)
+
 ![](img/522729_1_En_18_Figp_HTML.png)
 
 ## 18.4 定义损失函数和优化器
 
 为两个模型定义损失函数和优化器。
+
 ![](img/522729_1_En_18_Figq_HTML.png)
 
 ### 18.4.1 判别器损失
 
 此方法量化了判别器区分真实图像和伪造图像的能力。它将判别器对真实图像的预测与一个全 1 数组进行比较，并将判别器对伪造（生成）图像的预测与一个全 0 数组进行比较。
+
 ![](img/522729_1_En_18_Figr_HTML.png)
 
 ### 18.4.2 生成器损失
 
 生成器的损失量化了它欺骗判别器的能力。直观地说，如果生成器表现良好，判别器会将伪造图像分类为真实（或 1）。在这里，我们将判别器对生成图像的决策与一个全 1 数组进行比较。
+
 ![](img/522729_1_En_18_Figs_HTML.png)
+
 判别器和生成器的优化器是不同的，因为我们将分别训练两个网络。
+
 ![](img/522729_1_En_18_Figt_HTML.png)
 
 ## 18.5 保存检查点
 
 本笔记本还演示了如何保存和恢复模型，这在长时间运行的训练任务被中断时会很有帮助。
+
 ![](img/522729_1_En_18_Figu_HTML.png)
 
 ## 18.6 定义训练循环
 
 ![](img/522729_1_En_18_Figv_HTML.png)
+
 训练循环从生成器接收一个随机种子作为输入开始。该种子用于生成一张图像。然后，使用判别器对真实图像（从训练集中抽取）和伪造图像（由生成器产生）进行分类。计算每个模型的损失，并使用梯度来更新生成器和判别器。
+
 ![](img/522729_1_En_18_Figw_HTML.png)
+
 ![](img/522729_1_En_18_Figx_HTML.png)
+
 生成并保存图像。
+
 ![](img/522729_1_En_18_Figy_HTML.png)
 
 ### 18.6.1 训练模型
@@ -3668,34 +3991,49 @@ Teik Toe Teoh^(1  ) 和 Zheng Rong^(2)(1)南洋商学院，南洋理工大学，
 调用上面定义的 `train()` 方法来同时训练生成器和判别器。请注意，训练 GAN 可能很棘手。重要的是生成器和判别器不要相互压制（例如，它们的训练速率应相似）。
 
 在训练开始时，生成的图像看起来像随机噪声。随着训练的进行，生成的数字将看起来越来越真实。大约 50 个 epoch 后，它们类似于 MNIST 数字。在 Colab 的默认设置下，这可能需要大约一分钟/epoch。
+
 ![](img/522729_1_En_18_Figz_HTML.png)
+
 ![](img/522729_1_En_18_Figb_HTML.png)
+
 恢复最新的检查点。
+
 ![](img/522729_1_En_18_Figaa_HTML.png)
+
 ![](img/522729_1_En_18_Figab_HTML.png)
 
 ### 18.6.2 创建 GIF
 
 ![](img/522729_1_En_18_Figac_HTML.png)
+
 ![](img/522729_1_En_18_Figad_HTML.png)
+
 ![](img/522729_1_En_18_Figc_HTML.png)
+
 使用 `imageio` 利用训练期间保存的图像创建动画 gif。
+
 ![](img/522729_1_En_18_Figae_HTML.png)
+
 ![](img/522729_1_En_18_Figaf_HTML.png)
+
 ![](img/522729_1_En_18_Figag_HTML.png)
 
 最终输出
 
 Epoch 0:
+
 ![](img/522729_1_En_18_Figd_HTML.png)
 
 Epoch 10:
+
 ![](img/522729_1_En_18_Fige_HTML.png)
 
 Epoch 30:
+
 ![](img/522729_1_En_18_Figf_HTML.png)
 
 Epoch 50:
+
 ![](img/522729_1_En_18_Figg_HTML.png)
 
 请注意，在大约 40 个 epoch 后，模型学会了如何生成数字。
@@ -3705,7 +4043,9 @@ Epoch 50:
 # 19. 神经风格迁移
 
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
+
 (1)南洋商学院，南洋理工大学，新加坡
+
 (2)南洋理工大学，新加坡
 
 ## 摘要
@@ -3714,10 +4054,10 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 > **学习成果：**
 >
-> *   熟悉神经风格迁移。
-> *   生成风格和内容表示。
-> *   执行风格迁移。
-> *   通过正则化减少高频伪影。
+> * 熟悉神经风格迁移。
+> * 生成风格和内容表示。
+> * 执行风格迁移。
+> * 通过正则化减少高频伪影。
 
 本教程使用深度学习将一张图像以另一张图像的风格进行合成（是否曾希望你能像毕加索或梵高那样绘画？）。这被称为*神经风格迁移*，该技术在《艺术风格的神经算法》（Gatys 等人）中概述。
 
@@ -3731,7 +4071,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 
 例如，让我们取一张这只狗的图像和瓦西里·康定斯基的《构成第七号》：
 
-[黄色拉布拉多犬](https://commons.wikimedia.org/wiki/File:YellowLabradorLooking_new.jpg)，来自 Wikimedia Commons，作者[Elf](https://en.wikipedia.org/wiki/User:Elf)。许可证[CC BY-SA 3.​0](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
+[黄色拉布拉多犬](https://commons.wikimedia.org/wiki/File:YellowLabradorLooking_new.jpg)，来自 Wikimedia Commons，作者[Elf](https://en.wikipedia.org/wiki/User:Elf)。许可证[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
 
 现在，如果康定斯基决定完全用这种风格来画这只狗的图片，它会是什么样子？像这样？
 
@@ -3740,27 +4080,37 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 ### 19.1.1 导入和配置模块
 
 ![](img/522729_1_En_19_Figza_HTML.png)
+
+
+
 ![](img/522729_1_En_19_Figzb_HTML.png)
+
 ![](img/522729_1_En_19_Figzc_HTML.png)
+
 下载图像并选择一张风格图像和一张内容图像：
+
 ![](img/522729_1_En_19_Figzd_HTML.png)
 
 ## 19.2 可视化输入
 
-
-
 定义一个函数来加载图像，并将其最大尺寸限制为 512 像素。
+
 ![](img/522729_1_En_19_Figze_HTML.png)
 
 创建一个简单的函数来显示图像：
+
 ![](img/522729_1_En_19_Figzf_HTML.png)
+
 ![](img/522729_1_En_19_Figzg_HTML.png)
+
 ![](img/522729_1_En_19_Figa_HTML.png)
 
 ## 19.3 使用 TF-Hub 进行快速风格迁移
 
 本教程演示了原始的风格迁移算法，该算法将图像内容优化为特定风格。在深入细节之前，让我们看看[TensorFlow Hub 模型](https://tfhub.dev/google/magenta/arbitrary-image-stylization-v1-256/2)是如何实现的：
+
 ![](img/522729_1_En_19_Figh_HTML.png)
+
 ![](img/522729_1_En_19_Figb_HTML.png)
 
 ## 19.4 定义内容和风格表示
@@ -3768,17 +4118,25 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 使用模型的中间层来获取图像的*内容*和*风格*表示。从网络的输入层开始，前几层的激活表示低级特征，如边缘和纹理。随着在网络中深入，最后几层表示更高级的特征——对象的部分，如*轮子*或*眼睛*。在这种情况下，你使用的是 VGG19 网络架构，一个预训练的图像分类网络。这些中间层对于定义图像的内容和风格表示是必要的。对于输入图像，尝试在这些中间层匹配相应的风格和内容目标表示。
 
 加载一个[VGG19](https://keras.io/applications/#vgg19)并在我们的图像上进行测试运行，以确保其使用正确：
+
 ![](img/522729_1_En_19_Figi_HTML.png)
+
 ![](img/522729_1_En_19_Figj_HTML.png)
+
 ![](img/522729_1_En_19_Figk_HTML.png)
+
 ![](img/522729_1_En_19_Figl_HTML.png)
+
 ![](img/522729_1_En_19_Figm_HTML.png)
 
-现在加载一个不带分类头的 VGG19，并列出层名称
+现在加载一个不带分类头的 VGG19，并列出层名称：
+
 ![](img/522729_1_En_19_Fign_HTML.png)
+
 ![](img/522729_1_En_19_Figo_HTML.png)
 
 从网络中选择中间层来表示图像的风格和内容：
+
 ![](img/522729_1_En_19_Figp_HTML.png)
 
 ### 19.4.1 用于风格和内容的中间层
@@ -3800,29 +4158,37 @@ model = Model(inputs, outputs)
 ```
 
 以下函数构建了一个 VGG19 模型，该模型返回一个中间层输出列表：
+
 ![](img/522729_1_En_19_Figq_HTML.png)
 
 并创建模型：
+
 ![](img/522729_1_En_19_Figr_HTML.png)
+
 ![](img/522729_1_En_19_Figs_HTML.png)
 
 ## 19.6 计算风格
 
 图像的内容由中间特征图的值表示。
 
-事实证明，图像的风格可以通过不同特征图上的均值和相关性来描述。通过在每个位置取特征向量与其自身的外积，并在所有位置上对该外积取平均值，来计算包含此信息的 Gram 矩阵。特定层的 Gram 矩阵可以计算为
+事实证明，图像的风格可以通过不同特征图上的均值和相关性来描述。通过在每个位置取特征向量与其自身的外积，并在所有位置上对该外积取平均值，来计算包含此信息的 Gram 矩阵。特定层的 Gram 矩阵可以计算为：
+
 ![ $$\displaystyle \begin{aligned}G^l_{cd} = \frac{\sum_{ij} F^l_{ijc}(x)F^l_{ijd}(x)}{IJ}\end{aligned}$$ ](img/522729_1_En_19_Chapter_TeX_Equa.png)
 
 这可以使用`tf.linalg.einsum`函数简洁地实现：
+
 ![](img/522729_1_En_19_Figt_HTML.png)
 
 ## 19.7 提取风格和内容
 
 构建一个返回风格和内容张量的模型。
+
 ![](img/522729_1_En_19_Figu_HTML.png)
 
 当在图像上调用时，此模型返回`style_layers`的格拉姆矩阵（风格）和`content_layers`的内容：
+
 ![](img/522729_1_En_19_Figv_HTML.png)
+
 ![](img/522729_1_En_19_Figw_HTML.png)
 
 ## 19.8 运行梯度下降
@@ -3830,80 +4196,119 @@ model = Model(inputs, outputs)
 有了这个风格和内容提取器，你现在可以实现风格迁移算法。通过计算图像输出相对于每个目标的均方误差，然后取这些损失的加权和来实现。
 
 设置你的风格和内容目标值：
+
 ![](img/522729_1_En_19_Figx_HTML.png)
 
 定义一个`tf.Variable`来包含要优化的图像。为了快速完成，用内容图像初始化它（`tf.Variable`必须与内容图像具有相同的形状）：
+
 ![](img/522729_1_En_19_Figy_HTML.png)
 
 由于这是一个浮点图像，定义一个函数将像素值保持在 0 和 1 之间：
+
 ![](img/522729_1_En_19_Figz_HTML.png)
 
 创建一个优化器。论文推荐 LBFGS，但 Adam 也可以：
+
 ![](img/522729_1_En_19_Figaa_HTML.png)
 
 要优化这个，使用两种损失的加权组合来获得总损失：
+
 ![](img/522729_1_En_19_Figab_HTML.png)
+
 ![](img/522729_1_En_19_Figac_HTML.png)
 
 使用`tf.GradientTape`来更新图像。
+
 ![](img/522729_1_En_19_Figad_HTML.png)
 
 现在运行几个步骤进行测试：
+
 ![](img/522729_1_En_19_Figae_HTML.png)
+
 ![](img/522729_1_En_19_Figc_HTML.png)
 
 由于它正在工作，执行更长时间的优化：
+
 ![](img/522729_1_En_19_Figaf_HTML.png)
+
 ![](img/522729_1_En_19_Figd_HTML.png)
+
 ![](img/522729_1_En_19_Figag_HTML.png)
 
 ## 19.9 全变分损失
 
 这种基本实现的一个缺点是它会产生很多高频伪影。通过对图像的高频分量使用显式正则化项来减少这些伪影。在风格迁移中，这通常被称为*全变分损失*：
+
 ![](img/522729_1_En_19_Figah_HTML.png)
+
 ![](img/522729_1_En_19_Figai_HTML.png)
 
 这显示了高频分量是如何增加的。
 
-
-
 此外，这个高频分量本质上是一个边缘检测器。例如，你可以从 Sobel 边缘检测器获得类似的输出：
+
 ![](img/522729_1_En_19_Figaj_HTML.png)
+
 与此相关的正则化损失是这些值的平方和：
+
 ![](img/522729_1_En_19_Figak_HTML.png)
+
 ![](img/522729_1_En_19_Fige_HTML.png)
+
 ![](img/522729_1_En_19_Figf_HTML.png)
+
 ![](img/522729_1_En_19_Figal_HTML.png)
+
 ![](img/522729_1_En_19_Figam_HTML.png)
+
 以上展示了它的作用。但你无需自己实现，TensorFlow 包含了一个标准实现：
+
 ![](img/522729_1_En_19_Figan_HTML.png)
+
 ![](img/522729_1_En_19_Figao_HTML.png)
 
 ## 19.10 重新运行优化
 
-为 `total_variation_loss` 选择一个权重：
+为`total_variation_loss`选择一个权重：
+
 ![](img/522729_1_En_19_Figap_HTML.png)
-现在将其包含在 `train_step` 函数中：
+
+现在将其包含在`train_step`函数中：
+
 ![](img/522729_1_En_19_Figaq_HTML.png)
+
 重新初始化优化变量：
+
 ![](img/522729_1_En_19_Figar_HTML.png)
+
 然后运行优化：
+
 ![](img/522729_1_En_19_Figas_HTML.png)
+
 ![](img/522729_1_En_19_Figg_HTML.png)
+
 ![](img/522729_1_En_19_Figat_HTML.png)
+
 最后，保存结果：
+
 ![](img/522729_1_En_19_Figau_HTML.png)
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2022
+
 T. T. Teoh, Z. Rong
+
 《Python 人工智能》
+
 机器学习：基础、方法与应用
+
 [`doi.org/10.1007/978-981-16-8615-3_20`](https://doi.org/10.1007/978-981-16-8615-3_20)
 
 # 20. 强化学习
 
 Teik Toe Teoh^(1) 和 Zheng Rong^(2)
+
 (1) 南洋商学院，南洋理工大学，新加坡
+
 (2) 南洋理工大学，新加坡
 
 ## 摘要
@@ -3940,41 +4345,61 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 ## 20.2 Q-learning
 
 在下面的例子中，我们将使用 OpenAI Gym 的出租车环境。
+
 ![](img/522729_1_En_20_Figa_HTML.png)
+
 ![](img/522729_1_En_20_Figb_HTML.png)
+
 ![](img/522729_1_En_20_Figc_HTML.png)
+
 ![](img/522729_1_En_20_Figd_HTML.png)
+
 网格世界中有四个指定位置，分别用 R(ed)、B(lue)、G(reen) 和 Y(ellow) 表示。当情节开始时，出租车从一个随机方格出发，乘客位于一个随机位置。出租车驶向乘客的位置，接上乘客，驶向乘客的目的地（四个指定位置中的另一个），然后放下乘客。一旦乘客被放下，情节就结束了。由于有 25 个出租车位置、5 个可能的乘客位置（包括乘客在出租车内的情况）和 4 个目的地位置，因此共有 500 个离散状态。动作：有 6 个离散的确定性动作：
+
 ![](img/522729_1_En_20_Fige_HTML.png)
+
 奖励：每个动作的奖励为 -1，成功送达乘客的额外奖励为 +20。非法执行“pickup”和“dropoff”动作的奖励为 -10。渲染：
+
 ![](img/522729_1_En_20_Figf_HTML.png)
 
 状态空间表示为：`(taxi_row, taxi_col, passenger_location, destination)`。
 
 这里，数组中的最高数字代表出租车智能体将采取的动作。
+
 ![](img/522729_1_En_20_Figg_HTML.png)
+
 ![](img/522729_1_En_20_Figh_HTML.png)
+
 ![](img/522729_1_En_20_Figi_HTML.png)
+
 ![](img/522729_1_En_20_Figj_HTML.png)
+
 ![](img/522729_1_En_20_Figk_HTML.png)
+
 ![](img/522729_1_En_20_Figl_HTML.png)
+
 ![](img/522729_1_En_20_Figm_HTML.png)
 
-对于状态 `369`
-
-
+对于状态`369`
 
 对于第 0 轮训练，Q 表中的动作是 0，它将……**向南移动**。
+
 ![](img/522729_1_En_20_Fign_HTML.png)
+
 对于第 20000 轮训练，Q 表中的动作是 1，它将……**向北移动**。
+
 ![](img/522729_1_En_20_Figo_HTML.png)
+
 对于第 40000 轮训练，Q 表中的动作是 1，它将……**向北移动**。
+
 ![](img/522729_1_En_20_Figp_HTML.png)
 
 ## 20.3 运行训练好的出租车
 
 这更清晰地展示了状态之间的转换以及将获得的奖励。请注意，对于训练好的模型，奖励始终很高。
+
 ![](img/522729_1_En_20_Figq_HTML.png)
+
 ![](img/522729_1_En_20_Figr_HTML.png)
 
 在这里，我们探讨了`Q-table`如何在`Q-learning`中使用。然而，由于我们处理的是有限状态，这只是一个简单的例子。对于无限状态，我们将不得不依赖深度学习模型而不是表格。这被称为深度`Q-learning`，此处不作介绍。
@@ -3982,6 +4407,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 # 索引
 
 ## A
+
 - 访问钩子 95
 - 激活函数 193, 291
 - Adam 313
@@ -3998,6 +4424,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 自动导入 81
 
 ## B
+
 - 反向传播 173, 265
 - Bagging 171
 - 词袋模型 227, 231
@@ -4012,6 +4439,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 内置模块 72, 111
 
 ## C
+
 - 可调用对象 64, 88, 97
 - 聊天机器人 227, 277–279, 285
 - 类 63, 66–70, 93, 101, 102, 104, 183, 184, 187, 189, 272, 274, 308
@@ -4019,6 +4447,9 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 分类准确率 184
 - 闭包 63, 76, 77, 91
 - 聚类 213, 218
+
+
+
 - 注释 43, 64, 65, 134
 - 置信度 184, 219, 221, 222, 224
 - 混淆矩阵 187, 188, 192
@@ -4031,31 +4462,33 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 相关性 164, 166, 171, 172, 257, 258, 310
 - 交叉熵 194, 196, 202, 211, 259, 268, 272, 283, 293
 - 累积分布函数 250, 251
-- CycleGAN 303
+- `CycleGAN` 303
 
 ## D
+
 - 数据分析 4, 72, 107, 110, 112, 116, 118, 122, 126, 150, 239
 - 数据清洗 149, 150, 163, 178
 - 数据类型 41, 44–46, 48, 279
 - 数据可视化 149
 - 数据整理 128, 149, 150
-- DCGAN 290
+- `DCGAN` 290
 - 决策树 170–172, 192, 193, 196, 203
 - 决策树回归 169, 170
 - 解码器 277, 280, 282–285
 - 装饰器 6, 63, 77, 79, 91, 93, 100
 - 深度学习 7, 165, 289, 303, 328
-- Deepmind 321
+- `Deepmind` 321
 - 深度 Q 学习 328
 - 全连接层 269, 282
 - 描述符 100
 - 字典 48–50, 60, 68, 104, 116, 232
 - 判别器 289–296
 - 文档字符串 65, 67, 72
-- Dropout 196, 265
+- `Dropout` 196, 265
 - 重复项 152, 153
 
 ## E
+
 - 边缘 247, 252, 253, 272, 306
 - 肘部法则 215–217
 - 嵌入 281–283, 285
@@ -4065,6 +4498,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 异常 41, 58, 59
 
 ## F
+
 - 假阴性 187
 - 假阳性 126, 187
 - 特征重要性 178, 197
@@ -4076,6 +4510,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 函数 21, 28, 63–72, 74, 76, 77, 80, 83, 86, 95, 293
 
 ## G
+
 - 高斯滤波器 252, 262
 - 泛化 308
 - 生成对抗网络 289, 296
@@ -4084,6 +4519,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 格拉姆矩阵 310, 311
 
 ## H
+
 - 表头 127, 232
 - 高频信号 252
 - 高通滤波器 253
@@ -4091,10 +4527,11 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 超参数 262, 263
 
 ## I
+
 - 图像分类 261, 269, 273, 292, 306, 308
 - 图像直方图 243–246
 - 图像处理 239, 262
-- Inception Net 269
+- `Inception Net` 269
 - 缩进 32–34, 42, 43, 54, 56, 129
 - 推理 284–286, 296
 - 整数 44, 50, 56, 64, 111, 129–131
@@ -4102,16 +4539,19 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 可迭代对象 88, 89
 
 ## J
-- Jupyter Notebook 15, 17, 20–22, 41–43, 70–72, 111, 112, 118, 126, 138, 240
+
+- `Jupyter Notebook` 15, 17, 20–22, 41–43, 70–72, 111, 112, 118, 126, 138, 240
 
 ## K
+
 - 关键字参数 68
 - 关键词提取 234, 235
-- K-means 213–215
+- `K-means` 213–215
 
 ## L
-- LBFGS 196, 313
-- LeakyReLu 291
+
+- `LBFGS` 196, 313
+- `LeakyReLu` 291
 - 提升度 219, 221, 222, 224
 - 线性回归 167–169, 188, 189
 - 列表推导式 6, 57, 75, 86, 131
@@ -4125,6 +4565,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 低频信号 252
 
 ## M
+
 - 机器学习 6, 126, 149, 187, 227, 233
 - 魔法函数 95
 - 魔法方法 82
@@ -4142,6 +4583,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 多重继承 93
 
 ## N
+
 - 朴素贝叶斯 206, 207
 - 自然语言处理 227, 277
 - 嵌套函数 76, 80
@@ -4149,6 +4591,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 神经网络架构 7, 261, 269, 277, 306
 
 ## O
+
 - 目标检测 239, 247, 274
 - 面向对象编程 81, 84, 93
 - 对象 31, 32, 55, 66, 76, 97, 100, 274
@@ -4158,6 +4601,7 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 过拟合 172, 196
 
 ## P
+
 - 包 7, 13, 14, 27, 29, 30, 69, 75
 - 填充 263, 280, 285
 - 参数 7, 64, 168, 173, 176, 204, 262
@@ -4173,10 +4617,12 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 属性 99, 100, 129, 206
 
 ## Q
+
 - Q 学习 321, 322, 328
 - Q 表 328
 
 ## R
+
 - 随机森林 171, 172, 178, 192, 193, 203, 211
 - 回归 163, 164, 167–169, 174, 183, 188, 189, 192, 193, 196, 213
 - 正则化 196, 271, 303, 315, 316
@@ -4184,20 +4630,21 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 保留字 81
 - 重塑 159
 - 残差连接 271
-- Resnet 269, 271, 272, 274
+- `Resnet` 269, 271, 272, 274
 - 奖励 322, 324–328
-- RMSprop 196, 283
+- `RMSprop` 196, 283
 
 ## S
+
 - 作用域 76, 91
 - 语义分割 274
 - 句子分类 227
-- Seq2Seq 277, 280
+- `Seq2Seq` 277, 280
 - 集合 41, 60
 - 设置器 99–101
-- Sigmoid 189, 193, 194
-- Sobel 滤波器 262, 316
-- Softmax 193, 265
+- `Sigmoid` 189, 193, 194
+- `Sobel` 滤波器 262, 316
+- `Softmax` 193, 265
 - 语音 277
 - 语音转文本 277, 278
 - 标准化 185
@@ -4215,7 +4662,8 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 支持向量机 204–206
 
 ## T
-- tanh 291
+
+- `tanh` 291
 - 模板匹配 239
 - 词频-逆文档频率 227, 231, 234
 - 文本分类 227, 234
@@ -4230,11 +4678,13 @@ Teik Toe Teoh^(1) 和 Zheng Rong^(2)
 - 真阳性 187
 
 ## U
+
 - 欠拟合 195
 - 无监督 213, 227
 - 上采样 291
 
 ## V
+
 - 梯度消失 271
 - 变量 41, 43–46, 50, 54, 58, 64–68, 75, 76, 91, 129, 149, 163, 164, 168, 173, 178, 183
-- VGG 269, 306, 307, 309
+- `VGG` 269, 306, 307, 309

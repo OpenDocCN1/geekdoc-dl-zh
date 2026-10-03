@@ -1,3 +1,4 @@
+
 # 可信人工智能的四大支柱
 
 > 原文：<https://pub.towardsai.net/the-four-pillars-of-trusted-ai-6ab0fc27bca?source=collection_archive---------1----------------------->
@@ -8,7 +9,7 @@
 
 ![](img/5ddd83cfd8c512af3682d50ec9e84bcf.png)
 
-来源:[https://www . mobihealthnews . com/news/trust worthy-ai-has-ability-transform-health care](https://www.mobihealthnews.com/news/trustworthy-ai-has-ability-transform-healthcare)
+来源:[https://www . mobihealthnews . com/news/trust worthy-ai-has-ability-transform health care](https://www.mobihealthnews.com/news/trustworthy-ai-has-ability-transform-healthcare)
 
 > 我最近创办了一份专注于人工智能的教育时事通讯，已经有超过 10 万名订户。《序列》是一份无废话(意思是没有炒作，没有新闻等)的 ML 导向时事通讯，需要 5 分钟阅读。目标是让你与机器学习项目、研究论文和概念保持同步。请通过订阅以下内容来尝试一下:
 

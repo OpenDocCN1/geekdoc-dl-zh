@@ -1,3 +1,4 @@
+
 # 从自编码器到 Beta-VAE
 
 > 原文：[`lilianweng.github.io/posts/2018-08-12-vae/`](https://lilianweng.github.io/posts/2018-08-12-vae/)
@@ -8,7 +9,7 @@
 
 自编码器被发明用于使用神经网络模型重构高维数据，中间有一个窄的瓶颈层（哎呀，这对于变分自编码器可能不正确，我们将在后续章节中详细研究）。一个很好的副产品是维度缩减：瓶颈层捕获了一个压缩的潜在编码。这样的低维表示可以用作各种应用中的嵌入向量（即搜索），帮助数据压缩，或揭示潜在的数据生成因素。
 
-# 符号
+## 符号
 
 | 符号 | 意义 |
 | --- | --- |
@@ -24,14 +25,13 @@
 | $q_{\phi}(\mathbf{z}\vert\mathbf{x})$ | 估计后验概率函数，也称为**概率编码器**。 |
 | $p_{\theta}(\mathbf{x}\vert\mathbf{z})$ | 给定潜在编码的真实数据样本生成的可能性，也称为**概率解码器**。 |
 
-# 自编码器
+## 自编码器
 
 **自编码器**是一个神经网络，旨在以无监督的方式学习一个恒等函数，以在重构原始输入的同时压缩数据，从而发现更高效和压缩的表示。这个想法起源于[1980 年代](https://en.wikipedia.org/wiki/Autoencoder)，后来由[Hinton & Salakhutdinov, 2006](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.459.3788&rep=rep1&type=pdf)的开创性论文推广。
 
 它由两个网络组成：
 
 +   *编码器*网络：它将原始的高维输入转换为潜在的低维编码。输入大小大于输出大小。
-
 +   *解码器*网络：解码器网络从编码中恢复数据，可能具有越来越大的输出层。
 
 ![](img/fbaa850ba69a2c444ce906ada3e057b5.png)
@@ -46,7 +46,7 @@
 
 $$ L_\text{AE}(\theta, \phi) = \frac{1}{n}\sum_{i=1}^n (\mathbf{x}^{(i)} - f_\theta(g_\phi(\mathbf{x}^{(i)})))² $$
 
-# 去噪自动编码器
+## 去噪自动编码器
 
 由于自动编码器学习了恒等函数，当网络参数多于数据点数量时，我们面临“过拟合”的风险。
 
@@ -66,9 +66,9 @@ $$ \begin{aligned} \tilde{\mathbf{x}}^{(i)} &\sim \mathcal{M}_\mathcal{D}(\tilde
 
 噪声由随机映射 $\mathcal{M}_\mathcal{D}(\tilde{\mathbf{x}} \vert \mathbf{x})$ 控制，不特定于特定类型的破坏过程（即掩蔽噪声、高斯噪声、椒盐噪声等）。自然地，破坏过程可以配备先验知识。
 
-在原始 DAE 论文的实验中，噪声是这样应用的：随机选择固定比例的输入维度，并强制它们的值为 0。听起来很像 dropout，对吧？嗯，去噪自编码器是在 2012 年的 dropout 论文之前提出的，提前了 4 年（[Hinton 等人，2012](https://www.cs.toronto.edu/~hinton/absps/JMLRdropout.pdf)）;)
+在原始 DAE 论文的实验中，噪声是这样应用的：随机选择固定比例的输入维度，并强制它们的值为 0。听起来很像 dropout，对吧？嗯，去噪自编码器是在 2012 年的 dropout 论文之前提出的，提前了 4 年（[Hinton 等人，2012](https://www.cs.toronto.edu/~hinton/absps/JMLRdropout.pdf)）；）
 
-# 稀疏自编码器
+## 稀疏自编码器
 
 **稀疏自编码器**对隐藏单元激活施加“稀疏”约束，以避免过拟合并提高鲁棒性。它迫使模型一次只有少量隐藏单元被激活，或者换句话说，一个隐藏神经元大部分时间应该是停用的。
 
@@ -80,19 +80,21 @@ $$ \hat{\rho}_j^{(l)} = \frac{1}{n} \sum_{i=1}^n [a_j^{(l)}(\mathbf{x}^{(i)})] \
 
 通过将惩罚项添加到损失函数中来实现这一约束。KL 散度 $D_\text{KL}$ 用于衡量两个伯努利分布之间的差异，一个具有均值 $\rho$，另一个具有均值 $\hat{\rho}_j^{(l)}$。超参数 $\beta$ 控制我们希望对稀疏损失施加多强的惩罚。
 
-$$ \begin{aligned} L_\text{SAE}(\theta) &= L(\theta) + \beta \sum_{l=1}^L \sum_{j=1}^{s_l} D_\text{KL}(\rho \| \hat{\rho}_j^{(l)}) \\ &= L(\theta) + \beta \sum_{l=1}^L \sum_{j=1}^{s_l} \rho\log\frac{\rho}{\hat{\rho}_j^{(l)}} + (1-\rho)\log\frac{1-\rho}{1-\hat{\rho}_j^{(l)}} \end{aligned} $$![](img/45b50efe9198dbf95325bd5aaf88e80f.png)
+$$ \begin{aligned} L_\text{SAE}(\theta) &= L(\theta) + \beta \sum_{l=1}^L \sum_{j=1}^{s_l} D_\text{KL}(\rho \| \hat{\rho}_j^{(l)}) \\ &= L(\theta) + \beta \sum_{l=1}^L \sum_{j=1}^{s_l} \rho\log\frac{\rho}{\hat{\rho}_j^{(l)}} + (1-\rho)\log\frac{1-\rho}{1-\hat{\rho}_j^{(l)}} \end{aligned} $$
 
-图 4\. 伯努利分布之间的 KL 散度，一个均值为 $\rho=0.25$，另一个均值为 $0 \leq \hat{\rho} \leq 1$。
+![](img/45b50efe9198dbf95325bd5aaf88e80f.png)
 
-**$k$-稀疏自编码器**
+图 4。伯努利分布之间的 KL 散度，一个均值为 $\rho=0.25$，另一个均值为 $0 \leq \hat{\rho} \leq 1$。
+
+### $k$-稀疏自编码器
 
 在$k$-稀疏自编码器（[Makhzani and Frey, 2013](https://arxiv.org/abs/1312.5663)）中，稀疏性是通过仅保留瓶颈层中前 k 个最高激活来实现的，使用线性激活函数。首先，我们通过编码器网络进行前馈运算以获得压缩编码：$\mathbf{z} = g(\mathbf{x})$。对编码向量$\mathbf{z}$中的值进行排序。仅保留最大的 k 个值，而其他神经元设为 0。这也可以在具有可调阈值的 ReLU 层中完成。现在我们有了一个稀疏编码：$\mathbf{z}’ = \text{Sparsify}(\mathbf{z})$。从稀疏编码计算输出和损失，$L = |\mathbf{x} - f(\mathbf{z}’) |_2²$。反向传播仅通过前 k 个激活的隐藏单元进行！
 
 ![](img/94f1dbc940d432694638ccd177fbc65b.png)
 
-图 5\. 来自 MNIST 学习的具有 1000 个隐藏单元的 k-稀疏自编码器的不同稀疏级别 k 的滤波器。（图片来源：[Makhzani and Frey, 2013](https://arxiv.org/abs/1312.5663)）
+图 5。来自 MNIST 学习的具有 1000 个隐藏单元的 k-稀疏自编码器的不同稀疏级别 k 的滤波器。（图片来源：[Makhzani and Frey, 2013](https://arxiv.org/abs/1312.5663)）
 
-# 压缩自编码器
+## 压缩自编码器
 
 类似于稀疏自编码器，**压缩自编码器**（[Rifai, et al, 2011](http://www.icml-2011.org/papers/455_icmlpaper.pdf)）鼓励学习到的表示保持在一个压缩空间中，以获得更好的鲁棒性。
 
@@ -104,23 +106,20 @@ $$ \|J_f(\mathbf{x})\|_F² = \sum_{ij} \Big( \frac{\partial h_j(\mathbf{x})}{\pa
 
 这个惩罚项是学习编码与输入维度的所有偏导数的平方和。作者声称，经验上发现这种惩罚能够塑造一个对应于低维非线性流形的表示，同时对流形正交方向更具不变性。
 
-# VAE：变分自编码器
+## VAE：变分自编码器
 
 **变分自编码器**（[Kingma & Welling, 2014](https://arxiv.org/abs/1312.6114)）的思想实际上与上述所有自编码器模型不太相似，而是深深植根于变分贝叶斯和图模型的方法。
 
 我们不是将输入映射到一个*固定*向量，而是希望将其映射到一个分布。让我们将这个分布标记为$p_\theta$，由参数$\theta$参数化。数据输入$\mathbf{x}$和潜在编码向量$\mathbf{z}$之间的关系可以完全由以下公式定义：
 
 +   先验分布 $p_\theta(\mathbf{z})$
-
 +   似然函数 $p_\theta(\mathbf{x}\vert\mathbf{z})$
-
 +   后验分布 $p_\theta(\mathbf{z}\vert\mathbf{x})$
 
 假设我们知道这个分布的真实参数$\theta^{*}$。为了生成一个看起来像真实数据点$\mathbf{x}^{(i)}$的样本，我们按照以下步骤进行：
 
 1.  首先，从先验分布$p_{\theta^*}(\mathbf{z})$中抽样一个$\mathbf{z}^{(i)}$。
-
-1.  然后从条件分布$p_{\theta^*}(\mathbf{x} \vert \mathbf{z} = \mathbf{z}^{(i)})$生成一个值$\mathbf{x}^{(i)}$。
+2.  然后从条件分布$p_{\theta^*}(\mathbf{x} \vert \mathbf{z} = \mathbf{z}^{(i)})$生成一个值$\mathbf{x}^{(i)}$。
 
 最优参数$\theta^{*}$是最大化生成真实数据样本概率的参数：
 
@@ -143,10 +142,9 @@ $$ p_\theta(\mathbf{x}^{(i)}) = \int p_\theta(\mathbf{x}^{(i)}\vert\mathbf{z}) p
 现在结构看起来很像一个自动编码器：
 
 +   条件概率$p_\theta(\mathbf{x} \vert \mathbf{z})$定义了一个生成模型，类似于上面介绍的解码器$f_\theta(\mathbf{x} \vert \mathbf{z})$。$p_\theta(\mathbf{x} \vert \mathbf{z})$也被称为*概率解码器*。
-
 +   近似函数$q_\phi(\mathbf{z} \vert \mathbf{x})$是*概率编码器*，扮演与上面的$g_\phi(\mathbf{z} \vert \mathbf{x})$类似的角色。
 
-## 损失函数：ELBO
+### 损失函数：ELBO
 
 估计后验$q_\phi(\mathbf{z}\vert\mathbf{x})$应该非常接近真实后验$p_\theta(\mathbf{z}\vert\mathbf{x})$。我们可以使用[Kullback-Leibler 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence)来量化这两个分布之间的距离。KL 散度$D_\text{KL}(X|Y)$衡量了如果使用分布 Y 来表示 X 会丢失多少信息。
 
@@ -156,11 +154,12 @@ $$ p_\theta(\mathbf{x}^{(i)}) = \int p_\theta(\mathbf{x}^{(i)}\vert\mathbf{z}) p
 
 ![](img/7749354d0701a2463de5fd31e37aaba7.png)
 
-图 7。正向和反向 KL 散度对如何匹配两个分布有不同的要求。（图片来源：[blog.evjang.com/2016/08/variational-bayes.html](https://blog.evjang.com/2016/08/variational-bayes.html))
+图 7。正向和反向 KL 散度对如何匹配两个分布有不同的要求。（图片来源：[blog.evjang.com/2016/08/variational-bayes.html](https://blog.evjang.com/2016/08/variational-bayes.html)）
 
 +   正向 KL 散度：$D_\text{KL}(P|Q) = \mathbb{E}_{z\sim P(z)} \log\frac{P(z)}{Q(z)}$；我们必须确保在 P(z)>0 的地方 Q(z)>0。优化的变分分布$q(z)$必须覆盖整个$p(z)$。
-
 +   反向 KL 散度：$D_\text{KL}(Q|P) = \mathbb{E}_{z\sim Q(z)} \log\frac{Q(z)}{P(z)}$；最小化反向 KL 散度会将$Q(z)$挤压在$P(z)$下方。
+
+
 
 现在让我们展开这个方程：
 
@@ -256,21 +255,23 @@ $$ \mathbf{z}_q(\mathbf{x}) = \text{Quantize}(E(\mathbf{x})) = \mathbf{e}_k \tex
 
 +   *承诺损失*：一种鼓励编码器输出保持接近嵌入空间并防止其从一个码向量频繁波动到另一个码向量的度量。
 
+
+
 $$ L = \underbrace{\|\mathbf{x} - D(\mathbf{e}_k)\|_2²}_{\textrm{重构损失}} + \underbrace{\|\text{sg}[E(\mathbf{x})] - \mathbf{e}_k\|_2²}_{\textrm{VQ 损失}} + \underbrace{\beta \|E(\mathbf{x}) - \text{sg}[\mathbf{e}_k]\|_2²}_{\textrm{承诺损失}} $$
 
-其中$\text{sq}[.]$是`stop_gradient`运算符。
+其中`\text{sq}[.]`是`stop_gradient`运算符。
 
-码书中的嵌入向量通过 EMA（指数移动平均）进行更新。给定一个码向量$\mathbf{e}_i$，假设我们有$n_i$个编码器输出向量$\{\mathbf{z}_{i,j}\}_{j=1}^{n_i}$，这些向量被量化为$\mathbf{e}_i$：
+码书中的嵌入向量通过 EMA（指数移动平均）进行更新。给定一个码向量`\mathbf{e}_i`，假设我们有`n_i`个编码器输出向量`\{\mathbf{z}_{i,j}\}_{j=1}^{n_i}`，这些向量被量化为`\mathbf{e}_i`：
 
 $$ N_i^{(t)} = \gamma N_i^{(t-1)} + (1-\gamma)n_i^{(t)}\;\;\; \mathbf{m}_i^{(t)} = \gamma \mathbf{m}_i^{(t-1)} + (1-\gamma)\sum_{j=1}^{n_i^{(t)}}\mathbf{z}_{i,j}^{(t)}\;\;\; \mathbf{e}_i^{(t)} = \mathbf{m}_i^{(t)} / N_i^{(t)} $$
 
-其中$(t)$表示时间中的批次序列。$N_i$和$\mathbf{m}_i$分别是累积向量计数和体积。
+其中`(t)`表示时间中的批次序列。`N_i`和`\mathbf{m}_i`分别是累积向量计数和体积。
 
 VQ-VAE-2（[Ali Razavi 等人，2019](https://arxiv.org/abs/1906.00446)）是一个两级分层 VQ-VAE，结合了自注意力自回归模型。
 
-1.  阶段 1 是**训练分层 VQ-VAE**：分层潜变量的设计旨在将局部模式（即纹理）与全局信息（即物体形状）分离开来。较大底层码书的训练也受到较小顶层码的条件约束，因此不必从头开始学习。
+1. 阶段 1 是**训练分层 VQ-VAE**：分层潜变量的设计旨在将局部模式（即纹理）与全局信息（即物体形状）分离开来。较大底层码书的训练也受到较小顶层码的条件约束，因此不必从头开始学习。
 
-1.  第 2 阶段是**学习潜在离散码书上的先验**，以便我们从中采样并生成图像。通过这种方式，解码器可以接收从训练中采样的输入向量。使用增强了多头自注意力层的强大自回归模型来捕获先验分布（例如[PixelSNAIL；Chen 等人，2017](https://arxiv.org/abs/1712.09763)）。
+2. 第 2 阶段是**学习潜在离散码书上的先验**，以便我们从中采样并生成图像。通过这种方式，解码器可以接收从训练中采样的输入向量。使用增强了多头自注意力层的强大自回归模型来捕获先验分布（例如[PixelSNAIL；Chen 等人，2017](https://arxiv.org/abs/1712.09763)）。
 
 考虑到 VQ-VAE-2 依赖于在简单的分层设置中配置的离散潜在变量，其生成的图像质量非常惊人。
 
@@ -290,15 +291,15 @@ VQ-VAE-2（[Ali Razavi 等人，2019](https://arxiv.org/abs/1906.00446)）是一
 
 图 13。状态空间模型作为马尔可夫链模型。
 
-**1\. 状态空间模型**
+**1. 状态空间模型**
 
-在（潜在）状态空间模型中，一系列未观察到的隐藏状态 $\mathbf{z} = (z_1, \dots, z_T)$ 决定了观察状态 $\mathbf{x} = (x_1, \dots, x_T)$。图 13 中马尔可夫链模型中的每个时间步可以像图 6 中一样进行训练，其中不可计算的后验概率 $p(z \vert x)$ 被函数 $q(z \vert x)$ 近似。
+在（潜在）状态空间模型中，一系列未观察到的隐藏状态`\mathbf{z} = (z_1, \dots, z_T)`决定了观察状态`\mathbf{x} = (x_1, \dots, x_T)`。图 13 中马尔可夫链模型中的每个时间步可以像图 6 中一样进行训练，其中不可计算的后验概率`p(z \vert x)`被函数`q(z \vert x)`近似。
 
-**2\. 信念状态**
+**2. 信念状态**
 
-智能体应该学会对所有过去的状态进行编码以推理未来，称为*信念状态*，$b_t = belief(x_1, \dots, x_t) = belief(b_{t-1}, x_t)$。基于此，给定过去的条件下未来状态的分布可以写为 $p(x_{t+1}, \dots, x_T \vert x_1, \dots, x_t) \approx p(x_{t+1}, \dots, x_T \vert b_t)$。在 TD-VAE 中，递归策略中的隐藏状态被用作智能体的信念状态。因此，我们有 $b_t = \text{RNN}(b_{t-1}, x_t)$。
+智能体应该学会对所有过去的状态进行编码以推理未来，称为*信念状态*，`b_t = belief(x_1, \dots, x_t) = belief(b_{t-1}, x_t)`。基于此，给定过去的条件下未来状态的分布可以写为`p(x_{t+1}, \dots, x_T \vert x_1, \dots, x_t) \approx p(x_{t+1}, \dots, x_T \vert b_t)`。在 TD-VAE 中，递归策略中的隐藏状态被用作智能体的信念状态。因此，我们有`b_t = \text{RNN}(b_{t-1}, x_t)`。
 
-**3\. 跳跃预测**
+**3. 跳跃预测**
 
 此外，一个智能体应该根据迄今收集的所有信息来想象遥远的未来，表明其具有进行跳跃预测的能力，即预测未来几步的状态。
 
@@ -306,57 +307,48 @@ VQ-VAE-2（[Ali Razavi 等人，2019](https://arxiv.org/abs/1906.00446)）是一
 
 $$ \begin{aligned} \log p(x) &\geq \log p(x) - D_\text{KL}(q(z|x)\|p(z|x)) \\ &= \mathbb{E}_{z\sim q} \log p(x|z) - D_\text{KL}(q(z|x)\|p(z)) \\ &= \mathbb{E}_{z \sim q} \log p(x|z) - \mathbb{E}_{z \sim q} \log \frac{q(z|x)}{p(z)} \\ &= \mathbb{E}_{z \sim q}[\log p(x|z) -\log q(z|x) + \log p(z)] \\ &= \mathbb{E}_{z \sim q}[\log p(x, z) -\log q(z|x)] \\ \log p(x) &\geq \mathbb{E}_{z \sim q}[\log p(x, z) -\log q(z|x)] \end{aligned} $$
 
-现在让我们将状态 $x_t$ 的分布建模为一个概率函数，条件是所有过去状态 $x_{<t}$ 和当前时间步和一步回退的两个潜变量 $z_t$ 和 $z_{t-1}$：
+现在让我们将状态`x_t`的分布建模为一个概率函数，条件是所有过去状态`x_{<t}`和当前时间步和一步回退的两个潜变量`z_t`和`z_{t-1}`：
 
-$$ \log p(x_t|x_{
+$$ \log p(x_t|x_{<t}) = \log \mathbb{E}_{q(z_{t-1}, z_t | x_{\leq t})} \left[ \frac{p(x_t, z_{t-1}, z_t | x_{<t})}{q(z_{t-1}, z_t | x_{\leq t})} \right] $$
 
 继续扩展方程式：
 
-$$ \begin{aligned} & \log p(x_t|x_{
+$$ \begin{aligned} \log p(x_t|x_{<t}) &\geq \mathbb{E}_{q(z_{t-1}, z_t | x_{\leq t})} \left[ \log \frac{p(x_t, z_{t-1}, z_t | x_{<t})}{q(z_{t-1}, z_t | x_{\leq t})} \right] \\ &= \mathbb{E}_{q(z_{t-1}, z_t | x_{\leq t})} \left[ \log p(x_t | z_t) + \log p(z_t | z_{t-1}) + \log p(z_{t-1} | x_{<t}) - \log q(z_t | x_{\leq t}) - \log q(z_{t-1} | z_t, x_{\leq t}) \right] \end{aligned} $$
 
 注意两件事：
 
-+   根据马尔可夫假设，红色项可以被忽略。
-
-+   蓝色项根据马尔可夫假设进行了扩展。
-
-+   绿色项被扩展以包括向过去进行一步预测作为平滑分布。
++ 根据马尔可夫假设，红色项可以被忽略。
++ 蓝色项根据马尔可夫假设进行了扩展。
++ 绿色项被扩展以包括向过去进行一步预测作为平滑分布。
 
 具体来说，有四种类型的分布需要学习：
 
-1.  $p_D(.)$ 是**解码器**分布：
+1. `p_D(.)`是**解码器**分布：
+   - `p(x_t \mid z_t)`是按照通用定义的编码器；
+   - `p(x_t \mid z_t) \to p_D(x_t \mid z_t)`；
 
-+   $p(x_t \mid z_t)$ 是按照通用定义的编码器；
+2. `p_T(.)`是**转移**分布：
+   - `p(z_t \mid z_{t-1})`捕捉潜变量之间的顺序依赖关系；
+   - `p(z_t \mid z_{t-1}) \to p_T(z_t \mid z_{t-1})`；
 
-+   $p(x_t \mid z_t) \to p_D(x_t \mid z_t)$;
+3. `p_B(.)`是**信念**分布：
+   - `p(z_{t-1} \mid x_{<t})`和`q(z_t \mid x_{\leq t})`都可以使用信念状态来预测潜变量；
+   - `p(z_{t-1} \mid x_{<t}) \to p_B(z_{t-1} \mid b_{t-1})`；
+   - `q(z_{t} \mid x_{\leq t}) \to p_B(z_t \mid b_t)`；
 
-1.  $p_T(.)$ 是**转移**分布：
+4. `p_S(.)`是**平滑**分布：
+   - 回到过去的平滑项`q(z_{t-1} \mid z_t, x_{\leq t})`可以重写为依赖于信念状态；
+   - `q(z_{t-1} \mid z_t, x_{\leq t}) \to p_S(z_{t-1} \mid z_t, b_{t-1}, b_t)`；
 
-+   $p(z_t \mid z_{t-1})$ 捕捉潜变量之间的顺序依赖关系；
+为了融入跳跃预测的概念，顺序 ELBO 不仅需要在`t, t+1`上工作，还需要在两个不同的时间戳`t_1 < t_2`上工作。这是最终的 TD-VAE 目标函数以最大化：
 
-+   $p(z_t \mid z_{t-1}) \to p_T(z_t \mid z_{t-1})$;
+$$ J_{t_1, t_2} = \mathbb{E}[ \log p_D(x_{t_2}|z_{t_2}) + \log p_B(z_{t_1}|b_{t_1}) + \log p_T(z_{t_2}|z_{t_1}) - \log p_B(z_{t_2}|b_{t_2}) - \log p_S(z_{t_1}|z_{t_2}, b_{t_1}, b_{t_2})] $$
 
-1.  $p_B(.)$ 是**信念**分布：
+![](img/9774b76a16c22bfb088fb2fb9004368e.png)
 
-+   $p(z_{t-1} \mid x_{<t})$ 和 $q(z_t \mid x_{\leq t})$ 都可以使用信念状态来预测潜变量；
+图 14。TD-VAE 架构的详细概述，非常出色。（图片来源：[TD-VAE 论文](https://arxiv.org/abs/1806.03107)）
 
-+   $p(z_{t-1} \mid x_{<t}) \to p_B(z_{t-1} \mid b_{t-1})$;
-
-+   $q(z_{t} \mid x_{\leq t}) \to p_B(z_t \mid b_t)$;
-
-1.  $p_S(.)$ 是**平滑**分布：
-
-+   回到过去的平滑项 $q(z_{t-1} \mid z_t, x_{\leq t})$ 可以重写为依赖于信念状态；
-
-+   $q(z_{t-1} \mid z_t, x_{\leq t}) \to p_S(z_{t-1} \mid z_t, b_{t-1}, b_t)$;
-
-为了融入跳跃预测的概念，顺序 ELBO 不仅需要在 $t, t+1$ 上工作，还需要在两个不同的时间戳 $t_1 < t_2$ 上工作。这是最终的 TD-VAE 目标函数以最大化：
-
-$$ J_{t_1, t_2} = \mathbb{E}[ \log p_D(x_{t_2}|z_{t_2}) + \log p_B(z_{t_1}|b_{t_1}) + \log p_T(z_{t_2}|z_{t_1}) - \log p_B(z_{t_2}|b_{t_2}) - \log p_S(z_{t_1}|z_{t_2}, b_{t_1}, b_{t_2})] $$![](img/9774b76a16c22bfb088fb2fb9004368e.png)
-
-图 14。TD-VAE 架构的详细概述，非常出色。 (图片来源：[TD-VAE 论文](https://arxiv.org/abs/1806.03107))
-
-* * *
+---
 
 引用为：
 
@@ -367,7 +359,7 @@ $$ J_{t_1, t_2} = \mathbb{E}[ \log p_D(x_{t_2}|z_{t_2}) + \log p_B(z_{t_1}|b_{t_
   journal = "lilianweng.github.io",
   year    = "2018",
   url     = "https://lilianweng.github.io/posts/2018-08-12-vae/"
-} 
+}
 ```
 
 # 参考文献
@@ -408,14 +400,10 @@ $$ J_{t_1, t_2} = \mathbb{E}[ \log p_D(x_{t_2}|z_{t_2}) + \log p_B(z_{t_1}|b_{t_
 
 [18] Karol Gregor 等人 [“时序差分变分自动编码器。”](https://arxiv.org/abs/1806.03107) ICLR 2019。
 
-+   [自动编码器](https://lilianweng.github.io/tags/autoencoder/)
++ [自动编码器](https://lilianweng.github.io/tags/autoencoder/)
++ [生成模型](https://lilianweng.github.io/tags/generative-model/)
++ [图像生成](https://lilianweng.github.io/tags/image-generation/)
 
-+   [生成模型](https://lilianweng.github.io/tags/generative-model/)
+[« 基于流的深度生成模型](https://lilianweng.github.io/posts/2018-10-13-flow-models/) [» 注意力？注意力！](https://lilianweng.github.io/posts/2018-06-24-attention/)
 
-+   [图像生成](https://lilianweng.github.io/tags/image-generation/)
-
-[«
-
-[基于流的深度生成模型](https://lilianweng.github.io/posts/2018-10-13-flow-models/) [»
-
-[注意力？注意力！](https://lilianweng.github.io/posts/2018-06-24-attention/)© 2024 [Lil'Log](https://lilianweng.github.io/) 由[Hugo](https://gohugo.io/) & [PaperMod](https://git.io/hugopapermod)提供[](#top "返回顶部（Alt + G)")
+© 2024 [Lil'Log](https://lilianweng.github.io/) 由 [Hugo](https://gohugo.io/) & [PaperMod](https://git.io/hugopapermod) 提供 [返回顶部](#top)

@@ -22,12 +22,12 @@ Yu Jin 是一名拥有四年工作经验的人工智能工程师。他喜欢利�
 这为第二部分奠定了基础，读者将了解如何将人工智能应用于业务的各个方面。分享了人工智能的各种实现，允许读者生成自己的人工智能算法来执行各种任务，例如潜在客户评分、合同分析、使用评论进行 SWOT 分析以及产品需求预测。
 
 Teik Toe Teoh
+
 Yu Jin Goh
+
 新加坡
 
 # 致谢
-
-
 
 我们谨向在本书撰写与出版过程中，所有给予我们支持和帮助的个人表示诚挚的感谢。
 
@@ -44,15 +44,21 @@ Yu Jin Goh
 # 第一部分：人工智能算法
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2023
+
 T. T. Teoh, Y. J. Goh
+
 *商业管理中的人工智能*
+
 *机器学习：基础、方法与应用*
+
 [`doi.org/10.1007/978-981-99-4558-0_1`](https://doi.org/10.1007/978-981-99-4558-0_1)
 
 # 1. 人工智能简介
 
 Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
+
 (1) 新加坡南洋理工大学，新加坡
+
 (2) 新加坡，新加坡
 
 ## 1.1 引言
@@ -124,13 +130,9 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![人工智能算法的类型](img/606044_1_En_1_Fig3_HTML.png)
 
-
-
 三种人工智能算法的示意图。它们分别标记为：监督式，任务驱动型，用于预测下一个值；无监督式，数据驱动型，用于识别聚类；强化式，从错误中学习。
 
-图 1.3
-
-人工智能算法类型 [4]
+图 1.3 人工智能算法类型 [4]
 
 1.  **监督学习**
 
@@ -191,14 +193,9 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)南洋理工大学，新加坡，新加
 
 需要注意的是，回归并不意味着因果关系。很容易找到不相关的数据例子，这些数据在经过回归计算后，确实通过了各种统计检验。下面的图 2.1 是一个说明数据驱动“因果关系”概念的流行例子。![](img/606044_1_En_2_Fig1_HTML.png)
 
-
-
-
 一张标题为“因跌入泳池而溺亡的人数”的折线图，与尼古拉斯·凯奇出演的电影数量存在相关性。相关性为 66.6%，`r = 0.666004`，绘制了泳池溺亡事件与年份的关系。该图绘制了尼古拉斯·凯奇和泳池溺亡事件的波动曲线，两者均在 2007 年达到峰值。
 
-图 2.1
-
-虚假相关示例 [5]
+图 2.1 虚假相关示例 [5]
 
 人们常说相关性不等于因果关系，尽管我们有时会不经意地犯错，误以为两个遵循某种共同模式的变量之间存在因果联系。
 
@@ -240,6 +237,8 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)南洋理工大学，新加坡，新加
 
 相关性指的是数量（数值）之间的相互关系或关联。在几乎任何业务中，用一个量与其他量的关系来表达该量都非常有帮助。我们关注这一点是因为业务计划和部门并非孤立存在！例如，当市场部门在广告上投入更多时，销售额可能会增加，或者客户在在线网站上的平均购买金额可能取决于其个人特征。通常，相关性是理解这些关系并随后构建更好的业务和统计模型的第一步。
 
+
+
 例如：“D”和“E”具有 0.93 的强相关性，这意味着当 D 向正方向移动时，E 也可能向该方向移动。这里，请注意 A 与 A 的相关性为 1。当然，A 与 A 是完全相关的。
 
 ![](img/606044_1_En_2_Figaag_HTML.png)
@@ -273,9 +272,6 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)南洋理工大学，新加坡，新加
 ![$$Y_{e} = \alpha + \beta X$$](img/606044_1_En_2_Chapter_TeX_IEq2.png) ,
 
 其中 ![$$Y_{e}$$](img/606044_1_En_2_Chapter_TeX_IEq3.png) 是基于我们的线性方程对 `Y` 的估计或预测值。我们的目标是找到参数 ![$$\alpha $$](img/606044_1_En_2_Chapter_TeX_IEq4.png) 和 ![$$\beta $$](img/606044_1_En_2_Chapter_TeX_IEq5.png) 的统计显著值，以最小化 `Y` 与 ![$$Y_{e}$$](img/606044_1_En_2_Chapter_TeX_IEq6.png) 之间的差异。如果我们能够确定这两个参数的最佳值，那么我们就得到了最佳拟合线，可以用来在给定 `X` 值的情况下预测 `Y` 的值。那么，我们如何估计 ![$$\alpha $$](img/606044_1_En_2_Chapter_TeX_IEq7.png) 和 ![$$\beta $$](img/606044_1_En_2_Chapter_TeX_IEq8.png) 呢？我们可以使用一种称为普通最小二乘法的方法。
-
-
-
 
 最小二乘法的目标是找到使 `Y` 与 `Y_e` 之间平方差之和最小的 `α` 和 `o` 值。优化参数 `α` 和 `β` 将为我们提供如图 2.2 所示的拟合线。![](img/606044_1_En_2_Fig2_HTML.png)
 
@@ -350,8 +346,6 @@ y 对 x 的散点图绘制了以下数据点：(600, 0)、(2000, 250000) 和 (38
 随机森林中的每棵单独的树都会输出一个类别预测，得票最多的类别成为我们模型的预测。决策树确实存在过拟合问题，而随机森林可以防止过拟合，从而在大多数情况下产生更好的预测。
 
 ![](img/606044_1_En_2_Figaak_HTML.png)
-
-
 
 模型 3 随机森林的代码包含模型 3 的输入、`RMSE train 3`、`RMSE test 3`、`y predict test 3`和`RMSE test 3`。该代码使用`print`函数来打印`random forest regressor`、`random forest regressor train set RMSE`和`random forest regressor test set RMSE`。代码的打印结果如下：`Random forest regressor`。`Random forest regressor Train Set: RMSE 0.0004964972448979589`。`Random forest regressor Test Set: RMSE 0.004843255999999997`。
 
@@ -469,8 +463,6 @@ y 对 x 的散点图绘制了以下数据点：(600, 0)、(2000, 250000) 和 (38
 
 ![](img/606044_1_En_2_Figaar_HTML.png)
 
-
-
 ### 2.5.4 特征重要性
 
 除了数据清洗，我们还可以应用那些我们认为重要的变量。一种方法是通过随机森林树的特征重要性来实现。在许多应用场景中，拥有一个既准确又可解释的模型同样重要。通常，除了想知道模型的房价预测结果外，我们还想知道为什么预测值会偏高或偏低，以及哪些特征在决定预测结果时最为重要。另一个例子可能是预测客户流失——拥有一个能成功预测哪些客户可能流失的模型固然很好，但识别出哪些变量是重要的，可以帮助我们及早发现问题，甚至可能改进产品或服务。
@@ -478,8 +470,12 @@ y 对 x 的散点图绘制了以下数据点：(600, 0)、(2000, 250000) 和 (38
 了解机器学习模型指示的特征重要性可以从多个方面使你受益，例如：
 
 1.  通过更好地理解模型的逻辑，你不仅可以验证其正确性，还可以通过只关注重要变量来改进模型。
+
 2.  上述方法可用于变量选择——你可以移除那些不那么显著的变量，从而在更短的训练时间内获得相似或更好的性能。
+
 3.  在某些业务场景中，为了可解释性而牺牲一些准确性是合理的。例如，当银行拒绝贷款申请时，它必须有一个决策依据，这个依据也可以向客户展示。
+
+
 
 我们可以使用以下代码获取特征重要性：
 
@@ -503,7 +499,7 @@ y 对 x 的散点图绘制了以下数据点：(600, 0)、(2000, 250000) 和 (38
 
 我们将使用此数据集 [1]：
 
-[`​www.​kaggle.​com/​datasets/​ashydv/​advertising-dataset`](https://www.kaggle.com/datasets/ashydv/advertising-dataset)
+[`www.kaggle.com/datasets/ashydv/advertising-dataset`](https://www.kaggle.com/datasets/ashydv/advertising-dataset)
 
 广告数据集包含产品的销售量（以千件为单位）以及在电视、广播和报纸上的广告支出（以千美元为单位）。
 
@@ -523,9 +519,9 @@ Teik Toe Teoh^(1, 2 )(1)新加坡南洋理工大学，新加坡(2)新加坡，�
 
 > **学习成果**
 >
-> *   了解分类与回归的区别。能够区分分类问题和回归问题。
-> *   学习并应用使用 `sklearn` 和 `keras` 进行分类任务的基本模型。
-> *   学习数据处理技术以获得更好的分类结果。
+> * 了解分类与回归的区别。能够区分分类问题和回归问题。
+> * 学习并应用使用 `sklearn` 和 `keras` 进行分类任务的基本模型。
+> * 学习数据处理技术以获得更好的分类结果。
 
 我们之前学习了回归。现在，让我们来看看分类。从根本上说，分类是关于预测标签，而回归是关于预测数量。
 
@@ -535,9 +531,9 @@ Teik Toe Teoh^(1, 2 )(1)新加坡南洋理工大学，新加坡(2)新加坡，�
 
 以下是不同类型的分类问题：
 
-*   具有两个类别的问题通常称为二类或二元分类问题。
-*   具有两个以上类别的问题通常称为多类分类问题。
-*   一个样本被分配多个类别的问题称为多标签分类问题。
+* 具有两个类别的问题通常称为二类或二元分类问题。
+* 具有两个以上类别的问题通常称为多类分类问题。
+* 一个样本被分配多个类别的问题称为多标签分类问题。
 
 分类模型通常预测一个连续值作为给定样本属于每个输出类别的概率。这些概率可以被解释为给定样本属于每个类别的可能性或置信度。预测概率可以通过选择具有最高概率的类别标签转换为类别值。
 
@@ -557,7 +553,7 @@ Teik Toe Teoh^(1, 2 )(1)新加坡南洋理工大学，新加坡(2)新加坡，�
 
 数据集：“Diabetes (Edited).csv”
 
-你可以从以下链接获取数据集 [`​www.​dropbox.​com/​s/​ggxo241uo g06yhj/​Diabetes (Edited).​csv?​dl=​0`](https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%20%2528Edited%2529.csv?dl=0)
+你可以从以下链接获取数据集 [`www.dropbox.com/s/ggxo241uog06yhj/Diabetes (Edited).csv?dl=0`](https://www.dropbox.com/s/ggxo241uog06yhj/Diabetes%20%2528Edited%2529.csv?dl=0)
 
 此外，你可以在 Google Colab 中运行以下代码以下载数据集：
 
@@ -572,8 +568,6 @@ Teik Toe Teoh^(1, 2 )(1)新加坡南洋理工大学，新加坡(2)新加坡，�
 首先，我们将处理数据预处理。对于数值数据，我们通常通过缩放来进行预处理。在我们的例子中，我们应用标准缩放器，这是一种流行的预处理技术。
 
 标准化是一种通过移除每个特征的均值然后除以其标准差（非恒定特征）来使数据居中的转换。标准化后，均值将为零，标准差为一。
-
-
 
 标准化可以显著提升模型的性能。例如，学习算法目标函数中的许多元素都假设所有特征以零为中心，且具有相同数量级的方差。如果某个特征的方差比其他特征大几个数量级，它可能会主导目标函数，导致估计器无法正确地从其他特征中学习。
 
@@ -621,8 +615,8 @@ Teik Toe Teoh^(1, 2 )(1)新加坡南洋理工大学，新加坡(2)新加坡，�
 
 混淆矩阵是一个 N x N 的矩阵，用于评估分类模型的性能，其中 N 是目标类别的数量。该矩阵将实际目标值与机器学习模型预测的值进行比较。这让我们全面了解分类模型的性能以及它正在犯哪些类型的错误：
 
-*   预期值沿侧边：矩阵的每一行对应一个预测类别。
-*   预测值横跨顶部：矩阵的每一列对应一个实际类别。
+* 预期值沿侧边：矩阵的每一行对应一个预测类别。
+* 预测值横跨顶部：矩阵的每一列对应一个实际类别。
 
 ![](img/606044_1_En_3_Figaak_HTML.png)
 
@@ -670,9 +664,8 @@ $$\sigma(t)= \frac{e^{t}}{e^{t} + 1} = \frac{1}{1 + e^{-t}}$$
 
 图 3.3 用于分类的逻辑回归
 
-
-
 如图 3.4 所示，在二元分类任务中，逻辑回归模型比线性回归对异常值更具鲁棒性。
+
 ![](img/606044_1_En_3_Fig4_HTML.png)
 
 一张散点图，展示了恶性程度与肿瘤大小的关系。示例数据点在 x 轴上 1 到 3 之间对应 0，在 7 到 10 之间对应 1，并在(14, 1)处有一个点。一条上升的 S 形曲线拟合了该数据集。
@@ -699,13 +692,10 @@ $$\sigma(t)= \frac{e^{t}}{e^{t} + 1} = \frac{1}{1 + e^{-t}}$$
 
 以下是 Python 中混淆矩阵的一个示例：
 
-*   274 表示实际类别为真且预测类别为真。
-
-*   31 表示实际类别为真且预测类别为假。
-
-*   62 表示实际类别为假且预测类别为真。
-
-*   93 表示实际类别为假且预测类别为假。
+* 274 表示实际类别为真且预测类别为真。
+* 31 表示实际类别为真且预测类别为假。
+* 62 表示实际类别为假且预测类别为真。
+* 93 表示实际类别为假且预测类别为假。
 
 代码改进
 
@@ -765,6 +755,10 @@ $$\sigma(t)= \frac{e^{t}}{e^{t} + 1} = \frac{1}{1 + e^{-t}}$$
 
 ## 3.4 支持向量机
 
+
+
+# 支持向量机
+
 支持向量机是一种广泛使用的机器学习算法，通常应用于分类，但有时也用于回归和异常值检测任务。支持向量机算法旨在在多维空间中找到一个合适的超平面，将数据分为两个不同的类别。
 
 然而，有许多可能的超平面可以满足上述标准。因此，支持向量机算法不是简单地选择一个合适的超平面，而是选择最佳的平面。这是通过找到一个最大化两个类别之间距离的平面来实现的。决定这个超平面位置的数据点被称为支持向量，它们位于最接近最终超平面的位置。
@@ -773,30 +767,25 @@ $$\sigma(t)= \frac{e^{t}}{e^{t} + 1} = \frac{1}{1 + e^{-t}}$$
 
 一段代码用于执行以下任务：评估、编译模型、训练和评估、拟合模型、评估模型、将 true-false 转换为 0、1，以及从混淆矩阵获取准确率。
 
-### 3.4.1 重要超参数
+## 3.4.1 重要超参数
 
 对于 SVM，这里有一些重要的参数需要注意：
 
-核函数
+**核函数**
 
 核函数通常将数据进行变换，使得非线性决策面在更高维度的空间中被转换为线性决策面。一些可能的核函数如下：
 
 *   径向基函数（`rbf`）
-
 *   多项式
-
 *   Sigmoid
 
 图 3.5 展示了`rbf`核的使用示例。`rbf`核通过计算与训练集中数据的点积和平方，将数据映射到更高维度的空间。映射到这个更高维度的空间后，我们就可以应用 SVM 进行最终的线性分类。
+
 ![](img/606044_1_En_3_Fig5_HTML.png)
-
-
 
 两个点图使用径向基函数核绘制了类别 1 和 2 的数据。一个是二维的，另一个是三维的。在前者中，数据呈同心圆形状绘制，而后者中的数据则呈现上升趋势。
 
-图 3.5
-
-使用径向基函数核的支持向量机
+**图 3.5** 使用径向基函数核的支持向量机
 
 ![](img/606044_1_En_3_Figaay_HTML.png)
 
@@ -880,7 +869,7 @@ $$\sigma(t)= \frac{e^{t}}{e^{t} + 1} = \frac{1}{1 + e^{-t}}$$
 
 我们将使用此数据集 [1]：
 
-[`​www.​kaggle.​com/​datasets/​yasserh/​titanic-dataset`](https://www.kaggle.com/datasets/yasserh/titanic-dataset)
+[`www.kaggle.com/datasets/yasserh/titanic-dataset`](https://www.kaggle.com/datasets/yasserh/titanic-dataset)
 
 泰坦尼克号数据集包含泰坦尼克号上乘客的详细信息，以及他们是否在泰坦尼克号沉没中幸存。以下是所用变量的描述：
 
@@ -903,21 +892,19 @@ $$\sigma(t)= \frac{e^{t}}{e^{t} + 1} = \frac{1}{1 + e^{-t}}$$
 在这里，你可以将所学付诸实践。尝试：
 
 *   通过清理数据集并将其转换为合适的形式来进行数据准备。
-
 *   创建、测试并调整各种分类模型的性能。
-
 *   通过选择合适的特征来提高性能。
 
 ![](img/606044_1_En_3_Figaaan_HTML.png)
 
 一段代码从`sklearn.datasets`导入`make_classification`，从`sklearn.naive_bayes`导入`GaussianNB`。然后将`make_classification`函数返回的值赋给变量`x`和`y`，并使用`gaussianNB`函数来拟合`x`和`y`值。
 
-
-
 # 4. 聚类
 
 Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
+
 (1) 新加坡南洋理工大学，新加坡
+
 (2) 新加坡，新加坡
 
 > **学习成果**
@@ -932,7 +919,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![图示展示了数据如何被划分为 3 个不同的簇。簇 A 是一组星形。簇 B 是一组三角形。簇 C 是一组菱形。所有三个簇都放置在一个三维坐标轴中。](img/606044_1_En_4_Fig1_HTML.png)
 
-图 4.1 聚类示例 [1]
+**图 4.1** 聚类示例 [1]
 
 ## 4.2 K-means
 
@@ -960,7 +947,7 @@ K-means 算法的过程如下：
 
 ![聚类的 6 个步骤。它由六个散点图组成，每个图包含两个簇。在步骤 1、3 和 6 中，两个簇被一条线分隔开。](img/606044_1_En_4_Fig2_HTML.png)
 
-图 4.2 K-means 聚类分步图 [1]
+**图 4.2** K-means 聚类分步图 [1]
 
 ## 4.3 肘部法则
 
@@ -968,11 +955,11 @@ K-means 算法的过程如下：
 
 ![一条折线图，线条经过坐标点 (1, 8000), (2, 3000), (3, 1000), (4, 800), (5, 600), (6, 500), (7, 400), (8, 300), (9, 200) 和 (10, 100)。一个标签将点 (3, 1000) 标记为最佳簇数。该线呈现下降趋势。](img/606044_1_En_4_Fig3_HTML.png)
 
-图 4.3 肘部法则 [2]
+**图 4.3** 肘部法则 [2]
 
 以下代码示例展示了 K-means 算法以及使用可从 [3] 获取的鸢尾花数据集进行的图 4.3 中的肘部可视化：
 
-[`​www.​kaggle.​com/​uciml/​iris`](https://www.kaggle.com/uciml/iris)
+[`www.kaggle.com/uciml/iris`](https://www.kaggle.com/uciml/iris)
 
 ![一段代码片段。它展示了使用鸢尾花数据集的 K-means 算法和肘部可视化。](img/606044_1_En_4_Figaaa_HTML.png)
 
@@ -984,7 +971,7 @@ K-means 算法的过程如下：
 
 我们将使用此数据集 [4]：
 
-[`​www.​kaggle.​com/​datasets/​harrywang/​wine-dataset-for-clustering`](https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering)
+[`www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering`](https://www.kaggle.com/datasets/harrywang/wine-dataset-for-clustering)
 
 该葡萄酒数据集包含对意大利同一地区种植的葡萄酒进行化学分析的结果，但可能来自不同的栽培品种。分析确定了葡萄酒品种中存在的 13 种化合物的含量。为了便于进行无监督分类问题，已移除了葡萄酒所属品种的信息。
 
@@ -1004,17 +991,15 @@ K-means 算法的过程如下：
 # 5. 时间序列
 
 Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
+
 (1) 新加坡南洋理工大学，新加坡
+
 (2) 新加坡，新加坡
 
 > **学习成果：**
 >
 > *   理解什么是平稳性以及如何检验它。
 > *   理解水平、趋势和季节性等概念。
-
-
-
-
 > *   学习使用简单、双重和三重指数平滑法对时间序列数据进行建模。
 > *   理解自回归模型与移动平均模型之间的区别。
 > *   了解 SARIMA 模型。
@@ -1028,7 +1013,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 我们将使用的数据集来自 `AirPassengers` 数据集，可以通过此链接获取 [6]：
 
-[`​www.​kaggle.​com/​datasets/​rakannimer/​air-passengers`](https://www.kaggle.com/datasets/rakannimer/air-passengers)
+[`www.kaggle.com/datasets/rakannimer/air-passengers`](https://www.kaggle.com/datasets/rakannimer/air-passengers)
 
 ![](img/606044_1_En_5_Figaaa_HTML.png)
 
@@ -1044,6 +1029,8 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_5_Figaad_HTML.png)
 
+
+
 一段代码片段如下：`df = df.drop(['Month'], axis=1)`，`df.iloc[:, 0] = pd.to_numeric`，等等。
 
 ![](img/606044_1_En_5_Figaae_HTML.png)
@@ -1052,7 +1039,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_5_Figaaf_HTML.png)
 
-一段 Python 代码，将数据框 `df` 分割为训练集和测试集。它计算 80%的行数作为 `train_row`，选择前 `train_row` 行作为 `train`，其余作为 `test`。它创建 `pred` 作为 `test` 的副本。
+一段 Python 代码，将数据框 `df` 分割为训练集和测试集。它计算 80% 的行数作为 `train_row`，选择前 `train_row` 行作为 `train`，其余作为 `test`。它创建 `pred` 作为 `test` 的副本。
 
 ![](img/606044_1_En_5_Figaag_HTML.png)
 
@@ -1137,9 +1124,6 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 类似地，我们也可以使用乘法模型来分解时间序列。
 
 ![](img/606044_1_En_5_Figaan_HTML.png)
-
-
-
 
 一段用于将时间序列分解为趋势、季节性和残差分量的 Python 代码。它使用乘法模型绘制数据。
 
@@ -1256,8 +1240,6 @@ plt.show()
 
 一段用于绘制训练数据、测试数据以及霍尔特-温特斯预测的 Python 代码。该图已显示用于可视化。
 
-
-
 ![](img/606044_1_En_5_Figaaac_HTML.png)![](img/606044_1_En_5_Figh_HTML.png)
 
 一张折线图绘制了多条具有多个峰值且呈上升趋势的曲线。这些曲线代表了 3 个不同的参数。
@@ -1316,9 +1298,9 @@ plt.show()
 
 一张折线图绘制了两条具有不同幅度多个峰值的重叠曲线，代表两组不同的值。
 
-![](img/606044_1_En_5_Figaaai_HTML.png)
 
-测试 RMSE 的值为 43.255。
+
+测试 RMSE 的值为 `43.255`。
 
 ## 5.7 移动平均过程
 
@@ -1328,21 +1310,13 @@ plt.show()
 
 其中 ![$$\varepsilon _{t}$$](img/606044_1_En_5_Chapter_TeX_IEq14.png) 被假定为白噪声。
 
-一个 q 阶的移动平均模型被称为 MA(q)模型。从上面的公式可以看出，![$$y_{t}$$](img/606044_1_En_5_Chapter_TeX_IEq15.png) 的每个值都可以看作是过去几个预测误差的加权移动平均。
+一个 `q` 阶的移动平均模型被称为 `MA(q)` 模型。从上面的公式可以看出，![$$y_{t}$$](img/606044_1_En_5_Chapter_TeX_IEq15.png) 的每个值都可以看作是过去几个预测误差的加权移动平均。
 
-![](img/606044_1_En_5_Figaaaj_HTML.png)
+一段 Python 代码使用 ARIMA 模型，阶数为 `12`、`0` 和 `12`，示例使用第一个数据集列。生成了拟合的 ARMA 预测，并在 ARMA 预测和数据集中的实际值之间计算了 RMSE。
 
-一段 Python 代码使用 ARIMA 模型，阶数为 12、0 和 12，示例使用第一个数据集列。生成了拟合的 ARMA 预测，并在 ARMA 预测和数据集中的实际值之间计算了 RMSE。
-
-![](img/606044_1_En_5_Figaaak_HTML.png)
-
-一个值为 69.89049777416116。
-
-![](img/606044_1_En_5_Figaaal_HTML.png)
+一个值为 `69.89049777416116`。
 
 一段 Python 代码如下所示。`plt.plot(train)`, `plt.plot(test)`, `plt.plot(pred['ARMA'])`, 和 `plt.show()`。
-
-![](img/606044_1_En_5_Figaaam_HTML.png)![](img/606044_1_En_5_Figk_HTML.png)
 
 一张折线图绘制了来自 ARMA 模型三组数据的 3 条曲线。这些曲线具有不同振幅的多个峰值。
 
@@ -1350,53 +1324,39 @@ plt.show()
 
 SARIMA 是季节性自回归积分移动平均模型的缩写。该模型通过添加季节性成分扩展了 ARIMA 算法。因此，SARIMA 结合了季节性、自回归、差分和移动平均过程，并有许多参数需要调整。
 
-ARIMA 模型由 3 个项表征：p, d, q，
+ARIMA 模型由 3 个项表征：`p`, `d`, `q`，
 
 其中
 
-p 是 AR 项的阶数，
+`p` 是 AR 项的阶数，
 
-q 是 MA 项的阶数，
+`q` 是 MA 项的阶数，
 
-d 是使时间序列平稳所需的差分次数。
+`d` 是使时间序列平稳所需的差分次数。
 
 季节性元素
 
 有四个季节性元素不属于 ARIMA，必须进行配置；它们是：
 
-P：季节性自回归阶数。
+`P`：季节性自回归阶数。
 
-D：季节性差分阶数。
+`D`：季节性差分阶数。
 
-Q：季节性移动平均阶数。
+`Q`：季节性移动平均阶数。
 
-m：单个季节周期的时间步长数。
+`m`：单个季节周期的时间步长数。
 
-![](img/606044_1_En_5_Figaaan_HTML.png)
+一段 Python 代码使用了从 Stats Model 库导入的 `SARIMAX` 模型。阶数 `(p, d, q)` 设置为 `(2, 2, 2)`，季节性阶数 `(P, D, Q, s)` 设置为 `(1, 1, 1, 12)`。模型拟合了训练数据的第一列。
 
-一段 Python 代码使用了从 Stats Model 库导入的 SARIMAX 模型。阶数 (p, d, q) 设置为 (2, 2, 2)，季节性阶数 (P, D, Q, s) 设置为 (1, 1, 1, 12)。模型拟合了训练数据的第一列。
-
-![](img/606044_1_En_5_Figaaao_HTML.png)
-
-一个值为 25.61952170892105。
-
-![](img/606044_1_En_5_Figaaap_HTML.png)
+一个值为 `25.61952170892105`。
 
 一段 Python 代码如下所示。`plt.plot(train)`, `plt.plot(test)`, `plt.plot(pred['SARIMA'])`, `plt.show()`。
 
-![](img/606044_1_En_5_Figl_HTML.png)
+一张折线图绘制了由 SARIMA 模型代码生成的三组数值。这些曲线具有多个不同振幅的峰值。
 
+一段 Python 代码对残差执行迪基-富勒检验。检验结果已获得，并打印出 `p` 值。如果 `p` 值大于 `0.05`，则数据是非平稳的，需要使用非平稳模型。
 
-
-一张折线图绘制了由 S A R I M A 模型代码生成的三组数值。这些曲线具有多个不同振幅的峰值。
-
-![](img/606044_1_En_5_Figaaar_HTML.png)
-
-一段 Python 代码对残差执行迪基-富勒检验。检验结果已获得，并打印出 p 值。如果 p 值大于 0.05，则数据是非平稳的，需要使用非平稳模型。
-
-![](img/606044_1_En_5_Figaaas_HTML.png)
-
-p 值等于 0.000004。
+`p` 值等于 `0.000004`。
 
 ## 5.9 ARCH/GARCH
 
@@ -1406,33 +1366,25 @@ p 值等于 0.000004。
 
 GARCH 适用于误差项的方差遵循自回归移动平均过程进行序列自相关的时间序列数据。
 
-创新项是指变量在时间 t 的观测值与基于时间*t*之前可用信息对该值的最优预测之间的差值。
+创新项是指变量在时间 `t` 的观测值与基于时间 `t` 之前可用信息对该值的最优预测之间的差值。
 
-p：滞后方差的数量。
+`p`：滞后方差的数量。
 
-q：滞后残差误差的数量。
+`q`：滞后残差误差的数量。
 
-![](img/606044_1_En_5_Figaaat_HTML.png)
+一段 Python 代码从 `arch` 库导入 `arch` 模型并显示结果摘要。
 
-一段 Python 代码从 arch 库导入 arch 模型并显示结果摘要。
+一个计量经济学模型优化过程生成的输出。该过程重复进行以优化参数，从而最小化负对数似然。优化在 `30` 次迭代后成功终止。
 
-![](img/606044_1_En_5_Figaaau_HTML.png)
+一段 Python 代码使用 `p = 1` 和 `q = 1` 作为 AR 和 MA 阶数，将 GARCH 模型应用于数据集。模型被拟合，并生成结果摘要。
 
-一个计量经济学模型优化过程生成的输出。该过程重复进行以优化参数，从而最小化负对数似然。优化在 30 次迭代后成功终止。
-
-![](img/606044_1_En_5_Figaaav_HTML.png)
-
-一段 Python 代码使用 p =1 和 q =1 作为 A R 和 M A 阶数，将 G A R C H 模型应用于数据集。模型被拟合，并生成结果摘要。
-
-![](img/606044_1_En_5_Figaaaw_HTML.png)
-
-输出由 G A R C H 模型代码生成。该过程重复进行以最小化负对数似然，过程在 23 次迭代后终止。
+输出由 GARCH 模型代码生成。该过程重复进行以最小化负对数似然，过程在 `23` 次迭代后终止。
 
 **练习**
 
 我们将使用此数据集 [7]：
 
-[`​www.​kaggle.​com/​datasets/​bhaveshsonagra/​monthly-milk-production`](https://www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production)
+[`www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production`](https://www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production)
 
 该时间序列数据集以磅为单位，测量了从 1962 年 1 月到 1975 年 12 月每头奶牛每月的产奶量。
 
@@ -1446,13 +1398,9 @@ q：滞后残差误差的数量。
 
 *   创建、测试并调整本章涵盖的各种时间序列预测技术的性能。
 
-![](img/606044_1_En_5_Figaaax_HTML.png)
+一段 Python 代码使用导入为 `pd` 的 `pandas` 读取名为 `monthly-milk-production-pounds.csv` 的 CSV 文件。应用 `head()` 函数来显示数据框的初始记录。
 
-一段 Python 代码使用导入为 p d 的 pandas 读取名为 monthly dash milk dash production dash pounds dot c s v 的 C S V 文件。应用 head 左括号右括号函数来显示数据框的初始记录。
-
-![](img/606044_1_En_5_Figaaay_HTML.png)
-
-每月牛奶产量的生成输出以每头奶牛的磅数为单位。数值如下。1962 年 1 月，589.0。1962 年 2 月，561.0。1962 年 3 月，640.0。1962 年 4 月，656.0。1962 年 5 月，727.0。
+每月牛奶产量的生成输出以每头奶牛的磅数为单位。数值如下。1962 年 1 月，`589.0`。1962 年 2 月，`561.0`。1962 年 3 月，`640.0`。1962 年 4 月，`656.0`。1962 年 5 月，`727.0`。
 
 © 作者，根据与 Springer Nature Singapore Pte Ltd 的独家许可，2023 年。T. T. Teoh, Y. J. Goh《商业管理中的人工智能》《机器学习：基础、方法与应用》[`doi.org/10.1007/978-981-99-4558-0_6`](https://doi.org/10.1007/978-981-99-4558-0_6)
 
@@ -1461,44 +1409,17 @@ q：滞后残差误差的数量。
 Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡，新加坡(2)新加坡，新加坡
 
 > **学习成果：**
-
-> 
-
+>
 > *   理解卷积、池化和展平操作是如何执行的。
-
->     
-
->     
-
 > *   使用卷积神经网络执行图像分类任务。
-
->     
-
->     
-
 > *   熟悉著名的卷积神经网络（CNN）架构。
-
->     
-
->     
-
 > *   理解迁移学习和微调。
-
->     
-
->     
-
 > *   通过对先前在单独任务上训练的卷积神经网络进行微调，执行图像分类任务。
-
->     
-
->     
-
 > *   接触卷积神经网络的各种应用。
 
-全连接神经网络由一系列全连接层组成，这些层将一层中的每个神经元连接到其他层中的每个神经元。全连接神经网络的主要问题是，对于某些类型的数据，所需的权重数量非常大。例如，一张 ![$$224\times 224\times 3$$](img/606044_1_En_6_Chapter_TeX_IEq1.png) 的图像仅在第一个隐藏层就需要 150528 个权重，并且对于更大的图像，这个数量会迅速增长。你可以想象，一旦图像达到 8K 分辨率图像（ ![$$7680\times 4320$$](img/606044_1_En_6_Chapter_TeX_IEq2.png) ）这样的大尺寸，计算会变得多么密集，训练这样的网络将需要大量的时间和资源。
+全连接神经网络由一系列全连接层组成，这些层将一层中的每个神经元连接到其他层中的每个神经元。全连接神经网络的主要问题是，对于某些类型的数据，所需的权重数量非常大。例如，一张 ![$$224\times 224\times 3$$](img/606044_1_En_6_Chapter_TeX_IEq1.png) 的图像仅在第一个隐藏层就需要 `150528` 个权重，并且对于更大的图像，这个数量会迅速增长。你可以想象，一旦图像达到 8K 分辨率图像（ ![$$7680\times 4320$$](img/606044_1_En_6_Chapter_TeX_IEq2.png) ）这样的大尺寸，计算会变得多么密集，训练这样的网络将需要大量的时间和资源。
 
-然而，对于图像数据，重复的模式可能出现在不同的位置。因此，我们可以训练许多较小的检测器，使其能够在图像上滑动，以利用重复的模式，如图 6.1 所示。这将减少需要训练的权重数量。![](img/606044_1_En_6_Fig1_HTML.png)
+然而，对于图像数据，重复的模式可能出现在不同的位置。因此，我们可以训练许多较小的检测器，使其能够在图像上滑动，以利用重复的模式，如图 6.1 所示。这将减少需要训练的权重数量。
 
 滑动窗口检测器的示意图。两只鸟的喙被突出显示并压缩到相同的参数。左上角的喙和中间的喙检测器。
 
@@ -1506,7 +1427,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 滑动窗口检测器示意图 [4]
 
-卷积神经网络是一种具有一些卷积层（以及其他一些层）的神经网络。卷积层包含多个执行卷积操作的滤波器。图 6.2 展示了输入图像如何通过卷积滤波器处理以生成输出特征图。![](img/606044_1_En_6_Fig2_HTML.png)
+卷积神经网络是一种具有一些卷积层（以及其他一些层）的神经网络。卷积层包含多个执行卷积操作的滤波器。图 6.2 展示了输入图像如何通过卷积滤波器处理以生成输出特征图。
 
 示意图。它表示卷积操作。一个表示输入的网格连接到滤波器网格，最终得到输出。
 
@@ -1516,7 +1437,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 ## 6.1 卷积操作
 
-如图 6.3 所示的卷积操作与图像处理滤波器（如 Sobel 滤波器和高斯滤波器）非常相似。内核在图像上滑动，并将权重与每个对齐的像素进行逐元素相乘。之后，将偏置值加到输出上。![](img/606044_1_En_6_Fig3_HTML.png)
+如图 6.3 所示的卷积操作与图像处理滤波器（如 Sobel 滤波器和高斯滤波器）非常相似。内核在图像上滑动，并将权重与每个对齐的像素进行逐元素相乘。之后，将偏置值加到输出上。
 
 示意图。它显示了单通道的卷积操作。一个表示输入数据的网格连接到内核网格，然后进行卷积。
 
@@ -1526,21 +1447,19 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 有三个超参数决定了输出特征图的空间尺寸：
 
-*   步幅（S）是我们每次滑动滤波器的步长。当步幅为 1 时，我们每次移动滤波器一个像素。当步幅为 2（或不常见的 3 或更多，尽管这在实践中很少见）时，滤波器在滑动时每次跳跃 2 个像素。这将产生空间上更小的输出体积。
+*   步幅（`S`）是我们每次滑动滤波器的步长。当步幅为 `1` 时，我们每次移动滤波器一个像素。当步幅为 `2`（或不常见的 `3` 或更多，尽管这在实践中很少见）时，滤波器在滑动时每次跳跃 `2` 个像素。这将产生空间上更小的输出体积。
 
+*   填充（`P`）：输入将根据指定的值用特定大小的边框进行填充。最常用的是零填充来填充这些位置。在神经网络框架（`Caffe`、`TensorFlow`、`Pytorch`、`MXNet`）中，这种零填充的大小是一个超参数。零填充的大小也可用于控制输出体积的空间尺寸。
 
-
-*   填充（P）：输入将根据指定的值用特定大小的边框进行填充。最常用的是零填充来填充这些位置。在神经网络框架（`Caffe`、`TensorFlow`、`Pytorch`、`MXNet`）中，这种零填充的大小是一个超参数。零填充的大小也可用于控制输出体积的空间尺寸。
-
-*   深度（D）：输出体积的深度也是一个超参数，它对应于我们为卷积层使用的滤波器数量。
+*   深度（`D`）：输出体积的深度也是一个超参数，它对应于我们为卷积层使用的滤波器数量。
 
 给定输入宽度为 `W`，滤波器宽度为 `F`，填充为 `P`，步幅为 `S`，则输出宽度为：![$$(\mbox{W} + 2\mbox{P}{-}\mbox{F})/\mbox{S}+1$$](img/606044_1_En_6_Chapter_TeX_IEq3.png) 通常，当步幅为 `S=1` 时，设置 ![$$\mbox{P}=(\mbox{F}-1)/2$$](img/606044_1_En_6_Chapter_TeX_IEq4.png) 可确保输入体积和输出体积在空间尺寸上保持一致。
 
-对于一个 ![$$7\times 7\times 3$$](img/606044_1_En_6_Chapter_TeX_IEq5.png) 的输入和深度为 2 的输出，我们将有 6 个卷积核，如下所示。3 个用于第一个深度输出，另外 3 个用于第二个深度输出。每个滤波器的输出被求和以生成输出特征图。
+对于一个 ![$$7\times 7\times 3$$](img/606044_1_En_6_Chapter_TeX_IEq5.png) 的输入和深度为 `2` 的输出，我们将有 `6` 个卷积核，如下所示。`3` 个用于第一个深度输出，另外 `3` 个用于第二个深度输出。每个滤波器的输出被求和以生成输出特征图。
 
 在图 6.4 所示的示例中，滤波器 `W1` 的每个卷积核的输出如下：
 
-*   卷积核 ![$$1 = 1$$](img/606044_1_En_6_Chapter_TeX_IEq6.png) 的输出 ![](img/606044_1_En_6_Fig4_HTML.png)
+*   卷积核 ![$$1 = 1$$](img/606044_1_En_6_Chapter_TeX_IEq6.png) 的输出
 
     一幅插图。它描述了多通道卷积操作的示例。输入体积经过滤波，最终得到输出体积。
 
@@ -1556,7 +1475,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 ## 6.2 池化
 
-如今，卷积神经网络（CNN）总是利用大量的权重共享来减少模型的自由度。池化层有助于减少计算时间，并逐步建立空间和配置不变性。对于图像理解，池化层有助于提取更多语义信息。最大池化层简单地返回其应用区域内的最大值。下面图 6.5 中的示例说明了在给定大小为 2、步幅为 2 的卷积核时，最大池化和平均池化操作的输出。![](img/606044_1_En_6_Fig5_HTML.png)
+如今，卷积神经网络（CNN）总是利用大量的权重共享来减少模型的自由度。池化层有助于减少计算时间，并逐步建立空间和配置不变性。对于图像理解，池化层有助于提取更多语义信息。最大池化层简单地返回其应用区域内的最大值。下面图 6.5 中的示例说明了在给定大小为 `2`、步幅为 `2` 的卷积核时，最大池化和平均池化操作的输出。
 
 一个最大池化和平均池化的示例。一个四部分网格被分为最大池化和平均池化部分。
 
@@ -1568,9 +1487,9 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 添加全连接层是一种（通常）廉价的方法，用于学习由卷积层输出所表示的高级特征的非线性组合。全连接层正在学习该空间中可能的非线性函数。
 
-如图 6.6 所示，将图像展平为列向量使我们能够将输入图像转换为适合多层感知器的形式。展平后的输出被馈送到前馈神经网络，并在每次训练迭代中应用反向传播。经过一系列的训练周期，模型能够区分图像中的主要特征和某些低级特征，并使用 `Softmax` 分类技术对其进行分类。![](img/606044_1_En_6_Fig6_HTML.png)
+如图 6.6 所示，将图像展平为列向量使我们能够将输入图像转换为适合多层感知器的形式。展平后的输出被馈送到前馈神经网络，并在每次训练迭代中应用反向传播。经过一系列的训练周期，模型能够区分图像中的主要特征和某些低级特征，并使用 `Softmax` 分类技术对其进行分类。
 
-一幅插图。它展示了分类的展平过程。从 32 乘以 32 乘以 1 大小的输入体积开始，然后是 `ReLU` 激活，输出体积，以及输出节点。
+一幅插图。它展示了分类的展平过程。从 `32` 乘以 `32` 乘以 `1` 大小的输入体积开始，然后是 `ReLU` 激活，输出体积，以及输出节点。
 
 图 6.6
 
@@ -1580,111 +1499,75 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 我们将使用卷积层、最大池化层和丢弃层构建一个小型 CNN，以预测图片中水果的类型。
 
-我们将使用的数据集是 fruits 360 数据集。你可以从这个链接获取数据集 [5]：
+我们将使用的数据集是 `fruits 360` 数据集。你可以从这个链接获取数据集 [5]：
 
-[`​www.​kaggle.​com/​moltean/​fruits`](https://www.kaggle.com/moltean/fruits)
+[`www.kaggle.com/moltean/fruits`](https://www.kaggle.com/moltean/fruits)
 
-![](img/606044_1_En_6_Figaaa_HTML.png)
-
-一段代码片段。它展示了 13 行代码。它演示了微调。标签显示为导入。
-
-![](img/606044_1_En_6_Figaab_HTML.png)
+一段代码片段。它展示了 `13` 行代码。它演示了微调。标签显示为导入。
 
 一段代码片段。它演示了微调。标签显示为 `train_root = pathlib.Path(...)` 和 `test_root = pathlib.Path(...)`。
 
-![](img/606044_1_En_6_Figaac_HTML.png)
-
 一段代码。它显示 `batch_size = 10`。
-
-![](img/606044_1_En_6_Figaad_HTML.png)
 
 一段代码片段。它演示了微调。标签显示为 `from skimage import io` 和 `print(image.shape)`。
 
-![](img/606044_1_En_6_Figaae_HTML.png)
-
-一段代码。它显示 `matplotlib.image.axes.image at 0x1543232f070`。上半部分显示了 3 个数字。它们是 100、100 和 3。
-
-![](img/606044_1_En_6_Figa_HTML.png)
+一段代码。它显示 `matplotlib.image.axes.image at 0x1543232f070`。上半部分显示了 `3` 个数字。它们是 `100`、`100` 和 `3`。
 
 一张水果的照片。它带有刻度边框。
 
-![](img/606044_1_En_6_Figaaf_HTML.png)
-
 一段代码片段。它显示 `generator = ImageDataGenerator(...)`、`train_data = generator.flow_from_directory(...)` 和 `test_data = generator.flow_from_directory(...)`。
 
-![](img/606044_1_En_6_Figaag_HTML.png)
-
-一段文本。它显示找到 67692 张属于 131 个类别的图像，以及找到 22688 张属于 131 个类别的图像。
-
-![](img/606044_1_En_6_Figaah_HTML.png)
+一段文本。它显示找到 `67692` 张属于 `131` 个类别的图像，以及找到 `22688` 张属于 `131` 个类别的图像。
 
 一段代码片段。它显示 `num_class = len(...)`。
 
-![](img/606044_1_En_6_Figaai_HTML.png)
+一段文本。它显示 `131`。
 
-一段文本。它显示 131。
-
-![](img/606044_1_En_6_Figaaj_HTML.png)
-
-一段代码片段。它以 `model = Sequential(...)` 开头。它展示了 18 行标记为 `model.add(...)` 的代码。
-
-![](img/606044_1_En_6_Figaak_HTML.png)
+一段代码片段。它以 `model = Sequential(...)` 开头。它展示了 `18` 行标记为 `model.add(...)` 的代码。
 
 一段代码片段。它显示 `model.compile(...)` 和 `model.fit(...)`。
 
-![](img/606044_1_En_6_Figaal_HTML.png)
+一段代码片段。它展示了第 `1` 轮和第 `2` 轮训练。下半部分显示 `tensorflow.python.keras.callbacks.history`。
 
-一段代码片段。它展示了第 1 轮和第 2 轮训练。下半部分显示 `tensorflow.python.keras.callbacks.history`。
 
-![](img/606044_1_En_6_Figaam_HTML.png)
 
 一段代码片段。它显示 `score = model.evaluate(train_data); print(score)` 和 `score = model.evaluate(test_data); print(score)`。
-
-![](img/606044_1_En_6_Figaan_HTML.png)
 
 一段代码片段。它显示 6770 张图像用时 105 秒，2269 张图像用时 34 秒。更多标签说明了损失和准确率。
 
 ## 6.5 CNN 架构
 
-有多种网络架构被用于图像分类任务。`VGG16`、`InceptionNet`（`GoogLeNet`）和 `ResNet` 是一些比较著名的架构，如图 6.7 所示。![](img/606044_1_En_6_Fig7_HTML.png)
+有多种网络架构被用于图像分类任务。`VGG16`、`InceptionNet`（`GoogLeNet`）和`ResNet`是一些比较著名的架构，如图 6.7 所示。
 
 3 种架构。它们分别标记为 VGG、GoogleNet 和 ResNet。
 
-图 6.7
-
-VGG、Inception V3 和 ResNet 架构 [3, 7, 8]
+**图 6.7** VGG、Inception V3 和 ResNet 架构 [3, 7, 8]
 
 ### 6.5.1 VGG16
 
-
-
-VGG16 架构在 2014 年获得了广泛关注。它通过将大尺寸卷积核（第一和第二卷积层中分别为 11 和 5）替换为多个堆叠的`3x3`卷积核，对其前身 AlexNet 进行了改进。
+`VGG16`架构在 2014 年获得了广泛关注。它通过将大尺寸卷积核（第一和第二卷积层中分别为 11 和 5）替换为多个堆叠的`3x3`卷积核，对其前身 AlexNet 进行了改进。
 
 ### 6.5.2 InceptionNet
 
 在密集层（位于网络末端）之前，每添加一个新层，我们都会面临两个主要决策：
 
-1.  决定是采用池化还是卷积操作。
-2.  决定通过前一层输出的卷积核的大小和数量。
+1. 决定是采用池化还是卷积操作。
+2. 决定通过前一层输出的卷积核的大小和数量。
 
 谷歌研究人员开发了如图 6.8 所示的 Inception 模块，该模块允许我们在单个层中同时应用不同的选项。
 
-![Inception 模块示意图。前一层连接到 1 乘 1 卷积和 3 乘 3 最大池化。其后是 3 乘 3 卷积和滤波器拼接。](img/606044_1_En_6_Fig8_HTML.png)
-
 **图 6.8** Inception 模块示意图 [8]
 
-Inception 模块的主要思想是并行运行多个具有不同滤波器大小（`3x3`、`5x5`……）的操作（池化、卷积），这样我们就不必面临任何权衡取舍。
+`Inception`模块的主要思想是并行运行多个具有不同滤波器大小（`3x3`、`5x5`……）的操作（池化、卷积），这样我们就不必面临任何权衡取舍。
 
 ### 6.5.3 ResNet
 
 研究人员曾认为增加更多层会提高模型的准确性。但这存在两个问题：
 
-1.  梯度消失问题——通过批归一化等正则化方法得到了一定程度的解决。随着网络加深，梯度变得越来越小，使得训练深层网络变得更加困难。
-2.  作者观察到，增加更多层并没有提高准确性。而且，由于训练误差也在增加，这也不是过拟合。
+1. 梯度消失问题——通过批归一化等正则化方法得到了一定程度的解决。随着网络加深，梯度变得越来越小，使得训练深层网络变得更加困难。
+2. 作者观察到，增加更多层并没有提高准确性。而且，由于训练误差也在增加，这也不是过拟合。
 
 因此，他们开发了如图 6.9 所示的残差连接。残差连接的基本直觉是，在每个卷积层，网络学习数据的一些特征`F(x)`，并将剩余的误差进一步传递到网络中。因此，我们可以说卷积层的输出误差是`H(x) = F(x) - x`。
-
-![残差连接示意图。输入数据被发送到权重层。然后经过 relu 并以输出结束。](img/606044_1_En_6_Fig9_HTML.png)
 
 **图 6.9** 残差连接示意图 [3]
 
@@ -1698,21 +1581,21 @@ Inception 模块的主要思想是并行运行多个具有不同滤波器大小�
 
 通过迁移学习，与从头开始训练网络相比，我们不需要同样大的数据集。我们可以将所需的图像数量从数十万甚至数百万张减少到仅几千张。由于初始化的缘故，重新训练过程中的训练时间也得到了加快。
 
-在下面的练习中，我们将微调一个在 imagenet（超过 1400 万张图像，包含 1000 个类别）上预训练的 ResNet50，用于相同的水果分类任务。为了加快训练过程，我们将冻结 ResNet，只训练最后一个线性层。
+在下面的练习中，我们将微调一个在 imagenet（超过 1400 万张图像，包含 1000 个类别）上预训练的`ResNet50`，用于相同的水果分类任务。为了加快训练过程，我们将冻结`ResNet`，只训练最后一个线性层。
 
-![一段代码片段。高亮部分显示为 tensorflow keras applications resnet, tensorflow keras layers, tensorflow keras models, softmax, 和 accuracy。](img/606044_1_En_6_Figaao_HTML.png)
+一段代码片段。高亮部分显示为`tensorflow keras applications resnet`、`tensorflow keras layers`、`tensorflow keras models`、`softmax`和`accuracy`。
 
-![一段代码片段。它显示为 model summary。以一个左括号和一个右括号结束。](img/606044_1_En_6_Figaap_HTML.png)
+一段代码片段。它显示为`model summary`。以一个左括号和一个右括号结束。
 
-![一个表格。列标题为 layer, output shape, 和 param。下半部分显示 total params 23856131, trainable params 268419, 和 non trainable params 23587712。](img/606044_1_En_6_Figaaq_HTML.png)
+一个表格。列标题为`layer`、`output shape`和`param`。下半部分显示`total params 23856131`、`trainable params 268419`和`non trainable params 23587712`。
 
-![一段代码片段。它显示为 model fit train data epoch equals 1。](img/606044_1_En_6_Figaar_HTML.png)
+一段代码片段。它显示为`model fit train data epoch equals 1`。
 
-![一段代码片段。它显示为 6770 by 9770, 388 seconds, loss 0.1312, accuracy 0.9728。下半部分显示 tensorflow python keras callbacks history at 0 x 15420 d 63490。](img/606044_1_En_6_Figaas_HTML.png)
+一段代码片段。它显示为`6770 by 9770, 388 seconds, loss 0.1312, accuracy 0.9728`。下半部分显示`tensorflow python keras callbacks history at 0 x 15420 d 63490`。
 
-![一段代码片段。它显示为 model evaluate train data 和 model evaluate test data。高亮区域显示为 print。](img/606044_1_En_6_Figaat_HTML.png)
+一段代码片段。它显示为`model evaluate train data`和`model evaluate test data`。高亮区域显示为`print`。
 
-![一段代码片段。它以 2 行显示信息。第 1 行显示 loss 0.0214 和 accuracy 0.9927。第 2 行显示 loss 0.3093 和 accuracy 0.9347。](img/606044_1_En_6_Figaau_HTML.png)
+一段代码片段。它以 2 行显示信息。第 1 行显示`loss 0.0214`和`accuracy 0.9927`。第 2 行显示`loss 0.3093`和`accuracy 0.9347`。
 
 ## 6.7 使用 CNN 的其他任务
 
@@ -1720,17 +1603,13 @@ Inception 模块的主要思想是并行运行多个具有不同滤波器大小�
 
 ### 6.7.1 目标检测
 
-分类任务只告诉我们图像中有什么，而不告诉我们物体在哪里。目标检测是在图像中定位物体的任务。CNN，如 ResNets，通常用作目标检测网络的特征提取器。图 6.10 展示了一个目标检测任务的示例。
-
-![一张照片。它展示了一只狗、一辆卡车和一辆自行车。它们被高亮显示，代表了目标检测任务。](img/606044_1_En_6_Fig10_HTML.jpg)
+分类任务只告诉我们图像中有什么，而不告诉我们物体在哪里。目标检测是在图像中定位物体的任务。CNN，如`ResNets`，通常用作目标检测网络的特征提取器。图 6.10 展示了一个目标检测任务的示例。
 
 **图 6.10** 目标检测任务示例
 
 ### 6.7.2 语义分割
 
 使用全卷积网络，我们可以生成输出图，告诉我们每个像素属于哪个类别。如图 6.11 所示，这个任务被称为语义分割。
-
-![2 张插图。1. 一张 2 头牛的照片。2. 一张代表语义分割任务的插图。它将照片标注为树木、牛、草地和天空。](img/606044_1_En_6_Fig11_HTML.jpg)
 
 **图 6.11** 语义分割任务示例 [9]
 
@@ -1746,19 +1625,17 @@ Inception 模块的主要思想是并行运行多个具有不同滤波器大小�
 
 在这里，你可以将所学付诸实践。尝试：
 
-*   使用 keras 中的`ImageDataGenerator`准备和加载数据。
+*   使用`keras`中的`ImageDataGenerator`准备和加载数据。
 *   构建你自己的卷积神经网络并从头开始训练它。
 *   为此任务微调一个预训练的 CNN。
 *   通过尝试不同的参数（如学习率）来提高网络的性能。
 
-![一段代码片段。](img/606044_1_En_6_Figaav_HTML.png)
-
-
-
 # 7. 文本挖掘
 
 Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
+
 (1) 新加坡南洋理工大学，新加坡
+
 (2) 新加坡，新加坡
 
 > **学习成果：**
@@ -1773,69 +1650,39 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ## 7.1 准备数据
 
-![](img/606044_1_En_7_Figaaa_HTML.png)
-
 一张截图显示了 3 行代码片段。它包括`import pandas as pd`和`df = pd.read_json`等函数。
-
-![](img/606044_1_En_7_Figaab_HTML.png)
 
 一张截图显示了 1 行代码片段。它包含`df.dtypes`函数。
 
-![](img/606044_1_En_7_Figaac_HTML.png)
-
 一张截图显示了 7 行代码片段。它包括`short_description`、`headline`、`date`、`link`、`dtype`和`object`等函数，分布在 2 列中。
-
-![](img/606044_1_En_7_Figaad_HTML.png)
 
 一张截图显示了 2 行代码片段。它包括`# number of rows datapoints`和`len(df)`函数。
 
-![](img/606044_1_En_7_Figaae_HTML.png)
-
 一张截图显示了数字 124989 的片段。
 
-![](img/606044_1_En_7_Figaaf_HTML.png)
-
 一张截图显示了 2 行代码片段。它包括`# take sample of 3 to view the data`和`df.sample(3)`函数。
-
-![](img/606044_1_En_7_Figaag_HTML.png)
 
 一张截图显示了多行代码片段。它包括`short_description`、`headline`、`date`、`link`、`authors`和`category`等函数，以及分配了不同数字的相应示例。
 
 查看日期范围，文章发布于 2014 年 7 月至 2018 年 7 月之间。
 
-![](img/606044_1_En_7_Figaah_HTML.png)
-
 一张截图显示了 1 行代码片段。它包括`df.date.hist`、`figsize`和`color`等函数。
 
-![](img/606044_1_En_7_Figaai_HTML.png)
-
 一张截图显示了 2 行代码片段。它包括`matplotlib.axes`等函数。
-
-![](img/606044_1_En_7_Figa_HTML.png)
 
 一张面积图，纵轴为 0 到 14000 的值，横轴为 2014 年至 2018 年的各个月份。它绘制了一个颜色渐变的区域，呈现下降趋势。
 
 在开始之前，我们需要分析标签的分布。查看数据，总共有 31 个类别。
 
-![](img/606044_1_En_7_Figaaj_HTML.png)
-
 一张截图显示了 1 行代码片段。它包括`len`、`set`、`df`和`values`等函数。
-
-![](img/606044_1_En_7_Figaak_HTML.png)
 
 一张截图显示了数字 31 的片段。
 
 大多数文章与政治相关。与教育相关的文章数量最少。
 
-![](img/606044_1_En_7_Figaal_HTML.png)
-
 一张截图显示了 7 行代码片段。它包括`import matplotlib`、`import numpy as np`、`cmap`、`rgba`和`df`等函数。
 
-![](img/606044_1_En_7_Figaam_HTML.png)
-
 一张截图显示了 2 行代码片段。它包括`matplotlib.axes`等函数。
-
-![](img/606044_1_En_7_Figb_HTML.png)
 
 一张条形图，纵轴为 0 到 30000 的值，横轴为 31 个文章类别。政治类别的值最高，而教育类别的值最低。
 
@@ -1843,15 +1690,9 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 在我们的示例中，我们将仅使用标题来预测类别。同时，为了简化，我们将仅使用 2 个类别。我们将使用数据集中的犯罪（CRIME）和喜剧（COMEDY）类别。
 
-![](img/606044_1_En_7_Figaan_HTML.png)
-
 一张截图显示了 8 行代码片段。它包括`df_orig`、`df`、`print`、`df.head`和`df`等函数。
 
-![](img/606044_1_En_7_Figaao_HTML.png)
-
 一张截图显示了 3 行代码片段。它包括 6864、6 和`matplotlib.axes`等函数。
-
-![](img/606044_1_En_7_Figc_HTML.png)
 
 一张条形图，纵轴为 0 到 4000 的值，横轴为喜剧和犯罪。喜剧的值最高，约为 3900，而犯罪的值约为 2700。所有值均为近似值。
 
@@ -1863,7 +1704,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 *   词袋（BoW）词频
 *   （L1）归一化词频
 *   （L2）归一化 TF-IDF
-*   Word2Vec
+*   `Word2Vec`
 
 ### 二元词频
 
@@ -1875,57 +1716,39 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 以下代码是词袋词频的一个示例：
 
-![](img/606044_1_En_7_Figaap_HTML.png)
-
 一张截图显示了 9 行代码片段。它包括`from sklearn.feature_extraction`、`CountVectorizer`、`sample_doc`、`cv`、`word_count_vector`和`pd.DataFrame`等函数。
-
-![](img/606044_1_En_7_Figaaq_HTML.png)
 
 一张表格截图，列包括空白、am、boy、hello、is、jill、my、name 和 student，有 3 行值。
 
 一个重要的注意事项是，词汇表被放置在一个字典中，而 Python 字典是无序的。请注意，以下代码中的表头与第一个示例不同。
 
-![](img/606044_1_En_7_Figaar_HTML.png)
-
 一张截图显示了 3 行代码片段。它包括`## wrong example`和`pd.DataFrame`等函数。
-
-![](img/606044_1_En_7_Figaas_HTML.png)
-
-
 
 一张表格的截图，其列标题为空白、hello、am、boy、student、my、name、is 和 jill，包含 3 行数据。
 
 这是由于 Python 中的字典所致。请参见下文：
 
-![](img/606044_1_En_7_Figaat_HTML.png)
-
-一张截图包含一段 1 行的代码片段。它展示了 `cv.vocabulary_` 函数。
-
-![](img/606044_1_En_7_Figaau_HTML.png)
+一张截图包含一段 1 行的代码片段。它展示了`cv.vocabulary_`函数。
 
 一张截图包含一段 8 行的代码片段。它包括 hello、am、boy、student、my、name、is 和 jill 函数及其各自的值。
 
-让我们继续看代码示例。现在，我们来看词汇表中的 10 个单词。我们还移除了在 95% 的文档中出现的单词。在文本分析中，这类单词（停用词）没有意义。理解移除停用词的一种直观方法是：在一个句子中，许多单词的存在是由于语法规则，它们并不增加额外的内容或含义。忽略这些单词将使我们能够提炼出文档和句子的关键精髓。很好，通过设置 `max_df=0.95` 移除停用词后，我们的关键词大多与犯罪和喜剧相关。
+让我们继续看代码示例。现在，我们来看词汇表中的 10 个单词。我们还移除了在 95% 的文档中出现的单词。在文本分析中，这类单词（停用词）没有意义。理解移除停用词的一种直观方法是：在一个句子中，许多单词的存在是由于语法规则，它们并不增加额外的内容或含义。忽略这些单词将使我们能够提炼出文档和句子的关键精髓。很好，通过设置`max_df=0.95`移除停用词后，我们的关键词大多与犯罪和喜剧相关。
 
-![](img/606044_1_En_7_Figaav_HTML.png)
-
-一张截图包含一段 9 行的代码片段。它包括 `from sklearn.feature_extraction import CountVectorizer`、`docs = df`、`cv` 和 `list` 等函数。
-
-![](img/606044_1_En_7_Figaaw_HTML.png)
+一张截图包含一段 9 行的代码片段。它包括`from sklearn.feature_extraction import CountVectorizer`、`docs = df`、`cv`和`list`等函数。
 
 一张截图包含一段 10 行的代码片段。它包括 there、were、mass、shootings、in、texas、last、week、but 和 only 等函数。
 
 我们还可以使用之前学到的机器学习模型来对我们的标题进行分类！请参见下面的代码：
 
-![](img/606044_1_En_7_Figaax_HTML.png)
-
-一张截图包含一段 9 行的代码片段。它包括 `from sklearn.feature_extraction import TfidfVectorizer`、`from sklearn.linear_model import LogisticRegression`、`df`、`X_train` 和 `train_test_split` 等函数。
+一张截图包含一段 9 行的代码片段。它包括`from sklearn.feature_extraction import TfidfVectorizer`、`from sklearn.linear_model import LogisticRegression`、`df`、`X_train`和`train_test_split`等函数。
 
 哇，我们在标题分类上达到了 95.19% 的准确率。这对我们的机器来说是一项了不起的成就！
 
+
+
 ![](img/606044_1_En_7_Figaay_HTML.png)
 
-一张截图包含一段 8 行的代码片段。它包括 `model1`、`model1.fit`、`y_pred`、`cm`、`print` 和 `acc` 等函数。
+一张截图包含一段 8 行的代码片段。它包括`model1`、`model1.fit`、`y_pred`、`cm`、`print`和`acc`等函数。
 
 ![](img/606044_1_En_7_Figaaz_HTML.png)
 
@@ -1935,7 +1758,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_7_Figaaaa_HTML.png)
 
-一张截图包含一段多行代码片段。它包括 `TfidfTransformer`、`use_idf`、`model1`、`model1.fit`、`tfidf_X_test`、`cm` 和 `print` 等函数。
+一张截图包含一段多行代码片段。它包括`TfidfTransformer`、`use_idf`、`model1`、`model1.fit`、`tfidf_X_test`、`cm`和`print`等函数。
 
 ![](img/606044_1_En_7_Figaaab_HTML.png)
 
@@ -1945,23 +1768,23 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_7_Figaaac_HTML.png)
 
-一张截图包含一段多行代码片段。它包括 `## Important keywords extraction using TF-IDF`、`print`、`vector`、`coo_matrix`、`tuples` 和 `sorted_tuple` 等函数。
+一张截图包含一段多行代码片段。它包括`## Important keywords extraction using TF-IDF`、`print`、`vector`、`coo_matrix`、`tuples`和`sorted_tuple`等函数。
 
 ![](img/606044_1_En_7_Figaaad_HTML.png)
 
-一张截图包含一段文本和一段 8 行的代码片段。文本内容为：Rachel Dolezal 面临福利基金重罪指控。它还包括 welfare、felony、fraud 和 faces 等函数及其各自的值。
+一张截图包含一段文本和一段 8 行的代码片段。文本内容为：Rachel Dolezal 面临福利基金重罪指控。它还包括`welfare`、`felony`、`fraud`和`faces`等函数及其各自的值。
 
 ![](img/606044_1_En_7_Figaaae_HTML.png)
 
-一张截图包含一段多行代码片段。它包括 `## Important keywords extraction using TF-IDF`、`print`、`vector`、`coo_matrix`、`tuples` 和 `sorted_tuple` 等函数。
+一张截图包含一段多行代码片段。它包括`## Important keywords extraction using TF-IDF`、`print`、`vector`、`coo_matrix`、`tuples`和`sorted_tuple`等函数。
 
 ![](img/606044_1_En_7_Figaaaf_HTML.png)
 
-一张截图包含一段文本和一段 13 行的代码片段。文本内容为：男子在麦当劳对穆斯林学生拔刀、使用电击枪后面临指控。它还包括 stun、pulling、knife、mcdonald 和 muslim 等函数及其各自的值。
+一张截图包含一段文本和一段 13 行的代码片段。文本内容为：男子在麦当劳对穆斯林学生拔刀、使用电击枪后面临指控。它还包括`stun`、`pulling`、`knife`、`mcdonald`和`muslim`等函数及其各自的值。
 
 ![](img/606044_1_En_7_Figaaag_HTML.png)
 
-一张截图包含一段 3 行的代码片段。它包括 `comedy_1`、`headline` 和 `print` 等函数。
+一张截图包含一段 3 行的代码片段。它包括`comedy_1`、`headline`和`print`等函数。
 
 ![](img/606044_1_En_7_Figaaah_HTML.png)
 
@@ -1969,19 +1792,19 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_7_Figaaai_HTML.png)
 
-一张截图包含一段多行代码片段。它包括 `## Important keywords extraction using TF-IDF`、`vector`、`coo_matrix`、`tuples` 和 `sorted_tuple` 等函数。
+一张截图包含一段多行代码片段。它包括`## Important keywords extraction using TF-IDF`、`vector`、`coo_matrix`、`tuples`和`sorted_tuple`等函数。
 
 ![](img/606044_1_En_7_Figaaaj_HTML.png)
 
-一张截图包含一段 8 行的代码片段。它包括 swimwear、sinks、maga、themed 和 twitter 等函数及其各自的值。
+一张截图包含一段 8 行的代码片段。它包括`swimwear`、`sinks`、`maga`、`themed`和`twitter`等函数及其各自的值。
 
 ## 7.5 网页抓取
 
-`BeautifulSoup4` 包用于向各种网站发送请求并返回其 HTML 页面。然后，你可以从中搜索和提取相关的文本信息以进行分析。
+`BeautifulSoup4`包用于向各种网站发送请求并返回其 HTML 页面。然后，你可以从中搜索和提取相关的文本信息以进行分析。
 
 ![](img/606044_1_En_7_Figaaak_HTML.png)
 
-一张截图包含一段 5 行的代码片段。它包括 `import requests`、`from bs4 import BeautifulSoup`、`page`、`soup` 和 `print` 等函数。
+一张截图包含一段 5 行的代码片段。它包括`import requests`、`from bs4 import BeautifulSoup`、`page`、`soup`和`print`等函数。
 
 ## 7.6 分词
 
@@ -1989,11 +1812,11 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_7_Figaaal_HTML.png)
 
-一张截图包含一段 5 行的代码片段。它包括 `from nltk.tokenize import word_tokenize`、`tknzr`、`s0` 和 `print` 等函数。
+一张截图包含一段 5 行的代码片段。它包括`from nltk.tokenize import word_tokenize`、`tknzr`、`s0`和`print`等函数。
 
 ![](img/606044_1_En_7_Figaaam_HTML.png)
 
-一张截图包含一段 3 行的代码片段。它包括 this、is、`#dummy smiley`、some 和 arrows 等函数，以及标点符号和其他符号。
+一张截图包含一段 3 行的代码片段。它包括`this`、`is`、`#dummy smiley`、`some`和`arrows`等函数，以及标点符号和其他符号。
 
 ## 7.7 词性标注
 
@@ -2001,23 +1824,21 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_7_Figaaan_HTML.png)
 
-一张截图包含一段 8 行的代码片段。它包括 `nltk.download`、`from nltk.tokenize import word_tokenize`、`tknzr`、`s0`、`tokens` 和 `tagged` 等函数。
+一张截图包含一段 8 行的代码片段。它包括`nltk.download`、`from nltk.tokenize import word_tokenize`、`tknzr`、`s0`、`tokens`和`tagged`等函数。
 
 ![](img/606044_1_En_7_Figaaao_HTML.png)
 
-一张截图包含一段 5 行的代码片段。它包括 this、`DT`、is、`VBZ`、`#dummy smiley`、`NN`、some 和 arrows 等函数，以及标点符号和其他符号。
+一张截图包含一段 5 行的代码片段。它包括`this`、`DT`、`is`、`VBZ`、`#dummy smiley`、`NN`、`some`和`arrows`等函数，以及标点符号和其他符号。
 
 ## 7.8 词干提取与词形还原
 
-词干提取通过移除常见的后缀，试图将单词转换回其词根形式。例如，marketing、markets、marketed 和 marketer 这四个单词的词根都是 market。因此，词干提取用于将它们全部转换为 market。
+词干提取通过移除常见的后缀，试图将单词转换回其词根形式。例如，`marketing`、`markets`、`marketed`和`marketer`这四个单词的词根都是`market`。因此，词干提取用于将它们全部转换为`market`。
 
 ![](img/606044_1_En_7_Figaaap_HTML.png)
 
-一张截图包含一段 7 行的代码片段。它包括 `from nltk.stem import PorterStemmer`、`ps`、`sample_words`、`print` 和 `for` 等函数。
+一张截图包含一段 7 行的代码片段。它包括`from nltk.stem import PorterStemmer`、`ps`、`sample_words`、`print`和`for`等函数。
 
 ![](img/606044_1_En_7_Figaaaq_HTML.png)
-
-
 
 一张截图包含一段 5 行代码的片段。它包括`marketing`、`markets`、`marketed`和`marketer`等函数。
 
@@ -2035,7 +1856,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 我们将使用此数据集 [1]：
 
-[`​www.​kaggle.​com/​datasets/​team-ai/​spam-text-message-classification`](https://www.kaggle.com/datasets/team-ai/spam-text-message-classification)
+[`www.kaggle.com/datasets/team-ai/spam-text-message-classification`](https://www.kaggle.com/datasets/team-ai/spam-text-message-classification)
 
 该数据集包含标记为垃圾邮件或非垃圾邮件（分别标记为`spam`和`ham`）的短信文本消息。
 
@@ -2059,7 +1880,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 # 8. 聊天机器人、语音与自然语言处理
 
-Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡(2)新加坡，新加坡
+Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2)(1)新加坡南洋理工大学，新加坡(2)新加坡，新加坡
 
 > **学习成果**
 >
@@ -2072,7 +1893,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 聊天机器人本身已成为应用程序。你可以选择领域或方向，并收集有关各种问题的数据。我们可以为电子商务网站或学校网站构建一个聊天机器人，家长可以在那里获取有关学校的信息。
 
-像 Allo 这样的消息平台已经实现了聊天机器人服务来吸引用户。著名的[`​assistant.​google.​com/​`](https://assistant.google.com/)Google Assistant、[`​www.​apple.​com/​in/​siri/​`](https://www.apple.com/in/siri/)Siri、[`​www.​microsoft.​com/​en-in/​windows/​cortana`](https://www.microsoft.com/en-in/windows/cortana)Cortana 和[`​www.​alexa.​com/​`](https://www.alexa.com/)Alexa 都是使用类似模型构建的。
+像 Allo 这样的消息平台已经实现了聊天机器人服务来吸引用户。著名的[`assistant.google.com/`](https://assistant.google.com/)Google Assistant、[`www.apple.com/in/siri/`](https://www.apple.com/in/siri/)Siri、[`www.microsoft.com/en-in/windows/cortana`](https://www.microsoft.com/en-in/windows/cortana)Cortana 和[`www.alexa.com/`](https://www.alexa.com/)Alexa 都是使用类似模型构建的。
 
 那么，让我们开始构建我们的聊天机器人。
 
@@ -2100,7 +1921,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 我们将使用的数据集来自此链接 [1]：
 
-[`​github.​com/​shubham0204/​Dataset_​Archives/​blob/​master/​chatbot_​nlp.​zip?​raw=​true`](https://github.com/shubham0204/Dataset_Archives/blob/master/chatbot_nlp.zip?raw=true)
+[`github.com/shubham0204/Dataset_Archives/blob/master/chatbot_nlp.zip?raw=true`](https://github.com/shubham0204/Dataset_Archives/blob/master/chatbot_nlp.zip?raw=true)
 
 该数据集包含基于多个主题（如食物、历史、人工智能等）的问题和答案对。
 
@@ -2108,7 +1929,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 ### 8.2.2 从文件中读取数据
 
-我们将导入[`​www.​tensorflow.​org`](https://www.tensorflow.org)TensorFlow 和我们喜爱的[`​www.​tensorflow.​org/​guide/​keras`](https://www.tensorflow.org/guide/keras)Keras。同时，我们导入其他有助于定义模型层的模块。
+我们将导入[`www.tensorflow.org`](https://www.tensorflow.org)TensorFlow 和我们喜爱的[`www.tensorflow.org/guide/keras`](https://www.tensorflow.org/guide/keras)Keras。同时，我们导入其他有助于定义模型层的模块。
 
 我们解析每个`.yaml`文件：
 
@@ -2123,7 +1944,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 ### 8.2.3 为 Seq2Seq 模型准备数据
 
-我们的模型需要三个数组，即`encoder_input_data`、`decoder_ input_data`和`decoder_output_data`。
+我们的模型需要三个数组，即`encoder_input_data`、`decoder_input_data`和`decoder_output_data`。
 
 对于`encoder_input_data`：
 
@@ -2135,7 +1956,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 对于`decoder_output_data`：
 
-*   对答案进行分词。从所有`tokenized_ answers`中移除第一个元素。这是我们之前添加的`<START>`元素。
+*   对答案进行分词。从所有`tokenized_answers`中移除第一个元素。这是我们之前添加的`<START>`元素。
 
 ![](img/606044_1_En_8_Figaae_HTML.png)
 
@@ -2151,8 +1972,6 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 
 ## 8.3 定义编码器-解码器模型
 
-
-
 # 8. Seq2Seq 模型与聊天机器人构建
 
 模型将包含嵌入层、LSTM 层和全连接层。基本配置如图 8.1 所示：![](img/606044_1_En_8_Fig1_HTML.png)
@@ -2160,6 +1979,7 @@ Teik Toe Teoh^(1 ) 和 Yu Jin Goh^(2 )(1)新加坡南洋理工大学，新加坡
 示意图展示了编码器中从`X_1`到`X_n`的输入数据。它们导向编码器状态，然后是解码器状态。预测范围从`Y_1`到`Y_n`。
 
 **图 8.1**
+
 Seq2Seq 架构示意图
 
 *   2 个输入层：一个用于`encoder_input_data`，另一个用于`decoder_input_data`。
@@ -2167,6 +1987,7 @@ Seq2Seq 架构示意图
 *   LSTM 层：提供对长短期记忆单元的访问。
 
 工作流程：
+
 1.  `encoder_input_data`进入嵌入层（`encoder_embedding`）。
 2.  嵌入层的输出进入 LSTM 单元，产生两个状态向量`h`和`c`，即`encoder_states`。
 3.  这些状态被设置到解码器的 LSTM 单元中。
@@ -2178,6 +1999,8 @@ Seq2Seq 架构示意图
 一张包含聊天机器人构建代码的截图。它包含不同的函数，如`def`、`for`和`in`。它以`from gensim.models import word2vec`开始。
 
 ## 8.4 训练模型
+
+
 
 我们使用`RMSprop`优化器和`categorical_crossentropy`损失函数对模型进行多个周期的训练。
 
@@ -2230,9 +2053,11 @@ Seq2Seq 架构示意图
 我们创建推理模型来帮助预测答案。
 
 **编码器推理模型**
+
 以问题作为输入，输出 LSTM 状态（`h`和`c`）。
 
 **解码器推理模型**
+
 接收两个输入：一个是 LSTM 状态（编码器模型的输出），另一个是答案输入序列（不包含`<start>`标签的序列）。它将输出我们输入给编码器模型的问题的答案及其状态值。
 
 ![](img/606044_1_En_8_Figaat_HTML.png)
@@ -2248,10 +2073,15 @@ Seq2Seq 架构示意图
 数值为`132`。
 
 1.  首先，我们以一个问题作为输入，并使用`enc_model`预测状态值。
+
 2.  我们将状态值设置到解码器的 LSTM 中。
+
 3.  然后，我们生成一个包含`<start>`元素的序列。
+
 4.  我们将此序列输入到`dec_model`中。
+
 5.  我们用`dec_model`预测的元素替换`<start>`元素，并更新状态值。
+
 6.  我们迭代执行上述步骤，直到遇到`<end>`标签或达到最大答案长度。
 
 ![](img/606044_1_En_8_Figaav_HTML.png)
@@ -2263,16 +2093,21 @@ Seq2Seq 架构示意图
 **练习**
 
 我们将使用此数据集[2]：
-[`​www.​kaggle.​com/​datasets/​rtatman/​questionanswer-dataset/​`](https://www.kaggle.com/datasets/rtatman/questionanswer-dataset/)
+
+[`www.kaggle.com/datasets/rtatman/questionanswer-dataset/`](https://www.kaggle.com/datasets/rtatman/questionanswer-dataset/)
 
 此数据集包含关于许多不同主题的各种问答对。
 
 在这个练习中，尝试开发一个能够回答数据集中提供问题的聊天机器人。
 
 在这里，你可以将所学付诸实践。尝试：
+
 *   通过将问题和答案转换为词元来进行数据准备。
+
 *   考虑使用所学技术清理问题和答案。
+
 *   尝试各种网络层配置，例如增加隐藏层数量。
+
 *   通过添加语音转文本模块用于输入和文本转语音用于输出来改进界面。
 
 ![](img/606044_1_En_8_Figaaw_HTML.png)
@@ -2285,11 +2120,10 @@ Seq2Seq 架构示意图
 
 # 9. 人工智能在人力资源管理中的应用
 
-
-
-
 Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
+
 (1) 新加坡南洋理工大学，新加坡
+
 (2) 新加坡，新加坡
 
 > **学习成果**
@@ -2349,14 +2183,11 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 4.  **学习与发展**
 
+    人工智能可用于学习与发展领域，为每位员工创建个性化的培训推荐。这可以通过开发推荐系统来实现，该系统能够对员工可能感兴趣的课程进行排序和推荐。改善学习与发展有助于培养组织的劳动力，并提升员工敬业度。
 
+5.  **减少行政工作量**
 
-
-人工智能可用于学习与发展领域，为每位员工创建个性化的培训推荐。这可以通过开发推荐系统来实现，该系统能够对员工可能感兴趣的课程进行排序和推荐。改善学习与发展有助于培养组织的劳动力，并提升员工敬业度。
-
-## 5. 减少行政工作量
-
-人工智能可用于帮助自动化各种人力资源职能，例如安排和处理休假请求。这有助于减少行政摩擦，提高员工满意度，并为人力资源员工腾出宝贵时间来执行其他重要任务。
+    人工智能可用于帮助自动化各种人力资源职能，例如安排和处理休假请求。这有助于减少行政摩擦，提高员工满意度，并为人力资源员工腾出宝贵时间来执行其他重要任务。
 
 总之，人工智能有潜力通过各种应用改变和塑造人力资源的未来，从简化招聘流程到为员工制定个性化学习计划。这有助于提高组织的整体效率，并为员工提供更好的工作体验。现在，我们将通过一些简单的例子来了解人工智能如何应用于人力资源管理。
 
@@ -2368,7 +2199,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 在这个例子中，我们将开发一个模型来预测数据科学家的薪资，数据来源于从 Glassdoor 网站抓取的数据[5]。我们可以从以下地址获取数据集：
 
-[`​www.​kaggle.​com/​datasets/​lokkagle/​glassdoor-data`](https://www.kaggle.com/datasets/lokkagle/glassdoor-data)
+[`www.kaggle.com/datasets/lokkagle/glassdoor-data`](https://www.kaggle.com/datasets/lokkagle/glassdoor-data)
 
 该数据集包含美国各地数据科学家的各种职位名称、描述、评分、公司和薪资信息。
 
@@ -2376,13 +2207,13 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaaa_HTML.png)
 
-一组程序代码导入了 `pd`、`np`、`sns`、`plt`、`MinMaxScaler`、`train_test_split`、`RandomForestRegressor` 和 `mean_absolute_error`。
+一组程序代码导入了`pd`、`np`、`sns`、`plt`、`MinMaxScaler`、`train_test_split`、`RandomForestRegressor`和`mean_absolute_error`。
 
 让我们更仔细地查看数据。
 
 ![](img/606044_1_En_9_Figaab_HTML.png)
 
-一组程序代码加载数据，并从 Glassdoor 职位的 `csv` 文件中读取人力资源信息。
+一组程序代码加载数据，并从 Glassdoor 职位的`csv`文件中读取人力资源信息。
 
 ![](img/606044_1_En_9_Figaac_HTML.png)
 
@@ -2394,7 +2225,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaae_HTML.png)
 
-一组程序代码列出了范围索引和数据列，包括数字、列名、非空计数和 `dtype`。
+一组程序代码列出了范围索引和数据列，包括数字、列名、非空计数和`dtype`。
 
 ![](img/606044_1_En_9_Figaaf_HTML.png)
 
@@ -2402,7 +2233,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaag_HTML.png)
 
-一段程序代码列出了未命名列、职位名称、薪资估算、职位描述、评分、公司名称、地点、总部、规模、成立年份、所有权类型、行业、领域、收入、竞争对手和 `dtype`。
+一段程序代码列出了未命名列、职位名称、薪资估算、职位描述、评分、公司名称、地点、总部、规模、成立年份、所有权类型、行业、领域、收入、竞争对手和`dtype`。
 
 现在，让我们复制数据并移除不提供有用信息的“Unnamed: 0”列。
 
@@ -2422,7 +2253,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaak_HTML.png)
 
-一段程序代码列出了以下内容：`D-sci` 358，`na` 219，`D-eng` 158，`analyst` 124，`manager` 36，`ML` 26，`R and D` 19，`director` 16，职位名称，以及 `dtype int64`。
+一段程序代码列出了以下内容：`D-sci` 358，`na` 219，`D-eng` 158，`analyst` 124，`manager` 36，`ML` 26，`R and D` 19，`director` 16，职位名称，以及`dtype int64`。
 
 现在，我们需要将这些类别划分为高级、初级和其他角色。
 
@@ -2432,37 +2263,39 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaam_HTML.png)
 
-一段程序代码列出了以下内容：无描述 671，高级 283，初级 2，职位资历，以及 `dtype int64`。
+一段程序代码列出了以下内容：无描述 671，高级 283，初级 2，职位资历，以及`dtype int64`。
 
 我们还可以根据职位描述中指定的技能，将其技能集二值化。
 
 ![](img/606044_1_En_9_Figaan_HTML.png)
 
-一组程序代码定义了如何根据职位描述中指定的技能（如 `python`、`excel`、`r studio`、`spark` 和 `aws`）将技能集二值化。
+一组程序代码定义了如何根据职位描述中指定的技能（如`python`、`excel`、`r studio`、`spark`和`aws`）将技能集二值化。
 
 ![](img/606044_1_En_9_Figaao_HTML.png)
 
-一组程序代码读取了两行两列中的名称和 `dtype`，对应 `python` 职位、`excel` 职位、`r studio` 职位、`spark` 职位和 `aws` 职位。
+一组程序代码读取了两行两列中的名称和`dtype`，对应`python`职位、`excel`职位、`r studio`职位、`spark`职位和`aws`职位。
 
 现在，让我们清理公司名称。
 
 ![](img/606044_1_En_9_Figaap_HTML.png)
 
-一组程序代码定义了如何通过应用 `lambda` 规则来清理公司名称。
+一组程序代码定义了如何通过应用`lambda`规则来清理公司名称。
 
 ![](img/606044_1_En_9_Figaaq_HTML.png)
 
-一段程序代码列出了以下内容：Novartis 14，Mass Mutual 14，Takeda Pharmaceuticals 14，Reynolds American 14，Software Engineering Institute 13，省略号，Systems Evolution Inc. 1，Centro 1，comScore 1，Genesis Research 1，Five stars 1，公司名称，长度 448，以及 `dtype int64`。
+一段程序代码列出了以下内容：Novartis 14，Mass Mutual 14，Takeda Pharmaceuticals 14，Reynolds American 14，Software Engineering Institute 13，省略号，Systems Evolution Inc. 1，Centro 1，comScore 1，Genesis Research 1，Five stars 1，公司名称，长度 448，以及`dtype int64`。
 
 这些数据科学家工作的城市很多，计数太小，无法提取任何有意义的信息。让我们改为按州对城市进行分组来聚合数据。
 
 ![](img/606044_1_En_9_Figaar_HTML.png)
 
-一组程序代码定义了如何通过调用 `location.split()` 将城市分组到州来聚合数据。
+
+
+一组程序代码定义了如何通过调用`location.split()`将城市分组到州来聚合数据。
 
 ![](img/606044_1_En_9_Figaas_HTML.png)
 
-一段程序代码列出了以下内容：`CA` 210，`MA` 124，`NY` 96，`VA` 56，`IL` 48，以及 `dtype int64`。
+一段程序代码列出了以下内容：`CA` 210，`MA` 124，`NY` 96，`VA` 56，`IL` 48，以及`dtype int64`。
 
 现在，我们将通过仅指定主要竞争对手来清理竞争对手公司。
 
@@ -2472,13 +2305,11 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaau_HTML.png)
 
-一段程序代码列出了以下内容：无竞争对手 634，Novartis 14，Oak Ridge National Laboratory 12，Travelers 11，Roche 9，省略号，Greystar 1，Ecolab 1，U S A A 1，Clear link 1，Belly 1，竞争对手公司，长度 137，以及 `dtype int64`。
+一段程序代码列出了以下内容：无竞争对手 634，Novartis 14，Oak Ridge National Laboratory 12，Travelers 11，Roche 9，省略号，Greystar 1，Ecolab 1，U S A A 1，Clear link 1，Belly 1，竞争对手公司，长度 137，以及`dtype int64`。
 
 同样清理所有权列。
 
 ![](img/606044_1_En_9_Figaav_HTML.png)
-
-
 
 一组程序代码定义了如何通过将所有权（ownership）称为一种所有权类型来清理所有权列。
 
@@ -2548,19 +2379,19 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 我们将使用此链接[8]提供的数据：
 
-[`​www.​kaggle.​com/​datasets/​rafunlearnhub/​recruitment-data`](https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data)
+[`www.kaggle.com/datasets/rafunlearnhub/recruitment-data`](https://www.kaggle.com/datasets/rafunlearnhub/recruitment-data)
 
-该数据集包含招聘过程中各种候选人的特征。结果标记在 Recruitment_Status 列下，该列指示候选人最终是否被录用。
+该数据集包含招聘过程中各种候选人的特征。结果标记在`Recruitment_Status`列下，该列指示候选人最终是否被录用。
 
 ![](img/606044_1_En_9_Figaaah_HTML.png)
 
-一组程序代码定义了导入 n p、p d、p l t、tree、SMOTE、Decision Tree Classifier、Random Forest Classifier、accuracy score 和 confusion matrix 的步骤。
+一组程序代码定义了导入`np`、`pd`、`plt`、`tree`、`SMOTE`、`Decision Tree Classifier`、`Random Forest Classifier`、`accuracy score`和`confusion matrix`的步骤。
 
 我们将导入数据并快速查看。
 
 ![](img/606044_1_En_9_Figaaai_HTML.png)
 
-一组程序代码定义了如何通过读取人力资源招聘 c s v 文件来导入数据。
+一组程序代码定义了如何通过读取人力资源招聘`csv`文件来导入数据。
 
 ![](img/606044_1_En_9_Figaaaj_HTML.png)
 
@@ -2580,7 +2411,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaaam_HTML.png)
 
-一段程序代码读取以下内容：`d f.dot i s n a open parenthesis close parenthesis.dot sum open parenthesis close parenthesis`。
+一段程序代码读取以下内容：`df.isna().sum()`。
 
 ![](img/606044_1_En_9_Figaaan_HTML.png)
 
@@ -2600,15 +2431,13 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaaaq_HTML.png)
 
-
-
 一组程序代码定义了如何将数据划分为训练集和测试集，并绘制招聘状态图。
 
 由于我们的数据集在类别上是不平衡的，我们将应用合成少数类过采样技术（SMOTE），通过在少数类现有数据点的特征之间进行插值，来合成更多的少数类样本。
 
 ![](img/606044_1_En_9_Figaaar_HTML.png)
 
-一组程序代码定义了如何应用 SMOTE 技术对 x 和 y 标签进行重采样。
+一组程序代码定义了如何应用 SMOTE 技术对`x`和`y`标签进行重采样。
 
 现在我们可以训练模型并在测试集上进行预测。
 
@@ -2692,29 +2521,27 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 我们将使用来自此链接 [1] 的员工课程评分数据集：
 
-[`​www.​kaggle.​com/​datasets/​aryashah2k/​datasets-in-hr-analytics-applied-ai?​select=​employee_​course_​ratings.​csv`](https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai?select=employee_course_ratings.csv)
+[`www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai?select=employee_course_ratings.csv`](https://www.kaggle.com/datasets/aryashah2k/datasets-in-hr-analytics-applied-ai?select=employee_course_ratings.csv)
 
 该数据集包含从员工完成的培训项目中收集的评估。数据集包括员工 ID、完成课程的员工姓名、课程 ID、课程名称以及课程结束时提供的相关评分。评分范围在 1 到 5 之间，5 为最高分。
 
 我们将开发一个算法来预测员工对他或她尚未参加的课程的评分。我们预计，如果员工认为培训有益，他们会提交更高的评分。
 
-
-
 让我们从导入库和数据集开始。
 
 ![](img/606044_1_En_9_Figaabf_HTML.png)
 
-一组程序代码导入了 `reader`、`pd`、`os`、`np`、`math`、`torch` 和 `train_test_split`，并从员工课程评分数据集中读取人力资源数据。
+一组程序代码导入了`reader`、`pd`、`os`、`np`、`math`、`torch`和`train_test_split`，并从员工课程评分数据集中读取人力资源数据。
 
 ![](img/606044_1_En_9_Figaabg_HTML.png)
 
-一组程序代码以六行六列的形式列出了 `employee_id`、`employee_name`、`course_id`、`course_name` 和 `ratings`。
+一组程序代码以六行六列的形式列出了`employee_id`、`employee_name`、`course_id`、`course_name`和`ratings`。
 
 我们将构建一个唯一员工和课程的列表。
 
 ![](img/606044_1_En_9_Figaabh_HTML.png)
 
-一组程序代码将 `build_list_of_unique_employees` 定义为 `employee_id` 和 `employee_name`，将 `build_list_of_unique_courses` 定义为 `course_id` 和 `course_name`，并打印课程总数。
+一组程序代码将`build_list_of_unique_employees`定义为`employee_id`和`employee_name`，将`build_list_of_unique_courses`定义为`course_id`和`course_name`，并打印课程总数。
 
 ![](img/606044_1_En_9_Figaabi_HTML.png)
 
@@ -2726,25 +2553,27 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 一组程序代码定义了如何将数据划分为训练集、验证集和测试集。
 
-我们需要定义一个 `torch` 数据集和 `dataloader`，以便加载数据用于训练和评估。
+我们需要定义一个`torch`数据集和`dataloader`，以便加载数据用于训练和评估。
 
 ![](img/606044_1_En_9_Figaabk_HTML.png)
 
-一组程序代码定义了如何定义 `torch` 数据集和数据加载器，以便使用 `test_dataset`、`batch_size` 和 `shuffle` 加载数据用于训练和评估。
+一组程序代码定义了如何定义`torch`数据集和数据加载器，以便使用`test_dataset`、`batch_size`和`shuffle`加载数据用于训练和评估。
 
 词嵌入是一种常见的语言建模和特征学习技术，常应用于深度学习，尤其是在自然语言处理领域。词嵌入将文本转换为数值，并使用向量表示词与词之间的联系。在数据集上训练后，它能捕捉到不同词汇之间的关系，共现的词会获得更高的相似度分数。
+
+
 
 在这个用例中，我们将使用员工 ID 和课程 ID 来构建嵌入，而不是使用词。每个员工 ID 和课程 ID 将由其自身的嵌入表示。对于每个数据点，我们将在将其输入网络之前，将课程 ID 嵌入与员工 ID 嵌入进行拼接。
 
 ![](img/606044_1_En_9_Figaabl_HTML.png)
 
-一组程序代码定义了如何使用 `torch` 模块，在将 `course_id` 与 `employee_id` 拼接并嵌入后，再将其输入网络。
+一组程序代码定义了如何使用`torch`模块，在将`course_id`与`employee_id`拼接并嵌入后，再将其输入网络。
 
 现在我们已经设置了模型和数据集，让我们定义损失函数和优化器，并开始训练模型。
 
 ![](img/606044_1_En_9_Figaabm_HTML.png)
 
-一组程序代码定义了如何设置模型和数据集，定义损失函数和优化器，并进行训练。它打印出 `Epoch`、训练损失和验证损失。
+一组程序代码定义了如何设置模型和数据集，定义损失函数和优化器，并进行训练。它打印出`Epoch`、训练损失和验证损失。
 
 ![](img/606044_1_En_9_Figaabn_HTML.png)
 
@@ -2754,7 +2583,7 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaabo_HTML.png)
 
-一组程序代码定义了如何在 `torch` 模块中评估测试数据集，并打印平均 `MSE`。
+一组程序代码定义了如何在`torch`模块中评估测试数据集，并打印平均`MSE`。
 
 ![](img/606044_1_En_9_Figaabp_HTML.png)
 
@@ -2762,15 +2591,15 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 我们的模型能够很好地预测测试集，评分平均误差为 0.57。
 
-为了预测特定课程的评分，我们需要将员工 ID 和课程 ID 都输入模型。我们将以员工 Harriot Laflin 为例，通过预测他未参加的所有课程来演示这一点。收集所有评分预测后，我们可以使用 `argsort` 获取索引并按降序排序。这将使我们能够为他提取评分最高的五门课程。
+为了预测特定课程的评分，我们需要将员工 ID 和课程 ID 都输入模型。我们将以员工 Harriot Laflin 为例，通过预测他未参加的所有课程来演示这一点。收集所有评分预测后，我们可以使用`argsort`获取索引并按降序排序。这将使我们能够为他提取评分最高的五门课程。
 
 ![](img/606044_1_En_9_Figaabq_HTML.png)
 
-一段程序代码获取员工姓名对应的 `employee_id`，找出该员工已参加和未参加的课程，创建一个列表，其中 `employee_id` 重复的次数与新课程的数量相同，预测新课程的评分，并推荐排名前 5 的课程。
+一段程序代码获取员工姓名对应的`employee_id`，找出该员工已参加和未参加的课程，创建一个列表，其中`employee_id`重复的次数与新课程的数量相同，预测新课程的评分，并推荐排名前 5 的课程。
 
 ![](img/606044_1_En_9_Figaabr_HTML.png)
 
-一段程序代码通过列出评分、`course_id` 和 `course_name`，读取了程序的输出。
+一段程序代码通过列出评分、`course_id`和`course_name`，读取了程序的输出。
 
 如您所见，我们的模型为 Harriot Laflin 推荐了分析推理、移动开发、人员管理、音频制作和 IT 架构这五门课程。
 
@@ -2780,23 +2609,23 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 在这个例子中，我们将使用来自以下链接的数据集 [4]：
 
-[`​www.​kaggle.​com/​datasets/​pavansubhasht/​ibm-hr-analytics-attrition-dataset`](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
+[`www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset`](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
 
-该数据集包含从公司内部不同员工收集的各种调查结果和个人信息。已离职的员工将在 `attrition` 列下标记为“Yes”。我们将使用这些历史信息来训练一个模型，以预测特定员工离开公司的可能性。
+该数据集包含从公司内部不同员工收集的各种调查结果和个人信息。已离职的员工将在`attrition`列下标记为“Yes”。我们将使用这些历史信息来训练一个模型，以预测特定员工离开公司的可能性。
 
 ![](img/606044_1_En_9_Figaabs_HTML.png)
 
-一组程序代码导入了 `pd`、`np`、`sns`、`train_test_split`、`XGBClassifier`、`LabelEncoder`、`roc_auc_score`、`StratifiedKFold`、`accuracy_score`、`confusion_matrix`、`balanced_accuracy_score` 和 `plt`。
+一组程序代码导入了`pd`、`np`、`sns`、`train_test_split`、`XGBClassifier`、`LabelEncoder`、`roc_auc_score`、`StratifiedKFold`、`accuracy_score`、`confusion_matrix`、`balanced_accuracy_score`和`plt`。
 
 让我们看看数据。
 
 ![](img/606044_1_En_9_Figaabt_HTML.png)
 
-一组程序代码通过读取 `HR_Employee_Attrition.csv` 文件获取员工流失数据。
+一组程序代码通过读取`HR_Employee_Attrition.csv`文件获取员工流失数据。
 
 ![](img/606044_1_En_9_Figaabu_HTML.png)
 
-一段程序代码通过列出 `age`、`attrition`、`business_travel`、`daily_rate`、`department`、`distance_from_home`、`education`、`education_field`、`employee_count`、`employee_number`、`relationship_satisfaction`、`standard_hours`、`stock_option_level`、`working_years` 和 `experience`，读取了程序的输出。
+一段程序代码通过列出`age`、`attrition`、`business_travel`、`daily_rate`、`department`、`distance_from_home`、`education`、`education_field`、`employee_count`、`employee_number`、`relationship_satisfaction`、`standard_hours`、`stock_option_level`、`working_years`和`experience`，读取了程序的输出。
 
 ![](img/606044_1_En_9_Figaabv_HTML.png)
 
@@ -2804,17 +2633,13 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 ![](img/606044_1_En_9_Figaabw_HTML.png)
 
-一段程序代码通过读取数据框和范围索引（从 0 到 1469 的 1470 个条目），读取了程序的输出。它列出了 35 列数据。列出了序号、列名、非空计数和 `dtype`。
+一段程序代码通过读取数据框和范围索引（从 0 到 1469 的 1470 个条目），读取了程序的输出。它列出了 35 列数据。列出了序号、列名、非空计数和`dtype`。
 
 我们总共收集了 34 个特征和 1 个“Attrition”真实值列。以下是所收集的分类特征中每个数字代表的含义说明。
 
 | 变量 | 键值 |
 | --- | --- |
-
-
-
 | 教育程度 | 1 = ‘低于大学’, 2 = ‘大学’, 3 = ‘学士’, 4 = ‘硕士’, 5 = ‘博士’ |
-| --- | --- |
 | 环境满意度 | 1 = ‘低’, 2 = ‘中’, 3 = ‘高’, 4 = ‘非常高’ |
 | 工作投入度 | 1 = ‘低’, 2 = ‘中’, 3 = ‘高’, 4 = ‘非常高’ |
 | 工作满意度 | 1 = ‘低’, 2 = ‘中’, 3 = ‘高’, 4 = ‘非常高’ |
@@ -2928,8 +2753,6 @@ Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
 1.  1.
 
-
-
 # 10. 人工智能在销售中的应用
 
 Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡，新加坡 Teik Toe Teoh 电子邮件：ttteoh@ntu.edu.sg
@@ -2950,12 +2773,15 @@ Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡�
 销售代表通常负责：
 
 1.  **转化潜在客户**
+
     任何公司销售团队的基本目标都是通过创造更多收入来提高公司利润。一个成功的销售团队将能够实现高转化率并提升公司利润。
 
 2.  **通过建立关系来发展业务**
+
     当绝大多数客户对他们所接受的服务感到满意时，关于你公司的消息就会迅速传播开来。如果新客户能够轻松获得现有客户的高度推荐，他们就更容易转化为付费客户。一个有效的销售团队通过与客户建立积极、持久的关系，为未来的扩张奠定基础。
 
 3.  **留住现有客户**
+
     获取新客户的成本远远高于留住老客户的成本。这就是为什么销售和客户团队在交易后跟进客户以确保他们满意如此重要。
 
 ### 10.1.1 销售周期
@@ -2975,22 +2801,27 @@ Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡�
     你可能希望在名单中包含潜在客户的公司、职位和其他信息，并按行业或其他因素进行分类。
 
 2.  **建立联系**
+
     接触潜在客户是下一步。有很多方法可以做到这一点——通过电子邮件、电话、面对面会议等。这些方法很有用，但前提是潜在客户在接触后能够立即看到你产品的价值。首先建立联系，说服他们相信你能够提供的价值，并安排与他们进行正式会议。
 
 3.  **筛选潜在客户**
+
     这个阶段发生在与潜在客户初次会面之后。并非所有你添加到潜在客户名单中的人都适合，合适的潜在客户也被称为合格潜在客户。这就是为什么你需要一个强有力的计划来筛选你的潜在客户。通过只联系那些对购买你的产品或服务表现出兴趣的销售合格潜在客户，你可以节省大量的时间和精力。
 
     通过提问来更好地了解潜在客户的需求，并在初次会面中识别你可能能够提供帮助的领域。他们的预期时间表和预算是需要考虑的两个重要信息。这将有助于你评估与他们合作是否有益。
 
 4.  **培育潜在客户**
+
     一旦潜在客户成功通过筛选，下一步就是开始培育他们。首先确定哪些潜在客户最有可能转化，并开始向他们提供有关你产品的针对性信息。这可以通过电子邮件或社交媒体渠道轻松完成。
 
     然而，培育潜在客户不仅仅是向潜在客户提供与品牌相关的信息。这个过程将涉及说服潜在客户，让他们相信他们需要类似你公司提供的产品或服务。
 
 5.  **提出报价**
+
     向潜在客户提出报价是销售周期中关键的下一步。这意味着销售人员需要说服客户相信你的产品或服务是他们最好的选择。这个阶段不仅需要最多的工作量，而且如果执行得当，还提供了转化的可能性。
 
 6.  **处理异议**
+
     当收到报价时，绝大多数潜在客户要么直接拒绝，要么向销售人员提出大量问题。因此，销售团队必须快速有效地回应，以解决他们的问题和疑虑。
 
     可能会出现的一些常见问题包括“为什么价格这么高？”或“你们与竞争对手有何不同/你们的独特销售主张（USP）是什么？”。你必须准备好自信而冷静地回答他们的问题。
@@ -3021,15 +2852,15 @@ Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡�
 
 AI 改变销售的方式：
 
-1.  潜在客户评分
-2.  价格优化
-3.  绩效管理
-4.  追加销售和交叉销售
-5.  预测
-6.  客户改进
-7.  实践改进
-8.  更轻松的优先级排序
-9.  销售额增长
+1. 潜在客户评分
+2. 价格优化
+3. 绩效管理
+4. 追加销售和交叉销售
+5. 预测
+6. 客户改进
+7. 实践改进
+8. 更轻松的优先级排序
+9. 销售额增长
 10. 成本和时间降低
 11. 人性化接触增加
 
@@ -3059,30 +2890,30 @@ AI 改变销售的方式：
 
 制定一个适合你公司的潜在客户评分策略需要前期的一些努力，但结果是你的市场营销和销售团队能够：
 
-1.  就哪些潜在客户最有价值达成一致。
-2.  专注于最有可能带来利润的潜在客户。
+1. 就哪些潜在客户最有价值达成一致。
+2. 专注于最有可能带来利润的潜在客户。
 
 在这个数据集中，一家教育公司 `XEducation` 销售在线课程。在这个例子中，我们将创建一个潜在客户评分系统，以帮助识别和选择最有可能转化为付费客户的有前途的潜在客户。这将通过为每个潜在客户分配潜在客户分数来实现，使得高潜在客户分数的客户有更高的转化机会。
 
 数据集可以从 [2] 获取：
 
-[`​www.​kaggle.​com/​datasets/​ashydv/​leads-dataset`](https://www.kaggle.com/datasets/ashydv/leads-dataset)
+[`www.kaggle.com/datasets/ashydv/leads-dataset`](https://www.kaggle.com/datasets/ashydv/leads-dataset)
 
 ![](img/606044_1_En_10_Figaaa_HTML.png)
 
 一段代码导入 `Pandas` 为 `pd`，`Numpy` 为 `np`。然后读取如下。潜在客户赋值操作符 `pd.read_csv('sales_marketing/leads.csv')`，`leads.head()`。
 
-让我们查看数据集中的列
+让我们查看数据集中的列：
 
 ![](img/606044_1_En_10_Figaab_HTML.png)
 
-一个输出列出了以下等列。`Prospect ID`、`Lead Number`、`Lead Origin`、`Lead Source`、`Converted`、`TotalVisits`、`Total Time Spent on Website`、`Page Views Per Visit`、`Get updates on DM content`、`Lead Profile`、`City`、`Asymmet Activity Index` 和 `Score`，以及 `Asymmet Profile Index` 和 `Score`。
+一个输出列出了以下等列：`Prospect ID`、`Lead Number`、`Lead Origin`、`Lead Source`、`Converted`、`TotalVisits`、`Total Time Spent on Website`、`Page Views Per Visit`、`Get updates on DM content`、`Lead Profile`、`City`、`Asymmet Activity Index` 和 `Score`，以及 `Asymmet Profile Index` 和 `Score`。
 
 现在我们需要删除：
 
-1.  不相关的列，因为它们不提供有用信息。
-2.  包含过多不完整信息的列，为了简化，而不是去弄清楚如何填充缺失值。
-3.  删除 99%的答案都是单一选项的列，因为这无助于区分潜在客户。
+1. 不相关的列，因为它们不提供有用信息。
+2. 包含过多不完整信息的列，为了简化，而不是去弄清楚如何填充缺失值。
+3. 删除 99% 的答案都是单一选项的列，因为这无助于区分潜在客户。
 
 ![](img/606044_1_En_10_Figaac_HTML.png)
 
@@ -3098,15 +2929,17 @@ AI 改变销售的方式：
 
 一个输出表格列出了列、非空计数和 `dtype`。它在列下有 14 个条目，其中一些是 `Lead Origin`、`Lead Source`、`Last Activity`、`Specialization`、`Lead Profile` 等。
 
-
-
 对于剩余的每一列，让我们删除空行。
 
 ![](img/606044_1_En_10_Figaaf_HTML.png)
 
 一个文本框显示 `cols = leads.columns`。对于 `cols` 中的 `i`：
-`leads = leads[~pd.isnull(leads[i])]`
-`print(len(leads))`
+
+```
+leads = leads[~pd.isnull(leads[i])]
+print(len(leads))
+```
+
 6372
 
 我们现在还有 6000 ![$$+$$](img/606044_1_En_10_Chapter_TeX_IEq1.png) 行数据可供处理。让我们将所有包含 "Select" 的值替换为 "others"。
@@ -3114,7 +2947,10 @@ AI 改变销售的方式：
 ![](img/606044_1_En_10_Figaag_HTML.png)
 
 一行代码如下：
-`leads = leads.replace('select', 'others')`
+
+```
+leads = leads.replace('select', 'others')
+```
 
 我们需要为非数值型的列创建独热编码分类变量。
 
@@ -3132,7 +2968,7 @@ AI 改变销售的方式：
 
 持续的数据输出包含列标题，例如最后访问的网站显著活动页面、最后发送的显著活动短信、最后无法联系的显著活动，以及最后五个显著活动取消订阅，行号从 0 到 4。
 
-现在我们的数据已经全部清理完毕，可以将数据集拆分为训练数据和测试数据。我们将从特征中删除目标变量 "Converted"，它代表成功转化的潜在客户。我们将用它作为标签。
+现在我们的数据已经全部清理完毕，可以将数据集拆分为训练数据和测试数据。我们将从特征中删除目标变量 `Converted`，它代表成功转化的潜在客户。我们将用它作为标签。
 
 ![](img/606044_1_En_10_Figaak_HTML.png)
 
@@ -3166,34 +3002,31 @@ AI 改变销售的方式：
 
 好处包括：
 
-1.  **通过即时响应改善客户参与度并减少客户流失**
+1. **通过即时响应改善客户参与度并减少客户流失**
 
-    研究表明，如果你在最初的五分钟内快速响应，潜在客户更有可能转化为客户 [5]。聊天机器人支持全天候即时对话，因此允许人们随时随地与企业互动。这使企业能够与潜在客户互动，并增加将他们转化为付费客户的机会。
+   研究表明，如果你在最初的五分钟内快速响应，潜在客户更有可能转化为客户 [5]。聊天机器人支持全天候即时对话，因此允许人们随时随地与企业互动。这使企业能够与潜在客户互动，并增加将他们转化为付费客户的机会。
 
-    对话式商务也通过即时通讯应用兴起，聊天机器人可以通过 WhatsApp、Telegram 和 Facebook Messenger 等平台帮助企业推动业务和销售。
+   对话式商务也通过即时通讯应用兴起，聊天机器人可以通过 WhatsApp、Telegram 和 Facebook Messenger 等平台帮助企业推动业务和销售。
 
-2.  **以客户为中心的对话**
+2. **以客户为中心的对话**
 
-    个性化是聊天机器人的一个关键特性，因为它们可以分析客户数据、对话和行为，以有效地回应、推荐或引导他们进行购买。这有助于提高客户满意度并增加销售效率。
+   个性化是聊天机器人的一个关键特性，因为它们可以分析客户数据、对话和行为，以有效地回应、推荐或引导他们进行购买。这有助于提高客户满意度并增加销售效率。
 
-    例如，聊天机器人能够重新定位那些在购买过程中途放弃的潜在客户，从而在无需人工干预的情况下创造新的机会 [1]。机器人会重新与这些客户互动，回答他们的问题，并通过提供限时独家优惠和折扣来说服他们完成购买。这有可能将客户参与度提高 15%，并将销售速度加快 15-20%。
+   例如，聊天机器人能够重新定位那些在购买过程中途放弃的潜在客户，从而在无需人工干预的情况下创造新的机会 [1]。机器人会重新与这些客户互动，回答他们的问题，并通过提供限时独家优惠和折扣来说服他们完成购买。这有可能将客户参与度提高 15%，并将销售速度加快 15-20%。
 
-3.  **让销售团队更好地专注于销售**
+3. **让销售团队更好地专注于销售**
 
-    销售团队能够更好地专注于销售任务，而不是可以由聊天机器人处理的行政职责。这有助于提高企业的转化率，因为销售团队能够与潜在客户进行更高质量的互动，并接触更多的潜在客户。此外，对话指导可以帮助向销售代表推荐想法和信息，以帮助他们针对客户进行调整并改进销售话术。
+   销售团队能够更好地专注于销售任务，而不是可以由聊天机器人处理的行政职责。这有助于提高企业的转化率，因为销售团队能够与潜在客户进行更高质量的互动，并接触更多的潜在客户。此外，对话指导可以帮助向销售代表推荐想法和信息，以帮助他们针对客户进行调整并改进销售话术。
 
-    销售后，客户服务也可以通过聊天机器人发送跟进消息和收集反馈来提供帮助。这将帮助销售团队提高客户满意度。
+   销售后，客户服务也可以通过聊天机器人发送跟进消息和收集反馈来提供帮助。这将帮助销售团队提高客户满意度。
 
 在这里，我们将演示如何使用 SnatchBot 平台开发一个简单的 Telegram 聊天机器人。
 
-首先，请访问 [`​snatchbot.​me/​`](https://snatchbot.me/) 并注册一个免费账户。
+首先，请访问 [`snatchbot.me/`](https://snatchbot.me/) 并注册一个免费账户。
 
-完成后，登录你的账户，你应该会被引导到你的仪表板，左侧有一个导航侧边栏。如图 10.2 所示，点击侧边栏上的 "My Bots" 来管理你的聊天机器人。
+完成后，登录你的账户，你应该会被引导到你的仪表板，左侧有一个导航侧边栏。如图 10.2 所示，点击侧边栏上的 `My Bots` 来管理你的聊天机器人。
 
 ![](img/606044_1_En_10_Fig2_HTML.png)
-
-
-
 
 这是 Snatch Bot 窗口的截图。左侧面板选中了仪表板。右侧面板的仪表板显示，在过去 7 天内共交换了 214 条消息。一个箭头突出了左侧面板中的“我的机器人”选项。
 
@@ -3249,7 +3082,7 @@ AI 改变销售的方式：
 
 ![](img/606044_1_En_10_Fig7_HTML.png)
 
-裁剪后的“添加新交互”列表截图，列出了 12 个交互和 5 个插件。从交互中选择了“机器人陈述”。交互名称输入为“welcome”。
+裁剪后的“添加新交互”列表截图，列出了 12 个交互和 5 个插件。从交互中选择了“机器人陈述”。交互名称输入为 `welcome`。
 
 图 10.7
 
@@ -3311,31 +3144,26 @@ AI 改变销售的方式：
 
 现在让我们将其部署到 Telegram 上。
 
-下载 Telegram。
-
-创建一个账户。
-
-访问 Telegram 网页版：[`​web.​telegram.​org/​`](https://web.telegram.org/)
-
-在图 10.12 所示的搜索栏中输入 `BotFather`。
+- 下载 Telegram。
+- 创建一个账户。
+- 访问 Telegram 网页版：[`web.telegram.org/`](https://web.telegram.org/)
+- 在图 10.12 所示的搜索栏中输入 `BotFather`。
 
 ![](img/606044_1_En_10_Fig12_HTML.png)
 
-裁剪后的 Telegram 信使列表截图，显示从名为“Lightening Risk Update”的账户收到了 27 条消息。
 
-图 10.12
 
-Telegram 搜索栏
+# 裁剪后的 Telegram 信使列表截图
+
+显示从名为“Lightening Risk Update”的账户收到了 27 条消息。
+
+**图 10.12** Telegram 搜索栏
 
 点击开始按钮，现在您将看到图 10.13 中的提示。
 
-![](img/606044_1_En_10_Fig13_HTML.png)
+![聊天截图显示名为“Bot Father”的机器人列出了所有提示，如新机器人、我的机器人和我的游戏，以及编辑机器人和机器人设置的提示，这是在通过输入 start 激活它并自我介绍后显示的。](img/606044_1_En_10_Fig13_HTML.png)
 
-聊天截图显示名为“Bot Father”的机器人列出了所有提示，如新机器人、我的机器人和我的游戏，以及编辑机器人和机器人设置的提示，这是在通过输入 start 激活它并自我介绍后显示的。
-
-图 10.13
-
-创建新机器人
+**图 10.13** 创建新机器人
 
 输入 `/new bot`。
 
@@ -3345,13 +3173,9 @@ Telegram 搜索栏
 
 复制图 10.14 中显示的令牌。
 
-![](img/606044_1_En_10_Fig14_HTML.png)
+![与名为“Bot Father”的机器人的聊天截图，显示用户提示创建新机器人，Bot Father 协助他获取名称和令牌，以访问用户创建的新机器人的 HTTP API 密钥。](img/606044_1_En_10_Fig14_HTML.png)
 
-与名为“Bot Father”的机器人的聊天截图，显示用户提示创建新机器人，Bot Father 协助他获取名称和令牌，以访问用户创建的新机器人的 HTTP API 密钥。
-
-图 10.14
-
-HTTP API 密钥
+**图 10.14** HTTP API 密钥
 
 返回到 SnatchBot 网页。
 
@@ -3359,55 +3183,34 @@ HTTP API 密钥
 
 如图 10.15 所示，点击 Telegram。
 
-![](img/606044_1_En_10_Fig15_HTML.png)
+![这是 Snatch Bot 窗口的截图，左侧面板选中了频道选项。右侧面板的演示机器人列出了以下应用程序。Facebook、Slack、其他 API、电子邮件、Skype、Webchat、Twilio、Line、Viber 和 Telegram。列表中 Webchat 已启用。](img/606044_1_En_10_Fig15_HTML.png)
 
-这是 Snatch Bot 窗口的截图，左侧面板选中了频道选项。右侧面板的演示机器人列出了以下应用程序。Facebook、Slack、其他 API、电子邮件、Skype、Webchat、Twilio、Line、Viber 和 Telegram。列表中 Webchat 已启用。
-
-图 10.15
-
-设置 Telegram 机器人
+**图 10.15** 设置 Telegram 机器人
 
 向下滚动，点击步骤 3。
 
 如图 10.16 所示，将 Telegram API 令牌粘贴到文本框中，然后点击“部署”。
 
-![](img/606044_1_En_10_Fig16_HTML.png)
+![裁剪后的截图显示了步骤 3，列出了 3 个要点：开始聊天、使用命令，以及在机器人成功创建后将令牌复制粘贴到下方的输入字段中。输入字段显示为“Telegram API Token”。](img/606044_1_En_10_Fig16_HTML.png)
 
-裁剪后的截图显示了步骤 3，列出了 3 个要点：开始聊天、使用命令，以及在机器人成功创建后将令牌复制粘贴到下方的输入字段中。输入字段显示为“Telegram API Token”。
-
-图 10.16
-
-填写 HTTP API 密钥
+**图 10.16** 填写 HTTP API 密钥
 
 现在您的机器人已在 Telegram 上实时运行！
 
 在此示例中，我们展示了如何通过 SnatchBot 平台创建一个简单的聊天机器人。聊天机器人还可以做更多的事情。
 
-1.  1.
-
-
-
-
-
-通过运用自然语言处理技术，可以实现更复杂的对话并获得更深刻的洞察。
-
-当需要更多协助时，可以将人工客服引导至聊天机器人中。
-
-收集并验证个人详细信息，例如电子邮件、电话号码、地址和身份证号码。
-
-安排和协调交货日期、会议及其他预约。
-
-将用户重定向到合适的网站。
-
-通过搜索引擎引导用户获取答案。
-
-执行不同语言之间的翻译。
-
-使用支付网关进行商品销售并收取付款。
+1. 通过运用自然语言处理技术，可以实现更复杂的对话并获得更深刻的洞察。
+2. 当需要更多协助时，可以将人工客服引导至聊天机器人中。
+3. 收集并验证个人详细信息，例如电子邮件、电话号码、地址和身份证号码。
+4. 安排和协调交货日期、会议及其他预约。
+5. 将用户重定向到合适的网站。
+6. 通过搜索引擎引导用户获取答案。
+7. 执行不同语言之间的翻译。
+8. 使用支付网关进行商品销售并收取付款。
 
 善用 AI 聊天机器人能极大地帮助企业提升销售额并缩短销售周期。
 
-### 10.3.3 产品推荐系统
+## 10.3.3 产品推荐系统
 
 推荐系统是一种软件，它分析通过在线互动从客户那里收集的广泛数据。然后，它能基于这些海量数据智能地分析每个用户的使用模式，并提供最可能吸引他们的商品、优惠和特价信息。
 
@@ -3417,23 +3220,23 @@ HTTP API 密钥
 
 推荐系统通常主要有两种类型 [7]：
 
-1.  **基于内容的过滤**
+### 基于内容的过滤
 
-    这是创建最快的推荐系统。对于单个用户，系统可以开始研究其活动并生成定制化推荐。它基于客户的浏览活动提供个性化推荐。
+这是创建最快的推荐系统。对于单个用户，系统可以开始研究其活动并生成定制化推荐。它基于客户的浏览活动提供个性化推荐。
 
-    最著名的例子是 Netflix 和 Spotify，它们建立在个性化算法之上，评估每位访客的内容消费情况，从而推荐符合其偏好的电影、电视节目和音乐。
+最著名的例子是 Netflix 和 Spotify，它们建立在个性化算法之上，评估每位访客的内容消费情况，从而推荐符合其偏好的电影、电视节目和音乐。
 
-    基于内容的建议分析客户之前的访问和购买记录，以确定哪些产品最符合他们明显的偏好。
+基于内容的建议分析客户之前的访问和购买记录，以确定哪些产品最符合他们明显的偏好。
 
-    这种系统的缺点是需要大量持续的数据输入，并且如果商店流量很大，必须评估海量数据。这需要数小时的分析，并且每当新买家访问或产品目录更新时，都需要重复和修订预测。
+这种系统的缺点是需要大量持续的数据输入，并且如果商店流量很大，必须评估海量数据。这需要数小时的分析，并且每当新买家访问或产品目录更新时，都需要重复和修订预测。
 
-    此外，为了使此类推荐系统成功并使消费者受益，产品内容必须组织良好且分类清晰。只有这样，系统才能返回最相关的建议。
+此外，为了使此类推荐系统成功并使消费者受益，产品内容必须组织良好且分类清晰。只有这样，系统才能返回最相关的建议。
 
-2.  **协同过滤**
+### 协同过滤
 
-    通过向访客提供具有相似特征的用户给予高评价的产品或物品的建议来生成推荐。该系统不是基于每个用户的偏好生成个性化推荐，而是充当相似客户之间的桥梁。与基于内容的过滤不同，协同过滤不需要对物品进行分类。然而，它确实需要来自不同用户的大量交易数据。
+通过向访客提供具有相似特征的用户给予高评价的产品或物品的建议来生成推荐。该系统不是基于每个用户的偏好生成个性化推荐，而是充当相似客户之间的桥梁。与基于内容的过滤不同，协同过滤不需要对物品进行分类。然而，它确实需要来自不同用户的大量交易数据。
 
-    亚马逊普及了这种方法，你会在“其他客户也购买了”部分识别出它。
+亚马逊普及了这种方法，你会在“其他客户也购买了”部分识别出它。
 
 推荐系统——无论是使用基于内容、基于物品还是基于用户的过滤方法——都有一个共同的要求：其底层算法需要大量信息才能生成相关的产品推荐。当产品是新的且购买的客户很少时，推荐系统可用的信息量可能太低，无法计算相关性，因此这些产品可能不会出现在推荐中。这就是所谓的“冷启动”。产品需要一段时间来预热并生成足够的数据，以使推荐系统能够产生相关结果。
 
@@ -3441,50 +3244,33 @@ HTTP API 密钥
 
 在这个例子中，我们将使用在线零售数据集创建一个基于协同过滤的推荐系统。该数据集可以从以下地址获取：
 
-[`​archive.​ics.​uci.​edu/​ml/​machine-learning-databases/​00352/​Online Retail.​xlsx`](https://archive.ics.uci.edu/ml/machine-learning-databases/00352/Online%20Retail.xlsx)
+[`archive.ics.uci.edu/ml/machine-learning-databases/00352/Online Retail.xlsx`](https://archive.ics.uci.edu/ml/machine-learning-databases/00352/Online%20Retail.xlsx)
 
-![](img/606044_1_En_10_Figaan_HTML.png)
-
-一行代码读取 `import pandas as pd`。
+![一行代码读取 `import pandas as pd`。](img/606044_1_En_10_Figaan_HTML.png)
 
 首先，让我们读取数据并快速查看一下。
 
-![](img/606044_1_En_10_Figaao_HTML.png)
-
-代码读取为 `df = pd.read_excel("sales_marketing/online retail.xlsx")` `df.head()`。输出表格列出了发票号码、库存代码、描述、数量、发票日期、单价、客户 ID 和国家。
+![代码读取为 `df = pd.read_excel("sales_marketing/online retail.xlsx")` `df.head()`。输出表格列出了发票号码、库存代码、描述、数量、发票日期、单价、客户 ID 和国家。](img/606044_1_En_10_Figaao_HTML.png)
 
 我们只对 `InvoiceNo`、`StockCode`、`Description` 和 `Quantity` 感兴趣，所以让我们将其筛选出来。
 
-![](img/606044_1_En_10_Figaap_HTML.png)
-
-代码如下所示。`df_baskets = [['InvoiceNo', 'StockCode', 'Description', 'Quantity']]` `df_baskets.head()`。
+![代码如下所示。`df_baskets = [['InvoiceNo', 'StockCode', 'Description', 'Quantity']]` `df_baskets.head()`。](img/606044_1_En_10_Figaap_HTML.png)
 
 现在，我们将使用 pandas 的数据透视表将数据集转换为稀疏矩阵，列出每笔交易中购买的物品。
 
-![](img/606044_1_En_10_Figaaq_HTML.png)
+![输出列出了以下列，以及错误编码的列。描述、紫色植绒晚宴蜡烛、50 年代圣诞礼品袋（大号）、洋娃娃烧杯、我爱伦敦迷你背包和双肩包、9 抽屉办公整理盒、椭圆形镶钻壁镜、红色斑点礼品袋（大号）以及我爱伦敦茶巾套装。](img/606044_1_En_10_Figaaq_HTML.png)
 
-输出列出了以下列，以及错误编码的列。描述、紫色植绒晚宴蜡烛、50 年代圣诞礼品袋（大号）、洋娃娃烧杯、我爱伦敦迷你背包和双肩包、9 抽屉办公整理盒、椭圆形镶钻壁镜、红色斑点礼品袋（大号）以及我爱伦敦茶巾套装。
+![一段代码通过将数据集拆分为训练集和测试集，为训练机器学习模型做准备。`X_train` 和 `X_test` 分别是训练和测试的特征矩阵。`y_train` 和 `y_test` 分别是训练和测试的目标变量。](img/606044_1_En_10_Figaar_HTML.png)
 
-![](img/606044_1_En_10_Figaar_HTML.png)
-
-一段代码通过将数据集拆分为训练集和测试集，为训练机器学习模型做准备。`X_train` 和 `X_test` 分别是训练和测试的特征矩阵。`y_train` 和 `y_test` 分别是训练和测试的目标变量。
-
-### 10.3.4 通过成对相关购买进行推荐
+## 10.3.4 通过成对相关购买进行推荐
 
 推荐经常一起购买的产品的一个简单方法是使用相关性来识别在同一交易中经常一起购买的物品。当两个物品经常一起购买时，相关性分数会很高。另一方面，如果它们不经常一起购买，相关性分数就会很低。在这个例子中，我们可以进一步筛选结果，要求最小相关性为 0.3，以过滤掉弱相关性。
 
-![](img/606044_1_En_10_Figaas_HTML.png)
-
-代码读取为 `def get_recommendations(df, item, threshold=0.3):`。它有助于生成一组产品推荐和一个包含产品推荐的已购物品矩阵。
+![代码读取为 `def get_recommendations(df, item, threshold=0.3):`。它有助于生成一组产品推荐和一个包含产品推荐的已购物品矩阵。](img/606044_1_En_10_Figaas_HTML.png)
 
 通过查询 `WHITE HANGING HEART T-LIGHT HOLDER`，我们可以看到 `GIN + TONIC DIET METAL SIGN` 和 `FAIRY CAKE FLANNEL ASSORTED COLOUR` 具有 0.8 的高相关性分数，将是一个很好的推荐。
 
-![](img/606044_1_En_10_Figaat_HTML.png)
-
-
-
-
-一个输出显示了描述及其相关性，包含 8 行及对应的数值。
+![一个输出显示了描述及其相关性，包含 8 行及对应的数值。](img/606044_1_En_10_Figaat_HTML.png)
 
 然而，以这种方式使用相关性只能告诉我们两个项目之间的关系。为了在成对购买项目时找到第三个推荐，我们需要将项目集分组，这将产生许多配对。另一种识别显著推荐的方法是关联规则挖掘。
 
@@ -3496,73 +3282,57 @@ HTTP API 密钥
 
 ## 关联规则
 
-*   形式：`X => Y`。
-
-*   `X` 与 `Y` 相关联。
-
-*   `X` 是“前件”项目集，`Y` 是“后件”项目集。
-
-*   `X` 或 `Y` 中可能包含多个项目。
+- 形式：`X => Y`。
+- `X` 与 `Y` 相关联。
+- `X` 是“前件”项目集，`Y` 是“后件”项目集。
+- `X` 或 `Y` 中可能包含多个项目。
 
 为了从这个小型业务场景的多个可能规则中选出有趣的规则，我们将使用以下度量：
 
-*   支持度
+### 支持度
 
-    支持度表示项目在数据集中出现的频率。例如，一个产品在商店中的受欢迎程度。
+支持度表示项目在数据集中出现的频率。例如，一个产品在商店中的受欢迎程度。
 
-![](img/606044_1_En_10_Figaau_HTML.png)
+![一个文本框写道，组合 A 和 B 的支持度将是，- P 左括号 A B 右括号 或 P 左括号 a 右括号 表示单个 A。](img/606044_1_En_10_Figaau_HTML.png)
 
-一个文本框写道，组合 A 和 B 的支持度将是，- P 左括号 A B 右括号 或 P 左括号 a 右括号 表示单个 A。
+### 置信度
 
-*   置信度
+置信度表示规则被发现为真的频率。它表示规则的可靠性。例如，某人在购买牙刷时购买牙膏的可能性有多大。
 
-    置信度表示规则被发现为真的频率。它表示规则的可靠性。例如，某人在购买牙刷时购买牙膏的可能性有多大。
+![一个文本框写道，换句话说，置信度是给定前件的后件的条件概率，- P 左括号 B 管道 A 右括号，其中 P 左括号 B 管道 A 右括号 = P 左括号 A B 正斜杠 P，左括号 A 右括号。](img/606044_1_En_10_Figaav_HTML.png)
 
-![](img/606044_1_En_10_Figaav_HTML.png)
+### 提升度
 
-一个文本框写道，换句话说，置信度是给定前件的后件的条件概率，- P 左括号 B 管道 A 右括号，其中 P 左括号 B 管道 A 右括号 = P 左括号 A B 正斜杠 P，左括号 A 右括号。
+提升度是一个度量，用于衡量如果产品在统计上独立时，它们同时出现的置信度的比率。例如，在购买一个产品时，购买另一个产品的可能性有多大，同时控制另一个产品的受欢迎程度。
 
-*   提升度
+提升度分数小于 1 表示前件和后件是彼此的替代品。这意味着前件的出现对后件的出现有负面影响。提升度分数大于 1 表示前件和后件相互依赖，前件的出现对后件的出现有积极影响。提升度分数小于 1 表示前件和后件是彼此的替代品，这意味着前件的存在对后件有负面影响，反之亦然。
 
-    提升度是一个度量，用于衡量如果产品在统计上独立时，它们同时出现的置信度的比率。例如，在购买一个产品时，购买另一个产品的可能性有多大，同时控制另一个产品的受欢迎程度。
+![一个文本框写道，考虑一个关联规则如果 A 则 B。它也有一个规则。](img/606044_1_En_10_Figaaw_HTML.png)
 
-    提升度分数小于 1 表示前件和后件是彼此的替代品。这意味着前件的出现对后件的出现有负面影响。提升度分数大于 1 表示前件和后件相互依赖，前件的出现对后件的出现有积极影响。提升度分数小于 1 表示前件和后件是彼此的替代品，这意味着前件的存在对后件有负面影响，反之亦然。
+### 确信度
 
-![](img/606044_1_En_10_Figaaw_HTML.png)
+确信度分数是一个比率，表示一个产品在依赖关系下不出现而另一个产品出现的概率与实际一个产品不出现而另一个产品出现的概率之间的比率。它衡量规则从统计独立性中隐含的强度，例如，如果（橙子）![$$\rightarrow $$](img/606044_1_En_10_Chapter_TeX_IEq3.png)（苹果）关联的确信度分数为 1.5；如果两者之间的关联完全独立，该规则将错误 1.5 倍（多 50%）。
 
-一个文本框写道，考虑一个关联规则如果 A 则 B。它也有一个规则。
+![一个文本框写道，A 到 B 的确信度分数将定义为冒号 - 左括号 1 - 支持度 左括号 b 右括号 正斜杠 左括号 1 - 置信度 左括号 A 到 B 右括号。](img/606044_1_En_10_Figaax_HTML.png)
 
-*   确信度
+使用图 10.17 中的这个小例子，我们可以计算规则的支持度、置信度和提升度。
 
-    确信度分数是一个比率，表示一个产品在依赖关系下不出现而另一个产品出现的概率与实际一个产品不出现而另一个产品出现的概率之间的比率。它衡量规则从统计独立性中隐含的强度，例如，如果（橙子）![$$\rightarrow $$](img/606044_1_En_10_Chapter_TeX_IEq3.png)（苹果）关联的确信度分数为 1.5；如果两者之间的关联完全独立，该规则将错误 1.5 倍（多 50%）。
+![一个标题为示例数据库的表格，包含交易 ID、牛奶、面包、黄油、啤酒和尿布的列。它列出了 5 个这样的交易。](img/606044_1_En_10_Fig17_HTML.png)
 
-![](img/606044_1_En_10_Figaax_HTML.png)
-
-一个文本框写道，A 到 B 的确信度分数将定义为冒号 - 左括号 1 - 支持度 左括号 b 右括号 正斜杠 左括号 1 - 置信度 左括号 A 到 B 右括号。
-
-使用图 10.17 中的这个小例子，我们可以计算规则的支持度、置信度和提升度。![](img/606044_1_En_10_Fig17_HTML.png)
-
-一个标题为示例数据库的表格，包含交易 ID、牛奶、面包、黄油、啤酒和尿布的列。它列出了 5 个这样的交易。
-
-图 10.17
-
-示例交易数据库
+**图 10.17** 示例交易数据库
 
 例如，对于规则 `{milk, bread} => Butter`，我们可以计算以下度量：
 
-*   `Support ({milk}) = 2/5 = 0.4`
-
-*   `Support ({milk, bread}) = 2/5 = 0.4`
-
-*   `Confidence ({milk, bread} => Butter)= 1/2 = 0.5`
-
-*   `Lift ({milk, bread} => Butter) = (1/2) / (2/5) = 1.25`
+- `Support ({milk}) = 2/5 = 0.4`
+- `Support ({milk, bread}) = 2/5 = 0.4`
+- `Confidence ({milk, bread} => Butter)= 1/2 = 0.5`
+- `Lift ({milk, bread} => Butter) = (1/2) / (2/5) = 1.25`
 
 我们可以从这个场景中找到多个规则。例如，在牛奶和面包的交易中，如果购买了牛奶，那么顾客也会购买面包。
 
 在下面的例子中，我们将通过分析数据来挖掘好的关联规则，以识别好的推荐。
 
-![](img/606044_1_En_10_Figaay_HTML.png)
+![img](img/606044_1_En_10_Figaay_HTML.png)
 
 ```python
 import numpy as np
@@ -3571,7 +3341,7 @@ df_associations = (df_items >= 1).astype(np.int)
 
 我们将使用 0.02 的小支持度，因为数据是稀疏的，我们的客户有许多交易和许多项目选项可供购买。设置 0.5 的置信度阈值，以便我们选择好的关联。
 
-![](img/606044_1_En_10_Figaaz_HTML.png)
+![img](img/606044_1_En_10_Figaaz_HTML.png)
 
 ```python
 from mlxtend.frequent_patterns import apriori, association_rules
@@ -3579,17 +3349,15 @@ item = apriori(df_associations, use_colnames=True, min_support=0.02)
 item.head()
 ```
 
-![](img/606044_1_En_10_Figaaaa_HTML.png)
-
-一个输出列出了以下数据：前件、支持度、后件、支持度、置信度、提升度、杠杆度和确信度。
+![一个输出列出了以下数据：前件、支持度、后件、支持度、置信度、提升度、杠杆度和确信度。](img/606044_1_En_10_Figaaaa_HTML.png)
 
 从之前的分析中，我们可以看到购买`ALARM CLOCK BAKELIKE RED`的人往往也会购买`ALARM CLOCK BAKELIKE GREEN`。因此，考虑创建闹钟的折扣组合包以鼓励更多购买可能是有意义的。
 
 此外，我们能够推荐其他类似的产品，帮助客户在相关搜索中选择更好的产品。这可以通过让他们选择更符合需求的产品来提高客户满意度。
 
-在这个例子中，我们将实现一个基于文本的搜索引擎
+在这个例子中，我们将实现一个基于文本的搜索引擎。
 
-![](img/606044_1_En_10_Figaaab_HTML.png)
+![img](img/606044_1_En_10_Figaaab_HTML.png)
 
 ```python
 import pandas as pd
@@ -3598,7 +3366,7 @@ df = pd.read_excel("Sales_marketing/online_retail.xlsx")
 
 在这个例子中，我们将搜索描述类似于“WHITE HANGING HEART T-LIGHT HOLDER”的产品。为此，我们将使用 flair 库将数据集中找到的所有描述转换为文档嵌入，并将其与“WHITE HANGING HEART T-LIGHT HOLDER”的文档嵌入进行比较。
 
-![](img/606044_1_En_10_Figaaac_HTML.png)
+![img](img/606044_1_En_10_Figaaac_HTML.png)
 
 ```python
 from flair.embeddings import WordEmbeddings
@@ -3608,73 +3376,61 @@ import torch
 
 首先，我们需要将数据集中的所有描述转换为嵌入。
 
-![](img/606044_1_En_10_Figaaad_HTML.png)
-
-
-
-一段使用基于物品的协同过滤生成产品推荐集的代码。它返回包含推荐结果的 pandas 数据框。
+![一段使用基于物品的协同过滤生成产品推荐集的代码。它返回包含推荐结果的 pandas 数据框。](img/606044_1_En_10_Figaaad_HTML.png)
 
 现在，让我们获取“WHITE HANGING HEART T-LIGHT HOLDER”的文档嵌入。我们将使用余弦相似度来识别最相似的 5 个描述。在这种情况下，我们可以看到“RED HANGING HEART T-LIGHT HOLDER”和“PINK HANGING HEART T-LIGHT HOLDER”是用户可能感兴趣的其他相关商品。
 
-![](img/606044_1_En_10_Figaaae_HTML.png)
-
-创建示例句子并使用我们的文档嵌入对其进行嵌入的代码
+![创建示例句子并使用我们的文档嵌入对其进行嵌入的代码](img/606044_1_En_10_Figaaae_HTML.png)
 
 通过潜在客户评分、推荐系统和聊天机器人等多种应用，人工智能能够帮助简化和优化销售流程，为企业带来更高的生产力和利润。
 
-**练习**
+## 练习
 
-1.  列出销售团队的不同角色和职责。
+1. 列出销售团队的不同角色和职责。
+2. 对于下面销售周期的每个阶段，解释改进每个阶段将如何影响销售流程。
+   - 潜在客户开发
+   - 建立联系
+   - 评估潜在客户
+   - 潜在客户培育
+   - 提出报价
+   - 处理异议
+   - 达成交易
+   - 交付
+3. 列出销售部门面临的三个不同挑战。
+4. 对于第 2 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
+5. 开发一个聊天机器人，帮助回答客户查询并将对话流程引导至不同的销售团队。
 
-2.  对于下面销售周期的每个阶段，解释改进每个阶段将如何影响销售流程。
+假设你在一家销售美容产品的公司工作。该公司销售针对不同年龄组和性别的护肤品、沐浴露、洗发水和化妆品。
 
-    *   潜在客户开发
+在本练习中，尝试运用你目前所学的知识，开发一个能够：
 
-    *   建立联系
-
-    *   评估潜在客户
-
-    *   潜在客户培育
-
-    *   提出报价
-
-    *   处理异议
-
-    *   达成交易
-
-    *   交付
-
-3.  列出销售部门面临的三个不同挑战。
-
-4.  对于第 2 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
-
-5.  开发一个聊天机器人，帮助回答客户查询并将对话流程引导至不同的销售团队。
-
-    假设你在一家销售美容产品的公司工作。该公司销售针对不同年龄组和性别的护肤品、沐浴露、洗发水和化妆品。
-
-    在本练习中，尝试运用你目前所学的知识，开发一个能够：
-
-    *   将潜在买家引导至相关的销售团队。
-
-    *   帮助回答潜在客户的常见问题。
-
-    *   与销售人员安排会议。
+- 将潜在买家引导至相关的销售团队。
+- 帮助回答潜在客户的常见问题。
+- 与销售人员安排会议。
 
 © 作者，经 Springer Nature Singapore Pte Ltd.独家许可，2023 年。T. T. Teoh, Y. J. Goh《商业管理中的人工智能》《机器学习：基础、方法与应用》[`doi.org/10.1007/978-981-99-4558-0_11`](https://doi.org/10.1007/978-981-99-4558-0_11)
 
 # 11. 人工智能在市场营销中的应用
 
-Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加坡(2)新加坡，新加坡 Teik Toe Teoh（通讯作者）邮箱：ttteoh@ntu.edu.sgYu Jin Goh（通讯作者）邮箱：yujin_g1995@hotmail.com
+
+
+# Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
+
+(1) 新加坡南洋理工大学，新加坡  
+(2) 新加坡，新加坡  
+
+Teik Toe Teoh（通讯作者）  
+邮箱：`ttteoh@ntu.edu.sg`  
+
+Yu Jin Goh（通讯作者）  
+邮箱：`yujin_g1995@hotmail.com`
 
 > **学习成果**
-
-> *   理解市场营销部门的角色和职责。
-
-> *   能够解释销售团队和市场营销团队在角色上的差异。
-
-> *   识别人工智能可以应用于市场营销的方式。
-
-> *   为客户细分开发人工智能解决方案，并识别品牌与哪些词汇相关联。
+>
+> - 理解市场营销部门的角色和职责。
+> - 能够解释销售团队和市场营销团队在角色上的差异。
+> - 识别人工智能可以应用于市场营销的方式。
+> - 为客户细分开发人工智能解决方案，并识别品牌与哪些词汇相关联。
 
 ## 11.1 市场营销简介
 
@@ -3682,57 +3438,58 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 市场营销部门负责培养对公司产品的兴趣，同时也负责创建和维护公司形象。市场营销团队的职责范围包括：
 
-1.  **品牌形象与认知**
+1. **品牌形象与认知**
 
-    品牌形象是客户对品牌的印象，是随着时间推移而形成的。客户对品牌的认知基于他们与品牌的体验和互动。这些互动可以通过多种方式发生，而不仅仅是通过购买或使用产品或服务。
+   品牌形象是客户对品牌的印象，是随着时间推移而形成的。客户对品牌的认知基于他们与品牌的体验和互动。这些互动可以通过多种方式发生，而不仅仅是通过购买或使用产品或服务。
 
-    当消费者进行购买时，他们也在购买与所提供的产品或服务相关的形象。因此，品牌需要具有独特性、积极正面且易于识别。品牌传播，如产品包装、广告、口碑营销和其他形式的促销，也可用于提升品牌声誉。
+   当消费者进行购买时，他们也在购买与所提供的产品或服务相关的形象。因此，品牌需要具有独特性、积极正面且易于识别。品牌传播，如产品包装、广告、口碑营销和其他形式的促销，也可用于提升品牌声誉。
 
-2.  **市场研究**
+2. **市场研究**
 
-    市场研究提供了解市场和竞争格局所需的关键信息。了解目标受众如何看待你的企业对于扩展业务至关重要。它可以提供洞察，以便更好地与他们互动，分析我们相对于竞争对手的表现，并指明前进的方向。所有这些洞察都将带来更好的产品开发、广告投资回报率、客户满意度和潜在客户生成。
+   市场研究提供了解市场和竞争格局所需的关键信息。了解目标受众如何看待你的企业对于扩展业务至关重要。它可以提供洞察，以便更好地与他们互动，分析我们相对于竞争对手的表现，并指明前进的方向。所有这些洞察都将带来更好的产品开发、广告投资回报率、客户满意度和潜在客户生成。
 
-3.  **开发和传播推广内容**
+3. **开发和传播推广内容**
 
-    内容营销在回答受众疑问的同时，也培养关系、提高转化率并产生潜在客户。如果客户确信他们是在与行业专家打交道，他们更有可能与公司开展业务。因此，内容营销是证明你的品牌在特定领域知识和可信度的好方法。内容营销有助于建立对品牌的信任，同时提供有用的信息，使读者在购买时能够做出更明智的选择。
+   内容营销在回答受众疑问的同时，也培养关系、提高转化率并产生潜在客户。如果客户确信他们是在与行业专家打交道，他们更有可能与公司开展业务。因此，内容营销是证明你的品牌在特定领域知识和可信度的好方法。内容营销有助于建立对品牌的信任，同时提供有用的信息，使读者在购买时能够做出更明智的选择。
 
-4.  **跟踪趋势和监控竞争对手活动**
+4. **跟踪趋势和监控竞争对手活动**
 
-    紧跟最新趋势有助于产生更多原创想法，了解哪些趋势受欢迎可能有助于你制作类似内容并保持相关性。通过监控和分析这些趋势，市场营销团队可以找到改进的方法，更好地触达和吸引目标受众。为了保持竞争优势，关注最新的行业趋势并找出如何将其实施到自己的公司中非常重要。
+   紧跟最新趋势有助于产生更多原创想法，了解哪些趋势受欢迎可能有助于你制作类似内容并保持相关性。通过监控和分析这些趋势，市场营销团队可以找到改进的方法，更好地触达和吸引目标受众。为了保持竞争优势，关注最新的行业趋势并找出如何将其实施到自己的公司中非常重要。
 
-    了解竞争对手将使企业能够更好地预测对手的创新，并制定应对策略。关注竞争对手也有助于避免做出糟糕的商业决策。此外，我们可以通过从他们的失败中学习来避免犯错。
+   了解竞争对手将使企业能够更好地预测对手的创新，并制定应对策略。关注竞争对手也有助于避免做出糟糕的商业决策。此外，我们可以通过从他们的失败中学习来避免犯错。
 
-5.  **执行营销活动优化**
+5. **执行营销活动优化**
 
-    改进营销活动可以通过多种方式实现，例如进行搜索引擎优化、提高内容评分、识别更好的目标受众等。通过搜索引擎优化，我们可以提高在线流量，增加产品和服务对更多人的覆盖范围。这将使我们能够产生更多潜在客户，理想情况下会增加销售额。
+   改进营销活动可以通过多种方式实现，例如进行搜索引擎优化、提高内容评分、识别更好的目标受众等。通过搜索引擎优化，我们可以提高在线流量，增加产品和服务对更多人的覆盖范围。这将使我们能够产生更多潜在客户，理想情况下会增加销售额。
 
-    内容评分使我们能够通过监控先前单个内容在潜在客户生成和转化方面的表现，来评估和衡量一段内容的潜力。提高内容质量对于营销活动的成功至关重要，并有助于改善与受众的互动。
+   内容评分使我们能够通过监控先前单个内容在潜在客户生成和转化方面的表现，来评估和衡量一段内容的潜力。提高内容质量对于营销活动的成功至关重要，并有助于改善与受众的互动。
 
 ### 11.1.1 销售与市场营销
 
 销售和市场营销团队似乎有许多相似的目标，例如获得更多潜在客户、将这些潜在客户转化为新客户以及尽可能多地赚钱。虽然这两个部门必须合作才能成功实现目标，但它们之间存在一些关键差异。
 
-1.
+#### 目标
 
-
-
-
-## 目标
 市场营销专注于激发潜在客户对企业产品或服务的兴趣，而销售团队的目标则是说服潜在客户完成购买。
 
-## 方法
+#### 方法
+
 销售团队通常通过更个人化的互动方式联系潜在客户，例如展会交流、面对面会议、陌生电话拜访和零售互动。市场营销策略则通常采用更非个人化的方式，例如印刷和电视广告、社交媒体营销、电子邮件营销、搜索引擎优化（`SEO`）以及数字营销。
 
-## 范围
+#### 范围
+
 销售绩效指标侧重于完成短期配额，而市场营销目标通常关注长期的宏观目标。
 
-## 职责
+#### 职责
+
 销售团队负责销售现有的产品和服务。而市场营销团队则可能通过提供市场调研获得的洞察，并将其转化为对目标人群有吸引力的产品特性，从而参与到产品开发过程中。
 
-## 工具
+#### 工具
+
 销售部门通过使用`CRM`软件（客户关系管理）来管理销售周期、组织与潜在客户的沟通并确定任务优先级。另一方面，市场营销部门主要利用营销自动化软件来管理其数字和电子邮件营销活动，并跟踪营销合格线索。
 
 ## 11.2 人工智能在市场营销中的应用
+
 如今，人工智能和机器学习正处于广告行业的前沿。这主要是因为这些技术提供了将市场营销工具和数据集转化为有价值的营销洞察的机会，从而帮助公司提高投资回报率。在内容营销方面，如果公司不采用基于人工智能的营销解决方案，就有失去市场优势的风险。
 
 人工智能使组织能够从在线活动中提取关于其关注者的洞察，这有助于他们向合适的受众推送更相关的内容和广告。此外，机器学习和自然语言处理可以帮助我们收集关于客户正在寻找什么的洞察，并分析他们在社交媒体资料上发布的内容。
@@ -3740,16 +3497,19 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 人工智能的使用也可能使营销团队能够通过建议的回复快速响应这些客户，同时保持相关性和帮助性。博客发布和内容创作也可以通过人工智能辅助，通过生成想法并创建初始草稿供营销团队审核和改进。它还可以分析消费者行为、参与度和情绪，以协助未来的营销决策。通过实时响应消费者帖子并为其定制营销，将人工智能融入营销有潜力为公司客户提供更个性化的体验。
 
 ### 人工智能改变市场营销的方式：
-1.  潜在客户生成
-2.  客户细分
-3.  内容创作
-4.  个性化网站体验
-5.  竞争分析
-6.  品牌分析
-7.  购物篮分析
+
+1. 潜在客户生成
+2. 客户细分
+3. 内容创作
+4. 个性化网站体验
+5. 竞争分析
+6. 品牌分析
+7. 购物篮分析
 
 ## 11.3 人工智能在市场营销中的应用
+
 ### 11.3.1 客户细分
+
 客户细分是将客户划分为包含相似类型人群的较小群体的过程，其目的是为了进行市场营销。
 
 客户细分的前提是，如果营销活动针对特定的、较小的群体，并传递与这些客户相关的信息以鼓励他们购买，那么营销效果会更好。
@@ -3759,7 +3519,8 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 在确定客户细分实践时，需要考虑许多因素，例如人口统计、地理、心理和行为属性。
 
 我们将使用的数据集可以从链接[3]获取：
-[`​www.​kaggle.​com/​datasets/​vjchoudhary7/​customer-segmentation-tutorial-in-python`](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)
+
+[`www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python`](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)
 
 该数据集包含访问特定超市商场的客户信息。他们的消费习惯信息是从会员卡注册和消费习惯中收集的。消费评分是根据已知的客户行为、偏好和购买数据分配给客户的。我们这里的任务是为营销团队提供关于不同客户群体的洞察，并描述他们的消费习惯，以便进行有针对性的广告活动。
 
@@ -3807,9 +3568,6 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 一组程序代码定义了`K Means`算法，并基于性别和年龄的消费评分和年收入绘制了`K Means`聚类。它将轴分配为消费评分，将轴分配为年收入。
 
-
-
-
 ![](img/606044_1_En_11_Figb_HTML.gif) 年收入与消费评分的散点图。图中随机分布着六个数据点簇，分别对应簇 0、簇 1、簇 2、簇 3、簇 4 和簇 5。簇 2 和簇 4 相互重叠。
 
 ![](img/606044_1_En_11_Figc_HTML.gif) 两张散点图。A. 性别与消费评分。B. 年龄与消费评分。两张图都包含六个数据点簇，分别对应簇 0、簇 1、簇 2、簇 3、簇 4 和簇 5。图 A 中的簇分布在顶部和底部，而图 B 中的簇则随机分布在整个图表中。
@@ -3824,17 +3582,12 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 因此，我们可以将客户聚类为 6 种类型：
 
-簇 0：年轻且低收入（高消费评分）
-
-簇 1：年长且高收入（低消费评分）
-
-簇 2：年长且中等收入（平均消费评分）
-
-簇 3：年轻且高收入（高消费评分）
-
-簇 4：年轻且中等收入（平均消费评分）
-
-簇 5：年长且低收入（低消费评分）
+- 簇 0：年轻且低收入（高消费评分）
+- 簇 1：年长且高收入（低消费评分）
+- 簇 2：年长且中等收入（平均消费评分）
+- 簇 3：年轻且高收入（高消费评分）
+- 簇 4：年轻且中等收入（平均消费评分）
+- 簇 5：年长且低收入（低消费评分）
 
 在这个例子中，我们演示了如何根据客户属性进行客户细分。通过这种方式，我们能够更好地描绘不同类型的客户，并刻画他们的消费习惯，以便营销团队更好地理解其受众画像，并创建更具针对性的广告。例如，我们可以为日常必需品创建促销活动，通过追求销量来吸引特定的年长人群，因为他们消费较少。另一方面，我们可以专注于向年轻客户推广生活方式产品，这些产品可能更贵但更具吸引力，因为他们更愿意消费。
 
@@ -3922,47 +3675,43 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 对于排名靠前的词语，我们可以识别出人们与该品牌相关联的描述性词语。
 
-Audi 更常与 turbo 和 supercharged 等词语相关联。
-
-Lexus 更常与 quiet、smooth 和 luxurious 等词语相关联。
-
-INFINTI 更常与 intelligent、spacious 和 dependable 等词语相关联。
-
-BMW 更常与 ultimate 和 convertible 等词语相关联。
-
-Mercedes-Benz 更常与 safest、modern 和 sophisticated 等词语相关联。
+- Audi 更常与 turbo 和 supercharged 等词语相关联。
+- Lexus 更常与 quiet、smooth 和 luxurious 等词语相关联。
+- INFINTI 更常与 intelligent、spacious 和 dependable 等词语相关联。
+- BMW 更常与 ultimate 和 convertible 等词语相关联。
+- Mercedes-Benz 更常与 safest、modern 和 sophisticated 等词语相关联。
 
 **练习**
 
-1.  1.
-
-
+1. 1.
 
 # 12. 人工智能在供应链管理中的应用
 
-Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )
+Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
 
-(1) 新加坡南洋理工大学，新加坡
-(2) 新加坡，新加坡
+(1) 新加坡南洋理工大学，新加坡  
+(2) 新加坡，新加坡  
 
-Teik Toe Teoh（通讯作者）
-电子邮件：ttteoh@ntu.edu.sg
+Teik Toe Teoh（通讯作者）  
+电子邮件：`ttteoh@ntu.edu.sg`  
 
-Yu Jin Goh（通讯作者）
-电子邮件：yujin_g1995@hotmail.com
+Yu Jin Goh（通讯作者）  
+电子邮件：`yujin_g1995@hotmail.com`
 
 > **学习成果**
 >
-> *   理解供应链部门的角色和职责。
-> *   能够解释供应链周期的各个阶段。
-> *   能够列举供应链模型的例子。
-> *   能够定义什么是牛鞭效应。
-> *   能够列举导致订购数量波动的潜在原因。
-> *   推荐减少牛鞭效应的方法。
-> *   识别人工智能可以应用于供应链管理的方式。
-> *   开发用于需求预测、自动化质量保证、预测交货时间和优化配送的人工智能解决方案。
+> - 理解供应链部门的角色和职责。
+> - 能够解释供应链周期的各个阶段。
+> - 能够列举供应链模型的例子。
+> - 能够定义什么是牛鞭效应。
+> - 能够列举导致订购数量波动的潜在原因。
+> - 推荐减少牛鞭效应的方法。
+> - 识别人工智能可以应用于供应链管理的方式。
+> - 开发用于需求预测、自动化质量保证、预测交货时间和优化配送的人工智能解决方案。
 
 ## 12.1 供应链管理简介
+
+
 
 ### 12.1.1 供应链定义
 
@@ -3980,108 +3729,110 @@ Yu Jin Goh（通讯作者）
 
 图 12.1 供应链周期
 
-1.  **计划**
+1. **计划**
 
-    供应链管理（SCM）流程通常始于计划，以使供应与客户和生产预期保持一致。公司需要预测其未来对供应链流程中各个节点所需原材料的可用性和数量的需求，以及相关设备的能力和约束条件和所需工人数量。大型组织经常依赖企业资源规划（ERP）系统模块来汇总数据并制定这些计划。
+   供应链管理（SCM）流程通常始于计划，以使供应与客户和生产预期保持一致。公司需要预测其未来对供应链流程中各个节点所需原材料的可用性和数量的需求，以及相关设备的能力和约束条件和所需工人数量。大型组织经常依赖企业资源规划（ERP）系统模块来汇总数据并制定这些计划。
 
-2.  **采购**
+2. **采购**
 
-    有效的供应链管理运营主要依赖于可靠的供应商关系。采购需要与供应商合作，以获取生产过程所需的原材料。公司可以提前规划并与供应商合作采购商品。然而，许多企业有不同的采购要求。通常，供应链管理采购涉及确保：
+   有效的供应链管理运营主要依赖于可靠的供应商关系。采购需要与供应商合作，以获取生产过程所需的原材料。公司可以提前规划并与供应商合作采购商品。然而，许多企业有不同的采购要求。通常，供应链管理采购涉及确保：
 
-    *   原材料满足制造商品所需的制造要求。
-    *   支付的价格符合市场预期。
-    *   由于不可预见的情况，供应商有能力发送紧急供应。
-    *   供应商有按时交付高质量产品的记录。
+   - 原材料满足制造商品所需的制造要求。
+   - 支付的价格符合市场预期。
+   - 由于不可预见的情况，供应商有能力发送紧急供应。
+   - 供应商有按时交付高质量产品的记录。
 
-    当企业处理易腐商品时，供应链管理至关重要。在采购材料时，企业应考虑前置时间和供应商满足这些要求的能力。
+   当企业处理易腐商品时，供应链管理至关重要。在采购材料时，企业应考虑前置时间和供应商满足这些要求的能力。
 
-3.  **制造**
+3. **制造**
 
-    供应链管理围绕着公司通过应用能源、时间和其他资源，从原材料中创造新事物的能力。这个最终产品是制造过程的最终结果，尽管它不是供应链管理的最后一步。
+   供应链管理围绕着公司通过应用能源、时间和其他资源，从原材料中创造新事物的能力。这个最终产品是制造过程的最终结果，尽管它不是供应链管理的最后一步。
 
-    制造过程可以细分为组装、测试、检查和包装等任务。在生产过程中，公司必须注意浪费和其他可能导致偏离计划的可控因素。例如，如果公司由于员工培训不足而使用了比计划和采购更多的原材料，组织必须解决该问题或重新审视供应链管理的先前阶段。
+   制造过程可以细分为组装、测试、检查和包装等任务。在生产过程中，公司必须注意浪费和其他可能导致偏离计划的可控因素。例如，如果公司由于员工培训不足而使用了比计划和采购更多的原材料，组织必须解决该问题或重新审视供应链管理的先前阶段。
 
-4.  **交付**
+4. **交付**
 
-    一旦产品生产完成并完成销售，企业必须将其交付给客户。分销通常被视为对公司品牌形象的重要因素，因为此时客户尚未与产品互动。拥有良好供应链管理程序的组织拥有可靠的物流资源和分销渠道，以确保及时、无风险且经济高效地运输货物。这包括在一种运输来源暂时不可用时，拥有备用分销方法或多种分销方法。
+   一旦产品生产完成并完成销售，企业必须将其交付给客户。分销通常被视为对公司品牌形象的重要因素，因为此时客户尚未与产品互动。拥有良好供应链管理程序的组织拥有可靠的物流资源和分销渠道，以确保及时、无风险且经济高效地运输货物。这包括在一种运输来源暂时不可用时，拥有备用分销方法或多种分销方法。
 
-5.  **退货**
+5. **退货**
+
+   供应链管理的最后环节是处理产品和客户退货。当客户必须退货时情况已经很糟糕，而如果退货是由于公司方面的错误造成的，则情况更为严重。这一流程被称为逆向物流，组织必须具备处理退货产品并适当退款的能力。无论退货原因如何——无论是产品召回还是客户不满意——退货都必须执行，且根本问题必须得到解决。
+
+   许多人将客户退货视为客户与企业之间的一种接触形式。然而，企业之间为确定缺陷原因而进行的沟通对于客户退货流程的成功至关重要。如果不解决客户退货的根本原因，后续的退货很可能会继续发生。
 
 ---
 
-1.  列出市场部门至少三个不同的角色和职责。
+1. 列出市场部门至少三个不同的角色和职责。
 
-2.  列出销售团队和市场团队在以下每个方面的区别：
+2. 列出销售团队和市场团队在以下每个方面的区别：
 
-    *   目标
-    *   方法
-    *   范围
-    *   职责
-    *   使用的工具
+   - 目标
+   - 方法
+   - 范围
+   - 职责
+   - 使用的工具
 
-3.  识别人力资源部门面临的三个不同挑战。
+3. 识别人力资源部门面临的三个不同挑战。
 
-4.  对于第 3 点中列出的每个挑战，识别一种人工智能可能用于缓解该问题的方法。
+4. 对于第 3 点中列出的每个挑战，识别一种人工智能可能用于缓解该问题的方法。
 
-5.  为银行的潜在定期存款客户预测一个营销线索评分。
+5. 为银行的潜在定期存款客户预测一个营销线索评分。
 
-    我们将使用此数据集 [1]：
+   我们将使用此数据集 [1]：
 
-    [`www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset`](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset)
+   [`www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset`](https://www.kaggle.com/datasets/janiobachmann/bank-marketing-dataset)
 
-    此数据集包含关于先前联系过的各种线索的信息，以及他们最终是否开设了存款账户。
+   此数据集包含关于先前联系过的各种线索的信息，以及他们最终是否开设了存款账户。
 
-    在此练习中，尝试使用你目前所学的知识来开发一个模型，该模型可以提供营销线索评分，以帮助营销人员识别适合定向广告的潜在客户。
+   在此练习中，尝试使用你目前所学的知识来开发一个模型，该模型可以提供营销线索评分，以帮助营销人员识别适合定向广告的潜在客户。
 
-6.  对汽车客户进行客户细分。
+6. 对汽车客户进行客户细分。
 
-    我们将使用此数据集 [2]：
+   我们将使用此数据集 [2]：
 
-    [`www.kaggle.com/datasets/akashdeepkuila/automobile-customer`](https://www.kaggle.com/datasets/akashdeepkuila/automobile-customer)
+   [`www.kaggle.com/datasets/akashdeepkuila/automobile-customer`](https://www.kaggle.com/datasets/akashdeepkuila/automobile-customer)
 
-    此数据集包含关于各种汽车客户的信息。
+   此数据集包含关于各种汽车客户的信息。
 
-    在此练习中，丢弃提供的细分分组，并尝试使用你目前所学的知识来开发一个模型，该模型可以将客户细分为不同的群体，以实现更好的定向营销。
+   在此练习中，丢弃提供的细分分组，并尝试使用你目前所学的知识来开发一个模型，该模型可以将客户细分为不同的群体，以实现更好的定向营销。
 
 © 作者，根据 Springer Nature Singapore Pte Ltd. 2023 的独家许可
+
 T. T. Teoh, Y. J. Goh
+
 商业管理中的人工智能
+
 机器学习：基础、方法论与应用
+
 [`doi.org/10.1007/978-981-99-4558-0_12`](https://doi.org/10.1007/978-981-99-4558-0_12)
-
-
-
-供应链管理的最后环节是处理产品和客户退货。当客户必须退货时情况已经很糟糕，而如果退货是由于公司方面的错误造成的，则情况更为严重。这一流程被称为逆向物流，组织必须具备处理退货产品并适当退款的能力。无论退货原因如何——无论是产品召回还是客户不满意——退货都必须执行，且根本问题必须得到解决。
-
-许多人将客户退货视为客户与企业之间的一种接触形式。然而，企业之间为确定缺陷原因而进行的沟通对于客户退货流程的成功至关重要。如果不解决客户退货的根本原因，后续的退货很可能会继续发生。
 
 ### 12.1.2 供应链模型类型
 
 供应链管理因公司而异。每个组织的供应链管理流程都由其自身的目标、限制和优势所塑造。通常，企业可以利用六种主要模型来指导其供应链管理活动。
 
-*   **连续流模型**
+- **连续流模型**
 
-    这种模型是较为经典的供应链策略之一，通常最适合成熟的行业。连续流方法依赖于公司重复生产相同产品，并预期消费者需求波动最小。
+  这种模型是较为经典的供应链策略之一，通常最适合成熟的行业。连续流方法依赖于公司重复生产相同产品，并预期消费者需求波动最小。
 
-*   **敏捷模型**
+- **敏捷模型**
 
-    这种模型非常适合需求不可预测或产品按订单生产的企业。这种方法促进了适应性，因为公司可能随时有特殊需求，必须准备好相应调整。该模型通常适用于生命周期短、需要快速周转的产品。
+  这种模型非常适合需求不可预测或产品按订单生产的企业。这种方法促进了适应性，因为公司可能随时有特殊需求，必须准备好相应调整。该模型通常适用于生命周期短、需要快速周转的产品。
 
-*   **快速模型**
+- **快速模型**
 
-    当企业使用快速链模型时，其目标是利用趋势，快速生产商品，并确保所有产品在趋势结束前售罄。
+  当企业使用快速链模型时，其目标是利用趋势，快速生产商品，并确保所有产品在趋势结束前售罄。
 
-*   **灵活模型**
+- **灵活模型**
 
-    灵活模型对季节性企业最为有效。一些企业在旺季可能有显著更高的需求，而另一些企业的需求量可能很小。灵活的供应链管理形式有助于根据需求增加或减少产量。
+  灵活模型对季节性企业最为有效。一些企业在旺季可能有显著更高的需求，而另一些企业的需求量可能很小。灵活的供应链管理形式有助于根据需求增加或减少产量。
 
-*   **高效模型**
+- **高效模型**
 
-    对于在利润率极低的行业运营的企业来说，最高效的供应链管理技术可能提供竞争优势。这包括设备和机械的优化利用，以及库存管理和订单处理。
+  对于在利润率极低的行业运营的企业来说，最高效的供应链管理技术可能提供竞争优势。这包括设备和机械的优化利用，以及库存管理和订单处理。
 
-*   **定制模型**
+- **定制模型**
 
-    如果上述模型都不能满足公司的需求，它总是可以选择定制模型。这通常适用于具有严格技术标准的高度专业化行业，例如汽车工业。
+  如果上述模型都不能满足公司的需求，它总是可以选择定制模型。这通常适用于具有严格技术标准的高度专业化行业，例如汽车工业。
 
 ### 12.1.3 牛鞭效应
 
@@ -4091,21 +3842,17 @@ T. T. Teoh, Y. J. Goh
 
 ### 12.1.4 订单波动的原因
 
-*   **结构性原因**
+- **结构性原因**
 
-    *   **订单批量**：为了简化操作，供应链成员可能会将订单四舍五入，或者等到特定日期才下订单，这使得需求预测变得困难。
+  - **订单批量**：为了简化操作，供应链成员可能会将订单四舍五入，或者等到特定日期才下订单，这使得需求预测变得困难。
+  - **促销**：折扣、促销和其他特价活动会影响正常需求，并可能导致错误的估计，因为买家试图调整其通常的预测指标以适应这些交易。
+  - **前置时间长**：如果补货商品需要很长时间才能到达卖家，它将无法与需求同步，并阻碍卖家满足客户需求的能力。
 
-    *   **促销**：折扣、促销和其他特价活动会影响正常需求，并可能导致错误的估计，因为买家试图调整其通常的预测指标以适应这些交易。
+- **行为性原因**
 
-    *   **前置时间长**：如果补货商品需要很长时间才能到达卖家，它将无法与需求同步，并阻碍卖家满足客户需求的能力。
-
-*   **行为性原因**
-
-    *   **短缺博弈**：当上游库存变低时，零售商和供应商会订购更大量的商品并建立自己的库存，以确保他们能够满足需求，这通常会损害整个供应链。
-
-    *   **对积压订单的过度反应**：满足客户需求通常需要额外的选项，例如店内提货和直接从供应商发货。这些不同的要求可能会使供应链变得更加复杂，也可能增加备货的压力。试图确保所有可能选项的供应可能导致库存过剩。
-
-    *   **对空库存的恐惧**：供应链成员可能担心库存空空如也并因此失去客户。在高需求下，他们可能会下过多的订单，从而引发牛鞭效应。
+  - **短缺博弈**：当上游库存变低时，零售商和供应商会订购更大量的商品并建立自己的库存，以确保他们能够满足需求，这通常会损害整个供应链。
+  - **对积压订单的过度反应**：满足客户需求通常需要额外的选项，例如店内提货和直接从供应商发货。这些不同的要求可能会使供应链变得更加复杂，也可能增加备货的压力。试图确保所有可能选项的供应可能导致库存过剩。
+  - **对空库存的恐惧**：供应链成员可能担心库存空空如也并因此失去客户。在高需求下，他们可能会下过多的订单，从而引发牛鞭效应。
 
 ### 12.1.5 减少牛鞭效应
 
@@ -4113,31 +3860,29 @@ T. T. Teoh, Y. J. Goh
 
 拥有精确、最新的需求信息是应对牛鞭效应的最佳方法 [8]。为此，我们必须从预测驱动的订单系统转向能够与供应链合作伙伴共享信息、从而完全了解实际客户需求的系统。看板系统、供应商管理库存、战略供应链伙伴关系、精益管理、实时信息共享和准时制库存补充系统是全球企业用来应对牛鞭效应并建立需求驱动供应链的一些常用措施。
 
-*   **供应商管理库存**
+- **供应商管理库存**
 
-    VMI 计划使供应商能够实时从下游合作伙伴获取销售和预测数据。结合预设的参数（如最小/最大货架存在量），该数据由机器学习算法进行分析，以生成补货建议。通过利用 VMI，供应商不再需要等待零售商或分销商库存耗尽才进行补货。相反，企业可以计划在最佳时间安排新货到达，以避免缺货和库存过剩。
+  VMI 计划使供应商能够实时从下游合作伙伴获取销售和预测数据。结合预设的参数（如最小/最大货架存在量），该数据由机器学习算法进行分析，以生成补货建议。通过利用 VMI，供应商不再需要等待零售商或分销商库存耗尽才进行补货。相反，企业可以计划在最佳时间安排新货到达，以避免缺货和库存过剩。
 
-*   **看板系统**
+- **看板系统**
 
-    看板是一种优化供应链的工具，组织可以利用它来提高生产力。它是一种精益或准时制制造方法，仅在需要时补充必要的零件和库存。这使企业能够在减少库存的同时提高生产力。
+  看板是一种优化供应链的工具，组织可以利用它来提高生产力。它是一种精益或准时制制造方法，仅在需要时补充必要的零件和库存。这使企业能够在减少库存的同时提高生产力。
 
-*   **战略供应链伙伴关系**
+- **战略供应链伙伴关系**
 
+  通过寻找本地供应商来缩短产品所需的运输距离，可以减少交货时间和成本。这种方法并非总是可行，但总能找到可靠、高效的合作伙伴来帮助缩短交货时间。战略协作意味着与合作伙伴共同努力，提高预测准确性、加强联系，并在问题发生之前就加以预防。统一关键绩效指标（KPIs）和其他绩效衡量标准有助于确保所有人目标一致。强有力的合作是抵御牛鞭效应最有效的保障之一，而牛鞭效应通常是由分散的库存管理实践引起的。
 
+- **精益管理**
 
-通过寻找本地供应商来缩短产品所需的运输距离，可以减少交货时间和成本。这种方法并非总是可行，但总能找到可靠、高效的合作伙伴来帮助缩短交货时间。战略协作意味着与合作伙伴共同努力，提高预测准确性、加强联系，并在问题发生之前就加以预防。统一关键绩效指标（KPIs）和其他绩效衡量标准有助于确保所有人目标一致。强有力的合作是抵御牛鞭效应最有效的保障之一，而牛鞭效应通常是由分散的库存管理实践引起的。
+  精益供应链管理旨在最大限度地减少浪费，从而节省成本。精益战略强调高效、简化的流程，并消除任何不能为面向客户的产品或服务增加价值的环节。精益供应链管理优先考虑可靠性和可预测性，而非适应性和灵活性。
 
-*   **精益管理**
+- **实时信息共享**
 
-    精益供应链管理旨在最大限度地减少浪费，从而节省成本。精益战略强调高效、简化的流程，并消除任何不能为面向客户的产品或服务增加价值的环节。精益供应链管理优先考虑可靠性和可预测性，而非适应性和灵活性。
+  为了减轻“牛鞭效应”的影响，供应链中的参与者应协调其行动。在这种情况下，信息共享至关重要，因为它能让不同的团队协同工作，并看到比他们所控制的部分更广阔的供应链。在日益全球化的供应链中，协作至关重要，因为物品可能跨越国界并经过众多企业。
 
-*   **实时信息共享**
+- **准时制库存补充系统**
 
-    为了减轻“牛鞭效应”的影响，供应链中的参与者应协调其行动。在这种情况下，信息共享至关重要，因为它能让不同的团队协同工作，并看到比他们所控制的部分更广阔的供应链。在日益全球化的供应链中，协作至关重要，因为物品可能跨越国界并经过众多企业。
-
-*   **准时制库存补充系统**
-
-    准时制库存管理确保库存恰好在制造或满足消费者需求时到达，而不是更早。其目标是消除浪费并提高运营效率。这需要与可靠的供应商签订长期合同，因为其主要关注点是频率和质量，而非价格。准时制是精益管理的一个例子。在准时制中，制造或服务系统的所有组成部分，包括人员，都被整合在一起。它们相互依存，共同致力于产生良好的成果。
+  准时制库存管理确保库存恰好在制造或满足消费者需求时到达，而不是更早。其目标是消除浪费并提高运营效率。这需要与可靠的供应商签订长期合同，因为其主要关注点是频率和质量，而非价格。准时制是精益管理的一个例子。在准时制中，制造或服务系统的所有组成部分，包括人员，都被整合在一起。它们相互依存，共同致力于产生良好的成果。
 
 通过采用上述一种或多种方法和管理理念，我们不仅可以减轻供应链中的牛鞭效应，还能从改善的长期战略联盟中获益。
 
@@ -4145,61 +3890,61 @@ T. T. Teoh, Y. J. Goh
 
 人工智能在供应链管理中有许多用例，并能推动供应链多个环节的进步 [7]。这些应用包括：
 
-1.  **后台自动化**
+1. **后台自动化**
 
-    通过将对话式人工智能与机器人流程自动化（RPA）相结合，可以实现文档处理等劳动密集型和重复性任务的自动化。
+   通过将对话式人工智能与机器人流程自动化（RPA）相结合，可以实现文档处理等劳动密集型和重复性任务的自动化。
 
-2.  **物流自动化**
+2. **物流自动化**
 
-    人工智能和自动化流程也有助于改善供应链物流。对运输自动化技术（如无人驾驶卡车）的大量投资，将能够提高我们供应链的效率和规模。
+   人工智能和自动化流程也有助于改善供应链物流。对运输自动化技术（如无人驾驶卡车）的大量投资，将能够提高我们供应链的效率和规模。
 
-3.  **仓库自动化**
+3. **仓库自动化**
 
-    由人工智能赋能的技术（如协作机器人）支持的自动仓库管理，提高了仓库的效率、生产力和安全性。
+   由人工智能赋能的技术（如协作机器人）支持的自动仓库管理，提高了仓库的效率、生产力和安全性。
 
-4.  **自动化质量检查**
+4. **自动化质量检查**
 
-    人工智能驱动的计算机视觉系统可以辅助进行产品质量检查。由于这些系统不会疲劳，它们可以提高质量保证过程中的生产力和准确性。通过运用计算机视觉，可以自动检测缺陷，从而实现产品质量的自动化和提升。
+   人工智能驱动的计算机视觉系统可以辅助进行产品质量检查。由于这些系统不会疲劳，它们可以提高质量保证过程中的生产力和准确性。通过运用计算机视觉，可以自动检测缺陷，从而实现产品质量的自动化和提升。
 
-5.  **自动化库存管理**
+5. **自动化库存管理**
 
-    具备计算机视觉和人工智能/机器学习能力的机器人可用于自动化库存管理中的重复操作，例如实时库存扫描。此类库存扫描机器人也可用于零售业务。然而，在实施此类解决方案之前，分析其可行性并评估其长期效益非常重要。
+   具备计算机视觉和人工智能/机器学习能力的机器人可用于自动化库存管理中的重复操作，例如实时库存扫描。此类库存扫描机器人也可用于零售业务。然而，在实施此类解决方案之前，分析其可行性并评估其长期效益非常重要。
 
-6.  **库存优化**
+6. **库存优化**
 
-    通过分析历史需求和供应数据及模式，人工智能驱动的系统可以帮助确定理想的库存水平。
+   通过分析历史需求和供应数据及模式，人工智能驱动的系统可以帮助确定理想的库存水平。
 
-7.  **区域特定预测**
+7. **区域特定预测**
 
-    供应链人工智能还可以提供全面的区域需求数据，以协助企业领导者做出更好的决策。例如，每个地区都有自己的节日、假期、时尚潮流等。人工智能驱动的预测系统可以通过采用特定区域的参数，帮助根据区域特定需求定制履行流程。
+   供应链人工智能还可以提供全面的区域需求数据，以协助企业领导者做出更好的决策。例如，每个地区都有自己的节日、假期、时尚潮流等。人工智能驱动的预测系统可以通过采用特定区域的参数，帮助根据区域特定需求定制履行流程。
 
-8.  **牛鞭效应预防**
+8. **牛鞭效应预防**
 
-    牛鞭效应是供应链管理中一个主要的关注点。这是因为供应链一端的微小变化在向上游/下游移动时会被放大。通过整合从客户、供应商、制造商和分销商收集的数据，人工智能驱动的预测解决方案可以帮助减轻需求和供应波动，从而调控牛鞭效应。这将有助于减少缺货和积压。
+   牛鞭效应是供应链管理中一个主要的关注点。这是因为供应链一端的微小变化在向上游/下游移动时会被放大。通过整合从客户、供应商、制造商和分销商收集的数据，人工智能驱动的预测解决方案可以帮助减轻需求和供应波动，从而调控牛鞭效应。这将有助于减少缺货和积压。
 
-9.  **改进供应商选择**
+9. **改进供应商选择**
 
-    人工智能赋能的供应商关系管理（SRM）软件可以根据价格、采购历史、可持续性等因素帮助进行供应商选择。人工智能驱动的系统还可以协助跟踪、分析和评估供应商绩效数据。
+   人工智能赋能的供应商关系管理（SRM）软件可以根据价格、采购历史、可持续性等因素帮助进行供应商选择。人工智能驱动的系统还可以协助跟踪、分析和评估供应商绩效数据。
 
 10. **改善供应商沟通**
 
-    RPA 和其他人工智能驱动的工具有助于自动化典型的供应商沟通，例如发票共享和付款提醒。这些活动的自动化有助于避免延误，例如忘记按时向供应商付款，这可能会对运输和产出产生不利影响。
+   RPA 和其他人工智能驱动的工具有助于自动化典型的供应商沟通，例如发票共享和付款提醒。这些活动的自动化有助于避免延误，例如忘记按时向供应商付款，这可能会对运输和产出产生不利影响。
 
 11. **更绿色的运输物流**
 
-    利用交通、道路封闭和天气等因素，人工智能驱动的系统可以通过减少行驶距离来帮助优化运输路线。例如，人工智能可用于优化车辆路线并减少燃料消耗，从而减少排放并增强可持续性。
+   利用交通、道路封闭和天气等因素，人工智能驱动的系统可以通过减少行驶距离来帮助优化运输路线。例如，人工智能可用于优化车辆路线并减少燃料消耗，从而减少排放并增强可持续性。
 
 12. **更绿色的仓储**
 
-    通过运用人工智能维持理想的库存水平，可以最大限度地减少与过量库存存储和运输相关的碳排放。智能能源使用解决方案也有助于减少与仓库能源消耗相关的温室气体排放。
+   通过运用人工智能维持理想的库存水平，可以最大限度地减少与过量库存存储和运输相关的碳排放。智能能源使用解决方案也有助于减少与仓库能源消耗相关的温室气体排放。
 
 13. **路线优化**
 
-    利用人工智能可以找到并规划更短、更具成本效益的路线，通过建议更好的路线来帮助优化和降低产生的成本。还可以进行实时路线建议，以帮助减少天气和交通拥堵等道路状况带来的影响。
+   利用人工智能可以找到并规划更短、更具成本效益的路线，通过建议更好的路线来帮助优化和降低产生的成本。还可以进行实时路线建议，以帮助减少天气和交通拥堵等道路状况带来的影响。
 
 14. **资源分配**
 
-    人工智能还可以通过考虑供应链不同环节的生产和需求，帮助自动化资源规划需求，从而最大限度地减少交付次数和物流运输所需时间。
+   人工智能还可以通过考虑供应链不同环节的生产和需求，帮助自动化资源规划需求，从而最大限度地减少交付次数和物流运输所需时间。
 
 ## 12.3 人工智能在供应链管理中的应用
 
@@ -4209,27 +3954,25 @@ T. T. Teoh, Y. J. Goh
 
 当实际需求显著高于或低于预测值时，系统还可以标记出异常需求。这将使管理者能够确定该影响是由于长期趋势还是短期激增，从而指导未来的预测。
 
-
-
 通过在需求预测中应用人工智能，组织能够快速、准确地捕捉消费者行为的宏观和微观趋势，同时缩短对需求变化驱动因素的反应时间，从而为组织带来更高的盈利能力。
 
-在本示例中，我们将使用 `pytrends` 库提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球防晒霜的 Google 趋势数据。这将为我们提供对特定产品类型关注度的估算。
+在本示例中，我们将使用`pytrends`库提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球防晒霜的 Google 趋势数据。这将为我们提供对特定产品类型关注度的估算。
 
 ![](img/606044_1_En_12_Figaaa_HTML.png)
 
-两段代码片段。第一段包含 `pytrends`、`TrendReq` 和 `pandas` 的导入语句。第二段设置 `tr` 的值，并提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球防晒霜的 Google 趋势。
+两段代码片段。第一段包含`pytrends`、`TrendReq`和`pandas`的导入语句。第二段设置`tr`的值，并提取 2017 年 1 月 1 日至 2022 年 1 月 1 日期间全球防晒霜的 Google 趋势。
 
-`tr.interest_over_time()` 返回一个 `pandas` 数据框对象。我们将重置索引，使索引对应于行号。我们将使用 `head` 打印前几行，以可视化数据框的外观。
+`tr.interest_over_time()`返回一个`pandas`数据框对象。我们将重置索引，使索引对应于行号。我们将使用`head`打印前几行，以可视化数据框的外观。
 
 ![](img/606044_1_En_12_Figaab_HTML.png)
 
-一组 3 个代码片段返回 pandas 数据框对象，重置索引，并通过读取防晒霜 Google 趋势 `csv` 文件，按日期、防晒霜和 is-partial 值列出防晒霜数据。
+一组 3 个代码片段返回 pandas 数据框对象，重置索引，并通过读取防晒霜 Google 趋势`csv`文件，按日期、防晒霜和 is-partial 值列出防晒霜数据。
 
 如您所见，数据包含防晒霜搜索的相对数量，其中 100 表示搜索量最高的日期，0 表示搜索量最低的日期。我们可以绘制此图以可视化需求随时间的变化情况。
 
 ![](img/606044_1_En_12_Figaac_HTML.png)
 
-一段代码将 `df` 赋值为 `sunscreen` 并绘制折线图。
+一段代码将`df`赋值为`sunscreen`并绘制折线图。
 
 ![](img/606044_1_En_12_Figa_HTML.gif) 一个模拟折线图绘制了防晒霜搜索的相对数量。x 轴范围从 0 到 250，y 轴范围从 0 到 100。它绘制了一条波动曲线，有多个峰值和低谷，峰值位于 (240, 100)。数据为近似值。
 
@@ -4239,7 +3982,7 @@ T. T. Teoh, Y. J. Goh
 
 ![](img/606044_1_En_12_Figaad_HTML.png)
 
-一段代码从各自的数据集中导入 `SimpleExponentialSmoothing`、`mean_squared_error`、`plot` 和 `numpy`，并将数据分为训练集和测试集。
+一段代码从各自的数据集中导入`SimpleExponentialSmoothing`、`mean_squared_error`、`plot`和`numpy`，并将数据分为训练集和测试集。
 
 让我们使用从收集的数据中观察到的加法趋势和乘法季节性来训练我们的模型。
 
@@ -4247,7 +3990,9 @@ T. T. Teoh, Y. J. Goh
 
 两组代码通过指数平滑法，使用加法趋势和乘法季节性训练模型，预测冬季的防晒霜需求，并绘制训练集和测试集。结果在底部标出。
 
-![](img/606044_1_En_12_Figb_HTML.gif) 一个模拟折线图绘制了防晒霜搜索量随时间的变化。x 轴范围从 0 到 250，y 轴范围从 0 到 100。它绘制了一条波动曲线，有多个峰值和低谷。两条实色波形在末端重叠。
+
+
+一个模拟折线图绘制了防晒霜搜索量随时间的变化。`x`轴范围从 0 到 250，`y`轴范围从 0 到 100。它绘制了一条波动曲线，有多个峰值和低谷。两条实色波形在末端重叠。
 
 从图中看，我们的模型表现相对较好。我们可以使用此模型来预测防晒霜需求随时间的增长。然而，一年中某些时候的需求显著高于我们的预测。
 
@@ -4262,54 +4007,50 @@ T. T. Teoh, Y. J. Goh
 其中
 
 *   `k` 代表时间序列中的测量次数。
+
 *   `t` 代表时间点。
+
 *   `y_t` 代表变量在时间点 `t` 的预测值。
+
 *   `y_t` 代表时间点 `t` 的实际测量观测值。
+
 *   `p` 代表时间序列周期。
+
 *   `α` 代表数据平滑因子。
+
 *   `β` 代表趋势平滑因子。
+
 *   `γ` 代表季节性变化平滑因子。
+
 *   `m` 代表 Brutlag 置信区间的缩放因子。
 
 让我们首先计算数据点与我们模型预测值之间的差异。
-
-![](img/606044_1_En_12_Figaaf_HTML.png)
 
 三段代码片段用于计算数据点与模型预测值之间的差异，实现 Brutlag 算法以查找季节周期、季节性分量、缩放因子、上界和下界，并形成差异表。
 
 让我们计算上、下置信区间。
 
-![](img/606044_1_En_12_Figaag_HTML.png)
-
 一组 2 个代码片段用于计算上、下置信区间，并打印实际值与预测值之间的差异。底部的表格列出了实际值、预测值、差异、`UB` 和 `LB` 值。
 
 现在我们已经确定了上、下置信区间，我们可以将每个数据点分类为正常或异常。
 
-![](img/606044_1_En_12_Figaah_HTML.png)
-
 两段代码片段将每个数据点分类为正常或异常，并从给定范围加载防晒霜的异常数据。
-
-![](img/606044_1_En_12_Figaai_HTML.png)
 
 两段代码片段将每个数据点分类为正常或异常，并打印被分类为异常的数据点。底部的结果显示，有 40 个数据点被分类为异常。
 
 现在让我们可视化到目前为止的工作。
 
-![](img/606044_1_En_12_Figaaj_HTML.png)
-
 一段代码绘制分类为异常和正常后的数据点，将分类为异常的数据点绘制为红色，正常的数据点绘制为绿色，绘制 Brutlag 置信区间，并格式化图表。
 
-![](img/606044_1_En_12_Figc_HTML.gif) 一个模拟折线图绘制了防晒霜搜索量随时间的变化。x 轴范围从 0 到 250，y 轴范围从 0 到 100。它绘制了四条波动曲线，分别代表正常、异常、上界和下界，有多个峰值和低谷。
+一个模拟折线图绘制了防晒霜搜索量随时间的变化。`x`轴范围从 0 到 250，`y`轴范围从 0 到 100。它绘制了四条波动曲线，分别代表正常、异常、上界和下界，有多个峰值和低谷。
 
 ### 12.3.2 质量保证
-
-
 
 将人工智能应用于供应链的另一个重要用例是质量保证。通过使用计算机视觉，供应链中的质量保证可以实现自动化，全天候运行并保持较高的准确率。这有助于减少有缺陷产品的出货量，从而提高客户满意度并增强品牌可靠性。
 
 在本练习中，我们将使用来自[5]的数据集：
 
-[`​www.​kaggle.​com/​datasets/​ravirajsinh45/​real-life-industrial-dataset-of-casting-product`](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product)
+[`www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product`](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product)
 
 该数据集将用于检测铸造制造产品中的缺陷。铸造是一种制造工艺，通常是将液态材料倒入一个具有所需形状空腔的模具中，然后使其凝固。然而，这些铸件中可能会出现铸造缺陷，这些缺陷是在金属铸造过程中形成的、不需要的不规则现象，需要被检测出来。
 
@@ -4322,6 +4063,7 @@ T. T. Teoh, Y. J. Goh
 主要有两个类别：
 
 1.  有缺陷
+
 2.  正常
 
 数据已按以下分布进行划分：
@@ -4334,15 +4076,11 @@ T. T. Teoh, Y. J. Goh
 
 我们将从导入相关包并可视化用于训练的数据集开始。
 
-![](img/606044_1_En_12_Figaak_HTML.png)
-
 两段代码片段导入了相关包，通过供应链和铸造数据可视化了用于训练的数据集，并将标题设置为正常样本和有缺陷样本。
 
-![](img/606044_1_En_12_Figd_HTML.gif) 两张轮廓图追踪了一个正常样本和一个有缺陷样本的图像。两者都显示了中心带孔的圆形盘。有缺陷的样本比正常样本颜色更深。
+两张轮廓图追踪了一个正常样本和一个有缺陷样本的图像。两者都显示了中心带孔的圆形盘。有缺陷的样本比正常样本颜色更深。
 
 如您所见，有缺陷的样本上有微小的凹痕，这使其与正常样本区分开来。我们将训练我们的卷积神经网络来区分这两者。为此，我们首先需要创建我们的数据生成器。
-
-![](img/606044_1_En_12_Figaal_HTML.png)
 
 两段代码片段及其各自的输出。代码通过供应链和铸造数据训练和测试具有相似批量大小的数据生成器。顶部的输出表示找到 6633 张图像。底部的输出表示 715 张图像。
 
@@ -4350,37 +4088,25 @@ T. T. Teoh, Y. J. Goh
 
 我们需要指定将输入模型的图像的输入形状，并将`include_top`设置为`False`，因为我们希望在`Xception`模型的末尾添加其他层，以便在我们自己的数据上进行训练。
 
-![](img/606044_1_En_12_Figaam_HTML.png)
-
 一段代码片段指定了图像的输入形状，将包含的顶部设置为 False，并在 Xception 模型的末尾添加了其他层。
 
 在本例中，我们将把`xcept.layers`设置为不可训练，因为我们希望保留已经训练好的权重。我们只会在末尾添加额外的层用于分类任务。
 
-![](img/606044_1_En_12_Figaan_HTML.png)
-
 一段代码片段在顶部将层点可训练值设置为 false。它在末尾添加了额外的层。
 
-![](img/606044_1_En_12_Figaao_HTML.png)
-
 一行代码读取`model.summary()`。底部的表格详细列出了层、输出形状和参数。以下值在底部标出。总参数，54416425。可训练参数，33554945。不可训练参数，20861480。
-
-![](img/606044_1_En_12_Figaap_HTML.png)
 
 一段代码片段设置了训练轮数、每轮步数、验证数据集和验证步数。步骤损失、验证损失、验证准确率和准确率的结果在底部标出。
 
 如您所见，该模型能够很好地预测数据集，准确率高达 97.76%。让我们绘制损失和准确率图表。
 
-![](img/606044_1_En_12_Figaaq_HTML.png)
+一段代码片段导入`sns`，绘制图表，并通过将`x`轴标记为轮数，`y`轴标记为指标，图例标记为训练损失和验证损失来绘制图表。
 
-一段代码片段导入`sns`，绘制图表，并通过将 x 轴标记为轮数，y 轴标记为指标，图例标记为训练损失和验证损失来绘制图表。
+一张折线图标记为损失图表，指标对轮数。它绘制了训练损失和验证损失的两个下降趋势。训练损失在(1, 12)处达到峰值，而验证损失在(1, 2)处达到峰值。数据为近似值。
 
-![](img/606044_1_En_12_Fige_HTML.gif) 一张折线图标记为损失图表，指标对轮数。它绘制了训练损失和验证损失的两个下降趋势。训练损失在(1, 12)处达到峰值，而验证损失在(1, 2)处达到峰值。数据为近似值。
+一段代码片段导入`subplots`，并通过将`x`轴标记为轮数，`y`轴标记为指标，图例标记为训练准确率和验证准确率来绘制图表。
 
-![](img/606044_1_En_12_Figaar_HTML.png)
-
-一段代码片段导入`subplots`，并通过将 x 轴标记为轮数，y 轴标记为指标，图例标记为训练准确率和验证准确率来绘制图表。
-
-![](img/606044_1_En_12_Figf_HTML.gif) 一张折线图标记为准确率图表，指标对轮数。它有训练准确率和验证准确率的两个上升趋势。两者都在(10, 0.95)处达到峰值。数据为近似值。
+一张折线图标记为准确率图表，指标对轮数。它有训练准确率和验证准确率的两个上升趋势。两者都在(10, 0.95)处达到峰值。数据为近似值。
 
 ### 12.3.3 估算交付时间
 
@@ -4388,57 +4114,37 @@ T. T. Teoh, Y. J. Goh
 
 我们将使用的数据集将取自此链接[3]：
 
-[`​www.​kaggle.​com/​datasets/​gauravmalik26/​food-delivery-dataset?​select=​train.​csv`](https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset?select=train.csv)
+[`www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset?select=train.csv`](https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset?select=train.csv)
 
 让我们从导入所需的包和数据开始。
 
-![](img/606044_1_En_12_Figaas_HTML.png)
-
 一组代码行导入了`pd`、`np`、`geodesic`、`train_test_split`、`RandomForestRegressor`、`GridSearchCV`、`r2_score`和`mean_absolute_error`。
 
-
-
-![](img/606044_1_En_12_Figaat_HTML.png)
-
 一段代码片段和底部的一个表格。代码读取供应链训练数据 CSV 文件。表格列出了 ID、配送员、年龄、评分、餐厅纬度、经度、位置纬度、配送位置经度、订单日期、下单时间和取货时间等详细信息。
-
-![](img/606044_1_En_12_Figaau_HTML.png)
 
 一个表格表示前序数据的延续。它提供了订单类型、车辆类型、多次配送、节日、城市和耗时等详细信息。底部的文字显示数据有 45593 行，20 列。
 
 现在，我们将通过使用测地距离将餐厅和配送位置的经纬度值转换为距离度量，来执行一些特征工程。我们还需要相应地格式化数据，使耗时为浮点数，并去除天气状况列的前缀。
 
-![](img/606044_1_En_12_Figaav_HTML.png)
-
 一段代码片段，通过测地距离将餐厅和配送位置的经纬度值转换为距离度量，将耗时格式化为浮点数，并去除天气状况的前缀。
 
 接下来，我们需要删除那些对预测配送耗时没有帮助的列。
-
-![](img/606044_1_En_12_Figaaw_HTML.png)
 
 一段代码片段，用于删除下单时间、取货时间、配送员 ID、ID、订单日期、餐厅纬度、餐厅经度、配送位置纬度和配送位置经度等列。
 
 在这里，我们将数据格式化为适当的类型。
 
-![](img/606044_1_En_12_Figaax_HTML.png)
-
 一段代码片段，用于将数据格式化为适当的类型。数据框包括车辆状况、配送员年龄和配送员评分。
 
 非数值变量需要转换为虚拟变量，以表示特定条件的存在或不存在。例如，在晴朗天气下，Sunny 列的值为 True，而 Windy、Stormy、Cloudy、Fog 和 Sandstorms 列的值为 False。
 
-![](img/606044_1_En_12_Figaay_HTML.png)
-
-一行代码读取如下：`d f = p d dot get underscore dummies open parenthesis d f close parenthesis`。
+一行代码读取如下：`df = pd.get_dummies(df)`。
 
 现在，我们需要将数据集格式化为特征和标签，并将其拆分为训练集和测试集。
 
-![](img/606044_1_En_12_Figaaz_HTML.png)
-
-一段代码片段，将数据集格式化为 x 和 y，其中 y 为以分钟为单位的耗时，并拆分为训练集和测试集。
+一段代码片段，将数据集格式化为`x`和`y`，其中`y`为以分钟为单位的耗时，并拆分为训练集和测试集。
 
 让我们训练模型并评估其性能。
-
-![](img/606044_1_En_12_Figaaaa_HTML.png)
 
 一段代码片段训练模型，通过随机森林回归器评估其性能，并获得结果。
 
@@ -4454,53 +4160,41 @@ T. T. Teoh, Y. J. Goh
 
 我们将使用 Python Optimal Transport 包来完成此任务 [6]。
 
-![](img/606044_1_En_12_Figaaab_HTML.png)
-
-两段代码片段导入`o t`并安装`POT`，导入`n p`、`plot`、`time`和`o t`。
+两段代码片段导入`ot`并安装`POT`，导入`np`、`plot`、`time`和`ot`。
 
 我们使用的数据是通过 Google 地图查询曼哈顿的面包店和咖啡馆提取的。合成了虚构的生产和销售值，两者加起来是相同数量的羊角面包。该文件可从 [6] 下载：
 
-[`​github.​com/​PythonOT/​POT/​blob/​master/​data/​manhattan.​npz?​raw=​true`](https://github.com/PythonOT/POT/blob/master/data/manhattan.npz?raw=true)
+[`github.com/PythonOT/POT/blob/master/data/manhattan.npz?raw=true`](https://github.com/PythonOT/POT/blob/master/data/manhattan.npz?raw=true)
 
 在这种情况下，解决方案将通过寻找推土机距离来生成。推土机距离是在给定成本矩阵的情况下，将一个分布（羊角面包的生产）转换为另一个分布（羊角面包的消费）所产生的最小成本。
-
-![](img/606044_1_En_12_Figaaac_HTML.png)
 
 一段代码片段导入曼哈顿供应链的加载数据，并打印面包店产量、咖啡馆销量和羊角面包总数。输出结果在底部标出。
 
 让我们在地图上绘制位置和供应/需求数量。较大的圆圈代表较大的需求/供应量。
 
-![](img/606044_1_En_12_Figaaad_HTML.png)
-
 一段代码片段用于绘制地图，标记面包店和咖啡馆，并将标题设为“曼哈顿面包店和咖啡馆”。底部的输出显示 0.5, 1.0, Manhattan Bakeries and cafes。
 
-![](img/606044_1_En_12_Figg_HTML.gif) 一张谷歌地球地图用两种不同颜色的点标记了曼哈顿的面包店和咖啡馆。
+一张谷歌地球地图用两种不同颜色的点标记了曼哈顿的面包店和咖啡馆。
 
 现在，我们将计算面包店和咖啡馆之间的成本矩阵，这将是运输成本矩阵。`ot.dist`将返回位置之间的欧几里得距离平方。它也可以返回其他距离度量，如曼哈顿距离。这个成本矩阵也可以使用其他方法填充，例如前面例子中的估计配送时间，甚至是度量的融合。
 
-![](img/606044_1_En_12_Figaaae_HTML.png)
+一组代码行绘制地图，定义字体大小、字体粗细、`ha`和`va`。标题设为“曼哈顿面包店和咖啡馆”。它计算面包店和咖啡馆之间的运输成本矩阵。
 
-一组代码行绘制地图，定义字体大小、字体粗细、`h a`和`v a`。标题设为“曼哈顿面包店和咖啡馆”。它计算面包店和咖啡馆之间的运输成本矩阵。
-
-![](img/606044_1_En_12_Figh_HTML.gif) 两张图片。1. 一张谷歌地球地图用两种不同颜色的点标记了曼哈顿的面包店和咖啡馆。2. 一张标记为“成本矩阵”的热力图，以不同颜色梯度绘制了面包店与咖啡馆的关系。比例尺范围从 0 到 200000。
+两张图片。1. 一张谷歌地球地图用两种不同颜色的点标记了曼哈顿的面包店和咖啡馆。2. 一张标记为“成本矩阵”的热力图，以不同颜色梯度绘制了面包店与咖啡馆的关系。比例尺范围从 0 到 200000。
 
 矩阵图像中的红色单元格表示距离较远、因此运输成本较高的面包店和咖啡馆，而蓝色单元格则表示彼此较近的面包店和咖啡馆（基于欧几里得距离平方）。
 
 现在，让我们使用`ot.emd`来寻找解决方案。
 
-![](img/606044_1_En_12_Figaaaf_HTML.png)
-
-一段代码片段使用`o t dot e m d`寻找面包店生产和咖啡馆生产的解决方案，并打印以秒为单位的时间。输出结果在底部标出。
+一段代码片段使用`ot.emd`寻找面包店生产和咖啡馆生产的解决方案，并打印以秒为单位的时间。输出结果在底部标出。
 
 现在让我们可视化解决方案。粗线应显示需要从一个面包店运输到另一个面包店的较大量的羊角面包。
 
-![](img/606044_1_En_12_Figaaag_HTML.png)
-
 一段代码片段绘制矩阵和地图，将地图标题设为“曼哈顿面包店和咖啡馆”，并计算面包店和咖啡馆之间的成本矩阵。
 
+
+
 ![](img/606044_1_En_12_Figi_HTML.gif) 两张图。1. 一张地图用数字标记了曼哈顿的面包店和咖啡馆。数字由实线连接。2. 一张面包店与咖啡馆的运输矩阵图，以不同颜色绘制单元格值。最大单元格值为 0。
-
-
 
 我们也可以计算最小化的损失值用于比较。
 
@@ -4510,55 +4204,47 @@ T. T. Teoh, Y. J. Goh
 
 **练习**
 
-1.  列出供应链部门的三个不同角色和职责。
+1. 列出供应链部门的三个不同角色和职责。
 
-2.  对于下面供应链周期的每个阶段，解释对每个阶段进行改进将如何影响供应链。
+2. 对于下面供应链周期的每个阶段，解释对每个阶段进行改进将如何影响供应链。
+   - 规划
+   - 采购
+   - 制造
+   - 交付
+   - 退货
 
-    *   规划
+3. 列出三个供应链模型的例子并说明其优点。
 
-    *   采购
+4. 定义牛鞭效应。
 
-    *   制造
+5. 列出订单数量波动的三个潜在原因。
 
-    *   交付
+6. 提供三个减少牛鞭效应的解决方案。
 
-    *   退货
+7. 识别供应链管理中的三个不同挑战。
 
-3.  列出三个供应链模型的例子并说明其优点。
+8. 对于第 7 点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
 
-4.  定义牛鞭效应。
+9. 使用几个产品的谷歌趋势数据进行需求预测：
+   - 无檐小便帽
+   - 手提袋
+   - 自行车
 
-5.  列出订单数量波动的三个潜在原因。
-
-6.  提供三个减少牛鞭效应的解决方案。
-
-7.  识别供应链管理中的三个不同挑战。
-
-8.  对于第 7 点中列出的每个挑战，找出一种人工智能可能用于缓解该问题的方法。
-
-9.  使用几个产品的谷歌趋势数据进行需求预测：
-
-    *   无檐小便帽
-
-    *   手提袋
-
-    *   自行车
-
-    观察产品趋势之间的差异，并确定哪种趋势和季节性更适合它们。
+   观察产品趋势之间的差异，并确定哪种趋势和季节性更适合它们。
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2023 年。T. T. Teoh, Y. J. Goh《商业管理中的人工智能》《机器学习：基础、方法与应用》[`doi.org/10.1007/978-981-99-4558-0_13`](https://doi.org/10.1007/978-981-99-4558-0_13)
 
 # 13. 运营管理中的人工智能
 
-Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加坡，新加坡(2)新加坡，新加坡 Teik Toe Teoh（通讯作者）电子邮件：ttteoh@ntu.edu.sgYu Jin Goh（通讯作者）电子邮件：yujin_g1995@hotmail.com
+Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)(1)新加坡南洋理工大学，新加坡，新加坡(2)新加坡，新加坡 Teik Toe Teoh（通讯作者）电子邮件：`ttteoh@ntu.edu.sg`Yu Jin Goh（通讯作者）电子邮件：`yujin_g1995@hotmail.com`
 
 > **学习成果**
 >
-> *   理解运营部门的角色和职责。
-> *   解释业务流程管理中执行的步骤。
-> *   解释六西格玛中执行的步骤。
-> *   识别人工智能可以应用于运营管理的方式。
-> *   开发用于预测根本原因、预测机器故障和执行流程自动化的人工智能解决方案。
+> - 理解运营部门的角色和职责。
+> - 解释业务流程管理中执行的步骤。
+> - 解释六西格玛中执行的步骤。
+> - 识别人工智能可以应用于运营管理的方式。
+> - 开发用于预测根本原因、预测机器故障和执行流程自动化的人工智能解决方案。
 
 ## 13.1 运营管理简介
 
@@ -4574,23 +4260,23 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 业务流程管理的生命周期包括五个步骤，如图 13.1 所示：
 
-1.  设计和分析如何改进和优化流程的想法。
+1. 设计和分析如何改进和优化流程的想法。
 
-    ![](img/606044_1_En_13_Fig1_HTML.png)
+   ![](img/606044_1_En_13_Fig1_HTML.png)
 
-    一个循环图表示业务流程管理下的流程循环。这些流程包括设计、建模、执行、监控和优化。
+   一个循环图表示业务流程管理下的流程循环。这些流程包括设计、建模、执行、监控和优化。
 
-    图 13.1
+   图 13.1
 
-    业务流程管理 [5]
+   业务流程管理 [5]
 
-2.  建模这些变更将如何影响流程和整个组织。
+2. 建模这些变更将如何影响流程和整个组织。
 
-3.  使用允许您轻松创建和编辑新流程的软件来执行您的新流程。
+3. 使用允许您轻松创建和编辑新流程的软件来执行您的新流程。
 
-4.  监控和控制您的流程，以确保它们正常运行。
+4. 监控和控制您的流程，以确保它们正常运行。
 
-5.  持续优化和完善您的实施。
+5. 持续优化和完善您的实施。
 
 在某些情况下，重新设计您的业务流程比进行渐进式改进更可取。这意味着您从头开始重新创建您的业务程序。有时，新技术可以帮助简化这项任务，使其比当前的运营流程更容易。
 
@@ -4610,15 +4296,11 @@ DMAIC 是实施六西格玛方法论最广泛使用的工具。它通过 5 个�
 
 定义 – 测量 – 分析 – 改进 – 控制
 
-*   **定义**：确定特定制造流程的问题以及如何改进它。确定要使用的适当工具或资源。
-
-*   **测量**：量化流程的性能。这有助于找出提高性能的最佳前进道路。
-
-*   **分析**：分析流程以找出哪里做错了或可以改进的地方。
-
-*   **改进**：确定解决方案并确定最佳前进选项。
-
-*   **控制**：在每个新流程中进行微小的更改，以便结果可以轻松地与之前的结果进行比较，以确定情况是否正在改善。
+- **定义**：确定特定制造流程的问题以及如何改进它。确定要使用的适当工具或资源。
+- **测量**：量化流程的性能。这有助于找出提高性能的最佳前进道路。
+- **分析**：分析流程以找出哪里做错了或可以改进的地方。
+- **改进**：确定解决方案并确定最佳前进选项。
+- **控制**：在每个新流程中进行微小的更改，以便结果可以轻松地与之前的结果进行比较，以确定情况是否正在改善。
 
 ### 13.1.3 供应链管理（SCM）与运营管理（OM）
 
@@ -4626,47 +4308,45 @@ DMAIC 是实施六西格玛方法论最广泛使用的工具。它通过 5 个�
 
 以下是供应链管理和运营管理之间的一些差异[4]：
 
-*   **流程管理与职能管理**
+- **流程管理与职能管理**
 
-    供应链管理主要是管理商品和服务的流动。另一方面，运营管理主要是管理运营或职能。
+  供应链管理主要是管理商品和服务的流动。另一方面，运营管理主要是管理运营或职能。
 
-*   **公司内部关注与公司外部关注**
+- **公司内部关注与公司外部关注**
 
+  供应链管理主要关注公司或贸易外部发生的事件，例如将产品交付到指定区域、采购材料等，而运营管理则主要关注企业或贸易内部发生的活动。
 
+- **供应与流程**
 
-供应链管理主要关注公司或贸易外部发生的事件，例如将产品交付到指定区域、采购材料等，而运营管理则主要关注企业或贸易内部发生的活动。
+  供应链管理管理的是货物和产品的供应或流动，而运营管理管理的是货物和产品的流程。
 
-*   **供应与流程**
+- **评估与规划**
 
-    供应链管理管理的是货物和产品的供应或流动，而运营管理管理的是货物和产品的流程。
+  供应链管理的大部分时间用于评估，即根据定性和定量标准分析和批准分销商，以及可协商合同，即在各方之间创建合同。相比之下，运营管理的大部分时间用于规划、指导、安排和执行。
 
-*   **评估与规划**
+- **供应链活动与发展活动**
 
-    供应链管理的大部分时间用于评估，即根据定性和定量标准分析和批准分销商，以及可协商合同，即在各方之间创建合同。相比之下，运营管理的大部分时间用于规划、指导、安排和执行。
+  供应链管理流程涉及所有供应链活动的设计、规划、执行、控制和监控。运营管理流程包括规划、协调和指导工作，从而促进发展。
 
-*   **供应链活动与发展活动**
+- **降低运营成本与增加收入**
 
-    供应链管理流程涉及所有供应链活动的设计、规划、执行、控制和监控。运营管理流程包括规划、协调和指导工作，从而促进发展。
+  供应链管理的好处包括降低运营成本、增加现金流、降低风险、改善质量控制等。运营管理的好处包括增加收入、提高员工敬业度、提升客户满意度、改善产品质量等。
 
-*   **降低运营成本与增加收入**
+- **目标差异**
 
-    供应链管理的好处包括降低运营成本、增加现金流、降低风险、改善质量控制等。运营管理的好处包括增加收入、提高员工敬业度、提升客户满意度、改善产品质量等。
-
-*   **目标差异**
-
-    供应链管理的主要目标是增加产生的总价值、提高整体组织绩效、有效管理库存等，而运营管理的主要目标是利用组织资源开发产品、服务或商品、提升客户满意度，并按时提供所需质量的物品。
+  供应链管理的主要目标是增加产生的总价值、提高整体组织绩效、有效管理库存等，而运营管理的主要目标是利用组织资源开发产品、服务或商品、提升客户满意度，并按时提供所需质量的物品。
 
 ## 13.2 人工智能在运营管理中的应用
 
 人工智能可以通过高效利用数据预测事件，在许多方面提高业务运营效率。这可以帮助运营经理减少员工的重复性工作，或提供有助于降低组织成本的见解。人工智能应用于业务运营的一些示例如下：
 
-1.  **预测运营故障**：这有助于标记异常情况，使组织能够避免重大灾难。此类人工智能系统应能够监控材料、机器和设备，以预测潜在故障。此外，它们还可以扩展到与客户交互的系统，如订单和供应采购。
+1. **预测运营故障**：这有助于标记异常情况，使组织能够避免重大灾难。此类人工智能系统应能够监控材料、机器和设备，以预测潜在故障。此外，它们还可以扩展到与客户交互的系统，如订单和供应采购。
 
-2.  **自动化重复性流程**：通过将日常事务外包给“智能”技术，员工可以专注于更具附加值的工作，单元可以以更少的人员更高效地运行。
+2. **自动化重复性流程**：通过将日常事务外包给“智能”技术，员工可以专注于更具附加值的工作，单元可以以更少的人员更高效地运行。
 
-3.  **预测故障原因**：可以将经常发生的常见问题输入这些智能算法，以帮助推荐处理运营中发生事件的最佳方法。
+3. **预测故障原因**：可以将经常发生的常见问题输入这些智能算法，以帮助推荐处理运营中发生事件的最佳方法。
 
-4.  **改进产品质量检查**：通过使用人工智能，利用历史数据训练模型来检测缺陷，可以在质量检查过程中标记异常，从而减少制造过程中的产品缺陷，提高制造过程的质量。
+4. **改进产品质量检查**：通过使用人工智能，利用历史数据训练模型来检测缺陷，可以在质量检查过程中标记异常，从而减少制造过程中的产品缺陷，提高制造过程的质量。
 
 ## 13.3 人工智能在运营中的应用
 
@@ -4680,9 +4360,9 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 例如，症状可能是用户看到一条消息：“我们无法保存您的更改。请联系管理员。”这可能是由于数据库没有磁盘空间。IT 运营人员需要时间来找出根本原因，这个调查过程可能会显著影响解决时间。这可能需要其他专家的帮助，可能是开发人员或产品供应商，这可能会延长解决时间。人工智能可以通过观察症状并帮助对可能的根本原因进行数据驱动的猜测，从而帮助员工更快地修复根本原因。在这个例子中，我们将构建一个 AI 模型，该模型可以使用从日志中提取的特征来帮助预测所面临问题的根本原因。
 
-我们将使用的数据名为 `root_cause_analysis.csv`。可以从 [1] 获取：
+我们将使用的数据名为`root_cause_analysis.csv`。可以从 [1] 获取：
 
-[`​www.​kaggle.​com/​datasets/​aryashah2k/​datasets-in-it-ops-applied-ai`](https://www.kaggle.com/datasets/aryashah2k/datasets-in-it-ops-applied-ai)。
+[`www.kaggle.com/datasets/aryashah2k/datasets-in-it-ops-applied-ai`](https://www.kaggle.com/datasets/aryashah2k/datasets-in-it-ops-applied-ai)。
 
 此数据描述了用户报告的各种问题的观察症状，由 IT 运营工程师收集。每个症状是一个单独的属性，其值包含 1（如果观察到症状）或 0（如果未观察到）。症状包括 CPU 负载、内存负载、延迟，以及日志文件中是否出现某些特定错误代码。根本原因属性是目标变量，包含根本原因的类别。
 
@@ -4690,7 +4370,7 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 我们将首先加载数据集并对其进行预处理，使其准备好供机器学习使用。
 
-首先，我们使用 `read_csv` 方法将 CSV 加载到 Pandas 数据框中。然后，我们打印数据框的数据类型和内容，以检查加载是否成功。
+首先，我们使用`read_csv`方法将 CSV 加载到 Pandas 数据框中。然后，我们打印数据框的数据类型和内容，以检查加载是否成功。
 
 接下来，我们需要将数据转换为可使用的格式。在这种情况下，根本原因是文本，需要转换为整数。我们将使用 Scikit-learn 中的标签编码器将根本原因转换为整数。然后，我们将特征分离为 X，标签分离为 Y。
 
@@ -4700,17 +4380,15 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 ![](img/606044_1_En_13_Figaab_HTML.png)
 
-一段代码的示例输出，显示了 `I D`、`C P U load`、`memory load`、`delay`、`errors from 1000 to 1003` 和 `root cause` 的数据类型，以及一个表示上述标签值的表格。
+一段代码的示例输出，显示了`ID`、`CPU load`、`memory load`、`delay`、`errors from 1000 to 1003`和`root cause`的数据类型，以及一个表示上述标签值的表格。
 
 ![](img/606044_1_En_13_Figaac_HTML.png)
 
-一段代码片段，用于将输入数据转换为 ML 算法可用的格式。它将 Pandas 数据框转换为 numpy 向量，提取特征变量 `X` 和目标变量 `Y`，并打印特征和目标变量的形状。
+一段代码片段，用于将输入数据转换为 ML 算法可用的格式。它将 Pandas 数据框转换为 numpy 向量，提取特征变量`X`和目标变量`Y`，并打印特征和目标变量的形状。
 
 ![](img/606044_1_En_13_Figaad_HTML.png)
 
-一段代码的示例输出，显示了特征变量的形状 `(1000, 7)` 和目标变量的形状 `1000`。
-
-
+一段代码的示例输出，显示了特征变量的形状`(1000, 7)`和目标变量的形状`1000`。
 
 让我们创建一个决策树模型，根据症状来预测根本原因。决策树模型使我们能够追溯可能导致观察到错误的各种条件。为了用一个更简单的例子来说明这一点，我们将`max_depth`设置为 3，并可视化训练好的模型。
 
@@ -4780,7 +4458,7 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 在这个例子中，我们将为斯堪尼亚卡车的空气压力系统开发一个预测性维护模型。数据集可以在这里获取 [7]：
 
-[`​www.​kaggle.​com/​datasets/​uciml/​aps-failure-at-scania-trucks-data-set`](https://www.kaggle.com/datasets/uciml/aps-failure-at-scania-trucks-data-set)。
+[`www.kaggle.com/datasets/uciml/aps-failure-at-scania-trucks-data-set`](https://www.kaggle.com/datasets/uciml/aps-failure-at-scania-trucks-data-set)。
 
 该集合由从正常使用中的大型斯堪尼亚车辆获取的数据组成。所考虑的系统是空气压力系统，它为卡车的各种任务（如制动和换挡）提供压缩空气。数据集的正类由给定 APS 系统组件的组件故障组成。负类中的卡车因与 APS 无关的原因而发生故障。数据是专家选择的所有可用数据的一个子集。
 
@@ -4790,18 +4468,19 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 在`aps_failure_training_set_processed_8bit.csv`和`aps_failure_test_set_processed_8bit.csv`中已经应用于数据预处理的步骤如下：
 
-1.  将缺失字段（如“na”）替换为`NaN`。
-2.  将二值列`class`映射为{ -1, 1}，而不是 1 和 0，用于使用双曲正切函数`tanh()`作为激活函数的神经网络模型。
-3.  使用`fancyimpute` Python 包的 K 近邻估计分别填充训练和测试数据中的缺失字段。
-4.  在训练数据中将特征列归一化为零均值、单位方差。将为训练数据计算的归一化系数应用于测试数据。
+1. 将缺失字段（如“na”）替换为`NaN`。
+
+2. 将二值列`class`映射为{ -1, 1}，而不是 1 和 0，用于使用双曲正切函数`tanh()`作为激活函数的神经网络模型。
+
+3. 使用`fancyimpute` Python 包的 K 近邻估计分别填充训练和测试数据中的缺失字段。
 
 
 
-将特征列裁剪到  ![$$-$$ 1, 1] 范围内，以减弱异常值的影响。
+在训练数据中将特征列归一化为零均值、单位方差。将为训练数据计算的归一化系数应用于测试数据。
 
-6.  6.
+将特征列裁剪到 `[-1, 1]` 范围内，以减弱异常值的影响。
 
-    降低数据精度，使每个值能用单个字节表示。在此步骤之前，所有字段都在  ![$$-$$ 1, 1] 范围内，且数据类型为 `np.float32`。此步骤之后，它们处于  ![$$-$$ 0.9921875, 0.9921875] 范围内。
+降低数据精度，使每个值能用单个字节表示。在此步骤之前，所有字段都在 `[-1, 1]` 范围内，且数据类型为 `np.float32`。此步骤之后，它们处于 `[-0.9921875, 0.9921875]` 范围内。
 
 让我们从导入数据开始。
 
@@ -4813,7 +4492,7 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 ![](img/606044_1_En_13_Figaan_HTML.png)
 
-一段代码定义了 `cost 1` 和 `cost 2` 的值，进行预测，并打印出每天检查所有卡车的成本、不检查卡车的成本以及最小成本。
+一段代码定义了 `cost1` 和 `cost2` 的值，进行预测，并打印出每天检查所有卡车的成本、不检查卡车的成本以及最小成本。
 
 ![](img/606044_1_En_13_Figaao_HTML.png)
 
@@ -4853,7 +4532,7 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 ![](img/606044_1_En_13_Figaav_HTML.png)
 
-一段代码用于使用 SMOTE 对训练集 `X` 和 `Y` 进行过采样，并将值存储在 `X train 2` 和 `Y train 2` 中。
+一段代码用于使用 SMOTE 对训练集 `X` 和 `Y` 进行过采样，并将值存储在 `X_train_2` 和 `Y_train_2` 中。
 
 ![](img/606044_1_En_13_Figaaw_HTML.png)
 
@@ -4883,258 +4562,206 @@ IT 运营每天会收到用户大量的服务事件。这些事件通常只描�
 
 在这个例子中，我们将介绍如何使用 UiPath [3] 通过 RPA 自动化表单填写过程。
 
-步骤 1：让我们首先创建一个包含虚假个人详细信息的 `csv` 文件，如下图 13.3 所示。Google 表单将使用这些数据进行填充。
+**步骤 1：** 让我们首先创建一个包含虚假个人详细信息的 `csv` 文件，如下图 13.3 所示。Google 表单将使用这些数据进行填充。
 
 ![](img/606044_1_En_13_Fig3_HTML.png)
 
 一张电子表格的截图，显示了姓名、电子邮件和地址的详细信息。有 3 行数据。
 
-图 13.3
+图 13.3 步骤 1：示例 Excel
 
-步骤 1：示例 Excel
-
-步骤 2：打开你的 UiPath Studio，点击“Process”，如图 13.4 所示。
+**步骤 2：** 打开你的 UiPath Studio，点击“Process”，如图 13.4 所示。
 
 ![](img/606044_1_En_13_Fig4_HTML.png)
 
 一张截图显示了在 UiPath Studio 应用程序中开始新项目的界面。它在“新项目”菜单下的右侧面板中突出了“Process”选项。
 
-图 13.4
+图 13.4 步骤 2：点击 Process
 
-步骤 2：点击 Process
-
-步骤 3：为你的流程选择一个名称，然后点击“Create”按钮，如图 13.5 所示。
+**步骤 3：** 为你的流程选择一个名称，然后点击“Create”按钮，如图 13.5 所示。
 
 ![](img/606044_1_En_13_Fig5_HTML.png)
 
 一个标题为“New Blank Process”的对话框截图。有用于输入名称、位置、描述和兼容性的框，以及选择创建空白项目的语言。
 
-图 13.5
+图 13.5 步骤 3：创建流程
 
-步骤 3：创建流程
-
-步骤 4：点击“Open Main Workflow”，如图 13.6 所示。
+**步骤 4：** 点击“Open Main Workflow”，如图 13.6 所示。
 
 ![](img/606044_1_En_13_Fig6_HTML.png)
 
-
-
 一张 UiPath Studio 应用程序的截图，展示了打开主窗口的界面。顶部选中了“设计”选项卡。左侧面板是项目列表，右侧面板显示了对象仓库下的描述。
 
-图 13.6
+图 13.6 步骤 4：打开工作流
 
-## 步骤 4：打开工作流
-
-## 步骤 5：创建序列活动
-
-步骤 5：点击“在此处放置活动”，然后从活动框中搜索“序列”活动，如图 13.7 所示。
+**步骤 5：** 点击“在此处放置活动”，然后从活动框中搜索“序列”活动，如图 13.7 所示。
 
 ![](img/606044_1_En_13_Fig7_HTML.png)
 
 一张截图高亮显示了搜索结果中的序列选项，以及一个主序列对话框，其中显示了一个用于放置活动的图标。
 
-图 13.7
+图 13.7 步骤 5：创建序列活动
 
-## 步骤 6：添加读取 CSV 操作
-
-步骤 6：选择序列活动后，点击“在此处放置活动”，搜索 `Read CSV` 活动，并将其添加，如图 13.8 所示。`Read CSV` 活动用于读取 CSV 文件。
+**步骤 6：** 选择序列活动后，点击“在此处放置活动”，搜索 `Read CSV` 活动，并将其添加，如图 13.8 所示。`Read CSV` 活动用于读取 CSV 文件。
 
 ![](img/606044_1_En_13_Fig8_HTML.png)
 
 一张截图高亮显示了搜索栏下的“读取 CSV”结果，以及一个标题为“序列”的对话框，位于主序列下方，其中显示了一个用于放置活动的图标。
 
-图 13.8
+图 13.8 步骤 6：添加读取 CSV 操作
 
-## 步骤 7：创建变量
-
-步骤 7：点击文件夹图标以提供 CSV 文件的地址。然后，通过点击“+”图标，接着点击“创建变量”来创建一个新的输出变量，如图 13.9 所示。勾选 CSV 表头文件，以便我们可以使用 CSV 表头，如 Name、Address 和 Contact。
+**步骤 7：** 点击文件夹图标以提供 CSV 文件的地址。然后，通过点击“+”图标，接着点击“创建变量”来创建一个新的输出变量，如图 13.9 所示。勾选 CSV 表头文件，以便我们可以使用 CSV 表头，如 Name、Address 和 Contact。
 
 ![](img/606044_1_En_13_Fig9_HTML.png)
 
 一张截图展示了创建变量的界面。一个标题为“读取 CSV”的对话框在“序列”的添加按钮下方显示了 C 盘中的文件路径。它高亮显示了用于创建输出变量的“创建变量”选项。
 
-图 13.9
+图 13.9 步骤 7：创建变量
 
-## 步骤 8：命名变量
-
-步骤 8：将变量命名为 `data` 并按 Enter 键，如图 13.10 所示。
+**步骤 8：** 将变量命名为 `data` 并按 Enter 键，如图 13.10 所示。
 
 ![](img/606044_1_En_13_Fig10_HTML.png)
 
 一张标题为“读取 CSV”的对话框截图。“从文件读取”下方有一个文件路径，“输出到”下方有一个变量名。标记为“包含表头”的选项旁边有一个复选标记。
 
-图 13.10
+图 13.10 步骤 8：命名变量
 
-## 步骤 9：遍历行
-
-步骤 9：现在通过点击“+”按钮并在搜索栏中搜索来添加 `For Each Row` 活动，如图 13.11 所示。这将允许我们逐行处理 CSV 文件的每一行。
+**步骤 9：** 现在通过点击“+”按钮并在搜索栏中搜索来添加 `For Each Row` 活动，如图 13.11 所示。这将允许我们逐行处理 CSV 文件的每一行。
 
 ![](img/606044_1_En_13_Fig11_HTML.png)
 
 一张截图高亮显示了搜索结果中的一个选项，该选项读取“在数据表中遍历每一行”。在“读取 CSV”对话框的设置下方，高亮显示了一个加号图标。
 
-图 13.11
+图 13.11 步骤 9：遍历行
 
-## 步骤 10：遍历行
-
-步骤 10：在“ForEach”下，提供一个名为 `CurrentRow` 的迭代变量，如图 13.12 所示。在“In”下，点击我们之前在 `read_csv` 过程中定义的 `data` 变量。
+**步骤 10：** 在“ForEach”下，提供一个名为 `CurrentRow` 的迭代变量，如图 13.12 所示。在“In”下，点击我们之前在 `read_csv` 过程中定义的 `data` 变量。
 
 ![](img/606044_1_En_13_Fig12_HTML.png)
 
 一张标题为“在数据表中遍历每一行”的对话框截图。它表示了数据中每一行的设置。一个下拉列表包含一系列以前缀项“data”开头的选项。
 
-图 13.12
+图 13.12 步骤 10：遍历行
 
-## 步骤 11：打开网页
-
-步骤 11：现在在您选择的浏览器中打开要填写的 Google 表单链接，如图 13.13 所示。
+**步骤 11：** 现在在您选择的浏览器中打开要填写的 Google 表单链接，如图 13.13 所示。
 
 ![](img/606044_1_En_13_Fig13_HTML.png)
 
 一张网页浏览器的截图，显示了一个 Google 表单，用于在指定位置输入姓名、电子邮件和地址。底部有一个提交按钮。
 
-图 13.13
+图 13.13 步骤 11：打开网页
 
-## 步骤 12：打开网页
-
-步骤 12：现在在每一行活动的主体中，点击“+”按钮并添加 `Use Application/Browser` 活动，如图 13.14 所示。这将允许我们打开浏览器。
+**步骤 12：** 现在在每一行活动的主体中，点击“+”按钮并添加 `Use Application/Browser` 活动，如图 13.14 所示。这将允许我们打开浏览器。
 
 ![](img/606044_1_En_13_Fig14_HTML.png)
 
 一张截图显示了关键词“browser”的 8 个搜索结果。它高亮显示了第一个名为“use application slash browser”的选项。它还高亮显示了底部用于添加活动的加号图标。
 
-图 13.14
+图 13.14 步骤 12：打开网页
 
-## 步骤 13：选择要自动化的应用程序
-
-步骤 13：点击“指示要自动化的应用程序”按钮，如图 13.15 所示。
+**步骤 13：** 点击“指示要自动化的应用程序”按钮，如图 13.15 所示。
 
 ![](img/606044_1_En_13_Fig15_HTML.png)
 
 一张截图高亮显示了“Use application slash browser”的界面。它高亮显示了一个读取“指示要自动化应用程序”的选项。
 
-图 13.15
+图 13.15 步骤 13：选择要自动化的应用程序
 
-## 步骤 14：设置自动键入
-
-步骤 14：在“浏览器 URL”下提供 Google 表单链接。点击“+”号，搜索“type into”活动，并将其添加到序列中，如图 13.16 所示。在此示例中，我们将创建 3 组“type into”活动，因为我的 Google 表单中有 3 个字段，但您可以根据需要添加任意数量。
+**步骤 14：** 在“浏览器 URL”下提供 Google 表单链接。点击“+”号，搜索“type into”活动，并将其添加到序列中，如图 13.16 所示。在此示例中，我们将创建 3 组“type into”活动，因为我的 Google 表单中有 3 个字段，但您可以根据需要添加任意数量。
 
 ![](img/606044_1_En_13_Fig16_HTML.png)
 
 一张截图展示了设置自动键入的界面。它高亮显示了顶部标记为“type into”的选项。在底部，它显示了浏览器 URL 以及一个用于添加活动的加号按钮。
 
-图 13.16
+图 13.16 步骤 14：设置自动键入
 
-## 步骤 15：点击在 Edge 中指示
-
-步骤 15：首先确保您的 Google 表单已在 UiPath 后台打开，然后点击“在 Edge 中指示”（图 13.17）。
+**步骤 15：** 首先确保您的 Google 表单已在 UiPath 后台打开，然后点击“在 Edge 中指示”（图 13.17）。
 
 ![](img/606044_1_En_13_Fig17_HTML.png)
 
 一张标题为“type into”的对话框截图。它高亮显示了顶部一个标记为“在 Edge 中指示，个人详细信息”的按钮。有一个用于键入文本的区域，以及在键入前清空字段和在键入前点击的设置。
 
-图 13.17
+图 13.17 步骤 15：点击在 Edge 中指示
 
-## 步骤 16：点击网页中的锚点
-
-步骤 16：点击网页上要键入/添加数据的字段，并将其锚定到某个描述性内容上，如图 13.18 所示。
+**步骤 16：** 点击网页上要键入/添加数据的字段，并将其锚定到某个描述性内容上，如图 13.18 所示。
 
 ![](img/606044_1_En_13_Fig18_HTML.png)
 
 一张网页浏览器的截图，显示了一个用于输入个人详细信息的表单。有用于输入姓名、电子邮件和地址的空格。输入姓名的部分被高亮显示。
 
-图 13.18
+图 13.18 步骤 16：点击网页中的锚点
 
-## 步骤 17：将 CSV 文件中的值分配给变量
-
-步骤 17：键入 `CurrentRow("Name").toString` 以引用 CSV 文件中的 Name 变量，如图 13.19 所示。对“Type Into Activities”操作所需的所有字段重复步骤 14 到 17。
+**步骤 17：** 键入 `CurrentRow("Name").toString` 以引用 CSV 文件中的 Name 变量，如图 13.19 所示。对“Type Into Activities”操作所需的所有字段重复步骤 14 到 17。
 
 ![](img/606044_1_En_13_Fig19_HTML.png)
 
 一张标题为“Type into Name”的对话框截图。它高亮显示了一个下拉框，指示键入一个命令，该命令读取“current row, open parenthesis, name, closed parenthesis, dot to string”。
 
-图 13.19
+图 13.19 步骤 17：将 CSV 文件中的值分配给变量
 
-## 步骤 18：添加点击活动
-
-步骤 18：现在搜索“Click Activity”并将其添加，如图 13.20 所示。
+**步骤 18：** 现在搜索“Click Activity”并将其添加，如图 13.20 所示。
 
 ![](img/606044_1_En_13_Fig20_HTML.png)
 
 一张截图显示了关键词“click”的一组搜索结果，并高亮显示了第一个结果。它还高亮显示了底部用于添加点击活动的加号图标。
 
-图 13.20
+图 13.20 步骤 18：添加点击活动
 
-## 步骤 19：锚定提交按钮
-
-步骤 19：通过单击一次按钮，再单击一次“Submit”一词，将点击锚定到提交按钮上，如图 13.21 所示。
+**步骤 19：** 通过单击一次按钮，再单击一次“Submit”一词，将点击锚定到提交按钮上，如图 13.21 所示。
 
 ![](img/606044_1_En_13_Fig21_HTML.png)
 
 一张网页浏览器的截图，显示了一个用于输入个人详细信息的 Google 表单。有用于输入姓名、电子邮件和地址的空格。底部的提交按钮被高亮显示。
 
-图 13.21
+图 13.21 步骤 19：锚定提交按钮
 
+**步骤 20：** 点击“+”按钮并搜索“Navigate Browser”。将其添加到序列中，如图 13.22 所示。
 
-
-步骤 20：点击“ ![$$+$$](img/606044_1_En_13_Chapter_TeX_IEq6.png) ”按钮并搜索“Navigate Browser”。将其添加到序列中，如图 13.22 所示。![](img/606044_1_En_13_Fig22_HTML.png)
+![](img/606044_1_En_13_Fig22_HTML.png)
 
 截图高亮显示了名为“Navigate Browser”的选项路径。底部高亮显示了一个加号图标，用于添加“Navigate Browser”活动。
 
-图 13.22
+图 13.22 步骤 20：添加“Navigate Browser”活动
 
-步骤 20：添加“Navigate Browser”活动
+**步骤 21：** 选择“Close Tab”以关闭表单，如图 13.23 所示。
 
-步骤 21：选择“Close Tab”以关闭表单，如图 13.23 所示。![](img/606044_1_En_13_Fig23_HTML.png)
+![](img/606044_1_En_13_Fig23_HTML.png)
 
 截图高亮显示了在名为“Navigate Browser”的活动面板下关闭标签页的操作。
 
-图 13.23
+图 13.23 步骤 21：自动化关闭标签页
 
-步骤 21：自动化关闭标签页
-
-步骤 22：现在我们的流程已准备就绪，您只需点击绿色的“Play”按钮即可运行。RPA 脚本将读取 CSV 文件中所有可用的行，并将它们逐一填入 Google 表单，无需任何人工交互。
+**步骤 22：** 现在我们的流程已准备就绪，您只需点击绿色的“Play”按钮即可运行。RPA 脚本将读取 CSV 文件中所有可用的行，并将它们逐一填入 Google 表单，无需任何人工交互。
 
 此示例演示了如何使用 RPA 自动化重复性任务，例如将详细信息填入 Google 表单。RPA 还有许多其他有用的应用，例如发票自动化、员工入职、工资单自动化等等。各种业务运营的自动化有助于减少人工完成的任务量，从而提高整个企业的运营效率。
 
 **练习**
 
-1.  1.
-
-    列出运营部门的三个不同角色和职责。
-
-2.  2.
-
-    解释业务流程管理的目的，并列出涉及的五个步骤。
-
-3.  3.
-
-    解释六西格玛的目的，并列出涉及的五个步骤。
-
-4.  4.
-
-    识别运营管理中的三个不同挑战。
-
-5.  5.
-
-    对于第 4 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
-
-6.  6.
-
-    使用 UiPath 开发一个流程自动化机器人，该机器人可以帮助创建新账户并发送确认电子邮件。
+1. 列出运营部门的三个不同角色和职责。
+2. 解释业务流程管理的目的，并列出涉及的五个步骤。
+3. 解释六西格玛的目的，并列出涉及的五个步骤。
+4. 识别运营管理中的三个不同挑战。
+5. 对于第 4 点中列出的每个挑战，找出一种人工智能可以用来缓解该问题的方法。
+6. 使用 UiPath 开发一个流程自动化机器人，该机器人可以帮助创建新账户并发送确认电子邮件。
 
 © 作者，经 Springer Nature Singapore Pte Ltd. 独家许可，2023 年。T. T. Teoh, Y. J. Goh《商业管理中的人工智能》《机器学习：基础、方法与应用》[`doi.org/10.1007/978-981-99-4558-0_14`](https://doi.org/10.1007/978-981-99-4558-0_14)
 
 # 14. 企业金融中的人工智能
 
-Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加坡(2)新加坡，新加坡 Teik Toe Teoh（通讯作者）电子邮件：ttteoh@ntu.edu.sgYu Jin Goh（通讯作者）电子邮件：yujin_g1995@hotmail.com
+Teik Toe Teoh^(1) 和 Yu Jin Goh^(2)
+
+(1) 新加坡南洋理工大学，新加坡
+
+(2) 新加坡，新加坡
+
+Teik Toe Teoh（通讯作者）电子邮件：ttteoh@ntu.edu.sg
+
+Yu Jin Goh（通讯作者）电子邮件：yujin_g1995@hotmail.com
 
 > **学习成果：**
-
-> *   理解企业金融部门的角色和职责。
-> *   能够列出企业金融部门面临的一些挑战。
-> *   识别人工智能可以应用于企业金融的方式。
-> *   开发用于预测信用违约和信用卡欺诈的人工智能解决方案。
+> - 理解企业金融部门的角色和职责。
+> - 能够列出企业金融部门面临的一些挑战。
+> - 识别人工智能可以应用于企业金融的方式。
+> - 开发用于预测信用违约和信用卡欺诈的人工智能解决方案。
 
 ## 14.1 企业金融简介
 
@@ -5142,21 +4769,23 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 融资
 
+
+
 公司需要资金或资本来运营，有多种方式可以获得资金。财务部门负责决定公司的资本结构，并寻找资金来资助运营。企业可以使用多种工具为其运营融资。这些工具包括公司债券、银行贷款、股票和其他金融工具。为了获得所需的资金，财务部门需要协商贷款条款、与潜在投资者建立联系，并与现有股东保持关系。他们还必须考虑每种融资方式的利弊，以最好地匹配公司的需求。
 
-投资
+## 投资
 
 企业领导者寻求财务部门关于如何投资可用资金的指导。财务部门的顾问会识别企业可以抓住的有利可图的机会。他们通过分析各种机会的预期回报以及资助这些项目所需的资金，来比较不同的投资项目（公司内部和外部）。他们还需要决定资助哪些项目以及资助多少，以帮助公司实现利润最大化。
 
-风险分析
+## 风险分析
 
 评估财务风险是财务部门支持企业成功的方式之一。他们可以通过审查贷款条款、研究客户的信用记录以及审查行业价格变化来管理风险。通过对业务运营进行财务分析，财务部门可以建议企业采取最佳方式以最小化财务风险。
 
-账户管理
+## 账户管理
 
 应收账款和应付账款由财务部门成员监督。他们通过支付欠款、发送发票以及采取措施收回仍欠公司的款项，来确保组织履行其合同承诺。财务部门还负责跟踪和记录所有交易，以方便财务审计。
 
-合规
+## 合规
 
 财务部门还有助于维护对适用金融法规和政策的遵守。这包括审计公司的财务程序、与监管官员接触，并确保公司资产和财务记录相互一致。此外，他们负责准备任何必要的报告，以公开披露公司的收益或财务政策。
 
@@ -5164,27 +4793,19 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 将人工智能应用于企业金融至关重要。企业金融投资和交易是企业活动的关键形式，不仅对特定行业，而且对国家和地区经济，乃至整个社会都有重大影响。
 
-1.  (1)
+### 流程自动化
 
-    **流程自动化**
+流程自动化可用于财务部门，以简化重复性流程。可以使用人工智能和机器人流程自动化来处理索赔，通过提取信息和验证交易的合法性，检测和识别发票中的文本。还可以对文档进行分类，以便正确标记并路由到正确的团队。此类示例有助于减少财务团队花费的时间，并使他们能够执行更复杂的任务。
 
-    流程自动化可用于财务部门，以简化重复性流程。可以使用人工智能和机器人流程自动化来处理索赔，通过提取信息和验证交易的合法性，检测和识别发票中的文本。还可以对文档进行分类，以便正确标记并路由到正确的团队。此类示例有助于减少财务团队花费的时间，并使他们能够执行更复杂的任务。
+### 信用违约
 
-2.  (2)
+破产和违约对公司来说是重大风险，因为他们可能永远无法收回提供服务所得的现金，甚至无法收回借给债务人的资本。我们可以利用人工智能来预测破产，同时考虑与我们交易的公司的财务状况。更高的违约预测准确性将使企业能够更好地预测并计划有效地收回款项。
 
-    **信用违约**
-
-    破产和违约对公司来说是重大风险，因为他们可能永远无法收回提供服务所得的现金，甚至无法收回借给债务人的资本。我们可以利用人工智能来预测破产，同时考虑与我们交易的公司的财务状况。更高的违约预测准确性将使企业能够更好地预测并计划有效地收回款项。
-
-3.  (3)
-
-    **欺诈检测**
-
-
+### 欺诈检测
 
 欺诈是企业面临的另一种财务风险。企业可能因不良行为者实施的欺诈性交易而损失资金或库存。退单欺诈便是一例，客户在收到货物后，通过退单流程直接向支付处理商申请退款，而未通知商家。此类情况会导致库存损失，因为成本将由企业承担。人工智能可用于降低此类风险，通过标记潜在的欺诈活动，并提供交易为欺诈的概率。
 
-## 4. 执行监管
+## 执行监管
 
 企业运营需遵守所在国家的金融法规，未能遵守这些法规可能给企业带来不利后果。例如反洗钱法律，旨在防止非法资金伪装成合法交易。在此类情况下，人工智能可用于协助满足监管要求，通过促进身份验证和进行客户尽职调查。
 
@@ -5310,8 +4931,6 @@ Teik Toe Teoh^(1  ) 和 Yu Jin Goh^(2  )(1)新加坡南洋理工大学，新加�
 
 一个数组有两个值 `0.99846861` 和 `0`。
 
-
-
 正如你从混淆矩阵和召回率分数中看到的，由于类别不平衡，模型预测没有人会破产，因为此类案例非常罕见。为了应对不平衡的数据集，我们可以使用 SMOTE 来生成更多的少数类样本。
 
 SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在它们之间计算一条直线，然后通过沿该直线采样一个新点来生成一个新样本。
@@ -5322,27 +4941,27 @@ SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在�
 
 ![](img/606044_1_En_14_Figaaw_HTML.png)
 
-一段 Python 代码，用于从`IMBlearn`库导入`Smote`方法。
+一段 Python 代码，用于从 `IMBlearn` 库导入 `Smote` 方法。
 
 ![](img/606044_1_En_14_Figaax_HTML.png)
 
-一段 4 行的 Python 代码，用于从`SKlearn`导入`PCA`，并对`trainX`值进行拟合和转换。
+一段 4 行的 Python 代码，用于从 `SKlearn` 导入 `PCA`，并对 `trainX` 值进行拟合和转换。
 
 这是 SMOTE 处理前的少数类分布图。
 
 ![](img/606044_1_En_14_Figaay_HTML.png)
 
-一段 3 行的 Python 代码，用于导入`matplotlib`库并绘制数据的散点图。
+一段 3 行的 Python 代码，用于导入 `matplotlib` 库并绘制数据的散点图。
 
 ![](img/606044_1_En_14_Figaaz_HTML.png)
 
-一段 2 行的 Python 代码，使用`Matplotlib`绘图库绘制一个路径集合对象。
+一段 2 行的 Python 代码，使用 `Matplotlib` 绘图库绘制一个路径集合对象。
 
 ![](img/606044_1_En_14_Figd_HTML.gif) 导入数据的散点图集中在左侧，沿一个递增的斜率分布并分散开来。
 
 ![](img/606044_1_En_14_Figaaaa_HTML.png)
 
-一段 6 行的代码，使用`Smote`方法对数据集中的少数类进行过采样，并总结新的类别分布。
+一段 6 行的代码，使用 `Smote` 方法对数据集中的少数类进行过采样，并总结新的类别分布。
 
 ![](img/606044_1_En_14_Figaaab_HTML.png)
 
@@ -5350,17 +4969,17 @@ SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在�
 
 ![](img/606044_1_En_14_Figaaac_HTML.png)
 
-一段代码使用`PCA`转换训练数据并存储结果。
+一段代码使用 `PCA` 转换训练数据并存储结果。
 
 这是 SMOTE 处理后的少数类样本分布图。
 
 ![](img/606044_1_En_14_Figaaad_HTML.png)
 
-一段 2 行的代码绘制样本的两个`PCA`分量。
+一段 2 行的代码绘制样本的两个 `PCA` 分量。
 
 ![](img/606044_1_En_14_Figaaae_HTML.png)
 
-一段代码展示了`PCA`分量的输出。
+一段代码展示了 `PCA` 分量的输出。
 
 ![](img/606044_1_En_14_Fige_HTML.gif) 一个散点图，数据集中在水平轴的-1 到 1 之间，垂直轴的-2 到 2 之间。
 
@@ -5376,23 +4995,23 @@ SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在�
 
 ![](img/606044_1_En_14_Figaaah_HTML.png)
 
-一段代码创建了一个整数类型的二维数组，包含两行两列数据，数据类型为`int64`。第一行包含 1478 和 481，第二行包含 5 和 36。
+一段代码创建了一个整数类型的二维数组，包含两行两列数据，数据类型为 `int64`。第一行包含 1478 和 481，第二行包含 5 和 36。
 
 ![](img/606044_1_En_14_Figaaai_HTML.png)
 
-一段代码调用`balanced_accuracy_score`函数，参数为`testY`和预测标签。
+一段代码调用 `balanced_accuracy_score` 函数，参数为 `testY` 和预测标签。
 
 ![](img/606044_1_En_14_Figaaaj_HTML.png)
 
-输出值为`0.8162576725307835`。
+输出值为 `0.8162576725307835`。
 
 ![](img/606044_1_En_14_Figaaak_HTML.png)
 
-一段代码使用`recall_score`函数计算每个类别的召回率分数。
+一段代码使用 `recall_score` 函数计算每个类别的召回率分数。
 
 ![](img/606044_1_En_14_Figaaal_HTML.png)
 
-一段代码创建了一个包含两个浮点数元素的一维数组。第一个元素是`0.75446656`，第二个元素是`0.87804878`。
+一段代码创建了一个包含两个浮点数元素的一维数组。第一个元素是 `0.75446656`，第二个元素是 `0.87804878`。
 
 正如你所见，我们在平衡准确率分数上达到了 80.4%，并且能够在测试集中召回 85%的所有违约案例（因此，避免购买）。
 
@@ -5400,7 +5019,7 @@ SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在�
 
 ![](img/606044_1_En_14_Figaaam_HTML.png)
 
-一段代码将模型预测的概率赋值给一个名为`probability_of_default`的变量。
+一段代码将模型预测的概率赋值给一个名为 `probability_of_default` 的变量。
 
 ![](img/606044_1_En_14_Figaaan_HTML.png)
 
@@ -5408,27 +5027,27 @@ SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在�
 
 ![](img/606044_1_En_14_Figaaao_HTML.png)
 
-一段代码调用`confusion_matrix`函数，参数为`testY`和预测标签。
+一段代码调用 `confusion_matrix` 函数，参数为 `testY` 和预测标签。
 
 ![](img/606044_1_En_14_Figaaap_HTML.png)
 
-一段代码创建了一个二维数组，包含两行两列数据，数据类型为`int64`。第一行包含 1144 和 815，第二行包含 1 和 40。
+一段代码创建了一个二维数组，包含两行两列数据，数据类型为 `int64`。第一行包含 1144 和 815，第二行包含 1 和 40。
 
 ![](img/606044_1_En_14_Figaaaq_HTML.png)
 
-一段代码调用`balanced_accuracy_score`函数，参数为`testY`和预测标签。
+一段代码调用 `balanced_accuracy_score` 函数，参数为 `testY` 和预测标签。
 
 ![](img/606044_1_En_14_Figaaar_HTML.png)
 
-输出值为`0.7797905850421445`。
+输出值为 `0.7797905850421445`。
 
 ![](img/606044_1_En_14_Figaaas_HTML.png)
 
-一段代码使用`recall_score`函数计算每个类别的召回率分数。
+一段代码使用 `recall_score` 函数计算每个类别的召回率分数。
 
 ![](img/606044_1_En_14_Figaaat_HTML.png)
 
-一段代码创建了一个包含两个浮点数元素的一维数组。第一个元素是`0.58397141`，第二个元素是`0.97560976`。
+一段代码创建了一个包含两个浮点数元素的一维数组。第一个元素是 `0.58397141`，第二个元素是 `0.97560976`。
 
 正如你所见，将模型的阈值从 50%降低到 20%使我们能够更加保守。结果，我们检测到了 97.6%的所有违约案例。
 
@@ -5442,11 +5061,11 @@ SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在�
 
 在这个例子中，我们将开发一个能够准确检测欺诈性信用卡交易的模型[5]。这个问题很重要，因为误报的欺诈检测会给客户带来不便，而漏报则会导致信用卡公司蒙受经济损失。
 
-
-
 该数据集包含 2013 年 9 月欧洲信用卡持卡人进行的交易。除“时间”和“金额”特征外，交易数据已通过主成分分析（PCA）进行转换。“类别”特征表示交易是否为欺诈性交易（1）或非欺诈性交易（0）。该数据集高度不平衡，仅有 0.172%的交易为欺诈性交易。
 
 ![](img/606044_1_En_14_Figaaau_HTML.png)
+
+
 
 一段 12 行的代码，用于导入`Pandas`、`Seaborn`、`Matplotlib`和`Pipeline`等用于数据分析的各种库和模块，并执行带交叉验证的逻辑回归。
 
@@ -5560,8 +5179,6 @@ SMOTE 的操作方式是：在特征空间中选择两个相近的样本，在�
 
     在本练习中，尝试运用你目前所学的知识，开发一个可以对交易是否为欺诈性交易进行分类的模型。
 
-
-
 # 15. 商业法中的人工智能
 
 Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡，新加坡 Teik Toe Teoh 电子邮件：ttteoh@ntu.edu.sg
@@ -5591,12 +5208,19 @@ Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡�
 存在多种类型的企业结构，每种结构都受到法律的不同监管。以下是选择合适企业结构时的一些考虑因素 [3]：
 
 *   **税收**
+
     税务义务、纳税人和适用的税收豁免因企业的组织方式而异。
+
 *   **责任**
+
     在某些企业结构中，如果企业未能履行其财务义务，所有者的个人资产可能面临风险。
+
 *   **层级结构**
+
     企业层级结构的规模和职责因所选的企业组建结构而异。
+
 *   **文件和许可证**
+
     向实体备案和获得必要许可证的过程将因企业结构类型而异。因此，年度报告和文件要求也会有所不同。
 
 ### 15.1.1 企业类型
@@ -5604,26 +5228,36 @@ Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡�
 选择合适的企业类型进行运营是一项重要的战略，它将影响企业的运营方式。不同类型的企业结构具有不同的责任、义务、特权和限制。以下是一些不同的企业结构类型：
 
 *   **独资企业**
+
     在独资企业中，你和你的企业是同一实体。优点是设立成本较低，并且你对所有业务决策拥有完全控制权。缺点是没有责任保护，使你的个人资产面临风险。
+
 *   **合伙企业**
+
     合伙企业是由几个人共享资源来经营企业时形成的。这可以通过多种方式实现，但通常通过合伙协议正式确定，该协议规定了合伙人在企业中的所有权和损益比例。
+
     *   普通合伙：普通合伙中的所有合伙人享有平等的权利和义务。公司的日常管理由合伙人分担。
     *   有限合伙：这种企业结构中的一些合伙人是“沉默合伙人”，这意味着他们不对公司的责任负责。他们的主要义务是投资资金。在有限合伙中，至少有一名普通合伙人负责决策。由于沉默合伙人对业务的参与极少，他们的个人资产免于承担责任。普通合伙人是将自己资金置于风险之中的人。
     *   有限责任合伙：每个合伙人都对业务决策负责。然而，每个合伙人都免受其他合伙人的责任牵连。如果其他合伙人被起诉，合伙人可以免于失去个人资产的可能性。
     *   有限责任有限合伙：这些是普通合伙人和沉默合伙人都受到责任保护的有限合伙。
+
 *   **公司**
+
     公司是由投资者和董事会拥有的企业实体。营利性公司的目的是为股东的最大利益实现盈利。股东可以从获得投资回报的机会中受益，同时免受贷款人追索其个人资产的风险。
+
     *   S 型公司：S 型公司企业免于纳税。S 型公司最多只能有 100 名股东。
     *   C 型公司：C 型公司需缴纳双重征税，因此企业必须缴纳其税款。然而，其股东需缴纳个人所得税。C 型公司的成员数量没有限制。
     *   B 型公司：B 型公司，通常称为“公益公司”，是一种公司认证，确保公司的目标是造福公众（员工、客户、供应商等），而非其股东。目标是在创造利润的同时造福社会。B 型公司与 C 型公司一样，实行双重征税制度。
+
 *   **有限责任公司**
+
     有限责任公司是一种流行的企业结构。作为公司的优势包括潜在责任较低。有限责任公司防止公司成员披露个人资产来支付罚款。有限责任公司是穿透实体。成员在其个人纳税申报表上记录企业的利润和损失。这避免了公司面临的双重征税问题。
+
     *   单一成员有限责任公司：单一成员有限责任公司由个人或团体拥有。
     *   多成员有限责任公司：多成员有限责任公司有多个个人或团体注册为业务所有者。与其他企业一样，多成员有限责任公司必须提交纳税申报表。
+
 *   **非营利组织**
+
     非营利组织的成立是为了协助各类个人和公共实体。与其他企业不同，其使命宣言并非纯粹为了盈利，通常包含公司寻求服务的社会群体的语言。此外，许多公司的慈善性质使其有资格获得州和联邦税收减免。
-
-
 
 非营利组织和共益企业（B-Corps）有相似之处，但也存在显著差异。非营利组织不归任何人所有，而共益企业则由股东持有。
 
@@ -5691,10 +5325,7 @@ Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡�
 
 *   **文档自动化**
 
-
-
-
-文档自动化系统通常采用填空式方法，根据一组标准来生成定制化的法律文件。然而，生成文件所需的信息也可以通过迭代式的问答对话（例如聊天机器人）来获取。在这种情况下，文档自动化系统的用户界面与法律咨询系统的界面类似。
+    文档自动化系统通常采用填空式方法，根据一组标准来生成定制化的法律文件。然而，生成文件所需的信息也可以通过迭代式的问答对话（例如聊天机器人）来获取。在这种情况下，文档自动化系统的用户界面与法律咨询系统的界面类似。
 
 *   **法律咨询**
 
@@ -5710,7 +5341,9 @@ Teik Toe Teoh^(1, 2  )(1)南洋理工大学，新加坡，新加坡(2)新加坡�
 
 在本例中，我们将对美国证券交易委员会发布的一起关于证券操纵性交易的诉讼案件进行文本摘要。这将使用一个在法律文件摘要任务上预训练的模型来完成 [9]。
 
-所使用的文本提取自以下网站：[`​www.​sec.​gov/​news/​press-release/​2018-28`](https://www.sec.gov/news/press-release/2018-28)
+
+
+所使用的文本提取自以下网站：[`www.sec.gov/news/press-release/2018-28`](https://www.sec.gov/news/press-release/2018-28)
 
 要生成摘要，我们需要导入带有预训练权重的模型，对文本进行分词，然后在我们的文本上运行它。
 
@@ -5762,15 +5395,15 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 首先，让我们从以下链接下载数据集 [6]：
 
-[`​github.​com/​TheAtticusProjec​t/​cuad/​raw/​main/​data.​zip`](https://github.com/TheAtticusProject/cuad/raw/main/data.zip)。并将内容解压到名为 `cuad-data` 的文件夹中。
+[`github.com/TheAtticusProject/cuad/raw/main/data.zip`](https://github.com/TheAtticusProject/cuad/raw/main/data.zip)。并将内容解压到名为 `cuad-data` 的文件夹中。
 
-然后，我们将从 [`​zenodo.​org/​record/​4599830/​files/​roberta-base.​zip?​download=​1`](https://zenodo.org/record/4599830/files/roberta-base.zip?download=1) 下载模型权重，并将内容解压到名为 `cuad-model` 的文件夹中。
+然后，我们将从 [`zenodo.org/record/4599830/files/roberta-base.zip?download=1`](https://zenodo.org/record/4599830/files/roberta-base.zip?download=1) 下载模型权重，并将内容解压到名为 `cuad-model` 的文件夹中。
 
 接着，我们可以开始导入预训练模型、分词器以及用于问答的数据集。该模型此前已在此数据集上进行过训练，该数据集是为理解商业合同而整理的，因此能够回答关于合同的问题。
 
 ![](img/606044_1_En_15_Figaah_HTML.png)
 
-文本显示，questions，以及方括号内的 2。
+文本显示，`questions`，以及方括号内的 2。
 
 这是一个关于合同可能被问到的问题示例。
 
@@ -5780,7 +5413,7 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 ![](img/606044_1_En_15_Figaaj_HTML.png)
 
-文本显示，paragraph，以及方括号内的 0 到 1000。
+文本显示，`paragraph`，以及方括号内的 0 到 1000。
 
 这将是模型需要查阅的合同段落，以便为我们提供答案。
 
@@ -5804,9 +5437,6 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 如您所见，模型能够从提供的文本中确定协议日期。
 
-
-
-
 然而，你可能已经注意到，我们只将合同的前 1000 个字符输入了模型。Transformer 模型是使用固定长度输入进行训练的，不能输入超过其训练时所用的 token 数量。因此，我们需要通过将输入分割成多个块来解决这个问题，以便我们的网络能够逐个处理它们，然后合并结果。
 
 ![](img/606044_1_En_15_Figaao_HTML.png)
@@ -5819,7 +5449,7 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 一段代码片段，包含从输入文本中以给定格式形成问题和答案的函数。最后两行包括分配给导入数据的变量字符串。
 
-我们将使用`Squad Examples`和`Squad Results`来帮助我们处理大段文本的数据集。这是通过让网络预测每个单词是答案的起始 token 还是结束 token 来实现的。为此，问题将在从合同分割出的每个文本段中重复输入给网络。
+我们将使用 `Squad Examples` 和 `Squad Results` 来帮助我们处理大段文本的数据集。这是通过让网络预测每个单词是答案的起始 token 还是结束 token 来实现的。为此，问题将在从合同分割出的每个文本段中重复输入给网络。
 
 ![](img/606044_1_En_15_Figaaq_HTML.png)
 
@@ -5865,11 +5495,11 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 当律师面对一个情况（可能导致提起案件）时，如果有一个自动系统能够识别出一组涉及类似情况的相关先前案件，以及最适合给定情况的成文法/法案，这将对他/她非常有益。这样的系统不仅有助于律师，也能让普通人在咨询律师之前获得初步理解。它将帮助他/她识别其法律问题属于哪一类，他/她可以通过哪些法律行动（通过成文法）进行，以及类似案件的结果是什么（通过判例）。
 
-在本练习中，我们将开发一个人工智能法律研究助手，帮助按相关性对案件进行排序[1]。这将有助于提高律师进行法律研究时的效率，因为相关的案件更有可能首先呈现给他们。首先，我们需要下载数据集并将其放在名为`AILA_2019_dataset`的文件夹中。
+在本练习中，我们将开发一个人工智能法律研究助手，帮助按相关性对案件进行排序[1]。这将有助于提高律师进行法律研究时的效率，因为相关的案件更有可能首先呈现给他们。首先，我们需要下载数据集并将其放在名为 `AILA_2019_dataset` 的文件夹中。
 
 数据集可以从此网站获取[10]：
 
-[`​www.​kaggle.​com/​datasets/​ananyapam7/​legalai`](https://www.kaggle.com/datasets/ananyapam7/legalai)
+[`www.kaggle.com/datasets/ananyapam7/legalai`](https://www.kaggle.com/datasets/ananyapam7/legalai)
 
 完成后，我们可以通过导入相关的包和数据集开始。
 
@@ -5927,9 +5557,7 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 #### 数据预处理
 
-我们首先需要使用`RegEx`和`strip`将文本转换为小写，移除标点符号、数字和特殊字符。数字被移除，因为除了日期之外，它们通常不会为这些文本增加太多意义。
-
-
+我们首先需要使用 `RegEx` 和 `strip` 将文本转换为小写，移除标点符号、数字和特殊字符。数字被移除，因为除了日期之外，它们通常不会为这些文本增加太多意义。
 
 ![](img/606044_1_En_15_Figaaaj_HTML.png)
 
@@ -5973,7 +5601,7 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 ![](img/606044_1_En_15_Figaaar_HTML.png)
 
-一段文本输出，列出了编号为 0 到 4 的 5 个相关案例点，其下方有以下文本：Name clean underscore test, and d type object is listed under it.
+一段文本输出，列出了编号为 0 到 4 的 5 个相关案例点，其下方有以下文本：`Name clean underscore test`，以及 `d type object` 列于其下。
 
 ![](img/606044_1_En_15_Figaaas_HTML.png)
 
@@ -5995,7 +5623,7 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 ![](img/606044_1_En_15_Figaaaw_HTML.png)
 
-一段用于对文本进行分词的代码片段，包含以下输入函数：Corpus array processed, train array, query array, tokenized corpus array, and tokenized query array.
+一段用于对文本进行分词的代码片段，包含以下输入函数：`Corpus array processed`、`train array`、`query array`、`tokenized corpus array` 和 `tokenized query array`。
 
 ![](img/606044_1_En_15_Figaaax_HTML.png)
 
@@ -6009,17 +5637,17 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 ![](img/606044_1_En_15_Figaaaz_HTML.png)
 
-一段文本输出，列出了案例文件的前 5 行和后 5 行。底部的文本显示：name name, length 2914, and d type object.
+一段文本输出，列出了案例文件的前 5 行和后 5 行。底部的文本显示：`name name`，`length 2914`，以及 `d type object`。
 
 ![](img/606044_1_En_15_Figaaba_HTML.png)
 
 一段包含导入特定文件并根据特定测试用例进行检查的函数的代码片段。
 
-我们将剥离每个案例文档前的 ".txt" 扩展名和 "C"，以便于比较结果。
+我们将剥离每个案例文档前的 `.txt` 扩展名和 `C`，以便于比较结果。
 
 ![](img/606044_1_En_15_Figaabb_HTML.png)
 
-一段尖括号内的输出文本，内容为：rank underscore b m 25 point B M 25 Plus at 0 x 208 c f 32 e c 40.
+一段尖括号内的输出文本，内容为：`rank underscore b m 25 point B M 25 Plus at 0 x 208 c f 32 e c 40`。
 
 ![](img/606044_1_En_15_Figaabc_HTML.png)
 
@@ -6031,7 +5659,9 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 ![](img/606044_1_En_15_Figaabd_HTML.png)
 
-一段输出文本，内容为：38.
+一段输出文本，内容为：38。
+
+
 
 ![](img/606044_1_En_15_Figaabe_HTML.png)
 
@@ -6039,7 +5669,7 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 ![](img/606044_1_En_15_Figaabf_HTML.png)
 
-一段输出文本，内容为：0.050666666666666665 and 0.19487179487179487.
+一段输出文本，内容为：`0.050666666666666665 and 0.19487179487179487`。
 
 ![](img/606044_1_En_15_Figaabg_HTML.png)![](img/606044_1_En_15_Figaabh_HTML.png)![](img/606044_1_En_15_Figaabi_HTML.png)
 
@@ -6047,52 +5677,48 @@ AI 能够从海量文本中发现模式，并找出不同合同之间的联系�
 
 ## 练习
 
-1.  (1)
+1. (1)
 
-    解释有限合伙企业和有限责任合伙企业之间的区别。
+   解释有限合伙企业和有限责任合伙企业之间的区别。
 
-2.  (2)
+2. (2)
 
-    解释 C 型公司和 S 型公司之间的区别。
+   解释 C 型公司和 S 型公司之间的区别。
 
-3.  (3)
+3. (3)
 
-    列出至少五种不同类型的商业法律。
+   列出至少五种不同类型的商业法律。
 
-4.  (4)
+4. (4)
 
-    识别人工智能可能在商业法律中应用的三种方式。
+   识别人工智能可能在商业法律中应用的三种方式。
 
-5.  (5)
+5. (5)
 
-    开发用于预测法院判决的人工智能解决方案。
+   开发用于预测法院判决的人工智能解决方案。
 
-    我们将使用此数据集 [2]：
+   我们将使用此数据集 [2]：
 
-    [`​www.​kaggle.​com/​datasets/​deepcontractor/​supreme-court-judgment-prediction`](https://www.kaggle.com/datasets/deepcontractor/supreme-court-judgment-prediction)
+   [`www.kaggle.com/datasets/deepcontractor/supreme-court-judgment-prediction`](https://www.kaggle.com/datasets/deepcontractor/supreme-court-judgment-prediction)
 
-    此数据集包含关于各种法庭诉讼程序以及第一方是否胜诉的信息。
+   此数据集包含关于各种法庭诉讼程序以及第一方是否胜诉的信息。
 
-    在本练习中，尝试运用你目前所学的知识，开发一个可以对谁胜诉进行分类的模型。
+   在本练习中，尝试运用你目前所学的知识，开发一个可以对谁胜诉进行分类的模型。
 
 © The Author(s), under exclusive license to Springer Nature Singapore Pte Ltd. 2023T. T. Teoh, Y. J. GohArtificial Intelligence in Business ManagementMachine Learning: Foundations, Methodologies, and Applications[`doi.org/10.1007/978-981-99-4558-0_16`](https://doi.org/10.1007/978-981-99-4558-0_16)
 
 # 16. 人工智能在商业战略中的应用
 
-Teik Toe Teoh^(1  ) and Yu Jin Goh^(2  )(1)Nanyang Technological University, Singapore, Singapore(2)Singapore, SingaporeTeik Toe Teoh (Corresponding author)Email: ttteoh@ntu.edu.sgYu Jin Goh (Corresponding author)Email: yujin_g1995@hotmail.com
+Teik Toe Teoh^(1) and Yu Jin Goh^(2)(1)Nanyang Technological University, Singapore, Singapore(2)Singapore, SingaporeTeik Toe Teoh (Corresponding author)Email: `ttteoh@ntu.edu.sg`Yu Jin Goh (Corresponding author)Email: `yujin_g1995@hotmail.com`
 
 > **学习成果：**
 >
-> *   能够定义什么是商业战略。
-> *   能够列举商业战略的例子。
-
-
-
-
-> *   能够列举并理解各种常用的商业战略框架。
-> *   能够列举不同类型的进入壁垒示例。
-> *   识别人工智能可以应用于商业战略的方式。
-> *   开发用于推荐收购、识别最接近的竞争对手以及进行 SWOT 分析的人工智能解决方案。
+> * 能够定义什么是商业战略。
+> * 能够列举商业战略的例子。
+> * 能够列举并理解各种常用的商业战略框架。
+> * 能够列举不同类型的进入壁垒示例。
+> * 识别人工智能可以应用于商业战略的方式。
+> * 开发用于推荐收购、识别最接近的竞争对手以及进行 SWOT 分析的人工智能解决方案。
 
 ## 16.1 商业战略简介
 
@@ -6100,95 +5726,91 @@ Teik Toe Teoh^(1  ) and Yu Jin Goh^(2  )(1)Nanyang Technological University, Sin
 
 ### 16.1.1 商业战略类型
 
-1.  **成本领先**
+1. **成本领先**
 
-    这种战略涉及成为市场中成本最低的生产者。采用这种战略的公司旨在以低于竞争对手的成本生产商品或服务，从而能够向客户提供更低的价格。沃尔玛是使用成本领先战略的知名公司示例。
+   这种战略涉及成为市场中成本最低的生产者。采用这种战略的公司旨在以低于竞争对手的成本生产商品或服务，从而能够向客户提供更低的价格。沃尔玛是使用成本领先战略的知名公司示例。
 
-2.  **差异化**
+2. **差异化**
 
-    这种战略涉及创造竞争对手未提供的独特产品或服务。采用这种战略的公司旨在通过提供对客户独特且有价值的东西来使自己与竞争对手区分开来。苹果公司是使用差异化战略并取得巨大成功的公司示例。
+   这种战略涉及创造竞争对手未提供的独特产品或服务。采用这种战略的公司旨在通过提供对客户独特且有价值的东西来使自己与竞争对手区分开来。苹果公司是使用差异化战略并取得巨大成功的公司示例。
 
-3.  **市场利基**
+3. **市场利基**
 
-    这种战略涉及通过专业化产品或服务瞄准特定的、狭窄的市场细分。采用这种战略的公司旨在成为其选择的利基市场中的佼佼者，而不是试图在更广阔的市场中竞争。特斯拉是使用市场利基战略的公司示例，专注于电动汽车和可持续能源。
+   这种战略涉及通过专业化产品或服务瞄准特定的、狭窄的市场细分。采用这种战略的公司旨在成为其选择的利基市场中的佼佼者，而不是试图在更广阔的市场中竞争。特斯拉是使用市场利基战略的公司示例，专注于电动汽车和可持续能源。
 
-4.  **多元化**
+4. **多元化**
 
-    这种战略涉及向公司的产品组合中添加新产品、服务或市场。采用这种战略的公司旨在通过将投资分散到不同领域来降低风险。通用电气是使用多元化战略的公司示例，业务涵盖航空、医疗保健和能源等多个行业。
+   这种战略涉及向公司的产品组合中添加新产品、服务或市场。采用这种战略的公司旨在通过将投资分散到不同领域来降低风险。通用电气是使用多元化战略的公司示例，业务涵盖航空、医疗保健和能源等多个行业。
 
-5.  **结构主义**
+5. **结构主义**
 
-    结构主义商业计划基于现有的市场和行业标准。从产品到流程的一切都围绕当前的市场环境和行业标准设计，公司战略也围绕此构建。
+   结构主义商业计划基于现有的市场和行业标准。从产品到流程的一切都围绕当前的市场环境和行业标准设计，公司战略也围绕此构建。
 
-6.  **增长**
+6. **增长**
 
-    增长战略专注于扩大公司的规模和市场份额。这可以通过进入新市场、发明新产品或服务或收购其他公司来实现。增长战略可能有风险，但也可能带来市场份额和盈利能力的提升。
+   增长战略专注于扩大公司的规模和市场份额。这可以通过进入新市场、发明新产品或服务或收购其他公司来实现。增长战略可能有风险，但也可能带来市场份额和盈利能力的提升。
 
-7.  **价格撇脂**
+7. **价格撇脂**
 
-    价格撇脂战略涉及在产品或生命周期的早期阶段收取高价。对于拥有强大品牌或独特且需求旺盛产品的公司来说，这可能是一种有效的战略。价格撇脂的目标是在需求旺盛时最大化利润，然后在竞争进入市场并导致价格下跌之前。
+   价格撇脂战略涉及在产品或生命周期的早期阶段收取高价。对于拥有强大品牌或独特且需求旺盛产品的公司来说，这可能是一种有效的战略。价格撇脂的目标是在需求旺盛时最大化利润，然后在竞争进入市场并导致价格下跌之前。
 
-8.  **收购**
+8. **收购**
 
-    收购战略涉及收购其他公司以实现战略目标，例如增长、成本节约、多元化、竞争优势或获取新技术或资源。收购公司可以是实现这些目标的快速有效方式，但也可能有风险，需要仔细的规划和执行。
+   收购战略涉及收购其他公司以实现战略目标，例如增长、成本节约、多元化、竞争优势或获取新技术或资源。收购公司可以是实现这些目标的快速有效方式，但也可能有风险，需要仔细的规划和执行。
 
 ### 16.1.2 商业战略框架
 
 战略框架是帮助企业在成长和实现目标过程中构建想法并提供指导的工具。它们通常用于分析和制定战略。以下是一些常用的战略框架：
 
-1.  **波特五力模型**：如图 16.1 所示，该框架由迈克尔·波特开发，用于分析行业中的竞争力量及其对公司盈利能力的影响。它可以帮助公司了解竞争格局，并识别差异化或成本领先方面的潜在机会。
+1. **波特五力模型**：如图 16.1 所示，该框架由迈克尔·波特开发，用于分析行业中的竞争力量及其对公司盈利能力的影响。它可以帮助公司了解竞争格局，并识别差异化或成本领先方面的潜在机会。
 
-    ![](img/606044_1_En_16_Fig1_HTML.png)
+   ![](img/606044_1_En_16_Fig1_HTML.png)
 
-    一张标题为“波特五力”的图表。它列出了以下符号：新进入者的威胁、买方的议价能力、替代产品或服务的威胁、供应商的议价能力、竞争对手之间的竞争。
+   一张标题为“波特五力”的图表。它列出了以下符号：新进入者的威胁、买方的议价能力、替代产品或服务的威胁、供应商的议价能力、竞争对手之间的竞争。
 
-    图 16.1
+   图 16.1
 
-    波特五力模型
+   波特五力模型
 
-2.  **BCG 矩阵**：如图 16.2 所示，波士顿咨询集团（BCG）矩阵是分析公司产品或业务单元组合的工具。它在年度增长率与市场份额的图表上列出各种产品。它帮助公司直观地了解哪些业务单元产生最多利润，哪些使用最多资源。这些信息可用于做出关于投资、剥离或发展哪些业务单元的战略决策。
+2. **BCG 矩阵**：如图 16.2 所示，波士顿咨询集团（BCG）矩阵是分析公司产品或业务单元组合的工具。它在年度增长率与市场份额的图表上列出各种产品。它帮助公司直观地了解哪些业务单元产生最多利润，哪些使用最多资源。这些信息可用于做出关于投资、剥离或发展哪些业务单元的战略决策。
 
-    ![](img/606044_1_En_16_Fig2_HTML.png)
+   ![](img/606044_1_En_16_Fig2_HTML.png)
 
-    一个 2x2 的矩阵，标题为“BCG 矩阵，增长-份额矩阵”。它绘制了市场增长率与市场份额的关系。单元格分为明星、问题、现金牛和瘦狗。
+   一个 2x2 的矩阵，标题为“BCG 矩阵，增长-份额矩阵”。它绘制了市场增长率与市场份额的关系。单元格分为明星、问题、现金牛和瘦狗。
 
-    图 16.2
+   图 16.2
 
-    波士顿咨询集团矩阵 [6]
+   波士顿咨询集团矩阵 [6]
 
-3.  **价值链分析**：如图 16.3 所示，价值链分析是一种帮助识别公司执行的活动以及每个步骤所增加的价值的工具。它帮助公司理解它如何创造价值以及在哪里可以创造更多价值。
+3. **价值链分析**：如图 16.3 所示，价值链分析是一种帮助识别公司执行的活动以及每个步骤所增加的价值的工具。它帮助公司理解它如何创造价值以及在哪里可以创造更多价值。
 
-    ![](img/606044_1_En_16_Fig3_HTML.png)
+   ![](img/606044_1_En_16_Fig3_HTML.png)
 
-    一张价值链图表。它列出了主要活动和支持活动以及利润。内部物流、运营、外部物流、市场营销和销售是主要活动。企业基础设施、人力资源管理、采购和技术开发是支持活动。
+   一张价值链图表。它列出了主要活动和支持活动以及利润。内部物流、运营、外部物流、市场营销和销售是主要活动。企业基础设施、人力资源管理、采购和技术开发是支持活动。
 
-    图 16.3
+   图 16.3
 
-    价值链分析 [10]
+   价值链分析 [10]
 
-4.  **PESTLE 分析**：如图 16.4 所示，PESTLE 分析是一种帮助识别可能影响公司的外部因素的工具。它考察了可能影响企业的政治、经济、社会、技术、法律和环境因素。
+4. **PESTLE 分析**：如图 16.4 所示，PESTLE 分析是一种帮助识别可能影响公司的外部因素的工具。它考察了可能影响企业的政治、经济、社会、技术、法律和环境因素。
 
-    ![](img/606044_1_En_16_Fig4_HTML.png)
+   ![](img/606044_1_En_16_Fig4_HTML.png)
 
-    一张 PESTLE 分析的圆形图表。顺时针方向，图表列出了六个插图，标题分别为政治、经济、社会、技术、法律和环境。
+   一张 PESTLE 分析的圆形图表。顺时针方向，图表列出了六个插图，标题分别为政治、经济、社会、技术、法律和环境。
 
-    图 16.4
+   图 16.4
 
-    PESTLE 分析 [8]
+   PESTLE 分析 [8]
 
-5.  **产品生命周期分析**：分析产品生命周期可以通过提供关于产品或服务在其生命周期中所处位置以及企业应采取哪些行动以最大化其收入和利润的见解，帮助企业制定战略。通过了解产品或服务在其生命周期中的位置，企业可以就如何分配资源以及进行战略调整以优化收入和利润做出更明智的决策。图 16.5 显示了产品生命周期的不同阶段。
+5. **产品生命周期分析**：分析产品生命周期可以通过提供关于产品或服务在其生命周期中所处位置以及企业应采取哪些行动以最大化其收入和利润的见解，帮助企业制定战略。通过了解产品或服务在其生命周期中的位置，企业可以就如何分配资源以及进行战略调整以优化收入和利润做出更明智的决策。图 16.5 显示了产品生命周期的不同阶段。
 
-    ![](img/606044_1_En_16_Fig5_HTML.png)
+   ![](img/606044_1_En_16_Fig5_HTML.png)
 
+   一张标题为“产品生命周期”的折线图。它绘制了销售额随时间变化的曲线，其中引入期曲线逐渐上升。下一个阶段是成长期，曲线急剧上升。第三个阶段是成熟期，曲线达到峰值。第四个阶段是衰退期，曲线呈现下降趋势。
 
+   图 16.5
 
-
-
-一张标题为“产品生命周期”的折线图。它绘制了销售额随时间变化的曲线，其中引入期曲线逐渐上升。下一个阶段是成长期，曲线急剧上升。第三个阶段是成熟期，曲线达到峰值。第四个阶段是衰退期，曲线呈现下降趋势。
-
-图 16.5
-
-产品生命周期分析 [9]
+   产品生命周期分析 [9]
 
 ## 6. SWOT 分析
 
@@ -6210,37 +5832,37 @@ SWOT 分析 [7]
 
 公司可以建立各种进入壁垒来阻止来自其他公司的潜在威胁。其中一些例子包括：
 
-1.  **技术壁垒**
+1. **技术壁垒**
 
-    开发和维护一个高质量、可靠且可扩展的解决方案需要大量的技术专长和资源。这对新公司来说可能是一个重大的进入壁垒，因为他们可能没有必要的经验或资源来开发具有竞争力的产品。
+   开发和维护一个高质量、可靠且可扩展的解决方案需要大量的技术专长和资源。这对新公司来说可能是一个重大的进入壁垒，因为他们可能没有必要的经验或资源来开发具有竞争力的产品。
 
-2.  **规模经济**
+2. **规模经济**
 
-    已经建立了庞大客户群的公司可以从规模经济中受益，这可能使新公司在价格上难以竞争。
+   已经建立了庞大客户群的公司可以从规模经济中受益，这可能使新公司在价格上难以竞争。
 
-3.  **网络效应**
+3. **网络效应**
 
-    在某些情况下，随着更多客户使用产品，其价值会增加。这会产生网络效应，可能使新公司难以吸引客户，因为他们的产品在没有庞大客户群的情况下可能价值不高。
+   在某些情况下，随着更多客户使用产品，其价值会增加。这会产生网络效应，可能使新公司难以吸引客户，因为他们的产品在没有庞大客户群的情况下可能价值不高。
 
-4.  **品牌认知度**
+4. **品牌认知度**
 
-    现有公司通常拥有强大的品牌认知度和声誉，这可能使新公司难以吸引客户。
+   现有公司通常拥有强大的品牌认知度和声誉，这可能使新公司难以吸引客户。
 
-5.  **资本要求**
+5. **资本要求**
 
-    开发和扩展某些业务可能是资本密集型的，新公司可能没有资源或资金渠道来与现有企业竞争。
+   开发和扩展某些业务可能是资本密集型的，新公司可能没有资源或资金渠道来与现有企业竞争。
 
-6.  **知识产权**
+6. **知识产权**
 
-    强有力的专利、商标和版权可以保护公司的产品或流程，使新公司难以进入市场。
+   强有力的专利、商标和版权可以保护公司的产品或流程，使新公司难以进入市场。
 
-7.  **客户关系**
+7. **客户关系**
 
-    与客户建立了牢固关系的公司（例如通过忠诚度计划）可能对新进入者具有显著优势，因为新公司可能难以吸引这些客户。
+   与客户建立了牢固关系的公司（例如通过忠诚度计划）可能对新进入者具有显著优势，因为新公司可能难以吸引这些客户。
 
-8.  **政府法规**
+8. **政府法规**
 
-    某些行业，如医疗保健和能源，受到严格监管，获得许可证、执照和批准的过程可能对新公司构成重大进入壁垒。
+   某些行业，如医疗保健和能源，受到严格监管，获得许可证、执照和批准的过程可能对新公司构成重大进入壁垒。
 
 ## 16.2 人工智能在商业战略中的应用
 
@@ -6256,16 +5878,13 @@ SWOT 分析 [7]
 
 并购活动已被证明与公司业绩高度相关，并且在当今社会正成为成功商业战略中日益重要的方面。收购成功的初创公司可以为大型企业带来许多好处。通过利用被收购公司目标的优势，收购公司可以扩展其主要业务或进入全新的市场以实现收入增长。以下是收购初创公司可能成为良好商业战略的一些原因 [2]：
 
-1.  **填补产品空白**
+1. **填补产品空白**
 
-    企业通常不是从头开始开发技术，而是收购并将其整合到自己的产品线中。为了补充其主要产品，企业经常购买新产品类别中的核心组件。收购是公司可以用来改进其向客户提供的主要产品或服务的一种策略。
+   企业通常不是从头开始开发技术，而是收购并将其整合到自己的产品线中。为了补充其主要产品，企业经常购买新产品类别中的核心组件。收购是公司可以用来改进其向客户提供的主要产品或服务的一种策略。
 
-2.  **扩大客户群**
+2. **扩大客户群**
 
-
-
-
-公司可以通过收购拥有相关消费者群体的目标公司来实现扩张。这有助于组织进入新市场，提升产品/服务的声誉，从而获得更大的市场份额。
+   公司可以通过收购拥有相关消费者群体的目标公司来实现扩张。这有助于组织进入新市场，提升产品/服务的声誉，从而获得更大的市场份额。
 
 ## 招募领域专家
 
@@ -6277,7 +5896,7 @@ SWOT 分析 [7]
 
 数据可以从[3]获取：
 
-[`​www.​kaggle.​com/​datasets/​manishkc06/​startup-success-prediction`](https://www.kaggle.com/datasets/manishkc06/startup-success-prediction)
+[`www.kaggle.com/datasets/manishkc06/startup-success-prediction`](https://www.kaggle.com/datasets/manishkc06/startup-success-prediction)
 
 ![](img/606044_1_En_16_Figaaa_HTML.png)
 
@@ -6316,6 +5935,8 @@ SWOT 分析 [7]
 我们在`age_first_milestone_year`和`age_last_milestone_year`列中都有 152 个空值。我们将用这些列的中位数填充这些空值。
 
 ![](img/606044_1_En_16_Figaag_HTML.png)
+
+
 
 一段代码，用于用列的中位数填充`age_first_milestone_year`和`age_last_milestone_year`中的 152 个空值。该代码对`age_first_milestone_year`和`age_last_milestone_year`都使用了`fillna`方法，并传入中位数。分配给`inplace`的参数是`True`。
 
@@ -6365,21 +5986,19 @@ SWOT 分析 [7]
 
 一段代码，用于预测测试集中前 10 家初创公司的成功概率。它包括`zip`中的`ground_truth`、`forest.predict_proba`、`round`和`print`函数。输出有 10 个十进制数字，旁边是 1 或 0 的值。
 
-
-
 现在，让我们根据我们的模型，按成功可能性对初创企业进行排名，并找出最值得深入研究的前 5 家。
 
 ![](img/606044_1_En_16_Figaao_HTML.png)
 
-一个算法及其输出。它使用了 `forest predict proba`（成功概率）、`arg sort`（参数排序）和 `print`（打印）函数。它识别出最有可能成功的前 5 家初创企业。输出给出了测试集中最有可能成功的初创企业列表及其概率。
+一个算法及其输出。它使用了`forest predict proba`（成功概率）、`arg sort`（参数排序）和`print`（打印）函数。它识别出最有可能成功的前 5 家初创企业。输出给出了测试集中最有可能成功的初创企业列表及其概率。
 
-### 16.3.2 识别最接近的竞争对手
+## 16.3.2 识别最接近的竞争对手
 
 品牌经常在各种评论中被相互比较，这可以为商业领袖提供洞察，了解他们行业内最需要警惕哪些公司。在这个例子中，我们将描绘竞争格局，并查看哪些品牌在评论中经常被一起提及 [5]。
 
 ![](img/606044_1_En_16_Figaap_HTML.png)
 
-一个 Python 代码头文件列表。它通过导入各种库来描绘竞争格局，并列出了在评论中经常被一起提及的品牌。它将停用词包、Word Net 和 Punk T 下载到一个位置，并显示包已是最新版本。最后显示 `True`。
+一个 Python 代码头文件列表。它通过导入各种库来描绘竞争格局，并列出了在评论中经常被一起提及的品牌。它将停用词包、Word Net 和 Punk T 下载到一个位置，并显示包已是最新版本。最后显示`True`。
 
 模型详情表列出了每个汽车型号所属的品牌。
 
@@ -6397,63 +6016,63 @@ SWOT 分析 [7]
 
 ![](img/606044_1_En_16_Figaas_HTML.png)
 
-一段代码及其输出。它读取 `aspirational = pd.read_csv(r"business_strategy\text-mining-car-review-data\aspirational.csv")`，`aspirational.head()`。
+一段代码及其输出。它读取`aspirational = pd.read_csv(r"business_strategy\text-mining-car-review-data\aspirational.csv")`，`aspirational.head()`。
 
-在这个例子中，我们从这个论坛提取了文本评论：[`​forums.​edmunds.​com/​discussion/​7526/​general/​x/​midsize-sedans-2-0`](https://forums.edmunds.com/discussion/7526/general/x/midsize-sedans-2-0)
+在这个例子中，我们从这个论坛提取了文本评论：[`forums.edmunds.com/discussion/7526/general/x/midsize-sedans-2-0`](https://forums.edmunds.com/discussion/7526/general/x/midsize-sedans-2-0)
 
 该论坛讨论了各种中型轿车型号和品牌，提供了关于人们如何看待中型轿车类别中各种汽车品牌的有用见解。
 
 ![](img/606044_1_En_16_Figaat_HTML.png)
 
-一段包含 5 列的代码及其输出。它读取 `df = pd.read_csv(r"business_strategy\text-mining-car-review-data\Edmunds extraction.csv")`。`df.head()`。
+一段包含 5 列的代码及其输出。它读取`df = pd.read_csv(r"business_strategy\text-mining-car-review-data\Edmunds extraction.csv")`。`df.head()`。
 
 我们将开始预处理评论，通过将“won't”等缩写词转换为“will not”来展开缩写。
 
 ![](img/606044_1_En_16_Figaau_HTML.png)
 
-一个展开特定和通用缩写词的代码。它导入 `re` 并将 `de_contracted_phrase` 函数应用于数据框的每一行。
+一个展开特定和通用缩写词的代码。它导入`re`并将`de_contracted_phrase`函数应用于数据框的每一行。
 
 接下来，我们将移除尾随空格和句号，并执行分词，将评论拆分成更小的标记以进行文本分析。
 
 ![](img/606044_1_En_16_Figaav_HTML.png)
 
-一段代码及其输出。它指导对 `comments` 列进行分词。它使用了 `def token`、`x.strip`、`word_tokenize`、`return token`、`df.apply`、`lambda row` 和 `token` 函数与方法。`df['comment_token']`。
+一段代码及其输出。它指导对`comments`列进行分词。它使用了`def token`、`x.strip`、`word_tokenize`、`return token`、`df.apply`、`lambda row`和`token`函数与方法。`df['comment_token']`。
 
 文本有各种大小写，这并不理想，因为同一个词可能因大小写不同而被不同地捕获。因此，我们将所有字母转换为小写。
 
 ![](img/606044_1_En_16_Figaaw_HTML.png)
 
-一个将分词后的评论转换为小写的代码。它使用了 `def lower_case`、`ret`、`words.lower`、`ret.append`、`df.apply`、`lambda row` 和 `lower_case`、`row` 函数与方法。`df.head()`。输出包含序列号、计数器、日期、用户、评论、评论 1 和评论标记。
+一个将分词后的评论转换为小写的代码。它使用了`def lower_case`、`ret`、`words.lower`、`ret.append`、`df.apply`、`lambda row`和`lower_case`、`row`函数与方法。`df.head()`。输出包含序列号、计数器、日期、用户、评论、评论 1 和评论标记。
 
 我们将对模型详情表执行相同的操作。
 
 ![](img/606044_1_En_16_Figaax_HTML.png)
 
-一个将模型详情表中所有字母转换为小写的代码。它使用 `x.lower` 函数将 `lower` 函数应用于 `model_details` 数据框的两列。
+一个将模型详情表中所有字母转换为小写的代码。它使用`x.lower`函数将`lower`函数应用于`model_details`数据框的两列。
 
 为了确定中型轿车之间对整体品牌的看法，我们将首先用相应的汽车品牌替换所有讨论过的汽车型号。这将使我们能够汇总特定品牌下各种汽车型号提供的信息。
 
 ![](img/606044_1_En_16_Figaay_HTML.png)
 
-一个使用 `in range` 和 `df` 函数以及 `if` 语句将型号名称替换为品牌名称的代码。输出列出了序列号、计数器、日期、用户、评论、评论 1 和评论标记。每列列出了从 0 到 4 的五行。日期范围从 2007 年 4 月 11 日到 13 日。
+一个使用`in range`和`df`函数以及`if`语句将型号名称替换为品牌名称的代码。输出列出了序列号、计数器、日期、用户、评论、评论 1 和评论标记。每列列出了从 0 到 4 的五行。日期范围从 2007 年 4 月 11 日到 13 日。
 
 现在，我们也将从评论中移除标点符号，并删除所有包含空字符串的标记。
 
 ![](img/606044_1_En_16_Figaaz_HTML.png)
 
-一个 10 行的代码。它指导移除标点符号。它使用了 `re.compile`、`post_punctuation`、`ret`、`punctuation.sub`、`len`、`ret.append`、`df`、`df.apply`、`lambda row` 和 `post_punctuation` 函数与方法。
+一个 10 行的代码。它指导移除标点符号。它使用了`re.compile`、`post_punctuation`、`ret`、`punctuation.sub`、`len`、`ret.append`、`df`、`df.apply`、`lambda row`和`post_punctuation`函数与方法。
 
 像“a”、“the”和“and”这样的停用词不提供关于评论的额外信息，应该被移除以减少不必要的计算，并增加对更重要词语的关注。
 
 ![](img/606044_1_En_16_Figaaaa_HTML.png)
 
-一个 10 行的代码。它指导移除停用词。它使用了 `set stopwords('english')`、`def remove_stop_words`、`filtered_sentence`、`for w in x`、`if w not in stopwords`、`filtered_sentence.append(w)`、`return filtered_sentence`、`df.apply`、`lambda row` 和 `remove_stop_words` 函数与方法。
+一个 10 行的代码。它指导移除停用词。它使用了`set stopwords('english')`、`def remove_stop_words`、`filtered_sentence`、`for w in x`、`if w not in stopwords`、`filtered_sentence.append(w)`、`return filtered_sentence`、`df.apply`、`lambda row`和`remove_stop_words`函数与方法。
 
 在这里，我们将对单词进行词形还原，以便像 fuel、fueling 和 fueled 这样的相似词将被转换为 fuel。最好通过向词形还原器提供词性标签来完成此操作。词性标签描述一个词是用作名词、形容词、动词还是副词。下面我们将使用平均感知器标注器为句子中的每个标记提供词性标签。
 
 ![](img/606044_1_En_16_Figaaab_HTML.png)
 
-一个对单词进行词形还原的代码。它使用了 `POS tagging`、`nltk.download`、`df`、`apply` 函数、`wordnet POS`。它通过使用 `else if` 语句和 `wordnet lemmatization` 为用户提供更准确的词形还原。`if tag.startswith('J')`、`V`、`N`、`R`，它返回 `ADJ`、`verb`、`noun`、`ADV`，否则返回 `noun`。
+一个对单词进行词形还原的代码。它使用了`POS tagging`、`nltk.download`、`df`、`apply`函数、`wordnet POS`。它通过使用`else if`语句和`wordnet lemmatization`为用户提供更准确的词形还原。`if tag.startswith('J')`、`V`、`N`、`R`，它返回`ADJ`、`verb`、`noun`、`ADV`，否则返回`noun`。
 
 现在，我们将进一步移除重复的单词。
 
@@ -6463,9 +6082,7 @@ SWOT 分析 [7]
 
 ![](img/606044_1_En_16_Figaaad_HTML.png)
 
-一段代码读取 `df.head()`。输出列出了序列号、计数器、日期、用户、评论和评论 1 的列。
-
-
+一段代码读取`df.head()`。输出列出了序列号、计数器、日期、用户、评论和评论 1 的列。
 
 ![](img/606044_1_En_16_Figaaae_HTML.png)
 
@@ -6509,15 +6126,17 @@ SWOT 分析 [7]
 
 现在，我们有了一个关于公众对各种中型轿车品牌认知相似度的直观可视化。因此，我们可以从图中提取有价值的见解。以下是我们可以从图中推断出的一些示例见解：
 
-1.  我们可以看到丰田与土星和雪佛兰非常接近，这意味着这些是它们最接近的竞争对手，可能需要警惕，因为它们被比较的频率高于正常水平。
+1. 我们可以看到丰田与土星和雪佛兰非常接近，这意味着这些是它们最接近的竞争对手，可能需要警惕，因为它们被比较的频率高于正常水平。
 
-2.  另一方面，丰田很少与本田和马自达进行比较。因此，与这些品牌的竞争不太令人担忧。
+2. 另一方面，丰田很少与本田和马自达进行比较。因此，与这些品牌的竞争不太令人担忧。
 
-3.  有趣的是，福特与其他所有品牌都显著不同，这表明它们在品牌差异化方面取得了成功。
+3. 有趣的是，福特与其他所有品牌都显著不同，这表明它们在品牌差异化方面取得了成功。
 
-### 16.3.3 SWOT 分析
+## 16.3.3 SWOT 分析
 
 SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工具。
+
+
 
 一旦进行了 SWOT 分析，这些信息可用于确定公司可以追求的潜在机会以及需要解决的领域。例如，如果公司的优势包括强大的品牌和忠诚的客户群，它可能希望考虑一种利用这些资产的差异化战略。另一方面，如果公司的劣势包括高生产成本，它可能希望专注于成本领先战略。
 
@@ -6549,57 +6168,55 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 
 ![](img/606044_1_En_16_Figaaao_HTML.png)
 
-
-
-一段用于按品牌和评论审查句子的代码。它使用 `sentence token`、`sentence`、`brand`、`model` 和 `model details` 进行列举。它替换某些相关词语以形成更大的属性类别。
+一段用于按品牌和评论审查句子的代码。它使用`sentence token`、`sentence`、`brand`、`model`和`model details`进行列举。它替换某些相关词语以形成更大的属性类别。
 
 现在，我们将删除所有不包含任何品牌或属性的条目。
 
 ![](img/606044_1_En_16_Figaaap_HTML.png)
 
-一段 5 行的代码，用于删除所有不包含任何品牌或属性的条目。它使用 `brands inplace = True` 和 `attributes inplace = True` 值。输出结果为 2,438。
+一段 5 行的代码，用于删除所有不包含任何品牌或属性的条目。它使用`brands inplace = True`和`attributes inplace = True`值。输出结果为 2,438。
 
 现在，我们将删除重复的词语。
 
 ![](img/606044_1_En_16_Figaaaq_HTML.png)
 
-一段用于删除重复词语的代码。它使用 `sent underscore d f`、`sentence underscore token underscore p u n c t underscore stop words underscore unique`。
+一段用于删除重复词语的代码。它使用`sent underscore d f`、`sentence underscore token underscore p u n c t underscore stop words underscore unique`。
 
 将标记合并成完整的句子，以便我们的情感分析器接收。
 
 ![](img/606044_1_En_16_Figaaar_HTML.png)
 
-一段将标记合并成完整句子的代码，以便我们的情感分析器接收。它使用 `sent underscore d f`、`processed underscore sentence`、`join row`、`sentence underscore token underscore p u n c t underscore stop words underscore unique`。
+一段将标记合并成完整句子的代码，以便我们的情感分析器接收。它使用`sent underscore d f`、`processed underscore sentence`、`join row`、`sentence underscore token underscore p u n c t underscore stop words underscore unique`。
 
 现在，让我们开始导入 Vader，我们的感情分析模型，并用它来为句子的情感打分。
 
 ![](img/606044_1_En_16_Figaaas_HTML.png)
 
-一段导入 Vader 并用它为句子的情感打分的代码。它使用 `Sentiment Intensity Analyzer`、`downloads vader lexicon`、`sent d f vader score` 和 `sid dot polarity scores`、`row`、`processed sentence`。
+一段导入 Vader 并用它为句子的情感打分的代码。它使用`Sentiment Intensity Analyzer`、`downloads vader lexicon`、`sent d f vader score`和`sid dot polarity scores`、`row`、`processed sentence`。
 
 我们将结果整理到单独的行中。
 
 ![](img/606044_1_En_16_Figaaat_HTML.png)
 
-一段将结果整理到单独行中的代码。它使用 `sent d f neutral`、`vader score`、`neu`、`sentiment` 和 `compound`。
+一段将结果整理到单独行中的代码。它使用`sent d f neutral`、`vader score`、`neu`、`sentiment`和`compound`。
 
 让我们删除所有完全中性的句子。
 
 ![](img/606044_1_En_16_Figaaau_HTML.png)
 
-一段删除所有完全中性句子的代码。它读取 `sent underscore d f dot drop`、`left parenthesis sent underscore d f`、`left bracket sent underscore d f`、`left bracket prime neutral prime right bracket`、`= = 1.0 right bracket`、`dot index`、`inplace = True right parenthesis`。
+一段删除所有完全中性句子的代码。它读取`sent underscore d f dot drop`、`left parenthesis sent underscore d f`、`left bracket sent underscore d f`、`left bracket prime neutral prime right bracket`、`= = 1.0 right bracket`、`dot index`、`inplace = True right parenthesis`。
 
 现在，我们想找出哪些属性在汽车品牌中被讨论得更多。
 
 ![](img/606044_1_En_16_Figaaav_HTML.png)
 
-一段 17 行的代码，用于找出哪些属性在汽车品牌中被讨论得更多。它使用 `discussed attributes`、`orient = index`、`columns = frequency`、`sort values by frequency`、`inplace = True` 和 `discussed attributes`、`index`、`to list`。
+一段 17 行的代码，用于找出哪些属性在汽车品牌中被讨论得更多。它使用`discussed attributes`、`orient = index`、`columns = frequency`、`sort values by frequency`、`inplace = True`和`discussed attributes`、`index`、`to list`。
 
 现在我们可以看到讨论最多的话题，其中发动机的频率最高。让我们将数据框分解为更小的数据框，专门针对每个已识别的话题。
 
 ![](img/606044_1_En_16_Figaaaw_HTML.png)
 
-一段将数据框分解为更小数据框的代码，专门针对每个已识别的话题。它使用 `topic d f s`、`for a t t r in a t t r list` 和 `a t t r in row attributes`。
+一段将数据框分解为更小数据框的代码，专门针对每个已识别的话题。它使用`topic d f s`、`for a t t r in a t t r list`和`a t t r in row attributes`。
 
 既然我们已经将数据分解为相关话题，让我们对土星进行 SWOT 分析。
 
@@ -6613,13 +6230,13 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 
 ![](img/606044_1_En_16_Figaaax_HTML.png)
 
-一段 21 行的代码，用于定义将提供品牌和行业得分的函数。它使用 `brand scores`、`industry scores`、`topic d f s`、`a t t r`、`sentiment` 和 `brands`。对于评论中未提及的属性，必须将其设置为等于行业。
+一段 21 行的代码，用于定义将提供品牌和行业得分的函数。它使用`brand scores`、`industry scores`、`topic d f s`、`a t t r`、`sentiment`和`brands`。对于评论中未提及的属性，必须将其设置为等于行业。
 
 很好，现在让我们假设我们为雪佛兰工作，并想为我们的公司进行 SWOT 分析。让我们看看我们的表现如何。
 
 ![](img/606044_1_En_16_Figaaay_HTML.png)
 
-一段为雪佛兰进行 SWOT 分析的代码。它使用 `Chevrolet`、`chevrolet scores`、`industry scores`、`sentiment scores`、`a t t r list` 和 `topic d f s`。输出如下。性能 0.108 0.229。外观 0.469 0.33。成本 0.639 0.227。油耗 0.219 0.229。尺寸 0.178 0.296。
+一段为雪佛兰进行 SWOT 分析的代码。它使用`Chevrolet`、`chevrolet scores`、`industry scores`、`sentiment scores`、`a t t r list`和`topic d f s`。输出如下。性能 0.108 0.229。外观 0.469 0.33。成本 0.639 0.227。油耗 0.219 0.229。尺寸 0.178 0.296。
 
 我们的得分看起来相当不错。
 
@@ -6629,159 +6246,247 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 
 ![](img/606044_1_En_16_Figaaaz_HTML.png)
 
-一段识别优势或劣势的代码。它使用 `if score minus industry scores a t t r greater than 0.05`、`strengths dot append`、`if score minus industry scores a t t r lesser than 0.05`、`weaknesses dot append`。
+一段识别优势或劣势的代码。它使用`if score minus industry scores a t t r greater than 0.05`、`strengths dot append`、`if score minus industry scores a t t r lesser than 0.05`、`weaknesses dot append`。
 
 现在让我们看看我们一些最接近的竞争对手，土星和丰田的得分。
 
 ![](img/606044_1_En_16_Figaaba_HTML.png)
 
-一段检查最接近竞争对手土星和丰田得分的代码。它使用 `both brands scores`、`industry scores = get brand sentiment scores`、`for a t t r round score`、`3` 和 `round industry scores`、`a t t r`、`3`。
+一段检查最接近竞争对手土星和丰田得分的代码。它使用`both brands scores`、`industry scores = get brand sentiment scores`、`for a t t r round score`、`3`和`round industry scores`、`a t t r`、`3`。
 
 我们现在将雪佛兰的情感得分与竞争对手的情感得分进行比较。这次我们将更加严格，因为监控在表现上与我们接近的公司很重要。因此，我们将列出得分在我们得分 0.05 以内的竞争对手作为需要监控的威胁。随后，我们将列出竞争对手得分大于我们相应得分 ![$$+0.05$$](img/606044_1_En_16_Chapter_TeX_IEq1.png) 的属性作为比我们更强的威胁。最后，我们将列出竞争对手得分小于我们相应得分 ![$$-0.05$$](img/606044_1_En_16_Chapter_TeX_IEq2.png) 的属性作为机会。
 
 ![](img/606044_1_En_16_Figaabb_HTML.png)
 
-一段 26 行的代码，用于识别机会或威胁。它使用 `for a t t r`、`score in Chevrolet scores dot items`、`if Toyota scores a t t r lesser than score minus 0.05`、`opportunities dot append`、`if a b s Toyota scores a t t r minus score lesser than 0.05`、`threats dot append`。
+一段 26 行的代码，用于识别机会或威胁。它使用`for a t t r`、`score in Chevrolet scores dot items`、`if Toyota scores a t t r lesser than score minus 0.05`、`opportunities dot append`、`if a b s Toyota scores a t t r minus score lesser than 0.05`、`threats dot append`。
 
 让我们整理 SWOT 分析的结果。
 
 ![](img/606044_1_En_16_Figaabc_HTML.png)
 
-一段整理 SWOT 分析结果的代码。它输出 `print strengths for strength in strengths`、`print weaknesses for weakness in Weaknesses`、`print opportunities for opportunity in opportunities` 和 `print threats for threat in threats`。
+一段整理 SWOT 分析结果的代码。它输出`print strengths for strength in strengths`、`print weaknesses for weakness in Weaknesses`、`print opportunities for opportunity in opportunities`和`print threats for threat in threats`。
 
 ![](img/606044_1_En_16_Figaabd_HTML.png)
 
 一个列表。机会。丰田的成本比我们弱。土星的外观比我们弱。土星的成本比我们弱。威胁。丰田的性能比我们强。丰田的外观接近我们。丰田的油耗接近我们。丰田的尺寸比我们强。
 
-
-
 很好，现在我们知道，我们正通过成本优势和更美观的车型来维持相对于丰田和土星的竞争力。另一方面，我们需要提升我们的性能和尺寸。
 
-**练习**
+## 练习
 
-1.  定义什么是商业战略。
-2.  列举三个不同的商业战略示例。
-3.  列举三个不同的常用商业战略框架，并解释它们如何帮助企业制定商业战略。
-4.  列举三个不同的进入壁垒示例。
-5.  指出人工智能可以应用于商业战略的两种方式。
+1. 定义什么是商业战略。
 
+2. 列举三个不同的商业战略示例。
 
+3. 列举三个不同的常用商业战略框架，并解释它们如何帮助企业制定商业战略。
 
+4. 列举三个不同的进入壁垒示例。
+
+5. 指出人工智能可以应用于商业战略的两种方式。
 
 # 索引
 
 ## A
 
 - 准确率：15, 25, 30, 33, 37, 38, 40–43, 5254, 61, 94–96, 98, 99, 110, 150, 153–155164, 170–172, 187, 219, 221, 230, 231, 239243–245, 265, 266, 268–270, 285, 290, 293, 294302, 352
+
 - 收购：309, 338, 345
+
 - 激活函数：40, 267
+
 - Adamax 优化器：21, 40, 41, 52
+
 - Adam 优化器：94, 98, 243
+
 - 广告：178, 210–212, 218
+
 - AlexNet：95
+
 - AlphaGo：6
+
 - 异常：5, 236, 238, 239, 261
+
 - 异常检测：5, 233, 236, 238
+
 - 前件：203, 205
+
 - 反垄断：306, 309
+
 - Apriori 算法：202, 205
+
 - 资产：257, 284, 287, 288, 306, 307, 367
+
 - 关联规则：202–205
+
 - 审计：284
+
 - 自相关：81
+
 - 自协方差：67
+
 - 自回归：65, 77, 80, 81
 
 ## B
 
 - 积压订单：229, 232
+
 - 反向传播：20, 91
+
 - Bagging：18
+
 - 词袋模型：103, 107, 108
+
 - 破产：285, 286, 306, 309
+
 - 进入壁垒：337, 343
+
 - 批量归一化：96
+
 - 贝叶斯定理：46
+
 - 共益企业：307, 308
+
 - 最佳匹配 25 (BM25)：333
+
 - 二元分类：29, 33, 36
+
 - 二元词频：107
+
 - 债券：17, 283, 293
+
 - 波士顿咨询集团 (BCG) 矩阵：339
+
 - 品牌建设：137, 177, 178, 209, 210, 212, 219–222, 227239, 309, 338, 343, 353–355, 358, 362–367, 369–374
+
 - Brutlag 算法：236, 237, 239
+
 - 牛鞭效应：225, 228–233
+
 - 企业创建：306, 308
+
 - 业务流程管理：257, 258
+
 - 商业战略：337, 339, 341, 343–345, 367
+
 - 企业结构：305–307
 
 ## C
 
 - 资本：283–285, 288, 343
+
 - 判例法：310
+
 - C 型公司：307
+
 - 退款：285, 294
+
 - 聊天机器人：117, 119–121, 129, 130, 138, 175, 188, 189192, 194, 207, 311
+
 - 分类：4, 11, 15, 29–31, 33–36, 39, 43, 4446, 87, 91, 95, 97, 99, 103, 106109–111, 187, 221, 236, 238, 240, 242, 262267, 284, 290, 292, 308, 351, 352, 372374
+
 - 聚类：5, 57, 215
+
 - 协同过滤：156, 197–199, 202
+
 - 竞争优势：178, 228, 337, 338, 343
+
 - 竞争格局分析：210, 212, 339, 344, 353, 367, 372
+
 - 计算机视觉：57, 231, 239
+
 - 置信度：203–205
+
 - 置信区间：236–239
+
 - 置信度分数：30, 118, 293
+
 - 混淆矩阵：11, 30, 33, 34, 37, 38, 42, 4345–47, 52, 54, 61, 109, 110, 150, 153–155164, 170–172, 186, 187, 219, 221, 268–270, 290292–294, 302, 352
+
 - 后件：203, 205
+
 - 消费者行为：212, 233
+
 - 内容过滤：196, 198
+
 - 内容生成：212
+
 - 内容营销：210
+
 - 合同：231, 261, 284, 305, 306, 309, 310, 315–319321–323
+
 - 置信度：204, 205
+
 - 卷积：87–89, 91, 95–97
+
 - 卷积神经网络 (CNNs)：87, 88, 90, 91, 95, 99, 100, 240241
+
 - 版权：309, 343
+
 - 公司金融：283–285
+
 - 相关性：10, 12, 17, 18, 167, 198, 201, 202221
+
 - 成本领先：337–339
+
 - 信用违约：283, 285, 286, 290, 293
+
 - 信用风险：285, 286
+
 - 交叉熵：40–42, 52, 94, 98, 125, 243
+
 - 客户细分：209, 212, 218
 
 ## D
 
 - 决策树：15–18, 38, 39, 52, 54, 155, 264
+
 - 解码器：117, 121, 123–125, 127–129
+
 - 深度学习：11, 158
+
 - 需求预测：225, 228, 233
+
 - 全连接层：11, 20, 21, 31, 40–42, 52, 92, 9496, 98, 123, 125, 129, 241, 243
+
 - 因变量：5, 9, 13, 72, 73, 75
+
 - 数字营销：211
+
 - 降维：349
+
 - 董事：93, 142, 143, 167, 169, 307
+
 - 分销渠道：225, 227
+
 - 多元化：18, 338
+
 - Dropout：11, 21, 31, 42, 43, 52, 91, 9294, 98, 241, 243
 
 ## E
 
 - 推土机距离：249
+
 - 规模经济：343
+
 - 肘部法则：57, 59, 61
+
+
+
+# 索引
+
+## E
+
 - 电子取证：310
 - 嵌入：123–125, 129, 158, 159, 206, 207, 318, 366
 - 员工流失：135, 137, 138, 163–167, 169, 172
 - 员工保留：135, 138, 163
 - 就业：137, 306, 308
-- 编码器：117, 121, 123–125, 127–129, 164, 170–172, 263, 264266
-- 企业资源规划 (ERP)：226
-- 训练轮次：21, 41–43, 52, 91, 94, 97, 98, 125160, 161, 243–245
+- 编码器：117, 121, 123–125, 127–129, 164, 170–172, 263, 264, 266
+- 企业资源规划（`ERP`）：226
+- 训练轮次：21, 41–43, 52, 91, 94, 97, 98, 125, 160, 161, 243–245
 - 股票：283
 - 指数移动平均：76
-- 指数移动平均 (EMA)：76
+- 指数移动平均（`EMA`）：76
 - 指数平滑：65, 72, 73, 75
 
 ## F
@@ -6813,7 +6518,7 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 
 - 图像处理：88
 - 不平衡数据：46, 153, 270, 271, 290, 294, 298
-- Inception Net：95
+- `Inception Net`：95
 - 独立性：203, 204
 - 自变量：5, 9, 10, 46, 81
 - 推断：128–130, 320, 366
@@ -6826,16 +6531,16 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 
 - 看板系统：230
 - 核函数：44
-- 关键绩效指标 (KPIs)：230
-- K 折交叉验证：171, 265
-- K 均值：61, 213, 215, 216
-- K 近邻：267, 291
+- 关键绩效指标（`KPIs`）：230
+- `K` 折交叉验证：171, 265
+- `K` 均值：61, 213, 215, 216
+- `K` 近邻：267, 291
 
 ## L
 
 - 劳动法：137
 - 法律：137, 285, 305, 306, 308–310, 323, 324
-- LBFGS 优化器：52
+- `LBFGS` 优化器：52
 - 潜在客户培育：177
 - 潜在客户资格认定：175–177, 179, 180
 - 潜在客户：175–177, 179–189, 210, 211
@@ -6851,20 +6556,20 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 - 线性回归：13, 15, 27, 34, 36, 52, 77
 - 贷款：25, 283–286
 - 逻辑回归：34–36, 38, 40, 187, 219, 290, 292, 293
-- 长短期记忆 (LSTM)：117, 123–125, 128, 129
+- 长短期记忆（`LSTM`）：117, 123–125, 128, 129
 - 损失函数：40, 125, 244, 254
 - 忠诚度计划：344
 
 ## M
 
-- 机器学习：25, 33, 103, 109, 142, 178, 202, 211230, 262, 267, 286, 298, 344
-- 营销：12, 114, 175, 179, 180, 199, 206, 209–213218, 219, 271, 337
+- 机器学习：25, 33, 103, 109, 142, 178, 202, 211, 230, 262, 267, 286, 298, 344
+- 营销：12, 114, 175, 179, 180, 199, 206, 209–213, 218, 219, 271, 337
 - 营销合格线索：211
 - 营销策略：209
 - 市场研究：209–211
 - 市场份额：338, 339, 345
 - 均值：31, 67, 83, 84, 146, 152, 333, 349
-- 均方误差 (MSE)：15–17, 19, 21, 26, 27, 52, 78, 149160, 161
+- 均方误差（`MSE`）：15–17, 19, 21, 26, 27, 52, 78, 149, 160, 161
 - 合并：309, 345
 - 垄断：309
 - 移动平均过程：65, 79–81
@@ -6874,10 +6579,10 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 ## N
 
 - 朴素贝叶斯：46, 47
-- 自然语言处理 (NLP)：103, 156–158, 194, 211, 311
-- Nesterov Adam 优化器：160
+- 自然语言处理（`NLP`）：103, 156–158, 194, 211, 311
+- `Nesterov Adam` 优化器：160
 - 网络效应：343
-- 神经网络：19–21, 40–43, 52, 54, 87–91, 95, 97, 99100, 240, 241, 267
+- 神经网络：19–21, 40–43, 52, 54, 87–91, 95, 97, 99, 100, 240, 241, 267
 - 神经网络架构：87, 95, 117, 130
 - 利基市场：210, 338
 - 非营利：308
@@ -6886,9 +6591,9 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 ## O
 
 - 目标检测：99
-- 运营：225, 226, 231, 257–262, 266–271, 276, 283–285, 308315
+- 运营：225, 226, 231, 257–262, 266–271, 276, 283–285, 308, 315
 - 光学字符识别：271
-- 优化器：21, 40–42, 52, 92, 94, 98, 125, 159160, 243
+- 优化器：21, 40–42, 52, 92, 94, 98, 125, 159, 160, 243
 - 订单批处理：229
 - 普通最小二乘法：14
 - 异常值：21–23, 34–36, 43, 268
@@ -6905,16 +6610,16 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 - 支付：194, 232, 285, 286, 294
 - 工资单：135, 136, 276, 309
 - 感知机：91, 114, 209, 329, 330, 359, 360, 366
-- PESTLE 分析：339
+- `PESTLE` 分析：339
 - 政策：135, 137, 138, 257, 284, 344
 - 池化：90–92, 94, 96, 98
 - 波特五力模型：339
 - 先例：324
 - 预测性维护：267, 268, 271
-- 预处理：11, 30–32, 49, 92, 119–121, 123, 129, 139164, 185, 213, 220, 241, 264, 267, 294301, 327, 331, 332, 346, 355, 369
+- 预处理：11, 30–32, 49, 92, 119–121, 123, 129, 139, 164, 185, 213, 220, 241, 264, 267, 294, 301, 327, 331, 332, 346, 355, 369
 - 撇脂定价：338
 - 定价：180, 209, 231, 232
-- 主成分分析 (PCA)：291, 292, 294, 346, 349–351
+- 主成分分析（`PCA`）：291, 292, 294, 346, 349–351
 - 产品开发：210, 211
 - 产品生命周期：341
 - 促销：209, 210, 218, 229
@@ -6923,49 +6628,49 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 ## Q
 
 - 质量保证：225, 231, 239, 240, 257, 259, 261
-- 问答：117, 120, 121, 123, 127–130, 311, 316–318, 321323
+- 问答：117, 120, 121, 123, 127–130, 311, 316–318, 321–323
 
 ## R
 
-- 径向基函数 (rbf)：44, 45
-- 随机森林：17–19, 25, 38, 39, 52, 54, 149, 155351, 352
+- 径向基函数（`rbf`）：44, 45
+- 随机森林：17–19, 25, 38, 39, 52, 54, 149, 155, 351, 352
 - 应收账款：284, 288
-- 推荐系统：138, 156, 159, 160, 162, 195, 196, 198199, 201, 202, 204, 205, 207
+- 推荐系统：138, 156, 159, 160, 162, 195, 196, 198, 199, 201, 202, 204, 205, 207
 - 招聘：135, 136, 138, 150–153, 163
-- 回归：5, 9, 10, 13, 15, 21, 27, 2934–37, 43, 52, 54, 77, 81, 149, 187219, 249, 267, 290, 292
+- 回归：5, 9, 10, 13, 15, 21, 27, 29, 34–37, 43, 52, 54, 77, 81, 149, 187, 219, 249, 267, 290, 292
 - 正则化：43, 96
 - 法规：137, 284, 285, 305, 306, 308–310, 313, 344
 - 强化学习：7
 - 残差：67, 69–71, 81, 83, 84
 - 残差连接：97
-- ResNet：95, 97–99
+- `ResNet`：95, 97–99
 - 逆向物流：227
-- RMSprop 优化器：42, 125
-- 机器人流程自动化 (RPA)：231, 232, 271, 276, 284
-- 均方根误差 (RMSE)：9, 15, 17–19, 21, 26, 27, 78
+- `RMSprop` 优化器：42, 125
+- 机器人流程自动化（`RPA`）：231, 232, 271, 276, 284
+- 均方根误差（`RMSE`）：9, 15, 17–19, 21, 26, 27, 78
 
 ## S
 
-- 薪资：5, 9, 10, 135–141, 146–152, 165, 169, 170308
-- 销售：12, 175–180, 187–189, 194, 199, 206, 207, 209–211213, 219, 225, 227, 230, 249, 288, 309337
+- 薪资：5, 9, 10, 135–141, 146–152, 165, 169, 170, 308
+- 销售：12, 175–180, 187–189, 194, 199, 206, 207, 209–211, 213, 219, 225, 227, 230, 249, 288, 309, 337
 - 销售合格线索：175, 176
 - 缩放：31, 301, 346, 349, 365
 - 调度：138, 271
-- S 型公司：307
-- 搜索引擎优化 (SEO)：210, 211
+- `S` 型公司：307
+- 搜索引擎优化（`SEO`）：210, 211
 - 季节性：65, 67–73, 75, 80, 229, 234–237
 - 语义分割：100
 - 句子分类：103
 - 情感分析：212, 371–375
-- Seq2Seq：117, 121, 312
+- `Seq2Seq`：117, 121, 312
 - 股东：283, 307, 308
 - 短缺博弈：229
-- Sigmoid：35, 36, 40–42, 44, 45, 52, 243
+- `Sigmoid`：35, 36, 40–42, 44, 45, 52, 243
 - 轮廓系数：213, 215
-- 简单移动平均 (SMA)：76
+- 简单移动平均（`SMA`）：76
 - 六西格玛：257, 259
 - 社交媒体营销：211
-- Softmax：40, 91, 94, 98, 125
+- `Softmax`：40, 91, 94, 98, 125
 - 个体经营者：306
 - 语音：117–119, 359
 - 语音转文本：117, 119
@@ -6975,19 +6680,19 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 - 成文法：310, 324
 - 词干提取：114, 115
 - 缺货：230, 232
-- 停用词：219, 220, 328, 331, 332, 353, 354, 359360, 362, 363, 371
+- 停用词：219, 220, 328, 331, 332, 353, 354, 359, 360, 362, 363, 371
 - 战略框架：339, 343
 - 步幅：88–90, 94, 319, 320
 - 结构主义：338
 - 结构化数据：11, 103
 - 摘要：290, 292, 305, 311, 315
 - 监督学习：6, 7, 57
-- 供应商关系管理 (SRM)：232
+- 供应商关系管理（`SRM`）：232
 - 供应链：225–232, 239, 245, 249, 259–261
 - 支持度：187, 203–205, 352
 - 支持向量机：43–46, 286
-- SWOT 分析：337, 341, 367, 372, 373, 376
-- 合成少数类过采样技术 (SMOTE)：150, 153, 171, 172, 270, 286, 290–292, 294301
+- `SWOT` 分析：337, 341, 367, 372, 373, 376
+- 合成少数类过采样技术（`SMOTE`）：150, 153, 171, 172, 270, 286, 290–292, 294, 301
 
 ## T
 
@@ -6996,11 +6701,11 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 - 定向广告：212, 218
 - 税收：306–309
 - 词频：103, 107, 108, 333
-- 词频-逆文档频率 (TF-IDF)：103, 107, 109–112, 219–221, 333
+- 词频-逆文档频率（`TF-IDF`）：103, 107, 109–112, 219–221, 333
 - 终止：135
 - 文本分类：103, 111
 - 文本挖掘：103, 262
-- 时间序列：65, 67, 68, 70, 72, 73, 75–77, 8081, 236, 237
+- 时间序列：65, 67, 68, 70, 72, 73, 75–77, 80, 81, 236, 237
 - 分词：113, 220, 311, 316, 332, 356, 357, 368
 - 商标：309, 343
 - 培训与发展：138, 156, 163
@@ -7020,14 +6725,13 @@ SWOT 分析是了解公司当前地位并识别潜在机会和风险的有用工
 - 价值链分析：339
 - 梯度消失：96
 - 方差：31, 58, 67, 76, 81, 268
-- 供应商管理库存 (VMI)：230
-- VGG16：95
+- 供应商管理库存（`VMI`）：230
+- `VGG16`：95
 - 词汇表：108, 109, 120, 123, 130
 
 ## W
 
 - 瓦瑟斯坦距离：249, 254
-- 加权移动平均 (WMA)：76
+- 加权移动平均（`WMA`）：76
 - 词嵌入：158, 206
 - 工作场所文化：135, 137
-

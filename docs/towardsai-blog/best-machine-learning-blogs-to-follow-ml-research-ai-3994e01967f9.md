@@ -1,3 +1,4 @@
+
 # 2022 年最佳机器学习博客
 
 > 原文：<https://pub.towardsai.net/best-machine-learning-blogs-to-follow-ml-research-ai-3994e01967f9?source=collection_archive---------0----------------------->
@@ -18,7 +19,7 @@
 
 ### 与成千上万的数据领导者一起加入我们的 AI 社区。支持我们，与其他人工智能爱好者合作，参与…
 
-community.towardsai.net](https://community.towardsai.net/) 
+community.towardsai.net](https://community.towardsai.net/)
 
 机器学习是一个令人兴奋的研究领域，它已经并将继续像其他技术一样强烈地影响着我们的生活。因此，你可以肯定，它将在未来十年产生大量的研究，这使得它值得关注一些有前途的 ML 博客。我为数据科学家、研究人员和爱好者挑选了一些我个人最喜欢的。从研究人员到学生、行业专家和机器学习(ML)爱好者——跟上最好和最新的机器学习研究是找到可靠的科学工作来源的问题。
 
@@ -42,7 +43,7 @@ community.towardsai.net](https://community.towardsai.net/)
 
 ## [亚马逊科学博客](https://mktg.best/eldwv)
 
-[**亚马逊科学**](https://mktg.best/eldwv) 有一个神奇的 [**科学博客**](https://mktg.best/eldwv) 可以让你按研究领域进行筛选。它的博客涵盖了亚马逊科学社区的工作，其研究领域包括云和系统、计算机视觉、对话式人工智能、自然语言处理、 [**机器学习**](https://mktg.best/eldwv) 、机器人、搜索和信息检索以及安全、隐私和滥用预防[ [13](https://mktg.best/eldwv) 。
+[**亚马逊科学**](https://mktg.best/eldwv) 有一个神奇的 [**科学博客**](https://mktg.best/eldwv) 可以让你按研究领域进行筛选。它的博客涵盖了亚马逊科学社区的工作，其研究领域包括云和系统、计算机视觉、对话式人工智能、自然语言处理、 [**机器学习**](https://mktg.best/eldwv) 、机器人、搜索和信息检索以及安全、隐私和滥用预防[ [13](https://mktg.best/eldwv) ]。
 
 ![](img/3a75d2f82ee60aca153a9d6cfabfc0ca.png)
 

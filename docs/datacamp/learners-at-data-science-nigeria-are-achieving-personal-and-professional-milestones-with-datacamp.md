@@ -1,3 +1,4 @@
+
 # 尼日利亚数据科学的学习者正在通过 DataCamp 实现个人和专业的里程碑
 
 > 原文：<https://web.archive.org/web/20221129034451/https://www.datacamp.com/blog/learners-at-data-science-nigeria-are-achieving-personal-and-professional-milestones-with-datacamp>
@@ -38,7 +39,7 @@ DataCamp 于今年春天启动了我们的赠品计划，旨在为世界各地�
 
 但是一整年免费使用 DataCamp 的意义不仅仅是获得奖牌和奖杯。许多 DSN 学习者报告说，他们在 DataCamp 上获得的技能帮助他们获得了实习、带薪工作，甚至改善了他们目前的工作状况。《财富》杂志证实，“在 DataCamp 上的学习帮助我保持了最新的编程技能。它帮助我的大脑在工作中保持敏锐。这帮助我获得了几个自由职业项目。”
 
-DataCamp 的边做边学方法已经帮助许多学习者应用和分享他们的知识。Emmanuel Onwuegbusi 使用他在 DataCamp [中学到的自然语言处理技能建立了](https://web.archive.org/web/20221212135912/https://medium.com/analytics-vidhya/build-an-ocr-and-summarize-webapp-using-pytesseract-gensim-and-django-13d0ff911d93)一个 [OCR 系统](https://web.archive.org/web/20221212135912/https://emmamichael.pythonanywhere.com/)，该系统从图像中提取文本，并使用 GENSIM 包来总结 OCRed 文本。对于 DSN 的常驻数据科学家 Ezekiel 来说，持续的健康危机是最紧迫的应用。“我用 R 在[时间序列中学习了 DataCamp 的技能轨迹，我能够操纵各种新冠肺炎时间序列数据，”他说。“此外，我们刚刚在《数据》杂志上发表了一篇关于疫情期间尼日利亚经济和医疗保健的文章](https://web.archive.org/web/20221212135912/https://datacamp.com/courses/time-series-analysis-in-r)[，使用了在 DataCamp 上获得的技能。”](https://web.archive.org/web/20221212135912/https://doi.org/10.1016/j.dib.2020.106424)
+DataCamp 的边做边学方法已经帮助许多学习者应用和分享他们的知识。Emmanuel Onwuegbusi 使用他在 DataCamp [中学到的自然语言处理技能建立了](https://web.archive.org/web/20221212135912/https://medium.com/analytics-vidhya/build-an-ocr-and-summarize-webapp-using-pytesseract-gensim-and-django-13d0ff911d93)一个 [OCR 系统](https://web.archive.org/web/20221212135912/https://emmamichael.pythonanywhere.com/)，该系统从图像中提取文本，并使用 GENSIM 包来总结 OCRed 文本。对于 DSN 的驻留数据科学家 Ezekiel 来说，持续的健康危机是最紧迫的应用。“我用 R 在[时间序列中学习了 DataCamp 的技能轨迹，我能够操纵各种新冠肺炎时间序列数据，”他说。“此外，我们刚刚在《数据》杂志上发表了一篇关于疫情期间尼日利亚经济和医疗保健的文章](https://web.archive.org/web/20221212135912/https://datacamp.com/courses/time-series-analysis-in-r)[，使用了在 DataCamp 上获得的技能。”](https://web.archive.org/web/20221212135912/https://doi.org/10.1016/j.dib.2020.106424)
 
 [![](img/f4ac0bcb97847415c059b13ac66b2fdc.png)](https://web.archive.org/web/20221212135912/https://www.datacamp.com/)
 

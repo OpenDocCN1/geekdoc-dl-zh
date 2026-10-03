@@ -1,8 +1,9 @@
+
 # 作为一名数据科学家，通过正确的方法可以获得额外收入
 
 > 原文：<https://pub.towardsai.net/gaining-additional-income-as-a-data-scientist-can-be-done-with-the-right-approaches-718c8a5330ef?source=collection_archive---------2----------------------->
 
-## 除了你的常规工作之外，学习各种可能获得收入的方法(作为一名数据科学家或机器学习工程师)
+## 除了你的常规工作之外，学习各种可能获得收入的方法（作为一名数据科学家或机器学习工程师）
 
 ![](img/1eb018c48f8fb37b96c3ff50f7717ace.png)
 
@@ -70,11 +71,11 @@ Alexander Schimmeck 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_me
 
 ## 结论
 
-我们已经看到了从数据科学和我们作为数据科学家的角色中获得货币收入的各种方式。在线授课、参加竞赛、担任顾问、撰写文章或在线发布我们所学的内容可能是一种很好的做法。这样做有两个好处:第一，我们可以通过与新的个人互动来学习新的东西，第二，我们可以作为数据科学家获得额外收入。我希望这篇文章对你有所帮助。请随意分享你的想法和主意。
+我们已经看到了从数据科学和我们作为数据科学家的角色中获得货币收入的各种方式。在线授课、参加竞赛、担任顾问、撰写文章或在线发布我们所学的内容可能是一种很好的做法。这样做有两个好处：第一，我们可以通过与新的个人互动来学习新的东西，第二，我们可以作为数据科学家获得额外收入。我希望这篇文章对你有所帮助。请随意分享你的想法和主意。
 
 如果你想获得更多关于我的最新文章的更新，并且每月只需 **5 美元**就可以无限制地访问中型文章，请随时使用下面的**链接**来添加你对我工作的支持。谢了。
 
-【https://suhas-maddali007.medium.com/membership 
+[https://suhas-maddali007.medium.com/membership](https://suhas-maddali007.medium.com/membership)
 
 以下是您联系我或查看我作品的方式。
 

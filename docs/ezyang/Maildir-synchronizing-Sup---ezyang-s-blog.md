@@ -1,10 +1,4 @@
-<!--yml
 
-分类：未分类
-
-日期：2024-07-01 18:17:24
-
--->
 
 # Maildir 同步 Sup：ezyang 的博客
 
@@ -76,6 +70,7 @@ draft-save-to
 
 此选项的值是一个“账户”到“优先级列表”的字典。（账户标签 `stanford` 实际上并没有任何意义；它只是用于文档。）读取方法如下：
 
-> 对于属于来源 4 或来源 6 的消息（请参阅`sources.yaml`），如果消息具有`:inbox`标签，则将其移动到来源 4；否则将其移动到来源 6。
+> 对于属于来源 4 或来源 6 的消息（请参阅 `sources.yaml`），如果消息具有 `:inbox` 标签，则将其移动到来源 4；否则将其移动到来源 6。
 
-这将自动开始对您更改标签的任何新邮件进行处理。为了将其应用于旧邮件，您需要运行`sup-sync-back-maildir`。如果您打算移动大量邮件，可能需要运行此版本的 OfflineIMAP：[`github.com/ezyang/offlineimap`](https://github.com/ezyang/offlineimap)
+这将自动开始对您更改标签的任何新邮件进行处理。为了将其应用于旧邮件，您需要运行 `sup-sync-back-maildir`。如果您打算移动大量邮件，可能需要运行此版本的 OfflineIMAP：[`github.com/ezyang/offlineimap`](https://github.com/ezyang/offlineimap)
+

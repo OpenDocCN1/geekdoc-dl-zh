@@ -1,3 +1,4 @@
+
 # 通过将预测性分析转变为规范性分析来改进财务指标
 
 > 原文：<https://pub.towardsai.net/inventory-management-with-the-help-of-predictive-and-prescriptive-analytics-helps-businesses-improve-a5838009bd85?source=collection_archive---------1----------------------->
@@ -6,7 +7,7 @@
 
 ![](img/d4ef0ce6a9bb5246b265da142715874d.png)
 
-来源:[图片来自 freepik 上的 vanit Jan](https://www.freepik.com/free-photo/interior-warehouse-logistic-center-3d-rendering_20500113.htm#query=inventory%20management&position=21&from_view=search)
+来源：[图片来自 freepik 上的 vanit Jan](https://www.freepik.com/free-photo/interior-warehouse-logistic-center-3d-rendering_20500113.htm#query=inventory%20management&position=21&from_view=search)
 
 ## 介绍
 
@@ -16,19 +17,17 @@
 
 ![](img/c5e5e2510a96798ebcf89be143efa63e.png)
 
-表 1:作者图片
+表 1：作者图片
 
-表 1 显示了未来几天的需求。这就是需求预测可能有所帮助的地方。首先，您需要一个预测模型来预测每天的需求，具体取决于组织。在做出购买决定时，这是必要的。当管理层做出选择时，可以考虑以下因素:
+表 1 显示了未来几天的需求。这就是需求预测可能有所帮助的地方。首先，您需要一个预测模型来预测每天的需求，具体取决于组织。在做出购买决定时，这是必要的。当管理层做出选择时，可以考虑以下因素：
 
-1.我们今天购买和储存产品是否是为了在某一天/季节低价出售。
-
-2.价格可能会上涨。
-
-3.每天的存储容量是多少？
+1. 我们今天购买和储存产品是否是为了在某一天/季节低价出售。
+2. 价格可能会上涨。
+3. 每天的存储容量是多少？
 
 还有其他几个问题需要经理去解决。
 
-根据表 1，在第一天，我们可以以比其他日子更低的价格购买商品，所以经理一定在想，为什么不在那天购买所有的东西呢？让我们计算一下成本:
+根据表 1，在第一天，我们可以以比其他日子更低的价格购买商品，所以经理一定在想，为什么不在那天购买所有的东西呢？让我们计算一下成本：
 
 全天的总需求为 570。
 
@@ -46,15 +45,15 @@
 
 ![](img/a2e2cf1106552786a414c14ba693f477.png)
 
-表 2:作者图片
+表 2：作者图片
 
-总成本由两个因素决定:
+总成本由两个因素决定：
 
-**购买成本:**由当天的价格决定。
+**购买成本：**由当天的价格决定。
 
-**持有成本:**持有成本为每天 1 美元，由期末库存决定。例如，如果第 3 天的期末库存是 300，持有成本将是 300 * $1=$300。然后，在第四天，假设没有进一步的采购，期末库存将是 100，因为当天将售出 200 件商品。因此，持有成本将是 100 美元。这等于 100 美元+300 美元= 400 美元。上表对此进行了总结。
+**持有成本：**持有成本为每天 1 美元，由期末库存决定。例如，如果第 3 天的期末库存是 300，持有成本将是 300 * $1=$300。然后，在第四天，假设没有进一步的采购，期末库存将是 100，因为当天将售出 200 件商品。因此，持有成本将是 100 美元。这等于 100 美元+300 美元= 400 美元。上表对此进行了总结。
 
-这里的关键点是理解库存平衡约束。这是因为存货持有成本是根据期末存货计算的。此外，期末库存必须等于期初库存，加上采购减去销售。现在让我们来定义如何计算期末存货:
+这里的关键点是理解库存平衡约束。这是因为存货持有成本是根据期末存货计算的。此外，期末库存必须等于期初库存，加上采购减去销售。现在让我们来定义如何计算期末存货：
 
 **期末库存=期初库存+采购—销售**
 
@@ -64,7 +63,7 @@
 
 既然我们理解了概念，让我们定义目标函数和约束
 
-**决策变量:**
+**决策变量：**
 
 设 **q** 为每天需要采购/生产的物品
 
@@ -72,7 +71,7 @@
 
 因此，我们总共有 10 个决策变量。
 
-**目标函数:**
+**目标函数：**
 
 我们需要把总成本降到最低。
 
@@ -82,13 +81,13 @@
 
 作者方程式
 
-让我们用更正式的数学符号来写:
+让我们用更正式的数学符号来写：
 
 ![](img/d8315e6009cb7eb8fbb15da0ec07db4b.png)
 
-等式(I):作者
+等式(I)：作者
 
-**库存平衡约束:**
+**库存平衡约束：**
 
 ![](img/d11ba9fbcfd6b291a436424d6a7db318.png)
 
@@ -96,9 +95,9 @@
 
 ![](img/4c78c4abe4d65e6588506de2f081c7b6.png)
 
-等式(ii):作者
+等式(ii)：作者
 
-让我们用更正式的数学符号来写:
+让我们用更正式的数学符号来写：
 
 ![](img/e44a6ecd5a2cc6b47e6b2d26f0265162.png)
 
@@ -106,7 +105,7 @@
 
 ![](img/d05890ffcbeea3949cff09c5b61708c4.png)
 
-最终方程式(三):作者
+最终方程式(三)：作者
 
 总的来说，我们只是试图在库存平衡约束下最小化总成本。此外，采购数量和期末库存不能为负。
 
@@ -114,31 +113,31 @@
 
 让我们先用 Microsoft excel 解决这个问题，然后用 python 来解决。
 
-## **使用 Excel**
+## 使用 Excel
 
-**第一步:初始化并定义**
+**第一步：初始化并定义**
 
 ![](img/81fefce66da0709073912b61042050f4.png)
 
-表 3:作者图片
+表 3：作者图片
 
 正如您在这里看到的，我们已经定义了每天的需求。购买是我们每天都期望找到的东西；我们还不知道每天需要购买多少东西。期末库存将由约束条件定义，该约束条件将由第 15 行中定义的库存平衡约束条件来满足。也可以看看公式。例如，在第 1 天，我们使用前一天的期末库存作为第 1 天的期初库存( **C13** ，加上采购量( **D12)** ，减去销售/需求量( **D11** )。这相当于我们在上面的***等式(ii)*** 中定义的。
 
-**第二步:目标函数**
+**第二步：目标函数**
 
-我们的目标是最小化总成本，总成本由两部分组成:持有成本和购买成本。
+我们的目标是最小化总成本，总成本由两部分组成：持有成本和购买成本。
 
 ![](img/44618b6cfbdaf91f6088173372534816.png)
 
-表 4:作者图片
+表 4：作者图片
 
 我们在这里定义了购买成本、持有成本和总成本。如果您注意到采购成本公式，我们在这里所做的只是将每天的采购量乘以当天各自的采购成本。同理，我们也会为了持有成本而这么做。总成本就是购买和持有成本的总和。这相当于我们在 ***中定义的等式(i)***
 
-**步骤 3:设置解算器**
+**步骤 3：设置解算器**
 
 ![](img/db9ff7167be6c9dc46cd149e5f9fdae4.png)
 
-表 5:作者图片
+表 5：作者图片
 
 D24(总成本)是我们的目标最小化。这是我们在**“设定目标部分”**中提供的。
 
@@ -150,32 +149,58 @@ D24(总成本)是我们的目标最小化。这是我们在**“设定目标部�
 
 可以参考 ***方程(三)*** 进行理解。
 
-**第四步:求解并获得使总成本最小的值**
+**第四步：求解并获得使总成本最小的值**
 
 ![](img/41d5fe99d0946122ffab475e87a69401.png)
 
-表 6:作者图片
+表 6：作者图片
 
 这是整体解决方案的外观。也就是说，在第一天，我们必须购买 170 件，第二天 0 件，第三天 400 件，第四天 0 件，第五天 0 件。这种解决方案使总成本(购买成本+持有成本)最小化。
 
-## **使用 Python**
+## 使用 Python
 
 现在，我们已经对所有细节有了直观的理解，我们将编写一些 Python 代码(pyomo 包)来做同样的事情，看看我们是否会得到相同的结果。
 
 ```
 import numpy as np
-from pyomo.environ import *model = ConcreteModel()days=6# demand
-d = [None, 70,100,50,200,150]# holding cost
-h = [None,1,1,1,1,1]# unit purchase cost
-c = [None,5,7,6,8,12]# quantity needed to purchase
-model.q = Var(range(days),domain=NonNegativeReals)# ending inventory
-model.e = Var(range(days),domain=NonNegativeReals)# model objective function includes both holding cost and purchase cost
-model.objective = Objective(expr = sum( (model.q[day] * c[day]) + (model.e[day] * h[day]) for day in range(1,days,1)), sense=minimize)# add model constraints
-model.constraints = ConstraintList()# ending inventory is 0 on day 0 so would be the opening for day 1
-model.constraints.add(model.e[0]==0)# inventory balancing constraints
+from pyomo.environ import *
+
+model = ConcreteModel()
+
+days=6
+
+# demand
+d = [None, 70,100,50,200,150]
+
+# holding cost
+h = [None,1,1,1,1,1]
+
+# unit purchase cost
+c = [None,5,7,6,8,12]
+
+# quantity needed to purchase
+model.q = Var(range(days),domain=NonNegativeReals)
+
+# ending inventory
+model.e = Var(range(days),domain=NonNegativeReals)
+
+# model objective function includes both holding cost and purchase cost
+model.objective = Objective(expr = sum( (model.q[day] * c[day]) + (model.e[day] * h[day]) for day in range(1,days,1)), sense=minimize)
+
+# add model constraints
+model.constraints = ConstraintList()
+
+# ending inventory is 0 on day 0 so would be the opening for day 1
+model.constraints.add(model.e[0]==0)
+
+# inventory balancing constraints
 for day in range(1,days,1):
-    model.constraints.add(model.e[day] == model.e[day-1] + model.q[day] - d[day])# create a solver
-solver = SolverFactory('glpk')# solve
+    model.constraints.add(model.e[day] == model.e[day-1] + model.q[day] - d[day])
+
+# create a solver
+solver = SolverFactory('glpk')
+
+# solve
 solver.solve(model)
 ```
 

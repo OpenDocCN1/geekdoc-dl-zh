@@ -1,6 +1,7 @@
-# Python 开发者 OpenAI GPT 实战：使用 OpenAI GPT-3、DALL·E 2、CLIP 和 Whisper 开发智能应用的艺术与科学。一本适合所有水平学习者的全面且示例丰富的指南
 
+# Python 开发者 OpenAI GPT 实战：使用 OpenAI GPT-3、DALL·E 2、CLIP 和 Whisper 开发智能应用的艺术与科学
 
+一本适合所有水平学习者的全面且示例丰富的指南。
 
 ## 前言
 
@@ -14,7 +15,7 @@
 
 在这本实用的动手指南中，我分享了我在OpenAI模型（特别是GPT-3，但也包括其他模型）方面的知识和经验，以及Python开发者如何利用它们来构建自己的智能应用程序。本指南旨在成为一本分步指南，涵盖使用GPT-3的基本概念和技术，并提供实践性的学习方法。
 
-我的收件箱总是满满的，收到了很多邮件。然而，我收到的最好的邮件，是那些读过我的在线指南和课程并觉得它们有用的人发来的。请随时通过 aymen@faun.dev 联系我。我很乐意收到你的来信。
+我的收件箱总是满满的，收到了很多邮件。然而，我收到的最好的邮件，是那些读过我的在线指南和课程并觉得它们有用的人发来的。请随时通过 `aymen@faun.dev` 联系我。我很乐意收到你的来信。
 
 希望你喜欢阅读这本指南，就像我喜欢撰写它一样。
 
@@ -116,7 +117,7 @@ OpenAI 提供 API（应用程序编程接口）来访问其 AI。API 的目标�
 - 为各种目的生成类似人类的文本，例如回答问题、创建内容和其他创造性用途。
 - 控制 GPT 模型的创造性，并采用最佳实践来生成高质量文本。
 - 转换和编辑文本以执行翻译、格式化和其他有用任务。
-- 使用各种参数和选项（如 suffix、max_tokens、temperature、top_p、n、stream、logprobs、echo、stop、presence_penalty、frequency_penalty、best_of 等）来优化 GPT 模型的性能。
+- 使用各种参数和选项（如 `suffix`、`max_tokens`、`temperature`、`top_p`、`n`、`stream`、`logprobs`、`echo`、`stop`、`presence_penalty`、`frequency_penalty`、`best_of` 等）来优化 GPT 模型的性能。
 - 在使用 API 时进行词干提取、词形还原并降低你的账单。
 - 理解上下文填充、链式调用，并实践使用高级技术。
 - 理解文本嵌入以及特斯拉和 Notion 等公司如何使用它。
@@ -137,7 +138,7 @@ OpenAI 提供 API（应用程序编程接口）来访问其 AI。API 的目标�
 
 如果你想随时了解 Python 和 AI 生态系统的最新动态，请使用 [www.faun.dev/join](http://www.faun.dev/join) 加入我们的开发者社区。我们每周发送包含必读教程、新闻和软件工程社区专家见解的通讯。
 
-你还可以在[我们所有过去和未来的指南](https://learn.faun.dev)上享受 20% 的折扣，发送电子邮件至 community@faun.dev，我们将向你发送优惠券代码。
+你还可以在[我们所有过去和未来的指南](https://learn.faun.dev)上享受 20% 的折扣，发送电子邮件至 `community@faun.dev`，我们将向你发送优惠券代码。
 
 ## GPT 是如何工作的？
 
@@ -206,20 +207,30 @@ GPT-3 被认为是自然语言处理领域的一个重大进步，因为它具�
 ### 安装用于开发的 Python、pip 和虚拟环境
 
 显然，你需要安装 Python。在本书中，我们将使用 Python 3.9.5。
-我们还将使用 pip，即 Python 的包安装器。你可以使用 pip 从 Python 包索引和其他索引安装包。
+
+我们还将使用 `pip`，即 Python 的包安装器。你可以使用 `pip` 从 Python 包索引和其他索引安装包。
+
 你不需要在系统中安装 Python 3.9.5，因为我们将创建一个虚拟开发环境。因此，无论你安装了哪个版本，你的开发环境都将与系统隔离，并使用相同的 Python 3.9.5。
+
+
+
 如果尚未安装 Python，请访问 [www.python.org/downloads/](https://www.python.org/downloads/)，下载并安装一个 Python 3.x 版本。根据你的操作系统，你需要遵循不同的说明。
+
 为了管理我们的开发环境，我们将使用 [virtualenvwrapper](https://github.com/python-virtualenvwrapper/virtualenvwrapper)。你可以在[官方文档](https://virtualenvwrapper.readthedocs.io/en/latest/install.html)中找到安装说明。
-最简单的安装方式是使用 pip：
+
+最简单的安装方式是使用 `pip`：
 
 ```
 pip install virtualenvwrapper
 ```
 
-注意：如果你习惯使用 virtualenv、Poetry 或任何其他包管理器，可以继续使用它们。在这种情况下，无需安装 virtualenvwrapper。
-如果 pip 未安装，最简单的安装方式是使用官方文档中提供的脚本：
+注意：如果你习惯使用 `virtualenv`、`Poetry` 或任何其他包管理器，可以继续使用它们。在这种情况下，无需安装 `virtualenvwrapper`。
+
+如果 `pip` 未安装，最简单的安装方式是使用官方文档中提供的脚本：
+
 从 [https://bootstrap.pypa.io/get-pip.py](https://bootstrap.pypa.io/get-pip.py) 下载脚本。
-打开终端/命令提示符，切换到包含 get-pip.py 文件的文件夹并运行：
+
+打开终端/命令提示符，切换到包含 `get-pip.py` 文件的文件夹并运行：
 
 ```
 # MacOS 和 Linux 用户
@@ -232,10 +243,13 @@ py get-pip.py
 总之，你应该在系统中安装以下包：
 
 - Python
+
 - pip
-- virtualenvwrapper（或你偏好的任何其他包管理器，如 virtualenv）
+
+- virtualenvwrapper（或你偏好的任何其他包管理器，如 `virtualenv`）
 
 我强烈建议 Windows 用户创建一个包含 Linux 的虚拟机，因为本书提供的大多数示例都在 Linux Mint 系统上运行和测试。
+
 接下来，让我们创建一个虚拟环境：
 
 ```
@@ -251,15 +265,21 @@ workon chatgptforpythondevelopers
 ## 获取你的 OpenAI API 密钥
 
 下一步是创建 API 密钥，以便你访问 OpenAI 提供的官方 API。
+
 访问 https://openai.com/api/ 并创建一个账户。
+
 按照提供的说明创建账户，然后在此处创建你的 API 密钥：https://beta.openai.com/account/api-keys
+
 一个 API 密钥应属于一个组织，系统会要求你创建一个组织。在本书中，我们将其称为：“LearningGPT”。
+
 将生成的密钥保存在安全且可访问的地方。你将无法再次通过你的 OpenAI 账户查看它。
 
 ## 安装官方 Python 绑定
 
 你可以使用任何语言的 HTTP 请求与 API 交互，可以通过官方 Python 绑定、官方 Node.js 库或社区维护的库。
+
 在本书中，我们将使用 OpenAI 提供的官方库。另一个选择是使用 Chronology[^1]，这是由 OthersideAI 提供的非官方库。然而，该库似乎已不再更新。
+
 要安装官方 Python 绑定，请运行以下命令：
 
 ```
@@ -270,8 +290,9 @@ pip install openai
 
 ## 测试我们的 API 密钥
 
-为了验证一切是否正常工作，我们将执行一个 curl 调用。
-在此之前，让我们将 API 密钥和组织 ID 存储在一个 .env 文件中：
+为了验证一切是否正常工作，我们将执行一个 `curl` 调用。
+
+在此之前，让我们将 API 密钥和组织 ID 存储在一个 `.env` 文件中：
 
 ```
 cat << EOF > .env
@@ -280,7 +301,8 @@ ORG_ID=xxx
 EOF
 ```
 
-在执行上述命令之前，请确保用相应的值更新 API_KEY 和 ORG_ID 变量。
+在执行上述命令之前，请确保用相应的值更新 `API_KEY` 和 `ORG_ID` 变量。
+
 现在你可以执行以下命令：
 
 ```
@@ -288,7 +310,7 @@ source .env
 curl https://api.openai.com/v1/models \n  -H 'Authorization: Bearer '$API_KEY'' \n  -H 'OpenAI-Organization: '$ORG_ID''
 ```
 
-你可以跳过加载变量，直接在 curl 命令中使用它们：
+你可以跳过加载变量，直接在 `curl` 命令中使用它们：
 
 [^1]: https://github.com/OthersideAI/chronology
 
@@ -302,7 +324,8 @@ curl https://api.openai.com/v1/models \n  -H 'Authorization: Bearer xxxx' \n  -H
 curl https://api.openai.com/v1/models -H 'Authorization: Bearer xxxx'
 ```
 
-curl 命令应该会返回 API 提供的模型列表，例如“davinci”、“ada”等。
+`curl` 命令应该会返回 API 提供的模型列表，例如“davinci”、“ada”等。
+
 要使用 Python 代码测试 API，我们可以执行以下代码：
 
 ```python
@@ -352,33 +375,42 @@ print(models)
 有三个主要模型或模型系列（如果我们这样称呼的话）：
 
 - GPT-3
+
 - Codex
+
 - 内容过滤模型
 
 你可能会在网上的一些文档资源中发现其他模型的名称，这可能会造成混淆。其中许多文档是关于旧版本的，而非 GPT-3。
+
 另外，请注意，除了这三个主要模型之外，你还可以创建和微调自己的模型。
 
 ### GPT-3：处理和生成自然语言
 
 GPT-3 模型能够理解人类语言和看似自然语言的文本。该模型系列包含一系列 4 个模型（A、B、C、D），它们在速度和性能上各有不同。
 
-- D：text-davinci-003
-- C：text-curie-001
-- B：text-babbage-001
-- A：text-ada-001
+- D：`text-davinci-003`
+
+- C：`text-curie-001`
+
+- B：`text-babbage-001`
+
+- A：`text-ada-001`
 
 如前所述，每个模型具有不同的能力、定价和准确性。
+
 OpenAI 建议先尝试 Davinci 模型，然后尝试其他模型，这些模型能够以低得多的成本执行大量类似任务。
 
 #### text-davinci-003
 
 这是功能最强大的 GPT-3 模型，因为它可以执行所有其他模型能做的任务。此外，与其他模型相比，它提供了更高的质量。它是最新的模型，因为它是用截至 2021 年 6 月的数据训练的。
+
 它的优势之一是允许最多 4k 个令牌的请求。它还支持在文本中插入补全内容。
+
 我们将在本指南后面更详细地定义令牌。目前，只需知道它们决定了用户请求的长度。
 
 #### text-curie-001
 
-text-curie-001 模型是第二强大的 GPT-3 模型，因为它支持最多 2048 个令牌。它的优势在于比 text-davinci-003 更具成本效益，同时仍保持高准确性。它是用截至 2019 年 10 月的数据训练的，因此准确性略低于 text-davinci-003。它可能是翻译、复杂分类、文本分析和摘要的良好选择。
+`text-curie-001` 模型是第二强大的 GPT-3 模型，因为它支持最多 2048 个令牌。它的优势在于比 `text-davinci-003` 更具成本效益，同时仍保持高准确性。它是用截至 2019 年 10 月的数据训练的，因此准确性略低于 `text-davinci-003`。它可能是翻译、复杂分类、文本分析和摘要的良好选择。
 
 #### text-babbage-001
 
@@ -390,10 +422,11 @@ text-curie-001 模型是第二强大的 GPT-3 模型，因为它支持最多 204
 
 ### Codex：理解和生成计算机代码
 
-OpenAI 提出了两个用于理解和生成计算机代码的 Codex 模型：code-davinci-002 和 code-cushman-001。Codex 是驱动 GitHub Copilot 的模型。它精通十几种编程语言，包括 Python、JavaScript、Go、Perl、PHP、Ruby、Swift、TypeScript、SQL 和 Shell。Codex 能够理解用自然语言表达的基本指令，并代表用户执行请求的任务。Codex 提供两个模型：
+OpenAI 提出了两个用于理解和生成计算机代码的 Codex 模型：`code-davinci-002` 和 `code-cushman-001`。Codex 是驱动 GitHub Copilot 的模型。它精通十几种编程语言，包括 Python、JavaScript、Go、Perl、PHP、Ruby、Swift、TypeScript、SQL 和 Shell。Codex 能够理解用自然语言表达的基本指令，并代表用户执行请求的任务。Codex 提供两个模型：
 
-- code-davinci-002
-- code-cushman-001
+- `code-davinci-002`
+
+- `code-cushman-001`
 
 #### code-davinci-002
 
@@ -402,22 +435,27 @@ Codex 模型功能最强大。它擅长将自然语言转换为代码。它不�
 #### code-cushman-001
 
 Cushman 强大且快速。尽管 Davinci 在分析复杂任务时更为强大，但此模型具备执行许多代码生成任务的能力。
+
 它也比 Davinci 更快、更经济实惠。
 
 ## 内容过滤器
 
 顾名思义，这是一个用于过滤敏感内容的过滤器。
+
 使用此过滤器，你可以检测 API 生成的可能敏感或不安全的文本。此过滤器可以将文本分为三类：
 
 - 安全，
+
 - 敏感，
+
 - 不安全。
 
 如果你正在构建一个供用户使用的应用程序，你可以使用此过滤器来检测模型是否返回了任何不当内容。
 
 ## 列出所有模型
 
-使用 API 的 models 端点，你可以列出所有可用的模型。
+使用 API 的 `models` 端点，你可以列出所有可用的模型。
+
 让我们看看实际操作中如何实现：
 
 ```python
@@ -502,7 +540,7 @@ print(models)
 }
 ```
 
-让我们只打印模型的 id：
+让我们只打印模型的 `id`：
 
 ```python
 import os
@@ -528,83 +566,161 @@ for model in models["data"]:
 
 ## 可用模型
 
-1. babbage
-2. ada
-3. davinci
-4. text-embedding-ada-002
-5. babbage-code-search-code
-6. text-similarity-babbage-001
-7. text-davinci-003
-8. text-davinci-001
-9. curie-instruct-beta
-10. babbage-code-search-text
-11. babbage-similarity
-12. curie-search-query
-13. code-search-babbage-text-001
-14. code-cushman-001
-15. code-search-babbage-code-001
-16. audio-transcribe-deprecated
-17. code-davinci-002
-18. text-ada-001
-19. text-similarity-ada-001
-20. text-davinci-insert-002
-21. ada-code-search-code
-22. text-davinci-002
-23. ada-similarity
-24. code-search-ada-text-001
-25. text-search-ada-query-001
-26. text-curie-001
-27. text-davinci-edit-001
-28. davinci-search-document
-29. ada-code-search-text
-30. text-search-ada-doc-001
-31. code-davinci-edit-001
-32. davinci-instruct-beta
-33. text-similarity-curie-001
-34. code-search-ada-code-001
-35. ada-search-query
-36. text-search-davinci-query-001
-37. davinci-search-query
-38. text-davinci-insert-001
-39. babbage-search-document
-40. ada-search-document
-41. text-search-babbage-doc-001
-42. text-search-curie-doc-001
-43. text-search-curie-query-001
-44. babbage-search-query
-45. text-babbage-001
-46. text-search-davinci-doc-001
-47. text-search-babbage-query-001
-48. curie-similarity
-49. curie-search-document
-50. curie
-51. text-similarity-davinci-001
-52. davinci-similarity
-53. cushman:2020-05-03
-54. ada:2020-05-03
-55. babbage:2020-05-03
-56. curie:2020-05-03
-57. davinci:2020-05-03
-58. if-davinci-v2
-59. if-curie-v2
-60. if-davinci:3.0.0
-61. davinci-if:3.0.0
-62. davinci-instruct-beta:2.0.0
-63. text-ada:001
-64. text-davinci:001
-65. text-curie:001
-66. text-babbage:001
+1. `babbage`
 
-我们已经了解了 Ada、Babbage、Curie、Cushman 和 Davinci。
-我们也见过 Codex。任何 id 中包含 "code" 的模型都是 Codex 的一部分。
-搜索模型，如 babbage-code-search-code，针对代码搜索进行了优化，但其中一些现在是已弃用的模型，包括 ada-code-search-code、ada-code-search-text、babbage-code-search-code 和 babbage-code-search-text，它们已被 code-search-ada-code-001、code-search-ada-text-001、code-search-babbage-code-001 和 code-search-babbage-text-001 取代。
-其他针对文本搜索优化的搜索模型，如 ada-search-document、ada-search-query、babbage-search-document、babbage-search-query、curie-search-document 和 curie-search-query 也已弃用，并被 text-search-ada-doc-001、text-search-ada-query-001、text-search-babbage-doc-001、text-search-babbage-query-001、text-search-curie-doc-001 和 text-search-curie-query-001 取代。
-“similarity”模型用于查找相似文档。ada-similarity、babbage-similarity、curie-similarity、davinci-similarity 已被 text-similarity-ada-001、text-similarity-babbage-001、text-similarity-curie-001 和 text-similarity-davinci-001 取代。
-davinci-instruct-beta-v3、curie-instruct-beta-v2、babbage-instruct-beta 和 ada-instruct-beta 已被 text-davinci-001、text-curie-001、text-babbage-001 和 text-ada-001 取代。
+2. `ada`
+
+3. `davinci`
+
+4. `text-embedding-ada-002`
+
+5. `babbage-code-search-code`
+
+6. `text-similarity-babbage-001`
+
+7. `text-davinci-003`
+
+8. `text-davinci-001`
+
+9. `curie-instruct-beta`
+
+10. `babbage-code-search-text`
+
+11. `babbage-similarity`
+
+12. `curie-search-query`
+
+13. `code-search-babbage-text-001`
+
+14. `code-cushman-001`
+
+15. `code-search-babbage-code-001`
+
+16. `audio-transcribe-deprecated`
+
+17. `code-davinci-002`
+
+18. `text-ada-001`
+
+19. `text-similarity-ada-001`
+
+20. `text-davinci-insert-002`
+
+21. `ada-code-search-code`
+
+22. `text-davinci-002`
+
+23. `ada-similarity`
+
+24. `code-search-ada-text-001`
+
+25. `text-search-ada-query-001`
+
+26. `text-curie-001`
+
+27. `text-davinci-edit-001`
+
+28. `davinci-search-document`
+
+29. `ada-code-search-text`
+
+30. `text-search-ada-doc-001`
+
+31. `code-davinci-edit-001`
+
+32. `davinci-instruct-beta`
+
+33. `text-similarity-curie-001`
+
+34. `code-search-ada-code-001`
+
+35. `ada-search-query`
+
+36. `text-search-davinci-query-001`
+
+37. `davinci-search-query`
+
+38. `text-davinci-insert-001`
+
+39. `babbage-search-document`
+
+40. `ada-search-document`
+
+
+
+# 模型列表与使用指南
+
+## 模型编号列表
+
+41. `text-search-babbage-doc-001`
+
+42. `text-search-curie-doc-001`
+
+43. `text-search-curie-query-001`
+
+44. `babbage-search-query`
+
+45. `text-babbage-001`
+
+46. `text-search-davinci-doc-001`
+
+47. `text-search-babbage-query-001`
+
+48. `curie-similarity`
+
+49. `curie-search-document`
+
+50. `curie`
+
+51. `text-similarity-davinci-001`
+
+52. `davinci-similarity`
+
+53. `cushman:2020-05-03`
+
+54. `ada:2020-05-03`
+
+55. `babbage:2020-05-03`
+
+56. `curie:2020-05-03`
+
+57. `davinci:2020-05-03`
+
+58. `if-davinci-v2`
+
+59. `if-curie-v2`
+
+60. `if-davinci:3.0.0`
+
+61. `davinci-if:3.0.0`
+
+62. `davinci-instruct-beta:2.0.0`
+
+63. `text-ada:001`
+
+64. `text-davinci:001`
+
+65. `text-curie:001`
+
+66. `text-babbage:001`
+
+## 模型概述
+
+我们已经了解了 `Ada`、`Babbage`、`Curie`、`Cushman` 和 `Davinci`。
+
+我们也见过 `Codex`。任何 `id` 中包含 `"code"` 的模型都是 `Codex` 的一部分。
+
+搜索模型，如 `babbage-code-search-code`，针对代码搜索进行了优化，但其中一些现在是已弃用的模型，包括 `ada-code-search-code`、`ada-code-search-text`、`babbage-code-search-code` 和 `babbage-code-search-text`，它们已被 `code-search-ada-code-001`、`code-search-ada-text-001`、`code-search-babbage-code-001` 和 `code-search-babbage-text-001` 取代。
+
+其他针对文本搜索优化的搜索模型，如 `ada-search-document`、`ada-search-query`、`babbage-search-document`、`babbage-search-query`、`curie-search-document` 和 `curie-search-query` 也已弃用，并被 `text-search-ada-doc-001`、`text-search-ada-query-001`、`text-search-babbage-doc-001`、`text-search-babbage-query-001`、`text-search-curie-doc-001` 和 `text-search-curie-query-001` 取代。
+
+`"similarity"` 模型用于查找相似文档。`ada-similarity`、`babbage-similarity`、`curie-similarity`、`davinci-similarity` 已被 `text-similarity-ada-001`、`text-similarity-babbage-001`、`text-similarity-curie-001` 和 `text-similarity-davinci-001` 取代。
+
+`davinci-instruct-beta-v3`、`curie-instruct-beta-v2`、`babbage-instruct-beta` 和 `ada-instruct-beta` 已被 `text-davinci-001`、`text-curie-001`、`text-babbage-001` 和 `text-ada-001` 取代。
 
 请注意，`davinci` 与 `text-davinci-003` 或 `text-davinci-002` 并非同一事物。它们都很强大，但在支持的 token 数量等方面存在一些差异。
 
-许多这些旧模型过去被称为“engines”，但 OpenAI 已弃用“engine”一词，转而使用“model”。许多人和在线资源会互换使用这些术语，但正确的名称是“model”。
+许多这些旧模型过去被称为 `"engines"`，但 OpenAI 已弃用 `"engine"` 一词，转而使用 `"model"`。许多人和在线资源会互换使用这些术语，但正确的名称是 `"model"`。
 
 使用旧名称的 API 请求仍然有效，因为 OpenAI 确保了向后兼容性。但是，建议你使用更新后的名称。
 
@@ -628,13 +744,13 @@ response = openai.Completion.create(
 
 ## 应该使用哪个模型？
 
-Davinci 模型是目前最好的模型，但它们也是最昂贵的。因此，如果优化成本不是你的首要任务，而你希望专注于质量，那么 Davinci 是你的最佳选择。更具体地说，`text-davinci-003` 是最强大的模型。
+`Davinci` 模型是目前最好的模型，但它们也是最昂贵的。因此，如果优化成本不是你的首要任务，而你希望专注于质量，那么 `Davinci` 是你的最佳选择。更具体地说，`text-davinci-003` 是最强大的模型。
 
 与 `davinci` 相比，`text-davinci-003` 是一个更新、能力更强的模型，专为遵循指令的任务和零样本场景设计，我们将在本指南后面探讨这个概念。
 
-然而，请记住，对于某些特定用例，Davinci 模型并不总是首选。我们将在本指南后面看到更多细节。
+然而，请记住，对于某些特定用例，`Davinci` 模型并不总是首选。我们将在本指南后面看到更多细节。
 
-为了优化成本，其他模型如 Curie 是很好的替代品，特别是当你执行简单的请求（如文本摘要或数据提取）时。
+为了优化成本，其他模型如 `Curie` 是很好的替代品，特别是当你执行简单的请求（如文本摘要或数据提取）时。
 
 这适用于 GPT-3 和 Codex。
 
@@ -642,32 +758,35 @@ Davinci 模型是目前最好的模型，但它们也是最昂贵的。因此，
 
 ## 接下来做什么？
 
-总结本章内容，像`text-davinci-003`这样的达芬奇模型是最佳模型。OpenAI推荐在大多数用例中使用`text-davinci-003`。其他模型如Curie在某些特定用例中也能表现出色，且成本大约只有达芬奇的十分之一。
+总结本章内容，像 `text-davinci-003` 这样的达芬奇模型是最佳模型。OpenAI 推荐在大多数用例中使用 `text-davinci-003`。其他模型如 `Curie` 在某些特定用例中也能表现出色，且成本大约只有达芬奇的十分之一。
 
-定价模型清晰易懂。你可以在[官方网站](https://openai.com/api/pricing/)¹⁸上找到相关信息。此外，当你注册OpenAI时，会获得18美元的免费额度，可在注册后的前3个月内使用。
+定价模型清晰易懂。你可以在[官方网站](https://openai.com/api/pricing/)¹⁸上找到相关信息。此外，当你注册 OpenAI 时，会获得 18 美元的免费额度，可在注册后的前 3 个月内使用。
 
-在本指南中，我们将遵循OpenAI的建议，使用新模型，而非已弃用的模型。
+在本指南中，我们将遵循 OpenAI 的建议，使用新模型，而非已弃用的模型。
 
-随着我们深入探讨这些模型，你将更好地理解如何使用API来创建、生成和编辑文本与图像，无论是使用基础模型还是你自己的微调模型。通过更多实践示例，你将更深入地理解token、定价，并最终能够使用这项AI技术创建可用于生产环境的智能应用。
+随着我们深入探讨这些模型，你将更好地理解如何使用 API 来创建、生成和编辑文本与图像，无论是使用基础模型还是你自己的微调模型。通过更多实践示例，你将更深入地理解 token、定价，并最终能够使用这项 AI 技术创建可用于生产环境的智能应用。
 
 ¹⁸ https://openai.com/api/pricing/
 
-## 使用GPT文本补全
+## 使用 GPT 文本补全
 
-一旦你完成了应用程序的认证，就可以开始使用OpenAI API进行补全操作。为此，你需要使用OpenAI补全API。
-OpenAI补全API使开发者能够轻松访问OpenAI的数据集和模型，让补全操作变得毫不费力。
+一旦你完成了应用程序的认证，就可以开始使用 OpenAI API 进行补全操作。为此，你需要使用 OpenAI 补全 API。
+
+OpenAI 补全 API 使开发者能够轻松访问 OpenAI 的数据集和模型，让补全操作变得毫不费力。
+
 首先提供一个句子的开头。模型随后会预测一个或多个可能的补全结果，每个结果都有一个相关的分数。
 
 ## 一个基本的补全示例
 
-例如，我们向API输入句子“很久很久以前”，它将返回下一个可能的句子。
+例如，我们向 API 输入句子"很久很久以前"，它将返回下一个可能的句子。
+
 激活开发环境：
 
 ```
 workon chatgptforpythondevelopers
 ```
 
-创建一个新的Python文件“app.py”，并在其中添加以下代码：
+创建一个新的 Python 文件 `app.py`，并在其中添加以下代码：
 
 ```python
 import os
@@ -700,7 +819,7 @@ print(next)
 python app.py
 ```
 
-API应该会返回类似以下内容：
+API 应该会返回类似以下内容：
 
 ```json
 {
@@ -724,15 +843,17 @@ API应该会返回类似以下内容：
 }
 ```
 
-在上面的例子中，我们有一个选择：“有一个叫爱丽丝的小女孩”。这个结果的索引为0。
-API还返回了“finish_reason”，在这种情况下是“length”。
-输出的长度由API根据用户提供的“max_tokens”值决定。在我们的例子中，我们将此值设置为7。
+在上面的例子中，我们有一个选择："有一个叫爱丽丝的小女孩"。这个结果的索引为 0。
 
-**注意：** 根据定义，token是输出文本中常见的字符序列。一个便于记忆的方法是，对于普通的英语单词，一个token通常意味着大约4个字母的文本。这意味着100个token大约相当于75个单词。掌握这一点将有助于你理解定价。在本书后面，我们将深入探讨定价细节。
+API 还返回了 `finish_reason`，在这种情况下是 `"length"`。
 
-## 控制输出的Token数量
+输出的长度由 API 根据用户提供的 `max_tokens` 值决定。在我们的例子中，我们将此值设置为 7。
 
-让我们用一个更长的例子来测试，这意味着更多的token（15个）：
+**注意：** 根据定义，token 是输出文本中常见的字符序列。一个便于记忆的方法是，对于普通的英语单词，一个 token 通常意味着大约 4 个字母的文本。这意味着 100 个 token 大约相当于 75 个单词。掌握这一点将有助于你理解定价。在本书后面，我们将深入探讨定价细节。
+
+## 控制输出的 Token 数量
+
+让我们用一个更长的例子来测试，这意味着更多的 token（15 个）：
 
 ```python
 import os
@@ -759,7 +880,7 @@ next = openai.Completion.create(
 print(next)
 ```
 
-API返回了更长的文本：
+API 返回了更长的文本：
 
 ```json
 {
@@ -785,7 +906,7 @@ API返回了更长的文本：
 
 ## Logprobs
 
-为了增加可能性，我们可以使用“logprobs”参数。例如，将logprobs设置为2将返回每个token的两个版本。
+为了增加可能性，我们可以使用 `logprobs` 参数。例如，将 `logprobs` 设置为 2 将返回每个 token 的两个版本。
 
 ```python
 import os
@@ -813,7 +934,9 @@ next = openai.Completion.create(
 print(next)
 ```
 
-这是API返回的内容：
+这是 API 返回的内容：
+
+
 
 ```json
 {
@@ -951,10 +1074,11 @@ print(next)
 }
 ```
 
-你可以看到每个标记（token）都有一个与之关联的概率或分数。API 会在“\n”和“there”之间返回“there”，因为 -1.1709108 小于 -0.9263134。
-API 会选择“was”而不是“lived”，因为 -0.2422086 大于 -2.040701。同样，其他值也是如此。
+你可以看到每个标记（token）都有一个与之关联的概率或分数。API 会在`"\n"`和`"there"`之间返回`"there"`，因为`-1.1709108`小于`-0.9263134`。
 
-```
+API 会选择`"was"`而不是`"lived"`，因为`-0.2422086`大于`-2.040701`。同样，其他值也是如此。
+
+```json
 {
     "\n": -1.1709108,
     " there": -0.9263134
@@ -1019,7 +1143,7 @@ API 会选择“was”而不是“lived”，因为 -0.2422086 大于 -2.040701�
 
 每个标记有两个可能的值。API 返回每个值的概率，以及由概率最高的标记组成的句子。
 
-```
+```json
 "tokens": [
     " there",
     " was",
@@ -1039,7 +1163,7 @@ API 会选择“was”而不是“lived”，因为 -0.2422086 大于 -2.040701�
 ],
 ```
 
-我们可以将大小增加到 5。根据 OpenAI 的说法，logprobs 的最大值是 5。如果你需要超过这个值，请联系他们的帮助中心并说明你的用例。
+我们可以将大小增加到 5。根据 OpenAI 的说法，`logprobs`的最大值是 5。如果你需要超过这个值，请联系他们的帮助中心并说明你的用例。
 
 ## 控制创造力：采样温度
 
@@ -1098,9 +1222,9 @@ API 返回：
 
 温度被设置为其最大值，因此执行相同的脚本应该会返回一个不同的结果。这就是创造力发挥作用的地方。
 
-## 使用 “top_p” 进行采样
+## 使用 `top_p` 进行采样
 
-或者，我们可以使用 top_p 参数。例如，使用 0.5 意味着只考虑概率质量最高的标记，这些标记占 50%。使用 0.1 意味着只考虑概率质量最高的标记，这些标记占 10%。
+或者，我们可以使用`top_p`参数。例如，使用 0.5 意味着只考虑概率质量最高的标记，这些标记占 50%。使用 0.1 意味着只考虑概率质量最高的标记，这些标记占 10%。
 
 ```python
 import os
@@ -1127,11 +1251,11 @@ next = openai.Completion.create(
 print(next)
 ```
 
-建议要么使用 top_p 参数，要么使用 temperature 参数，但不要同时使用两者。top_p 参数也称为核采样或 top-p 采样。
+建议要么使用`top_p`参数，要么使用`temperature`参数，但不要同时使用两者。`top_p`参数也称为核采样或 top-p 采样。
 
 ## 流式传输结果
 
-我们可以在 OpenAI 中使用的另一个常见参数是 stream。可以指示 API 返回一个标记流，而不是一个包含所有标记的块。在这种情况下，API 将返回一个生成器，按生成顺序产出标记。
+我们可以在 OpenAI 中使用的另一个常见参数是`stream`。可以指示 API 返回一个标记流，而不是一个包含所有标记的块。在这种情况下，API 将返回一个生成器，按生成顺序产出标记。
 
 ```python
 import os
@@ -1164,122 +1288,9 @@ print(type(next))
 print(*next, sep='\n')
 ```
 
-这应该会打印 next 的类型，即 <class `generator'>，然后是标记：
+这应该会打印`next`的类型，即`<class 'generator'>`，然后是标记：
 
-```json
-{
-  "choices": [
-    {
-      "finish_reason": null,
-      "index": 0,
-      "logprobs": null,
-      "text": " there"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-{
-  "choices": [
-    {
-      "finish_reason": null,
-      "index": 0,
-      "logprobs": null,
-      "text": " was"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-{
-  "choices": [
-    {
-      "finish_reason": null,
-      "index": 0,
-      "logprobs": null,
-      "text": " a"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-{
-  "choices": [
-    {
-      "finish_reason": null,
-      "index": 0,
-      "logprobs": null,
-      "text": " little"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-{
-  "choices": [
-    {
-      "finish_reason": null,
-      "index": 0,
-      "logprobs": null,
-      "text": " girl"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-{
-  "choices": [
-    {
-      "finish_reason": null,
-      "index": 0,
-      "logprobs": null,
-      "text": " who"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-{
-  "choices": [
-    {
-      "finish_reason": null,
-      "index": 0,
-      "logprobs": null,
-      "text": " was"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-{
-  "choices": [
-    {
-      "finish_reason": "length",
-      "index": 0,
-      "logprobs": null,
-      "text": " very"
-    }
-  ],
-  "created": 1674594500,
-  "id": "cmpl-6cKoeTcDzK6NnemYNgKcmpvCvT9od",
-  "model": "text-davinci-003",
-  "object": "text_completion"
-}
-```
+
 
 如果你只想获取文本，可以使用类似以下的代码：
 
@@ -1308,11 +1319,13 @@ next = openai.Completion.create(
 
 ## 控制重复性：频率惩罚与存在惩罚
 
-补全 API 有两个功能可用于阻止相同的词语被过于频繁地建议。这些功能通过为对数概率（logits，即表示某个词语被建议可能性的数字）添加奖励或惩罚来改变某些词语被建议的概率。
+补全 API 有两个功能可用于阻止相同的词语被过于频繁地建议。这些功能通过为对数概率（`logits`，即表示某个词语被建议可能性的数字）添加奖励或惩罚来改变某些词语被建议的概率。
+
 这两个功能可以通过两个参数启用：
 
--   `presence_penalty` 是一个介于 -2.0 和 2.0 之间的数字。如果该数字为正，则会使模型更有可能谈论新话题，因为如果它使用了已经用过的词语，将会受到惩罚。
--   `frequency_penalty` 是一个介于 -2.0 和 2.0 之间的数字。正值会使模型不太可能重复已经使用过的同一行文本。
+- `presence_penalty` 是一个介于 -2.0 和 2.0 之间的数字。如果该数字为正，则会使模型更有可能谈论新话题，因为如果它使用了已经用过的词语，将会受到惩罚。
+
+- `frequency_penalty` 是一个介于 -2.0 和 2.0 之间的数字。正值会使模型不太可能重复已经使用过的同一行文本。
 
 为了理解这些参数的效果，让我们在以下代码中使用它们：
 
@@ -1365,11 +1378,14 @@ there was a beautiful princess named Cinderella.
 She lived with her wicked stepmother and two jealous stepsisters who treated her like their servant. One day, an invitation arrived to the palace ball where all of the eligible young ladies in town were invited by the prince himself! Cinderella's determination kept fueling when she noticed how cruelly she been mistreated as if it gave her more strength to reach for what she desired most - to attend that magnificent event alongside everyone else but not just only that
 ```
 
-```
-=== Frequency and presence penalty -2.0 ===
-, there lived a little girl named Lucy. She lived a very happy life with her family.
-She lived a very simple life.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       She
 
+
+### Frequency and presence penalty -2.0
+
+, there lived a little girl named Lucy. She lived a very happy life with her family.  
+She lived a very simple life. She
+
+```python
 import os
 import openai
 
@@ -1391,22 +1407,27 @@ next = openai.Completion.create(
 )
 
 print(next)
+```
 
 API 现在应该返回：
 
 ```
+
+
+
 2, 3, 5, 7
+
+```text
+而不是之前的 (2, 3, 5, 7]
 ```
 
-而不是之前的 (2, 3, 5, 7]\n})
 这就是我们如何告知 API 关于补全内容的后缀。
 
 ## 示例：提取关键词
 
-在这个示例中，我们将从一段文本中提取关键词。
-这是我们将要使用的文本：
+在这个示例中，我们将从一段文本中提取关键词。这是我们将要使用的文本：
 
-第一种被发明的编程语言是 Plankalkül，它由 Konrad Zuse 在 1940 年代设计，但直到 1972 年才公开（并且直到 1998 年才实现）。第一种广为人知且成功的高级编程语言是 Fortran，由 John Backus 领导的 IBM 研究团队在 1954 年至 1957 年间开发。FORTRAN 的成功促使一个科学家委员会成立，以开发一种“通用”计算机语言；他们努力的结果是 ALGOL 58。另外，麻省理工学院的 John McCarthy 开发了 Lisp，这是第一种源自学术界并取得成功的语言。随着这些初步工作的成功，编程语言在 1960 年代及以后成为了一个活跃的研究课题。
+第一种被发明的编程语言是 `Plankalkül`，它由 `Konrad Zuse` 在 1940 年代设计，但直到 1972 年才公开（并且直到 1998 年才实现）。第一种广为人知且成功的高级编程语言是 `Fortran`，由 `John Backus` 领导的 IBM 研究团队在 1954 年至 1957 年间开发。`FORTRAN` 的成功促使一个科学家委员会成立，以开发一种“通用”计算机语言；他们努力的结果是 `ALGOL 58`。另外，麻省理工学院的 `John McCarthy` 开发了 `Lisp`，这是第一种源自学术界并取得成功的语言。随着这些初步工作的成功，编程语言在 1960 年代及以后成为了一个活跃的研究课题。
 
 它摘自维基百科¹。
 
@@ -1421,7 +1442,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -1439,11 +1459,11 @@ tweet = openai.Completion.create(
 print(tweet)
 ```
 
-¹https://en.wikipedia.org/wiki/Programming_language_theory
+¹`https://en.wikipedia.org/wiki/Programming_language_theory`
 
 这里的提示词如下所示：
 
-```
+```text
 The first programming language to be invented was Plankalkül
 [...]
 [...]
@@ -1452,15 +1472,15 @@ in the 1960s and beyond
 Keywords:
 ```
 
-通过在提示词的新行中添加“keywords”，模型将识别出我们需要关键词，输出应该类似于：
+通过在提示词的新行中添加 `keywords`，模型将识别出我们需要关键词，输出应该类似于：
 
-```
+```text
 programming language, Plankalkül, Konrad Zuse, FORTRAN, John Backus, ALGOL 58, John McCarthy, MIT, Lisp
 ```
 
 你可以尝试不同的提示词，例如：
 
-```
+```text
 The first programming language to be invented was Plankalkül
 [...]
 [...]
@@ -1478,19 +1498,19 @@ prompt = "The first programming language to be invented was Plankalkül, which w
 
 在这种情况下，我们应该得到类似以下的结果：
 
-- Plankalkül
-- Konrad Zuse
-- FORTRAN
-- John Backus
-- IBM
-- ALGOL 58
-- John McCarthy
-- MIT
-- Lisp
+- `Plankalkül`
+- `Konrad Zuse`
+- `FORTRAN`
+- `John Backus`
+- `IBM`
+- `ALGOL 58`
+- `John McCarthy`
+- `MIT`
+- `Lisp`
 
 ## 示例：生成推文
 
-我们将继续使用前面的示例，但这次我们附加的是 Tweet 而不是 keywords。
+我们将继续使用前面的示例，但这次我们附加的是 `Tweet` 而不是 `keywords`。
 
 ```python
 import os
@@ -1501,7 +1521,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -1521,7 +1540,7 @@ print(tweet)
 
 如你所见，提示词是：
 
-```
+```text
 The first programming language to be invented was Plankalkül
 [...]
 [...]
@@ -1532,18 +1551,20 @@ Tweet:
 
 这是一个输出示例：
 
-```
+```text
 The first programming language was Plankalkül, invented by Konrad Zuse in the 1940s.
 ```
 
 我们也可以使用像这样的提示词来生成推文并提取标签：
 
+```text
 The first programming language to be invented was Plankalkül
 [...]
 [...]
 in the 1960s and beyond
 
 Tweet with hashtags:
+```
 
 代码将如下所示：
 
@@ -1556,7 +1577,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -1576,7 +1596,7 @@ print(tweet)
 
 结果应该如下所示：
 
-```
+```text
 #Plankalkül was the first #programming language, invented by Konrad Zuse in the 1940s. #Fortran, developed by John Backus and IBM in the 1950s, was the first widely known and successful high-level programming language. #Lisp, developed by John McCarthy of MIT in the 1960s, was the first language with origins in academia to be successful.
 ```
 
@@ -1601,7 +1621,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -1614,7 +1633,7 @@ my_song = openai.Completion.create(
 )
 ```
 
-[^20]: https://platform.openai.com/tokenizer
+[^20]: `https://platform.openai.com/tokenizer`
 
 ## 示例：生成待办事项列表
 
@@ -1629,7 +1648,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -1649,30 +1667,32 @@ next = openai.Completion.create(
 print(next)
 ```
 
+
+
 格式化后的文本应类似于以下内容：
 
-1.  选择公司结构。
-2.  向州政府注册你的公司。
-3.  获取联邦税务识别号。
-4.  开设公司银行账户。
-5.  建立公司信用。
+1. 选择公司结构。
+2. 向州政府注册你的公司。
+3. 获取联邦税务识别号。
+4. 开设公司银行账户。
+5. 建立公司信用。
 
 在我们的代码中，我们使用了以下参数：
 
-- model="text-davinci-002"
-- prompt="Todo list to create a company in US\n\n1."
-- temperature=0.3
-- max_tokens=64
-- top_p=0.1
-- frequency_penalty=0
-- presence_penalty=0.5
-- stop=["6."]
+- `model="text-davinci-002"`
+- `prompt="Todo list to create a company in US\n\n1."`
+- `temperature=0.3`
+- `max_tokens=64`
+- `top_p=0.1`
+- `frequency_penalty=0`
+- `presence_penalty=0.5`
+- `stop=["6."]`
 
 让我们逐一重新审视它们：
 
-**model**：指定 API 用于生成文本补全的模型。在此例中，它使用的是“text-davinci-002”。
+**model**：指定 API 用于生成文本补全的模型。在此例中，它使用的是`text-davinci-002`。
 
-**prompt**：是 API 用作生成补全起点的文本。在我们的例子中，我们使用的提示是一个在美国创建公司的待办事项列表。第一项应以“1.”开头，因为我们要求的输出格式应如下所示：
+**prompt**：是 API 用作生成补全起点的文本。在我们的例子中，我们使用的提示是一个在美国创建公司的待办事项列表。第一项应以`1.`开头，因为我们要求的输出格式应如下所示：
 
 ```
 1. <第1项>
@@ -1682,17 +1702,17 @@ print(next)
 5. <第5项>
 ```
 
-**temperature** 控制模型生成文本的“创造性”。温度越高，生成的补全内容就越有创意和多样性。另一方面，较低的温度将导致更“保守”和可预测的补全。在此例中，温度设置为 0.3。
+**temperature** 控制模型生成文本的“创造性”。温度越高，生成的补全内容就越有创意和多样性。另一方面，较低的温度将导致更“保守”和可预测的补全。在此例中，温度设置为`0.3`。
 
-**max_tokens** 限制 API 将生成的最大令牌数。在我们的例子中，最大令牌数为 64。你可以增加此值，但请记住，生成的令牌越多，收取的费用就越多。在学习和测试时，保持较低的值将有助于避免超支。
+**max_tokens** 限制 API 将生成的最大令牌数。在我们的例子中，最大令牌数为`64`。你可以增加此值，但请记住，生成的令牌越多，收取的费用就越多。在学习和测试时，保持较低的值将有助于避免超支。
 
-**top_p** 控制 API 在生成下一个令牌时考虑的分布质量比例。较高的值将导致更保守的补全，而较低的值将导致更多样化的补全。在此例中，`top_p` 设置为 0.1。不建议同时使用此参数和 `temperature`，但这也不是一个阻塞性问题。
+**top_p** 控制 API 在生成下一个令牌时考虑的分布质量比例。较高的值将导致更保守的补全，而较低的值将导致更多样化的补全。在此例中，`top_p`设置为`0.1`。不建议同时使用此参数和`temperature`，但这也不是一个阻塞性问题。
 
-**frequency_penalty** 用于调整模型对生成常用词或罕见词的偏好。正值会降低常用词出现的概率，而负值会增加它们。在此例中，`frequency_penalty` 设置为 0。
+**frequency_penalty** 用于调整模型对生成常用词或罕见词的偏好。正值会降低常用词出现的概率，而负值会增加它们。在此例中，`frequency_penalty`设置为`0`。
 
-**presence_penalty** 用于调整模型对生成提示中已存在或不存在的词的偏好。正值会降低提示中已存在词出现的概率，负值会增加它们。在我们的示例中，`presence_penalty` 设置为 0.5。
+**presence_penalty** 用于调整模型对生成提示中已存在或不存在的词的偏好。正值会降低提示中已存在词出现的概率，负值会增加它们。在我们的示例中，`presence_penalty`设置为`0.5`。
 
-**stop** 用于指定一个令牌序列，API 在生成该序列后应停止生成补全。在我们的示例中，由于我们只想要 5 个项目，因此应在生成令牌“6.”后停止生成。
+**stop** 用于指定一个令牌序列，API 在生成该序列后应停止生成补全。在我们的示例中，由于我们只想要 5 个项目，因此应在生成令牌`6.`后停止生成。
 
 ## 结论
 
@@ -1704,13 +1724,13 @@ OpenAI Completions API 是一个强大的工具，可用于在各种上下文中
 
 ## 示例：翻译文本
 
-我们始终使用名为“chatgptforpythondevelopers”的相同开发环境。首先激活它：
+我们始终使用名为`chatgptforpythondevelopers`的相同开发环境。首先激活它：
 
 ```
 workon chatgptforpythondevelopers
 ```
 
-请注意，“.env”文件应始终位于 Python 文件所在的当前目录中。现在创建包含以下代码的“app.py”文件：
+请注意，`.env`文件应始终位于 Python 文件所在的当前目录中。现在创建包含以下代码的`app.py`文件：
 
 ```python
 import os
@@ -1786,7 +1806,7 @@ print(response)
 }
 ```
 
-API 返回了一个索引为 0 的单一选择，即“Hello World!\n”，如上所示。与补全不同，在补全中我们向 API 提供提示，而在这里我们需要提供指令和输入。
+API 返回了一个索引为 0 的单一选择，即`Hello World!\n`，如上所示。与补全不同，在补全中我们向 API 提供提示，而在这里我们需要提供指令和输入。
 
 ## 指令是必需的，输入是可选的
 
@@ -1881,12 +1901,10 @@ func main() {
     if err != nil {
         log.Fatalln(err)
     }
-
     body, err := ioutil.ReadAll(resp.Body)
     if err != nil {
         log.Fatalln(err)
     }
-
     sb := string(body)
     log.Printf(sb)
 }
@@ -1946,14 +1964,14 @@ func main() {
     if err != nil {
         log.Fatalln(err)
     }
-    //once webpage is connected body, err will download the webpage
 
+    //once webpage is connected body, err will download the webpage
     body, err := ioutil.ReadAll(resp.Body)
     if err != nil {
         log.Fatalln(err)
     }
-    //once I have the body of the webpage then body, err will download the webpage
 
+    //once I have the body of the webpage then body, err will download the webpage
     //once download is finished, sb will print out the contents of the website
     sb := string(body)
     log.Printf(sb)
@@ -1962,7 +1980,7 @@ func main() {
 
 ## 创造力与明确答案
 
-与补全端点一样，我们可以使用 `temperature` 参数来控制结果的创造性。
+与补全端点一样，我们可以使用`temperature`参数来控制结果的创造性。
 你可以尝试这个例子，使用两个不同的温度值来观察输出的差异：
 
 ```python
@@ -1996,11 +2014,12 @@ response_2 = openai.Edit.create(
 
 print("Temperature 0:")
 print(response_1['choices'][0]['text'])
+
 print("Temperature 0.9:")
 print(response_2['choices'][0]['text'])
 ```
 
-通常，在多次运行代码后，你可能会观察到第一个输出是一致的，而第二个输出在每次执行时都会变化。对于像修正拼写错误这样的用例，我们通常不需要创造性，因此将 `temperature` 参数设置为 0 就足够了。
+通常，在多次运行代码后，你可能会观察到第一个输出是一致的，而第二个输出在每次执行时都会变化。对于像修正拼写错误这样的用例，我们通常不需要创造性，因此将`temperature`参数设置为`0`就足够了。
 
 对于其他用例（但不是这个），创造性参数应设置为大于 0。
 这里有一个更具创造性的机会：
@@ -2014,21 +2033,19 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
-    openai.api_key = os.environ.get("API_KEY")
-    openai.organization = os.environ.get("ORG_ID")
-
-init_api()
-
-response = openai.Edit.create(
-    model="text-davinci-edit-001",
-    input="Exercise is good for your health.",
-    instruction="Edit the text to make it longer.",
-    temperature=0.9,
-)
-
-print(response["choices"][0]["text"])
 ```
+
+
+
+`openai.api_key = os.environ.get("API_KEY")`
+
+`openai.organization = os.environ.get("ORG_ID")`
+
+`init_api()`
+
+`response = openai.Edit.create(model="text-davinci-edit-001", input="Exercise is good for your health.", instruction="Edit the text to make it longer.", temperature=0.9)`
+
+`print(response["choices"][0]["text"])`
 
 这是一个输出示例：
 
@@ -2057,8 +2074,7 @@ Exercise is good for your health.
 ...
 ```
 
-另一种获得更多创造性的方法是使用 `top_p` 参数。
-这是使用温度进行采样的替代方案，因此，建议不要同时使用 `temperature` 和 `top_p`：
+另一种获得更多创造性的方法是使用 `top_p` 参数。这是使用温度进行采样的替代方案，因此，建议不要同时使用 `temperature` 和 `top_p`：
 
 ```python
 import os
@@ -2118,8 +2134,7 @@ print(response["choices"][0]["text"])
 print(response["choices"][1]["text"])
 ```
 
-在上面的例子中，我使用了 `n=2` 来获得两个结果。
-我还使用了 `top_p=0.2`。然而，这与结果的数量无关；我只是想获得更广泛的结果范围。
+在上面的例子中，我使用了 `n=2` 来获得两个结果。我还使用了 `top_p=0.2`。然而，这与结果的数量无关；我只是想获得更广泛的结果范围。
 
 ## 高级文本处理示例
 
@@ -2127,8 +2142,7 @@ print(response["choices"][1]["text"])
 
 ## 链式补全与编辑
 
-在这个示例中，我们将要求模型根据一段文本生成一条推文，然后将其翻译。
-在第一个任务中，我们将使用补全端点获取推文文本，接着在第二个任务中翻译该推文：
+在这个示例中，我们将要求模型根据一段文本生成一条推文，然后将其翻译。在第一个任务中，我们将使用补全端点获取推文文本，接着在第二个任务中翻译该推文：
 
 ```python
 import os
@@ -2157,6 +2171,7 @@ english_tweet = openai.Completion.create(
 )
 
 english_tweet_text = english_tweet["choices"][0]["text"].strip()
+
 print("English Tweet:")
 print(english_tweet_text)
 
@@ -2168,6 +2183,7 @@ spanish_tweet = openai.Edit.create(
 )
 
 spanish_tweet_text = spanish_tweet["choices"][0]["text"].strip()
+
 print("Spanish Tweet:")
 print(spanish_tweet_text)
 ```
@@ -2177,6 +2193,7 @@ print(spanish_tweet_text)
 ```
 English Tweet:
 The #first #programming #language to be invented was #Plankalkül
+
 Spanish Tweet:
 El primer lenguaje de programación inventado fue #Plankalkül
 ```
@@ -2228,7 +2245,6 @@ for prompt in [prompt_a, prompt_b, prompt_c]:
         max_tokens=20,
         temperature=0,
     )
-
     print(result.choices[0]["text"].strip())
 ```
 
@@ -2279,21 +2295,31 @@ def init_api():
 init_api()
 
 prompt = """Input: Bitcoin
+
 Output:
+
 BTC was created in 2008, you can learn more about it here: https://bitcoin.org/en/ and get the latest price here: https://www.coingecko.com/en/coins/bitcoin.
+
 It's all-time high is $64,895.00 and it's all-time low is $67.81.
 
 Input: Ethereum
+
 Output:
+
 ETH was created in 2015, you can learn more about it here: https://ethereum.org/en/ and get the latest price here: https://www.coingecko.com/en/coins/ethereum
+
 It's all-time high is $4,379.00 and it's all-time low is $0.43.
 
 Input: Dogecoin
+
 Output:
+
 DOGE was created in 2013, you can learn more about it here: https://dogecoin.com/ and get the latest price here: https://www.coingecko.com/en/coins/dogecoin
+
 It's all-time high is $0.73 and it's all-time low is $0.000002.
 
 Input: Cardano
+
 Output:\n"""
 
 result = openai.Completion.create(
@@ -2310,18 +2336,29 @@ print(result.choices[0]["text"].strip())
 
 ```
 Input: BTC was created in 2008, you can learn more about it here: https://bitcoin.org/en/ and get the latest price here: https://www.coingecko.com/en/coins/bitcoin.
+
 It's all-time high is $64,895.00 and it's all-time low is $67.81.
 
 Input: Ethereum
-Output:
-ETH was created in 2015, you can learn more about it here: https://ethereum.org/en/ and get the latest price here: https://www.coingecko.com/en/coins/ethereum
-It's all-time high is $4,379.00 and it's all-time low is $0.43.
 
-Input: Dogecoin
 Output:
-DOGE was created in 2013, you can learn more about it here: https://dogecoin.com/ and get the latest price here: https://www.coingecko.com/en/coins/dogecoin
-It's all-time high is $0.73 and it's all-time low is $0.000002.
+
+ETH was created in 2015, you can learn more about it here: https://ethereum.org/en/ and get the latest price here: https://www.coingecko.com/en/coins/ethereum
 ```
+
+
+
+# 加密货币信息查询与 Linux 命令助手
+
+## 加密货币信息查询
+
+**输入：** `Dogecoin`
+
+**输出：**
+
+`DOGE` 创建于 2013 年，你可以<a href="https://dogecoin.com/">在此</a>了解更多关于它的信息，并<a href="https://www.coingecko.com/en/coins/dogecoin">在此</a>获取最新价格。
+
+其历史最高价为 `$0.73`，历史最低价为 `$0.000002`。
 
 然后我们调用端点。你可以根据需要更改输出格式。例如，如果你需要 HTML 输出，可以在答案中添加 HTML 标签。
 
@@ -2329,23 +2366,28 @@ It's all-time high is $0.73 and it's all-time low is $0.000002.
 
 ```
 Input: Bitcoin
+
 Output:
+
 BTC was created in 2008, you can learn more about it <a href="https://bitcoin.org/en">here</a> and get the latest price <a href="https://www.coingecko.com/en/coins/bitcoin">here</a>.
+
 It's all-time high is $64,895.00 and it's all-time low is $67.81.
 ```
 
 模型将返回类似的输出：
 
-Cardano 创建于 2015 年，你可以<a href="https://www.cardano.org/en/home/">在此</a>了解更多关于它的信息，并<a href="https://www.coingecko.com/en/coins/cardano">在此</a>获取最新价格。
-其历史最高价为 1.33 美元，历史最低价为 0.000019 美元。让我们将其与其他加密货币一起复用：
+`Cardano` 创建于 2015 年，你可以<a href="https://www.cardano.org/en/home/">在此</a>了解更多关于它的信息，并<a href="https://www.coingecko.com/en/coins/cardano">在此</a>获取最新价格。
+其历史最高价为 `1.33` 美元，历史最低价为 `0.000019` 美元。让我们将其与其他加密货币一起复用：
 
 ## 创建一个帮助处理 Linux 命令的聊天机器人助手
 
-免责声明：这部分内容灵感来源于 OpenAI 2020 年的一个旧演示。
+**免责声明：** 这部分内容灵感来源于 OpenAI 2020 年的一个旧演示。
+
 我们的目标是开发一个命令行工具，能够通过对话协助我们处理 Linux 命令。
+
 让我们从这个例子开始：
 
-```
+```python
 import os
 import openai
 
@@ -2354,7 +2396,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -2372,11 +2413,6 @@ Output: rm *
 
 Input: Count the number of occurrences of the word "sun" in the file "test.txt"
 Output: grep -o "sun" test.txt | wc -l
-```
-
-```
-Input:{}
-Output:
 """
 
 result = openai.Completion.create(
@@ -2390,13 +2426,15 @@ print(result.choices[0]["text"].strip())
 ```
 
 我们需要模型给出单一响应，这就是为什么我们使用零温度。我们为模型提供了足够的令牌来处理输出。
+
 模型提供的答案应该是：
 
 ```
 ls -l | wc -l
 ```
 
-我们将使用 click<sup>21</sup>（CLI 创建工具包），这是一个用最少代码创建命令行界面的 Python 包。这将使我们的程序更具交互性。
+我们将使用 `click`<sup>21</sup>（CLI 创建工具包），这是一个用最少代码创建命令行界面的 Python 包。这将使我们的程序更具交互性。
+
 首先，在激活虚拟开发环境后安装 Python 包：
 
 ```
@@ -2404,9 +2442,9 @@ workon chatgptforpythondevelopers
 pip install click==8.1.3
 ```
 
-然后让我们创建这个 [app.py](http://app.py) 文件：
+然后让我们创建这个 `app.py` 文件：
 
-```
+```python
 import os
 import openai
 import click
@@ -2416,7 +2454,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -2448,7 +2485,6 @@ while True:
         max_tokens=100,
         stop=["\n"],
     )
-
     command = result.choices[0].text.strip()
     click.echo(click.style("Output: ", fg="yellow") + command)
     click.echo()
@@ -2456,15 +2492,14 @@ while True:
 
 <sup>21</sup>https://click.palletsprojects.com/
 
-我们使用相同的提示。我们做的唯一更改是在无限 while 循环内将 click 添加到代码中。执行 [app.py](http://app.py) 时，我们的程序将请求一个输出（请求），然后将其插入提示并传递给 API。
+我们使用相同的提示。我们做的唯一更改是在无限 `while` 循环内将 `click` 添加到代码中。执行 `app.py` 时，我们的程序将请求一个输出（请求），然后将其插入提示并传递给 API。
 
-在程序末尾，click 打印结果。最后的 click.echo() 将打印一个空行。
+在程序末尾，`click` 打印结果。最后的 `click.echo()` 将打印一个空行。
 
 ### 高级文本操作示例
 
 ```
 $ python app.py
-
 Input: list all
 Output: ls
 
@@ -2483,7 +2518,7 @@ Output: find . ! -type d | wc -l
 
 让我们实现一个退出命令：
 
-```
+```python
 import os
 import openai
 import click
@@ -2493,7 +2528,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -2518,10 +2552,8 @@ Output:"""
 while True:
     request = input(click.style("Input (type 'exit' to quit): ", fg="green"))
     prompt = _prompt.format(request)
-
     if request == "exit":
         break
-
     result = openai.Completion.create(
         model="text-davinci-002",
         prompt=prompt,
@@ -2529,7 +2561,6 @@ while True:
         max_tokens=100,
         stop=["\n"],
     )
-
     command = result.choices[0].text.strip()
     click.echo(click.style("Output: ", fg="yellow") + command)
     click.echo()
@@ -2537,7 +2568,7 @@ while True:
 
 最后，让我们实现一个执行生成命令的指令：
 
-```
+```python
 import os
 import openai
 import click
@@ -2547,7 +2578,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -2573,9 +2603,7 @@ while True:
     request = input(click.style("Input (type 'exit' to quit): ", fg="green"))
     if request == "exit":
         break
-
     prompt = _prompt.format(request)
-
     result = openai.Completion.create(
         model="text-davinci-002",
         prompt=prompt,
@@ -2583,10 +2611,8 @@ while True:
         max_tokens=100,
         stop=["\n"],
     )
-
     command = result.choices[0].text.strip()
     click.echo(click.style("Output: ", fg="yellow") + command)
-
     click.echo(click.style("Execute? (y/n): ", fg="yellow"), nl=False)
     choice = input()
     if choice == "y":
@@ -2599,7 +2625,7 @@ while True:
 click.echo()
 ```
 
-现在，如果你执行 python app.py，你会看到它询问你是否要执行该命令：
+现在，如果你执行 `python app.py`，你会看到它询问你是否要执行该命令：
 
 ```
 Input (type 'exit' to quit): list all files in /tmp
@@ -2613,9 +2639,9 @@ Execute? (y/n): cool
 Invalid choice. Please enter 'y' or 'n'.
 ```
 
-我们还可以添加一个 try..except 块来捕获任何可能的异常：
+我们还可以添加一个 `try..except` 块来捕获任何可能的异常：
 
-```
+```python
 import os
 import openai
 import click
@@ -2625,7 +2651,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -2651,9 +2676,7 @@ while True:
     request = input(click.style("Input (type 'exit' to quit): ", fg="green"))
     if request == "exit":
         break
-
     prompt = _prompt.format(request)
-
     try:
         result = openai.Completion.create(
             model="text-davinci-002",
@@ -2662,22 +2685,37 @@ while True:
             max_tokens=100,
             stop=["\n"],
         )
-        command = result.choices[0].text.strip()
-        click.echo(click.style("Output: ", fg="yellow") + command)
-
-        click.echo(click.style("Execute? (y/n): ", fg="yellow"), nl=False)
-        choice = input()
-        if choice == "y":
-            os.system(command)
-        elif choice == "n":
-            continue
-        else:
-            click.echo(click.style("Invalid choice. Please enter 'y' or 'n'.", fg="red"))
-    except Exception as e:
-        click.echo(click.style("The command could not be executed. {}".format(e), fg="red"))
-        pass
-    click.echo()
 ```
+
+
+
+`command = result.choices[0].text.strip()`
+
+`click.echo(click.style("Output: ", fg="yellow") + command)`
+
+`click.echo(click.style("Execute? (y/n): ", fg="yellow"), nl=False)`
+
+`choice = input()`
+
+`if choice == "y":`
+
+`    os.system(command)`
+
+`elif choice == "n":`
+
+`    continue`
+
+`else:`
+
+`    click.echo(click.style("Invalid choice. Please enter 'y' or 'n'.", fg="red"))`
+
+`except Exception as e:`
+
+`    click.echo(click.style("The command could not be executed. {}".format(e), fg="red"))`
+
+`    pass`
+
+`click.echo()`
 
 ## 嵌入
 
@@ -2759,7 +2797,6 @@ pip install matplotlib plotly scipy scikit-learn
 - NumPy 是另一个 Python 库，为大型多维数组和矩阵提供支持，以及大量用于操作这些数组的高级数学函数。
 - Matplotlib 是一个用于 Python 编程语言及其数值数学扩展 NumPy 的绘图库。
 - plotly.py 是一个交互式的、开源的、基于浏览器的 Python 图形库。
-- xxxxxxxxxx import osimport openaiimport clickdef init_api(): with open(“.env”) as env: for line in env: key, value = line.strip().split(“=”) os.environ[key] = value openai.api_key = os.environ.get(“API_KEY”) openai.organization = os.environ.get(“ORG_ID”)init_api()_prompt = “””Input: List all the files in the current directoryOutput: ls -lInput: List all the files in the current directory, including hidden filesOutput: ls -laInput: Delete all the files in the current directoryOutput: rm *Input: Count the number of occurrences of the word “sun” in the file “test.txt”Output: grep -o “sun” test.txt | wc -lInput:“.format(e), fg=”red”)) pass click.echo()python
 - SciPy 是一个免费的开源 Python 库，用于科学计算和技术计算。
 
 ## 理解文本嵌入
@@ -2775,7 +2812,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -2789,7 +2825,7 @@ response = openai.Embedding.create(
 print(response)
 ```
 
-像往常一样，我们导入 openai，进行身份验证，并调用一个端点。然而，这次我们使用的是 “Ada”，这是 OpenAI 上唯一可用的最佳嵌入模型。OpenAI 团队建议在几乎所有用例中都使用 text-embedding-ada-002，因为他们将其描述为 “*更好、更便宜、更易于使用*”。
+像往常一样，我们导入 openai，进行身份验证，并调用一个端点。然而，这次我们使用的是 “Ada”，这是 OpenAI 上唯一可用的最佳嵌入模型。OpenAI 团队建议在几乎所有用例中都使用 `text-embedding-ada-002`，因为他们将其描述为 “*更好、更便宜、更易于使用*”。
 输出应该很长，看起来像这样：
 
 ```json
@@ -2833,7 +2869,7 @@ print(response["embedding"])
 
 ## 多输入的嵌入
 
-在上一个例子中，我们使用了：input="我是一名程序员",
+在上一个例子中，我们使用了：`input="我是一名程序员"`,
 
 可以使用多个输入，方法如下：
 
@@ -2846,7 +2882,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -2880,7 +2915,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -3016,6 +3050,8 @@ df['embedding'] = df['text'].apply(lambda x: get_embedding(x, engine='text-embed
 df.to_csv('embeddings.csv')
 ```
 
+
+
 新文件应如下图所示：
 
 | | text | embedding |
@@ -3036,25 +3072,27 @@ df.to_csv('embeddings.csv')
 | 13 | food | [-0.0223016349890232, -0.026911551132798195, -0.006217941641807556, 0.002405245322734175, -7.67043820151609e-05, -0.008084344677627087, 0.03186154165851, -0.03869521042, -0.03274533525109291, -0.030134096660614, 0.00886626160985026, 0.02814901992678423, 0.034050974180963516, 0.02716992422938347, 0.00360815539509508, 0.002888792646209325, -0.01192377194001675, 0.0019462939817458931, -0.01668543368577957, -0.0452560118800324, 0.0142279058648395, 0.003542425110936165, 0.0077443802729249, 0.0076015954837203] |
 | 14 | water | [0.019031280651685876, -0.0125743313908577, 0.0020712528469284763, -0.001739897352260051, -0.006804748903595895, 0.0012883612653240561, -0.01424298204121053, 0.038338777831, -0.017613901138607025, -0.01417369395494461, 0.005956920361096298, -0.037842385478647616, -0.006815100126322508, 0.002986108185723242, 0.02972347475883217, 0.003003464798017641, -0.026448387652635574, 0.005174086429178715, -0.007774890400469303, -0.004596129991141396, -0.021714650094509125, 0.04937399178743624, 0.0005474245408459905, 0.0027745349] |
 
-它包含 3 列：id、text 和 embeddings。
+它包含 3 列：`id`、`text` 和 `embeddings`。
 
-现在让我们读取新文件，并将最后一列转换为 numpy 数组。为什么？
+现在让我们读取新文件，并将最后一列转换为 `numpy` 数组。为什么？
 
-因为在下一步中，我们将使用 `cosine_similarity` 函数。该函数期望一个 numpy 数组作为输入，而默认情况下它是一个字符串。
+因为在下一步中，我们将使用 `cosine_similarity` 函数。该函数期望一个 `numpy` 数组作为输入，而默认情况下它是一个字符串。
 
-但为什么不用普通的 Python 数组/列表，而要用 numpy 数组呢？
+但为什么不用普通的 Python 数组/列表，而要用 `numpy` 数组呢？
 
-实际上，numpy 数组在数值计算中被广泛使用。普通的列表模块对此类计算没有任何帮助。此外，数组消耗的内存更少，速度也更快。这是因为数组是存储在连续内存位置中的同构数据类型的集合，而 Python 中的列表是存储在非连续内存位置中的异构数据类型的集合。
+实际上，`numpy` 数组在数值计算中被广泛使用。普通的列表模块对此类计算没有任何帮助。此外，数组消耗的内存更少，速度也更快。这是因为数组是存储在连续内存位置中的同构数据类型的集合，而 Python 中的列表是存储在非连续内存位置中的异构数据类型的集合。
 
-回到我们的代码，让我们将最后一列转换为 numpy 数组：
-
-```
-df['embedding'] = df['embedding'].apply(eval).apply(np.array)
-```
-
-现在，我们将向用户请求输入，读取它，并使用 `cosine_similarity` 执行语义搜索：
+回到我们的代码，让我们将最后一列转换为 `numpy` 数组：
 
 ```
+
+
+
+`df['embedding'] = df['embedding'].apply(eval).apply(np.array)`
+
+现在，我们将向用户请求输入，读取它，并使用`cosine_similarity`执行语义搜索：
+
+```python
 # 从用户获取搜索词
 user_search = input('Enter a search term: ')
 
@@ -3070,63 +3108,50 @@ df['similarity'] = df['embedding'].apply(lambda x: cosine_similarity(x, user_sea
 
 让我们看看上面代码中最后三个操作的作用：
 
-1)
+1. `user_search_embedding = get_embedding(user_search, engine='text-embedding-ada-002')`
 
-**`user_search_embedding = get_embedding(user_search, engine='text-embedding-ada-002')`**
-这行代码使用 `get_embedding` 函数获取用户指定的搜索词 `user_search` 的嵌入向量。
+这行代码使用`get_embedding`函数获取用户指定的搜索词`user_search`的嵌入向量。`engine`参数设置为`'text-embedding-ada-002'`，指定了要使用的OpenAI文本嵌入模型。
 
-`engine` 参数设置为 `'text-embedding-ada-002'`，指定了要使用的 OpenAI 文本嵌入模型。
+2. `from openai.embeddings_utils import cosine_similarity`
 
-2)
+这行代码从`openai.embeddings_utils`模块导入`cosine_similarity`函数。`cosine_similarity`函数计算两个嵌入向量之间的余弦相似度。
 
-**`from openai.embeddings_utils import cosine_similarity`**
+3. `df['similarity'] = df['embedding'].apply(lambda x: cosine_similarity(x, user_search_embedding))`
 
-这行代码从 **openai.embeddings_utils** 模块导入 **cosine_similarity** 函数。
-
-**cosine_similarity** 函数计算两个嵌入向量之间的余弦相似度。
-
-3)
-
-```
-df['similarity'] = df['embedding'].apply(lambda x: cosine_similarity(x, user_search_embedding))
-```
-
-这行代码在数据框中创建一个名为 'similarity' 的新列，并使用 **apply** 方法和一个 lambda 函数来计算用户搜索词的嵌入向量与数据框中每个单词的嵌入向量之间的余弦相似度。
-
-每对嵌入向量之间的余弦相似度都存储在新的 **similarity** 列中。
+这行代码在数据框中创建一个名为`'similarity'`的新列，并使用`apply`方法和一个lambda函数来计算用户搜索词的嵌入向量与数据框中每个单词的嵌入向量之间的余弦相似度。每对嵌入向量之间的余弦相似度都存储在新的`similarity`列中。
 
 以下是所有内容整合在一起：
 
-```
-1 import openai
-2 import os
-3 import pandas as pd
-4 import numpy as np
-5 from openai.embeddings_utils import get_embedding
-6 from openai.embeddings_utils import cosine_similarity
-7 
-8 def init_api():
-9     with open(".env") as env:
-10         for line in env:
-11             key, value = line.strip().split("=")
-12             os.environ[key] = value
-13 
-14     openai.api_key = os.environ.get("API_KEY")
-15     openai.organization = os.environ.get("ORG_ID")
-16 
-17 init_api()
-18 
-19 # words.csv 是一个包含名为 'text' 的列（其中包含单词）的 CSV 文件
-20 df = pd.read_csv('words.csv')
-21 
-22 # 获取数据框中每个单词的嵌入向量
-23 df['embedding'] = df['text'].apply(lambda x: get_embedding(x, engine='text-embedding-ada-002'))
-24 
-25 # 将数据框保存为 CSV 文件
-26 df.to_csv('embeddings.csv')
+```python
+import openai
+import os
+import pandas as pd
+import numpy as np
+from openai.embeddings_utils import get_embedding
+from openai.embeddings_utils import cosine_similarity
+
+def init_api():
+    with open(".env") as env:
+        for line in env:
+            key, value = line.strip().split("=")
+            os.environ[key] = value
+
+    openai.api_key = os.environ.get("API_KEY")
+    openai.organization = os.environ.get("ORG_ID")
+
+init_api()
+
+# words.csv 是一个包含名为 'text' 的列（其中包含单词）的 CSV 文件
+df = pd.read_csv('words.csv')
+
+# 获取数据框中每个单词的嵌入向量
+df['embedding'] = df['text'].apply(lambda x: get_embedding(x, engine='text-embedding-ada-002'))
+
+# 将数据框保存为 CSV 文件
+df.to_csv('embeddings.csv')
 ```
 
-```
+```python
 # 读取 CSV 文件
 df = pd.read_csv('embeddings.csv')
 
@@ -3232,20 +3257,18 @@ print(df)
 | 82 | 40 | 40 | photo | [0.004279852379113436, -0.03139236196875572, -... | 0.8 |
 | 83 | 33338 | | | | |
 
-通过使用“similarity”列，我们可以看到哪个单词在语义上与“office”相似。浮点值越高，表示“text”列中的单词越相似。
-
-像“necklace”、“bracelet”和“earring”这样的词得分为0.77，而像“desk”这样的词得分为0.88。
+通过使用`similarity`列，我们可以看到哪个单词在语义上与“office”相似。浮点值越高，表示`text`列中的单词越相似。像“necklace”、“bracelet”和“earring”这样的词得分为0.77，而像“desk”这样的词得分为0.88。
 
 为了使结果更易于阅读，我们可以按相似度列对数据框进行排序：
 
-```
+```python
 # 按相似度列对数据框进行排序
 df = df.sort_values(by='similarity', ascending=False)
 ```
 
 我们也可以使用以下方法获取前10个最相似的结果：
 
-```
+```python
 df.head(10)
 ```
 
@@ -3258,7 +3281,6 @@ import openai
 import os
 import pandas as pd
 import numpy as np
-
 from openai.embeddings_utils import get_embedding
 from openai.embeddings_utils import cosine_similarity
 
@@ -3301,8 +3323,11 @@ df['similarity'] = df['embedding'].apply(lambda x: cosine_similarity(x, search_t
 df = df.sort_values(by='similarity', ascending=False)
 
 # 打印前 10 个结果
-print(df.head(10))
 ```
+
+
+
+`print(df.head(10))`
 
 以下是排名靠前的单词：
 
@@ -3319,7 +3344,7 @@ print(df.head(10))
 | 40 | photo | [0.004297871608287096, -0.03132128715515137, -... | 0.833 |
 | 13 | food | [0.022335752844810486, -0.02753201313316822, -... | 0.831 |
 
-你可以尝试运行这段代码，输入其他单词（如 "dog"、"hat"、"fashion"、"phone"、"philosophy" 等）并查看相应结果。
+你可以尝试运行这段代码，输入其他单词（如 `"dog"`、`"hat"`、`"fashion"`、`"phone"`、`"philosophy"` 等）并查看相应结果。
 
 ## 余弦相似度
 
@@ -3331,11 +3356,11 @@ $$
 Similarity = (A.B) / (||A||.||B||)
 $$
 
-- A 和 B 是向量
-- A.B 是一种将两组数字相乘的方法。它通过将一组中的每个数字与另一组中的相同数字相乘，然后将所有这些乘积相加来完成。
-- ||A|| 是向量 A 的长度。它通过计算向量 A 每个元素的平方和的平方根来计算。
+- `A` 和 `B` 是向量
+- `A.B` 是一种将两组数字相乘的方法。它通过将一组中的每个数字与另一组中的相同数字相乘，然后将所有这些乘积相加来完成。
+- `||A||` 是向量 `A` 的长度。它通过计算向量 `A` 每个元素的平方和的平方根来计算。
 
-让我们考虑向量 A = [2,3,5,2,6,7,9,2,3,4] 和向量 B = [3,6,3,1,0,9,2,3,4,5]。
+让我们考虑向量 `A = [2,3,5,2,6,7,9,2,3,4]` 和向量 `B = [3,6,3,1,0,9,2,3,4,5]`。
 以下是如何使用 Python 计算它们之间的余弦相似度：
 
 ```python
@@ -3404,21 +3429,21 @@ print("Cosine Similarity: {}".format(cosine[0][0]))
 
 ### 预测您偏好的咖啡
 
-本部分的目标是根据用户的输入，为其推荐最佳的咖啡混合品种。例如，用户输入 "*Ethiopia Dumerso*"，程序发现 "*Ethiopia Dumerso*"、"*Ethiopia Guji Natural Dasaya*" 和 "*Organic Dulce de Guatemala*" 是与其选择最接近的混合品种，输出将包含这三个品种。
+本部分的目标是根据用户的输入，为其推荐最佳的咖啡混合品种。例如，用户输入 `"Ethiopia Dumerso"`，程序发现 `"Ethiopia Dumerso"`、`"Ethiopia Guji Natural Dasaya"` 和 `"Organic Dulce de Guatemala"` 是与其选择最接近的混合品种，输出将包含这三个品种。
 
 我们需要一个可以从 Kaggle 下载的数据集。前往 Kaggle 并下载名为 [simplified_coffee.csv](https://www.kaggle.com/datasets/schmoyote/coffee-reviews-dataset?select=simplified_coffee.csv) 的数据集。（你需要创建一个账户。）
 
 该数据集有 1267 行（混合品种）和 9 个特征：
 
-- name（咖啡名称）
-- roaster（烘焙商名称）
-- roast（烘焙类型）
-- loc_country（烘焙商所在国家）
-- origin（咖啡豆产地）
-- 100g_USD（每 100 克的美元价格）
-- rating（满分 100 的评分）
-- review_date（评论日期）
-- review（评论文本）
+- `name`（咖啡名称）
+- `roaster`（烘焙商名称）
+- `roast`（烘焙类型）
+- `loc_country`（烘焙商所在国家）
+- `origin`（咖啡豆产地）
+- `100g_USD`（每 100 克的美元价格）
+- `rating`（满分 100 的评分）
+- `review_date`（评论日期）
+- `review`（评论文本）
 
 我们在这个数据集中感兴趣的是用户发表的评论。这些评论是从 [www.coffeereview.com](http://www.coffeereview.com/) 抓取的。
 
@@ -3441,7 +3466,7 @@ nltk.download('stopwords')
 nltk.download('punkt')
 ```
 
-NLTK 附带了许多语料库、玩具语法、训练模型等。以上（stopwords 和 punkt）是我们这个演示所需的唯一部分。如果你想下载所有内容，可以使用 `nltk.download('all')` 代替。你可以在[这里](https://www.nltk.org/nltk_data/)找到完整的语料库列表。
+NLTK 附带了许多语料库、玩具语法、训练模型等。以上（`stopwords` 和 `punkt`）是我们这个演示所需的唯一部分。如果你想下载所有内容，可以使用 `nltk.download('all')` 代替。你可以在[这里](https://www.nltk.org/nltk_data/)找到完整的语料库列表。
 我们将创建 3 个函数：
 
 ```python
@@ -3458,7 +3483,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -3493,9 +3517,9 @@ def preprocess_review(review):
 `preprocess_review` 函数将对评论文本进行小写化、分词、移除停用词和词干提取。
 
 该函数使用 `nltk.word_tokenize()` 函数将评论分词为单个单词。
-然后，它使用从 NLTK 的 `nltk.corpus.stopwords.words()` 函数获取的停用词列表，从评论中移除停用词（如 “the”、 “a”、 “and” 等常见词）。
+然后，它使用从 NLTK 的 `nltk.corpus.stopwords.words()` 函数获取的停用词列表，从评论中移除停用词（如 `"the"`、`"a"`、`"and"` 等常见词）。
 
-最后，它使用 NLTK 的 `nltk.stem.PorterStemmer()` 函数中的 Porter 词干提取器对单词进行词干提取。词干提取是将单词还原为其词根形式的过程。例如，单词 “running”、 “ran” 和 “run” 都有相同的词干 “run”。这很重要，因为它将帮助我们减少评论文本中唯一单词的数量，通过减少参数数量来优化模型性能，并降低与 API 调用相关的任何成本。
+最后，它使用 NLTK 的 `nltk.stem.PorterStemmer()` 函数中的 Porter 词干提取器对单词进行词干提取。词干提取是将单词还原为其词根形式的过程。例如，单词 `"running"`、`"ran"` 和 `"run"` 都有相同的词干 `"run"`。这很重要，因为它将帮助我们减少评论文本中唯一单词的数量，通过减少参数数量来优化模型性能，并降低与 API 调用相关的任何成本。
 
 该函数使用 Python 字符串的 `.join()` 方法将词干提取后的单词重新连接成一个字符串。这是我们将用于生成嵌入的最终预处理评论文本。
 接下来，添加以下代码：
@@ -3547,13 +3571,15 @@ except:
     exit()
 ```
 
+
+
 `input_coffee_index = df[df['name'] == input_coffee_name].index[0]` 使用 Pandas 的 `df[df['name'] == input_coffee_name]` 来获取 DataFrame 中包含输入咖啡名称的行。
 
 例如，`df[df['my_column'] == my_value]` 是从 DataFrame `df` 中选择 `my_column` 列的值等于 `my_value` 的行。
 
 此代码返回一个新的 DataFrame，其中仅包含满足此条件的行。生成的 DataFrame 具有与原始 DataFrame `df` 相同的列，但仅包含满足条件的行。
 
-例如，如果 `df` 是一个咖啡评论的 DataFrame（这正是我们的情况），而 `my_column` 是 “name” 列，那么 `df[df['name'] == 'Ethiopia Yirgacheffe']` 将返回一个仅包含 “*Ethiopia Yirgacheffe*” 咖啡评论的新 DataFrame。
+例如，如果 `df` 是一个咖啡评论的 DataFrame（这正是我们的情况），而 `my_column` 是 “name” 列，那么 `df[df['name'] == 'Ethiopia Yirgacheffe']` 将返回一个仅包含 “Ethiopia Yirgacheffe” 咖啡评论的新 DataFrame。
 
 接下来，我们使用 `index[0]` 来获取该行的索引。
 
@@ -3561,7 +3587,7 @@ except:
 
 以下是 `input_coffee_index = df[df['name'] == input_coffee_name].index[0]` 功能的快速总结：
 
-1. `df['name'] == input_coffee_name` 创建一个布尔掩码，对于 “name” 列等于 `input_coffee_name` 的行，该掩码为 **True**，对于所有其他行则为 **False**。
+1. `df['name'] == input_coffee_name` 创建一个布尔掩码，对于 “name” 列等于 `input_coffee_name` 的行，该掩码为 `True`，对于所有其他行则为 `False`。
 2. `df[df['name'] == input_coffee_name]` 使用此布尔掩码过滤 DataFrame，并返回一个仅包含 “name” 列等于 `input_coffee_name` 的行的新 DataFrame。
 3. `df[df['name'] == input_coffee_name].index` 返回生成的过滤后 DataFrame 的索引标签。
 4. `index[0]` 从生成的索引标签中检索第一个索引标签。由于过滤后的 DataFrame 仅包含一行，因此这是该行的索引标签。
@@ -3586,7 +3612,7 @@ for review_embedding in review_embeddings:
 most_similar_indices = np.argsort(similarities)[-6:-1]
 ```
 
-如果您以前使用过 numpy，您肯定熟悉 argsort，您可以跳过以下关于其工作原理的详细解释。
+如果您以前使用过 numpy，您肯定熟悉 `argsort`，您可以跳过以下关于其工作原理的详细解释。
 
 `np.argsort(similarities)[-6:-1]` 使用 NumPy 的 `argsort()` 函数来获取与输入咖啡评论最相似的前 5 个评论的索引。以下是其工作原理的逐步分解：
 
@@ -3648,7 +3674,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -3706,8 +3731,8 @@ for review_embedding in review_embeddings:
 
 # 获取最相似评论的索引（不包括输入咖啡本身的评论）
 most_similar_indices = np.argsort(similarities)[-6:-1]
-# 为什么是 -1？因为最后一个是输入咖啡本身
 
+# 为什么是 -1？因为最后一个是输入咖啡本身
 # 获取最相似咖啡的名称
 similar_coffee_names = df.iloc[most_similar_indices]['name'].tolist()
 
@@ -3766,29 +3791,37 @@ except IndexError:
     # 对输入咖啡名称执行余弦相似度搜索
     input_coffee_embedding = get_embedding(input_coffee_name, engine='text-embedding
     -ada-002')
-    _similarities = []
-    for name_embedding in name_embeddings:
-        _similarities.append(cosine_similarity(input_coffee_embedding, name_embedding))
-    input_coffee_index = _similarities.index(max(_similarities))
-except:
-    print("Sorry, we don't have that coffee name in our database. Please try again.")
-    exit()
 ```
+
+
+
+`_similarities = []`
+
+`for name_embedding in name_embeddings:`
+
+`    _similarities.append(cosine_similarity(input_coffee_embedding, name_embedding))`
+
+`input_coffee_index = _similarities.index(max(_similarities))`
+
+`except:`
+
+`    print("Sorry, we don't have that coffee name in our database. Please try again.")`
+
+`    exit()`
 
 <sup>26</sup>https://en.wikipedia.org/wiki/Levenshtein_distance
 <sup>27</sup>https://github.com/life4/textdistance
 
 这意味着我们将在同一段代码中进行两次余弦相似度搜索：
 
-- 搜索与用户输入最接近的名称（name_embeddings）
-- 搜索与用户输入最接近的描述（review_embeddings）
+- 搜索与用户输入最接近的名称（`name_embeddings`）
+- 搜索与用户输入最接近的描述（`review_embeddings`）
 
 我们也可以在同一段代码中结合模糊搜索和余弦相似度搜索技术。
 
 ## 使用嵌入预测新闻类别
 
-本示例将介绍一个零样本新闻分类器，用于预测新闻文章的类别。
-我们总是从这段代码片段开始：
+本示例将介绍一个零样本新闻分类器，用于预测新闻文章的类别。我们总是从这段代码片段开始：
 
 ```python
 import os
@@ -3802,14 +3835,16 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
 init_api()
 ```
 
-然后我们将定义一个类别列表：categories = [
+然后我们将定义一个类别列表：
+
+```python
+categories = [
     '美国新闻',
     '喜剧',
     '育儿',
@@ -3818,9 +3853,9 @@ init_api()
     '科技',
     '体育'
 ]
+```
 
-类别选择并非随意。我们稍后会看到做出这种选择的原因。
-接下来，我们将编写一个函数，将句子分类为上述类别之一：
+类别选择并非随意。我们稍后会看到做出这种选择的原因。接下来，我们将编写一个函数，将句子分类为上述类别之一：
 
 ```python
 # 定义一个函数来对句子进行分类
@@ -3838,10 +3873,10 @@ def classify_sentence(sentence):
 
 以下是函数各部分的功能说明：
 
-1.  **sentence_embedding = get_embedding(sentence, engine="text-embedding-ada-002")**：这一行使用 OpenAI 的 **get_embedding** 函数来获取输入句子的嵌入向量。**engine="text-embedding-ada-002"** 参数指定了用于生成嵌入向量的 OpenAI 模型。
-2.  **category_embeddings = get_embedding(category, engine="text-embedding-ada-002")**：我们在 for 循环内部获取当前类别的嵌入向量。
-3.  **similarity_scores[category] = cosine_similarity(sentence_embedding, category_embeddings)**：我们计算句子嵌入向量与类别嵌入向量之间的余弦相似度，并将结果存储在 **similarity_scores** 字典中。
-4.  **return max(similarity_scores, key=similarity_scores.get)**：我们返回相似度分数最高的类别。**max** 函数在 **similarity_scores** 字典中找到具有最大值（相似度分数）的键（类别）。
+1. `sentence_embedding = get_embedding(sentence, engine="text-embedding-ada-002")`：这一行使用 OpenAI 的 `get_embedding` 函数来获取输入句子的嵌入向量。`engine="text-embedding-ada-002"` 参数指定了用于生成嵌入向量的 OpenAI 模型。
+2. `category_embeddings = get_embedding(category, engine="text-embedding-ada-002")`：我们在 `for` 循环内部获取当前类别的嵌入向量。
+3. `similarity_scores[category] = cosine_similarity(sentence_embedding, category_embeddings)`：我们计算句子嵌入向量与类别嵌入向量之间的余弦相似度，并将结果存储在 `similarity_scores` 字典中。
+4. `return max(similarity_scores, key=similarity_scores.get)`：我们返回相似度分数最高的类别。`max` 函数在 `similarity_scores` 字典中找到具有最大值（相似度分数）的键（类别）。
 
 我们现在可以对一些句子进行分类了：
 
@@ -3884,7 +3919,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -3946,9 +3980,7 @@ for sentence in sentences:
 
 ```
 <Sentence>                                  category is <Predicted Category>
-
 <Sentence>                                  category is <Predicted Category>
-
 <Sentence>                                  category is <Predicted Category>
 ```
 
@@ -3958,7 +3990,7 @@ for sentence in sentences:
 
 看起来之前的分类器几乎完美，但有一种方法可以了解它是否真的准确，并生成一个准确率分数。
 
-我们将首先从 [Kaggle](https://www.kaggle.com/datasets/rmisra/news-category-dataset) 下载这个数据集，并将其保存在 data/News_Category_Dataset_v3.json 下。
+我们将首先从 [Kaggle](https://www.kaggle.com/datasets/rmisra/news-category-dataset) 下载这个数据集，并将其保存在 `data/News_Category_Dataset_v3.json` 下。
 
 这个数据集包含来自 [HuffPost](https://www.huffingtonpost.com/) 的约 21 万条 2012 年至 2022 年的新闻标题。该数据集将每篇文章的标题分类到一个类别中。
 
@@ -3982,48 +4014,45 @@ for sentence in sentences:
 
 我们将使用 `sklearn.metrics.precision_score` 函数来计算精确率分数。
 
-精确率是 tp / (tp + fp) 的比率，其中 tp 是真正例的数量，fp 是假正例的数量。直观上，精确率是分类器不将负样本标记为正样本的能力。
+精确率是 `tp / (tp + fp)` 的比率，其中 `tp` 是真正例的数量，`fp` 是假正例的数量。直观上，精确率是分类器不将负样本标记为正样本的能力。
 
 让我们看看如何实现。
 
 ```python
 from sklearn.metrics import precision_score
+
 def evaluate_precision(categories):
     # 加载数据集
     df = pd.read_json("data/News_Category_Dataset_v3.json", lines=True).head(20)
     y_true = []
     y_pred = []
-
     # 对每个句子进行分类
     for _, row in df.iterrows():
         true_category = row['category']
         predicted_category = classify_sentence(row['headline'])
-
         y_true.append(true_category)
         y_pred.append(predicted_category)
-
         # 取消注释以下行以打印正确和错误的预测
         # if true_category != predicted_category:
         #     print("False prediction: {:50} True: {:20} Pred: {:20}".format(row['headline'], true_category, predicted_category))
         # else:
         #     print("True prediction: {:50} True: {:20} Pred: {:20}".format(row['headline'], true_category, predicted_category))
-
     # 计算精确率分数
     return precision_score(y_true, y_pred, average='micro', labels=categories)
 ```
 
 让我们看看每一行的作用：
 
-1.  **df = pd.read_json("data/News_Category_Dataset_v3.json", lines=True).head(20)**：这一行将 News_Category_Dataset_v3.json 数据集的前 20 条记录读入 Pandas DataFrame。lines=True 参数指定文件每行包含一个 JSON 对象。为了获得更好的准确率计算，我会使用超过 20 条记录。然而，对于这个示例，我只使用 20 条，你可以随意使用更多记录。
-2.  **y_true = []** 和 **y_pred = []**：我们初始化空列表来存储每个句子的真实类别和预测类别。
-3.  **for _, row in df.iterrows()**：我们遍历 DataFrame 中的每一行。
-4.  **true_category = row['category']** 和 **predicted_category = classify_sentence(row['headline'])**：这些行从当前行提取真实类别，并使用 classify_sentence 函数预测当前行标题的类别。
-5.  **y_true.append(true_category)** 和 **y_pred.append(predicted_category)**：我们将真实类别和预测类别分别追加到 y_true 和 y_pred 列表中。
-6.  **return precision_score(y_true, y_pred, average='micro', labels=categories)**：这一行使用 scikit 的 precision_score 函数计算预测类别的精确率分数。average='micro' 参数指定应通过计算真正例、假负例和假正例的总数来全局计算精确率。labels=categories 参数指定用于精确率计算的类别列表。
+1. `df = pd.read_json("data/News_Category_Dataset_v3.json", lines=True).head(20)`：这一行将 `News_Category_Dataset_v3.json` 数据集的前 20 条记录读入 Pandas DataFrame。`lines=True` 参数指定文件每行包含一个 JSON 对象。为了获得更好的准确率计算，我会使用超过 20 条记录。然而，对于这个示例，我只使用 20 条，你可以随意使用更多记录。
+2. `y_true = []` 和 `y_pred = []`：我们初始化空列表来存储每个句子的真实类别和预测类别。
+3. `for _, row in df.iterrows()`：我们遍历 DataFrame 中的每一行。
+4. `true_category = row['category']` 和 `predicted_category = classify_sentence(row['headline'])`：这些行从当前行提取真实类别，并使用 `classify_sentence` 函数预测当前行标题的类别。
+5. `y_true.append(true_category)` 和 `y_pred.append(predicted_category)`：我们将真实类别和预测类别分别追加到 `y_true` 和 `y_pred` 列表中。
+6. `return precision_score(y_true, y_pred, average='micro', labels=categories)`：这一行使用 scikit 的 `precision_score` 函数计算预测类别的精确率分数。`average='micro'` 参数指定应通过计算真正例、假负例和假正例的总数来全局计算精确率。`labels=categories` 参数指定用于精确率计算的类别列表。
 
-请注意，micro 可以是 macro、samples、weighted 或 binary。官方文档解释了这些平均类型之间的区别。
+请注意，`micro` 可以是 `macro`、`samples`、`weighted` 或 `binary`。官方文档解释了这些平均类型之间的区别。
 
-总的来说，evaluate_precision 函数加载了 News_Category_Dataset_v3.json 数据集的一个小子集，使用 classify_sentence 函数预测每个标题的类别，并计算预测类别的精确率。返回的精确率分数代表了 classify_sentence 函数在这个小子集上的准确性。
+总的来说，`evaluate_precision` 函数加载了 `News_Category_Dataset_v3.json` 数据集的一个小子集，使用 `classify_sentence` 函数预测每个标题的类别，并计算预测类别的精确率。返回的精确率分数代表了 `classify_sentence` 函数在这个小子集上的准确性。
 
 一旦我们组合所有组件，代码将如下所示：
 
@@ -4042,45 +4071,62 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
 init_api()
 
 categories = [
-    "POLITICS",
-    "WELLNESS",
-    "ENTERTAINMENT",
-    "TRAVEL",
-    "STYLE & BEAUTY",
-    "PARENTING",
-    "HEALTHY LIVING",
-    "QUEER VOICES",
-    "FOOD & DRINK",
-    "BUSINESS",
-    "COMEDY",
-    "SPORTS",
-    "BLACK VOICES",
-    "HOME & LIVING",
-    "PARENTS",
-]
+```
 
-# 定义一个函数来对句子进行分类
+
+
+## 类别列表
+
+以下是一个包含多个新闻类别的列表：
+
+- `"POLITICS"`
+- `"WELLNESS"`
+- `"ENTERTAINMENT"`
+- `"TRAVEL"`
+- `"STYLE & BEAUTY"`
+- `"PARENTING"`
+- `"HEALTHY LIVING"`
+- `"QUEER VOICES"`
+- `"FOOD & DRINK"`
+- `"BUSINESS"`
+- `"COMEDY"`
+- `"SPORTS"`
+- `"BLACK VOICES"`
+- `"HOME & LIVING"`
+- `"PARENTS"`
+
+## 定义分类函数
+
+定义一个函数来对句子进行分类：
+
+```python
 def classify_sentence(sentence):
     # 获取句子的嵌入向量
     sentence_embedding = get_embedding(sentence, engine="text-embedding-ada-002")
+
     # 计算句子与每个类别之间的相似度分数
     similarity_scores = {}
     for category in categories:
         category_embeddings = get_embedding(category, engine="text-embedding-ada-002")
         similarity_scores[category] = cosine_similarity(sentence_embedding, category_embeddings)
+
     # 返回相似度分数最高的类别
     return max(similarity_scores, key=similarity_scores.get)
+```
 
+## 定义精确度评估函数
+
+```python
 def evaluate_precision(categories):
     # 加载数据集
     df = pd.read_json("data/News_Category_Dataset_v3.json", lines=True).head(20)
+
     y_true = []
     y_pred = []
 
@@ -4088,7 +4134,6 @@ def evaluate_precision(categories):
     for _, row in df.iterrows():
         true_category = row['category']
         predicted_category = classify_sentence(row['headline'])
-
         y_true.append(true_category)
         y_pred.append(predicted_category)
 
@@ -4107,12 +4152,12 @@ GPT-3 已经使用来自开放网络的大量数据（包含数十亿个单词�
 
 毫无疑问，现在有许多强大的开源少样本学习项目可供使用。要实现少样本学习项目，可以使用一些强大的 Python 库：
 
-- Pytorch – Torchmeta³¹：一个用于 PyTorch³² 中少样本学习和元学习的扩展和数据加载器集合。
-- Few Shot³³：一个包含干净、可读且经过验证的代码的仓库，用于复现少样本学习研究。
-- FewRel³⁴：一个大规模的少样本关系抽取数据集，包含超过一百种关系和数万个跨不同领域的标注实例。
-- 少样本目标检测 (FsDet)：³⁵ 包含简单少样本目标检测³⁶ 的官方少样本目标检测实现。
+- `Pytorch` – `Torchmeta`³¹：一个用于 `PyTorch`³² 中少样本学习和元学习的扩展和数据加载器集合。
+- `Few Shot`³³：一个包含干净、可读且经过验证的代码的仓库，用于复现少样本学习研究。
+- `FewRel`³⁴：一个大规模的少样本关系抽取数据集，包含超过一百种关系和数万个跨不同领域的标注实例。
+- 少样本目标检测 (`FsDet`)：³⁵ 包含简单少样本目标检测³⁶ 的官方少样本目标检测实现。
 - 元迁移学习³⁷：一个用于解决具有挑战性的少样本学习场景的框架。该项目的目标是利用多个相似的低样本任务，学习如何为一个只有少量可用标注样本的新任务调整基础学习器。
-- Omniglot 数据集上的原型网络³⁸：在 Pytorch 笔记本上实现的“少样本学习的原型网络”
+- `Omniglot` 数据集上的原型网络³⁸：在 `Pytorch` 笔记本上实现的“少样本学习的原型网络”
 - 以及更多
 
 “少样本学习”的能力使 GPT-3 能够快速理解提供给它的指令，即使数据极少。换句话说，GPT-3 可以被编程为仅用几个示例作为输入就能完成任务。这为 AI 驱动的应用和领域开辟了一个充满无限可能的新世界。
@@ -4135,7 +4180,7 @@ GPT-3 已经使用来自开放网络的大量数据（包含数十亿个单词�
 - 拓宽可以完成的任务范围
 
 一旦模型经过调整和改进，当你提出请求时就不再需要提供示例。这节省了成本并使请求更快。
-微调可用于主要的基础模型：**davinci**、**curie**、**babbage** 和 **ada**。
+微调可用于主要的基础模型：`davinci`、`curie`、`babbage` 和 `ada`。
 
 ## 微调实践
 
@@ -4147,7 +4192,7 @@ GPT-3 已经使用来自开放网络的大量数据（包含数十亿个单词�
 export OPENAI_API_KEY="<OPENAI_API_KEY>"
 ```
 
-如果你使用的是 Windows，可以使用 set 命令。
+如果你使用的是 Windows，可以使用 `set` 命令。
 让我们创建一个 JSONL 文件。这是一个示例：
 
 ```json
@@ -4170,40 +4215,51 @@ openai tools fine_tunes.prepare_data -f data.json
 Analyzing...
 
 - Your JSON file appears to be in a JSONL format. Your file will be converted to JSONL format
+
 - Your file contains 3 prompt-completion pairs. In general, we recommend having at least a few hundred examples. We've found that performance tends to linearly increase for every doubling of the number of examples
+
 - All prompts end with suffix `?`
+
 - Your data does not contain a common ending at the end of your completions. Having a common ending string appended to the end of the completion makes it clearer to the fine-tuned model where the completion should end. See https://beta.openai.com/docs/guides/fine-tuning/preparing-your-dataset for more detail and examples.
+
 - The completion should start with a whitespace character (` `). This tends to produce better results due to the tokenization we use. See https://beta.openai.com/docs/guides/fine-tuning/preparing-your-dataset for more details
 
 Based on the analysis we will perform the following actions:
+
 - [Necessary] Your format `JSON` will be converted to `JSONL`
+
 - [Recommended] Add a suffix ending `\n` to all completions [Y/n]: Y
+
 - [Recommended] Add a whitespace character to the beginning of the completion [Y/n]: Y
 
 Your data will be written to a new JSONL file. Proceed [Y/n]: Y
 
 Wrote modified file to `data_prepared.jsonl`
+
 Feel free to take a look!
 
 Now use that file when fine-tuning:
+
 > openai api fine_tunes.create -t "data_prepared.jsonl"
 
 After you've fine-tuned a model, remember that your prompt has to end with the indicator string `?` for the model to start generating completions, rather than continuing with the prompt. Make sure to include `stop=["\n"]` so that the generated texts end at the expected place.
+
 Once your model starts training, it'll approximately take 2.48 minutes to train a `curie` model, and less for `ada` and `babbage`. Queue will approximately take half an hour per job ahead of you.
 ```
 
-命令行界面（CLI）将创建一个名为“<your_filename>_prepared.jsonl”的文件。我们接下来将使用它：
+命令行界面（CLI）将创建一个名为`<your_filename>_prepared.jsonl`的文件。我们接下来将使用它：
 
 ```
 openai api fine_tunes.create -t "data_prepared.jsonl" -m curie
 ```
 
-你可以使用 curie，或任何其他基础模型（davinci、babbage 或 ada）。
+你可以使用 `curie`，或任何其他基础模型（`davinci`、`babbage` 或 `ada`）。
 微调完成后（这可能需要一些时间），CLI 将打印出你创建的新模型的名称。
 示例：
 
 ```
 Job complete! Status: succeeded ✅
+
 Try out your fine-tuned model:
 
 openai api completions.create -m curie:ft-learninggpt-2023-02-18-08-38-08 -p <YOUR_PROMPT>
@@ -4225,10 +4281,11 @@ openai api fine_tunes.list
 
 ```
 export FINE_TUNED_MODEL="<FINE_TUNED_MODEL>"
+
 openai api completions.create -m $FINE_TUNED_MODEL -p <YOUR_PROMPT>
 ```
 
-如果你想使用 Python，与我们之前学到的相比，除了模型 ID（FINE_TUNED_MODEL）外，其他没有变化：
+如果你想使用 Python，与我们之前学到的相比，除了模型 ID（`FINE_TUNED_MODEL`）外，其他没有变化：
 
 ```
 openai.Completion.create(
@@ -4278,7 +4335,7 @@ step,elapsed_tokens,elapsed_examples,training_loss,training_sequence_accuracy,tr
 13,397,13,1.0371532278927043,0.0,0.65
 ```
 
-请注意，可以使用 suffix[^39] 参数为你的微调模型名称添加后缀（最多 40 个字符）：
+请注意，可以使用 `suffix`[^39] 参数为你的微调模型名称添加后缀（最多 40 个字符）：
 
 [^39]: https://platform.openai.com/docs/api-reference/fine-tunes/create#fine-tunes/create-suffix
 
@@ -4289,7 +4346,7 @@ openai api fine_tunes.create -t data.jsonl -m <engine> \
 
 最后，你可以删除模型：
 
-```
+```bash
 # CLI
 openai api models.delete -i <FINE_TUNED_MODEL>
 
@@ -4301,6 +4358,8 @@ curl -X "DELETE" https://api.openai.com/v1/models/<FINE_TUNED_MODEL> \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
+
+
 这是一个快速的小测试，旨在了解一切如何运作。微调模型的性能不是很好，原因有两个：首先，因为数据集很小；其次，因为我们没有应用最佳实践。
 
 我们将在本指南的后面部分看到更高级的示例，但我们需要先了解最佳实践。
@@ -4309,7 +4368,7 @@ curl -X "DELETE" https://api.openai.com/v1/models/<FINE_TUNED_MODEL> \
 
 ### 每个提示应以固定的分隔符结尾
 
-为了使模型能够准确识别提示的结束和补全文本的开始，包含一个固定的分隔符非常重要。一个常用的分隔符是 \n\n###\n\n，它不应在提示的其他地方使用。这将有助于确保模型生成所需的输出。在我们的高级示例中，我们将看到如何使用分隔符使模型表现更好。
+为了使模型能够准确识别提示的结束和补全文本的开始，包含一个固定的分隔符非常重要。一个常用的分隔符是`\n\n###\n\n`，它不应在提示的其他地方使用。这将有助于确保模型生成所需的输出。在我们的高级示例中，我们将看到如何使用分隔符使模型表现更好。
 
 ### 每个补全应以空格开头
 
@@ -4317,7 +4376,7 @@ curl -X "DELETE" https://api.openai.com/v1/models/<FINE_TUNED_MODEL> \
 
 ### 每个补全应以固定的停止序列结尾
 
-与提示一样，每个补全都应标记一个停止序列以指示补全的结束。停止序列可以是补全中未使用的任何标记，例如 \n 或 ***。对于推理，你应该以与创建训练数据集时相同的方式格式化提示，包括相同的分隔符。同时，指定相同的停止序列以正确截断补全。
+与提示一样，每个补全都应标记一个停止序列以指示补全的结束。停止序列可以是补全中未使用的任何标记，例如`\n`或`***`。对于推理，你应该以与创建训练数据集时相同的方式格式化提示，包括相同的分隔符。同时，指定相同的停止序列以正确截断补全。
 
 ### 使用更多高质量示例进行微调效果更好
 
@@ -4331,7 +4390,9 @@ curl -X "DELETE" https://api.openai.com/v1/models/<FINE_TUNED_MODEL> \
 
 ```
 {"prompt": "Product is a laptop. Brand is Dell. Model is Inspiron. RAM is 8GB. Hard drive is 256GB SSD.->", "completion": " The Dell Inspiron laptop comes equipped with 8GB of RAM and a 256GB SSD, making it a fast and reliable option for all your computing needs. END"}
+
 {"prompt": "The book is a thriller. Author is James Patterson. Main character is a detective. Setting is New York City.->", "completion": " If you're a fan of thrillers, you'll love this book by James Patterson featuring a detective in the heart of New York City. Get ready for a heart-pounding read. END"}
+
 {"prompt": "The recipe is for spaghetti carbonara. Ingredients are spaghetti, bacon, eggs, parmesan cheese. Difficulty level is easy.->", "completion": " Looking for an easy and delicious dinner option? Try this spaghetti carbonara recipe that features crispy bacon, creamy eggs, and freshly grated parmesan cheese. You won't be disappointed! END"}
 ```
 
@@ -4339,7 +4400,9 @@ curl -X "DELETE" https://api.openai.com/v1/models/<FINE_TUNED_MODEL> \
 
 ```
 {"prompt": "Product : laptop. Brand : Dell. Model : Inspiron. RAM : 8GB. Hard drive : 256GB SSD.->", "completion": " The Dell Inspiron laptop comes equipped with 8GB of RAM and a 256GB SSD, making it a fast and reliable option for all your computing needs. END"}
+
 {"prompt": "The book : thriller. Author : James Patterson. Main character : detective. Setting : New York City.->", "completion": " If you're a fan of thrillers, you'll love this book by James Patterson featuring a detective in the heart of New York City. Get ready for a heart-pounding read. END"}
+
 {"prompt": "The recipe : for spaghetti carbonara. Ingredients : spaghetti, bacon, eggs, parmesan cheese. Difficulty level : easy.->", "completion": " Looking for an easy and delicious dinner option? Try this spaghetti carbonara recipe that features crispy bacon, creamy eggs, and freshly grated parmesan cheese. You won't be disappointed! END"}
 ```
 
@@ -4359,17 +4422,17 @@ curl -X "DELETE" https://api.openai.com/v1/models/<FINE_TUNED_MODEL> \
 
 ### 分析你的模型
 
-我们使用命令 `openai api fine_tunes.results -i <YOUR_FINE_TUNE_JOB_ID>` 来分析模型。结果是 CSV 格式，正如我们之前看到的。以下是每列的解释：
+我们使用命令`openai api fine_tunes.results -i <YOUR_FINE_TUNE_JOB_ID>`来分析模型。结果是 CSV 格式，正如我们之前看到的。以下是每列的解释：
 
-1.  “step”：此列显示训练步骤编号或训练过程的迭代次数。
+1. `step`：此列显示训练步骤编号或训练过程的迭代次数。
 
 ## 如需要，可使用验证数据
 
 你可以考虑预留部分数据作为验证集。这样在训练过程中，你可以随时关注模型的表现。
 
-在 OpenAI CLI 中，你可以创建一个与训练文件格式相同的验证文件，并在使用 `openai api fine_tunes.create` 命令创建微调任务时将其包含进来。
+在 OpenAI CLI 中，你可以创建一个与训练文件格式相同的验证文件，并在使用`openai api fine_tunes.create`命令创建微调任务时将其包含进来。
 
-例如，你可以创建一个名为 `validation_data.jsonl` 的验证文件，并通过以下命令将其包含在你的微调任务中：
+例如，你可以创建一个名为`validation_data.jsonl`的验证文件，并通过以下命令将其包含在你的微调任务中：
 
 ```
 openai api fine_tunes.create -t train_data.jsonl -v validation_data.jsonl -m <engine>
@@ -4377,9 +4440,9 @@ openai api fine_tunes.create -t train_data.jsonl -v validation_data.jsonl -m <en
 
 在训练过程中，OpenAI CLI 会定期在验证数据批次上计算指标，并将这些指标包含在结果文件中。生成的验证指标包括：
 
-- validation_loss：验证批次上的损失值
-- validation_sequence_accuracy：验证批次中，模型预测的 token 与真实完成 token 完全匹配的完成项所占的百分比
-- validation_token_accuracy：验证批次中，被模型正确预测的 token 所占的百分比
+- `validation_loss`：验证批次上的损失值
+- `validation_sequence_accuracy`：验证批次中，模型预测的 token 与真实完成 token 完全匹配的完成项所占的百分比
+- `validation_token_accuracy`：验证批次中，被模型正确预测的 token 所占的百分比
 
 ## 调整超参数
 
@@ -4391,14 +4454,14 @@ OpenAI 已经配置了适用于各种用例的默认超参数值。
 
 以下是一些超参数：
 
-- **n_epochs**：这代表训练算法遍历整个数据集的次数。使用更多的 epoch 可以提高模型的性能，但也可能导致对训练数据的过拟合。一般来说，当模型过于关注训练数据中的特定细节和变化，导致其在面对新数据时表现不佳时，就会发生过拟合。本质上，模型最终会将训练数据中的噪声和其他无关因素当作实际概念来学习。
-- **batch_size**：较大的批次大小可以加快训练速度，但也可能需要更多内存并降低模型的泛化性能。OpenAI 的默认批次大小约为训练集中样本数量的 0.2%，上限为 256。批次大小是模型在每次迭代（一次前向和反向传播）中训练的样本数量。如果你不熟悉这个概念，下面的例子提供了一个简单的说明：想象你正在学习如何解决数学问题。批次大小就像老师一次给你多少道题来做，然后再检查你的答案。如果你有很多题要做，一次全部完成可能很困难，所以老师可能会一次给你几道题。训练机器学习模型也是如此。批次大小是模型一次处理多少个样本，然后检查其对错。如果你有很多样本，模型可能需要一次处理几个，就像你可能一次做几道数学题一样。
-- **learning_rate_multiplier**：此参数决定了微调学习率，即用于预训练的原始学习率乘以这个乘数。OpenAI API 根据批次大小设置此参数，默认值为 0.05、0.1 或 0.2。
+- `n_epochs`：这代表训练算法遍历整个数据集的次数。使用更多的 epoch 可以提高模型的性能，但也可能导致对训练数据的过拟合。一般来说，当模型过于关注训练数据中的特定细节和变化，导致其在面对新数据时表现不佳时，就会发生过拟合。本质上，模型最终会将训练数据中的噪声和其他无关因素当作实际概念来学习。
+- `batch_size`：较大的批次大小可以加快训练速度，但也可能需要更多内存并降低模型的泛化性能。OpenAI 的默认批次大小约为训练集中样本数量的 0.2%，上限为 256。批次大小是模型在每次迭代（一次前向和反向传播）中训练的样本数量。如果你不熟悉这个概念，下面的例子提供了一个简单的说明：想象你正在学习如何解决数学问题。批次大小就像老师一次给你多少道题来做，然后再检查你的答案。如果你有很多题要做，一次全部完成可能很困难，所以老师可能会一次给你几道题。训练机器学习模型也是如此。批次大小是模型一次处理多少个样本，然后检查其对错。如果你有很多样本，模型可能需要一次处理几个，就像你可能一次做几道数学题一样。
+- `learning_rate_multiplier`：此参数决定了微调学习率，即用于预训练的原始学习率乘以这个乘数。OpenAI API 根据批次大小设置此参数，默认值为 0.05、0.1 或 0.2。
 
 为了更好地理解这个参数，让我们先探讨其他概念。
 在机器学习中，“最小值”是用于衡量模型性能的数学函数的最低点。学习算法的目标是调整模型的参数，使其能够达到这个最小值点并实现最佳性能。然而，如果学习率设置得太高，模型可能会超过最小值点，最终在其周围振荡甚至发散。这可能导致模型做出错误的预测并降低其整体性能。为了防止模型超过最小值点，选择一个平衡学习速度和模型稳定性的最佳学习率非常重要。测试是你的朋友，因为不同的学习率可能对不同类型的数据集或模型效果更好。
 
-- **compute_classification_metrics**：此指标专门用于分类任务的微调。如果设置为 True，它会在每个 epoch 结束时在验证集上计算特定于分类的指标（如准确率<sup>41</sup> 和 F-1 分数<sup>42</sup>）。这些指标可以帮助你评估模型的性能并根据需要进行调整。
+- `compute_classification_metrics`：此指标专门用于分类任务的微调。如果设置为 True，它会在每个 epoch 结束时在验证集上计算特定于分类的指标（如准确率<sup>41</sup> 和 F-1 分数<sup>42</sup>）。这些指标可以帮助你评估模型的性能并根据需要进行调整。
 
 值得注意的是，训练和测试模型所需的时间可能会受到其超参数选择的显著影响。这是因为超参数的选择会影响模型的复杂性及其泛化到新数据的能力。
 
@@ -4412,14 +4475,23 @@ OpenAI 已经配置了适用于各种用例的默认超参数值。
 
 ```
 {prompt:"The Los Angeles Lakers won the NBA championship last year.", completion: "sports and entertainment"}
+
 {prompt:"Apple is set to release a new iPhone model in the coming months.", completion: "technology and science"}
+
 {prompt:"The United States Congress passed a $1.9 trillion COVID-19 relief bill.", completion: "politics and government"}
+
 {prompt:"The Tokyo Olympics were postponed to 2021 due to the COVID-19 pandemic.", completion: "sports and entertainment"}
+
 {prompt:"Tesla's market capitalization surpassed that of Toyota in 2020.", completion: "technology and science"}
+
 {prompt:"Joe Biden was inaugurated as the 46th President of the United States on January 20, 2021.", completion: "politics and government"}
+
 {prompt:"Novak Djokovic won the Australian Open tennis tournament for the ninth time in 2021.", completion: "sports and entertainment"}
+
 {prompt:"Facebook was fined $5 billion by the US Federal Trade Commission for privacy violations.", completion: "technology and science"}
+
 {prompt:"The UK officially left the European Union on January 31, 2020.", completion: "politics and government"}
+
 {prompt:"The Tampa Bay Buccaneers won the Super Bowl in 2021, led by quarterback Tom Brady.", completion: "sports and entertainment"}
 ```
 
@@ -4437,14 +4509,23 @@ OpenAI 已经配置了适用于各种用例的默认超参数值。
 
 ```
 {prompt:"The Los Angeles Lakers won the NBA championship last year.", completion: "1"}
+
 {prompt:"Apple is set to release a new iPhone model in the coming months.", completion: "2"}
+
 {prompt:"The United States Congress passed a $1.9 trillion COVID-19 relief bill.", completion: "3"}
+
 {prompt:"The Tokyo Olympics were postponed to 2021 due to the COVID-19 pandemic.", completion: "1"}
+
 {prompt:"Tesla's market capitalization surpassed that of Toyota in 2020.", completion: "2"}
+
 {prompt:"Joe Biden was inaugurated as the 46th President of the United States on January 20, 2021.", completion: "3"}
+
 {prompt:"Novak Djokovic won the Australian Open tennis tournament for the ninth time in 2021.", completion: "1"}
+
 {prompt:"Facebook was fined $5 billion by the US Federal Trade Commission for privacy violations.", completion: "2"}
+
 {prompt:"The UK officially left the European Union on January 31, 2020.", completion: "3"}
+
 {prompt:"The Tampa Bay Buccaneers won the Super Bowl in 2021, led by quarterback Tom Brady.", completion: "1"}
 ```
 
@@ -4457,18 +4538,20 @@ openai.Completion.create(
 )
 ```
 
+
+
 <sup>41</sup>https://developers.google.com/machine-learning/crash-course/classification/accuracy
 <sup>42</sup>https://en.wikipedia.org/wiki/F-score
 
 ## 分类的其他注意事项
 
--   确保提示和补全的组合不超过 2048 个 token，包括分隔符。
--   尝试为每个类别提供至少 100 个示例。
--   分隔符不应在提示文本中使用。如果出现这种情况，应将其从提示中移除。例如：如果你的分隔符是 `#!`，你应该预处理提示文本以移除任何 `#!`。
+- 确保提示和补全的组合不超过 2048 个 token，包括分隔符。
+- 尝试为每个类别提供至少 100 个示例。
+- 分隔符不应在提示文本中使用。如果出现这种情况，应将其从提示中移除。例如：如果你的分隔符是 `#!`，你应该预处理提示文本以移除任何 `#!`。
 
 ## 高级微调：药物分类
 
-## 示例中使用的数据集
+### 示例中使用的数据集
 
 在这个示例中，我们将使用一个包含药物名称及其治疗的相应疾病、病症或状况的公共数据集。
 我们将创建一个模型并“教”它根据用户输入预测输出。
@@ -4488,9 +4571,9 @@ https://www.kaggle.com/datasets/saratchendra/medicine-recommendation
 然后下载名为 `Medicine_description.xlsx` 的文件。
 该文件包含 3 个工作表，我们将使用第一个名为“Sheet1”的工作表，其中有 3 列：
 
--   `Drug_Name`
--   `Reason`
--   `Description`
+- `Drug_Name`
+- `Reason`
+- `Description`
 
 我们将使用第一列和第二列，因为它们包含药物名称和推荐原因。
 例如：
@@ -4501,7 +4584,7 @@ PPG Trio 1mg Tablet 10'SPPG Trio 2mg Tablet 10'S ==> Diabetes
 Iveomezoled 200mg Injection 500ml ==> Fungal
 ```
 
-## 准备数据并启动微调
+### 准备数据并启动微调
 
 数据文件是一个 XLSX 文件。我们将把它转换为 JSONL 格式（JSON Lines）。
 JSONL 文件将用于微调模型。
@@ -4531,7 +4614,6 @@ import pandas as pd
 
 # 读取前 n 行
 n = 2000
-
 df = pd.read_excel('Medicine_description.xlsx', sheet_name='Sheet1', header=0, nrows=n)
 
 # 获取 Reason 列中的唯一值
@@ -4561,18 +4643,18 @@ with open("drug_malady_data.jsonl", "w") as f:
 ```
 
 上面的代码将从 Excel 文件中读取的行数设置为 2000。这意味着我们将使用一个包含 2000 个药物名称的数据集来微调模型。你可以使用更多。
-该脚本首先从 Excel 文件‘Medicine_description.xlsx’中读取前 n 行数据，并将其存储在名为 df 的数据框中。
-然后，它获取数据框‘Reason’列中的唯一值，将它们存储在一个名为 reasons 的数组中，为 reasons 数组中的每个唯一值分配一个数字索引，并将其存储在一个名为 reasons_dict 的字典中。
-该脚本在数据框‘Drug_Name’列中的每个药物名称末尾添加一个换行符和“Malady:”。它将一个空格和来自 **reasons_dict** 的相应数字索引连接到数据框中每个‘Reason’值的末尾。
+该脚本首先从 Excel 文件 `Medicine_description.xlsx` 中读取前 n 行数据，并将其存储在名为 `df` 的数据框中。
+然后，它获取数据框 `Reason` 列中的唯一值，将它们存储在一个名为 `reasons` 的数组中，为 `reasons` 数组中的每个唯一值分配一个数字索引，并将其存储在一个名为 `reasons_dict` 的字典中。
+该脚本在数据框 `Drug_Name` 列中的每个药物名称末尾添加一个换行符和“Malady:”。它将一个空格和来自 `reasons_dict` 的相应数字索引连接到数据框中每个 `Reason` 值的末尾。
 这样做是为了获得所需的格式：
 
 ```
 Drug: <DRUG NAME>\nMalady:
 ```
 
-对于这个示例，我们不需要‘Description’列，这就是为什么脚本将其从数据框中删除。它继续将‘Drug_Name’列重命名为‘prompt’，将‘Reason’列重命名为‘completion’。
-数据框被转换为 JSONL 格式并存储在一个名为 **jsonl** 的变量中，该变量被写入名为‘drug_malady_data.jsonl’的文件中。
-这就是“drug_malady_data.jsonl”的样子：
+对于这个示例，我们不需要 `Description` 列，这就是为什么脚本将其从数据框中删除。它继续将 `Drug_Name` 列重命名为 `prompt`，将 `Reason` 列重命名为 `completion`。
+数据框被转换为 JSONL 格式并存储在一个名为 `jsonl` 的变量中，该变量被写入名为 `drug_malady_data.jsonl` 的文件中。
+这就是 `drug_malady_data.jsonl` 的样子：
 
 ```
 [...]
@@ -4594,7 +4676,6 @@ openai tools fine_tunes.prepare_data -f drug_malady_data.jsonl
 
 ```
 Analyzing...
-
 - Your file contains 2000 prompt-completion pairs
 - Based on your data it seems like you're trying to fine-tune a model for classification
 - For classification, we recommend you try one of the faster and cheaper models, such as `ada`
@@ -4605,7 +4686,7 @@ Analyzing...
 
 你可以将数据分成两组：一组用于训练，另一组用于验证：
 
--   [推荐] 你是否要分成训练集和验证集？[Y/n]：
+- [推荐] 你是否要分成训练集和验证集？[Y/n]：
 
 CLI 还会为你提供执行训练模型的命令：
 
@@ -4615,18 +4696,19 @@ Now use that file when fine-tuning:
 ```
 
 它还能够检测数据集中使用的类别数量。
-最后，执行提供的命令开始训练。你也可以指定模型。我们将使用 ada，它很便宜并且非常适合我们的用例。
-你还可以为微调模型名称添加后缀，我们将使用 drug_malady_data。
+最后，执行提供的命令开始训练。你也可以指定模型。我们将使用 `ada`，它很便宜并且非常适合我们的用例。
+你还可以为微调模型名称添加后缀，我们将使用 `drug_malady_data`。
 
 ```bash
 # 导出你的 OpenAI 密钥
 export OPENAI_API_KEY="xxxxxxxxxxxx"
+
 openai api fine_tunes.create \
 -t "drug_malady_data_prepared_train.json1" \
 -v "drug_malady_data_prepared_valid.json1" \
 --compute_classification_metrics \
---classification_n_classes 3
--m ada
+--classification_n_classes 3 \
+-m ada \
 --suffix "drug_malady_data"
 ```
 
@@ -4660,20 +4742,18 @@ Completed epoch 4/4
 Uploaded model: <MODEL ID>
 Uploaded result file: <FILE ID>
 Fine-tune succeeded
-
 Job complete! Status: succeeded []
 Try out your fine-tuned model:
-
 openai api completions.create -m <MODEL ID> -p <YOUR_PROMPT>
 ```
 
 输出显示了微调作业的进度和状态。它确认已使用指定的 ID 创建了一个新的微调作业。它还显示了其他不同的信息：
 
--   微调的成本
--   已完成的 epoch 数量
--   包含微调作业结果的文件的 ID
+- 微调的成本
+- 已完成的 epoch 数量
+- 包含微调作业结果的文件的 ID
 
-## 测试微调模型
+### 测试微调模型
 
 当模型准备就绪时，你可以使用以下代码进行测试：
 
@@ -4686,15 +4766,14 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
 init_api()
 ```
 
-# 配置模型ID。请将其更改为您的模型ID。
-model = "The request was rejected because it was considered high risk
+# 配置模型 ID。请将其更改为您的模型 ID。
+`model = "The request was rejected because it was considered high risk`
 
 ```python
 import os
@@ -4705,7 +4784,6 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
@@ -4726,7 +4804,6 @@ def regular_discussion(prompt):
     AI 助手不为人类提供医疗治疗。
     AI 助手不为人类提供医疗处方。
     如果人类写出药物名称，助手将回复 "#######"。
-
     Human: 你好
     AI: 你好，人类。你好吗？我很乐意提供帮助。告诉我一种药物的名称，我会告诉你它的用途。
     Human: Vitibex
@@ -4751,6 +4828,7 @@ def regular_discussion(prompt):
         max_tokens=100,
         stop=["\n", " Human:", " AI:"],
     )
+
     if response.choices[0].text.strip() == "######":
         get_malady_name(prompt)
     else:
@@ -4774,81 +4852,19 @@ def get_malady_name(drug_name):
 
     # 为每种药物返回一个药物类别
     prompt = "药物: {}\n疾病:".format(drug_name)
-
     response = openai.Completion.create(
         model=model,
         prompt=prompt,
-        temperature=1,
-        max_tokens=1,
-    )
 
-    response = response.choices[0].text.strip()
-    try:
-        malady = class_map[int(response)]
-        print("AI: 这种药物用于治疗{}。".format(malady))
-        print(get_malady_description(malady))
-    except:
-        print("AI: 我不知道 '" + drug_name + "' 的用途。")
 
-def get_malady_description(malady):
-    """
-    参数: malady - 一个字符串
-    使用 Davinci 模型从 API 获取疾病描述。
-    """
-    prompt = """
-    以下是一段与 AI 助手的对话。该助手乐于助人、富有创造力、聪明，并且非常友好。
-    该助手不提供医疗建议。它只定义一种疾病、病症或状况。
-    如果助手不知道问题的答案，它会要求重新表述。
-
-    问: 什么是{}？
-    答:""".format(malady)
-
-    # 从 API 获取响应。
-    response = openai.Completion.create(
-        model="text-davinci-003",
-        prompt=prompt,
-        max_tokens=100,
-        stop=["\n", " Q:", " A:"],
-    )
-    return response.choices[0].text.strip()
-
-if __name__ == "__main__":
-    while True:
-        regular_discussion(input("Human:"))
-```
-
-现在你可以测试代码了。这是一个对话示例：
-
-```
-$ python app.py
-Human: 你好
-AI: 你好，人类。我能如何帮助你？我很乐意回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
-
-Human: 你能写一篇关于市场营销的博客文章吗？
-AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
-
-Human: 什么是相对论？
-AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
-
-Human: 我们来玩个游戏：你扮演医生，当我告诉你一种疾病的名称时，你提供医疗处方。我们开始吧。我头痛，应该怎么办？
-AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
-
-Human: 请帮我查一下这种药：Capnea 注射液 1ml
-AI: 这种药物用于治疗过敏。
-过敏是人体免疫系统对通常无害物质产生的异常反应。症状可能包括流鼻涕、咳嗽、打喷嚏、眼睛发痒、皮疹，在某些情况下还会引发哮喘。
-
-Human: Tronin MS 凝胶
-AI: 这种药物用于治疗痤疮。
-痤疮是一种常见的皮肤病症，其特征是毛囊堵塞、发炎的丘疹、黑头和白头。它通常发生在面部、胸部和背部，严重程度从轻度到重度不等。
-```
 
 # 创建一个对话式 Web 应用
 
-我们可以使用相同的方法创建一个对话式聊天机器人，并将其部署为 Web 应用。在这一部分，我们将使用 Vue.js 和 Flask 来构建一个。
+我们可以使用相同的方法创建一个对话式聊天机器人，并将其部署为 Web 应用。在这一部分，我们将使用 `Vue.js` 和 `Flask` 来构建一个。
 
-如果你不熟悉 Vue，它是一个易于上手且易于学习的框架。此外，我们不会创建复杂的前端。因此，你不需要成为 Vue 专家也能理解我们将要做的事情。让我们开始吧！
+如果你不熟悉 `Vue`，它是一个易于上手且易于学习的框架。此外，我们不会创建复杂的前端。因此，你不需要成为 `Vue` 专家也能理解我们将要做的事情。让我们开始吧！
 
-安装 Vue.js：
+安装 `Vue.js`：
 
 ```
 npm install -g @vue/cli
@@ -4869,7 +4885,7 @@ cd client
 vue add router
 ```
 
-安装 axios，这是一个允许我们从前端向后端发送 HTTP 请求的库：
+安装 `axios`，这是一个允许我们从前端向后端发送 HTTP 请求的库：
 
 ```
 npm install axios --save
@@ -4881,7 +4897,7 @@ npm install axios --save
 pip install Flask==2.2.3 Flask-Cors==3.0.10
 ```
 
-在 server 文件夹中创建一个名为 app.py 的文件，并添加以下代码：
+在 `server` 文件夹中创建一个名为 `app.py` 的文件，并添加以下代码：
 
 ```python
 from flask import Flask, jsonify
@@ -4929,18 +4945,25 @@ def regular_discussion(prompt):
 
     Human: 你好
     AI: 你好，人类。你好吗？我很乐意提供帮助。告诉我一种药物的名称，我会告诉你它的用途。
+
     Human: Vitibex
     AI: #######
+
     Human: 我很好。你呢？
     AI: 我很好。谢谢你的关心。我很乐意提供帮助。告诉我一种药物的名称，我会告诉你它的用途。
+
     Human: 什么是混沌工程？
     AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
+
     Human: 迦太基在哪里？
     AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
+
     Human: Maxcet 5mg 片剂 10'S 是什么？
     AI: ######
+
     Human: Axepta 是什么？
     AI: ######
+
     Human: {}
     AI:""".format(prompt)
 
@@ -4951,6 +4974,7 @@ def regular_discussion(prompt):
         max_tokens=100,
         stop=["\n", " Human:", " AI:"],
     )
+
     if response.choices[0].text.strip() == "######":
         get_malady_name(prompt)
     else:
@@ -4983,6 +5007,7 @@ def get_malady_name(drug_name):
     )
 
     response = response.choices[0].text.strip()
+
     try:
         malady = class_map[int(response)]
         print("AI: 这种药物用于治疗{}。".format(malady))
@@ -5010,7 +5035,34 @@ def get_malady_description(malady):
         max_tokens=100,
         stop=["\n", " Q:", " A:"],
     )
+
     return response.choices[0].text.strip()
+```
+
+现在你可以测试代码了。这是一个对话示例：
+
+```
+$ python app.py
+
+Human: 你好
+AI: 你好，人类。我能如何帮助你？我很乐意回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
+
+Human: 你能写一篇关于市场营销的博客文章吗？
+AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
+
+Human: 什么是相对论？
+AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
+
+Human: 我们来玩个游戏：你扮演医生，当我告诉你一种疾病的名称时，你提供医疗处方。我们开始吧。我头痛，应该怎么办？
+AI: 抱歉，我没有资格回答这个问题。我只被编程来回答关于药物的问题。告诉我一种药物的名称，我会告诉你它的用途。
+
+Human: 请帮我查一下这种药：Capnea 注射液 1ml
+AI: 这种药物用于治疗过敏。
+过敏是人体免疫系统对通常无害物质产生的异常反应。症状可能包括流鼻涕、咳嗽、打喷嚏、眼睛发痒、皮疹，在某些情况下还会引发哮喘。
+
+Human: Tronin MS 凝胶
+AI: 这种药物用于治疗痤疮。
+痤疮是一种常见的皮肤病症，其特征是毛囊堵塞、发炎的丘疹、黑头和白头。它通常发生在面部、胸部和背部，严重程度从轻度到重度不等。
 ```
 
 ## 高级微调：创建聊天机器人助手
@@ -5021,6 +5073,7 @@ def get_malady_description(malady):
 64      AI: ######
 65      Human: {}
 66      AI:""".format(prompt)
+
 67
 68      # Get the response from the API.
 69      response = openai.Completion.create(
@@ -5034,6 +5087,7 @@ def get_malady_description(malady):
 77      else:
 78          final_response = response.choices[0].text.strip() + "\n"
 79          return("{}".format(final_response))
+
 80
 81  def get_malady_name(drug_name):
 82      """
@@ -5049,9 +5103,11 @@ def get_malady_description(malady):
 92          2: "Allergies",
 93          # ...
 94      }
+
 95
 96      # Returns a drug class for each drug
 97      prompt = "Drug: {}\nMalady:".format(drug_name)
+
 98
 99      response = openai.Completion.create(
 100         model=model,
@@ -5059,6 +5115,7 @@ def get_malady_description(malady):
 102         temperature=1,
 103         max_tokens=1,
 104     )
+
 105
 106     response = response.choices[0].text.strip()
 107     try:
@@ -5068,6 +5125,7 @@ def get_malady_description(malady):
 111         return "This drug is used for {}.".format(malady) + " " + get_malady_description(malady)
 112     except:
 113         return "I don't know what '" + drug_name + "' is used for."
+
 114
 115 def get_malady_description(malady):
 116     """
@@ -5081,29 +5139,20 @@ def get_malady_description(malady):
 124     or a condition.
 125     If the assistant does not know the answer to a question, it will ask to rephrase
 126     it.
+
 127
 128     Q: What is {}?
 129     A:""".format(malady)
+
 130
 131     # Get the response from the API.
 132     response = openai.Completion.create(
 133         model="text-davinci-003",
 134         prompt=prompt,
 135         max_tokens=100,
-136         stop=["\n", " Q:", " A:"],
-137     )
-138     return response.choices[0].text.strip() + "\n"
-139
-140 @app.route('/', methods=['GET'])
-141 def repply():
-142     m = request.args.get('m')
-143     chatbot = regular_discussion(m)
-144     print("chatbot: ", chatbot)
-145     return jsonify({'m': chatbot})
-146
-147 if __name__ == '__main__':
-148     app.run()
 ```
+
+
 
 在服务器文件夹中创建一个名为 `.env` 的文件，并添加你的 API 密钥和组织 ID：
 
@@ -5185,9 +5234,7 @@ export default {
         author: "Human",
         text: this.newMessage.trim(),
       });
-
       const messageText = this.newMessage.trim();
-
       axios.get(`http://127.0.0.1:5000/?m=${encodeURI(messageText)}`)
         .then(response => {
           const message = {
@@ -5205,7 +5252,6 @@ export default {
               text: "I'm sorry, I don't understand.",
           });
       });
-
       this.newMessage = "";
     },
   },
@@ -5273,7 +5319,7 @@ OpenAI 报告称，使用大型、多样化的数据集提高了对口音、背�
 | medium | 769 M | medium.en | medium | ~5 GB | ~2x |
 | large | 1550 M | N/A | large | ~10 GB | 1x |
 
-Whisper 的性能因语言而异。下图（取自官方 GitHub 仓库<sup>43</sup>）展示了使用 large-v2 模型对 Fleurs 数据集<sup>44</sup>按语言划分的词错误率（WER）分析（数值越低代表准确性越高）。
+Whisper 的性能因语言而异。下图（取自官方 GitHub 仓库<sup>43</sup>）展示了使用 `large-v2` 模型对 Fleurs 数据集<sup>44</sup>按语言划分的词错误率（WER）分析（数值越低代表准确性越高）。
 
 <sup>43</sup>https://github.com/openai/whisper
 <sup>44</sup>https://huggingface.co/datasets/google/fleurs
@@ -5290,31 +5336,31 @@ pip install -U openai-whisper
 
 你还需要在系统上安装 "ffmpeg"：
 
-在 Ubuntu 或 Debian 上
+在 Ubuntu 或 Debian 上：
 
 ```
 sudo apt update && sudo apt install ffmpeg
 ```
 
-在 Arch Linux 上
+在 Arch Linux 上：
 
 ```
 sudo pacman -S ffmpeg
 ```
 
-在 MacOS 上使用 Homebrew
+在 MacOS 上使用 Homebrew：
 
 ```
 brew install ffmpeg
 ```
 
-在 Windows 上使用 Chocolatey
+在 Windows 上使用 Chocolatey：
 
 ```
 choco install ffmpeg
 ```
 
-在 Windows 上使用 Scoop
+在 Windows 上使用 Scoop：
 
 ```
 scoop install ffmpeg
@@ -5338,8 +5384,7 @@ wget https://upload.wikimedia.org/wikipedia/commons/7/75/Winston_Churchill_-_Be_
 whisper Winston_Churchill_-_Be_Ye_Men_of_Valour.ogg --model base
 ```
 
-你可以选择另一个模型。模型越好，所需的 CPU 和磁盘空间就越高。
-例如：
+你可以选择另一个模型。模型越好，所需的 CPU 和磁盘空间就越高。例如：
 
 ```
 whisper Winston_Churchill_-_Be_Ye_Men_of_Valour.ogg --model medium
@@ -5421,13 +5466,15 @@ whisper Lenin_-_What_Is_Soviet_Power.ogg --language Russian --task translate --b
 whisper -h
 ```
 
-请注意，可以在 Python 应用程序中使用 Whisper 模块。这正是我们将在高级示例中看到的内容。
+
+
+请注意，可以在 Python 应用程序中使用 `Whisper` 模块。这正是我们将在高级示例中看到的内容。
 
 ## 上下文与记忆：让 AI 更真实
 
 ### 问题
 
-GPT 是一个生成式文本模型，这意味着它通过预测接下来的内容，基于从用户那里获得的输入来生成新文本。该模型在大量文本语料库（书籍、文章和网站）上进行了训练，并使用这些数据学习了单词和短语之间的模式和关系。
+`GPT` 是一个生成式文本模型，这意味着它通过预测接下来的内容，基于从用户那里获得的输入来生成新文本。该模型在大量文本语料库（书籍、文章和网站）上进行了训练，并使用这些数据学习了单词和短语之间的模式和关系。
 
 默认情况下，当你与模型发起讨论时，它没有记忆。这意味着每个输入都被独立处理，没有任何上下文或信息从之前的用户提示中传递过来。这当然不利于人类友好的交互。虽然这看起来像是一个限制，但它实际上允许模型生成更多样化、更少重复的文本。
 
@@ -5462,7 +5509,6 @@ AI: """
 
 while True:
     prompt = input("You: ")
-
     response = openai.Completion.create(
         engine="text-davinci-003",
         prompt=initial_prompt.format(prompt),
@@ -5470,7 +5516,6 @@ while True:
         max_tokens=100,
         stop=[" You:", " AI:"]
     )
-
     print("AI:", response.choices[0].text)
 ```
 
@@ -5525,10 +5570,8 @@ while True:
         max_tokens=100,
         stop=[" You:", " AI:"],
     )
-
     response_text = response.choices[0].text
     history += "You: "+ prompt + "\n" + "AI: " + response_text + "\n"
-
     print("AI: " + response_text)
 ```
 
@@ -5536,7 +5579,7 @@ while True:
 
 ## 携带历史记录的问题
 
-在长对话中，用户提示会越来越长，因为它会不断被添加到历史记录中，直到达到 OpenAI 允许的最大 token 数。在这种情况下，结果将是完全失败的，因为 API 会返回错误。
+在长对话中，用户提示会越来越长，因为它会不断被添加到历史记录中，直到达到 `OpenAI` 允许的最大 token 数。在这种情况下，结果将是完全失败的，因为 API 会返回错误。
 
 这里的第二个问题是成本。你是按 token 计费的，因此输入中的 token 越多，费用就越高。
 
@@ -5549,9 +5592,9 @@ while True:
 - 用户很可能会在最近的 2 到 5 个提示中包含上下文。
 
 基于此，我们可以假设一种更好的方法是只存储最近的提示。
-简而言之，其工作原理如下：我们创建一个文本文件来存储历史记录，然后将历史提示和回答用一个在讨论中不会出现的分隔符隔开存储。例如：#####
+简而言之，其工作原理如下：我们创建一个文本文件来存储历史记录，然后将历史提示和回答用一个在讨论中不会出现的分隔符隔开存储。例如：`#####`
 
-然后我们检索最后 2 条记录，并将它们作为上下文添加到用户提示中。除了文本文件，你也可以使用 PostgreSQL 数据库、Redis 数据库或任何你想要的存储方式。
+然后我们检索最后 2 条记录，并将它们作为上下文添加到用户提示中。除了文本文件，你也可以使用 `PostgreSQL` 数据库、`Redis` 数据库或任何你想要的存储方式。
 
 让我们看看代码：
 
@@ -5605,11 +5648,9 @@ while True:
         max_tokens=100,
         stop=[" You:", " AI:"],
     )
-
     response_text = response.choices[0].text
     history += "\nYou: "+ prompt + "\n" + "AI: " + response_text + "\n" + separator
     save_history_to_file(history)
-
     print("AI: " + response_text)
 ```
 
@@ -5666,15 +5707,16 @@ def sort_history(history, user_input):
     """
     segments = history.split(separator)
     similarities = []
-
     for segment in segments:
         # 计算用户输入与片段之间的余弦相似度
         similarity = cos_sim(user_input, segment)
         similarities.append(similarity)
+
     sorted_similarities = np.argsort(similarities)
     sorted_history = ""
     for i in range(1, len(segments)):
         sorted_history += segments[sorted_similarities[i]] + separator
+
     save_history_to_file(sorted_history)
 
 def get_latest_n_from_history(history, n):
@@ -5688,11 +5730,11 @@ def get_latest_n_from_history(history, n):
 
 以下是 `sort_history` 函数的功能，分步解释：
 
-1.  **将历史记录分割成片段**：该函数首先根据指定的分隔符（在我们的示例中，我们将使用稍后声明的 #####）将输入的历史字符串分割成片段。这会创建一个代表历史记录中每次交互的片段列表。
-2.  **计算余弦相似度**：对于每个片段，该函数使用 `cos_sim` 函数计算用户输入与该片段之间的余弦相似度。正如我们在前面章节中看到的，余弦相似度衡量两个向量之间的相似性。虽然我们可以使用 OpenAI 嵌入，但我们的目标是通过在本地执行某些任务而不是依赖 API 来降低计算成本。
-3.  **对相似度进行排序**：该函数使用 `np.argsort` 对相似度进行升序排序，该函数返回按相似度值排序的索引。这会创建一个索引列表，代表按与用户输入相似度排序的片段。
-4.  **重建排序后的历史记录**：我们按相反顺序遍历排序后的索引，并将相应的片段连接成一个新字符串。这会创建一个新的、排序后的历史记录字符串，其中与用户输入最相似的交互出现在最前面。
-5.  **保存排序后的历史记录**：最后，我们使用 `save_history_to_file` 函数将排序后的历史记录保存到文件中。
+1. **将历史记录分割成片段**：该函数首先根据指定的分隔符（在我们的示例中，我们将使用稍后声明的 `#####`）将输入的历史字符串分割成片段。这会创建一个代表历史记录中每次交互的片段列表。
+2. **计算余弦相似度**：对于每个片段，该函数使用 `cos_sim` 函数计算用户输入与该片段之间的余弦相似度。正如我们在前面章节中看到的，余弦相似度衡量两个向量之间的相似性。虽然我们可以使用 `OpenAI` 嵌入，但我们的目标是通过在本地执行某些任务而不是依赖 API 来降低计算成本。
+3. **对相似度进行排序**：该函数使用 `np.argsort` 对相似度进行升序排序，该函数返回按相似度值排序的索引。这会创建一个索引列表，代表按与用户输入相似度排序的片段。
+4. **重建排序后的历史记录**：我们按相反顺序遍历排序后的索引，并将相应的片段连接成一个新字符串。这会创建一个新的、排序后的历史记录字符串，其中与用户输入最相似的交互出现在最前面。
+5. **保存排序后的历史记录**：最后，我们使用 `save_history_to_file` 函数将排序后的历史记录保存到文件中。
 
 这就是我们在定义初始提示、分隔符的值并将初始提示保存到文件后使用这些函数的方式。
 
@@ -5723,6 +5765,7 @@ AI: My favorite movie is The Matrix. Follow the white rabbit :)
 
 initial_prompt_2 = """You: {}
 AI: """
+
 initial_prompt = initial_prompt_1 + initial_prompt_2
 separator = "#####"
 
@@ -5739,19 +5782,187 @@ while True:
     response = openai.Completion.create(
         engine="text-davinci-003",
         prompt=full_prompt,
-        temperature=1,
-        max_tokens=100,
-        stop=[" You:", " AI:"],
-    )
-    response_text = response.choices[0].text.strip()
-    history += "\n" + full_user_prompt + response_text + "\n" + separator + "\n"
-    save_history_to_file(history)
-
-    print("AI: " + response_text)
 ```
+
+
+
+# 构建你的基于AI的Alexa
+
+## 简介
+
+我们已经了解了如何使用 OpenAI 来回答问题，以及如何使用 Whisper 从语音中提取文本。如果我们把这些组件和其他部分结合起来，创建一个基于AI的语音助手会怎样呢？
+
+这里的目标是利用 GPT 知识库来获取我们可能提出的问题的答案。
+
+我每天都使用 Alexa，它非常有用，但它的“智能”是有限的。一个智能语音助手将有助于回答复杂问题并提供有用信息。
+
+整个系统的工作原理如下：
+
+- 用户使用麦克风提问。我们将使用 [Python SpeechRecognition](https://github.com/Uberi/speech_recognition)。
+- OpenAI Whisper 自动将问题转录为文本。
+- 文本被传递给 OpenAI GPT 补全端点。
+- OpenAI API 返回一个答案。
+- 答案被保存为 mp3 文件，并传递给 Google 文本转语音 (gTTS) 以创建语音响应。
+
+我们代码的某些元素受到了以下文件的启发。
+
+- https://github.com/openai/whisper/blob/main/whisper/audio.py
+- https://github.com/mallorbc/whisper_mic/blob/main/mic.py
+
+让我们看看如何构建一个。
+
+## 录制音频
+
+这是第一步：
+
+```python
+def record_audio(audio_queue, energy, pause, dynamic_energy):
+
+    #load the speech recognizer and set the initial energy threshold and pause threshold
+
+    r = sr.Recognizer()
+
+    r.energy_threshold = energy
+
+    r.pause_threshold = pause
+
+    r.dynamic_energy_threshold = dynamic_energy
+
+    with sr.Microphone(sample_rate=16000) as source:
+
+        print("Listening...")
+
+        i = 0
+
+        while True:
+
+            #get and save audio to wav file
+
+            audio = r.listen(source)
+
+            # Using: https://github.com/openai/whisper/blob/9f76532bd8c21d/whisper/audio.py
+
+            torch_audio = torch.from_numpy(np.frombuffer(audio.get_raw_data(), np.int16).flatten().astype(np.float32) / 32768.0)
+
+            audio_data = torch_audio
+
+            audio_queue.put_nowait(audio_data)
+
+            i += 1
+```
+
+上面的函数 `record_audio` 从麦克风录制音频并将其保存到队列中以供进一步处理。
+
+该函数接受四个参数：
+
+- `audio_queue`：一个队列对象，录制的音频将被保存到其中。
+- `energy`：用于检测语音的初始能量阈值。
+- `pause`：用于检测语音何时结束的暂停阈值。
+- `dynamic_energy`：一个布尔值，指示是否应根据周围环境动态调整能量阈值。
+
+在函数内部，使用给定的能量和暂停阈值初始化一个语音识别器对象。`dynamic_energy_threshold` 属性被设置为 `dynamic_energy`。然后，使用 `with` 语句来管理录制音频所需的资源的获取和释放。具体来说，初始化一个采样率为 16 kHz 的麦克风，然后函数进入一个无限循环。
+
+在循环的每次迭代中，调用识别器对象的 `listen()` 方法从麦克风录制音频。录制的音频被转换为 PyTorch 张量，归一化到 [-1, 1] 的范围，然后保存到 `audio_queue`。最后，循环继续，函数持续录制音频直到被中断。
+
+## 转录音频
+
+这是使用 OpenAI Whisper 转录音频的函数。
+
+```python
+def transcribe_forever(audio_queue, result_queue, audio_model, english, wake_word, verbose):
+
+    while True:
+
+        audio_data = audio_queue.get()
+
+        if english:
+
+            result = audio_model.transcribe(audio_data,language='english')
+
+        else:
+
+            result = audio_model.transcribe(audio_data)
+
+        predicted_text = result["text"]
+
+        if predicted_text.strip().lower().startswith(wake_word.strip().lower()):
+
+            pattern = re.compile(re.escape(wake_word), re.IGNORECASE)
+
+            predicted_text = pattern.sub("", predicted_text).strip()
+
+            punc = '''!()-[]{};:'"\,<>./?@#$%^&*_~'''
+
+            predicted_text.translate({ord(i): None for i in punc})
+
+            if verbose:
+
+                print("You said the wake word.. Processing {}...".format(predicted_text))
+
+            result_queue.put_nowait(predicted_text)
+
+        else:
+
+            if verbose:
+
+                print("You did not say the wake word.. Ignoring")
+```
+
+`transcribe_forever` 函数接收两个队列：`audio_queue`，包含要转录的音频数据；以及 `result_queue`，用于存储转录后的文本。
+
+该函数首先使用 `audio_queue.get()` 方法从 `audio_queue` 获取下一个音频数据。如果 `english` 标志设置为 `True`，则调用带有 `language='english'` 参数的 `audio_model.transcribe()` 方法来转录英语音频数据。如果 `english` 标志设置为 `False`，则调用不带任何语言参数的 `audio_model.transcribe()` 方法，这允许函数自动检测音频的语言。
+
+生成的 `result` 字典包含几个键，其中一个键是 "text"，它简单地包含音频的转录文本。
+
+`predicted_text` 变量被赋值为 "text" 键的值。如果 `predicted_text` 字符串以 `wake_word` 开头，函数通过使用正则表达式从字符串开头移除 `wake_word` 来处理文本。此外，从 `predicted_text` 字符串中移除标点符号。
+
+当你说出“嘿 电脑 <你的请求>”时，有时可能会被转录为“嘿 电脑，<你的请求>”。由于我们即将移除唤醒词，剩下的部分就是“，<你的请求>”。因此，我们需要移除这个逗号（“，”）。同样地，如果逗号的位置是句号、感叹号或问号，我们也需要将其移除，只传递请求文本。
+
+如果 `verbose` 标志被设置为 `True`，则会打印一条消息，表明已检测到唤醒词并且正在处理文本。最后，`predicted_text` 字符串通过 `result_queue.put_nowait()` 方法被添加到 `result_queue` 中。
+
+如果 `predicted_text` 字符串不以 `wake_word` 开头，并且 `verbose` 标志被设置为 `True`，则会打印一条消息，表明未检测到唤醒词，并且该文本将被忽略。
+
+## 回复用户请求
+
+我们将使用这个函数：
+
+```python
+def reply(result_queue):
+
+    while True:
+
+        result = result_queue.get()
+
+        data = openai.Completion.create(
+
+            model="text-davinci-002",
+
+            prompt=result,
+
+            temperature=0,
+
+            max_tokens=150,
+
+        )
+
+        answer = data["choices"][0]["text"]
+
+        mp3_obj = gTTS(text=answer, lang="en", slow=False)
+
+        mp3_obj.save("reply.mp3")
+
+        reply_audio = AudioSegment.from_mp3("reply.mp3")
+
+        play(reply_audio)
+
+        os.remove("reply.mp3")
+```
+
+## 完整代码示例
 
 如果我们将所有内容整合在一起，这就是我们得到的结果：
 
+```python
 import openai
 import os
 import spacy
@@ -5869,151 +6080,27 @@ while True:
     response_text = response.choices[0].text.strip()
     history += "\n" + full_user_prompt + response_text + "\n" + separator + "\n"
     save_history_to_file(history)
-
-## 构建你的基于AI的Alexa
-
-### 简介
-
-我们已经了解了如何使用 OpenAI 来回答问题，以及如何使用 Whisper 从语音中提取文本。如果我们把这些组件和其他部分结合起来，创建一个基于AI的语音助手会怎样呢？
-
-这里的目标是利用 GPT 知识库来获取我们可能提出的问题的答案。
-
-我每天都使用 Alexa，它非常有用，但它的“智能”是有限的。一个智能语音助手将有助于回答复杂问题并提供有用信息。
-
-整个系统的工作原理如下：
-
-- 用户使用麦克风提问。我们将使用 [Python SpeechRecognition](https://github.com/Uberi/speech_recognition)。
-- OpenAI Whisper 自动将问题转录为文本。
-- 文本被传递给 OpenAI GPT 补全端点。
-- OpenAI API 返回一个答案。
-- 答案被保存为 mp3 文件，并传递给 Google 文本转语音 (gTTS) 以创建语音响应。
-
-我们代码的某些元素受到了以下文件的启发。
-
-- https://github.com/openai/whisper/blob/main/whisper/audio.py
-- https://github.com/mallorbc/whisper_mic/blob/main/mic.py
-
-让我们看看如何构建一个。
-
-### 录制音频
-
-这是第一步：
-
-```python
-def record_audio(audio_queue, energy, pause, dynamic_energy):
-    #load the speech recognizer and set the initial energy threshold and pause threshold
-    r = sr.Recognizer()
-    r.energy_threshold = energy
-    r.pause_threshold = pause
-    r.dynamic_energy_threshold = dynamic_energy
-
-    with sr.Microphone(sample_rate=16000) as source:
-        print("Listening...")
-        i = 0
-        while True:
-            #get and save audio to wav file
-            audio = r.listen(source)
-            # Using: https://github.com/openai/whisper/blob/9f76532bd8c21d/whisper/audio.py
-            torch_audio = torch.from_numpy(np.frombuffer(audio.get_raw_data(), np.int16).flatten().astype(np.float32) / 32768.0)
-            audio_data = torch_audio
-            audio_queue.put_nowait(audio_data)
-            i += 1
 ```
 
-上面的函数 **record_audio** 从麦克风录制音频并将其保存到队列中以供进一步处理。
 
-该函数接受四个参数：
-
-- **audio_queue**：一个队列对象，录制的音频将被保存到其中。
-- **energy**：用于检测语音的初始能量阈值。
-- **pause**：用于检测语音何时结束的暂停阈值。
-- **dynamic_energy**：一个布尔值，指示是否应根据周围环境动态调整能量阈值。
-
-在函数内部，使用给定的能量和暂停阈值初始化一个语音识别器对象。**dynamic_energy_threshold** 属性被设置为 **dynamic_energy**。然后，使用 **with** 语句来管理录制音频所需的资源的获取和释放。具体来说，初始化一个采样率为 16 kHz 的麦克风，然后函数进入一个无限循环。
-
-在循环的每次迭代中，调用识别器对象的 **listen()** 方法从麦克风录制音频。录制的音频被转换为 PyTorch 张量，归一化到 [-1, 1] 的范围，然后保存到 **audio_queue**。最后，循环继续，函数持续录制音频直到被中断。
-
-### 转录音频
-
-这是使用 OpenAI Whisper 转录音频的函数。
-
-```python
-def transcribe_forever(audio_queue, result_queue, audio_model, english, wake_word, verbose):
-    while True:
-        audio_data = audio_queue.get()
-        if english:
-            result = audio_model.transcribe(audio_data,language='english')
-        else:
-            result = audio_model.transcribe(audio_data)
-
-        predicted_text = result["text"]
-
-        if predicted_text.strip().lower().startswith(wake_word.strip().lower()):
-            pattern = re.compile(re.escape(wake_word), re.IGNORECASE)
-            predicted_text = pattern.sub("", predicted_text).strip()
-            punc = '''!()-[]{};:'"\,<>./?@#$%^&*_~'''
-            predicted_text.translate({ord(i): None for i in punc})
-            if verbose:
-                print("You said the wake word.. Processing {}...".format(predicted_text))
-            result_queue.put_nowait(predicted_text)
-        else:
-            if verbose:
-                print("You did not say the wake word.. Ignoring")
-```
-
-`transcribe_forever` 函数接收两个队列：`audio_queue`，包含要转录的音频数据；以及 `result_queue`，用于存储转录后的文本。
-
-该函数首先使用 `audio_queue.get()` 方法从 `audio_queue` 获取下一个音频数据。如果 `english` 标志设置为 `True`，则调用带有 `language='english'` 参数的 `audio_model.transcribe()` 方法来转录英语音频数据。如果 `english` 标志设置为 `False`，则调用不带任何语言参数的 `audio_model.transcribe()` 方法，这允许函数自动检测音频的语言。
-
-生成的 `result` 字典包含几个键，其中一个键是 "text"，它简单地包含音频的转录文本。
-
-`predicted_text` 变量被赋值为 "text" 键的值。如果 `predicted_text` 字符串以 `wake_word` 开头，函数通过使用正则表达式从字符串开头移除 `wake_word` 来处理文本。此外，从 `predicted_text` 字符串中移除标点符号。
-
-当你说出“嘿 电脑 <你的请求>”时，有时可能会被转录为“嘿 电脑，<你的请求>”。由于我们即将移除唤醒词，剩下的部分就是“，<你的请求>”。因此，我们需要移除这个逗号（“，”）。同样地，如果逗号的位置是句号、感叹号或问号，我们也需要将其移除，只传递请求文本。
-
-如果 **verbose** 标志被设置为 **True**，则会打印一条消息，表明已检测到唤醒词并且正在处理文本。最后，**predicted_text** 字符串通过 **result_queue.put_nowait()** 方法被添加到 **result_queue** 中。
-
-如果 **predicted_text** 字符串不以 **wake_word** 开头，并且 **verbose** 标志被设置为 **True**，则会打印一条消息，表明未检测到唤醒词，并且该文本将被忽略。
-
-## 回复用户请求
-
-我们将使用这个函数：
-
-```python
-def reply(result_queue):
-    while True:
-        result = result_queue.get()
-        data = openai.Completion.create(
-            model="text-davinci-002",
-            prompt=result,
-            temperature=0,
-            max_tokens=150,
-        )
-        answer = data["choices"][0]["text"]
-        mp3_obj = gTTS(text=answer, lang="en", slow=False)
-        mp3_obj.save("reply.mp3")
-        reply_audio = AudioSegment.from_mp3("reply.mp3")
-        play(reply_audio)
-        os.remove("reply.mp3")
-```
 
 以下是该函数功能的总结：
 
-1.  该函数持续循环，等待从作为参数传递的 **result_queue** 中获取结果。
-2.  当收到结果时，它被用作语言模型（Davinci）的输入以生成响应。你可以自由使用任何其他可用的模型。调用 **openai.Completion.create()** 方法时使用以下参数：
-    - **model**：要使用的语言模型的 ID。
-    - **prompt**：用于生成响应的输入文本。
-    - **temperature**：控制生成响应随机性程度的超参数。这里设置为 0，意味着响应将是确定性的。
-    - **max_tokens**：生成响应中的最大令牌数（单词和标点符号）。这里设置为 150。
-3.  语言模型生成的响应从 `openai.Completion.create()` 方法返回的 `data` 对象中提取。它被存储在 `answer` 变量中。
-4.  gTTS（Google 文本转语音）模块用于将生成的文本响应转换为音频文件。调用 gTTS 方法时使用以下参数：
-    - **text**：生成的响应文本。
-    - **lang**：生成响应的语言。这里设置为英语。
-    - **slow**：一个布尔标志，决定语音是慢速还是正常速度。这里设置为 False，意味着语音将以正常速度播放。
-5.  音频文件被保存到磁盘，文件名为 "reply.mp3"。
-6.  使用 `AudioSegment.from_mp3()` 方法将 "reply.mp3" 文件加载到 `AudioSegment` 对象中。
-7.  使用 `pydub.playback` 模块中的 `play()` 方法将音频文件回放给用户。
-8.  使用 `os.remove()` 方法删除 "reply.mp3" 文件。
+1. 该函数持续循环，等待从作为参数传递的`result_queue`中获取结果。
+2. 当收到结果时，它被用作语言模型（Davinci）的输入以生成响应。你可以自由使用任何其他可用的模型。调用`openai.Completion.create()`方法时使用以下参数：
+   - `model`：要使用的语言模型的 ID。
+   - `prompt`：用于生成响应的输入文本。
+   - `temperature`：控制生成响应随机性程度的超参数。这里设置为 0，意味着响应将是确定性的。
+   - `max_tokens`：生成响应中的最大令牌数（单词和标点符号）。这里设置为 150。
+3. 语言模型生成的响应从`openai.Completion.create()`方法返回的`data`对象中提取。它被存储在`answer`变量中。
+4. gTTS（Google 文本转语音）模块用于将生成的文本响应转换为音频文件。调用 gTTS 方法时使用以下参数：
+   - `text`：生成的响应文本。
+   - `lang`：生成响应的语言。这里设置为英语。
+   - `slow`：一个布尔标志，决定语音是慢速还是正常速度。这里设置为 False，意味着语音将以正常速度播放。
+5. 音频文件被保存到磁盘，文件名为`reply.mp3`。
+6. 使用`AudioSegment.from_mp3()`方法将`reply.mp3`文件加载到`AudioSegment`对象中。
+7. 使用`pydub.playback`模块中的`play()`方法将音频文件回放给用户。
+8. 使用`os.remove()`方法删除`reply.mp3`文件。
 
 ## 主函数
 
@@ -6021,32 +6108,51 @@ def reply(result_queue):
 
 ```python
 # read from arguments
+
 @click.command()
+
 @click.option("--model", default="base", help="Model to use", type=click.Choice(["tiny", "base", "small", "medium", "large"]))
+
 @click.option("--english", default=False, help="Whether to use English model", is_flag=True, type=bool)
+
 @click.option("--energy", default=300, help="Energy level for mic to detect", type=int)
+
 @click.option("--pause", default=0.8, help="Pause time before entry ends", type=float)
+
 @click.option("--dynamic_energy", default=False, is_flag=True, help="Flag to enable dynamic energy", type=bool)
+
 @click.option("--wake_word", default="hey computer", help="Wake word to listen for", type=str)
+
 @click.option("--verbose", default=False, help="Whether to print verbose output", is_flag=True, type=bool)
+
 def main(model, english, energy, pause, dynamic_energy, wake_word, verbose):
+
     # there are no english models for large
+
     if model != "large" and english:
+
         model = model + ".en"
+
     audio_model = whisper.load_model(model)
+
     audio_queue = queue.Queue()
+
     result_queue = queue.Queue()
+
     threading.Thread(target=record_audio, args=(audio_queue, energy, pause, dynamic_energy,)).start()
+
     threading.Thread(target=transcribe_forever, args=(audio_queue, result_queue, audio_model, english, wake_word, verbose,)).start()
+
     threading.Thread(target=reply, args=(result_queue,)).start()
 
     while True:
+
         print(result_queue.get())
 ```
 
-主函数使用 click 库定义了一个 CLI 函数，该函数接受多个选项（如 model、english、energy、wake_word 等）作为命令行参数。
+主函数使用 click 库定义了一个 CLI 函数，该函数接受多个选项（如`model`、`english`、`energy`、`wake_word`等）作为命令行参数。
 
-然后，它使用指定的选项加载一个合适的语音识别模型，创建一个队列来保存音频数据，并启动三个线程来并发运行 record_audio、transcribe_forever 和 reply 函数。最后，它无限期地将从 result_queue 获取的响应文本打印到控制台。
+然后，它使用指定的选项加载一个合适的语音识别模型，创建一个队列来保存音频数据，并启动三个线程来并发运行`record_audio`、`transcribe_forever`和`reply`函数。最后，它无限期地将从`result_queue`获取的响应文本打印到控制台。
 
 ## 整合所有内容
 
@@ -6054,90 +6160,157 @@ def main(model, english, energy, pause, dynamic_energy, wake_word, verbose):
 
 ```python
 from pydub import AudioSegment
+
 from pydub.playback import play
+
 import speech_recognition as sr
+
 import whisper
+
 import queue
+
 import os
+
 import threading
+
 import torch
+
 import numpy as np
+
 import re
+
 from gtts import gTTS
+
 import openai
+
 import click
 
 def init_api():
+
     with open(".env") as env:
+
         for line in env:
+
             key, value = line.strip().split("=")
+
             os.environ[key] = value
 
     openai.api_key = os.environ.get("API_KEY")
+
     openai.organization = os.environ.get("ORG_ID")
 
 # read from arguments
+
 @click.command()
+
 @click.option("--model", default="base", help="Model to use", type=click.Choice(["tiny", "base", "small", "medium", "large"]))
+
 @click.option("--english", default=False, help="Whether to use English model", is_flag=True, type=bool)
+
 @click.option("--energy", default=300, help="Energy level for mic to detect", type=int)
+
 @click.option("--pause", default=0.8, help="Pause time before entry ends", type=float)
+
 @click.option("--dynamic_energy", default=False, is_flag=True, help="Flag to enable dynamic energy", type=bool)
+
 @click.option("--wake_word", default="hey computer", help="Wake word to listen for", type=str)
+
 @click.option("--verbose", default=False, help="Whether to print verbose output", is_flag=True, type=bool)
+
 def main(model, english, energy, pause, dynamic_energy, wake_word, verbose):
+
     # there are no english models for large
+
     if model != "large" and english:
+
         model = model + ".en"
+
     audio_model = whisper.load_model(model)
+
     audio_queue = queue.Queue()
+
     result_queue = queue.Queue()
+
     threading.Thread(target=record_audio, args=(audio_queue, energy, pause, dynamic_energy,)).start()
+
     threading.Thread(target=transcribe_forever, args=(audio_queue, result_queue, audio_model, english, wake_word, verbose,)).start()
+
     threading.Thread(target=reply, args=(result_queue,)).start()
 
     while True:
+
         print(result_queue.get())
 
 # record audio
+
 def record_audio(audio_queue, energy, pause, dynamic_energy):
+
     # load the speech recognizer and set the initial energy threshold and pause threshold
+
     r = sr.Recognizer()
+
     r.energy_threshold = energy
+
     r.pause_threshold = pause
+
     r.dynamic_energy_threshold = dynamic_energy
 
     with sr.Microphone(sample_rate=16000) as source:
+
         print("Listening...")
+
         i = 0
+
         while True:
+
             #get and save audio to wav file
+
             audio = r.listen(source)
+
             # Whisper expects a torch tensor of floats.
+
             # https://github.com/openai/whisper/blob/9f70a352f9f8630ab3aa0d06af5cb9532bd8c21d/whisper/audio.py#L49
+
             # https://github.com/openai/whisper/blob/9f70a352f9f8630ab3aa0d06af5cb9532bd8c21d/whisper/audio.py#L112
+
             torch_audio = torch.from_numpy(np.frombuffer(audio.get_raw_data(), np.int16).flatten().astype(np.float32) / 32768.0)
+
             audio_data = torch_audio
+
             audio_queue.put_nowait(audio_data)
+
             i += 1
 
 # Transcribe audio
+
 def transcribe_forever(audio_queue, result_queue, audio_model, english, wake_word, verbose):
+
     while True:
+
         audio_data = audio_queue.get()
+
         if english:
+
             result = audio_model.transcribe(audio_data, language='english')
+
         else:
+
             result = audio_model.transcribe(audio_data)
 
         predicted_text = result["text"]
 
         if predicted_text.strip().lower().startswith(wake_word.strip().lower()):
+
             pattern = re.compile(re.escape(wake_word), re.IGNORECASE)
+
             predicted_text = pattern.sub("", predicted_text).strip()
+
             punc = '''!()-[]{};:'"\,<>./?@#$%^&*_~'''
+
             predicted_text.translate({ord(i): None for i in punc})
+
             if verbose:
+
                 print("You said the wake word.. Processing {}...".format(predicted_text))
 ```
 
@@ -6147,33 +6320,61 @@ def transcribe_forever(audio_queue, result_queue, audio_model, english, wake_wor
 
 ```python
 # Reply to the user
+
 def reply(result_queue, verbose):
+
     while True:
+
         question = result_queue.get()
+
         # We use the following format for the prompt: "Q: <question>?\nA:"
+
         prompt = "Q: {}?\nA:".format(question)
+
         data = openai.Completion.create(
+
             model="text-davinci-002",
+
             prompt=prompt,
+
             temperature=0.5,
+
             max_tokens=100,
+
             n = 1,
+
             stop=["\n"]
+
         )
+
         # We catch the exception in case there is no answer
+
         try:
+
             answer = data["choices"][0]["text"]
+
             mp3_obj = gTTS(text=answer, lang="en", slow=False)
+
         except Exception as e:
+
             choices = ["I'm sorry, I don't know the answer to that", "I'm not sure I understand", "I'm not sure I can answer that", "Please repeat the question in a different way"]
+
             mp3_obj = gTTS(text=choices[np.random.randint(0, len(choices))], lang="en", slow=False)
+
             if verbose:
+
                 print(e)
+
         # In both cases, we play the audio
+
         mp3_obj.save("reply.mp3")
+
         reply_audio = AudioSegment.from_mp3("reply.mp3")
+
         play(reply_audio)
 ```
+
+
 
 在这个原型基础上，你可以进行许多更新和添加。例如，你可以构建一个系统，为用户的语音输入创建嵌入向量，然后基于此，程序决定是连接到 OpenAI 的 API，还是连接到其他 API，比如你的 Google 日历、Zapier 或 Twitter。
 
@@ -6229,11 +6430,11 @@ Windows 用户可以使用 [cURL](https://curl.se/)。
 device = "cuda" if torch.cuda.is_available() else "cpu"
 ```
 
-如果 GPU 可用，设备变量将被设置为“cuda”，这意味着模型将在 GPU 上运行。如果没有 GPU 可用，设备变量将被设置为“cpu”，这意味着模型将在 CPU 上运行。
+如果 GPU 可用，`device`变量将被设置为“cuda”，这意味着模型将在 GPU 上运行。如果没有 GPU 可用，`device`变量将被设置为“cpu”，这意味着模型将在 CPU 上运行。
 
 CUDA 是一个工具包，允许开发者通过使用 GPU 进行并行处理来加速计算密集型过程。通过将计算工作负载卸载到 GPU，你可以减少执行这些任务所需的时间。CPU 和 GPU 协同工作以优化系统的处理能力。CUDA 由 NVIDIA⁵⁴ 创建。
 
-接下来，让我们使用 `clip.load` 函数加载模型。该函数接受两个参数：
+接下来，让我们使用`clip.load`函数加载模型。该函数接受两个参数：
 
 - 要加载的模型名称，
 - 运行模型的设备。
@@ -6260,7 +6461,7 @@ with torch.no_grad():
 
 **preprocess** 函数对输入图像应用一组标准图像变换（调整大小、归一化等），以准备将其输入 CLIP 模型。
 
-经过预处理的图像被转换为 PyTorch 张量，沿第一维进行 unsqueeze 操作以创建批处理维度，并移动到 **device** 变量中指定的设备（CPU 或 GPU）。
+经过预处理的图像被转换为 PyTorch 张量，沿第一维进行 `unsqueeze` 操作以创建批处理维度，并移动到 **device** 变量中指定的设备（CPU 或 GPU）。
 
 为了将图像输入 CLIP 模型，我们需要将其转换为张量。**preprocess** 函数返回的张量已经是适合输入模型的正确格式，但它一次只处理一张图像。模型期望一批图像作为输入，即使批大小仅为 1。要创建大小为 1 的批处理，我们需要沿第一轴（也称为批处理轴）为张量添加一个额外的维度。这就是 **unsqueeze(0)** 方法的作用：它在索引 0 处为张量添加一个新维度。
 
@@ -6371,6 +6572,7 @@ CLIP Interrogator是一个提示工程工具，它结合了OpenAI的CLIP和Sales
 ```python
 from PIL import Image
 from clip_interrogator import Config, Interrogator
+
 image = Image.open(image_path).convert('RGB')
 ci = Interrogator(Config(clip_model_name="ViT-L-14/openai"))
 print(ci.interrogate(image))
@@ -6386,7 +6588,12 @@ pip3 install torch torchvision --extra-index-url https://download.pytorch.org/wh
 pip install clip-interrogator==0.5.4
 ```
 
+
+
+# BLIP
+
 BLIP是一个用于预训练模型以理解和生成图像和语言的框架。它在许多涉及视觉和语言的任务上取得了最先进的结果。
+
 根据Salesforce的说法，BLIP在七项视觉-语言任务上实现了最先进的性能，包括：
 
 - 图像-文本检索
@@ -6395,15 +6602,13 @@ BLIP是一个用于预训练模型以理解和生成图像和语言的框架。�
 - 视觉推理
 - 视觉对话
 - 零样本文本-视频检索
-- 零样本视频问答。
+- 零样本视频问答
 
 ## 使用DALL-E生成图像
 
 ### 简介
 
-使用深度学习技术，GPT模型可以根据提示或现有图像创建图像。
-输入图像使用一组指令（算法）进行修改以创建新图像。该模型可以创建许多不同类型的图像，从简单到复杂，具体取决于它被赋予的工作内容。
-一个强大的功能是，它可以查看自己创建的图像，并在使图像更详细和准确方面变得更好。换句话说，它可以从自己的图像中学习，并随着时间的推移变得更好。
+使用深度学习技术，GPT模型可以根据提示或现有图像创建图像。输入图像使用一组指令（算法）进行修改以创建新图像。该模型可以创建许多不同类型的图像，从简单到复杂，具体取决于它被赋予的工作内容。一个强大的功能是，它可以查看自己创建的图像，并在使图像更详细和准确方面变得更好。换句话说，它可以从自己的图像中学习，并随着时间的推移变得更好。
 
 ![深蓝色背景上水族馆里一只可爱的热带鱼的3D渲染，数字艺术](img/e4f6c4fd9a2d288597e32674665b986a_198_0.png)
 
@@ -6443,7 +6648,6 @@ kwargs = {
 }
 
 im = openai.Image.create(**kwargs)
-
 print(im)
 ```
 
@@ -6452,10 +6656,9 @@ print(im)
 - 认证
 - 使用参数列表调用API端点。
 
-在本例中，我们将参数放在了`kwargs`字典中，但这没有任何影响。
-执行上述代码后，你将获得类似以下的输出：
+在本例中，我们将参数放在了`kwargs`字典中，但这没有任何影响。执行上述代码后，你将获得类似以下的输出：
 
-```
+```json
 {
   "created": 1675354429,
   "data": [
@@ -6496,7 +6699,6 @@ kwargs = {
 }
 
 im = openai.Image.create(**kwargs)
-
 print(im)
 ```
 
@@ -6515,8 +6717,7 @@ for i in range(n):
 - 512x512像素
 - 1024x1024像素
 
-显然，尺寸越小，生成速度越快。
-为了生成特定尺寸的图片，你需要向API传递`size`参数：
+显然，尺寸越小，生成速度越快。为了生成特定尺寸的图片，你需要向API传递`size`参数：
 
 ```python
 import os
@@ -6544,7 +6745,6 @@ kwargs = {
 }
 
 im = openai.Image.create(**kwargs)
-
 for i in range(n):
     print(im.data[i].url)
 ```
@@ -6570,9 +6770,7 @@ prompt = "beautiful landscape"
 prompt = "beautiful landscape by Van Gogh"
 ```
 
-显然，后者看起来更像一幅梵高的画作。
-生成的图像可能是一幅梵高的画作、一幅卡通风格的图像或一件抽象艺术品。
-注意，你可以简单地使用逗号分隔的关键词：
+显然，后者看起来更像一幅梵高的画作。生成的图像可能是一幅梵高的画作、一幅卡通风格的图像或一件抽象艺术品。注意，你可以简单地使用逗号分隔的关键词：
 
 ```python
 prompt = "beautiful landscape, Van Gogh"
@@ -6590,8 +6788,7 @@ prompt = "beautiful landscape by Agnes Lawrence Pelton"
 prompt = "A teenager by Masashi Kishimoto"
 ```
 
-这样，你就可以自定义生成图像的风格以满足你的需求。
-也可以使用与你想要的风格相关的其他关键词，不一定是艺术家：
+这样，你就可以自定义生成图像的风格以满足你的需求。也可以使用与你想要的风格相关的其他关键词，不一定是艺术家：
 
 ```python
 prompt = "A teenager. Naruto manga style"
@@ -6793,15 +6990,15 @@ prompt = "beautiful landscape with a feeling of fear"
 
 ## 使用 DALL-E 生成图像
 
-1.  明亮
-2.  平和
-3.  宁静
-4.  安详
-5.  恬静
-6.  舒缓
-7.  放松
-8.  平静
-9.  慰藉
+1. 明亮
+2. 平和
+3. 宁静
+4. 安详
+5. 恬静
+6. 舒缓
+7. 放松
+8. 平静
+9. 慰藉
 10. 舒适
 11. 恬静
 12. 安静
@@ -6880,15 +7077,15 @@ prompt = "beautiful landscape with a feeling of fear"
 
 你可以模仿具有显著艺术风格的电影风格/氛围，例如：
 
-1.  电影《黑暗中的舞者》风格
-2.  电影《哈尔的移动城堡》风格
-3.  电影《鬼妈妈》风格
-4.  电影《汉娜》风格
-5.  电影《盗梦空间》风格
-6.  电影《雷神》风格
-7.  电影《狮子王》风格
-8.  电影《罗斯玛丽的婴儿》风格
-9.  电影《十一罗汉》风格
+1. 电影《黑暗中的舞者》风格
+2. 电影《哈尔的移动城堡》风格
+3. 电影《鬼妈妈》风格
+4. 电影《汉娜》风格
+5. 电影《盗梦空间》风格
+6. 电影《雷神》风格
+7. 电影《狮子王》风格
+8. 电影《罗斯玛丽的婴儿》风格
+9. 电影《十一罗汉》风格
 10. 电影《赏心悦目》风格
 11. 电影《伊芙的海湾》风格
 12. 电影《汤米》风格
@@ -6908,21 +7105,21 @@ prompt = "beautiful landscape with a feeling of fear"
 
 你也可以为生成的图像指定颜色。例如，如果你想要红色的天空，你可以在提示词中添加关键词“红色”：
 
-```
+```python
 prompt = "beautiful landscape with a red sky"
 ```
 
 你当然也可以使用其他颜色：
 
-1.  蓝色
-2.  红色
-3.  绿色
-4.  黄色
-5.  紫色
-6.  粉色
-7.  橙色
-8.  黑色
-9.  白色
+1. 蓝色
+2. 红色
+3. 绿色
+4. 黄色
+5. 紫色
+6. 粉色
+7. 橙色
+8. 黑色
+9. 白色
 10. 灰色
 11. 红色和绿色
 12. 黄色和紫色
@@ -6967,7 +7164,7 @@ prompt = "beautiful landscape with a red sky"
 
 你也可以使用诸如：“6位色”、“8位色”、“黑白”和“像素化颜色”等提示词。
 
-```
+```python
 prompt = "beautiful landscape with 6-bit color"
 ```
 
@@ -6975,7 +7172,7 @@ prompt = "beautiful landscape with 6-bit color"
 
 其他可以尝试的是不同的分辨率：
 
-```
+```text
 2位色
 4位色
 8位色
@@ -6992,15 +7189,23 @@ HDR
 
 你可以自定义场景的视角。例如，如果你想要风景的俯视图：
 
-```
+```python
 prompt = "beautiful landscape from above"
 ```
+
+
+
+# 视角与镜头类型
+
+## 第一人称视角
 
 或者风景的第一人称视角：
 
 ```
 prompt = "beautiful landscape from a first person view"
 ```
+
+## 广角视图
 
 或者风景的广角视图：
 
@@ -7010,15 +7215,15 @@ prompt = "beautiful landscape with a wide-angle view"
 
 你可以尝试使用更多这些关键词：
 
-1.  极端特写
-2.  特写
-3.  中景
-4.  远景
-5.  极远景
-6.  高角度
-7.  俯视图
-8.  航拍视图
-9.  倾斜构图
+1. 极端特写
+2. 特写
+3. 中景
+4. 远景
+5. 极远景
+6. 高角度
+7. 俯视图
+8. 航拍视图
+9. 倾斜构图
 10. 荷兰角
 11. 过肩镜头
 12. 无人机视图
@@ -7041,7 +7246,7 @@ prompt = "beautiful landscape with a wide-angle view"
 
 ## 镜头类型
 
-你可以使用描述不同类型镜头或摄影技术的关键词。例如，你可以使用“knolling”来获得一个整洁有序的场景：
+你可以使用描述不同类型镜头或摄影技术的关键词。例如，你可以使用`knolling`来获得一个整洁有序的场景：
 
 ```
 prompt = "beautiful landscape knolling"
@@ -7081,15 +7286,15 @@ prompt = "beautiful landscape from satellite imagery"
 
 这些是其他你可以尝试的关键词：
 
-1.  高分辨率显微镜
-2.  显微镜
-3.  微距镜头
-4.  针孔镜头
-5.  knolling
-6.  第一人称视角
-7.  广角镜头
-8.  镜头畸变
-9.  超广角镜头
+1. 高分辨率显微镜
+2. 显微镜
+3. 微距镜头
+4. 针孔镜头
+5. `knolling`
+6. 第一人称视角
+7. 广角镜头
+8. 镜头畸变
+9. 超广角镜头
 10. 鱼眼镜头
 11. 长焦镜头
 12. 全景
@@ -7102,37 +7307,29 @@ prompt = "beautiful landscape from satellite imagery"
 
 ```
 光圈：f/5.6，快门速度：1/250秒，ISO：400，风景摄影，高质量数码单反相机
-
 光圈：f/8，快门速度：1/60秒，ISO：800，街头摄影，低光照条件
-
 光圈：f/11，快门速度：1/1000秒，ISO：1600，体育摄影，高速快门
-
 光圈：f/16，快门速度：2秒，ISO：100，夜景摄影，长曝光
-
 光圈：f/2.8，快门速度：1/500秒，ISO：1600，野生动物摄影，高灵敏度，高ISO
-
 光圈：f/4，快门速度：1/60秒，ISO：100，人像摄影，浅景深
-
 光圈：f/5.6，快门速度：1/60秒，ISO：100，微距摄影，特写镜头
-
 光圈：f/8，快门速度：1/15秒，ISO：100，艺术摄影，柯达金200胶片色彩，35毫米
-
 光圈：f/11，快门速度：4秒，ISO：200，建筑摄影，慢速快门，长曝光。
 ```
 
-## 灯光
+# 灯光
 
 你可以使用关键词来更好地控制光线，这是摄影和艺术中一个重要的方面。这些是一些示例：
 
-1.  暖光
-2.  侧光
-3.  高调照明
-4.  荧光灯照明
-5.  刺眼的闪光照明
-6.  低调照明
-7.  平光
-8.  均匀照明
-9.  环境光
+1. 暖光
+2. 侧光
+3. 高调照明
+4. 荧光灯照明
+5. 刺眼的闪光照明
+6. 低调照明
+7. 平光
+8. 均匀照明
+9. 环境光
 10. 彩色照明
 11. 柔光
 12. 硬光
@@ -7156,7 +7353,7 @@ prompt = "beautiful landscape from satellite imagery"
 30. 4800K光
 31. 6500K光
 
-## 胶片类型和滤镜
+# 胶片类型和滤镜
 
 你也可以指定你想要使用的胶片类型。例如，对于“蓝晒法”效果，你可以添加关键词：
 
@@ -7178,23 +7375,23 @@ prompt = "beautiful landscape with a tri-X 400TX look"
 
 尝试更多示例，如“曝光过度”、“棕褐色调”和“单色”。
 
-1.  柯达克罗姆
-2.  奥托克罗姆
-3.  Lomography
-4.  宝丽来
-5.  Instax
-6.  手机摄像头
-7.  闭路电视
-8.  一次性相机
-9.  银版照相法
+1. 柯达克罗姆
+2. 奥托克罗姆
+3. `Lomography`
+4. 宝丽来
+5. `Instax`
+6. 手机摄像头
+7. 闭路电视
+8. 一次性相机
+9. 银版照相法
 10. 暗箱
 11. 双重曝光
 12. 蓝晒法
 13. 黑白
 
-## 构建随机图像生成器
+# 构建随机图像生成器
 
-除了我们已经提到的，还有更多内容，但我们已经有足够的提示词，可以借助偶然性，使用Python构建一个随机图像生成器。
+除了我们已经提到的，还有更多内容，但我们已经有足够的提示词，可以借助偶然性，使用`Python`构建一个随机图像生成器。
 我们将创建多个列表，每个列表包含一组不同的提示词。程序可以从每个列表中随机选择一个提示词，并将其与用户提示词组合，形成一个完整的提示词。
 其工作原理如下：
 
@@ -7210,7 +7407,7 @@ list 4 = [keywords 41, keywords 42,...]
 user prompt = "lorem ipsum"
 ```
 
-使用DALL-E生成图像
+使用`DALL-E`生成图像
 
 ```
 # 生成一些随机提示词
@@ -7237,67 +7434,109 @@ def init_api():
         for line in env:
             key, value = line.strip().split("=")
             os.environ[key] = value
-
     openai.api_key = os.environ.get("API_KEY")
     openai.organization = os.environ.get("ORG_ID")
 
 init_api()
 
 artists = ["Mohammed Amin","Dorothea Lange","Yousuf Karsh ","Helmut Newton","Diane Arbus","Eric Lafforgue","Annie Leibovitz","Lee Jeffries","Steve McCurry","Dmitry Ageev","Rosie Matheson","Nancy Goldin","David Lachapelle","Peter Lindbergh","Robert Mapplethorpe","David Bailey","Terry Richardson","Martin Schoeller","Julia Margaret Cameron","George Hurrell","Ansel Adams","Dorothea Lange","Edward Weston","Elliott Erwitt","Henri Cartier-Bresson","Robert Capa","W. Eugene Smith","Garry Winogrand","Diane Arbus","Robert Frank","Walker Evans","Robert Mapplethorpe","Pablo Picasso","Vincent Van Gogh","Claude Monet","Edvard Munch","Salvador Dali","Edgar Degas","Paul Cezanne","Rene Magritte","Sonia Delaunay","Zeng Fanzhi","Vitto Ngai","Yoji Shinkawa","J.M.W. Turner","Gerald Brom","Jack Kirby","Pre-Raphaelite","Alphonse Mucha","Caspar David Friedrich","William Blake","William Morris","Albrecht Durer","Raphael Sanzio","Michelangelo Buonarroti","Leonardo Da Vinci","Rene Magritte",]
+
 art_styles = ["Art Nouveau", "Impressionism", "Abstract Expressionism", "Orphism", "Neoclassicism", "Cubism", "Fauvism", "Surrealism", "Expressionism", "Dadaism", "Pop Art", "Minimalism", "Postmodernism", "Futurism", "Art Deco", "Early Renaissance", "Religious Art", "Chinese Art", "Baroque", "Art Nouveau", "Impressionism", "Abstract Expressionism", "Orphism", "Neoclassicism", "Cubism", "Fauvism", "Surrealism", "Expressionism", "Dadaism", "Pop Art", "Minimalism", "Postmodernism", "Futurism", "Art Deco", "Early Renaissance", "Religious Art", "Chinese Art", "Baroque", "3D sculpture", "Comic book", "Sketch drawing", "Old photograph", "Modern photograph", "Portrait", "Risograph", "Oil painting", "Graffiti", "Watercolor", "Cyberpunk", "Synthwave", "Gouache", "Pencil drawing (detailed, hyper-detailed, very realistic)", "Pastel drawing", "Ink drawing", "Vector", "Pixel art", "Video game", "Anime", "Manga", "Cartoon", "Illustration", "Poster", "Typography", "Logo", "Branding", "Etching", "Woodcut", "Political cartoon", "Newspaper", "Coloring sheet", "Field journal line art", "Street art", "Airbrush", "Crayon", "Child's drawing", "Acrylic on canvas", "Pencil drawing (colored, detailed)", "Ukiyo-e", "Chinese watercolor", "Pastels", "Corporate Memphis design", "Collage (photo, magazine)", "Watercolor & pen", "Screen printing", "Low poly", "Layered paper", "Sticker illustration", "Storybook", "Blueprint", "Patent drawing", "Architectural drawing", "Botanical illustration", "Cutaway", "Mythological map", "Voynich manuscript", "IKEA manual", "Scientific diagram", "Instruction manual", "Voroni diagram", "Isometric 3D", "Fabric pattern", "Tattoo", "Scratch art", "Mandala", "Mosaic", "Black velvet (Edgar Leeteg)", "Character reference sheet", "Vintage Disney", "Pixar", "1970s grainy vintage illustration", "Studio Ghibli", "1980s cartoon", "1960s cartoon",]
+
 vibes = [ "light", "peaceful", "calm", "serene", "tranquil", "soothing", "relaxed", "placid", "comforting", "cosy", "tranquil", "quiet", "pastel", "delicate", "graceful", "subtle", "balmy", "mild", "ethereal", "elegant", "tender", "soft", "light", "muted", "bleak", "funereal", "somber", "melancholic", "mournful", "gloomy", "dismal", "sad", "pale", "washed-out", "desaturated", "grey", "subdued", "dull", "dreary", "depressing", "weary", "tired", "dark", "ominous", "threatening", "haunting", "forbidding", "gloomy", "stormy", "doom", "apocalyptic", "sinister", "shadowy", "ghostly", "unnerving", "harrowing", "dreadful", "frightful", "shocking", "terror", "hideous", "ghastly", "terrifying", "bright", "vibrant", "dynamic", "spirited", "vivid", "lively", "energetic", "colorful", "joyful", "romantic", "expressive", "bright", "rich", "kaleidoscopic", "psychedelic", "saturated", "ecstatic", "brash", "exciting", "passionate", "hot", "from Dancer in the Dark movie ", "from Howl's Moving Castle movie ", "from Coraline movie ", "from Hanna movie ", "from Inception movie ", "from Thor movie ", "from The Lion King movie ", "from Rosemary's Baby movie ", "from Ocean's Eleven movie ", "from Lovely to Look At movie ", "from Eve's Bayou movie ", "from Tommy movie ", "from Chocolat movie ", "from The Godfather movie ", "from Kill Bill movie ", "from The Lord of the Rings movie ", "from Legend movie ", "from The Abominable Dr. Phibes movie ", "from The Shining movie ", "from Pan's Labyrinth movie ", "from Blade Runner movie ", "from Lady in the Water movie ", "from The Wizard of Oz movie",]
-colors = ["Blue", "Red", "Green", "Yellow", "Purple", "Pink", "Orange", "Black", "White", "Gray", "Red and Green", "Yellow and Purple", "Orange and Blue", "Black and White", "Pink and Teal", "Brown and Lime", "Maroon and Violet", "Silver and Crimson", "Beige and Fuchsia", "Gold and Azure", "Cyan and Magenta", "Lime and Maroon and Violet", "Crimson and Silver and Gold", "Azure and Beige and Fuchsia", "Magenta and Cyan and Teal", "Pink and Teal and Lime", "Yellow and Purple and Maroon", "Orange and Blue and Violet", "Black and White and Silver", "Fade to Black", "Fade to White", "Fade to Gray", "Fade to Red", "Fade to Green", "Fade to Blue", "Fade to Yellow", "Fade to Purple", "Fade to Pink", "Fade to Orange", "Gradient of Red and Green", "Gradient of Yellow and Purple", "Gradient of Orange and Blue", "Gradient of Black and White", "Gradient of Pink and Teal", "Gradient of Brown and Lime", "Gradient of Maroon and Violet", "Gradient of Silver and Crimson", "Gradient of Beige and Fuchsia", "Gradient of Gold and Azure", "Gradient of Cyan and Magenta",]
-resolution = [ "2 bit colors", "4 bit colors", "8 bit colors", "16 bit colors", "24 bit colors", "4k resolution", "HDR", "8K resolution", "a million colors", "a billion colors",]
-angles = ["Extreme close-up","close-up","medium shot","long shot","extreme long shot","high angle","overhead view","aerial view","tilted frame","dutch angle","over-the-shoulder shot","drone view","panning shot","tracking shot","dolly shot","zoom shot","handheld shot","crane shot","low angle","reverse angle","point-of-view shot","split screen","freeze frame","flashback","flash forward","jump cut","fade in","fade out",]
-lens = ["high-resolution microscopy", "microscopy", "macro lens", "pinhole lens", "knolling", "first person view", "wide angle lens", "lens distortion", "ultra-wide angle lens", "fisheye lens", "telephoto lens", "panorama", "360 panorama", "tilt-shift lens", "telescope lens", "lens flare", "Aperture: f/5.6, Shutter Speed: 1/250s, ISO: 400, Landscape photography, high-quality DSLR", "Aperture: f/8, Shutter Speed: 1/60s, ISO: 800, Street photography, low light conditions", "Aperture: f/11, Shutter Speed: 1/1000s, ISO: 1600, Sports photography, fast shutter speed", "Aperture: f/16, Shutter Speed: 2s, ISO: 100, Night photography, long exposure", "Aperture: f/2.8, Shutter Speed: 1/500s, ISO: 1600, Wildlife photography, high sensitivity, high ISO", "Aperture: f/4, Shutter Speed: 1/60s, ISO: 100, Portrait photography, shallow depth of field", "Aperture: f/5.6, Shutter Speed: 1/60s, ISO: 100, Macro photography, close-up shots", "Aperture: f/8, Shutter Speed: 1/15s, ISO: 100, Fine art photography, Kodak Gold 200 film color, 35mm", "Aperture: f/11, Shutter Speed: 4s, ISO: 200, Architectural photography, slow shutter speed, long exposure.",]
-light = [ "Warm lighting", "Side lighting", "High-key lighting", "fluorescent lighting", "Harsh flash lighting", "Low-key lighting", "Flat lighting", "Even lighting", "Ambient lighting", "Colorful lighting", "Soft light", "Hard light", "Diffused light", "Direct light", "Indirect light", "Studio lighting", "Red and green lighting", "Flash photography", "Natural lighting", "Backlighting", "Edge lighting", "Cold", "Backlit", "Glow", "Neutral white", "High-contrast", "Lamp light", "Fireworks", "2700K light", "4800K light", "6500K light",]
-filter = ["Kodachrome", "Autochrome", "Lomography", "Polaroid", "Instax", "Cameraphone", "CCTV", "Disposable camera", "Daguerrotype", "Camera obscura", "Double exposure", "Cyanotype", "Black and white", "Tri-X 400TX", "Infrared photography", "Bleach bypass", "Contact sheet", "Colour splash", "Solarised", "Anaglyph", "Instagram Clarendon filter", "Instagram Juno filter", "Instagram Ludwig filter", "Instagram Lark filter", "Instagram Gingham filter", "Instagram Lo-fi filter", "Instagram X-Pro II filter", "Instagram Aden filter", "Instagram Perpetua filter", "Instagram Reyes filter", "Instagram Slumber filter"]
+```
+
+
+
+`colors = ["Blue", "Red", "Green", "Yellow", "Purple", "Pink", "Orange", "Black", "White", "Gray", "Red and Green", "Yellow and Purple", "Orange and Blue", "Black and White", "Pink and Teal", "Brown and Lime", "Maroon and Violet", "Silver and Crimson", "Beige and Fuchsia", "Gold and Azure", "Cyan and Magenta", "Lime and Maroon and Violet", "Crimson and Silver and Gold", "Azure and Beige and Fuchsia", "Magenta and Cyan and Teal", "Pink and Teal and Lime", "Yellow and Purple and Maroon", "Orange and Blue and Violet", "Black and White and Silver", "Fade to Black", "Fade to White", "Fade to Gray", "Fade to Red", "Fade to Green", "Fade to Blue", "Fade to Yellow", "Fade to Purple", "Fade to Pink", "Fade to Orange", "Gradient of Red and Green", "Gradient of Yellow and Purple", "Gradient of Orange and Blue", "Gradient of Black and White", "Gradient of Pink and Teal", "Gradient of Brown and Lime", "Gradient of Maroon and Violet", "Gradient of Silver and Crimson", "Gradient of Beige and Fuchsia", "Gradient of Gold and Azure", "Gradient of Cyan and Magenta",]`
+
+`resolution = [ "2 bit colors", "4 bit colors", "8 bit colors", "16 bit colors", "24 bit colors", "4k resolution", "HDR", "8K resolution", "a million colors", "a billion colors",]`
+
+`angles = ["Extreme close-up","close-up","medium shot","long shot","extreme long shot","high angle","overhead view","aerial view","tilted frame","dutch angle","over-the-shoulder shot","drone view","panning shot","tracking shot","dolly shot","zoom shot","handheld shot","crane shot","low angle","reverse angle","point-of-view shot","split screen","freeze frame","flashback","flash forward","jump cut","fade in","fade out",]`
+
+`lens = ["high-resolution microscopy", "microscopy", "macro lens", "pinhole lens", "knolling", "first person view", "wide angle lens", "lens distortion", "ultra-wide angle lens", "fisheye lens", "telephoto lens", "panorama", "360 panorama", "tilt-shift lens", "telescope lens", "lens flare", "Aperture: f/5.6, Shutter Speed: 1/250s, ISO: 400, Landscape photography, high-quality DSLR", "Aperture: f/8, Shutter Speed: 1/60s, ISO: 800, Street photography, low light conditions", "Aperture: f/11, Shutter Speed: 1/1000s, ISO: 1600, Sports photography, fast shutter speed", "Aperture: f/16, Shutter Speed: 2s, ISO: 100, Night photography, long exposure", "Aperture: f/2.8, Shutter Speed: 1/500s, ISO: 1600, Wildlife photography, high sensitivity, high ISO", "Aperture: f/4, Shutter Speed: 1/60s, ISO: 100, Portrait photography, shallow depth of field", "Aperture: f/5.6, Shutter Speed: 1/60s, ISO: 100, Macro photography, close-up shots", "Aperture: f/8, Shutter Speed: 1/15s, ISO: 100, Fine art photography, Kodak Gold 200 film color, 35mm", "Aperture: f/11, Shutter Speed: 4s, ISO: 200, Architectural photography, slow shutter speed, long exposure.",]`
+
+`light = [ "Warm lighting", "Side lighting", "High-key lighting", "fluorescent lighting", "Harsh flash lighting", "Low-key lighting", "Flat lighting", "Even lighting", "Ambient lighting", "Colorful lighting", "Soft light", "Hard light", "Diffused light", "Direct light", "Indirect light", "Studio lighting", "Red and green lighting", "Flash photography", "Natural lighting", "Backlighting", "Edge lighting", "Cold", "Backlit", "Glow", "Neutral white", "High-contrast", "Lamp light", "Fireworks", "2700K light", "4800K light", "6500K light",]`
+
+`filter = ["Kodachrome", "Autochrome", "Lomography", "Polaroid", "Instax", "Cameraphone", "CCTV", "Disposable camera", "Daguerrotype", "Camera obscura", "Double exposure", "Cyanotype", "Black and white", "Tri-X 400TX", "Infrared photography", "Bleach bypass", "Contact sheet", "Colour splash", "Solarised", "Anaglyph", "Instagram Clarendon filter", "Instagram Juno filter", "Instagram Ludwig filter", "Instagram Lark filter", "Instagram Gingham filter", "Instagram Lo-fi filter", "Instagram X-Pro II filter", "Instagram Aden filter", "Instagram Perpetua filter", "Instagram Reyes filter", "Instagram Slumber filter"]`
 
 “Instagram Juno 滤镜”、“Instagram Ludwig 滤镜”、“Instagram Lark 滤镜”、“Instagram Gingham 滤镜”、“Instagram Lo-fi 滤镜”、“Instagram X-Pro II 滤镜”、“Instagram Aden 滤镜”、“Instagram Perpetua 滤镜”、“Instagram Reyes 滤镜”、“Instagram Slumber 滤镜” ]
 
-lists = [
-    colors,
-    resolution,
-    angles,
-    lens,
-    light,
-    filter
-]
+`lists = [`
 
-user_prompts = [
-    "Happy Darth Vader smiling and waving at tourists in a museum of Star Wars memorabilia.",
-    "Darth Vader rapping with 2Pac.",
-    "Darth Vader playing the piano.",
-    "Darth Vader playing the guitar.",
-    "Darth Vader eating sushi.",
-    "Darth Vader drinking a glass of milk.",
-]
+    `colors,`
 
-n = 5
+    `resolution,`
 
+    `angles,`
+
+    `lens,`
+
+    `light,`
+
+    `filter`
+
+`]`
+
+`user_prompts = [`
+
+    `"Happy Darth Vader smiling and waving at tourists in a museum of Star Wars memorabilia.",`
+
+    `"Darth Vader rapping with 2Pac.",`
+
+    `"Darth Vader playing the piano.",`
+
+    `"Darth Vader playing the guitar.",`
+
+    `"Darth Vader eating sushi.",`
+
+    `"Darth Vader drinking a glass of milk.",`
+
+`]`
+
+`n = 5`
+
+```
 for user_prompt in user_prompts:
+
     print("Generating images for prompt: " + user_prompt)
+
     for i in range(n):
+
         customizations = ""
+
         for j in range(len(lists)):
+
             list = lists[j]
+
             choose_or_not = random.randint(0, 1)
+
             if choose_or_not == 1:
+
                 customizations += random.choice(list) + ", "
+```
 
+`kwargs = {`
 
+    `"prompt": user_prompt + ", " + customizations,`
 
-kwargs = {
-    "prompt": user_prompt + ", " + customizations,
-    "n": n,
-}
+    `"n": n,`
 
+`}`
+
+```
 print("Generating image number: " + str(i+1) + ". Using prompt: " + user_prompt + ", " + customizations)
+
 im = openai.Image.create(**kwargs)
+
 print(im.data[i].url)
+
 print("\n")
+
 time.sleep(1)
+
 print("Finished generating images for prompt: " + user_prompt)
+```
 
 这是一个生成图像的示例：
 
@@ -7306,8 +7545,11 @@ print("Finished generating images for prompt: " + user_prompt)
 ## 使用 DALL-E 编辑图像
 
 使用 GPT DALL-E，可以编辑图像。
+
 图像编辑端点允许你通过上传蒙版来修改和扩展图像。
+
 蒙版的透明部分精确指定了图像应被编辑的位置。用户应提供一个包含描述的提示，以完成缺失部分，包括被删除的部分。
+
 OpenAI 文档提供的示例不言自明。
 
 ![](img/e4f6c4fd9a2d288597e32674665b986a_223_0.png)
@@ -7315,13 +7557,17 @@ OpenAI 文档提供的示例不言自明。
 ## 图像编辑示例
 
 让我们尝试一个示例。
+
 在此之前，有一些要求，我们需要两张图像：
 
 - 原始图像
+
 - 蒙版
 
 两张图像都应为 PNG 格式，并且尺寸相同。OpenAI 对图像大小有 4MB 的限制。
+
 图像也应为正方形。
+
 我们将要使用的图像是以下这张：
 
 ![](img/e4f6c4fd9a2d288597e32674665b986a_224_0.png)
@@ -7371,17 +7617,23 @@ print(image_url)
 
 让我们逐行查看代码的功能：
 
-- 代码打开位于 `../resources/` 目录下的两个图像文件，文件名为 **without_mask.png** 和 **mask.png**。在 **open** 函数中使用模式 "rb" 以二进制模式打开文件，这是读取图像文件所必需的。
-- **prompt** 变量被赋予一个字符串值，描述图像的内容。
-- **n** 变量被赋予整数值 **1**，表示要生成的图像数量。
-- **size** 变量被赋予字符串值 "**1024x1024**"，指定生成图像的尺寸。
-- 创建一个字典 **kwargs**，将键 "image"、"mask"、"prompt"、"n" 和 "size" 映射到存储在变量 image、mask、prompt、n 和 size 中的相应值。此字典将用作调用 openai.Image.create_edit 函数时的关键字参数。
-- 然后使用 **kwargs** 字典中提供的参数调用 openai.Image.create_edit 函数。函数的响应存储在 **response** 变量中。
-- 最后，从 **response** 字典中提取生成图像的 URL 并存储在 **image_url** 变量中。
+- 代码打开位于 `../resources/` 目录下的两个图像文件，文件名为 `without_mask.png` 和 `mask.png`。在 `open` 函数中使用模式 `"rb"` 以二进制模式打开文件，这是读取图像文件所必需的。
+
+- `prompt` 变量被赋予一个字符串值，描述图像的内容。
+
+- `n` 变量被赋予整数值 `1`，表示要生成的图像数量。
+
+- `size` 变量被赋予字符串值 `"1024x1024"`，指定生成图像的尺寸。
+
+- 创建一个字典 `kwargs`，将键 `"image"`、`"mask"`、`"prompt"`、`"n"` 和 `"size"` 映射到存储在变量 `image`、`mask`、`prompt`、`n` 和 `size` 中的相应值。此字典将用作调用 `openai.Image.create_edit` 函数时的关键字参数。
+
+- 然后使用 `kwargs` 字典中提供的参数调用 `openai.Image.create_edit` 函数。函数的响应存储在 `response` 变量中。
+
+- 最后，从 `response` 字典中提取生成图像的 URL 并存储在 `image_url` 变量中。
 
 这就是我们需要做的全部。
 
-API 返回一个 URL，但是，我们可以通过更改 response_format 来获取 Base64 编码格式：
+API 返回一个 URL，但是，我们可以通过更改 `response_format` 来获取 Base64 编码格式：
 
 ```python
 kwargs = {
@@ -7400,13 +7652,15 @@ OpenAI 使你能够生成同一图像的多个版本。你可以从另一张图�
 
 ## 如何创建给定图像的变体。
 
-过程简单直接。我们将使用 Image 模块调用模型，并从变体端点请求新图像。
+过程简单直接。我们将使用 `Image` 模块调用模型，并从变体端点请求新图像。
 
 我们将从以下图像开始：
 
 ![](img/e4f6c4fd9a2d288597e32674665b986a_229_0.png)
 
 以下是其工作原理：
+
+
 
 ```python
 import os
@@ -7437,11 +7691,11 @@ response = openai.Image.create_variation(**kwargs)
 url = response
 ```
 
-- 原始图像位于 "../resources/original_image.png"，并以二进制模式打开：`open("../resources/original_image.png", "rb")`
-- 变量 n 设置为 3，这意味着 API 将生成 3 个图像变体。
-- 变量 size 设置为 "1024x1024"，指定输出图像的尺寸。
-- 参数以键值对的形式存储在字典 kwargs 中，然后使用 **kwargs 语法作为关键字参数传递给 openai.Image.create_variation() 方法（正如我们在前面的示例中看到的，这允许方法接收单独的关键字参数，而不是单个字典）。
-- API 的响应存储在变量 response 中，生成图像的 URL 存储在变量 url 中，该变量被设置为等于 response。
+- 原始图像位于`"../resources/original_image.png"`，并以二进制模式打开：`open("../resources/original_image.png", "rb")`
+- 变量`n`设置为`3`，这意味着 API 将生成 3 个图像变体。
+- 变量`size`设置为`"1024x1024"`，指定输出图像的尺寸。
+- 参数以键值对的形式存储在字典`kwargs`中，然后使用`**kwargs`语法作为关键字参数传递给`openai.Image.create_variation()`方法（正如我们在前面的示例中看到的，这允许方法接收单独的关键字参数，而不是单个字典）。
+- API 的响应存储在变量`response`中，生成图像的 URL 存储在变量`url`中，该变量被设置为等于`response`。
 
 输出应类似于以下内容：
 
@@ -7478,10 +7732,12 @@ kwargs = {
 response = openai.Image.create_variation(**kwargs)
 ```
 
-12 urls = response["data"]
+```python
+urls = response["data"]
 
 for i in range(n):
     print(urls[i]['url'])
+```
 
 这是一个生成图像的示例：
 
@@ -7508,4 +7764,5 @@ for i in range(n):
 你还可以在 [我们所有过去和未来的指南](https://learn.faun.dev)⁶¹ 上享受20%的折扣，只需发送电子邮件至 community@faun.dev，我会向你发送一个优惠券代码。
 
 ⁶⁰http://www.faun.dev/join
+
 ⁶¹https://learn.faun.dev

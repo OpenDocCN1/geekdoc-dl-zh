@@ -1,3 +1,4 @@
+
 # 如何用 TextHero 快速预处理和可视化文本数据
 
 > 原文：<https://pub.towardsai.net/how-to-quickly-preprocess-and-visualize-text-data-with-texthero-c86957452824?source=collection_archive---------1----------------------->
@@ -14,7 +15,7 @@
 
 我们将把本文中将要学习的技术应用于 Kaggle 的`Spooky Author Identification`数据集。你可以在这里找到数据集[。文章末尾给出了完整的代码。](https://www.kaggle.com/c/spooky-author-identification/data)
 
-> 注意:TextHero 仍处于测试阶段。该图书馆可能会发生重大变化。因此，下面的一些代码片段或功能可能会发生变化。
+> 注意：TextHero 仍处于测试阶段。该图书馆可能会发生重大变化。因此，下面的一些代码片段或功能可能会发生变化。
 
 # 装置
 
@@ -31,15 +32,15 @@ from texthero import preprocessing
 df[‘clean_text’] = preprocessing.clean(df[‘text’])
 ```
 
-1.  菲尔娜
-2.  小写字母
-3.  移除数字()
-4.  删除标点符号()
-5.  移除 _ 音调符号()
-6.  remove _ 停用字词()
-7.  remove _ white 空格()
+1. 菲尔娜
+2. 小写字母
+3. 移除数字()
+4. 删除标点符号()
+5. 移除 _ 音调符号()
+6. remove _ 停用字词()
+7. remove _ white 空格()
 
-我们可以通过下面的代码来确认使用的默认管道:
+我们可以通过下面的代码来确认使用的默认管道：
 
 ![](img/14d056ed5b7e97d46a876624e1308e57.png)
 
@@ -78,7 +79,7 @@ s = pd.Series(“Narendra Damodardas Modi is an Indian politician serving as the
 
 # 表现
 
-此功能用于将文本数据映射到`vectors` (词频，TF-IDF)，映射到`clustering` (kmeans，dbscan，meanshift)，还映射到`dimensionality reduction` (PCA，t-SNE，NMF)。
+此功能用于将文本数据映射到`vectors`（词频，TF-IDF），映射到`clustering`（kmeans，dbscan，meanshift），还映射到`dimensionality reduction`（PCA，t-SNE，NMF）。
 
 让我们看一个例子，在幽灵作者识别数据集上有`TF-TDF`和`PCA`。
 

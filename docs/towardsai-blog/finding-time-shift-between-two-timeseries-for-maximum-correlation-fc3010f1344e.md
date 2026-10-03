@@ -1,3 +1,4 @@
+
 # 寻找两个时间序列之间的时移以获得最大相关性
 
 > 原文：<https://pub.towardsai.net/finding-time-shift-between-two-timeseries-for-maximum-correlation-fc3010f1344e?source=collection_archive---------3----------------------->
@@ -68,7 +69,7 @@ def time_shift(df1, df2, time_col1 = 'Time', time_col2='Time', msg_col1 = 'Messa
 
 我已经将上述功能包含在一个 python 包`strym`中，我正在积极开发这个包，用于分析车辆的传感器数据，以方便使用。
 
-如果数据帧至少有两列，列名分别为**时间**和**消息**，Strym 会将任何 pandas 数据帧识别为时间序列数据。
+如果数据帧至少有两列，列名分别为**时间**和**消息**，`Strym`会将任何 pandas 数据帧识别为时间序列数据。
 
 我们可以使用 pip 安装`strym`
 

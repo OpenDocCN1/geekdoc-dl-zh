@@ -1,9 +1,8 @@
-# 08.1 数据集加载器
 
 # 08.1 数据集加载器
 
 ```
- # References
+# References
 # https://github.com/yunjey/pytorch-tutorial/blob/master/tutorials/01-basics/pytorch_basics/main.py
 # http://pytorch.org/tutorials/beginner/data_loading_tutorial.html#dataset-class
 import torch

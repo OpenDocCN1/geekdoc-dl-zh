@@ -1,14 +1,15 @@
-# VS 代码远程开发入门
+
+# VS Code 远程开发入门
 
 > 原文：<https://www.dlology.com/blog/getting-started-with-vscode-remote-development/>
 
-###### 发帖人:[程维](/blog/author/Chengwei/)三年三个月前
+###### 发帖人：[程维](/blog/author/Chengwei/) 三年三个月前
 
 ([评论](/blog/getting-started-with-vscode-remote-development/#disqus_thread))
 
 ![remote_dev](img/4a11e2200fbc908430565b7224fb8e12.png)
 
-假设您在云或无头物理机上有一个 GPU 虚拟实例，有几个选项，如远程桌面或 Jupyter notebook，可以为您提供类似桌面的开发体验，但是，VS CODE 远程开发扩展可以比 Jupyter Notebook 更灵活，比远程桌面响应更快。我将一步一步地向你展示如何在 Windows 上设置它。
+假设您在云或无头物理机上有一个 GPU 虚拟实例，有几个选项，如远程桌面或 Jupyter notebook，可以为您提供类似桌面的开发体验，但是，VS Code 远程开发扩展可以比 Jupyter Notebook 更灵活，比远程桌面响应更快。我将一步一步地向你展示如何在 Windows 上设置它。
 
 ## 启动 OpenSSH 服务
 
@@ -50,7 +51,7 @@ service sshd status
 
 你不想每次登录服务器时都输入用户名和密码吧？
 
-#### 在 Windows(你的开发机)
+### 在 Windows（你的开发机）
 
 这里我们将在命令提示符下生成一个 SSH 密钥，
 
@@ -66,15 +67,15 @@ ssh-keygen -t rsa
 cat ~/.ssh/id_rsa.pub
 ```
 
-然后使用用户名和密码 ssh 到服务器(如果还没有的话),然后运行下面的命令行，打开刚才复制到服务器上`~/.ssh/authorized_keys`的内容。
+然后使用用户名和密码 ssh 到服务器（如果还没有的话），然后运行下面的命令行，打开刚才复制到服务器上`~/.ssh/authorized_keys`的内容。
 
-*如果你不熟悉 vi，“Shift+END”到最后，键入“a”进入追加模式，右键粘贴剪贴板的内容。完成后，按“Shift +”然后打“wq”写并相当。希望在此之后，我们不需要在 vi 中以同样的方式编辑代码。*
+如果你不熟悉 vi，“Shift+END”到最后，键入“a”进入追加模式，右键粘贴剪贴板的内容。完成后，按“Shift +”然后打“wq”写并相当。希望在此之后，我们不需要在 vi 中以同样的方式编辑代码。
 
-*要验证 SSH 是否设置好了，在您的 Windows 机器上启动一个新的命令行提示符并键入`ssh <username>@<server ip>`，它应该会自动登录而不需要询问密码。*
+要验证 SSH 是否设置好了，在您的 Windows 机器上启动一个新的命令行提示符并键入`ssh <username>@<server ip>`，它应该会自动登录而不需要询问密码。
 
- *## 安装远程开发 VS 代码扩展
+## 安装远程开发 VS Code 扩展
 
-打开 VSCOD，单击 Extension 选项卡，然后搜索“远程开发”并安装它。
+打开 VS Code，单击 Extension 选项卡，然后搜索“远程开发”并安装它。
 
 ![install_extension](img/fa5d46ac0cd22870e9c620d184aa997a.png)
 
@@ -90,14 +91,14 @@ cat ~/.ssh/id_rsa.pub
 
 ## 结论和进一步阅读
 
-现在你有了它，一个快速的教程向你展示如何从头开始设置 VS 代码远程开发，让你在一个无头的远程服务器上享受桌面开发的体验。
+现在你有了它，一个快速的教程向你展示如何从头开始设置 VS Code 远程开发，让你在一个无头的远程服务器上享受桌面开发的体验。
 
-[官方 VS 代码远程开发页面](https://code.visualstudio.com/docs/remote/remote-overview)请参考网站。
+[官方 VS Code 远程开发页面](https://code.visualstudio.com/docs/remote/remote-overview)请参考网站。
 
-*   标签:
-*   [教程](/blog/tag/tutorial/)
+- 标签：
+- [教程](/blog/tag/tutorial/)
 
 [Share on Twitter](https://twitter.com/intent/tweet?url=https%3A//www.dlology.com/blog/getting-started-with-vscode-remote-development/&text=Getting%20started%20with%20VS%20CODE%20remote%20development) [Share on Facebook](https://www.facebook.com/sharer/sharer.php?u=https://www.dlology.com/blog/getting-started-with-vscode-remote-development/)
 
-*   [←物体检测深度学习的最新进展-第二部分](/blog/recent-advances-in-deep-learning-for-object-detection-part-2/)
-*   [如何使用自定义 COCO 数据集训练检测器 2→](/blog/how-to-train-detectron2-with-custom-coco-datasets/)*
+- [←物体检测深度学习的最新进展-第二部分](/blog/recent-advances-in-deep-learning-for-object-detection-part-2/)
+- [如何使用自定义 COCO 数据集训练检测器 2→](/blog/how-to-train-detectron2-with-custom-coco-datasets/)

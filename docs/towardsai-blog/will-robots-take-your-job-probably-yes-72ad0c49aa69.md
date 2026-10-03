@@ -1,3 +1,4 @@
+
 # 机器人会抢走你的工作吗？大概是的。
 
 > 原文：<https://pub.towardsai.net/will-robots-take-your-job-probably-yes-72ad0c49aa69?source=collection_archive---------2----------------------->

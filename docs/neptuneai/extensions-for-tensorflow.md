@@ -1,3 +1,4 @@
+
 # TensorFlow 的最佳 ML 框架和扩展
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/extensions-for-tensorflow>
@@ -26,12 +27,11 @@ TensorFlow Hub 是一个存储库，包含数百个经过训练的现成模型�
 model = tf.keras.Sequential([
     hub.KerasLayer("https://tfhub.dev/google/imagenet/inception_v1/classification/4")
 ])
-
 ```
 
 模型可以按原样使用，也可以进行微调。该模型的文档提供了如何做到这一点的说明。
 
-例如，我们可以通过将' trainable = True '传递给' hub.kerasLayer '来微调上面的模型。
+例如，我们可以通过将 `trainable = True` 传递给 `hub.kerasLayer` 来微调上面的模型。
 
 ```py
 hub.KerasLayer("https://tfhub.dev/google/imagenet/inception_v1/classification/4",
@@ -47,7 +47,7 @@ hub.KerasLayer("https://tfhub.dev/google/imagenet/inception_v1/classification/4"
 
 优化模型可能会导致精确度降低。根据问题的不同，您需要决定一个稍微不太精确的模型是否值得利用模型优化的优势。
 
-优化可以应用于来自 tfhub.dev 的预训练模型，以及您自己训练的模型。也可以从 tfhub.dev 下载优化的模型。
+优化可以应用于来自 `tfhub.dev` 的预训练模型，以及您自己训练的模型。也可以从 `tfhub.dev` 下载优化的模型。
 
 模型优化的技术之一是修剪。在这种技术中，权重张量中不必要的值被消除。这会产生更小的模型，精度非常接近基线模型。
 
@@ -62,7 +62,6 @@ pruning_params = {
     'block_size': (1, 1),
     'block_pooling_type': 'AVG'
 }
-
 ```
 
 之后，您可以使用上述参数修剪整个模型。
@@ -82,7 +81,6 @@ model_to_prune = prune_low_magnitude(
 import tensorflow_model_optimization as tfmot
 quantize_model = tfmot.quantization.keras.quantize_model
 q_aware_model = quantize_model(model)
-
 ```
 
 在这一点上，你将有一个可以感知量化的模型，但是还没有量化。

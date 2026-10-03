@@ -1,8 +1,10 @@
+
+
 # 从惨淡的周五中恢复过来
 
 > 原文：<https://pub.towardsai.net/recovering-from-bleak-friday-b19e52d00b30?source=collection_archive---------3----------------------->
 
-## [商业科学](https://towardsai.net/p/category/business-science)
+## 商业科学
 
 ## 如何利用数据与亚马逊 post-Covid 竞争
 
@@ -10,7 +12,7 @@
 
 [CardMapr](https://unsplash.com/@cardmapr?utm_source=medium&utm_medium=referral) 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-**我对黑色星期五** [**的预测并不好**](https://fab-evo.medium.com/covids-black-friday-what-s-new-1b672f6efb08) 。我警告说，黑色星期五通常的抽奖活动已经消失了。深度折扣已经成为公司试图从新冠肺炎复苏的主要策略，这意味着大规模销售已经成为常态。此外，70%的美国成年人表示难以支付账单，留给黑色星期五和网络星期一的可支配收入更少。看起来对价格敏感的顾客暂时消失了，使得降价不如过去有效。
+**我对黑色星期五的预测并不好**。我警告说，黑色星期五通常的抽奖活动已经消失了。深度折扣已经成为公司试图从新冠肺炎复苏的主要策略，这意味着大规模销售已经成为常态。此外，70%的美国成年人表示难以支付账单，留给黑色星期五和网络星期一的可支配收入更少。看起来对价格敏感的顾客暂时消失了，使得降价不如过去有效。
 
 我写了一篇文章，预测黑色星期五和网络星期一将会令人失望。毕竟，超过 60%的消费者没有计划在感恩节前几天的周末购物。即使有更多的人最终浏览了销售，黑色星期五的失望似乎是肯定的。
 
@@ -79,6 +81,7 @@
 *这就是数据科学专业知识的用武之地。有了正确的模型，你仍然可以获得非常准确的需求预测，精确到每个商店需要的 SKU。那需要什么？两件事:*
 
 1.  ***更多更好的数据***
+
 2.  ***精心设计的算法***
 
 *对亚马逊海量数据缓存的最好攻击是访问你自己的大数据。在我的公司 Evo，我们接入了一个数据库，其中包含超过 12 亿人的交易数据，以及从天气到经济趋势的所有数据。信息越多越好。*
@@ -120,3 +123,4 @@ towardsdatascience.com](https://towardsdatascience.com/how-to-increase-your-data
 ```
 Monthly Business Science in your inbox, new software, and University-level learning:[**Free access**](https://evouser.com/register)Questions? Please reach out on [Linkedin](https://www.linkedin.com/in/fabrizio-fantini/)
 ```
+

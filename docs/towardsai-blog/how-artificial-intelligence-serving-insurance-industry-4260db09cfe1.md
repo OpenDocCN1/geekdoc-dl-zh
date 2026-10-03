@@ -1,3 +1,4 @@
+
 # 人工智能对保险业的变革
 
 > 原文：<https://pub.towardsai.net/how-artificial-intelligence-serving-insurance-industry-4260db09cfe1?source=collection_archive---------0----------------------->
@@ -16,17 +17,17 @@
 
 ## 实施人工智能的领域
 
-保险公司的目标是专注于在以下领域使用人工智能:
+保险公司的目标是专注于在以下领域使用人工智能：
 
 *   19%的产品创新。
 *   58%的客户体验。
-*   流程优化占 43%。
+*   流程优化占43%。
 
 下面的图表将帮助您更好地了解保险业自动化的各个阶段。
 
 ![](img/f54aa46f34b8e84f8fcc4daf96e1c389.png)
 
-自动化的阶段| [来源](https://www.raconteur.net/risk-management/ai-insurance)
+自动化的阶段 | [来源](https://www.raconteur.net/risk-management/ai-insurance)
 
 看了这些数据之后，现在让我们来讨论人工智能已经或未来可以帮助保险行业的方式。
 

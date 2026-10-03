@@ -1,8 +1,9 @@
+
 # 这是你所需要的人工智能时事通讯#6
 
 > 原文：<https://pub.towardsai.net/this-ai-newsletter-is-all-you-need-6-bd849b7545d7?source=collection_archive---------2----------------------->
 
-我们很高兴地宣布，我们将与我们[几周前分享的](https://towardsai.net/p/newsletter/this-ai-newsletter-is-all-you-need-2) [MineRL 竞赛](https://minerl.io/)合作，并在服务器上与参与 MineRL 竞赛的组织者之一/deep mind 研究人员/Open AI VPG 论文团队一起主持 a [Q & A。](https://discord.com/channels/702624558536065165/1003686803401867294)
+我们很高兴地宣布，我们将与我们[几周前分享的](https://towardsai.net/p/newsletter/this-ai-newsletter-is-all-you-need-2) [MineRL 竞赛](https://minerl.io/)合作，并在服务器上与参与 MineRL 竞赛的组织者之一/DeepMind 研究人员/OpenAI VPG 论文团队一起主持一个 [Q & A。](https://discord.com/channels/702624558536065165/1003686803401867294)
 
 我们创建了[不和谐频道](https://discord.com/channels/702624558536065165/1003686803401867294)供你向在 DeepMind/OpenAI 工作的人提出任何问题，我们将在下一次播客和/或采访中选择最有趣的问题。因此，如果你对 OpenAI 或 DeepMind 感兴趣，但不太了解在那里工作甚至被雇用是什么感觉，[加入对话，提出你的问题](https://discord.com/channels/702624558536065165/1003686803401867294)！
 
@@ -16,16 +17,21 @@
 
 ## 最热门新闻
 
-1.  [DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构](https://www.deepmind.com/blog/alphafold-reveals-the-structure-of-the-protein-universe) DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构。它将 AlphaFold 数据库扩展 200 倍以上——从近 100 万个结构扩展到超过 2 亿个结构。
-2.  [DeepSpeed Compression:一个用于极端压缩和零成本量化的可组合库](https://github.com/microsoft/DeepSpeed) 微软研究院开源 DeepSpeed Compression，一个用于深度学习模型中压缩和系统优化的框架，[了解更多信息请点击](https://www.microsoft.com/en-us/research/blog/deepspeed-compression-a-composable-library-for-extreme-compression-and-zero-cost-quantization)。
-3.  [在移动端构建 AI 模型？这可能是给你的！](https://pytorch.org/blog/introducing-the-playtorch-app) PyTorch 开源了 [PlayTorch 应用](https://pytorch.org/blog/introducing-the-playtorch-app)来简化移动 AI 体验的开发。
+1. [DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构](https://www.deepmind.com/blog/alphafold-reveals-the-structure-of-the-protein-universe) DeepMind 预测了几乎所有科学已知的已编目蛋白质的结构。它将 AlphaFold 数据库扩展 200 倍以上——从近 100 万个结构扩展到超过 2 亿个结构。
+
+2. [DeepSpeed Compression:一个用于极端压缩和零成本量化的可组合库](https://github.com/microsoft/DeepSpeed) 微软研究院开源 DeepSpeed Compression，一个用于深度学习模型中压缩和系统优化的框架，[了解更多信息请点击](https://www.microsoft.com/en-us/research/blog/deepspeed-compression-a-composable-library-for-extreme-compression-and-zero-cost-quantization)。
+
+3. [在移动端构建 AI 模型？这可能是给你的！](https://pytorch.org/blog/introducing-the-playtorch-app) PyTorch 开源了 [PlayTorch 应用](https://pytorch.org/blog/introducing-the-playtorch-app)来简化移动 AI 体验的开发。
 
 ## 本周最有趣的报纸
 
-1.  [将可视化乐高手册转换为机器可执行计划](https://arxiv.org/pdf/2207.12572.pdf) 一种新颖的基于学习的框架，即手动到可执行计划网络(MEPNet)，它从一系列手动图像中重建组装步骤，采用乐高手册并创建可执行的机器可执行计划来构建目标形状(见上图)。
-2.  [音频驱动的神经手势视频运动图重现](https://arxiv.org/abs/2207.11524) 一种重现高质量视频的方法，其手势与来自视频&音频源的目标语音音频相匹配，通过新颖的视频运动图对剪辑之间的有效过渡进行编码，从参考视频中拆分和重新组装剪辑。
-3.  [全景场景图生成](https://arxiv.org/pdf/2207.11247.pdf) 他们“引入了全景场景图生成(PSG)，这是一个新的问题任务，需要模型基于全景分割而不是刚性边界框来生成更全面的场景图表示(见上图)，”他们说这导致了几个阻碍该领域进展的问题。
-    他们创建了一个高质量的 PSG 数据集，包含来自 COCO 和 Visual Genome 的 49k 个注释良好的重叠图像，供社区跟踪其进展。[查看代码](https://github.com/Jingkang50/OpenPSG)
+1. [将可视化乐高手册转换为机器可执行计划](https://arxiv.org/pdf/2207.12572.pdf) 一种新颖的基于学习的框架，即手动到可执行计划网络(MEPNet)，它从一系列手动图像中重建组装步骤，采用乐高手册并创建可执行的机器可执行计划来构建目标形状(见上图)。
+
+2. [音频驱动的神经手势视频运动图重现](https://arxiv.org/abs/2207.11524) 一种重现高质量视频的方法，其手势与来自视频&音频源的目标语音音频相匹配，通过新颖的视频运动图对剪辑之间的有效过渡进行编码，从参考视频中拆分和重新组装剪辑。
+
+3. [全景场景图生成](https://arxiv.org/pdf/2207.11247.pdf) 他们“引入了全景场景图生成(PSG)，这是一个新的问题任务，需要模型基于全景分割而不是刚性边界框来生成更全面的场景图表示(见上图)，”他们说这导致了几个阻碍该领域进展的问题。
+
+他们创建了一个高质量的 PSG 数据集，包含来自 COCO 和 Visual Genome 的 49k 个注释良好的重叠图像，供社区跟踪其进展。[查看代码](https://github.com/Jingkang50/OpenPSG)
 
 喜欢这些论文和新闻摘要吗？ [*在你的收件箱里获取每日回顾*](https://www.linkedin.com/newsletters/what-s-ai-daily-research-tl-dr-6935956459641876480/) *！*
 
@@ -59,7 +65,7 @@
 
 本周我们发表了 24 篇新文章，并欢迎了六位新作家加入我们的平台。如果你有兴趣在《走向人工智能》为我们写作，请在这里注册，如果你的博客符合我们的编辑政策和标准，我们将把它发布到我们的网络上。[https://contribute.towardsai.net/](https://contribute.towardsai.net/)
 
-## **劳伦对 deep mind alpha fold 2 资料片的伦理观点**
+## **劳伦对 DeepMind AlphaFold 2 资料片的伦理观点**
 
 多么令人难以置信的进步！AlphaFold 2 已经对几乎所有已知蛋白质的结构进行了分类。这个新发布的数据集对任何人开放，并将很快通过谷歌云公共数据集完全批量下载。
 

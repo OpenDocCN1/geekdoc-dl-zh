@@ -1,10 +1,9 @@
+
 # 如何在 PyTorch 中从头开始实现 YOLO (v3)对象检测器:第 1 部分
 
 > 原文：<https://blog.paperspace.com/how-to-implement-a-yolo-object-detector-in-pytorch/>
 
 图片来源:凯罗尔·马杰克。查看他的 YOLO v3 实时检测视频[这里](https://www.youtube.com/watch?v=8jfscFuP9k)
-
-对象检测是一个从深度学习的最新发展中受益匪浅的领域。近年来，人们开发了许多目标检测算法，其中包括 YOLO，SSD，掩模 RCNN 和 RetinaNet。
 
 对象检测是一个从深度学习的最新发展中受益匪浅的领域。近年来，人们开发了许多目标检测算法，其中包括 YOLO，SSD，掩模 RCNN 和 RetinaNet。
 
@@ -17,21 +16,15 @@
 本教程分为 5 个部分:
 
 1.  第一部分(这一部分):理解 YOLO 是如何工作的
-
 2.  [第 2 部分:创建网络架构的各层](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-2/)
-
 3.  [第三部分:实现网络的前向传递](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-3/)
-
 4.  [第 4 部分:客观分数阈值和非最大值抑制](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-4/)
-
 5.  [第五部分:设计输入和输出管道](https://blog.paperspace.com/how-to-implement-a-yolo-v3-object-detector-from-scratch-in-pytorch-part-5/)
 
 #### 先决条件
 
 *   你应该明白卷积神经网络是如何工作的。这还包括残差块、跳过连接和上采样的知识。
-
 *   什么是物体检测，包围盒回归，IoU 和非最大值抑制。
-
 *   PyTorch 的基本用法。您应该能够轻松创建简单的神经网络。
 
 我在文章末尾提供了链接，以防你在任何方面有所欠缺。
@@ -71,6 +64,7 @@ YOLO 仅利用卷积层，使其成为完全卷积网络(FCN)。它有 75 个卷
 让我们考虑下面的例子，其中输入图像是 416×416，网络的跨距是 32。如前所述，特征图的尺寸将是 13×13。然后，我们将输入图像分成 13×13 个单元。
 
 ![yolo-5](img/8c0057d5335fa9f881d70482170f6afc.png)
+
 然后，选择包含对象的地面真值框的中心的单元(*在输入图像*上)作为负责预测对象的单元。在图像中，是标记为红色的单元格，它包含地面真实框的中心(标记为黄色)。
 
 现在，红色单元格是网格中第 7 行的第 7 个单元格。我们现在将特征图上第 7 行**的第 7 个单元(特征图上对应的单元)指定为负责检测狗的单元。**
@@ -92,6 +86,7 @@ YOLO 仅利用卷积层，使其成为完全卷积网络(FCN)。它有 75 个卷
 以下公式描述了如何转换网络输出以获得边界框预测。
 
 ![YOLO Equations](img/e289a333ec5b258865fdfe26bf2f7f99.png)
+
 *bx，by，bw，bh* 是我们预测的 x，y 中心坐标，宽度和高度。 *tx，ty，tw，th* 是网络输出的。 *cx* 和 *cy* 是网格左上角的坐标。 *pw* 和 *ph* 为母扣的锚尺寸。
 
 ###### 中心坐标
@@ -101,7 +96,6 @@ YOLO 仅利用卷积层，使其成为完全卷积网络(FCN)。它有 75 个卷
 通常，YOLO 不会预测边界框中心的绝对坐标。它预测以下偏移量:
 
 *   相对于预测对象的网格单元的左上角。
-
 *   根据特征图中像元的尺寸进行归一化，即 1。
 
 例如，考虑我们的狗图像的情况。如果中心的预测是(0.4，0.7)，那么这意味着中心位于 13×13 特征图上的(6.4，6.7)。(因为红色单元格的左上坐标是(6，6))。
@@ -115,6 +109,7 @@ YOLO 仅利用卷积层，使其成为完全卷积网络(FCN)。它有 75 个卷
 通过对输出应用对数空间变换，然后乘以锚点，预测边界框的尺寸。
 
 ![](img/03bf22eecaa530eb1eeca50c8e76f07b.png)
+
 *如何对探测器输出进行转换以给出最终预测。图像学分。[http://christopher5106.github.io/](http://christopher5106.github.io/)*
 
 得到的预测值 *bw* 和 *bh* ，通过图像的高度和宽度归一化。(训练标签就是这样选择的)。所以，如果包含狗的盒子的预测 *bx* 和 *by* 是(0.3，0.8)，那么 13 x 13 特征图上的实际宽度和高度是(13 x 0.3，13 x 0.8)。
@@ -172,19 +167,12 @@ YOLO 只能检测属于用于训练网络的数据集中存在的类的对象。
 #### 进一步阅读
 
 1.  [YOLO·V1:你只看一次:统一的、实时的物体检测](https://arxiv.org/pdf/1506.02640.pdf)
-
 2.  YOLO V2: YOLO9000:更好、更快、更强
-
 3.  [YOLO V3:增量改进](https://pjreddie.com/media/files/papers/YOLOv3.pdf)
-
 4.  [卷积神经网络](http://cs231n.github.io/convolutional-networks/)
-
 5.  [包围盒回归(附录 C)](https://arxiv.org/pdf/1311.2524.pdf)
-
 6.  [借据](https://www.youtube.com/watch?v=DNEm4fJ-rto)
-
 7.  [非最大抑制](https://www.youtube.com/watch?v=A46HZGR5fMw)
-
 8.  [PyTorch 官方教程](http://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html)
 
 Ayoosh Kathuria 目前是印度国防研究与发展组织的实习生，他致力于改进粒状视频中的物体检测。当他不工作的时候，他不是在睡觉就是在用吉他弹奏平克·弗洛伊德。你可以在 [LinkedIn](https://www.linkedin.com/in/ayoosh-kathuria-44a319132/) 上和他联系，或者在[GitHub](https://github.com/ayooshkathuria)T5 上看看他做了些什么

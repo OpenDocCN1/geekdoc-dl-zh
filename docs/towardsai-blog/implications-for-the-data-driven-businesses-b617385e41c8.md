@@ -1,3 +1,4 @@
+
 # 对数据驱动型企业的影响
 
 > 原文：<https://pub.towardsai.net/implications-for-the-data-driven-businesses-b617385e41c8?source=collection_archive---------1----------------------->
@@ -12,20 +13,21 @@
 
 成为[数据驱动的](https://medium.com/data-and-ai/becoming-a-data-driven-organisation-8e7e46b56daa?source=friends_link&sk=dd1eb767ff4658d56b3c4b2594897126)不再是一个选择，相反，如果你想保持相关性，它是必须的。数据是发掘组织全部潜力和能力的新石油。一旦组织利用它，他们不仅可以领导数据驱动的决策，还可以向所有利益相关者和客户提供更多数字化增强的体验。
 
-> B 成为[数据驱动的](https://medium.com/data-and-ai/becoming-a-data-driven-organisation-8e7e46b56daa?source=friends_link&sk=dd1eb767ff4658d56b3c4b2594897126)不再是一个选项，它是一个战略选择，以保持业务并保持相关性。
+> 成为[数据驱动的](https://medium.com/data-and-ai/becoming-a-data-driven-organisation-8e7e46b56daa?source=friends_link&sk=dd1eb767ff4658d56b3c4b2594897126)不再是一个选项，它是一个战略选择，以保持业务并保持相关性。
 
 通过利用海量数据，当今的组织能够加快决策过程，获得更好的、可操作的见解，从而为企业带来好处。可以说，数据和人工智能正在赋予各种规模的企业权力并影响它们，使它们变得比以往任何时候都更受数据驱动。
 
-O 组织在向数字化转型的过程中大量使用数据，以便做出更明智的决策、发掘新的商业机会并实现业务增长。它鼓励企业重新定义和调整战略，通过利用数字数据足迹与客户、合作伙伴和利益相关方建立联系和互动，从而为企业赢得未开发的市场份额提供了动力。这导致企业在各种因素的推动或推动下变得数据驱动。尽管面临[挑战](https://medium.com/analytics-vidhya/becoming-a-data-driven-organisation-part-2-4bdf96a2a604?source=friends_link&sk=dc5989e8a83d2f904c29e0c8bc854ef8)，成为数据驱动的组织(如果您想知道如何成为 DD 业务，这些是您需要实施的[变化](https://medium.com/illumination/becoming-a-data-driven-organisation-what-changes-do-you-need-to-implement-adf1928bc9b4?source=friends_link&sk=ba360a924dff76f15efddae23e6ef4f4))将至少享有以下好处:
+组织在向数字化转型的过程中大量使用数据，以便做出更明智的决策、发掘新的商业机会并实现业务增长。它鼓励企业重新定义和调整战略，通过利用数字数据足迹与客户、合作伙伴和利益相关方建立联系和互动，从而为企业赢得未开发的市场份额提供了动力。这导致企业在各种因素的推动或推动下变得数据驱动。尽管面临[挑战](https://medium.com/analytics-vidhya/becoming-a-data-driven-organisation-part-2-4bdf96a2a604?source=friends_link&sk=dc5989e8a83d2f904c29e0c8bc854ef8)，成为数据驱动的组织(如果您想知道如何成为 DD 业务，这些是您需要实施的[变化](https://medium.com/illumination/becoming-a-data-driven-organisation-what-changes-do-you-need-to-implement-adf1928bc9b4?source=friends_link&sk=ba360a924dff76f15efddae23e6ef4f4))将至少享有以下好处:
 
-*   **增强的灵活性**:借助合适的基础设施、实践和技术，数据分析师能够比以往任何时候都更快地获得并与企业分享见解。这有助于企业领导人根据数据和有意义的见解而不是直觉做出决策。这种增强的业务敏捷性在许多方面为企业带来了回报。
+* **增强的灵活性**:借助合适的基础设施、实践和技术，数据分析师能够比以往任何时候都更快地获得并与企业分享见解。这有助于企业领导人根据数据和有意义的见解而不是直觉做出决策。这种增强的业务敏捷性在许多方面为企业带来了回报。
 
 ![](img/7441163182e00ec83e299fd6911f583a.png)
 
 由 [Frans Vledder](https://unsplash.com/@fransvledder?utm_source=medium&utm_medium=referral) 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上拍摄的照片
 
-*   **提高效率和改善效果:**数据和分析将业务提升到更高的运营水平，从而实现高效的决策和业务职能的执行。
-*   **增长和收入增加:**数据驱动的业务可以智胜竞争对手，创造创新机会，从而带来潜在的新(或扩展的)收入流以及业务增长。由于数据和人工智能揭露和揭示了该业务尚未探索的领域，这一点逐渐浮出水面。
+* **提高效率和改善效果:**数据和分析将业务提升到更高的运营水平，从而实现高效的决策和业务职能的执行。
+
+* **增长和收入增加:**数据驱动的业务可以智胜竞争对手，创造创新机会，从而带来潜在的新(或扩展的)收入流以及业务增长。由于数据和人工智能揭露和揭示了该业务尚未探索的领域，这一点逐渐浮出水面。
 
 ![](img/ce7f326ba6d6edc2218d61281f028ad3.png)
 
@@ -59,9 +61,14 @@ O 组织在向数字化转型的过程中大量使用数据，以便做出更明
 
 如果你喜欢我的工作，并希望保持联系…
 
-1.  最好的方法是跟随我上 [**中级**](https://medium.com/@channaseeb) 。
-2.  如果你想**在介质**上写作并提交给出版物。点击此处查看 [**数据和 AI**](https://medium.com/data-and-ai) 以及更多一般性和多样化的话题，您可以将您的文章提交至[](https://medium.com/diversified-knowledge)
-3.  **关注我的**Twitter**这里。我会在那里发布很多更新和有趣的东西！**
-4.  **还有，订阅我的 **YouTube 频道** [这里](https://www.youtube.com/channel/UCAbnQ5KV9pnz1sLoRvx9v_w?view_as=subscriber)！**
-5.  **关注我**LinkedIn**这里。**
-6.  **查看我的[网站](https://sites.google.com/site/channaseeb/home?authuser=0)。**
+1. 最好的方法是跟随我上 [**中级**](https://medium.com/@channaseeb) 。
+
+2. 如果你想**在介质**上写作并提交给出版物。点击此处查看 [**数据和 AI**](https://medium.com/data-and-ai) 以及更多一般性和多样化的话题，您可以将您的文章提交至[](https://medium.com/diversified-knowledge)
+
+3. **关注我的**Twitter**这里。我会在那里发布很多更新和有趣的东西！**
+
+4. **还有，订阅我的 **YouTube 频道** [这里](https://www.youtube.com/channel/UCAbnQ5KV9pnz1sLoRvx9v_w?view_as=subscriber)！**
+
+5. **关注我**LinkedIn**这里。**
+
+6. **查看我的[网站](https://sites.google.com/site/channaseeb/home?authuser=0)。**

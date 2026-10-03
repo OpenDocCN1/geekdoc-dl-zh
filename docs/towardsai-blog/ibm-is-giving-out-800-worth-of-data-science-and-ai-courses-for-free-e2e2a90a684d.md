@@ -1,3 +1,4 @@
+
 # IBM 免费提供价值 800 美元的数据科学和人工智能课程
 
 > 原文：<https://pub.towardsai.net/ibm-is-giving-out-800-worth-of-data-science-and-ai-courses-for-free-e2e2a90a684d?source=collection_archive---------0----------------------->
@@ -14,7 +15,7 @@
 
 # 参加即将到来的 IBM 大会
 
-11 月 24 日，IBM 将为印度和亚太地区举办一场免费的在线[数据&人工智能会议](https://developer.ibm.com/conferences/digital-developer-conference-data-ai-in/)，涵盖四个领域:
+11 月 24 日，IBM 将为印度和亚太地区举办一场免费的在线[数据&人工智能会议](https://developer.ibm.com/conferences/digital-developer-conference-data-ai-in/)，涵盖四个领域：
 
 *   人工智能生产
 *   五个动手实验
@@ -25,14 +26,14 @@
 
 # 利益
 
-除了获得参加会议的数据和人工智能基础徽章，IBM 还与 Coursera 合作，为与会者提供了一个惊人的优惠——四个免费认证:
+除了获得参加会议的数据和人工智能基础徽章，IBM 还与 Coursera 合作，为与会者提供了一个惊人的优惠——四个免费认证：
 
 *   [IBM AI 企业工作流专业化](https://www.coursera.org/specializations/ibm-ai-workflow) (4 个月)
 *   [IBM 机器学习专业证书](https://www.coursera.org/professional-certificates/ibm-machine-learning) (6 个月)
 *   [IBM 数据科学专业证书](https://www.coursera.org/professional-certificates/ibm-data-science) (10 个月)
 *   [IBM 专业高级数据科学](https://www.coursera.org/specializations/advanced-data-science-ibm?action=enroll&authMode=signup#enroll) (4 个月)
 
-如果你连续学习这些课程，并在建议的时间内完成，那么这就是 24 个月的学习材料——相当于[800](https://www.coursera.org/courseraplus)美元的价值(Coursera Plus 的 2 年！).
+如果你连续学习这些课程，并在建议的时间内完成，那么这就是 24 个月的学习材料——相当于[800](https://www.coursera.org/courseraplus)美元的价值(Coursera Plus 的 2 年！)。
 
 除了这些价值 800 美元的课程之外，参与者还可以获得 300 美元的积分，用于购买 IBM Cloud Catalog 中的任何服务，这真是令人兴奋。
 

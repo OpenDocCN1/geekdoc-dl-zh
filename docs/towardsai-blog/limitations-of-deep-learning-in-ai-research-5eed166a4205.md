@@ -1,8 +1,10 @@
+
+
 # 深度学习的局限性
 
 > 原文：<https://pub.towardsai.net/limitations-of-deep-learning-in-ai-research-5eed166a4205?source=collection_archive---------0----------------------->
 
-## [深度学习](https://towardsai.net/p/category/machine-learning/deep-learning)
+## 深度学习
 
 ## 由于深度学习，人工智能已经取得了令人难以置信的成就，然而，它仍然低于人类的能力。
 
@@ -18,13 +20,13 @@
 
 与人工智能代理基于机器学习算法从数据中学习的机器学习相反，深度学习基于一种神经网络架构，其行为类似于人脑，允许人工智能代理分析输入的数据-在结构上类似于人类。深度学习模型不需要算法来指定如何处理数据，这一点之所以成为可能，要归功于我们作为人类收集和消费的海量数据——这些数据反过来又被输入到深度学习模型中[3]。
 
-“传统”类型的深度学习结合了前馈模块(通常是卷积神经网络)和递归神经网络(偶尔带有记忆单元，如 LSTM [4]或 [MemNN](https://github.com/facebook/MemNN) [5】)的不同组合。这些深度学习模型在“推理”能力方面受到限制，例如，进行长链推理，或简化方法以找到答案。计算步骤的数量受到前馈网络的层数的限制，并且受到时间跨度的限制，递归神经网络将回忆事物。
+“传统”类型的深度学习结合了前馈模块(通常是卷积神经网络)和递归神经网络(偶尔带有记忆单元，如`LSTM` [4]或`MemNN` [5】)的不同组合。这些深度学习模型在“推理”能力方面受到限制，例如，进行长链推理，或简化方法以找到答案。计算步骤的数量受到前馈网络的层数的限制，并且受到时间跨度的限制，递归神经网络将回忆事物。
 
 在这一点上，有一个模糊的问题。当深度学习模型被训练后，并不总是清楚它如何做出决策[6]。在许多情况下，这是不可接受的，不管它是否找到了正确的解决方案；也就是说，假设一家银行利用人工智能评估你的信用价值，然后拒绝你的贷款，在许多州都有法律规定银行需要澄清原因——如果银行在贷款决策中使用深度学习模型，他们的贷款部门(可能)将无法给出贷款被拒绝的明确解释。
 
 ![](img/086ad61d9985f4d9913f7fdc620fa349.png)
 
-**图 1** |由递归神经网络(RNN)生成的字幕，在这种情况下，RNN 被训练为将高级图像呈现识别到字幕中。[1]
+**图 1** |由递归神经网络(RNN)生成的字幕，在这种情况下，`RNN`被训练为将高级图像呈现识别到字幕中。[1]
 
 最重要的是缺乏常识。深度学习模型可能最擅长感知模式。然而，他们无法理解这些模式意味着什么，更不用说对它们进行推理了。为了让深度学习模型能够推理，我们必须改变它们的结构，以便它们不会产生单一输出(即，图像的可解释性，段落的翻译等。)，但要提供一整套可供选择的输出(即一个句子可以翻译成不同的方式)。这就是能源基础模型的目的:给你要解释的变量的每一个可能的配置打分。
 
@@ -34,23 +36,23 @@
 
 就一般人群而言——不幸的是，公众对深度学习并没有一个公平的理解。如果深度学习领域的工作仅限于人工智能研究实验室，那是一回事。然而，深度学习技术现在正被用于每一个可能的应用中。科技高管和营销人员对深度学习技术的信心水平令人担忧。虽然深度学习是一项令人难以置信的壮举，但重要的是不仅要探索它的优势，还要关注并意识到它的弱点，以便制定行动计划。
 
-Mrinmaya Sachan 关于“走向有文化的人工智能”的研究提出了一个有趣的案例，探讨了尽管我们已经看到了人工智能领域因深度学习而取得的显著发展，但今天的人工智能系统仍然缺乏人类智能的内在本质。然后，他深入思考，在人类开始构建拥有人类能力(推理、理解、常识)的人工智能系统之前，我们如何评估人工智能系统的这种任务？—为了彻底理解和开发真正的智能系统。他的研究建议通过使用两个框架来进一步开发人工智能系统，从而在人工智能系统上使用标准化测试(类似于学生在正规教育系统中进行的测试)，其显著优势可以以社会公益和教育的形式应用。
+`Mrinmaya Sachan`关于“走向有文化的人工智能”的研究提出了一个有趣的案例，探讨了尽管我们已经看到了人工智能领域因深度学习而取得的显著发展，但今天的人工智能系统仍然缺乏人类智能的内在本质。然后，他深入思考，在人类开始构建拥有人类能力(推理、理解、常识)的人工智能系统之前，我们如何评估人工智能系统的这种任务？—为了彻底理解和开发真正的智能系统。他的研究建议通过使用两个框架来进一步开发人工智能系统，从而在人工智能系统上使用标准化测试(类似于学生在正规教育系统中进行的测试)，其显著优势可以以社会公益和教育的形式应用。
 
 ## 关于深度学习和决策，我们对神经网络有真正的理论理解吗？
 
 试图模仿大脑架构的人工神经网络拥有大量人工神经元(节点)的连接，网络本身不是一种算法，而是一种框架，各种机器学习算法可以在其上运行以实现所需的任务。神经网络工程的基础几乎完全基于启发式，很少强调网络体系结构的选择，不幸的是，没有明确的理论告诉我们如何为某个模型决定正确的神经元数量。然而，有关于神经元数量和模型总容量的理论工作[12] [13] [14]，然而，这些很少实际应用。
 
-斯坦福大学教授， [Sanjeev Arora](https://www.cs.princeton.edu/~arora/) ，对深度神经网络的泛化理论采取了生动的方法【15】，其中他提到了深度学习的泛化奥秘，关于**为什么经过训练的深度神经网络在以前看不到的数据上表现良好？**也就是让我们说，你用 ImageNet 训练一个深度学习模型，在随机标签的图像上训练，结果会是高精度。然而，使用正常的正则化策略来推断更高的泛化能力并没有多大帮助[16]。无论如何，经过训练的神经网络仍然无法预测看不见的图像的随机标记，这反过来意味着神经网络不会泛化。
+斯坦福大学教授， [Sanjeev Arora](https://www.cs.princeton.edu/~arora/) ，对深度神经网络的泛化理论采取了生动的方法【15】，其中他提到了深度学习的泛化奥秘，关于**为什么经过训练的深度神经网络在以前看不到的数据上表现良好？**也就是让我们说，你用`ImageNet`训练一个深度学习模型，在随机标签的图像上训练，结果会是高精度。然而，使用正常的正则化策略来推断更高的泛化能力并没有多大帮助[16]。无论如何，经过训练的神经网络仍然无法预测看不见的图像的随机标记，这反过来意味着神经网络不会泛化。
 
 ![](img/9f9025818fcc45d811df0995d44b191e.png)
 
-**图 2** |成功骗过在 CIFAR-10 数据集上训练的三类深度神经网络的单像素攻击。[9] [10] |原始标签是黑色的，而攻击的输出标签是蓝色的，具有相应的置信区间[9]。
+**图 2** |成功骗过在`CIFAR-10`数据集上训练的三类深度神经网络的单像素攻击。[9] [10] |原始标签是黑色的，而攻击的输出标签是蓝色的，具有相应的置信区间[9]。
 
 最近，研究人员能够通过在大型图像数据集上添加微小的细微差别来改变(高概率地)神经网络的模型输出，从而暴露深层神经网络架构的漏洞[9]。在这项研究之前，其他几名研究人员基于输入的细微差别，显示了类似水平的脆性与输出不符。这些类型的结果不会激发信心，即在自动驾驶车辆中，环境容易具有各种细微差别(雨、雪、雾、阴影、误报等)。)—现在想象一个视觉系统被它的视觉输入上的一个小变化打乱了。我确信特斯拉、优步和其他一些公司已经发现了这些问题，并正在制定解决方案，然而，让公众意识到这些问题也很重要。
 
 ![](img/26d506c4c3b0bbcd3548ae8a3f83cba3.png)
 
-**图 3** |一个像素成功攻击深度神经网络(DNNs)。首先是原始标签，然后是括号中的攻击输出[9]
+**图 3** |一个像素成功攻击深度神经网络(`DNN`)。首先是原始标签，然后是括号中的攻击输出[9]
 
 如今，我们被科技所包围。从我们家里的智能设备、口袋里的智能手机、桌子上的电脑到连接互联网的路由器等等。在这些技术中的每一种中，基础架构都能够正常运行，这要归功于它们所基于的坚实的工程原理、深奥的数学、物理、电子、计算机和软件工程等。最重要的是这些领域——数年，如果不是数十年的话，统计测试和质量保证。
 
@@ -78,7 +80,7 @@ datadriveninvestor.com](https://medium.com/datadriveninvestor/differences-betwee
 
 ### 有哪些机器学习的开放数据集？经过几个小时又几个小时的废弃网络，我们创造了一个…
 
-datadriveninvestor.com。](https://medium.com/datadriveninvestor/the-50-best-public-datasets-for-machine-learning-d80e9f030279) 
+datadriveninvestor.com。](https://medium.com/datadriveninvestor/the-50-best-public-datasets-for-machine-learning-d80e9f030279)
 
 ## 参考资料:
 
@@ -114,9 +116,9 @@ datadriveninvestor.com。](https://medium.com/datadriveninvestor/the-50-best-pub
 
 [16]理解深度学习需要重新思考概括|张、萨米·本吉奥、莫里茨·哈特、本杰明·雷希特、奥里奥尔·维尼亚尔斯| [、](https://arxiv.org/pdf/1611.03530.pdf)
 
-[17]对抗环境下深度学习的局限性| Nicolas Papernot，Patrick McDaniel，Somesh Jha，Matt 弗雷德里克松，Z. Berkay 切利克，Ananthram Swami |第一届 IEEE 欧洲安全和隐私研讨会论文集，IEEE 2016。德国萨尔布鲁肯|【http://patrickmcdaniel.org/pubs/esp16.pdf 
+[17]对抗环境下深度学习的局限性| Nicolas Papernot，Patrick McDaniel，Somesh Jha，Matt 弗雷德里克松，Z. Berkay 切利克，Ananthram Swami |第一届 IEEE 欧洲安全和隐私研讨会论文集，IEEE 2016。德国萨尔布鲁肯|【http://patrickmcdaniel.org/pubs/esp16.pdf
 
-[18]敌对环境中的机器学习|帕特里克·麦克丹尼尔、尼古拉斯·帕伯诺和 z·伯凯·切利克|宾夕法尼亚州立大学|【http://patrickmcdaniel.org/pubs/ieeespmag16.pdf 
+[18]敌对环境中的机器学习|帕特里克·麦克丹尼尔、尼古拉斯·帕伯诺和 z·伯凯·切利克|宾夕法尼亚州立大学|【http://patrickmcdaniel.org/pubs/ieeespmag16.pdf
 
 19 亚历克斯·克里热夫斯基、伊利亚·苏茨基弗和杰弗里·e·辛顿。基于深度卷积神经网络的图像网分类。神经信息处理系统进展，2012 年。
 
@@ -130,20 +132,23 @@ datadriveninvestor.com。](https://medium.com/datadriveninvestor/the-50-best-pub
 
 [24]，何，，，任，。用于图像识别的深度残差学习。《IEEE 计算机视觉和模式识别会议论文集》(CVPR)，第 770–778 页，2016 年。
 
-[25] Geoffrey Hinton，，Dong Yu，George E Dahl，Abdel-rahman Mohamed，Navdeep Jaitly，Andrew Senior，Vincent Vanhoucke，Patrick Nguyen，Tara N Sainath，等.用于语音识别中声学建模的深度神经网络:四个研究组的共同观点。IEEE 信号处理杂志，29(6):82–97，2012。
 
-[26] Awni Hannun，Carl Case，Jared Casper，Bryan Catanzaro，Greg Diamos，Erich Elsen，Ryan Prenger，Sanjeev Satheesh，Shubho Sengupta，Adam Coates 等.深度语音:扩大端到端语音识别.arXiv 预印本 arXiv:1412.5567，2014。
 
-[27] Wayne Xiong、Jasha Droppo、Huang、Frank Seide、Mike Seltzer、Andreas Stolcke、Dong Yu 和 Geoffrey Zweig。在会话语音识别中实现人类对等。arXiv 预印本 arXiv:1610.05256，2016。
 
-[28] Chung-Cheng Chiu，Tara N Sainath，Wu Yong hui，Rohit Prabhavalkar，Patrick Nguyen，，Anjuli Kannan，Ron J Weiss，Kanishka Rao，Katya Gonina，等.采用序列到序列模型的最新语音识别技术.arXiv 预印本 arXiv:1712.01769，2017。
+[25] Geoffrey Hinton、Dong Yu、George E Dahl、Abdel-rahman Mohamed、Navdeep Jaitly、Andrew Senior、Vincent Vanhoucke、Patrick Nguyen、Tara N Sainath 等. 用于语音识别中声学建模的深度神经网络：四个研究组的共同观点. IEEE 信号处理杂志，29(6)：82–97，2012。
 
-[29] Dzmitry Bahdanau、Kyunghyun Cho 和 Yoshua Bengio。通过联合学习对齐和翻译的神经机器翻译。在 2015 年国际学习代表大会上。
+[26] Awni Hannun、Carl Case、Jared Casper、Bryan Catanzaro、Greg Diamos、Erich Elsen、Ryan Prenger、Sanjeev Satheesh、Shubho Sengupta、Adam Coates 等. 深度语音：扩大端到端语音识别. arXiv 预印本 arXiv:1412.5567，2014。
 
-[30] Ilya Sutskever，Oriol Vinyals 和 Quoc V Le。用神经网络进行序列间学习。《神经信息处理系统进展》,第 3104–3112 页，2014 年。
+[27] Wayne Xiong、Jasha Droppo、Huang、Frank Seide、Mike Seltzer、Andreas Stolcke、Dong Yu 和 Geoffrey Zweig. 在会话语音识别中实现人类对等. arXiv 预印本 arXiv:1610.05256，2016。
 
-[31]吴永辉，迈克·舒斯特，，郭维乐，穆罕默德·诺鲁齐，沃尔夫冈·马切里，马克西姆·克里昆，，秦高，克劳斯·马切里，等.谷歌的神经机器翻译系统:弥合人类与机器翻译之间的鸿沟.arXiv 预印本 arXiv:1609.08144，2016。
+[28] Chung-Cheng Chiu、Tara N Sainath、Wu Yong hui、Rohit Prabhavalkar、Patrick Nguyen、Anjuli Kannan、Ron J Weiss、Kanishka Rao、Katya Gonina 等. 采用序列到序列模型的最新语音识别技术. arXiv 预印本 arXiv:1712.01769，2017。
 
-[32] Hany Hassan，Anthony Aue，，Vishal Chowdhary，Jonathan Clark，Christian Federmann，Huang，Marcin Junczys-Dowmunt，，等.在自动汉英新闻翻译中实现人与人对等.arXiv 预印本 arXiv:1803.05567，2018。
+[29] Dzmitry Bahdanau、Kyunghyun Cho 和 Yoshua Bengio. 通过联合学习对齐和翻译的神经机器翻译. 在 2015 年国际学习代表大会上。
 
-[33] Mrinmaya Sachan，迈向有文化的人工智能，卡内基梅隆大学机器学习系，[https://pdfs . semantic scholar . org/25 C5/6f 52 c 528112 da 99 d0ae 7 e 559500 ef 7532 d3a . pdf](https://pdfs.semanticscholar.org/25c5/6f52c528112da99d0ae7e559500ef7532d3a.pdf)
+[30] Ilya Sutskever、Oriol Vinyals 和 Quoc V Le. 用神经网络进行序列间学习. 《神经信息处理系统进展》，第 3104–3112 页，2014 年。
+
+[31] 吴永辉、迈克·舒斯特、郭维乐、穆罕默德·诺鲁齐、沃尔夫冈·马切里、马克西姆·克里昆、秦高、克劳斯·马切里 等. 谷歌的神经机器翻译系统：弥合人类与机器翻译之间的鸿沟. arXiv 预印本 arXiv:1609.08144，2016。
+
+[32] Hany Hassan、Anthony Aue、Vishal Chowdhary、Jonathan Clark、Christian Federmann、Huang、Marcin Junczys-Dowmunt 等. 在自动汉英新闻翻译中实现人与人对等. arXiv 预印本 arXiv:1803.05567，2018。
+
+[33] Mrinmaya Sachan. 迈向有文化的人工智能. 卡内基梅隆大学机器学习系，[https://pdfs.semanticscholar.org/25c5/6f52c528112da99d0ae7e559500ef7532d3a.pdf](https://pdfs.semanticscholar.org/25c5/6f52c528112da99d0ae7e559500ef7532d3a.pdf)

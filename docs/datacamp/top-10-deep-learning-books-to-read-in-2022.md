@@ -1,3 +1,4 @@
+
 # 2022 年十大深度学习读物
 
 > 原文：<https://web.archive.org/web/20221210085053/https://www.datacamp.com/blog/top-10-deep-learning-books-to-read-in-2022>
@@ -14,7 +15,7 @@
 
 ![deep learning with python francois chollet](img/e06bade951b077d50cd0432b8fb10c47.png)
 
-《Python 深度学习》于 2017 年首次出版，迅速成为畅销书，其 2021 年 10 月的更新包含了更多见解和实用技术。流行的深度学习框架 Keras 的创始人 Franç ois Chollet 以对新人和高级机器学习从业者的见解探索深度学习领域。
+《Python 深度学习》于 2017 年首次出版，迅速成为畅销书，其 2021 年 10 月的更新包含了更多见解和实用技术。流行的深度学习框架 `Keras` 的创始人 Franç ois Chollet 以对新人和高级机器学习从业者的见解探索深度学习领域。
 
 使用 Python 的第二版[深度学习具有令人愉快的简单风格，提供了反映该领域最新发展的新更新。在整个页面中，你会找到直观的解释、彩色插图和基于 Python、](https://web.archive.org/web/20221129042601/https://www.manning.com/books/deep-learning-with-python-second-edition) [Keras](https://web.archive.org/web/20221129042601/https://www.datacamp.com/courses/introduction-to-deep-learning-with-keras) 和 [TensorFlow](https://web.archive.org/web/20221129042601/https://www.datacamp.com/courses/introduction-to-tensorflow-in-r) 的编码示例，为你提供开始深度学习所需的一切。你也可以通过查看 DataCamp 上的[深度学习 Python 技能赛道来入门 Tensorflow 和 Keras。](https://web.archive.org/web/20221129042601/https://www.datacamp.com/tracks/deep-learning-in-python)
 
@@ -68,7 +69,7 @@
 
 公司在处理机器学习和深度学习时面临的最大挑战之一是开发和部署可扩展和易于维护的模型。[深度学习:从业者的方法](https://web.archive.org/web/20221129042601/https://www.oreilly.com/library/view/deep-learning/9781491924570)试图解决这个问题，产生了关于这个主题的最实用的指南之一。这本书融合了深度学习理论、行业最佳实践和少量以非学术方式呈现的用例。
 
-一个重要的注意事项是，该书包括在 DL4J 中实现的代码示例，DL4J 是作者用于开发生产级深度学习工作流的开源框架。由于 DL4J 运行在 Java 虚拟机上，这本书提供了一个很好的机会来尝试 Java 在深度学习方面的可能性。
+一个重要的注意事项是，该书包括在 `DL4J` 中实现的代码示例，`DL4J` 是作者用于开发生产级深度学习工作流的开源框架。由于 `DL4J` 运行在 Java 虚拟机上，这本书提供了一个很好的机会来尝试 Java 在深度学习方面的可能性。
 
 ## 杰瑞米·霍华德和西尔万·古格用 fastai 和 PyTorch 为编码人员提供深度学习
 
@@ -76,7 +77,7 @@
 
 深度学习不仅是一个快速发展的领域，而且也变得越来越容易获得。由于直观、用户友好的库和界面的发展，不再需要有数学或计算机科学的博士学位才能从事深度学习。
 
-其中一个工具是 fastai，这是第一个为最常用的深度学习应用程序提供一致接口的库。[fastai 和 PyTorch 的程序员深度学习](https://web.archive.org/web/20221129042601/https://www.oreilly.com/library/view/deep-learning-for/9781492045519)是一个用很少的数学背景、少量数据和最少的代码开发深度学习模型的实践指南。除了编码示例，这本书还涵盖了深度学习理论，这将有助于您理解神经网络背后的科学。
+其中一个工具是 `fastai`，这是第一个为最常用的深度学习应用程序提供一致接口的库。[fastai 和 PyTorch 的程序员深度学习](https://web.archive.org/web/20221129042601/https://www.oreilly.com/library/view/deep-learning-for/9781492045519)是一个用很少的数学背景、少量数据和最少的代码开发深度学习模型的实践指南。除了编码示例，这本书还涵盖了深度学习理论，这将有助于您理解神经网络背后的科学。
 
 ## 《深度学习图解:人工智能的可视化互动指南》,作者:乔恩·克罗恩、格兰特·贝维尔德和阿格莱·巴森斯
 
@@ -91,7 +92,11 @@
 深度学习是数据科学工具包的重要组成部分。学习 it 是提升职业前景和构建有趣应用程序的明智之举。书籍是入门或成为深度学习专家的绝佳资源，但你也应该考虑其他学习方式。查看以下资源，开始您的深度学习之旅。
 
 *   DataCamp 的[课程目录](https://web.archive.org/web/20221129042601/https://www.datacamp.com/courses-all)，包含+380 门数据科学课程，涵盖编程、机器学习、深度学习等。
+
 *   用[顶级机器学习书籍](https://web.archive.org/web/20221129042601/https://www.datacamp.com/blog/the-15-best-data-machine-learning-books-to-read-in-2022)阅读我们的文章
+
 *   查看 DataCamp 的[机器学习教程](https://web.archive.org/web/20221129042601/https://www.datacamp.com/tutorial/category/machine-learning)
+
 *   订阅[数据框架播客](https://web.archive.org/web/20221129042601/https://www.datacamp.com/podcast)
+
 *   看看这个[机器学习备忘单](https://web.archive.org/web/20221129042601/https://www.datacamp.com/cheat-sheet/machine-learning-cheat-sheet)

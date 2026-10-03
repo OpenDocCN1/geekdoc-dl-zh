@@ -1,8 +1,9 @@
+
 # 使用 Python 处理 PDF 作品
 
 > 原文：<https://pub.towardsai.net/use-python-to-process-pdf-work-e458dbaf5fc7?source=collection_archive---------0----------------------->
 
-## [自然语言处理](https://towardsai.net/p/category/nlp)
+## 自然语言处理
 
 ## 没有 Adobe PDF 软件，您也可以编辑 PDF，例如添加文本、拆分页面和提取信息。
 
@@ -14,10 +15,10 @@
 
 人们可能面临的办公室挑战之一是缺乏处理 PDF 编辑操作的软件。在今天的教程中，我将向您展示如何使用 Python 自由地从 PDF 中提取信息或修改 PDF 中的内容。读完本文后，您将了解到
 
-1.  **的方法从 PDF 中提取**关键信息。
-2.  分割 PDF 页面的方法。
-3.  **添加**不同元素到 PDF 的程序。
-4.  **导出**PDF 为图像的方式。
+1. 从 PDF 中提取关键信息的方法。
+2. 分割 PDF 页面的方法。
+3. 添加不同元素到 PDF 的程序。
+4. 导出 PDF 为图像的方式。
 
 此外，如果你有兴趣查看其他办公室工作技巧，请随时查看我在 Medium 上的其他文章。
 
@@ -37,9 +38,9 @@ towardsdatascience.com](https://towardsdatascience.com/use-python-to-automate-th
 
 ### 使用 Python 发送通知电子邮件的分步教程
 
-medium.com](https://medium.com/mlearning-ai/use-python-to-send-outlook-emails-d673ce9e33e4) 
+medium.com](https://medium.com/mlearning-ai/use-python-to-send-outlook-emails-d673ce9e33e4)
 
-> *A* ***ll 代码和资料上传到我的 GitHub。你可以查一下民间的*** [***这种回购***](https://github.com/cydalytics/Python_PDF_Processing) ***来进一步研究。=)***
+> 所有代码和资料上传到我的 GitHub。你可以查一下民间的[这种回购](https://github.com/cydalytics/Python_PDF_Processing)来进一步研究。=)
 
 # 数据源
 
@@ -61,7 +62,7 @@ medium.com](https://medium.com/mlearning-ai/use-python-to-send-outlook-emails-d6
 pip install PyMuPDF
 ```
 
-为了向您介绍这个包，我将介绍 PyMuPDF，它是用 Python 处理 PDF 的最有用和最强大的包之一。它涵盖了从提取、修改到导出等多种功能。
+为了向您介绍这个包，我将介绍`PyMuPDF`，它是用 Python 处理 PDF 的最有用和最强大的包之一。它涵盖了从提取、修改到导出等多种功能。
 
 要导入包，可以使用下面的代码。
 
@@ -73,15 +74,15 @@ import fitz as pymupdf
 
 我在下面的列表中总结了人们希望从 PDF 中提取的最常见的元素。
 
-*   基本信息
-*   文本
-*   形象
-*   桌子
-*   其他人
+* 基本信息
+* 文本
+* 形象
+* 桌子
+* 其他人
 
 让我们一个一个地看。
 
-> **1.1 基本信息**
+## 1.1 基本信息
 
 基本信息是指与文件结构或文件属性相关的信息，如页数、创建日期、作者等。
 
@@ -100,9 +101,9 @@ f.close()
 
 我认为代码是很容易解释的。这里我只介绍三种常用的方法供你参考，帮助你提取基本信息(`page_count`、`metadata`、`get_toc()`)。
 
-***备注:当我们使用自动化程序处理大量 pdf 文件时，其中一个技巧是检查修改日期，并将其作为程序启动的触发器。***
+备注：当我们使用自动化程序处理大量 pdf 文件时，其中一个技巧是检查修改日期，并将其作为程序启动的触发器。
 
-> **1.2 文本**
+## 1.2 文本
 
 我们一直关注的另一个信息是文本。让我们以*财年集锦*为例。
 
@@ -140,7 +141,7 @@ import re
 txt = re.sub("\nApple Inc. \| 2021 Form 10-K \| **\d+**\n", "", txt)
 ```
 
-> **1.3 图像**
+## 1.3 图像
 
 除了文本之外，还会提取一些图形或情节用于进一步分析。这里，我们使用品牌标志图像作为演示。
 
@@ -149,7 +150,8 @@ txt = re.sub("\nApple Inc. \| 2021 Form 10-K \| **\d+**\n", "", txt)
 第 1 页显示的带有图像的内容(照片由 [cyda](https://blog.cyda.hk/) 拍摄)
 
 为了提取图像，我们需要图像对象的交叉引用号(`xref`)。您可以将其视为 PDF 中对象的唯一标识。为了得到这个数字，我们需要利用函数`get_images`。通过使用函数`get_images`，我们按照下面的项目结构得到一个特定页面的图像列表。
-*(****xref****，smask，width，height，bpc，colorspace，alt.colorspace，name，filter)*
+
+*(`xref`，`smask`，`width`，`height`，`bpc`，`colorspace`，`alt.colorspace`，`name`，`filter`)*
 
 ```
 f = pymupdf.open(pdf_path)
@@ -158,7 +160,7 @@ print(img_list)
 f.close()
 ```
 
-*[(****489****，0，46，56，8，' DeviceRGB '，''，' Im1 '，' DCTDecode')]*
+*[(`489`，0，46，56，8，' DeviceRGB '，''，' Im1 '，' DCTDecode')]*
 
 所以我们现在知道苹果品牌 logo 图像交叉引用号是 489。接下来的工作是通过`extract_image`将图像导出。
 
@@ -172,9 +174,9 @@ img_f.close()
 f.close()
 ```
 
-> **1.4 表**
+## 1.4 表
 
-一个坏消息是，PyMuPDF 目前不支持直接提取表格，但是作为数据科学家，只要我们获得文本，我们就可以找到方法将其转换成我们希望的格式，对吗？
+一个坏消息是，`PyMuPDF`目前不支持直接提取表格，但是作为数据科学家，只要我们获得文本，我们就可以找到方法将其转换成我们希望的格式，对吗？
 
 下面我用目录作为例子。
 
@@ -206,71 +208,72 @@ table
 
 基本上，程序如下。
 
-1.  加载页面并获取文本。
-2.  设置指针索引，获取我们感兴趣的文本范围。
-3.  将文本拆分到列表中。
-4.  处理第 5 项中的换行文本问题。
-5.  将列表整形为 3 维，并将其转换为 dataframe。
-6.  搞定了。
+1. 加载页面并获取文本。
+2. 设置指针索引，获取我们感兴趣的文本范围。
+3. 将文本拆分到列表中。
+4. 处理第 5 项中的换行文本问题。
+5. 将列表整形为 3 维，并将其转换为 dataframe。
+6. 搞定了。
 
 ![](img/319647a7e3b53ec1a6ba522e02f142bc.png)
 
 表格摘录自 PDF(照片由 [cyda](https://blog.cyda.hk/) 拍摄)
 
-> **1.5 其他**
+## 1.5 其他
 
 除了上面列出的那些最常见的元素，我还为你的一些兴趣找到了一些额外罕见的组件及其相应的功能。
 
-*   超链接:`page.get_links()`
-*   注释:`page.annots()`
-*   表单字段:`page.widgets()`
+* 超链接：`page.get_links()`
+* 注释：`page.annots()`
+* 表单字段：`page.widgets()`
 
 # 第 2 部分—修改内容
 
 除了提取信息，PDF 的另一个操作是编辑文件，比如添加文本和图像。一般来说，这些类型的工作只能适用于 Adobe Acrobat DC 或其他 PDF 编辑器。然而，这些软件中的大多数都不是免费的，而在线 PDF 编辑器平台可能会在某种程度上导致安全问题。因此，我想分享我们如何利用 Python 来完成这些操作。
 
-*   **插入**新的一页
-*   **删除**页
-*   **添加**文本
-*   **添加**图片
-*   其他人
+* 插入新的一页
+* 删除页
+* 添加文本
+* 添加图片
+* 其他人
 
-> **2.1 插入一页**
+## 2.1 插入一页
 
 要插入页面，我们可以使用方法`new_page`。该参数将是您想要插入的页码。例如
 
-在第一页插入:`f.new_page(0)`
+在第一页插入：`f.new_page(0)`
 
-在最后一页插入:`f.new_page(-1)`
+在最后一页插入：`f.new_page(-1)`
 
-在第 6 页插入:`f.new_page(5)`
+在第 6 页插入：`f.new_page(5)`
 
 ```
 f = pymupdf.open(pdf_path)
-f.**new_page**(0, 612.0, 792.0)
+f.new_page(0, 612.0, 792.0)
 f.save("Modified.pdf")
 f.close()
 ```
 
-备注:您可能会注意到有三个参数，实际上它们指的是`(page number, width, height)`。
+备注：您可能会注意到有三个参数，实际上它们指的是`(page number, width, height)`。
 
-> **2.2 删除页面**
+## 2.2 删除页面
 
 要删除页面，您可以使用`delete_page`或`delete_pages`，但我建议使用后者，因为前者只能通过指定页码来删除单个页面，而后者可以指示页码范围，效率会更高。例如，如果我想只保留奇数页并删除所有偶数页，
 
 ```
 f = pymupdf.open(pdf_path)
 print('Original Page Number:', f.page_count)
-f.**delete_pages**(range(0, f.page_count, 2))
+f.delete_pages(range(0, f.page_count, 2))
 print('Modified Page Number:', f.page_count)
 f.save("Modified Apple Annual Report 2021.pdf")
 f.close()
 ```
 
-*原页码:82
-修改页码:41*
+*原页码：82*
 
-> **2.3 添加文本**
+*修改页码：41*
+
+## 2.3 添加文本
 
 要添加文本，我们需要一个文本编写器。
 
@@ -303,7 +306,7 @@ f.close()
 
 添加到 PDF 的文本(照片由 [cyda](https://blog.cyda.hk/) 拍摄)
 
-> **2.4 添加图像**
+## 2.4 添加图像
 
 要添加图像，我们只需指定用来放置图像的坐标`(x1, y1, x2, y2)`。
 
@@ -322,25 +325,28 @@ f.close()
 
 添加到 PDF 中的图像(照片由 [cyda](https://blog.cyda.hk/) 拍摄)
 
-> **2.5 其他**
+## 2.5 其他
 
 可用于编辑 PDF 的操作远不止上述操作。我列举了其中的一些，供你参考。
 
-*   移动页面:`f.move_page()`
-*   复制页面:`f.copy_page()`
-*   添加形状:`page.new_shape()`
-*   画线:`shape.draw_line()`
-*   绘制矩形:`shape.draw_rect()`
+* 移动页面：`f.move_page()`
+* 复制页面：`f.copy_page()`
+
+
+
+* 添加形状：`page.new_shape()`
+* 画线：`shape.draw_line()`
+* 绘制矩形：`shape.draw_rect()`
 
 # 第 3 部分—导出不同的格式
 
 在本教程结束之前，我想花一些话对 PDF 的输出格式。
 
-*   **分割**PDF。
-*   **合并**pdf。
-*   **导出**成图像。
+* **分割** PDF。
+* **合并** PDF。
+* **导出**成图像。
 
-> **3.1 PDF 分割**
+## 3.1 PDF 分割
 
 有时，我们希望拆分整个文件，只提取页面的子集以供进一步处理。诀窍很简单。我们只需创建一个名为`new_f`的新 PDF 对象，并使用`insert_pdf`方法插入页面并保存它。
 
@@ -353,9 +359,9 @@ new_f.close()
 f.close()
 ```
 
-> **3.2 PDF 合并**
+## 3.2 PDF 合并
 
-当您需要合并两个不同的 pdf 时，可以很容易地应用类似的技巧。基本上，我们打开两个 pdf，然后将第二个插入第一个，并保存它。
+当您需要合并两个不同的 PDF 时，可以很容易地应用类似的技巧。基本上，我们打开两个 PDF，然后将第二个插入第一个，并保存它。
 
 ```
 pdf1_path = 'Apple Annual Report 2021.pdf'
@@ -368,7 +374,7 @@ f1.close()
 f2.close()
 ```
 
-> **3.3 导出图像**
+## 3.3 导出图像
 
 最后，你们中的一些人可能有兴趣将 PDF 页面保存为图像。然后，您可以利用`get_pixmap()`功能将页面转换为像素地图对象，然后保存为 PNG。
 

@@ -1,4 +1,6 @@
-# 具有梯度的端到端推荐系统——第 3 部分:建立张量流模型
+
+
+# 具有梯度的端到端推荐系统——第 3 部分：建立张量流模型
 
 > 原文：<https://blog.paperspace.com/end-to-end-recommender-system-part-3-building-tensorflow-model/>
 
@@ -8,17 +10,22 @@
 
 ### 系列零件
 
-[第 1 部分:提出业务问题](https://blog.paperspace.com/end-to-end-recommender-system-part-1-business-problem/)
-[第 2 部分:准备数据](https://blog.paperspace.com/end-to-end-recommender-system-part-2-data-preparation/)
-[**第 3 部分:构建 TensorFlow 模型**](https://blog.paperspace.com/end-to-end-recommender-system-part-3-building-tensorflow-model/)
-[第 4 部分:调整模型以获得最佳性能](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)
-[第 5 部分:将模型部署到生产中](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)
-[第 6 部分:总结、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)
+[第 1 部分：提出业务问题](https://blog.paperspace.com/end-to-end-recommender-system-part-1-business-problem/)
+
+[第 2 部分：准备数据](https://blog.paperspace.com/end-to-end-recommender-system-part-2-data-preparation/)
+
+[**第 3 部分：构建 TensorFlow 模型**](https://blog.paperspace.com/end-to-end-recommender-system-part-3-building-tensorflow-model/)
+
+[第 4 部分：调整模型以获得最佳性能](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)
+
+[第 5 部分：将模型部署到生产中](https://blog.paperspace.com/end-to-end-recommender-system-part-5-deploying-model-production/)
+
+[第 6 部分：总结、结论和后续步骤](https://blog.paperspace.com/end-to-end-recommender-system-part-6-conclusion-next-steps/)
 
 ### 伴随材料
 
-*   本博客系列附带资料的主要位置是位于[https://github.com/gradient-ai/Deep-Learning-Recommender-TF](https://github.com/gradient-ai/Deep-Learning-Recommender-TF)的 GitHub 资源库。
-*   其中包含项目的笔记本`deep_learning_recommender_tf.ipynb`，可以在渐变笔记本或 JupyterLab 界面中运行，以及渐变工作流的 3 个文件:`workflow_train_model.py`、`workflow-train-model.yaml`和`workflow-deploy-model.yaml`。
+*   本博客系列附带资料的主要位置是位于 <https://github.com/gradient-ai/Deep-Learning-Recommender-TF> 的 GitHub 资源库。
+*   其中包含项目的笔记本`deep_learning_recommender_tf.ipynb`，可以在渐变笔记本或 JupyterLab 界面中运行，以及渐变工作流的 3 个文件：`workflow_train_model.py`、`workflow-train-model.yaml`和`workflow-deploy-model.yaml`。
 *   回购的目的是能够被使用和遵循，而不必参考博客系列，反之亦然，但它们相互补充。
 
 ### 注意
@@ -29,9 +36,9 @@
 
 ## 推荐模型
 
-现在我们有了合适的数据(来自第 2 部分)要传递给模型，我们可以继续使用 TensorFlow 构建我们的基本推荐器。
+现在我们有了合适的数据（来自第 2 部分）要传递给模型，我们可以继续使用 TensorFlow 构建我们的基本推荐器。
 
-对于用户来说，TensorFlow 模型的最简单形式——尤其是现在的 TensorFlow 2 比版本 1 更易于使用——是使用 Keras 的顺序层模型公式。这允许指定模型层(通常是神经网络)及其超参数。
+对于用户来说，TensorFlow 模型的最简单形式——尤其是现在的 TensorFlow 2 比版本 1 更易于使用——是使用 Keras 的顺序层模型公式。这允许指定模型层（通常是神经网络）及其超参数。
 
 一些更复杂的模型，比如那些层的非顺序排列的模型，可以用函数式 API 来指定。
 
@@ -43,7 +50,7 @@
 
 TensorFlow Recommenders library used in this project
 
-然而，我们并不完全从底层组件定义我们自己的模型，而是利用 TensorFlow 库 TensorFlow 推荐器( [TFRS](https://www.tensorflow.org/recommenders) )。这为推荐系统的公共组件实现了类，比如嵌入，然后可以使用子类化 API 组装这些嵌入。
+然而，我们并不完全从底层组件定义我们自己的模型，而是利用 TensorFlow 库 TensorFlow 推荐器（[TFRS](https://www.tensorflow.org/recommenders)）。这为推荐系统的公共组件实现了类，比如嵌入，然后可以使用子类化 API 组装这些嵌入。
 
 如果您熟悉 TensorFlow 推荐器教程，您可能认识本系列中的一些示例，但是我们强调的是构建一个具有数据准备和部署功能的端到端示例，而不是向推荐器本身添加功能。
 
@@ -55,7 +62,7 @@ TensorFlow Recommenders library used in this project
 
 为了从标题和用户的大列表到模型可以使用的低维表示，我们将这些特征转换成嵌入。
 
-嵌入的计算方法是将原始类别映射到整数(称为词汇表)，然后将它们转换到一个维数低得多的连续向量空间，比如 32。
+嵌入的计算方法是将原始类别映射到整数（称为词汇表），然后将它们转换到一个维数低得多的连续向量空间，比如 32。
 
 这些然后被传递到深度学习层，深度学习层预测用户评级并输出推荐。
 
@@ -67,7 +74,7 @@ TensorFlow Recommenders library used in this project
 
 基本排名模型通过创建计算嵌入的 TFRS 模型类来实例化。然后，它包含预测用户评级的深度学习层，计算每次训练迭代损失的代码，以及允许模型在训练和保存后进行部署的调用方法。
 
-该课程值得在此全面展示:
+该课程值得在此全面展示：
 
 ```py
 class MovielensModelBasicRanking(tfrs.models.Model):
@@ -147,7 +154,7 @@ cached_train = train.shuffle(ntimes_tr).batch(8192).cache()
 ... 
 ```
 
-对于 2 个批次，传递给模型的数据的形式(在编写分析时，应该总是进行完整性检查)是:
+对于 2 个批次，传递给模型的数据的形式（在编写分析时，应该总是进行完整性检查）是：
 
 ```py
 {'movie_title': array([b'Spanking the Monkey (1994)', b'Bob Roberts (1992)',
@@ -171,7 +178,7 @@ cached_train = train.shuffle(ntimes_tr).batch(8192).cache()
 
 省略号代表每个批次中未显示的其余字段。
 
-通过与原始原始输入数据中的一行进行比较，我们可以看到已经选择了正确的列`movie_title`和`user_id`:
+通过与原始原始输入数据中的一行进行比较，我们可以看到已经选择了正确的列`movie_title`和`user_id`：
 
 ```py
 {'bucketized_user_age': 45.0,
@@ -192,7 +199,7 @@ id 是类别而不是数字。目标评级*是*的数值，每一批的数据都
 
 ## 培训和结果
 
-模型训练遵循编译模型和运行拟合的标准张量流方法:
+模型训练遵循编译模型和运行拟合的标准张量流方法：
 
 ```py
 model_br = MovielensModelBasicRanking()
@@ -204,16 +211,16 @@ history_br = model_br.fit(cached_train, epochs=3, validation_data=cached_validat
 
 在第 4 部分中，我们将调整这些参数以提高性能，并展示除了使用笔记本之外，如何使用渐变工作流来训练模型。
 
-用于衡量模型性能的指标是预测用户评级与其真实评级之间的均方根误差(RMSE)。
+用于衡量模型性能的指标是预测用户评级与其真实评级之间的均方根误差（RMSE）。
 
-该模型的性能可以从历史中看出:
+该模型的性能可以从历史中看出：
 
 ```py
 rmse_br = history_br.history['root_mean_squared_error'][-1]
 print(f'Root mean squared error in user rating from training: {rmse_br:.2f}') 
 ```
 
-这给出了:
+这给出了：
 
 ```py
 Root mean squared error in user rating from training: 1.11 
@@ -221,7 +228,10 @@ Root mean squared error in user rating from training: 1.11
 
 换句话说，在 0-5 的范围内预测某人的电影评级的 RMSE 是 1.11。我们可以类似地从验证集中输出 RMSE，如果模型没有过度拟合数据，这应该是类似的。
 
-我们可以按如下方式查看该模型的摘要，其中我们看到了深度学习层和排名层:
+我们可以按如下方式查看该模型的摘要，其中我们看到了深度学习层和排名层：
+
+
+
 
 ```py
 model_br.summary()
@@ -244,7 +254,7 @@ Non-trainable params: 2
 _________________________________________________________________ 
 ```
 
-最后，我们可以在看不见的测试数据上评估模型，因为我们总是应该引用生产中现实的预期模型性能:
+最后，我们可以在看不见的测试数据上评估模型，因为我们总是应该引用生产中现实的预期模型性能：
 
 ```py
 eval_br = model_br.evaluate(cached_test, return_dict=True)
@@ -256,4 +266,4 @@ Root mean squared error in user rating from evaluation: 1.12
 
 ## 然后
 
-在[系列的第 4](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/) 部分- *[调整模型以获得最佳性能](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)* 中，我们将通过调整一些模型参数来改善上述结果，并展示如何在梯度工作流中完成培训，以充分利用自动化和可重复性。
+在[系列的第 4](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/) 部分 - *[调整模型以获得最佳性能](https://blog.paperspace.com/end-to-end-recommender-system-part-4-tuning-model-best-performance/)* 中，我们将通过调整一些模型参数来改善上述结果，并展示如何在梯度工作流中完成培训，以充分利用自动化和可重复性。

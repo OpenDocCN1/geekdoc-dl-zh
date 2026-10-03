@@ -1,8 +1,9 @@
+
 # 用人工智能创建逼真的 3D 效果图！
 
 > 原文：<https://pub.towardsai.net/create-realistic-3d-renderings-with-ai-e92a063381d9?source=collection_archive---------0----------------------->
 
-## [人工智能](https://towardsai.net/p/category/artificial-intelligence)
+## 人工智能
 
 ## 从几张图片到使用 AI 的 3D 模型！
 
@@ -17,6 +18,7 @@
 使用模型(NeROIC)的新颖视图合成。来自[项目页面](https://formyfamily.github.io/NeROIC/)的 Gif。
 
 那么，你可能会问，我们为什么要这么做？我想说答案很明显。对我来说，有很多很酷的应用程序，可以简单地拍摄一些物体的照片，并完美地合成 3D 模型，将其放在图像中，3D 场景中，甚至是视频游戏中。
+
 这确实很有前景，但要让这些模型逼真，照明是这些应用带来的另一个挑战。
 
 生成的模型看起来很准确，形状逼真，这很好，但是它如何融入新的场景呢？如果拍摄的照片中的光照条件不同，生成的模型看起来也不同，这取决于您查看它的角度，该怎么办？对我们来说，这自然会显得怪异和不切实际。这些是 Snapchat 和南加州大学在这项新研究中应对的挑战。
@@ -78,10 +80,13 @@ NeRF 方法。图片来自[纸张](https://arxiv.org/pdf/2003.08934.pdf)。
 ## 支持我:
 
 *   在 [**中**](https://whats-ai.medium.com/) 跟我来
+
 *   想进入 AI 或者提升技能，[看这个](https://www.louisbouchard.ai/learnai/)！
 
 ## 参考
 
 *   匡，z .，Olszewski，k .，柴，m .，黄，z .，Achlioptas，p .和 Tulyakov，s .，2022。NeROIC:来自在线图像集合的对象的神经渲染。[https://arxiv.org/pdf/2201.02533.pdf](https://arxiv.org/pdf/2201.02533.pdf)
+
 *   项目链接与伟大的视频演示:[https://formyfamily.github.io/NeROIC/](https://formyfamily.github.io/NeROIC/)
+
 *   代号:[https://github.com/snap-research/NeROIC](https://github.com/snap-research/NeROIC)

@@ -1,3 +1,4 @@
+
 # YOLO V5 来了！使用 YOLO V5 的自定义对象检测教程
 
 > 原文：<https://pub.towardsai.net/yolo-v5-is-here-custom-object-detection-tutorial-with-yolo-v5-12666ee1774e?source=collection_archive---------0----------------------->
@@ -43,10 +44,15 @@ YOLOv4 引入了一些令人震惊的新东西，它以很高的利润超过了 
 该部分包括如下所列的多个步骤，
 
 1.  准备数据集
+
 2.  环境设置
+
 3.  配置/修改文件和目录结构
+
 4.  培养
+
 5.  推理
+
 6.  结果
 
 本教程的代码可以在[的这个](https://github.com/mihir135/yolov5) GitHub 资源库中找到。
@@ -118,8 +124,11 @@ names: ['Elephant']
 为了训练约洛夫 5，格伦提出了 4 个版本。
 
 1.  yolov5-s 这是一个小版本
+
 2.  yolov5-m 这是一个中等版本
+
 3.  yolov5-l 这是一个大版本
+
 4.  yolov5-x 是一个特大号版本
 
 你可以在这里看到他们的对比。
@@ -135,11 +144,17 @@ python train.py --img 640 --batch 8 --epochs 30 --data ./data/elephant.yaml --cf
 ```
 
 *   — img:输入图像的大小
+
 *   —批次:批次大小
+
 *   -时期:时期的数量
+
 *   —数据:在步骤 3 中创建的 YAML 文件
+
 *   cfg:模型选择 YAML 文件。我在本教程中选择了“s”。
+
 *   —权重:应用迁移学习的权重文件，您可以在此处找到它们[。](https://drive.google.com/drive/folders/1Drs_Aiu7xx6S-ix95f9kNsA6ueKRpN2J)
+
 *   —设备:选择训练设备，“0”代表 GPU，“cpu”代表 CPU。
 
 该命令将立即开始模型训练。我已经决定训练 30 个纪元的模型。
@@ -163,7 +178,9 @@ python detect.py --source sample_img/  --weights weights/best.pt --conf 0.4
 ```
 
 *   —来源:输入图像目录或单个图像路径或视频路径
+
 *   -权重:训练模型路径
+
 *   — conf:置信度阈值
 
 这将处理输入并将输出存储在您的推理目录中。

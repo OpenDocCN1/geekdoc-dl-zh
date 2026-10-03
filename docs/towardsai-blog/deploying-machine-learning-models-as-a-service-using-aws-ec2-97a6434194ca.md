@@ -1,3 +1,4 @@
+
 # 使用 AWS EC2 将机器学习模型部署为服务
 
 > 原文：<https://pub.towardsai.net/deploying-machine-learning-models-as-a-service-using-aws-ec2-97a6434194ca?source=collection_archive---------1----------------------->
@@ -13,18 +14,17 @@
 建筑(使用 apps.diagrams.net 设计)
 
 > 在 EC2 上部署为服务的优势
-> 
+>
 > 1.我们可以创建自定义存储并存储数据(当我们使用 PAAS 将模型部署为 Web 应用程序时，这是做不到的。
-> 
+>
 > 2.性能(我们可以根据需要自动缩放实例)
-> 
+>
 > 3.安全性(我们可以通过添加安全组和 VPC 来控制谁可以使用服务)
 
 在本文中，我们将讨论
 
-1 .在 EC2 上部署 ML 模型
-
-2 .将 it 作为服务运行
+1. 在 EC2 上部署 ML 模型
+2. 将 it 作为服务运行
 
 # 在 EC2 上部署 ML 模型
 
@@ -125,7 +125,7 @@ nginx 服务器(图片由作者提供)
 cd /etc/nginx/sites-enabled/
 ```
 
-*   我们需要在(/etc/nginx/sites-enabled)文件夹中编写自己的配置文件，以便在所需的端口上运行 flask 应用程序。
+*   我们需要在(`/etc/nginx/sites-enabled`)文件夹中编写自己的配置文件，以便在所需的端口上运行 flask 应用程序。
 
 ```
 sudo vim FlaskApp

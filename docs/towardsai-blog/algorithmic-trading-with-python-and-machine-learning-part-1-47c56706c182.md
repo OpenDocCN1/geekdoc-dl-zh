@@ -1,3 +1,5 @@
+
+
 # 用 Python 和机器学习进行算法交易第 1 部分
 
 > 原文：<https://pub.towardsai.net/algorithmic-trading-with-python-and-machine-learning-part-1-47c56706c182?source=collection_archive---------1----------------------->
@@ -10,7 +12,7 @@
 
 资料来源:unsplash.com
 
-*** *注*** *:本文是系列的第一篇，以后还会有很多。开始这个系列背后的动机是将机器学习的知识与算法交易相结合，并为投资组合管理和交易构建健壮的应用程序。整个系列中提到的任何方法或策略都可能有不同的基本假设。作者不会对应用上述策略造成的财务损失承担任何责任，因为本系列的唯一目的是提供算法交易。此外，作者不属于任何提到的资源。* *
+**注**:本文是系列的第一篇，以后还会有很多。开始这个系列背后的动机是将机器学习的知识与算法交易相结合，并为投资组合管理和交易构建健壮的应用程序。整个系列中提到的任何方法或策略都可能有不同的基本假设。作者不会对应用上述策略造成的财务损失承担任何责任，因为本系列的唯一目的是提供算法交易。此外，作者不属于任何提到的资源。
 
 从柜台上的叫卖到移动应用，交易在过去的几十年里有了显著的进步。这一进步使得交易[股票](https://www.investopedia.com/terms/e/equity.asp)、[债券](https://www.investopedia.com/terms/b/bond.asp)、[ETF](https://www.investopedia.com/terms/e/etf.asp)、[CFD](https://www.investopedia.com/terms/c/contractfordifferences.asp#:~:text=A%20contract%20for%20differences%20(CFD)%20is%20an%20arrangement%20made%20in,goods%20or%20securities%20with%20CFDs.)等成为可能。，适用于所有人(取决于您居住的国家)。虽然经纪人提供的图形用户界面很容易使用，但在管理大型投资组合、参与日间交易、分析或跟踪大量金融工具等时，它会变得非常痛苦。这就是算法交易拯救我们的地方。
 
@@ -25,8 +27,7 @@
 
 根据 Dorn 等人的观点，
 
-> 金融市场交易是一项重要的经济活动。交易对于进出市场是必要的，把不需要的现金
-> 投入市场，当需要钱的时候再兑换回现金。他们还需要在市场内转移资金，用一种资产交换另一种资产，管理风险，利用未来价格变动的信息。
+> 金融市场交易是一项重要的经济活动。交易对于进出市场是必要的，把不需要的现金投入市场，当需要钱的时候再兑换回现金。他们还需要在市场内转移资金，用一种资产交换另一种资产，管理风险，利用未来价格变动的信息。
 
 算法交易没有统一的定义。尽管如此，它仍然可以被定义为不同金融工具的交易，如[股票](https://www.investopedia.com/terms/e/equity.asp)、[债券](https://www.investopedia.com/terms/b/bond.asp)、[ETF](https://www.investopedia.com/terms/e/etf.asp)、[差价合约](https://www.investopedia.com/terms/c/contractfordifferences.asp#:~:text=A%20contract%20for%20differences%20(CFD)%20is%20an%20arrangement%20made%20in,goods%20or%20securities%20with%20CFDs.)等。，用一些算法。在这种情况下，算法由数理逻辑和指令组成，用于分析金融数据并做出适当的交易决策。
 
@@ -76,7 +77,7 @@ IEX 云提供了获取各种财务数据的 API。关于他们 API 的详细文�
 
 要开始使用 IEX 云，请在此[页面](https://iexcloud.io/pricing/)的“开始”包下注册(免费开始)。注册后，按照此[页面](https://intercom.help/iexcloud/en/articles/2915433-testing-with-the-iex-cloud-sandbox)中提到的步骤设置沙盒环境，并获取 API 令牌以访问 IEX 云 API 获取数据。沙盒环境对于初始测试非常有用。它不提供实际数据，但是可以方便地测试我们获取数据的代码是否工作。此外，对于沙盒环境，API 调用的数量没有限制。
 
-一旦你成功地设置了你的沙盒环境，如下所述将你的公共 API 令牌保存在`secret.cfg`文件中(记住，永远不要共享或发布你的`secret.cfg`文件。如果你将你的代码发布到 GitHub，那么将`secret.cfg`放在`.gitignore`中
+一旦你成功地设置了你的沙盒环境，如下所述将你的公共 API 令牌保存在`secret.cfg`文件中(记住，永远不要共享或发布你的`secret.cfg`文件。如果你将你的代码发布到 GitHub，那么将`secret.cfg`放在`.gitignore`中)
 
 建立`secret.cfg`文件后，按照下面的代码访问 TSLA(特斯拉公司)的数据(假的)
 
@@ -97,3 +98,4 @@ https://cloud.iexapis.com/v1/
 *   多恩、安妮、丹尼尔·多恩和保罗·桑缪勒。2008."人们为什么要交易？"应用金融杂志(秋季/冬季):37–50。
 
 更多文章关注我。请随时通过 LinkedIn 联系我。谢谢大家！
+

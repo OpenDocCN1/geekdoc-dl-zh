@@ -1,3 +1,4 @@
+
 # 使用 Python 进行投资组合管理——投资组合分配
 
 > 原文：<https://pub.towardsai.net/portfolio-management-using-python-part-1-portfolio-allocation-df0fe9147ab?source=collection_archive---------3----------------------->
@@ -18,17 +19,17 @@
 
 根据用户的投资目标、风险容忍度和投资期限平衡投资组合资产的风险和回报的投资策略称为投资组合配置。
 
-# 如何用 python 实现？
+# 如何用 Python 实现？
 
 **→进口包装**
 
-熊猫之类的基本包会进口。与它一起，Quandl 包被导入以获取数据。
+熊猫之类的基本包会进口。与它一起，`quandl`包被导入以获取数据。
 
 ```
-**>>> import** pandas **as** pd
-**>>> import** quandl
-**>>> import** matplotlib.pyplot **as** plt
-**>>> %**matplotlib inline
+>>> import pandas as pd
+>>> import quandl
+>>> import matplotlib.pyplot as plt
+>>> %matplotlib inline
 ```
 
 **→数据**
@@ -36,16 +37,17 @@
 开始和结束日期已确定，在此期间将提取和处理数据。
 
 ```
->>> start **=** pd.to_datetime('2014-01-01')
->>> end **=** pd.to_datetime('2016-01-01')
+>>> start = pd.to_datetime('2014-01-01')
+>>> end = pd.to_datetime('2016-01-01')
 ```
 
 然后提取三家公司的数据。他们是脸书、苹果和推特。由于将使用第 11 列来完成分析，因此获得了调整为关闭的第 11 列。
 
 ```
->>> fb **=** quandl.get('WIKI/FB.11',start_date**=**start, end_date**=**end)
->>> twtr **=** quandl.get('WIKI/TWTR.11',start_date**=**start, end_date**=**end)
->>> aapl **=** quandl.get('WIKI/AAPL.11',start_date**=**start, end_date**=**end)>>> fb.head()
+>>> fb = quandl.get('WIKI/FB.11',start_date=start, end_date=end)
+>>> twtr = quandl.get('WIKI/TWTR.11',start_date=start, end_date=end)
+>>> aapl = quandl.get('WIKI/AAPL.11',start_date=start, end_date=end)
+>>> fb.head()
 ```
 
 ![](img/e38349aa50af252861fe3e7f074cde54.png)
@@ -67,8 +69,9 @@
 因此，首先将计算标准化回报，即每个指数的调整后收盘值除以调整后收盘值的初始值。
 
 ```
-**>>> for** s_df **in** (fb,twtr,aapl):
-        s_df['Normalized Return'] **=** s_df['Adj. Close']**/**s_df.iloc[0]['Adj. Close']>>> fb.head()
+>>> for s_df in (fb,twtr,aapl):
+        s_df['Normalized Return'] = s_df['Adj. Close']/s_df.iloc[0]['Adj. Close']
+>>> fb.head()
 ```
 
 ![](img/848faaec62d3801b68f1e685a9d23b2c.png)
@@ -78,8 +81,9 @@
 现在让我们假设这三只股票的分配。50%的资金分配给脸书股票，30%的资金分配给 Twitter 股票，20%的资金分配给苹果股票。所以现在分配是通过百分比乘以收益得出的。
 
 ```
-**>>> for** s_df, allocation **in** zip((fb,twtr,aapl),[0.5,0.3,0.2]):
-        s_df['Allocation'] **=** s_df['Normalized Return']*****allocation>>> fb.head()
+>>> for s_df, allocation in zip((fb,twtr,aapl),[0.5,0.3,0.2]):
+        s_df['Allocation'] = s_df['Normalized Return']*allocation
+>>> fb.head()
 ```
 
 ![](img/5f6d19dfc0ec75d5c265c0cea988d15a.png)
@@ -89,8 +93,10 @@
 假设投入 10 万卢比。因此，根据这一点，将计算位置值，这是分配和投资的乘积。
 
 ```
->>> investment **=** 100000**>>> for** s_df **in** (fb,twtr,aapl):
-        s_df['Position value'] **=** s_df['Allocation'] ***** investment>>> fb.head()
+>>> investment = 100000
+>>> for s_df in (fb,twtr,aapl):
+        s_df['Position value'] = s_df['Allocation'] * investment
+>>> fb.head()
 ```
 
 ![](img/942a786b807f4031962aa348ad594210.png)
@@ -100,14 +106,16 @@
 现在让我们看看所有股票的头寸价值。
 
 ```
->>> position_values **=** pd.concat([fb['Position value'],
->>> twtr['Position value'],aapl['Position value']],axis**=**1)>>> position_values.head()
+>>> position_values = pd.concat([fb['Position value'],
+>>> twtr['Position value'],aapl['Position value']],axis=1)
+>>> position_values.head()
 ```
 
 ![](img/bf51bd75c268ac14a2d01c16da14e436.png)
 
 ```
->>> position_values.columns **=** ['Facebook position values','Twitter position values', 'Apple position values']>>> position_values.head()
+>>> position_values.columns = ['Facebook position values','Twitter position values', 'Apple position values']
+>>> position_values.head()
 ```
 
 ![](img/d42d48a34786f1706a759740f7601b39.png)
@@ -115,7 +123,8 @@
 现在可以通过对所有股票头寸值求和来计算总头寸。
 
 ```
->>> position_values['Total position value'] **=** position_values.sum(axis**=**1)>>> position_values.head()
+>>> position_values['Total position value'] = position_values.sum(axis=1)
+>>> position_values.head()
 ```
 
 ![](img/98a570e79d233362e79f6c65dff20314.png)
@@ -133,7 +142,7 @@
 所以记住最初的投资是 10 万卢比，通过绘图，我们可以想象到期末这笔钱是增加了还是减少了，以及它的趋势。
 
 ```
->>> position_values['Total position value'].plot(figsize**=**(10,8))
+>>> position_values['Total position value'].plot(figsize=(10,8))
 >>> plt.title('Total portfolio value')
 ```
 
@@ -144,7 +153,7 @@
 股票位置值也可以单独绘制，以了解股票如何增长。
 
 ```
->>> position_values.drop('Total position value',axis**=**1).plot(figsize**=**(10,8))
+>>> position_values.drop('Total position value',axis=1).plot(figsize=(10,8))
 ```
 
 ![](img/8e24846061b14c37c7f112424b17ae66.png)
@@ -161,23 +170,23 @@
 
 ![](img/b271cdc26704aef9d4a905e6d083e39e.png)
 
-为了计算每日回报，将使用 pandas 函数“pct_change”。它计算当前元素和前一个元素之间的百分比变化。要移动的周期为 1。
+为了计算每日回报，将使用 pandas 函数`pct_change`。它计算当前元素和前一个元素之间的百分比变化。要移动的周期为 1。
 
 ```
->>> position_values['Daily return'] **=** position_values['Total position value'].pct_change(1)
+>>> position_values['Daily return'] = position_values['Total position value'].pct_change(1)
 >>> position_values.head()
 ```
 
 ![](img/7b2f1a5bdc50d5a73a89ae691309a910.png)
 
-平均日收益率可以通过对日收益率调用 mean()函数得到。
+平均日收益率可以通过对日收益率调用`mean()`函数得到。
 
 ```
 >>> position_values['Daily return'].mean()
 0.0007122766289206966
 ```
 
-标准差可以通过调用每日回报的“std()”函数来计算。
+标准差可以通过调用每日回报的`std()`函数来计算。
 
 ```
 >>> position_values['Daily return'].std()
@@ -194,24 +203,24 @@
 
 **其中:**
 
-Rp=投资组合的回报
+`Rp`=投资组合的回报
 
-Rf =无风险利率
+`Rf` =无风险利率
 
 *σp*=投资组合超额收益的标准差
 
 这里单位无风险利率被认为是 0。
 
 ```
->>> sharpe_r **=** position_values['Daily return'].mean()**/**position_values['Daily return'].std()
+>>> sharpe_r = position_values['Daily return'].mean()/position_values['Daily return'].std()
 >>> sharpe_r
 0.04314213129687704
 ```
 
-年度夏普比率可以通过将“k”值乘以夏普比率来计算。“k”值是营业天数的根。有 252 天进行贸易业务，因此 k=252。
+年度夏普比率可以通过将`k`值乘以夏普比率来计算。`k`值是营业天数的根。有 252 天进行贸易业务，因此`k=252`。
 
 ```
->>> annual_sharpe_r **=** sharpe_r ***** (252******0.5)
+>>> annual_sharpe_r = sharpe_r * (252**0.5)
 >>> annual_sharpe_r
 0.6848601026449987
 ```
@@ -221,5 +230,7 @@ Rf =无风险利率
 > *参考笔记本* [*此处*](https://github.com/jayashree8/Finance_Trading_In_Python/blob/main/Portfolio%20management/Portfolio%20allocation.ipynb) *。*
 
 > *联系我:*[*LinkedIn*](https://www.linkedin.com/in/jayashree-domala8/)
+
 > 
+
 > *查看我的其他作品:* [*GitHub*](https://github.com/jayashree8)

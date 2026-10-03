@@ -1,3 +1,4 @@
+
 # 人工智能电影制作人！
 
 > 原文：<https://pub.towardsai.net/make-a-video-the-ai-film-maker-85bced0904bb?source=collection_archive---------3----------------------->
@@ -8,15 +9,15 @@
 
 ## 观看视频
 
-Meta AI 的新模型 make-a-video 问世了，简单来说就是:它从文本中生成视频。它不仅能够生成视频，而且是新的最先进的方法，比以往任何时候都能够生成更高质量和更连贯的视频！
+Meta AI 的新模型 `make-a-video` 问世了，简单来说就是：它从文本中生成视频。它不仅能够生成视频，而且是新的最先进的方法，比以往任何时候都能够生成更高质量和更连贯的视频！
 
 你可以把这个模型看作是视频的稳定扩散模型。在能够生成图像之后的下一步。这些信息你肯定已经在新闻网站上看到过，或者只是通过阅读文章的标题，但是你还不知道它到底是什么，以及它是如何工作的。
 
-Make-A-Video 是 Meta AI 的最新出版物，它允许你从文本输入中生成一个短视频，就像这样。
+`Make-A-Video` 是 Meta AI 的最新出版物，它允许你从文本输入中生成一个短视频，就像这样。
 
 ![](img/ab301072bcab99857a655fed3047ffc6.png)
 
-一只穿着红色斗篷的超级英雄套装的狗飞过天空。辛格等人用 Make-A-Video 生成的视频(Meta AI)，2022。
+一只穿着红色斗篷的超级英雄套装的狗飞过天空。辛格等人用 `Make-A-Video` 生成的视频(Meta AI)，2022。
 
 因此，您不仅必须生成同一主题和场景的多个帧，而且还必须在时间上保持一致，从而增加了图像生成任务的复杂性。你不能简单地用 [DALLE](https://www.louisbouchard.ai/openais-new-model-dall-e-2-is-amazing/) 生成 60 张图像并生成一个视频。它只会看起来很糟糕，没有任何现实意义。
 
@@ -24,7 +25,7 @@ Make-A-Video 是 Meta AI 的最新出版物，它允许你从文本输入中生�
 
 通常，您需要大量的文本-视频对来训练您的模型，以便从文本输入中生成这样的视频，但在这种情况下不是这样。由于这种数据真的很难获得，而且训练成本超级昂贵，所以他们处理这个问题的方式不同。
 
-另一种方法是采用最佳的文本到图像模型，并将其应用于视频，这就是 Meta AI 在他们刚刚发布的一篇研究论文中所做的。在他们的例子中，文本到图像模型是 Meta 的另一个模型，叫做 Make-A-Scene，如果你想了解它，我在以前的文章中已经介绍过了。但是你如何调整这样一个模型来考虑时间呢？您可以为您的模型添加时空管道，以便能够处理视频。
+另一种方法是采用最佳的文本到图像模型，并将其应用于视频，这就是 Meta AI 在他们刚刚发布的一篇研究论文中所做的。在他们的例子中，文本到图像模型是 Meta 的另一个模型，叫做 `Make-A-Scene`，如果你想了解它，我在以前的文章中已经介绍过了。但是你如何调整这样一个模型来考虑时间呢？您可以为您的模型添加时空管道，以便能够处理视频。
 
 ![](img/3e835c9fcc75c5cb4630669010b914ae.png)
 
@@ -36,7 +37,7 @@ Make-A-Video 是 Meta AI 的最新出版物，它允许你从文本输入中生�
 
 在文本到图像方法中使用的常规二维卷积模块之后添加一维卷积模块。
 
-我们还希望用文本输入来指导我们的世代，这将非常类似于使用剪辑嵌入的图像模型。如果你不熟悉这个方法，我会在我的稳定扩散视频中详细介绍这个过程。但是，当混合文本特征和图像特征时，他们还会添加空间维度，做同样的事情:保留我在制作场景视频中描述的注意力模块，并添加一维注意力模块以考虑时间因素——复制粘贴图像生成器模型，并复制一个维度的生成模块以获得所有 16 个初始帧。
+我们还希望用文本输入来指导我们的世代，这将非常类似于使用剪辑嵌入的图像模型。如果你不熟悉这个方法，我会在我的稳定扩散视频中详细介绍这个过程。但是，当混合文本特征和图像特征时，他们还会添加空间维度，做同样的事情：保留我在制作场景视频中描述的注意力模块，并添加一维注意力模块以考虑时间因素——复制粘贴图像生成器模型，并复制一个维度的生成模块以获得所有 16 个初始帧。
 
 ![](img/3cdece826b7295f91e9f5da0d7b78406.png)
 
@@ -52,17 +53,20 @@ Make-A-Video 是 Meta AI 的最新出版物，它允许你从文本输入中生�
 
 ![](img/3c0693384a0f713c825b68c14b0d7ef3.png)
 
-小丑鱼游过珊瑚礁。辛格等人用 Make-A-Video 生成的视频(Meta AI)，2022。
+小丑鱼游过珊瑚礁。辛格等人用 `Make-A-Video` 生成的视频(Meta AI)，2022。
 
 当然，结果还不完美，就像文本到图像的模型一样，但是我们知道进展有多快。
 
-这是这篇伟大论文中 Meta AI 如何成功解决文本到视频任务的概述。如果你想了解他们的方法，所有的链接都在描述中。社区也已经在开发 PyTorch 实现，所以如果您想自己实现它，请继续关注！
+这是这篇伟大论文中 Meta AI 如何成功解决文本到视频任务的概述。如果你想了解他们的方法，所有的链接都在描述中。社区也已经在开发 `PyTorch` 实现，所以如果您想自己实现它，请继续关注！
 
 感谢大家看完整个视频，下期再来一篇惊艳的论文！
 
 ## 参考
 
-梅塔的博文:[https://ai.facebook.com/blog/generative-ai-text-to-video/](https://ai.facebook.com/blog/generative-ai-text-to-video/)
-辛格等人(梅塔艾)，2022，《制作视频:没有文本-视频数据的文本-视频生成》，[https://makeavideo.studio/Make-A-Video.pdf](https://makeavideo.studio/Make-A-Video.pdf)
-《制作视频》(官方页面):[https://makeavideo.studio/?FB clid = iwar 0 tu L9 UC 6 kjzamojhcngamunp 9 bzbyhlmdouvej 9 leyyfl 9 awry 4 seqgw 4](https://makeavideo.studio/?fbclid=IwAR0tuL9Uc6kjZaMoJHCngAMUNp9bZbyhLmdOUveJ9leyyfL9awRy4seQGW4)
-py torch 实现:[https://github.com/lucidrains/make-a-video-pytorch](https://github.com/lucidrains/make-a-video-pytorch)
+梅塔的博文：[https://ai.facebook.com/blog/generative-ai-text-to-video/](https://ai.facebook.com/blog/generative-ai-text-to-video/)
+
+辛格等人(梅塔艾)，2022，《制作视频：没有文本-视频数据的文本-视频生成》，[https://makeavideo.studio/Make-A-Video.pdf](https://makeavideo.studio/Make-A-Video.pdf)
+
+《制作视频》(官方页面)：[https://makeavideo.studio/?FB clid = iwar 0 tu L9 UC 6 kjzamojhcngamunp 9 bzbyhlmdouvej 9 leyyfl 9 awry 4 seqgw 4](https://makeavideo.studio/?fbclid=IwAR0tuL9Uc6kjZaMoJHCngAMUNp9bZbyhLmdOUveJ9leyyfL9awRy4seQGW4)
+
+`PyTorch` 实现：[https://github.com/lucidrains/make-a-video-pytorch](https://github.com/lucidrains/make-a-video-pytorch)

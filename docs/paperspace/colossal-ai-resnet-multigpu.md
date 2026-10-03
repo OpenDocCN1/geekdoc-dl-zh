@@ -1,24 +1,25 @@
+
 # 使用庞氏人工智能在多 GPU 梯度笔记本上训练深度学习分类器
 
 > 原文：<https://blog.paperspace.com/colossal-ai-resnet-multigpu/>
 
-委婉地说，确定运行分布式多 gpu 深度学习脚本的理想框架可能是一个挑战。有各种各样的选择，如 [DeepSpeed](https://github.com/microsoft/DeepSpeed) 、 [Horovod](https://github.com/horovod/horovod) 或 [Apache Singha](https://singa.apache.org/) ，每一种都有不同的优缺点。许多这些库仍在积极开发和改进中，因此任何超越竞争对手的更好选择都为时过早。因此，选择使用哪个库既需要时间和实践，也需要预知适应库通常不同的方法带来的总体复杂性。
+委婉地说，确定运行分布式多 GPU 深度学习脚本的理想框架可能是一个挑战。有各种各样的选择，如 [DeepSpeed](https://github.com/microsoft/DeepSpeed) 、 [Horovod](https://github.com/horovod/horovod) 或 [Apache Singha](https://singa.apache.org/) ，每一种都有不同的优缺点。许多这些库仍在积极开发和改进中，因此任何超越竞争对手的更好选择都为时过早。因此，选择使用哪个库既需要时间和实践，也需要预知适应库通常不同的方法带来的总体复杂性。
 
-虽然开始可能很难，但是并行和分布式计算库是一个非常强大的工具，其通用性不可低估。处理大数据在计算上非常昂贵，只有在使用深度学习技术时，成本才会增加。特别是，使用大型神经网络架构(如图像生成 GANs)的 DL 任务，在不耗尽内存的情况下，不可能在单个 GPU 上运行。因此，在一台机器上执行许多基线 DL 任务越来越低效。
+虽然开始可能很难，但是并行和分布式计算库是一个非常强大的工具，其通用性不可低估。处理大数据在计算上非常昂贵，只有在使用深度学习技术时，成本才会增加。特别是，使用大型神经网络架构（如图像生成 GANs）的 DL 任务，在不耗尽内存的情况下，不可能在单个 GPU 上运行。因此，在一台机器上执行许多基线 DL 任务越来越低效。
 
-我们建议您查看的分布式深度学习库之一是来自 HPC-AI Tech 的[庞氏人工智能](https://github.com/hpcaitech/ColossalAI)，该库于 2021 年 10 月由卞等人在“庞氏人工智能:用于大规模并行训练的统一深度学习系统”中首次介绍。庞氏人工智能是“一个统一的并行训练系统，旨在无缝集成不同范式的并行化技术，包括数据并行、流水线并行、多张量并行和序列并行” [(1)](https://arxiv.org/abs/2110.14883) 。庞氏人工智能在简化和促进 PyTorch 深度学习代码适应分布式系统方面做得非常好。
+我们建议您查看的分布式深度学习库之一是来自 HPC-AI Tech 的[庞氏人工智能](https://github.com/hpcaitech/ColossalAI)，该库于 2021 年 10 月由卞等人在“庞氏人工智能：用于大规模并行训练的统一深度学习系统”中首次介绍。庞氏人工智能是“一个统一的并行训练系统，旨在无缝集成不同范式的并行化技术，包括数据并行、流水线并行、多张量并行和序列并行” [(1)](https://arxiv.org/abs/2110.14883) 。庞氏人工智能在简化和促进 PyTorch 深度学习代码适应分布式系统方面做得非常好。
 
 在这篇博文中，我们将看看一个来自[巨型人工智能示例报告](https://github.com/hpcaitech/ColossalAI-examples)的样本演示的改编，该报告在梯度笔记本上运行的 [CIFAR10 数据集](https://www.cs.toronto.edu/~kriz/cifar.html)上训练 ResNet34 分类器。所提供的用于执行分布式培训的方法是高度可修改的，因此读者可以期望能够学习本教程并将相同的思想应用到许多不同的应用程序中。
 
 ## 入门指南
 
-转到您选择的团队和项目空间中的[渐变笔记本创建页面](https://console.paperspace.com/)。在那里，从推荐的选项中选择 PyTorch 运行时，然后向下滚动到机器选择部分。如果您有增长计划，您可以访问几个多 gpu 笔记本，包括 A4000 x 2、A6000 x 2、A6000 x 4 和 A100 GPU x 2 实例的选项。如果你不是，不要担心！庞大的人工智能在单 GPU 和多 GPU 环境中都可以工作。因此，免费用户甚至可以在免费的 GPU 笔记本上学习本教程。
+转到您选择的团队和项目空间中的[渐变笔记本创建页面](https://console.paperspace.com/)。在那里，从推荐的选项中选择 PyTorch 运行时，然后向下滚动到机器选择部分。如果您有增长计划，您可以访问几个多 GPU 笔记本，包括 A4000 x 2、A6000 x 2、A6000 x 4 和 A100 GPU x 2 实例的选项。如果你不是，不要担心！庞大的人工智能在单 GPU 和多 GPU 环境中都可以工作。因此，免费用户甚至可以在免费的 GPU 笔记本上学习本教程。
 
-我们用的是 A6000 x 2。完成机器选择后，在切换“高级选项”设置之前，滚动到页面底部。将工作区的 URL 设置为相关的 GitHub repo:[https://github.com/hpcaitech/ColossalAI-examples](https://github.com/hpcaitech/ColossalAI-examples)
+我们用的是 A6000 x 2。完成机器选择后，在切换“高级选项”设置之前，滚动到页面底部。将工作区的 URL 设置为相关的 GitHub repo：[https://github.com/hpcaitech/ColossalAI-examples](https://github.com/hpcaitech/ColossalAI-examples)
 
 粘贴完网址后，您可以使用左下角的按钮启动笔记本。这将使你进入跑步笔记本。
 
-一旦进入运行中的笔记本，先去终端(或者在笔记本中使用 line magic)新建一个目录`CIFAR10`。我们以后会需要它。接下来，导航到文件夹`image/resnet`，点击文件 [`run_resnet_cifar10_with_engine.py`](https://github.com/hpcaitech/ColossalAI-Examples/blob/main/image/resnet/run_resnet_cifar10_with_engine.py) 。当我们调用训练循环时，我们将进行一些编辑以使其运行顺畅(稍后)。
+一旦进入运行中的笔记本，先去终端（或者在笔记本中使用 line magic）新建一个目录`CIFAR10`。我们以后会需要它。接下来，导航到文件夹`image/resnet`，点击文件 [`run_resnet_cifar10_with_engine.py`](https://github.com/hpcaitech/ColossalAI-Examples/blob/main/image/resnet/run_resnet_cifar10_with_engine.py) 。当我们调用训练循环时，我们将进行一些编辑以使其运行顺畅（稍后）。
 
 ## 庞大的人工智能方法论
 
@@ -39,7 +40,7 @@ from tqdm import tqdm
 
 The imports for the ResNet CIFAR10 training script
 
-现在我们已经在脚本中了，我们可以开始浏览代码了。让我们先走一遍用于训练的每个步骤，然后评估文件中描述的数据集。上面是运行这个脚本的相关导入。在运行下面的代码之前，一定要安装庞 AI 和 Torchvision。您可以通过在终端中运行以下命令来轻松安装它们:`pip install torchvision colossalai`
+现在我们已经在脚本中了，我们可以开始浏览代码了。让我们先走一遍用于训练的每个步骤，然后评估文件中描述的数据集。上面是运行这个脚本的相关导入。在运行下面的代码之前，一定要安装庞 AI 和 Torchvision。您可以通过在终端中运行以下命令来轻松安装它们：`pip install torchvision colossalai`
 
 ```py
 def main():
@@ -98,7 +99,7 @@ def main():
                                      )
 ```
 
-接下来，我们加载 CIFAR10 的测试和培训部分的数据集。我们选择将 CIFAR10 的`root`变量(以及它的目录位置)更改为`/notebooks`目录，以便于交互。
+接下来，我们加载 CIFAR10 的测试和培训部分的数据集。我们选择将 CIFAR10 的`root`变量（以及它的目录位置）更改为`/notebooks`目录，以便于交互。
 
 在每种情况下，我们将图像转换为张量，并对它们进行归一化。提供的平均值和标准偏差是之前根据 [PyTorch CIFAR repo](https://github.com/kuangliu/pytorch-cifar) 计算的。完成后，`get_dataloader`函数实例化我们将在训练循环中使用的数据加载器。图像被混洗，从前面使用的配置文件读取的批量大小是 128。
 
@@ -171,9 +172,9 @@ logger.info(
 
 A two epoch training cycle leaves us with a mediocre train loss of 1.8014, test loss of 1.4863, acc of 0.3589, and final learning rate of 0
 
-要运行`run_resnet_cifar10_with_engine.py`脚本，我们需要做的就是在终端中导航到`notebooks/ColossalAI-Examples/image/resnet`并输入以下代码:
+要运行`run_resnet_cifar10_with_engine.py`脚本，我们需要做的就是在终端中导航到`notebooks/ColossalAI-Examples/image/resnet`并输入以下代码：
 
-`python -m torch.distributed.launch --nproc_per_node <number of GPU nodes you want to use> --master_addr localhost --master_port 29500  run_resnet_cifar10_with_engine.py`
+`python -m torch.distributed.launch --nproc_per_node <number of GPU nodes you want to use> --master_addr localhost --master_port 29500  run_resnet_cifar10_with_engine.py`
 
 这将在输出准确度和相关损失度量之前，运行您的训练循环预定次数。我选择为两个运行我的，因为我有两个可用的，但这也将在单个 GPU 实例上运行得很好。
 

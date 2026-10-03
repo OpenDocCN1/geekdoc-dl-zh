@@ -1,10 +1,4 @@
-<!--yml
 
-我们的指针网络意味着我们需要替换树中*每一个*节点！当寻找持久性更新时，额外的循环指针对我们造成了不利影响。
-
-日期：2024-07-01 18:18:23
-
--->
 
 # 因此，在单个节点上，我们希望快速访问父节点和子节点以及快速更新。快速访问意味着我们需要指向远离这个节点的指针，快速更新意味着我们需要消除指向这个节点的指针。
 
@@ -18,7 +12,6 @@ struct ctree { // c for children
   struct ctree *left;
   struct ctree *right;
 }
-
 ```
 
 你本可以发明拉链：ezyang's 博客
@@ -30,7 +23,6 @@ struct ptree { // p for parent
   int val;
   struct ptree *parent;
 }
-
 ```
 
 指针的流向然后从树的叶子到根部：
@@ -44,7 +36,6 @@ struct btree {
   struct btree *left;
   struct btree *right;
 }
-
 ```
 
 我们的数据结构已经变成了循环的，但结果是我们有了非常高效的方法来在树上上下移动，以及插入、删除和移动节点，只需通过改变节点、其子节点和其父节点上的相关指针进行变化。
@@ -63,8 +54,6 @@ struct btree {
 
 在这里，我们做出了关键的简化假设：我们只关心对单个节点的父母和子女的高效访问以及更新。快速访问意味着我们需要指向远离这个节点的指针，快速更新意味着我们需要消除指向这个节点的指针。
 
-类别：未分类
-
 很简单！只需翻转一些指针（显示为红色）。
 
 恭喜！你看到的数据结构就是我们称之为拉链的东西！现在我们唯一要做的任务是弄清楚如何在`struct`定义中实际编码它。在此过程中，我们将为这个图表内部的各种特性分配一些名称。
@@ -80,7 +69,6 @@ struct loc {
   struct ctree *tree;
   struct context *context;
 }
-
 ```
 
 就像树一样，上下文也是一个递归数据结构。在下面的图表中，它正是被涂黑的节点。然而，它不是一个普通的节点，因为它缺少一个子节点指针，并且可能包含指向它自己父节点的指针。
@@ -100,7 +88,6 @@ struct context {
   struct context *context;
   struct ctree *tree;
 }
-
 ```
 
 就是这样！你需要制作一个拉链的所有部分：
@@ -111,15 +98,15 @@ struct context {
 > data Context a = Top
 >                | Left a (Tree a) (Context a)
 >                | Right a (Tree a) (Context a)
-
 ```
 
 *练习：*
 
-1.  编写函数以向上、向左下和向右下移动我们的`Tree`定义。
+1. 编写函数以向上、向左下和向右下移动我们的`Tree`定义。
 
-1.  如果我们有另一种树的定义 `data Tree a = Leaf a | Branch Tree a) (Tree a)`，我们的上下文定义会如何改变？
+2. 如果我们有另一种树的定义 `data Tree a = Leaf a | Branch Tree a) (Tree a)`，我们的上下文定义会如何改变？
 
-1.  为链表编写数据和上下文类型。
+3. 为链表编写数据和上下文类型。
 
 *进一步阅读：* 这种模式的最初晶化可以在[Huet 的论文（PDF）](http://www.st.cs.uni-saarland.de/edu/seminare/2005/advanced-fp/docs/huet-zipper.pdf)中找到，两个入门材料的经典来源在[维基书籍](http://en.wikibooks.org/wiki/Haskell/Zippers)和[Haskell Wiki](http://www.haskell.org/haskellwiki/Zipper)。从那里，关于类型微分如何导致拉链的迷人讨论！请参阅[Conor 的论文（PDF）](http://www.cs.nott.ac.uk/~ctm/diff.pdf)，维基书籍文章，以及 Edward Kmett 在使用[生成函数](http://comonad.com/reader/2008/generatingfunctorology/)引入更多异国情调数据类型讨论的文章。
+

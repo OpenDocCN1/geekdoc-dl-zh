@@ -1,39 +1,34 @@
+
 # 精通 ChatGPT：你的从新手到熟练专家之路
 
-> 原文：[Mastering ChatGPT: Your Road from Novice to Skilled Professional ](https://annas-archive.gl/md5/f86ed8da993fb2124b9b5cba65103efd)
-> 
+> 原文：[Mastering ChatGPT: Your Road from Novice to Skilled Professional](https://annas-archive.gl/md5/f86ed8da993fb2124b9b5cba65103efd)
 > 译者：[飞龙](https://github.com/wizardforcel)
-> 
 > 协议：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ![图片](img/mastering-chatgpt-your-road-from-novice-to-skilled-professional-Image00000.jpg)
-
 
 # 人工智能聊天机器人简介
 
 ## 什么是人工智能聊天机器人？
 
-人工智能聊天机器人是一种软件应用，旨在通过文本或语音交互模拟人类对话。这些机器人利用自然语言处理 (NLP) 来以对话方式理解和响应用户查询。
+人工智能聊天机器人是一种软件应用，旨在通过文本或语音交互模拟人类对话。这些机器人利用自然语言处理（NLP）来以对话方式理解和响应用户查询。
 
 ## 人工智能聊天机器人的核心组件
 
-### 自然语言处理 (NLP)
+### 自然语言处理（NLP）
 
-自然语言处理 (NLP) 是聊天机器人功能的核心。它使机器人能够解析和解释人类语言。涉及的关键过程包括：
+自然语言处理（NLP）是聊天机器人功能的核心。它使机器人能够解析和解释人类语言。涉及的关键过程包括：
 
-+   分词：将文本分解成更小的单元或标记。
++ 分词：将文本分解成更小的单元或标记。
++ 词性标注：识别每个标记的语法角色。
++ 命名实体识别：识别和分类诸如名称、日期和地点的实体。
 
-+   词性标注：识别每个标记的语法角色。
-
-+   命名实体识别：识别和分类诸如名称、日期和地点的实体。
-
-### 机器学习 (ML)
+### 机器学习（ML）
 
 机器学习算法被用于随着时间的推移改进聊天机器人的响应。常用的 ML 技术包括：
 
-+   监督学习：使用标记数据集训练模型。
-
-+   强化学习：使用反馈来细化机器人行为。
++ 监督学习：使用标记数据集训练模型。
++ 强化学习：使用反馈来细化机器人行为。
 
 ## 构建简单的 AI 聊天机器人
 
@@ -41,67 +36,45 @@
 
 要构建一个基本的 AI 聊天机器人，以下组件是必不可少的：
 
-+   A programming environment, such as Python.
-
-+   自然语言处理库，如 NLT K 或 spaCy。
-
-+   用于构建对话代理的框架，如 Rasa 或 Dialogflow。
++ 编程环境，如 `Python`。
++ 自然语言处理库，如 `NLTK` 或 `spaCy`。
++ 用于构建对话代理的框架，如 `Rasa` 或 `Dialogflow`。
 
 ### Python 代码示例
 
-下面是一个使用 NLT K 库的基于 Python 的简单聊天机器人的示例：
+下面是一个使用 `NLTK` 库的基于 `Python` 的简单聊天机器人的示例：
 
+```python
 import nltk
-
 from nltk.chat.util import Chat, reflections
 
 pairs = [
-
-[
-
-r"my name is (.*)",
-
-["Hello %1, how can I help you today?",]
-
-],
-
-[
-
-r"what is your name?",
-
-["I'm a chatbot created for demonstration.",]
-
-],
-
-[
-
-r"how are you?",
-
-["I'm just a program, but I'm doing well!",]
-
-],
-
-[
-
-r"quit",
-
-["Goodbye! Have a great day.",]
-
-],
-
+    [
+        r"my name is (.*)",
+        ["Hello %1, how can I help you today?",]
+    ],
+    [
+        r"what is your name?",
+        ["I'm a chatbot created for demonstration.",]
+    ],
+    [
+        r"how are you?",
+        ["I'm just a program, but I'm doing well!",]
+    ],
+    [
+        r"quit",
+        ["Goodbye! Have a great day.",]
+    ],
 ]
 
 def chatbot():
-
-print("Hi, I'm a simple chatbot. Type 'quit' to exit.")
-
-chat = Chat(pairs, reflections)
-
-chat.converse()
+    print("Hi, I'm a simple chatbot. Type 'quit' to exit.")
+    chat = Chat(pairs, reflections)
+    chat.converse()
 
 if __name__ == "__main__":
-
-chatbot()
+    chatbot()
+```
 
 ## 结论
 
@@ -123,9 +96,8 @@ ChatGPT 是由 OpenAI 开发的语言模型，旨在根据接收到的输入生�
 
 ChatGPT 经过两个阶段的训练过程：预训练和微调。
 
-+   预训练：模型通过在大规模文本数据语料库中预测句子中的下一个单词来学习，给定前面的单词。此阶段使模型能够理解语法、事实以及一些推理能力。
-
-+   微调：在预训练之后，模型在更窄的数据集上进行微调，由人类审阅者提供反馈以使模型输出与期望行为对齐。此阶段采用如强化学习带人类反馈（RLHF）等技术。
++ 预训练：模型通过在大规模文本数据语料库中预测句子中的下一个单词来学习，给定前面的单词。此阶段使模型能够理解语法、事实以及一些推理能力。
++ 微调：在预训练之后，模型在更窄的数据集上进行微调，由人类审阅者提供反馈以使模型输出与期望行为对齐。此阶段采用如强化学习带人类反馈（RLHF）等技术。
 
 ## ChatGPT 的特点
 
@@ -139,33 +111,27 @@ ChatGPT 能够理解和生成与上下文相关的响应，使其适用于客户
 
 ## 实际示例
 
-以下是一个使用 Python 和 OpenAI API 与 ChatGPT 交互的简单示例：
+以下是一个使用 `Python` 和 OpenAI API 与 ChatGPT 交互的简单示例：
 
+```python
 import openai
 
 # 设置您的 OpenAI API 密钥
-
 openai.api_key = 'your-api-key'
 
 # 定义模型的提示
-
 prompt = "What is the capital of France?"
 
 # 生成响应
-
 response = openai.Completion.create(
-
-engine="text-davinci-003",
-
-prompt=prompt,
-
-max_tokens=50
-
+    engine="text-davinci-003",
+    prompt=prompt,
+    max_tokens=50
 )
 
 # 打印模型的响应
-
 print(response.choices[0].text.strip())
+```
 
 ## 结论
 
@@ -187,9 +153,8 @@ ChatGPT 代表了 AI 驱动文本生成的一个重大进步，它提供了强�
 
 您需要提供一些基本信息来创建账户。这通常包括：
 
-+   电子邮件地址：确保它是一个有效且可访问的电子邮件地址。
-
-+   密码：选择一个符合安全要求的强大密码。
++ 电子邮件地址：确保它是一个有效且可访问的电子邮件地址。
++ 密码：选择一个符合安全要求的强大密码。
 
 输入必要的信息后，点击“创建账户”。
 
@@ -199,15 +164,12 @@ ChatGPT 代表了 AI 驱动文本生成的一个重大进步，它提供了强�
 
 ### 第 4 步：设置双因素认证（可选）
 
-为了增加安全性，您可以在账户上启用双因素认证（2FA）。这需要使用认证应用，如 Google Authenticator。按照以下步骤进行设置：
+为了增加安全性，您可以在账户上启用双因素认证（2FA）。这需要使用认证应用，如 `Google Authenticator`。按照以下步骤进行设置：
 
-1.  前往您的账户设置。
-
-1.  选择“安全”然后“启用 2FA”。
-
-1.  使用您的认证应用扫描二维码。
-
-1.  输入应用生成的代码以完成设置。
+1. 前往您的账户设置。
+2. 选择“安全”然后“启用 2FA”。
+3. 使用您的认证应用扫描二维码。
+4. 输入应用生成的代码以完成设置。
 
 ## 访问 ChatGPT
 
@@ -221,23 +183,21 @@ ChatGPT 代表了 AI 驱动文本生成的一个重大进步，它提供了强�
 
 要将 ChatGPT 集成到您的应用程序中，您可以使用 OpenAI API。以下是一个如何使用 API 与 ChatGPT 交互的基本示例：
 
+```python
 import openai
 
 openai.api_key = 'your-api-key'
 
 response = openai.Completion.create(
-
-engine="text-davinci-003",
-
-prompt="你好，今天我能帮您什么忙？",
-
-max_tokens=150
-
+    engine="text-davinci-003",
+    prompt="你好，今天我能帮您什么忙？",
+    max_tokens=150
 )
 
 print(response.choices[0].text.strip())
+```
 
-将 'your-api-key ' 替换为您的实际 OpenAI API 密钥，您可以在账户设置中找到它。
+将`'your-api-key'`替换为您的实际 OpenAI API 密钥，您可以在账户设置中找到它。
 
 ## 结论
 
@@ -253,63 +213,56 @@ print(response.choices[0].text.strip())
 
 ### 1. 消息输入字段
 
-消息输入字段是用户输入文本消息的地方。通常使用 HTML <input> 或 <textarea> 元素实现。以下是一个基本输入字段的示例：
+消息输入字段是用户输入文本消息的地方。通常使用 HTML `<input>` 或 `<textarea>` 元素实现。以下是一个基本输入字段的示例：
 
+```html
 <input type="text" id="chatInput" placeholder="在此处输入您的消息...">
+```
 
 ### 2. 发送按钮
 
-发送按钮允许用户发送他们输入的消息。此按钮通常使用 HTML <button> 元素实现。以下是一个简单的发送按钮示例：
+发送按钮允许用户发送他们输入的消息。此按钮通常使用 HTML `<button>` 元素实现。以下是一个简单的发送按钮示例：
 
+```html
 <button id="sendButton">发送</button>
+```
 
 ### 3. 显示区域
 
-显示区域显示对话历史。通常使用一个 <div> 元素实现，该元素在发送和接收新消息时动态更新。以下是一个显示区域的示例：
+显示区域显示对话历史。通常使用一个 `<div>` 元素实现，该元素在发送和接收新消息时动态更新。以下是一个显示区域的示例：
 
+```html
 <div id="chatDisplay">
-
-<p>用户 1：你好！</p>
-
-<p>用户 2：嗨！</p>
-
+    <p>用户 1：你好！</p>
+    <p>用户 2：嗨！</p>
 </div>
+```
 
 ## 实现基本聊天功能
 
-要创建一个功能性的聊天界面，您需要处理用户输入，更新显示区域，并管理消息发送。以下是如何使用 JavaScript 实现这些功能的示例：
+要创建一个功能性的聊天界面，您需要处理用户输入，更新显示区域，并管理消息发送。以下是如何使用 `JavaScript` 实现这些功能的示例：
 
+```html
 <script>
-
-document.getElementById('sendButton').addEventListener('click', function() {
-
-var inputField = document.getElementById('chatInput');
-
-var message = inputField.value;
-
-if (message.trim() !== '') {
-
-var chatDisplay = document.getElementById('chatDisplay');
-
-var newMessage = document.createElement('p');
-
-newMessage.textContent = '您：' + message;
-
-chatDisplay.appendChild(newMessage);
-
-inputField.value = '';
-
-}
-
-});
-
+    document.getElementById('sendButton').addEventListener('click', function() {
+        var inputField = document.getElementById('chatInput');
+        var message = inputField.value;
+        if (message.trim() !== '') {
+            var chatDisplay = document.getElementById('chatDisplay');
+            var newMessage = document.createElement('p');
+            newMessage.textContent = '您：' + message;
+            chatDisplay.appendChild(newMessage);
+            inputField.value = '';
+        }
+    });
 </script>
+```
 
 ## 高级功能
 
 ### 1. 实时消息
 
-要实现实时消息，您可以使用 WebSocket 或 Socket.IO 等库。这些技术允许客户端和服务器之间即时发送和接收消息。
+要实现实时消息，您可以使用 `WebSocket` 或 `Socket.IO` 等库。这些技术允许客户端和服务器之间即时发送和接收消息。
 
 ### 2. 用户认证
 
@@ -341,13 +294,12 @@ ChatGPT 可以在多个交互中保持上下文，使其能够提供更准确和
 
 ChatGPT 的主要功能之一是文本生成。它可以创建模仿人类写作的文本，这可以用于内容创作、客户支持等多种应用。
 
+```python
 def generate_response(prompt):
-
-# 示例函数，用于说明文本生成
-
-response = chatgpt.generate(prompt)
-
-返回响应
+    # 示例函数，用于说明文本生成
+    response = chatgpt.generate(prompt)
+    return response
+```
 
 ## 自定义和微调
 
@@ -357,17 +309,19 @@ response = chatgpt.generate(prompt)
 
 通过修改诸如温度和最大令牌数等参数，可以改变 ChatGPT 的行为。这些参数控制着生成响应的随机性和长度。
 
+```python
 # 样本参数调整
-
 response = chatgpt.generate(prompt, temperature=0.7, max_tokens=150)
+```
 
 ### 精调
 
 精调涉及在特定数据集上重新训练模型。这个过程通过结合特定领域的知识，增强了模型执行特定任务的能力。
 
+```python
 # 精调示例（伪代码）
-
 chatgpt.fine_tune(training_data="custom_dataset.csv")
+```
 
 ## 应用集成
 
@@ -377,19 +331,17 @@ ChatGPT 可以集成到各种应用中，以提供自动交互和数据处理能
 
 开发者可以使用 OpenAI 的 API 将 ChatGPT 集成到他们的应用中。这允许无缝地包含对话式人工智能功能。
 
+```python
 import openai
 
 openai.api_key = 'your-api-key'
 
 response = openai.Completion.create(
-
-engine="davinci-codex",
-
-prompt="你好，今天我能帮你做什么？",
-
-max_tokens=50
-
+    engine="davinci-codex",
+    prompt="你好，今天我能帮你做什么？",
+    max_tokens=50
 )
+```
 
 ### 用例
 
@@ -399,9 +351,9 @@ ChatGPT 可以应用于客户服务、教育、娱乐等多个领域。其处理
 
 ChatGPT 提供了一系列功能，使其成为希望将对话式 AI 集成到其项目中的开发人员的宝贵工具。通过理解和利用其功能，开发者可以创建更具吸引力和效率的应用程序。
 
-构建有效的提示
+# 构建有效的提示
 
-# 理解提示
+## 理解提示
 
 在人工智能和机器学习的领域，提示是提供给 AI 模型以引发特定响应的指令。构建有效的提示对于从 AI 系统中获得期望的结果至关重要。本章将深入探讨设计能够产生准确和相关性结果的提示的复杂性。
 
@@ -411,11 +363,9 @@ ChatGPT 提供了一系列功能，使其成为希望将对话式 AI 集成到�
 
 ### 优秀提示的特点
 
-+   具体性：明确您希望从 AI 那里得到什么。
-
-+   上下文：为 AI 提供足够的背景信息，以便理解场景。
-
-+   简洁性：简明扼要，避免混淆。
++ 具体性：明确您希望从 AI 那里得到什么。
++ 上下文：为 AI 提供足够的背景信息，以便理解场景。
++ 简洁性：简明扼要，避免混淆。
 
 ## 设计有效的提示
 
@@ -425,19 +375,19 @@ ChatGPT 提供了一系列功能，使其成为希望将对话式 AI 集成到�
 
 明确说明您希望 AI 执行的任务。例如，如果您正在构建聊天机器人，决定它应该提供信息、回答问题还是执行交易。
 
-任务：回答有关产品详情的客户咨询。
+> 任务：回答有关产品详情的客户咨询。
 
 ### 第 2 步：提供上下文
 
 包括 AI 完成任务可能需要的任何必要背景信息。这可能包括之前的交互、用户偏好或特定数据点。
 
-上下文：客户正在询问最新智能手机型号的功能。
+> 上下文：客户正在询问最新智能手机型号的功能。
 
 ### 第 3 步：指定输出格式
 
 指明您希望 AI 的响应结构如何。这可能是一句话、一个列表、一个段落等。
 
-输出格式：提供一个详细段落，总结关键特性。
+> 输出格式：提供一个详细段落，总结关键特性。
 
 ## 有效的提示示例
 
@@ -445,15 +395,15 @@ ChatGPT 提供了一系列功能，使其成为希望将对话式 AI 集成到�
 
 当寻求具体信息时，您的提示应直接且简洁。
 
-提示： "最新 iPhone 型号的规格是什么？"
+> 提示："最新 iPhone 型号的规格是什么？"
 
 ### 复杂交互
 
 对于更复杂的任务，将提示分解成更小、更易于管理的部分。
 
-提示： "帮助用户选择笔记本电脑。询问他们的主要用途，然后根据他们的回答建议三个型号。"
+> 提示："帮助用户选择笔记本电脑。询问他们的主要用途，然后根据他们的回答建议三个型号。"
 
-# 结论
+## 结论
 
 构建有效的提示需要清晰、上下文和具体性的平衡。通过遵循概述的步骤和原则，您可以增强与 AI 系统的交互，并获得更准确和可靠的响应。
 
@@ -469,27 +419,24 @@ ChatGPT 是一款强大的工具，旨在协助完成各种任务，从代码生
 
 ChatGPT 可以帮助生成样板代码，这在开发初期可以节省时间。只需提供所需功能的简要描述，ChatGPT 就会在指定的编程语言中生成代码片段。
 
+```python
 # 示例：Python 函数计算阶乘
-
 def factorial(n):
-
-if n == 0:
-
-return 1
-
-else:
-
-return n * factorial(n-1)
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+```
 
 ### 语言翻译
 
 对于多语言应用，ChatGPT 可以帮助在语言之间翻译文本。这可以特别有助于快速创建本地化内容。
 
+```python
 # 示例：将英语翻译成西班牙语
-
 text = "你好，你好吗？"
-
 translated_text = "Hola, ¿cómo estás?"
+```
 
 ## 提升沟通
 
@@ -497,115 +444,98 @@ translated_text = "Hola, ¿cómo estás?"
 
 ChatGPT 可以根据一些输入细节，如收件人的姓名、主题和要点，起草专业电子邮件。这有助于保持沟通质量和速度的一致性。
 
-主题：会议安排
-
-亲爱的 [收件人姓名]，
-
-我希望这封信能在你一切都好时找到你。我写信是为了提议在 [日期] 举行一次会议，讨论 [主题]。请告知您的可用时间。
-
-最好的问候，
-
-[您的姓名]
+> 主题：会议安排
+> 
+> 亲爱的 [收件人姓名]，
+> 
+> 我希望这封信能在你一切都好时找到你。我写信是为了提议在 [日期] 举行一次会议，讨论 [主题]。请告知您的可用时间。
+> 
+> 最好的问候，
+> 
+> [您的姓名]
 
 ### 内容摘要
 
 总结长篇文档或文章是 ChatGPT 擅长的另一个领域。通过生成简洁的摘要，它帮助快速抓住核心思想，无需阅读整个文本。
 
+```python
 # 示例：总结一段文字
-
 original_text = "ChatGPT 是 OpenAI 开发的一种 AI 模型，旨在理解和生成类似人类的文本。"
-
 summary = "ChatGPT 是 OpenAI 的一种 AI 文本生成器。"
+```
 
 ## 结论
 
-ChatGPT 提供了一系列功能，可以显著提高开发人员和专业人士的日常任务。通过自动化日常任务、改善沟通和生成代码，它成为现代科技景观中的一种多用途工具。
 
-异步 JavaScript：Promise 和 Async/Await
+
+ChatGPT 提供了一系列功能，可以显著提高开发人员和专业人士的日常任务。通过自动化日常任务、改善沟通和生成代码，它成为现代科技景观中的一种多用途工具。
 
 # 异步 JavaScript：Promise 和 Async/Await
 
 ## 简介
 
-在 JavaScript 中，异步编程对于需要等待的任务至关重要，例如从服务器获取数据。本章探讨了处理异步操作的两个现代方法：Promise 和 Async/Await。
+在 JavaScript 中，异步编程对于需要等待的任务至关重要，例如从服务器获取数据。本章探讨了处理异步操作的两个现代方法：`Promise` 和 `Async/Await`。
 
 ## Promises
 
-Promise 是一个对象，表示异步操作最终的成功或失败。它允许您将回调附加到操作的成功或失败处理。
+`Promise` 是一个对象，表示异步操作最终的成功或失败。它允许您将回调附加到操作的成功或失败处理。
 
 ### 创建一个 Promise
 
-要创建一个 Promise，使用 Promis e 构造函数，它接受一个带有两个参数的函数：resolv e 和 rejec t。
+要创建一个 `Promise`，使用 `Promise` 构造函数，它接受一个带有两个参数的函数：`resolve` 和 `reject`。
 
+```javascript
 const myPromise = new Promise((resolve, reject) => {
-
-// 模拟异步操作
-
-setTimeout(() => {
-
-const success = true; // 模拟成功条件
-
-if (success) {
-
-resolve('操作成功！');
-
-} else {
-
-reject('操作失败！');
-
-}
-
-}, 1000);
-
+  // 模拟异步操作
+  setTimeout(() => {
+    const success = true; // 模拟成功条件
+    if (success) {
+      resolve('操作成功！');
+    } else {
+      reject('操作失败！');
+    }
+  }, 1000);
 });
+```
 
 ### 处理承诺
 
-使用 then 方法处理已解决的承诺，使用 catch 处理拒绝的承诺。
+使用 `then` 方法处理已解决的承诺，使用 `catch` 处理拒绝的承诺。
 
+```javascript
 myPromise
-
-.then(result => {
-
-console.log(result); // '操作成功！'
-
-})
-
-.catch(error => {
-
-console.error(error); // '操作失败！'
-
-});
+  .then(result => {
+    console.log(result); // '操作成功！'
+  })
+  .catch(error => {
+    console.error(error); // '操作失败！'
+  });
+```
 
 ## Async/Await
 
-Async/Await 是建立在承诺之上的语法糖，提供了一种更干净、更易读的方式来编写异步代码。它使用 asyn c 和 awai t 关键字。
+`Async/Await` 是建立在承诺之上的语法糖，提供了一种更干净、更易读的方式来编写异步代码。它使用 `async` 和 `await` 关键字。
 
 ### 使用 Async/Await
 
-要使用 awai t，将异步代码包裹在一个用 asyn c 关键字声明的函数内。awai t 关键字暂停函数执行，直到承诺解决。
+要使用 `await`，将异步代码包裹在一个用 `async` 关键字声明的函数内。`await` 关键字暂停函数执行，直到承诺解决。
 
+```javascript
 async function fetchData() {
-
-try {
-
-const result = await myPromise;
-
-console.log(result); // '操作成功！'
-
-} catch (error) {
-
-console.error(error); // '操作失败！'
-
-}
-
+  try {
+    const result = await myPromise;
+    console.log(result); // '操作成功！'
+  } catch (error) {
+    console.error(error); // '操作失败！'
+  }
 }
 
 fetchData();
+```
 
 ## 结论
 
-理解 Promises 和 Async/Await 对于在 JavaScript 中进行有效的异步编程至关重要。虽然承诺提供了一种处理异步操作的方法，但 async/await 提供了更易读和可管理的代码。这两种方法对于编写高效、非阻塞的 JavaScript 代码至关重要。
+理解 `Promises` 和 `Async/Await` 对于在 JavaScript 中进行有效的异步编程至关重要。虽然承诺提供了一种处理异步操作的方法，但 `async/await` 提供了更易读和可管理的代码。这两种方法对于编写高效、非阻塞的 JavaScript 代码至关重要。
 
 # 使用 ChatGPT 进行头脑风暴想法
 
@@ -623,11 +553,9 @@ ChatGPT，一种最先进的语言模型，可以通过提供不同视角、提�
 
 要有效地使用 ChatGPT 进行头脑风暴，应提供清晰、具体的提示。以下是指导过程的步骤：
 
-1.  定义问题：清楚地阐述你想要探索的问题或主题。
-
-1.  设置约束：提供边界或约束以集中头脑风暴会议，例如预算限制或时间框架。
-
-1.  进行对话：使用 ChatGPT 通过提出开放式问题来生成想法。
+1. 定义问题：清楚地阐述你想要探索的问题或主题。
+2. 设置约束：提供边界或约束以集中头脑风暴会议，例如预算限制或时间框架。
+3. 进行对话：使用 ChatGPT 通过提出开放式问题来生成想法。
 
 ### 实际示例
 
@@ -641,17 +569,13 @@ ChatGPT：关于一个集成了日历并在预定时间间隔发送励志名言�
 
 在头脑风暴过程中使用 ChatGPT 有几个优点：
 
-+   思维多样性：ChatGPT 可以从广泛的视角和学科中生成想法。
-
-+   克服心理障碍：它可以提供可能对人类参与者来说并不立即明显的一些建议。
-
-+   24/7 可用性：ChatGPT 可以在任何时间提供帮助，使其成为持续产生想法的灵活工具。
++ 思维多样性：ChatGPT 可以从广泛的视角和学科中生成想法。
++ 克服心理障碍：它可以提供可能对人类参与者来说并不立即明显的一些建议。
++ 24/7 可用性：ChatGPT 可以在任何时间提供帮助，使其成为持续产生想法的灵活工具。
 
 ## 结论
 
 将 ChatGPT 纳入头脑风暴会议可以增强创造力和生产力。通过利用其生成多样和创新想法的能力，团队可以探索新的可能性和解决方案。
-
-使用 ChatGPT 进行学习和研究
 
 # ChatGPT 学习入门
 
@@ -661,21 +585,17 @@ ChatGPT 是一个由 OpenAI 开发的 AI 工具，可以帮助开发者学习新
 
 ChatGPT 为开发者提供了几个优势：
 
-+   立即反馈：快速回答编程问题。
-
-+   广泛的主题范围：涵盖各种编程语言和框架。
-
-+   互动学习：以对话方式参与，加深理解。
++ 立即反馈：快速回答编程问题。
++ 广泛的主题范围：涵盖各种编程语言和框架。
++ 互动学习：以对话方式参与，加深理解。
 
 ## 使用 ChatGPT 进行研究
 
 为了研究目的，ChatGPT 可以帮助：
 
-+   收集信息：快速检索技术主题的信息。
-
-+   探索新想法：在人工智能辅助下进行头脑风暴和探索新概念。
-
-+   理解复杂主题：将复杂的研究主题分解并解释成更简单的术语。
++ 收集信息：快速检索技术主题的信息。
++ 探索新想法：在人工智能辅助下进行头脑风暴和探索新概念。
++ 理解复杂主题：将复杂的研究主题分解并解释成更简单的术语。
 
 ### 示例：理解异步 JavaScript
 
@@ -689,25 +609,19 @@ ChatGPT 为开发者提供了几个优势：
 
 考虑以下使用 `async` 和 `await` 在 JavaScript 中的示例：
 
+```javascript
 async function fetchData() {
-
-try {
-
-const response = await fetch('https://api.example.com/data');
-
-const data = await response.json();
-
-console.log(data);
-
-} catch (error) {
-
-console.error('Error fetching data:', error);
-
-}
-
+  try {
+    const response = await fetch('https://api.example.com/data');
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
 }
 
 fetchData();
+```
 
 在这个例子中，`fetchData` 函数使用 `async` 来定义一个异步函数，并使用 `await` 暂停执行，直到 `fetch` 承诺得到解决。
 
@@ -729,9 +643,11 @@ ChatGPT 是一个由 OpenAI 开发的语言模型，它根据接收到的输入�
 
 自注意力有助于模型权衡句子中不同单词相对于彼此的重要性。这对于理解上下文和在对话中保持连贯至关重要。
 
-注意力(Q, K, V) = softmax((QK T ) / √d k )V
+```
+Attention(Q, K, V) = softmax((QK^T) / √d_k)V
+```
 
-在这里，Q 是查询，K 是键，V 是值。softmax 函数有助于确定注意力分数。
+在这里，`Q` 是查询，`K` 是键，`V` 是值。`softmax` 函数有助于确定注意力分数。
 
 ## ChatGPT 中的对话流程
 
@@ -763,8 +679,6 @@ ChatGPT：很抱歉，我无法访问实时数据，但你可以检查天气应�
 
 ChatGPT 是一个强大的工具，用于在对话中生成类似人类的文本。通过利用 transformer 架构和注意力机制，它可以保持上下文并提供连贯的响应。然而，用户必须意识到其局限性，并将其作为辅助工具而不是信息的主要来源。
 
-理解 JavaScript 中的闭包
-
 # 理解 JavaScript 中的闭包
 
 闭包是 JavaScript 中的一个基本概念，它允许函数访问其包含作用域中的变量，即使在这些函数执行之后。掌握闭包将使你能够编写更高效和模块化的代码。
@@ -777,63 +691,52 @@ ChatGPT 是一个强大的工具，用于在对话中生成类似人类的文本
 
 考虑以下例子来理解闭包是如何工作的：
 
+```javascript
 function outerFunction() {
+  var outerVariable = '我来自外部函数';
 
-var outerVariable = '我来自外部函数';
+  function innerFunction() {
+    console.log(outerVariable);
+  }
 
-function innerFunction() {
-
-console.log(outerVariable);
-
-}
-
-return innerFunction;
-
+  return innerFunction;
 }
 
 var closure = outerFunction();
-
 closure(); // 输出: '我来自外部函数'
+```
 
-在这个例子中，innerFunction 是一个闭包，它捕获了父作用域中的 outerVariable，允许它在 outerFunction 执行完成后仍然访问该变量。
+在这个例子中，`innerFunction` 是一个闭包，它捕获了父作用域中的 `outerVariable`，允许它在 `outerFunction` 执行完成后仍然访问该变量。
 
 ## 闭包的重要性
 
 闭包在 JavaScript 中至关重要，原因有几个：
 
-+   数据封装：闭包允许私有数据被保留，提供特定作用域内变量的封装。
-
-+   维护状态：闭包可以用于在异步编程和事件处理程序中维护状态。
-
-+   函数工厂：它们使创建具有特定行为的函数工厂成为可能。
++ 数据封装：闭包允许私有数据被保留，提供特定作用域内变量的封装。
++ 维护状态：闭包可以用于在异步编程和事件处理程序中维护状态。
++ 函数工厂：它们使创建具有特定行为的函数工厂成为可能。
 
 ### 实际示例：创建计数器
 
 让我们使用闭包创建一个简单的计数器：
 
+```javascript
 function createCounter() {
+  var count = 0;
 
-var count = 0;
-
-return function() {
-
-count += 1;
-
-return count;
-
-};
-
+  return function() {
+    count += 1;
+    return count;
+  };
 }
 
 var counter = createCounter();
-
 console.log(counter()); // 输出: 1
-
 console.log(counter()); // 输出: 2
-
 console.log(counter()); // 输出: 3
+```
 
-在这个例子中，返回的函数形成一个闭包，它捕获了 count 变量。每次调用 counter 时，它都会更新并返回 count 值，在多次调用之间保持状态。
+在这个例子中，返回的函数形成一个闭包，它捕获了 `count` 变量。每次调用 `counter` 时，它都会更新并返回 `count` 值，在多次调用之间保持状态。
 
 ## 结论
 
@@ -847,95 +750,67 @@ console.log(counter()); // 输出: 3
 
 ## 设置电子邮件生成
 
-要生成电子邮件，您需要与电子邮件服务提供商集成或使用允许 SMTP 交互的库。例如，Node.js 的 nodemailer 或 Python 的 smtplib 都是流行的选择。
+要生成电子邮件，您需要与电子邮件服务提供商集成或使用允许 SMTP 交互的库。例如，Node.js 的 `nodemailer` 或 Python 的 `smtplib` 都是流行的选择。
 
 ### Node.js 示例与 Nodemailer
 
-下面是使用 nodemailer 发送电子邮件的简单示例：
+下面是使用 `nodemailer` 发送电子邮件的简单示例：
 
+```javascript
 const nodemailer = require('nodemailer');
 
 // 使用 SMTP 传输创建传输对象
-
 let transporter = nodemailer.createTransport({
-
-service: 'Gmail',
-
-auth: {
-
-user: 'your-email@gmail.com',
-
-pass: 'your-password'
-
-}
-
+  service: 'Gmail',
+  auth: {
+    user: 'your-email@gmail.com',
+    pass: 'your-password'
+  }
 });
 
 // 设置电子邮件数据
-
 let mailOptions = {
-
-from: '"发送者名称" ',
-
-to: 'recipient@example.com',
-
-subject: 'Hello ✔ ',
-
-text: 'Hello world?',
-
-html: ' Hello world? '
-
+  from: '"发送者名称" <sender@example.com>',
+  to: 'recipient@example.com',
+  subject: 'Hello ✔',
+  text: 'Hello world?',
+  html: '<b>Hello world?</b>'
 };
 
 // 发送邮件
-
 transporter.sendMail(mailOptions, (error, info) => {
-
-if (error) {
-
-return console.log(error);
-
-}
-
-console.log('消息已发送: %s', info.messageId);
-
+  if (error) {
+    return console.log(error);
+  }
+  console.log('消息已发送: %s', info.messageId);
 });
+```
 
 ## 生成动态内容
 
-邮件通常需要包含动态内容。这可以通过使用模板引擎来实现。例如，可以使用 Handlebars 或 EJ S 来渲染包含动态数据的电子邮件模板。
+邮件通常需要包含动态内容。这可以通过使用模板引擎来实现。例如，可以使用 `Handlebars` 或 `EJS` 来渲染包含动态数据的电子邮件模板。
 
 ### 使用 Handlebars 进行模板化
 
-以下是如何使用 handlebars 创建动态电子邮件模板：
+以下是如何使用 `handlebars` 创建动态电子邮件模板：
 
+```javascript
 const handlebars = require('handlebars');
 
 // 示例模板
-
-const source = '
-
-Hello, {{name}}! You have {{count}} new messages.
-
-';
-
+const source = '<p>Hello, {{name}}! You have {{count}} new messages.</p>';
 const template = handlebars.compile(source);
 
 // 要注入模板的数据
-
 const data = {
-
-name: 'John',
-
-count: 5
-
+  name: 'John',
+  count: 5
 };
 
 // 生成 HTML
-
 const htmlToSend = template(data);
-
 console.log(htmlToSend);
+```
 
 ## 通过 API 发送消息
 
@@ -945,27 +820,21 @@ console.log(htmlToSend);
 
 Twilio 是一项流行的短信发送服务。以下是如何在 Node.js 中使用 Twilio 发送短信：
 
+```javascript
 const twilio = require('twilio');
 
 const accountSid = 'your_account_sid';
-
 const authToken = 'your_auth_token';
-
 const client = new twilio(accountSid, authToken);
 
 client.messages.create({
-
-body: 'Hello from Node.js!',
-
-to: '+1234567890',  // 向此号码发送短信
-
-from: '+0987654321' // 来自一个有效的 Twilio 号码
-
+  body: 'Hello from Node.js!',
+  to: '+1234567890',  // 向此号码发送短信
+  from: '+0987654321' // 来自一个有效的 Twilio 号码
 })
-
 .then((message) => console.log(message.sid))
-
 .catch((error) => console.error(error));
+```
 
 ## 结论
 
@@ -979,9 +848,8 @@ ChatGPT 是由 OpenAI 开发的一个强大的语言模型，可以成为总结�
 
 文本摘要是创建较长文本的简短版本以有效传达主要思想的过程。主要有两种方法：
 
-+   抽取式摘要：涉及直接从源文本中选择重要的句子或短语。
-
-+   抽象摘要：涉及生成能抓住原文精髓的新句子，类似于人类进行摘要的方式。
++ 抽取式摘要：涉及直接从源文本中选择重要的句子或短语。
++ 抽象摘要：涉及生成能抓住原文精髓的新句子，类似于人类进行摘要的方式。
 
 ## 使用 ChatGPT 进行文本摘要
 
@@ -1001,41 +869,35 @@ ChatGPT 可用于抽取式和抽象式摘要。以下是使用 ChatGPT 实现此
 
 与 ChatGPT 的 API 集成以发送提示并接收摘要。以下是一个使用 Python 的简单示例：
 
+```python
 import openai
 
 openai.api_key = 'your-api-key'
 
 def summarize_text(text):
-
-response = openai.Completion.create(
-
-engine="text-davinci-003",
-
-prompt=f"Summarize the following text: {text}",
-
-max_tokens=150
-
-)
-
-return response.choices[0].text.strip()
+    response = openai.Completion.create(
+        engine="text-davinci-003",
+        prompt=f"Summarize the following text: {text}",
+        max_tokens=150
+    )
+    return response.choices[0].text.strip()
 
 long_text = "Your long text here."
-
 summary = summarize_text(long_text)
-
 print(summary)
+```
 
 ## 最佳实践
 
-+   提示清晰性：确保你的提示清晰且具体，以有效引导模型。
-
-+   令牌限制管理：调整 max_tokens 参数以在摘要的详细性和简洁性之间取得平衡。
-
-+   迭代优化：根据输出质量测试和优化提示，以更好地满足你的摘要需求。
++ 提示清晰性：确保你的提示清晰且具体，以有效引导模型。
++ 令牌限制管理：调整 `max_tokens` 参数以在摘要的详细性和简洁性之间取得平衡。
++ 迭代优化：根据输出质量测试和优化提示，以更好地满足你的摘要需求。
 
 ## 结论
 
 ChatGPT 提供了一个通用的文本摘要平台，能够处理提取和抽象方法。通过理解其功能并采用最佳实践，开发者可以提高他们摘要任务的效率和效果。
+
+
 
 # 使用 ChatGPT 进行编码帮助
 
@@ -1045,39 +907,38 @@ ChatGPT 可以成为寻求编码挑战帮助的开发者的宝贵工具。通过
 
 ## 使用 ChatGPT 的好处
 
-### 1. 快速解释
+### 快速解释
 
 ChatGPT 可以提供复杂编程概念的简洁解释。这在需要快速回顾特定主题，如数据结构、算法或特定语言功能时尤其有用。
 
-### 2. 代码示例
+### 代码示例
 
 当学习新的编程概念时，看到实际示例可能非常有帮助。ChatGPT 可以生成代码片段，说明如何在各种编程语言中实现特定的函数或算法。
 
-### 3. 调试辅助
+### 调试辅助
 
 遇到错误是软件开发中常见的挑战。ChatGPT 可以通过审查代码片段并建议修正或优化来帮助识别你代码中的潜在问题。
 
 ## 如何有效使用 ChatGPT
 
-### 1. 详尽说明
+### 详尽说明
 
 当寻求帮助时，尽可能详细地描述问题。包括相关的代码片段，并清楚地说明你试图实现的目标。例如：
 
+```python
 # 示例代码片段
-
 def add_numbers(a, b):
-
-return a + b
+    return a + b
 
 # 问题描述
-
 # 我正在尝试创建一个添加两个数字的函数，但当输入是字符串时，它返回了错误的结果。
+```
 
-### 2. 迭代交互
+### 迭代交互
 
 与 ChatGPT 进行来回互动以完善解决方案。如果初始响应不足，请提出后续问题以深入了解问题。
 
-### 3. 验证和测试
+### 验证和测试
 
 总是验证 ChatGPT 提供的解决方案，通过在开发环境中测试它们来确保建议的代码满足你的要求并按预期执行。
 
@@ -1099,11 +960,9 @@ ChatGPT 插件是设计用来扩展 ChatGPT 模型功能性的工具，使其能
 
 通过使用插件可以显著增强 ChatGPT 的功能，包括：
 
-+   提供实时信息访问。
-
-+   允许与外部系统和数据库集成。
-
-+   提供针对特定用例定制的专用功能。
+- 提供实时信息访问。
+- 允许与外部系统和数据库集成。
+- 提供针对特定用例定制的专用功能。
 
 ## 理解 ChatGPT 工具集
 
@@ -1113,11 +972,9 @@ ChatGPT 工具集是一系列实用工具和库的集合，它们简化了在各
 
 工具集通常包括：
 
-+   API 客户端：简化向 ChatGPT API 发送请求的库。
-
-+   部署脚本：用于自动化部署 ChatGPT 应用程序的脚本。
-
-+   监控工具：用于跟踪使用情况和性能指标的实用工具。
+- API 客户端：简化向 ChatGPT API 发送请求的库。
+- 部署脚本：用于自动化部署 ChatGPT 应用程序的脚本。
+- 监控工具：用于跟踪使用情况和性能指标的实用工具。
 
 ## 实现 ChatGPT 插件
 
@@ -1127,37 +984,27 @@ ChatGPT 工具集是一系列实用工具和库的集合，它们简化了在各
 
 此示例演示了一个简单的插件，用于从外部天气 API 获取天气信息。
 
+```python
 import requests
 
 def get_weather(city):
-
-api_key = 'your_api_key'
-
-base_url = 'http://api.openweathermap.org/data/2.5/weather'
-
-params = {'q': city, 'appid': api_key}
-
-response = requests.get(base_url, params=params)
-
-return response.json()
+    api_key = 'your_api_key'
+    base_url = 'http://api.openweathermap.org/data/2.5/weather'
+    params = {'q': city, 'appid': api_key}
+    response = requests.get(base_url, params=params)
+    return response.json()
 
 def weather_plugin(chat_input):
-
-if 'weather' in chat_input.lower():
-
-city = chat_input.split(' in ')[-1]
-
-weather_data = get_weather(city)
-
-return f"{city}的天气是 {weather_data['weather'][0]['description']}。"
-
-return "未请求天气数据。"
+    if 'weather' in chat_input.lower():
+        city = chat_input.split(' in ')[-1]
+        weather_data = get_weather(city)
+        return f"{city}的天气是 {weather_data['weather'][0]['description']}。"
+    return "未请求天气数据。"
 
 # 示例用法
-
 chat_input = "纽约的天气怎么样？"
-
 print(weather_plugin(chat_input))
+```
 
 ## 结论
 
@@ -1177,13 +1024,13 @@ ChatGPT 插件和工具对于充分利用 ChatGPT 模型潜力至关重要。通
 
 在请求特定任务时避免使用像“东西”或“东西”这样的词：
 
+```javascript
 // 含糊
-
 "处理这个东西并返回它。"
 
 // 清晰
-
 "处理数组中的数据并返回排序后的数组。"
+```
 
 ## 过于复杂的提示
 
@@ -1193,13 +1040,13 @@ ChatGPT 插件和工具对于充分利用 ChatGPT 模型潜力至关重要。通
 
 不要在一个提示中结合多个查询，而是将它们分开：
 
+```javascript
 // 复杂
-
 "计算总和，找出平均值，然后检查所有元素是否为正数。"
 
 // 简化
-
 "计算数组的总和。找出数组的平均值。检查所有元素是否为正数。"
+```
 
 ## 缺乏上下文
 
@@ -1209,13 +1056,13 @@ ChatGPT 插件和工具对于充分利用 ChatGPT 模型潜力至关重要。通
 
 考虑以下改进，通过添加上下文：
 
+```javascript
 // 缺乏上下文
-
 "排序数据。"
 
 // 有上下文
-
 "按字母顺序排序姓名列表。"
+```
 
 ## 假设先验知识
 
@@ -1225,13 +1072,13 @@ ChatGPT 插件和工具对于充分利用 ChatGPT 模型潜力至关重要。通
 
 明确特定术语的含义或包含的内容：
 
+```javascript
 // 假设知识
-
 "根据我们的标准程序进行优化。"
 
 // 明确
-
-"通过使用动态规划技术将时间复杂度降低到 O(n)来优化代码。"
+"通过使用动态规划技术将时间复杂度降低到 O(n) 来优化代码。"
+```
 
 ## 未考虑边缘情况
 
@@ -1241,13 +1088,13 @@ ChatGPT 插件和工具对于充分利用 ChatGPT 模型潜力至关重要。通
 
 包含处理边缘情况的条件：
 
+```javascript
 // 未考虑边缘情况
-
 "将数字除以总数。"
 
 // 处理边缘情况
-
 "将数字除以总数，确保总数不为零以避免除法错误。"
+```
 
 ## 结论
 
@@ -1265,19 +1112,16 @@ ChatGPT 插件和工具对于充分利用 ChatGPT 模型潜力至关重要。通
 
 提示中的清晰性和具体性有助于减少歧义。一个定义良好的提示能引导 AI 产生更相关和准确的结果。考虑以下指南：
 
-+   使用具体语言，尽量减少解释的空间。
-
-+   明确定义查询的上下文和范围。
-
-+   如有必要，包括示例以说明复杂概念。
+- 使用具体语言，尽量减少解释的空间。
+- 明确定义查询的上下文和范围。
+- 如有必要，包括示例以说明复杂概念。
 
 ### 提供上下文
 
 在提示中提供上下文有助于 AI 理解任务的背景和重点。这可以通过以下方式实现：
 
-+   包含背景信息，使 AI 了解主题内容。
-
-+   如果需要特定结构，指定响应的格式。
+- 包含背景信息，使 AI 了解主题内容。
+- 如果需要特定结构，指定响应的格式。
 
 ## 结构化提示
 
@@ -1329,11 +1173,9 @@ ChatGPT 可以通过解释您的输入并建议一个结构化的任务列表来
 
 输出：
 
-+   研究
-
-+   开发
-
-+   测试
+- 研究
+- 开发
+- 测试
 
 ### 设定优先级
 
@@ -1345,11 +1187,9 @@ ChatGPT 可以通过解释您的输入并建议一个结构化的任务列表来
 
 输出：
 
-+   高优先级：内容创作
-
-+   中等优先级：拓展
-
-+   低优先级：设计
+- 高优先级：内容创作
+- 中等优先级：拓展
+- 低优先级：设计
 
 ## 提高会议效率
 
@@ -1363,15 +1203,11 @@ ChatGPT 可以通过考虑会议的主题和目标来协助创建结构良好的
 
 输出：
 
-+   引言
-
-+   项目概述
-
-+   角色和职责
-
-+   时间表和里程碑
-
-+   常见问题解答
+- 引言
+- 项目概述
+- 角色和职责
+- 时间表和里程碑
+- 常见问题解答
 
 ### 汇总会议笔记
 
@@ -1383,11 +1219,9 @@ ChatGPT 可以通过考虑会议的主题和目标来协助创建结构良好的
 
 输出：
 
-+   讨论项目更新
-
-+   审查时间表
-
-+   分配新任务
+- 讨论项目更新
+- 审查时间表
+- 分配新任务
 
 ## 简化沟通
 
@@ -1423,7 +1257,24 @@ ChatGPT 提供了一系列功能，可用于增强业务运营。从自动化客
 
 要设置一个基本的客户服务聊天机器人，你需要定义关键意图和响应。以下是一个简单的实现概述：
 
-const intents = [ { intent: "greeting", response: "Hello! How can I assist you today?" }, { intent: "product_info", response: "Our products include A, B, and C. Which one would you like more information about?" }, { intent: "goodbye", response: "Thank you for reaching out. Have a great day!" } ]; function getResponse(userInput) { for (let i = 0; i < intents.length; i++) { if (userInput.includes(intents[i].intent)) { return intents[i].response; } } return "I'm sorry, I didn't understand that."; } console.log(getResponse("greeting")); // Output: Hello! How can I assist you today?
+```javascript
+const intents = [
+  { intent: "greeting", response: "Hello! How can I assist you today?" },
+  { intent: "product_info", response: "Our products include A, B, and C. Which one would you like more information about?" },
+  { intent: "goodbye", response: "Thank you for reaching out. Have a great day!" }
+];
+
+function getResponse(userInput) {
+  for (let i = 0; i < intents.length; i++) {
+    if (userInput.includes(intents[i].intent)) {
+      return intents[i].response;
+    }
+  }
+  return "I'm sorry, I didn't understand that.";
+}
+
+console.log(getResponse("greeting")); // Output: Hello! How can I assist you today?
+```
 
 ## 生成内容
 
@@ -1433,7 +1284,13 @@ ChatGPT 还可以用于内容生成，例如起草电子邮件、创建营销文
 
 下面是一个如何使用 ChatGPT 起草专业电子邮件的示例：
 
-function generateEmail(recipient, subject, body) { return `Dear ${recipient}, I hope this message finds you well. ${body} Best regards, [Your Name]`; } console.log(generateEmail("John Doe", "会议跟进", "感谢您参加周一的会议。我们期待您的反馈。"));
+```javascript
+function generateEmail(recipient, subject, body) {
+  return `Dear ${recipient}, I hope this message finds you well. ${body} Best regards, [Your Name]`;
+}
+
+console.log(generateEmail("John Doe", "会议跟进", "感谢您参加周一的会议。我们期待您的反馈。"));
+```
 
 ## 数据分析和见解
 
@@ -1443,13 +1300,28 @@ function generateEmail(recipient, subject, body) { return `Dear ${recipient}, I 
 
 通过分析基于文本的数据，ChatGPT 可以识别趋势并建议可操作见解。这在市场研究和客户反馈分析中尤其有用。
 
-function analyzeFeedback(feedbackList) { let positiveCount = 0; let negativeCount = 0; feedbackList.forEach(feedback => { if (feedback.includes("good") || feedback.includes("excellent")) { positiveCount++; } else if (feedback.includes("bad") || feedback.includes("poor")) { negativeCount++; } }); return `Positive feedback: ${positiveCount}, Negative feedback: ${negativeCount}`; } console.log(analyzeFeedback(["The product is excellent", "Service was poor", "Good value for money"]));
+```javascript
+function analyzeFeedback(feedbackList) {
+  let positiveCount = 0;
+  let negativeCount = 0;
+  feedbackList.forEach(feedback => {
+    if (feedback.includes("good") || feedback.includes("excellent")) {
+      positiveCount++;
+    } else if (feedback.includes("bad") || feedback.includes("poor")) {
+      negativeCount++;
+    }
+  });
+  return `Positive feedback: ${positiveCount}, Negative feedback: ${negativeCount}`;
+}
+
+console.log(analyzeFeedback(["The product is excellent", "Service was poor", "Good value for money"]));
+```
 
 通过将 ChatGPT 集成到各种业务流程中，公司可以简化运营、提高客户满意度并获得有价值的见解，最终导致更强大和有竞争力的商业策略。
 
-异步 JavaScript：Promise 和 Async/Await
+# 异步 JavaScript：Promise 和 Async/Await
 
-# 理解异步 JavaScript
+## 理解异步 JavaScript
 
 异步编程是一种允许在不阻塞主线程的情况下执行操作的模式，使应用程序保持响应。在 JavaScript 中，异步操作通常使用 Promise 和 async/await 语法来处理。
 
@@ -1461,47 +1333,34 @@ Promise 是一个表示异步操作最终完成或失败的对象。它提供了
 
 要创建 Promise，您使用 Promise 构造函数，它接受一个函数作为参数。此函数接收两个参数：resolve 和 reject。
 
+```javascript
 const myPromise = new Promise((resolve, reject) => {
-
-// 异步操作
-
-const success = true;
-
-if (success) {
-
-resolve('操作成功');
-
-} else {
-
-reject('操作失败');
-
-}
-
+  // 异步操作
+  const success = true;
+  if (success) {
+    resolve('操作成功');
+  } else {
+    reject('操作失败');
+  }
 });
+```
 
 ### 使用 Promise
 
-Promises 有如 n、catch 和 finally 等方法来处理操作的结果、错误和完成。
+Promises 有 `then`、`catch` 和 `finally` 等方法来处理操作的结果、错误和完成。
 
+```javascript
 myPromise
-
-.then(result => {
-
-console.log(result);
-
-})
-
-.catch(error => {
-
-console.error(error);
-
-})
-
-.finally(() => {
-
-console.log('操作完成');
-
-});
+  .then(result => {
+    console.log(result);
+  })
+  .catch(error => {
+    console.error(error);
+  })
+  .finally(() => {
+    console.log('操作完成');
+  });
+```
 
 ## Async/Await
 
@@ -1509,27 +1368,21 @@ async/await 语法提供了一种更舒适地处理 Promises 的方法。它允�
 
 ### 使用 Async/Await
 
-要使用 await，函数必须声明为 async。在异步函数内部，await 会暂停函数的执行，直到 Promise 被解决。
+要使用 `await`，函数必须声明为 `async`。在异步函数内部，`await` 会暂停函数的执行，直到 Promise 被解决。
 
+```javascript
 async function fetchData() {
-
-try {
-
-const data = await fetch('https://api.example.com/data');
-
-const result = await data.json();
-
-console.log(result);
-
-} catch (error) {
-
-console.error('Error fetching data:', error);
-
+  try {
+    const data = await fetch('https://api.example.com/data');
+    const result = await data.json();
+    console.log(result);
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
 }
+```
 
-}
-
-在这个例子中，fetchData 是一个使用 await 来处理由 fetch 返回的 Promise 的异步函数。任何错误都会在 catch 块中被捕获。
+在这个例子中，`fetchData` 是一个使用 `await` 来处理由 `fetch` 返回的 Promise 的异步函数。任何错误都会在 `catch` 块中被捕获。
 
 ### Async/Await 的优势
 
@@ -1537,30 +1390,33 @@ async/await 语法简化了错误处理，并使异步代码看起来更顺序�
 
 # 结论
 
-理解和使用 Promises 以及 async/await 语法对于编写高效且干净的异步 JavaScript 代码至关重要。通过利用这些工具，开发者可以创建既高效又用户友好的应用程序。
+
+
+理解和使用`Promises`以及`async/await`语法对于编写高效且干净的异步`JavaScript`代码至关重要。通过利用这些工具，开发者可以创建既高效又用户友好的应用程序。
 
 # 使用 ChatGPT 进行社交媒体
 
 ## ChatGPT 简介
 
-由 OpenAI 开发的 ChatGPT 是一个强大的 AI 模型，旨在理解和生成类似人类的文本。它在社交媒体中的应用非常广泛，从内容创作到与粉丝的互动。
+由`OpenAI`开发的`ChatGPT`是一个强大的`AI`模型，旨在理解和生成类似人类的文本。它在社交媒体中的应用非常广泛，从内容创作到与粉丝的互动。
 
 ## ChatGPT 在社交媒体中的优势
 
 ### 内容创作
 
-ChatGPT 可以帮助自动化社交媒体帖子的创建，确保一致且吸引人的存在。它可以生成与上下文相关且针对特定受众的文本。
+`ChatGPT`可以帮助自动化社交媒体帖子的创建，确保一致且吸引人的存在。它可以生成与上下文相关且针对特定受众的文本。
 
 ### 参与度
 
-通过使用 ChatGPT，社交媒体经理可以实时回复评论和消息，提供个性化的互动，无需持续手动输入。
+通过使用`ChatGPT`，社交媒体经理可以实时回复评论和消息，提供个性化的互动，无需持续手动输入。
 
 ## 实际应用案例
 
 ### 生成帖子
 
-ChatGPT 可用于为各种社交媒体平台起草帖子。例如，撰写一条推文：
+`ChatGPT`可用于为各种社交媒体平台起草帖子。例如，撰写一条推文：
 
+```
 function generateTweet(subject) {
 
 return `关于${subject}的激动人心的新闻！请保持关注更新。#${subject}`;
@@ -1570,13 +1426,15 @@ return `关于${subject}的激动人心的新闻！请保持关注更新。#${su
 const tweet = generateTweet("tech");
 
 console.log(tweet);
+```
 
-这个函数可以通过 ChatGPT 增强，包括更多详细和吸引人的内容。
+这个函数可以通过`ChatGPT`增强，包括更多详细和吸引人的内容。
 
 ### 自动化客户支持
 
-ChatGPT 可以用来高效地处理客户查询。以下是一个简单的聊天机器人结构示例：
+`ChatGPT`可以用来高效地处理客户查询。以下是一个简单的聊天机器人结构示例：
 
+```
 function respondToQuery(query) {
 
 if (query.includes("pricing")) {
@@ -1598,26 +1456,27 @@ return "你能提供更多详细信息吗？";
 const userQuery = "你能告诉我你们的定价吗？";
 
 console.log(respondToQuery(userQuery));
+```
 
-使用 ChatGPT，这个基本结构可以扩展以处理更复杂的查询并提供更全面的响应。
+使用`ChatGPT`，这个基本结构可以扩展以处理更复杂的查询并提供更全面的响应。
 
 ## 最佳实践
 
 ### 保持品牌声音
 
-确保由 ChatGPT 生成的内容与您品牌的声望和价值观保持一致。定期审查生成的内容并根据需要调整参数。
+确保由`ChatGPT`生成的内容与您品牌的声望和价值观保持一致。定期审查生成的内容并根据需要调整参数。
 
 ### 监控交互
 
-持续监控 AI 交互对于确保它们保持适当和有价值至关重要。实施反馈循环以随着时间的推移改进 AI 的响应。
+持续监控`AI`交互对于确保它们保持适当和有价值至关重要。实施反馈循环以随着时间的推移改进`AI`的响应。
 
 ## 结论
 
-ChatGPT 通过自动化内容创建和改善参与度，为增强社交媒体策略提供了巨大的潜力。通过理解和利用其功能，企业可以保持动态和响应的社交媒体存在。
+`ChatGPT`通过自动化内容创建和改善参与度，为增强社交媒体策略提供了巨大的潜力。通过理解和利用其功能，企业可以保持动态和响应的社交媒体存在。
 
 # 微调提示风格
 
-微调提示风格对于从 AI 模型中获得期望的响应至关重要。这涉及到制作能够有效引导模型输出的提示。本指南将帮助中级开发者了解如何改进他们的提示风格以获得更好的结果。
+微调提示风格对于从`AI`模型中获得期望的响应至关重要。这涉及到制作能够有效引导模型输出的提示。本指南将帮助中级开发者了解如何改进他们的提示风格以获得更好的结果。
 
 ## 理解基础知识
 
@@ -1627,23 +1486,23 @@ ChatGPT 通过自动化内容创建和改善参与度，为增强社交媒体策
 
 确保你的提示清晰简洁。避免使用可能使模型困惑的含糊语言。相反，使用直接和具体的指令。
 
-Python 和 JavaScript 之间主要的区别是什么？
+`Python`和`JavaScript`之间主要的区别是什么？
 
 ### 具体指令
 
 当可能时，通过指定所需响应的格式或风格来引导模型。这有助于模型生成更符合你期望的输出。
 
-列出使用 Python 进行 Web 开发的三个优点。
+列出使用`Python`进行`Web`开发的三个优点。
 
 ## 高级提示技巧
 
-一旦你掌握了基础知识，你就可以探索更高级的技术来进一步改进你的提示风格。这些技术可以帮助你充分利用 AI 模型的潜力。
+一旦你掌握了基础知识，你就可以探索更高级的技术来进一步改进你的提示风格。这些技术可以帮助你充分利用`AI`模型的潜力。
 
 ### 上下文提示
 
 提供上下文可以显著提高模型响应的相关性。包括背景信息或之前的对话历史，以使模型更好地理解任务。
 
-根据我们之前关于 Python 流行度的讨论，有哪些原因导致其广泛使用？
+根据我们之前关于`Python`流行度的讨论，有哪些原因导致其广泛使用？
 
 ### 迭代优化
 
@@ -1653,19 +1512,19 @@ Python 和 JavaScript 之间主要的区别是什么？
 
 ## 结论
 
-微调提示风格是使用 AI 模型的开发者的一项关键技能。通过关注清晰性、具体性和如上下文提示和迭代优化等高级技术，你可以显著提高你收到的输出的质量。
+微调提示风格是使用`AI`模型的开发者的一项关键技能。通过关注清晰性、具体性和如上下文提示和迭代优化等高级技术，你可以显著提高你收到的输出的质量。
 
 # ChatGPT 的安全性和道德使用
 
 ## ChatGPT 安全性介绍
 
-随着像 ChatGPT 这样的 AI 技术不断发展，确保其安全且道德的使用变得越来越重要。AI 的安全性不仅涉及模型的技术健壮性，还涉及其在现实世界中的应用方式。本章探讨了使用 ChatGPT 时的各种安全性和道德考量。
+随着像`ChatGPT`这样的`AI`技术不断发展，确保其安全且道德的使用变得越来越重要。`AI`的安全性不仅涉及模型的技术健壮性，还涉及其在现实世界中的应用方式。本章探讨了使用`ChatGPT`时的各种安全性和道德考量。
 
 ## 技术安全措施
 
 ### 理解偏见和公平性
 
-AI 模型可能会无意中延续其训练数据中存在的偏见。理解和缓解这些偏见对于确保公平性至关重要。开发者可以通过评估模型输出在不同人口群体中的表现来实施偏见检查。
+`AI`模型可能会无意中延续其训练数据中存在的偏见。理解和缓解这些偏见对于确保公平性至关重要。开发者可以通过评估模型输出在不同人口群体中的表现来实施偏见检查。
 
 ### 坚韧性和安全性
 
@@ -1675,16 +1534,17 @@ AI 模型可能会无意中延续其训练数据中存在的偏见。理解和�
 
 ### 数据隐私
 
-ChatGPT 的道德使用涉及尊重用户隐私。开发者应确保收集的任何数据都是匿名的，并且符合数据保护法规，如 GDPR 或 CCPA。
+`ChatGPT`的道德使用涉及尊重用户隐私。开发者应确保收集的任何数据都是匿名的，并且符合数据保护法规，如`GDPR`或`CCPA`。
 
 ### 透明度和问责制
 
-AI 的透明度涉及对模型运作方式和局限性的明确了解。用户应被告知他们正在与一个 AI 系统互动。必须实施问责措施来应对 AI 决策或行为造成的任何伤害。
+`AI`的透明度涉及对模型运作方式和局限性的明确了解。用户应被告知他们正在与一个`AI`系统互动。必须实施问责措施来应对`AI`决策或行为造成的任何伤害。
 
 ## 实际示例：实施安全措施
 
-下面是一个简单的 Python 函数示例，它使用预定义的禁止术语列表从 ChatGPT 响应中过滤掉可能有害或具有偏见的语言。
+下面是一个简单的`Python`函数示例，它使用预定义的禁止术语列表从`ChatGPT`响应中过滤掉可能有害或具有偏见的语言。
 
+```
 prohibited_terms = ["term1", "term2", "term3"]
 
 def filter_response(response):
@@ -1704,12 +1564,13 @@ ai_response = chatgpt.generate_response(user_input)
 safe_response = filter_response(ai_response)
 
 print(safe_response)
+```
 
 这段代码示例展示了开发者如何通过监控和过滤模型的输出来主动解决安全担忧。
 
 ## 结论
 
-确保 ChatGPT 的安全和道德使用需要多方面的方法，包括技术保障、道德准则和持续的警惕。通过理解和实施这些措施，开发者可以在最小化风险的同时，负责任地利用 AI 的力量并促进信任。
+确保`ChatGPT`的安全和道德使用需要多方面的方法，包括技术保障、道德准则和持续的警惕。通过理解和实施这些措施，开发者可以在最小化风险的同时，负责任地利用`AI`的力量并促进信任。
 
 # 局限性和如何规避它们
 
@@ -1723,11 +1584,11 @@ print(safe_response)
 
 ### 语言特定的限制
 
-每种编程语言都有自己的限制。例如，由于 Python 是解释型语言和动态类型，与 C++等语言相比，Python 的执行速度较慢。
+每种编程语言都有自己的限制。例如，由于`Python`是解释型语言和动态类型，与`C++`等语言相比，`Python`的执行速度较慢。
 
 ### 计算资源限制
 
-在服务器或云平台上运行的应用程序可能会面临与 CPU、内存和存储相关的限制。有效的资源管理对于确保最佳应用程序性能至关重要。
+在服务器或云平台上运行的应用程序可能会面临与`CPU`、内存和存储相关的限制。有效的资源管理对于确保最佳应用程序性能至关重要。
 
 ## 克服软件限制
 
@@ -1745,14 +1606,17 @@ print(safe_response)
 
 例如，使用字典进行查找操作而不是列表可以显著提高搜索性能：
 
+```
 items = {'apple': 1, 'banana': 2, 'cherry': 3}
 
-value = items.get('banana', 0)  # 快速查找操作
+value = items.get('banana', 0)  # 快速查找操作
+```
 
 ### data = await fetch_data()
 
-异步编程允许任务并发运行，提高应用程序的响应性和效率。这在 I/O 密集型应用程序中特别有用，其中网络请求或文件操作等任务可以异步处理。
+异步编程允许任务并发运行，提高应用程序的响应性和效率。这在`I/O`密集型应用程序中特别有用，其中网络请求或文件操作等任务可以异步处理。
 
+```
 import asyncio
 
 async def fetch_data():
@@ -1769,11 +1633,12 @@ async def main():
 
 print(data)
 
-asyncio.run(main())  # 异步执行
+asyncio.run(main())  # 异步执行
+```
 
 ### 利用缓存机制
 
-缓存可以通过将频繁访问的数据存储在临时存储中，以快速检索来显著减少资源负载。例如，memcache 或 redis 提供了强大的缓存解决方案。
+缓存可以通过将频繁访问的数据存储在临时存储中，以快速检索来显著减少资源负载。例如，`memcache`或`redis`提供了强大的缓存解决方案。
 
 ### 扩展基础设施
 
@@ -1793,7 +1658,7 @@ asyncio.run(main())  # 异步执行
 
 ### 数据隐私和合规性
 
-确保您的聊天保存机制符合数据隐私法规，如 GDPR 或 CCPA。在存储个人数据之前始终获得用户同意，并提供用户访问或删除其聊天历史的方法。
+确保您的聊天保存机制符合数据隐私法规，如`GDPR`或`CCPA`。在存储个人数据之前始终获得用户同意，并提供用户访问或删除其聊天历史的方法。
 
 ## 存储聊天数据的方法
 
@@ -1801,8 +1666,9 @@ asyncio.run(main())  # 异步执行
 
 ### 本地存储
 
-对于客户端应用程序，您可以使用 localStorag e 或 sessionStorag e 临时存储聊天数据。这不适合大规模或持久存储需求。
+对于客户端应用程序，您可以使用`localStorage`或`sessionStorage`临时存储聊天数据。这不适合大规模或持久存储需求。
 
+```
 function saveChatLocally(message) {
 
 const chats = JSON.parse(localStorage.getItem('chats')) || [];
@@ -1812,11 +1678,13 @@ chats.push(message);
 localStorage.setItem('chats', JSON.stringify(chats));
 
 }
+```
 
 ### 服务器端存储
 
-为了在服务器上保留聊天数据，考虑使用 MySQL、PostgreSQL 或 NoSQL 选项，如 MongoDB。这些提供了可扩展和安全的存储解决方案。
+为了在服务器上保留聊天数据，考虑使用`MySQL`、`PostgreSQL`或`NoSQL`选项，如`MongoDB`。这些提供了可扩展和安全的存储解决方案。
 
+```
 const mongoose = require('mongoose');
 
 const chatSchema = new mongoose.Schema({
@@ -1842,6 +1710,7 @@ if (err) console.error('Error saving chat:', err);
 });
 
 }
+```
 
 ## 组织聊天数据
 
@@ -1867,35 +1736,35 @@ if (err) console.error('Error saving chat:', err);
 
 ## GPT 模型简介
 
-通过利用 Transformer 架构来理解和生成类似人类的文本，生成式预训练 Transformer（GPT）模型已经彻底改变了自然语言处理。这些模型在大数据集上预训练，并针对特定任务进行微调，使它们能够执行各种与语言相关的功能。
+通过利用`Transformer`架构来理解和生成类似人类的文本，生成式预训练`Transformer`（`GPT`）模型已经彻底改变了自然语言处理。这些模型在大数据集上预训练，并针对特定任务进行微调，使它们能够执行各种与语言相关的功能。
 
 ## GPT 模型的发展历程
 
 ### GPT-1
 
-GPT-1 是 OpenAI 推出的 GPT 系列的第一代。它拥有 1.17 亿个参数，通过使用 transformer 架构处理语言数据，奠定了基础。该模型主要在大量网络文本语料库上训练，能够根据给定的提示生成连贯的文本段落。
+`GPT-1`是`OpenAI`推出的`GPT`系列的第一代。它拥有 1.17 亿个参数，通过使用`transformer`架构处理语言数据，奠定了基础。该模型主要在大量网络文本语料库上训练，能够根据给定的提示生成连贯的文本段落。
 
 ### GPT-2
 
-GPT-2 在其前辈的基础上增加了 15 亿个参数，显著提高了其理解和生成文本的能力。GPT-2 展示了 transformer 模型在处理更复杂的语言任务（如文本摘要和翻译）方面的潜力，提高了流畅性和连贯性。
+`GPT-2`在其前辈的基础上增加了 15 亿个参数，显著提高了其理解和生成文本的能力。`GPT-2`展示了`transformer`模型在处理更复杂的语言任务（如文本摘要和翻译）方面的潜力，提高了流畅性和连贯性。
 
-GPT-2 的一个重要进步是它能够根据简单的提示生成整个故事或文章，展示了其在创意写作和内容生成方面的实用性。
+`GPT-2`的一个重要进步是它能够根据简单的提示生成整个故事或文章，展示了其在创意写作和内容生成方面的实用性。
 
 ### GPT-3
 
-GPT-3 标志着 GPT 模型演变中的一个重大飞跃，包含 1750 亿个参数。这种规模的增加使得 GPT-3 能够执行各种任务，包括回答问题、撰写文章，甚至编码。该模型理解语言上下文和细微差别的能力非常先进，使其成为开发者和企业 alike 的强大工具。
+`GPT-3`标志着`GPT`模型演变中的一个重大飞跃，包含 1750 亿个参数。这种规模的增加使得`GPT-3`能够执行各种任务，包括回答问题、撰写文章，甚至编码。该模型理解语言上下文和细微差别的能力非常先进，使其成为开发者和企业 alike 的强大工具。
 
-GPT-3 的潜力通过其 API 得到增强，允许开发者将其功能集成到应用程序中，从而扩展其实际用途。
+`GPT-3`的潜力通过其`API`得到增强，允许开发者将其功能集成到应用程序中，从而扩展其实际用途。
 
 ## 技术进步
 
 ### Transformer 架构
 
-Transformer 架构对于 GPT 模型至关重要。它利用诸如自注意力机制和前馈神经网络等机制有效地处理序列数据。这种架构使模型能够权衡句子中不同单词的重要性，从而生成上下文相关的响应。
+`Transformer`架构对于`GPT`模型至关重要。它利用诸如自注意力机制和前馈神经网络等机制有效地处理序列数据。这种架构使模型能够权衡句子中不同单词的重要性，从而生成上下文相关的响应。
 
 ### 预训练和微调
 
-GPT 模型经历了一个两阶段的训练过程：
+`GPT`模型经历了一个两阶段的训练过程：
 
 +   预训练：模型在大量文本数据语料库上训练，以学习语言模式和结构。
 
@@ -1903,7 +1772,7 @@ GPT 模型经历了一个两阶段的训练过程：
 
 ## 实际应用
 
-GPT 模型已在各个领域得到应用，从客户支持聊天机器人到内容创作工具。它们能够执行以下任务：
+`GPT`模型已在各个领域得到应用，从客户支持聊天机器人到内容创作工具。它们能够执行以下任务：
 
 +   在聊天应用中生成类似人类的响应。
 
@@ -1913,9 +1782,7 @@ GPT 模型已在各个领域得到应用，从客户支持聊天机器人到内�
 
 ## 结论
 
-GPT 模型的发展代表了人工智能的一个重大进步，为自然语言处理和生成提供了强大的工具。随着这些模型继续发展，它们有潜力进一步改变我们与技术互动的方式，并自动化复杂的语言任务。
-
-语音和图像输入能力
+`GPT`模型的发展代表了人工智能的一个重大进步，为自然语言处理和生成提供了强大的工具。随着这些模型继续发展，它们有潜力进一步改变我们与技术互动的方式，并自动化复杂的语言任务。
 
 # 语音和图像输入能力
 
@@ -1923,12 +1790,13 @@ GPT 模型的发展代表了人工智能的一个重大进步，为自然语言�
 
 ## 语音输入
 
-语音输入允许用户通过语音与应用程序交互。它涉及捕捉音频，将其转换为文本，并处理输入以执行任务。此功能由自动语音识别（ASR）和自然语言处理（NLP）等技术提供支持。
+语音输入允许用户通过语音与应用程序交互。它涉及捕捉音频，将其转换为文本，并处理输入以执行任务。此功能由自动语音识别（`ASR`）和自然语言处理（`NLP`）等技术提供支持。
 
 ### 实现语音输入
 
-在 Web 应用程序中实现语音输入，开发者可以使用 Web Speech API，它提供了一个简单的语音识别接口。以下是如何使用 JavaScript 捕获和处理语音输入的示例：
+在`Web`应用程序中实现语音输入，开发者可以使用`Web Speech API`，它提供了一个简单的语音识别接口。以下是如何使用`JavaScript`捕获和处理语音输入的示例：
 
+```
 if ('webkitSpeechRecognition' in window) {
 
 const recognition = new webkitSpeechRecognition();
@@ -1960,8 +1828,9 @@ console.error('识别过程中发生错误：', event.error);
 recognition.start();
 
 }
+```
 
-本例演示了启动语音识别会话并处理结果和错误。这里使用的是 webkitSpeechRecognition 对象；然而，在可用的情况下，应使用标准的 SpeechRecognition 接口以实现更广泛的支持。
+本例演示了启动语音识别会话并处理结果和错误。这里使用的是`webkitSpeechRecognition`对象；然而，在可用的情况下，应使用标准的`SpeechRecognition`接口以实现更广泛的支持。
 
 ## 图像输入
 
@@ -1969,8 +1838,9 @@ recognition.start();
 
 ### 实现图像输入
 
-为了实现图像输入，开发者可以使用 HTML5 的<input type="file">元素从用户那里捕获图像。一旦捕获到图像，可以使用 TensorFlow.js 或 OpenCV.js 等库进行分析。以下是一个使用文件输入捕获图像的示例：
+为了实现图像输入，开发者可以使用`HTML5`的`<input type="file">`元素从用户那里捕获图像。一旦捕获到图像，可以使用`TensorFlow.js`或`OpenCV.js`等库进行分析。以下是一个使用文件输入捕获图像的示例：
 
+```
 <input type="file" accept="image/*" onchange="loadImage(event)">
 
 <img id="output" width="200"/>
@@ -1992,14 +1862,15 @@ URL.revokeObjectURL(image.src); // 清理
 }
 
 </script>
+```
 
-本例展示了如何使用文件输入捕获图像并使用 JavaScript 显示它。这里使用 URL.createObjectURL 方法为选定的文件生成一个临时 URL。
+
+
+本例展示了如何使用文件输入捕获图像并使用 JavaScript 显示它。这里使用`URL.createObjectURL`方法为选定的文件生成一个临时 URL。
 
 ## 结论
 
 语音和图像输入功能为创建交互性和可访问的应用程序开辟了新的途径。通过利用现代 Web API 和库，开发者可以无缝地将这些功能集成到他们的应用程序中，增强可用性和用户参与度。
-
-高级提示技术
 
 # 高级提示技术
 
@@ -2011,11 +1882,9 @@ URL.revokeObjectURL(image.src); // 清理
 
 ### 提示的基本组成部分
 
-+   上下文：为问题设定背景的信息。
-
-+   任务：您希望 AI 解决的问题或问题。
-
-+   约束：任何限制或特定指令，指导 AI 的响应。
+- 上下文：为问题设定背景的信息。
+- 任务：您希望 AI 解决的问题或问题。
+- 约束：任何限制或特定指令，指导 AI 的响应。
 
 ## 构建有效提示的技术
 
@@ -2023,19 +1892,25 @@ URL.revokeObjectURL(image.src); // 清理
 
 确保您的提示清晰且精确。含糊不清可能导致模糊或不正确的响应。
 
+```
 const prompt = "Translate the following English text to French: 'Good morning, how are you?'";
+```
 
 ### 提供上下文
 
 包括上下文有助于 AI 模型理解背景，这可能导致更相关的答案。
 
+```
 const prompt = "As a professional chef, explain how to prepare a ratatouille.";
+```
 
 ### 使用示例
 
 示例可以引导模型理解期望输出的格式和风格。
 
+```
 const prompt = "Convert the following list of items to a numbered list:\n- Apples\n- Bananas\n- Cherries";
+```
 
 ## 高级提示策略
 
@@ -2043,13 +1918,17 @@ const prompt = "Convert the following list of items to a numbered list:\n- Apple
 
 这种技术涉及将复杂问题分解成一系列较小、可管理的任务。
 
+```
 const prompt = "Explain the process of photosynthesis step by step.";
+```
 
 ### 少样本提示
 
 在提示中提供一些示例，以帮助模型归纳并应用模式到新的数据中。
 
+```
 const prompt = "Here are some examples of polite requests:\n1\. Could you please pass the salt?\n2\. Would you mind closing the window?\nNow, create a polite request to borrow a pen.";
+```
 
 # 结论
 
@@ -2069,15 +1948,13 @@ const prompt = "Here are some examples of polite requests:\n1\. Could you please
 
 使用用户数据实现个性化交互：
 
+```
 function getPersonalizedGreeting(user) {
-
-const hour = new Date().getHours();
-
-const greeting = hour < 12 ? "Good morning" : "Good evening";
-
-return `${greeting}, ${user.name}! How can I assist you today?`;
-
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : "Good evening";
+  return `${greeting}, ${user.name}! How can I assist you today?`;
 }
+```
 
 ## 趋势 2：增强的自然语言理解（NLU）
 
@@ -2095,15 +1972,13 @@ return `${greeting}, ${user.name}! How can I assist you today?`;
 
 考虑一个智能家居场景，其中聊天机器人管理设备：
 
+```
 function controlDevice(device, action) {
-
-// 假设 'device' 是一个具有 'sendCommand' 方法的物联网设备对象
-
-device.sendCommand(action);
-
-return `The ${device.name} has been ${action}.`;
-
+  // 假设 'device' 是一个具有 'sendCommand' 方法的物联网设备对象
+  device.sendCommand(action);
+  return `The ${device.name} has been ${action}.`;
 }
+```
 
 ## 趋势 4：多语言能力
 
@@ -2117,27 +1992,19 @@ return `The ${device.name} has been ${action}.`;
 
 使用情感分析来衡量用户情绪：
 
+```
 function analyzeSentiment(input) {
-
-// 示例情感分析函数
-
-const positiveWords = ['happy', 'great', 'good'];
-
-const negativeWords = ['sad', 'bad', 'angry'];
-
-let score = 0;
-
-input.split(' ').forEach(word => {
-
-if (positiveWords.includes(word)) score++;
-
-if (negativeWords.includes(word)) score--;
-
-});
-
-return score > 0 ? 'Positive' : score < 0 ? 'Negative' : 'Neutral';
-
+  // 示例情感分析函数
+  const positiveWords = ['happy', 'great', 'good'];
+  const negativeWords = ['sad', 'bad', 'angry'];
+  let score = 0;
+  input.split(' ').forEach(word => {
+    if (positiveWords.includes(word)) score++;
+    if (negativeWords.includes(word)) score--;
+  });
+  return score > 0 ? 'Positive' : score < 0 ? 'Negative' : 'Neutral';
 }
+```
 
 ## 结论
 

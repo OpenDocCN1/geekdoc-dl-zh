@@ -1,8 +1,9 @@
+
 # 使用 Prometheus 监控微服务简介
 
 > 原文：<https://winder.ai/introduction-to-monitoring-microservices-with-prometheus/>
 
-https://prometheus.io 是一个开源的时间序列数据库，专注于捕捉测量结果并通过 API 公开它们。我爱普罗米修斯，因为它如此简单；它的极简主义是它最大的特点。它通过从仪表化的应用程序中提取指标来实现这一点，而不是像许多竞争对手那样提取指标。换句话说，Prometheus 从应用程序中“抓取”指标。
+`https://prometheus.io`是一个开源的时间序列数据库，专注于捕捉测量结果并通过 API 公开它们。我爱普罗米修斯，因为它如此简单；它的极简主义是它最大的特点。它通过从仪表化的应用程序中提取指标来实现这一点，而不是像许多竞争对手那样提取指标。换句话说，Prometheus 从应用程序中“抓取”指标。
 
 这意味着它在分布式、云原生环境中工作得非常好。监控系统上的负载减轻了所有服务的负担。这具有连锁效应，意味着通过简单的复制支持 HA，通过分段支持扩展。
 
@@ -10,7 +11,7 @@ https://prometheus.io 是一个开源的时间序列数据库，专注于捕捉�
 
 ![](img/30b214897e32e153a894365fb5839743.png)
 
-#### 普罗米修斯建筑
+### 普罗米修斯建筑
 
 Prometheus 直接或通过中间的推送网关从插装的应用程序中抓取*指标*。请将此视为一种缓冲形式。它接受并存储推送的指标，并为 prometheus 公开一个可废弃的 API。
 
@@ -59,8 +60,11 @@ Prometheus 天生简单，非常适合基于微服务的关键任务应用。当
 Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 
 *   **计数器**:只会增加的累积指标。(例如，服务的请求、完成的任务、发生的错误)
+
 *   **标尺**:可以任意上下的度量。(例如温度、内存使用情况)
+
 *   **直方图**:连续变量的面元测量。(例如，延迟、请求持续时间、年龄)
+
 *   **摘要**:类似于直方图，除了条柱被立即转换为集合(例如 99%百分点)。
 
 如果您正在开发基于 REST 的服务，那么您通常可以用直方图来度量您感兴趣的大多数东西。这是因为你不仅得到了一系列的箱子，而且还得到了数据的总数。因此，您可以使用直方图来计算请求率、错误率和持续时间，只需一个指标。
@@ -74,6 +78,7 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 当 Prometheus 抓取实例时，它会自动将某些标签添加到抓取的时间序列中:
 
 *   `job`:目标所属的作业名称
+
 *   `instance`:抓取的目标 url 的`host:port`组合。
 
 - `up{job="<job-name>", instance="<instance-id>"}` : `1`如果实例是健康的，即可以到达，或者`0`如果清除失败。
@@ -89,6 +94,7 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 名字非常重要。他们在危机时刻推断意义。因为普罗米修斯是如此宽容，组织应该产生一个命名约定，以便:
 
 *   您知道在开发过程中如何称呼您的度量标准
+
 *   用户只需看一眼就能明白你的指标意味着什么
 
 应该选择标签，以便区分指标的上下文。每个人都应该使用相同的惯例。
@@ -112,7 +118,9 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 例如
 
 *   秒
+
 *   字节
+
 *   米
 
 而不是毫秒、兆字节、公里等。
@@ -122,6 +130,7 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 不要混合度量标准。例如:
 
 *   一个实例报告秒，另一个报告小时
+
 *   聚合指标。例如字节/秒。请使用两个指标。
 
 ### 后缀应该描述单位
@@ -131,8 +140,11 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 示例:
 
 *   `http_request_duration_seconds`
+
 *   `node_memory_usage_bytes`
+
 *   `http_requests_total`(无单位累计计数)
+
 *   `process_cpu_seconds_total`(单位累计计数)
 
 ### 意思是一样的
@@ -144,7 +156,9 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 指标`http_requests_total`表示相同的东西，尽管有不同的标签，如下所示:
 
 *   `http_requests_total{status=404}`
+
 *   `http_requests_total{status=200}`
+
 *   `http_requests_total{status=200, path="/users/"}`
 
 ### 测试名字是否有意义
@@ -174,8 +188,11 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 例如，**不存储**:
 
 *   ID 的
+
 *   电子邮件地址
+
 *   任何类型的时间戳
+
 *   任何无限的事物
 
 一般来说，**所有键值都必须是一个有界集合**。
@@ -185,7 +202,11 @@ Prometheus 通过四种不同类型的度量来满足不同类型的测量。
 这些信息大部分来自优秀的普罗米修斯文档。但是有些建议是我自己的。
 
 *   [普罗米修斯文档](https://prometheus.io/docs/)
+
 *   [GRPC 编码，而不是文本](https://github.com/grpc-ecosystem/go-grpc-prometheus)
+
 *   [指标命名最佳实践](https://prometheus.io/docs/practices/naming/)
+
 *   [git lab 的普罗米修斯建筑公司](https://gitlab.com/gitlab-com/runbooks/blob/master/howto/monitoring-overview.md)
+
 *   [我在 Promcon 2017 上关于在微服务中检测应用的演讲](https://winder.ai/monitor-my-socks-using-prometheus-in-a-polyglot-open-source-microservices-reference-architecture/)

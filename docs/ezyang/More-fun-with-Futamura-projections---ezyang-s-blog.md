@@ -1,10 +1,4 @@
-<!--yml
 
-category: 未分类
-
-date: 2024-07-01 18:18:23
-
--->
 
 # 更多关于 Futamura 投影的乐趣：ezyang's 博客
 
@@ -12,7 +6,7 @@ date: 2024-07-01 18:18:23
 
 *Anders Kaseorg 编写的代码。*
 
-在[Doctor Futamura 的三个投影](http://blog.sigfpe.com/2009/05/three-projections-of-doctor-futamura.html)中，Dan Piponi 向非程序员解释了 Futamura 投影，这是部分求值的一系列令人费解的应用。如果你还没有读过，请去看一看；这篇文章旨在成为那篇文章的精神继承者，在这篇文章中我们将编写一些 Haskell 代码。
+在 [Doctor Futamura 的三个投影](http://blog.sigfpe.com/2009/05/three-projections-of-doctor-futamura.html) 中，Dan Piponi 向非程序员解释了 Futamura 投影，这是部分求值的一系列令人费解的应用。如果你还没有读过，请去看一看；这篇文章旨在成为那篇文章的精神继承者，在这篇文章中我们将编写一些 Haskell 代码。
 
 *铸币的图像类型。* 在原始文章中，Piponi 绘制出各种硬币、模板或其他机器作为输入，并输出硬币或机器。让我们用更像 Haskell 类型的东西来重新定义这个定义。
 
@@ -22,54 +16,48 @@ date: 2024-07-01 18:18:23
 
 ```
 > type Machine input output = input -> output
-
 ```
 
 那么我们让我们输入硬币的描述是什么呢？好吧，首先我们需要一个简单的数据类型来表示这个描述：
 
 ```
 > data Program input output = Program
-
 ```
 
-(是的，这种数据类型真的不能做任何有趣的事情。我们实际上不会为这些机器编写实现。) 从这里开始，我们有了我们下一个"类型化"的解释器的图片：
+（是的，这种数据类型真的不能做任何有趣的事情。我们实际上不会为这些机器编写实现。）从这里开始，我们有了我们下一个"类型化"的解释器的图片：
 
 或者，在代码中表示为：
 
 ```
 > type Interpreter input output = (Program input output, input) -> output
-
 ```
 
 从那里开始，看看编译器是什么样子的也不是难事：
 
 ```
 > type Compiler input output = Program input output -> Machine input output
-
 ```
 
 我想指出，我们完全可以像这样完全写出这个类型：
 
 ```
 type Compiler input output = Program input output -> (input -> output)
-
 ```
 
-我们故意保留了不必要的括号，因为 Haskell 诱人地表明你可以把`a -> b -> c`当作一个二元函数处理，而我们希望它与`(a, b) -> c`保持不同。
+我们故意保留了不必要的括号，因为 Haskell 诱人地表明你可以把 `a -> b -> c` 当作一个二元函数处理，而我们希望它与 `(a, b) -> c` 保持不同。
 
 最后，我们有了专用程序：
 
 ```
 > type Specializer program input output =
 >     ((program, input) -> output, program) -> (input -> output)
-
 ```
 
-我们已经用富有启发性的方式命名了我们的 Specializer 类型同义词中的变量，但程序不仅仅是程序：Futamura 投影的整个要点是我们可以在那里放置不同的东西。另一个有趣的事情是，任何给定的 Specializer 都需要在输入和输出之外还根据它操作的程序进行参数化。这意味着 Specializer 假设的具体类型因实际上让`program`变化而变化。它不依赖于 Specializer 的第一个参数，这是由`program`、`input`和`output`强制的`（program，input）-> output`。
+我们已经用富有启发性的方式命名了我们的 `Specializer` 类型同义词中的变量，但程序不仅仅是程序：Futamura 投影的整个要点是我们可以在那里放置不同的东西。另一个有趣的事情是，任何给定的 `Specializer` 都需要在输入和输出之外还根据它操作的程序进行参数化。这意味着 `Specializer` 假设的具体类型因实际上让 `program` 变化而变化。它不依赖于 `Specializer` 的第一个参数，这是由 `program`、`input` 和 `output` 强制的 `(program, input) -> output`。
 
 那么，这些具体类型是什么呢？对于这个任务，我们可以问问 GHC。
 
-*到第四个投影，以及更远的地方！* 首先，几个准备工作。我们保留了`input`和`output`在我们的类型同义词中完全一般化，但实际上我们应该用具体的数据类型来填充它们。还有一些更空洞的定义：
+*到第四个投影，以及更远的地方！* 首先，几个准备工作。我们保留了 `input` 和 `output` 在我们的类型同义词中完全一般化，但实际上我们应该用具体的数据类型来填充它们。还有一些更空洞的定义：
 
 ```
 > data In = In
@@ -82,7 +70,6 @@ type Compiler input output = Program input output -> (input -> output)
 > type I = Interpreter In Out
 > i :: I
 > i = undefined
-
 ```
 
 我们实际上不关心如何实现我们的程序或解释器，因此 `undefined`；考虑到我们的虚无数据定义，确实存在这些的有效实例，但它们并不特别增加洞察力。
@@ -91,7 +78,6 @@ type Compiler input output = Program input output -> (input -> output)
 > s :: Specializer program input output
 > -- s (x, p) i = x (p, i)
 > s = uncurry curry
-
 ```
 
 我们对待专用化器有点不同：部分求值和部分应用非常相似：事实上，对外部用户来说，它们确实做着完全相同的事情，只是部分求值最终更快，因为它实际上在做一些工作，而不是形成一个闭包，中间参数无所作为地挂在空中。然而，我们需要取消柯里化，因为 Haskell 函数默认情况下是柯里化的。
@@ -102,7 +88,6 @@ type Compiler input output = Program input output -> (input -> output)
 > type M = Machine In Out
 > m :: M
 > m = s1 (i, p)
-
 ```
 
 没有单态限制，`s` 也可以正常工作，但我们将很快为 `s1` 给出一个显式类型，这将破坏其余投影的乐趣。（实际上，因为我们给 `s` 指定了显式类型，单态限制不适用。）
@@ -112,7 +97,6 @@ type Compiler input output = Program input output -> (input -> output)
 ```
 Main> :t s1
 s1 :: ((P, In) -> Out, P) -> In -> Out
-
 ```
 
 当然。它与我们的变量名匹配！
@@ -121,7 +105,6 @@ s1 :: ((P, In) -> Out, P) -> In -> Out
 > type S1 = Specializer P In Out
 > s1 :: S1
 > s1 = s
-
 ```
 
 是时候进行第二个 Futamura 投影了：
@@ -130,16 +113,14 @@ s1 :: ((P, In) -> Out, P) -> In -> Out
 > type C = Compiler In Out
 > c :: C
 > c = s2 (s1, i)
-
 ```
 
-请注意，这次我写了 `s2`。那是因为 `` s1 (s1, i)`` 无法通过类型检查；如果你进行统一，你会看到具体类型不匹配。那么 `s2` 的具体类型是什么？稍微多想一会儿，或许快速浏览一下 Piponi 的文章就能阐明答案了。
+请注意，这次我写了 `s2`。那是因为 `s1 (s1, i)` 无法通过类型检查；如果你进行统一，你会看到具体类型不匹配。那么 `s2` 的具体类型是什么？稍微多想一会儿，或许快速浏览一下 Piponi 的文章就能阐明答案了。
 
 ```
 > type S2 = Specializer I P M
 > s2 :: S2
 > s2 = s
-
 ```
 
 第三个 Futamura 投影，解释器到编译器机器：
@@ -148,7 +129,6 @@ s1 :: ((P, In) -> Out, P) -> In -> Out
 > type IC = I -> C
 > ic :: IC
 > ic = s3 (s2, s1)
-
 ```
 
 （你应该验证 `s2 (s2, s1)` 和 `s1 (s1, s2)` 以及任何其排列都不能通过类型检查。）我们也设法丢失了与具体性的直接基础：看不到 `p` 或 `i`。但 `s2` 和 `s1` 明显是具体类型，正如我们之前展示的那样，而 GHC 可以为我们执行统一：
@@ -156,14 +136,12 @@ s1 :: ((P, In) -> Out, P) -> In -> Out
 ```
 Main> :t s3
 s3 :: ((S1, I) -> C, S1) -> I -> Program In Out -> In -> Out
-
 ```
 
 事实上，它已经很友好地用相关类型同义词替换了一些更加棘手的类型供我们使用。如果我们加入一些额外的括号并只获取输出：
 
 ```
 I -> (Program In Out -> (In -> Out))
-
 ```
 
 这就是我们的解释器到编译器机器！
@@ -172,7 +150,6 @@ I -> (Program In Out -> (In -> Out))
 > type S3 = Specializer S1 I C
 > s3 :: S3
 > s3 = s
-
 ```
 
 但为什么停在这里呢？
@@ -184,7 +161,6 @@ I -> (Program In Out -> (In -> Out))
 > type S4 = Specializer S2 S1 IC
 > s4 :: S4
 > s4 = s
-
 ```
 
 或者甚至在这里？
@@ -203,7 +179,6 @@ I -> (Program In Out -> (In -> Out))
 > type S6 = Specializer S4 S3 (S2 -> (S1 -> IC))
 > s6 :: S6
 > s6 = s
-
 ```
 
 我们可以继续，使用我们用于 *n-1* 和 *n-2* 投影的专用化器构造第 *n* 个投影。
@@ -230,7 +205,7 @@ s (s,s) s s s s
 *Main> :t s (s,s) s s s s s
 s (s,s) s s s s s
   :: ((input, input1) -> output) -> input -> input1 -> output
-
 ```
 
-但这是一个有用的客厅戏法：我们设法使一个任意可变参数的函数！我相信这种技术在某些地方被野生使用，尽管在撰写本文时，我找不到任何实际的例子（Text.Printf 可能有，尽管很难将其与它们的类型类技巧区分开来）。
+但这是一个有用的客厅戏法：我们设法使一个任意可变参数的函数！我相信这种技术在某些地方被野生使用，尽管在撰写本文时，我找不到任何实际的例子（`Text.Printf` 可能有，尽管很难将其与它们的类型类技巧区分开来）。
+

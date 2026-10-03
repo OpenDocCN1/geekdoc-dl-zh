@@ -1,3 +1,4 @@
+
 # 如何实现客户流失预测【程序员机器学习指南】
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/how-to-implement-customer-churn-prediction>
@@ -20,28 +21,28 @@
 
 这转化为因客户取消而造成的收入损失。市场饱和在 SaaS 市场相当明显，任何 SaaS 产品总是有大量的替代品。研究流失率有助于了解你的客户(KYC)和订阅驱动型企业的有效保留和营销策略。
 
-杰夫·贝索斯曾经说过:“*我们把顾客视为聚会的客人，而我们是主人。我们每天的工作就是让客户体验的每个重要方面都变得更好*。提高客户保持率是一个持续的过程，了解流失率是朝着正确方向迈出的第一步。
+杰夫·贝索斯曾经说过：“*我们把顾客视为聚会的客人，而我们是主人。我们每天的工作就是让客户体验的每个重要方面都变得更好*。提高客户保持率是一个持续的过程，了解流失率是朝着正确方向迈出的第一步。
 
-您可以将客户流失分为:
+您可以将客户流失分为：
 
-1.  **客户和收入流失**
-2.  **自愿和非自愿流失**
+1. **客户和收入流失**
+2. **自愿和非自愿流失**
 
-**客户和收入流失:**客户流失就是客户取消订阅的比率。也称为用户流失或徽标流失，其价值以百分比表示。另一方面，收入流失是月初你每月经常性收入(MRR)的损失。客户流失和收入流失并不总是一样的。你可能没有客户流失，但如果客户降级订阅，仍然有收入流失。负流失率是一种理想情况，仅适用于收入流失率。来自现有客户的新收入(通过交叉销售、追加销售和新注册)比你因取消和降级而损失的收入要多。
+**客户和收入流失：**客户流失就是客户取消订阅的比率。也称为用户流失或徽标流失，其价值以百分比表示。另一方面，收入流失是月初你每月经常性收入(MRR)的损失。客户流失和收入流失并不总是一样的。你可能没有客户流失，但如果客户降级订阅，仍然有收入流失。负流失率是一种理想情况，仅适用于收入流失率。来自现有客户的新收入(通过交叉销售、追加销售和新注册)比你因取消和降级而损失的收入要多。
 
 ![](img/e35beb400ac6c846c017e1b45a6fafbd.png)![](img/7c978552f2b08e722d688c33572044c2.png)
 
-**自愿和非自愿流失:**自愿流失是指客户决定取消并采取必要措施退出服务。这可能是因为不满意，或者没有得到他们期望的价值。非自愿流失的发生是由于诸如付款细节过期、服务器错误、资金不足和其他不可预测的困境等情况。
+**自愿和非自愿流失：**自愿流失是指客户决定取消并采取必要措施退出服务。这可能是因为不满意，或者没有得到他们期望的价值。非自愿流失的发生是由于诸如付款细节过期、服务器错误、资金不足和其他不可预测的困境等情况。
 
-客户满意度、幸福感和忠诚度可以在一定程度上实现，但客户流失将永远是业务的一部分。客户流失可能是因为:
+客户满意度、幸福感和忠诚度可以在一定程度上实现，但客户流失将永远是业务的一部分。客户流失可能是因为：
 
-*   糟糕的客户服务(服务质量、回复率或整体客户体验差)，
-*   财务问题(费用和费率)，
-*   客户需求变化，
-*   不满意(你的服务没有达到预期)，
-*   顾客看不到价值，
-*   客户转向竞争对手，
-*   长期客户不会感到被欣赏。
+* 糟糕的客户服务(服务质量、回复率或整体客户体验差)，
+* 财务问题(费用和费率)，
+* 客户需求变化，
+* 不满意(你的服务没有达到预期)，
+* 顾客看不到价值，
+* 客户转向竞争对手，
+* 长期客户不会感到被欣赏。
 
 0%的流失率是不可能的。诀窍是始终保持尽可能低的流失率。
 
@@ -49,49 +50,49 @@
 
 流失率的影响显而易见，因此我们需要降低流失率的策略。预测客户流失是针对即将流失的客户开展主动营销活动的好方法。
 
-多亏了大数据，在机器学习的帮助下预测客户流失成为可能。机器学习和数据分析是识别和预测客户流失的强大方法。在客户流失预测过程中，您还会:
+多亏了大数据，在机器学习的帮助下预测客户流失成为可能。机器学习和数据分析是识别和预测客户流失的强大方法。在客户流失预测过程中，您还会：
 
-*   识别有风险的客户，
-*   识别客户的棘手问题，
-*   确定降低客户流失率和增加客户保持率的策略/方法。
+* 识别有风险的客户，
+* 识别客户的棘手问题，
+* 确定降低客户流失率和增加客户保持率的策略/方法。
 
 ## 构建有效客户流失模型的挑战
 
-以下是可能使您难以建立有效客户流失模型的主要挑战:
+以下是可能使您难以建立有效客户流失模型的主要挑战：
 
-*   不准确或混乱的客户数据，
-*   弱摩擦探索性分析，
-*   缺乏信息和领域知识，
-*   缺乏对合适的流失建模方法的一致选择，
-*   选择验证流失模型性能的指标，
-*   服务或产品的业务线(LoB ),
-*   搅动事件审查，
-*   基于驱动客户流失的客户行为模式变化的概念漂移，
-*   不平衡数据(阶级不平衡问题)。
+* 不准确或混乱的客户数据，
+* 弱摩擦探索性分析，
+* 缺乏信息和领域知识，
+* 缺乏对合适的流失建模方法的一致选择，
+* 选择验证流失模型性能的指标，
+* 服务或产品的业务线(LoB)，
+* 搅动事件审查，
+* 基于驱动客户流失的客户行为模式变化的概念漂移，
+* 不平衡数据(阶级不平衡问题)。
 
 ## 流失预测用例
 
-基于公司的业务线(LoB)、运营工作流程和数据架构，客户流失预测是不同的。预测模型和应用程序必须适合公司的需求、目标和期望。流失预测的一些使用案例包括:
+基于公司的业务线(LoB)、运营工作流程和数据架构，客户流失预测是不同的。预测模型和应用程序必须适合公司的需求、目标和期望。流失预测的一些使用案例包括：
 
-*   电信(有线或无线网段)，
-*   软件即服务提供商(SaaS)，
-*   零售市场，
-*   基于订阅的业务(媒体、音乐和视频流服务等。),
-*   金融机构(银行、保险公司、抵押公司等。),
-*   营销，
-*   人力资源管理(员工流动)。
+* 电信(有线或无线网段)，
+* 软件即服务提供商(SaaS)，
+* 零售市场，
+* 基于订阅的业务(媒体、音乐和视频流服务等。)，
+* 金融机构(银行、保险公司、抵押公司等。)，
+* 营销，
+* 人力资源管理(员工流动)。
 
 ## 设计流失预测工作流程
 
-构建 ML 驱动的应用程序以预测客户流失的总体范围是标准化 ML 项目结构的一般范围，包括以下步骤:
+构建 ML 驱动的应用程序以预测客户流失的总体范围是标准化 ML 项目结构的一般范围，包括以下步骤：
 
-1.  **定义问题和目标**:了解你需要从分析和预测中获得什么样的洞察力是至关重要的。理解问题并收集需求、涉众的痛点和期望。
-2.  **建立数据源:**接下来，指定建模阶段所需的数据源。一些流行的客户流失数据来源是 CRM 系统、分析服务和客户反馈。
-3.  **数据准备、探索和预处理:**用于解决问题和建立预测模型的原始历史数据需要转换成适合机器学习算法的格式。这一步骤还可以通过提高数据质量来改善总体结果。
-4.  **建模和测试:**这涵盖了使用各种机器学习算法的客户流失预测模型的开发和性能验证。
-5.  **部署和监控:**这是应用机器学习进行流失率预测的最后阶段。在这里，最合适的模型被投入生产。它既可以集成到现有软件中，也可以成为新构建的应用程序的核心。
+1. **定义问题和目标**：了解你需要从分析和预测中获得什么样的洞察力是至关重要的。理解问题并收集需求、涉众的痛点和期望。
+2. **建立数据源**：接下来，指定建模阶段所需的数据源。一些流行的客户流失数据来源是 CRM 系统、分析服务和客户反馈。
+3. **数据准备、探索和预处理**：用于解决问题和建立预测模型的原始历史数据需要转换成适合机器学习算法的格式。这一步骤还可以通过提高数据质量来改善总体结果。
+4. **建模和测试**：这涵盖了使用各种机器学习算法的客户流失预测模型的开发和性能验证。
+5. **部署和监控**：这是应用机器学习进行流失率预测的最后阶段。在这里，最合适的模型被投入生产。它既可以集成到现有软件中，也可以成为新构建的应用程序的核心。
 
-## 深度挖掘:电信客户流失预测系统用例
+## 深度挖掘：电信客户流失预测系统用例
 
 流失率在电信行业(无线和有线服务提供商、卫星电视提供商、互联网提供商等)非常重要。此用例中的流失率提供了业务质量的清晰度，显示了客户对产品或服务的满意度，并允许与竞争对手进行比较，以衡量可接受的流失率水平。
 
@@ -105,7 +106,7 @@
 
 让我们批判性地探索数据，以发现模式并可视化特征如何与标签交互(是否流失)。
 
-让我们首先为 EDA 导入库，加载数据，并打印前五行:
+让我们首先为 EDA 导入库，加载数据，并打印前五行：
 
 ```py
 import numpy as np 
@@ -128,51 +129,50 @@ def dataoveriew(df, message):
     print(df.nunique())
 
 dataoveriew(data_df, 'Overview of the dataset')
-
 ```
 
 ![](img/5b9f80408fb926d3e5c569cc6f47cb27.png)
 
 数据集有 7043 行和 21 列。
 
-有 17 个分类特征:
+有 17 个分类特征：
 
-*   CustomerID:每个客户的唯一客户 ID
-*   性别:顾客是男性还是女性
-*   老年人:客户是否是老年人(1，0)
-*   合作伙伴:客户是否有合作伙伴(是，否)
-*   受抚养人:客户是否有受抚养人(是，否)
-*   电话服务:客户是否有电话服务(是，否)
-*   多线路:客户是否有多条线路(是，否，无电话服务)
-*   互联网服务:客户的互联网服务提供商(DSL、光纤、否)
-*   在线安全:客户是否有在线安全(是，否，没有互联网服务)
-*   OnlineBackup:客户是否有在线备份(是，否，无互联网服务)
-*   设备保护:客户是否有设备保护(是，否，无互联网服务)
-*   技术支持:客户是否有技术支持(是，否，无互联网服务)
-*   流媒体电视:客户是否有流媒体电视(是，否，无互联网服务)
-*   流媒体电影:客户是否有流媒体电影(是，否，无互联网服务)
-*   合同:客户的合同期限(逐月、一年、两年)
-*   无纸账单:客户的合同期限(逐月、一年、两年)
-*   付款方式:客户的付款方式(电子支票、邮寄支票、银行转帐(自动)、信用卡(自动))
+* `CustomerID`：每个客户的唯一客户 ID
+* `gender`：顾客是男性还是女性
+* `SeniorCitizen`：客户是否是老年人(1，0)
+* `Partner`：客户是否有合作伙伴(是，否)
+* `Dependents`：客户是否有受抚养人(是，否)
+* `PhoneService`：客户是否有电话服务(是，否)
+* `MultipleLines`：客户是否有多条线路(是，否，无电话服务)
+* `InternetService`：客户的互联网服务提供商(DSL、光纤、否)
+* `OnlineSecurity`：客户是否有在线安全(是，否，没有互联网服务)
+* `OnlineBackup`：客户是否有在线备份(是，否，无互联网服务)
+* `DeviceProtection`：客户是否有设备保护(是，否，无互联网服务)
+* `TechSupport`：客户是否有技术支持(是，否，无互联网服务)
+* `StreamingTV`：客户是否有流媒体电视(是，否，无互联网服务)
+* `StreamingMovies`：客户是否有流媒体电影(是，否，无互联网服务)
+* `Contract`：客户的合同期限(逐月、一年、两年)
+* `PaperlessBilling`：客户的合同期限(逐月、一年、两年)
+* `PaymentMethod`：客户的付款方式(电子支票、邮寄支票、银行转帐(自动)、信用卡(自动))
 
-接下来，有 3 个数字特征:
+接下来，有 3 个数字特征：
 
-*   任期:客户在公司工作的月数
-*   每月费用:每月向客户收取的金额
-*   总费用:向客户收取的总额
+* `tenure`：客户在公司工作的月数
+* `MonthlyCharges`：每月向客户收取的金额
+* `TotalCharges`：向客户收取的总额
 
-最后，还有一个预测功能:
+最后，还有一个预测功能：
 
-*   客户流失:客户是否流失(是或否)
+* `Churn`：客户是否流失(是或否)
 
-这些功能还可以细分为:
+这些功能还可以细分为：
 
-*   人口统计客户信息:
-    *   性别、老年人、伴侣、受抚养人
-*   每位客户已注册的服务:
-    *   电话服务，多线路，互联网服务，在线安全，在线备份，设备保护，技术支持，流媒体电视，流媒体电影，
-*   客户账户信息:
-    *   任期，合同，无纸账单，付款方式，月费，总费用
+* 人口统计客户信息：
+  * `gender`、`SeniorCitizen`、`Partner`、`Dependents`
+* 每位客户已注册的服务：
+  * `PhoneService`、`MultipleLines`、`InternetService`、`OnlineSecurity`、`OnlineBackup`、`DeviceProtection`、`TechSupport`、`StreamingTV`、`StreamingMovies`
+* 客户账户信息：
+  * `tenure`、`Contract`、`PaperlessBilling`、`PaymentMethod`、`MonthlyCharges`、`TotalCharges`
 
 **让我们探索一下目标变量。**
 
@@ -183,7 +183,6 @@ target_instance = target_instance.rename(columns={'index': 'Category'})
 fig = px.pie(target_instance, values='Churn', names='Category', color_discrete_sequence=["green", "red"],
              title='Distribution of Churn')
 fig.show()
-
 ```
 
 ![](img/8238f8429b93769107eee5bdd108af37.png)
@@ -192,8 +191,8 @@ fig.show()
 
 我们试图预测上个月离开公司的用户。这是一个目标不平衡的二元分类问题。
 
-*   流失率:否–73.5%
-*   客户流失率:是–26.5%
+* 流失率：否–73.5%
+* 客户流失率：是–26.5%
 
 让我们探索分类特征。
 
@@ -252,7 +251,6 @@ def bar(feature, df=data_df ):
     )
 
     return fig.show()
-
 ```
 
 现在，让我们画出人口统计特征。
@@ -267,7 +265,6 @@ bar('SeniorCitizen')
 bar('Partner')
 
 bar('Dependents')
-
 ```
 
 ![](img/b84f104338920fc50c0d53d530833ca0.png)
@@ -276,17 +273,23 @@ bar('Dependents')
 
 ![](img/7317395e1b79682eecd7da40193380c5.png)
 
+
+
+# 客户流失分析
+
+## 人口统计分析
+
 *Output plot of the distribution of churn rate by senior citizen*
 
 ![](img/6923f81fa4469d34dc56cc0e96f83cd8.png)
 
-*Output plot of the distribution of churn rate by partner*
+*Output plot of the distribution of churn rate by partner*
 
 ![](img/ad67ddb278275cf8a8835fcd2deaa057.png)
 
 *Output plot of the distribution of churn rate by dependents*
 
-**人口统计分析洞察:**性别和伴侣以大致的百分比值均匀分布。女性客户流失的差异略高，但这种微小的差异可以忽略不计。年轻客户(老年人=否)、没有伴侣的客户和没有家属的客户的流失率更高。数据的人口统计部分强调了没有伴侣和受抚养人的 30 岁以上的老年人是可能流失的特定客户群.
+**人口统计分析洞察：** 性别和伴侣以大致的百分比值均匀分布。女性客户流失的差异略高，但这种微小的差异可以忽略不计。年轻客户（老年人=否）、没有伴侣的客户和没有家属的客户的流失率更高。数据的人口统计部分强调了没有伴侣和受抚养人的 30 岁以上的老年人是可能流失的特定客户群。
 
 接下来，我们来了解一下每位客户已经注册的服务。
 
@@ -300,16 +303,15 @@ bar('DeviceProtection')
 bar('TechSupport')
 bar('StreamingTV')
 bar('StreamingMovies')
-
 ```
 
 ![](img/59dc49d957f5a7dac3b9847adfe566f2.png)
 
-*Output plot of the distribution of churn rate by phone service*
+*Output plot of the distribution of churn rate by phone service*
 
 ![](img/1d51b2bca51d458a4fd8fa133755e7d9.png)
 
-Output plot of the distribution churn rate by multiple lines
+*Output plot of the distribution churn rate by multiple lines*
 
 ![](img/7965c9d243d2cc6703ac9e711593cf82.png)
 
@@ -333,13 +335,15 @@ Output plot of the distribution churn rate by multiple lines
 
 ![](img/33461e4d97245808d6d5793fa36501f3.png)
 
-Output plot of the distribution of churn rate by streaming TV service
+*Output plot of the distribution of churn rate by streaming TV service*
 
 ![](img/2a095efa775d814e5aad9923582d9342.png)
 
-*Output plot of the distribution of churn rate by streaming movies *
+*Output plot of the distribution of churn rate by streaming movies*
 
-**每位客户已签约 insight 的服务:**这些特性显示了他们价值观的显著差异。如果客户没有电话服务，他们就不能有多条线路。约 90.3%的客户拥有电话服务，客户流失率较高。将光纤作为互联网服务的客户更有可能流失。这可能是由于高价格、竞争、客户服务和许多其他原因造成的。光纤服务比 DSL 贵很多，这可能是客户流失的原因之一。拥有在线安全、在线备份、设备保护和技术支持的客户更不可能流失。流媒体服务无法预测客户流失，因为它平均分布在是和否选项中。
+**每位客户已签约服务的洞察：** 这些特性显示了他们价值观的显著差异。如果客户没有电话服务，他们就不能有多条线路。约 90.3% 的客户拥有电话服务，客户流失率较高。将光纤作为互联网服务的客户更有可能流失。这可能是由于高价格、竞争、客户服务和许多其他原因造成的。光纤服务比 DSL 贵很多，这可能是客户流失的原因之一。拥有在线安全、在线备份、设备保护和技术支持的客户更不可能流失。流媒体服务无法预测客户流失，因为它平均分布在是和否选项中。
+
+## 支付功能分析
 
 是时候探索支付功能了。
 
@@ -347,7 +351,6 @@ Output plot of the distribution of churn rate by streaming TV service
 bar('Contract')
 bar('PaperlessBilling')
 bar('PaymentMethod')
-
 ```
 
 ![](img/751ba10a8e55760f1f39896f411e9a6c.png)
@@ -362,36 +365,35 @@ bar('PaymentMethod')
 
 *Output plot of the distribution of churn rate by payment methods*
 
-**支付洞察:**合同越短，流失率越高。那些有更多延期计划的人在提前取消时会面临额外的障碍。这清楚地解释了公司与其客户建立长期关系的动机。选择无纸化计费的客户流失率更高。约 59.2%的客户使用无纸化计费。使用电子支票支付的客户更容易流失，这种支付方式比其他支付类型更常见。
+**支付洞察：** 合同越短，流失率越高。那些有更多延期计划的人在提前取消时会面临额外的障碍。这清楚地解释了公司与其客户建立长期关系的动机。选择无纸化计费的客户流失率更高。约 59.2% 的客户使用无纸化计费。使用电子支票支付的客户更容易流失，这种支付方式比其他支付类型更常见。
+
+## 数字特征探索
 
 现在，让我们探索数字特征。
 
 ```py
 Data_df.dtypes
-
 ```
 
 ![](img/b68a671d9d4b0df5ce4efc7882841366.png)
 
-**可以观察到**total charges 具有对象数据类型，这意味着它包含字符串组件。我们来换算一下。
+**可以观察到** `total charges` 具有对象数据类型，这意味着它包含字符串组件。我们来换算一下。
 
 ```py
 try:
     data_df['TotalCharges'] = data_df['TotalCharges'].astype(float)
 except ValueError as ve:
     print (ve)
-
 ```
 
 ![](img/2394490251b7715b4e194bfeb61e2690.png)
 
-**这表示一些**空值被存储为空白。让我们将该特征转换为数字格式，同时将这些空字符串空间等同为 NaN，如下所示:
+**这表示一些**空值被存储为空白。让我们将该特征转换为数字格式，同时将这些空字符串空间等同为 NaN，如下所示：
 
 ```py
 data_df['TotalCharges'] = pd.to_numeric(data_df['TotalCharges'],errors='coerce')
 
 data_df['TotalCharges'] = data_df['TotalCharges'].fillna(data_df['TotalCharges'].median())
-
 ```
 
 **接下来，让我们绘制所有数字特征的直方图**来了解分布情况。
@@ -402,16 +404,14 @@ def hist(feature):
     group_df = group_df.rename(columns={0: 'Count'})
     fig = px.histogram(group_df, x=feature, y='Count', color='Churn', marginal='box', title=f'Churn rate frequency to {feature} distribution', color_discrete_sequence=["green", "red"])
     fig.show()
-
 ```
 
-**对数字特征运行功能**,如下所示:
+**对数字特征运行功能**，如下所示：
 
 ```py
 hist('tenure')
 hist('MonthlyCharges')
 hist('TotalCharges')
-
 ```
 
 ![](img/519120f124519a7b342a433da5e4a1d5.png)
@@ -424,11 +424,11 @@ hist('TotalCharges')
 
 ![](img/1aa9d178417ac497e144ca33b4ce06dd.png)
 
-*Output plot of the histogram on total charges with respect to churn rate*
+*Output plot of the histogram on total charges with respect to churn rate*
 
-**客户账户信息洞察:**任期直方图是正确倾斜的，显示大多数客户只在最初几个月(0-9 个月)与电信公司合作。流失率最高的也是最初几个月(0-9 个月)。75%最终离开电信公司的客户都是在头 30 个月内离开的。月费柱状图显示月费越高的客户流失率越高。这表明折扣和促销可能是吸引顾客留下来的一个原因。
+**客户账户信息洞察：** 任期直方图是正确倾斜的，显示大多数客户只在最初几个月（0-9 个月）与电信公司合作。流失率最高的也是最初几个月（0-9 个月）。75% 最终离开电信公司的客户都是在头 30 个月内离开的。月费柱状图显示月费越高的客户流失率越高。这表明折扣和促销可能是吸引顾客留下来的一个原因。
 
-让我们根据分位数将数字特征分成三个部分(低、中和高，以便从中获得更多信息)。
+让我们根据分位数将数字特征分成三个部分（低、中和高），以便从中获得更多信息。
 
 ```py
 bin_df = pd.DataFrame()
@@ -441,7 +441,6 @@ bin_df['Churn'] = data_df['Churn']
 bar('tenure_bins', bin_df)
 bar('MonthlyCharges_bins', bin_df)
 bar('TotalCharges_bins', bin_df)
-
 ```
 
 ![](img/c09bc5ed9277bdadbaca8f09e95b2cb8.png)
@@ -458,7 +457,7 @@ bar('TotalCharges_bins', bin_df)
 
 根据宁滨，低任期和高每月收费箱有更高的流失率，正如前面的分析所支持的。同时，总费用低的仓位流失率较高。
 
-### 数据预处理
+## 数据预处理
 
 在本节中，我们将获得更多见解，并将数据转换为适合各种机器学习算法的数据表示。
 
@@ -476,7 +475,6 @@ binary_list = ['SeniorCitizen', 'Partner', 'Dependents', 'PhoneService', 'Paperl
 data_df[binary_list] = data_df[binary_list].apply(binary_map)
 
 data_df = pd.get_dummies(data_df, drop_first=True)
-
 ```
 
 **我们来看看数值之间的相关性**。
@@ -486,7 +484,6 @@ corr = data_df.corr()
 
 fig = px.imshow(corr,width=1000, height=1000)
 fig.show()
-
 ```
 
 [![Customer churn correlation](img/6369eddd438e239ef5ccf3aca3c83b6f.png)](https://web.archive.org/web/20230227045312/https://i0.wp.com/neptune.ai/wp-content/uploads/2022/10/Customer-churn-correlation.png?ssl=1)
@@ -495,12 +492,12 @@ fig.show()
 
 相关性衡量两个变量之间的线性关系。相关性高的特征更具线性相关性，对因变量的影响几乎相同。所以，当两个特征高度相关时，我们可以去掉其中一个。在我们的情况下，我们可以放弃高度相关的功能，如多线、在线安全、在线备份、设备保护、技术支持、流媒体电视和流媒体电影。
 
-客户流失预测是一个二元分类问题，因为在给定的时间段内，客户要么流失，要么被保留。需要回答两个问题来指导模型的建立:
+客户流失预测是一个二元分类问题，因为在给定的时间段内，客户要么流失，要么被保留。需要回答两个问题来指导模型的建立：
 
-1.  哪些特性让客户流失或保留？
-2.  培养一个高性能的模型最重要的特征是什么？
+1. 哪些特性让客户流失或保留？
+2. 培养一个高性能的模型最重要的特征是什么？
 
-让我们使用广义线性模型(GLM)来获得目标各自特征的一些统计数据。
+让我们使用广义线性模型（GLM）来获得目标各自特征的一些统计数据。
 
 ```py
 import statsmodels.api as sm
@@ -516,17 +513,16 @@ glm_columns = ' + '.join(map(str, glm_columns))
 glm_model = smf.glm(formula=f'Churn ~ {glm_columns}', data=data_df, family=sm.families.Binomial())
 res = glm_model.fit()
 print(res.summary())
-
 ```
 
 [![](img/e08444b2ef6a45a55da8f693fda32441.png)](https://web.archive.org/web/20230227045312/https://lh4.googleusercontent.com/8POzHCVHRyFB6vWkTYQoNOKpFn_uTXG3DT0q5DlGXyDYNwQRhD57X6QHWAXRO-OK719xkkwPHuMOcGxhaBzSq0TbTGnapidBuE9IZA392HfWqQsn-d4UJ8xz4W977qWTraeG3dpS)
 
-对于第一个问题，您应该查看(P>|z|)列。如果绝对 **p 值**小于 0.05，则意味着该特性以统计显著的方式影响客户流失。例如:
+对于第一个问题，您应该查看 `(P>|z|)` 列。如果绝对 **p 值**小于 0.05，则意味着该特性以统计显著的方式影响客户流失。例如：
 
-*   老年人
-*   任期
-*   合同
-*   无纸账单等。
+* 老年人
+* 任期
+* 合同
+* 无纸账单等。
 
 关于特征重要性的第二个问题可以通过查看指数系数值来回答。指数系数通过一个单位的变化来估计给定特征的预期流失变化。
 
@@ -546,10 +542,11 @@ sc = MinMaxScaler()
 data_df['tenure'] = sc.fit_transform(data_df[['tenure']])
 data_df['MonthlyCharges'] = sc.fit_transform(data_df[['MonthlyCharges']])
 data_df['TotalCharges'] = sc.fit_transform(data_df[['TotalCharges']])
-
 ```
 
-让我们开始用逻辑回归算法创建一个基线模型，然后用其他机器学习模型进行预测，如支持向量分类器(SVC)、随机森林分类器、决策树分类器和朴素贝叶斯分类器。
+让我们开始用逻辑回归算法创建一个基线模型，然后用其他机器学习模型进行预测，如支持向量分类器（SVC）、随机森林分类器、决策树分类器和朴素贝叶斯分类器。
+
+
 
 ```py
 from sklearn.linear_model import LogisticRegression
@@ -630,12 +627,11 @@ print(""X_rfe" column list:", X_rfe.columns.tolist())
 ![](img/e6f6614e7daa66aa00cbdcee408911b2.png)
 
 ```py
-<pre class="hljs" style="display: block; overflow-x: auto; padding: 0.5em; color: rgb(51, 51, 51); background: rgb(248, 248, 248);"><span class="hljs-comment" style="color: rgb(153, 153, 136); font-style: italic;"># Splitting data with optimal features</span>
-X_train, X_test, y_train, y_test = train_test_split(X_rfe, y, test_size=<span class="hljs-number" style="color: teal;">0.3</span>, random_state=<span class="hljs-number" style="color: teal;">50</span>)
+# Splitting data with optimal features
+X_train, X_test, y_train, y_test = train_test_split(X_rfe, y, test_size=0.3, random_state=50)
 
-<span class="hljs-comment" style="color: rgb(153, 153, 136); font-style: italic;"># Running logistic regression model</span>
-log_model = modeling(LogisticRegression, <span class="hljs-string" style="color: rgb(221, 17, 68);">'Logistic Regression Classification'</span>)
-</pre>
+# Running logistic regression model
+log_model = modeling(LogisticRegression, 'Logistic Regression Classification')
 ```
 
 ![](img/42f501062309caf82c53de830b974e5c.png)
@@ -671,7 +667,6 @@ nb_model = modeling(GaussianNB, "Naive Bayes Classification")
 **在选定的绩效指标中，**逻辑回归算法在所有选定的指标中得分最高。它可以通过各种技术来改进，但是我们将通过超参数调整(随机搜索)来快速改进它。
 
 ```py
-
 model = LogisticRegression()
 
 from sklearn.model_selection import RepeatedStratifiedKFold
@@ -713,9 +708,16 @@ joblib.dump(log_model, filename)
 要部署的应用程序将通过操作用例运行:
 
 1.  **在线预测**:这个用例为每个数据点(在本文中是一个客户)逐个生成预测。
+
 2.  **批量预测**:该用途用于即时生成一组观察值的预测。
 
 部署脚本如下所示:
+
+
+
+# Telco Customer Churn Prediction App
+
+## 应用脚本
 
 ```py
 import streamlit as st
@@ -825,7 +827,6 @@ def main():
 
 if __name__ == '__main__':
         main()
-
 ```
 
 **导入到应用脚本中的预处理脚本**可以在[这里](https://web.archive.org/web/20230227045312/https://github.com/codebrain001/customer-churn-prediction/blob/main/preprocessing.py)的项目报告中找到。

@@ -1,9 +1,8 @@
-# 06 逻辑回归
 
 # 06 逻辑回归
 
 ```
- import torch
+import torch
 from torch.autograd import Variable
 import torch.nn.functional as F
 
@@ -54,5 +53,5 @@ for epoch in range(1000):
 hour_var = Variable(torch.Tensor([[1.0]]))
 print("predict 1 hour ", 1.0, model(hour_var).data[0][0] > 0.5)
 hour_var = Variable(torch.Tensor([[7.0]]))
-print("predict 7 hours", 7.0, model(hour_var).data[0][0] > 0.5) 
+print("predict 7 hours", 7.0, model(hour_var).data[0][0] > 0.5)
 ```

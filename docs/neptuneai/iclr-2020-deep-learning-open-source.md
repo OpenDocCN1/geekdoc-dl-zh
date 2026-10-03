@@ -1,3 +1,5 @@
+
+
 # 深度学习的顶级开源工具和库——ICLR 2020 经验
 
 > 原文：<https://web.archive.org/web/https://neptune.ai/blog/iclr-2020-deep-learning-open-source>
@@ -25,9 +27,9 @@
 
 *(按工具名称的字母顺序)*
 
-* * *
+---
 
-## **放大图**
+## 放大图
 
 ![](img/d6d13a7f84c07e1394ce8877ae8bf2b2.png)
 
@@ -35,7 +37,7 @@
 
 **描述**
 
-### 知识图是一种表示复杂系统的通用语言。
+知识图是一种表示复杂系统的通用语言。
 
 无论是社交网络、生物信息学数据集，还是零售购买数据，将知识建模为图表可以让组织捕捉到否则会被忽略的模式。
 
@@ -64,12 +66,11 @@ model.calibrate(X['valid'], positive_base_rate=0.5)
 X['test'][42]
 
 model.predict_proba(X['test'][42])
-
 ```
 
 ![](img/84cb11f65e871b9ab1f42d9a31cd9eed.png)
 
-*AmpliGraph’s machine learning models generate knowledge graph embeddings, vector representations of concepts in a metric space.*
+*AmpliGraph's machine learning models generate knowledge graph embeddings, vector representations of concepts in a metric space.*
 
 ![](img/52ffc45dda1397563a196b926ce6429b.png)
 
@@ -77,9 +78,9 @@ model.predict_proba(X['test'][42])
 
 [GitHub](https://web.archive.org/web/20221206133724/https://github.com/Accenture/AmpliGraph) | [文档](https://web.archive.org/web/20221206133724/https://docs.ampligraph.org/)
 
-**自动装载**
+## 自动装载
 
-* * *
+---
 
 ## 表格数据预处理平台
 
@@ -87,7 +88,7 @@ model.predict_proba(X['test'][42])
 
 ### **描述**
 
-[Automunge](https://web.archive.org/web/20221206133724/https://www.automunge.com/) 是一个 Python 库平台，为机器学习准备表格数据。通过应用，简单的特征工程变换被应用于标准化、数字编码和插入填充。转换“适合”训练集的属性，然后在此基础上一致地应用于测试数据。转换可以自动执行，从内部库分配，或由用户自定义。填充选项包括“ML 填充”，其中自动机器学习模型针对每个列进行训练，以预测填充。
+[Automunge](https://web.archive.org/web/20221206133724/https://www.automunge.com/) 是一个 Python 库平台，为机器学习准备表格数据。通过应用，简单的特征工程变换被应用于标准化、数字编码和插入填充。转换"适合"训练集的属性，然后在此基础上一致地应用于测试数据。转换可以自动执行，从内部库分配，或由用户自定义。填充选项包括"ML 填充"，其中自动机器学习模型针对每个列进行训练，以预测填充。
 
 ### 换句话说，简单地说:
 
@@ -96,6 +97,7 @@ model.predict_proba(X['test'][42])
 `postmunge(.)`持续高效地准备额外数据。
 
 *   pip 安装现在可以使用自动安装:
+
 *   安装后，在笔记本中运行以初始化:
 
 使用默认参数运行自动列车组处理的位置:
@@ -109,10 +111,9 @@ pip install Automunge
 ```py
 from Automunge import Automunger
 am = Automunger.AutoMunge()
-
 ```
 
-用户可以通过`assigncat`和`assigninfill`参数在`automunge(.)`调用中指定转换或填充类型。例如，对于具有列标题“列 1”和“列 2”的训练集，可以将具有 ML 填充的最小-最大缩放(“mnmx”)分配给列 1，将具有模式填充的单热编码(“text”)分配给列 2。任何未明确指定的列都将遵从自动化。
+用户可以通过`assigncat`和`assigninfill`参数在`automunge(.)`调用中指定转换或填充类型。例如，对于具有列标题"列 1"和"列 2"的训练集，可以将具有 ML 填充的最小-最大缩放("mnmx")分配给列 1，将具有模式填充的单热编码("text")分配给列 2。任何未明确指定的列都将遵从自动化。
 
 ```py
 train, trainID, labels,
@@ -130,44 +131,30 @@ featureimportance, postprocess_dict
 test, testID, testlabels,
 labelsencoding_dict, postreports_dict
 = am.postmunge(postprocess_dict, df_test)
-
 ```
 
-**DynaML**
+## DynaML
 
-```py
-train, trainID, labels,
-validation1, validationID1, validationlabels1,
-validation2, validationID2, validationlabels2,
-test, testID, testlabels,
-labelsencoding_dict, finalcolumns_train, finalcolumns_test,
-featureimportance, postprocess_dict
-= am.automunge(df_train,
-            assigncat = {'mnmx':['column1'], 'text':['column2']},
-            assigninfill = {'MLinfill':['column1'], 'modeinfill':['column2']})
+---
 
-```
+## Scala 中的机器学习
 
-Scala 中的机器学习
-
-* * *
-
-## **描述**
+### **描述**
 
 ![](img/0c2440089dea31f8e9c0a7deb784da64.png)
 
-### DynaML 是一个基于 Scala 的工具箱，用于机器学习研究和应用。它旨在为用户提供一个端到端的环境，有助于:
+DynaML 是一个基于 Scala 的工具箱，用于机器学习研究和应用。它旨在为用户提供一个端到端的环境，有助于:
 
-开发/原型模型。
+1.  开发/原型模型。
+2.  处理大型复杂的数据管道。
+3.  可视化数据和结果。
+4.  以脚本、笔记本的形式重用代码。
 
-### 处理大型复杂的数据管道。
+DynaML 充分利用了 Scala 语言和生态系统的优势，提供了一个能够提高性能和灵活性的环境。它基于[菊石](https://web.archive.org/web/20221206133724/https://ammonite.io/) scala shell、 [Tensorflow-Scala](https://web.archive.org/web/20221206133724/https://github.com/eaplatanios/tensorflow_scala) 和 [Breeze](https://web.archive.org/web/20221206133724/https://github.com/scalanlp/breeze) 数值计算库等优秀项目构建。
 
-可视化数据和结果。
+DynaML 的一个关键组件是 REPL/shell，它具有语法高亮和高级自动完成/命令历史。
 
-1.  以脚本、笔记本的形式重用代码。
-2.  DynaML 充分利用了 Scala 语言和生态系统的优势，提供了一个能够提高性能和灵活性的环境。它基于[菊石](https://web.archive.org/web/20221206133724/https://ammonite.io/) scala shell、 [Tensorflow-Scala](https://web.archive.org/web/20221206133724/https://github.com/eaplatanios/tensorflow_scala) 和 [Breeze](https://web.archive.org/web/20221206133724/https://github.com/scalanlp/breeze) 数值计算库等优秀项目构建。
-3.  DynaML 的一个关键组件是 REPL/shell，它具有语法高亮和高级自动完成/命令历史。
-4.  在终端会话中复制粘贴代码片段，以运行它们。
+在终端会话中复制粘贴代码片段，以运行它们。
 
 该环境加载了 2d 和 3d 可视化支持，可以直接从 shell 会话中绘制结果。
 
@@ -195,29 +182,29 @@ Scala 中的机器学习
 
 *The [linear regression notebook](https://web.archive.org/web/20221206133724/https://github.com/transcendent-ai-labs/DynaML/blob/master/notebooks/linear-regression.ipynb) demonstrates the use of the low level Tensorflow API to compute coefficients of a linear regression model.*
 
-九头蛇
+## 九头蛇
 
-配置和参数管理器
+---
 
-**描述**
+## 配置和参数管理器
 
-* * *
+### **描述**
 
-## Hydra 由脸书人工智能公司开发，是一个简化研究应用程序开发的 Python 框架，提供了通过配置文件和命令行组合和覆盖配置的能力。它还提供参数扫描支持，通过插件远程和并行执行，自动工作目录管理和动态标签完成。
+Hydra 由脸书人工智能公司开发，是一个简化研究应用程序开发的 Python 框架，提供了通过配置文件和命令行组合和覆盖配置的能力。它还提供参数扫描支持，通过插件远程和并行执行，自动工作目录管理和动态标签完成。
 
 ![](img/fe026db8c8b484e99f52fb478e1cdda1.png)
 
-### 使用 Hydra 还可以使您的代码在不同的机器学习环境中具有更好的可移植性。使您能够在个人工作站、公共集群和私有集群之间移动，而无需更改代码。它通过可插拔架构实现这一点。
+使用 Hydra 还可以使您的代码在不同的机器学习环境中具有更好的可移植性。使您能够在个人工作站、公共集群和私有集群之间移动，而无需更改代码。它通过可插拔架构实现这一点。
 
-**基本示例:**
+### 基本示例:
 
-### 这个例子使用了数据库配置，但是您可以很容易地用模型、数据集或任何您想要的东西来替换它。
+这个例子使用了数据库配置，但是您可以很容易地用模型、数据集或任何您想要的东西来替换它。
 
 **config.yaml**
 
 **my_app.py** :
 
-#### 您可以从命令行覆盖配置中的任何内容:
+您可以从命令行覆盖配置中的任何内容:
 
 **作文示例:**
 
@@ -254,7 +241,8 @@ db:
   pass: 1234
 ```
 
-#### defaults 是一个特殊的指令，告诉 Hydra 在构造配置对象时使用 db/mysql.yaml。
+`defaults`是一个特殊的指令，告诉 Hydra 在构造配置对象时使用`db/mysql.yaml`。
+
 您现在可以从中选择要使用的数据库配置，并从命令行覆盖值:
 
 查看[教程](https://web.archive.org/web/20221206133724/https://hydra.cc/docs/next/tutorials/intro)了解更多信息。
@@ -281,6 +269,9 @@ website:
 
 通过 Ax 和 Nevergrad 插件优化超参数
 
+
+
+
 ```py
 $ python my_app.py db=postgresql db.timeout=20
 db:
@@ -294,42 +285,47 @@ website:
 
 通过射线发射器插件启动 AWS
 
-通过 joblib 插件进行本地并行执行
+通过 `joblib` 插件进行本地并行执行
 
 *   还有更多。
+
 *   [网站](https://web.archive.org/web/20221206133724/https://hydra.cc/) | [GitHub](https://web.archive.org/web/20221206133724/https://github.com/facebookresearch/hydra) | [教程](https://web.archive.org/web/20221206133724/https://hydra.cc/docs/tutorial/simple_cli) | [博文](https://web.archive.org/web/20221206133724/https://medium.com/pytorch/hydra-a-fresh-look-at-configuration-for-machine-learning-projects-50583186b710) | [推特](https://web.archive.org/web/20221206133724/http://hydra_framework/)
+
 *   **Larq**
+
 *   二值化神经网络
 
 **描述**
 
-Larq 是一个开源 Python 包的生态系统，用于构建、训练和部署二进制神经网络(BNNs)。bnn 是深度学习模型，其中激活和权重不使用 32、16 或 8 位编码，而是仅使用 1 位。这可以大大加快推理时间和降低能耗，使 BNNs 非常适合移动和边缘设备。
+Larq 是一个开源 Python 包的生态系统，用于构建、训练和部署二进制神经网络(BNNs)。BNNs 是深度学习模型，其中激活和权重不使用 32、16 或 8 位编码，而是仅使用 1 位。这可以大大加快推理时间和降低能耗，使 BNNs 非常适合移动和边缘设备。
 
-* * *
+---
 
 ## 开源 Larq 生态系统由三个主要组件组成:
 
 ![](img/a645f25fe6fc98ce84831cdee9297959.png)
 
-### Larq 是一个强大而易用的库，用于构建和训练极度量化的神经网络。它提供了一致而简单的 API，可扩展并与更大的 TensorFlow Keras 生态系统完全兼容。这允许在您当前的代码库中逐步采用，并在开发模型时实现快速迭代。虽然 Larq 主要关注于 BNNs，但它也可以用于训练具有任意精确权重和激活的网络
+### Larq 是一个强大而易用的库，用于构建和训练极度量化的神经网络。它提供了一致而简单的 API，可扩展并与更大的 TensorFlow Keras 生态系统完全兼容。这允许在您当前的代码库中逐步采用，并在开发模型时实现快速迭代。虽然 Larq 主要关注于 BNNs，但它也可以用于训练具有任意精确权重和激活的网络。
 
-Larq Zoo 提供了 bnn 的参考实现，可与预训练的权重一起使用。它的目的是鼓励可复制的研究，使研究人员能够在最新的 BNN 文献的基础上进行研究，而不必花费大量的时间复制现有的论文。
+Larq Zoo 提供了 BNNs 的参考实现，可与预训练的权重一起使用。它的目的是鼓励可复制的研究，使研究人员能够在最新的 BNN 文献的基础上进行研究，而不必花费大量的时间复制现有的论文。
 
-### Larq 计算引擎是一个用于部署 bnn 的推理库。它构建在 TensorFlow Lite 之上，包括一个基于 MLIR 的转换器，用于将 Larq 模型转换为与 TF Lite 运行时兼容的 FlatBuffer 文件。它目前支持基于 ARM64 的移动平台，如 Android 手机和 Raspberry Pi，并通过使用手动优化的二进制卷积内核和针对 BNN 模型的网络级优化，在设备上的推理速度方面实现了一流的性能。
+### Larq 计算引擎是一个用于部署 BNNs 的推理库。它构建在 TensorFlow Lite 之上，包括一个基于 MLIR 的转换器，用于将 Larq 模型转换为与 TF Lite 运行时兼容的 FlatBuffer 文件。它目前支持基于 ARM64 的移动平台，如 Android 手机和 Raspberry Pi，并通过使用手动优化的二进制卷积内核和针对 BNN 模型的网络级优化，在设备上的推理速度方面实现了一流的性能。
 
 我们不断创造更好、更快的模型，并将 Larq 生态系统扩展到新的硬件平台和深度学习应用。例如，我们目前正在致力于 8 位量化的端到端集成，因此您可以使用 Larq 来训练和部署混合二进制和 8 位网络。
 
 [网站](https://web.archive.org/web/20221206133724/https://larq.dev/)|[GitHub larq/larq](https://web.archive.org/web/20221206133724/https://github.com/larq/larq)|[GitHub larq/zoo](https://web.archive.org/web/20221206133724/https://github.com/larq/zoo)|[GitHub larq/compute-engine](https://web.archive.org/web/20221206133724/https://github.com/larq/compute-engine)|[教程](https://web.archive.org/web/20221206133724/https://docs.larq.dev/larq/tutorials/mnist/) | [博客](https://web.archive.org/web/20221206133724/https://blog.larq.dev/) | [推特](https://web.archive.org/web/20221206133724/https://twitter.com/plumeraihq)
 
 1.  麦克内尔
+
 2.  对数线性时间内的近似核展开
+
 3.  **描述**
 
 第一个开源的 C++库，通过随机特性提供了内核近似值，还提供了一个成熟的 DL 框架。
 
 McKernel 提供了四种不同的可能用途:
 
-* * *
+---
 
 ## 独立照明快速开源 Hadamard。用于:压缩、加密或量子计算。
 
@@ -369,7 +365,7 @@ DL 方法和内核扩展的集成。培育具有更好的人为/数学先验的�
 
 SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的 DL 开发例程的统一和自动化。单个条目允许最小化开发时间，并防止开发错误。
 
-* * *
+---
 
 ## **为谁？**
 
@@ -400,15 +396,21 @@ SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的
 训练参数的超参数搜索
 
 *   给定检查点的负重和训练
+
 *   GAN 架构支持
+
 *   它是如何工作的？
+
 *   要查看 SCCH 培训引擎的工作情况，您需要执行 2 个步骤:
+
 *   只需复制存储库并使用`pip install requirements.txt`安装需求
 
 运行`python main.py`查看在 LeNet-5 上处理和训练的 MNIST 玩具示例
 
 *   关于如何创建配置文件以及如何使用高级特性的所有信息都可以在我们的 GitHub 页面上找到。
+
 *   *主要功能稳定发布:2020 年 5 月底*
+
 *   [GitHub](https://web.archive.org/web/20221206133724/https://github.com/SCCH-KVS/training-engine) | [网站](https://web.archive.org/web/20221206133724/https://www.scch.at/)
 
 #### **记号标记符**
@@ -416,6 +418,7 @@ SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的
 语言:Rust with Python API
 
 1.  **描述**
+
 2.  [huggingface/tokenizers](https://web.archive.org/web/20221206133724/https://github.com/huggingface/tokenizers) 提供最先进的 tokenizers，重点关注性能和多功能性。这使得培训新的标记器和使用它们变得轻而易举。无论你是 NLP 研究者还是 NLP 实践者，tokenizers 都能帮到你。
 
 主要特点:
@@ -424,7 +427,7 @@ SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的
 
 **偏移/对准**:提供对准跟踪，即使是复杂的标准化处理。这使得像 NER 或问答这样的任务的文本提取变得容易。
 
-* * *
+---
 
 ## **预处理**:在输入你的语言模型之前，处理任何需要的预处理(截断、填充、添加特殊标记等等)。
 
@@ -441,9 +444,13 @@ SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的
 任何标记化器的单文件序列化和单行加载。
 
 *   支持 Unigram。
+
 *   在[拥抱脸](https://web.archive.org/web/20221206133724/https://huggingface.co/)，我们的使命是帮助每个人推进和民主化 NLP。
+
 *   **资源和链接**
+
 *   [GitHub hugging face/变形金刚](https://web.archive.org/web/20221206133724/https://github.com/huggingface/transformers)|[GitHub hugging face/tokenizers](https://web.archive.org/web/20221206133724/https://github.com/huggingface/tokenizers)|[Twitter](https://web.archive.org/web/20221206133724/https://twitter.com/huggingface)
+
 *   摘要
 
 首先:
@@ -451,6 +458,7 @@ SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的
 感谢 Anthony，J. de Curtó i Díaz，Luca，Lukas，Mandar，Natalia，Nicholas 和 Omry 为这篇文章付出的努力！
 
 *   没有你，它永远不会被创造出来。
+
 *   在这篇文章中，工具制造商只是强调了现在可能的前沿。考虑的主题范围从配置管理思想、有效的文本标记到知识图嵌入。我们甚至接触了二值化的神经网络。
 
 我们强烈建议给他们一个尝试，因为他们可以让你的研究更容易和(可能)更快——无论是在学术还是工业环境中。
@@ -459,14 +467,16 @@ SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的
 
 本文由 ICLR 社交活动协办方协调:
 
-* * *
+---
 
 # **PS:**
 
 我们还针对 ICLR 2020 期间讨论的主要话题([来源](https://web.archive.org/web/20221206133724/https://www.analyticsvidhya.com/blog/2020/05/key-takeaways-iclr-2020/))发布了一系列帖子，即:
 
 > **深度学习**(此处)
+
 > 
+
 > **强化学习**(此处)
 
 **生成型**(此处)
@@ -477,15 +487,18 @@ SCCH 培训引擎的目标是两个最流行的框架 PyTorch 和 TensorFlow 的
 
 This post was coordinated by the ICLR social event co-hosts:
 
-* * *
+---
 
 **PS:**
 
 We also built a series of posts focused on the main topics ([source](https://web.archive.org/web/20221206133724/https://www.analyticsvidhya.com/blog/2020/05/key-takeaways-iclr-2020/)) discussed during ICLR 2020, that is:
 
 *   **Deep learning** ([here](/web/20221206133724/https://neptune.ai/blog/iclr-2020-deep-learning))
+
 *   **Reinforcement learning** ([here](/web/20221206133724/https://neptune.ai/blog/iclr-2020-reinforcement-learning))
+
 *   **Generative models** ([here](/web/20221206133724/https://neptune.ai/blog/iclr-2020-generative-models))
+
 *   **Natural Language Processing/Understanding** ([here](/web/20221206133724/https://neptune.ai/blog/iclr-2020-nlp-nlu))
 
 Find some time to take a look at them!

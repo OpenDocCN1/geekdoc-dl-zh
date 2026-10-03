@@ -1,3 +1,5 @@
+
+
 <!--yml
 
 类别：COT 专栏
@@ -10,7 +12,7 @@
 
 > 来源：[`every.to/chain-of-thought/inside-the-pod-he-built-an-ai-model-that-can-decode-your-emotions`](https://every.to/chain-of-thought/inside-the-pod-he-built-an-ai-model-that-can-decode-your-emotions)
 
-*TL;DR: 今天我们发布了一个新的* How Do You Use ChatGPT? *播客* 的新集。 *我深入探讨了* [*Hume*](https://www.hume.ai/)*的联合创始人兼 CEO Alan Cowen*，这是一个正在发展具有情感智能的 AI 模型的研究实验室。 *我们深入研究了情感科学，并解释了 Hume 的 AI 是如何运作的。 在* [*X*](https://twitter.com/danshipper/status/1783135249343373815) *上观看，或在* [*YouTube*](https://www.youtube.com/watch?v=pSX88xKNUzI)*上观看，或在* [*Spotify*](https://open.spotify.com/episode/0eSPWSjenVyfjLivrSVu6d) *上收听，或在* [*Apple Podcasts*](https://podcasts.apple.com/us/podcast/he-built-an-ai-model-that-can-decode-your-emotions/id1719789201?i=1000653459253)*上收听。 *
+*TL;DR: 今天我们发布了一个新的* How Do You Use ChatGPT? *播客* 的新集。 *我深入探讨了* [*Hume*](https://www.hume.ai/)*的联合创始人兼 CEO Alan Cowen*，这是一个正在发展具有情感智能的 AI 模型的研究实验室。 *我们深入研究了情感科学，并解释了 Hume 的 AI 是如何运作的。 在* [*X*](https://twitter.com/danshipper/status/1783135249343373815) *上观看，或在* [*YouTube*](https://www.youtube.com/watch?v=pSX88xKNUzI)*上观看，或在* [*Spotify*](https://open.spotify.com/episode/0eSPWSjenVyfjLivrSVu6d) *上收听，或在* [*Apple Podcasts*](https://podcasts.apple.com/us/podcast/he-built-an-ai-model-that-can-decode-your-emotions/id1719789201?i=1000653459253)*上收听。*
 
 * * *
 
@@ -101,3 +103,4 @@ Alan 告诉我，他对 Hume 的使命是开发一种“真正理解人类想要
 *感谢***Rhea Purohit*** *的编辑支持。*
 
 ***丹·席帕*** *是 Every 的联合创始人兼 CEO，在那里他撰写* [*Chain of Thought*](https://every.to/chain-of-thought) *专栏并主持* [How Do You Use ChatGPT?](https://open.spotify.com/show/5qX1nRTaFsfWdmdj5JWO1G) *播客。你可以在 X 上关注他* [*@danshipper*](https://twitter.com/danshipper) *，Every 在 X 上关注* [*@every*](https://twitter.com/every) *，并在* [*LinkedIn*](https://www.linkedin.com/company/everyinc/)*上关注 Every。*
+

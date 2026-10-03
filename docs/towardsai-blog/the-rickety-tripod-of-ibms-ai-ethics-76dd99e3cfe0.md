@@ -1,3 +1,4 @@
+
 # IBM 人工智能伦理摇摇欲坠的三脚架
 
 > 原文：<https://pub.towardsai.net/the-rickety-tripod-of-ibms-ai-ethics-76dd99e3cfe0?source=collection_archive---------2----------------------->
@@ -14,12 +15,12 @@ EmTech 2017/麻省理工学院
 
 伦理就是这样一个词。
 
-医学伦理关注的是全民医疗保健权、安乐死、堕胎或医用大麻；建筑行业伦理是零伤害，生物伦理争论人类生殖系基因改造或异种移植的好处和时机，人工智能伦理似乎主要致力于说服社区人工智能是真实和安全的**、**而不是令人毛骨悚然的**、T3，其议程是“先部署，后解决”:**
+医学伦理关注的是全民医疗保健权、安乐死、堕胎或医用大麻；建筑行业伦理是零伤害，生物伦理争论人类生殖系基因改造或异种移植的好处和时机，人工智能伦理似乎主要致力于说服社区人工智能是真实和安全的，而不是令人毛骨悚然的，其议程是“先部署，后解决”：
 
-*   亚马逊拥有的漏洞百出的环形安全设备被宣传为安全，随后被发现是[非隐私](https://www.gizmodo.com.au/2019/12/rings-hidden-data-let-us-map-amazons-sprawling-home-surveillance-network/)和[令人毛骨悚然](https://www.thesun.co.uk/news/10627821/ring-amazon-sued-creepy-hacking-kids-camera/)，但随后亚马逊指责客户未能应用正确的隐私设置；
-*   特斯拉汽车软件故障可能要对迄今为止造成 [113](https://www.tesladeaths.com/) 人死亡负责，因为需要真实世界的数据来为 60 万辆已部署车辆的 DNN 提供动力，以及荒谬的安全建议，即在自动驾驶仪运行时把手放在方向盘上，即使在那里也无法实现该功能；
-*   DeepMinds AlphaGo Zero 消除了任何孩子玩古代围棋的理由；和
-*   DeepFakes 用于恶意欺骗，MelNet 用于模仿声音；
+- 亚马逊拥有的漏洞百出的环形安全设备被宣传为安全，随后被发现是[非隐私](https://www.gizmodo.com.au/2019/12/rings-hidden-data-let-us-map-amazons-sprawling-home-surveillance-network/)和[令人毛骨悚然](https://www.thesun.co.uk/news/10627821/ring-amazon-sued-creepy-hacking-kids-camera/)，但随后亚马逊指责客户未能应用正确的隐私设置；
+- 特斯拉汽车软件故障可能要对迄今为止造成 [113](https://www.tesladeaths.com/) 人死亡负责，因为需要真实世界的数据来为 60 万辆已部署车辆的 DNN 提供动力，以及荒谬的安全建议，即在自动驾驶仪运行时把手放在方向盘上，即使在那里也无法实现该功能；
+- DeepMinds AlphaGo Zero 消除了任何孩子玩古代围棋的理由；和
+- DeepFakes 用于恶意欺骗，MelNet 用于模仿声音；
 
 这些被滥用的技术越来越多，已经以股东利益的名义损害了人类的生活、工作和隐私。
 
@@ -27,25 +28,25 @@ EmTech 2017/麻省理工学院
 
 虽然伦理本身是一个哲学概念，但最令人担忧的是，许多对此进行辩论的人大多不是哲学家本人，如[丹·丹尼特](https://en.wikipedia.org/wiki/Daniel_Dennett)博士或[尼克·博斯特伦](https://nickbostrom.com/)博士，而是事实上被*不知何故*任命为顾问职位、拥有浮夸头衔的技术从业者。
 
-意大利帕多瓦大学的弗朗切斯卡·罗西博士就是这样一位杰出人士。谁是 IBM 的人工智能伦理全球领导者和杰出的研究员。
+意大利帕多瓦大学的弗朗切斯卡·罗西博士就是这样一位杰出人士。她是 IBM 的人工智能伦理全球领导者和杰出的研究员。
 
-虽然 Rossi 博士即将在 2020 年麻省理工学院的 EmTech 上发表演讲，但在 2017 年的 EmTech 上，在她的演讲“人工智能和社会责任的艺术”中，她谈到了她如何在“大约 3 年前”对人工智能的伦理感兴趣，并介绍了人工智能如何在这里，人工智能不是 ML，从体育，医疗和税收的应用范围，以及人工智能将如何使用这种关于人工智能如何“创造”知识的想象理论来增强(而不是取代)人类决策:
+虽然 Rossi 博士即将在 2020 年麻省理工学院的 EmTech 上发表演讲，但在 2017 年的 EmTech 上，在她的演讲“人工智能和社会责任的艺术”中，她谈到了她如何在“大约 3 年前”对人工智能的伦理感兴趣，并介绍了人工智能如何在这里，人工智能不是 ML，从体育、医疗和税收的应用范围，以及人工智能将如何使用这种关于人工智能如何“创造”知识的想象理论来增强（而不是取代）人类决策：
 
 > “人工智能可以感知它的环境——理解数据，将数据转化为知识，在知识的基础上进行推理，然后决定采取哪些行动，做出哪些决定，然后适应新的情况，然后采取行动，在物理上朝着这个更高的机器人或嵌入式环境行动……需要将这些系统与你认为适合特定任务的道德价值观保持一致”
 
-正如伊萨克·牛顿爵士一生都在寻求点石成金一样，罗西博士代表 IBM Watson 试图说服我们，不仅人工智能代理可以将数据转化为人类知识，而且它们可以在伦理上与某些人(谁的？)行为集！
+正如伊萨克·牛顿爵士一生都在寻求点石成金一样，罗西博士代表 IBM Watson 试图说服我们，不仅人工智能代理可以将数据转化为人类知识，而且它们可以在伦理上与某些人（谁的？）行为集！
 
-这一有缺陷的论点的整个本质是由使 IBM 的人工智能研究看起来友好所驱动的，并建立在三个谬误的摇摇欲坠的三脚架上:
+这一有缺陷的论点的整个本质是由使 IBM 的人工智能研究看起来友好所驱动的，并建立在三个谬误的摇摇欲坠的三脚架上：
 
-1.  人工智能可以*感知*和*理解*数据，人工智能和人类将一起工作并成为一个[团队](https://medium.com/towards-artificial-intelligence/dont-believe-scomo-what-ai-means-for-us-in-2020-51355ae77b4c)——拟人化傀儡谬论；
-2.  伦理可以以某种方式被“注入”到代码中，并通过外部化的行为来衡量——物理主义和[p-僵尸谬误](https://medium.com/the-digital-ethicist/from-computational-tool-to-artificial-intelligence-friend-mitsuku-p-zombies-and-the-blockhead-45189e7d1e2a)；和
-3.  到底是谁的伦理价值集——[功利主义](https://medium.com/@adhart81/it-wont-happen-to-me-the-ethics-behind-tesla-s-autopilot-47df88ece7a1) &法西斯谬论。
+1. 人工智能可以*感知*和*理解*数据，人工智能和人类将一起工作并成为一个[团队](https://medium.com/towards-artificial-intelligence/dont-believe-scomo-what-ai-means-for-us-in-2020-51355ae77b4c)——拟人化傀儡谬论；
+2. 伦理可以以某种方式被“注入”到代码中，并通过外部化的行为来衡量——物理主义和[p-僵尸谬误](https://medium.com/the-digital-ethicist/from-computational-tool-to-artificial-intelligence-friend-mitsuku-p-zombies-and-the-blockhead-45189e7d1e2a)；和
+3. 到底是谁的伦理价值集——[功利主义](https://medium.com/@adhart81/it-wont-happen-to-me-the-ethics-behind-tesla-s-autopilot-47df88ece7a1)和法西斯谬论。
 
 令人难以置信的是，像她这样的荣誉和学术地位的人，获得了哈佛大学拉德克利夫奖学金，却使用如此不可信和薄弱的后验假设，并被允许在麻省理工学院作为真理宣扬。
 
 但是，既然 Rossi 博士的认识论是计算科学，是 IBM Watson 认知计算，而不是哲学，也许她应该被原谅，因为她的心是对的，她正在努力？
 
-这里的动力是像 IBM 这样的盈利企业，它们通过使用道德这个词作为营销工具，并在顾问角色中吸收备受称赞的学者，来寻求使人工智能增强人类决策看起来安全(甚至是好的)，因为你知道，所有的学者都是道德的。
+这里的动力是像 IBM 这样的盈利企业，它们通过使用道德这个词作为营销工具，并在顾问角色中吸收备受称赞的学者，来寻求使人工智能增强人类决策看起来安全（甚至是好的），因为你知道，所有的学者都是道德的。
 
 试图告诉那些在美国国立卫生研究院把猪心缝在肠子里的狒狒，那些学者是有道德的。
 

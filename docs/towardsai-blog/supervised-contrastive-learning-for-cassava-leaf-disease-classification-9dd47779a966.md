@@ -1,3 +1,5 @@
+
+
 # 木薯叶部病害分类的监督对比学习
 
 > 原文：<https://pub.towardsai.net/supervised-contrastive-learning-for-cassava-leaf-disease-classification-9dd47779a966?source=collection_archive---------1----------------------->
@@ -11,6 +13,7 @@
 [马尔曼 xx](https://unsplash.com/@malmanxx?utm_source=medium&utm_medium=referral) 在 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral) 上的照片
 
 有监督的对比学习(Prannay Khosla 等人)是一种在分类任务上优于交叉熵监督训练的训练方法。
+
 想法是使用**监督对比学习(SCL)** 训练模型可以使模型编码器从样本中学习更好的类表示，这应该导致对图像和标签损坏的更好的泛化和鲁棒性。
 
 > 在本文中，您将了解监督对比学习是什么，以及如何工作，您将看到代码实现，一个用例应用程序，最后是 SCL 和常规交叉熵之间的比较。
@@ -27,8 +30,8 @@
 
 本质上，使用监督对比学习训练分类模型分两个阶段执行:
 
-1.  训练编码器以学习产生输入图像的矢量表示，使得同一类中的图像的表示与不同类中的图像的表示相比更相似。
-2.  在冻结的编码器上训练分类器。
+1. 训练编码器以学习产生输入图像的矢量表示，使得同一类中的图像的表示与不同类中的图像的表示相比更相似。
+2. 在冻结的编码器上训练分类器。
 
 # 使用案例
 
@@ -54,8 +57,9 @@
 
 # 实验装置
 
-— **数据:**分辨率为 512 x 512 像素的图像。
-— **型号(编码器):**B3 高效网。
+- **数据:**分辨率为 512 x 512 像素的图像。
+- **型号(编码器):**B3 高效网。
+
 Obs:你可以在这里查看[完整代码。](https://www.kaggle.com/dimitreoliveira/cassava-leaf-supervised-contrastive-learning)
 
 通常，如果每个训练批次都有每个类的样本，对比学习方法会工作得更好，这将有助于编码器学习分批对比一个域与其他域的样本，这意味着使用较大的批次大小，在这种情况下，我已经对少数类进行了**过采样**，因此每个批次从每个类中获得样本的概率大致相同。
@@ -72,17 +76,17 @@ Obs:你可以在这里查看[完整代码。](https://www.kaggle.com/dimitreoliv
 
 ## 现在我们可以看代码了
 
-## **编码器**
+## 编码器
 
 我们的编码器将是一个“ **EfficientNet B3** ”，但在编码器的顶部有一个平均池层，这个池层将输出一个大小为 2048 的向量，稍后它将用于检查编码器学习的表示。
 
 ```
 def encoder_fn(input_shape):
-    inputs = L.Input(shape=input_shape, name=’inputs’)
+    inputs = L.Input(shape=input_shape, name='inputs')
     base_model = efn.EfficientNetB3(input_tensor=inputs, 
                                     include_top=False,
-                                    weights=’noisy-student’, 
-                                    pooling=’avg’)
+                                    weights='noisy-student', 
+                                    pooling='avg')
 
     model = Model(inputs=inputs, outputs=base_model.outputs)
     return model
@@ -110,7 +114,7 @@ def add_projection_head(input_shape, encoder):
 
 ```
 def classifier_fn(input_shape, N_CLASSES, encoder, trainable=False):
-    for layer **in** encoder.layers:
+    for layer in encoder.layers:
         layer.trainable = trainable
 
     inputs = L.Input(shape=input_shape, name='inputs')
@@ -128,18 +132,18 @@ def classifier_fn(input_shape, N_CLASSES, encoder, trainable=False):
 
 ## 监督对比学习损失
 
-这是 SCL 损失的代码实现，这里唯一的参数是**温度**,“0.1”是默认值，但它可以调整，较大的温度可以导致班级更加分离，但较小的温度可以受益于更长的训练。
+这是 SCL 损失的代码实现，这里唯一的参数是**温度**，“0.1”是默认值，但它可以调整，较大的温度可以导致班级更加分离，但较小的温度可以受益于更长的训练。
 
 ```
-class **SupervisedContrastiveLoss**(losses.Loss):
+class SupervisedContrastiveLoss(losses.Loss):
     def __init__(self, temperature=0.1, name=None):
         super(SupervisedContrastiveLoss, self).__init__(name=name)
         self.temperature = temperature
 
     def __call__(self, labels, ft_vectors, sample_weight=None):
-        *# Normalize feature vectors*
+        # Normalize feature vectors
         ft_vec_normalized = tf.math.l2_normalize(ft_vectors, axis=1)
-        *# Compute logits*
+        # Compute logits
         logits = tf.divide(
             tf.matmul(ft_vec_normalized, 
                       tf.transpose(ft_vec_normalized)
@@ -164,8 +168,9 @@ class **SupervisedContrastiveLoss**(losses.Loss):
 with strategy.scope(): # Inside a strategy because I am using a TPU
   encoder = encoder_fn((None, None, CHANNELS)) # Get the encoder
   encoder_proj = add_projection_head((None, None, CHANNELS),encoder)
-  # Add the projection head to the encoderencoder_proj.compile(optimizer=optimizers.Adam(lr=3e-4), 
-                    loss=SupervisedContrastiveLoss(temperature=0.1))
+  # Add the projection head to the encoder
+  encoder_proj.compile(optimizer=optimizers.Adam(lr=3e-4), 
+                       loss=SupervisedContrastiveLoss(temperature=0.1))
 ```
 
 **培训**
@@ -190,7 +195,8 @@ model.fit(x=get_dataset(TRAIN_FILENAMES,
 with strategy.scope():
     model = classifier_fn((None, None, CHANNELS), N_CLASSES, 
                           encoder, # trained encoder
-                          trainable=False) # with frozen weights model.compile(optimizer=optimizers.Adam(lr=3e-4),
+                          trainable=False) # with frozen weights
+    model.compile(optimizer=optimizers.Adam(lr=3e-4),
                   loss=losses.SparseCategoricalCrossentropy(), 
                   metrics=[metrics.SparseCategoricalAccuracy()])
 ```
@@ -210,7 +216,9 @@ model.fit(x=get_dataset(TRAIN_FILENAMES,
 # 可视化嵌入输出
 
 评估编码器的学习表示的一种有趣方式是可视化特征嵌入的输出，在我们的情况下，它是编码器的最后一层，即平均池层。
+
 这里我们将比较用 SCL 训练的模型和另一个用常规交叉熵训练的模型，你可以在[参考笔记本](https://www.kaggle.com/dimitreoliveira/cassava-leaf-supervised-contrastive-learning)中看到完整的训练。
+
 通过在验证数据集的嵌入输出处应用 t-SNE 来生成可视化。
 
 ## 交叉熵嵌入
@@ -233,15 +241,16 @@ model.fit(x=get_dataset(TRAIN_FILENAMES,
 
 ## 参考
 
-——[监督对比学习论文](https://arxiv.org/pdf/2004.11362.pdf)。
--[《SCL 论文评论》(Yannic Kilcher 拍摄的视频)](https://www.youtube.com/watch?v=MpdbFLXOOIw)。
+- [监督对比学习论文](https://arxiv.org/pdf/2004.11362.pdf)。
+- [《SCL 论文评论》(Yannic Kilcher 拍摄的视频)](https://www.youtube.com/watch?v=MpdbFLXOOIw)。
 - [官方 Keras 资源库的 SCL 教程](https://keras.io/examples/vision/supervised-contrastive-learning/)。
 - [SCL 用于木薯叶部病害分类(Kaggle 竞争)](https://www.kaggle.com/dimitreoliveira/cassava-leaf-supervised-contrastive-learning)。
 - [SCL 讨论线程(Kaggle 竞赛)](https://www.kaggle.com/c/cassava-leaf-disease-classification/discussion/206454)。
 
 ## 致谢:
 
-*   论文作者:作者:Prannay Khosla、Piotr Teterwak、、Aaron Sarna、永龙田、Phillip Isola、Aaron Maschinot、、陈爱龙克里希南。
-*   Keras 教程:Khalid Salama。
+- 论文作者:作者:Prannay Khosla、Piotr Teterwak、、Aaron Sarna、永龙田、Phillip Isola、Aaron Maschinot、、陈爱龙克里希南。
+- Keras 教程:Khalid Salama。
 
 如果你想了解如何使用 Tensorflow 建立计算机视觉的训练管道，请查看这篇文章:“[有效地使用 TPU 进行图像分类](https://medium.com/swlh/efficiently-using-tpu-for-image-classification-ed20d2970893)”。
+

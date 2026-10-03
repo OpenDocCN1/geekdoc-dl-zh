@@ -1,9 +1,8 @@
-# 13.4 打包填充
 
 # 13.4 打包填充
 
 ```
- # Original source from
+# Original source from
 # https://gist.github.com/Tushar-N/dfca335e370a2bc3bc79876e6270099e
 # torch
 import torch
@@ -71,5 +70,5 @@ output, _ = pad_packed_sequence(packed_output)
 print("Lstm output", output.size(), output.data)
 
 # Or if you just want the final hidden state?
-print("Last output", ht[-1].size(), ht[-1].data) 
+print("Last output", ht[-1].size(), ht[-1].data)
 ```

@@ -1,8 +1,10 @@
+
+
 # Apple Photos 如何使用机器学习识别私人照片中的人
 
 > 原文：<https://pub.towardsai.net/how-apple-photos-recognizes-people-in-private-photos-using-machine-learning-8c7f4d60f914?source=collection_archive---------3----------------------->
 
-## [机器学习](https://towardsai.net/p/category/machine-learning)
+## 机器学习
 
 ## 使用多种基于机器学习的算法在你的设备上私下运行，苹果允许你在 iOS 15 上准确地管理和组织你的图像和视频。
 
@@ -14,7 +16,7 @@
 
 在最近的一份出版物中，苹果解释了他们如何使用机器学习直接识别 iPhones 和 iPads 上私人照片中的人，而无需访问你的图像来训练他们的算法。对于那些使用苹果产品的人，你可以通过照片应用程序中的人进行研究。
 
-事实上，使用我将在本文中介绍的多种基于机器学习的算法，在你的设备上私下运行，你可以在 iOS 15 上准确地管理和组织你的图像和视频。它可以识别不同的人，让你在照片中搜索这个人出现的地方。如果你像我一样有成千上万的照片，你将会有不同的聚类，每个聚类代表不同的人。例如，一个这样的聚类可以是你的朋友 John 所在的所有照片，这样你可以将其命名为“John ”,然后在你的照片中搜索 John 的图像，使它们自动出现。它甚至可以识别同一个人频繁出现的照片，即使它不认识这些人或者没有直接受过训练，并使用它来分享记忆，如这里所示的“在一起”功能。这是苹果公司的一个超级酷的内置应用程序，最好的是，它甚至可以在人脸被遮挡或侧身时工作，正如我们将看到的那样。
+事实上，使用我将在本文中介绍的多种基于机器学习的算法，在你的设备上私下运行，你可以在 iOS 15 上准确地管理和组织你的图像和视频。它可以识别不同的人，让你在照片中搜索这个人出现的地方。如果你像我一样有成千上万的照片，你将会有不同的聚类，每个聚类代表不同的人。例如，一个这样的聚类可以是你的朋友 John 所在的所有照片，这样你可以将其命名为“John”，然后在你的照片中搜索 John 的图像，使它们自动出现。它甚至可以识别同一个人频繁出现的照片，即使它不认识这些人或者没有直接受过训练，并使用它来分享记忆，如这里所示的“在一起”功能。这是苹果公司的一个超级酷的内置应用程序，最好的是，它甚至可以在人脸被遮挡或侧身时工作，正如我们将看到的那样。
 
 ![](img/97446cfba3d87d150ce9e031dd9b08a8.png)
 
@@ -50,20 +52,21 @@ a)左下方显示已识别人员的图片。b)人物相册。c)复合人员查�
 
 ## 观看视频——在 YouTube 上支持我
 
-如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户( [LinkedIn](https://www.linkedin.com/in/whats-ai/) 、 [Twitter](https://twitter.com/Whats_AI) )并订阅我的每周人工智能[简讯](http://eepurl.com/huGLT5) ！
+如果你喜欢我的工作，并想与人工智能保持同步，你绝对应该关注我的其他社交媒体账户（[LinkedIn](https://www.linkedin.com/in/whats-ai/)、[Twitter](https://twitter.com/Whats_AI)）并订阅我的每周人工智能[简讯](http://eepurl.com/huGLT5)！
 
-## 支持我:
+## 支持我：
 
 *   支持我的最好方式是成为这个网站的成员，或者如果你喜欢视频格式，在[**YouTube**](https://www.youtube.com/channel/UCUzGQrN-lyyc0BWTYoJM_Sg)**上订阅我的频道。**
-*   **在经济上支持我在 T21 的工作**
-*   **跟我来这里上 [**中**](https://whats-ai.medium.com/)**
+*   [**在经济上支持我在 T21 的工作**](https://towardsai.net/membership)
+*   **跟我来这里上[**中**](https://whats-ai.medium.com/)**
 
-## **参考资料:**
+## 参考资料：
 
-*   **苹果，“通过私人设备上的机器学习识别照片中的人”，(2021)，[https://Machine Learning . apple . com/research/recognized-People-Photos](https://machinelearning.apple.com/research/recognizing-people-photos)**
+*   苹果，“通过私人设备上的机器学习识别照片中的人”，(2021)，[https://machinelearning.apple.com/research/recognizing-people-photos](https://machinelearning.apple.com/research/recognizing-people-photos)
 
- **[## 中等
+[## 中等
 
 ### 编辑描述
 
-whats-ai.medium.com](https://whats-ai.medium.com/subscribe)**
+whats-ai.medium.com](https://whats-ai.medium.com/subscribe)
+

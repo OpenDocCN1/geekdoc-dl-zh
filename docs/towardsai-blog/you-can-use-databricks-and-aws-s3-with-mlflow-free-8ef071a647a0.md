@@ -1,3 +1,4 @@
+
 # 您可以将 Databricks 和 AWS S3 与 MLflow FREE 一起使用
 
 > 原文：<https://pub.towardsai.net/you-can-use-databricks-and-aws-s3-with-mlflow-free-8ef071a647a0?source=collection_archive---------0----------------------->
@@ -12,7 +13,7 @@ Aleksandr Neplokhov 拍摄的照片:[https://www . pexels . com/photo/group-of-p
 
 你会喜欢的。
 
-# **内容**
+## 内容
 
 [简介](#402f)
 
@@ -36,11 +37,11 @@ Aleksandr Neplokhov 拍摄的照片:[https://www . pexels . com/photo/group-of-p
 
 作者图片
 
-# **简介**
+## 简介
 
 > MLflow 是一个管理 ML 生命周期的开源平台，包括实验、再现性、部署和中央模型注册。(https://mlflow.org/)
 
-在 [**上一篇文章**](https://medium.com/@kaanboke/step-by-step-mlflow-implementations-a9872dd32d9b) 中，我们讨论了在本地环境中逐步实现 MLflow。
+在[上一篇文章](https://medium.com/@kaanboke/step-by-step-mlflow-implementations-a9872dd32d9b)中，我们讨论了在本地环境中逐步实现 MLflow。
 
 在本文中，我们将看到:
 
@@ -54,17 +55,17 @@ Aleksandr Neplokhov 拍摄的照片:[https://www . pexels . com/photo/group-of-p
 
 图片来源:[https://giphy.com/](https://giphy.com/)
 
-# 作为远程服务器的数据块
+## 作为远程服务器的数据块
 
 > “Databricks 是一个快速、简单、协作的基于 Apache Spark 的大数据分析服务，专为数据科学和数据工程而设计。”(www.azure.microsoft.com)
 
-# 创建数据块自由帐户
+### 创建数据块自由帐户
 
 对于这项研究，我使用 Databricks 社区版(免费版)，所以我们不需要支付任何额外的费用。
 
 在继续之前，让我们在 Databricks 社区版上创建一个帐户。
 
-首先，点击 [**这里的**](https://accounts.cloud.databricks.com/login) 进入主登录页面
+首先，点击[这里的](https://accounts.cloud.databricks.com/login)进入主登录页面
 
 ![](img/24ec9599e219d1fa0edb1496c879d453.png)
 
@@ -82,7 +83,7 @@ Aleksandr Neplokhov 拍摄的照片:[https://www . pexels . com/photo/group-of-p
 
 ![](img/c8ef6ba721163c1614b1d818063b4e1b.png)
 
-# DATABRICKS CLI 和认证
+### DATABRICKS CLI 和认证
 
 免费注册到 Databricks 后，我们需要使用 [Databricks 命令行工具](https://docs.databricks.com/dev-tools/cli)启动从本地计算机到 Databricks 的连接。
 
@@ -128,21 +129,22 @@ databricks workspace ls /Users/<someone@example.com>
 
 所以我们准备进入下一步。
 
-# 将数据块用作远程服务器
+### 将数据块用作远程服务器
 
 现在，我们可以使用 Databricks 作为我们的远程服务器。
 
 ```
 import mlflow
 
-mlflow.set_tracking_uri("databricks")mlflow.set_experiment("/Users/<your username>/heart-disease-experiment")
+mlflow.set_tracking_uri("databricks")
+mlflow.set_experiment("/Users/<your username>/heart-disease-experiment")
 ```
 
 ![](img/5cd1917bde2dbfee13998132de667547.png)
 
 作者图片
 
-正如我们在 [**上一篇文章**](https://medium.com/@kaanboke/step-by-step-mlflow-implementations-a9872dd32d9b) 中所做的，我们可以在 Databricks 平台中运行我们的模型并获得模型参数和工件。
+正如我们在[上一篇文章](https://medium.com/@kaanboke/step-by-step-mlflow-implementations-a9872dd32d9b)中所做的，我们可以在 Databricks 平台中运行我们的模型并获得模型参数和工件。
 
 让我们运行单个模型，并在 Databricks 平台中查看该模型。
 
@@ -203,17 +205,17 @@ for model in models:
 
 好的。我们已经准备好看到故事的 AWS 一面。
 
-# AWS S3 作为一个文物商店
+## AWS S3 作为一个文物商店
 
 > **工件存储**是一个适合于大数据(例如 S3 存储桶或共享 NFS 文件系统)的位置，客户在这里记录他们的工件输出(例如模型)(www.mlflow.com)
 
 即使 MLflow 网站没有给出如何安排 S3 桶作为神器商店的明确指导，你会发现按照下面的教程很容易。
 
-# AWS 账户的必要安排
+### AWS 账户的必要安排
 
 我假设您的计算机上已经安装了一个 AWS 帐户(对于本教程，自由层帐户就足够了)。
 
-让我们安装最新版本的 AWS AWS 命令行界面。我们将遵循 [**AWS 网页**](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) 上给出的说明。
+让我们安装最新版本的 AWS AWS 命令行界面。我们将遵循 [AWS 网页](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) 上给出的说明。
 
 **针对 MAC 用户**
 
@@ -265,12 +267,14 @@ aws configure
 
 ```
 [profile adminuser]
-aws_access_key_id = adminuser access key IDaws_secret_access_key = adminuser secret access keyregion = aws-region
+aws_access_key_id = adminuser access key ID
+aws_secret_access_key = adminuser secret access key
+region = aws-region
 ```
 
 所以我们准备使用 S3 桶。
 
-# **利用 S3 作为文物商店**
+### 利用 S3 作为文物商店
 
 🔵首先，为 MLflow 工件存储创建一个新的 S3 存储桶。您可以使用 AWS GUI 或 AWS CLI。
 
@@ -280,7 +284,7 @@ aws_access_key_id = adminuser access key IDaws_secret_access_key = adminuser sec
 aws s3 mb s3://mlflow-artifacts-2022
 ```
 
-🔵我们指定一个 s3:// <bucket>/ <path>形式的 URI 来存储 s3 的工件。</path></bucket>
+🔵我们指定一个`s3://<bucket>/<path>`形式的 URI 来存储 s3 的工件。
 
 ```
 expr_name = "heart-disease-exp-2"  
@@ -360,7 +364,7 @@ for model in models:
 
 我们已经成功地将 AWS S3 存储区定义为 MLflow 工件存储区。
 
-# 结论
+## 结论
 
 在本文中，我们已经介绍了如何使用 Databricks 在远程 MLflow 跟踪服务器上记录模型参数和工件。
 
@@ -370,7 +374,7 @@ for model in models:
 
 图片来源:[https://giphy.com/](https://giphy.com/)
 
-本文是 [**MLOps 最佳实践列表**](https://medium.com/@kaanboke/list/mlopsbest-practices-5a8ac9cad726) 的一部分。你可以在 这里找到 [**系列的其他文章。**](https://medium.com/@kaanboke/list/mlopsbest-practices-5a8ac9cad726)
+本文是 [MLOps 最佳实践列表](https://medium.com/@kaanboke/list/mlopsbest-practices-5a8ac9cad726) 的一部分。你可以在[这里](https://medium.com/@kaanboke/list/mlopsbest-practices-5a8ac9cad726)找到系列的其他文章。
 
 我希望它有所帮助。
 
@@ -378,6 +382,6 @@ for model in models:
 
 欢迎发表评论。
 
-# 万事如意🤘
+## 万事如意🤘
 
-如果你喜欢看我的内容， [*请考虑关注我*](https://medium.com/@kaanboke/membership) 。还有，你可以通过 [**订阅 Medium**](https://medium.com/@kaanboke/membership) 来支持我和其他作家。使用我的推荐链接不会额外花费你。
+如果你喜欢看我的内容，[请考虑关注我](https://medium.com/@kaanboke/membership)。还有，你可以通过[订阅 Medium](https://medium.com/@kaanboke/membership) 来支持我和其他作家。使用我的推荐链接不会额外花费你。

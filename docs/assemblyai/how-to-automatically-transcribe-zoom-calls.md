@@ -1,3 +1,4 @@
+
 # 如何实时自动转录 Zoom 呼叫
 
 > 原文：<https://www.assemblyai.com/blog/how-to-automatically-transcribe-zoom-calls/>
@@ -14,11 +15,11 @@
 
 在我们开始实际实现之前，我们需要确保安装了所有需要的工具。现在，让我们按照安装程序安装我们需要的所有东西。
 
-### 1 -安装 Node.js 和 npm
+### 1 - 安装 Node.js 和 npm
 
-首先，我们需要一个 JavaScript 运行时 **[Node.js](https://en.wikipedia.org/wiki/Node.js)** 和一个包管理器 **[npm](https://en.wikipedia.org/wiki/Npm_(software))** 。通过打开命令提示符(终端)并输入以下命令，检查是否安装了 Node.js 和/或 npm:
+首先，我们需要一个 JavaScript 运行时 **[Node.js](https://en.wikipedia.org/wiki/Node.js)** 和一个包管理器 **[npm](https://en.wikipedia.org/wiki/Npm_(software))** 。通过打开命令提示符（终端）并输入以下命令，检查是否安装了 Node.js 和/或 npm：
 
-```py
+```
 node -v
 npm -v
 ```
@@ -35,11 +36,11 @@ npm -v
 
 ![](img/b8a1ad130b45eb40cd37d179df06d568.png)
 
-### 2 - Install Ngrok
+### 2 - 安装 Ngrok
 
-接下来，我们需要安装 **ngrok** ，这是一个反向代理，可以让您将本地机器安全地暴露给互联网。使用以下命令之一安装 ngrok，选择适合您的操作系统的命令:
+接下来，我们需要安装 **ngrok** ，这是一个反向代理，可以让您将本地机器安全地暴露给互联网。使用以下命令之一安装 ngrok，选择适合您的操作系统的命令：
 
-```py
+```
 # MacOS
 brew install ngrok/ngrok/ngrok
 
@@ -49,34 +50,34 @@ choco install ngrok
 
 请注意，如果您使用的是 Windows，您可能需要先[安装 chocolatey](https://chocolatey.org/install) 。或者，你可以从 [ngrok 网站](https://ngrok.com/download)下载一个 ZIP 文件，然后在里面运行可执行文件。如果这些命令不起作用，或者如果你使用的是另一个操作系统，比如 GNU/Linux，请在其网站上查找相应的 ngrok 安装程序[。](https://ngrok.com/download)
 
-### 3 -获取 API 密钥
+### 3 - 获取 API 密钥
 
 现在我们已经安装了上述工具，我们最终需要获得一个免费的 **recall.ai API key** 。这是一个识别值，它告诉 recall.ai 你是谁，并让你访问它的服务。
 
 要获取密钥，请进入[recall.ai/AssemblyAI 网页](https://www.recall.ai/assemblyai)并点击“获取集成”。目前，这项服务只能通过邀请提供，但只有 AssemblyAI 客户才能使用。
 
-重要的
+**重要**
 
 确保不要对外共享这个 API 密钥。这是您的帐户独有的，应该保密。
 
 ## Repo 克隆和环境设置
 
-完成所有预备步骤后，我们可以继续克隆[项目存储库](https://github.com/AssemblyAI/assemblyai-recallai-zoom-bot)并设置我们的环境。首先，克隆 repo，并使用以下终端命令导航到它:
+完成所有预备步骤后，我们可以继续克隆[项目存储库](https://github.com/AssemblyAI/assemblyai-recallai-zoom-bot)并设置我们的环境。首先，克隆 repo，并使用以下终端命令导航到它：
 
-```py
+```
 git clone https://github.com/AssemblyAI/assemblyai-recallai-zoom-bot
 cd assemblyai-recallai-zoom-bot
 ```
 
-如果您没有安装 git，那么在运行上面的命令之前，您需要[安装它](https://git-scm.com/downloads)。接下来，安装所有必要的 npm 软件包
+如果您没有安装 git，那么在运行上面的命令之前，您需要[安装它](https://git-scm.com/downloads)。接下来，安装所有必要的 npm 软件包：
 
-```py
+```
 npm install
 ```
 
 最后，通过编辑`.env`文件并用您的 recall.ai API 密钥替换`<YOUR-KEY-HERE>`，将您的 recall.ai API 密钥保存为环境变量。
 
-```py
+```
 RECALL_API_KEY=<YOUR-KEY-HERE> 
 ```
 
@@ -84,9 +85,9 @@ RECALL_API_KEY=<YOUR-KEY-HERE>
 
 ## 如何自动转录缩放呼叫
 
-现在设置过程已经完成，我们终于可以实时转录缩放调用了。首先，我们将使用 ngrok 为我们的 webhook 生成一个 URL，方法是在终端中输入以下命令:
+现在设置过程已经完成，我们终于可以实时转录缩放调用了。首先，我们将使用 ngrok 为我们的 webhook 生成一个 URL，方法是在终端中输入以下命令：
 
-```py
+```
 ngrok http 8000
 ```
 
@@ -96,20 +97,20 @@ ngrok http 8000
 
 通过编辑克隆的 repo 中的 [`.env`文件并用复制的地址替换`<WEBHOOK_URL>`，复制该地址并将其保存为环境变量。](https://github.com/AssemblyAI/assemblyai-recallai-zoom-bot/blob/main/.env)
 
-```py
+```
 WEBHOOK_URL=<YOUR-URL-HERE> 
 ```
 
-让 ngrok 终端保持打开，打开另一个终端，导航到项目 repo，用
+让 ngrok 终端保持打开，打开另一个终端，导航到项目 repo，用：
 
-```py
+```
 cd path/to/repo/assemblyai-recallai-zoom-bot
 node webhook.js
 ```
 
-最后，让**两个**ngrok 和 webhook 终端都打开，打开*另一个*终端，导航到项目 repo，用
+最后，让**两个**ngrok 和 webhook 终端都打开，打开*另一个*终端，导航到项目 repo，用：
 
-```py
+```
 cd path/to/repo/assemblyai-recallai-zoom-bot
 node zoomBot.js
 ```

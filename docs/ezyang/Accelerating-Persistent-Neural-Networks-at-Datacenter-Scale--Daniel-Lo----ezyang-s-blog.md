@@ -1,10 +1,4 @@
-<!--yml
 
-类别：未分类
-
-日期：2024-07-01 18:16:59
-
--->
 
 # 加速持久性神经网络（Daniel Lo）：ezyang 的博客
 
@@ -12,7 +6,7 @@
 
 下面是[Daniel Lo](https://www.microsoft.com/en-us/research/people/dlo/)在[NIPS'17](https://nips.cc/Conferences/2017/Schedule?showEvent=8774)的[ML 系统研讨会](https://www.microsoft.com/en-us/research/blog/microsoft-unveils-project-brainwave/)的讲话记录。
 
-* * *
+---
 
 部署和提供云规模的加速深度神经网络（DNN）。正如我们所见，DNN 已经实现了惊人的应用。架构在计算机视觉、语言翻译和语音识别方面实现了最先进技术。但是在大规模交互服务中存在延迟、成本和功耗限制，这是一个挑战。此外，DNN 的大小和复杂性正在增加。
 
@@ -69,3 +63,4 @@ A: 对于这个项目，我们正在编写 System Verilog。
 Q: 需要批处理计算的批处理归一化层如何放入 FPGA 中？
 
 A: 编译器的工作之一是在 CPU 和 FPGA 之间进行分割。因此，那些不适合在 FPGA 上运行的内容，包括批处理归一化，我们仍然在 CPU 上运行它们。
+

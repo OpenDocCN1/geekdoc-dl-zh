@@ -1,4 +1,5 @@
-# paperspace 渐变与 amazon pagemaker
+
+# Paperspace Gradient 与 Amazon SageMaker
 
 > 原文：<https://blog.paperspace.com/paperspace-gradient-vs-amazon-sagemaker/>
 
@@ -22,20 +23,20 @@ Paperspace Gradient 和 Amazon SageMaker 使机器学习模型更容易从研究
 
 使用 Gradient 或 SageMaker 等完全托管服务的优势有很多:
 
-*   **协作**:机器学习平台包括一个云 IDE 或笔记本环境，可以轻松共享和部署代码
-*   **可见性**:模型会随着时间而变化，可见的测试和训练数据和结果是确保模型持续改进的唯一方法
-*   版本化:版本化是提高故障隔离和模型效率的关键
-*   再现性:与团队合作需要重现实验的能力
+- **协作**：机器学习平台包括一个云 IDE 或笔记本环境，可以轻松共享和部署代码
+- **可见性**：模型会随着时间而变化，可见的测试和训练数据和结果是确保模型持续改进的唯一方法
+- **版本化**：版本化是提高故障隔离和模型效率的关键
+- **再现性**：与团队合作需要重现实验的能力
 
 Gradient 和 SageMaker 都具有加快机器学习模型开发周期的功能。
 
 ***而非*** 使用托管服务开发机器学习模型的缺点还包括其他几个因素:
 
-*   拼凑起来的工具很难扩展，尤其是在与团队合作时
-*   手动流程更容易引入错误
-*   成本可能会失控，因为拼凑起来的工作流的每一部分都可能有相关的成本
-*   兼容性成为一个复杂的问题
-*   随着时间的推移，模型的改进越来越少，这代表了业务效率的对数损失
+- 拼凑起来的工具很难扩展，尤其是在与团队合作时
+- 手动流程更容易引入错误
+- 成本可能会失控，因为拼凑起来的工作流的每一部分都可能有相关的成本
+- 兼容性成为一个复杂的问题
+- 随着时间的推移，模型的改进越来越少，这代表了业务效率的对数损失
 
 随着您的机器学习部署的规模和复杂性的增长，ML 平台将对您的团队变得更加有用。以下文档介绍了选择 ML 平台时需要考虑的一些重要因素。
 
@@ -75,10 +76,10 @@ CI/CD for Machine Learning
 
 许多高功能软件团队在他们的工作流程中使用一些 CI/CD 版本。优势是多方面的:
 
-*   更短的开发周期
-*   更大的团队可见性和协作
-*   较小的代码更改改进了故障识别
-*   更快的代码改进速度
+- 更短的开发周期
+- 更大的团队可见性和协作
+- 较小的代码更改改进了故障识别
+- 更快的代码改进速度
 
 机器学习过程受益于同样的原因。使用像 Paperspace Gradient 这样的 CI/CD 工具可以提高模型开发和部署周期的效率。
 
@@ -110,7 +111,7 @@ Gradient 和 SageMaker 都提供“一键式部署”，但在 Gradient 中，�
 
 Paperspace Gradient 和 Amazon SageMaker 都有某种形式的按实例计费。
 
-SageMaker 将其服务称为 *[托管现场培训](https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html)、*，使用 EC2 现场实例。这些实例来自共享实例池，这些实例在 AWS 云上的给定时间和给定的实时供应和需求下可用。然后，AWS 从这一桶可用资源中满足 ML 作业的计算需求，并执行您的计算操作。
+SageMaker 将其服务称为 *[托管现场培训](https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html)*，使用 EC2 现场实例。这些实例来自共享实例池，这些实例在 AWS 云上的给定时间和给定的实时供应和需求下可用。然后，AWS 从这一桶可用资源中满足 ML 作业的计算需求，并执行您的计算操作。
 
 spot 实例的问题是，你的工作可能会被另一个客户抢占，这大大延长了给定实验的培训时间。而且如果真的使用 EC2 机器学习实例，成本是很难控制的。
 
@@ -118,7 +119,7 @@ spot 实例的问题是，你的工作可能会被另一个客户抢占，这大
 
 ![](img/445d86b54383577280cfc453812ca58b.png)
 
-The Gradient Job Runner eliminates the need to provision an entire machine for model training or deployment. 
+The Gradient Job Runner eliminates the need to provision an entire machine for model training or deployment.
 
 ### 拓扑学
 
@@ -148,11 +149,11 @@ Paperspace Gradient 是安装在任何云或本地基础设施之上的软件层
 
 原因是多方面的:
 
-*   通过 Gradient job runner，在 GPU 加速的机器上进行分布式培训非常简单
-*   GPU 定价在 Gradient 上比在 AWS EC2 上更有吸引力
-*   Gradient 与 PyTorch 和 TensorFlow 等最流行的深度学习框架具有开箱即用的兼容性
-*   从单节点部署到大规模分布式培训都很容易
-*   易于搭载、易于开发、易于扩展
+- 通过 Gradient job runner，在 GPU 加速的机器上进行分布式培训非常简单
+- GPU 定价在 Gradient 上比在 AWS EC2 上更有吸引力
+- Gradient 与 PyTorch 和 TensorFlow 等最流行的深度学习框架具有开箱即用的兼容性
+- 从单节点部署到大规模分布式培训都很容易
+- 易于搭载、易于开发、易于扩展
 
 Gradient 通常能够更快地从研究到生产开发深度学习模型，从而随着时间的推移加快深度学习模型的训练、部署和改进速度。
 

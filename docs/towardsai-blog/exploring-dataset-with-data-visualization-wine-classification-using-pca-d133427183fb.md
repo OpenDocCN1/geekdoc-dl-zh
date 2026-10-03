@@ -1,10 +1,11 @@
-# 利用数据可视化探索数据集:利用主成分分析进行葡萄酒分类
+
+# 利用数据可视化探索数据集：利用主成分分析进行葡萄酒分类
 
 > 原文：<https://pub.towardsai.net/exploring-dataset-with-data-visualization-wine-classification-using-pca-d133427183fb?source=collection_archive---------2----------------------->
 
-## [数据可视化](https://towardsai.net/p/category/data-visualization)
+## 数据可视化
 
-## 光看数据能看出我的数据有多好，我的模型能有多好吗？完整的代码可在我的回购[。](https://github.com/arditoibryan/Projects/tree/master/20200528_Wine_Classifier)
+## 光看数据能看出我的数据有多好，我的模型能有多好吗？完整的代码可在我的[回购](https://github.com/arditoibryan/Projects/tree/master/20200528_Wine_Classifier)中找到。
 
 创建葡萄酒分类器是初学者在他们的第一个机器学习项目中提出的最简单的实验之一。在本教程中，我已经详细介绍了如何构建一个模型，如果您对该模型感兴趣，请随意研究它并使用我提供的代码进行实验。
 
@@ -18,7 +19,7 @@
 
 葡萄酒等级的 3D 表示
 
-上面，你可以看到最终的结果:让我来指导你如何用代码获得它。
+上面，你可以看到最终的结果：让我来指导你如何用代码获得它。
 
 # 创建模型
 
@@ -59,7 +60,7 @@ clf = clf.fit(X_train, y_train)y_predict = clf.predict(X_test)from sklearn.metri
 print(accuracy_score(y_test, y_predict))
 ```
 
-但是，我仍将使用另一种分类模型来查看结果如何变化:
+但是，我仍将使用另一种分类模型来查看结果如何变化：
 
 ```
 #RandomForestClassifier
@@ -73,7 +74,7 @@ from sklearn.model_selection import cross_val_scorescores = cross_val_score(clf,
 scores
 ```
 
-## 主成分分析:可视化数据
+## 主成分分析：可视化数据
 
 现在，我有几种方法可以将数据可视化。我最喜欢的工作之一是研究问题的多维性。通过首先缩放特征，然后降低维度，我可以在压缩的 3D 空间中绘制所有特征。
 
@@ -99,7 +100,7 @@ fig.show()
 
 ## 结论
 
-结果非常有趣:如您所见，数据集中的所有样本在一部分空间中很容易区分。通过使用分类模型，甚至可以说是线性模型，我们能够获得非常高的性能。
+结果非常有趣：如您所见，数据集中的所有样本在一部分空间中很容易区分。通过使用分类模型，甚至可以说是线性模型，我们能够获得非常高的性能。
 
 ![](img/2e04f135b491a6ad10c4facae797093c.png)
 

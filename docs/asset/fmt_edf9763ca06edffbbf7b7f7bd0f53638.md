@@ -1,0 +1,266 @@
+
+# 假人用 PyTorch 闪电-教程和概述
+
+> 原文：<https://www.assemblyai.com/blog/pytorch-lightning-for-dummies/>
+
+当训练深度学习模型时，有许多独立于实验/训练代码的标准“样板”代码。PyTorch Lightning 将这些样板代码抽象化，从而使实验和分布式培训更加容易。
+
+在本教程中，我们将探索闪电和普通 PyTorch 之间的差异，了解闪电的工作流程，然后建立和训练一个模型来查看闪电的行动。我们开始吧！
+
+## Pytorch 闪电是什么？
+
+[PyTorch](https://pytorch.org/) 是一个灵活且流行的深度学习框架，使得构建和训练标准的深度学习模型变得轻而易举；然而，随着模型复杂性的增长，开发过程会很快变得混乱。从实施多 GPU 训练到消除标准训练循环中的错误，这些困难会阻碍建模过程，进而影响项目时间表。削减细节，专注于高层次的作品不是很好吗？
+
+进入: [PyTorch 闪电](https://www.pytorchlightning.ai/)。Lightning 是 PyTorch 的一个**高级框架**，它抽象出了实现细节，因此您可以专注于构建优秀的模型，而不必浪费时间在琐碎的细节上。好处多多:
+
+![](img/938bd60dd43c9eb73cdc893a39eabc48.png)
+
+Benefits of PyTorch Lightning
+
+## 如何安装 PyTorch 闪电
+
+首先，我们需要安装闪电。打开命令提示符或终端，如果需要，激活 virtualenv/conda 环境。使用以下命令之一安装 PyTorch:
+
+点
+
+```
+pip install pytorch-lightning
+```
+
+康达
+
+```
+conda install pytorch-lightning -c conda-forge
+```
+
+## 闪电 vs 香草
+
+PyTorch 闪电是建立在普通(香草)PyTorch 之上的。Lightning 的目的是提供一个研究框架，允许进行**快速实验**和**可伸缩性**，这是通过去除样板文件和硬件参考代码的 OOP 方法实现的。这种方法产生了一系列的好处。
+
+![](img/c3ec0a882265faff561dd9f5c4f9dcef.png)
+
+How PyTorch Lightning compares to PyTorch
+
+## PyTorch 闪电工作流程
+
+Lightning 最大的好处之一是它的易用性，这源于它本质上是一个与硬件无关的样本 PyTorch 包装器。这实际上意味着代码**与 vanilla PyTorch 的**完全相同，但是它是以方便的面向对象的方式进行转换的，这使得用户可以专注于训练过程的重要组成部分。这种差异主要体现在 **PyTorch 型号**和 **Lightning 模块**之间的差异上。
+
+### PyTorch 模块
+
+PyTorch `nn.Module`类是 PyTorch 中神经网络的基类，所有的设计都是从这个基类派生出来的。虽然一个模块可能以嵌套的方式包含其他模块，但通常不会这样做。
+
+考虑训练生成性对抗网络(GAN)的情况。在这样的网络中，生成器创建*伪造的*数据，旨在模拟一组*真实的*数据，鉴别器试图区分真实数据和伪造数据。
+
+在 vanilla PyTorch 中，定义和训练这样一个系统的典型方式是通过子类化`nn.Module`来创建生成器和鉴别器类，然后在主代码中实例化和调用它们，在主代码中，您已经手动定义了向前传递、损失计算、向后传递和优化器步骤。
+
+![](img/7fe766b939d37125cde9aa2cfdc8954e.png)
+
+### 闪电模块
+
+相比之下，`LightningModule`定义了一个完整的深度学习**生态系统**。继续训练 GAN 的例子，我们有生成器和鉴别器模型、损失函数、训练/测试/验证函数和优化器。整个*系统*被**闪电模块**封装。
+
+![](img/20bb19d4b2303ae24a8cd03e1e8d4539.png)
+
+值得注意的是，`LightningModule`并没有在普通 PyTorch 代码的基础上构建*抽象*,而是简单地用一种更有效和更干净的方式组织。
+
+### 闪电模块组件
+
+lightning 模块由六个组件组成，这六个组件完整地定义了系统:
+
+*   模型或模型系统
+*   优化程序
+*   火车环线
+*   验证循环
+*   测试循环
+*   预测循环
+
+只有这些组件中的每一个的基本特征在其各自的类别/功能中被定义。这种样板文件的去除使得代码更加整洁，并且降低了犯小错误的可能性；然而，训练的任何部分(例如向后传球)都可以被忽略以保持灵活性。
+
+现在我们对 Lightning 工作流有了更好的了解，让我们深入到一个突出 Lightning 的强大和简单的例子中去吧！
+
+## 用 PyTorch 闪电建造 GAN
+
+我们将使用闪电构建一个 GAN，然后将其与香草 PyTorch 进行比较，突出闪电使我们的生活更加轻松的地方。首先，简单回顾一下 GANs(或介绍给外行人)。
+
+### 生成对抗网络
+
+深度学习是各种任务不可或缺的工具。在 AssemblyAI，我们利用它的功能，如[实体检测](https://www.assemblyai.com/blog/introducing-entity-detection-detect-named-entities-in-audio-video/)、[情感分析](https://www.assemblyai.com/blog/what-is-sentiment-analysis/)、情感检测、翻译和摘要。深度学习擅长的许多任务都涉及到*处理*数据以提取一些有用的信息，但如果我们想要*生成*数据呢？
+
+[GANs](https://papers.nips.cc/paper/2014/hash/5ca3e9b122f61f8f06494c97b1afccf3-Abstract.html) 允许通过学习反映特定输入数据集分布的分布来生成数据(因此“生成”)。一旦了解了分布，就可以生成与输入数据相似但不同的数据，以至于人类不可能察觉到差异。你能说出下面哪些名人的图片是捏造的吗？
+
+[![](img/7913512d1e4bf3c76383b0fc370f9683.png)](https://www.semanticscholar.org/paper/Progressive-Growing-of-GANs-for-Improved-Quality%2C-Karras-Aila/744fe47157477235032f7bb3777800f9f2f45e52)
+
+如果你猜“全部”，你就答对了！
+
+GANs 的力量源于这样一个事实，即两个深度学习模型，生成器和鉴别器，在零和游戏中相互对抗(因此是“敌对的”)。随着生成器在制造更有说服力的数据方面变得更好，鉴别器学习变得更擅长微分；随着鉴别者在检测伪造数据时变得越来越有辨识力，生成器学会制造更有说服力的伪造品。
+
+### 甘为闪电中的手写数字
+
+我们将使用规范的 [MNIST 数据集](http://yann.lecun.com/exdb/mnist/)在 Lightning 中构建一个能够再现手写数字的 GAN。首先，我们需要下载并处理这些数据。Lightning 再次以`LightningDataModules`的形式为这个过程提供了一个结构化的框架。
+
+### 闪电数据模块
+
+一个`LightningDataModule`仅仅是 PyTorch `DataLoaders`的集合，带有以可再现的方式准备数据所需的相应转换和下载/处理步骤。它封装了 PyTorch 中处理数据所需的所有步骤:
+
+*   下载并标记
+*   清理并保存到磁盘
+*   在数据集中加载
+*   应用变换
+*   包装在数据加载器中
+
+重要的是，一个`LightningDataModule`是**可共享的**和**可重用的**。也就是说，它集中了所有的数据准备任务，以拥有一个自包含的对象，该对象可以通过相同的拆分和转换*精确地*复制数据集。
+
+![](img/32060ff709e9ed29bde638d57066d3af.png)
+
+让我们创造我们的 MNIST。首先，我们用一些相关的参数进行初始化，并创建我们将用来处理原始数据的转换对象。最后，我们创建一个字典，稍后我们将把它传递到我们的`DataLoaders`中。
+
+```
+class MNISTDataModule(pl.LightningDataModule):
+    def __init__(self, data_dir="./data", batch_size=128, num_workers=int(os.cpu_count()/2)):
+        super().__init__()
+        self.data_dir = data_dir
+        self.batch_size = batch_size
+        self.num_workers = num_workers
+
+        self.transform = transforms.Compose([
+            transforms.ToTensor(),
+            transforms.Normalize((0.1,), (0.3,))
+        ])
+        self.dl_dict = {}
+```
+
+接下来，我们定义`prepare_data()`函数。它定义了如何下载和标记数据。Lightning 确保用单个进程调用该方法，以避免损坏数据。在这里，我们只需下载我们的训练和测试集。
+
+```
+def prepare_data(self):
+    datasets.MNIST(self.data_dir, train=True, download=True)
+    datasets.MNIST(self.data_dir, train=False, download=True)
+```
+
+接下来是`setup()`函数。它定义了您可能想要在每个 GPU 上执行的数据操作。使用它来定义数据集，例如拆分/转换数据或构建词汇表。在我们的例子中，我们将使用在类`__init__()`函数中定义的转换，将数据分成训练集、验证集和测试集。
+
+```
+def setup(self, stage=None):
+    # 验证数据不是 GAN 严格必需的，但为了完整性添加了
+    if stage == 'fit':
+        mnist_full = datasets.MNIST(self.data_dir, train=True, transform=self.transform)
+        self.mnist_train, self.mnist_val = random_split(mnist_full, [55000, 5000])
+        self.mnist_test = datasets.MNIST(self.data_dir, train=False, transform=self.transform)
+```
+
+最后，我们定义培训、验证、测试和预测`DataLoaders`。通常在`setup()`中定义的数据集被简单地包装在`DataLoader`对象中。请注意，鉴于 gan 不寻常的评估协议，其验证数据并非真正必要，但为了完整性，此处添加了`val_dataloader()`。此外，我们在这里没有定义预测`DataLoader`，但是过程是相同的。
+
+```
+## 对于数据加载器，通常只需将设置中定义的数据集包装在 DataLoader 中
+def train_dataloader(self):
+    return DataLoader(self.mnist_train, **self.dl_dict)
+
+def val_dataloader(self):
+    return DataLoader(self.mnist_val, **self.dl_dict)
+
+def test_dataloader(self):
+    return DataLoader(self.mnist_test, **self.dl_dict)
+```
+
+### 建造闪电模块
+
+回想一下，Lightning 工作流中的中心对象是`LightningModule`，它封装了整个模型生态系统。既然我们已经完成了定义我们的`LightningDataModule`对象，我们可以构建我们的`LightningModule`。在我们的例子中，这个生态系统包括两个模型——生成器和鉴别器。我们现在来定义它们，注意这个过程和 vanilla PyTorch 是一样的。
+
+### 构建鉴别器
+
+首先，我们将把我们的鉴别器构造成一个`nn.Module`。我们将使用一个简单的 CNN，它有两个卷积层，后面是一个完全连接的网络，用于将 28x28 单通道数字图像映射到分类预测。请记住，鉴别器的目的是将图像分类为*真的*或*假的*，因此我们只需要一个输出节点，相比之下，通常为 MNIST 构建的数字分类网络需要十个输出节点。
+
+```
+class Discriminator(nn.Module):
+    def __init__(self):
+        # 简单 CNN
+        self.conv1 = nn.Conv2d(1, 32, kernel_size=3)
+        self.conv2 = nn.Conv2d(32, 64, kernel_size=3)
+        self.fc1 = nn.Linear(320, 50)
+        self.fc2 = nn.Linear(50, 1)
+```
+
+接下来，我们定义鉴别器的正向传递。我们使用内核大小为 2 的 max poolings，后跟 ReLU 用于卷积层，并使用 sigmoid 用于最终激活
+
+```
+def forward(self, x):
+    x = f.relu(f.max_pool2d(self.conv1(x), 2))
+    x = f.relu(f.max_pool2d(self.conv2_drop(self.conv2(x)), 2))
+    x = x.view(-1, 320)
+    x = f.relu(self.fc1(x))
+    x = f.dropout(x, training=self.training)
+    x = self.fc2(x)
+```
+
+### 建造发电机
+
+类似地，我们将生成器构造为一个`nn.Module`。我们从一个*潜在空间*输入数据点，这些数据点馈入一个线性层，为我们提供足够的节点来创建 7x7 的图像和 64 个特征地图。然后，我们使用转置卷积进行可学习的上采样，最终通过最终的卷积层将数据压缩为 28×28 的单通道图像(即数字图像)。
+
+```
+class Generator(nn.Module):
+    def __init__(self, latent_dim):
+        self.lin1 = nn.Linear(latent_dim, 7*7*64)
+        self.ct1 = nn.ConvTranspose2d(64, 32, kernel_size=3, stride=2)
+        self.ct2 = nn.ConvTranspose2d(32, 16, kernel_size=3, stride=2)
+        self.conv = nn.Conv2d(16, 1, kernel_size=3)
+```
+
+同样，我们定义了向前传球。
+
+```
+def forward(self, x):
+    # 将潜在空间输入到线性图层中并重塑
+    x = self.lin1(x)
+    x = f.relu(x)
+    x = x.view(-1, 64, 7, 7)
+    # 转置卷积到 16x16 (64 特征图)
+    x = self.ct1(x)
+    x = f.relu(x)
+    # 转置卷积到 34x34 (34)
+    x = self.ct2(x)
+    x = f.relu(x)
+    # 最终卷积到 28x28
+    x = self.conv(x)
+    return x
+```
+
+### 定义 GAN
+
+现在我们已经有了传统的 PyTorch `nn.Module`模型，我们可以制造我们的`LightningModule`。这就是我们将看到闪电方法与普通 PyTorch 方法的不同之处。
+
+### 初始化
+
+首先，我们定义我们的初始化函数，输入我们的潜在维度以及 Adam 优化器的学习率和 betas。`save_parameters()`允许我们将这些参数存储在`self.hparams`属性下(也存储在模型检查点中),以便在训练后更容易地重新实例化。最后，我们在我们的生态系统中初始化生成器和鉴别器模型，并生成我们可以用来监控进展的潜在空间点。这些点将为我们提供一组一致的数据，以跟踪生成器在学习时如何从同一组潜在点映射到图像。
+
+```
+class GAN(pl.LightningModule):
+    # 初始化。定义潜 dim，学习率，和 Adam betas
+    def __init__(self, latent_dim=100, lr=0.0002, b1=0.5, b2=0.999, batch_size=128):
+        super().__init__()
+        self.save_hyperparameters()
+
+        self.generator = Generator(latent_dim=self.hparams.latent_dim)
+        self.discriminator = Discriminator()
+
+        self.validation_z = torch.randn(8, self.hparams.latent_dim)
+```
+
+### 正向传递和损失函数
+
+接下来，我们定义 GAN 的正向传递和损耗函数。注意使用`self.generator(z)`比`self.generator.forward(z)`更好，因为当`self.generator(z)`被调用时，正向传递只是调用逻辑的一个组成部分。
+
+我们将以两种不同的方式使用损耗函数——一种作为鉴频器损耗，一种作为发电机损耗。第一种方法是以规范的方式更新鉴别器作为分类器，输入带有适当标签的真实和生成的图像。第二种方法是使用来自生成图像上的鉴别器的损失*来更新生成器。也就是说，鉴别器在检测伪图像方面越好，生成器更新得越多。稍后将详细介绍。*
+
+```
+def forward(self, z):
+    return self.generator(z)
+
+def adversarial_loss(self, y_hat, y):
+    return f.binary_cross_entropy(y_hat, y)
+```
+
+### 训练步骤
+
+接下来是定义在 GAN 的训练步骤中会发生什么。如果我们正在训练生成器，我们生成图像，然后通过鉴别器获得对它们的预测。当我们计算损失时，重要的是我们在这里使用了*欺骗性的*标签。也就是说，尽管图像是伪造的，我们*在损失函数中将它们标记为真实的。这是因为我们*希望*它们被归类为真的，所以当生成的图像被(正确地)归类为假的时候，欺骗性的标签会导致更大的损失。我们还记录了一些要在 TensorBoard 中查看的虚构图像，并输出相关值。*
+
+训练鉴别器没有特别的细节。以一种非常简单的方式，我们计算真实图像和伪图像(具有真实标签)的损失，并将其平均为鉴别器损失。我们再次输出相关参数。

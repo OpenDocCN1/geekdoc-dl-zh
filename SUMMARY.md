@@ -192,6 +192,7 @@
 +   [R torch 深度学习和科学计算](docs/dl-scicmp-rtch/README.md)
 +   [DLology 博客中文翻译](docs/dlology/README.md)
 +   [三个故事方法：使用 ChatGPT 编辑你的场景](docs/edt-yr-scn-cgpt/README.md)
++   [TensorFlow 高效编程](docs/effective-tf/README.md)
 +   [计算机视觉深度学习要素](docs/elements-of-deep-learning-for-computer-vision/README.md)
 +   [计算机视觉深度学习基础：深入神经网络架构、PyTorch、目标检测算法及Python编码者计算机视觉应用（英文版）](docs/elements-of-deep-learning-for-computer-vision-explore-deep-n/README.md)
 +   [ChatGPT 赋能数字教育](docs/empowering-digital-education-with-chatgpt/README.md)

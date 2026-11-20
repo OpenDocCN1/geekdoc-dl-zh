@@ -1,0 +1,57 @@
+reviews:
+- 'no': 1
+  overturn_probability: 0.15
+  alternative: 正文前的序言/引言标题（属于前言部分，可与第0章合并为引言章）
+  counter_evidence:
+  - 前言后无子节（如X.Y）紧随，直接进入正文段落，不符合章标题后通常有概述段落及子节的上下文特征
+  - 前言内容较长且包含图表列表，更像正文引导而非统领性章标题
+  keep_split: true
+- 'no': 2
+  overturn_probability: 0.1
+  alternative: 第0章标题（引言章，若与前言合并则为序言部分）
+  counter_evidence:
+  - 第0章下方紧接着出现两个重复的'## 推理'子标题（line 84和86），存在排版噪声
+  - 第0章作为引言章，内容性质与前言相近，可视为前言的延续而非独立正式章
+  keep_split: true
+- 'no': 3
+  overturn_probability: 0.05
+  alternative: 第1章标题（正式章节，若不分章则与第0章合并为引言-正文过渡章）
+  counter_evidence:
+  - 第1章编号与第0章连续，符合最高层级章特征，但第0章作为引言章可能被并入前言，使第1章成为真正第一章；此情况不改变其作为章标题的本质
+  keep_split: true
+- 'no': 4
+  overturn_probability: 0.08
+  alternative: 第2章标题（正式章节，若不分章则与第1章合并）
+  counter_evidence:
+  - 第2章标题格式规范，但前文第1章末尾无明显总结或习题，仅为正文段落，不完全符合'标题前几行是上一章末尾，通常带有总结、习题等'的上下文特征
+  keep_split: true
+- 'no': 5
+  overturn_probability: 0.08
+  alternative: 第3章标题（正式章节，若不分章则与第2章合并）
+  counter_evidence:
+  - 第3章标题前为第2章正文内容，未见章节结束的明显标志（如总结、习题），章节间过渡较为平滑，可能暗示第3章可与第2章合并为同一大部分
+  keep_split: true
+- 'no': 6
+  overturn_probability: 0.12
+  alternative: 第4章标题（正式章节，若不分章则与第3章合并）
+  counter_evidence:
+  - 第4章下方出现两个重复的'## 软件'子标题（line 1386和1388），存在排版噪声，可能影响章标题与子标题的判断清晰度
+  keep_split: true
+- 'no': 7
+  overturn_probability: 0.08
+  alternative: 第5章标题（正式章节，若不分章则与第4章合并）
+  counter_evidence:
+  - 第5章标题为'第 5 章'，符合最高层级，但其前文第4章末尾未见明确章节收束内容，章节边界不够突出
+  keep_split: true
+- 'no': 8
+  overturn_probability: 0.1
+  alternative: 第6章标题（正式章节，若不分章则与第5章合并）
+  counter_evidence:
+  - 第6章标题前为第5章正文，无明显章节结束标志；第5章和第6章内容紧密相关（技术与模态），可能属于同一逻辑部分
+  keep_split: true
+- 'no': 9
+  overturn_probability: 0.1
+  alternative: 第7章标题（正式章节，若不分章则与第6章合并）
+  counter_evidence:
+  - 第7章标题前为第6章正文，未见章节结束的明显总结或习题；第6章和第7章（模态与生产环境）内容逻辑连贯，可能合并为同一部分
+  keep_split: true

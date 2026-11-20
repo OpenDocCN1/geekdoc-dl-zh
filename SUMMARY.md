@@ -247,6 +247,7 @@
 +   [BERT 实战：NLP 应用案例实现](docs/implement-nlp-use-cases-using-bert/README.md)
 +   [BERT 实现 NLP 用例：探索使用深度学习框架和 Python 实现 NLP 任务](docs/implement-nlp-use-cases-using-bert-explore-the-implementatio/README.md)
 +   [利用 ChatGPT 简化教学](docs/implifying-teaching-with-chatgpt/README.md)
++   [推理工程](docs/inference-engineering/README.md)
 +   [使用 OpenAI API 将 ChatGPT 与微软 Word 集成](docs/integrating-chatgpt-with-microsoft-word-using-vba-and-openai-api/README.md)
 +   [Python 深度学习与神经网络入门指南：实用指南](docs/introduction-to-deep-learning-and-neural-networks-with-pytho/README.md)
 +   [Python TensorFlow 入门指南](docs/introduction-to-tensorflow-using-python/README.md)
